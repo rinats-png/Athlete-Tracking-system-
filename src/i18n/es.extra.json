@@ -656,7 +656,23 @@
       "done_one": "{{count}} atleta añadido.",
       "done_other": "{{count}} atletas añadidos."
     },
-    "importTarget": "Importar para"
+    "importTarget": "Importar para",
+    "filter": {
+      "search": "Buscar atletas",
+      "sport": "Deporte",
+      "allSports": "Todos los deportes",
+      "noSport": "Sin deporte",
+      "shown": "{{shown}} de {{total}} visibles",
+      "none": "Nadie coincide con la búsqueda.",
+      "more": "Mostrar {{count}} más",
+      "onlyShown": "Elegir solo los visibles",
+      "removeShown": "Quitar los visibles",
+      "showNames": "Mostrar nombres",
+      "hideNames": "Ocultar nombres",
+      "people_one": "{{count}} persona",
+      "people_other": "{{count}} personas",
+      "mixedAxes": "La selección incluye deportes distintos: se compara en los ejes generales."
+    }
   },
   "profile": {
     "title": "Perfil",

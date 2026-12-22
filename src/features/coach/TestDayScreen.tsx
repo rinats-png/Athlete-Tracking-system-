@@ -19,6 +19,8 @@ import { formatDate } from '@/lib/format'
 import { pick } from '@/i18n/pick'
 import { isDay } from '@/domain/validation'
 import { localDay } from '@/domain/diary'
+import { RosterFilter } from './RosterFilter'
+import { useRosterFilter } from './useRosterFilter'
 
 /**
  * Testtage anlegen und wiederfinden.
@@ -40,6 +42,7 @@ export function TestDayScreen() {
   const [plannedOn, setPlannedOn] = useState(() => localDay())
   const [batterySlug, setBatterySlug] = useState('')
   const [picked, setPicked] = useState<string[]>(() => roster.map((a) => a.id))
+  const filter = useRosterFilter(roster, nameOf)
   const [stationMinutes, setStationMinutes] = useState(20)
   const [startTime, setStartTime] = useState('')
   const [breakMinutes, setBreakMinutes] = useState(0)
@@ -173,8 +176,20 @@ export function TestDayScreen() {
 
           <div className="border-t border-line px-4 py-3">
             <span className="label-tag">{t('testDay.participants')}</span>
+            <RosterFilter filter={filter} className="mt-2" />
+            {(filter.showSearch || filter.showSport) && (
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                <Button variant="outline" size="sm" onClick={() => setPicked(filter.filtered.map((a) => a.id))} data-testid="pick-shown">
+                  {t('coach.filter.onlyShown')}
+                </Button>
+                <Button variant="ghost" size="sm" onClick={() => setPicked((prev) => prev.filter((id) => !filter.filtered.some((a) => a.id === id)))} data-testid="unpick-shown">
+                  {t('coach.filter.removeShown')}
+                </Button>
+                <span role="status" className="text-[12px] text-ink-muted">{t('compare.selected', { count: picked.length })}</span>
+              </div>
+            )}
             <div className="mt-2 flex flex-wrap gap-2">
-              {roster.map((athlete) => {
+              {filter.filtered.map((athlete) => {
                 const on = picked.includes(athlete.id)
                 return (
                   <label

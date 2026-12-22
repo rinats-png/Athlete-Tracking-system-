@@ -14,6 +14,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { groupAxisStats } from '@/domain/groupCompare'
 import { athleteRows } from '@/domain/coach'
+import { useSportName } from './RosterFilter'
 import { formatDate, formatNumber } from '@/lib/format'
 
 /**
@@ -32,15 +33,24 @@ import { formatDate, formatNumber } from '@/lib/format'
 export function GroupReportScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { role, athletes, data, testDays } = useAppData()
+  const { role, athletes, testDays } = useAppData()
   const [params] = useSearchParams()
   const testDay = testDays.find((d) => d.id === params.get('testtag'))
 
   const roster = useMemo(() => teamRoster(athletes), [athletes])
-  const stats = useMemo(
-    () => groupAxisStats(roster, data.profile.disciplineId ?? null),
-    [roster, data.profile.disciplineId],
-  )
+  const sportName = useSportName()
+  // Je Sportart eine Verteilung: die Achsen eines Judoka und eines Läufers
+  // gehören nicht in dieselbe Spalte. Grösste Gruppe zuerst.
+  const groups = useMemo(() => {
+    const byDiscipline = new Map<string | null, typeof roster>()
+    for (const athlete of roster) {
+      const key = athlete.profile.disciplineId ?? null
+      byDiscipline.set(key, [...(byDiscipline.get(key) ?? []), athlete])
+    }
+    return [...byDiscipline]
+      .sort((a, b) => b[1].length - a[1].length)
+      .map(([disciplineId, members]) => ({ disciplineId, members, stats: groupAxisStats(members, disciplineId) }))
+  }, [roster])
   const rows = useMemo(() => athleteRows(roster), [roster])
   const withResults = rows.filter((r) => r.resultCount > 0).length
   // Im Zahlenformat der Sprache (sonst stand «95.1» auch im deutschen Bericht).
@@ -79,52 +89,61 @@ export function GroupReportScreen() {
         {t('compare.coverage', { covered: withResults, selected: roster.length })}
       </p>
 
-      <Panel>
-        <PanelHeader title={t('compare.axes')} note={t('compare.group.medianHint')} />
-        <ScrollRegion label={t('compare.axes')}>
-          <table className="report-table w-full min-w-[520px] border-collapse text-[13px]">
-            <thead>
-              <tr className="border-b border-line text-left">
-                <th className="label-tag px-3 py-2 font-semibold">{t('compare.axes')}</th>
-                <th className="label-tag px-3 py-2 font-semibold">{t('compare.group.covered')}</th>
-                <th className="label-tag px-3 py-2 font-semibold">{t('compare.group.median')}</th>
-                <th className="label-tag px-3 py-2 font-semibold">{t('compare.group.range')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {stats.map((axis) => (
-                <tr key={axis.axisId} className="border-b border-line/60">
-                  <td className="px-3 py-2">{axisLabel(axis.axisId, t, locale)}</td>
-                  <td className="px-3 py-2">
-                    <span
-                      className="coverage-bar mr-2 align-middle"
-                      style={
-                        {
-                          '--coverage': `${Math.round((axis.covered / axis.selected) * 100)}%`,
-                        } as React.CSSProperties
-                      }
-                      aria-hidden
-                    />
-                    <span className="readout text-[12px]">
-                      {t('compare.coverage', { covered: axis.covered, selected: axis.selected })}
-                    </span>
-                  </td>
-                  <td className="readout px-3 py-2">
-                    {axis.median == null ? (
-                      <span className="text-[12px] text-ink-muted">{t('compare.group.noData')}</span>
-                    ) : (
-                      num(axis.median)
-                    )}
-                  </td>
-                  <td className="readout px-3 py-2 text-ink-secondary">
-                    {axis.min == null ? '—' : `${num(axis.min)} – ${num(axis.max)}`}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </ScrollRegion>
-      </Panel>
+      {groups.map((group) => {
+        const label = groups.length > 1 ? sportName(group.disciplineId) : t('compare.axes')
+        return (
+          <Panel key={group.disciplineId ?? 'general'} className="mb-4" data-testid={`report-group-${group.disciplineId ?? 'general'}`}>
+            <PanelHeader
+              title={label}
+              subtitle={groups.length > 1 ? t('coach.filter.people', { count: group.members.length }) : undefined}
+              note={t('compare.group.medianHint')}
+            />
+            <ScrollRegion label={label}>
+              <table className="report-table w-full min-w-[520px] border-collapse text-[13px]">
+                <thead>
+                  <tr className="border-b border-line text-left">
+                    <th className="label-tag px-3 py-2 font-semibold">{t('compare.axes')}</th>
+                    <th className="label-tag px-3 py-2 font-semibold">{t('compare.group.covered')}</th>
+                    <th className="label-tag px-3 py-2 font-semibold">{t('compare.group.median')}</th>
+                    <th className="label-tag px-3 py-2 font-semibold">{t('compare.group.range')}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {group.stats.map((axis) => (
+                    <tr key={axis.axisId} className="border-b border-line/60">
+                      <td className="px-3 py-2">{axisLabel(axis.axisId, t, locale)}</td>
+                      <td className="px-3 py-2">
+                        <span
+                          className="coverage-bar mr-2 align-middle"
+                          style={
+                            {
+                              '--coverage': `${Math.round((axis.covered / axis.selected) * 100)}%`,
+                            } as React.CSSProperties
+                          }
+                          aria-hidden
+                        />
+                        <span className="readout text-[12px]">
+                          {t('compare.coverage', { covered: axis.covered, selected: axis.selected })}
+                        </span>
+                      </td>
+                      <td className="readout px-3 py-2">
+                        {axis.median == null ? (
+                          <span className="text-[12px] text-ink-muted">{t('compare.group.noData')}</span>
+                        ) : (
+                          num(axis.median)
+                        )}
+                      </td>
+                      <td className="readout px-3 py-2 text-ink-secondary">
+                        {axis.min == null ? '—' : `${num(axis.min)} – ${num(axis.max)}`}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </ScrollRegion>
+          </Panel>
+        )
+      })}
     </>
   )
 }

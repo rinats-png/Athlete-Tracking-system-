@@ -656,7 +656,23 @@
       "done_one": "{{count}} Athlet angelegt.",
       "done_other": "{{count}} Athleten angelegt."
     },
-    "importTarget": "Importieren für"
+    "importTarget": "Importieren für",
+    "filter": {
+      "search": "Athleten suchen",
+      "sport": "Sportart",
+      "allSports": "Alle Sportarten",
+      "noSport": "Ohne Sportart",
+      "shown": "{{shown}} von {{total}} angezeigt",
+      "none": "Niemand passt zur Suche.",
+      "more": "Weitere {{count}} zeigen",
+      "onlyShown": "Nur angezeigte auswählen",
+      "removeShown": "Angezeigte abwählen",
+      "showNames": "Namen zeigen",
+      "hideNames": "Namen ausblenden",
+      "people_one": "{{count}} Person",
+      "people_other": "{{count}} Personen",
+      "mixedAxes": "Verschiedene Sportarten in der Auswahl: verglichen wird auf den allgemeinen Achsen."
+    }
   },
   "profile": {
     "title": "Profil",

@@ -656,7 +656,23 @@
       "done_one": "{{count}} utøver lagt til.",
       "done_other": "{{count}} utøvere lagt til."
     },
-    "importTarget": "Importer for"
+    "importTarget": "Importer for",
+    "filter": {
+      "search": "Søk etter utøvere",
+      "sport": "Idrett",
+      "allSports": "Alle idretter",
+      "noSport": "Uten idrett",
+      "shown": "Viser {{shown}} av {{total}}",
+      "none": "Ingen passer til søket.",
+      "more": "Vis {{count}} til",
+      "onlyShown": "Velg bare de viste",
+      "removeShown": "Fjern de viste",
+      "showNames": "Vis navn",
+      "hideNames": "Skjul navn",
+      "people_one": "{{count}} person",
+      "people_other": "{{count}} personer",
+      "mixedAxes": "Utvalget har ulike idretter, så sammenligningen bruker de generelle aksene."
+    }
   },
   "profile": {
     "title": "Profil",

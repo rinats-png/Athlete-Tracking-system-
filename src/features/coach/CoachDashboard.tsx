@@ -6,11 +6,19 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { useAppData } from '@/lib/store/AppDataProvider'
+import { useAthleteNames } from './useAthleteNames'
 import { athleteRows, coachSummary, type AthleteRow } from '@/domain/coach'
 import { formatDate } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import type { AppLocale } from '@/types/domain'
 import { ScrollRegion } from './ScrollRegion'
+import { RosterFilter, ShowMore, useSportName } from './RosterFilter'
+import { useRosterFilter } from './useRosterFilter'
+import { hasMixedDisciplines } from '@/domain/rosterFilter'
+import { teamRoster } from '@/domain/athleteName'
+
+/** Zeilen je Seite der Liste. */
+const PAGE = 50
 
 /**
  * Übersicht für Trainer (§37, §38).
@@ -31,6 +39,8 @@ export function CoachDashboard({ locale }: { locale: AppLocale }) {
   const navigate = useNavigate()
   const [onlyAttention, setOnlyAttention] = useState(false)
 
+  const [limit, setLimit] = useState(PAGE)
+
   const rows = useMemo(() => {
     const all = athleteRows(athletes)
     return [...all].sort((a, b) => {
@@ -39,8 +49,16 @@ export function CoachDashboard({ locale }: { locale: AppLocale }) {
     })
   }, [athletes])
 
-  const summary = useMemo(() => coachSummary(athletes), [athletes])
-  const visible = onlyAttention ? rows.filter((r) => r.attention.length > 0) : rows
+  const summary = useMemo(() => coachSummary(athletes, new Date(), rows), [athletes, rows])
+  const roster = useMemo(() => teamRoster(athletes), [athletes])
+  const nameOf = useAthleteNames()
+  const filter = useRosterFilter(roster, nameOf)
+  const sportName = useSportName()
+  const mixed = hasMixedDisciplines(roster)
+  const disciplineOf = new Map(roster.map((a) => [a.id, a.profile.disciplineId]))
+  const inFilter = new Set(filter.filtered.map((a) => a.id))
+  const matching = rows.filter((r) => inFilter.has(r.id) && (!onlyAttention || r.attention.length > 0))
+  const visible = matching.slice(0, limit)
 
   if (rows.length === 0) {
     return <EmptyState title={t('coachDash.emptyTitle')} body={t('coachDash.emptyBody')} />
@@ -74,6 +92,7 @@ export function CoachDashboard({ locale }: { locale: AppLocale }) {
             </Button>
           }
         />
+        <RosterFilter filter={filter} className="px-4 py-3" />
         <ScrollRegion label={t('coachDash.title')}>
           <table className="w-full min-w-[720px] text-[13px]">
             <thead>
@@ -93,6 +112,7 @@ export function CoachDashboard({ locale }: { locale: AppLocale }) {
                   key={row.id}
                   row={row}
                   locale={locale}
+                  sport={mixed ? sportName(disciplineOf.get(row.id) ?? null) : null}
                   active={row.id === activeAthleteId}
                   onSelect={() => {
                     switchAthlete(row.id)
@@ -103,9 +123,12 @@ export function CoachDashboard({ locale }: { locale: AppLocale }) {
             </tbody>
           </table>
         </ScrollRegion>
-        {visible.length === 0 && (
+        {visible.length === 0 && onlyAttention && (
           <p className="px-4 py-6 text-[14px] text-ink-secondary">{t('coachDash.noneFlagged')}</p>
         )}
+        <div className="px-4">
+          <ShowMore rest={matching.length - visible.length} onMore={() => setLimit((n) => n + PAGE)} />
+        </div>
       </Panel>
 
       <p className="mt-4 max-w-[70ch] text-[12px] leading-relaxed text-ink-muted">
@@ -118,11 +141,14 @@ export function CoachDashboard({ locale }: { locale: AppLocale }) {
 function Row({
   row,
   locale,
+  sport,
   active,
   onSelect,
 }: {
   row: AthleteRow
   locale: AppLocale
+  /** Nur bei gemischten Gruppen, sonst `null`. */
+  sport: string | null
   active: boolean
   onSelect: () => void
 }) {
@@ -140,6 +166,7 @@ function Row({
         >
           {row.name || t('coach.unnamed')}
         </button>
+        {sport && <span className="block text-[11px] text-ink-secondary">{sport}</span>}
         <span className="block text-[11px] text-ink-muted">
           {t('coachDash.results', { count: row.resultCount })}
         </span>

@@ -207,3 +207,18 @@ export function clearSkipped(testDays: StoredTestDay[], athleteIds: ReadonlySet<
     return skipped.length === (day.skipped ?? []).length ? day : { ...day, skipped }
   })
 }
+
+/** Alle Testtage eines Datums, an denen diese Station steht. */
+export function testDaysFor(testDays: StoredTestDay[], day: string, testSlug: string): StoredTestDay[] {
+  return testDays.filter((d) => d.plannedOn === day && d.testSlugs.includes(testSlug))
+}
+
+/**
+ * Der gemeinte Testtag. Zwei Gruppen können am selben Tag dieselbe Station
+ * haben (Vormittag Judo, Nachmittag Lauf): dann entscheidet die Kennung, sonst
+ * stünden beim zweiten Testtag die Teilnehmer und Bedingungen des ersten.
+ */
+export function testDayFor(testDays: StoredTestDay[], day: string, testSlug: string, wantedId?: string | null): StoredTestDay | undefined {
+  const matches = testDaysFor(testDays, day, testSlug)
+  return matches.find((d) => d.id === wantedId) ?? matches[0]
+}

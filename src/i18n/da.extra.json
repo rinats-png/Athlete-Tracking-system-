@@ -656,7 +656,23 @@
       "done_one": "{{count}} atlet tilføjet.",
       "done_other": "{{count}} atleter tilføjet."
     },
-    "importTarget": "Importér for"
+    "importTarget": "Importér for",
+    "filter": {
+      "search": "Søg atleter",
+      "sport": "Sportsgren",
+      "allSports": "Alle sportsgrene",
+      "noSport": "Uden sportsgren",
+      "shown": "Viser {{shown}} af {{total}}",
+      "none": "Ingen passer til søgningen.",
+      "more": "Vis {{count}} mere",
+      "onlyShown": "Vælg kun de viste",
+      "removeShown": "Fravælg de viste",
+      "showNames": "Vis navne",
+      "hideNames": "Skjul navne",
+      "people_one": "{{count}} person",
+      "people_other": "{{count}} personer",
+      "mixedAxes": "Udvalget omfatter forskellige sportsgrene, så der sammenlignes på de generelle akser."
+    }
   },
   "profile": {
     "title": "Profil",

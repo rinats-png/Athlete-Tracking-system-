@@ -17,6 +17,15 @@ Stand: 22. Dezember 2026
 | `npm audit`: Zweig `sp-a11y` senkt auf 4 mittlere Befunde (wird eingefügt) | Entwicklung (läuft) |
 | 12 Entscheidungen in `docs/sprint/ENTSCHEIDUNGEN-OFFEN.md` | Betreiber |
 | Zeitpläne (Berichte, Monatslauf) sind angelegt, aber noch nie ausgelöst worden | erster Lauf |
+## Stand 22.12. — Gruppen und grosse Teams (AP-12, AP-18)
+
+Gebaut, nicht unabhängig abgenommen: Suche und Sportartfilter in den Trainerlisten, Blättern, Gruppenbericht je Sportart, richtiger Testtag bei zwei Terminen am selben Datum. Prüffälle `tests/gruppen-ui.spec.ts`. Offen:
+
+| Was | Wartet auf |
+|---|---|
+| Benannte Gruppen und Vereinsverwaltung: nur Entwurf (`docs/sprint/OFFEN-VEREINE.md`) | Betreiber |
+| 250 Athleten auf gedrosseltem Gerät: Tippen im Testtag und Gruppentest noch rund 0,2 s je Zeichen (Speichern des ganzen Bestands, Seitenaufbau) | eigener Auftrag |
+| Zwölf Wochen Nutzung, Offline-Kaltstart und Wiederanmeldung über die Oberfläche (Rest von AP-18) | eigener Auftrag |
 ## Stand 22.12. — Quellentexte bereinigt
 
 Unbelegte Zahlenanker und überholte Aussagen entfernt. Was eine Entscheidung braucht: [sprint/OFFEN-PROTOKOLLE.md](sprint/OFFEN-PROTOKOLLE.md).
