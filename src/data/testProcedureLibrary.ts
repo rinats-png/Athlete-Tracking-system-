@@ -996,7 +996,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     ],
     timeSpec: bi("Stufen etwa 1 min.", "Levels approx. 1 min."),
     distanceSpec: bi("20 m.", "20 m."),
-    scoring: bi("Stufe/Shuttle/Distanz, optional VO2-Schätzung.", "Level/shuttle/distance, optional VO2 estimate."),
+    scoring: bi("Gewertet wird die zuletzt ganz gelaufene Stufe. Shuttles und Distanz zusätzlich notieren, VO2-Schätzung freiwillig.", "The last fully completed level counts. Also note shuttles and distance; VO2 estimate optional."),
   },
   hyrox_simulation: {
     prepare: [],
@@ -1074,7 +1074,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     goal: bi("Anaerobe Arbeitskapazität, Sprint, Zug, Seitbewegung und Lasttransport.", "Anaerobic work capacity, sprint, pull, lateral movement and load carrying."),
     setup: bi("25-m-Bahn, Schlitten, Kettlebells/Lasten gemäß AFT.", "25-m lane, sled, kettlebells/loads according to AFT."),
     steps: [
-      bi("Sprint hin/zurück.", "Sprint there/back."),
+      bi("Start in Bauchlage, dann Sprint hin und zurück. An der 25-m-Linie mit Fuss und Hand umkehren.", "Start lying face down, then sprint there and back. Turn at the 25 m line with a foot and a hand touching it."),
       bi("Schlitten ziehen.", "Drag the sled."),
       bi("Seitliche Nachstellschritte, ohne die Füsse zu kreuzen oder zusammenzuführen.", "Lateral shuffle without crossing the feet or bringing them together."),
       bi("Kettlebells tragen.", "Carry the kettlebells."),
@@ -1146,7 +1146,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     setup: bi("Hex/Trap Bar und offizielle Lasten.", "Hex/trap bar and official loads."),
     steps: [
       bi("Offiziellen AFT-MDL-Aufbau verwenden.", "Use the official AFT MDL setup."),
-      bi("Drei aufeinanderfolgende gültige Wiederholungen mit gewählter Last absolvieren.", "Complete three consecutive valid repetitions with the chosen load."),
+      bi("Drei aufeinanderfolgende gültige Wiederholungen mit gewählter Last absolvieren. Höchstens zwei Wertungsversuche.", "Complete three consecutive valid repetitions with the chosen load. No more than two scored attempts."),
     ],
     abort: [bi("Ungültige Wiederholung oder medizinischer Abbruch.", "Invalid repetition or medical abort.")],
     standardise: [bi("Nur aktuelle offizielle AFT-Regeln verwenden.", "Use only current official AFT rules.")],

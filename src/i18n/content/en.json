@@ -6923,9 +6923,9 @@
     "en": "Levels approx. 1 min.",
     "de": "Stufen etwa 1 min."
   },
-  "Level/shuttle/distance, optional VO2 estimate.": {
-    "en": "Level/shuttle/distance, optional VO2 estimate.",
-    "de": "Stufe/Shuttle/Distanz, optional VO2-Schätzung."
+  "The last fully completed level counts. Also note shuttles and distance; VO2 estimate optional.": {
+    "en": "The last fully completed level counts. Also note shuttles and distance; VO2 estimate optional.",
+    "de": "Gewertet wird die zuletzt ganz gelaufene Stufe. Shuttles und Distanz zusätzlich notieren, VO2-Schätzung freiwillig."
   },
   "Overall performance in the standardized HYROX race format.": {
     "en": "Overall performance in the standardized HYROX race format.",
@@ -7059,9 +7059,9 @@
     "en": "25-m lane, sled, kettlebells/loads according to AFT.",
     "de": "25-m-Bahn, Schlitten, Kettlebells/Lasten gemäß AFT."
   },
-  "Sprint there/back.": {
-    "en": "Sprint there/back.",
-    "de": "Sprint hin/zurück."
+  "Start lying face down, then sprint there and back. Turn at the 25 m line with a foot and a hand touching it.": {
+    "en": "Start lying face down, then sprint there and back. Turn at the 25 m line with a foot and a hand touching it.",
+    "de": "Start in Bauchlage, dann Sprint hin und zurück. An der 25-m-Linie mit Fuss und Hand umkehren."
   },
   "Drag the sled.": {
     "en": "Drag the sled.",
@@ -7187,9 +7187,9 @@
     "en": "Use the official AFT MDL setup.",
     "de": "Offiziellen AFT-MDL-Aufbau verwenden."
   },
-  "Complete three consecutive valid repetitions with the chosen load.": {
-    "en": "Complete three consecutive valid repetitions with the chosen load.",
-    "de": "Drei aufeinanderfolgende gültige Wiederholungen mit gewählter Last absolvieren."
+  "Complete three consecutive valid repetitions with the chosen load. No more than two scored attempts.": {
+    "en": "Complete three consecutive valid repetitions with the chosen load. No more than two scored attempts.",
+    "de": "Drei aufeinanderfolgende gültige Wiederholungen mit gewählter Last absolvieren. Höchstens zwei Wertungsversuche."
   },
   "Invalid repetition or medical abort.": {
     "en": "Invalid repetition or medical abort.",
