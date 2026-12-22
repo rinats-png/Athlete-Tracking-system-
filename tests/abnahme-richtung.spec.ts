@@ -39,7 +39,6 @@ test.describe('A04 Fachlogik', () => {
   })
 
   test('Schätzfehler der Critical-Speed-Anpassung ist nicht «mehr ist besser»', () => {
-    test.fail(true, 'Mangel A04-5: cs_see_m (Standardschätzfehler in Metern) erbt «higher_is_better» vom Test')
     expect(directionOf('critical_speed_run', 'cs_see_m')).not.toBe('higher_is_better')
   })
 
