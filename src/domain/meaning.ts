@@ -1,14 +1,13 @@
 import { getTest } from '@/data/testCatalog'
 import { directionOf } from '@/data/metricDirection'
 import { procedureFor } from '@/data/testProcedure'
-import { REFERENCE_VERSION } from '@/data/referenceModel'
 import { disciplineById } from '@/data/sportProfiles'
 import { changeReport } from '@/domain/change'
 import { referencesForTest } from '@/domain/testModel'
 import { nextTests } from '@/domain/nextTest'
 import type { NextTestInput, NextTestSuggestion } from '@/domain/nextTest'
 import type { Rating } from '@/domain/rating'
-import { isModelPercentile, referenceStampOf, type RatingContext } from '@/domain/referenceSelection'
+import { isModelPercentile, referenceStampStatus, type RatingContext } from '@/domain/referenceSelection'
 import { formatDuration, formatNumber } from '@/lib/format'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { AppLocale } from '@/i18n/locales'
@@ -110,15 +109,14 @@ export function nextStep(input: NextTestInput, currentSlug: string): NextTestSug
 export type Reclassification = 'recalculated' | 'withdrawn' | null
 
 /**
- * Gilt noch die Regel, nach der beim Speichern eingeordnet wurde? Ohne
- * Stempel (Altbestand) lässt sich das nicht sagen — dann kein Hinweis.
+ * Gilt noch die Regel, nach der beim Speichern eingeordnet wurde?
+ * «Zurückgezogen» heisst: die Regel gibt es nicht mehr. Passt sie nur nicht
+ * mehr zum geänderten Profil, ist die Einordnung neu berechnet. Ohne Stempel
+ * (Altbestand) lässt sich nichts sagen — dann kein Hinweis.
  */
 export function reclassification(result: StoredResult, context: RatingContext): Reclassification {
-  const stamp = result.reference
-  if (!stamp) return null
-  const now = referenceStampOf(result, context)
-  if (!now) return 'withdrawn'
-  return now.ruleId !== stamp.ruleId || stamp.referenceVersion !== REFERENCE_VERSION ? 'recalculated' : null
+  const status = referenceStampStatus(result, context)
+  return status === 'current' ? null : status
 }
 
 /**
