@@ -3,6 +3,7 @@ import type { StoredResult } from '@/lib/store/localStore'
 import type { ScoringDirection } from '@/types/domain'
 import { ageClass, type AgeClass } from './ageClass'
 import { ADULT_AGE } from './consent'
+import { atMeasurementAge } from './measurementAge'
 
 /**
  * Community-Kohortenvergleich (E12) — nur die Regeln, noch kein Vergleich.
@@ -30,7 +31,7 @@ import { ADULT_AGE } from './consent'
 export type CohortSource = Pick<
   StoredResult,
   'testSlug' | 'performedAt' | 'values' | 'metrics' | 'ageYears' | 'sex' | 'protocol'
->
+> & Partial<Pick<StoredResult, 'bodyWeightKg'>>
 
 /** Ein de-identifizierter Beitrag zu einer Kohorte. */
 export interface CohortRecord {
@@ -84,6 +85,8 @@ export function cohortContribution(
   result: CohortSource,
   metricKey: string,
   consent: boolean,
+  /** Geburtsdatum, falls bekannt: dann zählt das Alter am Messdatum, nicht das gespeicherte. */
+  birthDate: string | null = null,
 ): CohortContribution {
   if (!consent) return { ok: false, reason: 'no_consent' }
   const spec = protocolSpecFor(result.testSlug)
@@ -95,12 +98,13 @@ export function cohortContribution(
   if ((result.protocol?.deviation ?? '').trim() || (result.protocol?.abortReason ?? '').trim()) {
     return { ok: false, reason: 'protocol_deviation' }
   }
-  const value = result.metrics?.[metricKey] ?? result.values?.[metricKey]
+  const seen = atMeasurementAge(result, birthDate)
+  const value = seen.metrics?.[metricKey] ?? seen.values?.[metricKey]
   if (value == null || !Number.isFinite(value)) return { ok: false, reason: 'no_value' }
   if (!result.sex) return { ok: false, reason: 'sex_unknown' }
-  const band = ageClass(result.ageYears)
-  if (result.ageYears == null || !band) return { ok: false, reason: 'age_unknown' }
-  if (result.ageYears < ADULT_AGE) return { ok: false, reason: 'minor' }
+  const band = ageClass(seen.ageYears)
+  if (seen.ageYears == null || !band) return { ok: false, reason: 'age_unknown' }
+  if (seen.ageYears < ADULT_AGE) return { ok: false, reason: 'minor' }
   const year = new Date(result.performedAt).getUTCFullYear()
   if (!Number.isFinite(year)) return { ok: false, reason: 'no_value' }
   return {

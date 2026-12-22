@@ -7,6 +7,7 @@ import { deriveMetrics, primaryValue } from '@/lib/metrics/derive'
 import { exportAthlete, importAthlete } from '@/lib/store/handover'
 import type { HandoverOutcome } from '@/lib/store/handover'
 import { getTest } from '@/data/testCatalog'
+import { athleteAtMeasurementAge } from '@/domain/measurementAge'
 import { ageAt, ratingContextOf, referenceStampOf } from '@/domain/referenceSelection'
 import { clearSkipped } from '@/domain/testDay'
 import { diaryKindOf, type ActiveWorkout } from '@/domain/activeWorkout'
@@ -668,15 +669,20 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
   const active =
     store.athletes.find((a) => a.id === store.activeAthleteId) ?? store.athletes[0]
 
+  // Was die Ansichten sehen: Alter und altersabhängige Kennzahlen am
+  // Messdatum. Schreiben, Abgleich und Export nehmen weiter den Bestand.
+  const athletesView = useMemo(() => store.athletes.map(athleteAtMeasurementAge), [store.athletes])
+  const activeView = athleteAtMeasurementAge(active)
+
   const data: AthleteData = useMemo(
     () => ({
       branding: store.branding,
       profile: active.profile,
       biometrics: active.biometrics,
       assessments: active.assessments,
-      results: active.results,
+      results: activeView.results,
     }),
-    [store.branding, active],
+    [store.branding, active, activeView],
   )
 
   /**
@@ -834,7 +840,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       data,
       role: store.role,
       setRole: (role) => commitStore({ ...latest(), role }),
-      athletes: store.athletes,
+      athletes: athletesView,
       activeAthleteId: active.id,
       switchAthlete: (id) => {
         if (store.athletes.some((a) => a.id === id)) {
@@ -1630,7 +1636,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       },
       storageBlocked,
     }),
-    [mode, data, store, active.id, active.focuses, initial.report, recordResult, commitAthlete, commitFocuses, commitStore, syncTarget, storageBlocked, loadReport, recoveredAt],
+    [mode, data, store, athletesView, active.id, active.focuses, initial.report, recordResult, commitAthlete, commitFocuses, commitStore, syncTarget, storageBlocked, loadReport, recoveredAt],
   )
 
   // Die Zählung hängt an den Aktionen, nicht an den Bildschirmen — siehe

@@ -1085,7 +1085,10 @@
     "withdrawn": "Den daværende referanseregelen (referansestand {{version}}) brukes ikke lenger. Det som står her, følger dagens stand ({{current}}). Måleverdien din er uendret.",
     "formerGroup": "Den gang sammenlignet med: {{group}}.",
     "formerRating": "Vurderingen den gang: {{rating}}.",
-    "targetLineClose": "For «{{level}}» krever denne referansen {{value}}. Avstanden til verdien din er mindre enn den viste nøyaktigheten."
+    "targetLineClose": "For «{{level}}» krever denne referansen {{value}}. Avstanden til verdien din er mindre enn den viste nøyaktigheten.",
+    "ageRecalculated": "{{metric}}: beregnet på nytt med alderen på måledatoen ({{age}} år). Lagret verdi er {{value}}.",
+    "ageAdded": "{{metric}}: beregnet med alderen på måledatoen ({{age}} år). Det fantes ingen verdi da det ble lagret.",
+    "ageNoEstimate": "{{metric}}: det finnes ikke noe estimat for alderen på måledatoen ({{age}} år). Lagret verdi er {{value}}."
   },
   "reminders": {
     "eyebrow": "Historikk",

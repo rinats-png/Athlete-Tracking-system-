@@ -1085,7 +1085,10 @@
     "withdrawn": "La regla de referencia de entonces (versión de referencias {{version}}) ya no se utiliza. Lo que ves aquí sigue la versión actual ({{current}}). Tu valor medido no ha cambiado.",
     "formerGroup": "Entonces se comparó con: {{group}}.",
     "formerRating": "Valoración de entonces: {{rating}}.",
-    "targetLineClose": "Para «{{level}}» esta referencia exige {{value}}. La distancia a tu valor es menor que la precisión mostrada."
+    "targetLineClose": "Para «{{level}}» esta referencia exige {{value}}. La distancia a tu valor es menor que la precisión mostrada.",
+    "ageRecalculated": "{{metric}}: recalculado con la edad en la fecha de la medición ({{age}} años). El valor guardado es {{value}}.",
+    "ageAdded": "{{metric}}: calculado con la edad en la fecha de la medición ({{age}} años). Al guardar no había ningún valor.",
+    "ageNoEstimate": "{{metric}}: no hay estimación para la edad en la fecha de la medición ({{age}} años). El valor guardado es {{value}}."
   },
   "reminders": {
     "eyebrow": "Historial",

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import type { StoredResult } from '@/lib/store/localStore'
+import type { AsStored } from '@/domain/measurementAge'
 import { ArrowLeft, ArrowRight, CalendarClock, Camera, FileText, Play, Trash2 } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
@@ -153,6 +154,7 @@ export function ResultScreen() {
                   ))}
               </dl>
             )}
+            <AgeNote result={result} />
             {result.notes && <p className="mt-3 text-[12px] text-ink-secondary">{t('result.note')}: {result.notes}</p>}
             {isOutdatedProtocol(result) ? (
               <p className="mt-3 rounded-[var(--radius-sm)] bg-accent-quiet px-3 py-2 text-[12px] leading-relaxed" data-testid="protocol-outdated">
@@ -760,4 +762,22 @@ function ProtocolLine({ protocol, documented }: { protocol: StoredResult['protoc
       )}
     </div>
   )
+}
+
+/** Nennt, was nach nachgetragener oder korrigierter Geburtsangabe neu gerechnet ist — der Bestand bleibt. */
+function AgeNote({ result }: { result: StoredResult & { asStored?: AsStored } }) {
+  const { t } = useTranslation()
+  const locale = useLocale()
+  const stored = result.asStored
+  if (!stored) return null
+  const changed = Object.keys({ ...stored.metrics, ...result.metrics }).filter((key) => stored.metrics[key] !== result.metrics[key])
+  return changed.map((key) => (
+    <p key={key} className="mt-3 text-[12px] leading-relaxed text-ink-secondary" data-testid="age-recalculated">
+      {t(`result.${stored.metrics[key] == null ? 'ageAdded' : result.metrics[key] == null ? 'ageNoEstimate' : 'ageRecalculated'}`, {
+        metric: t(`metrics.${key}`),
+        age: result.ageYears,
+        value: stored.metrics[key] == null ? '' : formatNumber(stored.metrics[key], locale, 2),
+      })}
+    </p>
+  ))
 }
