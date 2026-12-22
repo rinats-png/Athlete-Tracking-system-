@@ -1965,7 +1965,7 @@
   "4 markers, tape measure, stopwatch": "4 markeringer, målebånd, stopur",
   "30-15 Intermittent Fitness Test": "30-15 Intermittent Fitness Test",
   "30-15 IFT": "30-15 IFT",
-  "30 seconds of shuttle running, 15 seconds of rest, at increasing speed. The result is the final speed; an estimated VO2max follows from it (error about ±5 ml/kg/min).": "30 sekunders pendulløb, 15 sekunders pause, med stigende tempo. Resultatet er sluthastigheden; ud fra den følger en estimeret VO2max (fejl ca. ±5 ml/kg/min).",
+  "30 seconds of shuttle running, 15 seconds of rest, at increasing speed. The result is the final speed; an estimated VO2max follows from it. Compared with a lab measurement it can be off by about ±5 ml/kg/min; this is not the measurement error between two test days.": "30 sekunders pendulløb, 15 sekunders pause, med stigende tempo. Resultatet er sluthastigheden; ud fra den følger en estimeret VO2max. Sammenlignet med en laboratoriemåling kan den ramme ca. ±5 ml/kg/min ved siden af; det er ikke målefejlen mellem to testdage.",
   "Shuttle run over 40 m to an audio signal: 30 s running, 15 s walking. Start at 8 km/h, each stage 0.5 km/h faster. The result is the speed of the last completed stage.": "Pendulløb over 40 m efter lydsignal: 30 s løb, 15 s gang. Start ved 8 km/h, hvert trin 0.5 km/h hurtigere. Resultatet er hastigheden på det sidste fuldt gennemførte trin.",
   "40 m marked course, audio protocol": "40 m afmærket bane, lydprotokol",
   "Talk test (first threshold)": "Talk-test (første tærskel)",

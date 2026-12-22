@@ -1965,7 +1965,7 @@
   "4 markers, tape measure, stopwatch": "4 marques, mètre ruban, chronomètre",
   "30-15 Intermittent Fitness Test": "30-15 Intermittent Fitness Test",
   "30-15 IFT": "30-15 IFT",
-  "30 seconds of shuttle running, 15 seconds of rest, at increasing speed. The result is the final speed; an estimated VO2max follows from it (error about ±5 ml/kg/min).": "30 secondes de course navette, 15 secondes de pause, à vitesse croissante. Le résultat est la vitesse finale ; on en déduit une VO2max estimée (erreur d'environ ±5 ml/kg/min).",
+  "30 seconds of shuttle running, 15 seconds of rest, at increasing speed. The result is the final speed; an estimated VO2max follows from it. Compared with a lab measurement it can be off by about ±5 ml/kg/min; this is not the measurement error between two test days.": "30 secondes de course navette, 15 secondes de pause, à vitesse croissante. Le résultat est la vitesse finale ; on en déduit une VO2max estimée. Comparée à une mesure en laboratoire, elle peut s’écarter d’environ ±5 ml/kg/min ; ce n’est pas l’erreur de mesure entre deux jours de test.",
   "Shuttle run over 40 m to an audio signal: 30 s running, 15 s walking. Start at 8 km/h, each stage 0.5 km/h faster. The result is the speed of the last completed stage.": "Course navette sur 40 m au signal sonore : 30 s de course, 15 s de marche. Départ à 8 km/h, chaque palier 0.5 km/h plus rapide. Le résultat est la vitesse du dernier palier entièrement couru.",
   "40 m marked course, audio protocol": "Parcours balisé de 40 m, protocole audio",
   "Talk test (first threshold)": "Talk test (premier seuil)",

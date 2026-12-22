@@ -1994,7 +1994,7 @@
       "largestShare": "Største tidsandel: {{station}} — en beskrivelse, endnu ikke et fund.",
       "share": "{{pct}} % af den samlede tid",
       "vsMedian": "din median {{median}}, {{delta}} %",
-      "method": "Medianen stammer fra dine tidligere simuleringer. En vurdering gives fra fire tidligere simuleringer: så er det kendt, hvor meget en station svinger hos dig fra gang til gang (× 1,96·√2, mindst 3 %)."
+      "method": "Medianen stammer fra dine tidligere simuleringer. En vurdering gives fra fire tidligere simuleringer: så er det kendt, hvor meget en station svinger hos dig fra gang til gang (× 1,96·√2, mindst 3 %). Denne tærskel er appens eget valg."
     },
     "combat": {
       "title": "Kampsportsrunder",
@@ -4378,7 +4378,8 @@
       "So": "Søn"
     },
     "retest": "Retest til sidst",
-    "errorNote": "Målefejl (endnu uden kilde; indtil da ingen vurdering \"bedre/dårligere\"):",
+    "errorNote": "Det kan forvrænge resultatet:",
+    "noTypicalError": "Der findes ingen dokumenteret målefejl for denne test.",
     "rules": "Regler bag planen",
     "rulesNote": "Hver dosis skal ligge inden for disse metoderegler – også efter hver justering. Alle regler afventer stadig faglig gennemgang.",
     "cutoff": "Stop når",

@@ -162,6 +162,7 @@ export function ProgramDetailScreen() {
               <p className="font-semibold">{SEED_TEST_TO_SLUG[x.test_id] ? <Link to={`/tests/${SEED_TEST_TO_SLUG[x.test_id]}/details`} className="text-accent-text underline underline-offset-2" data-testid={`prog-test-${x.test_id}`}>{x.name}</Link> : x.name}</p>
               <p className="text-[13px] text-ink-secondary">{x.protocol}</p>
               <p className="mt-1 text-[12px] text-ink-muted">{t('prog.errorNote')} {x.measurement_error_note}</p>
+              {!x.typical_error && <p className="mt-1 text-[12px] text-ink-muted">{t('prog.noTypicalError')}</p>}
               {x.typical_error && (
                 <p className="mt-1 text-[12px] text-ink-muted" data-testid={`prog-typical-${x.test_id}`}>
                   {t('prog.typicalError', { value: x.typical_error.value })}{' '}

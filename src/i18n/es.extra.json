@@ -1994,7 +1994,7 @@
       "largestShare": "Mayor proporción del tiempo: {{station}} — una descripción, aún no un hallazgo.",
       "share": "{{pct}} % del tiempo total",
       "vsMedian": "tu mediana {{median}}, {{delta}} %",
-      "method": "La mediana procede de tus simulaciones anteriores. Hay veredicto a partir de cuatro simulaciones anteriores: entonces se sabe cuánto varía en tu caso una estación de una vez a otra (× 1,96·√2, al menos 3 %)."
+      "method": "La mediana procede de tus simulaciones anteriores. Hay veredicto a partir de cuatro simulaciones anteriores: entonces se sabe cuánto varía en tu caso una estación de una vez a otra (× 1,96·√2, al menos 3 %). Este umbral es una decisión de la app."
     },
     "combat": {
       "title": "Asaltos de deportes de combate",
@@ -4378,7 +4378,8 @@
       "So": "Dom"
     },
     "retest": "Retest al final",
-    "errorNote": "Error de medición (aún sin fuente; hasta entonces, sin veredicto «mejor/peor»):",
+    "errorNote": "Lo que puede distorsionar el resultado:",
+    "noTypicalError": "Para este test no hay un error de medición documentado.",
     "rules": "Reglas detrás del plan",
     "rulesNote": "Cada dosis debe quedar dentro de estas reglas, también tras cada ajuste. Todas las reglas esperan aún revisión experta.",
     "cutoff": "Parar si",
