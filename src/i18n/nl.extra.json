@@ -2001,8 +2001,8 @@
       "actions": "eerste ronde {{fresh}} acties, laatste {{fatigued}}"
     },
     "verdict": {
-      "unknown_one": "{{count}} meting — voor een oordeel zijn er minstens zes nodig.",
-      "unknown_other": "{{count}} metingen — voor een oordeel zijn er minstens zes nodig.",
+      "unknown_one": "{{count}} meting — voor een oordeel zijn metingen op minstens zes verschillende dagen nodig.",
+      "unknown_other": "{{count}} metingen — voor een oordeel zijn metingen op minstens zes verschillende dagen nodig.",
       "within_noise": "Binnen je spreiding: eerder gebruikelijk {{baseline}} %, een verandering zou herkenbaar zijn vanaf {{detectable}} procentpunten.",
       "improved": "Beide meest recente waarden liggen meer dan {{detectable}} procentpunten boven je eerdere mediaan ({{baseline}} %).",
       "worsened": "Beide meest recente waarden liggen meer dan {{detectable}} procentpunten onder je eerdere mediaan ({{baseline}} %)."

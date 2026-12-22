@@ -2001,8 +2001,8 @@
       "actions": "första ronden {{fresh}} aktioner, sista {{fatigued}}"
     },
     "verdict": {
-      "unknown_one": "{{count}} mätning — en bedömning kräver minst sex.",
-      "unknown_other": "{{count}} mätningar — en bedömning kräver minst sex.",
+      "unknown_one": "{{count}} mätning — en bedömning kräver mätningar på minst sex olika dagar.",
+      "unknown_other": "{{count}} mätningar — en bedömning kräver mätningar på minst sex olika dagar.",
       "within_noise": "Inom din spridning: tidigare vanligt {{baseline}} %, en förändring vore urskiljbar från {{detectable}} procentenheter.",
       "improved": "Båda de senaste värdena ligger mer än {{detectable}} procentenheter över din tidigare median ({{baseline}} %).",
       "worsened": "Båda de senaste värdena ligger mer än {{detectable}} procentenheter under din tidigare median ({{baseline}} %)."

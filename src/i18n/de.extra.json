@@ -2001,8 +2001,8 @@
       "actions": "erste Runde {{fresh}} Aktionen, letzte {{fatigued}}"
     },
     "verdict": {
-      "unknown_one": "{{count}} Messung — für ein Urteil braucht es mindestens sechs.",
-      "unknown_other": "{{count}} Messungen — für ein Urteil braucht es mindestens sechs.",
+      "unknown_one": "{{count}} Messung — für ein Urteil braucht es Messungen an mindestens sechs verschiedenen Tagen.",
+      "unknown_other": "{{count}} Messungen — für ein Urteil braucht es Messungen an mindestens sechs verschiedenen Tagen.",
       "within_noise": "Innerhalb deiner Streuung: früher üblich {{baseline}} %, erkennbar wäre eine Veränderung ab {{detectable}} Prozentpunkten.",
       "improved": "Beide jüngsten Werte liegen mehr als {{detectable}} Prozentpunkte über deinem früheren Median ({{baseline}} %).",
       "worsened": "Beide jüngsten Werte liegen mehr als {{detectable}} Prozentpunkte unter deinem früheren Median ({{baseline}} %)."

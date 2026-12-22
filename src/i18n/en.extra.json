@@ -2001,8 +2001,8 @@
       "actions": "first round {{fresh}} actions, last {{fatigued}}"
     },
     "verdict": {
-      "unknown_one": "{{count}} measurement — a verdict needs at least six.",
-      "unknown_other": "{{count}} measurements — a verdict needs at least six.",
+      "unknown_one": "{{count}} measurement — a verdict needs measurements on at least six different days.",
+      "unknown_other": "{{count}} measurements — a verdict needs measurements on at least six different days.",
       "within_noise": "Within your variation: previously typical {{baseline}} %, a change would be detectable from {{detectable}} percentage points.",
       "improved": "Both most recent values are more than {{detectable}} percentage points above your earlier median ({{baseline}} %).",
       "worsened": "Both most recent values are more than {{detectable}} percentage points below your earlier median ({{baseline}} %)."

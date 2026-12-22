@@ -177,6 +177,12 @@ test.describe('Koppeltraining gegen die frische 5-km-Pace', () => {
     expect(durabilityPoints([five(-40), brick(-30, 5000), noted])).toHaveLength(1)
   })
 
+  test('ein abgebrochener 5-km-Lauf ist kein frischer Bezug', () => {
+    const aborted = { ...five(-2, 2000), protocol: { abortReason: 'pain' } } as unknown as StoredResult
+    const [p] = durabilityPoints([five(-10), aborted, brick(-1, 5000)])
+    expect(p.retentionPct).toBe(80)
+  })
+
   test('nur 5 km werden gegen 5 km gestellt', () => {
     expect(durabilityPoints([five(-10), brick(-1, 10000)])).toHaveLength(0)
     expect(durabilityPoints([five(-10), brick(-1, 5000)])).toHaveLength(1)

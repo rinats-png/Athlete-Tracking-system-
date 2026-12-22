@@ -2001,8 +2001,8 @@
       "actions": "première reprise {{fresh}} actions, dernière {{fatigued}}"
     },
     "verdict": {
-      "unknown_one": "{{count}} mesure — un verdict en demande au moins six.",
-      "unknown_other": "{{count}} mesures — un verdict en demande au moins six.",
+      "unknown_one": "{{count}} mesure — un verdict exige des mesures sur au moins six jours différents.",
+      "unknown_other": "{{count}} mesures — un verdict exige des mesures sur au moins six jours différents.",
       "within_noise": "Dans ta dispersion : auparavant habituellement {{baseline}} %, un changement serait perceptible à partir de {{detectable}} points de pourcentage.",
       "improved": "Les deux valeurs les plus récentes se situent plus de {{detectable}} points de pourcentage au-dessus de ta médiane antérieure ({{baseline}} %).",
       "worsened": "Les deux valeurs les plus récentes se situent plus de {{detectable}} points de pourcentage sous ta médiane antérieure ({{baseline}} %)."

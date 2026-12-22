@@ -2001,8 +2001,8 @@
       "actions": "primer asalto {{fresh}} acciones, último {{fatigued}}"
     },
     "verdict": {
-      "unknown_one": "{{count}} medición — para un veredicto hacen falta al menos seis.",
-      "unknown_other": "{{count}} mediciones — para un veredicto hacen falta al menos seis.",
+      "unknown_one": "{{count}} medición — para un veredicto hacen falta mediciones en al menos seis días distintos.",
+      "unknown_other": "{{count}} mediciones — para un veredicto hacen falta mediciones en al menos seis días distintos.",
       "within_noise": "Dentro de tu dispersión: antes lo habitual {{baseline}} %; un cambio sería reconocible a partir de {{detectable}} puntos porcentuales.",
       "improved": "Los dos valores más recientes están más de {{detectable}} puntos porcentuales por encima de tu mediana anterior ({{baseline}} %).",
       "worsened": "Los dos valores más recientes están más de {{detectable}} puntos porcentuales por debajo de tu mediana anterior ({{baseline}} %)."

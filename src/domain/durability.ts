@@ -127,7 +127,7 @@ export function durabilityPoints(results: StoredResult[]): DurabilityPoint[] {
   // Je Quelle nur, was unter den Vorgaben der jüngsten Messung entstand.
   const valid = DURABILITY_SOURCES.flatMap((slug) => comparableResults(sound, slug)).sort((a, b) => a.performedAt.localeCompare(b.performedAt))
   // Die frische Pace nicht nach Vorgaben filtern: eine Notiz am jüngsten Lauf nähme sonst alle früheren mit.
-  const fives = sound.filter((r) => r.testSlug === 'run_5k').sort((a, b) => a.performedAt.localeCompare(b.performedAt))
+  const fives = sound.filter((r) => r.testSlug === 'run_5k' && !r.protocol?.abortReason).sort((a, b) => a.performedAt.localeCompare(b.performedAt))
   const out: DurabilityPoint[] = []
   for (const r of valid) {
     const v = r.values
