@@ -81,6 +81,10 @@ Teststack wieder entfernt; der erste Lauf von T5, T5c und T3 noch mit ihr):
 - Rot: G15 (ohne die Migration 1 Lauf), in diesem Stand nicht geändert.
 - Nicht geprüft: eine gelöschte Person aus einer Sicherung zurückholen.
 
+**Stand `26c1cce9`, voller Satz (1 Lauf):** Bruchfälle und Regression mit RLS 56, 01 bis 22 39, alle grün. Gesundheit, altes Fenster, Kontowechsel und Zuordnung:
+47 grün, 5 übersprungen (brauchen die Weiche), rot E3, G15 und W4 wie bekannt. Die Migration `20261222150000` war anfangs eingespielt und wurde
+während der Regression entfernt.
+
 **Stand `92a348e4`, voller Satz:** Bruchfälle 46, Regression mit RLS 66, 01 bis 22 78, alle grün (je 2 Läufe). Gesundheit 1 Lauf: 20 grün, 2 übersprungen,
 rot G9, G15, W1, W2 (Anfrage 5), W4 und W7 wie erwartet.
 
