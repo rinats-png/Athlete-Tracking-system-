@@ -1,7 +1,8 @@
 import { Outlet, useLocation, useNavigate, useNavigationType } from 'react-router-dom'
+import { screenKeyFor } from '@/routes/screenKey'
 import { AppHeader } from '@/features/dashboard/AppHeader'
 import { BottomNav, dockItemsFor, dockKeyForPath, headerProfileFor, navItemsFor, navKeyForPath, pathForNavKey } from '@/features/dashboard/BottomNav'
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Fragment, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { loadExtra } from '@/i18n'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { useTranslation } from 'react-i18next'
@@ -77,7 +78,7 @@ export function AppShell() {
     void syncAccountRole()
   }, [])
   usePageTracking(pathname)
-  const { mode, storageBlocked, role, loadReport } = useAppData()
+  const { mode, storageBlocked, role, loadReport, activeAthleteId } = useAppData()
   const workout = useActiveWorkout()
   useForgottenWorkout()
   const [autoSaved, setAutoSaved] = useState(() => readAutoSaved() != null)
@@ -153,7 +154,9 @@ export function AppShell() {
           </Suspense>
         )}
         <AreaSwitch show={pathname === '/' || pathname === '/mehr'} />
-        <Outlet />
+        <Fragment key={screenKeyFor(pathname, role, activeAthleteId)}>
+          <Outlet />
+        </Fragment>
         {showWorkout && (
           <Suspense fallback={null}>
             <ActiveWorkoutBar workout={workout} />

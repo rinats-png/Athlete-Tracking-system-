@@ -151,6 +151,7 @@ function CompareRow({ e }: { e: ExerciseSummary }) {
             ? t(e.missing > 0 ? 'workout.summary.unknown' : 'workout.summary.same', { previous: `${formatNumber(e.previous.value, locale, 1)}${unit}`, count: e.missing })
             : t(`workout.summary.v.${verdict}`, { detectable: formatNumber(e.detectablePercent ?? 0, locale, 1) })}
         {e.metric === 'e1rm' && ` ${t('workout.summary.estimate')}`}
+        {e.noReserve && ` ${t('training.editor.noReserve')}.`}
       </p>
     </li>
   )

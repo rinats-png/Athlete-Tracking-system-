@@ -38,7 +38,7 @@ import { localDay } from '@/domain/diary'
 export function PhotoPanel() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { health, updateHealth } = useAppData()
+  const { health, updateHealth, activeAthleteId } = useAppData()
   const [open, setOpen] = useState(false)
 
   const days = useMemo(() => photoDays(health.photos), [health.photos])
@@ -61,11 +61,11 @@ export function PhotoPanel() {
         }
       />
       <div className="px-4 py-3">
-        {open && <PhotoForm onDone={() => setOpen(false)} />}
+        {open && <PhotoForm key={activeAthleteId} onDone={() => setOpen(false)} />}
 
         {days.length === 0 && !open && <p className="text-[13px] text-ink-secondary">{t('health.photos.empty')}</p>}
 
-        {posesUsed.length > 0 && <Compare poses={posesUsed} />}
+        {posesUsed.length > 0 && <Compare key={activeAthleteId} poses={posesUsed} />}
 
         {days.map((day) => (
           <div key={day} className="mt-4 border-t border-line pt-3 first:border-t-0" data-testid={`photo-day-${day}`}>
@@ -97,15 +97,21 @@ export function PhotoPanel() {
       </div>
     </Panel>
   )
+}
 
-  /**
+/**
    * Zwei Tage derselben Pose nebeneinander.
    *
    * Es steht NICHTS zwischen den Bildern — kein Pfeil, kein Delta, kein Wort.
    * Wer vergleicht, ist der Mensch davor.
    */
-  function Compare({ poses }: { poses: PhotoPose[] }) {
-    const [pose, setPose] = useState<PhotoPose>(poses[0])
+function Compare({ poses }: { poses: PhotoPose[] }) {
+  const { t } = useTranslation()
+  const locale = useLocale()
+  const { health } = useAppData()
+  const [chosen, setPose] = useState<PhotoPose>(poses[0])
+  // Das letzte Bild einer Pose gelöscht: zurück zur ersten vorhandenen.
+  const pose = poses.includes(chosen) ? chosen : poses[0]
     const forPose = health.photos.filter((p) => p.pose === pose).sort((a, b) => a.day.localeCompare(b.day))
     const [leftId, setLeftId] = useState('')
     const [rightId, setRightId] = useState('')
@@ -159,9 +165,12 @@ export function PhotoPanel() {
         </div>
       </div>
     )
-  }
+}
 
-  function PhotoForm({ onDone }: { onDone: () => void }) {
+/** Steht auf Modulebene, damit eine Änderung im Bestand Bild und Notiz nicht verwirft. */
+function PhotoForm({ onDone }: { onDone: () => void }) {
+  const { t } = useTranslation()
+  const { updateHealth } = useAppData()
     const [day, setDay] = useState(() => localDay())
     const [pose, setPose] = useState<PhotoPose>('frontRelaxed')
     const [note, setNote] = useState('')
@@ -262,5 +271,4 @@ export function PhotoPanel() {
         </div>
       </div>
     )
-  }
 }

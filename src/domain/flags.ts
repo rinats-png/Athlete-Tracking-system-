@@ -4,6 +4,7 @@ import { sameProtocol } from '@/domain/protocolMatch'
 import { assessQuality, isOutlier, type QualityPerson } from '@/domain/dataQuality'
 import { isPersonalBest } from '@/lib/scoring'
 import type { StoredResult } from '@/lib/store/localStore'
+import { lowEffortIsFine } from '@/domain/testEffort'
 
 /**
  * Automatische Markierungen je Ergebnis (§70, §71, §72).
@@ -96,7 +97,7 @@ export function flagsFor(result: StoredResult, history: StoredResult[], person?:
   }
 
   const rpe = result.values.rpe
-  if (typeof rpe === 'number' && rpe < SUBMAXIMAL_RPE) {
+  if (typeof rpe === 'number' && rpe < SUBMAXIMAL_RPE && !lowEffortIsFine(result.testSlug)) {
     flags.push({ kind: 'submaximal_effort', values: { rpe } })
   }
 
