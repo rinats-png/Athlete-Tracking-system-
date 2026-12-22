@@ -81,6 +81,22 @@ test.describe('Prüftor → berechneter Plan → Block (T04)', () => {
     await expect(page.getByTestId('gate-row-relative_strength')).toHaveAttribute('data-status', 'stale')
   })
 
+  test('erwachsen: die Griffkraft ist nur Orientierung, die Vorschau sagt, warum keine Einheit entsteht', async ({ page }) => {
+    // Ab 18 Jahren begründet Dodds et al. keine Stufe (referencesBase.ts, haltungDodds) und damit keine Lücke.
+    await ringerMitLuecke(page, { aktuell: true })
+    await page.evaluate(() => {
+      const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+      const born = new Date(data.athletes[0].profile.birthDate)
+      born.setUTCFullYear(born.getUTCFullYear() - 2)
+      data.athletes[0].profile.birthDate = born.toISOString().slice(0, 10)
+      localStorage.setItem('kydon.data.v1', JSON.stringify(data))
+    })
+    await page.goto('/plan/neu', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('plan-no-gap')).toContainText('keine Lücke')
+    await expect(page.locator('[data-testid^="plan-session-"]')).toHaveCount(0)
+    await expect(page.getByTestId('plan-adopt-button')).toBeDisabled()
+  })
+
   test('aktuelle Messungen öffnen das Tor; der Plan zielt auf die offene Lücke und wird als Block übernommen', async ({ page }) => {
     await ringerMitLuecke(page, { aktuell: true })
     await page.goto('/plan/pruefung', { waitUntil: 'domcontentloaded' })
