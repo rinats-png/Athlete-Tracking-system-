@@ -1,0 +1,66 @@
+import { expect, test, type Page } from '@playwright/test'
+import { openGuest } from './helpers'
+
+/** Befunde der Abnahme vom 22.12.2026: TE-1 (Einstieg erneut durchlaufen) und TE-3 (Peak Week beim Personenwechsel). Fiktive Daten. */
+
+const bestand = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!))
+
+test('TE-3: ein begonnener Wettkampf landet nach dem Personenwechsel nicht bei der anderen Person', async ({ page }) => {
+  await openGuest(page)
+  await page.evaluate(() => {
+    const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    store.role = 'coach'
+    store.athletes[0].name = 'Erste Person'
+    store.athletes[0].profile.birthDate = '1996-01-15'
+    store.athletes.push({ ...structuredClone(store.athletes[0]), id: 'zweite', name: 'Zweite Person', results: [], biometrics: [] })
+    localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+  })
+  await page.goto('/peakweek', { waitUntil: 'domcontentloaded' })
+  await page.getByRole('button', { name: 'Neuer Wettkampf' }).click()
+  await page.getByLabel('Name').fill('Herbstpokal')
+  await page.getByRole('button', { name: /Erste Person/ }).first().click()
+  await page.getByRole('option', { name: /Zweite Person/ }).click()
+  await expect(page.getByRole('button', { name: /Zweite Person/ }).first()).toBeVisible()
+  await expect(page.getByLabel('Name')).toHaveCount(0)
+  for (const a of (await bestand(page)).athletes) expect(a.peakWeeks ?? []).toEqual([])
+})
+
+const HEUTE = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60_000).toISOString().slice(0, 10)
+
+async function nochmalBisNachPerson(page: Page, gewicht?: string) {
+  await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  await page.getByRole('button', { name: 'Einstieg erneut durchlaufen' }).click()
+  await page.getByRole('button', { name: 'Weiter' }).click()
+  if (gewicht) await page.getByLabel(/Körpergewicht/).fill(gewicht)
+  await page.getByRole('button', { name: 'Weiter' }).click()
+  await expect(page.getByText('Schritt 3 von 6')).toBeVisible()
+}
+
+async function mitMessungen(page: Page, messungen: { measuredOn: string; bodyWeightKg: number; bodyFatPercent: number | null; restingHr: number | null }[]) {
+  await openGuest(page)
+  await page.evaluate((m) => {
+    const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    const a = store.athletes[0]
+    a.profile = { ...a.profile, sex: 'male', birthDate: '1996-01-15' }
+    a.biometrics = m.map((x, i) => ({ ...x, id: `b${i}`, createdAt: `${x.measuredOn}T06:00:00.000Z` }))
+    localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+  }, messungen)
+}
+const messungen = async (page: Page) =>
+  (await bestand(page)).athletes[0].biometrics.map((b: Record<string, unknown>) => [b.measuredOn, b.bodyWeightKg, b.bodyFatPercent, b.restingHr])
+
+test('TE-1: Einstieg ohne Änderung erneut durchlaufen lässt alle Messwerte stehen und erfindet keine neue', async ({ page }) => {
+  await mitMessungen(page, [{ measuredOn: HEUTE(), bodyWeightKg: 80, bodyFatPercent: 15, restingHr: 52 }])
+  await nochmalBisNachPerson(page)
+  expect(await messungen(page)).toEqual([[HEUTE(), 80, 15, 52]])
+
+  await mitMessungen(page, [{ measuredOn: '2026-01-05', bodyWeightKg: 78, bodyFatPercent: 14, restingHr: 50 }])
+  await nochmalBisNachPerson(page)
+  expect(await messungen(page)).toEqual([['2026-01-05', 78, 14, 50]])
+})
+
+test('TE-1: ein neu eingetragenes Gewicht zählt für heute und behält Körperfett und Ruhepuls von heute', async ({ page }) => {
+  await mitMessungen(page, [{ measuredOn: HEUTE(), bodyWeightKg: 80, bodyFatPercent: 15, restingHr: 52 }])
+  await nochmalBisNachPerson(page, '81')
+  expect(await messungen(page)).toEqual([[HEUTE(), 81, 15, 52]])
+})
