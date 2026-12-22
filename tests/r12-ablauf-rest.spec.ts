@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { openGuest } from './helpers'
+import { openGuest, profileEntry } from './helpers'
 import { bestand, messen, profilAngaben, profilOeffnen, tagebuchEintrag, ueberMehr } from './r12-ablauf-helfer'
 
 /**
@@ -26,7 +26,7 @@ test.describe('Sportmodul (E14)', () => {
     await ueberMehr(page, 'Analyse')
     await page.getByRole('link', { name: /Die Zahlen deiner Sportart/ }).click()
     await expect(page.getByText('Keine Sportart im Profil')).toBeVisible()
-    await expect(page.getByRole('link', { name: 'Profil' }).first()).toBeVisible()
+    await expect(page.locator('main').getByRole('link', { name: 'Profil' }).first()).toBeVisible()
 
     await sportWaehlen(page, 'Marathon')
     expect((await bestand(page)).athletes[0].profile.sportCategoryId).toBe('running')
@@ -50,7 +50,7 @@ test.describe('Sportmodul (E14)', () => {
 })
 
 async function zuFuel(page: Page) {
-  await page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('button', { name: 'Fuel' }).click()
+  await ueberMehr(page, 'Fuel')
   await expect(page).toHaveURL(/\/fuel$/)
 }
 
@@ -196,7 +196,7 @@ test.describe('Acht Sprachen (X01)', () => {
     for (const [code, name] of Object.entries(profilName)) {
       await wahl.selectOption(code)
       await expect(page.locator('html')).toHaveAttribute('lang', new RegExp(`^${code}`))
-      await expect(page.getByRole('navigation').getByRole('button', { name, exact: true }).first()).toBeVisible()
+      await expect(profileEntry(page)).toHaveAccessibleName(name)
     }
     // Eine Sprache bleibt nach dem Neuladen.
     await wahl.selectOption('en')
@@ -207,6 +207,6 @@ test.describe('Acht Sprachen (X01)', () => {
     expect((await bestand(page)).athletes[0].results).toHaveLength(1)
     await page.getByTestId('language-select').selectOption('de')
     await expect(page.locator('html')).toHaveAttribute('lang', /^de/)
-    await expect(page.getByRole('navigation').getByRole('button', { name: 'Profil', exact: true }).first()).toBeVisible()
+    await expect(profileEntry(page)).toHaveAccessibleName('Profil')
   })
 })

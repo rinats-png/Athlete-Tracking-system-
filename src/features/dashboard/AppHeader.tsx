@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { BrandMark } from '@/components/kydon/BrandMark'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { Search } from 'lucide-react'
+import { Search, User } from 'lucide-react'
 import { AthleteSwitcher } from '@/features/coach/AthleteSwitcher'
 import { NAV_ITEMS, type NavItem, type NavKey } from './BottomNav'
 import { ActionOrb } from '@/components/signature/ActionOrb'
@@ -24,12 +24,15 @@ export function AppHeader({
   active = 'athleteToday',
   onNavigate,
   items = NAV_ITEMS,
+  profile = null,
 }: {
   /** 'own' = eigener Bestand, mit dem Konto abgeglichen; 'demo' = mitgelieferter Beispielsatz. */
   mode: 'own' | 'demo'
   active?: NavKey
   onNavigate?: (key: NavKey) => void
   items?: readonly NavItem[]
+  /** Profil auf kleinen Bildschirmen, wenn das Dock keinen Platz dafür hat. */
+  profile?: { path: string; active: boolean } | null
 }) {
   const { t } = useTranslation()
   // Oben liegt die Kopfzeile durchsichtig über der Landschaft (Vorlage);
@@ -92,6 +95,21 @@ export function AppHeader({
             <Search size={20} aria-hidden />
           </Link>
           <AthleteSwitcher />
+          {profile && (
+            <Link
+              to={profile.path}
+              aria-label={t('nav.short.dockProfile')}
+              title={t('nav.short.dockProfile')}
+              aria-current={profile.active ? 'page' : undefined}
+              data-testid="header-profile"
+              className={cn(
+                'inline-flex size-11 shrink-0 items-center justify-center rounded-pill transition-colors lg:hidden',
+                profile.active ? 'bg-surface-raised text-ink shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-1)]' : 'text-ink-muted hover:text-ink',
+              )}
+            >
+              <User size={20} aria-hidden />
+            </Link>
+          )}
           {/* Ab lg die Schnellaktion der Kopfzeile; auf dem Telefon sitzt sie in der Leiste unten. */}
           <ActionOrb placement="header" />
           <span

@@ -52,9 +52,9 @@ test.describe('Fachlogik', () => {
 })
 
 test.describe('Navigation nach Rolle', () => {
-  test('Trainer und Athleten haben je fünf Bereiche, mit Trainingsbereich (Bau-Schalter) je sechs', () => {
+  test('Trainer haben fünf Bereiche, mit Trainingsbereich (Bau-Schalter) sechs; Athleten fünf', () => {
     expect(COACH_NAV_ITEMS.map((i) => i.key)).toEqual(['coachToday', 'coachAthletes', 'coachPlan', 'coachTest', 'coachTeam', 'coachMore'])
-    expect(NAV_ITEMS).toHaveLength(6)
+    expect(NAV_ITEMS).toHaveLength(5)
     // Ohne Bau-Schalter (hier: kein Vite-Umfeld) bleibt es bei den fünf der Doktrin.
     expect(navItemsFor('coach').map((i) => i.key)).toEqual(['coachToday', 'coachAthletes', 'coachTest', 'coachTeam', 'coachMore'])
     expect(navKeyForPath('/plan/zuweisen', 'coach', COACH_NAV_ITEMS)).toBe('coachPlan')
@@ -68,7 +68,7 @@ test.describe('Navigation nach Rolle', () => {
     expect(navKeyForPath('/trainer/team', 'coach')).toBe('coachTeam')
     expect(navKeyForPath('/mehr', 'coach')).toBe('coachMore')
     expect(navKeyForPath('/datenschutz', 'coach')).toBe('coachMore')
-    expect(navKeyForPath('/fuel', 'solo')).toBe('fuel')
+    expect(navKeyForPath('/fuel', 'solo')).toBe('athleteMore')
   })
 })
 

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
-import { openDemo, openGuest } from './helpers'
+import { openDemo, openGuest, profileEntry } from './helpers'
 
 /**
  * Das Designsystem «Performance OS».
@@ -221,15 +221,16 @@ async function floatingNav(page: import('@playwright/test').Page) {
 }
 
 test.describe('Schwebende Navigation', () => {
-  test('Dock nach Vorlage: Heute, Leistung, Plus, Ernährung, Profil — Plus in der Mitte, aktiver Eintrag markiert, Antippen wechselt', async ({ page }) => {
+  test('Dock nach Vorlage: Übersicht, Messen, Plus, Leistungsprofil, Entwickeln — Plus in der Mitte, aktiver Eintrag markiert, Antippen wechselt', async ({ page }) => {
     await openDemo(page)
     const nav = await floatingNav(page)
     test.skip(nav == null, 'ab lg trägt die Kopfzeile die Navigation')
 
     const buttons = nav!.getByRole('button')
     await expect(buttons).toHaveCount(5)
-    const names = await buttons.evaluateAll((els) => els.map((el) => el.querySelector('.sr-only')?.textContent ?? el.getAttribute('aria-label')))
-    expect(names).toEqual(['Heute', 'Leistung', 'Schnellaktionen öffnen', 'Fuel', 'Profil'])
+    const plan = ['preview', 'on'].includes(process.env.VITE_TRAINING_PLAN ?? '')
+    const names = await buttons.evaluateAll((els) => els.map((el) => (el.getAttribute('aria-label') ?? el.textContent ?? '').replace(/\u00ad/g, '')))
+    expect(names).toEqual(['Übersicht', 'Messen', 'Schnellaktionen öffnen', 'Leistungsprofil', plan ? 'Entwickeln' : 'Profil'])
     // Treffflächen mindestens 44 px und überlappungsfrei.
     const boxes = await buttons.evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return [r.left, r.right, r.width, r.height] }))
     for (const [, , w, h] of boxes) expect(Math.min(w, h)).toBeGreaterThanOrEqual(43.5)
@@ -239,14 +240,14 @@ test.describe('Schwebende Navigation', () => {
     const mid = (boxes[2][0] + boxes[2][1]) / 2
     expect(Math.abs(mid - (dock.x + dock.width / 2)), 'Plus sitzt mittig').toBeLessThan(6)
 
-    await expect(nav!.getByRole('button', { name: 'Heute' })).toHaveAttribute('aria-current', 'page')
-    await nav!.getByRole('button', { name: 'Profil' }).click()
+    await expect(nav!.getByRole('button', { name: 'Übersicht' })).toHaveAttribute('aria-current', 'page')
+    await profileEntry(page).click()
     await expect(page).toHaveURL(/\/profil$/)
-    await expect(nav!.getByRole('button', { name: 'Profil' })).toHaveAttribute('aria-current', 'page')
+    await expect(profileEntry(page)).toHaveAttribute('aria-current', 'page')
     // Vom Profil direkt zu allen weiteren Bereichen.
     await page.getByTestId('profile-more').getByRole('link').click()
     await expect(page).toHaveURL(/\/mehr$/)
-    await expect(nav!.getByRole('button', { name: 'Profil' }), 'Mehr gehört zum Profil').toHaveAttribute('aria-current', 'page')
+    await expect(profileEntry(page), 'Mehr gehört zum Profil').toHaveAttribute('aria-current', 'page')
   })
 
   test('was nicht mehr im Dock steht, bleibt erreichbar: Plus führt zur Diagnose, Mehr zu Plan, Tagebuch, Belastung, Gesundheit, Freigaben', async ({ page }) => {
@@ -256,7 +257,7 @@ test.describe('Schwebende Navigation', () => {
     await page.getByRole('button', { name: 'Schnellaktionen öffnen' }).click()
     await page.getByRole('button', { name: 'Test durchführen' }).click()
     await expect(page).toHaveURL(/\/diagnostik$/)
-    await expect(nav!.locator('[aria-current="page"]'), 'keine falsche Markierung auf fremden Seiten').toHaveCount(0)
+    await expect(nav!.locator('[aria-current="page"]'), 'Diagnostik gehört zu «Messen»').toHaveAttribute('data-testid', 'dock-athleteTest')
     await page.goto('/mehr', { waitUntil: 'domcontentloaded' })
     for (const to of ['/tagebuch', '/belastung', '/gesundheit', '/freigaben', '/diagnostik', '/tests']) {
       await expect(page.locator(`main a[href="${to}"]`), to).toHaveCount(1)
@@ -268,7 +269,7 @@ test.describe('Schwebende Navigation', () => {
     await openDemo(page)
     const nav = await floatingNav(page)
     test.skip(nav == null, 'ab lg trägt die Kopfzeile die Navigation')
-    await nav!.getByRole('button', { name: 'Leistung' }).click()
+    await nav!.getByRole('button', { name: 'Leistungsprofil' }).click()
     await expect(page).toHaveURL(/performance/, { timeout: 300 })
   })
 

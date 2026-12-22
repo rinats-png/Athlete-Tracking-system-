@@ -30,11 +30,11 @@
       "coachTest": "Test",
       "coachTeam": "Team",
       "coachMore": "Meer",
-      "athleteToday": "Vandaag",
-      "athletePerformance": "Prestatie",
-      "athleteTest": "Test",
+      "athleteToday": "Over­zicht",
+      "athletePerformance": "Presta­tie­profiel",
+      "athleteTest": "Meten",
       "athleteMore": "Meer",
-      "athletePlan": "Training",
+      "athletePlan": "Ont­wikke­len",
       "coachPlan": "Training",
       "dockDiary": "Dagboek",
       "dockLoad": "Belasting",
@@ -57,11 +57,11 @@
     "coachTest": "Test",
     "coachTeam": "Team",
     "coachMore": "Meer",
-    "athleteToday": "Vandaag",
-    "athletePerformance": "Prestatie",
-    "athleteTest": "Test",
+    "athleteToday": "Overzicht",
+    "athletePerformance": "Prestatieprofiel",
+    "athleteTest": "Meten",
     "athleteMore": "Meer",
-    "athletePlan": "Training",
+    "athletePlan": "Ontwikkelen",
     "coachPlan": "Training"
   },
   "actions": {
@@ -2151,6 +2151,30 @@
       "weekCountNoPlan": "{{done}} trainingen",
       "activeMinutes": "min actief deze week",
       "start": "Training starten"
+    },
+    "measure": {
+      "resume": {
+        "chip": "Open meting",
+        "title": "Meting voortzetten",
+        "progress": "{{done}} van {{total}} tests vastgelegd"
+      },
+      "retest": {
+        "chip": "Hertest nodig",
+        "sub": "Laatst gemeten op {{date}} · interval {{days}} dagen",
+        "go": "Opnieuw meten"
+      },
+      "state": {
+        "chip": "Je huidige stand",
+        "go": "Laatste resultaat bekijken"
+      },
+      "first": {
+        "chip": "Diagnostiek",
+        "title": "Kies je eerste test",
+        "sub": "Na de eerste meting zie je hier je stand."
+      }
+    },
+    "training": {
+      "title": "Training"
     }
   },
   "performance": {

@@ -2,21 +2,19 @@ import { expect, test } from '@playwright/test'
 import { openDemo } from './helpers'
 import { NAV_ITEMS, navKeyForPath } from '../src/features/dashboard/BottomNav'
 
-/** Fuel als eigener Bereich in der unteren Leiste. */
+/** Fuel und Ernährung liegen unter Mehr. */
 
-test('Fuel steht als vierter Bereich in der Leiste, vor Mehr', () => {
-  expect(NAV_ITEMS.map((i) => i.key)).toEqual(['athleteToday', 'athleteTest', 'athletePlan', 'athletePerformance', 'fuel', 'athleteMore'])
-})
-
-test('Fuel und Ernährung markieren denselben Reiter', () => {
-  expect(navKeyForPath('/fuel')).toBe('fuel')
-  expect(navKeyForPath('/ernaehrung')).toBe('fuel')
+test('Fuel und Ernährung gehören zu Mehr', () => {
+  expect(NAV_ITEMS.map((i) => i.key)).not.toContain('fuel')
+  expect(navKeyForPath('/fuel')).toBe('athleteMore')
+  expect(navKeyForPath('/ernaehrung')).toBe('athleteMore')
   expect(navKeyForPath('/tagebuch')).toBe('athleteMore')
 })
 
-test('Tippen auf «Fuel» öffnet den Bereich; von dort geht es zur Ernährung und zurück', async ({ page }) => {
+test('Mehr → «Fuel» öffnet den Bereich; von dort geht es zur Ernährung und zurück', async ({ page }) => {
   await openDemo(page)
-  await page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('button', { name: 'Fuel' }).click()
+  await page.goto('/mehr', { waitUntil: 'domcontentloaded' })
+  await page.locator('main a[href="/fuel"]').click()
   await expect(page).toHaveURL(/\/fuel$/)
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Fuel')
   await expect(page.getByTestId('fuel-supplements')).toBeVisible()

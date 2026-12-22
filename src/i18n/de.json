@@ -30,11 +30,11 @@
       "coachTest": "Test",
       "coachTeam": "Team",
       "coachMore": "Mehr",
-      "athleteToday": "Heute",
-      "athletePerformance": "Leistung",
-      "athleteTest": "Test",
+      "athleteToday": "Übersicht",
+      "athletePerformance": "Leistungs­profil",
+      "athleteTest": "Messen",
       "athleteMore": "Mehr",
-      "athletePlan": "Training",
+      "athletePlan": "Entwi­ckeln",
       "coachPlan": "Training",
       "dockDiary": "Tagebuch",
       "dockLoad": "Belastung",
@@ -57,11 +57,11 @@
     "coachTest": "Test",
     "coachTeam": "Team",
     "coachMore": "Mehr",
-    "athleteToday": "Heute",
-    "athletePerformance": "Leistung",
-    "athleteTest": "Test",
+    "athleteToday": "Übersicht",
+    "athletePerformance": "Leistungsprofil",
+    "athleteTest": "Messen",
     "athleteMore": "Mehr",
-    "athletePlan": "Training",
+    "athletePlan": "Entwickeln",
     "coachPlan": "Training"
   },
   "actions": {
@@ -2151,6 +2151,30 @@
       "weekCountNoPlan": "{{done}} Einheiten",
       "activeMinutes": "Min. aktiv diese Woche",
       "start": "Einheit starten"
+    },
+    "measure": {
+      "resume": {
+        "chip": "Offene Messung",
+        "title": "Messung fortsetzen",
+        "progress": "{{done}} von {{total}} Tests erfasst"
+      },
+      "retest": {
+        "chip": "Wiederholung fällig",
+        "sub": "Zuletzt gemessen am {{date}} · Abstand {{days}} Tage",
+        "go": "Wiederholung messen"
+      },
+      "state": {
+        "chip": "Dein aktueller Stand",
+        "go": "Letztes Ergebnis ansehen"
+      },
+      "first": {
+        "chip": "Diagnostik",
+        "title": "Ersten Test wählen",
+        "sub": "Nach der ersten Messung steht hier dein Stand."
+      }
+    },
+    "training": {
+      "title": "Training"
     }
   },
   "performance": {

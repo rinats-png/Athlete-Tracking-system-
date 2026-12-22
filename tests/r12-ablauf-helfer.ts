@@ -1,3 +1,4 @@
+import { profileEntry } from './helpers'
 import { expect, type Page } from '@playwright/test'
 
 /**
@@ -59,15 +60,15 @@ export async function mehrOeffnen(page: Page) {
   if (breit(page)) await nav.getByRole('button', { name: 'Mehr' }).click()
   else {
     // Ein Tipp auf den schon aktiven Reiter tut nichts (BottomNav): wer in
-    // einem Unterbereich von «Mehr» steht, geht erst über «Heute».
-    if ((await nav.getByRole('button', { name: 'Profil' }).getAttribute('aria-current')) === 'page') {
-      await nav.getByRole('button', { name: 'Heute' }).click()
+    // einem Unterbereich von «Mehr» steht, geht erst über die Startseite.
+    if ((await profileEntry(page).getAttribute('aria-current')) === 'page') {
+      await nav.getByRole('button', { name: /^(Heute|Übersicht)$/ }).click()
       // Erst weiter, wenn «Profil» nicht mehr aktiv ist — sonst verwirft die
       // Leiste den nächsten Tipp als Tipp auf den aktiven Reiter (R12.1b,
       // Tablet-Aussetzer unter Last).
-      await expect(nav.getByRole('button', { name: 'Profil' })).not.toHaveAttribute('aria-current', 'page')
+      await expect(profileEntry(page)).not.toHaveAttribute('aria-current', 'page')
     }
-    await nav.getByRole('button', { name: 'Profil' }).click()
+    await profileEntry(page).click()
     await page.waitForURL('**/profil')
     await page.getByTestId('profile-more').getByRole('link', { name: 'Mehr' }).click()
   }
@@ -84,14 +85,14 @@ export async function ueberMehr(page: Page, titel: string | RegExp) {
 export async function profilOeffnen(page: Page) {
   const nav = page.getByRole('navigation', { name: 'Hauptnavigation' })
   if (!breit(page)) {
-    if ((await nav.getByRole('button', { name: 'Profil' }).getAttribute('aria-current')) === 'page') {
-      await nav.getByRole('button', { name: 'Heute' }).click()
+    if ((await profileEntry(page).getAttribute('aria-current')) === 'page') {
+      await nav.getByRole('button', { name: /^(Heute|Übersicht)$/ }).click()
       // Erst weiter, wenn «Profil» nicht mehr aktiv ist — sonst verwirft die
       // Leiste den nächsten Tipp als Tipp auf den aktiven Reiter (R12.1b,
       // Tablet-Aussetzer unter Last).
-      await expect(nav.getByRole('button', { name: 'Profil' })).not.toHaveAttribute('aria-current', 'page')
+      await expect(profileEntry(page)).not.toHaveAttribute('aria-current', 'page')
     }
-    await nav.getByRole('button', { name: 'Profil' }).click()
+    await profileEntry(page).click()
     await page.waitForURL('**/profil')
     return
   }

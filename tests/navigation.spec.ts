@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { bottomBarBox, headerNavVisible, openDemo, openGuest } from './helpers'
+import { bottomBarBox, headerNavVisible, openDemo, openGuest, profileEntry } from './helpers'
 
 /**
  * Die Zusage lautet: die Navigation ist immer erreichbar. Diese Datei prüft
@@ -56,7 +56,7 @@ test.describe('Navigation dauerhaft erreichbar', () => {
       nav?.setAttribute('data-probe', 'original')
     })
 
-    for (const label of [/^Leistung$/, /^Fuel$/, /^Profil$/, /^Heute$/]) {
+    for (const label of [/^Leistungs\u00ad?profil$/, /^Messen$/, /^Übersicht$/]) {
       await page.getByRole('button', { name: label }).first().click()
       await page.waitForTimeout(150)
       const still = await page.evaluate(() => {
@@ -95,7 +95,7 @@ test.describe('Navigation dauerhaft erreichbar', () => {
 
   test('aktiver Eintrag folgt der Route und übersteht einen Reload', async ({ page }) => {
     await openDemo(page)
-    await page.getByRole('button', { name: /^Leistung$/ }).first().click()
+    await page.getByRole('button', { name: /^Leistungs\u00ad?profil$/ }).first().click()
     await expect(page).toHaveURL(/\/performance$/)
 
     await page.reload({ waitUntil: 'domcontentloaded' })
@@ -104,7 +104,7 @@ test.describe('Navigation dauerhaft erreichbar', () => {
         el.textContent?.trim(),
       ),
     )
-    expect(current.join(' ')).toMatch(/Leistung/i)
+    expect(current.join(' ').replace(/\u00ad/g, '')).toMatch(/Leistungsprofil/i)
   })
 
   test('aktiver Reiter führt zur Startseite des Bereichs, dort nach oben (R12.1b)', async ({ page }) => {
@@ -113,12 +113,12 @@ test.describe('Navigation dauerhaft erreichbar', () => {
 
     // Unterseite eines Bereichs: Profil ist markiert, der Tipp führt zum Profil.
     await page.goto('/tagebuch')
-    const profile = page.getByTestId('dock-dockProfile')
+    const profile = profileEntry(page)
     await expect(profile).toHaveAttribute('aria-current', 'page')
     await profile.click()
     await expect(page).toHaveURL(/\/profil$/)
 
-    // Verlauf gehört zu Leistung: der Tipp führt zu /performance.
+    // Verlauf gehört zum Leistungsprofil: der Tipp führt zu /performance.
     await page.goto('/verlauf')
     const perf = page.getByTestId('dock-athletePerformance')
     await expect(perf).toHaveAttribute('aria-current', 'page')
