@@ -1927,12 +1927,12 @@
       "2": "Anders"
     },
     "rugbyPosition": {
-      "front_row": "Erste Reihe (Pfeiler, Hakler)",
-      "second_row": "Zweite Reihe",
-      "back_row": "Dritte Reihe",
-      "half_backs": "Halbspieler",
-      "centres": "Innendreiviertel",
-      "back_three": "Aussendreiviertel und Schlussspieler"
+      "1": "Erste Reihe (Pfeiler, Hakler)",
+      "2": "Zweite Reihe",
+      "3": "Dritte Reihe",
+      "4": "Halbspieler",
+      "5": "Innendreiviertel",
+      "6": "Aussendreiviertel und Schlussspieler"
     },
     "lineRule": {
       "1": "Beide Füsse über die Linie",

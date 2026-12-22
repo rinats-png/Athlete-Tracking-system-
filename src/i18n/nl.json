@@ -1927,12 +1927,12 @@
       "2": "Anders"
     },
     "rugbyPosition": {
-      "front_row": "Eerste rij (props, hooker)",
-      "second_row": "Tweede rij",
-      "back_row": "Derde rij",
-      "half_backs": "Halfbacks (scrumhalf, flyhalf)",
-      "centres": "Centers",
-      "back_three": "Wings en fullback"
+      "1": "Eerste rij (props, hooker)",
+      "2": "Tweede rij",
+      "3": "Derde rij",
+      "4": "Halfbacks (scrumhalf, flyhalf)",
+      "5": "Centers",
+      "6": "Wings en fullback"
     },
     "lineRule": {
       "1": "Beide voeten over de lijn",

@@ -1927,12 +1927,12 @@
       "2": "Otra"
     },
     "rugbyPosition": {
-      "front_row": "Primera línea",
-      "second_row": "Segunda línea",
-      "back_row": "Tercera línea",
-      "half_backs": "Medios",
-      "centres": "Centros",
-      "back_three": "Alas y zaguero"
+      "1": "Primera línea",
+      "2": "Segunda línea",
+      "3": "Tercera línea",
+      "4": "Medios",
+      "5": "Centros",
+      "6": "Alas y zaguero"
     },
     "lineRule": {
       "1": "Los dos pies más allá de la línea",

@@ -1927,12 +1927,12 @@
       "2": "Other"
     },
     "rugbyPosition": {
-      "front_row": "Front row (props, hooker)",
-      "second_row": "Second row",
-      "back_row": "Back row",
-      "half_backs": "Half-backs",
-      "centres": "Centres",
-      "back_three": "Wings and full-back"
+      "1": "Front row (props, hooker)",
+      "2": "Second row",
+      "3": "Back row",
+      "4": "Half-backs",
+      "5": "Centres",
+      "6": "Wings and full-back"
     },
     "lineRule": {
       "1": "Both feet over the line",

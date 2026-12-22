@@ -1927,12 +1927,12 @@
       "2": "Annat"
     },
     "rugbyPosition": {
-      "front_row": "Första raden (props, hooker)",
-      "second_row": "Andra raden",
-      "back_row": "Tredje raden",
-      "half_backs": "Halvbackar",
-      "centres": "Centrar",
-      "back_three": "Wingar och fullback"
+      "1": "Första raden (props, hooker)",
+      "2": "Andra raden",
+      "3": "Tredje raden",
+      "4": "Halvbackar",
+      "5": "Centrar",
+      "6": "Wingar och fullback"
     },
     "lineRule": {
       "1": "Båda fötterna över linjen",

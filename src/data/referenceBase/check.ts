@@ -193,6 +193,8 @@ function pruefeAngaben(e: ReferenzEintrag, melde: (text: string) => void): void 
 
   const eigen = e.herkunft?.fundweise === 'eigene_auswertung'
   if (e.nutzung.art === 'gemeinfrei' && !eigen && !e.quelle.url) melde('gemeinfreie Veröffentlichung ohne Adresse')
+  // Eine Tabelle aus dem eigenen Ordner hat niemand veröffentlicht: Sie ist von KYDON gerechnet.
+  if (!eigen && /^docs\//.test(e.quelle.tabelle ?? '')) melde('Tabelle von KYDON, aber nicht als eigene Auswertung gekennzeichnet')
   if (eigen && e.nutzung.art === 'cc_by' && !e.quelle.doi) melde('eigene Auswertung unter CC BY ohne DOI des Datensatzes')
   if (eigen && !/KYDON[^.]*(gerechnet|ausgewertet)|(gerechnet|ausgewertet)[^.]*KYDON/.test(e.verfahren.protokollhinweis ?? '')) melde('eigene Auswertung, aber der Hinweis nennt sie nicht')
   if (eigen && e.n === null) melde('eigene Auswertung ohne Personenzahl')

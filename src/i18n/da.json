@@ -1927,12 +1927,12 @@
       "2": "Andet"
     },
     "rugbyPosition": {
-      "front_row": "Første række (props, hooker)",
-      "second_row": "Anden række",
-      "back_row": "Tredje række",
-      "half_backs": "Halvbacks",
-      "centres": "Centre",
-      "back_three": "Wings og fullback"
+      "1": "Første række (props, hooker)",
+      "2": "Anden række",
+      "3": "Tredje række",
+      "4": "Halvbacks",
+      "5": "Centre",
+      "6": "Wings og fullback"
     },
     "lineRule": {
       "1": "Begge fødder over linjen",

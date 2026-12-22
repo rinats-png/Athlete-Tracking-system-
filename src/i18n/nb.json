@@ -1927,12 +1927,12 @@
       "2": "Annet"
     },
     "rugbyPosition": {
-      "front_row": "Første rekke (props, hooker)",
-      "second_row": "Andre rekke",
-      "back_row": "Tredje rekke",
-      "half_backs": "Halvbacker",
-      "centres": "Sentere",
-      "back_three": "Vinger og fullback"
+      "1": "Første rekke (props, hooker)",
+      "2": "Andre rekke",
+      "3": "Tredje rekke",
+      "4": "Halvbacker",
+      "5": "Sentere",
+      "6": "Vinger og fullback"
     },
     "lineRule": {
       "1": "Begge føtter over linjen",
