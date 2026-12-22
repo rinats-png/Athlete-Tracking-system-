@@ -14,10 +14,10 @@ import { runInsights } from '../src/domain/insightEngine'
 import { journey } from '../src/domain/journey'
 import { answer } from '../src/domain/askKydon'
 import { recentChanges } from '../src/domain/performanceView'
-import { personalComparison } from '../src/domain/personalComparison'
+import { assessPerformance } from '../src/domain/performanceAssessment'
 import { weekReview } from '../src/domain/weekReview'
 import { yearReview } from '../src/domain/yearReview'
-import { isPersonalBest, deltaPercent, radarProfile } from '../src/lib/scoring'
+import { isPersonalBest, radarProfile } from '../src/lib/scoring'
 import { resultsToCsv } from '../src/lib/export/csv'
 import type { StoredAthlete, StoredResult } from '../src/lib/store/localStore'
 import { emptyData } from '../src/lib/store/schema'
@@ -86,8 +86,7 @@ test.describe('A03 Fachlogik: jede vergleichende Ausgabe', () => {
 
       expect(changeReport(all, neu)).toMatchObject({ verdict: 'first', previous: null, otherProtocol: 4 })
       expect(isPersonalBest(all, neu)).toBe(false)
-      expect(deltaPercent(all, neu)).toBeNull()
-      expect(personalComparison(all, neu)).toBeNull()
+      expect(assessPerformance(all, neu)).toMatchObject({ stage: 'first', count: 1, otherProtocol: 4, previous: null, observed: null, tendency: null })
       expect(comparableResults(all, slug).map((r) => r.id)).toEqual(['n'])
       expect(personalBests(all)[0]).toMatchObject({ attempts: 1, result: { id: 'n' } })
       expect(journey(all, [], asOf).filter((n) => n.kind === 'personal_best')).toEqual([])
@@ -95,7 +94,7 @@ test.describe('A03 Fachlogik: jede vergleichende Ausgabe', () => {
       expect(testTrend(all, slug).points).toBe(1)
       expect(baselineComparisons(all)).toEqual([])
       const data = { ...person('p', all), assessments: [] } as never
-      expect(compareAssessments(data, 'T1', 'T2')[0]).toMatchObject({ changePercent: null, verdict: null, otherProtocol: true })
+      expect(compareAssessments(data, 'T1', 'T2')[0]).toMatchObject({ changePercent: null, judged: null, otherProtocol: true })
       expect(yearReview(all, [], 2026)).toMatchObject({ changes: [], personalBests: 0, biggestGain: null })
       expect(coachProof([person('p', all)], asOf).athletes[0]).toMatchObject({ testsCompared: 0, gains: 0 })
       expect(flagsFor(neu, all).map((f) => f.kind)).not.toContain('personal_best')
@@ -126,7 +125,6 @@ test.describe('A03 Fachlogik: jede vergleichende Ausgabe', () => {
   })
 
   test('Athletenvergleich: keine Rangfolge über Verfahren hinweg', () => {
-    test.fail(true, 'Mangel A03-1: compareOnTest ordnet Handzeit, Lichtschranke und «ohne Angabe» in EINE Rangfolge')
     const at = (id: string, score: number, m: string | null) => person(id, [result(id, 'sprint_30m', '2026-03-01', score, m)])
     const gruppe = [at('gate', 4.5, 'light_gate'), at('hand', 4.1, 'hand_stopwatch'), at('alt', 4.0, null)]
     const c = compareOnTest('sprint_30m', gruppe)!
@@ -249,19 +247,18 @@ test.describe('A03 Oberfläche', () => {
   })
 
   test('Athletenvergleich: die Handzeit steht nicht als Rang 1 über den Lichtschrankenzeiten', async ({ page }) => {
-    test.fail(true, 'Mangel A03-1: /trainer/vergleich rankt über Verfahren hinweg (Handzeit = Rang 1, «Anteil am Besten»)')
     await seedCoach(page, GRUPPE)
     await page.goto('/trainer/vergleich', { waitUntil: 'domcontentloaded' })
     for (const n of ['Mara', 'Jonas', 'Timo']) await page.getByRole('checkbox', { name: n }).check()
     const zeilen = page.getByRole('main').locator('table').last().locator('tbody tr')
     await expect(zeilen.first()).toBeVisible()
     await shot(page, 'vergleich-gemischt')
-    await expect(zeilen.filter({ hasText: '4,1' })).toHaveCount(1)
-    await expect(zeilen.filter({ hasText: '4,1' })).not.toHaveText(/^\s*1\s*Jonas/, { timeout: 4000 })
+    // Jonas (Handzeit 4,1 s) steht ausserhalb der Rangfolge, und die Seite sagt es.
+    await expect(zeilen).toHaveText([/^\s*1\s*Mara/, /^\s*2\s*Timo/])
+    await expect(page.getByRole('main')).toContainText('Nicht im Rang, weil mit anderer oder nicht angegebener Messmethode')
   })
 
   test('Ergebnis im Trainermodus: Rang und Median nur innerhalb des Verfahrens', async ({ page }) => {
-    test.fail(true, 'Mangel A03-1: GroupStandingPanel nennt «Rang 2 von 3» und einen Median über Handzeit und Lichtschranke')
     await seedCoach(page, GRUPPE)
     await page.goto('/ergebnis/m', { waitUntil: 'domcontentloaded' })
     const rang = page.getByRole('main').getByText(/Rang \d+ von \d+/)

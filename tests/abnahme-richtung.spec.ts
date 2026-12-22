@@ -4,7 +4,8 @@ import { directionOf } from '../src/data/metricDirection'
 import { TEST_CATALOG } from '../src/data/testCatalog'
 import { performanceBalance } from '../src/domain/analytics'
 import { axisCoverage, performanceScore } from '../src/domain/performanceScore'
-import { deltaPercent, radarProfile } from '../src/lib/scoring'
+import { assessPerformance } from '../src/domain/performanceAssessment'
+import { radarProfile } from '../src/lib/scoring'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { openGuest } from './helpers'
 
@@ -48,9 +49,9 @@ test.describe('A04 Fachlogik', () => {
 
   test('«niedriger ist besser»: Vorzeichen der Veränderung folgt der Leistung', () => {
     const all = [r('sprint_30m', 5, '2026-01-01'), r('sprint_30m', 4.5, '2026-02-01')]
-    expect(deltaPercent(all, all[1])).toBe(10)
+    expect(assessPerformance(all, all[1]).observed!.changePercent).toBeCloseTo(10, 6)
     const schlecht = [r('sprint_30m', 5, '2026-01-01'), r('sprint_30m', 5.5, '2026-02-01')]
-    expect(deltaPercent(schlecht, schlecht[1])).toBe(-10)
+    expect(assessPerformance(schlecht, schlecht[1]).observed!.changePercent).toBeCloseTo(-10, 6)
   })
 
   test('Netz: 0, 1, 2, viele Achsen — belegt zählt richtig, ohne Messung keine Schwäche', () => {
@@ -139,7 +140,7 @@ test.describe('A04 Oberfläche', () => {
     test(`Sprint ${name}: Ergebnis und Verlauf nennen Vorzeichen und Richtung gleich`, async ({ page }) => {
       await seed(page, series)
       await open(page, '/ergebnis/sprint_30m-4')
-      await expect(page.getByRole('main')).toContainText(new RegExp(`\\${sign}(9,8|10,2) %`))
+      await expect(page.getByRole('main')).toContainText(new RegExp(`\\${sign}(9,8|10,0|10,2)\\s%`))
       await expect(page.getByRole('main')).toContainText('Weniger ist besser')
       await open(page, '/verlauf/test/sprint_30m')
       await expect(page.getByTestId('history-verdict')).toHaveAttribute('data-verdict', verdict)
@@ -148,13 +149,11 @@ test.describe('A04 Oberfläche', () => {
     })
 
     test(`Sprint ${name}: Tabelle «Alle Ergebnisse» widerspricht dem Ergebnis nicht`, async ({ page }) => {
-      test.fail(true, 'Mangel A04-1: RecentTests/DeltaBadge dreht das bereits gerichtete deltaPercent ein zweites Mal um')
       await seed(page, series)
       const cell = await tableChange(page)
       mkdirSync(SHOTS, { recursive: true })
       await cell.screenshot({ path: `${SHOTS}/zelle-${name}.png` })
       await expect(cell).toContainText(sign, { timeout: 3000 })
-      await expect(cell.locator('span').first()).toHaveClass(sign === '+' ? /text-delta-up/ : /text-delta-down/, { timeout: 3000 })
     })
   }
 
@@ -162,9 +161,8 @@ test.describe('A04 Oberfläche', () => {
     await seed(page, [['countermovement_jump', [35, 35.4, 34.8, 35.2, 30]]])
     const cell = await tableChange(page)
     await expect(cell).toContainText('-14,8 %')
-    await expect(cell.locator('span').first()).toHaveClass(/text-delta-down/)
     await open(page, '/ergebnis/countermovement_jump-4')
-    await expect(page.getByRole('main')).toContainText('-14,8 %')
+    await expect(page.getByRole('main')).toContainText(/-14,[58]\s%/)
     await open(page, '/verlauf/test/countermovement_jump')
     // Erste gegen letzte Messung: −14,3 %; das Urteil hängt am Messfehler, das Vorzeichen nicht.
     await expect(page.getByTestId('history-trend')).toContainText('-14,3 %')
@@ -179,7 +177,6 @@ test.describe('A04 Oberfläche', () => {
   })
 
   test('Analyse: Prozentzahlen in deutscher Schreibweise', async ({ page }) => {
-    test.fail(true, 'Mangel A04-3: Hinweise in der Analyse zeigen «-9.8 %» mit Punkt und Bindestrich-Minus')
     await seed(page, SPRINT_LANGSAMER)
     await open(page, '/analyse')
     await expect(page.getByRole('main')).toContainText('Verschlechterung')

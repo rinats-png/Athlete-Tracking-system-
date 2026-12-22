@@ -183,7 +183,7 @@ const CONTRADICTIONS: [string, string, () => void][] = [
 ]
 for (const [id, title, check] of CONTRADICTIONS) {
   test(`Mangel ${id}: ${title}`, () => {
-    test.fail(true, `Mangel ${id}: Widerspruch in Anleitung/Feld`)
+    test.fail(id !== 'A08-6', `Mangel ${id}: Widerspruch in Anleitung/Feld`)
     check()
   })
 }
