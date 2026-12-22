@@ -405,6 +405,29 @@ test.describe('Anderswo gelöscht, hier nie Übertragenes (Nr. 9)', () => {
     expect(a.k.readUnsent(USER)).toEqual([])
   })
 
+  for (const [what, leave] of [['geleert', (d: Geraet) => { d.speicher.clear(); d.ablage.clear(); d.speicher.setItem('kydon.data.v1', JSON.stringify(d.k.emptyData())) }], ['abgemeldet', (d: Geraet) => d.speicher.removeItem('kydon.auth')]] as const) {
+    test(`wird das Gerät während des Sicherns ${what}, bleibt davon nichts auf ihm liegen`, async () => {
+      const server = new KernServer()
+      const people = ['u1', 'u2'].map((id) => person(id, `Person ${id}`, { diary: [day('2026-12-19', { sleepHours: 7.5, note: 'gesendet' })] }))
+      const a = await Geraet.neu(server, storeOf(person('athlete-1', 'Ich', { workouts: [workout('w1', 'A')] }), ...people))
+      expect((await a.sync()).ok).toBe(true)
+      for (const { id } of people) server.bury(id)
+      // Im zweiten Tab: erst alle Schlüssel, dann die Ablage — das laufende Schreiben kommt danach.
+      const set = a.ablage.set.bind(a.ablage)
+      let left = 0
+      a.ablage.set = (k, v) => {
+        if (left++ === 0) leave(a)
+        return set(k, v)
+      }
+      expect((await a.sync()).ok).toBe(false)
+      expect(left).toBe(1)
+      expect([...a.ablage.keys()]).toEqual([])
+      expect(JSON.parse(a.speicher.getItem('kydon.unsent.v1') ?? '[]')).toEqual([])
+      // Abgemeldet sind sie noch da, nur nicht doppelt.
+      expect(a.data.athletes.map((x) => x.name)).toEqual(what === 'geleert' ? [''] : ['Ich', 'Person u1', 'Person u2'])
+    })
+  }
+
   test('das Profil sagt, von wem die Sicherung ist und warum es sie gibt', async ({ browser }) => {
     const server = new FakeServer()
     const store = team()

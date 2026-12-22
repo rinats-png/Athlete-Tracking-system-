@@ -616,11 +616,19 @@ class Run {
     this.unsaved = false
     let saved = false
     for (const { deleted, data, count } of leaving) {
+      this.check()
       // Die Zeit ist auch die Kennung der Sicherung: zwei im selben Augenblick wären eine.
       let at = Date.now()
       const copies = readUnsent(this.me)
       while (copies.some((c) => Date.parse(c.at) === at)) at++
-      if (!(await keepUnsent({ at: new Date(at).toISOString(), count, user: this.me, owner: printOf(this.uid), deleted }, data))) {
+      const copy = new Date(at).toISOString()
+      const kept = await keepUnsent({ at: copy, count, user: this.me, owner: printOf(this.uid), deleted }, data)
+      if (!holds(this.binding)) {
+        // Währenddessen geleert oder abgemeldet: die Sicherung käme danach wieder auf das Gerät.
+        await dropUnsent(copy)
+        throw new Superseded()
+      }
+      if (!kept) {
         this.unsaved = true
         continue
       }
