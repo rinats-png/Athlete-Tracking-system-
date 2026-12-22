@@ -7,7 +7,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { formatDate } from '@/lib/format'
 import { isSupabaseConfigured } from '@/lib/supabase/client'
 import { currentUser } from '@/lib/supabase/auth'
-import { readSyncState, resolveWithLocal, syncOnce, type SyncReport } from '@/lib/supabase/sync'
+import { onSyncStateChange, readSyncState, resolveConflict, syncOnce, type SyncReport } from '@/lib/supabase/sync'
 import { onSyncPreferenceChange, setSyncEnabled, syncEnabled, syncPausedAt } from '@/lib/supabase/syncPreference'
 
 /**
@@ -22,9 +22,9 @@ import { onSyncPreferenceChange, setSyncEnabled, syncEnabled, syncPausedAt } fro
  * Gerät, der Trainer sieht nur noch den alten Stand. Die Kopie auf dem Server
  * bleibt dabei liegen, wie sie ist — gelöscht wird sie nur mit dem Konto.
  *
- * KONFLIKTE WERDEN GEZEIGT, NICHT GELÖST. Wenn ein anderes Gerät denselben
- * Athleten geändert hat, schreibt die App nicht — sie sagt es. Beide Stände
- * bleiben unversehrt, und die Entscheidung trifft ein Mensch (§89).
+ * KONFLIKTE ENTSCHEIDET EIN MENSCH. Haben zwei Geräte denselben Athleten
+ * geändert, schreibt die App nicht — sie sagt es. Gewählt wird, wessen Angaben
+ * gelten; Einträge, die nur eine Seite hat, bleiben in beiden Fällen (§89).
  *
  * Die Gesundheitsangaben gehen nie mit; sie haben ihren eigenen Abgleich mit
  * eigener Einwilligung und eigenem Schlüssel.
@@ -56,6 +56,7 @@ export function SyncPanel() {
   useEffect(() => {
     setState(readSyncState())
   }, [store])
+  useEffect(() => onSyncStateChange(() => setState(readSyncState())), [])
 
   useEffect(
     () =>
@@ -89,6 +90,12 @@ export function SyncPanel() {
     }
     setReport(outcome)
     setState(readSyncState())
+  }
+
+  const resolve = async (id: string, keep: 'local' | 'server') => {
+    setBusy(true)
+    await resolveConflict(id, keep, currentStore, mergeAthletes).catch(() => false)
+    await run()
   }
 
   const nameOf = (id: string) => athletes.find((a) => a.id === id)?.name || id
@@ -147,18 +154,21 @@ export function SyncPanel() {
                 <p className="mt-1 text-[12px] leading-relaxed text-ink-muted">
                   {t('sync.conflictExplain')}
                 </p>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="outline"
-                  className="mt-2"
-                  onClick={async () => {
-                    await resolveWithLocal(id)
-                    await run()
-                  }}
-                >
-                  {t('sync.conflictKeepLocal')}
-                </Button>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {(['local', 'server'] as const).map((keep) => (
+                    <Button
+                      key={keep}
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      disabled={busy}
+                      data-testid={`conflict-keep-${keep}`}
+                      onClick={() => void resolve(id, keep)}
+                    >
+                      {t(keep === 'local' ? 'sync.conflictKeepLocal' : 'sync.conflictKeepServer')}
+                    </Button>
+                  ))}
+                </div>
               </div>
             ))}
 

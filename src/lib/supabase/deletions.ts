@@ -14,6 +14,10 @@
  *
  * Der Grabstein gewinnt. Wer einen Athleten löscht, meint das; eine Änderung,
  * die ein zweites Gerät offline daran gemacht hat, geht mit ihm.
+ *
+ * Eine Ausnahme: Hat jemand auf diesem Gerät NACH der Löschung eine Sicherung
+ * zurückgespielt (`restoredAt`), die den Athleten enthält, gilt die Sicherung.
+ * Sonst verschwände er Sekunden nach dem Zurückspielen wieder.
  */
 export interface RemoteDocHead {
   athlete_id: string
@@ -27,13 +31,19 @@ export interface DeletionPlan {
   skipPull: Set<string>
 }
 
-export function planDeletions(remote: RemoteDocHead[], localIds: string[], pending: Record<string, string>): DeletionPlan {
+/** Ob eine Löschung vor dem Zurückspielen einer Sicherung liegt. */
+export function deletedBefore(deletedAt: string, restoredAt: string | null): boolean {
+  return restoredAt != null && Date.parse(deletedAt) < Date.parse(restoredAt)
+}
+
+export function planDeletions(remote: RemoteDocHead[], localIds: string[], pending: Record<string, string>, restoredAt: string | null = null): DeletionPlan {
   const local = new Set(localIds)
   const byId = new Map(remote.map((r) => [r.athlete_id, r]))
   const plan: DeletionPlan = { dropLocally: [], pushTombstones: [], clearPending: [], skipPull: new Set(Object.keys(pending)) }
 
   for (const r of remote) {
     if (!r.deleted_at) continue
+    if (local.has(r.athlete_id) && !(r.athlete_id in pending) && deletedBefore(r.deleted_at, restoredAt)) continue
     plan.skipPull.add(r.athlete_id)
     if (r.athlete_id in pending) plan.clearPending.push(r.athlete_id)
     else if (local.has(r.athlete_id)) plan.dropLocally.push(r.athlete_id)

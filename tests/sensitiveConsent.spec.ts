@@ -94,6 +94,8 @@ async function fakeServer(page: Page, consent: { version: string; kind: string; 
     if (url.includes('/rest/v1/rpc/my_pool_owner')) return json(200, USER.id)
     if (table === 'sensitive_consents') {
       if (req.method() === 'GET') return single ? (consent ? json(200, consent) : json(406, { code: 'PGRST116' })) : json(200, consent ? [consent] : [])
+      if (req.method() === 'POST') consent = { withdrawn_at: null, ...req.postDataJSON() }
+      else if (consent) consent = { ...consent, ...req.postDataJSON() }
       return json(201, [])
     }
     if (table === 'athlete_documents') {
@@ -232,11 +234,6 @@ test.describe('Im Profil', () => {
     await setting.getByTestId('sensitive-grant').click()
     await expect.poll(() => writes.filter((w) => w.table === 'sensitive_consents' && w.method === 'POST').length).toBeGreaterThan(0)
 
-    // Der Server (fake) kennt die Einwilligung nicht — der Abgleich danach
-    // setzt den Stand zurück. Für den Widerruf zählt hier nur der Weg.
-    await page.evaluate(() =>
-      localStorage.setItem('kydon.sensitive.consent.v1', JSON.stringify({ state: 'granted', kind: 'self', pending: false, ageConfirmed: true, email: null, at: null, version: '2026-10-13' })),
-    )
     await page.reload({ waitUntil: 'domcontentloaded' })
     await page.getByTestId('sensitive-withdraw').click()
     await expect.poll(() => writes.filter((w) => w.table === 'sensitive_consents' && w.method === 'PATCH').length).toBeGreaterThan(0)
