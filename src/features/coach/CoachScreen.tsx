@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { CoachDashboard } from './CoachDashboard'
 import { CoachSignals } from './CoachSignals'
+import { AddAthleteButton } from './AddAthleteButton'
 import { useBilling } from '@/features/billing/BillingProvider'
 import { LimitNotice } from '@/features/billing/CoachPlanPanel'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -32,6 +33,7 @@ export function CoachScreen() {
         <>
           <DpaNotice />
           <CoachLimitLine />
+          <AddAthleteButton className="mb-3 w-full sm:w-auto" />
           {/* Werkzeuge als eine ruhige, seitlich scrollbare Leiste statt einer umbrechenden Knopfwand. */}
           <nav aria-label={t('coachDash.title')} className="mb-4 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&>*]:shrink-0 [&>*]:whitespace-nowrap">
             <Button asChild variant="primary" size="sm">

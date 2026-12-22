@@ -64,6 +64,8 @@ export function EquipmentFilter({ owned, onChange, locale }: EquipmentFilterProp
   return (
     <Panel className="mb-4">
       <PanelHeader
+        // Bei 320 px rückt der Knopf unter den Titel, statt ihn auf Buchstabenbreite zu drücken.
+        className="flex-wrap"
         title={t('tests.equipmentFilter')}
         note={t('tests.equipmentFilterHint')}
         action={

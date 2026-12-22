@@ -49,8 +49,10 @@ const RestoreSheet = lazy(() => import('./RestoreSheet').then((m) => ({ default:
 export function ProfileScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, saveProfile, saveBiometric, resetAll, loadDemo, exportJson, mode, backupDue, markExported, recoveredAt } =
+  const { data, saveProfile, saveBiometric, resetAll, loadDemo, exportJson, mode, backupDue, markExported, recoveredAt, athletes, activeAthleteId } =
     useAppData()
+  // Beim Trainer steht der Name auch dann im Kopf, wenn nur die Athletenliste ihn kennt.
+  const athleteName = athletes.find((a) => a.id === activeAthleteId)?.name.trim()
 
   const latestWeight = data.biometrics.find((b) => b.bodyWeightKg != null)
   const [weight, setWeight] = useState<number | null>(latestWeight?.bodyWeightKg ?? null)
@@ -99,7 +101,7 @@ export function ProfileScreen() {
         <ScreenHeader
           className="relative mb-0"
           eyebrow={profileDiscipline ? `${t('nav.profile')} · ${pick(profileDiscipline.name, locale)}` : t('nav.profile')}
-          title={data.profile.firstName || t('profile.title')}
+          title={data.profile.firstName || athleteName || t('profile.title')}
           art={profileDiscipline && <SportArt disciplineId={profileDiscipline.id} categoryId={profileDiscipline.categoryId} className="size-[72px] shrink-0 overflow-hidden rounded-pill border-2 border-[var(--glass-edge)] shadow-[var(--elev-2)]" />}
         />
       </section>

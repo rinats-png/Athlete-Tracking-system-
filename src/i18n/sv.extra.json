@@ -551,7 +551,7 @@
     },
     "method": "Trenden är ett majoritetsbeslut över de tester för vilka en över huvud taget kan beräknas — medvetet inget medelvärde av lutningar, eftersom procent per 30 dagar inte kan medelvärdesbildas meningsfullt över olika tester. ”Behöver uppmärksamhet” är ingen bedömning av personen utan en hänvisning till ett av de angivna skälen. Ett test räknas bara om förändringen är större än det egna mätfelet.",
     "emptyTitle": "Inga atleter ännu",
-    "emptyBody": "Lägg till den första personen under ”Atleter du tränar” i din profil.",
+    "emptyBody": "Tryck på ”Lägg till atlet” i tränarområdet. Ett namn räcker.",
     "soloTitle": "Tränarläget är av",
     "soloBody": "Det här området visar flera tränade atleter sida vid sida. I sololäge vore det en tabell med exakt en rad — översikten säger det bättre.",
     "switchMode": "Byt läge",

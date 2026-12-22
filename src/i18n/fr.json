@@ -130,7 +130,11 @@
     "modeHintPopulation": "Percentile par rapport au groupe de comparaison indiqué.",
     "hatchMeaning": "Hachuré : non couvert",
     "mixedBasis": "Les axes se rapportent à des groupes différents. Ne compare entre eux que les axes d'une même ligne.",
-    "otherBasisTests": "Non inclus dans la valeur de l'axe, car situés par rapport à un autre groupe – tests : {{count}}."
+    "otherBasisTests": "Non inclus dans la valeur de l'axe, car situés par rapport à un autre groupe – tests : {{count}}.",
+    "noneRated": "Aucun axe n’a encore de référence : pas de diagramme radar.",
+    "noneRatedPersonal": "Aucun axe n’a encore été mesuré deux fois : pas de diagramme radar.",
+    "measuredUnrated": "Mesurés, mais sans référence : {{count}}",
+    "measuredOnce": "Mesurés une seule fois : {{count}}"
   },
   "dashboard": {
     "greeting": "Profil de performance",
@@ -1277,7 +1281,12 @@
     "toReport": "Consigner dans le rapport",
     "toPricing": "Forfaits",
     "noiseAdvantage": "L'avantage de le savoir : on ne change pas son programme maintenant — pour un chiffre qui aura une autre allure demain.",
-    "firstProtocol": "C'est ta première mesure dans ces conditions. Les mesures antérieures avec une autre méthode, un autre protocole ou une autre charge ne sont pas comparées : {{count}}."
+    "firstProtocol": "C'est ta première mesure dans ces conditions. Les mesures antérieures avec une autre méthode, un autre protocole ou une autre charge ne sont pas comparées : {{count}}.",
+    "plus": {
+      "higher_is_better": "Plus = valeur en hausse",
+      "lower_is_better": "Plus = valeur en baisse"
+    },
+    "firstToLast": "Première contre dernière mesure"
   },
   "score": {
     "title": "Synthèse",
@@ -2145,7 +2154,8 @@
         "within_noise": "dans le bruit, pas de différence prouvée",
         "unknown_error": "erreur de mesure encore inconnue",
         "first": "première mesure"
-      }
+      },
+      "unsure": "non établi"
     },
     "gap": {
       "title": "Plus grand écart mesurable",

@@ -16,7 +16,8 @@ import { PlanRetest } from './PlanRetest'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
 import { journey } from '@/domain/journey'
-import { comparableDevice, comparableResults, judgeChange, typicalErrorPercent } from '@/domain/change'
+import { comparableDevice, comparableResults, directedPercent, judgeChange, typicalErrorPercent } from '@/domain/change'
+import { DirectionNote } from '@/features/shared/DirectionNote'
 import { sameDevice } from '@/domain/reactionTime'
 import { PerformanceJourney } from '@/components/signature/PerformanceJourney'
 import { formatDate, formatMeasurement, formatNumber, formatSigned } from '@/lib/format'
@@ -86,10 +87,10 @@ export function HistoryHome() {
   const first = points[0] ?? null
   const last = points[points.length - 1] ?? null
   const delta = first && last && points.length >= 2 ? last.value - first.value : null
-  const deltaPercent = delta != null && first && first.value !== 0 ? (delta / Math.abs(first.value)) * 100 : null
-  // Richtungsbereinigt (positiv = besser), dann gegen den eigenen Messfehler.
-  const directed = deltaPercent == null || !test ? null : test.direction === 'lower_is_better' ? -deltaPercent : deltaPercent
-  const judged = directed == null ? null : judgeChange(directed, error)
+  // Prozent überall in Testrichtung (positiv = Richtung besser), wie in Übersicht und
+  // Analyse; die Differenz in der Einheit behält ihr Messvorzeichen. Dann gegen den eigenen Messfehler.
+  const deltaPercent = delta != null && first && test ? directedPercent(test.slug, first.value, last!.value) : null
+  const judged = deltaPercent == null ? null : judgeChange(deltaPercent, error)
   const improved =
     judged == null ? null : judged.verdict === 'better' ? 'improved' : judged.verdict === 'worse' ? 'declined' : judged.verdict === 'within_noise' ? 'withinNoise' : 'noVerdict'
   const fmt = (v: number) => {
@@ -122,6 +123,8 @@ export function HistoryHome() {
 
       <Panel float className="k-glass" data-testid="history-trend">
         <PanelHeader
+          // Lange Testnamen: die Auswahl rückt darunter, statt den Titel zu zerdrücken.
+          className="flex-wrap"
           title={pick(test?.name, locale) ?? ''}
           subtitle={test?.primaryUnit}
           action={
@@ -161,7 +164,8 @@ export function HistoryHome() {
               <p className={cn('readout mt-0.5 text-[34px] leading-none font-semibold tracking-[-0.02em] text-ink', improved === 'improved' && 'text-delta-up', improved === 'declined' && 'text-delta-down')}>
                 {deltaPercent != null ? `${formatSigned(deltaPercent, locale, 1)} %` : last ? fmt(last.value) : '—'}
               </p>
-              <p className="mt-1 text-[13px] text-ink-muted">{t(`historyHome.range.${range}`)}</p>
+              <p className="mt-1 text-[13px] text-ink-muted">{deltaPercent != null && `${t('change.firstToLast')} · `}{t(`historyHome.range.${range}`)}</p>
+              {test && <DirectionNote slug={test.slug} />}
               {last && <OutdatedMark result={last} className="mt-1" />}
             </div>
             {test && (

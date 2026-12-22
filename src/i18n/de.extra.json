@@ -551,7 +551,7 @@
     },
     "method": "Der Trend ist ein Mehrheitsentscheid über die Tests, für die sich überhaupt einer rechnen lässt — bewusst kein Mittelwert der Steigungen, weil sich Prozent je 30 Tage über verschiedene Tests nicht sinnvoll mitteln lassen. «Braucht Aufmerksamkeit» ist keine Bewertung der Person, sondern ein Hinweis auf einen der genannten Gründe. Ein Test zählt nur, wenn seine Veränderung über dem eigenen Messfehler liegt.",
     "emptyTitle": "Noch keine Athleten",
-    "emptyBody": "Leg im Profil unter «Betreute Athleten» die erste Person an.",
+    "emptyBody": "Tippe im Trainerbereich auf «Athlet hinzufügen». Ein Name genügt.",
     "soloTitle": "Trainermodus nicht aktiv",
     "soloBody": "Dieser Bereich zeigt mehrere betreute Athleten nebeneinander. Im Einzelmodus stünde hier eine Tabelle mit genau einer Zeile — das Dashboard sagt dasselbe besser.",
     "switchMode": "Modus umstellen",

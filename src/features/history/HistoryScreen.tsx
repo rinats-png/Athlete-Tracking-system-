@@ -92,6 +92,7 @@ export function HistoryScreen() {
         {activeTest && points.length >= 2 && (
           <Panel className="lg:col-span-5">
             <PanelHeader
+              className="flex-wrap"
               title={t('dashboard.trend')}
               subtitle={`${pick(activeTest.name, locale)} · ${activeTest.primaryUnit}`}
               action={

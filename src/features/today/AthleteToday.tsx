@@ -8,6 +8,7 @@ import { planMode } from '@/domain/planMode'
 import { missedOccurrences, occurrences, openOccurrencesOn } from '@/domain/trainingBlock'
 import { sessionThumbImage } from '@/data/visuals'
 import { useLocale } from '@/features/shared/useLocale'
+import { DirectionNote } from '@/features/shared/DirectionNote'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { OverviewScreen } from '@/features/overview/OverviewScreen'
 import { CheckInPanel } from './CheckInPanel'
@@ -241,9 +242,11 @@ function TodayWithData() {
                   key={c.slug}
                   testId={`change-${c.slug}`}
                   title={testName(c.slug)}
+                  sub={<DirectionNote slug={c.slug} short />}
                   value={
-                    <span className="inline-flex items-center gap-2">
-                      {unsure && <span className="rounded-md bg-surface-raised px-1.5 py-0.5 text-[11px] font-semibold text-ink-secondary" title={t(`athleteToday.changes.verdict.${v}`)}>± ?</span>}
+                    // Etikett unter der Zahl: bei 320 px bleibt dem Testnamen die Breite.
+                    <span className="inline-flex flex-col-reverse items-end gap-1">
+                      {unsure && <span className="rounded-md bg-surface-raised px-1.5 py-0.5 text-[11px] font-semibold text-ink-secondary" title={t(`athleteToday.changes.verdict.${v}`)}>{t('athleteToday.changes.unsure')}</span>}
                       <span className={cn('inline-flex items-center gap-1 font-display text-[22px] leading-none font-semibold', tone)}>
                         {Icon && <Icon size={16} aria-hidden />}
                         {c.report.changePercent != null ? `${formatSigned(c.report.changePercent, locale, 1)} %` : '–'}
@@ -252,6 +255,7 @@ function TodayWithData() {
                   }
                 >
                   <p className="text-[14px] text-ink-secondary">{t(`athleteToday.changes.verdict.${v}`)} · {t('athleteToday.changes.sub')}</p>
+                  <DirectionNote slug={c.slug} />
                   <Link to="/verlauf" className="mt-2 inline-flex min-h-11 items-center rounded-pill bg-surface-raised px-4 text-[14px] font-semibold">{t('athleteToday.changes.all')}</Link>
                 </Disclosure>
               )

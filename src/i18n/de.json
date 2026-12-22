@@ -130,7 +130,11 @@
     "modeHintPopulation": "Perzentil gegenüber der genannten Vergleichsgruppe.",
     "hatchMeaning": "Schraffur: nicht belegt",
     "mixedBasis": "Die Achsen stehen gegen verschiedene Gruppen. Vergleiche nur Achsen miteinander, die in derselben Zeile stehen.",
-    "otherBasisTests": "Nicht im Achsenwert, weil gegen eine andere Gruppe eingeordnet – Tests: {{count}}."
+    "otherBasisTests": "Nicht im Achsenwert, weil gegen eine andere Gruppe eingeordnet – Tests: {{count}}.",
+    "noneRated": "Noch hat keine Achse eine Referenz – darum gibt es kein Netzdiagramm.",
+    "noneRatedPersonal": "Noch ist keine Achse zweimal gemessen – darum gibt es kein Netzdiagramm.",
+    "measuredUnrated": "Gemessen, aber ohne Referenz: {{count}}",
+    "measuredOnce": "Gemessen, aber erst einmal: {{count}}"
   },
   "dashboard": {
     "greeting": "Leistungsprofil",
@@ -1277,7 +1281,12 @@
     "toReport": "Im Bericht festhalten",
     "toPricing": "Kontingent",
     "noiseAdvantage": "Der Vorteil daran, das zu wissen: wer es nicht weiss, ändert jetzt sein Programm — wegen einer Zahl, die morgen anders aussieht.",
-    "firstProtocol": "Das ist deine erste Messung unter diesen Bedingungen. Frühere Messungen mit anderer Methode, anderem Protokoll oder anderer Last werden nicht verglichen: {{count}}."
+    "firstProtocol": "Das ist deine erste Messung unter diesen Bedingungen. Frühere Messungen mit anderer Methode, anderem Protokoll oder anderer Last werden nicht verglichen: {{count}}.",
+    "plus": {
+      "higher_is_better": "Plus = Wert gestiegen",
+      "lower_is_better": "Plus = Wert gesunken"
+    },
+    "firstToLast": "Erste gegen letzte Messung"
   },
   "score": {
     "title": "Zusammenfassung",
@@ -2145,7 +2154,8 @@
         "within_noise": "im Rauschen, kein belegter Unterschied",
         "unknown_error": "Messfehler noch unbekannt",
         "first": "erste Messung"
-      }
+      },
+      "unsure": "unbelegt"
     },
     "gap": {
       "title": "Größte messbare Lücke",

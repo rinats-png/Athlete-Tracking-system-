@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router-dom'
 import { ArrowDown, ArrowUp, Minus, TriangleAlert } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
@@ -21,11 +22,13 @@ import { ScrollRegion } from './ScrollRegion'
  * dünne Datenlage.
  *
  * Sortiert wird nach Aufmerksamkeitsbedarf, nicht alphabetisch: die Liste
- * soll die Arbeit vorgeben, nicht das Alphabet.
+ * soll die Arbeit vorgeben, nicht das Alphabet. Ein Tipp auf den Namen
+ * wählt die Person und öffnet ihr Profil.
  */
 export function CoachDashboard({ locale }: { locale: AppLocale }) {
   const { t } = useTranslation()
   const { athletes, activeAthleteId, switchAthlete } = useAppData()
+  const navigate = useNavigate()
   const [onlyAttention, setOnlyAttention] = useState(false)
 
   const rows = useMemo(() => {
@@ -91,7 +94,10 @@ export function CoachDashboard({ locale }: { locale: AppLocale }) {
                   row={row}
                   locale={locale}
                   active={row.id === activeAthleteId}
-                  onSelect={() => switchAthlete(row.id)}
+                  onSelect={() => {
+                    switchAthlete(row.id)
+                    navigate('/profil')
+                  }}
                 />
               ))}
             </tbody>
@@ -130,7 +136,7 @@ function Row({
         <button
           type="button"
           onClick={onSelect}
-          className="min-h-11 text-left underline-offset-2 hover:underline"
+          className="min-h-11 min-w-11 text-left underline underline-offset-2"
         >
           {row.name || t('coach.unnamed')}
         </button>
