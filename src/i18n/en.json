@@ -2061,11 +2061,24 @@
       "ergometer_display": "Ergometer display",
       "tape_measure": "Tape measure",
       "audio_protocol": "Audio protocol",
-      "rep_count": "Repetitions counted"
+      "rep_count": "Repetitions counted",
+      "contact_mat": "Contact mat (jump mat)",
+      "force_plate": "Force plate",
+      "optical_system": "Optical system",
+      "video_app": "App / video analysis",
+      "reach_height": "Reach height (wall mark, Vertec)",
+      "timing_app": "App timing",
+      "treadmill": "Treadmill",
+      "cycle_ergometer": "Cycle ergometer"
     },
     "outdated": "Measured under earlier instructions; how this test is performed has since been corrected. The value is kept but is not compared with newer measurements or reference values.",
     "outdatedShort": "Earlier instructions",
-    "excluded": "Older measurements taken under earlier instructions are left out of this comparison: they are not comparable with the new ones."
+    "excluded": "Older measurements taken under earlier instructions are left out of this comparison: they are not comparable with the new ones.",
+    "methodUnstated": "Not stated",
+    "methodHint": "The measurement method changes the value. Only measurements taken the same way are compared; without a method, only with others that have none.",
+    "methodChanged": "Last measured differently ({{method}}). This value will not be compared with the earlier ones.",
+    "methodUnknown": "Measurement method not stated. Only compared with measurements that also lack it; a difference may also come from the method.",
+    "methodPreset": "Measurement method not confirmed: “{{method}}” was filled in by default at the time. The result therefore counts as having no method stated; you can add it when correcting the value."
   },
   "push": {
     "title": "Push notifications",

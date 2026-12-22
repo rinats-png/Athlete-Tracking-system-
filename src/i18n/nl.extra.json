@@ -152,6 +152,7 @@
     "shareOfBest": "% van beste waarde",
     "gapsTitle": "Met voorbehoud",
     "gaps": {
+      "method": "Er is met verschillende of deels niet opgegeven meetmethoden gemeten; de waarden zijn niet rechtstreeks vergelijkbaar.",
       "surface": "De metingen zijn op verschillende ondergronden gedaan.",
       "equipment": "Er is verschillend materiaal vastgelegd.",
       "time_of_day": "De metingen zijn op verschillende tijdstippen gedaan.",
@@ -522,7 +523,8 @@
     "nextStation": "Volgend station",
     "soloTitle": "De groepstest hoort bij de trainersmodus",
     "soloBody": "In de trainersmodus beheer je meerdere atleten en kun je ze om de beurt op één station testen.",
-    "toKiosk": "In kioskmodus vastleggen"
+    "toKiosk": "In kioskmodus vastleggen",
+    "otherMethod": "Andere of ontbrekende meetmethode, niet meegerekend"
   },
   "coachDash": {
     "title": "Trainersgedeelte",
@@ -6401,7 +6403,8 @@
     "confirmNeeded": "Start niet zonder bevestiging. Een resultaat dat je al hebt, kun je toch invoeren.",
     "confirmed": "Bevestigd – je kunt starten.",
     "cameraEstimate": "De cameratelling is een schatting en niet getoetst aan een videotelling. Controleer het aantal na elke set.",
-    "cameraManual": "Zonder camera: stel zelf een training samen en leg die met de hand vast"
+    "cameraManual": "Zonder camera: stel zelf een training samen en leg die met de hand vast",
+    "noMethod": "meetmethode niet opgegeven"
   },
   "retest": {
     "title": "Herhaaltest plannen",

@@ -33,6 +33,17 @@ export const MEASUREMENT_METHODS = [
   'tape_measure',
   'audio_protocol',
   'rep_count',
+  // Sprunghöhe
+  'contact_mat',
+  'force_plate',
+  'optical_system',
+  'video_app',
+  'reach_height',
+  // Zeitnahme mit einer App (Video oder Start/Stopp am Telefon)
+  'timing_app',
+  // Belastungsform der gemessenen VO₂max
+  'treadmill',
+  'cycle_ergometer',
 ] as const
 export type MeasurementMethod = (typeof MEASUREMENT_METHODS)[number]
 
@@ -49,7 +60,7 @@ export const INVALID_REASONS = [
 export type InvalidReason = (typeof INVALID_REASONS)[number]
 
 export interface ProtocolSpec {
-  /** Zulässige Methoden; die erste ist die Standardmethode. */
+  /** Zulässige Methoden; die erste ist die Standardmethode — ausser der Test steht in {@link METHOD_CHOICES}. */
   methods: MeasurementMethod[]
   /** Zusätzliche Gültigkeitsregeln aus v1.0. */
   valid?: Localized[]
@@ -83,6 +94,71 @@ const HAND_NOTE = bi(
   'Handzeit — Handstoppungen liegen typischerweise unter der Lichtschrankenzeit und sind nicht direkt vergleichbar.',
   'Hand-timed — hand times typically read faster than light-gate times and are not directly comparable.',
 )
+
+const TIMING: MeasurementMethod[] = ['light_gate', 'hand_stopwatch', 'timing_app']
+/** Kontakt- und Flugzeit oder mehrere Sprünge: mit der Reichhöhe nicht messbar. */
+const JUMP_FLIGHT: MeasurementMethod[] = ['contact_mat', 'force_plate', 'optical_system', 'video_app']
+const JUMP_HEIGHT: MeasurementMethod[] = [...JUMP_FLIGHT, 'reach_height']
+
+/**
+ * Tests, deren Wert vom Messverfahren abhängt (docs/forschung/dossiers/C06
+ * §6.1, C01 §6.1): Handzeit gegen Lichtschranke, Matte gegen Platte oder App,
+ * VO₂max auf dem Laufband gegen das Rad.
+ *
+ * Hier gibt es KEINE Vorgabe: das Verfahren wird gefragt, und ohne Antwort
+ * bleibt es offen. Eine still vorbelegte Lichtschranke stünde sonst auch an
+ * jeder Handzeit. Offen heisst «unbekannt» und ist nur mit unbekannt
+ * vergleichbar (`domain/protocolMatch.ts`).
+ */
+export const METHOD_CHOICES: Record<string, MeasurementMethod[]> = {
+  countermovement_jump: JUMP_HEIGHT,
+  squat_jump: JUMP_HEIGHT,
+  vertical_jump_reach: JUMP_HEIGHT,
+  approach_vertical_jump: JUMP_HEIGHT,
+  repeated_jump_15s: JUMP_FLIGHT,
+  multiple_jump_test: JUMP_FLIGHT,
+  bosco_jump_60s: JUMP_FLIGHT,
+  drop_jump_rsi: JUMP_FLIGHT,
+  fv_profile_jump: JUMP_FLIGHT,
+  sprint_10m: TIMING,
+  sprint_20m: TIMING,
+  sprint_30m: TIMING,
+  sprint_40yd: TIMING,
+  flying_sprint_20m: TIMING,
+  repeated_sprint_ability: TIMING,
+  shuttle_5_10_5: TIMING,
+  shuttle_5x5m: TIMING,
+  shuttle_4x10m: TIMING,
+  t_test_agility: TIMING,
+  illinois_agility: TIMING,
+  pencak_silat_agility: TIMING,
+  reactive_agility_test: TIMING,
+  vo2max_ergospirometry: ['treadmill', 'cycle_ergometer'],
+}
+
+/** Die wählbaren Messverfahren eines Tests ohne Vorgabe; leer = der Test fragt nicht danach. */
+export function methodChoicesFor(slug: string): MeasurementMethod[] {
+  return METHOD_CHOICES[slug] ?? []
+}
+
+/**
+ * Tests, bei denen Protokoll v1.0 das Verfahren still vorbelegt hat. Neue
+ * Messungen tragen `since`; an älteren mit genau dieser Vorgabe ist nicht zu
+ * erkennen, ob sie jemand gewählt hat — sie gelten als unbekannt.
+ */
+export const PRESET_METHODS: Record<string, { method: MeasurementMethod; since: string }> = {
+  illinois_agility: { method: 'light_gate', since: '1.1' },
+}
+
+/** Die Protokollversion, die eine heutige Messung eines dokumentierten Tests trägt. */
+export function protocolVersionFor(slug: string): string {
+  return PRESET_METHODS[slug]?.since ?? PROTOCOL_VERSION
+}
+
+/** Was beim gewählten Verfahren zu beachten ist: heute nur bei der Handzeit. */
+export function methodNoteFor(slug: string, method: string | null): Localized | null {
+  return method === 'hand_stopwatch' && METHOD_CHOICES[slug] ? HAND_NOTE : null
+}
 
 const oneRm = (valid: Localized[]): ProtocolSpec => ({
   methods: ['direct_1rm', 'estimated_e1rm'],
@@ -195,7 +271,7 @@ export const PROTOCOL_V1: Record<string, ProtocolSpec> = {
     ],
   },
   illinois_agility: {
-    methods: ['light_gate', 'hand_stopwatch'],
+    methods: TIMING,
     valid: [
       bi(
         'Start in Bauchlage, Hände auf Schulterhöhe, Kopf zur Startlinie.',

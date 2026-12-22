@@ -152,6 +152,7 @@
     "shareOfBest": "% av beste verdi",
     "gapsTitle": "Med forbehold",
     "gaps": {
+      "method": "Det er målt med ulike eller delvis ikke oppgitte målemetoder; verdiene kan ikke sammenlignes direkte.",
       "surface": "Målingene ble tatt på ulike underlag.",
       "equipment": "Ulikt utstyr er registrert.",
       "time_of_day": "Målingene ble tatt til ulike tider på dagen.",
@@ -522,7 +523,8 @@
     "nextStation": "Neste stasjon",
     "soloTitle": "Gruppetesten hører til trenermodus",
     "soloBody": "I trenermodus administrerer du flere utøvere og kan teste dem på én stasjon etter tur.",
-    "toKiosk": "Registrer i kioskmodus"
+    "toKiosk": "Registrer i kioskmodus",
+    "otherMethod": "Annen eller manglende målemetode, ikke medregnet"
   },
   "coachDash": {
     "title": "Trenerområde",
@@ -6401,7 +6403,8 @@
     "confirmNeeded": "Ikke start uten å bekrefte. Et resultat du allerede har, kan du legge inn likevel.",
     "confirmed": "Bekreftet – du kan starte.",
     "cameraEstimate": "Kameratellingen er et anslag og er ikke kontrollert mot videotelling. Sjekk tallet etter hvert sett.",
-    "cameraManual": "Uten kamera: sett sammen økten selv og registrer for hånd"
+    "cameraManual": "Uten kamera: sett sammen økten selv og registrer for hånd",
+    "noMethod": "målemetode ikke oppgitt"
   },
   "retest": {
     "title": "Planlegg ny test",

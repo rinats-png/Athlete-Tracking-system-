@@ -15,6 +15,7 @@ import { consentStatus } from '@/domain/consent'
 import { useBilling } from '@/features/billing/BillingProvider'
 import { LimitNotice } from '@/features/billing/CoachPlanPanel'
 import { TEST_CATALOG, getTest } from '@/data/testCatalog'
+import { methodChoicesFor } from '@/data/protocolV1'
 import { hasErrors, isDay, valueIssues } from '@/domain/validation'
 import { groupStats, MIN_FOR_SPREAD } from '@/domain/groupStats'
 import { kioskSupported } from '@/domain/kiosk'
@@ -24,6 +25,7 @@ import { pick } from '@/i18n/pick'
 import { localDay } from '@/domain/diary'
 import { stationState } from '@/domain/testDay'
 import { StationResults } from './StationResults'
+import { MethodField } from '@/features/shared/MethodField'
 
 /**
  * Ein Test, alle Athleten nacheinander (Konzept §37).
@@ -56,6 +58,8 @@ export function GroupTestScreen() {
     () => params.get('tag') ?? localDay(),
   )
   const [entries, setEntries] = useState<Record<string, number | null>>({})
+  /** Ein Messverfahren für die ganze Station; ohne Wahl bleibt es unbekannt. */
+  const [method, setMethod] = useState<string | null>(null)
   const [written, setWritten] = useState<number | null>(null)
   const [showValues, setShowValues] = useState(false)
 
@@ -111,7 +115,7 @@ export function GroupTestScreen() {
     // Die Bedingungen des Testtags gelten für jeden Wert dieses Tages. Ohne
     // sie stünde später an jedem Vergleich «Bedingungen unbekannt», obwohl
     // sie einmal erfasst wurden.
-    setWritten(recordForGroup(test.slug, performedAt, values, dayPlan?.conditions))
+    setWritten(recordForGroup(test.slug, performedAt, values, dayPlan?.conditions, method))
     // Gespeichert ist gespeichert: die Felder leeren, damit «nächste Station»
     // oder ein zweites Tippen dieselben Werte nicht noch einmal anlegt.
     setEntries({})
@@ -143,6 +147,7 @@ export function GroupTestScreen() {
               onChange={(e) => {
                 setSlug(e.target.value)
                 setEntries({})
+                setMethod(null)
                 setWritten(null)
               }}
             >
@@ -188,6 +193,11 @@ export function GroupTestScreen() {
             title={`${pick(test.name, locale)} · ${test.primaryUnit}`}
             subtitle={t('group.rowHint')}
           />
+          {methodChoicesFor(slug).length > 0 && (
+            <div className="border-b border-line px-4 pb-3">
+              <MethodField slug={slug} value={method} onChange={setMethod} />
+            </div>
+          )}
           <ul className="divide-y divide-line">
             {active.map((athlete) => (
               <li key={athlete.id} className="flex items-center gap-3 px-4 py-2">
@@ -246,6 +256,7 @@ export function GroupTestScreen() {
                 label={t('group.measured')}
                 value={t('group.ofTotal', { measured: stats.measured, total: stats.total })}
               />
+              {stats.otherMethod > 0 && <Row label={t('group.otherMethod')} value={String(stats.otherMethod)} />}
               {skipped.size > 0 && <Row label={t('testDay.skippedState')} value={String(skipped.size)} />}
             </dl>
             <p className="mt-3 text-[12px] leading-relaxed text-ink-muted">{t('group.caveat')}</p>

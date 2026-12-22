@@ -1,4 +1,5 @@
 import { sameDevice } from '@/domain/reactionTime'
+import { PRESET_METHODS, PROTOCOL_VERSION } from '@/data/protocolV1'
 import { getTest } from '@/data/testCatalog'
 import type { StoredResult } from '@/lib/store/localStore'
 
@@ -10,7 +11,10 @@ import type { StoredResult } from '@/lib/store/localStore'
  * verschiedene Messungen — ihr Abstand wäre sonst «Fortschritt» (Regel 7).
  *
  * Verglichen wird, was am Ergebnis steht:
- *   - Protokollversion und Messmethode; «unbekannt» ist nur sich selbst gleich,
+ *   - Protokollversion und Messmethode; «unbekannt» ist nur sich selbst gleich.
+ *     Zwei Messungen ohne Angabe bleiben vergleichbar, weil ihr Messfehler aus
+ *     derselben unbekannten Reihe stammt — ein Wechsel des Verfahrens darin
+ *     vergrössert ihn. Die Oberfläche sagt dazu, dass die Angabe fehlt,
  *   - eine vermerkte Abweichung oder ein Abbruch,
  *   - wie aus mehreren Versuchen ein Wert wurde (bester, Mittel, …),
  *   - die Vorgaben, die der Test als Eingabe führt (Last, Strecke, Bahnlänge …),
@@ -49,13 +53,30 @@ export const CONDITION_FIELDS: Record<string, string[]> = {
 
 const text = (value: string | null | undefined) => (value ?? '').trim().toLowerCase().replace(/\s+/g, ' ')
 
+type WithProtocol = Pick<StoredResult, 'testSlug' | 'protocol'>
+
+/** Das Verfahren stand als stille Vorgabe am Ergebnis und wurde nie bestätigt ({@link PRESET_METHODS}). */
+export function isPresetMethod({ testSlug, protocol }: WithProtocol): boolean {
+  const preset = PRESET_METHODS[testSlug]
+  return preset != null && protocol?.version === PROTOCOL_VERSION && protocol.method === preset.method
+}
+
+/** Das angegebene Messverfahren; null = unbekannt. Geraten oder umgeschrieben wird nichts. */
+export function statedMethod(result: WithProtocol): string | null {
+  return isPresetMethod(result) ? null : (result.protocol?.method ?? null)
+}
+
+/** Die Ablösung der stillen Vorgabe ist keine neue Durchführung: beide Versionen zählen als dieselbe. */
+const versionOf = ({ testSlug, protocol }: WithProtocol): string | null =>
+  protocol?.version != null && protocol.version === PRESET_METHODS[testSlug]?.since ? PROTOCOL_VERSION : (protocol?.version ?? null)
+
 /** Alles ausser dem Gerät. Gleicher Schlüssel = gleiches Protokoll. */
 export function protocolKey(result: StoredResult): string {
   const { protocol } = result
   const selection = result.attemptSelection
   return JSON.stringify([
-    protocol?.version ?? null,
-    protocol?.method ?? null,
+    versionOf(result),
+    statedMethod(result),
     text(protocol?.deviation),
     text(protocol?.abortReason),
     selection == null || selection === 'best' ? null : selection,

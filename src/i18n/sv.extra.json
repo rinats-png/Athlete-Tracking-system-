@@ -152,6 +152,7 @@
     "shareOfBest": "% av bästa värde",
     "gapsTitle": "Med förbehåll",
     "gaps": {
+      "method": "Olika eller delvis inte angivna mätmetoder har använts; värdena är inte direkt jämförbara.",
       "surface": "Mätningarna gjordes på olika underlag.",
       "equipment": "Olika utrustning registrerades.",
       "time_of_day": "Mätningarna gjordes vid olika tider på dagen.",
@@ -522,7 +523,8 @@
     "nextStation": "Nästa station",
     "soloTitle": "Grupptestet hör till tränarläget",
     "soloBody": "I tränarläget hanterar du flera atleter och kan testa dem vid en station i tur och ordning.",
-    "toKiosk": "Registrera i kioskläge"
+    "toKiosk": "Registrera i kioskläge",
+    "otherMethod": "Annan eller saknad mätmetod, inte medräknad"
   },
   "coachDash": {
     "title": "Tränarområde",
@@ -6401,7 +6403,8 @@
     "confirmNeeded": "Starta inte utan bekräftelse. Ett resultat du redan har kan du ange ändå.",
     "confirmed": "Bekräftat – du kan börja.",
     "cameraEstimate": "Kameraräkningen är en uppskattning och har inte kontrollerats mot videoräkning. Kontrollera antalet efter varje set.",
-    "cameraManual": "Utan kamera: sätt ihop passet själv och registrera för hand"
+    "cameraManual": "Utan kamera: sätt ihop passet själv och registrera för hand",
+    "noMethod": "mätmetod inte angiven"
   },
   "retest": {
     "title": "Planera omtest",

@@ -42,6 +42,14 @@ Gebaut, nicht unabhängig abgenommen: fehlende Felder des Referenzschemas samt B
 ## Stand 22.12. — Rolle «Beides» (AP-11)
 
 Gebaut, mit nachgestelltem Server geprüft, nicht abgenommen; Migration `20261222120000_account_both.sql` nicht eingespielt und nur statisch geprüft. Offene Entscheidungen (Teambestand, Einwilligung, Datenschutzerklärung, Stufen): [sprint/OFFEN-ROLLE.md](sprint/OFFEN-ROLLE.md).
+## Stand 22.12. — Messverfahren je Ergebnis (Umbau, P1)
+
+Gebaut: Sprung, Sprint/Agilität und gemessene VO₂max fragen nach dem Messverfahren (`METHOD_CHOICES` in `src/data/protocolV1.ts`), ohne Vorgabe; Bestwert, Veränderung, Verlauf, Gruppenmedian und Vergleich trennen danach. Ohne Angabe = unbekannt, nachtragbar unter «Wert korrigieren». Kein Schemawechsel: das Feld `protocol.method` gab es schon. Offen:
+
+| Was | Wartet auf |
+|---|---|
+| Illinois mit Protokoll v1.0 und «Lichtschranke»: Vorgabe oder Wahl ist nicht unterscheidbar, gilt als unbekannt, bis jemand es bestätigt | Nutzer |
+| CSV-Import kennt keine Spalte für das Messverfahren, importierte Werte sind «ohne Angabe» | eigener Auftrag |
 
 ## Stand 22.12. — Mängel der unabhängigen Abnahme
 

@@ -1,6 +1,7 @@
 import { getTest } from '@/data/testCatalog'
 import type { StoredResult } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
+import { protocolKey } from '@/domain/protocolMatch'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 
 /**
@@ -50,12 +51,14 @@ export function journey(
     },
   ]
 
-  // Bestwerte: die erste Messung eines Tests ist ein Anfang, kein Rekord.
+  // Bestwerte: die erste Messung eines Tests ist ein Anfang, kein Rekord —
+  // auch die erste nach einem Wechsel des Messverfahrens oder der Vorgaben.
   const best = new Map<string, number>()
   for (const result of comparableByProtocol(scored)) {
     const test = getTest(result.testSlug)
     const score = result.score as number
-    const previous = best.get(result.testSlug)
+    const key = `${result.testSlug}|${protocolKey(result)}`
+    const previous = best.get(key)
     if (test && previous != null) {
       const better =
         test.direction === 'lower_is_better' ? score < previous : score > previous
@@ -69,7 +72,7 @@ export function journey(
       }
     }
     best.set(
-      result.testSlug,
+      key,
       previous == null
         ? score
         : getTest(result.testSlug)?.direction === 'lower_is_better'

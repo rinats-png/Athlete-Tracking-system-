@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { methodChoicesFor } from '@/data/protocolV1'
 import { procedureFor } from '@/data/testProcedure'
+import { statedMethod } from '@/domain/protocolMatch'
 import type { TestDefinition } from '@/data/testCatalog'
 import { describeTest } from '@/domain/testModel'
 import { ratingContextOf } from '@/features/shared/profileContext'
@@ -34,6 +36,9 @@ export function PreparationPanel({ test, measuredOn }: { test: TestDefinition; m
   const last = data.results
     .filter((r) => r.testSlug === test.slug)
     .sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
+
+  const lastMethod = last ? statedMethod(last) : null
+  const asksMethod = methodChoicesFor(test.slug).length > 0
 
   const purpose = pick(procedure.goal ?? test.summary, locale)
   const duration =
@@ -85,7 +90,7 @@ export function PreparationPanel({ test, measuredOn }: { test: TestDefinition; m
         <p className="border-t border-line px-4 py-3 text-[13px] text-ink-secondary" data-testid="preparation-last">
           {t('prep.lastMeasured', {
             date: formatDate(last.performedAt, locale),
-            protocol: last.protocol?.method ? t(`protocol.methods.${last.protocol.method}`) : t('prep.noProtocol'),
+            protocol: lastMethod ? t(`protocol.methods.${lastMethod}`) : t(asksMethod ? 'prep.noMethod' : 'prep.noProtocol'),
           })}
         </p>
       )}

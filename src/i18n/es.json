@@ -2061,11 +2061,24 @@
       "ergometer_display": "Pantalla del ergómetro",
       "tape_measure": "Cinta métrica",
       "audio_protocol": "Protocolo de audio",
-      "rep_count": "Repeticiones contadas"
+      "rep_count": "Repeticiones contadas",
+      "contact_mat": "Alfombra de contacto (de salto)",
+      "force_plate": "Plataforma de fuerza",
+      "optical_system": "Sistema óptico",
+      "video_app": "App / análisis de vídeo",
+      "reach_height": "Altura de alcance (marca en la pared, Vertec)",
+      "timing_app": "Cronometraje con app",
+      "treadmill": "Cinta de correr",
+      "cycle_ergometer": "Cicloergómetro"
     },
     "outdated": "Medido con unas instrucciones anteriores; desde entonces se ha corregido la ejecución de este test. El valor se conserva, pero no se compara con mediciones más recientes ni con valores de referencia.",
     "outdatedShort": "Instrucciones anteriores",
-    "excluded": "Las mediciones antiguas hechas con instrucciones anteriores no figuran en esta comparación: no son comparables con las nuevas."
+    "excluded": "Las mediciones antiguas hechas con instrucciones anteriores no figuran en esta comparación: no son comparables con las nuevas.",
+    "methodUnstated": "No indicado",
+    "methodHint": "El método de medición cambia el valor. Solo se compara lo medido de la misma forma; sin indicación, solo con mediciones que tampoco la tienen.",
+    "methodChanged": "La última vez se midió de otra forma ({{method}}). Este valor no se comparará con los anteriores.",
+    "methodUnknown": "Método de medición no indicado. Solo se compara con mediciones en las que también falta; una diferencia puede deberse también al método.",
+    "methodPreset": "Método de medición no confirmado: «{{method}}» venía entonces rellenado por defecto. Por eso el resultado cuenta como sin indicación; puedes añadirlo al corregir el valor."
   },
   "push": {
     "title": "Notificaciones push",

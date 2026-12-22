@@ -152,6 +152,7 @@
     "shareOfBest": "% de la meilleure valeur",
     "gapsTitle": "Sous réserve",
     "gaps": {
+      "method": "Les méthodes de mesure diffèrent ou ne sont pas toutes indiquées ; les valeurs ne sont pas directement comparables.",
       "surface": "Les mesures ont été prises sur des surfaces différentes.",
       "equipment": "Du matériel différent a été noté.",
       "time_of_day": "Les mesures ont été prises à des moments différents de la journée.",
@@ -522,7 +523,8 @@
     "nextStation": "Station suivante",
     "soloTitle": "Le test de groupe appartient au mode entraîneur",
     "soloBody": "En mode entraîneur, tu gères plusieurs athlètes et peux les tester à une station, à tour de rôle.",
-    "toKiosk": "Saisir en mode kiosque"
+    "toKiosk": "Saisir en mode kiosque",
+    "otherMethod": "Méthode de mesure différente ou manquante, non prise en compte"
   },
   "coachDash": {
     "title": "Espace entraîneur",
@@ -6401,7 +6403,8 @@
     "confirmNeeded": "Ne commence pas sans confirmation. Tu peux quand même saisir un résultat existant.",
     "confirmed": "Confirmé – tu peux commencer.",
     "cameraEstimate": "Le comptage par caméra est une estimation qui n’a pas été vérifiée par comptage vidéo. Vérifie le nombre après chaque série.",
-    "cameraManual": "Sans caméra : compose ta séance et saisis-la à la main"
+    "cameraManual": "Sans caméra : compose ta séance et saisis-la à la main",
+    "noMethod": "méthode de mesure non indiquée"
   },
   "retest": {
     "title": "Planifier un nouveau test",

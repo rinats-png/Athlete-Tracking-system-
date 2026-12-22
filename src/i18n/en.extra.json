@@ -152,6 +152,7 @@
     "shareOfBest": "% of best value",
     "gapsTitle": "With reservations",
     "gaps": {
+      "method": "Different or partly unstated measurement methods were used; the values are not directly comparable.",
       "surface": "The measurements were taken on different surfaces.",
       "equipment": "Different equipment was recorded.",
       "time_of_day": "The measurements were taken at different times of day.",
@@ -522,7 +523,8 @@
     "nextStation": "Next station",
     "soloTitle": "The group test belongs to coach mode",
     "soloBody": "In coach mode you manage several athletes and can test them at one station in turn.",
-    "toKiosk": "Record in kiosk mode"
+    "toKiosk": "Record in kiosk mode",
+    "otherMethod": "Other or missing measurement method, not included"
   },
   "coachDash": {
     "title": "Coach area",
@@ -6401,7 +6403,8 @@
     "confirmNeeded": "Do not start without confirming. You can still enter a result you already have.",
     "confirmed": "Confirmed – you can start.",
     "cameraEstimate": "Camera counting is an estimate and has not been checked against video counting. Check the number after every set.",
-    "cameraManual": "Without camera: build your own workout and record it by hand"
+    "cameraManual": "Without camera: build your own workout and record it by hand",
+    "noMethod": "measurement method not stated"
   },
   "retest": {
     "title": "Plan a retest",
