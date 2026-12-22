@@ -188,13 +188,23 @@ export function scheduleBackup(data: StoredData): void {
 let keptOwner: string | null = null
 const ownerKey = (o: Ownership | undefined): string | null => (o ? JSON.stringify([o.user, o.pool, o.lastSyncedAt != null]) : null)
 
+/** Weiss die Zweitschrift noch nicht, wem der Bestand jetzt gehört? Ein zurückgehaltener Stand nimmt es ohnehin mit. */
+export const backupOwnerStale = (): boolean => pendingBackup == null && ownerKey(readOwnership()) !== keptOwner
+
 /**
  * Die Zweitschrift nachführen, wenn sich nur geändert hat, wem der Bestand
  * gehört. Sonst trüge sie nach dem ersten Abgleich weiter keinen Besitzer oder
  * den falschen Bestand — geschrieben wird sie ja nur, wenn sich Daten ändern.
+ *
+ * An der Drosselung vorbei: zählte es dort mit, wartete die erste Eingabe nach
+ * dem Start auf ihre Sicherung.
  */
 export function backupOwner(data: StoredData): void {
-  if (ownerKey(readOwnership()) !== keptOwner) scheduleBackup(data)
+  const key = ownerKey(readOwnership())
+  keptOwner = key
+  void writeBackup(data).then((ok) => {
+    if (!ok && keptOwner === key) keptOwner = null
+  })
 }
 
 /** Einen zurückgehaltenen Stand jetzt schreiben. */

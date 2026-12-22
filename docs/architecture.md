@@ -118,7 +118,9 @@ Abhängigkeitsrichtung: `features → domain, data, lib, components`;
   benanntem Fehler abgelehnt (`newer_version`, `unknown_format`,
   `storage_full`, `invalid_json`).
 - **Weitere Schlüssel:** `kydon.sync.v1` (Sync-Zustand), `kydon.sync.base.v1`
-  (letzter gemeinsamer Stand je Datensatz und offene Konflikte), `kydon.theme`,
+  (letzter gemeinsamer Stand je Datensatz und offene Konflikte), `kydon.sync.user`
+  (welchem Konto der Bestand gehört), `kydon.sync.epoch` (Räumungsstand, §5),
+  `kydon.unsent.v1` (Verzeichnis der Sicherungen mit Ungesendetem), `kydon.theme`,
   `kydon.locale`, `kydon.coachStatus.v1` (letzter Zählstand), `kydon.billing.mode`.
   Alte `baseline.*`-Schlüssel werden beim Start umbenannt (`migrateStorage.ts`).
 
@@ -151,6 +153,16 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   Team arbeitet im Bestand des Inhabers; `rpc('my_pool_owner')` liefert,
   welcher Pool gilt. Beim Wechsel wird der lokale Bestand ersetzt; beim
   Beitreten kommt der eigene Bestand nur mit ausdrücklicher Wahl mit.
+- **Herkunft** (`syncState.ts`): Der Bestand gehört dem Konto, das ihn anlegt
+  (`kydon.sync.user`), und einem Pool (`kydon.sync.v1`). Beides, der gemeinsame
+  Stand und die Löschvormerkungen bleiben, solange die Daten bleiben, also auch
+  nach dem Abmelden. Ein anderes Konto übernimmt, entscheidet und löscht hier
+  nichts still. Die Zweitschrift trägt dieselben Angaben; ohne bekannten
+  Besitzer wird sie als Sicherung beiseitegelegt (`setAside` in `unsent.ts`).
+- **Bindung:** Ein Lauf gilt für Konto, Pool und Räumungsstand
+  (`kydon.sync.epoch`), mit denen er begann, und prüft sie vor jedem
+  Vergleichen, Speichern und Schreiben. Der Räumungsstand wechselt, sobald der
+  Bestand dieses Geräts durch einen anderen ersetzt wird (`forgetSharedState`).
 - **Gesundheit** wird aus dem Dokument entfernt und getrennt, verschlüsselt
   übertragen (`lib/health/*`, `healthSync.ts`). Der Schlüssel stammt aus einer
   eigenen Passphrase, nicht aus dem Passwort.
@@ -243,7 +255,8 @@ Gemeinsamer Code: `_shared/stripe.ts` (ohne SDK, rein und prüfbar),
 - CSP `default-src 'self'`, `connect-src` nur Supabase und Open Food Facts,
   `frame-ancestors 'none'`, HSTS, COOP/CORP (`public/_headers`).
 - Der öffentliche Supabase-Schlüssel steht bewusst im Build; Schutz über RLS.
-- Abmelden leert das Gerät; Kontolöschung serverseitig; sicherheitsrelevante
+- Abmelden lässt den Bestand und seine Herkunft auf dem Gerät (§5); «Abmelden
+  und Gerät leeren» räumt beides; Kontolöschung serverseitig; sicherheitsrelevante
   Ereignisse in `security_events` mit Aufbewahrungsfrist.
 - `npm run security`: Typen, Richtlinienprüfung, Geheimnissuche, `npm audit`.
 - Details und Restrisiken: [sicherheit.md](sicherheit.md).
@@ -411,6 +424,8 @@ useAutoSync (AppShell): Start +2 s, Änderung +12 s, Netz zurück, Rückkehr nac
 SyncPanel „Jetzt abgleichen“ (von Hand, derselbe Weg)
   →  syncOnce()
   →  Besitzermarke kydon.sync.user: fremdes Konto auf dem Gerät? dann nichts schreiben
+  →  an Konto, Bestand und Räumungsstand binden; ändert sich davon etwas, endet
+     der Lauf vor dem nächsten Vergleichen, Speichern oder Schreiben
   →  sensitive_consents: gesundheitsnahe Angaben nur mit Einwilligung; sonst
      bleiben sie auf beiden Seiten, wie sie sind — weder gesendet noch gelöscht
      (sensitiveRule, docs/datenschutz-art9-abgleich.md)
