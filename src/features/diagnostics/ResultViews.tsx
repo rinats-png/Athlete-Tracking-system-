@@ -93,7 +93,7 @@ export function ResultViews({
             <div className="deep-card p-5" data-testid="result-value-card">
               {eyebrow}
               <div className="mt-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                <span className={big}>{value}</span>
+                <p className={`readout ${big}`}>{value}</p>
                 {previous?.score != null && result.score != null && (
                   <ChangePill diff={result.score - previous.score} value={result.score} unit={test.primaryUnit} locale={locale} />
                 )}
