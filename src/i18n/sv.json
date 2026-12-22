@@ -1022,10 +1022,6 @@
     "cardProfile": "Profil",
     "noVerdict": "Inget utlåtande för {{count}} tester till: det kräver minst fem jämförbara mätningar på olika dagar."
   },
-  "orb": {
-    "alt": "Prestationsprofil som form: värde {{score}}, från {{rated}} av {{total}} axlar med källbelagd referens.",
-    "altNoScore": "Prestationsprofil som form. En sammanfattning kräver fler källbelagda axlar."
-  },
   "actionOrb": {
     "open": "Öppna snabbåtgärder",
     "close": "Stäng snabbåtgärder",

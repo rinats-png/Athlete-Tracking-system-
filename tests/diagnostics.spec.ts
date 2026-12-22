@@ -17,12 +17,10 @@ test.describe('Übersicht', () => {
     for (const link of await start.all()) await expect(link).toHaveAttribute('href', /^\/tests\/[a-z0-9_]+$/)
   })
 
-  test('mit Messungen: Orb, Stärken, Potenzial, nächster Test, letzte Ergebnisse', async ({ page }) => {
+  test('mit Messungen: Leistungsprofil, Stärken, Potenzial, nächster Test, letzte Ergebnisse', async ({ page }) => {
     await openDemo(page)
     await page.goto('/uebersicht', { waitUntil: 'domcontentloaded' })
-    // Das Leistungsprofil steht seit dem Umbau als Orb da, nicht als
-    // Balkenliste — die Aussage ist dieselbe, die Form eine andere.
-    await expect(page.getByRole('img', { name: /Leistungsprofil als Form/ })).toBeVisible()
+    await expect(page.getByTestId('overview-profile')).toBeVisible()
     await expect(page.getByText('Deine Stärken')).toBeVisible()
     await expect(page.getByText('Grösstes Potenzial')).toBeVisible()
     await expect(page.getByText('Nächster sinnvoller Test')).toBeVisible()

@@ -30,6 +30,7 @@ import { ScoreSummary } from '@/features/shared/ScoreSummary'
 import { RadarProfile } from '@/components/charts/RadarProfile'
 import { ValueCard } from '@/components/signature/ValueCard'
 import { NextTestCard } from '@/components/signature/NextTestCard'
+import { changeReport } from '@/domain/change'
 import { performanceScore } from '@/domain/performanceScore'
 import { requirementGap } from '@/domain/requirementGap'
 import { LeverPanel } from './LeverPanel'
@@ -146,6 +147,43 @@ export function OverviewScreen({ lead }: { /** Hauptkarte direkt unter dem Seite
     )
   }
 
+  /** Eigene Werte mit der vergleichbaren Messung davor. Ohne belegte Achse stehen sie an erster Stelle. */
+  const recent = (
+    <Panel data-testid="overview-recent" className={ratedAxes.length > 0 ? undefined : 'rise mb-4'}>
+      <PanelHeader
+        title={t('overview.recent')}
+        action={
+          <Button asChild variant="ghost" size="sm">
+            <Link to="/verlauf/werte">{t('overview.seeAll')}</Link>
+          </Button>
+        }
+      />
+      <ul className="divide-y divide-line">
+        {latestResults.map((result) => {
+          const test = getTest(result.testSlug)
+          if (!test) return null
+          // Vergleichbare Messung davor, ohne Urteil: das steht nur im Ergebnis, gegen den Messfehler.
+          const previous = changeReport(data.results, result).previous
+          return (
+            <li key={result.id}>
+              <Link to={`/ergebnis/${result.id}`} className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-accent-quiet">
+                <span className="min-w-0">
+                  <span className="block text-[14px] leading-snug font-medium [overflow-wrap:anywhere]">{pick(test.name, locale)}</span>
+                  <span className="block text-[12px] text-ink-muted">
+                  {formatDate(result.performedAt, locale)}
+                  {previous && ` · ${t('analysis.before')} ${formatResultValue(previous, locale)}`}
+                </span>
+                  <OutdatedMark result={result} />
+                </span>
+                <span className={cn('readout shrink-0 text-[16px]')}>{formatResultValue(result, locale)}</span>
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
+    </Panel>
+  )
+
   return (
     <>
       <ScreenHeader
@@ -181,13 +219,15 @@ export function OverviewScreen({ lead }: { /** Hauptkarte direkt unter dem Seite
         </Link>
       )}
 
+      {ratedAxes.length === 0 && recent}
+
       {/*
        * Leistungsprofil: nur belegte Achsen bekommen eine Länge, unbelegte sind
        * schraffiert; ohne jede belegte Achse steht Text statt einer Form.
        */}
       <Panel className="rise mb-4" data-testid="overview-profile">
         <RadarProfile axes={axes} mode="population" locale={locale} />
-        <div className="border-t border-line"><ScoreSummary score={score} axes={axes} /></div>
+        {ratedAxes.length > 0 && <div className="border-t border-line"><ScoreSummary score={score} axes={axes} /></div>}
       </Panel>
       {ratedAxes.length > 0 && (
         <ul className="mb-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,7rem),1fr))] gap-2 sm:gap-3">
@@ -280,34 +320,7 @@ export function OverviewScreen({ lead }: { /** Hauptkarte direkt unter dem Seite
           <BetweenTestsPanel observations={observations} />
         </div>
 
-        <Panel>
-          <PanelHeader
-            title={t('overview.recent')}
-            action={
-              <Button asChild variant="ghost" size="sm">
-                <Link to="/verlauf/werte">{t('overview.seeAll')}</Link>
-              </Button>
-            }
-          />
-          <ul className="divide-y divide-line">
-            {latestResults.map((result) => {
-              const test = getTest(result.testSlug)
-              if (!test) return null
-              return (
-                <li key={result.id}>
-                  <Link to={`/ergebnis/${result.id}`} className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-accent-quiet">
-                    <span className="min-w-0">
-                      <span className="block truncate text-[14px] font-medium">{pick(test.name, locale)}</span>
-                      <span className="block text-[12px] text-ink-muted">{formatDate(result.performedAt, locale)}</span>
-                      <OutdatedMark result={result} />
-                    </span>
-                    <span className={cn('readout shrink-0 text-[16px]')}>{formatResultValue(result, locale)}</span>
-                  </Link>
-                </li>
-              )
-            })}
-          </ul>
-        </Panel>
+        {ratedAxes.length > 0 && recent}
       </div>
     </>
   )

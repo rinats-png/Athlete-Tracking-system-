@@ -1022,10 +1022,6 @@
     "cardProfile": "Profiel",
     "noVerdict": "Geen uitspraak bij {{count}} andere tests: daarvoor zijn minstens vijf vergelijkbare metingen op verschillende dagen nodig."
   },
-  "orb": {
-    "alt": "Prestatieprofiel als vorm: waarde {{score}}, uit {{rated}} van {{total}} assen met een gedocumenteerde referentie.",
-    "altNoScore": "Prestatieprofiel als vorm. Een samenvatting vereist nog meer gedocumenteerde assen."
-  },
   "actionOrb": {
     "open": "Snelle acties openen",
     "close": "Snelle acties sluiten",

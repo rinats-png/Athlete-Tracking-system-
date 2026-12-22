@@ -100,6 +100,10 @@ test.describe('Leistungsprofil auf der Übersicht', () => {
     await expect(profil.getByTestId('radar-none')).toBeVisible()
     await expect(page.getByRole('img', { name: NETZ })).toHaveCount(0)
     await expect(page.getByRole('main').getByText('—', { exact: true })).toHaveCount(0)
+    // Eigene Werte stehen dann vor der Erklärung, was fehlt.
+    const werte = page.getByTestId('overview-recent')
+    await expect(werte.getByRole('listitem').first()).toContainText(/\d/)
+    expect((await werte.boundingBox())!.y).toBeLessThan((await profil.boundingBox())!.y)
   })
 
   test('mit Demobestand: entweder ein Netz mit benannter Skala oder der Grund als Text', async ({ page }) => {

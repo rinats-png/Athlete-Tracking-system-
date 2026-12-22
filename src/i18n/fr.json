@@ -1022,10 +1022,6 @@
     "cardProfile": "Profil",
     "noVerdict": "Pas de conclusion pour {{count}} autres tests : il faut au moins cinq mesures comparables à des jours différents."
   },
-  "orb": {
-    "alt": "Profil de performance sous forme de figure : valeur {{score}}, d'après {{rated}} axes sur {{total}} avec référence sourcée.",
-    "altNoScore": "Profil de performance sous forme de figure. Une synthèse demande encore d'autres axes sourcés."
-  },
   "actionOrb": {
     "open": "Ouvrir les actions rapides",
     "close": "Fermer les actions rapides",
