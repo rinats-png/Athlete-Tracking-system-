@@ -7,9 +7,9 @@
  * Gewicht die Summe der Wiederholungen. Verglichen wird mit der letzten
  * Einheit derselben Übung im Trainingslog.
  *
- * BESSER NUR GEGEN DEN MESSFEHLER (Regel 7): die Streuung kommt aus der
- * eigenen Reihe dieser Übung (`typicalErrorOfSeries`), das Urteil aus
- * `judgeChange`. Unter vier Einheiten gibt es kein Urteil, nur die Differenz.
+ * BESSER NUR GEGEN DEN MESSFEHLER (Regel 7): die Streuung kommt aus den
+ * eigenen früheren Einheiten dieser Übung, das Urteil aus `judgeSeries`
+ * (change.ts). Unter fünf Einheiten gibt es kein Urteil, nur die Differenz.
  * Der e1RM ist eine Schätzung und heisst in der Oberfläche auch so.
  *
  * Gleiche Übung über Plan und freies Training: die Übungen des Trainingslogs
@@ -23,7 +23,7 @@
  *
  * Rein: kein React, kein Speicher, keine Uhr.
  */
-import { judgeChange, typicalErrorOfSeries, type ChangeJudgement } from '@/domain/change'
+import { judgeSeries, type ChangeJudgement } from '@/domain/change'
 import { e1rm, e1rmReliable, isWorkSet } from '@/domain/training'
 import type { SetLogEntry } from '@/domain/setLog'
 import type { StoredWorkout } from '@/lib/store/localStore'
@@ -44,8 +44,10 @@ export interface ExerciseSummary {
   /** Urteil; null ohne Vorwert. */
   verdict: ChangeJudgement | null
   detectablePercent: number | null
-  /** Einheiten dieser Übung bisher (für «ab der vierten …»). */
+  /** Einheiten dieser Übung, diese eingeschlossen. */
   points: number
+  /** So viele Einheiten fehlen bis zu einem Urteil. */
+  missing: number
 }
 
 export interface SessionSummary {
@@ -96,9 +98,7 @@ export function summarizeSession(sets: SetLogEntry[], history: StoredWorkout[], 
       if (v && v.metric === now.metric) series.push({ day: w.day, value: v.value })
     }
     const previous = series.at(-1) ?? null
-    const changePercent = previous && previous.value !== 0 ? Math.round(((now.value - previous.value) / Math.abs(previous.value)) * 1000) / 10 : null
-    const te = typicalErrorOfSeries([...series.map((p) => p.value), now.value])
-    const judged = changePercent != null ? judgeChange(changePercent, te) : null
+    const judged = previous ? judgeSeries([...series.map((p) => p.value), now.value], { step: now.metric === 'reps' ? 1 : null }) : null
     exercises.push({
       key,
       name,
@@ -107,10 +107,11 @@ export function summarizeSession(sets: SetLogEntry[], history: StoredWorkout[], 
       metric: now.metric,
       value: now.value,
       previous,
-      changePercent,
+      changePercent: judged?.changePercent ?? null,
       verdict: judged?.verdict ?? null,
       detectablePercent: judged?.detectablePercent ?? null,
       points: series.length + 1,
+      missing: judged?.missing ?? 0,
     })
   }
   return { sets: work.length, volumeKg: exercises.reduce((sum, e) => sum + e.volumeKg, 0), exercises }

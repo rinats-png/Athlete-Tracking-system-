@@ -118,7 +118,9 @@ Abhängigkeitsrichtung: `features → domain, data, lib, components`;
   benanntem Fehler abgelehnt (`newer_version`, `unknown_format`,
   `storage_full`, `invalid_json`).
 - **Weitere Schlüssel:** `kydon.sync.v1` (Sync-Zustand), `kydon.sync.base.v1`
-  (letzter gemeinsamer Stand je Datensatz und offene Konflikte), `kydon.theme`,
+  (letzter gemeinsamer Stand je Datensatz und offene Konflikte), `kydon.sync.user`
+  (welchem Konto der Bestand gehört), `kydon.sync.epoch` (Räumungsstand, §5),
+  `kydon.unsent.v1` (Verzeichnis der Sicherungen mit Ungesendetem), `kydon.theme`,
   `kydon.locale`, `kydon.coachStatus.v1` (letzter Zählstand), `kydon.billing.mode`.
   Alte `baseline.*`-Schlüssel werden beim Start umbenannt (`migrateStorage.ts`).
 
@@ -151,6 +153,16 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   Team arbeitet im Bestand des Inhabers; `rpc('my_pool_owner')` liefert,
   welcher Pool gilt. Beim Wechsel wird der lokale Bestand ersetzt; beim
   Beitreten kommt der eigene Bestand nur mit ausdrücklicher Wahl mit.
+- **Herkunft** (`syncState.ts`): Der Bestand gehört dem Konto, das ihn anlegt
+  (`kydon.sync.user`), und einem Pool (`kydon.sync.v1`). Beides, der gemeinsame
+  Stand und die Löschvormerkungen bleiben, solange die Daten bleiben, also auch
+  nach dem Abmelden. Ein anderes Konto übernimmt, entscheidet und löscht hier
+  nichts still. Die Zweitschrift trägt dieselben Angaben; ohne bekannten
+  Besitzer wird sie als Sicherung beiseitegelegt (`setAside` in `unsent.ts`).
+- **Bindung:** Ein Lauf gilt für Konto, Pool und Räumungsstand
+  (`kydon.sync.epoch`), mit denen er begann, und prüft sie vor jedem
+  Vergleichen, Speichern und Schreiben. Der Räumungsstand wechselt, sobald der
+  Bestand dieses Geräts durch einen anderen ersetzt wird (`forgetSharedState`).
 - **Gesundheit** wird aus dem Dokument entfernt und getrennt, verschlüsselt
   übertragen (`lib/health/*`, `healthSync.ts`). Der Schlüssel stammt aus einer
   eigenen Passphrase, nicht aus dem Passwort.
@@ -224,7 +236,8 @@ Gemeinsamer Code: `_shared/stripe.ts` (ohne SDK, rein und prüfbar),
 | Referenzen | `data/referenceModel.ts`, `references*.ts` | Methode (mean_sd, Perzentile, Bänder …), Qualität A–D, Quelle {Studie, n}, Lückenliste |
 | Radar | `lib/scoring.ts` | Bestleistung oder Perzentil, Fenster 18 Monate |
 | Score | `domain/performanceScore.ts` | erst ab 3 Achsen mit Referenz |
-| Messfehler | `domain/change.ts` | typischer Fehler je Athlet und Test ab 4 Messungen; Schwelle 1,96·√2; Urteile besser / schlechter / Rauschen / unbekannt / erste. `judgeChange` ist das einzige Urteil: auch der Trend (`analytics.ts`, Veränderung entlang der Geraden über den Zeitraum) und der Trainernachweis (`coachProof.ts`) urteilen darüber; unbekannter Messfehler = «unklar», keine Ersatzschwelle |
+| Messfehler | `domain/change.ts` | Urteil ab 4 früheren Messungen gegen die eigene Streuung: Unterschied > max(t·s·√(1+1/k), Ableseschritt); der beurteilte Wert steckt weder im Vergleichswert noch in der Streuung. Urteile besser / schlechter / Rauschen / unbekannt / erste. `judgeAgainst` / `judgeDifference` ist das einzige Urteil, auch für erste gegen letzte Messung (Verlauf, Trainernachweis, Jahresrückblick, Berichte); der Trend (`analytics.ts`) prüft die Steigung gegen ihren eigenen Fehler; unbekannte Streuung = «noch offen», keine Ersatzschwelle. Zahlen: `docs/sprint/OFFEN-AENDERUNGSREGEL.md` |
+| Entwicklung | `domain/performanceAssessment.ts` | Stufe (1 / 2 / 3–4 / ab 5 vergleichbare Messungen), vier getrennte Aussagen und die umschaltbaren Vergleiche; Anzeige `features/shared/DevelopmentBlock.tsx` |
 
 ## 9. Internationalisierung
 
@@ -242,7 +255,8 @@ Gemeinsamer Code: `_shared/stripe.ts` (ohne SDK, rein und prüfbar),
 - CSP `default-src 'self'`, `connect-src` nur Supabase und Open Food Facts,
   `frame-ancestors 'none'`, HSTS, COOP/CORP (`public/_headers`).
 - Der öffentliche Supabase-Schlüssel steht bewusst im Build; Schutz über RLS.
-- Abmelden leert das Gerät; Kontolöschung serverseitig; sicherheitsrelevante
+- Abmelden lässt den Bestand und seine Herkunft auf dem Gerät (§5); «Abmelden
+  und Gerät leeren» räumt beides; Kontolöschung serverseitig; sicherheitsrelevante
   Ereignisse in `security_events` mit Aufbewahrungsfrist.
 - `npm run security`: Typen, Richtlinienprüfung, Geheimnissuche, `npm audit`.
 - Details und Restrisiken: [sicherheit.md](sicherheit.md).
@@ -310,6 +324,7 @@ ein zweiter gebaut.
 | Form und Version der gespeicherten Daten | `src/lib/store/schema.ts` (zod, `MIGRATIONS`) |
 | Abgleich mit dem Server | `src/lib/supabase/sync.ts` (`syncOnce`, `resolveConflict`) |
 | Zwei Stände vergleichen und zusammenführen | `src/domain/syncMerge.ts` (Dokument), `src/domain/syncSeries.ts` (Einträge) |
+| Was gesundheitsnah ist und nur mit Einwilligung abgeglichen wird | `src/domain/sensitiveData.ts`; ob ein Widerruf umgesetzt ist: `removalOpen()` in `src/lib/sensitiveConsent.ts` |
 | Sicherung zurückspielen (Vorschau, Auswahl, rückgängig) | `src/domain/restore.ts` |
 | Welcher Pool (eigener Bestand oder Team) | SQL `my_pool_owner()` / `can_use_pool()` |
 | Zugriff auf Serverdaten | RLS-Richtlinien in `supabase/migrations` |
@@ -322,7 +337,8 @@ ein zweiter gebaut.
 | Suche über Sportarten, Tests, Einheiten, Pläne, Übungen | `src/domain/search.ts` (`searchAll`); Trainingsziele und ihre Zuordnung `src/data/searchFocus.ts`; Bildschirm `/suche` |
 | Referenzwerte und Quellen | `src/data/referenceModel.ts`, `references*.ts` |
 | Einordnung, Profil, Score | `src/lib/scoring.ts`, `src/domain/performanceScore.ts` |
-| Veränderung gegen Messfehler | `src/domain/change.ts` |
+| Veränderung gegen Messfehler | `src/domain/change.ts`; Literaturwerte je Verfahren und Gruppe `src/data/measurementError.ts` |
+| Persönliche Entwicklung: Stufen, Aussagen, Vergleiche | `src/domain/performanceAssessment.ts` |
 | Abgeleitete Kennzahlen | `src/lib/metrics/*` |
 | Texte der Oberfläche | `src/i18n/<lang>.json` / `.extra.json` |
 | Texte der Inhalte (Testnamen …) | `{ de, en }` im Datenmodul + `src/i18n/content/<lang>.json` |
@@ -408,14 +424,20 @@ useAutoSync (AppShell): Start +2 s, Änderung +12 s, Netz zurück, Rückkehr nac
 SyncPanel „Jetzt abgleichen“ (von Hand, derselbe Weg)
   →  syncOnce()
   →  Besitzermarke kydon.sync.user: fremdes Konto auf dem Gerät? dann nichts schreiben
+  →  an Konto, Bestand und Räumungsstand binden; ändert sich davon etwas, endet
+     der Lauf vor dem nächsten Vergleichen, Speichern oder Schreiben
   →  sensitive_consents: gesundheitsnahe Angaben nur mit Einwilligung; sonst
      bleiben sie auf beiden Seiten, wie sie sind — weder gesendet noch gelöscht
      (sensitiveRule, docs/datenschutz-art9-abgleich.md)
+     Widerruf: einmal räumen, nachlesen, auf dem Server festhalten
+     (cleared_withdrawal); bis dahin gilt der Lauf als gescheitert
   →  rpc('my_pool_owner')  (Pool wechseln? Ungesendetes sichern, dann lokalen
      Bestand ersetzen; aus dem eigenen Konto heraus vorher alles hochschicken)
   →  sync_revisions, Köpfe, geänderte Dokumente, Zeilen über dem Lesestand holen
+     (Kennungen in Gruppen: jede Adresse unter 4000 Zeichen)
   →  Drei-Wege-Vergleich und saveData() in einem Zug (SyncTarget.write)
-  →  gemeinsamen Stand speichern (kydon.sync.base.v1)
+  →  gemeinsamen Stand speichern (kydon.sync.base.v1); passt er nicht in den
+     Speicher: nichts Halbes, der Lauf endet mit storage_full und einem Hinweis
   →  schreiben: Grabsteine, Dokumente (.eq('revision', erwartet)), push_series
        ↳ jemand war schneller → von vorn, nichts überschrieben
   →  kydon.sync.v1 aktualisiert

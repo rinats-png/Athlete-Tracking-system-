@@ -2,9 +2,10 @@ import { DERIVE_VERSION } from '@/domain/metricContract'
 import { coachTarget, ownProfileOf, type Area } from '@/domain/accountAreas'
 import { isOwnProfile } from '@/domain/athleteName'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { backupNow, clearBackup, clearBackupNewer, clearRestorePoints, dropPendingBackup, dropRestorePoint, isBackupNewer, lastRestorePoint, markBackupNewer, recoverFromBackup, scheduleBackup, writeRestorePoint } from './backup'
+import { backupNow, backupOwner, backupOwnerStale, clearBackup, clearBackupNewer, clearRestorePoints, dropPendingBackup, dropRestorePoint, isBackupNewer, lastRestorePoint, markBackupNewer, recoverFromBackup, scheduleBackup, writeRestorePoint } from './backup'
 import { backupReminder, type BackupReminder } from '@/domain/backupReminder'
 import { buildDemoData, repairDemoTexts } from '@/data/demoSeed'
+import { isUntouched } from './placeholder'
 import { deriveMetrics, primaryValue } from '@/lib/metrics/derive'
 import { exportAthlete, importAthlete } from '@/lib/store/handover'
 import type { HandoverOutcome } from '@/lib/store/handover'
@@ -13,7 +14,7 @@ import { disciplineById } from '@/data/sportProfiles'
 import { athleteAtMeasurementAge } from '@/domain/measurementAge'
 import { ageAt, ratingContextOf, referenceStampOf } from '@/domain/referenceSelection'
 import { clearSkipped } from '@/domain/testDay'
-import { diaryKindOf, type ActiveWorkout } from '@/domain/activeWorkout'
+import { diaryKindOf, diaryKindOfSession, type ActiveWorkout } from '@/domain/activeWorkout'
 import {
   bodyWeightAt,
   clearData,
@@ -37,6 +38,7 @@ import {
   type StoredDiaryEntry,
   type StoredWorkout,
   type StoredTrainingBlock,
+  type StoredPlannedSession,
   type StoredPlanTemplate,
   type StoredCustomExercise,
   type StoredActivity,
@@ -75,7 +77,9 @@ import type { KioskResult } from '@/domain/kiosk'
 import { continueBlock, isRecordedCompletion, planDayFor } from '@/domain/trainingBlock'
 import { markDeletions } from '@/domain/syncRecords'
 import { applyRestore, undoRestore, type RestorePlan } from '@/domain/restore'
-import { adoptOwnership, forgetSharedState, markAthleteDeleted, ownerPrint, unmarkAthleteDeleted } from '@/lib/supabase/syncState'
+import { adoptOwnership, claimStore, forgetSharedState, markAthleteDeleted, onSyncStateChange, ownerPrint, readSyncOwner, releaseStore, storeIsForeign, unmarkAthleteDeleted } from '@/lib/supabase/syncState'
+import { storedUser } from '@/lib/supabase/session'
+import { forgetUnsent, setAside } from './unsent'
 import type { SyncTarget } from '@/lib/supabase/sync'
 import { mergeHealth, type IncomingHealth } from '@/lib/health/sync'
 import { FOCUS_HARD_LIMIT } from '@/domain/trainingFocus'
@@ -389,7 +393,6 @@ export interface AppDataValue {
   deleteTestDay: (id: string) => void
   deleteAssessment: (id: string) => void
   resetAll: () => void
-  loadDemo: () => void
   exportJson: () => string
   /**
    * Ausgewählte Einträge einer gelesenen Sicherung übernehmen
@@ -413,15 +416,19 @@ export interface AppDataValue {
 }
 
 /** Woher eine neue Einheit im Trainingslog stammt, wenn sie nicht dort eingetippt wurde. */
-type WorkoutOrigin = Pick<ActiveWorkout, 'kind' | 'path'>
+type WorkoutOrigin = Pick<ActiveWorkout, 'kind' | 'path'> & { data?: unknown }
 
 /**
  * Die Tagebuch-Art einer neuen Einheit: Lauf und Uhr sind Ausdauer, eine
- * geplante Einheit folgt ihrer Absicht (`/plan/heute?s=<Einheit>`), alles
- * andere ist Kraft.
+ * geplante Einheit folgt ihrer Absicht (`/plan/heute?s=<Einheit>`), eine freie
+ * reine Ergometer-Einheit ist Ausdauer, alles andere Kraft.
  */
 function originKindOf(blocks: StoredTrainingBlock[], origin: WorkoutOrigin | undefined): 'strength' | 'endurance' {
   if (origin?.kind === 'run' || origin?.kind === 'clock') return 'endurance'
+  if (origin?.kind === 'free') {
+    const s = (origin.data as { session?: StoredPlannedSession } | null | undefined)?.session
+    return s && Array.isArray(s.blocks) ? diaryKindOfSession(s) : 'strength'
+  }
   const id = origin?.kind === 'plan' ? new URLSearchParams(origin.path.split('?')[1]).get('s') : null
   const planned = id ? blocks.flatMap((b) => b.sessions).find((s) => s.id === id) : undefined
   return planned ? diaryKindOf(planned.primaryIntent) : 'strength'
@@ -493,11 +500,13 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
    * ersten Rendern, nicht nachgeladen. Ein nachgereichter Bestand liesse erst
    * den Leerzustand erscheinen und würde das Layout verschieben, sobald er
    * eintrifft; genau darauf gehen Fehlklicks zurück.
+   *
+   * NUR IN EINEN LEEREN BESTAND. Steht schon etwas da — auch ohne ein einziges
+   * Ergebnis —, gehört es jemandem und bleibt.
    */
   const [initial] = useState(() => loadData())
-  const [store, setStore] = useState<StoredData>(() =>
-    mode === 'demo' ? (countResults(initial.data) === 0 ? buildDemoData() : repairDemoTexts(initial.data)) : initial.data,
-  )
+  const [seeding] = useState(() => mode === 'demo' && isUntouched(initial.data))
+  const [store, setStore] = useState<StoredData>(() => (seeding ? buildDemoData() : mode === 'demo' ? repairDemoTexts(initial.data) : initial.data))
   const [storageBlocked, setStorageBlocked] = useState(initial.unavailable)
   /**
    * Bericht des Ladens. Ein zweiter Tab kann ihn ändern: schreibt dort eine
@@ -599,8 +608,13 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       // In der Zwischenzeit wurde schon geschrieben: dann gilt das Neue.
       if (storeRef.current !== initial.data) return
       // Mit der Räumung ging auch die Marke, wem dieser Bestand gehört. Ohne
-      // sie bekäme ihn das nächste Konto, das sich hier anmeldet.
-      if (recovery.ownership && !adoptOwnership(recovery.ownership)) return
+      // sie bekäme ihn das nächste Konto, das sich hier anmeldet. Kennt ihn auch
+      // die Zweitschrift nicht (vor dem 22.12.2026), wird nicht geraten.
+      const owned = recovery.ownership?.user != null
+      if (owned ? !adoptOwnership(recovery.ownership!) : readSyncOwner() == null && storedUser() != null) {
+        void setAside(recovery)
+        return
+      }
       storeRef.current = recovery.data
       // Die Zweitschrift kann älter sein als der letzte Abgleich.
       forgetSharedState()
@@ -618,8 +632,31 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode])
 
+  const rejected = loadReport.rejected.length
+  /**
+   * Der Bestand gehört dem Konto, das hier etwas einträgt — auch, wenn der
+   * Abgleich aus ist oder noch nie lief. Sonst gälte er nach dem Abmelden als
+   * herrenlos und landete im nächsten Konto, das sich hier anmeldet. Dasselbe
+   * gilt für die Zweitschrift: sie wird auch dann nachgeführt, wenn ein
+   * Abgleich nur die Herkunft geklärt und am Bestand nichts geändert hat.
+   */
   useEffect(() => {
-    if (mode === 'demo' && countResults(initial.data) === 0 && countResults(store) > 0) {
+    if (mode === 'demo' || isUntouched(store)) return
+    claimStore()
+    const follow = () => {
+      // Hat sie den neueren Stand (Quote voll), liess sich hier nicht alles
+      // lesen oder ist der Bestand gerade gelöscht worden, darf dieser hier sie
+      // nicht ersetzen.
+      if (rejected > 0 || readSyncOwner() == null || isWriteLocked() || isBackupNewer() || !backupOwnerStale()) return
+      const now = latest()
+      if (!isUntouched(now)) backupOwner(now)
+    }
+    follow()
+    return onSyncStateChange(follow)
+  }, [mode, store, rejected, latest])
+
+  useEffect(() => {
+    if (seeding) {
       if (!persist(store) && !isWriteLocked()) setStorageBlocked(true)
     }
     // Nur beim Moduswechsel, nicht bei jeder Änderung.
@@ -1616,17 +1653,21 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           label: data.assessments.find((a) => a.id === id)?.title ?? '',
         }),
       resetAll: () => {
+        const fresh = emptyData()
+        storeRef.current = fresh
+        // Zuerst: ein Abgleich, der gerade läuft — auch in einem anderen Tab —,
+        // hielte den leeren Bestand sonst für lauter gelöschte Angaben. Das
+        // Gerät ist leer, das Konto nicht: der nächste Abgleich holt es wieder.
+        forgetSharedState()
+        // War es der Bestand eines anderen Kontos, ist das Gerät jetzt frei.
+        if (storeIsForeign()) releaseStore()
         clearData()
         lastRawRef.current = null
         void clearBackup()
-        // Das Gerät ist leer, das Konto nicht: der nächste Abgleich holt es wieder.
-        forgetSharedState()
-        const fresh = emptyData()
-        storeRef.current = fresh
+        forgetUnsent()
         setStore(fresh)
         setStorageBlocked(false)
       },
-      loadDemo: () => void commitStore(buildDemoData(), { plain: true }),
       store,
       currentStore: () => storeRef.current,
       syncTarget,
@@ -1700,11 +1741,6 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
   const tracked = useMemo(() => withTracking(value), [value])
 
   return <AppDataContext.Provider value={tracked}>{children}</AppDataContext.Provider>
-}
-
-/** Messungen über alle Athleten — nur zur Frage «ist der Bestand leer?». */
-function countResults(store: StoredData): number {
-  return store.athletes.reduce((sum, athlete) => sum + athlete.results.length, 0)
 }
 
 export function useAppData() {

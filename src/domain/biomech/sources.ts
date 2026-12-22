@@ -105,7 +105,7 @@ export const BIOMECH_SOURCES = {
     citation: 'Munro A, Herrington L, Carolan M. Reliability of 2-dimensional video assessment of frontal-plane dynamic knee valgus during common athletic screening tasks. J Sport Rehabil 2012;21(1):7–11.',
     doi: '10.1123/jsr.21.1.7',
     pmid: '22104115',
-    supports: 'Frontaler Projektionswinkel des Knies (FPPA) aus 2D-Video: Messfehler (SEM 2,7–3,0°) und kleinste erkennbare Veränderung (7,5–8,9°).',
+    supports: 'Frontaler Projektionswinkel des Knies (FPPA) aus 2D-Video: Messfehler (SEM 2,7–3,0°) und kleinste erkennbare Veränderung (7,5–8,9°), nur für einbeinige Kniebeuge, Drop Jump und einbeinige Landung; nicht auf beidbeinige Kniebeugen oder Ausfallschritte übertragbar.',
     kind: 'messung',
   }),
   noyes2005: src({

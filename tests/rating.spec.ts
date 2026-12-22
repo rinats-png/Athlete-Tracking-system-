@@ -94,7 +94,8 @@ test.describe('Einordnung', () => {
   })
 
   test('die Athletenkohorte der eigenen Sportart trägt die Stufe, nicht die Bevölkerung', () => {
-    const rating = rateResult(result('grip_strength', { gripKg: 43 }), male(['fencing']))
+    const rating = withReference({ testSlug: 'grip_strength', metricKey: 'gripKg', method: 'mean_sd', mean: 40, sd: 8, disciplineIds: ['fencing'] }, () =>
+      rateResult(result('grip_strength', { gripKg: 43 }), male(['fencing'])))
     expect(rating.comparison?.entry.cohort).toBe('athlete')
     expect(rating.comparison?.entry.disciplineIds).toContain('fencing')
     // Die Bevölkerungsreferenz bleibt als Alternative erhalten (§17).
@@ -102,15 +103,15 @@ test.describe('Einordnung', () => {
   })
 
   test('Griffkraft Erwachsener: Perzentil nur zur Orientierung, keine Stufe', () => {
-    // Tomkinson et al. 2025 ist auf «sitzend» harmonisiert, die App misst
-    // stehend (Entscheidung der Leitung): Perzentil ja, Stufe nein.
+    // Tomkinson et al. 2025 ist auf «sitzend», hydraulisches Gerät und die beste
+    // Hand harmonisiert (Entscheidung der Leitung): Perzentil ja, Stufe nein.
     const rating = rateResult(result('grip_strength', { gripKg: 52 }), male())
     expect(rating.level).toBeNull()
     expect(rating.basis).toBe('none')
     expect(rating.gap).toBe('orientation_only')
     expect(rating.comparison?.percentile).toBeNull()
     expect(rating.comparison?.orientationPercentile).toBeGreaterThan(0)
-    expect(rating.comparison?.entry.protocolNote?.de).toMatch(/stehend/)
+    expect(rating.comparison?.entry.protocolNote?.de).toMatch(/sitzend/)
   })
 
   test('ohne Referenz gibt es keine Stufe — und der Grund steht dabei', () => {

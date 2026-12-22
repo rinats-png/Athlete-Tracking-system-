@@ -1,0 +1,13 @@
+quelle_doi,tabelle,test,variante,kennzahl,einheit,geschlecht,alter_von,alter_bis,gruppe,n,statistik,wert,lesestand
+10.3390/jfmk8030090,Table 1,special_wrestling_fitness_test,puppe_suplex_23_25_30,wuerfe_gesamt,Würfe,m,,,Medaillengewinner Junioren/Kadetten Kroatien,26,mean,26.96,zwei
+10.3390/jfmk8030090,Table 1,special_wrestling_fitness_test,puppe_suplex_23_25_30,wuerfe_gesamt,Würfe,m,,,Medaillengewinner Junioren/Kadetten Kroatien,26,sd,3.61,zwei
+10.3390/jfmk8030090,Table 1,special_wrestling_fitness_test,puppe_suplex_23_25_30,hf_summe,bpm,m,,,Medaillengewinner Junioren/Kadetten Kroatien,26,mean,347.11,zwei
+10.3390/jfmk8030090,Table 1,special_wrestling_fitness_test,puppe_suplex_23_25_30,hf_summe,bpm,m,,,Medaillengewinner Junioren/Kadetten Kroatien,26,sd,19.93,zwei
+10.3390/jfmk8030090,Table 1,special_wrestling_fitness_test,puppe_suplex_23_25_30,swft_index,Index,m,,,Medaillengewinner Junioren/Kadetten Kroatien,26,mean,12.92,zwei
+10.3390/jfmk8030090,Table 1,special_wrestling_fitness_test,puppe_suplex_23_25_30,swft_index,Index,m,,,Medaillengewinner Junioren/Kadetten Kroatien,26,sd,2.19,zwei
+10.3390/jfmk8030090,Table 1,special_wrestling_fitness_test,puppe_suplex_23_25_30,wuerfe_gesamt,Würfe,m,,,ohne Medaille Junioren/Kadetten Kroatien,23,mean,24.78,zwei
+10.3390/jfmk8030090,Table 1,special_wrestling_fitness_test,puppe_suplex_23_25_30,wuerfe_gesamt,Würfe,m,,,ohne Medaille Junioren/Kadetten Kroatien,23,sd,2.95,zwei
+10.3390/jfmk8030090,Table 1,special_wrestling_fitness_test,puppe_suplex_23_25_30,hf_summe,bpm,m,,,ohne Medaille Junioren/Kadetten Kroatien,23,mean,342.5,zwei
+10.3390/jfmk8030090,Table 1,special_wrestling_fitness_test,puppe_suplex_23_25_30,hf_summe,bpm,m,,,ohne Medaille Junioren/Kadetten Kroatien,23,sd,18.16,zwei
+10.3390/jfmk8030090,Table 1,special_wrestling_fitness_test,puppe_suplex_23_25_30,swft_index,Index,m,,,ohne Medaille Junioren/Kadetten Kroatien,23,mean,13.98,zwei
+10.3390/jfmk8030090,Table 1,special_wrestling_fitness_test,puppe_suplex_23_25_30,swft_index,Index,m,,,ohne Medaille Junioren/Kadetten Kroatien,23,sd,1.83,zwei

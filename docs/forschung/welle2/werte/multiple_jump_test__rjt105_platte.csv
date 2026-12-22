@@ -1,0 +1,10 @@
+quelle_doi,tabelle,test,variante,kennzahl,einheit,geschlecht,alter_von,alter_bis,gruppe,n,statistik,wert,lesestand
+10.3390/biomechanics1010001,Tab. 3,multiple_jump_test,multiple_jump_test__rjt105_platte,rsi_best5_versuch1,m/s,m,,,"krafttrainierte Männer, Mannschafts- und Einzelsport, Kraftmessplatte",25,mean,1.29,zwei
+10.3390/biomechanics1010001,Tab. 3,multiple_jump_test,multiple_jump_test__rjt105_platte,rsi_best5_versuch1,m/s,m,,,"krafttrainierte Männer, Mannschafts- und Einzelsport, Kraftmessplatte",25,sd,0.305,zwei
+10.3390/biomechanics1010001,Tab. 3,multiple_jump_test,multiple_jump_test__rjt105_platte,rsi_best5_versuch1,%,m,,,"krafttrainierte Männer, Mannschafts- und Einzelsport, Kraftmessplatte",25,CV,5.7,zwei
+10.3390/biomechanics1010001,Tab. 3,multiple_jump_test,multiple_jump_test__rjt105_platte,rsi_best5_versuch2,m/s,m,,,"krafttrainierte Männer, Mannschafts- und Einzelsport, Kraftmessplatte",25,mean,1.318,zwei
+10.3390/biomechanics1010001,Tab. 3,multiple_jump_test,multiple_jump_test__rjt105_platte,rsi_best5_versuch2,m/s,m,,,"krafttrainierte Männer, Mannschafts- und Einzelsport, Kraftmessplatte",25,sd,0.306,zwei
+10.3390/biomechanics1010001,Tab. 3,multiple_jump_test,multiple_jump_test__rjt105_platte,rsi_best5_versuch2,%,m,,,"krafttrainierte Männer, Mannschafts- und Einzelsport, Kraftmessplatte",25,CV,6.3,zwei
+10.3390/biomechanics1010001,Tab. 3,multiple_jump_test,multiple_jump_test__rjt105_platte,rsi_best5_versuch3,m/s,m,,,"krafttrainierte Männer, Mannschafts- und Einzelsport, Kraftmessplatte",25,mean,1.301,zwei
+10.3390/biomechanics1010001,Tab. 3,multiple_jump_test,multiple_jump_test__rjt105_platte,rsi_best5_versuch3,m/s,m,,,"krafttrainierte Männer, Mannschafts- und Einzelsport, Kraftmessplatte",25,sd,0.311,zwei
+10.3390/biomechanics1010001,Tab. 3,multiple_jump_test,multiple_jump_test__rjt105_platte,rsi_best5_versuch3,%,m,,,"krafttrainierte Männer, Mannschafts- und Einzelsport, Kraftmessplatte",25,CV,6.2,zwei

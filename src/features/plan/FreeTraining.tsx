@@ -10,6 +10,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { readActiveWorkout } from '@/lib/activeWorkout'
 import { planMode } from '@/domain/planMode'
 import { libraryPlanUsable, librarySession } from '@/domain/library'
+import { diaryKindOfSession } from '@/domain/activeWorkout'
 import { canStartCustom, customSession, MAX_FREE_EXERCISES, type FreePick } from '@/domain/freeSession'
 import type { SetLogEntry } from '@/domain/setLog'
 import type { StoredPlannedSession } from '@/lib/store/localStore'
@@ -24,7 +25,7 @@ import { measuredMinutes, validMinutes } from '@/domain/activeWorkout'
 import { formatClock } from '@/domain/workoutClock'
 import { summarizeSession } from '@/domain/workoutSummary'
 import { catalogKeyOf } from '@/domain/catalogKey'
-import { blockText, diaryKindOf, sessionName, sessionSource } from '@/features/plan/planText'
+import { blockText, sessionName, sessionSource } from '@/features/plan/planText'
 import { cn } from '@/lib/utils'
 import { CoverImage } from '@/components/ui/CoverImage'
 import { startWithCard } from '@/lib/workoutPrefs'
@@ -239,7 +240,7 @@ export function FreePlayerScreen() {
     if (rpe == null || durationMin == null || minutesProblem) return
     const today = localDay()
     const summary = summarizeSession(log.sets, workouts, catalogKeyOf)
-    logFreeSession({ day: today, title: sessionName(session, t), durationMin, rpe, kind: diaryKindOf(session.primaryIntent), sets: log.sets })
+    logFreeSession({ day: today, title: sessionName(session, t), durationMin, rpe, kind: diaryKindOfSession(session), sets: log.sets })
     run.clear()
     const state: SummaryState = { title: sessionName(session, t), kind: 'strength', durationMin, rpe, hr: null, summary, distanceM: null, rounds: null, back: '/plan' }
     navigate('/plan/fertig', { state })

@@ -480,7 +480,60 @@
     "rtValidTrials": "Intentos válidos",
     "rtFalseStarts": "Salidas en falso",
     "rtErrors": "Errores (casilla equivocada)",
-    "refreshHz": "Frecuencia de refresco"
+    "refreshHz": "Frecuencia de refresco",
+    "time400S": "Tiempo en 400 m",
+    "time200S": "Tiempo en 200 m",
+    "peakTorqueNm": "Par máximo",
+    "peakForceN": "Fuerza máxima",
+    "punchPowerWkg": "Potencia de golpeo",
+    "vo2max_ml_kg_min": "VO₂max",
+    "pmaxWkg": "Potencia máxima por kg",
+    "f0NKg": "Fuerza máxima teórica F0",
+    "v0Ms": "Velocidad máxima teórica V0",
+    "totalKicks": "Patadas totales",
+    "fatigueIndexPercent": "Índice de fatiga",
+    "taaaScore": "Puntuación TAAA",
+    "hrDifference": "Diferencia de frecuencia cardíaca",
+    "criticalPowerW": "Potencia crítica (CP)",
+    "wPrimeKj": "W′",
+    "pmaxW": "Potencia máxima",
+    "f0N": "Fuerza máxima teórica F0",
+    "v0Rpm": "Cadencia máxima teórica V0",
+    "meanForceN": "Fuerza media",
+    "hopLeftCm": "Distancia de salto izquierda",
+    "hopRightCm": "Distancia de salto derecha",
+    "meanPowerW": "Potencia media",
+    "totalDistanceM": "Distancia total",
+    "sprint1S": "Esprint 1",
+    "sprint2S": "Esprint 2",
+    "sprint3S": "Esprint 3",
+    "sprint4S": "Esprint 4",
+    "sprint5S": "Esprint 5",
+    "sprint6S": "Esprint 6",
+    "touches": "Toques",
+    "forceLeftN": "Fuerza izquierda",
+    "forceRightN": "Fuerza derecha",
+    "meanJumpHeightCm": "Altura media de salto",
+    "meanContactTimeMs": "Tiempo medio de contacto",
+    "rsi": "Índice de fuerza reactiva (RSI)",
+    "load3RmKg": "Carga 3RM",
+    "squat5RmKg": "Sentadilla 5RM",
+    "bench5RmKg": "Press de banca 5RM",
+    "deadlift5RmKg": "Peso muerto 5RM",
+    "squat3RmKg": "Sentadilla 3RM",
+    "bench3RmKg": "Press de banca 3RM",
+    "deadlift3RmKg": "Peso muerto 3RM",
+    "squat10RmKg": "Sentadilla 10RM",
+    "press10RmKg": "Press 10RM",
+    "hrEndBpm": "Frecuencia cardíaca al final",
+    "hrAfter60Bpm": "Frecuencia cardíaca tras 60 s",
+    "successfulAttempts": "Intentos válidos",
+    "posture": "Postura",
+    "holdSeconds": "Tiempo de mantenimiento",
+    "takeOff": "Despegue",
+    "punchType": "Tipo de golpe",
+    "bodySide": "Lado del cuerpo",
+    "pullGrip": "Agarre"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -591,7 +644,8 @@
     "repsUnreliable": "Por encima de {{limit}} repeticiones la estimación del 1RM varía considerablemente.",
     "deviceRequired": "En este test el resultado depende del dispositivo. Anota cuál se usó — si no, el valor no será comparable después.",
     "notANumber": "Número no válido o ambiguo – p. ej. {{example}}",
-    "date": "Introduce una fecha válida"
+    "date": "Introduce una fecha válida",
+    "choice": "Elige una de las opciones"
   },
   "attempts": {
     "title": "Intentos",
@@ -783,15 +837,15 @@
   },
   "flags": {
     "personal_best": "Nueva mejor marca",
-    "personal_best_change": "Nueva mejor marca — antes {{previous}}, {{changePercent}} %",
-    "significant_improvement": "Mejora marcada: {{changePercent}} %",
-    "significant_regression": "Descenso marcado: {{changePercent}} %",
+    "personal_best_change": "Nueva mejor marca — antes {{previous}}, {{change}}",
+    "significant_improvement": "Mejora por encima de tu variación habitual: {{change}}",
+    "significant_regression": "Descenso por encima de tu variación habitual: {{change}}",
     "insufficient_data": "Primera medición de este test",
     "submaximal_effort": "No llevado al máximo (RPE {{rpe}})",
     "missing_context": "Datos incompletos",
     "outlier": "Valor inusual — verifica la medición",
-    "efficiency_gain": "{{changePercent}} % más de rendimiento con {{rpeDelta}} puntos menos de esfuerzo percibido",
-    "threshold": "Un cambio solo cuenta como marcado si supera tu propia variación de medición en este test (1,96 · √2 × error típico). Para ello hacen falta al menos cuatro mediciones; antes no se indica ninguna mejora ni empeoramiento.",
+    "efficiency_gain": "{{change}} más de rendimiento con {{rpeDelta}} puntos menos de esfuerzo percibido",
+    "threshold": "Un cambio solo se menciona cuando supera tu propia variación habitual en este test. Para eso hacen falta al menos cinco mediciones comparables. Este umbral es una decisión de la app.",
     "regressionTitle": "Mayor descenso",
     "regressionNeutral": "Un descenso se nombra aquí igual que una mejora. Puede tener muchas causas — forma del día, enfermedad, un bloque de entrenamiento con otro enfoque."
   },
@@ -1025,7 +1079,9 @@
       "implausible_value": "Un valor guardado queda fuera de lo que este test puede medir. No se valora — revisa la entrada.",
       "age_open": "Para tu edad no está aclarado a qué categoría de edad de la fuente perteneces. Hasta entonces no hay comparación. El valor sigue siendo comparable contigo mismo.",
       "protocol_deviation": "En esta medición consta una desviación del protocolo o una interrupción. Los valores de comparación solo valen para la ejecución completa.",
-      "other_setting": "Los valores de comparación solo valen para una condición concreta, por ejemplo una sola repetición o un peso de balón fijo. Tu medición difiere y sigue siendo comparable contigo mismo."
+      "other_setting": "Los valores de comparación solo valen para una condición concreta, por ejemplo una sola repetición o un peso de balón fijo. Tu medición difiere y sigue siendo comparable contigo mismo.",
+      "no_variant": "Los valores de referencia valen para una ejecución concreta del test. En esta medición no consta cómo se ejecutó; puedes añadirlo al corregir el valor.",
+      "other_variant": "Los valores de referencia valen para una ejecución del test distinta de la tuya. El valor sigue siendo comparable contigo mismo."
     },
     "basisPercentile": "desde el percentil {{percentile}} frente a {{group}}",
     "basisBand": "desde la banda «{{band}}» de la fuente, frente a {{group}}",
@@ -1240,12 +1296,13 @@
     "emptyBody": "En cuanto haya resultados, aquí aparece la evolución por test.",
     "observations": "Observaciones",
     "observationsHint": "Recuperación, entorno, sensores, cuerpo — registrado, no valorado.",
-    "withinNoise": "Sin cambio demostrado",
+    "withinNoise": "Dentro de tu variación",
     "noVerdict": "Sin conclusión",
-    "errorBasis": "Tu error de medición: {{error}} %, demostrado a partir de {{detect}} %",
-    "errorUnknown": "Error de medición aún desconocido (a partir de 4 mediciones): por eso ni mejor ni peor.",
+    "errorBasis": "Solo una diferencia de más de {{limit}} supera tu variación habitual.",
+    "errorUnknown": "Tu variación habitual se conoce a partir de cinco mediciones. Hasta entonces aquí no dice ni mejor ni peor.",
     "deviceOnly": "Solo mediciones en este dispositivo: {{device}}. Otros dispositivos miden de otra forma y no se comparan.",
-    "otherProtocol": "Fuera de la curva por haberse medido de otra forma (método, protocolo o carga): {{count}}. Solo se comparan mediciones hechas en las mismas condiciones."
+    "otherProtocol": "Fuera de la curva por haberse medido de otra forma (método, ejecución, protocolo o carga): {{count}}. Solo se comparan mediciones hechas en las mismas condiciones.",
+    "noBasis": "Aquí no se puede decir si es más que la variación."
   },
   "calendar": {
     "eyebrow": "Historial",
@@ -1275,22 +1332,9 @@
     "hint": "El contador registra los niveles alcanzados y corre desde el primero. Las señales acústicas vienen del audio de tu protocolo — la app no marca deliberadamente ningún ritmo propio, que sería otra carga con el mismo nombre."
   },
   "change": {
-    "title": "Cambio",
-    "first": "Esta es tu primera medición en este test. A partir de la segunda aparece aquí el cambio.",
-    "sincePrevious": "frente a la medición de hace {{days}} días",
-    "unknownError": "Aún no se sabe cuánto varían tus valores en este test de un día a otro. Tras {{count}} mediciones más, la app podrá decir si un cambio supera esa variación.",
-    "verdict": {
-      "better": "Es más de lo necesario para constatar un cambio real: con tu variación habitual del {{error}} % en este test (de {{points}} mediciones), cuenta a partir del {{detectable}} %. La mejora se sostiene.",
-      "worse": "Es más de lo necesario para constatar un cambio real: con tu variación habitual del {{error}} % (de {{points}} mediciones), cuenta a partir del {{detectable}} %. El descenso no es ruido de medición.",
-      "within_noise": "Demasiado poco para distinguirlo de tu variación habitual. Con un {{error}} % de variación en este test (de {{points}} mediciones), un cambio sería detectable a partir del {{detectable}} %.",
-      "unknown_error": "Aún no se sabe cuánto varían tus valores en este test."
-    },
-    "provenTitle": "Cambio demostrado",
-    "provenBody": "Esto es más que un buen día. Para eso está el informe: el cambio documentado con variación, referencia y procedencia — para ti, tu entrenador o el club.",
+    "provenBody": "El informe recoge el cambio con su límite, el grupo de referencia y el origen — para ti, tu entrenador o el club.",
     "toReport": "Documentar en el informe",
-    "toPricing": "Paquetes",
     "noiseAdvantage": "La ventaja de saberlo: quien lo sabe no cambia su programa ahora — por un número que mañana será distinto.",
-    "firstProtocol": "Es tu primera medición en estas condiciones. Las mediciones anteriores con otro método, protocolo o carga no se comparan: {{count}}.",
     "plus": {
       "higher_is_better": "Más = el valor subió",
       "lower_is_better": "Más = el valor bajó"
@@ -1357,8 +1401,8 @@
     "ofTwelve": "{{count}} de 12",
     "development": "Evolución",
     "developmentHint": "Solo cuenta lo que supera tu propia variación.",
-    "gain": "Mayor mejora constatada: {{test}}, +{{percent}} %.",
-    "drop": "Mayor descenso constatado: {{test}}, −{{percent}} %.",
+    "gain": "Mayor mejora por encima de tu variación habitual: {{test}}, {{change}}.",
+    "drop": "Mayor descenso por encima de tu variación habitual: {{test}}, {{change}}.",
     "noGain": "Ningún cambio este año supera tu variación habitual. No significa que no haya pasado nada — solo que estas mediciones no pueden constatarlo.",
     "withinNoise": "{{count}} tests más cambiaron, pero dentro de tu variación habitual.",
     "generalProfile": "Perfil general",
@@ -1369,12 +1413,12 @@
     "cardFooter": "{{results}} mediciones en {{year}}",
     "cardCaveat": "Media de los percentiles de los ejes con referencia. No es una afirmación médica ni es comparable entre deportes.",
     "cardPrivacy": "La imagen se genera en tu dispositivo y no se sube a ningún sitio. Lo que hagas con ella depende de ti.",
-    "cardSentenceGain": "{{test}}: +{{percent}} % — por encima de tu propia variación.",
+    "cardSentenceGain": "{{test}}: {{change}} — por encima de tu propia variación.",
     "cardSentenceNone": "Ningún cambio por encima de tu propia variación. Y ninguno inventado.",
-    "cardProven": "demostrado",
+    "cardProven": "por encima de la variación",
     "cardWithinNoise": "dentro de la variación",
     "cardProfile": "Perfil",
-    "noVerdict": "Sin conclusión en {{count}} tests más: tu error de medición ahí aún es desconocido (a partir de 4 mediciones; en el tiempo de reacción, en el mismo dispositivo)."
+    "noVerdict": "Sin conclusión en {{count}} tests más: hacen falta al menos cinco mediciones comparables en días distintos."
   },
   "orb": {
     "alt": "Perfil de rendimiento como forma: valor {{score}}, de {{rated}} de {{total}} ejes con referencia documentada.",
@@ -1456,10 +1500,10 @@
     "firstMeasure": "Medido el {{date}} — sin medición anterior con la que comparar.",
     "noTests": "No hay tests asignados a esta área. Tú decides la medición de seguimiento.",
     "verdict": {
-      "better": "Medido un {{amount}} % mejor desde entonces ({{date}}) — por encima de tu propia dispersión.",
-      "worse": "Medido un {{amount}} % más bajo desde entonces ({{date}}) — por encima de tu propia dispersión.",
-      "within_noise": "{{amount}} % de diferencia desde entonces ({{date}}) — dentro de tu propia dispersión, sin progreso demostrado.",
-      "unknown_error": "Vuelto a medir el {{date}}. Pocas mediciones para indicar la dispersión.",
+      "better": "Medido {{change}} mejor desde entonces ({{date}}) — más que tu propia variación.",
+      "worse": "Medido {{change}} peor desde entonces ({{date}}) — más que tu propia variación.",
+      "within_noise": "{{change}} de diferencia desde entonces ({{date}}) — dentro de tu propia variación.",
+      "unknown_error": "Vuelto a medir el {{date}}: {{change}} de diferencia. Aún no se sabe si es más que la variación.",
       "first": "Medido el {{date}} — sin medición anterior con la que comparar."
     },
     "notATrainingPlan": "KYDON mide y clasifica. Los ejercicios, series y planes de entrenamiento están ausentes a propósito — la frase de arriba es tuya, la app no añade nada ni la analiza.",
@@ -2156,17 +2200,18 @@
     "coverage": "{{measured}} de {{total}} tests clave",
     "changes": {
       "title": "Cambios",
-      "sub": "Respecto a la medición anterior, comprobados frente al error de medición.",
       "all": "Historial",
       "none": "Desde la segunda medición de un test, aquí aparece el cambio.",
       "verdict": {
         "better": "por encima del ruido de medición, mejor",
         "worse": "por encima del ruido de medición, peor",
-        "within_noise": "dentro del ruido, sin diferencia demostrada",
-        "unknown_error": "error de medición aún desconocido",
+        "within_noise": "dentro del ruido de medición",
+        "unknown_error": "ruido de medición aún desconocido",
         "first": "primera medición"
       },
-      "unsure": "sin probar"
+      "unsure": "sin probar",
+      "sub_average": "comparado con el promedio de las cuatro mediciones anteriores",
+      "sub_previous": "comparado con la medición anterior"
     },
     "gap": {
       "title": "Mayor brecha medible",
@@ -2302,7 +2347,9 @@
     "newerVersion": "Tu cuenta contiene datos de una versión más nueva de KYDON. Quedan intactos. Actualiza la app para verlos aquí.",
     "plans": "Hay dos planes de entrenamiento en curso a la vez. Se conservan ambos: elige cuál continúa.",
     "openPlans": "Ir a los planes",
-    "unsent": "Al cambiar los datos había entradas sin sincronizar. Están guardadas en este dispositivo."
+    "unsent": "Este dispositivo guarda una copia con entradas que no se sincronizan.",
+    "storageFull": "No hay suficiente memoria en este dispositivo para sincronizar. Aquí no se pierde nada, pero lo nuevo no llega a tu cuenta. Guarda una copia de tus datos en el perfil y libera espacio.",
+    "unsentDeleted": "Se eliminó un atleta en otro dispositivo. Los datos que solo estaban aquí están guardados en este dispositivo."
   },
   "quickStart": {
     "title": "Empieza ya — sin plan",
@@ -2323,5 +2370,40 @@
   "sheet": {
     "close": "Cerrar",
     "infoTitle": "Explicación"
+  },
+  "variants": {
+    "title": "Variante",
+    "hint": "La forma de ejecución cambia el valor. Solo se compara lo que se ha ejecutado igual; sin indicación, solo con mediciones que tampoco la tienen.",
+    "changed": "La última vez se ejecutó de otra forma. Este valor no se compara con los anteriores.",
+    "firstStated": "Las mediciones anteriores no indican la ejecución y no se comparan con esta. Si fue igual, añádela allí en «Corregir valor».",
+    "withReference": "valores de referencia disponibles",
+    "suggestion": "Sugerencia: {{variant}}. Para ello hay valores de referencia documentados.",
+    "posture": {
+      "1": "Sentado",
+      "2": "De pie"
+    },
+    "holdSeconds": {
+      "2": "2 s",
+      "3": "3 s"
+    },
+    "takeOff": {
+      "1": "Desde parado",
+      "2": "Con un paso de impulso"
+    },
+    "punchType": {
+      "1": "Jab",
+      "2": "Cross",
+      "3": "Gancho (hook)",
+      "4": "Uppercut"
+    },
+    "bodySide": {
+      "1": "Izquierda",
+      "2": "Derecha"
+    },
+    "pullGrip": {
+      "1": "Agarre prono",
+      "2": "Agarre neutro",
+      "3": "Agarre supino"
+    }
   }
 }

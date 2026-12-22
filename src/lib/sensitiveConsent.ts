@@ -12,6 +12,7 @@
  *
  * Ohne Supabase-Import: die Registrierung liegt im Startpaket.
  */
+import { readSyncOwner, readSyncState } from '@/lib/supabase/syncState'
 
 /** Fassung des Einwilligungstexts. Eine neue Fassung gilt als «nicht gefragt». */
 export const SENSITIVE_CONSENT_VERSION = '2026-10-13'
@@ -94,8 +95,9 @@ export function onSensitiveConsentChange(listener: () => void): () => void {
 /**
  * Ob dieses Gerät gesundheitsnahe Angaben im eigenen Bestand auf dem Server
  * hinterlassen haben kann: `with` seit dem ersten Lauf mit Einwilligung,
- * `without`, nachdem ein Abgleich nach einem Widerruf dort aufgeräumt hat. Bis
- * dahin räumt jeder Lauf weiter; danach nie wieder von selbst.
+ * `without`, sobald nach einem Widerruf dort nichts mehr von ihm steht. Ob der
+ * Bestand als Ganzes geräumt ist, sagt der Server (`cleared_withdrawal`); nur
+ * wo er es nicht weiss, gilt dieser Eintrag.
  */
 export function readSensitiveMode(): 'with' | 'without' | null {
   try {
@@ -107,9 +109,24 @@ export function readSensitiveMode(): 'with' | 'without' | null {
 }
 
 export function writeSensitiveMode(mode: 'with' | 'without'): void {
+  const before = readSensitiveMode()
   try {
     localStorage.setItem(MODE_KEY, mode)
   } catch {
     /* Dann räumt der nächste Abgleich eben noch einmal. */
   }
+  if (before !== mode && typeof window !== 'undefined') window.dispatchEvent(new Event(EVENT))
+}
+
+/**
+ * Widerrufen, aber noch nicht bestätigt, dass im Konto nichts mehr steht.
+ * Solange darf nirgends «alles abgeglichen» stehen. `team`: dieses Gerät
+ * arbeitet im Bestand eines Teams; der eigene wird erst danach geräumt.
+ */
+export function removalOpen(): null | 'own' | 'team' {
+  if (readSensitiveConsent().state !== 'withdrawn') return null
+  const mode = readSensitiveMode()
+  const { pool } = readSyncState()
+  if (pool != null && pool !== readSyncOwner()) return mode === 'with' ? 'team' : null
+  return mode === 'without' ? null : 'own'
 }

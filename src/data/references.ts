@@ -72,25 +72,7 @@ export type {
  * in `referencesWithdrawn.ts` geführt. Griffkraft und SJFT kommen aus der
  * Referenzbasis (`referencesBase.ts`).
  */
-const BASE_REFERENCES: ReferenceEntry[] = [
-  // Noch nicht gegen die Primärquelle geprüft (docs/referenzlizenzen.md).
-  {
-    testSlug: 'grip_strength',
-    metricKey: 'gripKg',
-    cohort: 'athlete',
-    cohortLabel: { de: 'Fechten, nationalteamnah (rechte Hand)', en: 'Fencing, near national team (right hand)' },
-    categories: ['R4'],
-    disciplineIds: ['fencing'],
-    sex: 'male',
-    ageMin: 16,
-    ageMax: 120,
-    method: 'mean_sd',
-    mean: 33.3,
-    sd: 9.6,
-    source: { study: 'Fitness Assessment of Fencers', n: null, license: 'published_values' },
-    quality: 'C',
-  },
-]
+const BASE_REFERENCES: ReferenceEntry[] = []
 
 /**
  * Alle Referenzwerte: der Grundbestand und die zweitgelesene Referenzbasis.
@@ -162,19 +144,19 @@ export interface ReferenceGap {
 
 export const REFERENCE_GAPS: ReferenceGap[] = [
   {
-    subject: 'Counter Movement Jump — Bevölkerungsreferenz',
+    subject: 'Counter Movement Jump: nur je Messverfahren',
     reason:
-      'Hildebrandt et al. 2015 (Knee Surg Sports Traumatol Arthrosc, doi:10.1007/s00167-015-3529-4) haben an 434 gesunden Personen aus Innsbruck Normwerte für den beidbeinigen CMJ nach Alter (10–14, 15–19, 20–29, 30–50) und Geschlecht erhoben und in fünf Stufen um den Mittelwert eingeteilt. Die Mittelwerte und Streuungen stehen nur in den Tabellen der Druckfassung, nicht im frei zugänglichen Volltext. Ohne diese Zahlen liesse sich eine Einordnung nur schätzen — deshalb bleibt der CMJ vorerst ohne Referenz und wird nur mit dir selbst verglichen.',
+      'Verglichen wird nur bei gleichem Messverfahren: Kontaktmatte ab 21 Jahren (Koivunen et al. 2026, Abstand zum Mittel), optische Messung für Nachwuchs von 12 bis 15 Jahren (Lesinski et al. 2020, Orientierung). Für Kraftmessplatte, Video und Reichhöhe gibt es keine freigegebene Quelle. Die Normwerte von Hildebrandt et al. 2015 (doi:10.1007/s00167-015-3529-4) stehen nur in den Tabellen der Druckfassung.',
   },
   {
     subject: 'FRIEND-Register, Fahrradergometer (Kaminsky et al. 2016)',
     reason:
-      'Belegt sind nur die Dekaden 20–29 und 70–79. Eine Fortschreibung dazwischen ergäbe 14 % Abfall je Dekade, die Arbeit berichtet rund 10 % — die eigene Rechnung widerspräche also der Quelle. Ausserdem bildet in dieser App kein Radtest die VO2max, sondern Leistung in Watt.',
+      'Belegt sind nur die Dekaden 20–29 und 70–79. Eine Fortschreibung dazwischen ergäbe 14 % Abfall je Dekade, die Arbeit berichtet rund 10 % — die eigene Rechnung widerspräche also der Quelle. Für die gemessene VO2max auf dem Fahrrad gilt nur Houtkamp et al. 2026 (55–75 Jahre).',
   },
   {
     subject: 'Griffkraft Erwachsene: nur Orientierung',
     reason:
-      'Ab 20 Jahren gilt Tomkinson et al. 2025 (69 Länder, Perzentile P5–P95). Die Quelle ist auf das Protokoll «sitzend, hydraulisches Dynamometer» harmonisiert, die Anleitung der App misst stehend. Das Perzentil steht deshalb nur zur Orientierung mit dem Protokollhinweis da — ohne Stufe, ohne Profil und ohne Bericht. Bis 19 Jahre gelten die Stützstellen von Dodds et al. 2014.',
+      'Ab 20 Jahren gilt Tomkinson et al. 2025 (69 Länder, Perzentile P5–P95). Die Quelle ist auf das Protokoll «sitzend, hydraulisches Dynamometer» harmonisiert, gemessen wird in der App auch stehend oder mit anderen Geräten. Das Perzentil steht deshalb nur zur Orientierung mit dem Protokollhinweis da — ohne Stufe, ohne Profil und ohne Bericht. Bis 19 Jahre gelten die Stützstellen von Dodds et al. 2014: bis 17 mit Stufe und nur für sitzend Gemessenes, mit 18 und 19 zur Orientierung.',
   },
   {
     subject: 'FRIEND-Register, Laufband (Peterman et al. 2019)',

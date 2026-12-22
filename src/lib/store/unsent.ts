@@ -1,10 +1,14 @@
 import type { StoredData } from './localStore'
 import { STORAGE_PREFIX } from './migrateStorage'
-import { dropSnapshot, readSnapshot, writeSnapshot } from './backup'
+import { dropBackup, dropSnapshot, readSnapshot, writeSnapshot, type Recovery } from './backup'
+import { printOf, readSyncOwner } from '@/lib/supabase/syncState'
+import { storedUser } from '@/lib/supabase/session'
 
 /**
- * Ungesendetes, das beim Wechsel des Bestands auf diesem Gerät gesichert
- * wurde (`domain/unsent.ts`). Der Inhalt liegt in IndexedDB, hier steht nur,
+ * Ungesendetes, das auf diesem Gerät gesichert wurde, bevor es dort nicht mehr
+ * stünde (`domain/unsent.ts`): beim Wechsel des Bestands, oder weil ein anderes
+ * Gerät den Athleten gelöscht hat. Dazu Zweitschriften, die niemandem zuzuordnen
+ * sind ({@link setAside}). Der Inhalt liegt in IndexedDB, hier steht nur,
  * dass es ihn gibt. Er wird nie abgeglichen: als Datei speichern oder
  * verwerfen entscheidet der Mensch, für den er gesichert wurde.
  */
@@ -13,15 +17,18 @@ export interface UnsentCopy {
   count: number
   /** Konto, das beim Wechsel angemeldet war. */
   user: string
-  /** Fingerabdruck des Kontos, zu dem der Bestand gehört (für die Datei). */
+  /** Fingerabdruck des Kontos, zu dem der Bestand gehört (für die Datei). Leer: das weiss niemand. */
   owner: string
+  /** Anderswo gelöscht: wer, und der Fingerabdruck des gesicherten Stands — ein zweiter Anlauf legt nichts doppelt ab. */
+  deleted?: { id: string; name: string; print: string }
 }
 
 const KEY = `${STORAGE_PREFIX}unsent.v1`
 const EVENT = 'kydon:unsent'
 const slot = (at: string) => `unsent:${at}`
 
-export function readUnsent(user: string | null): UnsentCopy[] {
+/** Vorgabe: wer angemeldet ist — auch, wenn der Bestand einem anderen Konto gehört. */
+export function readUnsent(user: string | null = storedUser()?.id ?? readSyncOwner()): UnsentCopy[] {
   try {
     const list = JSON.parse(localStorage.getItem(KEY) ?? '[]') as UnsentCopy[]
     return Array.isArray(list) ? list.filter((c) => user != null && c.user === user) : []
@@ -43,7 +50,7 @@ function writeList(change: (list: UnsentCopy[]) => UnsentCopy[]): boolean {
 
 /** Erst der Inhalt, dann der Eintrag. `false`: nicht gesichert — dann darf der Bestand nicht geräumt werden. */
 export async function keepUnsent(copy: UnsentCopy, data: StoredData): Promise<boolean> {
-  return (await writeSnapshot(slot(copy.at), data)) && writeList((list) => [...list, copy])
+  return (await writeSnapshot(slot(copy.at), data)) && writeList((list) => [...list.filter((c) => c.at !== copy.at), copy])
 }
 
 export const unsentData = (at: string): Promise<StoredData | null> => readSnapshot<StoredData>(slot(at))
@@ -53,7 +60,28 @@ export async function dropUnsent(at: string): Promise<void> {
   writeList((list) => list.filter((c) => c.at !== at))
 }
 
+/** Mit «alles löschen» geht der Inhalt (`clearBackup`) — dann auch die Einträge dazu. */
+export function forgetUnsent(): void {
+  writeList(() => [])
+}
+
 export function onUnsentChange(listener: () => void): () => void {
   window.addEventListener(EVENT, listener)
   return () => window.removeEventListener(EVENT, listener)
+}
+
+/**
+ * Eine Zweitschrift, die nicht zu dem gehört, der hier arbeitet, oder deren
+ * Besitzer niemand kennt: nicht übernehmen — der nächste Abgleich trüge sie in
+ * ein fremdes Konto —, aber auch nicht vom nächsten Speichern überschreiben
+ * lassen. Sie liegt danach als eigene Sicherung bereit.
+ */
+export async function setAside({ data, savedAt, ownership }: Recovery): Promise<void> {
+  const user = ownership?.user ?? storedUser()?.id
+  if (!user) return
+  const { unsentOnly } = await import('@/domain/unsent')
+  // Ohne gemeinsamen Stand zählt alles; ein leerer Bestand ist nicht der Rede wert.
+  const count = unsentOnly(data, null)?.count ?? 0
+  const owner = ownership?.user ? printOf(ownership.pool ?? ownership.user) : ''
+  if (count === 0 || (await keepUnsent({ at: savedAt, count, user, owner }, data))) await dropBackup(savedAt)
 }

@@ -20,6 +20,8 @@ export const OPEN_MIGRATIONS = [
   '20261222100000_sync_revisions.sql',
   '20261222110000_new_user_identity.sql',
   '20261222120000_account_both.sql',
+  // Geräumt je Widerruf statt je Gerät: vor der App-Fassung, die es liest.
+  '20261222130000_consent_cleared.sql',
   '20261222140000_personal_profile.sql',
 ]
 

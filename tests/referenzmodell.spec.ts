@@ -266,7 +266,7 @@ test('die neuen Gründe stehen in allen 8 Sprachen', () => {
 
 function gespeichert(over: Partial<StoredResult> = {}): StoredResult {
   return {
-    id: 'r1', testSlug: 'grip_strength', performedAt: '2026-05-01T09:00:00.000Z', values: {}, metrics: { gripKg: 18.5 }, score: 18.5,
+    id: 'r1', testSlug: 'grip_strength', performedAt: '2026-05-01T09:00:00.000Z', values: { posture: 1 }, metrics: { gripKg: 18.5 }, score: 18.5,
     bodyWeightKg: 40, ageYears: 12, sex: 'male', assessmentId: null, attempts: [], attemptSelection: null,
     createdAt: '2026-05-01T09:00:00.000Z', ...over,
   } as StoredResult
@@ -310,7 +310,7 @@ test.describe('Nachrechnen mit der damaligen Fassung', () => {
         expect(jetzt).toEqual(damals)
         expect(jetzt.comparison.entry.cohortLabel).toEqual(damals.comparison.entry.cohortLabel)
         // Die heutige Auswahl folgt dem heutigen Bestand, die Messung bleibt unberührt.
-        expect(selectReferences('grip_strength', { gripKg: 18.5 }, { sex: 'male', ageYears: 12, disciplineIds: [] }).primary?.comparison.percentile ?? null)
+        expect(selectReferences('grip_strength', { gripKg: 18.5, posture: 1 }, { sex: 'male', ageYears: 12, disciplineIds: [] }).primary?.comparison.percentile ?? null)
           .not.toBe(damals.comparison.percentile)
       })
     })
@@ -334,19 +334,21 @@ test.describe('Bauprüfung der Referenzstände', () => {
   const pruefe = (over: Partial<Standpruefung> = {}) =>
     pruefeStaende({ version: REFERENCE_VERSION, aktiv: REFERENCES, staende: REFERENZSTAENDE, archiv: ARCHIVED_REFERENCES, zurueckgezogen: WITHDRAWN_REFERENCES, ...over }).join('\n')
   const NEU = '2099-01-01'
-  const alt = REFERENCES.find((e) => e.id === REGEL)!
+  /** Eine Regel ohne frühere Fassung im Archiv. */
+  const STANDREGEL = 'kdk-squat-male-18-35'
+  const alt = REFERENCES.find((e) => e.id === STANDREGEL)!
   const geaendert = REFERENCES.map((e) => (e === alt ? { ...e, ageMax: 11 } : e))
   const entfernt = REFERENCES.filter((e) => e !== alt)
   /** Der erste Stand mit dieser Regel: so weit zurück muss das Archiv reichen. */
-  const SEIT = REFERENZSTAENDE.find((s) => s.regeln[REGEL])!.version
+  const SEIT = REFERENZSTAENDE.find((s) => s.regeln[STANDREGEL])!.version
 
   test('der ausgelieferte Bestand ist ohne Befund', () => {
     expect(pruefe()).toBe('')
   })
 
   test('eine Änderung braucht einen neuen Stand', () => {
-    expect(pruefe({ aktiv: geaendert })).toContain(`${REGEL}: geändert ohne neuen Referenzstand`)
-    expect(pruefe({ aktiv: entfernt })).toContain(`${REGEL}: entfernt ohne neuen Referenzstand`)
+    expect(pruefe({ aktiv: geaendert })).toContain(`${STANDREGEL}: geändert ohne neuen Referenzstand`)
+    expect(pruefe({ aktiv: entfernt })).toContain(`${STANDREGEL}: entfernt ohne neuen Referenzstand`)
     expect(pruefe({ aktiv: [...REFERENCES, { ...alt, id: 'dazu' }] })).toContain('dazu: neu ohne neuen Referenzstand')
     expect(pruefe({ version: NEU })).toContain('nicht festgehalten')
   })
@@ -354,10 +356,10 @@ test.describe('Bauprüfung der Referenzstände', () => {
   test('mit neuem Stand muss die alte Fassung im Archiv stehen', () => {
     for (const aktiv of [geaendert, entfernt]) {
       const neu = { version: NEU, aktiv, staende: [...REFERENZSTAENDE, standVon(NEU, aktiv)] }
-      expect(pruefe(neu)).toContain(`${REGEL}: Fassung vom Stand ${REFERENCE_VERSION} fehlt im Archiv`)
+      expect(pruefe(neu)).toContain(`${STANDREGEL}: Fassung vom Stand ${REFERENCE_VERSION} fehlt im Archiv`)
       const archiv = [{ from: SEIT, until: NEU, entry: alt }]
       expect(pruefe({ ...neu, archiv: [...ARCHIVED_REFERENCES, ...archiv] })).toBe('')
-      expect(referenceAt(REGEL, REFERENCE_VERSION, aktiv, archiv)).toBe(alt)
+      expect(referenceAt(STANDREGEL, REFERENCE_VERSION, aktiv, archiv)).toBe(alt)
       expect(pruefe({ ...neu, archiv: [...archiv, ...archiv] })).toContain('überschneiden sich')
       // Eine verfälschte Fassung im Archiv fällt auf.
       expect(pruefe({ ...neu, archiv: [{ ...archiv[0], entry: { ...alt, ageMin: 1 } }] })).toContain('fehlt im Archiv')
@@ -365,7 +367,7 @@ test.describe('Bauprüfung der Referenzstände', () => {
   })
 
   test('ohne Werte zurückgezogene Regeln stehen nie mit Werten im Archiv', () => {
-    const zurueckgezogen = [{ id: 'x', ruleIds: [REGEL] }]
+    const zurueckgezogen = [...WITHDRAWN_REFERENCES, { id: 'x', ruleIds: [STANDREGEL] }]
     const neu = { version: NEU, aktiv: entfernt, staende: [...REFERENZSTAENDE, standVon(NEU, entfernt)], zurueckgezogen }
     expect(pruefe(neu)).toBe('')
     expect(pruefe({ ...neu, archiv: [{ from: REFERENCE_VERSION, until: NEU, entry: alt }] })).toContain('zugleich mit Werten im Archiv')
