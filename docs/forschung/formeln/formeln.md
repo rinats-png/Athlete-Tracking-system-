@@ -2,7 +2,7 @@
 
 KI-Lesung in zwei getrennten Durchgängen mit abschließendem Urteil. Freigegeben oder eingebaut ist damit nichts; der Code wurde nicht geändert. «Abstract» oder «sekundär» heißt: der Volltext wurde nicht gelesen.
 
-Fertig: 38 von 51.
+Fertig: 51 von 51.
 
 | Nr. | Formel | Urteil | Dringlichkeit |
 |---|---|---|---|
@@ -44,6 +44,19 @@ Fertig: 38 von 51.
 | 35 | `e1rm_block_compare` | Festlegung der App | hoch |
 | 36 | `hrv_artifact_rule` | Festlegung der App | mittel |
 | 37 | `critical_speed_m_s` | Abweichung | hoch |
+| 38 | `d_prime_m` | stimmt mit Auflage | niedrig |
+| 39 | `cs_see_m` | Festlegung der App | niedrig |
+| 40 | `mas_kmh` | stimmt | niedrig |
+| 41 | `vo2max_ift_ml_kg_min` | stimmt mit Auflage | hoch |
+| 42 | `ruffier_index` | Abweichung | niedrig |
+| 43 | `dickson_index` | stimmt mit Auflage | niedrig |
+| 44 | `stair_power_w` | stimmt mit Auflage | niedrig |
+| 45 | `rsi_m_s` | stimmt mit Auflage | niedrig |
+| 46 | `bosco_power_w_per_kg` | stimmt mit Auflage | niedrig |
+| 47 | `pmax_w_per_kg_fv` | stimmt mit Auflage | mittel |
+| 48 | `speed_reserve_ratio` | stimmt mit Auflage | niedrig |
+| 49 | `eccentric_utilization_ratio` | stimmt mit Auflage | niedrig |
+| 50 | `cs_intensity_domains` | Abweichung | hoch |
 
 ## 0 one_rm_kg
 
@@ -820,4 +833,271 @@ Fertig: 38 von 51.
 - **Quelle:** Lipková L, Struhár I, Krajňák J, Puda D 2025: [Field-based tests for determining critical speed among runners and its practical application: a systematic review](https://doi.org/10.3389/fspor.2025.1520914) (Tabelle der Protokolle (CC BY); gelesen: sekundaer). Dort: 30 s
 - **Quelle:** Monod H, Scherrer J 1965: [The work capacity of a synergic muscular group](https://doi.org/10.1080/00140136508930810) (nur bibliografisch geprüft, 8(3):329-338; gelesen: sekundaer). Dort: -
 - **Endurteil:** Nachgerechnet: Cooper 2800 m + 5 km in 25:00 ergibt (5000−2800)/(1500−720) = 2,82 m/s, D′ 769 m; angezeigt in SportModuleScreen.tsx:90-120 bei Laufen und Triathlon. Die Erstlesung zu cs_intensity_domains (formeln-4) fand unabhängig dasselbe. Zweitlesung: abweichend: die Zweitlesung prüfte nur den Testpfad (dort stimmt alles) und nicht das Sportmodul; Befund am Code bestätigt
+
+## 38 d_prime_m
+
+- **code:** src/domain/fieldPhysiology.ts:80-103 · src/domain/fieldPhysiology.ts:109-115 · src/data/testCatalogFieldV2.ts:89-99 · src/data/testCatalogFieldV2.ts:125-131 · src/domain/formulaRegistry.ts:301-307
+- **register gleich code:** ja
+- **gleichung in quelle:** Lineares Distanz-Zeit-Modell d = CS·t + D′ (Gleichung in keiner frei gelesenen Primärquelle abgeschrieben; Standardform). 3MT: D′ = Strecke über CS.
+- **koeffizienten stimmen:** nicht pruefbar
+- **einheiten:** quelle: m; app: m; stimmt: ja
+- **gueltigkeitsbereich:** quelle: maximale Läufe etwa 2–15 min (Poole 2016, Abb. 1: 2–15 min bei konstanter Leistung); 3MT an Läuferinnen; app: Läufe außerhalb 120–900 s zählen nicht; 3MT-Felder 400–2000 m; stimmt: ja
+- **rundung:** quelle: keine Angabe gefunden; app: put() rundet jede Kennzahl auf 3 Dezimalen (src/lib/metrics/derive.ts), sonst keine Zwischenrundung; befund: unauffällig; D′ auf 0,001 m gespeichert, weit feiner als die Messgenauigkeit (CV 13 %)
+- **rechenprobe:** eingabe: (1200 m,240 s),(2400,520),(3600,810); 3MT 900 m gesamt, 780 m bei 150 s; Rand: 3MT mit D′=0 (gleichmäßiger Lauf); erwartet nach quelle: OLS: CS 4,210 m/s, D′ 196,7 m; 3MT: CS 4,0 m/s, D′ 180 m; D′=0 zulässig; code ergibt: 196,717; 180; 0 wird ausgegeben (nur D′<0 ergibt null); gleich: ja
+- **zitat richtig:** Galbraith, Pettitt, Busso: Autoren/Jahr/DOI bestätigt (nur Abstracts). Monod & Scherrer: nur bibliografisch; Arbeit betrifft eine Muskelgruppe, nicht das Laufen.
+- **zusatzaussagen im register:** aussage: CV 13 % (Galbraith 2014); befund: belegt; fundstelle: Abstract · aussage: SEM 27 % im 3MT (Busso 2024); befund: belegt; fundstelle: Abstract · aussage: kein Maß der anaeroben Kapazität (Zagatto & Gobatto 2012); befund: nicht pruefbar; fundstelle: Abstract: Tischtennis, n=9, vorsichtig formuliert; auf Laufen nicht direkt übertragbar
+- **urteil:** stimmt mit Auflage
+- **vorschlag:** Behalten als Rohwert. Zagatto-Satz abschwächen (nur Tischtennis, n=9); Monod & Scherrer als Ursprung des Modells an Muskelarbeit kennzeichnen.
+- **dringlichkeit:** niedrig
+- **Quelle:** Galbraith, Hopker, Lelliott, Diddams u. a. 2014: [A Single-Visit Field Test of Critical Speed](https://doi.org/10.1123/ijspp.2013-0507) (Abstract; gelesen: abstract). Dort: CV D′ 13 %
+- **Quelle:** Busso, Lloria-Varella, Sabater-Pastor u. a. 2024: [Reliability and Validity of Predicted Performance in the Severe-Intensity Domain From the 3-Minute All-Out Running Test](https://doi.org/10.1123/ijspp.2023-0518) (Abstract; gelesen: abstract). Dort: SEM D′ 27 %
+- **Quelle:** Pettitt, Jamnick, Clark 2012: [3-min All-out Exercise Test for Running](https://doi.org/10.1055/s-0031-1299749) (Abstract; gelesen: abstract). Dort: keine Gleichung im Abstract
+- **Quelle:** Zagatto, Gobatto 2012: [Relationship between Anaerobic Parameters Provided from MAOD and Critical Power Model in Specific Table Tennis Test](https://doi.org/10.1055/s-0032-1304648) (Abstract; gelesen: abstract). Dort: keine Korrelation
+- **Quelle:** Monod, Scherrer 1965: [The Work Capacity of a Synergic Muscular Group](https://doi.org/10.1080/00140136508930810) (nur Titel und Metadaten; gelesen: sekundaer). Dort: —
+- **Endurteil:** Nachgerechnet: (1200 m/240 s, 2400/520, 3600/810) ergibt CS 4,21 m/s und D′ 196,7 m. Auch das Sportmodul zeigt ein D′, dort aber ohne Zeitfenster (Beispiel 769 m aus Cooper 2800 m und 5 km in 25:00); das ist derselbe Befund wie bei critical_speed_m_s (formeln-3) und cs_intensity_domains, kein eigener. Der Registerhinweis wird für diese Formel nicht angezeigt. Zweitlesung: gleich; die Zweitlesung nennt zusätzlich die zweite CS-Rechnung im Sportmodul ohne 2–15-min-Filter
+
+## 39 cs_see_m
+
+- **code:** src/domain/fieldPhysiology.ts:96-101 · src/data/testCatalogFieldV2.ts:98 · src/domain/formulaRegistry.ts:308-314
+- **register gleich code:** ja
+- **gleichung in quelle:** Keine Gleichung in Galbraith (Abstract). Code: SEE = sqrt(Σ(d−d̂)²/(n−2)), allgemeine Regressionsstatistik.
+- **koeffizienten stimmen:** nicht pruefbar
+- **einheiten:** quelle: Galbraith: Fehler in m/s (CS) und m (D′) Feld gegen Laufband; app: m (Residuen der Strecke); stimmt: nein
+- **gueltigkeitsbereich:** quelle: nicht anwendbar; app: ab 3 Läufen; bei 3 Läufen nur 1 Freiheitsgrad; stimmt: ja
+- **rundung:** quelle: keine Angabe gefunden; app: put() rundet jede Kennzahl auf 3 Dezimalen (src/lib/metrics/derive.ts), sonst keine Zwischenrundung; befund: unauffällig
+- **rechenprobe:** eingabe: (1200,240),(2400,520),(3600,810); Rand: 2 Läufe; erwartet nach quelle: 17,19 m; bei 2 Läufen kein SEE; code ergibt: 17,189; null; gleich: ja
+- **zitat richtig:** Verweis «Galbraith et al. (2014)» trägt die Formel nicht: der Abstract nennt einen typischen Fehler gegen das Laufbandverfahren, nicht den SEE der Feldgeraden (Volltext nicht zugänglich).
+- **zusatzaussagen im register:** aussage: Bei zwei Läufen gibt es keinen; befund: belegt; fundstelle: Mathematik: n−2 = 0
+- **urteil:** Festlegung der App
+- **vorschlag:** Quellenangabe in src/domain/formulaRegistry.ts:308–314 auf «Standardfehler der Regression (allgemeine Statistik); Laufprotokoll: Galbraith et al. (2014)» ändern. Bei nur drei Läufen erwähnen, dass die Zahl sehr unsicher ist.
+- **dringlichkeit:** niedrig
+- **Quelle:** Galbraith, Hopker, Lelliott, Diddams u. a. 2014: [A Single-Visit Field Test of Critical Speed](https://doi.org/10.1123/ijspp.2013-0507) (Abstract; gelesen: abstract). Dort: CV D′ 13 %
+- **Endurteil:** Galbraith nennt im Abstract einen Schätzfehler Feld gegen Laufband (0,14 m/s; 88 m bei D′), nicht den Standardfehler der eigenen Geraden. Der Verweis «Galbraith et al. (2014)» steht im Bericht (ReportScreen.tsx:679–693) und deckt die Zahl nicht. Die Rechnung selbst ist richtige Standardstatistik, deshalb niedrig. Zweitlesung: gleich
+
+## 40 mas_kmh
+
+- **code:** src/domain/fieldPhysiology.ts:155-158 · src/data/testCatalogFieldV2.ts:146-156 · src/domain/formulaRegistry.ts:315-321
+- **register gleich code:** ja
+- **gleichung in quelle:** MAS = in 5 min gelaufene Strecke / 300 s (Berthon: Vamax(5)).
+- **koeffizienten stimmen:** ja
+- **einheiten:** quelle: km/h; app: m und s, ×3,6 → km/h; stimmt: ja
+- **gueltigkeitsbereich:** quelle: Erwachsene verschiedener Fitness; Berthon nur Männer, Dabonneville auch Frauen; app: alle Nutzer, auch Kinder; Feld 500–2500 m; stimmt: nein
+- **rundung:** quelle: keine Angabe gefunden; app: put() rundet jede Kennzahl auf 3 Dezimalen (src/lib/metrics/derive.ts), sonst keine Zwischenrundung; Eingabe in 5-m-Schritten; befund: unauffällig (5 m = 0,06 km/h)
+- **rechenprobe:** eingabe: 1500 m; Rand 500 m; erwartet nach quelle: 18,0 km/h; 6,0 km/h; code ergibt: 18,0; 6,0; gleich: ja
+- **zitat richtig:** Autoren/Jahr/DOI beider Arbeiten bestätigt.
+- **zusatzaussagen im register:** aussage: SEM 0,15–0,34 km/h (Dabonneville 2003); befund: belegt; fundstelle: Abstract · aussage: r = 0,94 gegen Laufband-MAS (Berthon 1997); befund: belegt; fundstelle: Abstract · aussage: Berthon hält die VO2max-Schätzung nicht für ausreichend genau; befund: nicht pruefbar; fundstelle: Abstract: «to a lesser degree» für VO2max; der Registersatz ist schärfer, Volltext nicht gelesen
+- **urteil:** stimmt
+- **vorschlag:** Behalten. Satz zur VO2max auf «weniger genau als für die MAS» ändern; Geltung Erwachsene nennen.
+- **dringlichkeit:** niedrig
+- **Quelle:** Dabonneville, Berthon, Vaslin, Fellmann 2003: [The 5 min running field test: test and retest reliability on trained men and women](https://doi.org/10.1007/s00421-002-0617-1) (Abstract; gelesen: abstract). Dort: SEM 0,15–0,34 km/h
+- **Quelle:** Berthon, Fellmann, Bedu, Beaune u. a. 1997: [A 5-min running field test as a measurement of maximal aerobic velocity](https://doi.org/10.1007/s004210050153) (Abstract; gelesen: abstract). Dort: r = 0,94
+- **Endurteil:** 1500 m ergeben 18,0 km/h. Gleichung und Zahlen stimmen; nur der Satz zur VO2max ist schärfer als der Abstract. Der Hinweis wird nicht angezeigt. Zweitlesung: gleich
+
+## 41 vo2max_ift_ml_kg_min
+
+- **code:** src/domain/fieldPhysiology.ts:172-184 · src/data/testCatalogFieldV2.ts:203-207 · src/domain/formulaRegistry.ts:322-328
+- **register gleich code:** ja
+- **gleichung in quelle:** VO2max-IFT = 28.3 − (2.15 × gender) − (0.741 × age) − (0.0357 × body mass) + (0.0586 × age × VIFT) + (1.03 × VIFT); gender 1 = männlich, 2 = weiblich (abgeschrieben aus Cheng 2025, sekundär)
+- **koeffizienten stimmen:** ja
+- **einheiten:** quelle: VIFT km/h, Alter Jahre, Masse kg, VO2max ml·min⁻¹·kg⁻¹; app: gleich; stimmt: ja
+- **gueltigkeitsbereich:** quelle: laut Cheng abgeleitet an 59 Jugendlichen 16,2 ± 2,3 Jahre; Protokoll 40 m, 30 s/15 s, +0,5 km/h ab 8 km/h; app: jedes Alter (0–120), jede Masse, VIFT 8–26 km/h; ohne Alters-/Gruppenhinweis. Der Term 0,0586·A·V − 0,741·A wird ab V > 12,6 km/h mit dem Alter positiv: ältere Personen erhalten bei gleicher VIFT höhere Werte; stimmt: nein
+- **rundung:** quelle: keine Angabe gefunden; app: put() rundet jede Kennzahl auf 3 Dezimalen (src/lib/metrics/derive.ts), sonst keine Zwischenrundung; Alter in ganzen Jahren (ageAt); befund: keine Zwischenrundung; 3 Dezimalen täuschen Genauigkeit vor (SEE 4,9)
+- **rechenprobe:** eingabe: Normalfall m, 20 J, 70 kg, V 19; w, 16 J, 55 kg, V 17; Rand m, 60 J, 80 kg, V 18 (zum Vergleich 20 J: 48,1); erwartet nach quelle: 50,67; 43,63; 60,66; code ergibt: identisch; gleich: ja
+- **zitat richtig:** Buchheit 2008 (J Strength Cond Res), DOI und Titel bestätigt; Band/Seiten nicht am Original geprüft. Cheng 2025 bestätigt (PMID 41178987 wie im Codekommentar).
+- **zusatzaussagen im register:** aussage: Standardfehler 4,9 ml/kg/min, Bias +4,1 bei Fußballern (Cheng 2025); befund: belegt; fundstelle: Abstract und 3.2; n=20, nur Männer – diese Einschränkung fehlt · aussage: Braucht Alter, Geschlecht und Körpergewicht; befund: belegt; fundstelle: Gleichung
+- **urteil:** stimmt mit Auflage
+- **vorschlag:** 1. Kleinste Lösung: sichtbarer Satz am Ergebnis und in der Testbeschreibung (src/data/testCatalogFieldV2.ts:194–225, alle 8 Sprachen): «Formel an 59 Jugendlichen (16,2 ± 2,3 Jahre) abgeleitet. Bei Erwachsenen steigt der Wert mit dem Alter, auch wenn die Leistung gleich bleibt. Für den Verlauf V_IFT verwenden.» 2. Produktentscheid: außerhalb des Altersbereichs keine VO2max, nur V_IFT. Ohne neue Zahl möglich sind (a) höchstens 40 Jahre, die obere Altersgrenze der gelesenen Prüfstudien (Paravlic 2022), oder (b) streng 12–20 Jahre nach der Hausregel «Mittel ± 2 SD, nach innen gerundet» (src/data/measurementError.ts). Beides ist eine Festlegung der App. Empfehlung: Satz 1 plus (a). Bei (b) muss tests/fieldPhysiology.spec.ts:88 (Alter 25) angepasst werden. Das Alter nicht bei einem festen Wert einfrieren; dafür gibt es hier keine Quelle.
+- **dringlichkeit:** hoch
+- **dringlichkeit grund:** Erwachsene sehen eine VO2max, die bei gleicher Leistung mit dem Alter steigt; dafür fehlt jeder Beleg, und über 40 Jahre wurde keine Prüfung gelesen.
+- **wirkung:** Ergebnis- und Testbildschirm, Bericht und Verlauf zeigen die Zahl; bei unverändertem V_IFT 18 entsteht zwischen 21 und 40 Jahren ein scheinbarer Zuwachs von 6,0 ml/kg/min.
+- **Quelle:** Cheng, Lin, Song, Pan u. a. 2025: [Re-examining the reliability and validity of 30-15IFT for VO2max prediction in male collegiate soccer players: a pilot study](https://doi.org/10.3389/fphys.2025.1668250) (Abschnitt 1, 2.4, 3.2, 3.3 (PMC12575123, CC BY); gelesen: voll). Dort: 28,3; 2,15; 0,741; 0,0357; 0,0586; 1,03; SEE 4,91
+- **Quelle:** Buchheit 2008: [The 30-15 Intermittent Fitness Test: Accuracy for Individualizing Interval Training of Young Intermittent Sport Players](https://doi.org/10.1519/JSC.0b013e3181635b2e) (Abstract; gelesen: abstract). Dort: keine Zahl der Gleichung
+- **Quelle:** Paravlic AH, Simunic B, Pisot R, Rauter S et al. 2022: [The reliability, validity and usefulness of the 30–15 intermittent fitness test for cardiorespiratory fitness assessment in military personnel](https://doi.org/10.1038/s41598-022-20315-3) (Methoden, Tab. 3 und 4 (CC BY); gelesen: teilweise). Dort: +4,4 ml/kg/min im Mittel (eigene Differenz)
+- **Quelle:** Ghazzagh A, Niknam A, Shahrbanian S 2026: [Validity and agreement of the 30–15 Intermittent Fitness Test for estimating aerobic and performance-related parameters: a systematic review and meta-analysis](https://doi.org/10.1186/s13102-026-01616-w) (Abstract, Tab. 1, Ergebnisse (CC BY-NC-ND, nur Verweis); gelesen: teilweise). Dort: 95-%-Übereinstimmungsgrenzen −5,3 bis +9,0 ml/kg/min; r je Studie 0,51–0,77
+- **Endurteil:** Ja, die Formel steigt mit dem Alter: Änderung je Lebensjahr = 0,0586·V − 0,741, also positiv ab V_IFT 12,65 km/h. Nachgerechnet, Mann 80 kg, V 18: 20 Jahre 48,1; 60 Jahre 60,7 ml/kg/min. Ein Erwachsener sieht «VO2max (geschätzt, 30-15 IFT)» mit zwei Nachkommastellen; bei gleicher Leistung wächst der Wert Jahr für Jahr, und die App führt höher als besser (metricDirection.ts:17). Cheng schreibt, der Alter-mal-Tempo-Term sei vor allem für Jugendliche wichtig, und ließ ihn weg. Der Hinweis im Test («etwa ±5 ml/kg/min») verschweigt Herkunft und Altersgang, ist für einzelne Personen zu knapp (Übersicht 2026: −5,3 bis +9,0) und ist über 40 Jahre durch nichts Gelesenes gedeckt. Deshalb hoch. V_IFT selbst ist nicht betroffen. Zweitlesung: gleich in Gleichung, Stichprobe und Altersanstieg; die Zweitlesung vergab keine Dringlichkeit
+
+## 42 ruffier_index
+
+- **code:** src/domain/fieldPhysiology.ts:308-311 · src/data/testCatalogFieldV2.ts:249-266 · src/domain/formulaRegistry.ts:329-335
+- **register gleich code:** ja
+- **gleichung in quelle:** RI = (P1 + P2 + P3 − 200)/10 (Trovato 2023, sekundär)
+- **koeffizienten stimmen:** ja
+- **einheiten:** quelle: bpm → Index ohne Einheit; app: gleich; stimmt: ja
+- **gueltigkeitsbereich:** quelle: Ruhe liegend, Kniebeugen bis 90°, danach liegend messen (Sartor 2016); app: Ruhe liegend, «tiefe» Kniebeugen, Puls sofort danach im Stehen, 1 min später liegend; Felder 30–140 / 40–220 / 30–220 bpm; stimmt: nein
+- **rundung:** quelle: keine Angabe gefunden; app: put() rundet jede Kennzahl auf 3 Dezimalen (src/lib/metrics/derive.ts), sonst keine Zwischenrundung; befund: unauffällig
+- **rechenprobe:** eingabe: (70,120,90); Rand (50,90,55); erwartet nach quelle: 8,0; −0,5; code ergibt: 8,0; −0,5; gleich: ja
+- **zitat richtig:** Ruffier (1950): Primärquelle nicht gefunden, nicht prüfbar.
+- **zusatzaussagen im register:** aussage: Zusammenhang mit der Ausdauerleistung schwach (r = −0,40, Sartor 2016); befund: falsch; fundstelle: Tab. 2: r = −0,40 gehört zum Ruffier-DICKSON-Index, nicht zum Ruffier-Index; Codekommentar ebenso ungenau · aussage: Klassengrenzen in der Primärliteratur nicht auffindbar; befund: nicht pruefbar; fundstelle: für den Ruffier-Index keine Primärquelle gefunden; Sartor nennt Klassen nur für den RDI, aus einer Sekundärarbeit
+- **urteil:** Abweichung
+- **vorschlag:** In src/domain/formulaRegistry.ts:329–335 und im Kommentar bei src/domain/fieldPhysiology.ts:308 den Satz mit r = −0,40 zum Dickson-Index verschieben, genau: «r = −0,40 zur absoluten VO2max, 81 Gesunde (Sartor 2016)». Ruffier (1950) als nicht am Original geprüft kennzeichnen.
+- **dringlichkeit:** niedrig
+- **dringlichkeit grund:** Falscher Satz nur im internen Registerhinweis; die angezeigte Zahl stimmt.
+- **Quelle:** Trovato, Roggio, Petrigna, Musumeci u. a. 2023: [Modified Isoinertial-Based Ruffier Test in Healthy Individuals: A Feasibility Study](https://doi.org/10.3390/jfmk8020036) (2.2 (PMC10123694, CC BY); gelesen: voll). Dort: beide Formeln
+- **Quelle:** Sartor, Bonato, Papini, Bosio u. a. 2016: [A 45-Second Self-Test for Cardiorespiratory Fitness: Heart Rate-Based Estimation in Healthy Individuals](https://doi.org/10.1371/journal.pone.0168154) (Methoden, Tab. 2 (PMC5154562, CC BY); gelesen: voll). Dort: r(RDI) = −0,40
+- **Endurteil:** Die Zuordnung ist falsch: r = −0,40 gehört bei Sartor zum Ruffier-Dickson-Index, der Ruffier-Index wurde dort nicht geprüft. Der Satz steht aber nur im Registerhinweis und im Codekommentar; angezeigt werden für veröffentlichte Formeln nur Formel und Quelle (Hinweise nur für vorläufige, ProfileScreen.tsx:339). Zur abweichenden Durchführung siehe dickson_index. Zweitlesung: gleich
+
+## 43 dickson_index
+
+- **code:** src/domain/fieldPhysiology.ts:308-311 · src/data/testCatalogFieldV2.ts:249-266 · src/domain/formulaRegistry.ts:336-342
+- **register gleich code:** ja
+- **gleichung in quelle:** RDI = ((P1 − 70) + 2·(P2 − P0))/10 (Zählung nach Sartor: P0 Ruhe, P1 nach Belastung, P2 nach 1 min)
+- **koeffizienten stimmen:** ja
+- **einheiten:** quelle: bpm → Index; app: gleich; stimmt: ja
+- **gueltigkeitsbereich:** quelle: Ruhe liegend, Kniebeugen bis 90°, danach liegend messen (Sartor 2016); app: Ruhe liegend, «tiefe» Kniebeugen, Puls sofort danach im Stehen, 1 min später liegend; Felder 30–140 / 40–220 / 30–220 bpm; stimmt: nein
+- **rundung:** quelle: keine Angabe gefunden; app: put() rundet jede Kennzahl auf 3 Dezimalen (src/lib/metrics/derive.ts), sonst keine Zwischenrundung; befund: unauffällig
+- **rechenprobe:** eingabe: (70,120,90); Rand (50,90,55); erwartet nach quelle: 9,0; 3,0; code ergibt: 9,0; 3,0; gleich: ja
+- **zitat richtig:** Dickson (1950): Primärquelle nicht gefunden. Sartor 2016 bestätigt (Autoren, Titel, DOI).
+- **zusatzaussagen im register:** aussage: keine Klassen; befund: nicht pruefbar; fundstelle: Sartor verwendet ≤5/6–10/≥11 nach Joussellin 2007 (Sekundärarbeit); Weglassen ist vertretbar
+- **urteil:** stimmt mit Auflage
+- **vorschlag:** Kleinste Lösung: im Registerhinweis nennen, dass Tiefe und Körperlage von Sartor abweichen, und r = −0,40 hierher verschieben. Produktentscheid: Anleitung auf 90° und Liegen angleichen (ältere Messungen sind dann nicht mehr vergleichbar). Produktentscheid: Zuordnung zur Ausdauer (src/data/testClassification.ts:860) mit der eigenen Beschreibung in Einklang bringen.
+- **dringlichkeit:** niedrig
+- **dringlichkeit grund:** Keine Norm und keine Klasse hängt daran; Verlauf bei gleicher Durchführung bleibt vergleichbar.
+- **Quelle:** Sartor, Bonato, Papini, Bosio u. a. 2016: [A 45-Second Self-Test for Cardiorespiratory Fitness: Heart Rate-Based Estimation in Healthy Individuals](https://doi.org/10.1371/journal.pone.0168154) (Methoden, Tab. 2 (PMC5154562, CC BY); gelesen: voll). Dort: r(RDI) = −0,40
+- **Quelle:** Trovato, Roggio, Petrigna, Musumeci u. a. 2023: [Modified Isoinertial-Based Ruffier Test in Healthy Individuals: A Feasibility Study](https://doi.org/10.3390/jfmk8020036) (2.2 (PMC10123694, CC BY); gelesen: voll). Dort: beide Formeln
+- **Endurteil:** Formel stimmt. Sartor maß nach Kniebeugen bis 90° (volle Hocke vermieden) und danach im Liegen; die App verlangt «tiefe» Kniebeugen und den Puls sofort danach im Stehen. Die App vergleicht den Index mit keiner Norm und zeigt keine Klassen; die Abweichung macht daher keine angezeigte Aussage falsch. Auffällig: die Testbeschreibung sagt «kein Maß für die Ausdauerleistung», die Einordnung (testClassification.ts:860) führt den Index trotzdem bei Ausdauer. Zweitlesung: gleich
+
+## 44 stair_power_w
+
+- **code:** src/domain/fieldPhysiology.ts:245-248 · src/data/testCatalogFieldV2.ts:282-306 · src/domain/formulaRegistry.ts:343-349
+- **register gleich code:** ja
+- **gleichung in quelle:** P = (m · g · h)/T, g = 9,81 m/s² (Nedeljkovic 2007)
+- **koeffizienten stimmen:** ja
+- **einheiten:** quelle: kg, m, s → W; app: gleich; stimmt: ja
+- **gueltigkeitsbereich:** quelle: junge Aktive; Kontakt Stufe 3 bis 9; app: Höhe 0,5–2 m, Zeit 0,2–3 s; Stoppuhr als Zeitmessung erlaubt (bei etwa 0,5 s sehr ungenau); stimmt: nein
+- **rundung:** quelle: keine Angabe gefunden; app: put() rundet jede Kennzahl auf 3 Dezimalen (src/lib/metrics/derive.ts), sonst keine Zwischenrundung; befund: unauffällig
+- **rechenprobe:** eingabe: 75 kg, 1,05 m, 0,50 s; Rand 100 kg, 2 m, 0,2 s; erwartet nach quelle: 1545,1 W; 9810 W; code ergibt: 1545,075; 9810 (ohne Plausibilitätsgrenze); gleich: ja
+- **zitat richtig:** Huskey, Nedeljkovic bestätigt. Margaria 1966: DOI/Titel bestätigt, Text nicht gelesen. Kalamen (1968, Dissertation) nicht auffindbar.
+- **zusatzaussagen im register:** aussage: Rampe und Treppe etwa 9 % verschieden (Huskey 1989); befund: belegt; fundstelle: Abstract: 9,4 % · aussage: begünstigt schwere Athleten (Nedeljkovic 2007); befund: belegt; fundstelle: Abstract
+- **urteil:** stimmt mit Auflage
+- **vorschlag:** Behalten. Handstoppung in der Anleitung ausdrücklich abraten oder aus der Gerätewahl nehmen.
+- **dringlichkeit:** niedrig
+- **Quelle:** Nedeljkovic, Mirkov, Pazin, Jaric 2007: [Evaluation of Margaria staircase test: the effect of body size](https://doi.org/10.1007/s00421-007-0401-3) (Abstract; gelesen: abstract). Dort: P = m·g·h/T
+- **Quelle:** Huskey, Mayhew, Ball, Arnold 1989: [Factors affecting anaerobic power output in the Margaria-Kalamen test](https://doi.org/10.1080/00140138908966857) (Abstract; gelesen: abstract). Dort: 9,4 %
+- **Quelle:** Beitia, Stamatis, Amasay, Papadakis 2022: [Predicting Firefighters’ Physical Ability Test Scores from Anaerobic Fitness Parameters & Mental Toughness Levels](https://doi.org/10.3390/ijerph192215253) (Methoden, MK-Treppentest (PMC9691205, CC BY); gelesen: teilweise). Dort: Stufe 3 bis 9
+- **Quelle:** Margaria, Aghemo, Rovelli 1966: [Measurement of muscular power (anaerobic) in man](https://doi.org/10.1152/jappl.1966.21.5.1662) (nur Metadaten; gelesen: sekundaer). Dort: —
+- **Endurteil:** Nachgerechnet: 75 kg, 1,05 m, 0,50 s ergibt 1545 W. Auflage bleibt nur wegen der Stoppuhr, die bei etwa einer halben Sekunde Laufzeit sehr ungenau ist. Zweitlesung: gleich in der Formel; die Zweitlesung urteilte «stimmt»
+
+## 45 rsi_m_s
+
+- **code:** src/domain/fieldPhysiology.ts:203-216 · src/data/testCatalogFieldV2.ts:340-365 · src/domain/formulaRegistry.ts:350-356
+- **register gleich code:** ja
+- **gleichung in quelle:** RSI = Sprunghöhe / Kontaktzeit (Definition; Young 1995 nicht zugänglich). h = g·t²/8 folgt aus der Wurfbewegung bei gleicher Absprung- und Landehaltung.
+- **koeffizienten stimmen:** nicht pruefbar
+- **einheiten:** quelle: m/s; app: cm/100 und ms/1000 → m/s; stimmt: ja
+- **gueltigkeitsbereich:** quelle: Markwick: männliche Basketballprofis, 20–50 cm, innerhalb eines Tages; app: Fallhöhe 10–80 cm, Kontakt 80–600 ms, Flug 150–1000 ms; alle Nutzer; stimmt: ja
+- **rundung:** quelle: keine Angabe gefunden; app: put() rundet jede Kennzahl auf 3 Dezimalen (src/lib/metrics/derive.ts), sonst keine Zwischenrundung; Höhe ungerundet an RSI übergeben; befund: unauffällig
+- **rechenprobe:** eingabe: Flug 500 ms, Kontakt 200 ms; 600 ms, 150 ms; erwartet nach quelle: 30,66 cm, 1,533; 44,15 cm, 2,943; code ergibt: identisch; gleich: ja
+- **zitat richtig:** Markwick 2015 (10:482–488) bestätigt. Young (1995, New Studies in Athletics) ohne DOI, nicht geprüft; Bosco 1983 bestätigt, h-Formel dort nicht im Abstract.
+- **zusatzaussagen im register:** aussage: CV 2–3 % bei 20–50 cm, innerhalb eines Tages (Markwick 2015); befund: belegt; fundstelle: Abstract: 2,1–3,1 % · aussage: für 30 cm kein Wert belegt; befund: nicht pruefbar; fundstelle: Abstract nennt 20, 40, 50 cm von vier Höhen; Wert der vierten nur im Volltext · aussage: Werte verschiedener Fallhöhen nicht vergleichbar; befund: nicht pruefbar; fundstelle: plausibel, nicht gesondert belegt
+- **urteil:** stimmt mit Auflage
+- **vorschlag:** Behalten. Young (1995) als nicht am Original geprüft führen; «für 30 cm ist kein Wert belegt» zu «uns ist für 30 cm kein Wert bekannt».
+- **dringlichkeit:** niedrig
+- **Quelle:** Markwick, Bird, Tufano, Seitz, Haff 2015: [The intraday reliability of the Reactive Strength Index calculated from a drop jump in professional men’s basketball](https://doi.org/10.1123/ijspp.2014-0265) (Abstract; gelesen: abstract). Dort: CV 2,1–3,1 %
+- **Quelle:** Bosco, Luhtanen, Komi 1983: [A simple method for measurement of mechanical power in jumping](https://doi.org/10.1007/BF00422166) (Abstract; gelesen: abstract). Dort: r = 0,95
+- **Endurteil:** Definition und Flugzeitformel sind rechnerisch richtig: 500 ms Flug und 200 ms Kontakt ergeben 30,7 cm und 1,53 m/s. Der Abstract von Markwick nennt Werte für 20, 40 und 50 cm; ob 30 cm im Volltext steht, ist offen. Zweitlesung: abweichend: die Zweitlesung nennt die Formel nicht am Original prüfbar (Young 1995 lag nicht vor)
+
+## 46 bosco_power_w_per_kg
+
+- **code:** src/domain/fieldPhysiology.ts:235-239 · src/data/testCatalogFieldV2.ts:400-418 · src/domain/formulaRegistry.ts:357-363
+- **register gleich code:** ja
+- **gleichung in quelle:** W = g²·Tv·60 / (4n·(60 − Tv)) [W/kg] (Storniolo 2012, sekundär)
+- **koeffizienten stimmen:** ja
+- **einheiten:** quelle: s, Anzahl → W/kg; app: gleich; stimmt: ja
+- **gueltigkeitsbereich:** quelle: Test 15–60 s, maximale Folgesprünge; app: fest 60 s; Sprünge 10–150, Flugsumme 3–50 s, keine gemeinsame Plausibilität (mittlere Flugzeit je Sprung unbegrenzt); stimmt: nein
+- **rundung:** quelle: keine Angabe gefunden; app: put() rundet jede Kennzahl auf 3 Dezimalen (src/lib/metrics/derive.ts), sonst keine Zwischenrundung; befund: unauffällig
+- **rechenprobe:** eingabe: Tv 30 s, n 60; Rand Tv 50 s, n 10 (5 s Flug je Sprung); erwartet nach quelle: 24,06 W/kg; Rand physikalisch unmöglich; code ergibt: 24,059; 721,8 W/kg wird ausgegeben; gleich: ja
+- **zitat richtig:** Bosco, Luhtanen & Komi 1983 (Eur J Appl Physiol 50:273–282) laut Storniolo; DOI bestätigt.
+- **zusatzaussagen im register:** aussage: Reproduzierbarkeit r = 0,95; befund: belegt; fundstelle: Abstract Bosco 1983 · aussage: Messfehler in W/kg nicht publiziert; befund: nicht pruefbar; fundstelle: Volltext nicht gelesen; Negativaussage
+- **urteil:** stimmt mit Auflage
+- **vorschlag:** Keine Zahl ausgeben, wenn Flugsumme ÷ Sprünge über 1,5 s liegt. Diese Grenze nutzt die App schon bei der Sprunghöhe (jumpHeightFromFlightTime, src/domain/fieldPhysiology.ts:203); sie ist eine Festlegung der App. «nicht publiziert» zu «uns ist kein Wert bekannt».
+- **dringlichkeit:** niedrig
+- **dringlichkeit grund:** Unmögliche Werte nur bei grobem Eingabefehler.
+- **Quelle:** Storniolo, Fischer, Peyré-Tartaruga 2012: [Comparação entre dois métodos para determinação de potência mecânica em saltos verticais](https://doi.org/10.4025/reveducfis.v23i2.15018) (Gleichung 1 (laut OpenAlex CC BY); gelesen: teilweise). Dort: g²·Tv·60/(4n(60−Tv))
+- **Quelle:** Bosco, Luhtanen, Komi 1983: [A simple method for measurement of mechanical power in jumping](https://doi.org/10.1007/BF00422166) (Abstract; gelesen: abstract). Dort: r = 0,95
+- **Quelle:** Geantă u. a. 2025: [Differences in Average Power Output Values from Computational Models of Repeated Vertical Jump Tests: A Single-Group Quasi Experimental Approach](https://doi.org/10.3390/jfmk10040397) (Gleichung 2 (PMC12551000); gelesen: teilweise). Dort: Faktor 2
+- **Endurteil:** Gleichung wie bei Storniolo 2012, dort gelesen; 30 s Flug und 60 Sprünge ergeben 24,06 W/kg. Der Faktor 2 bei Geantă 2025 widerspricht dem. 50 s Flug bei 10 Sprüngen ergibt 721,8 W/kg und wird angezeigt (5 s Flug je Sprung), geprüft wird nur Flugzeit < Testdauer (fieldPhysiology.ts:235–239). Das setzt aber einen groben Tippfehler voraus; bei richtiger Eingabe ist nichts falsch. Zweitlesung: abweichend: die Zweitlesung urteilte «stimmt», nennt aber dieselbe fehlende Prüfung
+
+## 47 pmax_w_per_kg_fv
+
+- **code:** src/domain/fieldPhysiology.ts:268-304 · src/data/testCatalogFieldV2.ts:624-655 · src/domain/formulaRegistry.ts:364-370
+- **register gleich code:** ja
+- **gleichung in quelle:** F = m·g·(h/hPO + 1); v = sqrt(g·h/2); Regression F(v); Pmax = F0·v0/4 (sekundär: Rivière 2020, Qin 2025)
+- **koeffizienten stimmen:** ja
+- **einheiten:** quelle: N, m/s, W; app: m kg, h und hPO in m; Ausgabe je kg Körpermasse; stimmt: ja
+- **gueltigkeitsbereich:** quelle: Squat Jumps ohne Ausholbewegung, mehrere Lasten (üblich um 5); app: 2 bis 3 Lasten; Abdruckweg 15–70 cm; keine Prüfung von R² oder Lastspanne; stimmt: nein
+- **rundung:** quelle: keine Angabe gefunden; app: put() rundet jede Kennzahl auf 3 Dezimalen (src/lib/metrics/derive.ts), sonst keine Zwischenrundung; CAT übergibt pushOffCm/100; befund: unauffällig
+- **rechenprobe:** eingabe: 75 kg, Abdruckweg 0,35 m: (0 kg; 35 cm), (20; 26), (40; 19). Rand: (0; 35), (5; 34,5); erwartet nach quelle: F0 33,32 N/kg, v0 3,20 m/s, Pmax 26,64 W/kg; Rand: Lasten zu nah für eine belastbare Gerade; code ergibt: Normalfall identisch; Rand: Pmax 66,6 W/kg, v0 1,47 m/s, ohne Warnung; gleich: ja
+- **zitat richtig:** Samozino 2008 (41:2940–2945) bestätigt. «Samozino 2014» (Int J Sports Med, DOI 10.1055/s-0033-1354382) vorhanden. Lindberg 2021 bestätigt.
+- **zusatzaussagen im register:** aussage: Sfv CV 14–30 % (Lindberg 2021); befund: belegt; fundstelle: Lindberg 2021; gehört aber zur Steigung. Für Pmax aus Sprüngen nennt dieselbe Arbeit CV 3,9–12,1 %, für v0 und Steigung 8,4–30,1 % · aussage: Optimales Profil fehlt bewusst; befund: belegt; fundstelle: Code enthält keine Imbalance
+- **urteil:** stimmt mit Auflage
+- **vorschlag:** 1. Kleinste Lösung ohne neue Zahl: Warnung am Ergebnis, wenn die größte Zusatzlast unter der eigenen Empfehlung von 25 % der Körpermasse liegt («Lasten liegen zu nah beieinander, Wert nicht verwenden»). 2. Produktentscheid: in diesem Fall Pmax, F0 und v0 gar nicht ausgeben, auch nicht für die Kraftdimension (src/data/testClassification.ts:944). Beides ist eine Festlegung der App. Eine R²-Prüfung hilft bei zwei Punkten nicht, dort ist R² immer 1. Register: Pmax CV 3,9–12,1 % nennen und dazusagen, dass Lindberg mit mehr Lasten maß.
+- **dringlichkeit:** mittel
+- **dringlichkeit grund:** Unmögliche Pmax-Werte erscheinen ohne Warnung, aber nur bei Lasten entgegen der Anleitung.
+- **wirkung:** Pmax, F0 und v0 im Ergebnis; Pmax geht zusätzlich in die Kraftdimension ein.
+- **Quelle:** Rivière, Peyrot, Cross, Messonnier, Samozino 2020: [Strength-Endurance: Interaction Between Force-Velocity Condition and Power Output](https://doi.org/10.3389/fphys.2020.576725) (Gl. 1 und 3 (PMC7583360); gelesen: teilweise). Dort: beide Gleichungen
+- **Quelle:** Qin u. a. 2025: [The role of starting knee angle in squat jump force-velocity profiles: interactions with subjects’ strength levels and imputed push-off distance](https://pmc.ncbi.nlm.nih.gov/articles/PMC11860981/) (Methoden; gelesen: teilweise). Dort: Pmax = F0·v0/4
+- **Quelle:** Samozino, Morin, Hintzy, Belli 2008: [A simple method for measuring force, velocity and power output during squat jump](https://doi.org/10.1016/j.jbiomech.2008.07.028) (Abstract; gelesen: abstract). Dort: < 3 %
+- **Quelle:** Lindberg, Solberg, Bjørnsen, Helland u. a. 2021: [Force-velocity profiling in athletes: Reliability and agreement across methods](https://doi.org/10.1371/journal.pone.0245791) (Abstract, Tab. 3, Diskussion (PMC7850492); gelesen: teilweise). Dort: Sfv CV 14–30 %
+- **Endurteil:** Vorhandene Prüfungen (fieldPhysiology.ts:271–297): endliche Zahlen, Last ≥ 0, Höhe > 0, mindestens zwei Punkte, nicht alle Geschwindigkeiten gleich, fallende Gerade, F0 > 0. Es fehlt jede Prüfung von Lastabstand und Plausibilität; auch validation.ts prüft nur Feldgrenzen. Mit +5 kg (Feldminimum) ändert ein Zentimeter alles: 34,5 cm ergibt Pmax 66,6, 33,5 cm 29,0, 31 cm 79,7 W/kg. Simuliert mit 1,2 cm Streuung je Sprung (Lindberg) und wahrem Pmax 26,6: bei 0/5 kg liegen 90 % der Werte zwischen 25 und 161 W/kg, bei den empfohlenen 25 und 50 % der Körpermasse zwischen 25 und 33. Wer die Anleitung befolgt, ist also nicht betroffen; daher mittel, nicht hoch. Zweitlesung: abweichend: die Zweitlesung fand die unmöglichen Werte bei schlecht gespreizten Lasten; bestätigt
+
+## 48 speed_reserve_ratio
+
+- **code:** src/domain/fieldPhysiology.ts:192-195 · src/domain/combinedMetrics.ts:56-69 · src/features/sport/SportModuleScreen.tsx:128-145 · src/domain/formulaRegistry.ts:371-377
+- **register gleich code:** ja
+- **gleichung in quelle:** ASR = MSS − MAS; SRR = MSS/MAS
+- **koeffizienten stimmen:** ja
+- **einheiten:** quelle: m/s; SRR ohne Einheit; app: MSS m/s (avg_velocity), MAS km/h/3,6; ASR wird als km/h angezeigt; stimmt: ja
+- **gueltigkeitsbereich:** quelle: Elite-Mittelstreckler; MSS 50-m-Sprint, MAS aus 1500-m-Zeit; app: alle Nutzer; MSS fliegende 20 m, MAS 5-min-Lauf, höchstens 30 Tage auseinander (Festlegung der App); keine Einordnung; stimmt: nein
+- **rundung:** quelle: keine Angabe gefunden; app: SRR 2, ASR 1 Dezimale in der Anzeige; Eingangswerte auf 3 Dezimalen; befund: unauffällig
+- **rechenprobe:** eingabe: MSS 9 m/s, MAS 5 m/s (18 km/h); Rand MSS ≤ MAS; erwartet nach quelle: SRR 1,8, ASR 4 m/s; null; code ergibt: 1,8; 4; null; gleich: ja
+- **zitat richtig:** Sandford 2019 (14:501–508) und 2021 (51:2017–2028) bestätigt.
+- **zusatzaussagen im register:** aussage: Profilgrenzen nur für männliche Elite-Mittelstreckler; befund: belegt; fundstelle: Abstract 2019 nennt nur diese; dass es sonst keine gibt, wurde nicht systematisch geprüft · aussage: Fasertypen lassen sich daraus nicht ableiten; befund: nicht pruefbar; fundstelle: 2021: Zusammenhang wird erst untersucht
+- **urteil:** stimmt mit Auflage
+- **vorschlag:** Behalten; in Formeltext/Hinweis erwähnen, dass die Erhebung von MSS und MAS von Sandford abweicht.
+- **dringlichkeit:** niedrig
+- **Quelle:** Sandford, Allen, Kilding, Ross, Laursen 2019: [Anaerobic Speed Reserve: A Key Component of Elite Male 800-m Running](https://doi.org/10.1123/ijspp.2018-0163) (Abstract; gelesen: abstract). Dort: 1,36/1,48/1,58
+- **Quelle:** Sandford, Laursen, Buchheit 2021: [Anaerobic Speed/Power Reserve and Sport Performance: Scientific Basis, Current Applications and Future Directions](https://doi.org/10.1007/s40279-021-01523-9) (Abstract; gelesen: abstract). Dort: Definition
+- **Endurteil:** MSS 9 m/s und MAS 5 m/s ergeben 1,8 und 4 m/s. Die Definition stimmt; MSS und MAS werden anders gemessen als bei Sandford, deshalb ist es richtig, keine Profilgrenzen zu zeigen. Zweitlesung: gleich
+
+## 49 eccentric_utilization_ratio
+
+- **code:** src/domain/fieldPhysiology.ts:222-225 · src/domain/combinedMetrics.ts:80-91 · src/features/sport/SportModuleScreen.tsx:147-162 · src/domain/formulaRegistry.ts:378-384
+- **register gleich code:** ja
+- **gleichung in quelle:** EUR = CMJ / SJ (Sprunghöhe oder Spitzenleistung)
+- **koeffizienten stimmen:** ja
+- **einheiten:** quelle: ohne Einheit; app: cm/cm; stimmt: ja
+- **gueltigkeitsbereich:** quelle: Teamsportler, Kraftmessplatte; app: alle; nur gleicher Kalendertag; Messsystem wird nicht verglichen; stimmt: ja
+- **rundung:** quelle: keine Angabe gefunden; app: Anzeige 2 Dezimalen; befund: unauffällig
+- **rechenprobe:** eingabe: CMJ 38 cm, SJ 34 cm; Rand SJ 0; erwartet nach quelle: 1,118; null; code ergibt: 1,1176; null; gleich: ja
+- **zitat richtig:** McGuigan 2006 (20:992–995) bestätigt.
+- **zusatzaussagen im register:** aussage: Reliabilität ist nicht publiziert; befund: falsch; fundstelle: Feldmann et al. 2012, Abstract: Wiederholbarkeit der EUR wurde untersucht; ICC ≥ 0,70 galt für alle Größen außer der EUR, CV ≤ 15 % wurde erreicht · aussage: Beide Sprünge vom selben Tag und Messsystem; befund: nicht pruefbar; fundstelle: Festlegung der App; nur der Tag wird geprüft
+- **urteil:** stimmt mit Auflage
+- **vorschlag:** Satz in src/domain/formulaRegistry.ts:378–384 und Kommentar bei src/domain/fieldPhysiology.ts:222 ersetzen: «Die Wiederholbarkeit ist schwach: ICC unter 0,70 (Feldmann et al. 2012, Abstract)». Weiterhin keine Bewertung und kein besser/schlechter. Vor der Übernahme den Volltext lesen.
+- **dringlichkeit:** niedrig
+- **dringlichkeit grund:** Falscher Satz nur im internen Registerhinweis.
+- **Quelle:** McGuigan, Doyle, Newton, Edwards, Nimphius, Newton 2006: [Eccentric utilization ratio: effect of sport and phase of training](https://doi.org/10.1519/r-19165.1) (Abstract; gelesen: abstract). Dort: CMJ/SJ
+- **Quelle:** Kozinc, Pleša, Šarabon 2021: [Questionable Utility of the Eccentric Utilization Ratio in Relation to the Performance of Volleyball Players](https://doi.org/10.3390/ijerph182211754) (Ergebnisse, Tabellen (PMC8623165, CC BY); gelesen: teilweise). Dort: EUR (Höhe) 1,11 ± 0,11
+- **Quelle:** Feldmann, Weiss, Schilling, Whitehead et al. 2012: [Association of Drop Vertical Jump Displacement with Select Performance Variables](https://doi.org/10.1519/JSC.0b013e318242a311) (Abstract; gelesen: abstract). Dort: EUR: ICC-Kriterium 0,70 nicht erreicht; CV ≤ 15 %
+- **Endurteil:** Feldmann et al. 2012 haben die Wiederholbarkeit der EUR veröffentlicht: der Abstract nimmt sie als einzige Größe von ICC ≥ 0,70 aus, die Streuung lag bei CV ≤ 15 %. Der falsche Satz steht nur im Registerhinweis und in einem Codekommentar und wird nicht angezeigt; deshalb niedrig. Er stützt sogar die Zurückhaltung der App: Verhältnis zeigen, nicht bewerten. Zweitlesung: abweichend: die Erstlesung fand keine Arbeit zur Reliabilität, die Zweitlesung eine; bestätigt
+
+## 50 cs_intensity_domains
+
+- **code:** src/domain/fieldPhysiology.ts:126-140 · src/features/sport/SportModuleScreen.tsx:41-47,106-118 · src/domain/sportModule.ts:90-150 · src/data/sportModules.ts:160-165 · src/domain/formulaRegistry.ts:385-391
+- **register gleich code:** ja
+- **gleichung in quelle:** moderat/schwer: 82,3 % CS (Hunter 2024); schwer/sehr schwer: CS (Poole 2016)
+- **koeffizienten stimmen:** ja
+- **einheiten:** quelle: Anteil der CS (m/s); app: m/s, angezeigt als Tempo je km; stimmt: ja
+- **gueltigkeitsbereich:** quelle: CS aus maximalen Läufen im Modellbereich etwa 2–15 min; app: Die Anzeige nutzt NICHT die Rechnung aus fieldPhysiology, sondern criticalSpeed() in sportModule.ts: 1,5 Meilen, 2 Meilen, 5 km, Cooper – ohne 2–15-min-Filter (5 km dauern meist länger als 15 min), bis 90 Tage auseinander; Ergebnisse von critical_speed_run und run_3min_all_out fließen nicht ein; stimmt: nein
+- **rundung:** quelle: keine Angabe gefunden; app: CS ungerundet, Tempo über formatPace; befund: Sekundengenaues Tempo ohne Hinweis auf die Spanne
+- **rechenprobe:** eingabe: CS 4,2857 m/s; Randfall 1,5 Meilen 600 s + 5 km 1320 s; erwartet nach quelle: moderat bis 3,527 m/s; Randfall: keine CS, da 1320 s > 900 s; code ergibt: 3,527; Randfall: CS 3,59 m/s, moderat bis 2,96 m/s (5:38 je km) wird angezeigt; gleich: nein
+- **zitat richtig:** Hunter 2024 und Poole 2016: Autoren, Jahr, DOI bestätigt.
+- **zusatzaussagen im register:** aussage: Belegt sind nur diese zwei Grenzen; befund: belegt; fundstelle: Hunter, Poole · aussage: Feste Zonen 65/76/87/96/102/112 % CS nicht publiziert; befund: nicht pruefbar; fundstelle: Negativaussage, nicht systematisch gesucht
+- **urteil:** Abweichung
+- **vorschlag:** Gemeinsam mit critical_speed_m_s (formeln-3) beheben: in src/domain/sportModule.ts:117 nur Läufe zwischen CS_MIN_SECONDS und CS_MAX_SECONDS (120–900 s, src/domain/fieldPhysiology.ts) zulassen, besser eine gemeinsame Rechnung über criticalSpeedFromRuns (§16). Folge: ohne zweiten Lauf im Fenster keine Tempobereiche; tests/sport-module.spec.ts (5 km in 1200 und 1300 s) anpassen. Danach: neben der moderaten Grenze «Schätzung, 81–84 % der CS» nennen (Hunter 2024). Produktentscheid: Ergebnisse aus critical_speed_run und run_3min_all_out bevorzugen.
+- **dringlichkeit:** hoch
+- **dringlichkeit grund:** Die App zeigt Tempobereiche aus Läufen, die nach ihrer eigenen Regel nicht zählen; ein 5-km-Lauf dauert meist länger als 15 min.
+- **wirkung:** Sportmodul bei Laufen und Triathlon (SportModuleScreen.tsx:41–47, 90–120): CS, D′ und Trainingstempo je km.
+- **Quelle:** Hunter, Meyler, Maunder, Cox u. a. 2024: [The Relationship Between the Moderate-Heavy Boundary and Critical Speed in Running](https://doi.org/10.1123/ijspp.2024-0101) (Abstract; gelesen: abstract). Dort: 82,3 %
+- **Quelle:** Poole, Burnley, Vanhatalo, Rossiter, Jones 2016: [Critical Power: An Important Fatigue Threshold in Exercise Physiology](https://doi.org/10.1249/MSS.0000000000000939) (Text, Abb. 1 (erste 100 000 Zeichen); gelesen: teilweise). Dort: CS als Grenze
+- **Endurteil:** Die Faktoren stimmen, die eingesetzte CS nicht. Die Tempobereiche erscheinen nur im Sportmodul, und dessen criticalSpeed() (sportModule.ts:117–150) nimmt 1,5 Meilen, 2 Meilen, 5 km und Cooper ohne 2–15-min-Filter. Nachgerechnet: 1,5 Meilen in 10:00 und 5 km in 22:00 ergeben CS 3,59 m/s, «moderat bis 5:38 je km»; nach der eigenen Regel zählt der 5-km-Lauf nicht, und es gäbe keine Zahl. Unterschied zu critical_speed_run: jener Test rechnet über criticalSpeedFromRuns (fieldPhysiology.ts:80) mit 120–900 s und ist in Ordnung, zeigt aber keine Tempobereiche und fließt nicht ins Sportmodul ein. Eine Ursache, eine Korrektur, nicht zwei Befunde. Zweitlesung: abweichend im Urteil: die Zweitlesung urteilte «stimmt mit Auflage», nennt aber denselben fehlenden 2–15-min-Filter; am Code bestätigt
 
