@@ -1,0 +1,49 @@
+# Dauerhafte Prüffälle zu den offenen Abgleichfehlern
+
+Stand 22.12.2026, geprüft wurde der Stand vor den Korrekturen (Bau aus `aac2f64`)
+gegen den echten lokalen Supabase-Stack. Jeder Lauf steht zweimal gleich.
+**Rot heisst hier: der Fehler ist nachgewiesen.** Grün nach der Korrektur ist ein
+Nachweis für diesen Fall, keine Abnahme des Pakets.
+
+Aufruf (Umgebung siehe `ABGLEICH-REAL.md`):
+`npx playwright test -c tests/real/playwright.real.config.ts regression --fully-parallel --workers=3`
+
+| Fehler | Datei | Heute | Schlussbedingung |
+|---|---|---|---|
+| F1, Szenario 21a und Entfernen aus dem Team | `regression-konto` | rot | kein Teambestand im eigenen Konto; ungesendete Messung nicht verloren; nach dem Entfernen keine Teamdaten auf dem Gerät |
+| F2, Szenario 21b | `regression-konto` | rot | gelöschter Athlet ist weg, oder es wird gefragt |
+| F3 (zwei Fälle), F4 | `regression-bestand` | rot | Löschungen und Testtage gehen nicht verloren |
+| Nr. 1 (Lesen, Schreiben, zweiter Reiter) | `regression-konto` | rot | «Alle Daten löschen» verändert das Konto nicht |
+| Nr. 2 und Zusatzfall `n2-heute` | `regression-konto` | rot | nichts von Konto A im Konto B |
+| Nr. 3, 4, 5, 7 | `regression-bestand` | rot | siehe `GEGENPRUEFUNG-ABGLEICH.md` |
+| Nr. 6 | `regression-konto` | rot | das geleerte Gerät bleibt leer |
+| Nr. 8 | `regression-grenzen` | rot | ohne Einwilligung kein gesundheitsbezogener Merkstand in Anfrage oder Datenbank |
+| Nr. 9 (Symptome, Schlaf) | `regression-grenzen` | rot | behalten, fragen oder sichern; die Produktentscheidung steht aus |
+| Nr. 10 | `regression-konto` | rot | ungesendete Profiländerung weicht nicht still |
+| Nr. 11, stilles Scheitern | `regression-grenzen` | rot | nach gescheiterten automatischen Läufen gibt es einen Hinweis |
+| 250 Athleten nach der Einwilligung | `regression-grenzen` | rot | alle Zeitreihen kommen an |
+
+Grün, als Gegenprobe oder Messung: 21c (drittes Konto auf demselben Gerät), Nr. 8 mit
+Einwilligung, Nr. 11 ohne Datenverlust, Messung der Adresslänge.
+
+## Neu gefunden
+
+1. **Nr. 2 ist weiter als gedacht.** Auch die Zweitschrift des heutigen Stands trägt
+   keinen Besitzer, wenn nach dem ersten Abgleich nichts mehr geändert wurde
+   (`writeBackup` läuft nur bei einer Änderung des Bestands). Eine Korrektur, die nur
+   alte Zweitschriften abfängt, genügt nicht.
+2. **Ab 204 Athleten steht der Abgleich nach der Einwilligung dauerhaft.** Die Abfrage
+   aller Zeitreihen nennt jede Kennung in der Adresse; bis 8185 Zeichen antwortet der
+   lokale Dienst mit 200, ab 8224 mit 414. Verloren geht nichts. Ob der gehostete Dienst
+   dieselbe Grenze hat, ist nicht geprüft.
+
+## Nicht geprüft
+
+- Der Zweig «Rückfrage statt Sicherung» bei Nr. 3.
+- Verdacht: dieselbe lange Abfrage bei vielen neuen Athleten auf einem schon
+  abgeglichenen Gerät.
+- Verdacht: `trackEvent('insight_action')` sendet die Regel-Kennung eines Hinweises an
+  die Statistik, abhängig nur von der Statistik-Einwilligung.
+
+Einige Ausgangslagen werden direkt im Gerätespeicher gesetzt (Zweitschrift, Verlauf,
+Speichergrenze, 249 Athleten). Das steht jeweils im Prüffall.
