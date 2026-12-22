@@ -33,6 +33,7 @@ import { CoverImage } from '@/components/ui/CoverImage'
 import { REST_CHOICES, startWithCard } from '@/lib/workoutPrefs'
 import { localDay } from '@/domain/diary'
 import { isMinor } from '@/domain/minor'
+import { MAX_SETS_PER_EXERCISE } from '@/domain/setLog'
 
 /**
  * Freies Training: Einheiten ohne Termin im Plan (`domain/freeSession.ts`).
@@ -226,8 +227,9 @@ export function FreeBuildScreen() {
                 <span className="flex items-center gap-1" role="group" aria-label={t('free.sets')}>
                   <button type="button" aria-label={t('free.fewer')} onClick={() => update(i, { sets: Math.max(1, p.sets - 1) })} className="inline-flex size-11 items-center justify-center rounded-pill border border-line"><Minus size={14} aria-hidden /></button>
                   <span className="readout w-14 text-center text-[13px]" data-testid={`free-sets-${i}`}>{t('free.setsN', { n: p.sets })}</span>
-                  <button type="button" aria-label={t('free.more')} onClick={() => update(i, { sets: Math.min(20, p.sets + 1) })} className="inline-flex size-11 items-center justify-center rounded-pill border border-line"><Plus size={14} aria-hidden /></button>
+                  <button type="button" aria-label={t('free.more')} onClick={() => update(i, { sets: Math.min(MAX_SETS_PER_EXERCISE, p.sets + 1) })} disabled={p.sets >= MAX_SETS_PER_EXERCISE} className="inline-flex size-11 items-center justify-center rounded-pill border border-line disabled:opacity-45"><Plus size={14} aria-hidden /></button>
                 </span>
+                {p.sets >= MAX_SETS_PER_EXERCISE && <span className="basis-full text-right text-[12px] text-ink-secondary" data-testid={`free-sets-max-${i}`}>{t('setlog.max.exercise', { max: MAX_SETS_PER_EXERCISE })}</span>}
                 <input value={p.reps ?? ''} maxLength={20} inputMode={p.exerciseId ? undefined : 'numeric'} placeholder={t('free.reps')} aria-label={t('free.reps')} onChange={(e) => update(i, { reps: e.target.value || null })} onBlur={() => setPicks((all) => all.map((x, j) => (j === i ? ownReps(x) : x)))} data-testid={`free-reps-${i}`} className="min-h-11 w-24 rounded-md border border-line bg-surface px-3 text-[16px]" />
                 {p.exerciseId && (
                   <select value={p.restS ?? ''} aria-label={t('free.rest')} onChange={(e) => update(i, { restS: e.target.value === '' ? null : Number(e.target.value) })} data-testid={`free-rest-${i}`} className="min-h-11 rounded-md border border-line bg-surface px-2 text-[16px]">

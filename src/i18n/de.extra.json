@@ -528,7 +528,9 @@
     "soloTitle": "Der Gruppentest gehört zum Trainermodus",
     "soloBody": "Im Trainermodus verwaltest du mehrere Athleten und kannst sie an einer Station nacheinander testen.",
     "toKiosk": "Im Kiosk-Modus erfassen",
-    "otherMethod": "Andere oder fehlende Messmethode, nicht eingerechnet"
+    "otherMethod": "Andere oder fehlende Messmethode, nicht eingerechnet",
+    "openFields_one": "Offene Pflichtfelder: {{count}}",
+    "openFields_other": "Offene Pflichtfelder: {{count}}"
   },
   "coachDash": {
     "title": "Trainerbereich",
@@ -4669,7 +4671,13 @@
         "reverse_pyramid": "8, 10, 12 Wiederholungen. Die Last je Satz stellst du ein."
       },
       "own": "Pausen und Aufteilung sind unser Startwert, alles ist änderbar.",
+      "tooLong": "{{name}} wurde nicht angewendet, weil nicht alle Sätze passen. Nötige Sätze: {{need}}, noch frei: {{free}}. Lösche Sätze, wähle eine kürzere Form oder mache sie in einem neuen Training.",
       "ownPlain": "Alles ist änderbar."
+    },
+    "max": {
+      "exercise": "Höchstens {{max}} Sätze je Übung.",
+      "delete": "Für einen neuen Satz lösche zuerst einen.",
+      "session": "Höchstens {{max}} Sätze je Training. Beginne für weitere Sätze ein neues Training."
     }
   },
   "fit": {

@@ -528,7 +528,9 @@
     "soloTitle": "El test de grupo pertenece al modo entrenador",
     "soloBody": "En modo entrenador gestionas varios atletas y puedes testarlos por turnos en una estación.",
     "toKiosk": "Registrar en modo quiosco",
-    "otherMethod": "Método de medición distinto o no indicado, no incluido"
+    "otherMethod": "Método de medición distinto o no indicado, no incluido",
+    "openFields_one": "Campos obligatorios pendientes: {{count}}",
+    "openFields_other": "Campos obligatorios pendientes: {{count}}"
   },
   "coachDash": {
     "title": "Área de entrenador",
@@ -4669,7 +4671,13 @@
         "reverse_pyramid": "8, 10, 12 repeticiones. Tú ajustas la carga de cada serie."
       },
       "own": "Los descansos y el reparto son nuestro punto de partida, todo se puede cambiar.",
+      "tooLong": "{{name}} no se ha aplicado porque no caben todas las series. Series necesarias: {{need}}, libres: {{free}}. Borra series, elige un formato más corto o hazlo en un entrenamiento nuevo.",
       "ownPlain": "Todo se puede cambiar."
+    },
+    "max": {
+      "exercise": "Como máximo {{max}} series por ejercicio.",
+      "delete": "Para añadir una serie, borra antes otra.",
+      "session": "Como máximo {{max}} series por entrenamiento. Empieza un entrenamiento nuevo para las demás series."
     }
   },
   "fit": {

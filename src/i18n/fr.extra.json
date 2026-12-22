@@ -528,7 +528,9 @@
     "soloTitle": "Le test de groupe appartient au mode entraîneur",
     "soloBody": "En mode entraîneur, tu gères plusieurs athlètes et peux les tester à une station, à tour de rôle.",
     "toKiosk": "Saisir en mode kiosque",
-    "otherMethod": "Méthode de mesure différente ou manquante, non prise en compte"
+    "otherMethod": "Méthode de mesure différente ou manquante, non prise en compte",
+    "openFields_one": "Champs obligatoires restants : {{count}}",
+    "openFields_other": "Champs obligatoires restants : {{count}}"
   },
   "coachDash": {
     "title": "Espace entraîneur",
@@ -4669,7 +4671,13 @@
         "reverse_pyramid": "8, 10, 12 répétitions. Tu règles la charge de chaque série."
       },
       "own": "Pauses et répartition sont notre point de départ, tout est modifiable.",
+      "tooLong": "{{name}} n’a pas été appliqué, car toutes les séries ne rentrent pas. Séries nécessaires : {{need}}, places libres : {{free}}. Supprimez des séries, choisissez un format plus court ou faites-le dans une nouvelle séance.",
       "ownPlain": "Tout est modifiable."
+    },
+    "max": {
+      "exercise": "{{max}} séries au maximum par exercice.",
+      "delete": "Pour ajouter une série, supprimez-en une d’abord.",
+      "session": "{{max}} séries au maximum par séance. Commencez une nouvelle séance pour les séries suivantes."
     }
   },
   "fit": {

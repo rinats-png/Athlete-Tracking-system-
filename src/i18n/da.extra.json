@@ -528,7 +528,9 @@
     "soloTitle": "Gruppetesten hører til trænertilstand",
     "soloBody": "I trænertilstand administrerer du flere atleter og kan teste dem ved én station efter tur.",
     "toKiosk": "Registrér i kioskfunktion",
-    "otherMethod": "Anden eller manglende målemetode, ikke medregnet"
+    "otherMethod": "Anden eller manglende målemetode, ikke medregnet",
+    "openFields_one": "Obligatoriske felter, der mangler: {{count}}",
+    "openFields_other": "Obligatoriske felter, der mangler: {{count}}"
   },
   "coachDash": {
     "title": "Trænerområde",
@@ -4669,7 +4671,13 @@
         "reverse_pyramid": "8, 10, 12 gentagelser. Du indstiller vægten for hvert sæt."
       },
       "own": "Pauser og opdeling er vores udgangspunkt, alt kan ændres.",
+      "tooLong": "{{name}} blev ikke brugt, fordi ikke alle sæt kan være der. Sæt der skal bruges: {{need}}, ledige: {{free}}. Slet sæt, vælg en kortere form eller lav den i en ny træning.",
       "ownPlain": "Alt kan ændres."
+    },
+    "max": {
+      "exercise": "Højst {{max}} sæt pr. øvelse.",
+      "delete": "Slet først et sæt for at tilføje et nyt.",
+      "session": "Højst {{max}} sæt pr. træning. Start en ny træning til flere sæt."
     }
   },
   "fit": {

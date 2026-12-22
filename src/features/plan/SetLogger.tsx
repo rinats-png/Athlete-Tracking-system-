@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Camera, Check, Copy, Maximize2, Minus, Plus, Repeat2, Trash2, X } from 'lucide-react'
 import { fieldsForDose, plannedDose, setFieldsFor, substituteOptions, type SetField } from '@/domain/library'
 import { readGear, writeGear } from '@/features/plan/gear'
-import { invalidSetFields, lastSetsAnywhere, missingCount, previousSet, reopenUncounted, rowsAfterSwap, rowsWithFields, SET_LIMITS, withValue, type LoggedExercise, type SetLogEntry } from '@/domain/setLog'
+import { invalidSetFields, lastSetsAnywhere, MAX_SETS_PER_EXERCISE, MAX_SETS_PER_SESSION, maxRowsFor, missingCount, previousSet, reopenUncounted, rowsAfterSwap, rowsWithFields, SET_LIMITS, withValue, type LoggedExercise, type SetLogEntry } from '@/domain/setLog'
 import { motionHistory, type MotionSetSummaryV1 } from '@/domain/motionRecord'
 import type { LibraryExercise } from '@/domain/libraryTypes'
 import type { StoredPlannedSession, StoredTrainingBlock, StoredWorkout } from '@/lib/store/localStore'
@@ -22,7 +22,8 @@ import { BAR_WEIGHTS_KG, plateLine, plateLoad } from '@/domain/plates'
 import { loadHintOf } from '@/features/plan/startFlow'
 import { planMode } from '@/domain/planMode'
 import { localDay } from '@/domain/diary'
-import { applyFormat, carryFormat, clearFormat, copyRow } from '@/domain/setFormats'
+import { applyFormat, carryFormat, clearFormat, copyRow, formatShortfall } from '@/domain/setFormats'
+import { setFormat, type SetFormat } from '@/data/setFormats'
 import { RepTotalLine, SetFormatPicker } from '@/features/plan/SetFormatPicker'
 import { LoadHintCard } from '@/features/plan/LoadHintCard'
 import { nextPart, restAfter, supersetGroups } from '@/domain/superset'
@@ -154,7 +155,7 @@ const restOf = (p: Part) => (p.type === 'library_exercise' ? p.restS : null)
 
 function seed(p: Part, fields: SetField[], last: SetLogEntry[] | undefined, override?: SetOverrides[number]): Row[] {
   const dose = plannedDose(plannedReps(p))
-  const rows = Array.from({ length: Math.min(20, override?.sets ?? plannedSets(p)) }, (_, i) => {
+  const rows = Array.from({ length: Math.min(MAX_SETS_PER_EXERCISE, override?.sets ?? plannedSets(p)) }, (_, i) => {
     const prev = previousSet(last, i)
     const values: Row['values'] = {}
     for (const f of fields) {
@@ -180,7 +181,7 @@ function applyOverride(rows: Row[], o: SetOverrides[number]): Row[] {
     return { ...r, values }
   })
   if (o.sets != null) {
-    const want = Math.min(20, Math.max(1, o.sets))
+    const want = Math.min(MAX_SETS_PER_EXERCISE, Math.max(1, o.sets))
     while (list.length < want) list = [...list, { done: false, values: { ...(list[list.length - 1]?.values ?? {}) } }]
     // Kürzen nur um offene Zeilen am Ende — erledigte Sätze bleiben.
     while (list.length > want && !list[list.length - 1].done) list = list.slice(0, -1)
@@ -237,6 +238,8 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
   const [menu, setMenu] = useState<{ i: number; n: number } | null>(null)
   const [undo, setUndo] = useState<{ i: number; n: number; row: Row } | null>(null)
   const [barKg, setBarKg] = useState(readBar)
+  /** Satzform, die zuletzt nicht ganz gepasst hat (je Übung nur der Hinweis, kein Stand). */
+  const [tooLong, setTooLong] = useState<{ i: number; id: SetFormat['id'] } | null>(null)
   const locale = useLocale()
   // Gewichte im Format der Sprache (102,5 statt 102.5); ganze Zahlen ohne Nachkommastellen.
   const kg = (v: number) => formatAmount(v, locale)
@@ -409,6 +412,11 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
       setRows((r) => ({ ...r, [i]: r[i].map((row, k) => (k === n ? { ...row, short: true } : row)) }))
       return
     }
+    // Mehr erledigte Sätze nimmt das Protokoll nicht an: offen lassen, der Hinweis steht über der Liste.
+    if (!was && Object.values(rows).flat().filter((r) => r.done).length >= MAX_SETS_PER_SESSION) {
+      setStage(false)
+      return
+    }
     const next = { ...rows, [i]: rows[i].map((row, k) => (k === n ? { ...row, done: !was } : row)) }
     // Erledigt: die offenen Folgesätze übernehmen Gewicht und Wdh dieses Satzes (A7).
     setRows((r) => {
@@ -430,7 +438,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
   }
   const addSet = (i: number) => setRows((r) => {
     const list = r[i] ?? []
-    if (list.length >= 20) return r
+    if (list.length >= maxRowsFor(r, i)) return r
     const last = list[list.length - 1]
     return { ...r, [i]: [...list, { done: false, values: { ...(last?.values ?? {}) }, ...(warmParts?.includes(i) ? { kind: 'warmup' as const } : {}) }] }
   })
@@ -440,7 +448,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
   const copySet = (i: number, n: number) =>
     setRows((r) => {
       const list = r[i] ?? []
-      if (list.length >= 20) return r
+      if (list.length >= maxRowsFor(r, i)) return r
       return { ...r, [i]: [...list.slice(0, n + 1), copyRow(list[n]), ...list.slice(n + 1)] }
     })
   const deleteSet = (i: number, n: number) => {
@@ -454,6 +462,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
     if (!undo) return
     setRows((r) => {
       const list = r[undo.i] ?? []
+      if (list.length >= maxRowsFor(r, undo.i)) return r
       return { ...r, [undo.i]: [...list.slice(0, undo.n), undo.row, ...list.slice(undo.n)] }
     })
     setUndo(null)
@@ -474,6 +483,14 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
   }
   const restLeft = restEnd != null ? Math.max(0, Math.ceil((restEnd - now) / 1000)) : 0
   const doneCount = Object.values(rows).flat().filter((r) => r.done).length
+  const rowCount = Object.values(rows).flat().length
+  const full = (i: number) => (rows[i] ?? []).length >= maxRowsFor(rows, i)
+  const pickFormat = (i: number, f: SetFormat | null) => {
+    const list = rows[i] ?? []
+    const max = maxRowsFor(rows, i)
+    setTooLong(f && formatShortfall(list, f.id, f.steps, max) ? { i, id: f.id } : null)
+    setRows((r) => ({ ...r, [i]: f ? applyFormat(r[i] ?? [], f.id, f.steps, max) : clearFormat(r[i] ?? []) }))
+  }
 
   // Der nächste offene Satz: erste Übung mit offenem Satz, dort der erste offene.
   const focus = (() => {
@@ -539,6 +556,9 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
         <span className="text-[12px] text-ink-secondary" data-testid="setlog-count">{t('setlog.count', { n: doneCount })}</span>
       </div>
       <p className="mb-3 text-[12px] text-ink-secondary">{t('setlog.note')}</p>
+      {(rowCount > MAX_SETS_PER_SESSION || doneCount >= MAX_SETS_PER_SESSION) && (
+        <p role="alert" className="mb-3 text-[13px] text-warning" data-testid="setlog-max-session">{t('setlog.max.session', { max: MAX_SETS_PER_SESSION })}</p>
+      )}
       {focus ? (
         <div
           data-testid="setlog-focus"
@@ -823,7 +843,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                                 </button>
                               ))}
                             </div>
-                            <button type="button" onClick={() => { copySet(i, n); setMenu(null) }} disabled={(rows[i] ?? []).length >= 20} data-testid={`setlog-copy-${i}-${n}`} className="inline-flex min-h-11 items-center gap-1.5 rounded-pill border border-line px-3 text-[12px] disabled:opacity-45"><Copy size={13} aria-hidden />{t('setlog.copy')}</button>
+                            <button type="button" onClick={() => { copySet(i, n); setMenu(null) }} disabled={full(i)} data-testid={`setlog-copy-${i}-${n}`} className="inline-flex min-h-11 items-center gap-1.5 rounded-pill border border-line px-3 text-[12px] disabled:opacity-45"><Copy size={13} aria-hidden />{t('setlog.copy')}</button>
                             <button type="button" onClick={() => deleteSet(i, n)} data-testid={`setlog-delete-${i}-${n}`} className="inline-flex min-h-11 items-center gap-1.5 rounded-pill border border-line px-3 text-[12px]"><Trash2 size={13} aria-hidden />{t('setlog.delete')}</button>
                           </div>
                         </td>
@@ -832,16 +852,30 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                   ])}
                 </tbody>
               </table>
-              <button type="button" onClick={() => addSet(i)} data-testid={`setlog-add-${i}`} className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-[13px] text-accent-text"><Plus size={14} aria-hidden />{t('setlog.add')}</button>
+              <button type="button" onClick={() => addSet(i)} disabled={full(i)} data-testid={`setlog-add-${i}`} className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-[13px] text-accent-text disabled:opacity-45"><Plus size={14} aria-hidden />{t('setlog.add')}</button>
+              {full(i) && (
+                <p className="text-[12px] text-ink-secondary" data-testid={`setlog-max-${i}`}>
+                  {(rows[i] ?? []).length >= MAX_SETS_PER_EXERCISE ? t('setlog.max.exercise', { max: MAX_SETS_PER_EXERCISE }) : t('setlog.max.session', { max: MAX_SETS_PER_SESSION })} {t('setlog.max.delete')}
+                </p>
+              )}
               <RepTotalLine index={i} rows={(rows[i] ?? []).filter((r) => !r.was)} goal={plannedDose(plannedReps(p)).reps} />
               {/* Im Supersatz ordnet schon das Abwechseln die Sätze. */}
               {fields.includes('reps') && !groups.get(i) && (
-                <SetFormatPicker index={i} rows={rows[i] ?? []} onPick={(f) => setRows((r) => ({ ...r, [i]: f ? applyFormat(r[i] ?? [], f.id, f.steps) : clearFormat(r[i] ?? []) }))} />
+                <SetFormatPicker index={i} rows={rows[i] ?? []} onPick={(f) => pickFormat(i, f)} />
               )}
+              {tooLong?.i === i && (() => {
+                // Aus dem jetzigen Stand gerechnet: passt die Form inzwischen, verschwindet der Hinweis.
+                const short = formatShortfall(rows[i] ?? [], tooLong.id, setFormat(tooLong.id)!.steps, maxRowsFor(rows, i))
+                return short && (
+                  <p role="alert" className="mt-1 text-[13px] text-warning" data-testid={`setfmt-toolong-${i}`}>
+                    {t('setlog.format.tooLong', { name: t(`setlog.format.name.${tooLong.id}`), need: short.need, free: short.free })}
+                  </p>
+                )
+              })()}
               {undo?.i === i && (
                 <p className="mt-1 flex items-center gap-3 text-[13px]" role="status" data-testid={`setlog-undo-${i}`}>
                   {t('setlog.deleted', { n: undo.n + 1 })}
-                  <button type="button" onClick={restoreSet} className="min-h-11 font-semibold text-accent-text underline underline-offset-2">{t('setlog.undo')}</button>
+                  <button type="button" onClick={restoreSet} disabled={full(i)} className="min-h-11 font-semibold text-accent-text underline underline-offset-2 disabled:opacity-45">{t('setlog.undo')}</button>
                 </p>
               )}
             </li>

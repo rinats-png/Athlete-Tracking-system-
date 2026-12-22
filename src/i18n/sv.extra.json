@@ -528,7 +528,9 @@
     "soloTitle": "Grupptestet hör till tränarläget",
     "soloBody": "I tränarläget hanterar du flera atleter och kan testa dem vid en station i tur och ordning.",
     "toKiosk": "Registrera i kioskläge",
-    "otherMethod": "Annan eller saknad mätmetod, inte medräknad"
+    "otherMethod": "Annan eller saknad mätmetod, inte medräknad",
+    "openFields_one": "Obligatoriska fält kvar: {{count}}",
+    "openFields_other": "Obligatoriska fält kvar: {{count}}"
   },
   "coachDash": {
     "title": "Tränarområde",
@@ -4669,7 +4671,13 @@
         "reverse_pyramid": "8, 10, 12 repetitioner. Du ställer in vikten för varje set."
       },
       "own": "Vila och upplägg är vårt utgångsläge, allt går att ändra.",
+      "tooLong": "{{name}} användes inte eftersom alla set inte får plats. Set som behövs: {{need}}, lediga: {{free}}. Ta bort set, välj ett kortare upplägg eller gör det i ett nytt pass.",
       "ownPlain": "Allt går att ändra."
+    },
+    "max": {
+      "exercise": "Högst {{max}} set per övning.",
+      "delete": "Ta först bort ett set för att lägga till ett nytt.",
+      "session": "Högst {{max}} set per pass. Starta ett nytt pass för fler set."
     }
   },
   "fit": {

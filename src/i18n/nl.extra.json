@@ -528,7 +528,9 @@
     "soloTitle": "De groepstest hoort bij de trainersmodus",
     "soloBody": "In de trainersmodus beheer je meerdere atleten en kun je ze om de beurt op één station testen.",
     "toKiosk": "In kioskmodus vastleggen",
-    "otherMethod": "Andere of ontbrekende meetmethode, niet meegerekend"
+    "otherMethod": "Andere of ontbrekende meetmethode, niet meegerekend",
+    "openFields_one": "Verplichte velden nog open: {{count}}",
+    "openFields_other": "Verplichte velden nog open: {{count}}"
   },
   "coachDash": {
     "title": "Trainersgedeelte",
@@ -4669,7 +4671,13 @@
         "reverse_pyramid": "8, 10, 12 herhalingen. Jij stelt het gewicht per set in."
       },
       "own": "Rust en verdeling zijn ons startpunt, alles is aan te passen.",
+      "tooLong": "{{name}} is niet toegepast omdat niet alle sets passen. Benodigde sets: {{need}}, nog vrij: {{free}}. Verwijder sets, kies een kortere vorm of doe die in een nieuwe training.",
       "ownPlain": "Alles is aan te passen."
+    },
+    "max": {
+      "exercise": "Maximaal {{max}} sets per oefening.",
+      "delete": "Wil je een set toevoegen, verwijder er dan eerst een.",
+      "session": "Maximaal {{max}} sets per training. Begin een nieuwe training voor meer sets."
     }
   },
   "fit": {

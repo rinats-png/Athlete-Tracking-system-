@@ -1,4 +1,4 @@
-import { carryForward } from './setLog'
+import { carryForward, MAX_SETS_PER_EXERCISE } from './setLog'
 
 /**
  * Satzformen: wie die Sätze EINER Übung angeordnet sind (docs/training/).
@@ -12,8 +12,6 @@ import { carryForward } from './setLog'
  *
  * Rein: kein React, kein Speicher, keine Uhr.
  */
-export const MAX_ROWS = 20
-
 export interface FormatStep {
   /** Zielwiederholungen; `null` = so viele, wie gehen (trägt der Athlet ein). */
   reps: number | null
@@ -60,17 +58,13 @@ export function copyRow<R extends FormatRow>(row: R): R {
   return { ...rest, ...form, done: false, values: { ...row.values } } as unknown as R
 }
 
-/**
- * Satzform auf eine Übung legen. Erledigte Sätze und Aufwärmsätze bleiben, wie
- * sie sind; die Form ersetzt nur die offenen Arbeitssätze. Angerechnet werden
- * nur erledigte Sätze derselben Form; ist sie durch, beginnt sie von vorn.
- */
-export function applyFormat<R extends FormatRow>(rows: R[], id: string, steps: FormatStep[]): R[] {
+/** Zeilen, die stehen bleiben, und Sätze der Form, die dazukämen; `null`, wenn sich nichts ändert. */
+function formatPlan<R extends FormatRow>(rows: R[], id: string, steps: FormatStep[]): { kept: R[]; next: R[] } | null {
   // Dieselbe Form noch einmal angetippt, während sie läuft: nichts Geändertes überschreiben.
-  if (currentFormat(rows) === id && rows.some((r) => !r.done && r.fmt === id)) return rows
+  if (currentFormat(rows) === id && rows.some((r) => !r.done && r.fmt === id)) return null
   const kept = rows.filter((r) => r.done || r.kind === 'warmup')
   const base = rows.find((r) => !r.done && plain(r)) ?? rows.filter(plain).pop() ?? rows.find((r) => !r.done) ?? rows[rows.length - 1]
-  if (!base) return rows
+  if (!base) return null
   const kg = base.values.weightKg ?? null
   const did = rows.filter((r) => r.done && r.fmt === id && r.kind !== 'warmup' && !r.was).length
   const next = steps.slice(did % steps.length).map((s) => {
@@ -80,7 +74,28 @@ export function applyFormat<R extends FormatRow>(rows: R[], id: string, steps: F
     if ('weightKg' in values && kg != null && s.share != null) values.weightKg = shareOf(kg, s.share)
     return { ...row, values, ...(s.share != null ? { kind: 'drop' as const } : {}) } as unknown as R
   })
-  return [...kept, ...next].slice(0, MAX_ROWS)
+  return { kept, next }
+}
+
+/**
+ * Passt die Form nicht vollständig unter `max` Zeilen: wie viele Sätze sie
+ * braucht und wie viele noch frei sind; sonst `null`.
+ */
+export function formatShortfall<R extends FormatRow>(rows: R[], id: string, steps: FormatStep[], max = MAX_SETS_PER_EXERCISE): { need: number; free: number } | null {
+  const plan = formatPlan(rows, id, steps)
+  if (!plan || plan.kept.length + plan.next.length <= max) return null
+  return { need: plan.next.length, free: Math.max(0, max - plan.kept.length) }
+}
+
+/**
+ * Satzform auf eine Übung legen. Erledigte Sätze und Aufwärmsätze bleiben, wie
+ * sie sind; die Form ersetzt nur die offenen Arbeitssätze. Angerechnet werden
+ * nur erledigte Sätze derselben Form; ist sie durch, beginnt sie von vorn.
+ * Passt sie nicht ganz (`formatShortfall`), bleibt alles, wie es ist.
+ */
+export function applyFormat<R extends FormatRow>(rows: R[], id: string, steps: FormatStep[], max = MAX_SETS_PER_EXERCISE): R[] {
+  const plan = formatPlan(rows, id, steps)
+  return !plan || formatShortfall(rows, id, steps, max) ? rows : [...plan.kept, ...plan.next]
 }
 
 /**

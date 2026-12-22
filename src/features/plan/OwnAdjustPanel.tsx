@@ -11,6 +11,7 @@ import { PainUnknownNote, painKnownHere } from '@/features/plan/PainUnknownNote'
 import { cn } from '@/lib/utils'
 import { localDay } from '@/domain/diary'
 import { isMinor } from '@/domain/minor'
+import { planMode, suggestsMoreLoad } from '@/domain/planMode'
 
 /**
  * «Training anpassen» für eigene und berechnete Pläne (Bereich 9): dieselbe
@@ -22,7 +23,7 @@ export function OwnAdjustPanel({ block }: { block: StoredTrainingBlock }) {
   const { t } = useTranslation()
   const { data, trainingBlocks, saveTrainingBlock, saveOwnBounds } = useAppData()
   const today = localDay()
-  const review = useMemo(() => reviewFeedback(block, today, painKnownHere(), trainingBlocks, isMinor(data.profile.birthDate, today)), [block, today, trainingBlocks, data.profile.birthDate])
+  const review = useMemo(() => reviewFeedback(block, today, painKnownHere() && suggestsMoreLoad(planMode(import.meta.env?.VITE_TRAINING_PLAN)), trainingBlocks, isMinor(data.profile.birthDate, today)), [block, today, trainingBlocks, data.profile.birthDate])
   // Eigene Grenzen liegen ab Schema 48 am Block (`ownBounds`). Hier lokal
   // gehalten, damit eine halb eingetippte Spanne nicht verschwindet; gespeichert
   // wird bereinigt (`cleanBounds` in `saveOwnBounds`).

@@ -45,7 +45,8 @@ export const painRecently = (blocks: StoredTrainingBlock[], today: string): bool
  * `painKnown`: false, wenn Schmerzmarken anderer Geräte hier nicht ankommen
  * (ohne Einwilligung). `pain: false` heisst dann «unbekannt», nicht «kein
  * Schmerz», und es wird keine Steigerung vorgeschlagen (KYDON-Regel, nicht
- * wissenschaftlich geprüft).
+ * wissenschaftlich geprüft). Aus demselben Grund übergibt die Oberfläche
+ * ausserhalb der Vorschau ebenfalls false (`suggestsMoreLoad`).
  *
  * Unter 18 (`minor`) schlägt die App nie eine Steigerung vor: darüber entscheidet
  * die Fachperson vor Ort.

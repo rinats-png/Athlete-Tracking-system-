@@ -111,7 +111,7 @@ function axisFindings(axes: RadarAxis[], results: StoredResult[]): AxisFinding[]
   return scored
     .map((axis): AxisFinding => {
       const othersMean = (total - axis.score) / (scored.length - 1)
-      const measurements = axis.dimension ? (counts.get(axis.dimension) ?? 0) : axis.testCount
+      const measurements = axis.dimension ? (counts.get(axis.dimension) ?? 0) : (axis.measurementCount ?? axis.testCount)
       return {
         axisId: axis.axisId,
         dimension: axis.dimension,

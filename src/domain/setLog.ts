@@ -30,6 +30,22 @@ export type SetLogEntry = StoredPlanCompletion['sets'][number] & { motion?: Stor
  */
 export const MAX_SET_REPS = 300
 
+/**
+ * Höchstzahl Sätze je Übung und je Einheit, so wie der Bestand sie annimmt
+ * (`lib/store/schema.ts` liest dieselben Werte; der Server nimmt ebenfalls 160).
+ * Höher setzen heisst Schemaänderung: ältere Fassungen sortierten Sätze darüber
+ * aus. An der Grenze wird nie still gekürzt: was nicht ganz passt, wird nicht
+ * angelegt, und der Bildschirm sagt es.
+ */
+export const MAX_SETS_PER_EXERCISE = 20
+export const MAX_SETS_PER_SESSION = 160
+
+/** Wie viele Zeilen die Übung `i` haben darf: die eigene Grenze und was die anderen von der Einheit übrig lassen. */
+export function maxRowsFor(rows: Record<number, readonly unknown[]>, i: number): number {
+  const others = Object.entries(rows).reduce((n, [k, list]) => (Number(k) === i ? n : n + list.length), 0)
+  return Math.max(0, Math.min(MAX_SETS_PER_EXERCISE, MAX_SETS_PER_SESSION - others))
+}
+
 /** Gültiger Bereich je Satzfeld; `integer`, wo der Bestand nur ganze Zahlen annimmt. */
 export const SET_LIMITS: Record<SetField, { min: number; max: number; integer?: true }> = {
   weightKg: { min: 0, max: 1000 },
@@ -98,7 +114,8 @@ function setGroups(sets: SetLogEntry[]): SetLogEntry[][] {
     const key = `${s.part}:${s.exerciseId ?? s.name}`
     groups.set(key, [...(groups.get(key) ?? []), s])
   }
-  return [...groups.values()].slice(0, 20).map((list) => [...list].sort((a, b) => a.set - b.set).slice(0, 20))
+  // Die zweite Grenze greift nie: ein Satz trägt eine Nummer bis MAX_SETS_PER_EXERCISE, mehr legt der Player nicht an.
+  return [...groups.values()].slice(0, 20).map((list) => [...list].sort((a, b) => a.set - b.set).slice(0, MAX_SETS_PER_EXERCISE))
 }
 
 /**
@@ -224,7 +241,8 @@ export function rowsAfterSwap<R extends { done: boolean; was?: LoggedExercise }>
     return { ...r, was: was.id === after.id ? undefined : was }
   })
   if (kept.length === 0) return fresh
-  return [...kept, ...fresh.slice(0, Math.max(1, fresh.length - kept.length))].slice(0, 20)
+  // Sind schon alle Plätze mit Erledigtem belegt, kommt keine offene Zeile dazu; der Player nennt die Grenze.
+  return [...kept, ...fresh.slice(0, Math.max(1, fresh.length - kept.length))].slice(0, MAX_SETS_PER_EXERCISE)
 }
 
 /**

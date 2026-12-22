@@ -528,7 +528,9 @@
     "soloTitle": "The group test belongs to coach mode",
     "soloBody": "In coach mode you manage several athletes and can test them at one station in turn.",
     "toKiosk": "Record in kiosk mode",
-    "otherMethod": "Other or missing measurement method, not included"
+    "otherMethod": "Other or missing measurement method, not included",
+    "openFields_one": "Required fields still open: {{count}}",
+    "openFields_other": "Required fields still open: {{count}}"
   },
   "coachDash": {
     "title": "Coach area",
@@ -4669,7 +4671,13 @@
         "reverse_pyramid": "8, 10, 12 reps. You set the load for each set."
       },
       "own": "Rest and set layout are our starting point, everything can be changed.",
+      "tooLong": "{{name}} was not applied because not all sets fit. Sets needed: {{need}}, still free: {{free}}. Delete sets, choose a shorter format or do it in a new workout.",
       "ownPlain": "Everything can be changed."
+    },
+    "max": {
+      "exercise": "No more than {{max}} sets per exercise.",
+      "delete": "To add a set, delete one first.",
+      "session": "No more than {{max}} sets per workout. Start a new workout for further sets."
     }
   },
   "fit": {
