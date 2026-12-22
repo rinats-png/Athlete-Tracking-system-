@@ -2,6 +2,7 @@
 
 Stand 22.12.2026, geprüft wurde der Stand vor den Korrekturen (Bau aus `aac2f64`)
 gegen den echten lokalen Supabase-Stack. Jeder Lauf steht zweimal gleich.
+Dritter Lauf am Stand von `cloud/integration` um 17 Uhr (`54f2dda3`): unverändert, 22 rot, 4 grün.
 **Rot heisst hier: der Fehler ist nachgewiesen.** Grün nach der Korrektur ist ein
 Nachweis für diesen Fall, keine Abnahme des Pakets.
 
