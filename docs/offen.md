@@ -10,15 +10,14 @@ Stand: 22. Dezember 2026
 ## Stand 22.12. — Referenzdatenbank, Teil Kampfsport, Bewegung, Reha und Projekte (Zweig `cloud/r-daten-bewegung`)
 
 Alle 55 Listeneinträge dieses Teils sind untersucht, dazu 72 eigene Funde ([Verzeichnis](forschung/referenzdb/verzeichnis-bewegung.json)). Doppelt durch KI geprüft, nicht menschlich. In der App ist
-nichts eingebaut. Zeigbar wären nach heutigen Regeln fünf Gruppen mit Quartilen (Sportstudierende: CMJ, Squat Jump, Rumpfstrecker; Y-Balance: Eishockey und Volleyball Männer, Junioren) und
-41 Gruppen nur als Orientierung ohne Rang.
+nichts eingebaut. Nach den Mindestgrössen des Betreibers zeigbar ([Tabelle](forschung/referenzdb/NEUBEWERTUNG-BEWEGUNG.md)): 5 Gruppen mit Quartilen, 1 mit Median (Volleyball Juniorinnen),
+55 nur als Orientierung ohne Rang. Judo, Fechten, Karate und Ringen fallen als Vergleich weg.
 
 | Offen | Wartet auf |
 |---|---|
-| Gruppen mit 20 bis 29 Personen zeigen? Daran hängen Judo, Fechten und Karate (`forschung/referenzdb/wartend/`), ausserdem die Einzelgruppen von BJJ und Ringen | Betreiber |
-| BJJ (44) und Ringen (49), aus zwei gedruckten Teilgruppen zusammengerechnet: verwenden? | Betreiber |
+| Y-Balance Oberkörper, Handball (8 Gruppen mit 32 bis 49 Personen): Die Quelle druckt Mädchen und Jungen nur gemeinsam. Zurückgezogen, weil jede Gruppe getrennt unter 30 läge. Einverstanden? | Koordination |
 | Griffkraft ab 55 Jahren (Taiwan, 3332 Personen): Die Quelle druckt weder Einheit noch Gerät. Klären könnten das nur die Autoren | Betreiber (Kontaktaufnahme) |
-| CMJ von 183 boxenden Jugendlichen (Median 15 Jahre): Beschreibung berichtigt, liegt bis zur Nachprüfung unter `wartend/` | Sitzung Wissenschaft 1 |
+| CMJ von 183 boxenden Jugendlichen: Orientierung nur für 15- und 16-Jährige, weil die Quelle keine Altersgrenzen druckt | Einbau, Sitzung Referenzen |
 | «Knie zur Wand» in cm als neue Messgrösse? Geprüfte Werte von 693 Basketball-Jugendlichen liegen bereit | Koordination, danach Betreiber |
 | Von Hand abrufen: 10.1016/j.msksp.2026.103525 (Knie zur Wand, 899 Erwachsene) und 10.5061/dryad.8qb118r (Kinder, Sit-and-Reach) | Betreiber |
 | Geprüfte Gruppen einbauen; das Feld `publiziert_zeigen` ist mit dem Einbauplan abgestimmt. Y-Balance-Kader: Die Quelle nennt keine Altersgrenzen, nach dem Einbauplan also Quartile ohne Stufe | Sitzung Referenzen, nach Gegenprüfung |
@@ -38,7 +37,6 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Sprintdaten Olympiatoppen: Das Archiv nennt CC0, der Artikel sagt, die Daten gehörten dem Verband und seien nicht weiterzugeben. Werte zurückgehalten, im aktuellen Stand gelöscht. In der öffentlichen Historie eines Arbeitszweigs stehen noch zusammengefasste Sprintwerte und zwei Personenkennungen aus Forschungsdaten (ohne Namen). Entfernen ginge nur durch Umschreiben der Historie oder Löschen des Zweigs | Betreiber |
 | Kraftdreikampf (OpenPowerlifting): Das Projekt gibt die Daten gemeinfrei, sammelt sie aber von Verbänden, deren Rechte nicht geprüft sind. Betrifft auch die schon eingebauten Werte aus van den Hoek 2024 | rechtliche Prüfung |
 | Vergleichswerte aus offiziellen Ranglisten (HYROX, Schwimmen Born 2022) nutzen, wenn nur der Artikel frei lizenziert ist? Bis dahin gesperrt; bei einem Ja kämen 6 Schwimmtests als Orientierung dazu | Betreiber, rechtliche Prüfung |
-| Mindestgrösse einer Vergleichsgruppe. Vorläufig: Median und Quartile ab 120 Personen, P10/P90 ab 400. Gruppen mit 20–29 Personen als blosse Orientierung zeigen? (14 publizierte Kampfsportwerte hängen daran) | Betreiber |
 | Kiosk und Gruppentest: Griffkraft ab 18 braucht die Angabe stehend oder sitzend, sonst kein Vergleich (`tests/umbau-coach-reste.spec.ts:86` rot) | Sitzung Korrekturen |
 | Weitere Fehler im Abgleich aus zwei Gegenprüfungen, darunter schwer: offene Einwilligung kann auf einem geteilten Gerät ins falsche Konto gelangen; neue Sicherung verdrängt ältere | Entwicklung (läuft), danach echter Stack |
 | Schwer, am echten Stack gefunden (cloud/p0-abmelden, 2 von 2): Misst Konto B auf einem Gerät mit dem Bestand von Konto A, geht die Messung in den Bestand von A | Entwicklung (läuft) |
@@ -83,7 +81,6 @@ Ergebnis in `docs/forschung/referenzdb/GEGENPRUEFUNG.md` (KI-Prüfung, keine Fre
 |---|---|
 | Sprintwerte mit ungeklärten Rechten stehen noch in der Historie von `cloud/r-daten-leistung` (Commit `49ebd65`). Vor einem Merge klären, wie sie draussen bleiben | Entscheidung des Nutzers |
 | Schwimmen und HYROX: Artikel frei, Ausgangsdaten aus Ranglisten mit ungeklärten Bedingungen. Beide Fälle gleich entscheiden | Entscheidung des Nutzers |
-| Gruppen mit 20 bis 29 Personen (Illinois, Ruffier-Dickson, drei wartende Kampfsportdateien): zeigen oder nicht? | Entscheidung des Nutzers |
 | Kraftdreikampf ist nachgerechnet und haltbar; vor der Anzeige muss die App Wettkampf, Ausrüstungsklasse und Dopingwertung abfragen | Sitzung Referenzen |
 
 ## Stand 22.12. — Abgleich der Zweitrecherche, Arbeitspaket A (Zweig `cloud/s-wissenschaft-ad`)

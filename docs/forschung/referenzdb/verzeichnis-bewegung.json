@@ -1803,9 +1803,9 @@
    ],
    "zeilen": null,
    "personen": 44,
-   "messungen_verwertbar": 0,
-   "entscheidung": "offen",
-   "grund": "10 Gruppenwerte (nur Mittel und Streuung) mit 20 bis 26 Männern je Gruppe, zweimal unabhängig gelesen. Zu klein für eine Stufe, höchstens Orientierung. Wartet auf den Entscheid des Betreibers (bisher ab 30 Personen); Werte unter wartend/.",
+   "messungen_verwertbar": 220,
+   "entscheidung": "verwendet",
+   "grund": "44 Männer, vom Zufall in zwei Trainingsgruppen geteilt; Vortest aus beiden zusammengerechnet, fünf Tests, nur Orientierung mit Hinweis auf die kleine Stichprobe. Die Teilgruppen mit je 22 Personen liegen unter ohne-vergleich/.",
    "tests": [
     "bench_press_1rm",
     "grip_strength",
@@ -1813,7 +1813,9 @@
     "judogi_chin_up_reps",
     "standing_broad_jump"
    ],
-   "werte": [],
+   "werte": [
+    "bw-bjj-polen-2026-gesamt.json"
+   ],
    "geprueft_von": "ki_doppelt_und_unabhaengig"
   },
   {
@@ -1902,13 +1904,15 @@
    ],
    "zeilen": null,
    "personen": 227,
-   "messungen_verwertbar": 0,
-   "entscheidung": "offen",
-   "grund": "CMJ von 183 männlichen Jugendlichen, Alter im Median 15 Jahre. Zahlen gegengeprüft, Beschreibung danach berichtigt; bis zur Nachprüfung unter wartend/. Bei den 44 Frauen widersprechen sich Median und Quartile; Handkraft ohne Haltung und Seite, Schlagkraft mit unklarer Anzeige.",
+   "messungen_verwertbar": 183,
+   "entscheidung": "verwendet",
+   "grund": "CMJ von 183 männlichen Jugendlichen, Alter im Median 15 Jahre; nur Orientierung für 15- und 16-Jährige. Bei den 44 Frauen widersprechen sich Median und Quartile; Handkraft ohne Haltung und Seite, Schlagkraft mit unklarer Anzeige.",
    "tests": [
     "countermovement_jump"
    ],
-   "werte": [],
+   "werte": [
+    "bw-boxen-jugend-mexiko.json"
+   ],
    "geprueft_von": "ki_doppelt_und_unabhaengig"
   },
   {
@@ -1930,7 +1934,7 @@
    "personen": 45,
    "messungen_verwertbar": 0,
    "entscheidung": "fachlich_ausgeschlossen",
-   "grund": "45 Personen laut Beschreibung; nicht geladen.",
+   "grund": "45 Boxer von 17 bis 24 Jahren, Unterarmstütz und Stufentest laut Beschreibung, aber kein Ablauf beschrieben; nicht geladen.",
    "tests": [],
    "werte": [],
    "geprueft_von": "ki_einfach"
@@ -2042,7 +2046,7 @@
    "personen": 40,
    "messungen_verwertbar": 0,
    "entscheidung": "geladen_nicht_verwendet",
-   "grund": "40 Personen: unter der Mindestzahl; Fallhöhe und Geschlecht nicht dokumentiert.",
+   "grund": "40 Personen, Fallhöhe und Geschlecht nicht dokumentiert: kein Vergleich möglich.",
    "tests": [
     "drop_jump_rsi"
    ],
@@ -2105,8 +2109,8 @@
    "zeilen": null,
    "personen": 39,
    "messungen_verwertbar": 0,
-   "entscheidung": "offen",
-   "grund": "21 Männer: wartet auf den Betreiberentscheid zu Gruppen mit 20 bis 29 Personen, Werte unter wartend/. 18 Frauen sind zu wenige.",
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "21 Männer und 18 Frauen: unter 30 Personen, nach dem Betreiberentscheid kein Fremdvergleich. Werte der Männer unter ohne-vergleich/.",
    "tests": [
     "countermovement_jump",
     "sprint_10m",
@@ -2199,7 +2203,7 @@
    "personen": 150,
    "messungen_verwertbar": 0,
    "entscheidung": "geladen_nicht_verwendet",
-   "grund": "56 erwachsene Männer (19 bis 55 Jahre): Handkraft je Hand liesse sich als Variante vergleichen, die Gruppe ist aber kleiner als 120. Die Handkraft hängt in den Daten nicht vom Körpergewicht ab, was ungewöhnlich ist. SJFT: Pausen widersprüchlich beschrieben, ein unmöglicher Puls. Junioren von 7 bis 17 Jahren gemischt und zwei Kennungen doppelt: nicht verwendbar. figshare 24498613 enthält dieselben Personen.",
+   "grund": "56 erwachsene Männer: Nach der Grösse wäre der Median der Handkraft zeigbar. Zurückgehalten aus fachlichem Grund: Weiss- bis Schwarzgurt gemischt, und die Handkraft hängt nicht vom Körpergewicht ab, was unplausibel ist. SJFT: Pausen widersprüchlich beschrieben, ein unmöglicher Puls. Junioren von 7 bis 17 Jahren gemischt und zwei Kennungen doppelt. figshare 24498613 enthält dieselben Personen.",
    "tests": [
     "grip_strength",
     "special_judo_fitness_test"
@@ -2297,7 +2301,7 @@
    "personen": 35,
    "messungen_verwertbar": 0,
    "entscheidung": "geladen_nicht_verwendet",
-   "grund": "35 Personen: unter der Mindestzahl.",
+   "grund": "35 Personen aus U17 und U19: je Altersklasse unter 30.",
    "tests": [
     "single_leg_hop"
    ],
@@ -2387,7 +2391,7 @@
    "personen": null,
    "messungen_verwertbar": 0,
    "entscheidung": "geladen_nicht_verwendet",
-   "grund": "41 Personen: unter der Mindestzahl; kein KYDON-Test für diese Hüftmasse.",
+   "grund": "41 Personen; kein KYDON-Test für diese Hüftmasse.",
    "tests": [],
    "werte": [],
    "geprueft_von": "ki_einfach"
@@ -2527,8 +2531,8 @@
    "zeilen": null,
    "personen": 44,
    "messungen_verwertbar": 0,
-   "entscheidung": "offen",
-   "grund": "2 Gruppenwerte (nur Mittel und Streuung) mit 20 bis 26 Männern je Gruppe, zweimal unabhängig gelesen. Zu klein für eine Stufe, höchstens Orientierung. Wartet auf den Entscheid des Betreibers (bisher ab 30 Personen); Werte unter wartend/.",
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "23 und 20 Jungen: unter 30 Personen, nach dem Betreiberentscheid kein Fremdvergleich. Werte unter ohne-vergleich/.",
    "tests": [
     "countermovement_jump",
     "grip_strength"
@@ -2592,8 +2596,8 @@
    "zeilen": null,
    "personen": 32,
    "messungen_verwertbar": 0,
-   "entscheidung": "offen",
-   "grund": "20 Männer: wartet auf den Betreiberentscheid zu Gruppen mit 20 bis 29 Personen, Werte unter wartend/. 12 Frauen sind zu wenige. Bankdrücken erst einmal gelesen und nicht enthalten.",
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "20 Männer und 12 Frauen: unter 30 Personen, nach dem Betreiberentscheid kein Fremdvergleich. Werte der Männer unter ohne-vergleich/. Bankdrücken erst einmal gelesen und nicht enthalten.",
    "tests": [
     "grip_strength",
     "standing_broad_jump"
@@ -2774,15 +2778,13 @@
    ],
    "zeilen": null,
    "personen": 190,
-   "messungen_verwertbar": 296,
-   "entscheidung": "verwendet",
-   "grund": "8 publizierte Gruppen, zweimal unabhängig gelesen, nur als eigene Variante. Perzentile unter der Mindestzahl weggelassen.",
+   "messungen_verwertbar": 0,
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "Die Quelle druckt Mädchen und Jungen nur gemeinsam (32 bis 49 je Altersjahr); getrennt wäre jede Gruppe unter 30. Kein Fremdvergleich, Werte unter ohne-vergleich/.",
    "tests": [
     "uq_y_balance_pct"
    ],
-   "werte": [
-    "bw-oberkoerper-y-balance-handball.json"
-   ],
+   "werte": [],
    "geprueft_von": "ki_doppelt_und_unabhaengig"
   },
   {
@@ -3000,8 +3002,8 @@
    "zeilen": null,
    "personen": 49,
    "messungen_verwertbar": 0,
-   "entscheidung": "offen",
-   "grund": "2 Gruppenwerte (nur Mittel und Streuung) mit 20 bis 26 Männern je Gruppe, zweimal unabhängig gelesen. Zu klein für eine Stufe, höchstens Orientierung. Wartet auf den Entscheid des Betreibers (bisher ab 30 Personen); Werte unter wartend/.",
+   "entscheidung": "geladen_nicht_verwendet",
+   "grund": "26 Ringer mit und 23 ohne Medaille bei der Landesmeisterschaft: Das sind zwei Leistungsniveaus, die nicht zusammengelegt werden; einzeln unter 30 Personen. Kein Fremdvergleich, Werte unter ohne-vergleich/.",
    "tests": [
     "countermovement_jump"
    ],
@@ -3374,12 +3376,16 @@
    ],
    "zeilen": null,
    "personen": 301,
-   "messungen_verwertbar": 0,
-   "entscheidung": "geladen_nicht_verwendet",
-   "grund": "301 Tennis-Jugendliche, passive Rotation mit Handy-Neigungsmesser, nur Mittel und Streuung. Erst einmal gelesen, Zweitlesung offen.",
-   "tests": [],
-   "werte": [],
-   "geprueft_von": "ki_einfach"
+   "messungen_verwertbar": 1204,
+   "entscheidung": "verwendet",
+   "grund": "301 Tennis-Jugendliche in vier Gruppen nach Geschlecht und Alter (51 bis 94), passive Rotation je Seite, nur Mittel und Streuung, regionaler und nationaler Kader gemischt. Nur Orientierung ohne Stufe. Mädchen ab 15 Jahren nicht zeigen: Dort sind nur 23 aus dem regionalen Kader gesichert.",
+   "tests": [
+    "shoulder_rom_deg"
+   ],
+   "werte": [
+    "bw-schulter-tennis-jugend.json"
+   ],
+   "geprueft_von": "ki_doppelt_und_unabhaengig"
   },
   {
    "id": "bw-schulter-volleyball-handball",
@@ -3407,7 +3413,7 @@
    "personen": 49,
    "messungen_verwertbar": 0,
    "entscheidung": "geladen_nicht_verwendet",
-   "grund": "49 Frauen: unter der Mindestzahl.",
+   "grund": "49 Frauen aus zwei Sportarten: je Sportart unter 30.",
    "tests": [
     "shoulder_rom_deg",
     "shoulder_er_ir_ratio"
@@ -3742,13 +3748,15 @@
    ],
    "zeilen": null,
    "personen": 50,
-   "messungen_verwertbar": 0,
-   "entscheidung": "geladen_nicht_verwendet",
-   "grund": "50 Männer von 17 bis 35 Jahren, Handstoppuhr, besserer von 2 Läufen: als Variante vergleichbar, aber kleiner als 120. Der Artikel nennt 18 bis 35 Jahre, in den Daten sind neun 17-jährig. Dieselben Personen wie im schon erfassten TAAA-Wert, nicht zusätzlich zählen.",
+   "messungen_verwertbar": 41,
+   "entscheidung": "verwendet",
+   "grund": "50 Männer, davon 41 regional und 9 national; die Niveaus werden nicht zusammengelegt. Gezeigt wird nur die regionale Gruppe als Orientierung, die nationale ist zu klein. Handstoppuhr, besserer von 2 Läufen. Dieselben Personen wie im schon erfassten TAAA-Wert, nicht zusätzlich zählen.",
    "tests": [
     "t_test_agility"
    ],
-   "werte": [],
+   "werte": [
+    "bw-taekwondo-iran-ttest.json"
+   ],
    "geprueft_von": "ki_doppelt_und_unabhaengig"
   },
   {
@@ -3947,9 +3955,9 @@
    ],
    "zeilen": null,
    "personen": null,
-   "messungen_verwertbar": 354,
+   "messungen_verwertbar": 518,
    "entscheidung": "verwendet",
-   "grund": "3 publizierte Gruppen, zweimal unabhängig gelesen, nur als eigene Variante. Perzentile unter der Mindestzahl weggelassen.",
+   "grund": "7 publizierte Gruppen ab 30 Personen, zweimal unabhängig gelesen, nur als eigene Variante. Quartile nur ab 120 Personen.",
    "tests": [
     "y_balance_composite"
    ],

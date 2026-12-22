@@ -4,10 +4,10 @@
  "art": "publiziert",
  "zuschreibung": "Wąsacz u. a. (2026): The Effect of the Experimental Training Program ‘Grappler Quest’ on the Motor Fitness of Brazilian Jiu-Jitsu Athletes. Journal of Clinical Medicine, doi 10.3390/jcm15135176. Aus zwei berichteten Gruppen selbst zusammengerechnet. Lizenz: https://creativecommons.org/licenses/by/4.0/",
  "lizenz": "CC-BY-4.0",
- "auswahl": "Wettkämpfer im brasilianischen Jiu-Jitsu aus Polen vor einer Trainingsstudie, eine kleine Stichprobe, in der Quelle in zwei Gruppen geteilt: keine Norm für den Sport.",
+ "auswahl": "Verglichen wird mit 44 Wettkämpfern im brasilianischen Jiu-Jitsu aus zwei polnischen Vereinen, Blau- bis Schwarzgurt: eine kleine Stichprobe, keine Norm für den Sport.",
  "plan": "PLAN-BEWEGUNG.md, Abschnitt publizierte Tabellen",
  "ausschluesse": [],
- "hinweis": "Dieselben Personen wie in bw-bjj-polen-2026.json; nie beide Dateien verwenden oder zählen.",
+ "hinweis": "Die Quelle hat dieselben 44 Personen nach dem Zufall in zwei Trainingsgruppen geteilt; gerechnet sind die Werte vor dem Training.",
  "gruppen": [
   {
    "test": "grip_strength",
@@ -24,7 +24,9 @@
    "alter_bis": 31,
    "merkmale": {
     "sport": "bjj",
-    "alter_mittel": 25.81
+    "alter_mittel": 25.81,
+    "niveau": "Wettkämpfer, laut Quelle international, national oder lokale Meisterklasse",
+    "gurt": "Blau bis Schwarz"
    },
    "n": 44,
    "n_art": "personen",
@@ -53,7 +55,7 @@
      "sd": 9.93
     }
    ],
-   "publiziert_zeigen": "keine"
+   "publiziert_zeigen": "orientierung"
   },
   {
    "test": "bench_press_1rm",
@@ -70,7 +72,9 @@
    "alter_bis": 31,
    "merkmale": {
     "sport": "bjj",
-    "alter_mittel": 25.81
+    "alter_mittel": 25.81,
+    "niveau": "Wettkämpfer, laut Quelle international, national oder lokale Meisterklasse",
+    "gurt": "Blau bis Schwarz"
    },
    "n": 44,
    "n_art": "personen",
@@ -99,7 +103,7 @@
      "sd": 14.39
     }
    ],
-   "publiziert_zeigen": "keine"
+   "publiziert_zeigen": "orientierung"
   },
   {
    "test": "judogi_chin_up_reps",
@@ -116,7 +120,9 @@
    "alter_bis": 31,
    "merkmale": {
     "sport": "bjj",
-    "alter_mittel": 25.81
+    "alter_mittel": 25.81,
+    "niveau": "Wettkämpfer, laut Quelle international, national oder lokale Meisterklasse",
+    "gurt": "Blau bis Schwarz"
    },
    "n": 44,
    "n_art": "personen",
@@ -145,7 +151,7 @@
      "sd": 4.77
     }
    ],
-   "publiziert_zeigen": "keine"
+   "publiziert_zeigen": "orientierung"
   },
   {
    "test": "judogi_chin_up_hold",
@@ -162,7 +168,9 @@
    "alter_bis": 31,
    "merkmale": {
     "sport": "bjj",
-    "alter_mittel": 25.81
+    "alter_mittel": 25.81,
+    "niveau": "Wettkämpfer, laut Quelle international, national oder lokale Meisterklasse",
+    "gurt": "Blau bis Schwarz"
    },
    "n": 44,
    "n_art": "personen",
@@ -191,7 +199,7 @@
      "sd": 12.91
     }
    ],
-   "publiziert_zeigen": "keine"
+   "publiziert_zeigen": "orientierung"
   },
   {
    "test": "standing_broad_jump",
@@ -208,7 +216,9 @@
    "alter_bis": 31,
    "merkmale": {
     "sport": "bjj",
-    "alter_mittel": 25.81
+    "alter_mittel": 25.81,
+    "niveau": "Wettkämpfer, laut Quelle international, national oder lokale Meisterklasse",
+    "gurt": "Blau bis Schwarz"
    },
    "n": 44,
    "n_art": "personen",
@@ -237,7 +247,7 @@
      "sd": 11.05
     }
    ],
-   "publiziert_zeigen": "keine"
+   "publiziert_zeigen": "orientierung"
   }
  ]
 }

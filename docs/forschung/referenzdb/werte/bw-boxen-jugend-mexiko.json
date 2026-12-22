@@ -15,7 +15,8 @@
     "Hände auf den Hüften, rasch bis etwa 90 Grad Kniewinkel, Start auf Signal.",
     "Höhe aus der Flugzeit einer Kontaktmatte.",
     "Zahl der Versuche und Wertung nennt die Quelle nicht.",
-    "Nur Orientierung: In derselben Tabelle liegen bei den Frauen zwei Mediane ausserhalb ihrer Quartile."
+    "Nur Orientierung: In derselben Tabelle liegen bei den Frauen zwei Mediane ausserhalb ihrer Quartile.",
+    "Nur Jugendlichen von 15 und 16 Jahren zeigen (gedruckte mittlere Hälfte der Gruppe). Der Wert selbst gilt für alle 183; ihre Altersgrenzen nennt die Quelle nicht."
    ],
    "kennzahl": "CMJ",
    "einheit": "cm",
@@ -43,7 +44,11 @@
    "sd": null,
    "fundstelle": "Tabelle 1",
    "lesestand": "zwei",
-   "publiziert_zeigen": "keine"
+   "publiziert_zeigen": "orientierung",
+   "zeigen_alter": [
+    15,
+    16
+   ]
   }
  ]
 }

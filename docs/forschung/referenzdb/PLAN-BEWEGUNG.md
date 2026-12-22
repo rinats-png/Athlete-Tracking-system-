@@ -40,8 +40,13 @@ Festgelegt nach der ersten und zweiten Lesung der Griffsport-Tabellen, also in K
   App erscheinen, ist nicht entschieden.
 - Nur wenn ein Athlet die Messung nachstellen kann. Lässt die Quelle Haltung, Tiefe, Armeinsatz oder Nullpunkt offen, wird nichts übernommen.
 - Gleiche Personen in mehreren Arbeiten zählen einmal (kroatische Ringer: drei Arbeiten mit derselben Genehmigungsnummer).
-- Gedruckte Perzentile gelten nur, wenn die Gruppe die Mindestzahl aus STATISTIKPLAN.md erreicht; kleinere stehen als `null`. Ergänzt um 17:24 UTC, nachdem die
+- Gedruckte Perzentile gelten nur, wenn die Gruppe die Mindestzahl aus STATISTIKPLAN.md erreicht; kleinere stehen als `null`. Ausnahme seit dem Betreiberentscheid: ein gedruckter Median ab 30 Personen, nur als Orientierung. Ergänzt um 17:24 UTC, nachdem die
   Tabellen zur Beweglichkeit gelesen waren. Ohne diese Regel stünden mehr Werte da, nicht andere.
-- Ausnahme vom Verbot der Zusammenlegung, auf Weisung der Koordination vom 22.12.2026, Ergebnisse bekannt: Hat eine Quelle **eine** Stichprobe nur in zwei Teilen gedruckt
-  (BJJ: vor der Trainingsstudie; Ringen: mit und ohne Medaille), werden n, Mittel und SD exakt zusammengerechnet und als `zusammengerechnet` gekennzeichnet. Altersklassen, Geschlechter
-  und verschiedene Quellen bleiben getrennt. Zwei Rechnungen, Bewegung und Wissenschaft 1, kommen auf dieselben Werte. Die Dateien warten auf den Betreiberentscheid.
+- Zusammengerechnet wird nur, was sich in Sportart, Geschlecht, Niveau und Protokoll nicht unterscheidet. BJJ: eine Stichprobe, vom Zufall in zwei Trainingsgruppen geteilt, Vortest;
+  zulässig und als `zusammengerechnet` gekennzeichnet. Ringen: geteilt nach Medaille bei der Landesmeisterschaft, also nach Niveau; unzulässig und gelöscht.
+
+## Mindestgrössen nach dem Betreiberentscheid (22.12.2026, umgesetzt 18 Uhr UTC, alle Werte bekannt)
+
+Unter 30 Personen kein Fremdvergleich. Ab 30 Orientierung, ab 50 Median, ab 120 Quartile, ab 200 P10/P90, ab 400 P5/P95. Diese Zahlen ersetzen die früheren Anzeigegrenzen in diesem Dokument.
+Die Grösse erlaubt nur, sie verpflichtet nicht: Fachliche Gründe senken die Anzeige weiter. Mischt die Quelle Niveaus, muss ein Niveau allein die Grösse sicher erreichen, sonst
+wird nichts gezeigt (Taekwondo: nur die 41 Regionalen; Tennis: Mädchen ab 15 nicht). Ergebnis je Gruppe: [NEUBEWERTUNG-BEWEGUNG.md](NEUBEWERTUNG-BEWEGUNG.md).

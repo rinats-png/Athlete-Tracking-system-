@@ -21,6 +21,8 @@ ERLAUBT = {
 }
 PERZENTILE = ['p5', 'p10', 'p25', 'p50', 'p75', 'p90', 'p95']
 MINDEST = {'p50': 50, 'p25': 120, 'p75': 120, 'p10': 200, 'p90': 200, 'p5': 400, 'p95': 400}
+# Betreiberentscheid 22.12.2026; «orientierung» heisst ohne Note und Rang, unter 50 Personen mit Hinweis auf die kleine Stichprobe
+ANZEIGE = {'keine': 1, 'orientierung': 30, 'median': 50, 'quartile': 120, 'p10p90': 200, 'p5p95': 400}
 MAIL = re.compile(r'[\w.+-]+@[\w-]+\.[a-z]{2,}', re.I)
 
 
@@ -45,7 +47,7 @@ def pruefe_eintrag(e):
             yield f"{ort}: Prüfsumme oder Grösse fehlt bei {d.get('name')}"
 
 
-def pruefe_gruppe(ort, g, art, tests, wartet=False):
+def pruefe_gruppe(ort, g, art, tests, gesperrt=False):
     n = g.get('n')
     if not isinstance(n, int) or n < 1:
         yield f'{ort}: n fehlt'
@@ -70,19 +72,36 @@ def pruefe_gruppe(ort, g, art, tests, wartet=False):
     elif not g.get('fundstelle'):
         yield f'{ort}: Fundstelle fehlt'
     if art == 'publiziert':
-        zeigen = g.get('publiziert_zeigen')
-        if zeigen not in {'keine', 'orientierung', 'quartile', 'p10p90'} or 'hausvorschlag' in g:
-            yield f'{ort}: publiziert_zeigen fehlt oder hausvorschlag steht noch da'
-        if n < {'quartile': 120, 'p10p90': 400}.get(zeigen, 1) or (zeigen in {'quartile', 'p10p90'} and g.get('p50') is None):
-            yield f'{ort}: publiziert_zeigen = {zeigen} bei n = {n} nicht erlaubt'
-        if wartet and zeigen != 'keine':
-            yield f'{ort}: wartende Gruppe darf nichts zeigen'
+        if 'hausvorschlag' in g:
+            yield f'{ort}: hausvorschlag steht noch da'
+    zeigen = g.get('publiziert_zeigen' if art == 'publiziert' else 'hausvorschlag')
+    if zeigen not in ANZEIGE:
+        yield f'{ort}: Anzeige {zeigen!r} ungültig'
+        return
+    if n < ANZEIGE[zeigen] or (zeigen != 'keine' and g.get('n_art') != 'personen'):
+        yield f'{ort}: Anzeige {zeigen} bei n = {n} nicht erlaubt'
+    noetig = {'median': ['p50'], 'quartile': PERZENTILE[2:5], 'p10p90': PERZENTILE[1:6], 'p5p95': PERZENTILE}.get(zeigen, [])
+    if any(g.get(p) is None for p in noetig):
+        yield f'{ort}: Anzeige {zeigen} ohne die nötigen Perzentile'
+    if art == 'empirisch' and zeigen == 'orientierung' and not ((g.get('orientierung') or {}).get('median') and g['orientierung'].get('ki95')):
+        yield f'{ort}: Orientierung ohne Mittelpunkt oder Intervall'
+    if zeigen != 'keine' and g.get('geschlecht') == 'alle':
+        yield f'{ort}: Geschlechter gemischt, darf nichts zeigen'
+    if art == 'publiziert' and zeigen != 'keine' and any(n < MINDEST[p] for p, _ in kurve if p != 'p50'):
+        yield f'{ort}: gedruckte Perzentile unter der Mindestzahl'
+    if gesperrt and zeigen != 'keine':
+        yield f'{ort}: gesperrte Gruppe darf nichts zeigen'
     if not kurve and g.get('mittel') is None and not g.get('perzentile') and not (art == 'empirisch' and n < MINDEST['p50']):
         yield f'{ort}: Gruppe ohne Wert'
 
 
+def schluessel(w, g):
+    return json.dumps([w.get('datensatz'), *(g.get(k) for k in ('test', 'kennzahl', 'geschlecht', 'n', 'alter_von', 'merkmale'))], sort_keys=True)
+
+
 def main(wurzel, quellcode):
     fehler, gruppen = [], 0
+    benannt, offen_gruppen = set(), set()
     tests = set()
     if quellcode:
         tests |= {t['test'] for t in json.loads((wurzel.parent / 'teststatus.json').read_text(encoding='utf-8'))}
@@ -106,14 +125,25 @@ def main(wurzel, quellcode):
                 fehler.append(f'{name}: Datensatz oder Art ungültig')
             if not w.get('zuschreibung') or not w.get('auswahl') or w.get('lizenz') != e['lizenz']:
                 fehler.append(f'{name}: Zuschreibung, Auswahl oder Lizenz fehlt oder weicht ab')
+            benannt.add(name)
+            fehlt = {g['test'] for g in w['gruppen'] if g.get('test')} - set(e.get('tests') or [])
+            if fehlt:
+                fehler.append(f"{e['id']}: Tests fehlen im Verzeichnis: {', '.join(sorted(fehlt))}")
             for i, g in enumerate(w['gruppen'], 1):
                 gruppen += 1
+                offen_gruppen.add(schluessel(w, g))
                 fehler += pruefe_gruppe(f'{name}#{i}', g, w['art'], tests)
-    for pfad in sorted((wurzel / 'wartend').glob('bw-*.json')):
+    gesperrt = [*sorted((wurzel / 'wartend').glob('bw-*.json')), *sorted((wurzel / 'ohne-vergleich').glob('bw-*.json'))]
+    for pfad in gesperrt:
         w = json.loads(pfad.read_text(encoding='utf-8'))
         for i, g in enumerate(w['gruppen'], 1):
-            fehler += pruefe_gruppe(f'wartend/{pfad.name}#{i}', g, w['art'], tests, wartet=True)
-    for pfad in [wurzel / 'verzeichnis-bewegung.json', *(wurzel / 'wartend').glob('bw-*'), *(wurzel / 'werte').glob('bw-*')]:
+            fehler += pruefe_gruppe(f'{pfad.parent.name}/{pfad.name}#{i}', g, w['art'], tests, gesperrt=True)
+            if schluessel(w, g) in offen_gruppen:
+                fehler.append(f'{pfad.parent.name}/{pfad.name}#{i}: steht auch unter werte/')
+    for pfad in (wurzel / 'werte').glob('bw-*'):
+        if pfad.name not in benannt:
+            fehler.append(f'werte/{pfad.name}: kein Verzeichniseintrag')
+    for pfad in [wurzel / 'verzeichnis-bewegung.json', *gesperrt, *(wurzel / 'werte').glob('bw-*')]:
         if MAIL.search(pfad.read_text(encoding='utf-8')):
             fehler.append(f'{pfad.name}: E-Mail-Adresse enthalten')
     print(f'{len(eintraege)} Einträge, davon {len(nummern)} aus der Projektliste; {gruppen} Gruppen; {len(tests)} bekannte Kennungen')

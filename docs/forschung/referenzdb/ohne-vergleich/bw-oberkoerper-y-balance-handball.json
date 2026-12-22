@@ -43,7 +43,7 @@
    "sd": 8.2,
    "fundstelle": "Tab. 2",
    "lesestand": "zwei",
-   "publiziert_zeigen": "orientierung"
+   "publiziert_zeigen": "keine"
   },
   {
    "test": "uq_y_balance_pct",
@@ -80,7 +80,7 @@
    "sd": 8.4,
    "fundstelle": "Tab. 2",
    "lesestand": "zwei",
-   "publiziert_zeigen": "orientierung"
+   "publiziert_zeigen": "keine"
   },
   {
    "test": "uq_y_balance_pct",
@@ -117,7 +117,7 @@
    "sd": 8.4,
    "fundstelle": "Tab. 2",
    "lesestand": "zwei",
-   "publiziert_zeigen": "orientierung"
+   "publiziert_zeigen": "keine"
   },
   {
    "test": "uq_y_balance_pct",
@@ -154,7 +154,7 @@
    "sd": 9.4,
    "fundstelle": "Tab. 2",
    "lesestand": "zwei",
-   "publiziert_zeigen": "orientierung"
+   "publiziert_zeigen": "keine"
   },
   {
    "test": "uq_y_balance_pct",
@@ -191,7 +191,7 @@
    "sd": 8.9,
    "fundstelle": "Tab. 2",
    "lesestand": "zwei",
-   "publiziert_zeigen": "orientierung"
+   "publiziert_zeigen": "keine"
   },
   {
    "test": "uq_y_balance_pct",
@@ -228,7 +228,7 @@
    "sd": 10.0,
    "fundstelle": "Tab. 2",
    "lesestand": "zwei",
-   "publiziert_zeigen": "orientierung"
+   "publiziert_zeigen": "keine"
   },
   {
    "test": "uq_y_balance_pct",
@@ -265,7 +265,7 @@
    "sd": 8.5,
    "fundstelle": "Tab. 2",
    "lesestand": "zwei",
-   "publiziert_zeigen": "orientierung"
+   "publiziert_zeigen": "keine"
   },
   {
    "test": "uq_y_balance_pct",
@@ -302,7 +302,7 @@
    "sd": 8.4,
    "fundstelle": "Tab. 2",
    "lesestand": "zwei",
-   "publiziert_zeigen": "orientierung"
+   "publiziert_zeigen": "keine"
   }
  ]
 }
