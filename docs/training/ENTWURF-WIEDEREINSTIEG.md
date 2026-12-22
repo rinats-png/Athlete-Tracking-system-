@@ -14,6 +14,8 @@ Eine Fachperson legt fest, was die verletzte Person in welchem Umfang tun darf. 
 4. Nach einem Halt gilt erst eine später datierte Entscheidung.
 5. Verdacht auf Gehirnerschütterung: am selben Tag kein Wiedereinstieg, für keine Aufgabe. Danach zählt nur eine später erteilte Freigabe. Text: «Heute kein Training mehr. Lass dich ärztlich untersuchen.»
 
+Regel 1 bis 4 sind eigene Vorsichtsregeln, keine Aussage einer Quelle. Was Leitlinien zu einzelnen Verletzungen tragen, steht in [Teil 2 der Quellenprüfung](QUELLENPRUEFUNG-METHODEN-2.md).
+
 Die App kann nicht prüfen, ob eine eingetragene Freigabe wirklich von einer Fachperson stammt. Das muss am Eingabefeld stehen.
 
 ## Bedienung
