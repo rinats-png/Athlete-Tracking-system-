@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
-import { escapeField } from '../src/lib/export/csv'
+import { escapeField, stripGuards } from '../src/lib/export/csv'
 import { parseCsv, previewImport, suggestRoles } from '../src/lib/csvImport'
 import { protocolToCsv, runsToCsv, type DeviceCheckRun } from '../src/lib/camera/deviceCheck'
 import { openDemo, openGuest } from './helpers'
@@ -52,9 +52,12 @@ test.describe('A11 Fachlogik', () => {
         const cells = rfc(`${escapeField(value)},1`)
         expect(cells, JSON.stringify(s)).toHaveLength(1)
         expect(cells[0], JSON.stringify(s)).toHaveLength(2)
-        value = cells[0][0]
-        expect(FORMULA.test(value), JSON.stringify(s)).toBe(false)
-        expect(value, `${JSON.stringify(s)} Runde ${round + 1}`).toBe(FORMULA.test(s) ? `'${s}` : s)
+        const read = cells[0][0]
+        expect(FORMULA.test(read), JSON.stringify(s)).toBe(false)
+        // Was das Programm anzeigt, trägt den Schutz; der eigene Import nimmt ihn wieder ab.
+        const guarded = FORMULA.test(s) ? `'${s}` : s
+        expect(stripGuards(read), `${JSON.stringify(s)} Runde ${round + 1}`).toBe(stripGuards(guarded))
+        value = stripGuards(read)
       }
     }
   })
@@ -64,11 +67,16 @@ test.describe('A11 Fachlogik', () => {
   })
 
   test('Lesen mit Semikolon als Trennzeichen (Tabellenprogramm mit deutschem Gebietsschema): keine Zelle beginnt als Formel', () => {
-    test.fail(true, 'Mangel A11-2: Anführungszeichen um das Feld helfen nicht, wenn das Programm am Semikolon trennt')
-    const line = `id,${escapeField('Text;=1+1;Ende')},2`
-    const cells = rfc(line, ';').flat()
-    test.info().annotations.push({ type: 'IST', description: JSON.stringify(cells) })
-    expect(cells.filter((c) => FORMULA.test(c))).toEqual([])
+    for (const text of [...HOSTILE, 'Text;=1+1;Ende', 'a;  +1', 'a;"=1"', 'a\t=1', 'a\n=1']) {
+      const cells = rfc(`id,${escapeField(text)},2`, ';').flat()
+      expect(cells.filter((c) => FORMULA.test(c)), JSON.stringify(text)).toEqual([])
+    }
+  })
+
+  test('der Schutz ist eindeutig umkehrbar, auch wenn der Text selbst schon einen Apostroph dort trägt', () => {
+    for (const text of ['a;=1', "a;'=1", "a;''=1", "a; '=1", 'a;=1;+2', "=a;'@b", "x\n'-1", "a;'b", "'schon"]) {
+      expect(stripGuards(rfc(`${escapeField(text)},1`)[0][0]), JSON.stringify(text)).toBe(text)
+    }
   })
 
   test('Prüfmodus Läufe: Texte entschärft, negative Zählfehler bleiben Zahlen', () => {
@@ -87,8 +95,8 @@ test.describe('A11 Fachlogik', () => {
     const [head, row] = rfc(runsToCsv([run]))
     const at = (name: string) => row[head.indexOf(name)]
     expect([at('count_error'), at('manual_adjust')]).toEqual(['-2', '-1'])
-    expect(at('note')).toBe(`'\t=1;"a"\nb`)
-    expect(at('exercise_name')).toBe(`'=HYPERLINK("http://x.invalid")`)
+    expect(stripGuards(at('note'))).toBe(`\t=1;"a"\nb`)
+    expect(stripGuards(at('exercise_name'))).toBe(`=HYPERLINK("http://x.invalid")`)
     expect(row.filter((c) => FORMULA.test(c) && !/^-\d+(\.\d+)?$/.test(c))).toEqual([])
     expect(row).toHaveLength(head.length)
     expect(typeof protocolToCsv).toBe('function')
@@ -163,9 +171,9 @@ test.describe('A11 Oberfläche', () => {
       expect(t.rows, lang).toHaveLength(3)
       expect(t.widths.every((w) => w === t.head.length), lang).toBe(true)
       expect(t.rows.map((r) => r.primary_value).sort(), lang).toEqual(['1.05', '2.35', '2.4'])
-      expect(t.rows.map((r) => r.notes).sort(), lang).toEqual(notes.map((n) => (FORMULA.test(n) ? `'${n}` : n)).sort())
-      expect(t.rows.map((r) => r.tester).sort(), lang).toEqual(["'+Tester", "'=Tester", "'@Tester"])
-      expect(t.rows.map((r) => r.assessment_title), lang).toEqual(Array(3).fill("'=Titel;Ort"))
+      expect(t.rows.map((r) => stripGuards(r.notes)).sort(), lang).toEqual([...notes].sort())
+      expect(t.rows.map((r) => stripGuards(r.tester)).sort(), lang).toEqual(['+Tester', '=Tester', '@Tester'])
+      expect(t.rows.map((r) => stripGuards(r.assessment_title)), lang).toEqual(Array(3).fill('=Titel;Ort'))
       expect(t.rows.flatMap((r) => Object.values(r)).filter((c) => FORMULA.test(c)), lang).toEqual([])
       expect(files[lang], lang).not.toContain('=Vorname')
     }
@@ -234,7 +242,7 @@ test.describe('A11 Oberfläche', () => {
     const t = table(readFileSync((await (await download).path())!, 'utf8'))
     expect(t.rows.length).toBeGreaterThan(5)
     expect(t.widths.every((w) => w === t.head.length)).toBe(true)
-    expect(t.rows.map((r) => r.note)).toContain(`'${note}`)
+    expect(t.rows.map((r) => stripGuards(r.note))).toContain(note)
     expect(t.rows.flatMap((r) => Object.values(r)).filter((c) => FORMULA.test(c))).toEqual([])
   })
 })

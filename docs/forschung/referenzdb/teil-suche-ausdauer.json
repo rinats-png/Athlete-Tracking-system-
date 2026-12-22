@@ -197,14 +197,16 @@
     "personen": 2303,
     "messungen_verwertbar": 0,
     "entscheidung": "geladen_nicht_verwendet",
-    "grund": "2303 Freizeitläufer mit selbst angegebenen Rennzeiten: 5 km 1387, 10 km 946, Halbmarathon 1579, Marathon 1022. Selbstauswahl über eine Webseite, daher ambitionierter als der Durchschnitt. Noch nicht gerechnet: braucht vorher einen Nachtrag im Statistikplan.",
+    "grund": "5 km, 10 km und Marathon doppelt gerechnet und unabhängig geprüft, keine Gruppe übergeben (PRUEFUNG.md §8): Selbst angegebene Zeiten, Auswahl deutlich schneller als üblich; 5 km bräuchte eine eigene Variante «Rennen»; Marathon ist durch Entscheid der Koordination ausgeschlossen.",
     "tests": [
       "run_5k",
       "run_10k",
       "marathon_finish_time"
     ],
-    "werte": [],
-    "geprueft_von": "ki_einfach"
+    "werte": [
+      "vickers-laufzeiten-freizeit.json"
+    ],
+    "geprueft_von": "ki_doppelt_und_unabhaengig"
   },
   {
     "id": "chongqing-cpet-jugend",

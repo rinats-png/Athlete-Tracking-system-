@@ -396,6 +396,7 @@
     "squat10RmKg": "Squat 10RM",
     "press10RmKg": "Développé 10RM",
     "hrEndBpm": "Fréquence cardiaque à la fin",
+    "hrAfter1min": "Fréquence cardiaque après 1 min",
     "hrAfter60Bpm": "Fréquence cardiaque après 60 s",
     "successfulAttempts": "Essais réussis",
     "posture": "Position du corps",

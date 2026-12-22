@@ -1893,7 +1893,7 @@
    "personen": null,
    "messungen_verwertbar": 0,
    "entscheidung": "geladen_nicht_verwendet",
-   "grund": "Standweitsprung des Jahrgangs 2019 je Geschlecht und Lebensjahr doppelt gerechnet, zurückgestellt: zwei statt drei Versuche; in fünf von zehn Gruppen weicht ein anderer Jahrgang um mehr als 2 % ab. Klimmzugausführung passt nicht. Der im Artikel gedruckte DOI löste beim Abruf nicht auf (404). Enthält auch 1000-m-Zeiten der Männer, noch nicht gerechnet (VORSCHLAG-98.md).",
+   "grund": "Standweitsprung des Jahrgangs 2019 je Geschlecht und Lebensjahr doppelt gerechnet, zurückgestellt: zwei statt drei Versuche; in fünf von zehn Gruppen weicht ein anderer Jahrgang um mehr als 2 % ab. Klimmzugausführung passt nicht. Der im Artikel gedruckte DOI löste beim Abruf nicht auf (404). 1000 m und 800 m: Zeiten mit 10, 20, 30, 40 oder 50 Sekunden fehlen in jedem Blatt vollständig, 1 bis 5 Sekunden sind übermässig häufig. Offenbar ging beim Speichern die Schlussnull verloren; nicht verwendbar.",
    "tests": [
     "standing_broad_jump",
     "pull_up_max_reps",
@@ -1936,7 +1936,7 @@
    "personen": null,
    "messungen_verwertbar": 0,
    "entscheidung": "geladen_nicht_verwendet",
-   "grund": "42391 Zeilen. In den Blättern 2019 und 2020 stehen in der Spalte Standweitsprung Werte von 648 bis 9595, also offenbar Vitalkapazität: Spalten vertauscht. Nur das Blatt 2018 (n = 13810, Klimmzüge n = 5730) ist lesbar, und das erst nach Klärung. Enthält auch 1000-m-Zeiten der Männer, noch nicht gerechnet (VORSCHLAG-98.md).",
+   "grund": "42391 Zeilen. In den Blättern 2019 und 2020 stehen in der Spalte Standweitsprung Werte von 648 bis 9595, also offenbar Vitalkapazität: Spalten vertauscht. Nur das Blatt 2018 (n = 13810, Klimmzüge n = 5730) ist lesbar, und das erst nach Klärung. 1000 m und 800 m: Zeiten mit 10, 20, 30, 40 oder 50 Sekunden fehlen in jedem Blatt vollständig, 1 bis 5 Sekunden sind übermässig häufig. Offenbar ging beim Speichern die Schlussnull verloren; nicht verwendbar.",
    "tests": [
     "standing_broad_jump",
     "pull_up_max_reps",
@@ -4711,16 +4711,25 @@
    "lizenz": "CC0-1.0",
    "lizenz_fundstelle": "DataCite rightsList CC0",
    "lizenz_urteil": "frei",
-   "dateien": [],
+   "dateien": [
+    {
+     "name": "data.xlsx",
+     "url": "https://zenodo.org/api/records/4991057/files/Sartor_F_RD_Data_2016.xlsx/content",
+     "bytes": 36212,
+     "sha256": "0aa53c5ba0b073b96260bf312f532484dd680c999545957ad538aa7a28468d8b"
+    }
+   ],
    "zeilen": null,
    "personen": 81,
    "messungen_verwertbar": 0,
    "entscheidung": "geladen_nicht_verwendet",
-   "grund": "Einzelwerte im Vorschlag docs/forschung/referenzdb/VORSCHLAG-98.md eingeordnet. 63 Männer von 18 bis 67 Jahren, 18 Frauen. Puls nach der Belastung im Liegen statt im Stehen, Kniewinkel 90 Grad: nur Variante. Noch nicht gerechnet.",
+   "grund": "Männer 18 bis 29: 37 Personen, Orientierungswert zu unsicher (halbes Intervall über 15 % der Mitte). Männer 30 bis 39: 21, Frauen: 18, zu wenige. Eigene Variante, Puls im Liegen. Keine Gruppe übergeben.",
    "tests": [
     "ruffier_dickson_test"
    ],
-   "werte": [],
+   "werte": [
+    "ruffier-dryad-vh610.json"
+   ],
    "geprueft_von": "ki_einfach"
   },
   {
@@ -5316,14 +5325,16 @@
    "personen": 2303,
    "messungen_verwertbar": 0,
    "entscheidung": "geladen_nicht_verwendet",
-   "grund": "2303 Freizeitläufer mit selbst angegebenen Rennzeiten: 5 km 1387, 10 km 946, Halbmarathon 1579, Marathon 1022. Selbstauswahl über eine Webseite, daher ambitionierter als der Durchschnitt. Noch nicht gerechnet: braucht vorher einen Nachtrag im Statistikplan.",
+   "grund": "5 km, 10 km und Marathon doppelt gerechnet und unabhängig geprüft, keine Gruppe übergeben (PRUEFUNG.md §8): Selbst angegebene Zeiten, Auswahl deutlich schneller als üblich; 5 km bräuchte eine eigene Variante «Rennen»; Marathon ist durch Entscheid der Koordination ausgeschlossen.",
    "tests": [
     "run_5k",
     "run_10k",
     "marathon_finish_time"
    ],
-   "werte": [],
-   "geprueft_von": "ki_einfach"
+   "werte": [
+    "vickers-laufzeiten-freizeit.json"
+   ],
+   "geprueft_von": "ki_doppelt_und_unabhaengig"
   },
   {
    "id": "vitamin-d-uk-4492585",
