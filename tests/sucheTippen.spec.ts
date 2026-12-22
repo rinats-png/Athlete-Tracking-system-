@@ -14,3 +14,15 @@ test('Suche: schnelles Tippen bei gedrosseltem Prozessor verliert nichts', async
   await expect(field).toHaveValue('Griffkraft')
   await expect(page).toHaveURL(/q=Griffkraft/)
 })
+
+test('Suche: über die Lupe leeren und «zurück» zeigt die Eingabe wieder', async ({ page }) => {
+  await openGuest(page)
+  await page.goto('/suche', { waitUntil: 'domcontentloaded' })
+  const field = page.locator('main input').first()
+  await field.pressSequentially('Griffkraft', { delay: 20 })
+  await expect(page).toHaveURL(/q=Griffkraft/)
+  await page.locator('a[href="/suche"]').first().click()
+  await expect(field).toHaveValue('')
+  await page.goBack()
+  await expect(field).toHaveValue('Griffkraft')
+})

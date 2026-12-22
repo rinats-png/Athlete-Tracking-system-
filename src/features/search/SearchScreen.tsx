@@ -1,5 +1,5 @@
 import { useDeferredValue, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useNavigationType, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ChevronRight, Medal, Search } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
@@ -45,11 +45,14 @@ export function SearchScreen() {
   const navigate = useNavigate()
   const [params, setParams] = useSearchParams()
   const location = useLocation()
+  const navigationType = useNavigationType()
   // Das Feld führt seinen Wert selbst: hinge er an der Adresse, gingen auf langsamen Geräten Zeichen verloren.
   const [query, setQuery] = useState(() => params.get('q') ?? '')
   useEffect(() => {
     // Nur fremde Wechsel (zurück, Menü) übernehmen, nicht das eigene Mitschreiben.
-    if (!(location.state as { typed?: boolean } | null)?.typed) setQuery(params.get('q') ?? '')
+    // Die Marke bleibt im Verlaufseintrag stehen: «zurück» dorthin ist kein eigenes Mitschreiben.
+    const own = navigationType === 'REPLACE' && (location.state as { typed?: boolean } | null)?.typed
+    if (!own) setQuery(params.get('q') ?? '')
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.key])
   const searched = useDeferredValue(query)
