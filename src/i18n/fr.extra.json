@@ -6556,5 +6556,11 @@
     "continue": "Reprendre",
     "pause": "Mettre en pause",
     "isPaused": "Ce plan est en pause. Toutes ses séances sont conservées."
+  },
+  "planSuspect": {
+    "title": "Ce plan est incomplet",
+    "conditioning": "Partie endurance manquante dans : {{sessions}}",
+    "dose": "Une valeur avec unité ou une fourchette est devenue un nombre de répétitions – {{items}}",
+    "action": "La cause est une ancienne erreur d’enregistrement. Rien n’a été supprimé. Recréez le plan depuis la bibliothèque."
   }
 }

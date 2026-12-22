@@ -2,7 +2,6 @@ import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 import { CalendarRange, ChartNoAxesColumnIncreasing, ClipboardList, Ellipsis, House, Timer, TrendingUp, User, Users, UsersRound } from 'lucide-react'
 import { navPick, primeNavSound } from '@/lib/navSound'
-import { ActionOrb } from '@/components/signature/ActionOrb'
 import { cn } from '@/lib/utils'
 import { useVisualViewportInset } from '@/lib/useVisualViewportInset'
 import { planEnabled } from '@/domain/planMode'
@@ -23,12 +22,8 @@ import { planEnabled } from '@/domain/planMode'
  *    breit und lag damit über dem sm-Breakpoint — beim Drehen verschwand die
  *    Navigation. Ab lg übernimmt die Kopfzeile, darunter bleibt die Leiste.
  *
- * 3. Lupen-Dock statt fester Tabs: alle Bereiche liegen in einer Leiste,
- *    die über den Displayrand hinausläuft und seitlich verschoben wird. Die
- *    Lupe steht fest in der Mitte; was dort einrastet, ist gewählt. Symbole
- *    nahe der Mitte wachsen. Antippen holt ein Symbol in die Mitte. Dazu ein
- *    leiser Ton (`navSound`), abschaltbar unter Mehr. Bei «Bewegung
- *    reduzieren» entfallen Vergrößerung und weiches Gleiten.
+ * 3. Feste Einträge mit Symbol und Namen (17B). Ein leiser Ton beim Wechsel
+ *    (`navSound`) ist unter Mehr abschaltbar.
  *
  * 4. Feste Höhe über `--bottom-nav-h`. Die App-Hülle reserviert exakt diesen
  *    Betrag als Innenabstand, sonst liegt der letzte Inhalt unerreichbar
@@ -134,13 +129,13 @@ export function navKeyForPath(pathname: string, role: NavRole = 'solo', items: r
 }
 
 /**
- * DAS DOCK (Redesign nach 63461/63462): vier Positionen um den Plus-Knopf
- * (`ActionOrb`). Athlet: Übersicht, Messen, Plus, Leistungsprofil, Entwickeln
- * — mit sichtbaren Namen; das Profil sitzt dann in der Kopfzeile
- * (`headerProfileFor`) und führt zu «Mehr». Ohne Trainingsbereich steht das
- * Profil an vierter Stelle. Trainer unverändert: Heute, Athleten, Plus, Team,
- * Profil. Das Profil trägt die frühere «Mehr»-Zuordnung, damit die aktive
- * Markierung auf diesen Seiten stimmt.
+ * DAS DOCK (Marke 17B): nur die Bereiche, mit sichtbaren Namen. Athlet:
+ * Übersicht, Messen, Leistungsprofil, Entwickeln; das Profil sitzt in der
+ * Kopfzeile (`headerProfileFor`) und führt zu «Mehr». Ohne Trainingsbereich
+ * steht das Profil an vierter Stelle. Trainer: Heute, Athleten, Test, Team,
+ * Profil. Die Schnellaktionen (`ActionOrb`) liegen in der Kopfzeile. Das
+ * Profil trägt die frühere «Mehr»-Zuordnung, damit die aktive Markierung auf
+ * diesen Seiten stimmt.
  */
 const PROFILE_DOCK = { key: 'dockProfile', icon: User, path: '/profil' } as const
 
@@ -154,13 +149,13 @@ function profileItem(main: readonly NavItem[]): NavItem {
 export function dockItemsFor(role: NavRole): readonly NavItem[] {
   const main = navItemsFor(role)
   const pick = (key: NavKey) => main.find((i) => i.key === key)!
-  if (role === 'coach') return [pick('coachToday'), pick('coachAthletes'), pick('coachTeam'), profileItem(main)]
+  if (role === 'coach') return [pick('coachToday'), pick('coachAthletes'), pick('coachTest'), pick('coachTeam'), profileItem(main)]
   return [pick('athleteToday'), pick('athleteTest'), pick('athletePerformance'), planEnabled() ? pick('athletePlan') : profileItem(main)]
 }
 
-/** Der Profil-Eintrag der Kopfzeile — nur wenn er im Dock keinen Platz hat. */
-export function headerProfileFor(role: NavRole): NavItem | null {
-  return dockItemsFor(role).some((i) => i.key === 'dockProfile') ? null : profileItem(navItemsFor(role))
+/** Der Profil-Eintrag der Kopfzeile; unter lg nur sichtbar, wenn er nicht schon in der Leiste steht. */
+export function headerProfileFor(role: NavRole): NavItem {
+  return profileItem(navItemsFor(role))
 }
 
 /** Aktive Dock-Position — oder keine, wenn die Seite zu keiner der vier gehört (etwa Diagnostik). */
@@ -198,12 +193,9 @@ export function BottomNav({
     if (typeof navigator.vibrate === 'function') navigator.vibrate(8)
     onNavigate?.(key)
   }
-  // Athleten und Trainer sehen die Namen unter den Symbolen.
-  const labelled = items.some((i) => i.key === 'athleteToday' || i.key === 'coachToday')
   const slot = ({ key, icon: Icon }: NavItem) => {
     const isActive = key === active
-    if (labelled)
-      return (
+    return (
         <li key={key} className="flex min-w-0 flex-1 justify-center">
           <button
             type="button"
@@ -227,45 +219,16 @@ export function BottomNav({
           </button>
         </li>
       )
-    return (
-      <li key={key} className="flex flex-1 justify-center">
-        <button
-          type="button"
-          aria-current={isActive ? 'page' : undefined}
-          onClick={() => choose(key)}
-          data-testid={`dock-${key}`}
-          className="grid size-12 place-items-center rounded-pill focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus)]"
-        >
-          <span
-            aria-hidden
-            className={cn(
-              'grid size-11 place-items-center rounded-pill transition-colors duration-[var(--motion-fast)]',
-              isActive ? 'bg-accent-quiet text-accent-text' : 'text-ink-muted',
-            )}
-          >
-            <Icon size={22} strokeWidth={isActive ? 2.1 : 1.8} />
-          </span>
-          {/* Name als Text statt aria-label: so bleibt getByLabel für Formularfelder eindeutig. */}
-          <span className="sr-only">{t(`nav.short.${key}`)}</span>
-        </button>
-      </li>
-    )
   }
   return (
     <nav
       aria-label={t('nav.primary')}
       style={visualInset > 0 ? { bottom: visualInset } : undefined}
       data-visual-inset={visualInset || undefined}
-      className={cn('nav-glass no-print fixed inset-x-0 bottom-0 z-40 [html:has(&)]:scroll-pb-[calc(env(safe-area-inset-bottom)+96px)] lg:[html:has(&)]:scroll-pb-0 pb-[env(safe-area-inset-bottom)] lg:hidden', labelled ? 'px-[max(8px,env(safe-area-inset-left))]' : 'px-[max(14px,env(safe-area-inset-left))]')}
+      className={'nav-glass no-print fixed inset-x-0 bottom-0 z-40 [html:has(&)]:scroll-pb-[calc(env(safe-area-inset-bottom)+96px)] lg:[html:has(&)]:scroll-pb-0 pb-[env(safe-area-inset-bottom)] lg:hidden'}
     >
-      <div data-testid="nav-dock" className={cn('mx-auto flex h-[68px] max-w-md items-center bg-surface', labelled ? 'px-1.5' : 'px-2')}>
-        <ul className="flex w-full items-center">
-          {items.slice(0, 2).map(slot)}
-          <li className={cn('flex justify-center', labelled ? 'shrink-0 px-0.5' : 'flex-1')}>
-            <ActionOrb placement="dock" />
-          </li>
-          {items.slice(2).map(slot)}
-        </ul>
+      <div data-testid="nav-dock" className="mx-auto flex h-[68px] max-w-lg items-center bg-surface">
+        <ul className="flex w-full items-center">{items.map(slot)}</ul>
       </div>
     </nav>
   )

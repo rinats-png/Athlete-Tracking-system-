@@ -6556,5 +6556,11 @@
     "continue": "Fortsetzen",
     "pause": "Pausieren",
     "isPaused": "Dieser Plan pausiert. Er ist mit allen Einheiten erhalten."
+  },
+  "planSuspect": {
+    "title": "Dieser Plan ist unvollständig",
+    "conditioning": "Ausdauerteil fehlt in: {{sessions}}",
+    "dose": "Aus einer Angabe mit Einheit oder Spanne wurde eine Wiederholungszahl – {{items}}",
+    "action": "Ursache war ein früherer Fehler beim Speichern. Nichts wurde gelöscht. Lege den Plan neu aus der Bibliothek an."
   }
 }
