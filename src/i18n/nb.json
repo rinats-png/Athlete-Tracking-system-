@@ -997,12 +997,17 @@
       "no_age": "Uten fødselsdato passer ingen aldersklasse.",
       "no_reference": "Det finnes ingen robust referanse for denne testen. Verdien forblir sammenlignbar med deg selv.",
       "anchor_only": "Kilden oppgir bare ett ankerpunkt, ingen fordeling — det viser en avstand, ikke et nivå.",
-      "median_only": "Kilden oppgir bare gruppens median, ingen spredning — det viser en avstand, ikke et nivå."
+      "median_only": "Kilden oppgir bare gruppens median, ingen spredning — det viser en avstand, ikke et nivå.",
+      "orientation_only": "Kilden måler etter en annen protokoll enn appen. Persentilen vises derfor bare til orientering, med en merknad om protokollen — den gir ikke et nivå.",
+      "comparison_locked": "Det finnes en publisert norm for denne testen, men protokollen avviker fra appens — en sammenligning ville ikke vært gyldig. Verdien forblir sammenlignbar med deg selv.",
+      "license_pending": "Det finnes en publisert norm for denne gruppen, men bruken er ikke avklart — den vises ikke. Verdien forblir sammenlignbar med deg selv."
     },
     "basisPercentile": "fra persentil {{percentile}} mot {{group}}",
     "basisBand": "fra kildens bånd «{{band}}», mot {{group}}",
     "caveat": "Nivåene ligger ved −1, 0, +1 og +2 standardavvik i en normalfordeling. De er fastsatt, ikke utledet fra dataene, og en referanseverdi er et sammenligningsgrunnlag, ikke en fysiologisk grense.",
-    "scaleLabel": "Vurderingsskala"
+    "scaleLabel": "Vurderingsskala",
+    "orientationPercentile": "Persentil {{percentile}} · bare til orientering",
+    "ruleWithdrawn": "Regelen er trukket tilbake"
   },
   "overview": {
     "eyebrow": "Din prestasjon",

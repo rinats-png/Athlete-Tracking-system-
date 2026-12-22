@@ -487,85 +487,9 @@
     "en": "Active healthy adults, mean age 40",
     "de": "Aktive gesunde Erwachsene, Ø 40 Jahre"
   },
-  "Men aged 20–29, FRIEND registry (treadmill)": {
-    "en": "Men aged 20–29, FRIEND registry (treadmill)",
-    "de": "Männer 20–29 Jahre, FRIEND-Register (Laufband)"
-  },
-  "Men aged 30–39, FRIEND registry (treadmill)": {
-    "en": "Men aged 30–39, FRIEND registry (treadmill)",
-    "de": "Männer 30–39 Jahre, FRIEND-Register (Laufband)"
-  },
-  "Median for this decade carried forward between the two published endpoints (20–29 and 70–79). The resulting decline of 9.1 % per decade matches the roughly 9 % reported in the paper. Note also: the source measures on a laboratory treadmill; a field estimate such as Cooper or beep test is an approximation.": {
-    "en": "Median for this decade carried forward between the two published endpoints (20–29 and 70–79). The resulting decline of 9.1 % per decade matches the roughly 9 % reported in the paper. Note also: the source measures on a laboratory treadmill; a field estimate such as Cooper or beep test is an approximation.",
-    "de": "Median dieser Dekade zwischen den beiden publizierten Eckwerten (20–29 und 70–79) fortgeschrieben. Der so entstehende Abfall von 9,1 % je Dekade deckt sich mit dem in der Arbeit berichteten Wert von rund 9 %. Zusätzlich gilt: die Quelle misst auf dem Laufband im Labor, ein Feldtestwert wie Cooper oder Beep-Test ist eine Schätzung."
-  },
-  "Men aged 40–49, FRIEND registry (treadmill)": {
-    "en": "Men aged 40–49, FRIEND registry (treadmill)",
-    "de": "Männer 40–49 Jahre, FRIEND-Register (Laufband)"
-  },
-  "Men aged 50–59, FRIEND registry (treadmill)": {
-    "en": "Men aged 50–59, FRIEND registry (treadmill)",
-    "de": "Männer 50–59 Jahre, FRIEND-Register (Laufband)"
-  },
-  "Men aged 60–69, FRIEND registry (treadmill)": {
-    "en": "Men aged 60–69, FRIEND registry (treadmill)",
-    "de": "Männer 60–69 Jahre, FRIEND-Register (Laufband)"
-  },
-  "Men aged 70–79, FRIEND registry (treadmill)": {
-    "en": "Men aged 70–79, FRIEND registry (treadmill)",
-    "de": "Männer 70–79 Jahre, FRIEND-Register (Laufband)"
-  },
-  "Women aged 20–29, FRIEND registry (treadmill)": {
-    "en": "Women aged 20–29, FRIEND registry (treadmill)",
-    "de": "Frauen 20–29 Jahre, FRIEND-Register (Laufband)"
-  },
-  "Women aged 30–39, FRIEND registry (treadmill)": {
-    "en": "Women aged 30–39, FRIEND registry (treadmill)",
-    "de": "Frauen 30–39 Jahre, FRIEND-Register (Laufband)"
-  },
-  "Women aged 40–49, FRIEND registry (treadmill)": {
-    "en": "Women aged 40–49, FRIEND registry (treadmill)",
-    "de": "Frauen 40–49 Jahre, FRIEND-Register (Laufband)"
-  },
-  "Women aged 50–59, FRIEND registry (treadmill)": {
-    "en": "Women aged 50–59, FRIEND registry (treadmill)",
-    "de": "Frauen 50–59 Jahre, FRIEND-Register (Laufband)"
-  },
-  "Women aged 60–69, FRIEND registry (treadmill)": {
-    "en": "Women aged 60–69, FRIEND registry (treadmill)",
-    "de": "Frauen 60–69 Jahre, FRIEND-Register (Laufband)"
-  },
-  "Women aged 70–79, FRIEND registry (treadmill)": {
-    "en": "Women aged 70–79, FRIEND registry (treadmill)",
-    "de": "Frauen 70–79 Jahre, FRIEND-Register (Laufband)"
-  },
-  "Population peak, men aged 29–39, UK cohort data": {
-    "en": "Population peak, men aged 29–39, UK cohort data",
-    "de": "Bevölkerungsgipfel Männer (29–39 J), britische Kohortendaten"
-  },
-  "Population peak, women aged 26–42, UK cohort data": {
-    "en": "Population peak, women aged 26–42, UK cohort data",
-    "de": "Bevölkerungsgipfel Frauen (26–42 J), britische Kohortendaten"
-  },
-  "US reference, men 25–29 (dominant hand)": {
-    "en": "US reference, men 25–29 (dominant hand)",
-    "de": "US-Referenz Männer 25–29 (dominante Hand)"
-  },
-  "US reference, women 75–79 (non-dominant hand)": {
-    "en": "US reference, women 75–79 (non-dominant hand)",
-    "de": "US-Referenz Frauen 75–79 (nicht-dominante Hand)"
-  },
-  "Judo — published SJFT classification": {
-    "en": "Judo — published SJFT classification",
-    "de": "Judo — publizierte SJFT-Klassifikation"
-  },
   "Excellent": {
     "en": "Excellent",
     "de": "Excellent"
-  },
-  "Middle range": {
-    "en": "Middle range",
-    "de": "Mittlerer Bereich"
   },
   "Very poor": {
     "en": "Very poor",
@@ -647,18 +571,6 @@
     "en": "Trained cyclists",
     "de": "Trainierte Radsportler"
   },
-  "Judo — cadets (U18), published classification": {
-    "en": "Judo — cadets (U18), published classification",
-    "de": "Judo — Kadetten (U18), publizierte Klassifikation"
-  },
-  "Judo — cadets (U18), throws": {
-    "en": "Judo — cadets (U18), throws",
-    "de": "Judo — Kadetten (U18), Würfe"
-  },
-  "Judo — juniors (U21), published classification": {
-    "en": "Judo — juniors (U21), published classification",
-    "de": "Judo — Junioren (U21), publizierte Klassifikation"
-  },
   "Good": {
     "en": "Good",
     "de": "Good"
@@ -670,42 +582,6 @@
   "Poor": {
     "en": "Poor",
     "de": "Poor"
-  },
-  "Judo — juniors (U21), throws": {
-    "en": "Judo — juniors (U21), throws",
-    "de": "Judo — Junioren (U21), Würfe"
-  },
-  "Judo — female cadets (U18), published classification": {
-    "en": "Judo — female cadets (U18), published classification",
-    "de": "Judo — Kadettinnen (U18), publizierte Klassifikation"
-  },
-  "Judo — female cadets (U18), throws": {
-    "en": "Judo — female cadets (U18), throws",
-    "de": "Judo — Kadettinnen (U18), Würfe"
-  },
-  "Judo — female juniors (U21), published classification": {
-    "en": "Judo — female juniors (U21), published classification",
-    "de": "Judo — Juniorinnen (U21), publizierte Klassifikation"
-  },
-  "Judo — female juniors (U21), throws": {
-    "en": "Judo — female juniors (U21), throws",
-    "de": "Judo — Juniorinnen (U21), Würfe"
-  },
-  "Wrestling — published SWFT classification (7 levels)": {
-    "en": "Wrestling — published SWFT classification (7 levels)",
-    "de": "Ringen — publizierte SWFT-Klassifikation (7 Stufen)"
-  },
-  "Bad": {
-    "en": "Bad",
-    "de": "Bad"
-  },
-  "Very good": {
-    "en": "Very good",
-    "de": "Very good"
-  },
-  "Superior": {
-    "en": "Superior",
-    "de": "Superior"
   },
   "Men aged 20–29, original Cooper norms": {
     "en": "Men aged 20–29, original Cooper norms",
@@ -734,26 +610,6 @@
   "Men aged 50–50+, original Cooper norms": {
     "en": "Men aged 50–50+, original Cooper norms",
     "de": "Männer 50–50+ Jahre, Cooper-Originalnormen"
-  },
-  "Men aged 20–29, ACSM / Cooper Institute percentiles": {
-    "en": "Men aged 20–29, ACSM / Cooper Institute percentiles",
-    "de": "Männer 20–29 Jahre, ACSM-/Cooper-Institute-Perzentile"
-  },
-  "Documented from P50 to P95. Below and above that span this entry yields no percentile — the other references answer there. Note also: the source measures on a laboratory treadmill, a field estimate such as Cooper or beep test is an approximation.": {
-    "en": "Documented from P50 to P95. Below and above that span this entry yields no percentile — the other references answer there. Note also: the source measures on a laboratory treadmill, a field estimate such as Cooper or beep test is an approximation.",
-    "de": "Belegt sind P50 bis P95. Unterhalb und oberhalb dieser Spanne gibt dieser Eintrag kein Perzentil — dort antworten die anderen Referenzen. Zusätzlich gilt: die Quelle misst auf dem Laufband im Labor, ein Feldtestwert wie Cooper oder Beep-Test ist eine Schätzung."
-  },
-  "Women aged 20–29, ACSM / Cooper Institute percentiles": {
-    "en": "Women aged 20–29, ACSM / Cooper Institute percentiles",
-    "de": "Frauen 20–29 Jahre, ACSM-/Cooper-Institute-Perzentile"
-  },
-  "For women only P50 and P95 are documented. Values in between are interpolated linearly; outside that span this entry yields no percentile and the other references answer instead. The rating is therefore coarser than for men.": {
-    "en": "For women only P50 and P95 are documented. Values in between are interpolated linearly; outside that span this entry yields no percentile and the other references answer instead. The rating is therefore coarser than for men.",
-    "de": "Belegt sind bei den Frauen nur P50 und P95. Zwischen beiden wird linear interpoliert; ausserhalb gibt dieser Eintrag kein Perzentil, dort antworten die anderen Referenzen. Die Einordnung ist damit gröber als bei den Männern."
-  },
-  "Adolescents aged 16–19, general sprint norms": {
-    "en": "Adolescents aged 16–19, general sprint norms",
-    "de": "Jugendliche 16–19 Jahre, allgemeine Sprintnormen"
   },
   "Boxing — competitive athletes (cross-sport comparison)": {
     "en": "Boxing — competitive athletes (cross-sport comparison)",
@@ -802,30 +658,6 @@
   "BJJ — experienced men, dominant hand": {
     "en": "BJJ — experienced men, dominant hand",
     "de": "BJJ — erfahrene Männer, dominante Hand"
-  },
-  "Cycling — common category boundaries (practice standard)": {
-    "en": "Cycling — common category boundaries (practice standard)",
-    "de": "Radsport — verbreitete Kategoriegrenzen (Praxisstandard)"
-  },
-  "Category D": {
-    "en": "Category D",
-    "de": "Kategorie D"
-  },
-  "Category C": {
-    "en": "Category C",
-    "de": "Kategorie C"
-  },
-  "Category B": {
-    "en": "Category B",
-    "de": "Kategorie B"
-  },
-  "Category A": {
-    "en": "Category A",
-    "de": "Kategorie A"
-  },
-  "A practice standard without a peer-reviewed normative basis, noted without sex separation — the underlying profile table lists separate bands for women roughly 0.4 to 0.5 W/kg lower, so the rating is too strict for women. Above category A the reference handbook names further tiers (Pro Continental 5.8–6.4 W/kg, World Tour from 6.4); the range between 4.6 and 5.8 W/kg is not covered there and gets no tier of its own. FTP also depends on the power meter and the derivation model.": {
-    "en": "A practice standard without a peer-reviewed normative basis, noted without sex separation — the underlying profile table lists separate bands for women roughly 0.4 to 0.5 W/kg lower, so the rating is too strict for women. Above category A the reference handbook names further tiers (Pro Continental 5.8–6.4 W/kg, World Tour from 6.4); the range between 4.6 and 5.8 W/kg is not covered there and gets no tier of its own. FTP also depends on the power meter and the derivation model.",
-    "de": "Praxisstandard ohne peer-review-geprüfte Normbasis, und geschlechtsunabhängig notiert — die zugrunde liegende Profiltabelle führt für Frauen eigene Bänder rund 0,4 bis 0,5 W/kg darunter. Für Frauen ist die Einordnung deshalb zu streng. Oberhalb der Kategorie A nennt das Referenzhandbuch weitere Stufen (Pro Continental 5,8–6,4 W/kg, World Tour ab 6,4); der Bereich zwischen 4,6 und 5,8 W/kg ist dort nicht belegt und bleibt ohne eigene Stufe. Die FTP hängt zudem am Messgerät und am Herleitungsmodell."
   },
   "Swimming — common performance levels": {
     "en": "Swimming — common performance levels",
@@ -886,14 +718,6 @@
   "The maximum-score standard. Lower is better here: a share above 100 % means slower than the maximum. The full scoring tables are graded by age and sex and are not available here — hence a reference value and no rating. The standard applies to the US armed forces; other agencies set their own requirements.": {
     "en": "The maximum-score standard. Lower is better here: a share above 100 % means slower than the maximum. The full scoring tables are graded by age and sex and are not available here — hence a reference value and no rating. The standard applies to the US armed forces; other agencies set their own requirements.",
     "de": "Der Höchstwert für 100 Punkte. Hier ist weniger besser: ein Anteil über 100 % bedeutet langsamer als der Höchstwert. Die vollständigen Punktetabellen sind nach Alter und Geschlecht gestaffelt und liegen hier nicht vor — deshalb ein Bezugswert und keine Stufe. Der Standard gilt für die US-Streitkräfte; andere Behörden setzen eigene Anforderungen."
-  },
-  "Wrestling — published SWFT classification, index column (7 levels)": {
-    "en": "Wrestling — published SWFT classification, index column (7 levels)",
-    "de": "Ringen — publizierte SWFT-Klassifikation, Indexspalte (7 Stufen)"
-  },
-  "Applies only to the same SWFT protocol and the same index (sum of both heart rates divided by throws).": {
-    "en": "Applies only to the same SWFT protocol and the same index (sum of both heart rates divided by throws).",
-    "de": "Gilt nur für dasselbe SWFT-Protokoll und denselben Index (Summe beider Herzfrequenzen geteilt durch die Wurfzahl)."
   },
   "Elite MMA (men)": {
     "en": "Elite MMA (men)",
@@ -8958,5 +8782,33 @@
   "Phone, tablet or computer": {
     "en": "Phone, tablet or computer",
     "de": "Telefon, Tablet oder Computer"
+  },
+  "UK population, reference age ±2.5 years": {
+    "en": "UK population, reference age ±2.5 years",
+    "de": "Bevölkerung Grossbritannien, Stützstelle ±2,5 Jahre"
+  },
+  "International population (69 countries and regions), orientation only": {
+    "en": "International population (69 countries and regions), orientation only",
+    "de": "Bevölkerung international (69 Länder und Regionen), nur zur Orientierung"
+  },
+  "Applies to the reference protocol of the source (seated, hydraulic dynamometer). The app’s instructions measure standing; values are only partly comparable.": {
+    "en": "Applies to the reference protocol of the source (seated, hydraulic dynamometer). The app’s instructions measure standing; values are only partly comparable.",
+    "de": "Gilt für das Bezugsprotokoll im Messverfahren (sitzend, hydraulisches Dynamometer). Die Anleitung der App misst stehend; Werte sind nur eingeschränkt vergleichbar."
+  },
+  "Judo, male juniors (U21) — meta-analysis, index": {
+    "en": "Judo, male juniors (U21) — meta-analysis, index",
+    "de": "Judo, männliche Junioren (U21) — Metaanalyse, Index"
+  },
+  "Judo, male seniors — meta-analysis, index": {
+    "en": "Judo, male seniors — meta-analysis, index",
+    "de": "Judo, männliche Senioren — Metaanalyse, Index"
+  },
+  "Judo, male juniors (U21) — meta-analysis, throws": {
+    "en": "Judo, male juniors (U21) — meta-analysis, throws",
+    "de": "Judo, männliche Junioren (U21) — Metaanalyse, Würfe"
+  },
+  "Judo, male seniors — meta-analysis, throws": {
+    "en": "Judo, male seniors — meta-analysis, throws",
+    "de": "Judo, männliche Senioren — Metaanalyse, Würfe"
   }
 }

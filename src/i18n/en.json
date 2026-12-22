@@ -997,12 +997,17 @@
       "no_age": "Without a birth date no age class fits.",
       "no_reference": "There is no robust reference for this test. The value stays comparable with yourself.",
       "anchor_only": "The source names only a single anchor, no distribution — that shows a distance, not a level.",
-      "median_only": "The source names only the group median, no spread — that shows a distance, not a level."
+      "median_only": "The source names only the group median, no spread — that shows a distance, not a level.",
+      "orientation_only": "The source measures with a different protocol than the app. Its percentile is therefore shown for orientation only, with a note on the protocol — it does not yield a level.",
+      "comparison_locked": "A published norm exists for this test, but its protocol differs from the app’s — a comparison would not be valid. The value stays comparable with yourself.",
+      "license_pending": "A published norm exists for this group, but its use is not cleared — it is not shown. The value stays comparable with yourself."
     },
     "basisPercentile": "from percentile {{percentile}} against {{group}}",
     "basisBand": "from the source's band \"{{band}}\", against {{group}}",
     "caveat": "The levels sit at −1, 0, +1 and +2 standard deviations of a normal distribution. They are set, not derived from the data, and a reference value is a basis for comparison, not a physiological limit.",
-    "scaleLabel": "Rating scale"
+    "scaleLabel": "Rating scale",
+    "orientationPercentile": "Percentile {{percentile}} · orientation only",
+    "ruleWithdrawn": "Rule withdrawn"
   },
   "overview": {
     "eyebrow": "Your performance",

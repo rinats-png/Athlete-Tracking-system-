@@ -15,18 +15,29 @@ import { openGuest } from './helpers'
  * Fälle mit `page` brauchen einen Prüfbau mit VITE_TRAINING_PLAN=preview.
  */
 
-// --- Grenzwerte (Soll laut Fachinventur, Zeilen «Kadetten m» und «FTP») ------
+// --- Grenzwerte (Soll laut Zweitlesung, Punkt 2 SJFT und 4 FTP) --------------
 
 const bandLabel = (slug: string, metric: string, value: number, age: number, sport: string | null) =>
   compareToReferences(slug, metric, value, getTest(slug)!.direction, 'male', age, sport).find((c) => c.band)?.band?.label.en
 
-test('SJFT Kadetten m: 15,93 ist bereits «Very poor»', () => {
-  expect(bandLabel('special_judo_fitness_test', 'sjft_index', 15.93, 16, 'judo')).toBe('Very poor')
+// Die Kadettentabelle (Agostinho, CC BY-NC) ist nicht mehr im Produkt; die
+// Grenze 15,92/15,93 gilt jetzt für die Junioren der Metaanalyse.
+for (const [age, poor, veryPoor] of [[19, 15.92, 15.93], [25, 15.43, 15.44]] as const) {
+  test(`SJFT m ${age} J.: ${poor} ist noch «Poor», ${veryPoor} bereits «Very poor»`, () => {
+    expect(bandLabel('special_judo_fitness_test', 'sjft_index', poor, age, 'judo')).toBe('Poor')
+    expect(bandLabel('special_judo_fitness_test', 'sjft_index', veryPoor, age, 'judo')).toBe('Very poor')
+  })
+}
+
+test('SJFT: der Index wird vor dem Vergleich auf 0,01 gerundet', () => {
+  // 15,925 steht in der Tabelle als 15,93 — keine Zahl zwischen zwei Stufen.
+  expect(bandLabel('special_judo_fitness_test', 'sjft_index', 15.925, 19, 'judo')).toBe('Very poor')
+  expect(bandLabel('special_judo_fitness_test', 'sjft_index', 15.924, 19, 'judo')).toBe('Poor')
 })
 
-for (const [value, label] of [[2.625, 'Category C'], [3.36, 'Category B']] as const) {
-  test(`FTP ${value} W/kg zählt zur höheren ${label} (Quelle: «< ${value}» ist die untere)`, () => {
-    expect(bandLabel('ftp_20min', 'ftp_watt_per_kg', value, 30, null)).toBe(label)
+for (const value of [2.625, 3.36]) {
+  test(`FTP ${value} W/kg: keine Kategorie mehr (Plattformgrenzen sind keine Leistungsnorm)`, () => {
+    expect(bandLabel('ftp_20min', 'ftp_watt_per_kg', value, 30, null)).toBeUndefined()
   })
 }
 

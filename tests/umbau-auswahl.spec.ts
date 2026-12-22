@@ -45,12 +45,16 @@ test('2: Eigenvergleich nimmt die grösste Wurfzahl als Bestleistung', () => {
 })
 
 test('3 und 4: Bänder sind nicht invertiert', () => {
-  const judo = (totalThrows: number) => rateResult(result(SJFT, { totalThrows }, { ageYears: 16 }), ctx(['judo'])).level
-  expect(judo(20)).toBe('weak')
-  expect(judo(31)).toBe('elite')
-  const swft = (swft_index: number) => rateResult(result('special_wrestling_fitness_test', { swft_index }), ctx(['wrestling'])).level
-  expect(swft(9)).toBe('elite')
-  expect(swft(18)).toBe('weak')
+  // SJFT-Metaanalyse, Junioren 18–20: Würfe grösser besser, Index kleiner besser.
+  const judo = (metrics: Record<string, number>) => rateResult(result(SJFT, metrics, { ageYears: 19 }), ctx(['judo'])).level
+  expect(judo({ totalThrows: 20 })).toBe('weak')
+  expect(judo({ totalThrows: 31 })).toBe('elite')
+  expect(judo({ sjft_index: 11 })).toBe('elite')
+  expect(judo({ sjft_index: 16 })).toBe('weak')
+  // SWFT: Fremdvergleich gesperrt (Quelle: Puppe, App: Partner) — keine Stufe, aber der Grund.
+  const swft = rateResult(result('special_wrestling_fitness_test', { swft_index: 9 }), ctx(['wrestling']))
+  expect(swft.level).toBeNull()
+  expect(swft.gap).toBe('comparison_locked')
 })
 
 test('5: ohne Alter keine Altersgruppe und kein Ersatzwert', () => {
@@ -88,11 +92,12 @@ test('7: Ergebnis, Radar, Bericht und CSV nennen dieselbe Regel und dasselbe Per
 })
 
 test('8: Alter zum Messdatum, nicht zum heutigen Tag', () => {
-  const r = result(SJFT, { sjft_index: 12 }, { performedAt: '2023-06-01T09:00:00.000Z', ageYears: 20 })
-  const context = ctx(['judo'], { birthDate: '2006-01-15' })
-  expect(subjectOf(r, context).ageYears).toBe(17)
-  expect(rateResult(r, context).comparison?.entry.ageMax).toBe(17)
-  expect(r.ageYears).toBe(20)
+  // Gespeichert 22 (Senioren), am Messdatum 19 (Junioren 18–20).
+  const r = result(SJFT, { sjft_index: 12 }, { performedAt: '2023-06-01T09:00:00.000Z', ageYears: 22 })
+  const context = ctx(['judo'], { birthDate: '2004-01-15' })
+  expect(subjectOf(r, context).ageYears).toBe(19)
+  expect(rateResult(r, context).comparison?.entry.ageMax).toBe(20)
+  expect(r.ageYears).toBe(22)
 })
 
 test('Alter: Geburtstag, Schaltjahr, Zukunft, unvollständig, Bereichsende', () => {

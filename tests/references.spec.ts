@@ -56,7 +56,8 @@ test.describe("Vergleich mit Referenzwerten", () => {
   });
 
   test("Klassifikationen liefern eine Stufe und kein erfundenes Perzentil", () => {
-    const sehrGut = compareToReferences("special_judo_fitness_test", "sjft_index", 11.0, "lower_is_better", "male", 22, "judo")[0];
+    // SJFT-Metaanalyse, Senioren: ≤ 10,47 excellent … > 15,43 very poor.
+    const sehrGut = compareToReferences("special_judo_fitness_test", "sjft_index", 10.4, "lower_is_better", "male", 22, "judo")[0];
     expect(sehrGut.band?.label.de).toBe("Excellent");
     // Die Quelle gibt kein Perzentil her — also gibt es keins.
     expect(sehrGut.percentile).toBeNull();
@@ -66,10 +67,17 @@ test.describe("Vergleich mit Referenzwerten", () => {
   });
 
   test("ein Bezugswert zeigt den Abstand, nicht einen Rang", () => {
-    const grip = compareToReferences("grip_strength", "gripKg", 45, "higher_is_better", "male", 30, null)
-      .find((c) => c.entry.method === "anchor")!;
-    expect(grip.percentOfAnchor).toBeCloseTo((45 / 51) * 100, 1);
-    expect(grip.percentile).toBeNull();
+    // Die Griffkraft-Gipfel (Dodds) sind durch Perzentile ersetzt; Bezugswerte
+    // gibt es weiter, etwa die Höchstwerte des US Army Fitness Test.
+    const anchor = REFERENCES.find((e) => e.method === "anchor")!;
+    expect(anchor, "mindestens ein Bezugswert").toBeTruthy();
+    const value = anchor.anchor! * 0.9;
+    const c = compareToReferences(
+      anchor.testSlug, anchor.metricKey, value, "higher_is_better",
+      anchor.sex === "all" ? "male" : anchor.sex, anchor.ageMin, anchor.disciplineIds?.[0] ?? null,
+    ).find((x) => x.entry === anchor)!;
+    expect(c.percentOfAnchor).toBeCloseTo(90, 5);
+    expect(c.percentile).toBeNull();
   });
 
   test("das Geschlecht wird nicht übergangen", () => {
@@ -137,19 +145,18 @@ test.describe("Belegbarkeit der Einträge", () => {
 });
 
 test.describe("Median als Bezug", () => {
-  test("ein Medianwert ergibt einen Abstand in Prozent, aber keine Stufe", () => {
-    const oben = compareToReferences("cooper_12min", "vo2max_ml_kg_min", 55, "higher_is_better", "male", 25, null);
-    const median = oben.find((c) => c.entry.method === "median");
-    expect(median, "FRIEND-I nennt einen Median für Männer 20–29").toBeTruthy();
-    expect(median!.percentile, "ohne Streuung gibt es kein Perzentil").toBeNull();
-    expect(median!.percentFromMedian!).toBeGreaterThan(0);
-    const unten = compareToReferences("cooper_12min", "vo2max_ml_kg_min", 40, "higher_is_better", "male", 25, null);
-    expect(unten.find((c) => c.entry.method === "median")!.percentFromMedian!).toBeLessThan(0);
+  test("die FRIEND-Mediane sind entfernt — kein Median ohne geprüfte Quelle", () => {
+    // FRIEND-I (Peterman 2019) belegte nur zwei Dekaden; die vier dazwischen
+    // waren fortgeschrieben. Die Arbeit ist nur noch Fundstelle.
+    const friend = REFERENCES.filter((e) => /FRIEND|Peterman|ACSM|Cooper Institute/.test(e.source.study));
+    expect(friend).toHaveLength(0);
+    const vo2 = compareToReferences("cooper_12min", "vo2max_ml_kg_min", 55, "higher_is_better", "male", 25, null);
+    expect(vo2.some((c) => c.entry.method === "median")).toBe(false);
   });
 
   test("jeder Medianeintrag nennt einen Median und eine Quelle", () => {
+    // Derzeit gibt es keinen; die Methode bleibt für eine geprüfte Quelle.
     const medians = REFERENCES.filter((e) => e.method === "median");
-    expect(medians.length).toBeGreaterThan(0);
     for (const e of medians) {
       expect(e.median, e.cohortLabel.de).toBeGreaterThan(0);
       expect(e.source.study.length, e.cohortLabel.de).toBeGreaterThan(10);

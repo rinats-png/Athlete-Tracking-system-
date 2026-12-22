@@ -63,7 +63,7 @@ function bezeichnung(e: ReferenzEintrag): ReferenceEntry['cohortLabel'] | null {
     case 'gb_bevoelkerung':
       return { de: 'Bevölkerung Grossbritannien, Stützstelle ±2,5 Jahre', en: 'UK population, reference age ±2.5 years' }
     case 'international_bevoelkerung':
-      return { de: 'Bevölkerung international (69 Länder), nur zur Orientierung', en: 'International population (69 countries), orientation only' }
+      return { de: 'Bevölkerung international (69 Länder und Regionen), nur zur Orientierung', en: 'International population (69 countries and regions), orientation only' }
     case 'judo_meta_maenner': {
       const junior = e.alter.max != null
       const index = e.metricKey === 'sjft_index'

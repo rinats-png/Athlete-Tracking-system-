@@ -84,8 +84,9 @@ test.describe('Einordnung', () => {
   })
 
   test('publizierte Bänder ergeben eine Stufe, ohne ein Perzentil zu erfinden', () => {
-    // SJFT: ≤ 11,73 excellent · ≤ 14,84 mittlerer Bereich · darüber very poor.
-    const best = rateResult(result('special_judo_fitness_test', { throwsA: 7 }, { sjft_index: 11 }), male(['judo']))
+    // SJFT-Metaanalyse, Senioren (Sterkowicz-Przybycień et al. 2019):
+    // ≤ 10,47 excellent · ≤ 11,68 good · ≤ 14,22 regular · ≤ 15,43 poor · darüber very poor.
+    const best = rateResult(result('special_judo_fitness_test', { throwsA: 7 }, { sjft_index: 10.4 }), male(['judo']))
     const mid = rateResult(result('special_judo_fitness_test', { throwsA: 6 }, { sjft_index: 13 }), male(['judo']))
     const worst = rateResult(result('special_judo_fitness_test', { throwsA: 5 }, { sjft_index: 16 }), male(['judo']))
     expect(best.basis).toBe('band')
@@ -101,12 +102,16 @@ test.describe('Einordnung', () => {
     expect(rating.comparison?.entry.disciplineIds).toContain('judo')
   })
 
-  test('ein Ankerwert allein ergibt keine Stufe', () => {
-    // Griffkraft: Bevölkerungsreferenz nur als Altersgipfel-Anker.
+  test('Griffkraft Erwachsener: Perzentil nur zur Orientierung, keine Stufe', () => {
+    // Tomkinson et al. 2025 ist auf «sitzend» harmonisiert, die App misst
+    // stehend (Entscheidung der Leitung): Perzentil ja, Stufe nein.
     const rating = rateResult(result('grip_strength', { gripKg: 52 }), male())
     expect(rating.level).toBeNull()
-    expect(rating.gap).toBe('anchor_only')
-    expect(rating.comparison?.percentOfAnchor).toBeGreaterThan(0)
+    expect(rating.basis).toBe('none')
+    expect(rating.gap).toBe('orientation_only')
+    expect(rating.comparison?.percentile).toBeNull()
+    expect(rating.comparison?.orientationPercentile).toBeGreaterThan(0)
+    expect(rating.comparison?.entry.protocolNote?.de).toMatch(/stehend/)
   })
 
   test('ohne Referenz gibt es keine Stufe — und der Grund steht dabei', () => {
@@ -125,7 +130,7 @@ test.describe('Einordnung', () => {
   })
 
   test('das Alter zum Messzeitpunkt zählt, nicht das heutige', () => {
-    // Mit 72 Jahren gemessen: die Anker für 25–49 passen nicht, die für 70+ schon.
+    // Mit 72 Jahren gemessen: das Altersband 70–74 gilt, nicht das heutige.
     const rating = rateResult(
       result('grip_strength', { gripKg: 20 }, {}, { sex: 'female', ageYears: 72 }),
       { sex: 'female', birthDate: '1954-01-01', disciplineIds: [] },
