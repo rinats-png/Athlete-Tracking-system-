@@ -10,7 +10,7 @@ import { AT, FakeServer, TRAINER, USER, device, filledStore, syncRun } from './s
 
 /**
  * Gegenfälle zum Tor für ausgehende Schreibaufrufe und zur Schranke vor
- * fremdem Bestand (Bericht: docs/sprint/FREMDPRUEFUNG-P0.md, Stand 92a348e4).
+ * fremdem Bestand (Bericht: docs/sprint/FREMDPRUEFUNG-P0.md, Stände 92a348e4 und 15001be0).
  * Rot heisst: der Fehler ist nachgestellt und noch offen.
  *
  * Gegen den nachgestellten Server; nur synthetische Daten.
@@ -75,9 +75,9 @@ const SEITEN = ['/', '/woche', '/brief', '/fragen', '/uebersicht', '/performance
 
 /** Text und Feldinhalte der Seite. */
 const zuSehen = (page: Page) => page.evaluate(() => `${document.body.innerText}\n${[...document.querySelectorAll('input,textarea')].map((e) => (e as HTMLInputElement).value).join('\n')}`)
-async function funde(page: Page) {
+async function funde(page: Page, seiten = SEITEN) {
   const out: string[] = []
-  for (const seite of SEITEN) {
+  for (const seite of seiten) {
     await page.goto(seite, { waitUntil: 'domcontentloaded' })
     await page.waitForTimeout(1_300)
     const text = await zuSehen(page)
@@ -102,6 +102,35 @@ test('T1 Rundgang als B vor dem Bestand von A: nichts Gesundheitsnahes auf den S
   const gesehen = await funde(page)
   console.log(`B sieht: ${gesehen.join(' | ')}`)
   expect(gesehen).toEqual([])
+})
+
+/** Was nur der Trainer sieht, und die Suche mit den Angaben als Suchwort. */
+const TRAINERSEITEN = ['/trainer', '/trainer/team', '/trainer/wochenbericht', '/trainer/gruppenbericht', '/trainer/heatmap', '/trainer/vergleich', '/trainer/nachweis', '/trainer/testtag', '/trainer/gruppentest', '/trainer/kiosk', '/suche', '/suche?q=QKREUZBAND', '/suche?q=ferritin', '/', '/hinweise']
+/** Der Wochenbericht sagt, was er aus Check-ins und Tagebuch weiss, in Sätzen ohne Merkwert. */
+async function wochenbericht(page: Page) {
+  await page.goto('/trainer/wochenbericht', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByTestId('report-body')).toBeVisible({ timeout: 20_000 })
+  return page.getByTestId('report-body').innerText()
+}
+
+test('T10 Trainermodus als B: Trainerseiten, Wochenbericht und Suche zeigen nichts Gesundheitsnahes von A', async ({ browser }) => {
+  const store = kranker()
+  store.role = 'coach'
+  store.athletes[0].isSelf = false
+  let beiA = ''
+  const { page } = await uebergabe(browser, store, {}, async (first) => {
+    beiA = await wochenbericht(first)
+    console.log(`A, Wochenbericht: ${beiA.replace(/\n+/g, ' | ')}`)
+    console.log(`A sieht: ${(await funde(first, TRAINERSEITEN)).join(' | ')}`)
+  })
+  expect(beiA, 'Gegenprobe: A hat einen Check-in').toMatch(/Check-in an 1/)
+  const beiB = await wochenbericht(page)
+  console.log(`B, Wochenbericht: ${beiB.replace(/\n+/g, ' | ')}`)
+  const gesehen = await funde(page, TRAINERSEITEN)
+  console.log(`B sieht: ${gesehen.join(' | ')}`)
+  expect.soft(beiB, 'aus den Check-ins von A').not.toMatch(/Check-in an [1-9]/)
+  // Das Suchwort selbst steht im Suchfeld, das ist kein Fund.
+  expect(gesehen.filter((f) => !f.startsWith('/suche?q=QKREUZBAND'))).toEqual([])
 })
 
 test('T2 Export als B: keine Gesundheitsangaben von A in der Datei', async ({ browser }) => {
