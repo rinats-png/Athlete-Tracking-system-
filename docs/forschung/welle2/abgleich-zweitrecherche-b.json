@@ -1,0 +1,1061 @@
+{
+ "stand": "2026-12-22",
+ "hinweis": "Abgleich unserer 96 Tests ohne passende Quelle mit einer unabhängigen Zweitrecherche. Zwei getrennte KI-Lesungen am Original, abschließendes Urteil. Freigegeben oder eingebaut ist damit nichts. Aus der Zweitrecherche (in der Tabelle «Paket») selbst ist nichts übernommen.",
+ "beurteilt": 24,
+ "von": 96,
+ "zaehlung": {
+  "verhaeltnis": {
+   "neue_quelle": 15,
+   "gleiche_quelle": 7,
+   "widersprechendes_urteil": 2
+  },
+  "einstufung_paketquelle": {
+   "nur_methode": 13,
+   "blockiert": 7,
+   "nur_einordnung": 3,
+   "eigene_variante": 1
+  },
+  "einstufung_gesamt": {
+   "nur_einordnung": 8,
+   "nur_methode": 7,
+   "eigene_variante": 5,
+   "blockiert": 4
+  },
+  "geaenderte_urteile": 0,
+  "fehler_in_der_zweitrecherche": 4
+ },
+ "tests": [
+  {
+   "test": "pull_up_max_reps",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Marine Corps Physical Fitness and Combat Fitness Tests (MCO 6100.13A, Änderung 4)",
+     "autoren": "US Marine Corps",
+     "jahr": null,
+     "doi": null,
+     "url": "https://www.fitness.marines.mil/Portals/211/Docs/PFT_CFT/MCO%206100.13A%20CH-4.pdf",
+     "gelesen": "nicht erreichbar",
+     "population": "US-Marines",
+     "n": "keine Stichprobe (Dienstvorschrift)",
+     "kennzahl": "Punkte/Mindestwerte",
+     "protokollvergleich": "nicht prüfbar",
+     "lizenz": "ungeklärt (nicht gelesen)",
+     "lizenz_fundstelle": "nicht erreichbar"
+    },
+    {
+     "titel": "Determinant factors of pull-up performance in trained athletes",
+     "autoren": "Sánchez-Moreno u. a.",
+     "jahr": 2016,
+     "doi": null,
+     "url": "https://idus.us.es/items/7d67d7a4-89a1-406a-9144-12d6da6f011c",
+     "gelesen": "voll",
+     "population": "trainierte Männer, Feuerwehr- bzw. Polizeibewerber",
+     "n": "25 (Gruppen 12 und 13)",
+     "kennzahl": "Zusammenhänge; Mittel/SD je Leistungsgruppe",
+     "protokollvergleich": "nein: halbe Wiederholungen zählen, Griffbreite und 2-s-Pausengrenze vorgegeben",
+     "lizenz": "Widerspruch: Repositorium CC BY-NC-ND 4.0; PDF 'Copyright Minerva Medica', keine Verbreitung/Bearbeitung",
+     "lizenz_fundstelle": "idUS-Metadaten dc.rights und Deckblatt/Seitenfuß des PDF"
+    }
+   ],
+   "einstufung_paketquelle": "blockiert",
+   "blockiert_grund_paketquelle": "Dienstvorschrift nicht lesbar (403). Studie: Repositorium CC BY-NC-ND, PDF mit Verlagsvorbehalt; dazu nur 12 und 13 Männer je Gruppe.",
+   "einstufung_gesamt": "eigene_variante",
+   "blockiert_grund_gesamt": null,
+   "urteil_gruppe_b_bisher": "zusaetzliche_testvariante_moeglich",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Das Paket bringt keine nutzbaren Werte: Die Dienstvorschrift war nicht lesbar, die Studie ist gesperrt, klein und zählt halbe Wiederholungen mit. Die Gesamteinstufung stützt sich nur auf unsere freie norwegische Quelle mit Obergriff. Der behauptete Paketfehler (CH-4 überholt durch CH-5) wird nicht gelistet: Kein Original war lesbar, nur eine nicht amtliche Seite und Suchtreffer nennen CH-5 vom 28.05.2025, und das Paket verlangt selbst eine Versionsprüfung.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Freie Referenz mit mehreren tausend Personen je Geschlecht (10.1007/s00421-021-04784-4). Der Katalog hat inzwischen ein freiwilliges Feld pullGrip; für den Vergleich müsste «Obergriff» gesetzt sein. Vor einer Nutzung der USMC-Vorschrift CH-5 und MARADMIN 613/25 am Original prüfen.",
+   "lesungen_einig": false
+  },
+  {
+   "test": "weighted_pull_up_1rm",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Relationship of lat-pull repetitions and pull-ups to maximal lat-pull and pull-up strength in men and women",
+     "autoren": "Johnson u. a.",
+     "jahr": 2009,
+     "doi": "10.1519/JSC.0b013e3181a2d7f5",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/19387371/",
+     "gelesen": "abstract",
+     "population": "College-Studierende",
+     "n": "35 Männer, 23 Frauen",
+     "kennzahl": "Mittel/SD des 1RM je Körpermasse",
+     "protokollvergleich": "unklar/weitgehend: 1RM als Gesamtlast, aber Gegengewicht zugelassen; Griff und Standards nicht im Abstract",
+     "lizenz": "keine offene Lizenz (closed)",
+     "lizenz_fundstelle": "Crossref ohne Lizenz; OpenAlex OA closed"
+    },
+    {
+     "titel": "Load-, force-, and power-velocity relationships in the prone pull-up exercise",
+     "autoren": "Muñoz-López u. a.",
+     "jahr": 2017,
+     "doi": "10.1123/ijspp.2016-0657",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28253041/",
+     "gelesen": "abstract",
+     "population": "krafttrainierte Männer",
+     "n": "82",
+     "kennzahl": "Mittel/SD des 1RM je Körpermasse; Last-Geschwindigkeit",
+     "protokollvergleich": "unklar/abweichend: Geschwindigkeits-Last-Profil; 1RM-Vorgehen nicht im Abstract",
+     "lizenz": "keine offene Lizenz (closed)",
+     "lizenz_fundstelle": "OpenAlex OA closed; Crossref ohne Lizenz"
+    }
+   ],
+   "einstufung_paketquelle": "blockiert",
+   "blockiert_grund_paketquelle": "Beide Studien im Verlag ohne freie Lizenz, nur Abstracts gelesen.",
+   "einstufung_gesamt": "eigene_variante",
+   "blockiert_grund_gesamt": null,
+   "urteil_gruppe_b_bisher": "zusaetzliche_testvariante_moeglich",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Beide Paketstudien nennen im Abstract Gruppenwerte, sind aber nicht frei; Griff bzw. 1RM-Ablauf bleiben offen. Die Gesamteinstufung stützt sich auf unsere freie Quelle (47 Männer einer Polizei-Spezialeinheit, weiter Obergriff).",
+   "fehler_im_paket": [],
+   "wir_weiter": "Freie Quelle mit direktem 1RM (10.1186/s13102-022-00502-5). Ergänzbar nur als Fundstellen: 10.1519/JSC.0b013e3181a2d7f5 (auch Frauen) und 10.1123/ijspp.2016-0657 (82 Männer).",
+   "lesungen_einig": false
+  },
+  {
+   "test": "chin_up_max_reps",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Muskelaktivering vid chin-ups med pronerat respektive supinerat underarmsgrepp hos unga friska män",
+     "autoren": "Bengtsson, Ahlberg",
+     "jahr": 2015,
+     "doi": null,
+     "url": "https://lup.lub.lu.se/luur/download?fileOId=8033956&func=downloadFile&recordOId=8033927",
+     "gelesen": "teilweise",
+     "population": "junge gesunde Männer, die sich acht Wiederholungen zutrauten",
+     "n": "8",
+     "kennzahl": "EMG-Amplituden",
+     "protokollvergleich": "nein: feste Wiederholungszahl, kein Maximaltest",
+     "lizenz": "ungeklärt (studentische Abschlussarbeit ohne Lizenzhinweis im PDF)",
+     "lizenz_fundstelle": "PDF"
+    }
+   ],
+   "einstufung_paketquelle": "nur_methode",
+   "blockiert_grund_paketquelle": null,
+   "einstufung_gesamt": "nur_methode",
+   "blockiert_grund_gesamt": null,
+   "urteil_gruppe_b_bisher": "keine_quelle_gefunden",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Die Abschlussarbeit misst Muskelaktivität bei sieben vorgegebenen Wiederholungen an 8 Männern, keine Höchstzahl. Ohne Leistungswerte ist das nur_methode, nicht nur_einordnung wie in der Erstlesung.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Pekinger Werte wegen unklaren Griffs gesperrt; freie Obergriff-Quelle nur als Alternativtest benannt.",
+   "lesungen_einig": false
+  },
+  {
+   "test": "judogi_chin_up_reps",
+   "verhaeltnis": "gleiche_quelle",
+   "quellen": [
+    {
+     "titel": "Normative tables for the dynamic and isometric judogi chin-up tests for judo athletes",
+     "autoren": "Branco u. a.",
+     "jahr": 2016,
+     "doi": "10.1007/s11332-016-0331-8",
+     "url": "https://link.springer.com/article/10.1007/s11332-016-0331-8",
+     "gelesen": "abstract",
+     "population": "männliche Judoka, Landes- bis internationales Niveau; Alter nicht im Abstract",
+     "n": "138",
+     "kennzahl": "Perzentilklassen, absolut und als Körpermasse MAL Sekunden bzw. Wiederholungen",
+     "protokollvergleich": "unklar: dynamische Variante, Details nicht im Abstract",
+     "lizenz": "keine freie Lizenz (Abonnementinhalt; Crossref nur Springer-TDM)",
+     "lizenz_fundstelle": "Springer-Artikelseite (Vorschau); Crossref"
+    },
+    {
+     "titel": "Comparison of special judo fitness test and dynamic and isometric judo chin-up tests' performance and classificatory tables' development for cadet and junior athletes",
+     "autoren": "Agostinho u. a.",
+     "jahr": 2018,
+     "doi": "10.12965/jer.1836020.010",
+     "url": "https://doi.org/10.12965/jer.1836020.010",
+     "gelesen": "voll",
+     "population": "Judo-Nationalkader Kadetten und Junioren aus Brasilien, Serbien, Spanien, beide Geschlechter",
+     "n": "dynamisch 60 w/80 m Kadetten, 35 w/47 m Junioren; isometrisch 52/83 und 30/43",
+     "kennzahl": "Perzentilklassen",
+     "protokollvergleich": "ja",
+     "lizenz": "CC BY-NC (Volltext 4.0, Crossref 3.0)",
+     "lizenz_fundstelle": "PMC5931161, Lizenzblock; Crossref"
+    }
+   ],
+   "einstufung_paketquelle": "blockiert",
+   "blockiert_grund_paketquelle": "Judogi-Tabelle nur unter CC BY-NC (Agostinho 2018) bzw. im Abonnement (Branco 2016).",
+   "einstufung_gesamt": "blockiert",
+   "blockiert_grund_gesamt": "Judogi-Tabelle nur unter CC BY-NC (Agostinho 2018) bzw. im Abonnement (Branco 2016).",
+   "urteil_gruppe_b_bisher": "nutzungsstatus_ungeklaert",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Agostinho 2018 passt zum Ablauf der App und hat 35 bis 80 Personen je Gruppe, ist aber CC BY-NC. Branco 2016 ist nur als Abstract lesbar und nicht frei.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Gruppengrößen und Protokoll am Original bestätigt, Lizenzwiderspruch (4.0 im Volltext, 3.0 bei Crossref) dokumentiert. Vermerk zu Branco kann von «nicht gelesen» auf «Abstract gelesen, 138 Männer» gehen.",
+   "lesungen_einig": true
+  },
+  {
+   "test": "judogi_chin_up_hold",
+   "verhaeltnis": "gleiche_quelle",
+   "quellen": [
+    {
+     "titel": "Normative tables for the dynamic and isometric judogi chin-up tests for judo athletes",
+     "autoren": "Branco u. a.",
+     "jahr": 2016,
+     "doi": "10.1007/s11332-016-0331-8",
+     "url": "https://link.springer.com/article/10.1007/s11332-016-0331-8",
+     "gelesen": "abstract",
+     "population": "männliche Judoka, Landes- bis internationales Niveau; Alter nicht im Abstract",
+     "n": "138",
+     "kennzahl": "Perzentilklassen, absolut und als Körpermasse MAL Sekunden bzw. Wiederholungen",
+     "protokollvergleich": "unklar: isometrische Variante, Details nicht im Abstract",
+     "lizenz": "keine freie Lizenz (Abonnementinhalt; Crossref nur Springer-TDM)",
+     "lizenz_fundstelle": "Springer-Artikelseite (Vorschau); Crossref"
+    },
+    {
+     "titel": "Comparison of special judo fitness test and dynamic and isometric judo chin-up tests' performance and classificatory tables' development for cadet and junior athletes",
+     "autoren": "Agostinho u. a.",
+     "jahr": 2018,
+     "doi": "10.12965/jer.1836020.010",
+     "url": "https://doi.org/10.12965/jer.1836020.010",
+     "gelesen": "voll",
+     "population": "Judo-Nationalkader Kadetten und Junioren aus Brasilien, Serbien, Spanien, beide Geschlechter",
+     "n": "dynamisch 60 w/80 m Kadetten, 35 w/47 m Junioren; isometrisch 52/83 und 30/43",
+     "kennzahl": "Perzentilklassen",
+     "protokollvergleich": "ja",
+     "lizenz": "CC BY-NC (Volltext 4.0, Crossref 3.0)",
+     "lizenz_fundstelle": "PMC5931161, Lizenzblock; Crossref"
+    }
+   ],
+   "einstufung_paketquelle": "blockiert",
+   "blockiert_grund_paketquelle": "Judogi-Tabelle nur unter CC BY-NC (Agostinho 2018) bzw. im Abonnement (Branco 2016).",
+   "einstufung_gesamt": "blockiert",
+   "blockiert_grund_gesamt": "Judogi-Tabelle nur unter CC BY-NC (Agostinho 2018) bzw. im Abonnement (Branco 2016).",
+   "urteil_gruppe_b_bisher": "nutzungsstatus_ungeklaert",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Dieselben Quellen und dieselbe Sperre; bei Agostinho 2018 30 bis 83 Personen je Gruppe. Kein Fortschritt gegenüber unserem Urteil.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Abbruchregel am Original bestätigt (Ende, wenn die Ausgangsstellung verloren geht); schwach besetzte Randklassen erkannt. Vermerk zu Branco wie bei judogi_chin_up_reps nachführen.",
+   "lesungen_einig": true
+  },
+  {
+   "test": "gi_grip_hang",
+   "verhaeltnis": "widersprechendes_urteil",
+   "quellen": [
+    {
+     "titel": "Endurance in judogi grip strength tests: comparison between elite and non-elite judo players",
+     "autoren": "Franchini u. a.",
+     "jahr": 2011,
+     "doi": null,
+     "url": "https://files.4medicine.pl/download.php?cfs_id=1215",
+     "gelesen": "voll",
+     "population": "Männer: brasilianisches Nationalteam und Vereinsathleten auf Landesebene",
+     "n": "16 und 12",
+     "kennzahl": "Mittel/SD Haltezeit absolut und je kg",
+     "protokollvergleich": "ja im Kern (App: Kinn über Händen; Quelle: maximale Beugung)",
+     "lizenz": "keine freie Lizenz (Verlagsvermerk; Nachweisdatenbank laut Zweitlesung «All rights reserved»)",
+     "lizenz_fundstelle": "PDF S. 1–4 Fußzeile; sponet.de Datensatz 4022510 (Zweitlesung)",
+     "fundstelle": "S. 2 Ablauf, S. 3 Tabelle 1"
+    },
+    {
+     "titel": "Normative tables for the dynamic and isometric judogi chin-up tests for judo athletes",
+     "autoren": "Branco u. a.",
+     "jahr": 2016,
+     "doi": "10.1007/s11332-016-0331-8",
+     "url": "https://link.springer.com/article/10.1007/s11332-016-0331-8",
+     "gelesen": "abstract",
+     "population": "männliche Judoka, Landes- bis internationales Niveau; Alter nicht im Abstract",
+     "n": "138",
+     "kennzahl": "Perzentilklassen, absolut und als Körpermasse MAL Sekunden bzw. Wiederholungen",
+     "protokollvergleich": "unklar: isometrische Variante, Details nicht im Abstract",
+     "lizenz": "keine freie Lizenz (Abonnementinhalt; Crossref nur Springer-TDM)",
+     "lizenz_fundstelle": "Springer-Artikelseite (Vorschau); Crossref"
+    },
+    {
+     "titel": "Comparison of special judo fitness test and dynamic and isometric judo chin-up tests' performance and classificatory tables' development for cadet and junior athletes",
+     "autoren": "Agostinho u. a.",
+     "jahr": 2018,
+     "doi": "10.12965/jer.1836020.010",
+     "url": "https://doi.org/10.12965/jer.1836020.010",
+     "gelesen": "voll",
+     "population": "Judo-Nationalkader Kadetten und Junioren aus Brasilien, Serbien, Spanien, beide Geschlechter",
+     "n": "dynamisch 60 w/80 m Kadetten, 35 w/47 m Junioren; isometrisch 52/83 und 30/43",
+     "kennzahl": "Perzentilklassen",
+     "protokollvergleich": "ja (isometrischer Judogi-Klimmzug: gebeugte Arme, Kinn über Händen)",
+     "lizenz": "CC BY-NC (Volltext 4.0, Crossref 3.0)",
+     "lizenz_fundstelle": "PMC5931161, Lizenzblock; Crossref"
+    }
+   ],
+   "einstufung_paketquelle": "blockiert",
+   "blockiert_grund_paketquelle": "Judogi-Tabelle nur unter CC BY-NC (Agostinho 2018) bzw. im Abonnement (Branco 2016). Franchini 2011: 16 und 12 Personen, keine freie Lizenz.",
+   "einstufung_gesamt": "blockiert",
+   "blockiert_grund_gesamt": "Judogi-Tabelle nur unter CC BY-NC (Agostinho 2018) bzw. im Abonnement (Branco 2016). Franchini 2011: 16 und 12 Personen, keine freie Lizenz.",
+   "urteil_gruppe_b_bisher": "nutzungsstatus_ungeklaert",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Das Paket will die Zusammenlegung mit judogi_chin_up_hold aussetzen, weil die App mit gestreckten Armen messe; die App schreibt aber gebeugte Arme vor. Protokoll und App stimmen im Kern überein, die Werte bleiben wegen Lizenz und Gruppengröße gesperrt. Unser Vermerk zu Franchini 2011 ist überholt: Original gelesen, beide Gruppenwerte stehen dort.",
+   "fehler_im_paket": [
+    {
+     "stelle": "grenze und aktion",
+     "paket_sagt": "KYDON beschreibe den Hang mit gestreckten Armen, darum Zusammenlegung aussetzen",
+     "original_sagt": "Die App verlangt gebeugte Ellenbogen und das Kinn über den Händen; der Versuch endet, wenn sich die Arme strecken. Das gilt auch in dem Codestand, auf den das Paket selbst verlinkt.",
+     "fundstelle": "src/data/testCatalogExtended.ts, slug gi_grip_hang, summary und instructions (heute und Stand aac2f64)"
+    }
+   ],
+   "wir_weiter": "Vermerk in docs/referenzlizenzen.md Z. 73 und src/data/referencesWithdrawn.ts (franchini-gi) VERWORFEN: «Original nicht gelesen», «Nationalmannschaft nur in einer Übersicht» und «Regionalliga unbelegt» treffen nicht mehr zu. Das Original (Arch Budo 2011;7(1):1–4) ist gelesen, Tabelle 1 auf S. 3 enthält beide Gruppen. Vorschlag für den neuen Grund: «Original gelesen; 16 und 12 Männer, Alter nicht angegeben, keine freie Lizenz». Rücknahme bleibt. Ob die früher geführten Zahlen mit Tabelle 1 übereinstimmen, ist nicht geprüft (sie stehen nicht mehr im Rücknahmeeintrag). Weiter: docs/bildauftrag.md Z. 149 beschreibt noch den alten Ablauf mit gestreckten Armen, vermutlich der Ursprung des Irrtums. Unsere Papiere widersprechen sich zur Zusammenlegung (EINBAULISTE.md dafür, ENTSCHEIDUNGEN-OFFEN.md Nr. 3 empfiehlt getrennt): Entscheid des Nutzers.",
+   "lesungen_einig": true
+  },
+  {
+   "test": "grip_hang_time",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Tests and procedures for measuring endurance, strength, and power in climbing: a mini-review",
+     "autoren": "Stien u. a.",
+     "jahr": 2022,
+     "doi": "10.3389/fspor.2022.847447",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8931302/",
+     "gelesen": "voll",
+     "population": "Kletterer (Übersicht)",
+     "n": "je Primärstudie",
+     "kennzahl": "Zuverlässigkeit, Zusammenhänge",
+     "protokollvergleich": "nein: Kletterleisten bzw. gebeugte Arme statt Stangenhang mit gestreckten Armen",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "PMC-Lizenztext; Crossref"
+    },
+    {
+     "titel": "Extended arm hang test",
+     "autoren": "Topend Sports (Webseite)",
+     "jahr": null,
+     "doi": null,
+     "url": "https://www.topendsports.com/testing/tests/extended-arm-hang.htm",
+     "gelesen": "voll",
+     "population": "keine",
+     "n": "keine",
+     "kennzahl": "Ablaufbeschreibung; der Betreiber schreibt selbst, keine Normtabelle zu kennen",
+     "protokollvergleich": "ja im Kern (App ohne Zeitdeckel und ohne Griffrichtung)",
+     "lizenz": "ungeklärt (kommerzielle Webseite, keine freie Lizenz gesehen)",
+     "lizenz_fundstelle": "Seite selbst"
+    }
+   ],
+   "einstufung_paketquelle": "nur_methode",
+   "blockiert_grund_paketquelle": null,
+   "einstufung_gesamt": "nur_methode",
+   "blockiert_grund_gesamt": null,
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Die Kletterübersicht behandelt Beugehang und Fingerleisten, die Webseite beschreibt den Streckhang und nennt selbst keine Normtabelle. Unser Urteil bleibt.",
+   "fehler_im_paket": [
+    {
+     "stelle": "rechte",
+     "paket_sagt": "Rechte für beide Quellen offen",
+     "original_sagt": "Falsch nur für die Kletterübersicht: Sie steht unter CC BY 4.0. Für die Webseite ist die Angabe nicht falsch.",
+     "fundstelle": "PMC8931302, Lizenzblock; Crossref 10.3389/fspor.2022.847447"
+    }
+   ],
+   "wir_weiter": "Drei weitere freie Quellen geprüft (gedeckelt und gemischt, zu klein, in Wahrheit Beugehang); Ergebnis gleich.",
+   "lesungen_einig": true
+  },
+  {
+   "test": "rope_climb",
+   "verhaeltnis": "gleiche_quelle",
+   "quellen": [
+    {
+     "titel": "Five-meter rope-climbing: a commando-specific power test of the upper limbs",
+     "autoren": "Dhahbi u. a.",
+     "jahr": 2015,
+     "doi": "10.1123/ijspp.2014-0334",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25392939/",
+     "gelesen": "abstract",
+     "population": "Anti-Terror-Kommandosoldaten",
+     "n": "21",
+     "kennzahl": "Validität, Test-Retest",
+     "protokollvergleich": "nein: Einzelaufstieg auf Zeit statt maximale Aufstiege in 5 min",
+     "lizenz": "keine offene Lizenz (closed)",
+     "lizenz_fundstelle": "OpenAlex OA closed; Crossref ohne Lizenz"
+    }
+   ],
+   "einstufung_paketquelle": "nur_methode",
+   "blockiert_grund_paketquelle": null,
+   "einstufung_gesamt": "nur_methode",
+   "blockiert_grund_gesamt": null,
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Das Abstract liefert Gültigkeit und Wiederholbarkeit, keine Gruppenwerte; deshalb nur_methode statt blockiert. Gemessen wird ein einzelner Aufstieg auf Zeit an 21 Soldaten, nicht die Zahl der Aufstiege in 5 Minuten.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Zusätzlich zwei weitere Arbeiten zum Einzelaufstieg geprüft; die 5-m-Variante bewusst nicht als Alternativtest geführt (andere Leistungsdimension).",
+   "lesungen_einig": false
+  },
+  {
+   "test": "overhead_press_1rm",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Weightlifting overhead pressing derivatives: a review of the literature",
+     "autoren": "Soriano u. a.",
+     "jahr": 2019,
+     "doi": "10.1007/s40279-019-01096-8",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6548056/",
+     "gelesen": "teilweise",
+     "population": "keine eigene Stichprobe",
+     "n": "13 Arbeiten",
+     "kennzahl": "Kinetik, Technik",
+     "protokollvergleich": "nein: Varianten mit Beineinsatz; strenges Drücken nicht normiert",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "PMC-Lizenztext; Crossref"
+    },
+    {
+     "titel": "Test-retest reliability of the one-repetition maximum (1RM) strength assessment: a systematic review",
+     "autoren": "Grgic u. a.",
+     "jahr": 2020,
+     "doi": "10.1186/s40798-020-00260-z",
+     "url": "https://doi.org/10.1186/s40798-020-00260-z",
+     "gelesen": "teilweise",
+     "population": "gemischt",
+     "n": "32 Studien",
+     "kennzahl": "ICC, CV",
+     "protokollvergleich": "nein: keine eigene Vorschrift; verschiedene Übungen",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "Crossref; Europe PMC"
+    }
+   ],
+   "einstufung_paketquelle": "nur_methode",
+   "blockiert_grund_paketquelle": null,
+   "einstufung_gesamt": "blockiert",
+   "blockiert_grund_gesamt": "Die einzige passende Gruppenquelle (unsere: 10.1177/17479541211020452) ist CC BY-NC-ND und nur als Abstract gelesen.",
+   "urteil_gruppe_b_bisher": "quelle_gefunden_nicht_ausreichend_geprueft",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Beide Übersichten liefern Methode, keine Vergleichswerte für das strikte Drücken im Stand. Unser Urteil bleibt.",
+   "fehler_im_paket": [
+    {
+     "stelle": "rechte",
+     "paket_sagt": "Rechte für die Weiterverwendung offen",
+     "original_sagt": "Beide verlinkten Übersichten stehen unter CC BY 4.0",
+     "fundstelle": "PMC6548056 und PMC7367986, jeweils Lizenzblock; Crossref zu beiden DOI"
+    }
+   ],
+   "wir_weiter": "Kennt die einzige passende 1RM-Studie zum Drücken im Stand (61 Männer, 21 Frauen); das Paket nennt sie nicht.",
+   "lesungen_einig": true
+  },
+  {
+   "test": "clean_1rm",
+   "verhaeltnis": "gleiche_quelle",
+   "quellen": [
+    {
+     "titel": "Reliability of maximal back squat and power clean performances in inexperienced athletes",
+     "autoren": "Comfort, McMahon",
+     "jahr": 2015,
+     "doi": "10.1519/JSC.0000000000000815",
+     "url": "https://doi.org/10.1519/JSC.0000000000000815",
+     "gelesen": "abstract",
+     "population": "wenig erfahrene College-Sportler",
+     "n": "32 Männer, 12 Frauen",
+     "kennzahl": "Test-Retest",
+     "protokollvergleich": "nein: Power Clean statt Umsetzen ohne Vorgabe der Fangtiefe",
+     "lizenz": "keine offene Lizenz (closed)",
+     "lizenz_fundstelle": "OpenAlex OA closed"
+    },
+    {
+     "titel": "Test-retest reliability of the one-repetition maximum (1RM) strength assessment: a systematic review",
+     "autoren": "Grgic u. a.",
+     "jahr": 2020,
+     "doi": "10.1186/s40798-020-00260-z",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7367986/",
+     "gelesen": "teilweise",
+     "population": "gemischt",
+     "n": "32 Studien",
+     "kennzahl": "ICC, CV",
+     "protokollvergleich": "nein: keine eigene Vorschrift; verschiedene Übungen",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "Crossref; Europe PMC"
+    }
+   ],
+   "einstufung_paketquelle": "nur_methode",
+   "blockiert_grund_paketquelle": null,
+   "einstufung_gesamt": "nur_methode",
+   "blockiert_grund_gesamt": null,
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Comfort und McMahon messen den Power Clean; das Abstract nennt nur Mittel über beide Geschlechter und die Wiederholbarkeit, nutzbar ist also nur die Methode. Der behauptete Paketfehler wird verworfen: «Nutzungsrechte offen» trifft für die Hauptquelle zu; unvollständig ist nur, dass die zweite Adresse (PMC7367986) unter CC BY 4.0 steht.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Koreanische Kader geprüft und wegen innerer Widersprüche gesperrt; weitere Wiederholbarkeitsstudie an Jugendlichen.",
+   "lesungen_einig": false
+  },
+  {
+   "test": "whole_body_isometric_force",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "A review of the reliability of biomechanical variables produced during the isometric mid-thigh pull and isometric squat and the reporting of normative data",
+     "autoren": "Brady u. a.",
+     "jahr": 2018,
+     "doi": "10.1080/14763141.2018.1452968",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29781788/",
+     "gelesen": "abstract",
+     "population": "gemischt",
+     "n": "Übersicht",
+     "kennzahl": "Zuverlässigkeit, berichtete Normen",
+     "protokollvergleich": "unklar: App legt Gerät/Position nicht fest; Protokolle uneinheitlich",
+     "lizenz": "keine offene Lizenz (closed)",
+     "lizenz_fundstelle": "OpenAlex OA closed"
+    }
+   ],
+   "einstufung_paketquelle": "blockiert",
+   "blockiert_grund_paketquelle": "Übersicht im Verlag ohne freie Lizenz; berichtete Normen nicht gelesen.",
+   "einstufung_gesamt": "nur_methode",
+   "blockiert_grund_gesamt": null,
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Die Übersicht berichtet laut Abstract auch Normdaten, der Volltext ist aber nicht frei. Unabhängig davon ist nichts zuordenbar, solange die App weder Position noch Gerät festlegt.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Freie Quellen zum isometrischen Zug auf mittlerer Oberschenkelhöhe geprüft und auf den eigenen Katalogtest isometric_mid_thigh_pull verwiesen.",
+   "lesungen_einig": false
+  },
+  {
+   "test": "bear_complex",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Bear Complex (Benchmark-WOD)",
+     "autoren": "WODwell",
+     "jahr": null,
+     "doi": null,
+     "url": "https://wodwell.com/wod/bear-complex/",
+     "gelesen": "teilweise",
+     "population": "keine",
+     "n": "keine",
+     "kennzahl": "Formatbeschreibung",
+     "protokollvergleich": "ja im Ablauf (Pausenvorgabe auf der Seite nicht gesehen)",
+     "lizenz": "urheberrechtlich geschützt, keine freie Lizenz",
+     "lizenz_fundstelle": "Seitenfuß; Meta-Beschreibung"
+    }
+   ],
+   "einstufung_paketquelle": "nur_methode",
+   "blockiert_grund_paketquelle": null,
+   "einstufung_gesamt": "nur_methode",
+   "blockiert_grund_gesamt": null,
+   "urteil_gruppe_b_bisher": "keine_quelle_gefunden",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Die Seite belegt nur das Format, keine Vergleichswerte. Unser Befund «keine Quelle» bleibt.",
+   "fehler_im_paket": [
+    {
+     "stelle": "grenze (daraus folgend aktion)",
+     "paket_sagt": "KYDON werte eine einzelne Abfolge, daher andere Belastungsdauer",
+     "original_sagt": "Die App beschreibt selbst 5 Runden zu 7 Wiederholungen ohne Unterbrechung und wertet die schwerste vollständige Runde, also dasselbe Format wie die Webseite. Das gilt auch in dem vom Paket verlinkten Codestand.",
+     "fundstelle": "src/data/testCatalog.ts, slug bear_complex, summary (heute und Stand aac2f64); wodwell.com/wod/bear-complex, Seitenbeschreibung in den Metadaten"
+    }
+   ],
+   "wir_weiter": "Gegensuche nach Normen und Wiederholbarkeit dokumentiert, ohne Fund.",
+   "lesungen_einig": true
+  },
+  {
+   "test": "critical_speed_run",
+   "verhaeltnis": "gleiche_quelle",
+   "quellen": [
+    {
+     "titel": "Field-based tests for determining critical speed among runners and its practical application: a systematic review",
+     "autoren": "Lipková u. a.",
+     "jahr": 2025,
+     "doi": "10.3389/fspor.2025.1520914",
+     "url": "https://doi.org/10.3389/fspor.2025.1520914",
+     "gelesen": "teilweise (Tab. 2 und 3, Methodentext)",
+     "population": "Freizeit- bis Leistungsläufer, Studierende, Triathleten",
+     "n": "19 Studien, 285 Personen ohne den grossen Trainingsdatensatz; Laufstudien je 7–34",
+     "kennzahl": "Critical Speed je Einzelstudie (Mittel ± SD), Tab. 3",
+     "protokollvergleich": "Übersicht, kein eigenes Protokoll. 1200/2400/3600 m kommen in mehreren Einzelstudien vor, sonst andere Strecken und Pausen.",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "Crossref und Lizenzblock PMC11933073 (beide Lesungen)"
+    }
+   ],
+   "einstufung_paketquelle": "nur_einordnung",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": "Nur für die protokollnahen Arbeiten mit n über 30: Follador 2020 (42) und Barbosa 2025 (43) sind geschlossen und nur als Abstract gelesen.",
+   "urteil_gruppe_b_bisher": "quelle_gefunden_nicht_ausreichend_geprueft",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Die Übersicht führt in Tab. 3 doch Werte je Studie; insoweit gilt die Zweitlesung. Die Studien mit den Strecken der App haben höchstens 14 Personen, die beiden mit 34 sind gemischt und nutzen 400/2000 m. Kein Fremdvergleich, Urteil bleibt.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Zwei protokollnahe Arbeiten (nur Abstract) und grosse Trainingsdatensätze eingeordnet.",
+   "lesungen_einig": false
+  },
+  {
+   "test": "run_3min_all_out",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Reliability and validity of the 3-min all-out running test",
+     "autoren": "Aguiar u. a.",
+     "jahr": 2018,
+     "doi": "10.1016/j.rbce.2018.02.003",
+     "url": "https://www.scielo.br/j/rbce/a/DW4wcxJjL3Yp8TD7r8fZ3gv/?lang=en",
+     "gelesen": "teilweise",
+     "population": "männliche Studierende, 26 ± 5 Jahre",
+     "n": "7",
+     "kennzahl": "Critical Speed und D′, Wiederholbarkeit, Gültigkeit gegen Zeitläufe",
+     "protokollvergleich": "Im Kern wie die App (3 min maximal, ohne Zeitansage). Abweichend: 200-m-Bahn, Zwischenzeiten von Hand alle 20 m, Gewöhnungsversuch.",
+     "lizenz": "CC BY-NC-ND",
+     "lizenz_fundstelle": "Lizenzsatz am Ende des Artikels; Crossref: CC BY-NC-ND 4.0"
+    },
+    {
+     "titel": "Field-based tests for determining critical speed among runners and its practical application: a systematic review",
+     "autoren": "Lipková u. a.",
+     "jahr": 2025,
+     "doi": "10.3389/fspor.2025.1520914",
+     "url": "https://doi.org/10.3389/fspor.2025.1520914",
+     "gelesen": "teilweise (Tab. 2 und 3, Methodentext)",
+     "population": "kleine Läufer- und Aktivengruppen",
+     "n": "3-min-Studien unter 30 Personen",
+     "kennzahl": "Critical Speed je Einzelstudie (Mittel ± SD), Tab. 3",
+     "protokollvergleich": "Enthält Einzelstudien zum 3-min-Test; Kennwert dort meist aus den letzten 20–30 s, Erfassung verschieden.",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "Crossref und Lizenzblock PMC11933073 (beide Lesungen)"
+    }
+   ],
+   "einstufung_paketquelle": "nur_einordnung",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": "Aguiar für sich ist blockiert (NC-ND). Die Normarbeiten Kramer 2018 und 2020 sind geschlossen und nur als Abstract gelesen.",
+   "urteil_gruppe_b_bisher": "quelle_gefunden_nicht_ausreichend_geprueft",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Aguiar ist neu, hat aber nur 7 Personen und eine Lizenz ohne Bearbeitung und gewerbliche Nutzung. Auch die freie Übersicht enthält zum 3-min-Test nur kleine Gruppen. Urteil bleibt.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Zwei Normarbeiten (geschlossen) und freie Arbeiten mit 25 und 26 Personen.",
+   "lesungen_einig": false
+  },
+  {
+   "test": "run_5min_mas",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "A 5-min running field test as a measurement of maximal aerobic velocity",
+     "autoren": "Berthon u. a.",
+     "jahr": 1997,
+     "doi": "10.1007/s004210050153",
+     "url": "https://doi.org/10.1007/s004210050153",
+     "gelesen": "abstract",
+     "population": "Männer unterschiedlicher Fitness",
+     "n": "48 (eine gemischte Gruppe)",
+     "kennzahl": "maximale aerobe Geschwindigkeit, Vergleich mit Laufband",
+     "protokollvergleich": "5-min-Feldlauf wie die App; Einteilung und Messgenauigkeit im Abstract nicht genannt",
+     "lizenz": "keine freie Lizenz",
+     "lizenz_fundstelle": "Crossref (nur TDM), Europe PMC ohne Lizenz"
+    },
+    {
+     "titel": "Maximal aerobic velocity measured by the 5-min running field test on two different fitness level groups",
+     "autoren": "Berthon u. a.",
+     "jahr": 1997,
+     "doi": "10.1076/apab.105.7.633.11394",
+     "url": "https://doi.org/10.1076/apab.105.7.633.11394",
+     "gelesen": "abstract",
+     "population": "subelitäre Läufer; Sportler anderer Disziplinen",
+     "n": "18 und 23",
+     "kennzahl": "maximale aerobe Geschwindigkeit, geschätzte VO2max",
+     "protokollvergleich": "5-min-Feldlauf; Einzelheiten im Abstract nicht genannt",
+     "lizenz": "keine freie Lizenz",
+     "lizenz_fundstelle": "Europe PMC ohne Lizenz"
+    }
+   ],
+   "einstufung_paketquelle": "blockiert",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": "Beide Berthon-Arbeiten sowie Samardzija 1988 und Dabonneville 2003 sind nicht frei; frei ist nur Bennett 2024 mit 20 Personen.",
+   "urteil_gruppe_b_bisher": "quelle_gefunden_nicht_ausreichend_geprueft",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Die zweite Berthon-Arbeit fehlte uns, bringt aber nur Gruppen unter 30 und ist geschlossen. Beide Arbeiten nennen Gruppenwerte, die wir nicht übernehmen dürfen. Urteil bleibt.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Samardzija 1988 (Perzentile, 386 Studierende, nicht im Volltext) und Dabonneville 2003 als Fundstellen.",
+   "lesungen_einig": true
+  },
+  {
+   "test": "bronco_shuttle_1200m",
+   "verhaeltnis": "widersprechendes_urteil",
+   "quellen": [
+    {
+     "titel": "A 10-year analysis of the Bronco fitness test in male and female Super Rugby athletes: The effect of sex and positional group",
+     "autoren": "Weakley u. a.",
+     "jahr": 2026,
+     "doi": "10.1519/JSC.0000000000005381",
+     "url": "https://repository.mmu.ac.uk/articles/journal_contribution/A_10-year_analysis_of_the_bronco_fitness_test_in_male_and_female_super_rugby_athletes_The_effect_of_sex_and_positional_group/32550861",
+     "gelesen": "voll (Autorenmanuskript)",
+     "population": "Super-Rugby-Spieler und -Spielerinnen, nationaler Verband, Messungen 2015–2025",
+     "n": "462 Personen (303 m, 159 w), 1668 Messungen. Personen je Position: Männer 80/36/56/43/31/57; Frauen 35/22/34/21/16/31 (Front Row, 2nd Row, Back Row, Halves, Centre, Back 3)",
+     "kennzahl": "geschätzte Randmittel ± SE (Tab. 1), Perzentile p10–p90 aus dem Modell (Tab. 4 und 5)",
+     "protokollvergleich": "Gleich: 5 × 20-40-60 m, 1200 m ohne Pause, auf Zeit. In der Quelle festgelegt, in der App offen: Rasen im Freien, Rugbyschuhe, Aufwärmen rund 20 min, 3-s-Countdown und Pfiff, Helfer prüfen an jeder Linie den Fusskontakt. Zeitnahme: Quelle Start auf Pfiff, Gesamtzeit in min:s, Messgerät im Methodenteil nicht genannt (Stoppuhr nur in der Einleitung als übliche Ausrüstung); App misst ab der ersten Bewegung.",
+     "lizenz": "CC BY 4.0 nur für das angenommene Autorenmanuskript; Zeitschriftenfassung ohne freie Lizenz",
+     "lizenz_fundstelle": "Repositorium (figshare-API, Artikel 32550861): Lizenzfeld und Zusatzangabe; im PDF selbst kein Lizenzvermerk"
+    },
+    {
+     "titel": "Monitoring and evaluating fitness levels",
+     "autoren": "World Rugby",
+     "jahr": 0,
+     "doi": null,
+     "url": "https://passport.world.rugby/conditioning-for-rugby/advanced-conditioning-for-female-rugby-players/conditioning/monitoring-and-evaluating-fitness-levels/",
+     "gelesen": "teilweise (Abschnitt Bronco)",
+     "population": "Kursmaterial für Spielerinnen",
+     "n": "keine",
+     "kennzahl": "Ablaufbeschreibung",
+     "protokollvergleich": "Gleiche Streckenfolge mit 180-Grad-Wenden; Untergrund, Start und Linienkontakt nicht festgelegt",
+     "lizenz": "alle Rechte vorbehalten, nur private Nutzung",
+     "lizenz_fundstelle": "Nutzungsbedingungen (von beiden Lesungen gelesen, hier nicht erneut)"
+    }
+   ],
+   "einstufung_paketquelle": "eigene_variante",
+   "einstufung_gesamt": "eigene_variante",
+   "blockiert_grund": null,
+   "urteil_gruppe_b_bisher": "zusaetzliche_testvariante_moeglich",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "«Direkt» trägt nicht: Untergrund, Schuhe, Startsignal, Linienkontakt und Beginn der Zeitnahme sind in der App offen oder anders, und bei den Frauen liegen drei von sechs Gruppen unter 30 Personen. Die Perzentile sind Modellwerte: alle zwölf Zeilen lassen sich bis auf Rundung (unter 1 s) als Normalverteilung um das Modellmittel nachrechnen. Lizenz und Tabellen passen; alle 63 Perzentilwerte unserer CSV stimmen mit Tab. 4 und 5 überein.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Frei lizenziertes Manuskript voll gelesen, Perzentile und Mittel je Position geführt. Ergänzen: Auflage «Zeit ab Startsignal» in der Variante; in den CSV steht nur die DOI der nicht freien Zeitschriftenfassung, die Repositoriumsadresse als eigentliche Wertquelle nachtragen.",
+   "lesungen_einig": false
+  },
+  {
+   "test": "vt1_talk_test",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Application and measurement properties of the talk test in cardiopulmonary patients: a systematic review",
+     "autoren": "Vieira u. a.",
+     "jahr": 2022,
+     "doi": "10.31083/j.rcm2307225",
+     "url": "https://doi.org/10.31083/j.rcm2307225",
+     "gelesen": "voll",
+     "population": "Herzkranke, wenige mit Lungenkrankheit",
+     "n": "10 Studien; 414 Personen laut Abstract, 426 laut Ergebnisteil",
+     "kennzahl": "Gültigkeit und Verlässlichkeit der Sprechstufen",
+     "protokollvergleich": "Meist Radergometer, 1-min-Stufen, 30-Wörter-Text; Antwort ja, unsicher, nein. Die App nimmt die erste nicht mehr mühelose Stufe, das entspricht am ehesten der unsicheren Stufe, und erfasst Lauftempo.",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "Crossref; Lizenztext PMC11266803 (beide Lesungen)"
+    },
+    {
+     "titel": "Consistency of the talk test for exercise prescription",
+     "autoren": "Persinger u. a.",
+     "jahr": 2004,
+     "doi": null,
+     "url": "https://europepmc.org/search?query=TITLE%3A%22Consistency%20of%20the%20talk%20test%20for%20exercise%20prescription%22",
+     "gelesen": "abstract",
+     "population": "Gesunde",
+     "n": "16",
+     "kennzahl": "Sprechstufen gegen ventilatorische Schwelle, Laufband und Rad",
+     "protokollvergleich": "unsichere Stufe = Stufe der App; laut Abstract kein signifikanter Unterschied zur Schwelle",
+     "lizenz": "keine freie Lizenz angegeben",
+     "lizenz_fundstelle": "Europe PMC ohne Lizenz"
+    },
+    {
+     "titel": "Relationship between the talk test and ventilatory thresholds in well-trained cyclists",
+     "autoren": "Rodríguez-Marroyo u. a.",
+     "jahr": 2013,
+     "doi": "10.1519/jsc.0b013e3182736af3",
+     "url": "https://doi.org/10.1519/jsc.0b013e3182736af3",
+     "gelesen": "abstract",
+     "population": "hoch trainierte Radfahrer",
+     "n": "18",
+     "kennzahl": "erste nicht mehr bequeme Stufe gegen erste Schwelle",
+     "protokollvergleich": "Stufe wie in der App definiert, aber Rad; kein signifikanter Unterschied",
+     "lizenz": "keine freie Lizenz angegeben",
+     "lizenz_fundstelle": "Europe PMC ohne Lizenz"
+    },
+    {
+     "titel": "The Talk Test and its relationship with the ventilatory and lactate thresholds",
+     "autoren": "Quinn, Coons",
+     "jahr": 2011,
+     "doi": "10.1080/02640414.2011.585165",
+     "url": "https://doi.org/10.1080/02640414.2011.585165",
+     "gelesen": "abstract",
+     "population": "18–35 Jahre",
+     "n": "15",
+     "kennzahl": "Sprechstufen gegen ventilatorische und Laktatschwelle",
+     "protokollvergleich": "Laufband; alle Sprechstufen lagen über der ventilatorischen Schwelle: Gegenbefund",
+     "lizenz": "keine freie Lizenz",
+     "lizenz_fundstelle": "Europe PMC ohne Lizenz"
+    },
+    {
+     "titel": "Validity of the Talk Test as a Method to Estimate Ventilatory Threshold and Guide Exercise Intensity in Cardiac Patients",
+     "autoren": "Sorensen u. a.",
+     "jahr": 2020,
+     "doi": "10.1097/hcr.0000000000000506",
+     "url": "https://doi.org/10.1097/hcr.0000000000000506",
+     "gelesen": "abstract",
+     "population": "Herzkranke",
+     "n": "20",
+     "kennzahl": "Sprechstufen gegen ventilatorische Schwelle",
+     "protokollvergleich": "Rad; unsichere Stufe im Mittel gleich, aber weite Übereinstimmungsgrenzen je Person",
+     "lizenz": "keine freie Lizenz angegeben",
+     "lizenz_fundstelle": "Europe PMC ohne Lizenz"
+    }
+   ],
+   "einstufung_paketquelle": "nur_methode",
+   "einstufung_gesamt": "nur_methode",
+   "blockiert_grund": null,
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Vieira klärt «nahe VT1» nicht: Kranke statt Sportler, Gültigkeit nur in vier Studien geprüft, deren strukturelle Gültigkeit als zweifelhaft oder unzureichend bewertet ist, und der Verweis auf Gesunde stützt sich auf eine fremde Arbeit (Persinger 2004). Die Übersicht stützt aber die Richtung: letzte bequeme und unsichere Stufe liegen dort an oder unter VT1. Für Gesunde stützen Persinger und Rodríguez-Marroyo die Stufe der App im Gruppenmittel, Quinn widerspricht; der Punkt bleibt «ungefähr und strittig».",
+   "fehler_im_paket": [],
+   "wir_weiter": "Gegenbefund Quinn war bekannt. Vorschlag für den App-Text: «liegt im Gruppenmittel oft in der Nähe der ersten ventilatorischen Schwelle; bei einzelnen Personen kann sie deutlich abweichen». Persinger 2004 und Rodríguez-Marroyo 2013 als Fundstellen aufnehmen; Rechtslage erlaubt nur den Verweis.",
+   "lesungen_einig": false
+  },
+  {
+   "test": "ftp_20min",
+   "verhaeltnis": "gleiche_quelle",
+   "quellen": [
+    {
+     "titel": "Reliability of the functional threshold power in competitive cyclists",
+     "autoren": "Borszcz u. a.",
+     "jahr": 2020,
+     "doi": "10.1055/a-1018-1965",
+     "url": "https://doi.org/10.1055/a-1018-1965",
+     "gelesen": "abstract",
+     "population": "trainierte Radfahrer",
+     "n": "25",
+     "kennzahl": "Wiederholbarkeit (CV, ICC)",
+     "protokollvergleich": "20 min und 95 % wie die App; Aufwärmen anders: 45 min mit 5-min-Zeitfahren statt 20 min mit Antritten",
+     "lizenz": "ungeklärt, keine Lizenz angegeben",
+     "lizenz_fundstelle": "Crossref und Europe PMC ohne Lizenz"
+    }
+   ],
+   "einstufung_paketquelle": "nur_methode",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": null,
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Die Lesungen unterscheiden sich nur in der Gewichtung des Aufwärmens; es ist anders und beeinflusst die Vorermüdung. Die Paketquelle belegt nur Wiederholbarkeit. Unsere übrigen Quellen sind Renn- und Trainingsbestwerte oder passen nicht zum Protokoll.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Leistungsprofile von Profis als Renndaten erkannt und nicht als Norm verwendet.",
+   "lesungen_einig": false
+  },
+  {
+   "test": "ramp_test_bike",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Effect of protocol on peak power output in continuous incremental cycle exercise tests",
+     "autoren": "Luttikholt, Jones",
+     "jahr": 2022,
+     "doi": "10.1007/s00421-021-04880-5",
+     "url": "https://doi.org/10.1007/s00421-021-04880-5",
+     "gelesen": "abstract",
+     "population": "Modellrechnung, geprüft an Literaturdaten",
+     "n": "keine eigene Gruppe",
+     "kennzahl": "Unterschied der Spitzenleistung zwischen 36 Stufenschemata",
+     "protokollvergleich": "1-min-Stufen eingeschlossen; keine eigene Messung",
+     "lizenz": "keine freie Lizenz",
+     "lizenz_fundstelle": "Europe PMC ohne Lizenz; Crossref nur TDM"
+    },
+    {
+     "titel": "Effects of step duration in incremental ramp protocols on peak power and maximal oxygen consumption",
+     "autoren": "Adami u. a.",
+     "jahr": 2013,
+     "doi": "10.1007/s00421-013-2705-9",
+     "url": "https://doi.org/10.1007/s00421-013-2705-9",
+     "gelesen": "abstract",
+     "population": "Männer",
+     "n": "16",
+     "kennzahl": "Spitzenleistung je Stufendauer",
+     "protokollvergleich": "60-s-Stufe mit 25 W ist eines von sechs Protokollen",
+     "lizenz": "keine freie Lizenz",
+     "lizenz_fundstelle": "Europe PMC ohne Lizenz; Crossref nur TDM"
+    }
+   ],
+   "einstufung_paketquelle": "nur_methode",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": null,
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Adami ist neu und belegt, dass längere Stufen eine niedrigere Spitzenleistung ergeben. Kein Gruppenvergleich möglich, Urteil bleibt.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Grosse Referenzdaten geprüft (Pesova 2024 frei, aber anderes Stufenschema und nicht zugleich nach Alter und Geschlecht).",
+   "lesungen_einig": true
+  },
+  {
+   "test": "lactate_step_test",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Effects of stage duration in incremental running tests on physiological variables",
+     "autoren": "Kuipers u. a.",
+     "jahr": 2003,
+     "doi": "10.1055/s-2003-42020",
+     "url": "https://doi.org/10.1055/s-2003-42020",
+     "gelesen": "abstract",
+     "population": "gut trainierte Läufer",
+     "n": "8",
+     "kennzahl": "Tempo bei 4 mmol/l je Stufendauer",
+     "protokollvergleich": "3-min-Stufe im Bereich der App, 1 und 6 min nicht",
+     "lizenz": "keine freie Lizenz",
+     "lizenz_fundstelle": "Europe PMC ohne Lizenz"
+    },
+    {
+     "titel": "Changes in blood lactate concentrations during different treadmill exercise test protocols",
+     "autoren": "Prettin u. a.",
+     "jahr": 2011,
+     "doi": null,
+     "url": "https://pubmed.ncbi.nlm.nih.gov/21681150/",
+     "gelesen": "abstract",
+     "population": "Langstreckenläufer",
+     "n": "19",
+     "kennzahl": "Schwellentempo je Protokoll",
+     "protokollvergleich": "3- und 5-min-Stufen wie die App, Steigerung 2 km/h",
+     "lizenz": "ungeklärt",
+     "lizenz_fundstelle": "Europe PMC ohne Lizenz, keine DOI"
+    }
+   ],
+   "einstufung_paketquelle": "nur_methode",
+   "einstufung_gesamt": "eigene_variante",
+   "blockiert_grund": "Prettin für sich ist blockiert (Lizenz ungeklärt) und mit 19 Personen zu klein.",
+   "urteil_gruppe_b_bisher": "zusaetzliche_testvariante_moeglich",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Beide Arbeiten sind neu, klein und nicht frei; sie belegen, dass die Stufendauer das Schwellentempo verschiebt. Die Angaben des Pakets zu Kuipers stimmen mit dem Abstract. Die Einstufung als eigene Variante stammt nur aus unseren Quellen.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Drei frei lizenzierte Varianten mit Gruppenwerten (Schwesig 2019, Ji 2023, Fiedler 2025).",
+   "lesungen_einig": true
+  },
+  {
+   "test": "critical_power_test",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Power profiling and the power-duration relationship in cycling: a narrative review",
+     "autoren": "Leo u. a.",
+     "jahr": 2022,
+     "doi": "10.1007/s00421-021-04833-y",
+     "url": "https://doi.org/10.1007/s00421-021-04833-y",
+     "gelesen": "teilweise (Abschnitte zu Modell und Empfehlungen)",
+     "population": "Übersicht",
+     "n": "keine",
+     "kennzahl": "Methodik",
+     "protokollvergleich": "Mindestens drei Belastungen zwischen 2 und 15 min empfohlen; 3, 7 und 12 min der App liegen darin",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "Lizenztext im Artikel (PMC8783871)"
+    },
+    {
+     "titel": "The 'Critical Power' concept: applications to sports performance with a focus on intermittent high-intensity exercise",
+     "autoren": "Jones, Vanhatalo",
+     "jahr": 2017,
+     "doi": "10.1007/s40279-017-0688-0",
+     "url": "https://doi.org/10.1007/s40279-017-0688-0",
+     "gelesen": "nicht erneut (beide Lesungen einig)",
+     "population": "Übersicht",
+     "n": "keine",
+     "kennzahl": "Konzept",
+     "protokollvergleich": "kein Testprotokoll",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "PMC5371646 und Crossref (beide Lesungen)"
+    }
+   ],
+   "einstufung_paketquelle": "nur_methode",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": null,
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Zwei neue freie Übersichten ohne Normwerte. Leo belegt am Original, dass zwei Belastungen immer eine perfekte Gerade ergeben und mindestens drei nötig sind; das gilt sinngemäss auch für critical_speed_run. Urteil bleibt.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Feldtest mit Gruppenwerten (Leo 2020) und Arbeit mit den Dauern der App (Karsten 2014).",
+   "lesungen_einig": true
+  },
+  {
+   "test": "submax_efficiency_bike",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "A novel submaximal cycle test to monitor fatigue and predict cycling performance",
+     "autoren": "Lamberts u. a.",
+     "jahr": 2011,
+     "doi": "10.1136/bjsm.2009.061325",
+     "url": "https://doi.org/10.1136/bjsm.2009.061325",
+     "gelesen": "abstract",
+     "population": "gut trainierte Strassenradfahrer",
+     "n": "17",
+     "kennzahl": "Wiederholbarkeit, Zusammenhang mit Leistung",
+     "protokollvergleich": "Umgekehrt zur App: Herzfrequenz vorgegeben, Leistung gemessen",
+     "lizenz": "keine freie Lizenz",
+     "lizenz_fundstelle": "Europe PMC ohne Lizenz"
+    },
+    {
+     "titel": "LSCT, a novel submaximal cycle test to monitor fatigue and predict cycling performance",
+     "autoren": "Lamberts u. a.",
+     "jahr": 2010,
+     "doi": "10.1136/bjsm.2010.078972.64",
+     "url": "https://doi.org/10.1136/bjsm.2010.078972.64",
+     "gelesen": "abstract (über Crossref)",
+     "population": "gut trainierte Strassenradfahrer",
+     "n": "17",
+     "kennzahl": "wie oben",
+     "protokollvergleich": "wie oben; drei Stufen nach Anteil der maximalen Herzfrequenz",
+     "lizenz": "keine freie Lizenz angegeben",
+     "lizenz_fundstelle": "Crossref ohne Lizenz"
+    }
+   ],
+   "einstufung_paketquelle": "nur_methode",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": null,
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Neu ist nur ein Kongressabstract zum selben Test; entgegen der Erstlesung ist er über Crossref lesbar, bringt aber nichts Zusätzliches. Urteil bleibt.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Dieselbe Kennzahl bei 19 Profis (Moreillon 2026, frei) und weitere Arbeiten zum LSCT.",
+   "lesungen_einig": false
+  },
+  {
+   "test": "repeated_sprint_bike",
+   "verhaeltnis": "gleiche_quelle",
+   "quellen": [
+    {
+     "titel": "Energy system contributions in repeated sprint tests: protocol and sex comparison",
+     "autoren": "Tortu u. a.",
+     "jahr": 2024,
+     "doi": "10.5114/jhk/175862",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11079935/",
+     "gelesen": "teilweise (Methoden, Gruppentabelle)",
+     "population": "Mannschaftssportler, rund 22 Jahre, Türkei",
+     "n": "16 m, 14 w",
+     "kennzahl": "relative Spitzen- und Mittelleistung, Leistungsabfall",
+     "protokollvergleich": "6 × 10 s mit 30 s Pause passt; Last fest 10 % Körpermasse auf Monark 894E, Start aus dem Rollen nicht beschrieben, Abfallformel anders als die App-Felder",
+     "lizenz": "CC BY 4.0",
+     "lizenz_fundstelle": "Lizenzblock im Artikel (PMC11079935)"
+    }
+   ],
+   "einstufung_paketquelle": "nur_einordnung",
+   "einstufung_gesamt": "nur_einordnung",
+   "blockiert_grund": null,
+   "urteil_gruppe_b_bisher": "quelle_vorhanden_protokoll_abweichend",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Gleiche Quelle, beide Gruppen unter 30. Paketangaben stimmen. Urteil bleibt.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Lizenz geklärt (CC BY 4.0), Verbandsprotokoll zusätzlich eingeordnet.",
+   "lesungen_einig": true
+  },
+  {
+   "test": "fv_profile_ergometer",
+   "verhaeltnis": "neue_quelle",
+   "quellen": [
+    {
+     "titel": "Force-velocity test on a stationary cycle ergometer: methodological recommendations",
+     "autoren": "Rudsits u. a.",
+     "jahr": 2018,
+     "doi": "10.1152/japplphysiol.00719.2017",
+     "url": "https://doi.org/10.1152/japplphysiol.00719.2017",
+     "gelesen": "abstract",
+     "population": "Männer, meist keine Radfahrer",
+     "n": "17",
+     "kennzahl": "Drehmoment- und Leistungsverlauf über der Kadenz",
+     "protokollvergleich": "sechs 6-s-Sprints; Polynome statt Gerade",
+     "lizenz": "ungeklärt, keine Lizenz angegeben",
+     "lizenz_fundstelle": "Crossref und Europe PMC ohne Lizenz"
+    },
+    {
+     "titel": "The measurement of maximal (anaerobic) power output on a cycle ergometer: a critical review",
+     "autoren": "Driss, Vandewalle",
+     "jahr": 2013,
+     "doi": "10.1155/2013/589361",
+     "url": "https://doi.org/10.1155/2013/589361",
+     "gelesen": "nicht erneut (beide Lesungen einig)",
+     "population": "Übersicht",
+     "n": "keine eigene Gruppe",
+     "kennzahl": "Methodik",
+     "protokollvergleich": "verschiedene Geräte und Protokolle",
+     "lizenz": "CC BY 3.0",
+     "lizenz_fundstelle": "PMC3773392 und Crossref (beide Lesungen)"
+    }
+   ],
+   "einstufung_paketquelle": "nur_methode",
+   "einstufung_gesamt": "eigene_variante",
+   "blockiert_grund": null,
+   "urteil_gruppe_b_bisher": "zusaetzliche_testvariante_moeglich",
+   "urteil_gruppe_b_neu": null,
+   "begruendung": "Keine neuen Vergleichswerte. Rudsits empfiehlt Polynome statt der linearen Beziehung; das ist ein Vorbehalt zu unserer linearen Variante, kein Grund zur Änderung. Die eigene Variante stammt nur aus unseren Quellen.",
+   "fehler_im_paket": [],
+   "wir_weiter": "Zwei freie Datensätze mit Gruppenwerten (Nikolaidis 2021 und 2018) und festgelegter Variante.",
+   "lesungen_einig": true
+  }
+ ],
+ "zusatz": []
+}
