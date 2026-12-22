@@ -94,9 +94,9 @@ test('TE-2: Labor- und Medikamentenformular behalten Getipptes bei Änderungen i
 })
 
 test('Welcher Bildschirm beim Personenwechsel neu beginnt', () => {
-  for (const pfad of ['/tests/strength_5rm', '/tagebuch', '/hrv-messung', '/plan/hantelweg', '/profil', '/trainerin']) expect(screenKeyFor(pfad, 'coach', 'a'), pfad).toBe('a')
+  for (const pfad of ['/tests/strength_5rm', '/tagebuch', '/hrv-messung', '/plan/hantelweg', '/profil/pruefmodus', '/trainerin']) expect(screenKeyFor(pfad, 'coach', 'a'), pfad).toBe('a')
   // Mehrere Personen zugleich oder Auswahl der Person: Getipptes bleibt stehen.
-  for (const pfad of ['/', '/trainer', '/trainer/gruppentest?test=grip_strength', '/trainer/testtag/7', '/profil/import']) expect(screenKeyFor(pfad, 'coach', 'a'), pfad).toBe('mehrere')
+  for (const pfad of ['/', '/trainer', '/trainer/gruppentest?test=grip_strength', '/trainer/testtag/7', '/profil', '/profil/import']) expect(screenKeyFor(pfad, 'coach', 'a'), pfad).toBe('mehrere')
   expect(screenKeyFor('/', 'solo', 'a')).toBe('a')
 })
 
