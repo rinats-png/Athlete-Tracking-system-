@@ -41,6 +41,16 @@ mit zweitem Gerät: die alten Befunde kommen überall zurück).
 FP1 legt das Abo unmittelbar in der Datenbank an, weil die Adresse `https` verlangt; das Einschalten über die Oberfläche
 und die Function `calendar-feed` sind lokal nicht geprüft.
 
+**Stand `686e7b45`, Gesundheitsschicht, ohne die Migration `20261222140000`:** G1, G2, G3, G5, G5b, G6, G6b, G7, G8 je 2 Läufe
+grün. G4 war zuerst rot, weil der Fall eine Neufassung der Einwilligungen bei jeder Löschung voraussetzte; berichtigt, grün.
+Neue Angriffe (`gesundheit-angriffe`), bisher je 1 Lauf: G10 und G10b (Uhr eine Stunde vor), G11 und G11b (drei Geräte),
+G12 (Widerruf ohne Netz, ab- und angemeldet), G13 (1103 Zeilen), G14 und G14b (alte App daneben) grün.
+
+- **G9 rot:** Wird eine ganze Person gelöscht, bleiben ihre verschlüsselten Zeilen samt Inhalt in `health_entries` stehen.
+- **G15 rot:** Zwei Befunde desselben Werts am selben Tag: der Papierkorb löscht den anderen (`LabPanel.tsx`, die Zeile sucht
+  sich ihren Eintrag über die Stelle in einer zweiten, anders sortierten Liste).
+- Abmelden auf einem Gerät meldet das Konto auf allen Geräten ab (`auth.ts`, `signOut()` ohne `scope`); nichts geht verloren.
+
 ## Stand vor den Korrekturen
 
 Aufruf (Umgebung siehe `ABGLEICH-REAL.md`):

@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test'
-import { abgleichen, abmelden, aktiver, anmelden, geraet, messen, uhrStellen, type Geraet } from './geraet'
-import { bestandSetzen, fundstellen, haltestelle, speicher } from './handgriffe'
-import { festhalten, konto, sql, type Konto } from './stack'
+import { abgleichen, abmelden, anmelden, uhrStellen } from './geraet'
+import { fundstellen, haltestelle, speicher } from './handgriffe'
+import { befund, befundLoeschen, befunde, einGeraet, laborErlaubt, laborWiderrufen, lebende, neu, neuesGeraet, schichtAbgleichen, schichtAnstossen, schichtFertig, schreibt, zeilen, zweiGeraete, offen } from './schicht'
+import { festhalten, sql } from './stack'
 
 /**
  * Die verschlüsselte Gesundheitsschicht auf zwei Geräten: Was einzeln gelöscht oder
@@ -12,126 +13,9 @@ import { festhalten, konto, sql, type Konto } from './stack'
  * Löschvermerk; eine davon sind immer die Einwilligungen selbst (`meta`).
  */
 
-const offen: Geraet[] = []
 test.afterEach(async () => {
   for (const g of offen.splice(0)) await g.context.close()
 })
-const neu = async (...args: Parameters<typeof geraet>) => {
-  const g = await geraet(...args)
-  offen.push(g)
-  return g
-}
-
-const zeilen = (k: Konto) => sql<{ entry_id: string; weg: boolean; bytes: number }>(`select entry_id, deleted_at is not null as weg, octet_length(payload) as bytes from public.health_entries where owner_id = '${k.id}' order by updated_at`)
-const lebende = (k: Konto) => zeilen(k).filter((z) => !z.weg).length
-const befunde = async (g: Geraet) => (await aktiver(g)).health.labs.map((l) => l.value).sort((x, y) => x - y)
-const laborErlaubt = async (g: Geraet) => (await aktiver(g)).health.consents.some((c) => c.category === 'lab' && c.withdrawnAt == null)
-
-async function gesundheit(g: Geraet) {
-  await g.page.goto('/gesundheit', { waitUntil: 'domcontentloaded' })
-  await expect(g.page.getByTestId('health-key')).toBeVisible({ timeout: 20_000 })
-}
-
-async function befund(g: Geraet, wert: number, tag: string) {
-  await gesundheit(g)
-  const feld = g.page.getByTestId('lab-panel')
-  await feld.getByRole('button', { name: 'Befund eintragen' }).click()
-  await feld.getByLabel('Abnahmetag').fill(tag)
-  await feld.getByLabel('Wert', { exact: true }).fill(String(wert))
-  await feld.getByRole('button', { name: 'Speichern' }).click()
-  await expect.poll(() => befunde(g)).toContain(wert)
-}
-
-/** Einen einzelnen Befund über den Papierkorb in seiner Zeile löschen. */
-async function befundLoeschen(g: Geraet, wert: number) {
-  await gesundheit(g)
-  const feld = g.page.getByTestId('lab-panel')
-  const zeile = feld.locator('li li').filter({ hasText: `${wert} ` })
-  if (!(await zeile.first().isVisible())) await feld.locator('li button').first().click()
-  await zeile.getByRole('button', { name: 'Löschen' }).click()
-  await expect.poll(() => befunde(g)).not.toContain(wert)
-}
-
-async function laborWiderrufen(g: Geraet) {
-  await gesundheit(g)
-  await g.page.getByTestId('consent-lab').getByRole('button', { name: 'Widerrufen' }).click()
-  await g.page.getByRole('button', { name: 'Widerrufen und löschen' }).click()
-  await expect.poll(() => laborErlaubt(g)).toBe(false)
-}
-
-async function schluesselAnlegen(g: Geraet): Promise<string> {
-  g.netz = true
-  await gesundheit(g)
-  await g.page.getByRole('button', { name: 'Phrase erzeugen' }).click()
-  const phrase = (await g.page.getByTestId('health-phrase').innerText()).trim()
-  await g.page.getByLabel('Ich habe die Phrase notiert und verwahrt.').check()
-  await g.page.getByRole('button', { name: 'Schlüssel anlegen' }).click()
-  await expect(g.page.getByTestId('health-key')).toContainText('Entsperrt', { timeout: 20_000 })
-  g.netz = false
-  return phrase
-}
-
-/** Den Abgleich der Schicht anstossen, wie es der Bildschirm anbietet; entsperrt vorher, wenn nötig. */
-async function schichtAnstossen(g: Geraet, phrase: string) {
-  g.netz = true
-  await gesundheit(g)
-  const feld = g.page.getByTestId('health-key')
-  const knopf = feld.getByRole('button', { name: 'Jetzt abgleichen' })
-  const eingabe = feld.getByLabel('Phrase')
-  await expect(knopf.or(eingabe)).toBeVisible({ timeout: 20_000 })
-  if (await eingabe.isVisible()) {
-    await eingabe.fill(phrase)
-    await feld.getByRole('button', { name: 'Entsperren' }).click()
-  }
-  await knopf.click()
-}
-async function schichtFertig(g: Geraet) {
-  await expect(g.page.getByTestId('health-key').getByRole('status'), 'der Abgleich der Schicht ist durchgelaufen').toContainText('hochgeladen', { timeout: 30_000 })
-  g.netz = false
-}
-async function schichtAbgleichen(g: Geraet, phrase: string) {
-  await schichtAnstossen(g, phrase)
-  await schichtFertig(g)
-}
-/** Was ein neues Gerät vom Server bekommt: das ist der Stand, den der Server wirklich trägt. */
-async function neuesGeraet(browser: Parameters<typeof geraet>[0], k: Konto, phrase: string) {
-  const g = await neu(browser, 'neues Gerät')
-  await anmelden(g, k)
-  await abgleichen(g)
-  await schichtAbgleichen(g, phrase)
-  return { befunde: await befunde(g), erlaubt: await laborErlaubt(g) }
-}
-/** Der Schreibvorgang der Schicht: davor hat das Gerät schon gelesen. */
-const schreibt = (req: { method: () => string }, url: URL) => req.method() === 'POST' && url.pathname.endsWith('/health_entries')
-
-/** Gerät 1 mit zwei Befunden (48 und 52), beide auf dem Server. */
-async function einGeraet(browser: Parameters<typeof geraet>[0], nr: string) {
-  const k = await konto(nr)
-  const eins = await neu(browser, 'Gerät 1')
-  await anmelden(eins, k)
-  await bestandSetzen(eins, { profile: { birthDate: '1990-05-01' } })
-  await messen(eins, 3000)
-  await abgleichen(eins)
-  await gesundheit(eins)
-  await eins.page.getByTestId('consent-lab').getByRole('button', { name: 'Einwilligen' }).click()
-  await befund(eins, 48, '2026-03-02')
-  await befund(eins, 52, '2026-06-02')
-  const phrase = await schluesselAnlegen(eins)
-  await schichtAbgleichen(eins, phrase)
-  expect(lebende(k), 'Ausgangslage: Einwilligungen und zwei Befunde auf dem Server').toBe(3)
-  return { k, eins, phrase }
-}
-
-/** Dazu Gerät 2 mit demselben Stand, danach ohne Netz. */
-async function zweiGeraete(browser: Parameters<typeof geraet>[0], nr: string) {
-  const { k, eins, phrase } = await einGeraet(browser, nr)
-  const zwei = await neu(browser, 'Gerät 2')
-  await anmelden(zwei, k)
-  await abgleichen(zwei)
-  await schichtAbgleichen(zwei, phrase)
-  expect(await befunde(zwei), 'Ausgangslage: Gerät 2 hat beide').toEqual([48, 52])
-  return { k, eins, zwei, phrase }
-}
 
 test('G1 einzelner Befund gelöscht: auf dem Server weg, und Gerät 2 bringt ihn nach Offline-Zeit nicht zurück', async ({ browser }) => {
   const { k, eins, zwei, phrase } = await zweiGeraete(browser, 'g1')
@@ -188,8 +72,8 @@ test('G3 Gerät 1 löscht einen Befund, Gerät 2 widerruft gleichzeitig die Einw
 
 test('G4 ein einziges Gerät: der gelöschte Befund und sein Inhalt sind auf dem Server weg', async ({ browser }) => {
   const { k, eins, phrase } = await einGeraet(browser, 'g4')
-  const inhalte = () => sql<{ payload: string }>(`select payload from public.health_entries where owner_id = '${k.id}'`).map((z) => z.payload)
-  const vorher = inhalte()
+  const inhalte = () => sql<{ entry_id: string; payload: string; weg: boolean }>(`select entry_id, payload, deleted_at is not null as weg from public.health_entries where owner_id = '${k.id}'`)
+  const vorher = new Map(inhalte().map((z) => [z.entry_id, z.payload]))
   await befundLoeschen(eins, 48)
   await schichtAbgleichen(eins, phrase)
   await schichtAbgleichen(eins, phrase)
@@ -197,9 +81,10 @@ test('G4 ein einziges Gerät: der gelöschte Befund und sein Inhalt sind auf dem
   const ende = { server: lebende(k), eins: await befunde(eins) }
   festhalten('g4', { ende, zeilen: zeilen(k) })
   expect.soft(ende, 'Einwilligungen und ein Befund').toEqual({ server: 2, eins: [52] })
-  // Drei verschlüsselte Inhalte vorher; einer gehörte dem gelöschten Befund. Ein Löschvermerk darf ihn nicht weitertragen.
-  // Die Einwilligungen werden bei jeder Änderung neu geschrieben: höchstens der Befund 52 ist unverändert.
-  expect.soft(vorher.filter((p) => nachher.includes(p)).length, 'das alte Chiffrat des gelöschten Befunds liegt noch auf dem Server').toBeLessThanOrEqual(1)
+  // Der Löschvermerk darf das alte Chiffrat nicht weitertragen; ein leerer Umschlag ist deutlich kürzer.
+  const vermerke = nachher.filter((z) => z.weg)
+  expect.soft(vermerke.length, 'genau ein Löschvermerk').toBe(1)
+  expect.soft(vermerke.filter((z) => z.payload === vorher.get(z.entry_id) || z.payload.length > 200), 'das alte Chiffrat des gelöschten Befunds liegt noch auf dem Server').toEqual([])
 })
 
 test('G5 Gerät 2 steht zwischen Lesen und Schreiben, während Gerät 1 widerruft: der Widerruf gilt überall', async ({ browser }) => {
