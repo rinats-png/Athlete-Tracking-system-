@@ -236,6 +236,7 @@ export function radarProfile(
       dimension,
       score: mean == null ? null : Math.round(mean * 10) / 10,
       testCount: entry.measured,
+      measurementCount: new Set(all.filter((m) => m.axisId === axisId && new Date(m.performedAt) >= cutoff).map((m) => m.result.id)).size,
       latestPerformedAt: entry.latest,
       hasData: entry.measured > 0,
       basis: lead?.basis ?? null,
