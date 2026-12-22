@@ -69,8 +69,8 @@ import { isEmptyEntry } from '@/domain/diary'
 import { cleanBounds, type OwnBounds } from '@/domain/ownAdaptation'
 import { cleanMaxAgeSettings, type MaxAgeSettings } from '@/domain/testMaxAge'
 import type { KioskResult } from '@/domain/kiosk'
-import { mergeSeries, removedEntries, type SeriesRow } from '@/lib/supabase/series'
-import { markEntriesDeleted } from '@/lib/supabase/syncState'
+import { mergeSeries, removedEntries, sameDocument, stripSeries, type SeriesRow } from '@/lib/supabase/series'
+import { markAthleteDeleted, markEntriesDeleted, markRestored } from '@/lib/supabase/syncState'
 import { mergeHealth, type IncomingHealth } from '@/lib/health/sync'
 import { FOCUS_HARD_LIMIT } from '@/domain/trainingFocus'
 import { withTracking } from './trackedActions'
@@ -305,7 +305,7 @@ export interface AppDataValue {
    * hier ist, bleibt unangetastet; über abweichende Stände entscheidet der
    * Nutzer im Profil.
    */
-  mergeAthletes: (incoming: StoredAthlete[]) => string[]
+  mergeAthletes: (incoming: StoredAthlete[], basis?: Record<string, StoredAthlete>) => string[]
   /** Athleten entfernen, die ein anderes Gerät gelöscht hat (Grabstein vom Server). */
   dropAthletes: (ids: string[]) => void
   /** Den Bestand auf diesem Gerät durch einen leeren ersetzen (Teamwechsel). */
@@ -820,6 +820,31 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
     [commitStore],
   )
 
+  /**
+   * Dokumente vorhandener Athleten durch den Stand vom Konto ersetzen — nur,
+   * wo seit `basis` niemand etwas eingetragen hat. Zeitreihen, Läufe und die
+   * Gesundheitsschicht liegen nicht im Dokument und bleiben, wie sie JETZT sind.
+   */
+  const replaceDocuments = useCallback(
+    (incoming: StoredAthlete[], basis: Record<string, StoredAthlete>): string[] => {
+      const current = latest()
+      const refused: string[] = []
+      const next = new Map<string, StoredAthlete>()
+      for (const doc of incoming) {
+        const own = current.athletes.find((a) => a.id === doc.id)
+        if (!own || !basis[doc.id] || !sameDocument(stripSeries(own), stripSeries(basis[doc.id]))) {
+          refused.push(doc.id)
+          continue
+        }
+        const { diary, workouts, decisions, meals, activities, health, peakWeeks } = own
+        next.set(doc.id, { ...doc, diary, workouts, decisions, meals, activities, health, peakWeeks })
+      }
+      if (next.size > 0) commitStore({ ...current, athletes: current.athletes.map((a) => next.get(a.id) ?? a) })
+      return refused
+    },
+    [commitStore, latest],
+  )
+
   const value = useMemo<AppDataValue>(
     () => ({
       mode,
@@ -1266,7 +1291,8 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         const rest = latest().athletes.filter((a) => a.id !== id)
         if (rest.length === 0) return
         // Für den Abgleich vormerken — sonst holt er den Athleten vom Server zurück.
-        void import('@/lib/supabase/syncState').then((m) => m.markAthleteDeleted(id))
+        // Sofort, nicht nachgeladen: wird die App jetzt geschlossen, muss die Marke stehen.
+        markAthleteDeleted(id)
         commitStore({
           ...latest(),
           athletes: rest,
@@ -1547,7 +1573,8 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       loadDemo: () => commitStore(buildDemoData()),
       store,
       currentStore: () => storeRef.current,
-      mergeAthletes: (incoming) => {
+      mergeAthletes: (incoming, basis) => {
+        if (basis) return replaceDocuments(incoming, basis)
         const current = latest()
         const arriving = new Set(incoming.map((a) => a.id))
         // Ein leerer Platzhalter (frischer Bestand) weicht, sobald echte
@@ -1638,6 +1665,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       importJson: (json) => {
         const outcome = importData(json)
         if (outcome.ok && outcome.data) {
+          markRestored(outcome.data.athletes.map((a) => a.id))
           storeRef.current = outcome.data
           lastRawRef.current = readRaw()
           setStore(outcome.data)
@@ -1650,7 +1678,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       },
       storageBlocked,
     }),
-    [mode, data, store, active.id, active.focuses, initial.report, recordResult, commitAthlete, commitFocuses, commitStore, storageBlocked, loadReport, recoveredAt],
+    [mode, data, store, active.id, active.focuses, initial.report, recordResult, commitAthlete, commitFocuses, commitStore, replaceDocuments, storageBlocked, loadReport, recoveredAt],
   )
 
   // Die Zählung hängt an den Aktionen, nicht an den Bildschirmen — siehe
