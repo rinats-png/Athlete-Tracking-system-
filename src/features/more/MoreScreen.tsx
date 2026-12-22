@@ -42,7 +42,7 @@ const GROUPS: { key: string; items: MoreItem[] }[] = [
   {
     key: 'between',
     items: [
-      { key: 'plan', to: '/plan', label: 'nav.short.athletePlan', plan: true },
+      { key: 'plan', to: '/plan', label: 'planHub.title', plan: true },
       { key: 'diary', to: '/tagebuch' },
       { key: 'training', to: '/training' },
       { key: 'load', to: '/belastung' },

@@ -30,11 +30,11 @@
       "coachTest": "Test",
       "coachTeam": "Lag",
       "coachMore": "Mer",
-      "athleteToday": "I dag",
-      "athletePerformance": "Prestasjon",
-      "athleteTest": "Test",
+      "athleteToday": "Over­sikt",
+      "athletePerformance": "Presta­sjons­profil",
+      "athleteTest": "Måling",
       "athleteMore": "Mer",
-      "athletePlan": "Trening",
+      "athletePlan": "Utvik­ling",
       "coachPlan": "Trening",
       "dockDiary": "Dagbok",
       "dockLoad": "Belastning",
@@ -57,11 +57,11 @@
     "coachTest": "Test",
     "coachTeam": "Lag",
     "coachMore": "Mer",
-    "athleteToday": "I dag",
-    "athletePerformance": "Prestasjon",
-    "athleteTest": "Test",
+    "athleteToday": "Oversikt",
+    "athletePerformance": "Prestasjonsprofil",
+    "athleteTest": "Måling",
     "athleteMore": "Mer",
-    "athletePlan": "Trening",
+    "athletePlan": "Utvikling",
     "coachPlan": "Trening"
   },
   "actions": {
@@ -2146,6 +2146,30 @@
       "weekCountNoPlan": "{{done}} økter",
       "activeMinutes": "min aktiv denne uken",
       "start": "Start økten"
+    },
+    "measure": {
+      "resume": {
+        "chip": "Åpen måling",
+        "title": "Fortsett målingen",
+        "progress": "{{done}} av {{total}} tester registrert"
+      },
+      "retest": {
+        "chip": "Tid for ny test",
+        "sub": "Sist målt {{date}} · intervall {{days}} dager",
+        "go": "Mål på nytt"
+      },
+      "state": {
+        "chip": "Din status nå",
+        "go": "Se siste resultat"
+      },
+      "first": {
+        "chip": "Diagnostikk",
+        "title": "Velg din første test",
+        "sub": "Etter første måling ser du statusen din her."
+      }
+    },
+    "training": {
+      "title": "Trening"
     }
   },
   "performance": {

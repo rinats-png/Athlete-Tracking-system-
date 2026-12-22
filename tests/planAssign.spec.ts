@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
-import { openDemo } from './helpers'
+import { openDemo, profileEntry } from './helpers'
 import { assignedSessionId, exportPlan, importPlan } from '../src/domain/planFile'
 import { createOwnBlock, addOwnSession } from '../src/domain/trainingBlock'
 import { isMinor } from '../src/domain/minor'
@@ -237,7 +237,7 @@ test.describe('Trainer: Plan-Tab', () => {
       localStorage.setItem('kydon.data.v1', JSON.stringify(d))
     })
     await page.goto('/', { waitUntil: 'domcontentloaded' })
-    await page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('button', { name: 'Profil' }).click()
+    await profileEntry(page).click()
     await page.getByTestId('profile-more').getByRole('link').click()
     await page.locator('main a[href="/plan"]').click()
     await expect(page).toHaveURL(/\/plan$/)

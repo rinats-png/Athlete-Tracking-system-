@@ -1,6 +1,6 @@
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { AppHeader } from '@/features/dashboard/AppHeader'
-import { BottomNav, dockItemsFor, dockKeyForPath, navItemsFor, navKeyForPath, pathForNavKey } from '@/features/dashboard/BottomNav'
+import { BottomNav, dockItemsFor, dockKeyForPath, headerProfileFor, navItemsFor, navKeyForPath, pathForNavKey } from '@/features/dashboard/BottomNav'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { loadExtra } from '@/i18n'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -71,7 +71,8 @@ export function AppShell() {
   const items = navItemsFor(role)
   const active = navKeyForPath(pathname, role)
   const dock = dockItemsFor(role)
-  const dockActive = dockKeyForPath(pathname, dock)
+  const profile = headerProfileFor(role)
+  const dockActive = dockKeyForPath(pathname, profile ? [...dock, profile] : dock)
   // Der Kiosk-Modus ist ein eigener Raum: keine Kopfzeile, keine Leiste, kein Fächer.
   const kiosk = pathname.startsWith('/trainer/kiosk')
   if (kiosk) {
@@ -98,6 +99,7 @@ export function AppShell() {
         active={active}
         items={items}
         onNavigate={(key) => navigate(pathForNavKey(key))}
+        profile={profile && { path: profile.path, active: dockActive === profile.key }}
       />
 
       <main

@@ -30,11 +30,11 @@
       "coachTest": "Test",
       "coachTeam": "Lag",
       "coachMore": "Mer",
-      "athleteToday": "Idag",
-      "athletePerformance": "Prestation",
-      "athleteTest": "Test",
+      "athleteToday": "Över­sikt",
+      "athletePerformance": "Presta­tions­profil",
+      "athleteTest": "Mätning",
       "athleteMore": "Mer",
-      "athletePlan": "Träning",
+      "athletePlan": "Utveck­ling",
       "coachPlan": "Träning",
       "dockDiary": "Dagbok",
       "dockLoad": "Belastning",
@@ -57,11 +57,11 @@
     "coachTest": "Test",
     "coachTeam": "Lag",
     "coachMore": "Mer",
-    "athleteToday": "Idag",
-    "athletePerformance": "Prestation",
-    "athleteTest": "Test",
+    "athleteToday": "Översikt",
+    "athletePerformance": "Prestationsprofil",
+    "athleteTest": "Mätning",
     "athleteMore": "Mer",
-    "athletePlan": "Träning",
+    "athletePlan": "Utveckling",
     "coachPlan": "Träning"
   },
   "actions": {
@@ -2146,6 +2146,30 @@
       "weekCountNoPlan": "{{done}} pass",
       "activeMinutes": "min aktiv den här veckan",
       "start": "Starta passet"
+    },
+    "measure": {
+      "resume": {
+        "chip": "Öppen mätning",
+        "title": "Fortsätt mätningen",
+        "progress": "{{done}} av {{total}} tester registrerade"
+      },
+      "retest": {
+        "chip": "Dags för omtest",
+        "sub": "Senast mätt {{date}} · intervall {{days}} dagar",
+        "go": "Mät igen"
+      },
+      "state": {
+        "chip": "Ditt nuvarande läge",
+        "go": "Visa senaste resultatet"
+      },
+      "first": {
+        "chip": "Diagnostik",
+        "title": "Välj ditt första test",
+        "sub": "Efter den första mätningen ser du ditt läge här."
+      }
+    },
+    "training": {
+      "title": "Träning"
     }
   },
   "performance": {

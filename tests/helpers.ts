@@ -314,14 +314,20 @@ export function cipherBytes(blob: string): string {
 export const MIN_EVIDENCE_LENGTH = 4
 
 /**
- * Öffnet das Profil über die Navigation: in der Leiste (unter lg) liegt
+ * «Profil» unter lg: beim Athleten in der Kopfzeile, beim Trainer (und ohne
+ * Trainingsbereich) im Dock.
+ */
+export const profileEntry = (page: Page) => page.locator('[data-testid="header-profile"], [data-testid="dock-dockProfile"]')
+
+/**
+ * Öffnet das Profil über die Navigation: unter lg liegt
  * «Profil» direkt; ab lg übernimmt die Kopfzeile mit den Bereichen der
  * Doktrin, dort führt der Weg über «Mehr» → «Profil».
  */
 export async function openProfileViaNav(page: Page) {
   const nav = page.getByRole('navigation', { name: 'Hauptnavigation' })
   if ((page.viewportSize()?.width ?? 0) < 1024) {
-    await nav.getByRole('button', { name: 'Profil' }).click()
+    await profileEntry(page).click()
     return
   }
   await nav.getByRole('button', { name: 'Mehr' }).click()

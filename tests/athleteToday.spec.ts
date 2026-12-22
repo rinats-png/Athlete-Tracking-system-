@@ -84,7 +84,7 @@ test.describe('Fachlogik', () => {
 })
 
 test('Navigation des Athleten: fünf Bereiche, alte Adressen führen auf den richtigen', () => {
-  expect(NAV_ITEMS.map((i) => i.key)).toEqual(['athleteToday', 'athleteTest', 'athletePlan', 'athletePerformance', 'fuel', 'athleteMore'])
+  expect(NAV_ITEMS.map((i) => i.key)).toEqual(['athleteToday', 'athleteTest', 'athletePerformance', 'athletePlan', 'athleteMore'])
   expect(navKeyForPath('/')).toBe('athleteToday')
   expect(navKeyForPath('/verlauf')).toBe('athletePerformance')
   expect(navKeyForPath('/analyse/laeufe')).toBe('athletePerformance')
@@ -108,14 +108,16 @@ test('Bildschirm: Heute zeigt Veränderung, Lücke und nächsten Test; ohne Rohs
   // Telefon und Tablet: das Dock nach Vorlage, Schnellaktion in der Mitte.
   // Ab lg übernimmt die Kopfzeile; die Schnellaktion steht dort neben der Suche.
   const wide = (page.viewportSize()?.width ?? 0) >= 1024
-  const labels = wide ? ['Heute', 'Test', 'Training', 'Leistung', 'Fuel', 'Mehr'] : ['Heute', 'Leistung', 'Schnellaktionen öffnen', 'Fuel', 'Profil']
+  const plan = ['preview', 'on'].includes(process.env.VITE_TRAINING_PLAN ?? '')
+  const tabs = ['Übersicht', 'Messen', 'Leistungsprofil', ...(plan ? ['Entwickeln'] : [])]
+  const labels = [...tabs, ...(wide ? ['Mehr'] : ['Schnellaktionen öffnen', ...(plan ? [] : ['Profil'])])]
   for (const label of labels) await expect(nav.getByRole('button', { name: label })).toBeVisible()
   if (wide) await expect(page.getByRole('banner').getByRole('button', { name: 'Schnellaktionen öffnen' })).toBeVisible()
 })
 
 test('Bildschirm: Leistung zeigt Datenbasis, Dimensionen und die vier Karten, ohne Gesamtwert', async ({ page }) => {
   await openDemo(page)
-  await page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('button', { name: 'Leistung' }).click()
+  await page.getByRole('navigation', { name: 'Hauptnavigation' }).getByRole('button', { name: 'Leistungsprofil' }).click()
   await expect(page).toHaveURL(/\/performance$/)
   await expect(page.getByTestId('perf-basis')).toBeVisible()
   await expect(page.getByTestId('perf-confidence')).toContainText('Datenlage')

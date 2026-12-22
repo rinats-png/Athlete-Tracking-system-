@@ -30,11 +30,11 @@
       "coachTest": "Test",
       "coachTeam": "Hold",
       "coachMore": "Mere",
-      "athleteToday": "I dag",
-      "athletePerformance": "Præstation",
-      "athleteTest": "Test",
+      "athleteToday": "Over­sigt",
+      "athletePerformance": "Præsta­tions­profil",
+      "athleteTest": "Måling",
       "athleteMore": "Mere",
-      "athletePlan": "Træning",
+      "athletePlan": "Udvik­ling",
       "coachPlan": "Træning",
       "dockDiary": "Dagbog",
       "dockLoad": "Belastning",
@@ -57,11 +57,11 @@
     "coachTest": "Test",
     "coachTeam": "Hold",
     "coachMore": "Mere",
-    "athleteToday": "I dag",
-    "athletePerformance": "Præstation",
-    "athleteTest": "Test",
+    "athleteToday": "Oversigt",
+    "athletePerformance": "Præstationsprofil",
+    "athleteTest": "Måling",
     "athleteMore": "Mere",
-    "athletePlan": "Træning",
+    "athletePlan": "Udvikling",
     "coachPlan": "Træning"
   },
   "actions": {
@@ -2146,6 +2146,30 @@
       "weekCountNoPlan": "{{done}} træninger",
       "activeMinutes": "min aktiv denne uge",
       "start": "Start træning"
+    },
+    "measure": {
+      "resume": {
+        "chip": "Åben måling",
+        "title": "Fortsæt målingen",
+        "progress": "{{done}} af {{total}} test registreret"
+      },
+      "retest": {
+        "chip": "Gentest er forfalden",
+        "sub": "Sidst målt {{date}} · interval {{days}} dage",
+        "go": "Mål igen"
+      },
+      "state": {
+        "chip": "Din nuværende status",
+        "go": "Se seneste resultat"
+      },
+      "first": {
+        "chip": "Diagnostik",
+        "title": "Vælg din første test",
+        "sub": "Efter den første måling ser du din status her."
+      }
+    },
+    "training": {
+      "title": "Træning"
     }
   },
   "performance": {
