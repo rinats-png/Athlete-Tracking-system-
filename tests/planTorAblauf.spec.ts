@@ -7,11 +7,12 @@ import { openDemo, PLAN_ON, PLAN_OFF_REASON, PLAN_LIVE } from './helpers'
  * und Bildschirmfälle mit von Hand gesetzten Blöcken; der Plan-Bildschirmfall
  * liess null Einheiten als Ergebnis zu.
  *
- * Ausgangslage: der Demobestand als 19-jähriger Ringer (Pflichtbereiche
+ * Ausgangslage: der Demobestand als 17-jähriger Ringer (Pflichtbereiche
  * Kraftausdauer, Maximal-, Relativ- und Schnellkraft, Familie
  * combat_grappling). Alle Messungen werden so verschoben, dass die jüngste
  * zehn Tage alt ist — das Tor verlangt höchstens 120 Tage. Die Griffkraft
- * liegt unter der Mitte ihrer Altersreferenz (Dodds et al.): Maximalkraft ist
+ * wird sitzend angegeben und liegt unter der
+ * Mitte ihrer Altersreferenz (Dodds et al., ab 18 nur noch Orientierung): Maximalkraft ist
  * damit eine offene Lücke, für die es eine Regel gibt (Maximalkraft ab
  * 80 % 1RM). Die übrigen Bereiche sind gemessen, haben aber keine geprüfte
  * Referenz und damit keine belegte Lücke.
@@ -26,13 +27,13 @@ const WEAK: Record<string, string[]> = {
 async function ringerMitLuecke(page: Page, opts: { aktuell: boolean }) {
   await openDemo(page)
   const geburt = new Date()
-  geburt.setUTCFullYear(geburt.getUTCFullYear() - 19)
+  geburt.setUTCFullYear(geburt.getUTCFullYear() - 17)
   geburt.setUTCDate(geburt.getUTCDate() - 60)
   await page.evaluate(({ weak, aktuell, geburt }) => {
     const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
     const a = data.athletes[0]
     a.profile.disciplineId = 'wrestling'
-    // Griffkraft bis 19 Jahre (Dodds et al.) ist die Referenz, an der eine offene Lücke hängen kann.
+    // Griffkraft bis 17 Jahre, sitzend (Dodds et al.), ist die Referenz, an der eine offene Lücke hängen kann.
     a.profile.birthDate = geburt
     const latest = Math.max(...a.results.map((r: { performedAt: string }) => new Date(r.performedAt).getTime()))
     const shift = aktuell ? Date.now() - 10 * 86_400_000 - latest : 0
@@ -45,11 +46,12 @@ async function ringerMitLuecke(page: Page, opts: { aktuell: boolean }) {
         }
         r.score = Math.round(r.score * 40) / 100
       }
-      // 33 kg liegen mit 18/19 Jahren zwischen P10 und P25; darunter nennt die Quelle kein Perzentil.
+      // 23 kg liegen mit 17 Jahren zwischen P10 und P25; darunter nennt die Quelle kein Perzentil.
       if (r.testSlug === 'grip_strength') {
-        r.values.gripKg = 33
-        r.metrics.gripKg = 33
-        r.score = 33
+        r.values.gripKg = 23
+        r.values.posture = 1
+        r.metrics.gripKg = 23
+        r.score = 23
       }
       r.performedAt = new Date(new Date(r.performedAt).getTime() + shift).toISOString()
     }
@@ -77,6 +79,22 @@ test.describe('Prüftor → berechneter Plan → Block (T04)', () => {
     await expect(page.getByTestId('gate-compute')).toHaveCount(0)
     await expect(page.getByTestId('gate-level-PRESCRIBE')).toHaveAttribute('data-reached', 'false')
     await expect(page.getByTestId('gate-row-relative_strength')).toHaveAttribute('data-status', 'stale')
+  })
+
+  test('erwachsen: die Griffkraft ist nur Orientierung, die Vorschau sagt, warum keine Einheit entsteht', async ({ page }) => {
+    // Ab 18 Jahren begründet Dodds et al. keine Stufe (referencesBase.ts, haltungDodds) und damit keine Lücke.
+    await ringerMitLuecke(page, { aktuell: true })
+    await page.evaluate(() => {
+      const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+      const born = new Date(data.athletes[0].profile.birthDate)
+      born.setUTCFullYear(born.getUTCFullYear() - 2)
+      data.athletes[0].profile.birthDate = born.toISOString().slice(0, 10)
+      localStorage.setItem('kydon.data.v1', JSON.stringify(data))
+    })
+    await page.goto('/plan/neu', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('plan-no-gap')).toContainText('keine Lücke')
+    await expect(page.locator('[data-testid^="plan-session-"]')).toHaveCount(0)
+    await expect(page.getByTestId('plan-adopt-button')).toBeDisabled()
   })
 
   test('aktuelle Messungen öffnen das Tor; der Plan zielt auf die offene Lücke und wird als Block übernommen', async ({ page }) => {

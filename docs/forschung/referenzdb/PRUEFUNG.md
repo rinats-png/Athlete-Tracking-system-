@@ -1,0 +1,171 @@
+# Unabhängige Prüfung von vier Referenzdatensätzen
+
+Stand 22.12.2026. Geprüft von einer KI, die an Daten, Skripten und Protokollen nicht beteiligt war. **Keine menschliche Prüfung.**
+Grundlage: Rohdaten, [STATISTIKPLAN.md](STATISTIKPLAN.md), [SCHEMA.md](SCHEMA.md), [PROTOKOLLE.md](PROTOKOLLE.md), Testkatalog. Zahlen ohne Quelle sind eigene Rechnungen.
+
+## Urteile
+
+| Datensatz | Urteil | Kernpunkt |
+|---|---|---|
+| OpenPowerlifting | **freigabefähig mit Auflagen**, nur ab 20 Jahren und nur Raw; 14–19 Jahre und Stützausrüstung vorerst **nicht** | Rechnung fehlerfrei; fehlendes Alter schliesst schwächere Jugendliche systematisch aus |
+| Schwimmen (Born 2022) | **freigabefähig mit Auflagen** | Tabellen richtig übernommen; Bedingungen in der Wertedatei unvollständig |
+| CMJ (15525532) | **freigabefähig mit Auflagen**, nur zwei Gruppen und nur als Median; in der App heute nicht anzeigbar | KYDON wertet den besten Sprung, die Quelle das Mittel |
+| Sprint (PJONBM) | **nicht**, solange die Rechte ungeklärt sind; fachlich mit Auflagen brauchbar | CC0 der Ablage gegen «cannot be shared» im Artikel |
+
+## Rechenprobe
+
+Eigenes Skript aus den Rohdaten, nicht nur eine Stichprobe, sondern alle Gruppen. Verglichen wurden n und die gerundeten Perzentile.
+
+| Datensatz | Gruppen | Abweichungen |
+|---|---|---|
+| OpenPowerlifting | 1760 (8596 Perzentile) | 0 |
+| Schwimmen | 264 gegen die Tabellen der Zusatzdatei | 0 |
+| CMJ | 24 | 0 |
+| Sprint | 40 | 0 |
+
+- Schwimmen zusätzlich aus L, M, S mit ungerundetem z: grösste Differenz 0,034 s. Das passt zur Erklärung im Plan (z auf drei Stellen).
+- OpenPowerlifting: Alle Perzentile steigen monoton, jedes Intervall enthält seinen Schätzwert. Die Intervallgrenzen selbst wurden in keinem Datensatz nachgerechnet.
+
+## Mängel nach Schwere
+
+**Schwer**
+1. **OpenPowerlifting, 14–19 Jahre:** Das Feld ist nach oben verzerrt (siehe unten). Ein Jugendlicher erschiene schlechter, als er unter allen Startenden steht.
+2. **OpenPowerlifting, Single-ply:** 70 % der gewerteten Dreikampf-Zeilen haben kein Alter, fast alle aus zwei texanischen Schulverbänden. Die Gruppe 14–17 besteht trotzdem zur Hälfte aus dem Rest dieser Verbände. Nicht anzeigen.
+3. **Bedingungen fehlen in den Wertedateien.** PROTOKOLLE.md verlangt mehr, als `bedingungen` enthält. Wer nur die Datei liest, vergleicht falsch. Einzelheiten je Datensatz.
+4. **Sprint, Feld `lizenz`:** `CC0-1.0` gibt den Widerspruch nicht wieder. Nach SCHEMA.md gehört dort `ungeklaert` oder `vorbehalt` hin.
+
+**Mittel**
+5. **Gegenläufige Richtung:** Beim Schwimmen heisst P95 «schneller als 95 %», beim Sprint ist P95 die langsame Seite. Die Anzeige muss `perzentil_richtung` und `besser` auswerten; dafür braucht es einen Prüffall.
+6. **CMJ, zwei Mediane je Gruppe:** Flugzeit 31,4 cm, Absprunggeschwindigkeit 30,8 cm. PROTOKOLLE.md lässt nur den Impuls zu, die Datei führt beide als `variante`. KYDON erfasst nur «Kraftplatte», nicht das Berechnungsverfahren.
+7. **CMJ, Alter fehlt:** `alter_von` und `alter_bis` sind leer, obwohl die Basketballer 13,9–20,7 Jahre alt sind. So würde auch ein 35-Jähriger eingeordnet.
+8. **Klassen 43 kg (Frauen) und 53 kg (Männer)** gibt es laut IPF-Regelwerk 2026 §1.2 nur für Sub-Junioren und Junioren. Die Datei führt sie in allen Altersgruppen. Ab 24 Jahren gehören diese Personen in 47 und 59 kg.
+
+**Leicht**
+9. CMJ, `zuschreibung`: Der Titel ist nicht der des Originals. Richtig: «DATASET FOR STUDY: The Contribution of Braking Rate of Force Development and Braking Impulse to Push-Off Force Distribution and Jump Performance: An Exploratory Study.» Auch der Hinweis auf die eigene Auswertung fehlt.
+10. CC BY 4.0 verlangt einen Link zur Lizenz. Er fehlt bei Schwimmen und CMJ.
+11. Sprint, `auswahl`: «ein Platz im unteren Bereich» ist zweideutig, weil ein tiefes Perzentil dort schnell bedeutet. Besser: «eine langsamere Zeit als die meisten dieser Gruppe».
+12. «Kniestulpen» ist unklar; üblich ist «Kniehülsen (Sleeves)».
+13. PROTOKOLLE.md nennt beim Sprint 235 Frauen und 431 Männer. So steht es im Text des Artikels, seine Tabelle 1 und die Datei ergeben aber **246 und 420**. Der Widerspruch liegt in der Quelle und war nicht vermerkt.
+
+## 1. OpenPowerlifting
+
+**Zuordnung `wettkampffeld`: richtig.** Die README definiert `Best3…Kg` als «Maximum of the first three successful attempts» und Raw als «Bare knees or knee sleeves». KYDON misst dagegen meist im Training:
+- Bankdrücken verlangt eine «kurze, sichtbare Pause», kennt aber kein Kommando.
+- Kreuzheben: «Konventionelles Kreuzheben ist der Standard. Sumo ist eine eigene Methode» (`protocolV1.ts`). Der Datensatz trennt die Stile nicht.
+
+**Lizenz: richtig.** LICENSE.txt: «contributed to the public domain»; Nennung ist erbeten, nicht Pflicht.
+
+**Fehlendes Alter.** 483 331 Zeilen entfallen. Der grösste Teil liegt ausserhalb der Hauptgruppe (Raw, Dreikampf, geprüft); dort sind es 81 369 von 630 489 Zeilen (12,9 %). Der Ausfall ist **nicht zufällig**:
+
+| Anteil ohne Alter in der Hauptgruppe | |
+|---|---|
+| Schulkategorien («Boys», «Girls») | 96 % |
+| Norwegen / Kanada / England | 65 % / 61 % / 29 % |
+| USA gesamt | 9 % |
+| Frankreich, Spanien, Finnland, Niederlande | unter 1 % |
+| Jahr 2020 / 2026 | 9 % / 21 % |
+
+Kniebeuge je Körpergewicht, jüngster Wettkampf je Person:
+
+| Gruppe | mit Alter P10 / P50 / P90 | ohne Alter P10 / P50 / P90 |
+|---|---|---|
+| Männer, alle | 1,58 / 2,21 / 2,80 | 1,35 / 2,05 / 2,64 |
+| Frauen, alle | 1,08 / 1,64 / 2,22 | 0,92 / 1,45 / 2,02 |
+| Männer, nur offene Klasse | 1,68 / 2,27 / 2,86 | 1,64 / 2,22 / 2,76 |
+| Frauen, nur offene Klasse | 1,16 / 1,70 / 2,27 | 1,14 / 1,66 / 2,18 |
+| Männer, Altersklasse 18–19 | 1,69 / 2,25 / 2,80 | 1,37 / 1,95 / 2,49 |
+| Männer, Altersklasse 20–23 | 1,81 / 2,35 / 2,89 | 1,79 / 2,34 / 2,85 |
+
+- Median in Kilogramm, alle Personen: Kniebeuge Männer 192,5 gegen 175, Frauen 112,5 gegen 100. Bankdrücken und Kreuzheben zeigen dieselbe Richtung.
+- **Erwachsene: kleine Folge.** In der offenen Klasse liegt der Median «mit Alter» bei Rang 51 des Gesamtfelds. Der Fehler beträgt also etwa einen Prozentpunkt.
+- **Jugend: grosse Folge.** Schüler ohne Alter haben einen Median von 1,62, die veröffentlichte Gruppe 14–17 (Männer) 2,04. Rund 24 000 Schulzeilen fehlen fast vollständig.
+- Innerhalb einzelner Verbände sind Personen ohne Alter ebenfalls schwächer (Kanada, offene Klasse: Dots 370 gegen 408). Vermutlich ist das Alter eher bei häufig Startenden bekannt; belegt ist das nicht.
+- 156 113 der Zeilen ohne Alter tragen eine Alters- oder Jahrgangsklasse. Einige davon passen eindeutig in eine Gruppe des Plans (18–19). Eine Nutzung bräuchte einen Nachtrag.
+
+**Weitere Verzerrungen**
+- 47 % der Männer und 45 % der Frauen zwischen 20 und 29 haben nur einen Start. Ihr Median liegt tiefer (Männer 2,21 gegen 2,44). Ein typisches Teilnehmerfeld ist stärker als diese Personenliste: je Start gerechnet 2,40 statt 2,33.
+- Rund 45 % dieser Personen starteten in den USA.
+- Wer im Wettkampf keinen gültigen Versuch schaffte oder disqualifiziert wurde, fehlt (95 688 Zeilen).
+- Ungenaue Alter an Gruppengrenzen (51 095 Zeilen der Hauptgruppe) treffen vor allem 17,5 und 19,5 Jahre, also nochmals die Jugend.
+
+**Kleine Gruppen.** Von 880 Gruppen je Kennzahl liegen 132 unter 50 und tragen richtig keinen Wert; 77 haben nur einen Median. Betroffen sind Multi-ply, sehr leichte Klassen und hohe Alter. Leer heisst «zu wenige Daten», nicht «niemand hebt das»; die App muss das so sagen.
+
+**Plausibilität.** Die Last steigt mit der Klasse, die Last je Körpergewicht sinkt ab 59 kg (Männer) und ab 47 kg (Frauen). Der Altersverlauf ist stimmig, mit dem Gipfel bei 20–39 Jahren.
+Eigene Nachbildung (18–35 Jahre, 2020–2022, je Start, P90) gegen das Abstract von van den Hoek u. a. 2024 ([10.1016/j.jsams.2024.07.005](https://doi.org/10.1016/j.jsams.2024.07.005), gelesen über PubMed):
+
+| P90 | Männer eigene / Quelle | Frauen eigene / Quelle |
+|---|---|---|
+| Kniebeuge | 2,87 / 2,83 | 2,31 / 2,26 |
+| Bankdrücken | 1,89 / 1,95 | 1,35 / 1,35 |
+| Kreuzheben | 3,30 / 3,25 | 2,72 / 2,66 |
+
+Gleiche Rohdaten, also **kein unabhängiger Beleg**, nur eine Plausibilitätsprobe.
+
+**Auflagen**
+1. Nur Raw und ab 20 Jahren anzeigen. 14–19 Jahre und jede Stützausrüstung (Wraps, Single-ply, Multi-ply) zurückhalten.
+2. In `bedingungen` ergänzen: genau eine Wiederholung, nicht geschätzt; Körpergewicht der Wettkampfwaage; Alter am Wettkampftag; Kreuzheben «Stil nicht getrennt».
+3. Erst anzeigen, wenn die App nach Wettkampf, Ausrüstung und Wertung fragt.
+4. `auswahl` ergänzen: «Viele sind nur einmal angetreten, fast die Hälfte in den USA. Starts ohne bekanntes Alter fehlen.»
+5. Klassen 43 und 53 kg ab 20 Jahren nicht anzeigen.
+6. Je Test nur diese Quelle oder van den Hoek 2024, nie beide.
+
+## 2. Schwimmen (Born 2022)
+
+**Zuordnung `wettkampffeld`: richtig.** Der Artikel wertet «individual annual best times» aus Kurzbahnrennen. KYDON erlaubt bei `swim_50m` «25/50-m-Becken, elektronische oder Handzeit». Ein Testwert ist also nicht von selbst vergleichbar.
+
+**Lizenz: richtig.** Artikel, Rights and permissions: CC BY 4.0. Die Zusatzdatei trägt keinen eigenen Vermerk. Die Rechte an der Ausgangsdatenbank sind offen, wie in PROTOKOLLE.md vermerkt.
+
+**Plausibilität.** In allen 264 Gruppen ist ein höheres Perzentil schneller. Zu wissen:
+- Von 20 auf 21–26 Jahre wird der Median in fast allen Gruppen langsamer (Frauen 400 m, Querschnitt: 286,25 auf 292,69 s). Im Querschnitt wird P95 zugleich schneller. Eine 21-Jährige mit gleicher Zeit steigt also im Rang, ohne schneller zu sein. Das kommt aus der breiten Altersgruppe und den Personen darin, nicht aus einem Rechenfehler.
+- Der Längsschnitt ist fast überall schneller, weil nur zählt, wer mit 21–26 Jahren noch antrat.
+- Die langsamsten 3,06 % der Zeiten haben die Autoren entfernt. Am langsamen Ende wirkt ein Wert dadurch etwas schlechter.
+- Daten von 2003 bis 2019. Dieselbe Person zählt in mehreren Jahren. Personenzahlen je Gruppe sind unbekannt.
+
+**Auflagen**
+1. Nur den Querschnitt anzeigen. Den Längsschnitt höchstens getrennt und benannt.
+2. In `bedingungen` ergänzen: Lage der Strecke (400 m nur Freistil), Alter als Wettkampfjahr minus Geburtsjahr, kein Neopren.
+3. Ohne Angabe der Bahnlänge kein Vergleich. `swim_50m`, `swim_100m` und `swim_400m` haben dafür kein Pflichtfeld.
+4. Als modellierte Werte kennzeichnen, Lizenzlink ergänzen, Zeitraum nennen.
+5. Beim Wechsel zu 21–26 Jahren keinen Fortschritt und keinen Rückschritt aus dem Rang ableiten.
+
+## 3. CMJ (Zenodo 15525532)
+
+**Zuordnung `variante`: richtig.** KYDON: «Drei Versuche, Bestwert»; die Quelle verwendet laut PROTOKOLLE.md das Mittel aus drei Sprüngen. Hände an der Hüfte stimmt überein. Der KYDON-Wert liegt nie unter dem Mittel und erscheint deshalb zu gut.
+
+**Lizenz: richtig.** Zenodo führt CC BY 4.0 (heute neu abgefragt).
+
+**Umfang.** Brauchbar sind nur Mediane der Basketballer: 97 Männer und 54 Frauen. Studierende (30 und 25) liegen unter der Mindestzahl. Damit gibt es **kein Perzentil** für einen Athleten, nur «über oder unter dem Median».
+Das Alter zählt: Männer unter 17 Jahren haben einen Median von 30,0 cm, ab 17 Jahren 32,0 cm (58 und 39 Personen).
+Beide Berechnungsverfahren weichen je Person um −1,9 bis +5,7 cm voneinander ab, im Mittel um 0,7 cm.
+
+**Auflagen**
+1. Nur die zwei Basketball-Gruppen aus der Absprunggeschwindigkeit, nur für 14 bis 20 Jahre und nur mit Hauptsportart Basketball.
+2. Nur gegen das Mittel aus drei Sprüngen. Solange die App nur den Bestwert führt: nicht anzeigen.
+3. Berechnungsverfahren abfragen. Flugzeit-Gruppen auf `nicht` setzen.
+4. Altersgrenzen, Originaltitel, Hinweis auf die eigene Auswertung und Lizenzlink eintragen.
+
+## 4. Sprint (PJONBM, zurückgehalten)
+
+**Zuordnung `variante`: richtig.** Haugen u. a. 2019 (10.1371/journal.pone.0215551), Methods: «0.5 s was added to all sprint times»; Schranke «60 cm in front of the start line and 50 cm above ground level». KYDON startet 0,5 m hinter der Schranke.
+Der Abzug von genau 0,5 s ist sachlich richtig, und die Mittelwerte der Datei stimmen mit Tabelle 1 überein, sie enthalten den Zuschlag also. Übrig bleiben 10 cm Startabstand und zwei Messsysteme (Matte bis 2011), je Zeile nicht erkennbar.
+`flying_sprint_20m`: KYDON erlaubt «etwa 20–30 m Anlauf». Nur genau 20 m passen, denn 388 von 665 Personen wurden im letzten Abschnitt noch schneller.
+
+**Rechte.** Die Ablage nennt CC0 1.0. Der Artikel sagt, die Daten gehörten dem Verband, einzelne Personen könnten erkennbar sein und die Daten «cannot be shared». Das Zurückhalten ist richtig.
+
+**Plausibilität.** Zeiten, Geschlechtsunterschied und Altersverlauf sind stimmig. Männer: 10 m im Median 1,55 s, 40 m 5,18 s.
+Die Gruppen 30–39 Jahre (22 und 21 Personen) sind zu Recht leer. Skispringer, Fechter und Sprinter sind gemischt; der Sportmix prägt das Ergebnis.
+
+**Auflagen, falls die Rechte geklärt werden**
+1. `lizenz` bis dahin auf `ungeklaert` setzen.
+2. Den Rest von 10 cm Startabstand und den Systemwechsel in `bedingungen` nennen.
+3. Anlauf beim fliegenden Sprint abfragen; ohne Angabe kein Vergleich.
+4. Gruppen unter 50 Personen auch mit ihrer Zahl nicht zeigen, weil Einzelne erkennbar sein könnten.
+
+## Nicht geprüft
+
+- Bootstrap-Intervalle, in keinem Datensatz nachgerechnet.
+- CMJ-Artikel (10.1177/09593020261446743): Verlagsseite gesperrt (403). Mittel aus drei Sprüngen, Armhaltung und Gerät stammen aus PROTOKOLLE.md.
+- Volltext van den Hoek 2024 und dessen Lizenz: nur das Abstract gelesen, Crossref war nicht abrufbar.
+- Regelwerke anderer Verbände als der IPF und die Richtigkeit der Einträge in OpenPowerlifting.
+- Rechte an der Ausgangsdatenbank der Schwimmzeiten.
+- Ob gleichnamige Heber falsch zusammengeführt sind.

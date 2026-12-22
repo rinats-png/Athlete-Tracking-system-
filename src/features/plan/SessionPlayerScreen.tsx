@@ -140,7 +140,13 @@ function SessionPlayer() {
   const elsewhere = auto && (plan?.target === 'run' || plan?.target === 'clock')
   // Geplante Dauer: über drei Stunden verschiebt sie das automatische Sichern (domain/activeWorkout.ts).
   const run = useWorkoutSession({ kind: 'plan', title: session ? sessionName(session, t) : '', path, autoStart: !elsewhere, plannedMin: session?.plannedDurationMin ?? null })
-  const saved = (run.workout ?? run.parked)?.data as { logger?: SetLoggerState; sets?: SetLogEntry[]; finish?: unknown; timer?: unknown; hr?: unknown } | null
+  const saved = (run.workout ?? run.parked)?.data as { logger?: SetLoggerState; sets?: SetLogEntry[]; finish?: unknown; timer?: unknown; hr?: unknown; units?: Record<string, { logger: SetLoggerState | null; finish: FinishDraft }> } | null
+  // Stand der anderen Einheiten aus dem Zwischenstand (Neuladen); die gezeigte Einheit steht in `saved.logger`.
+  const unitsRestored = useRef(false)
+  if (!unitsRestored.current && occurrence && saved) {
+    unitsRestored.current = true
+    for (const [k, v] of Object.entries(saved.units ?? {})) if (k !== unitKey(occurrence)) units.current.set(k, { logger: v.logger, finish: finishDraftOf(v.finish) ?? EMPTY_FINISH })
+  }
   const kept = occurrence ? units.current.get(unitKey(occurrence)) : undefined
   const initial = kept ? kept.logger : (saved?.logger ?? null)
   /**
@@ -309,7 +315,7 @@ function SessionPlayer() {
     const next = units.current.get(unitKey(o))
     const finish = next?.finish ?? EMPTY_FINISH
     loggerNow.current = next?.logger ?? null
-    run.retarget({ path: `/plan/heute?s=${encodeURIComponent(o.session.id)}&d=${o.planned}`, title: sessionName(o.session, t), plannedMin: o.session.plannedDurationMin, data: next ? { logger: next.logger, finish } : null })
+    run.retarget({ path: `/plan/heute?s=${encodeURIComponent(o.session.id)}&d=${o.planned}`, title: sessionName(o.session, t), plannedMin: o.session.plannedDurationMin, data: { ...(next ? { logger: next.logger, finish } : {}), units: Object.fromEntries(units.current) } })
     setPickedKey(keyOf(o))
     setParams({ s: o.session.id, d: o.planned }, { replace: true })
     // Alles, was nur für die bisherige Einheit galt.
