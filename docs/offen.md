@@ -270,7 +270,7 @@ T1–T13 aus `docs/sprint/AUDIT-TRAINING.md` behoben, Regressionsfälle in `test
 |---|---|
 | Datenverlust aus der Gegenprüfung des Abgleichs: Gesundheitsangaben werden durch Trainer ohne Einwilligung bzw. nach fehlgeschlagener Einwilligungsabfrage gelöscht; Testtage und Löschungen gehen beim Teambeitritt verloren (9 Befunde). Vor jeder Auslieferung beheben | Entwicklung (läuft) |
 | Abgleich gegen echtes Supabase (lokaler Stack) | Entwicklung (läuft) |
-| `npm audit`: Zweig `sp-a11y` senkt auf 4 mittlere Befunde (wird eingefügt) | Entwicklung (läuft) |
+| `npm audit`: 4 mittlere Befunde (Stand 22.12.). Drei nur in Bauwerkzeugen (`glob`, `minimatch`, `workbox-build`). In der App `i18next` 24: Fehler beim Zusammenführen fremder Übersetzungsdaten; die App lädt nur eigene. Behebung ist ein grosser Versionssprung, als eigener geprüfter Schritt nach dem Abgleich | Entwicklung |
 | 12 Entscheidungen in `docs/sprint/ENTSCHEIDUNGEN-OFFEN.md` | Betreiber |
 | Zeitpläne: Bericht 16:00 ausgelöst; täglicher Plan und Monatslauf (erstmals 03.01.) noch nicht | erster Lauf |
 ## Stand 22.12. — Gruppen und grosse Teams (AP-12, AP-18)

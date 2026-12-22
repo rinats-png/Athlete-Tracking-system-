@@ -1646,7 +1646,6 @@ test.describe('Vergleichsliste der Bewertung', () => {
   const KEYS = ['previous', 'baseline', 'average', 'best', 'longterm', 'reference', 'sport', 'organisation']
 
   test('A-80c Durchschnitt erst ab der fünften Messung (LEISTUNGSBEWERTUNG Nr. 4)', () => {
-    test.fail(true, 'Mangel M-A06: der eigene Durchschnitt steht schon ab der dritten Messung zur Wahl')
     const available = [3, 4, 5].map((n) => {
       const list = Array.from({ length: n }, (_, d) => res('plank_hold', 90 + d, d * 7))
       return assessPerformance(list, list[n - 1]).comparisons.find((c) => c.key === 'average')!.available

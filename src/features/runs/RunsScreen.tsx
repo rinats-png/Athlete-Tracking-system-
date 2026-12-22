@@ -22,7 +22,13 @@ const SPORTS: ActivitySport[] = ['run', 'trail', 'bike', 'strength', 'hike', 'sw
  * Spalte wofür), und erst auf «Übernehmen» landet etwas im Bestand. Alles
  * bleibt auf dem Gerät.
  */
+/** Je Athlet neu aufgebaut: Vorschau und Löschbestätigung gehen nie zum nächsten mit. */
 export function RunsScreen() {
+  const { activeAthleteId } = useAppData()
+  return <Runs key={activeAthleteId} />
+}
+
+function Runs() {
   const { t } = useTranslation()
   const locale = useLocale()
   const { activities, importActivities, clearActivities } = useAppData()

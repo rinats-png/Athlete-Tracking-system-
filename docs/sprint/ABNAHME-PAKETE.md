@@ -41,6 +41,7 @@ O4 hell und dunkel · O5 ohne Netz · O6 Firefox und WebKit (Abschnitt G verlang
 | A12 | Speicherwachstum der Videoanalyse (P14-11) | N | Steigung über 20 Analysen gegen den Stand davor; Punkte bitgleich; Messung am Telefon |
 | A13 | Gruppen bis 250 (F6, P12-10, P16-12) | N, O | 1, 2, 30, 249, 250 und 251 Personen; gleiche Namen unterscheidbar; Nenner im Bericht stimmt; mehrere Sportarten |
 | A14 | Barrierefreiheit aller Seiten (G4) | O | axe, Tastatur, Fokus, 200 % Zoom, Namen für Bildschirmleser, reduzierte Bewegung |
+| A17 | Schutzregeln (L1 bis L13, L19, Nr. 11, 12) | N, O | 19 Kriterien in [ABNAHMEKRITERIEN-NEU.md](ABNAHMEKRITERIEN-NEU.md), A17. A15 und A16 stehen ebenfalls dort, dafür liegt noch kein Stand vor |
 
 Nicht Teil dieser Abnahme: Abgleich, Rolle «Beides», Wiederherstellung (hängen am Abgleich).
 
@@ -51,18 +52,19 @@ Prüfstand `aac2f64`, Prüfbau mit `scripts/cloud/bau.sh`, Chromium. KI-Prüfung
 
 | Nr. | Ergebnis | Belege und Mängel |
 |---|---|---|
-| A01 | **nicht abnahmefähig** (mittlere Mängel; Nachweis fehlt: Firefox, WebKit) | Reihenfolge bei «Freistil», ß/ss, Verwechslungen, Tastatur, ohne Netz und Kaltstart in 8 Sprachen halten; Mängel A01-1 bis A01-4; `abnahme-sportsuche` |
+| A01 | **nicht abnahmefähig** (nur der Nachweis Firefox, WebKit fehlt; A01-1 bis A01-4 behoben) | Reihenfolge bei «Freistil», ß/ss, Verwechslungen, Tastatur, ohne Netz und Kaltstart in 8 Sprachen halten; `abnahme-sportsuche` |
 | A02 | **nicht abnahmefähig** (nur der Nachweis Firefox, WebKit fehlt; A02-1 behoben) | Altersregel selbst hält: eigene Rechnung gleich `ageAt` über drei Zeitzonen, 29. Februar, Zukunftsdatum, Bereichsenden, Nachtrag und Korrektur; Rohbestand unverändert; `abnahme-messalter`. Zeitzonen im Browser nicht geprüft |
 | A03 | **nicht abnahmefähig** (A03-1 bis A03-5 behoben; Nachweis fehlt: Firefox, WebKit und die Oberflächen am Zeilenende) | Bestwert, Verlauf und Jahresrückblick trennen in 7 Verfahrenspaaren richtig; `abnahme-messverfahren`. Mit gemischten Verfahren nicht in der Oberfläche geprüft: Kiosk, Testtag-, Gruppen- und Wochenbericht |
 | A04 | **nicht abnahmefähig** (nur der Nachweis Firefox, WebKit fehlt; A04-1 bis A04-3 und A04-5 behoben) | Ohne Messung keine Schwäche, kein Gesamtwert über gemischte Gruppen; `abnahme-richtung` |
 | A05 | **nicht abnahmefähig** (Mängel A05-1, A05-4) | A05-2 behoben, A05-1 und A05-4 offen (auch auf `6d0e397b`; A05-4 trifft dort auch neue Vergleiche wie den Yo-Yo-Test); `abnahme-referenzauswahl` |
 | A06 | **abnahmefähig** (Einschränkung) | 18 absichtliche Fehler in getrenntem Arbeitsbaum: `check:engine` allein findet 12, zusammen mit `check:refbase` und den übrigen Referenzfällen 17. Unerkannt: Vergleich «nur zur Orientierung» trägt eine Stufe (`candidateOf`), auch in 45 Oberflächenfällen. Für die Abnahme müssen die drei Läufe zusammen laufen, `check:engine` allein genügt nicht |
 | A07 | **nicht abnahmefähig** (geringer Mangel A07-1) | 159 von 159 Zahlen stimmen mit Table 3 und 4 im Verlags-PDF (UniSC Research Bank) überein; die drei fehlenden sind dort verdruckt. 8 Sprachen, 320 px, hell/dunkel, ohne Netz, fünf Wiederholungen und fehlendes Gewicht geprüft; `abnahme-kraftdreikampf` |
-| A08 | **nicht abnahmefähig** (Nachweis fehlt: Firefox, WebKit) | Mängel A08-2 bis A08-13; der Datenverlust A08-1 ist behoben (Nachprüfung unten). Kein Abgleich der Anleitungen mit den Originalquellen; `abnahme-anleitungen` |
+| A08 | **nicht abnahmefähig** (Mängel A08-4, A08-12; Nachweis fehlt: Firefox, WebKit) | A08-1 bis A08-3, A08-5 bis A08-11 und A08-13 behoben (Nachprüfung unten). Kein Abgleich der Anleitungen mit den Originalquellen; `abnahme-anleitungen` |
 | A09 | **nicht abnahmefähig** (nur der Nachweis Firefox, WebKit fehlt; A09-1 bis A09-4 behoben) | Band sonst mit eigener Rechnung gleich (400 Reihen), Abdeckung eines einzelnen Tests 95 %; 8 Sprachen und 320 px in Ordnung; `abnahme-formvorhersage` |
 | A10 | **nicht abnahmefähig** (nur der Nachweis Firefox, WebKit fehlt; A10-1 bis A10-8 behoben) | T1 bis T13 nach den Audit-Schritten behoben; `abnahme-training` |
-| A11 | **nicht abnahmefähig** (geringer Mangel A11-2) | Formelschutz selbst hält für `=`, `+`, `-`, `@`, Tabulator, Zeilenumbruch; negative Zahlen bleiben Zahlen. Wiedereinlesen: A11-1, A11-3, A11-4 behoben; `abnahme-csv` |
+| A11 | **nicht abnahmefähig** (geringer Mangel A11-5) | Formelschutz hält bei 20 000 Zufallstexten, auch an Semikolon und Tabulator getrennt; negative Zahlen bleiben Zahlen. A11-1 bis A11-4 behoben. Nicht in Excel geprüft; `abnahme-csv` |
 | A12 | **nicht prüfbar** (Messung am Telefon fehlt), in Chromium kein Mangel | 20 Laufanalysen je Bau, JS-Objekte: vorher +13,8 ± 0,9 KB je Analyse, nachher +0,5 ± 0,1 KB. Punkte bei 22 von 22 Bildern bitgleich, CPU und GPU. Der gesamte JS-Speicher wächst in beiden Bauten weiter (0,063 und 0,052 MB je Analyse), Ursache nicht geklärt. Im Prüfvideo der Messung wurde keine Person erkannt |
+| A17 | **nicht abnahmefähig** (geringer Mangel A17-1; Nachweis fehlt: Firefox, WebKit) | Schutzregeln, 19 Kriterien, siehe Abschnitt A17 unten; `abnahme-schutzregeln` |
 
 ### Nachprüfung auf `61e7ad20` (mit `cloud/integration` `609b11a`)
 
@@ -123,6 +125,37 @@ Eigene Prüffälle auf einem frischen Bau. Die Kennzeichnung «erwartet rot» is
 Prüffälle waren am alten Code rot, geändert wurde an ihnen nur die Markierung. A02-1, A03-1 bis A03-5, A04-1 bis A04-3, A04-5, A09-1 bis A09-4,
 A10-1 bis A10-8, A11-1, A11-3 und A11-4 bleiben behoben. Alle übrigen Mängel bestehen weiter. Die Rechenwege stehen in
 [MATHEMATIK-PRUEFUNG.md](MATHEMATIK-PRUEFUNG.md).
+
+### Nachprüfung auf `2df30430` (cloud/integration mit Schutzregeln, 22.12., nachts)
+
+286 von 286 Abnahmefällen ohne Barrierefreiheit und 326 von 326 Mathematikfällen wie erwartet. Barrierefreiheit: 47 von 47 wie erwartet.
+
+| Gegenstand | Ergebnis |
+|---|---|
+| A01-1 bis A01-4, A08-2, A08-3, A08-5, A08-7 bis A08-11, A08-13, A11-2 | **behoben**. Die Bauseite hat an meinen Prüffällen die Markierung entfernt und bei A01 die Fundstelle, bei A11 den Vergleich angepasst. Gelesen: Die Suche nach abgeschnittenen Namen greift weiter. Der Vergleich in A11 verdeckte einen Rest, siehe A11-5 |
+| A11-5, A17-1 | **neu**, beide gering |
+| A05-1, A05-4, A07-1, A08-4, A08-12, A13-2 bis A13-5, A14-1 bis A14-10, A14-12 bis A14-14, K-010-1, K-015-1, K-025-1, K-027-1, K-032-1, K-041-1, K-043-1 | **bestehen weiter** |
+
+### A17 Schutzregeln
+
+**Nicht abnahmefähig** (geringer Mangel A17-1; Nachweis fehlt: Firefox, WebKit). KI-Prüfung; die in `vorschlaege.md` verlangte Fachprüfung fehlt weiter.
+Eigene Fälle `abnahme-schutzregeln`, dazu `schutz-*` der Bauseite.
+
+| Kriterien | Ergebnis |
+|---|---|
+| S1 Altersgrenze auf den Tag, S2 Peak Week, S4 Umsatz, S5 Gewichtsband, S19 Erwachsene | erfüllt, am 18. Geburtstag, am Tag davor und ohne Geburtsdatum |
+| S3 Stoffe | erfüllt in 8 Sprachen auf Ernährung, Fuel und dem HYROX-Programm, auch bei gewählter Hitze. Bekannter Rest: Koffein als Messhinweis in zwei Kampfsportplänen und bei `hr_recovery_60s` |
+| S6, S7 Gewichtsabnahme und Massezunahme | erfüllt, −1,0 gegen −1,1 % je Woche |
+| S8, S9 Hinweise vor Maximaltests | erfüllt; im Browser an fünf Tests, für die übrigen über die Regel. Die Bestätigung hinterlässt keine Spur im Speicher, der Gruppentest speichert trotz Hinweis |
+| S10 Hitze | erfüllt. Für die Fachperson: `wall_balls_75`, `fran`, `grace` und `burpee_test_3min` tragen den Hinweis nicht, vergleichbare Belastungen wie `cindy_20min_amrap` und `sandbag_lunges_100m` schon |
+| S11 bis S15, S17 | erfüllt; die Altersgrenze der Sprintregel gilt auch beim Einlesen einer Plandatei |
+| S16 Lauf-Befunde | die vier Warnungen erfüllt, der Befund zum Tempo nicht (A17-1) |
+| S18 Bildschirm | 320 px in 8 Sprachen, axe hell und dunkel, ohne Netz in Ordnung; Firefox und WebKit fehlen |
+
+**Gegenprobe:** 33 absichtlich eingebaute Fehler, alle erkannt, 15 davon in der Fachlogik. Einer fiel erst nach einer Verschärfung auf
+(Aufsichtshinweis ohne Geburtsdatum). Kiosk, Stationsblatt, Aufsichtshinweis und «Schmerz unbekannt» am Bildschirm belegen dabei die Fälle der Bauseite.
+**Am Rand:** In `schutz-alter.spec.ts` fehlt den Mahlzeiten `updatedAt`, die App sortiert alle 28 aus. Der Fall prüft den beobachteten Umsatz damit nicht;
+die eigenen Fälle tun es.
 
 ### Abnahmefälle K-001 bis K-050 (Auftrag 05, Paket H)
 
@@ -216,6 +249,8 @@ Von den früher 21 Fällen sind drei inzwischen grün, zwei halb da, **16 fehlen
 | A10-7 | gering | Nicht abgehakte Eingaben der anderen Einheit gehen beim Neuladen verloren | tippen, Einheit wechseln, neu laden |
 | A10-8 | mittel | Korrektur im Log erreicht die Planerledigung nicht | 100 kg abschliessen, im Log auf 110 |
 | A11-1 | schwer | Import trennt Zeilen vor den Anführungszeichen; der Wert nach einer mehrzeiligen Notiz fehlt (`parseCsv`) | `Datum;Weitsprung;Notiz;Weitsprung 2` |
+| A11-5 | gering | Beginnt ein Text schon selbst mit Apostroph und Formelzeichen, geht der Apostroph beim Wiedereinlesen verloren (`escapeField` zählt vorhandene Apostrophe nur hinter Trennern, nicht am Anfang) | Notiz «'=schon» exportieren und einlesen: «=schon» |
+| A17-1 | gering | Der Befund «Tempo bei gleichem Puls hat sich bewegt» trägt ab 10 Läufen «Belegt durch deine Daten»; 10 s/km und 10 Läufe sind eigene Setzungen. `schwellen.md:554` schlägt «Hinweis» vor, in `vorschlaege.md` fehlt der Punkt | `runFinding.ts:85`, 10 Läufe im selben Pulsband, 10 s/km schneller |
 | A11-2 | gering | Trennt ein Programm am Semikolon, wird aus `Text;=1+1` eine Formelzelle; nicht in Excel geprüft | Notiz im Export |
 | A11-3 | mittel | Die eigene Export-CSV wird beim Einlesen nicht erkannt | Bericht-CSV einlesen |
 | A11-4 | mittel | Notizen gehen beim Wiedereinlesen verloren | wie A11-3 |
