@@ -55,7 +55,7 @@ export function MeaningPanel({ result, rating }: { result: StoredResult; rating:
         {lines.map((line) => (
           <li key={line.key} className="px-4 py-3">
             <p className="text-[13px] leading-relaxed">
-              {t(`meaning.${line.key}`, { ...line.params, text: line.text ?? '' })}
+              {t(line.fullKey ?? `meaning.${line.key}`, { ...line.params, text: line.text ?? '' })}
             </p>
             {line.to && (
               <Button asChild variant="outline" size="sm" className="mt-2">

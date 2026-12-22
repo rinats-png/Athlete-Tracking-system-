@@ -22,6 +22,7 @@ import { PerformanceJourney } from '@/components/signature/PerformanceJourney'
 import { formatDate, formatMeasurement, formatNumber, formatSigned } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
+import { OutdatedMark } from '@/features/shared/OutdatedMark'
 
 type Range = '1m' | '3m' | '6m' | '1y' | 'all'
 const RANGES: Range[] = ['1m', '3m', '6m', '1y', 'all']
@@ -71,7 +72,7 @@ export function HistoryHome() {
     const cutoff = days == null ? 0 : Date.now() - days * 86_400_000
     return comparableResults(data.results, activeSlug, device)
       .filter((r) => new Date(r.performedAt).getTime() >= cutoff)
-      .map((r) => ({ performedAt: r.performedAt, value: r.score as number }))
+      .map((r) => ({ performedAt: r.performedAt, value: r.score as number, testSlug: r.testSlug, protocol: r.protocol }))
   }, [data.results, activeSlug, range, device])
   // Andere Geräte nennt schon der Gerätehinweis; hier zählt nur, was am selben Gerät anders gemessen ist.
   const onDevice = device ? data.results.filter((r) => sameDevice(r.context?.equipment, device)) : data.results
@@ -161,6 +162,7 @@ export function HistoryHome() {
                 {deltaPercent != null ? `${formatSigned(deltaPercent, locale, 1)} %` : last ? fmt(last.value) : '—'}
               </p>
               <p className="mt-1 text-[13px] text-ink-muted">{t(`historyHome.range.${range}`)}</p>
+              {last && <OutdatedMark result={last} className="mt-1" />}
             </div>
             {test && (
               // Die Kurve trägt die Datenfarbe (Reihe 1), nicht die Aktionsfarbe.

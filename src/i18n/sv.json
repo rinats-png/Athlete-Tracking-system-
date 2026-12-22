@@ -330,7 +330,9 @@
     "equipmentMissing": "saknas: {{items}}",
     "equipmentDoable": "{{count}} av dem med din utrustning",
     "equipmentNoneDoable": "Inget här kan mätas med den utrustningen. Ett föremål till och katalogen fylls igen.",
-    "attachToOpen": "Räkna in i det öppna testtillfället ”{{title}}”. Utan bock förblir resultatet ett enskilt test och tillfället förblir öppet."
+    "attachToOpen": "Räkna in i det öppna testtillfället ”{{title}}”. Utan bock förblir resultatet ett enskilt test och tillfället förblir öppet.",
+    "phaseSet": "Serie {{n}} av {{of}}",
+    "phaseRest": "Vila"
   },
   "history": {
     "title": "Historik",
@@ -584,7 +586,8 @@
     "noBodyWeight": "Relativ styrka kan inte beräknas utan kroppsvikt.",
     "repsUnreliable": "Över {{limit}} repetitioner varierar 1RM-skattningen avsevärt.",
     "deviceRequired": "I det här testet beror resultatet på utrustningen. Ange vad som användes — annars är värdet inte jämförbart senare.",
-    "notANumber": "Inget entydigt tal – t.ex. {{example}}"
+    "notANumber": "Inget entydigt tal – t.ex. {{example}}",
+    "date": "Ange ett giltigt datum"
   },
   "attempts": {
     "title": "Försök",

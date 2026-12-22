@@ -1,7 +1,7 @@
 import type { ReferenceEntry } from '@/data/references'
 import type { TestDefinition } from '@/data/testCatalog'
 import { ageAt } from '@/domain/age'
-import { exclusionOf, type SubjectContext } from '@/domain/referenceSelection'
+import { exclusionOf, metricKeysFor, selectReferences, type RatingGap, type SubjectContext } from '@/domain/referenceSelection'
 import type { Sex } from '@/types/domain'
 
 /**
@@ -54,4 +54,20 @@ export function matchingReferences(
     disciplineIds: person.disciplineIds,
   }
   return references.filter((entry) => exclusionOf(entry, subject) == null)
+}
+
+/**
+ * Warum es trotz belegter Norm keinen Vergleich geben wird (Protokoll weicht
+ * ab, Nutzung ungeklärt …) — dieselbe Auskunft, die später am Ergebnis steht.
+ * `null`, wenn keine solche Norm auf die Person passt. Der Grund hängt nicht
+ * am Messwert, deshalb genügt ein Platzhalter für die Auswahl.
+ */
+export function withheldGap(test: TestDefinition, person: ReferencePerson, measuredOn: string): RatingGap | null {
+  const values = Object.fromEntries(metricKeysFor(test).map((key) => [key, 1]))
+  const { gap } = selectReferences(test.slug, values, {
+    sex: person.sex,
+    ageYears: ageAt(person.birthDate, measuredOn),
+    disciplineIds: person.disciplineIds,
+  })
+  return gap == null || ['no_value', 'no_sex', 'no_age', 'no_reference', 'anchor_only', 'median_only', 'orientation_only'].includes(gap) ? null : gap
 }

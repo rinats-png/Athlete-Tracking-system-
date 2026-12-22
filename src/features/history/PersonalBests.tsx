@@ -7,6 +7,7 @@ import { personalBests } from '@/domain/historyQuery'
 import { getTest } from '@/data/testCatalog'
 import { formatDate } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
+import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { cn } from '@/lib/utils'
 import type { AppLocale } from '@/types/domain'
@@ -64,6 +65,7 @@ export function PersonalBests({
                   {stale && ` · ${t('history.staleBest')}`}
                   {` · ${t('history.attempts', { count: best.attempts })}`}
                 </span>
+                <OutdatedMark result={best.result} />
               </Link>
             </li>
           )

@@ -223,7 +223,7 @@ const measurementQualityLow: InsightRule = {
     // kein Anlass, heute hinzuschauen.
     const since = shift(ctx.today, -60)
     const recent = ctx.results.filter((r) => r.score != null && r.performedAt.slice(0, 10) >= since)
-    const flagged = recent.filter((r) => assessQuality(r).status !== 'valid')
+    const flagged = recent.filter((r) => assessQuality(r, ctx.profile).status !== 'valid')
     if (flagged.length === 0) return []
     return [
       {
@@ -263,7 +263,7 @@ const performancePr: InsightRule = {
       const series = seriesOf(ctx.results, slug)
       if (!test || series.length < 2) continue
       const latest = series[series.length - 1]
-      if (latest.performedAt.slice(0, 10) < since || assessQuality(latest).status !== 'valid') continue
+      if (latest.performedAt.slice(0, 10) < since || assessQuality(latest, ctx.profile).status !== 'valid') continue
       const earlier = series.slice(0, -1).map((r) => r.score as number)
       const lowerIsBetter = test.direction === 'lower_is_better'
       const best = lowerIsBetter ? Math.min(...earlier) : Math.max(...earlier)
@@ -303,7 +303,7 @@ const performanceRegression: InsightRule = {
     const hits: RuleHit[] = []
     for (const slug of new Set(ctx.results.map((r) => r.testSlug))) {
       const test = getTest(slug)
-      const series = seriesOf(ctx.results, slug).filter((r) => assessQuality(r).status === 'valid')
+      const series = seriesOf(ctx.results, slug).filter((r) => assessQuality(r, ctx.profile).status === 'valid')
       if (!test || series.length < 6) continue
       const recent = series.slice(-2)
       // Die Schwankung aus der Zeit DAVOR: ein echter Rückgang soll seine

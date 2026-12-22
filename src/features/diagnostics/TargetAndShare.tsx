@@ -8,6 +8,7 @@ import { targetForNextLevel } from '@/domain/targetValue'
 import { directionOf } from '@/data/metricDirection'
 import { formatDate, formatMeasurement } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
+import { isOutdatedProtocol } from '@/domain/protocolRevision'
 import type { Rating } from '@/domain/rating'
 import type { TestDefinition } from '@/data/testCatalog'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -42,13 +43,15 @@ export function TargetPanel({
   const unit = rating.metricKey && rating.metricKey !== test.primaryMetric ? '' : test.primaryUnit
   const shown = formatMeasurement(target.value, unit, locale)
   const gap = formatMeasurement(target.distance, unit, locale)
+  // Ein Abstand unter der Anzeigegenauigkeit stünde als «0 schneller» da.
+  const tooSmall = !/[1-9]/.test(gap.value)
   const withUnit = (m: { value: string; unit: string }) => `${m.value}${m.unit ? ` ${m.unit}` : ''}`
 
   return (
     <Panel className="lg:col-span-2">
       <PanelHeader title={t('result.target')} subtitle={t('result.targetHint')} />
       <p className="px-4 py-3 text-[13px] leading-relaxed">
-        {t(direction === 'lower_is_better' ? 'result.targetLineLower' : 'result.targetLine', {
+        {t(tooSmall ? 'result.targetLineClose' : direction === 'lower_is_better' ? 'result.targetLineLower' : 'result.targetLine', {
           level: t(`rating.levels.${target.level}`),
           value: withUnit(shown),
           distance: withUnit(gap),
@@ -98,6 +101,7 @@ export function ShareLine({
     formatDate(result.performedAt, locale),
     pick(test.name, locale),
     formatResultValue(result, locale),
+    isOutdatedProtocol(result) ? t('protocol.outdatedShort') : null,
     rating.level ? t(`rating.levels.${rating.level}`) : null,
   ]
     .filter(Boolean)

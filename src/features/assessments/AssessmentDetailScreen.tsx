@@ -17,6 +17,7 @@ import {
 import { getTest } from '@/data/testCatalog'
 import { formatDate } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
+import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
@@ -149,6 +150,7 @@ export function AssessmentDetailScreen() {
                         {t(`dimensions.${test.dimension}`)}
                         {progress.additional.includes(slug) && ` · ${t('assessments.unplanned')}`}
                       </span>
+                      {result && <OutdatedMark result={result} />}
                     </span>
                     {result ? (
                       <span className="readout shrink-0 text-[14px] tabular-nums">

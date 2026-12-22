@@ -15,6 +15,7 @@ import { assessQuality, isOutlier } from '@/domain/dataQuality'
 import { getTest } from '@/data/testCatalog'
 import { formatDate } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
+import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { lookupCandidate } from '@/domain/benchmark'
 import { isModelPercentile, percentileShort, ratingContextOf } from '@/domain/referenceSelection'
 import { cn } from '@/lib/utils'
@@ -110,7 +111,7 @@ export function AssessmentSummaryScreen() {
               <tbody>
                 {results.map((result) => {
                   const test = getTest(result.testSlug)
-                  const quality = assessQuality(result)
+                  const quality = assessQuality(result, data.profile)
                   const outlier = isOutlier(result, data.results)
                   const candidate = test && result.score != null ? lookupCandidate(result, ratingContextOf(data.profile)) : null
                   return (
@@ -125,6 +126,7 @@ export function AssessmentSummaryScreen() {
                       </th>
                       <td className="readout px-4 py-2.5 tabular-nums">
                         {formatResultValue(result, locale, data.profile.unitSystem)}
+                        <OutdatedMark result={result} />
                       </td>
                       <td className="px-4 py-2.5 tabular-nums text-ink-secondary">
                         {candidate?.comparison.percentile != null ? percentileShort(candidate.comparison) : candidate?.level ? t(`rating.levels.${candidate.level}`) : '—'}

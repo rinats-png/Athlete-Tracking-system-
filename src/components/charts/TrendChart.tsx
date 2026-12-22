@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { HatchPattern, STRIPE_GAP, useHatchId, useMeasuredWidth } from './marks'
-import { formatDate, formatDuration, formatNumber } from '@/lib/format'
+import { formatDate, formatMeasurement, formatNumber } from '@/lib/format'
 import type { AppLocale, TrendPoint } from '@/types/domain'
 
 /**
@@ -106,8 +106,11 @@ export function TrendChart({
     return { sorted, values, x, y, lo, hi, fit, gaps }
   }, [points, showFit, H, W])
 
-  const formatValue = (value: number) =>
-    unit === 's' ? formatDuration(value) : formatNumber(value, locale, value < 10 ? 2 : 0)
+  const formatValue = (value: number) => {
+    if (unit !== 's') return formatNumber(value, locale, value < 10 ? 2 : 0)
+    const shown = formatMeasurement(value, unit, locale)
+    return `${shown.value}${shown.unit ? ` ${shown.unit}` : ''}`
+  }
 
   if (!view) return null
   const { sorted, x, y, lo, hi, fit, gaps } = view

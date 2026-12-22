@@ -330,7 +330,9 @@
     "equipmentMissing": "manque : {{items}}",
     "equipmentDoable": "dont {{count}} avec ton matériel",
     "equipmentNoneDoable": "Rien ici n'est mesurable avec ce matériel. Un élément de plus et le catalogue se remplit à nouveau.",
-    "attachToOpen": "Compter dans la session ouverte « {{title}} ». Sans coche, le résultat reste un test isolé et la session reste ouverte."
+    "attachToOpen": "Compter dans la session ouverte « {{title}} ». Sans coche, le résultat reste un test isolé et la session reste ouverte.",
+    "phaseSet": "Série {{n}} sur {{of}}",
+    "phaseRest": "Repos"
   },
   "history": {
     "title": "Historique",
@@ -584,7 +586,8 @@
     "noBodyWeight": "La force relative ne peut pas être calculée sans poids de corps.",
     "repsUnreliable": "Au-delà de {{limit}} répétitions, l'estimation du 1RM varie considérablement.",
     "deviceRequired": "Pour ce test, le résultat dépend de l'appareil. Note lequel a été utilisé — sinon la valeur ne sera pas comparable plus tard.",
-    "notANumber": "Nombre non valide ou ambigu – p. ex. {{example}}"
+    "notANumber": "Nombre non valide ou ambigu – p. ex. {{example}}",
+    "date": "Saisis une date valide"
   },
   "attempts": {
     "title": "Tentatives",

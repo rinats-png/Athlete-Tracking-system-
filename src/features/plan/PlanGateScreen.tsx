@@ -45,7 +45,7 @@ export function PlanGateScreen() {
     const asOf = new Date()
     const axes = radarProfile(data.results, 'population', asOf, profile.disciplineId, ratingContextOf(profile))
     const gap = requirementGap(axes, profile.disciplineId)
-    return { gap, gate: assessmentGate(gap, axes, dataConfidence(data.results, asOf).level, asOf) }
+    return { gap, gate: assessmentGate(gap, axes, dataConfidence(data.results, asOf, profile).level, asOf) }
   }, [data.results, profile])
 
   const sport = discipline ? (pick(discipline.name, locale) ?? '') : ''

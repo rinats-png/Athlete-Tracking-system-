@@ -19,6 +19,7 @@ import type { PerformanceDimension, TestCategory } from '@/types/domain'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
+import { isDay } from '@/domain/validation'
 import { localDay } from '@/domain/diary'
 
 type Filter = TestCategory | 'all'
@@ -436,6 +437,7 @@ export function AssessmentCreateScreen() {
                   onChange={(e) => setPerformedOn(e.target.value)}
                   className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
                 />
+                {!isDay(performedOn) && <span role="alert" className="mt-1 block text-[11px] text-critical">{t('validation.date')}</span>}
               </label>
               <label className="block">
                 <span className="label-tag">{t('assessments.titleField')}</span>
@@ -443,7 +445,7 @@ export function AssessmentCreateScreen() {
                   type="text"
                   value={title}
                   maxLength={120}
-                  placeholder={defaultAssessmentTitle(batterySlug, performedOn, locale)}
+                  placeholder={isDay(performedOn) ? defaultAssessmentTitle(batterySlug, performedOn, locale) : undefined}
                   onChange={(e) => setTitle(e.target.value)}
                   className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
                 />
@@ -455,7 +457,7 @@ export function AssessmentCreateScreen() {
                 variant="primary"
                 size="md"
                 className="w-full"
-                disabled={selected.length === 0}
+                disabled={selected.length === 0 || !isDay(performedOn)}
                 onClick={start}
               >
                 <Check size={15} strokeWidth={2.5} aria-hidden />

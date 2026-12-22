@@ -30,6 +30,11 @@ export interface ValidationIssue {
 /** Ab wie vielen Wiederholungen die 1RM-Schätzung merklich streut. */
 export const REPS_RELIABLE_LIMIT = 10
 
+/** Ein vollständiges Datum aus einem Datumsfeld (YYYY-MM-DD). Ein geleertes Feld liefert ''. */
+export function isDay(day: string): boolean {
+  return /^(19|2\d)\d{2}-\d{2}-\d{2}$/.test(day) && Number.isFinite(Date.parse(`${day}T12:00:00Z`))
+}
+
 export function validateTestInput(
   test: TestDefinition,
   values: Record<string, number | null | undefined>,
@@ -73,7 +78,10 @@ export function validateTestInput(
     })
   }
 
-  if (context.performedOn) {
+  if (context.performedOn != null && !isDay(context.performedOn.slice(0, 10))) {
+    // Ohne gültigen Tag gibt es keinen Messzeitpunkt (und `toISOString` wirft).
+    issues.push({ field: 'performedOn', severity: 'error', messageKey: 'validation.date' })
+  } else if (context.performedOn) {
     const day = context.performedOn.slice(0, 10)
     const today = localDay()
     if (day > today) {
@@ -82,6 +90,16 @@ export function validateTestInput(
   }
 
   return issues
+}
+
+/**
+ * Ein einzeln erfasster Leistungswert (Kiosk, Gruppentest) gegen die Grenzen
+ * seines Katalogfelds — dieselbe Regel wie im Formular. Eine abgeleitete
+ * Kennzahl ohne eigenes Feld hat keine hinterlegten Grenzen.
+ */
+export function valueIssues(test: TestDefinition, fieldKey: string, value: number | null | undefined): ValidationIssue[] {
+  const field = test.fields.find((f) => f.key === fieldKey)
+  return !field || value == null || !Number.isFinite(value) ? [] : checkRange(field, value)
 }
 
 function checkRange(field: TestField, value: number): ValidationIssue[] {

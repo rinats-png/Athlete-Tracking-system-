@@ -330,7 +330,9 @@
     "equipmentMissing": "mangler: {{items}}",
     "equipmentDoable": "{{count}} av dem med ditt utstyr",
     "equipmentNoneDoable": "Ingenting her kan måles med dette utstyret. Én ting til, og katalogen fylles igjen.",
-    "attachToOpen": "Tell med i den åpne økten «{{title}}». Uten avkrysning forblir resultatet en enkelttest og økten forblir åpen."
+    "attachToOpen": "Tell med i den åpne økten «{{title}}». Uten avkrysning forblir resultatet en enkelttest og økten forblir åpen.",
+    "phaseSet": "Serie {{n}} av {{of}}",
+    "phaseRest": "Pause"
   },
   "history": {
     "title": "Historikk",
@@ -584,7 +586,8 @@
     "noBodyWeight": "Relativ styrke kan ikke beregnes uten kroppsvekt.",
     "repsUnreliable": "Over {{limit}} repetisjoner varierer 1RM-estimatet betydelig.",
     "deviceRequired": "For denne testen avhenger resultatet av apparatet. Noter hva som ble brukt — ellers er verdien ikke sammenlignbar senere.",
-    "notANumber": "Ikke et entydig tall – f.eks. {{example}}"
+    "notANumber": "Ikke et entydig tall – f.eks. {{example}}",
+    "date": "Oppgi en gyldig dato"
   },
   "attempts": {
     "title": "Forsøk",

@@ -1,6 +1,7 @@
 import { disciplineById, coreSlugs } from '@/data/sportProfiles'
 import { confidenceScore, RECENCY_FULL_DAYS } from '@/domain/analytics'
 import { changeReport, type ChangeReport } from '@/domain/change'
+import type { QualityPerson } from '@/domain/dataQuality'
 import { nextTests, type NextTestSuggestion } from '@/domain/nextTest'
 import { requirementGap, type RequirementRow } from '@/domain/requirementGap'
 import { radarProfile } from '@/lib/scoring'
@@ -32,10 +33,10 @@ export type ConfidenceLevel = 'HIGH' | 'MODERATE' | 'LOW' | 'INSUFFICIENT'
  * bewertete Messung INSUFFICIENT. Es ist dieselbe Grenze wie bei
  * `confidenceLabel` in `metricContract.ts`.
  */
-export function dataConfidence(results: StoredResult[], asOf: Date = new Date()): { level: ConfidenceLevel; score: number } {
+export function dataConfidence(results: StoredResult[], asOf: Date = new Date(), person?: QualityPerson): { level: ConfidenceLevel; score: number } {
   const scored = results.filter((r) => r.score != null)
   if (scored.length === 0) return { level: 'INSUFFICIENT', score: 0 }
-  const { score } = confidenceScore(results, asOf)
+  const { score } = confidenceScore(results, asOf, person)
   const level: ConfidenceLevel = score >= 70 ? 'HIGH' : score >= 40 ? 'MODERATE' : 'LOW'
   return { level, score }
 }
@@ -186,7 +187,7 @@ export function athleteToday(athlete: Pick<StoredAthlete, 'profile' | 'results' 
   )
   return {
     hasData: scored.length > 0,
-    confidence: dataConfidence(results, asOf),
+    confidence: dataConfidence(results, asOf, profile),
     coverage: assessmentCoverage(profile.disciplineId, results, asOf),
     changes: recentChanges(results),
     gap,

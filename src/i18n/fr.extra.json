@@ -298,15 +298,15 @@
   },
   "meaning": {
     "title": "Qu'est-ce que cela signifie ?",
-    "hint": "Quatre phrases, toutes calculées à partir de tes propres données. Aucune n'est un avis médical.",
+    "hint": "Calculé à partir de tes mesures et, lorsqu'il existe, du groupe de comparaison nommé. Rien de cela n'est un avis médical.",
     "percentile": "Sur 100 personnes du groupe « {{group}} », environ {{below}} seraient sous ta valeur et {{above}} au-dessus.",
     "band": "La source attribue cette valeur à la bande « {{band}} », par rapport à {{group}}. Elle ne donne pas de percentile.",
     "noReference": "Il n'existe pas de groupe de comparaison publié pour ce test. La valeur dit quelque chose de toi par rapport à toi-même — et l'app n'affirme rien de plus ici.",
     "changeFirst": "Pas encore de mesure antérieure : une variation apparaît à partir de la deuxième. À partir de la quatrième, l'app connaît aussi ta dispersion de mesure et peut en distinguer un changement réel.",
     "changeUnknown": "{{points}} mesures à ce jour. Pour une affirmation solide sur le changement, l'app en a besoin d'au moins quatre — en dessous, un progrès réel ne peut pas être distingué de la dispersion de mesure.",
-    "changeNoise": "{{percent}} % d'écart par rapport à la dernière mesure il y a {{days}} jours. Ta dispersion de mesure est de {{detectable}} % — l'écart ne peut pas en être distingué et ne compte pas comme changement.",
-    "changeBetter": "{{percent}} % de mieux qu'il y a {{days}} jours. Cela dépasse ta dispersion de mesure de {{detectable}} % et constitue donc un changement réel.",
-    "changeWorse": "{{percent}} % de moins qu'il y a {{days}} jours. Cela dépasse ta dispersion de mesure de {{detectable}} % et constitue donc un changement réel — pas une erreur de mesure.",
+    "changeNoise": "{{percent}} % d'écart par rapport à la dernière mesure il y a {{days}} jours. Ta dispersion de mesure est de {{error}} % ; un changement n'est détectable qu'à partir de {{detectable}} %. L'écart ne compte donc pas comme changement.",
+    "changeBetter": "{{percent}} % de mieux qu'il y a {{days}} jours. Avec ta dispersion de mesure de {{error}} %, un changement est détectable à partir de {{detectable}} % — il s'agit donc d'un changement réel.",
+    "changeWorse": "{{percent}} % de moins qu'il y a {{days}} jours. Avec ta dispersion de mesure de {{error}} %, un changement est détectable à partir de {{detectable}} % — il s'agit donc d'un changement réel, pas d'une erreur de mesure.",
     "limit": "Pour que la mesure suivante reste comparable : {{text}}",
     "limitGeneric": "Aucune procédure dédiée n'est encore enregistrée pour ce test. En général : {{text}}",
     "next": "Utile à mesurer ensuite : {{test}}. Ce qui est entraîné en conséquence est une décision d'entraîneur — pas de cette app.",
@@ -320,7 +320,9 @@
     },
     "percentileModel": "Estimation à partir de la moyenne et de la dispersion : sur 100 personnes du groupe « {{group}} », environ ≈{{below}} seraient sous ta valeur et ≈{{above}} au-dessus.",
     "limitSwim": "Pour que la prochaine mesure soit comparable : même bassin, même nage, même type de départ, même chronométrage et même heure.",
-    "changeFirstProtocol": "Pas encore de mesure antérieure dans les mêmes conditions. Des mesures avec une autre méthode, un autre protocole ou une autre charge ne montrent pas un changement chez toi, mais une autre mesure."
+    "changeFirstProtocol": "Pas encore de mesure antérieure dans les mêmes conditions. Des mesures avec une autre méthode, un autre protocole ou une autre charge ne montrent pas un changement chez toi, mais une autre mesure.",
+    "percentileLower": "Sur 100 personnes du groupe « {{group}} », environ {{above}} seraient au-dessus de ta valeur et {{below}} en dessous. Ici, la valeur la plus basse est la meilleure.",
+    "percentileModelLower": "Estimation à partir de la moyenne et de la dispersion : sur 100 personnes du groupe « {{group}} », environ ≈{{above}} seraient au-dessus de ta valeur et ≈{{below}} en dessous. Ici, la valeur la plus basse est la meilleure."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Vitesse moyenne sur la distance. Sur les sprints courts, elle contient aussi la phase d'accélération.",
@@ -1081,7 +1083,8 @@
     "rawData": "Données brutes",
     "recalculated": "Classement recalculé : depuis l’enregistrement (état des références {{version}}), la base de comparaison a changé (aujourd’hui {{current}}). Ta valeur mesurée est inchangée.",
     "withdrawn": "La règle de référence d'alors (état des références {{version}}) n'est plus utilisée. Ce qui figure ici suit l'état actuel ({{current}}). Ta valeur mesurée est inchangée.",
-    "formerGroup": "Comparé à l'époque avec : {{group}}."
+    "formerGroup": "Comparé à l'époque avec : {{group}}.",
+    "targetLineClose": "Pour « {{level}} », cette référence demande {{value}}. L'écart avec ta valeur est plus petit que la précision affichée."
   },
   "reminders": {
     "eyebrow": "Historique",

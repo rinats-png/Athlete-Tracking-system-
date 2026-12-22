@@ -122,10 +122,10 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     prepare: [],
     valid: [],
     goal: bi("Ringerspezifische wiederholte Wurfleistung und Ermüdungsreaktion.", "Wrestling-specific repeated throwing performance and fatigue response."),
-    setup: bi("Matte, zwei gleich schwere Wurfpartner, Timer, Herzfrequenzmessung.", "Mat, two throwing partners of equal weight, timer, heart rate measurement."),
+    setup: bi("Matte, ein Wurfpartner gleicher Gewichtsklasse, Timer, Herzfrequenzmessung.", "Mat, one throwing partner of the same weight class, timer, heart rate measurement."),
     steps: [
       bi("Testperson zentral positionieren.", "Position the test subject centrally."),
-      bi("Standardisierte Wurftechnik mit abwechselnden Partnern ausführen.", "Perform the standardised throwing technique with alternating partners."),
+      bi("Standardisierte Wurftechnik durchgehend am selben Partner ausführen.", "Perform the standardised throwing technique on the same partner throughout."),
       bi("Die in der App hinterlegte SWFT-Serie vollständig absolvieren.", "Complete the SWFT series stored in the app in full."),
       bi("Alle gültigen Würfe zählen.", "Count all valid throws."),
       bi("Herzfrequenz gemäß Protokoll erfassen.", "Record heart rate according to the protocol."),

@@ -298,15 +298,15 @@
   },
   "meaning": {
     "title": "Wat betekent dit?",
-    "hint": "Vier zinnen, allemaal berekend uit je eigen gegevens. Geen ervan is een medische uitspraak.",
+    "hint": "Berekend uit je metingen en, waar die er is, uit de genoemde vergelijkingsgroep. Niets daarvan is een medische uitspraak.",
     "percentile": "Van 100 mensen uit de groep “{{group}}” zouden er ongeveer {{below}} onder jouw waarde liggen en {{above}} erboven.",
     "band": "De bron deelt deze waarde in bij de band “{{band}}”, ten opzichte van {{group}}. Ze levert geen percentiel op.",
     "noReference": "Voor deze test bestaat geen gepubliceerde vergelijkingsgroep. De waarde zegt iets over jou vergeleken met jezelf — en de app beweert hier niets meer.",
     "changeFirst": "Nog geen eerdere meting: een verandering verschijnt vanaf de tweede. Vanaf de vierde kent de app ook je meetspreiding en kan ze werkelijke verandering daarvan onderscheiden.",
     "changeUnknown": "Tot nu toe {{points}} metingen. Voor een deugdelijke uitspraak over verandering heeft de app er minstens vier nodig — daaronder is werkelijke vooruitgang niet van meetspreiding te onderscheiden.",
-    "changeNoise": "{{percent}} % verschil met de laatste meting {{days}} dagen geleden. Je meetspreiding is {{detectable}} % — het verschil is daar niet van te onderscheiden en telt niet als verandering.",
-    "changeBetter": "{{percent}} % beter dan {{days}} dagen geleden. Dat overstijgt je meetspreiding van {{detectable}} % en is daarmee een werkelijke verandering.",
-    "changeWorse": "{{percent}} % zwakker dan {{days}} dagen geleden. Dat overstijgt je meetspreiding van {{detectable}} % en is daarmee een werkelijke verandering — geen meetfout.",
+    "changeNoise": "{{percent}} % verschil met de laatste meting {{days}} dagen geleden. Je meetspreiding is {{error}} %; een verandering is pas aantoonbaar vanaf {{detectable}} %. Het verschil telt daarom niet als verandering.",
+    "changeBetter": "{{percent}} % beter dan {{days}} dagen geleden. Bij je meetspreiding van {{error}} % is een verandering aantoonbaar vanaf {{detectable}} % — dit is dus een werkelijke verandering.",
+    "changeWorse": "{{percent}} % zwakker dan {{days}} dagen geleden. Bij je meetspreiding van {{error}} % is een verandering aantoonbaar vanaf {{detectable}} % — dit is dus een werkelijke verandering, geen meetfout.",
     "limit": "Zodat de volgende meting vergelijkbaar blijft: {{text}}",
     "limitGeneric": "Voor deze test is nog geen eigen uitvoering opgeslagen. In het algemeen: {{text}}",
     "next": "Zinvol om als volgende te meten: {{test}}. Wat daaruit getraind wordt, is een beslissing van de trainer — niet van deze app.",
@@ -320,7 +320,9 @@
     },
     "percentileModel": "Schatting uit gemiddelde en spreiding: van 100 personen uit de groep ‘{{group}}’ zouden er ongeveer ≈{{below}} onder jouw waarde zitten en ≈{{above}} erboven.",
     "limitSwim": "Om de volgende meting vergelijkbaar te houden: hetzelfde bad, dezelfde slag, startwijze, tijdmeting en tijd van de dag.",
-    "changeFirstProtocol": "Nog geen eerdere meting onder dezelfde omstandigheden. Metingen met een andere methode, een ander protocol of een andere last tonen geen verandering bij jou, maar een andere meting."
+    "changeFirstProtocol": "Nog geen eerdere meting onder dezelfde omstandigheden. Metingen met een andere methode, een ander protocol of een andere last tonen geen verandering bij jou, maar een andere meting.",
+    "percentileLower": "Van 100 mensen uit de groep “{{group}}” zouden er ongeveer {{above}} boven jouw waarde liggen en {{below}} eronder. Hier is de lagere waarde de betere.",
+    "percentileModelLower": "Schatting uit gemiddelde en spreiding: van 100 personen uit de groep ‘{{group}}’ zouden er ongeveer ≈{{above}} boven jouw waarde zitten en ≈{{below}} eronder. Hier is de lagere waarde de betere."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Gemiddelde snelheid over de afstand. Bij korte sprints bevat ze ook de versnellingsfase.",
@@ -1081,7 +1083,8 @@
     "rawData": "Ruwe gegevens",
     "recalculated": "Beoordeling opnieuw berekend: sinds het opslaan (referentiestand {{version}}) is de vergelijkingsbasis veranderd (nu {{current}}). Je gemeten waarde is ongewijzigd.",
     "withdrawn": "De referentieregel van toen (referentiestand {{version}}) wordt niet meer gebruikt. Wat hier staat, volgt de huidige stand ({{current}}). Je meetwaarde is ongewijzigd.",
-    "formerGroup": "Toen vergeleken met: {{group}}."
+    "formerGroup": "Toen vergeleken met: {{group}}.",
+    "targetLineClose": "Voor “{{level}}” vereist deze referentie {{value}}. Het verschil met jouw waarde is kleiner dan de weergegeven nauwkeurigheid."
   },
   "reminders": {
     "eyebrow": "Historie",

@@ -85,7 +85,12 @@ export const COMBAT_TESTS: TestBlueprint[] = [
       { key: 'hrAfter1min', type: 'integer', unit: 'bpm', required: true, min: 60, max: 240 },
       { key: 'rpe', type: 'rpe', required: false, min: 1, max: 10 },
     ],
-    protocol: { mode: 'countdown', durationSeconds: 75 },
+    // Die Uhr läuft durch: 15/30/30 s Würfe mit je 10 s Pause.
+    protocol: {
+      mode: 'countdown',
+      durationSeconds: 95,
+      phases: [{ seconds: 15 }, { seconds: 10, rest: true }, { seconds: 30 }, { seconds: 10, rest: true }, { seconds: 30 }],
+    },
     requiresBodyWeight: false,
     derivedMetrics: ['sjft_index', 'totalThrows'],
     derive: (values, _ctx, put) => {

@@ -24,6 +24,7 @@ import { axisLabel } from '@/data/profileAxes'
 import { getTest } from '@/data/testCatalog'
 import { formatDate, formatNumber, formatSigned } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
+import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { cn } from '@/lib/utils'
 import { DETECTION_FACTOR, typicalErrorPercent } from '@/domain/change'
 import { pick } from '@/i18n/pick'
@@ -48,7 +49,7 @@ export function AnalysisDeepDive() {
   const locale = useLocale()
   const { data } = useAppData()
 
-  const confidence = useMemo(() => confidenceScore(data.results), [data.results])
+  const confidence = useMemo(() => confidenceScore(data.results, new Date(), data.profile), [data.results, data.profile])
   const axes = useMemo(() => radarProfile(data.results, 'population', new Date(), data.profile.disciplineId, ratingContextOf(data.profile)), [
     data.results,
     data.profile,
@@ -193,12 +194,14 @@ export function AnalysisDeepDive() {
                         <span className="block text-[11px] text-ink-muted">
                           {formatDate(row.baseline.performedAt, locale)}
                         </span>
+                        <OutdatedMark result={row.baseline} />
                       </td>
                       <td className="readout px-4 py-2.5 tabular-nums">
                         {formatResultValue(row.current, locale, data.profile.unitSystem)}
                         <span className="block text-[11px] text-ink-muted">
                           {formatDate(row.current.performedAt, locale)}
                         </span>
+                        <OutdatedMark result={row.current} />
                       </td>
                       <td className="px-4 py-2.5" data-testid={`analysis-change-${row.testSlug}`}>
                         {/* Ohne dieses Mass sähe eine Tagesschwankung genauso
@@ -228,7 +231,7 @@ export function AnalysisDeepDive() {
                       <td className="px-4 py-2.5">
                         <TrendBadge trend={trend} />
                         <FlagList
-                          flags={flagsFor(row.current, data.results)}
+                          flags={flagsFor(row.current, data.results, data.profile)}
                           className="mt-1"
                         />
                       </td>
@@ -305,11 +308,13 @@ export function AnalysisDeepDive() {
                           {row.before
                             ? formatResultValue(row.before, locale, data.profile.unitSystem)
                             : '—'}
+                          {row.before && <OutdatedMark result={row.before} />}
                         </td>
                         <td className="readout px-4 py-2.5 tabular-nums">
                           {row.after
                             ? formatResultValue(row.after, locale, data.profile.unitSystem)
                             : '—'}
+                          {row.after && <OutdatedMark result={row.after} />}
                         </td>
                         <td className="px-4 py-2.5" data-testid={`analysis-pair-${row.testSlug}`}>
                           {row.onlyIn ? (

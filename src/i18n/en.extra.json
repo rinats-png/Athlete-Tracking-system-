@@ -298,15 +298,15 @@
   },
   "meaning": {
     "title": "What does this mean?",
-    "hint": "Four sentences, all computed from your own data. None of them is a medical statement.",
+    "hint": "Computed from your measurements and, where there is one, from the named comparison group. None of it is a medical statement.",
     "percentile": "Of 100 people from the group “{{group}}”, roughly {{below}} would be below your value and {{above}} above it.",
     "band": "The source assigns this value to the band “{{band}}”, relative to {{group}}. It yields no percentile.",
     "noReference": "There is no published comparison group for this test. The value says something about you compared with yourself — and the app claims nothing more here.",
     "changeFirst": "No previous measurement yet: a change appears from the second one. From the fourth the app also knows your measurement spread and can separate real change from it.",
     "changeUnknown": "{{points}} measurements so far. For a sound statement about change the app needs at least four — below that, real progress cannot be separated from measurement spread.",
-    "changeNoise": "{{percent}} % difference from the last measurement {{days}} days ago. Your measurement spread is {{detectable}} % — the difference cannot be separated from it and does not count as a change.",
-    "changeBetter": "{{percent}} % better than {{days}} days ago. That exceeds your measurement spread of {{detectable}} % and is therefore a real change.",
-    "changeWorse": "{{percent}} % weaker than {{days}} days ago. That exceeds your measurement spread of {{detectable}} % and is therefore a real change — not a measurement error.",
+    "changeNoise": "{{percent}} % difference from the last measurement {{days}} days ago. Your measurement spread is {{error}} %; a change is only detectable from {{detectable}} %. The difference therefore does not count as a change.",
+    "changeBetter": "{{percent}} % better than {{days}} days ago. With your measurement spread of {{error}} %, a change is detectable from {{detectable}} % — so this is a real change.",
+    "changeWorse": "{{percent}} % weaker than {{days}} days ago. With your measurement spread of {{error}} %, a change is detectable from {{detectable}} % — so this is a real change, not a measurement error.",
     "limit": "So the next measurement stays comparable: {{text}}",
     "limitGeneric": "No dedicated procedure is stored for this test yet. In general: {{text}}",
     "next": "Sensible to measure next: {{test}}. What is trained as a result is a coach’s decision — not this app’s.",
@@ -320,7 +320,9 @@
     },
     "percentileModel": "Estimate from mean and spread: out of 100 people in the group “{{group}}”, about ≈{{below}} would be below your value and ≈{{above}} above it.",
     "limitSwim": "To keep the next measurement comparable: same pool, stroke, start type, timing and time of day.",
-    "changeFirstProtocol": "No earlier measurement under the same conditions yet. Measurements with a different method, protocol or load do not show a change in you, but a different measurement."
+    "changeFirstProtocol": "No earlier measurement under the same conditions yet. Measurements with a different method, protocol or load do not show a change in you, but a different measurement.",
+    "percentileLower": "Of 100 people from the group “{{group}}”, roughly {{above}} would be above your value and {{below}} below it. Here the lower value is the better one.",
+    "percentileModelLower": "Estimate from mean and spread: out of 100 people in the group “{{group}}”, about ≈{{above}} would be above your value and ≈{{below}} below it. Here the lower value is the better one."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Mean velocity over the distance. In short sprints it also contains the acceleration phase.",
@@ -1081,7 +1083,8 @@
     "rawData": "Raw data",
     "recalculated": "Classification recalculated: since you saved this (reference state {{version}}) the basis of comparison has changed (now {{current}}). Your measured value is unchanged.",
     "withdrawn": "The reference rule used back then (reference state {{version}}) is no longer in use. What you see here follows today's state ({{current}}). Your measured value is unchanged.",
-    "formerGroup": "Compared back then with: {{group}}."
+    "formerGroup": "Compared back then with: {{group}}.",
+    "targetLineClose": "For “{{level}}” this reference requires {{value}}. The gap to your value is smaller than the displayed precision."
   },
   "reminders": {
     "eyebrow": "History",

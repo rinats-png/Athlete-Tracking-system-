@@ -330,7 +330,9 @@
     "equipmentMissing": "fehlt: {{items}}",
     "equipmentDoable": "{{count}} davon mit deiner Ausrüstung",
     "equipmentNoneDoable": "Mit dieser Ausrüstung lässt sich hier nichts messen. Ein Stück mehr, und der Katalog füllt sich wieder.",
-    "attachToOpen": "Zum laufenden Termin «{{title}}» zählen. Ohne Haken bleibt das Ergebnis ein Einzeltest und der Termin offen."
+    "attachToOpen": "Zum laufenden Termin «{{title}}» zählen. Ohne Haken bleibt das Ergebnis ein Einzeltest und der Termin offen.",
+    "phaseSet": "Serie {{n}} von {{of}}",
+    "phaseRest": "Pause"
   },
   "history": {
     "title": "Verlauf",
@@ -584,7 +586,8 @@
     "noBodyWeight": "Ohne Körpergewicht lässt sich die Relativkraft nicht berechnen.",
     "repsUnreliable": "Ab {{limit}} Wiederholungen streut die 1RM-Schätzung deutlich.",
     "deviceRequired": "Bei diesem Test hängt das Ergebnis am Messgerät. Trage ein, womit gemessen wurde — sonst ist der Wert später nicht vergleichbar.",
-    "notANumber": "Keine eindeutige Zahl – z. B. {{example}}"
+    "notANumber": "Keine eindeutige Zahl – z. B. {{example}}",
+    "date": "Bitte ein gültiges Datum eintragen"
   },
   "attempts": {
     "title": "Versuche",

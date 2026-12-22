@@ -110,7 +110,7 @@ export function athleteRows(
     .map((athlete): AthleteRow => {
       const data = toView(athlete)
       const axes = radarProfile(data.results, 'population', asOf, data.profile.disciplineId, ratingContextOf(data.profile))
-      const confidence = confidenceScore(data.results, asOf).score
+      const confidence = confidenceScore(data.results, asOf, data.profile).score
       const trend = overallTrend(data)
       const limiter = limiters(axes, data.results)[0] ?? null
 

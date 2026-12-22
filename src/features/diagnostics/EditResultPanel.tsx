@@ -5,6 +5,7 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
+import { hasErrors, issuesFor, validateTestInput } from '@/domain/validation'
 import type { StoredResult } from '@/lib/store/localStore'
 
 /**
@@ -60,16 +61,23 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
     )
   }
 
+  const parsed: Record<string, number> = {}
+  let unreadable = false
+  for (const field of test.fields) {
+    const raw = values[field.key]
+    if (raw == null || raw.trim() === '') continue
+    const num = Number(raw.replace(',', '.'))
+    if (Number.isFinite(num)) parsed[field.key] = num
+    else unreadable = true
+  }
+  // Dieselben Grenzen wie beim Erfassen. Die Geräteangabe steht nicht in
+  // diesem Formular und darf eine Korrektur nicht sperren.
+  const issues = validateTestInput(test, parsed, { performedOn: day }).filter((i) => i.severity === 'error' && i.field !== 'equipment')
+  const blocked = unreadable || hasErrors(issues)
+
   const submit = (event: React.FormEvent) => {
     event.preventDefault()
-    const parsed: Record<string, number> = {}
-    for (const field of test.fields) {
-      const raw = values[field.key]
-      if (raw == null || raw.trim() === '') continue
-      const num = Number(raw.replace(',', '.'))
-      if (!Number.isFinite(num)) return
-      parsed[field.key] = num
-    }
+    if (blocked) return
     /*
      * Die Uhrzeit des ursprünglichen Eintrags bleibt erhalten: geändert wird
      * der TAG, und zwei Messungen am selben Tag sollen ihre Reihenfolge
@@ -96,7 +104,13 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
               inputMode="decimal"
               value={values[field.key] ?? ''}
               onChange={(e) => setValues((v) => ({ ...v, [field.key]: e.target.value }))}
+              aria-invalid={issuesFor(issues, field.key).length > 0 || undefined}
             />
+            {issuesFor(issues, field.key).map((issue) => (
+              <span key={issue.messageKey} role="alert" className="mt-1 block text-[11px] text-critical">
+                {t(issue.messageKey, issue.values)}
+              </span>
+            ))}
           </label>
         ))}
 
@@ -107,13 +121,19 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
             type="date"
             value={day}
             onChange={(e) => setDay(e.target.value)}
+            aria-invalid={issuesFor(issues, 'performedOn').length > 0 || undefined}
           />
+          {issuesFor(issues, 'performedOn').map((issue) => (
+            <span key={issue.messageKey} role="alert" className="mt-1 block text-[11px] text-critical">
+              {t(issue.messageKey, issue.values)}
+            </span>
+          ))}
         </label>
 
         <p className="text-[12px] leading-relaxed text-ink-muted">{t('editResult.recalculates')}</p>
 
         <div className="flex gap-2">
-          <Button type="submit" size="sm" variant="primary">
+          <Button type="submit" size="sm" variant="primary" disabled={blocked}>
             {t('editResult.save')}
           </Button>
           <Button type="button" size="sm" variant="ghost" onClick={() => setOpen(false)}>

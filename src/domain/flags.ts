@@ -1,7 +1,7 @@
 import { getTest } from '@/data/testCatalog'
 import { changeReport } from '@/domain/change'
-import { assessQuality, isOutlier } from '@/domain/dataQuality'
 import { sameProtocol } from '@/domain/protocolMatch'
+import { assessQuality, isOutlier, type QualityPerson } from '@/domain/dataQuality'
 import { isPersonalBest } from '@/lib/scoring'
 import type { StoredResult } from '@/lib/store/localStore'
 
@@ -50,7 +50,7 @@ export interface Flag {
 /** Unterhalb dieses RPE gilt ein Maximaltest als nicht ausbelastet. */
 export const SUBMAXIMAL_RPE = 8
 
-export function flagsFor(result: StoredResult, history: StoredResult[]): Flag[] {
+export function flagsFor(result: StoredResult, history: StoredResult[], person?: QualityPerson): Flag[] {
   const test = getTest(result.testSlug)
   const flags: Flag[] = []
   if (!test || result.score == null) return flags
@@ -124,7 +124,7 @@ export function flagsFor(result: StoredResult, history: StoredResult[]): Flag[] 
     flags.push({ kind: 'submaximal_effort', values: { rpe } })
   }
 
-  if (assessQuality(result).status === 'incomplete') {
+  if (assessQuality(result, person).status === 'incomplete') {
     flags.push({ kind: 'missing_context', values: {} })
   }
 

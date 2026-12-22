@@ -50,7 +50,7 @@ export function OnePagerScreen() {
     () => radarProfile(comparableByProtocol(data.results), 'personal_best', new Date(), data.profile.disciplineId, ratingContextOf(data.profile)),
     [data.results, data.profile],
   )
-  const confidence = useMemo(() => confidenceScore(data.results), [data.results])
+  const confidence = useMemo(() => confidenceScore(data.results, new Date(), data.profile), [data.results, data.profile])
 
   /** Die jüngste Messung je Test — nicht die beste: der Einseiter ist ein Stand. */
   const latest = useMemo(() => {

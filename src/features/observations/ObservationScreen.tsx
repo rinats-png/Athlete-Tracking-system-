@@ -6,6 +6,7 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
+import { isDay } from '@/domain/validation'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { ACTIVE_OBSERVATIONS, observationByKey } from '@/data/observations'
 import type { ObservationGroup } from '@/data/observations'
@@ -66,6 +67,7 @@ export function ObservationScreen() {
 
   const numeric = Number(value.replace(',', '.'))
   const valid =
+    isDay(observedAt) &&
     definition != null &&
     value.trim() !== '' &&
     Number.isFinite(numeric) &&
@@ -158,6 +160,7 @@ export function ObservationScreen() {
               onChange={(e) => setObservedAt(e.target.value)}
               className="mt-1 min-h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
             />
+            {!isDay(observedAt) && <span role="alert" className="mt-1 block text-[11px] text-critical">{t('validation.date')}</span>}
           </label>
 
           <label className="text-[13px]">

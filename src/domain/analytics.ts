@@ -3,7 +3,7 @@ import { getTest } from '@/data/testCatalog'
 import { lookupPercentile } from '@/domain/benchmark'
 import type { RatingContext } from '@/domain/referenceSelection'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
-import { assessQuality } from '@/domain/dataQuality'
+import { assessQuality, type QualityPerson } from '@/domain/dataQuality'
 import { coveredDimensions } from '@/domain/assessment'
 import { comparableDevice, comparableResults, judgeChange, typicalErrorPercent, type ChangeJudgement } from '@/domain/change'
 import { sameDevice } from '@/domain/reactionTime'
@@ -324,6 +324,7 @@ export const RECENCY_ZERO_DAYS = 540
 export function confidenceScore(
   results: StoredResult[],
   asOf: Date = new Date(),
+  person?: QualityPerson,
 ): ConfidenceScore {
   const scored = results.filter((r) => r.score != null)
 
@@ -348,7 +349,7 @@ export function confidenceScore(
         : 1 - (ageDays - RECENCY_FULL_DAYS) / (RECENCY_ZERO_DAYS - RECENCY_FULL_DAYS)
 
   // 3. Qualität: Anteil der Messungen ohne Vorbehalt.
-  const valid = scored.filter((r) => assessQuality(r).status === 'valid').length
+  const valid = scored.filter((r) => assessQuality(r, person).status === 'valid').length
   const quality = scored.length === 0 ? 0 : valid / scored.length
 
   // 4. Tiefe: gibt es je Achse mehr als eine Messung? Ein einzelner Wert je

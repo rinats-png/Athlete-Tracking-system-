@@ -21,6 +21,7 @@ import { PreparationPanel } from './PreparationPanel'
 import { testImageUrl } from '@/data/testImages'
 import { formatDate, formatNumber } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
+import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { gapsForTest } from '@/data/references'
 import { evidenceForTest } from '@/data/methodEvidence'
 import type { ReferenceEntry } from '@/data/references'
@@ -221,6 +222,7 @@ export function TestDetailScreen() {
               <div className="px-4 py-4">
                 <p className="readout text-[36px] leading-none">{formatResultValue(latest, locale)}</p>
                 <p className="mt-1 text-[12px] text-ink-muted">{formatDate(latest.performedAt, locale)}</p>
+                <OutdatedMark result={latest} />
                 <div className="mt-3">
                   <RatingScale level={rating?.level ?? null} />
                 </div>

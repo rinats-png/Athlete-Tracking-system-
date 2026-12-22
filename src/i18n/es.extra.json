@@ -298,15 +298,15 @@
   },
   "meaning": {
     "title": "¿Qué significa esto?",
-    "hint": "Cuatro frases, todas calculadas a partir de tus propios datos. Ninguna es una afirmación médica.",
+    "hint": "Calculado a partir de tus mediciones y, cuando lo hay, del grupo de comparación indicado. Nada de ello es una afirmación médica.",
     "percentile": "De 100 personas del grupo «{{group}}», aproximadamente {{below}} estarían por debajo de tu valor y {{above}} por encima.",
     "band": "La fuente asigna este valor a la banda «{{band}}», respecto a {{group}}. No da ningún percentil.",
     "noReference": "No hay grupo de comparación publicado para este test. El valor dice algo de ti comparado contigo mismo — y la app no afirma nada más aquí.",
     "changeFirst": "Aún no hay medición anterior: un cambio aparece a partir de la segunda. A partir de la cuarta la app conoce además tu dispersión de medición y puede separar de ella el cambio real.",
     "changeUnknown": "{{points}} mediciones hasta ahora. Para una afirmación sólida sobre el cambio la app necesita al menos cuatro — por debajo, el progreso real no se puede separar de la dispersión de medición.",
-    "changeNoise": "{{percent}} % de diferencia frente a la última medición de hace {{days}} días. Tu dispersión de medición es del {{detectable}} % — la diferencia no se puede separar de ella y no cuenta como cambio.",
-    "changeBetter": "{{percent}} % mejor que hace {{days}} días. Supera tu dispersión de medición del {{detectable}} % y es por tanto un cambio real.",
-    "changeWorse": "{{percent}} % más débil que hace {{days}} días. Supera tu dispersión de medición del {{detectable}} % y es por tanto un cambio real — no un error de medición.",
+    "changeNoise": "{{percent}} % de diferencia frente a la última medición de hace {{days}} días. Tu dispersión de medición es del {{error}} %; un cambio solo es detectable a partir del {{detectable}} %. Por eso la diferencia no cuenta como cambio.",
+    "changeBetter": "{{percent}} % mejor que hace {{days}} días. Con tu dispersión de medición del {{error}} %, un cambio es detectable a partir del {{detectable}} % — por tanto, este es un cambio real.",
+    "changeWorse": "{{percent}} % más débil que hace {{days}} días. Con tu dispersión de medición del {{error}} %, un cambio es detectable a partir del {{detectable}} % — por tanto, este es un cambio real, no un error de medición.",
     "limit": "Para que la siguiente medición siga siendo comparable: {{text}}",
     "limitGeneric": "Aún no hay un procedimiento propio guardado para este test. En general: {{text}}",
     "next": "Razonable medir a continuación: {{test}}. Qué se entrena en consecuencia es decisión del entrenador — no de esta app.",
@@ -320,7 +320,9 @@
     },
     "percentileModel": "Estimación a partir de la media y la dispersión: de 100 personas del grupo «{{group}}», unas ≈{{below}} quedarían por debajo de tu valor y ≈{{above}} por encima.",
     "limitSwim": "Para que la próxima medición sea comparable: misma piscina, estilo, tipo de salida, cronometraje y hora del día.",
-    "changeFirstProtocol": "Aún no hay una medición anterior en las mismas condiciones. Las mediciones con otro método, protocolo o carga no muestran un cambio en ti, sino una medición distinta."
+    "changeFirstProtocol": "Aún no hay una medición anterior en las mismas condiciones. Las mediciones con otro método, protocolo o carga no muestran un cambio en ti, sino una medición distinta.",
+    "percentileLower": "De 100 personas del grupo «{{group}}», aproximadamente {{above}} estarían por encima de tu valor y {{below}} por debajo. Aquí el valor más bajo es el mejor.",
+    "percentileModelLower": "Estimación a partir de la media y la dispersión: de 100 personas del grupo «{{group}}», unas ≈{{above}} quedarían por encima de tu valor y ≈{{below}} por debajo. Aquí el valor más bajo es el mejor."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Velocidad media sobre la distancia. En sprints cortos incluye también la fase de aceleración.",
@@ -1081,7 +1083,8 @@
     "rawData": "Datos brutos",
     "recalculated": "Clasificación recalculada: desde que se guardó (estado de referencias {{version}}) ha cambiado la base de comparación (hoy {{current}}). Tu valor medido no cambia.",
     "withdrawn": "La regla de referencia de entonces (versión de referencias {{version}}) ya no se utiliza. Lo que ves aquí sigue la versión actual ({{current}}). Tu valor medido no ha cambiado.",
-    "formerGroup": "Entonces se comparó con: {{group}}."
+    "formerGroup": "Entonces se comparó con: {{group}}.",
+    "targetLineClose": "Para «{{level}}» esta referencia exige {{value}}. La distancia a tu valor es menor que la precisión mostrada."
   },
   "reminders": {
     "eyebrow": "Historial",

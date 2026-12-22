@@ -1,5 +1,6 @@
 import { aggregateAttempts, attemptContextFor } from '@/domain/assessment'
 import { getTest } from '@/data/testCatalog'
+import { hasErrors, valueIssues, type ValidationIssue } from '@/domain/validation'
 import type { StoredAthlete } from '@/lib/store/localStore'
 
 /**
@@ -47,13 +48,26 @@ export interface KioskResult {
 }
 
 /**
+ * Was an einem Versuch nicht stimmt. Ein als ungültig markierter Versuch
+ * bleibt als Rohwert stehen und zählt nicht — er wird nicht geprüft.
+ */
+export function attemptIssues(testSlug: string, input: AttemptInput): ValidationIssue[] {
+  const test = getTest(testSlug)
+  const context = attemptContextFor(testSlug)
+  return test && context && input.valid ? valueIssues(test, context.key, input.value) : []
+}
+
+/**
  * Das Ergebnis aus den Versuchen eines Athleten, oder null ohne gültigen Wert.
+ * Ein gewerteter Versuch ausserhalb der Katalogspanne (Tippfehler) sperrt das
+ * Ergebnis, bis er berichtigt oder als ungültig markiert ist.
  * Leere Felder werden übersprungen, die Reihenfolge der gefüllten bleibt.
  */
 export function kioskResult(testSlug: string, inputs: AttemptInput[]): KioskResult | null {
   const test = getTest(testSlug)
   const context = attemptContextFor(testSlug)
   if (!test || !context) return null
+  if (inputs.some((i) => hasErrors(attemptIssues(testSlug, i)))) return null
   const filled = inputs.filter((i) => i.value != null && Number.isFinite(i.value))
   const attempts = filled.map((i) => ({ [context.key]: i.value as number }))
   const invalidIndexes = filled.map((i, idx) => (i.valid ? -1 : idx)).filter((idx) => idx >= 0)

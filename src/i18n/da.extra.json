@@ -298,15 +298,15 @@
   },
   "meaning": {
     "title": "Hvad betyder dette?",
-    "hint": "Fire sætninger, alle beregnet ud fra dine egne data. Ingen af dem er en medicinsk udtalelse.",
+    "hint": "Beregnet ud fra dine målinger og, hvor den findes, den nævnte sammenligningsgruppe. Intet af det er en medicinsk udtalelse.",
     "percentile": "Af 100 personer fra gruppen “{{group}}” ville omkring {{below}} ligge under din værdi og {{above}} over den.",
     "band": "Kilden placerer denne værdi i båndet “{{band}}”, i forhold til {{group}}. Det giver ingen percentil.",
     "noReference": "Der findes ingen publiceret sammenligningsgruppe for denne test. Værdien siger noget om dig sammenlignet med dig selv — og appen påstår ikke mere her.",
     "changeFirst": "Ingen tidligere måling endnu: en ændring vises fra den anden. Fra den fjerde kender appen også din målespredning og kan adskille reel ændring fra den.",
     "changeUnknown": "{{points}} målinger indtil nu. For et holdbart udsagn om ændring kræver appen mindst fire — derunder kan reel fremgang ikke adskilles fra målespredning.",
-    "changeNoise": "{{percent}} % forskel fra den seneste måling for {{days}} dage siden. Din målespredning er {{detectable}} % — forskellen kan ikke adskilles fra den og tæller ikke som en ændring.",
-    "changeBetter": "{{percent}} % bedre end for {{days}} dage siden. Det overstiger din målespredning på {{detectable}} % og er derfor en reel ændring.",
-    "changeWorse": "{{percent}} % svagere end for {{days}} dage siden. Det overstiger din målespredning på {{detectable}} % og er derfor en reel ændring — ikke en målefejl.",
+    "changeNoise": "{{percent}} % forskel fra den seneste måling for {{days}} dage siden. Din målespredning er {{error}} %; en ændring kan først påvises fra {{detectable}} %. Forskellen tæller derfor ikke som en ændring.",
+    "changeBetter": "{{percent}} % bedre end for {{days}} dage siden. Med din målespredning på {{error}} % kan en ændring påvises fra {{detectable}} % — dette er altså en reel ændring.",
+    "changeWorse": "{{percent}} % svagere end for {{days}} dage siden. Med din målespredning på {{error}} % kan en ændring påvises fra {{detectable}} % — dette er altså en reel ændring, ikke en målefejl.",
     "limit": "Så den næste måling forbliver sammenlignelig: {{text}}",
     "limitGeneric": "Der er endnu ikke gemt en dedikeret fremgangsmåde for denne test. Generelt: {{text}}",
     "next": "Fornuftigt at måle næste gang: {{test}}. Hvad der trænes som følge heraf, er en træners beslutning — ikke denne apps.",
@@ -320,7 +320,9 @@
     },
     "percentileModel": "Skøn ud fra gennemsnit og spredning: ud af 100 personer i gruppen »{{group}}« ville cirka ≈{{below}} ligge under din værdi og ≈{{above}} over.",
     "limitSwim": "For at næste måling kan sammenlignes: samme bassin, svømmeart, starttype, tidtagning og tidspunkt på dagen.",
-    "changeFirstProtocol": "Endnu ingen tidligere måling under samme betingelser. Målinger med en anden metode, protokol eller belastning viser ikke en ændring hos dig, men en anden måling."
+    "changeFirstProtocol": "Endnu ingen tidligere måling under samme betingelser. Målinger med en anden metode, protokol eller belastning viser ikke en ændring hos dig, men en anden måling.",
+    "percentileLower": "Af 100 personer fra gruppen “{{group}}” ville omkring {{above}} ligge over din værdi og {{below}} under den. Her er den lavere værdi den bedste.",
+    "percentileModelLower": "Skøn ud fra gennemsnit og spredning: ud af 100 personer i gruppen »{{group}}« ville cirka ≈{{above}} ligge over din værdi og ≈{{below}} under. Her er den lavere værdi den bedste."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Gennemsnitshastighed over distancen. I korte sprints indeholder den også accelerationsfasen.",
@@ -1081,7 +1083,8 @@
     "rawData": "Rådata",
     "recalculated": "Vurderingen er genberegnet: siden værdien blev gemt (referencestand {{version}}), er sammenligningsgrundlaget ændret (nu {{current}}). Din målte værdi er uændret.",
     "withdrawn": "Den daværende referenceregel (referencestand {{version}}) bruges ikke længere. Det, der står her, følger den aktuelle stand ({{current}}). Din måleværdi er uændret.",
-    "formerGroup": "Dengang sammenlignet med: {{group}}."
+    "formerGroup": "Dengang sammenlignet med: {{group}}.",
+    "targetLineClose": "For “{{level}}” kræver denne reference {{value}}. Afstanden til din værdi er mindre end den viste nøjagtighed."
   },
   "reminders": {
     "eyebrow": "Historik",

@@ -19,7 +19,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
 import { rateResult } from '@/domain/rating'
 import { GroupStandingPanel, MeaningPanel } from './MeaningPanel'
-import { nextStep, paceFigure, reclassification } from '@/domain/meaning'
+import { gapKey, nextStep, paceFigure, reclassification } from '@/domain/meaning'
 import { MetricMeaning, ShareLine, TargetPanel } from './TargetAndShare'
 import { assessQuality } from '@/domain/dataQuality'
 import { changeReport, missingForError, type ChangeReport } from '@/domain/change'
@@ -53,7 +53,7 @@ export function ResultScreen() {
   const test = result ? getTest(result.testSlug) : undefined
   const context = ratingContextOf(data.profile)
   const rating = useMemo(() => (result ? rateResult(result, context) : null), [result, context])
-  const quality = result ? assessQuality(result) : null
+  const quality = result ? assessQuality(result, data.profile) : null
   const next = useMemo(
     () =>
       result
@@ -204,7 +204,7 @@ export function ResultScreen() {
               }
             />
           ) : (
-            <p className="px-4 py-3 text-[13px] text-ink-secondary">{t(`rating.gap.${rating.gap ?? 'no_reference'}`)}</p>
+            <p className="px-4 py-3 text-[13px] text-ink-secondary">{t(gapKey(result.testSlug, rating.gap))}</p>
           )}
           </div>
           {/* Der Vergleich mit sich selbst trägt auch dort, wo es keine Norm gibt. */}
@@ -244,7 +244,7 @@ export function ResultScreen() {
                         group: pick(primary.entry.cohortLabel, locale),
                       })
                     : t('rating.basisBand', { band: pick(primary.band?.label, locale) ?? '', group: pick(primary.entry.cohortLabel, locale) })
-                  : `${t('rating.none')} ${t(`rating.gap.${rating.gap ?? 'no_reference'}`)}`}
+                  : `${t('rating.none')} ${t(gapKey(result.testSlug, rating.gap))}`}
                 {rating.level && primary && isModelPercentile(primary) && ` ${t('result.modelPercentile')}.`}
               </p>
               <p className="mt-2 text-[11px] leading-relaxed text-ink-muted">{t('rating.caveat')}</p>
@@ -438,6 +438,8 @@ function ComparisonBlock({
    * bei einem blossen Median nicht. Eine erfundene Marke wäre hier
    * besonders schädlich, weil eine Achse Genauigkeit suggeriert.
    */
+  // Streut die Gruppe um weniger als 1, trägt erst die zweite Stelle den Unterschied (Sprintzeiten).
+  const digits = entry.sd != null && entry.sd < 1 ? 2 : 1
   const marks: SpectrumMark[] = []
   if (entry.method === 'mean_sd' && entry.mean != null && entry.sd != null) {
     const sign = direction === 'lower_is_better' ? -1 : 1
@@ -454,9 +456,9 @@ function ComparisonBlock({
   if (entry.method === 'mean_sd' && entry.mean != null && entry.sd != null) {
     const direction = getTest(entry.testSlug)?.direction ?? 'higher_is_better'
     const sign = direction === 'lower_is_better' ? -1 : 1
-    rows.push({ label: t('result.groupMean', { group: '' }).trim(), value: `${formatNumber(entry.mean, locale, 1)} ${t('result.groupSd', { sd: formatNumber(entry.sd, locale, 1) })}` })
-    rows.push({ label: t('result.elite'), value: formatNumber(entry.mean + sign * 2 * entry.sd, locale, 1) })
-    rows.push({ label: t('result.cutoff'), value: formatNumber(entry.mean - sign * entry.sd, locale, 1) })
+    rows.push({ label: t('result.groupMean', { group: '' }).trim(), value: `${formatNumber(entry.mean, locale, digits)} ${t('result.groupSd', { sd: formatNumber(entry.sd, locale, digits) })}` })
+    rows.push({ label: t('result.elite'), value: formatNumber(entry.mean + sign * 2 * entry.sd, locale, digits) })
+    rows.push({ label: t('result.cutoff'), value: formatNumber(entry.mean - sign * entry.sd, locale, digits) })
   }
   if (entry.method === 'bands' && entry.bands) {
     rows.push({ label: t('result.band'), value: entry.bands.map((b) => `${pick(b.label, locale)}${b.upTo != null ? ` ≤ ${formatNumber(b.upTo, locale, 2)}` : ''}`).join(' · ') })
@@ -480,7 +482,7 @@ function ComparisonBlock({
         <p className="text-[12px] text-ink-muted">{t('result.modelPercentile')}</p>
       )}
       {marks.length >= 2 && (
-        <ReferenceSpectrum marks={marks} direction={direction} className="mt-3" ripple />
+        <ReferenceSpectrum marks={marks} direction={direction} digits={digits} className="mt-3" ripple />
       )}
       <details className="mt-2" data-testid="result-sources">
       <summary className="flex min-h-11 cursor-pointer items-center gap-2 text-[13px] text-ink-secondary">
@@ -520,6 +522,7 @@ function PhotoBlock({
   onChange: (dataUrl: string | null) => void
 }) {
   const { t } = useTranslation()
+  const locale = useLocale()
   const [error, setError] = useState<PhotoError | null>(null)
   const [busy, setBusy] = useState(false)
 
@@ -547,7 +550,7 @@ function PhotoBlock({
               {t('result.photoRemove')}
             </Button>
             <span className="text-[11px] text-ink-muted">
-              {t('result.photoAdded', { date: formatDate(photo.addedAt, 'de') })}
+              {t('result.photoAdded', { date: formatDate(photo.addedAt, locale) })}
             </span>
           </div>
         </div>
@@ -605,8 +608,6 @@ function ChangeBlock({ result, change, missing }: { result: StoredResult; change
   const difference = previous?.score != null && result.score != null ? result.score - previous.score : null
   const amount = () => {
     const size = Math.abs(difference!)
-    // Sekunden als Sekunden: «0:14.0» läse sich wie eine Endzeit.
-    if (unit === 's' && size < 60) return `${formatNumber(size, locale, 1)} s`
     const shown = formatMeasurement(size, unit, locale)
     return `${shown.value}${shown.unit ? `\u00a0${shown.unit}` : ''}`
   }

@@ -13,6 +13,7 @@ import { getTest } from '@/data/testCatalog'
 import { DEFAULT_RETEST_DAYS } from '@/domain/nextTest'
 import { formatDate } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
+import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { pick } from '@/i18n/pick'
 import { localDay } from '@/domain/diary'
 
@@ -108,6 +109,7 @@ export function BatteryScreen() {
                   <span className="block text-[11px] text-ink-muted">
                     {latest ? `${formatResultValue(latest, locale)} · ${formatDate(latest.performedAt, locale)}` : t('testCard.noValue')}
                   </span>
+                  {latest && <OutdatedMark result={latest} />}
                 </span>
                 <Button asChild variant="ghost" size="sm">
                   <Link to={`/tests/${testSlug}`}>{t('testCard.run')}</Link>
