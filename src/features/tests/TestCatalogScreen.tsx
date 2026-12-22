@@ -1,8 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Info } from 'lucide-react'
-import { Panel } from '@/components/ui/Panel'
 import { InfoNote } from '@/components/ui/InfoNote'
 import { MoreList, TestThumb } from '@/features/shared/TestRows'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
@@ -70,6 +69,19 @@ export function TestCatalogScreen() {
     observer.observe(mark.current)
     return () => observer.disconnect()
   }, [])
+
+  // Wechselt der Filter in der klebenden Leiste, beginnt die neue Liste oben
+  // und nicht irgendwo in der Mitte.
+  const toStart = useRef(false)
+  const chooseFilter = (next: Filter) => {
+    toStart.current = stuck
+    setFilter(next)
+  }
+  useLayoutEffect(() => {
+    if (!toStart.current) return
+    toStart.current = false
+    mark.current?.scrollIntoView({ block: 'start' })
+  }, [filter])
 
   const discipline = data.profile.disciplineId
     ? disciplineById(data.profile.disciplineId)
@@ -151,7 +163,7 @@ export function TestCatalogScreen() {
             starten. */}
         <Link
           to={`/tests/${test.slug}/details`}
-          aria-label={t('testDetail.open')}
+          aria-label={`${t('testDetail.open')}: ${pick(test.name, locale)}`}
           title={t('testDetail.open')}
           className="-mr-2 inline-flex size-11 shrink-0 items-center justify-center rounded-pill text-ink-muted hover:text-accent-text"
         >
@@ -171,33 +183,33 @@ export function TestCatalogScreen() {
     <>
       <ScreenHeader eyebrow={t('nav.tests')} title={t('tests.title')} intro={t('tests.intro')} />
 
-      {discipline && core.length > 0 && (
-        <Panel className="mb-4 p-[18px]" data-testid="tests-hero">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-            <h2 className="text-[17px] font-bold">{pick(discipline.name, locale)}</h2>
-            <span className="text-[14px] font-semibold text-accent-text">{t('look.tests.measured', { measured: measuredCore, total: core.length })}</span>
-          </div>
-          <div className="mt-3 h-2 overflow-hidden rounded-pill bg-[var(--k-progress-track)]" aria-hidden>
-            <span className="block h-full rounded-pill bg-[var(--k-progress)]" style={{ width: `${(measuredCore / core.length) * 100}%` }} />
-          </div>
-        </Panel>
-      )}
-
+      {/* Sportart, Fortschritt und «Ändern» in einer Karte. */}
       <div className="mb-4">
-        <SportSelector />
+        <SportSelector
+          progress={
+            discipline && core.length > 0 ? (
+              <div className="w-full" data-testid="tests-hero">
+                <p className="text-[14px] font-semibold text-accent-text">{t('look.tests.measured', { measured: measuredCore, total: core.length })}</p>
+                <div className="mt-1.5 h-2 overflow-hidden rounded-pill bg-[var(--k-progress-track)]" aria-hidden>
+                  <span className="block h-full rounded-pill bg-[var(--k-progress)]" style={{ width: `${(measuredCore / core.length) * 100}%` }} />
+                </div>
+              </div>
+            ) : null
+          }
+        />
       </div>
 
       <EquipmentFilter owned={owned} onChange={setOwned} locale={locale} />
 
       {/* Suche und Fähigkeit bleiben beim Scrollen erreichbar. */}
-      <div ref={mark} aria-hidden />
-      <div className={`${stuck ? 'bg-plane' : ''} sticky top-[calc(env(safe-area-inset-top)+64px)] z-10 -mx-5 mb-5 space-y-2 px-5 py-2 sm:-mx-6 sm:px-6 lg:top-[77px] [@media(max-height:560px)]:static`}>
+      <div ref={mark} aria-hidden className="scroll-mt-[calc(env(safe-area-inset-top)+64px)] lg:scroll-mt-[77px]" />
+      <div data-testid="tests-filterbar" className={`${stuck ? 'bg-plane' : ''} sticky top-[calc(env(safe-area-inset-top)+64px)] z-10 -mx-5 mb-5 space-y-2 px-5 py-2 sm:-mx-6 sm:px-6 lg:top-[77px] [@media(max-height:560px)]:static`}>
         <SearchEntry testId="tests-search" />
         <SegmentedControl<Filter>
           label={t('tests.filter')}
           value={filter}
-          onChange={setFilter}
-          className="flex-nowrap overflow-x-auto sm:w-full"
+          onChange={chooseFilter}
+          className="rail-fade flex-nowrap overflow-x-auto sm:w-full"
           options={FILTERS.map((key) => ({
             value: key,
             // Kurzform: die volle Kategoriebezeichnung bricht im Chip um.
@@ -229,11 +241,11 @@ export function TestCatalogScreen() {
         </>
       )}
 
-      <section>
+      <section data-testid="catalog-rest">
         <h2 className="section-title">{discipline ? t('tests.otherTests') : t('tests.catalog')}</h2>
-        <p className="mt-1 mb-4 text-[13px] text-ink-secondary">
+        <p className="mt-1 mb-4 text-[13px] text-ink-secondary" data-testid="catalog-count">
           {owned.size > 0
-            ? t('tests.equipmentDoable', { count: rest.length })
+            ? t('tests.equipmentDoable', { count: rest.filter((test) => canPerform(test.equipmentIds, owned)).length })
             : t('tests.count', { count: rest.length })}
         </p>
         {rest.length === 0 ? (

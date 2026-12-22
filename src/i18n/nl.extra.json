@@ -7053,5 +7053,13 @@
       "Za",
       "Zo"
     ]
+  },
+  "metrics": {
+    "hopDistanceCm": "Sprongafstand",
+    "meanSprintTimeS": "Gemiddelde sprinttijd",
+    "total3RmKg": "Totaal 3RM",
+    "total5RmKg": "Totaal 5RM",
+    "total10RmKg": "Totaal 10RM",
+    "hrDropBpm": "Daling van de hartslag"
   }
 }

@@ -100,24 +100,24 @@ export function AssessmentSummaryScreen() {
           <p className="px-4 py-6 text-[14px] text-ink-secondary">{t('assessments.noResults')}</p>
         ) : (
           <ScrollRegion label={t('assessments.results')}>
-            <table className="w-full text-[13px] hyphens-auto">
-              <thead>
-                <tr className="border-b border-line text-left text-ink-muted">
-                  <th scope="col" className="px-2 py-2 font-medium first:pl-[18px] last:pr-[18px]">{t('table.test')}</th>
-                  <th scope="col" className="px-2 py-2 font-medium first:pl-[18px] last:pr-[18px]">{t('table.value')}</th>
-                  <th scope="col" className="px-2 py-2 font-medium first:pl-[18px] last:pr-[18px]">{t('table.percentile')}</th>
-                  <th scope="col" className="px-2 py-2 font-medium first:pl-[18px] last:pr-[18px]">{t('table.quality')}</th>
+            <table role="table" className="w-full text-[13px] hyphens-auto max-sm:block">
+              <thead role="rowgroup" className="max-sm:sr-only">
+                <tr role="row" className="border-b border-line text-left text-ink-muted">
+                  <th role="columnheader" scope="col" className="px-2 py-2 font-medium first:pl-[18px] last:pr-[18px]">{t('table.test')}</th>
+                  <th role="columnheader" scope="col" className="px-2 py-2 font-medium first:pl-[18px] last:pr-[18px]">{t('table.value')}</th>
+                  <th role="columnheader" scope="col" className="px-2 py-2 font-medium first:pl-[18px] last:pr-[18px]">{t('table.percentile')}</th>
+                  <th role="columnheader" scope="col" className="px-2 py-2 font-medium first:pl-[18px] last:pr-[18px]">{t('table.quality')}</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody role="rowgroup" className="max-sm:block">
                 {results.map((result) => {
                   const test = getTest(result.testSlug)
                   const quality = assessQuality(result, data.profile)
                   const outlier = isOutlier(result, data.results)
                   const candidate = test && result.score != null ? lookupCandidate(result, ratingContextOf(data.profile)) : null
                   return (
-                    <tr key={result.id} className="border-b border-line last:border-b-0">
-                      <th scope="row" className="py-2.5 pr-2 pl-[18px] text-left font-normal">
+                    <tr role="row" key={result.id} className="border-b border-line last:border-b-0 max-sm:grid max-sm:grid-cols-[minmax(0,1fr)_auto] max-sm:gap-x-3 max-sm:px-[18px] max-sm:py-3">
+                      <th role="rowheader" scope="row" className="py-2.5 pr-2 pl-[18px] text-left font-normal max-sm:p-0 max-sm:text-[15px] max-sm:font-semibold">
                         {pick(test?.name, locale) ?? result.testSlug}
                         {result.attemptSelection && (
                           <span className="ml-1.5 text-[11px] text-ink-muted">
@@ -125,11 +125,11 @@ export function AssessmentSummaryScreen() {
                           </span>
                         )}
                       </th>
-                      <td className="readout px-2 py-2.5 whitespace-nowrap tabular-nums">
+                      <td role="cell" className="readout px-2 py-2.5 whitespace-nowrap tabular-nums max-sm:p-0 max-sm:text-right max-sm:text-[15px]">
                         {formatResultValue(result, locale, data.profile.unitSystem)}
                         <OutdatedMark result={result} />
                       </td>
-                      <td className="px-2 py-2.5 tabular-nums text-ink-secondary">
+                      <td role="cell" className="px-2 py-2.5 tabular-nums text-ink-secondary max-sm:col-span-2 max-sm:p-0 max-sm:pt-1">
                         {candidate?.comparison.percentile != null ? percentileShort(candidate.comparison) : candidate?.level ? t(`rating.levels.${candidate.level}`) : '—'}
                         {candidate && (
                           <span className="block text-[11px] text-ink-muted">
@@ -138,7 +138,7 @@ export function AssessmentSummaryScreen() {
                           </span>
                         )}
                       </td>
-                      <td className="py-2.5 pr-[18px] pl-2">
+                      <td role="cell" className="py-2.5 pr-[18px] pl-2 max-sm:col-span-2 max-sm:p-0">
                         <span
                           className={cn(
                             'text-[12px]',
@@ -166,7 +166,7 @@ export function AssessmentSummaryScreen() {
         <PanelHeader title={t('insights.nextAssessment')} />
         <div className="flex flex-wrap items-end gap-3 px-4 py-4">
           <label className="block">
-            <span className="label-tag">{t('assessments.nextDate')}</span>
+            <span className="label-tag block">{t('assessments.nextDate')}</span>
             <input
               type="date"
               value={
@@ -177,7 +177,7 @@ export function AssessmentSummaryScreen() {
               onChange={(e) =>
                 saveAssessment({ ...assessment, nextAssessmentOn: e.target.value || null })
               }
-              className="mt-1.5 h-11 rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+              className="mt-1.5 block h-11 field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
             />
           </label>
           <p className="max-w-[46ch] flex-1 text-[12px] leading-relaxed text-ink-muted">

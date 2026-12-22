@@ -122,7 +122,7 @@ export function BatteryScreen() {
                 </Link>
                 <Link
                   to={`/tests/${testSlug}`}
-                  aria-label={t('testCard.run')}
+                  aria-label={`${t('testCard.run')}: ${pick(test.name, locale)}`}
                   title={t('testCard.run')}
                   className="inline-flex size-11 shrink-0 items-center justify-center rounded-pill bg-accent-quiet text-accent-text"
                 >

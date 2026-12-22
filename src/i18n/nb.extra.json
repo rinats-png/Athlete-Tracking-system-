@@ -7053,5 +7053,13 @@
       "Lø",
       "Sø"
     ]
+  },
+  "metrics": {
+    "hopDistanceCm": "Hopplengde",
+    "meanSprintTimeS": "Gjennomsnittlig sprinttid",
+    "total3RmKg": "3RM totalt",
+    "total5RmKg": "5RM totalt",
+    "total10RmKg": "10RM totalt",
+    "hrDropBpm": "Pulsfall"
   }
 }

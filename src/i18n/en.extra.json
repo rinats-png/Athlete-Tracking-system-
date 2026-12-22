@@ -7053,5 +7053,13 @@
       "Sa",
       "Su"
     ]
+  },
+  "metrics": {
+    "hopDistanceCm": "Hop distance",
+    "meanSprintTimeS": "Mean sprint time",
+    "total3RmKg": "3RM total",
+    "total5RmKg": "5RM total",
+    "total10RmKg": "10RM total",
+    "hrDropBpm": "Heart rate drop"
   }
 }

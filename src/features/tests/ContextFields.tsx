@@ -64,7 +64,7 @@ export function ContextFields({
               maxLength={60}
               placeholder={t('context.surfacePlaceholder')}
               onChange={(e) => onChange({ surface: e.target.value })}
-              className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+              className="mt-1.5 h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
             />
           </label>
 
@@ -74,7 +74,7 @@ export function ContextFields({
               <DecimalInput
                 value={value.temperatureC}
                 onValue={(x) => onChange({ temperatureC: x == null ? null : Math.min(55, Math.max(-30, x)) })}
-                className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+                className="mt-1.5 h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
               />
             </label>
             <label className="block">
@@ -83,7 +83,7 @@ export function ContextFields({
                 type="time"
                 value={value.timeOfDay ?? ''}
                 onChange={(e) => onChange({ timeOfDay: e.target.value || null })}
-                className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+                className="mt-1.5 h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
               />
             </label>
           </div>
@@ -96,7 +96,7 @@ export function ContextFields({
               maxLength={80}
               placeholder={t('context.equipmentPlaceholder')}
               onChange={(e) => onChange({ equipment: e.target.value })}
-              className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+              className="mt-1.5 h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
             />
           </label>
 
@@ -108,7 +108,7 @@ export function ContextFields({
               maxLength={60}
               placeholder={t('context.trainingStatusPlaceholder')}
               onChange={(e) => onChange({ trainingStatus: e.target.value })}
-              className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+              className="mt-1.5 h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
             />
           </label>
         </div>

@@ -71,7 +71,8 @@ export function TestCard({
       <TestThumb slug={slug} category={test.category} />
       <Link to={`/tests/${slug}/details`} className="block min-h-11 min-w-0 flex-1">
         <h3 className="text-[16px] leading-snug font-semibold tracking-[-0.01em]">{pick(test.name, locale)}</h3>
-        <p className="flex flex-wrap items-center gap-x-1.5 text-[13px] leading-snug text-ink-secondary">
+        {/* Der Trennpunkt steht fest am Folgewort, nie lose am Zeilenende. */}
+        <p className="text-[13px] leading-snug text-ink-secondary">
           <span
             className={cn(
               'font-semibold',
@@ -81,34 +82,28 @@ export function TestCard({
           >
             {t(`testCard.status.${status}`)}
           </span>
-          <span aria-hidden>·</span>
-          <span>{t(`categories.${test.category}`)} · {t(`testCard.mode.${model.mode}`)}</span>
+          {' '}
+          {`·\u00a0${t(`categories.${test.category}`)} ·\u00a0${t(`testCard.mode.${model.mode}`)}`}
         </p>
         {reason && <p className="mt-0.5 text-[13px] leading-snug text-ink-secondary">{reason}</p>}
-        <p className="mt-0.5 text-[13px] leading-snug text-ink-secondary">
-          {t('testCard.lastValue')}:{' '}
-          {latest ? (
-            <>
-              <span className="readout font-semibold text-ink">{formatResultValue(latest, locale)}</span> · {formatDate(latest.performedAt, locale)}
-              <OutdatedMark result={latest} />
-            </>
-          ) : (
-            t('testCard.noValue')
-          )}
-        </p>
+        {latest && (
+          <p className="mt-0.5 text-[13px] leading-snug text-ink-secondary">
+            {t('testCard.lastValue')}: <span className="readout font-semibold text-ink">{formatResultValue(latest, locale)}</span>
+            {` ·\u00a0${formatDate(latest.performedAt, locale)}`}
+            <OutdatedMark result={latest} />
+          </p>
+        )}
         <p className="flex flex-wrap items-center gap-x-1.5 text-[12px] leading-snug text-ink-muted">
-          {rating?.level && (
-            <>
-              <RatingWord level={rating.level} />
-              <span aria-hidden>·</span>
-            </>
-          )}
-          <span>{model.evidence.quality ? t('testCard.evidence', { quality: model.evidence.quality }) : t('testCard.noEvidence')}</span>
+          {rating?.level && <RatingWord level={rating.level} />}
+          <span>
+            {rating?.level && '·\u00a0'}
+            {model.evidence.quality ? t('testCard.evidence', { quality: model.evidence.quality }) : t('testCard.noEvidence')}
+          </span>
         </p>
       </Link>
       <Link
         to={`/tests/${slug}`}
-        aria-label={t('testCard.run')}
+        aria-label={`${t('testCard.run')}: ${pick(test.name, locale)}`}
         title={t('testCard.run')}
         className="inline-flex size-11 shrink-0 items-center justify-center rounded-pill bg-accent-quiet text-accent-text transition-[filter] hover:brightness-95"
       >

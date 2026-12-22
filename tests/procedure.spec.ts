@@ -40,7 +40,9 @@ test.describe('Durchführungsvorschrift', () => {
     await page.getByLabel(/^Distanz/).fill('2600')
 
     await expect(page.getByText('Was gleich bleiben muss')).toBeHidden()
-    await page.getByText('Durchführung', { exact: true }).click()
+    // Die Vorschrift liegt wie auf der Detailseite in der einen Aufklappkarte.
+    await page.getByTestId('test-guide').locator('> summary').click()
+    await expect(page.getByText('Durchführung', { exact: true })).toBeVisible()
     await expect(page.getByText('Was gleich bleiben muss')).toBeVisible()
 
     // Das Formular bleibt stehen — sonst wäre der Blick in die Vorschrift teuer.

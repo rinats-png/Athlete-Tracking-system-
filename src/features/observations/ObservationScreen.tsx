@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { HeartPulse, Plus, Trash2 } from 'lucide-react'
+import { ChevronDown, HeartPulse, Plus, Trash2 } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { InfoNote } from '@/components/ui/InfoNote'
 import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
@@ -120,7 +120,7 @@ export function ObservationScreen() {
               aria-label={t('observation.title')}
               value={key}
               onChange={(e) => setKey(e.target.value)}
-              className="mt-1 min-h-11 w-full rounded-[14px] border border-line bg-surface-sunken px-3 text-[16px]"
+              className="mt-1 min-h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
             >
               {GROUPS.map((group) => (
                 <optgroup key={group} label={t(`observation.groups.${group}`)}>
@@ -145,7 +145,7 @@ export function ObservationScreen() {
               aria-label={t('observation.value')}
               value={value}
               onChange={(e) => setValue(e.target.value)}
-              className="readout mt-1 min-h-14 w-full rounded-[14px] border border-line bg-surface-sunken px-3 text-[26px] font-semibold"
+              className="readout mt-1 min-h-14 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[26px] font-semibold"
             />
           </label>
           </div>
@@ -157,7 +157,7 @@ export function ObservationScreen() {
               aria-label={t('observation.date')}
               value={observedAt}
               onChange={(e) => setObservedAt(e.target.value)}
-              className="mt-1 min-h-11 w-full rounded-[14px] border border-line bg-surface-sunken px-3 text-[16px]"
+              className="mt-1 min-h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
             />
             {!isDay(observedAt) && <span role="alert" className="mt-1 block text-[11px] text-critical">{t('validation.date')}</span>}
           </label>
@@ -170,7 +170,7 @@ export function ObservationScreen() {
               aria-label={t('observation.device')}
               value={device}
               onChange={(e) => setDevice(e.target.value)}
-              className="mt-1 min-h-11 w-full rounded-[14px] border border-line bg-surface-sunken px-3 text-[16px]"
+              className="mt-1 min-h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
             />
           </label>
 
@@ -182,7 +182,7 @@ export function ObservationScreen() {
               aria-label={t('observation.note')}
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              className="mt-1 min-h-11 w-full rounded-[14px] border border-line bg-surface-sunken px-3 text-[16px]"
+              className="mt-1 min-h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
             />
           </label>
         </div>
@@ -200,9 +200,10 @@ export function ObservationScreen() {
         )}
 
         {procedure && (
-          <details className="-mx-[18px] mt-3 border-y border-line" data-testid="observation-procedure">
-            <summary className="flex min-h-12 cursor-pointer items-center px-[18px] text-[15px] font-semibold">
+          <details className="group -mx-[18px] mt-3 border-y border-line" data-testid="observation-procedure">
+            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-[18px] text-[15px] font-semibold [&::-webkit-details-marker]:hidden">
               {t('procedure.title')}
+              <ChevronDown size={18} aria-hidden className="shrink-0 text-accent-text transition-transform group-open:rotate-180" />
             </summary>
             <ProcedureContent
               procedure={procedure as TestProcedure}

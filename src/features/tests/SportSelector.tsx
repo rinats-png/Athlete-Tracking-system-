@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Check, Search } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
@@ -31,7 +31,7 @@ import { searchSports } from '@/domain/search'
  * einen Ort für diese Angabe; nur der Weg dorthin ist jetzt der, den die
  * Leute tatsächlich gehen.
  */
-export function SportSelector({ compact = false }: { compact?: boolean }) {
+export function SportSelector({ compact = false, progress }: { compact?: boolean; progress?: ReactNode }) {
   const { t } = useTranslation()
   const { data, saveProfile } = useAppData()
   const lang = useLocale()
@@ -107,6 +107,7 @@ export function SportSelector({ compact = false }: { compact?: boolean }) {
         <Button variant="outline" size="sm" onClick={() => setOpen(true)}>
           {t('tests.changeSport')}
         </Button>
+        {progress}
       </div>
     )
   }
@@ -118,7 +119,7 @@ export function SportSelector({ compact = false }: { compact?: boolean }) {
         <p className="mt-1 text-[13px] leading-snug text-ink-secondary">
           {t('tests.chooseSportHint')}
         </p>
-        <label className="mt-2.5 flex h-11 items-center gap-2 rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3">
+        <label className="mt-2.5 flex h-11 items-center gap-2 field-box rounded-[14px] border bg-surface-raised px-3">
           <Search size={15} className="shrink-0 text-ink-muted" aria-hidden />
           <span className="sr-only">{t('tests.searchSport')}</span>
           <input

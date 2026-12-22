@@ -7053,5 +7053,13 @@
       "Sá",
       "Do"
     ]
+  },
+  "metrics": {
+    "hopDistanceCm": "Distancia del salto",
+    "meanSprintTimeS": "Tiempo medio de sprint",
+    "total3RmKg": "Suma 3RM",
+    "total5RmKg": "Suma 5RM",
+    "total10RmKg": "Suma 10RM",
+    "hrDropBpm": "Caída del pulso"
   }
 }

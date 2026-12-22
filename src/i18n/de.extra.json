@@ -7053,5 +7053,13 @@
       "Sa",
       "So"
     ]
+  },
+  "metrics": {
+    "hopDistanceCm": "Sprungweite",
+    "meanSprintTimeS": "Mittlere Sprintzeit",
+    "total3RmKg": "Summe 3RM",
+    "total5RmKg": "Summe 5RM",
+    "total10RmKg": "Summe 10RM",
+    "hrDropBpm": "Pulsabfall"
   }
 }

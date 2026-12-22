@@ -49,9 +49,11 @@ export function NumberField({
       </label>
       <div
         className={cn(
-          'mt-1.5 flex items-center border bg-surface-sunken focus-within:border-accent',
-          errors.length > 0 ? 'border-critical' : 'border-line',
+          'field-box mt-1.5 flex items-center rounded-[14px] border bg-surface-raised focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-[var(--focus)]',
         )}
+        // Roter Rahmen erst bei einem eingetragenen Wert: ein noch leeres
+        // Pflichtfeld meldet sich durch den Text darunter, nicht als Fehler.
+        data-invalid={(errors.length > 0 && value != null) || undefined}
       >
         <DecimalInput
           id={id}
@@ -64,7 +66,7 @@ export function NumberField({
           aria-describedby={errors.length > 0 ? errorId : undefined}
           onValue={onChange}
           className={cn(
-            'readout h-11 w-full bg-transparent px-3 text-[16px] outline-none',
+            'readout h-11 w-full min-w-0 bg-transparent px-3 text-[16px] outline-none!',
             // 16 px verhindert den Auto-Zoom von iOS Safari beim Fokus.
           )}
         />

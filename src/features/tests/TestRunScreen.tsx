@@ -15,7 +15,7 @@ import { ProtocolFields } from './ProtocolFields'
 import { VariantFields } from '@/features/shared/VariantFields'
 import { MethodField } from '@/features/shared/MethodField'
 import { methodChoicesFor, protocolSpecFor, protocolVersionFor } from '@/data/protocolV1'
-import { ProcedureDetails } from './ProcedurePanel'
+import { ProcedurePanel, SafetyNotice } from './ProcedurePanel'
 import { PreparationPanel } from './PreparationPanel'
 import { needsEffortConfirmation } from './preparation'
 import { aggregateAttempts, attemptContextFor, defaultSelectionFor } from '@/domain/assessment'
@@ -150,7 +150,14 @@ export function TestRunScreen() {
   // «Vorhandenes Ergebnis eintragen» führt direkt zur Erfassung.
   const { hash } = useLocation()
   useEffect(() => {
-    if (hash === '#ergebnis-erfassen') document.getElementById('ergebnis-erfassen')?.scrollIntoView({ block: 'start' })
+    if (hash !== '#ergebnis-erfassen') return
+    // Ein Bild später: ein Zurücksetzen der Rollposition beim Seitenwechsel
+    // liefe sonst danach und nähme den Sprung wieder zurück.
+    const frame = requestAnimationFrame(() => {
+      document.getElementById('ergebnis-erfassen')?.scrollIntoView({ block: 'start' })
+      document.getElementById('messdatum')?.focus({ preventScroll: true })
+    })
+    return () => cancelAnimationFrame(frame)
   }, [hash])
 
   if (!test) {
@@ -279,7 +286,7 @@ export function TestRunScreen() {
 
       {/* Das Testbild als ruhige Fläche; Material und Ablauf stehen darunter. */}
       {image && image !== NEUTRAL_IMAGE && (
-        <div className="photo-card mb-3 aspect-[350/140] w-full lg:aspect-[350/70]" data-testid="test-run-hero">
+        <div className="photo-card photo-card--plain mb-3 aspect-[350/140] w-full lg:aspect-[350/70]" data-testid="test-run-hero">
           <CoverImage src={image} className="photo-card__img" lazy={false} />
         </div>
       )}
@@ -288,15 +295,16 @@ export function TestRunScreen() {
         <div className="space-y-3 lg:col-span-3">
           <Fold title={t('testDetail.guide')} hint={t('testDetail.guideHint')} open={t('testDetail.guideOpen')} testId="test-guide">
             <PreparationPanel test={test} measuredOn={performedOn || undefined} />
+            <div className="border-t border-line">
+              <ProcedurePanel test={test} bare />
+            </div>
           </Fold>
 
           <Panel>
             <dl className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 px-[18px] py-4 text-[14px]">
               <dt className="font-semibold">{t('testDetail.need')}</dt>
-              <dd className="min-w-0 flex-1 basis-40 text-right [overflow-wrap:anywhere]">{pick(test.equipment, locale)}</dd>
+              <dd className="min-w-0 flex-1 basis-40 text-right [overflow-wrap:anywhere] max-[359px]:text-left">{pick(test.equipment, locale)}</dd>
             </dl>
-
-            <ProcedureDetails test={test} />
 
           <p className="border-t border-line px-[18px] py-3 text-[13px] text-ink-secondary">
             <span className="font-semibold">{t('prep.measuredQuestion')}</span>{' '}
@@ -311,6 +319,11 @@ export function TestRunScreen() {
               {t('prep.measuredHint')}
             </a>
           </p>
+
+          {/* Direkt über dem Haken bzw. über Start und Eingabe. */}
+          <div className="border-t border-line p-3">
+            <SafetyNotice test={test} />
+          </div>
 
           {gated && (
             <div className="border-t border-line px-4 py-3" data-testid="effort-gate">
@@ -379,7 +392,7 @@ export function TestRunScreen() {
                 aria-invalid={dayIssues.length > 0 || undefined}
                 aria-describedby={dayIssues.length > 0 ? 'messdatum-fehler' : undefined}
                 onChange={(e) => setPerformedOn(e.target.value)}
-                className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+                className="mt-1.5 h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
               />
               {dayIssues.length > 0 && (
                 <span id="messdatum-fehler" role="alert" className="mt-1 block text-[11px] text-critical">
@@ -442,7 +455,7 @@ export function TestRunScreen() {
             {issuesFor(issues, '*').map((issue) => (
               <p
                 key={issue.messageKey}
-                className="flex gap-2 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-snug text-ink-secondary"
+                className="flex gap-2 rounded-[14px] bg-[var(--k-tone-note)] px-3 py-2 text-[12px] leading-snug text-[color:var(--k-tone-note-ink)]"
               >
                 <Info size={14} className="mt-px shrink-0" aria-hidden />
                 <span>
@@ -521,7 +534,7 @@ export function TestRunScreen() {
                 rows={3}
                 placeholder={t('tests.notesHint')}
                 onChange={(e) => setNotes(e.target.value)}
-                className="mt-1.5 w-full resize-y rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 py-2 text-[16px]"
+                className="mt-1.5 w-full resize-y field-box rounded-[14px] border bg-surface-raised px-3 py-2 text-[16px]"
               />
             </label>
 
@@ -531,14 +544,14 @@ export function TestRunScreen() {
               </div>
             )}
             {consentMissing && (
-              <p className="mb-2 border-l-2 border-critical bg-critical/10 px-3 py-2 text-[13px] leading-snug text-ink-secondary">
+              <p className="mb-2 rounded-[14px] bg-[var(--k-tone-note)] px-3 py-2 text-[13px] leading-snug text-[color:var(--k-tone-note-ink)]">
                 {t('consent.blocked', {
                   name: activeAthlete?.name || activeAthlete?.profile.firstName || '',
                 })}
               </p>
             )}
             {consentWarn && (
-              <p className="mb-2 border-l-2 border-line px-3 py-2 text-[12px] leading-snug text-ink-secondary">
+              <p className="mb-2 rounded-[14px] bg-[var(--k-tone-note)] px-3 py-2 text-[12px] leading-snug text-[color:var(--k-tone-note-ink)]">
                 {t('consent.warn', {
                   name: activeAthlete?.name || activeAthlete?.profile.firstName || '',
                 })}

@@ -671,12 +671,12 @@
     "needs": "Requiert",
     "bodyWeight": "Poids de corps dans le profil",
     "measuredHead": "Qu’est-ce qui est mesuré ?",
-    "need": "Il vous faut",
+    "need": "Il te faut",
     "compareRow": "Comparaison",
-    "ownMeasurements": "Vos mesures précédentes",
+    "ownMeasurements": "Tes mesures précédentes",
     "guide": "Consignes et aptitude",
     "guideOpen": "Ouvrir",
-    "guideHint": "Lisez les consignes et les critères d’arrêt avant de commencer.",
+    "guideHint": "Lis les consignes et les critères d’arrêt avant de commencer.",
     "prepareStart": "Préparer le départ"
   },
   "emphasis": {

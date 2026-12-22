@@ -42,22 +42,28 @@ export function ProcedurePanel({ test, bare = false }: { test: TestDefinition; b
 }
 
 /**
- * Dieselbe Vorschrift während der Durchführung: zugeklappt, weil dort das
- * Formular die Hauptsache ist — aber erreichbar, ohne die Seite zu wechseln
- * und die begonnene Eingabe zu verlieren.
+ * Abbruchhinweise und Eignungssatz — IMMER offen, nie hinter einem
+ * Aufklappen: wer vor einem Test bestätigt, sie gelesen zu haben, muss sie
+ * gesehen haben.
  */
-export function ProcedureDetails({ test }: { test: TestDefinition }) {
+export function SafetyNotice({ test }: { test: TestDefinition }) {
   const { t } = useTranslation()
-  const { source } = procedureFor(test)
+  const locale = useLocale()
+  const { procedure, source } = procedureFor(test)
 
   return (
-    <details className="border-t border-line">
-      <summary className="cursor-pointer px-4 py-2.5 text-[13px] font-semibold">
-        {t('procedure.title')}
-        {source === 'generic' && <span className="label-tag ml-2">{t('procedure.genericTag')}</span>}
-      </summary>
-      <ProcedureBody test={test} />
-    </details>
+    <div className="rounded-[14px] bg-[var(--k-tone-note)] px-[18px] py-3 text-[13px] leading-relaxed break-words hyphens-auto text-[color:var(--k-tone-note-ink)]" data-testid="safety-notice">
+      <h2 className="text-[15px] leading-snug font-bold">
+        {t('prep.abort')}
+        {source === 'generic' && <span className="ml-1.5 text-[12px] font-normal">({t('procedure.genericTag')})</span>}
+      </h2>
+      <ul className="mt-1 space-y-1">
+        {procedure.abort.map((item) => (
+          <li key={item.de}>{pick(item, locale)}</li>
+        ))}
+      </ul>
+      <p className="mt-2">{t('prep.suitabilityNote')}</p>
+    </div>
   )
 }
 

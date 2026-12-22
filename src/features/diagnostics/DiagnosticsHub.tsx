@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { CalendarDays, ChevronRight, Dumbbell, Gauge, HeartPulse, ListChecks, Plus, Search, Zap } from 'lucide-react'
@@ -94,18 +94,18 @@ export function DiagnosticsHub() {
               key={area}
               to={`/diagnostik/bereich/${area}`}
               testId={`diag-area-${area}`}
-              lead={image === NEUTRAL_IMAGE ? <RowThumb><Icon aria-hidden /></RowThumb> : <RowThumb image={image} />}
+              lead={image === NEUTRAL_IMAGE ? <IconThumb><Icon aria-hidden /></IconThumb> : <RowThumb image={image} />}
               title={t(`diag.areas.${area}`)}
               sub={t(`diag.areaHints.${area}`)}
             />
           )
         })}
-        <Row to="/tests" lead={<RowThumb><ListChecks aria-hidden /></RowThumb>} title={t('diag.pick')} sub={t('diag.pickHint')} />
+        <Row to="/tests" lead={<IconThumb><ListChecks aria-hidden /></IconThumb>} title={t('diag.pick')} sub={t('diag.pickHint')} />
       </RowGroup>
 
       <RowGroup flat className="mt-7" title={t('diag.sports')}>
         {sports.map((sport) => <SportCard key={sport.id} sport={sport} isMain={sport.id === main?.id} />)}
-        <Row to="/profil" lead={<RowThumb><Plus aria-hidden /></RowThumb>} title={t('diag.addSport')} />
+        <Row to="/profil" lead={<IconThumb><Plus aria-hidden /></IconThumb>} title={t('diag.addSport')} />
       </RowGroup>
 
       <RowGroup flat className="mt-7" title={t('diag.batteries')} action={<InfoNote text={t('diag.batteriesHint')} title={t('diag.batteries')} />}>
@@ -120,9 +120,18 @@ export function DiagnosticsHub() {
       </RowGroup>
 
       <RowGroup flat className="mt-7" title={t('diag.sessions')} action={<InfoNote text={t('diag.sessionsHint')} title={t('diag.sessions')} />}>
-        <Row to="/diagnostik/termine" lead={<RowThumb><CalendarDays aria-hidden /></RowThumb>} title={t('assessments.all')} />
+        <Row to="/diagnostik/termine" lead={<IconThumb><CalendarDays aria-hidden /></IconThumb>} title={t('assessments.all')} />
       </RowGroup>
     </>
+  )
+}
+
+/** Symbol in der Breite eines Listenbilds: Titel mit und ohne Bild stehen bündig. */
+function IconThumb({ children }: { children: ReactNode }) {
+  return (
+    <span className="flex w-[57px] shrink-0 justify-center min-[360px]:w-[66px]">
+      <RowThumb>{children}</RowThumb>
+    </span>
   )
 }
 
@@ -145,7 +154,7 @@ export function SportCard({ sport, isMain }: { sport: Discipline; isMain: boolea
   return (
     <Row
       to={`/sport/${sport.id}`}
-      lead={<RowThumb><ListChecks aria-hidden /></RowThumb>}
+      lead={<IconThumb><ListChecks aria-hidden /></IconThumb>}
       title={pick(sport.name, locale)}
       sub={`${isMain ? t('sport.isMain') : t('sport.isAdditional')} · ${t('diag.testCount', { count: slugs.length })} · ${t('diag.resultCount', { count: resultCount })} · ${t('diag.openCount', { count: slugs.length - measured.size })}`}
     />

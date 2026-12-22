@@ -122,7 +122,7 @@ export function SportScreen() {
       />
 
       {image && (
-        <div className="photo-card mb-4 aspect-[350/173] w-full lg:aspect-[350/90]">
+        <div className="photo-card photo-card--plain mb-4 aspect-[350/173] w-full lg:aspect-[350/90]">
           <CoverImage src={image} className="photo-card__img" lazy={false} />
         </div>
       )}
@@ -190,7 +190,7 @@ export function SportScreen() {
           label={t('sport.filter')}
           value={filter}
           onChange={setFilter}
-          className="flex-nowrap overflow-x-auto sm:w-full"
+          className="rail-fade flex-nowrap overflow-x-auto sm:w-full"
           options={SPORT_FILTERS.map((key) => ({ value: key, label: t(`sport.filters.${key}`) }))}
         />
         <MoreList

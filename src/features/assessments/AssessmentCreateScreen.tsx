@@ -456,7 +456,7 @@ export function AssessmentCreateScreen() {
                   type="date"
                   value={performedOn}
                   onChange={(e) => setPerformedOn(e.target.value)}
-                  className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+                  className="mt-1.5 h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
                 />
                 {!isDay(performedOn) && <span role="alert" className="mt-1 block text-[11px] text-critical">{t('validation.date')}</span>}
               </label>
@@ -468,7 +468,7 @@ export function AssessmentCreateScreen() {
                   maxLength={120}
                   placeholder={isDay(performedOn) ? defaultAssessmentTitle(batterySlug, performedOn, locale) : undefined}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+                  className="mt-1.5 h-11 w-full field-box rounded-[14px] border bg-surface-raised px-3 text-[16px]"
                 />
               </label>
               <p className="text-[12px] text-ink-muted">

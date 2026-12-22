@@ -12,7 +12,7 @@ import { CoverImage } from '@/components/ui/CoverImage'
 import { NEUTRAL_IMAGE } from '@/data/exerciseImages'
 import { localDay } from '@/domain/diary'
 import { Fold } from './Fold'
-import { matchingReferences, splitLead } from './preparation'
+import { matchingReferences } from './preparation'
 import { RatingScale, RatingWord } from '@/features/shared/RatingScale'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
 import { ExcludedNote } from '@/features/shared/ExcludedNote'
@@ -21,7 +21,7 @@ import { ratingContextOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { describeTest } from '@/domain/testModel'
 import { rateResult } from '@/domain/rating'
-import { ProcedurePanel } from './ProcedurePanel'
+import { ProcedurePanel, SafetyNotice } from './ProcedurePanel'
 import { PreparationPanel } from './PreparationPanel'
 import { testImageUrl } from '@/data/testImages'
 import { formatDate, formatNumber } from '@/lib/format'
@@ -76,8 +76,13 @@ export function TestDetailScreen() {
   const person = context
   const matching = matchingReferences(model.references, person, day)
   const groups = [...new Set(matching.map((entry) => pick(entry.cohortLabel, locale)))]
-  const compare = groups.length > 0 ? groups.slice(0, 3).join(' · ') : t('testDetail.ownMeasurements')
-  const [lead, rest] = splitLead(pick(test.summary, locale))
+  const compare =
+    groups.length === 0 ? t('testDetail.ownMeasurements') : `${groups.slice(0, 3).join(' · ')}${groups.length > 3 ? ` (+${groups.length - 3})` : ''}`
+  // Überschrift ist die Messgrösse mit Einheit: nicht jeder erste Satz der
+  // Beschreibung sagt, was gemessen wird.
+  const quantity = t([`metrics.${test.primaryMetric}`, `fields.${test.primaryMetric}`])
+  const unit = test.primaryUnit
+  const measured = unit.length > 2 && quantity.toLowerCase().includes(unit.toLowerCase()) ? quantity : `${quantity} · ${unit}`
   const category = t(`categories.${test.category}`)
   const dimension = t(`dimensions.${test.dimension}`)
   // Kennung «Bereich / Ort», nie zweimal dasselbe Wort.
@@ -100,27 +105,41 @@ export function TestDetailScreen() {
       <div className="grid items-start gap-4 lg:grid-cols-2 [&>*]:min-w-0">
         <div className="space-y-3">
           {image && image !== NEUTRAL_IMAGE && (
-            <div className="photo-card aspect-[350/173] w-full" data-testid="test-detail-hero">
+            <div className="photo-card photo-card--plain aspect-[350/110] w-full lg:aspect-[350/173]" data-testid="test-detail-hero">
               <CoverImage src={image} className="photo-card__img" lazy={false} />
             </div>
           )}
 
-          <Panel className="p-[18px]" data-testid="test-measured">
+          <Panel className="p-4" data-testid="test-measured">
             <p className="eyebrow">{t('testDetail.measuredHead')}</p>
-            <h2 className="mt-1.5 text-[21px] leading-[1.25] font-bold tracking-[-0.025em] hyphens-auto [overflow-wrap:anywhere]">{lead}</h2>
-            {rest && <p className="mt-2 text-[14px] leading-relaxed text-ink-secondary">{rest}</p>}
-            <dl className="mt-4 space-y-3 border-t border-line pt-4 text-[14px]">
+            <h2 className="mt-1.5 text-[21px] leading-[1.25] font-bold tracking-[-0.025em] hyphens-auto [overflow-wrap:anywhere]">{measured}</h2>
+            <p className="mt-2 text-[14px] leading-relaxed text-ink-secondary">{pick(test.summary, locale)}</p>
+            <dl className="mt-3 space-y-2 border-t border-line pt-3 text-[14px]">
               {[
                 [t('testDetail.need'), pick(test.equipment, locale)],
                 [t('testDetail.compareRow'), compare],
               ].map(([label, value]) => (
                 <div key={label} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
                   <dt className="font-semibold">{label}</dt>
-                  <dd className="min-w-0 flex-1 basis-40 text-right [overflow-wrap:anywhere]">{value}</dd>
+                  <dd className="min-w-0 flex-1 basis-40 text-right [overflow-wrap:anywhere] max-[359px]:text-left">{value}</dd>
                 </div>
               ))}
             </dl>
           </Panel>
+
+          <div className="pt-1 text-center">
+            <Button asChild variant="primary" size="lg" className="min-h-[52px] w-full">
+              <Link to={`/tests/${test.slug}`}>
+                {t('testDetail.prepareStart')}
+                <ArrowRight size={17} strokeWidth={2.5} aria-hidden />
+              </Link>
+            </Button>
+            <Link to={`/tests/${test.slug}#ergebnis-erfassen`} className="mt-1 inline-flex min-h-11 items-center justify-center text-[15px] font-semibold text-accent-text underline-offset-2 hover:underline">
+              {t('prep.enterExisting')}
+            </Link>
+          </div>
+
+          <SafetyNotice test={test} />
 
           <Fold
             title={t('testDetail.guide')}
@@ -133,18 +152,6 @@ export function TestDetailScreen() {
               <ProcedurePanel test={test} bare />
             </div>
           </Fold>
-
-          <div className="pt-2 text-center">
-            <Button asChild variant="primary" size="lg" className="min-h-[52px] w-full">
-              <Link to={`/tests/${test.slug}`}>
-                {t('testDetail.prepareStart')}
-                <ArrowRight size={17} strokeWidth={2.5} aria-hidden />
-              </Link>
-            </Button>
-            <Link to={`/tests/${test.slug}#ergebnis-erfassen`} className="mt-1 inline-flex min-h-11 items-center justify-center text-[15px] font-semibold text-accent-text underline-offset-2 hover:underline">
-              {t('prep.enterExisting')}
-            </Link>
-          </div>
         </div>
 
         <div className="space-y-3">

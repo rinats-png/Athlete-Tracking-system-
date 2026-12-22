@@ -7053,5 +7053,13 @@
       "Sa",
       "Di"
     ]
+  },
+  "metrics": {
+    "hopDistanceCm": "Distance de saut",
+    "meanSprintTimeS": "Temps de sprint moyen",
+    "total3RmKg": "Total 3RM",
+    "total5RmKg": "Total 5RM",
+    "total10RmKg": "Total 10RM",
+    "hrDropBpm": "Baisse de la fréquence cardiaque"
   }
 }
