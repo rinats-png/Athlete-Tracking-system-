@@ -95,6 +95,16 @@ test.describe('Vergleich nur unter gleichen Vorgaben', () => {
   })
 })
 
+test.describe('Brick: der 5-km-Lauf wird nicht nach Vorgaben gefiltert', () => {
+  test('ein neuer 5-km-Lauf mit Notiz löscht die früheren Brick-Punkte nicht', () => {
+    const run = (offset: number) => ({ ...stored('run_5k', { durationSeconds: 1200 }, offset), metrics: { avg_pace_s_per_km: 240 } })
+    const brick = { ...stored('brick_bike_run', { durationSeconds: 5100, bikeMinutes: 60, runDistanceM: 5000 }, -20), metrics: { avg_pace_s_per_km: 300 } }
+    const noted = run(-1)
+    noted.protocol = { ...noted.protocol!, deviation: 'Gegenwind' }
+    expect(durabilityPoints([run(-30), brick, noted]).map((p) => p.resultId)).toEqual([brick.id])
+  })
+})
+
 test.describe('Stationsurteil erst ab sechs Simulationen und nur bei zweien', () => {
   test('eine langsame Simulation: Zahl ohne Urteil', () => {
     const results = sleds(178, 182, 180, 181, 180, 215)
