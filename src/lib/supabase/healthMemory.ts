@@ -1,5 +1,5 @@
 import type { StoredData, StoredHealth } from '@/lib/store/localStore'
-import { confirmGrants, mergeConsents, recognised, sameConsents } from '@/domain/healthConsent'
+import { confirmGrants, mergeConsents, recognised, sameConsents, waitsFromFile, withoutWithdrawn } from '@/domain/healthConsent'
 import { mergeNotes, sameNotes, type ShareNote } from '@/lib/health/shareNotes'
 import { mayLeave } from './outgoing'
 import { storedUser } from './session'
@@ -58,23 +58,30 @@ export function rememberKeyChange(userId: string, key: string): void {
 /** Der Zweifel an einer Zusage, die ein Schlüsselwechsel nicht bestätigt hat: für alle Geräte derselbe. */
 export const keyChange = (key: string): string => `schluessel:${key.slice(0, 16)}`
 
+/** Was die übrigen Personen dieses Kontos über Einwilligungen wissen (`recognised`). */
+export const othersKnow = (memories: HealthMemories, athleteId: string): StoredHealth['consents'][] => Object.entries(memories).flatMap(([id, m]) => (id === athleteId ? [] : [m.consents]))
+
 /**
  * Nach einer Handlung am Bestand. Was sich an Einwilligungen geändert hat, kommt
  * ins Gedächtnis. Und kommt eine Person neu dazu, bringt sie ihre Einwilligungen
- * aus einer Datei mit (`fromFile`): was dieses Gerät von ihnen schon weiss, gilt,
- * eine bekannte Zusage ohne Nachfrage, ein bekannter Widerruf sofort.
+ * aus einer Datei mit (`fromFile`): ein Widerruf, den dieses Gerät kennt, gilt
+ * sofort, auch wenn er erst später dazukommt. Eine Zusage gilt nur dann ohne
+ * Nachfrage, wenn dieses Gerät sie von derselben Person kennt.
  */
 export function keepMemory(before: StoredData, after: StoredData): StoredData {
   const old = new Map(before.athletes.map((a) => [a.id, a.health.consents]))
-  const changed = after.athletes.filter((a) => a.health.consents.length > 0 && old.get(a.id) !== a.health.consents)
-  if (changed.length === 0) return after
+  const changed = (a: StoredData['athletes'][number]) => a.health.consents.length > 0 && old.get(a.id) !== a.health.consents
+  if (!after.athletes.some(changed)) return after
+  const memories = readMemory()
+  const all: HealthMemories = { ...memories }
+  for (const { id, health } of after.athletes) all[id] = { ...(memories[id] ?? { shares: [] }), consents: old.has(id) ? health.consents : mergeConsents(health.consents, memories[id]?.consents ?? []) }
   let next = after
-  if (changed.some((a) => !old.has(a.id))) {
-    const memories = readMemory()
-    const known = [...old.values(), ...Object.values(memories).map((m) => m.consents)]
-    const own = (a: StoredData['athletes'][number]) => ({ ...a.health, consents: mergeConsents(a.health.consents, memories[a.id]?.consents ?? []) })
-    next = { ...after, athletes: after.athletes.map((a) => (old.has(a.id) || a.health.consents.length === 0 ? a : { ...a, health: recognised(own(a), known) })) }
-  }
-  for (const { id } of changed) remember(id, { consents: next.athletes.find((a) => a.id === id)!.health.consents })
+  const athletes = after.athletes.map((a) => {
+    if (old.has(a.id) && !waitsFromFile(a.health.consents)) return a
+    const consents = recognised(all[a.id].consents, othersKnow(all, a.id))
+    return sameConsents(consents, a.health.consents) ? a : { ...a, health: withoutWithdrawn({ ...a.health, consents }) }
+  })
+  if (athletes.some((a, i) => a !== after.athletes[i])) next = { ...after, athletes }
+  for (const a of next.athletes.filter(changed)) remember(a.id, { consents: a.health.consents })
   return next
 }

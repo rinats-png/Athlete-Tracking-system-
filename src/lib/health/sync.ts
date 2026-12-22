@@ -200,7 +200,9 @@ type AnyEntry = StoredLabEntry | StoredSymptomEntry | StoredCycleEntry | StoredS
  *   Einwilligung         → vereinigt. Was unter eine widerrufene Zusage fällt,
  *                          kommt nicht herein, und was davon da ist, geht. Was
  *                          unklar ist, bleibt, wo es ist: hier Liegendes bleibt
- *                          liegen, Fremdes kommt erst nach der Antwort
+ *                          liegen, Fremdes kommt erst nach der Antwort. Ohne
+ *                          Kennung kommt es gleich: das Gerät, auf dem es
+ *                          entstand, hat eine ältere App und fragt nie
  *
  * Gibt denselben Athleten zurück, wenn nichts zu tun war.
  */
@@ -266,7 +268,7 @@ export function mergeHealth(athlete: StoredAthlete, incoming: IncomingHealth[]):
     // Eine ältere App lässt die Kennung der Zusage weg: dann gilt die, unter der er hier liegt.
     const entry = theirs.grant || !list[index]?.grant ? theirs : { ...theirs, grant: list[index].grant }
     if (index < 0) {
-      if (standing === 'open') continue
+      if (standing === 'open' && entry.grant) continue
       health = { ...health, [listKey]: [...list, entry] }
       changed += 1
     } else if (newer(entry, list[index], row.wins)) {
