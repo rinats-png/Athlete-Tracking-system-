@@ -13,11 +13,11 @@ const button = cva(
   {
     variants: {
       variant: {
-        // Aktion: Verlauf der Vorlage (hell Blattgrün, dunkel warmes Gelb).
+        // Aktion (17B): auf hellem Grund Dunkelgrün, auf dunklen Karten und im Dunkelmodus Limette.
         primary:
-          '[background:var(--k-action)] text-[color:var(--k-action-ink)] shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-1)] hover:brightness-[1.04]',
+          '[background:var(--k-action)] text-[color:var(--k-action-ink)] shadow-[inset_0_1px_0_var(--k-action-edge),var(--elev-1)] hover:brightness-[1.06]',
         outline:
-          'border border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-1)] hover:bg-surface-raised',
+          'border border-line bg-surface-raised text-ink hover:bg-accent-quiet',
         ghost: 'text-ink-secondary hover:text-ink hover:bg-accent-quiet',
       },
       // Alle Grössen halten die 44-px-Untergrenze für Trefferflächen ein.

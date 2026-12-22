@@ -20,7 +20,7 @@
  * Format, Größen und Grenzen: docs/r12/bewegungsdaten.md. Rein: keine
  * Abhängigkeit zu React, Netz oder Speicher; Zeitpunkte werden übergeben.
  */
-import { judgeChange, typicalErrorOfSeries } from '@/domain/change'
+import { detectionLimit, judgeSeries, ownScatter } from '@/domain/change'
 import { MERGE_ROOM, keepWithin } from '@/domain/listLimit'
 import { MIN_OBSERVATION_QUALITY } from '@/domain/feedback/quality'
 import type { PastSet } from '@/domain/feedback/history'
@@ -483,19 +483,14 @@ export type MotionDirection = 'higher' | 'lower' | 'within_noise' | 'unknown_err
 export interface MotionChange {
   /** Veränderung in Prozent; null ohne Vergleichswert. */
   changePct: number | null
-  /** Typischer Fehler der Reihe in Prozent (`typicalErrorOfSeries`); null unter vier Werten. */
+  /** Typische Abweichung eines Satzes in Prozent, aus den früheren Sätzen; null unter vier. */
   typicalErrorPct: number | null
   /** Ab dieser Veränderung (%) gilt sie als über dem Messfehler. */
   detectablePct: number | null
   direction: MotionDirection
 }
 
-function judge(changePct: number | null, typicalError: number | null, scale = 1): MotionChange {
-  if (changePct == null || !fin(changePct)) return { changePct: null, typicalErrorPct: typicalError, detectablePct: null, direction: 'unknown_error' }
-  const j = judgeChange(changePct, typicalError == null ? null : typicalError * scale)
-  const direction: MotionDirection = j.verdict === 'better' ? 'higher' : j.verdict === 'worse' ? 'lower' : j.verdict
-  return { changePct: r1(changePct), typicalErrorPct: typicalError, detectablePct: j.detectablePercent, direction }
-}
+const directionOf = (verdict: 'better' | 'worse' | 'within_noise' | 'unknown_error'): MotionDirection => (verdict === 'better' ? 'higher' : verdict === 'worse' ? 'lower' : verdict)
 
 const pct = (from: number, to: number): number | null => (Math.abs(from) < 1e-9 ? null : ((to - from) / Math.abs(from)) * 100)
 
@@ -534,17 +529,15 @@ export interface MotionTrend extends MotionChange {
 
 /**
  * Verlauf einer Kennzahl je Regel (über vergleichbare Sätze): jüngster Satz
- * gegen den davor, eingeordnet gegen den typischen Fehler der Reihe — wie
- * `changeReport` bei Testergebnissen. Unter vier Werten «Messfehler
- * unbekannt». Mit Filter: gleiche Last, Zeitraum.
+ * gegen den davor, eingeordnet gegen die Streuung der früheren Sätze
+ * (`judgeSeries`). Unter fünf Werten «Messfehler unbekannt». Mit Filter: gleiche Last, Zeitraum.
  */
 export function motionTrend(points: MotionPoint[], key: string, metric: MotionMetric, filter: MotionSeriesFilter = {}): MotionTrend {
   const xs = select(points, key, metric, filter)
   const values = xs.map((x) => ({ at: x.point.motion.at, day: x.point.day, value: x.m.value }))
   const last = xs.at(-1)
   const prev = xs.at(-2)
-  const te = typicalErrorOfSeries(values.map((v) => v.value))
-  const change = last && prev ? pct(prev.m.value, last.m.value) : null
+  const judged = judgeSeries(values.map((v) => v.value))
   return {
     key,
     metric,
@@ -552,7 +545,10 @@ export function motionTrend(points: MotionPoint[], key: string, metric: MotionMe
     latest: last ? { at: last.point.motion.at, day: last.point.day, value: last.m.value, band: last.m.band == null ? null : r2(last.m.band), reps: last.m.n } : null,
     previous: prev ? { at: prev.point.motion.at, day: prev.point.day, value: prev.m.value } : null,
     values,
-    ...judge(change, te),
+    changePct: judged.changePercent,
+    typicalErrorPct: judged.typicalErrorPercent,
+    detectablePct: judged.detectablePercent,
+    direction: directionOf(judged.verdict),
   }
 }
 
@@ -576,10 +572,9 @@ export interface PhaseComparison extends MotionChange {
 
 /**
  * Zwei Zeiträume vergleichen (z. B. vier Wochen gegen die vier davor, zwei
- * Trainingsblöcke): Mittel gegen Mittel. Der typische Fehler kommt aus allen
- * vergleichbaren Sätzen; für ein Mittel aus n Sätzen schrumpft er mit
- * √((1/nA + 1/nB)/2) — mit nA = nB = 1 ist es genau der Einzelvergleich aus
- * `change.ts`.
+ * Trainingsblöcke): Mittel gegen Mittel. Die Streuung kommt aus den Sätzen
+ * vor dem späteren Zeitraum, die Schwelle mit √(1/nA + 1/nB) aus
+ * `detectionLimit` — mit nA = nB = 1 ist es genau der Einzelvergleich.
  */
 export function comparePhases(points: MotionPoint[], key: string, metric: MotionMetric, a: { from: string; to: string }, b: { from: string; to: string }, filter: Omit<MotionSeriesFilter, 'from' | 'to'> = {}): PhaseComparison {
   const all = select(points, key, metric, filter)
@@ -587,15 +582,20 @@ export function comparePhases(points: MotionPoint[], key: string, metric: Motion
   const inB = select(points, key, metric, { ...filter, ...b })
   const meanA = inA.length ? meanOf(inA.map((x) => x.m.value)) : null
   const meanB = inB.length ? meanOf(inB.map((x) => x.m.value)) : null
-  const te = typicalErrorOfSeries(all.map((x) => x.m.value))
+  const later = a.from > b.from ? a : b
+  const scatter = ownScatter(all.filter((x) => x.point.day < later.from).map((x) => x.m.value))
   const change = meanA != null && meanB != null ? pct(meanA, meanB) : null
-  const scale = inA.length && inB.length ? Math.sqrt((1 / inA.length + 1 / inB.length) / 2) : 1
+  const limit = change == null ? null : detectionLimit(scatter, inA.length, null, inB.length)
+  const detectable = limit == null ? null : (limit / Math.abs(meanA!)) * 100
   return {
     key,
     metric,
     a: { ...a, n: inA.length, mean: meanA == null ? null : r2(meanA) },
     b: { ...b, n: inB.length, mean: meanB == null ? null : r2(meanB) },
-    ...judge(change, te, scale),
+    changePct: change == null ? null : r1(change),
+    typicalErrorPct: scatter && meanA ? r2((scatter.sd / Math.abs(meanA)) * 100) : null,
+    detectablePct: detectable == null ? null : r1(detectable),
+    direction: change == null || detectable == null ? 'unknown_error' : Math.abs(change) <= detectable ? 'within_noise' : change > 0 ? 'higher' : 'lower',
   }
 }
 

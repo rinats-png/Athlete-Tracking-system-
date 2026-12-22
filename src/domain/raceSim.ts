@@ -1,6 +1,6 @@
 import { HYROX_STATIONS, type HyroxStation } from '@/data/testCatalogRaceSim'
-import { DETECTION_FACTOR } from '@/domain/change'
-import { durabilityPoints, durabilitySeries, typicalErrorPp, DURABILITY_MIN_BASELINE, type DurabilitySource } from '@/domain/durability'
+import { detectionLimit, ownScatter } from '@/domain/change'
+import { durabilityPoints, durabilitySeries, DURABILITY_MIN_BASELINE, type DurabilitySource } from '@/domain/durability'
 import type { InsightRule, RuleHit } from '@/domain/insightEngine'
 import type { StoredResult } from '@/lib/store/localStore'
 
@@ -17,7 +17,7 @@ import type { StoredResult } from '@/lib/store/localStore'
  * (references.ts, Lückenliste). Verglichen wird nur mit sich selbst, und
  * «langsamer/schneller» wird nur ausgesprochen, wenn die Abweichung grösser
  * ist als die eigene Streuung dieser Station (ab vier früheren Simulationen,
- * × 1,96·√2) — sonst steht die Zahl ohne Urteil da (§19 Regel 7).
+ * Schwelle aus change.ts) — sonst steht die Zahl ohne Urteil da (§19 Regel 7).
  *
  * «GRÖSSTER ANTEIL» ist eine Beschreibung, kein Befund: die Station, die am
  * meisten Zeit kostet, ist nicht automatisch der Limiter — die Rudern-Station
@@ -105,8 +105,8 @@ export function hyroxBreakdown(results: StoredResult[]): HyroxBreakdown | null {
     let verdict: StationVerdict = ownMedian == null ? 'no_history' : 'within_noise'
     if (history.length >= DURABILITY_MIN_BASELINE && ownMedian != null) {
       // Streuung der Station in Prozent ihres Medians.
-      const te = typicalErrorPp(history.map((h) => (h / ownMedian) * 100)) ?? 0
-      detectablePct = round1(Math.max(3, te * DETECTION_FACTOR))
+      const own = detectionLimit(ownScatter(history.map((h) => (h / ownMedian) * 100)), history.length) ?? 0
+      detectablePct = round1(Math.max(3, own))
       if (deltaPct != null && deltaPct > detectablePct) verdict = 'slower'
       else if (deltaPct != null && deltaPct < -detectablePct) verdict = 'faster'
     }

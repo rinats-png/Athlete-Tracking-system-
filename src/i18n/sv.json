@@ -922,22 +922,9 @@
     "hint": "Räknaren följer de uppnådda stegen och räknar från det första. Signalerna kommer från ditt protokolls ljud — appen sätter medvetet ingen egen takt, det vore en annan belastning under samma namn."
   },
   "change": {
-    "title": "Förändring",
-    "first": "Det här är din första mätning i testet. Från den andra visas förändringen här.",
-    "sincePrevious": "mot mätningen för {{days}} dagar sedan",
-    "unknownError": "Hur mycket dina värden i det här testet varierar från dag till dag är inte känt ännu. Efter {{count}} mätningar till kan appen säga om en förändring överstiger den variationen.",
-    "verdict": {
-      "better": "Det är mer än vad som krävs för att belägga en verklig förändring: med din vanliga variation på {{error}} % i testet (från {{points}} mätningar) räknas det från {{detectable}} %. Förbättringen håller.",
-      "worse": "Det är mer än vad som krävs för att belägga en verklig förändring: med din vanliga variation på {{error}} % (från {{points}} mätningar) räknas det från {{detectable}} %. Nedgången är alltså inget mätbrus.",
-      "within_noise": "För lite för att skilja från din vanliga variation. Vid {{error}} % variation i testet (från {{points}} mätningar) skulle en förändring vara påvisbar från {{detectable}} %.",
-      "unknown_error": "Hur mycket dina värden i det här testet varierar är inte känt ännu."
-    },
-    "provenTitle": "Belagd förändring",
-    "provenBody": "Det här är mer än en bra dag. Det är vad rapporten är till för: förändringen dokumenterad med variation, referens och ursprung — för dig, din tränare eller klubben.",
+    "provenBody": "I rapporten står förändringen med gräns, referensgrupp och ursprung — för dig, din tränare eller klubben.",
     "toReport": "Dokumentera i rapport",
-    "toPricing": "Paket",
     "noiseAdvantage": "Fördelen med att veta det: den som vet ändrar inte programmet nu — på grund av en siffra som ser annorlunda ut i morgon.",
-    "firstProtocol": "Det här är din första mätning under dessa förhållanden. Tidigare mätningar med annan metod, annat protokoll eller annan belastning jämförs inte: {{count}}.",
     "plus": {
       "higher_is_better": "Plus = värdet har stigit",
       "lower_is_better": "Plus = värdet har sjunkit"
@@ -1004,8 +991,8 @@
     "ofTwelve": "{{count}} av 12",
     "development": "Utveckling",
     "developmentHint": "Bara det som överstiger din egen variation räknas.",
-    "gain": "Största belagda förbättring: {{test}}, +{{percent}} %.",
-    "drop": "Största belagda nedgång: {{test}}, −{{percent}} %.",
+    "gain": "Största förbättring utöver din vanliga variation: {{test}}, {{change}}.",
+    "drop": "Största nedgång utöver din vanliga variation: {{test}}, {{change}}.",
     "noGain": "Ingen förändring i år överstiger din vanliga variation. Det betyder inte att inget hände — bara att dessa mätningar inte kan belägga det.",
     "withinNoise": "{{count}} tester till förändrades, men inom din vanliga variation.",
     "generalProfile": "Allmän profil",
@@ -1016,12 +1003,12 @@
     "cardFooter": "{{results}} mätningar under {{year}}",
     "cardCaveat": "Medelvärdet av percentilerna för de källbelagda axlarna. Inget medicinskt utlåtande och inte jämförbart mellan idrotter.",
     "cardPrivacy": "Bilden skapas på din enhet och laddas inte upp någonstans. Vad du gör med den avgör du.",
-    "cardSentenceGain": "{{test}}: +{{percent}} % — bortom din egen variation.",
+    "cardSentenceGain": "{{test}}: {{change}} — bortom din egen variation.",
     "cardSentenceNone": "Ingen förändring bortom din egen variation. Och ingen påhittad.",
-    "cardProven": "belagt",
+    "cardProven": "utöver variationen",
     "cardWithinNoise": "inom variationen",
     "cardProfile": "Profil",
-    "noVerdict": "Inget utlåtande för {{count}} andra tester: ditt mätfel där är ännu okänt (från 4 mätningar; för reaktionstid på samma enhet)."
+    "noVerdict": "Inget utlåtande för {{count}} tester till: det kräver minst fem jämförbara mätningar på olika dagar."
   },
   "orb": {
     "alt": "Prestationsprofil som form: värde {{score}}, från {{rated}} av {{total}} axlar med källbelagd referens.",
@@ -1103,10 +1090,10 @@
     "firstMeasure": "Mätt {{date}} — ingen tidigare mätning att jämföra med.",
     "noTests": "Inga tester är kopplade till det här området. Du avgör själv uppföljningsmätningen.",
     "verdict": {
-      "better": "Mätt {{amount}} % bättre sedan dess ({{date}}) — bortom din egen spridning.",
-      "worse": "Mätt {{amount}} % lägre sedan dess ({{date}}) — bortom din egen spridning.",
-      "within_noise": "{{amount}} % skillnad sedan dess ({{date}}) — inom din egen spridning, inget belagt framsteg.",
-      "unknown_error": "Mätt igen {{date}}. För få mätningar för att ange spridningen.",
+      "better": "Mätt {{change}} bättre sedan dess ({{date}}) — mer än din egen variation.",
+      "worse": "Mätt {{change}} sämre sedan dess ({{date}}) — mer än din egen variation.",
+      "within_noise": "{{change}} skillnad sedan dess ({{date}}) — inom din egen variation.",
+      "unknown_error": "Mätt igen {{date}}: {{change}} skillnad. Om det är mer än variation är ännu öppet.",
       "first": "Mätt {{date}} — ingen tidigare mätning att jämföra med."
     },
     "notATrainingPlan": "KYDON mäter och klassificerar. Övningar, set och träningsprogram saknas medvetet — meningen ovan är din, appen tillför inget och analyserar den inte.",
@@ -1203,6 +1190,16 @@
       "coach": "Tränarområde",
       "own": "Egen profil"
     }
+  },
+  "editResult": {
+    "open": "Rätta värde",
+    "title": "Rätta värde",
+    "hint": "För en felskrivning. Datum, förhållanden, bevisfoto och kopplingen till tillfället behålls.",
+    "day": "Mätdag",
+    "recalculates": "Härledda värden beräknas om — inklusive kroppsvikt och ålder på mätdagen. Loggen registrerar att något ändrades här.",
+    "save": "Spara rättelse",
+    "cancel": "Avbryt",
+    "saved": "Sparat."
   },
   "lever": {
     "title": "Kravgap",
@@ -1791,17 +1788,18 @@
     "coverage": "{{measured}} av {{total}} kärntester",
     "changes": {
       "title": "Förändringar",
-      "sub": "Jämfört med föregående mätning, prövade mot mätfelet.",
       "all": "Historik",
       "none": "Från andra mätningen av ett test visas förändringen här.",
       "verdict": {
         "better": "över mätbruset, bättre",
         "worse": "över mätbruset, sämre",
-        "within_noise": "inom bruset, ingen belagd skillnad",
-        "unknown_error": "mätfel ännu okänt",
+        "within_noise": "inom mätbruset",
+        "unknown_error": "mätbruset ännu okänt",
         "first": "första mätningen"
       },
-      "unsure": "obelagt"
+      "unsure": "obelagt",
+      "sub_average": "jämfört med genomsnittet av de fyra mätningarna innan",
+      "sub_previous": "jämfört med mätningen innan"
     },
     "gap": {
       "title": "Största mätbara lucka",
@@ -1958,15 +1956,5 @@
   "sheet": {
     "close": "Stäng",
     "infoTitle": "Förklaring"
-  },
-  "editResult": {
-    "open": "Rätta värde",
-    "title": "Rätta värde",
-    "hint": "För en felskrivning. Datum, förhållanden, bevisfoto och kopplingen till tillfället behålls.",
-    "day": "Mätdag",
-    "recalculates": "Härledda värden beräknas om — inklusive kroppsvikt och ålder på mätdagen. Loggen registrerar att något ändrades här.",
-    "save": "Spara rättelse",
-    "cancel": "Avbryt",
-    "saved": "Sparat."
   }
 }

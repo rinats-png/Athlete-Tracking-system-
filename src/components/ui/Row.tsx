@@ -13,8 +13,8 @@ const rowClass = 'flex min-h-14 w-full items-center gap-3 py-3 text-left'
 
 /** Kleines Bild oder Symbol links in einer Zeile. */
 export function RowThumb({ image, children }: { image?: string | null; children?: ReactNode }) {
-  if (image) return <img {...pictureProps(image, 44)} alt="" decoding="async" className="size-11 shrink-0 rounded-[var(--radius-sm)] object-cover" />
-  return <span className="grid size-11 shrink-0 place-items-center rounded-[var(--radius-sm)] bg-surface-raised text-ink-secondary shadow-[inset_0_1px_0_var(--glass-edge)] [&_svg]:size-5">{children}</span>
+  if (image) return <img {...pictureProps(image, 66)} alt="" loading="lazy" decoding="async" className="h-[46px] w-[57px] shrink-0 rounded-[14px] bg-surface-sunken object-cover min-[360px]:h-[53px] min-[360px]:w-[66px]" />
+  return <span className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-accent-quiet text-accent-text [&_svg]:size-5">{children}</span>
 }
 
 function RowBody({ title, sub, value, lead, chevron }: { title: ReactNode; sub?: ReactNode; value?: ReactNode; lead?: ReactNode; chevron: ReactNode }) {
@@ -24,7 +24,7 @@ function RowBody({ title, sub, value, lead, chevron }: { title: ReactNode; sub?:
       <span className="min-w-0 flex-1">
         {/* Kein truncate (R6): Testnamen sind die Aussage der Zeile und brechen
             höchstens auf zwei Zeilen um, statt bei 390 px mit «…» zu enden. */}
-        <span className="line-clamp-2 text-[16px] leading-snug text-ink hyphens-auto [overflow-wrap:anywhere]">{title}</span>
+        <span className="line-clamp-2 text-[16px] leading-snug font-semibold tracking-[-0.01em] text-ink hyphens-auto [overflow-wrap:anywhere]">{title}</span>
         {sub && <span className="mt-0.5 block text-[13px] leading-snug text-ink-secondary">{sub}</span>}
       </span>
       {value != null && <span className="shrink-0 text-right text-[14px] text-ink-secondary">{value}</span>}
@@ -51,17 +51,21 @@ export function Row({ to, onClick, title, sub, value, lead, testId, className }:
   return <div data-testid={testId} className={cn(rowClass, className)}>{body}</div>
 }
 
-/** Zeilen in einer ruhigen Fläche, getrennt durch feine Linien. */
-export function RowGroup({ title, children, className, testId, action }: { title?: string; children: ReactNode; className?: string; testId?: string; action?: ReactNode }) {
+/**
+ * Zeilen, getrennt durch feine Linien. Standard: in einer Karte (Einstellungen,
+ * Kennwerte). `flat`: ohne Karte direkt auf dem Grund — die Bildlisten der
+ * Vorschau 17B (Einzeltests, letzte Ergebnisse).
+ */
+export function RowGroup({ title, children, className, testId, action, flat = false }: { flat?: boolean; title?: string; children: ReactNode; className?: string; testId?: string; action?: ReactNode }) {
   return (
     <section className={cn('min-w-0', className)} data-testid={testId}>
       {(title || action) && (
-        <div className="mb-2 flex items-baseline justify-between gap-3 px-1">
-          {title && <h2 className="text-[17px] font-semibold text-ink">{title}</h2>}
+        <div className={cn('mb-2 flex items-baseline justify-between gap-3', !flat && 'px-1')}>
+          {title && <h2 className="section-title">{title}</h2>}
           {action}
         </div>
       )}
-      <div className="panel divide-y divide-line px-4">{children}</div>
+      <div className={cn('divide-y divide-line', flat ? 'border-b border-line' : 'panel px-4')}>{children}</div>
     </section>
   )
 }

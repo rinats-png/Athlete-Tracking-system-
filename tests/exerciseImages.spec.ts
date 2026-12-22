@@ -129,25 +129,29 @@ test('Datenbank-ID ohne alte Zuordnung (Goblet Squat): Freisteller aus lokaler T
   expect(cutoutUrlIn(new Set(['romanian_deadlift']), 'EX_STR_BAR_004_RUMANISCHES_KREUZHEBEN')).toBe(`/uebungen/romanian_deadlift-184.webp?v=${CUTOUT_VERSION}`)
 })
 
-test('R9 Übersichten: nur Freisteller oder neutrales Ersatzbild, Klimmzug nie mit Chin-up vermischt', async () => {
-  const { testThumbImage, testExerciseKey } = await import('../src/data/testImages')
+test('17B Übersichten: Testlisten zeigen das eigene Testbild, sonst Freisteller oder neutral; Übungen nie die Sequenz', async () => {
+  const { testThumbImage, testExerciseKey, testImageUrl } = await import('../src/data/testImages')
   const v = await import('../src/data/visuals')
-  const { NEUTRAL_IMAGE, isCutoutUrl } = await import('../src/data/exerciseImages')
+  const { NEUTRAL_IMAGE, isCutoutUrl, pictureProps: props } = await import('../src/data/exerciseImages')
   const ok = (src: string | null) => src === NEUTRAL_IMAGE || isCutoutUrl(src)
-  // Woche «Klimmzüge maximal»: das Klimmzug-Foto (Obergriff).
-  expect(testThumbImage('pull_up_max_reps')).toContain('/uebungen/pull_up-')
-  // Untergriff und Judogi-Varianten bekommen NIE das Klimmzug-Foto.
-  for (const slug of ['chin_up_max_reps', 'judogi_chin_up_reps', 'judogi_chin_up_hold', 'weighted_pull_up_1rm']) {
-    expect(testThumbImage(slug), slug).toBe(NEUTRAL_IMAGE)
+  // Klimmzug, Untergriff und Judogi-Varianten zeigen je ihr eigenes Motiv, nie ein gemeinsames.
+  const eigene = ['pull_up_max_reps', 'chin_up_max_reps', 'judogi_chin_up_reps', 'judogi_chin_up_hold', 'weighted_pull_up_1rm', 'deadlift_3rm_aft', 'deadlift_1rm']
+  expect(new Set(eigene.map(testThumbImage)).size).toBe(eigene.length)
+  for (const slug of eigene) expect(testThumbImage(slug), slug).toBe(testImageUrl(slug))
+  // Mitbenutztes Motiv eines anderen Tests: in Listen neutral oder der Freisteller der eigenen Übung.
+  for (const slug of ['strength_5rm', 'pistol_squat_test', 'bosco_jump_60s']) expect(testThumbImage(slug), slug).toBe(NEUTRAL_IMAGE)
+  expect(isCutoutUrl(testThumbImage('burpee_test_3min'))).toBe(true)
+  expect(testExerciseKey('burpee_test_3min')).toBeTruthy()
+  expect(testThumbImage(null)).toBe(NEUTRAL_IMAGE)
+  // Kleine Plätze laden die kleine Fassung; sie liegt für jedes Testbild vor und bleibt klein.
+  expect(props('/testbilder/T048.webp', 66)).toEqual({ src: '/testbilder/klein/T048.webp' })
+  expect(props('/testbilder/T048.webp', 350)).toEqual({ src: '/testbilder/T048.webp' })
+  for (const f of readdirSync(new URL('../public/testbilder/', import.meta.url)).filter((n) => n.endsWith('.webp'))) {
+    const klein = new URL(`../public/testbilder/klein/${f}`, import.meta.url)
+    expect(existsSync(klein), f).toBe(true)
+    expect(readFileSync(klein).length, f).toBeLessThan(16_000)
   }
-  // Trap-Bar-Kreuzheben (AFT) ist nicht das klassische Kreuzheben.
-  expect(testThumbImage('deadlift_3rm_aft')).toBe(NEUTRAL_IMAGE)
-  // Jede Test-Zuordnung zeigt auf einen vorhandenen Freisteller.
-  for (const slug of ['pull_up_max_reps', 'plank_hold', 'side_plank_endurance', 'wall_balls_75', 'burpee_test_3min', 'shuttle_5_10_5']) {
-    expect(testExerciseKey(slug), slug).toBeTruthy()
-    expect(isCutoutUrl(testThumbImage(slug)), slug).toBe(true)
-  }
-  // Keine Übersichtsquelle liefert noch ein Bild der alten Partikel-Bildwelt.
+  // Übungen, Ziele und Bereiche zeigen weiter nur Freisteller oder das neutrale Ersatzbild.
   const all = [
     ...Object.values(v.HUB_IMAGES), ...Object.values(v.AREA_IMAGES), ...Object.values(v.DIAG_AREA_IMAGES),
     ...['MAX_STRENGTH', 'POWER', 'VO2MAX', 'MOBILITY', 'RELATIVE_STRENGTH', 'unbekannt'].map(v.intentImage),

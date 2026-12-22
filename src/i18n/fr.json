@@ -922,22 +922,9 @@
     "hint": "Le compteur suit les paliers atteints et part du premier. Les signaux sonores viennent de l'audio de ton protocole — l'app n'impose volontairement aucun rythme propre, ce qui serait une autre charge sous le même nom."
   },
   "change": {
-    "title": "Variation",
-    "first": "C'est ta première mesure dans ce test. À partir de la deuxième, la variation apparaît ici.",
-    "sincePrevious": "par rapport à la mesure d'il y a {{days}} jours",
-    "unknownError": "On ne sait pas encore à quel point tes valeurs varient d'un jour à l'autre dans ce test. Après {{count}} mesures de plus, l'app pourra dire si un changement dépasse cette variation.",
-    "verdict": {
-      "better": "C'est plus qu'il n'en faut pour établir un changement réel : avec ta variation habituelle de {{error}} % dans ce test (d'après {{points}} mesures), il compte à partir de {{detectable}} %. L'amélioration tient.",
-      "worse": "C'est plus qu'il n'en faut pour établir un changement réel : avec ta variation habituelle de {{error}} % (d'après {{points}} mesures), il compte à partir de {{detectable}} %. Le recul n'est donc pas du bruit de mesure.",
-      "within_noise": "Trop peu pour se distinguer de ta variation habituelle. À {{error}} % de variation dans ce test (d'après {{points}} mesures), un changement serait détectable à partir de {{detectable}} %.",
-      "unknown_error": "On ne sait pas encore à quel point tes valeurs varient dans ce test."
-    },
-    "provenTitle": "Changement établi",
-    "provenBody": "C'est plus qu'un bon jour. Le rapport sert à cela : le changement consigné avec variation, référence et provenance — pour toi, ton entraîneur ou le club.",
+    "provenBody": "Le rapport consigne le changement avec sa limite, le groupe de référence et l'origine — pour toi, ton entraîneur ou le club.",
     "toReport": "Consigner dans le rapport",
-    "toPricing": "Forfaits",
     "noiseAdvantage": "L'avantage de le savoir : on ne change pas son programme maintenant — pour un chiffre qui aura une autre allure demain.",
-    "firstProtocol": "C'est ta première mesure dans ces conditions. Les mesures antérieures avec une autre méthode, un autre protocole ou une autre charge ne sont pas comparées : {{count}}.",
     "plus": {
       "higher_is_better": "Plus = valeur en hausse",
       "lower_is_better": "Plus = valeur en baisse"
@@ -1004,8 +991,8 @@
     "ofTwelve": "{{count}} sur 12",
     "development": "Évolution",
     "developmentHint": "Seul ce qui dépasse ta propre variation est compté.",
-    "gain": "Plus grand gain établi : {{test}}, +{{percent}} %.",
-    "drop": "Plus grand recul établi : {{test}}, −{{percent}} %.",
+    "gain": "Plus grand gain au-delà de ta variation habituelle : {{test}}, {{change}}.",
+    "drop": "Plus grand recul au-delà de ta variation habituelle : {{test}}, {{change}}.",
     "noGain": "Aucun changement cette année ne dépasse ta variation habituelle. Cela ne veut pas dire qu'il ne s'est rien passé — seulement que ces mesures ne peuvent pas l'établir.",
     "withinNoise": "{{count}} autres tests ont changé, mais dans ta variation habituelle.",
     "generalProfile": "Profil général",
@@ -1016,12 +1003,12 @@
     "cardFooter": "{{results}} mesures en {{year}}",
     "cardCaveat": "Moyenne des percentiles des axes sourcés. Pas un avis médical et pas comparable entre sports.",
     "cardPrivacy": "L'image est produite sur ton appareil et n'est envoyée nulle part. Ce que tu en fais t'appartient.",
-    "cardSentenceGain": "{{test}} : +{{percent}} % — au-delà de ta propre variation.",
+    "cardSentenceGain": "{{test}} : {{change}} — au-delà de ta propre variation.",
     "cardSentenceNone": "Aucun changement au-delà de ta propre variation. Et aucun d'inventé.",
-    "cardProven": "établi",
+    "cardProven": "au-delà de la variation",
     "cardWithinNoise": "dans la variation",
     "cardProfile": "Profil",
-    "noVerdict": "Pas de conclusion pour {{count}} autres tests : ton erreur de mesure y est encore inconnue (à partir de 4 mesures ; pour le temps de réaction, sur le même appareil)."
+    "noVerdict": "Pas de conclusion pour {{count}} autres tests : il faut au moins cinq mesures comparables à des jours différents."
   },
   "orb": {
     "alt": "Profil de performance sous forme de figure : valeur {{score}}, d'après {{rated}} axes sur {{total}} avec référence sourcée.",
@@ -1103,10 +1090,10 @@
     "firstMeasure": "Mesuré le {{date}} — aucune mesure antérieure pour comparer.",
     "noTests": "Aucun test n'est rattaché à ce domaine. Tu décides toi-même de la mesure de suivi.",
     "verdict": {
-      "better": "Mesuré {{amount}} % mieux depuis ({{date}}) — au-delà de ta propre dispersion.",
-      "worse": "Mesuré {{amount}} % plus bas depuis ({{date}}) — au-delà de ta propre dispersion.",
-      "within_noise": "{{amount}} % d'écart depuis ({{date}}) — dans ta propre dispersion, pas de progrès démontré.",
-      "unknown_error": "Remesuré le {{date}}. Trop peu de mesures pour établir la dispersion.",
+      "better": "Mesuré {{change}} mieux depuis ({{date}}) — plus que ta propre variation.",
+      "worse": "Mesuré {{change}} moins bien depuis ({{date}}) — plus que ta propre variation.",
+      "within_noise": "{{change}} d'écart depuis ({{date}}) — dans ta propre variation.",
+      "unknown_error": "Remesuré le {{date}} : {{change}} d'écart. On ne sait pas encore si c'est plus que la variation.",
       "first": "Mesuré le {{date}} — aucune mesure antérieure pour comparer."
     },
     "notATrainingPlan": "KYDON mesure et classe. Exercices, séries et plans d'entraînement sont volontairement absents — la phrase ci-dessus est la tienne, l'app n'y ajoute rien et ne l'analyse pas.",
@@ -1203,6 +1190,16 @@
       "coach": "Espace entraîneur",
       "own": "Mon profil"
     }
+  },
+  "editResult": {
+    "open": "Corriger la valeur",
+    "title": "Corriger la valeur",
+    "hint": "Pour une faute de frappe. Date, conditions, photo justificative et lien avec la session sont conservés.",
+    "day": "Jour de mesure",
+    "recalculates": "Les valeurs dérivées sont recalculées — y compris le poids de corps et l'âge au jour de la mesure. Le journal d'audit note qu'une modification a eu lieu ici.",
+    "save": "Enregistrer la correction",
+    "cancel": "Annuler",
+    "saved": "Enregistré."
   },
   "lever": {
     "title": "Écart à l'exigence",
@@ -1791,17 +1788,18 @@
     "coverage": "{{measured}} tests clés sur {{total}}",
     "changes": {
       "title": "Évolutions",
-      "sub": "Par rapport à la mesure précédente, vérifiées par rapport à l'erreur de mesure.",
       "all": "Historique",
       "none": "Dès la deuxième mesure d'un test, l'évolution apparaît ici.",
       "verdict": {
         "better": "au-dessus du bruit de mesure, meilleur",
         "worse": "au-dessus du bruit de mesure, moins bon",
-        "within_noise": "dans le bruit, pas de différence prouvée",
-        "unknown_error": "erreur de mesure encore inconnue",
+        "within_noise": "dans le bruit de mesure",
+        "unknown_error": "bruit de mesure encore inconnu",
         "first": "première mesure"
       },
-      "unsure": "non établi"
+      "unsure": "non établi",
+      "sub_average": "comparé à la moyenne des quatre mesures précédentes",
+      "sub_previous": "comparé à la mesure précédente"
     },
     "gap": {
       "title": "Plus grand écart mesurable",
@@ -1958,15 +1956,5 @@
   "sheet": {
     "close": "Fermer",
     "infoTitle": "Explication"
-  },
-  "editResult": {
-    "open": "Corriger la valeur",
-    "title": "Corriger la valeur",
-    "hint": "Pour une faute de frappe. Date, conditions, photo justificative et lien avec la session sont conservés.",
-    "day": "Jour de mesure",
-    "recalculates": "Les valeurs dérivées sont recalculées — y compris le poids de corps et l'âge au jour de la mesure. Le journal d'audit note qu'une modification a eu lieu ici.",
-    "save": "Enregistrer la correction",
-    "cancel": "Annuler",
-    "saved": "Enregistré."
   }
 }

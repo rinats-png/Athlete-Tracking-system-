@@ -82,21 +82,21 @@ test('4: ohne Norm steht der Eigenvergleich mit Datum, ohne Perzentil', async ({
   await seed(page, [before, after])
   await open(page, after)
   await expect(page.getByTestId('self-comparison')).toContainText('01. März 2026')
-  await expect(page.getByTestId('self-comparison')).toContainText('mehr als damals')
-  await expect(page.getByTestId('change-certainty')).toHaveText('Messfehler noch unbekannt')
+  await expect(page.getByTestId('self-comparison')).toContainText('zur letzten Messung')
+  await expect(page.getByTestId('change-certainty')).toHaveText('Noch offen')
   await expect(page.getByTestId('result-comparison')).not.toContainText(/Perzentil|P\d/)
   await expect(page.getByTestId('result-comparison')).toContainText('keine belastbare Referenz')
 })
 
-test('4: ab vier Messungen heisst es «innerhalb Messfehler» oder «echte Änderung»', async ({ page }) => {
+test('4: ab der fünften Messung heisst es «innerhalb der Schwankung» oder «besser»', async ({ page }) => {
   const series = [50, 51, 50, 51].map((gripKg, i) => result('grip_strength', { gripKg }, { performedAt: `2026-0${i + 1}-05T09:00:00.000Z` }))
   const jump = result('grip_strength', { gripKg: 62 })
   const same = result('grip_strength', { gripKg: 51.5 }, { performedAt: '2026-04-20T09:00:00.000Z' })
   await seed(page, [...series, same, jump])
   await open(page, same)
-  await expect(page.getByTestId('change-certainty')).toHaveText('Innerhalb des Messfehlers')
+  await expect(page.getByTestId('change-certainty')).toHaveText('Innerhalb der üblichen Schwankung')
   await open(page, jump)
-  await expect(page.getByTestId('change-certainty')).toHaveText('Echte Änderung')
+  await expect(page.getByTestId('change-certainty')).toHaveText('Besser, mehr als die übliche Schwankung')
 })
 
 test('5: Modellperzentil mit ≈ und Hinweis, publiziertes ohne, nie 0 oder 100', async ({ page }) => {

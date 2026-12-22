@@ -1,0 +1,4 @@
+test,geschlecht,altersgruppe,population,n,kennzahl,wert,einheit,doi,fundstelle
+run_1000m,m,alle (20.90 ± 1.17),"Soldaten, 1. Studienjahr einer Militäruniversität",157,mittel,210.2,s,10.3389/fphys.2026.1973746,"Table 1, M 1000 m (s)"
+run_1000m,m,alle (20.90 ± 1.17),"Soldaten, 1. Studienjahr einer Militäruniversität",157,sd,14.6,s,10.3389/fphys.2026.1973746,"Table 1, M 1000 m (s)"
+run_1000m,m,alle (20.90 ± 1.17),"Soldaten, 1. Studienjahr einer Militäruniversität",157,median,210,s,10.3389/fphys.2026.1973746,"Table 1, M 1000 m (s)"

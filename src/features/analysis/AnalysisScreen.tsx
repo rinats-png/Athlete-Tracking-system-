@@ -14,7 +14,7 @@ import {
   latestComparablePair,
   performanceBalance,
   testTrend,
-  type TrendLabel,
+  type Trend,
 } from '@/domain/analytics'
 import { coverageByDimension } from '@/domain/benchmark'
 import { flagsFor, largestRegression } from '@/domain/flags'
@@ -22,12 +22,12 @@ import { buildInsights } from '@/domain/insights'
 import { radarProfile } from '@/lib/scoring'
 import { axisLabel } from '@/data/profileAxes'
 import { getTest } from '@/data/testCatalog'
-import { formatDate, formatNumber, formatSigned } from '@/lib/format'
+import { formatDate } from '@/lib/format'
 import { DirectionNote } from '@/features/shared/DirectionNote'
-import { formatResultValue } from '@/lib/resultView'
+import { formatChange, formatLimit, formatResultValue } from '@/lib/resultView'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { cn } from '@/lib/utils'
-import { DETECTION_FACTOR, typicalErrorPercent } from '@/domain/change'
+import type { JudgedComparison } from '@/domain/change'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
 import { ratingContextOf } from '@/domain/referenceSelection'
@@ -145,10 +145,10 @@ export function AnalysisDeepDive() {
           <p className="mt-1 text-[14px]">
             {pick(getTest(regression.result.testSlug)?.name, locale) ?? regression.result.testSlug}{' '}
             <span className="readout tabular-nums">
-              {regression.changePercent.toFixed(1)} %
+              {formatChange(regression.result.testSlug, regression.report, locale)}
             </span>{' '}
             <span className="text-ink-secondary">
-              ({formatDate(regression.previous.performedAt, locale)} →{' '}
+              ({t(`athleteToday.changes.sub_${regression.report.comparedTo}`)}{' '}
               {formatDate(regression.result.performedAt, locale)})
             </span>
           </p>
@@ -210,29 +210,13 @@ export function AnalysisDeepDive() {
                             aus wie eine Entwicklung über ein Jahr. Farbe nur,
                             wenn die Veränderung über dem Messfehler liegt;
                             ohne bekannten Messfehler «keine Aussage» (Regel 7). */}
-                        {(() => {
-                          const error = typicalErrorPercent(data.results, row.testSlug, row.device)
-                          const belegt = error != null && row.changePercent != null && Math.abs(row.changePercent) > error * DETECTION_FACTOR
-                          return (
-                            <>
-                              <ChangeBadge value={row.changePercent} proven={belegt} />
-                              {row.changePercent != null && (
-                                <span className="mt-0.5 block text-[11px] text-ink-muted" data-testid={`analysis-noise-${row.testSlug}`}>
-                                  {error == null
-                                    ? t('analysis.noVerdict')
-                                    : t(belegt ? 'analysis.beyondNoise' : 'analysis.withinNoise', {
-                                        error: formatNumber(error, locale, 1),
-                                      })}
-                                </span>
-                              )}
-                              {row.device && <span className="mt-0.5 block text-[11px] text-ink-muted" data-testid={`analysis-device-${row.testSlug}`}>{t('analysis.deviceOnly', { device: row.device })}</span>}
-                            </>
-                          )
-                        })()}
+                        <JudgedChange slug={row.testSlug} judged={row.judged} testId={`analysis-noise-${row.testSlug}`} />
+                        {row.device && <span className="mt-0.5 block text-[11px] text-ink-muted" data-testid={`analysis-device-${row.testSlug}`}>{t('analysis.deviceOnly', { device: row.device })}</span>}
                       </td>
                       <td className="px-4 py-2.5">
                         <TrendBadge trend={trend} />
                         <FlagList
+                          slug={row.testSlug}
                           flags={flagsFor(row.current, data.results, data.profile)}
                           className="mt-1"
                         />
@@ -328,16 +312,7 @@ export function AnalysisDeepDive() {
                           ) : row.otherProtocol ? (
                             <span className="text-[12px] text-ink-muted" data-testid="analysis-other-protocol">{t('analysis.otherProtocol')}</span>
                           ) : (
-                            <>
-                              <ChangeBadge value={row.changePercent} proven={row.verdict === 'better' || row.verdict === 'worse'} />
-                              {row.changePercent != null && (
-                                <span className="mt-0.5 block text-[11px] text-ink-muted">
-                                  {row.typicalErrorPercent == null
-                                    ? t('analysis.noVerdict')
-                                    : t(row.verdict === 'within_noise' ? 'analysis.withinNoise' : 'analysis.beyondNoise', { error: formatNumber(row.typicalErrorPercent, locale, 1) })}
-                                </span>
-                              )}
-                            </>
+                            row.judged && <JudgedChange slug={row.testSlug} judged={row.judged} />
                           )}
                         </td>
                       </tr>
@@ -358,29 +333,30 @@ export function AnalysisDeepDive() {
 }
 
 /**
- * Veränderung in Prozent.
+ * Veränderung mit Einordnung.
  *
  * Richtung über Pfeil UND Vorzeichen, nicht über Farbe allein — sonst ist die
  * Aussage für rot-grün-blinde Leser weg. Farbe (besser/schlechter) nur, wenn
- * die Veränderung über dem eigenen Messfehler liegt (`proven`).
+ * die Veränderung über der eigenen Schwankung liegt.
  */
-function ChangeBadge({ value, proven }: { value: number | null; proven: boolean }) {
+function JudgedChange({ slug, judged, testId }: { slug: string; judged: JudgedComparison; testId?: string }) {
   const { t } = useTranslation()
   const locale = useLocale()
-  if (value == null) return <span className="text-[12px] text-ink-muted">—</span>
-
-  const Icon = value > 0.05 ? ArrowUp : value < -0.05 ? ArrowDown : Minus
+  const { verdict, difference } = judged
+  const Icon = difference === 0 ? Minus : (judged.changePercent ?? difference) > 0 ? ArrowUp : ArrowDown
   return (
-    <span
-      className={cn(
-        'inline-flex items-center gap-1 text-[13px] tabular-nums',
-        !proven ? 'text-ink-secondary' : value > 0.05 ? 'text-accent-text' : value < -0.05 ? 'text-critical' : 'text-ink-secondary',
-      )}
-      title={t('analysis.changeHint')}
-    >
-      <Icon size={13} strokeWidth={2.4} aria-hidden />
-      {formatSigned(value, locale, 1)} %
-    </span>
+    <>
+      <span
+        className={cn('inline-flex items-center gap-1 text-[13px] tabular-nums', verdict === 'better' ? 'text-accent-text' : verdict === 'worse' ? 'text-critical' : 'text-ink-secondary')}
+        title={t('analysis.changeHint')}
+      >
+        <Icon size={13} strokeWidth={2.4} aria-hidden />
+        {formatChange(slug, judged, locale)}
+      </span>
+      <span className="mt-0.5 block text-[11px] text-ink-muted" data-testid={testId}>
+        {verdict === 'unknown_error' ? t('analysis.noVerdict') : t(verdict === 'within_noise' ? 'analysis.withinNoise' : 'analysis.beyondNoise', { limit: formatLimit(slug, judged, locale) })}
+      </span>
+    </>
   )
 }
 
@@ -388,7 +364,7 @@ function ChangeBadge({ value, proven }: { value: number | null; proven: boolean 
 function TrendBadge({
   trend,
 }: {
-  trend: { label: TrendLabel; points: number; spanDays: number; rSquared: number | null }
+  trend: Trend
 }) {
   const { t } = useTranslation()
 
@@ -402,7 +378,7 @@ function TrendBadge({
 
   return (
     <span className="text-[12px]" title={trend.label === 'unclear' ? t('analysis.trendUnclearHint') : undefined}>
-      {t(`analysis.trendLabel.${trend.label}`)}
+      {trend.label === 'unclear' && trend.tendency ? t(`analysis.tendency.${trend.tendency}`) : t(`analysis.trendLabel.${trend.label}`)}
       <span className="block text-ink-muted">
         {t('analysis.trendBasis', {
           points: trend.points,
