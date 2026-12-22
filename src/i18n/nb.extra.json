@@ -4996,7 +4996,25 @@
         "tabata": "Tabata",
         "emom": "EMOM",
         "amrap": "AMRAP",
-        "intervals": "Intervaller"
+        "intervals": "Intervaller",
+        "steady_60_60": "60/60 jevnt",
+        "max_60_60": "60/60 så mye som mulig",
+        "four_by_four": "4 × 4 minutter",
+        "sit_30_240": "30 s sprint / 4 min",
+        "blocks_30_15": "30/15 i blokker",
+        "sprints_30m": "30 m-sprinter",
+        "for_time": "På tid",
+        "ladder": "Stige",
+        "wrestling": "Bryting",
+        "judo": "Judo",
+        "taekwondo": "Taekwondo",
+        "karate": "Karate",
+        "muay_thai": "Muay Thai",
+        "kickboxing": "Kickboksing",
+        "box_bursts": "Boksing: korte serier",
+        "kick_bursts": "Spark: korte serier",
+        "boxing_olympic": "Olympisk boksing",
+        "bjj": "BJJ"
       },
       "work": "Arbeid (sek)",
       "total": "Total tid (sek)",
@@ -5020,6 +5038,79 @@
         "warn": "Siste {{count}} sekunder",
         "done": "Fullført",
         "lastRound": "Siste runde"
+      },
+      "more": "Flere formater",
+      "group": {
+        "intervals": "Intervaller",
+        "circuit": "Sirkel",
+        "combat": "Kampsport"
+      },
+      "about": {
+        "steady_60_60": "Alle runder i samme tempo. Studien var på sykkel.",
+        "max_60_60": "Så mye som mulig hver runde. Praksisformat uten studie, ikke det samme som 60/60 jevnt.",
+        "four_by_four": "Fire lange intervaller med tre rolige minutter mellom.",
+        "sit_30_240": "Fire sprinter med lange pauser. Veldig hardt, varm godt opp først.",
+        "blocks_30_15": "Tre ganger 13 korte drag. Studien var med elitesyklister, færre runder er i orden.",
+        "sprints_30m": "Trykk etter hver sprint, så starter pausen.",
+        "for_time": "Klokken teller opp til alle runder er trykket av.",
+        "ladder": "Én øvelse, repetisjonene øker og synker igjen.",
+        "box_bursts": "Tre sekunder raske slag på sekken, ti sekunder rolig.",
+        "kick_bursts": "Seks sekunder spark, ti sekunder pause. Studien startet med tre blokker.",
+        "rules": "Kamptid etter reglene ({{name}})."
+      },
+      "source": "Kilde: {{name}} · ennå ikke faglig godkjent",
+      "cap": "Høyst (sek)",
+      "blocks": "Blokker",
+      "roundsPerBlock": "Runder per blokk",
+      "blockRest": "Pause mellom blokker (sek)",
+      "cooldown": "Nedtrapping (sek)",
+      "cooldownPhase": "Nedtrapping",
+      "thenCooldown": "deretter {{time}} nedtrapping",
+      "totalMax": "Varer høyst {{time}}",
+      "steps": "Repetisjoner per trinn",
+      "stations": "Repetisjoner per stasjon (valgfritt)",
+      "sides": {
+        "label": "Hvordan teller du?",
+        "total": "Til sammen",
+        "each": "Per side"
+      },
+      "stepsDone": "Trinn",
+      "now": "Reps nå",
+      "nowEach": "Nå per side",
+      "doneReps": "Reps ferdig",
+      "doneEach": "Ferdig per side",
+      "tapStep": "Trinn ferdig",
+      "tapStation": "Stasjon ferdig",
+      "untap": "Angre siste trykk",
+      "sprintDone": "Sprint ferdig",
+      "minuteDone": "Minutt klart",
+      "minuteTicked": "Klart, pause til neste minutt",
+      "openMinutes": "Ikke krysset av: minutt {{list}}.",
+      "checkRounds": "Skjermen var av en stund. Sjekk rundene.",
+      "cutShort": "Avsluttet før tiden: runde {{list}}.",
+      "note": {
+        "steps": "Rekke {{steps}}",
+        "stepsEach": "Rekke {{steps}} per side",
+        "time": "Tid {{time}}"
+      },
+      "fight": {
+        "title": "Side, partner, aksjoner",
+        "sideLabel": "Side eller stilling",
+        "side": {
+          "left": "venstre",
+          "right": "høyre",
+          "alternate": "annenhver gang"
+        },
+        "opponentLabel": "Overfor",
+        "opponent": {
+          "partner": "Partner",
+          "dummy": "Dukke"
+        },
+        "mass": "Masse i kg",
+        "tap": "Gyldig aksjon · {{n}}",
+        "less": "Én aksjon mindre",
+        "total": "Aksjoner: {{n}}",
+        "count": "Tell gyldige aksjoner"
       }
     },
     "punch": {

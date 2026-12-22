@@ -4996,7 +4996,25 @@
         "tabata": "Tabata",
         "emom": "EMOM",
         "amrap": "AMRAP",
-        "intervals": "Intervallen"
+        "intervals": "Intervallen",
+        "steady_60_60": "60/60 gelijkmatig",
+        "max_60_60": "60/60 zo veel mogelijk",
+        "four_by_four": "4 × 4 minuten",
+        "sit_30_240": "30 s sprint / 4 min",
+        "blocks_30_15": "30/15 in blokken",
+        "sprints_30m": "30 m-sprints",
+        "for_time": "Op tijd",
+        "ladder": "Ladder",
+        "wrestling": "Worstelen",
+        "judo": "Judo",
+        "taekwondo": "Taekwondo",
+        "karate": "Karate",
+        "muay_thai": "Muay Thai",
+        "kickboxing": "Kickboksen",
+        "box_bursts": "Boksen: korte series",
+        "kick_bursts": "Trappen: korte series",
+        "boxing_olympic": "Olympisch boksen",
+        "bjj": "BJJ"
       },
       "work": "Werk (sec)",
       "total": "Totale tijd (sec)",
@@ -5020,6 +5038,79 @@
         "warn": "Laatste {{count}} seconden",
         "done": "Gehaald",
         "lastRound": "Laatste ronde"
+      },
+      "more": "Meer formats",
+      "group": {
+        "intervals": "Intervallen",
+        "circuit": "Circuit",
+        "combat": "Vechtsport"
+      },
+      "about": {
+        "steady_60_60": "Elke ronde even snel. Het onderzoek was op de fiets.",
+        "max_60_60": "Elke ronde zo veel mogelijk. Praktijkformat zonder onderzoek, niet hetzelfde als 60/60 gelijkmatig.",
+        "four_by_four": "Vier lange intervallen, met drie rustige minuten ertussen.",
+        "sit_30_240": "Vier sprints met lange rust. Erg zwaar, eerst goed opwarmen.",
+        "blocks_30_15": "Drie keer 13 korte inspanningen. Het onderzoek was met topwielrenners, minder rondes mag ook.",
+        "sprints_30m": "Tik na elke sprint, dan start de rust.",
+        "for_time": "De klok telt op tot alle rondes zijn aangetikt.",
+        "ladder": "Eén oefening, de herhalingen lopen op en weer af.",
+        "box_bursts": "Drie seconden snelle stoten op de zak, tien seconden rustig.",
+        "kick_bursts": "Zes seconden trappen, tien seconden rust. Het onderzoek begon met drie blokken.",
+        "rules": "Partijduur volgens het reglement ({{name}})."
+      },
+      "source": "Bron: {{name}} · nog niet vakkundig vrijgegeven",
+      "cap": "Hoogstens (sec)",
+      "blocks": "Blokken",
+      "roundsPerBlock": "Rondes per blok",
+      "blockRest": "Rust tussen blokken (sec)",
+      "cooldown": "Uitlopen (sec)",
+      "cooldownPhase": "Uitlopen",
+      "thenCooldown": "daarna {{time}} uitlopen",
+      "totalMax": "Duurt hoogstens {{time}}",
+      "steps": "Herhalingen per trede",
+      "stations": "Herhalingen per station (optioneel)",
+      "sides": {
+        "label": "Hoe tel je?",
+        "total": "Alles samen",
+        "each": "Per kant"
+      },
+      "stepsDone": "Treden",
+      "now": "Nu herh.",
+      "nowEach": "Nu per kant",
+      "doneReps": "Herh. klaar",
+      "doneEach": "Klaar per kant",
+      "tapStep": "Trede klaar",
+      "tapStation": "Station klaar",
+      "untap": "Laatste tik ongedaan maken",
+      "sprintDone": "Sprint klaar",
+      "minuteDone": "Minuut gehaald",
+      "minuteTicked": "Afgevinkt, rust tot de volgende minuut",
+      "openMinutes": "Niet afgevinkt: minuut {{list}}.",
+      "checkRounds": "Het scherm was tussendoor uit. Controleer de rondes.",
+      "cutShort": "Eerder gestopt: ronde {{list}}.",
+      "note": {
+        "steps": "Reeks {{steps}}",
+        "stepsEach": "Reeks {{steps}} per kant",
+        "time": "Tijd {{time}}"
+      },
+      "fight": {
+        "title": "Kant, partner, acties",
+        "sideLabel": "Kant of stand",
+        "side": {
+          "left": "links",
+          "right": "rechts",
+          "alternate": "afwisselend"
+        },
+        "opponentLabel": "Tegenover",
+        "opponent": {
+          "partner": "Partner",
+          "dummy": "Pop"
+        },
+        "mass": "Massa in kg",
+        "tap": "Geldige actie · {{n}}",
+        "less": "Eén actie minder",
+        "total": "Acties: {{n}}",
+        "count": "Geldige acties tellen"
       }
     },
     "punch": {
