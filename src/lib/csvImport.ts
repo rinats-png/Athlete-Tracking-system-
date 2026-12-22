@@ -1,3 +1,4 @@
+import { parseVariants } from '@/domain/testVariants'
 import { TEST_CATALOG, getTest } from '@/data/testCatalog'
 import { MEASUREMENT_METHODS } from '@/data/protocolV1'
 
@@ -181,6 +182,8 @@ export interface ImportRow {
   note?: string
   /** Nur Langformat: das Messverfahren, wie die Datei es nennt. */
   method?: string
+  /** Nur Langformat: die Messvarianten (`measurement_variant`). */
+  variants?: Record<string, number>
 }
 
 export interface CsvPreview {
@@ -227,7 +230,8 @@ export function previewImport(table: CsvTable, roles: ColumnRole[]): CsvPreview 
       else if (value != null) {
         const method = cells[header('measurement_method')] ?? ''
         const known = (MEASUREMENT_METHODS as readonly string[]).includes(method)
-        rows.push({ line, day, testSlug, value, ...extra, ...(known ? { method } : {}) })
+        const variants = parseVariants(testSlug, cells[header('measurement_variant')] ?? '')
+        rows.push({ line, day, testSlug, value, ...extra, ...(known ? { method } : {}), ...(Object.keys(variants).length ? { variants } : {}) })
         taken++
       }
     }

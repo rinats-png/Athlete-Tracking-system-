@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { escapeField } from '../src/lib/export/csv'
-import { parseCsv } from '../src/lib/csvImport'
+import { parseCsv, previewImport, suggestRoles } from '../src/lib/csvImport'
 import { protocolToCsv, runsToCsv, type DeviceCheckRun } from '../src/lib/camera/deviceCheck'
 import { openDemo, openGuest } from './helpers'
 
@@ -241,4 +241,14 @@ test.describe('A11 Oberfläche', () => {
 
 test('Lesen: Anführungszeichen mitten im Text oder ohne Gegenstück verschluckt keine Zeilen', () => {
   expect(parseCsv('a;b\r\n5" Hantel;1\r\n"offen;2\r\nx;3')!.rows).toEqual([['5" Hantel', '1'], ['"offen', '2'], ['x', '3']])
+})
+
+test('Langformat: die Messvariante kommt beim Wiedereinlesen mit, Unbekanntes wird nicht geraten', () => {
+  const table = parseCsv(
+    'test_slug,performed_at,primary_value,measurement_variant\n' +
+      'grip_strength,2026-03-01,45,posture=seated;bodySide=left\n' +
+      'grip_strength,2026-03-02,46,posture=liegend;unsinn=1\n',
+  )!
+  const rows = previewImport(table, suggestRoles(table.headers)).rows
+  expect(rows.map((r) => r.variants)).toEqual([{ posture: 1 }, undefined])
 })
