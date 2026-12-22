@@ -78,11 +78,23 @@ def sicherstellen() -> dict:
     if alt is None:
         schreibe(basis, [], "Grundfassung aus src/data/referenceBase")
     else:
-        neu = {e["id"] for e in basis} - {e["id"] for e in alt["referenzen"]}
-        if neu:
-            zusammen = {e["id"]: e for e in alt["referenzen"]} | {e["id"]: e for e in basis}
-            schreibe(list(zusammen.values()), alt["sperrliste"], f"Referenzbasis erweitert ({len(neu)} Einträge)")
+        vorher = {e["id"]: e for e in alt["referenzen"]}
+        neu = [e for e in basis if e["id"] not in vorher]
+        geaendert = [e for e in basis if e["id"] in vorher and _mit_kennungen(e, vorher[e["id"]]) != vorher[e["id"]]]
+        if neu or geaendert:
+            zusammen = vorher | {e["id"]: _mit_kennungen(e, vorher.get(e["id"])) for e in basis}
+            schreibe(list(zusammen.values()), alt["sperrliste"],
+                     f"Referenzbasis geändert ({len(neu)} neu, {len(geaendert)} geänderte Einträge)")
     return aktuell()
+
+
+def _mit_kennungen(e: dict, alt: dict | None) -> dict:
+    """Von der Fassung ergänzte PMID/PMCID bleiben erhalten, wenn die Basis sie nicht führt."""
+    q = dict(e["quelle"])
+    for n in ("pmid", "pmcid"):
+        if alt and not q.get(n) and alt["quelle"].get(n):
+            q[n] = alt["quelle"][n]
+    return {**e, "quelle": q}
 
 
 def sperren(dois: set[str], grund: str) -> dict | None:

@@ -1,10 +1,10 @@
 # Zentrale Konfiguration der Datenquellen. Keine E-Mail-Adresse, keine privaten Daten.
 [allgemein]
-user_agent = "kydon-research-run/1.0"
+user_agent = "research-run/1.0"    # bewusst neutral: kein Projekt-, Personen- oder Kontaktbezug
 ueberlappung_tage = 90
 erstlauf_tage = 90          # inkrementell ohne früheren Erfolg
 timeout_s = 40
-wiederholungen = [3, 15]    # Pausen in Sekunden vor Wiederholung 2 und 3
+wiederholungen = [3, 15, 60]  # Pausen in Sekunden vor den Wiederholungen (auch bei HTTP 429)
 abbruch_nach_netzfehlern = 3
 cache_stunden = 20
 cache_behalten_tage = 40    # ältere Cache-Dateien werden beim nächsten Lauf entfernt (> Wiederanlauffrist 25 Tage)

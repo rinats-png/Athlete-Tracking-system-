@@ -24,6 +24,13 @@ NORMWOERTER = ("normative", "reference value", "reference standard", "percentile
 OHNE_NORMZWANG = {"training", "neue_tests"}
 
 
+def quelle_der_aufgabe(schluessel: str) -> str:
+    """suche|bereich|quelle, pruefen|quelle|paket, zitationen|doi, literaturliste|doi, werkzeuge|pypi."""
+    teile = schluessel.split("|")
+    fest = {"zitationen": "openalex", "literaturliste": "crossref"}
+    return fest.get(teile[0]) or (teile[1] if teile[0] == "pruefen" else teile[-1])
+
+
 class Gesperrt(Exception):
     pass
 
@@ -91,11 +98,14 @@ def vorfiltern(s: dict, bereich: dict) -> tuple[str, str, int]:
 
 
 class Lauf:
-    def __init__(self, modus: str, filter_: list[str] | None = None):
+    def __init__(self, modus: str, filter_: list[str] | None = None, treffer_max: int | None = None):
+        self.treffer_max = treffer_max      # Probe: begrenzt Treffer, schreibt kein Zeitfenster fort
         self.k = konfig.quellen()
         self.allg = self.k["allgemein"]
         self.modus = modus
         self.filter = ",".join(sorted(filter_)) if filter_ else ""
+        if treffer_max:
+            self.filter += f";treffer={treffer_max}"      # nachholen übernimmt die Begrenzung
         alle = konfig.bereiche()
         unbekannt = set(filter_ or []) - {b["id"] for b in alle}
         if unbekannt:
@@ -252,6 +262,8 @@ class Lauf:
                 grenze = k["treffer_voll" if self.modus == "vollstaendig" else "treffer"][art]
                 if not k["aktiv"] or not grenze:
                     continue
+                if self.treffer_max:
+                    grenze = min(grenze, self.treffer_max)
                 if name == "openalex":
                     if oa_rest <= 0:
                         continue
@@ -263,7 +275,8 @@ class Lauf:
                 def tun(b=b, name=name, suche=suche, k=k, grenze=grenze, anfrage=anfrage, von=von, schluessel=schluessel):
                     saetze, gesamt = suche(self.netz, k, anfrage, von, self.bis, grenze)
                     neu = self._aufnehmen(saetze, b)
-                    self.db.c.execute("INSERT OR REPLACE INTO erfolg VALUES(?,?)", (schluessel, self.bis))
+                    if not self.treffer_max:
+                        self.db.c.execute("INSERT OR REPLACE INTO erfolg VALUES(?,?)", (schluessel, self.bis))
                     gekuerzt = f"nur {len(saetze)} von {gesamt} geholt" if gesamt > len(saetze) else ""
                     protokolliere(b["id"], name, f"{anfrage} [{von or 'alle'}..{self.bis}]", gesamt, gekuerzt)
                     return gesamt, len(saetze), neu
@@ -350,7 +363,7 @@ class Lauf:
         if not offen:
             return 0, "fertig"
         optional = {n for n, k in self.k["quelle"].items() if k.get("optional")}
-        nur_optional = all(r["schluessel"].rsplit("|", 1)[-1] in optional for r in offen)
+        nur_optional = all(quelle_der_aufgabe(r["schluessel"]) in optional for r in offen)
         aufgegeben = nur_optional and max(r["versuche"] for r in offen) >= 3
         return len(offen), "fertig" if aufgegeben else "unvollstaendig"
 

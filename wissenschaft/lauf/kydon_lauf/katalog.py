@@ -9,7 +9,7 @@ from pathlib import Path
 from . import konfig
 
 
-def exportieren(ref: str = "umbau/integration") -> dict:
+def exportieren(ref: str = "HEAD") -> dict:
     from .ablauf import node_pfad
     repo, node = konfig.repo(), node_pfad()
     esbuild = repo / "node_modules" / ".bin" / "esbuild"

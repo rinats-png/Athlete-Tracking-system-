@@ -40,6 +40,13 @@ def vollpruefung_faellig(heute: date | None = None) -> bool:
                                     "AND bis>=? LIMIT 1", beginn.isoformat())
 
 
+def monat_erledigt(heute: date | None = None) -> bool:
+    """Ein fertiger Lauf über alle Bereiche in diesem Monat: kein zweiter Monatslauf."""
+    heute = heute or date.today()
+    return bool(ablauf.datenbank().q("SELECT 1 FROM lauf WHERE filter='' AND status='fertig' AND substr(bis,1,7)=? LIMIT 1",
+                                     f"{heute:%Y-%m}"))
+
+
 def _doi(e: dict) -> str | None:
     q = e.get("quelle")
     return quellen.doi_norm(q.get("doi")) if isinstance(q, dict) else None
@@ -84,43 +91,49 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="kydon_lauf", description=__doc__)
     s = p.add_subparsers(dest="befehl", required=True)
     for n in ("monatlich", "inkrementell", "vollstaendig", "probelauf"):
-        s.add_parser(n).add_argument("--bereiche", help="Kommaliste; Standard: alle")
+        x = s.add_parser(n)
+        x.add_argument("--bereiche", help="Kommaliste; Standard: alle")
+        x.add_argument("--treffer", type=int, help="Probe: höchstens N Treffer je Abfrage (nur mit --bereiche)")
     for n in ("nachholen", "status", "meldungen"):
         s.add_parser(n)
     w = s.add_parser("warteschlange")
     w.add_argument("--anzahl", type=int, default=20)
     w.add_argument("--erledigt", type=int, nargs="*", help="Kennungen als erledigt markieren")
+    w.add_argument("--json", action="store_true", help="eine JSON-Zeile je Aufgabe mit DOI, PMID und Kurzfassung")
     r = s.add_parser("pruefe-referenzen")
     r.add_argument("datei")
     r.add_argument("--zweit")
     s.add_parser("pruefe-doi").add_argument("dois", nargs="+")
-    s.add_parser("katalog").add_argument("ref", nargs="?", default="umbau/integration")
+    s.add_parser("katalog").add_argument("ref", nargs="?", default="HEAD")
     s.add_parser("zuruecksetzen").add_argument("version")
     a = p.parse_args(argv)
 
     try:
         if a.befehl in ("monatlich", "inkrementell", "vollstaendig", "probelauf"):
             filter_ = a.bereiche.split(",") if a.bereiche else (PROBE if a.befehl == "probelauf" else None)
+            if a.treffer and (a.befehl == "monatlich" or not filter_ or a.treffer < 1):
+                raise SystemExit("--treffer ist nur für Probeläufe mit --bereiche bzw. probelauf erlaubt.")
             modus = a.befehl
+            if modus == "monatlich" and not a.bereiche and monat_erledigt():
+                print("Für diesen Monat gibt es schon einen vollständigen Monatslauf; nichts zu tun.")
+                return 0
             if modus == "monatlich":
                 modus = "vollstaendig" if vollpruefung_faellig() else "inkrementell"
                 try:
-                    try:
-                        katalog.exportieren()
-                    except subprocess.CalledProcessError:
-                        katalog.exportieren("HEAD")     # Zweig umbau/integration gibt es nicht mehr
+                    katalog.exportieren()
                 except (RuntimeError, OSError, subprocess.SubprocessError, ValueError) as e:
                     ablauf.fehlerprotokoll(0, "katalog", str(e))
             elif modus == "probelauf":
                 modus = "inkrementell"
-            return ablauf.Lauf(modus, filter_).ausfuehren()
+            return ablauf.Lauf(modus, filter_, a.treffer).ausfuehren()
         if a.befehl == "nachholen":
             if ablauf.laeuft():
                 return 0
             r = ablauf.datenbank().q("SELECT modus,filter FROM lauf WHERE status NOT IN ('fertig','verworfen') ORDER BY id DESC LIMIT 1")
             if not r:
                 return 0
-            return ablauf.Lauf(r[0]["modus"], r[0]["filter"].split(",") if r[0]["filter"] else None).ausfuehren()
+            namen, _, treffer = r[0]["filter"].partition(";treffer=")
+            return ablauf.Lauf(r[0]["modus"], namen.split(",") if namen else None, int(treffer or 0) or None).ausfuehren()
         if a.befehl == "status":
             status()
         elif a.befehl == "meldungen":
@@ -130,9 +143,11 @@ def main(argv=None) -> int:
             db = ablauf.datenbank()
             for i in a.erledigt or []:
                 db.x("UPDATE warteschlange SET status='erledigt' WHERE id=?", i)
-            for z in db.q("SELECT w.id,w.prioritaet,w.art,w.bereich,w.bezug,p.titel FROM warteschlange w "
-                          "LEFT JOIN pub p ON w.bezug='pub:'||p.id WHERE w.status='offen' ORDER BY w.prioritaet,w.id LIMIT ?", a.anzahl):
-                print(f"{z['id']}\tP{z['prioritaet']}\t{z['art']}\t{z['bereich']}\t{z['titel'] or z['bezug']}")
+            for z in db.q("SELECT w.id,w.prioritaet,w.art,w.bereich,w.bezug,p.titel,p.doi,p.pmid,p.pmcid,p.jahr,p.kurz "
+                          "FROM warteschlange w LEFT JOIN pub p ON w.bezug='pub:'||p.id WHERE w.status='offen' "
+                          "ORDER BY w.prioritaet,w.id LIMIT ?", a.anzahl):
+                print(json.dumps(dict(z), ensure_ascii=False) if a.json else
+                      f"{z['id']}\tP{z['prioritaet']}\t{z['art']}\t{z['bereich']}\t{z['titel'] or z['bezug']}")
         elif a.befehl == "pruefe-referenzen":
             db = ablauf.datenbank()
             erst = pruefung.lade_json(a.datei)

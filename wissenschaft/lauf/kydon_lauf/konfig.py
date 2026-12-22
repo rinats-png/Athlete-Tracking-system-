@@ -33,7 +33,10 @@ def suchprotokoll() -> Path:
 
 
 def repo() -> Path:
-    return _pfad("KYDON_REPO", PRIVAT.parent / "repo")
+    """Produkt-Repo. Liegt das Programm im Repo selbst (wissenschaft/lauf), ist es das Standardziel;
+    sonst gilt der frühere lokale Aufbau (privat/forschung/lauf neben repo/)."""
+    selbst = WURZEL.parent.parent
+    return _pfad("KYDON_REPO", selbst if (selbst / "src" / "data" / "referenceBase").is_dir() else PRIVAT.parent / "repo")
 
 
 def quellen() -> dict:

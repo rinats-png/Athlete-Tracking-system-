@@ -1,0 +1,6 @@
+# Lokale Laufdaten des Rechercheprogramms. Versioniert werden nur zustand/ und berichte/ (Arbeitszweig).
+venv/
+cache/
+out/
+lauf/daten/
+__pycache__/
