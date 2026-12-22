@@ -1991,7 +1991,7 @@
     "title": "Vermoeidheidsresistentie",
     "why": "Hoeveel van je frisse prestatie onder vermoeidheid overblijft — vermoeid in procenten van fris.",
     "empty": "Het getal komt uit tests die fris en vermoeid in zich dragen. Eén daarvan volstaat om te beginnen:",
-    "method": "Vermoeidheidscircuit: set 4 ten opzichte van set 1. Herhaalde sprint: laatste ten opzichte van hoogste sprint. SJFT: worpfrequentie van serie C ten opzichte van serie A. Brick: frisse 5-km-pace (hoogstens 56 dagen daarvoor) ten opzichte van de looppace na de fiets. Een verandering telt pas als de twee meest recente waarden verder van je eigen eerdere mediaan afwijken dan je spreiding verklaart (minstens 3 procentpunten — een keuze van KYDON).",
+    "method": "Vermoeidheidscircuit: set 4 ten opzichte van set 1. Herhaalde sprint: laatste ten opzichte van hoogste sprint. SJFT: worpfrequentie van serie C ten opzichte van serie A. Brick: frisse 5-km-pace (hoogstens 56 dagen daarvoor) ten opzichte van de looppace na de fiets. Een verandering telt pas als de twee meest recente waarden verder van je eigen eerdere mediaan afwijken dan je spreiding verklaart (nooit kleiner dan één meetstap van de gemeten waarden).",
     "detail": {
       "reps": "fris {{fresh}} herh., vermoeid {{fatigued}} herh.",
       "W": "hoogste sprint {{fresh}} W, laatste {{fatigued}} W",

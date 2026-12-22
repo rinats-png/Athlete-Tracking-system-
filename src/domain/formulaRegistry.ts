@@ -120,7 +120,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'provisional',
     formula: 'ermüdete / frische Leistung × 100 (Satz 4 / Satz 1, letzter / bester Sprint, Wurfrate C / A, frische 5-km-Pace / Brick-Pace)',
     reference: null,
-    note: 'Der Quotient ist üblich; welche Veränderung erkennbar ist, kommt aus der eigenen Streuung (dieselbe Schwelle wie beim typischen Messfehler), mit einer gesetzten Untergrenze von 3 Prozentpunkten. Ersetzt werden muss die Untergrenze durch einen publizierten Messfehler je Test.',
+    note: 'Der Quotient ist üblich; welche Veränderung erkennbar ist, kommt aus der eigenen Streuung (dieselbe Schwelle wie beim typischen Messfehler), nie kleiner als ein Ableseschritt der beiden Messwerte. Ein publizierter Messfehler je Test fehlt.',
   },
   {
     metricKey: 'fuel_carbs_g_per_kg',

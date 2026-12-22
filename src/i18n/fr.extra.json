@@ -1991,7 +1991,7 @@
     "title": "Résistance à la fatigue",
     "why": "La part de ta performance à frais qui reste sous fatigue — fatigué en pourcent de frais.",
     "empty": "Le chiffre provient de tests qui contiennent en eux un état frais et un état fatigué. Un seul suffit pour commencer :",
-    "method": "Circuit de fatigue : série 4 par rapport à la série 1. Sprints répétés : dernier sprint par rapport au meilleur. SJFT : cadence de projections de la série C par rapport à la série A. Enchaînement : allure fraîche sur 5 km (au plus 56 jours avant) par rapport à l'allure de course après le vélo. Un changement n'est retenu que lorsque les deux valeurs les plus récentes s'écartent davantage de ta propre médiane antérieure que ta dispersion ne l'explique (au moins 3 points de pourcentage — une convention de KYDON).",
+    "method": "Circuit de fatigue : série 4 par rapport à la série 1. Sprints répétés : dernier sprint par rapport au meilleur. SJFT : cadence de projections de la série C par rapport à la série A. Enchaînement : allure fraîche sur 5 km (au plus 56 jours avant) par rapport à l'allure de course après le vélo. Un changement n'est retenu que lorsque les deux valeurs les plus récentes s'écartent davantage de ta propre médiane antérieure que ta dispersion ne l'explique (jamais moins qu’un pas de lecture des valeurs mesurées).",
     "detail": {
       "reps": "frais {{fresh}} rép., fatigué {{fatigued}} rép.",
       "W": "meilleur sprint {{fresh}} W, dernier {{fatigued}} W",

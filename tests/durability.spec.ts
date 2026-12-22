@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { openDemo, openGuest } from './helpers'
-import { durabilityPoints, durabilitySeries, DURABILITY_MIN_CHANGE_PP } from '../src/domain/durability'
+import { durabilityPoints, durabilitySeries } from '../src/domain/durability'
 import { runInsights, type InsightContext } from '../src/domain/insightEngine'
 import type { StoredResult } from '../src/lib/store/localStore'
 
@@ -115,13 +115,27 @@ test.describe('Verlauf gegen die eigene Streuung', () => {
     const results = [...base, circuit(20, 12, -20), circuit(20, 11, -5)]
     const s = durabilitySeries(durabilityPoints(results), 'fatigue_circuit_4x30s')
     expect(s.verdict).toBe('worsened')
-    expect(s.detectablePp).toBeGreaterThanOrEqual(DURABILITY_MIN_CHANGE_PP)
+    // Nie kleiner als ein Zählschritt: eine Wiederholung von 20 sind 5 Punkte.
+    expect(s.detectablePp).toBeGreaterThanOrEqual(5)
     const hits = runInsights(ctx(results), []).active.filter((i) => i.ruleId === 'durability_worsened')
     expect(hits).toHaveLength(1)
     expect(hits[0].evidence).toHaveLength(2)
     // Ohne Freischaltung schweigt die Regel.
     expect(runInsights({ ...ctx(results), can: () => false }, []).active.filter((i) => i.ruleId === 'durability_worsened')).toHaveLength(0)
   })
+})
+
+test('eine Wiederholung Unterschied ist auch bei ruhiger Vorgeschichte kein Rückgang', () => {
+  const base = [15, 15, 15, 15].map((s4, i) => circuit(20, s4, -100 + i * 10))
+  const s = durabilitySeries(durabilityPoints([...base, circuit(20, 14, -20), circuit(20, 14, -5)]), 'fatigue_circuit_4x30s')
+  expect(s.verdict).toBe('within_noise')
+  expect(s.detectablePp).toBe(5)
+})
+
+test('andere Vorgaben gehen nicht in die Reihe ein', () => {
+  const rounds = (seconds: number, offset: number) => result('combat_rounds', { roundSeconds: seconds, round1Actions: 40, round2Actions: 36, round3Actions: 30 }, offset, {}, 100)
+  const pts = durabilityPoints([rounds(180, -30), rounds(120, -20), rounds(180, -1)])
+  expect(pts.map((p) => p.day)).toEqual([day(-30), day(-1)])
 })
 
 test.describe('Im Bildschirm', () => {

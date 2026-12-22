@@ -1991,7 +1991,7 @@
     "title": "Trötthetsresistens",
     "why": "Hur mycket av din utvilade prestation som finns kvar under trötthet — trött i procent av utvilad.",
     "empty": "Siffran kommer från tester som innehåller både utvilat och trött läge. Ett av dem räcker till en början:",
-    "method": "Trötthetscirkel: set 4 mot set 1. Upprepad sprint: sista mot högsta sprinten. SJFT: kastfrekvens i serie C mot serie A. Brick: utvilat 5 km-tempo (högst 56 dagar innan) mot löptempo efter cykeln. En förändring gäller först när de två senaste värdena avviker mer från den egna tidigare medianen än din spridning förklarar (minst 3 procentenheter — ett val av KYDON).",
+    "method": "Trötthetscirkel: set 4 mot set 1. Upprepad sprint: sista mot högsta sprinten. SJFT: kastfrekvens i serie C mot serie A. Brick: utvilat 5 km-tempo (högst 56 dagar innan) mot löptempo efter cykeln. En förändring gäller först när de två senaste värdena avviker mer från den egna tidigare medianen än din spridning förklarar (aldrig mindre än ett räknesteg i mätvärdena).",
     "detail": {
       "reps": "utvilad {{fresh}} rep., trött {{fatigued}} rep.",
       "W": "högsta sprint {{fresh}} W, sista {{fatigued}} W",

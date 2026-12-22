@@ -1991,7 +1991,7 @@
     "title": "Resistencia a la fatiga",
     "why": "Cuánto de tu rendimiento en fresco se conserva bajo fatiga — fatigado en porcentaje de fresco.",
     "empty": "La cifra procede de tests que incluyen en sí mismos un estado fresco y uno fatigado. Uno de ellos basta para empezar:",
-    "method": "Circuito de fatiga: serie 4 frente a serie 1. Sprint repetido: último frente al sprint más alto. SJFT: tasa de proyecciones de la serie C frente a la serie A. Brick: ritmo de 5 km en fresco (como máximo 56 días antes) frente al ritmo de carrera tras la bici. Un cambio solo cuenta cuando los dos valores más recientes se alejan de la propia mediana anterior más de lo que explica tu dispersión (al menos 3 puntos porcentuales — una convención de KYDON).",
+    "method": "Circuito de fatiga: serie 4 frente a serie 1. Sprint repetido: último frente al sprint más alto. SJFT: tasa de proyecciones de la serie C frente a la serie A. Brick: ritmo de 5 km en fresco (como máximo 56 días antes) frente al ritmo de carrera tras la bici. Un cambio solo cuenta cuando los dos valores más recientes se alejan de la propia mediana anterior más de lo que explica tu dispersión (nunca menor que un paso de lectura de los valores medidos).",
     "detail": {
       "reps": "fresco {{fresh}} reps, fatigado {{fatigued}} reps",
       "W": "sprint más alto {{fresh}} W, último {{fatigued}} W",
