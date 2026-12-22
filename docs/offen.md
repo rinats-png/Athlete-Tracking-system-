@@ -15,7 +15,8 @@ Wortlaut: `docs/masterauftraege/04-NACHSTEUERUNG-1600.md`. Aufteilung: `docs/spr
 |---|---|
 | 15 neue Fehler im Abgleich (F1–F4 in der Browserprüfung, Nr. 1–11 in `docs/sprint/GEGENPRUEFUNG-ABGLEICH.md`), davon 1 kritisch: Löschen während eines laufenden Abgleichs; Szenario 21 (Kontowechsel) rot | Entwicklung (läuft), danach neue unabhängige Prüfung und voller Echtlauf |
 | Versuchstabelle überschreibt bei zusammengesetzten Tests ein Pflichtfeld (P0) | Entwicklung (läuft) |
-| Rolle «Beides»: Trennung vom Teambestand und Pro-Funktionen im Trainertarif entschieden, noch nicht gebaut; rechtliche Prüfung bleibt nötig | Sitzung Supabase |
+| Rolle «Beides»: Pro im Trainertarif, Datenbank und Fachlogik gebaut (nicht abgenommen); Abgleich und Oberfläche fehlen, bis dahin sehen Teammitglieder das eigene Profil weiterhin | zusammengeführte Abgleichkorrekturen |
+| Rolle «Beides»: Einwilligungstexte und Datenschutzhinweise; Umgang mit Plus/Pro-Kunden, die schon ein Trainerprodukt bezahlen (`docs/sprint/ROLLE-BEIDES-ENTWURF.md`, Abschnitte 8 und 10) | rechtliche Prüfung, Betreiber |
 | Zweite Recherchewelle (Gruppen A–D), Messvarianten, Konzept eigene Referenzdatenbank | Sitzungen Wissenschaft und Referenzen |
 | Designumsetzung nach Marke 17B und den sechs Produktvorschauen (in der Cloud lesbar) | Sitzung Design |
 
@@ -73,7 +74,7 @@ Gebaut, nicht unabhängig abgenommen: fehlende Felder des Referenzschemas samt B
 | Zeilen nur mit Mittelwert und Streuung bleiben ohne Vergleich (sonst gerechnetes Perzentil) | Fachentscheidung |
 ## Stand 22.12. — Rolle «Beides» (AP-11)
 
-Gebaut, mit nachgestelltem Server geprüft, nicht abgenommen; Migration `20261222120000_account_both.sql` nicht eingespielt und nur statisch geprüft. Offene Entscheidungen (Teambestand, Einwilligung, Datenschutzerklärung, Stufen): [sprint/OFFEN-ROLLE.md](sprint/OFFEN-ROLLE.md).
+Gebaut, nicht abgenommen; Migrationen `20261222120000_account_both.sql` und `20261222130000_personal_profile.sql` am lokalen Stack geprüft, produktiv nicht eingespielt. Offene Entscheidungen (Teambestand, Einwilligung, Datenschutzerklärung, Stufen): [sprint/OFFEN-ROLLE.md](sprint/OFFEN-ROLLE.md).
 ## Stand 22.12. — Messverfahren je Ergebnis (Umbau, P1)
 
 Gebaut: Sprung, Sprint/Agilität und gemessene VO₂max fragen nach dem Messverfahren (`METHOD_CHOICES` in `src/data/protocolV1.ts`), ohne Vorgabe; Bestwert, Veränderung, Verlauf, Gruppenmedian und Vergleich trennen danach. Ohne Angabe = unbekannt, nachtragbar unter «Wert korrigieren». Kein Schemawechsel: das Feld `protocol.method` gab es schon. Offen:

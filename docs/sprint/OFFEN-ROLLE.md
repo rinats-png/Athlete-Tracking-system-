@@ -1,8 +1,22 @@
 # Offen: Rolle «Beides» (AP-11)
 
-Stand: 22.12.2026. Gebaut und mit nachgestelltem Server geprüft. Die Migration
-`20261222120000_account_both.sql` ist **nur statisch geprüft**, gegen keine
-Datenbank gelaufen und nirgends eingespielt. **Nicht abgenommen.**
+Stand: 22.12.2026, abends. Beide Migrationen (`20261222120000_account_both.sql`,
+`20261222130000_personal_profile.sql`) sind am lokalen Supabase-Stack mehrfach
+eingespielt; produktiv ist nichts eingespielt. **Nicht abgenommen.**
+
+## Trennung vom Teambestand: Stand
+
+Entwurf: [ROLLE-BEIDES-ENTWURF.md](ROLLE-BEIDES-ENTWURF.md).
+
+| Schritt | Stand |
+|---|---|
+| Tarif: laufende eigene Trainerstufe enthält Athleten-Pro | gebaut |
+| Datenbank: eigene Tabellen, Übernahme, Einwilligung je Bereich | gebaut; Zugriff und Übernahme am echten Stack geprüft (`tests/real/rls-persoenlich.real.ts`) |
+| Fachlogik: Kennung `own-…`, Übergangsentscheid (`src/domain/ownProfile.ts`) | gebaut, noch von keinem Bildschirm benutzt |
+| Abgleich (`sync.ts`) und Oberfläche | nicht gebaut; wartet auf die zusammengeführten Abgleichkorrekturen |
+
+**Bis der Abgleich umgestellt ist, sehen Teammitglieder das eigene Profil eines
+Inhabers weiterhin.** «Beides» mit Team darf bis dahin nicht als getrennt gelten.
 
 ## Gebaut
 
@@ -26,5 +40,6 @@ Vollständige Trennung vom Teambestand; der bezahlte Trainertarif enthält Athle
 
 ## Noch zu prüfen
 
-- Migration und `supabase/einspielen/offene_migrationen.sql` gegen eine lokale Datenbank: zweimal ausführen, RLS mit zwei Konten, Stufenzählung.
+- Neue Schemafassung für die Rolle (Rückfrage bei der Koordination läuft): offene alte Fassungen würden `own-…` an den Teambestand senden und abgewiesen.
+- Die ganze Sammeldatei `supabase/einspielen/offene_migrationen.sql` am Stück gegen eine frische Datenbank.
 - Abnahme auf zwei echten Geräten nach dem Einspielen.
