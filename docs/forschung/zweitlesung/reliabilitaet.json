@@ -1,0 +1,768 @@
+{
+ "lesung": "KI-Zweitlesung. Die Dossierwerte waren zum Auffinden der Quellen vorher gesehen (nicht blind); jeder Wert wurde neu an der Quelle abgelesen. Keine Freigabe.",
+ "datum": "2026-12-22",
+ "bedeutung_verwendbar": "Als gekennzeichneter Literaturwert für die Veränderungsbewertung geeignet, nur mit gleichem Verfahren und genannter Gruppe. Kein stiller Ersatz der eigenen Streuung; Produktentscheid und Prüfstatus bleiben offen.",
+ "fuer_die_veraenderungsbewertung_verwendbar": {
+  "ohne_auflage": [],
+  "mit_auflage": [
+   "R5 burpee_test_3min",
+   "R6 ift_30_15 (V_IFT)",
+   "S7a countermovement_jump, nur force_plate"
+  ],
+  "erst_nach_technischer_voraussetzung": [
+   "R4a swim_400m (Bahnlänge erfassen)"
+  ]
+ },
+ "werte": [
+  {
+   "id": "R5",
+   "slug": [
+    "burpee_test_3min"
+   ],
+   "verfahren": "3 min Burpees ohne Liegestütz und ohne Strecksprung",
+   "population": "20 Athleten auf nationalem Niveau (10 m, 10 w), 22,7 ± 4,0 Jahre; nach Eingewöhnung",
+   "abstand": "zwischen Tagen, 3–7 Tage",
+   "definition": "TEM in Wiederholungen; CV; ICC",
+   "werte": {
+    "TEM_wdh": 2.8,
+    "TEM_m": 2.52,
+    "TEM_w": 3.09,
+    "CV_prozent": 2.6,
+    "ICC": 0.94,
+    "ICC_95": [
+     0.85,
+     0.98
+    ],
+    "eigene_rechnung_schwelle_2_77xTEM_wdh": 7.8
+   },
+   "quelle": {
+    "zitat": "Tai u. a. 2022, IJERPH",
+    "doi": "10.3390/ijerph19105928",
+    "pmid": "35627465",
+    "lizenz": "CC BY",
+    "pmcid": "PMC9142106"
+   },
+   "fundstelle": "Tab. 3",
+   "protokoll": "passt (App-Anleitung: ebenfalls ohne Liegestütz und Sprung)",
+   "veraenderungsbewertung": "mit Auflage",
+   "auflagen": [
+    "Gruppe nennen (nationales Niveau, nach Eingewöhnung)",
+    "TEM in Wiederholungen verwenden, nicht den CV: TEM/Mittel ergibt rund 3,3 %, gedruckt sind 2,6 %",
+    "Die Aussage der Autoren «ab 6 Wiederholungen bedeutsam» nicht übernehmen (Faktor 2,77 ergibt rund 8)"
+   ],
+   "vergleich_erstlesung": "B06 §5: Zahlen stimmen. Neu: CV/TEM passen nicht zueinander. «passt weitgehend» kann «passt» heissen.",
+   "lesetiefe": "Volltext"
+  },
+  {
+   "id": "R6",
+   "slug": [
+    "ift_30_15"
+   ],
+   "verfahren": "30-15 IFT, 40-m-Pendel, Start 8 km/h, +0,5 km/h, Audio-Vorgabe, Rasen im Freien",
+   "population": "20 männliche Hochschul-Fussballer, 19,5 ± 1,3 Jahre (Pilotstudie, ohne Torhüter)",
+   "abstand": "zwischen Tagen, 1 Woche",
+   "definition": "typischer Fehler (TE); CV; ICC",
+   "werte": {
+    "V_IFT_TE_km_h": 0.35,
+    "V_IFT_CV_prozent": 1.69,
+    "V_IFT_ICC": 0.92,
+    "V_IFT_ICC_95": [
+     0.81,
+     0.97
+    ],
+    "VO2max_IFT_TE_ml_kg_min": 0.77,
+    "eigene_rechnung_schwelle_2_77xTE_km_h": 0.97
+   },
+   "quelle": {
+    "zitat": "Cheng u. a. 2025, Front Physiol",
+    "doi": "10.3389/fphys.2025.1668250",
+    "pmid": "41178987",
+    "lizenz": "CC BY",
+    "pmcid": "PMC12575123"
+   },
+   "fundstelle": "Tab. 2",
+   "protokoll": "passt (App-Feld V_IFT, gleiche Stufenfolge)",
+   "veraenderungsbewertung": "mit Auflage",
+   "auflagen": [
+    "nur Männer, junge Fussballer; Untergrund und Ausgabe des Signals in der App nicht festgelegt",
+    "Stufung 0,5 km/h: praktisch erst ab zwei Stufen (1,0 km/h)",
+    "nur für V_IFT, nicht für die geschätzte VO2max"
+   ],
+   "vergleich_erstlesung": "B06 §5 führt den Wert nicht (nur Verweis auf C01). Zusätzlich aufnehmen.",
+   "lesetiefe": "Volltext"
+  },
+  {
+   "id": "R4a",
+   "slug": [
+    "swim_400m"
+   ],
+   "verfahren": "400 m Kraul, Zeitfahren, 25-m-Bahn, Zeiten aus Video; Startart nicht genannt",
+   "population": "10 Kraulschwimmer auf nationalem Niveau (6 m, 4 w), 17 ± 2 Jahre",
+   "abstand": "zwischen Tagen, drei Versuche in 3 Wochen, mindestens 48 h",
+   "definition": "TEM (s), CV = TEM/Mittel, SDCind 95 % = 2,77·TEM, ICC(2,1)",
+   "werte": {
+    "TEM_s": 3.3,
+    "CV_prozent": 1.25,
+    "SDC95_s": 9.14,
+    "SDC95_prozent": 3.46,
+    "ICC": 0.95,
+    "ICC_95": [
+     0.85,
+     0.96
+    ]
+   },
+   "quelle": {
+    "zitat": "Scott, Burden, Dekerle 2024, J Hum Kinet",
+    "doi": "10.5114/jhk/170882",
+    "pmid": "38380294",
+    "lizenz": "CC BY",
+    "pmcid": "PMC10875687"
+   },
+   "fundstelle": "Tab. 2",
+   "protokoll": "passt mit Einschränkung (Bahnlänge wird bei Freistil nicht als Feld erfasst)",
+   "veraenderungsbewertung": "erst nach technischer Voraussetzung",
+   "auflagen": [
+    "nur 25-m-Bahn; dafür muss die Bahnlänge erfasst sein",
+    "nur Kraul, Nachwuchs/national; kleine Gruppe",
+    "Start (Block/Abstoss) nicht berichtet"
+   ],
+   "vergleich_erstlesung": "B06 §5: stimmt.",
+   "lesetiefe": "Volltext"
+  },
+  {
+   "id": "S7a",
+   "slug": [
+    "countermovement_jump"
+   ],
+   "verfahren": "Kraftmessplatte (VALD), Impulsverfahren, Hände in den Hüften, Mittel der gültigen Versuche",
+   "population": "männliche Profi-Volleyballer, 17,85 ± 0,85 Jahre; Wiederholung n = 11",
+   "abstand": "zwischen Tagen, 12 Tage",
+   "definition": "SEM aus Residualfehler; MDC95 = 1,96·√2·SEM; CV; ICC(2,1)",
+   "werte": {
+    "SEM_cm": 1.01,
+    "MDC95_cm": 2.79,
+    "CV_prozent": 2.5,
+    "ICC": 0.93,
+    "ICC_95": [
+     0.77,
+     0.98
+    ]
+   },
+   "quelle": {
+    "zitat": "Wilczyński u. a. 2026, Front Physiol",
+    "doi": "10.3389/fphys.2026.1902583",
+    "pmid": "42666427",
+    "lizenz": "CC BY",
+    "pmcid": "PMC13522142"
+   },
+   "fundstelle": "Tab. 2",
+   "protokoll": "passt mit Einschränkung (App nimmt den besten Versuch, Studie das Mittel)",
+   "veraenderungsbewertung": "mit Auflage",
+   "auflagen": [
+    "nur gespeichertes Verfahren force_plate",
+    "App unterscheidet Impuls- und Flugzeitverfahren der Platte nicht",
+    "n = 11, junge Männer"
+   ],
+   "vergleich_erstlesung": "C06 §5: stimmt.",
+   "lesetiefe": "Volltext"
+  },
+  {
+   "id": "S6a",
+   "slug": [
+    "countermovement_jump"
+   ],
+   "verfahren": "Kraftmessplatte, Flugzeit bzw. Schwerpunktweg, Hände in den Hüften, 3 Versuche (Mittel)",
+   "population": "17 jugendliche Athleten (8 m Cricket, 9 w Netball); Altersangaben im Text widersprüchlich (rund 17 bzw. 18)",
+   "abstand": "zwischen Tagen, 7 Tage",
+   "definition": "SEM = SD·√(1−ICC); SDD = 1,96·√2·SEM; CV = SD/Mittel",
+   "werte": {
+    "flugzeit": {
+     "ICC": 0.94,
+     "CV_prozent": 2.63,
+     "SEM_m": 0.01,
+     "SDD_m": 0.03,
+     "SDD_prozent": 9.68
+    },
+    "schwerpunktweg": {
+     "ICC": 0.99,
+     "CV_prozent": 1.52,
+     "SEM_m": 0.01,
+     "SDD_m": 0.02,
+     "SDD_prozent": 6.67
+    }
+   },
+   "quelle": {
+    "zitat": "Thomas u. a. 2017, Sports",
+    "doi": "10.3390/sports5010015",
+    "pmid": "29910375",
+    "lizenz": "CC BY",
+    "pmcid": "PMC5969001"
+   },
+   "fundstelle": "Tab. 1",
+   "protokoll": "passt mit Einschränkung (Mittel statt Bestwert)",
+   "veraenderungsbewertung": "nur als Stütze",
+   "auflagen": [
+    "SEM und SDD auf ganze Zentimeter gerundet, als Schwelle zu grob"
+   ],
+   "vergleich_erstlesung": "C06 §5: stimmt; Rundung und Altersangaben ergänzen.",
+   "lesetiefe": "Volltext"
+  },
+  {
+   "id": "S7b",
+   "slug": [
+    "countermovement_jump"
+   ],
+   "verfahren": "App MyJump Lab 3 (iPhone, 240 Bilder/s); Baiobit-IMU",
+   "population": "wie S7a",
+   "abstand": "zwischen Tagen, 12 Tage",
+   "definition": "wie S7a",
+   "werte": {
+    "myjump": {
+     "n": 11,
+     "SEM_cm": 1.39,
+     "MDC95_cm": 3.86,
+     "CV_prozent": 3.1,
+     "ICC": 0.9
+    },
+    "imu": {
+     "n": 10,
+     "SEM_cm": 3.11,
+     "MDC95_cm": 8.63,
+     "CV_prozent": 8.3,
+     "ICC": 0.51
+    }
+   },
+   "quelle": {
+    "zitat": "Wilczyński u. a. 2026",
+    "doi": "10.3389/fphys.2026.1902583",
+    "pmid": "42666427",
+    "lizenz": "CC BY",
+    "pmcid": "PMC13522142"
+   },
+   "fundstelle": "Tab. 2",
+   "protokoll": "weicht ab (App speichert nicht, welche Sprung-App; KYDONs eigene Videomessung ist ein anderes Instrument)",
+   "veraenderungsbewertung": "nicht verwendbar",
+   "auflagen": [],
+   "vergleich_erstlesung": "C06 §5: stimmt.",
+   "lesetiefe": "Volltext"
+  },
+  {
+   "id": "S1",
+   "slug": [
+    "countermovement_jump"
+   ],
+   "verfahren": "Kontaktmatte, Hände in den Hüften, bester Versuch",
+   "population": "gesunde Erwachsene und Jugendliche, mehrere Altersgruppen (Events-Datensatz)",
+   "abstand": "innerhalb einer Sitzung",
+   "definition": "SEM und CV zwischen Versuchen",
+   "werte": {
+    "SEM_cm": [
+     0.5,
+     1.0
+    ],
+    "CV_prozent": [
+     3.6,
+     8.8
+    ]
+   },
+   "quelle": {
+    "zitat": "Koivunen u. a. 2026, Scand J Med Sci Sports",
+    "doi": "10.1111/sms.70322",
+    "pmid": "42316776",
+    "lizenz": "CC BY",
+    "pmcid": "PMC13280190"
+   },
+   "fundstelle": "Ergebnistext zur Streuung zwischen Versuchen",
+   "protokoll": "passt, aber falscher Abstand",
+   "veraenderungsbewertung": "nicht verwendbar",
+   "auflagen": [
+    "innerhalb einer Sitzung sagt nichts über Veränderung zwischen Testtagen"
+   ],
+   "vergleich_erstlesung": "C06 §5: stimmt.",
+   "lesetiefe": "Volltext"
+  },
+  {
+   "id": "S10",
+   "slug": [
+    "countermovement_jump"
+   ],
+   "verfahren": "Beschleunigungssensor (Myotest)",
+   "population": "28 gesunde Erwachsene, 24,1 ± 2,5 Jahre",
+   "abstand": "zwischen Tagen, 5 Tage",
+   "definition": "ICC(1,1)",
+   "werte": {
+    "ICC": 0.921
+   },
+   "quelle": {
+    "zitat": "Hildebrandt u. a. 2015",
+    "doi": "10.1007/s00167-015-3529-4",
+    "pmid": "25682164",
+    "lizenz": "CC BY",
+    "pmcid": "PMC4555192"
+   },
+   "fundstelle": "Tab. 3; Erratum 10.1007/s00167-015-3560-5",
+   "protokoll": "weicht ab (Sensor)",
+   "veraenderungsbewertung": "nicht verwendbar",
+   "auflagen": [
+    "nur ICC, kein SEM"
+   ],
+   "vergleich_erstlesung": "C06 §5: stimmt.",
+   "lesetiefe": "Volltext"
+  },
+  {
+   "id": "R1",
+   "slug": [
+    "sprint_10m",
+    "sprint_20m"
+   ],
+   "verfahren": "Lichtschranken 10/20 m; Zeit startet über Bewegungsmelder am hinteren Bein; Start 50 cm hinter der Linie, im Freien",
+   "population": "30 hochtrainierte Mannschaftssportler, 19,6 ± 2,4 Jahre",
+   "abstand": "zwischen Tagen, 7 Tage",
+   "definition": "TE; SEM; CV; ICC (2-Wege, absolute Übereinstimmung); gedruckte «MDC95» = 1,96·SEM",
+   "werte": {
+    "0_10m": {
+     "CV_prozent": 0.67,
+     "TE_s": 0.012,
+     "SEM_s": 0.022,
+     "ICC": 0.93
+    },
+    "0_20m": {
+     "CV_prozent": 0.52,
+     "TE_s": 0.016,
+     "SEM_s": 0.029,
+     "ICC": 0.95
+    }
+   },
+   "quelle": {
+    "zitat": "Holmberg u. a. 2025, Sensors",
+    "doi": "10.3390/s25072077",
+    "pmid": "40218589",
+    "lizenz": "CC BY",
+    "pmcid": "PMC11991301"
+   },
+   "fundstelle": "Tab. 1",
+   "protokoll": "weicht ab (App: Start 0,5 m hinter der ersten Schranke)",
+   "veraenderungsbewertung": "nicht verwendbar",
+   "auflagen": [
+    "«MDC95» gesperrt: Faktor √2 fehlt"
+   ],
+   "vergleich_erstlesung": "B06 §5: Zahlen und Fehler √2 bestätigt. Deckt sich mit dem Entscheid in entscheide.md (MDC95 gesperrt).",
+   "lesetiefe": "Volltext"
+  },
+  {
+   "id": "R2",
+   "slug": [
+    "sprint_10m",
+    "sprint_20m",
+    "sprint_30m"
+   ],
+   "verfahren": "Lichtschranken; per Video bestimmte Verzögerung bis zur ersten Schranke zu jeder Zwischenzeit addiert; bester von 2 Läufen nach Seilzug-Encoder gewählt",
+   "population": "17 U21-Rugbyspieler (Elite), 19,6 ± 0,9 Jahre",
+   "abstand": "zwischen Tagen, drei Sitzungen im Abstand von 7 Tagen",
+   "definition": "SEM = √MSE (%), MD = 1,96·√2·SEM, ICC(2,1)",
+   "werte": {
+    "0_10m": {
+     "SEM_prozent": 4.26,
+     "MD_prozent": 11.8,
+     "ICC": 0.39
+    },
+    "0_20m": {
+     "SEM_prozent": 2.45,
+     "MD_prozent": 6.8,
+     "ICC": 0.74
+    },
+    "0_30m": {
+     "SEM_prozent": 1.8,
+     "MD_prozent": 4.98,
+     "ICC": 0.85
+    }
+   },
+   "quelle": {
+    "zitat": "Grimbert Le Mer u. a. 2026, Sports",
+    "doi": "10.3390/sports14080339",
+    "pmid": "42646877",
+    "lizenz": "CC BY",
+    "pmcid": "PMC13517742"
+   },
+   "fundstelle": "Tab. 1",
+   "protokoll": "weicht ab (Zeitnahme ist nicht die der App)",
+   "veraenderungsbewertung": "nicht verwendbar",
+   "auflagen": [
+    "Text nennt für 0–5 m 7,23 %, Tabelle 7,63 %"
+   ],
+   "vergleich_erstlesung": "B06 §5 nennt die Werte «näher am Feld»: nicht bestätigt (addierte Startverzögerung, Auswahl über Encoder, ICC 0,39 über 10 m).",
+   "lesetiefe": "Volltext"
+  },
+  {
+   "id": "R3",
+   "slug": [
+    "fv_profile_jump"
+   ],
+   "verfahren": "Squat Jump und CMJ mit 0,1/20/40/60/80 kg, Flugzeit u. a.",
+   "population": "27 Athleten (Hauptanalyse), bis 82 zusammengefasst, 21 ± 4 Jahre",
+   "abstand": "zwischen Tagen, rund 1 Woche",
+   "definition": "CV aus log-transformierten Daten; TE; ICC(3,1)",
+   "werte": {
+    "SJ_flugzeit_Pmax_CV_prozent": [
+     4.4,
+     5.8
+    ],
+    "SJ_flugzeit_Sfv_CV_prozent": [
+     13.9,
+     18.5
+    ],
+    "sprunghoehe_je_last_0_20_40_60_80kg": {
+     "TE_cm": [
+      1.7,
+      1.2,
+      0.9,
+      1.0,
+      1.0
+     ],
+     "CV_prozent": [
+      5.1,
+      4.6,
+      5.5,
+      7.6,
+      10.2
+     ]
+    }
+   },
+   "quelle": {
+    "zitat": "Lindberg u. a. 2021, PLOS ONE",
+    "doi": "10.1371/journal.pone.0245791",
+    "pmid": "33524058",
+    "lizenz": "CC BY",
+    "pmcid": "PMC7850492"
+   },
+   "fundstelle": "Tab. 3 und Ergebnistext",
+   "protokoll": "weicht ab (fünf Lasten statt zwei bis drei)",
+   "veraenderungsbewertung": "nicht verwendbar",
+   "auflagen": [
+    "auch für countermovement_jump nicht: andere Auswertung, Zusatzlasten"
+   ],
+   "vergleich_erstlesung": "B06 §5 «Sprunghöhe TE 1,2 cm; CV 6,8 %» ist irreführend: Mittel über alle Lasten 0–80 kg; ohne Zusatzlast TE 1,7 cm, CV 5,1 %.",
+   "lesetiefe": "Volltext"
+  },
+  {
+   "id": "R4b",
+   "slug": [
+    "swim_css_test"
+   ],
+   "verfahren": "CS aus 200 m und 400 m an getrennten Tagen",
+   "population": "wie R4a",
+   "abstand": "zwischen Tagen",
+   "definition": "TEM (m/s), CV, ICC",
+   "werte": {
+    "CS_kraul_TEM_m_s": 0.04,
+    "CV_prozent": 3.07,
+    "ICC": 0.71,
+    "D_strich_CV_prozent": 42.17,
+    "D_strich_ICC": -0.14
+   },
+   "quelle": {
+    "zitat": "Scott u. a. 2024",
+    "doi": "10.5114/jhk/170882",
+    "pmid": "38380294",
+    "lizenz": "CC BY",
+    "pmcid": "PMC10875687"
+   },
+   "fundstelle": "Tab. 3 (CS), Tab. 4 (D′)",
+   "protokoll": "weicht ab (App: 400 m und 200 m in einer Einheit)",
+   "veraenderungsbewertung": "nicht verwendbar",
+   "auflagen": [
+    "SDC- und SWC-Prozente in Tab. 3 sind aus der 200-m-Zeile kopiert: gesperrt"
+   ],
+   "vergleich_erstlesung": "B06 §5: stimmt; Kopierfehler bestätigt.",
+   "lesetiefe": "Volltext"
+  },
+  {
+   "id": "R7",
+   "slug": [
+    "drop_jump_rsi"
+   ],
+   "verfahren": "Drop Jump 24/43/62 cm, Kontaktzeit (Matte, Platte, OptoGait), Mittel aus 3",
+   "population": "49 körperlich aktive junge Erwachsene",
+   "abstand": "zwischen Tagen, 1 Woche",
+   "definition": "SEM; CV; MDC95 = 2,77·SEM; ICC(3,1)",
+   "werte": {
+    "kontaktmatte_beidbeinig": {
+     "24cm": {
+      "SEM_ms": 11.8,
+      "CV_prozent": 5.1,
+      "MDC95_ms": 32.7
+     },
+     "43cm": {
+      "SEM_ms": 10.5,
+      "CV_prozent": 4.3,
+      "MDC95_ms": 29.1
+     },
+     "62cm": {
+      "SEM_ms": 16.9,
+      "CV_prozent": 6.4,
+      "MDC95_ms": 46.9
+     }
+    }
+   },
+   "quelle": {
+    "zitat": "Tenelsen u. a. 2019, Sports",
+    "doi": "10.3390/sports7050114",
+    "pmid": "31100833",
+    "lizenz": "CC BY",
+    "pmcid": "PMC6572231"
+   },
+   "fundstelle": "Tab. 3 und 4",
+   "protokoll": "weicht ab (nur Kontaktzeit, nicht RSI; App-Standard 30 cm)",
+   "veraenderungsbewertung": "nicht verwendbar",
+   "auflagen": [],
+   "vergleich_erstlesung": "B06 §5: stimmt (62 cm dort nicht genannt).",
+   "lesetiefe": "Volltext"
+  },
+  {
+   "id": "S6b",
+   "slug": [
+    "standing_broad_jump"
+   ],
+   "verfahren": "ohne Armschwung, Mittel",
+   "population": "wie S6a",
+   "abstand": "zwischen Tagen, 7 Tage",
+   "definition": "wie S6a",
+   "werte": {
+    "ICC": 0.98,
+    "CV_prozent": 1.77,
+    "SEM_m": 0.03,
+    "SDD_m": 0.1
+   },
+   "quelle": {
+    "zitat": "Thomas u. a. 2017",
+    "doi": "10.3390/sports5010015",
+    "pmid": "29910375",
+    "lizenz": "CC BY",
+    "pmcid": "PMC5969001"
+   },
+   "fundstelle": "Tab. 2",
+   "protokoll": "weicht ab (App mit Armschwung)",
+   "veraenderungsbewertung": "nicht verwendbar",
+   "auflagen": [],
+   "vergleich_erstlesung": "C06 §5: stimmt.",
+   "lesetiefe": "Volltext"
+  },
+  {
+   "id": "R8",
+   "slug": [
+    "direkt gemessene 1RM-Tests"
+   ],
+   "verfahren": "Übersicht über 1RM-Wiederholbarkeit",
+   "population": "32 Studien, n = 1595, gemischt",
+   "abstand": "gemischt",
+   "definition": "ICC; CV",
+   "werte": {
+    "CV_median_prozent": 4.2,
+    "CV_spanne_prozent": [
+     0.5,
+     12.1
+    ],
+    "ICC_median": 0.97,
+    "ICC_spanne": [
+     0.64,
+     0.99
+    ]
+   },
+   "quelle": {
+    "zitat": "Grgic u. a. 2020, Sports Med Open",
+    "doi": "10.1186/s40798-020-00260-z",
+    "pmid": "32681399",
+    "lizenz": "CC BY",
+    "pmcid": "PMC7367986"
+   },
+   "fundstelle": "Abstract und Ergebnisse",
+   "protokoll": "passt für direkt gemessenes 1RM",
+   "veraenderungsbewertung": "nicht verwendbar (nur Hinweistext)",
+   "auflagen": [
+    "Median über verschiedene Übungen und Gruppen ist keine testspezifische Schwelle"
+   ],
+   "vergleich_erstlesung": "B06 §5/§6: Zahlen stimmen. Abweichung im Urteil: B06 hält einen Hinweis für denkbar, als Schwelle taugt der Wert nicht.",
+   "lesetiefe": "Volltext"
+  },
+  {
+   "id": "H2",
+   "slug": [
+    "Verfahren (alle Tests)"
+   ],
+   "verfahren": "Vielfache des TE für kleine Stichproben",
+   "population": "—",
+   "abstand": "—",
+   "definition": "95-%-Vielfaches = t mit n−1 Freiheitsgraden",
+   "werte": {
+    "n5": 2.78,
+    "n10": 2.26,
+    "n20": 2.1,
+    "n30": 2.05,
+    "n50": 2.01
+   },
+   "quelle": {
+    "zitat": "Swinton u. a. 2018, Front Nutr",
+    "doi": "10.3389/fnut.2018.00041",
+    "pmid": "29892599",
+    "lizenz": "CC BY",
+    "pmcid": "PMC5985399"
+   },
+   "fundstelle": "Tab. 2",
+   "protokoll": "Methodenwert",
+   "veraenderungsbewertung": "nur Verfahren",
+   "auflagen": [],
+   "vergleich_erstlesung": "B06: stimmt.",
+   "lesetiefe": "Volltext"
+  }
+ ],
+ "app_werte": [
+  {
+   "stelle": "formulaRegistry.ts (mas_kmh), testCatalogFieldV2.ts:36",
+   "angabe": "SEM 0,15–0,34 km/h, Berthon 1997",
+   "befund": "falsche Quelle: die SEM-Angabe steht in Dabonneville 2003 (10.1007/s00421-002-0617-1, PMID 12527963; Test-Retest innerhalb von 3 Wochen, Läufer, Rugby, Mehrkampfsportler; ICC einfaktoriell); r = 0,94 gehört zu Berthon 1997 (10.1007/s004210050153, Gültigkeit gegen Laufband)",
+   "lesetiefe": "nur Abstract"
+  },
+  {
+   "stelle": "formulaRegistry.ts (rsi_m_s), fieldPhysiology.ts:209",
+   "angabe": "CV 2–3 % bei 20–50 cm, Markwick 2015",
+   "befund": "innerhalb eines Tages, 13 Basketballprofis, Sprungmatte (10.1123/ijspp.2014-0265). Für 30 cm, den App-Standard, nennt das Abstract keinen Wert; ein Wert liegt knapp über der App-Spanne. Nicht für Veränderung zwischen Testtagen",
+   "lesetiefe": "nur Abstract"
+  },
+  {
+   "stelle": "formulaRegistry.ts (pmax_w_per_kg_fv)",
+   "angabe": "Sfv CV 14–30 %, Lindberg 2021",
+   "befund": "belegt über alle Verfahren und SJ+CMJ; für SJ/Flugzeit 13,9–18,5 %; Pmax (Hauptkennzahl) fehlt",
+   "lesetiefe": "Volltext"
+  },
+  {
+   "stelle": "formulaRegistry.ts (critical_speed), fieldPhysiology.ts",
+   "angabe": "Schätzfehler 0,14 m/s; D′ CV 13 % (Galbraith 2014)",
+   "befund": "belegt (10.1123/ijspp.2013-0507, 10 Läufer). 0,14 m/s ist Gültigkeit gegen Laufband, kein Messfehler zwischen Testtagen",
+   "lesetiefe": "nur Abstract"
+  },
+  {
+   "stelle": "fieldPhysiology.ts (3-Minuten-Test)",
+   "angabe": "CS SEM 1,3–2,2 %, D′ SEM 27 % (Busso 2024)",
+   "befund": "D′ belegt; die Spanne gilt laut Abstract für CS und zwei Vorhersagezeiten zusammen, nicht für CS allein (10.1123/ijspp.2023-0518, 12 Läufer)",
+   "lesetiefe": "nur Abstract"
+  },
+  {
+   "stelle": "formulaRegistry.ts (vo2max_ift), fieldPhysiology.ts:169",
+   "angabe": "Standardfehler 4,9, Bias +4,1 (2025)",
+   "befund": "belegt (Cheng 2025: SEE 4,91; 54,05 gegen 49,97). Gültigkeit, kein Messfehler; Quelle im Register nicht genannt",
+   "lesetiefe": "Volltext"
+  },
+  {
+   "stelle": "biomech/sources.ts:103, catalog.ts (knee_fppa)",
+   "angabe": "Munro 2012: SEM 2,7–3,0°, MDC 7,5–8,9°",
+   "befund": "Zahlen stimmen (10.1123/jsr.21.1.7; 20 Freizeitsportler). Aufgaben: einbeinige Kniebeuge, Drop Jump und einbeinige Landung von 28 cm. Die App zeigt die Kennzahl auch bei beidbeinigen Kniebeugen und Ausfallschritten: dafür nicht übertragbar",
+   "lesetiefe": "nur Abstract"
+  },
+  {
+   "stelle": "formulaRegistry.ts (stair_power)",
+   "angabe": "etwa 9 % (Huskey 1989)",
+   "befund": "betrifft laut Abstract den Unterschied Rampe gegen Treppe (Aufstiegsart), nicht den Anlauf; kein Messfehler",
+   "lesetiefe": "nur Abstract"
+  },
+  {
+   "stelle": "formulaRegistry.ts (bosco)",
+   "angabe": "r = 0,95 (Bosco 1983)",
+   "befund": "belegt; Korrelation, keine Messfehlergrösse",
+   "lesetiefe": "nur Abstract"
+  },
+  {
+   "stelle": "formulaRegistry.ts (ftp_watt)",
+   "angabe": "Übereinstimmungsgrenzen ±40 bis ±60 W (Borszcz 2018)",
+   "befund": "im Abstract so enthalten (10.1055/s-0044-101546); Gültigkeit. Zu dem Artikel ist eine Korrektur erschienen (10.1055/a-0639-1221, Inhalt nicht gelesen): vor Weiterverwendung prüfen",
+   "lesetiefe": "nur Abstract"
+  },
+  {
+   "stelle": "formulaRegistry.ts (typical_error_percent), change.ts",
+   "angabe": "Hopkins 2000; Schwelle 1,96·√2·TE",
+   "befund": "typischer Fehler als Begriff belegt (10.2165/00007256-200030010-00001). Die Schwelle ist eine Festlegung der App; laut Abstract zieht die Arbeit den typischen Fehler den 95-%-Grenzen vor",
+   "lesetiefe": "nur Abstract"
+  },
+  {
+   "stelle": "change.ts:13 (Kommentar)",
+   "angabe": "Tagesschwankung 2 bis 8 %",
+   "befund": "ohne Quelle",
+   "lesetiefe": "Code"
+  },
+  {
+   "stelle": "data/library/programIndex.json",
+   "angabe": "Messfehlernotizen ~1–2 %, ~2,5 kg, ~2,5–5 kg, ~5 %",
+   "befund": "ohne Quelle, sichtbar (Regel 6); noch offen",
+   "lesetiefe": "Code"
+  },
+  {
+   "stelle": "durability.ts:39; raceSim.ts:109; formulaRegistry.ts:282",
+   "angabe": "Untergrenzen 3 Prozentpunkte, 3 %, 1 %",
+   "befund": "ohne Quelle",
+   "lesetiefe": "Code"
+  },
+  {
+   "stelle": "testCatalogFieldV2.ts (burpee)",
+   "angabe": "B06: «CV unter 3 %» ohne Quelle",
+   "befund": "im heutigen Code nicht mehr gefunden",
+   "lesetiefe": "Code"
+  },
+  {
+   "stelle": "cooper/shuttle (r), ruffier (r = −0,40), Sayers (SEE)",
+   "angabe": "Gültigkeitsangaben",
+   "befund": "keine Messfehlerwerte; hier nicht geprüft",
+   "lesetiefe": "nicht gelesen"
+  }
+ ],
+ "nur_fundstelle": [
+  {
+   "slug": "run_5min_mas",
+   "doi": "10.1007/s00421-002-0617-1",
+   "warum": "Protokoll passt grundsätzlich; keine freie Lizenz gefunden. Zahl steht schon in der App, Nutzung als Schwelle ist zu entscheiden"
+  },
+  {
+   "slug": "knee_fppa (Bewegungsanalyse)",
+   "doi": "10.1123/jsr.21.1.7",
+   "warum": "nur einbeinig/Landung; keine freie Lizenz gefunden"
+  },
+  {
+   "slug": "FTP 20 min",
+   "doi": "10.1055/a-1018-1965; 10.1123/ijspp.2018-0100",
+   "warum": "Verlag; Aufwärmprotokoll nicht mit der App abgeglichen"
+  },
+  {
+   "slug": "Illinois",
+   "doi": "10.1519/jsc.0b013e3182890ac3",
+   "warum": "Verlag; Aufbau nicht geprüft"
+  },
+  {
+   "slug": "T-Test",
+   "doi": "10.1519/jsc.0b013e3181d83335",
+   "warum": "Verlag"
+  },
+  {
+   "slug": "5-10-5 / 10 yd",
+   "doi": "10.1519/jsc.0000000000001329",
+   "warum": "Verlag; Handzeit"
+  },
+  {
+   "slug": "HF-Erholung",
+   "doi": "10.1055/s-2007-965162; 10.1016/j.jsams.2011.02.012",
+   "warum": "Verlag; anderes Protokoll möglich"
+  },
+  {
+   "slug": "20-m-Shuttle",
+   "doi": "10.1016/j.jsams.2023.03.005",
+   "warum": "CC BY-NC-ND"
+  },
+  {
+   "slug": "standing_broad_jump",
+   "doi": "10.1002/ejsc.12182",
+   "warum": "CC BY-NC"
+  },
+  {
+   "slug": "Handball-Testbatterie (Kraft, Sprung, Sprint)",
+   "doi": "10.1016/j.jsams.2024.11.008",
+   "warum": "laut Crossref CC BY, hier nur Abstract ohne Zahlen: Volltext noch zu lesen (Kandidat)"
+  }
+ ]
+}
