@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { MethodLine } from '@/features/shared/MethodMark'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Download, Printer } from 'lucide-react'
@@ -14,10 +15,11 @@ import { radarProfile } from '@/lib/scoring'
 import { ageAt } from '@/domain/age'
 import { isModelPercentile, percentileShort, selectForResult } from '@/domain/referenceSelection'
 import { getTest } from '@/data/testCatalog'
-import { formatDate, formatNumber, formatSigned } from '@/lib/format'
+import type { JudgedComparison } from '@/domain/change'
+import { formatDate, formatNumber } from '@/lib/format'
 import { axisLabel } from '@/data/profileAxes'
 import { activeFocuses, focusOutcome } from '@/domain/trainingFocus'
-import { formatResultValue } from '@/lib/resultView'
+import { formatChange, formatResultValue } from '@/lib/resultView'
 import { resultsToCsv, downloadFile } from '@/lib/export/csv'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import { RadarProfile } from '@/components/charts/RadarProfile'
@@ -55,6 +57,7 @@ export function ReportScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
   const { data, athleteNotes, focuses, athletes, activeAthleteId } = useAppData()
+  const verdictNote = (j: JudgedComparison) => t(`athleteToday.changes.verdict.${j.verdict}`)
   // Anforderungskontur der Disziplin, sofern eine gewählt ist.
   const discipline = disciplineById(data.profile.disciplineId ?? '')
   const [searchParams] = useSearchParams()
@@ -372,6 +375,8 @@ export function ReportScreen() {
                 <tr key={result.id}>
                   <th scope="row" className="text-left font-normal">
                     {pick(test?.name, locale) ?? result.testSlug}
+                    {/* Handzeit und Lichtschranke stehen nie ohne Angabe untereinander. */}
+                    <span className="block text-[11px] text-ink-muted"><MethodLine result={result} /></span>
                   </th>
                   <td className="num">
                     {formatDate(result.performedAt, locale)}
@@ -429,19 +434,17 @@ export function ReportScreen() {
                       {formatResultValue(row.current, locale, data.profile.unitSystem)}
                     </td>
                     <td className="num">
-                      {row.changePercent == null ? (
-                        '—'
-                      ) : (
-                        <>
-                          {`${formatSigned(row.changePercent, locale, 1)} %`}
-                          <span className="block text-[11px] text-ink-muted">({t('analysis.overDays', { count: row.daysBetween })})</span>
-                        </>
-                      )}
+                      {formatChange(row.testSlug, row.judged, locale)}
+                      <span className="block text-[11px] text-ink-muted">
+                        {verdictNote(row.judged)} ({t('analysis.overDays', { count: row.daysBetween })})
+                      </span>
                     </td>
                     <td>
                       {trend.label === 'insufficient'
                         ? t('analysis.trendLabel.insufficient', { count: trend.points })
-                        : `${t(`analysis.trendLabel.${trend.label}`)} · R² ${(trend.rSquared ?? 0).toFixed(2)}`}
+                        : trend.label === 'unclear' && trend.tendency
+                          ? t(`analysis.tendency.${trend.tendency}`)
+                          : `${t(`analysis.trendLabel.${trend.label}`)} · R² ${formatNumber(trend.rSquared ?? 0, locale, 2)}`}
                     </td>
                   </tr>
                 )
@@ -519,9 +522,10 @@ export function ReportScreen() {
                       ? t(`analysis.onlyIn.${row.onlyIn}`)
                       : row.otherProtocol
                         ? t('analysis.otherProtocol')
-                        : row.changePercent == null
-                        ? '—'
-                        : `${formatSigned(row.changePercent, locale, 1)} %`}
+                        : row.judged == null
+                          ? '—'
+                          : formatChange(row.testSlug, row.judged, locale)}
+                    {row.judged && <span className="block text-[11px] text-ink-muted">{verdictNote(row.judged)}</span>}
                   </td>
                 </tr>
               ))}
@@ -618,12 +622,12 @@ export function ReportScreen() {
                     ? t('focus.noTests')
                     : !outcome.result || !change
                       ? t('focus.notYetMeasured')
-                      : change.changePercent == null || change.verdict === 'first'
+                      : change.verdict === 'first'
                         ? t('focus.firstMeasure', {
                             date: formatDate(outcome.result.performedAt, locale),
                           })
                         : t(`focus.verdict.${change.verdict}`, {
-                            amount: formatNumber(Math.abs(change.changePercent), locale, 1),
+                            change: formatChange(outcome.result.testSlug, change, locale, { signed: false }),
                             date: formatDate(outcome.result.performedAt, locale),
                           })
                 return (

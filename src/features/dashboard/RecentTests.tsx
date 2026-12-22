@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Star } from 'lucide-react'
-import { DeltaBadge } from '@/components/ui/DeltaBadge'
 import { formatDate, formatMeasurement, type UnitSystem } from '@/lib/format'
+import { formatChange } from '@/lib/resultView'
 import type { AppLocale, TestSummary } from '@/types/domain'
 
 export function RecentTests({
@@ -69,13 +69,9 @@ export function RecentTests({
                     <span className="ml-1 text-[11px] text-ink-muted">{measurement.unit}</span>
                   )}
                 </td>
-                <td className="py-2.5 pr-3 text-right">
-                  <DeltaBadge
-                    value={test.deltaPercent}
-                    locale={locale}
-                    invert={test.direction === 'lower_is_better'}
-                    className="justify-end"
-                  />
+                {/* Ohne Farbe und Pfeil: ob das mehr ist als Schwankung, steht am Ergebnis. */}
+                <td className="readout py-2.5 pr-3 text-right whitespace-nowrap text-ink-secondary">
+                  {test.delta ? formatChange(test.slug, { ...test.delta, base: { value: test.value } }, locale) : '—'}
                 </td>
                 <td className="readout py-2.5 pr-4 text-right text-ink-secondary">
                   {test.rpe ?? '—'}

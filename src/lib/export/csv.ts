@@ -1,7 +1,9 @@
+import { statedMethod } from '@/domain/protocolMatch'
 import { getTest } from '@/data/testCatalog'
 import { lookupCandidate } from '@/domain/benchmark'
 import { isModelPercentile, ratingContextOf, subjectOf } from '@/domain/referenceSelection'
 import { REFERENCE_VERSION } from '@/data/referenceModel'
+import { variantExport } from '@/domain/testVariants'
 import { assessQuality } from '@/domain/dataQuality'
 import type { AppLocale } from '@/types/domain'
 import type { AthleteData } from '@/lib/store/localStore'
@@ -41,6 +43,7 @@ const COLUMNS = [
   'attempt_count',
   'protocol_version',
   'measurement_method',
+  'measurement_variant',
   'tester',
   'protocol_deviation',
   'abort_reason',
@@ -104,7 +107,9 @@ export function resultsToCsv(data: AthleteData, locale: AppLocale): string {
         result.attempts.length,
         // «unknown» statt leer: vor v1.0 gab es kein Protokoll am Ergebnis.
         result.protocol?.version ?? 'unknown',
-        result.protocol?.method ?? '',
+        // Dieselbe Einordnung wie in der App: nie bestätigte Vorgabe = leer, gerechnetes 1RM = geschätzt.
+        statedMethod(result) ?? '',
+                variantExport(result),
         result.protocol?.tester ?? '',
         result.protocol?.deviation ?? '',
         result.protocol?.abortReason ?? '',

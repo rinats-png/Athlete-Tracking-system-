@@ -58,13 +58,19 @@ test('die verlustfreie Dateifassung 2 bekommt nie einen Hinweis', () => {
 })
 
 test('eigene und unveränderte Pläne bleiben ohne Hinweis', () => {
-  const own = { sessions: [{ title: 'Schwellentraining am Berg', ruleId: null, exercises: [{ name: nameOf('EX_CORE_107_UNTERARMSTUTZ'), reps: 30 }] }] }
+  const own = { version: 1, sessions: [{ title: 'Schwellentraining am Berg', ruleId: null, exercises: [{ name: nameOf('EX_CORE_107_UNTERARMSTUTZ'), reps: 30 }] }] }
   expect(planSuspicion(own, references)).toBeNull()
   // Gleiche Einheit, aber eine Zahl, die so in der Bibliothek steht.
   const full = weeks[0].sessions[0]
-  const same = { sessions: [{ title: full.name, ruleId: null, exercises: [{ name: nameOf('EX_BW_034_LIEGESTUTZ'), reps: 8 }] }] }
+  const same = { version: 1, sessions: [{ title: full.name, ruleId: null, exercises: [{ name: nameOf('EX_BW_034_LIEGESTUTZ'), reps: 8 }] }] }
   expect(planSuspicion(same, references)).toBeNull()
   expect(planSuspicion('kein JSON', references)).toBeNull()
+})
+
+test('verlustfreie Dateien (Fassung 2) und kaputter Inhalt bleiben ohne Absturz und ohne Hinweis', () => {
+  const full = weeks[0].sessions.map((s) => ({ title: s.name.slice(0, 60), ruleId: null, parts: [0] }))
+  expect(planSuspicion({ version: 2, sessions: full }, references)).toBeNull()
+  for (const exercises of [{}, 5, 'x']) expect(() => planSuspicion({ version: 1, sessions: [{ title: weeks[0].sessions[0].name, exercises }] }, references)).not.toThrow()
 })
 
 test('die gespeicherte Vorlage zeigt den Hinweis und bleibt erhalten', async ({ page }) => {

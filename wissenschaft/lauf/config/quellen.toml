@@ -48,6 +48,61 @@ max_suchen_je_lauf = 80
 optional = true             # fehlt das Kontingent, endet der Lauf nach 3 Versuchen mit Lücke
 schluessel_umgebung = "OPENALEX_API_KEY"   # optional, kostenloser Schlüssel
 
+# ---------------------------------------------------------------- Datenarchive (nur Metadaten)
+# optional = true: Ist ein Archiv nicht erreichbar, endet der Lauf nach drei Versuchen mit ausgewiesener Lücke.
+[quelle.datacite]
+aktiv = true
+url = "https://api.datacite.org"
+abstand_s = 1.0
+optional = true
+treffer = 25                 # neue Datensätze je Testbereich
+treffer_voll = 50
+
+[quelle.zenodo]
+aktiv = true
+url = "https://zenodo.org/api"
+abstand_s = 2.0
+optional = true
+
+[quelle.dataverse]
+aktiv = true
+abstand_s = 1.0
+optional = true
+
+[quelle.figshare]
+aktiv = true
+url = "https://api.figshare.com/v2"
+abstand_s = 1.0
+optional = true
+
+[quelle.osf]
+aktiv = true
+url = "https://api.osf.io/v2"
+abstand_s = 1.0
+optional = true
+
+[quelle.physionet]
+aktiv = true
+url = "https://physionet.org"
+abstand_s = 2.0
+optional = true
+
+[quelle.uci]
+aktiv = true
+url = "https://archive.ics.uci.edu"
+abstand_s = 2.0
+optional = true
+
+[dataverse_hosts]
+"10.7910" = "dataverse.harvard.edu"
+"10.18710" = "dataverse.no"
+
+[datenarchive]
+# Sonstige Daten-DOI, die nur über DataCite beobachtet werden (PhysioNet, UCI, Griffith/ANDS, Mendeley Data, Dryad).
+datacite_vorsaetze = ["10.13026", "10.24432", "10.4227", "10.17632", "10.5061"]
+# Die Suche nach neuen Datensätzen bleibt auf die beobachteten Archive beschränkt.
+suche_vorsaetze = ["10.5281", "10.7910", "10.18710", "10.6084", "10.17605", "10.13026", "10.24432"]
+
 [benachrichtigung]
 # Optionaler Befehl (Argumentliste); erhält den Meldungstext als letztes Argument.
 # Leer = nur Ablage in daten/benachrichtigungen/ und Journal. Kein Smartphone-Push eingerichtet.

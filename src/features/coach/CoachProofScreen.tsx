@@ -10,8 +10,8 @@ import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
 import { coachProof } from '@/domain/coachProof'
-import { DETECTION_FACTOR } from '@/domain/change'
 import { formatDate, formatNumber } from '@/lib/format'
+import { formatChange } from '@/lib/resultView'
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
 import { ScrollRegion } from '@/components/ui/ScrollRegion'
@@ -94,7 +94,7 @@ export function CoachProofScreen() {
                         <td className="readout px-2 py-2 text-right tabular-nums text-ink-secondary">{a.withinNoise}</td>
                         <td className="px-3 py-2 text-[12px] text-ink-secondary">
                           {a.bestGain
-                            ? `${pick(getTest(a.bestGain.testSlug)?.shortName, locale) ?? a.bestGain.testSlug} +${formatNumber(a.bestGain.changePercent, locale, 1)} %`
+                            ? `${pick(getTest(a.bestGain.testSlug)?.shortName, locale) ?? a.bestGain.testSlug} ${formatChange(a.bestGain.testSlug, a.bestGain, locale)}`
                             : '—'}
                         </td>
                       </tr>
@@ -136,7 +136,7 @@ export function CoachProofScreen() {
       )}
 
       <p className="mt-4 max-w-[70ch] text-[12px] leading-relaxed text-ink-muted">
-        {t('coachDash.proof.caveat', { factor: formatNumber(DETECTION_FACTOR, locale, 2) })}
+        {t('coachDash.proof.caveat')}
       </p>
     </>
   )

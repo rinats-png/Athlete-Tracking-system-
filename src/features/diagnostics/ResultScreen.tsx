@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { statedMethod } from '@/domain/protocolMatch'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -13,7 +14,7 @@ import { isModelPercentile } from '@/domain/referenceSelection'
 import { BenchmarkRow, percentileLabel, standingText } from '@/features/shared/BenchmarkRow'
 import { GoalBlock } from '@/features/shared/GoalBlock'
 import { ReferenceSpectrum, type SpectrumMark } from '@/components/signature/ReferenceSpectrum'
-import { PersonalComparisonBlock } from '@/features/shared/PersonalComparison'
+import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
 import { useLocale } from '@/features/shared/useLocale'
 import { ratingContextOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -23,10 +24,8 @@ import { GroupStandingPanel, MeaningPanel } from './MeaningPanel'
 import { gapKey, nextStep, paceFigure, reclassification } from '@/domain/meaning'
 import { MetricMeaning, ShareLine, TargetPanel } from './TargetAndShare'
 import { assessQuality } from '@/domain/dataQuality'
-import { changeReport, missingForError, type ChangeReport } from '@/domain/change'
-import { DirectionNote } from '@/features/shared/DirectionNote'
 import { formulaFor } from '@/domain/formulaRegistry'
-import { formatDate, formatDuration, formatMeasurement, formatNumber, formatSigned } from '@/lib/format'
+import { formatDate, formatDuration, formatNumber, formatSigned } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
 import { preparePhoto, type PhotoError } from '@/lib/photo'
 import { EditResultPanel } from './EditResultPanel'
@@ -35,7 +34,9 @@ import { readByAi } from '@/data/referencesBase'
 import { REFERENCE_VERSION } from '@/data/referenceModel'
 import { formerRatingOf, percentileShort, ruleIdOf } from '@/domain/referenceSelection'
 import { pick } from '@/i18n/pick'
+import { isVariantKey } from '@/domain/testVariants'
 import { methodChoicesFor, protocolSpecFor } from '@/data/protocolV1'
+import { VariantLine } from '@/features/shared/VariantFields'
 import { MethodLine } from '@/features/shared/MethodMark'
 import { isOutdatedProtocol } from '@/domain/protocolRevision'
 
@@ -88,7 +89,6 @@ export function ResultScreen() {
     )
   }
 
-  const change = changeReport(data.results, result)
   const primary = rating.comparison
   const all = [...(primary ? [primary] : []), ...rating.alternatives]
   const nextTest = next ? getTest(next.slug) : null
@@ -224,12 +224,7 @@ export function ResultScreen() {
           )}
           </div>
           {/* Der Vergleich mit sich selbst trägt auch dort, wo es keine Norm gibt. */}
-          <ChangeBlock
-            result={result}
-            change={change}
-            missing={missingForError(data.results, result.testSlug, undefined, result)}
-          />
-          <PersonalComparisonBlock results={data.results} result={result} noNorm={!primary} previousId={change.previous?.id} className="border-t border-line px-4 py-3" />
+          <DevelopmentBlock results={data.results} result={result} className="border-t border-line px-4 py-4" />
         </Panel>
 
         <MeaningPanel result={result} rating={rating} />
@@ -369,7 +364,9 @@ function RawData({ result }: { result: StoredResult }) {
           <div key={key} className="flex justify-between gap-3">
             <dt className="text-ink-muted">{t(`fields.${key}`)}</dt>
             <dd className="readout text-right">
-              {new Intl.NumberFormat(locale, { maximumFractionDigits: 3 }).format(raw)}
+              {isVariantKey(result.testSlug, key)
+                ? t(`variants.${key}.${raw}`)
+                : new Intl.NumberFormat(locale, { maximumFractionDigits: 3 }).format(raw)}
               {unitOf(key) ? `\u00a0${unitOf(key)}` : ''}
             </dd>
           </div>
@@ -552,111 +549,6 @@ function PhotoBlock({
   )
 }
 
-
-/**
- * Die Veränderung gegenüber der letzten Messung — und ob sie etwas bedeutet.
- *
- * Der Satz «+8 % gegenüber deinem letzten Test» ist ohne die eigene Streuung
- * wertlos: liegt die typische Abweichung dieses Athleten in diesem Test bei
- * 6 %, sind 8 % kaum mehr als ein guter Tag. Deshalb steht die Streuung immer
- * daneben, und solange sie unbekannt ist, sagt der Block das, statt die
- * Prozentzahl allein zu feiern.
- */
-function ChangeBlock({ result, change, missing }: { result: StoredResult; change: ChangeReport; missing: number }) {
-  const { t } = useTranslation()
-  const locale = useLocale()
-  if (change.verdict === 'first') {
-    return (
-      <div className="border-t border-line px-4 py-3">
-        <span className="label-tag">{t('change.title')}</span>
-        <p className="mt-1 text-[13px] text-ink-secondary">{change.otherProtocol > 0 ? t('change.firstProtocol', { count: change.otherProtocol }) : t('change.first')}</p>
-      </div>
-    )
-  }
-
-  const percent = change.changePercent ?? 0
-  const previous = change.previous
-  const unit = getTest(result.testSlug)?.primaryUnit ?? ''
-  const difference = previous?.score != null && result.score != null ? result.score - previous.score : null
-  const amount = () => {
-    const size = Math.abs(difference!)
-    const shown = formatMeasurement(size, unit, locale)
-    return `${shown.value}${shown.unit ? `\u00a0${shown.unit}` : ''}`
-  }
-  const certainty =
-    change.verdict === 'within_noise'
-      ? 'result.noiseWithin'
-      : change.verdict === 'unknown_error'
-        ? 'result.errorUnknown'
-        : 'result.realChange'
-  // Nach einer Vormessung von null gibt es keine Prozentangabe; die Differenz steht darunter.
-  const signed = change.changePercent == null ? '—' : `${formatSigned(percent, locale, 1)} %`
-  const tone =
-    change.verdict === 'better'
-      ? 'text-good'
-      : change.verdict === 'worse'
-        ? 'text-critical'
-        : 'text-ink-secondary'
-
-  return (
-    <div className="border-t border-line px-4 py-3">
-      <span className="label-tag">{t('change.title')}</span>
-      <p className="mt-1 flex items-baseline gap-2">
-        <span className={`readout text-[22px] whitespace-nowrap tabular-nums ${tone}`}>{signed}</span>
-        <span className="text-[12px] text-ink-muted">
-          {t('change.sincePrevious', { days: change.daysSincePrevious ?? 0 })}
-        </span>
-      </p>
-      {change.changePercent != null && <DirectionNote slug={result.testSlug} />}
-      {previous && difference != null && (
-        <p className="mt-1 text-[13px]" data-testid="self-comparison">
-          {t('result.previous', {
-            value: formatResultValue(previous, locale),
-            date: formatDate(previous.performedAt, locale),
-          })}
-          {' · '}
-          {difference === 0 ? t('result.diffSame') : t(difference > 0 ? 'result.diffMore' : 'result.diffLess', { amount: amount() })}
-        </p>
-      )}
-      <p className={`mt-1 text-[13px] font-medium ${tone}`} data-testid="change-certainty">
-        {t(certainty)}
-      </p>
-      <p className="mt-1 text-[13px] leading-relaxed text-ink-secondary">
-        {change.typicalErrorPercent == null
-          ? t('change.unknownError', { count: missing })
-          : t(`change.verdict.${change.verdict}`, {
-              error: formatNumber(change.typicalErrorPercent, locale, 1),
-              detectable: formatNumber(change.detectablePercent ?? 0, locale, 1),
-              points: change.points,
-            })}
-      </p>
-
-      {/*
-       * Der Vorteil wird benannt, nicht nur gerechnet. Innerhalb der
-       * Schwankung: wer das nicht weiss, ändert jetzt sein Programm. Darüber:
-       * das ist der Moment, in dem ein Bericht etwas festhält, das es wert
-       * ist — nicht die Preisliste im Profil.
-       */}
-      {change.verdict === 'within_noise' && (
-        <p className="mt-2 text-[12px] leading-relaxed text-ink-muted" data-testid="noise-advantage">
-          {t('change.noiseAdvantage')}
-        </p>
-      )}
-      {(change.verdict === 'better' || change.verdict === 'worse') && (
-        <div className="mt-3 rounded-[var(--radius-sm)] bg-accent-quiet px-3 py-2.5" data-testid="proven-offer">
-          <span className="label-tag text-accent-text">{t('change.provenTitle')}</span>
-          <p className="mt-1 text-[13px] leading-relaxed text-ink-secondary">{t('change.provenBody')}</p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            <Button asChild variant="primary" size="sm">
-              <Link to="/bericht">{t('change.toReport')}</Link>
-            </Button>
-          </div>
-        </div>
-      )}
-    </div>
-  )
-}
-
 /**
  * Die Messbedingungen, die beim Erfassen eingetragen wurden. Das Eingabefeld
  * verspricht, dass sie «später beim Einordnen» helfen — dann müssen sie am
@@ -695,6 +587,7 @@ function ProtocolLine({ result, documented }: { result: StoredResult; documented
     return (
       <div className="mt-3 space-y-1 text-[12px] text-ink-muted" data-testid="result-protocol">
         <MethodLine result={result} />
+        <VariantLine result={result} />
         <p>{t(documented ? 'protocol.unknown' : 'protocol.undocumented')}</p>
         {(protocol?.invalidAttempts.length ?? 0) > 0 && <p>{t('protocol.invalidCount', { count: protocol!.invalidAttempts.length })}</p>}
       </div>
@@ -703,12 +596,13 @@ function ProtocolLine({ result, documented }: { result: StoredResult; documented
   const parts = [
     t('protocol.version', { version: protocol.version }),
     // Wo das Verfahren zählt, steht es als eigene Zeile da — auch wenn es fehlt.
-    protocol.method && !asksMethod ? t(`protocol.methods.${protocol.method}`) : null,
+    !asksMethod && statedMethod(result) ? t(`protocol.methods.${statedMethod(result)}`) : null,
     protocol.tester ? `${t('protocol.tester')}: ${protocol.tester}` : null,
   ].filter(Boolean)
   return (
     <div className="mt-3 space-y-1 text-[12px] text-ink-secondary" data-testid="result-protocol">
       <MethodLine result={result} />
+      <VariantLine result={result} />
       <p>{parts.join(' · ')}</p>
       {protocol.deviation && (
         <p>

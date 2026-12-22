@@ -1,0 +1,5 @@
+test,geschlecht,altersgruppe,population,n,kennzahl,wert,einheit,doi,fundstelle
+row_2000m,m,16-18,"nationale Elite-Ruderer aus 10 Ländern, Regatta Bled, Concept2 D",71,mittel,339.994,W,10.3390/jfmk11010039,"Tab. 2, Ergo (W), JM"
+row_2000m,m,16-18,"nationale Elite-Ruderer aus 10 Ländern, Regatta Bled, Concept2 D",71,sd,46.106,W,10.3390/jfmk11010039,"Tab. 2, Ergo (W), JM"
+row_2000m,m,>18,"nationale Elite-Ruderer aus 10 Ländern, Regatta Bled, Concept2 D",75,mittel,377.875,W,10.3390/jfmk11010039,"Tab. 2, Ergo (W), AM"
+row_2000m,m,>18,"nationale Elite-Ruderer aus 10 Ländern, Regatta Bled, Concept2 D",75,sd,37.157,W,10.3390/jfmk11010039,"Tab. 2, Ergo (W), AM"

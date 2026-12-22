@@ -50,7 +50,7 @@ export function BriefScreen() {
           <PanelHeader title={t('brief.finding.title')} />
           <p className="px-4 pb-4 text-[14px]">
             {finding
-              ? t('brief.finding.text', { name: name(finding.params.slug), percent: num(finding.params.percent), detectable: num(finding.params.detectable) })
+              ? t('brief.finding.text', { name: name(finding.params.slug), amount: num(finding.params.amount), limit: num(finding.params.limit), unit: finding.params.unit })
               : t('brief.finding.none')}
           </p>
         </Panel>

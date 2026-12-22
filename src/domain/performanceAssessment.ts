@@ -1,0 +1,255 @@
+import { getTest } from '@/data/testCatalog'
+import { PUBLISHED_ERRORS, type PublishedError } from '@/data/measurementError'
+import type { ReferenceComparison } from '@/data/references'
+import { testTrend, type Tendency, type Trend } from '@/domain/analytics'
+import {
+  changeReport, comparisonWindow, COMPARISON_WINDOW, earlierComparable, judgeAgainst, MIN_POINTS_FOR_VERDICT, readingStep,
+  type ChangeJudgement, type ComparisonBase, type ErrorBasis, type NoVerdictReason,
+} from '@/domain/change'
+import { selectForResult, subjectOf, type Candidate, type RatingContext, type RatingGap, type RatingLevel } from '@/domain/referenceSelection'
+import { EMPTY_MAX_AGE, resolveMaxAge, type MaxAgeSettings } from '@/domain/testMaxAge'
+import type { StoredResult } from '@/lib/store/localStore'
+
+/**
+ * Die gestufte persönliche Leistungsbewertung einer Messung
+ * (docs/entscheidungen/LEISTUNGSBEWERTUNG.md).
+ *
+ * VIER AUSSAGEN, DIE NIE VERMISCHT WERDEN:
+ *   `observed`   was sich an den Zahlen geändert hat — immer ab der zweiten,
+ *   `tendency`   wohin die Reihe zeigt — ab der dritten, ausdrücklich vorläufig,
+ *   `reliable`   ob die Änderung mehr ist als Schwankung — nur mit Grundlage
+ *                (change.ts), nie wegen der Anzahl,
+ *   `comparisons` mit Referenzgruppen — der Fremdvergleich (referenceSelection.ts).
+ *
+ * Bewertet wird der Stand zum Zeitpunkt der Messung: spätere Messungen zählen
+ * nicht mit, eine alte Auswertung bleibt deshalb, wie sie war.
+ */
+
+export type Stage = 'first' | 'second' | 'early' | 'established'
+
+export type ComparisonKey = 'previous' | 'baseline' | 'average' | 'best' | 'longterm' | 'reference' | 'sport' | 'organisation'
+export const COMPARISON_KEYS: ComparisonKey[] = ['previous', 'baseline', 'average', 'best', 'longterm', 'reference', 'sport', 'organisation']
+
+/** Warum ein Vergleich nicht angeboten wird. */
+export type UnavailableReason =
+  | 'first'
+  /** Wäre dieselbe Zahl wie der Vergleich mit der letzten Messung. */
+  | 'same_as_previous'
+  /** Ein Verlauf braucht drei Messungen an verschiedenen Tagen. */
+  | 'too_few'
+  /** Keine passende Referenz; der genaue Grund steht in `gap`. */
+  | 'no_reference'
+  | 'no_sport'
+  | 'no_organisation'
+
+export interface ComparisonOption {
+  key: ComparisonKey
+  /** Vergleich mit eigenen Messungen, nicht mit anderen. */
+  personal: boolean
+  available: boolean
+  reason: UnavailableReason | null
+  gap: RatingGap | null
+  base: ComparisonBase | null
+  /** In der Einheit des Tests, Vorzeichen wie gemessen. */
+  difference: number | null
+  /** Richtungsbereinigt, positiv heisst besser. */
+  changePercent: number | null
+  /** null: dieser Vergleich trägt kein Urteil. */
+  verdict: ChangeJudgement | null
+  verdictReason: NoVerdictReason | null
+  detectable: number | null
+  detectablePercent: number | null
+  /** Der Literaturwert hinter dem Urteil; null, wenn es auf der eigenen Schwankung beruht. */
+  literature: PublishedError | null
+  reference: ReferenceComparison | null
+  level: RatingLevel | null
+}
+
+export interface PerformanceAssessment {
+  stage: Stage
+  /** Vergleichbare Messungen bis zu dieser, sie eingeschlossen. */
+  count: number
+  otherProtocol: number
+  previous: StoredResult | null
+  observed: { difference: number; changePercent: number | null; days: number } | null
+  tendency: { direction: Tendency; provisional: boolean; points: number; spanDays: number } | null
+  reliable: {
+    verdict: Exclude<ChangeJudgement, 'unknown_error'> | null
+    basis: ErrorBasis | null
+    reason: NoVerdictReason | 'first' | null
+    /** So viele Messungen fehlen, bis sich die eigene Schwankung schätzen lässt. */
+    missing: number
+    comparedTo: 'average' | 'previous' | null
+    base: ComparisonBase | null
+    difference: number | null
+    changePercent: number | null
+    detectable: number | null
+    literature: PublishedError | null
+  }
+  best: { isBest: boolean; value: number; /** Bisher beste, ohne diese Messung. */ before: number; performedAt: string } | null
+  comparisons: ComparisonOption[]
+  /** Die vergleichbare Reihe bis zu dieser Messung, für die Kurve. */
+  series: StoredResult[]
+  trend: Trend | null
+  /** Angegebene Bedingungen, die von der letzten Messung abweichen. */
+  conditions: { field: 'surface' | 'equipment' | 'timeOfDay' | 'trainingStatus' | 'temperatureC'; now: string; before: string }[]
+  /** Tage seit der letzten Messung, wenn sie älter ist als das Höchstalter dieses Tests. */
+  longGapDays: number | null
+  /** Auffälliger Wert unter den vier Vergleichsmessungen. */
+  outlier: { value: number; performedAt: string; mean: number; median: number } | null
+}
+
+export interface AssessmentOptions {
+  context?: RatingContext
+  maxAge?: MaxAgeSettings
+  /** Nur für Prüffälle; weggelassen = die Literaturwerte der App. */
+  published?: PublishedError[]
+}
+
+const NO_PERSON: RatingContext = { sex: null, birthDate: null, disciplineIds: [] }
+
+/** Der Literaturwert, der zu Test, Person und Eingewöhnung passt; fehlt eine Angabe, keiner. */
+export function publishedErrorFor(result: StoredResult, context: RatingContext, earlier: number, entries: PublishedError[] = PUBLISHED_ERRORS): PublishedError | null {
+  const person = subjectOf(result, context)
+  const level = context.mainSport?.performanceLevel ?? null
+  return (
+    entries.find(({ testSlug, review, minEarlier, group }) => {
+      if (testSlug !== result.testSlug || review === 'einfach_gelesen' || earlier < minEarlier) return false
+      if (person.ageYears == null || person.ageYears < group.ageMin || person.ageYears > group.ageMax) return false
+      if (group.sex && person.sex !== group.sex) return false
+      if (group.levels && (!level || !group.levels.includes(level))) return false
+      return !group.disciplineIds || (person.disciplineIds[0] != null && group.disciplineIds.includes(person.disciplineIds[0]))
+    }) ?? null
+  )
+}
+
+/**
+ * Ein auffälliger Wert unter den vier Vergleichsmessungen: Test nach Dixon,
+ * Grenze 0,829 für vier Werte (95 %), und die Lücke ist grösser als ein
+ * Ableseschritt.
+ *
+ * MITTEL ODER MEDIAN: geurteilt wird immer gegen das Mittel. Der Median liegt
+ * bei einem Ausreisser zwar näher am wahren Wert, macht das Urteil aber nicht
+ * besser: mit derselben Streuung rechnet er gleich, mit einer robusten
+ * braucht er bei vier Werten den fast zehnfachen Faktor und übersieht ohne
+ * Ausreisser jede dritte Änderung, die das Mittel erkennt
+ * (`scripts/aenderungsregelSim.ts`). Deshalb steht er als Hinweis daneben.
+ */
+const DIXON_Q95_N4 = 0.829
+function outlierIn(window: StoredResult[], step: number | null): PerformanceAssessment['outlier'] {
+  if (window.length !== COMPARISON_WINDOW) return null
+  const s = [...window].sort((a, b) => (a.score as number) - (b.score as number))
+  const v = s.map((r) => r.score as number)
+  const range = v[3] - v[0]
+  const [low, high] = [v[1] - v[0], v[3] - v[2]]
+  const gap = Math.max(low, high)
+  // Ohne bekannten Schritt müssen sich auch die übrigen drei unterscheiden: sonst entscheidet die Rundung.
+  const rest = high >= low ? v[2] - v[0] : v[3] - v[1]
+  if (range <= 0 || gap / range <= DIXON_Q95_N4 || (step == null ? rest === 0 : gap <= step * (1 + 1e-9))) return null
+  const odd = high >= low ? s[3] : s[0]
+  return { value: odd.score as number, performedAt: odd.performedAt, mean: v.reduce((a, b) => a + b, 0) / 4, median: (v[1] + v[2]) / 2 }
+}
+
+const text = (v: string | number | null | undefined) => (v == null ? '' : String(v).trim())
+function changedConditions(now: StoredResult, before: StoredResult | null): PerformanceAssessment['conditions'] {
+  if (!before) return []
+  return (['surface', 'equipment', 'timeOfDay', 'trainingStatus', 'temperatureC'] as const)
+    .map((field) => ({ field, now: text(now.context?.[field]), before: text(before.context?.[field]) }))
+    .filter((c) => c.now !== '' && c.before !== '' && c.now.toLowerCase() !== c.before.toLowerCase())
+}
+
+const stageOf = (count: number): Stage => (count <= 1 ? 'first' : count === 2 ? 'second' : count < MIN_POINTS_FOR_VERDICT ? 'early' : 'established')
+
+/** `result` muss einen Wert haben und aus `results` stammen. */
+export function assessPerformance(results: StoredResult[], result: StoredResult, options: AssessmentOptions = {}): PerformanceAssessment {
+  const context = options.context ?? NO_PERSON
+  const slug = result.testSlug
+  const lower = getTest(slug)?.direction === 'lower_is_better'
+  const score = result.score as number
+  const earlier = result.score == null ? [] : earlierComparable(results, result)
+  const count = earlier.length + 1
+  const literature = publishedErrorFor(result, context, earlier.length, options.published)
+  const judge = { sem: literature?.sem ?? null }
+  const report = changeReport(results, result, judge)
+  const previous = report.previous
+  const series = [...earlier, result]
+  const trend = count >= 3 ? testTrend(series, slug) : null
+  const trending = trend != null && trend.label !== 'insufficient'
+  const best = earlier.length ? earlier.reduce((a, b) => (lower ? (b.score as number) < (a.score as number) : (b.score as number) > (a.score as number)) ? b : a) : null
+  const isBest = best != null && (lower ? score <= (best.score as number) : score >= (best.score as number))
+  const window = comparisonWindow(earlier, result)
+  const decided = report.verdict === 'better' || report.verdict === 'worse' || report.verdict === 'within_noise' ? report.verdict : null
+
+  return {
+    stage: stageOf(count),
+    count,
+    otherProtocol: report.otherProtocol,
+    previous,
+    observed: report.sincePrevious && { ...report.sincePrevious, days: report.daysSincePrevious ?? 0 },
+    tendency: trending && trend.tendency ? { direction: trend.tendency, provisional: trend.label === 'unclear', points: trend.points, spanDays: trend.spanDays } : null,
+    reliable: {
+      verdict: decided,
+      basis: report.basis,
+      reason: !previous ? 'first' : report.reason,
+      missing: Math.max(0, MIN_POINTS_FOR_VERDICT - count),
+      comparedTo: report.comparedTo,
+      base: report.base,
+      difference: report.difference,
+      changePercent: report.changePercent,
+      detectable: report.detectable,
+      literature: report.basis === 'published' ? literature : null,
+    },
+    best: best && { isBest, value: isBest ? score : (best.score as number), before: best.score as number, performedAt: isBest ? result.performedAt : best.performedAt },
+    comparisons: comparisonsFor(),
+    series: result.score == null ? [] : series,
+    trend: trending ? trend : null,
+    conditions: changedConditions(result, previous),
+    longGapDays: previous && (report.daysSincePrevious ?? 0) > resolveMaxAge(slug, options.maxAge ?? EMPTY_MAX_AGE).days ? report.daysSincePrevious : null,
+    outlier: outlierIn(window, readingStep(slug)),
+  }
+
+  function comparisonsFor(): ComparisonOption[] {
+    const empty = (key: ComparisonKey, personal: boolean, reason: UnavailableReason, gap: RatingGap | null = null): ComparisonOption => ({
+      key, personal, available: false, reason, gap, base: null, difference: null, changePercent: null, verdict: null, verdictReason: null, detectable: null, detectablePercent: null, literature: null, reference: null, level: null,
+    })
+    const own = (key: ComparisonKey, base: StoredResult[], judged = true): ComparisonOption => {
+      const c = judgeAgainst(results, result, base, judge)
+      return {
+        ...empty(key, true, 'first'), available: true, reason: null, base: c.base, difference: c.difference, changePercent: c.changePercent,
+        ...(judged && { verdict: c.verdict, verdictReason: c.reason, detectable: c.detectable, detectablePercent: c.detectablePercent, literature: c.basis === 'published' ? literature : null }),
+      }
+    }
+    const missing: UnavailableReason = earlier.length === 0 ? 'first' : 'same_as_previous'
+    const many = earlier.length >= 2
+
+    const selection = result.score == null ? null : selectForResult(result, context)
+    const isSport = (c: Candidate) => c.reasons.includes('own_discipline')
+    const isOrganisation = (c: Candidate) => c.comparison.entry.categories?.includes('T') ?? false
+    const others = selection?.all ?? []
+    const external = (key: ComparisonKey, match: (c: Candidate) => boolean, reason: UnavailableReason): ComparisonOption => {
+      // Zuerst eine Gruppe, die eine Stufe trägt, sonst die erste zur Orientierung.
+      const hit = others.find((c) => match(c) && c.level != null) ?? others.find(match)
+      if (!hit) return empty(key, false, reason, reason === 'no_reference' ? (selection?.gap ?? 'no_reference') : null)
+      return { ...empty(key, false, reason), available: true, reason: null, reference: hit.comparison, level: hit.level }
+    }
+
+    return [
+      earlier.length ? own('previous', [earlier[earlier.length - 1]]) : empty('previous', true, 'first'),
+      many ? own('baseline', [earlier[0]]) : empty('baseline', true, missing),
+      many ? own('average', window) : empty('average', true, missing),
+      // Der beste von mehreren Werten liegt fast immer über dem üblichen Niveau: ein Urteil dagegen wäre schief.
+      best ? own('best', [best], false) : empty('best', true, 'first'),
+      trending
+        ? {
+            ...empty('longterm', true, 'too_few'), available: true, reason: null,
+            difference: trend.changeOverSpan,
+            changePercent: trend.changeOverSpanPercent,
+            verdict: ({ improving: 'better', declining: 'worse', stable: 'within_noise', unclear: 'unknown_error', insufficient: 'unknown_error' } as const)[trend.label],
+          }
+        : empty('longterm', true, earlier.length === 0 ? 'first' : 'too_few'),
+      external('reference', (c) => !isSport(c) && !isOrganisation(c), 'no_reference'),
+      external('sport', (c) => isSport(c) && !isOrganisation(c), context.disciplineIds.length === 0 ? 'no_sport' : 'no_reference'),
+      external('organisation', isOrganisation, 'no_organisation'),
+    ]
+  }
+}

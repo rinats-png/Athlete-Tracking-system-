@@ -493,6 +493,21 @@ export const WITHDRAWN_REFERENCES: WithdrawnReference[] = [
       'grip_strength|gripKg|athlete|bjj+ju_jutsu|male|18-45|mean_sd|Griffkraft erfahrener BJJ-Athleten (Systematic Review, PMC5306420)|BJJ — experienced men, dominant hand',
     ],
   },
+  {
+    id: 'grip-fechten',
+    testSlugs: ['grip_strength'],
+    metricKeys: ['gripKg'],
+    disciplineIds: ['fencing'],
+    sex: 'male',
+    ageMin: 16,
+    ageMax: 120,
+    reason: 'review',
+    source: { study: 'Fitness Assessment of Fencers (Primärquelle nicht gefunden)', doi: null, url: null },
+    note: 'Keine Primärquelle auffindbar; Haltung, Gerät, Alter und Gruppengrösse sind nicht belegt.',
+    ruleIds: [
+      'grip_strength|gripKg|athlete|fencing|male|16-120|mean_sd|Fitness Assessment of Fencers|Fencing, near national team (right hand)',
+    ],
+  },
 ]
 
 /** Dieselben Einträge in der Form, mit der die Auswahl den Grund nennt. */

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { setVoiceEnabled, voiceEnabled } from '@/lib/workoutCues'
 import { setVoiceKind, voiceKind, type VoiceKind } from '@/lib/voiceClips'
-import { setStartWithCard, startWithCard } from '@/lib/workoutPrefs'
+import { defaultRestS, REST_CHOICES, setDefaultRestS, setStartWithCard, startWithCard } from '@/lib/workoutPrefs'
 
 /**
  * Einstellungen zum Training auf diesem Gerät (Mehr → Einstellungen):
@@ -18,6 +18,7 @@ export function TrainingSettings() {
   const { t } = useTranslation()
   const [voice, setVoice] = useState(voiceEnabled)
   const [card, setCard] = useState(startWithCard)
+  const [rest, setRest] = useState(defaultRestS)
   const [kind, setKind] = useState<VoiceKind>(voiceKind)
   const kinds: [VoiceKind, string][] = [['f', t('profile.training.voiceF')], ['m', t('profile.training.voiceM')], ['system', t('profile.training.voiceSystem')]]
   const row = 'flex min-h-11 items-start gap-3 text-[14px]'
@@ -48,6 +49,13 @@ export function TrainingSettings() {
             {t('profile.training.startCard')}
             <span className="mt-0.5 block text-[12px] text-ink-secondary">{t('profile.training.startCardHint')}</span>
           </span>
+        </label>
+        <label className="block text-[14px]">
+          {t('profile.training.rest')}
+          <select value={rest} onChange={(e) => { setRest(Number(e.target.value)); setDefaultRestS(Number(e.target.value)) }} data-testid="settings-rest" className="mt-1.5 block min-h-11 w-40 rounded-md border border-line bg-surface px-3 text-[16px]">
+            {REST_CHOICES.map((s) => <option key={s} value={s}>{s === 0 ? t('profile.training.restOff') : t('free.restN', { s })}</option>)}
+          </select>
+          <span className="mt-1.5 block text-[12px] text-ink-secondary">{t('profile.training.restHint')}</span>
         </label>
       </div>
     </Panel>

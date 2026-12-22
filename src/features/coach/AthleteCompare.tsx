@@ -185,7 +185,7 @@ function TestBlock({ comparison, locale }: { comparison: TestComparison; locale:
           selected: comparison.selected,
         })}
       />
-      <ScrollRegion label={pick(test.name, locale)}>
+      {comparison.covered > 1 && <ScrollRegion label={pick(test.name, locale)}>
         <table className="w-full min-w-[520px] border-collapse text-[13px]">
           <thead>
             <tr className="border-b border-line text-left">
@@ -225,13 +225,13 @@ function TestBlock({ comparison, locale }: { comparison: TestComparison; locale:
             })}
           </tbody>
         </table>
-      </ScrollRegion>
+      </ScrollRegion>}
       {comparison.gaps.length > 0 && (
         <div className="border-t border-line px-4 py-3">
           <span className="label-tag">{t('compare.gapsTitle')}</span>
           <ul className="mt-1 space-y-1 text-[12px] text-ink-secondary">
             {comparison.gaps.map((gap) => (
-              <li key={gap}>{t(`compare.gaps.${gap}`, { days: comparison.spreadDays })}</li>
+              <li key={gap}>{t(`compare.gaps.${gap}`, { days: comparison.spreadDays, count: comparison.otherMethod })}</li>
             ))}
           </ul>
         </div>
