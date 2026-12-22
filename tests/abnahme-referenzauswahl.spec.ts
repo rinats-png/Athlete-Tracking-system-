@@ -48,8 +48,8 @@ test('A05-1: ein Geburtstag allein macht aus einem guten keinen schwachen Wert',
 
 test('A05-2: jede Regel mit Stufe stammt aus der zweitgelesenen Basis und trägt eine prüfbare Fundstelle', () => {
   const kennungen = new Set(REFERENZBASIS.eintraege.map((e) => e.id))
-  // Eigene Auswertungen offener Daten haben keine DOI; ihre Fundstelle ist der Datenbestand mit Datenstand.
-  const fremd = REFERENCES.filter((e) => !e.id || !kennungen.has(e.id) || !(e.id.startsWith('opl-') ? /https:\/\/www\.openpowerlifting\.org/ : /doi\.org/).test(e.source.study))
+  // Eigene Auswertungen offener Daten und Behördenberichte haben keine DOI; ihre Fundstelle ist die Adresse.
+  const fremd = REFERENCES.filter((e) => !e.id || !kennungen.has(e.id) || !(e.id.startsWith('opl-') ? /https:\/\/www\.openpowerlifting\.org/ : e.source.license === 'public_domain' ? /https:\/\/www\.cdc\.gov\/nchs\// : /doi\.org/).test(e.source.study))
   const sel = griff(45, person({ ageYears: 55, disciplineIds: ['fencing'], mainSport: { disciplineId: 'fencing', performanceLevel: 'recreational', position: '', weightClass: '' } }))
   expect(sel.primary).toBeNull()
   expect(fremd.map((e) => `${e.testSlug}: ${e.source.study}`)).toEqual([])

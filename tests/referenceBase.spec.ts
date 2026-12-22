@@ -48,16 +48,17 @@ test('jede Kennzahl gehört zu einem Test im Katalog', () => {
   for (const [slug, kennzahlen] of Object.entries(KENNZAHLEN)) {
     const eintragImKatalog = getTest(slug)
     expect(eintragImKatalog, slug).toBeTruthy()
-    const bekannt = [eintragImKatalog!.primaryMetric, ...(eintragImKatalog!.derivedMetrics ?? [])]
+    const bekannt = [eintragImKatalog!.primaryMetric, ...(eintragImKatalog!.derivedMetrics ?? []), ...(eintragImKatalog!.referenceMetrics ?? [])]
     for (const key of Object.keys(kennzahlen)) expect(bekannt, `${slug}/${key}`).toContain(key)
   }
 })
 
 test('Zahlen stehen nur unter CC BY, gesperrte Arbeiten nur als Fundstelle', () => {
-  // Gemeinfrei ist nur eine eigene Auswertung offener Daten; eigene Auswertungen freier Datensätze (CC BY) nennen deren DOI.
+  // Gemeinfrei ist nur eine eigene Auswertung offener Daten oder eine Behördenveröffentlichung der USA mit Adresse; eigene Auswertungen freier Datensätze (CC BY) nennen deren DOI.
   for (const e of REFERENZBASIS.eintraege) {
     const eigen = e.herkunft?.fundweise === 'eigene_auswertung'
-    expect(eigen || e.nutzung.art === 'cc_by', e.id).toBe(true)
+    const behoerde = e.nutzung.art === 'gemeinfrei' && /US-Bundesbehörde/.test(e.nutzung.lizenz) && /^https:\/\/www\.cdc\.gov\//.test(e.quelle.url ?? '')
+    expect(eigen || behoerde || e.nutzung.art === 'cc_by', e.id).toBe(true)
     expect(e.nutzung.art === 'gemeinfrei' || e.quelle.doi || !eigen, e.id).toBeTruthy()
   }
   const gesperrt = REFERENZBASIS.fundstellen.filter((f) => f.grund !== 'zweitlesung_fehlt')
