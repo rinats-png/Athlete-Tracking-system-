@@ -1986,7 +1986,7 @@
     "title": "Trötthetsresistens",
     "why": "Hur mycket av din utvilade prestation som finns kvar under trötthet — trött i procent av utvilad.",
     "empty": "Siffran kommer från tester som innehåller både utvilat och trött läge. Ett av dem räcker till en början:",
-    "method": "Trötthetscirkel: set 4 mot set 1. Upprepad sprint: sista mot högsta sprinten. SJFT: kastfrekvens i serie C mot serie A. Brick (bara vid exakt 5 km löpning): utvilat 5 km-tempo (högst 56 dagar innan) mot löptempo efter cykeln. Bara mätningar med samma förutsättningar jämförs. En förändring gäller först när de två senaste värdena avviker mer från den egna tidigare medianen än din spridning förklarar (minst 3 procentenheter — ett val av KYDON).",
+    "method": "Trötthetscirkel: set 4 mot set 1. Upprepad sprint: sista mot högsta sprinten. SJFT: kastfrekvens i serie C mot serie A. Brick: utvilat 5 km-tempo (högst 56 dagar innan) mot löptempo efter cykeln. En förändring gäller först när de två senaste värdena avviker mer från den egna tidigare medianen än din spridning förklarar (minst 3 procentenheter — ett val av KYDON).",
     "detail": {
       "reps": "utvilad {{fresh}} rep., trött {{fatigued}} rep.",
       "W": "högsta sprint {{fresh}} W, sista {{fatigued}} W",
@@ -2042,7 +2042,7 @@
       "largestShare": "Största tidsandel: {{station}} — en beskrivning, ännu inget fynd.",
       "share": "{{pct}} % av totaltiden",
       "vsMedian": "din median {{median}}, {{delta}} %",
-      "method": "Tempotappet jämför löpning 7–8 med löpning 1–2. Bara simuleringar med samma förutsättningar jämförs. KYDON-regel, inte vetenskapligt granskad: En bedömning ges från sex simuleringar och bara om de två senaste avviker åt samma håll från medianen för de tidigare (utan dessa två). Avvikelsen måste vara större än din vanliga variation och minst 3 % (3 procentenheter för tempotappet)."
+      "method": "Tempotappet jämför löpning 7–8 med löpning 1–2. Bara simuleringar med samma förutsättningar jämförs. KYDON-regel, inte vetenskapligt granskad: En bedömning ges från sex simuleringar och bara om de två senaste avviker åt samma håll från medianen för de tidigare (utan dessa två). Avvikelsen måste vara större än din vanliga variation, och på stationerna minst 3 %."
     },
     "combat": {
       "title": "Kampsportsronder",
@@ -2050,7 +2050,7 @@
       "decay": "Sista mot första ronden: −{{pct}} % · {{date}}",
       "decayUp": "Sista mot första ronden: +{{pct}} % · {{date}}",
       "aria": "Aktioner per rond som staplar",
-      "method": "KYDON-regel, inte vetenskapligt granskad: Tappet över ronderna jämför sista ronden med den första, från tre ronder. En bedömning ges från sex mätningar med samma förutsättningar och bara om de två senaste avviker åt samma håll, mer än din vanliga variation och minst 3 procentenheter."
+      "method": "KYDON-regel, inte vetenskapligt granskad: Tappet över ronderna jämför sista ronden med den första, från tre ronder. En bedömning ges från sex mätningar med samma förutsättningar och bara om de två senaste avviker åt samma håll, mer än din vanliga variation."
     }
   },
   "fueling": {

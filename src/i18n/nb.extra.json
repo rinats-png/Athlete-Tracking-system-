@@ -1986,7 +1986,7 @@
     "title": "Tretthetsresistens",
     "why": "Hvor mye av den uthvilte prestasjonen din som blir igjen under tretthet — sliten i prosent av uthvilt.",
     "empty": "Tallet kommer fra tester som har både uthvilt og sliten i seg. Én av dem er nok til å begynne med:",
-    "method": "Tretthetssirkel: sett 4 mot sett 1. Gjentatt sprint: siste mot høyeste sprint. SJFT: kastrate i serie C mot serie A. Brick (bare ved nøyaktig 5 km løp): uthvilt 5 km-tempo (høyst 56 dager før) mot løpstempo etter sykkel. Bare målinger med samme forutsetninger sammenlignes. En endring gjelder først når de to siste verdiene avviker mer fra din egen tidligere median enn spredningen din forklarer (minst 3 prosentpoeng — en fastsettelse fra KYDON).",
+    "method": "Tretthetssirkel: sett 4 mot sett 1. Gjentatt sprint: siste mot høyeste sprint. SJFT: kastrate i serie C mot serie A. Brick: uthvilt 5 km-tempo (høyst 56 dager før) mot løpstempo etter sykkel. En endring gjelder først når de to siste verdiene avviker mer fra din egen tidligere median enn spredningen din forklarer (minst 3 prosentpoeng — en fastsettelse fra KYDON).",
     "detail": {
       "reps": "uthvilt {{fresh}} rep., sliten {{fatigued}} rep.",
       "W": "høyeste sprint {{fresh}} W, siste {{fatigued}} W",
@@ -2042,7 +2042,7 @@
       "largestShare": "Største tidsandel: {{station}} — en beskrivelse, ennå ikke et funn.",
       "share": "{{pct}} % av totaltiden",
       "vsMedian": "din median {{median}}, {{delta}} %",
-      "method": "Tempofallet sammenligner løp 7–8 med løp 1–2. Bare simuleringer med samme forutsetninger sammenlignes. KYDON-regel, ikke vitenskapelig vurdert: En vurdering gis fra seks simuleringer og bare hvis de to siste avviker til samme side fra medianen av de tidligere (uten disse to). Avviket må være større enn din vanlige variasjon og minst 3 % (3 prosentpoeng for tempofallet)."
+      "method": "Tempofallet sammenligner løp 7–8 med løp 1–2. Bare simuleringer med samme forutsetninger sammenlignes. KYDON-regel, ikke vitenskapelig vurdert: En vurdering gis fra seks simuleringer og bare hvis de to siste avviker til samme side fra medianen av de tidligere (uten disse to). Avviket må være større enn din vanlige variasjon, på stasjonene minst 3 %."
     },
     "combat": {
       "title": "Kampsportrunder",
@@ -2050,7 +2050,7 @@
       "decay": "Siste mot første runde: −{{pct}} % · {{date}}",
       "decayUp": "Siste mot første runde: +{{pct}} % · {{date}}",
       "aria": "Aksjoner per runde som søyler",
-      "method": "KYDON-regel, ikke vitenskapelig vurdert: Rundefallet sammenligner siste runde med den første, fra tre runder. En vurdering gis fra seks målinger med samme forutsetninger og bare hvis de to siste avviker til samme side, mer enn din vanlige variasjon og minst 3 prosentpoeng."
+      "method": "KYDON-regel, ikke vitenskapelig vurdert: Rundefallet sammenligner siste runde med den første, fra tre runder. En vurdering gis fra seks målinger med samme forutsetninger og bare hvis de to siste avviker til samme side, mer enn din vanlige variasjon."
     }
   },
   "fueling": {

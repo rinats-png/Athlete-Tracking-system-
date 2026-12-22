@@ -1,6 +1,5 @@
 import { assessQuality } from '@/domain/dataQuality'
-import { comparableResults, detectionLimit, ownScatter } from '@/domain/change'
-import { localDay } from '@/domain/diary'
+import { detectionLimit, ownScatter } from '@/domain/change'
 import { buildMetric, type DerivedMetric } from '@/domain/metricContract'
 import type { InsightRule, RuleHit } from '@/domain/insightEngine'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -35,7 +34,7 @@ import { comparableByProtocol } from '@/domain/protocolRevision'
  */
 
 export const DURABILITY_ALGORITHM = 'durability_retention_pct'
-export const DURABILITY_VERSION = '1.1.0'
+export const DURABILITY_VERSION = '1.0.0'
 /** Untergrenze der erkennbaren Veränderung, in Prozentpunkten. Vorläufig. */
 export const DURABILITY_MIN_CHANGE_PP = 3
 /** So viele frühere Werte braucht die eigene Streuung. */
@@ -115,14 +114,11 @@ function freshPace(r: StoredResult): number | null {
   return d == null ? null : d / 5
 }
 
-/** Ein Punkt je Quelle und Kalendertag aus den gültigen Ergebnissen (das letzte des Tages), älteste zuerst. */
+/** Ein Punkt je gültigem Ergebnis der vier Quellen, älteste zuerst. */
 export function durabilityPoints(results: StoredResult[]): DurabilityPoint[] {
-  const good = comparableByProtocol(results)
+  const valid = comparableByProtocol(results)
     // Ein Satz mit niedriger Anstrengung (RPE) ist kein Erhalt unter Ermüdung.
     .filter((r) => assessQuality(r).status !== 'questionable')
-  // Je Test nur die Messungen mit den Vorgaben der jüngsten (Pause, Rundenzahl, Strecke …).
-  // Der 5-km-Lauf ist nur der frische Bezug des Brick: eine Notiz am neuesten darf die früheren nicht löschen.
-  const valid = [...DURABILITY_SOURCES.flatMap((slug) => comparableResults(good, slug)), ...good.filter((r) => r.testSlug === 'run_5k')]
     .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
   const fives = valid.filter((r) => r.testSlug === 'run_5k')
   const out: DurabilityPoint[] = []
@@ -166,8 +162,7 @@ export function durabilityPoints(results: StoredResult[]): DurabilityPoint[] {
           .at(-1)
         const fp = fresh ? freshPace(fresh) : null
         // Pace: kleiner ist schneller — Erhalt ist frisch / ermüdet.
-        // Nur über 5 km: eine andere Laufstrecke ist gegen die 5-km-Pace kein Erhalt.
-        if (v.runDistanceM === 5000 && fp != null && brickPace != null && brickPace > 0) {
+        if (fp != null && brickPace != null && brickPace > 0) {
           p = { source: r.testSlug, resultId: r.id, day: r.performedAt.slice(0, 10), retentionPct: round1((fp / brickPace) * 100), fresh: fp, fatigued: brickPace, unit: 's_per_km', freshResultId: fresh!.id }
         }
         break
@@ -175,9 +170,7 @@ export function durabilityPoints(results: StoredResult[]): DurabilityPoint[] {
     }
     if (p) out.push(p)
   }
-  // Zwei Messungen am selben Tag bestätigen einander nicht: die spätere ersetzt die frühere.
-  const at = new Map(valid.map((r) => [r.id, r.performedAt]))
-  return [...new Map(out.map((p) => [`${p.source}|${localDay(new Date(at.get(p.resultId)!))}`, p])).values()]
+  return out
 }
 
 function median(xs: number[]): number | null {
