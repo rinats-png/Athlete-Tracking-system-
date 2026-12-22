@@ -112,11 +112,11 @@ verwendeten Zeilen gleich.
 | Ablauf | Yo-Yo Intermittent Recovery Level 1 | derselbe Test, Original-Audio, 2×20 m + 5 m, zweites Verfehlen beendet | passt; Protokolltreue je Einzelstudie nicht prüfbar |
 | Kennzahl, Einheit | Gesamtstrecke, m | Gesamtstrecke, m | passt |
 | Versuche | bei Verlaufsstudien der beste Wert | einer | Auflage: Mittel eher hoch, kein Rang |
-| Statistik | gewichtetes Mittel ± SD; Perzentile nur gezeichnet | – | nur Abstand zum Mittel |
+| Statistik | gewichtetes Mittel ± SD; Perzentile nur gezeichnet | – | kein Vergleich: Personen je Gruppe nicht belegt (GRUPPENGROESSEN.md) |
 | Alter | ab 16, keine obere Grenze | 16–39 | obere Grenze ist eine Annahme von KYDON, am Eintrag vermerkt |
 | Niveau | Top-Elite international, Elite Profi, Sub-Elite national, Amateur regional | Spitzenniveau / Wettkampf | Profi und international → «Elite»; national und regional → «Wettkampf», beide Gruppen getrennt genannt |
 
-Eingebaut: Fussball Männer (vier Niveaus), Fussball Frauen Sub-/Elite, Basketball Männer Elite, Basketball Frauen Sub-/Elite,
+Werte in der Basis, gesperrt: Fussball Männer (vier Niveaus), Fussball Frauen Sub-/Elite, Basketball Männer Elite, Basketball Frauen Sub-/Elite,
 Handball Männer Elite. Nicht eingebaut: Zeilen mit weniger als drei Studien oder 30 Personen; Rugby (mit Gaelic Football und
 Siebenerrugby vermischt); Futsal, Schiedsrichter und Freizeitgruppen (keine Entsprechung bei Sportart oder Niveau); Basketball und
 Handball Männer Sub-Elite, weil die regionalen Werte fehlen oder nur aus einer Studie stammen und «Wettkampf» in KYDON beides umfasst.

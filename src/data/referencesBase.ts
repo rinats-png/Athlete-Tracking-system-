@@ -64,8 +64,7 @@ export const BINDUNG: Record<string, Bindung> = {
   vo2_laufband: 'mittelwert',
   // AMCOHF (Houtkamp et al. 2026), Fahrrad: Modellwerte bei mittlerer Grösse und Masse.
   vo2_fahrrad: 'orientierung',
-  // Schmitz et al. 2018, Yo-Yo IR1: nur Mittelwertvergleich freigegeben.
-  // Schmitz et al. 2018: gepoolte Studien, einzelne bis zu fünfmal in einer Gruppe, Personen je Studie nicht genannt (GRUPPENGROESSEN.md).
+  // Schmitz et al. 2018, Yo-Yo IR1: gepoolte Studien, einzelne bis zu fünfmal in einer Gruppe, Personen je Studie nicht genannt (GRUPPENGROESSEN.md).
   yyir1_fussball_top: 'mehrfach',
   yyir1_fussball_elite: 'mehrfach',
   yyir1_fussball_national: 'mehrfach',

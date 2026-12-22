@@ -187,7 +187,7 @@ test('die Texte der Regel stehen in allen 8 Sprachen und sind übersetzt', () =>
 })
 
 /**
- * Dieselbe Messung an jeder Stelle, an der ein Vergleich steht: Ergebnis, Analyse, Testseite.
+ * Dieselbe Messung an jeder Stelle, an der ein Vergleich steht: Ergebnis und Analyse.
  * Bankdrücken, Frauen 70 bis 79, geprüft; Personen je Klasse aus docs/forschung/referenzdb/werte/openpowerlifting.json.
  */
 for (const [name, koerper, last, soll] of [
