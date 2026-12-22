@@ -2908,7 +2908,7 @@ function quarantineOverfullDays(working: any, report: LoadReport): void {
   if (!Array.isArray(working?.testDays)) return
   for (const [index, day] of working.testDays.entries()) {
     if ([day?.athleteIds, day?.absentIds].some((ids) => Array.isArray(ids) && ids.length > 250)) {
-      reject(report, 'testDay', entryId(day, index), 'participants_trimmed', day)
+      reject(report, 'testDays', entryId(day, index), 'participants_trimmed', day)
     }
   }
 }

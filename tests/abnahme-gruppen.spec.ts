@@ -173,7 +173,7 @@ test('251: ein schon zu voll gespeicherter Testtag wird beim Laden gekürzt, nic
   const { data, report } = parseStoredData(JSON.parse(JSON.stringify({ ...bestand(251), testDays: [testTag(ids)] })))
   expect(data?.testDays.find((d) => d.id === 'tag-1')?.athleteIds).toEqual(ids.slice(0, 250))
   // Die Kürzung hinterlässt einen Eintrag mit dem Rohwert.
-  expect(report.quarantine.map((q) => [q.kind, q.id, q.reason])).toContainEqual(['testDay', 'tag-1', 'participants_trimmed'])
+  expect(report.quarantine.map((q) => [q.kind, q.id, q.reason])).toContainEqual(['testDays', 'tag-1', 'participants_trimmed'])
 })
 
 // --- Gruppentest mit 250 ---------------------------------------------------------------

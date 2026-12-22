@@ -57,6 +57,8 @@ export function AttemptTable({
         </Button>
       </div>
 
+      {/* Bei zwei Seiten bleibt der Hinweis auch mit Zeilen stehen: er erklärt das leere Feld. */}
+      {otherKey && attempts.length > 0 && <p className="mt-1 text-[12px] leading-snug text-ink-muted">{t('attempts.hintSides')}</p>}
       {attempts.length === 0 ? (
         <p className="mt-1 text-[12px] leading-snug text-ink-muted">{t(otherKey ? 'attempts.hintSides' : 'attempts.hint')}</p>
       ) : (
@@ -70,11 +72,11 @@ export function AttemptTable({
                 {/* Zwei Seiten brauchen auf dem Telefon eine eigene Zeile. */}
                 <div className={otherKey ? 'order-last grid w-full grid-cols-2 gap-2 pl-8' : 'contents'}>
                 {(otherKey ? [valueKey, otherKey] : [valueKey]).map((key) => (
+                  <label key={key} className="min-w-0">
+                    {otherKey && <span className="mb-0.5 block text-[12px] leading-tight text-ink-muted">{t(`fields.${key}`)}</span>}
                   <DecimalInput
-                    key={key}
                     value={Number.isFinite(attempt[key]) ? attempt[key] : null}
                     aria-label={otherKey ? `${t('attempts.value', { index: index + 1 })}: ${t(`fields.${key}`)}` : t('attempts.value', { index: index + 1 })}
-                    placeholder={otherKey ? t(`fields.${key}`) : undefined}
                     onValue={(parsed) => {
                       const next = [...attempts]
                       const row = { ...next[index] }
@@ -85,6 +87,7 @@ export function AttemptTable({
                     }}
                     className="h-11 w-full min-w-0 flex-1 rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
                   />
+                  </label>
                 ))}
                 </div>
                 {unit && <span className="shrink-0 text-[12px] text-ink-muted">{unit}</span>}

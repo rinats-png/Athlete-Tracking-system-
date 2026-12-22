@@ -48,7 +48,7 @@ test.describe('Versuchstabelle — Regel', () => {
       const others = t.fields.filter((f) => f.required && f.key !== context.key && f.key !== context.other && !SAME_FOR_ALL.includes(f.key))
       // Die Kennzahl selbst, oder die Last, aus der das 1RM gerechnet wird.
       // Je Seite ein Feld (K-025-1): die Kennzahl ist der schwächere Wert beider.
-      const carries = context.other != null || context.key === t.primaryMetric || ['loadKg', 'addedLoadKg'].includes(context.key)
+      const carries = (t.slug === 'single_leg_hop' && context.key === 'hopLeftCm' && context.other === 'hopRightCm') || context.key === t.primaryMetric || ['loadKg', 'addedLoadKg'].includes(context.key)
       if (!field || !carries || others.length > 0) wrong.push(t.slug)
     }
     expect(wrong).toEqual([])

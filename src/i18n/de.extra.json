@@ -4784,7 +4784,9 @@
       "motionEntries": "Bewegungsanalysen",
       "calibrations": "Kamera-Kalibrierungen",
       "referenceReps": "Eigene Referenzwiederholungen"
-    }
+    },
+    "trimmed_one": "Testtage hatten mehr als 250 Teilnehmende und wurden auf 250 gekürzt: {{count}}.",
+    "trimmed_other": "Testtage hatten mehr als 250 Teilnehmende und wurden auf 250 gekürzt: {{count}}."
   },
   "sync": {
     "title": "Abgleich mit dem Konto",

@@ -378,3 +378,34 @@ test('K-033 Ziehen mit anderer Last ist keine Entwicklung derselben Leistung', (
   const all = [r('a', 21, 105, '2026-04-01'), r('b', 13, 70, '2026-05-01')]
   expect(assessPerformance(all, all[1]).observed).toBeNull()
 })
+
+test('K-010 Kurvenachse: gerechnete Zeitmarken zeigen keine Hundertstel', async ({ page }) => {
+  await open(page, '/tests/marathon_finish_time')
+  await page.evaluate(() => {
+    const data = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    data.athletes[0].results = [14106, 13670, 13241].map((score, i) => ({
+      id: `m${i}`, testSlug: 'marathon_finish_time', score, values: { durationSeconds: score }, metrics: { durationSeconds: score },
+      performedAt: `2026-0${i + 1}-10T12:00:00.000Z`, createdAt: `2026-0${i + 1}-10T12:00:00.000Z`,
+    }))
+    localStorage.setItem('kydon.data.v1', JSON.stringify(data))
+  })
+  await page.goto('/verlauf/test/marathon_finish_time', { waitUntil: 'domcontentloaded' })
+  const marks = page.locator('svg text').filter({ hasText: /\d:\d\d/ })
+  await expect(marks.first()).toBeVisible()
+  expect((await marks.allTextContents()).filter((x) => /:\d\d[.,]\d/.test(x))).toEqual([])
+})
+
+test('übervoller Testtag: die Meldung sagt «gekürzt», nicht «fehlt»', async ({ page }) => {
+  await open(page, '/')
+  await page.evaluate(() => {
+    const data = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    const ids = Array.from({ length: 251 }, (_, i) => `a${i}`)
+    data.testDays = [{ id: 'tag-1', plannedOn: '2026-10-01', name: 'Halle', testSlugs: ['countermovement_jump'], athleteIds: ids, absentIds: [], createdAt: '2026-10-01T08:00:00.000Z' }]
+    localStorage.setItem('kydon.data.v1', JSON.stringify(data))
+  })
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  const notice = page.getByTestId('data-load-notice')
+  await expect(notice).toContainText('wurden auf 250 gekürzt: 1')
+  await expect(notice).not.toContainText('participants_trimmed')
+  await expect(notice).not.toContainText('fehlt in der Auswertung')
+})

@@ -4784,7 +4784,9 @@
       "motionEntries": "Movement analyses",
       "calibrations": "Camera calibrations",
       "referenceReps": "Own reference reps"
-    }
+    },
+    "trimmed_one": "Test days with more than 250 participants were cut to 250: {{count}}.",
+    "trimmed_other": "Test days with more than 250 participants were cut to 250: {{count}}."
   },
   "sync": {
     "title": "Sync with your account",

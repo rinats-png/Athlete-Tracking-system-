@@ -118,7 +118,8 @@ export function TrendChart({
   const { sorted, x, y, lo, hi, fit, gaps } = view
 
   // Drei Marken auf der Werteachse: mehr wäre ein Gitter, weniger kein Bezug.
-  const ticks = [lo + (hi - lo) * 0.12, (lo + hi) / 2, hi - (hi - lo) * 0.12]
+  // Zeitmarken ab einer Minute auf ganze Sekunden: eine gerechnete Marke hat keine Hundertstel.
+  const ticks = [lo + (hi - lo) * 0.12, (lo + hi) / 2, hi - (hi - lo) * 0.12].map((v) => (unit === 's' && v >= 60 ? Math.round(v) : v))
 
   // Daten unter der Achse nur, wo sie nebeneinander passen; erstes und letztes immer.
   const last = sorted.length - 1

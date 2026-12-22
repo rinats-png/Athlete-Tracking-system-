@@ -4784,7 +4784,9 @@
       "motionEntries": "Bevægelsesanalyser",
       "calibrations": "Kamerakalibreringer",
       "referenceReps": "Egne referencegentagelser"
-    }
+    },
+    "trimmed_one": "Testdage med mere end 250 deltagere er skåret ned til 250: {{count}}.",
+    "trimmed_other": "Testdage med mere end 250 deltagere er skåret ned til 250: {{count}}."
   },
   "sync": {
     "title": "Synkronisering med kontoen",

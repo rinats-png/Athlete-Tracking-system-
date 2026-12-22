@@ -4784,7 +4784,9 @@
       "motionEntries": "Analyses du mouvement",
       "calibrations": "Étalonnages de la caméra",
       "referenceReps": "Répétitions de référence personnelles"
-    }
+    },
+    "trimmed_one": "Journées de test de plus de 250 participants ramenées à 250 : {{count}}.",
+    "trimmed_other": "Journées de test de plus de 250 participants ramenées à 250 : {{count}}."
   },
   "sync": {
     "title": "Synchronisation avec le compte",
