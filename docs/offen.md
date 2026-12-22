@@ -7,6 +7,17 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 22. Dezember 2026
 
+## Stand 22.12., nachts — Fremdprüfung P0 (`docs/sprint/FREMDPRUEFUNG-P0.md`)
+
+Neun Funde an `cloud/p0-gesamt` @ `454a270`, je mit rotem Prüffall in `tests/fremdpruefung-p0.spec.ts`. **Keine Abnahme.**
+
+| Was | Wartet auf |
+|---|---|
+| Schwer: Wird der Athlet während der Eingabe gelöscht (anderes Gerät oder zweiter Reiter), landet der Wert beim ersten der Liste (FP6, FP9) | Entwicklung |
+| Schwer: Nach einem Kontowechsel geht der Plan des ersten Kontos in das Kalender-Abo des zweiten (FP1) | Entwicklung |
+| Schwer: Ein wartender KI-Widerruf trifft das nächste Konto statt des eigenen (FP2) | Entwicklung |
+| Mittel und leicht: Push-Termine, KI-Text, Planannahme, Löschung nach «Eigenen Bestand beginnen», Importmeldung (FP3, FP4, FP5, FP10, FP11) | Entwicklung |
+
 ## Stand 22.12., abends — Mehrere Konten an einem Gerät (Zweig `cloud/p0-gesamt`)
 
 Behoben nach der zweiten Gegenprüfung: Einwilligung und Widerruf gehören dem Konto, das sie gewählt hat; ein Widerruf gilt erst als geräumt, wenn der Vermerk ihn getroffen hat; ein unbekannter gemeinsamer Stand wird nicht mehr als halber gespeichert; Sicherungen verdrängen einander nicht; Beispieldaten ersetzen weder einen Bestand mit Zielen, Schwellen oder Höchstalter noch nach einer Räumung die Zweitschrift. In einen fremden Bestand schreibt niemand mehr (`docs/architecture.md` §5). Fälle: `tests/sync-einwilligung.spec.ts`, `tests/sync-bestand.spec.ts`, `tests/sync-abmelden.spec.ts`. Nur gegen den nachgestellten Server geprüft: **keine Abnahme**.
