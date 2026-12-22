@@ -3396,7 +3396,8 @@
     },
     "sessions": {
       "title": "Sesiones",
-      "none": "Con los días elegidos y los datos disponibles no resulta ninguna sesión."
+      "none": "Con los días elegidos y los datos disponibles no resulta ninguna sesión.",
+      "noGap": "Tus valores no muestran ahora ninguna carencia. Una comparación que solo sirve de orientación no basta para ello."
     },
     "session": {
       "line": "{{day}} · {{intent}}",

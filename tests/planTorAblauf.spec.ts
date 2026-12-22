@@ -87,10 +87,10 @@ test.describe('Prüftor → berechneter Plan → Block (T04)', () => {
     await expect(page.getByTestId('gate-row-relative_strength')).toHaveAttribute('data-status', 'stale')
   })
 
-  test('Bestand ohne Stufe: nur Orientierung ergibt keine offene Lücke und keinen Block', async ({ page }) => {
+  test('Bestand ohne Stufe: nur Orientierung ergibt keine offene Lücke; die Vorschau sagt, warum keine Einheit entsteht', async ({ page }) => {
     await ringerMitLuecke(page, { aktuell: true, mitStufe: false })
     await page.goto('/plan/neu', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByTestId('plan-none')).toBeVisible()
+    await expect(page.getByTestId('plan-no-gap')).toContainText('keine Lücke')
     await expect(page.locator('[data-testid^="plan-session-"]')).toHaveCount(0)
     await expect(page.getByTestId('plan-adopt-button')).toBeDisabled()
   })

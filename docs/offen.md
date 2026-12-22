@@ -14,10 +14,10 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Was | Wartet auf |
 |---|---|
 | Abgleich mit der Zweitrecherche fertig: Gruppe A/C/D 35 Tests, Gruppe B 96 von 96 (`docs/forschung/welle2/abgleich-zweitrecherche-*.md`). Zusätzlich möglich nur 2 Tests als eigene Variante zur Orientierung (Illinois, Ruffier-Dickson; Illinois wegen kleiner Gruppen nochmals strittig). Nichts davon eingebaut. Drei Protokollfehler bestätigt | Einbau: Sitzung Referenzen |
-| Referenzdatenbank: erste Datensätze gerechnet und unabhängig nachgerechnet, noch nichts in der App. Rohdaten nur in flüchtigen Cloud-Containern, per Skript neu ladbar. Dauerhafter privater Ablageort? | Datensitzungen; Ablageort: Betreiber |
+| Referenzdatenbank ([Übersicht](forschung/referenzdb/README.md)): 704 Kraftdreikampf-Gruppen doppelt gerechnet und unabhängig nachgerechnet (KI, keine Fachprüfung), noch nicht in der App. Rohdaten nur in flüchtigen Cloud-Containern, per `scripts/referenzdb/laden.py` neu ladbar, läuft monatlich mit. Dauerhafter privater Ablageort? | Einbau: Sitzung Referenzen; Ablageort: Betreiber |
 | Sprintdaten Olympiatoppen: Das Archiv nennt CC0, der Artikel sagt, die Daten gehörten dem Verband und seien nicht weiterzugeben. Werte zurückgehalten, im aktuellen Stand gelöscht. In der öffentlichen Historie eines Arbeitszweigs stehen noch zusammengefasste Sprintwerte und zwei Personenkennungen aus Forschungsdaten (ohne Namen). Entfernen ginge nur durch Umschreiben der Historie oder Löschen des Zweigs | Betreiber |
 | Kraftdreikampf (OpenPowerlifting): Das Projekt gibt die Daten gemeinfrei, sammelt sie aber von Verbänden, deren Rechte nicht geprüft sind. Betrifft auch die schon eingebauten Werte aus van den Hoek 2024 | rechtliche Prüfung |
-| Vergleichswerte aus offiziellen Ranglisten (HYROX, Schwimmen Born 2022) nutzen, wenn nur der Artikel frei lizenziert ist? Die sechs Schwimmtests sind bis dahin gesperrt; HYROX ist nicht eingebaut | Betreiber, rechtliche Prüfung |
+| Vergleichswerte aus offiziellen Ranglisten (HYROX, Schwimmen Born 2022) nutzen, wenn nur der Artikel frei lizenziert ist? Die Schwimmwerte sind bis dahin gesperrt, HYROX ist nicht eingebaut; bei einem Ja kämen 6 Schwimmtests als Orientierung dazu | Betreiber, rechtliche Prüfung |
 | Mindestgrösse einer Vergleichsgruppe. Vorläufig: Median und Quartile ab 120 Personen, P10/P90 ab 400. Gruppen mit 20–29 Personen als blosse Orientierung zeigen? (14 publizierte Kampfsportwerte hängen daran) | Betreiber |
 | Kiosk und Gruppentest: Griffkraft ab 18 braucht die Angabe stehend oder sitzend, sonst kein Vergleich (`tests/umbau-coach-reste.spec.ts:86` rot) | Sitzung Korrekturen |
 | Weitere Fehler im Abgleich aus zwei Gegenprüfungen, darunter schwer: offene Einwilligung kann auf einem geteilten Gerät ins falsche Konto gelangen; neue Sicherung verdrängt ältere | Entwicklung (läuft), danach echter Stack |
@@ -55,10 +55,21 @@ Wortlaut: `docs/masterauftraege/04-NACHSTEUERUNG-1600.md`. Aufteilung: `docs/spr
 | Einbau der Messvarianten (Zweig `cloud/s-referenzen-abnahme`): neue unabhängige Abnahme | Sitzung Abnahme |
 | Designumsetzung nach Marke 17B und den sechs Produktvorschauen (in der Cloud lesbar) | Sitzung Design |
 
+## Stand 22.12. — Gegenprüfung der Referenzdatenbank, Zwischenstand (Zweig `cloud/s-wissenschaft-ad`)
+
+Ergebnis in `docs/forschung/referenzdb/GEGENPRUEFUNG.md` (KI-Prüfung, keine Freigabe). Schwimmen, Sprunghöhe, Kraftdreikampf und Sportstudierende stimmen in der Nachrechnung.
+
+| Offen | Wartet auf |
+|---|---|
+| Sprintwerte mit ungeklärten Rechten stehen noch in der Historie von `cloud/r-daten-leistung` (Commit `49ebd65`). Vor einem Merge klären, wie sie draussen bleiben | Entscheidung des Nutzers |
+| Schwimmen und HYROX: Artikel frei, Ausgangsdaten aus Ranglisten mit ungeklärten Bedingungen. Beide Fälle gleich entscheiden | Entscheidung des Nutzers |
+| Gruppen mit 20 bis 29 Personen (Illinois, Ruffier-Dickson, drei wartende Kampfsportdateien): zeigen oder nicht? | Entscheidung des Nutzers |
+| Kraftdreikampf ist nachgerechnet und haltbar; vor der Anzeige muss die App Wettkampf, Ausrüstungsklasse und Dopingwertung abfragen | Sitzung Referenzen |
+
 ## Stand 22.12. — Abgleich der Zweitrecherche, Arbeitspaket A (Zweig `cloud/s-wissenschaft-ad`)
 
-Ergebnis in `docs/forschung/welle2/abgleich-zweitrecherche-a.md` (35 Tests, KI-Lesung, kein Einbau). Zusätzlich auswertbar würden zwei Tests,
-nur als eigene Variante und Orientierung: Illinois (Nachwuchsfussball) und Ruffier-Dickson (sitzend).
+Ergebnis in `docs/forschung/welle2/abgleich-zweitrecherche-a.md` (35 Tests, KI-Lesung, kein Einbau). Kein Test wird sicher
+zusätzlich auswertbar: Illinois (Nachwuchsfussball) und Ruffier-Dickson (sitzend) sind zurückgestellt, weil alle Gruppen unter 30 Personen haben.
 
 | Offen | Wartet auf |
 |---|---|

@@ -3396,7 +3396,8 @@
     },
     "sessions": {
       "title": "Pass",
-      "none": "Med de valda dagarna och tillgängliga data blir det inget pass."
+      "none": "Med de valda dagarna och tillgängliga data blir det inget pass.",
+      "noGap": "Dina värden visar för närvarande ingen brist. En jämförelse som bara är vägledande räcker inte för det."
     },
     "session": {
       "line": "{{day}} · {{intent}}",

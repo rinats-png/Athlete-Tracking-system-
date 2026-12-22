@@ -3396,7 +3396,8 @@
     },
     "sessions": {
       "title": "Séances",
-      "none": "Avec les jours choisis et les données disponibles, aucune séance n'en résulte."
+      "none": "Avec les jours choisis et les données disponibles, aucune séance n'en résulte.",
+      "noGap": "Tes valeurs ne montrent actuellement aucune lacune. Une comparaison donnée à titre indicatif ne suffit pas pour cela."
     },
     "session": {
       "line": "{{day}} · {{intent}}",
