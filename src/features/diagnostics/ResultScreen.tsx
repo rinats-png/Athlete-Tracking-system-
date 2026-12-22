@@ -509,6 +509,7 @@ function PhotoBlock({
   onChange: (dataUrl: string | null) => void
 }) {
   const { t } = useTranslation()
+  const locale = useLocale()
   const [error, setError] = useState<PhotoError | null>(null)
   const [busy, setBusy] = useState(false)
 
@@ -536,7 +537,7 @@ function PhotoBlock({
               {t('result.photoRemove')}
             </Button>
             <span className="text-[11px] text-ink-muted">
-              {t('result.photoAdded', { date: formatDate(photo.addedAt, 'de') })}
+              {t('result.photoAdded', { date: formatDate(photo.addedAt, locale) })}
             </span>
           </div>
         </div>
