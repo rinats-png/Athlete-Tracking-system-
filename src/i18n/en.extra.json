@@ -6273,5 +6273,31 @@
         "percent": "{{v}}%"
       }
     }
+  },
+  "prep": {
+    "title": "Before the test",
+    "purpose": "Purpose",
+    "material": "Equipment and setup",
+    "duration": "Duration",
+    "instructions": "Instructions",
+    "suitability": "Suitability",
+    "abort": "When to stop",
+    "context": "Comparison",
+    "notStored": "not recorded here",
+    "suitabilityNote": "KYDON does not check whether this test is suitable for you. General note, not medical advice.",
+    "compare": "Can be compared with: {{groups}}",
+    "selfNoReference": "Self-comparison only: no comparison group is recorded for this test.",
+    "selfNoMatch": "Self-comparison only: none of the recorded groups matches your profile.",
+    "profileMissing": "Without sex and date of birth in your profile, fewer comparison groups are available.",
+    "measuredQuestion": "Already measured?",
+    "measuredHint": "Enter the result with test date and protocol.",
+    "enterExisting": "Enter an existing result",
+    "lastMeasured": "Last measured on {{date}} · {{protocol}}",
+    "noProtocol": "no protocol noted",
+    "confirm": "This test goes to the limit of performance. I have read when to stop, feel fit enough today and will stop if something is wrong.",
+    "confirmNeeded": "Do not start without confirming. You can still enter a result you already have.",
+    "confirmed": "Confirmed – you can start.",
+    "cameraEstimate": "Camera counting is an estimate and has not been checked against video counting. Check the number after every set.",
+    "cameraManual": "Without camera: build your own workout and record it by hand"
   }
 }

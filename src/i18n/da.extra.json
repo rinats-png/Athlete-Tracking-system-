@@ -6273,5 +6273,31 @@
         "percent": "{{v}} %"
       }
     }
+  },
+  "prep": {
+    "title": "Før testen",
+    "purpose": "Formål",
+    "material": "Udstyr",
+    "duration": "Varighed",
+    "instructions": "Vejledning",
+    "suitability": "Egnethed",
+    "abort": "Hvornår du skal stoppe",
+    "context": "Sammenligning",
+    "notStored": "ikke angivet",
+    "suitabilityNote": "KYDON vurderer ikke, om testen er egnet for dig. Generel bemærkning, ikke lægelig rådgivning.",
+    "compare": "Kan sammenlignes med: {{groups}}",
+    "selfNoReference": "Kun sammenligning med dig selv: der er ingen sammenligningsgruppe for denne test.",
+    "selfNoMatch": "Kun sammenligning med dig selv: ingen af grupperne passer til din profil.",
+    "profileMissing": "Uden køn og fødselsdato i profilen er der færre sammenligningsgrupper.",
+    "measuredQuestion": "Allerede målt?",
+    "measuredHint": "Indtast resultatet med måledato og protokol.",
+    "enterExisting": "Indtast et eksisterende resultat",
+    "lastMeasured": "Sidst målt {{date}} · {{protocol}}",
+    "noProtocol": "ingen protokol angivet",
+    "confirm": "Testen går til grænsen af din ydeevne. Jeg har læst, hvornår jeg skal stoppe, føler mig frisk nok i dag og stopper ved gener.",
+    "confirmNeeded": "Start ikke uden bekræftelse. Et resultat, du allerede har, kan du indtaste alligevel.",
+    "confirmed": "Bekræftet – du kan starte.",
+    "cameraEstimate": "Kameraoptællingen er et skøn og er ikke kontrolleret mod videotælling. Tjek tallet efter hvert sæt.",
+    "cameraManual": "Uden kamera: sammensæt selv træningen og registrer i hånden"
   }
 }

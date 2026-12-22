@@ -6273,5 +6273,31 @@
         "percent": "{{v}} %"
       }
     }
+  },
+  "prep": {
+    "title": "Avant le test",
+    "purpose": "Objectif",
+    "material": "Matériel",
+    "duration": "Durée",
+    "instructions": "Consignes",
+    "suitability": "Aptitude",
+    "abort": "Quand arrêter",
+    "context": "Comparaison",
+    "notStored": "non renseigné",
+    "suitabilityNote": "KYDON ne vérifie pas si ce test te convient. Remarque générale, pas un avis médical.",
+    "compare": "Comparaison possible avec : {{groups}}",
+    "selfNoReference": "Comparaison avec toi-même seulement : aucun groupe de référence n’est enregistré pour ce test.",
+    "selfNoMatch": "Comparaison avec toi-même seulement : aucun groupe enregistré ne correspond à ton profil.",
+    "profileMissing": "Sans le sexe et la date de naissance dans ton profil, moins de groupes de référence sont disponibles.",
+    "measuredQuestion": "Déjà mesuré ?",
+    "measuredHint": "Saisis le résultat avec la date de mesure et le protocole.",
+    "enterExisting": "Saisir un résultat existant",
+    "lastMeasured": "Dernière mesure le {{date}} · {{protocol}}",
+    "noProtocol": "protocole non indiqué",
+    "confirm": "Ce test va jusqu’à la limite de tes performances. J’ai lu quand arrêter, je me sens assez en forme aujourd’hui et j’arrête en cas de gêne.",
+    "confirmNeeded": "Ne commence pas sans confirmation. Tu peux quand même saisir un résultat existant.",
+    "confirmed": "Confirmé – tu peux commencer.",
+    "cameraEstimate": "Le comptage par caméra est une estimation qui n’a pas été vérifiée par comptage vidéo. Vérifie le nombre après chaque série.",
+    "cameraManual": "Sans caméra : compose ta séance et saisis-la à la main"
   }
 }

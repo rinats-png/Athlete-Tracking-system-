@@ -6273,5 +6273,31 @@
         "percent": "{{v}} %"
       }
     }
+  },
+  "prep": {
+    "title": "Vor dem Test",
+    "purpose": "Zweck",
+    "material": "Material",
+    "duration": "Dauer",
+    "instructions": "Anleitung",
+    "suitability": "Eignung",
+    "abort": "Abbruchhinweise",
+    "context": "Einordnung",
+    "notStored": "nicht hinterlegt",
+    "suitabilityNote": "KYDON prüft nicht, ob dieser Test für dich geeignet ist. Allgemeiner Hinweis, keine medizinische Aussage.",
+    "compare": "Vergleich möglich mit: {{groups}}",
+    "selfNoReference": "Nur Eigenvergleich: Für diesen Test ist keine Vergleichsgruppe hinterlegt.",
+    "selfNoMatch": "Nur Eigenvergleich: Keine hinterlegte Gruppe passt zu deinen Profilangaben.",
+    "profileMissing": "Ohne Geschlecht und Geburtsdatum im Profil stehen weniger Vergleichsgruppen zur Verfügung.",
+    "measuredQuestion": "Schon gemessen?",
+    "measuredHint": "Trag das Ergebnis mit Messdatum und Protokoll ein.",
+    "enterExisting": "Vorhandenes Ergebnis eintragen",
+    "lastMeasured": "Zuletzt gemessen am {{date}} · {{protocol}}",
+    "noProtocol": "ohne Protokollangabe",
+    "confirm": "Dieser Test geht an die Leistungsgrenze. Ich habe die Abbruchhinweise gelesen, fühle mich heute fit genug und höre bei Beschwerden auf.",
+    "confirmNeeded": "Ohne Bestätigung nicht starten. Ein schon vorhandenes Ergebnis kannst du auch so eintragen.",
+    "confirmed": "Bestätigt – du kannst starten.",
+    "cameraEstimate": "Die Kamerazählung ist eine Schätzung und nicht gegen eine Videozählung geprüft. Prüf die Zahl nach jedem Satz.",
+    "cameraManual": "Ohne Kamera: Training selbst zusammenstellen und von Hand erfassen"
   }
 }

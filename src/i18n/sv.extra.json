@@ -6273,5 +6273,31 @@
         "percent": "{{v}} %"
       }
     }
+  },
+  "prep": {
+    "title": "Före testet",
+    "purpose": "Syfte",
+    "material": "Material",
+    "duration": "Tid",
+    "instructions": "Anvisning",
+    "suitability": "Lämplighet",
+    "abort": "När du ska avbryta",
+    "context": "Jämförelse",
+    "notStored": "ej angivet",
+    "suitabilityNote": "KYDON kontrollerar inte om testet passar dig. Allmän anmärkning, inget medicinskt råd.",
+    "compare": "Kan jämföras med: {{groups}}",
+    "selfNoReference": "Endast jämförelse med dig själv: ingen jämförelsegrupp finns för det här testet.",
+    "selfNoMatch": "Endast jämförelse med dig själv: ingen av grupperna passar din profil.",
+    "profileMissing": "Utan kön och födelsedatum i profilen finns färre jämförelsegrupper.",
+    "measuredQuestion": "Redan mätt?",
+    "measuredHint": "Ange resultatet med mätdatum och protokoll.",
+    "enterExisting": "Ange ett befintligt resultat",
+    "lastMeasured": "Senast mätt {{date}} · {{protocol}}",
+    "noProtocol": "inget protokoll angivet",
+    "confirm": "Testet går till gränsen för din prestation. Jag har läst när jag ska avbryta, känner mig tillräckligt pigg i dag och slutar vid besvär.",
+    "confirmNeeded": "Starta inte utan bekräftelse. Ett resultat du redan har kan du ange ändå.",
+    "confirmed": "Bekräftat – du kan börja.",
+    "cameraEstimate": "Kameraräkningen är en uppskattning och har inte kontrollerats mot videoräkning. Kontrollera antalet efter varje set.",
+    "cameraManual": "Utan kamera: sätt ihop passet själv och registrera för hand"
   }
 }

@@ -13,10 +13,10 @@ import { ratingContextOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { describeTest } from '@/domain/testModel'
 import { rateResult } from '@/domain/rating'
-import { EQUIPMENT_BY_ID } from '@/data/equipment'
 import { ProcedurePanel } from './ProcedurePanel'
+import { PreparationPanel } from './PreparationPanel'
 import { testImageUrl } from '@/data/testImages'
-import { formatDate, formatDuration, formatNumber } from '@/lib/format'
+import { formatDate, formatNumber } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
 import { gapsForTest } from '@/data/references'
 import { evidenceForTest } from '@/data/methodEvidence'
@@ -59,7 +59,6 @@ export function TestDetailScreen() {
   const latest = history[0] ?? null
   const rating = latest ? rateResult(latest, context) : null
   const points = [...history].reverse().map((r) => ({ performedAt: r.performedAt, value: r.score as number }))
-  const duration = test.protocol.durationSeconds != null ? formatDuration(test.protocol.durationSeconds) : t('testInfo.durationOpen')
 
   return (
     <>
@@ -90,28 +89,31 @@ export function TestDetailScreen() {
       <div className="grid gap-4 lg:grid-cols-5 [&>*]:min-w-0">
         <div className="space-y-4 lg:col-span-3">
           <Panel>
+            <PanelHeader title={t('prep.title')} />
+            <PreparationPanel test={test} />
+            <p className="border-t border-line px-4 py-2 text-[13px]">
+              <span className="font-semibold">{t('prep.measuredQuestion')}</span>{' '}
+              <Link to={`/tests/${test.slug}`} className="inline-flex min-h-11 items-center underline underline-offset-2">
+                {t('prep.enterExisting')}
+              </Link>
+            </p>
+          </Panel>
+
+          <Panel>
             <PanelHeader title={t('testInfo.protocol')} />
-            <p className="px-4 py-3 text-[14px] leading-relaxed text-ink-secondary">{pick(test.instructions, locale)}</p>
-            <dl className="grid grid-cols-2 gap-x-4 gap-y-2 border-t border-line px-4 py-3 text-[13px] sm:grid-cols-4">
-              <Fact label={t('testInfo.duration')} value={duration} />
+            <dl className="grid grid-cols-2 gap-x-4 gap-y-2 px-4 py-3 text-[13px] sm:grid-cols-3">
               <Fact label={t('testInfo.unit')} value={test.primaryUnit} />
               <Fact label={t('testInfo.direction')} value={t(`testDetail.${test.direction}`)} />
               <Fact label={t('testInfo.mode')} value={t(`testCard.mode.${model.mode}`)} />
             </dl>
             <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t(`testInfo.modeHint.${model.mode}`)}</p>
-            <div className="border-t border-line px-4 py-3">
-              <span className="label-tag">{t('testInfo.equipment')}</span>
-              <p className="mt-1 text-[13px]">{pick(test.equipment, locale)}</p>
-              <p className="mt-1 text-[11px] text-ink-muted">
-                {test.equipmentIds.map((group) => group.map((id) => pick(EQUIPMENT_BY_ID.get(id)?.name, locale) ?? id).join(' / ')).join(' + ')}
-              </p>
-            </div>
             {model.sports.length > 0 && (
               <div className="border-t border-line px-4 py-3">
                 <span className="label-tag">{t('testInfo.sports')}</span>
-                <p className="mt-1 text-[13px] text-ink-secondary">
+                {/* Umbrechbar: ohne Zwischenraum liefen lange Listen über den Rand. */}
+                <p className="mt-1 flex flex-wrap gap-x-2 text-[13px] text-ink-secondary">
                   {model.sports.map((s) => (
-                    <Link key={s.disciplineId} to={`/sport/${s.disciplineId}`} className="mr-2 underline-offset-2 hover:underline">
+                    <Link key={s.disciplineId} to={`/sport/${s.disciplineId}`} className="min-w-0 break-words underline-offset-2 hover:underline">
                       {pick(s.name, locale)}
                     </Link>
                   ))}

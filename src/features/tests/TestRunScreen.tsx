@@ -13,6 +13,8 @@ import { ContextFields } from './ContextFields'
 import { ProtocolFields } from './ProtocolFields'
 import { PROTOCOL_VERSION, protocolSpecFor } from '@/data/protocolV1'
 import { ProcedureDetails } from './ProcedurePanel'
+import { PreparationPanel } from './PreparationPanel'
+import { needsEffortConfirmation } from './preparation'
 import { aggregateAttempts, attemptContextFor, defaultSelectionFor } from '@/domain/assessment'
 import { hasStageLevel } from '@/domain/testModel'
 import { getTest } from '@/data/testCatalog'
@@ -85,6 +87,8 @@ export function TestRunScreen() {
   const [notes, setNotes] = useState('')
   const [measurementContext, setMeasurementContext] = useState<Partial<ValidatedContext>>({})
   const [saved, setSaved] = useState(false)
+  /** Bestätigung vor einem Maximaltest: je Test und Person, nie gespeichert. */
+  const [confirmedFor, setConfirmedFor] = useState<string | null>(null)
   const protocolSpec = protocolSpecFor(slug)
   const [protocol, setProtocol] = useState<Partial<ProtocolInfo>>({})
   /** Index des Versuchs -> Grund, warum er nicht zählt. */
@@ -124,7 +128,8 @@ export function TestRunScreen() {
     if (!test) return {}
     return deriveMetrics(test, numericValues, {
       bodyWeightKg: bodyWeightAt(`${performedOn}T12:00:00.000Z`),
-      ageYears: ageFromBirthDate(data.profile.birthDate),
+      // Alter am Messtag, nicht heute (nachgetragene Ergebnisse).
+      ageYears: ageFromBirthDate(data.profile.birthDate, new Date(`${performedOn}T12:00:00`)),
       sex: data.profile.sex,
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -140,6 +145,10 @@ export function TestRunScreen() {
       </Panel>
     )
   }
+
+  const gated = needsEffortConfirmation(test)
+  const effortKey = `${slug}:${activeAthleteId}`
+  const locked = gated && confirmedFor !== effortKey
 
   // Eine Quelle für alle Regeln: dieselbe Funktion prüft auch beim Import.
   const issues = validateTestInput(test, { ...values, ...numericValues }, {
@@ -257,12 +266,41 @@ export function TestRunScreen() {
 
       <div className="grid gap-4 lg:grid-cols-5">
         <Panel className="lg:col-span-3">
-          <PanelHeader title={t('tests.protocol')} subtitle={pick(test.equipment, locale)} />
-          <p className="px-4 py-3 text-[14px] leading-relaxed text-ink-secondary">
-            {pick(test.instructions, locale)}
-          </p>
+          <PanelHeader title={t('prep.title')} />
+          <PreparationPanel test={test} measuredOn={performedOn || undefined} />
 
           <ProcedureDetails test={test} />
+
+          <p className="border-t border-line px-4 py-3 text-[13px] text-ink-secondary">
+            <span className="font-semibold">{t('prep.measuredQuestion')}</span>{' '}
+            <a href="#ergebnis-erfassen" className="inline-flex min-h-11 items-center underline underline-offset-2"
+              onClick={(e) => {
+                // Kein Ankersprung: die App routet selbst.
+                e.preventDefault()
+                document.getElementById('ergebnis-erfassen')?.scrollIntoView({ block: 'start' })
+                document.getElementById('messdatum')?.focus({ preventScroll: true })
+              }}
+            >
+              {t('prep.measuredHint')}
+            </a>
+          </p>
+
+          {gated && (
+            <div className="border-t border-line px-4 py-3" data-testid="effort-gate">
+              <label className="flex min-h-11 items-start gap-3 text-[13px] leading-snug">
+                <input
+                  type="checkbox"
+                  className="mt-0.5 size-6 shrink-0"
+                  checked={!locked}
+                  onChange={(e) => setConfirmedFor(e.target.checked ? effortKey : null)}
+                />
+                <span>{t('prep.confirm')}</span>
+              </label>
+              <p className="mt-1.5 text-[12px] text-ink-muted" aria-live="polite">
+                {locked ? t('prep.confirmNeeded') : t('prep.confirmed')}
+              </p>
+            </div>
+          )}
 
           {/* Reaktionszeit: der Ablauf am Bildschirm füllt die Werte und die Geräteangabe. */}
           {(test.slug === 'reaction_simple_tap' || test.slug === 'reaction_choice_tap') && (
@@ -280,7 +318,7 @@ export function TestRunScreen() {
           {(test.protocol.mode === 'countdown' || test.protocol.mode === 'amrap') &&
             test.protocol.durationSeconds != null && (
               <div className="border-t border-line px-4 py-4">
-                <Timer seconds={test.protocol.durationSeconds} />
+                <Timer seconds={test.protocol.durationSeconds} locked={locked} />
               </div>
             )}
 
@@ -294,17 +332,19 @@ export function TestRunScreen() {
               min={stageField.min ?? 1}
               max={stageField.max ?? 99}
               label={t(`fields.${stageField.key}`)}
+              locked={locked}
               onChange={(next) => setValues((current) => ({ ...current, [stageField.key]: next }))}
             />
           )}
         </Panel>
 
-        <Panel className="lg:col-span-2">
+        <Panel className="lg:col-span-2" id="ergebnis-erfassen">
           <PanelHeader title={t('tests.enterResult')} />
           <div className="space-y-4 px-4 py-4">
             <label className="block">
               <span className="label-tag">{t('tests.performedOn')}</span>
               <input
+                id="messdatum"
                 type="date"
                 value={performedOn}
                 max={localDay()}

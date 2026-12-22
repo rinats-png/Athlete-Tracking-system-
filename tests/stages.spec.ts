@@ -48,6 +48,7 @@ test.describe('Stufentests', () => {
     await openGuest(page)
     await page.goto('/tests/beep_test_20m', { waitUntil: 'domcontentloaded' })
 
+    await page.getByTestId('effort-gate').getByRole('checkbox').check()
     const up = page.getByRole('button', { name: 'Eine Stufe weiter' })
     await up.click()
     await up.click()
