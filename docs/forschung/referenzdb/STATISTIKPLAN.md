@@ -303,3 +303,27 @@ Die Zahl 15 ist eine Setzung nach Kenntnis der Werte: Bei 12 % fielen 8 Gruppen 
   Sie unterscheidet Altersgruppen nicht zuverlässig. Pflicht für jede Anzeige ist deshalb: Innerhalb des Intervalls heisst es «im Bereich der Mitte».
 - **Herkunft:** Jede Gruppe mit 30 bis 119 Personen nennt die ein oder zwei häufigsten Länder des Wettkampforts mit eigener Zahl, das zweite ab 10 von 100. Keine Sammelspannen mehr.
 - **Nach dem Gegenlesen (Ergebnisse bekannt):** Der Hinweis zu Starts ohne Altersangabe lautet einheitlich «Im Mittel hoben sie weniger». Keine Zahl ändert sich.
+
+**14, 22.12.2026, vor der Rechnung.** 1000 m, 5 km, 10 km, Marathon, Ruffier-Dickson ([VORSCHLAG-98.md](VORSCHLAG-98.md)). Bekannt waren: Gruppengrössen, gedruckte Mittelwerte der 1000 m je Jahr
+(2019 240,7 s, 2020 238,9 s, 2021 247,4 s), gedruckte Mediane der Läufe je Geschlecht ohne Altersteilung, gedruckte Mittelwerte und Korrelationen zum Ruffier-Test. Nicht bekannt: Werte je Altersgruppe.
+
+Für alle gilt: Geschlecht und Alter getrennt, keine nachträgliche Zusammenlegung. Vollständig gleiche Zeilen (ohne Kennung) zählen einmal. Fehlende oder unplausible Werte entfallen mit Zählung.
+Kein Wert, wenn die halbe Breite des 95-%-Intervalls über 15 % des Medians liegt (wie Nachtrag 12). Weicht der Median einer Prüfrechnung um mehr als 2 % ab, wird die Gruppe zurückgestellt (wie bisher).
+Stufen nach Nachtrag 11. Bis zur unabhängigen Prüfung wird nichts übergeben.
+
+- **1000 m, `china-studierende-20293`.** Hauptrechnung: Männer, Blatt 2019, je Lebensjahr 18 bis 22 (jährlicher Test, deshalb nur ein Jahrgang: eine Messung je Person). 17 ist zu klein; 23 entfällt,
+  weil der Artikel die Klasse «≥ 23» nennt. Plausibel: 140 bis 600 s. Schritt 1 s.
+  - Prüfrechnungen: Blatt 2020 und Blatt 2021 derselben Schule.
+  - Nur im Bericht, ohne Grenze: `china-studierende-335309`, Blatt 2018, andere Hochschule, gleicher Test. Die Werte beider Schulen werden nie vermischt.
+  - Häufung vor den Punktgrenzen des Pflichttests ansehen (Nachtrag 10): Anteil der Zeiten in den 5 s bis zu jeder glatten Fünfergrenze gegen die 5 s danach; ein Sprung über das Doppelte wird im Bericht genannt.
+  - `variante`. Beschriftung: «Studierende in China, Pflichttest, keine Sportler».
+- **5 km, 10 km, Marathon, `vickers-laufzeiten-freizeit`.** Rohzeit (`k5_ti`, `k10_ti`, `mf_ti`), nicht die von der Quelle nach Streckenschwierigkeit umgerechnete. Je Person und Strecke steht eine Zeit in der Datei.
+  - Gruppen: Geschlecht × Alter 18–29, 30–39, 40–49, 50–59, 60–69 (vollendete Jahre). Unter 18 und ab 70 entfällt.
+  - Plausibel: 5 km 720 bis 5400 s, 10 km 1560 bis 10800 s, Marathon 7200 bis 28800 s. Schritt 1 s.
+  - Prüfrechnungen: ohne Strecken «sehr schwer» und «sehr schnell»; ohne Zeiten auf volle Minuten (Hinweis auf gerundete Angaben). Bei Gruppen unter 50 zählt der Orientierungswert.
+  - Keine Prüfung gegen Ergebnislisten.
+  - 5 km und 10 km `variante` (Rennen statt Test auf flacher Strecke), Marathon `wettkampffeld`. Beschriftung: «Selbst angegebene Zeiten von Freizeitläufern», Umfrage 2014.
+- **Ruffier-Dickson, `ruffier-dryad-vh610`.** Spalte `RDI`, dieselbe Formel wie KYDON. Männer 18–29 und 30–39; alle übrigen Gruppen sind unter 30 und werden nur gezählt. Plausibel: −10 bis 30. Schritt 0,1.
+  - `variante`: Ruhepuls im Liegen, danach Aufstehen; Knie bis 90 Grad; Puls nach der Belastung im Liegen, Höchstwert der ersten 15 s. KYDON misst direkt nach der Belastung im Stehen.
+  - Der Artikel zeigt, dass der Index die Ausdauer schlecht einteilt. Der Vergleich darf nicht als Fitnessurteil dargestellt werden.
+- **Keine dieser Gruppen** taugt als Vergleich für Kampfsportler oder Leistungssportler. Das steht in jeder Gruppe.
