@@ -1006,7 +1006,8 @@
     "withinNoise": "dentro de tu variación del {{error}} %",
     "noVerdict": "sin conclusión: error de medición aún desconocido",
     "deviceOnly": "solo mediciones en {{device}}",
-    "otherDevice": "otro dispositivo: no comparable"
+    "otherDevice": "otro dispositivo: no comparable",
+    "otherProtocol": "Instrucciones distintas: no comparable"
   },
   "result": {
     "modelPercentile": "Estimación por modelo a partir de media y desviación estándar",

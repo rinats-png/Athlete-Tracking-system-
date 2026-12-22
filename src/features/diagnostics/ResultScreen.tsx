@@ -32,6 +32,7 @@ import { REFERENCE_VERSION } from '@/data/referenceModel'
 import { ratingFromBand, ratingFromPercentile, ruleIdOf } from '@/domain/referenceSelection'
 import { pick } from '@/i18n/pick'
 import { protocolSpecFor } from '@/data/protocolV1'
+import { isOutdatedProtocol, sameProtocolAs } from '@/domain/protocolRevision'
 
 /**
  * Die Ergebnisanalyse (Konzept §15–§18).
@@ -149,7 +150,13 @@ export function ResultScreen() {
               </dl>
             )}
             {result.notes && <p className="mt-3 text-[12px] text-ink-secondary">{t('result.note')}: {result.notes}</p>}
-            <ProtocolLine protocol={result.protocol} documented={protocolSpecFor(result.testSlug) != null} />
+            {isOutdatedProtocol(result) ? (
+              <p className="mt-3 rounded-[var(--radius-sm)] bg-accent-quiet px-3 py-2 text-[12px] leading-relaxed" data-testid="protocol-outdated">
+                {t('protocol.outdated')}
+              </p>
+            ) : (
+              <ProtocolLine protocol={result.protocol} documented={protocolSpecFor(result.testSlug) != null} />
+            )}
             <ContextLine context={result.context} />
           </div>
           <GoalBlock testSlug={result.testSlug} />
@@ -199,7 +206,7 @@ export function ResultScreen() {
           <ChangeBlock
             result={result}
             change={change}
-            missing={missingForError(data.results, result.testSlug, result.context?.equipment ?? null)}
+            missing={missingForError(sameProtocolAs(data.results, result), result.testSlug, result.context?.equipment ?? null)}
           />
         </Panel>
 

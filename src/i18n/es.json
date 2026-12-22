@@ -1000,7 +1000,8 @@
       "median_only": "La fuente indica solo la mediana del grupo, sin dispersión — eso muestra una distancia, no un nivel.",
       "orientation_only": "La fuente mide con un protocolo distinto al de la app. Por eso su percentil se muestra solo como orientación, con una nota sobre el protocolo — no da lugar a un nivel.",
       "comparison_locked": "Existe una norma publicada para este test, pero su protocolo difiere del de la app — una comparación no sería válida. El valor sigue siendo comparable contigo mismo.",
-      "license_pending": "Existe una norma publicada para este grupo, pero su uso no está aclarado — no se muestra. El valor sigue siendo comparable contigo mismo."
+      "license_pending": "Existe una norma publicada para este grupo, pero su uso no está aclarado — no se muestra. El valor sigue siendo comparable contigo mismo.",
+      "old_protocol": "Medido con unas instrucciones anteriores: sin valoración frente a valores de referencia."
     },
     "basisPercentile": "desde el percentil {{percentile}} frente a {{group}}",
     "basisBand": "desde la banda «{{band}}» de la fuente, frente a {{group}}",
@@ -2038,7 +2039,10 @@
       "tape_measure": "Cinta métrica",
       "audio_protocol": "Protocolo de audio",
       "rep_count": "Repeticiones contadas"
-    }
+    },
+    "outdated": "Medido con unas instrucciones anteriores; desde entonces se ha corregido la ejecución de este test. El valor se conserva, pero no se compara con mediciones más recientes ni con valores de referencia.",
+    "outdatedShort": "Instrucciones anteriores",
+    "excluded": "Las mediciones antiguas hechas con instrucciones anteriores no figuran en esta comparación: no son comparables con las nuevas."
   },
   "push": {
     "title": "Notificaciones push",

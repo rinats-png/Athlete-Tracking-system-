@@ -1006,7 +1006,8 @@
     "withinNoise": "dans ta variation de {{error}} %",
     "noVerdict": "pas de conclusion – erreur de mesure encore inconnue",
     "deviceOnly": "uniquement les mesures sur {{device}}",
-    "otherDevice": "autre appareil – non comparable"
+    "otherDevice": "autre appareil – non comparable",
+    "otherProtocol": "Consigne différente – non comparable"
   },
   "result": {
     "modelPercentile": "Estimation par modèle à partir de la moyenne et de l’écart type",

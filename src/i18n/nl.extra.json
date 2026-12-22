@@ -1006,7 +1006,8 @@
     "withinNoise": "binnen je variatie van {{error}} %",
     "noVerdict": "geen uitspraak – meetfout nog onbekend",
     "deviceOnly": "alleen metingen op {{device}}",
-    "otherDevice": "ander apparaat – niet vergelijkbaar"
+    "otherDevice": "ander apparaat – niet vergelijkbaar",
+    "otherProtocol": "Andere instructie – niet vergelijkbaar"
   },
   "result": {
     "modelPercentile": "Modelschatting op basis van gemiddelde en spreiding",

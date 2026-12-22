@@ -1000,7 +1000,8 @@
       "median_only": "De bron noemt alleen de groepsmediaan, geen spreiding — dat toont een afstand, geen niveau.",
       "orientation_only": "De bron meet volgens een ander protocol dan de app. Het percentiel staat er daarom alleen ter oriëntatie, met een opmerking over het protocol — een niveau volgt daar niet uit.",
       "comparison_locked": "Voor deze test bestaat een gepubliceerde norm, maar het protocol wijkt af van dat van de app — een vergelijking zou niet geldig zijn. De waarde blijft vergelijkbaar met jezelf.",
-      "license_pending": "Voor deze groep bestaat een gepubliceerde norm, maar het gebruik is niet geklaard — ze wordt niet getoond. De waarde blijft vergelijkbaar met jezelf."
+      "license_pending": "Voor deze groep bestaat een gepubliceerde norm, maar het gebruik is niet geklaard — ze wordt niet getoond. De waarde blijft vergelijkbaar met jezelf.",
+      "old_protocol": "Gemeten volgens een eerdere instructie — geen beoordeling ten opzichte van referentiewaarden."
     },
     "basisPercentile": "uit percentiel {{percentile}} ten opzichte van {{group}}",
     "basisBand": "uit de band \"{{band}}\" van de bron, ten opzichte van {{group}}",
@@ -2038,7 +2039,10 @@
       "tape_measure": "Meetlint",
       "audio_protocol": "Audioprotocol",
       "rep_count": "Herhalingen geteld"
-    }
+    },
+    "outdated": "Gemeten volgens een eerdere instructie; de uitvoering van deze test is sindsdien gecorrigeerd. De waarde blijft bewaard, maar wordt niet vergeleken met nieuwere metingen of referentiewaarden.",
+    "outdatedShort": "Eerdere instructie",
+    "excluded": "Oudere metingen volgens een eerdere instructie ontbreken in deze vergelijking: ze zijn niet vergelijkbaar met de nieuwe."
   },
   "push": {
     "title": "Pushmeldingen",

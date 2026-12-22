@@ -2,6 +2,7 @@ import { getTest, TEST_CATALOG } from '@/data/testCatalog'
 import type { AppLocale, PerformanceDimension, TestCategory } from '@/types/domain'
 import type { AthleteData, StoredResult } from '@/lib/store/localStore'
 import { pick } from '@/i18n/pick'
+import { comparableByProtocol, sameProtocolAs } from '@/domain/protocolRevision'
 
 /**
  * Filtern, Suchen und Sortieren der Historie (§66, §67, §68).
@@ -57,7 +58,7 @@ function relativeToBest(result: StoredResult, all: StoredResult[]): number {
   const test = getTest(result.testSlug)
   if (!test || result.score == null) return 0
 
-  const scores = all
+  const scores = sameProtocolAs(all, result)
     .filter((r) => r.testSlug === result.testSlug && r.score != null)
     .map((r) => r.score as number)
   if (scores.length === 0) return 0
@@ -136,7 +137,7 @@ export interface PersonalBest {
 
 export function personalBests(results: StoredResult[]): PersonalBest[] {
   const bySlug = new Map<string, StoredResult[]>()
-  for (const result of results) {
+  for (const result of comparableByProtocol(results)) {
     if (result.score == null) continue
     const list = bySlug.get(result.testSlug) ?? []
     list.push(result)

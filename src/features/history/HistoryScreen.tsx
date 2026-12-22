@@ -16,6 +16,7 @@ import { getTest } from '@/data/testCatalog'
 import { formatDate } from '@/lib/format'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
+import { comparableByProtocol, isOutdatedProtocol } from '@/domain/protocolRevision'
 
 export function HistoryScreen() {
   const { t } = useTranslation()
@@ -45,7 +46,7 @@ export function HistoryScreen() {
 
   const points = useMemo(() => {
     if (!activeSlug) return []
-    return data.results
+    return comparableByProtocol(data.results)
       .filter((r) => r.testSlug === activeSlug && r.score != null)
       .sort((a, b) => new Date(a.performedAt).getTime() - new Date(b.performedAt).getTime())
       .map((r) => ({ performedAt: r.performedAt, value: r.score as number }))
@@ -121,6 +122,9 @@ export function HistoryScreen() {
                   height={220}
                 />
               </div>
+              {data.results.some((r) => r.testSlug === activeSlug && isOutdatedProtocol(r)) && points.length < data.results.filter((r) => r.testSlug === activeSlug && r.score != null).length && (
+                <p className="px-2 pt-2 text-[11px] text-ink-muted" data-testid="protocol-excluded">{t('protocol.excluded')}</p>
+              )}
             </div>
           </Panel>
         )}
@@ -141,6 +145,7 @@ export function HistoryScreen() {
                     <p className="truncate text-[13px]">{pick(test?.name, locale) ?? result.testSlug}</p>
                     <p className="text-[11px] text-ink-muted">
                       {formatDate(result.performedAt, locale)}
+                      {isOutdatedProtocol(result) && ` · ${t('protocol.outdatedShort')}`}
                     </p>
                   </div>
                   <Button

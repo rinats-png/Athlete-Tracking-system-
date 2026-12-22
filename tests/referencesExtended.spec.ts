@@ -4,6 +4,7 @@ import { getTest, TEST_CATALOG } from '../src/data/testCatalog'
 import { LIBRARY_PROCEDURES } from '../src/data/testProcedureLibrary'
 import { rateResult } from '../src/domain/rating'
 import type { StoredResult } from '../src/lib/store/localStore'
+import { revisedVersionOf } from '../src/domain/protocolRevision'
 
 /**
  * Die Ergänzungen aus der erweiterten Quelltabelle.
@@ -29,6 +30,7 @@ const result = (
     values,
     metrics,
     score: Object.values(values)[0] ?? null,
+    protocol: { version: revisedVersionOf(testSlug), invalidAttempts: [] },
     bodyWeightKg: 80,
     ageYears: 25,
     sex: 'male',

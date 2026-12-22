@@ -1006,7 +1006,8 @@
     "withinNoise": "inden for din variation på {{error}} %",
     "noVerdict": "intet udsagn – målefejl endnu ukendt",
     "deviceOnly": "kun målinger på {{device}}",
-    "otherDevice": "anden enhed – ikke sammenlignelig"
+    "otherDevice": "anden enhed – ikke sammenlignelig",
+    "otherProtocol": "Anden instruktion – ikke sammenlignelig"
   },
   "result": {
     "modelPercentile": "Modelskøn ud fra middelværdi og spredning",

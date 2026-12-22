@@ -23,6 +23,7 @@ import type {
   StoredWorkout,
 } from '@/lib/store/localStore'
 import type { RadarAxis } from '@/types/domain'
+import { comparableByProtocol } from '@/domain/protocolRevision'
 
 /**
  * Insight Engine (Master-Spezifikation G).
@@ -241,7 +242,7 @@ const measurementQualityLow: InsightRule = {
 // --- Leistung ---------------------------------------------------------------------
 
 function seriesOf(results: StoredResult[], slug: string): StoredResult[] {
-  return results
+  return comparableByProtocol(results)
     .filter((r) => r.testSlug === slug && r.score != null)
     .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
 }

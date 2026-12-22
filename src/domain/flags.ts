@@ -3,6 +3,7 @@ import { changeReport } from '@/domain/change'
 import { assessQuality, isOutlier } from '@/domain/dataQuality'
 import { isPersonalBest } from '@/lib/scoring'
 import type { StoredResult } from '@/lib/store/localStore'
+import { sameProtocolAs } from '@/domain/protocolRevision'
 
 /**
  * Automatische Markierungen je Ergebnis (§70, §71, §72).
@@ -54,6 +55,7 @@ export function flagsFor(result: StoredResult, history: StoredResult[]): Flag[] 
   const flags: Flag[] = []
   if (!test || result.score == null) return flags
 
+  history = sameProtocolAs(history, result)
   const earlier = history
     .filter(
       (r) =>

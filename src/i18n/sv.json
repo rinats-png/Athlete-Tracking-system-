@@ -1000,7 +1000,8 @@
       "median_only": "Källan anger bara gruppens median, ingen spridning — det visar ett avstånd, inte en nivå.",
       "orientation_only": "Källan mäter med ett annat protokoll än appen. Dess percentil visas därför bara som orientering, med en anmärkning om protokollet — någon nivå ger den inte.",
       "comparison_locked": "Det finns en publicerad norm för det här testet, men dess protokoll skiljer sig från appens — en jämförelse vore inte giltig. Värdet förblir jämförbart med dig själv.",
-      "license_pending": "Det finns en publicerad norm för den här gruppen, men användningen är inte klarlagd — den visas inte. Värdet förblir jämförbart med dig själv."
+      "license_pending": "Det finns en publicerad norm för den här gruppen, men användningen är inte klarlagd — den visas inte. Värdet förblir jämförbart med dig själv.",
+      "old_protocol": "Uppmätt enligt en tidigare instruktion — ingen bedömning mot referensvärden."
     },
     "basisPercentile": "från percentil {{percentile}} mot {{group}}",
     "basisBand": "från källans band \"{{band}}\", mot {{group}}",
@@ -2038,7 +2039,10 @@
       "tape_measure": "Måttband",
       "audio_protocol": "Ljudprotokoll",
       "rep_count": "Räknade repetitioner"
-    }
+    },
+    "outdated": "Uppmätt enligt en tidigare instruktion; utförandet av testet har sedan dess rättats. Värdet sparas men jämförs inte med nyare mätningar eller referensvärden.",
+    "outdatedShort": "Tidigare instruktion",
+    "excluded": "Äldre mätningar enligt en tidigare instruktion saknas i den här jämförelsen: de går inte att jämföra med de nya."
   },
   "push": {
     "title": "Pushnotiser",

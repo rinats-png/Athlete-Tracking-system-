@@ -19,6 +19,7 @@ import { formatDate, formatSigned } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
 import type { StoredResult } from '@/lib/store/localStore'
 import { pick } from '@/i18n/pick'
+import { comparableByProtocol, isOutdatedProtocol } from '@/domain/protocolRevision'
 
 /** So viele Messwerte passen auf eine Seite, ohne dass sie zwei wird. */
 const MAX_ROWS = 8
@@ -45,7 +46,7 @@ export function OnePagerScreen() {
   const discipline = data.profile.disciplineId ? disciplineById(data.profile.disciplineId) : null
 
   const axes = useMemo(
-    () => radarProfile(data.results, 'personal_best', new Date(), data.profile.disciplineId, ratingContextOf(data.profile)),
+    () => radarProfile(comparableByProtocol(data.results), 'personal_best', new Date(), data.profile.disciplineId, ratingContextOf(data.profile)),
     [data.results, data.profile],
   )
   const confidence = useMemo(() => confidenceScore(data.results), [data.results])
@@ -167,7 +168,10 @@ export function OnePagerScreen() {
                 return (
                   <tr key={result.id} className="border-b border-line/50">
                     <td className="py-1 pr-2">{pick(test?.name, locale) ?? result.testSlug}</td>
-                    <td className="readout py-1 pr-2">{formatResultValue(result, locale, data.profile.unitSystem)}</td>
+                    <td className="readout py-1 pr-2">
+                      {formatResultValue(result, locale, data.profile.unitSystem)}
+                      {isOutdatedProtocol(result) && <span className="block text-[11px] text-ink-muted">{t('protocol.outdatedShort')}</span>}
+                    </td>
                     <td className="py-1 pr-2">
                       {rating.level ? t(`rating.levels.${rating.level}`) : '—'}
                       <span className="block text-[11px] text-ink-muted" data-testid={`onepager-group-${result.testSlug}`}>

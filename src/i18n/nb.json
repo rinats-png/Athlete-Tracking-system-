@@ -1000,7 +1000,8 @@
       "median_only": "Kilden oppgir bare gruppens median, ingen spredning — det viser en avstand, ikke et nivå.",
       "orientation_only": "Kilden måler etter en annen protokoll enn appen. Persentilen vises derfor bare til orientering, med en merknad om protokollen — den gir ikke et nivå.",
       "comparison_locked": "Det finnes en publisert norm for denne testen, men protokollen avviker fra appens — en sammenligning ville ikke vært gyldig. Verdien forblir sammenlignbar med deg selv.",
-      "license_pending": "Det finnes en publisert norm for denne gruppen, men bruken er ikke avklart — den vises ikke. Verdien forblir sammenlignbar med deg selv."
+      "license_pending": "Det finnes en publisert norm for denne gruppen, men bruken er ikke avklart — den vises ikke. Verdien forblir sammenlignbar med deg selv.",
+      "old_protocol": "Målt etter en tidligere instruksjon — ingen vurdering mot referanseverdier."
     },
     "basisPercentile": "fra persentil {{percentile}} mot {{group}}",
     "basisBand": "fra kildens bånd «{{band}}», mot {{group}}",
@@ -2038,7 +2039,10 @@
       "tape_measure": "Målebånd",
       "audio_protocol": "Lydprotokoll",
       "rep_count": "Repetisjoner telt"
-    }
+    },
+    "outdated": "Målt etter en tidligere instruksjon; utførelsen av denne testen er siden rettet. Verdien beholdes, men sammenlignes ikke med nyere målinger eller referanseverdier.",
+    "outdatedShort": "Tidligere instruksjon",
+    "excluded": "Eldre målinger etter en tidligere instruksjon mangler i denne sammenligningen: de kan ikke sammenlignes med de nye."
   },
   "push": {
     "title": "Push-varsler",

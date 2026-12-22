@@ -1006,7 +1006,8 @@
     "withinNoise": "im Bereich deiner Schwankung von {{error}} %",
     "noVerdict": "keine Aussage – Messfehler noch unbekannt",
     "deviceOnly": "nur Messungen auf {{device}}",
-    "otherDevice": "anderes Gerät – nicht vergleichbar"
+    "otherDevice": "anderes Gerät – nicht vergleichbar",
+    "otherProtocol": "Andere Anleitung – nicht vergleichbar"
   },
   "result": {
     "modelPercentile": "Modellschätzung aus Mittelwert und Streuung",
