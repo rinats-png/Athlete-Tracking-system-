@@ -59,9 +59,9 @@ test.describe('Anpassung eigener Pläne', () => {
     expect(drei.atLimit).toBeGreaterThan(0)
     // Weniger bleibt möglich: nach gemeldetem Schmerz muss leichter gehen.
     expect(proposeOwnAdjustment(b, -20, { today, bounds: {}, rules }).changes.find((c) => c.sessionId === 's1')).toMatchObject({ from: '3', to: '2' })
-    // −30 hieße 4 → 2 Sätze: unter der Kappung (3–5), die Position bleibt.
+    // −30 hieße 4 → 2 Sätze: unter der Kappung (3–5), also bis zur nächsten erlaubten Zahl.
     const m30 = proposeOwnAdjustment(vier, -30, { today, bounds: {}, rules })
-    expect(m30.changes.find((c) => c.sessionId === 's1')).toBeUndefined()
+    expect(m30.changes.find((c) => c.sessionId === 's1')).toMatchObject({ field: 'sets', from: '4', to: '3' })
     expect(m30.changes.find((c) => c.sessionId === 's2')).toMatchObject({ from: '40', to: '28' })
     // Woche 1 ist vorbei: s3 bleibt.
     expect(p10.changes.some((c) => c.sessionId === 's3')).toBe(false)
@@ -166,4 +166,29 @@ test('M-C13: bei kleinen Werten lieber nicht ändern als mehr als 30 %', () => {
   expect(capRange(3, 'sets')).toEqual([2, 3])
   expect(capRange(10, 'reps')).toEqual([7, 13])
   expect(capRange(45, 'durationMin')).toEqual([32, 58])
+})
+
+test('Kappung: ein grosser Schritt geht bis zur Grenze – 2 bis 12, nie über der Zusage, nie weniger als beim kleineren Wunsch', () => {
+  const today = '2026-10-14'
+  const change = (part: Record<string, unknown>, pct: number) => {
+    const b = mkBlock([session({ id: 'x', blocks: [part] })])
+    const c = proposeOwnAdjustment(b, pct as never, { today, bounds: {}, rules }).changes[0]
+    return c ? { field: c.field, delta: Number(c.to) - Number(c.from) } : null
+  }
+  for (let n = 2; n <= 12; n++) {
+    for (const sign of [1, -1]) {
+      // Nach oben höchstens 30 %, nach unten mindestens ein Schritt.
+      const allowed = sign > 0 ? Math.floor((n * 30) / 100) : Math.max(1, Math.floor((n * 30) / 100))
+      const sets = [20, 30].map((p) => change({ type: 'exercise', exerciseKey: null, name: 'K', sets: n, reps: 8, load: '' }, sign * p))
+      const reps = [10, 20, 30].map((p) => change({ type: 'interval', modality: 'run', repetitions: n, workSeconds: 60, recoverySeconds: 60, intensity: null }, sign * p))
+      for (const series of [sets, reps]) {
+        const sizes = series.map((c) => Math.abs(c?.delta ?? 0))
+        for (const c of series) if (c) expect(Math.sign(c.delta), `${n}`).toBe(sign)
+        expect(Math.max(...sizes), `${n}/${sign}`).toBeLessThanOrEqual(allowed)
+        expect(sizes, `${n}/${sign}`).toEqual([...sizes].sort((a, b) => a - b))
+      }
+      expect(Math.abs(sets[1]?.delta ?? 0), `${n}/${sign}`).toBe(Math.min(2, allowed))
+    }
+  }
+  expect(change({ type: 'exercise', exerciseKey: null, name: 'K', sets: 6, reps: 8, load: '' }, 30)).toEqual({ field: 'sets', delta: 1 })
 })
