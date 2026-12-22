@@ -5,7 +5,6 @@ import { ArrowRight, Check, ChevronDown, X } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { useLocale } from '@/features/shared/useLocale'
 import { getTest } from '@/data/testCatalog'
-import { exerciseByKey } from '@/data/exercises'
 import { axisLabel } from '@/data/profileAxes'
 import { formatDate, formatNumber } from '@/lib/format'
 import { pick } from '@/i18n/pick'
@@ -128,10 +127,6 @@ function subjectLabel(insight: Insight, t: T, locale: ReturnType<typeof useLocal
   if (test) return pick(test.name, locale)
   if (['measure_missing_axis', 'deepen_axis', 'benchmark_gap'].includes(insight.ruleId)) {
     return axisLabel(insight.subject, (k) => t(k), locale)
-  }
-  if (insight.ruleId === 'strength_plateau') {
-    const ex = exerciseByKey(insight.subject)
-    return ex ? pick(ex.name, locale) : insight.subject
   }
   return insight.subject
 }

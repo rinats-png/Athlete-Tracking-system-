@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
+import { loadExtra } from '@/i18n'
 import { getTest } from '@/data/testCatalog'
 import { overdueTests } from '@/domain/reminders'
 import { reminderSettingsOf } from '@/features/shared/profileContext'
@@ -29,10 +30,8 @@ export function useOverdueNotice(): void {
     const overdue = overdueTests(data.results, reminderSettingsOf(data.profile))
     if (overdue.length === 0) return
     const first = pick(getTest(overdue[0].slug)?.name, locale) ?? overdue[0].slug
-    notifyOverdue(
-      t('reminders.notifyTitle'),
-      t('reminders.notifyBody', { count: overdue.length, test: first }),
-    )
+    // Beim Kaltstart ist der Zusatzteil des Wörterbuchs noch nicht da; ohne ihn stünde der Schlüsselname in der Mitteilung.
+    void loadExtra().then(() => notifyOverdue(t('reminders.notifyTitle'), t('reminders.notifyBody', { count: overdue.length, test: first })))
     // Bewusst nur an den Ladebefund gebunden: bei jeder Änderung der
     // Ergebnisse erneut zu melden, hiesse, direkt nach einer Messung zu
     // melden — genau dann, wenn nichts mehr fällig ist.

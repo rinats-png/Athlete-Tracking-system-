@@ -114,6 +114,8 @@ export function strikeTest(params: StrikeTestParams): TestBlueprint {
         max: Math.round(params.maxReps * 0.7),
       },
       HEART_RATE,
+      // Ab drei Minuten verlangt die Vorschrift auch den Puls eine Minute danach.
+      ...(params.durationSeconds >= 180 ? [{ key: 'hrAfter1min', type: 'integer' as const, unit: 'bpm', required: false, min: 40, max: 240 }] : []),
       RPE,
     ],
     protocol: { mode: 'countdown', durationSeconds: params.durationSeconds },

@@ -19,10 +19,11 @@ import { methodChoicesFor } from '@/data/protocolV1'
 import { hasErrors, isDay, valueIssues } from '@/domain/validation'
 import { groupStats, MIN_FOR_SPREAD } from '@/domain/groupStats'
 import { kioskSupported } from '@/domain/kiosk'
+import { MaxTestWarning } from '@/features/tests/MaxTestWarning'
 import { formatNumber } from '@/lib/format'
 import type { AppLocale } from '@/i18n/locales'
 import { pick } from '@/i18n/pick'
-import { dropDraft, readDraft, writeDraft } from './groupDraft'
+import { dropDraft, readDraft, readMeta, writeDraft, writeMeta } from './groupDraft'
 import { localDay } from '@/domain/diary'
 import { stationState, testDayFor, testDaysFor } from '@/domain/testDay'
 import { TestDaySelect } from './TestDaySelect'
@@ -68,14 +69,18 @@ export function GroupTestScreen() {
   const [draft, setDraft] = useState(() => ({ key: `${slug}|${day}`, values: readDraft(`${slug}|${day}`) }))
   const draftKey = `${slug}|${day}`
   const entries = draft.key === draftKey ? draft.values : readDraft(draftKey)
-  const clearEntries = () => {
-    dropDraft(draftKey)
-    setDraft({ key: draftKey, values: {} })
-  }
   /** Ein Messverfahren für die ganze Station; ohne Wahl bleibt es unbekannt. */
-  const [method, setMethod] = useState<string | null>(null)
+  const [method, setMethodState] = useState<string | null>(() => readMeta(`${slug}|${day}`).method)
   /** Eine Messvariante für die ganze Station; ohne Wahl bleibt sie unbekannt. */
-  const [variant, setVariant] = useState<Record<string, number | null>>({})
+  const [variant, setVariantState] = useState<Record<string, number | null>>(() => readMeta(`${slug}|${day}`).variant)
+  const setMethod = (next: string | null) => {
+    setMethodState(next)
+    writeMeta(draftKey, { method: next, variant })
+  }
+  const setVariant = (next: Record<string, number | null>) => {
+    setVariantState(next)
+    writeMeta(draftKey, { method, variant: next })
+  }
   const [written, setWritten] = useState<number | null>(null)
   const [showValues, setShowValues] = useState(false)
 
@@ -148,7 +153,10 @@ export function GroupTestScreen() {
     setWritten(recordForGroup(test.slug, performedAt, values, dayPlan?.conditions, method))
     // Gespeichert ist gespeichert: die Felder leeren, damit «nächste Station»
     // oder ein zweites Tippen dieselben Werte nicht noch einmal anlegt.
-    clearEntries()
+    // Was nicht geschrieben wurde (anderer Testtag am selben Tag), bleibt stehen.
+    const rest = Object.fromEntries(Object.entries(entries).filter(([id]) => !(id in values)))
+    writeDraft(draftKey, rest)
+    setDraft({ key: draftKey, values: rest })
   }
 
   return (
@@ -166,6 +174,8 @@ export function GroupTestScreen() {
         </div>
       )}
 
+      <MaxTestWarning test={test} />
+
       <Panel>
         <PanelHeader title={t('group.station')} note={t('group.stationHint')} />
         <div className="grid gap-3 px-4 py-4 sm:grid-cols-2">
@@ -176,8 +186,9 @@ export function GroupTestScreen() {
               value={slug}
               onChange={(e) => {
                 setSlug(e.target.value)
-                setMethod(null)
-                setVariant({})
+                const meta = readMeta(`${e.target.value}|${day}`)
+                setMethodState(meta.method)
+                setVariantState(meta.variant)
                 setWritten(null)
               }}
             >
@@ -198,10 +209,18 @@ export function GroupTestScreen() {
               onChange={(e) => {
                 // Wer nach dem Eintippen das Datum berichtigt, behält die Werte.
                 const next = `${slug}|${e.target.value}`
-                if (filled > 0 && Object.keys(readDraft(next)).length === 0) {
-                  writeDraft(next, entries)
-                  setDraft({ key: next, values: entries })
-                  dropDraft(draftKey)
+                if (Object.keys(readDraft(next)).length > 0) {
+                  // Der andere Tag hat eigene Werte: dann gelten auch dessen Verfahren und Variante.
+                  const meta = readMeta(next)
+                  setMethodState(meta.method)
+                  setVariantState(meta.variant)
+                } else {
+                  writeMeta(next, { method, variant })
+                  if (filled > 0) {
+                    writeDraft(next, entries)
+                    setDraft({ key: next, values: entries })
+                    dropDraft(draftKey)
+                  }
                 }
                 setDay(e.target.value)
                 setWritten(null)
@@ -215,7 +234,6 @@ export function GroupTestScreen() {
               value={dayPlan!.id}
               onChange={(id) => {
                 setTestDayId(id)
-                clearEntries()
                 setWritten(null)
               }}
             />
@@ -248,7 +266,7 @@ export function GroupTestScreen() {
           )}
           {variantFieldsOf(slug).length > 0 && (
             <div className="border-b border-line px-4 py-3">
-              <VariantFields slug={slug} values={variant} onChange={(key, v) => setVariant((s) => ({ ...s, [key]: v }))} />
+              <VariantFields slug={slug} values={variant} onChange={(key, v) => setVariant({ ...variant, [key]: v })} />
             </div>
           )}
           <RosterFilter filter={filter} className="border-b border-line px-4 py-3" />

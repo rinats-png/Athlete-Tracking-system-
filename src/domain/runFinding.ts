@@ -20,17 +20,18 @@ export interface Finding {
 /** Ein Befund: die Sache, die am deutlichsten steht — in beide Richtungen. */
 export function findFinding(m: RunMetrics): Finding {
   const i = m.intensity
-  const easyN = i.easyRuns12w.length
-  if (easyN >= 6 && i.easyAboveZ3 / easyN >= 0.5) {
+  // Reihenfolge: Schutzhinweise zuerst (overload, volume_jump), damit kein anderer Befund sie verdeckt.
+  // basis 'hint': Die Zahlen stammen aus den Daten, die Grenzen (30 %, 30 km, −25) und die Deutung sind KYDON-Regeln.
+  if (m.form && m.form.value < -25) {
     return {
-      kind: 'easy_too_hard',
+      kind: 'overload',
       numbers: [
-        { key: 'easyAboveZ3', value: i.easyAboveZ3 },
-        { key: 'easyTotal', value: easyN },
-        { key: 'medianHr', value: Math.round(i.easyMedianHr ?? 0), unit: 'bpm' },
+        { key: 'form', value: Math.round(m.form.value) },
+        { key: 'fitness', value: Math.round(m.form.fitness) },
+        { key: 'fatigue', value: Math.round(m.form.fatigue) },
       ],
-      params: { above: i.easyAboveZ3, total: easyN, zone3: m.zones?.[1] ?? 0 },
-      basis: 'evidenced',
+      params: { form: Math.round(m.form.value) },
+      basis: 'hint',
     }
   }
   if (m.jump) {
@@ -42,9 +43,23 @@ export function findFinding(m: RunMetrics): Finding {
         { key: 'ramp', value: Math.round((m.ramp ?? 0) * 10) / 10 },
       ],
       params: { pct: m.jump.pct, km: Math.round(m.jump.km) },
-      basis: 'evidenced',
+      basis: 'hint',
     }
   }
+  const easyN = i.easyRuns12w.length
+  if (easyN >= 6 && i.easyAboveZ3 / easyN >= 0.5) {
+    return {
+      kind: 'easy_too_hard',
+      numbers: [
+        { key: 'easyAboveZ3', value: i.easyAboveZ3 },
+        { key: 'easyTotal', value: easyN },
+        { key: 'medianHr', value: Math.round(i.easyMedianHr ?? 0), unit: 'bpm' },
+      ],
+      params: { above: i.easyAboveZ3, total: easyN, zone3: m.zones?.[1] ?? 0 },
+      basis: 'hint',
+    }
+  }
+  // KYDON-Regel: ab 3 harten Einheiten in 84 Tagen, mindestens die Hälfte mit Ø-Puls ab Schwelle. Abstände zwischen den Einheiten gehen nicht ein.
   if (i.hardSessions12w >= 3 && i.hardAtOrAboveThreshold / i.hardSessions12w >= 0.5) {
     return {
       kind: 'hard_too_hard',
@@ -55,18 +70,6 @@ export function findFinding(m: RunMetrics): Finding {
       ],
       params: { above: i.hardAtOrAboveThreshold, total: i.hardSessions12w, thr: m.threshold?.hr ?? 0 },
       basis: 'hint',
-    }
-  }
-  if (m.form && m.form.value < -25) {
-    return {
-      kind: 'overload',
-      numbers: [
-        { key: 'form', value: Math.round(m.form.value) },
-        { key: 'fitness', value: Math.round(m.form.fitness) },
-        { key: 'fatigue', value: Math.round(m.form.fatigue) },
-      ],
-      params: { form: Math.round(m.form.value) },
-      basis: 'evidenced',
     }
   }
   const d = m.paceAtHr?.deltaSPerKm

@@ -27,7 +27,7 @@ export const INTENT_STEPS: IntentPct[] = [-30, -20, -10, 10, 20, 30]
 export interface FeedbackReview {
   /** Frühester Review: ≥ 3 Tage seit Start und ≥ 2 Rückmeldungen in den letzten 14 Tagen. */
   eligible: boolean
-  reason: 'too_early' | 'too_few' | 'fits' | 'too_easy' | 'too_hard' | 'pain'
+  reason: 'too_early' | 'too_few' | 'fits' | 'too_easy' | 'too_easy_held' | 'too_hard' | 'pain'
   /** Vorgeschlagene Richtung; `null`, wenn es nichts vorzuschlagen gibt. */
   suggestedPct: IntentPct | null
   feedbackCount: number
@@ -37,14 +37,25 @@ export interface FeedbackReview {
 const DAY_MS = 86_400_000
 const dayNum = (d: string) => Date.parse(`${d}T00:00:00Z`) / DAY_MS
 
-export function reviewFeedback(block: StoredTrainingBlock, today: string): FeedbackReview {
+/** Schmerz in den letzten 14 Tagen, gleich in welchem Block er gemeldet wurde. */
+export const painRecently = (blocks: StoredTrainingBlock[], today: string): boolean =>
+  blocks.some((b) => b.completions.some((c) => c.pain && dayNum(today) - dayNum(c.day) <= 14))
+
+/**
+ * `painKnown`: false, wenn Schmerzmarken anderer Geräte hier nicht ankommen
+ * (ohne Einwilligung). `pain: false` heisst dann «unbekannt», nicht «kein
+ * Schmerz», und es wird keine Steigerung vorgeschlagen (KYDON-Regel, nicht
+ * wissenschaftlich geprüft).
+ */
+export function reviewFeedback(block: StoredTrainingBlock, today: string, painKnown = true, blocks: StoredTrainingBlock[] = [block]): FeedbackReview {
   const recent = block.completions.filter((c) => dayNum(today) - dayNum(c.day) <= 14 && dayNum(c.day) <= dayNum(today))
   const rated = recent.filter((c) => c.feedback != null)
   const mean = rated.length ? rated.reduce((a, c) => a + (c.feedback ?? 3), 0) / rated.length : null
   const base = { feedbackCount: rated.length, mean }
   if (dayNum(today) - dayNum(block.startDay) < 3) return { ...base, eligible: false, reason: 'too_early', suggestedPct: null }
-  if (recent.some((c) => c.pain)) return { ...base, eligible: true, reason: 'pain', suggestedPct: -10 }
+  if (recent.some((c) => c.pain) || painRecently(blocks, today)) return { ...base, eligible: true, reason: 'pain', suggestedPct: -10 }
   if (rated.length < 2 || mean == null) return { ...base, eligible: false, reason: 'too_few', suggestedPct: null }
+  if (mean <= 2 && !painKnown) return { ...base, eligible: true, reason: 'too_easy_held', suggestedPct: null }
   if (mean <= 2) return { ...base, eligible: true, reason: 'too_easy', suggestedPct: 10 }
   if (mean >= 4) return { ...base, eligible: true, reason: 'too_hard', suggestedPct: -10 }
   return { ...base, eligible: true, reason: 'fits', suggestedPct: null }
@@ -82,8 +93,8 @@ function adjustable(block: StoredTrainingBlock, today: string): StoredPlannedSes
   return block.sessions.filter((s) => s.kind === 'library' && !s.removed && s.note !== 'reduced' && s.weekFrom >= fromWeek && !done.has(s.id))
 }
 
-export function proposeAdjustment(block: StoredTrainingBlock, pct: IntentPct, rules: MethodRule[], today: string): Proposal {
-  const painRecent = block.completions.some((c) => c.pain && dayNum(today) - dayNum(c.day) <= 14)
+export function proposeAdjustment(block: StoredTrainingBlock, pct: IntentPct, rules: MethodRule[], today: string, blocks: StoredTrainingBlock[] = [block]): Proposal {
+  const painRecent = painRecently([block, ...blocks], today)
   if (pct > 0 && painRecent) return { pct, changes: [], atLimit: 0, blocked: true }
   const byId = new Map(rules.map((r) => [r.rule_id, r]))
   const step = Math.abs(pct) / 10

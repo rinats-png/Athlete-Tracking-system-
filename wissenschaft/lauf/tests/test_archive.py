@@ -34,9 +34,16 @@ class Archivlauf(Basis):
         self.anfragen = []
         self.repo = Path(self.t.name) / "repo"          # ohne Verzeichnis der Referenzdatenbank
         original_beobachtete, original_suche = archive.beobachtete, archive.suche
+        original_verzeichnis = archive.verzeichnis
+
+        def verzeichnis_im_versuch():                   # nie das echte Verzeichnis: es wächst mit jeder Lieferung
+            with mock.patch.object(konfig, "repo", lambda: self.repo):
+                return original_verzeichnis()
+
         self.falsche_quellen()
         for x in (mock.patch.object(archive, "beobachtete", original_beobachtete),
                   mock.patch.object(archive, "suche", original_suche),
+                  mock.patch.object(archive, "verzeichnis", verzeichnis_im_versuch),
                   mock.patch.object(konfig, "beobachtet", lambda: {"publikationen": [], "datensaetze": [
                       {"art": "zenodo", "id": "1000001", "tests": ["grip_strength"]}]}),
                   mock.patch.object(Netz, "holen", lambda netz, url, params, *a, **k: self.antwort(url, params))):

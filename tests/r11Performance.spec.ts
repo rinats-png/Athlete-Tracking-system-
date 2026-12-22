@@ -3,6 +3,7 @@ import { blockFonts, offlineServer, stubSession } from './helpers'
 import { buildPerfData, PERF_END_DAY } from './perfData'
 import { bestE1rmInWorkout, blockCompare, e1rmHistory, exerciseSummary } from '../src/domain/training'
 import { cockpitSignals } from '../src/domain/cockpit'
+import { studentT975At } from '../src/domain/studentT'
 import { runInsights } from '../src/domain/insightEngine'
 import type { StoredData, StoredWorkout } from '../src/lib/store/localStore'
 import type { TrendPoint } from '../src/types/domain'
@@ -26,20 +27,29 @@ function e1rmHistoryVorher(workouts: StoredWorkout[], exerciseKey: string): Tren
 }
 function blockCompareVorher(workouts: StoredWorkout[], exerciseKey: string, endDay: string) {
   const days = (from: string, to: string) => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000)
-  const cur: number[] = []
-  const prev: number[] = []
+  const curDays = new Map<string, number>()
+  const prevDays = new Map<string, number>()
   for (const w of workouts) {
     const best = bestE1rmInWorkout(w, exerciseKey)
     if (best == null) continue
     const age = days(w.day, endDay)
     if (age < 0) continue
-    if (age < 28) cur.push(best)
-    else if (age < 56) prev.push(best)
+    const block = age < 28 ? curDays : age < 56 ? prevDays : null
+    block?.set(w.day, Math.max(best, block.get(w.day) ?? 0))
   }
-  if (cur.length < 2 || prev.length < 2) return { verdict: 'insufficient', deltaPercent: null, current: null, previous: null }
+  const cur = [...curDays.values()]
+  const prev = [...prevDays].sort(([a], [b]) => a.localeCompare(b)).map(([, v]) => v)
+  if (cur.length < 2 || prev.length < 4) return { verdict: 'insufficient', deltaPercent: null, current: null, previous: null }
   const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length
   const delta = (mean(cur) - mean(prev)) / mean(prev)
-  return { verdict: Math.abs(delta) < 0.01 ? 'unchanged' : delta > 0 ? 'up' : 'down', deltaPercent: delta * 100, current: mean(cur), previous: mean(prev) }
+  // Nachweisgrenze selbst gerechnet: grössere der beiden Streuungen, je Block höchstens vier Tage, mindestens 1/30.
+  const n = prev.length
+  const m = mean(prev)
+  const successive = Math.sqrt(prev.slice(1).reduce((a, v, i) => a + (v - prev[i]) ** 2, 0) / (2 * (n - 1)))
+  const plain = Math.sqrt(prev.reduce((a, v) => a + (v - m) ** 2, 0) / (n - 1))
+  const spread = Math.max(studentT975At((2 * (n - 1) ** 2) / (3 * n - 4)) * successive, studentT975At(n - 1) * plain)
+  const limit = Math.max(spread * Math.sqrt(1 / Math.min(cur.length, 4) + 1 / 4), m / 30)
+  return { verdict: Math.abs(mean(cur) - mean(prev)) <= limit * (1 + 1e-9) ? 'within_noise' : delta > 0 ? 'up' : 'down', deltaPercent: delta * 100, current: mean(cur), previous: mean(prev) }
 }
 
 test.describe('R11.7 Fachlogik bei grossen Beständen', () => {
@@ -67,7 +77,7 @@ test.describe('R11.7 Fachlogik bei grossen Beständen', () => {
       }
       return ms
     }
-    const cockpit = best(() => cockpitSignals(a.diary, a.workouts, a.cockpit, PERF_END_DAY))
+    const cockpit = best(() => cockpitSignals(a.diary, a.cockpit, PERF_END_DAY))
     const insights = best(() =>
       runInsights({ today: PERF_END_DAY, axes: [], results: a.results, assessments: a.assessments, profile: { sex: 'male', birthDate: a.profile.birthDate }, diary: a.diary, workouts: a.workouts, decisions: [], observations: [], meals: [], nutrition: a.nutrition, can: () => true }, []),
     )
