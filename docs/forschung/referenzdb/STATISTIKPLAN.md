@@ -292,3 +292,13 @@ Griffkraft Irland (`Handgrip_Avg`) ist das Mittel beider Hände. KYDON wertet je
 **12, 22.12.2026, Ergebnisse bekannt, aus der unabhängigen Prüfung der kleinen Gruppen.** Kein Wert, wenn die halbe Breite des 95-%-Intervalls über 15 % des Medians liegt
 (gerechnet mit den gerundeten Ausgabewerten). Massstab: Von den 60ern zu den 70ern sinkt der Median um rund 16 %; ein ungenauerer Wert könnte die Altersgruppe nicht mehr unterscheiden.
 Die Zahl 15 ist eine Setzung nach Kenntnis der Werte: Bei 12 % fielen 8 Gruppen weg, bei 20 % 2, so sind es 3. Angewandt auf alle Kraftdreikampf-Gruppen, die sonst übergeben würden.
+
+**13, 22.12.2026, vor der Rechnung, Befund der Nachrechnung bekannt** ([PRUEFUNG-KDK-KLEIN.md](PRUEFUNG-KDK-KLEIN.md)). Nur OpenPowerlifting.
+- **Vertauschte Namen.** Zwei Schreibweisen gelten innerhalb einer Gruppe als eine Person, wenn alles zutrifft: dieselben Namensteile in anderer Reihenfolge (Gross- und Kleinschreibung und die
+  Unterscheidungsnummer `#n` der Quelle bleiben ausser Acht), gleiches, vorhandenes Land der Person, mögliches gemeinsames Geburtsjahr (Wettkampfjahr minus Alter oder ein Jahr davor), Körpergewicht der
+  beiden gezählten Starts höchstens 10 % verschieden (grösseres durch kleineres). Es zählt der jüngste Start. Verglichen wird vom jüngsten zum ältesten Start; am selben Tag geht die höhere Last vor, bei gleicher Last die höhere Last je Körpergewicht.
+- Das ist ein Verdacht, kein Beweis: Einzelne verschiedene Personen können so zusammenfallen, andere doppelt bleiben. Im Zweifel gilt die kleinere Personenzahl. Danach werden Werte und Stufen neu gebildet.
+- **Gleiche Last am selben Tag mit zwei Körpergewichten:** Es zählt das kleinere Körpergewicht (bisher ungeregelt, so gerechnet).
+- **Grenze von 15 % (Nachtrag 12):** eine nachträgliche Setzung, gewählt nach Kenntnis der Werte. Sie gilt ab jetzt unverändert für jeden künftigen Datenstand, mit 2000 Ziehungen und festem Startwert (§5).
+  Sie unterscheidet Altersgruppen nicht zuverlässig. Pflicht für jede Anzeige ist deshalb: Innerhalb des Intervalls heisst es «im Bereich der Mitte».
+- **Herkunft:** Jede Gruppe mit 30 bis 119 Personen nennt die ein oder zwei häufigsten Länder des Wettkampforts mit eigener Zahl, das zweite ab 10 von 100. Keine Sammelspannen mehr.
