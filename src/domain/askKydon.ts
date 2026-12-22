@@ -4,6 +4,7 @@ import { overdueTests, type ReminderSettings } from '@/domain/reminders'
 import { athleteToday, dataConfidence, recentChanges, type ConfidenceLevel } from '@/domain/performanceView'
 import { getTest } from '@/data/testCatalog'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
+import { comparableByProtocol } from '@/domain/protocolRevision'
 
 /**
  * Fragen an KYDON (Produktdoktrin §30, §31): feste Fragen, deterministische
@@ -68,7 +69,7 @@ export function askableTests(results: StoredResult[]): string[] {
 }
 
 function series(results: StoredResult[], slug: string): StoredResult[] {
-  return results.filter((r) => r.testSlug === slug && r.score != null).sort((a, b) => a.performedAt.localeCompare(b.performedAt))
+  return comparableByProtocol(results).filter((r) => r.testSlug === slug && r.score != null).sort((a, b) => a.performedAt.localeCompare(b.performedAt))
 }
 
 export function answer(question: QuestionKey, input: AskInput, asOf: Date = new Date()): Answer {

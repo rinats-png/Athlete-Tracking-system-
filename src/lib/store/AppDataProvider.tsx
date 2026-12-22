@@ -82,6 +82,7 @@ import type {
   ValidatedContext,
   ProtocolInfo,
 } from './schema'
+import { revisedVersionOf } from '@/domain/protocolRevision'
 
 /** Leere Messbedingungen — nichts erfasst heisst nicht «unbekannt geraten». */
 const EMPTY_CONTEXT: ValidatedContext = {
@@ -759,7 +760,12 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         attempts,
         attemptSelection,
         context: { ...EMPTY_CONTEXT, ...measurementContext },
-        protocol: { ...EMPTY_PROTOCOL, ...protocol },
+        // `version: null` ausdrücklich (CSV-Import): Anleitung unbekannt.
+        protocol: {
+          ...EMPTY_PROTOCOL,
+          ...protocol,
+          version: protocol?.version === null ? null : (revisedVersionOf(testSlug) ?? protocol?.version ?? null),
+        },
         notes,
         // Ein Beleg kommt nach dem Eintragen dazu, nicht währenddessen: die
         // Zahl ist der Zweck, das Bild ist die Absicherung.
@@ -1335,7 +1341,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
             attempts: [],
             attemptSelection: null,
             context: { ...EMPTY_CONTEXT, ...(conditions ?? {}) },
-            protocol: EMPTY_PROTOCOL,
+            protocol: { ...EMPTY_PROTOCOL, version: revisedVersionOf(testSlug) },
             notes: undefined,
             photo: null,
             deriveVersion: DERIVE_VERSION,
@@ -1399,7 +1405,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           attempts: res.attempts,
           attemptSelection: 'best',
           context: { ...EMPTY_CONTEXT, ...(conditions ?? {}) },
-          protocol: { ...EMPTY_PROTOCOL, invalidAttempts: res.invalidIndexes.map((index) => ({ index, reason: '' })) },
+          protocol: { ...EMPTY_PROTOCOL, version: revisedVersionOf(testSlug), invalidAttempts: res.invalidIndexes.map((index) => ({ index, reason: '' })) },
           notes: undefined,
           photo: null,
           deriveVersion: DERIVE_VERSION,

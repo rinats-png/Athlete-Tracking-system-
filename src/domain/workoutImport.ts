@@ -1,6 +1,7 @@
 import { EXERCISES } from '@/data/exercises'
 import { EXERCISE_ALIASES } from '@/data/exerciseAliases'
 import { parseCsv } from '@/lib/csvImport'
+import { MAX_SET_REPS } from '@/domain/setLog'
 import type { StoredWorkout } from '@/lib/store/localStore'
 
 /**
@@ -26,8 +27,9 @@ import type { StoredWorkout } from '@/lib/store/localStore'
  * den e1RM (`domain/training.ts`).
  *
  * Grenzen wie im Schema: höchstens 20 Übungen je Einheit, 20 Sätze je Übung,
- * Gewicht bis 1000 kg, 1 bis 100 Wiederholungen, RIR 0 bis 5. Was darüber
- * liegt, wird gekürzt und gezählt, nicht still verworfen.
+ * Gewicht bis 1000 kg, 1 bis 300 Wiederholungen, RIR 0 bis 5. Überzählige
+ * Sätze und Übungen werden gekürzt und gezählt, Sätze mit unmöglichen Werten
+ * als ungültig gezählt, nie still verworfen. Ein leeres Gewicht bleibt leer.
  *
  * Vorbild für Spalten und Formate: GymCoach (MIT), lib/import/{strong,hevy}-csv.ts.
  */
@@ -121,7 +123,7 @@ interface Row {
   title: string
   exercise: string
   order: number
-  weightKg: number
+  weightKg: number | null
   reps: number | null
   durationS: number | null
   distanceM: number | null
@@ -185,7 +187,7 @@ export function parseWorkoutExport(text: string): WorkoutImportReport | null {
       const kind = orderRaw === 'W' ? 'warmup' : orderRaw === 'D' ? 'drop' : undefined
       const lbs = header.includes('lb') || (col.unit >= 0 && /^lbs?$/i.test((r[col.unit] ?? '').trim()))
       if (lbs) fromPounds = true
-      const w = num(r[col.weight]) ?? 0
+      const w = num(r[col.weight])
       const rpe = col.rpe >= 0 ? num(r[col.rpe]) : null
       rows.push({
         day: when.day,
@@ -193,7 +195,7 @@ export function parseWorkoutExport(text: string): WorkoutImportReport | null {
         title: (r[col.title] ?? '').trim(),
         exercise,
         order: num(orderRaw) ?? 0,
-        weightKg: lbs ? w * LB : w,
+        weightKg: w != null && lbs ? w * LB : w,
         reps: num(r[col.reps]),
         durationS: col.seconds >= 0 ? num(r[col.seconds]) : null,
         distanceM: null,
@@ -236,7 +238,7 @@ export function parseWorkoutExport(text: string): WorkoutImportReport | null {
         title: (r[col.title] ?? '').trim(),
         exercise,
         order: num(r[col.order]) ?? 0,
-        weightKg: kg ?? (lb != null ? lb * LB : 0),
+        weightKg: kg ?? (lb != null ? lb * LB : null),
         reps: num(r[col.reps]),
         durationS: col.seconds >= 0 ? num(r[col.seconds]) : null,
         distanceM: col.km >= 0 && num(r[col.km]) != null ? (num(r[col.km]) as number) * 1000 : col.miles >= 0 && num(r[col.miles]) != null ? (num(r[col.miles]) as number) * 1609.344 : null,
@@ -257,7 +259,7 @@ export function parseWorkoutExport(text: string): WorkoutImportReport | null {
       skippedNoReps++
       continue
     }
-    if ((row.reps != null && row.reps > 300) || row.weightKg < 0 || row.weightKg > 1000) {
+    if ((row.reps != null && row.reps > MAX_SET_REPS) || (row.weightKg != null && (row.weightKg < 0 || row.weightKg > 1000))) {
       skippedInvalid++
       continue
     }
@@ -292,7 +294,7 @@ export function parseWorkoutExport(text: string): WorkoutImportReport | null {
           setCount++
           return {
             id: `${id}:${i}:${j}`,
-            weightKg: Math.round(s.weightKg * 100) / 100,
+            weightKg: s.weightKg == null ? null : Math.round(s.weightKg * 100) / 100,
             reps: s.reps != null && s.reps >= 1 ? Math.round(s.reps) : null,
             // Zeit und Strecke nur bei Sätzen ohne Wiederholungen; beide, wenn beide da sind (Laufband: 1,2 mi in 600 s).
             ...(!(s.reps != null && s.reps >= 1) && s.durationS != null && s.durationS >= 1 && s.durationS <= 36000 ? { durationS: Math.round(s.durationS) } : {}),

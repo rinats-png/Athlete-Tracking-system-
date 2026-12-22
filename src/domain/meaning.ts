@@ -12,6 +12,7 @@ import { formatDuration, formatNumber } from '@/lib/format'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { AppLocale } from '@/i18n/locales'
 import { pick } from '@/i18n/pick'
+import { isOutdatedProtocol } from '@/domain/protocolRevision'
 
 /**
  * Was ein Messwert bedeutet — in Sätzen statt in Fachbegriffen.
@@ -115,6 +116,8 @@ export type Reclassification = 'recalculated' | 'withdrawn' | null
  * (Altbestand) lässt sich nichts sagen — dann kein Hinweis.
  */
 export function reclassification(result: StoredResult, context: RatingContext): Reclassification {
+  // Frühere Anleitung: das sagt der Protokollhinweis, keine «zurückgezogene Regel».
+  if (isOutdatedProtocol(result)) return null
   const status = referenceStampStatus(result, context)
   return status === 'current' ? null : status
 }

@@ -1008,7 +1008,8 @@
     "withinNoise": "within your {{error}} % variation",
     "noVerdict": "no statement – measurement error not yet known",
     "deviceOnly": "only measurements on {{device}}",
-    "otherDevice": "different device – not comparable"
+    "otherDevice": "different device – not comparable",
+    "otherProtocol": "Different instructions – not comparable"
   },
   "result": {
     "modelPercentile": "Model estimate from mean and standard deviation",
@@ -5278,7 +5279,9 @@
       "optional": "optional",
       "note": "Note – how did it go?",
       "less": "{{field}} less",
-      "more": "{{field}} more"
+      "more": "{{field}} more",
+      "invalid": "{{field}}: whole numbers from {{min}} to {{max}} only.",
+      "invalidDistance": "{{field}}: {{min}} to {{max}} km only."
     }
   },
   "ownAdapt": {

@@ -1,5 +1,5 @@
 import i18n from 'i18next'
-import { forgottenAssumedPlanned, type ActiveWorkout } from '@/domain/activeWorkout'
+import { forgottenAssumedPlanned, lastActivity, type ActiveWorkout } from '@/domain/activeWorkout'
 import { forgottenWorkout, setsOf } from '@/domain/forgottenWorkout'
 import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
 import { loadExtra } from '@/i18n'
@@ -20,15 +20,17 @@ export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWor
   if (!cur || cur.startedAt !== w.startedAt || cur.path !== w.path) return
   await loadExtra()
   const now = new Date()
-  const entry = forgottenWorkout(cur, {
+  // Ruht darunter eine Plan-Einheit, trägt sie die Sätze: ein Eintrag bis zur letzten Aktivität.
+  const unit = cur.parent ? { ...cur.parent, lastActiveAt: lastActivity(cur) } : cur
+  const entry = forgottenWorkout(unit, {
     id: newId(),
     now: now.toISOString(),
     newId,
     legacyOf: (id) => REGISTRY_TO_LEGACY[id],
     note: i18n.t('workout.forgotten.note'),
-    notePlanned: i18n.t('workout.forgotten.notePlanned', { min: cur.plannedMin ?? 0 }),
+    notePlanned: i18n.t('workout.forgotten.notePlanned', { min: unit.plannedMin ?? 0 }),
   })
   if (entry) saveWorkout(entry, { rpeNotRecorded: true, origin: cur })
   writeActiveWorkout(null)
-  if (entry) writeAutoSaved({ title: cur.title, minutes: entry.durationMin ?? 0, sets: setsOf(cur.data).length, planned: forgottenAssumedPlanned(cur, now.getTime()) })
+  if (entry) writeAutoSaved({ title: unit.title, minutes: entry.durationMin ?? 0, sets: setsOf(unit.data).length, planned: forgottenAssumedPlanned(unit, now.getTime()) })
 }

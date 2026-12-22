@@ -1,6 +1,7 @@
 import { getTest } from '@/data/testCatalog'
 import type { StoredResult } from '@/lib/store/localStore'
 import { sameDevice } from '@/domain/reactionTime'
+import { comparableByProtocol, sameProtocolAs } from '@/domain/protocolRevision'
 
 /**
  * Ist eine Veränderung echt — oder Rauschen?
@@ -153,6 +154,7 @@ export function comparableDevice(results: StoredResult[], testSlug: string): str
  * Trennung (Messung ohne Geräteangabe, wie vor der Geräteangabe).
  */
 export function comparableResults(results: StoredResult[], testSlug: string, device?: string | null): StoredResult[] {
+  results = comparableByProtocol(results)
   const on = device === undefined ? comparableDevice(results, testSlug) : (device ?? '').trim() || null
   const split = on != null && getTest(testSlug)?.deviceBound === 'critical'
   return results
@@ -190,6 +192,8 @@ export function typicalErrorOfSeries(values: number[]): number | null {
  */
 export function changeReport(results: StoredResult[], result: StoredResult): ChangeReport {
   const test = getTest(result.testSlug)
+  // Berichtigte Anleitung: nur Messungen nach derselben Anleitung wie diese.
+  results = sameProtocolAs(results, result)
   // Gerätegebundene Tests (`deviceBound: 'critical'`, z. B. Reaktionszeit am
   // Bildschirm): verglichen wird nur mit Messungen auf demselben Gerät
   // (`context.equipment`), und auch der Messfehler stammt nur von dort. Ein

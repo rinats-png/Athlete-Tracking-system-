@@ -9,6 +9,7 @@ import { vo2maxFromBeepTest } from '../src/lib/metrics/endurance'
 import { emptyData } from '../src/lib/store/schema'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { openGuest } from './helpers'
+import { revisedVersionOf } from '../src/domain/protocolRevision'
 
 /** Das Alter einer Messung ist das Alter am Messdatum — auf jeder Oberfläche. Fiktive Daten. */
 
@@ -49,7 +50,8 @@ test.describe('Fachregel', () => {
       const announced = new Set(matchingReferences(REFERENCES, person, day))
       const result = {
         id: 'r', testSlug: 'special_judo_fitness_test', performedAt: `${day}T12:00:00.000Z`, values: {},
-        metrics: { sjft_index: 12, totalThrows: 27 }, score: 12, ageYears: null, sex: 'male',
+        metrics: { sjft_index: 12, totalThrows: 27 }, score: 12,
+        protocol: { version: revisedVersionOf('special_judo_fitness_test') }, ageYears: null, sex: 'male',
       } as unknown as StoredResult
       const selected = selectForResult(result, person).all
       expect(selected.length, day).toBeGreaterThan(0)

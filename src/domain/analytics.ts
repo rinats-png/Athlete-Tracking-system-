@@ -8,6 +8,7 @@ import { comparableDevice, comparableResults, judgeChange, typicalErrorPercent, 
 import { sameDevice } from '@/domain/reactionTime'
 import type { PerformanceDimension } from '@/types/domain'
 import type { StoredAssessment, AthleteData, StoredResult } from '@/lib/store/localStore'
+import { isOutdatedProtocol } from '@/domain/protocolRevision'
 
 /**
  * Auswertung über die Zeit.
@@ -220,6 +221,8 @@ export interface AssessmentComparisonRow {
   onlyIn: 'before' | 'after' | null
   /** Gerätegebundener Test auf zwei verschiedenen Geräten gemessen — nicht vergleichbar. */
   otherDevice: boolean
+  /** Vor und nach einer Berichtigung der Anleitung gemessen — nicht vergleichbar. */
+  otherProtocol: boolean
   /** Eigener Messfehler (change.ts), am Gerät der späteren Messung; null = unbekannt. */
   typicalErrorPercent: number | null
   /** Urteil gegen den Messfehler; null ohne Veränderung. */
@@ -254,8 +257,10 @@ export function compareAssessments(
       const devA = (a?.context?.equipment ?? '').trim()
       const otherDevice = critical && b != null && a != null && (devA !== '' || devB !== '') && !sameDevice(devB, devA)
 
+      const otherProtocol = b != null && a != null && isOutdatedProtocol(a) !== isOutdatedProtocol(b)
+
       let changePercent: number | null = null
-      if (test && !otherDevice && b?.score != null && a?.score != null && b.score !== 0) {
+      if (test && !otherDevice && !otherProtocol && b?.score != null && a?.score != null && b.score !== 0) {
         const raw = ((a.score - b.score) / Math.abs(b.score)) * 100
         changePercent = Math.round((test.direction === 'lower_is_better' ? -raw : raw) * 10) / 10
       }
@@ -268,6 +273,7 @@ export function compareAssessments(
         changePercent,
         onlyIn: b && !a ? 'before' : a && !b ? 'after' : null,
         otherDevice,
+        otherProtocol,
         typicalErrorPercent: typical,
         verdict: changePercent == null ? null : judgeChange(changePercent, typical).verdict,
       }

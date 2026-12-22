@@ -69,6 +69,8 @@ export interface TestSummary {
   /** Veränderung gegenüber dem vorherigen Ergebnis desselben Tests, in Prozent. */
   deltaPercent: number | null
   isPersonalBest: boolean
+  /** Nach einer früheren Anleitung gemessen. */
+  outdatedProtocol?: boolean
   rpe: number | null
   /** Abgeleitete Werte, z. B. { one_rm_kg: 165, relative_strength_bw: 1.94 } */
   derived: Record<string, { value: number; unit: string | null }>
