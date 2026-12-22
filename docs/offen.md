@@ -106,7 +106,7 @@ Wortlaut: `docs/masterauftraege/04-NACHSTEUERUNG-1600.md`. Aufteilung: `docs/spr
 
 | Offen | Wartet auf |
 |---|---|
-| Nachtrag auf `cloud/r-daten-bewegung-2` (Übungsquellen, Altersstufe der Sportstudierenden, `pruefe.py` mit 35 Negativproben) gegenlesen | Sitzung Wissenschaft |
+| Nachtrag auf `cloud/r-daten-bewegung-2` (Übungsquellen, Altersstufe der Sportstudierenden, `pruefe.py` mit 54 Negativproben; unabhängig geprüft, Befunde behoben) gegenlesen | Sitzung Wissenschaft |
 
 ## Stand 22.12. — Gegenprüfung der Referenzdatenbank (Zweig `cloud/s-wissenschaft-ad`)
 
@@ -141,7 +141,7 @@ nichts eingebaut. Nach den Mindestgrössen des Betreibers zeigbar ([Tabelle](for
 | Griffkraft ab 55 Jahren (Taiwan, 3332 Personen): Die Quelle druckt weder Einheit noch Gerät. Klären könnten das nur die Autoren | Betreiber (Kontaktaufnahme) |
 | CMJ von 183 boxenden Jugendlichen: Orientierung nur für 15- und 16-Jährige, weil die Quelle keine Altersgrenzen druckt | Einbau, Sitzung Referenzen |
 | «Knie zur Wand» in cm als neue Messgrösse? Geprüfte Werte von 693 Basketball-Jugendlichen liegen bereit | Koordination, danach Betreiber |
-| 56 Übungsvorschläge ([Übersicht](forschung/referenzdb/uebungen/README.md)): 50 Entwürfe mit Quelle für die Ausführung (15 davon nur teilweise), 6 erst nach Prüfung durch einen Judo- oder Ringertrainer | Fachprüfung |
+| 56 Übungsvorschläge ([Übersicht](forschung/referenzdb/uebungen/README.md)): 50 Entwürfe mit Quelle für die Ausführung (17 davon nur teilweise), 6 erst nach Prüfung durch einen Judo- oder Ringertrainer | Fachprüfung |
 | Vor dem Einbau dieser Übungen: Warntexte in 8 Sprachen, Namen der neuen Geräte, Platz für Hinweise (auch Schwangerschaft), Aufsicht und Alter | Sitzung App |
 | Von Hand abrufen: 10.1016/j.msksp.2026.103525 (Knie zur Wand, 899 Erwachsene) und 10.5061/dryad.8qb118r (Kinder, Sit-and-Reach) | Betreiber |
 | Geprüfte Gruppen einbauen; das Feld `publiziert_zeigen` ist mit dem Einbauplan abgestimmt. Y-Balance-Kader: Die Quelle nennt keine Altersgrenzen, nach dem Einbauplan also Quartile ohne Stufe | Sitzung Referenzen, nach Gegenprüfung |

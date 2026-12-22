@@ -4,7 +4,7 @@
 
 | `stand` | Zahl | Bedeutung |
 |---|---|---|
-| `entwurf` | 50 | Text steht, die Ausführung ist in einer lesbaren, von Menschen geschriebenen Quelle ganz (35) oder teilweise (15) beschrieben (`ausfuehrung`). Das ist kein wissenschaftlicher Beleg für eine Wirkung |
+| `entwurf` | 50 | Text steht, die Ausführung ist in einer lesbaren, von Menschen geschriebenen Quelle ganz (33) oder teilweise (17) beschrieben (`ausfuehrung`). Das ist kein wissenschaftlicher Beleg für eine Wirkung |
 | `quelle_fehlt` | 0 | Text steht, aber keine lesbare Quelle beschreibt die Ausführung ausreichend |
 | `erst_nach_fachperson` | 6 | Nage-komi, drei Fallübungen, Granby-Rolle, Kopfgeschirr: nicht einbauen, bevor ein Judo- oder Ringertrainer sie geprüft hat und die App Aufsicht und Alter abbilden kann |
 

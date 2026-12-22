@@ -55,7 +55,7 @@
     "belegt": "teilweise",
     "quelle": "Judo-Studie 10.3389/fphys.2020.00931 (CC BY)",
     "url": "https://doi.org/10.3389/fphys.2020.00931",
-    "bemerkung": "Wiederholter Technikeingang ohne Wurf mit einem stehenden Partner. Gleichgewichtsbruch, Haltung und Nachgeben des Partners sind eigene Ergänzung"
+    "bemerkung": "Wiederholter Technikeingang ohne Wurf mit einem stehenden Partner. Gleichgewichtsbruch, Griffabsprache, Haltung und Nachgeben des Partners sind eigene Ergänzung"
    },
    "hinweise": [
     {
@@ -397,7 +397,7 @@
    "uebernahmepruefung": "kein Verdacht",
    "stand": "entwurf",
    "ausfuehrung": {
-    "belegt": "ja",
+    "belegt": "teilweise",
     "quelle": "Studie 10.3390/sports13120433 (CC BY)",
     "url": "https://doi.org/10.3390/sports13120433",
     "bemerkung": "Obergriff, Daumen um die Stange, Einstieg von einem stabilen Kasten, Ellenbogen gestreckt. Freie Griffart, ruhiger Körper und Abstieg vor dem Aufgehen des Griffs sind eigene Ergänzung"
@@ -548,7 +548,7 @@
     "belegt": "teilweise",
     "quelle": "Wikipedia «Sprawl (grappling)» (CC BY-SA, nur Verweis)",
     "url": "https://en.wikipedia.org/wiki/Sprawl_(grappling)",
-    "bemerkung": "Beine nach hinten, Hüfte strecken, Knie vom Boden fernhalten, dort als Abwehr gegen einen Partner. Die Form ohne Partner und die Hände am Boden sind eigene Ergänzung"
+    "bemerkung": "Beine nach hinten, Hüfte strecken, Knie vom Boden fernhalten, dort als Abwehr gegen einen Partner. Die Form ohne Partner die Hände am Boden und die Rückkehr in die Ausgangsstellung sind eigene Ergänzung"
    },
    "hinweise": [
     {
@@ -609,7 +609,7 @@
     "belegt": "teilweise",
     "quelle": "US-Heereshandbuch FM 3-25.150 «Combatives» (freigegeben, nur Verweis)",
     "url": "https://archive.org/details/fm-3-25.150-combatives",
-    "bemerkung": "§ 3-5c, Abb. 3-11 bis 3-15: auf die Seite drehen und die Hüfte wegbewegen, dort gegen einen Partner. Das Wandern über die Matte ohne Partner ist eigene Ergänzung"
+    "bemerkung": "§ 3-5c, Abb. 3-11 bis 3-15: auf die Seite drehen und die Hüfte wegbewegen, dort gegen einen Partner. Das aufgestellte Bein (dort liegt eines flach), das Drehen auf die Schulter, das Abdrücken mit dem Fuss und das Wandern über die Matte ohne Partner sind eigene Ergänzung"
    },
    "hinweise": [
     {
@@ -725,7 +725,7 @@
    ],
    "transferDefault": "RELATED",
    "hauptmuskel": "Ganzkörper",
-   "beschreibung": "Aus dem Sitz auf eine Hand und den Gegenfuß stützen, die Hüfte anheben und das freie Bein nach hinten durchziehen. Im Stand bleibt eine Hand schützend vorn.",
+   "beschreibung": "Aus dem Sitz auf eine Hand und den Gegenfuß stützen, die Hüfte anheben und das freie Bein nach hinten durchziehen. Im Stand sind beide Hände schützend vorn.",
    "errors": "Kopf sinkt nach vorn; beide Füße vor dem Körper; Stützhand zu nah an der Hüfte.",
    "aufsicht": {
     "noetig": false,
@@ -1408,7 +1408,7 @@
     "belegt": "teilweise",
     "quelle": "US-Heereshandbuch FM 3-25.150 «Combatives» (freigegeben, nur Verweis)",
     "url": "https://archive.org/details/fm-3-25.150-combatives",
-    "bemerkung": "§ 5-6, Abb. 5-32, und § 5-7: Höhe durch Beugen beider Knie senken, tiefer Schritt zum Gegner. Das Knie auf der Matte und das Nachziehen des hinteren Beins sind eigene Ergänzung"
+    "bemerkung": "§ 5-6, Abb. 5-32, und § 5-7: Höhe durch Beugen beider Knie senken, tiefer Schritt zum Gegner. Vorderer Fuss, Knie auf der Matte, Nachziehen des hinteren Beins, aufrechter Oberkörper und Blick sind eigene Ergänzung"
    },
    "hinweise": [
     {
@@ -1472,7 +1472,7 @@
     "belegt": "teilweise",
     "quelle": "Welker, «The Wrestling Drill Book», Auszug bei Coaches Insider (alle Rechte vorbehalten, nur Verweis)",
     "url": "https://coachesinsider.com/wrestling/wresting-endurance-drills-article/",
-    "bemerkung": "Brust an Brust, ein Arm oben, einer unten; beide arbeiten um den Unterhakgriff, ohne Wurf. Der gleichmässige Wechsel und die Kopfhaltung sind eigene Ergänzung"
+    "bemerkung": "Brust an Brust, ein Arm oben, einer unten; beide arbeiten um den Unterhakgriff, ohne Wurf. Der gleichmässige Wechsel, die vereinbarte Gegenwehr und die Kopfhaltung sind eigene Ergänzung"
    },
    "hinweise": [
     {
@@ -1541,7 +1541,7 @@
     "belegt": "teilweise",
     "quelle": "Judo-Studie 10.3758/s13428-025-02803-2 (CC BY)",
     "url": "https://doi.org/10.3758/s13428-025-02803-2",
-    "bemerkung": "Beide suchen den Griff an der Jacke und vermeiden, gegriffen zu werden; dort endet der Durchgang mit dem ersten festen Griff. Das Lösen des Griffs ist eigene Ergänzung"
+    "bemerkung": "Beide suchen den Griff an der Jacke und vermeiden, gegriffen zu werden; dort endet der Durchgang mit dem ersten festen Griff. Das Lösen des Griffs und die Absprache von Ziel und Abbruchsignal sind eigene Ergänzung"
    },
    "hinweise": [
     {
@@ -1660,7 +1660,7 @@
    ],
    "transferDefault": "RELATED",
    "hauptmuskel": "Ganzkörper",
-   "beschreibung": "Schläge gegen einen hängenden oder stehenden Boxsack, mit Bandagen und Handschuhen. Das Handgelenk bleibt beim Treffen gerade. Nach jeder Kombination in die Deckung zurückkehren und den Abstand neu einstellen.",
+   "beschreibung": "Schläge gegen einen hängenden oder stehenden Boxsack, mit Bandagen und Handschuhen. Das Handgelenk bleibt beim Treffen gerade. Nach jedem Schlag in die Deckung zurückkehren und den Abstand neu einstellen.",
    "errors": "Abgeknicktes Handgelenk; den Sack schieben statt treffen; Deckung bleibt unten.",
    "aufsicht": {
     "noetig": false,
@@ -1682,7 +1682,7 @@
     "belegt": "teilweise",
     "quelle": "Legends Boxing, Beitrag eines Trainers (alle Rechte vorbehalten, nur Verweis)",
     "url": "https://legendsboxing.com/blog/heavy-bag-technique-drills-tips",
-    "bemerkung": "Bandagen und Handschuhe, gerades Handgelenk beim Treffen, nicht schieben, zurück in die Deckung, Abstand über die Beinarbeit. Praxisquelle eines Anbieters"
+    "bemerkung": "Bandagen und Handschuhe, gerades Handgelenk beim Treffen, nicht schieben, zurück in die Deckung, Abstand über die Beinarbeit. Hängender oder stehender Sack ist eigene Ergänzung. Praxisquelle eines Anbieters"
    },
    "hinweise": [
     {
@@ -1739,7 +1739,7 @@
    ],
    "transferDefault": "RELATED",
    "hauptmuskel": "Ganzkörper",
-   "beschreibung": "Ein Partner hält Pratzen und zeigt Ziele an, der andere reagiert mit Schlägen darauf. Kombinationen und Signale vorher absprechen. Der Haltende nimmt die Treffer mit gebeugten Armen nah am Körper an.",
+   "beschreibung": "Ein Partner hält Pratzen und zeigt Ziele an, der andere reagiert mit Schlägen darauf. Kombinationen und Signale vorher absprechen. Der Haltende führt die Pratze dem Schlag kontrolliert entgegen, statt sie nur hinzuhalten.",
    "errors": "Pratzen dem Schlag mit Wucht entgegenschlagen; Ziele zu weit außen halten; Deckung vergessen.",
    "aufsicht": {
     "noetig": false,
@@ -1759,7 +1759,7 @@
     "belegt": "teilweise",
     "quelle": "Wikipedia «Focus mitt» (CC BY-SA, nur Verweis)",
     "url": "https://en.wikipedia.org/wiki/Focus_mitt",
-    "bemerkung": "Der Haltende sagt Kombinationen an und führt die Pratzen. Armhaltung beim Annehmen der Treffer ist eigene Ergänzung"
+    "bemerkung": "Der Haltende sagt Kombinationen an und führt die Pratzen. Er führt sie dem Schlag entgegen, um Verletzungen vorzubeugen. Das Absprechen vorher ist eigene Ergänzung"
    },
    "hinweise": [
     {
@@ -2751,7 +2751,7 @@
    ],
    "transferDefault": "GENERAL",
    "hauptmuskel": "untere und mittlere Trapezmuskeln",
-   "beschreibung": "In Bauchlage die Arme knapp vom Boden heben: zuerst schräg nach oben (Y), dann seitlich (T), dann mit gebeugten Ellenbogen am Körper (W). Der Blick geht zum Boden, der Nacken bleibt lang.",
+   "beschreibung": "In Bauchlage die Arme knapp vom Boden heben: zuerst schräg nach oben (Y), dann seitlich (T), dann mit gebeugten Ellenbogen am Körper (W). Der Kopf bleibt in einer Linie mit der Brustwirbelsäule.",
    "errors": "Brustkorb hebt mit ab; Arme werden hochgeworfen; Buchstaben gehen ohne Pause ineinander über.",
    "aufsicht": {
     "noetig": false,
@@ -2864,7 +2864,7 @@
     "belegt": "teilweise",
     "quelle": "University of Sussex, Übungsblatt «Wall Slides (facing wall)» (nur Verweis)",
     "url": "https://www.sussex.ac.uk/sport/documents/wall-slides-(facing-wall).pdf",
-    "bemerkung": "Gesicht zur Wand, Unterarme liegen an und gleiten hoch, dort nur etwa 10 cm. Ein grösserer Weg ist eigene Ergänzung"
+    "bemerkung": "Gesicht zur Wand, Unterarme liegen an und gleiten hoch, dort nur etwa 10 cm. Der grössere Weg, der leichte Druck und das langsame Tempo sind eigene Ergänzung"
    },
    "hinweise": [],
    "einarbeitung": "2026-12-22",
@@ -3846,10 +3846,10 @@
    "uebernahmepruefung": "kein Verdacht",
    "stand": "entwurf",
    "ausfuehrung": {
-    "belegt": "ja",
+    "belegt": "teilweise",
     "quelle": "Britischer Gesundheitsdienst: Übungsseite (Drehen, Seitneigen) und Merkblatt North Cheshire and Mersey (Beugen, Strecken); nur Verweis",
     "url": "https://www.nhs.uk/live-well/exercise/strength-and-flexibility-exercises/flexibility-exercises/",
-    "bemerkung": "Je eine Richtung im Sitzen, nur so weit wie angenehm. Beugen und Strecken im Merkblatt mit eingezogenem Kinn; es richtet sich an angeleitete Patienten: https://northcheshireandmersey.nhs.uk/media/emlfdohl/neck-range-of-motion-exercises-patient-advice-sheet.pdf"
+    "bemerkung": "Der Abbruch bei Schwindel oder Kribbeln ist eigene Ergänzung; das Merkblatt nennt nur Unwohlsein und deutliche Schmerzen. Je eine Richtung im Sitzen, nur so weit wie angenehm. Beugen und Strecken im Merkblatt mit eingezogenem Kinn; es richtet sich an angeleitete Patienten: https://northcheshireandmersey.nhs.uk/media/emlfdohl/neck-range-of-motion-exercises-patient-advice-sheet.pdf"
    },
    "hinweise": [
     {

@@ -49,6 +49,18 @@ def pruefe_eintrag(e):
 
 
 def pruefe_gruppe(ort, g, art, tests, gesperrt=False):
+    for feld in ('test', 'kennzahl', 'einheit', 'geschlecht', 'passung', 'besser', 'n_art', 'hausvorschlag', 'publiziert_zeigen'):
+        if not isinstance(g.get(feld), (str, type(None))):
+            yield f'{ort}: {feld} ist kein Text'
+            return
+    if not isinstance(g.get('merkmale') or {}, dict):
+        yield f'{ort}: merkmale ist kein Objekt'
+        return
+    b = g.get('bedingungen') or []
+    if not isinstance(b, list) or not all(isinstance(x, str) and x.strip() for x in b):
+        yield f'{ort}: bedingungen ist keine Liste von Sätzen'
+    if art != 'publiziert' and 'publiziert_zeigen' in g:
+        yield f'{ort}: publiziert_zeigen nur bei publizierten Werten'
     n = g.get('n')
     if type(n) is not int or n < 1:
         yield f'{ort}: n fehlt'
@@ -82,6 +94,8 @@ def pruefe_gruppe(ort, g, art, tests, gesperrt=False):
             yield f'{ort}: zeigen_alter verdreht'
         elif (von is not None and (z[0] is None or z[0] < von)) or (bis is not None and (z[1] is None or z[1] > bis)):
             yield f'{ort}: zeigen_alter ausserhalb der Gruppe'
+        elif None in z and von is None and bis is None:
+            yield f'{ort}: ohne Altersgrenzen der Quelle braucht zeigen_alter beide Grenzen'
     for mitte, (unten, oben) in [(g.get(p), i) for p, i in (g.get('ki95') or {}).items() if i] + [
             (o.get('median'), o['ki95']) for o in [g.get('orientierung') or {}] if o.get('ki95')]:
         if mitte is not None and not unten <= mitte <= oben:
@@ -95,7 +109,7 @@ def pruefe_gruppe(ort, g, art, tests, gesperrt=False):
         for p, _ in kurve:
             if n < MINDEST[p]:
                 yield f'{ort}: {p} bei n = {n} unter der Mindestzahl'
-            if p not in (g.get('ki95') or {}):
+            if not (g.get('ki95') or {}).get(p):
                 yield f'{ort}: Intervall zu {p} fehlt'
     elif not g.get('fundstelle'):
         yield f'{ort}: Fundstelle fehlt'
@@ -121,7 +135,7 @@ def pruefe_gruppe(ort, g, art, tests, gesperrt=False):
             yield f'{ort}: zurückgehaltene Gruppe darf nichts zeigen'
         if g.get('passung') == 'nicht':
             yield f'{ort}: unpassender Test darf nichts zeigen'
-        if art == 'publiziert' and von is None and bis is None and 'zeigen_alter' not in g and not (g.get('merkmale') or {}).get('alter_mittel_sd'):
+        if art == 'publiziert' and von is None and bis is None and 'zeigen_alter' not in g and not re.fullmatch(r'\d+(\.\d+)? ± \d+(\.\d+)?', str((g.get('merkmale') or {}).get('alter_mittel_sd'))):
             yield f'{ort}: gezeigte Gruppe ohne Altersgrenze, zeigen_alter oder gedrucktes mittleres Alter'
     noetig = {'median': ['p50'], 'quartile': PERZENTILE[2:5], 'p10p90': PERZENTILE[1:6], 'p5p95': PERZENTILE}.get(zeigen, [])
     if any(g.get(p) is None for p in noetig):
@@ -143,63 +157,92 @@ def schluessel(w, g):
 
 
 def doppelte(ort, w):
-    """Dieselbe Gruppe zweimal in einer Datei, auch wenn sich nur Zahlen oder Personenzahl unterscheiden."""
-    gesehen = set()
+    """Dieselbe Gruppe zweimal in einer Datei, auch mit anderen Zahlen, Bedingungen oder überlappendem Alter."""
+    if not w['gruppen']:
+        yield f'{ort}: keine Gruppen'
+    gesehen = {}
     for i, g in enumerate(w['gruppen'], 1):
-        k = json.dumps([g.get(f) for f in ('test', 'kennzahl', 'einheit', 'geschlecht', 'alter_von', 'alter_bis', 'merkmale', 'bedingungen')], sort_keys=True)
-        if k in gesehen:
+        k = json.dumps([g.get(f) for f in ('test', 'kennzahl', 'einheit', 'geschlecht', 'merkmale')], sort_keys=True)
+        von = 0 if g.get('alter_von') is None else g['alter_von']
+        bis = 999 if g.get('alter_bis') is None else g['alter_bis']
+        if any(von <= b and a <= bis for a, b in gesehen.get(k, [])):
             yield f'{ort}#{i}: Gruppe doppelt'
-        gesehen.add(k)
+        gesehen.setdefault(k, []).append((von, bis))
+
+
+def sicher(ort, pruefung):
+    """Ein Formfehler in einer Datei darf die Meldungen zu den übrigen nicht verschlucken."""
+    try:
+        return list(pruefung())
+    except Exception as e:  # noqa: BLE001
+        return [f'{ort}: nicht prüfbar ({type(e).__name__}: {e})']
+
+
+def lies(pfad):
+    return json.loads(pfad.read_text(encoding='utf-8'))
+
+
+def pruefe_datei(ort, pfad, tests, *, eintrag=None, offen=frozenset()):
+    """Eine Wertedatei. Ohne Verzeichniseintrag ist sie gesperrt. Gibt Fehler und Schlüssel der Gruppen zurück."""
+    fehler, kennungen = [], []
+
+    def pruefen():
+        w = lies(pfad)
+        if w.get('art') not in {'empirisch', 'modelliert', 'publiziert'}:
+            yield f'{ort}: Art ungültig'
+        if eintrag:
+            if w.get('datensatz') != eintrag['id']:
+                yield f'{ort}: Datensatz ungültig'
+            if not w.get('zuschreibung') or not w.get('auswahl') or w.get('lizenz') != eintrag['lizenz']:
+                yield f'{ort}: Zuschreibung, Auswahl oder Lizenz fehlt oder weicht ab'
+        for i, g in enumerate(w['gruppen'], 1):
+            fehler.extend(sicher(f'{ort}#{i}', lambda i=i, g=g: pruefe_gruppe(f'{ort}#{i}', g, w.get('art'), tests, gesperrt=not eintrag)))
+            kennungen.append(schluessel(w, g))
+            if kennungen[-1] in offen:
+                yield f'{ort}#{i}: steht auch unter werte/'
+        yield from doppelte(ort, w)
+        fehlt = {g['test'] for g in w['gruppen'] if g.get('test')} - set(eintrag.get('tests') or []) if eintrag else ()
+        if fehlt:
+            yield f"{eintrag['id']}: Tests fehlen im Verzeichnis: {', '.join(sorted(fehlt))}"
+
+    fehler += sicher(ort, pruefen)
+    return fehler, kennungen
 
 
 def main(wurzel, quellcode):
-    fehler, gruppen = [], 0
-    benannt, offen_gruppen = set(), set()
+    fehler = []
+    benannt, offen_gruppen, gruppen = set(), set(), 0
     tests = set()
     if quellcode:
-        tests |= {t['test'] for t in json.loads((wurzel.parent / 'teststatus.json').read_text(encoding='utf-8'))}
+        tests |= {t['test'] for t in lies(wurzel.parent / 'teststatus.json')}
         tests |= set(re.findall(r"\bkey: '([a-z0-9_]+)'", (quellcode / 'observations.ts').read_text(encoding='utf-8')))
-    eintraege = json.loads((wurzel / 'verzeichnis-bewegung.json').read_text(encoding='utf-8'))['eintraege']
+    eintraege = lies(wurzel / 'verzeichnis-bewegung.json')['eintraege']
     ids = [e.get('id') for e in eintraege]
     andere = wurzel / 'verzeichnis.json'
     if andere.exists():
-        ids += [e.get('id') for e in json.loads(andere.read_text(encoding='utf-8'))['eintraege']]
+        ids += [e.get('id') for e in lies(andere)['eintraege']]
     nummern = [e['paket_nr'] for e in eintraege if e.get('paket_nr') is not None]
     if len(set(ids)) != len(ids) or len(set(nummern)) != len(nummern):
         fehler.append('Id oder Listennummer doppelt')
     for e in eintraege:
-        fehler += pruefe_eintrag(e)
+        fehler += sicher(e.get('id', '?'), lambda e=e: pruefe_eintrag(e))
         for t in e.get('tests') or []:
             if tests and t not in tests:
                 fehler.append(f"{e['id']}: Test {t} nicht im Katalog")
         for name in e.get('werte') or []:
-            w = json.loads((wurzel / 'werte' / name).read_text(encoding='utf-8'))
-            if w.get('datensatz') != e['id'] or w.get('art') not in {'empirisch', 'modelliert', 'publiziert'}:
-                fehler.append(f'{name}: Datensatz oder Art ungültig')
-            if not w.get('zuschreibung') or not w.get('auswahl') or w.get('lizenz') != e['lizenz']:
-                fehler.append(f'{name}: Zuschreibung, Auswahl oder Lizenz fehlt oder weicht ab')
             benannt.add(name)
-            fehler += doppelte(name, w)
-            fehlt = {g['test'] for g in w['gruppen'] if g.get('test')} - set(e.get('tests') or [])
-            if fehlt:
-                fehler.append(f"{e['id']}: Tests fehlen im Verzeichnis: {', '.join(sorted(fehlt))}")
-            for i, g in enumerate(w['gruppen'], 1):
-                gruppen += 1
-                offen_gruppen.add(schluessel(w, g))
-                fehler += pruefe_gruppe(f'{name}#{i}', g, w['art'], tests)
+            neu, kennungen = pruefe_datei(name, wurzel / 'werte' / name, tests, eintrag=e)
+            fehler += neu
+            gruppen += len(kennungen)
+            offen_gruppen.update(kennungen)
     gesperrt = [*sorted((wurzel / 'wartend').glob('bw-*.json')), *sorted((wurzel / 'ohne-vergleich').glob('bw-*.json'))]
     for pfad in gesperrt:
-        w = json.loads(pfad.read_text(encoding='utf-8'))
-        fehler += doppelte(f'{pfad.parent.name}/{pfad.name}', w)
-        for i, g in enumerate(w['gruppen'], 1):
-            fehler += pruefe_gruppe(f'{pfad.parent.name}/{pfad.name}#{i}', g, w['art'], tests, gesperrt=True)
-            if schluessel(w, g) in offen_gruppen:
-                fehler.append(f'{pfad.parent.name}/{pfad.name}#{i}: steht auch unter werte/')
+        fehler += pruefe_datei(f'{pfad.parent.name}/{pfad.name}', pfad, tests, offen=offen_gruppen)[0]
     for pfad in (wurzel / 'werte').glob('bw-*'):
         if pfad.name not in benannt:
             fehler.append(f'werte/{pfad.name}: kein Verzeichniseintrag')
     for pfad in [wurzel / 'verzeichnis-bewegung.json', *gesperrt, *(wurzel / 'werte').glob('bw-*')]:
-        if MAIL.search(pfad.read_text(encoding='utf-8')):
+        if MAIL.search(pfad.read_text(encoding='utf-8', errors='replace')):
             fehler.append(f'{pfad.name}: E-Mail-Adresse enthalten')
     print(f'{len(eintraege)} Einträge, davon {len(nummern)} aus der Projektliste; {gruppen} Gruppen; {len(tests)} bekannte Kennungen')
     for f in fehler:

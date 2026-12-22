@@ -57,6 +57,6 @@ def rechnen(ordner):
                      'Lizenz: https://creativecommons.org/licenses/by/4.0/',
         lizenz='CC-BY-4.0',
         auswahl='Verglichen wird mit 18- bis 24-jährigen Sportstudierenden einer spanischen Universität, die mindestens dreimal je Woche '
-                'aktiv sind, nicht mit der Bevölkerung und nicht mit einer bestimmten Sportart.',
+                'aktiv sind (18-Jährige kommen darin nicht vor), nicht mit der Bevölkerung und nicht mit einer bestimmten Sportart.',
         ausschluesse=[{'grund': 'ausserhalb der Altersstufe 18 bis 24', 'anzahl': len(alle) - len(zeilen)}] +
                      ([{'grund': 'Einzelwert nicht grösser als null oder unmöglich hoch (nur dieser Wert)', 'zeilen': unmoeglich}] if unmoeglich else []), gruppen=gruppen)
