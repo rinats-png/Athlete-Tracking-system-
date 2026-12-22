@@ -62,7 +62,7 @@ export const PROGRESSION_SOURCES: Record<string, TrainingSource> = {
 export const PROGRESSION_RULES: ProgressionRule[] = [
   {
     id: 'two_for_two',
-    version: '1.0.0',
+    version: '1.0.1',
     title: '2-für-2-Regel',
     repsOverTarget: 2,
     consecutiveSessions: 2,
@@ -74,6 +74,7 @@ export const PROGRESSION_RULES: ProgressionRule[] = [
         'Lehrbuchempfehlung der NSCA, keine Interventionsstudie zu genau dieser Regel.',
         'Gilt für Übungen mit Wiederholungsziel und Last; nicht für Halte-, Sprung- oder Ausdauerübungen.',
         'Die Steigerungsbeträge der Quelle sind bewusst nicht übernommen (Volltext nicht geprüft).',
+        'Zwei freie Studien (10.1371/journal.pone.0354725, 10.7717/peerj.21376) haben die Regel bei krafterfahrenen jungen Erwachsenen angewandt; geprüft haben sie ihre Wirkung nicht.',
       ],
     },
     review: { state: 'unreviewed' },

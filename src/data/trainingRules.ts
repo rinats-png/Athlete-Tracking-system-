@@ -149,7 +149,7 @@ export const TRAINING_RULES: EvidenceRule[] = [
   },
   {
     id: 'power_30_70',
-    version: '1.0.0',
+    version: '1.1.0',
     title: 'Power bei 30 bis 70 % 1RM',
     intent: 'POWER',
     targetAdaptation: ['power'],
@@ -157,7 +157,6 @@ export const TRAINING_RULES: EvidenceRule[] = [
     eligiblePhases: ['GPP', 'BUILD', 'SPECIFIC'],
     prescription: {
       intensity: { type: 'percent_1rm', min: 30, max: 70 },
-      repsPerSet: [1, 24],
     },
     evidence: {
       strength: 'MODERATE',
@@ -166,7 +165,7 @@ export const TRAINING_RULES: EvidenceRule[] = [
       evidenceTypes: ['consensus', 'systematic_review'],
       sourceIds: ['acsm_2026', 'combat_strength_2023'],
       limitations: [
-        'Höchstens 24 Wiederholungen pro Satz, maximale konzentrische Bewegungsabsicht; eine Frequenz nennt die Quelle nicht.',
+        'Maximale konzentrische Bewegungsabsicht. Sätze und Wiederholungen legt KYDON nicht fest; eine Frequenz nennt die Quelle nicht.',
         'Im Kampfsport verbesserte Krafttraining auch spezifische Aktionen (Judo, Karate, Fechten, Boxen); Frauen unterrepräsentiert.',
       ],
     },

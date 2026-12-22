@@ -14,7 +14,7 @@ import { confidenceTone } from '@/features/today/AthleteToday'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { athleteToday } from '@/domain/performanceView'
 import { radarProfile } from '@/lib/scoring'
-import { axisLabel } from '@/data/profileAxes'
+import { axisLabel, isPendingAxis } from '@/data/profileAxes'
 import { getTest } from '@/data/testCatalog'
 import { disciplineById } from '@/data/sportProfiles'
 import { pick } from '@/i18n/pick'
@@ -140,7 +140,7 @@ export function PerformanceScreen() {
                 )}
                 <p className="mt-1 text-[12px] text-ink-muted">
                   {d.status === 'unmeasured'
-                    ? t('performance.dimensions.unmeasured')
+                    ? t(isPendingAxis(d.axisId) ? 'performance.dimensions.pending' : 'performance.dimensions.unmeasured')
                     : [
                         d.status === 'noReference' ? t('performance.dimensions.noReference') : (groupOf(d.basis) ?? t('performance.dimensions.reference')),
                         d.personal != null ? t('performance.dimensions.personal', { percent: formatNumber(d.personal, locale, 1) }) : null,

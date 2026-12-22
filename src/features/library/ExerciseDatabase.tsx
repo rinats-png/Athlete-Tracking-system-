@@ -81,7 +81,7 @@ export function ExerciseDatabase({ exercises }: { exercises: LibraryExercise[] }
       {notes.map((n) => (
         <p key={n.id} className="mb-2 text-[13px] text-ink-secondary" data-testid={`exdb-note-${n.id}`}>
           {t(`lib.methodNote.${n.id}`)}{' '}
-          {n.sources.map((s) => <a key={s.url} href={s.url} target="_blank" rel="noreferrer" className="mr-2 inline-flex min-h-11 items-center gap-1 text-accent-text underline underline-offset-2">{t('setlog.format.source', { name: s.label })}<ExternalLink size={12} aria-hidden /></a>)}
+          {n.sources.map((s) => <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer" className="mr-2 inline-flex min-h-11 items-center gap-1 text-accent-text underline underline-offset-2">{t('setlog.format.source', { name: s.label })}<ExternalLink size={12} aria-hidden /></a>)}
         </p>
       ))}
       {active.length > 0 && (

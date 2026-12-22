@@ -181,8 +181,8 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
     name: { de: 'Bronco-Test (1200 m Pendel)', en: 'Bronco test (1200 m shuttle)' },
     shortName: { de: 'Bronco', en: 'Bronco' },
     summary: {
-      de: 'Fünf Durchgänge 20-40-60 m Pendellauf ohne Pause, 1200 m insgesamt. Mannschaftssporttest für die aerobe Leistungsfähigkeit.',
-      en: 'Five sets of 20-40-60 m shuttles without rest, 1200 m in total. A team-sport test of aerobic capacity.',
+      de: 'Fünf Durchgänge 20-40-60 m Pendellauf ohne Pause, 1200 m insgesamt. Ausdauertest aus dem Mannschaftssport.',
+      en: 'Five sets of 20-40-60 m shuttles without rest, 1200 m in total. An endurance test from team sport.',
     },
     instructions: {
       de: 'Markierungen bei 0, 20, 40 und 60 m. Ein Durchgang: 20 m hin und zurück, 40 m hin und zurück, 60 m hin und zurück. Fünf Durchgänge ohne Pause auf Zeit.',
@@ -749,8 +749,8 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
       en: 'Drag a dummy or partner 20 m backwards in a rescue grip. A job-related task for fire, police, military and emergency services.',
     },
     instructions: {
-      de: 'Puppe oder Partner von hinten unter den Achseln greifen und 20 m rückwärts ziehen. Masse der Puppe eintragen und bei Wiederholung gleich lassen — sie bestimmt das Ergebnis mehr als alles andere.',
-      en: 'Grip the dummy or partner from behind under the arms and drag 20 m backwards. Enter the dummy mass and keep it the same when retesting — it drives the result more than anything else.',
+      de: 'Puppe oder Partner von hinten unter den Achseln greifen und 20 m rückwärts ziehen. Masse der Puppe eintragen und bei Wiederholung gleich lassen — sie beeinflusst das Ergebnis.',
+      en: 'Grip the dummy or partner from behind under the arms and drag 20 m backwards. Enter the dummy mass and keep it the same when retesting — it affects the result.',
     },
     equipmentIds: [['added_load', 'partner'], ['measured_course'], ['stopwatch']],
     equipment: { de: 'Rettungspuppe oder Partner, 20 m Strecke, Stoppuhr', en: 'Rescue dummy or partner, 20 m course, stopwatch' },
@@ -785,7 +785,7 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
     // Festlegungen der App. Keine Norm: der Seitenunterschied wird nur gegen
     // die eigene Schwankung beurteilt (`domain/sideDifference.ts`).
     slug: 'agility_505',
-    primaryMetric: 'durationSeconds',
+    primaryMetric: 'slowerSideTimeS',
     primaryUnit: 's',
     fields: [
       { key: 'turnLeftS', type: 'number', unit: 's', required: true, min: 1.5, max: 6, step: 0.01 },
@@ -795,11 +795,11 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
     protocol: { mode: 'attempts', attempts: 2 },
     requiresBodyWeight: false,
     deviceBound: 'high',
-    derivedMetrics: ['durationSeconds'],
+    derivedMetrics: ['slowerSideTimeS'],
     derive: (values, _ctx, put) => {
       if (values.turnLeftS == null || values.turnRightS == null) return
       // Bei Zeiten ist die grössere Zahl die schwächere Seite.
-      put('durationSeconds', Math.max(values.turnLeftS, values.turnRightS))
+      put('slowerSideTimeS', Math.max(values.turnLeftS, values.turnRightS))
     },
     sortOrder: 966,
     name: { de: '505-Richtungswechsel (je Bein)', en: '505 change of direction (each leg)' },

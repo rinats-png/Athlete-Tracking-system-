@@ -12,8 +12,7 @@ import { buildMetric, type DerivedMetric } from '@/domain/metricContract'
  * WAS GERECHNET WIRD: der RMSSD — die Wurzel aus dem Mittel der quadrierten
  * Differenzen aufeinanderfolgender RR-Intervalle (Task Force of the ESC and
  * NASPE 1996). Er ist das in der Trainingssteuerung übliche Kurzzeitmass
- * (Plews et al. 2013) und lässt sich schon aus einer Minute verlässlich
- * bestimmen (Esco & Flatt 2014).
+ * (Plews et al. 2013).
  *
  * WIE GEMESSEN WIRD (Protokoll, auf dem Bildschirm erklärt): morgens nach
  * dem Aufwachen, liegend, ruhig atmen. Die ersten 30 Sekunden gelten als
@@ -35,6 +34,7 @@ import { buildMetric, type DerivedMetric } from '@/domain/metricContract'
 export const HRV_ALGORITHM = 'rmssd_rr_filtered'
 export const HRV_VERSION = '1.0.0'
 
+// 30 s und 60 s: Festlegung von KYDON. Esco & Flatt 2014 prüften 60 s bei College-Athleten in Rückenlage mit EKG und nur lnRMSSD; das trägt keine allgemeine Zusage.
 /** Einschwingen, das nicht ausgewertet wird. */
 export const HRV_SETTLE_S = 30
 /** Mindestdauer des ausgewerteten Teils. */

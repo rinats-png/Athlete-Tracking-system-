@@ -24,7 +24,8 @@ export function SideBlock({ results, result }: { results: StoredResult[]; result
         <dd className="readout text-right">{time(side.right)}</dd>
       </dl>
       <p className="mt-2 leading-relaxed">
-        {t(`sides.${side.verdict}`, { difference: time(side.difference), limit: side.limit == null ? '' : time(side.limit), count: side.missing })}
+        {t(side.verdict === 'open' && side.past ? 'sides.open_past' : `sides.${side.verdict}`, { difference: time(side.difference), limit: side.limit == null ? '' : time(side.limit), count: side.missing })}
+      {side.reversed && ` ${t('sides.reversed')}`}
       </p>
       <p className="mt-1 text-[12px] leading-relaxed text-ink-muted">{t('sides.note')}</p>
     </section>

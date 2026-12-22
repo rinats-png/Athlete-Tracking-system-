@@ -91,7 +91,6 @@ add('burpee_test_3min', ['general_fitness', 'mma', 'kickboxing'], ['boxing', 'mu
 add('sprawl_test_60s', ['mma', 'wrestling'], ['bjj', 'judo', 'ju_jutsu', 'boxing', 'kickboxing', 'muay_thai', 'police', 'special_forces'])
 add('casualty_drag_20m', ['firefighter', 'ems'], ['police', 'military', 'special_forces'])
 add('shuttle_4x10m', ['firefighter', 'ems', 'police'], ['military', 'special_forces', 'general_fitness', 'basketball', 'handball', 'football', 'volleyball', 'boxing', 'ju_jutsu'])
-add('agility_505', [], ['football', 'basketball', 'handball', 'rugby', 'volleyball', 'cricket'])
 // Tabelle Nr. 91 (Zusatz) — im Katalog der Feldtest, weil die Tabelle «Smartphone-Video
 // oder Kraftmessplatte» nennt; die Messsystem-Variante steht bei Karate
 // (Katalog-Vorschlag A1, freigegeben 27.10.2026).
@@ -159,8 +158,23 @@ export function masterV2Tests(disciplineId: string, existing: DisciplineTest[]):
     have.add(slug)
     out.push(v2(slug, role, role === 'Kern' && (PROMOTED_CORE[disciplineId] ?? []).includes(slug)))
   }
+  for (const { slug, reason, disciplines } of ADDED) {
+    if (disciplines.includes(disciplineId) && !have.has(slug)) out.push({ slug, role: 'optional', provenance: 'addition', reason })
+  }
   return out
 }
+
+/**
+ * Später hinzugekommen, NICHT aus der Tabelle: dort steht kein 505-Test. Er
+ * steht nur bei Sportarten mit schnellen Wenden, als Zusatztest mit Grund.
+ */
+const ADDED: { slug: string; reason: string; disciplines: string[] }[] = [
+  {
+    slug: 'agility_505',
+    reason: 'Richtungswechsel je Bein getrennt gemessen; der Sprint geradeaus zeigt Wenden nicht. Eigene Zuordnung, ohne Norm.',
+    disciplines: ['football', 'basketball', 'handball', 'rugby', 'volleyball', 'cricket'],
+  },
+]
 
 /** Alle Disziplin-Kennungen, die hier vorkommen — für die Prüfung. */
 export const MASTER_V2_DISCIPLINE_IDS = Object.keys(RAW)

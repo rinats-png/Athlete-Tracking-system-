@@ -175,6 +175,6 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach ei
 | `burpee_test_3min` | keine Quelle gefunden | 10.3390/ijerph19105928 | Gefundene freie Quelle nennt nur Reliabilität oder Gültigkeit, keine Vergleichswerte | – |
 | `sprawl_test_60s` | keine Quelle gefunden | – | Eigenes Verfahren der App | – |
 | `casualty_drag_20m` | keine Quelle gefunden | – | Organisationsabläufe weichen ab | – |
-| `agility_505` | keine Quelle gefunden | – | Neu im Katalog; Ablauf nach 10.3390/sports7010029, keine Vergleichswerte übernommen, bewusst ohne Norm | – |
+| `agility_505` | keine Quelle gefunden | – | Bewusst ohne Norm. Ablauf nach 10.3390/sports7010029; die Gruppenmittel dort sind keine Bevölkerungsnorm und nicht übernommen | – |
 | `reaction_simple_tap` | keine Quelle gefunden | – | Gerätegebunden | – |
 | `reaction_choice_tap` | keine Quelle gefunden | – | Gerätegebunden | – |

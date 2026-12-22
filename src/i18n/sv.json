@@ -403,8 +403,8 @@
     "punchType": "Slagtyp",
     "bodySide": "Kroppssida",
     "pullGrip": "Grepp",
-    "turnLeftS": "Tid, vändning på vänster",
-    "turnRightS": "Tid, vändning på höger"
+    "turnLeftS": "Tid, vändning på vänster ben",
+    "turnRightS": "Tid, vändning på höger ben"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -506,7 +506,8 @@
     "total5RmKg": "Summa av de tre 5RM (kg)",
     "hrDropBpm": "Pulsfall (bpm)",
     "total3RmKg": "Summa av de tre 3RM (kg)",
-    "total10RmKg": "Summa av de tre 10RM (kg)"
+    "total10RmKg": "Summa av de tre 10RM (kg)",
+    "slowerSideTimeS": "Tid, långsammare sida (s)"
   },
   "categoriesShort": {
     "endurance": "Uthållighet",
@@ -630,14 +631,14 @@
   },
   "emphasis": {
     "title": "Tyngdpunkt",
-    "volume": "{{minSessions}}–{{maxSessions}} pass per vecka, omtest efter {{minWeeks}}–{{maxWeeks}} veckor",
+    "volume": "KYDON-regel, inte vetenskapligt granskad: mät igen efter {{minWeeks}}–{{maxWeeks}} veckor.",
     "verifyWith": "Verifiera med: {{tests}}",
     "confidence": {
-      "high": "Väl belagt",
-      "medium": "Delvis belagt",
-      "low": "Svagt belagt"
+      "high": "Axeln mätt minst tre gånger",
+      "medium": "Axeln mätt två gånger",
+      "low": "Axeln mätt högst en gång"
     },
-    "disclaimer": "En prestationsrekommendation, inte medicinsk rådgivning eller ett träningsprogram. Det som namnges är axelns kvaliteter och en volym som intervall — inga övningar, set eller repetitioner. Tidsfönstren är ett standardvärde i appen, inte en föreskrift från litteraturen.",
+    "disclaimer": "En prestationsrekommendation, inte medicinsk rådgivning eller ett träningsprogram. Bara axelns kvaliteter namnges, ingen volym, inga övningar, set eller repetitioner.",
     "focus": {
       "explosiveStrength": "Explosiv styrka",
       "jumpTechnique": "Hoppteknik",
@@ -848,7 +849,8 @@
     "setMain": "Gör till huvudidrott",
     "isMain": "Huvudidrott",
     "isAdditional": "Ytterligare idrott",
-    "profileTitle": "Prestationsprofil {{sport}}"
+    "profileTitle": "Prestationsprofil {{sport}}",
+    "rationaleNote": "KYDONs bedömning, inte vetenskapligt granskad."
   },
   "testCard": {
     "lastValue": "Senaste resultat",
@@ -1092,6 +1094,7 @@
     "noDiscipline": "Utan vald disciplin finns inget krav att läsa profilen mot. Välj en i din profil.",
     "tooFew": "Så snart en axel i din disciplin är täckt visar detta var tiden hör hemma.",
     "unmeasured": "Inte mätt ännu — den största okända, inget fynd:",
+    "pending": "KYDON har ännu inget mätvärde för detta:",
     "unweighted": "Mätta axlar utan kravnivå, alltså inte rangordnade:",
     "where": "Appen säger var tiden hör hemma. Vad som ska göras där avgör du — med din tränare.",
     "all": "Hela rangordningen",

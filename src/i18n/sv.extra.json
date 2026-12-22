@@ -167,7 +167,7 @@
       "noData": "Ingen mätning för den här axeln finns i gruppen.",
       "print": "Skriv ut rapport",
       "generated": "Skapad {{date}}",
-      "medianHint": "Median i stället för medelvärde: en enda avvikare förskjuter medelvärdet mer än ett träningsblock förskjuter gruppen."
+      "medianHint": "Median i stället för medelvärde: en enda avvikare förskjuter medelvärdet."
     }
   },
   "testDay": {
@@ -530,7 +530,10 @@
     "toKiosk": "Registrera i kioskläge",
     "otherMethod": "Annan eller saknad mätmetod, inte medräknad",
     "openFields_one": "Obligatoriska fält kvar: {{count}}",
-    "openFields_other": "Obligatoriska fält kvar: {{count}}"
+    "openFields_other": "Obligatoriska fält kvar: {{count}}",
+    "otherRounds": "Annat eller saknat antal ronder eller andra förutsättningar, inte medräknat",
+    "forRounds_one": "för {{count}} rond",
+    "forRounds_other": "för {{count}} ronder"
   },
   "coachDash": {
     "title": "Tränarområde",
@@ -567,13 +570,13 @@
       "intro": "Atleter × axlar, mot disciplinens krav. Där halva gruppen ligger under kravet visas det ovan som ett mönster.",
       "open": "öppet",
       "pattern": "Gruppens mönster",
-      "patternBody": "{{open}} av {{covered}} ligger under kravet på ”{{axis}}”. Det är inte {{open}} enskilda fynd — det är en utsaga om programmet.",
+      "patternBody": "{{open}} av {{covered}} ligger under kravet på ”{{axis}}”.",
       "noPattern": "Inget mönster: ingen axel där minst {{min}} atleter och hälften av de klassade ligger under kravet.",
       "noReference": "ingen referens",
       "general": "Ingen disciplin",
       "athletes_one": "{{count}} atlet",
       "athletes_other": "{{count}} atleter",
-      "method": "Öppet betyder: disciplinens krav från {{req}} och percentil under {{score}}. Mönster från {{min}} atleter och hälften av de klassade. Nämnaren står alltid bredvid. Heatmapen visar mönstret; vad som ska göras med det avgör tränaren.",
+      "method": "Öppet betyder: disciplinens krav från {{req}} och percentil under {{score}}. KYDON-regel, inte vetenskapligt granskad: Ett mönster betyder minst {{min}} atleter och hälften av de klassade. Nämnaren står alltid bredvid. Heatmapen visar mönstret; vad som ska göras med det avgör tränaren.",
       "empty": "När två atleter är mätta visas heatmapen här."
     },
     "proof": {
@@ -1202,7 +1205,7 @@
   },
   "evidence": {
     "title": "Metodevidens",
-    "hint": "Inget referensvärde. En registerpost dokumenterar att en metod mäts så här i registrerad forskning — inte att en norm finns för den, och inget om studiens kvalitet eller effekt.",
+    "hint": "Inget referensvärde. En registerpost visar att ett mått registreras i registrerad forskning — inte nödvändigtvis med det här upplägget, inte att en norm finns för det, och inget om studiens kvalitet eller effekt.",
     "outcomes": "Registrerade mått",
     "caveat": "Att notera",
     "open": "Öppna studie",
@@ -1679,9 +1682,9 @@
     "sample_one": "från {{count}} värde",
     "sample_other": "från {{count}} värden",
     "confidence": {
-      "LOW": "låg konfidens",
-      "MEDIUM": "medelhög konfidens",
-      "HIGH": "god konfidens"
+      "LOW": "Datamängd: liten",
+      "MEDIUM": "Datamängd: medel",
+      "HIGH": "Datamängd: stor"
     },
     "warning": {
       "insufficient_data": "inget värde ännu — underlaget räcker inte",
@@ -2323,15 +2326,15 @@
       "too_short": "För få användbara slag för ett resultat — mät gärna igen."
     },
     "noContact": "Ingen hudkontakt — justera bandet, fukta elektroderna.",
-    "method": "RMSSD enligt Task Force (1996), vanligt inom träningsstyrning (Plews et al. 2013), tillförlitligt från en minut (Esco & Flatt 2014). Artefakter: intervall utanför 300–2000 ms eller mer än 20 % språng mot föregående slag — en vanlig fastställning, ingen norm.",
+    "method": "RMSSD enligt Task Force (1996), vanligt inom träningsstyrning (Plews et al. 2013). Artefakter: intervall utanför 300–2000 ms eller mer än 20 % språng mot föregående slag — en vanlig fastställning, ingen norm. KYDON-regel, inte vetenskapligt granskad: De första 30 sekunderna räknas inte. Minst en minut utvärderas.",
     "straps": {
-      "title": "Vilka pulsband fungerar",
+      "title": "Vilka pulsband som brukar fungera",
       "why": "Puls levererar varje Bluetooth-band. För HRV krävs intervallen mellan hjärtslagen — dem skickar bara pulsband med EKG-elektroder.",
       "hrOnly": "bara puls",
+      "unchecked": "Inte kontrollerat av KYDON: uppgifter om enheter kan vara inaktuella. Tillverkarens uppgift gäller.",
       "browsers": "Anslutning via Web Bluetooth: Chrome eller Edge på Android, Windows, macOS, Linux. Inte i Safari på iPhone och iPad.",
       "hrv": "HRV + puls",
-      "watch": "Sportklockor i läget ”Sänd puls”",
-      "recommended": "Rekommenderas"
+      "watch": "Sportklockor i läget ”Sänd puls”"
     },
     "cancel": "Avbryt",
     "unsupported": {
@@ -2358,7 +2361,7 @@
     "linkTitle": "Mät HRV med pulsband",
     "connecting": "Välj ditt pulsband i webbläsarens dialog …",
     "strapNote": {
-      "budget": "Billigt, levererar i regel slagintervall; kvaliteten varierar mer.",
+      "budget": "Billigt. Kontrollera före köpet att bandet skickar slagintervall.",
       "dualBluetooth": "Två Bluetooth-anslutningar samtidigt — klocka och KYDON tillsammans.",
       "singleBluetooth": "Bara en Bluetooth-anslutning: koppla först från klockan.",
       "antPlus": "Sänder via ANT+ till klockan, Bluetooth förblir ledigt för KYDON.",
@@ -2784,11 +2787,11 @@
       },
       "week": {
         "title": "Veckovolym",
-        "sub": "Kilometer per vecka och hur ofta du når ditt veckomål",
+        "sub": "Kilometer per vecka och veckor med minst tre pass",
         "noGoal": "Inget veckomål kan härledas ännu",
-        "ringsAlt": "Den här veckan {{week}} procent av målet, {{hits}} av 6 veckor nådda",
+        "ringsAlt": "Den här veckan {{week}} procent av kilometermålet, {{hits}} av 6 veckor med minst tre pass",
         "ringWeek": "Den här veckan",
-        "ringConsistency": "Senaste 6 veckorna",
+        "ringConsistency": "Senaste 6 veckorna med 3+ pass",
         "derived": "Målet är härlett från dina senaste veckor, inte förinställt.",
         "w12": "12 veckor",
         "w26": "26 veckor",
@@ -2906,12 +2909,12 @@
       "progress": {
         "lead": "Ditt tempo vid samma puls",
         "accent": "har rört sig",
-        "text": "Vid {{lo}} till {{hi}} slag per minut är skillnaden mellan början och på sistone {{delta}} sekunder per km."
+        "text": "Vid {{lo}} till {{hi}} slag per minut är skillnaden mellan början och på sistone {{delta}} sekunder per km. Om det är mer än din normala variation har inte prövats."
       },
       "steady": {
-        "lead": "Du håller",
-        "accent": "i gång",
-        "text": "Du nådde ditt veckomål {{hits}} av de senaste 6 veckorna. Inget sticker ut — här är det ett gott tecken."
+        "lead": "Just nu",
+        "accent": "ingen notis",
+        "text": "Under {{hits}} av de senaste 6 avslutade veckorna sprang du minst tre gånger. Ingen notis betyder inte att faran är över."
       },
       "num": {
         "easyAboveZ3": "över zon 2",
@@ -2929,7 +2932,7 @@
         "deltaPace": "skillnad",
         "runsInBand": "turer i bandet",
         "vdot": "VDOT",
-        "weeksHit": "veckor nådda",
+        "weeksHit": "veckor med 3+ pass",
         "activeDays": "aktiva dagar",
         "runs": "löpturer"
       }
@@ -2949,7 +2952,7 @@
       },
       "consistency": {
         "title": "Jämnhet",
-        "text": "{{hits}} av 6 veckor nådda."
+        "text": "{{hits}} av 6 veckor med minst tre pass."
       },
       "habit": {
         "title": "Andel tidiga turer",
@@ -3145,6 +3148,7 @@
       "title": "Dimensioner",
       "sub": "Percentil mot referensen, med åldern på senaste mätningen.",
       "unmeasured": "Ännu inte mätt",
+      "pending": "KYDON mäter inte detta ännu",
       "noReference": "Värde finns, percentil kan inte beräknas",
       "reference": "Percentil mot referensen",
       "age_one": "Test för {{count}} dag sedan",
@@ -3452,7 +3456,7 @@
       "interval": "{{reps}} × {{work}} min arbete, {{rec}} min aktiv vila, {{min}}–{{max}} % av maxpulsen",
       "sprint": "{{sets}} set × {{reps}} × {{dist}} m, maximalt, vila högst {{rec}} s",
       "strength": "{{sets}} set vid {{min}}–{{max}} % 1RM. Tränaren väljer övningen.",
-      "strengthMax": "{{min}}–{{max}} % 1RM, högst {{reps}} repetitioner per set, maximal rörelseintention. Tränaren väljer övning och set.",
+      "strengthOpen": "{{min}}–{{max}} % 1RM, maximal rörelseintention. Tränaren väljer övning, set och repetitioner.",
       "jumps": "Tränaren väljer hoppformer och omfattning."
     },
     "evidence": {
@@ -3520,7 +3524,7 @@
       },
       "power_30_70": {
         "title": "Power vid 30 till 70 % 1RM",
-        "limit0": "Högst 24 repetitioner per set, maximal koncentrisk rörelseintention; källan anger ingen frekvens.",
+        "limit0": "Maximal koncentrisk rörelseintention. KYDON bestämmer inte set eller repetitioner; källan anger ingen frekvens.",
         "limit1": "I kampsport förbättrade styrketräning också specifika handlingar; kvinnor underrepresenterade."
       },
       "plyo_combat": {
@@ -4554,7 +4558,7 @@
     },
     "useSuggestion": "Visa förslag ({{pct}} %)",
     "manual": "Egen önskan",
-    "manualNote": "Procenten är en önskan, ingen multiplikator: ±10 ändrar ansträngningen (RPE ±1), ±20 ett set, ±30 två set – alltid inom regelgränserna och bara för kommande pass.",
+    "manualNote": "KYDON-regel, inte vetenskapligt granskad: ±10 ändrar ansträngningen (RPE ±1), ±20 ett set, ±30 två set; i uthållighetsdelar ändras tiden med den procentsatsen. Alltid inom regelgränserna och bara för kommande pass.",
     "preview": "{{n}} ändringar; {{limit}} poster står kvar eftersom de är vid regelgränsen.",
     "none": "Ingen ändring möjlig: alla {{n}} poster är redan vid sin regelgräns.",
     "blocked": "Att öka är spärrat eftersom smärta rapporterats de senaste 14 dagarna.",
@@ -4625,9 +4629,9 @@
       "bar": "Stång {{kg}} kg"
     },
     "progression": {
-      "title": "Förhandsvisning · ej granskad: dags för mer vikt?",
-      "why": "Under dina senaste {{n}} pass låg du i sista setet minst {{over}} repetitioner över målet ({{target}}): {{reps}}. Hur mycket du ökar bestämmer du.",
-      "source": "2-för-2-regeln, NSCA (Haff & Triplett 2016). Ännu inte fackgranskad."
+      "title": "Förhandsvisning · ej granskad: 2-för-2-regeln uppfylld",
+      "why": "Under dina senaste {{n}} pass låg du i sista setet minst {{over}} repetitioner över målet ({{target}}): {{reps}}. Det här är ingen rekommendation: om och hur mycket du ökar bestämmer du, och bara med ren teknik.",
+      "source": "2-för-2-regeln, NSCA (Haff & Triplett 2016). Har använts i studier, men dess effekt har inte prövats. Ännu inte fackgranskad."
     },
     "double": {
       "title": "Förhandsvisning · ej granskad: först repetitioner, sedan vikt",
@@ -5613,7 +5617,7 @@
   },
   "ownAdapt": {
     "mark": "Egna gränser, ingen granskad regel. Stegen ±10/20/30 är en ändringsönskan från produktkonceptet, inte en studieregel. Pass från en regel stannar inom dess intervall; egna pass inom de gränser du sätter – annars högst ±30 % kring det ursprungligen planerade värdet (tak utan regel).",
-    "manualNote": "Procenten är en önskan, ingen multiplikator: ±10 ändrar repetitionerna med en, ±20 ett set, ±30 två set; intervaller ändrar repetitionerna, rena tidspass minuterna. Endast för kommande datum.",
+    "manualNote": "KYDON-regel, inte vetenskapligt granskad: ±10 ändrar repetitionerna med en, ±20 ett set, ±30 två set; intervaller ändrar repetitionerna, rena tidspass minuterna med den procentsatsen. Endast för kommande datum.",
     "boundsTitle": "Egna gränser per position",
     "boundsNote": "Lämnas tomt gäller taket utan regel (±{{pct}} % kring det ursprungliga värdet). Gränserna sparas med planen.",
     "min": "min",
@@ -7056,22 +7060,20 @@
   "insights": {
     "findings": "Anmärkningsvärda axlar",
     "findingsHint": "Axlar tydligt över eller under dina övriga.",
-    "noFindings": "Ingen axel ligger tydligt över eller under de andra. Utsagan kräver minst tre belagda axlar — med två är en alltid den svagare.",
-    "findingsMethod": "Varje axel jämförs med medelvärdet av de övriga, inte med totalmedelvärdet: annars drar en svag axel ner sin egen referens. Den namnges här från ett gap på 10 poäng. Omätta axlar visas inte — en saknad mätning är inte en svag prestation.",
+    "noFindings": "Ingen axel ligger tydligt över eller under de andra. Utsagan kräver minst tre axlar med mätvärden — med två är en alltid den svagare.",
+    "findingsMethod": "Varje axel jämförs med medelvärdet av de övriga, inte med totalmedelvärdet: annars drar en svag axel ner sin egen referens. KYDON-regel, inte vetenskapligt granskad: En axel namnges från ett gap på 10 poäng till de övriga. Omätta axlar visas inte — en saknad mätning är inte en svag prestation.",
     "limiterGap": "ligger {{gap}} poäng under dina övriga axlar",
     "strengthGap": "ligger {{gap}} poäng över dina övriga axlar",
     "basedOn_one": "{{count}} mätning",
     "basedOn_other": "{{count}} mätningar",
     "evidence": {
-      "strong": "väl belagt",
-      "moderate": "delvis belagt",
-      "weak": "svagt belagt — hittills bara en mätning"
+      "weak": "hittills bara en mätning"
     },
     "nextAssessment": "Nästa tillfälle",
     "nextNone": "När ett testtillfälle är slutfört visas ett förslag här.",
     "overdue": "försenat",
     "nextBasis": {
-      "last_assessment": "{{days}} dagar efter ditt senaste slutförda testtillfälle. Intervallet är ett standardvärde i appen, inte en föreskrift från litteraturen: det är valt så att en förändring större än mätspridningen kan uppstå mellan två tillfällen.",
+      "last_assessment": "{{days}} dagar efter ditt senaste slutförda testtillfälle. Intervallet är ett standardvärde i appen, inte en föreskrift från litteraturen.",
       "last_result": "{{days}} dagar efter din senaste mätning — det finns inget slutfört testtillfälle ännu.",
       "none": "Ingen grund för ett förslag ännu.",
       "planned": "Satt av dig."
@@ -7427,11 +7429,13 @@
     "title": "Vänster och höger",
     "left": "Vändning på vänster ben",
     "right": "Vändning på höger ben",
-    "left_slower": "På vänster är du {{difference}} långsammare. Det är mer än din vanliga variation (belagt från {{limit}}).",
-    "right_slower": "På höger är du {{difference}} långsammare. Det är mer än din vanliga variation (belagt från {{limit}}).",
-    "within_noise": "Skillnad {{difference}}, inom din vanliga variation (belagt från {{limit}}). Det är inte belagt att ena sidan är långsammare.",
+    "left_slower": "I den här mätningen var du {{difference}} långsammare på vänster. Det är mer än din vanliga variation (belagt först över {{limit}}).",
+    "right_slower": "I den här mätningen var du {{difference}} långsammare på höger. Det är mer än din vanliga variation (belagt först över {{limit}}).",
+    "within_noise": "Skillnad {{difference}}, inom din vanliga variation (belagt först över {{limit}}). Det är inte belagt att ena sidan är långsammare.",
     "open_one": "Skillnad {{difference}}. Om det är mer än dagsformen är öppet. Efter {{count}} mätning till en annan dag går det att uppskatta.",
     "open_other": "Skillnad {{difference}}. Om det är mer än dagsformen är öppet. Efter {{count}} mätningar till på olika dagar går det att uppskatta.",
-    "note": "Jämförs bara med dina egna mätningar. Testet säger inte varifrån en skillnad kommer."
+    "note": "Jämförs bara med dina egna mätningar. Testet säger inte varifrån en skillnad kommer.",
+    "open_past": "Skillnad {{difference}}. Om det är mer än dagsformen är öppet: det fanns för få jämförbara mätningar före den.",
+    "reversed": "I genomsnitt var det den andra sidan i dina tidigare mätningar."
   }
 }

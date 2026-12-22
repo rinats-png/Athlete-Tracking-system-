@@ -6,7 +6,7 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { TEST_CATALOG, getTest, type TestDefinition } from '@/data/testCatalog'
 import { disciplineById, coreSlugs, optionalSlugs } from '@/data/sportProfiles'
-import { rationaleFor } from '@/data/sportRationale'
+import { useRationale } from '@/features/shared/useRationale'
 import { provenanceOf } from '@/data/documentCoverage'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { formatDate } from '@/lib/format'
@@ -56,6 +56,7 @@ export function TestCatalogScreen() {
 
   const { t } = useTranslation()
   const locale = useLocale()
+  const rationale = useRationale()
   const [filter, setFilter] = useState<Filter>('all')
   const [owned, setOwned] = useState<Set<EquipmentId>>(() => readOwnedEquipment())
   const { data } = useAppData()
@@ -178,7 +179,7 @@ export function TestCatalogScreen() {
           <Panel className="mb-4">
             <PanelHeader
               title={t('tests.coreFor', { sport: pick(discipline.name, locale) })}
-              subtitle={pick(rationaleFor(discipline.id), locale) ?? ''}
+              subtitle={rationale(discipline.id)}
             />
             <ul className="divide-y divide-line">{core.map(row)}</ul>
           </Panel>

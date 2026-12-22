@@ -987,7 +987,7 @@ export const TEST_CLASSIFICATION: Record<string, TestClassification> = {
   agility_505: {
     category: 'agility',
     dimension: 'agility',
-    dimensionMetrics: { agility: 'durationSeconds' },
+    dimensionMetrics: { agility: 'slowerSideTimeS' },
     direction: 'lower_is_better',
   },
   /*
