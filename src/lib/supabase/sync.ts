@@ -31,6 +31,7 @@ import { markCleared, pushPending, resolveSensitiveConsent, type ConsentState } 
 import { readSensitiveMode, writeSensitiveMode } from '@/lib/sensitiveConsent'
 import { emptyBase, readSyncBase, writeSyncBase, type SyncBase } from './syncBase'
 import { deviceId } from './device'
+import { clearGonePeople } from './healthPerson'
 import { storedUser } from './session'
 import { claimStore, printOf, readEpoch, readSyncOwner, readSyncState, renewEpoch, storeIsForeign, writeSyncState, type LegacyState } from './syncState'
 
@@ -213,7 +214,12 @@ const fail = (reason: SyncReport['reason']): SyncReport => ({ ok: false, pushed:
  * gemeinsamen Stand im Gerätespeicher.
  */
 export async function syncOnce(target: SyncTarget): Promise<SyncReport> {
-  return withSyncLock(() => syncUnlocked(target))
+  return withSyncLock(async () => {
+    const report = await syncUnlocked(target)
+    // Wen das Konto nicht mehr hat, von dem bleiben auch keine Gesundheitszeilen. Misslingt es, dann beim nächsten Mal.
+    if (report.reason == null) await clearGonePeople(target.read).catch(() => false)
+    return report
+  })
 }
 
 /** Sperre für Abgleich, Entscheidungen und den Beitritt zu einem Team; ohne `navigator.locks` (alte Browser) ungesperrt wie bisher. */

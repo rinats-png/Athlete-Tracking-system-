@@ -40,7 +40,7 @@ const ohneIndexedDb: Plugin = {
          export const markBackupNewer = () => {}
          export const clearBackupNewer = () => {}
          export const isBackupNewer = () => false
-         export const getHealthKey = async () => null
+         export const getHealthKey = async () => window.__schluessel ?? null
          export const putHealthKey = async () => true
          export const recoverFromBackup = async () => null`,
 }
@@ -147,14 +147,14 @@ export class Geraet {
     readonly user: string,
     readonly speicher: Speicher,
     readonly ablage: Map<string, unknown>,
-    readonly fenster: EventTarget & { __ablage: Map<string, unknown>; __voll?: boolean },
+    readonly fenster: EventTarget & { __ablage: Map<string, unknown>; __voll?: boolean; __schluessel?: HealthKeys },
     readonly k: Kern,
   ) {}
 
   static async neu(server: KernServer, store: StoredData | null = null, user = USER, von?: Geraet): Promise<Geraet> {
     const speicher = von?.speicher ?? new Speicher()
     const ablage = von?.ablage ?? new Map<string, unknown>()
-    const fenster = Object.assign(new EventTarget(), { __ablage: ablage, localStorage: speicher, location: { pathname: '/', origin: 'http://x', href: 'http://x/', hash: '' } })
+    const fenster = Object.assign(new EventTarget(), { __ablage: ablage, __schluessel: von?.user === user ? von.fenster.__schluessel : undefined, localStorage: speicher, location: { pathname: '/', origin: 'http://x', href: 'http://x/', hash: '' } })
     const ref: { d?: Geraet } = {}
     const fetch = async (input: string | { url: string }, init?: RequestInit) => {
       const d = ref.d!
@@ -210,6 +210,12 @@ export class Geraet {
 
   edit(id: string, patch: (a: StoredAthlete) => Partial<StoredAthlete>) {
     this.act((d) => ({ ...d, athletes: d.athletes.map((a) => (a.id === id ? { ...a, ...patch(a) } : a)) }))
+  }
+
+  /** «Aus einer Sicherung zurückholen», ein ganzer Athlet: wie `restoreBackup`. */
+  bringBack(athlete: StoredAthlete) {
+    this.k.unmarkAthleteDeleted(athlete.id)
+    this.act((d) => ({ ...d, athletes: [...d.athletes, structuredClone(athlete)] }))
   }
 
   removeAthlete(id: string) {

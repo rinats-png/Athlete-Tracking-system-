@@ -197,6 +197,12 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   Widerruf beim Server eintrafen, steht je Kategorie im Datensatz (`arrived`)
   und wandert nicht, wenn jemand etwas anderes daran ändert. Löschen heisst:
   Inhalt überschreiben und als gelöscht vermerken.
+  Wird eine ganze Person gelöscht, entfernt die App ihre Zeilen
+  (`healthPerson.ts`): nach dem Abgleich der Dokumente von selbst, auch ohne
+  Phrase und auch für früher Gelöschte. Massgeblich ist der Grabstein ihres
+  Dokuments; solange dort jemand entscheiden muss, bleibt alles stehen. Bleiben
+  darf nur, welche Einwilligungen widerrufen waren, verschlüsselt und als
+  gelöscht vermerkt, damit eine alte Sicherung Widerrufenes nicht zurückbringt.
 - **Freigaben an Trainer** (`health_shares`) sind Abschriften. Ein Widerruf und
   das Löschen einer Person nehmen sie mit (`supabase/shareRetraction.ts`): auf
   dem Gerät des Widerrufs vorgemerkt je Konto, auf jedem anderen durch Vergleich

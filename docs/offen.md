@@ -36,7 +36,7 @@ Behoben: einzeln Gelöschtes und Widerrufenes ist auf dem Server ohne Inhalt und
 | Fälle G1–G8 am echten Stack nachprüfen (`tests/real/gesundheit.real.ts`) | Echtprüfung |
 | Migration `20261222140000_health_entries_touch_insert.sql` einspielen? Beim Anlegen setzt dann der Server den Zeitpunkt. Die App setzt sie nicht voraus | Betreiber |
 | Eine ältere App-Fassung zeigt nach Widerruf und neuer Einwilligung weiter «widerrufen», bis sie aktualisiert ist; sie löscht deshalb nichts | Auslieferung |
-| Wird ein ganzer Athlet gelöscht, bleiben seine verschlüsselten Zeilen in `health_entries` stehen: der Auslöser `athlete_document_tombstone` leert nur die Zeitreihen. Braucht eine Migration | Betreiber |
+| Gelöschte Personen: die App entfernt ihre Zeilen in `health_entries` jetzt selbst, auch nachträglich. Offen bleibt, wer den Grabstein nicht mehr sieht (älter als 90 Tage und auf keinem Gerät vermerkt), wer den Abgleich ausgeschaltet hat und wer die App nicht mehr öffnet | Betreiber |
 | Ein Gerät, das länger als 90 Tage ohne Netz war, bringt Gelöschtes zurück: so lange bleibt der Löschvermerk auf dem Server | Betreiber |
 | Freigaben an Trainer (`health_shares`): Widerruf und Löschen der Person ziehen sie zurück. Wird nur ein einzelner Eintrag gelöscht, bleibt er in der Abschrift, bis sie aufgefrischt oder entzogen wird (so steht es am Bildschirm). Mitnehmen? | Betreiber |
 | Das Gesundheitsprofil liegt hinter der Stufe Elite. Nach einem Wechsel auf eine kleinere Stufe sind Widerruf und Entzug von Freigaben dort nicht mehr erreichbar | Betreiber |

@@ -190,6 +190,20 @@ function arrivals(next: Consent[], theirs: ServerMeta, refused: ReadonlySet<Heal
 /** Der Stand vom Server, unverändert, mit allen Zeitpunkten: so lässt er sich neu schreiben, ohne dass sie wandern. */
 export const pinned = (theirs: ServerMeta): ServerMeta => ({ ...theirs, arrived: arrivals(theirs.consents, theirs) })
 
+/**
+ * Was von einer gelöschten Person bleibt: welche Einwilligungen widerrufen
+ * waren, sonst nichts. `null`: keine.
+ */
+export function withdrawalsOnly(theirs: ServerMeta | null, known: ServerMeta | null): ServerMeta | null {
+  const consents = mergeConsents(theirs?.consents ?? [], known?.consents ?? []).filter((c) => c.withdrawnAt != null)
+  const at = theirs?.at ?? known?.at
+  if (consents.length === 0 || !at) return null
+  const times = [known, theirs].flatMap((m) => (m ? [arrivals(consents, m)] : []))
+  const arrived: Arrived = {}
+  for (const { category } of consents) arrived[category] = Object.assign({}, ...times.map((x) => x[category]))
+  return { consents, trainingKcalPerDay: null, arrived, at }
+}
+
 export const sameMeta = (a: HealthMeta, b: HealthMeta): boolean => a.trainingKcalPerDay === b.trainingKcalPerDay && sameConsents(a.consents, b.consents)
 
 /**
