@@ -94,7 +94,7 @@ test.describe('Navigation: Fachlogik', () => {
     const dock = dockItemsFor('solo')
     expect(dock.map((i) => i.key)).toEqual(['athleteToday', 'athleteTest', 'athletePerformance', 'dockProfile'])
     for (const p of ['/profil', '/mehr', '/fuel', '/ernaehrung', '/tagebuch']) expect(dockKeyForPath(p, dock), p).toBe('dockProfile')
-    expect(dockItemsFor('coach').map((i) => i.key)).toEqual(['coachToday', 'coachAthletes', 'coachTeam', 'dockProfile'])
+    expect(dockItemsFor('coach').map((i) => i.key)).toEqual(['coachToday', 'coachAthletes', 'coachTest', 'coachTeam', 'dockProfile'])
   })
 
   test('Hauptkarte: offene Messung vor Wiederholung vor Stand vor erstem Test', () => {
@@ -207,14 +207,14 @@ test.describe('Bildschirm: Reiter', () => {
           expect(fits, `${width}px ${key} passt`).toBe(true)
         }
         if (!wide) {
-          // Vier Reiter und der Plus-Knopf.
-          await expect(bar.getByRole('button')).toHaveCount(5)
+          // Nur die vier Bereiche (17B); die Schnellaktionen stehen im Kopf.
+          await expect(bar.getByRole('button')).toHaveCount(4)
           const profile = PLAN_ON ? page.getByTestId('header-profile') : page.getByTestId('dock-dockProfile')
           const box = (await profile.boundingBox())!
           expect(Math.min(box.width, box.height), `${width}px Profil`).toBeGreaterThanOrEqual(44)
         } else {
           await expect(bar.getByRole('button', { name: dict.athleteMore, exact: true })).toBeVisible()
-          await expect(page.getByTestId('header-profile')).toBeHidden()
+          await expect(page.getByTestId('header-profile')).toBeVisible()
         }
         expect(await overflow(page), `${width}px Überlauf`).toBeLessThanOrEqual(0)
         if (process.env.KYDON_SHOTS && [320, 412, 1280].includes(width)) await page.screenshot({ path: `${process.env.KYDON_SHOTS}/${lang}-${width}.png` })
@@ -225,7 +225,7 @@ test.describe('Bildschirm: Reiter', () => {
   test('(2) im Bildschirm: Adresse markiert den Reiter; Fuel führt über Profil → Mehr', async ({ page }) => {
     test.setTimeout(90_000)
     await openDemo(page)
-    const current = () => page.evaluate(() => [...document.querySelectorAll('[aria-current="page"][data-testid]')].map((e) => e.getAttribute('data-testid')))
+    const current = () => page.evaluate(() => [...document.querySelectorAll('[aria-current="page"][data-testid]')].filter((e) => e.checkVisibility()).map((e) => e.getAttribute('data-testid')))
     const profile = PLAN_ON ? 'header-profile' : 'dock-dockProfile'
     for (const [path, tab] of [
       ['/', 'dock-athleteToday'],

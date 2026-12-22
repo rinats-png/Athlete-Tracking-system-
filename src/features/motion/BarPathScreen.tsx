@@ -32,6 +32,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { newId } from '@/lib/store/localStore'
 import { firstFrame, plateCandidates, runBarPath, runSize, type BarPathRun } from './barPathRun'
 import { MotionEntryList, MotionSaveButton } from './MotionEntryList'
+import { ScrollRegion } from '@/components/ui/ScrollRegion'
 
 /**
  * Hantelweg aus einem Video (E3, docs/hantelweg-app.md).
@@ -455,7 +456,7 @@ function Result({
       {showAbsolute && result.reps.length > 0 && (
         <Panel data-testid="bar-path-absolute">
           <PanelHeader title={t('barPath.abs.title')} subtitle={absSubtitle} note={t('barPath.abs.note')} />
-          <div className="overflow-x-auto px-4 pb-4">
+          <ScrollRegion label={t('barPath.abs.title')} className="px-4 pb-4">
             <table className="w-full text-[13px] tabular-nums">
               <thead>
                 <tr className="text-left text-ink-secondary">
@@ -489,14 +490,14 @@ function Result({
               {result.perspective.corrected && ` · ${t('barPath.abs.perspective', { deg: num(result.perspective.tiltDeg, 0) })}`}
             </p>
             <p className="mt-1 text-[12px] text-ink-muted" data-testid="bar-path-no-advice">{t('barPath.abs.noAdvice')}</p>
-          </div>
+          </ScrollRegion>
         </Panel>
       )}
 
       {showAbsolute && result.reps.length > 0 && (
         <Panel data-testid="bar-path-phases">
           <PanelHeader title={t('barPath.phase.title')} subtitle={absSubtitle} note={t('barPath.phase.note')} />
-          <div className="overflow-x-auto px-4 pb-4">
+          <ScrollRegion label={t('barPath.phase.title')} className="px-4 pb-4">
             <table className="w-full text-[13px] tabular-nums">
               <thead>
                 <tr className="text-left text-ink-secondary">
@@ -527,7 +528,7 @@ function Result({
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollRegion>
         </Panel>
       )}
 

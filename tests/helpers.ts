@@ -317,7 +317,7 @@ export const MIN_EVIDENCE_LENGTH = 4
  * «Profil» unter lg: beim Athleten in der Kopfzeile, beim Trainer (und ohne
  * Trainingsbereich) im Dock.
  */
-export const profileEntry = (page: Page) => page.locator('[data-testid="header-profile"], [data-testid="dock-dockProfile"]')
+export const profileEntry = (page: Page) => page.locator('[data-testid="header-profile"], [data-testid="dock-dockProfile"]').filter({ visible: true })
 
 /**
  * Öffnet das Profil über die Navigation: unter lg liegt

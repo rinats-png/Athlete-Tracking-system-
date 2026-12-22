@@ -31,7 +31,7 @@ const result = (slug: string, day: string, score: number): StoredResult =>
   }) as StoredResult
 
 /** Ein eingerichteter Bestand mit vorgegebenen Messungen, direkt in den Speicher. */
-async function openSeeded(page: Page, results: StoredResult[]) {
+async function openSeeded(page: Page, results: StoredResult[], sport?: { disciplineId: string; level: 'competitive' }) {
   await blockFonts(page)
   // Kein Fall spricht den echten Dienst an (siehe helpers.ts, offlineServer).
   await page.context().route('**/*.supabase.co/**', (route) => route.abort())
@@ -41,6 +41,10 @@ async function openSeeded(page: Page, results: StoredResult[]) {
   seeded.athletes[0].profile.sex = 'male'
   seeded.athletes[0].profile.birthDate = '1998-01-01'
   seeded.athletes[0].results = results
+  if (sport) {
+    seeded.athletes[0].profile.disciplineId = sport.disciplineId
+    seeded.athletes[0].profile.performanceLevel = sport.level
+  }
   await page.evaluate(
     ({ store }) => {
       localStorage.clear()
@@ -62,13 +66,15 @@ async function openSeeded(page: Page, results: StoredResult[]) {
 }
 
 test.describe('Anforderungslücke und Wettkampf auf der Übersicht', () => {
-  test('der Demobestand zeigt die Rangfolge, den Wettkampf und die Fläche zwischen den Tests', async ({ page }) => {
+  test('der Demobestand zeigt Anforderungslücke, Wettkampf und die Fläche zwischen den Tests', async ({ page }) => {
     await openDemo(page)
     await page.goto('/uebersicht', { waitUntil: 'domcontentloaded' })
     const lever = page.getByTestId('lever-panel')
     await expect(lever).toBeVisible()
     await expect(lever.getByText('Anforderungslücke')).toBeVisible()
-    await expect(lever.getByText(/Hebel \d+/).first()).toBeVisible()
+    // Judo hat seit dem Rückzug unbelegter Referenzen kein Perzentil mehr: keine Rangfolge, sondern der Grund.
+    await expect(lever.getByText(/Sobald eine Achse deiner Disziplin belegt ist/)).toBeVisible()
+    await expect(lever.getByText(/Hebel \d+/)).toHaveCount(0)
     // Die App sagt WO, nicht WAS.
     await expect(lever.getByText(/Was dort zu tun ist, entscheidest du/)).toBeVisible()
 
@@ -79,6 +85,20 @@ test.describe('Anforderungslücke und Wettkampf auf der Übersicht', () => {
     await expect(competition.getByText(/nimmt an, dass nichts anders wird/)).toBeVisible()
 
     await expect(page.getByTestId('between-panel')).toBeVisible()
+  })
+
+  test('mit belegten Perzentilen steht die Rangfolge mit Hebel da', async ({ page }) => {
+    const lift = (slug: string, ratio: number): StoredResult => ({
+      ...result(slug, '2026-05-02', ratio * 80),
+      values: { weightKg: ratio * 80, reps: 1 },
+      metrics: { relative_strength_bw: ratio },
+      protocol: { version: '1.0', method: 'direct_1rm', tester: '', deviation: '', abortReason: '', invalidAttempts: [] },
+    })
+    await openSeeded(page, [lift('back_squat_1rm', 2.3), lift('bench_press_1rm', 1.6), lift('deadlift_1rm', 2.7)], { disciplineId: 'powerlifting', level: 'competitive' })
+    await page.goto('/uebersicht', { waitUntil: 'domcontentloaded' })
+    const lever = page.getByTestId('lever-panel')
+    await expect(lever.getByText(/Hebel \d+/).first()).toBeVisible()
+    await expect(lever.getByText(/Was dort zu tun ist, entscheidest du/)).toBeVisible()
   })
 
   test('die Analyse zeigt die ganze Rangfolge samt Rechenweg', async ({ page }) => {

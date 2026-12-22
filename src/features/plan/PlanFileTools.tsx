@@ -3,12 +3,10 @@ import { useTranslation } from 'react-i18next'
 import { Download, Upload } from 'lucide-react'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { newId, type StoredTrainingBlock } from '@/lib/store/localStore'
-import { planMode } from '@/domain/planMode'
-import { familyOfDiscipline } from '@/domain/trainingPlan'
-import { exportPlan, importPlan, planFileLosses, PLAN_FILE_MAX_BYTES, type ImportReport } from '@/domain/planFile'
+import { exportPlan, planFileLosses, PLAN_FILE_MAX_BYTES, type ImportReport } from '@/domain/planFile'
+import { usePlanReader } from '@/features/plan/usePlanReader'
 import { lossText, PlanLossNote } from '@/features/plan/PlanLossNote'
 import { saveAsTemplate } from '@/domain/planLibrary'
-import { localDay } from '@/domain/diary'
 
 /** Export eines Blocks als Datei. Die Datei trägt Struktur und Eigenes, keine Gesundheitsdaten. */
 export function PlanExportButton({ block }: { block: StoredTrainingBlock }) {
@@ -44,25 +42,15 @@ export function PlanExportButton({ block }: { block: StoredTrainingBlock }) {
 /** Import aus einer Datei, nur wenn kein aktiver Block läuft (nichts wird überschrieben). */
 export function PlanImportButton({ onImported }: { onImported: (report: ImportReport) => void }) {
   const { t } = useTranslation()
-  const { data, saveTrainingBlock } = useAppData()
+  const { saveTrainingBlock } = useAppData()
+  const read = usePlanReader()
   const input = useRef<HTMLInputElement>(null)
   const [message, setMessage] = useState<string | null>(null)
-  const profile = data.profile
 
   const onFile = async (file: File | undefined) => {
     if (!file) return
     if (file.size > PLAN_FILE_MAX_BYTES) return setMessage(t('file.err.too_big'))
-    const now = new Date().toISOString()
-    const r = importPlan(await file.text(), {
-      newId,
-      now,
-      startDay: localDay()
-,
-      disciplineId: profile.disciplineId,
-      family: familyOfDiscipline(profile.disciplineId),
-      trainingAgeYears: profile.trainingAgeYears,
-      mode: planMode(import.meta.env?.VITE_TRAINING_PLAN),
-    })
+    const r = await read(await file.text())
     if (!r.ok) return setMessage(t(`file.err.${r.error}`))
     saveTrainingBlock(r.block)
     setMessage(null)

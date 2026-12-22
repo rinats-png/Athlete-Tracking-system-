@@ -2018,7 +2018,7 @@
       "largestShare": "Grootste tijdsaandeel: {{station}} — een beschrijving, nog geen bevinding.",
       "share": "{{pct}} % van de totale tijd",
       "vsMedian": "je mediaan {{median}}, {{delta}} %",
-      "method": "De mediaan komt uit je eerdere simulaties. Een oordeel is er vanaf vier eerdere simulaties: dan is bekend hoe sterk een station bij jou van keer tot keer schommelt (× 1,96·√2, minstens 3 %)."
+      "method": "De mediaan komt uit je eerdere simulaties. Een oordeel is er vanaf vier eerdere simulaties: dan is bekend hoe sterk een station bij jou van keer tot keer schommelt (× 1,96·√2, minstens 3 %). Deze drempel is een keuze van de app."
     },
     "combat": {
       "title": "Vechtsportrondes",
@@ -4021,20 +4021,19 @@
   "file": {
     "export": "Plan exporteren",
     "import": "Plan uit bestand importeren",
-    "importNote": "Een KYDON-planbestand (JSON). De app neemt dosis en bewijs nooit uit het bestand over: trainingen met een bekende regel worden opnieuw opgebouwd uit het register, de rest wordt eigen training. Importeren kan alleen zonder actief blok.",
-    "report": "{{fromRules}} trainingen uit regels, {{own}} eigen trainingen, waarvan {{unknownRules}} met een onbekende of niet toegestane regel, {{skipped}} overgeslagen.",
+    "importNote": "Een KYDON-planbestand (JSON). De app neemt bewijs en beoordelingsstatus nooit uit het bestand over: regeltrainingen komen uit het register, bibliotheektrainingen worden vergeleken met de bibliotheek op dit apparaat, de rest wordt eigen training. Importeren kan alleen zonder actief blok.",
+    "report": "{{fromRules}} trainingen uit regels, {{fromLibrary}} uit de bibliotheek, {{own}} eigen trainingen, waarvan {{unknownRules}} met een onbekende of niet toegestane regel, {{skipped}} overgeslagen.",
     "err": {
       "too_big": "Het bestand is te groot.",
       "not_json": "Het bestand is geen geldige JSON.",
-      "not_a_plan": "Het bestand is geen KYDON-plan."
+      "not_a_plan": "Het bestand is geen KYDON-plan.",
+      "newer": "Dit plan komt uit een nieuwere versie van de app. Werk de app bij en probeer het opnieuw.",
+      "library": "Dit plan bouwt op een bibliotheekplan dat deze versie van de app niet heeft. Werk de app bij en probeer het opnieuw.",
+      "unreviewed": "Dit plan bevat bibliotheekinhoud die nog niet beoordeeld of aangepast is. Deze versie van de app neemt het niet over."
     },
     "loss": {
       "intro": "Dit kan niet zonder verlies, dus er wordt niets geëxporteerd, opgeslagen of toegewezen. Het plan bevat:",
-      "conditioning": "duur- en conditieonderdelen",
-      "dose": "tijd-, afstand- of tekstdoelen in plaats van herhalingen",
-      "restRpe": "rusttijden, RPE-doelen of oefennotities",
-      "parts": "blokken die het bestand niet kan bevatten",
-      "limits": "te veel oefeningen, te lange namen of open aantallen sets"
+      "limits": "te veel of te grote trainingen"
     }
   },
   "hr": {
@@ -4414,7 +4413,8 @@
       "So": "Zo"
     },
     "retest": "Hertest aan het eind",
-    "errorNote": "Meetfout (nog zonder bron; tot dan geen oordeel \"beter/slechter\"):",
+    "errorNote": "Dit kan het resultaat vertekenen:",
+    "noTypicalError": "Voor deze test is er geen onderbouwde meetfout.",
     "rules": "Regels achter het plan",
     "rulesNote": "Elke dosis moet binnen deze methoderegels blijven – ook na elke aanpassing. Alle regels wachten nog op vakinhoudelijke controle.",
     "cutoff": "Stoppen bij",
@@ -6562,5 +6562,11 @@
     "continue": "Voortzetten",
     "pause": "Pauzeren",
     "isPaused": "Dit plan is gepauzeerd. Alle trainingen zijn bewaard."
+  },
+  "planSuspect": {
+    "title": "Dit plan is onvolledig",
+    "conditioning": "Duurdeel ontbreekt in: {{sessions}}",
+    "dose": "Een waarde met eenheid of bereik werd een aantal herhalingen – {{items}}",
+    "action": "De oorzaak was een eerdere fout bij het opslaan. Er is niets verwijderd. Maak het plan opnieuw aan vanuit de bibliotheek."
   }
 }
