@@ -18,7 +18,7 @@
  *
  * Welche Modelle überhaupt in Frage kommen, entscheidet der Betreiber nach R13.20-H (Rechte: K2;
  * LiteHRNet und RTMPose ausdrücklich NICHT fürs Produkt). Die Zuordnung der Punkte ist dieselbe wie im
- * Prüfstand (`tools/motion-validation/modelle/schnittstelle.mjs`, `altpose/punktzuordnung.py`).
+ * Prüfstand (Ordner «motion-validation», `modelle/schnittstelle.mjs`, `altpose/punktzuordnung.py`).
  *
  * Rein: kein DOM, kein Netz, kein Speicher.
  */
@@ -88,7 +88,7 @@ export function nachMp33(punkte: readonly FremdPunkt[], schema: PunktSchema, art
 
 /** Vertrag eines austauschbaren Posenmodells (vorbereitet; heute erfüllt ihn nur MediaPipe über pose.ts). */
 export interface PoseModelAdapter {
-  /** Kennung wie im Modellkatalog des Prüfstands (`tools/motion-validation/modelle/katalog.json`). */
+  /** Kennung wie im Modellkatalog des Prüfstands (Ordner «motion-validation», `modelle/katalog.json`). */
   id: string
   schema: 'mp33' | PunktSchema
   abbildung: KonfidenzAbbildung
