@@ -147,3 +147,17 @@ Geburts- und Testdatum; die geladene Kopie wurde gelöscht.
 **6, 22.12.2026, Festlegung der Koordination, Ergebnisse bekannt.** Bis der Betreiber entscheidet, gilt strenger: übergeben wird erst ab 120 Personen, P10/P90 erst ab 400
 (`hausvorschlag`). Berechnete Werte kleinerer Gruppen bleiben in den Dateien, tragen aber `zurueck_grund`. Damit entfällt die CMJ-Übergabe.
 Schwimmen ist zurückgestellt, bis die Rechte an der Ausgangsdatenbank geklärt sind. Jede Kraftdreikampf-Gruppe nennt den Anteil der Starts ohne Altersangabe ihrer Wertung.
+
+**7, 22.12.2026, vor der Rechnung der Ausdauerdatensätze.** Bekannt waren bereits Gruppengrössen, Wertebereiche und Mediane je Jahrzehnt oder Zeitraum, noch keine
+Perzentile der hier festgelegten Gruppen. Quantile, Intervalle und Mindestzahlen wie §4, §5 und Nachtrag 6. Fehlende oder nicht lesbare Werte entfallen, sonst wird nichts entfernt.
+- `conte-college-15-meilen`, Test `run_1_5_mile`, Zeit in s (Schritt 1, weniger ist besser): nur `Mode` = R (gelaufen), `Year` ab 2010, `Age` angegeben und 18 bis 24,
+  je Geschlecht (Leerzeichen im Geschlechtsfeld entfernen). Ältere Jahrgänge bleiben draussen, weil sich die Zeiten über 50 Jahre stark verschoben haben. Gezählt werden
+  «Messungen»: Eine Person kann in mehreren Kursen vorkommen, die Datei erlaubt kein Wiedererkennen. Prüfrechnungen, nicht übergeben: (a) ohne Zeilen, die bis auf `SID`
+  gleichlautend sind, (b) alle Gelaufenen ab 2010 ohne Altersbedingung. Weicht der Median in (a) oder (b) um mehr als 2 % ab, wird die Gruppe zurückgestellt.
+- `katalonien-20m-shuttle`, Test `beep_test_20m`, Stufe (Schritt 0,5, mehr ist besser): Zeiträume 3 und 4 (2010–2019), 15 bis 16 Jahre, je Geschlecht. Personen.
+  Alle Werte bleiben, auch solche ausserhalb des Halbstufenrasters. Prüfrechnung, nicht übergeben: alle vier Zeiträume zusammen.
+- `rubin-tschechien-fitness-jugend`, Test `beep_test_20m`, nur als eigene Variante: Die Quelle nutzt die FitnessGram-Fassung (Start 8,0 km/h, zweite Stufe 9,0, dann +0,5) und
+  zählt Bahnen; KYDON nutzt die Fassung nach Léger (Start 8,5) und Stufen. Keine Umrechnung. Bahnen (Schritt 1, mehr ist besser), je Geschlecht (1 = Jungen, 2 = Mädchen) und Alter
+  12–14, 15–16, 17–18. Alle Gruppen sind zurückgestellt, solange KYDON diese Variante nicht führt.
+- Nicht gerechnet: selbst angegebene Rennzeiten (Vickers; in Welle 2 als nicht passend beurteilt), Yo-Yo IR1 in der Kinderfassung über 16 m (Test fehlt in KYDON),
+  geschätzte VO2peak (Ingle), sowie Datensätze unter 120 Personen je Gruppe (Chongqing, Moreno) oder mit widersprüchlichen Angaben (Almeida-Neto).
