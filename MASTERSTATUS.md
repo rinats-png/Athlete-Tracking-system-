@@ -3,6 +3,21 @@
 Quelle: lokaler Arbeitsstand, zusammengefasst und bereinigt. Alle Zahlen sind die zuletzt **gemessenen**; nichts wurde
 geschätzt, um besser auszusehen. Wo ein Wert veraltet sein kann, steht der Zeitpunkt dabei.
 
+## 0. Aktueller Stand (22.12.2026, 18:00) – geht allem Folgenden vor
+
+Die Abschnitte 1 bis 8 beschreiben den Stand der **Übergabe** vom Mittag und bleiben als Vergleich stehen. Laufende Zahlen stehen in den
+Berichten unter [docs/sprint/berichte/](docs/sprint/berichte/), die Arbeitsteilung in [docs/sprint/SITZUNGEN.md](docs/sprint/SITZUNGEN.md).
+
+| Punkt | Stand |
+|---|---|
+| Integrationszweig | `cloud/integration`; die drei bei der Übergabe offenen Zweige sind eingearbeitet |
+| Letzter vollständiger Prüflauf (Chromium) | auf `87e91cd`: Telefon 3650 grün, 7 rot, 19 ausgelassen; Desktop 3630 grün, 6 rot, 40 ausgelassen. Ein neuer Lauf auf `5b2f604` ist unterwegs; spätere Stände nur mit betroffenen Fällen geprüft |
+| Tests mit nutzbarem Fremdvergleich | **9 von 160 (5,6 %)**: 5 mit Einstufung, 4 nur als Orientierung oder Gruppenmittel. Zahlen mehrfach durch KI gelesen, keine menschliche Fachprüfung |
+| Zweite Recherchewelle | Gruppen A, C, D: 50 von 50 entschieden (dazu 3 Schwimmtests); Gruppe B: 96 von 96 entschieden. Titel zweier Zusammenführungen nennen ältere Zwischenstände (40/50 und 80/96); massgeblich sind die Dateien in `docs/forschung/welle2/` |
+| Abgleich (P0) | 15 Fehler behoben auf `cloud/p0-gesamt`, weitere aus zwei Gegenprüfungen in Arbeit; nur am nachgestellten Server geprüft, noch **nicht** in der Integration |
+| Unabhängig abgenommen | **0 Pakete**. Ein Paket (Prüfung der Bewertungsengine) gilt mit Einschränkung als abnahmefähig |
+| Zweitrecherche und Referenzdatenbank | begonnen 22.12., 17:50 ([Auftrag 5](docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md)) |
+
 ## 1. Code- und Zweigstand
 
 | Punkt | Wert |
@@ -25,7 +40,7 @@ Ausgangswerte des Masterauftrags (vor dem Umbau): 160 Tests, 17 Fremdvergleiche,
 0 vollständig abgedeckt, rund 23,9 % technisch, 0 % abgenommen. Die damaligen Zahlen sind **keine Quoten**.
 
 Wissenschaft im Detail (Stand `3fe1a9c1`; Tests mit Merkmal): Referenz irgendeiner Art in der App nutzbar 17 (10,6 %), davon
-zahlengleich zweitgelesen 2 (1,3 %); nur persönlicher Vergleich 143 (89,4 %). Altersabhängig 6, geschlechtsspezifisch 12,
+zahlengleich zweitgelesen 2 (1,3 %, Stand am Mittag; aktuell siehe Abschnitt 0); nur persönlicher Vergleich 143 (89,4 %). Altersabhängig 6, geschlechtsspezifisch 12,
 sportartspezifisch 17, leistungsniveauspezifisch 17, echter Perzentilvergleich 1 (jeweils «in der App nutzbar»).
 «Vollständig funktionsfähig je Test» wurde **nicht geprüft**. Überlappende Kategorien nicht addieren.
 Neuere Befunde (10:05): von 15 gezeigten Fremdvergleichen wurde **keiner unverändert bestätigt** (7 korrigieren, 8 sperren,
