@@ -4668,7 +4668,13 @@
         "pyramid": "12, 10, 8 gentagelser. Du indstiller vægten for hvert sæt.",
         "reverse_pyramid": "8, 10, 12 gentagelser. Du indstiller vægten for hvert sæt."
       },
-      "own": "Pauser og opdeling er vores udgangspunkt, alt kan ændres."
+      "own": "Pauser og opdeling er vores udgangspunkt, alt kan ændres.",
+      "tooLong": "{{name}} blev ikke brugt, fordi ikke alle sæt kan være der. Sæt der skal bruges: {{need}}, ledige: {{free}}. Slet sæt, vælg en kortere form eller lav den i en ny træning."
+    },
+    "max": {
+      "exercise": "Højst {{max}} sæt pr. øvelse.",
+      "delete": "Slet først et sæt for at tilføje et nyt.",
+      "session": "Højst {{max}} sæt pr. træning. Start en ny træning til flere sæt."
     }
   },
   "fit": {

@@ -4668,7 +4668,13 @@
         "pyramid": "12, 10, 8 repetisjoner. Du stiller inn vekten for hvert sett.",
         "reverse_pyramid": "8, 10, 12 repetisjoner. Du stiller inn vekten for hvert sett."
       },
-      "own": "Pauser og oppdeling er vårt utgangspunkt, alt kan endres."
+      "own": "Pauser og oppdeling er vårt utgangspunkt, alt kan endres.",
+      "tooLong": "{{name}} ble ikke brukt fordi ikke alle settene får plass. Sett som trengs: {{need}}, ledige: {{free}}. Slett sett, velg et kortere oppsett eller gjør det i en ny økt."
+    },
+    "max": {
+      "exercise": "Høyst {{max}} sett per øvelse.",
+      "delete": "Slett et sett først for å legge til et nytt.",
+      "session": "Høyst {{max}} sett per økt. Start en ny økt for flere sett."
     }
   },
   "fit": {

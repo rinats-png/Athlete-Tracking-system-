@@ -60,7 +60,7 @@ import {
   type StoredResult,
   type StoredPlanCompletion,
 } from './localStore'
-import { workoutFromSets, correctedSets, type SetLogEntry } from '@/domain/setLog'
+import { workoutFromSets, correctedSets, MAX_SETS_PER_SESSION, type SetLogEntry } from '@/domain/setLog'
 import { keepWithin } from '@/domain/listLimit'
 import { compactWorkoutsMotion, keepCalibrations, keepMotionEntries, withoutMotion } from '@/domain/motionRecord'
 import type { CalibrationRecordV1 } from '@/domain/biomech/types'
@@ -1123,7 +1123,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
             if (a.id !== current.activeAthleteId) return a
             const block = a.trainingBlocks.find((b) => b.id === blockId)
             if (!block) return a
-            const logged = (sets ?? []).slice(0, 160)
+            const logged = (sets ?? []).slice(0, MAX_SETS_PER_SESSION)
             const diarySessionId = newId()
             // Bewegungsdaten (R12.9) stehen nur am Training, nicht doppelt an der Erledigung.
             const completion = { sessionId, day, durationMin, rpe, diarySessionId, avgHr: hr?.avg ?? null, maxHr: hr?.max ?? null, feedback: feedback ?? null, pain: pain ?? false, planDay: planDayFor(block, planDay ?? day, day), sets: logged.map(withoutMotion), swaps: (swaps ?? []).slice(0, 12), ...completionResultFields(result) }
@@ -1155,7 +1155,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
             const diary = existing
               ? a.diary.map((e) => (e.day === day ? { ...e, sessions: [...e.sessions, session], updatedAt: now } : e))
               : [...a.diary, { id: newId(), day, weightKg: null, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [session], note: '', createdAt: now, updatedAt: now }]
-            const workout = workoutFromSets((sets ?? []).slice(0, 160), { id: newId(), day, title, diarySessionId, now, newId, legacyOf: catalogKeyOf })
+            const workout = workoutFromSets((sets ?? []).slice(0, MAX_SETS_PER_SESSION), { id: newId(), day, title, diarySessionId, now, newId, legacyOf: catalogKeyOf })
             return { ...a, diary, workouts: workout ? compactWorkoutsMotion([...a.workouts, workout]) : a.workouts }
           }),
         })
