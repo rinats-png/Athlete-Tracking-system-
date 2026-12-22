@@ -32,9 +32,15 @@ permissions:
   contents: read
 
 jobs:
-  gate:
+  # Schnelles Tor: läuft immer und vollständig, auf jedem Zweig.
+  tor:
+    name: Schnelles Tor
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
+    outputs:
+      voll: ${{ steps.umfang.outputs.voll }}
+      projekte: ${{ steps.umfang.outputs.projekte }}
+      parallel: ${{ steps.umfang.outputs.parallel }}
     steps:
       - uses: actions/checkout@v4
 
@@ -77,16 +83,84 @@ jobs:
         # Umgebungsvariable ins Bündel gelangt, steht im Quelltext nirgends.
         run: node scripts/scanSecrets.mjs
 
+      # Vollständig (desktop und phone): main, Pull Requests, die beiden
+      # Integrationszweige und der wöchentliche Lauf. Arbeitszweige fahren nur
+      # das Profil phone, mit ALLEN Prüffällen dieses Profils; desktop fehlt
+      # dort und wird in der Zusammenfassung des Laufs so genannt.
+      - name: Umfang der Browserprüfung festlegen
+        id: umfang
+        env:
+          VOLL: ${{ github.event_name != 'push' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/cloud/integration' || github.ref == 'refs/heads/umbau/integration' }}
+        run: |
+          echo "voll=$VOLL" >> "$GITHUB_OUTPUT"
+          if [ "$VOLL" = "true" ]; then
+            echo "projekte=--project=desktop --project=phone" >> "$GITHUB_OUTPUT"
+            echo "parallel=10" >> "$GITHUB_OUTPUT"
+          else
+            echo "projekte=--project=phone" >> "$GITHUB_OUTPUT"
+            echo "parallel=5" >> "$GITHUB_OUTPUT"
+          fi
+
+  browser:
+    name: Browserfälle ${{ matrix.teil }}/10
+    needs: tor
+    runs-on: ubuntu-latest
+    # Der längste Teil (er enthält die Barrierefreiheitsprüfung) brauchte auf
+    # einem 4-Kern-Rechner rechnerisch rund 31 Minuten, die übrigen 5 bis 26.
+    timeout-minutes: 45
+    strategy:
+      # Ein roter Teil bricht die anderen nicht ab: sonst blieben Fälle ungelaufen.
+      fail-fast: false
+      max-parallel: ${{ fromJSON(needs.tor.outputs.parallel) }}
+      matrix:
+        teil: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
       - name: Browser bereitstellen
         run: npx playwright install --with-deps chromium
 
       - name: Tests
-        run: npx playwright test --project=desktop --project=phone
+        run: npx playwright test ${{ needs.tor.outputs.projekte }} --shard=${{ matrix.teil }}/10
 
       - name: Prüfbericht bei Fehlschlag sichern
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-report
-          path: playwright-report/
+          name: playwright-report-${{ matrix.teil }}
+          path: |
+            playwright-report/
+            test-results/
           retention-days: 7
+
+  # Ein einziges Ergebnis für den ganzen Lauf, mit offener Angabe des Umfangs.
+  gate:
+    name: gate
+    if: always()
+    needs: [tor, browser]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Umfang nennen und Ergebnis zusammenfassen
+        env:
+          VOLL: ${{ needs.tor.outputs.voll }}
+          TOR: ${{ needs.tor.result }}
+          BROWSER: ${{ needs.browser.result }}
+        run: |
+          {
+            echo "Schnelles Tor: $TOR. Browserfälle: $BROWSER."
+            if [ "$VOLL" = "true" ]; then
+              echo "Umfang: VOLLSTÄNDIG (desktop und phone, 10 Teile)."
+            else
+              echo "Umfang: TEILPRÜFUNG, nur Profil phone (alle Fälle, 10 Teile). Nicht gelaufen: desktop."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          [ "$TOR" = "success" ] && [ "$BROWSER" = "success" ]
