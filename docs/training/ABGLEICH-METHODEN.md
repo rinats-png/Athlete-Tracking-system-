@@ -1,0 +1,117 @@
+# Abgleich: Trainingsmethoden der Zweitrecherche
+
+Stand 22. Dezember 2026, Zweig `cloud/s-methoden`. Eigene Beschreibung des Bestands; das Forschungspaket selbst liegt nicht im Repository.
+Quellen und Fehler: [QUELLENPRUEFUNG-METHODEN.md](QUELLENPRUEFUNG-METHODEN.md).
+
+**Bestand vor dieser Sitzung, 84 Methoden: 10 vorhanden, 44 teilweise, 30 fehlten.**
+«Vorhanden» heisst: ein Athlet kann es heute durchführen und festhalten. Es heisst nicht, dass die Methode wirkt oder abgenommen ist.
+**Fett** in der letzten Spalte: in dieser Sitzung gebaut, noch nicht abgenommen.
+
+| Nr. | Bereich | Methode | Bestand | Was da ist oder fehlte | Weiter |
+|---|---|---|---|---|---|
+| 1 | Kraft | German Volume Training · 10 × 10 | teilweise | Bis 20 Sätze je Übung, Pause und Wiederholungen je Satz frei. Es fehlte: Format mit einem Tipp und die Summe «86 von 100» | Satzform (Paket 2) |
+| 2 | Kraft | Doppelte Progression mit Reserve | teilweise | Hinweis auf mehr Last nach mehreren guten Einheiten, ohne Betrag; sperrt bei Schmerz und Entlastung | bleibt |
+| 3 | Kraft | Cluster-Sätze | fehlt | Nur von Hand über viele kurze Sätze; keine kurze Pause innerhalb des Blocks | Satzform (Paket 2) |
+| 4 | Kraft | Reduktionssätze | teilweise | Satzart «Reduktionssatz» vorhanden, Pause lief trotzdem voll | Satzform (Paket 2) |
+| 5 | Kraft | Rest-Pause | fehlt | Keine kurze Pause innerhalb des Satzes | Satzform (Paket 2) |
+| 6 | Kraft | Pyramide und umgekehrte Pyramide | teilweise | Last und Wiederholungen je Satz frei, kein Format | Satzform (Paket 2) |
+| 7 | Kraft | Supersatz und Wechselpaar | teilweise | Supersatz im Plan vorhanden, im freien Training nicht | Paket 2, nach Absprache |
+| 8 | Kraft | Geschwindigkeitsgesteuerte Sätze | teilweise | Geschwindigkeit über Kameramessung der Stange, kein Abbruch nach Verlust | bleibt (Messfehler zuerst klären) |
+| 9 | Kraft | Isometrisch halten oder gegen Widerstand drücken | vorhanden | Haltezeit je Satz, Stoppuhr, Last optional | — |
+| 10 | Kraft | Schwungradtraining | fehlt | Kein Schwungradgerät im Gerätekatalog | nicht geplant |
+| 11 | Schnellkraft | Komplex- und Kontrasttraining | teilweise | Schwere und schnelle Übung als Supersatz im Plan, ohne Pause innerhalb des Paars | Paket 2, nach Absprache |
+| 12 | Schnellkraft | Schlittensprints | teilweise | Übung Schlittensprint mit Last und Strecke; keine Last aus dem Tempoverlust | bleibt |
+| 13 | Schnellkraft | Geplanter und reaktiver Richtungswechsel | teilweise | Übungen für geplante und reaktive Richtungswechsel, Reaktionstest; keine Auswertung Seite gegen Seite | bleibt |
+| 14 | Zielgruppen | Nachwuchs · Technik vor Last | teilweise | Altersgrenzen und Schutzregeln, keine eigene Technikstufe | bleibt |
+| 15 | Zielgruppen | Ältere Einsteiger · Alltagskraft | teilweise | Übungen und Tests vorhanden, kein eigener Einstieg | bleibt |
+| 16 | Zielgruppen | Rollstuhlsport · Belastung der oberen Extremität | fehlt | Keine Übungen und keine Lastzählung für den Rollstuhl | fachlich offen |
+| 17 | Intervalle | 10 × 60 s hart mit 60 s locker | teilweise | Freie Intervalle; Auslaufen zählte nicht als eigene Phase | **Uhr: «10 × 60/60 kontrolliert»** |
+| 18 | Intervalle | 10 × 1 min all-out, 1 min Pause | teilweise | Gleiche Zeiten möglich, aber nicht von Nr. 17 zu unterscheiden | **Uhr: «10 × 60/60 so viel wie möglich», ohne Quelle gekennzeichnet** |
+| 19 | Intervalle | Sprintintervalle am Ergometer | teilweise | Nur von Hand einstellbar | **Uhr: «4 × 30 s / 4 min» mit Auslaufen** |
+| 20 | Intervalle | Wiederholte Kurzsprints | fehlt | Kein Startintervall mit Strecke, kein Eintrag, wie viele Sprints fertig sind | **Uhr: «6 × 30 m / 20 s», jeder Sprint wird angetippt** |
+| 21 | Intervalle | 4 × 4 Minuten | teilweise | Nur von Hand; 4 × 4 auch als Regel im Plan | **Uhr: «4 × 4 min»** |
+| 22 | Intervalle | Rad · 30/15 in Blöcken | fehlt | Keine Serien mit Serienpause | **Uhr: «30/15 in Blöcken»** |
+| 23 | Intervalle | 20/10 und Tabata | vorhanden | Tabata 8 × 20/10 | — |
+| 24 | Intervalle | 30–15 IFT als Ausgangspunkt | fehlt | Test nicht im Katalog; Vorgaben daraus nicht ableitbar | Sitzung Referenzen, nicht hier |
+| 25 | Funktionell | EMOM · jede Minute starten | teilweise | EMOM lief, jede Minute galt als geschafft | **Haken je Minute, offene Minuten bleiben sichtbar** |
+| 26 | Funktionell | AMRAP · Runden im Zeitfenster | teilweise | AMRAP zählte Runden, keine angebrochene Runde | **Stationen antippen, Rest wird mitgezählt** |
+| 27 | Funktionell | Auf Zeit · Runden oder Chipper | fehlt | Keine Uhr, die bis «fertig» läuft | **Uhr: «Auf Zeit» mit Zeitgrenze** |
+| 28 | Funktionell | Leiter · 2/4/6/8 und zurück | fehlt | — | **Uhr: «Leiter», Wiederholungen gesamt oder je Seite** |
+| 29 | Funktionell | Hybrid · Lauf und Stationen | teilweise | HYROX-Vorlagen und Wettkampfsimulation; die Uhr führt Lauf und Station nicht im Wechsel | bleibt |
+| 30 | Teamsport | Kleine Spielformen im Fussball | teilweise | Uhr für Blöcke; Spielerzahl und Feldgrösse nur als Notiz | bleibt |
+| 31 | Ausdauer | Laufen · Kraft als Ergänzung | vorhanden | Kraft und Lauf im selben Plan, Belastung gemeinsam | — |
+| 32 | Ausdauer | Rad · niedrige Trittfrequenz | fehlt | Trittfrequenz wird nicht als Trainingsvorgabe geführt | nicht geplant |
+| 33 | Ausdauer | Schwimmen · Atemmuskeltraining | fehlt | Kein Atemmuskeltraining | nicht geplant |
+| 34 | Planung | Kraft und Ausdauer kombinieren | vorhanden | Wochenplan mit Grenze für harte Einheiten | — |
+| 35 | Planung | Taper vor Wettkampf | vorhanden | Phase und Vorlagen zum Zuspitzen | — |
+| 36 | Planung | Belastung über Dauer und Empfinden | vorhanden | Dauer × Empfinden, Verlauf der Belastung | — |
+| 37 | Beweglichkeit | Dynamisches Aufwärmen | teilweise | Übungen vorhanden, kein geführtes Aufwärmen | Paket 4 |
+| 38 | Beweglichkeit | Kraft im nutzbaren Bewegungsumfang | teilweise | Kraftübungen über den vollen Weg, Bewegungsumfang nicht festgehalten | bleibt |
+| 39 | Beweglichkeit | Knie zur Wand · belastete Dorsalflexion | teilweise | Knie zur Wand als Übung; der Messtest in Zentimetern fehlt | Sitzung Referenzen (Test) |
+| 40 | Beweglichkeit | Foam Rolling als Option | fehlt | Rolle nicht im Übungskatalog | Sitzung Referenzdatenbank 2 |
+| 41 | Stabilität | Rumpf gegen Rotation | vorhanden | Pallof Press, Dead Bug, Bird Dog, Suitcase Carry | — |
+| 42 | Stabilität | Sprunggelenk · Gleichgewicht und Reaktion | fehlt | Weder Gleichgewichtstest noch Übungen auf dem Brett | Sitzung Referenzdatenbank 2 |
+| 43 | Stabilität | Hintere Kette · Nordic als Präventionsbaustein | vorhanden | Nordic Hamstring Curl mit Satz-Log | — |
+| 44 | Stabilität | Fussball · strukturiertes Aufwärmen | teilweise | Einzelne Übungen, kein zusammengestelltes Aufwärmen | fachlich offen (fremde Programme, Rechte) |
+| 45 | Kampfsport | Judo · IPPON als Aufwärmalternative | fehlt | Kein Programm | nur Verweis: Rechte |
+| 46 | Kampfsport | Kraft, Technik und Kondition trennen | vorhanden | Einheiten nach Art getrennt (Kraft, Technik, Kondition) | — |
+| 47 | Reha | Wiedereinstieg als Prozess | teilweise | Schmerz an der Einheit, Hinweis und keine Lasterhöhung; keine vereinbarten Schritte | Entwurf (Paket 5) |
+| 48 | Reha | Aussenbandverletzung am Sprunggelenk · PAASS | fehlt | Nur Einzeltests | Entwurf (Paket 5), Fachperson nötig |
+| 49 | Reha | Nach Rekonstruktion des vorderen Kreuzbands | fehlt | Nur Einzeltests | Entwurf (Paket 5), Fachperson nötig |
+| 50 | Reha | Achillessehne · mittlerer Abschnitt | fehlt | — | Entwurf (Paket 5), Fachperson nötig |
+| 51 | Reha | Akute Adduktorenverletzung | fehlt | Copenhagen-Übung vorhanden, kein Reha-Weg | Entwurf (Paket 5), Fachperson nötig |
+| 52 | Reha | Hinterer Oberschenkel · Rückkehr zum Sprint | fehlt | Sprinttests vorhanden, kein Reha-Weg | Entwurf (Paket 5), Fachperson nötig |
+| 53 | Reha | Schulter · Werfen, Schlagen und Schwimmen | fehlt | — | Entwurf (Paket 5), Fachperson nötig |
+| 54 | Reha | Vorderer Knieschmerz | fehlt | — | Entwurf (Paket 5), Fachperson nötig |
+| 55 | Reha | Rückenschmerzen · Aktivität wieder aufnehmen | fehlt | — | Entwurf (Paket 5), Fachperson nötig |
+| 56 | Reha | Kampfsport · Verdacht auf Gehirnerschütterung | fehlt | Kein Hinweis und keine Sperre | Entwurf (Paket 5), ärztlich |
+| 57 | Kampfsport | Boxen · Kurze Serien am Sandsack | fehlt | Runden vorhanden, keine kurzen Serien | **Uhr: «Kurze Schlagserien» 3 × 14 × 3/10** |
+| 58 | Kampfsport | Boxen · Beinarbeit und Führhand | teilweise | Seilspringen als Übung, Runden; Führhand nicht festgehalten | **Auslage je Runde, Aktionen zählen** |
+| 59 | Kampfsport | Judo · Vom ersten Kontakt zum Griff | teilweise | Judotests, Rundenuhr | **Seite, Partner, Aktionen je Runde** |
+| 60 | Kampfsport | Judo · Technikspezifische Wurfeingänge | teilweise | Uchi-komi-Tests vorhanden | **Seite, Puppe mit Masse, Aktionen je Runde** |
+| 61 | Kampfsport | Ringen · Rumpfkontrolle in der Grundstellung | teilweise | Rumpfübungen vorhanden | **Runden mit Partner oder Puppe** |
+| 62 | Kampfsport | Ringen · Stabilität beim Richtungswechsel | teilweise | Übungen für Richtungswechsel | **Runden mit Partner oder Puppe** |
+| 63 | Kampfsport | Taekwondo · Wiederholte Bandal-Chagi | fehlt | Keine Uhr für 10 × 6/10 in Sätzen | **Uhr: «Kurze Trittserien» 3 × 10 × 6/10** |
+| 64 | Kampfsport | Taekwondo · Aktive Hüftbeweglichkeit | teilweise | Beinschwingen, 90/90; aktiv und passiv nicht unterschieden | Paket 4 |
+| 65 | Kampfsport | BJJ · Guard halten oder passieren | teilweise | BJJ-Runden | **Position als Seite, Aktionen je Runde** |
+| 66 | Kampfsport | BJJ · Griffwechsel im Gi | teilweise | Runden, Griffkrafttests | **Aktionen je Runde** |
+| 67 | Kampfsport | MMA · Zwischen Stand und Boden wechseln | teilweise | MMA-Runden | **Aktionen je Runde** |
+| 68 | Kampfsport | Muay Thai · Beobachten und entscheiden | teilweise | Runden | **Muay-Thai-Zeiten, Auslage, Aktionen** |
+| 69 | Kampfsport | Kickboxen · Kurze Kombination mit Ausstieg | teilweise | Runden | **Kickboxzeiten, Auslage, Aktionen** |
+| 70 | Kampfsport | Karate · Distanzwechsel im Kumite | fehlt | Keine Kampfzeit für Karate | **Karatezeit, Auslage, Aktionen** |
+| 71 | Stabilität | Klettern · Schulterblattkontrolle im Stütz | teilweise | Liegestütz; Ringe fehlen | Sitzung Referenzdatenbank 2 |
+| 72 | Beweglichkeit | Golf · Rotation der vorderen Hüfte | teilweise | 90/90 Hip Switch, Open Book | Paket 4 |
+| 73 | Beweglichkeit | Tennis · Innenrotation der Schlagarmschulter | fehlt | Dehnung der hinteren Schulter fehlt | Sitzung Referenzdatenbank 2, Fachperson |
+| 74 | Stabilität | Schwimmen · Schulterrotation mit Band oder Hantel | fehlt | Innen- und Aussenrotation mit Band fehlen | Sitzung Referenzdatenbank 2 |
+| 75 | Beweglichkeit | Gewichtheben · Sprunggelenk in der tiefen Hocke | vorhanden | Knie zur Wand, tiefe Hocke halten | — |
+| 76 | Stabilität | Handball · Schulter und Rumpf vor der Wurfserie | fehlt | Schulterprogramm fehlt | Sitzung Referenzdatenbank 2 |
+| 77 | Stabilität | Basketball · Landen und Richtungswechsel | teilweise | Drop Landing, Abbremsen; kein Programm | bleibt |
+| 78 | Stabilität | Ski alpin · Beinachse und Rumpf unter einseitiger Last | teilweise | Nordic, Dead Bug; kein Programm | bleibt |
+| 79 | Beweglichkeit | Gerätturnen · Bewegungsweite und Sprungleistung | teilweise | Dehnübungen und Sprünge; aktiv und passiv nicht getrennt | Paket 4 |
+| 80 | Stabilität | Fussball · Adduktoren mit stufenweisem Hebel | teilweise | Copenhagen-Adduktion, Stufen nicht benannt | bleibt |
+| 81 | Stabilität | Laufen · Hüfte und Rumpf im Einstieg | teilweise | Einzelübungen | bleibt |
+| 82 | Beweglichkeit | Hürdensprint · Schwungbein und Nachziehbein | teilweise | Beinschwingen, Hürden-Hops | Paket 4 |
+| 83 | Beweglichkeit | Tanz und Ballett · Aktive Arabesque | teilweise | Beinschwingen; aktiv und passiv nicht getrennt | Paket 4 |
+| 84 | Stabilität | Volleyball · Sprunggelenk und Gleichgewicht | fehlt | Weder Gleichgewichtstest noch Übungen auf dem Brett | Sitzung Referenzdatenbank 2 |
+
+## Die zehn Uhren
+
+| Uhr | Bestand vorher | Jetzt |
+|---|---|---|
+| Rad 10 × 60/60 mit Auslaufen | teilweise: kein Auslaufen | eigenes Format, Auslaufen eigene Phase |
+| Frei 10 × 60/60 maximal | teilweise: nicht getrennt | eigenes Format, ohne Beleg gekennzeichnet |
+| 5 × 10/10 (Kurztest) | teilweise | frei einstellbar; kein eigenes Format, weil es nur die Uhr prüft |
+| Boxtechnik 6 × 3/15 | fehlte: unter 5 s ging nicht | Arbeit ab 2 s einstellbar |
+| 10 × 10 Wiederholungen | teilweise | Satzform, Paket 2 |
+| 5 × 10 Wiederholungen | teilweise | Satzform, Paket 2 |
+| 4 × 4 min | teilweise | eigenes Format |
+| EMOM 8 × 60 s | teilweise: jede Minute galt als geschafft | Haken je Minute |
+| 8 × 20/10 | vorhanden | Tabata bleibt; die Pause nach der letzten Runde entfällt weiterhin |
+| 4 × 30 s / 4 min | teilweise | eigenes Format |
+
+## Was die Uhr zählt
+
+- Zeit ist nicht Arbeit: Eine abgelaufene Zeit wird nie zu Wiederholungen. Es zählt, was angetippt oder am Ende eingetragen wird.
+- «Weiter» beendet eine Runde vorzeitig. Sie zählt nicht als geschafft, und die übersprungene Zeit nicht als Dauer.
+- War die App im Hintergrund, stimmt die Phase bei der Rückkehr, es kommt höchstens ein Signal, und der Abschluss fragt nach den Runden, die niemand gesehen hat.
+- Abbruch: Erreichtes bleibt und lässt sich speichern.
