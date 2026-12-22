@@ -3395,7 +3395,8 @@
     },
     "sessions": {
       "title": "Sessions",
-      "none": "With the chosen days and the available data, no session results."
+      "none": "With the chosen days and the available data, no session results.",
+      "noGap": "Your values do not currently show a gap. A comparison that is for orientation only is not enough for that."
     },
     "session": {
       "line": "{{day}} · {{intent}}",

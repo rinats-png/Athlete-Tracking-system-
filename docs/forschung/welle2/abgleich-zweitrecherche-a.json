@@ -18,7 +18,7 @@
   },
   "neu": {
    "nein": 31,
-   "neue Auswertung möglich": 2,
+   "zurückgestellt (unter 30 je Gruppe)": 2,
    "gesperrt": 1,
    "nur zusätzliche Zahlen": 1
   }
@@ -104,7 +104,7 @@
    "vergleich": "neue_quelle",
    "lesestand": "zwei",
    "urteil": "variante",
-   "neu_auswertbar": true,
+   "neu_auswertbar": false,
    "begruendung": "Freie, zweimal gleich gelesene Arbeit mit Mittel und SD für U15, U17 und U19; Feld, Hütchenabstand, Bauchlage und Hände auf Schulterhöhe stimmen mit der App überein. Abweichend sind drei statt zwei Läufe und ein festgelegter Zeitstart beim Kommando, daher nur als eigene Variante und als Orientierung. Die Zahlen des Paketauszugs stimmen: alle 30 Zeilen der Fussball.csv entsprechen Tabelle 2.",
    "paketfehler": [
     "Das Paket nennt Ergebniswerte der Arbeit von 2017 und vermerkt nur «separat prüfen»; dass sie unter NC-ND steht, fehlt."
@@ -124,13 +124,13 @@
     "Bisherige Messungen (bester aus 2, Zeitstart offen) nicht zuordnen."
    ],
    "offen": [
-    "Gruppengrössen: Aus Mittel und SD nachgerechnet treffen die Tabellen-n die gedruckten F-Werte für Illinois und beide Richtungswechseltests auf zwei Nachkommastellen, die Text-n nicht. Das spricht für die Tabellen, ist wegen der Rundung aber kein Beweis.",
+    "Gruppengrössen widersprechen sich: Tabellen U15 = 25 und U17 = 27, Abstract und Methodenteil umgekehrt. Zweimal nachgerechnet: Mit den Tabellen-n treffen drei gedruckte F-Werte genau, wegen der Rundung von Mittel und SD sind aber beide Angaben möglich. Nicht auflösbar ohne die Autoren.",
     "Zeitmessgerät und Pause beim Illinois-Lauf sind nicht angegeben; Handzeit und Lichtschranke daher nicht unterscheidbar.",
     "Freiheitsgrade in Tabelle 2 (1, 144) passen nicht zu drei Gruppen mit 75 Personen.",
     "Dieselbe Tabelle enthält 5-, 10- und 20-m-Zeiten (Start 0,5 m hinter der Schranke, bester aus 2): für die Sprinttests gesondert prüfen."
    ],
    "im_paket_als": "Protokoll weicht ab",
-   "neu": "neue Auswertung möglich"
+   "neu": "zurückgestellt (unter 30 je Gruppe)"
   },
   {
    "id": "repeated_jump_15s",
@@ -927,7 +927,7 @@
    "vergleich": "neue_quelle",
    "lesestand": "zwei",
    "urteil": "variante",
-   "neu_auswertbar": true,
+   "neu_auswertbar": false,
    "begruendung": "Ruhe und Erholung werden im Sitzen gemessen, dazu 30 Kniebeugen bis 90 Grad in 45 s nach Metronom; die App misst liegend, stehend, liegend. Formeln stimmen überein, und Tabelle 1 nennt Mittel und Streuung beider Indizes für 22 Frauen und 18 Männer. Als sitzende Variante für Erwachsene ist das umsetzbar, der Nutzen bleibt klein.",
    "paketfehler": [
     "Unvollständig: Rechte gelten als offen, der Artikel steht unter CC BY.",
@@ -946,7 +946,7 @@
     "Körperlage bei der Pulsmessung direkt nach den Kniebeugen nennt die Quelle nicht; vor dem Einbau festlegen und als Abweichung ausweisen"
    ],
    "im_paket_als": "Protokoll weicht ab",
-   "neu": "neue Auswertung möglich"
+   "neu": "zurückgestellt (unter 30 je Gruppe)"
   },
   {
    "id": "drop_jump_rsi",

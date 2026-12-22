@@ -3395,7 +3395,8 @@
     },
     "sessions": {
       "title": "Sessioner",
-      "none": "Med de valgte dage og de tilgængelige data bliver der ingen session."
+      "none": "Med de valgte dage og de tilgængelige data bliver der ingen session.",
+      "noGap": "Dine værdier viser lige nu ingen mangel. En sammenligning, der kun er til orientering, er ikke nok til det."
     },
     "session": {
       "line": "{{day}} · {{intent}}",

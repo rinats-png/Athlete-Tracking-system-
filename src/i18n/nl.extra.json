@@ -3395,7 +3395,8 @@
     },
     "sessions": {
       "title": "Trainingen",
-      "none": "Met de gekozen dagen en de beschikbare gegevens ontstaat geen training."
+      "none": "Met de gekozen dagen en de beschikbare gegevens ontstaat geen training.",
+      "noGap": "Je waarden tonen op dit moment geen achterstand. Een vergelijking die alleen ter oriëntatie dient, is daarvoor niet genoeg."
     },
     "session": {
       "line": "{{day}} · {{intent}}",
