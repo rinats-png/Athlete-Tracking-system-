@@ -2020,7 +2020,7 @@
       "wallBalls": "Wall balls"
     },
     "verdict": {
-      "no_history": "eerste simulatie",
+      "no_history": "nog geen vergelijking met dezelfde instellingen",
       "within_noise": "zonder oordeel",
       "slower": "in beide laatste simulaties langzamer dan je spreiding verklaart (vanaf {{detectable}} %)",
       "faster": "in beide laatste simulaties sneller dan je spreiding verklaart (vanaf {{detectable}} %)"
@@ -2028,8 +2028,8 @@
     "hyrox": {
       "title": "HYROX-simulatie",
       "empty": "Nog geen simulatie. Vastgelegd worden acht loopstukken en acht stations afzonderlijk — daaruit ontstaan loopverval en stationsaandelen.",
-      "of_one": "Van {{date}} · t.o.v. {{count}} eerdere simulatie",
-      "of_other": "Van {{date}} · t.o.v. {{count}} eerdere simulaties",
+      "of_one": "Van {{date}} · t.o.v. {{count}} eerdere simulatie met dezelfde instellingen",
+      "of_other": "Van {{date}} · t.o.v. {{count}} eerdere simulaties met dezelfde instellingen",
       "total": "Totaal",
       "runs": "Loopstukken",
       "stations": "Stations",

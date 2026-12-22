@@ -2020,7 +2020,7 @@
       "wallBalls": "Wall Balls"
     },
     "verdict": {
-      "no_history": "primera simulación",
+      "no_history": "aún sin comparación con las mismas condiciones",
       "within_noise": "sin veredicto",
       "slower": "en las dos últimas simulaciones, más lenta de lo que explica tu dispersión (a partir del {{detectable}} %)",
       "faster": "en las dos últimas simulaciones, más rápida de lo que explica tu dispersión (a partir del {{detectable}} %)"
@@ -2028,8 +2028,8 @@
     "hyrox": {
       "title": "Simulación HYROX",
       "empty": "Aún no hay simulaciones. Se registran ocho carreras y ocho estaciones por separado — de ahí salen la caída en carrera y la proporción de cada estación.",
-      "of_one": "Del {{date}} · frente a {{count}} simulación anterior",
-      "of_other": "Del {{date}} · frente a {{count}} simulaciones anteriores",
+      "of_one": "Del {{date}} · frente a {{count}} simulación anterior con las mismas condiciones",
+      "of_other": "Del {{date}} · frente a {{count}} simulaciones anteriores con las mismas condiciones",
       "total": "Total",
       "runs": "Carreras",
       "stations": "Estaciones",

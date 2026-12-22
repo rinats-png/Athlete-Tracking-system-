@@ -2020,7 +2020,7 @@
       "wallBalls": "Wall balls"
     },
     "verdict": {
-      "no_history": "first simulation",
+      "no_history": "no comparison with the same settings yet",
       "within_noise": "no verdict",
       "slower": "slower in both of your latest simulations than your variation explains (from {{detectable}} %)",
       "faster": "faster in both of your latest simulations than your variation explains (from {{detectable}} %)"
@@ -2028,8 +2028,8 @@
     "hyrox": {
       "title": "HYROX simulation",
       "empty": "No simulation yet. Eight runs and eight stations are recorded individually — run decay and station shares are derived from them.",
-      "of_one": "From {{date}} · against {{count}} earlier simulation",
-      "of_other": "From {{date}} · against {{count}} earlier simulations",
+      "of_one": "From {{date}} · against {{count}} earlier simulation with the same settings",
+      "of_other": "From {{date}} · against {{count}} earlier simulations with the same settings",
       "total": "Total",
       "runs": "Runs",
       "stations": "Stations",
