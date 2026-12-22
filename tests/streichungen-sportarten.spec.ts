@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { PROFILE_AXES } from '../src/data/profileAxes'
 import { RATIONALE_BY_ID } from '../src/data/sportRationale'
 import { TEST_CATALOG } from '../src/data/testCatalog'
+import { openDemo } from './helpers'
 import { SPRACHEN, pruefeUebersetzt, pruefeVerboten, texte } from './streichungen'
 
 /** Sportart-Texte ohne unbelegte Ursachen und Superlative (Vorschläge 2, 23, 81, 82). */
@@ -59,4 +60,11 @@ test('die Einschätzung ist in allen Sprachen gekennzeichnet', () => {
     expect(code, datei).toContain('useRationale')
     expect(code, `${datei}: nur über den Helfer`).not.toContain('rationaleFor')
   }
+})
+
+test('die Sportseite zeigt den Hinweis unter der Begründung', async ({ page }) => {
+  await openDemo(page)
+  await page.goto('/sport/half_marathon', { waitUntil: 'domcontentloaded' })
+  await page.getByRole('button', { name: 'Mehr dazu' }).first().click()
+  await expect(page.getByText(/nur ungefähr voraus\. Einschätzung von KYDON, nicht wissenschaftlich geprüft\./)).toBeVisible()
 })
