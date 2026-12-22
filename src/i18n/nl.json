@@ -425,7 +425,9 @@
     "dragFactor": "Drag factor (te zien op het toestel)",
     "split20S": "Tijd op 20 m",
     "split40S": "Tijd op 40 m",
-    "flyingRunUp": "Aanloop"
+    "flyingRunUp": "Aanloop",
+    "turnLeftS": "Tijd, draai op het linkerbeen",
+    "turnRightS": "Tijd, draai op het rechterbeen"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -519,7 +521,20 @@
     "e1rm_block_compare": "e1RM-blokvergelijking",
     "race_station_change": "Kleinste verandering per station",
     "press10RmKg": "Press 10RM",
-    "rsi": "Reactieve krachtindex (RSI)"
+    "rsi": "Reactieve krachtindex (RSI)",
+    "reps": "Herhalingen",
+    "durationSeconds": "Tijd",
+    "peakForceN": "Piekkracht",
+    "reboundHeightCm": "Spronghoogte",
+    "hopDistanceCm": "Sprongafstand, zwakkere kant (cm)",
+    "limbSymmetryIndex": "Zwakkere kant in % van de sterkere",
+    "meanSprintTimeS": "Gemiddelde sprinttijd (s)",
+    "rsaDecrementPercent": "Prestatieverlies over de sprints (%)",
+    "total5RmKg": "Som van de drie 5RM (kg)",
+    "hrDropBpm": "Hartslagdaling (bpm)",
+    "total3RmKg": "Som van de drie 3RM (kg)",
+    "total10RmKg": "Som van de drie 10RM (kg)",
+    "slowerSideTimeS": "Tijd, langzamere kant (s)"
   },
   "categoriesShort": {
     "endurance": "Uithouding",

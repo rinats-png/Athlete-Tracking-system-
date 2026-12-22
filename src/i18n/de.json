@@ -425,7 +425,9 @@
     "dragFactor": "Drag Factor (Anzeige am Gerät)",
     "split20S": "Zeit bei 20 m",
     "split40S": "Zeit bei 40 m",
-    "flyingRunUp": "Anlauf"
+    "flyingRunUp": "Anlauf",
+    "turnLeftS": "Zeit, Wende auf dem linken Bein",
+    "turnRightS": "Zeit, Wende auf dem rechten Bein"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -519,7 +521,20 @@
     "e1rm_block_compare": "e1RM-Blockvergleich",
     "race_station_change": "Kleinste Veränderung je Station",
     "press10RmKg": "Drücken 10RM",
-    "rsi": "Reaktivkraftindex (RSI)"
+    "rsi": "Reaktivkraftindex (RSI)",
+    "reps": "Wiederholungen",
+    "durationSeconds": "Zeit",
+    "peakForceN": "Spitzenkraft",
+    "reboundHeightCm": "Sprunghöhe",
+    "hopDistanceCm": "Sprungweite, schwächere Seite (cm)",
+    "limbSymmetryIndex": "Schwächere Seite in % der stärkeren",
+    "meanSprintTimeS": "Mittlere Sprintzeit (s)",
+    "rsaDecrementPercent": "Leistungsabfall über die Sprints (%)",
+    "total5RmKg": "Summe der drei 5RM (kg)",
+    "hrDropBpm": "Pulsabfall (bpm)",
+    "total3RmKg": "Summe der drei 3RM (kg)",
+    "total10RmKg": "Summe der drei 10RM (kg)",
+    "slowerSideTimeS": "Zeit, langsamere Seite (s)"
   },
   "categoriesShort": {
     "endurance": "Ausdauer",
@@ -771,7 +786,7 @@
     "axisNoRatingShort": "keine Referenz",
     "axisUnmeasured": "noch nicht gemessen",
     "strengths": "Deine Stärken",
-    "noStrengths": "Für Stärken braucht es mindestens drei belegte Achsen.",
+    "noStrengths": "Für Stärken braucht es mindestens drei Achsen mit Messwerten.",
     "potential": "Grösstes Potenzial",
     "potentialBody": "Die bisherige Diagnostik zeigt hier das grösste Verbesserungspotenzial.",
     "potentialUnmeasured": "Hier fehlt noch jede Messung — die grösste Lücke im Profil.",

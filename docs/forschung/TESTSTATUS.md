@@ -9,8 +9,8 @@ Erzeugt mit `npm run status:referenzen -- --stand`. Nicht von Hand ändern: «ta
 | Quelle gefunden, aber nicht ausreichend geprüft | 20 |
 | Quelle vorhanden, Protokoll abweichend | 58 |
 | Nutzungsstatus ungeklärt | 13 |
-| keine Quelle gefunden | 19 |
-| **Summe** | **160** |
+| keine Quelle gefunden | 20 |
+| **Summe** | **161** |
 
 Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach einer passend durchgeführten Messung einen Vergleich zeigt. Es heisst nicht, dass jede Person einen bekommt. Bei 0 dieser Tests gibt es eine Stufe, bei 9 nur eine Orientierung (Rang in der Gruppe ohne Stufe), bei 17 nur den Abstand zum Gruppenmittel.
 
@@ -176,3 +176,4 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach ei
 | `ift_30_15` | keine Quelle gefunden | 10.3389/fphys.2016.00510 | Gefundene freie Quelle nennt nur Reliabilität oder Gültigkeit, keine Vergleichswerte | – |
 | `plyo_push_up_10s` | keine Quelle gefunden | – | Keine frei nutzbare Quelle mit Vergleichswerten gefunden | – |
 | `burpee_test_3min` | keine Quelle gefunden | 10.3390/ijerph19105928 | Gefundene freie Quelle nennt nur Reliabilität oder Gültigkeit, keine Vergleichswerte | – |
+| `agility_505` | keine Quelle gefunden | – | Bewusst ohne Norm. Ablauf nach 10.3390/sports7010029; die Gruppenmittel dort sind keine Bevölkerungsnorm und nicht übernommen | – |

@@ -425,7 +425,9 @@
     "dragFactor": "Drag factor (visas på maskinen)",
     "split20S": "Tid vid 20 m",
     "split40S": "Tid vid 40 m",
-    "flyingRunUp": "Ansats"
+    "flyingRunUp": "Ansats",
+    "turnLeftS": "Tid, vändning på vänster ben",
+    "turnRightS": "Tid, vändning på höger ben"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -519,7 +521,20 @@
     "e1rm_block_compare": "e1RM-blockjämförelse",
     "race_station_change": "Minsta förändring per station",
     "press10RmKg": "Press 10RM",
-    "rsi": "Reaktivt styrkeindex (RSI)"
+    "rsi": "Reaktivt styrkeindex (RSI)",
+    "reps": "Repetitioner",
+    "durationSeconds": "Tid",
+    "peakForceN": "Toppkraft",
+    "reboundHeightCm": "Hopphöjd",
+    "hopDistanceCm": "Hopplängd, svagare sida (cm)",
+    "limbSymmetryIndex": "Svagare sida i % av den starkare",
+    "meanSprintTimeS": "Genomsnittlig sprinttid (s)",
+    "rsaDecrementPercent": "Prestationsfall över sprinterna (%)",
+    "total5RmKg": "Summa av de tre 5RM (kg)",
+    "hrDropBpm": "Pulsfall (bpm)",
+    "total3RmKg": "Summa av de tre 3RM (kg)",
+    "total10RmKg": "Summa av de tre 10RM (kg)",
+    "slowerSideTimeS": "Tid, långsammare sida (s)"
   },
   "categoriesShort": {
     "endurance": "Uthållighet",

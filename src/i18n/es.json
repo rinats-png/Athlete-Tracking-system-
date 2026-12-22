@@ -425,7 +425,9 @@
     "dragFactor": "Drag factor (indicado en el aparato)",
     "split20S": "Tiempo a los 20 m",
     "split40S": "Tiempo a los 40 m",
-    "flyingRunUp": "Carrera previa"
+    "flyingRunUp": "Carrera previa",
+    "turnLeftS": "Tiempo, giro sobre la pierna izquierda",
+    "turnRightS": "Tiempo, giro sobre la pierna derecha"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -519,7 +521,20 @@
     "e1rm_block_compare": "Comparación de bloques e1RM",
     "race_station_change": "Cambio mínimo por estación",
     "press10RmKg": "Press 10RM",
-    "rsi": "Índice de fuerza reactiva (RSI)"
+    "rsi": "Índice de fuerza reactiva (RSI)",
+    "reps": "Repeticiones",
+    "durationSeconds": "Tiempo",
+    "peakForceN": "Fuerza máxima",
+    "reboundHeightCm": "Altura de salto",
+    "hopDistanceCm": "Distancia de salto, lado más débil (cm)",
+    "limbSymmetryIndex": "Lado más débil en % del más fuerte",
+    "meanSprintTimeS": "Tiempo medio de sprint (s)",
+    "rsaDecrementPercent": "Caída del rendimiento en los sprints (%)",
+    "total5RmKg": "Suma de los tres 5RM (kg)",
+    "hrDropBpm": "Descenso del pulso (ppm)",
+    "total3RmKg": "Suma de los tres 3RM (kg)",
+    "total10RmKg": "Suma de los tres 10RM (kg)",
+    "slowerSideTimeS": "Tiempo, lado más lento (s)"
   },
   "categoriesShort": {
     "endurance": "Resistencia",

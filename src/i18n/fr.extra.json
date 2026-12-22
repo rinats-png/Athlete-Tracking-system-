@@ -999,7 +999,7 @@
     },
     "balance": "Équilibre",
     "balanceHint": "Écart entre l'axe mesuré le plus fort et le plus faible.",
-    "balanceTooFew": "Cela demande au moins deux axes étayés.",
+    "balanceTooFew": "Cela demande au moins deux axes avec des mesures.",
     "strongest": "Axe le plus fort",
     "weakest": "Axe le plus faible",
     "spread": "Écart",
@@ -2556,7 +2556,7 @@
       "apply": "Analyser à nouveau",
       "captureWhy": "Seulement nécessaire si la vidéo est lue au ralenti et que le fichier n'indique pas la fréquence d'enregistrement. Tous les temps sont alors convertis en temps réel.",
       "effective": "Fréquence d'images effective",
-      "effectiveSub": "images lues par seconde de temps réel, lacunes comprises ; écart médian : {{nominal}} images/s",
+      "effectiveSub": "images lues par seconde de temps réel, lacunes comprises ; l’écart hors lacunes correspond à {{nominal}} images/s",
       "missing": "Images manquantes",
       "missingSub": "{{missing}} images dans {{gaps}} lacunes ; sans personne détectée : {{noPerson}}",
       "intervals": "Variation des écarts entre images",
@@ -7387,5 +7387,18 @@
       "observedRule": "Règle KYDON, non vérifiée scientifiquement : Estimation grossière avec 7 700 kcal par kg de variation de poids. L’eau, une faible masse grasse ou des repas manquants peuvent la décaler fortement.",
       "palRule": "Règle KYDON, non vérifiée scientifiquement : Les cinq niveaux sont un classement grossier. Avec beaucoup d’entraînement, tes besoins peuvent être nettement plus élevés."
     }
+  },
+  "sides": {
+    "title": "Gauche et droite",
+    "left": "Demi-tour sur la jambe gauche",
+    "right": "Demi-tour sur la jambe droite",
+    "left_slower": "Lors de cette mesure, tu as mis {{difference}} de plus à gauche. C’est plus que ta variation habituelle (établi seulement au-delà de {{limit}}).",
+    "right_slower": "Lors de cette mesure, tu as mis {{difference}} de plus à droite. C’est plus que ta variation habituelle (établi seulement au-delà de {{limit}}).",
+    "within_noise": "Écart de {{difference}}, dans ta variation habituelle (établi seulement au-delà de {{limit}}). Rien n’établit qu’un côté est plus lent.",
+    "open_one": "Écart de {{difference}}. On ne sait pas encore si c’est plus que la forme du jour. Après {{count}} mesure de plus un autre jour, on pourra l’estimer.",
+    "open_other": "Écart de {{difference}}. On ne sait pas encore si c’est plus que la forme du jour. Après {{count}} mesures de plus à des jours différents, on pourra l’estimer.",
+    "note": "Comparaison uniquement avec tes propres mesures. Le test ne dit pas d’où vient un écart.",
+    "open_past": "Écart de {{difference}}. On ne sait pas si c’est plus que la forme du jour : il y avait trop peu de mesures comparables avant.",
+    "reversed": "En moyenne, lors de tes mesures précédentes, c’était l’autre côté."
   }
 }

@@ -9310,5 +9310,673 @@
   "Grip the dummy or partner from behind under the arms and drag 20 m backwards. Enter the dummy mass and keep it the same when retesting — it affects the result.": {
     "en": "Grip the dummy or partner from behind under the arms and drag 20 m backwards. Enter the dummy mass and keep it the same when retesting — it affects the result.",
     "de": "Puppe oder Partner von hinten unter den Achseln greifen und 20 m rückwärts ziehen. Masse der Puppe eintragen und bei Wiederholung gleich lassen — sie beeinflusst das Ergebnis."
+  },
+  "505 change of direction (each leg)": {
+    "en": "505 change of direction (each leg)",
+    "de": "505-Richtungswechsel (je Bein)"
+  },
+  "One sprint with a single 180° turn, once off the left leg and once off the right. Shows how fast you brake, turn and accelerate again.": {
+    "en": "One sprint with a single 180° turn, once off the left leg and once off the right. Shows how fast you brake, turn and accelerate again.",
+    "de": "Ein Sprint mit einer Wende um 180°, einmal über das linke und einmal über das rechte Bein. Zeigt, wie schnell du abbremst, drehst und wieder antrittst."
+  },
+  "Sprint 15 m straight ahead, turn 180° and sprint back. The clock runs from the 10 m mark until you cross that mark again: 5 m out, 5 m back. “Left” means you brake and turn on the left leg. Two attempts per leg.": {
+    "en": "Sprint 15 m straight ahead, turn 180° and sprint back. The clock runs from the 10 m mark until you cross that mark again: 5 m out, 5 m back. “Left” means you brake and turn on the left leg. Two attempts per leg.",
+    "de": "15 m geradeaus sprinten, um 180° wenden und zurücksprinten. Die Zeit läuft ab der Marke bei 10 m bis zum erneuten Überqueren dieser Marke: 5 m hin, 5 m zurück. «Links» heisst: Du bremst und drehst auf dem linken Bein. Zwei Versuche je Bein."
+  },
+  "Set three marks in one line: start at 0 m, timing mark at 10 m, turning line at 15 m. Timing takes place at the 10 m mark.": {
+    "en": "Set three marks in one line: start at 0 m, timing mark at 10 m, turning line at 15 m. Timing takes place at the 10 m mark.",
+    "de": "Drei Marken in einer Linie setzen: Start bei 0 m, Zeitmarke bei 10 m, Wendelinie bei 15 m. Die Zeitnahme steht an der 10-m-Marke."
+  },
+  "Two attempts per turning leg with at least 90 seconds rest. The fastest valid one per side counts; the result is the slower side.": {
+    "en": "Two attempts per turning leg with at least 90 seconds rest. The fastest valid one per side counts; the result is the slower side.",
+    "de": "Zwei Versuche je Drehbein mit mindestens 90 Sekunden Pause. Gewertet wird je Seite der schnellste gültige, das Ergebnis ist die langsamere Seite."
+  },
+  "The turning foot is on or behind the turning line, and the turn is made on the intended leg. Otherwise the attempt is invalid.": {
+    "en": "The turning foot is on or behind the turning line, and the turn is made on the intended leg. Otherwise the attempt is invalid.",
+    "de": "Der drehende Fuss steht auf oder hinter der Wendelinie, und gedreht wird auf dem vorgesehenen Bein. Sonst ist der Versuch ungültig."
+  },
+  "505": {
+    "en": "505",
+    "de": "505"
+  },
+  "Grip endurance on the jacket instead of the bar — the grip that occurs in combat.": {
+    "en": "Grip endurance on the jacket instead of the bar — the grip that occurs in combat.",
+    "de": "Griffausdauer am Anzug statt an der Stange — die Griffform, die im Kampf vorkommt."
+  },
+  "Isolated grip strength alongside hold time — separating maximum and endurance.": {
+    "en": "Isolated grip strength alongside hold time — separating maximum and endurance.",
+    "de": "Isolierte Griffkraft neben der Haltezeit — Maximum und Ausdauer trennen."
+  },
+  "Full-body maximal strength. The document lists pulling strength for this discipline but names no specific test for it.": {
+    "en": "Full-body maximal strength. The document lists pulling strength for this discipline but names no specific test for it.",
+    "de": "Ganzkörper-Maximalkraft. Das Dokument nennt für diese Disziplin Zugkraft, benennt aber keinen konkreten Test dafür."
+  },
+  "Change of direction under load, as it occurs in grip fighting.": {
+    "en": "Change of direction under load, as it occurs in grip fighting.",
+    "de": "Richtungswechsel unter Last, wie er im Griffkampf vorkommt."
+  },
+  "Field test for aerobic endurance without a lab — the quantity the document asks for, measured in the field.": {
+    "en": "Field test for aerobic endurance without a lab — the quantity the document asks for, measured in the field.",
+    "de": "Feldtest für die aerobe Ausdauer ohne Labor — die im Dokument geforderte Grösse, feldtauglich erhoben."
+  },
+  "Rounds at competition length, each counted separately: how much is left in the last round.": {
+    "en": "Rounds at competition length, each counted separately: how much is left in the last round.",
+    "de": "Runden in Wettkampflänge, jede einzeln gezählt: wie viel in der letzten Runde noch übrig ist."
+  },
+  "The test library (protocol 1.0) names “Judogi Chin-up – dynamic” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “Judogi Chin-up – dynamic” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «Judogi Chin-up – dynamisch» für diese Disziplin."
+  },
+  "The test library (protocol 1.0) names “Judogi Chin-up – isometric” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “Judogi Chin-up – isometric” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «Judogi Chin-up – isometrisch» für diese Disziplin."
+  },
+  "The test library (protocol 1.0) names “Reactive Agility Test” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “Reactive Agility Test” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «Reactive Agility Test» für diese Disziplin."
+  },
+  "Grip strength as a reference value for all grip-based tasks.": {
+    "en": "Grip strength as a reference value for all grip-based tasks.",
+    "de": "Griffkraft als Bezugswert für alle griffgebundenen Aufgaben."
+  },
+  "Pulling strength against your own body weight.": {
+    "en": "Pulling strength against your own body weight.",
+    "de": "Zugkraft am eigenen Körpergewicht."
+  },
+  "Isometric trunk performance as a measurable form of what the document calls “trunk endurance”.": {
+    "en": "Isometric trunk performance as a measurable form of what the document calls “trunk endurance”.",
+    "de": "Isometrische Rumpfleistung als messbare Form dessen, was das Dokument «Rumpfausdauer» nennt."
+  },
+  "Standing change of direction, for setting up attacks.": {
+    "en": "Standing change of direction, for setting up attacks.",
+    "de": "Richtungswechsel im Stand, für die Angriffsvorbereitung."
+  },
+  "The test library (protocol 1.0) names “McGill Trunk Flexor Endurance” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “McGill Trunk Flexor Endurance” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «McGill Trunk Flexor Endurance» für diese Disziplin."
+  },
+  "The test library (protocol 1.0) names “Side Plank Endurance” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “Side Plank Endurance” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «Side Plank Endurance» für diese Disziplin."
+  },
+  "The test library (protocol 1.0) names “Trunk Extension Endurance” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “Trunk Extension Endurance” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «Trunk Extension Endurance» für diese Disziplin."
+  },
+  "The test library (protocol 1.0) names “Trunk Peak Torque” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “Trunk Peak Torque” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «Trunk Peak Torque» für diese Disziplin."
+  },
+  "Grip endurance on the jacket instead of the bar — the grip used in gi rolling.": {
+    "en": "Grip endurance on the jacket instead of the bar — the grip used in gi rolling.",
+    "de": "Griffausdauer am Anzug statt an der Stange — die Griffform im Gi-Rollen."
+  },
+  "Strength endurance over twenty minutes, close to the length of a roll.": {
+    "en": "Strength endurance over twenty minutes, close to the length of a roll.",
+    "de": "Kraftausdauer über zwanzig Minuten, nah an der Länge eines Rollens."
+  },
+  "The test library (protocol 1.0) names “VO2max” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “VO2max” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «VO2max» für diese Disziplin."
+  },
+  "Leg power — the basis of the striking chain from the ground up.": {
+    "en": "Leg power — the basis of the striking chain from the ground up.",
+    "de": "Schnellkraft der Beine — Grundlage der Schlagkette von unten."
+  },
+  "Footwork with change of direction.": {
+    "en": "Footwork with change of direction.",
+    "de": "Beinarbeit mit Richtungswechsel."
+  },
+  "Endurance without running load, for athletes with lower-limb complaints.": {
+    "en": "Endurance without running load, for athletes with lower-limb complaints.",
+    "de": "Ausdauer ohne Laufbelastung, für Athleten mit Beschwerden an der unteren Extremität."
+  },
+  "The test library (protocol 1.0) names “Peak Punch Force” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “Peak Punch Force” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «Peak Punch Force» für diese Disziplin."
+  },
+  "The test library (protocol 1.0) names “PowerKube Punch Power” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “PowerKube Punch Power” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «PowerKube Punch Power» für diese Disziplin."
+  },
+  "Horizontal power alongside the vertical power of the CMJ.": {
+    "en": "Horizontal power alongside the vertical power of the CMJ.",
+    "de": "Horizontale Schnellkraft neben der vertikalen des CMJ."
+  },
+  "Clinch grip: the master table lists isometric grip work as clinch-specific.": {
+    "en": "Clinch grip: the master table lists isometric grip work as clinch-specific.",
+    "de": "Clinch-Griff: der Gesamtmaster nennt isometrische Griffarbeit als Clinch-spezifisch."
+  },
+  "Field test for the aerobic base (base endurance), without a lab.": {
+    "en": "Field test for the aerobic base (base endurance), without a lab.",
+    "de": "Feldtest für die aerobe Grundlage (GA-Basis), ohne Labor."
+  },
+  "Change of direction in several planes, complementing the shuttle with only one.": {
+    "en": "Change of direction in several planes, complementing the shuttle with only one.",
+    "de": "Richtungswechsel über mehrere Ebenen, ergänzend zum Shuttle mit nur einer."
+  },
+  "Repeated power — the difference between one kick and twenty.": {
+    "en": "Repeated power — the difference between one kick and twenty.",
+    "de": "Wiederholte Schnellkraft — der Unterschied zwischen einem und zwanzig Tritten."
+  },
+  "The test library (protocol 1.0) names “TAIKT – Anaerobic Intermittent Kick Test” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “TAIKT – Anaerobic Intermittent Kick Test” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «TAIKT – Anaerobic Intermittent Kick Test» für diese Disziplin."
+  },
+  "The test library (protocol 1.0) names “TAAA Test” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “TAAA Test” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «TAAA Test» für diese Disziplin."
+  },
+  "Punch rate under fatigue — the striking half of the demand.": {
+    "en": "Punch rate under fatigue — the striking half of the demand.",
+    "de": "Schlagfrequenz unter Ermüdung — die Striking-Hälfte der Belastung."
+  },
+  "Power as the basis of takedowns and take-off.": {
+    "en": "Power as the basis of takedowns and take-off.",
+    "de": "Schnellkraft als Grundlage von Takedown und Absprung."
+  },
+  "Throw repetitions — the grappling half.": {
+    "en": "Throw repetitions — the grappling half.",
+    "de": "Wurfwiederholungen — die Grappling-Hälfte."
+  },
+  "Standing change of direction, for managing distance and setting up attacks.": {
+    "en": "Standing change of direction, for managing distance and setting up attacks.",
+    "de": "Richtungswechsel im Stand, für Distanzarbeit und Angriffsvorbereitung."
+  },
+  "Grip endurance on the jacket — the grip of the gi portion.": {
+    "en": "Grip endurance on the jacket — the grip of the gi portion.",
+    "de": "Griffausdauer am Anzug — die Griffform des Gi-Anteils."
+  },
+  "The test library (protocol 1.0) names “Chin-up Max Repetitions” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “Chin-up Max Repetitions” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «Chin-up Max Repetitions» für diese Disziplin."
+  },
+  "The test library (protocol 1.0) names “Squat Jump (SJ)” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “Squat Jump (SJ)” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «Squat Jump (SJ)» für diese Disziplin."
+  },
+  "Kick rate under fatigue.": {
+    "en": "Kick rate under fatigue.",
+    "de": "Trittfrequenz unter Ermüdung."
+  },
+  "The test library (protocol 1.0) names “Karate Specific Aerobic Test (KSAT)” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “Karate Specific Aerobic Test (KSAT)” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «Karate Specific Aerobic Test (KSAT)» für diese Disziplin."
+  },
+  "The test library (protocol 1.0) names “Force-Velocity Jump Profile” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “Force-Velocity Jump Profile” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «Force-Velocity Jump Profile» für diese Disziplin."
+  },
+  "Throw repetitions as a measurable part of the mixed demand.": {
+    "en": "Throw repetitions as a measurable part of the mixed demand.",
+    "de": "Wurfwiederholungen als messbarer Teil der Mischbelastung."
+  },
+  "Punching portion of the mixed demand.": {
+    "en": "Punching portion of the mixed demand.",
+    "de": "Schlaganteil der Mischbelastung."
+  },
+  "Kicking portion of technique, measurable with an existing protocol.": {
+    "en": "Kicking portion of technique, measurable with an existing protocol.",
+    "de": "Trittanteil der Technik, mit vorhandenem Protokoll messbar."
+  },
+  "The test library (protocol 1.0) names “Agility Test” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “Agility Test” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «Agility Test» für diese Disziplin."
+  },
+  "The test library (protocol 1.0) names “30-m Sprint” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “30-m Sprint” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «30-m Sprint» für diese Disziplin."
+  },
+  "Repeated explosiveness — the lunge is performed many times.": {
+    "en": "Repeated explosiveness — the lunge is performed many times.",
+    "de": "Wiederholte Explosivität — der Ausfall wird viele Male ausgeführt."
+  },
+  "The test library (protocol 1.0) names “Fencing Endurance Test (FET)” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “Fencing Endurance Test (FET)” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «Fencing Endurance Test (FET)» für diese Disziplin."
+  },
+  "The test library (protocol 1.0) names “5×5-m Shuttle” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “5×5-m Shuttle” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «5×5-m Shuttle» für diese Disziplin."
+  },
+  "The test library (protocol 1.0) names “Lunge Time” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “Lunge Time” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «Lunge Time» für diese Disziplin."
+  },
+  "The whole format under your own fixed conditions: running drop-off and station shares over time, only against your own simulations.": {
+    "en": "The whole format under your own fixed conditions: running drop-off and station shares over time, only against your own simulations.",
+    "de": "Das ganze Format unter festen eigenen Bedingungen: Laufabfall und Stationsanteile im Verlauf, nur gegen die eigenen Simulationen."
+  },
+  "Maximal strength as a reserve behind sled and carry.": {
+    "en": "Maximal strength as a reserve behind sled and carry.",
+    "de": "Maximalkraft als Reserve hinter Schlitten und Carry."
+  },
+  "Maximal leg extension strength as a reference for all jump and acceleration values.": {
+    "en": "Maximal leg extension strength as a reference for all jump and acceleration values.",
+    "de": "Maximalkraft der Beinstreckung als Bezugsgrösse für alle Sprung- und Antrittswerte."
+  },
+  "Olympic lift as a measure of power — part of competition in this discipline.": {
+    "en": "Olympic lift as a measure of power — part of competition in this discipline.",
+    "de": "Olympische Hebung als Schnellkraftmass — in dieser Disziplin Wettkampfinhalt."
+  },
+  "Strength endurance on the barbell with a fixed prescription, and therefore comparable over years.": {
+    "en": "Strength endurance on the barbell with a fixed prescription, and therefore comparable over years.",
+    "de": "Kraftausdauer an der Langhantel mit fester Vorgabe, dadurch über Jahre vergleichbar."
+  },
+  "Power as the basis of the lifts.": {
+    "en": "Power as the basis of the lifts.",
+    "de": "Schnellkraft als Grundlage der Hebungen."
+  },
+  "Running portion, regularly included in competitions.": {
+    "en": "Running portion, regularly included in competitions.",
+    "de": "Laufanteil, in Wettkämpfen regelmässig enthalten."
+  },
+  "Pulling strength against your own body weight as a strength-endurance test.": {
+    "en": "Pulling strength against your own body weight as a strength-endurance test.",
+    "de": "Zugkraft am eigenen Körpergewicht als Kraftausdauerprobe."
+  },
+  "Change of direction under time pressure, measurable without a sports hall.": {
+    "en": "Change of direction under time pressure, measurable without a sports hall.",
+    "de": "Richtungswechsel unter Zeitdruck, ohne Halle messbar."
+  },
+  "Isometric trunk performance as a measurable form of trunk endurance.": {
+    "en": "Isometric trunk performance as a measurable form of trunk endurance.",
+    "de": "Isometrische Rumpfleistung als messbare Form der Rumpfausdauer."
+  },
+  "Endurance over a distance that everyone knows and can compare.": {
+    "en": "Endurance over a distance that everyone knows and can compare.",
+    "de": "Ausdauer über eine Strecke, die jeder kennt und vergleichen kann."
+  },
+  "The test library (protocol 1.0) names “Multiple Jump Test” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “Multiple Jump Test” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «Multiple Jump Test» für diese Disziplin."
+  },
+  "Grip endurance for hanging obstacles.": {
+    "en": "Grip endurance for hanging obstacles.",
+    "de": "Griffausdauer für Hangelhindernisse."
+  },
+  "Running portion between the obstacles.": {
+    "en": "Running portion between the obstacles.",
+    "de": "Laufanteil zwischen den Hindernissen."
+  },
+  "Pushing work, included on many courses.": {
+    "en": "Pushing work, included on many courses.",
+    "de": "Schiebearbeit, auf vielen Strecken enthalten."
+  },
+  "Neuromuscular freshness and power as the basis of the speed reserve.": {
+    "en": "Neuromuscular freshness and power as the basis of the speed reserve.",
+    "de": "Neuromuskuläre Frische und Schnellkraft als Grundlage der Speed Reserve."
+  },
+  "The master table lists 3–5 km tempo runs as a specific endurance bridge.": {
+    "en": "The master table lists 3–5 km tempo runs as a specific endurance bridge.",
+    "de": "Der Gesamtmaster nennt 3–5-km-Tempoläufe als spezifische Ausdauerbrücke."
+  },
+  "Speed reserve for the finishing sprint.": {
+    "en": "Speed reserve for the finishing sprint.",
+    "de": "Schnelligkeitsreserve für den Zielsprint."
+  },
+  "Neuromuscular freshness, complementing timed results.": {
+    "en": "Neuromuscular freshness, complementing timed results.",
+    "de": "Neuromuskuläre Frische, ergänzend zur Zeitmessung."
+  },
+  "Field alternative to the Cooper test when space is limited.": {
+    "en": "Field alternative to the Cooper test when space is limited.",
+    "de": "Feldalternative zum Cooper-Test bei begrenztem Platz."
+  },
+  "Shorter distance as a checkpoint and for the projection.": {
+    "en": "Shorter distance as a checkpoint and for the projection.",
+    "de": "Kürzere Distanz als Kontrollpunkt und für die Hochrechnung."
+  },
+  "Field alternative to the Cooper test.": {
+    "en": "Field alternative to the Cooper test.",
+    "de": "Feldalternative zum Cooper-Test."
+  },
+  "Aerobic capacity as a field value.": {
+    "en": "Aerobic capacity as a field value.",
+    "de": "Aerobe Kapazität als Feldwert."
+  },
+  "Trunk stability for running posture over the distance.": {
+    "en": "Trunk stability for running posture over the distance.",
+    "de": "Rumpfstabilität für die Laufhaltung über die Distanz."
+  },
+  "Checkpoint and basis of the projection.": {
+    "en": "Checkpoint and basis of the projection.",
+    "de": "Kontrollpunkt und Grundlage der Hochrechnung."
+  },
+  "Short checkpoint between the long sessions.": {
+    "en": "Short checkpoint between the long sessions.",
+    "de": "Kurzer Kontrollpunkt zwischen den langen Einheiten."
+  },
+  "Trunk stability over the distance.": {
+    "en": "Trunk stability over the distance.",
+    "de": "Rumpfstabilität über die Distanz."
+  },
+  "The test library (protocol 1.0) names “Marathon Finish Time” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “Marathon Finish Time” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «Marathon Finish Time» für diese Disziplin."
+  },
+  "Trunk stability on uneven ground.": {
+    "en": "Trunk stability on uneven ground.",
+    "de": "Rumpfstabilität auf unebenem Untergrund."
+  },
+  "Reactive strength for downhill running.": {
+    "en": "Reactive strength for downhill running.",
+    "de": "Reaktive Kraft für das Laufen im Gefälle."
+  },
+  "Checkpoint on a flat course, to separate terrain changes from form changes.": {
+    "en": "Checkpoint on a flat course, to separate terrain changes from form changes.",
+    "de": "Kontrollpunkt auf ebener Strecke, um Gelände- von Formänderung zu trennen."
+  },
+  "Carrying the mandatory kit, required on long courses.": {
+    "en": "Carrying the mandatory kit, required on long courses.",
+    "de": "Tragen der Pflichtausrüstung, auf langen Strecken vorgeschrieben."
+  },
+  "Trunk stability over many hours.": {
+    "en": "Trunk stability over many hours.",
+    "de": "Rumpfstabilität über viele Stunden."
+  },
+  "Short checkpoint between the long sessions, without costing several days of recovery.": {
+    "en": "Short checkpoint between the long sessions, without costing several days of recovery.",
+    "de": "Kurzer Kontrollpunkt zwischen den langen Einheiten, ohne mehrere Tage Erholung zu kosten."
+  },
+  "Threshold testing in the lab, if available.": {
+    "en": "Threshold testing in the lab, if available.",
+    "de": "Schwellenbestimmung im Labor, wenn verfügbar."
+  },
+  "Carrying equipment and food.": {
+    "en": "Carrying equipment and food.",
+    "de": "Tragen von Ausrüstung und Verpflegung."
+  },
+  "Endurance on the ergometer when the bike has no power meter.": {
+    "en": "Endurance on the ergometer when the bike has no power meter.",
+    "de": "Ausdauer auf dem Ergometer, wenn kein Leistungsmesser am Rad vorhanden ist."
+  },
+  "Full-body endurance in winter, when you are not riding outdoors.": {
+    "en": "Full-body endurance in winter, when you are not riding outdoors.",
+    "de": "Ganzkörperausdauer im Winter, wenn draussen nicht gefahren wird."
+  },
+  "The test library (protocol 1.0) names “Critical Power Test” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “Critical Power Test” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «Critical Power Test» für diese Disziplin."
+  },
+  "Threshold testing in the lab instead of a field estimate.": {
+    "en": "Threshold testing in the lab instead of a field estimate.",
+    "de": "Schwellenbestimmung im Labor statt als Feldschätzung."
+  },
+  "Acceleration for start and turnaround.": {
+    "en": "Acceleration for start and turnaround.",
+    "de": "Antrittsvermögen für Start und Wende."
+  },
+  "Efficiency in race position, repeatable without a wind tunnel.": {
+    "en": "Efficiency in race position, repeatable without a wind tunnel.",
+    "de": "Wirkungsgrad in Wettkampfposition, wiederholbar ohne Windkanal."
+  },
+  "Leg power, the direct counterpart of acceleration.": {
+    "en": "Leg power, the direct counterpart of acceleration.",
+    "de": "Schnellkraft der Beine, direkte Entsprechung zum Antritt."
+  },
+  "Threshold power for the endurance events on the track.": {
+    "en": "Threshold power for the endurance events on the track.",
+    "de": "Schwellenleistung für die Ausdauerdisziplinen auf der Bahn."
+  },
+  "The test library (protocol 1.0) names “Force–Velocity Profile” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “Force–Velocity Profile” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «Force–Velocity Profile» für diese Disziplin."
+  },
+  "Accelerations on steep sections and out of technical passages.": {
+    "en": "Accelerations on steep sections and out of technical passages.",
+    "de": "Antritte an Steilstücken und aus technischen Passagen heraus."
+  },
+  "Maximal aerobic power as a ceiling value.": {
+    "en": "Maximal aerobic power as a ceiling value.",
+    "de": "Maximale aerobe Leistung als Deckelwert."
+  },
+  "Trunk stability off-road.": {
+    "en": "Trunk stability off-road.",
+    "de": "Rumpfstabilität im Gelände."
+  },
+  "Grip strength for rough descents.": {
+    "en": "Grip strength for rough descents.",
+    "de": "Griffkraft für ruppige Abfahrten."
+  },
+  "Anaerobic capacity in the lab, if available.": {
+    "en": "Anaerobic capacity in the lab, if available.",
+    "de": "Anaerobe Kapazität im Labor, wenn verfügbar."
+  },
+  "Accelerations on short ramps and out of corners.": {
+    "en": "Accelerations on short ramps and out of corners.",
+    "de": "Antritte an kurzen Rampen und aus Kurven heraus."
+  },
+  "Trunk stability over long distances off-road.": {
+    "en": "Trunk stability over long distances off-road.",
+    "de": "Rumpfstabilität über lange Distanzen im Gelände."
+  },
+  "Grip strength — comes before the catch in the water.": {
+    "en": "Grip strength — comes before the catch in the water.",
+    "de": "Griffkraft — der Wasserfassung vorgelagert."
+  },
+  "Trunk tension for body position in the water.": {
+    "en": "Trunk tension for body position in the water.",
+    "de": "Rumpfspannung für die Wasserlage."
+  },
+  "Threshold pace in the water from two time trials — the value used to divide up training.": {
+    "en": "Threshold pace in the water from two time trials — the value used to divide up training.",
+    "de": "Schwellentempo im Wasser aus zwei Zeitfahren — die Grösse, an der sich das Training einteilt."
+  },
+  "The test library (protocol 1.0) names “50-m Freestyle Time Trial” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “50-m Freestyle Time Trial” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «50-m Freestyle Time Trial» für diese Disziplin."
+  },
+  "The test library (protocol 1.0) names “Tethered Swimming 30-s Max” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “Tethered Swimming 30-s Max” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «Tethered Swimming 30-s Max» für diese Disziplin."
+  },
+  "Freestyle time as a reference value for the difference between the strokes.": {
+    "en": "Freestyle time as a reference value for the difference between the strokes.",
+    "de": "Freistilzeit als Bezugswert für den Unterschied zwischen den Lagen."
+  },
+  "Aerobic base, regardless of stroke.": {
+    "en": "Aerobic base, regardless of stroke.",
+    "de": "Aerobe Grundlage, lagenunabhängig."
+  },
+  "Threshold pace in the water from two time trials.": {
+    "en": "Threshold pace in the water from two time trials.",
+    "de": "Schwellentempo im Wasser aus zwei Zeitfahren."
+  },
+  "Trunk tension for backstroke.": {
+    "en": "Trunk tension for backstroke.",
+    "de": "Rumpfspannung für die Rückenlage."
+  },
+  "Freestyle time as a reference value.": {
+    "en": "Freestyle time as a reference value.",
+    "de": "Freistilzeit als Bezugswert."
+  },
+  "Aerobic base in the water, regardless of stroke.": {
+    "en": "Aerobic base in the water, regardless of stroke.",
+    "de": "Aerobe Grundlage im Wasser, unabhängig von der Lage."
+  },
+  "Leg power for the breaststroke kick.": {
+    "en": "Leg power for the breaststroke kick.",
+    "de": "Beinschnellkraft für den Brustbeinschlag."
+  },
+  "Pulling strength — in butterfly, required of both arms at once.": {
+    "en": "Pulling strength — in butterfly, required of both arms at once.",
+    "de": "Zugkraft — im Delfin über beide Arme gleichzeitig gefordert."
+  },
+  "Trunk tension for the undulating movement.": {
+    "en": "Trunk tension for the undulating movement.",
+    "de": "Rumpfspannung für die Wellenbewegung."
+  },
+  "Power for start and turn.": {
+    "en": "Power for start and turn.",
+    "de": "Schnellkraft für Start und Wende."
+  },
+  "Short reference time for pacing.": {
+    "en": "Short reference time for pacing.",
+    "de": "Kurze Bezugszeit für die Tempoverteilung."
+  },
+  "Aerobic base outside the water when no pool is available.": {
+    "en": "Aerobic base outside the water when no pool is available.",
+    "de": "Aerobe Grundlage ausserhalb des Wassers, wenn keine Bahn verfügbar ist."
+  },
+  "The threshold in the water from two time trials.": {
+    "en": "The threshold in the water from two time trials.",
+    "de": "Die Schwelle im Wasser aus zwei Zeitfahren."
+  },
+  "Maximal aerobic power on the bike as the upper ceiling of the threshold.": {
+    "en": "Maximal aerobic power on the bike as the upper ceiling of the threshold.",
+    "de": "Maximale aerobe Leistung auf dem Rad als oberer Deckelwert der Schwelle."
+  },
+  "The test library (protocol 1.0) names “Sprint triathlon total time” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “Sprint triathlon total time” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «Sprint-Triathlon Gesamtzeit» für diese Disziplin."
+  },
+  "The test library (protocol 1.0) names “Whole-body Isometric Force” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “Whole-body Isometric Force” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «Whole-body Isometric Force» für diese Disziplin."
+  },
+  "The test library (protocol 1.0) names “Single-leg Hop for Distance” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “Single-leg Hop for Distance” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «Single-leg Hop for Distance» für diese Disziplin."
+  },
+  "Threshold pace in the water instead of just a time.": {
+    "en": "Threshold pace in the water instead of just a time.",
+    "de": "Schwellenpace im Wasser statt nur einer Zeit."
+  },
+  "Threshold pace in the water without a lab, calculated from 400 m and 200 m.": {
+    "en": "Threshold pace in the water without a lab, calculated from 400 m and 200 m.",
+    "de": "Schwellentempo im Wasser ohne Labor, aus 400 m und 200 m gerechnet."
+  },
+  "The test library (protocol 1.0) names “Olympic distance total time” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “Olympic distance total time” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «Olympische Distanz Gesamtzeit» für diese Disziplin."
+  },
+  "Trunk stability over the long distance.": {
+    "en": "Trunk stability over the long distance.",
+    "de": "Rumpfstabilität über die Langdistanz."
+  },
+  "Carrying the bike and equipment on race days.": {
+    "en": "Carrying the bike and equipment on race days.",
+    "de": "Tragen von Rad und Ausrüstung im Wettkampfalltag."
+  },
+  "Heart rate drift as a measure of durability.": {
+    "en": "Heart rate drift as a measure of durability.",
+    "de": "Herzfrequenzdrift als Mass der Dauerbelastbarkeit."
+  },
+  "Maximal strength as a reserve behind dragging and carrying.": {
+    "en": "Maximal strength as a reserve behind dragging and carrying.",
+    "de": "Maximalkraft als Reserve hinter Ziehen und Tragen."
+  },
+  "Pulling strength against your own body weight, required when getting over obstacles.": {
+    "en": "Pulling strength against your own body weight, required when getting over obstacles.",
+    "de": "Zugkraft am eigenen Körpergewicht, beim Überwinden von Hindernissen gefordert."
+  },
+  "The run distance of the US Army Fitness Test — its scoring tables apply to two miles, not to 1.5.": {
+    "en": "The run distance of the US Army Fitness Test — its scoring tables apply to two miles, not to 1.5.",
+    "de": "Die Laufdistanz des US Army Fitness Test — dessen Punktetabellen gelten für zwei Meilen, nicht für 1,5."
+  },
+  "Hand-release push-up as scored in the US Army Fitness Test: without a bounce and therefore comparable between two test dates.": {
+    "en": "Hand-release push-up as scored in the US Army Fitness Test: without a bounce and therefore comparable between two test dates.",
+    "de": "Liegestütz mit Handlösen, wie ihn der US Army Fitness Test wertet: ohne Prellschwung und damit zwischen zwei Terminen vergleichbar."
+  },
+  "Sprint, drag, carry in one run-through — an event of the US Army Fitness Test.": {
+    "en": "Sprint, drag, carry in one run-through — an event of the US Army Fitness Test.",
+    "de": "Sprint, Ziehen, Tragen in einem Durchgang — eine Disziplin des US Army Fitness Test."
+  },
+  "Carrying gear over short distances.": {
+    "en": "Carrying gear over short distances.",
+    "de": "Tragen von Gerät über kurze Wege."
+  },
+  "Maximal strength as a reserve behind dragging and lifting.": {
+    "en": "Maximal strength as a reserve behind dragging and lifting.",
+    "de": "Maximalkraft als Reserve hinter Ziehen und Heben."
+  },
+  "Dragging a load — rescuing people.": {
+    "en": "Dragging a load — rescuing people.",
+    "de": "Ziehen einer Last — Bergen von Personen."
+  },
+  "Climbing under load, for example inside a building.": {
+    "en": "Climbing under load, for example inside a building.",
+    "de": "Steigarbeit unter Last, etwa im Gebäude."
+  },
+  "The test library (protocol 1.0) names “3-Repetition Maximum Deadlift (MDL)” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “3-Repetition Maximum Deadlift (MDL)” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «3-Repetition Maximum Deadlift (MDL)» für diese Disziplin."
+  },
+  "Carrying equipment under time pressure over short distances.": {
+    "en": "Carrying equipment under time pressure over short distances.",
+    "de": "Tragen von Ausrüstung unter Zeitdruck über kurze Wege."
+  },
+  "Maximal strength as a reserve behind any lifting and carrying on duty.": {
+    "en": "Maximal strength as a reserve behind any lifting and carrying on duty.",
+    "de": "Maximalkraft als Reserve hinter jedem Heben und Tragen im Einsatz."
+  },
+  "Change of direction under load, in confined space and with equipment.": {
+    "en": "Change of direction under load, in confined space and with equipment.",
+    "de": "Richtungswechsel unter Last, auf engem Raum und mit Ausrüstung."
+  },
+  "Dragging a load along the ground — rescuing an unconscious person.": {
+    "en": "Dragging a load along the ground — rescuing an unconscious person.",
+    "de": "Ziehen einer Last am Boden — das Bergen einer bewusstlosen Person."
+  },
+  "Grip endurance when climbing and moving hand over hand.": {
+    "en": "Grip endurance when climbing and moving hand over hand.",
+    "de": "Griffausdauer beim Klettern und Hangeln."
+  },
+  "Acceleration from standing over a short distance, on duty starting from rest.": {
+    "en": "Acceleration from standing over a short distance, on duty starting from rest.",
+    "de": "Antritt aus dem Stand über kurze Distanz, im Einsatz aus dem Ruhezustand heraus."
+  },
+  "Moving under cover; loads shoulders and trunk differently from any running test.": {
+    "en": "Moving under cover; loads shoulders and trunk differently from any running test.",
+    "de": "Fortbewegung in Deckung; belastet Schulter und Rumpf anders als jeder Lauftest."
+  },
+  "Lifting from the floor, as it occurs in emergency medical services.": {
+    "en": "Lifting from the floor, as it occurs in emergency medical services.",
+    "de": "Heben vom Boden, wie es im Rettungsdienst vorkommt."
+  },
+  "The test library (protocol 1.0) names “Approach Vertical Jump” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “Approach Vertical Jump” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «Approach Vertical Jump» für diese Disziplin."
+  },
+  "The test library (protocol 1.0) names “CKCUEST” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “CKCUEST” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «CKCUEST» für diese Disziplin."
+  },
+  "The test library (protocol 1.0) names “Modified Push-up Test” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “Modified Push-up Test” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «Modified Push-up Test» für diese Disziplin."
+  },
+  "The test library (protocol 1.0) names “Isometric Mid-Thigh Pull (IMTP)” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “Isometric Mid-Thigh Pull (IMTP)” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «Isometric Mid-Thigh Pull (IMTP)» für diese Disziplin."
+  },
+  "Field test for intermittent endurance without a lab.": {
+    "en": "Field test for intermittent endurance without a lab.",
+    "de": "Feldtest für die intermittierende Ausdauer ohne Labor."
+  },
+  "Change of direction with acceleration, as it occurs in play.": {
+    "en": "Change of direction with acceleration, as it occurs in play.",
+    "de": "Richtungswechsel mit Antritt, wie er im Spiel vorkommt."
+  },
+  "The test library (protocol 1.0) names “Yo-Yo Intermittent Recovery Test Level 1” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “Yo-Yo Intermittent Recovery Test Level 1” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «Yo-Yo Intermittent Recovery Test Level 1» für diese Disziplin."
+  },
+  "The test library (protocol 1.0) names “Repeated Sprint Ability” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “Repeated Sprint Ability” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «Repeated Sprint Ability» für diese Disziplin."
+  },
+  "The test library (protocol 1.0) names “Eccentric Adductor Strength” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “Eccentric Adductor Strength” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «Eccentric Adductor Strength» für diese Disziplin."
+  },
+  "The test library (protocol 1.0) names “Single-leg Isometric Adduction” for this discipline.": {
+    "en": "The test library (protocol 1.0) names “Single-leg Isometric Adduction” for this discipline.",
+    "de": "Die Testbibliothek (Protokoll 1.0) nennt «Single-leg Isometric Adduction» für diese Disziplin."
+  },
+  "Change of direction measured separately for each leg; the straight sprint does not show turns. Our own assignment, without a norm.": {
+    "en": "Change of direction measured separately for each leg; the straight sprint does not show turns. Our own assignment, without a norm.",
+    "de": "Richtungswechsel je Bein getrennt gemessen; der Sprint geradeaus zeigt Wenden nicht. Eigene Zuordnung, ohne Norm."
   }
 }
