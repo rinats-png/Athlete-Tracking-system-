@@ -821,7 +821,10 @@
       "voiceF": "Frauenstimme",
       "voiceM": "Männerstimme",
       "voiceSystem": "Stimme des Geräts",
-      "voiceHint": "Die Frauen- und die Männerstimme sind in die App eingebaut und klingen auf jedem Gerät gleich. Was sie nicht abdecken, spricht die Stimme des Geräts."
+      "voiceHint": "Die Frauen- und die Männerstimme sind in die App eingebaut und klingen auf jedem Gerät gleich. Was sie nicht abdecken, spricht die Stimme des Geräts.",
+      "rest": "Satzpause",
+      "restOff": "Keine Pausenuhr",
+      "restHint": "Gilt, wo die Einheit keine eigene Pause nennt. Nur auf diesem Gerät."
     }
   },
   "assessments": {
@@ -4630,7 +4633,11 @@
     "lost": "Hier ist keine Einheit gewählt. Wähle sie unter «Training starten» aus.",
     "noSlot": "Freies Training: zählt als Training, hakt aber keinen Termin im Plan ab.",
     "save": "Speichern und ins Trainingslog",
-    "defaultTitle": "Freies Krafttraining"
+    "defaultTitle": "Freies Krafttraining",
+    "addOwn": "„{{name}}“ als eigene Übung",
+    "rest": "Pause nach dem Satz",
+    "restDefault": "Pause: Vorgabe",
+    "restN": "{{s}} s Pause"
   },
   "aiConsent": {
     "title": "Einwilligung: Texte von einem Sprachmodell formulieren lassen",

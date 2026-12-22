@@ -821,7 +821,10 @@
       "voiceF": "Kvinnoröst",
       "voiceM": "Mansröst",
       "voiceSystem": "Enhetens röst",
-      "voiceHint": "Kvinno- och mansrösten är inbyggda i appen och låter likadant på alla enheter. Det de inte täcker läses upp av enhetens röst."
+      "voiceHint": "Kvinno- och mansrösten är inbyggda i appen och låter likadant på alla enheter. Det de inte täcker läses upp av enhetens röst.",
+      "rest": "Vila mellan set",
+      "restOff": "Ingen vilotimer",
+      "restHint": "Gäller när passet inte anger en egen vila. Bara på den här enheten."
     }
   },
   "assessments": {
@@ -4630,7 +4633,11 @@
     "lost": "Inget pass är valt här. Välj ett under ”Starta träning”.",
     "noSlot": "Fri träning: räknas som träning men bockar inte av något datum i planen.",
     "save": "Spara i träningsloggen",
-    "defaultTitle": "Fri styrketräning"
+    "defaultTitle": "Fri styrketräning",
+    "addOwn": "Lägg till ”{{name}}” som egen övning",
+    "rest": "Vila efter setet",
+    "restDefault": "Vila: standard",
+    "restN": "{{s}} s vila"
   },
   "aiConsent": {
     "title": "Samtycke: låt en språkmodell formulera texter",

@@ -821,7 +821,10 @@
       "voiceF": "Voix féminine",
       "voiceM": "Voix masculine",
       "voiceSystem": "Voix de l’appareil",
-      "voiceHint": "Les voix féminine et masculine sont intégrées à l’app et sonnent pareil sur chaque appareil. Ce qu’elles ne couvrent pas est lu par la voix de l’appareil."
+      "voiceHint": "Les voix féminine et masculine sont intégrées à l’app et sonnent pareil sur chaque appareil. Ce qu’elles ne couvrent pas est lu par la voix de l’appareil.",
+      "rest": "Repos entre les séries",
+      "restOff": "Sans minuteur de repos",
+      "restHint": "S’applique quand la séance n’indique pas son propre repos. Sur cet appareil seulement."
     }
   },
   "assessments": {
@@ -4630,7 +4633,11 @@
     "lost": "Aucune séance n’est choisie ici. Choisis-en une dans « Commencer l’entraînement ».",
     "noSlot": "Entraînement libre : compte comme entraînement, mais ne coche aucune date du plan.",
     "save": "Enregistrer dans le journal",
-    "defaultTitle": "Musculation libre"
+    "defaultTitle": "Musculation libre",
+    "addOwn": "Ajouter « {{name}} » comme exercice personnel",
+    "rest": "Repos après la série",
+    "restDefault": "Repos : par défaut",
+    "restN": "{{s}} s de repos"
   },
   "aiConsent": {
     "title": "Consentement : faire formuler des textes par un modèle de langage",

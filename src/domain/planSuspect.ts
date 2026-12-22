@@ -24,9 +24,6 @@ export interface PlanSuspicion {
   dose: { exercise: string; original: string; now: number }[]
 }
 
-/** Ab dieser Dateifassung stehen Ausdauerteile, Zeiten und Spannen eigens in der Datei; der alte Fehler betrifft sie nicht. */
-const LOSSLESS_VERSION = 2
-
 interface FileSession {
   title?: unknown
   ruleId?: unknown
@@ -47,7 +44,6 @@ export function planSuspicion(plan: unknown, references: SuspectReference[]): Pl
   }
   // Nur Fassung 1 kann verfälscht sein. Fassung 2 führt die Teile anders und verliert nichts.
   if (!file || file.version !== 1 || !Array.isArray(file.sessions)) return null
-  if (typeof file.version === 'number' && file.version >= LOSSLESS_VERSION) return null
 
   const byTitle = new Map<string, SuspectReference[]>()
   for (const r of references) {
