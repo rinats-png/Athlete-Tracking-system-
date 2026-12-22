@@ -7847,9 +7847,9 @@
     "en": "20 m flying",
     "de": "20 m fliegend"
   },
-  "20 m timed zone after a run-up. The speed through it is the maximal sprint speed (MSS).": {
-    "en": "20 m timed zone after a run-up. The speed through it is the maximal sprint speed (MSS).",
-    "de": "20 m Messstrecke nach Anlauf. Die Geschwindigkeit darauf ist die maximale Sprintgeschwindigkeit (MSS)."
+  "20 m timed zone after a run-up. The time gives the mean speed over these 20 m, not the highest instantaneous value.": {
+    "en": "20 m timed zone after a run-up. The time gives the mean speed over these 20 m, not the highest instantaneous value.",
+    "de": "20 m Messstrecke nach Anlauf. Die Zeit ergibt die mittlere Geschwindigkeit auf diesen 20 m, nicht den höchsten Augenblickswert."
   },
   "About 20–30 m run-up, then through the 20 m timed zone at full speed. Time with timing gates at the start and end of the zone. Three attempts, full rest.": {
     "en": "About 20–30 m run-up, then through the 20 m timed zone at full speed. Time with timing gates at the start and end of the zone. Three attempts, full rest.",

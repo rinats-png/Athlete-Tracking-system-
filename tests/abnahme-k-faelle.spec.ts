@@ -53,7 +53,6 @@ test('K-015 fliegender Sprint: 20 m in 2,40 s sind im Mittel 8,33 m/s', () => {
 })
 
 test('K-015 der Mittelwert der Messstrecke wird nicht als Höchstgeschwindigkeit bezeichnet', () => {
-  test.fail(true, 'Mangel K-015-1: die Kurzbeschreibung setzt den Mittelwert über 20 m mit der Höchstgeschwindigkeit gleich')
   expect(getTest('flying_sprint_20m')!.summary.de).not.toMatch(/ist die maximale Sprintgeschwindigkeit/)
 })
 

@@ -1961,7 +1961,7 @@
   "Stairs (at least 9 steps), timing, tape measure": "Trap (minstens 9 treden), tijdmeting, meetlint",
   "Flying 20 m sprint": "Vliegende 20 m sprint",
   "20 m flying": "20 m vliegend",
-  "20 m timed zone after a run-up. The speed through it is the maximal sprint speed (MSS).": "20 m meetzone na een aanloop. De snelheid daarin is de maximale sprintsnelheid (MSS).",
+  "20 m timed zone after a run-up. The time gives the mean speed over these 20 m, not the highest instantaneous value.": "20 m meetzone na een aanloop. De tijd geeft de gemiddelde snelheid over deze 20 m, niet de hoogste momentane waarde.",
   "About 20–30 m run-up, then through the 20 m timed zone at full speed. Time with timing gates at the start and end of the zone. Three attempts, full rest.": "Ongeveer 20–30 m aanloop, dan op volle snelheid door de meetzone van 20 m. Tijd met tijdmeetpoortjes aan het begin en einde van de zone. Drie pogingen, volledige rust.",
   "Timing gates, tape measure, markers": "Tijdmeetpoortjes, meetlint, markeringen",
   "Drop jump (reactive strength index)": "Drop jump (reactieve krachtindex)",
