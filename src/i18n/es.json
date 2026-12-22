@@ -629,7 +629,8 @@
     "run_taper_projection": "Proyección de forma en el tapering",
     "lactate_threshold_4mmol": "Umbral de lactato 4 mmol/l",
     "readiness_band": "Disposición frente a tu propio rango",
-    "e1rm_block_compare": "Comparación de bloques e1RM"
+    "e1rm_block_compare": "Comparación de bloques e1RM",
+    "race_station_change": "Cambio mínimo por estación"
   },
   "categoriesShort": {
     "endurance": "Resistencia",

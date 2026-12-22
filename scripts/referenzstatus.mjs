@@ -93,8 +93,9 @@ const gruppe = (es) => {
   return [...teile].map(([key, g]) => {
     const wer = [...new Set(g.map((e) => ({ male: 'm', female: 'w', all: 'm/w' })[e.sex]))].sort().join('+')
     const max = Math.max(...g.map((e) => e.ageMax))
+    const stellen = g.every((e) => e.ageAnchor != null) ? [...new Set(g.map((e) => e.ageMin))].sort((a, b) => a - b).join(', ') : null
     const sport = key.slice(key.lastIndexOf('|') + 1)
-    return `${wer} ${Math.min(...g.map((e) => e.ageMin))}${max >= 100 ? '+' : `–${max}`} J.${sport ? ` (${sport})` : ''}`
+    return `${wer} ${stellen ? `genau ${stellen}` : `${Math.min(...g.map((e) => e.ageMin))}${max >= 100 ? '+' : `–${max}`}`} J.${sport ? ` (${sport})` : ''}`
   }).join('; ')
 }
 const zeilen = TEST_CATALOG.map(({ slug }) => {

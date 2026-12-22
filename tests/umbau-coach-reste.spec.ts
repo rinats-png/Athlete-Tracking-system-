@@ -5,6 +5,7 @@ import { clearSkipped, isComplete, progressOf, stationState, withAttendance, wit
 import { emptyAthlete } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredResult, StoredTestDay } from '../src/lib/store/localStore'
 import { openGuest } from './helpers'
+import { doddsMitStufe, mitStufe } from './referenceFixture'
 
 /** Coach-Reste: abwesend/ausgelassen, Testtag-Bericht, Korrektur, Mehrfachaufnahme, Import-Ziel, Art der Einheit. */
 
@@ -84,25 +85,34 @@ test.describe('Bildschirme', () => {
   })
 
   test('Kiosk: auslassen, messen, Alter zum Messdatum und Stempel; Korrektur vom Testtag aus', async ({ page }) => {
+    // Griffkraft: am Messtag 15, sitzend, mit einer Referenz, die hier eine Stufe und damit einen Stempel trägt.
+    const zurueck = mitStufe('grip-dodds-male-15')
+    const geprueft = await doddsMitStufe(page)
     await seed(page, ['Ida', 'Ben'])
-    // Griffkraft: für einen 19-Jährigen gibt es eine Referenz, also auch einen Stempel.
+    geprueft()
+    await page.evaluate(() => {
+      const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+      store.athletes[2].profile.birthDate = store.athletes[1].profile.birthDate = '2008-06-15'
+      localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+    })
     await go(page, `/trainer/kiosk?test=standing_broad_jump&tag=${DAY}`)
     // Die Station gehört nicht zum Testtag: kein Auslassen.
     await page.getByTestId('kiosk-athlete-p-0').click()
     await expect(page.getByTestId('kiosk-skip')).toHaveCount(0)
 
     await go(page, `/trainer/kiosk?test=grip_strength&tag=${DAY}`)
+    await page.getByTestId('variant-posture').selectOption('1')
     await page.getByTestId('kiosk-athlete-p-1').click()
     await page.getByTestId('kiosk-skip').click()
     await expect(page.getByTestId('kiosk-progress')).toContainText('0 von 1')
     expect((await stored(page)).testDays[0].skipped).toEqual([{ athleteId: 'p-1', testSlug: 'grip_strength' }])
-    await page.getByTestId('kiosk-input-1').fill('41')
+    await page.getByTestId('kiosk-input-1').fill('30')
     await page.getByTestId('kiosk-save').click()
     await expect(page.getByTestId('kiosk-all-done')).toBeVisible()
 
     const athlete = (await stored(page)).athletes[1]
     const result = athlete.results[0]
-    expect(result.ageYears).toBe(19)
+    expect(result.ageYears).toBe(15)
     expect(result.deriveVersion).toBeTruthy()
     const expected = referenceStampOf(result, ratingContextOf(athlete.profile))
     expect(expected).not.toBeNull()
@@ -113,13 +123,14 @@ test.describe('Bildschirme', () => {
     await page.getByRole('button', { name: 'Ansehen und korrigieren' }).click()
     await page.waitForURL(`**/ergebnis/${result.id}`)
     await page.getByRole('button', { name: 'Wert korrigieren' }).click()
-    await page.getByLabel(/^Griffkraft/).first().fill('44')
+    await page.getByLabel(/^Griffkraft/).first().fill('33')
     await page.getByRole('button', { name: 'Korrektur speichern' }).click()
-    await expect.poll(async () => Object.values((await stored(page)).athletes[1].results[0].values)[0]).toBe(44)
+    await expect.poll(async () => (await stored(page)).athletes[1].results[0].values.gripKg).toBe(33)
     const after = await stored(page)
     expect(after.activeAthleteId).toBe('p-0')
     expect(after.athletes[1].results).toHaveLength(1)
     expect(after.athletes[1].results[0].reference).toEqual(referenceStampOf(after.athletes[1].results[0], ratingContextOf(athlete.profile)))
+    zurueck()
   })
 
   test('Gruppentest: erfasste Werte ansehen', async ({ page }) => {

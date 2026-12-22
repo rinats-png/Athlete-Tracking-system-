@@ -693,14 +693,14 @@ test('jeder Eintrag: Bewertung, Perzentil, Stempel und Archiv sagen dasselbe wie
 // --- Rand der Quelle, unmögliche Werte, Aufforderungen zur Angabe --------------------
 
 test('Wert über der obersten Stützstelle: der Grund nennt den höchsten belegten Wert, kein Perzentil', () => {
-  const e = REFERENCES.find((x) => x.method === 'percentiles' && !x.orientationOnly && !x.disciplineIds)!
+  const e = REFERENCES.find((x) => x.method === 'percentiles' && !x.orientationOnly)!
   const sel = selectReferences(e.testSlug, { ...e.requires?.values, [e.metricKey]: Math.max(...e.values!) + 1 }, profilFuer(e))
   expect([sel.gap, sel.primary, sel.all[0].level, sel.all[0].comparison.percentile]).toEqual(['above_range', null, null, null])
   expect(sel.all[0].comparison.percentileRange).toEqual({ from: e.percentileAnchors!.at(-1), to: null })
-  // Mädchen, 10 Jahre, 22 kg: über P90 von Dodds.
+  // Mädchen, 10 Jahre, 22 kg: über P90 von Dodds, auch als Orientierung ohne erfundenen Rang.
   const kind = selectReferences('grip_strength', { gripKg: 22, posture: 1 }, { sex: 'female', ageYears: 10, disciplineIds: [] })
-  expect([kind.gap, kind.all[0].comparison.percentileRange]).toEqual(['above_range', { from: 90, to: null }])
-  expect(selectReferences('grip_strength', { gripKg: 5, posture: 1 }, { sex: 'female', ageYears: 10, disciplineIds: [] }).gap).toBe('below_range')
+  expect([kind.gap, kind.all[0].comparison.percentileRange]).toEqual(['orientation_only', { from: 90, to: null }])
+  expect(selectReferences('grip_strength', { gripKg: 5, posture: 1 }, { sex: 'female', ageYears: 10, disciplineIds: [] }).all[0].comparison.percentileRange).toEqual({ from: null, to: 10 })
 })
 
 test('gesperrte Stützstelle: dazwischen steht nur der Bereich', () => {

@@ -35,8 +35,9 @@ const SPORTDISZIPLINEN: Record<string, string[]> = {
 }
 
 export const BINDUNG: Record<string, Bindung> = {
-  // Dodds et al. 2014: Kinder und Jugendliche, nur mit genau 5, 10 und 15 Jahren. Nur sitzend.
-  gb_bevoelkerung: 'stufe',
+  // Dodds et al. 2014: nur mit genau 5, 10 und 15 Jahren, nur sitzend. Keine Stufe: innerhalb eines Lebensjahrs
+  // verschiebt das Wachstum die Einordnung zu stark (mit 5 Jahren von P50 bis etwa P87).
+  gb_bevoelkerung: 'orientierung',
   // Tomkinson et al. 2025: auf «sitzend», hydraulisches Gerät und beste Hand harmonisiert.
   international_bevoelkerung: 'orientierung',
   // Sterkowicz-Przybycień, Fukuda & Franchini 2019: Metaanalyse, nur Männer.
@@ -159,8 +160,14 @@ export const PROTOKOLLHINWEIS: Record<string, NonNullable<ReferenceEntry['protoc
 
 /** Hinweis bei Dodds et al.: unter 16 Jahren haben die Studien nur sitzend gemessen (Table 1, Dossier C03 §3). */
 const HINWEIS_SITZEND: NonNullable<ReferenceEntry['protocolNote']> = {
-  de: 'Die Quelle nennt Werte nur für dieses eine Alter, nicht für die Jahre dazwischen. Kurz vor dem nächsten Geburtstag fällt der Vergleich deshalb etwas zu günstig aus. Gemessen wurde sitzend, gezählt der beste Wert beider Hände; hier steht die rechte Hand.',
-  en: 'The source gives values only for this one age, not for the years in between. Shortly before the next birthday the comparison is therefore slightly too favourable. Measurements were taken seated and count the best value of both hands; shown here is the right hand.',
+  de: 'Die Quelle nennt Werte nur für dieses eine Alter, nicht für die Jahre dazwischen. Kurz vor dem nächsten Geburtstag fällt der Vergleich deshalb deutlich zu günstig aus, bei Kindern am stärksten; das Perzentil dient nur zur Orientierung. Gemessen wurde sitzend, gezählt der beste Wert beider Hände; hier steht die rechte Hand.',
+  en: 'The source gives values only for this one age, not for the years in between. Shortly before the next birthday the comparison is therefore clearly too favourable, most of all for children; the percentile is for orientation only. Measurements were taken seated and count the best value of both hands; shown here is the right hand.',
+}
+
+/** Mit 15 Jahren hat laut Table 1 keine Studie gemessen (bis 14 sitzend, ab 16 überwiegend stehend). */
+const HINWEIS_15: NonNullable<ReferenceEntry['protocolNote']> = {
+  de: 'Die Quelle nennt Werte nur für dieses eine Alter, nicht für die Jahre dazwischen. Kurz vor dem nächsten Geburtstag fällt der Vergleich deshalb deutlich zu günstig aus, bei Kindern am stärksten; das Perzentil dient nur zur Orientierung. Mit 15 Jahren hat keine der Studien gemessen; dieser Wert ist aus der Kurve der Quelle geschätzt. In den Jahren davor wurde sitzend gemessen, gezählt der beste Wert beider Hände; hier steht die rechte Hand.',
+  en: 'The source gives values only for this one age, not for the years in between. Shortly before the next birthday the comparison is therefore clearly too favourable, most of all for children; the percentile is for orientation only. None of the studies measured at age 15; this value is estimated from the curve of the source. In the years before, measurements were taken seated and count the best value of both hands; shown here is the right hand.',
 }
 
 /**
@@ -247,7 +254,7 @@ function alsReferenz(e: ReferenzEintrag): ReferenceEntry | null {
   const werte = bindung ? werteAus(e.statistik, bindung) : null
   if (!bindung || bindung === 'gesperrt' || e.nutzung.status !== 'freigegeben' || !label || !ages || !werte) return null
 
-  const note = dodds ? HINWEIS_SITZEND : e.verfahren.protokollhinweis ? PROTOKOLLHINWEIS[e.gruppe.id] : undefined
+  const note = dodds ? (ages.ageMin === 15 ? HINWEIS_15 : HINWEIS_SITZEND) : e.verfahren.protokollhinweis ? PROTOKOLLHINWEIS[e.gruppe.id] : undefined
   // Ein Protokollhinweis ohne Übersetzung bliebe unsichtbar oder deutsch — dann lieber nicht anbinden.
   if (e.verfahren.protokollhinweis && !note) return null
 

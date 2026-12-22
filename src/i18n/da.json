@@ -629,7 +629,8 @@
     "run_taper_projection": "Formprognose ved nedtrapning",
     "lactate_threshold_4mmol": "Laktattærskel 4 mmol/l",
     "readiness_band": "Parathed i forhold til dit eget spænd",
-    "e1rm_block_compare": "e1RM-blokammenligning"
+    "e1rm_block_compare": "e1RM-blokammenligning",
+    "race_station_change": "Mindste ændring pr. station"
   },
   "categoriesShort": {
     "endurance": "Udholdenhed",

@@ -22,6 +22,7 @@ import { formatDuration, formatMeasurement, formatNumber } from '../src/lib/form
 import { deriveMetrics, primaryValue } from '../src/lib/metrics/derive'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { openGuest } from './helpers'
+import { doddsMitStufe, mitStufe, withReference } from './referenceFixture'
 
 /** Mängel der unabhängigen Abnahme vom 22.12.2026, je Mangel ein Regressionsfall. Fiktive Daten. */
 
@@ -238,16 +239,20 @@ test('M7: ein Abstand unter der Anzeigegenauigkeit steht nie als «0 schneller»
 })
 
 test('M7: am Ergebnis steht der knappe Abstand in Worten', async ({ page }) => {
-  // Mit 18 gemessen: die freigegebene Griffkraftreferenz gilt bis 19 Jahre.
+  // Mit 15 sitzend gemessen; die Referenz trägt für diesen Fall eine Stufe.
   const context = { sex: 'male' as const, birthDate: '1998-01-01', disciplineIds: [] }
+  const zurueck = mitStufe('grip-dodds-male-15')
   const at = (gripKg: number) => {
-    const r = result('grip_strength', { gripKg }, { performedAt: '2016-05-01T09:00:00.000Z', ageYears: 18 })
+    const r = result('grip_strength', { gripKg, posture: 1 }, { performedAt: '2013-05-01T09:00:00.000Z', ageYears: 15 })
     const rating = rateResult(r, context)
     return { r, target: targetForNextLevel(rating.comparison, rating.level, r.score, 'higher_is_better') }
   }
   const near = Array.from({ length: 6000 }, (_, i) => at(20 + i / 100)).find((x) => x.target && x.target.distance < 0.04)
+  zurueck()
   expect(near).toBeTruthy()
+  const geprueft = await doddsMitStufe(page)
   await seed(page, [near!.r])
+  geprueft()
   await open(page, near!.r)
   await expect(page.getByText('Der Abstand zu deinem Wert ist kleiner als die angezeigte Genauigkeit.')).toBeVisible()
   await expect(page.locator('main')).not.toContainText('— 0 kg')
@@ -269,10 +274,12 @@ test('M9: unbekannte Regel ist zurückgezogen, ein geändertes Profil ist neu be
 test('M10: ohne Geburtsdatum gilt keine altersgebundene Referenz als passend', () => {
   const bounded = (slug: string) => referencesForTest(getTest(slug)!).every((e) => e.ageMin > 0 || e.ageMax < 120)
   const asOf = new Date('2026-05-01T12:00:00Z')
-  const withAge = nextTests(nextInput(), asOf).filter((s) => s.reasons.includes('reference') && bounded(s.slug))
-  expect(withAge.length).toBeGreaterThan(0)
-  const without = nextTests(nextInput({ birthDate: null }), asOf).filter((s) => s.reasons.includes('reference') && bounded(s.slug))
-  expect(without.map((s) => s.slug)).toEqual([])
+  withReference({ testSlug: 'grip_strength', metricKey: 'gripKg', method: 'mean_sd', mean: 50, sd: 8, disciplineIds: undefined }, () => {
+    const withAge = nextTests(nextInput(), asOf).filter((s) => s.reasons.includes('reference') && bounded(s.slug))
+    expect(withAge.length).toBeGreaterThan(0)
+    const without = nextTests(nextInput({ birthDate: null }), asOf).filter((s) => s.reasons.includes('reference') && bounded(s.slug))
+    expect(without.map((s) => s.slug)).toEqual([])
+  })
 })
 
 test('M12: das Fotodatum folgt der App-Sprache', async ({ page }) => {

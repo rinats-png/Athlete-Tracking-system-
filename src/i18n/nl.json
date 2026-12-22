@@ -629,7 +629,8 @@
     "run_taper_projection": "Vormprognose bij tapering",
     "lactate_threshold_4mmol": "Lactaatdrempel 4 mmol/l",
     "readiness_band": "Paraatheid ten opzichte van je eigen bandbreedte",
-    "e1rm_block_compare": "e1RM-blokvergelijking"
+    "e1rm_block_compare": "e1RM-blokvergelijking",
+    "race_station_change": "Kleinste verandering per station"
   },
   "categoriesShort": {
     "endurance": "Uithouding",

@@ -45,8 +45,8 @@ const DODDS_20: ReferenceEntry[] = ([['female', [21, 24, 28, 32, 36], 463], ['ma
   orientationOnly: true,
 }))
 
-/** Bis dahin galt eine Stützstelle ±2,5 Jahre. */
-function mitSpanne(entry: ReferenceEntry): ReferenceEntry {
+/** Bis dahin galt eine Stützstelle ±2,5 Jahre, mit Stufe. */
+function mitSpanne({ orientationOnly: _o, ...entry }: ReferenceEntry): ReferenceEntry {
   return { ...entry, cohortLabel: DODDS_LABEL, ageMin: entry.ageAnchor! - 2, ageMax: entry.ageAnchor! + 2, protocolNote: DODDS_SITZEND }
 }
 function ohneHaltung({ requires: _r, orientationOnly: _o, protocolNote: _n, ...entry }: ReferenceEntry): ArchivedReference {

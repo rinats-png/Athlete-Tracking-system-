@@ -629,7 +629,8 @@
     "run_taper_projection": "Taper form projection",
     "lactate_threshold_4mmol": "Lactate threshold 4 mmol/L",
     "readiness_band": "Readiness against your own range",
-    "e1rm_block_compare": "e1RM block comparison"
+    "e1rm_block_compare": "e1RM block comparison",
+    "race_station_change": "Smallest change per station"
   },
   "categoriesShort": {
     "endurance": "Endurance",

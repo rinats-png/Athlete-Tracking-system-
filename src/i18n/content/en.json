@@ -3427,9 +3427,9 @@
     "en": "Adjust the dynamometer to hand size.",
     "de": "Dynamometer auf Handgröße einstellen."
   },
-  "Take the arm position according to app standard: shoulder neutral, elbow 90°, forearm neutral.": {
-    "en": "Take the arm position according to app standard: shoulder neutral, elbow 90°, forearm neutral.",
-    "de": "Armposition gemäß App-Standard einnehmen: Schulter neutral, Ellenbogen 90°, Unterarm neutral."
+  "Shoulder neutral, forearm neutral. Seated and \"Standing\": elbow 90°. \"Standing, arm straight\": arm hangs straight beside the body.": {
+    "en": "Shoulder neutral, forearm neutral. Seated and \"Standing\": elbow 90°. \"Standing, arm straight\": arm hangs straight beside the body.",
+    "de": "Schulter neutral, Unterarm neutral. Sitzend und «Stehend»: Ellenbogen 90°. «Stehend, Arm gestreckt»: Arm hängt gestreckt neben dem Körper."
   },
   "Squeeze maximally for 3–5 s.": {
     "en": "Squeeze maximally for 3–5 s.",
@@ -6419,9 +6419,9 @@
     "en": "Same hand/knee position and ROM.",
     "de": "Gleiche Hand-/Knieposition und ROM."
   },
-  "Reps; source names an outcome without a universal norm.": {
-    "en": "Reps; source names an outcome without a universal norm.",
-    "de": "Reps; Quelle nennt Outcome ohne Universalnorm."
+  "Valid repetitions in the chosen form.": {
+    "en": "Valid repetitions in the chosen form.",
+    "de": "Gültige Wiederholungen in der gewählten Form."
   },
   "Handheld dynamometer or fixed force system.": {
     "en": "Handheld dynamometer or fixed force system.",
@@ -8339,9 +8339,13 @@
     "en": "Applies to the reference protocol of the source: seated, hydraulic dynamometer, best value of both hands. Measured standing, with another device or with the right hand only, the comparison is limited.",
     "de": "Gilt für das Bezugsprotokoll der Quelle: sitzend, hydraulisches Dynamometer, bester Wert beider Hände. Im Stehen, mit einem anderen Gerät oder nur mit der rechten Hand gemessen, ist der Vergleich eingeschränkt."
   },
-  "The source gives values only for this one age, not for the years in between. Shortly before the next birthday the comparison is therefore slightly too favourable. Measurements were taken seated and count the best value of both hands; shown here is the right hand.": {
-    "en": "The source gives values only for this one age, not for the years in between. Shortly before the next birthday the comparison is therefore slightly too favourable. Measurements were taken seated and count the best value of both hands; shown here is the right hand.",
-    "de": "Die Quelle nennt Werte nur für dieses eine Alter, nicht für die Jahre dazwischen. Kurz vor dem nächsten Geburtstag fällt der Vergleich deshalb etwas zu günstig aus. Gemessen wurde sitzend, gezählt der beste Wert beider Hände; hier steht die rechte Hand."
+  "The source gives values only for this one age, not for the years in between. Shortly before the next birthday the comparison is therefore clearly too favourable, most of all for children; the percentile is for orientation only. Measurements were taken seated and count the best value of both hands; shown here is the right hand.": {
+    "en": "The source gives values only for this one age, not for the years in between. Shortly before the next birthday the comparison is therefore clearly too favourable, most of all for children; the percentile is for orientation only. Measurements were taken seated and count the best value of both hands; shown here is the right hand.",
+    "de": "Die Quelle nennt Werte nur für dieses eine Alter, nicht für die Jahre dazwischen. Kurz vor dem nächsten Geburtstag fällt der Vergleich deshalb deutlich zu günstig aus, bei Kindern am stärksten; das Perzentil dient nur zur Orientierung. Gemessen wurde sitzend, gezählt der beste Wert beider Hände; hier steht die rechte Hand."
+  },
+  "The source gives values only for this one age, not for the years in between. Shortly before the next birthday the comparison is therefore clearly too favourable, most of all for children; the percentile is for orientation only. None of the studies measured at age 15; this value is estimated from the curve of the source. In the years before, measurements were taken seated and count the best value of both hands; shown here is the right hand.": {
+    "en": "The source gives values only for this one age, not for the years in between. Shortly before the next birthday the comparison is therefore clearly too favourable, most of all for children; the percentile is for orientation only. None of the studies measured at age 15; this value is estimated from the curve of the source. In the years before, measurements were taken seated and count the best value of both hands; shown here is the right hand.",
+    "de": "Die Quelle nennt Werte nur für dieses eine Alter, nicht für die Jahre dazwischen. Kurz vor dem nächsten Geburtstag fällt der Vergleich deshalb deutlich zu günstig aus, bei Kindern am stärksten; das Perzentil dient nur zur Orientierung. Mit 15 Jahren hat keine der Studien gemessen; dieser Wert ist aus der Kurve der Quelle geschätzt. In den Jahren davor wurde sitzend gemessen, gezählt der beste Wert beider Hände; hier steht die rechte Hand."
   },
   "Best value per hand in kg.": {
     "en": "Best value per hand in kg.",
@@ -8547,9 +8551,9 @@
     "en": "Léger (1988) version. A different version gives different levels and is a protocol deviation.",
     "de": "Fassung nach Léger (1988). Eine andere Fassung ergibt andere Stufen und ist eine Protokollabweichung."
   },
-  "Ends after two consecutive missed lines; the last fully completed shuttle counts.": {
-    "en": "Ends after two consecutive missed lines; the last fully completed shuttle counts.",
-    "de": "Ende nach zwei in Folge verfehlten Linien; gewertet wird die letzte vollständig erreichte Strecke."
+  "Ends after two consecutive missed lines; the last fully completed level counts.": {
+    "en": "Ends after two consecutive missed lines; the last fully completed level counts.",
+    "de": "Ende nach zwei in Folge verfehlten Linien; gewertet wird die zuletzt ganz gelaufene Stufe."
   },
   "Protocol v1.0: a directly tested 1RM is the standard, 3–5 minutes rest between heavy attempts. A 1RM estimated from several repetitions using Epley is a separate method and is labelled as such.": {
     "en": "Protocol v1.0: a directly tested 1RM is the standard, 3–5 minutes rest between heavy attempts. A 1RM estimated from several repetitions using Epley is a separate method and is labelled as such.",
@@ -8851,13 +8855,13 @@
     "en": "Valid repetitions. The app does not calculate AFT points.",
     "de": "Gültige Wiederholungen. AFT-Punkte berechnet die App nicht."
   },
-  "Hold the position until the hips visibly sink.": {
-    "en": "Hold the position until the hips visibly sink.",
-    "de": "Position halten, bis die Hüfte sichtbar absinkt."
+  "Hold the position. If the hips visibly sink, the chosen stopping rule applies.": {
+    "en": "Hold the position. If the hips visibly sink, the chosen stopping rule applies.",
+    "de": "Position halten. Sinkt die Hüfte sichtbar ab, gilt die gewählte Abbruchregel."
   },
-  "Until the hips visibly sink.": {
-    "en": "Until the hips visibly sink.",
-    "de": "Bis die Hüfte sichtbar absinkt."
+  "Until the test ends under the chosen stopping rule.": {
+    "en": "Until the test ends under the chosen stopping rule.",
+    "de": "Bis zum Abbruch nach der gewählten Regel."
   },
   "Time in min:s. The app does not calculate AFT points.": {
     "en": "Time in min:s. The app does not calculate AFT points.",
@@ -8895,9 +8899,9 @@
     "en": "Average power over 2000 m on a Concept2. The app calculates it from your time using the manufacturer's formula. Participants of an international regatta from ten countries; therefore only the distance to the average.",
     "de": "Mittlere Leistung über 2000 m auf dem Concept2. Die App rechnet sie aus deiner Zeit mit der Formel des Herstellers. Teilnehmer einer internationalen Regatta aus zehn Ländern; deshalb nur der Abstand zum Mittel."
   },
-  "Average power over 2000 m on a Concept2. The app calculates it from your time using the manufacturer's formula. Participants of an international regatta from ten countries; therefore only the distance to the average. Measured during the regatta, damper setting not stated; the participants were 21.5 years old on average. On another ergometer the comparison does not apply.": {
-    "en": "Average power over 2000 m on a Concept2. The app calculates it from your time using the manufacturer's formula. Participants of an international regatta from ten countries; therefore only the distance to the average. Measured during the regatta, damper setting not stated; the participants were 21.5 years old on average. On another ergometer the comparison does not apply.",
-    "de": "Mittlere Leistung über 2000 m auf dem Concept2. Die App rechnet sie aus deiner Zeit mit der Formel des Herstellers. Teilnehmer einer internationalen Regatta aus zehn Ländern; deshalb nur der Abstand zum Mittel. Gemessen während der Regatta, der Dämpfer ist nicht angegeben; die Teilnehmer waren im Mittel 21,5 Jahre alt. Auf einem anderen Ergometer gilt der Vergleich nicht."
+  "Average power over 2000 m on a Concept2. The app calculates it from your time using the manufacturer's formula. Participants of an international regatta from ten countries; therefore only the distance to the average. Measured during the regatta, damper setting and prior fatigue not stated; the group over 18 was 21.5 years old on average. On another ergometer the comparison does not apply.": {
+    "en": "Average power over 2000 m on a Concept2. The app calculates it from your time using the manufacturer's formula. Participants of an international regatta from ten countries; therefore only the distance to the average. Measured during the regatta, damper setting and prior fatigue not stated; the group over 18 was 21.5 years old on average. On another ergometer the comparison does not apply.",
+    "de": "Mittlere Leistung über 2000 m auf dem Concept2. Die App rechnet sie aus deiner Zeit mit der Formel des Herstellers. Teilnehmer einer internationalen Regatta aus zehn Ländern; deshalb nur der Abstand zum Mittel. Gemessen während der Regatta, Dämpfer und Vorermüdung sind nicht angegeben; die Gruppe über 18 Jahre war im Mittel 21,5 Jahre alt. Auf einem anderen Ergometer gilt der Vergleich nicht."
   },
   "Held in the squat for about 2 seconds, hands on hips, measured optically. The source does not state whether the best or the average attempt counts. Small group, age given only as a range of 16 to 34 years; therefore only the distance to the average.": {
     "en": "Held in the squat for about 2 seconds, hands on hips, measured optically. The source does not state whether the best or the average attempt counts. Small group, age given only as a range of 16 to 34 years; therefore only the distance to the average.",
@@ -8931,9 +8935,9 @@
     "en": "Self-reported best times from online profiles; nobody verified them. The comparison holds only with the standard load from the instructions. The source does not state how many people count per workout; therefore only the distance to the average. For Fran the source does not state the type of pull-up.",
     "de": "Selbst eingetragene Bestzeiten aus Online-Profilen, niemand hat sie überprüft. Der Vergleich gilt nur mit der Standardlast der Anleitung. Wie viele Personen je Workout zählen, nennt die Quelle nicht; deshalb nur der Abstand zum Mittel. Bei Fran nennt die Quelle die Art der Klimmzüge nicht."
   },
-  "Repetitions in 40 seconds, the hands touch the hips at the bottom and one hand touches the other at the top. The source publishes only the marks P25 and P75, so there is no exact percentile in between. According to the source the values are rather too high.": {
-    "en": "Repetitions in 40 seconds, the hands touch the hips at the bottom and one hand touches the other at the top. The source publishes only the marks P25 and P75, so there is no exact percentile in between. According to the source the values are rather too high.",
-    "de": "Wiederholungen in 40 Sekunden, unten berühren die Hände die Hüfte, oben eine Hand die andere. Die Quelle veröffentlicht nur die Marken P25 und P75; dazwischen steht deshalb kein genaues Perzentil. Die Werte liegen laut Quelle eher zu hoch."
+  "Repetitions in 40 seconds, the hands touch the hips at the bottom and one hand touches the other at the top. The source publishes only the marks P25 and P75, so there is no exact percentile in between. According to the source the values are rather too high. This is the straight-body form. Women who could not do it are not included here.": {
+    "en": "Repetitions in 40 seconds, the hands touch the hips at the bottom and one hand touches the other at the top. The source publishes only the marks P25 and P75, so there is no exact percentile in between. According to the source the values are rather too high. This is the straight-body form. Women who could not do it are not included here.",
+    "de": "Wiederholungen in 40 Sekunden, unten berühren die Hände die Hüfte, oben eine Hand die andere. Die Quelle veröffentlicht nur die Marken P25 und P75; dazwischen steht deshalb kein genaues Perzentil. Die Werte liegen laut Quelle eher zu hoch. Gewertet ist die Form mit gestrecktem Körper. Frauen, die ihn nicht schafften, sind hier nicht enthalten."
   },
   "Official competition times in a 25 m pool; 50, 100 and 400 m without a named stroke are freestyle. The comparison is with season bests from 2003 to 2019; a single race usually ranks slightly lower. The percentile is therefore for orientation only. The source does not state whether age is counted on race day or by year of birth.": {
     "en": "Official competition times in a 25 m pool; 50, 100 and 400 m without a named stroke are freestyle. The comparison is with season bests from 2003 to 2019; a single race usually ranks slightly lower. The percentile is therefore for orientation only. The source does not state whether age is counted on race day or by year of birth.",
@@ -8951,9 +8955,9 @@
     "en": "Average power over 30 seconds with a brake load of 7.5% of body weight, on a mechanically braked bike. The source does not state the start or riding position. Players from one region; the percentile is therefore for orientation only. The app uses a flying start and does not ask for the type of brake; on a bike braked differently the comparison does not apply.",
     "de": "Mittlere Leistung über 30 Sekunden mit einer Bremslast von 7,5 % des Körpergewichts, auf einem mechanisch gebremsten Rad. Start und Sitzhaltung nennt die Quelle nicht. Spieler aus einer Region; das Perzentil dient deshalb nur zur Orientierung. Die App startet fliegend und fragt die Bremsart nicht ab; auf einem anders gebremsten Rad gilt der Vergleich nicht."
   },
-  "Standing, average of the best value of each hand. In the source the arm hangs straight down and each hand has two attempts. Not a random sample. The percentile is therefore for orientation only.": {
-    "en": "Standing, average of the best value of each hand. In the source the arm hangs straight down and each hand has two attempts. Not a random sample. The percentile is therefore for orientation only.",
-    "de": "Stehend, Mittel aus dem besten Wert jeder Hand. In der Quelle hängt der Arm gestreckt herab und jede Hand hat zwei Versuche. Keine Zufallsauswahl. Das Perzentil dient deshalb nur zur Orientierung."
+  "Standing, average of the best value of each hand. In the source the arm hangs straight down and each hand has two attempts, in the app three. Not a random sample. The percentile is therefore for orientation only.": {
+    "en": "Standing, average of the best value of each hand. In the source the arm hangs straight down and each hand has two attempts, in the app three. Not a random sample. The percentile is therefore for orientation only.",
+    "de": "Stehend, Mittel aus dem besten Wert jeder Hand. In der Quelle hängt der Arm gestreckt herab und jede Hand hat zwei Versuche, in der App drei. Keine Zufallsauswahl. Das Perzentil dient deshalb nur zur Orientierung."
   },
   "Conscription testing in Norway, 17 to 21 years": {
     "en": "Conscription testing in Norway, 17 to 21 years",

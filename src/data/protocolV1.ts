@@ -194,8 +194,8 @@ export const PROTOCOL_V1: Record<string, ProtocolSpec> = {
         'Léger (1988) version. A different version gives different levels and is a protocol deviation.',
       ),
       bi(
-        'Ende nach zwei in Folge verfehlten Linien; gewertet wird die letzte vollständig erreichte Strecke.',
-        'Ends after two consecutive missed lines; the last fully completed shuttle counts.',
+        'Ende nach zwei in Folge verfehlten Linien; gewertet wird die zuletzt ganz gelaufene Stufe.',
+        'Ends after two consecutive missed lines; the last fully completed level counts.',
       ),
     ],
     standardise: [WARM_UP, RETEST],

@@ -20,7 +20,7 @@ import { revisedVersionOf } from '../src/domain/protocolRevision'
  * Anbindung der zweitgelesenen Referenzbasis (Sprint «refint»).
  *
  * Reine Fachlogik (KYDON_NO_SERVER=1 reicht). Festgehalten wird, was aus den
- * Entscheidungen der Leitung folgt: Dodds mit Stufe bis 19, Tomkinson ab 20
+ * Entscheidungen der Leitung folgt: Dodds (5, 10, 15 Jahre) und Tomkinson ab 20
  * nur zur Orientierung, SJFT-Metaanalyse mit Rundung und Richtung, SWFT
  * gesperrt, Agostinho nur Fundstelle — und dass jede Oberfläche dieselbe
  * Regel nennt, unabhängig von der Reihenfolge der Dateien.
@@ -79,11 +79,11 @@ test.describe('Bindung der Referenzbasis', () => {
     // Wer nur orientiert oder nur ein Mittel hergibt, sagt am Vergleich, warum.
     for (const e of BASIS_REFERENCES.filter((x) => x.orientationOnly || x.method === 'mean')) expect(e.protocolNote, e.id).toBeTruthy()
     const orientierung = BASIS_REFERENCES.filter((e) => e.orientationOnly && e.testSlug === 'grip_strength' && e.metricKey === 'gripKg')
-    // 34 Bänder Tomkinson.
-    expect(orientierung).toHaveLength(34)
+    // 34 Bänder Tomkinson, 6 Stützstellen Dodds.
+    expect(orientierung).toHaveLength(40)
     for (const e of orientierung) {
-      expect(e.protocolNote?.de, e.id).toMatch(/im Stehen|stehend/i)
-      expect(e.protocolNote?.en, e.id).toMatch(/standing/)
+      expect(e.protocolNote?.de, e.id).toMatch(/sitzend/i)
+      expect(e.protocolNote?.en, e.id).toMatch(/seated/)
     }
   })
 
@@ -94,7 +94,7 @@ test.describe('Bindung der Referenzbasis', () => {
         const dodds = [5, 10, 15].includes(age)
         expect(hits.map((e) => e.id!.split('-')[1]), `${sex} ${age}`).toEqual(dodds ? ['dodds'] : age >= 20 ? ['intl'] : [])
         for (const e of hits) {
-          expect(e.orientationOnly ?? false, e.id).toBe(!dodds)
+          expect(e.orientationOnly, e.id).toBe(true)
           expect(e.requires?.values, e.id).toEqual({ posture: 1 })
         }
       }
@@ -159,20 +159,40 @@ test('SJFT: Grenzwert und Nachbarwert je Stufe (Junioren und Senioren)', () => {
 
 // --- Einordnung, Orientierung, Sperre ------------------------------------------
 
-test('Kind: Dodds trägt Stufe und Perzentil — in Ergebnis, Radar, Bericht, CSV und Stempel dieselbe Regel', () => {
+test('Kind: Dodds nur Orientierung — keine Stufe, kein Radar, kein Stempel; der Hinweis nennt das eine Alter', () => {
   const context = ctx([], { birthDate: '2016-01-10' })
   const r = result('grip_strength', { gripKg: 18.5, posture: 1 }, { ageYears: 10 })
   const rating = rateResult(r, context)
-  const candidate = lookupCandidate(r, context)!
-  expect(rating.level).toBe('good')
+  expect(rating).toMatchObject({ level: null, gap: 'orientation_only' })
   expect(ruleIdOf(rating.comparison!.entry)).toBe('grip-dodds-male-10')
-  expect(candidate.ruleId).toBe('grip-dodds-male-10')
-  expect(candidate.comparison.percentile).toBeCloseTo(62.5, 5)
-  expect(referenceStampOf(r, context)).toEqual({ ruleId: 'grip-dodds-male-10', referenceVersion: REFERENCE_VERSION })
-  expect(radarScores(r, context)).toContain(62.5)
-  const csv = csvOf([r])
-  expect(csv).toContain('grip-dodds-male-10')
-  expect(csv).toContain(REFERENCE_VERSION)
+  expect(rating.comparison?.percentile).toBeNull()
+  expect(rating.comparison?.orientationPercentile).toBeCloseTo(62.5, 5)
+  expect(rating.comparison?.entry.protocolNote?.de).toContain('deutlich zu günstig')
+  expect(lookupCandidate(r, context)).toBeNull()
+  expect(referenceStampOf(r, context)).toBeNull()
+  expect(radarScores(r, context)).toEqual([])
+  expect(csvOf([r])).not.toContain('grip-dodds')
+})
+
+/** Kreuzheben im Kraftdreikampf: die Gruppe, die Stufe und Perzentil trägt. */
+const KDK = ctx(['powerlifting'], {
+  birthDate: '2001-01-10',
+  mainSport: { disciplineId: 'powerlifting', performanceLevel: 'competitive', position: '', weightClass: '' },
+})
+const kreuzheben = () => {
+  const e = BASIS_REFERENCES.find((x) => x.id === 'kdk-deadlift-male-18-35')!
+  const relative_strength_bw = e.values![e.percentileAnchors!.indexOf(50)]
+  return result('deadlift_1rm', { relative_strength_bw }, { values: { reps: 1 }, protocol: { version: '1.0', method: 'direct_1rm', invalidAttempts: [] } as unknown as StoredResult['protocol'] })
+}
+
+test('Kraftdreikampf trägt Stufe und Perzentil — in Ergebnis, Radar, CSV und Stempel dieselbe Regel', () => {
+  const r = kreuzheben()
+  const rating = rateResult(r, KDK)
+  expect(rating.level).not.toBeNull()
+  expect(ruleIdOf(rating.comparison!.entry)).toBe('kdk-deadlift-male-18-35')
+  expect(lookupCandidate(r, KDK)?.comparison.percentile).toBeCloseTo(50, 5)
+  expect(referenceStampOf(r, KDK)).toEqual({ ruleId: 'kdk-deadlift-male-18-35', referenceVersion: REFERENCE_VERSION })
+  expect(radarScores(r, KDK).some((x) => Math.abs(x - 50) < 0.001)).toBe(true)
 })
 
 test('Erwachsener: Tomkinson nur Orientierung — keine Stufe, kein Radar, kein Bericht, kein Stempel', () => {
@@ -190,11 +210,11 @@ test('Erwachsener: Tomkinson nur Orientierung — keine Stufe, kein Radar, kein 
   expect(csvOf([r])).not.toContain('grip-intl')
 })
 
-test('Griffkraft bis 17: stehend oder ohne Angabe gemessen gibt es keine Stufe aus Sitzend-Daten', () => {
+test('Griffkraft bis 17: stehend oder ohne Angabe gemessen gibt es keinen Vergleich mit Sitzend-Daten', () => {
   const context = ctx([], { birthDate: '2011-01-10' })
   const bei = (values: Record<string, number>) => rateResult(result('grip_strength', { gripKg: 30, ...values }, { ageYears: 15 }), context)
-  expect(bei({ posture: 1 }).level).not.toBeNull()
-  expect(bei({ posture: 1 }).comparison?.entry.protocolNote?.de).toContain('Gemessen wurde sitzend')
+  expect(bei({ posture: 1 })).toMatchObject({ level: null, gap: 'orientation_only' })
+  expect(bei({ posture: 1 }).comparison?.entry.protocolNote?.de).toContain('Mit 15 Jahren hat keine der Studien gemessen')
   expect(bei({ posture: 2 })).toMatchObject({ level: null, gap: 'other_variant' })
   expect(bei({})).toMatchObject({ level: null, gap: 'no_variant' })
 })
@@ -283,14 +303,14 @@ test('eine gespeicherte Regel, die es nicht mehr gibt, heisst «zurückgezogen»
 })
 
 test('Stempel: gleich, neu berechnet oder ohne Nachweis', () => {
-  const context = ctx([], { birthDate: '2016-01-10' })
-  const r = result('grip_strength', { gripKg: 18.5, posture: 1 }, { ageYears: 10 })
+  const context = KDK
+  const r = kreuzheben()
   const stamp = referenceStampOf(r, context)!
   expect(referenceStampStatus({ ...r, reference: stamp }, context)).toBe('current')
   expect(referenceStampStatus({ ...r, reference: { ...stamp, referenceVersion: '2026-12-22' } }, context)).toBe('recalculated')
-  expect(referenceStampStatus({ ...r, reference: { ruleId: 'grip-dodds-male-15', referenceVersion: REFERENCE_VERSION } }, context)).toBe('recalculated')
+  expect(referenceStampStatus({ ...r, reference: { ruleId: 'kdk-deadlift-male-36-59', referenceVersion: REFERENCE_VERSION } }, context)).toBe('recalculated')
   expect(referenceStampStatus({ ...r, reference: null }, context)).toBeNull()
-  expect(ruleById(stamp.ruleId)?.id).toBe('grip-dodds-male-10')
+  expect(ruleById(stamp.ruleId)?.id).toBe('kdk-deadlift-male-18-35')
   // Der Referenzstand bleibt als Datum lesbar und passt ins Schemafeld (max. 20 Zeichen).
   expect(Number.isNaN(new Date(REFERENCE_VERSION).getTime())).toBe(false)
   expect(REFERENCE_VERSION.length).toBeLessThanOrEqual(20)

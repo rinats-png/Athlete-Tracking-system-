@@ -126,11 +126,11 @@ test.describe('Perzentiltabellen mit eigenen Stützstellen', () => {
       selectReferences('grip_strength', { gripKg: kg, posture: 1 }, { sex: 'male', ageYears: 10, disciplineIds: [] }).all.find(
         (c) => c.ruleId === 'grip-dodds-male-10',
       )?.comparison
-    expect(at(11)?.percentile, 'unter P10 darf die Tabelle nichts sagen').toBeNull()
-    expect(at(23)?.percentile, 'über P90 ebenso wenig').toBeNull()
-    expect(at(15)?.percentile).toBeCloseTo(25, 5)
+    expect(at(11)?.orientationPercentile ?? null, 'unter P10 darf die Tabelle nichts sagen').toBeNull()
+    expect(at(23)?.orientationPercentile ?? null, 'über P90 ebenso wenig').toBeNull()
+    expect(at(15)?.orientationPercentile).toBeCloseTo(25, 5)
     // Innerhalb der Reihe linear: 18,5 kg liegt in der Mitte zwischen P50 und P75.
-    expect(at(18.5)?.percentile).toBeCloseTo(62.5, 5)
+    expect(at(18.5)?.orientationPercentile).toBeCloseTo(62.5, 5)
   })
 
   test('die Standardreihe klemmt weiterhin an den Rändern', () => {

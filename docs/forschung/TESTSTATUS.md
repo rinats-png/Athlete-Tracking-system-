@@ -12,7 +12,7 @@ Erzeugt mit `npm run status:referenzen -- --stand`. Nicht von Hand ändern: «ta
 | keine Quelle gefunden | 39 |
 | **Summe** | **160** |
 
-Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach einer passend durchgeführten Messung einen Vergleich zeigt. Es heisst nicht, dass jede Person einen bekommt. Bei 5 dieser Tests gibt es eine Stufe, bei 22 nur eine Orientierung oder ein Gruppenmittel.
+Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach einer passend durchgeführten Messung einen Vergleich zeigt. Es heisst nicht, dass jede Person einen bekommt. Bei 4 dieser Tests gibt es eine Stufe, bei 23 nur eine Orientierung oder ein Gruppenmittel.
 
 | Test | Status | Quelle (DOI) | Grund oder Umfang | Zusätzlich nur Angabe |
 |---|---|---|---|---|
@@ -29,7 +29,7 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach ei
 | `fran` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1186/s40798-018-0156-x | Nur Orientierung oder Gruppenmittel für m 18–59 J. (functional_fitness) | – |
 | `grace` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1186/s40798-018-0156-x | Nur Orientierung oder Gruppenmittel für m+w 18–59 J. (functional_fitness) | – |
 | `special_judo_fitness_test` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/sports7080194 | Stufe für m 18+ J. (judo) | – |
-| `grip_strength` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1371/journal.pone.0113637 | Stufe für m+w 5–15 J. | m+w 18–79 J.; m+w 20+ J. |
+| `grip_strength` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1007/s11357-021-00410-5, 10.1371/journal.pone.0113637, 10.1016/j.jshs.2024.101014 | Nur Orientierung oder Gruppenmittel für m+w 18–79 J.; m+w genau 5, 10, 15 J.; m+w 20+ J. | – |
 | `plank_hold` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1186/s12889-018-5891-x | Nur Orientierung oder Gruppenmittel für m+w 8–12 J. | – |
 | `wingate_30s` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3389/fphys.2018.01619 | Nur Orientierung oder Gruppenmittel für m 12–39 J. (football) | – |
 | `swim_100m` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1038/s41598-022-13837-3 | Nur Orientierung oder Gruppenmittel für m+w 11–26 J. (freestyle, backstroke, breaststroke, butterfly) | – |

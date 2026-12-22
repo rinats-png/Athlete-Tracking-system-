@@ -272,7 +272,7 @@ export interface WithdrawnReference {
  *   2026-12-22T19:00  SJFT: Junioren bis einschliesslich 21, Senioren ab 22, wie die Quelle
  *   2026-12-22T20:00  Griffkraft an die Körperhaltung gebunden, Fechten zurückgezogen
  *   2026-12-22T22:00  Gruppe C und Welle 2: 18 weitere Tests; Griffkraft nur im genannten Alter
- *                     und nur sitzend (Dodds, Tomkinson) — docs/forschung/EINBAU.md.
+ *                     und nur sitzend, ohne Stufe (Dodds, Tomkinson) — docs/forschung/EINBAU.md.
  *                     T21:00 war ein Zwischenstand auf einem Arbeitszweig und wurde nie ausgeliefert.
  */
 export const REFERENCE_VERSION = '2026-12-22T22:00'

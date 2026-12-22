@@ -48,8 +48,8 @@ const H_RUDERN_ZEIT = {
   en: 'Measured on a Concept2. The source does not state damper setting or number of attempts. Licensed rowers from seven clubs, 36 to 55 people per group; therefore only the distance to the average.',
 }
 const H_RUDERN_WATT = {
-  de: 'Mittlere Leistung über 2000 m auf dem Concept2. Die App rechnet sie aus deiner Zeit mit der Formel des Herstellers. Teilnehmer einer internationalen Regatta aus zehn Ländern; deshalb nur der Abstand zum Mittel. Gemessen während der Regatta, der Dämpfer ist nicht angegeben; die Teilnehmer waren im Mittel 21,5 Jahre alt. Auf einem anderen Ergometer gilt der Vergleich nicht.',
-  en: 'Average power over 2000 m on a Concept2. The app calculates it from your time using the manufacturer\'s formula. Participants of an international regatta from ten countries; therefore only the distance to the average. Measured during the regatta, damper setting not stated; the participants were 21.5 years old on average. On another ergometer the comparison does not apply.',
+  de: 'Mittlere Leistung über 2000 m auf dem Concept2. Die App rechnet sie aus deiner Zeit mit der Formel des Herstellers. Teilnehmer einer internationalen Regatta aus zehn Ländern; deshalb nur der Abstand zum Mittel. Gemessen während der Regatta, Dämpfer und Vorermüdung sind nicht angegeben; die Gruppe über 18 Jahre war im Mittel 21,5 Jahre alt. Auf einem anderen Ergometer gilt der Vergleich nicht.',
+  en: 'Average power over 2000 m on a Concept2. The app calculates it from your time using the manufacturer\'s formula. Participants of an international regatta from ten countries; therefore only the distance to the average. Measured during the regatta, damper setting and prior fatigue not stated; the group over 18 was 21.5 years old on average. On another ergometer the comparison does not apply.',
 }
 const H_SJ = {
   de: 'Etwa 2 Sekunden in der Hocke gehalten, Hände an den Hüften, optisch gemessen. Ob der beste oder der mittlere Versuch zählt, nennt die Quelle nicht. Kleine Gruppe, Alter nur als Spanne von 16 bis 34 Jahren; deshalb nur der Abstand zum Mittel. In der Quelle zwei Versuche, in der App drei.',
@@ -72,8 +72,8 @@ const H_CROSSFIT = {
   en: 'Self-reported best times from online profiles; nobody verified them. The comparison holds only with the standard load from the instructions. The source does not state how many people count per workout; therefore only the distance to the average. For Fran the source does not state the type of pull-up.',
 }
 const H_LIEGE = {
-  de: 'Wiederholungen in 40 Sekunden, unten berühren die Hände die Hüfte, oben eine Hand die andere. Die Quelle veröffentlicht nur die Marken P25 und P75; dazwischen steht deshalb kein genaues Perzentil. Die Werte liegen laut Quelle eher zu hoch.',
-  en: 'Repetitions in 40 seconds, the hands touch the hips at the bottom and one hand touches the other at the top. The source publishes only the marks P25 and P75, so there is no exact percentile in between. According to the source the values are rather too high.',
+  de: 'Wiederholungen in 40 Sekunden, unten berühren die Hände die Hüfte, oben eine Hand die andere. Die Quelle veröffentlicht nur die Marken P25 und P75; dazwischen steht deshalb kein genaues Perzentil. Die Werte liegen laut Quelle eher zu hoch. Gewertet ist die Form mit gestrecktem Körper. Frauen, die ihn nicht schafften, sind hier nicht enthalten.',
+  en: 'Repetitions in 40 seconds, the hands touch the hips at the bottom and one hand touches the other at the top. The source publishes only the marks P25 and P75, so there is no exact percentile in between. According to the source the values are rather too high. This is the straight-body form. Women who could not do it are not included here.',
 }
 const H_LIEGE_KNIE = {
   de: 'Wiederholungen in 40 Sekunden, unten berühren die Hände die Hüfte, oben eine Hand die andere. Die Quelle veröffentlicht nur die Marken P25 und P75; dazwischen steht deshalb kein genaues Perzentil. Die Werte liegen laut Quelle eher zu hoch. Auf den Knien gewertet wurden nur Frauen, die den gestreckten Liegestütz nicht schafften.',
@@ -92,8 +92,8 @@ const H_WINGATE = {
   en: 'Average power over 30 seconds with a brake load of 7.5% of body weight, on a mechanically braked bike. The source does not state the start or riding position. Players from one region; the percentile is therefore for orientation only. The app uses a flying start and does not ask for the type of brake; on a bike braked differently the comparison does not apply.',
 }
 const H_GRIFF = {
-  de: 'Stehend, Mittel aus dem besten Wert jeder Hand. In der Quelle hängt der Arm gestreckt herab und jede Hand hat zwei Versuche. Keine Zufallsauswahl. Das Perzentil dient deshalb nur zur Orientierung.',
-  en: 'Standing, average of the best value of each hand. In the source the arm hangs straight down and each hand has two attempts. Not a random sample. The percentile is therefore for orientation only.',
+  de: 'Stehend, Mittel aus dem besten Wert jeder Hand. In der Quelle hängt der Arm gestreckt herab und jede Hand hat zwei Versuche, in der App drei. Keine Zufallsauswahl. Das Perzentil dient deshalb nur zur Orientierung.',
+  en: 'Standing, average of the best value of each hand. In the source the arm hangs straight down and each hand has two attempts, in the app three. Not a random sample. The percentile is therefore for orientation only.',
 }
 
 export const GRUPPENTEXT: Record<string, Gruppentext> = {

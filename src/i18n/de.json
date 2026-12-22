@@ -629,7 +629,8 @@
     "run_taper_projection": "Formprognose im Tapering",
     "lactate_threshold_4mmol": "Laktatschwelle 4 mmol/l",
     "readiness_band": "Bereitschaft gegen das eigene Band",
-    "e1rm_block_compare": "e1RM-Blockvergleich"
+    "e1rm_block_compare": "e1RM-Blockvergleich",
+    "race_station_change": "Kleinste Veränderung je Station"
   },
   "categoriesShort": {
     "endurance": "Ausdauer",

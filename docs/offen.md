@@ -26,6 +26,8 @@ Alle 50 Tests der Gruppen A, D und Ziffer 2 sind entschieden, dazu 3 Schwimmtest
 |---|---|
 | Messvarianten: 18 weitere Tests auf `cloud/s-referenzen-abnahme` eingebaut; Rest (Klimmzug mit Zusatzlast, Farmers Carry, Bronco, Laktatstufen u. a.) mit eigener Variante offen | Sitzung Referenzen |
 | Festlegungen der App ohne Quelle (SJFT ab 18 Jahren und Index ab 6,9; 3 Prozentpunkte, 3 % und 1 % als kleinste Veränderung): beibehalten oder streichen? Die 1 % beim e1RM liegen unter dem veröffentlichten Messfehler (Median 4,2 %). Liste in `docs/forschung/EINBAU.md` | Entscheidung des Nutzers |
+| Offene Leistungslücke im berechneten Plan (Vorschau): Seit die Griffkraft nur noch orientiert, trägt für Kampfsport und Hybrid keine Referenz mehr ein Perzentil mit Stufe. Der Plan findet deshalb keine belegte Lücke und schlägt keinen Block vor. Quelle suchen oder Regel für Lücken ändern? | Entscheidung des Nutzers |
+| Sprint-Drag-Carry, Wenden, fliegende 20 m: berichtigt auf `cloud/s-referenzen-abnahme`; Übersetzungen nicht muttersprachlich gegengelesen. Offen: Feld für die Anlauflänge und Bahnlänge bei 100 m Freistil | Sitzung Referenzen |
 | Eigene Referenzdatenbank: ob überhaupt, Mindestzahlen, erster Test, Prüfperson und Budget (`docs/forschung/EIGENE-REFERENZDATENBANK.md` §14) | Entscheidung des Nutzers |
 | `taaa_test`: Die Quelle kennt keinen Punktwert. Umstellung auf Tritte je Intervall braucht eine Migration | Entscheidung des Nutzers |
 | NBA-Combine-Sprungwerte: Artikel CC BY, Nutzungsbedingungen der Datenquelle enger. Werte gesperrt | Entscheidung des Nutzers |

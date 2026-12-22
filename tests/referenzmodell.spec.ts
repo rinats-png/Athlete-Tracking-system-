@@ -17,7 +17,7 @@ import {
   type MainSport, type SubjectContext,
 } from '../src/domain/referenceSelection'
 import type { StoredResult } from '../src/lib/store/localStore'
-import { withReference } from './referenceFixture'
+import { mitStufe, withReference } from './referenceFixture'
 
 /**
  * Referenzmodell nach Sprintauftrag §9 und §10, reine Fachlogik
@@ -291,6 +291,11 @@ function nachAenderung<T>(neu: ((e: ReferenceEntry) => ReferenceEntry) | null, r
 }
 
 test.describe('Nachrechnen mit der damaligen Fassung', () => {
+  // Dodds dient seit T22:00 nur der Orientierung; geprüft wird der Mechanismus an einer Regel mit Stufe.
+  let zurueck = () => {}
+  test.beforeEach(() => { zurueck = mitStufe(REGEL) })
+  test.afterEach(() => zurueck())
+
   const vorher = () => {
     const stamp = referenceStampOf(gespeichert(), KIND)!
     expect(stamp.ruleId).toBe(REGEL)
@@ -381,7 +386,7 @@ test('Ergebnisansicht nennt die damalige Einordnung neben der heutigen', async (
   const { emptyData } = await import('../src/lib/store/schema')
   // Mit 10 gemessen, damals (vor der Korrektur des Geburtsdatums) als 15-Jähriger eingeordnet.
   const r = {
-    ...gespeichert({ metrics: {}, values: { gripKg: 30 }, score: 30, reference: { ruleId: 'grip-dodds-male-15', referenceVersion: REFERENCE_VERSION } }),
+    ...gespeichert({ metrics: {}, values: { gripKg: 30 }, score: 30, reference: { ruleId: 'grip-dodds-male-15', referenceVersion: '2026-12-22T20:00' } }),
     protocol: { version: null, method: null, tester: '', deviation: '', abortReason: '', invalidAttempts: [] },
     context: { surface: '', temperatureC: null, timeOfDay: null, equipment: '', trainingStatus: '' },
     photo: null,

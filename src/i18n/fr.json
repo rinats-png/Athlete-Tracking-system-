@@ -629,7 +629,8 @@
     "run_taper_projection": "Projection de forme en affûtage",
     "lactate_threshold_4mmol": "Seuil lactique 4 mmol/l",
     "readiness_band": "Disponibilité par rapport à ta propre plage",
-    "e1rm_block_compare": "Comparaison de blocs e1RM"
+    "e1rm_block_compare": "Comparaison de blocs e1RM",
+    "race_station_change": "Plus petite variation par station"
   },
   "categoriesShort": {
     "endurance": "Endurance",

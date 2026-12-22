@@ -17,6 +17,7 @@ import { isPersonalBest } from '../src/lib/scoring'
 import type { StoredAthlete, StoredResult } from '../src/lib/store/localStore'
 import { emptyData, parseStoredData } from '../src/lib/store/schema'
 import de from '../src/i18n/de.json' with { type: 'json' }
+import { mitStufe } from './referenceFixture'
 import { openGuest } from './helpers'
 
 /** Messvarianten: Haltung, Haltezeit, Schlagart, Körperseite, Griff. Fiktive Werte. */
@@ -130,11 +131,18 @@ test.describe('Fachlogik', () => {
     expect(gripScore([grip('a', '2026-01-01', 2, 0.9), sitzend, hang])!.value).toBe(gripScore([sitzend, hang])!.value)
   })
 
-  test('Vorschlag: nur Varianten, deren Vergleichsgruppe zur Person passt', () => {
+  test('Vorschlag: nur Varianten mit Stufe, deren Vergleichsgruppe zur Person passt', () => {
+    // Der Bestand hat für die Griffkraft nur Orientierung.
+    expect(referencedChoices('grip_strength', 'posture')).toEqual([])
+    const zurueck = mitStufe('grip-dodds-male-15')
+    try {
     const s = (ageYears: number | null): SubjectContext => ({ sex: 'male', ageYears, disciplineIds: [] })
     expect(referencedChoices('grip_strength', 'posture', s(15))).toEqual([1])
     expect(referencedChoices('grip_strength', 'posture', s(null))).toEqual([1])
     for (const alter of [12, 16, 19]) expect(referencedChoices('grip_strength', 'posture', s(alter))).toEqual([])
+    } finally {
+      zurueck()
+    }
   })
 
   test('Frage nach den Messverfahren nennt den Wechsel der Variante', () => {
@@ -144,7 +152,7 @@ test.describe('Fachlogik', () => {
   })
 
   test('Referenzauswahl: nur die Variante der Quelle; fehlend und abweichend haben je ihren Grund', () => {
-    const eintrag = { ...REFERENCES.find((e) => e.testSlug === 'grip_strength' && e.values != null && !e.orientationOnly && e.sex === 'male')!, testSlug: 'peak_punch_force', metricKey: 'peakForceN', id: 'pruef-variante', requires: { values: { punchType: 2 } }, ageMin: 0, ageMax: 120 }
+    const eintrag = { ...REFERENCES.find((e) => e.testSlug === 'grip_strength' && e.values != null && e.sex === 'male')!, orientationOnly: false, testSlug: 'peak_punch_force', metricKey: 'peakForceN', id: 'pruef-variante', requires: { values: { punchType: 2 } }, ageMin: 0, ageMax: 120 }
     const s: SubjectContext = { sex: 'male', ageYears: 25, disciplineIds: [] }
     REFERENCES.push(eintrag)
     try {

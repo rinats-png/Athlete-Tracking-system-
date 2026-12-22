@@ -179,7 +179,7 @@ Quellen eine dritte (`zweitlesung/`). Jede übernommene Zelle ist in allen vorha
 | Modifizierter Liegestütz | Kjær 2016, Norwegen | Form und Zeit offen | Vorgabe 40 s gestreckt oder 40 s auf den Knien, getrennte Gruppen; Klassen unter 30 Personen fehlen; zwischen den Quartilen nur der Bereich 25–75 | Orientierung |
 | Squat Jump | Jiménez-Reyes 2018, Handball Elite, Fussball halbprofessionell, Männer | Haltezeit offen | Vorgabe 2 s, optisches Verfahren; Meter in cm (Spalte der Quelle falsch beschriftet) | Mittelwert |
 | 1000 m Lauf | Li 2023 (Schüler 13–18 J.), Yin 2025 (Studenten 18–24 J.), China, männlich | Einordnung mit 18 Jahren | mit 18 gilt nur die Gruppe der Studenten; Schüler bis 17 (Annahme der App). Mittelalter der Studenten 19,4 Jahre im Hinweis | Mittelwert |
-| Rudern 2000 m | Podstawski 2022 (Zeit, Verein, 15–18 J.), Suszter 2026 (Watt, Elite, Männer) | Einheit Dezimalminuten, Dämpfer offen | in Sekunden umgerechnet; Verfahren Ergometer-Anzeige; Niveau verlangt; ab 19 bis 39 angenommen | Mittelwert |
+| Rudern 2000 m | Podstawski 2022 (Zeit, Verein, 15–18 J.), Suszter 2026 (Watt, Elite, Männer) | Einheit Dezimalminuten, Dämpfer und Vorermüdung offen | in Sekunden umgerechnet; Verfahren Ergometer-Anzeige; Niveau verlangt; ab 19 bis 39 angenommen | Mittelwert |
 | Schwimmen 50, 100, 400 m Freistil, 100 m Rücken, Brust, Schmetterling | Born 2022, Europa, 10–26 J. | Bahnlänge; Wettkampf oder Test | Vorgaben 25-m-Bahn und Wettkampfzeit; nur Querschnitt; Quelle nutzt Jahresbestzeiten | Orientierung |
 | Unterarmstütz | Tremblay 2018 (CAPL), Kanada, 8–12 J. | Abbruchregel | Vorgabe «eine Korrektur erlaubt» | Orientierung |
 | Wingate 30 s | Nikolaidis 2018, Fussball, Griechenland, Männer | Bremslast | Vorgabe 7,5 %; Bremsart im Hinweis, die App fragt sie nicht ab; 21 J. (28 Personen) fehlt; ab 22 bis 39 angenommen | Orientierung |
@@ -194,7 +194,7 @@ steht nur als Hinweis am Vergleich.
 
 | Haltung | Quelle | Alter | Bindung |
 |---|---|---|---|
-| sitzend | Dodds 2014 | genau 5, 10, 15 Jahre | Stufe |
+| sitzend | Dodds 2014 | genau 5, 10, 15 Jahre | Orientierung |
 | sitzend | Tomkinson 2025 | ab 20 Jahren | Orientierung |
 | stehend, Arm gestreckt | Pratt 2021 (GenoFit) | 18–79 Jahre | Orientierung |
 | stehend, Ellbogen gebeugt (Haltung der Anleitung) | keine | – | nur Eigenvergleich |
@@ -202,7 +202,9 @@ steht nur als Hinweis am Vergleich.
 
 Dodds nennt die Perzentile «for the exact ages shown»; ±2,5 Jahre steht dort nur bei der Fallzahl. Bis Stand 21:00 legte die App die Werte über ±2 Jahre,
 ein Geburtstag konnte die Einordnung dadurch stark verschieben. Zwischenwerte werden nicht gerechnet. Es zählt das vollendete Lebensjahr:
-kurz vor dem nächsten Geburtstag fällt der Vergleich etwas zu günstig aus, das steht im Hinweis. Der Vergleich zum Fechten ist seit 20:00 zurückgezogen.
+kurz vor dem nächsten Geburtstag fällt der Vergleich deutlich zu günstig aus. Bei gleichmässigem Zuwachs zwischen den Stützstellen (Annahme der
+Nachprüfung) rückt ein Junge vom Median mit 5 Jahren auf etwa P87, mit 10 auf P70, mit 15 auf P64. Deshalb gibt es keine Stufe, nur Orientierung.
+Mit 15 Jahren hat laut Table 1 keine der Studien gemessen; der Wert ist aus der Kurve der Quelle geschätzt. Beides steht im Hinweis. Der Vergleich zum Fechten ist seit 20:00 zurückgezogen.
 Frühere Fassungen liegen im Archiv.
 
 ## Bestehende Vergleiche berichtigt
@@ -237,7 +239,9 @@ Die untere Grenze 18 der Junioren steht nicht in der Quelle; sie ist eine **Anna
 Ein Index unter 6,9 gilt als Eingabefehler und bekommt keine Stufe. Auch das ist eine **Festlegung der App**: vier Standardabweichungen unter dem
 Mittel der Senioren, beides aus den Klassengrenzen der Quelle zurückgerechnet. Die oberste Klasse ist nach unten offen, ein Tippfehler ergäbe sonst «Excellent».
 
-### Festlegungen der App ohne Quelle
+### Festlegungen der App ohne Quelle (Auswahl)
+
+Die vollständige Liste der vorläufigen Formeln steht im Formelregister (`src/domain/formulaRegistry.ts`, Status «provisional»).
 
 | Stelle | Wert | Kennzeichnung |
 |---|---|---|

@@ -27,7 +27,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     setup: bi("Kalibriertes Handdynamometer; Sitz oder definierte Standposition.", "Calibrated hand dynamometer; seated or defined standing position."),
     steps: [
       bi("Dynamometer auf Handgröße einstellen.", "Adjust the dynamometer to hand size."),
-      bi("Armposition gemäß App-Standard einnehmen: Schulter neutral, Ellenbogen 90°, Unterarm neutral.", "Take the arm position according to app standard: shoulder neutral, elbow 90°, forearm neutral."),
+      bi("Schulter neutral, Unterarm neutral. Sitzend und «Stehend»: Ellenbogen 90°. «Stehend, Arm gestreckt»: Arm hängt gestreckt neben dem Körper.", "Shoulder neutral, forearm neutral. Seated and \"Standing\": elbow 90°. \"Standing, arm straight\": arm hangs straight beside the body."),
       bi("Maximal 3–5 s zudrücken.", "Squeeze maximally for 3–5 s."),
       bi("30–60 s Pause.", "30–60 s rest."),
       bi("Drei Versuche pro Hand durchführen.", "Perform three attempts per hand."),
@@ -915,7 +915,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     ],
     abort: [bi("Teil-ROM/Positionsverlust.", "Partial ROM/loss of position.")],
     standardise: [bi("Gleiche Hand-/Knieposition und ROM.", "Same hand/knee position and ROM.")],
-    scoring: bi("Reps; Quelle nennt Outcome ohne Universalnorm.", "Reps; source names an outcome without a universal norm."),
+    scoring: bi("Gültige Wiederholungen in der gewählten Form.", "Valid repetitions in the chosen form."),
   },
   eccentric_adductor_strength: {
     prepare: [],
@@ -1091,10 +1091,10 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     steps: [
       bi("Unterarme am Boden.", "Keep the forearms on the floor."),
       bi("Körper von Kopf bis Fersen gerade.", "Keep the body straight from head to heels."),
-      bi("Position halten, bis die Hüfte sichtbar absinkt.", "Hold the position until the hips visibly sink."),
+      bi("Position halten. Sinkt die Hüfte sichtbar ab, gilt die gewählte Abbruchregel.", "Hold the position. If the hips visibly sink, the chosen stopping rule applies."),
       bi("Zeit stoppen bei Abbruch/Regelverletzung.", "Stop the time on abort/rule violation."),
     ],
-    timeSpec: bi("Bis die Hüfte sichtbar absinkt.", "Until the hips visibly sink."),
+    timeSpec: bi("Bis zum Abbruch nach der gewählten Regel.", "Until the test ends under the chosen stopping rule."),
     scoring: bi("Haltezeit in Sekunden.", "Hold time in seconds."),
   },
   run_2_mile: {

@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { openDemo, PLAN_ON, PLAN_OFF_REASON, PLAN_LIVE } from './helpers'
+import { doddsMitStufe } from './referenceFixture'
 
 /**
  * Vom Prüftor zum Block (T04) und die Langzeitentwicklung mit Block (T15),
@@ -15,6 +16,10 @@ import { openDemo, PLAN_ON, PLAN_OFF_REASON, PLAN_LIVE } from './helpers'
  * damit eine offene Lücke, für die es eine Regel gibt (Maximalkraft ab
  * 80 % 1RM). Die übrigen Bereiche sind gemessen, haben aber keine geprüfte
  * Referenz und damit keine belegte Lücke.
+ *
+ * Im Bestand dient die Griffkraft seit Referenzstand T22:00 nur der
+ * Orientierung. Für die Abläufe trägt sie hier eine Stufe (`doddsMitStufe`);
+ * ein eigener Fall hält fest, was ohne sie geschieht.
  */
 
 const WEAK: Record<string, string[]> = {
@@ -23,8 +28,10 @@ const WEAK: Record<string, string[]> = {
   deadlift_1rm: ['loadKg', 'one_rm_kg', 'relative_strength_bw'],
 }
 
-async function ringerMitLuecke(page: Page, opts: { aktuell: boolean }) {
+async function ringerMitLuecke(page: Page, opts: { aktuell: boolean; mitStufe?: boolean }) {
+  const geprueft = opts.mitStufe === false ? () => {} : await doddsMitStufe(page)
   await openDemo(page)
+  geprueft()
   const geburt = new Date()
   geburt.setUTCFullYear(geburt.getUTCFullYear() - 15)
   geburt.setUTCDate(geburt.getUTCDate() - 60)
@@ -78,6 +85,14 @@ test.describe('Prüftor → berechneter Plan → Block (T04)', () => {
     await expect(page.getByTestId('gate-compute')).toHaveCount(0)
     await expect(page.getByTestId('gate-level-PRESCRIBE')).toHaveAttribute('data-reached', 'false')
     await expect(page.getByTestId('gate-row-relative_strength')).toHaveAttribute('data-status', 'stale')
+  })
+
+  test('Bestand ohne Stufe: nur Orientierung ergibt keine offene Lücke und keinen Block', async ({ page }) => {
+    await ringerMitLuecke(page, { aktuell: true, mitStufe: false })
+    await page.goto('/plan/neu', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('plan-none')).toBeVisible()
+    await expect(page.locator('[data-testid^="plan-session-"]')).toHaveCount(0)
+    await expect(page.getByTestId('plan-adopt-button')).toBeDisabled()
   })
 
   test('aktuelle Messungen öffnen das Tor; der Plan zielt auf die offene Lücke und wird als Block übernommen', async ({ page }) => {
