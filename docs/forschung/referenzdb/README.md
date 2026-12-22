@@ -39,7 +39,7 @@ Abgleich beider Rechnungen und eine neue Prüfung, bevor Werte übernommen werde
 
 | Wertedatei | Art | Gruppen | mit Median | mit Quartilen | mit P10 und P90 | übergeben | Tests | geprüft |
 |---|---|---|---|---|---|---|---|---|
-| [openpowerlifting.json](werte/openpowerlifting.json) | empirisch | 1760 | 1496 | 1342 | 1208 | 801 | `back_squat_1rm`, `bench_press_1rm`, `deadlift_1rm` | ki_doppelt_und_unabhaengig |
+| [openpowerlifting.json](werte/openpowerlifting.json) | empirisch | 1760 | 1490 | 1342 | 1208 | 801 | `back_squat_1rm`, `bench_press_1rm`, `deadlift_1rm` | ki_doppelt_und_unabhaengig |
 | [cmj-15525532.json](werte/cmj-15525532.json) | empirisch | 24 | 12 | 0 | 0 | 0 | `countermovement_jump` | ki_doppelt_und_unabhaengig |
 | [jugend-14518979.json](werte/jugend-14518979.json) | empirisch | 16 | 0 | 0 | 0 | 0 | `countermovement_jump` | ki_doppelt |
 | [china-studierende-20293.json](werte/china-studierende-20293.json) | empirisch | 10 | 10 | 10 | 10 | 0 | `standing_broad_jump` | ki_doppelt_und_unabhaengig |
@@ -57,8 +57,8 @@ Abgleich beider Rechnungen und eine neue Prüfung, bevor Werte übernommen werde
 
 | Personen | Stufe | übergebene Gruppen |
 |---|---|---|
-| 30–49 | `orientierung` | 16 |
-| 50–119 | `median` | 81 |
+| 30–49 | `orientierung` | 22 |
+| 50–119 | `median` | 75 |
 | 120–199 | `quartile` | 56 |
 | 200–399 | `p10p90` | 110 |
 | ab 400 | `p5p95` | 538 |
@@ -82,7 +82,7 @@ Einträge, Zeilen, Personen, Gruppen und Tests sind verschiedene Dinge und werde
 | 22 | [Workbox](https://github.com/GoogleChrome/workbox) | MIT | enthält keine Leistungsdaten | Service-Worker-Bibliothek; kann keine Sportdaten enthalten und wurde nicht geklont. |
 | 27 | [js-lenex](https://github.com/Tiim/js-lenex) | ungeklaert | lizenzbedingt ausgeschlossen | examples/ enthält 32 LENEX-Dateien aus Wettkämpfen, davon 15 mit Ergebnissen (11720 Ergebnisse, 3043 nach Name und Geburtsdatum unterschiedene Personen). Personenbezogene Daten ohne erkennbare Freigabe; die MIT-Codelizenz deckt sie nicht. Nur gezählt, nichts übernommen. |
 | 28 | [Polar BLE SDK](https://github.com/polarofficial/polar-ble-sdk) | vorbehalt | enthält keine Leistungsdaten | Repository geprüft: SDK und Beispiel-Apps, keine Messdaten (keine .csv, .fit oder .gpx). Nutzung nur nach den Bedingungen der Polar-Lizenz. |
-| 29 | [40m sprint mechanics dataset, UiA/Olympiatoppen](https://doi.org/10.18710/PJONBM) | ungeklaert | wartet auf den Betreiber | Rechte widersprüchlich. Werte gerechnet, aber zurückgehalten. Die Autoren haben zu jeder Zeit 0,5 s addiert; das ist in unserer Rechnung abgezogen. |
+| 29 | [40m sprint mechanics dataset, UiA/Olympiatoppen](https://doi.org/10.18710/PJONBM) | ungeklaert | wartet auf den Betreiber | Rechte widersprüchlich. Werte gerechnet, aber zurückgehalten; Zählungen stehen deshalb nicht hier. Die Autoren haben zu jeder Zeit 0,5 s addiert; das ist in unserer Rechnung abgezogen. |
 | 30 | [CMJ: Bremsimpuls und Kraftentwicklung](https://zenodo.org/records/15525532) | CC-BY-4.0 | geladen, nicht verwendet | Die Quelle nennt das Mittel aus drei Sprüngen, KYDON wertet den besten. Basketball: 97 Männer, 54 Frauen; nach der Zahl wäre ein Median zulässig, sobald die App das Mittel aus drei Sprüngen führt. |
 | 31 | [Chronojump](https://gitlab.gnome.org/GNOME/chronojump) | GPL-2.0-or-later | fachlich ausgeschlossen | Dateibaum über die GitLab-Schnittstelle nur teilweise gelesen (22550 Dateien, dann abgebrochen). Gefunden: Encoder- und Kraftsensor-Testsignale, fast leere Testdatenbanken und Zwischenzeiten einzelner Weltklasse-Sprinter (17 Zeilen, 14 Namen) ohne Datenlizenz; zu klein und nicht vergleichbar. |
 | 32 | [JumpMetrics (Force Plate Jump Analyses)](https://github.com/stevenhirsch/force-plate-jump-analyses) | MIT | geladen, nicht verwendet | Beispieldateien weniger Sprünge zur Prüfung von Rechenwegen (2000 und 1000 Hz), keine Vergleichsgruppe; Herkunft der Aufnahmen nicht beschrieben. Geeignet nur als Prüffall für die Sprunghöhe aus dem Impuls. |

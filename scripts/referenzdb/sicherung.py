@@ -27,7 +27,7 @@ GRUND = {
     R + 'werte/laas-fussball-laengsschnitt-15542515.json': 'gleiche Werte; sechs Sprunggruppen von `direkt` auf `nicht` gesetzt, Bedingungen und Gründe geändert',
     R + 'werte/kroatien-u15-327878.json': 'gleiche Werte; nur Quellen- und Begleittext geändert',
     R + 'werte/fussball-elite-pmc9080430.json': 'gleiche Werte; nur Quellen- und Begleittext geändert',
-    R + 'werte/openpowerlifting.json': 'gleiche Perzentile; Orientierungswerte ergänzt, Hinweise, Stufen und Gründe nach Nachtrag 11 und 12',
+    R + 'werte/openpowerlifting.json': 'neu gerechnet nach Nachtrag 11 bis 13: vertauschte Namen zusammengeführt (Mediane höchstens 2,5 % anders), Orientierungswerte, Hinweise, Stufen und Gründe',
     'docs/offen.md': 'nicht als Datei: gilt die Fassung des gemeinsamen Zweigs; die noch offenen Punkte des alten Abschnitts stehen dort',
     S + 'schwimmen.py': 'neuere Fassung: Satz gesperrt, schreibt keine Werte',
     S + 'sprung_sprint.py': 'neuere Fassung: Gründe nach der unabhängigen Prüfung',

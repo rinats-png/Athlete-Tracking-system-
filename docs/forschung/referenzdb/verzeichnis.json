@@ -382,11 +382,11 @@
      "sha256": "4fe2b7e2c677d4c610118dadc079fe0cae8bf1c25a7ca206670b1bf054b73373"
     }
    ],
-   "zeilen": 666,
-   "personen": 665,
-   "messungen_verwertbar": 665,
+   "zeilen": null,
+   "personen": null,
+   "messungen_verwertbar": 0,
    "entscheidung": "betreiber",
-   "grund": "Rechte widersprüchlich. Werte gerechnet, aber zurückgehalten. Die Autoren haben zu jeder Zeit 0,5 s addiert; das ist in unserer Rechnung abgezogen.",
+   "grund": "Rechte widersprüchlich. Werte gerechnet, aber zurückgehalten; Zählungen stehen deshalb nicht hier. Die Autoren haben zu jeder Zeit 0,5 s addiert; das ist in unserer Rechnung abgezogen.",
    "tests": [
     "sprint_10m",
     "sprint_20m",

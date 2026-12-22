@@ -45,7 +45,7 @@ Eigenes Skript aus den Rohdaten, nicht nur eine Stichprobe, sondern alle Gruppen
 10. CC BY 4.0 verlangt einen Link zur Lizenz. Er fehlt bei Schwimmen und CMJ.
 11. Sprint, `auswahl`: «ein Platz im unteren Bereich» ist zweideutig, weil ein tiefes Perzentil dort schnell bedeutet. Besser: «eine langsamere Zeit als die meisten dieser Gruppe».
 12. «Kniestulpen» ist unklar; üblich ist «Kniehülsen (Sleeves)».
-13. PROTOKOLLE.md nennt beim Sprint 235 Frauen und 431 Männer. So steht es im Text des Artikels, seine Tabelle 1 und die Datei ergeben aber **246 und 420**. Der Widerspruch liegt in der Quelle und war nicht vermerkt.
+13. PROTOKOLLE.md nennt beim Sprint 235 Frauen und 431 Männer. So steht es im Text des Artikels, seine Tabelle 1 ergibt aber **246 und 420**. Der Widerspruch liegt in der Quelle und war nicht vermerkt.
 
 ## 1. OpenPowerlifting
 
@@ -148,12 +148,11 @@ Beide Berechnungsverfahren weichen je Person um −1,9 bis +5,7 cm voneinander a
 
 **Zuordnung `variante`: richtig.** Haugen u. a. 2019 (10.1371/journal.pone.0215551), Methods: «0.5 s was added to all sprint times»; Schranke «60 cm in front of the start line and 50 cm above ground level». KYDON startet 0,5 m hinter der Schranke.
 Der Abzug von genau 0,5 s ist sachlich richtig, und die Mittelwerte der Datei stimmen mit Tabelle 1 überein, sie enthalten den Zuschlag also. Übrig bleiben 10 cm Startabstand und zwei Messsysteme (Matte bis 2011), je Zeile nicht erkennbar.
-`flying_sprint_20m`: KYDON erlaubt «etwa 20–30 m Anlauf». Nur genau 20 m passen, denn 388 von 665 Personen wurden im letzten Abschnitt noch schneller.
+`flying_sprint_20m`: KYDON erlaubt «etwa 20–30 m Anlauf». Nur genau 20 m passen, denn das Tempo steigt danach oft noch.
 
 **Rechte.** Die Ablage nennt CC0 1.0. Der Artikel sagt, die Daten gehörten dem Verband, einzelne Personen könnten erkennbar sein und die Daten «cannot be shared». Das Zurückhalten ist richtig.
 
-**Plausibilität.** Zeiten, Geschlechtsunterschied und Altersverlauf sind stimmig. Die Zahlen selbst stehen wegen der offenen Rechte nicht hier.
-Die Gruppen 30–39 Jahre sind zu klein und zu Recht leer. Skispringer, Fechter und Sprinter sind gemischt; der Sportmix prägt das Ergebnis.
+**Plausibilität.** Geprüft und stimmig. Zahlen und Zählungen aus der Datei stehen wegen der offenen Rechte nicht hier. Viele Sportarten sind gemischt; der Sportmix prägt das Ergebnis.
 
 **Auflagen, falls die Rechte geklärt werden**
 1. `lizenz` bis dahin auf `ungeklaert` setzen.
@@ -201,15 +200,22 @@ Je Kennzahl 41 Gruppen mit 50–119 und 9 mit 30–49 Personen, 472 fachlich zur
 
 **Unabhängige Prüfung: 97 übergeben, 3 zurückgestellt** (Unsicherheit über 15 %, Nachtrag 12): Kniebeuge Frauen 70–79 in der Klasse 84+ (beide Kennzahlen) und Kniebeuge je Körpergewicht Frauen 70–79, Kategorie nicht als geprüft vermerkt.
 
-- **Doppelzählung:** keine gefunden. 75 von 342 Frauen (70–79, geprüft) stehen in mehreren Gewichtsklassen; Personenzahlen der Klassen deshalb nie addieren.
+- **Doppelzählung:** hier nicht gefunden, in der späteren Nachrechnung doch (vertauschte Vor- und Nachnamen, siehe unten). 75 von 342 Frauen (70–79, geprüft) stehen in mehreren Gewichtsklassen; Personenzahlen der Klassen deshalb nie addieren.
 - **Fehlendes Alter:** in den Altersklassen 50–79 höchstens 7 %, bei 70–79 (geprüft) 1–2 %.
 - **Alter 70–79:** Ab 75 liegt die Last je Körpergewicht meist tiefer, in der Hauptgruppe um 0 bis 11 %.
 - **Herkunft:** Ein Land oder Verband kann den Median kleiner Gruppen verschieben. Ohne die USA steigt das Bankdrücken der Frauen bis 76 kg von 42,5 auf 50 kg; ohne den japanischen Verband sinkt die Kniebeuge der Männer 70–79 bis 59 kg von 100 auf 90 kg.
 - **Umkehrungen, nicht geglättet, Intervalle überlappen:** Männer 70–79 bis 59 kg über bis 66 kg (alle drei Übungen); Frauen 70–79 Kniebeuge bis 57 über bis 63 kg, Kreuzheben bis 69 über bis 76 kg, Kniebeuge und Kreuzheben bis 84 über 84+; Bankdrücken Frauen 50–59 bis 47 über bis 52 kg.
 - **Datenschutz:** Mediane ab 30 Personen aus öffentlicher, gemeinfreier Quelle sind unbedenklich. Kein Minimum, kein Maximum, keine Einzelwerte.
 
+**Zweite unabhängige Nachrechnung ([PRUEFUNG-KDK-KLEIN.md](PRUEFUNG-KDK-KLEIN.md)) und Umsetzung (Nachtrag 13).** Der Bericht beschreibt den Stand davor. Umgesetzt sind:
+- Vertauschte Vor- und Nachnamen zählen als eine Person. Nur Männer 70–79 bis 59 kg wechselt die Stufe: 48 statt 50 Personen, sechs Einträge vom Median zum Orientierungswert. Kein Median ändert sich um mehr als 2,5 %.
+- Bleiben 97 kleine Gruppen: jetzt 75 mit Median und 22 mit Orientierungswert. Insgesamt weiter 801 übergeben, 3 wegen Unsicherheit zurück.
+- Blinde Zweitrechnung nach Nachtrag 13: alle 804 Personenzahlen und alle 4584 Werte gleich, alle 100 Urteile zur Unsicherheit gleich.
+- Herkunft jetzt mit eigener Zahl je kleiner Gruppe, nach dem Wettkampfort. In Kilogramm hoben Startende ohne Altersangabe im Median weniger (3 bis 15 % in der Zweitrechnung); der Hinweis unterscheidet das jetzt nach Kennzahl.
+- Knapp an der Grenze von 15 %: Kniebeuge je Körpergewicht Frauen 70–79 bis 52 kg (übergeben) und nicht als geprüft vermerkt (zurück). Mit anderen Ziehungen könnte es anders ausgehen.
+
 **Auflagen für die Anzeige**
-1. Personenzahl und Intervall zeigen. Innerhalb des Intervalls heisst es «im Bereich der Mitte», nicht besser oder schlechter.
+1. Personenzahl und Intervall zeigen. **Pflicht:** Innerhalb des Intervalls heisst es «im Bereich der Mitte», nicht besser oder schlechter.
 2. 30–49 Personen: «kleine Stichprobe», ohne Note, Ampel, Rang und Prozentabweichung.
 3. Die Hinweise zu Alter 70–79, Herkunft, Untergrenze der leichtesten Klasse und offener Klasse stehen in `bedingungen` und gehören in die Anzeige.
 4. «Geprüft» heisst: Kategorie mit Dopingprüfung, nicht: diese Person wurde getestet.
