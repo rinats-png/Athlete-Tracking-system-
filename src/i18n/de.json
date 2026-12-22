@@ -395,7 +395,6 @@
     "squat10RmKg": "Kniebeuge 10RM",
     "press10RmKg": "Drücken 10RM",
     "hrEndBpm": "Puls am Ende",
-    "hrAfter1min": "Puls nach 1 min",
     "hrAfter60Bpm": "Puls nach 60 s",
     "successfulAttempts": "Gelungene Versuche",
     "posture": "Körperhaltung",
@@ -835,7 +834,8 @@
     "setMain": "Als Hauptsportart",
     "isMain": "Hauptsportart",
     "isAdditional": "Weitere Sportart",
-    "profileTitle": "Performance-Profil {{sport}}"
+    "profileTitle": "Performance-Profil {{sport}}",
+    "rationaleNote": "Einschätzung von KYDON, nicht wissenschaftlich geprüft."
   },
   "testCard": {
     "lastValue": "Letztes Ergebnis",
@@ -1079,6 +1079,7 @@
     "noDiscipline": "Ohne gewählte Disziplin gibt es keine Anforderung, gegen die sich das Profil lesen liesse. Wähle sie im Profil.",
     "tooFew": "Sobald eine Achse deiner Disziplin belegt ist, steht hier, wo die Zeit hingehört.",
     "unmeasured": "Noch nicht gemessen — die grösste Unbekannte, kein Befund:",
+    "pending": "Dafür hat KYDON noch keinen Messwert:",
     "unweighted": "Kennzahlachsen ohne Anforderungshöhe, deshalb nicht eingereiht:",
     "where": "Die App sagt, wo die Zeit hingehört. Was dort zu tun ist, entscheidest du — mit deinem Trainer.",
     "all": "Ganze Rangfolge",

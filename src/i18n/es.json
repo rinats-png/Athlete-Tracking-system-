@@ -263,7 +263,7 @@
     "throwsB": "Proyecciones serie B",
     "throwsC": "Proyecciones serie C",
     "hrEnd": "FC justo al terminar",
-    "hrAfter1min": "FC tras 1 min",
+    "hrAfter1min": "Frecuencia cardíaca tras 1 min",
     "gripKg": "Fuerza de prensión derecha",
     "gripLeftKg": "Fuerza de prensión izquierda",
     "repsFirst30": "De ellas en los primeros 30 s",
@@ -395,7 +395,6 @@
     "squat10RmKg": "Sentadilla 10RM",
     "press10RmKg": "Press 10RM",
     "hrEndBpm": "Frecuencia cardíaca al final",
-    "hrAfter1min": "Frecuencia cardíaca tras 1 min",
     "hrAfter60Bpm": "Frecuencia cardíaca tras 60 s",
     "successfulAttempts": "Intentos válidos",
     "posture": "Postura",
@@ -617,14 +616,14 @@
   },
   "emphasis": {
     "title": "Énfasis",
-    "volume": "Regla de KYDON, sin revisión científica: retest tras {{minWeeks}}–{{maxWeeks}} semanas.",
+    "volume": "Regla de KYDON, sin revisión científica: nueva medición tras {{minWeeks}}–{{maxWeeks}} semanas.",
     "verifyWith": "Verificar con: {{tests}}",
     "confidence": {
       "high": "Eje medido al menos tres veces",
       "medium": "Eje medido dos veces",
-      "low": "Eje medido como máximo una vez"
+      "low": "Eje medido una vez como máximo"
     },
-    "disclaimer": "Una recomendación de rendimiento, no un consejo médico ni un plan de entrenamiento. Solo se nombran las cualidades del eje: ni volumen, ni ejercicios, series o repeticiones.",
+    "disclaimer": "Una recomendación de rendimiento, no un consejo médico ni un plan de entrenamiento. Solo se nombran las cualidades del eje, sin volumen, ejercicios, series ni repeticiones.",
     "focus": {
       "explosiveStrength": "Fuerza explosiva",
       "jumpTechnique": "Técnica de salto",
@@ -835,7 +834,8 @@
     "setMain": "Hacer deporte principal",
     "isMain": "Deporte principal",
     "isAdditional": "Deporte adicional",
-    "profileTitle": "Perfil de rendimiento {{sport}}"
+    "profileTitle": "Perfil de rendimiento {{sport}}",
+    "rationaleNote": "Valoración de KYDON, sin revisión científica."
   },
   "testCard": {
     "lastValue": "Último resultado",
@@ -1079,6 +1079,7 @@
     "noDiscipline": "Sin disciplina elegida no hay exigencia contra la que leer el perfil. Elige una en tu perfil.",
     "tooFew": "En cuanto un eje de tu disciplina esté cubierto, aquí se muestra dónde va el tiempo.",
     "unmeasured": "Aún sin medir — la mayor incógnita, no un hallazgo:",
+    "pending": "KYDON todavía no tiene una medición para esto:",
     "unweighted": "Ejes métricos sin nivel de exigencia, por eso sin clasificar:",
     "where": "La app dice dónde va el tiempo. Qué hacer ahí es decisión tuya — con tu entrenador.",
     "all": "Clasificación completa",

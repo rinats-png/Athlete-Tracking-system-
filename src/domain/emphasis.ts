@@ -11,10 +11,10 @@ import type { Evidence } from '@/domain/insights'
  * die der Auftrag verlangt.
  *
  * Was hier steht, ist bewusst eng: die Qualitäten, die eine Achse per
- * Definition ausmachen, plus ein Terminvorschlag zum Nachmessen. Kein
- * Trainingsumfang, kein Übungsplan, keine Sätze, keine Wiederholungen — das
- * ist die Arbeit eines Trainers, und die App kennt weder Vorgeschichte noch
- * Belastbarkeit des Athleten.
+ * Definition ausmachen, plus ein Terminvorschlag zum Nachmessen. Kein Umfang,
+ * kein Übungsplan, keine Sätze, keine Wiederholungen — das ist die Arbeit
+ * eines Trainers, und die App kennt weder Vorgeschichte noch Belastbarkeit
+ * des Athleten.
  */
 
 export interface Emphasis {

@@ -1,4 +1,4 @@
-import { sameProtocol } from '@/domain/protocolMatch'
+import { isEstimatedMax, sameProtocol } from '@/domain/protocolMatch'
 import type { StoredResult } from '@/lib/store/localStore'
 import { getTest } from '@/data/testCatalog'
 import { ageAt } from '@/domain/age'
@@ -68,10 +68,8 @@ export function assessQuality(result: StoredResult, person?: QualityPerson): Qua
   }
 
   const reps = result.values.reps
-  // Nur wo aus Last und Wiederholungen auf ein Maximum geschlossen wird; bei
-  // Klimmzügen oder Burpees sind die Wiederholungen das Ergebnis selbst.
-  const loaded = result.values.loadKg != null || result.values.addedLoadKg != null
-  if (reps != null && reps > 10 && loaded && getTest(result.testSlug)?.primaryMetric !== 'reps') {
+  // Nur wo aus Last und Wiederholungen ein 1RM gerechnet wird. Bei Klimmzügen ist die Zahl selbst das Ergebnis. 10: Festlegung von KYDON.
+  if (reps != null && reps > 10 && isEstimatedMax(result)) {
     reasons.push('quality.estimatedFromManyReps')
     status = 'questionable'
   }

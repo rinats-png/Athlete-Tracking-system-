@@ -4,7 +4,8 @@ import type { RunMetrics } from '@/domain/runMetrics'
  * Der eine Befund und die sechs Insights zu den Läufen (docs/laeufe.md, Stufe 3).
  * Regelbasiert und beschreibend: die Zahlen kommen aus `runMetrics`, die Worte
  * aus den Wörterbüchern. Keine Anweisung, keine Diagnose. «Hinweis» heisst
- * dünne oder alte Grundlage, «belegt» heisst genug Einheiten dahinter.
+ * eigene Grenze oder dünne oder alte Grundlage, «belegt» heisst genug Einheiten
+ * dahinter; der eine Befund ist immer ein Hinweis.
  */
 
 export type FindingKind = 'easy_too_hard' | 'volume_jump' | 'hard_too_hard' | 'overload' | 'progress' | 'steady'
@@ -82,7 +83,7 @@ export function findFinding(m: RunMetrics): Finding {
         { key: 'vdot', value: Math.round((m.predictions?.vdot.vdot ?? 0) * 10) / 10 },
       ],
       params: { delta: Math.abs(d), lo: m.paceAtHr.bandLo, hi: m.paceAtHr.bandHi },
-      // Ohne Quelle und nicht gegen die Streuung geprüft: immer ein Hinweis.
+      // Immer Hinweis: 10 s/km und die Zahl der Läufe sind eigene Setzungen, nicht gegen die eigene Streuung geprüft (change.ts).
       basis: 'hint',
     }
   }

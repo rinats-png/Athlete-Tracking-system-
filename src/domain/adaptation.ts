@@ -9,8 +9,8 @@ import { blockWeek } from '@/domain/trainingBlock'
  *
  * Grundsätze, die hier technisch durchgesetzt werden:
  *  - ±10/20/30 ist ein WUNSCH: bei Übungen wählt er, welche eine Stellgröße
- *    sich bewegt (Anstrengung oder Sätze); bei Ausdauerteilen ändert sich die
- *    Dauer um diese Prozentzahl;
+ *    sich bewegt (Anstrengung oder Sätze), nie alle zugleich; nur die Dauer
+ *    (Ausdauerteile) wird mit der Prozentzahl gerechnet;
  *  - KYDON schlägt von selbst nie eine Steigerung vor, nur eine Rücknahme;
  *  - jede neue Dosis bleibt in den Grenzen der Methodenregel der Position —
  *    was die Grenze sprengen würde, bleibt unverändert;
@@ -23,6 +23,7 @@ import { blockWeek } from '@/domain/trainingBlock'
  * Literaturregel; sie steht in docs/training-engine.md und gehört zum Review.
  */
 
+// Stufen, 3 Tage, 2 Rückmeldungen, 14 Tage, Mittel 2 und 4: Festlegungen von KYDON ohne Studienbeleg.
 export type IntentPct = -30 | -20 | -10 | 10 | 20 | 30
 export const INTENT_STEPS: IntentPct[] = [-30, -20, -10, 10, 20, 30]
 

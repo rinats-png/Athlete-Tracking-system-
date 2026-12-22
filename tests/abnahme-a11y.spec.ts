@@ -1057,7 +1057,6 @@ test('Neuigkeiten-Fenster: Liste mit der Tastatur rollbar', async ({ page }) => 
 })
 
 test('Suchfeld behält jedes getippte Zeichen (langsames Gerät, normales Tipptempo)', async ({ page }) => {
-  test.fail(true, 'Mangel A14-13: Suchfeld hängt an der Adresszeile; bei 4-fach gedrosselter CPU gehen Zeichen verloren')
   await openStore(page, athlet().store)
   await lade(page, '/suche')
   const cdp = await page.context().newCDPSession(page)

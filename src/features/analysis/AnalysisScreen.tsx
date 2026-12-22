@@ -128,7 +128,7 @@ export function AnalysisDeepDive() {
             {balance.unmeasured.length > 0 && (
               <p className="mt-4 border-t border-line pt-3 text-[12px] leading-relaxed text-ink-muted">
                 {t('analysis.unmeasuredNote', {
-                  axes: balance.unmeasured.map((d) => t(`dimensions.${d}`)).join(', '),
+                  axes: balance.unmeasured.map((d) => axisLabel(d, t, locale)).join(', '),
                 })}
               </p>
             )}

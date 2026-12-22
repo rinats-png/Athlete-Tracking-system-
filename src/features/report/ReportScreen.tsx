@@ -464,8 +464,8 @@ export function ReportScreen() {
                 <strong className="font-semibold">{t(`dimensions.${finding.dimension}`)}</strong>{' '}
                 {t('insights.limiterGap', { gap: Math.abs(finding.gapToMean) })} —{' '}
                 <span className="text-ink-secondary">
-                  {t('insights.basedOn', { count: finding.measurements })},{' '}
-                  {t(`insights.evidence.${finding.evidence}`)}
+                  {t('insights.basedOn', { count: finding.measurements })}
+                  {finding.evidence === 'weak' && `, ${t('insights.evidence.weak')}`}
                 </span>
               </li>
             ))}
@@ -474,8 +474,8 @@ export function ReportScreen() {
                 <strong className="font-semibold">{t(`dimensions.${finding.dimension}`)}</strong>{' '}
                 {t('insights.strengthGap', { gap: Math.abs(finding.gapToMean) })} —{' '}
                 <span className="text-ink-secondary">
-                  {t('insights.basedOn', { count: finding.measurements })},{' '}
-                  {t(`insights.evidence.${finding.evidence}`)}
+                  {t('insights.basedOn', { count: finding.measurements })}
+                  {finding.evidence === 'weak' && `, ${t('insights.evidence.weak')}`}
                 </span>
               </li>
             ))}
@@ -569,7 +569,9 @@ export function ReportScreen() {
                     })}
                   </span>
                 )}
-                {typeof recommendation.values.measurements === 'number' && (
+                {recommendation.evidence === 'weak' && <span className="block text-ink-muted">{t('insights.evidence.weak')}</span>}
+                {/* Nur hier zusätzlich die Zahl: die übrigen Empfehlungen nennen sie schon im Satz oder im Kennsatz. */}
+                {recommendation.kind === 'retest_stale' && typeof recommendation.values.measurements === 'number' && (
                   <span className="block text-ink-muted">{t('insights.basedOn', { count: recommendation.values.measurements })}</span>
                 )}
               </li>

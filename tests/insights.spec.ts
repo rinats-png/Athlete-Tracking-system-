@@ -166,7 +166,7 @@ test.describe('Hinweise', () => {
     // Trainingsschwerpunkt.
     //
     // Der Schwerpunkt weitet die Grenze NICHT auf: er nennt die Qualitäten
-    // der Achse und einen Umfang als Bandbreite, hat aber selbst kein Feld
+    // der Achse und ein Zeitfenster zum Nachmessen, hat aber selbst kein Feld
     // für Übungen, Sätze oder Wiederholungen. Das prüft
     // `flags-emphasis.spec.ts` an seinem eigenen Datentyp.
     const list = recommendations(
@@ -243,14 +243,15 @@ test.describe('Nächster Termin', () => {
 })
 
 test.describe('Hinweise im Bildschirm', () => {
-  test('jede Aussage trägt ihre Belegstärke sichtbar mit', async ({ page }) => {
+  test('jede Aussage trägt ihre Datenmenge sichtbar mit, keine Belegstärke', async ({ page }) => {
     const { openDemo } = await import('./helpers')
     await openDemo(page)
     await page.goto('/analyse', { waitUntil: 'domcontentloaded' })
 
     await expect(page.getByText('Auffälligkeiten')).toBeVisible()
-    await expect(page.getByText(/\d+ Messung(en)?$|gut belegt|eingeschränkt belegt|schwach belegt/).first()).toBeVisible()
+    await expect(page.getByText(/\d+ Messung(en)?/).first()).toBeVisible()
     // An der Empfehlung steht die Zahl der Messungen, nie eine Belegstärke.
+    await expect(page.getByText(/gut belegt|eingeschränkt belegt|schwach belegt/i)).toHaveCount(0)
     await expect(page.getByTestId('recommendation').first()).toBeVisible()
     for (const row of await page.getByTestId('recommendation').all()) await expect(row).not.toContainText(/gut belegt|eingeschränkt belegt|schwach belegt/)
     await expect(page.getByText('Nächster Termin')).toBeVisible()

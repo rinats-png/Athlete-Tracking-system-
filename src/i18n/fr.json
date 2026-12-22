@@ -263,7 +263,7 @@
     "throwsB": "Projections série B",
     "throwsC": "Projections série C",
     "hrEnd": "FC immédiatement après",
-    "hrAfter1min": "FC après 1 min",
+    "hrAfter1min": "Fréquence cardiaque après 1 min",
     "gripKg": "Force de préhension droite",
     "gripLeftKg": "Force de préhension gauche",
     "repsFirst30": "Dont dans les 30 premières s",
@@ -395,7 +395,6 @@
     "squat10RmKg": "Squat 10RM",
     "press10RmKg": "Développé 10RM",
     "hrEndBpm": "Fréquence cardiaque à la fin",
-    "hrAfter1min": "Fréquence cardiaque après 1 min",
     "hrAfter60Bpm": "Fréquence cardiaque après 60 s",
     "successfulAttempts": "Essais réussis",
     "posture": "Position du corps",
@@ -617,14 +616,14 @@
   },
   "emphasis": {
     "title": "Priorité",
-    "volume": "Règle KYDON, non vérifiée scientifiquement : retest après {{minWeeks}}–{{maxWeeks}} semaines.",
+    "volume": "Règle KYDON, non vérifiée scientifiquement : nouvelle mesure après {{minWeeks}}–{{maxWeeks}} semaines.",
     "verifyWith": "Vérifier avec : {{tests}}",
     "confidence": {
       "high": "Axe mesuré au moins trois fois",
       "medium": "Axe mesuré deux fois",
-      "low": "Axe mesuré au plus une fois"
+      "low": "Axe mesuré une fois au plus"
     },
-    "disclaimer": "Une recommandation de performance, pas un avis médical ni un plan d'entraînement. Seules les qualités de l'axe sont nommées : ni volume, ni exercices, séries ou répétitions.",
+    "disclaimer": "Une recommandation de performance, pas un avis médical ni un plan d'entraînement. Seules les qualités de l'axe sont nommées, sans volume, exercices, séries ni répétitions.",
     "focus": {
       "explosiveStrength": "Force explosive",
       "jumpTechnique": "Technique de saut",
@@ -835,7 +834,8 @@
     "setMain": "Définir comme sport principal",
     "isMain": "Sport principal",
     "isAdditional": "Sport secondaire",
-    "profileTitle": "Profil de performance {{sport}}"
+    "profileTitle": "Profil de performance {{sport}}",
+    "rationaleNote": "Appréciation de KYDON, non vérifiée scientifiquement."
   },
   "testCard": {
     "lastValue": "Dernier résultat",
@@ -1079,6 +1079,7 @@
     "noDiscipline": "Sans discipline choisie, il n'y a pas d'exigence pour lire le profil. Choisis-en une dans ton profil.",
     "tooFew": "Dès qu'un axe de ta discipline est couvert, ceci montre où le temps est le mieux placé.",
     "unmeasured": "Pas encore mesuré — la plus grande inconnue, pas un constat :",
+    "pending": "KYDON n'a pas encore de mesure pour cela :",
     "unweighted": "Axes mesurés sans niveau d'exigence, donc non classés :",
     "where": "L'app dit où le temps est le mieux placé. Ce que tu y fais est ton affaire — avec ton entraîneur.",
     "all": "Classement complet",

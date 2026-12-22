@@ -263,7 +263,7 @@
     "throwsB": "Throws set B",
     "throwsC": "Throws set C",
     "hrEnd": "HR immediately after",
-    "hrAfter1min": "HR after 1 min",
+    "hrAfter1min": "Heart rate after 1 min",
     "gripKg": "Grip strength right",
     "gripLeftKg": "Grip strength left",
     "repsFirst30": "Of which in first 30 s",
@@ -395,7 +395,6 @@
     "squat10RmKg": "Squat 10RM",
     "press10RmKg": "Press 10RM",
     "hrEndBpm": "Heart rate at end",
-    "hrAfter1min": "Heart rate after 1 min",
     "hrAfter60Bpm": "Heart rate after 60 s",
     "successfulAttempts": "Successful attempts",
     "posture": "Posture",
@@ -624,7 +623,7 @@
       "medium": "Axis measured twice",
       "low": "Axis measured once at most"
     },
-    "disclaimer": "A performance recommendation, not medical or training-plan advice. Only the qualities of the axis are named: no volume, exercises, sets or repetitions.",
+    "disclaimer": "A performance recommendation, not medical or training-plan advice. Only the qualities of the axis are named, no volume, exercises, sets or repetitions.",
     "focus": {
       "explosiveStrength": "Explosive strength",
       "jumpTechnique": "Jump technique",
@@ -835,7 +834,8 @@
     "setMain": "Make main sport",
     "isMain": "Main sport",
     "isAdditional": "Further sport",
-    "profileTitle": "Performance profile {{sport}}"
+    "profileTitle": "Performance profile {{sport}}",
+    "rationaleNote": "KYDON’s assessment, not scientifically reviewed."
   },
   "testCard": {
     "lastValue": "Last result",
@@ -1079,6 +1079,7 @@
     "noDiscipline": "Without a chosen discipline there is no requirement to read the profile against. Choose one in your profile.",
     "tooFew": "As soon as one axis of your discipline is covered, this shows where the time belongs.",
     "unmeasured": "Not measured yet — the biggest unknown, not a finding:",
+    "pending": "KYDON has no measure for this yet:",
     "unweighted": "Metric axes without a requirement level, so not ranked:",
     "where": "The app says where the time belongs. What to do there is your call — with your coach.",
     "all": "Full ranking",

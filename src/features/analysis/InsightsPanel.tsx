@@ -121,10 +121,10 @@ function FindingRow({ finding, kind }: { finding: AxisFinding; kind: 'limiter' |
             {t(`insights.${kind}Gap`, { gap: Math.abs(finding.gapToMean) })}
           </span>
         </p>
-        {/* Die Belegstärke steht direkt an der Aussage, nicht in einer Fussnote. */}
+        {/* Die Datenmenge steht direkt an der Aussage, nicht in einer Fussnote. */}
         <p className="mt-0.5 text-[12px] text-ink-muted">
-          {t('insights.basedOn', { count: finding.measurements })} ·{' '}
-          {t(`insights.evidence.${finding.evidence}`)}
+          {t('insights.basedOn', { count: finding.measurements })}
+          {finding.evidence === 'weak' && ` · ${t('insights.evidence.weak')}`}
         </p>
       </div>
     </li>
@@ -156,8 +156,9 @@ function RecommendationRow({
           test: pick(suggested[0]?.name, locale) ?? '',
         })}
       </p>
-      {/* Die Zahl der Messungen statt «gut belegt»: nur wo eine dahintersteht. */}
-      {typeof recommendation.values.measurements === 'number' && (
+      {recommendation.evidence === 'weak' && <p className="mt-1 text-[12px] text-ink-muted">{t('insights.evidence.weak')}</p>}
+      {/* Nur hier zusätzlich die Zahl: die übrigen Empfehlungen nennen sie schon im Satz oder im Kennsatz. */}
+      {recommendation.kind === 'retest_stale' && typeof recommendation.values.measurements === 'number' && (
         <p className="mt-1 text-[12px] text-ink-muted">{t('insights.basedOn', { count: recommendation.values.measurements })}</p>
       )}
       {/* Trainingsschwerpunkt (§30). Ausdrücklich als Performance-Empfehlung
@@ -183,7 +184,8 @@ function RecommendationRow({
             })}
           </p>
           <p className="mt-1.5 text-[11px] leading-relaxed text-ink-muted">
-            {t(`emphasis.confidence.${recommendation.emphasisConfidence}`)} ·{' '}
+            {/* Bei «low» steht die Datenmenge schon oben (insights.evidence.weak). */}
+            {recommendation.emphasisConfidence !== 'low' && `${t(`emphasis.confidence.${recommendation.emphasisConfidence}`)} · `}
             {t('emphasis.disclaimer')}
           </p>
         </div>

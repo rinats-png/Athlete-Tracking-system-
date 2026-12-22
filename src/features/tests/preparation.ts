@@ -1,14 +1,17 @@
 import type { ReferenceEntry } from '@/data/references'
 import type { TestDefinition } from '@/data/testCatalog'
 import { ageAt } from '@/domain/age'
-import { startsWithoutConfirmation } from '@/domain/testEffort'
 import { exclusionOf, metricKeysFor, selectReferences, type RatingContext, type RatingGap, type SubjectContext } from '@/domain/referenceSelection'
+import { startsWithoutConfirmation } from '@/domain/testEffort'
 
 /**
  * Vor dem Test: zwei reine Fragen an den Katalog, ohne React und Speicher.
  */
 
-/** Maximal- oder Ausbelastungstest: Start nur nach ausdrücklicher Bestätigung. */
+/**
+ * Maximal- oder Ausbelastungstest: Start nur nach ausdrücklicher Bestätigung.
+ * Die Ausnahmen stehen in `domain/testEffort.ts`.
+ */
 export function needsEffortConfirmation(test: Pick<TestDefinition, 'slug'>): boolean {
   return !startsWithoutConfirmation(test.slug)
 }

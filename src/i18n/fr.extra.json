@@ -168,7 +168,7 @@
       "noData": "Aucune mesure pour cet axe dans le groupe.",
       "print": "Imprimer le rapport",
       "generated": "Créé le {{date}}",
-      "medianHint": "La médiane plutôt que la moyenne : une seule valeur aberrante déplace la moyenne plus qu'un bloc d'entraînement ne déplace le groupe."
+      "medianHint": "La médiane plutôt que la moyenne : une seule valeur aberrante déplace la moyenne."
     }
   },
   "testDay": {
@@ -531,7 +531,10 @@
     "toKiosk": "Saisir en mode kiosque",
     "otherMethod": "Méthode de mesure différente ou manquante, non prise en compte",
     "openFields_one": "Champs obligatoires restants : {{count}}",
-    "openFields_other": "Champs obligatoires restants : {{count}}"
+    "openFields_other": "Champs obligatoires restants : {{count}}",
+    "otherRounds": "Nombre de rounds différent ou manquant, ou autres conditions, non pris en compte",
+    "forRounds_one": "pour {{count}} round",
+    "forRounds_other": "pour {{count}} rounds"
   },
   "coachDash": {
     "title": "Espace entraîneur",
@@ -568,13 +571,13 @@
       "intro": "Athlètes × axes, face à l'exigence de la discipline. Là où la moitié du groupe se situe sous l'exigence, cela apparaît au-dessus comme un motif.",
       "open": "ouvert",
       "pattern": "Motif du groupe",
-      "patternBody": "{{open}} sur {{covered}} se situent sous l'exigence sur « {{axis}} ». Ce ne sont pas {{open}} constats individuels — c'est une affirmation sur le programme.",
+      "patternBody": "{{open}} sur {{covered}} se situent sous l'exigence sur « {{axis}} ».",
       "noPattern": "Aucun motif : aucun axe où au moins {{min}} athlètes et la moitié des classés se situent sous l'exigence.",
       "noReference": "sans référence",
       "general": "Sans discipline",
       "athletes_one": "{{count}} athlète",
       "athletes_other": "{{count}} athlètes",
-      "method": "Ouvert signifie : exigence de la discipline à partir de {{req}} et percentile sous {{score}}. Motif à partir de {{min}} athlètes et de la moitié des classés. Le dénominateur figure toujours à côté. La carte montre le motif ; ce qu'on en fait relève de l'entraîneur.",
+      "method": "Ouvert signifie : exigence de la discipline à partir de {{req}} et percentile sous {{score}}. Règle KYDON, non vérifiée scientifiquement : Un motif, c'est au moins {{min}} athlètes et la moitié des classés. Le dénominateur figure toujours à côté. La carte montre le motif ; ce qu'on en fait relève de l'entraîneur.",
       "empty": "Dès que deux athlètes sont mesurés, la carte de chaleur apparaît ici."
     },
     "proof": {
@@ -1203,7 +1206,7 @@
   },
   "evidence": {
     "title": "Preuves sur la méthode",
-    "hint": "Pas une valeur de référence. Une entrée de registre documente qu'une méthode est mesurée ainsi dans une recherche enregistrée — pas qu'une norme existe pour elle, et rien sur la qualité ou l'efficacité de l'étude.",
+    "hint": "Pas une valeur de référence. Une entrée de registre montre qu'une grandeur est mesurée dans une recherche enregistrée — pas forcément avec ce protocole, pas qu'une norme existe pour elle, et rien sur la qualité ou l'efficacité de l'étude.",
     "outcomes": "Mesures enregistrées",
     "caveat": "À noter",
     "open": "Ouvrir l'étude",
@@ -1680,9 +1683,9 @@
     "sample_one": "sur {{count}} valeur",
     "sample_other": "sur {{count}} valeurs",
     "confidence": {
-      "LOW": "fiabilité faible",
-      "MEDIUM": "fiabilité moyenne",
-      "HIGH": "bonne fiabilité"
+      "LOW": "Quantité de données : faible",
+      "MEDIUM": "Quantité de données : moyenne",
+      "HIGH": "Quantité de données : élevée"
     },
     "warning": {
       "insufficient_data": "pas encore de valeur — les données ne suffisent pas",
@@ -2092,8 +2095,8 @@
       "eaten": "Mangé aujourd'hui : {{value}} g",
       "source": "Fourchettes par kg de masse corporelle selon Thomas, Erdman & Burke (2016, prise de position de l'ACSM) et Burke et al. (2011) : glucides 3–5 / 5–7 / 6–10 / 8–12 g/kg selon le niveau. Le niveau déduit des minutes d'entraînement est une convention de KYDON. Un repère, pas un objectif — ce que tu manges, c'est toi qui le décides.",
       "proteinRule": "Règle KYDON, non vérifiée scientifiquement : La fourchette de protéines 1,6–2,2 g/kg vaut ici pour tous les sports. La recherche qui la fonde porte sur la musculation chez l’adulte.",
-      "proteinMinor": "Règle KYDON, non vérifiée scientifiquement : Avant 18 ans, ou sans date de naissance dans le profil, KYDON n’affiche pas de fourchette de protéines. Demande à un professionnel de la nutrition.",
-      "proteinSource": "Protéines : fourchette fixée par KYDON, d’après Morton et al. (2018, musculation). La Société internationale de nutrition sportive indique 1,4–2,0 g/kg pour la plupart des personnes qui s’entraînent (Jäger et al. 2017, CC BY 4.0)."
+      "proteinSource": "Protéines : fourchette fixée par KYDON, d’après Morton et al. (2018, musculation). La Société internationale de nutrition sportive indique 1,4–2,0 g/kg pour la plupart des personnes qui s’entraînent (Jäger et al. 2017, CC BY 4.0).",
+      "proteinMinor": "Règle KYDON, non vérifiée scientifiquement : Avant 18 ans, ou sans date de naissance dans le profil, KYDON n’affiche pas de fourchette de protéines. Demande à un professionnel de la nutrition."
     },
     "band": {
       "none": "moins de 45 min : aucun apport nécessaire",
@@ -2330,15 +2333,15 @@
       "too_short": "Trop peu de battements exploitables pour conclure — merci de mesurer à nouveau."
     },
     "noContact": "Pas de contact avec la peau — réajuste la ceinture, humidifie les électrodes.",
-    "method": "RMSSD selon la Task Force (1996), courante dans le pilotage de l'entraînement (Plews et al. 2013), fiable dès une minute (Esco & Flatt 2014). Artefacts : intervalles en dehors de 300–2000 ms ou écart de plus de 20 % par rapport au battement précédent — une convention usuelle, pas une norme.",
+    "method": "RMSSD selon la Task Force (1996), courante dans le pilotage de l'entraînement (Plews et al. 2013). Artefacts : intervalles en dehors de 300–2000 ms ou écart de plus de 20 % par rapport au battement précédent — une convention usuelle, pas une norme. Règle KYDON, non vérifiée scientifiquement : Les 30 premières secondes ne comptent pas. Au moins une minute est analysée.",
     "straps": {
-      "title": "Quelles ceintures fonctionnent",
+      "title": "Quelles ceintures fonctionnent en général",
       "why": "Toute ceinture Bluetooth fournit la fréquence cardiaque. Pour la VFC, il faut les intervalles entre les battements — seules les ceintures thoraciques à électrodes ECG les envoient.",
       "hrOnly": "FC seule",
+      "unchecked": "Non vérifié par KYDON : les informations sur les appareils peuvent être périmées. Les indications du fabricant font foi.",
       "browsers": "Connexion via Web Bluetooth : Chrome ou Edge sur Android, Windows, macOS, Linux. Pas dans Safari sur iPhone et iPad.",
       "hrv": "VFC + FC",
-      "watch": "Montres de sport en mode « diffusion FC »",
-      "recommended": "Recommandé"
+      "watch": "Montres de sport en mode « diffusion FC »"
     },
     "cancel": "Annuler",
     "unsupported": {
@@ -2365,7 +2368,7 @@
     "linkTitle": "Mesurer la VFC avec une ceinture thoracique",
     "connecting": "Choisis ta ceinture dans la fenêtre du navigateur …",
     "strapNote": {
-      "budget": "Bon marché, fournit en général les intervalles entre battements ; qualité plus variable.",
+      "budget": "Bon marché. Avant d’acheter, vérifie que la ceinture envoie les intervalles entre battements.",
       "dualBluetooth": "Deux connexions Bluetooth simultanées — montre et KYDON ensemble.",
       "singleBluetooth": "Une seule connexion Bluetooth : la déconnecter d'abord de la montre.",
       "antPlus": "Transmet à la montre via ANT+, le Bluetooth reste libre pour KYDON.",
@@ -2791,10 +2794,9 @@
       },
       "week": {
         "title": "Volume hebdomadaire",
-        "sub": "Kilomètres par semaine et semaines avec au moins trois sorties",
+        "sub": "Kilomètres par semaine et semaines avec au moins trois courses",
         "noGoal": "Aucun objectif hebdomadaire déductible pour l'instant",
         "ringsAlt": "Cette semaine {{week}} pour cent de l’objectif kilométrique; semaines avec au moins trois sorties : {{hits}} sur {{weeks}}",
-        "ringsAltNoGoal": "Semaines avec au moins trois sorties : {{hits}} sur {{weeks}}",
         "ringWeek": "Cette semaine",
         "ringConsistency": "Dernières semaines à 3+ sorties",
         "derived": "L'objectif est déduit de tes dernières semaines, pas imposé.",
@@ -2803,7 +2805,8 @@
         "w52": "52 semaines",
         "barsAlt": "Kilomètres par semaine, cette semaine {{km}} km",
         "goalLine": "Objectif hebdomadaire {{km}} km",
-        "active": "Jours actifs"
+        "active": "Jours actifs",
+        "ringsAltNoGoal": "Semaines avec au moins trois sorties : {{hits}} sur {{weeks}}"
       },
       "pred": {
         "title": "Prévision de course",
@@ -2914,11 +2917,11 @@
       "progress": {
         "lead": "Ton allure à fréquence cardiaque égale",
         "accent": "a bougé",
-        "text": "À {{lo}} à {{hi}} battements par minute, l'écart entre le début et récemment est de {{delta}} secondes par km."
+        "text": "À {{lo}} à {{hi}} battements par minute, l'écart entre le début et récemment est de {{delta}} secondes par km. Il n’a pas été vérifié si cela dépasse ta variation normale."
       },
       "steady": {
         "lead": "Pour l’instant",
-        "accent": "aucune remarque",
+        "accent": "aucun signalement",
         "text": "Semaines complètes avec au moins trois sorties : {{hits}} sur {{weeks}}. L’absence de remarque n’est pas un feu vert."
       },
       "num": {
@@ -2937,7 +2940,7 @@
         "deltaPace": "écart",
         "runsInBand": "sorties dans la plage",
         "vdot": "VDOT",
-        "weeksHit": "Semaines à 3 sorties et plus (3+)",
+        "weeksHit": "semaines à 3+ courses",
         "activeDays": "jours actifs",
         "runs": "sorties"
       }
@@ -3153,6 +3156,7 @@
       "title": "Dimensions",
       "sub": "Centile par rapport à la référence, avec l'âge de la dernière mesure.",
       "unmeasured": "Pas encore mesuré",
+      "pending": "KYDON ne mesure pas encore cela",
       "noReference": "Valeur présente, centile non calculable",
       "reference": "Centile par rapport à la référence",
       "age_one": "Test il y a {{count}} jour",
@@ -3460,8 +3464,8 @@
       "interval": "{{reps}} × {{work}} min de travail, {{rec}} min de pause active, {{min}}–{{max}} % de la fréquence cardiaque maximale",
       "sprint": "{{sets}} séries × {{reps}} × {{dist}} m, maximal, pause {{rec}} s au plus",
       "strength": "{{sets}} séries à {{min}}–{{max}} % 1RM. L'entraîneur choisit l'exercice.",
-      "jumps": "L'entraîneur choisit les formes de sauts et le volume.",
-      "strengthOpen": "{{min}}–{{max}} % 1RM, intention de mouvement maximale. L’entraîneur choisit l’exercice, les séries et les répétitions."
+      "strengthOpen": "{{min}}–{{max}} % 1RM, intention de mouvement maximale. L'entraîneur choisit l'exercice, les séries et les répétitions.",
+      "jumps": "L'entraîneur choisit les formes de sauts et le volume."
     },
     "evidence": {
       "strength": "Preuves : {{level}}",
@@ -3529,7 +3533,7 @@
       },
       "power_30_70": {
         "title": "Puissance à 30 à 70 % 1RM",
-        "limit0": "Intention concentrique maximale. KYDON ne fixe ni séries ni répétitions ; la source n’indique aucune fréquence.",
+        "limit0": "Intention de mouvement concentrique maximale. KYDON ne fixe ni les séries ni les répétitions ; la source ne donne pas de fréquence.",
         "limit1": "Dans les sports de combat, la musculation a aussi amélioré des actions spécifiques ; femmes sous-représentées."
       },
       "plyo_combat": {
@@ -4324,9 +4328,9 @@
       "avoid_forced_rom": "Pas d’amplitude forcée",
       "cervical_load": "Nuque",
       "partner_contact": "Partenaire",
-      "head_contact_fall": "Risque de chute",
+      "pregnancy": "Grossesse",
       "fall_from_height": "Hauteur",
-      "pregnancy": "Grossesse"
+      "head_contact_fall": "Risque de chute"
     },
     "caution": {
       "knee_load": "Genou : en cas de gêne, vérifier profondeur et charge ou choisir une variante.",
@@ -4340,11 +4344,11 @@
       "high_contact_plyometric": "Nombreux contacts : limiter le total, garder des réceptions propres.",
       "high_technical_complexity": "Techniquement exigeant : la technique avant la charge, idéalement avec un entraîneur.",
       "avoid_forced_rom": "Pas d'amplitude forcée : seulement jusqu'où cela va sans douleur.",
-      "cervical_load": "Nuque : les cervicales peuvent être sollicitées. Ne heurte pas le sol avec la tête et ne t’appuie pas dessus ; arrête en cas de douleur, de vertige ou de fourmillements. Après une blessure à la tête ou au cou, demande d’abord un avis médical.",
       "partner_contact": "Partenaire : convenez d’abord d’un signal d’arrêt et évitez les chocs et les coups. Après une blessure à la tête ou au cou, demande d’abord un avis médical.",
-      "head_contact_fall": "Risque de chute : tu peux perdre l’équilibre, y compris tête la première. Choisis une surface dégagée et antidérapante, sans rien de dur dans le sens de la chute.",
+      "pregnancy": "En cas de grossesse : demande d’abord l’avis d’un médecin ou d’une sage-femme pour les exercices avec risque de chute ou de choc et ceux sur le dos ou sur le ventre.",
       "fall_from_height": "Hauteur : une chute depuis une box, une barre ou les barres parallèles est possible. Vérifie la stabilité, garde la zone de réception libre et ne monte que si tu peux redescendre en sécurité.",
-      "pregnancy": "En cas de grossesse : demande d’abord l’avis d’un médecin ou d’une sage-femme pour les exercices avec risque de chute ou de choc et ceux sur le dos ou sur le ventre."
+      "head_contact_fall": "Risque de chute : tu peux perdre l’équilibre, y compris tête la première. Choisis une surface dégagée et antidérapante, sans rien de dur dans le sens de la chute.",
+      "cervical_load": "Nuque : les cervicales peuvent être sollicitées. Ne heurte pas le sol avec la tête et ne t’appuie pas dessus ; arrête en cas de douleur, de vertige ou de fourmillements. Après une blessure à la tête ou au cou, demande d’abord un avis médical."
     },
     "param": {
       "added_load_optional": "Charge ajoutée (option)",
@@ -4564,7 +4568,7 @@
     },
     "useSuggestion": "Voir la proposition ({{pct}} %)",
     "manual": "Ton souhait",
-    "manualNote": "Règle KYDON, non vérifiée scientifiquement : ±10 change l’effort (RPE ±1), ±20 une série, ±30 deux séries ; pour les parties d’endurance, la durée change de ce pourcentage. Toujours dans les limites de la règle et seulement pour les séances à venir.",
+    "manualNote": "Règle KYDON, non vérifiée scientifiquement : ±10 change l’effort (RPE ±1), ±20 une série, ±30 deux séries ; dans les parties d’endurance, la durée change de ce pourcentage. Toujours dans les limites des règles et seulement pour les séances à venir.",
     "preview": "{{n}} modifications ; {{limit}} éléments restent, car ils sont à la limite.",
     "none": "Aucune modification possible : les {{n}} éléments sont déjà à la limite de leur règle.",
     "blocked": "L'augmentation est bloquée, car une douleur a été signalée ces 14 derniers jours.",
@@ -4635,8 +4639,8 @@
     },
     "progression": {
       "title": "Aperçu · non vérifié : règle du 2 pour 2 remplie",
-      "why": "Lors de tes {{n}} dernières séances, ta dernière série dépassait l’objectif ({{target}}) d’au moins {{over}} répétitions : {{reps}}. Ce n’est pas une recommandation : c’est toi qui décides si et de combien augmenter, et seulement avec une technique propre.",
-      "source": "Règle du 2 pour 2, NSCA (Haff & Triplett 2016). Son effet n’est pas établi ici. Pas encore vérifiée par un expert.",
+      "why": "Lors de tes {{n}} dernières séances, ta dernière série dépassait l’objectif ({{target}}) d’au moins {{over}} répétitions : {{reps}}. Ce n’est pas une recommandation : c’est toi qui décides si tu augmentes et de combien, et seulement avec une technique propre.",
+      "source": "Règle du 2 pour 2, NSCA (Haff & Triplett 2016). Appliquée dans des études, mais son effet n’a pas été testé. Pas encore vérifiée par un expert.",
       "short": "Ce n’est pas une recommandation : c’est toi qui décides d’augmenter, et seulement avec une technique propre."
     },
     "superset": "Superset {{letter}}",
@@ -5588,7 +5592,7 @@
   },
   "ownAdapt": {
     "mark": "Tes propres limites, pas une règle vérifiée. Les paliers ±10/20/30 sont une demande de modification issue du concept produit, pas une règle d’étude. Les séances issues d’une règle restent dans sa plage ; tes propres séances dans les limites que tu fixes – sinon au plus ±30 % autour de la valeur prévue au départ (plafond sans règle).",
-    "manualNote": "Règle KYDON, non vérifiée scientifiquement : ±10 change d’une répétition, ±20 d’une série, ±30 de deux séries ; pour les intervalles, le nombre de répétitions change ; pour les séances définies seulement par leur durée, les minutes changent de ce pourcentage. Uniquement les séances à venir.",
+    "manualNote": "Règle KYDON, non vérifiée scientifiquement : ±10 change les répétitions d’une unité, ±20 une série, ±30 deux séries ; les intervalles changent les répétitions, les séances en durée seule les minutes de ce pourcentage. Uniquement pour les dates à venir.",
     "boundsTitle": "Tes limites par position",
     "boundsNote": "Laissé vide, le plafond sans règle s’applique (±{{pct}} % autour de la valeur d’origine). Les limites sont enregistrées avec le plan.",
     "min": "min",
@@ -7033,22 +7037,20 @@
   "insights": {
     "findings": "Axes remarquables",
     "findingsHint": "Axes nettement au-dessus ou en dessous de tes autres axes.",
-    "noFindings": "Aucun axe ne se situe nettement au-dessus ou en dessous des autres. Cette affirmation demande au moins trois axes étayés — avec deux, l'un est toujours le plus faible.",
-    "findingsMethod": "Chaque axe est comparé à la moyenne des autres, pas à la moyenne globale : sinon un axe faible tire sa propre référence vers le bas. Il est nommé ici à partir d'un écart de 10 points. Les axes non mesurés n'apparaissent pas — une mesure manquante n'est pas une performance faible.",
+    "noFindings": "Aucun axe ne se situe nettement au-dessus ou en dessous des autres. Cette affirmation demande au moins trois axes avec des mesures — avec deux, l'un est toujours le plus faible.",
+    "findingsMethod": "Chaque axe est comparé à la moyenne des autres, pas à la moyenne globale : sinon un axe faible tire sa propre référence vers le bas. Règle KYDON, non vérifiée scientifiquement : Un axe est nommé à partir d'un écart de 10 points avec les autres. Les axes non mesurés n'apparaissent pas — une mesure manquante n'est pas une performance faible.",
     "limiterGap": "se situe {{gap}} points sous tes autres axes",
     "strengthGap": "se situe {{gap}} points au-dessus de tes autres axes",
     "basedOn_one": "{{count}} mesure",
     "basedOn_other": "{{count}} mesures",
     "evidence": {
-      "strong": "bien étayé",
-      "moderate": "partiellement étayé",
-      "weak": "faiblement étayé — une seule mesure à ce jour"
+      "weak": "une seule mesure à ce jour"
     },
     "nextAssessment": "Prochaine session",
     "nextNone": "Dès qu'un bilan est terminé, une suggestion apparaît ici.",
     "overdue": "en retard",
     "nextBasis": {
-      "last_assessment": "{{days}} jours après ton dernier bilan terminé. L'intervalle est un réglage par défaut de cette app, pas une prescription de la littérature : il est choisi pour qu'un changement supérieur à la dispersion de mesure puisse survenir entre deux sessions.",
+      "last_assessment": "{{days}} jours après ton dernier bilan terminé. L'intervalle est un réglage par défaut de cette app, pas une prescription de la littérature.",
       "last_result": "{{days}} jours après ta dernière mesure — il n'y a pas encore de bilan terminé.",
       "none": "Pas encore de base pour une suggestion.",
       "planned": "Fixé par toi."

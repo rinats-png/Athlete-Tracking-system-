@@ -62,7 +62,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'published',
     formula: '95 % der mittleren Leistung über 20 Minuten',
     reference: 'Allen & Coggan — Trainingsmethodik mit Leistungsmessung; Prüfung: Borszcz et al. (2018), Int J Sports Med 39(10):737–742',
-    note: 'Etablierte Schätzung der Schwellenleistung, kein Laborwert. Borszcz et al. (2018): im Mittel kaum Abweichung zur individuellen anaeroben Schwelle, aber Übereinstimmungsgrenzen von etwa ±40 bis ±60 W — für den Einzelnen nicht austauschbar. Das beschreibt die Gültigkeit, nicht den Messfehler zwischen Testtagen.',
+    note: 'Gebräuchliche Schätzung der FTP, kein Laborwert. Borszcz et al. (2018): im Mittel kaum Abweichung zur individuellen anaeroben Schwelle, aber Übereinstimmungsgrenzen von etwa ±40 bis ±60 W — für den Einzelnen nicht austauschbar. Das beschreibt die Gültigkeit, nicht den Messfehler zwischen Testtagen.',
   },
 
   // --- Vorläufig: von dieser App festgelegt, noch zu ersetzen -------------
@@ -210,7 +210,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     metricKey: 'hrv_rmssd_ms',
     source: 'published',
     formula: 'Wurzel aus dem Mittel der quadrierten Differenzen benachbarter RR-Intervalle, nach 30 s Einschwingen, mindestens 60 s ausgewertet',
-    reference: 'Task Force of the ESC and NASPE (1996); Plews et al. (2013); Esco & Flatt (2014)',
+    reference: 'Task Force of the ESC and NASPE (1996); Plews et al. (2013)',
     note: 'Nur gegen die eigene Bandbreite gelesen. Messzeitpunkt, Körperlage und Gerät verschieben den Wert stark — deshalb immer gleich messen.',
   },
   {

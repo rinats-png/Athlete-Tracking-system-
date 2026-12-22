@@ -10,8 +10,8 @@ import type { StoredResult } from "../src/lib/store/localStore";
 /**
  * Markierungen (§70–§72), RPE-Analyse (§26) und Trainingsschwerpunkte (§30).
  *
- * Die Grenze, die hier bewacht wird: ein Schwerpunkt darf Qualitäten und
- * einen Umfang nennen, aber keinen Trainingsplan. Der Datentyp hat kein Feld
+ * Die Grenze, die hier bewacht wird: ein Schwerpunkt darf Qualitäten und ein
+ * Zeitfenster zum Nachmessen nennen, aber keinen Umfang und keinen Trainingsplan. Der Datentyp hat kein Feld
  * für Übungen, Sätze oder Wiederholungen — und ein Test hält das fest.
  */
 
@@ -200,10 +200,10 @@ test.describe("Trainingsschwerpunkte", () => {
     }
   });
 
-  test("das Zeitfenster ist eine Bandbreite, keine Punktzahl", () => {
+  test("das Zeitfenster zum Nachmessen ist eine Bandbreite, keine Punktzahl", () => {
     for (const e of allEmphasis()) {
-      // Eine einzelne Wochenzahl würde eine Genauigkeit
-      // vortäuschen, die niemand belegen kann.
+      // Eine einzelne Wochenzahl würde eine Genauigkeit vortäuschen, die
+      // niemand belegen kann.
       expect(e.weeksToRetest[1], e.dimension).toBeGreaterThan(e.weeksToRetest[0]);
     }
   });

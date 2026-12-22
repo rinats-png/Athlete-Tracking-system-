@@ -395,7 +395,6 @@
     "squat10RmKg": "Squat 10RM",
     "press10RmKg": "Press 10RM",
     "hrEndBpm": "Hartslag aan het einde",
-    "hrAfter1min": "Hartslag na 1 min",
     "hrAfter60Bpm": "Hartslag na 60 s",
     "successfulAttempts": "Geslaagde pogingen",
     "posture": "Lichaamshouding",
@@ -617,14 +616,14 @@
   },
   "emphasis": {
     "title": "Accent",
-    "volume": "KYDON-regel, niet wetenschappelijk getoetst: hertest na {{minWeeks}}–{{maxWeeks}} weken.",
+    "volume": "KYDON-regel, niet wetenschappelijk getoetst: opnieuw meten na {{minWeeks}}–{{maxWeeks}} weken.",
     "verifyWith": "Controleren met: {{tests}}",
     "confidence": {
       "high": "As minstens drie keer gemeten",
       "medium": "As twee keer gemeten",
       "low": "As hooguit één keer gemeten"
     },
-    "disclaimer": "Een prestatieaanbeveling, geen medisch advies en geen trainingsschema. Alleen de kwaliteiten van de as worden genoemd: geen omvang, oefeningen, sets of herhalingen.",
+    "disclaimer": "Een prestatieaanbeveling, geen medisch advies en geen trainingsschema. Alleen de kwaliteiten van de as worden benoemd, geen omvang, oefeningen, sets of herhalingen.",
     "focus": {
       "explosiveStrength": "Explosieve kracht",
       "jumpTechnique": "Sprongtechniek",
@@ -835,7 +834,8 @@
     "setMain": "Tot hoofdsport maken",
     "isMain": "Hoofdsport",
     "isAdditional": "Verdere sport",
-    "profileTitle": "Prestatieprofiel {{sport}}"
+    "profileTitle": "Prestatieprofiel {{sport}}",
+    "rationaleNote": "Inschatting van KYDON, niet wetenschappelijk getoetst."
   },
   "testCard": {
     "lastValue": "Laatste resultaat",
@@ -1079,6 +1079,7 @@
     "noDiscipline": "Zonder gekozen discipline is er geen eis om het profiel tegen af te lezen. Kies er een in je profiel.",
     "tooFew": "Zodra één as van je discipline is gedekt, toont dit waar de tijd thuishoort.",
     "unmeasured": "Nog niet gemeten — de grootste onbekende, geen bevinding:",
+    "pending": "Hiervoor heeft KYDON nog geen meetwaarde:",
     "unweighted": "Metrische assen zonder eisniveau, dus niet gerangschikt:",
     "where": "De app zegt waar de tijd thuishoort. Wat je daar doet, is jouw beslissing — met je trainer.",
     "all": "Volledige rangschikking",

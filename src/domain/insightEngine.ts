@@ -8,7 +8,6 @@ import { loadSpike, loadSummary } from '@/domain/load'
 import { DURABILITY_RULES } from '@/domain/durability'
 import { RACE_SIM_RULES } from '@/domain/raceSim'
 import { FUELING_RULES } from '@/domain/fueling'
-import { confidenceLabel, type ConfidenceLabel } from '@/domain/metricContract'
 import { daysOutside, median, readinessContext } from '@/domain/readinessContext'
 import type {
   StoredAssessment,
@@ -82,7 +81,7 @@ export interface RuleHit {
   evidence: EvidenceRef[]
   /** i18n-Schlüssel unter `hints.why.*`: warum dieser Hinweis gerade jetzt erscheint. */
   whyNow: string
-  /** 0–1: wie gut die Datenlage den Hinweis trägt. */
+  /** 0–1, nur für die Rangfolge: gesetzte Werte, keine Wahrscheinlichkeit. Nicht anzeigen. */
   confidence: number
   link?: InsightLink
   suggestedTestSlugs?: string[]
@@ -123,7 +122,6 @@ export interface Insight extends RuleHit {
   category: InsightCategory
   severity: InsightSeverity
   subject: string
-  confidenceLabel: ConfidenceLabel | null
   generatedAt: string
   /** Bis wann der Hinweis ohne neue Daten gilt — danach wird er neu bewertet. */
   expiresAt: string
@@ -552,7 +550,6 @@ export function runInsights(ctx: InsightContext, state: StoredInsightState[], ru
         category: rule.category,
         severity: rule.severity,
         subject,
-        confidenceLabel: confidenceLabel(hit.confidence),
         generatedAt: now,
         expiresAt: shift(ctx.today, rule.cooldownDays),
         state: saved?.acknowledgedAt && inCooldown ? 'acknowledged' : saved ? 'seen' : 'new',

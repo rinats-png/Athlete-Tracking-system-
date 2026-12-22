@@ -47,7 +47,7 @@ export const PROGRESSION_RULES: ProgressionRule[] = [
         'Lehrbuchempfehlung der NSCA, keine Interventionsstudie zu genau dieser Regel.',
         'Gilt für Übungen mit Wiederholungsziel und Last; nicht für Halte-, Sprung- oder Ausdauerübungen.',
         'Die Steigerungsbeträge der Quelle sind bewusst nicht übernommen (Volltext nicht geprüft).',
-        'Kein Beleg für die Wirkung; der Hinweis ist keine Empfehlung zu mehr Last.',
+        'Zwei freie Studien (10.1371/journal.pone.0354725, 10.7717/peerj.21376) haben die Regel bei krafterfahrenen jungen Erwachsenen angewandt; ihre Wirkung haben sie nicht geprüft. Der Hinweis ist keine Empfehlung zu mehr Last.',
       ],
     },
     review: { state: 'unreviewed' },
