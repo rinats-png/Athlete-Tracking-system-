@@ -71,7 +71,8 @@ import { hasErrors, valueIssues } from '@/domain/validation'
 import { AUDIT_LIMIT, emptyAthlete, type DiaryOptionalField } from './schema'
 import { isRepeatSave } from '@/domain/kiosk'
 import { isEmptyEntry } from '@/domain/diary'
-import { changeHealth } from '@/domain/health'
+import { changeHealth, isWithdrawn } from '@/domain/health'
+import { noteRetraction } from '@/lib/supabase/shareRetraction'
 import { cleanBounds, type OwnBounds } from '@/domain/ownAdaptation'
 import { cleanMaxAgeSettings, type MaxAgeSettings } from '@/domain/testMaxAge'
 import type { KioskResult } from '@/domain/kiosk'
@@ -1396,10 +1397,14 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         // jede Aenderung laeuft: der verschluesselte Abgleich braucht ihn fuer
         // Einstellungen, die selbst keinen tragen.
         const at = new Date().toISOString()
-        commitStore({
-          ...current,
-          athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, health: changeHealth(a.health, fn, at) } : a)),
-        })
+        const before = current.athletes.find((a) => a.id === current.activeAthleteId)
+        if (!before) return
+        const health = changeHealth(before.health, fn, at)
+        commitStore({ ...current, athletes: current.athletes.map((a) => (a === before ? { ...a, health } : a)) })
+        // Was der Trainer von einer widerrufenen Kategorie hat, muss auch weg.
+        if (mode === 'demo' || !accepts(before.id)) return
+        const open = new Set(before.health.consents.filter((c) => !isWithdrawn(c)).map((c) => c.category))
+        for (const c of health.consents) if (isWithdrawn(c) && open.has(c.category)) noteRetraction(before.id, c.category)
       },
       peakWeeks: store.athletes.find((a) => a.id === store.activeAthleteId)?.peakWeeks ?? [],
       savePeakWeek: (week) => {

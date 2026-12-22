@@ -19,7 +19,7 @@ export interface SharePayload {
   category: HealthCategory
   /** Wann diese Abschrift gemacht wurde. */
   takenAt: string
-  /** Die Einträge der Kategorie, unverändert. */
+  /** Die Einträge der Kategorie, ohne Angaben aus einer anderen. */
   entries: unknown[]
 }
 
@@ -32,9 +32,13 @@ const LIST_OF: Record<HealthCategory, keyof StoredHealth> = {
   photos: 'photos',
 }
 
-/** Die Abschrift einer Kategorie. */
+/**
+ * Die Abschrift einer Kategorie. Die Zyklusphase am Laborbefund gehört zu einer
+ * anderen und geht nie mit: wer Laborwerte freigibt, hat nicht den Zyklus freigegeben.
+ */
 export function sharePayload(health: StoredHealth, category: HealthCategory, takenAt: string): SharePayload {
   const list = health[LIST_OF[category]]
+  if (category === 'lab') return { category, takenAt, entries: health.labs.map((entry) => ({ ...entry, cyclePhase: null })) }
   return { category, takenAt, entries: Array.isArray(list) ? [...list] : [] }
 }
 

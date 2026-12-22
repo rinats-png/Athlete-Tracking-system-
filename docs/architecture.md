@@ -197,6 +197,11 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   Widerruf beim Server eintrafen, steht je Kategorie im Datensatz (`arrived`)
   und wandert nicht, wenn jemand etwas anderes daran ändert. Löschen heisst:
   Inhalt überschreiben und als gelöscht vermerken.
+- **Freigaben an Trainer** (`health_shares`) sind Abschriften. Ein Widerruf und
+  das Löschen einer Person nehmen sie mit (`supabase/shareRetraction.ts`): auf
+  dem Gerät des Widerrufs vorgemerkt je Konto, auf jedem anderen durch Vergleich
+  mit dem Bestand, ohne Phrase und auch bei ausgeschaltetem Abgleich. Eine
+  laufende Freigabe steht immer zum Zurückziehen da.
 
 ## 6. Backend (Supabase)
 

@@ -1,5 +1,6 @@
 import { getSupabase, isSupabaseConfigured } from './client'
 import { outgoing } from './outgoing'
+import { retractionPending } from './shareRetraction'
 import type { HealthKeys } from '@/lib/health/crypto'
 import {
   generateEnvelopeKeys,
@@ -122,6 +123,8 @@ export async function shareCategory(
   const out = await outgoing('store')
   if (!out.ok) return { ok: false, reason: out.reason === 'foreign' ? 'failed' : out.reason }
   const { supabase, userId: uid } = out
+  // Ein Entzug, der noch aussteht, träfe auch die neue Freigabe.
+  if (retractionPending(athleteId, category)) return { ok: false, reason: 'failed' }
 
   const { data: coachKey } = await supabase.rpc('envelope_public_of', { p_coach_id: coachId })
   if (typeof coachKey !== 'string' || !coachKey) return { ok: false, reason: 'no_coach_key' }
