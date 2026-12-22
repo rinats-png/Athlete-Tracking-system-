@@ -161,7 +161,7 @@ const SPRACHEN = {
   fr: 'Règle KYDON, non vérifiée scientifiquement :',
   nl: 'KYDON-regel, niet wetenschappelijk getoetst:',
   sv: 'KYDON-regel, inte vetenskapligt granskad:',
-  da: 'KYDON-regel, ikke videnskabeligt gennemgået:',
+  da: 'KYDON-regel, ikke videnskabeligt efterprøvet:',
   nb: 'KYDON-regel, ikke vitenskapelig vurdert:',
 }
 

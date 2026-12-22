@@ -430,7 +430,7 @@
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Relativkraft",
-    "sinclair_points": "Sinclair-Punkte",
+    "sinclair_points": "Sinclair-Schätzung (Einzelübung, Faktoren 2021–2024)",
     "avg_pace_s_per_500m": "Pace je 500 m",
     "avg_power_w": "Ø Leistung",
     "watts_per_kg": "Watt je kg",
@@ -546,7 +546,8 @@
     "splitConflict": "Die Zeit passt nicht zu den Zwischenzeiten. Bitte nur eines davon eintragen",
     "splitRunUp": "Mit Zwischenzeiten ist der Anlauf 20 m aus dem Stand. Bitte die Angabe beim Anlauf anpassen",
     "carryMismatch": "Gewicht oder Distanz passt nicht zu 2 × 18 kg und 4 × 22,86 m (91 m). So gibt es keinen Vergleich.",
-    "rsiMismatch": "Der Index passt nicht zu Sprunghöhe und Kontaktzeit. Gemeint ist Höhe in Metern durch Kontaktzeit in Sekunden. So gibt es keinen Vergleich."
+    "rsiMismatch": "Der Index passt nicht zu Sprunghöhe und Kontaktzeit. Gemeint ist Höhe in Metern durch Kontaktzeit in Sekunden. So gibt es keinen Vergleich.",
+    "flightPerJump": "Mehr als 1 s Flugzeit je Sprung ist nicht möglich. Bitte Sprungzahl und Flugzeit prüfen."
   },
   "attempts": {
     "title": "Versuche",
@@ -571,7 +572,8 @@
       "line_missed": "Ungültig: Linie verfehlt",
       "equipment": "Ungültig: Gerät",
       "other": "Ungültig: anderer Grund"
-    }
+    },
+    "hintSides": "Jede Zeile ist ein Versuch je Seite (Versuch 1, 2, 3). Gewertet wird je Seite der Bestwert oder der Mittelwert, alle Versuche bleiben erhalten. Ist nur eine Seite ungültig, ihr Feld leer lassen."
   },
   "quality": {
     "status": {

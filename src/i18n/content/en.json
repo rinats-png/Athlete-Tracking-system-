@@ -9318,5 +9318,9 @@
   "Jump mat, force plate or optical system": {
     "en": "Jump mat, force plate or optical system",
     "de": "Sprungmatte, Kraftmessplatte oder optisches Messsystem"
+  },
+  "20 m timed zone after a run-up. The time gives the mean speed over these 20 m, not the highest instantaneous value.": {
+    "en": "20 m timed zone after a run-up. The time gives the mean speed over these 20 m, not the highest instantaneous value.",
+    "de": "20 m Messstrecke nach Anlauf. Die Zeit ergibt die mittlere Geschwindigkeit auf diesen 20 m, nicht den höchsten Augenblickswert."
   }
 }

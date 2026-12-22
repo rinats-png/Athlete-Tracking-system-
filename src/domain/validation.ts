@@ -66,6 +66,7 @@ export function validateTestInput(
   }
 
   // Testübergreifende Regeln.
+  issues.push(...crossIssues(values))
   if (test.requiresBodyWeight && context.bodyWeightKg == null) {
     issues.push({ field: '*', severity: 'warning', messageKey: 'validation.noBodyWeight' })
   }
@@ -106,6 +107,15 @@ export function validateTestInput(
 export function valueIssues(test: TestDefinition, fieldKey: string, value: number | null | undefined): ValidationIssue[] {
   const field = test.fields.find((f) => f.key === fieldKey)
   return !field || value == null || !Number.isFinite(value) ? [] : checkRange(field, value)
+}
+
+/** Regeln über mehrere Felder; gelten im Einzeltest wie im Gruppentest. */
+export function crossIssues(values: Record<string, number | null | undefined>): ValidationIssue[] {
+  // Eine Sekunde Flug je Sprung hiesse gut 1,2 m Sprunghöhe im Mittel einer ganzen Serie: Ablesefehler.
+  const { jumpCount, totalFlightTimeS } = values
+  return jumpCount != null && totalFlightTimeS != null && jumpCount > 0 && totalFlightTimeS / jumpCount > 1
+    ? [{ field: 'totalFlightTimeS', severity: 'error', messageKey: 'validation.flightPerJump' }]
+    : []
 }
 
 function checkRange(field: TestField, value: number): ValidationIssue[] {

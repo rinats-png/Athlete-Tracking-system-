@@ -201,7 +201,6 @@ const gapDoc = () => {
 }
 
 test('D-03 GPX über zwei Abschnitte (M-D01)', () => {
-  test.fail(true, 'Mangel M-D01: Sprung zwischen zwei trkseg zählt als gelaufene Strecke')
   const res = parseGpx(gapDoc(), TZ, NOW)
   expect(res.ok).toBe(true)
   if (!res.ok) return
@@ -892,9 +891,9 @@ test('D-27 Mengenangaben, Dosisgrenzen, Entlastungswoche, Montag', () => {
 })
 
 test('D-28 «AMRAP−2» wird nicht als 2 Wiederholungen vorbelegt (M-D04)', () => {
-  test.fail(true, 'Mangel M-D04: Satzprotokoll belegt AMRAP−2 mit 2 Wiederholungen vor')
   // «so viele wie möglich minus 2»: die Zahl der Wiederholungen ist vorab unbekannt
-  expect(plannedDose('AMRAP−2').reps).toBeNull()
+  for (const s of ['AMRAP−2', 'AMRAP −2', 'AMRAP-2', 'amrap']) expect(plannedDose(s)).toEqual({ reps: null, durationS: null, distanceM: null })
+  expect([plannedDose('8-10').reps, plannedDose('30 s').durationS, plannedDose('5 min').durationS]).toEqual([8, 30, 300])
 })
 
 test('D-29 Ersatzübungen (Rangpunkte), Passung', () => {
@@ -1296,7 +1295,7 @@ test('D-40 Rauschen, Glättung (Savitzky–Golay), Maximumschwelle, Blickwinkel'
     const q = i / 100
     near(yawFromSide(q * 0.6, null), (Math.asin(q) * 180) / Math.PI, 1e-6)
     near(yawFromSide(q * 0.5, 0.5), (Math.asin(q) * 180) / Math.PI, 1e-6)
-    near(yawFromFront(q * 0.8, null), (Math.acos(q) * 180) / Math.PI, 1e-6)
+    near(yawFromFront(q * 1.06, null), (Math.acos(q) * 180) / Math.PI, 1e-6)
     if (i < 89) near(stretchOf(i), 1 / Math.cos((i * Math.PI) / 180), 1e-9)
   }
   expect([yawFromSide(null, null), yawFromFront(null, null), stretchOf(89)]).toEqual([90, 90, Infinity])

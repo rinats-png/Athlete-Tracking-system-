@@ -430,7 +430,7 @@
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Relative strength",
-    "sinclair_points": "Sinclair points",
+    "sinclair_points": "Sinclair estimate (single lift, 2021–2024 factors)",
     "avg_pace_s_per_500m": "Pace per 500 m",
     "avg_power_w": "Avg power",
     "watts_per_kg": "Watts per kg",
@@ -546,7 +546,8 @@
     "splitConflict": "The time does not match the split times. Please enter only one of the two",
     "splitRunUp": "With split times the run-up is 20 m from standing. Please adjust the run-up setting",
     "carryMismatch": "Load or distance does not match 2 × 18 kg and 4 × 22.86 m (91 m). As entered, there is no comparison.",
-    "rsiMismatch": "The index does not match jump height and contact time. It means height in metres divided by contact time in seconds. As entered, there is no comparison."
+    "rsiMismatch": "The index does not match jump height and contact time. It means height in metres divided by contact time in seconds. As entered, there is no comparison.",
+    "flightPerJump": "More than 1 s of flight per jump is not possible. Please check jump count and flight time."
   },
   "attempts": {
     "title": "Attempts",
@@ -571,7 +572,8 @@
       "line_missed": "Invalid: line missed",
       "equipment": "Invalid: equipment",
       "other": "Invalid: other reason"
-    }
+    },
+    "hintSides": "Each row is one attempt per side (attempt 1, 2, 3). The best or the mean counts for each side, and all attempts are kept. If only one side is invalid, leave its field empty."
   },
   "quality": {
     "status": {

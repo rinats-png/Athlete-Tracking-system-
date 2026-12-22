@@ -430,7 +430,7 @@
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Relatieve kracht",
-    "sinclair_points": "Sinclair-punten",
+    "sinclair_points": "Sinclair-schatting (één oefening, factoren 2021–2024)",
     "avg_pace_s_per_500m": "Tempo per 500 m",
     "avg_power_w": "Gem. vermogen",
     "watts_per_kg": "Watt per kg",
@@ -546,7 +546,8 @@
     "splitConflict": "De tijd past niet bij de tussentijden. Vul maar een van beide in",
     "splitRunUp": "Bij tussentijden is de aanloop 20 m uit stand. Pas de aanloop aan",
     "carryMismatch": "Het gewicht of de afstand past niet bij 2 × 18 kg en 4 × 22,86 m (91 m). Zo is er geen vergelijking.",
-    "rsiMismatch": "De index past niet bij spronghoogte en contacttijd. Bedoeld is hoogte in meters gedeeld door contacttijd in seconden. Zo is er geen vergelijking."
+    "rsiMismatch": "De index past niet bij spronghoogte en contacttijd. Bedoeld is hoogte in meters gedeeld door contacttijd in seconden. Zo is er geen vergelijking.",
+    "flightPerJump": "Meer dan 1 s vluchttijd per sprong kan niet. Controleer het aantal sprongen en de vluchttijd."
   },
   "attempts": {
     "title": "Pogingen",
@@ -571,7 +572,8 @@
       "line_missed": "Ongeldig: lijn gemist",
       "equipment": "Ongeldig: materiaal",
       "other": "Ongeldig: andere reden"
-    }
+    },
+    "hintSides": "Elke rij is één poging per kant (poging 1, 2, 3). Per kant telt de beste of het gemiddelde; alle pogingen blijven bewaard. Is maar één kant ongeldig, laat dat veld dan leeg."
   },
   "quality": {
     "status": {

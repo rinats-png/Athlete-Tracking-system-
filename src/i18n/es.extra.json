@@ -2538,7 +2538,8 @@
       "band": "Prueba sintética",
       "bandText": "{{runs}} carreras sintéticas a {{fps}} fotogramas/s y {{noise}} px de ruido; {{found}} de {{expected}} apoyos encontrados.",
       "bandConditions": "Reproducido como en este vídeo: {{missing}} % de imágenes que faltan, {{uncertain}} % de piernas detectadas con inseguridad.",
-      "bandFrontal": "{{runs}} carreras sintéticas de frente/de espaldas a {{fps}} imágenes/s con {{noise}} px de ruido; {{found}} analizadas."
+      "bandFrontal": "{{runs}} carreras sintéticas de frente/de espaldas a {{fps}} imágenes/s con {{noise}} px de ruido; {{found}} analizadas.",
+      "noBand": "Regla de KYDON, sin revisión científica: Si los puntos de la imagen son demasiado inestables o inciertos, o faltan demasiados fotogramas, no mostramos ningún valor. De lo contrario, la banda de error sería demasiado estrecha."
     },
     "demo": {
       "button": "Ejemplo con un corredor sintético",
@@ -2660,7 +2661,7 @@
     },
     "pelvic": {
       "title": "Oblicuidad pélvica, rango",
-      "sub": "ángulo en la imagen de la línea de caderas, movimiento medio en {{n}} zancadas; una cámara oblicua lo aumenta hasta un 19 % – incluido en el error"
+      "sub": "Ángulo de imagen de la línea de la cadera, movimiento medio en {{n}} zancadas. Regla de KYDON, sin revisión científica: Una cámara en ángulo hace que el ángulo salga demasiado grande. Por ello contamos con un error de hasta el 39 %."
     },
     "sections": {
       "title": "Inicio y final del vídeo",
@@ -4810,7 +4811,9 @@
       "motionEntries": "Análisis de movimiento",
       "calibrations": "Calibraciones de la cámara",
       "referenceReps": "Repeticiones de referencia propias"
-    }
+    },
+    "trimmed_one": "Se redujeron a 250 las jornadas de pruebas con más de 250 participantes: {{count}}.",
+    "trimmed_other": "Se redujeron a 250 las jornadas de pruebas con más de 250 participantes: {{count}}."
   },
   "sync": {
     "title": "Sincronización con la cuenta",
@@ -5041,9 +5044,10 @@
         "wristsOverhead": "Manos por encima de la cabeza",
         "flight": "Pies despegados del suelo"
       },
+      "criterionNote": "Regla de KYDON, sin revisión científica: la cámara solo compara puntos articulares. No es una decisión arbitral y puede ser demasiado permisiva.",
       "criterionTally": "{{criterion}}: alcanzada en {{yes}} de {{of}} rep.",
       "criterion": {
-        "ipf_squat_depth": "Profundidad según la regla de competición IPF"
+        "ipf_squat_depth": "Punto de la cadera por debajo del de la rodilla"
       },
       "unreviewed": "Regla sin revisar · vista previa",
       "say": {
@@ -5051,7 +5055,7 @@
         "count": "{{count}}",
         "target": "{{count}}. Objetivo alcanzado.",
         "criterion": {
-          "ipf_squat_depth": "{{count}}. Profundidad de competición no alcanzada."
+          "ipf_squat_depth": "{{count}}. El punto de la cadera no quedó por debajo del de la rodilla."
         }
       },
       "flip": "Cambiar de cámara",
@@ -5496,6 +5500,7 @@
       },
       "hints": "Indicaciones",
       "noHints": "Ninguna indicación en esta serie.",
+      "ruleNote": "Regla de KYDON, sin revisión científica: Si la grabación es demasiado incierta, KYDON no muestra ningún valor. Las indicaciones sobre el movimiento suelen aparecer solo tras dos repeticiones llamativas.",
       "notCounted": "No contadas: {{count}}",
       "maybePartial": "{{count}} repeticiones detectadas. {{maybe}} más posiblemente realizadas (recorrido pequeño). Añádelas con +1 si corresponden.",
       "history": "Sesiones anteriores",
@@ -5574,7 +5579,7 @@
     "boundsNote": "Si se deja vacío, rige el tope sin regla (±{{pct}} % del valor original). Los límites se guardan con el plan.",
     "min": "mín.",
     "max": "máx.",
-    "none": "No es posible ningún cambio: {{n}} posiciones están en su límite, {{open}} no tienen rango en su regla.",
+    "none": "No es posible ningún cambio. En el límite: {{n}} (sin ajuste propio, hacia arriba, como máximo un 30 % sobre el plan original; en «Límites propios por posición» puedes permitir más). Sin rango en la regla: {{open}}.",
     "preview": "{{n}} cambios; {{limit}} posiciones se mantienen porque están en su límite.",
     "bound": {
       "rule": "rango de la regla «{{rule}}» {{min}}–{{max}}, sin revisar",
@@ -6849,7 +6854,8 @@
       "same_as_previous": "Con dos mediciones es lo mismo que la última medición.",
       "too_few": "Para eso hacen falta tres mediciones en días distintos.",
       "no_sport": "Falta tu deporte en el perfil.",
-      "no_organisation": "Para este test no hay requisitos de ninguna organización guardados."
+      "no_organisation": "Para este test no hay requisitos de ninguna organización guardados.",
+      "needs_five": "A partir de la quinta medición: comparación con la media de las cuatro anteriores."
     },
     "otherNote": "Esto muestra dónde estás frente a este grupo. No dice nada sobre tu propia evolución."
   },

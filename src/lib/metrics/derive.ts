@@ -1,5 +1,6 @@
 import type { TestDefinition } from '@/data/testCatalog'
 import type { DeriveContext } from '@/data/testDerive'
+import { isMetricShown } from '@/domain/retiredMetrics'
 import {
   estimateOneRepMax,
   relativeStrength,
@@ -84,7 +85,9 @@ export function deriveMetrics(
     if (ctx.bodyWeightKg) put('relative_strength_bw', relativeStrength(oneRm, ctx.bodyWeightKg))
     // Sinclair gilt für das olympische Gewichtheben (IWF) — nicht für
     // Kniebeuge, Bankdrücken oder Kreuzheben. Nur wo der Katalog ihn ausweist.
+    // Zurzeit abgeschaltet (domain/retiredMetrics.ts).
     if (
+      isMetricShown('sinclair_points') &&
       test.derivedMetrics.includes('sinclair_points') &&
       ctx.bodyWeightKg &&
       (ctx.sex === 'male' || ctx.sex === 'female')

@@ -4,8 +4,7 @@ import type { ReferenceComparison } from '@/data/references'
 import { testTrend, type Tendency, type Trend } from '@/domain/analytics'
 import {
   changeReport, comparisonWindow, COMPARISON_WINDOW, earlierComparable, judgeAgainst, MIN_POINTS_FOR_VERDICT, readingStep,
-  type ChangeJudgement, type ComparisonBase, type ErrorBasis, type NoVerdictReason,
-} from '@/domain/change'
+  type ChangeJudgement, type ComparisonBase, type ErrorBasis, type NoVerdictReason } from '@/domain/change'
 import { selectForResult, subjectOf, type Candidate, type RatingContext, type RatingGap, type RatingLevel } from '@/domain/referenceSelection'
 import { EMPTY_MAX_AGE, resolveMaxAge, type MaxAgeSettings } from '@/domain/testMaxAge'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -37,6 +36,8 @@ export type UnavailableReason =
   | 'same_as_previous'
   /** Ein Verlauf braucht drei Messungen an verschiedenen Tagen. */
   | 'too_few'
+  /** Das Mittel der vier vorherigen gibt es ab der fünften Messung. */
+  | 'needs_five'
   /** Keine passende Referenz; der genaue Grund steht in `gap`. */
   | 'no_reference'
   | 'no_sport'
@@ -236,7 +237,7 @@ export function assessPerformance(results: StoredResult[], result: StoredResult,
     return [
       earlier.length ? own('previous', [earlier[earlier.length - 1]]) : empty('previous', true, 'first'),
       many ? own('baseline', [earlier[0]]) : empty('baseline', true, missing),
-      many ? own('average', window) : empty('average', true, missing),
+      earlier.length >= COMPARISON_WINDOW ? own('average', window) : empty('average', true, many ? 'needs_five' : missing),
       // Der beste von mehreren Werten liegt fast immer über dem üblichen Niveau: ein Urteil dagegen wäre schief.
       best ? own('best', [best], false) : empty('best', true, 'first'),
       trending

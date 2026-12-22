@@ -430,7 +430,7 @@
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Fuerza relativa",
-    "sinclair_points": "Puntos Sinclair",
+    "sinclair_points": "Estimación Sinclair (un solo levantamiento, factores 2021–2024)",
     "avg_pace_s_per_500m": "Ritmo por 500 m",
     "avg_power_w": "Potencia media",
     "watts_per_kg": "Vatios por kg",
@@ -546,7 +546,8 @@
     "splitConflict": "El tiempo no coincide con los parciales. Introduce solo una de las dos cosas",
     "splitRunUp": "Con tiempos parciales la carrera previa es de 20 m desde parado. Ajusta ese dato",
     "carryMismatch": "La carga o la distancia no coincide con 2 × 18 kg y 4 × 22,86 m (91 m). Así no hay comparación.",
-    "rsiMismatch": "El índice no coincide con la altura del salto y el tiempo de contacto. Es la altura en metros dividida por el tiempo de contacto en segundos. Así no hay comparación."
+    "rsiMismatch": "El índice no coincide con la altura del salto y el tiempo de contacto. Es la altura en metros dividida por el tiempo de contacto en segundos. Así no hay comparación.",
+    "flightPerJump": "No es posible más de 1 s de vuelo por salto. Revisa el número de saltos y el tiempo de vuelo."
   },
   "attempts": {
     "title": "Intentos",
@@ -571,7 +572,8 @@
       "line_missed": "No válido: línea no alcanzada",
       "equipment": "No válido: equipo",
       "other": "No válido: otro motivo"
-    }
+    },
+    "hintSides": "Cada fila es un intento por lado (intento 1, 2, 3). Cuenta el mejor o la media de cada lado y se conservan todos los intentos. Si solo un lado no es válido, deja su campo vacío."
   },
   "quality": {
     "status": {

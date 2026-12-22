@@ -3,7 +3,6 @@ import { openDemo, openGuest } from './helpers'
 
 /** Abweichungen aus docs/sprint/MATHEMATIK-PRUEFUNG.md, so wie sie auf dem Bildschirm erscheinen. */
 test('M-A04: 25 Klimmzüge sind ein Ergebnis und keine 1RM-Schätzung', async ({ page }) => {
-  test.fail(true, 'Mangel M-A04: jede Wiederholungszahl über 10 gilt als geschätztes 1RM (dataQuality.ts)')
   await openGuest(page)
   await page.goto('/tests/pull_up_max_reps', { waitUntil: 'domcontentloaded' })
   const form = page.locator('#ergebnis-erfassen')

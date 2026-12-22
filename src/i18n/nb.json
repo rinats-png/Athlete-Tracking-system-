@@ -430,7 +430,7 @@
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Relativ styrke",
-    "sinclair_points": "Sinclair-poeng",
+    "sinclair_points": "Sinclair-estimat (enkeltløft, faktorer 2021–2024)",
     "avg_pace_s_per_500m": "Fart per 500 m",
     "avg_power_w": "Snitteffekt",
     "watts_per_kg": "Watt per kg",
@@ -546,7 +546,8 @@
     "splitConflict": "Tiden stemmer ikke med mellomtidene. Legg bare inn det ene",
     "splitRunUp": "Med mellomtider er tilløpet 20 m fra stående. Endre oppgitt tilløp",
     "carryMismatch": "Vekten eller distansen stemmer ikke med 2 × 18 kg og 4 × 22,86 m (91 m). Slik blir det ingen sammenligning.",
-    "rsiMismatch": "Indeksen stemmer ikke med hopphøyde og kontakttid. Den er høyde i meter delt på kontakttid i sekunder. Slik blir det ingen sammenligning."
+    "rsiMismatch": "Indeksen stemmer ikke med hopphøyde og kontakttid. Den er høyde i meter delt på kontakttid i sekunder. Slik blir det ingen sammenligning.",
+    "flightPerJump": "Mer enn 1 s svevetid per hopp er ikke mulig. Sjekk antall hopp og svevetid."
   },
   "attempts": {
     "title": "Forsøk",
@@ -571,7 +572,8 @@
       "line_missed": "Ugyldig: linje ikke nådd",
       "equipment": "Ugyldig: utstyr",
       "other": "Ugyldig: annen årsak"
-    }
+    },
+    "hintSides": "Hver rad er ett forsøk per side (forsøk 1, 2, 3). For hver side teller det beste eller gjennomsnittet, og alle forsøk beholdes. Er bare den ene siden ugyldig, la feltet stå tomt."
   },
   "quality": {
     "status": {

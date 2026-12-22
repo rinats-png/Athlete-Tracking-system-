@@ -70,7 +70,10 @@ export function assessQuality(result: StoredResult, person?: QualityPerson): Qua
   }
 
   const reps = result.values.reps
-  if (reps != null && reps > 10) {
+  // Nur wo aus Last und Wiederholungen auf ein Maximum geschlossen wird; bei
+  // Klimmzügen oder Burpees sind die Wiederholungen das Ergebnis selbst.
+  const loaded = result.values.loadKg != null || result.values.addedLoadKg != null
+  if (reps != null && reps > 10 && loaded && getTest(result.testSlug)?.primaryMetric !== 'reps') {
     reasons.push('quality.estimatedFromManyReps')
     status = 'questionable'
   }

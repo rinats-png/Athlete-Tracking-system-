@@ -8,7 +8,7 @@ import { dominantStage, setupFix, startPerspective, stepPerspective, type Perspe
 import type { FrameView } from '@/domain/motionModels/signals'
 import { comparableView, fromCounterSummary, poseModelId, toPastSets, type MotionSetSummaryV1 } from '@/domain/motionRecord'
 import { newId } from '@/lib/store/localStore'
-import { isDegreeMeasure, type BodyPoint, type CameraExercise } from '@/data/cameraExercises'
+import { IPF_SQUAT_DEPTH, isDegreeMeasure, type BodyPoint, type CameraExercise } from '@/data/cameraExercises'
 import { planMode } from '@/domain/planMode'
 import { setStrain } from '@/domain/feedback'
 import { assessTempo, tempoBandsFor } from '@/domain/repTempo'
@@ -718,7 +718,7 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
         </div>
       )}
 
-      {stage === 'summary' && summary && <SetFeedbackSummary summary={summary.s} name={name} count={summary.n} onDone={() => onSet(summary.n, summary.motion)} />}
+      {stage === 'summary' && summary && <SetFeedbackSummary summary={summary.s} name={name} count={summary.n} criterionNote={criteria.some((c) => c.id === IPF_SQUAT_DEPTH.id)} onDone={() => onSet(summary.n, summary.motion)} />}
       {stage === 'counting' && (
         <>
           <CameraFeedback ref={feedback} rule={rule} reps={reps} counter={counter} loss={loss} mode={mode} criteria={criteria} weightKg={weightKg} />
@@ -761,6 +761,10 @@ export default function CameraCounter({ rule, name, target, onSet, onClose, tele
                   {c.unreviewed && <span className="ml-1.5 text-[var(--warning)]">{t('workout.camera.unreviewed')}</span>}
                 </p>
               ))}
+              {/* Die Näherung über Gelenkpunkte ist von KYDON, kein Regelurteil. */}
+              {criterionLines.some((c) => c.id === IPF_SQUAT_DEPTH.id) && (
+                <p className="mt-0.5 text-[12px] text-ink-secondary" data-testid="camera-criterion-note">{t('workout.camera.criterionNote')}</p>
+              )}
             </div>
             <div className="mt-3 grid grid-cols-[1fr_1.4fr] gap-2.5">
               <div className="grid grid-cols-2 gap-1.5">

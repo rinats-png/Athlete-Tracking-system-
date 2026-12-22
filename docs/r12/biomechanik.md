@@ -95,9 +95,13 @@ repFeatures.current.push(...done.features)                       // → R12.8 (r
   gleichen `u` ist das 1,96 · √2 · σ = `DETECTION_FACTOR`. Grundlage Hopkins 2000.
 
 Annahmen dieses Pakets (ungeprüft, Stufe 3, keine Referenzwerte): Schulterbreite/Rumpf in reiner Frontansicht 0,6
-(für die Seitenansicht, ψ eher überschätzt) bzw. 0,8 (für die Frontansicht); Vor-/Rückweg der Hüfte bis 0,3
+(für die Seitenansicht, ψ eher überschätzt) bzw. 1,06 (für die Frontansicht; eigene Setzung, oberes Ende der Spanne
+0,73–1,06 der künstlichen Körper, echte Aufnahmen können darüber liegen); Vor-/Rückweg der Hüfte bis 0,3
 Rumpflängen; Oberschenkel mindestens 50 % seiner Länge im Bild für den Projektionswinkel; Mindestweg der Frontzählung
 25 % Rumpflänge. Mit einer Frontkalibrierung ersetzt die eigene Schulterbreite die Annahme.
+Der Seitenvergleich am Ellbogen (`elbow_flex_turn_lr`, `elbow_flex_diff`) ist bei Klimmzug, Latzug und
+Schulterdrücken nur im Prüfmodus sichtbar: Liegen die Arme nicht in der Bildebene, deckt u die Drehung nicht ab, auch nicht mit
+Frontkalibrierung (ohne gemessene Abweichungszahl).
 
 ## 4 Übungen → Merkmale (15 vorrangige Übungen)
 
