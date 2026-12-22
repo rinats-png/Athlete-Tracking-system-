@@ -272,9 +272,21 @@ test('«Satz hinzufügen» in einem Aufwärmteil: nach einem von Hand gestellten
   await page.goto('/plan/frei/neu')
   await page.getByTestId('free-search').fill('goblet')
   await page.getByTestId('free-add-EX_KB_082_GOBLET_SQUAT').click()
-  await page.getByTestId('free-warmup-add').click()
   await page.getByTestId('free-build-start').click()
   await page.getByTestId('setlog-stage-close').click()
+  // Den Teil zum Aufwärmteil machen. Der Knopf «Aufwärmen dazu» steht nur in der Vorschau (Regel 11),
+  // ein gespeicherter Zwischenstand mit Aufwärmteil gilt aber in jedem Bau.
+  await page.getByTestId('setlog-0-0-reps').fill('8')
+  await page.waitForFunction(() => !!JSON.parse(localStorage.getItem('kydon.workout.active.v1') ?? '{}').data?.logger?.rows)
+  // Erst weg vom Training, damit es den geänderten Stand nicht überschreibt.
+  await page.goto('/plan')
+  await page.evaluate(() => {
+    const w = JSON.parse(localStorage.getItem('kydon.workout.active.v1')!)
+    w.data.warmParts = [0]
+    w.data.logger.rows[0] = [{ ...w.data.logger.rows[0][0], kind: 'warmup' }]
+    localStorage.setItem('kydon.workout.active.v1', JSON.stringify(w))
+  })
+  await page.goto('/plan/frei')
   const last = () => page.evaluate(() => (JSON.parse(localStorage.getItem('kydon.workout.active.v1')!).data.logger.rows[0] as { kind?: string }[]).map((r) => r.kind ?? 'work'))
   // Nach einem Aufwärmsatz kommt ein Aufwärmsatz.
   await page.getByTestId('setlog-add-0').click()
