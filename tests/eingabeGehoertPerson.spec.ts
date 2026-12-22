@@ -1,11 +1,11 @@
 import { expect, test, type Page } from '@playwright/test'
 import { openGuest } from './helpers'
 
-/** Befunde der Abnahme vom 22.12.2026: TE-1 (Einstieg erneut durchlaufen) und TE-3 (Peak Week beim Personenwechsel). Fiktive Daten. */
+/** Befunde der Abnahme vom 22.12.2026: TE-1 (Einstieg erneut durchlaufen), TE-2 (Labor- und Medikamentenformular) und TE-3 (Peak Week beim Personenwechsel). Fiktive Daten. */
 
 const bestand = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!))
 
-test('TE-3: ein begonnener Wettkampf landet nach dem Personenwechsel nicht bei der anderen Person', async ({ page }) => {
+async function zweiPersonen(page: Page) {
   await openGuest(page)
   await page.evaluate(() => {
     const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
@@ -15,6 +15,10 @@ test('TE-3: ein begonnener Wettkampf landet nach dem Personenwechsel nicht bei d
     store.athletes.push({ ...structuredClone(store.athletes[0]), id: 'zweite', name: 'Zweite Person', results: [], biometrics: [] })
     localStorage.setItem('kydon.data.v1', JSON.stringify(store))
   })
+}
+
+test('TE-3: ein begonnener Wettkampf landet nach dem Personenwechsel nicht bei der anderen Person', async ({ page }) => {
+  await zweiPersonen(page)
   await page.goto('/peakweek', { waitUntil: 'domcontentloaded' })
   await page.getByRole('button', { name: 'Neuer Wettkampf' }).click()
   await page.getByLabel('Name').fill('Herbstpokal')
@@ -63,4 +67,27 @@ test('TE-1: ein neu eingetragenes Gewicht zählt für heute und behält Körperf
   await mitMessungen(page, [{ measuredOn: HEUTE(), bodyWeightKg: 80, bodyFatPercent: 15, restingHr: 52 }])
   await nochmalBisNachPerson(page, '81')
   expect(await messungen(page)).toEqual([[HEUTE(), 81, 15, 52]])
+})
+
+test('TE-2: Labor- und Medikamentenformular behalten Getipptes bei Änderungen im Bestand, nicht aber beim Personenwechsel', async ({ page }) => {
+  await zweiPersonen(page)
+  await page.goto('/gesundheit', { waitUntil: 'domcontentloaded' })
+  for (const c of ['lab', 'meds', 'cycle']) await page.getByTestId(`consent-${c}`).getByRole('button', { name: 'Einwilligen' }).click()
+  await page.getByTestId('lab-panel').getByRole('button', { name: 'Befund eintragen' }).click()
+  await page.getByTestId('meds-panel').getByRole('button').first().click()
+  const wert = page.getByTestId('lab-form').getByLabel('Wert', { exact: true })
+  const name = page.getByTestId('med-form').getByLabel('Name')
+  await wert.fill('48')
+  await name.fill('Eisen')
+  await page.getByTestId('cycle-panel').getByRole('group').first().getByRole('button').first().click()
+  await expect.poll(async () => (await bestand(page)).athletes[0].health.cycle.length).toBe(1)
+  await expect(wert).toHaveValue('48')
+  await expect(name).toHaveValue('Eisen')
+
+  await page.getByRole('button', { name: /Erste Person/ }).first().click()
+  await page.getByRole('option', { name: /Zweite Person/ }).click()
+  await expect(page.getByRole('button', { name: /Zweite Person/ }).first()).toBeVisible()
+  for (const c of ['lab', 'meds']) await page.getByTestId(`consent-${c}`).getByRole('button', { name: 'Einwilligen' }).click()
+  // Offene Formulare dürfen leer dastehen, nur nicht mit Angaben der ersten Person.
+  for (const feld of [wert, name]) if (await feld.count()) await expect(feld).toHaveValue('')
 })
