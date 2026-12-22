@@ -371,10 +371,10 @@ test.describe('Belastung', () => {
     expect(diaryAcuteChronic([...Array(20).keys()].map((i) => entry(add(TODAY, -i))), TODAY)).toBeNull()
   })
 
-  test('C-05 abweichend (bekannt, formeln #30): neues Tagebuch zeigt 2,00 bei gleichem Training', () => {
-    test.fail(true, 'Mangel M-C02: nicht abgedecktes 28-Tage-Fenster zählt als Last 0')
+  test('C-05 neues Tagebuch: kein Verhältnis, solange keine vier Wochen abgedeckt sind (formeln #30)', () => {
     const diary = [...Array(14).keys()].map((i) => loadEntry(add(TODAY, -i), 300))
-    near(diaryAcuteChronic(diary, TODAY), 1, 0.05)
+    expect(diaryAcuteChronic(diary, TODAY)).toBeNull()
+    near(diaryAcuteChronic([...Array(28).keys()].map((i) => loadEntry(add(TODAY, -i), 300)), TODAY), 1)
   })
 
   test('C-06 Wochengrenzen und Zeitumstellung (rollende Tage)', () => {
@@ -1160,7 +1160,6 @@ test.describe('Lauf', () => {
   })
 
   test('C-33 Mangel (bekannt, formeln #29): «Monotonie 0», wenn kein Wert berechenbar ist', () => {
-    test.fail(true, 'Mangel M-C08: fehlende Monotonie als 0 angezeigt')
     const { acts } = mkRuns(9, 60)
     const old = acts.filter((a) => jdn(TODAY) - jdn(a.day) > 10)
     old.push(act(TODAY, { sport: 'bike', movingS: 0 })) // letzte 7 Tage ohne Last

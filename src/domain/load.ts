@@ -1,5 +1,5 @@
 import type { StoredDiaryEntry } from '@/lib/store/localStore'
-import { dayLoad, localDay, toDay } from '@/domain/diary'
+import { dayLoad, localDay, toDay, isRpeMissing } from '@/domain/diary'
 import { buildMetric, type DerivedMetric } from '@/domain/metricContract'
 
 /**
@@ -107,7 +107,8 @@ export function loadSummary(diary: StoredDiaryEntry[], today: string = localDay(
   const dayLoads: number[] = []
   for (let i = 0; i < 7; i++) {
     const e = byDay.get(shift(today, -i))
-    if (e) dayLoads.push(dayLoad(e))
+    // Eine Einheit ohne RPE macht die Tageslast unbekannt, nicht null.
+    if (e && !e.sessions.some(isRpeMissing)) dayLoads.push(dayLoad(e))
   }
   let monotonyValue: number | null = null
   if (dayLoads.length >= 5) {

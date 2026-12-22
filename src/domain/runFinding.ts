@@ -119,7 +119,7 @@ export function findInsights(m: RunMetrics): Insight[] {
     out.push({ key: 'progress', value: { type: 'number', n: v, digits: 1 }, unit: 'vdot', params: { vdot: v, days: age }, basis: age <= 90 ? 'evidenced' : 'hint' })
   }
   if (m.acuteChronic != null) {
-    out.push({ key: 'risk', value: { type: 'number', n: Math.round(m.acuteChronic * 100) / 100, digits: 2 }, params: { ac: Math.round(m.acuteChronic * 100) / 100, mono: m.monotony != null ? Math.round(m.monotony * 10) / 10 : 0 }, basis: 'hint' })
+    out.push({ key: 'risk', value: { type: 'number', n: Math.round(m.acuteChronic * 100) / 100, digits: 2 }, params: { ac: Math.round(m.acuteChronic * 100) / 100, ...(m.monotony != null ? { mono: Math.round(m.monotony * 10) / 10 } : {}) }, basis: 'hint' })
   }
   if (m.predictions) {
     const p = m.predictions.list.find((x) => x.key === 'half')!
