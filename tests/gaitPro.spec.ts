@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { readFileSync } from 'node:fs'
 import { analyzeGait, gaitEntry, gaitReport, GAIT_ANALYSIS_VERSION, type GaitErrorBand } from '../src/domain/gait'
 import { analyzeFrontal } from '../src/domain/gaitFrontal'
 import { gaitKinematics, interiorAngle, jointFlexion, kinematicsInput, periodicRange, pooledPeriodicRange, segmentAngle, stepTiming, uprightAngle } from '../src/domain/gaitKinematics'
@@ -128,6 +129,45 @@ test.describe('Laufanalyse: außerhalb des nachgebildeten Bereichs kein Band (Sc
     // an der Grenze selbst wird noch gerechnet
     const edge = await errorBandForVideo(60, 0.01, { ...opts, conditions: { dropShare: 0.6, lowVisShare: 0.6, jitter: 0.45 } })
     expect(Number.isFinite(edge.noisePx)).toBe(true)
+  })
+})
+
+test.describe('Laufanalyse: schräge Kamera von vorn (Schwellen nr 47)', () => {
+  const frontal = () => {
+    const d = syntheticRunner({ frameRate: 60, noisePx: 3, seed: 7, yaw: -90, treadmill: true, pelvicDrop: 4 })
+    const f = analyzeFrontal(d.t, d.frames)
+    if (!f.ok) throw new Error(f.reason)
+    const band = { frameRate: 60, noisePx: 1, runs: 0, found: 0, cadence95: 0.7, stepAsym95: 3, stepSd95Ms: 20, pelvic95: 0.7, conditions: { dropShare: 0, jitter: 0, lowVisShare: 0 } }
+    return { view: 'front' as const, fps: f.effectiveFrameRate, seekTiming: false, frontal: { analysis: f, band } }
+  }
+
+  test('Anteil für die Vergrößerung: 0,9/0,65 − 1 (breite Schultern), nicht nur 19 %', () => {
+    expect(FRONTAL_PERSPECTIVE_SHARE).toBeCloseTo(0.9 / 0.65 - 1, 12)
+  })
+
+  test('selbst gewählt «von vorn», aber Schultern unter 0,65 Rumpflängen: kein Beckenwert', () => {
+    const low = gaitProfile({ ...frontal(), hipRatio: 0.4, shoulderRatio: 0.64 }).metrics.pelvicObliquity
+    expect(low).toEqual({ shown: false, reason: 'view', unit: 'deg' })
+    for (const shoulderRatio of [0.65, 0.8, NaN, undefined]) {
+      expect(gaitProfile({ ...frontal(), hipRatio: 0.4, shoulderRatio }).metrics.pelvicObliquity.shown, String(shoulderRatio)).toBe(true)
+    }
+  })
+
+  test('der Bildschirm gibt das Schulterverhältnis mit', () => {
+    const src = readFileSync('src/features/motion/RunAnalysisScreen.tsx', 'utf8')
+    const calls = src.split('\n').filter((l) => l.includes('gaitProfile({'))
+    expect(calls).toHaveLength(2)
+    for (const l of calls) expect(l).toContain('shoulderRatio: ev.detected.shoulderRatio')
+  })
+
+  test('der Text nennt die eigene Regel mit 39 % in allen 8 Sprachen', () => {
+    for (const lang of ['de', 'en', 'es', 'fr', 'nl', 'sv', 'da', 'nb']) {
+      const sub = JSON.parse(readFileSync(`src/i18n/${lang}.extra.json`, 'utf8')).gait.pelvic.sub as string
+      expect(sub, lang).toContain('KYDON')
+      expect(sub, lang).toContain('39 %')
+      expect(sub, lang).not.toContain('19 %')
+      expect(sub, lang).toContain('{{n}}')
+    }
   })
 })
 

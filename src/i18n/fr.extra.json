@@ -2650,7 +2650,7 @@
     },
     "pelvic": {
       "title": "Obliquité du bassin, amplitude",
-      "sub": "angle dans l'image de la ligne des hanches, mouvement moyen sur {{n}} foulées ; une caméra en biais l'agrandit jusqu'à 19 % – inclus dans l'erreur"
+      "sub": "Angle à l’image de la ligne des hanches, mouvement moyen sur {{n}} foulées. Règle KYDON, non vérifiée scientifiquement : une caméra placée de biais donne un angle trop grand. Nous prévoyons pour cela jusqu’à 39 % d’erreur."
     },
     "sections": {
       "title": "Début et fin de la vidéo",

@@ -2650,7 +2650,7 @@
     },
     "pelvic": {
       "title": "Bekkenscheefstand, bereik",
-      "sub": "beeldhoek van de heuplijn, gemiddelde beweging over {{n}} schreden; een schuine camera vergroot hem tot 19 % – in de fout opgenomen"
+      "sub": "Beeldhoek van de heuplijn, gemiddelde beweging over {{n}} schreden. KYDON-regel, niet wetenschappelijk getoetst: Een schuine camera maakt de hoek te groot. Daarvoor rekenen we met een fout tot 39 %."
     },
     "sections": {
       "title": "Begin en einde van de video",

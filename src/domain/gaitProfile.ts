@@ -26,9 +26,10 @@
  *   - Seitenunterschied der WINKEL nicht aus der Seitenansicht: das
  *     kamerafernere Bein ist großteils verdeckt; Winkel nur vom kameranahen
  *     Bein, ein Seitenvergleich der Winkel wird gar nicht angeboten.
- *   - Becken von vorn: Bildwinkel; die Ansichtserkennung lässt bis etwa 33°
- *     Drehung aus der Frontalebene zu, das vergrößert den Winkel bis
- *     1/cos 33° ≈ 1,19-fach — als Anteil 0,19 des Werts ins Band.
+ *   - Becken von vorn: Bildwinkel; eine Drehung aus der Frontalebene vergrößert
+ *     ihn. Ins Band geht der Anteil 0,9/0,65 − 1 des Werts
+ *     (`FRONTAL_PERSPECTIVE_SHARE`, eigene Setzung). 33° Drehung (Anteil 0,19)
+ *     gälten nur bei Schulter/Rumpf 0,78.
  *
  * Rein: kein React, kein Netz, kein Speicher.
  */
@@ -37,7 +38,7 @@ import type { FrontalAnalysis } from './gaitFrontal'
 import { CYCLE_METRICS, stepTiming, type CycleCurveKey, type CycleMetric, type Kinematics, type StepTiming } from './gaitKinematics'
 import { mean, std } from './gaitSignals'
 import type { FrontalErrorBand } from './gaitSynthetic'
-import type { CameraView } from './gaitView'
+import { FRONTAL_SHOULDER_RATIO, type CameraView } from './gaitView'
 import { studentT975 } from './studentT'
 
 export type ProMetric =
@@ -84,8 +85,13 @@ export const MIN_FPS_EVENT_ANGLE = 60
 export const MIN_FPS_CYCLE = 25
 export const MIN_CYCLES = 3
 export const MIN_STEP_INTERVALS = 8
-/** Anteil, um den ein Bildwinkel von vorn bei der zugelassenen Drehung zu groß sein kann (1/cos 33° − 1). */
-export const FRONTAL_PERSPECTIVE_SHARE = 1 / Math.cos((33 * Math.PI) / 180) - 1
+/**
+ * Anteil, um den ein Bildwinkel von vorn bei der zugelassenen Drehung zu groß
+ * sein kann. Eigene Setzung: Schulterbreite/Rumpflänge bis 0,9; ab 0,65
+ * ({@link FRONTAL_SHOULDER_RATIO}) im Bild gilt die Ansicht als frontal, die
+ * Vergrößerung ist dann höchstens 0,9/0,65 − 1. Nicht an Posenpunkten geprüft.
+ */
+export const FRONTAL_PERSPECTIVE_SHARE = 0.9 / FRONTAL_SHOULDER_RATIO - 1
 
 export const METRIC_REQUIREMENTS: Record<ProMetric, MetricRequirement> = {
   cadence: { views: ALL, minFps: 0, realTime: false, unit: 'spm' },
@@ -160,6 +166,8 @@ export interface ProfileInput {
   speedMs?: number | null
   /** Hüftabstand / Rumpflänge aus der Ansichtserkennung: harte Grenze auch bei vom Nutzer gewählter Perspektive */
   hipRatio?: number
+  /** Schulterabstand / Rumpflänge ebenda: unter {@link FRONTAL_SHOULDER_RATIO} kein Beckenwert, auch wenn «von vorn» gewählt ist */
+  shoulderRatio?: number
   side?: { analysis: Extract<GaitAnalysis, { ok: true }>; report: GaitReport; band: GaitErrorBand; kin: Kinematics | null }
   frontal?: { analysis: FrontalAnalysis; band: FrontalErrorBand }
 }
@@ -277,8 +285,10 @@ export function gaitProfile(input: ProfileInput): GaitProfile {
       metrics.stepLength = on('stepLength', value, (value * f.band.cadence95) / a.cadence.value, 0)
     }
     // Von der Seite gesehen (Hüften fast übereinander) gibt es keine Hüftlinie,
-    // auch wenn «von vorn» gewählt ist
-    if (input.hipRatio != null && input.hipRatio <= GAIT_MAX_OBLIQUE) metrics.pelvicObliquity = off('view', 'pelvicObliquity')
+    // auch wenn «von vorn» gewählt ist. Schmale Schultern im Bild heißen
+    // schräg: dann wäre die Vergrößerung des Winkels nach oben offen.
+    const turned = input.shoulderRatio != null && input.shoulderRatio < FRONTAL_SHOULDER_RATIO
+    if (turned || (input.hipRatio != null && input.hipRatio <= GAIT_MAX_OBLIQUE)) metrics.pelvicObliquity = off('view', 'pelvicObliquity')
     else if (!gateMetric('pelvicObliquity', view, fps, seekTiming, fileFps)) {
       const pr = a.pelvicRange
       metrics.pelvicObliquity =

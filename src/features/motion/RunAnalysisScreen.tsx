@@ -239,14 +239,14 @@ export function RunAnalysisScreen() {
     const warnings: GaitReport['warnings'] = []
     if (ev.side) {
       const report = gaitReport(ev.side.analysis, ev.side.band, { speedMs, seekTiming, droppedShare: ev.timebase.missingShare, interrupted: ev.poses.interrupted })
-      const profile = gaitProfile({ view: ev.view, fps: ev.timebase.effectiveFps, seekTiming, speedMs, hipRatio: ev.detected.hipRatio, side: { ...ev.side, report } })
+      const profile = gaitProfile({ view: ev.view, fps: ev.timebase.effectiveFps, seekTiming, speedMs, hipRatio: ev.detected.hipRatio, shoulderRatio: ev.detected.shoulderRatio, side: { ...ev.side, report } })
       return { report, profile }
     }
     if (ev.frontal) {
       if (ev.poses.interrupted) warnings.push('interrupted')
       if (seekTiming) warnings.push('seek_timing')
       if (ev.timebase.missingShare > 0.05) warnings.push('dropped_frames')
-      const profile = gaitProfile({ view: ev.view, fps: ev.timebase.effectiveFps, seekTiming, speedMs, hipRatio: ev.detected.hipRatio, frontal: ev.frontal })
+      const profile = gaitProfile({ view: ev.view, fps: ev.timebase.effectiveFps, seekTiming, speedMs, hipRatio: ev.detected.hipRatio, shoulderRatio: ev.detected.shoulderRatio, frontal: ev.frontal })
       return { report: frontalReport(ev.frontal.analysis, profile, warnings), profile }
     }
     return null

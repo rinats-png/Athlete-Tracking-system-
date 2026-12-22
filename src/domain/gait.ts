@@ -1074,7 +1074,9 @@ export const GAIT_ANALYSIS_VERSION = '1.2.0'
 // Band je Durchlauf als Rangschranke aus 24 Durchläufen statt Perzentil aus 8
 // (`bound95` in gaitSynthetic.ts) — Bänder werden dadurch breiter.
 // 1.2.0: Außerhalb des nachgebildeten Bereichs (Rauschen über 25 px, ohne
-// Rauschwert, zu viele Störungen) kein Band und damit kein Wert.
+// Rauschwert, zu viele Störungen) kein Band und damit kein Wert; Band der
+// Beckenbewegung von vorn breiter (Anteil 0,9/0,65 − 1 statt 1/cos 33° − 1),
+// bei schmalem Schulterbild kein Beckenwert.
 
 export type GaitEntry = Extract<StoredMotionEntry, { kind: 'gait' }>
 

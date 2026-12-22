@@ -2650,7 +2650,7 @@
     },
     "pelvic": {
       "title": "Bækkenskævhed, udsving",
-      "sub": "billedvinkel af hoftelinjen, gennemsnitlig bevægelse over {{n}} dobbeltskridt; et skråt kamera forstørrer den op til 19 % – med i fejlen"
+      "sub": "Hoftelinjens billedvinkel, gennemsnitlig bevægelse over {{n}} dobbeltskridt. KYDON-regel, ikke videnskabeligt afprøvet: Et skråt kamera gør vinklen for stor. Derfor regner vi med op til 39 % fejl."
     },
     "sections": {
       "title": "Start og slut i videoen",
