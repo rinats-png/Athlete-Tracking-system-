@@ -17,7 +17,7 @@ const theme = () => readFileSync(new URL('../src/styles/theme.css', import.meta.
 test.describe('Farbwelt der Marke 17B', () => {
   test('Markengrün, helle Gründe und dunkelgrüne Fassung stehen im System', () => {
     const css = theme()
-    for (const hex of ['#16A34A', '#F4F4EF', '#212A25', '#B8F694', '#15603A', '#153D30', '#101813', '#F1F4EF']) {
+    for (const hex of ['#16A34A', '#F4F4EF', '#212A25', '#B8F694', '#176A45', '#153D30', '#101813', '#F1F4EF']) {
       expect(css, `${hex} fehlt`).toContain(hex)
     }
   })
@@ -219,24 +219,20 @@ async function floatingNav(page: import('@playwright/test').Page) {
 }
 
 test.describe('Schwebende Navigation', () => {
-  test('Dock nach Vorlage: Übersicht, Messen, Plus, Leistungsprofil, Entwickeln — Plus in der Mitte, aktiver Eintrag markiert, Antippen wechselt', async ({ page }) => {
+  test('Leiste nach Vorlage 17B: Übersicht, Messen, Leistungsprofil, Entwickeln — aktiver Eintrag markiert, Antippen wechselt', async ({ page }) => {
     await openDemo(page)
     const nav = await floatingNav(page)
     test.skip(nav == null, 'ab lg trägt die Kopfzeile die Navigation')
 
     const buttons = nav!.getByRole('button')
-    await expect(buttons).toHaveCount(5)
+    await expect(buttons).toHaveCount(4)
     const plan = ['preview', 'on'].includes(process.env.VITE_TRAINING_PLAN ?? '')
     const names = await buttons.evaluateAll((els) => els.map((el) => (el.getAttribute('aria-label') ?? el.textContent ?? '').replace(/\u00ad/g, '')))
-    expect(names).toEqual(['Übersicht', 'Messen', 'Schnellaktionen öffnen', 'Leistungsprofil', plan ? 'Entwickeln' : 'Profil'])
+    expect(names).toEqual(['Übersicht', 'Messen', 'Leistungsprofil', plan ? 'Entwickeln' : 'Profil'])
     // Treffflächen mindestens 44 px und überlappungsfrei.
     const boxes = await buttons.evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return [r.left, r.right, r.width, r.height] }))
     for (const [, , w, h] of boxes) expect(Math.min(w, h)).toBeGreaterThanOrEqual(43.5)
     for (let i = 1; i < boxes.length; i++) expect(boxes[i][0] + 0.5).toBeGreaterThanOrEqual(boxes[i - 1][1])
-    // Plus in der Mitte des Docks.
-    const dock = (await page.getByTestId('nav-dock').boundingBox())!
-    const mid = (boxes[2][0] + boxes[2][1]) / 2
-    expect(Math.abs(mid - (dock.x + dock.width / 2)), 'Plus sitzt mittig').toBeLessThan(6)
 
     await expect(nav!.getByRole('button', { name: 'Übersicht' })).toHaveAttribute('aria-current', 'page')
     await profileEntry(page).click()
@@ -302,21 +298,30 @@ test.describe('Action Orb', () => {
     await expect(page.getByRole('button', { name: 'Test durchführen' })).toBeHidden()
   })
 
-  test('er sitzt in der Mitte des Docks, innerhalb der Leiste', async ({ page }) => {
+  test('er sitzt auf jeder Breite in der Kopfzeile, der Fächer bleibt im Bild', async ({ page }) => {
     await openDemo(page)
-    const nav = await floatingNav(page)
-    test.skip(nav == null, 'ab lg sitzt er in der Kopfzeile')
-    const orbBox = (await page.getByRole('button', { name: 'Schnellaktionen öffnen' }).boundingBox())!
-    const dock = (await page.getByTestId('nav-dock').boundingBox())!
-    expect(orbBox.y).toBeGreaterThanOrEqual(dock.y - 1)
-    expect(orbBox.y + orbBox.height).toBeLessThanOrEqual(dock.y + dock.height + 1)
-    expect(Math.abs(orbBox.x + orbBox.width / 2 - (dock.x + dock.width / 2))).toBeLessThan(6)
+    const header = page.getByRole('banner')
+    const orb = header.getByRole('button', { name: 'Schnellaktionen öffnen' })
+    await expect(page.getByRole('button', { name: 'Schnellaktionen öffnen' })).toHaveCount(1)
+    const width = page.viewportSize()!.width
+    for (const w of [320, width]) {
+      await page.setViewportSize({ width: w, height: 800 })
+      const box = (await orb.boundingBox())!
+      expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(43.5)
+      await orb.click()
+      for (const item of await header.locator('[data-testid^="orb-"]').all()) {
+        const b = (await item.boundingBox())!
+        expect(b.x, `${w}px links`).toBeGreaterThanOrEqual(0)
+        expect(b.x + b.width, `${w}px rechts`).toBeLessThanOrEqual(w)
+      }
+      await page.keyboard.press('Escape')
+    }
   })
 
-  test('er überdeckt keinen Inhalt der Seite, auch nicht beim Scrollen', async ({ page }) => {
+  test('die Leiste überdeckt keinen Inhalt der Seite, auch nicht beim Scrollen', async ({ page }) => {
     await openDemo(page)
     const nav = await floatingNav(page)
-    test.skip(nav == null, 'ab lg sitzt er in der Kopfzeile, ausserhalb des Inhalts')
+    test.skip(nav == null, 'ab lg trägt die Kopfzeile die Navigation')
     await page.goto('/suche?q=kraft', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('search-screen')).toBeVisible()
     // Das Dock ist deckendes Glas: was darunter durchläuft, stört die Symbole nicht.
@@ -415,7 +420,7 @@ test('Leiste: jeder Eintrag führt auf seine eigene Adresse, für Athlet und Tra
     const items = dockItemsFor(role)
     for (const item of items) expect(pathForNavKey(item.key), `${role} ${item.key}`).toBe(item.path)
     expect(new Set(items.map((i) => i.path)).size, `${role}: keine Adresse doppelt`).toBe(items.length)
-    expect(items).toHaveLength(4)
+    expect(items).toHaveLength(role === 'coach' ? 5 : 4)
     expect(items.at(-1)!.path, 'Profil rechts, mit Zugang zu Mehr').toBe('/profil')
     expect(items.at(-1)!.alsoMatches).toContain('/mehr')
   }
