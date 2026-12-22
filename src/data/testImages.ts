@@ -25,6 +25,8 @@ export const TEST_IMAGE_NUMBER: Record<string, number> = {
   punch_test_180s: 20,
   judogi_chin_up_reps: 2,
   judogi_chin_up_hold: 3,
+  // Dieselbe Haltung: Anzug über der Stange, Ellenbogen gebeugt, Füsse frei.
+  gi_grip_hang: 3,
   chin_up_max_reps: 30,
   mcgill_flexor_endurance: 13,
   side_plank_endurance: 14,
@@ -184,7 +186,6 @@ export const SLUG_IMAGE_KEYS: ReadonlySet<string> = new Set([
   'fat_mass_percent',
   'fatigue_circuit_4x30s',
   'fran',
-  'gi_grip_hang',
   'grace',
   'grappling_circuit_5min',
   'grip_hang_time',
