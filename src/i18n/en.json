@@ -206,7 +206,8 @@
     "attachToOpen": "Count towards the open session \"{{title}}\". Unchecked, the result stays a single test and the session stays open.",
     "phaseSet": "Set {{n}} of {{of}}",
     "phaseRest": "Rest",
-    "splitTime": "Timed zone from the split times: {{time}} s"
+    "splitTime": "Timed zone from the split times: {{time}} s",
+    "splitHint": "Enter either the time for the timed zone or both split times of a 40 m sprint."
   },
   "history": {
     "title": "History",

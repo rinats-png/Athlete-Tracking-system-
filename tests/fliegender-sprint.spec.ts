@@ -6,7 +6,7 @@ import { sameProtocol } from '../src/domain/protocolMatch'
 import { hasErrors } from '../src/domain/validation'
 import { deriveMetrics } from '../src/lib/metrics/derive'
 import type { StoredAthlete, StoredResult } from '../src/lib/store/localStore'
-import { openGuest } from './helpers'
+import { openDemo, openGuest } from './helpers'
 
 /** Fliegende 20 m aus zwei Zwischenzeiten eines 40-m-Sprints (K-015, K-016, K-019). Fiktive Werte. */
 
@@ -52,6 +52,12 @@ test.describe('Fachlogik', () => {
     expect(meldungen({ split20S: 2.41, split40S: 4.75, durationSeconds: 2.35 })).toEqual(['durationSeconds:validation.splitConflict'])
   })
 
+  test('Tausendstel: kaufmännisch gerundet, dieselbe Zeit ist kein Widerspruch', () => {
+    expect(check({ split20S: 2, split40S: 3.885 }).values.durationSeconds).toBe(1.89)
+    for (const durationSeconds of [1.805, 1.8, 1.81]) expect(meldungen({ split20S: 2, split40S: 3.805, durationSeconds })).toEqual([])
+    expect(meldungen({ split20S: 2, split40S: 3.805, durationSeconds: 1.82 })).toEqual(['durationSeconds:validation.splitConflict'])
+  })
+
   test('Anlauf: 20 m gehört zu den Zwischenzeiten, ein anderer widerspricht', () => {
     expect(meldungen({ split20S: 2.41, split40S: 4.75, flyingRunUp: 1 })).toEqual([])
     for (const flyingRunUp of [2, 3]) expect(meldungen({ split20S: 2.41, split40S: 4.75, flyingRunUp })).toEqual(['split20S:validation.splitRunUp'])
@@ -61,11 +67,14 @@ test.describe('Fachlogik', () => {
   test('Korrektur: die gebildete Zeit steht nicht im Weg und entsteht neu', () => {
     const stored = check({ split20S: 2.41, split40S: 4.75 }).values
     const form = enteredValues(stored)
-    expect(form).toEqual({ split20S: 2.41, split40S: 4.75, flyingRunUp: 1 })
+    expect(form).toEqual({ split20S: 2.41, split40S: 4.75 })
     const neu = check({ ...form, split40S: 4.81 }, stored)
     expect(neu.issues).toEqual([])
     expect(neu.values.durationSeconds).toBe(2.4)
     expect(tempo(neu.values)).toBeCloseTo(20 / 2.4, 3)
+    // Zwischenzeiten durch eine direkte Zeit ersetzt: der errechnete Anlauf bleibt nicht daran hängen.
+    const { split20S: _a, split40S: _b, ...rest } = form
+    expect(check({ ...rest, durationSeconds: 2.2 }, stored)).toEqual({ values: { durationSeconds: 2.2 }, issues: [] })
     // Eine selbst eingetragene Zeit bleibt stehen.
     expect(enteredValues({ durationSeconds: 2.3 })).toEqual({ durationSeconds: 2.3 })
   })
@@ -117,4 +126,39 @@ test('vertauschte Zeiten lassen sich nicht speichern', async ({ page }) => {
   await expect(form.getByRole('alert')).toHaveText('Die Zeit bei 40 m muss grösser sein als die Zeit bei 20 m')
   await expect(page.getByRole('button', { name: 'Ergebnis speichern' })).toBeDisabled()
   expect(await results(page)).toEqual([])
+})
+
+test('zu schnelle Zwischenzeiten: die errechnete Zeit steht dabei', async ({ page }) => {
+  await open(page)
+  const form = page.locator('#ergebnis-erfassen')
+  await form.getByLabel(/Zeit bei 20 m/).fill('2,41')
+  await form.getByLabel(/Zeit bei 40 m/).fill('3,41')
+  await expect(page.getByTestId('split-time')).toContainText('1,00')
+  await expect(page.getByRole('button', { name: 'Ergebnis speichern' })).toBeDisabled()
+})
+
+test('Sprintreserve nennt den Anlauf, auch wenn er fehlt', async ({ page }) => {
+  await openDemo(page)
+  const zeige = async (values: Record<string, number>) => {
+    await page.evaluate((sprintValues) => {
+      const data = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+      const athlete = data.athletes[0]
+      const at = new Date().toISOString()
+      const base = {
+        performedAt: at, createdAt: at, score: null, bodyWeightKg: 75, ageYears: 25, sex: 'male', assessmentId: null, attempts: [], attemptSelection: null,
+        protocol: { version: null, method: null, tester: '', deviation: '', abortReason: '', invalidAttempts: [] },
+        context: { equipment: '', surface: '', temperatureC: null, timeOfDay: null, trainingStatus: '' }, photo: null,
+      }
+      athlete.profile.disciplineId = 'football'
+      athlete.results = [
+        { ...base, id: 'fiktiv-sprint', testSlug: 'flying_sprint_20m', values: sprintValues, metrics: { avg_velocity_m_s: 20 / sprintValues.durationSeconds } },
+        { ...base, id: 'fiktiv-mas', testSlug: 'run_5min_mas', values: {}, metrics: { mas_kmh: 18 } },
+      ]
+      localStorage.setItem('kydon.data.v1', JSON.stringify(data))
+    }, values)
+    await page.goto('/sportmodul', { waitUntil: 'domcontentloaded' })
+    return page.getByTestId('speed-reserve-run-up')
+  }
+  await expect(await zeige({ durationSeconds: 2.1, flyingRunUp: 2 })).toHaveText('Anlauf: 30 m aus dem Stand')
+  await expect(await zeige({ durationSeconds: 2.1 })).toHaveText('Anlauf: Nicht angegeben')
 })

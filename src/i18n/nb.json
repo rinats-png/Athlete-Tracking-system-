@@ -206,7 +206,8 @@
     "attachToOpen": "Tell med i den åpne økten «{{title}}». Uten avkrysning forblir resultatet en enkelttest og økten forblir åpen.",
     "phaseSet": "Serie {{n}} av {{of}}",
     "phaseRest": "Pause",
-    "splitTime": "Målestrekning ut fra mellomtidene: {{time}} s"
+    "splitTime": "Målestrekning ut fra mellomtidene: {{time}} s",
+    "splitHint": "Legg inn enten tiden for målestrekningen eller begge mellomtidene fra en 40 m sprint."
   },
   "history": {
     "title": "Historikk",

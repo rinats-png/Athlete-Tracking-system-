@@ -206,7 +206,8 @@
     "attachToOpen": "Compter dans la session ouverte « {{title}} ». Sans coche, le résultat reste un test isolé et la session reste ouverte.",
     "phaseSet": "Série {{n}} sur {{of}}",
     "phaseRest": "Repos",
-    "splitTime": "Zone chronométrée d’après les temps intermédiaires : {{time}} s"
+    "splitTime": "Zone chronométrée d’après les temps intermédiaires : {{time}} s",
+    "splitHint": "Saisis soit le temps de la zone chronométrée, soit les deux temps intermédiaires d’un sprint de 40 m."
   },
   "history": {
     "title": "Historique",
@@ -543,7 +544,7 @@
     "choice": "Veuillez choisir une des options",
     "splitBoth": "Veuillez saisir les deux temps intermédiaires",
     "splitOrder": "Le temps à 40 m doit être supérieur au temps à 20 m",
-    "splitConflict": "Le temps ne correspond pas aux temps intermédiaires. Veuillez ne saisir que l’un des deux",
+    "splitConflict": "Le temps ne correspond pas aux temps intermédiaires. N’en saisis qu’un des deux",
     "splitRunUp": "Avec des temps intermédiaires, l’élan est de 20 m départ arrêté. Veuillez corriger l’élan indiqué",
     "carryMismatch": "La charge ou la distance ne correspond pas à 2 × 18 kg et 4 × 22,86 m (91 m). Tel quel, aucune comparaison.",
     "rsiMismatch": "L’indice ne correspond pas à la hauteur de saut et au temps de contact. Il s’agit de la hauteur en mètres divisée par le temps de contact en secondes. Tel quel, aucune comparaison.",

@@ -206,7 +206,8 @@
     "attachToOpen": "Meetellen bij de open sessie \"{{title}}\". Zonder vinkje blijft het resultaat een losse test en blijft de sessie open.",
     "phaseSet": "Serie {{n}} van {{of}}",
     "phaseRest": "Rust",
-    "splitTime": "Meetstuk uit de tussentijden: {{time}} s"
+    "splitTime": "Meetstuk uit de tussentijden: {{time}} s",
+    "splitHint": "Vul de tijd van het meetstuk in, of beide tussentijden van een sprint van 40 m."
   },
   "history": {
     "title": "Historie",

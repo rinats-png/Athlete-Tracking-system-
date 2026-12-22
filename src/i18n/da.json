@@ -206,7 +206,8 @@
     "attachToOpen": "Tæl med i den åbne session \"{{title}}\". Uden markering forbliver resultatet en enkelt test, og sessionen forbliver åben.",
     "phaseSet": "Serie {{n}} af {{of}}",
     "phaseRest": "Pause",
-    "splitTime": "Målestrækning ud fra mellemtiderne: {{time}} s"
+    "splitTime": "Målestrækning ud fra mellemtiderne: {{time}} s",
+    "splitHint": "Indtast enten tiden for målestrækningen eller begge mellemtider fra en 40 m sprint."
   },
   "history": {
     "title": "Historik",

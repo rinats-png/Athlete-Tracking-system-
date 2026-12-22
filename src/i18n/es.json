@@ -206,7 +206,8 @@
     "attachToOpen": "Contar para la sesión abierta «{{title}}». Sin marcar, el resultado queda como test suelto y la sesión sigue abierta.",
     "phaseSet": "Serie {{n}} de {{of}}",
     "phaseRest": "Descanso",
-    "splitTime": "Tramo cronometrado según los parciales: {{time}} s"
+    "splitTime": "Tramo cronometrado según los parciales: {{time}} s",
+    "splitHint": "Introduce el tiempo del tramo cronometrado o los dos parciales de un sprint de 40 m."
   },
   "history": {
     "title": "Historial",

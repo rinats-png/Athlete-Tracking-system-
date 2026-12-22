@@ -206,7 +206,8 @@
     "attachToOpen": "Räkna in i det öppna testtillfället ”{{title}}”. Utan bock förblir resultatet ett enskilt test och tillfället förblir öppet.",
     "phaseSet": "Serie {{n}} av {{of}}",
     "phaseRest": "Vila",
-    "splitTime": "Mätsträcka enligt mellantiderna: {{time}} s"
+    "splitTime": "Mätsträcka enligt mellantiderna: {{time}} s",
+    "splitHint": "Fyll i antingen tiden för mätsträckan eller båda mellantiderna från en 40 m-sprint."
   },
   "history": {
     "title": "Historik",

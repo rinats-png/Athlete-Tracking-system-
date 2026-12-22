@@ -31,7 +31,7 @@ import { ageAt } from '@/domain/age'
 import { ratingContextOf } from '@/domain/referenceSelection'
 import { formulaFor } from '@/domain/formulaRegistry'
 import { hasErrors, issuesFor } from '@/domain/validation'
-import { checkEntry, resolveSplits } from '@/domain/flyingSplits'
+import { checkEntry, resolveSplits, splitSegment, takesSplits } from '@/domain/flyingSplits'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { AttemptSelection, ProtocolInfo, ValidatedContext } from '@/lib/store/schema'
 import { pick } from '@/i18n/pick'
@@ -164,7 +164,8 @@ export function TestRunScreen() {
   const effortKey = `${slug}:${activeAthleteId}`
   const locked = gated && confirmedFor !== effortKey
 
-  // Eine Quelle für alle Regeln: dieselbe Funktion prüft auch beim Import.
+  // Eine Quelle für alle Regeln: dieselbe Funktion prüft auch beim Korrigieren.
+  const splitTime = splitSegment(rawValues)
   const { issues } = checkEntry(test, rawValues, {
     bodyWeightKg: bodyWeightAt(`${performedOn}T12:00:00.000Z`),
     performedOn,
@@ -386,6 +387,8 @@ export function TestRunScreen() {
               person={{ ...ratingContextOf(data.profile), ageYears: ageAt(data.profile.birthDate, performedOn) }}
             />
 
+            {takesSplits(test) && <p className="text-[12px] leading-snug text-ink-secondary">{t('tests.splitHint')}</p>}
+
             {test.fields.filter((f) => f.type !== 'choice').map((field) =>
               field.type === 'duration' ? (
                 <DurationField
@@ -447,9 +450,9 @@ export function TestRunScreen() {
               </p>
             ))}
 
-            {numericValues.split20S != null && numericValues.split40S != null && !hasErrors(issues) && (
+            {splitTime != null && (
               <p className="text-[12px] leading-snug text-ink-secondary" data-testid="split-time">
-                {t('tests.splitTime', { time: formatNumber(numericValues.durationSeconds, locale, 2) })}
+                {t('tests.splitTime', { time: formatNumber(splitTime, locale, 2) })}
               </p>
             )}
 

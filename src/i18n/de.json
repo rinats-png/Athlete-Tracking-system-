@@ -206,7 +206,8 @@
     "attachToOpen": "Zum laufenden Termin «{{title}}» zählen. Ohne Haken bleibt das Ergebnis ein Einzeltest und der Termin offen.",
     "phaseSet": "Serie {{n}} von {{of}}",
     "phaseRest": "Pause",
-    "splitTime": "Messstrecke aus den Zwischenzeiten: {{time}} s"
+    "splitTime": "Messstrecke aus den Zwischenzeiten: {{time}} s",
+    "splitHint": "Entweder die Zeit der Messstrecke eintragen oder beide Zwischenzeiten eines 40-m-Sprints."
   },
   "history": {
     "title": "Verlauf",

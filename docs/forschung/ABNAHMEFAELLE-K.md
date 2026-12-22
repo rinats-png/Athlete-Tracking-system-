@@ -6,7 +6,7 @@ Hier steht nur, was gebaut ist und was fehlt. Abgenommen ist damit nichts.
 | Fall | Stand | Was fehlt |
 |---|---|---|
 | K-007, K-008 | Bahnlänge (25 oder 50 m) und Wettkampf oder Training sind bei den Schwimmzeiten freiwillige Angaben. Andere Angabe heisst anderer Test: kein gemeinsamer Verlauf, kein gemeinsamer Bestwert | Die Zahl der Wenden steht nicht als eigene Angabe da, sie folgt aus Strecke und Bahnlänge. Vergleichstabellen bleiben gesperrt |
-| K-015 Rest, K-016, K-019 | Eingabe aus zwei kumulierten Zeiten (20 und 40 m) mit Prüfung der Reihenfolge | Gegenprüfung |
+| K-015 Rest, K-016, K-019 | Eingabe aus zwei kumulierten Zeiten (20 und 40 m) mit Prüfung der Reihenfolge | Gegenprüfung vom 22.12. frei mit Auflagen, Auflagen umgesetzt. Bekannte Grenzen: ein Zeitenpaar je Ergebnis, nicht je Versuch; «Anderer Anlauf» ist eine Reihe, gleich welcher Länge; Import und Gruppentest nehmen nur die direkte Zeit |
 | K-017 | keine Vergleichswerte für den Abschnitt 20–40 m | Rechte: siehe unten |
 | K-020, K-021 | kein Vergleich, bewusst | Protokoll, Hebelarm und eine Regel für die schwächere Seite: siehe unten |
 | K-024 | nicht einbauen, empfohlen zu streichen | siehe unten |
