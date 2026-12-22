@@ -222,10 +222,13 @@ export function WorkoutEditor({
                     />
                     <div className="flex items-end justify-between gap-2 sm:flex-col sm:items-end">
                       <p className="readout text-[12px] text-ink-secondary" data-testid="set-e1rm">
-                        {set.weightKg != null && set.weightKg > 0 && set.reps != null ? (
+                        {set.rirOver5 && set.rir == null ? (
+                          <span className="text-ink-muted">{t('training.editor.rirOver5')}</span>
+                        ) : set.weightKg != null && set.weightKg > 0 && set.reps != null ? (
                           <>
                             e1RM {formatNumber(est, locale, 1)} kg
                             {!e1rmReliable(set) && <span className="ml-1 text-ink-muted">{t('training.editor.e1rmUnsure')}</span>}
+                            {set.rir == null && !set.rirOver5 && <span className="ml-1 text-ink-muted" data-testid="set-no-reserve">{t('training.editor.noReserve')}</span>}
                             <span className="ml-2 text-ink-muted">{formatNumber(setVolume(set), locale, 0)} kg·Wdh</span>
                           </>
                         ) : (
