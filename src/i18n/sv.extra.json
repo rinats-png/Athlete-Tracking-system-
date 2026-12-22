@@ -1677,9 +1677,9 @@
     "sample_one": "från {{count}} värde",
     "sample_other": "från {{count}} värden",
     "confidence": {
-      "LOW": "låg konfidens",
-      "MEDIUM": "medelhög konfidens",
-      "HIGH": "god konfidens"
+      "LOW": "Datamängd: liten",
+      "MEDIUM": "Datamängd: medel",
+      "HIGH": "Datamängd: stor"
     },
     "warning": {
       "insufficient_data": "inget värde ännu — underlaget räcker inte",

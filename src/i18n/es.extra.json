@@ -1677,9 +1677,9 @@
     "sample_one": "de {{count}} valor",
     "sample_other": "de {{count}} valores",
     "confidence": {
-      "LOW": "confianza baja",
-      "MEDIUM": "confianza media",
-      "HIGH": "confianza buena"
+      "LOW": "Cantidad de datos: baja",
+      "MEDIUM": "Cantidad de datos: media",
+      "HIGH": "Cantidad de datos: alta"
     },
     "warning": {
       "insufficient_data": "aún sin valor — los datos no bastan",

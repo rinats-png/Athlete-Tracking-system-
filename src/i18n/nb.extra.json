@@ -1677,9 +1677,9 @@
     "sample_one": "fra {{count}} verdi",
     "sample_other": "fra {{count}} verdier",
     "confidence": {
-      "LOW": "lav pålitelighet",
-      "MEDIUM": "middels pålitelighet",
-      "HIGH": "god pålitelighet"
+      "LOW": "Datamengde: liten",
+      "MEDIUM": "Datamengde: middels",
+      "HIGH": "Datamengde: stor"
     },
     "warning": {
       "insufficient_data": "ingen verdi ennå — datagrunnlaget strekker ikke til",

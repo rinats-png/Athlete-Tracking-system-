@@ -243,6 +243,7 @@ function durabilityRule(id: 'durability_improved' | 'durability_worsened', want:
           },
           evidence: recent.map((p) => ({ kind: 'result' as const, id: p.resultId, key: series.source, value: p.retentionPct, day: p.day })),
           whyNow: want === 'worsened' ? 'two_lower_beyond_noise' : 'two_higher_beyond_noise',
+          // Nur für die Reihenfolge der Hinweise: Festlegung von KYDON, keine Wahrscheinlichkeit, nicht anzeigen. 28 Tage: Wiederholsperre.
           confidence: series.points.length >= 8 ? 0.8 : 0.6,
           link: { kind: 'route', target: '/belastung' },
         })

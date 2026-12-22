@@ -1677,9 +1677,9 @@
     "sample_one": "sur {{count}} valeur",
     "sample_other": "sur {{count}} valeurs",
     "confidence": {
-      "LOW": "fiabilité faible",
-      "MEDIUM": "fiabilité moyenne",
-      "HIGH": "bonne fiabilité"
+      "LOW": "Quantité de données : faible",
+      "MEDIUM": "Quantité de données : moyenne",
+      "HIGH": "Quantité de données : élevée"
     },
     "warning": {
       "insufficient_data": "pas encore de valeur — les données ne suffisent pas",

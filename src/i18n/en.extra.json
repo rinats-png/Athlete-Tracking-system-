@@ -1677,9 +1677,9 @@
     "sample_one": "from {{count}} value",
     "sample_other": "from {{count}} values",
     "confidence": {
-      "LOW": "low confidence",
-      "MEDIUM": "medium confidence",
-      "HIGH": "good confidence"
+      "LOW": "Amount of data: low",
+      "MEDIUM": "Amount of data: medium",
+      "HIGH": "Amount of data: high"
     },
     "warning": {
       "insufficient_data": "no value yet — not enough data",

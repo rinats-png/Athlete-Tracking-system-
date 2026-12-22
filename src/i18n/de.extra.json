@@ -1677,9 +1677,9 @@
     "sample_one": "aus {{count}} Wert",
     "sample_other": "aus {{count}} Werten",
     "confidence": {
-      "LOW": "geringe Belastbarkeit",
-      "MEDIUM": "mittlere Belastbarkeit",
-      "HIGH": "gute Belastbarkeit"
+      "LOW": "Datenmenge: gering",
+      "MEDIUM": "Datenmenge: mittel",
+      "HIGH": "Datenmenge: hoch"
     },
     "warning": {
       "insufficient_data": "noch kein Wert — die Datenlage reicht nicht",

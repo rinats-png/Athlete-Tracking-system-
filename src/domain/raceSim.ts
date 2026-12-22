@@ -210,6 +210,7 @@ function decayRule(id: 'hyrox_run_decay' | 'combat_round_decay', source: Durabil
         },
         evidence: series.points.slice(-2).map((p) => ({ kind: 'result' as const, id: p.resultId, key: source, value: p.retentionPct, day: p.day })),
         whyNow: 'two_lower_beyond_noise',
+        // Nur für die Reihenfolge der Hinweise: Festlegung von KYDON, keine Wahrscheinlichkeit, nicht anzeigen. 28 Tage: Wiederholsperre.
         confidence: series.points.length >= 8 ? 0.8 : 0.6,
         link: { kind: 'route', target: '/sportanalyse' },
       }
@@ -241,6 +242,7 @@ const hyroxStationSlower: InsightRule = {
           { kind: 'result', id: b.resultId, key: 'hyrox_simulation', value: row.seconds, day: b.day },
         ],
         whyNow: 'station_beyond_own_noise',
+        // Nur für die Reihenfolge der Hinweise: Festlegung von KYDON, keine Wahrscheinlichkeit, nicht anzeigen. 28 Tage: Wiederholsperre.
         confidence: b.priorSims >= 6 ? 0.8 : 0.6,
         link: { kind: 'route', target: '/sportanalyse' },
       },

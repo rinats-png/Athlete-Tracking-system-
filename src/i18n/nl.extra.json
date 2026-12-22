@@ -1677,9 +1677,9 @@
     "sample_one": "uit {{count}} waarde",
     "sample_other": "uit {{count}} waarden",
     "confidence": {
-      "LOW": "lage betrouwbaarheid",
-      "MEDIUM": "gemiddelde betrouwbaarheid",
-      "HIGH": "goede betrouwbaarheid"
+      "LOW": "Hoeveelheid gegevens: klein",
+      "MEDIUM": "Hoeveelheid gegevens: gemiddeld",
+      "HIGH": "Hoeveelheid gegevens: groot"
     },
     "warning": {
       "insufficient_data": "nog geen waarde — er is te weinig data",
