@@ -1,5 +1,6 @@
 import type { TestDefinition, TestField } from '@/data/testCatalog'
 import { localDay } from '@/domain/diary'
+import { entryConflict } from '@/domain/variantCheck'
 
 /**
  * Validierung der Testeingaben — eine Stelle, nicht je Formular.
@@ -68,6 +69,10 @@ export function validateTestInput(
   if (test.requiresBodyWeight && context.bodyWeightKg == null) {
     issues.push({ field: '*', severity: 'warning', messageKey: 'validation.noBodyWeight' })
   }
+
+  // Widerspricht sich die Eingabe, wird gespeichert, aber nicht verglichen.
+  const conflict = entryConflict(test.slug, values)
+  if (conflict) issues.push({ field: conflict === 'rsiMismatch' ? 'rsi' : 'loadKg', severity: 'warning', messageKey: `validation.${conflict}` })
 
   const reps = values.reps
   if (reps != null && reps > REPS_RELIABLE_LIMIT) {

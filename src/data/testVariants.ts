@@ -44,7 +44,7 @@ export const VARIANT_CODES = {
   dopingTested: { 1: 'tested_category', 2: 'not_listed_as_tested' },
   /** 40-Sekunden-Form (UKK) oder ohne Zeitgrenze, gestreckt oder auf den Knien */
   pushUpForm: { 1: '40_s_straight', 2: '40_s_knees', 3: 'untimed_straight', 4: 'untimed_knees' },
-  /** Bronco-Test: Rasen, Stollenschuhe und Fuss auf oder über die Linie, oder anders gelaufen */
+  /** Bronco-Test: Rasen, Stollenschuhe und Fuss bei jeder Wende auf der Linie, oder anders gelaufen */
   broncoForm: { 1: 'grass_studs_foot_on_line', 2: 'other' },
   /** Positionsgruppe im Rugby Union: nur für den Vergleich, der Ablauf ist derselbe */
   rugbyPosition: { 1: 'front_row', 2: 'second_row', 3: 'back_row', 4: 'half_backs', 5: 'centres', 6: 'back_three' },

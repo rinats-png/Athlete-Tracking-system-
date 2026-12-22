@@ -7,6 +7,8 @@ import { readByAi } from '../src/data/referencesBase'
 import { possibleReferences, profileWouldHelp } from '../src/features/tests/preparation'
 import { selectReferences, type RatingGap, type SubjectContext } from '../src/domain/referenceSelection'
 import { getTest } from '../src/data/testCatalog'
+import { entryConflict } from '../src/domain/variantCheck'
+import { hasErrors, validateTestInput } from '../src/domain/validation'
 import type { PerformanceLevel } from '../src/types/domain'
 
 /**
@@ -553,12 +555,12 @@ test.describe('Feste Messvarianten', () => {
     },
     {
       id: 'carry-lockie-male', slug: 'farmers_carry', werte: { durationSeconds: 28, loadKg: 36, carryForm: 1 }, s: sport('firefighter', null, 25), mitte: 28.46, klein: false,
-      nicht: [['andere Last', { carryForm: 2 }], ['Angabe fehlt', { carryForm: undefined }], ['keine Feuerwehr', {}, haupt(null, null)], ['17 Jahre', {}, { ageYears: 17 }], ['41 Jahre', {}, { ageYears: 41 }]],
+      nicht: [['andere Last', { carryForm: 2 }], ['Angabe fehlt', { carryForm: undefined }], ['10 kg trotz Angabe 18 kg', { loadKg: 10 }], ['20 m trotz Angabe 91 m', { distanceM: 20 }], ['keine Feuerwehr', {}, haupt(null, null)], ['17 Jahre', {}, { ageYears: 17 }], ['41 Jahre', {}, { ageYears: 41 }]],
     },
     { id: 'carry-lockie-female', slug: 'farmers_carry', werte: { durationSeconds: 33, loadKg: 36, carryForm: 1 }, s: sport('firefighter', null, 25, { sex: 'female' }), mitte: 32.67, klein: true, nicht: [] },
     {
       id: 'sprung105-freizeit-male', slug: 'multiple_jump_test', werte: { meanJumpHeightCm: 30, meanContactTimeMs: 200, rsi: 1.3, jumpForm: 2 }, s: person(null, null, 30, { method: 'optical_system' }), mitte: 1.2, klein: true,
-      nicht: [['Mittel aller zehn', { jumpForm: 1 }], ['Auswertung fehlt', { jumpForm: undefined }], ['RSI fehlt', { rsi: undefined }], ['Kontaktmatte', {}, { method: 'contact_mat' }], ['Verfahren fehlt', {}, { method: null }], ['17 Jahre', {}, { ageYears: 17 }], ['61 Jahre', {}, { ageYears: 61 }]],
+      nicht: [['Mittel aller zehn', { jumpForm: 1 }], ['Auswertung fehlt', { jumpForm: undefined }], ['RSI fehlt', { rsi: undefined }], ['Flugzeit durch Kontaktzeit', { rsi: 2.47 }], ['Kontaktmatte', {}, { method: 'contact_mat' }], ['Verfahren fehlt', {}, { method: null }], ['17 Jahre', {}, { ageYears: 17 }], ['61 Jahre', {}, { ageYears: 61 }]],
     },
     {
       id: 'klimmzug1rm-polizei-male-gesamt', slug: 'weighted_pull_up_1rm', werte: { total_load_kg: 125, total_load_bw: 1.4, reps: 1, pullGrip: 1 }, s: sport('special_forces', null, 35), mitte: 121.43, klein: true,
@@ -599,6 +601,22 @@ test.describe('Feste Messvarianten', () => {
       }
     })
   }
+
+  test('Eingetragene Zahlen, die der Angabe widersprechen: Hinweis statt Vergleich, Speichern bleibt möglich', () => {
+    const carry = (over: object) => entryConflict('farmers_carry', { durationSeconds: 28, loadKg: 18, distanceM: 91, carryForm: 1, ...over })
+    expect([carry({}), carry({ loadKg: 36 }), carry({ loadKg: 35 }), carry({ loadKg: 17.5, distanceM: null })]).toEqual([null, null, null, null])
+    expect([carry({ loadKg: 20 }), carry({ loadKg: 27 }), carry({ distanceM: 88 }), carry({ distanceM: 95 })]).toEqual(Array(4).fill('carryMismatch'))
+    expect(carry({ loadKg: 60, carryForm: 2 })).toBeNull()
+    // 5 bis 60 cm: Flugzeit durch Kontaktzeit wird immer erkannt, Höhe durch Kontaktzeit nie.
+    for (let cm = 5; cm <= 60; cm += 5) {
+      const jump = (rsi: number) => entryConflict('multiple_jump_test', { meanJumpHeightCm: cm, meanContactTimeMs: 200, rsi })
+      expect(jump(cm / 100 / 0.2), `${cm} cm`).toBeNull()
+      expect(jump(Math.sqrt((8 * cm) / 100 / 9.81) / 0.2), `${cm} cm`).toBe('rsiMismatch')
+    }
+    const issues = validateTestInput(getTest('farmers_carry')!, { durationSeconds: 28, loadKg: 10, distanceM: 20, carryForm: 1 }, { bodyWeightKg: 80 })
+    expect(issues.map((i) => [i.field, i.severity, i.messageKey])).toEqual([['loadKg', 'warning', 'validation.carryMismatch']])
+    expect(hasErrors(issues)).toBe(false)
+  })
 
   test('Zeiten: weniger ist besser, die Reihe läuft von langsam nach schnell', () => {
     for (const e of eintraege('bronco-')) {

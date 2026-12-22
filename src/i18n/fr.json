@@ -536,7 +536,9 @@
     "deviceRequired": "Pour ce test, le résultat dépend de l'appareil. Note lequel a été utilisé — sinon la valeur ne sera pas comparable plus tard.",
     "notANumber": "Nombre non valide ou ambigu – p. ex. {{example}}",
     "date": "Saisis une date valide",
-    "choice": "Veuillez choisir une des options"
+    "choice": "Veuillez choisir une des options",
+    "carryMismatch": "La charge ou la distance ne correspond pas à 2 × 18 kg et 4 × 22,86 m (91 m). Tel quel, aucune comparaison.",
+    "rsiMismatch": "L’indice ne correspond pas à la hauteur de saut et au temps de contact. Il s’agit de la hauteur en mètres divisée par le temps de contact en secondes. Tel quel, aucune comparaison."
   },
   "attempts": {
     "title": "Tentatives",
@@ -1923,7 +1925,7 @@
       "4": "Sans limite de temps, sur les genoux"
     },
     "broncoForm": {
-      "1": "Herbe, chaussures à crampons, pied sur la ligne ou au-delà",
+      "1": "Herbe, chaussures à crampons, pied sur la ligne à chaque demi-tour",
       "2": "Autre"
     },
     "rugbyPosition": {

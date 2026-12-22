@@ -25,7 +25,7 @@ const lies = (pfad) => readFileSync(new URL(`docs/forschung/${pfad}`, wurzel), '
 const json = (name) => JSON.parse(lies(`zweitlesung/${name}.json`))
 const DATUM = '2026-12-22'
 /** Fassung dieser Übernahme; bei jeder Änderung des Bestands erhöhen. */
-const VERSION = 'forschung.10'
+const VERSION = 'forschung.11'
 
 const sicher = (bedingung, text) => {
   if (!bedingung) throw new Error(text)
@@ -1165,7 +1165,7 @@ function bronco() {
       gruppe: 'bronco_super_rugby', test: 'bronco_shuttle_1200m', kennzahl: 'durationSeconds', einheit: 's', richtung: 'lower_is_better',
       kohorte: 'athlete', sport: 'rugby', niveau: { stufen: ['elite'], angabeQuelle: 'Super Rugby, Profis' },
       vorgaben: { broncoForm: 1, rugbyPosition: code },
-      messverfahren: '5 × 20-40-60 m Pendellauf ohne Pause auf Rasen, in Rugbyschuhen, Fuss an die Linie',
+      messverfahren: '5 × 20-40-60 m Pendellauf ohne Pause auf Rasen, in Rugbyschuhen, Fuss bei jeder Wende auf der Linie',
       bereich: 'Spielerinnen und Spieler im Super Rugby, 2015 bis 2025, je Position',
       alter: { min: 18, max: 35, angabeQuelle: 'Mittel je Position 22 bis 25 Jahre, SD rund 4', annahme: 'Die Quelle nennt keine Grenzen; 18 bis 35 ist eine Annahme von KYDON.' },
       geschlecht: SEX[g],
@@ -1252,8 +1252,8 @@ function carry() {
   return ['m', 'w'].map((g) => eintrag({
     id: `carry-lockie-${SEX[g]}`, gruppe: 'carry_feuerwehr', test: 'farmers_carry', kennzahl: 'durationSeconds', einheit: 's', richtung: 'lower_is_better',
     kohorte: 'athlete', sport: 'firefighter', vorgaben: { carryForm: 1 },
-    messverfahren: '2 × 18 kg vom Boden aufnehmen und 4 × 22,86 m tragen, gehen oder laufen, Absetzen erlaubt; Handzeit', land: 'USA',
-    bereich: 'Bewerbende für die Feuerwehr, Kalifornien 2020',
+    messverfahren: 'Zwei Kettlebells zu je 18 kg vom Boden aufnehmen und 4 × 22,86 m tragen, gehen oder laufen, Absetzen erlaubt; Handzeit', land: 'USA',
+    bereich: 'Anwärterinnen und Anwärter in der Feuerwehrausbildung, Kalifornien 2020',
     alter: { min: 18, max: 40, angabeQuelle: 'über 18 Jahre', annahme: 'Die Quelle nennt keine obere Grenze; 40 ist eine Annahme von KYDON.' }, geschlecht: SEX[g],
     statistik: mittelUndSd(`Carry ${g}`, (s) => erst({ geschlecht: g, kennzahl: s }).wert, (s) => blind(g, 'anwaerter', s).wert),
     n: beide(`Carry ${g} n`, erst({ geschlecht: g, kennzahl: 'mittel' }).n, blind(g, 'anwaerter', 'mittel').n),
@@ -1312,7 +1312,7 @@ function laktat() {
     eintrag({
       ...gemeinsam, id: 'laktat4-schwesig-male', gruppe: 'laktat4_fussball', sport: 'football', vorgaben: { lactateForm: 1 },
       niveau: { stufen: ['competitive'], angabeQuelle: 'Dritte und vierte Liga' }, messverfahren: 'Laufband 0 %, ab 7,2 km/h, +1,8 km/h je 3 min, 45 s Pause; Geschwindigkeit bei 4 mmol/l',
-      bereich: 'Berufsfussballer', alter: { min: 18, max: 35, angabeQuelle: '24,7 ± 4,4 Jahre', annahme: 'Die Quelle nennt keine Grenzen; 18 bis 35 ist eine Annahme von KYDON.' }, geschlecht: 'male',
+      bereich: 'Berufsfussballer', alter: { min: 18, max: 35, angabeQuelle: 'über 18,0 Jahre, 24,7 ± 4,4', annahme: 'Die Quelle nennt keine obere Grenze; 35 ist eine Annahme von KYDON.' }, geschlecht: 'male',
       statistik: perzentile('Perzentile über alle Positionen', [10, 25, 50, 75, 90].map((p) => [p, beide(`Laktat 4 p${p}`, profi(`p${p}_v4mmol`).wert, blind('m', 'gesamt', `p${p}`).wert)])),
       n: beide('Laktat 4 n', profi('p50_v4mmol').n, blind('m', 'gesamt', 'p50').n), nBedeutung: 'Personen; mehrere Tests je Person zusammengefasst',
       punkt: 'welle2/lactate_step_test__schwesig-4mmol.csv; blindlesung/varianten.csv',
@@ -1321,7 +1321,7 @@ function laktat() {
     }),
     ...['m', 'w'].map((g) => eintrag({
       ...gemeinsam, id: `laktat-dmax-ji-${SEX[g]}`, gruppe: 'laktat_dmax_kader', vorgaben: { lactateForm: 2 },
-      niveau: { stufen: ['competitive', 'elite'], angabeQuelle: 'Kaderathletinnen und Kaderathleten, regional bis national' }, messverfahren: 'Laufband 1 %, ab 2,4 m/s, +0,4 m/s je 5 min, 30 s Pause; Schwelle nach modifiziertem Dmax',
+      niveau: { stufen: ['competitive', 'elite'], angabeQuelle: 'Kaderathletinnen und Kaderathleten, regional bis national' }, messverfahren: 'Laufband 1 %, ab 2,4 m/s, +0,4 m/s je 5 min, 30 s Pause; Schwelle nach modifiziertem Dmax, erster Punkt bei Steigung 1,00 der Kurve; nur ausbelastete Tests, 100 von 248',
       bereich: 'Nachwuchskader verschiedener Sportarten', alter: { min: 13, max: 18, angabeQuelle: '15,8 ± 1,4 und 15,2 ± 1,1 Jahre, unter 19', annahme: 'Die Quelle nennt keine untere Grenze; 13 ist eine Annahme von KYDON.' }, geschlecht: SEX[g],
       statistik: mittelUndSd(`Laktat Dmax ${g}`, (s) => ji({ geschlecht: g, kennzahl: `${s}_vlt2` }).wert, (s) => blind(g, 'Nachwuchskader vLT2 (mod. Dmax)', s).wert, inKmh, 'Mittelwert und Standardabweichung, m/s in km/h umgerechnet'),
       n: beide(`Laktat Dmax ${g} n`, ji({ geschlecht: g, kennzahl: 'mittel_vlt2' }).n, blind(g, 'Nachwuchskader vLT2 (mod. Dmax)', 'mittel').n), nBedeutung: 'Personen',

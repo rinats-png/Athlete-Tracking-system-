@@ -536,7 +536,9 @@
     "deviceRequired": "For denne testen avhenger resultatet av apparatet. Noter hva som ble brukt — ellers er verdien ikke sammenlignbar senere.",
     "notANumber": "Ikke et entydig tall – f.eks. {{example}}",
     "date": "Oppgi en gyldig dato",
-    "choice": "Velg ett av alternativene"
+    "choice": "Velg ett av alternativene",
+    "carryMismatch": "Vekten eller distansen stemmer ikke med 2 × 18 kg og 4 × 22,86 m (91 m). Slik blir det ingen sammenligning.",
+    "rsiMismatch": "Indeksen stemmer ikke med hopphøyde og kontakttid. Den er høyde i meter delt på kontakttid i sekunder. Slik blir det ingen sammenligning."
   },
   "attempts": {
     "title": "Forsøk",
@@ -1923,7 +1925,7 @@
       "4": "Uten tidsgrense, på knærne"
     },
     "broncoForm": {
-      "1": "Gress, sko med knotter, fot på eller over linjen",
+      "1": "Gress, sko med knotter, fot på linjen ved hver vending",
       "2": "Annet"
     },
     "rugbyPosition": {

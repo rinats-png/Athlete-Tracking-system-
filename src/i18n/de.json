@@ -536,7 +536,9 @@
     "deviceRequired": "Bei diesem Test hängt das Ergebnis am Messgerät. Trage ein, womit gemessen wurde — sonst ist der Wert später nicht vergleichbar.",
     "notANumber": "Keine eindeutige Zahl – z. B. {{example}}",
     "date": "Bitte ein gültiges Datum eintragen",
-    "choice": "Bitte eine der Möglichkeiten wählen"
+    "choice": "Bitte eine der Möglichkeiten wählen",
+    "carryMismatch": "Gewicht oder Distanz passt nicht zu 2 × 18 kg und 4 × 22,86 m (91 m). So gibt es keinen Vergleich.",
+    "rsiMismatch": "Der Index passt nicht zu Sprunghöhe und Kontaktzeit. Gemeint ist Höhe in Metern durch Kontaktzeit in Sekunden. So gibt es keinen Vergleich."
   },
   "attempts": {
     "title": "Versuche",
@@ -1923,7 +1925,7 @@
       "4": "Ohne Zeitgrenze, auf den Knien"
     },
     "broncoForm": {
-      "1": "Rasen, Stollenschuhe, Fuss auf oder über die Linie",
+      "1": "Rasen, Stollenschuhe, Fuss bei jeder Wende auf der Linie",
       "2": "Anders"
     },
     "rugbyPosition": {

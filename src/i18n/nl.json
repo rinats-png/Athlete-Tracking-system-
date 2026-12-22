@@ -536,7 +536,9 @@
     "deviceRequired": "Bij deze test hangt het resultaat af van het apparaat. Leg vast wat is gebruikt — anders is de waarde later niet vergelijkbaar.",
     "notANumber": "Geen eenduidig getal – bijv. {{example}}",
     "date": "Vul een geldige datum in",
-    "choice": "Kies een van de mogelijkheden"
+    "choice": "Kies een van de mogelijkheden",
+    "carryMismatch": "Het gewicht of de afstand past niet bij 2 × 18 kg en 4 × 22,86 m (91 m). Zo is er geen vergelijking.",
+    "rsiMismatch": "De index past niet bij spronghoogte en contacttijd. Bedoeld is hoogte in meters gedeeld door contacttijd in seconden. Zo is er geen vergelijking."
   },
   "attempts": {
     "title": "Pogingen",
@@ -1923,7 +1925,7 @@
       "4": "Zonder tijdslimiet, op de knieën"
     },
     "broncoForm": {
-      "1": "Gras, schoenen met noppen, voet op of over de lijn",
+      "1": "Gras, schoenen met noppen, bij elke keer een voet op de lijn",
       "2": "Anders"
     },
     "rugbyPosition": {

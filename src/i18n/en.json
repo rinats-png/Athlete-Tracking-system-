@@ -536,7 +536,9 @@
     "deviceRequired": "For this test the result depends on the device. Record what was used — otherwise the value is not comparable later.",
     "notANumber": "Not a clear number – e.g. {{example}}",
     "date": "Please enter a valid date",
-    "choice": "Please choose one of the options"
+    "choice": "Please choose one of the options",
+    "carryMismatch": "Load or distance does not match 2 × 18 kg and 4 × 22.86 m (91 m). As entered, there is no comparison.",
+    "rsiMismatch": "The index does not match jump height and contact time. It means height in metres divided by contact time in seconds. As entered, there is no comparison."
   },
   "attempts": {
     "title": "Attempts",
@@ -1923,7 +1925,7 @@
       "4": "No time limit, on the knees"
     },
     "broncoForm": {
-      "1": "Grass, studded boots, foot on or over the line",
+      "1": "Grass, studded boots, foot on the line at every turn",
       "2": "Other"
     },
     "rugbyPosition": {

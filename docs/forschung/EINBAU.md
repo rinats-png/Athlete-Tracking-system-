@@ -277,7 +277,7 @@ Die Angaben liegen in den Messwerten, eine Schemaänderung ist dafür nicht nöt
 | `shuttle_5x5m` | beide Füsse über die Linie | Schulkinder Québec, je Lebensjahr 6–12 | 101–277 | [10.3390/ijerph22030417](https://doi.org/10.3390/ijerph22030417) |
 | `inverted_row_max_reps` | modifizierter Klimmzug, Brust zum Band | Kinder USA, 6–11 und 12–15 | 231–370 | NCHS Data Brief 139, gemeinfrei |
 | `strength_10rm` | Bankdrücken mit der Langhantel, nur dieser Wert | Studenten USA, 18–25, je Gewichtsklasse | 44–301 | [10.47206/ijsc.v1i1.40](https://doi.org/10.47206/ijsc.v1i1.40) |
-| `farmers_carry` | 2 × 18 kg, 4 × 22,86 m, Absetzen erlaubt | Bewerbende der Feuerwehr, Kalifornien | 274 Männer, 31 Frauen | [10.3390/ijerph192113918](https://doi.org/10.3390/ijerph192113918) |
+| `farmers_carry` | 2 × 18 kg, 4 × 22,86 m, Absetzen erlaubt | Feuerwehr-Anwärter in Ausbildung, Kalifornien | 274 Männer, 31 Frauen | [10.3390/ijerph192113918](https://doi.org/10.3390/ijerph192113918) |
 | `multiple_jump_test` | Mittel der 5 besten von 10 Sprüngen, optisches Gitter | Freizeitaktive ab 18 | 45 Männer, 46 Frauen | [10.3390/sports14110482](https://doi.org/10.3390/sports14110482) |
 | `weighted_pull_up_1rm` | direktes 1RM, Griff wie Quelle | Spezialeinheit der Polizei, Australien | 47 | [10.1186/s13102-022-00502-5](https://doi.org/10.1186/s13102-022-00502-5) |
 | `lactate_step_test` | zwei feste Protokolle, nie gemischt | Berufsfussball 3./4. Liga; Nachwuchskader 13–18 | 152; 45 und 55 | [10.3389/fphys.2019.00886](https://doi.org/10.3389/fphys.2019.00886), [10.1007/s00421-022-05084-1](https://doi.org/10.1007/s00421-022-05084-1) |
