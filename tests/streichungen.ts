@@ -43,7 +43,7 @@ export function pruefeVerboten(quelle: Text[], verboten: Partial<Record<Sprache,
       : sprache === 'en' ? [...quelle.map((t) => t.en), ...Object.keys(inhalte('en'))]
       : (Object.values(inhalte(sprache)) as string[])
     for (const wendung of wendungen!) {
-      expect(alle.filter((s) => s.includes(wendung)), `${sprache}: «${wendung}»`).toEqual([])
+      expect.soft(alle.filter((s) => s.includes(wendung)), `${sprache}: «${wendung}»`).toEqual([])
     }
   }
 }

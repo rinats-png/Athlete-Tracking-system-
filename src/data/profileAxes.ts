@@ -99,8 +99,8 @@ export const PROFILE_AXES: Record<string, ProfileAxis> = {
     id: 'grip',
     name: { de: 'Griffkraft', en: 'Grip' },
     meaning: {
-      de: 'Griffkraft je Körpergewicht. In Griffkampfsportarten entscheidet sie die letzten Minuten.',
-      en: 'Grip strength per body weight. In gripping sports it decides the final minutes.',
+      de: 'Griffkraft je Körpergewicht.',
+      en: 'Grip strength per body weight.',
     },
     source: { kind: 'metric', metricKey: 'grip_relative', direction: 'higher_is_better' },
   },
@@ -135,8 +135,8 @@ export const PROFILE_AXES: Record<string, ProfileAxis> = {
     id: 'durability',
     name: { de: 'Dauerbelastbarkeit', en: 'Durability' },
     meaning: {
-      de: 'Anstieg der Herzfrequenz bei gleichbleibendem Tempo. Auf Langdistanzen aussagekräftiger als jeder Maximalwert.',
-      en: 'Rise in heart rate at constant pace. Over long distances more telling than any maximal value.',
+      de: 'Anstieg der Herzfrequenz bei gleichbleibendem Tempo.',
+      en: 'Rise in heart rate at constant pace.',
     },
     source: { kind: 'metric', metricKey: 'hr_drift_percent', direction: 'lower_is_better' },
   },

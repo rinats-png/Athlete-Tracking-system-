@@ -889,7 +889,8 @@
     "setMain": "Als Hauptsportart",
     "isMain": "Hauptsportart",
     "isAdditional": "Weitere Sportart",
-    "profileTitle": "Performance-Profil {{sport}}"
+    "profileTitle": "Performance-Profil {{sport}}",
+    "rationaleNote": "Einschätzung von KYDON, nicht wissenschaftlich geprüft."
   },
   "testCard": {
     "lastValue": "Letztes Ergebnis",

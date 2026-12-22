@@ -395,9 +395,9 @@
     "en": "Grip",
     "de": "Griffkraft"
   },
-  "Grip strength per body weight. In gripping sports it decides the final minutes.": {
-    "en": "Grip strength per body weight. In gripping sports it decides the final minutes.",
-    "de": "Griffkraft je Körpergewicht. In Griffkampfsportarten entscheidet sie die letzten Minuten."
+  "Grip strength per body weight.": {
+    "en": "Grip strength per body weight.",
+    "de": "Griffkraft je Körpergewicht."
   },
   "Fight endurance": {
     "en": "Fight endurance",
@@ -427,9 +427,9 @@
     "en": "Durability",
     "de": "Dauerbelastbarkeit"
   },
-  "Rise in heart rate at constant pace. Over long distances more telling than any maximal value.": {
-    "en": "Rise in heart rate at constant pace. Over long distances more telling than any maximal value.",
-    "de": "Anstieg der Herzfrequenz bei gleichbleibendem Tempo. Auf Langdistanzen aussagekräftiger als jeder Maximalwert."
+  "Rise in heart rate at constant pace.": {
+    "en": "Rise in heart rate at constant pace.",
+    "de": "Anstieg der Herzfrequenz bei gleichbleibendem Tempo."
   },
   "Bike threshold": {
     "en": "Bike threshold",
@@ -731,9 +731,9 @@
     "en": "The determinants are well described: maximal oxygen uptake, threshold, running economy and pacing. A personal best collapses them into one number and hides which of them is limiting.",
     "de": "Die Leistungsdeterminanten sind gut beschrieben: maximale Sauerstoffaufnahme, Schwelle, Laufökonomie und Renneinteilung. Eine Bestzeit fasst sie zu einer Zahl zusammen und verdeckt damit, welche davon begrenzt."
   },
-  "The one endurance sport with direct power measurement in watts. Threshold, fatigue resistance and efficiency are therefore measured rather than estimated.": {
-    "en": "The one endurance sport with direct power measurement in watts. Threshold, fatigue resistance and efficiency are therefore measured rather than estimated.",
-    "de": "Die einzige Ausdauersportart mit direkter Leistungsmessung in Watt. Dadurch sind Schwelle, Ermüdungsresistenz und Wirkungsgrad unmittelbar messbar statt geschätzt."
+  "Power can be measured directly in watts. This allows threshold and fatigue resistance to be tracked over time.": {
+    "en": "Power can be measured directly in watts. This allows threshold and fatigue resistance to be tracked over time.",
+    "de": "Die Leistung lässt sich direkt in Watt messen. Schwelle und Ermüdungsresistenz lassen sich damit über die Zeit verfolgen."
   },
   "Strongly technique-driven: two swimmers with equal endurance are separated by stroke length and body position. Kinematic measures therefore belong beside the physiological ones.": {
     "en": "Strongly technique-driven: two swimmers with equal endurance are separated by stroke length and body position. Kinematic measures therefore belong beside the physiological ones.",
@@ -755,13 +755,13 @@
     "en": "A load structure of grip strength, trunk strength and repeated explosive actions under fatigue. Close to judo, but with a markedly higher share of ground work and isometric trunk output.",
     "de": "Belastungsstruktur aus Griffkraft, Rumpfkraft und wiederholten explosiven Aktionen unter Ermüdung. Nahe an Judo, aber mit deutlich höherem Anteil an Bodenarbeit und isometrischer Rumpfleistung."
   },
-  "Long bouts with positional changes on the ground. Over ten minutes, grip strength and isometric holding limit performance, not peak force.": {
-    "en": "Long bouts with positional changes on the ground. Over ten minutes, grip strength and isometric holding limit performance, not peak force.",
-    "de": "Lange Kampfdauer mit Positionswechseln am Boden. Griffkraft und isometrische Haltearbeit sind über zehn Minuten leistungsbegrenzend, nicht die Spitzenkraft."
+  "Long bouts with positional changes on the ground. Grip strength and isometric holding therefore belong in the profile.": {
+    "en": "Long bouts with positional changes on the ground. Grip strength and isometric holding therefore belong in the profile.",
+    "de": "Lange Kampfdauer mit Positionswechseln am Boden. Griffkraft und isometrische Haltearbeit gehören deshalb ins Profil."
   },
-  "Several rounds with short breaks. Punch rate across the round and recovery between rounds decide the outcome more than single-punch force.": {
-    "en": "Several rounds with short breaks. Punch rate across the round and recovery between rounds decide the outcome more than single-punch force.",
-    "de": "Mehrere Runden mit kurzen Pausen. Schlagfrequenz über die Rundendauer und die Erholung zwischen den Runden bestimmen das Ergebnis stärker als die einzelne Schlagkraft."
+  "Several rounds with short breaks. The focus is on punch rate across the round and recovery between rounds.": {
+    "en": "Several rounds with short breaks. The focus is on punch rate across the round and recovery between rounds.",
+    "de": "Mehrere Runden mit kurzen Pausen. Im Vordergrund stehen die Schlagfrequenz über die Rundendauer und die Erholung zwischen den Runden."
   },
   "As boxing, with a large lower-body share added. Repeatability of kicks under fatigue is the quantity a personal best does not show.": {
     "en": "As boxing, with a large lower-body share added. Repeatability of kicks under fatigue is the quantity a personal best does not show.",
@@ -791,57 +791,57 @@
     "en": "Very short lunges in high number, loaded asymmetrically. First-step speed and changes of direction on the piste are the decisive quantities.",
     "de": "Sehr kurze Ausfallbewegungen in hoher Zahl, einseitig belastet. Antritt und Richtungswechsel auf der Planche sind die bestimmenden Grössen."
   },
-  "Eight 1 km runs alternating with eight standardised strength-endurance stations. The standardisation makes it unusually accessible diagnostically; the limiter is regularly strength endurance, not running.": {
-    "en": "Eight 1 km runs alternating with eight standardised strength-endurance stations. The standardisation makes it unusually accessible diagnostically; the limiter is regularly strength endurance, not running.",
-    "de": "Acht 1-km-Läufe im Wechsel mit acht standardisierten Kraftausdauerstationen. Die Standardisierung macht das Format diagnostisch ungewöhnlich gut zugänglich; begrenzend ist regelmässig die Kraftausdauer, nicht die Laufleistung."
+  "Eight 1 km runs alternating with eight standardised strength-endurance stations. The standardisation makes the format readily accessible diagnostically.": {
+    "en": "Eight 1 km runs alternating with eight standardised strength-endurance stations. The standardisation makes the format readily accessible diagnostically.",
+    "de": "Acht 1-km-Läufe im Wechsel mit acht standardisierten Kraftausdauerstationen. Die Standardisierung macht das Format diagnostisch gut zugänglich."
   },
   "Competition formats change from year to year; the demand does not: hold up on every axis at once. A complete profile here is not an added benefit but the preparation itself.": {
     "en": "Competition formats change from year to year; the demand does not: hold up on every axis at once. A complete profile here is not an added benefit but the preparation itself.",
     "de": "Wettkampfformate wechseln von Jahr zu Jahr, die Anforderung bleibt: auf allen Achsen gleichzeitig bestehen. Ein vollständiges Profil ist hier kein Zusatznutzen, sondern die Vorbereitung selbst."
   },
-  "No competition, but the question \"where do I stand?\" — across sports. Tested are the four quantities with the most robust reference values across the general population: grip strength, aerobic capacity, jump power and acceleration.": {
-    "en": "No competition, but the question \"where do I stand?\" — across sports. Tested are the four quantities with the most robust reference values across the general population: grip strength, aerobic capacity, jump power and acceleration.",
-    "de": "Kein Wettkampf, aber die Frage «Wo stehe ich?» — sportartübergreifend. Getestet werden die vier Grössen, für die es die belastbarsten Referenzwerte über alle Bevölkerungsgruppen gibt: Griffkraft, aerobe Kapazität, Sprungkraft und Antritt."
+  "No competition, but the question \"where do I stand?\" — across sports. Four basic quantities are tested: grip strength, aerobic capacity, jump power and acceleration.": {
+    "en": "No competition, but the question \"where do I stand?\" — across sports. Four basic quantities are tested: grip strength, aerobic capacity, jump power and acceleration.",
+    "de": "Kein Wettkampf, aber die Frage «Wo stehe ich?» — sportartübergreifend. Getestet werden vier Grundgrössen: Griffkraft, aerobe Kapazität, Sprungkraft und Antritt."
   },
-  "Running under added load with grip, pulling and climbing sections. Grip strength at the end of a long run is where most races are decided.": {
-    "en": "Running under added load with grip, pulling and climbing sections. Grip strength at the end of a long run is where most races are decided.",
-    "de": "Laufen unter Zusatzlast, mit Griff-, Zug- und Kletteranteilen. Die Griffkraft am Ende eines langen Laufs ist die Grösse, an der die meisten Läufe entschieden werden."
+  "Running under added load with grip, pulling and climbing sections. Grip strength therefore belongs in the profile.": {
+    "en": "Running under added load with grip, pulling and climbing sections. Grip strength therefore belongs in the profile.",
+    "de": "Laufen unter Zusatzlast, mit Griff-, Zug- und Kletteranteilen. Die Griffkraft gehört deshalb ins Profil."
   },
-  "Short enough for maximal oxygen uptake to dominate, long enough for a clear threshold share. The distance where base work shows up fastest.": {
-    "en": "Short enough for maximal oxygen uptake to dominate, long enough for a clear threshold share. The distance where base work shows up fastest.",
-    "de": "Kurz genug, dass die maximale Sauerstoffaufnahme dominiert, lang genug für einen deutlichen Schwellenanteil. Damit die Distanz, an der sich Grundlagenarbeit am schnellsten zeigt."
+  "Short enough for maximal oxygen uptake to dominate, long enough for a clear threshold share.": {
+    "en": "Short enough for maximal oxygen uptake to dominate, long enough for a clear threshold share.",
+    "de": "Kurz genug, dass die maximale Sauerstoffaufnahme dominiert, lang genug für einen deutlichen Schwellenanteil."
   },
-  "Close to threshold over the whole distance. Whoever fades here usually has a threshold problem, not a maximal-oxygen-uptake problem.": {
-    "en": "Close to threshold over the whole distance. Whoever fades here usually has a threshold problem, not a maximal-oxygen-uptake problem.",
-    "de": "Nahe an der Schwelle über die volle Distanz. Wer hier nachlässt, hat meist ein Schwellenproblem und kein Problem der maximalen Sauerstoffaufnahme."
+  "Close to threshold over the whole distance.": {
+    "en": "Close to threshold over the whole distance.",
+    "de": "Nahe an der Schwelle über die volle Distanz."
   },
-  "The first distance where economy and fatigue resistance dominate over raw oxygen uptake. A 10 km time predicts the half only as far as economy holds.": {
-    "en": "The first distance where economy and fatigue resistance dominate over raw oxygen uptake. A 10 km time predicts the half only as far as economy holds.",
-    "de": "Erste Distanz, auf der Ökonomie und Ermüdungsresistenz über die reine Sauerstoffaufnahme dominieren. Die 10-km-Zeit sagt die Halbmarathonzeit nur so gut voraus, wie die Ökonomie hält."
+  "21.1 km, a little more than twice 10 km. A 10 km time predicts the half marathon time only roughly.": {
+    "en": "21.1 km, a little more than twice 10 km. A 10 km time predicts the half marathon time only roughly.",
+    "de": "21,1 km, gut doppelt so lang wie 10 km. Die 10-km-Zeit sagt die Halbmarathonzeit nur ungefähr voraus."
   },
-  "Multifactorial: economy, fatigue resistance, body composition and pacing act together. A single test number explains performance here less than at any other running distance.": {
-    "en": "Multifactorial: economy, fatigue resistance, body composition and pacing act together. A single test number explains performance here less than at any other running distance.",
-    "de": "Multifaktoriell: Ökonomie, Ermüdungsresistenz, Körperzusammensetzung und Renneinteilung wirken zusammen. Eine einzelne Testzahl erklärt die Leistung hier am wenigsten von allen Laufdistanzen."
+  "Multifactorial: economy, fatigue resistance, body composition and pacing act together.": {
+    "en": "Multifactorial: economy, fatigue resistance, body composition and pacing act together.",
+    "de": "Multifaktoriell: Ökonomie, Ermüdungsresistenz, Körperzusammensetzung und Renneinteilung wirken zusammen."
   },
-  "Climbs and descents shift the load towards eccentric work and trunk stability. A track time is a weak predictor here.": {
-    "en": "Climbs and descents shift the load towards eccentric work and trunk stability. A track time is a weak predictor here.",
-    "de": "Anstiege und Abfahrten verschieben die Belastung auf exzentrische Arbeit und Rumpfstabilität. Eine Bahnzeit ist hier ein schwacher Prädiktor."
+  "Climbs and descents shift the load towards eccentric work and trunk stability.": {
+    "en": "Climbs and descents shift the load towards eccentric work and trunk stability.",
+    "de": "Anstiege und Abfahrten verschieben die Belastung auf exzentrische Arbeit und Rumpfstabilität."
   },
-  "Over this duration it is not peak output that decides but efficiency at low intensity and the ability to hold it. Maximal tests say little.": {
-    "en": "Over this duration it is not peak output that decides but efficiency at low intensity and the ability to hold it. Maximal tests say little.",
-    "de": "Über diese Dauer entscheidet nicht die Spitzenleistung, sondern der Wirkungsgrad bei niedriger Intensität und die Fähigkeit, ihn zu halten. Maximaltests sagen wenig."
+  "The focus is on efficiency at low intensity and the ability to hold it over this duration.": {
+    "en": "The focus is on efficiency at low intensity and the ability to hold it over this duration.",
+    "de": "Im Vordergrund stehen der Wirkungsgrad bei niedriger Intensität und die Fähigkeit, ihn über diese Dauer zu halten."
   },
   "A long base load with repeated hard efforts. What decides it is power at threshold and the ability to return there after an attack.": {
     "en": "A long base load with repeated hard efforts. What decides it is power at threshold and the ability to return there after an attack.",
     "de": "Lange Grundbelastung mit wiederholten harten Antritten. Entscheidend ist die Leistung an der Schwelle und die Fähigkeit, nach einem Antritt wieder dorthin zurückzukehren."
   },
-  "Steady maximal output with no draft. The purest threshold test in cycling — nothing counts but sustainable power.": {
-    "en": "Steady maximal output with no draft. The purest threshold test in cycling — nothing counts but sustainable power.",
-    "de": "Gleichmässige Maximalleistung ohne Windschatten. Die reinste Schwellenprüfung im Radsport — hier zählt nichts als die haltbare Leistung."
+  "Steady maximal output with no draft. The focus is on sustainable power.": {
+    "en": "Steady maximal output with no draft. The focus is on sustainable power.",
+    "de": "Gleichmässige Maximalleistung ohne Windschatten. Im Vordergrund steht die haltbare Leistung."
   },
-  "Very short maximal efforts with full recovery. Peak power and its repeatability are the only relevant quantities; threshold hardly matters.": {
-    "en": "Very short maximal efforts with full recovery. Peak power and its repeatability are the only relevant quantities; threshold hardly matters.",
-    "de": "Sehr kurze Maximalbelastungen mit vollständiger Erholung. Spitzenleistung und ihre Wiederholbarkeit sind die einzigen relevanten Grössen; die Schwelle spielt kaum eine Rolle."
+  "Very short maximal efforts with full recovery. The focus is on peak power and its repeatability.": {
+    "en": "Very short maximal efforts with full recovery. The focus is on peak power and its repeatability.",
+    "de": "Sehr kurze Maximalbelastungen mit vollständiger Erholung. Im Vordergrund stehen Spitzenleistung und ihre Wiederholbarkeit."
   },
   "A constant alternation of surge and recovery off-road, plus high demands on trunk and upper body. A pure threshold profile describes only half of it.": {
     "en": "A constant alternation of surge and recovery off-road, plus high demands on trunk and upper body. A pure threshold profile describes only half of it.",
@@ -851,41 +851,41 @@
     "en": "A mixed profile of road and off-road over very long duration. Robustness and pacing weigh more than peak output.",
     "de": "Mischprofil aus Strasse und Gelände über sehr lange Dauer. Robustheit und Renneinteilung wiegen schwerer als die Spitzenleistung."
   },
-  "The fastest and best-studied stroke. Stroke length and rate separate swimmers of equal endurance more sharply than any physiological value.": {
-    "en": "The fastest and best-studied stroke. Stroke length and rate separate swimmers of equal endurance more sharply than any physiological value.",
-    "de": "Die schnellste und am besten untersuchte Lage. Zuglänge und Zugfrequenz trennen Schwimmer mit gleicher Ausdauer deutlicher als jeder physiologische Wert."
+  "Stroke length and rate belong beside the endurance values here.": {
+    "en": "Stroke length and rate belong beside the endurance values here.",
+    "de": "Zuglänge und Zugfrequenz gehören hier neben die Ausdauerwerte."
   },
   "Its own body position and breathing rhythm. Freestyle measures do not transfer, so the stroke needs its own timed trials.": {
     "en": "Its own body position and breathing rhythm. Freestyle measures do not transfer, so the stroke needs its own timed trials.",
     "de": "Eigene Wasserlage und Atemrhythmik. Kennwerte aus dem Freistil lassen sich nicht übertragen, weshalb die Lage eine eigene Zeitmessung braucht."
   },
-  "The most technique-driven stroke: efficiency varies between swimmers more than strength does. Stroke length is the single most informative number.": {
-    "en": "The most technique-driven stroke: efficiency varies between swimmers more than strength does. Stroke length is the single most informative number.",
-    "de": "Am stärksten technikbestimmte Lage: der Wirkungsgrad schwankt zwischen Schwimmern stärker als die Kraft. Zuglänge ist hier die aussagekräftigste Einzelzahl."
+  "A strongly technique-driven stroke. Stroke length therefore belongs beside the time.": {
+    "en": "A strongly technique-driven stroke. Stroke length therefore belongs beside the time.",
+    "de": "Stark technikbestimmte Lage. Die Zuglänge gehört deshalb neben die Zeit."
   },
-  "The highest anaerobic load of all strokes over short distances. Upper-body strength endurance and trunk work limit before endurance does.": {
-    "en": "The highest anaerobic load of all strokes over short distances. Upper-body strength endurance and trunk work limit before endurance does.",
-    "de": "Höchste anaerobe Last aller Lagen bei kurzer Distanz. Kraftausdauer des Oberkörpers und Rumpfarbeit begrenzen früher als die Ausdauer."
+  "The focus is on upper-body strength endurance and trunk work.": {
+    "en": "The focus is on upper-body strength endurance and trunk work.",
+    "de": "Im Vordergrund stehen Kraftausdauer des Oberkörpers und Rumpfarbeit."
   },
   "Long duration with no wall and no lane. Pace control and sighting weigh more than a best time over a pool distance.": {
     "en": "Long duration with no wall and no lane. Pace control and sighting weigh more than a best time over a pool distance.",
     "de": "Lange Dauer ohne Wand und ohne Bahnbegrenzung. Tempokontrolle und Orientierung wiegen schwerer als die Bestzeit über eine Bahnstrecke."
   },
-  "750 m / 20 km / 5 km. Short enough to ride and run near threshold throughout — transitions cost proportionally the most here.": {
-    "en": "750 m / 20 km / 5 km. Short enough to ride and run near threshold throughout — transitions cost proportionally the most here.",
-    "de": "750 m / 20 km / 5 km. Kurz genug, dass durchgehend nahe der Schwelle gefahren und gelaufen wird — die Wechsel kosten hier anteilig am meisten."
+  "750 m / 20 km / 5 km. Because total time is short, transitions take up a larger share of it.": {
+    "en": "750 m / 20 km / 5 km. Because total time is short, transitions take up a larger share of it.",
+    "de": "750 m / 20 km / 5 km. Weil die Gesamtzeit kurz ist, fallen die Wechsel anteilig stärker ins Gewicht."
   },
-  "1.5 / 40 / 10 km. The core diagnostic question is running performance after the bike — a value three separate personal bests do not show.": {
-    "en": "1.5 / 40 / 10 km. The core diagnostic question is running performance after the bike — a value three separate personal bests do not show.",
-    "de": "1,5 / 40 / 10 km. Die diagnostische Kernfrage ist die Laufleistung nach der Radbelastung — ein Wert, den drei getrennte Bestzeiten nicht zeigen."
+  "1.5 / 40 / 10 km. Three separate personal bests do not show how well someone still runs after the bike.": {
+    "en": "1.5 / 40 / 10 km. Three separate personal bests do not show how well someone still runs after the bike.",
+    "de": "1,5 / 40 / 10 km. Drei getrennte Bestzeiten zeigen nicht, wie gut jemand nach dem Rad noch läuft."
   },
   "The first distance where fuelling and pacing draw level with capacity. A high threshold helps little if it does not hold for four hours.": {
     "en": "The first distance where fuelling and pacing draw level with capacity. A high threshold helps little if it does not hold for four hours.",
     "de": "Erste Distanz, auf der Energieversorgung und Renneinteilung mit der Leistungsfähigkeit gleichziehen. Ein hoher Schwellenwert nützt wenig, wenn er nicht über vier Stunden trägt."
   },
-  "Over this duration efficiency at submaximal intensity decides, not peak output. Maximal tests are the least informative kind of test here.": {
-    "en": "Over this duration efficiency at submaximal intensity decides, not peak output. Maximal tests are the least informative kind of test here.",
-    "de": "Über diese Dauer entscheidet der Wirkungsgrad bei submaximaler Intensität, nicht die Spitzenleistung. Maximaltests sind hier die am wenigsten aussagekräftige Testart."
+  "The focus is on efficiency at submaximal intensity over this duration.": {
+    "en": "The focus is on efficiency at submaximal intensity over this duration.",
+    "de": "Im Vordergrund steht der Wirkungsgrad bei submaximaler Intensität über diese Dauer."
   },
   "The requirement is not peak performance but reliably producing a rarely occurring maximal effort from rest: pursuit, restraint, carrying.": {
     "en": "The requirement is not peak performance but reliably producing a rarely occurring maximal effort from rest: pursuit, restraint, carrying.",
@@ -911,9 +911,9 @@
     "en": "Jump height and repeated changes of direction across four quarters. What is measured is what decides reach at the rim and the first step — not shooting percentage.",
     "de": "Sprungkraft und wiederholte Richtungswechsel über vier Viertel. Gemessen wird, was die Reichhöhe am Korb und den ersten Schritt entscheidet — nicht die Wurfquote."
   },
-  "Acceleration, change of direction and throwing arm under contact over sixty minutes. Grip strength is included because it is the first thing to fade in contact.": {
-    "en": "Acceleration, change of direction and throwing arm under contact over sixty minutes. Grip strength is included because it is the first thing to fade in contact.",
-    "de": "Antritt, Richtungswechsel und Wurfarm unter Zweikampfbelastung über sechzig Minuten. Die Griffkraft steht dabei, weil sie im Zweikampf zuerst nachlässt."
+  "Acceleration, change of direction and throwing arm under contact over sixty minutes. Grip strength is added.": {
+    "en": "Acceleration, change of direction and throwing arm under contact over sixty minutes. Grip strength is added.",
+    "de": "Antritt, Richtungswechsel und Wurfarm unter Zweikampfbelastung über sechzig Minuten. Dazu kommt die Griffkraft."
   },
   "Jump height, repeated across a long set. The gap between jumps with and without a countermovement shows how well the stretch-shortening cycle is used.": {
     "en": "Jump height, repeated across a long set. The gap between jumps with and without a countermovement shows how well the stretch-shortening cycle is used.",

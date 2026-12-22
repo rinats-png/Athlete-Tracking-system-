@@ -889,7 +889,8 @@
     "setMain": "Gør til hovedsport",
     "isMain": "Hovedsport",
     "isAdditional": "Yderligere sport",
-    "profileTitle": "Præstationsprofil {{sport}}"
+    "profileTitle": "Præstationsprofil {{sport}}",
+    "rationaleNote": "KYDONs vurdering, ikke videnskabeligt gennemgået."
   },
   "testCard": {
     "lastValue": "Seneste resultat",

@@ -434,8 +434,8 @@ export const HYBRID_TESTS: TestBlueprint[] = [
 
 export const ENDURANCE_SPORT_TESTS: TestBlueprint[] = [
   timeTrial(
-    'run_10k', 540, 10000, 1500, 14400, '10 km Lauf', '10 km run', '10 km', 'Nahe an der Schwelle über die volle Distanz. Wer hier nachlässt, hat meist ein Schwellenproblem und kein Problem der maximalen Sauerstoffaufnahme.',
-    'Close to threshold over the whole distance. Whoever fades here usually has a threshold problem, not a maximal-oxygen-uptake problem.',
+    'run_10k', 540, 10000, 1500, 14400, '10 km Lauf', '10 km run', '10 km', 'Nahe an der Schwelle über die volle Distanz.',
+    'Close to threshold over the whole distance.',
     'Vermessene flache Strecke oder Bahn, gleichmässig eingeteilt. An einem anderen Tag als andere Ausdauertests durchführen.',
     'Measured flat route or track, evenly paced. Perform on a different day from other endurance tests.',
     'Vermessene Strecke, Stoppuhr', 'Measured route, stopwatch', [['measured_course'], ['stopwatch']], ['avg_pace_s_per_km'],

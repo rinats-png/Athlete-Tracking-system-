@@ -889,7 +889,8 @@
     "setMain": "Tot hoofdsport maken",
     "isMain": "Hoofdsport",
     "isAdditional": "Verdere sport",
-    "profileTitle": "Prestatieprofiel {{sport}}"
+    "profileTitle": "Prestatieprofiel {{sport}}",
+    "rationaleNote": "Inschatting van KYDON, niet wetenschappelijk getoetst."
   },
   "testCard": {
     "lastValue": "Laatste resultaat",
