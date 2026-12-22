@@ -1128,7 +1128,7 @@
       "3": "Anden fjerdedel oppefra inden for konkurrencefeltet",
       "4": "Øverste fjerdedel inden for konkurrencefeltet"
     },
-    "readByAi": "Værdierne er læst to gange fra kilden af en AI, endnu ikke kontrolleret af en fagperson."
+    "readByAi": "Værdierne er læst eller beregnet to gange fra kilden af en AI, endnu ikke kontrolleret af en fagperson."
   },
   "reminders": {
     "eyebrow": "Historik",

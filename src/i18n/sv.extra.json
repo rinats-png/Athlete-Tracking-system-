@@ -1128,7 +1128,7 @@
       "3": "Andra fjärdedelen uppifrån inom tävlingsfältet",
       "4": "Översta fjärdedelen inom tävlingsfältet"
     },
-    "readByAi": "Värdena har lästs två gånger ur källan av en AI, ännu inte granskade av en fackperson."
+    "readByAi": "Värdena har lästs eller beräknats två gånger ur källan av en AI, ännu inte granskade av en fackperson."
   },
   "reminders": {
     "eyebrow": "Historik",

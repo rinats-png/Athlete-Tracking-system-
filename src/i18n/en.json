@@ -707,6 +707,7 @@
       "comparison_locked": "A published norm exists for this test, but its protocol differs from the app’s — a comparison would not be valid. The value stays comparable with yourself.",
       "license_pending": "A published norm exists for this group, but its use is not cleared — it is not shown. The value stays comparable with yourself.",
       "reference_withdrawn": "The earlier comparison value for this test has been withdrawn: checking the source did not confirm it for this group. The value stays comparable with yourself.",
+      "data_doubt": "Comparison values exist for this test, but there are doubts about the underlying data of the source that could not be settled. That is why KYDON compares only with your own values here.",
       "old_protocol": "Measured under earlier instructions — no rating against reference values.",
       "no_level": "The comparison values apply to a specific performance level. Your profile does not state one for this sport.",
       "no_position": "The comparison values apply to a specific position or event. Your profile does not state one for this sport.",

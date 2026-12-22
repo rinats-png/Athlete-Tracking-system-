@@ -1128,7 +1128,7 @@
       "3": "Deuxième quart en partant du haut au sein des concurrents en compétition",
       "4": "Quart supérieur au sein des concurrents en compétition"
     },
-    "readByAi": "Valeurs lues deux fois dans la source par une IA, pas encore vérifiées par un spécialiste."
+    "readByAi": "Valeurs lues ou calculées deux fois à partir de la source par une IA, pas encore vérifiées par un spécialiste."
   },
   "reminders": {
     "eyebrow": "Historique",

@@ -255,29 +255,29 @@ export const GRUPPENTEXT: Record<string, Gruppentext> = {
   ttest_taekwondo: {
     name: { de: 'Taekwondo, regionale Kämpfer aus dem Iran', en: 'Taekwondo, regional fighters from Iran' },
     hinweis: {
-      de: 'Von Hand gestoppt, zuerst nach links gelaufen, jede Markierung mit der Hand berührt. Der schnellere von zwei Versuchen zählt, in der App von dreien. Nur Männer mit Rot- oder Schwarzgurt aus einem Land. Median von KYDON aus den Einzelwerten gerechnet.',
-      en: 'Timed by hand, first movement to the left, every marker touched with the hand. The faster of two attempts counts, of three in the app. Only men with a red or black belt from one country. Median calculated by KYDON from the individual values.',
+      de: 'Von Hand gestoppt, zuerst nach links gelaufen, jede Markierung mit der Hand berührt. Der schnellere von zwei Versuchen zählt; die App lässt zwei bis drei zu. Nur Männer mit Rot- oder Schwarzgurt aus einem Land. Median von KYDON aus den Einzelwerten gerechnet.',
+      en: 'Timed by hand, first movement to the left, every marker touched with the hand. The faster of two attempts counts; the app allows two to three. Only men with a red or black belt from one country. Median calculated by KYDON from the individual values.',
     },
   },
   bjj_sprung: {
     name: { de: 'Brasilianisches Jiu-Jitsu, Wettkämpfer aus Polen', en: 'Brazilian jiu-jitsu, competitors from Poland' },
     hinweis: {
-      de: 'Männer mit Blau- bis Schwarzgurt aus zwei Vereinen. Der weitere von zwei Sprüngen zählt, in der App von dreien. Gelandet wurde auf Turnmatten. Aus zwei gedruckten Teilgruppen von KYDON zusammengerechnet.',
-      en: 'Men with a blue to black belt from two clubs. The longer of two jumps counts, of three in the app. Landing was on gym mats. Combined by KYDON from two published subgroups.',
+      de: 'Männer mit Blau- bis Schwarzgurt aus zwei Vereinen, von lokalem bis internationalem Niveau. Der weitere von zwei Sprüngen zählt, in der App von dreien. Gelandet wurde auf Turnmatten. Aus zwei gedruckten Teilgruppen von KYDON zusammengerechnet.',
+      en: 'Men with a blue to black belt from two clubs, from local to international level. The longer of two jumps counts, of three in the app. Landing was on gym mats. Combined by KYDON from two published subgroups.',
     },
   },
   bjj_bank: {
     name: { de: 'Brasilianisches Jiu-Jitsu, Wettkämpfer aus Polen', en: 'Brazilian jiu-jitsu, competitors from Poland' },
     hinweis: {
-      de: 'Männer mit Blau- bis Schwarzgurt aus zwei Vereinen. Ob die Stange die Brust berühren und die Arme ganz gestreckt sein mussten, beschreibt die Quelle nicht; in der App ist beides Pflicht. Das Körpergewicht ist nicht berücksichtigt. Aus zwei gedruckten Teilgruppen von KYDON zusammengerechnet.',
-      en: 'Men with a blue to black belt from two clubs. The source does not describe whether the bar had to touch the chest and the arms had to be fully extended; the app requires both. Body weight is not taken into account. Combined by KYDON from two published subgroups.',
+      de: 'Männer mit Blau- bis Schwarzgurt aus zwei Vereinen, von lokalem bis internationalem Niveau. Ob die Stange die Brust berühren und die Arme ganz gestreckt sein mussten, beschreibt die Quelle nicht; in der App ist beides Pflicht. Das Körpergewicht ist nicht berücksichtigt. Aus zwei gedruckten Teilgruppen von KYDON zusammengerechnet.',
+      en: 'Men with a blue to black belt from two clubs, from local to international level. The source does not describe whether the bar had to touch the chest and the arms had to be fully extended; the app requires both. Body weight is not taken into account. Combined by KYDON from two published subgroups.',
     },
   },
   bjj_judogi: {
     name: { de: 'Brasilianisches Jiu-Jitsu, Wettkämpfer aus Polen', en: 'Brazilian jiu-jitsu, competitors from Poland' },
     hinweis: {
-      de: 'Männer mit Blau- bis Schwarzgurt aus zwei Vereinen. Die Quelle zählt eine Wiederholung bei grösster Beugung im Ellbogen, die App erst, wenn das Kinn über der Griffhöhe ist. Griffstelle, Tempo und Umgang mit Teilwiederholungen nennt die Quelle nicht. Aus zwei gedruckten Teilgruppen von KYDON zusammengerechnet.',
-      en: 'Men with a blue to black belt from two clubs. The source counts a repetition at maximum elbow flexion, the app only when the chin is above the grip height. The source does not state the grip position, the tempo or how partial repetitions are handled. Combined by KYDON from two published subgroups.',
+      de: 'Männer mit Blau- bis Schwarzgurt aus zwei Vereinen, von lokalem bis internationalem Niveau. Die Quelle zählt eine Wiederholung bei grösster Beugung im Ellbogen, die App erst, wenn das Kinn über der Griffhöhe ist. Griffstelle, Tempo und Umgang mit Teilwiederholungen nennt die Quelle nicht. Aus zwei gedruckten Teilgruppen von KYDON zusammengerechnet.',
+      en: 'Men with a blue to black belt from two clubs, from local to international level. The source counts a repetition at maximum elbow flexion, the app only when the chin is above the grip height. The source does not state the grip position, the tempo or how partial repetitions are handled. Combined by KYDON from two published subgroups.',
     },
   },
 }

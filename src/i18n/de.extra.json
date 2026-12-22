@@ -1128,7 +1128,7 @@
       "3": "Zweites Viertel von oben innerhalb des Wettkampffelds",
       "4": "Oberstes Viertel innerhalb des Wettkampffelds"
     },
-    "readByAi": "Werte zweimal von einer KI aus der Quelle gelesen, noch nicht von einer Fachperson geprüft."
+    "readByAi": "Werte zweimal von einer KI aus der Quelle gelesen oder gerechnet, noch nicht von einer Fachperson geprüft."
   },
   "reminders": {
     "eyebrow": "Verlauf",

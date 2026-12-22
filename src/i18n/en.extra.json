@@ -1128,7 +1128,7 @@
       "3": "Second quarter from the top within the competition field",
       "4": "Top quarter within the competition field"
     },
-    "readByAi": "Values read twice from the source by an AI, not yet checked by a specialist."
+    "readByAi": "Values read or calculated twice from the source by an AI, not yet checked by a specialist."
   },
   "reminders": {
     "eyebrow": "History",

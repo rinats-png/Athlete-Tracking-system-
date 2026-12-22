@@ -85,5 +85,5 @@ export function profileWouldHelp(references: ReferenceEntry[], person: Reference
 export function withheldGap(test: TestDefinition, person: ReferencePerson, measuredOn: string): RatingGap | null {
   const values = Object.fromEntries(metricKeysFor(test).map((key) => [key, 1]))
   const { gap } = selectReferences(test.slug, values, subjectBefore(person, measuredOn))
-  return gap != null && ['comparison_locked', 'license_pending', 'old_protocol', 'reference_withdrawn', 'age_open', 'sample_unproven'].includes(gap) ? gap : null
+  return gap != null && ['comparison_locked', 'license_pending', 'old_protocol', 'reference_withdrawn', 'data_doubt', 'age_open', 'sample_unproven'].includes(gap) ? gap : null
 }

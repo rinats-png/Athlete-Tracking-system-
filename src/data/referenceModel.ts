@@ -222,7 +222,7 @@ export interface WithheldReference {
   ageMin: number
   ageMax: number
   disciplineIds?: string[]
-  reason: 'protocol' | 'license' | 'review' | 'age' | 'sample'
+  reason: 'protocol' | 'license' | 'review' | 'data_doubt' | 'age' | 'sample'
   /** Kennung der Fundstelle oder des gesperrten Eintrags in der Referenzbasis. */
   basisId: string
 }
@@ -262,7 +262,7 @@ export interface WithdrawnReference {
   sex: WithheldReference['sex']
   ageMin: number
   ageMax: number
-  reason: Exclude<WithheldReference['reason'], 'age' | 'sample'>
+  reason: Exclude<WithheldReference['reason'], 'data_doubt' | 'age' | 'sample'>
   /** Die tatsächliche Fundstelle; null, wenn sich keine finden liess. */
   source: { study: string; doi: string | null; url: string | null } | null
   /** Befund der Prüfung. Nur für die Pflege, erscheint nicht in der Oberfläche. */

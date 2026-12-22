@@ -1128,7 +1128,7 @@
       "3": "Segundo cuarto desde arriba dentro del campo de competición",
       "4": "Cuarto superior dentro del campo de competición"
     },
-    "readByAi": "Valores leídos dos veces de la fuente por una IA, aún sin revisar por un especialista."
+    "readByAi": "Valores leídos o calculados dos veces a partir de la fuente por una IA, aún sin revisar por un especialista."
   },
   "reminders": {
     "eyebrow": "Historial",

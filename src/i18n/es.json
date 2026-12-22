@@ -707,6 +707,7 @@
       "comparison_locked": "Existe una norma publicada para este test, pero su protocolo difiere del de la app — una comparación no sería válida. El valor sigue siendo comparable contigo mismo.",
       "license_pending": "Existe una norma publicada para este grupo, pero su uso no está aclarado — no se muestra. El valor sigue siendo comparable contigo mismo.",
       "reference_withdrawn": "El valor de comparación anterior de este test se ha retirado: la revisión de la fuente no lo confirmó para este grupo. El valor sigue siendo comparable contigo mismo.",
+      "data_doubt": "Existen valores de comparación para este test, pero hay dudas sobre los datos originales de la fuente que no se han podido aclarar. Por eso KYDON compara aquí solo con tus propios valores.",
       "old_protocol": "Medido con unas instrucciones anteriores: sin valoración frente a valores de referencia.",
       "no_level": "Los valores de comparación valen para un nivel de rendimiento concreto. Tu perfil no indica ninguno para este deporte.",
       "no_position": "Los valores de comparación valen para una posición o prueba concreta. Tu perfil no indica ninguna para este deporte.",

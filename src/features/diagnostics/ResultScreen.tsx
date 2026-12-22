@@ -26,7 +26,7 @@ import { MetricMeaning, ShareLine, TargetPanel } from './TargetAndShare'
 import { assessQuality } from '@/domain/dataQuality'
 import { formulaFor } from '@/domain/formulaRegistry'
 import { formatDate, formatDuration, formatNumber, formatSigned } from '@/lib/format'
-import { formatResultValue } from '@/lib/resultView'
+import { formatReferenceValue, formatResultValue } from '@/lib/resultView'
 import { preparePhoto, type PhotoError } from '@/lib/photo'
 import { EditResultPanel } from './EditResultPanel'
 import type { ReferenceComparison } from '@/data/references'
@@ -424,7 +424,7 @@ function ComparisonBlock({
     // Mittel und Streuung stehen da, wie die Quelle sie nennt; ein Rang oder eine Schwelle folgt daraus nicht.
     rows.push({
       label: t('result.groupMean', { group: '' }).trim(),
-      value: `${formatNumber(entry.mean, locale, digits)}${entry.sd == null || comparison.smallSample ? '' : ` ${t('result.groupSd', { sd: formatNumber(entry.sd, locale, digits) })}`}`,
+      value: `${formatReferenceValue(entry, entry.mean, locale)}${entry.sd == null || comparison.smallSample ? '' : ` ${t('result.groupSd', { sd: formatReferenceValue(entry, entry.sd, locale) })}`}`,
     })
   }
   if (shown?.bands.length) {

@@ -90,7 +90,7 @@ export const REFERENCES: ReferenceEntry[] = [...BASE_REFERENCES, ...BASIS_REFERE
 export const WITHHELD_REFERENCES: WithheldReference[] = [...BASIS_WITHHELD, ...EXTENDED_WITHHELD, ...WITHDRAWN_WITHHELD]
 
 // Protokoll vor Lizenz: ein Protokollunterschied bleibt, auch wenn die Lizenz geklärt wird.
-const GRUND_RANG: Record<WithheldReference['reason'], number> = { protocol: 0, license: 1, age: 2, sample: 3, review: 4 }
+const GRUND_RANG: Record<WithheldReference['reason'], number> = { protocol: 0, license: 1, age: 2, sample: 3, data_doubt: 4, review: 5 }
 
 /** Passt eine gesperrte Norm auf diese Messung? Dieselben Regeln wie bei den Werten. */
 export function withheldFor(

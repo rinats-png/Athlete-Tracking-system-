@@ -707,6 +707,7 @@
       "comparison_locked": "Det finnes en publisert norm for denne testen, men protokollen avviker fra appens — en sammenligning ville ikke vært gyldig. Verdien forblir sammenlignbar med deg selv.",
       "license_pending": "Det finnes en publisert norm for denne gruppen, men bruken er ikke avklart — den vises ikke. Verdien forblir sammenlignbar med deg selv.",
       "reference_withdrawn": "Den tidligere sammenligningsverdien for denne testen er trukket tilbake: gjennomgangen av kilden bekreftet den ikke for denne gruppen. Verdien forblir sammenlignbar med deg selv.",
+      "data_doubt": "Det finnes sammenligningsverdier for denne testen, men det er tvil om de opprinnelige dataene i kilden som ikke lot seg avklare. Derfor sammenligner KYDON her bare med dine egne verdier.",
       "old_protocol": "Målt etter en tidligere instruksjon — ingen vurdering mot referanseverdier.",
       "no_level": "Sammenligningsverdiene gjelder for et bestemt prestasjonsnivå. Profilen din oppgir ikke noe for denne idretten.",
       "no_position": "Sammenligningsverdiene gjelder for en bestemt posisjon eller øvelse. Profilen din oppgir ingen for denne idretten.",

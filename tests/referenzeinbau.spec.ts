@@ -6,6 +6,7 @@ import { REFERENCES, WITHHELD_REFERENCES, type ReferenceEntry } from '../src/dat
 import { readByAi } from '../src/data/referencesBase'
 import { possibleReferences, profileWouldHelp } from '../src/features/tests/preparation'
 import { selectReferences, type RatingGap, type SubjectContext } from '../src/domain/referenceSelection'
+import { getTest } from '../src/data/testCatalog'
 import type { PerformanceLevel } from '../src/types/domain'
 
 /**
@@ -44,7 +45,7 @@ test.describe('Bestand gegen beide Lesungen', () => {
   })
 
   test('jede übernommene Zeile nennt Lizenz, Quelle, Hinweis und den ehrlichen Prüfstand', () => {
-    const neu = REFERENZBASIS.eintraege.filter((e) => e.pruefung.leser === 'ki' && !e.herkunft && !WITHHELD_REFERENCES.some((w) => w.basisId === e.id))
+    const neu = REFERENZBASIS.eintraege.filter((e) => e.pruefung.leser === 'ki' && !e.id.startsWith('opl-') && !WITHHELD_REFERENCES.some((w) => w.basisId === e.id))
     expect(neu.length).toBeGreaterThan(100)
     for (const e of neu) {
       const r = regel(e.id)
@@ -351,7 +352,7 @@ test.describe('Gruppe C: Ausdauer und Zeiten', () => {
   test('1000 m: ohne Vergleich, weil die Rohzeiten der Quellen nicht prüfbar sind', () => {
     for (const alter of [14, 17, 18, 20]) {
       const sel = selectReferences('run_1000m', { durationSeconds: 240 }, person(null, null, alter))
-      expect([sel.all, sel.gap], `${alter} Jahre`).toEqual([[], 'reference_withdrawn'])
+      expect([sel.all, sel.gap], `${alter} Jahre`).toEqual([[], 'data_doubt'])
     }
   })
 
@@ -413,30 +414,18 @@ test.describe('Bewegungsdaten (docs/forschung/referenzdb/werte/bw-*)', () => {
   const matte = { method: 'contact_mat', protocolVersion: '1.0' } as const
   const erste = (slug: string, werte: Record<string, number>, s: SubjectContext) => selectReferences(slug, werte, s).all.find((c) => /valencia|taati|bjj-/.test(c.ruleId ?? ''))
 
-  test('Sportstudierende Valencia: Männer 18 bis 24, Kontaktmatte; Quartile, nie eine Stufe', () => {
+  test('Sportstudierende Valencia: kein Vergleich, weil an der Datei Zweifel bestehen; 4 Sekunden bleiben eine eigene Ausführung', () => {
     for (const [slug, werte, id] of [
       ['countermovement_jump', { jumpHeightCm: 45 }, 'cmj-valencia-male-18-24'],
       ['squat_jump', { jumpHeightCm: 45, holdSeconds: 4 }, 'sj4-valencia-male-18-24'],
     ] as [string, Record<string, number>, string][]) {
-      const s = (alter: number | null, over: Partial<SubjectContext> = {}) => person(null, null, alter, { ...matte, ...over })
-      const ids = [17, 18, 24, 25].map((a) => erste(slug, werte, s(a))?.ruleId ?? null)
-      expect(ids, slug).toEqual([null, id, id, null])
-      const c = erste(slug, werte, s(20))!.comparison
-      expect([c.band, c.percentile ?? null], slug).toEqual([null, null])
-      expect(regel(id), slug).toMatchObject({ orientationOnly: true, source: { license: 'cc_by', n: 123 } })
-      expect(readByAi(regel(id)), slug).toBe(true)
-      expect(erste(slug, werte, s(20, { sex: 'female' })), `${slug} Frauen`).toBeUndefined()
-      expect(erste(slug, werte, s(20, { sex: null })), `${slug} ohne Geschlecht`).toBeUndefined()
-      for (const method of ['force_plate', 'optical_system', 'video_app', null] as const) expect(erste(slug, werte, s(20, { method })), `${slug} ${method}`).toBeUndefined()
+      expect(erste(slug, werte, person(null, null, 20, matte)), slug).toBeUndefined()
+      expect(REFERENCES.find((e) => e.id === id), slug).toBeUndefined()
+      expect(WITHHELD_REFERENCES.find((w) => w.basisId === id)?.reason, slug).toBe('data_doubt')
     }
     // Rumpfhaltezeit derselben Datei: ein Abschnitt mit auffällig kurzen Zeiten, deshalb nicht übernommen (EINBAU.md).
     expect(REFERENCES.filter((e) => e.testSlug === 'trunk_extension_endurance')).toEqual([])
-  })
-
-  test('Squat Jump: 4 Sekunden sind eine eigene Ausführung', () => {
-    const s = person(null, null, 20, matte)
-    for (const holdSeconds of [2, 3]) expect(erste('squat_jump', { jumpHeightCm: 33, holdSeconds }, s)).toBeUndefined()
-    expect(erste('squat_jump', { jumpHeightCm: 33 }, s)).toBeUndefined()
+    expect(getTest('squat_jump')!.fields.find((f) => f.key === 'holdSeconds')).toMatchObject({ max: 4 })
   })
 
   test('T-Test Taekwondo: 33 Personen, von Hand gestoppt, weniger Zeit ist besser', () => {
@@ -448,8 +437,10 @@ test.describe('Bewegungsdaten (docs/forschung/referenzdb/werte/bw-*)', () => {
     expect(regel(id).direction).toBe('lower_is_better')
     for (const [was, wer] of [
       ['Lichtschranke', s(20, { method: 'light_gate' })], ['Judo', s(20, {}, 'judo')], ['Frauen', s(20, { sex: 'female' })],
-      ['Freizeit', s(20, {}, 'taekwondo', 'recreational')], ['Elite', s(20, {}, 'taekwondo', 'elite')],
+      ['Freizeit', s(20, {}, 'taekwondo', 'recreational')], ['Trainiert, ein Jahr', s(20, {}, 'taekwondo', 'trained')], ['Elite', s(20, {}, 'taekwondo', 'elite')],
+      ['ohne Protokollfassung', s(20, { protocolVersion: null })],
     ] as const) expect(erste('t_test_agility', { durationSeconds: 11 }, wer), was).toBeUndefined()
+    for (const niveau of ['advanced', 'competitive'] as const) expect(erste('t_test_agility', { durationSeconds: 11 }, s(20, {}, 'taekwondo', niveau))?.ruleId, niveau).toBe(id)
   })
 
   test('Jiu-Jitsu Polen: 44 Personen, nur Orientierung; Griffkraft und Halten bleiben ohne Vergleich', () => {
@@ -460,6 +451,7 @@ test.describe('Bewegungsdaten (docs/forschung/referenzdb/werte/bw-*)', () => {
     ] as [string, Record<string, number>, string, number, SubjectContext['method']][]) {
       const s = (alter: number, sport = 'bjj', niveau: PerformanceLevel = 'competitive', over: Partial<SubjectContext> = {}) => person(sport, niveau, alter, { method, protocolVersion: '1.0', ...over })
       expect([20, 21, 31, 32].map((a) => erste(slug, werte, s(a))?.ruleId ?? null), slug).toEqual([null, id, id, null])
+      for (const niveau of ['competitive', 'elite'] as const) expect(erste(slug, werte, s(25, 'bjj', niveau))?.ruleId, `${slug} ${niveau}`).toBe(id)
       const c = erste(slug, werte, s(25))!.comparison
       expect(c.smallSample, slug).toEqual({ kind: 'mean', value: mittel })
       expect([c.percentFromMean ?? null, c.band, c.percentile ?? null], slug).toEqual([null, null, null])
@@ -468,6 +460,7 @@ test.describe('Bewegungsdaten (docs/forschung/referenzdb/werte/bw-*)', () => {
       }
     }
     expect(erste('bench_press_1rm', { one_rm_kg: 100, weightKg: 90, reps: 4 }, person('bjj', 'competitive', 25, { method: 'estimated_e1rm', protocolVersion: '1.0' }))).toBeUndefined()
+    expect(erste('bench_press_1rm', { one_rm_kg: 100, weightKg: 95, reps: 2 }, person('bjj', 'competitive', 25, { method: 'direct_1rm', protocolVersion: '1.0' }))).toBeUndefined()
     for (const slug of ['grip_strength', 'judogi_chin_up_hold']) expect(REFERENCES.filter((e) => e.testSlug === slug && e.disciplineIds?.includes('bjj')), slug).toEqual([])
   })
 
@@ -518,4 +511,12 @@ test('Ergebnis Liegestütz, 42 Personen: sichtbar als kleine Stichprobe, ohne Ab
   await expect(vergleich).toContainText(/kleine Stichprobe/i)
   await expect(vergleich).toContainText('42')
   await expect(vergleich).not.toContainText(/Perzentil \d|Stufe:|\+\d+ ?%/)
+})
+
+test('Ergebnis Standweitsprung, Jiu-Jitsu: eigener Wert und Mittel der Gruppe stehen in derselben Einheit', async ({ page }) => {
+  await zeigeErgebnis(page, { sex: 'male', birthDate: '2001-01-01', disciplineId: 'bjj', performanceLevel: 'competitive' }, { slug: 'standing_broad_jump', werte: { distanceM: 2.6 }, alter: 25, verfahren: 'tape_measure' })
+  await expect(page.getByTestId('result-comparison')).toHaveAttribute('data-rule', 'bjj-sprung-male')
+  await page.getByTestId('result-sources').first().locator('summary').click()
+  await expect(page.getByTestId('result-sources').first()).toContainText('260')
+  await expect(page.getByTestId('result-sources').first()).toContainText(/Mittel\s*229\scm/)
 })

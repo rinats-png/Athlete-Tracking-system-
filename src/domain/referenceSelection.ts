@@ -180,6 +180,7 @@ export type ExclusionReason =
  *   comparison_locked   belegte Norm, Fremdvergleich gesperrt (Protokoll weicht ab)
  *   old_protocol        nach einer früheren Anleitung gemessen (protocolRevision.ts)
  *   license_pending     belegte Norm, Nutzung nicht geklärt (etwa CC BY-NC)
+ *   data_doubt       an den Ausgangsdaten der Quelle besteht ein begründeter Zweifel
  *   reference_withdrawn der frühere Vergleichswert ist zurückgezogen (Quellenprüfung)
  *   no_level …          die Quelle verlangt eine Angabe, die am Profil oder an der Messung fehlt
  *   other_method        die Norm gilt für ein anderes Messverfahren oder eine andere Anleitung
@@ -192,7 +193,7 @@ export type ExclusionReason =
 export type RatingGap =
   | 'no_value' | 'no_sex' | 'no_age' | 'no_reference' | 'anchor_only' | 'median_only' | 'mean_only'
   | 'above_range' | 'below_range' | 'range_only' | 'implausible_value' | 'age_open'
-  | 'orientation_only' | 'small_sample' | 'field_only' | 'sample_unproven' | 'comparison_locked' | 'license_pending' | 'old_protocol' | 'reference_withdrawn'
+  | 'orientation_only' | 'small_sample' | 'field_only' | 'sample_unproven' | 'comparison_locked' | 'license_pending' | 'old_protocol' | 'reference_withdrawn' | 'data_doubt'
   | 'no_level' | 'no_position' | 'no_weight_class' | 'no_method' | 'other_method' | 'other_group'
   | 'protocol_deviation' | 'other_setting' | 'no_variant' | 'other_variant'
 
@@ -200,6 +201,7 @@ const WITHHELD_GAP: Record<WithheldReference['reason'], RatingGap> = {
   protocol: 'comparison_locked',
   license: 'license_pending',
   review: 'reference_withdrawn',
+  data_doubt: 'data_doubt',
   age: 'age_open',
   sample: 'sample_unproven',
 }
