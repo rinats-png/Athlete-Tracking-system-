@@ -1,5 +1,7 @@
 # Fremdprüfung P0: Abgleich und Kontotrennung
 
+> **Kürzen der Trainerabschrift, gemessen an `1a5a718f`:** hält, auch bei Kontowechsel, Abbruch und zwei Trainern. Zwei neue, leichte Funde (S1, S6). Insgesamt offen: 23, davon zwei schwere (Z2, Z10). Weiter nicht abgenommen. Einzelheiten ganz am Ende.
+
 > **«Kennung je Zusage», gemessen an `69ebc18d`:** E1 bis E9, G1 bis G11, W3, P2, P3 und P10 sind am nachgestellten Server nicht mehr nachstellbar. Drei neue Funde (U2, U4, U5), alle mittel. Insgesamt offen: 21, davon zwei schwere (Z2, Z10). Weiter nicht abgenommen. Einzelheiten ganz am Ende.
 
 > **T3 und T5, gemessen an `432744e0`:** beide behoben. Drei neue Funde (K1, K2, K9), keiner davon schwer. Insgesamt offen: 30, davon drei schwere (Z2, Z10, E2). Einzelheiten ganz am Ende.
@@ -393,3 +395,34 @@ Prüffälle: `tests/fremdpruefung-umbau.spec.ts` (U). Die ältere App ist nicht 
 **Mitgelieferte Fälle:** 248 in einem Lauf grün (`zusage`, `gesundheit-person`, `freigabe-entzug`, `sync-gesundheit`, `ausgehend`, `health-share`, `widerruf`, `handover`, `konto-loeschen`, `abgleich*`).
 
 **Nicht geprüft:** echter Server, Zugriffsregeln der Datenbank, Migration in einer Datenbank, Fotos, Zufallsläufe mit gemischten Fassungen.
+
+## Kürzen der Trainerabschrift an `1a5a718f`
+
+Prüffälle: `tests/fremdpruefung-kuerzen.spec.ts` (S), je dreimal, jedes Mal gleich.
+
+| Fund | Schwere | Was geschieht | Ursache |
+|---|---|---|---|
+| S1 | leicht | «Auffrischen» ist noch unterwegs, da löscht der Mensch einen Eintrag. Die Abschrift kommt danach mit dem gelöschten Eintrag an, und er bleibt beim Trainer, bis die App neu startet, das Gesundheitsprofil neu geöffnet wird oder das Netz wiederkommt. **Heilt** dann | Eine Löschung zählt `retractionCount` nicht hoch, und `placeCopy` prüft nach dem Schreiben nur die Einwilligung (`shareCopy.ts`, `retractionQueue.ts`). Für den Widerruf ist derselbe Fall gelöst (E6) |
+| S6 | leicht | Scheitert das Kürzen zweimal am Server, beendet der dritte Versuch die Freigabe, statt sie zu kürzen. Dasselbe geschieht, wenn «Auffrischen» zweimal scheiterte und danach ein Eintrag gelöscht wird (S10). Es geht nichts Falsches hinaus; der Mensch muss neu freigeben, und der Hinweis sagt es | Jeder Versuch legt vorher einen Vermerk ab, und nur die zwei jüngsten behalten ihren Inhalt (`DETAILED` in `shareNotes.ts`). Der Vermerk der laufenden Freigabe rutscht nach hinten, ihr Inhalt gilt als unbekannt |
+
+**Hält:**
+
+- Kürzen und eine neue Freigabe zugleich, 40 zufällige Abfolgen: Gelöschtes ist weg, die Freigabe steht (S2).
+- Zwei Trainer, Abbruch an jeder einzelnen Anfrage auf vier Arten, darunter ein Fenster, das mitten darin schliesst: nach dem nächsten Start sind beide gekürzt, mit altem Datum (S3).
+- Zwei Geräte löschen zugleich Verschiedenes, zwei Trainer, 30 Abfolgen (S4).
+- Kontowechsel an jeder Stelle: Danach wird nichts mehr geschrieben, Freigaben und Gesundheitszeilen des anderen Kontos bleiben gleich, obwohl es eine Person derselben Kennung hat, es sieht keinen Hinweis, und das erste Konto holt das Kürzen nach (S5).
+- Geänderter Eintrag neben dem gelöschten: Die neue Fassung geht nicht hinaus, die alte verschwindet mit. Die App erkennt, dass die Abschrift nicht mehr dem Stand entspricht, und nach dem Auffrischen ist alles da (S7).
+- Freigabe ohne Vermerk, gelöscht auf einem Gerät mit nachgehender Uhr: Das nächste Gerät beendet sie (S8).
+- `share-ended`: Der Hinweis nennt Kategorie, Trainer, Grund und was zu tun ist. Er steht nur bei der gemeinten Person und nur unter ihrem Konto (S9).
+
+**Beobachtungen zum Hinweis, keine Funde:**
+
+- Er steht nur auf dem Gerät, das die Freigabe beendet hat. Wer auf dem Telefon löscht und wessen Tablet die Freigabe beendet, liest ihn am Tablet: «Du hast einen Eintrag gelöscht».
+- Wer mehrere Personen betreut, sieht ihn erst, wenn die betroffene Person gewählt ist.
+- Ist der Gesundheitsbereich wegen des Alters zu und läuft keine Freigabe mehr, erscheint er laut Quelltext nicht (`SharePanel`, `revokeOnly`). Nicht nachgestellt.
+
+**Erledigt:** Die Abschrift für den Trainer enthält die Kennung der Zusage nicht mehr.
+
+**Weiter rot (ein Lauf):** U2, U4, U5, W4, W8. Die übrigen Einwilligungsfälle und die mitgelieferten sind grün (326). FP, Z, T und K sind an diesem Stand nicht wiederholt.
+
+**Nicht geprüft:** echter Server. Der Schutz vor dem Überschreiben hängt daran, dass die Datenbank `updated_at` bei jeder Änderung neu setzt; der Auslöser dafür steht in der Migration `20260922160000_health_shares.sql`, gelaufen ist er hier nicht.

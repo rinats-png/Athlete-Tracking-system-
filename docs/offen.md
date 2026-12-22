@@ -9,13 +9,15 @@ Stand: 22. Dezember 2026
 
 ## Stand 22.12., nachts — Fremdprüfung P0 (`docs/sprint/FREMDPRUEFUNG-P0.md`)
 
-Nachgeprüft an `f429ba7b`: Die falsche Zuordnung nach einer Löschung und die laufende Einheit (FP6, FP9, FP12, FP13) sind behoben. Paket B (Widerruf der Gesundheitsangaben) geprüft an `686e7b45`. Tor und Schranke geprüft an `92a348e4`: FP1 bis FP4 und FP11 sind behoben, fünf neue Funde. Entzug der Freigaben geprüft an `15001be0`: W1, W2 und W7 sind behoben, elf neue Funde. Kontolöschung und Athletendatei geprüft an `432744e0`: T3 und T5 sind behoben, drei neue Funde. Umbau der Einwilligungen geprüft an `69ebc18d`: E1 bis E9, G1 bis G11, W3, P2, P3 und P10 sind behoben, drei neue Funde. 21 Funde sind offen, zwei davon schwer, bis auf K9 je mit rotem Prüffall in `tests/fremdpruefung-umbau.spec.ts`, `tests/fremdpruefung-loeschen.spec.ts`, `tests/fremdpruefung-tor.spec.ts`, `tests/fremdpruefung-p0.spec.ts`, `tests/fremdpruefung-zuordnung.spec.ts` oder `tests/fremdpruefung-widerruf.spec.ts`. **Keine Abnahme.**
+Nachgeprüft an `f429ba7b`: Die falsche Zuordnung nach einer Löschung und die laufende Einheit (FP6, FP9, FP12, FP13) sind behoben. Paket B (Widerruf der Gesundheitsangaben) geprüft an `686e7b45`. Tor und Schranke geprüft an `92a348e4`: FP1 bis FP4 und FP11 sind behoben, fünf neue Funde. Entzug der Freigaben geprüft an `15001be0`: W1, W2 und W7 sind behoben, elf neue Funde. Kontolöschung und Athletendatei geprüft an `432744e0`: T3 und T5 sind behoben, drei neue Funde. Umbau der Einwilligungen geprüft an `69ebc18d`: E1 bis E9, G1 bis G11, W3, P2, P3 und P10 sind behoben, drei neue Funde. Kürzen der Trainerabschrift geprüft an `1a5a718f`: hält, zwei leichte neue Funde. 23 Funde sind offen, zwei davon schwer, bis auf K9 je mit rotem Prüffall in `tests/fremdpruefung-kuerzen.spec.ts`, `tests/fremdpruefung-umbau.spec.ts`, `tests/fremdpruefung-loeschen.spec.ts`, `tests/fremdpruefung-tor.spec.ts`, `tests/fremdpruefung-p0.spec.ts`, `tests/fremdpruefung-zuordnung.spec.ts` oder `tests/fremdpruefung-widerruf.spec.ts`. **Keine Abnahme.**
 
 | Was | Wartet auf |
 |---|---|
 | Mittel: Widerrufene Laborwerte kommen über die Kopie einer Person aus ihrer Athletendatei zurück ins Konto, wenn das Gerät den Widerruf noch nicht kennt (U4) | Entwicklung |
 | Mittel: Laborwerte aus einer alten Sicherung gehen ins Konto, auch wenn für die Person keine Einwilligung besteht (U5) | Entwicklung |
 | Mittel: Geht die Uhr beim Widerruf vor, löscht die neue App ohne Nachfrage, was eine ältere App danach mit neuer Einwilligung erfasst hat (U2) | Entwicklung |
+| Leicht: Wird ein Eintrag gelöscht, während «Auffrischen» noch läuft, bleibt er beim Trainer, bis die App neu startet oder das Gesundheitsprofil neu geöffnet wird (S1) | Entwicklung |
+| Leicht: Scheitern zwei Versuche am Server, endet die Freigabe an den Trainer, statt gekürzt zu werden (S6) | Entwicklung |
 | Die Migration `20261222150000_health_person_tombstone.sql` in einer echten Datenbank prüfen, bevor sie eingespielt wird (P10 ist nur am nachgestellten Server behoben) | Echtprüfung |
 | Unklare Reihenfolge von Einwilligung und Widerruf: gebaut ist die Nachfrage, bis dahin bleibt alles auf dem Gerät. So lassen? | Betreiber |
 | Der Gesamtexport im Profil enthält auch Einträge, deren Einwilligung noch unklar ist. So lassen? | Betreiber |
