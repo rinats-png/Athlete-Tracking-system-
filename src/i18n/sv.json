@@ -1583,7 +1583,7 @@
       "unclear": "Målet {{goal}} öppet — bandet sträcker sig över det"
     },
     "noProjection": "En projektion kräver tre mätningar över tid per test — och dagen får inte ligga längre bort än vad mätningarna bär.",
-    "assumption": "Projektionen antar att inget förändras. Det är exakt dess utsaga: här hamnar det om inget förändras. Bandet är din egen variation."
+    "assumption": "Projektionen antar att inget förändras. Det är exakt dess utsaga: här hamnar det om inget förändras. Bandet kommer från din egen variation: ju längre bort dagen är och ju färre mätningar som finns, desto bredare blir det."
   },
   "between": {
     "title": "Mellan tester",

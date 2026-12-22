@@ -1583,7 +1583,7 @@
       "unclear": "Goal {{goal}} open — the band straddles it"
     },
     "noProjection": "A projection needs three measurements over time per test — and the day must not be further away than the measurements carry.",
-    "assumption": "The projection assumes nothing changes. That is exactly its statement: this is where it ends if nothing changes. The band is your own variation."
+    "assumption": "The projection assumes nothing changes. That is exactly its statement: this is where it ends if nothing changes. The band comes from your own variation: the further away the day and the fewer the measurements, the wider it gets."
   },
   "between": {
     "title": "Between tests",

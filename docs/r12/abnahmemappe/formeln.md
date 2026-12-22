@@ -299,9 +299,10 @@ Prüfer/in: ______________ Datum: __________
 
 **Formvorhersage-Band (B, Befund mittel)** · P1
 
-- **Rechnung:** Gerade durch die Messungen, Band ±1,96·TE (`src/domain/formProjection.ts`).
+- **Rechnung:** Gerade durch die Messungen; Band bis 22.12.2026 ±1,96·TE, seither Vorhersageintervall der Regression, t(0,975; n−2)·s·√(1 + 1/n + (x−x̄)²/Sxx) (`src/domain/formProjection.ts`).
 - **Befund:** Das Band enthält nur den Messfehler, nicht die Unsicherheit der Geraden; bei 3 Messungen ist «erreicht das Ziel» zu sicher (R11 V1).
-- **Offene Frage:** V1 (Vorhersageintervall der Regression) umsetzen?
+- **Nachrechnung:** Abdeckung bei 4 Messungen vorher 44–74 %, jetzt 95 % (`scripts/aenderungsregelSim.ts`, `docs/sprint/OFFEN-AENDERUNGSREGEL.md`).
+- **Offene Frage:** V1 ist umgesetzt — freigeben?
 
 **Entscheidung:** ☐ freigegeben ☐ abgelehnt ☐ ändern  
 Prüfer/in: ______________ Datum: __________

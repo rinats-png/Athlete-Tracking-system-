@@ -27,7 +27,7 @@
 import { analyzeGait } from '../../src/domain/gait'
 import { CYCLE_METRICS, gaitKinematics, kinematicsInput, type CycleMetric } from '../../src/domain/gaitKinematics'
 import { BAND_RUNS, bound95, errorBandForVideo, randomRunner, rng, syntheticRunner, truthKinematics } from '../../src/domain/gaitSynthetic'
-import { studentT975 } from '../../src/domain/gaitProfile'
+import { studentT975 } from '../../src/domain/studentT'
 
 const RUNS = Number(process.env.RUNS ?? 1500)
 const FPS = Number(process.env.FPS ?? 60)
