@@ -83,7 +83,7 @@ Umgesetzt nach [entscheidungen/LEISTUNGSBEWERTUNG.md](entscheidungen/LEISTUNGSBE
 | Vergleich mit Anforderungen einer Organisation: Der Schalter erscheint erst, wenn welche hinterlegt sind; heute gibt es keine | Betreiber (Festlegung «keine Dienststandards») |
 | Countermovement Jump: Literaturwert gilt für das Mittel der Versuche, die App nimmt den besten. 400 m Schwimmen: Bahnlänge wird nicht erfasst. Beide ohne Literaturgrenze | Entscheid zur Erfassung |
 | Ableseschritt je Test ist der Eingabeschritt, keine geprüfte Ablesegenauigkeit | Nachlesen an der Quelle |
-| Fachliche Freigabe des neuen Bandes der Formvorhersage (Prüfbogen U2); es ist bei wenigen Messungen deutlich breiter | fachliche Abnahme |
+| Fachliche Freigabe des neuen Bandes der Formvorhersage (Prüfbogen U2); es ist bei wenigen Messungen deutlich breiter. Seit den Mängeln A09-1 bis A09-4 auch: Vorhersage erst ab vier Messungen, Reststreuung mindestens Schritt/√12, gezeigte Tests nach Zahl und Alter der Messungen statt nach Passung; Nachprüfung durch die Abnahme offen | fachliche Abnahme |
 ## Stand 22.12. — Referenzmodell: Pflichtfelder, Auswahl nach Merkmalen, Nachrechnen (AP-06, AP-08, AP-09)
 
 Gebaut, nicht unabhängig abgenommen: fehlende Felder des Referenzschemas samt Bauprüfung (`src/data/referenceBase/`), Auswahl nur bei bekannten und passenden Merkmalen (`requires`, `src/domain/referenceSelection.ts`), Archiv früherer Fassungen und Prüfung je Referenzstand (`src/data/referencesArchive.ts`). Keine neuen Zahlenwerte; Prüffälle `tests/referenzmodell.spec.ts`. Offen:

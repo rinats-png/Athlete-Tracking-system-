@@ -7,10 +7,10 @@ import { ArrowRight, Check, Circle, CircleDot, Minus } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { getTest } from '@/data/testCatalog'
-import { projectableTests, type FormProjection } from '@/domain/formProjection'
+import { bandScale, outwardBand, projectableTests, type FormProjection } from '@/domain/formProjection'
 import { seasonPlan, type Checkpoint } from '@/domain/seasonPlan'
 import { useLocale } from '@/features/shared/useLocale'
-import { formatDate, formatNumber } from '@/lib/format'
+import { formatAmount, formatDate, formatNumber } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import type { AthleteData } from '@/lib/store/localStore'
 import { pick } from '@/i18n/pick'
@@ -149,26 +149,33 @@ function ProjectionRow({ projection }: { projection: FormProjection }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const test = getTest(projection.testSlug)
-  if (!test || projection.projected == null) return null
+  if (!test || projection.projected == null || !projection.band) return null
   const unit = test.primaryUnit
+  const { decimals } = projection
+  const band = outwardBand(projection.band, decimals)
+  const value = formatNumber(projection.projected, locale, decimals)
+  const low = formatNumber(band[0], locale, decimals)
+  const high = formatNumber(band[1], locale, decimals)
   return (
     <li className="text-[13px]" data-testid="projection-row">
       <div className="flex items-baseline justify-between gap-3">
         <span className="min-w-0 truncate font-medium">{pick(test.shortName, locale)}</span>
         <span className="readout shrink-0 tabular-nums">
-          {formatNumber(projection.projected, locale, 1)} {unit}
-          {projection.band && (
-            <span className="text-ink-muted">
-              {' '}
-              ({formatNumber(projection.band[0], locale, 1)}–{formatNumber(projection.band[1], locale, 1)})
-            </span>
-          )}
+          {value} {unit}
+          <span className="text-ink-muted">
+            {' '}
+            ({low}–{high})
+          </span>
         </span>
       </div>
+      <BandBar
+        scale={bandScale(band, projection.projected, projection.goal)}
+        label={t('competition.bandLabel', { low, high, value, unit })}
+      />
       <p className="mt-0.5 flex flex-wrap gap-x-2 text-[11px] text-ink-muted">
         <span>
           {t('competition.latest')}{' '}
-          <span className="readout tabular-nums">{formatNumber(projection.latest, locale, 1)} {unit}</span>
+          <span className="readout tabular-nums">{formatNumber(projection.latest, locale, decimals)} {unit}</span>
         </span>
         <span>{t('competition.points', { count: projection.points, days: projection.spanDays })}</span>
         {projection.goalOutlook && (
@@ -178,10 +185,31 @@ function ProjectionRow({ projection }: { projection: FormProjection }) {
               projection.goalOutlook === 'misses' && 'text-critical',
             )}
           >
-            {t(`competition.goalOutlook.${projection.goalOutlook}`, { goal: formatNumber(projection.goal, locale, 1) })}
+            {t(`competition.goalOutlook.${projection.goalOutlook}`, { goal: formatAmount(projection.goal, locale) })}
           </span>
         )}
       </p>
     </li>
+  )
+}
+
+/** Das Band als Fläche, seine Mitte als Strich, das eigene Ziel gestrichelt. */
+function BandBar({ scale, label }: { scale: ReturnType<typeof bandScale>; label: string }) {
+  const percent = (x: number) => `${x * 100}%`
+  return (
+    <div role="img" aria-label={label} className="relative mt-1.5 h-5">
+      <div className="absolute inset-x-0 inset-y-1 overflow-hidden rounded-full border border-line">
+        <span
+          className="absolute inset-y-0 min-w-1 bg-accent/35"
+          style={{ left: percent(scale.low), width: percent(scale.high - scale.low) }}
+          data-testid="projection-band"
+        />
+        <span className="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-accent-text" style={{ left: percent(scale.mid) }} />
+      </div>
+      {/* Ragt über den Balken hinaus, sonst bleibt von den Strichen kaum etwas. */}
+      {scale.goal != null && (
+        <span className="absolute inset-y-0 -translate-x-1/2 border-l-2 border-dotted border-ink" style={{ left: percent(scale.goal) }} />
+      )}
+    </div>
   )
 }

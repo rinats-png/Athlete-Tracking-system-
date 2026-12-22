@@ -1656,8 +1656,9 @@
       "misses": "Mål {{goal}} uden for rækkevidde",
       "unclear": "Mål {{goal}} åbent — båndet går hen over det"
     },
-    "noProjection": "En fremskrivning kræver tre målinger over tid pr. test — og dagen må ikke ligge længere væk, end målingerne rækker.",
-    "assumption": "Fremskrivningen antager, at intet ændrer sig. Det er netop dens udsagn: her ender det, hvis intet ændrer sig. Båndet kommer af din egen variation: jo længere væk dagen er, og jo færre målinger der er, desto bredere bliver det."
+    "noProjection": "En fremskrivning kræver fire målinger over tid pr. test — og dagen må ikke ligge længere væk, end målingerne rækker.",
+    "assumption": "Fremskrivningen antager, at intet ændrer sig. Det er netop dens udsagn: her ender det, hvis intet ændrer sig. Båndet kommer af din egen variation: jo længere væk dagen er, og jo færre målinger der er, desto bredere bliver det. Søjlen viser, hvor din måling på dagen sandsynligvis vil ligge; stregen i den er kun midten af området, den prikkede linje er dit mål. Intet af det er et løfte.",
+    "bandLabel": "Område {{low}} til {{high}} {{unit}}, midte {{value}} {{unit}}"
   },
   "between": {
     "title": "Mellem tests",

@@ -1656,8 +1656,9 @@
       "misses": "Mål {{goal}} utenfor rekkevidde",
       "unclear": "Mål {{goal}} åpent — båndet krysser det"
     },
-    "noProjection": "En projeksjon krever tre målinger over tid per test — og dagen kan ikke ligge lenger unna enn målingene rekker.",
-    "assumption": "Projeksjonen forutsetter at ingenting endrer seg. Det er nøyaktig dens utsagn: her ender det hvis ingenting endrer seg. Båndet kommer fra din egen variasjon: jo lenger unna dagen er, og jo færre målinger som finnes, desto bredere blir det."
+    "noProjection": "En framskriving krever fire målinger over tid per test — og dagen kan ikke ligge lenger unna enn målingene rekker.",
+    "assumption": "Projeksjonen forutsetter at ingenting endrer seg. Det er nøyaktig dens utsagn: her ender det hvis ingenting endrer seg. Båndet kommer fra din egen variasjon: jo lenger unna dagen er, og jo færre målinger som finnes, desto bredere blir det. Søylen viser hvor målingen din på dagen trolig vil ligge; streken i den er bare midten av området, den prikkede linjen er målet ditt. Ingenting av dette er et løfte.",
+    "bandLabel": "Område {{low}} til {{high}} {{unit}}, midt {{value}} {{unit}}"
   },
   "between": {
     "title": "Mellom testene",

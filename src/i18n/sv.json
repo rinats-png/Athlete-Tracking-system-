@@ -1656,8 +1656,9 @@
       "misses": "Målet {{goal}} utom räckhåll",
       "unclear": "Målet {{goal}} öppet — bandet sträcker sig över det"
     },
-    "noProjection": "En projektion kräver tre mätningar över tid per test — och dagen får inte ligga längre bort än vad mätningarna bär.",
-    "assumption": "Projektionen antar att inget förändras. Det är exakt dess utsaga: här hamnar det om inget förändras. Bandet kommer från din egen variation: ju längre bort dagen är och ju färre mätningar som finns, desto bredare blir det."
+    "noProjection": "En framskrivning kräver fyra mätningar över tid per test – och dagen får inte ligga längre bort än mätningarna räcker.",
+    "assumption": "Projektionen antar att inget förändras. Det är exakt dess utsaga: här hamnar det om inget förändras. Bandet kommer från din egen variation: ju längre bort dagen är och ju färre mätningar som finns, desto bredare blir det. Stapeln visar var din mätning på dagen troligen hamnar; strecket i den är bara mitten av det området, den prickade linjen är ditt mål. Inget av detta är ett löfte.",
+    "bandLabel": "Område {{low}} till {{high}} {{unit}}, mitt {{value}} {{unit}}"
   },
   "between": {
     "title": "Mellan tester",
