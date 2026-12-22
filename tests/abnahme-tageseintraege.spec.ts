@@ -73,7 +73,6 @@ test('Peak Week: Änderung eines Feldes lässt alle übrigen Felder des Tages st
 })
 
 test('Einrichtung wiederholen: das Körperfett von heute bleibt stehen', async ({ page }) => {
-  test.fail(true, 'Mangel TE-1: der Schritt zur Person speichert das Gewicht ohne Körperfett und Ruhepuls neu')
   await start(page, { athlet: { biometrics: [messung(tag(), 80, 15)] } })
   await page.goto('/profil', { waitUntil: 'domcontentloaded' })
   await page.getByRole('button', { name: 'Einstieg erneut durchlaufen' }).click()
@@ -83,7 +82,6 @@ test('Einrichtung wiederholen: das Körperfett von heute bleibt stehen', async (
 })
 
 test('Einrichtung wiederholen: ein altes Gewicht wird nicht zur Messung von heute', async ({ page }) => {
-  test.fail(true, 'Mangel TE-1: das vorbelegte alte Gewicht wird als Messung von heute gespeichert')
   await start(page, { athlet: { biometrics: [messung(tag(60), 80, 15)] } })
   await page.goto('/profil', { waitUntil: 'domcontentloaded' })
   await page.getByRole('button', { name: 'Einstieg erneut durchlaufen' }).click()
@@ -91,11 +89,12 @@ test('Einrichtung wiederholen: ein altes Gewicht wird nicht zur Messung von heut
   expect((await athlet(page)).biometrics.map((x: Any) => x.measuredOn)).toEqual([tag(60)])
 })
 
-/** Von Schritt null bis hinter die Angaben zur Person, ohne etwas zu ändern. */
-async function durchPerson(page: Page) {
+/** Von Schritt null bis hinter die Angaben zur Person, auf Wunsch mit neuem Gewicht. */
+async function durchPerson(page: Page, gewicht?: string) {
   for (let i = 0; i < 6; i++) {
     const step = (await athlet(page)).profile.onboardingStep
     const vorher = await page.getByLabel(/Geburtsdatum/).count()
+    if (vorher > 0 && gewicht) await page.getByRole('spinbutton', { name: /gewicht/i }).fill(gewicht)
     await page.getByRole('button', { name: /^(Weiter|Los geht|Starten)/ }).first().click()
     if (vorher > 0) {
       await expect.poll(async () => (await athlet(page)).profile.onboardingStep).toBeGreaterThan(step)
@@ -108,7 +107,6 @@ async function durchPerson(page: Page) {
 
 for (const [art, form, feld] of [['lab', 'lab', 'Wert'], ['meds', 'med', 'Name']] as const) {
   test(`${form}-form: Getipptes bleibt bei Änderungen im Bestand`, async ({ page }) => {
-    test.fail(true, 'Mangel TE-2: das Formular wird bei jeder Bestandsänderung neu aufgebaut')
     await start(page)
     await einwilligen(page, art, 'cycle')
     await page.getByTestId(`${art}-panel`).getByRole('button', { name: /eintrag|wert/i }).first().click()
@@ -120,7 +118,6 @@ for (const [art, form, feld] of [['lab', 'lab', 'Wert'], ['meds', 'med', 'Name']
 }
 
 test('Peak Week: angefangener Wettkampf geht beim Personenwechsel nicht mit', async ({ page }) => {
-  test.fail(true, 'Mangel TE-3 (Rückschritt aus ef1ed154): Name und Datum wandern zur anderen Person und lassen sich dort speichern')
   await start(page, { zweite: true })
   await page.goto('/peakweek', { waitUntil: 'domcontentloaded' })
   await page.getByRole('button', { name: 'Neuer Wettkampf' }).click()
@@ -174,4 +171,15 @@ test('GPX: dieselbe Datei nach der Korrektur ersetzt die alte Fassung, eine ande
   const alt = { ...neu, id: 'alt', distanceM: neu.distanceM + 22_000 }
   expect(replacedActivities([alt], [neu]).map((a: Any) => a.id)).toEqual(['alt'])
   expect(replacedActivities([{ ...alt, startedAt: '2026-05-01T09:00:00.000Z' }], [neu])).toEqual([])
+})
+
+test('Einstieg erneut durchlaufen: ein geändertes Gewicht zählt für heute, das Körperfett von heute bleibt', async ({ page }) => {
+  await start(page, { athlet: { biometrics: [messung(tag(), 80, 15), messung(tag(60), 82, 18)] } })
+  await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  await page.getByRole('button', { name: 'Einstieg erneut durchlaufen' }).click()
+  await durchPerson(page, '78')
+  expect((await athlet(page)).biometrics.map((b: Any) => [b.measuredOn, b.bodyWeightKg, b.bodyFatPercent, b.restingHr])).toEqual([
+    [tag(), 78, 15, 48],
+    [tag(60), 82, 18, 48],
+  ])
 })
