@@ -88,7 +88,7 @@ export function OnePagerScreen() {
         <span className="text-[12px] text-ink-muted">{t('onePager.intro')}</span>
       </div>
 
-      <article className="report-sheet mx-auto max-w-[820px] rounded-[var(--radius-card)] border border-line bg-surface p-6 print:rounded-none print:border-0 print:p-0">
+      <article className="report-sheet mx-auto max-w-[820px] rounded-[var(--radius-card)] border border-line bg-surface p-4 sm:p-6 print:rounded-none print:border-0 print:p-0">
         {/* --- Kopf ------------------------------------------------------ */}
         <header className="border-b border-line pb-3">
           <p className="text-[12px] font-medium text-ink-muted">
@@ -116,12 +116,12 @@ export function OnePagerScreen() {
         <section className="mt-4">
           <h2 className="label-tag">{t('onePager.profile')}</h2>
           <div tabIndex={0} className="overflow-x-auto print:overflow-visible">
-          <table className="report-table mt-1 w-full border-collapse text-[12px]">
+          <table className="report-table mt-1 w-full border-collapse text-[12px] [&_th]:hyphens-auto [&_th]:[overflow-wrap:anywhere]">
             <thead>
               <tr className="border-b border-line text-left">
                 <th className="py-1 pr-2 font-semibold">{t('onePager.axis')}</th>
-                <th className="w-24 py-1 pr-2 font-semibold">{t('onePager.value')}</th>
-                <th className="w-28 py-1 font-semibold">{t('onePager.coverage')}</th>
+                <th className="py-1 pr-2 font-semibold sm:w-24">{t('onePager.value')}</th>
+                <th className="py-1 font-semibold sm:w-28">{t('onePager.coverage')}</th>
               </tr>
             </thead>
             <tbody>
@@ -152,13 +152,13 @@ export function OnePagerScreen() {
         <section className="mt-4">
           <h2 className="label-tag">{t('onePager.measured')}</h2>
           <div tabIndex={0} className="overflow-x-auto print:overflow-visible">
-          <table className="report-table mt-1 w-full border-collapse text-[12px]">
+          <table className="report-table mt-1 w-full border-collapse text-[12px] [&_th]:hyphens-auto [&_th]:[overflow-wrap:anywhere]">
             <thead>
               <tr className="border-b border-line text-left">
                 <th className="py-1 pr-2 font-semibold">{t('onePager.measured')}</th>
-                <th className="w-24 py-1 pr-2 font-semibold">{t('onePager.value')}</th>
-                <th className="w-28 py-1 pr-2 font-semibold">{t('onePager.rating')}</th>
-                <th className="py-1 font-semibold">{t('onePager.change')}</th>
+                <th className="py-1 pr-2 font-semibold sm:w-24">{t('onePager.value')}</th>
+                <th className="py-1 pr-2 font-semibold sm:w-28">{t('onePager.rating')}</th>
+                <th className="py-1 text-right font-semibold">{t('onePager.change')}</th>
               </tr>
             </thead>
             <tbody>
@@ -168,19 +168,19 @@ export function OnePagerScreen() {
                 const change = changeReport(data.results, result)
                 return (
                   <tr key={result.id} className="border-b border-line/50">
-                    <td className="py-1 pr-2">{pick(test?.name, locale) ?? result.testSlug}</td>
-                    <td className="readout py-1 pr-2">
+                    <td className="py-1 pr-2 hyphens-auto [overflow-wrap:anywhere]">{pick(test?.name, locale) ?? result.testSlug}</td>
+                    <td className="readout py-1 pr-2 whitespace-nowrap">
                       {formatResultValue(result, locale, data.profile.unitSystem)}
                       {isOutdatedProtocol(result) && <span className="block text-[11px] text-ink-muted">{t('protocol.outdatedShort')}</span>}
                     </td>
                     <td className="py-1 pr-2">
                       {rating.level ? t(`rating.levels.${rating.level}`) : '—'}
-                      <span className="block text-[11px] text-ink-muted" data-testid={`onepager-group-${result.testSlug}`}>
+                      <span className="block text-[11px] text-ink-muted hyphens-auto [overflow-wrap:anywhere]" data-testid={`onepager-group-${result.testSlug}`}>
                         {rating.comparison ? pick(rating.comparison.entry.cohortLabel, locale) : t('report.selfOnly')}
                       </span>
                       <RuleStatusNote result={result} context={context} />
                     </td>
-                    <td className="py-1 text-ink-secondary">
+                    <td className="py-1 text-right whitespace-nowrap text-ink-secondary">
                       {change.verdict === 'first'
                         ? t('onePager.noChange')
                         : change.changePercent != null

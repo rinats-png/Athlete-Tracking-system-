@@ -145,7 +145,7 @@ export function ReportScreen() {
         <span className="flex-1" />
         <Button
           variant="outline"
-          size="md"
+          size="sm"
           onClick={() =>
             downloadFile(
               `kydon-${assessment?.performedOn ?? localDay()}.csv`,
@@ -157,10 +157,10 @@ export function ReportScreen() {
           <Download size={15} aria-hidden />
           {t('report.csv')}
         </Button>
-        <Button asChild variant="outline" size="md">
+        <Button asChild variant="outline" size="sm">
           <Link to="/einseiter">{t('onePager.title')}</Link>
         </Button>
-        <Button variant="primary" size="md" onClick={() => window.print()}>
+        <Button variant="primary" size="sm" onClick={() => window.print()}>
           <Printer size={15} aria-hidden />
           {t('report.print')}
         </Button>

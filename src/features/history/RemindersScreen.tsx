@@ -153,7 +153,7 @@ export function RemindersScreen() {
                       weeks: Math.floor((d.overdueDays + d.intervalDays) / 7),
                     })}
                   </span>
-                  <Button asChild variant="outline" size="sm">
+                  <Button asChild variant="outline" size="sm" className="shrink-0 whitespace-nowrap">
                     <Link to={`/tests/${d.slug}`}>{t('testCard.run')}</Link>
                   </Button>
                 </li>

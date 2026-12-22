@@ -182,7 +182,7 @@ export function HistoryHome() {
               <div>
                 <dt className="label-tag">{t('historyHome.change')}</dt>
                 <dd className="readout mt-0.5">
-                  {delta == null ? '—' : `${delta > 0 ? '+' : ''}${fmt(delta)}`}
+                  {delta == null ? '—' : `${delta > 0 ? '+' : ''}${fmt(delta).replace(/^-/, '−')}`}
                   {deltaPercent != null && <span className="ml-1 text-ink-muted">({formatSigned(deltaPercent, locale, 1)} %)</span>}
                 </dd>
               </div>
