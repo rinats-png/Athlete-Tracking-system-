@@ -271,7 +271,7 @@ export function KioskScreen() {
 
           {selectedAthlete && (
             <section data-testid="kiosk-entry" aria-label={nameOf(selectedAthlete.id)}>
-              <p className="font-display text-[34px] leading-tight font-semibold" data-testid="kiosk-athlete-name"><PersonName name={nameOf(selectedAthlete.id)} /></p>
+              <p className="font-display text-[34px] leading-tight font-semibold [overflow-wrap:anywhere]" data-testid="kiosk-athlete-name"><PersonName name={nameOf(selectedAthlete.id)} /></p>
               {methodChoicesFor(slug).length > 0 && (
                 <p className="mt-1 text-[14px] text-ink-secondary" data-testid="kiosk-method">
                   {t('protocol.method')}: {t(method ? `protocol.methods.${method}` : 'protocol.methodUnstated')}

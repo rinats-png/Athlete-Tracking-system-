@@ -341,3 +341,12 @@ test('Kiosk übernimmt das am Testtag gewählte Messverfahren', async ({ page })
   await page.getByTestId('kiosk-athlete-kader-tim').click()
   await expect(page.getByTestId('kiosk-method')).toContainText(label)
 })
+
+test('errechneter Leitwert: der Testtag nimmt keinen Direktwert, sondern führt zu den Rohwerten', async ({ page }) => {
+  const s = store()
+  s.testDays[0].testSlugs = ['drop_jump_rsi']
+  await open(page, DETAIL, s)
+  await expect(card(page).getByRole('spinbutton')).toHaveCount(0)
+  await page.getByTestId('station-entry-raw').click()
+  await expect(page.getByTestId('group-row-kader-tim')).toBeVisible()
+})

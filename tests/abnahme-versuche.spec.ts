@@ -45,7 +45,8 @@ for (const slug of AFFECTED) {
     await page.goto(`/tests/${slug}`, { waitUntil: 'domcontentloaded' })
     const form = page.locator('#ergebnis-erfassen')
     await expect(form.getByRole('button', { name: 'Ergebnis speichern' })).toBeVisible()
-    await expect(form.getByRole('button', { name: de.attempts.add, exact: true })).toHaveCount(0)
+    // Der Einbeinsprung hat seit K-025-1 eine Versuchstabelle; die Einzelfelder gelten ohne Versuche weiter.
+    await expect(form.getByRole('button', { name: de.attempts.add, exact: true })).toHaveCount(slug === 'single_leg_hop' ? 1 : 0)
     for (const f of numeric) {
       await form.getByRole('spinbutton', { name: labels[f.key], exact: true }).fill(String(want[f.key]))
     }

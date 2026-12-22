@@ -171,8 +171,10 @@ test('251: über «Abwesend» lässt sich ein voller Testtag nicht überfüllen 
 
 test('251: ein schon zu voll gespeicherter Testtag wird beim Laden gekürzt, nicht verworfen', async () => {
   const ids = team(bestand(251)).map((a) => a.id)
-  const { data } = parseStoredData(bestand(251, { testDays: [testTag(ids)] }))
+  const { data, report } = parseStoredData(JSON.parse(JSON.stringify({ ...bestand(251), testDays: [testTag(ids)] })))
   expect(data?.testDays.find((d) => d.id === 'tag-1')?.athleteIds).toEqual(ids.slice(0, 250))
+  // Die Kürzung hinterlässt einen Eintrag mit dem Rohwert.
+  expect(report.quarantine.map((q) => [q.kind, q.id, q.reason])).toContainEqual(['testDays', 'tag-1', 'participants_trimmed'])
 })
 
 // --- Gruppentest mit 250 ---------------------------------------------------------------
@@ -597,4 +599,22 @@ test('Kiosk bei 320 px mit langen Namen: kein waagrechtes Rollen', async ({ page
   await geh(page, '/trainer/kiosk?test=grip_strength')
   await expect(page.getByTestId('kiosk-list').getByRole('button')).toHaveCount(14)
   expect(await quer(page)).toBeLessThanOrEqual(1)
+})
+
+test('A13-3: 12 gleiche lange Namen bei 320 px – die Kennung ist überall ganz zu lesen', async ({ page }) => {
+  const name = 'Maximiliane Alexandra Mustermann-Beispielhausen'
+  const store = bestand(12, { namen: () => name })
+  const ids = store.athletes.filter((a) => !a.isSelf && !a.archived).map((a) => a.id)
+  await openStore(page, bestand(12, { namen: () => name, testDays: [testTag(ids)] }))
+  await page.setViewportSize({ width: 320, height: 700 })
+  for (const pfad of ['/trainer/kiosk?test=grip_strength', '/trainer/testtag/tag-1', '/trainer/gruppentest?test=grip_strength']) {
+    await geh(page, pfad)
+    // Jedes Vorkommen einer Kennung: weder abgeschnitten noch rechts aus dem Bild.
+    const schlecht = await page.locator('main span, main p').evaluateAll((els) =>
+      els.filter((e) => e.children.length === 0 && /#[0-9A-Z]{4}/.test(e.textContent ?? '')).filter((e) => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().right > innerWidth).length)
+    const gefunden = await page.locator('main').getByText(/#[0-9A-Z]{4}/).count()
+    expect(gefunden, pfad).toBeGreaterThanOrEqual(12)
+    expect(schlecht, pfad).toBe(0)
+    expect(await quer(page), pfad).toBeLessThanOrEqual(1)
+  }
 })

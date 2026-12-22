@@ -21,7 +21,8 @@ export function useStationSave() {
     athletes: StoredAthlete[],
     test: TestDefinition,
     day: string,
-    entries: Record<string, number | null>,
+    // Zahl = Leitwert; Objekt = Rohwerte eines errechneten Leitwerts.
+    entries: Record<string, number | Record<string, number> | null>,
     plan: StoredTestDay | null | undefined,
     method: string | null,
     variant: Record<string, number | null> = {},
@@ -32,7 +33,7 @@ export function useStationSave() {
     for (const athlete of athletes) {
       const value = entries[athlete.id]
       if (value == null || blocked(athlete)) continue
-      values[athlete.id] = { [test.primaryMetric]: value, ...variantValues(test.slug, variant) }
+      values[athlete.id] = { ...(typeof value === 'number' ? { [test.primaryMetric]: value } : value), ...variantValues(test.slug, variant) }
     }
     // Die Bedingungen des Testtags gelten für jeden Wert dieses Tages. Ohne
     // sie stünde später an jedem Vergleich «Bedingungen unbekannt», obwohl

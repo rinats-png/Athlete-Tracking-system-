@@ -409,7 +409,7 @@
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Fuerza relativa",
-    "sinclair_points": "Puntos Sinclair",
+    "sinclair_points": "Estimación Sinclair (un solo levantamiento, factores 2021–2024)",
     "avg_pace_s_per_500m": "Ritmo por 500 m",
     "avg_power_w": "Potencia media",
     "watts_per_kg": "Vatios por kg",
@@ -515,7 +515,8 @@
     "deviceRequired": "En este test el resultado depende del dispositivo. Anota cuál se usó — si no, el valor no será comparable después.",
     "notANumber": "Número no válido o ambiguo – p. ej. {{example}}",
     "date": "Introduce una fecha válida",
-    "choice": "Elige una de las opciones"
+    "choice": "Elige una de las opciones",
+    "flightPerJump": "No es posible más de 1 s de vuelo por salto. Revisa el número de saltos y el tiempo de vuelo."
   },
   "attempts": {
     "title": "Intentos",
@@ -540,7 +541,8 @@
       "line_missed": "No válido: línea no alcanzada",
       "equipment": "No válido: equipo",
       "other": "No válido: otro motivo"
-    }
+    },
+    "hintSides": "Cada fila es un intento por lado (intento 1, 2, 3). Cuenta el mejor o la media de cada lado y se conservan todos los intentos. Si solo un lado no es válido, deja su campo vacío."
   },
   "quality": {
     "status": {
@@ -615,14 +617,14 @@
   },
   "emphasis": {
     "title": "Énfasis",
-    "volume": "{{minSessions}}–{{maxSessions}} sesiones por semana, retest tras {{minWeeks}}–{{maxWeeks}} semanas",
+    "volume": "Regla de KYDON, sin revisión científica: nueva medición tras {{minWeeks}}–{{maxWeeks}} semanas.",
     "verifyWith": "Verificar con: {{tests}}",
     "confidence": {
-      "high": "Bien fundamentado",
-      "medium": "Parcialmente fundamentado",
-      "low": "Poco fundamentado"
+      "high": "Eje medido al menos tres veces",
+      "medium": "Eje medido dos veces",
+      "low": "Eje medido una vez como máximo"
     },
-    "disclaimer": "Una recomendación de rendimiento, no un consejo médico ni un plan de entrenamiento. Se nombran las cualidades del eje y un volumen como rango — sin ejercicios, series ni repeticiones. Las ventanas temporales son un valor por defecto de esta app, no una prescripción de la literatura.",
+    "disclaimer": "Una recomendación de rendimiento, no un consejo médico ni un plan de entrenamiento. Solo se nombran las cualidades del eje, sin volumen, ejercicios, series ni repeticiones.",
     "focus": {
       "explosiveStrength": "Fuerza explosiva",
       "jumpTechnique": "Técnica de salto",
@@ -833,7 +835,8 @@
     "setMain": "Hacer deporte principal",
     "isMain": "Deporte principal",
     "isAdditional": "Deporte adicional",
-    "profileTitle": "Perfil de rendimiento {{sport}}"
+    "profileTitle": "Perfil de rendimiento {{sport}}",
+    "rationaleNote": "Valoración de KYDON, sin revisión científica."
   },
   "testCard": {
     "lastValue": "Último resultado",
@@ -1077,6 +1080,7 @@
     "noDiscipline": "Sin disciplina elegida no hay exigencia contra la que leer el perfil. Elige una en tu perfil.",
     "tooFew": "En cuanto un eje de tu disciplina esté cubierto, aquí se muestra dónde va el tiempo.",
     "unmeasured": "Aún sin medir — la mayor incógnita, no un hallazgo:",
+    "pending": "KYDON todavía no tiene una medición para esto:",
     "unweighted": "Ejes métricos sin nivel de exigencia, por eso sin clasificar:",
     "where": "La app dice dónde va el tiempo. Qué hacer ahí es decisión tuya — con tu entrenador.",
     "all": "Clasificación completa",
@@ -1250,6 +1254,8 @@
       "repeatSet": "Repetir serie",
       "newSet": "Serie vacía",
       "e1rmUnsure": "(poco fiable por encima de 10 rep. + RIR, no cuenta como mejor marca)",
+      "rirOver5": "Más de 5 en reserva: sin estimación de e1RM",
+      "noReserve": "Reserva no indicada, calculado hasta el límite",
       "duration": "Duración",
       "rpe": "Esfuerzo (RPE 1–10)",
       "toDiary": "Entra en el diario de ese día como sesión de {{load}} AU.",

@@ -3,6 +3,7 @@ import type { SportCategoryId } from '@/data/sportProfiles'
 import type { StoredResult } from '@/lib/store/localStore'
 import { sameProtocol } from '@/domain/protocolMatch'
 import { comparableByProtocol } from '@/domain/protocolRevision'
+import { isMetricShown } from '@/domain/retiredMetrics'
 
 /**
  * Das Sportmodul eines Athleten — die Rechnung dahinter.
@@ -73,7 +74,7 @@ export interface ModuleReadout {
 export function moduleReadout(results: StoredResult[], category: SportCategoryId | null): ModuleReadout | null {
   const module: SportModule | null = moduleFor(category)
   if (!module) return null
-  const metrics = module.metrics.map((m) => pick(results, m))
+  const metrics = module.metrics.filter((m) => isMetricShown(m.key)).map((m) => pick(results, m))
   return { category: module.category, metrics, measured: metrics.filter((m) => m.latest != null).length }
 }
 

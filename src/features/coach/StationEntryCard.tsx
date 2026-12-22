@@ -1,6 +1,7 @@
 import { PersonName } from './PersonName'
 import { useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 import { ArrowRight, ChevronDown } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { DecimalInput } from '@/components/ui/DecimalInput'
@@ -34,6 +35,7 @@ export function StationEntryCard({
   onVariant,
   onSave,
   holdUntil,
+  groupHref,
   onAbsent,
 }: {
   /** Derselbe Schlüssel wie im Gruppentest: `test|tag`. */
@@ -52,6 +54,8 @@ export function StationEntryCard({
   onSave: (value: number) => void
   /** Bis dahin zählt nur ein selbst getippter Wert (Doppeltipp nach dem Weiterspringen). */
   holdUntil: number
+  /** Gesetzt bei errechnetem Leitwert: die Rohwerte erfasst der Gruppentest, nicht diese Karte. */
+  groupHref?: string
   onAbsent?: () => void
 }) {
   const { t } = useTranslation()
@@ -89,6 +93,7 @@ export function StationEntryCard({
         </Fold>
       )}
 
+      {!groupHref && <>
       <label className="mt-4 flex items-baseline justify-center gap-2 rounded-[20px] border border-[color:color-mix(in_srgb,var(--k-deep-soft)_65%,var(--k-deep))]! px-4 py-4 focus-within:border-[color:var(--k-deep-accent)]! focus-within:outline-3 focus-within:outline-[color:var(--k-deep-accent)]">
         <span className="sr-only">{t('testDay.valueLabel', { unit: test.primaryUnit })}</span>
         <DecimalInput
@@ -112,6 +117,7 @@ export function StationEntryCard({
       {errors.length > 0 && (
         <p role="alert" className="mt-2 text-[13px] font-semibold text-[#FFD9A0]">{errors.map((i) => t(i.messageKey, i.values)).join(' · ')}</p>
       )}
+      </>}
 
       {locked ? (
         <div className="mt-4">
@@ -125,6 +131,13 @@ export function StationEntryCard({
             </Button>
           )}
         </div>
+      ) : groupHref ? (
+        <Button asChild variant="primary" size="lg" className="mt-4 w-full">
+          <Link to={groupHref} data-testid="station-entry-raw">
+            {t('testDay.capture')}
+            <ArrowRight size={18} aria-hidden className="shrink-0" />
+          </Link>
+        </Button>
       ) : (
         // Schmal nur «Speichern»; wessen Wert, steht gross darüber und im zugänglichen Namen.
         <Button type="submit" variant="primary" size="lg" className="mt-4 w-full [overflow-wrap:anywhere]" disabled={!ready} aria-label={t('testDay.saveFor', { name })} data-testid="station-entry-save">

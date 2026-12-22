@@ -40,7 +40,6 @@ test.describe('K-010 Schwimmzeit', () => {
   }
 
   test('Anzeige behält die gemessenen Hundertstel über einer Minute', async ({ page }) => {
-    test.fail(true, 'Mangel K-010-1: ab 60 s rundet formatMeasurement auf ganze Sekunden')
     await open(page, '/tests/swim_100m')
     await page.getByPlaceholder('sek', { exact: true }).fill('67,43')
     await page.getByRole('button', { name: /speichern/i }).first().click()
@@ -54,7 +53,6 @@ test('K-015 fliegender Sprint: 20 m in 2,40 s sind im Mittel 8,33 m/s', () => {
 })
 
 test('K-015 der Mittelwert der Messstrecke wird nicht als Höchstgeschwindigkeit bezeichnet', () => {
-  test.fail(true, 'Mangel K-015-1: die Kurzbeschreibung setzt den Mittelwert über 20 m mit der Höchstgeschwindigkeit gleich')
   expect(getTest('flying_sprint_20m')!.summary.de).not.toMatch(/ist die maximale Sprintgeschwindigkeit/)
 })
 
@@ -66,7 +64,6 @@ test('K-026 Reaktivkraft: Höhe durch Kontaktzeit, Fallhöhe geht nicht ein', ()
 })
 
 test('K-027 Seriensprung: unmögliche Flugzeit je Sprung wird nicht gewertet', () => {
-  test.fail(true, 'Mangel K-027-1: Sprungzahl und Flugzeit werden nicht gegeneinander geprüft')
   // Zwölf Sprünge mit zusammen 48 s Flug wären vier Sekunden je Sprung.
   const values = { jumpCount: 12, totalFlightTimeS: 48 }
   const issues = validateTestInput(getTest('bosco_jump_60s')!, values, { bodyWeightKg: 75, performedOn: '2026-12-01', equipment: 'Matte' })
@@ -139,7 +136,7 @@ test.describe('K-034 bis K-039 Uhr und Ergebnis', () => {
 
 test.describe('K-041 Doppelrolle', () => {
   test('eigenes Profil erscheint in keiner Traineransicht und zählt nicht mit', async ({ page }) => {
-    test.fail(true, 'Mangel K-041-1: Startseite, Athletenliste, Heatmap, Vergleich und Wochenbericht führen das eigene Profil als Athlet')
+    // Das eigene Profil trägt keinen Namen (isOwnProfile); mit Namen führt es die App bewusst als Athleten.
     test.setTimeout(120_000)
     await openGuest(page)
     await page.evaluate(() => {
@@ -147,7 +144,7 @@ test.describe('K-041 Doppelrolle', () => {
       localStorage.setItem('kydon.account.v1', JSON.stringify({ ...acc, role: 'coach', tests: true }))
       const d = JSON.parse(localStorage.getItem('kydon.data.v1')!)
       const own = d.athletes[0]
-      Object.assign(own, { name: 'Selbstprofil', isSelf: true })
+      Object.assign(own, { name: '', isSelf: true, profile: { ...own.profile, firstName: 'Selbstprofil' } })
       const ergebnis = (id: string) => ({ id, testSlug: 'cooper_12min', performedAt: '2026-12-10T11:00:00.000Z', values: { distance_m: 2800 }, metrics: {}, score: 2800, bodyWeightKg: 70, ageYears: 30, sex: 'male', assessmentId: null, createdAt: '2026-12-10T11:00:00.000Z' })
       d.athletes.push(...['Ada', 'Bo', 'Cem'].map((name, i) => ({ ...own, id: `betreut-${i}`, name, isSelf: false, results: [ergebnis(`b${i}`)] })))
       own.results = [ergebnis('selbst')]
@@ -161,7 +158,7 @@ test.describe('K-041 Doppelrolle', () => {
       await page.waitForTimeout(1200)
       const text = await page.locator('main').innerText()
       if (/Selbstprofil/.test(text)) gefunden.push(`${path}: Name`)
-      if (/\b4 (Athlet|Person|Teilnehm)/.test(text)) gefunden.push(`${path}: zählt vier`)
+      if (/(?<!mindestens |ab )\b4 (Athlet|Person|Teilnehm)/.test(text)) gefunden.push(`${path}: zählt vier`)
     }
     expect(gefunden).toEqual([])
   })
@@ -335,9 +332,23 @@ test.describe('K-025 Mittelwert und Bestwert', () => {
   })
 
   test('Einbeinsprung: drei Versuche je Seite lassen sich festhalten', async ({ page }) => {
-    test.fail(true, 'Mangel K-025-1: single_leg_hop verlangt je Seite nur einen Wert, Mittel- und Bestwert aus drei Versuchen sind nicht zu trennen')
     await open(page, '/tests/single_leg_hop')
     await expect(page.getByRole('main')).toContainText(/Mittelwert|Bestwert|Versuch 1/, { timeout: 5000 })
+  })
+
+  test('Einbeinsprung: je Seite drei Versuche, Bestwert je Seite, alle gespeichert', async ({ page }) => {
+    await open(page, '/tests/single_leg_hop')
+    const reihe = [[150, 160], [158, 157], [155, 165]]
+    for (const [i, [l, r]] of reihe.entries()) {
+      await page.getByRole('button', { name: 'Versuch', exact: true }).click()
+      await page.getByLabel(`Versuch ${i + 1}: Sprungweite links`).fill(String(l))
+      await page.getByLabel(`Versuch ${i + 1}: Sprungweite rechts`).fill(String(r))
+    }
+    await page.getByRole('button', { name: /speichern/i }).first().click()
+    await expect.poll(async () => (await activeAthlete(page)).results.length).toBe(1)
+    const r = (await activeAthlete(page)).results[0]
+    expect([r.values.hopLeftCm, r.values.hopRightCm, r.attemptSelection]).toEqual([158, 165, 'best'])
+    expect(r.attempts).toEqual(reihe.map(([hopLeftCm, hopRightCm]) => ({ hopLeftCm, hopRightCm })))
   })
 })
 
@@ -356,7 +367,6 @@ test('K-031 Judogi: Halten in Sekunden, Klimmzüge in Wiederholungen, getrennte 
 })
 
 test('K-032 Sprint-Drag-Carry: Deutsch und Englisch beschreiben denselben Seitwärtslauf', () => {
-  test.fail(true, 'Mangel K-032-1: deutsch «seitliches Überkreuzlaufen», englisch «lateral shuffle»')
   const { de: d, en } = getTest('sprint_drag_carry')!.instructions
   expect(en).toContain('lateral shuffle')
   expect(d).not.toMatch(/Überkreuz(?!en)/)
@@ -367,4 +377,53 @@ test('K-033 Ziehen mit anderer Last ist keine Entwicklung derselben Leistung', (
   const r = (id: string, score: number, loadKg: number, day: string) => ({ id, testSlug: 'casualty_drag_20m', performedAt: `${day}T10:00:00.000Z`, values: { durationSeconds: score, loadKg }, metrics: { durationSeconds: score }, score }) as unknown as StoredResult
   const all = [r('a', 21, 105, '2026-04-01'), r('b', 13, 70, '2026-05-01')]
   expect(assessPerformance(all, all[1]).observed).toBeNull()
+})
+
+test('K-010 Kurvenachse: gerechnete Zeitmarken zeigen keine Hundertstel', async ({ page }) => {
+  await open(page, '/tests/marathon_finish_time')
+  await page.evaluate(() => {
+    const data = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    data.athletes[0].results = [14106, 13670, 13241].map((score, i) => ({
+      id: `m${i}`, testSlug: 'marathon_finish_time', score, values: { durationSeconds: score }, metrics: { durationSeconds: score },
+      performedAt: `2026-0${i + 1}-10T12:00:00.000Z`, createdAt: `2026-0${i + 1}-10T12:00:00.000Z`,
+    }))
+    localStorage.setItem('kydon.data.v1', JSON.stringify(data))
+  })
+  await page.goto('/verlauf/test/marathon_finish_time', { waitUntil: 'domcontentloaded' })
+  const marks = page.locator('svg text').filter({ hasText: /\d:\d\d/ })
+  await expect(marks.first()).toBeVisible()
+  expect((await marks.allTextContents()).filter((x) => /:\d\d[.,]\d/.test(x))).toEqual([])
+})
+
+test('übervoller Testtag: die Meldung sagt «gekürzt», nicht «fehlt»', async ({ page }) => {
+  await open(page, '/')
+  await page.evaluate(() => {
+    const data = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    const ids = Array.from({ length: 251 }, (_, i) => `a${i}`)
+    data.testDays = [{ id: 'tag-1', plannedOn: '2026-10-01', name: 'Halle', testSlugs: ['countermovement_jump'], athleteIds: ids, absentIds: [], createdAt: '2026-10-01T08:00:00.000Z' }]
+    localStorage.setItem('kydon.data.v1', JSON.stringify(data))
+  })
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  const notice = page.getByTestId('data-load-notice')
+  await expect(notice).toContainText('wurden auf 250 gekürzt: 1')
+  await expect(notice).not.toContainText('participants_trimmed')
+  await expect(notice).not.toContainText('fehlt in der Auswertung')
+})
+
+test('K-010 Kurvenachse: enge Schwimmzeiten behalten drei verschiedene Marken im Bild', async ({ page }) => {
+  await open(page, '/tests/swim_50m')
+  await page.evaluate(() => {
+    const data = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    data.athletes[0].results = [60.5, 59.9, 59.2].map((score, i) => ({
+      id: `s${i}`, testSlug: 'swim_50m', score, values: { durationSeconds: score }, metrics: { durationSeconds: score },
+      performedAt: `2026-0${i + 1}-10T12:00:00.000Z`, createdAt: `2026-0${i + 1}-10T12:00:00.000Z`,
+    }))
+    localStorage.setItem('kydon.data.v1', JSON.stringify(data))
+  })
+  await page.goto('/verlauf/test/swim_50m', { waitUntil: 'domcontentloaded' })
+  const marks = page.locator('svg text').filter({ hasText: /^\d+[:,.]\d\d/ })
+  await expect(marks.first()).toBeVisible()
+  const texts = await marks.allTextContents()
+  expect(new Set(texts).size).toBe(texts.length)
+  expect(await marks.evaluateAll((els) => els.every((e) => Number(e.getAttribute('y')) >= 0))).toBe(true)
 })

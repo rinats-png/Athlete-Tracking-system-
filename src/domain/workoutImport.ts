@@ -142,6 +142,9 @@ const headerIndex = (headers: string[]) => {
   }
 }
 
+/** RPE 5–10 → 10 − RPE. Darunter mehr als 5 in Reserve: die 6 steht dafür und wird beim Übernehmen zu `rirOver5`. */
+const rirFromRpe = (rpe: number | null): number | null => (rpe == null || rpe < 1 || rpe > 10 ? null : rpe < 5 ? 6 : Math.round(10 - rpe))
+
 /** Strong oder Hevy an der Kopfzeile erkennen. */
 export function detectWorkoutSource(headers: string[]): WorkoutSource | null {
   const find = headerIndex(headers)
@@ -200,8 +203,8 @@ export function parseWorkoutExport(text: string): WorkoutImportReport | null {
         durationS: col.seconds >= 0 ? num(r[col.seconds]) : null,
         distanceM: null,
         // RIR-basierte RPE-Skala (Zourdos et al. 2016, J Strength Cond Res 30:267–275):
-        // RPE 10 = 0 Wiederholungen in Reserve, RPE 9 = 1 … Unter RPE 5 ist die Skala nicht über RIR definiert.
-        rir: rpe != null && rpe >= 5 && rpe <= 10 ? Math.round(10 - rpe) : null,
+        // RPE 10 = 0 Wiederholungen in Reserve, RPE 9 = 1 … Unter RPE 5 nennt die Skala keine Zahl: KYDON führt das als «mehr als 5 in Reserve».
+        rir: rirFromRpe(rpe),
         kind,
       })
     }
@@ -242,7 +245,7 @@ export function parseWorkoutExport(text: string): WorkoutImportReport | null {
         reps: num(r[col.reps]),
         durationS: col.seconds >= 0 ? num(r[col.seconds]) : null,
         distanceM: col.km >= 0 && num(r[col.km]) != null ? (num(r[col.km]) as number) * 1000 : col.miles >= 0 && num(r[col.miles]) != null ? (num(r[col.miles]) as number) * 1609.344 : null,
-        rir: rpe != null && rpe >= 5 && rpe <= 10 ? Math.round(10 - rpe) : null,
+        rir: rirFromRpe(rpe),
         kind: type === 'warmup' ? 'warmup' : type === 'dropset' ? 'drop' : undefined,
       })
     }
@@ -300,6 +303,7 @@ export function parseWorkoutExport(text: string): WorkoutImportReport | null {
             ...(!(s.reps != null && s.reps >= 1) && s.durationS != null && s.durationS >= 1 && s.durationS <= 36000 ? { durationS: Math.round(s.durationS) } : {}),
             ...(!(s.reps != null && s.reps >= 1) && s.distanceM != null && s.distanceM >= 1 && s.distanceM <= 100000 ? { distanceM: Math.round(s.distanceM) } : {}),
             rir: s.rir != null && s.rir >= 0 && s.rir <= 5 ? s.rir : null,
+            ...(s.rir != null && s.rir > 5 ? { rirOver5: true } : {}),
             ...(s.kind ? { kind: s.kind } : {}),
           }
         }),

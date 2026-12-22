@@ -22,7 +22,7 @@ import { MERGE_ROOM } from '@/domain/listLimit'
  *    Testfall, nicht eine Reihe von Feldzuweisungen irgendwo im Ladepfad.
  */
 
-export const CURRENT_SCHEMA_VERSION = 51
+export const CURRENT_SCHEMA_VERSION = 52
 
 // --- Bausteine ---------------------------------------------------------------
 
@@ -821,7 +821,7 @@ const motionSetSchema = z.object({
   cmp: z.literal(true).optional(),
 })
 
-const workoutSetSchema = z.object({
+export const workoutSetSchema = z.object({
   id: z.string().min(1),
   /** Ab Version 50 null: kein Gewicht erfasst. Eine 0 ist eine eingetragene 0. */
   weightKg: finite.min(0).max(1000).nullable(),
@@ -838,6 +838,12 @@ const workoutSetSchema = z.object({
   distanceM: finite.min(1).max(100000).nullable().optional(),
   /** Reps in Reserve, 0–5. Null: nicht eingeschätzt — dann rechnet der e1RM mit 0. */
   rir: z.number().int().min(0).max(5).nullable().default(null),
+  /**
+   * Mehr als 5 Wiederholungen in Reserve (ab Version 52); `rir` bleibt dann
+   * null. Ein eigenes Feld, damit eine ältere App den Satz nicht als ungültig
+   * aussortiert. Solche Sätze bekommen keine e1RM-Schätzung.
+   */
+  rirOver5: z.boolean().optional().catch(undefined),
   /**
    * Satzart (ab Version 43). Aufwärmsätze zählen weder ins Volumen noch in den
    * e1RM; ein Drop-Satz ist ein Arbeitssatz mit reduzierter Last direkt danach.
@@ -2682,6 +2688,13 @@ export const MIGRATIONS: Migration[] = [
       athletes: (data.athletes ?? []).map((athlete: any) => ({ ...athlete, deletions: athlete?.deletions ?? deletionsFromAudit(athlete) })),
     }),
   },
+  {
+    from: 51,
+    to: 52,
+    describe: 'Sätze im Trainingslog können «mehr als 5 in Reserve» tragen',
+    // Das Feld ist optional; bestehende Sätze bleiben, wie sie sind.
+    run: (data: any) => ({ ...data, version: 52 }),
+  },
 ]
 
 /** Was der Änderungsnachweis als gelöscht führt und was nicht wieder da ist. */
@@ -2825,6 +2838,7 @@ export function parseStoredData(raw: unknown): ParseOutcome {
   // beschädigte Zusammenfassung kommt mit Rohwert in den Bericht und fällt
   // allein weg, statt das ganze Training mitzunehmen.
   working = quarantineSetMotion(working, report)
+  quarantineOverfullDays(working, report)
 
   // Erst das Ganze versuchen; scheitert es, Datensatz für Datensatz retten.
   const whole = storedDataSchema.safeParse(working)
@@ -2897,6 +2911,19 @@ export function parseStoredData(raw: unknown): ParseOutcome {
   // dann nur mit den Athleten — die Felder oben sind im Bericht benannt.
   reject(report, 'store', '-', firstIssue(salvaged.error), top)
   return { data: { ...emptyData(), athletes, activeAthleteId: activeId }, report }
+}
+
+/**
+ * Ein übervoller Testtag wird vom Schema auf 250 gekürzt: der Rohwert kommt
+ * vorher in den Bericht, damit die Zuordnung nicht stillschweigend fehlt.
+ */
+function quarantineOverfullDays(working: any, report: LoadReport): void {
+  if (!Array.isArray(working?.testDays)) return
+  for (const [index, day] of working.testDays.entries()) {
+    if ([day?.athleteIds, day?.absentIds].some((ids) => Array.isArray(ids) && ids.length > 250)) {
+      reject(report, 'testDays', entryId(day, index), 'participants_trimmed', day)
+    }
+  }
 }
 
 /**

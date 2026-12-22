@@ -21,6 +21,7 @@ import { useRosterFilter } from './useRosterFilter'
 import { StationResults } from './StationResults'
 import { StationProgress } from './StationProgress'
 import { StationEntryCard } from './StationEntryCard'
+import { rawFieldsOf } from './rawFields'
 import { useStationSave } from './useStationSave'
 import { writeDraftEntry } from './groupDraft'
 import { useDraftMeta } from './useDraftMeta'
@@ -236,6 +237,7 @@ export function TestDayDetailScreen() {
                 onVariant={(key, v) => setMeta({ ...meta, variant: { ...meta.variant, [key]: v } })}
                 onSave={saveValue}
                 holdUntil={holdUntil}
+                groupHref={rawFieldsOf(test) ? `/trainer/gruppentest?test=${current.slug}&tag=${day.plannedOn}&testtag=${day.id}` : undefined}
                 onAbsent={person.results.some((r) => day.testSlugs.includes(r.testSlug) && r.performedAt.slice(0, 10) === day.plannedOn) ? undefined : () => {
                   if (Date.now() < holdUntil || !confirmDraftLoss(t, locale, day.plannedOn, day.testSlugs, person.id)) return
                   setPerson(nextAfter(person.id))

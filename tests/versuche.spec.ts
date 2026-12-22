@@ -23,7 +23,6 @@ const WITHOUT_TABLE = [
   'opener_simulation',
   'repeated_sprint_ability',
   'repeated_sprint_bike',
-  'single_leg_hop',
   'strength_10rm',
   'strength_3rm',
   'strength_5rm',
@@ -46,9 +45,10 @@ test.describe('Versuchstabelle — Regel', () => {
       const context = attemptContextFor(t.slug)
       if (!context) continue
       const field = t.fields.find((f) => f.key === context.key)
-      const others = t.fields.filter((f) => f.required && f.key !== context.key && !SAME_FOR_ALL.includes(f.key))
+      const others = t.fields.filter((f) => f.required && f.key !== context.key && f.key !== context.other && !SAME_FOR_ALL.includes(f.key))
       // Die Kennzahl selbst, oder die Last, aus der das 1RM gerechnet wird.
-      const carries = context.key === t.primaryMetric || ['loadKg', 'addedLoadKg'].includes(context.key)
+      // Je Seite ein Feld (K-025-1): die Kennzahl ist der schwächere Wert beider.
+      const carries = (t.slug === 'single_leg_hop' && context.key === 'hopLeftCm' && context.other === 'hopRightCm') || context.key === t.primaryMetric || ['loadKg', 'addedLoadKg'].includes(context.key)
       if (!field || !carries || others.length > 0) wrong.push(t.slug)
     }
     expect(wrong).toEqual([])

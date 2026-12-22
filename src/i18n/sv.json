@@ -409,7 +409,7 @@
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Relativ styrka",
-    "sinclair_points": "Sinclair-poäng",
+    "sinclair_points": "Sinclair-uppskattning (enskilt lyft, faktorer 2021–2024)",
     "avg_pace_s_per_500m": "Tempo per 500 m",
     "avg_power_w": "Medeleffekt",
     "watts_per_kg": "Watt per kg",
@@ -515,7 +515,8 @@
     "deviceRequired": "I det här testet beror resultatet på utrustningen. Ange vad som användes — annars är värdet inte jämförbart senare.",
     "notANumber": "Inget entydigt tal – t.ex. {{example}}",
     "date": "Ange ett giltigt datum",
-    "choice": "Välj ett av alternativen"
+    "choice": "Välj ett av alternativen",
+    "flightPerJump": "Mer än 1 s flygtid per hopp är inte möjligt. Kontrollera antal hopp och flygtid."
   },
   "attempts": {
     "title": "Försök",
@@ -540,7 +541,8 @@
       "line_missed": "Ogiltigt: missad linje",
       "equipment": "Ogiltigt: utrustning",
       "other": "Ogiltigt: annan orsak"
-    }
+    },
+    "hintSides": "Varje rad är ett försök per sida (försök 1, 2, 3). För varje sida räknas det bästa eller medelvärdet, och alla försök sparas. Är bara ena sidan ogiltig, lämna dess fält tomt."
   },
   "quality": {
     "status": {
@@ -615,14 +617,14 @@
   },
   "emphasis": {
     "title": "Tyngdpunkt",
-    "volume": "{{minSessions}}–{{maxSessions}} pass per vecka, omtest efter {{minWeeks}}–{{maxWeeks}} veckor",
+    "volume": "KYDON-regel, inte vetenskapligt granskad: mät igen efter {{minWeeks}}–{{maxWeeks}} veckor.",
     "verifyWith": "Verifiera med: {{tests}}",
     "confidence": {
-      "high": "Väl belagt",
-      "medium": "Delvis belagt",
-      "low": "Svagt belagt"
+      "high": "Axeln mätt minst tre gånger",
+      "medium": "Axeln mätt två gånger",
+      "low": "Axeln mätt högst en gång"
     },
-    "disclaimer": "En prestationsrekommendation, inte medicinsk rådgivning eller ett träningsprogram. Det som namnges är axelns kvaliteter och en volym som intervall — inga övningar, set eller repetitioner. Tidsfönstren är ett standardvärde i appen, inte en föreskrift från litteraturen.",
+    "disclaimer": "En prestationsrekommendation, inte medicinsk rådgivning eller ett träningsprogram. Bara axelns kvaliteter namnges, ingen volym, inga övningar, set eller repetitioner.",
     "focus": {
       "explosiveStrength": "Explosiv styrka",
       "jumpTechnique": "Hoppteknik",
@@ -833,7 +835,8 @@
     "setMain": "Gör till huvudidrott",
     "isMain": "Huvudidrott",
     "isAdditional": "Ytterligare idrott",
-    "profileTitle": "Prestationsprofil {{sport}}"
+    "profileTitle": "Prestationsprofil {{sport}}",
+    "rationaleNote": "KYDONs bedömning, inte vetenskapligt granskad."
   },
   "testCard": {
     "lastValue": "Senaste resultat",
@@ -1077,6 +1080,7 @@
     "noDiscipline": "Utan vald disciplin finns inget krav att läsa profilen mot. Välj en i din profil.",
     "tooFew": "Så snart en axel i din disciplin är täckt visar detta var tiden hör hemma.",
     "unmeasured": "Inte mätt ännu — den största okända, inget fynd:",
+    "pending": "KYDON har ännu inget mätvärde för detta:",
     "unweighted": "Mätta axlar utan kravnivå, alltså inte rangordnade:",
     "where": "Appen säger var tiden hör hemma. Vad som ska göras där avgör du — med din tränare.",
     "all": "Hela rangordningen",
@@ -1250,6 +1254,8 @@
       "repeatSet": "Upprepa set",
       "newSet": "Tomt set",
       "e1rmUnsure": "(osäker över 10 rep + RIR, inget rekord)",
+      "rirOver5": "Mer än 5 i reserv: ingen e1RM-uppskattning",
+      "noReserve": "Reserv inte angiven, räknat till gränsen",
       "duration": "Längd",
       "rpe": "Ansträngning (RPE 1–10)",
       "toDiary": "Går in i dagens dagbok som pass med {{load}} AU.",

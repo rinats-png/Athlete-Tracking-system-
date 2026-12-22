@@ -1,19 +1,20 @@
 # Mathematische Gesamtprüfung
 
-Stand 22.12.2026, Prüfstand `cloud/integration` `eebf016d`: 306 von 306 Prüffällen wie erwartet (nachgerechnet auf `4f2df7c3`, danach wiederholt). Prüfer: KI-Sitzung «Unabhängige Abnahme»,
+Stand 22.12.2026, Prüfstand `cloud/integration` `2df30430`: alle 326 Prüffälle wie erwartet, Teil D zusätzlich auf `71ced1e3` (Teile A bis D zuerst auf `4f2df7c3` nachgerechnet, Teil E auf `eebf016d`, danach wiederholt; C-35, C-48, C-52, C-76, B-78 und D-18 nach den neuen Schutz- und Schwellenregeln neu hergeleitet). Prüfer: KI-Sitzung «Unabhängige Abnahme»,
 hat nichts davon gebaut. **Keine menschliche Fachprüfung.** Am Produktcode wurde nichts geändert.
 
 ## Ergebnis
 
-**303 von 317 Rechenwegen unabhängig nachgerechnet: 269 stimmen, 34 weichen ab. 14 sind offen.**
+**326 von 342 Rechenwegen unabhängig nachgerechnet: 290 stimmen, 36 weichen ab. 16 sind offen.**
 
 | Teil | Bereich | Wege | geprüft | abweichend | offen | Prüffälle |
 |---|---|---|---|---|---|---|
-| A | Bewertung und Statistik | 76 | 71 | 5 | 0 | `tests/mathematik-a.spec.ts` |
+| A | Bewertung und Statistik | 77 | 71 | 6 | 0 | `tests/mathematik-a.spec.ts` |
 | B | Kennzahlen aus Testeingaben | 100 | 91 | 7 | 2 | `tests/mathematik-b.spec.ts` |
 | C | Belastung, Erholung, Lauf, Ernährung, Training | 80 | 62 | 15 | 3 | `tests/mathematik-c.spec.ts` |
-| D | Import, Uhr, Übersicht, Geometrie | 61 | 45 | 7 | 9 | `tests/mathematik-d.spec.ts` |
-| | **Summe** | **317** | **269** | **34** | **14** | |
+| D | Import, Uhr, Übersicht, Geometrie | 61 | 46 | 6 | 9 | `tests/mathematik-d.spec.ts` |
+| E | Satzformen, neue Uhrformen, Kampfrunde, Wiedereinstieg | 24 | 20 | 2 | 2 | `tests/mathematik-e.spec.ts` |
+| | **Summe** | **342** | **290** | **36** | **16** | |
 
 **Was das heisst und was nicht:**
 
@@ -21,7 +22,6 @@ hat nichts davon gebaut. **Keine menschliche Fachprüfung.** Am Produktcode wurd
 - Bei «Regel der App» ist nur belegt, dass der Code die beschriebene Regel richtig rechnet, nicht dass die Regel fachlich richtig ist. Ob die Formeln der Literatur entsprechen, steht in [formeln.md](../forschung/formeln/formeln.md); dort als Abweichung Geführtes gilt weiter, auch wenn der Weg hier «geprüft» heisst (Beispiel: Laufbelastung Nr. 18).
 - Ein abweichender Grenzfall ist als eigener Weg gezählt, damit er nicht im geprüften Hauptweg verschwindet.
 - Mehrfach erfasste Wege zählen einmal (31 Einträge aus Teil B entfallen, sie stehen in A, C oder D). Bilderkennung ist je Bereich ein offener Eintrag, keine Zahl einzelner Formeln.
-- **Noch nicht aufgenommen:** die seit `4f2df7c3` neu hinzugekommenen Rechenwege in `setFormats.ts`, `superset.ts`, `fightLog.ts`, `returnToTraining.ts`, `clockResult.ts` und die neuen Uhrformen in `workoutClock.ts` (Blöcke, Auslaufen, Leiter, auf Zeit). Sie sind in der Zahl nicht enthalten.
 - Wirksamkeit: In jedem Teil wurden Sollwerte absichtlich verfälscht (z. B. n statt n−1, Epley 31 statt 30, 1,96 statt t); die zugehörigen Fälle wurden rot. Verfälscht wurde die Nachrechnung, nicht der Produktcode.
 - Abweichungen stehen als `test.fail(true, 'Mangel M-…')` und werden von selbst rot, sobald sie behoben sind.
 
@@ -31,9 +31,7 @@ Alle am Code nachgeprüft. «Bekannt» heisst: steht schon in formeln.md und ist
 
 ### Schwer
 
-| Mangel | Was passiert | Nachstellen | Fundstelle |
-|---|---|---|---|
-| M-D02 | Import von Läufen mit Dezimalkomma: Ein Wert mit genau drei Nachkommastellen gilt als Tausenderzahl. Einzelner Wert: Der Lauf zählt mit 5125 km und wird beim nächsten Laden als unlesbar aussortiert (in der Quarantäne bewahrt, übriger Bestand heil). Mehrere Werte: Die Einheitenerkennung kippt auf Meter, aus 10,02 km werden 10 m, ohne Hinweis | `/analyse/laeufe`, CSV mit Distanz «10,02 / 8,41 / 5,125 / 6,30 / 7,77» bzw. «10,02 / 5,125 / 0,850»; `tests/mathematik-oberflaeche.spec.ts` | `activityImport.ts` `readNumber` |
+Keine offen. **M-D02** (Laufimport mit Dezimalkomma) ist behoben und auf `71ced1e3` nachgeprüft: In 4000 Zufallsdateien stimmt jede Strecke, oder die App fragt nach (`abnahme-laufimport`, am alten Code rot).
 
 ### Mittel
 
@@ -47,6 +45,8 @@ Alle am Code nachgeprüft. «Bekannt» heisst: steht schon in formeln.md und ist
 | M-C02 | Akut/chronisch: Tage vor Beginn des Tagebuchs zählen als Ruhe (bekannt, Nr. 30) | 14 gleiche Tage: 2,0 · 1,0 | `diary.ts:147` |
 | M-C06 | HRV: Ist der erste Schlag ein Ausreisser, verwirft die Regel alle folgenden (bekannt, Nr. 36) | 1 von 91 gültig · 90 | `hrv.ts:114` |
 | M-C14 | Laufprognose nennt nur den stärksten Lauf; eine Grenze der Spanne stammt aus einem anderen, bis 365 Tage alten Lauf | 2550 s aus altem Lauf · 2502 s | `runMetrics.ts:142` |
+| M-A06 | Vergleich mit dem eigenen Durchschnitt erscheint zu früh (LEISTUNGSBEWERTUNG.md Nr. 4: ab der fünften Messung) | ab der dritten · ab der fünften | `performanceAssessment.ts:223, 239` |
+| M-E02 | Supersatz aus drei Übungen, die mittlere wieder gelöst: Vor der letzten Runde schickt die App ohne Pause zur gelösten Übung | dritter Satz von Übung 1, dann Übung 2 · dann Übung 3 | `superset.ts` `nextPart` |
 | M-A05 | Grösster Hebel: gezählt werden verschiedene Tests, genannt werden Messungen; die Belegstufe hängt daran | 5 Cooper-Tests: 1, «schwach» · 5 | `requirementGap.ts:95` |
 | M-D05, M-D06, M-D07, M-C15 | Unsicherheitsbänder der Videoanalyse rechnen bei wenigen Wiederholungen mit 1,96 statt mit der t-Verteilung; Unterschiede gelten zu früh als echt. `gaitProfile.ts` macht es richtig | n = 3: ±4,5° · ±9,9°; Abdeckung des Streuungsanteils 83 % · 95 % | `motionRecord.ts:241, 275, 464`, `gait.ts:1016, 1035` |
 | M-B39 | Tippfehler: erste 30 s grösser als die Gesamtzahl | Ermüdungsindex 100 % · keine Zahl | `testDeriveShared.ts:31` |
@@ -71,11 +71,8 @@ Alle am Code nachgeprüft. «Bekannt» heisst: steht schon in formeln.md und ist
 | M-C07 | Abgelehnte HRV-Messung zeigt trotzdem einen Ruhepuls; gespeichert wird er nicht (bekannt, Nr. 36) | `hrv.ts:136` |
 | M-C08 | «Monotonie 0», wenn sie nicht berechenbar ist (bekannt, Nr. 29) | `runFinding.ts:119` |
 | M-C09 | Pulszonen über 365 Tage, Text sagt 12 Wochen (bekannt, Nr. 21) | `runMetrics.ts:492` |
+| M-E01 | Übung mit der davor verbinden, obwohl sie schon mit der danach verbunden ist: Die untere fällt ohne Hinweis aus dem Supersatz. In den Unterlagen steht dazu keine Regel; Erwartung ist unsere Auslegung | `superset.ts` `toggleSupersetWithPrevious` |
 | M-D03 | RPE 9,5 aus einem Import wird Reserve 1 statt 0 | `workoutImport.ts:204, 245` |
-
-## Für den Betreiber
-
-- Vergleich mit dem eigenen Durchschnitt: Die App zeigt ihn ab der dritten Messung, ein Urteil erst ab der fünften. LEISTUNGSBEWERTUNG.md nennt in Nr. 4 «ab der fünften», in Nr. 6 keine Grenze. Was gilt?
 
 ## Hinweise ohne Mangelstatus
 
@@ -83,6 +80,10 @@ Alle am Code nachgeprüft. «Bekannt» heisst: steht schon in formeln.md und ist
 - Ein Wert genau bei −1 Standardabweichung (15,87 %) gilt als «schwach», weil die Schwelle 15,9 ist.
 - CSV-Import: Die Einheit der Distanz gilt für die ganze Spalte; Schwimmzeilen in Metern neben Läufen in Kilometern wären um den Faktor 1000 falsch. Aus dem Code gelesen, nicht nachgestellt.
 - «Tempo bei gleichem Puls» bleibt leer, wenn alle Läufe ab 4,9 km gleich schnell sind, weil dann alle als Rennen gelten. Beobachtet, nicht als Mangel gewertet.
+
+- EMOM ohne einen einzigen Haken zählt alle abgelaufenen Minuten als Runden; der Kopfkommentar von `workoutClock.ts` sagt, sie zählten nur angetippt.
+- `SetLogger.tsx` zählt erledigte Aufwärmsätze beim Wechsel im Supersatz mit; hat nur eine Übung welche, kann die Reihenfolge verrutschen. Nur gelesen, nicht nachgestellt.
+- «Wiedereinstieg» ist nur als Rechenlogik geprüft, es gibt keine Oberfläche.
 
 ## Alle Rechenwege
 
@@ -161,6 +162,7 @@ Alle am Code nachgeprüft. «Bekannt» heisst: steht schon in formeln.md und ist
 | A-72 | Kennzahlen beim Messalter (IFT, Beep) | `domain/measurementAge.ts:36` | Buchheit- bzw. Léger-Formel | formeln.md Nr. 41 und Nr. 1; Léger 1988, doi 10.1080/02640418808729800 | 300 Werte · ohne Geburtsdatum, gespeicherter Stand bleibt | geprüft |
 | A-73 | Höchstalter einer Messung | `domain/testMaxAge.ts:41` | 14–730 Tage, Vorrang Test/Produkt/Standard | Regel der App | 300 Werte · leer, NaN, Infinity | geprüft |
 | A-80 | Vergleichsliste: eigene Messungen (letzte, Ausgangswert, Schnitt, Bestleistung, Verlauf) | `domain/performanceAssessment.ts:211` | je Vergleich eigener Vergleichswert, ohne die beurteilte Messung | docs/entscheidungen/LEISTUNGSBEWERTUNG.md Nr. 1–6 | eigene Regel, 500 Reihen (1–9 Messungen): Vergleichswert, Differenz, %, Urteil, Verlauf · 1. und 2. Messung, beide Richtungen, Bestleistung ohne Urteil | geprüft |
+| A-80c | eigener Durchschnitt: ab welcher Messung | `domain/performanceAssessment.ts:211` | Mittel der vier vorherigen, ab der fünften Messung | docs/entscheidungen/LEISTUNGSBEWERTUNG.md Nr. 4 | Reihen mit 3, 4 und 5 Messungen · 3 und 4 Messungen: App zeigt ihn schon | **abweichend** M-A06 |
 | A-80b | Vergleichsliste: Referenzgruppe, Sportart, Organisation | `domain/performanceAssessment.ts:229` | Gruppe nach eigener Disziplin / Kategorie T / Rest | docs/entscheidungen/LEISTUNGSBEWERTUNG.md Nr. 6 | 200 Fälle mit drei künstlichen Gruppen, Perzentil selbst integriert · keine Gruppe, keine Sportart | geprüft |
 | A-81 | Urteil bei Gerätewechsel (stark gerätegebunden) | `domain/change.ts:393` | anderes Gerät im Vergleichswert → kein Urteil; Bericht fällt auf die letzte Messung zurück | docs/entscheidungen/LEISTUNGSBEWERTUNG.md Nr. 4 (Messbedingungen); Regel der App | 300 Reihen · Schreibweise des Geräts, Wechsel nur im Mittel | geprüft |
 | A-81b | gerätekritische Tests: nur dasselbe Gerät | `domain/change.ts:316` | Reihe und Streuung nur vom Gerät der jüngsten Messung | Regel der App | 200 Reihen mit zweitem Gerät · fremdes Gerät mit grosser Streuung | geprüft |
@@ -311,7 +313,7 @@ Alle am Code nachgeprüft. «Bekannt» heisst: steht schon in formeln.md und ist
 | C-32 | Intensität, Startzeiten, Summen, Schuhe, Bestzeiten | `domain/runMetrics.ts:492` | Minuten je Zone; Summen 12 Monate; Bestzeiten skaliert | Regel der App (formeln #21) | Handrechnung an festen Läufen · 365 Tage, leer | **abweichend** M-C09 |
 | C-33 | Befund-Schwellen und Kennzahlen | `domain/runFinding.ts:111` | Schwellen der App | Regel der App | Grenzwerte je Befund · null-Kennzahlen | **abweichend** M-C08 |
 | C-34 | Zieleingaben, Tempo aus Test, Abschnittszeit | `domain/targetPace.ts:147` | m:ss; Riegel aus Test; Tempo×Strecke | Regel der App | 33 Zeiten, 4×4 Abschnitte, 4 Ziele · Grenzen 1:59/2:00, veralteter Test | geprüft |
-| C-35 | HYROX-Aufschlüsselung, Kampfrunden-Abfall | `domain/raceSim.ts:85/146` | Anteil, Abweichung vom Median, Laufabfall (7+8 gegen 1+2), grösster Anteil/Limiter | Regel der App | 25 Zufallssimulationen, alle 3 Urteile · keine Historie, <3 Runden, Runde 1 = 0 | geprüft |
+| C-35 | HYROX-Aufschlüsselung, Kampfrunden-Abfall | `domain/raceSim.ts:85/146` | Anteil, Abweichung vom Median, Laufabfall (7+8 gegen 1+2); eigener Limiter erst ab sechs Simulationen mit Bestätigung | Regel der App | 25 Zufallssimulationen, alle 3 Urteile · keine Historie, <3 Runden, Runde 1 = 0 | geprüft |
 | C-36 | Wetterfenster, Windumrechnung, Antwort | `domain/raceWeather.ts:89` | m/s×3,6; 0–15 Tage | Definition | 24 Tage, 5 Werte · null, ungültige Koordinate | geprüft |
 | C-37 | Schnell-Timer | `domain/quickTimer.ts:29` | verstrichen = aktive Zeit; Grenzen 5–3600 s | Regel der App | 100 Zufallsabläufe mit 4 Pausen · 0, Infinity, Uhr rückwärts | geprüft |
 | C-38 | Reaktionszeit-Auswertung, Bildrate | `domain/reactionTime.ts:89` | Ausschluss <100/>2000; Ausreisser 3·1,4826·MAD (min. 50); Median, SD(n−1) | keine Quelle im Code | 150 Zufallsserien · leer, alles ausgeschlossen | geprüft |
@@ -324,11 +326,11 @@ Alle am Code nachgeprüft. «Bekannt» heisst: steht schon in formeln.md und ist
 | C-45 | Turniertag | `domain/fuelPlan.ts:205` | 30–60 g/h je Pause ab 10 min | Regel der App nach Thomas/Erdman/Burke 2016, doi:10.1249/MSS.0000000000000852 | 8×19 Raster · 0 Kämpfe, NaN | geprüft |
 | C-46 | Protokoll 28 Tage, Gewichtsrate | `domain/fueling.ts:157/177` | Mittel 7 T gegen Mittel 7 T davor | Regel der App | 100 Gewichtsreihen · <2 Werte, Grenzen des Bands | geprüft |
 | C-47 | Energie und Makros | `domain/nutrition.ts:59` | 4/4/9 kcal/g; g/100×Wert | Atwater (im Code ohne Zitat) | 100 Portionen · leer | geprüft |
-| C-48 | Grund-/Gesamtumsatz | `domain/nutrition.ts:90` | Mifflin-St Jeor; ×PAL | Mifflin 1990 (Name im Code) | 11×6×5 Raster × 5 PAL · Geschlecht other, fehlende Werte | geprüft |
+| C-48 | Grund-/Gesamtumsatz | `domain/nutrition.ts:90` | Mifflin-St Jeor; ×PAL; unter 18 oder ohne belegtes Alter keine Zahl | Mifflin 1990 (Name im Code) | 11×6×5 Raster × 5 PAL · 18. Geburtstag und Tag davor, Geschlecht other, fehlende Werte | geprüft |
 | C-49 | Beobachteter Verbrauch | `domain/nutrition.ts:110` | Zufuhr − Δkg·7700/21 | Regel der App | 40 Zufallsmonate · <14 Tage, leer | geprüft |
 | C-50 | e1RM und Volumen | `domain/training.ts:57` | Epley kg·(1+(Wdh+RIR)/30), verlässlich ≤10; Summe kg·Wdh ohne Aufwärmsätze | Epley 1985 (formeln #0, nur sekundär) | 17×12×6 Raster · kein Gewicht, Aufwärm-/Zeitsatz, NaN/negativ abgewiesen | geprüft |
 | C-51 | Bestwerte, Verlauf, Sätze je Muskel | `domain/training.ts:129` | Maximum je Tag; 7-Tage-Zählung | Regel der App | 12 Zufallseinheiten · Tag 7 und Zukunft ausgeschlossen | geprüft |
-| C-52 | Blockvergleich | `domain/training.ts:190` | Mittel 28 gegen 28 Tage; <1 % unverändert | Regel der App (formeln #35) | 100 Zufallsblöcke · 1 Wert, leer | geprüft |
+| C-52 | Blockvergleich | `domain/training.ts:190` | Mittel 28 gegen 28 Tage; «unverändert» innerhalb der Nachweisgrenze aus der eigenen Streuung, mindestens 1/30 | Regel der App (formeln #35) | 600 Zufallsblöcke · 1 Wert, leer | geprüft |
 | C-53 | Sitzungszusammenfassung | `domain/workoutSummary.ts:79` | Volumen, Bestwert, Veränderung % | Regel der App | 60 Zufallssitzungen · ohne Gewicht, leer | geprüft |
 | C-54 | Trainingslog aus Sätzen | `domain/setLog.ts:90` | Übernahme Gewicht/Wdh/RIR | Regel der App | RIR 0–5 und 7 · RIR>5, leer | **abweichend** M-C12 |
 | C-55 | WOD-Ergebnis | `domain/workoutResult.ts:63` | Runden×Wdh+Rest; Grenzen; fertige Runden | Regel der App | 100 Zufallswerte · null, Überlauf, negativ | geprüft |
@@ -368,7 +370,7 @@ Alle am Code nachgeprüft. «Bekannt» heisst: steht schon in formeln.md und ist
 | D-05 | FIT: Session-Felder, Skalierung, CRC | `domain/activityFiles.ts:189` | Distanz/100, Zeiten/1000, Epoche 31.12.1989, CRC-16/ARC | FIT-Protokoll (im Code ohne Verweis) | 200 selbst gebaute Dateien, eigene CRC, beide Byte-Reihenfolgen · 0xFF-Werte, veränderte Datei | geprüft |
 | D-06 | Zeitgrenzen und Sammelbericht | `domain/activityFiles.ts:610` | ab 2000, höchstens 24 h in der Zukunft; Dubletten über Kennung | Regel der App | 4 Ergebnisse · vor 2000, Zukunft, Dublette | geprüft |
 | D-07 | CSV: Zahlen, Dauern, Zeitangaben | `domain/activityImport.ts:99` | h·3600+m·60+s; Komma/Punkt | Regel der App | 12 Zahlformen, 1000 Dauern · leer, --, AM/PM | geprüft |
-| D-08 | CSV: Komma bei führender Null | `domain/activityImport.ts:84` | 0,850 = 0.85 | Definition Tausendertrennung | 1 Fall · führende Null | **abweichend** M-D02 |
+| D-08 | CSV: Dezimalzeichen im Laufimport | `domain/activityImport.ts:84` | Dezimalzeichen aus der ganzen Datei; sonst Nachfrage | Definition Tausendertrennung | 4000 Zufallsdateien · führende Null, drei Nachkommastellen, Meter mit Tausendertrennung | geprüft |
 | D-09 | Ortszeit ↔ UTC mit Sommerzeit | `domain/activityImport.ts:154` | Versatz nach EU- und US-Regel | EU/US-Sommerzeitregel | rund 880 Augenblicke, 2 Zonen · Umstellungen, doppelte Stunde | geprüft |
 | D-10 | CSV-Abgleich: Distanzeinheit, Kadenz, Pulsgrenzen, Dubletten | `domain/activityImport.ts:212` | km→m, Meterspalte bei zwei Spalten | Regel der App | 2 Exporte, 7 Sportarten · ungültiges Datum, Dublette | geprüft |
 | D-11 | Strong/Hevy: lb→kg, Meilen, Zählung | `domain/workoutImport.ts:154` | 1 lb = 0,45359237 kg; 1 mi = 1609,344 m | Internationale Einheitendefinition | 23 Sätze · 0 Wdh., >1000 kg, 29. Februar | geprüft |
@@ -423,9 +425,38 @@ Alle am Code nachgeprüft. «Bekannt» heisst: steht schon in formeln.md und ist
 | D-74 | Merkmale der Biomechanik | `domain/biomech/compute.ts` | - | - | - | offen: Erkennung aus Bildern: ohne Referenzaufnahmen mit bekanntem Ergebnis gibt es keinen unabhängigen Sollwert |
 | D-75 | Kamera, Bildqualität, Verzögerung | `lib/camera/` | - | - | - | offen: Erkennung aus Bildern: ohne Referenzaufnahmen mit bekanntem Ergebnis gibt es keinen unabhängigen Sollwert |
 
+### Teil E: Satzformen, neue Uhrformen, Kampfrunde, Wiedereinstieg
+
+| Nr. | Rechenweg | Datei | Formel | Quelle | Nachrechnung · Grenzfälle | Ergebnis |
+|---|---|---|---|---|---|---|
+| E-01 | Last des Reduktionssatzes | `domain/setFormats.ts:44` | größte 2,5-kg-Stufe ≤ Anteil·Last, min 2,5, max Last | Regel der App | ganzzahlig, 3202 Werte · 0, unter 2,5 kg | geprüft |
+| E-02 | Satzformen: Wiederholungen, Pausen, Anteile | `data/setFormats.ts:23` | 10×10, 5×10, 3×(3×2), 80/60 %, 12-10-8 | docs/training/QUELLENPRUEFUNG-METHODEN.md (Schemata und Pausen sind laut data/setFormats.ts eigene Wahl) | 7 Formen, Summen · — | geprüft |
+| E-03 | Satzform anwenden | `domain/setFormats.ts:68` | erledigte bleiben; Rest ab (erledigt mod Schritte); ≤ 20 | Regel der App | 600 Stände · volle Durchgänge, Deckel 20 | geprüft |
+| E-04 | Satzform lösen und Last weitergeben | `domain/setFormats.ts:113` | nur Last wandert; Anteil von voller Last | Regel der App | 300 Lasten · Reduktionssatz | geprüft |
+| E-05 | Summe «x von y Wiederholungen» | `domain/setFormats.ts:131` | Σ erledigte; Σ Ziele oder leer | Regel der App | 1000 Stände · leer, Aufwärmen, offenes Ziel | geprüft |
+| E-06 | Supersatz: Reihenfolge und Pause (zusammenstehende Gruppen) | `domain/superset.ts:73` | Runde für Runde, Pause nach der Runde | docs/trainingsbibliothek.md «Supersatz» | 1500 Einheiten, eigener Rundenlauf · ungleiche Satzzahl | geprüft |
+| E-07 | Supersatz verbinden und lösen | `domain/superset.ts:38` | Gruppen ab zwei Übungen | Regel der App | 7 Fälle · erste Übung, unbekannte Einheit | geprüft |
+| E-08 | Verbinden nach oben bei bestehendem Paar | `domain/superset.ts:54` | drei verbundene Übungen | Regel der App: «mit vorheriger verbinden» | 1 Fall · Paar darunter | **abweichend** M-E01 |
+| E-09 | Freies Training: Paare und Entfernen | `domain/freeSession.ts:32` | zusammenhängende Ketten | Regel der App | alle Muster bis 8 Übungen (>3000) · erste Übung, Kettenkopf | geprüft |
+| E-10 | Kampfrunde: Seite, Aktionen, Masse, Notiz | `domain/fightLog.ts:59` | ungerade links; Summe; Runden bis 12 | Regel der App | 500 Zählverläufe · Grenzen 5/250 kg, Runde 0 | geprüft |
+| E-11 | Freigabestand je Aufgabe | `domain/returnToTraining.ts:59` | sechs Regeln | docs/training/ENTWURF-WIEDEREINSTIEG.md | 5000 Zufallspläne · gleicher Tag, leere Funktion | geprüft |
+| E-12 | Reaktion eintragen | `domain/returnToTraining.ts:71` | nur anhalten, spätester Tag | docs/training/ENTWURF-WIEDEREINSTIEG.md | 16 Fälle · früheres Datum | geprüft |
+| E-13 | Uhr mit Blöcken, Blockpause, Auslaufen | `domain/workoutClock.ts:155` | Phasenfolge je Sekunde | Regel der App | 150 Vorgaben, jede Sekunde · Blockpause 0, ohne Auslaufen | geprüft |
+| E-14 | Grenzen der neuen Felder, Stufen lesen | `domain/workoutClock.ts:128` | CLOCK_LIMITS | Regel der App | 3 Vorgaben, 3 Eingaben · NaN, 0, über Maximum | geprüft |
+| E-15 | Angetippte Schritte und Abschluss-Wiederholungen | `domain/workoutClock.ts:196` | Stationen nacheinander; je Seite ×2 | Regel der App | 3000 Verläufe, Tipp für Tipp · ohne Stufen, fertig | geprüft |
+| E-16 | Geschaffte Runden, offene Minuten, Strecke | `domain/clockResult.ts:29` | fertige Arbeitsphasen − übersprungene; Haken; Runden·Meter | Regel der App | 1500 Stände auf eigener Zeitachse · Vorlauf, fertig, ohne Uhrstand | geprüft |
+| E-17 | Uhrformate: Zahlen und Gesamtzeit | `data/clockFormats.ts:39` | Vorlauf + Arbeit + Pausen | docs/training/QUELLENPRUEFUNG-METHODEN.md, ABGLEICH-METHODEN.md | 18 Formate, Zeiten von Hand · Blöcke | geprüft |
+| E-18 | Beweglichkeit: Einteilung und Hinweise | `data/mobility.ts:46` | Zuordnung nach Muster und Disziplin | src/data/library/exerciseRegistry.json | 10 Übungen, 7 Abfragen · ohne Muster/Sportart | geprüft |
+| E-19 | Athlet der Einheit, Plan-Notiz, Fehlzuordnung | `domain/activeWorkout.ts:226` | Kennung plan:<id> · Notiz | Regel der App | feste Fälle · 200 Zeichen, s1 gegen s10 | geprüft |
+| E-20 | Nachholen nach Blockende; neuer Block | `domain/trainingBlock.ts:245` | Blockende + 14 Tage | Regel der App | 46 Tage · Tag 27/28 | geprüft |
+| E-21 | Widerruf-Listen, Testtag-Grenze, Satzfelder | `domain/healthLists.ts:17` | 6 Kategorien; 250 Personen; Satzform behält Ziel | Regel der App | feste Fälle · Grenze 250 | geprüft |
+| E-22 | Supersatz nach Lösen der mittleren Übung | `domain/superset.ts:74` | Paar wechselt ab, Pause nach der Runde | docs/trainingsbibliothek.md «Supersatz» | 1 Fall (3 × 3 Sätze) · nicht benachbartes Paar | **abweichend** M-E02 |
+| E-23 | Uhr: trainierte Zeit, Tagebuchminuten, Zeit-Notiz «auf Zeit» | `features/workout/ClockScreen.tsx:110` | - | - | nicht gerechnet · - | offen: Steckt in der Komponente, nicht als reine Funktion erreichbar. |
+| E-24 | Vergessene Einheit bei Trainer mit mehreren Athleten | `features/workout/saveForgotten.ts:17` | - | - | nicht gerechnet · - | offen: Braucht Speicher und Sprachdaten; nur gelesen. |
+
 ### Registertexte
 
-51 Texte in `src/domain/formulaRegistry.ts` gegen den Code gelesen: 41 passend, 10 falsch oder unvollständig (alle schon in formeln.md).
+51 Texte in `src/domain/formulaRegistry.ts` gegen den Code gelesen: 42 passend, 9 falsch oder unvollständig (alle schon in formeln.md).
 
 | Nr. in formeln.md | Kennzahl | Befund |
 |---|---|---|
@@ -435,7 +466,6 @@ Alle am Code nachgeprüft. «Bekannt» heisst: steht schon in formeln.md und ist
 | 11 | load_spike | M-B71: Mindestdaten (Wochen ≥3 Einträge, ≥2) nicht genannt. Prüffall B-71. |
 | 12 | durability_retention_pct | M-B64: HYROX und Kampfrunden fehlen. Prüffall B-64. |
 | 14 | fuel_sport_carbs_g_per_kg | M-B67: Kampf, Fechten, Mannschaft fehlen. Prüffall B-67. |
-| 29 | load_monotony | M-B72: Tagebuch lässt fehlende Tage weg. Prüffall B-72. |
 | 30 | acute_chronic_ratio | M-B74: Mindestdaten nicht genannt. Prüffall B-74. |
 | 34 | readiness_band | M-B77: Mindeststreuung, Höchstalter, Lastfenster nicht genannt. Prüffall B-77. |
 | 37 | critical_speed_m_s | Sportmodul ignoriert das Zeitfenster. Prüffall B-35. |
