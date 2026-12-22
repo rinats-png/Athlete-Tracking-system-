@@ -34,7 +34,7 @@ import type { StoredResult } from '@/lib/store/localStore'
  */
 
 export const DURABILITY_ALGORITHM = 'durability_retention_pct'
-export const DURABILITY_VERSION = '1.0.0'
+export const DURABILITY_VERSION = '1.1.0'
 /** So viele frühere Werte braucht die eigene Streuung. */
 export const DURABILITY_MIN_BASELINE = 4
 /** Höchster Abstand zwischen frischem 5-km-Lauf und Brick-Test. */
