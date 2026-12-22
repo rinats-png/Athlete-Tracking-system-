@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { SENSITIVE_CONSENT_VERSION } from '../../src/lib/sensitiveConsent'
-import { abgleichen, abmelden, aktiver, anmelden, befinden, bestand, einwilligen, geraet, geraetKurz, koerper, messen, ruhe, syncStand, tagebuch, type Geraet } from './geraet'
+import { abgleichen, abmelden, aktiver, anmelden, befinden, bestand, einwilligen, geraet, geraetKurz, koerper, messen, ruhe, syncStand, type Geraet } from './geraet'
 import { bestandSetzen, fundstellen, haltestelle, laufZuEnde, nachgleichen, speicher } from './handgriffe'
 import { anfrage, ausfuehren, dbKurz, dokumente, festhalten, konto, reihen, sql, type Konto } from './stack'
 
@@ -77,6 +77,49 @@ test('W1 offener Widerruf von A (ohne Netz), abgemeldet, B meldet sich an: die E
   expect.soft((await aktiver(g)).profile.restingHr, 'das Gerät behält die Angaben').toBe(48)
 })
 
+test('W1b wie W1, aber B löscht den fremden Bestand vom Gerät und arbeitet weiter: der offene Widerruf von A trifft B nicht', async ({ browser }) => {
+  const { k: a, g } = await mitGesundheit(browser, 'w1c')
+  const b = await konto('w1d')
+  await einwilligungVon(b)
+  await g.page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  g.netz = false
+  await g.page.getByTestId('sensitive-withdraw').click()
+  await expect(g.page.getByTestId('sensitive-setting-state')).toHaveAttribute('data-state', 'withdrawn', { timeout: 30_000 })
+  await zurAnmeldung(g)
+  await anmelden(g, b)
+  await g.page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  await g.page.getByRole('button', { name: 'Alle Daten löschen' }).click()
+  await g.page.getByRole('button', { name: 'Ja, löschen' }).click()
+  await expect.poll(async () => ((await bestand(g))?.athletes ?? []).some((x) => x.profile.restingHr === 48)).toBe(false)
+  await nachgleichen(g)
+  await nachgleichen(g)
+  await stand('w1b', [a, b], g)
+  expect.soft(nachweis(b)?.gilt, 'der Widerruf von A wurde für B eingetragen').toBe(true)
+  // Ob A den Widerruf nachholen kann, hängt am Gerät; im Konto A darf ihn niemand anders bestätigt haben.
+  expect.soft(nachweis(a)?.geraeumt ?? null, 'für A als geräumt vermerkt, ohne dass es geschah').toBeNull()
+})
+
+test('W1c wie W1, aber B entscheidet auf diesem Gerät selbst über die eigene Einwilligung: der offene Widerruf von A geht dabei nicht verloren', async ({ browser }) => {
+  const { k: a, g } = await mitGesundheit(browser, 'w1e')
+  const b = await konto('w1f')
+  await g.page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  g.netz = false
+  await g.page.getByTestId('sensitive-withdraw').click()
+  await expect(g.page.getByTestId('sensitive-setting-state')).toHaveAttribute('data-state', 'withdrawn', { timeout: 30_000 })
+  await zurAnmeldung(g)
+  await anmelden(g, b)
+  await einwilligen(g)
+  const beiB = nachweis(b)
+  await abmelden(g)
+  await anmelden(g, a)
+  await nachgleichen(g)
+  await nachgleichen(g)
+  await stand('w1c', [a, b], g, { beiB })
+  expect.soft(beiB?.gilt, 'die Einwilligung von B kommt an').toBe(true)
+  expect.soft(nachweis(a)?.gilt, 'der Widerruf von A ging verloren').toBe(false)
+  expect.soft(gesundheit(a), 'nach dem Widerruf steht im Konto A nichts Gesundheitsnahes mehr').toEqual([])
+})
+
 test('W2 offene Einwilligung von A (ohne Netz), abgemeldet, B meldet sich an: für B wird nichts eingetragen', async ({ browser }) => {
   const [a, b] = [await konto('w2a'), await konto('w2b')]
   const g = await neu(browser, 'Gerät')
@@ -114,7 +157,7 @@ const STELLEN = {
 for (const [wo, trifft] of Object.entries(STELLEN))
   for (const wechsel of ['Abmelden', 'zweites Konto', 'Gerät leeren'] as const)
     test(`W3 Widerruf, dann ${wechsel}, während geräumt wird (${wo})`, async ({ browser }) => {
-      const nr = `w3-${wo.split(' ')[1].toLowerCase()}-${wechsel.split(' ')[0].toLowerCase()}`
+      const nr = `w3-${wo.split(' ')[1].toLowerCase()}-${{ Abmelden: 'ab', 'zweites Konto': 'konto', 'Gerät leeren': 'leer' }[wechsel]}`
       const { k: a, g } = await mitGesundheit(browser, nr)
       const b = await konto(`${nr}-b`)
       if (wechsel === 'zweites Konto') {
@@ -209,10 +252,10 @@ test('W5 Gerät leeren im zweiten Reiter, während im ersten Ungesendetes eines 
   g.netz = false
   await bestandSetzen(g, { name: 'Vera Vorgaengerin', notes: 'VERTRAULICH-Pflaume' })
   await messen(g, 3000)
+  // Ohne Einwilligung bleibt der Schlaf auf dem Gerät: er steht nur hier und muss gesichert werden, wenn der Athlet geht.
+  await befinden(g, { schlaf: 6.5 })
   await abgleichen(g)
   const id = (await bestand(g)).activeAthleteId
-  await messen(g, 3100)
-  await tagebuch(g, { notiz: 'VERTRAULICH-Tagebuch' })
   // Ein anderes Gerät löscht den Athleten.
   expect((await anfrage(k.token, 'PATCH', `/rest/v1/athlete_documents?owner_id=eq.${k.id}&athlete_id=eq.${id}`, { deleted_at: new Date().toISOString(), device_id: 'anderes-geraet' })).status).toBeLessThan(300)
   const zweiter = await g.context.newPage()
