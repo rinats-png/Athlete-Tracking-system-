@@ -23,21 +23,26 @@ export function VariantFields({
   onChange: (key: string, value: number | null) => void
   /** Die Messung davor: ein Wechsel wird vor dem Speichern gesagt. */
   last?: Measured | null
-  /** Für wen gemessen wird: vorgeschlagen wird nur, was zur Person passt. */
+  /**
+   * Für wen gleich gemessen wird: vorgeschlagen wird nur, was zur Person passt.
+   * Ohne Person kein Vorschlag — in der Gruppe passt er nicht allen, und beim
+   * Korrigieren zählt, wie gemessen wurde, nicht, was sich vergleichen liesse.
+   */
   person?: SubjectContext
 }) {
   const { t } = useTranslation()
   const fields = variantFieldsOf(slug)
   if (fields.length === 0) return null
   const before = new Map(last ? statedVariants(last).map((v) => [v.key, v.value]) : [])
-  const changed = fields.some(({ key }) => values[key] != null && before.has(key) && before.get(key) !== values[key])
-  // Die Vormessung nennt keine Ausführung: mit der ersten Angabe beginnt eine neue Reihe.
-  const firstStated = !changed && last != null && fields.some(({ key }) => values[key] != null && !before.has(key))
+  const differs = last != null && fields.some(({ key }) => values[key] != null && before.get(key) !== values[key])
+  // Nennt die Vormessung gar keine Ausführung, beginnt mit der ersten Angabe eine neue Reihe; das ist ein eigener Grund.
+  const changed = differs && before.size > 0
+  const firstStated = differs && before.size === 0
 
   return (
     <div className="space-y-3" data-testid="variant-fields">
       {fields.map(({ key, choices = [] }) => {
-        const suggested = referencedChoices(slug, key, person)
+        const suggested = person ? referencedChoices(slug, key, person) : []
         return (
           <label key={key} className="block">
             <span className="label-tag">{t(`fields.${key}`)}</span>
