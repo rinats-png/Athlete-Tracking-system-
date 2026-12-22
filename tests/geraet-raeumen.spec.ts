@@ -157,7 +157,7 @@ test.describe('K2 «Konto löschen» ohne klare Antwort', () => {
     await expect(page.getByText('Es wurde nichts entfernt')).toHaveCount(0)
     await answer(page, 401, 'unauthorized')
     await page.getByTestId('delete-account-confirm').click()
-    await expect(page.getByRole('alertdialog').getByRole('alert')).toHaveCount(2)
+    await expect(page.getByRole('alertdialog').getByRole('alert')).toBeVisible()
     await expect(offer(page), 'die abgelaufene Sitzung klärt nichts').toBeVisible()
     await answer(page, 500, 'delete_failed')
     await page.getByTestId('delete-account-confirm').click()
@@ -224,6 +224,9 @@ test.describe('K9 vor fremdem Bestand eingetragen und sofort neu geladen', () =>
     // TRAINER meldet sich wieder an: die Eingabe liegt in der Sicherung.
     await page.evaluate((entries) => entries.forEach(([k, v]) => localStorage.setItem(k, v)), signedIn)
     await page.reload({ waitUntil: 'domcontentloaded' })
+    // Das Gerät ist geräumt: es beginnt vorn. Bis dahin liegt die Eingabe unverändert da.
+    expect(await page.evaluate(() => localStorage.getItem('kydon.unsent.entering.v1'))).toBe(entering)
+    await page.getByRole('button', { name: 'Eigenen Bestand anlegen' }).first().click()
     await expect.poll(() => copies(page), { timeout: 30_000 }).toEqual([[3210]])
   })
 })

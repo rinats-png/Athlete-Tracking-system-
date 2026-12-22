@@ -159,7 +159,7 @@ export function AccountPanel() {
                 {deleteError}
               </p>
             )}
-            {unclearHere && !busy && <DeletionUnclear user={unclearHere} answer />}
+            {unclearHere && !busy && <DeletionUnclear user={unclearHere} answer={!deleteError} />}
             <div className="flex flex-wrap gap-2">
               <Button
                 type="button"
