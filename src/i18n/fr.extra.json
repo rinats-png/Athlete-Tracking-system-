@@ -3434,7 +3434,7 @@
       "interval": "{{reps}} × {{work}} min de travail, {{rec}} min de pause active, {{min}}–{{max}} % de la fréquence cardiaque maximale",
       "sprint": "{{sets}} séries × {{reps}} × {{dist}} m, maximal, pause {{rec}} s au plus",
       "strength": "{{sets}} séries à {{min}}–{{max}} % 1RM. L'entraîneur choisit l'exercice.",
-      "strengthMax": "{{min}}–{{max}} % 1RM, {{reps}} répétitions au plus par série, intention de mouvement maximale. L'entraîneur choisit l'exercice et les séries.",
+      "strengthOpen": "{{min}}–{{max}} % 1RM, intention de mouvement maximale. L'entraîneur choisit l'exercice, les séries et les répétitions.",
       "jumps": "L'entraîneur choisit les formes de sauts et le volume."
     },
     "evidence": {
@@ -3502,7 +3502,7 @@
       },
       "power_30_70": {
         "title": "Puissance à 30 à 70 % 1RM",
-        "limit0": "Au plus 24 répétitions par série, intention de mouvement concentrique maximale ; la source ne donne pas de fréquence.",
+        "limit0": "Intention de mouvement concentrique maximale. KYDON ne fixe ni les séries ni les répétitions ; la source ne donne pas de fréquence.",
         "limit1": "Dans les sports de combat, la musculation a aussi amélioré des actions spécifiques ; femmes sous-représentées."
       },
       "plyo_combat": {

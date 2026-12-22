@@ -1,0 +1,63 @@
+import { readFileSync } from 'node:fs'
+import { expect, test } from '@playwright/test'
+import type { TFunction } from 'i18next'
+import { TRAINING_RULES } from '../src/data/trainingRules'
+import { blocksFor } from '../src/domain/trainingPlan'
+import { exportPlan, importPlan, type ImportContext } from '../src/domain/planFile'
+import { createOwnBlock } from '../src/domain/trainingBlock'
+import { blockText } from '../src/features/plan/planText'
+
+/** Schwellenvorschläge, Paket 6 (docs/forschung/schwellen/vorschlaege.md). */
+
+const LANGS = ['de', 'en', 'es', 'fr', 'nl', 'sv', 'da', 'nb']
+
+/** Text eines Schlüssels aus Grund- oder Zusatzdatei der Sprache; `undefined`, wenn er fehlt. */
+function text(lang: string, key: string): string | undefined {
+  for (const file of [`src/i18n/${lang}.json`, `src/i18n/${lang}.extra.json`]) {
+    let node: unknown = JSON.parse(readFileSync(file, 'utf8'))
+    for (const part of key.split('.')) node = (node as Record<string, unknown> | undefined)?.[part]
+    if (typeof node === 'string') return node
+  }
+  return undefined
+}
+
+test.describe('Vorschlag 3: Power ohne Grenze je Satz', () => {
+  const power = TRAINING_RULES.find((r) => r.id === 'power_30_70')!
+  const t = ((key: string, o?: Record<string, unknown>) => `${key} ${JSON.stringify(o ?? {})}`) as unknown as TFunction
+  const stored = { type: 'strength' as const, exerciseKey: null, sets: null, reps: null, maxRepsPerSet: 24, loadTarget: { type: 'percent_1rm' as const, min: 30, max: 70 } }
+
+  test('Regel nennt keine Wiederholungen je Satz mehr', () => {
+    expect(power.prescription.repsPerSet).toBeUndefined()
+    expect(power.version).toBe('1.1.0')
+    expect(power.evidence.limitations.join(' ')).not.toContain('24')
+    expect(blocksFor(power)).toMatchObject([{ type: 'strength', sets: null, maxRepsPerSet: null }])
+  })
+
+  test('gespeicherter Block zeigt weder die alte Zahl noch 0 Sätze', () => {
+    const shown = blockText(stored, t)
+    expect(shown).toContain('plan.block.strengthOpen')
+    expect(shown).not.toContain('24')
+  })
+
+  test('alle Sprachen: neuer Text, keine Grenze je Satz', () => {
+    for (const lang of LANGS) {
+      expect(text(lang, 'plan.block.strengthMax'), lang).toBeUndefined()
+      expect(text(lang, 'plan.block.strengthOpen'), lang).toContain('{{max}} % 1RM')
+      expect(text(lang, 'plan.rules.power_30_70.limit0'), lang).not.toContain('24')
+    }
+  })
+
+  test('Plandatei: alte und neue Power-Einheit bleiben Regeleinheiten', () => {
+    const ctx: ImportContext = { newId: () => 'x', now: '2026-10-05T09:00:00.000Z', startDay: '2026-10-05', disciplineId: 'judo', family: 'combat_grappling', trainingAgeYears: 5, mode: 'preview' }
+    for (const maxRepsPerSet of [null, 24]) {
+      const block = createOwnBlock({ id: 'b', name: 'B', family: 'combat_grappling', disciplineId: 'judo', phase: 'BUILD', weeks: 4, startDay: '2026-10-05', now: ctx.now })
+      // Titel an der Regeleinheit: nur die Fassung 2 trägt ihn, dort wird mit der Regel verglichen.
+      block.sessions = [{ id: 's', day: 1, weekFrom: 1, weekTo: null, kind: 'rule', title: 'Power', note: '', ruleId: 'power_30_70', ruleVersion: '1.0.0', primaryIntent: 'POWER', evidenceStrength: 'MODERATE', evidenceSpecificity: null, plannedDurationMin: null, highIntensity: false, blocks: [{ ...stored, maxRepsPerSet }], retestMetric: power.retestMetric, coachModified: false, coachModificationReason: null, removed: false }]
+      const file = exportPlan(block)
+      expect(JSON.parse(file).version).toBe(2)
+      const r = importPlan(file, ctx)
+      if (!r.ok) throw new Error(r.error)
+      expect(r.block.sessions[0], String(maxRepsPerSet)).toMatchObject({ kind: 'rule', ruleId: 'power_30_70' })
+    }
+  })
+})

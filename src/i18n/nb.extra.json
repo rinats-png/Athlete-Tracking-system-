@@ -3434,7 +3434,7 @@
       "interval": "{{reps}} × {{work}} min arbeid, {{rec}} min aktiv pause, {{min}}–{{max}} % av makspuls",
       "sprint": "{{sets}} sett × {{reps}} × {{dist}} m, maksimalt, pause høyst {{rec}} s",
       "strength": "{{sets}} sett på {{min}}–{{max}} % 1RM. Treneren velger øvelsen.",
-      "strengthMax": "{{min}}–{{max}} % 1RM, høyst {{reps}} repetisjoner per sett, maksimal bevegelsesintensjon. Treneren velger øvelse og sett.",
+      "strengthOpen": "{{min}}–{{max}} % 1RM, maksimal bevegelsesintensjon. Treneren velger øvelse, sett og repetisjoner.",
       "jumps": "Treneren velger hoppformer og omfang."
     },
     "evidence": {
@@ -3502,7 +3502,7 @@
       },
       "power_30_70": {
         "title": "Power ved 30 til 70 % 1RM",
-        "limit0": "Høyst 24 repetisjoner per sett, maksimal konsentrisk bevegelsesintensjon; kilden oppgir ingen frekvens.",
+        "limit0": "Maksimal konsentrisk bevegelsesintensjon. KYDON fastsetter ikke sett eller repetisjoner; kilden oppgir ingen frekvens.",
         "limit1": "I kampsport bedret styrketrening også spesifikke handlinger; kvinner underrepresentert."
       },
       "plyo_combat": {

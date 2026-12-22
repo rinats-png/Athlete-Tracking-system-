@@ -3434,7 +3434,7 @@
       "interval": "{{reps}} × {{work}} min werk, {{rec}} min actieve rust, {{min}}–{{max}} % van de maximale hartslag",
       "sprint": "{{sets}} sets × {{reps}} × {{dist}} m, maximaal, rust hooguit {{rec}} s",
       "strength": "{{sets}} sets op {{min}}–{{max}} % 1RM. De trainer kiest de oefening.",
-      "strengthMax": "{{min}}–{{max}} % 1RM, hooguit {{reps}} herhalingen per set, maximale bewegingsintentie. De trainer kiest oefening en sets.",
+      "strengthOpen": "{{min}}–{{max}} % 1RM, maximale bewegingsintentie. De trainer kiest oefening, sets en herhalingen.",
       "jumps": "De trainer kiest sprongvormen en omvang."
     },
     "evidence": {
@@ -3502,7 +3502,7 @@
       },
       "power_30_70": {
         "title": "Power op 30 tot 70 % 1RM",
-        "limit0": "Hooguit 24 herhalingen per set, maximale concentrische bewegingsintentie; de bron noemt geen frequentie.",
+        "limit0": "Maximale concentrische bewegingsintentie. KYDON legt sets en herhalingen niet vast; de bron noemt geen frequentie.",
         "limit1": "Bij vechtsport verbeterde krachttraining ook specifieke acties; vrouwen ondervertegenwoordigd."
       },
       "plyo_combat": {

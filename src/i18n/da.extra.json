@@ -3434,7 +3434,7 @@
       "interval": "{{reps}} × {{work}} min arbejde, {{rec}} min aktiv pause, {{min}}–{{max}} % af maksimalpuls",
       "sprint": "{{sets}} sæt × {{reps}} × {{dist}} m, maksimalt, pause højst {{rec}} s",
       "strength": "{{sets}} sæt ved {{min}}–{{max}} % 1RM. Træneren vælger øvelsen.",
-      "strengthMax": "{{min}}–{{max}} % 1RM, højst {{reps}} gentagelser pr. sæt, maksimal bevægelsesintention. Træneren vælger øvelse og sæt.",
+      "strengthOpen": "{{min}}–{{max}} % 1RM, maksimal bevægelsesintention. Træneren vælger øvelse, sæt og gentagelser.",
       "jumps": "Træneren vælger springformer og omfang."
     },
     "evidence": {
@@ -3502,7 +3502,7 @@
       },
       "power_30_70": {
         "title": "Power ved 30 til 70 % 1RM",
-        "limit0": "Højst 24 gentagelser pr. sæt, maksimal koncentrisk bevægelsesintention; kilden angiver ingen frekvens.",
+        "limit0": "Maksimal koncentrisk bevægelsesintention. KYDON fastlægger ikke sæt eller gentagelser; kilden angiver ingen frekvens.",
         "limit1": "I kampsport forbedrede styrketræning også specifikke handlinger; kvinder underrepræsenteret."
       },
       "plyo_combat": {
