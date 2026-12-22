@@ -297,7 +297,7 @@ export const BIOMECH_SOURCES = {
     citation: 'Washabaugh EP, Shanmugam TA, Ranganathan R, Krishnan C. Comparing the accuracy of open-source pose estimation methods for measuring gait kinematics. Gait Posture 2022;97:188–195.',
     doi: '10.1016/j.gaitpost.2022.08.008',
     pmid: '35988434',
-    supports: 'Posenerkennung im Gang gegen Marker-System: mittlere Fehler Hüfte 3,7°, Knie 5,1° (beste Methode) — Größenordnung des Messfehlers.',
+    supports: 'Posenerkennung im Gang gegen Marker-System: mittlere Fehler Hüfte 3,7°, Knie 5,1° (beste Methode) — andere Posenmodelle, beim Gehen; nicht auf das Modell der App übertragbar.',
     kind: 'messung',
   }),
   needham2021: src({

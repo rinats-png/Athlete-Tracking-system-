@@ -42,7 +42,6 @@ const geh = (page: Page, pfad: string) => page.goto(pfad, { waitUntil: 'domconte
 
 
 test('laufender Test: getippter Messwert landet nicht bei der anderen Person', async ({ page }) => {
-  test.fail(true, 'Mangel PW-1: die begonnene Eingabe bleibt nach dem Personenwechsel stehen und wird bei der anderen Person gespeichert')
   await zwei(page)
   await geh(page, '/tests/strength_5rm')
   const form = page.locator('#ergebnis-erfassen')
@@ -55,7 +54,6 @@ test('laufender Test: getippter Messwert landet nicht bei der anderen Person', a
 })
 
 test('Tagebuch: begonnene Einheit landet nicht bei der anderen Person', async ({ page }) => {
-  test.fail(true, 'Mangel PW-1: die begonnene Eingabe bleibt nach dem Personenwechsel stehen und wird bei der anderen Person gespeichert')
   await zwei(page)
   await geh(page, '/tagebuch')
   await page.getByRole('button', { name: 'Einheit hinzufügen' }).click()
@@ -68,7 +66,6 @@ test('Tagebuch: begonnene Einheit landet nicht bei der anderen Person', async ({
 })
 
 test('Beobachtung: getippter Wert landet nicht bei der anderen Person', async ({ page }) => {
-  test.fail(true, 'Mangel PW-1: die begonnene Eingabe bleibt nach dem Personenwechsel stehen und wird bei der anderen Person gespeichert')
   await zwei(page)
   await geh(page, '/beobachtung')
   await page.getByLabel('Wert', { exact: true }).fill(String((ACTIVE_OBSERVATIONS[0].min + ACTIVE_OBSERVATIONS[0].max) / 2))
@@ -81,20 +78,20 @@ test('Beobachtung: getippter Wert landet nicht bei der anderen Person', async ({
 })
 
 test('Trainingseinheit im Editor landet nicht bei der anderen Person', async ({ page }) => {
-  test.fail(true, 'Mangel PW-1: die begonnene Eingabe bleibt nach dem Personenwechsel stehen und wird bei der anderen Person gespeichert')
   await zwei(page)
   await geh(page, '/training?neu=1')
   const editor = page.getByTestId('workout-editor')
   await editor.getByLabel('Bezeichnung').fill('Einheit von Person eins')
   await editor.getByRole('option').first().click()
   await wechsle(page)
-  if (await editor.count()) await editor.getByRole('button', { name: /speichern/i }).first().click()
+  const speichern = editor.getByRole('button', { name: /speichern/i }).first()
+  // Der Editor darf leer neu beginnen, dann ist «Speichern» gesperrt.
+  if ((await editor.count()) && (await speichern.isEnabled())) await speichern.click()
   await page.waitForTimeout(500)
   expect((await zweite(page)).workouts.map((w: Any) => w.title ?? w.name)).toEqual([])
 })
 
 test('Entscheidung im Cockpit landet nicht bei der anderen Person', async ({ page }) => {
-  test.fail(true, 'Mangel PW-1: die begonnene Eingabe bleibt nach dem Personenwechsel stehen und wird bei der anderen Person gespeichert')
   await zwei(page)
   await geh(page, '/cockpit')
   await page.getByRole('button', { name: /Entscheidung|eintragen|Neue/ }).first().click()
@@ -107,7 +104,6 @@ test('Entscheidung im Cockpit landet nicht bei der anderen Person', async ({ pag
 })
 
 test('Widerruf der Einwilligung: die offene Rückfrage geht nicht zur anderen Person', async ({ page }) => {
-  test.fail(true, 'Mangel PW-2: die offene Rückfrage zum Widerruf gilt nach dem Wechsel für die andere Person')
   await zwei(page)
   await geh(page, '/gesundheit')
   await page.getByTestId('consent-lab').getByRole('button', { name: /widerrufen/i }).click()
@@ -117,7 +113,6 @@ test('Widerruf der Einwilligung: die offene Rückfrage geht nicht zur anderen Pe
 })
 
 test('Fotoformular: gewähltes Bild und Notiz bleiben bei einer Änderung im Bestand', async ({ page }) => {
-  test.fail(true, 'Mangel PW-3: das Fotoformular wird bei jeder Änderung im Gesundheitsbestand neu aufgebaut')
   await zwei(page)
   await geh(page, '/gesundheit')
   await page.getByTestId('photo-panel').getByRole('button', { name: 'Foto' }).first().click()
