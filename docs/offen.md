@@ -24,8 +24,9 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | 3 beobachtete Veröffentlichungen tragen einen Korrekturhinweis; Bedeutung für die Zweitrecherche prüfen | Sitzungen Wissenschaft |
 | Fremden Bestand nach einem Kontowechsel sperren oder sichtbar lassen? Geräte, die sich noch mit der alten Fassung abgemeldet haben: hinnehmen oder einmal nachfragen? Zweitschrift ohne bekannten Besitzer anzeigen? | Betreiber |
 | Nie abgeglichene Symptome oder Schlafwerte, wenn der Athlet auf einem anderen Gerät gelöscht wird: heute gesichert und angezeigt | Betreiber (Grundsatz) |
-| 137 Schwellen und 13 von 51 Formeln auf Quellen geprüft (`cloud/s-wissenschaft-b`), 12 dringlich; darunter 4 × 30 s, Kampfrunden 3 gegen 5, 1-%-Regel im Training | Sitzung Korrekturen |
-| Produktentscheide aus der Schwellenprüfung: Meldung «e1RM unverändert» (Plateau) abschalten? HYROX-Stationsbewertung nach der eigenen Streuung? | Betreiber |
+| Schwellen (245 Einträge, 15 dringlich), Formeln (51 von 51, 11 dringlich) und Testdauern (108 von 108) auf Quellen geprüft (`docs/forschung/schwellen`, `formeln`, `dauer`). Darunter: Belastungsverhältnis zeigt bei gleicher Last an Tag 14 den Wert 2,0; Schweissrate rechnet fehlende Trinkmenge als 0; 4 × 30 s; Kampfrunden 3 gegen 5; 1-%-Regel | Sitzung Korrekturen |
+| Produktentscheide aus der Prüfung: Meldung «e1RM unverändert» (Plateau) abschalten? HYROX-Stationsurteil erst nach zwei Simulationen? VO2max aus dem 30-15-Test: Altersgrenze oder Hinweis (die Formel steigt mit dem Alter)? Sinclair 2025–2028 übernehmen (nur aus zweiter Hand belegt, ändert gespeicherte Werte)? Judogi-Hang und gehaltener Klimmzug zusammenlegen? Seitenvergleich per Kamera ohne Frontkalibrierung sperren? | Betreiber |
+| HYROX: Die Nutzungsbedingungen des Veranstalters untersagen laut KI-Lesung die Nutzung in KI-Systemen. Seite wird nicht mehr abgerufen. Regelwerkbezüge in App und Dossiers behalten? | Betreiber, rechtliche Prüfung |
 | Gruppe B: `run_2_mile` (Armee 1988) ohne ausdrücklichen Lizenzhinweis; Marathon-Finisher bleibt ausgeschlossen; Rechte an Judogi-Tabellen | Betreiber |
 | Weg, Athleten mit eigenem Konto einzuladen und zu verknüpfen, fehlt in der Oberfläche | Betreiber (berührt Nutzerdaten und RLS) |
 | Firefox und WebKit für die Abnahme in die Cloud-Umgebung aufnehmen | Betreiber |
