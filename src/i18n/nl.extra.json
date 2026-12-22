@@ -1020,6 +1020,8 @@
     },
     "trendInsufficientHint": "Een regressielijn wordt vanaf drie metingen berekend. Twee punten vormen altijd een perfecte lijn — dat is geen trend.",
     "trendUnclearHint": "Voor een oordeel zijn minstens vijf metingen op verschillende dagen nodig. Tot dan staat hier alleen een voorlopige richting.",
+    "sinceBaseline": "Sinds het begin",
+    "sinceBaselineHint": "Per test de eerste vergelijkbare meting tegenover de nieuwste.",
     "trendBasis": "{{points}} metingen, {{days}} dagen, R² {{r2}}",
     "compareAssessments": "Twee sessies vergelijken",
     "compareHint": "Alleen afgeronde sessies. Tests die in slechts één van de twee voorkomen, worden gemarkeerd in plaats van weggelaten.",
@@ -4110,8 +4112,8 @@
     "shareDetails": "Verplaatsingen en sets: je trainer ziet wanneer je een training verplaatst (dag, tijd) en de sets die je per training vastlegt",
     "detailsNote": "Standaard aan samen met “Gedaan”. Uitzetten stopt toekomstige meldingen en wist wat je trainer al kon zien.",
     "detailsFailed": "Het plan is aangenomen, maar “Verplaatsingen en sets” kon niet worden uitgezet. Zet het uit bij het plan zodra je weer verbonden bent.",
-    "emptyUnits_one": "{{count}} training zou leeg aankomen omdat de regel niet bij jouw profiel past. Vul je sport en trainingsjaren in je profiel in of vraag om een ander plan.",
-    "emptyUnits_other": "{{count}} trainingen zouden leeg aankomen omdat de regels niet bij jouw profiel passen. Vul je sport en trainingsjaren in je profiel in of vraag om een ander plan."
+    "emptyUnits_one": "{{count}} training zou leeg aankomen omdat de regel niet voor jou geldt of nog niet is gecontroleerd. Controleer je sport en trainingsjaren in je profiel of vraag om een ander plan.",
+    "emptyUnits_other": "{{count}} trainingen zouden leeg aankomen omdat de regels niet voor jou gelden of nog niet zijn gecontroleerd. Controleer je sport en trainingsjaren in je profiel of vraag om een ander plan."
   },
   "assign": {
     "off": "Plan toewijzen",
@@ -4149,7 +4151,8 @@
     "setsOf": "{{name}}: {{sets}}",
     "moves": "Verplaatste trainingen",
     "noMoves": "Geen verplaatsingen.",
-    "moveLine": "{{from}} → {{to}}"
+    "moveLine": "{{from}} → {{to}}",
+    "ruleNote": "Dit plan bevat trainingen op basis van regels. Ze komen alleen aan als in het profiel van de persoon een sport en trainingsjaren staan en de regel van toepassing is. Anders kan die persoon het plan niet aannemen."
   },
   "lib": {
     "save": "Opslaan als sjabloon",

@@ -981,6 +981,9 @@
     "roleOf": "Bedeutung der Spalte {{column}}",
     "roleIgnore": "nicht übernehmen",
     "roleDate": "Datum",
+    "roleTestColumn": "Test (je Zeile)",
+    "roleValue": "Wert (je Zeile)",
+    "roleNote": "Notiz",
     "step3": "3. Vorschau",
     "step3Hint": "Erst danach wird geschrieben.",
     "willImport": "{{count}} Werte werden übernommen.",
@@ -1262,8 +1265,9 @@
       "misses": "Ziel {{goal}} ausser Reichweite",
       "unclear": "Ziel {{goal}} offen — das Band liegt beidseits"
     },
-    "noProjection": "Für eine Hochrechnung braucht es je Test drei Messungen über die Zeit — und der Tag darf nicht weiter weg sein, als die Messungen tragen.",
-    "assumption": "Die Hochrechnung nimmt an, dass nichts anders wird. Genau das ist ihre Aussage: so endet es, wenn nichts anders wird. Das Band kommt aus deiner eigenen Streuung: Je weiter der Tag weg ist und je weniger Messungen es gibt, desto breiter wird es."
+    "noProjection": "Für eine Hochrechnung braucht es je Test vier Messungen über die Zeit — und der Tag darf nicht weiter weg sein, als die Messungen tragen.",
+    "assumption": "Die Hochrechnung nimmt an, dass nichts anders wird. Genau das ist ihre Aussage: so endet es, wenn nichts anders wird. Das Band kommt aus deiner eigenen Streuung: Je weiter der Tag weg ist und je weniger Messungen es gibt, desto breiter wird es. Der Balken zeigt, wo deine Messung am Tag liegen dürfte, der Strich darin nur die Mitte dieses Bereichs; gepunktet ist dein Ziel. Zugesagt ist damit nichts.",
+    "bandLabel": "Bereich {{low}} bis {{high}} {{unit}}, Mitte {{value}} {{unit}}"
   },
   "between": {
     "title": "Zwischen den Tests",

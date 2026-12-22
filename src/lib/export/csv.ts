@@ -1,3 +1,4 @@
+import { statedMethod } from '@/domain/protocolMatch'
 import { getTest } from '@/data/testCatalog'
 import { lookupCandidate } from '@/domain/benchmark'
 import { isModelPercentile, ratingContextOf, subjectOf } from '@/domain/referenceSelection'
@@ -106,8 +107,9 @@ export function resultsToCsv(data: AthleteData, locale: AppLocale): string {
         result.attempts.length,
         // «unknown» statt leer: vor v1.0 gab es kein Protokoll am Ergebnis.
         result.protocol?.version ?? 'unknown',
-        result.protocol?.method ?? '',
-        variantExport(result),
+        // Dieselbe Einordnung wie in der App: nie bestätigte Vorgabe = leer, gerechnetes 1RM = geschätzt.
+        statedMethod(result) ?? '',
+                variantExport(result),
         result.protocol?.tester ?? '',
         result.protocol?.deviation ?? '',
         result.protocol?.abortReason ?? '',

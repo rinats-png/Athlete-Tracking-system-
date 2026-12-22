@@ -1020,6 +1020,8 @@
     },
     "trendInsufficientHint": "Ab drei Messungen wird eine Ausgleichsgerade gerechnet. Zwei Punkte ergeben immer eine perfekte Gerade — ein Trend ist das nicht.",
     "trendUnclearHint": "Für ein Urteil braucht es mindestens fünf Messungen an verschiedenen Tagen. Bis dahin steht hier nur eine vorläufige Richtung.",
+    "sinceBaseline": "Seit Beginn",
+    "sinceBaselineHint": "Die erste gegen die neueste vergleichbare Messung je Test.",
     "trendBasis": "{{points}} Messungen, {{days}} Tage, R² {{r2}}",
     "compareAssessments": "Zwei Termine vergleichen",
     "compareHint": "Nur abgeschlossene Termine. Tests, die nur in einem der beiden vorkommen, werden gekennzeichnet statt weggelassen.",
@@ -4110,8 +4112,8 @@
     "shareDetails": "Verschiebungen und Sätze: der Trainer sieht, wenn du einen Termin verlegst (Tag, Uhrzeit), und die Sätze, die du je Einheit erfasst",
     "detailsNote": "Mit «Erledigt» standardmäßig an. Ausschalten stoppt künftige Meldungen und löscht beim Trainer, was schon gemeldet war.",
     "detailsFailed": "Der Plan ist angenommen, aber «Verschiebungen und Sätze» ließ sich nicht ausschalten. Schalte es am Plan aus, sobald du wieder verbunden bist.",
-    "emptyUnits_one": "{{count}} Einheit käme leer an, weil ihre Regel für dein Profil nicht gilt. Trage Sportart und Trainingsjahre im Profil ein oder bitte um einen anderen Plan.",
-    "emptyUnits_other": "{{count}} Einheiten kämen leer an, weil ihre Regeln für dein Profil nicht gelten. Trage Sportart und Trainingsjahre im Profil ein oder bitte um einen anderen Plan."
+    "emptyUnits_one": "{{count}} Einheit käme leer an, weil ihre Regel für dich nicht gilt oder noch nicht geprüft ist. Prüfe Sportart und Trainingsjahre im Profil oder bitte um einen anderen Plan.",
+    "emptyUnits_other": "{{count}} Einheiten kämen leer an, weil ihre Regeln für dich nicht gelten oder noch nicht geprüft sind. Prüfe Sportart und Trainingsjahre im Profil oder bitte um einen anderen Plan."
   },
   "assign": {
     "off": "Plan zuweisen",
@@ -4149,7 +4151,8 @@
     "setsOf": "{{name}}: {{sets}}",
     "moves": "Verschobene Termine",
     "noMoves": "Keine Verschiebungen.",
-    "moveLine": "{{from}} → {{to}}"
+    "moveLine": "{{from}} → {{to}}",
+    "ruleNote": "Dieser Plan enthält Regel-Einheiten. Sie kommen nur an, wenn im Profil der Person Sportart und Trainingsjahre stehen und die Regel dafür gilt. Sonst kann sie den Plan nicht annehmen."
   },
   "lib": {
     "save": "Als Vorlage speichern",

@@ -981,6 +981,9 @@
     "roleOf": "Betekenis van kolom {{column}}",
     "roleIgnore": "niet importeren",
     "roleDate": "Datum",
+    "roleTestColumn": "Test (per rij)",
+    "roleValue": "Waarde (per rij)",
+    "roleNote": "Notitie",
     "step3": "3. Voorbeeld",
     "step3Hint": "Pas hierna wordt iets weggeschreven.",
     "willImport": "{{count}} waarden worden geïmporteerd.",
@@ -1262,8 +1265,9 @@
       "misses": "Doel {{goal}} buiten bereik",
       "unclear": "Doel {{goal}} open — de band ligt eromheen"
     },
-    "noProjection": "Een projectie vereist drie metingen in de tijd per test — en de dag mag niet verder weg liggen dan de metingen dragen.",
-    "assumption": "De projectie gaat ervan uit dat niets verandert. Dat is precies haar uitspraak: hier eindigt het als niets verandert. De band komt uit je eigen variatie: hoe verder de dag weg is en hoe minder metingen er zijn, hoe breder hij wordt."
+    "noProjection": "Voor een prognose zijn per test vier metingen over de tijd nodig — en de dag mag niet verder weg zijn dan de metingen dragen.",
+    "assumption": "De projectie gaat ervan uit dat niets verandert. Dat is precies haar uitspraak: hier eindigt het als niets verandert. De band komt uit je eigen variatie: hoe verder de dag weg is en hoe minder metingen er zijn, hoe breder hij wordt. De balk toont waar je meting op de dag waarschijnlijk uitkomt; de streep erin is alleen het midden van dat bereik, de stippellijn is je doel. Een belofte is dit niet.",
+    "bandLabel": "Bereik {{low}} tot {{high}} {{unit}}, midden {{value}} {{unit}}"
   },
   "between": {
     "title": "Tussen tests",

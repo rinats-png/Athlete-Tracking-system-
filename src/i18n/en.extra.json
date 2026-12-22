@@ -1020,6 +1020,8 @@
     },
     "trendInsufficientHint": "A regression line is computed from three measurements onwards. Two points always make a perfect line — that is not a trend.",
     "trendUnclearHint": "A verdict takes at least five measurements on different days. Until then this only shows a provisional direction.",
+    "sinceBaseline": "Since the start",
+    "sinceBaselineHint": "The first against the latest comparable measurement of each test.",
     "trendBasis": "{{points}} measurements, {{days}} days, R² {{r2}}",
     "compareAssessments": "Compare two sessions",
     "compareHint": "Completed sessions only. Tests present in just one of the two are marked rather than dropped.",
@@ -4110,8 +4112,8 @@
     "shareDetails": "Moves and sets: your coach sees when you move a session (day, time) and the sets you log per session",
     "detailsNote": "On by default together with “Completed”. Switching it off stops future reports and deletes what your coach could already see.",
     "detailsFailed": "The plan was accepted, but “Moves and sets” could not be switched off. Switch it off on the plan once you are back online.",
-    "emptyUnits_one": "{{count}} session would arrive empty because its rule does not apply to your profile. Add your sport and training years to your profile, or ask for a different plan.",
-    "emptyUnits_other": "{{count}} sessions would arrive empty because their rules do not apply to your profile. Add your sport and training years to your profile, or ask for a different plan."
+    "emptyUnits_one": "{{count}} session would arrive empty because its rule does not apply to you or has not been reviewed yet. Check your sport and training years in your profile, or ask for a different plan.",
+    "emptyUnits_other": "{{count}} sessions would arrive empty because their rules do not apply to you or have not been reviewed yet. Check your sport and training years in your profile, or ask for a different plan."
   },
   "assign": {
     "off": "Assign plan",
@@ -4149,7 +4151,8 @@
     "setsOf": "{{name}}: {{sets}}",
     "moves": "Moved sessions",
     "noMoves": "No moves.",
-    "moveLine": "{{from}} → {{to}}"
+    "moveLine": "{{from}} → {{to}}",
+    "ruleNote": "This plan contains rule-based sessions. They only arrive if the person’s profile has a sport and training years and the rule applies to them. Otherwise they cannot accept the plan."
   },
   "lib": {
     "save": "Save as template",

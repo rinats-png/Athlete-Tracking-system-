@@ -1,4 +1,5 @@
 import type { StoredResult } from '@/lib/store/localStore'
+import { statedMethod } from '@/domain/protocolMatch'
 import { eccentricUtilizationRatio, speedReserve } from './fieldPhysiology'
 
 /**
@@ -12,8 +13,9 @@ import { eccentricUtilizationRatio, speedReserve } from './fieldPhysiology'
  *   - sie liegen höchstens {@link MAX_DAYS_APART} Tage auseinander — zwei
  *     Werte aus verschiedenen Trainingsphasen beschreiben zwei verschiedene
  *     Athleten,
- *   - für das CMJ/SJ-Verhältnis gilt derselbe Tag, weil beide Sprünge vom
- *     selben Messsystem und derselben Tagesform stammen müssen.
+ *   - für das CMJ/SJ-Verhältnis gilt derselbe Tag und dasselbe Messverfahren,
+ *     weil beide Sprünge vom selben Messsystem und derselben Tagesform stammen
+ *     müssen.
  *
  * Keine Bewertung, keine Profilgrenzen: die Zahlen und ihre Formel. Warum,
  * steht in `fieldPhysiology.ts`.
@@ -78,6 +80,7 @@ export function eurReadout(results: StoredResult[]): EurReadout | null {
   const cmj = latest(results, 'countermovement_jump')
   const sj = latest(results, 'squat_jump')
   if (!cmj || !sj || cmj.performedAt.slice(0, 10) !== sj.performedAt.slice(0, 10)) return null
+  if (statedMethod(cmj) !== statedMethod(sj)) return null
   const cmjCm = metricOf(cmj, 'jumpHeightCm')
   const sjCm = metricOf(sj, 'jumpHeightCm')
   if (cmjCm == null || sjCm == null) return null
