@@ -1,0 +1,3 @@
+test,geschlecht,altersgruppe,population,n,kennzahl,wert,einheit,doi,fundstelle
+run_1000m,m,18-24,"Studenten, Hochschulen der Provinz Jiangsu (China), 2021",706858,mittel,263.79,s,10.1371/journal.pone.0335194,"Table 3, Zeile Total, Spalte 1000-Meter Run"
+run_1000m,m,18-24,"Studenten, Hochschulen der Provinz Jiangsu (China), 2021",706858,sd,41.07,s,10.1371/journal.pone.0335194,"Table 3, Zeile Total, Spalte 1000-Meter Run"
