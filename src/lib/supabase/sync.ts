@@ -989,7 +989,7 @@ class Run {
     if (!writeSyncBase(base)) {
       // Und umgekehrt: ohne gemeinsamen Stand gälte das Geholte als hier entstanden.
       if (written !== stored) this.target.write(stored)
-      throw new Interrupted()
+      throw new StorageFull()
     }
     this.unsure = false
     writeSyncState({ ...readSyncState(), pool: this.uid, deleted: { ...adopted, ...stillPending(readSyncState().deleted, state.deleted, pending) }, conflicts: this.counts().conflicts })

@@ -33,6 +33,7 @@ const ohneIndexedDb: Plugin = {
       : `export const writeSnapshot = async (k, d) => { if (window.__voll) return false; window.__ablage.set(k, structuredClone(d)); return true }
          export const readSnapshot = async (k) => window.__ablage.get(k) ?? null
          export const dropSnapshot = async (k) => { window.__ablage.delete(k) }
+         export const dropBackup = async () => true
          export const backupNow = async () => true
          export const scheduleBackup = () => {}
          export const markBackupNewer = () => {}
