@@ -15,7 +15,11 @@ import { ruleIdOf, type ArchivedReference, type ReferenceEntry } from './referen
  * zurückgezogenen Altvergleiche (`referencesWithdrawn.ts`) stehen deshalb
  * bewusst ohne Zahlen da und sind nicht nachrechenbar.
  */
-export const ARCHIVED_REFERENCES: ArchivedReference[] = []
+export const ARCHIVED_REFERENCES: ArchivedReference[] = [
+  // SJFT, Senioren: galt bis dahin schon ab 21; die Quelle zählt 21-Jährige zu den Junioren (EINBAU.md).
+  { from: '2026-12-22T07:00', until: '2026-12-22T14:00', entry: {"id":"sjft-meta-sjft_index-male-senior","testSlug":"special_judo_fitness_test","metricKey":"sjft_index","cohort":"athlete","cohortLabel":{"de":"Judo, männliche Senioren — Metaanalyse, Index","en":"Judo, male seniors — meta-analysis, index"},"categories":["R4"],"disciplineIds":["judo"],"sex":"male","ageMin":21,"ageMax":120,"method":"bands","bands":[{"upTo":10.47,"label":{"de":"Excellent","en":"Excellent"}},{"upTo":11.68,"label":{"de":"Good","en":"Good"}},{"upTo":14.22,"label":{"de":"Regular","en":"Regular"}},{"upTo":15.43,"label":{"de":"Poor","en":"Poor"}},{"upTo":null,"label":{"de":"Very poor","en":"Very poor"}}],"bandRounding":0.01,"direction":"lower_is_better","source":{"study":"Sterkowicz-Przybycień, Fukuda, Franchini: Meta-Analysis Normative Values SJFT, Sports 7(8):194 (2019), https://doi.org/10.3390/sports7080194, CC BY 4.0","n":515,"license":"cc_by"},"quality":"A"} },
+  { from: '2026-12-22T07:00', until: '2026-12-22T14:00', entry: {"id":"sjft-meta-totalThrows-male-senior","testSlug":"special_judo_fitness_test","metricKey":"totalThrows","cohort":"athlete","cohortLabel":{"de":"Judo, männliche Senioren — Metaanalyse, Würfe","en":"Judo, male seniors — meta-analysis, throws"},"categories":["R4"],"disciplineIds":["judo"],"sex":"male","ageMin":21,"ageMax":120,"method":"bands","bands":[{"upTo":21,"label":{"de":"Very poor","en":"Very poor"}},{"upTo":23,"label":{"de":"Poor","en":"Poor"}},{"upTo":27,"label":{"de":"Regular","en":"Regular"}},{"upTo":29,"label":{"de":"Good","en":"Good"}},{"upTo":null,"label":{"de":"Excellent","en":"Excellent"}}],"bandRounding":1,"direction":"higher_is_better","source":{"study":"Sterkowicz-Przybycień, Fukuda, Franchini: Meta-Analysis Normative Values SJFT, Sports 7(8):194 (2019), https://doi.org/10.3390/sports7080194, CC BY 4.0","n":515,"license":"cc_by"},"quality":"A"} },
+]
 
 /** Die Fassung einer Regel zum Referenzstand `version`; null, wenn es sie nicht (mehr) mit Werten gibt. */
 export function referenceAt(

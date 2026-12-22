@@ -99,6 +99,16 @@ export const PROTOKOLLHINWEIS: Record<string, NonNullable<ReferenceEntry['protoc
   ...Object.fromEntries(Object.entries(GRUPPENTEXT).map(([id, text]) => [id, text.hinweis])),
 }
 
+/**
+ * SJFT-Metaanalyse: die Quelle nennt Junioren bis 21 und Senioren über 21, die
+ * Basis führt Junioren 18–20 und Senioren ab 21. Mit 21 widersprechen sich
+ * beide; bis zum Entscheid gibt es für dieses Alter keinen Vergleich
+ * (`EXTENDED_WITHHELD` nennt den Grund, `zweitlesung/entscheide.md`).
+ * Die untere Grenze 18 der Junioren steht NICHT in der Quelle: sie ist eine
+ * Annahme der App.
+ */
+const SJFT_SENIOREN_AB = 22
+
 /** Altersgrenzen, mit denen die Auswahl rechnet. `null` = nicht anbinden. */
 function alter(e: ReferenzEintrag): { ageMin: number; ageMax: number; ageAnchor?: number } | null {
   const { art, min, max } = e.alter
@@ -109,6 +119,7 @@ function alter(e: ReferenzEintrag): { ageMin: number; ageMax: number; ageAnchor?
     if (e.gruppe.id === 'gb_bevoelkerung') ageMax = Math.min(ageMax, DODDS_BIS_ALTER)
     return ageMin > ageMax ? null : { ageMin, ageMax, ageAnchor: min }
   }
+  if (e.gruppe.id === 'judo_meta_maenner' && max == null) return { ageMin: Math.max(min, SJFT_SENIOREN_AB), ageMax: 120 }
   return { ageMin: min, ageMax: max ?? 120 }
 }
 

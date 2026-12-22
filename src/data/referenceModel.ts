@@ -265,8 +265,9 @@ export interface WithdrawnReference {
  *   2026-12-22T07:00  Referenzbasis angebunden, abgelehnte Einträge entfernt
  *   2026-12-22T12:00  Altvergleiche nach der Quellenprüfung zurückgezogen
  *   2026-12-22T13:00  Kraftdreikampf (van den Hoek et al. 2024)
+ *   2026-12-22T14:00  SJFT: mit 21 Jahren kein Vergleich, Senioren ab 22
  */
-export const REFERENCE_VERSION = '2026-12-22T13:00'
+export const REFERENCE_VERSION = '2026-12-22T14:00'
 
 /** Die Standardreihe, wenn ein Eintrag keine eigene nennt. */
 export const P_ANCHORS = [10, 25, 50, 75, 90, 99] as const

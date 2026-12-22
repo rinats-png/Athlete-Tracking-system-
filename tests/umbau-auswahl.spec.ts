@@ -114,9 +114,12 @@ test('Alter: Geburtstag, Schaltjahr, Zukunft, unvollständig, Bereichsende', () 
   expect(ageAt('2008-02-29', '2026-03-01T12:00:00Z')).toBe(18)
   expect(ageAt('2030-01-01', '2026-05-01T12:00:00Z')).toBeNull()
   for (const bad of [null, '', '2008', '2008-13-01', '2007-02-29']) expect(ageAt(bad, '2026-05-01T12:00:00Z')).toBeNull()
-  const sjft = (age: number) => selectReferences(SJFT, { sjft_index: 12 }, { sex: 'male', ageYears: age, disciplineIds: ['judo'] }).primary?.comparison.entry
-  expect(sjft(20)?.ageMax).toBe(20)
-  expect(sjft(21)?.ageMin).toBe(21)
+  // Die Quelle zählt 21-Jährige zu den Junioren, die Basis zu den Senioren: offen, also kein Vergleich.
+  const sjft = (age: number, values: Record<string, number> = { sjft_index: 12 }) =>
+    selectReferences(SJFT, values, { sex: 'male', ageYears: age, disciplineIds: ['judo'] })
+  expect(sjft(20).primary?.comparison.entry.ageMax).toBe(20)
+  expect(sjft(22).primary?.comparison.entry.ageMin).toBe(22)
+  for (const values of [{ sjft_index: 12 }, { totalThrows: 27 }]) expect([sjft(21, values).all, sjft(21, values).gap]).toEqual([[], 'age_open'])
 })
 
 test('Auswahl ist von der Dateireihenfolge unabhängig', () => {

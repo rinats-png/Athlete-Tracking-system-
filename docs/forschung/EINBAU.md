@@ -48,3 +48,14 @@ Nachbarwerten nennt die App nur den Bereich.
 
 Nicht übernommen: alle Konfidenzgrenzen, Ergänzung S1–S3 (gesperrt), Gewichtsklassen (Table 5 und 6 nennen kein
 Alter), eigene Auswertung von OpenPowerlifting (Regel bei gleichem Total offen, verschiebt 49 Werte).
+
+## Bestehende Vergleiche berichtigt
+
+### Special Judo Fitness Test: Altersgrenze 21
+
+Sterkowicz-Przybycień et al. 2019, 10.3390/sports7080194: Junioren bis 21, Senioren über 21. Die App stufte 21-Jährige bei den
+Senioren ein. Seit Stand 2026-12-22T14:00: Senioren ab 22, Junioren unverändert bis 20, **mit 21 kein Vergleich** und der Grund
+«Altersklasse nicht geklärt», bis der Nutzer entscheidet ([entscheide.md](zweitlesung/entscheide.md)). Die bisherige Fassung liegt im
+Archiv, eine gespeicherte Einordnung bleibt nachrechenbar.
+
+Die untere Grenze 18 der Junioren steht nicht in der Quelle; sie ist eine **Annahme der App** und unverändert.
