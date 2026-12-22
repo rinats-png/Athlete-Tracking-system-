@@ -18,6 +18,16 @@ T1–T11 aus `docs/sprint/AUDIT-TRAINING.md` behoben, Regressionsfälle in `test
 | Import: eine für den Empfänger nicht zulässige Regel wird weiterhin eine eigene Einheit ohne Übungen (im Bericht gezählt) | Produktentscheidung |
 | T12 (zweites «Rückgängig»), T13 (freie Ausdauer als «Kraft») und die Lücken F1–F5 aus dem Audit | Entwicklung |
 
+## Stand 22.12. — Browserprüfung des Abgleichs (`docs/sprint/ABNAHME-ABGLEICH-BROWSER.md`)
+
+Geprüft an `c53d72e` mit nachgestelltem Server, nicht abgenommen. Offen:
+
+| Was | Wartet auf |
+|---|---|
+| F1 (schwer): «Abmelden» und wieder anmelden kopiert den Teambestand ins eigene Konto des Trainers, auch nach dem Entfernen aus dem Team | Entwicklung, vor jeder Auslieferung |
+| F2 (schwer): ein gelöschter Athlet kommt still zurück, wenn vor dem Abgleich ab- und wieder angemeldet wird | Entwicklung, vor jeder Auslieferung |
+| F3, F4: über 2000 Löschmarken gehen Löschungen verloren, bei nachgehender Uhr gerade die frischen | Entwicklung |
+
 ## Stand 22.12. 13:35 — Cloud-Sprint (Bericht: `docs/sprint/berichte/2026-12-22_1300.md`)
 
 | Was | Wartet auf |
