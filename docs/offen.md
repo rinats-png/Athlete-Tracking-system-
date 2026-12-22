@@ -19,7 +19,12 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Kraftdreikampf (OpenPowerlifting): Das Projekt gibt die Daten gemeinfrei, sammelt sie aber von Verbänden, deren Rechte nicht geprüft sind. Betrifft auch die schon eingebauten Werte aus van den Hoek 2024 | rechtliche Prüfung |
 | Vergleichswerte aus offiziellen Ranglisten (HYROX, Schwimmen Born 2022) nutzen, wenn nur der Artikel frei lizenziert ist? Bis dahin gesperrt; bei einem Ja kämen 6 Schwimmtests als Orientierung dazu | Betreiber, rechtliche Prüfung |
 | Mindestgrösse einer Vergleichsgruppe. Vorläufig: Median und Quartile ab 120 Personen, P10/P90 ab 400. Gruppen mit 20–29 Personen als blosse Orientierung zeigen? (14 publizierte Kampfsportwerte hängen daran) | Betreiber |
-| Kiosk und Gruppentest: Griffkraft ab 18 braucht die Angabe stehend oder sitzend, sonst kein Vergleich (`tests/umbau-coach-reste.spec.ts:86` rot) | Sitzung Korrekturen |
+| Kiosk-Prüffall `tests/umbau-coach-reste.spec.ts:86` rot: Die Haltung (stehend oder sitzend) ist im Kiosk wählbar, der Fall wählt sie nicht | Sitzung Korrekturen |
+| Einzeln gelöschte Gesundheitseinträge werden auf dem Server nicht gelöscht | Abgleich, vor dem Einbau |
+| Gruppentest (Trainingsnachbesserung, bereits integriert): falsches Messverfahren nach Datumswechsel, Eingabe «8-10» wird zu 100 | Sitzung Training, läuft |
+| Wiedereinstieg nach Verletzung: 8 Wege nur teilweise belegt, Kreuzband-Karte falsch; nur Entwurf, keine Oberfläche. Speicherort, Einwilligung, Sichtbarkeit und rechtliche Einordnung offen | Betreiber, Fachperson |
+| Kampfzeiten der Verbände: starten neutral mit 3×3:00, weil die Seiten das Auslesen untersagen oder ungeprüft sind. Von Hand nachtragen? | Betreiber |
+| Öffentlichen Arbeitszweig der Leistungsdaten löschen (alte Zwischenstände mit Sprintwerten und Kennungen)? Aktuelle Dateien sind in der Integration | Betreiber |
 | Weitere Fehler im Abgleich aus zwei Gegenprüfungen, darunter schwer: offene Einwilligung kann auf einem geteilten Gerät ins falsche Konto gelangen; neue Sicherung verdrängt ältere | Entwicklung (läuft), danach echter Stack |
 | Schwer, am echten Stack gefunden (cloud/p0-abmelden, 2 von 2): Misst Konto B auf einem Gerät mit dem Bestand von Konto A, geht die Messung in den Bestand von A | Entwicklung (läuft) |
 | Messfehler aller 160 Tests geprüft (`docs/forschung/messfehler/`): 9 Werte für 7 Tests könnten ein Urteil vor der 5. Messung tragen, nur mit Auflagen; für 77 Tests keine passende Quelle. Vorher muss die App das Messverfahren beim Messfehler prüfen | Sitzung Korrekturen, dann Einbau |
