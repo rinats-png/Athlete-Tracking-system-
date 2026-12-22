@@ -70,8 +70,8 @@ P0 = Datenverlust, falsche Einordnung, Abnahmeblocker. P1 = verlangte Kernfunkti
 |---|---|---|---|---|
 | P9-01 | Versionierte, prüfbare Datenbank | getestet | `src/data/referenceBase/schema.ts:63`, `tests/referenceBase.spec.ts`, `check:refbase` | – |
 | P9-02 | Pflichtfelder: ID, Test, Variante/Verfahren, Kennzahl, Einheit, Richtung, Alter, Geschlecht, Sport, Position, Niveau, Land, n, Bedingungen, Mittel/SD/Perzentile, DOI, Tabelle, Nutzung, Prüfstatus | getestet | `schema.ts:63-135` | – |
-| P9-03 | Protokollversion, Disziplin, Median, Messunsicherheit, Reliabilität, Zeile/Spalte, Untergruppengrösse, Versionshistorie | offen | fehlen in `schema.ts` (nur `version` je Eintrag, `tabelle`/`seite`) | AP-06 |
-| P9-04 | Kategorien R0–R6 und T, parallel | offen | Code kennt nur `population`/`athlete` (`referenceModel.ts`) | AP-06, AP-13 |
+| P9-03 | Protokollversion, Disziplin, Median, Messunsicherheit, Reliabilität, Zeile/Spalte, Untergruppengrösse, Versionshistorie | getestet | Commit `955c793`; Prüffall `tests/referenzmodell.spec.ts` («Pflichtfelder»); Felder in `src/data/referenceBase/schema.ts` | AP-06 |
+| P9-04 | Kategorien R0–R6 und T, parallel | getestet | Commit `955c793`; Prüffall `tests/referenzmodell.spec.ts` («jeder Eintrag trägt Kategorien»); `src/data/referenceBase/kategorien.ts` | AP-06, AP-13 |
 | P9-05 | Qualität unabhängig von Breite | implementiert | `qualitaet` A–D, `schema.ts` | – |
 | P9-06 | Keine erfundenen Werte, Perzentile, Extrapolationen | getestet | Interpolation nur im belegten Bereich `src/data/references.ts` (`interpolate`), `tests/referenceBase.spec.ts`, `referenceLicense.spec.ts`. `mean_sd`-Modellwerte sind als «≈» gekennzeichnet | AP-07 |
 | P9-07 | Zwei unabhängige Lesungen je Tabelle, sonst dritte | teilweise | Basis: `pruefung.status = zweitgelesen_mit_auflage`, Teil nur in Stichproben; Altbestand ohne Zweitlesung | AP-07 |
@@ -84,15 +84,15 @@ P0 = Datenverlust, falsche Einordnung, Abnahmeblocker. P1 = verlangte Kernfunkti
 | ID | Anforderung | Status | Beleg | AP |
 |---|---|---|---|---|
 | P10-01 | Zentrale deterministische Auswahl | getestet | `src/domain/referenceSelection.ts:237`, `tests/umbau-d5.spec.ts:236` | – |
-| P10-02 | Alter am Messdatum | teilweise | `referenceSelection.ts:103`, `tests/umbau-alter.spec.ts`; Rest `communityCohort.ts:101` | AP-04 |
+| P10-02 | Alter am Messdatum | getestet | Commit `1f9a914`; Prüffall `tests/messalter.spec.ts` (Nachtrag, Korrektur, Berlin/Auckland) | AP-04 |
 | P10-03 | Passendes Testprotokoll | getestet | `src/domain/protocolMatch.ts:67`, `protocolRevision.ts:13`, `tests/umbau-altprotokoll.spec.ts`; Kiosk/Gruppentest speichern keine Protokollversion (`docs/offen.md`) | AP-08 |
 | P10-04 | Population, Geschlecht, Sportart, Richtung, Einheit | getestet | `exclusionOf` `referenceSelection.ts:222`, `src/data/metricDirection.ts`, `tests/referenceBase.spec.ts` | – |
-| P10-05 | Disziplin, Position, Niveau, Messverfahren | offen | nicht in `exclusionOf`; Position nur Freitext (`schema.ts:108`) | AP-08 |
+| P10-05 | Disziplin, Position, Niveau, Messverfahren | getestet | Commits `7e3329e`, `955c793`; Prüffälle `tests/messverfahren.spec.ts`, `tests/referenzmodell.spec.ts` («Auswahl nur, wenn alle verlangten Merkmale bekannt sind») | AP-08 |
 | P10-06 | Verlauf, Bevölkerung, Sport, Organisation getrennt | teilweise | `tests/umbau-d5.spec.ts:50-78`; Organisationsvorgaben gibt es noch nicht | AP-13 |
 | P10-07 | Kein Rückfall auf unpassende Normen | getestet | `tests/umbau-maengel.spec.ts:268`, `umbau-d5.spec.ts:258` | – |
 | P10-08 | beobachtet / belastbar / nicht sicher | getestet | `change.ts:90` (`within_noise`, `better`/`worse`, `unknown_error`), `tests/change.spec.ts` | – |
 | P10-09 | Literaturkennzahlen zu Messunsicherheit/Sensitivität | offen | nur eigene Streuung (`change.ts`); keine ICC/MDC-Daten | AP-06 |
-| P10-10 | Historische Bewertungen reproduzierbar | teilweise | Stempel `referenceSelection.ts:355`, `tests/sync-merge.spec.ts:119` | AP-09 |
+| P10-10 | Historische Bewertungen reproduzierbar | getestet | Commit `955c793`; Prüffall `tests/referenzmodell.spec.ts` («Nachrechnen mit der damaligen Fassung»); Stempel `referenceSelection.ts:355` | AP-09 |
 
 ### §12 Produktumbau
 
@@ -103,17 +103,17 @@ P0 = Datenverlust, falsche Einordnung, Abnahmeblocker. P1 = verlangte Kernfunkti
 | P12-03 | Tests finden, Vorbereitung, geführte Durchführung, Timer, Erfassung | getestet | `tests/umbau-w3-vorbereitung.spec.ts`, `procedure.spec.ts`, `timer.spec.ts`, `umbau-maengel.spec.ts:294` | – |
 | P12-04 | Verständliche Auswertung, Vergleich, Entwicklung, Wiederholung | getestet | `tests/umbau-w3-ergebnis.spec.ts`, `umbau-w3-diagnostikpfad.spec.ts:66`; Vergleich begrenzt durch Referenzen | AP-14 |
 | P12-05 | Trainingsableitung, Programme, freies Training, Sätze/Wdh/Gewicht/Pause | getestet | `tests/umbau-f7.spec.ts`, `umbau-training.spec.ts`, `training*.spec.ts`; Regeln hinter Vorschauschalter | AP-17 |
-| P12-06 | Coach: einfache Anlage und sichtbare Schaltfläche | teilweise | nur Kopfzeilenmenü `AthleteSwitcher.tsx:104` und Profil `CoachSettings.tsx:68`; Mehrfachaufnahme `tests/umbau-coach-reste.spec.ts:135` | AP-10 |
-| P12-07 | Coach: Profil direkt öffnen | offen | `CoachDashboard.tsx:94` schaltet nur um | AP-10 |
+| P12-06 | Coach: einfache Anlage und sichtbare Schaltfläche | getestet | Commit `09b1410`; Prüffall `tests/coach-mobil.spec.ts` («ohne Athleten: Athlet hinzufügen, ein Tipp führt ins neue Profil») | AP-10 |
+| P12-07 | Coach: Profil direkt öffnen | getestet | Commit `09b1410`; Prüffall `tests/coach-mobil.spec.ts` («Tipp auf den Namen öffnet das Profil») | AP-10 |
 | P12-08 | Sportart je Athlet | implementiert | `disciplineId` je Athletenprofil, `schema.ts` | – |
 | P12-09 | Sportartspezifische Vereinsverwaltung, gemischte Trainergruppen | offen | kein Gruppen-/Vereinsmodell (nur Team, `20260925110000_teams.sql`) | AP-12 |
 | P12-10 | 1 bis 250 Athleten | getestet | `src/domain/testDay.ts:24`, `coach.ts:154`, `tests/umbau-coach.spec.ts:48,119` | AP-18 |
 | P12-11 | Testtage, Stationen, schnelle Erfassung, Anwesenheit | getestet | `TestDayDetailScreen.tsx`, `KioskScreen.tsx`, `tests/testDay.spec.ts`, `umbau-coach-reste.spec.ts:67,86` | – |
 | P12-12 | Einzel- und Gruppenberichte | getestet | `ReportScreen.tsx`, `GroupReportScreen.tsx`, `tests/report.spec.ts`, `trainerGruppe.spec.ts:162,196` | – |
-| P12-13 | Rolle «beides» serverseitig, getrennte Bereiche | teilweise | `AuthScreen.tsx:333`, `OnboardingFlow.tsx:197`, `auth.ts:82` (nur `athlete`/`coach`) | AP-11 |
+| P12-13 | Rolle «beides» serverseitig, getrennte Bereiche | getestet | Commits `ea81354`, `1b6412c`; Prüffall `tests/rolle-beides.spec.ts` (Serverrolle, zweites Gerät, Bereichswechsel); Migration `supabase/migrations/20261222120000_account_both.sql` | AP-11 |
 | P12-14 | Eigenprofil nicht mitzählen | getestet | `tests/umbau-coach.spec.ts:30`, `umbau-d5.spec.ts:287` | – |
-| P12-15 | Keine automatische Freigabe persönlicher Daten | implementiert | RLS; nach neuer Rolle erneut prüfen | AP-02, AP-11 |
-| P12-16 | Sportsuche: Synonyme, Oberbegriffe, Disziplinen, Schreibvarianten, alle Sprachen | teilweise | `src/domain/search.ts:103-135`, `tests/search.spec.ts`, `umbau-w3-nav.spec.ts:127-149` | AP-21 |
+| P12-15 | Keine automatische Freigabe persönlicher Daten | getestet | Commit `ea81354`; Prüffall `tests/rolle-beides.spec.ts` («keine automatische Freigabe»); RLS in der Migration | AP-02, AP-11 |
+| P12-16 | Sportsuche: Synonyme, Oberbegriffe, Disziplinen, Schreibvarianten, alle Sprachen | getestet | Commit `6b31276`; Prüffall `tests/searchLanguages.spec.ts` (je Sprache aus allen 8); `src/data/searchSynonyms.ts` | AP-21 |
 
 ### §13 Design und Marke
 
@@ -155,8 +155,8 @@ Die elf Fälle entsprechen G1–G7 und G12–G15 aus [abnahme_p0.md](../audit/ab
 | P14-09 | Kennzeichnung historischer Werte | getestet | `OutdatedMark.tsx`, `tests/umbau-maengel.spec.ts:354` | – |
 | P14-10 | Messalter auf allen Seiten | teilweise | `ReportScreen.tsx:126`; Rest siehe AP-04 | AP-04 |
 | P14-11 | Speicherwachstum Videoanalyse | teilweise | `tests/r12PerformanceLecks.spec.ts`, `r12KameraLecks.spec.ts`; ein Trendfall zuletzt rot gemeldet | AP-16 |
-| P14-12 | Mobile Überläufe | teilweise | `tests/horizontal-overflow.spec.ts`; Korrekturen in `sp-a11y` nicht integriert | AP-05 |
-| P14-13 | Fokusverlust | offen auf diesem Stand | Korrektur `1301554` nur in `sp-a11y` | AP-05 |
+| P14-12 | Mobile Überläufe | getestet | Commit `853efc6`; Prüffall `tests/a11y-reflow.spec.ts` (320 px, Athleten- und Trainerseiten) | AP-05 |
+| P14-13 | Fokusverlust | getestet | Commit `1301554`; Prüffall `tests/sheet-fokus.spec.ts` (Tab im Blatt, Escape gibt Fokus zurück) | AP-05 |
 | P14-14 | Ausstehende Trainingsfehler | getestet | `tests/umbau-f7.spec.ts:88,138`, `umbau-training.spec.ts`, `umbau-coach-reste.spec.ts:172` | AP-17 |
 
 ### §16 Qualitätssicherung
