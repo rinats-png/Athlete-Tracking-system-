@@ -2733,7 +2733,7 @@
         "evidenced": "Støttet av dataene dine",
         "hint": "Et hint, ingen diagnose"
       },
-      "findingNote": "Et funn beskriver det som skiller seg tydeligst ut i dataene dine. Det erstatter verken trening eller medisinsk råd.",
+      "findingNote": "Et funn beskriver det som skiller seg tydeligst ut i dataene dine. Det erstatter verken trening eller medisinsk råd. KYDON-regel, ikke vitenskapelig vurdert: KYDON melder først et hopp i mengde fra 30 kilometer i uken og en økning på mer enn 30 %. Under dette gis det ingen advarsel.",
       "period": "Periode",
       "sourceNote": "Alle verdier beregnes fra øktene du har importert, på denne enheten.",
       "form": {
@@ -2868,27 +2868,27 @@
       "easy_too_hard": {
         "lead": "De rolige turene dine er",
         "accent": "ikke rolige",
-        "text": "{{above}} av {{total}} rolige turer lå over sone 2, altså fra {{zone3}} slag per minutt. Det som føles rolig, er ofte allerede mellomområdet."
+        "text": "{{above}} av {{total}} rolige turer lå over sone 2, altså fra {{zone3}} slag per minutt. KYDON-regel, ikke vitenskapelig vurdert: KYDON anslår ut fra tempo, lengde og navn hva som er rolig."
       },
       "volume_jump": {
         "lead": "Volumet ditt har",
         "accent": "hoppet",
-        "text": "Forrige uke lå {{pct}} prosent over snittet før: {{km}} km. Mange løpere merker store hopp før kroppen rekker å henge med."
+        "text": "Forrige uke lå {{pct}} prosent over snittet før: {{km}} km. KYDON-regel, ikke vitenskapelig vurdert: Følg ekstra godt med på plager etter et slikt hopp."
       },
       "hard_too_hard": {
         "lead": "Harde økter ligger",
         "accent": "ved terskel",
-        "text": "{{above}} av {{total}} harde økter nådde terskelpulsen på {{thr}} slag — mye stimulans med lite hvile imellom."
+        "text": "{{above}} av {{total}} harde økter nådde i snitt terskelpulsen på {{thr}} slag. KYDON-regel, ikke vitenskapelig vurdert: melding fra 3 harde økter på 12 uker, hvis minst halvparten lå så høyt."
       },
       "overload": {
         "lead": "Du er",
         "accent": "sterkt belastet",
-        "text": "Formen ligger på {{form}}: trettheten fra de siste dagene overstiger tydelig kondisjonen din. En beskrivende verdi, ingen dom."
+        "text": "Formen ligger på {{form}}: trettheten fra de siste dagene overstiger tydelig kondisjonen din. En beskrivende verdi, ingen dom. KYDON-regel, ikke vitenskapelig vurdert: melding når formen ligger under −25."
       },
       "progress": {
         "lead": "Tempoet ditt ved samme puls",
         "accent": "har beveget seg",
-        "text": "Ved {{lo}} til {{hi}} slag per minutt er forskjellen mellom starten og i det siste {{delta}} sekunder per km."
+        "text": "Ved {{lo}} til {{hi}} slag per minutt er forskjellen mellom starten og i det siste {{delta}} sekunder per km. Om dette er mer enn den vanlige variasjonen din, er ikke undersøkt."
       },
       "steady": {
         "lead": "Du holder",

@@ -9,6 +9,9 @@ import { blockText } from '../src/features/plan/planText'
 import { allEmphasis } from '../src/domain/emphasis'
 import { PROGRESSION_RULES } from '../src/data/progressionRules'
 import { recentLastSets } from '../src/domain/progression'
+import { findFinding } from '../src/domain/runFinding'
+import type { RunMetrics } from '../src/domain/runMetrics'
+import { FORMULA_REGISTRY } from '../src/domain/formulaRegistry'
 
 /** Schwellenvorschläge, Paket 6 (docs/forschung/schwellen/vorschlaege.md). */
 
@@ -127,4 +130,51 @@ test('Vorschlag 115: alle Sprachen nennen die Dauer-Rechnung als eigene Regel, o
       expect(note.startsWith(RULE[lang]), `${lang} ${key}`).toBe(true)
       expect(note, `${lang} ${key}`).not.toMatch(/multipli[ckq]|vermenigvuldiger/i)
     }
+})
+
+test.describe('Vorschläge 11, 12, 62: Befund zu den Läufen', () => {
+  /** Nur die Felder, die `findFinding` liest; ohne Zutat bleibt der Auffangbefund. */
+  const metrics = (o: { easy?: boolean; jump?: boolean; hard?: boolean; overload?: boolean; progress?: boolean }): RunMetrics =>
+    ({
+      intensity: { easyRuns12w: Array(o.easy ? 8 : 0).fill({}), easyAboveZ3: o.easy ? 8 : 0, easyMedianHr: 160, hardSessions12w: o.hard ? 5 : 0, hardAtOrAboveThreshold: o.hard ? 5 : 0 },
+      jump: o.jump ? { start: '2026-10-05', km: 40, pct: 100 } : null,
+      form: o.overload ? { value: -43, fitness: 30, fatigue: 73 } : null,
+      paceAtHr: o.progress ? { deltaSPerKm: -20, runsInBand: 40, bandLo: 140, bandHi: 150 } : null,
+      consistency: { hitsLastSix: 0, activeDays: 10 },
+      totals: { runs: 10 },
+    }) as unknown as RunMetrics
+
+  test('Schutzhinweise stehen vor den anderen Befunden', () => {
+    expect(findFinding(metrics({ overload: true, hard: true })).kind).toBe('overload')
+    expect(findFinding(metrics({ overload: true, easy: true })).kind).toBe('overload')
+    expect(findFinding(metrics({ overload: true, jump: true })).kind).toBe('overload')
+    expect(findFinding(metrics({ jump: true, easy: true, hard: true })).kind).toBe('volume_jump')
+    expect(findFinding(metrics({ easy: true, hard: true })).kind).toBe('easy_too_hard')
+  })
+
+  test('jeder Befund mit eigener Grenze ist ein Hinweis, kein Beleg', () => {
+    for (const o of [{ easy: true }, { jump: true }, { hard: true }, { overload: true }, { progress: true }])
+      expect(findFinding(metrics(o)).basis, JSON.stringify(o)).toBe('hint')
+  })
+
+  test('Register: der Umfangssprung ist eine eigene Regel', () => {
+    const f = FORMULA_REGISTRY.find((x) => x.metricKey === 'run_volume_jump')!
+    expect(f.source).toBe('provisional')
+    expect(f.reference).toBeNull()
+    expect(f.note).toContain('Nielsen et al. (2014), J Orthop Sports Phys Ther 44(10):739–747')
+  })
+
+  test('alle Sprachen: Grenzen als eigene Regel, Lücke unter 30 km genannt, keine Aussage zur Erholung', () => {
+    for (const lang of LANGS) {
+      for (const key of ['finding.hard_too_hard.text', 'finding.volume_jump.text', 'finding.overload.text', 'finding.easy_too_hard.text', 'dash.findingNote'])
+        expect(text(lang, `runs.${key}`), `${lang} ${key}`).toContain(RULE[lang])
+      expect(text(lang, 'runs.finding.hard_too_hard.text'), lang).not.toContain('—')
+      expect(text(lang, 'runs.finding.overload.text'), lang).toContain('−25')
+      expect(text(lang, 'runs.dash.findingNote'), lang).toMatch(/30.*30/)
+    }
+    expect(text('de', 'runs.finding.progress.text')).toContain('Ob das mehr ist als deine normale Schwankung, ist nicht geprüft.')
+    const open: Record<string, RegExp> = { en: /has not been checked/, es: /no se ha comprobado/i, fr: /n’a pas été vérifié|n'a pas été vérifié/, nl: /niet getoetst/, sv: /inte prövats/, da: /ikke undersøgt/, nb: /ikke undersøkt/ }
+    for (const [lang, re] of Object.entries(open)) expect(text(lang, 'runs.finding.progress.text'), lang).toMatch(re)
+    expect(text('de', 'runs.finding.volume_jump.text')).not.toContain('Läufern')
+  })
 })

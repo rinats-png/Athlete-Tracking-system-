@@ -2733,7 +2733,7 @@
         "evidenced": "Understøttet af dine data",
         "hint": "Et fingerpeg, ingen diagnose"
       },
-      "findingNote": "Et fund beskriver det, der træder tydeligst frem i dine data. Det erstatter hverken træning eller lægelig rådgivning.",
+      "findingNote": "Et fund beskriver det, der træder tydeligst frem i dine data. Det erstatter hverken træning eller lægelig rådgivning. KYDON-regel, ikke videnskabeligt gennemgået: KYDON melder først et spring i mængde fra 30 kilometer om ugen og en stigning på mere end 30 %. Derunder gives der ingen advarsel.",
       "period": "Periode",
       "sourceNote": "Alle værdier beregnes ud fra dine importerede pas på denne enhed.",
       "form": {
@@ -2868,27 +2868,27 @@
       "easy_too_hard": {
         "lead": "Dine rolige ture er",
         "accent": "ikke rolige",
-        "text": "{{above}} af {{total}} rolige ture lå over zone 2, altså fra {{zone3}} slag i minuttet. Det, der føles roligt, er ofte allerede mellemområdet."
+        "text": "{{above}} af {{total}} rolige ture lå over zone 2, altså fra {{zone3}} slag i minuttet. KYDON-regel, ikke videnskabeligt gennemgået: KYDON vurderer ud fra tempo, længde og navn, hvad der er roligt."
       },
       "volume_jump": {
         "lead": "Din volumen er",
         "accent": "sprunget",
-        "text": "Sidste uge lå {{pct}} procent over gennemsnittet før: {{km}} km. Mange løbere mærker store spring, før kroppen når at følge med."
+        "text": "Sidste uge lå {{pct}} procent over gennemsnittet før: {{km}} km. KYDON-regel, ikke videnskabeligt gennemgået: Vær ekstra opmærksom på gener efter et sådant spring."
       },
       "hard_too_hard": {
         "lead": "Hårde pas ligger",
         "accent": "ved tærsklen",
-        "text": "{{above}} af {{total}} hårde pas nåede tærskelpulsen på {{thr}} slag — meget stimulus med lidt hvile imellem."
+        "text": "{{above}} af {{total}} hårde pas nåede i gennemsnit tærskelpulsen på {{thr}} slag. KYDON-regel, ikke videnskabeligt gennemgået: besked fra 3 hårde pas på 12 uger, hvis mindst halvdelen lå så højt."
       },
       "overload": {
         "lead": "Du er",
         "accent": "hårdt belastet",
-        "text": "Formen ligger på {{form}}: trætheden fra de seneste dage overstiger tydeligt din kondition. En beskrivende værdi, ingen dom."
+        "text": "Formen ligger på {{form}}: trætheden fra de seneste dage overstiger tydeligt din kondition. En beskrivende værdi, ingen dom. KYDON-regel, ikke videnskabeligt gennemgået: besked, når formen ligger under −25."
       },
       "progress": {
         "lead": "Dit tempo ved samme puls",
         "accent": "har flyttet sig",
-        "text": "Ved {{lo}} til {{hi}} slag i minuttet er forskellen mellem begyndelsen og det seneste {{delta}} sekunder pr. km."
+        "text": "Ved {{lo}} til {{hi}} slag i minuttet er forskellen mellem begyndelsen og det seneste {{delta}} sekunder pr. km. Om det er mere end dit normale udsving, er ikke undersøgt."
       },
       "steady": {
         "lead": "Du bliver",

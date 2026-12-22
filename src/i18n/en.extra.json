@@ -2733,7 +2733,7 @@
         "evidenced": "Backed by your data",
         "hint": "A hint, not a diagnosis"
       },
-      "findingNote": "A finding describes what stands out most in your data. It replaces neither training nor medical advice.",
+      "findingNote": "A finding describes what stands out most in your data. It replaces neither training nor medical advice. KYDON rule, not scientifically reviewed: KYDON only reports a jump in volume from 30 kilometres a week and an increase of more than 30 %. Below that there is no warning.",
       "period": "Period",
       "sourceNote": "All values are calculated from your imported sessions on this device.",
       "form": {
@@ -2868,27 +2868,27 @@
       "easy_too_hard": {
         "lead": "Your easy runs are",
         "accent": "not easy",
-        "text": "{{above}} of {{total}} easy runs were above zone 2, that is from {{zone3}} beats per minute. What feels easy is often already the middle range."
+        "text": "{{above}} of {{total}} easy runs were above zone 2, that is from {{zone3}} beats per minute. KYDON rule, not scientifically reviewed: KYDON estimates what counts as easy from pace, length and name."
       },
       "volume_jump": {
         "lead": "Your volume",
         "accent": "jumped",
-        "text": "Last week was {{pct}} percent above the average before it: {{km}} km. Many runners notice bigger jumps before the body catches up."
+        "text": "Last week was {{pct}} percent above the average before it: {{km}} km. KYDON rule, not scientifically reviewed: After a jump like this, watch more closely for complaints."
       },
       "hard_too_hard": {
         "lead": "Hard sessions sit",
         "accent": "at threshold",
-        "text": "{{above}} of {{total}} hard sessions reached the threshold heart rate of {{thr}} beats — a lot of stimulus with little recovery between."
+        "text": "{{above}} of {{total}} hard sessions reached the threshold heart rate of {{thr}} beats on average. KYDON rule, not scientifically reviewed: a note from 3 hard sessions in 12 weeks, if at least half of them were that high."
       },
       "overload": {
         "lead": "You are",
         "accent": "heavily loaded",
-        "text": "Form is at {{form}}: fatigue from the last days clearly exceeds your fitness. A descriptive value, not a verdict."
+        "text": "Form is at {{form}}: fatigue from the last days clearly exceeds your fitness. A descriptive value, not a verdict. KYDON rule, not scientifically reviewed: a note when form is below −25."
       },
       "progress": {
         "lead": "Your pace at the same heart rate",
         "accent": "has moved",
-        "text": "At {{lo}} to {{hi}} beats per minute the difference between the start and lately is {{delta}} seconds per km."
+        "text": "At {{lo}} to {{hi}} beats per minute the difference between the start and lately is {{delta}} seconds per km. Whether this is more than your normal variation has not been checked."
       },
       "steady": {
         "lead": "You are",
