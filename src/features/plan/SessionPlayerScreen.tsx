@@ -98,7 +98,7 @@ const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.max(0, Math.cei
 function heldBlock(blocks: StoredTrainingBlock[], active: StoredTrainingBlock | null, unit: ActiveWorkout | null, s: string | null, d: string | null) {
   if (!unit || !s || !d || unit.path !== `/plan/heute?s=${encodeURIComponent(s)}&d=${d}`) return null
   if (active && findOpenOccurrence(active, s, d)) return null
-  for (const b of blocks) {
+  for (const b of [...blocks].reverse()) {
     // Auch ein abgeschlossener: beim Start eines Bibliotheksplans wird der alte beendet.
     if (b.status === 'active') continue
     const held = { ...b, status: 'active' as const }

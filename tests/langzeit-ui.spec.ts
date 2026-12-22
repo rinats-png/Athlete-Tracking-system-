@@ -454,6 +454,35 @@ test.describe('Trainer: die laufende Einheit gehört zu einem Athleten', () => {
     await page.goto(path, { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('setlog-tick-0-0')).toHaveAttribute('aria-pressed', 'true')
   })
+
+  test('abschliessen bucht im zuletzt abgelösten Plan, nicht in einem uralten mit denselben Einheiten', async ({ page }) => {
+    await zweiMitDemselbenPlan(page)
+    await page.goto('/plan/heute', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('setlog-tick-0-0').click()
+    await expect.poll(() => page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).data.sets.length, KEY)).toBe(1)
+    const path = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).path as string, KEY)
+    await page.goto('/verlauf', { waitUntil: 'domcontentloaded' })
+    await page.evaluate(() => {
+      const data = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+      const a = data.athletes.find((x: { id: string }) => x.id === data.activeAthleteId)
+      const alt = a.trainingBlocks.find((b: { status: string }) => b.status === 'active')
+      const uralt = { ...structuredClone(alt), id: 'uralt', status: 'closed', rotation: true }
+      alt.status = 'closed'
+      alt.rotation = true
+      a.trainingBlocks = [uralt, alt, { ...alt, id: 'neu', status: 'active', sessions: alt.sessions.map((s: { id: string }) => ({ ...s, id: `neu-${s.id}` })) }]
+      localStorage.setItem('kydon.data.v1', JSON.stringify(data))
+    })
+    await page.goto(path, { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('player-rpe-7').click()
+    await page.getByTestId('player-done').click()
+    await expect(page.getByTestId('workout-summary')).toBeVisible()
+    const gebucht = () => page.evaluate(() => {
+      const data = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+      const a = data.athletes.find((x: { id: string }) => x.id === data.activeAthleteId)
+      return Object.fromEntries(a.trainingBlocks.map((b: { id: string; completions: unknown[] }) => [b.id === 'uralt' || b.id === 'neu' ? b.id : 'abgeloest', b.completions.length]))
+    })
+    await expect.poll(gebucht).toEqual({ uralt: 0, abgeloest: 1, neu: 0 })
+  })
 })
 
 test.describe('Weit nach Blockende', () => {
