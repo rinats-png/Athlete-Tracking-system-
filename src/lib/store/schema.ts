@@ -20,7 +20,7 @@ import { REFERENCE_LIMITS, REFERENCE_MAX } from '@/domain/referenceRecord'
  *    Testfall, nicht eine Reihe von Feldzuweisungen irgendwo im Ladepfad.
  */
 
-export const CURRENT_SCHEMA_VERSION = 49
+export const CURRENT_SCHEMA_VERSION = 50
 
 // --- Bausteine ---------------------------------------------------------------
 
@@ -364,6 +364,13 @@ const resultSchema = z.object({
    * vor Schema 27 — deren Fassung ist nicht bekannt, nicht «die aktuelle».
    */
   deriveVersion: z.string().max(20).nullish(),
+  /**
+   * Regel und Referenzstand, nach denen beim Speichern eingeordnet wurde
+   * (ab Version 50). Freiwillig: Altbestand hat keinen, und die Bewertung
+   * wird ohnehin beim Lesen neu abgeleitet — der Stempel macht eine geänderte
+   * Einordnung erklärbar.
+   */
+  reference: z.object({ ruleId: z.string().max(600), referenceVersion: z.string().max(20) }).nullish(),
   createdAt: isoDate,
 })
 
@@ -2592,6 +2599,12 @@ export const MIGRATIONS: Migration[] = [
       version: 49,
       athletes: (data.athletes ?? []).map((athlete: any) => ({ ...athlete, calibrations: athlete.calibrations ?? [] })),
     }),
+  },
+  {
+    from: 49,
+    to: 50,
+    describe: 'Referenzstempel am Ergebnis (optional, nichts zu füllen)',
+    run: (data: any) => ({ ...data, version: 50 }),
   },
 ]
 
