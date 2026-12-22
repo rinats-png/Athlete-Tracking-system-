@@ -1127,7 +1127,8 @@
     "retestTitle": "Volver a medir",
     "retestBody": "También puedes entrenar fuera de KYDON y añadir tu resultado más tarde.",
     "errorBars": "Barras en los puntos: error de medición ±{{error}} %",
-    "measurement": "Sobre la medición"
+    "measurement": "Sobre la medición",
+    "errorNone": "Variación de medición aún desconocida"
   },
   "reminders": {
     "eyebrow": "Historial",

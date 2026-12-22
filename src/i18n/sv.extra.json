@@ -1127,7 +1127,8 @@
     "retestTitle": "Mät igen",
     "retestBody": "Du kan också träna utanför KYDON och lägga till resultatet senare.",
     "errorBars": "Staplar vid punkterna: mätfel ±{{error}} %",
-    "measurement": "Om mätningen"
+    "measurement": "Om mätningen",
+    "errorNone": "Mätvariation ännu okänd"
   },
   "reminders": {
     "eyebrow": "Historik",

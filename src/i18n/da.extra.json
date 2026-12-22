@@ -1127,7 +1127,8 @@
     "retestTitle": "Mål igen",
     "retestBody": "Du kan også træne uden for KYDON og tilføje dit resultat senere.",
     "errorBars": "Streger ved punkterne: målefejl ±{{error}} %",
-    "measurement": "Om målingen"
+    "measurement": "Om målingen",
+    "errorNone": "Måleudsving endnu ukendt"
   },
   "reminders": {
     "eyebrow": "Historik",

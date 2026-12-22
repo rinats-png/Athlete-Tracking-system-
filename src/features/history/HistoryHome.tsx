@@ -79,9 +79,6 @@ export function HistoryHome() {
   const onDevice = device ? data.results.filter((r) => sameDevice(r.context?.equipment, device)) : data.results
   const comparable = activeSlug ? comparableResults(data.results, activeSlug, device) : []
 
-  // Nur für die Balken an den Punkten; das Urteil kommt aus `judgeAgainst`.
-  const error = activeSlug ? typicalErrorPercent(data.results, activeSlug, device) : null
-
   if (measured.length === 0) {
     return <EmptyState title={t('historyHome.emptyTitle')} body={t('historyHome.emptyBody')} />
   }
@@ -90,6 +87,8 @@ export function HistoryHome() {
   const last = points[points.length - 1] ?? null
   // Erste gegen letzte Messung im Zeitraum, geurteilt nach der einen Regel aus change.ts.
   const judged = shown.length >= 2 ? judgeAgainst(data.results, shown[shown.length - 1], [shown[0]]) : null
+  // Nur für die Balken an den Punkten; das Urteil kommt aus `judgeAgainst`.
+  const error = activeSlug && judged?.reason !== 'too_few' ? typicalErrorPercent(data.results, activeSlug, device) : null
   const change = judged && test ? formatChange(test.slug, judged, locale) : null
   const improved =
     judged == null ? null : judged.verdict === 'better' ? 'improved' : judged.verdict === 'worse' ? 'declined' : judged.verdict === 'within_noise' ? 'withinNoise' : 'noVerdict'
@@ -154,7 +153,7 @@ export function HistoryHome() {
               )}
               <p className="mt-2 text-[12px] leading-snug text-[var(--k-deep-soft)]">
                 {test && `${test.primaryUnit} · ${t(`testDetail.${test.direction}`)} · `}
-                {error == null ? t('result.errorUnknown') : t('result.errorBars', { error: Math.round(error * 10) / 10 })}
+                {error == null ? t('result.errorNone') : t('result.errorBars', { error: Math.round(error * 10) / 10 })}
               </p>
             </>
           )}

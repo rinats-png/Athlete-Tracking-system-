@@ -103,7 +103,7 @@ export function ResultViews({
               />
               {series.length >= 2 && (
                 <p className="mt-3 text-[12px] leading-snug text-[var(--k-deep-soft)]">
-                  {t(`testDetail.${test.direction}`)} · {change.typicalErrorPercent == null ? t('result.errorUnknown') : t('result.errorBars', { error: Math.round(change.typicalErrorPercent * 10) / 10 })}
+                  {t(`testDetail.${test.direction}`)} · {change.typicalErrorPercent == null ? t('result.errorNone') : t('result.errorBars', { error: Math.round(change.typicalErrorPercent * 10) / 10 })}
                 </p>
               )}
             </div>

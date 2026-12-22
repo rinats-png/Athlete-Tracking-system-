@@ -1127,7 +1127,8 @@
     "retestTitle": "Opnieuw meten",
     "retestBody": "Je kunt ook buiten KYDON trainen en je resultaat later toevoegen.",
     "errorBars": "Balken bij de punten: meetfout ±{{error}} %",
-    "measurement": "Over de meting"
+    "measurement": "Over de meting",
+    "errorNone": "Meetschommeling nog onbekend"
   },
   "reminders": {
     "eyebrow": "Historie",

@@ -1127,7 +1127,8 @@
     "retestTitle": "Measure again",
     "retestBody": "You can also train outside KYDON and add your result later.",
     "errorBars": "Bars on the points: measurement error ±{{error}} %",
-    "measurement": "About this measurement"
+    "measurement": "About this measurement",
+    "errorNone": "Measurement variation not yet known"
   },
   "reminders": {
     "eyebrow": "History",

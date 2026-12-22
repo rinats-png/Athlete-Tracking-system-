@@ -1127,7 +1127,8 @@
     "retestTitle": "Mesurer à nouveau",
     "retestBody": "Tu peux aussi t’entraîner en dehors de KYDON et ajouter ton résultat plus tard.",
     "errorBars": "Barres sur les points : erreur de mesure ±{{error}} %",
-    "measurement": "À propos de la mesure"
+    "measurement": "À propos de la mesure",
+    "errorNone": "Variation de mesure encore inconnue"
   },
   "reminders": {
     "eyebrow": "Historique",

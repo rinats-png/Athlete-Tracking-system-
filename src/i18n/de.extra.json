@@ -1127,7 +1127,8 @@
     "retestTitle": "Erneut messen",
     "retestBody": "Du kannst auch außerhalb von KYDON trainieren und dein Ergebnis später ergänzen.",
     "errorBars": "Balken an den Punkten: Messfehler ±{{error}} %",
-    "measurement": "Zur Messung"
+    "measurement": "Zur Messung",
+    "errorNone": "Messschwankung noch unbekannt"
   },
   "reminders": {
     "eyebrow": "Verlauf",
