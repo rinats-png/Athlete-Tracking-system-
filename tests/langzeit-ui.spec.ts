@@ -400,3 +400,25 @@ test.describe('Trainer: die laufende Einheit gehört zu einem Athleten', () => {
     expect(z.workouts).toHaveLength(0)
   })
 })
+
+test.describe('Weit nach Blockende', () => {
+  test.skip(!PLAN_ON, PLAN_OFF_REASON)
+
+  test('nichts anbieten, was nicht mehr geht: nach der Nachholfrist kein «Heute nachholen»', async ({ page }) => {
+    await page.clock.install({ time: new Date(`${START}T07:00:00+01:00`) })
+    await openGuest(page)
+    await planMitEinerEinheit(page)
+    // Zwei Wochen nach Blockende geht Nachholen noch.
+    await clockTo(page, day(14, 7))
+    await page.goto('/plan/kalender', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('cal-missed')).toBeVisible()
+    // Einen Tag später lehnt das Verschieben ab: dann steht auch kein Knopf mehr da.
+    await clockTo(page, day(15, 1))
+    await page.goto('/plan/kalender', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('cal-summary').or(page.locator('h1')).first()).toBeVisible()
+    await expect(page.getByTestId('cal-missed')).toHaveCount(0)
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await expect(page.locator('h1').first()).toBeVisible()
+    await expect(page.getByTestId('tl-missed')).toHaveCount(0)
+  })
+})

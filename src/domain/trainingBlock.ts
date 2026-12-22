@@ -238,6 +238,15 @@ export function missedOccurrences(block: StoredTrainingBlock, today: string): Oc
 }
 
 /**
+ * Verpasste Termine, die sich noch nachholen lassen: nach Blockende nur bis
+ * {@link MOVE_GRACE_DAYS} Tage — danach lehnt `moveOccurrence` jeden Tag ab,
+ * dann wird auch nichts mehr angeboten.
+ */
+export function catchUpOccurrences(block: StoredTrainingBlock, today: string): Occurrence[] {
+  return dayNum(today) > dayNum(blockEndDay(block)) + MOVE_GRACE_DAYS ? [] : missedOccurrences(block, today)
+}
+
+/**
  * Offene Termine zum Durchführen: heute, verpasste (jüngste zuerst) und die
  * kommenden bis `horizonDays` voraus. Jede lässt sich heute erledigen; der
  * Abschluss zählt für ihren Plantermin (`planDay`), nicht für heute.
