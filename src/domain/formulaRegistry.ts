@@ -104,7 +104,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   {
     metricKey: 'fatigue_index_percent',
     source: 'provisional',
-    formula: '(bester − schlechtester Wert) / bester Wert × 100',
+    formula: '(bester − schlechtester Wert) / bester Wert × 100; Ermüdungszirkel: (erster − letzter Satz) / erster Satz × 100',
     reference: null,
     note: 'Die Rechnung selbst ist in der Sprintliteratur üblich; was als auffälliger Abfall gilt, ist hier gesetzt und braucht Referenzwerte je Sportart.',
   },

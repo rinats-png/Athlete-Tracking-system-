@@ -171,4 +171,6 @@ export function buildMetric<T = number>(
 // 2026.12.1 (R11.4): Shuttle-Run nach Léger 1988 (Geschwindigkeit, Alter ab
 // 18 fest, ohne Alter kein Wert), Cooper unter 505 m kein Wert, Sinclair nur
 // für Tests, die ihn ausweisen.
-export const DERIVE_VERSION = '2026.12.1'
+// 2026.12.2: Ermüdungszirkel 4 × 30 s erster gegen letzten Satz (vorher bester
+// gegen schwächsten); ältere Ergebnisse behalten ihre gespeicherte Zahl.
+export const DERIVE_VERSION = '2026.12.2'
