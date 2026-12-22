@@ -2042,7 +2042,7 @@
       "largestShare": "Mayor proporción del tiempo: {{station}} — una descripción, aún no un hallazgo.",
       "share": "{{pct}} % del tiempo total",
       "vsMedian": "tu mediana {{median}}, {{delta}} %",
-      "method": "La caída en carrera compara las carreras 7–8 con las carreras 1–2. Solo se comparan simulaciones con las mismas condiciones. Regla de KYDON, sin revisión científica: Hay veredicto a partir de seis simulaciones y solo si las dos más recientes se desvían hacia el mismo lado de la mediana de las anteriores (sin esas dos). La desviación debe ser mayor que tu variación habitual y, en las estaciones, de al menos un 3 %."
+      "method": "La caída en carrera compara las carreras 7–8 con las carreras 1–2. Solo se comparan simulaciones con las mismas condiciones. Regla de KYDON, sin revisión científica: Hay veredicto a partir de seis simulaciones en días distintos y solo si las dos más recientes se desvían hacia el mismo lado de la mediana de las anteriores (sin esas dos). La desviación debe ser mayor que tu variación habitual y, en las estaciones, de al menos un 3 %."
     },
     "combat": {
       "title": "Asaltos de deportes de combate",
@@ -2050,7 +2050,7 @@
       "decay": "Último frente al primer asalto: −{{pct}} % · {{date}}",
       "decayUp": "Último frente al primer asalto: +{{pct}} % · {{date}}",
       "aria": "Acciones por asalto en barras",
-      "method": "Regla de KYDON, sin revisión científica: La caída por asaltos compara el último asalto con el primero, a partir de tres asaltos. Hay veredicto a partir de seis mediciones con las mismas condiciones y solo si las dos más recientes se desvían hacia el mismo lado más que tu variación habitual."
+      "method": "Regla de KYDON, sin revisión científica: La caída por asaltos compara el último asalto con el primero, a partir de tres asaltos. Hay veredicto a partir de seis mediciones en días distintos con las mismas condiciones y solo si las dos más recientes se desvían hacia el mismo lado más que tu variación habitual."
     }
   },
   "fueling": {
