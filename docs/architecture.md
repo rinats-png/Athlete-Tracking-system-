@@ -120,7 +120,9 @@ Abhängigkeitsrichtung: `features → domain, data, lib, components`;
 - **Weitere Schlüssel:** `kydon.sync.v1` (Sync-Zustand), `kydon.sync.base.v1`
   (letzter gemeinsamer Stand je Datensatz und offene Konflikte), `kydon.sync.user`
   (welchem Konto der Bestand gehört), `kydon.sync.epoch` (Räumungsstand, §5),
-  `kydon.unsent.v1` (Verzeichnis der Sicherungen mit Ungesendetem), `kydon.theme`,
+  `kydon.unsent.v1` (Verzeichnis der Sicherungen mit Ungesendetem),
+  `kydon.workout.active.v1` (laufende Einheit; mit `:<Konto>` die eines Kontos,
+  dessen Bestand gerade nicht hier liegt), `kydon.theme`,
   `kydon.locale`, `kydon.coachStatus.v1` (letzter Zählstand), `kydon.billing.mode`.
   Alte `baseline.*`-Schlüssel werden beim Start umbenannt (`migrateStorage.ts`).
 
@@ -159,6 +161,13 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   nach dem Abmelden. Ein anderes Konto übernimmt, entscheidet und löscht hier
   nichts still. Die Zweitschrift trägt dieselben Angaben; ohne bekannten
   Besitzer wird sie als Sicherung beiseitegelegt (`setAside` in `unsent.ts`).
+- **Fremder Bestand** (`store/foreignStore.ts`): Gehört der Bestand einem anderen
+  Konto als dem angemeldeten, lässt er sich ansehen, aber nicht ändern.
+  `commitStore` ist die eine Stelle, die das durchsetzt. Der Hinweis steht über
+  jedem Bildschirm, also vor der Messung. Eine trotzdem gemachte Eingabe geht
+  nicht verloren: sie liegt als Sicherung für das Konto da, unter dem der Reiter
+  geöffnet wurde (`foreignKeep.ts`). «Eigenen Bestand beginnen» sichert zuerst
+  den fremden Bestand für sein Konto und gibt danach den Speicher frei.
 - **Bindung:** Ein Lauf gilt für Konto, Pool und Räumungsstand
   (`kydon.sync.epoch`), mit denen er begann, und prüft sie vor jedem
   Vergleichen, Speichern und Schreiben. Der Räumungsstand wechselt, sobald der

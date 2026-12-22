@@ -646,6 +646,26 @@ test.describe('Der Browser hat den Gerätespeicher geräumt', () => {
     expect(file.owner, 'kein erfundener Besitzer').toBeUndefined()
   })
 
+  test('danach die Demo: der eigene Bestand kommt zurück, und die Zweitschrift behält ihn', async ({ browser }) => {
+    const { page } = await device(browser, new FakeServer(), twoAthletes())
+    await syncRun(page)
+    await changeHere(page, (a) => ({ workouts: [...a.workouts, workout('w3', 'Nur hier')] }))
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect.poll(async () => JSON.stringify(await readBackup(page)), { timeout: 20_000 }).toContain('Nur hier')
+    await evict(page)
+    await setKeys(page, { 'kydon.mode': 'demo' })
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByRole('navigation').first()).toBeVisible({ timeout: 30_000 })
+    await expect.poll(async () => JSON.stringify(await storeOf(page))).toContain('Nur hier')
+    // Zurück im eigenen Bestand ersetzt nichts mehr die Zweitschrift durch Beispieldaten.
+    await setKeys(page, { 'kydon.mode': 'own' })
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await page.waitForTimeout(3_000)
+    const kept = JSON.stringify(await readBackup(page))
+    expect(kept).toContain('Nur hier')
+    expect(kept).not.toContain('demo-athlete')
+  })
+
   test('nach dem Abgleich kennt die Zweitschrift ihren Besitzer, auch wenn sich danach nichts mehr ändert', async ({ browser }) => {
     const server = new FakeServer()
     server.pools = ownPools()

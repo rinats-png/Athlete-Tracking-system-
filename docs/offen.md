@@ -7,6 +7,17 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 22. Dezember 2026
 
+## Stand 22.12., abends — Mehrere Konten an einem Gerät (Zweig `cloud/p0-gesamt`)
+
+Behoben nach der zweiten Gegenprüfung: Einwilligung und Widerruf gehören dem Konto, das sie gewählt hat; ein Widerruf gilt erst als geräumt, wenn der Vermerk ihn getroffen hat; ein unbekannter gemeinsamer Stand wird nicht mehr als halber gespeichert; Sicherungen verdrängen einander nicht; Beispieldaten ersetzen weder einen Bestand mit Zielen, Schwellen oder Höchstalter noch nach einer Räumung die Zweitschrift. In einen fremden Bestand schreibt niemand mehr (`docs/architecture.md` §5). Fälle: `tests/sync-einwilligung.spec.ts`, `tests/sync-bestand.spec.ts`, `tests/sync-abmelden.spec.ts`. Nur gegen den nachgestellten Server geprüft: **keine Abnahme**.
+
+| Was | Wartet auf |
+|---|---|
+| Kontowechsel am selben Gerät, Einwilligung je Konto und Räumvermerk am echten Stack nachprüfen | Echtprüfung |
+| Kommt das erste Konto zurück, liegt sein beiseitegelegter Bestand als Sicherung im Profil (als Datei speichern, importieren). Soll er sich stattdessen von selbst zurücklegen? | Betreiber |
+| «Alle Daten löschen» entfernt auch die Sicherungen anderer Konten auf diesem Gerät. «Abmelden und Gerät leeren» entfernt zudem einen Widerruf, den der Server noch nicht hat. Vorher warnen? | Betreiber |
+| Nach dem Leeren eines Geräts läuft der erste Abgleich erst nach dem Einstieg an. Ein Widerruf, dessen Räumen dabei abbrach, bleibt so lange im Konto offen | Entwicklung (nach der Echtprüfung) |
+
 ## Stand 22.12. — Abgleich: Bestand und Widerruf (Zweig `cloud/p0-bestand`)
 
 Behoben aus `docs/sprint/GEGENPRUEFUNG-ABGLEICH.md`: Nr. 3, 4, 7, 8, 9, 11 und die Adresslänge bei vielen Athleten (Echtprüfung 20c, 20d). Nur gegen den nachgestellten Server geprüft: **keine Abnahme**.
@@ -69,7 +80,7 @@ Geprüft an `c53d72e` mit nachgestelltem Server. F1 bis F4 sowie Nr. 1, 2, 5, 6 
 | Was | Wartet auf |
 |---|---|
 | Szenarien 21, 21b und 22 gegen echtes Supabase wiederholen | Prüfung |
-| Meldet sich ein anderes Konto an, bleibt der fremde Bestand sichtbar und wird nicht abgeglichen; was dort eingetragen wird, geht später in das Konto des Besitzers. Sperren oder so lassen? | Betreiber |
+| Meldet sich ein anderes Konto an, bleibt der fremde Bestand sichtbar; abgeglichen oder verändert wird er nicht mehr. Ganz sperren oder sichtbar lassen? | Betreiber |
 | Restfall von F1: Wer sich noch mit einer älteren Fassung abgemeldet hat und seither aus dem Team entfernt wurde, bekommt den Teambestand beim nächsten Abgleich weiterhin ins eigene Konto. Das Gerät weiss es nicht mehr, und der Fall sieht aus wie ein gewöhnliches Einzelkonto. Ist das Mitglied noch im Team, bleibt alles als Sicherung und geht nirgendwohin | Betreiber: hinnehmen, oder nach dem Update einmal nachfragen? |
 | Zweitschrift ohne bekannten Besitzer: sie liegt nach einer Räumung als Sicherung bereit («nicht bekannt, zu welchem Konto») und ist dort für das angemeldete Konto sichtbar, auch wenn sie von jemand anderem stammt. So lassen? | Betreiber |
 | Über 5000 noch nicht übertragene Löschungen je Athlet fallen die ältesten heraus (Grenze des Schemas) | nichts |

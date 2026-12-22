@@ -536,6 +536,8 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
    * gerendert ist.
    */
   const storeRef = useRef<StoredData>(store)
+  /** Der Stand beim Start; in der Demo die eben angelegten Beispieldaten. */
+  const [start] = useState(store)
   const { foreign, foreignNow, refused, refuse, refusing } = useForeignStore(mode)
   const [recoveredAt, setRecoveredAt] = useState<string | null>(null)
   /** Der Speichertext, auf dem `storeRef` steht. Weicht er ab, hat ein anderer Tab geschrieben. */
@@ -598,11 +600,14 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
    * wurde, darf die Zweitschrift einspringen. Sonst überschriebe eine alte
    * Sicherung einen frischen Bestand — genau der Datenverlust, den sie
    * verhindern soll.
+   *
+   * AUCH IN DER DEMO: nach einer Räumung hält sie das Gerät für leer und legt
+   * Beispieldaten an. Zurück im eigenen Bestand ersetzten die sonst die
+   * Zweitschrift — und damit alles, was nur dort noch stand.
    */
   const recovering = useRef<Promise<void>>(Promise.resolve())
   useEffect(() => {
-    if (mode === 'demo') return
-    if (initial.unavailable) return
+    if (initial.unavailable || (mode === 'demo' && !initial.absent)) return
     // Lag ein Eintrag vor, ist er die Wahrheit — auch ein leerer. Sonst
     // überschriebe eine alte Sicherung einen absichtlich geleerten Bestand.
     // AUSNAHME: die Marke sagt, dass der localStorage zuletzt nicht mehr
@@ -619,7 +624,10 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         return
       }
       // In der Zwischenzeit wurde schon geschrieben: dann gilt das Neue.
-      if (storeRef.current !== initial.data) return
+      if (storeRef.current !== start) {
+        if (mode === 'demo') void setAside(recovery)
+        return
+      }
       // Mit der Räumung ging auch die Marke, wem dieser Bestand gehört. Ohne
       // sie bekäme ihn das nächste Konto, das sich hier anmeldet. Kennt ihn auch
       // die Zweitschrift nicht (vor dem 22.12.2026), wird nicht geraten.
