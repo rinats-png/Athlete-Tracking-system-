@@ -1,6 +1,6 @@
 import { getTest } from '@/data/testCatalog'
 import { MIN_TREND_POINTS } from '@/domain/analytics'
-import { comparableResults, ownScatter } from '@/domain/change'
+import { comparableResults, MIN_POINTS_FOR_ERROR, readingStep } from '@/domain/change'
 import { studentT975 } from '@/domain/studentT'
 import type { StoredResult } from '@/lib/store/localStore'
 
@@ -26,6 +26,12 @@ import type { StoredResult } from '@/lib/store/localStore'
  * «innerhalb dieses Bandes lässt sich der Wert am Stichtag von heute aus
  * nicht enger eingrenzen».
  *
+ * KEIN WERT OHNE BAND: unter MIN_PROJECTION_POINTS Messungen gibt es keine
+ * Zahl. Und s ist nie kleiner als das Ablese-Rauschen (Schritt / √12): vier
+ * gleiche ganze Zahlen heissen nicht, dass nichts schwankt, sondern dass die
+ * Schwankung unter dem Schritt liegt — ein Band der Breite null wäre eine
+ * Genauigkeit, die die Messung nicht hat.
+ *
  * WAS HIER NICHT PASSIERT: keine Hochrechnung über den doppelten Zeitraum
  * hinaus, den die Messungen abdecken, und nie über ein Jahr — eine Gerade
  * durch drei Frühjahrsmessungen sagt nichts über den Herbst. Die Vorhersage
@@ -36,7 +42,7 @@ import type { StoredResult } from '@/lib/store/localStore'
 export type ProjectionVerdict =
   /** Genug Messungen, Stichtag in Reichweite. */
   | 'projected'
-  /** Weniger als MIN_TREND_POINTS Messungen. */
+  /** Weniger als MIN_PROJECTION_POINTS Messungen. */
   | 'too_few'
   /** Stichtag weiter weg als die Messungen tragen. */
   | 'too_far'
@@ -50,8 +56,10 @@ export interface FormProjection {
   verdict: ProjectionVerdict
   /** Der abgelesene Wert am Stichtag, in der Einheit des Tests. */
   projected: number | null
-  /** Unter- und Obergrenze (95 %) für die Messung am Stichtag. Null, solange die eigene Streuung unbekannt ist. */
+  /** Unter- und Obergrenze (95 %) für die Messung am Stichtag. Vorhanden, sobald `projected` vorhanden ist. */
   band: [number, number] | null
+  /** Nachkommastellen, die Ablesung und Messreihe tragen; mehr zu zeigen wäre Scheingenauigkeit. */
+  decimals: number
   /** Letzter gemessener Wert. */
   latest: number | null
   latestPerformedAt: string | null
@@ -69,6 +77,52 @@ export interface FormProjection {
 export const MAX_HORIZON_FACTOR = 2
 /** Absolute Obergrenze des Horizonts in Tagen. */
 export const MAX_HORIZON_DAYS = 365
+/** Ab so vielen Messungen wird hochgerechnet — vorher ist die eigene Streuung unbekannt (Regel 7). */
+export const MIN_PROJECTION_POINTS = MIN_POINTS_FOR_ERROR
+
+const decimalsOf = (x: number, max: number): number => {
+  for (let d = 0; d < max; d++) if (Math.abs(x - Number(x.toFixed(d))) < 1e-9) return d
+  return max
+}
+
+/**
+ * Ableseschritt und Nachkommastellen einer Reihe. Der Schritt aus dem Katalog
+ * ist der Eingabeschritt, keine geprüfte Ablesegenauigkeit: er gilt nur, wenn
+ * alle Werte auf seinem Raster liegen. Sonst (und bei gerechneten Kennzahlen
+ * ohne Schritt) zählt die Feinheit der Werte selbst.
+ */
+function resolution(testSlug: string, values: number[]): { step: number; decimals: number } {
+  const known = readingStep(testSlug)
+  const seen = Math.max(0, ...values.map((v) => decimalsOf(v, 3)))
+  if (known == null) {
+    const decimals = Math.min(seen, 1)
+    return { step: 10 ** -decimals, decimals }
+  }
+  const onGrid = values.every((v) => Math.abs(v / known - Math.round(v / known)) < 1e-6)
+  return { step: onGrid ? known : Math.min(known, 10 ** -seen), decimals: Math.max(decimalsOf(known, 3), Math.min(seen, 1)) }
+}
+
+/** Das Band auf die gezeigten Stellen, immer nach aussen gerundet — nie enger als das Band. */
+export function outwardBand([low, high]: [number, number], decimals: number): [number, number] {
+  const f = 10 ** decimals
+  return [Math.floor(low * f + 1e-6) / f, Math.ceil(high * f - 1e-6) / f]
+}
+
+/**
+ * Wo Band, Mitte und Ziel auf einem Balken liegen (0…1). Solange nichts unter
+ * null liegt, beginnt der Balken bei null: so sieht ein breites Band breit aus
+ * und ein schmales schmal, statt jedes auf dieselbe Länge gezogen zu werden.
+ */
+export function bandScale(band: [number, number], projected: number, goal: number | null): { low: number; high: number; mid: number; goal: number | null } {
+  const all = [...band, ...(goal == null ? [] : [goal])]
+  const max = Math.max(...all)
+  const min = Math.min(...all)
+  const pad = (max - min) * 0.1 || 1
+  const from = min >= 0 ? 0 : min - pad
+  const to = max + (min >= 0 ? max * 0.1 || 1 : pad)
+  const at = (v: number) => Math.max(0, Math.min(1, (v - from) / (to - from)))
+  return { low: at(band[0]), high: at(band[1]), mid: at(projected), goal: goal == null ? null : at(goal) }
+}
 
 const empty = (
   testSlug: string,
@@ -85,6 +139,7 @@ const empty = (
   points,
   spanDays: 0,
   daysAhead: 0,
+  decimals: 0,
   rSquared: null,
   goal: null,
   goalOutlook: null,
@@ -129,6 +184,9 @@ export function projectForm(
     return empty(testSlug, 'too_far', points, { ...base, spanDays })
   }
 
+  // Erst hier: «vergangen» und «zu weit» gelten schon ab drei Messungen.
+  if (points < MIN_PROJECTION_POINTS) return empty(testSlug, 'too_few', points, { ...base, spanDays })
+
   const n = days.length
   const meanX = days.reduce((a, b) => a + b, 0) / n
   const meanY = values.reduce((a, b) => a + b, 0) / n
@@ -145,26 +203,25 @@ export function projectForm(
   const rSquared = syy === 0 ? 1 : Math.max(0, Math.min(1, (sxy * sxy) / (sxx * syy)))
 
   const residualVariance = values.reduce((sum, y, i) => sum + (y - intercept - slope * days[i]) ** 2, 0) / (n - 2)
-  const half = studentT975(n - 2) * Math.sqrt(residualVariance * (1 + 1 / n + (xTarget - meanX) ** 2 / sxx))
+  const { step, decimals } = resolution(testSlug, values)
+  const variance = Math.max(residualVariance, step ** 2 / 12)
+  const half = studentT975(n - 2) * Math.sqrt(variance * (1 + 1 / n + (xTarget - meanX) ** 2 / sxx))
   // Wiederholungen, Zeiten oder Lasten unter null gibt es nicht — ein breites Band endet dort.
   const field = test.fields.find((f) => f.key === test.primaryMetric)
   const floor = atTarget >= 0 && field?.min != null && field.min >= 0 ? 0 : -Infinity
-  const band: [number, number] | null =
-    ownScatter(values) == null ? null : [Math.round(Math.max(floor, atTarget - half) * 100) / 100, Math.round((atTarget + half) * 100) / 100]
+  const places = 10 ** Math.max(2, decimals)
+  const band: [number, number] = [Math.round(Math.max(floor, atTarget - half) * places) / places, Math.round((atTarget + half) * places) / places]
 
   let goalOutlook: GoalOutlook | null = null
   if (goal != null && Number.isFinite(goal)) {
     const lower = test.direction === 'lower_is_better'
-    if (band) {
-      // Erst wenn das ganze Band auf einer Seite des Ziels liegt, ist die
-      // Aussage belastbar; sonst bleibt sie offen — und sagt das auch.
-      const [lo, hi] = band
-      if (lower ? hi <= goal : lo >= goal) goalOutlook = 'reaches'
-      else if (lower ? lo > goal : hi < goal) goalOutlook = 'misses'
-      else goalOutlook = 'unclear'
-    } else {
-      goalOutlook = 'unclear'
-    }
+    // Erst wenn das ganze Band auf einer Seite des Ziels liegt, ist die
+    // Aussage belastbar; sonst bleibt sie offen — und sagt das auch.
+    // Massgeblich ist das Band, wie es dasteht.
+    const [lo, hi] = outwardBand(band, decimals)
+    if (lower ? hi <= goal : lo >= goal) goalOutlook = 'reaches'
+    else if (lower ? lo > goal : hi < goal) goalOutlook = 'misses'
+    else goalOutlook = 'unclear'
   }
 
   return {
@@ -172,6 +229,7 @@ export function projectForm(
     verdict: 'projected',
     projected,
     band,
+    decimals,
     latest: latest!.score,
     latestPerformedAt: latest!.performedAt,
     points,
@@ -185,7 +243,10 @@ export function projectForm(
 
 /**
  * Die Tests, für die sich zum Stichtag überhaupt etwas ablesen lässt —
- * zuerst die, deren Gerade die Punkte am besten beschreibt.
+ * zuerst die mit den meisten Messungen, dann längster Zeitraum, dann jüngste
+ * Messung. Die Reihenfolge darf NICHT davon abhängen, wie gut die Gerade
+ * passt: wer die engsten Reste auswählt, wählt die zufällig zu schmalen
+ * Bänder, und sie halten ihre 95 % nicht mehr.
  */
 export function projectableTests(
   results: StoredResult[],
@@ -197,5 +258,11 @@ export function projectableTests(
   return slugs
     .map((slug) => projectForm(results, slug, targetDay, goals[slug], asOf))
     .filter((p) => p.verdict === 'projected')
-    .sort((a, b) => (b.rSquared ?? 0) - (a.rSquared ?? 0) || b.points - a.points)
+    .sort(
+      (a, b) =>
+        b.points - a.points ||
+        b.spanDays - a.spanDays ||
+        (b.latestPerformedAt ?? '').localeCompare(a.latestPerformedAt ?? '') ||
+        a.testSlug.localeCompare(b.testSlug),
+    )
 }

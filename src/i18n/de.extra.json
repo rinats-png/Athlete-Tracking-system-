@@ -1019,6 +1019,8 @@
     },
     "trendInsufficientHint": "Ab drei Messungen wird eine Ausgleichsgerade gerechnet. Zwei Punkte ergeben immer eine perfekte Gerade — ein Trend ist das nicht.",
     "trendUnclearHint": "Für ein Urteil braucht es mindestens fünf Messungen an verschiedenen Tagen. Bis dahin steht hier nur eine vorläufige Richtung.",
+    "sinceBaseline": "Seit Beginn",
+    "sinceBaselineHint": "Die erste gegen die neueste vergleichbare Messung je Test.",
     "trendBasis": "{{points}} Messungen, {{days}} Tage, R² {{r2}}",
     "compareAssessments": "Zwei Termine vergleichen",
     "compareHint": "Nur abgeschlossene Termine. Tests, die nur in einem der beiden vorkommen, werden gekennzeichnet statt weggelassen.",

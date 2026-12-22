@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { statedMethod } from '@/domain/protocolMatch'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -579,7 +580,7 @@ function ProtocolLine({ result, documented }: { result: StoredResult; documented
   const parts = [
     t('protocol.version', { version: protocol.version }),
     // Wo das Verfahren zählt, steht es als eigene Zeile da — auch wenn es fehlt.
-    protocol.method && !asksMethod ? t(`protocol.methods.${protocol.method}`) : null,
+    !asksMethod && statedMethod(result) ? t(`protocol.methods.${statedMethod(result)}`) : null,
     protocol.tester ? `${t('protocol.tester')}: ${protocol.tester}` : null,
   ].filter(Boolean)
   return (

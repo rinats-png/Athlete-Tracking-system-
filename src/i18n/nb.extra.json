@@ -1019,6 +1019,8 @@
     },
     "trendInsufficientHint": "En regresjonslinje beregnes fra tre målinger. To punkter gir alltid en perfekt linje — det er ingen trend.",
     "trendUnclearHint": "En vurdering krever minst fem målinger på ulike dager. Fram til da vises bare en foreløpig retning.",
+    "sinceBaseline": "Siden starten",
+    "sinceBaselineHint": "Den første sammenlignbare målingen av hver test mot den nyeste.",
     "trendBasis": "{{points}} målinger, {{days}} dager, R² {{r2}}",
     "compareAssessments": "Sammenlign to økter",
     "compareHint": "Bare fullførte økter. Tester som finnes i bare én av de to, markeres i stedet for å utelates.",
