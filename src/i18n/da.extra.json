@@ -529,7 +529,9 @@
     "soloTitle": "Gruppetesten hører til trænertilstand",
     "soloBody": "I trænertilstand administrerer du flere atleter og kan teste dem ved én station efter tur.",
     "toKiosk": "Registrér i kioskfunktion",
-    "otherMethod": "Anden eller manglende målemetode, ikke medregnet"
+    "otherMethod": "Anden eller manglende målemetode, ikke medregnet",
+    "openFields_one": "Obligatoriske felter, der mangler: {{count}}",
+    "openFields_other": "Obligatoriske felter, der mangler: {{count}}"
   },
   "coachDash": {
     "title": "Trænerområde",

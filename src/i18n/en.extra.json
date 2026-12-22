@@ -529,7 +529,9 @@
     "soloTitle": "The group test belongs to coach mode",
     "soloBody": "In coach mode you manage several athletes and can test them at one station in turn.",
     "toKiosk": "Record in kiosk mode",
-    "otherMethod": "Other or missing measurement method, not included"
+    "otherMethod": "Other or missing measurement method, not included",
+    "openFields_one": "Required fields still open: {{count}}",
+    "openFields_other": "Required fields still open: {{count}}"
   },
   "coachDash": {
     "title": "Coach area",
