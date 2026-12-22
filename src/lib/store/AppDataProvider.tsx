@@ -145,6 +145,7 @@ export interface AppDataValue {
    * unter dem laufenden Ablauf weg.
    */
   addAthlete: (name: string, options?: { activate?: boolean }) => string
+  addAthletes: (names: string[]) => number
   renameAthlete: (id: string, name: string) => void
   /**
    * Beobachtungswerte des aktiven Athleten. Sie tragen KEINEN Score und
@@ -416,6 +417,15 @@ function originKindOf(blocks: StoredTrainingBlock[], origin: WorkoutOrigin | und
   const id = origin?.kind === 'plan' ? new URLSearchParams(origin.path.split('?')[1]).get('s') : null
   const planned = id ? blocks.flatMap((b) => b.sessions).find((s) => s.id === id) : undefined
   return planned ? diaryKindOf(planned.primaryIntent) : 'strength'
+}
+
+/**
+ * Ein vom Trainer angelegter Kunde gilt als eingerichtet: seine Angaben kommen
+ * aus dem Profil, nicht aus dem Einstieg.
+ */
+function coachedAthlete(name: string) {
+  const base = emptyAthlete(newId())
+  return { ...base, name: name.trim().slice(0, 120), profile: { ...base.profile, onboardingCompletedAt: new Date().toISOString() } }
 }
 
 const AppDataContext = createContext<AppDataValue | null>(null)
@@ -812,14 +822,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         // gerenderte: zwei Athleten kurz hintereinander angelegt, und der
         // erste wäre sonst wieder weg.
         const source = latest()
-        const base = emptyAthlete(newId())
-        // Ein vom Trainer angelegter Kunde gilt als eingerichtet: seine
-        // Angaben kommen aus dem Profil, nicht aus dem Einstieg.
-        const athlete = {
-          ...base,
-          name: name.trim().slice(0, 120),
-          profile: { ...base.profile, onboardingCompletedAt: new Date().toISOString() },
-        }
+        const athlete = coachedAthlete(name)
         // Ein neu angelegter Athlet wird sofort der aktive: alles andere wäre
         // ein zusätzlicher Klick für den einzigen sinnvollen nächsten Schritt.
         commitStore({
@@ -828,6 +831,13 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           activeAthleteId: activate ? athlete.id : source.activeAthleteId,
         })
         return athlete.id
+      },
+      // Mehrfachaufnahme: EIN Schreibvorgang, der aktive Athlet bleibt.
+      addAthletes: (names) => {
+        if (names.length === 0) return 0
+        const source = latest()
+        commitStore({ ...source, athletes: [...source.athletes, ...names.map(coachedAthlete)] })
+        return names.length
       },
       renameAthlete: (id, name) =>
         commitStore({

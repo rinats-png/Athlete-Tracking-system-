@@ -149,6 +149,15 @@ export function athleteRows(
     })
 }
 
+/** Höchstzahl je Mehrfachaufnahme — so viele, wie ein Testtag fasst. */
+export const MAX_BULK_NAMES = 250
+
+/** Ein Name je Zeile; Leerzeilen zählen nicht, was über die Grenze geht, wird gemeldet. */
+export function parseNameList(text: string): { names: string[]; dropped: number } {
+  const all = text.split(/\r?\n/).map((line) => line.trim().slice(0, 120).trim()).filter(Boolean)
+  return { names: all.slice(0, MAX_BULK_NAMES), dropped: Math.max(0, all.length - MAX_BULK_NAMES) }
+}
+
 export interface CoachSummary {
   athletes: number
   assessmentsThisMonth: number
