@@ -93,7 +93,6 @@ test.describe('A11 Fachlogik', () => {
   })
 
   test('A11-5: ein Text, der selbst mit Apostroph und Formelzeichen beginnt, kommt unverändert zurück', () => {
-    test.fail(true, 'Mangel A11-5: «\'=schon» wird beim Wiedereinlesen zu «=schon»')
     expect(verlust(["'=schon", "'+49 30", "'-5 °C", "'@Name"])).toEqual([])
   })
 
