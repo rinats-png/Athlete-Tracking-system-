@@ -39,8 +39,10 @@ test('ersetzt wird nur dieselbe Einheit, eins zu eins', () => {
   // Ohne Uhrzeit beginnen alle um Mitternacht: eine dritte Einheit verdrängt keine.
   const zwei = day(['morgens;5,0;00:30:00', 'abends;8,0;00:45:00'])
   expect(replacedActivities(zwei, day(['mittags;3,0;00:20:00']))).toEqual([])
-  // Gleiche Einheit mit anderer Zahl: genau sie.
-  expect(replacedActivities(zwei, day(['abends;8,5;00:45:00'])).map((a) => a.name)).toEqual(['abends'])
+  // Gleiche Einheit, Trennzeichen anders gelesen (Faktor 1000): genau sie.
+  expect(replacedActivities(zwei, day(['abends;0,008;00:45:00'])).map((a) => a.name)).toEqual(['abends'])
+  // Eine andere Strecke ist eine andere Einheit, auch bei gleichem Titel und gleicher Dauer.
+  expect(replacedActivities(zwei, day(['abends;3,0;00:45:00']))).toEqual([])
   // Zwei gleiche alte: nicht eindeutig, nichts.
   expect(replacedActivities([...day(['x;5,0;00:30:00']), ...day(['x;6,0;00:30:00'])], day(['x;7,0;00:30:00']))).toEqual([])
   // Was wieder in der Datei steht, bleibt.
@@ -53,6 +55,25 @@ const stored = (page: import('@playwright/test').Page) =>
   )
 const upload = (page: import('@playwright/test').Page, text: string) =>
   page.getByTestId('runs-file').setInputFiles({ name: 'a.csv', mimeType: 'text/csv', buffer: Buffer.from(text, 'utf-8') })
+
+test('Athletenwechsel verwirft Vorschau und Löschbestätigung', async ({ page }) => {
+  await openDemo(page)
+  await page.evaluate(() => {
+    const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    const next = { ...store.athletes[0], id: 'berta', name: 'Berta Zweite', profile: { ...store.athletes[0].profile, name: 'Berta Zweite' }, activities: [] }
+    localStorage.setItem('kydon.data.v1', JSON.stringify({ ...store, role: 'coach', athletes: [...store.athletes, next] }))
+  })
+  await page.goto('/analyse/laeufe', { waitUntil: 'domcontentloaded' })
+  await upload(page, csv(['5,0']))
+  await page.getByTestId('runs-apply').click()
+  await page.getByRole('button', { name: 'Importierte Einheiten löschen' }).click()
+  await upload(page, csv(['6,0']))
+  await expect(page.getByTestId('runs-preview')).toBeVisible()
+  await page.locator('header button[aria-haspopup=listbox]').click()
+  await page.getByRole('option', { name: /Berta Zweite/ }).click()
+  await expect(page.getByTestId('runs-preview')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Ja, alle löschen' })).toHaveCount(0)
+})
 
 test('Vorschau fragt bei Mehrdeutigkeit, warnt und ersetzt falsch gelesene Einheiten', async ({ page }) => {
   await openDemo(page)

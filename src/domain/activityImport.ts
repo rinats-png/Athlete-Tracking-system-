@@ -250,9 +250,16 @@ export function isImplausible(a: Pick<ParsedActivity, 'sport' | 'distanceM' | 'm
  */
 const rereadKey = (a: ParsedActivity) => [a.source, a.startedAt, a.sport, a.name, a.movingS, a.elapsedS].join('|')
 
+const reread = (a: ParsedActivity, b: ParsedActivity) => {
+  if (a.distanceM == null || b.distanceM == null) return false
+  const [small, big] = [a.distanceM, b.distanceM].sort((x, y) => x - y)
+  return small > 0 && Math.abs(big / 1000 - small) <= 1
+}
+
 /**
- * Gespeicherte Einheiten, die eine neu gelesene ersetzt. Nur eindeutig eins
- * zu eins, und nie eine, die selbst wieder in der Datei steht — sonst bleibt
+ * Gespeicherte Einheiten, die eine neu gelesene ersetzt. Nur wenn sich die
+ * Strecke wie ein anders gelesenes Trennzeichen unterscheidet (Faktor 1000),
+ * nur eindeutig eins zu eins, und nie eine, die selbst wieder in der Datei steht — sonst bleibt
  * alles stehen.
  */
 export function replacedActivities<T extends ParsedActivity>(stored: T[], incoming: ParsedActivity[]): T[] {
@@ -264,7 +271,7 @@ export function replacedActivities<T extends ParsedActivity>(stored: T[], incomi
     return out
   }
   const fresh = group(incoming.filter((a) => !storedIds.has(a.id)))
-  return [...group(stored.filter((a) => !incomingIds.has(a.id)))].flatMap(([key, old]) => (old.length === 1 && fresh.get(key)?.length === 1 ? old : []))
+  return [...group(stored.filter((a) => !incomingIds.has(a.id)))].flatMap(([key, old]) => (old.length === 1 && fresh.get(key)?.length === 1 && reread(old[0], fresh.get(key)![0]) ? old : []))
 }
 
 /**
