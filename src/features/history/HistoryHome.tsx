@@ -8,8 +8,7 @@ import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { TrendChart } from '@/components/charts/TrendChart'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
-import { Thumb } from '@/components/ui/PhotoCard'
-import { testThumbImage } from '@/data/testImages'
+import { ChangePill } from '@/components/charts/ChangePill'
 import { ExcludedNote } from '@/features/shared/ExcludedNote'
 import { useLocale } from '@/features/shared/useLocale'
 import { PlanRetest } from './PlanRetest'
@@ -103,78 +102,73 @@ export function HistoryHome() {
     <>
       <ScreenHeader eyebrow={t('historyHome.eyebrow')} title={t('historyHome.title')} intro={t('historyHome.intro')} />
 
-      {/* Die gemessenen Tests als Bildreihe: antippen wählt die Kurve. */}
       {measured.length > 1 && (
-        <div className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label={t('historyHome.chooseTest')} data-testid="history-thumbs">
-          {measured.slice(0, 12).map((m) => (
-            <button
-              key={m.slug}
-              type="button"
-              aria-pressed={m.slug === activeSlug}
-              onClick={() => setSelected(m.slug)}
-              className={cn('flex min-h-11 w-20 shrink-0 flex-col items-center gap-1 rounded-[var(--radius-md)] border p-1.5 text-center text-[11px] leading-tight', m.slug === activeSlug ? 'border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge)]' : 'border-transparent text-ink-secondary')}
-            >
-              <Thumb src={testThumbImage(m.slug)} className="size-14" />
-              <span className="line-clamp-2">{pick(m.name, locale)}</span>
-            </button>
-          ))}
-        </div>
+        <label className="mb-3 block">
+          <span className="sr-only">{t('historyHome.chooseTest')}</span>
+          <select
+            aria-label={t('historyHome.chooseTest')}
+            value={activeSlug ?? ''}
+            onChange={(e) => setSelected(e.target.value)}
+            className="h-12 w-full rounded-pill border border-line bg-surface px-4 text-[16px] font-semibold sm:w-auto sm:min-w-[320px]"
+          >
+            {measured.map((m) => (
+              <option key={m.slug} value={m.slug}>
+                {pick(m.name, locale)}
+              </option>
+            ))}
+          </select>
+        </label>
       )}
 
-      <Panel float className="k-glass" data-testid="history-trend">
-        <PanelHeader
-          // Lange Testnamen: die Auswahl rückt darunter, statt den Titel zu zerdrücken.
-          className="flex-wrap"
-          title={pick(test?.name, locale) ?? ''}
-          subtitle={test?.primaryUnit}
-          action={
-            measured.length > 1 ? (
-              <select
-                aria-label={t('historyHome.chooseTest')}
-                value={activeSlug ?? ''}
-                onChange={(e) => setSelected(e.target.value)}
-                className="h-11 max-w-[200px] rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-2 text-[16px]"
-              >
-                {measured.map((m) => (
-                  <option key={m.slug} value={m.slug}>
-                    {pick(m.name, locale)}
-                  </option>
-                ))}
-              </select>
-            ) : undefined
-          }
+      <div tabIndex={0} className="mb-3 overflow-x-auto">
+        <SegmentedControl<Range>
+          label={t('historyHome.range.all')}
+          value={range}
+          onChange={setRange}
+          className="[&>button]:px-2 [&>button]:text-[13px]"
+          options={RANGES.map((key) => ({ value: key, label: t(`historyHome.range.${key}`) }))}
         />
-        <div tabIndex={0} className="overflow-x-auto px-4 pt-3">
-          <SegmentedControl<Range>
-            label={t('historyHome.range.all')}
-            value={range}
-            onChange={setRange}
-            options={RANGES.map((key) => ({ value: key, label: t(`historyHome.range.${key}`) }))}
-          />
-        </div>
-        {points.length === 0 ? (
-          <p className="px-4 py-6 text-[13px] text-ink-secondary">{t('historyHome.noneInRange')}</p>
-        ) : (
-          <>
-            {/* Leitwert und Zeitraum wie im Analyse-Muster der Vorlage: die
-                Veränderung im gewählten Zeitraum; grün nur, wenn sie über dem
-                eigenen Messfehler liegt (Regel 7). */}
-            <div className="px-4 pt-4">
-              <p className="text-[14px] text-ink-secondary">{deltaPercent != null ? t('historyHome.change') : t('historyHome.latest')}</p>
-              <p className={cn('readout mt-0.5 text-[34px] leading-none font-semibold tracking-[-0.02em] text-ink', improved === 'improved' && 'text-delta-up', improved === 'declined' && 'text-delta-down')}>
-                {deltaPercent != null ? `${formatSigned(deltaPercent, locale, 1)} %` : last ? fmt(last.value) : '—'}
-              </p>
-              <p className="mt-1 text-[13px] text-ink-muted">{deltaPercent != null && `${t('change.firstToLast')} · `}{t(`historyHome.range.${range}`)}</p>
-              {test && <DirectionNote slug={test.slug} />}
-              {last && <OutdatedMark result={last} className="mt-1" />}
-            </div>
-            {test && (
-              // Die Kurve trägt die Datenfarbe (Reihe 1), nicht die Aktionsfarbe.
-              <div className="px-2 py-3" style={{ ['--accent' as string]: 'var(--series-1)' }}>
-                <TrendChart points={points} unit={test.primaryUnit} locale={locale} label={pick(test.name, locale)} height={220} showFit />
+      </div>
+
+      <div className="space-y-3" data-testid="history-trend">
+        {/* Wertkarte: die jüngste Messung im Zeitraum mit ihrer Kurve. */}
+        <div className="deep-card min-w-0 p-5">
+          <h2 className="eyebrow">{pick(test?.name, locale) ?? ''}</h2>
+          {points.length === 0 ? (
+            <p className="mt-3 text-[14px] text-[var(--k-deep-soft)]">{t('historyHome.noneInRange')}</p>
+          ) : (
+            <>
+              <div className="mt-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                <span className="font-display text-[46px] leading-none font-bold tracking-[-0.03em] tabular-nums">{fmt(last!.value)}</span>
+                {delta != null && test && <ChangePill diff={delta} value={last!.value} unit={test.primaryUnit} locale={locale} />}
               </div>
-            )}
-            <dl className="grid grid-cols-2 gap-x-4 gap-y-2 border-t border-line px-4 py-3 text-[13px] sm:grid-cols-4">
+              {last && <OutdatedMark result={last} className="mt-1 text-[var(--k-deep-soft)]" />}
+              {test && (
+                <div
+                  className="mt-3"
+                  style={{ ['--series-1' as string]: 'var(--k-deep-accent)', ['--line' as string]: 'rgb(255 255 255 / 0.18)', ['--line-strong' as string]: 'rgb(255 255 255 / 0.3)', ['--ink-muted' as string]: 'var(--k-deep-soft)', ['--surface-raised' as string]: 'var(--k-deep)' }}
+                >
+                  <TrendChart points={points} unit={test.primaryUnit} locale={locale} label={pick(test.name, locale)} height={200} showFit errorPercent={error} />
+                </div>
+              )}
+              <p className="mt-2 text-[12px] leading-snug text-[var(--k-deep-soft)]">
+                {test && `${test.primaryUnit} · ${t(`testDetail.${test.direction}`)} · `}
+                {error == null ? t('result.errorUnknown') : t('result.errorBars', { error: Math.round(error * 10) / 10 })}
+              </p>
+            </>
+          )}
+        </div>
+        {points.length > 0 && (
+          <Panel className="p-[18px]">
+            {/* Veränderung im gewählten Zeitraum; grün nur, wenn sie über dem
+                eigenen Messfehler liegt (Regel 7). */}
+            <p className="text-[14px] text-ink-secondary">{deltaPercent != null ? t('historyHome.change') : t('historyHome.latest')}</p>
+            <p className={cn('readout mt-0.5 text-[34px] leading-none font-semibold tracking-[-0.02em] text-ink', improved === 'improved' && 'text-delta-up', improved === 'declined' && 'text-delta-down')}>
+              {deltaPercent != null ? `${formatSigned(deltaPercent, locale, 1)} %` : last ? fmt(last.value) : '—'}
+            </p>
+            <p className="mt-1 text-[13px] text-ink-muted">{deltaPercent != null && `${t('change.firstToLast')} · `}{t(`historyHome.range.${range}`)}</p>
+            {test && <DirectionNote slug={test.slug} />}
+            <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-line pt-3 text-[13px] sm:grid-cols-4">
               <div>
                 <dt className="label-tag">{t('historyHome.first')}</dt>
                 <dd className="readout mt-0.5">{first ? fmt(first.value) : '—'}</dd>
@@ -206,15 +200,15 @@ export function HistoryHome() {
                 )}
               </div>
             </dl>
-            <ExcludedNote results={onDevice} comparable={comparable} className="border-t border-line px-4 py-2 text-[11px] text-ink-muted" />
+            <ExcludedNote results={onDevice} comparable={comparable} className="mt-3 border-t border-line pt-2 text-[12px] text-ink-muted" />
             {device && (
-              <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted" data-testid="history-device">
+              <p className="mt-3 border-t border-line pt-2 text-[12px] text-ink-muted" data-testid="history-device">
                 {t('historyHome.deviceOnly', { device })}
               </p>
             )}
-          </>
+          </Panel>
         )}
-      </Panel>
+      </div>
 
       {activeSlug && <PlanRetest slug={activeSlug} className="mt-4" />}
 

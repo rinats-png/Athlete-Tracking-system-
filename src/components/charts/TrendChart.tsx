@@ -1,28 +1,21 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { HatchPattern, STRIPE_GAP, useHatchId, useMeasuredWidth } from './marks'
+import { HatchPattern, useHatchId, useMeasuredWidth } from './marks'
 import { formatDate, formatMeasurement, formatNumber } from '@/lib/format'
 import type { AppLocale, TrendPoint } from '@/types/domain'
 
 /**
- * Verlauf eines einzelnen Tests über die Messzeitpunkte.
+ * Verlauf eines einzelnen Tests über die Messzeitpunkte (Vorschau 17B):
+ * 3 px Linie, Punkte, gestrichelte Hilfslinien, Werte- und Zeitachse.
  *
- * WARUM KEINE LINIE MEHR
- *
- * Eine durchgezogene Linie zwischen zwei Diagnostikterminen behauptet, dass
- * dazwischen etwas gemessen wurde. Dazwischen wurde nichts gemessen. Bei drei
- * Tests in einer Woche und danach einem halben Jahr Pause führt sie geradezu
- * in die Irre: die Pause sieht aus wie eine ruhige Entwicklung.
- *
- * Jetzt ist der Verlauf ein SEISMOGRAMM. Die feinen Striche sind die
- * angenommene Verbindung — sie sind blass, weil sie nur eine Lesehilfe sind.
- * Die kräftigen Striche sind die tatsächlichen Messungen. Und ein Zeitraum,
- * der deutlich länger ist als der übliche Abstand, wird SCHRAFFIERT: dort
- * liegt keine Messung, und das soll man sehen.
+ * Die Punkte liegen nach Datum. Ein Zeitraum, der deutlich länger ist als der
+ * übliche Abstand, ist SCHRAFFIERT und gestrichelt überbrückt: dort liegt
+ * keine Messung, und das soll man sehen. Ist der Messfehler bekannt, trägt
+ * jeder Punkt einen senkrechten Balken ±Fehler. Die Farben kommen aus Rollen,
+ * damit dieselbe Kurve auch auf der dunklen Wertkarte steht.
  *
  * Die Achse beginnt nicht bei null: bei Diagnostikwerten ist der interessante
- * Bereich die Spanne der tatsächlichen Messwerte, und die Nulllinie hätte
- * keine Aussage.
+ * Bereich die Spanne der tatsächlichen Messwerte.
  */
 
 const PAD_L = 46
@@ -46,6 +39,7 @@ export function TrendChart({
   label,
   height = 180,
   showFit = false,
+  errorPercent = null,
 }: {
   points: TrendPoint[]
   unit: string
@@ -54,6 +48,8 @@ export function TrendChart({
   height?: number
   /** Ausgleichsgerade einblenden. Erst ab drei Messungen sinnvoll. */
   showFit?: boolean
+  /** Typische Abweichung in Prozent aus `domain/change.ts`; null = unbekannt. */
+  errorPercent?: number | null
 }) {
   const { t } = useTranslation()
   const hatch = useHatchId()
@@ -66,16 +62,18 @@ export function TrendChart({
     const values = sorted.map((p) => p.value)
     const days = sorted.map((p) => new Date(p.performedAt).getTime() / 86_400_000)
 
-    const min = Math.min(...values)
-    const max = Math.max(...values)
+    const spread = (v: number) => (errorPercent == null ? 0 : (Math.abs(v) * errorPercent) / 100)
+    const min = Math.min(...values.map((v) => v - spread(v)))
+    const max = Math.max(...values.map((v) => v + spread(v)))
     // Etwas Luft, damit der höchste Wert nicht am Rand klebt. Bei einer
     // einzigen Messung eine feste Spanne, sonst wäre der Nenner null.
     const span = max - min || Math.abs(max) * 0.1 || 1
     const lo = min - span * 0.18
     const hi = max + span * 0.18
 
+    const [from, to] = [days[0], days[days.length - 1]]
     const x = (i: number) =>
-      PAD_L + (sorted.length === 1 ? (W - PAD_L - PAD_R) / 2 : (i * (W - PAD_L - PAD_R)) / (sorted.length - 1))
+      PAD_L + (to === from ? (sorted.length === 1 ? 0.5 : i / (sorted.length - 1)) : (days[i] - from) / (to - from)) * (W - PAD_L - PAD_R)
     const y = (v: number) => H - 26 - ((v - lo) / (hi - lo)) * (H - 26 - PAD_T)
 
     /**
@@ -103,8 +101,8 @@ export function TrendChart({
       })
     }
 
-    return { sorted, values, x, y, lo, hi, fit, gaps }
-  }, [points, showFit, H, W])
+    return { sorted, values, x, y, lo, hi, fit, gaps, spread }
+  }, [points, showFit, errorPercent, H, W])
 
   const formatValue = (value: number) => {
     if (unit !== 's') return formatNumber(value, locale, value < 10 ? 2 : 0)
@@ -113,7 +111,20 @@ export function TrendChart({
   }
 
   if (!view) return null
-  const { sorted, x, y, lo, hi, fit, gaps } = view
+  const { sorted, x, y, lo, hi, fit, gaps, spread } = view
+  const dense = sorted.length > 24
+  // Datumsbeschriftung: erste und letzte Messung, dazwischen nur, wo Platz ist
+  // (rund 70 px je Datum; die Ränder sind bündig, die Mitte zentriert).
+  const lastX = x(sorted.length - 1)
+  const labelled = [0]
+  let used = x(0) + 70
+  for (let i = 1; i < sorted.length - 1; i++) {
+    if (x(i) - 35 > used + 8 && x(i) + 35 < lastX - 78) {
+      labelled.push(i)
+      used = x(i) + 35
+    }
+  }
+  if (sorted.length > 1 && lastX - 70 > x(0) + 70) labelled.push(sorted.length - 1)
 
   // Drei Marken auf der Werteachse: mehr wäre ein Gitter, weniger kein Bezug.
   const ticks = [lo + (hi - lo) * 0.12, (lo + hi) / 2, hi - (hi - lo) * 0.12]
@@ -132,22 +143,8 @@ export function TrendChart({
 
         {ticks.map((v, i) => (
           <g key={i}>
-            <line
-              x1={PAD_L}
-              y1={y(v)}
-              x2={W - PAD_R}
-              y2={y(v)}
-              stroke="var(--line)"
-              strokeWidth={0.7}
-            />
-            <text
-              x={PAD_L - 6}
-              y={y(v) + 3}
-              textAnchor="end"
-              className="readout"
-              fontSize={9}
-              fill="var(--ink-muted)"
-            >
+            <line x1={PAD_L} y1={y(v)} x2={W - PAD_R} y2={y(v)} stroke="var(--line)" strokeWidth={1} strokeDasharray="3 5" />
+            <text x={PAD_L - 6} y={y(v) + 3} textAnchor="end" className="readout" fontSize={10} fill="var(--ink-muted)">
               {formatValue(v)}
             </text>
           </g>
@@ -155,84 +152,60 @@ export function TrendChart({
 
         {/* Zeiträume ohne Messung. */}
         {gaps.map((g) => (
-          <rect
-            key={g.from}
-            x={x(g.from)}
-            y={PAD_T}
-            width={x(g.to) - x(g.from)}
-            height={H - 26 - PAD_T}
-            fill={`url(#${hatch})`}
-          />
+          <rect key={g.from} x={x(g.from)} y={PAD_T} width={x(g.to) - x(g.from)} height={H - 26 - PAD_T} fill={`url(#${hatch})`} />
         ))}
 
-        {/* Die feinen Striche: die angenommene Verbindung, keine Messung. */}
-        {sorted.length > 1 &&
-          Array.from({ length: Math.floor((W - PAD_L - PAD_R) / STRIPE_GAP) }, (_, k) => {
-            const px = PAD_L + k * STRIPE_GAP
-            const pos = ((px - PAD_L) / (W - PAD_L - PAD_R)) * (sorted.length - 1)
-            const i0 = Math.min(sorted.length - 2, Math.floor(pos))
-            const f = pos - i0
-            const v = sorted[i0].value + (sorted[i0 + 1].value - sorted[i0].value) * f
-            return (
-              <line
-                key={k}
-                x1={px}
-                y1={H - 26}
-                x2={px}
-                y2={y(v)}
-                stroke="var(--series-1)"
-                strokeWidth={1}
-                opacity={0.32}
-              />
-            )
-          })}
+        {sorted.length > 1 && (
+          <polygon
+            points={`${x(0)},${H - 26} ${sorted.map((p, i) => `${x(i)},${y(p.value)}`).join(' ')} ${x(sorted.length - 1)},${H - 26}`}
+            fill="var(--series-1)"
+            opacity={0.12}
+          />
+        )}
+
+        {errorPercent != null &&
+          sorted.map((p, i) => (
+            <line key={`e${p.performedAt}${i}`} x1={x(i)} x2={x(i)} y1={y(p.value - spread(p.value))} y2={y(p.value + spread(p.value))} stroke="var(--series-1)" strokeOpacity={0.35} strokeWidth={8} strokeLinecap="round" />
+          ))}
 
         {/* Die Ausgleichsgerade als Lesehilfe. */}
         {fit && (
-          <line
-            x1={x(0)}
-            y1={y(fit[0])}
-            x2={x(sorted.length - 1)}
-            y2={y(fit[fit.length - 1])}
-            stroke="var(--ink-muted)"
-            strokeWidth={1}
-            strokeDasharray="4 3"
-            opacity={0.8}
-          />
+          <line x1={x(0)} y1={y(fit[0])} x2={x(sorted.length - 1)} y2={y(fit[fit.length - 1])} stroke="var(--ink-muted)" strokeWidth={1} strokeDasharray="4 3" opacity={0.8} />
         )}
+
+        {sorted.slice(1).map((p, i) => (
+          <line
+            key={`l${p.performedAt}${i}`}
+            x1={x(i)}
+            y1={y(sorted[i].value)}
+            x2={x(i + 1)}
+            y2={y(p.value)}
+            stroke="var(--series-1)"
+            strokeWidth={3}
+            strokeLinecap="round"
+            strokeDasharray={gaps.some((g) => g.from === i) ? '2 7' : undefined}
+          />
+        ))}
 
         {/* Die Messungen selbst. */}
         {sorted.map((p, i) => (
           <g key={p.performedAt + i}>
             <title>{`${formatDate(p.performedAt, locale)}: ${formatValue(p.value)} ${unit === 's' ? '' : unit}`}</title>
-            <line
-              x1={x(i)}
-              y1={H - 26}
-              x2={x(i)}
-              y2={y(p.value) - 4}
-              stroke="var(--series-1)"
-              strokeWidth={2}
-            />
-            <line
-              x1={x(i) - 4}
-              y1={y(p.value)}
-              x2={x(i) + 4}
-              y2={y(p.value)}
-              stroke="var(--ink)"
-              strokeWidth={2}
-            />
-            <text
-              x={x(i)}
-              y={H - 10}
-              // Am Rand bündig, sonst mittig: das letzte Datum lief sonst
-              // über die Kante hinaus und wurde abgeschnitten.
-              textAnchor={i === 0 ? 'start' : i === sorted.length - 1 ? 'end' : 'middle'}
-              className="readout"
-              fontSize={8.5}
-              fill="var(--ink-muted)"
-            >
-              {formatDate(p.performedAt, locale)}
-            </text>
+            <circle cx={x(i)} cy={y(p.value)} r={dense ? 2.5 : 4.5} fill="var(--series-1)" stroke="var(--surface-raised)" strokeWidth={dense ? 1 : 2} />
+            {labelled.includes(i) && (
+              <text
+                x={x(i)}
+                y={H - 8}
+                // Am Rand bündig, sonst mittig: das letzte Datum lief sonst
+                // über die Kante hinaus und wurde abgeschnitten.
+                textAnchor={i === 0 ? 'start' : i === sorted.length - 1 ? 'end' : 'middle'}
+                className="readout"
+                fontSize={10}
+                fill="var(--ink-muted)"
+              >
+                {formatDate(p.performedAt, locale)}
+              </text>
+            )}
           </g>
         ))}
 
