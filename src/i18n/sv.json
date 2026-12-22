@@ -2086,7 +2086,7 @@
     "notifyCoachHint": "Är du ansluten till en tränare får den via push veta ATT du har registrerat något — inte vad. Du kan stänga av det här."
   },
   "athleteToday": {
-    "eyebrow": "Idag",
+    "eyebrow": "Din diagnostik",
     "greeting": {
       "morning": "God morgon{{name}}",
       "day": "God dag{{name}}",
@@ -2156,7 +2156,8 @@
       "resume": {
         "chip": "Öppen mätning",
         "title": "Fortsätt mätningen",
-        "progress": "{{done}} av {{total}} tester registrerade"
+        "progress": "{{done}} av {{total}} tester registrerade",
+        "go": "Fortsätt mäta"
       },
       "retest": {
         "chip": "Dags för omtest",
@@ -2170,11 +2171,18 @@
       "first": {
         "chip": "Diagnostik",
         "title": "Välj ditt första test",
-        "sub": "Efter den första mätningen ser du ditt läge här."
+        "sub": "Efter den första mätningen ser du ditt läge här.",
+        "go": "Välj test"
       }
     },
     "training": {
       "title": "Träning"
+    },
+    "coverageMissing": "Kvar att göra: {{names}}.",
+    "coverageComplete": "Alla kärntester är registrerade.",
+    "singles": {
+      "title": "Enskilda tester",
+      "all": "Alla tester"
     }
   },
   "performance": {

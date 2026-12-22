@@ -2086,7 +2086,7 @@
     "notifyCoachHint": "Ben je gekoppeld aan een trainer, dan hoort hij per push DAT je iets hebt vastgelegd — niet wat. Hier kun je dat uitzetten."
   },
   "athleteToday": {
-    "eyebrow": "Vandaag",
+    "eyebrow": "Jouw diagnostiek",
     "greeting": {
       "morning": "Goedemorgen{{name}}",
       "day": "Goedemiddag{{name}}",
@@ -2156,7 +2156,8 @@
       "resume": {
         "chip": "Open meting",
         "title": "Meting voortzetten",
-        "progress": "{{done}} van {{total}} tests vastgelegd"
+        "progress": "{{done}} van {{total}} tests vastgelegd",
+        "go": "Verder meten"
       },
       "retest": {
         "chip": "Hertest nodig",
@@ -2170,11 +2171,18 @@
       "first": {
         "chip": "Diagnostiek",
         "title": "Kies je eerste test",
-        "sub": "Na de eerste meting zie je hier je stand."
+        "sub": "Na de eerste meting zie je hier je stand.",
+        "go": "Test kiezen"
       }
     },
     "training": {
       "title": "Training"
+    },
+    "coverageMissing": "Nog open: {{names}}.",
+    "coverageComplete": "Alle kerntests zijn vastgelegd.",
+    "singles": {
+      "title": "Losse tests",
+      "all": "Alle tests"
     }
   },
   "performance": {

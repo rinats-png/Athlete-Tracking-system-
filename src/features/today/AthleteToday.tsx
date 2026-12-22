@@ -1,7 +1,7 @@
 import { lazy, Suspense, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowDown, ArrowUp, ClipboardList, Clock, Flag, Gauge, Target, TrendingUp } from 'lucide-react'
+import { ArrowDown, ArrowUp, Clock, Flag, Gauge, Target, TrendingUp } from 'lucide-react'
 import { Disclosure, Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { sessionName } from '@/features/plan/planText'
 import { planMode } from '@/domain/planMode'
@@ -15,7 +15,7 @@ import { athleteToday, type ConfidenceLevel } from '@/domain/performanceView'
 import { axisLabel } from '@/data/profileAxes'
 import { disciplineById } from '@/data/sportProfiles'
 import { getTest } from '@/data/testCatalog'
-import { testThumbImage } from '@/data/testImages'
+import { testImageUrl, testThumbImage } from '@/data/testImages'
 import { formatDate, formatSigned } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
 import { diagnosticFocus } from '@/domain/nextTest'
@@ -25,7 +25,7 @@ import { reminderSettingsOf } from '@/features/shared/profileContext'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
 import { weekMinutes, weekStrip } from '@/domain/weekStrip'
-import { TodayFocus, TodayLandscape, TodayRingStack, TodayWeek } from './TodayHero'
+import { MeasureHero, TodayFocus, TodayWeek } from './TodayHero'
 import { localDay } from '@/domain/diary'
 
 // Das Kennzeichen «fachlich noch nicht geprüft» samt Regelregister wird
@@ -76,11 +76,14 @@ function MeasureCard({ titleAs }: { titleAs?: 'h2' | 'p' }) {
   let to = '/diagnostik'
   let title = t('athleteToday.measure.first.title')
   let sub = t('athleteToday.measure.first.sub')
-  let label = title
+  let go = t('athleteToday.measure.first.go')
+  let slug: string | undefined
   if (focus.kind === 'resume') {
     const progress = assessmentProgress(focus.assessment, resultsForAssessment(data, focus.assessment.id))
     to = `/diagnostik/${focus.assessment.id}`
-    title = label = t('athleteToday.measure.resume.title')
+    title = t('athleteToday.measure.resume.title')
+    go = t('athleteToday.measure.resume.go')
+    slug = progress.planned.find((s) => !progress.completed.includes(s))
     sub = [
       focus.assessment.title ?? formatDate(focus.assessment.performedOn, locale),
       progress.planned.length > 0 ? t('athleteToday.measure.resume.progress', { done: progress.completed.length, total: progress.planned.length }) : null,
@@ -89,23 +92,26 @@ function MeasureCard({ titleAs }: { titleAs?: 'h2' | 'p' }) {
     to = `/tests/${focus.due.slug}`
     title = testName(focus.due.slug)
     sub = t('athleteToday.measure.retest.sub', { date: formatDate(focus.due.lastPerformedAt, locale), days: focus.due.intervalDays })
-    label = t('athleteToday.measure.retest.go')
+    go = t('athleteToday.measure.retest.go')
+    slug = focus.due.slug
   } else if (focus.kind === 'state') {
     to = `/ergebnis/${focus.result.id}`
     title = testName(focus.result.testSlug)
     sub = `${formatResultValue(focus.result, locale)} · ${formatDate(focus.result.performedAt, locale)}`
-    label = t('athleteToday.measure.state.go')
+    go = t('athleteToday.measure.state.go')
+    slug = focus.result.testSlug
   }
 
   return (
     <div data-testid="today-measure" data-state={focus.kind}>
-      <TodayFocus
+      <MeasureHero
         titleAs={titleAs}
         testId="today-measure-card"
         goTestId="today-measure-go"
         to={to}
-        label={label}
-        chip={<><ClipboardList size={14} aria-hidden />{t(`athleteToday.measure.${focus.kind}.chip`)}</>}
+        go={go}
+        image={slug ? testImageUrl(slug) : null}
+        chip={t(`athleteToday.measure.${focus.kind}.chip`)}
         title={title}
         sub={sub}
       />
@@ -128,6 +134,10 @@ function TodayWithData() {
   const name = data.profile.firstName || ''
   const nextTest = today.nextTest ? getTest(today.nextTest.slug) : null
   const testName = (slug: string) => pick(getTest(slug)?.name, locale) ?? slug
+  const singles = useMemo(() => {
+    const newest = [...data.results].filter((r) => r.score != null && getTest(r.testSlug)).sort((a, b) => b.performedAt.localeCompare(a.performedAt))
+    return newest.filter((r, i) => newest.findIndex((x) => x.testSlug === r.testSlug) === i).slice(0, 3)
+  }, [data.results])
 
   // Der Plan des Tages (aktiver Block): heute offen, zuletzt verpasst, als Nächstes.
   const day = localDay()
@@ -149,12 +159,10 @@ function TodayWithData() {
 
   return (
     <div data-testid="athlete-today" className="relative isolate">
-      {/* Begrüßung vor der Landschaft (Vorlage 63461/63462). */}
-      <TodayLandscape />
-      <header className="mb-4 pt-6">
-        <h1 className="font-display text-[31px] leading-[1.12] font-semibold sm:text-[38px]">{t(`athleteToday.greeting.${greeting}`, { name: name ? `, ${name}` : '' })}</h1>
-        <p className="mt-2 text-[15px] text-ink-secondary">{t('athleteToday.hero.ready')}</p>
-        <p className="mt-0.5 text-[13px] text-ink-secondary">
+      <header className="mb-5 pt-1">
+        <p className="eyebrow">{t('athleteToday.eyebrow')}</p>
+        <h1 className="mt-1.5 font-display text-[32px] leading-[1.12] font-bold [overflow-wrap:anywhere] sm:text-[40px]">{t(`athleteToday.greeting.${greeting}`, { name: name ? `, ${name}` : '' })}</h1>
+        <p className="mt-2 text-[13px] text-ink-secondary">
           {new Date().toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' })}
           {discipline && ` · ${pick(discipline.name, locale)}`}
         </p>
@@ -166,23 +174,51 @@ function TodayWithData() {
           <MeasureCard />
         </div>
 
-        {/* Ring neben drei Messzeilen (≈ 53 : 47) — nur vorhandene Werte. */}
-        <div className="md:col-span-2">
-          <TodayRingStack
-            ring={{
-              fraction: today.coverage && today.coverage.total > 0 ? today.coverage.measured / today.coverage.total : null,
-              value: today.coverage ? `${today.coverage.measured}/${today.coverage.total}` : '–',
-              label: t('athleteToday.coverageLabel'),
-              to: '/diagnostik',
-              testId: 'today-coverage',
-            }}
-            rows={[
-              { testId: 'today-confidence', to: '/performance', icon: <Gauge />, value: <span className={confidenceTone(today.confidence.level)}>{t(`performance.level.${today.confidence.level}`)}</span>, label: t('athleteToday.confidenceLabel') },
-              { testId: 'today-event', to: '/profil', icon: <Flag />, value: today.event ? t('athleteToday.event.daysShort', { count: today.event.daysLeft }) : '–', label: eventLabel },
-              { testId: 'today-minutes', to: '/training', icon: <Clock />, value: minutes != null ? `${minutes}` : '–', label: t('athleteToday.hero.activeMinutes') },
-            ]}
-          />
+        {/* Abdeckung der Kerntests als Anzahl mit Balken; ohne Sportart keine Aussage. */}
+        <Link to="/diagnostik" data-testid="today-coverage" className="panel block min-w-0 p-5">
+          <span className="flex items-baseline justify-between gap-3">
+            <span className="text-[17px] font-semibold text-ink">{t('athleteToday.coverageLabel')}</span>
+            <span className="text-[15px] font-semibold whitespace-nowrap text-accent-text tabular-nums">{today.coverage ? `${today.coverage.measured}/${today.coverage.total}` : '–'}</span>
+          </span>
+          {today.coverage && today.coverage.total > 0 && (
+            <>
+              <span aria-hidden className="mt-3 block h-2 overflow-hidden rounded-pill bg-[var(--k-track)]">
+                <span className="block h-full rounded-pill bg-[var(--k-ring-1)]" style={{ width: `${(today.coverage.measured / today.coverage.total) * 100}%` }} />
+              </span>
+              <span className="mt-3 block text-[14px] leading-snug text-ink-secondary">
+                {today.coverage.missing.length > 0
+                  ? t('athleteToday.coverageMissing', { names: today.coverage.missing.map(testName).join(', ') })
+                  : t('athleteToday.coverageComplete')}
+              </span>
+            </>
+          )}
+        </Link>
+
+        <div className="panel min-w-0 divide-y divide-line px-4">
+          <Row testId="today-confidence" to="/performance" lead={<RowThumb><Gauge aria-hidden /></RowThumb>} title={t('athleteToday.confidenceLabel')} value={<span className={cn('font-semibold', confidenceTone(today.confidence.level))}>{t(`performance.level.${today.confidence.level}`)}</span>} />
+          <Row testId="today-event" to="/profil" lead={<RowThumb><Flag aria-hidden /></RowThumb>} title={eventLabel} value={today.event ? t('athleteToday.event.daysShort', { count: today.event.daysLeft }) : undefined} />
+          <Row testId="today-minutes" to="/training" lead={<RowThumb><Clock aria-hidden /></RowThumb>} title={t('athleteToday.hero.activeMinutes')} value={minutes != null ? `${minutes}` : '–'} />
         </div>
+
+        {/* Einzeltests: die zuletzt gemessenen, je Test der jüngste Wert. */}
+        {singles.length > 0 && (
+          <RowGroup
+            testId="today-singles"
+            className="md:col-span-2"
+            title={t('athleteToday.singles.title')}
+            action={<Link to="/tests" className="inline-flex min-h-11 items-center text-[14px] font-semibold text-accent-text">{t('athleteToday.singles.all')}</Link>}
+          >
+            {singles.map((r) => (
+              <Row
+                key={r.id}
+                to={`/tests/${r.testSlug}`}
+                lead={<RowThumb image={testThumbImage(r.testSlug)} />}
+                title={testName(r.testSlug)}
+                sub={`${formatResultValue(r, locale)} · ${formatDate(r.performedAt, locale)}`}
+              />
+            ))}
+          </RowGroup>
+        )}
 
         {/* Veränderungen: eine Zeile je Test, der Messfehler als Etikett; antippen erklärt.
             Ab Tablet teilen sie sich die Zeile mit dem Check-in. */}

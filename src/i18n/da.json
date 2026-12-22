@@ -2086,7 +2086,7 @@
     "notifyCoachHint": "Er du knyttet til en træner, får han via push at vide, AT du har registreret noget — ikke hvad. Du kan slå det fra her."
   },
   "athleteToday": {
-    "eyebrow": "I dag",
+    "eyebrow": "Din diagnostik",
     "greeting": {
       "morning": "Godmorgen{{name}}",
       "day": "God dag{{name}}",
@@ -2156,7 +2156,8 @@
       "resume": {
         "chip": "Åben måling",
         "title": "Fortsæt målingen",
-        "progress": "{{done}} af {{total}} test registreret"
+        "progress": "{{done}} af {{total}} test registreret",
+        "go": "Mål videre"
       },
       "retest": {
         "chip": "Gentest er forfalden",
@@ -2170,11 +2171,18 @@
       "first": {
         "chip": "Diagnostik",
         "title": "Vælg din første test",
-        "sub": "Efter den første måling ser du din status her."
+        "sub": "Efter den første måling ser du din status her.",
+        "go": "Vælg test"
       }
     },
     "training": {
       "title": "Træning"
+    },
+    "coverageMissing": "Mangler endnu: {{names}}.",
+    "coverageComplete": "Alle kernetests er registreret.",
+    "singles": {
+      "title": "Enkelttests",
+      "all": "Alle tests"
     }
   },
   "performance": {
