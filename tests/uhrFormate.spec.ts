@@ -101,7 +101,9 @@ test.describe('Fachlogik', () => {
   })
 
   test('30/15 in Blöcken, Sprintintervalle, 4 × 4 und Sprints mit offenem Ende', () => {
-    const b = spec('blocks_30_15')
+    // Vorgabe ohne Blöcke; wer Blöcke will, stellt sie ein.
+    expect(spec('blocks_30_15').blocks ?? 1).toBe(1)
+    const b = normalizeClock({ ...CLOCK_FORMATS.find((f) => f.id === 'blocks_30_15')!.spec, prepS: 0, rounds: 13, blocks: 3, blockRestS: 180 })
     expect(plannedWorkS(b)).toBe(3 * 13 * 30)
     expect(plannedRestS(b)).toBe(3 * 12 * 15 + 2 * 180)
     expect(clockPhases(b).filter((p) => p.kind === 'rest' && p.durationS === 180)).toHaveLength(2)
@@ -126,7 +128,9 @@ test.describe('Fachlogik', () => {
     const words = { side: (x: string) => x, opponent: (o: string, kg: number | null) => `${o} ${kg}`, actions: (n: number, per: string) => `${n} (${per})` }
     expect(fightNote({ side: 'left', opponent: 'dummy', massKg: 40, count: true }, a, words)).toBe('left · dummy 40 · 3 (1/0/2)')
     expect(fightNote(EMPTY_FIGHT, [], words)).toBe('')
-    for (const id of ['judo', 'wrestling', 'bjj', 'boxing_olympic', 'kickboxing', 'muay_thai', 'taekwondo', 'karate']) expect(CLOCK_FORMATS.find((f) => f.id === id)?.basis, id).toBe('rules')
+    for (const id of ['boxing_olympic', 'kickboxing']) expect(CLOCK_FORMATS.find((f) => f.id === id)?.basis, id).toBe('rules')
+    // Verband untersagt das Auslesen oder ist nicht prüfbar: neutrale Vorgabe, keine Fundstelle in der App.
+    for (const id of ['judo', 'wrestling', 'bjj', 'muay_thai', 'taekwondo', 'karate']) expect(CLOCK_FORMATS.find((f) => f.id === id), id).toMatchObject({ basis: 'own', source: null, spec: { rounds: 3, workS: 180, restS: 60 } })
     expect(CLOCK_PRESETS.mma).toMatchObject({ rounds: 3, workS: 300 })
   })
 

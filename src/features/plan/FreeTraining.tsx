@@ -209,6 +209,12 @@ export function FreeBuildScreen() {
                   </select>
                 )}
                 <button type="button" aria-label={t('free.remove')} onClick={() => setPicks(picks.filter((_, j) => j !== i))} className="inline-flex size-11 items-center justify-center text-ink-muted"><X size={16} aria-hidden /></button>
+                {i > 0 && (
+                  <label className="flex min-h-11 basis-full items-center gap-3 text-[13px]">
+                    <input type="checkbox" checked={p.pair ?? false} onChange={(e) => update(i, { pair: e.target.checked })} data-testid={`free-pair-${i}`} className="size-5" />
+                    {t('free.pair')}
+                  </label>
+                )}
               </li>
             ))}
           </ul>

@@ -4712,8 +4712,7 @@
     "rest": "Rest after each set",
     "restDefault": "Rest: default",
     "restN": "{{s}} s rest",
-    "pair": "Alternate with the exercise before",
-    "pairRest": "Rest between the two as well"
+    "pair": "Alternate with the exercise before"
   },
   "aiConsent": {
     "title": "Consent: have texts phrased by a language model",
@@ -5077,7 +5076,7 @@
         "max_60_60": "60/60 all you can",
         "four_by_four": "4 × 4 minutes",
         "sit_30_240": "30 s sprint / 4 min",
-        "blocks_30_15": "30/15 in blocks",
+        "blocks_30_15": "30/15",
         "sprints_30m": "30 m sprints",
         "for_time": "For time",
         "ladder": "Ladder",
@@ -5126,13 +5125,14 @@
         "max_60_60": "As much as you can every round. A practice format without a study, not the same as 60/60 steady.",
         "four_by_four": "Four long intervals with three easy minutes between.",
         "sit_30_240": "Four sprints with long rests. Very hard, warm up well first.",
-        "blocks_30_15": "Three times 13 short efforts. The study was with elite cyclists, fewer rounds are fine.",
+        "blocks_30_15": "Short effort, shorter rest. You set rounds and blocks yourself.",
         "sprints_30m": "Tap after each sprint, then the rest starts.",
         "for_time": "The clock counts up until every round is tapped.",
         "ladder": "One exercise, the reps go up and back down.",
-        "box_bursts": "Three seconds of fast punches on the bag, ten seconds easy.",
+        "box_bursts": "Five seconds of fast punches on the bag, fifteen seconds easy.",
         "kick_bursts": "Six seconds of kicks, ten seconds rest. The study started with three blocks.",
-        "rules": "Bout time from the rules ({{name}})."
+        "rules": "Bout time from the rules ({{name}}).",
+        "own": "Neutral default. Set rounds, bout time and rest to match your rule book."
       },
       "source": "Source: {{name}} · not yet reviewed by an expert",
       "cap": "At most (sec)",

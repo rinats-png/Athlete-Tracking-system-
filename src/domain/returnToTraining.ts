@@ -1,0 +1,70 @@
+/**
+ * Wiedereinstieg nach einer Verletzung: Regeln einer DOKUMENTATIONSHILFE.
+ *
+ * Entscheiden tut immer eine Fachperson. KYDON hält fest, was sie für welche
+ * Aufgabe vereinbart hat, und zeigt, was NICHT freigegeben ist. Daraus folgt:
+ *  - Eine Freigabe gilt nur für die genannte Aufgabe. Laufen erlaubt weder
+ *    Sprünge noch Gegnerkontakt.
+ *  - Selbst erfasste Werte, eine abgelaufene Uhr oder verstrichene Tage geben
+ *    nie etwas frei. Sie können nur anhalten.
+ *  - Nach Verdacht auf eine Gehirnerschütterung ist an diesem Tag Schluss;
+ *    danach zählt nur eine Freigabe, die später erteilt wurde.
+ *
+ * Noch ohne Oberfläche und ohne Speicherfeld: `docs/training/ENTWURF-WIEDEREINSTIEG.md`.
+ * Rein: kein React, kein Speicher, keine Uhr.
+ */
+export const RETURN_TASKS = ['mobility', 'strength', 'running', 'sprint', 'jumping', 'drill_no_contact', 'contact', 'competition'] as const
+export type ReturnTask = (typeof RETURN_TASKS)[number]
+
+export interface TaskRelease {
+  task: ReturnTask
+  /** Vereinbarter Umfang in den Worten der Fachperson. */
+  scope: string
+  /** Tag der Entscheidung, YYYY-MM-DD. */
+  day: string
+  /** Funktion der Fachperson, kein Name («Ärztin», «Physiotherapie»). Leer = keine Freigabe. */
+  by: string
+}
+
+export interface ReturnPlan {
+  releases: TaskRelease[]
+  /** Tag, an dem angehalten wurde; ältere und gleichtägige Freigaben ruhen. */
+  haltedOn: string | null
+  /** Tag des Verdachts auf eine Gehirnerschütterung. */
+  concussionOn: string | null
+}
+
+/** Selbst Erfasstes. Dient nur dem Anhalten, nie der Freigabe. */
+export interface Reaction {
+  /** Stärker als vereinbart, während oder nach der Einheit. */
+  worse: boolean
+  concussionSuspected: boolean
+}
+
+export type TaskState =
+  | { released: true; release: TaskRelease }
+  | { released: false; reason: 'not_released' | 'halted' | 'concussion' }
+
+const DAY = /^\d{4}-\d{2}-\d{2}$/
+const counts = (r: TaskRelease, today: string) => DAY.test(r.day) && r.day <= today && r.by.trim() !== '' && r.scope.trim() !== ''
+
+/** Stand einer Aufgabe. Kennt absichtlich weder Messwerte noch Uhr. */
+export function taskState(plan: ReturnPlan, task: ReturnTask, today: string): TaskState {
+  const mine = plan.releases.filter((r) => r.task === task && counts(r, today)).sort((a, b) => b.day.localeCompare(a.day))
+  const latest = mine[0]
+  if (plan.concussionOn && (!latest || latest.day <= plan.concussionOn)) return { released: false, reason: 'concussion' }
+  if (plan.haltedOn && latest && latest.day <= plan.haltedOn) return { released: false, reason: 'halted' }
+  return latest ? { released: true, release: latest } : { released: false, reason: 'not_released' }
+}
+
+const later = (a: string | null, b: string) => (a != null && a > b ? a : b)
+
+/** Eine Reaktion eintragen: verschlechtert hält an, Verdacht sperrt. Gute Werte ändern nichts. */
+export function applyReaction(plan: ReturnPlan, reaction: Reaction, day: string): ReturnPlan {
+  if (!reaction.worse && !reaction.concussionSuspected) return plan
+  return {
+    ...plan,
+    haltedOn: later(plan.haltedOn, day),
+    concussionOn: reaction.concussionSuspected ? later(plan.concussionOn, day) : plan.concussionOn,
+  }
+}

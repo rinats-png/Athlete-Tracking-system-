@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Camera, Check, Copy, Maximize2, Minus, Plus, Repeat2, Trash2, X } from 'lucide-react'
 import { fieldsForDose, plannedDose, setFieldsFor, substituteOptions, type SetField } from '@/domain/library'
 import { readGear, writeGear } from '@/features/plan/gear'
-import { carryForward, invalidSetFields, lastSetsAnywhere, previousSet, rowsAfterSwap, rowsWithFields, SET_LIMITS, type LoggedExercise, type SetLogEntry } from '@/domain/setLog'
+import { invalidSetFields, lastSetsAnywhere, previousSet, rowsAfterSwap, rowsWithFields, SET_LIMITS, type LoggedExercise, type SetLogEntry } from '@/domain/setLog'
 import { motionHistory, type MotionSetSummaryV1 } from '@/domain/motionRecord'
 import type { LibraryExercise } from '@/domain/libraryTypes'
 import type { StoredPlannedSession, StoredTrainingBlock, StoredWorkout } from '@/lib/store/localStore'
@@ -23,6 +23,8 @@ import { PROGRESSION_RULES } from '@/data/progressionRules'
 import { progressionBlockers, progressionVisible, recentLastSets, suggestsIncrease, targetRepsOf } from '@/domain/progression'
 import { localDay } from '@/domain/diary'
 import { planMode } from '@/domain/planMode'
+import { applyFormat, carryFormat, clearFormat } from '@/domain/setFormats'
+import { RepTotalLine, SetFormatPicker } from '@/features/plan/SetFormatPicker'
 import { nextPart, restAfter, supersetGroups } from '@/domain/superset'
 import { formatAmount, formatNumber } from '@/lib/format'
 import { useLocale } from '@/features/shared/useLocale'
@@ -59,6 +61,9 @@ const CameraCounter = lazy(() => import('@/features/workout/CameraCounter'))
  * PROGRESSION (nur Vorschau, solange ungeprüft): Spricht die 2-für-2-Regel
  * (`data/progressionRules.ts`) für eine höhere Last, steht das als Hinweis
  * mit Bedingung und Quelle im Fokus — ohne Betrag, ohne die Zahl zu ändern.
+ *
+ * SATZFORMEN (`domain/setFormats.ts`): 10 × 10, Cluster, Reduktion und andere
+ * ordnen die offenen Sätze einer Übung; gezählt wird nur das Eingetragene.
  *
  * SUPERSÄTZE (`domain/superset.ts`): Übungen mit demselben Buchstaben wechseln
  * sich im Fokus Satz um Satz ab; die Pause startet erst, wenn die Runde voll ist.
@@ -98,6 +103,11 @@ export interface Row {
   motion?: MotionSetSummaryV1
   /** Vor einem Tausch erledigt: die Übung, mit der der Satz gemacht wurde. */
   was?: LoggedExercise
+  /** Satzform (`domain/setFormats.ts`): Kennung, Zielwiederholungen, eigene Pause, Anteil der Last. */
+  fmt?: string
+  goal?: number | null
+  restS?: number
+  share?: number
 }
 
 /** Werte des Einstellungsblatts je Position (nur für diese Einheit). */
@@ -376,9 +386,9 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
     setRows((r) => {
       if (!r[i][n].done && invalidSetFields(r[i][n].values).length > 0) return r
       const list = r[i].map((row, k) => (k === n ? { ...row, done: !row.done } : row))
-      return { ...r, [i]: was ? list : carryForward(list, n) }
+      return { ...r, [i]: was ? list : carryFormat(list, n) }
     })
-    const rest = restOf(p) ?? defaultRestS()
+    const rest = rows[i]?.[n]?.restS ?? restOf(p) ?? defaultRestS()
     // Im Supersatz geht es ohne Pause zur nächsten Übung der Runde.
     const roundDone = (() => {
       const c = counts(next)
@@ -464,7 +474,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
         fields,
         // Nur das Bild DIESER Übung, sonst ein neutrales Sportbild (A7).
         image: exerciseStageImage(c.id ?? (p.type === 'strength' || p.type === 'exercise' ? p.exerciseKey : null)),
-        target: [reps, p.type === 'library_exercise' && p.rpe != null ? `RPE ${p.rpe}` : null].filter(Boolean).join(' · ') || null,
+        target: [list[n].fmt ? list[n].goal : reps, p.type === 'library_exercise' && p.rpe != null ? `RPE ${p.rpe}` : null].filter(Boolean).join(' · ') || null,
         targetReps: plannedDose(reps).reps,
         weightKg: values.weightKg ?? null,
         summary: [values.weightKg != null ? `${kg(values.weightKg)} kg` : null, values.reps != null ? `× ${values.reps}` : null].filter(Boolean).join(' '),
@@ -475,7 +485,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
         progression: (() => {
           const rule = PROGRESSION_RULES[0]
           const target = targetRepsOf(reps)
-          if (n !== 0 || !c.id || p.type !== 'library_exercise' || !fieldsOf(i, p).includes('weightKg') || !progressionVisible(rule, planMode(import.meta.env?.VITE_TRAINING_PLAN))) return null
+          if (n !== 0 || list[n].fmt || !c.id || p.type !== 'library_exercise' || !fieldsOf(i, p).includes('weightKg') || !progressionVisible(rule, planMode(import.meta.env?.VITE_TRAINING_PLAN))) return null
           const recent = recentLastSets(c.id, blocks, rule.consecutiveSessions)
           // Kein Hinweis in der Entlastungswoche, bei Schmerz, nach einer Pause oder gegen eine Rücknahme (R11.5).
           return suggestsIncrease(rule, recent, target) && progressionBlockers({ today: localDay(), session, blocks, recent }).length === 0 ? { rule, target: target as number, recent } : null
@@ -799,6 +809,11 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                 </tbody>
               </table>
               <button type="button" onClick={() => addSet(i)} data-testid={`setlog-add-${i}`} className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-[13px] text-accent-text"><Plus size={14} aria-hidden />{t('setlog.add')}</button>
+              <RepTotalLine index={i} rows={(rows[i] ?? []).filter((r) => !r.was)} goal={plannedDose(plannedReps(p)).reps} />
+              {/* Im Supersatz ordnet schon das Abwechseln die Sätze. */}
+              {fields.includes('reps') && !groups.get(i) && (
+                <SetFormatPicker index={i} rows={rows[i] ?? []} onPick={(f) => setRows((r) => ({ ...r, [i]: f ? applyFormat(r[i] ?? [], f.id, f.steps) : clearFormat(r[i] ?? []) }))} />
+              )}
               {undo?.i === i && (
                 <p className="mt-1 flex items-center gap-3 text-[13px]" role="status" data-testid={`setlog-undo-${i}`}>
                   {t('setlog.deleted', { n: undo.n + 1 })}

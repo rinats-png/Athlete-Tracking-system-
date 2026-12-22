@@ -118,17 +118,14 @@ Je Methode haben zwei KI-Agenten die Quelle unabhängig voneinander gelesen. **D
 
 Gelesen am 22.12.2026, Erwachsene. Ein Regelwerk belegt die Dauer eines Kampfs, keine Trainingswirkung.
 
-| Uhr | Verband und Fassung | Zeit |
+| Uhr | Fundstelle | Zeit |
 |---|---|---|
-| Judo | IJF, 14.08.2026 | 1 × 4:00 |
-| Ringen | UWW, 2026 | 2 × 3:00, Pause 0:30 |
-| Taekwondo | World Taekwondo, ab 01.01.2026 | 3 × 2:00, Pause 1:00 |
-| Karate Kumite | WKF, 2026.01 | 1 × 3:00 |
-| Muay Thai (Amateur) | IFMA, 11.05.2026 | 3 × 3:00, Pause 1:00 |
 | Kickboxen (Ring) | WAKO, 2022 | 3 × 2:00, Pause 1:00 |
-| Boxen olympisch | World Boxing, Februar 2024 | 3 × 3:00, Pause 1:00 |
-| BJJ | IBJJF, November 2026 | Weissgurt 5, Blau 6, Lila 7, Braun 8, Schwarz 10 min |
-| MMA | ABC, August 2026 | 5:00 je Runde, Pause 1:00; die Zahl der Runden ist nicht fest (1 bis 5) |
+| Boxen olympisch | World Boxing, Februar 2024 (Kopie beim norwegischen Verband) | 3 × 3:00, Pause 1:00 |
+| Judo, Ringen, BJJ, Taekwondo, Karate, Muay Thai | IJF, UWW, IBJJF, World Taekwondo, WKF, IFMA | keine Vorgabe |
 
-- Profi-Muay-Thai ist nicht einheitlich: 5 × 3:00 mit 2:00 Pause (WMC, 2020), in den USA 3 oder 5 Runden mit 1:00 Pause.
-- World Taekwondo, WKF und World Boxing wurden als Kopien auf Seiten nationaler Verbände gelesen. Neuere Fassungen und Amateur-MMA sind nicht geprüft.
+Die Nutzungsbedingungen und robots.txt der Verbände wurden erst nach dem Lesen der Regelwerke geprüft. IBJJF untersagt automatisches Auslesen; IJF, IFMA und WKF sperren in robots.txt bestimmte Programme, World Taekwondo alle; UWW war nicht prüfbar. Diese Regelwerke werden deshalb nicht verwendet, und die Uhr startet dort neutral mit 3 × 3:00 und 1:00 Pause. Bei WAKO und World Boxing fand sich kein Verbot; vollständig gelesen wurden die Bedingungen nicht.
+
+## Lizenz der Quellen für Uhr-Vorgaben
+
+Frei lizenziert (CC BY) und als Vorgabe genutzt: Mao 2022, Thurlow 2023, Ouergui 2020. Nur Fundstelle, keine Zahl daraus als Vorgabe: Rønnestad 2020 (30/15, CC BY-NC), Kamandulis 2018 (Schlagserien), Helgerud 2001 und Hazell 2014 (Lizenz ungeklärt). «4 × 4 Minuten» und «Sprint 30 s» bleiben als allgemein übliche Praxisformate ohne Quellenangabe in der App.

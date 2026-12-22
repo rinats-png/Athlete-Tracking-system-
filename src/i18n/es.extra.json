@@ -4712,8 +4712,7 @@
     "rest": "Descanso tras la serie",
     "restDefault": "Descanso: predeterminado",
     "restN": "{{s}} s de descanso",
-    "pair": "Alternar con el ejercicio anterior",
-    "pairRest": "Descanso también entre los dos"
+    "pair": "Alternar con el ejercicio anterior"
   },
   "aiConsent": {
     "title": "Consentimiento: que un modelo de lenguaje redacte textos",
@@ -5077,7 +5076,7 @@
         "max_60_60": "60/60 al máximo",
         "four_by_four": "4 × 4 minutos",
         "sit_30_240": "Sprint 30 s / 4 min",
-        "blocks_30_15": "30/15 en bloques",
+        "blocks_30_15": "30/15",
         "sprints_30m": "Sprints de 30 m",
         "for_time": "Por tiempo",
         "ladder": "Escalera",
@@ -5126,13 +5125,14 @@
         "max_60_60": "Lo máximo posible en cada intervalo. Formato práctico sin estudio, distinto del 60/60 constante.",
         "four_by_four": "Cuatro intervalos largos con tres minutos suaves entre ellos.",
         "sit_30_240": "Cuatro sprints con pausas largas. Muy duro, calienta bien antes.",
-        "blocks_30_15": "Tres veces 13 esfuerzos cortos. El estudio fue con ciclistas de élite; menos rondas también está bien.",
+        "blocks_30_15": "Esfuerzo corto, descanso más corto. Tú eliges las rondas y los bloques.",
         "sprints_30m": "Toca tras cada sprint y empieza el descanso.",
         "for_time": "El reloj avanza hasta marcar todas las rondas.",
         "ladder": "Un ejercicio, las repeticiones suben y bajan.",
-        "box_bursts": "Tres segundos de golpes rápidos al saco, diez suaves.",
+        "box_bursts": "Cinco segundos de golpes rápidos al saco, quince segundos suaves.",
         "kick_bursts": "Seis segundos de patadas, diez de descanso. El estudio empezó con tres bloques.",
-        "rules": "Tiempo de combate según el reglamento ({{name}})."
+        "rules": "Tiempo de combate según el reglamento ({{name}}).",
+        "own": "Ajuste neutro. Pon los asaltos, la duración y el descanso según tu reglamento."
       },
       "source": "Fuente: {{name}} · aún sin validar por un experto",
       "cap": "Como máximo (s)",

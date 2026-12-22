@@ -4712,8 +4712,7 @@
     "rest": "Repos après la série",
     "restDefault": "Repos : par défaut",
     "restN": "{{s}} s de repos",
-    "pair": "Alterner avec l’exercice précédent",
-    "pairRest": "Pause aussi entre les deux"
+    "pair": "Alterner avec l’exercice précédent"
   },
   "aiConsent": {
     "title": "Consentement : faire formuler des textes par un modèle de langage",
@@ -5077,7 +5076,7 @@
         "max_60_60": "60/60 à fond",
         "four_by_four": "4 × 4 minutes",
         "sit_30_240": "Sprint 30 s / 4 min",
-        "blocks_30_15": "30/15 par blocs",
+        "blocks_30_15": "30/15",
         "sprints_30m": "Sprints de 30 m",
         "for_time": "Contre la montre",
         "ladder": "Échelle",
@@ -5126,13 +5125,14 @@
         "max_60_60": "Le plus possible à chaque intervalle. Format de terrain sans étude, différent du 60/60 régulier.",
         "four_by_four": "Quatre longs intervalles, trois minutes faciles entre eux.",
         "sit_30_240": "Quatre sprints avec longues pauses. Très dur, bien s’échauffer avant.",
-        "blocks_30_15": "Trois fois 13 efforts courts. L’étude portait sur des cyclistes d’élite, moins de répétitions convient aussi.",
+        "blocks_30_15": "Effort court, pause plus courte. Tu règles toi-même les répétitions et les blocs.",
         "sprints_30m": "Touche l’écran après chaque sprint, puis la pause démarre.",
         "for_time": "Le chrono tourne jusqu’à ce que tous les tours soient cochés.",
         "ladder": "Un exercice, les répétitions montent puis redescendent.",
-        "box_bursts": "Trois secondes de frappes rapides au sac, dix secondes faciles.",
+        "box_bursts": "Cinq secondes de frappes rapides au sac, quinze secondes tranquilles.",
         "kick_bursts": "Six secondes de coups de pied, dix secondes de pause. L’étude commençait par trois blocs.",
-        "rules": "Durée de combat selon le règlement ({{name}})."
+        "rules": "Durée de combat selon le règlement ({{name}}).",
+        "own": "Réglage neutre. Adapte les rounds, la durée et la pause à ton règlement."
       },
       "source": "Source : {{name}} · pas encore validée par un expert",
       "cap": "Au maximum (s)",

@@ -1,6 +1,10 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { setFormat, SET_FORMATS } from '../src/data/setFormats'
 import { applyFormat, carryFormat, clearFormat, repTotal, shareOf, type FormatRow } from '../src/domain/setFormats'
+import { customSession, type FreePick } from '../src/domain/freeSession'
+import { rowsWithFields } from '../src/domain/setLog'
+import { supersetGroups } from '../src/domain/superset'
+import { openGuest } from './helpers'
 
 /** Satzformen (docs/training/): ordnen, nicht urteilen. Kein Feld im Bestand. */
 const open = (n: number, weightKg: number | null = null, reps: number | null = null): FormatRow[] => Array.from({ length: n }, () => ({ done: false, values: { weightKg, reps } }))
@@ -70,5 +74,76 @@ test.describe('Fachlogik', () => {
       expect(f.status).toBe('unreviewed')
       expect(f.steps.length).toBeLessThanOrEqual(20)
     }
+  })
+})
+
+test('Offene Ziele bleiben offen, wenn die Übungsdatenbank nachlädt', () => {
+  const rows = applyFormat(open(3, 100, 8), 'rest_pause', steps('rest_pause'))
+  expect(rowsWithFields(rows, open(3, null, 8)).map((r) => r.values.reps)).toEqual([null, null, null])
+})
+
+test('Kontrast: verbundene Übungen teilen einen Buchstaben, die erste kann keine davor haben', () => {
+  const pick = (name: string, pair = false): FreePick => ({ exerciseId: '', name, sets: 3, reps: '5', pair })
+  const groups = (picks: FreePick[]) => [...supersetGroups(customSession('f', 'T', picks).blocks)]
+  expect(groups([pick('a', true), pick('b')])).toEqual([])
+  expect(groups([pick('a'), pick('b', true), pick('c'), pick('d', true)])).toEqual([[0, 'A'], [1, 'A'], [2, 'B'], [3, 'B']])
+  expect(groups([pick('a'), pick('b', true), pick('c', true)]).map(([, l]) => l)).toEqual(['A', 'A', 'A'])
+})
+
+test.describe('Im freien Training', () => {
+  const start = async (page: Page, ids: string[], pair = false) => {
+    await openGuest(page)
+    await page.goto('/plan/frei/neu')
+    for (const [query, id] of ids.map((x) => x.split('|'))) {
+      await page.getByTestId('free-search').fill(query)
+      await page.getByTestId(`free-add-${id}`).click()
+    }
+    if (pair) await page.getByTestId('free-pair-1').check()
+    await page.getByTestId('free-build-start').click()
+    await page.getByTestId('setlog-stage-close').click()
+  }
+
+  test('10 × 10: Sätze, Ziel, Summe ohne Urteil, Rückweg', async ({ page }) => {
+    await start(page, ['goblet|EX_KB_082_GOBLET_SQUAT'])
+    await page.getByTestId('setfmt-open-0').click()
+    await page.getByTestId('setfmt-0-gvt_10x10').click()
+    await expect(page.locator('[data-testid^="setlog-tick-0-"]')).toHaveCount(10)
+    await expect(page.getByTestId('setfmt-source-0')).toContainText('ungeprüft')
+    await page.getByTestId('setlog-0-0-weightKg').fill('24')
+    await page.getByTestId('setlog-tick-0-0').click()
+    await expect(page.getByTestId('setlog-0-9-weightKg')).toHaveValue('24')
+    // 320 px: Auswahl und Summe ohne Querlauf.
+    await page.setViewportSize({ width: 320, height: 640 })
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+    await page.getByTestId('setfmt-list-0').scrollIntoViewIfNeeded()
+    await page.screenshot({ path: test.info().outputPath('satzform-320.png') })
+    for (let i = 1; i < 8; i++) await page.getByTestId(`setlog-tick-0-${i}`).click()
+    for (const i of [8, 9]) {
+      await page.getByTestId(`setlog-0-${i}-reps`).fill('3')
+      await page.getByTestId(`setlog-tick-0-${i}`).click()
+    }
+    await expect(page.getByTestId('setlog-total-0')).toHaveText('86 von 100 Wiederholungen')
+    await expect(page.getByTestId('set-logger')).not.toContainText(/fehlgeschlagen|nicht geschafft/i)
+    // Neu laden: die Form und die Zahlen stehen noch da.
+    await page.reload()
+    await expect(page.getByTestId('setlog-total-0')).toHaveText('86 von 100 Wiederholungen')
+  })
+
+  test('Cluster: im Block 20 s, nach dem Block die normale Pause', async ({ page }) => {
+    await start(page, ['goblet|EX_KB_082_GOBLET_SQUAT'])
+    await page.getByTestId('setfmt-open-0').click()
+    await page.getByTestId('setfmt-0-cluster').click()
+    await page.getByTestId('setlog-done-set').click()
+    const ring = async () => page.evaluate(() => (JSON.parse(localStorage.getItem('kydon.workout.active.v1') ?? '{}').data?.logger?.restTotal ?? 0) as number)
+    await expect.poll(ring).toBe(20)
+  })
+
+  test('Kontrast: der Fokus wechselt zur zweiten Übung, Satzformen gibt es dort nicht', async ({ page }) => {
+    await start(page, ['kniebeuge (back|EX_STR_BAR_001_KNIEBEUGE', 'goblet|EX_KB_082_GOBLET_SQUAT'], true)
+    await expect(page.getByTestId('setlog-superset-1')).toBeVisible()
+    await expect(page.getByTestId('setfmt-open-0')).toHaveCount(0)
+    const first = await page.getByTestId('setlog-focus-name').textContent()
+    await page.getByTestId('setlog-done-set').click()
+    await expect(page.getByTestId('setlog-focus-name')).not.toHaveText(first!)
   })
 })

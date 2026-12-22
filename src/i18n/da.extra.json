@@ -4712,8 +4712,7 @@
     "rest": "Pause efter sættet",
     "restDefault": "Pause: standard",
     "restN": "{{s}} s pause",
-    "pair": "Skift med øvelsen før",
-    "pairRest": "Pause også mellem de to"
+    "pair": "Skift med øvelsen før"
   },
   "aiConsent": {
     "title": "Samtykke: lad en sprogmodel formulere tekster",
@@ -5077,7 +5076,7 @@
         "max_60_60": "60/60 så meget som muligt",
         "four_by_four": "4 × 4 minutter",
         "sit_30_240": "30 s sprint / 4 min",
-        "blocks_30_15": "30/15 i blokke",
+        "blocks_30_15": "30/15",
         "sprints_30m": "30 m-sprinter",
         "for_time": "På tid",
         "ladder": "Stige",
@@ -5126,13 +5125,14 @@
         "max_60_60": "Så meget som muligt i hver runde. Praksisformat uden studie, ikke det samme som 60/60 jævnt.",
         "four_by_four": "Fire lange intervaller med tre rolige minutter imellem.",
         "sit_30_240": "Fire sprinter med lange pauser. Meget hårdt, varm godt op først.",
-        "blocks_30_15": "Tre gange 13 korte arbejdsperioder. Studiet var med elitecyklister, færre runder er i orden.",
+        "blocks_30_15": "Kort arbejde, kortere pause. Du vælger selv runder og blokke.",
         "sprints_30m": "Tryk efter hver sprint, så starter pausen.",
         "for_time": "Uret tæller op, til alle runder er trykket af.",
         "ladder": "Én øvelse, gentagelserne stiger og falder igen.",
-        "box_bursts": "Tre sekunders hurtige slag på sækken, ti sekunder roligt.",
+        "box_bursts": "Fem sekunders hurtige slag på sækken, femten sekunder roligt.",
         "kick_bursts": "Seks sekunders spark, ti sekunders pause. Studiet begyndte med tre blokke.",
-        "rules": "Kamptid efter reglerne ({{name}})."
+        "rules": "Kamptid efter reglerne ({{name}}).",
+        "own": "Neutral indstilling. Sæt runder, kamptid og pause efter dit regelsæt."
       },
       "source": "Kilde: {{name}} · endnu ikke fagligt godkendt",
       "cap": "Højst (sek.)",

@@ -4712,8 +4712,7 @@
     "rest": "Pause nach dem Satz",
     "restDefault": "Pause: Vorgabe",
     "restN": "{{s}} s Pause",
-    "pair": "Mit der Übung davor abwechseln",
-    "pairRest": "Pause auch zwischen den beiden"
+    "pair": "Mit der Übung davor abwechseln"
   },
   "aiConsent": {
     "title": "Einwilligung: Texte von einem Sprachmodell formulieren lassen",
@@ -5077,7 +5076,7 @@
         "max_60_60": "60/60 so viel wie möglich",
         "four_by_four": "4 × 4 Minuten",
         "sit_30_240": "30 s Sprint / 4 min",
-        "blocks_30_15": "30/15 in Blöcken",
+        "blocks_30_15": "30/15",
         "sprints_30m": "30-m-Sprints",
         "for_time": "Auf Zeit",
         "ladder": "Leiter",
@@ -5126,13 +5125,14 @@
         "max_60_60": "Jede Runde so viel wie möglich. Praxisformat ohne Studie, nicht dasselbe wie 60/60 gleichmäßig.",
         "four_by_four": "Vier lange Intervalle, dazwischen drei Minuten locker.",
         "sit_30_240": "Vier Sprints mit langer Pause. Sehr anstrengend, vorher gut aufwärmen.",
-        "blocks_30_15": "Dreimal 13 kurze Belastungen. Der Versuch lief mit Elite-Radfahrern, weniger Runden sind in Ordnung.",
+        "blocks_30_15": "Kurze Belastung, kürzere Pause. Runden und Blöcke stellst du selbst ein.",
         "sprints_30m": "Nach jedem Sprint tippen, dann läuft die Pause.",
         "for_time": "Die Uhr zählt hoch, bis alle Runden angetippt sind.",
         "ladder": "Eine Übung, die Wiederholungen steigen und fallen.",
-        "box_bursts": "Drei Sekunden schnelle Schläge am Sandsack, zehn Sekunden locker.",
+        "box_bursts": "Fünf Sekunden schnelle Schläge am Sandsack, fünfzehn Sekunden locker.",
         "kick_bursts": "Sechs Sekunden Tritte, zehn Sekunden Pause. Der Versuch begann mit drei Blöcken.",
-        "rules": "Kampfzeit nach dem Regelwerk ({{name}})."
+        "rules": "Kampfzeit nach dem Regelwerk ({{name}}).",
+        "own": "Neutral voreingestellt. Stell Runden, Kampfzeit und Pause nach deinem Regelwerk ein."
       },
       "source": "Quelle: {{name}} · fachlich noch nicht freigegeben",
       "cap": "Höchstens (Sek.)",

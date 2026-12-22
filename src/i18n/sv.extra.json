@@ -4712,8 +4712,7 @@
     "rest": "Vila efter setet",
     "restDefault": "Vila: standard",
     "restN": "{{s}} s vila",
-    "pair": "Växla med övningen före",
-    "pairRest": "Vila även mellan de två"
+    "pair": "Växla med övningen före"
   },
   "aiConsent": {
     "title": "Samtycke: låt en språkmodell formulera texter",
@@ -5077,7 +5076,7 @@
         "max_60_60": "60/60 så mycket som möjligt",
         "four_by_four": "4 × 4 minuter",
         "sit_30_240": "30 s sprint / 4 min",
-        "blocks_30_15": "30/15 i block",
+        "blocks_30_15": "30/15",
         "sprints_30m": "30 m-sprinter",
         "for_time": "På tid",
         "ladder": "Stege",
@@ -5126,13 +5125,14 @@
         "max_60_60": "Så mycket som möjligt varje runda. Praktikformat utan studie, inte samma som 60/60 jämnt.",
         "four_by_four": "Fyra långa intervaller med tre lugna minuter emellan.",
         "sit_30_240": "Fyra sprinter med lång vila. Mycket hårt, värm upp väl först.",
-        "blocks_30_15": "Tre gånger 13 korta arbetsperioder. Studien gjordes med elitcyklister, färre rundor går bra.",
+        "blocks_30_15": "Kort arbete, kortare vila. Du ställer själv in rundor och block.",
         "sprints_30m": "Tryck efter varje sprint, sedan startar vilan.",
         "for_time": "Klockan räknar upp tills alla varv är markerade.",
         "ladder": "En övning, repetitionerna ökar och minskar igen.",
-        "box_bursts": "Tre sekunder snabba slag på säcken, tio sekunder lugnt.",
+        "box_bursts": "Fem sekunder snabba slag på säcken, femton sekunder lugnt.",
         "kick_bursts": "Sex sekunder sparkar, tio sekunder vila. Studien började med tre block.",
-        "rules": "Matchtid enligt reglerna ({{name}})."
+        "rules": "Matchtid enligt reglerna ({{name}}).",
+        "own": "Neutral förinställning. Ställ in ronder, matchtid och vila enligt ditt regelverk."
       },
       "source": "Källa: {{name}} · ännu inte fackligt godkänd",
       "cap": "Högst (sek)",

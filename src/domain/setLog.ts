@@ -194,11 +194,12 @@ export function rowsAfterSwap<R extends { done: boolean; was?: LoggedExercise }>
  * Sätze bekommen die Felder der Übung samt Planvorgabe. Erledigtes und
  * Eingetragenes bleibt.
  */
-export function rowsWithFields<R extends { done: boolean; edited?: boolean; values: Partial<Record<SetField, number | null>> }>(old: R[], fresh: R[]): R[] {
+export function rowsWithFields<R extends { done: boolean; edited?: boolean; fmt?: string; values: Partial<Record<SetField, number | null>> }>(old: R[], fresh: R[]): R[] {
   return old.map((r, i) => {
     if (r.done) return r
     const planned: R['values'] = (fresh[i] ?? fresh[fresh.length - 1])?.values ?? {}
-    const kept = r.edited ? r.values : (Object.fromEntries(Object.entries(r.values).filter(([k, v]) => k in planned && v != null)) as R['values'])
+    // Eine Satzform hat eigene Ziele, auch «offen»: der Plan füllt sie nicht.
+    const kept = r.edited || r.fmt ? r.values : (Object.fromEntries(Object.entries(r.values).filter(([k, v]) => k in planned && v != null)) as R['values'])
     return { ...r, values: { ...planned, ...kept } }
   })
 }

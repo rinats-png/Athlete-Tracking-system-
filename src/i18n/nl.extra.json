@@ -4712,8 +4712,7 @@
     "rest": "Rust na de set",
     "restDefault": "Rust: standaard",
     "restN": "{{s}} s rust",
-    "pair": "Afwisselen met de vorige oefening",
-    "pairRest": "Ook rust tussen de twee"
+    "pair": "Afwisselen met de vorige oefening"
   },
   "aiConsent": {
     "title": "Toestemming: teksten laten formuleren door een taalmodel",
@@ -5077,7 +5076,7 @@
         "max_60_60": "60/60 zo veel mogelijk",
         "four_by_four": "4 × 4 minuten",
         "sit_30_240": "30 s sprint / 4 min",
-        "blocks_30_15": "30/15 in blokken",
+        "blocks_30_15": "30/15",
         "sprints_30m": "30 m-sprints",
         "for_time": "Op tijd",
         "ladder": "Ladder",
@@ -5126,13 +5125,14 @@
         "max_60_60": "Elke ronde zo veel mogelijk. Praktijkformat zonder onderzoek, niet hetzelfde als 60/60 gelijkmatig.",
         "four_by_four": "Vier lange intervallen, met drie rustige minuten ertussen.",
         "sit_30_240": "Vier sprints met lange rust. Erg zwaar, eerst goed opwarmen.",
-        "blocks_30_15": "Drie keer 13 korte inspanningen. Het onderzoek was met topwielrenners, minder rondes mag ook.",
+        "blocks_30_15": "Korte inspanning, kortere rust. Rondes en blokken stel je zelf in.",
         "sprints_30m": "Tik na elke sprint, dan start de rust.",
         "for_time": "De klok telt op tot alle rondes zijn aangetikt.",
         "ladder": "Eén oefening, de herhalingen lopen op en weer af.",
-        "box_bursts": "Drie seconden snelle stoten op de zak, tien seconden rustig.",
+        "box_bursts": "Vijf seconden snelle stoten op de zak, vijftien seconden rustig.",
         "kick_bursts": "Zes seconden trappen, tien seconden rust. Het onderzoek begon met drie blokken.",
-        "rules": "Partijduur volgens het reglement ({{name}})."
+        "rules": "Partijduur volgens het reglement ({{name}}).",
+        "own": "Neutrale voorinstelling. Stel rondes, wedstrijdtijd en rust in volgens jouw reglement."
       },
       "source": "Bron: {{name}} · nog niet vakkundig vrijgegeven",
       "cap": "Hoogstens (sec)",
