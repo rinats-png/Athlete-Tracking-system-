@@ -1265,6 +1265,8 @@
       "repeatSet": "Satz wiederholen",
       "newSet": "Leerer Satz",
       "e1rmUnsure": "(über 10 Wdh + RIR unsicher, kein Bestwert)",
+      "rirOver5": "Mehr als 5 in Reserve: keine e1RM-Schätzung",
+      "noReserve": "Reserve nicht angegeben, gerechnet bis zur Grenze",
       "duration": "Dauer",
       "rpe": "Anstrengung (RPE 1–10)",
       "toDiary": "Fliesst als Einheit mit {{load}} AU ins Tagebuch dieses Tages.",

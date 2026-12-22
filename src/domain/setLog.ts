@@ -155,7 +155,7 @@ export function workoutFromSets(
       id: ctx.newId(),
       exerciseKey: legacy ?? 'custom',
       customName: legacy ? '' : first.name.slice(0, 80),
-      sets: list.map((s) => ({ id: ctx.newId(), weightKg: s.weightKg ?? null, reps: repsOk(s) ? (s.reps as number) : null, ...(!repsOk(s) && timeOk(s) ? { durationS: Math.round(s.durationS as number) } : {}), ...(!repsOk(s) && distOk(s) ? { distanceM: Math.round(s.distanceM as number) } : {}), rir: s.rir != null && s.rir <= 5 ? s.rir : null, ...(s.kind ? { kind: s.kind } : {}), ...(s.motion ? { motion: s.motion } : {}) })),
+      sets: list.map((s) => ({ id: ctx.newId(), weightKg: s.weightKg ?? null, reps: repsOk(s) ? (s.reps as number) : null, ...(!repsOk(s) && timeOk(s) ? { durationS: Math.round(s.durationS as number) } : {}), ...(!repsOk(s) && distOk(s) ? { distanceM: Math.round(s.distanceM as number) } : {}), rir: s.rir != null && s.rir <= 5 ? s.rir : null, ...(s.rir != null && s.rir > 5 ? { rirOver5: true } : {}), ...(s.kind ? { kind: s.kind } : {}), ...(s.motion ? { motion: s.motion } : {}) })),
     }
   })
   return { id: ctx.id, day: ctx.day, title: ctx.title.slice(0, 60), exercises, durationMin: null, rpe: null, diarySessionId: ctx.diarySessionId, note: '', createdAt: ctx.now, updatedAt: ctx.now }

@@ -1,3 +1,6 @@
+import { parseWorkoutExport } from '../src/domain/workoutImport'
+import { e1rmReliable, exerciseSummary } from '../src/domain/training'
+import { CURRENT_SCHEMA_VERSION, MIGRATIONS, emptyData, parseStoredData, workoutSetSchema } from '../src/lib/store/schema'
 import { expect, test } from '@playwright/test'
 
 import { loadSpike, loadSummary } from '../src/domain/load'
@@ -1731,7 +1734,6 @@ test.describe('Training', () => {
   })
 
   test('C-54 Mangel: RIR über 5 wird im Log zu «keine Angabe» und ergibt einen e1RM', () => {
-    test.fail(true, 'Mangel M-C12: RIR 6–10 verworfen, Log rechnet mit RIR 0')
     const entered = logSet(1, 100, 5, 7)
     // Anstrengung 12: laut eigener Grenze keine verlässliche Schätzung
     expect(summarizeSession([entered], [], () => 'back_squat').exercises[0].metric).toBe('reps')
@@ -2537,4 +2539,37 @@ test.describe('Rückblick und Bericht', () => {
     expect(focusOutcome({ ...focus, createdAt: `${TODAY}T23:00:00.000Z` }, results)).toEqual({ result: null, change: null })
     expect(focusOutcome({ ...focus, dimension: null }, results)).toEqual({ result: null, change: null })
   })
+})
+
+test('M-C12: «mehr als 5 in Reserve» übersteht das Schema, eine ältere App behält den Satz', () => {
+  const set = { id: 's1', weightKg: 100, reps: 5, rir: null, rirOver5: true }
+  expect(workoutSetSchema.parse(set).rirOver5).toBe(true)
+  // Die ältere Fassung kennt das Feld nicht: sie übergeht es und behält den Satz.
+  const old = workoutSetSchema.omit({ rirOver5: true }).parse(set)
+  expect(old).toMatchObject({ id: 's1', weightKg: 100, reps: 5, rir: null })
+})
+
+test('M-C12: Import mit RPE unter 5 heisst «mehr als 5 in Reserve»; fehlende Reserve ist als Annahme markiert', () => {
+  const csv = ['"Date","Workout Name","Duration","Exercise Name","Set Order","Weight","Reps","Distance","Seconds","Notes","Workout Notes","RPE"',
+    '"2026-12-01 10:00:00","A","1h","Squat (Barbell)","1","100","5","0","0","","","3"'].join('\n')
+  expect(parseWorkoutExport(csv)!.workouts[0].exercises[0].sets[0]).toMatchObject({ rir: null, rirOver5: true })
+  const w = (rir: number | null) => ({ id: `w${rir}`, day: '2026-12-01', exercises: [{ id: 'e', exerciseKey: 'back_squat', customName: '', sets: [{ id: 's', weightKg: 100, reps: 5, rir }] }] }) as never
+  expect(exerciseSummary([w(null)])[0].noReserve).toBe(true)
+  expect(exerciseSummary([w(0)])[0].noReserve).toBe(false)
+})
+
+test('M-C12: ein angetippter Wert geht der Marke vor, nach dem Abwählen gilt sie wieder', () => {
+  const set = { weightKg: 100, reps: 5, rirOver5: true }
+  expect(e1rmReliable({ ...set, rir: null })).toBe(false)
+  expect(e1rmReliable({ ...set, rir: 3 })).toBe(true)
+})
+
+test('M-C12: ein Bestand der Version 51 kommt samt Sätzen auf Version 52 an, ohne Lücke in der Kette', () => {
+  MIGRATIONS.forEach((m, i) => { if (i > 0) expect(m.from, m.describe).toBe(MIGRATIONS[i - 1].to) })
+  expect(MIGRATIONS.at(-1)!.to).toBe(CURRENT_SCHEMA_VERSION)
+  const alt = { ...emptyData(), version: 51 }
+  alt.athletes[0].workouts = [{ id: 'w', day: '2026-12-01', title: '', exercises: [{ id: 'e', exerciseKey: 'back_squat', customName: '', sets: [{ id: 's', weightKg: 100, reps: 5, rir: 2 }] }], durationMin: null, rpe: null, diarySessionId: null, note: '', createdAt: '2026-12-01T10:00:00.000Z', updatedAt: '2026-12-01T10:00:00.000Z' }] as never
+  const neu = parseStoredData(alt) as { data: { version: number; athletes: { workouts: { exercises: { sets: unknown[] }[] }[] }[] } }
+  expect(neu.data.version).toBe(CURRENT_SCHEMA_VERSION)
+  expect(neu.data.athletes[0].workouts[0].exercises[0].sets[0]).toMatchObject({ weightKg: 100, reps: 5, rir: 2 })
 })
