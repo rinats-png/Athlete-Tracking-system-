@@ -352,3 +352,12 @@ export async function querBlickDannHochkant(page: Page, querAusgeblendet: string
   for (const id of querAusgeblendet) await expect(page.getByTestId(id)).toBeVisible()
 }
 
+/**
+ * Schalter des geprüften Baus (`VITE_TRAINING_PLAN`, übernimmt playwright.config.ts
+ * aus `<KYDON_DIST>.env`). `PLAN_ON`: der Trainingsbereich ist sichtbar. `PLAN_LIVE`
+ * (`on`): sichtbar, aber nur mit fachlich geprüften Regeln — ungeprüfte Regeln
+ * und Pläne gibt es nur in der Vorschau (Regel 11).
+ */
+export const PLAN_ON = ['preview', 'on'].includes(process.env.VITE_TRAINING_PLAN ?? '')
+export const PLAN_LIVE = process.env.VITE_TRAINING_PLAN === 'on'
+export const PLAN_OFF_REASON = 'Trainingsbereich in diesem Bau aus'

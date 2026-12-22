@@ -4556,6 +4556,7 @@
     "eyebrow": "Vrije training",
     "catalogTitle": "Training uit de catalogus",
     "catalogIntro": "Kies een plan en daaruit een training. Het plan zelf wordt niet overgenomen.",
+    "catalogNone": "Er is nog geen vakinhoudelijk gecontroleerd plan. Stel de training zelf samen.",
     "pickSession": "Kies een training",
     "week": "Week",
     "items": "Onderdelen: {{n}}",

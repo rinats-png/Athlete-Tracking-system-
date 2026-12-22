@@ -4556,6 +4556,7 @@
     "eyebrow": "Free training",
     "catalogTitle": "Session from the catalogue",
     "catalogIntro": "Pick a plan and a session from it. The plan itself is not adopted.",
+    "catalogNone": "No plan has passed expert review yet. Build the session yourself.",
     "pickSession": "Pick a session",
     "week": "Week",
     "items": "Parts: {{n}}",

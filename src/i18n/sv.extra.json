@@ -4556,6 +4556,7 @@
     "eyebrow": "Fri träning",
     "catalogTitle": "Pass från katalogen",
     "catalogIntro": "Välj en plan och ett pass ur den. Planen tas inte över.",
+    "catalogNone": "Det finns ännu ingen fackgranskad plan. Sätt ihop passet själv.",
     "pickSession": "Välj ett pass",
     "week": "Vecka",
     "items": "Delar: {{n}}",

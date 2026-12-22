@@ -4556,6 +4556,7 @@
     "eyebrow": "Fri trening",
     "catalogTitle": "Økt fra katalogen",
     "catalogIntro": "Velg en plan og en økt fra den. Selve planen tas ikke i bruk.",
+    "catalogNone": "Det finnes ennå ingen faglig kontrollert plan. Sett sammen økten selv.",
     "pickSession": "Velg en økt",
     "week": "Uke",
     "items": "Deler: {{n}}",

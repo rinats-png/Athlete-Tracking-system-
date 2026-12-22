@@ -1,11 +1,12 @@
 import { expect, test } from '@playwright/test'
-import { openDemo } from './helpers'
+import { openDemo, PLAN_ON, PLAN_OFF_REASON } from './helpers'
 
 /** Trainingsbereich Etappe 7: «Warum diese Einheit?». */
 
 const base = { weekFrom: 1, weekTo: null, title: '', note: '', blocks: [], highIntensity: false, coachModified: false, coachModificationReason: null, removed: false, retestMetric: '' }
 
 test('Block: Regeleinheit zeigt Regel, Evidenz, Prüfstatus, Grenzen, Quellen, Messgröße; offene und eigene sagen, dass es keine belegte Dosis gibt', async ({ page }) => {
+  test.skip(!PLAN_ON, PLAN_OFF_REASON)
   await openDemo(page)
   await page.evaluate((b) => {
     const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)

@@ -4556,6 +4556,7 @@
     "eyebrow": "Freies Training",
     "catalogTitle": "Einheit aus dem Katalog",
     "catalogIntro": "Wähle einen Plan und daraus eine Einheit. Der Plan wird dabei nicht übernommen.",
+    "catalogNone": "Noch gibt es keinen fachlich geprüften Plan. Stelle dir die Einheit selbst zusammen.",
     "pickSession": "Wähle eine Einheit",
     "week": "Woche",
     "items": "Teile: {{n}}",

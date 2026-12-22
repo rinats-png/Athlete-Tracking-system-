@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openDemo } from './helpers'
+import { openDemo, PLAN_ON, PLAN_OFF_REASON } from './helpers'
 import { addExercise, addOwnSession, copyWeek, createOwnBlock, deleteOwnSession, duplicateSession, openSessionsOn, removeExercise } from '../src/domain/trainingBlock'
 import { CURRENT_SCHEMA_VERSION, emptyData, parseStoredData } from '../src/lib/store/schema'
 
@@ -64,6 +64,7 @@ test.describe('Eigener Plan: Fachlogik', () => {
 
 test.describe('Eigener Plan: Bildschirm', () => {
   test('anlegen, Einheit hinzufügen, kopieren, Woche kopieren; Kalender zeigt den Titel', async ({ page }) => {
+    test.skip(!PLAN_ON, PLAN_OFF_REASON)
     await openDemo(page)
     await page.evaluate(() => {
       const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
@@ -114,6 +115,7 @@ test.describe('Eigener Plan: Übungen', () => {
   })
 
   test('Bildschirm: Katalogübung und freie Übung werden angelegt und im Block gezeigt', async ({ page }) => {
+    test.skip(!PLAN_ON, PLAN_OFF_REASON)
     await openDemo(page)
     await page.evaluate(() => {
       const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)

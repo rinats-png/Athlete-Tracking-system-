@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { blockReviewState, sessionReviewState } from '../src/domain/planReview'
 import type { EvidenceRule } from '../src/domain/trainingTypes'
 import type { StoredTrainingBlock } from '../src/lib/store/localStore'
-import { openDemo } from './helpers'
+import { openDemo, PLAN_ON, PLAN_OFF_REASON } from './helpers'
 
 /**
  * Kennzeichnung ungeprüfter Regeln (Umbauplan Sprint 0, Punkt 3; Regel 11).
@@ -61,6 +61,7 @@ test.describe('Sichtbar, wo der Plan benutzt wird', () => {
   }
 
   test('ungeprüfter Block: Heute, Hub, Kalender, Startauswahl und Player zeigen es', async ({ page }) => {
+    test.skip(!PLAN_ON, PLAN_OFF_REASON)
     await seed(page, [session('heute', 'open', weekday())])
     await page.goto('/', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('today-unreviewed')).toContainText('Fachlich noch nicht geprüft')
@@ -75,6 +76,7 @@ test.describe('Sichtbar, wo der Plan benutzt wird', () => {
   })
 
   test('nur eigene Einheiten: kein Hinweis', async ({ page }) => {
+    test.skip(!PLAN_ON, PLAN_OFF_REASON)
     await seed(page, [session('heute', 'own', weekday())])
     await page.goto('/plan', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('hub-block')).toBeVisible()
