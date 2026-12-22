@@ -45,12 +45,20 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Gruppe B: `run_2_mile` (Armee 1988) ohne ausdrücklichen Lizenzhinweis; Marathon-Finisher bleibt ausgeschlossen; Rechte an Judogi-Tabellen | Betreiber |
 | Weg, Athleten mit eigenem Konto einzuladen und zu verknüpfen, fehlt in der Oberfläche. Vorschlag: [VORSCHLAG-ATHLETENEINLADUNG.md](sprint/VORSCHLAG-ATHLETENEINLADUNG.md) | Betreiber (berührt Nutzerdaten und RLS) |
 | Firefox und WebKit: laufen über GitHub (`.github/workflows/browser-abnahme.yml`, Zweig `cloud/browserlauf`), erstes Ergebnis steht aus. Echter Bildschirmleser und echtes Telefon fehlen weiter | Cloud, danach Betreiber (Gerät) |
-| Das Security Gate auf GitHub wird auf den Arbeitszweigen nicht fertig: Alle Browserfälle brauchen über zwei Stunden, erlaubt sind 30 Minuten. Letzter ganz grüner Lauf am 07.12. auf einem Designzweig. Typen, Zugriffsregeln, Schwachstellen und Geheimnissuche laufen vorher und greifen. Aufteilung in Arbeit | Cloud (Regression) |
+| Security Gate auf GitHub neu aufgeteilt: schnelles Tor auf jedem Zweig, alle Browserfälle in 10 Teilen auf `main`, Pull Requests und den Integrationszweigen. Teilzweige unter `cloud/` ohne Browserfälle. Erster vollständiger Lauf steht aus; letzter ganz grüner Lauf davor am 07.12. | Cloud (Regression) |
+| Beobachtungswerte (Y-Balance, Schulterbeweglichkeit, Knie zur Wand) werden laut `src/data/observations.ts` nie gegen eine Norm bewertet. Dürfen geprüfte Gruppenwerte dort als Orientierung ohne Note und Rang stehen? Bis zur Antwort nicht | Betreiber (Grundsatz) |
+| Zwei Prüffälle unter hoher Last rot, allein grün: `langzeit-ui` (Seite nach 5 s noch leer) und Bedienzeiten bei 250 Personen (Testtagbericht über 10 s, gedrosselt). Ladezeit der nachgeladenen Teile messen | Cloud (Regression) |
 | Gilt die Grenze von 30 Personen auch für die Rangliste innerhalb des eigenen Trainerteams? Bis zur Antwort bleibt sie, aber ohne wissenschaftlichen Anstrich | Betreiber (Grundsatz) |
 | Einladung: `athlete_invitations` verlangt eine E-Mail-Adresse und erlaubt Trainern direktes Schreiben; vor dem Bau über eine neue Migration lösen (Kriterien E1–E16 in `docs/sprint/ABNAHMEKRITERIEN-NEU.md`) | Cloud, nach Abnahme des Abgleichs |
-## Stand Sitzung Methoden (Zweig `cloud/s-methoden`)
+## Stand Sitzung Methoden (übernommen mit f10a3a7a, Fortsetzung auf `cloud/s-methoden-2`)
 
 Uhr und Kampfsport, Satzformen, Beweglichkeit bewegt/gehalten sind umgesetzt, nicht abgenommen. Unterlagen in `docs/training/`. Stand je Methode (84): `docs/training/METHODENSTAND.md`.
+
+Unabhängige Prüfung der 40 eingebauten Methoden ([Bericht](training/PRUEFUNG-METHODEN-2.md)): 20 stimmen, 15 kennzeichnen, 5 ändern, keine streichen. Offen daraus:
+
+- Betreiber: Dürfen ungeprüfte Uhrformate und Satzformen auch ohne Vorschauschalter sichtbar sein (Regel 11)? Vorschlag: nur 17, 20 und 63 ausblenden.
+- App-Code: sieben alte Uhr-Voreinstellungen kennzeichnen; Wortlaut bei 19, 21, 22; Übungstexte Nordic Curl und tiefe Hocke berichtigen; sechs Übersetzungsfehler.
+- Sitzung Methoden: `METHODENSTAND.md` und `ABGLEICH-METHODEN.md` nachführen.
 Unbeteiligte Gegenprüfung: Funde zu Satzformen, Uhr und Notizweg behoben; drei Funde im Gesundheitsabgleich an den Bearbeiter des Abgleichs weitergegeben. **K-046 (Widerruf) ist damit offen**.
 
 | Was | Wartet auf |
@@ -59,6 +67,8 @@ Unbeteiligte Gegenprüfung: Funde zu Satzformen, Uhr und Notizweg behoben; drei 
 | Einzeln gelöschte Gesundheitseinträge erreichen den Server nicht: `planHealthPush` bildet dafür nie einen Löschvermerk. Auch der Widerruf einer Kategorie räumt den Server nicht in jedem Fall | Bearbeiter des Abgleichs (P0) |
 | Kampfzeiten Judo, Ringen, BJJ, Taekwondo, Karate, Muay Thai: Verbandsseiten untersagen das Auslesen oder waren nicht prüfbar. Die Uhr startet neutral, die Zeit stellt der Nutzer ein. Zahlen von Hand nachtragen oder Verbände anfragen? | Betreiber |
 | Alle Uhr- und Satzformate sind ungeprüft (nur Lesung durch Modelle) | Fachperson |
+| Freies Training: Ein abgehakter Satz ohne Wiederholungen, Zeit oder Strecke (zum Beispiel nur mit Last) zählt auf dem Bildschirm als erfasst, fehlt danach aber ohne Hinweis im Trainingslog. Vorschlag: Hinweis am Satz, neuer Text in 8 Sprachen | Sitzung Training |
+| `bear_complex`: Die Pause im Katalog der Datenbank (`rest_seconds: 120`) weicht vom Protokoll ab (3–5 Minuten). Ob der Wert irgendwo wirkt, ist nicht geprüft; Migration nicht nebenbei ändern | Cloud |
 
 ## Stand 22.12. — Referenzdatenbank, Teil Leistungsdaten (Zweig `cloud/r-daten-verzeichnis`)
 
@@ -77,6 +87,7 @@ Zehn weitere offene Datensätze (Ausdauer, Sprung, Sprint, Wurf, Unterarmstütz)
 | KiGGS/DEGS Laktat Rad (OSF u8h9b): beste gefundene Quelle für Laktatschwellen, aber ohne Lizenz; bräuchte eine Anfrage | Entscheidung des Nutzers |
 | Concept2, World Aquatics, World Athletics: gesperrt ohne schriftliche Zustimmung | Entscheidung des Nutzers |
 | Sieben Lizenz- und Auskunftsanfragen (Schwimmen, HYROX, drei Datensätze) sind entworfen, nichts versendet: [anfragen-leistung.md](forschung/anfragen-leistung.md) | Freigabe des Nutzers |
+| Von den 98 Tests ohne Quelle haben vier gute freie Rohdaten (1000 m, 5 km, 10 km, Marathon), zwei mit Vorbehalt: [VORSCHLAG-98.md](forschung/referenzdb/VORSCHLAG-98.md). Noch nichts gerechnet | Sitzung Leistungsdaten |
 | Mendeley- und Dryad-Datensätze, die sich nur im Browser laden lassen (Verzeichnis, «nicht erreichbar») | Mensch lädt von Hand |
 | Eigene Varianten nötig: Shuttle-Run in FitnessGram-Fassung, Yo-Yo IR1 für Kinder über 16 m | Entscheidung des Nutzers |
 | Pflichtfeld Bahnlänge bei `swim_50m`, `swim_100m`, `swim_400m`; Mittelwert aus drei Sprüngen beim CMJ; Eingabeschritt 0,5 beim Shuttle-Run | Sitzung Referenzen |
@@ -171,7 +182,6 @@ Ergebnis in `docs/forschung/welle2/PAKETFEHLER.md` (KI-Prüfung am Original): 56
 
 | Offen | Wartet auf |
 |---|---|
-| `bear_complex`: Runden und Wiederholungen in die Anleitung aufnehmen, heute nennt sie nur die Abfolge | Sitzung mit App-Code, danach Übersetzung |
 | Dateinamen des Pakets standen in den Abgleichen A und B. Im aktuellen Stand entfernt, in der öffentlichen Historie bleiben sie | Betreiber: hinnehmen (keine Historie umschreiben) |
 
 ## Stand 22.12. — Abgleich der Zweitrecherche, Arbeitspaket A (Zweig `cloud/s-wissenschaft-ad`)
@@ -184,6 +194,8 @@ zusätzlich auswertbar: Illinois (Nachwuchsfussball) und Ruffier-Dickson (sitzen
 | Drei Protokollfehler auf `cloud/s-referenzen-abnahme` behoben; der Vorschlag `docs/forschung/welle2/protokollfehler-vorschlag.json` ist überholt. Übersetzungen muttersprachlich gegenlesen | Gegenlesung durch einen Menschen |
 | HYROX: Regelwerk gesperrt (Nutzungsbedingungen untersagen KI-Nutzung), Ranglistenwerte vorerst nicht nutzen (entschieden) | Lizenzanfrage vorbereiten |
 | Judogi-Hang: Testbild und `docs/bildauftrag.md` zeigen gestreckte statt gebeugte Arme | Bildsitzung |
+| Reaktive Agilität: Vorschrift nennt Median und Bestwert, vorbelegt und gespeichert wird nur der Bestwert | Sitzung Referenzen |
+| Ringertest: Einträge führen die Gruppe als Männer, die Quelle nennt kein Geschlecht (`entries.generated.ts`, `EINBAULISTE.md`) | Sitzung Referenzen |
 | `TESTSTATUS.md` bei `casualty_drag_20m`, `eccentric_adductor_strength`, `copenhagen_adductor_hold` veraltet | Koordination |
 | Neue Varianten in `varianten.json` ergänzen; Sprintzeiten aus Andrašić 2021 (5, 10, 20 m) prüfen | Forschung, nach Freigabe der Reihenfolge |
 
@@ -629,3 +641,16 @@ Integriert in `research/kydon-marktanalyse-m1` (gepusht, Stand 710e765): M1 Pake
 - **Offen (Quellen):** K05 (57 % als erste Verlängerung, nicht Monatskündigung) und K03 (CAC 365 € gegen 60 € gegen ~48 USD) am Original prüfen; FX-Kurs bestätigen.
 - **Offen (Paket N):** Ausgabe mit Dashboard, HTML, PDF, ZIP, Quellenindex und Empfehlungen. Die 22 Auswertungen brauchen deine Bestätigung (`docs/marktanalyse/m1/paket/N-plan.md`).
 - **Hinweis:** Commit-Trailer ohne Modellnamen, weil `CLAUDE.md` das verlangt.
+
+## Stand Sitzung Training — Startpaket-Reserve
+
+- Startpaket 1366 KiB (vorher 1496, Grenze 1500): Anmeldung, Passwort-Zurücksetzen, Vorspann, Einstiegstexte, «Heute», Übersicht und Diagnostik liegen in eigenen Bausteinen. Die übertragene Menge beim ersten Besuch bleibt gleich; der Service Worker hält alles offline vor.
+- Nicht gemacht: Demobestand (rund 11 KB) und Referenzbestand (rund 150 KB, braucht die Bewertung beim Start) bleiben im Startpaket.
+
+## Beobachtet, noch offen (Training)
+
+- Der Player lässt sich beenden, bevor die Übungsdaten geladen sind.
+- Ein durch einen neuen Block abgelöster Plan steht als «pausiert», nicht als «abgeschlossen».
+- Erwachsene bekommen aus der Griffkraft keine Lücke mehr für den berechneten Plan (ab 18 nur Orientierung).
+- Fällt der Zusatzteil des Wörterbuchs ganz aus, zeigen Bildschirme Schlüsselnamen.
+- Wird die Rundenuhr aus dem Player gestartet, geht die Notiz der Uhr verloren (der Player übernimmt nur Dauer, RPE, Strecke, Runden, Wiederholungen, Puls).

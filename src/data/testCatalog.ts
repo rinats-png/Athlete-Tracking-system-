@@ -336,8 +336,8 @@ const TEST_BLUEPRINTS: TestBlueprint[] = [
       en: '5 rounds of 7 unbroken repetitions. The heaviest completed round counts.',
     },
     instructions: {
-      de: 'Power Clean, Front Squat, Push Press, Back Squat, Push Press — ohne Absetzen.',
-      en: 'Power clean, front squat, push press, back squat, push press — without setting the bar down.',
+      de: '5 Runden zu 7 Wiederholungen. Eine Wiederholung ist Power Clean, Front Squat, Push Press, Back Squat, Push Press. Innerhalb einer Runde die Hantel nicht absetzen. Zwischen den Runden 3–5 Minuten Pause, dann die Last steigern.',
+      en: '5 rounds of 7 repetitions. One repetition is power clean, front squat, push press, back squat, push press. Do not set the bar down within a round. Rest 3–5 minutes between rounds, then increase the load.',
     },
     equipmentIds: [['barbell']],
     equipment: { de: 'Langhantel, Scheiben', en: 'Barbell, plates' },

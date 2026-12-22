@@ -72,11 +72,10 @@ test.describe('Bestand', () => {
     }
   })
 
-  test('Männer 70 bis 79 bis 59 kg: zwei Personen stehen wohl doppelt, deshalb nur kleine Stichprobe', () => {
+  test('Männer 70 bis 79 bis 59 kg: nach der Bereinigung doppelter Namen nur kleine Stichprobe', () => {
     const gruppe = opl.filter((e) => /_male_dreikampf_geprueft_-59-70$/.test(e.id!))
-    expect(gruppe.map((e) => [e.testSlug, e.source.n, e.persons, shownOf(e)!.tier])).toEqual(
-      ['back_squat_1rm', 'bench_press_1rm', 'deadlift_1rm'].map((slug) => [slug, 50, 48, 'orientation']))
-    for (const e of opl) if (!gruppe.includes(e)) expect(e.persons, e.id).toBeUndefined()
+    expect(gruppe.map((e) => [e.testSlug, e.source.n, shownOf(e)!.tier])).toEqual(
+      ['back_squat_1rm', 'bench_press_1rm', 'deadlift_1rm'].map((slug) => [slug, 48, 'orientation']))
   })
 
   test('nie eine Stufe, immer als Wettkampffeld, eigene Auswertung und gemeinfrei gekennzeichnet', () => {

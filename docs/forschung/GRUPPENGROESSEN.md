@@ -57,7 +57,7 @@ Gespeicherte Ergebnisse bleiben unverändert. Eine früher gezeigte Einordnung a
 
 | Gruppe | Ergebnis |
 |---|---|
-| Kraftdreikampf, 82 Gruppen mit 50–119 und 18 mit 30–49 Personen | 97 freigegeben, 3 bleiben wegen Unsicherheit über 15 % zurück. Die App zeigt je Personengruppe eine der beiden Kennzahlen (Last in der Gewichtsklasse, sonst Last je Körpergewicht): zusammen 400 von 801 |
+| Kraftdreikampf, 100 Gruppen mit 30–119 Personen | 97 freigegeben (75 mit Median, 22 als kleine Stichprobe), 3 bleiben wegen Unsicherheit über 15 % zurück. Die App zeigt je Personengruppe eine der beiden Kennzahlen (Last in der Gewichtsklasse, sonst Last je Körpergewicht): zusammen 400 von 801 |
 | Kraftdreikampf, 110 Gruppen mit 200–399 Personen | jetzt mit P10 und P90 |
 | Kraftdreikampf unter 20 Jahren, mit Stützausrüstung, Nachwuchsklassen | bleiben zurück: fachliche Gründe, nicht die Grösse |
 | Illinois, Ruffier-Dickson | unter 30 Personen, nur persönlicher Vergleich |
@@ -77,7 +77,7 @@ Gespeicherte Ergebnisse bleiben unverändert. Eine früher gezeigte Einordnung a
 | DAFIS, Beep-Test (PMC7932997) | 4868 Jungen und 4916 Mädchen über 10–18 Jahre zusammen | kein Vergleich |
 | Mangine 2018, Fran und Grace (PMC6102159) | Personen je Workout nicht genannt | kein Vergleich |
 | AMCOHF 2026, VO₂max Fahrrad ([10.1007/s00421-025-05978-w](https://doi.org/10.1007/s00421-025-05978-w)) | Gruppengrösse abzüglich aller Personen desselben Geschlechts ohne gemessenen Wert: Männer 34, 61, 87, 79; Frauen 60, 85, 94, 45 | mit dieser Untergrenze |
-| OpenPowerlifting, Männer 70–79 bis 59 kg | 50, davon wohl zwei unter vertauschtem Namen doppelt ([Prüfung](referenzdb/PRUEFUNG-KDK-KLEIN.md)) | 48, also kleine Stichprobe |
+| OpenPowerlifting | jede Person einmal, mit ihrem jüngsten Wettkampf. Vertauschte Vor- und Nachnamen sind seit [Nachtrag 13](referenzdb/PRUEFUNG.md) zusammengeführt; dadurch sind Männer 70–79 bis 59 kg nur noch 48 Personen | Personenzahl der Auswertung |
 
 Übrige Quellen: Personenzahl je Gruppe wie gedruckt. Bei Nowak 2024 (Sprung Fussball, eine Akademie, 2018–2022) ist offen, ob Spieler in mehreren Jahren
 vorkommen. Gemessen wurde einmal im Jahr, im Juni; innerhalb eines Lebensjahrs steht dieselbe Person damit in der Regel nur einmal.

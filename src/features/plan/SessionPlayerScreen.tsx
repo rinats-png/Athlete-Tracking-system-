@@ -95,18 +95,19 @@ function targetOf(session: StoredPlannedSession): { min: number; max: number } |
 
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.max(0, Math.ceil(s % 60)) % 60).padStart(2, '0')}`
 
-/** Je Athlet neu aufgebaut: abgehakte Sätze im Bildschirm gehen nie zum nächsten mit. */
 function heldBlock(blocks: StoredTrainingBlock[], active: StoredTrainingBlock | null, unit: ActiveWorkout | null, s: string | null, d: string | null) {
   if (!unit || !s || !d || unit.path !== `/plan/heute?s=${encodeURIComponent(s)}&d=${d}`) return null
   if (active && findOpenOccurrence(active, s, d)) return null
-  for (const b of blocks) {
-    if (b.status !== 'paused') continue
+  for (const b of [...blocks].reverse()) {
+    // Auch ein abgeschlossener: beim Start eines Bibliotheksplans wird der alte beendet.
+    if (b.status === 'active') continue
     const held = { ...b, status: 'active' as const }
     if (findOpenOccurrence(held, s, d)) return held
   }
   return null
 }
 
+/** Je Athlet neu aufgebaut: abgehakte Sätze im Bildschirm gehen nie zum nächsten mit. */
 export function SessionPlayerScreen() {
   const { activeAthleteId } = useAppData()
   return <SessionPlayer key={activeAthleteId} />

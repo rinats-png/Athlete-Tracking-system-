@@ -45,7 +45,7 @@ export function NextTestCard({
         <ArrowRight size={16} className="shrink-0" aria-hidden />
       </span>
       {reasons.length > 0 && (
-        <span className="mt-1.5 block text-[11px] leading-relaxed text-accent-ink/75">
+        <span className="mt-1.5 block text-[11px] leading-relaxed text-accent-ink">
           {reasons.join(' · ')}
         </span>
       )}
