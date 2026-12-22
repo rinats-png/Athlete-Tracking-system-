@@ -11,7 +11,7 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { KydonCurve } from '@/components/kydon/KydonFormen'
 import { RatingScale, RatingWord } from '@/features/shared/RatingScale'
 import { isModelPercentile } from '@/domain/referenceSelection'
-import { BenchmarkRow, centerLabel, percentileLabel, personsText, standingText } from '@/features/shared/BenchmarkRow'
+import { BenchmarkRow, centerLabel, centerText, percentileLabel, personsText, standingText } from '@/features/shared/BenchmarkRow'
 import { GoalBlock } from '@/features/shared/GoalBlock'
 import { ReferenceSpectrum, type SpectrumMark } from '@/components/signature/ReferenceSpectrum'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
@@ -26,7 +26,7 @@ import { MetricMeaning, ShareLine, TargetPanel } from './TargetAndShare'
 import { assessQuality } from '@/domain/dataQuality'
 import { formulaFor } from '@/domain/formulaRegistry'
 import { formatDate, formatDuration, formatNumber, formatSigned } from '@/lib/format'
-import { formatReferenceValue, formatResultValue } from '@/lib/resultView'
+import { formatResultValue } from '@/lib/resultView'
 import { preparePhoto, type PhotoError } from '@/lib/photo'
 import { EditResultPanel } from './EditResultPanel'
 import type { ReferenceComparison } from '@/data/references'
@@ -436,7 +436,7 @@ function ComparisonBlock({
     const percent = comparison.percentFromMedian
     rows.push({
       label: t('result.groupMedian'),
-      value: `${formatReferenceValue(entry, shown.center.value, locale)}${percent == null ? '' : ` · ${t('result.percentFromMedian', { percent: `${formatSigned(percent, locale, 0)}` })}`}`,
+      value: `${centerText(entry, shown.center.value, t, locale)}${percent == null ? '' : ` · ${t('result.percentFromMedian', { percent: `${formatSigned(percent, locale, 0)}` })}`}`,
     })
   }
   return (

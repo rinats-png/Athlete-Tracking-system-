@@ -125,6 +125,8 @@ export interface ReferenceEntry {
    * schon in den Stützstellen; sie wird nicht noch einmal gedreht.
    */
   values?: number[]
+  /** 95-%-Intervall des Medians. Darin unterscheidet sich ein Wert nicht von der Mitte der Gruppe. */
+  medianCi?: [number, number]
   /**
    * Welche Perzentile die Werte in `values` bezeichnen. Ohne diese Angabe
    * gilt die Standardreihe 10/25/50/75/90/99.

@@ -49,22 +49,31 @@ function name(art: string, doping: string, klasse: string): Text {
   return { de: de.join(', '), en: en.join(', ') }
 }
 
-function hinweis(test: string, klasse: string, [prozent, weniger]: [number, boolean]): Text {
+const DOPING_TEXT: Record<string, { de: string[]; en: string[] }> = {
+  geprueft: { de: ['Dopinggeprüft meint die Kategorie, nicht die einzelne Person.'], en: ['Drug-tested refers to the category, not to each person.'] },
+  nicht_vermerkt: { de: [], en: [] },
+}
+
+function hinweis(test: string, doping: string, klasse: string, [prozent, weniger]: [number, boolean]): Text {
   return {
     de: [
-      'Nur Wettkampffeld, nicht die Allgemeinheit: Personen mit gültigem Versuch seit 2020, jede mit ihrem jüngsten Wettkampf, fast die Hälfte in den USA.',
+      'Nur Wettkampffeld, nicht die Allgemeinheit: Personen mit gültigem Versuch seit 2020, jede mit ihrem jüngsten Wettkampf, fast die Hälfte in den USA. In kleinen Gruppen kann ein Land oder ein Verband die Mitte verschieben.',
       ...(klasse ? [] : ['Alle Gewichtsklassen zusammen, Last geteilt durch das Körpergewicht; das begünstigt leichte Personen.']),
       ...(test === 'deadlift_1rm' ? ['Konventionell und Sumo sind nicht getrennt.'] : []),
       `Bei ${prozent} von 100 Starts fehlt das Alter, sie zählen nicht mit; ${weniger ? 'im Mittel hoben sie weniger' : 'eine klare Richtung war nicht zu sehen'}.`,
       'In den Gruppen ab 70 Jahren liegen die Werte ab 75 meist tiefer.',
+      ...DOPING_TEXT[doping].de,
+      'Gezählt nach dem Namen in der Quelle; einzelne Personen können doppelt vorkommen.',
       'Eigene Auswertung von KYDON, zweimal von einer KI gerechnet, noch nicht von einer Fachperson geprüft. Der Vergleich dient nur zur Orientierung.',
     ].join(' '),
     en: [
-      'Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA.',
+      'Competition field only, not the general public: people with a valid attempt since 2020, each with their most recent meet, almost half of them in the USA. In small groups, one country or federation can shift the middle.',
       ...(klasse ? [] : ['All weight classes together, load divided by body weight; this favours light people.']),
       ...(test === 'deadlift_1rm' ? ['Conventional and sumo stance are not separated.'] : []),
       `Age is missing for ${prozent} of 100 starts, which are not counted; ${weniger ? 'on average they lifted less' : 'no clear direction was visible'}.`,
       'In the groups from age 70, values from 75 are usually lower.',
+      ...DOPING_TEXT[doping].en,
+      'Counted by the name in the source; a few people may appear twice.',
       'Analysis by KYDON, calculated twice by an AI, not yet checked by a specialist. The comparison is for orientation only.',
     ].join(' '),
   }
@@ -76,7 +85,7 @@ const reihen = Object.entries(OPL_GRUPPEN).map(([schluessel, alter]) => {
     test, geschlecht, art, doping, klasse, alter, schluessel,
     gruppe: ['opl', test, SEX[geschlecht], art, doping, ...(klasse ? [klasse] : [])].join('_'),
     name: name(art, doping, klasse),
-    hinweis: hinweis(test, klasse, OPL_OHNE_ALTER[[test, geschlecht, art, doping].join('|')]),
+    hinweis: hinweis(test, doping, klasse, OPL_OHNE_ALTER[[test, geschlecht, art, doping].join('|')]),
   }
 })
 
@@ -86,9 +95,13 @@ export const OPL_TEXTE: Record<string, { name: Text; hinweis: Text }> = Object.f
 )
 
 const STELLEN: Record<number, number[]> = { 7: [5, 10, 25, 50, 75, 90, 95], 5: [10, 25, 50, 75, 90], 3: [25, 50, 75], 1: [50] }
+/** Darunter steht nur der Median da, gefolgt von seinem Intervall. */
+const AB_QUARTILE = 120
 
 export const OPL_EINTRAEGE: ReferenzEintrag[] = reihen.flatMap((r) =>
-  r.alter.map(([von, n, ...werte]): ReferenzEintrag => ({
+  r.alter.map(([von, n, ...zahlen]): ReferenzEintrag => {
+    const werte = n < AB_QUARTILE ? zahlen.slice(0, 1) : zahlen
+    return {
     id: `${r.gruppe.replace(/^opl_/, 'opl-')}-${von}`,
     version: 1,
     historie: [{ version: 1, datum: '2026-12-22', aenderung: 'Erste Fassung nach doppelter Rechnung und Gegenprüfung (docs/forschung/referenzdb/GEGENPRUEFUNG.md)' }],
@@ -128,6 +141,7 @@ export const OPL_EINTRAEGE: ReferenzEintrag[] = reihen.flatMap((r) =>
       mittelwert: null,
       sd: null,
       median: werte[STELLEN[werte.length].indexOf(50)],
+      ...(n < AB_QUARTILE ? { medianKi95: [zahlen[1], zahlen[2]] as [number, number] } : {}),
     },
     messunsicherheit: null,
     reliabilitaet: null,
@@ -157,5 +171,5 @@ export const OPL_EINTRAEGE: ReferenzEintrag[] = reihen.flatMap((r) =>
       umfang: 'zeile_nachgelesen',
       vorlaeufig: false,
     },
-  })),
+  }}),
 )

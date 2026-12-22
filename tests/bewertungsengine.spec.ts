@@ -377,7 +377,10 @@ test('jeder Eintrag: Eintragswerte ergeben genau ihr Perzentil, daneben nie extr
           pruefe(rang, () => `${id}: ${n} Personen, trotzdem ein Rang bei ${x}`)
           pruefe(n >= 50 || (c.smallSample?.value === mitte && c.percentFromMedian == null), () => `${id}: kleine Stichprobe zeigt mehr als den Median`)
         }
-        if (n >= 50) pruefe(von(mitte).percentFromMedian === 0, () => `${id}: Median ≠ 0 %`)
+        // Mit bekanntem Intervall steht darin kein Abstand, knapp daneben schon.
+        const ci = e.medianCi
+        if (n >= 50) pruefe(ci ? von(mitte).nearCenter === true && von(mitte).percentFromMedian == null : von(mitte).percentFromMedian === 0, () => `${id}: Median ≠ 0 %`)
+        if (n >= 50 && ci) for (const [x, drin] of [[ci[0], true], [ci[1], true], [ci[0] - 0.001, false], [ci[1] + 0.001, false]] as const) pruefe((von(x).percentFromMedian == null) === drin, () => `${id}: Rand des Intervalls bei ${x}`)
         continue
       }
       if (n < 200) {

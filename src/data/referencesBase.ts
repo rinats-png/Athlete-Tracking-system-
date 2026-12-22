@@ -153,6 +153,12 @@ const PERSONEN: Record<string, (e: ReferenzEintrag) => number | undefined> = {
   judo_meta_maenner: (e) => (e.alter.max == null ? 53 : 45),
   // AMCOHF: Gruppengrösse abzüglich aller Personen desselben Geschlechts ohne VO2peak (13 Frauen, 16 Männer).
   vo2_fahrrad: (e) => (e.geschlecht === 'all' ? undefined : AMCOHF[e.geschlecht][e.alter.min!]),
+  // OpenPowerlifting, Männer 70 bis 79 bis 59 kg: zwei der 50 stehen wohl unter vertauschtem Namen doppelt (PRUEFUNG-KDK-KLEIN.md).
+  ...Object.fromEntries(
+    ['back_squat', 'bench_press', 'deadlift'].map((u) => [
+      `opl_${u}_1rm_male_dreikampf_geprueft_-59`, (e: ReferenzEintrag) => (e.alter.min === 70 ? 48 : undefined),
+    ]),
+  ),
 }
 
 /** Landi et al. 2020 (10.1002/jcsm.12610), Tab. 2 und 3: Personen je Geschlecht und Altersklasse, Schlüssel = Alter von. */
@@ -274,6 +280,7 @@ function werteAus(s: ReferenzEintrag['statistik'], bindung: Bindung) {
         values: s.werte.map((w) => w.wert),
         percentileAnchors: s.werte.map((w) => w.p),
         ...(s.gesperrt ? { withheldAnchors: s.gesperrt } : {}),
+        ...(s.medianKi95 ? { medianCi: s.medianKi95 } : {}),
       }
     case 'stufen':
       return {

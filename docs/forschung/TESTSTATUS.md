@@ -1,42 +1,38 @@
 # Status je Test: wissenschaftlicher Fremdvergleich
 
-Erzeugt mit `npm run status:referenzen -- --stand`. Nicht von Hand ändern: «tatsächlich nutzbar» rechnet das Skript mit der Referenzauswahl der App nach, die übrigen Status stehen in `teststatus.json`. Referenzstand 2026-12-22T23:00.
+Erzeugt mit `npm run status:referenzen -- --stand`. Nicht von Hand ändern: «tatsächlich nutzbar» rechnet das Skript mit der Referenzauswahl der App nach, die übrigen Status stehen in `teststatus.json`. Referenzstand 2026-12-22T23:30.
 
 | Status | Tests |
 |---|---|
-| wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 21 |
+| wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 17 |
 | zusätzliche Testvariante möglich | 34 |
-| Quelle gefunden, aber nicht ausreichend geprüft | 14 |
+| Quelle gefunden, aber nicht ausreichend geprüft | 18 |
 | Quelle vorhanden, Protokoll abweichend | 58 |
 | Nutzungsstatus ungeklärt | 14 |
 | keine Quelle gefunden | 19 |
 | **Summe** | **160** |
 
-Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach einer passend durchgeführten Messung einen Vergleich zeigt. Es heisst nicht, dass jede Person einen bekommt. Bei 4 dieser Tests gibt es eine Stufe, bei 11 nur eine Orientierung (Rang in der Gruppe ohne Stufe), bei 6 nur den Abstand zum Gruppenmittel.
+Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach einer passend durchgeführten Messung einen Vergleich zeigt. Es heisst nicht, dass jede Person einen bekommt. Bei 0 dieser Tests gibt es eine Stufe, bei 7 nur eine Orientierung (Rang in der Gruppe ohne Stufe), bei 10 nur den Abstand zum Gruppenmittel.
 
 | Test | Status | Quelle (DOI) | Grund oder Umfang | Zusätzlich nur Angabe |
 |---|---|---|---|---|
-| `beep_test_20m` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3389/fpsyg.2021.627834 | Nur Orientierung für m+w 10–18 J. | – |
 | `row_2000m` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/ijerph19138115, 10.3390/jfmk11010039 | Nur Gruppenmittel für m+w 15–18 J. (rowing); m 16–39 J. (rowing) | – |
-| `back_squat_1rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1016/j.jsams.2024.07.005 | Stufe für m+w 18–79 J. (powerlifting) | m+w 20–79 J. (powerlifting) |
-| `deadlift_1rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1016/j.jsams.2024.07.005 | Stufe für m+w 18–79 J. (powerlifting) | m+w 20–79 J. (powerlifting) |
-| `bench_press_1rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1016/j.jsams.2024.07.005 | Stufe für m+w 18–79 J. (powerlifting) | m+w 20–79 J. (powerlifting) |
-| `standing_broad_jump` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/jfmk11030250, 10.3389/fpubh.2020.00458, 10.3389/fphys.2024.1502694 | Nur Orientierung für m+w 9–14 J. (handball); m+w 4–16 J.; m 12–16 J. (football) | – |
-| `countermovement_jump` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1111/sms.70322, 10.1371/journal.pone.0237423 | Nur Orientierung für m+w 21–55 J.; m+w 12–15 J. | – |
+| `back_squat_1rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | openpowerlifting.org | Nur Orientierung für m+w 20–79 J. (powerlifting) | – |
+| `deadlift_1rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | openpowerlifting.org | Nur Orientierung für m+w 20–79 J. (powerlifting) | – |
+| `bench_press_1rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | openpowerlifting.org | Nur Orientierung für m+w 20–79 J. (powerlifting) | – |
+| `standing_broad_jump` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/jfmk11030250, 10.3389/fphys.2024.1502694 | Nur Gruppenmittel für m+w 9–14 J. (handball); m 12–16 J. (football) | – |
+| `countermovement_jump` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1111/sms.70322, 10.1371/journal.pone.0237423 | Nur Gruppenmittel für m+w 21–55 J.; m+w 12–15 J. | – |
 | `squat_jump` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.7717/peerj.5937 | Nur Gruppenmittel für m 16–34 J. (football); m 16–34 J. (handball) | – |
-| `vertical_jump_reach` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1186/s13102-016-0059-4 | Nur Orientierung für m+w 30–64 J. | – |
+| `vertical_jump_reach` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1186/s13102-016-0059-4 | Nur Gruppenmittel für m+w 30–64 J. | – |
 | `pull_up_max_reps` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1007/s00421-021-04784-4 | Nur Orientierung für m+w 17–21 J. | – |
-| `fran` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1186/s40798-018-0156-x | Nur Gruppenmittel für m 18–59 J. (functional_fitness) | – |
-| `grace` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1186/s40798-018-0156-x | Nur Gruppenmittel für m+w 18–59 J. (functional_fitness) | – |
-| `special_judo_fitness_test` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/sports7080194 | Stufe für m 18+ J. (judo) | – |
-| `grip_strength` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1007/s11357-021-00410-5, 10.1371/journal.pone.0113637, 10.1016/j.jshs.2024.101014 | Nur Orientierung für m+w 18–79 J.; m+w genau 5, 10, 15 J.; m+w 20+ J. | – |
+| `grip_strength` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1007/s11357-021-00410-5, 10.1371/journal.pone.0113637, 10.1016/j.jshs.2024.101014 | Nur Orientierung für m+w 18–79 J.; m+w genau 5, 10, 15 J.; m+w 25–79 J. | – |
 | `plank_hold` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1186/s12889-018-5891-x | Nur Orientierung für m+w 8–12 J. | – |
 | `wingate_30s` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3389/fphys.2018.01619 | Nur Orientierung für m 12–39 J. (football) | – |
-| `vo2max_ergospirometry` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1007/s00421-025-05978-w, 10.1371/journal.pone.0064319 | Nur Orientierung für m+w 55–75 J.; m+w 20–90 J. | – |
+| `vo2max_ergospirometry` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1007/s00421-025-05978-w, 10.1371/journal.pone.0064319 | Nur Gruppenmittel für m+w 55–75 J.; m+w 20–90 J. | – |
 | `run_1000m` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1038/s41598-023-31190-x, 10.1371/journal.pone.0335194 | Nur Gruppenmittel für m 13–17 J.; m 18–24 J. | – |
 | `yo_yo_ir1` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3389/fphys.2018.00870 | Nur Gruppenmittel für m+w 16–39 J. (basketball); m 16–39 J. (handball); m+w 16–39 J. (football) | – |
-| `modified_push_up_test` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1186/s13102-016-0059-4 | Nur Orientierung für m+w 20–64 J. | – |
-| `seated_med_ball_throw` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3389/fspor.2021.629453 | Nur Orientierung für m 13–15 J. (basketball) | – |
+| `modified_push_up_test` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1186/s13102-016-0059-4 | Nur Gruppenmittel für m+w 20–64 J. | – |
+| `seated_med_ball_throw` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3389/fspor.2021.629453 | Nur Gruppenmittel für m 13–15 J. (basketball) | – |
 | `cooper_12min` | zusätzliche Testvariante möglich | 10.1371/journal.pone.0142393 | Für den 12-min-Lauf selbst liegt keine frei lizenzierte Norm vor | – |
 | `clean_and_jerk_1rm` | zusätzliche Testvariante möglich | 10.47206/ijsc.v4i1.252 | WM-Ergebnisse je Lift nach Gewichtsklasse; bräuchte die Variante «Wettkampfergebnis», und die Klassen der Quelle (2018–2023) gelten nicht mehr | – |
 | `snatch_1rm` | zusätzliche Testvariante möglich | 10.47206/ijsc.v4i1.252 | WM-Ergebnisse je Lift nach Gewichtsklasse; bräuchte die Variante «Wettkampfergebnis», und die Klassen der Quelle (2018–2023) gelten nicht mehr | – |
@@ -71,10 +67,14 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach ei
 | `inverted_row_max_reps` | zusätzliche Testvariante möglich | NHANES National Youth Fitness Survey 2012 | Als eigene Variante für Kinder und Jugendliche 6–15 ist der modifizierte Klimmzug aus einer US-Bevölkerungsstudie nutzbar (gemeinfrei). Die norwegischen Werte sind keine Norm für Körperrudern: Waagerecht zog nur, wer keinen normalen Klimmzug schaffte. | – |
 | `fv_profile_jump` | zusätzliche Testvariante möglich | 10.7717/peerj.5937 | Jiménez-Reyes 2018 (CC BY, 553 Sportler) nutzt genau Samozino-Methode, SJ 90°/2 s und den Abdruckweg der App, aber 5–8 Zusatzlasten statt 1–2. Mit einem Mehrlast-Modus werden F0, v0 und Pmax nach Sportart/Niveau als Orientierung verfügbar, meist mit n < 30. Das heutige 2–3-Punkte-Profil passt nicht | – |
 | `shuttle_4x10m` | zusätzliche Testvariante möglich | 10.3389/fpsyg.2021.627834 | Variante mit Schwammwechsel; die App läuft ohne | – |
+| `beep_test_20m` | Quelle gefunden, aber nicht ausreichend geprüft | 10.3389/fpsyg.2021.627834 | Quelle geprüft; sie nennt keine Personenzahl je Lebensjahr, deshalb kein Vergleich | – |
 | `sprint_10m` | Quelle gefunden, aber nicht ausreichend geprüft | 10.3389/fphys.2023.1285952 | Vorlauf 0,5 m wie App; Gruppen nach Reife (APHV), nicht Alter | – |
 | `sprint_20m` | Quelle gefunden, aber nicht ausreichend geprüft | 10.3389/fphys.2023.1285952 | Vorlauf 0,5 m wie App; Gruppen nach Reife (APHV), nicht Alter | – |
 | `sprint_30m` | Quelle gefunden, aber nicht ausreichend geprüft | 10.3389/fphys.2023.1285952 | Vorlauf 0,5 m wie App; Gruppen nach Reife (APHV), nicht Alter | – |
 | `overhead_press_1rm` | Quelle gefunden, aber nicht ausreichend geprüft | 10.1177/17479541211020452 | Die passendste Arbeit (Soriano u. a. 2021: stehendes Overhead Press 1RM, 61 Männer, 21 Frauen) ist als CC BY-NC-ND geführt und im Repositorium zugriffsbeschränkt; gelesen nur das Abstract ohne geschlechtsgetrennte Werte | – |
+| `fran` | Quelle gefunden, aber nicht ausreichend geprüft | 10.1186/s40798-018-0156-x | Quelle geprüft; sie nennt keine Personenzahl je Workout, deshalb kein Vergleich | – |
+| `grace` | Quelle gefunden, aber nicht ausreichend geprüft | 10.1186/s40798-018-0156-x | Quelle geprüft; sie nennt keine Personenzahl je Workout, deshalb kein Vergleich | – |
+| `special_judo_fitness_test` | Quelle gefunden, aber nicht ausreichend geprüft | 10.3390/sports7080194 | Metaanalyse geprüft; Personen können mehrfach zählen, deshalb kein Vergleich | – |
 | `row_1000m` | Quelle gefunden, aber nicht ausreichend geprüft | 10.18276/cej.2022.1-09 | Keine freien, passenden Werte mit n ≥ 30 je Gruppe. Neu gefunden: 48 männliche Ruderer von 12–13 Jahren (Bezahlschranke, nur Abstract) und 43 estnische Kaderruderer in drei Gruppen um 14 | – |
 | `threshold_run_30min` | Quelle gefunden, aber nicht ausreichend geprüft | 10.1519/15444.1 | Keine Normen für die 30-min-Distanz gefunden | – |
 | `mcgill_flexor_endurance` | Quelle gefunden, aber nicht ausreichend geprüft | 10.7717/peerj.14469 | Geschlechter in der Quelle zusammen | – |

@@ -46,6 +46,12 @@ for (const g of gezeigt) {
   // Unter 50 Personen lässt die Auswertung p50 leer und nennt den Median nur zur Orientierung.
   const werte = stellen.map((p) => g[p] ?? (vorschlag === 'orientierung' ? g.orientierung.median : null))
   sicher(werte.every(Number.isFinite), `${g.test}: Stützstelle fehlt`)
+  // Unter 120 Personen steht der Median allein; sein Intervall gehört dazu (Auflage aus PRUEFUNG.md §7).
+  if (g.n < 120) {
+    const ki = vorschlag === 'orientierung' ? g.orientierung.ki95 : g.ki95.p50
+    sicher(ki?.length === 2 && ki[0] <= werte[0] && ki[1] >= werte[0], `${g.test}: Intervall des Medians fehlt`)
+    werte.push(...ki)
+  }
   const schluessel = [g.test, g.geschlecht, wettkampfart, doping, gewichtsklasse ?? ''].join('|')
   ;(gruppen[schluessel] ??= []).push([g.alter_von, g.n, ...werte])
 
@@ -67,7 +73,7 @@ export const OPL_STAND = '${daten.zuschreibung.match(/Datenstand (\d{4}-\d{2}-\d
 /**
  * Test | Geschlecht | Wettkampfart | Dopingwertung | Gewichtsklasse → je Altersjahrzehnt
  * [Alter von, Personen, Stützstellen]. Sieben Stützstellen: P5, P10, P25, P50, P75, P90, P95; fünf: P10 bis P90;
- * drei: P25, P50, P75; eine: der Median.
+ * drei: P25, P50, P75. Unter 120 Personen: der Median und sein 95-%-Intervall von, bis.
  * Mit Gewichtsklasse in kg, ohne in kg je kg Körpergewicht.
  */
 export const OPL_GRUPPEN: Record<string, number[][]> = {

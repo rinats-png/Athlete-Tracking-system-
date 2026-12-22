@@ -19,8 +19,11 @@ Gruppenwert mitbringen muss, und hält fest, was die App dafür noch lernen muss
 | Gerät | Bauart und Einstellung, soweit sie den Wert beeinflussen |
 | Stellung in der Testreihe | einzeln und ausgeruht oder nach anderen Tests; bei Reihen die Reihenfolge |
 | Stützstellen | nur besetzte; nichts über den Rand hinaus fortsetzen, nichts zwischen Altersgruppen einschieben |
-| `hausvorschlag` | bei eigener Auswertung: `keine`, `quartile` (P25, P50, P75, ab 120 Personen) oder `p10p90` (ab 400). Die App zeigt nie mehr, auch wenn weitere Stützstellen in der Datei stehen |
-| `publiziert_zeigen` | bei veröffentlichten Werten: `keine`, `orientierung` (Mittel, Streuung oder Median, ohne Rang und Stufe), `quartile` (ab 120), `p10p90` (ab 400). Fehlt das Feld, wird nichts gezeigt |
+| `hausvorschlag` | bei eigener Auswertung: `keine`, `orientierung` (ab 30 Personen), `median` (ab 50), `quartile` (ab 120), `p10p90` (ab 200), `p5p95` (ab 400). Die App rechnet die Stufe selbst aus der Personenzahl ([Regel](../GRUPPENGROESSEN.md)) und bricht beim Bau ab, wenn beide sich widersprechen |
+| `orientierung` | bei 30–49 Personen: `{median, ki95}`; `p50` bleibt dann `null` |
+| `ki95` | unter 120 Personen Pflicht für `p50`: Im Intervall sagt die App «im Bereich der Mitte» statt eines Abstands |
+| `zeigen_alter` | `[von, bis]` in vollendeten Jahren, wo die Quelle die Altersgruppe offen lässt oder nur einen Teil trägt. Fehlt es bei einer einseitig offenen Gruppe, wird nichts gezeigt |
+| `publiziert_zeigen` | bei veröffentlichten Werten: `keine`, `orientierung` (Mittel, Streuung oder Median, ohne Rang und Stufe), `median` (ab 50), `quartile` (ab 120), `p10p90` (ab 200), `p5p95` (ab 400). Fehlt das Feld, wird nichts gezeigt |
 | `zusammengerechnet` | gesetzt, wenn die Datensitzung Teilgruppen einer Quelle vereinigt hat; die Anzeige muss es nennen |
 | Herkunft | Quelle, Fassung, Abrufdatum, Prüfsumme, Lizenz mit Fundstelle, Skript |
 

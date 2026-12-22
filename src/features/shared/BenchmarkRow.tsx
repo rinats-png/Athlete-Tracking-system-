@@ -22,16 +22,18 @@ export const centerLabel = (kind: 'median' | 'mean', t: TFunction): string =>
 
 /** Wo der Wert in der Gruppe liegt, in einer Angabe: Perzentil (≈ bei Modell), Bereich, Band oder Abstand. */
 export function standingText(comparison: ReferenceComparison, t: TFunction, locale: AppLocale): string {
-  const { percentile, percentileRange: range, band, percentFromMedian, percentFromMean, percentOfAnchor, smallSample, quarter } = comparison
+  const { percentile, percentileRange: range, band, percentFromMedian, percentFromMean, percentOfAnchor, smallSample, quarter, nearCenter } = comparison
   if (smallSample) {
-    return t('result.smallSample', {
+    const text = t('result.smallSample', {
       center: centerLabel(smallSample.kind, t),
       value: formatReferenceValue(comparison.entry, smallSample.value, locale),
       n: comparison.shown?.persons,
     })
+    return nearCenter ? `${text} · ${t('result.nearCenter')}` : text
   }
-  const distance =
-    percentFromMedian != null
+  const distance = nearCenter
+    ? t('result.nearCenter')
+    : percentFromMedian != null
       ? t('result.percentFromMedian', { percent: formatSigned(percentFromMedian, locale, 0) })
       : percentFromMean != null
         ? t('result.percentFromMean', { percent: formatSigned(percentFromMean, locale, 0) })
@@ -62,6 +64,14 @@ export function standingText(comparison: ReferenceComparison, t: TFunction, loca
   if (distance) return distance
   if (percentOfAnchor != null) return t('result.percentOfAnchor', { percent: formatNumber(percentOfAnchor, locale, 0) })
   return '—'
+}
+
+/** Mittelpunkt der Gruppe, mit seinem 95-%-Intervall, wo es bekannt ist. */
+export function centerText(entry: ReferenceComparison['entry'], value: number, t: TFunction, locale: AppLocale): string {
+  const mitte = formatReferenceValue(entry, value, locale)
+  if (!entry.medianCi) return mitte
+  const [from, to] = entry.medianCi.map((x) => formatReferenceValue(entry, x, locale))
+  return t('result.centerRange', { value: mitte, from, to })
 }
 
 /** «n = 120», bei einer belegten Untergrenze «mindestens 120 Personen». */

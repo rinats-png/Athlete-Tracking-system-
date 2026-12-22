@@ -60,6 +60,9 @@ test.describe('Bestand', () => {
       }
       expect(shownOf(e)!.center, e.id).toEqual({ kind: 'median', value: mitte })
       expect(shownOf(e)!.percentiles.map((x) => x.p), e.id).toEqual(erlaubt ?? [])
+      // Unter 120 Personen gehört das Intervall des Medians dazu, darüber steht es nicht am Eintrag.
+      const intervall = g.n >= 120 ? undefined : g.n >= 50 ? (g.ki95 as { p50: number[] }).p50 : (g.orientierung as { ki95: number[] }).ki95
+      expect(e.medianCi, e.id).toEqual(intervall)
       expect([e.source.n, e.ageMax], e.id).toEqual([g.n, von + 9])
       expect(g.n, e.id).toBeGreaterThanOrEqual(30)
       const satz = g.bedingungen.find((b) => /Bei \d+ von 100 Starts/.test(b))!
@@ -67,6 +70,13 @@ test.describe('Bestand', () => {
       expect(e.protocolNote!.de, e.id).toContain(`Bei ${prozent} von 100 Starts fehlt das Alter`)
       expect(e.protocolNote!.de.includes('hoben sie weniger'), e.id).toBe(satz.includes('hoben sie weniger'))
     }
+  })
+
+  test('Männer 70 bis 79 bis 59 kg: zwei Personen stehen wohl doppelt, deshalb nur kleine Stichprobe', () => {
+    const gruppe = opl.filter((e) => /_male_dreikampf_geprueft_-59-70$/.test(e.id!))
+    expect(gruppe.map((e) => [e.testSlug, e.source.n, e.persons, shownOf(e)!.tier])).toEqual(
+      ['back_squat_1rm', 'bench_press_1rm', 'deadlift_1rm'].map((slug) => [slug, 50, 48, 'orientation']))
+    for (const e of opl) if (!gruppe.includes(e)) expect(e.persons, e.id).toBeUndefined()
   })
 
   test('nie eine Stufe, immer als Wettkampffeld, eigene Auswertung und gemeinfrei gekennzeichnet', () => {

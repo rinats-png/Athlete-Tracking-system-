@@ -21,8 +21,8 @@ import { ProcedurePanel } from './ProcedurePanel'
 import { PreparationPanel } from './PreparationPanel'
 import { testImageUrl } from '@/data/testImages'
 import { formatDate, formatNumber } from '@/lib/format'
-import { formatReferenceValue, formatResultValue } from '@/lib/resultView'
-import { centerLabel, personsText } from '@/features/shared/BenchmarkRow'
+import { formatResultValue } from '@/lib/resultView'
+import { centerLabel, centerText, personsText } from '@/features/shared/BenchmarkRow'
 import { shownOf } from '@/domain/groupSize'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { gapsForTest } from '@/data/references'
@@ -283,7 +283,7 @@ function ReferenceRow({ entry }: { entry: ReferenceEntry }) {
   const digits = Math.max(...(entry.values ?? [entry.mean ?? 0])) < 10 ? 2 : 1
   const values =
     shown?.tier === 'orientation' && shown.center
-      ? t('result.smallSample', { center: centerLabel(shown.center.kind, t), value: formatReferenceValue(entry, shown.center.value, locale), n: shown.persons })
+      ? t('result.smallSample', { center: centerLabel(shown.center.kind, t), value: centerText(entry, shown.center.value, t, locale), n: shown.persons })
       : entry.method === 'mean_sd' || entry.method === 'mean'
       ? t('testInfo.meanSd', { mean: formatNumber(entry.mean ?? 0, locale, digits), sd: formatNumber(entry.sd ?? 0, locale, digits) })
       : shown?.bands.length
@@ -291,7 +291,7 @@ function ReferenceRow({ entry }: { entry: ReferenceEntry }) {
         : entry.method === 'anchor'
           ? t('testInfo.anchor', { anchor: formatNumber(entry.anchor ?? 0, locale, 1) })
           : !own.length
-            ? `${t('result.groupMedian')}: ${shown?.center ? formatReferenceValue(entry, shown.center.value, locale) : '–'}`
+            ? `${t('result.groupMedian')}: ${shown?.center ? centerText(entry, shown.center.value, t, locale) : '–'}`
             : t('testInfo.percentiles', { from: anchors[0], to: anchors.at(-1), values: anchors.map((p) => (own.includes(p) ? formatNumber(shown!.percentiles[own.indexOf(p)].value, locale, digits) : '–')).join(' / ') })
   return (
     <tr className="border-b border-line align-top last:border-0">

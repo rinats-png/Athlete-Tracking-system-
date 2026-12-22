@@ -280,7 +280,7 @@ function rank(c: ReferenceComparison, disciplineIds: string[]): number {
   }
   score += { A: 30, B: 20, C: 10, D: 0 }[entry.quality]
   if (ratable(c)) score += 5
-  else if (c.percentFromMedian != null || c.percentFromMean != null) score += 2
+  else if (c.percentFromMedian != null || c.percentFromMean != null || c.nearCenter) score += 2
   return score
 }
 

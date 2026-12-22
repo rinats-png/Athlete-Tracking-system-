@@ -1,0 +1,94 @@
+# Vergleichsgruppen nach Grösse: Neubewertung aller Einträge
+
+Stand 22.12.2026. Grundlage: [Betreiberentscheid](../masterauftraege/06-BETREIBERENTSCHEIDUNGEN-1900.md), Ziffer 1. Regel im Code: `src/domain/groupSize.ts`,
+Prüffälle an jeder Grenze: `tests/gruppengroesse.spec.ts`. Von einer KI erarbeitet, keine menschliche Fachprüfung.
+
+## Die Regel
+
+Interne Produktregel, keine Schwelle aus einer Quelle. Sie öffnet nie etwas: Protokoll, Alter, Geschlecht, Niveau und Rechte müssen zusätzlich passen.
+
+| Personen | Was erscheint |
+|---|---|
+| unter 30, oder Zahl nicht belegt | kein Fremdvergleich |
+| 30–49 | Mitte der Gruppe, sichtbar als «kleine Stichprobe, n Personen»; kein Abstand, kein Rang, keine Stufe |
+| 50–119 | Mitte und Abstand in Prozent; im 95-%-Bereich der Mitte steht statt des Abstands «im Bereich der Mitte», wo der Bereich bekannt ist |
+| 120–199 | in welchem Viertel der Wert liegt, kein genauer Rang. Nennt die Quelle nicht alle drei Quartile, bleibt es beim Median |
+| 200–399 | dazu Rang von P10 bis P90 |
+| ab 400 | dazu P5 und P95; erst hier auch Klassen einer Quelle |
+
+Jede Person zählt einmal. Ausserhalb der äussersten erlaubten Marke steht nur «unter» oder «über». Ein Mittelwert heisst Mittel und wird nie zum Rang.
+
+## Ergebnis
+
+**Tests mit Fremdvergleich: vorher 21, nachher 17. Tests mit Stufe (Note): vorher 4, nachher keiner.** «Vorher» ist Stand 4e67124c, «nachher» dieser Umbau.
+Eine Stufe braucht mindestens 120 belegte Personen **und** ein passendes Protokoll. Die beiden Quellen, die bisher Stufen trugen, zählen Personen mehrfach;
+alle übrigen dienen aus fachlichen Gründen nur zur Orientierung oder nennen nur Mittelwerte.
+
+| Test | Vorher (Gruppen) | 30–49 | Mitte und Abstand | Viertel | P10–P90 | P5–P95 | Ohne Vergleich | Grund |
+|---|---|---|---|---|---|---|---|---|
+| Kniebeuge 1RM | 6 Stufe, 102 Orientierung | 3 | 11 | 8 | 17 | 77 | 6 | van den Hoek zählt Einträge; Ersatz OpenPowerlifting, 14 kleinere Gruppen neu |
+| Bankdrücken 1RM | 6 Stufe, 125 Orientierung | 4 | 13 | 10 | 18 | 97 | 6 | wie oben, 17 neu |
+| Kreuzheben 1RM | 6 Stufe, 125 Orientierung | 4 | 13 | 10 | 20 | 95 | 6 | wie oben, 17 neu |
+| Griffkraft | 52 Orientierung | – | 2 | 2 | 13 | 23 | 12 | Tomkinson: Personen nur für 25–79 Jahre belegt |
+| Judo-Fitnesstest (SJFT) | 4 Stufe | – | – | – | – | – | 4 | Personen in der Metaanalyse vielleicht mehrfach |
+| Beep-Test 20 m | 18 Orientierung | – | – | – | – | – | 18 | Personen je Lebensjahr nicht genannt |
+| Fran | 2 Mittel | – | – | – | – | – | 2 | Personen je Workout nicht genannt |
+| Grace | 4 Mittel | – | – | – | – | – | 4 | wie Fran |
+| Standweitsprung | 37 Orientierung | 2 | 9 | – | – | – | 26 | MoMo nennt keine Personen je Lebensjahr |
+| Countermovement-Jump | 13 Mittel, 8 Orientierung | 4 | 15 | – | – | – | 2 | bei zwei Gruppen ist der Median widersprüchlich, mehr trägt die Grösse nicht |
+| Liegestütz 40 s | 11 Orientierung | 6 | 5 | – | – | – | – | 30–119 Personen, Quelle nennt Mittelwerte |
+| Sprung-Reichhöhe | 8 Orientierung | 2 | 6 | – | – | – | – | wie Liegestütz |
+| VO₂max gemessen | 8 Orientierung, 12 Mittel | 2 | 18 | – | – | – | – | Fahrrad 34–94 Personen: nur Median |
+| Wingate 30 s | 10 Orientierung | 2 | 6 | 1 | 1 | – | – | 40–211 Personen |
+| Medizinballstoss sitzend | 3 Orientierung | – | 3 | – | – | – | – | 70–97 Personen |
+| Rudern 2000 m | 5 Mittel | 1 | 4 | – | – | – | – | eine Gruppe unter 50 |
+| Yo-Yo IR1 | 8 Mittel | 1 | 7 | – | – | – | – | Basketball Frauen 44 Personen |
+| Squat Jump | 2 Mittel | 2 | – | – | – | – | – | beide unter 50 |
+| Unterarmstütz | 10 Orientierung | – | – | – | – | 10 | – | unverändert, 531–1580 Personen |
+| Klimmzüge | 2 Orientierung | – | – | – | – | 2 | – | unverändert, über 11 000 Personen |
+| Lauf 1000 m | 3 Mittel | – | 3 | – | – | – | – | nur Mittelwerte, trotz sehr grosser Gruppen kein Rang |
+
+Zusammen 590 Gruppen vorher, 552 nachher. Der Ringertest bleibt gesperrt (anderer Ablauf); nach der Grösse (50–119) wäre ohnehin keine Stufe erlaubt.
+Schwimmen und HYROX: keine Nutzung. Die Schwimmwerte stehen auch nicht mehr im Auslieferungspaket.
+
+Gespeicherte Ergebnisse bleiben unverändert. Eine früher gezeigte Einordnung aus einer Gruppe, die heute keine belegte Grösse hat, wird nicht mehr wiederholt.
+
+## Bisher zurückgestellte Gruppen
+
+| Gruppe | Ergebnis |
+|---|---|
+| Kraftdreikampf, 82 Gruppen mit 50–119 und 18 mit 30–49 Personen | 97 freigegeben, 3 bleiben wegen Unsicherheit über 15 % zurück. Die App zeigt je Personengruppe eine der beiden Kennzahlen (Last in der Gewichtsklasse, sonst Last je Körpergewicht): zusammen 400 von 801 |
+| Kraftdreikampf, 110 Gruppen mit 200–399 Personen | jetzt mit P10 und P90 |
+| Kraftdreikampf unter 20 Jahren, mit Stützausrüstung, Nachwuchsklassen | bleiben zurück: fachliche Gründe, nicht die Grösse |
+| Illinois, Ruffier-Dickson | unter 30 Personen, nur persönlicher Vergleich |
+| Schwimmen | auch nach einem Ja zu den Rechten gesperrt: Die Quelle nennt keine Personen je Alter. Eine Lizenzanfrage sollte danach fragen |
+| Bewegung und Kampfsport | geprüft ([Neubewertung](referenzdb/NEUBEWERTUNG-BEWEGUNG.md)), noch nicht eingebaut |
+
+## Personenzahl nicht unmittelbar aus der Quelle
+
+| Quelle | Was belegt ist | Entscheid |
+|---|---|---|
+| van den Hoek 2024, Kraftdreikampf | Wettkampfeinträge; dieselbe Person mehrfach | kein Vergleich |
+| Sterkowicz-Przybycień 2019, SJFT ([10.3390/sports7080194](https://doi.org/10.3390/sports7080194)) | Metaanalyse; Arbeitsgruppen stehen mit mehreren Studien darin. Sicher ist nur die grösste Einzelstudie: 53 Senioren, 45 Junioren. Die Klassen sind aus Mittel und Streuung gerechnet | kein Vergleich |
+| Tomkinson 2025, Griffkraft | Personen je Altersklasse nicht genannt. Untergrenze aus einer der vereinten Studien, Landi 2020 ([10.1002/jcsm.12610](https://doi.org/10.1002/jcsm.12610)), Tab. 2 und 3: 25 bis 79 Jahre | 25–79 mit dieser Untergrenze, darunter und darüber kein Vergleich |
+| Dodds 2014, Griffkraft | mit 5 Jahren bis zu zwei Messungen je Kind: gezählt wird die Hälfte. 10 und 15 Jahre: Angabe der Quelle | nur mit genau 5, 10 und 15 Jahren |
+| MoMo, Standweitsprung (PMC7516256) | nur Gesamtzahlen | kein Vergleich |
+| DAFIS, Beep-Test (PMC7932997) | 4868 Jungen und 4916 Mädchen über 10–18 Jahre zusammen | kein Vergleich |
+| Mangine 2018, Fran und Grace (PMC6102159) | Personen je Workout nicht genannt | kein Vergleich |
+| AMCOHF 2026, VO₂max Fahrrad ([10.1007/s00421-025-05978-w](https://doi.org/10.1007/s00421-025-05978-w)) | Gruppengrösse abzüglich aller Personen desselben Geschlechts ohne gemessenen Wert: Männer 34, 61, 87, 79; Frauen 60, 85, 94, 45 | mit dieser Untergrenze |
+| OpenPowerlifting, Männer 70–79 bis 59 kg | 50, davon wohl zwei unter vertauschtem Namen doppelt ([Prüfung](referenzdb/PRUEFUNG-KDK-KLEIN.md)) | 48, also kleine Stichprobe |
+
+Übrige Quellen: Personenzahl je Gruppe wie gedruckt.
+
+## Altersangaben
+
+Nur zwei Quellen geben Werte für ein genaues Alter statt für eine Altersgruppe an. Dodds gilt nur im gedruckten Lebensjahr. MoMo druckt halbe Jahre; die App nahm die Jahresmitte,
+heute gibt es dort keinen Vergleich. Käme MoMo zurück, wäre zuerst diese Zuordnung zu prüfen. Alle anderen Quellen nennen Altersgruppen. Bei CMJ optisch, Unterarmstütz,
+Sprung und Wingate Fussball sowie Beep-Test sagt die Quelle nicht, ob mit «12 Jahre» das vollendete Lebensjahr gemeint ist; die App liest es so.
+
+## Offen
+
+- **Tomkinson:** Die Perzentile stammen aus simulierten Daten (Mittel und Streuung vieler Studien, danach eine Kurve). Die App zeigt sie weiter als veröffentlichte Perzentile zur
+  Orientierung. Ob das zum Grundsatz «nichts aus Mittel und Streuung in Perzentile umrechnen» passt, entscheidet die Fachstelle; umgerechnet hat hier die Quelle, nicht KYDON.
+- **Unsicherheit ab 120 Personen:** Für Viertel und Rang ist kein Unsicherheitsbereich hinterlegt. Nahe einer Grenze kann das Viertel zufällig sein.
+- **Vergleich im eigenen Team** des Trainers: Der Entscheid nennt ihn nicht, er ist hier nicht geändert (Frage V14 der [Abnahmekriterien](../sprint/ABNAHMEKRITERIEN-NEU.md)).

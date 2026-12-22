@@ -108,7 +108,7 @@ const zeilen = TEST_CATALOG.map(({ slug }) => {
   return {
     test: slug,
     status: nutzbar ? 'nutzbar' : z?.status,
-    quelle: nutzbar ? [...new Set(es.flatMap((e) => e.source.study.match(/10\.\d{4,}\/[^\s,;)]+/)?.[0].replace(/\.$/, '') ?? []))].join(', ') || z?.quelle : z?.quelle,
+    quelle: nutzbar ? [...new Set(es.flatMap((e) => e.source.study.match(/10\.\d{4,}\/[^\s,;)]+|openpowerlifting\.org/)?.[0].replace(/\.$/, '') ?? []))].join(', ') || z?.quelle : z?.quelle,
     grund: nutzbar ? `${n.stufe.length ? 'Stufe' : n.rang ? 'Nur Orientierung' : 'Nur Gruppenmittel'} für ${gruppe(es)}` : z?.grund,
     mitStufe: !!n?.stufe.length,
     rang: !!n?.rang,

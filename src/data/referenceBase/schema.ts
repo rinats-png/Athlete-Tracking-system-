@@ -47,6 +47,8 @@ const statistikSchema = z.discriminatedUnion('art', [
     sd: zahl.positive().nullable(),
     /** Veröffentlichter Median; steht P50 in der Reihe, ist es derselbe Wert. */
     median: zahl.nullable(),
+    /** 95-%-Intervall des Medians, wo die Quelle oder die eigene Auswertung es nennt. */
+    medianKi95: z.tuple([zahl, zahl]).optional(),
   }),
   z.strictObject({
     /** Nur Kennwerte, keine veröffentlichte Verteilung. */

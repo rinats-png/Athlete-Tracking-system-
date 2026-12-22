@@ -93,6 +93,22 @@ test('unbekannte Personenzahl zählt wie zu wenige', () => {
   expect(bei({ ...perzentile, source: quelle(null) }, 32)).toMatchObject(NICHTS)
 })
 
+test('im Unsicherheitsbereich des Medians steht kein Abstand, nur «im Bereich der Mitte»', () => {
+  const vergleich = (n: number, wert: number, ci: [number, number] | undefined) =>
+    withReference({ ...perzentile, source: quelle(n), medianCi: ci }, (e) => {
+      const c = compareToEntry(e, wert, 'higher_is_better')
+      return [c.nearCenter, c.percentFromMedian, !!c.smallSample]
+    })
+  for (const wert of [30, 32, 35]) expect(vergleich(60, wert, [30, 35]), String(wert)).toEqual([true, null, false])
+  expect(vergleich(60, 29.9, [30, 35])).toEqual([false, expect.closeTo(-6.5625, 9), false])
+  expect(vergleich(60, 40, [30, 35])).toEqual([false, 25, false])
+  expect(vergleich(40, 33, [30, 35])).toEqual([true, null, true])
+  expect(vergleich(40, 40, [30, 35])).toEqual([false, null, true])
+  // Ohne bekanntes Intervall wird keines behauptet; ab 120 Personen spricht das Viertel.
+  expect(vergleich(60, 32, undefined)).toEqual([undefined, 0, false])
+  expect(vergleich(120, 32, [30, 35])[0]).toBeUndefined()
+})
+
 test('eine belegte Untergrenze gilt vor der Zählung der Quelle', () => {
   // Die Quelle zählt 5000 Einträge; belegt sind nur 45 verschiedene Personen.
   expect(bei({ ...perzentile, source: quelle(5000), persons: 45 }, 40)).toMatchObject({ perzentil: null, stufe: null, klein: { kind: 'median', value: 32 } })
@@ -159,6 +175,8 @@ test('die Texte der Regel stehen in allen 8 Sprachen und sind übersetzt', () =>
     const d = JSON.parse(readFileSync(new URL(`../src/i18n/${lang}.extra.json`, import.meta.url), 'utf-8'))
     for (const p of ['{{center}}', '{{value}}', '{{n}}']) expect(d.result.smallSample, lang).toContain(p)
     expect(d.testInfo.nAtLeast, lang).toContain('{{n}}')
+    expect(d.result.nearCenter?.length ?? 0, lang).toBeGreaterThan(8)
+    for (const p of ['{{value}}', '{{from}}', '{{to}}']) expect(d.result.centerRange, lang).toContain(p)
     expect(new Set(Object.values(d.result.fieldQuarter)).size, lang).toBe(4)
     return d.result.smallSample as string
   })

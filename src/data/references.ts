@@ -328,6 +328,8 @@ export interface ReferenceComparison {
   shown: ShownReference | null
   /** Nur unter 50 Personen: der Mittelpunkt der Gruppe allein, ohne Abstand und ohne Rang. */
   smallSample?: GroupCenter | null
+  /** Unter 120 Personen: der Wert liegt im 95-%-Intervall des Medians. Dann steht kein Abstand da. */
+  nearCenter?: boolean
   /** Nur bei `fieldRanking` ab 120 Personen: Viertel innerhalb des Wettkampffelds. */
   quarter?: Quarter | null
 }
@@ -393,6 +395,8 @@ export function compareToEntry(entry: ReferenceEntry, measured: number, passedDi
     entry, shown, percentile: null, percentileRange: null, sdFromMean: null, band: null, percentOfAnchor: null, percentFromMedian: null, percentFromMean: null,
   }
   if (!shown) return result
+  const ci = shown.tier === 'orientation' || shown.tier === 'median' ? entry.medianCi : undefined
+  if (ci) result.nearCenter = value >= ci[0] && value <= ci[1]
   if (shown.tier === 'orientation') return { ...result, smallSample: shown.center }
 
   let percentile: number | null = null
@@ -424,7 +428,7 @@ export function compareToEntry(entry: ReferenceEntry, measured: number, passedDi
     result.band = shown.bands.find((b) => b.upTo == null || v <= b.upTo) ?? null
   } else if (entry.method === 'anchor' && entry.anchor) {
     result.percentOfAnchor = (value / entry.anchor) * 100
-  } else if (shown.center?.value) {
+  } else if (shown.center?.value && !result.nearCenter) {
     const raw = ((value - shown.center.value) / shown.center.value) * 100
     result[shown.center.kind === 'median' ? 'percentFromMedian' : 'percentFromMean'] = lower ? -raw : raw
   }

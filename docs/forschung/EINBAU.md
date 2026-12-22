@@ -26,7 +26,11 @@ App misst, und ob daraus ein Vergleich wird: **eingebaut**, **mit Auflage eingeb
 
 ## Eingebaut
 
-### Kniebeuge, Bankdrücken, Kreuzheben: Kraftdreikampf (mit Auflage eingebaut, Stufe)
+> **Seit 22.12.2026, Stand T23:30, geht die [Regel der Gruppengrössen](GRUPPENGROESSEN.md) vor.** Was unten «Stufe» oder «Orientierung» heisst, beschreibt die
+> fachliche Eignung. Was davon erscheint, begrenzt zusätzlich die belegte Personenzahl. Ohne Vergleich sind dadurch van den Hoek 2024, SJFT, MoMo, Beep-Test, Fran und
+> Grace; kein Test trägt mehr eine Stufe.
+
+### Kniebeuge, Bankdrücken, Kreuzheben: Kraftdreikampf (Werte in der Basis, ohne Vergleich)
 
 van den Hoek et al. 2024, 10.1016/j.jsams.2024.07.005, CC BY 4.0, Table 3 (Frauen) und Table 4 (Männer).
 Erstlesung C03 §4.1, Zweitlesung `hoek2024.json`, blinde Lesung `blindlesung/`: 18 Zeilen, 162 Werte gleich, 159 übernommen.
@@ -61,16 +65,15 @@ Eigene Auswertung eines gemeinfreien Datenbestands, Stand 19.12.2026, keine Ver�
 | Pflichtangaben an der Messung | Wettkampf (Dreikampf oder nur diese Übung), Raw, dopinggeprüft oder nicht so vermerkt; ein Versuch, eine Wiederholung. Fehlt eine Angabe, gibt es keinen Vergleich |
 | Gewichtsklasse | nach dem Körpergewicht an der Messung, nicht nach dem Namen der Klasse im Profil |
 | Alter | Alter am Messtag, 20–79 in Jahrzehnten; die Quelle nennt das Alter am Wettkampftag |
-| Stützstellen | nach `hausvorschlag`: P10 bis P90 ab 400 Personen, sonst nur P25, P50, P75. P5 und P95 nie |
+| Stützstellen | nach Personenzahl: ab 400 P5 bis P95, ab 200 P10 bis P90, ab 120 das Viertel «innerhalb des Wettkampffelds», ab 50 Median mit 95-%-Bereich, ab 30 kleine Stichprobe |
 | Hinweis | Wettkampffeld, Personen je mit jüngstem Wettkampf, Anteil Starts ohne Alter, eigene Auswertung |
 
-**352 der 704 freigegebenen Gruppen stehen in der App.** Jede Personengruppe liegt zweimal vor, als Last und als Last je Körpergewicht. In der
+**400 der 801 freigegebenen Gruppen stehen in der App.** Jede Personengruppe liegt zweimal vor, als Last und als Last je Körpergewicht. In der
 Gewichtsklasse gilt die Last in kg; über alle Klassen zusammen gilt nur die Last je Körpergewicht, weil kg dort ohne Klasse nichts aussagen. Die andere
 Hälfte wäre ein zweites Perzentil über dieselben Personen. Sie bleibt in der Auswertung.
 
-**Nie neben van den Hoek 2024.** Beide beruhen auf denselben Rohdaten. Je Messung erscheint genau ein Vergleich: die Gruppe mit Stufe, sonst die
-Gewichtsklasse, sonst alle Klassen zusammen (`oncePerDataset` in `referenceSelection.ts`). Wer mit Kniebandagen oder Stützanzug gehoben hat, bekommt auch
-keine Stufe aus van den Hoek 2024.
+**Ersatz für van den Hoek 2024.** Beide beruhen auf denselben Rohdaten, aber van den Hoek zählt Wettkampfeinträge und damit Personen mehrfach. Je Messung erscheint
+genau ein Vergleich: die Gewichtsklasse, sonst alle Klassen zusammen (`oncePerDataset` in `referenceSelection.ts`).
 
 ### VO2max gemessen, Laufband: Norwegen (mit Auflage eingebaut, Mittelwert)
 

@@ -21,6 +21,13 @@ on:
   schedule:
     - cron: '0 6 * * 1'
 
+# Ein neuer Push auf denselben Arbeitszweig löst den älteren Lauf ab. Ohne das stauen sich
+# überholte Läufe, und der aktuelle Stand wird stundenlang nicht geprüft. `main` ist
+# ausgenommen: dort soll jeder Stand sein eigenes Ergebnis behalten.
+concurrency:
+  group: gate-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 permissions:
   contents: read
 

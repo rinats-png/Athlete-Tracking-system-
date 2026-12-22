@@ -10,7 +10,8 @@ import { summarizeSession } from '../src/domain/workoutSummary'
 import { aggregateAttempts, attemptContextFor } from '../src/domain/assessment'
 import { validateTestInput } from '../src/domain/validation'
 import { clockAt, clockCues, clockPhases, clockTotalS, type ClockSpec } from '../src/domain/workoutClock'
-import { clockRoundsDone, resultFields, totalReps } from '../src/domain/workoutResult'
+import { clockRoundsDone } from '../src/domain/clockResult'
+import { resultFields, totalReps } from '../src/domain/workoutResult'
 import { deriveMetrics } from '../src/lib/metrics/derive'
 import type { StoredAthlete, StoredResult } from '../src/lib/store/localStore'
 import { SENSITIVE_CONSENT_VERSION } from '../src/lib/sensitiveConsent'
@@ -116,7 +117,6 @@ test.describe('K-034 bis K-039 Uhr und Ergebnis', () => {
   })
 
   test('übersprungene Arbeit zählt nicht als gemessene Runde', async ({ page }) => {
-    test.fail(true, 'Mangel K-038-1: eine übersprungene Arbeitsphase zählt als geschaffte Runde')
     await open(page, '/plan/uhr')
     await page.getByTestId('clock-preset-tabata').click()
     await page.getByTestId('clock-start').click()
