@@ -468,7 +468,7 @@ Quelle tragen (`libraryPlanUsable`), auch über den Direktlink.
 - **V5** Bei Cooper und Shuttle-Run angeben, für welche Gruppe die
   Gleichung aufgestellt wurde.
 - **V6** Laktatschwelle nach Stufenreihenfolge statt nach Laktat sortieren.
-- **V7** `TRAINING_ZONES` (unbelegt, unbenutzt) entfernen.
+- **V7** `TRAINING_ZONES` (unbelegt, unbenutzt) entfernen. — erledigt (Schwellenvorschlag 244).
 - **V8** Seitenunterschied bei 0/0 ohne Wert; `estimateOneRepMax` gibt
   `null` statt 0 zurück.
 - **V9** Volltextabgleich der 68 Referenzwerte (Mittelwert, SD, n je

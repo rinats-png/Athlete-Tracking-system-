@@ -10,7 +10,7 @@ import { TEST_BATTERIES, batteryDimensions, disciplineBattery } from '@/data/tes
 import { provenanceOf, additionReason } from '@/data/documentCoverage'
 import { TEST_CATALOG, getTest, type TestDefinition } from '@/data/testCatalog'
 import { disciplineById, coreSlugs, optionalSlugs } from '@/data/sportProfiles'
-import { rationaleFor } from '@/data/sportRationale'
+import { useRationale } from '@/features/shared/useRationale'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -58,6 +58,7 @@ const FILTERS: Filter[] = [
 export function AssessmentCreateScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
+  const rationale = useRationale()
   const navigate = useNavigate()
   const { data, saveAssessment } = useAppData()
 
@@ -248,7 +249,7 @@ export function AssessmentCreateScreen() {
               <Panel>
                 <PanelHeader
                   title={t('assessments.forSport', { sport: pick(discipline.name, locale) })}
-                  subtitle={pick(rationaleFor(discipline.id), locale) ?? ''}
+                  subtitle={rationale(discipline.id)}
                 />
                 <ul>{coreTests.map((test) => testRow(test, true))}</ul>
               </Panel>
@@ -377,7 +378,7 @@ export function AssessmentCreateScreen() {
                       ) : null}
                     </span>
                     <span className="text-[12px] leading-snug text-ink-secondary">
-                      {pick(battery.description, locale) ?? pick(rationaleFor(battery.slug.replace(/^discipline:/, '')), locale) ?? ''}
+                      {pick(battery.description, locale) ?? rationale(battery.slug.replace(/^discipline:/, ''))}
                     </span>
                     <span className="mt-1 flex items-center gap-1 text-[11px] text-ink-muted">
                       <Clock size={12} aria-hidden />

@@ -10,7 +10,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { newId } from '@/lib/store/localStore'
 import { BATTERY_BY_SLUG, disciplineBattery } from '@/data/testBatteries'
-import { rationaleFor } from '@/data/sportRationale'
+import { useRationale } from '@/features/shared/useRationale'
 import { getTest } from '@/data/testCatalog'
 import { DEFAULT_RETEST_DAYS } from '@/domain/nextTest'
 import { formatDate } from '@/lib/format'
@@ -31,6 +31,7 @@ export function BatteryScreen() {
   const { slug = '' } = useParams()
   const { t } = useTranslation()
   const locale = useLocale()
+  const rationale = useRationale()
   const navigate = useNavigate()
   const { data, saveAssessment } = useAppData()
   // Sofortsperre: zwei Tipps vor dem nächsten Rendern legten zwei Termine an.
@@ -87,7 +88,7 @@ export function BatteryScreen() {
           {t('diag.eyebrow')}
         </Link>
       </Button>
-      <ScreenHeader eyebrow={t('battery.eyebrow')} title={pick(battery.name, locale)} intro={pick(battery.description, locale) ?? pick(rationaleFor(battery.slug.replace(/^discipline:/, '')), locale) ?? ''} />
+      <ScreenHeader eyebrow={t('battery.eyebrow')} title={pick(battery.name, locale)} intro={pick(battery.description, locale) ?? rationale(battery.slug.replace(/^discipline:/, ''))} />
 
       <div className="max-w-2xl">
         <Panel className="p-[18px]">

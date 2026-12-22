@@ -8,8 +8,8 @@ import type { StoredPlannedSession, StoredTrainingBlock } from '@/lib/store/loca
  * Wann spricht eine Progressionsregel (`data/progressionRules.ts`) für eine
  * höhere Last? Rein: kein React, kein Speicher.
  *
- * Gezählt wird je Einheit der LETZTE Arbeitssatz der Übung (Aufwärmsätze
- * zählen nicht). Ziel ist die obere Zahl der geplanten Wiederholungen
+ * Gezählt wird je Einheit der LETZTE Arbeitssatz der Übung (Aufwärm- und
+ * Drop-Sätze zählen nicht: ein Drop-Satz hat weniger Last). Ziel ist die obere Zahl der geplanten Wiederholungen
  * («6–8» → 8): Wer am oberen Ende zwei darüber liegt, liegt über der Spanne.
  */
 
@@ -25,7 +25,7 @@ export function recentLastSets(exerciseId: string, blocks: StoredTrainingBlock[]
   const out: { day: string; reps: number }[] = []
   for (const b of blocks)
     for (const c of b.completions) {
-      const work = (c.sets ?? []).filter((s: SetLogEntry) => s.exerciseId === exerciseId && s.kind !== 'warmup' && s.reps != null)
+      const work = (c.sets ?? []).filter((s: SetLogEntry) => s.exerciseId === exerciseId && s.kind !== 'warmup' && s.kind !== 'drop' && s.reps != null)
       if (work.length > 0) out.push({ day: c.day, reps: work.sort((a, z) => a.set - z.set)[work.length - 1].reps as number })
     }
   return out.sort((a, z) => z.day.localeCompare(a.day)).slice(0, n)

@@ -168,7 +168,7 @@
       "noData": "Für diese Achse liegt in der Gruppe keine Messung vor.",
       "print": "Bericht drucken",
       "generated": "Erstellt am {{date}}",
-      "medianHint": "Median statt Mittelwert: ein einzelner Ausreisser verschiebt den Mittelwert um mehr, als eine Trainingsperiode die Gruppe bewegt."
+      "medianHint": "Median statt Mittelwert: ein einzelner Ausreißer verschiebt den Mittelwert."
     }
   },
   "testDay": {
@@ -531,7 +531,10 @@
     "toKiosk": "Im Kiosk-Modus erfassen",
     "otherMethod": "Andere oder fehlende Messmethode, nicht eingerechnet",
     "openFields_one": "Offene Pflichtfelder: {{count}}",
-    "openFields_other": "Offene Pflichtfelder: {{count}}"
+    "openFields_other": "Offene Pflichtfelder: {{count}}",
+    "otherRounds": "Andere oder fehlende Rundenzahl oder andere Vorgaben, nicht eingerechnet",
+    "forRounds_one": "für {{count}} Runde",
+    "forRounds_other": "für {{count}} Runden"
   },
   "coachDash": {
     "title": "Trainerbereich",
@@ -568,13 +571,13 @@
       "intro": "Athleten × Achsen, gegen die Anforderung der Disziplin. Wo die halbe Gruppe unter der Anforderung liegt, steht es oben als Muster.",
       "open": "offen",
       "pattern": "Muster der Gruppe",
-      "patternBody": "{{open}} von {{covered}} liegen auf «{{axis}}» unter der Anforderung. Das sind nicht {{open}} Einzelbefunde — das ist eine Aussage über das Programm.",
+      "patternBody": "{{open}} von {{covered}} liegen auf «{{axis}}» unter der Anforderung.",
       "noPattern": "Kein Muster: keine Achse, auf der mindestens {{min}} Athleten und die Hälfte der Eingeordneten unter der Anforderung liegen.",
       "noReference": "ohne Referenz",
       "general": "Ohne Disziplin",
       "athletes_one": "{{count}} Athlet",
       "athletes_other": "{{count}} Athleten",
-      "method": "Offen heisst: Anforderung der Disziplin ab {{req}} und Perzentil unter {{score}}. Muster ab {{min}} Athleten und der Hälfte der Eingeordneten. Der Nenner steht immer daneben. Die Heatmap zeigt das Muster; was damit zu tun ist, entscheidet der Trainer.",
+      "method": "Offen heißt: Anforderung der Disziplin ab {{req}} und Perzentil unter {{score}}. KYDON-Regel, nicht wissenschaftlich geprüft: Ein Muster heißt: mindestens {{min}} Athleten und die Hälfte der Eingeordneten. Der Nenner steht immer daneben. Die Heatmap zeigt das Muster; was damit zu tun ist, entscheidet der Trainer.",
       "empty": "Sobald zwei Athleten gemessen sind, entsteht hier die Heatmap."
     },
     "proof": {
@@ -1205,7 +1208,7 @@
   },
   "evidence": {
     "title": "Methodenbeleg",
-    "hint": "Kein Referenzwert. Eine Registereintragung belegt, dass ein Verfahren in angemeldeter Forschung so gemessen wird — nicht, dass es einen Normwert dafür gibt, und auch nichts über die Qualität oder Wirksamkeit der Studie.",
+    "hint": "Kein Referenzwert. Eine Registereintragung belegt, dass eine Messgrösse in angemeldeter Forschung erfasst wird — nicht unbedingt mit diesem Ablauf, nicht, dass es einen Normwert dafür gibt, und auch nichts über die Qualität oder Wirksamkeit der Studie.",
     "outcomes": "Registrierte Messgrössen",
     "caveat": "Zu beachten",
     "open": "Studie öffnen",
@@ -1682,9 +1685,9 @@
     "sample_one": "aus {{count}} Wert",
     "sample_other": "aus {{count}} Werten",
     "confidence": {
-      "LOW": "geringe Belastbarkeit",
-      "MEDIUM": "mittlere Belastbarkeit",
-      "HIGH": "gute Belastbarkeit"
+      "LOW": "Datenmenge: gering",
+      "MEDIUM": "Datenmenge: mittel",
+      "HIGH": "Datenmenge: hoch"
     },
     "warning": {
       "insufficient_data": "noch kein Wert — die Datenlage reicht nicht",
@@ -2363,21 +2366,21 @@
     "savedNote": "Brustgurt, {{seconds}} s ausgewertet, {{artifacts}} % Artefakte",
     "toContext": "Zum Tageskontext",
     "again": "Neue Messung",
-    "method": "RMSSD nach Task Force (1996), in der Trainingssteuerung üblich (Plews et al. 2013), ab einer Minute verlässlich (Esco & Flatt 2014). Artefakte: Abstände ausserhalb 300–2000 ms oder mehr als 20 % Sprung zum vorigen Schlag — eine übliche Festlegung, keine Norm.",
+    "method": "RMSSD nach Task Force (1996), in der Trainingssteuerung üblich (Plews et al. 2013). Artefakte: Abstände ausserhalb 300–2000 ms oder mehr als 20 % Sprung zum vorigen Schlag — eine übliche Festlegung, keine Norm. KYDON-Regel, nicht wissenschaftlich geprüft: Die ersten 30 Sekunden zählen nicht. Ausgewertet wird mindestens eine Minute.",
     "straps": {
-      "title": "Welche Gurte funktionieren",
+      "title": "Welche Gurte in der Regel funktionieren",
       "why": "Puls liefert jeder Bluetooth-Gurt. Für die HRV braucht es die Abstände zwischen den Herzschlägen — die senden nur Brustgurte mit EKG-Elektroden.",
-      "recommended": "Empfohlen",
       "hrv": "HRV + Puls",
       "hrOnly": "nur Puls",
       "watch": "Sportuhren im Modus «Puls senden»",
+      "unchecked": "Von KYDON nicht geprüft: Angaben zu Geräten können veraltet sein. Es gilt die Angabe des Herstellers.",
       "browsers": "Verbindung über Web Bluetooth: Chrome oder Edge auf Android, Windows, macOS, Linux. Nicht in Safari auf iPhone und iPad."
     },
     "strapNote": {
       "dualBluetooth": "Zwei Bluetooth-Verbindungen gleichzeitig — Uhr und KYDON zusammen.",
       "singleBluetooth": "Nur eine Bluetooth-Verbindung: vorher von der Uhr trennen.",
       "antPlus": "Sendet per ANT+ an die Uhr, Bluetooth bleibt frei für KYDON.",
-      "budget": "Günstig, liefert in der Regel Schlagabstände; Qualität schwankt stärker.",
+      "budget": "Günstig. Vor dem Kauf prüfen, ob der Gurt Schlagabstände sendet.",
       "opticalNoRr": "Optische Messung am Arm: Puls ja, verlässliche Schlagabstände nein.",
       "broadcastNoRr": "Die Uhr sendet nur den Puls, keine Schlagabstände."
     },
@@ -2787,11 +2790,11 @@
       },
       "week": {
         "title": "Wochenumfang",
-        "sub": "Kilometer je Woche und wie oft du dein Wochenziel erreichst",
+        "sub": "Kilometer je Woche und Wochen mit mindestens drei Läufen",
         "noGoal": "Noch kein Wochenziel ableitbar",
-        "ringsAlt": "Diese Woche {{week}} Prozent des Ziels, {{hits}} von 6 Wochen erreicht",
+        "ringsAlt": "Diese Woche {{week}} Prozent des Kilometerziels, {{hits}} von 6 Wochen mit mindestens drei Läufen",
         "ringWeek": "Diese Woche",
-        "ringConsistency": "Letzte 6 Wochen",
+        "ringConsistency": "Letzte 6 Wochen mit 3+ Läufen",
         "derived": "Das Ziel ist aus deinen letzten Wochen abgeleitet, nicht vorgegeben.",
         "w12": "12 Wochen",
         "w26": "26 Wochen",
@@ -2909,12 +2912,12 @@
       "progress": {
         "lead": "Dein Tempo bei gleichem Puls",
         "accent": "hat sich bewegt",
-        "text": "Bei {{lo}} bis {{hi}} Schlägen pro Minute liegt der Unterschied zwischen Anfang und zuletzt bei {{delta}} Sekunden pro km."
+        "text": "Bei {{lo}} bis {{hi}} Schlägen pro Minute liegt der Unterschied zwischen Anfang und zuletzt bei {{delta}} Sekunden pro km. Ob das mehr ist als deine normale Schwankung, ist nicht geprüft."
       },
       "steady": {
-        "lead": "Du bleibst",
-        "accent": "dran",
-        "text": "In {{hits}} der letzten 6 Wochen hast du dein Wochenziel erreicht. Nichts sticht heraus — das ist hier ein gutes Zeichen."
+        "lead": "Gerade",
+        "accent": "kein Hinweis",
+        "text": "In {{hits}} der letzten 6 abgeschlossenen Wochen bist du mindestens dreimal gelaufen. Kein Hinweis ist keine Entwarnung."
       },
       "num": {
         "easyAboveZ3": "über Zone 2",
@@ -2932,7 +2935,7 @@
         "deltaPace": "Unterschied",
         "runsInBand": "Läufe im Band",
         "vdot": "VDOT",
-        "weeksHit": "Wochen erreicht",
+        "weeksHit": "Wochen mit 3+ Läufen",
         "activeDays": "aktive Tage",
         "runs": "Läufe"
       }
@@ -2952,7 +2955,7 @@
       },
       "consistency": {
         "title": "Beständigkeit",
-        "text": "{{hits}} von 6 Wochen erreicht."
+        "text": "{{hits}} von 6 Wochen mit mindestens drei Läufen."
       },
       "habit": {
         "title": "Frühlauf-Anteil",
@@ -3148,6 +3151,7 @@
       "title": "Dimensionen",
       "sub": "Perzentil gegenüber der Referenz, mit Alter der letzten Messung.",
       "unmeasured": "Noch nicht gemessen",
+      "pending": "KYDON misst das noch nicht",
       "noReference": "Wert vorhanden, Perzentil nicht berechenbar",
       "reference": "Perzentil gegenüber der Referenz",
       "age_one": "Test vor {{count}} Tag",
@@ -3455,7 +3459,7 @@
       "interval": "{{reps}} × {{work}} Min. Arbeit, {{rec}} Min. aktive Pause, {{min}}–{{max}} % der maximalen Herzfrequenz",
       "sprint": "{{sets}} Sätze × {{reps}} × {{dist}} m, maximal, Pause höchstens {{rec}} s",
       "strength": "{{sets}} Sätze bei {{min}}–{{max}} % 1RM. Die Übung wählt der Trainer.",
-      "strengthMax": "{{min}}–{{max}} % 1RM, höchstens {{reps}} Wiederholungen je Satz, maximale Bewegungsabsicht. Übung und Sätze wählt der Trainer.",
+      "strengthOpen": "{{min}}–{{max}} % 1RM, maximale Bewegungsabsicht. Übung, Sätze und Wiederholungen wählt der Trainer.",
       "jumps": "Sprungformen und Umfang wählt der Trainer."
     },
     "evidence": {
@@ -3523,7 +3527,7 @@
       },
       "power_30_70": {
         "title": "Power bei 30 bis 70 % 1RM",
-        "limit0": "Höchstens 24 Wiederholungen pro Satz, maximale konzentrische Bewegungsabsicht; eine Frequenz nennt die Quelle nicht.",
+        "limit0": "Maximale konzentrische Bewegungsabsicht. Sätze und Wiederholungen legt KYDON nicht fest; eine Frequenz nennt die Quelle nicht.",
         "limit1": "Im Kampfsport verbesserte Krafttraining auch spezifische Aktionen; Frauen unterrepräsentiert."
       },
       "plyo_combat": {
@@ -4545,7 +4549,7 @@
     },
     "useSuggestion": "Vorschlag ansehen ({{pct}} %)",
     "manual": "Eigener Wunsch",
-    "manualNote": "Die Prozentzahl ist ein Wunsch, kein Multiplikator: ±10 ändert die Anstrengung (RPE ±1), ±20 einen Satz, ±30 zwei Sätze – immer nur innerhalb der Regelgrenzen und nur für kommende Einheiten.",
+    "manualNote": "KYDON-Regel, nicht wissenschaftlich geprüft: ±10 ändert die Anstrengung (RPE ±1), ±20 einen Satz, ±30 zwei Sätze; bei Ausdauerteilen ändert sich die Dauer um diese Prozentzahl. Immer nur innerhalb der Regelgrenzen und nur für kommende Einheiten.",
     "preview": "{{n}} Änderungen; {{limit}} Positionen bleiben, weil sie an der Regelgrenze stehen.",
     "none": "Keine Änderung möglich: alle {{n}} betroffenen Positionen stehen schon an der Grenze ihrer Regel.",
     "blocked": "Steigern ist gesperrt, weil in den letzten 14 Tagen Schmerzen gemeldet wurden.",
@@ -4615,9 +4619,9 @@
       "bar": "Stange {{kg}} kg"
     },
     "progression": {
-      "title": "Vorschau · ungeprüft: Zeit für mehr Last?",
-      "why": "In den letzten {{n}} Einheiten lagst du im letzten Satz je mindestens {{over}} Wiederholungen über dem Ziel ({{target}}): {{reps}}. Um wie viel du steigerst, entscheidest du.",
-      "source": "2-für-2-Regel, NSCA (Haff & Triplett 2016). Fachlich noch nicht geprüft."
+      "title": "Vorschau · ungeprüft: 2-für-2-Regel erfüllt",
+      "why": "In den letzten {{n}} Einheiten lagst du im letzten Satz je mindestens {{over}} Wiederholungen über dem Ziel ({{target}}): {{reps}}. Das ist keine Empfehlung: Ob und um wie viel du steigerst, entscheidest du, und nur bei sauberer Technik.",
+      "source": "2-für-2-Regel, NSCA (Haff & Triplett 2016). In Studien angewandt, ihre Wirkung ist nicht geprüft. Fachlich noch nicht geprüft."
     },
     "superset": "Supersatz {{letter}}",
     "gear": "Was hast du hier?",
@@ -5568,7 +5572,7 @@
   },
   "ownAdapt": {
     "mark": "Eigene Grenzen, keine geprüfte Regel. Die Stufen ±10/20/30 sind ein Änderungswunsch aus dem Produktkonzept, keine Studienregel. Einheiten aus einer Regel bleiben in deren Spanne; eigene Einheiten in den Grenzen, die du festlegst – sonst höchstens ±30 % um den ursprünglich geplanten Wert (Kappung ohne Regel).",
-    "manualNote": "Die Prozentzahl ist ein Wunsch, kein Multiplikator: ±10 ändert Wiederholungen um eins, ±20 einen Satz, ±30 zwei Sätze; Intervalle ändern die Wiederholungen, reine Dauer-Einheiten die Minuten. Nur für kommende Termine.",
+    "manualNote": "KYDON-Regel, nicht wissenschaftlich geprüft: ±10 ändert Wiederholungen um eins, ±20 einen Satz, ±30 zwei Sätze; Intervalle ändern die Wiederholungen, reine Dauer-Einheiten die Minuten um diese Prozentzahl. Nur für kommende Termine.",
     "boundsTitle": "Eigene Grenzen je Position",
     "boundsNote": "Leer gelassen gilt die Kappung ohne Regel (±{{pct}} % um den ursprünglichen Wert). Die Grenzen werden mit dem Plan gespeichert.",
     "min": "min.",
@@ -7011,22 +7015,20 @@
   "insights": {
     "findings": "Auffälligkeiten",
     "findingsHint": "Achsen, die deutlich über oder unter deinen übrigen liegen.",
-    "noFindings": "Keine Achse liegt deutlich über oder unter den anderen. Für diese Aussage braucht es mindestens drei belegte Achsen — bei zweien ist die eine immer die schwächere.",
-    "findingsMethod": "Verglichen wird jede Achse gegen das Mittel der übrigen, nicht gegen das Gesamtmittel: sonst zieht eine schwache Achse ihren eigenen Bezugswert mit nach unten. Ab 10 Punkten Abstand wird sie hier genannt. Ungemessene Achsen erscheinen nicht — fehlende Messung ist keine schwache Leistung.",
+    "noFindings": "Keine Achse liegt deutlich über oder unter den anderen. Für diese Aussage braucht es mindestens drei Achsen mit Messwerten — bei zweien ist die eine immer die schwächere.",
+    "findingsMethod": "Verglichen wird jede Achse gegen das Mittel der übrigen, nicht gegen das Gesamtmittel: sonst zieht eine schwache Achse ihren eigenen Bezugswert mit nach unten. KYDON-Regel, nicht wissenschaftlich geprüft: Eine Achse wird ab 10 Punkten Abstand zu den übrigen genannt. Ungemessene Achsen erscheinen nicht — fehlende Messung ist keine schwache Leistung.",
     "limiterGap": "liegt {{gap}} Punkte unter deinen übrigen Achsen",
     "strengthGap": "liegt {{gap}} Punkte über deinen übrigen Achsen",
     "basedOn_one": "{{count}} Messung",
     "basedOn_other": "{{count}} Messungen",
     "evidence": {
-      "strong": "gut belegt",
-      "moderate": "eingeschränkt belegt",
-      "weak": "schwach belegt — bisher nur eine Messung"
+      "weak": "bisher nur eine Messung"
     },
     "nextAssessment": "Nächster Termin",
     "nextNone": "Sobald eine Diagnostik abgeschlossen ist, steht hier ein Vorschlag.",
     "overdue": "überfällig",
     "nextBasis": {
-      "last_assessment": "{{days}} Tage nach der letzten abgeschlossenen Diagnostik. Der Abstand ist eine Voreinstellung dieser App, keine Vorgabe aus der Literatur: er ist so gewählt, dass zwischen zwei Terminen eine Veränderung entstehen kann, die grösser ist als die Messstreuung.",
+      "last_assessment": "{{days}} Tage nach der letzten abgeschlossenen Diagnostik. Der Abstand ist eine Voreinstellung dieser App, keine Vorgabe aus der Literatur.",
       "last_result": "{{days}} Tage nach deiner letzten Messung — es liegt noch keine abgeschlossene Diagnostik vor.",
       "none": "Noch keine Grundlage für einen Vorschlag.",
       "planned": "Von dir festgelegt."

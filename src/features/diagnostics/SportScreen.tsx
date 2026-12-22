@@ -18,7 +18,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { ratingContextOf, reminderSettingsOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { disciplineById, coreSlugs } from '@/data/sportProfiles'
-import { rationaleFor } from '@/data/sportRationale'
+import { useRationale } from '@/features/shared/useRationale'
 import { getTest } from '@/data/testCatalog'
 import { TEST_BATTERIES, disciplineBattery } from '@/data/testBatteries'
 import { additionReason } from '@/data/documentCoverage'
@@ -40,6 +40,7 @@ export function SportScreen() {
   const { id = '' } = useParams()
   const { t } = useTranslation()
   const locale = useLocale()
+  const rationale = useRationale()
   const { data, saveProfile } = useAppData()
   const [filter, setFilter] = useState<SportFilter>('all')
   const sport = disciplineById(id)
@@ -98,7 +99,7 @@ export function SportScreen() {
       <ScreenHeader
         eyebrow={isMain ? t('sport.isMain') : t('sport.isAdditional')}
         title={pick(sport.name, locale)}
-        intro={pick(rationaleFor(sport.id), locale) ?? ''}
+        intro={rationale(sport.id)}
         action={
           !isMain && (
             <Button

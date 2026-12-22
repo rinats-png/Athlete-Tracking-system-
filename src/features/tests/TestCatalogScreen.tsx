@@ -7,7 +7,7 @@ import { MoreList, TestThumb } from '@/features/shared/TestRows'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { TEST_CATALOG, getTest, type TestDefinition } from '@/data/testCatalog'
 import { disciplineById, coreSlugs, optionalSlugs } from '@/data/sportProfiles'
-import { rationaleFor } from '@/data/sportRationale'
+import { useRationale } from '@/features/shared/useRationale'
 import { provenanceOf } from '@/data/documentCoverage'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { formatDate } from '@/lib/format'
@@ -55,6 +55,7 @@ export function TestCatalogScreen() {
 
   const { t } = useTranslation()
   const locale = useLocale()
+  const rationale = useRationale()
   const [filter, setFilter] = useState<Filter>('all')
   const [owned, setOwned] = useState<Set<EquipmentId>>(() => readOwnedEquipment())
   const { data } = useAppData()
@@ -223,7 +224,7 @@ export function TestCatalogScreen() {
           <MoreList
             className="mb-7"
             title={t('tests.coreFor', { sport: pick(discipline.name, locale) })}
-            action={<InfoNote text={pick(rationaleFor(discipline.id), locale) ?? ''} title={t('tests.coreFor', { sport: pick(discipline.name, locale) })} />}
+            action={<InfoNote text={rationale(discipline.id)} title={t('tests.coreFor', { sport: pick(discipline.name, locale) })} />}
             items={core}
             limit={8}
             render={row}

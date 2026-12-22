@@ -325,7 +325,6 @@ export function HrvMeasureScreen() {
               <span>
                 <span className="block">
                   {s.id === 'watch' ? t('hrv.straps.watch') : s.name}
-                  {s.recommended && <span className="ml-2 text-[11px] text-accent-text">{t('hrv.straps.recommended')}</span>}
                 </span>
                 <span className="block text-[11px] text-ink-muted">{t(`hrv.strapNote.${s.note}`)}</span>
               </span>
@@ -335,6 +334,7 @@ export function HrvMeasureScreen() {
             </li>
           ))}
         </ul>
+        <p className="border-t border-line px-[18px] py-2 text-[11px] leading-relaxed text-ink-muted">{t('hrv.straps.unchecked')}</p>
         <p className="border-t border-line px-[18px] py-2 text-[11px] leading-relaxed text-ink-muted">{t('hrv.straps.browsers')}</p>
       </Fold>
 
