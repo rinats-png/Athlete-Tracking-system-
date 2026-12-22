@@ -91,7 +91,14 @@ test('B3 zweites Konto misst auf dem Gerät von A: die Messung landet nicht stil
   await anmelden(g, b)
   await nachgleichen(g)
   const hinweis = (await geraetKurz(g)).hinweis
-  const gemessen = await messen(g, 3300).then(() => true, () => false)
+  // Weist die App das Speichern ab, bleibt sie auf dem Messbildschirm und sagt, wo die Eingabe liegt.
+  await g.page.goto('/tests/cooper_12min', { waitUntil: 'domcontentloaded' })
+  await expect(g.page.getByTestId('foreign-store'), 'der Hinweis steht schon vor der Messung').toBeVisible()
+  await g.page.getByLabel(/^Distanz/).fill('3300')
+  await g.page.getByRole('button', { name: 'Ergebnis speichern' }).click()
+  const abgewiesen = g.page.getByTestId('foreign-refused')
+  await expect(abgewiesen, 'die App sagt, dass nicht gespeichert wurde').toBeVisible()
+  const gesichert = await abgewiesen.getAttribute('data-kept')
   await nachgleichen(g)
   expect.soft(reinB(b), 'im Konto B steht etwas von A').toEqual([])
   const beiB = dbWerte(b.id)
@@ -100,9 +107,10 @@ test('B3 zweites Konto misst auf dem Gerät von A: die Messung landet nicht stil
   await nachgleichen(g)
   await nachgleichen(g)
   const alles = await speicher(g.page)
-  await stand('b3', [a, b], g, { gemessen, hinweis, beiB, wo: fundstellen(alles, '3300') })
+  await stand('b3', [a, b], g, { gesichert, hinweis, beiB, wo: fundstellen(alles, '3300') })
   expect.soft(dbWerte(a.id), 'die Messung von B steht im Konto A').toEqual([3000])
-  if (gemessen) expect.soft(dbWerte(b.id).includes(3300) || fundstellen(alles, '3300').length > 0, 'die Messung von B ist verloren').toBe(true)
+  expect.soft(gesichert, 'die Eingabe ist gesichert').toBe('yes')
+  expect.soft(dbWerte(b.id).includes(3300) || fundstellen(alles, '3300').length > 0, 'die Messung von B ist verloren').toBe(true)
 })
 
 for (const [nr, warten] of [['sofort', 0], ['300 ms', 300], ['1200 ms', 1200]] as const)

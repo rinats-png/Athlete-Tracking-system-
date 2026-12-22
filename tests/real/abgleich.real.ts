@@ -639,7 +639,7 @@ test('17 Teamtrainer ohne Einwilligung gleicht ab und ändert: die Gesundheitsan
   })
   const [tag, gestern] = [await heute(a), await heute(a, 1)]
   const soll = { ruhepuls: 52, fett: [14], tage: [[gestern, 7.5, 2]] }
-  expect(gesundheitDb(inhaber.id), 'Ausgangslage in der Datenbank').toEqual(soll)
+  expect(gesundheitDb(inhaber.id), 'schon der Beitritt des Trainers hat Angaben des Inhabers entfernt').toEqual(soll)
   expect(sql(`select 1 from public.sensitive_consents where user_id = '${trainer.id}'`), 'der Trainer wurde nie gefragt').toEqual([])
   // Abgleichen, ohne etwas zu tun: keine Zeile wird geschrieben.
   const vorher = zaehler(inhaber.id)
@@ -843,13 +843,14 @@ test('19 Teambeitritt «im eigenen Konto lassen», Löschungen und Testtag noch 
   await ruhe(c)
   const gesperrt = { geraet: (await bestand(c)).athletes.map((x) => [x.name, x.results.map((r) => r.score)]), testtage: (await bestand(c)).testDays.length, eigenesKonto: dbWerte(trainer.id, anna) }
 
+  expect(gesperrt, 'nichts gewechselt, solange das Eigene nicht oben ist').toEqual({ geraet: [['Anna', expect.arrayContaining([3002, 3003])]], testtage: 1, eigenesKonto: [3001, 3002] })
+
   // Jetzt kommt alles durch.
   c.stoerungen.splice(0)
   await abgleichen(c)
   const eigen = () => ({ anna: dbWerte(trainer.id, anna), beaGeloescht: dokumente(trainer.id).find((d) => d.athlete_id === bea)?.deleted_at != null, gewicht: lebend(trainer.id).map((r) => r.payload.weightKg) })
   const nachBeitritt = { eigen: eigen(), geraet: (await bestand(c)).athletes.map((x) => [x.name, x.results.map((r) => r.score)]), sicherung: (await ungesendet(c)).map((u) => ({ anzahl: u.count, testtage: u.data.testDays.map((t) => t.title), messungen: u.data.athletes.flatMap((x) => x.results).length })) }
   await stand('19-im-team', [inhaber, trainer], [a, c], { gesperrt, nachBeitritt })
-  expect(gesperrt, 'nichts gewechselt, solange das Eigene nicht oben ist').toEqual({ geraet: [['Anna', expect.arrayContaining([3002, 3003])]], testtage: 1, eigenesKonto: [3001, 3002] })
   expect(nachBeitritt.eigen, 'im eigenen Konto ist der letzte Stand samt Löschungen').toEqual({ anna: [3002, 3003], beaGeloescht: true, gewicht: [66] })
   expect(await werte(c), 'das Gerät zeigt den Teambestand').toEqual([3000])
   expect(JSON.stringify(await bestand(c))).not.toContain('Anna')
