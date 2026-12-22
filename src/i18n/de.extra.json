@@ -319,7 +319,9 @@
       "alone": "Bisher hat niemand sonst im Kader diesen Test gemessen. Ab zwei Messungen steht hier ein Vergleich."
     },
     "percentileModel": "Schätzung aus Mittelwert und Streuung: Von 100 Personen aus der Gruppe «{{group}}» lägen etwa ≈{{below}} unter deinem Wert und ≈{{above}} darüber.",
-    "limitSwim": "Damit die nächste Messung vergleichbar ist: Becken, Schwimmstil, Startart, Zeitnahme und Tageszeit gleich halten."
+    "limitSwim": "Damit die nächste Messung vergleichbar ist: Becken, Schwimmstil, Startart, Zeitnahme und Tageszeit gleich halten.",
+    "percentileLower": "Von 100 Personen aus der Gruppe «{{group}}» lägen rund {{above}} über deinem Wert und {{below}} darunter. Hier ist der niedrigere Wert der bessere.",
+    "percentileModelLower": "Schätzung aus Mittelwert und Streuung: Von 100 Personen aus der Gruppe «{{group}}» lägen etwa ≈{{above}} über deinem Wert und ≈{{below}} darunter. Hier ist der niedrigere Wert der bessere."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Die mittlere Geschwindigkeit über die Strecke. Bei kurzen Sprints steckt darin auch die Beschleunigungsphase.",

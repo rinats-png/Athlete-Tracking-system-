@@ -319,7 +319,9 @@
       "alone": "Ingen anden på listen har målt denne test endnu. Fra to målinger vises en sammenligning her."
     },
     "percentileModel": "Skøn ud fra gennemsnit og spredning: ud af 100 personer i gruppen »{{group}}« ville cirka ≈{{below}} ligge under din værdi og ≈{{above}} over.",
-    "limitSwim": "For at næste måling kan sammenlignes: samme bassin, svømmeart, starttype, tidtagning og tidspunkt på dagen."
+    "limitSwim": "For at næste måling kan sammenlignes: samme bassin, svømmeart, starttype, tidtagning og tidspunkt på dagen.",
+    "percentileLower": "Af 100 personer fra gruppen “{{group}}” ville omkring {{above}} ligge over din værdi og {{below}} under den. Her er den lavere værdi den bedste.",
+    "percentileModelLower": "Skøn ud fra gennemsnit og spredning: ud af 100 personer i gruppen »{{group}}« ville cirka ≈{{above}} ligge over din værdi og ≈{{below}} under. Her er den lavere værdi den bedste."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Gennemsnitshastighed over distancen. I korte sprints indeholder den også accelerationsfasen.",

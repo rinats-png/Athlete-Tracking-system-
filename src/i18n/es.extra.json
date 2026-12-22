@@ -319,7 +319,9 @@
       "alone": "Nadie más de la lista ha medido aún este test. A partir de dos mediciones aparece aquí una comparación."
     },
     "percentileModel": "Estimación a partir de la media y la dispersión: de 100 personas del grupo «{{group}}», unas ≈{{below}} quedarían por debajo de tu valor y ≈{{above}} por encima.",
-    "limitSwim": "Para que la próxima medición sea comparable: misma piscina, estilo, tipo de salida, cronometraje y hora del día."
+    "limitSwim": "Para que la próxima medición sea comparable: misma piscina, estilo, tipo de salida, cronometraje y hora del día.",
+    "percentileLower": "De 100 personas del grupo «{{group}}», aproximadamente {{above}} estarían por encima de tu valor y {{below}} por debajo. Aquí el valor más bajo es el mejor.",
+    "percentileModelLower": "Estimación a partir de la media y la dispersión: de 100 personas del grupo «{{group}}», unas ≈{{above}} quedarían por encima de tu valor y ≈{{below}} por debajo. Aquí el valor más bajo es el mejor."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Velocidad media sobre la distancia. En sprints cortos incluye también la fase de aceleración.",

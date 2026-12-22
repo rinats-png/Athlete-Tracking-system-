@@ -319,7 +319,9 @@
       "alone": "Nobody else in the roster has measured this test yet. From two measurements, a comparison appears here."
     },
     "percentileModel": "Estimate from mean and spread: out of 100 people in the group “{{group}}”, about ≈{{below}} would be below your value and ≈{{above}} above it.",
-    "limitSwim": "To keep the next measurement comparable: same pool, stroke, start type, timing and time of day."
+    "limitSwim": "To keep the next measurement comparable: same pool, stroke, start type, timing and time of day.",
+    "percentileLower": "Of 100 people from the group “{{group}}”, roughly {{above}} would be above your value and {{below}} below it. Here the lower value is the better one.",
+    "percentileModelLower": "Estimate from mean and spread: out of 100 people in the group “{{group}}”, about ≈{{above}} would be above your value and ≈{{below}} below it. Here the lower value is the better one."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Mean velocity over the distance. In short sprints it also contains the acceleration phase.",

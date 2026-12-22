@@ -1,4 +1,5 @@
 import { getTest } from '@/data/testCatalog'
+import { directionOf } from '@/data/metricDirection'
 import { procedureFor } from '@/data/testProcedure'
 import { REFERENCE_VERSION } from '@/data/referenceModel'
 import { disciplineById } from '@/data/sportProfiles'
@@ -141,12 +142,17 @@ export function meaningLines(input: MeaningInput): MeaningLine[] {
   // --- 1. Gegenüber anderen ------------------------------------------------
   const primary = rating.comparison
   if (primary?.percentile != null) {
+    // Bei Zeiten liegen die Schwächeren ÜBER dem eigenen Wert.
+    const lower =
+      (primary.entry.direction ?? directionOf(result.testSlug, rating.metricKey ?? primary.entry.metricKey)) === 'lower_is_better'
+    const model = isModelPercentile(primary)
     lines.push({
       // Aus Mittelwert und Streuung gerechnet: als Schätzung kenntlich (≈).
-      key: isModelPercentile(primary) ? 'percentileModel' : 'percentile',
+      key: `${model ? 'percentileModel' : 'percentile'}${lower ? 'Lower' : ''}`,
       params: {
-        below: ofHundred(primary.percentile),
-        above: 100 - ofHundred(primary.percentile),
+        // Wie viele schwächer, wie viele besser liegen.
+        [lower ? 'above' : 'below']: ofHundred(primary.percentile),
+        [lower ? 'below' : 'above']: 100 - ofHundred(primary.percentile),
         group: pick(primary.entry.cohortLabel, locale),
       },
     })
