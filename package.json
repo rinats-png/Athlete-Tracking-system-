@@ -8,6 +8,7 @@
     "dev": "vite",
     "check:refbase": "node scripts/checkReferenceBase.mjs",
     "check:refquellen": "node scripts/buildReferenceBaseForschung.mjs --pruefen",
+    "check:monatslauf": "cd wissenschaft/lauf && python3 -m unittest discover -s tests",
     "status:referenzen": "node scripts/referenzstatus.mjs",
     "check:engine": "KYDON_NO_SERVER=1 playwright test tests/bewertungsengine.spec.ts --project=phone",
     "build": "npm run check:refbase && tsc -b && vite build",

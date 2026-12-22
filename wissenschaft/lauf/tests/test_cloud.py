@@ -5,6 +5,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import shutil
 import sqlite3
 import subprocess
@@ -240,6 +241,35 @@ class Sperre(Basis):
                 cloud.zustand_laden()
                 self.assertEqual(sorted(s["id"] for s in fassung.aktuell()["sperrliste"]), betroffen)
                 self.assertIn(quellen.RETRAKTION, ablauf.datenbank().flags(doi))
+
+
+class Referenzbestand(Basis):
+    def test_jede_quelle_der_app_wird_ueberwacht(self):
+        """Beide Dateien der App; die Forschungswerte fehlten hier zuvor ganz."""
+        ordner = konfig.repo() / "src" / "data" / "referenceBase"
+        text = "".join((ordner / f"{n}.generated.ts").read_text(encoding="utf-8") for n in ("entries", "forschung"))
+        im_code = {quellen.doi_norm(d) for d in re.findall(r'"doi":"([^"]+)"', text)}
+        self.assertGreater(len(im_code), 8)
+        self.assertEqual(im_code - set(bestand.ueberwachte_quellen()), set())
+        zeilen = sum(z.startswith("  {") for z in text.splitlines())
+        self.assertEqual(len(bestand.basis()), zeilen)
+
+    def test_ruecknahme_sperrt_auch_forschungswerte(self):
+        doi = "10.3389/fpubh.2020.00458"
+        fassung.sicherstellen()
+        fassung.sperren({doi}, "Prüffall")
+        f = fassung.aktuell()
+        soll = {e["id"] for e in bestand.basis() if quellen.doi_norm(e["quelle"].get("doi")) == doi}
+        self.assertTrue(soll)
+        self.assertEqual({x["id"] for x in f["sperrliste"]}, soll)
+        self.assertGreater(f["manifest"]["auswirkungen"]["geaenderte_bewertungen"], 0)
+
+    def test_unlesbare_basis_bricht_ab(self):
+        ordner = Path(self.t.name) / "kaputt" / "src" / "data" / "referenceBase"
+        ordner.mkdir(parents=True)
+        (ordner / "entries.generated.ts").write_text("export const EINTRAEGE = [ { }")
+        with mock.patch.object(konfig, "repo", lambda: Path(self.t.name) / "kaputt"), self.assertRaises(RuntimeError):
+            bestand.basis()
 
 
 class KeineStilleUebernahme(Basis):

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { MAX_HORIZON_DAYS, projectForm, projectableTests } from '../src/domain/formProjection'
+import { MAX_HORIZON_DAYS, outwardBand, projectForm, projectableTests } from '../src/domain/formProjection'
 import { CHECKPOINT_WEEKS, seasonPlan } from '../src/domain/seasonPlan'
 import type { StoredResult } from '../src/lib/store/localStore'
 
@@ -146,7 +146,17 @@ test.describe('Formvorhersage', () => {
     expect(p.goalOutlook).toBe('reaches')
   })
 
-  test('die Liste enthält nur, was hochrechenbar ist, beste Gerade zuerst', () => {
+  test('gezeigt werden nur die Stellen der Ablesung, das Band nach aussen gerundet', () => {
+    const days = ['2026-01-01', '2026-02-01', '2026-03-01', '2026-04-01']
+    const sprint = projectForm(days.map((d) => result('sprint_10m', d, 1.9)), 'sprint_10m', '2026-05-01', null, asOf)
+    expect(sprint.decimals).toBe(2)
+    expect(outwardBand(sprint.band!, sprint.decimals)).toEqual([1.88, 1.92])
+    const pull = projectForm(days.map((d) => result('pull_up_max_reps', d, 10)), 'pull_up_max_reps', '2026-05-01', null, asOf)
+    expect(pull.decimals).toBe(0)
+    expect(outwardBand(pull.band!, 0)).toEqual([8, 12])
+  })
+
+  test('die Liste enthält nur, was hochrechenbar ist; die Reihenfolge hängt nicht an der Passung', () => {
     const results = [
       ...['2026-01-01', '2026-02-01', '2026-03-01', '2026-04-01'].map((d, i) => result('countermovement_jump', d, 40 + i)),
       ...['2026-01-01', '2026-02-01', '2026-03-01', '2026-04-01'].map((d, i) => result('grip_strength', d, [50, 58, 49, 60][i])),
