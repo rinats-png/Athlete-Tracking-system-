@@ -3533,7 +3533,8 @@
       "toBlock": "Vers le bloc actif",
       "pauses": "Ton plan en cours sera mis en pause. Tu le retrouveras sous « Plans en pause » et pourras le reprendre."
     },
-    "openSession": "Séance ouverte : une intention sans dose documentée"
+    "openSession": "Séance ouverte : une intention sans dose documentée",
+    "supervision": "Règle KYDON, non vérifiée scientifiquement : Avant 18 ans, entraîne-toi seulement avec un encadrement compétent et une technique propre. Pas d’essai maximal sans personne avec toi."
   },
   "block": {
     "eyebrow": "Bloc",
@@ -4527,7 +4528,8 @@
       "fits": "Tes retours ({{n}}) disent : adapté. Pas de proposition nécessaire.",
       "too_easy": "Tes retours ({{n}}) disent : plutôt facile. Proposition : un peu plus dur.",
       "too_hard": "Tes retours ({{n}}) disent : plutôt dur. Proposition : un peu plus facile.",
-      "pain": "Tu as signalé une douleur. Les augmentations sont bloquées ; proposition : un peu plus facile. Si la gêne persiste, consulte un médecin."
+      "pain": "Tu as signalé une douleur. Les augmentations sont bloquées ; proposition : un peu plus facile. Si la gêne persiste, consulte un médecin.",
+      "too_easy_held": "Tes retours ({{n}}) disent : plutôt facile. KYDON ne propose pas d’augmentation ici."
     },
     "useSuggestion": "Voir la proposition ({{pct}} %)",
     "manual": "Ton souhait",
@@ -4549,7 +4551,8 @@
       "durationMin": "Durée (min)"
     },
     "weekShort": "S{{n}}",
-    "sessionsOfWeek": "Séances de la semaine {{n}}"
+    "sessionsOfWeek": "Séances de la semaine {{n}}",
+    "painUnknown": "Règle KYDON, non vérifiée scientifiquement : Les douleurs signalées sur d’autres appareils ne sont pas visibles ici. N’augmente pas si tu as eu des douleurs ces 14 derniers jours."
   },
   "setlog": {
     "invalid": "{{field}} : uniquement de {{min}} à {{max}}. Rien n’a été modifié, la série reste ouverte.",

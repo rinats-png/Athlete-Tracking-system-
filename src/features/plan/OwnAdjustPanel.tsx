@@ -7,6 +7,7 @@ import { TRAINING_RULES } from '@/data/trainingRules'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { newId, type StoredTrainingBlock } from '@/lib/store/localStore'
 import { blockText, sessionName } from '@/features/plan/planText'
+import { PainUnknownNote, painKnownHere } from '@/features/plan/PainUnknownNote'
 import { cn } from '@/lib/utils'
 import { localDay } from '@/domain/diary'
 
@@ -20,7 +21,7 @@ export function OwnAdjustPanel({ block }: { block: StoredTrainingBlock }) {
   const { t } = useTranslation()
   const { saveTrainingBlock, saveOwnBounds } = useAppData()
   const today = localDay()
-  const review = useMemo(() => reviewFeedback(block, today), [block, today])
+  const review = useMemo(() => reviewFeedback(block, today, painKnownHere()), [block, today])
   // Eigene Grenzen liegen ab Schema 48 am Block (`ownBounds`). Hier lokal
   // gehalten, damit eine halb eingetippte Spanne nicht verschwindet; gespeichert
   // wird bereinigt (`cleanBounds` in `saveOwnBounds`).
@@ -57,6 +58,7 @@ export function OwnAdjustPanel({ block }: { block: StoredTrainingBlock }) {
       <PanelHeader title={t('adapt.title')} subtitle={t('adapt.version', { n: block.planVersion })} />
       <div className="space-y-3 px-4 pb-4">
         <p className="rounded-md border border-line bg-surface-sunken px-3 py-2 text-[12px] text-ink-secondary" data-testid="own-adjust-mark">{t('ownAdapt.mark')}</p>
+        <PainUnknownNote />
         <p className="text-[13px] text-ink-secondary" data-testid="own-adjust-review">{t(`adapt.review.${review.reason}`, { n: review.feedbackCount })}</p>
         {review.suggestedPct != null && (
           <button type="button" onClick={() => { setPct(review.suggestedPct!); setSource('feedback') }} data-testid="own-adjust-suggested" className="min-h-11 rounded-pill border border-accent px-4 text-[13px] text-accent-text">

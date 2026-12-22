@@ -27,7 +27,7 @@ export const INTENT_STEPS: IntentPct[] = [-30, -20, -10, 10, 20, 30]
 export interface FeedbackReview {
   /** Frühester Review: ≥ 3 Tage seit Start und ≥ 2 Rückmeldungen in den letzten 14 Tagen. */
   eligible: boolean
-  reason: 'too_early' | 'too_few' | 'fits' | 'too_easy' | 'too_hard' | 'pain'
+  reason: 'too_early' | 'too_few' | 'fits' | 'too_easy' | 'too_easy_held' | 'too_hard' | 'pain'
   /** Vorgeschlagene Richtung; `null`, wenn es nichts vorzuschlagen gibt. */
   suggestedPct: IntentPct | null
   feedbackCount: number
@@ -37,7 +37,13 @@ export interface FeedbackReview {
 const DAY_MS = 86_400_000
 const dayNum = (d: string) => Date.parse(`${d}T00:00:00Z`) / DAY_MS
 
-export function reviewFeedback(block: StoredTrainingBlock, today: string): FeedbackReview {
+/**
+ * `painKnown`: false, wenn Schmerzmarken anderer Geräte hier nicht ankommen
+ * (ohne Einwilligung). `pain: false` heisst dann «unbekannt», nicht «kein
+ * Schmerz», und es wird keine Steigerung vorgeschlagen (KYDON-Regel, nicht
+ * wissenschaftlich geprüft).
+ */
+export function reviewFeedback(block: StoredTrainingBlock, today: string, painKnown = true): FeedbackReview {
   const recent = block.completions.filter((c) => dayNum(today) - dayNum(c.day) <= 14 && dayNum(c.day) <= dayNum(today))
   const rated = recent.filter((c) => c.feedback != null)
   const mean = rated.length ? rated.reduce((a, c) => a + (c.feedback ?? 3), 0) / rated.length : null
@@ -45,6 +51,7 @@ export function reviewFeedback(block: StoredTrainingBlock, today: string): Feedb
   if (dayNum(today) - dayNum(block.startDay) < 3) return { ...base, eligible: false, reason: 'too_early', suggestedPct: null }
   if (recent.some((c) => c.pain)) return { ...base, eligible: true, reason: 'pain', suggestedPct: -10 }
   if (rated.length < 2 || mean == null) return { ...base, eligible: false, reason: 'too_few', suggestedPct: null }
+  if (mean <= 2 && !painKnown) return { ...base, eligible: true, reason: 'too_easy_held', suggestedPct: null }
   if (mean <= 2) return { ...base, eligible: true, reason: 'too_easy', suggestedPct: 10 }
   if (mean >= 4) return { ...base, eligible: true, reason: 'too_hard', suggestedPct: -10 }
   return { ...base, eligible: true, reason: 'fits', suggestedPct: null }

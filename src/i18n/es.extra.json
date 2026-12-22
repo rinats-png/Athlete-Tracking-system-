@@ -3533,7 +3533,8 @@
       "toBlock": "Al bloque activo",
       "pauses": "Tu plan actual quedará en pausa. Lo encontrarás en «Planes en pausa» y podrás reanudarlo allí."
     },
-    "openSession": "Sesión abierta: intención sin dosis documentada"
+    "openSession": "Sesión abierta: intención sin dosis documentada",
+    "supervision": "Regla de KYDON, sin revisión científica: Antes de los 18, entrena solo con supervisión cualificada y técnica limpia. Ningún intento máximo sin compañía."
   },
   "block": {
     "eyebrow": "Bloque",
@@ -4527,7 +4528,8 @@
       "fits": "Tus valoraciones ({{n}}) dicen: adecuado. No hace falta propuesta.",
       "too_easy": "Tus valoraciones ({{n}}) dicen: algo fácil. Propuesta: un poco más duro.",
       "too_hard": "Tus valoraciones ({{n}}) dicen: algo duro. Propuesta: un poco más fácil.",
-      "pain": "Has indicado dolor. Los aumentos están bloqueados; propuesta: un poco más fácil. Si las molestias persisten, consulta a un médico."
+      "pain": "Has indicado dolor. Los aumentos están bloqueados; propuesta: un poco más fácil. Si las molestias persisten, consulta a un médico.",
+      "too_easy_held": "Tus valoraciones ({{n}}) dicen: más bien fácil. KYDON no propone aquí ningún aumento."
     },
     "useSuggestion": "Ver propuesta ({{pct}} %)",
     "manual": "Tu deseo",
@@ -4549,7 +4551,8 @@
       "durationMin": "Duración (min)"
     },
     "weekShort": "S{{n}}",
-    "sessionsOfWeek": "Sesiones de la semana {{n}}"
+    "sessionsOfWeek": "Sesiones de la semana {{n}}",
+    "painUnknown": "Regla de KYDON, sin revisión científica: Aquí no se ven los avisos de dolor de otros dispositivos. No aumentes si has tenido dolor en los últimos 14 días."
   },
   "setlog": {
     "invalid": "{{field}}: solo de {{min}} a {{max}}. No se ha cambiado nada, la serie sigue abierta.",

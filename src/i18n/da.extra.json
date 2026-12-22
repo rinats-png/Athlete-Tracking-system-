@@ -3533,7 +3533,8 @@
       "toBlock": "Til aktiv blok",
       "pauses": "Din igangværende plan sættes på pause. Du finder den under »Planer på pause« og kan fortsætte den der."
     },
-    "openSession": "Åben session: hensigt uden belagt dosis"
+    "openSession": "Åben session: hensigt uden belagt dosis",
+    "supervision": "KYDON-regel, ikke videnskabeligt efterprøvet: Under 18 år må du kun træne med kyndigt opsyn og ren teknik. Ingen maksimale forsøg alene."
   },
   "block": {
     "eyebrow": "Blok",
@@ -4527,7 +4528,8 @@
       "fits": "Dine tilbagemeldinger ({{n}}) siger: passende. Intet forslag nødvendigt.",
       "too_easy": "Dine tilbagemeldinger ({{n}}) siger: lidt let. Forslag: lidt hårdere.",
       "too_hard": "Dine tilbagemeldinger ({{n}}) siger: lidt hårdt. Forslag: lidt lettere.",
-      "pain": "Du har meldt smerter. Øgninger er spærret; forslag: lidt lettere. Ved vedvarende gener, kontakt læge."
+      "pain": "Du har meldt smerter. Øgninger er spærret; forslag: lidt lettere. Ved vedvarende gener, kontakt læge.",
+      "too_easy_held": "Dine tilbagemeldinger ({{n}}) siger: ret let. KYDON foreslår ingen øgning her."
     },
     "useSuggestion": "Se forslag ({{pct}} %)",
     "manual": "Eget ønske",
@@ -4549,7 +4551,8 @@
       "durationMin": "Varighed (min)"
     },
     "weekShort": "U{{n}}",
-    "sessionsOfWeek": "Pas i uge {{n}}"
+    "sessionsOfWeek": "Pas i uge {{n}}",
+    "painUnknown": "KYDON-regel, ikke videnskabeligt efterprøvet: Smertemeldinger fra andre enheder kan ikke ses her. Øg ikke, hvis du har haft smerter de seneste 14 dage."
   },
   "setlog": {
     "invalid": "{{field}}: kun {{min}} til {{max}}. Intet er ændret, sættet er stadig åbent.",

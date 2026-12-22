@@ -3533,7 +3533,8 @@
       "toBlock": "Till aktivt block",
       "pauses": "Din pågående plan pausas. Du hittar den under ”Pausade planer” och kan återuppta den där."
     },
-    "openSession": "Öppet pass: avsikt utan belagd dos"
+    "openSession": "Öppet pass: avsikt utan belagd dos",
+    "supervision": "KYDON-regel, inte vetenskapligt granskad: Under 18 år ska du bara träna med kunnig tillsyn och ren teknik. Inga maxförsök på egen hand."
   },
   "block": {
     "eyebrow": "Block",
@@ -4527,7 +4528,8 @@
       "fits": "Din återkoppling ({{n}}) säger: lagom. Inget förslag behövs.",
       "too_easy": "Din återkoppling ({{n}}) säger: ganska lätt. Förslag: lite tyngre.",
       "too_hard": "Din återkoppling ({{n}}) säger: ganska tungt. Förslag: lite lättare.",
-      "pain": "Du har rapporterat smärta. Ökningar är spärrade; förslag: lite lättare. Kontakta läkare vid ihållande besvär."
+      "pain": "Du har rapporterat smärta. Ökningar är spärrade; förslag: lite lättare. Kontakta läkare vid ihållande besvär.",
+      "too_easy_held": "Din återkoppling ({{n}}) säger: ganska lätt. KYDON föreslår ingen ökning här."
     },
     "useSuggestion": "Visa förslag ({{pct}} %)",
     "manual": "Egen önskan",
@@ -4549,7 +4551,8 @@
       "durationMin": "Tid (min)"
     },
     "weekShort": "V{{n}}",
-    "sessionsOfWeek": "Pass vecka {{n}}"
+    "sessionsOfWeek": "Pass vecka {{n}}",
+    "painUnknown": "KYDON-regel, inte vetenskapligt granskad: Smärtrapporter från andra enheter syns inte här. Öka inte om du har haft ont de senaste 14 dagarna."
   },
   "setlog": {
     "invalid": "{{field}}: endast {{min}} till {{max}}. Inget har ändrats, setet är fortfarande öppet.",

@@ -3533,7 +3533,8 @@
       "toBlock": "To the active block",
       "pauses": "Your current plan will be paused. You will find it under “Paused plans” and can resume it there."
     },
-    "openSession": "Open session: intent without a sourced dose"
+    "openSession": "Open session: intent without a sourced dose",
+    "supervision": "KYDON rule, not scientifically reviewed: Under 18, train only with qualified supervision and clean technique. No maximal attempts on your own."
   },
   "block": {
     "eyebrow": "Block",
@@ -4527,7 +4528,8 @@
       "fits": "Your feedback ({{n}}) says: about right. No suggestion needed.",
       "too_easy": "Your feedback ({{n}}) says: rather easy. Suggestion: a little harder.",
       "too_hard": "Your feedback ({{n}}) says: rather hard. Suggestion: a little easier.",
-      "pain": "You reported pain. Increases are locked; suggestion: a little easier. If complaints persist, see a doctor."
+      "pain": "You reported pain. Increases are locked; suggestion: a little easier. If complaints persist, see a doctor.",
+      "too_easy_held": "Your feedback ({{n}}) says: rather easy. KYDON does not suggest an increase here."
     },
     "useSuggestion": "View suggestion ({{pct}} %)",
     "manual": "Your own wish",
@@ -4549,7 +4551,8 @@
       "durationMin": "Duration (min)"
     },
     "weekShort": "W{{n}}",
-    "sessionsOfWeek": "Sessions in week {{n}}"
+    "sessionsOfWeek": "Sessions in week {{n}}",
+    "painUnknown": "KYDON rule, not scientifically reviewed: Pain reports from other devices are not visible here. Do not increase if you had pain in the last 14 days."
   },
   "setlog": {
     "invalid": "{{field}}: only {{min}} to {{max}}. Nothing was changed, the set is still open.",
