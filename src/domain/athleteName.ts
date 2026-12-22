@@ -1,4 +1,5 @@
 import type { StoredAthlete } from '@/lib/store/localStore'
+import { isOwnId } from './ownProfile'
 
 /**
  * Namen und Kreis der betreuten Personen — an EINER Stelle.
@@ -10,14 +11,15 @@ import type { StoredAthlete } from '@/lib/store/localStore'
 
 /**
  * Das Eigenprofil des Geräts (`isSelf`): der erste Athlet eines Bestands.
- * Wer diesem Profil selbst einen Namen gibt, führt es als Athleten.
+ * Wer diesem Profil selbst einen Namen gibt, führt es als Athleten. Ein
+ * abgetrenntes Profil (`own-…`) bleibt es auch mit Namen.
  */
-export function isOwnProfile(a: Pick<StoredAthlete, 'isSelf' | 'name'>): boolean {
-  return a.isSelf && !a.name.trim()
+export function isOwnProfile(a: Pick<StoredAthlete, 'id' | 'isSelf' | 'name'>): boolean {
+  return isOwnId(a.id) || (a.isSelf && !a.name.trim())
 }
 
 /** Die betreuten Personen: ohne Archivierte und ohne das Eigenprofil. Grundlage aller Teamzahlen. */
-export function teamRoster<T extends Pick<StoredAthlete, 'isSelf' | 'name' | 'archived'>>(athletes: T[]): T[] {
+export function teamRoster<T extends Pick<StoredAthlete, 'id' | 'isSelf' | 'name' | 'archived'>>(athletes: T[]): T[] {
   return athletes.filter((a) => !a.archived && !isOwnProfile(a))
 }
 

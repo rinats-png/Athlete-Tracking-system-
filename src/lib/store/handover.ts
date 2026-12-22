@@ -1,3 +1,4 @@
+import { isOwnId } from '@/domain/ownProfile'
 import { CURRENT_SCHEMA_VERSION, newId } from '@/lib/store/localStore'
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
 import { readAthlete } from '@/lib/store/readAthlete'
@@ -107,7 +108,10 @@ export function importAthlete(json: string, store: StoredData): HandoverOutcome 
   const taken = new Set([...store.athletes.map((a) => a.id), ...store.deletions.filter((m) => m.area === 'person').map((m) => m.id)])
   const athlete: StoredAthlete = {
     ...incoming,
-    id: taken.has(incoming.id) ? newId() : incoming.id,
+    id: taken.has(incoming.id) || isOwnId(incoming.id) ? newId() : incoming.id,
+    // Wer übergeben wird, ist hier eine betreute Person, nie das eigene Profil:
+    // sonst fehlte er in Liste und Stufenzählung.
+    isSelf: false,
     // Ein übergebener Athlet ist nicht archiviert — sonst käme er an und
     // wäre unsichtbar.
     archived: false,

@@ -1,3 +1,4 @@
+import { isOwnId, renameAthletes } from './ownProfile'
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
 import { isBlankPlaceholder } from '@/lib/store/placeholder'
 import { emptyAthlete } from '@/lib/store/schema'
@@ -134,19 +135,15 @@ export function planRestore(
  * Eine Sicherung aus einem ANDEREN Konto: jeder Bestand beginnt mit derselben
  * Kennung. Steht hier schon eine andere Person darunter, kommt die aus der
  * Datei als eigene dazu, statt in sie hineinzufliessen. Ein ausgefülltes
- * Profil genügt: auch das ist schon ein Mensch.
+ * Profil genügt: auch das ist schon ein Mensch. Ein eigenes Profil (`own-…`)
+ * aus einer fremden Datei ist hier nie das eigene.
  */
 export function separatePersons(current: StoredData, backup: StoredData, newId: () => string): StoredData {
   const here = new Map(current.athletes.filter((a) => !isEmpty(a)).map((a) => [a.id, a.createdAt]))
-  const renamed = new Map(backup.athletes.filter((a) => here.has(a.id) && here.get(a.id) !== a.createdAt).map((a) => [a.id, newId()]))
+  const renamed = new Map(backup.athletes.filter((a) => isOwnId(a.id) || (here.has(a.id) && here.get(a.id) !== a.createdAt)).map((a) => [a.id, newId()]))
   if (renamed.size === 0) return backup
-  const of = (id: string) => renamed.get(id) ?? id
-  return {
-    ...backup,
-    activeAthleteId: of(backup.activeAthleteId),
-    athletes: backup.athletes.map((a) => ({ ...a, id: of(a.id), isSelf: renamed.has(a.id) ? false : a.isSelf })),
-    testDays: backup.testDays.map((d) => ({ ...d, athleteIds: d.athleteIds.map(of), absentIds: d.absentIds.map(of), skipped: d.skipped.map((x) => ({ ...x, athleteId: of(x.athleteId) })) })),
-  }
+  const athletes = backup.athletes.map((a) => (renamed.has(a.id) ? { ...a, isSelf: false } : a))
+  return renameAthletes({ ...backup, athletes }, renamed)
 }
 
 /** Vorgabe der Auswahl: nur, was hier fehlt und nie gelöscht wurde. */
