@@ -10,10 +10,18 @@ import { useLocale } from '@/features/shared/useLocale'
 import { formatDate, formatNumber, formatSigned } from '@/lib/format'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { CRITICAL_SPEED_FORMULA, CRITICAL_SPEED_SOURCE, criticalSpeed, moduleReadout, type MetricReadout } from '@/domain/sportModule'
+import { getTest } from '@/data/testCatalog'
+import { pick } from '@/i18n/pick'
 import type { SportCategoryId } from '@/data/sportProfiles'
 import { eurReadout, speedReserveReadout } from '@/domain/combinedMetrics'
 import { csIntensityDomains } from '@/domain/fieldPhysiology'
 import { formulaFor } from '@/domain/formulaRegistry'
+
+/** Name des Tests in der Sprache der Oberfläche; ohne Katalogeintrag das Kürzel. */
+const testName = (slug: string, locale: Parameters<typeof pick>[1]) => {
+  const test = getTest(slug)
+  return test ? pick(test.name, locale) : slug
+}
 
 /**
  * Das Sportmodul: die Kennzahlen der eigenen Sportart an einer Stelle.
@@ -67,7 +75,7 @@ export function SportModuleScreen() {
     <>
       <ScreenHeader eyebrow={t('sportModule.eyebrow')} title={t('sportModule.title')} intro={t('sportModule.intro')} />
 
-      <p role="note" className="mb-4 border-l-2 border-line-strong px-3 py-2 text-[13px] leading-relaxed text-ink-secondary" data-testid="sport-module-scope">
+      <p role="note" className="mb-4 rounded-[20px] bg-[var(--k-tone-ok)] px-[18px] py-4 text-[14px] leading-snug text-ink" data-testid="sport-module-scope">
         {t('sportModule.scope')}
       </p>
 
@@ -100,8 +108,8 @@ export function SportModuleScreen() {
             </p>
             <p className="mt-2 text-[12px] text-ink-muted">
               {t('sportModule.fromTwoRuns', {
-                first: t(`tests.${cs.from[0].testSlug}.name`, { defaultValue: cs.from[0].testSlug }),
-                second: t(`tests.${cs.from[1].testSlug}.name`, { defaultValue: cs.from[1].testSlug }),
+                first: testName(cs.from[0].testSlug, locale),
+                second: testName(cs.from[1].testSlug, locale),
               })}
             </p>
             {domains && (
@@ -212,7 +220,7 @@ export function SportModuleScreen() {
         {metric.latestAt && (
           <span className="text-[12px] text-ink-muted">
             {formatDate(metric.latestAt, locale)}
-            {metric.fromTest ? ` · ${t(`tests.${metric.fromTest}.name`, { defaultValue: metric.fromTest })}` : ''}
+            {metric.fromTest ? ` · ${testName(metric.fromTest, locale)}` : ''}
           </span>
         )}
       </div>

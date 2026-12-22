@@ -3,7 +3,7 @@ import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ReviewMark, useReviewState } from '@/features/plan/ReviewMark'
-import { ArrowUpFromLine, CalendarRange, Check, ClipboardList, Flag, Library, MessageSquareText, Play, Timer, TrendingUp, Users, Video } from 'lucide-react'
+import { CalendarDays, ArrowUpFromLine, CalendarRange, Check, ClipboardList, Flag, Library, MessageSquareText, Play, Timer, TrendingUp, Users, Video } from 'lucide-react'
 import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
 import { Panel } from '@/components/ui/Panel'
 import { InfoNote } from '@/components/ui/InfoNote'
@@ -220,7 +220,7 @@ export function PlanHubScreen() {
           <Row to="/plan/programme" testId="hub-to-programs" lead={<RowThumb image={HUB_IMAGES.programs} />} title={t('prog.title')} />
           <Row to="/plan/uebungen" testId="hub-to-exercises" lead={<RowThumb image={HUB_IMAGES.exercises} />} title={t('look.hub.exercises')} />
           <Row to="/plan/eigen" testId="hub-to-own" lead={<RowThumb image={HUB_IMAGES.own} />} title={t('look.hub.own')} />
-          <Row to="/plan/kalender" testId="hub-to-calendar" lead={<RowThumb image={HUB_IMAGES.calendar} />} title={t('cal.link')} />
+          <Row to="/plan/kalender" testId="hub-to-calendar" lead={<RowThumb><CalendarDays aria-hidden /></RowThumb>} title={t('cal.link')} />
         </RowGroup>
       </nav>
       {/* Weitere Wege als ruhige Zeilen (statt Linkzeile und Kachelknöpfen). */}

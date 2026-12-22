@@ -44,7 +44,7 @@ export function LoadScreen() {
           title={t('load.emptyTitle')}
           body={t('load.emptyBody')}
           action={
-            <Link to="/tagebuch" className="underline underline-offset-2">
+            <Link to="/tagebuch" className="k-action inline-flex min-h-12 items-center px-6 text-[15px] font-semibold">
               {t('load.toDiary')}
             </Link>
           }

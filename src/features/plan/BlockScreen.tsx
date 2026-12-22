@@ -46,7 +46,7 @@ export function BlockScreen() {
   const report = useMemo(() => (block ? blockReport(block, data.results, today) : null), [block, data.results, today])
 
   if (trainingPlanMode() === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
-  if (!block || !report) return <EmptyState title={t('block.title')} body={t('block.none')} action={<Link to="/plan/waehlen" className="inline-flex min-h-11 items-center text-accent-text underline">{t('block.toPlan')}</Link>} />
+  if (!block || !report) return <EmptyState title={t('block.title')} body={t('block.none')} action={<Link to="/plan/waehlen" className="k-action inline-flex min-h-12 items-center px-6 text-[15px] font-semibold">{t('block.toPlan')}</Link>} />
 
   const week = blockWeek(block, today)
   // Bibliothekspläne tragen jede Woche eigene Einheiten: gezeigt wird die laufende (vor dem Start Woche 1, danach die letzte).

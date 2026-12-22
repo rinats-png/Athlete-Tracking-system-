@@ -269,8 +269,8 @@ export function SessionPlayerScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [liveHr])
 
-  if (trainingPlanMode() === 'off' || !block) return <EmptyState title={t('player.title')} body={t('player.noBlock')} action={<Link to="/plan/block" className="inline-flex min-h-11 items-center text-accent-text underline">{t('player.toBlock')}</Link>} />
-  if (!session || !occurrence) return <EmptyState title={t('player.title')} body={t('player.none')} action={<Link to="/plan/block" className="inline-flex min-h-11 items-center text-accent-text underline">{t('player.toBlock')}</Link>} />
+  if (trainingPlanMode() === 'off' || !block) return <EmptyState title={t('player.title')} body={t('player.noBlock')} action={<Link to="/plan/block" className="k-action inline-flex min-h-12 items-center px-6 text-[15px] font-semibold">{t('player.toBlock')}</Link>} />
+  if (!session || !occurrence) return <EmptyState title={t('player.title')} body={t('player.none')} action={<Link to="/plan/block" className="k-action inline-flex min-h-12 items-center px-6 text-[15px] font-semibold">{t('player.toBlock')}</Link>} />
 
   const toggle = (openStage = true) => {
     if (steps.length === 0) return

@@ -231,7 +231,7 @@ export function FreePlayerScreen() {
   const [card] = useState(startWithCard)
   const run = useWorkoutSession({ kind: 'free', title: session ? sessionName(session, t) : '', path: session ? '/plan/frei' : null, unit: session?.id, data: session ? { session } : undefined })
 
-  if (!session) return <EmptyState title={t('free.eyebrow')} body={t('free.lost')} action={<Link to="/plan/start" className="inline-flex min-h-11 items-center text-accent-text underline">{t('start.title')}</Link>} />
+  if (!session) return <EmptyState title={t('free.eyebrow')} body={t('free.lost')} action={<Link to="/plan/start" className="k-action inline-flex min-h-12 items-center px-6 text-[15px] font-semibold">{t('start.title')}</Link>} />
 
   // Eingetragen geht vor gemessen. Ohne beides wird keine Dauer erfunden.
   const durationMin = minutes ?? (run.workout ? measuredMinutes(run.workout, run.now) : null)

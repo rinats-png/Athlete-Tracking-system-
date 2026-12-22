@@ -1422,6 +1422,7 @@ input[data-number-state='range'] {
 }
 
 /* Ziele mindestens 24 px (WCAG 2.5.8): kein Kontrollkästchen kleiner, auch wo es `size-4`/`h-5` trägt. */
+input[type='checkbox'], input[type='radio'] { accent-color: var(--accent); }
 input[type='checkbox'] {
   min-width: 24px;
   min-height: 24px;

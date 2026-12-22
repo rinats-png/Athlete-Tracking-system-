@@ -44,7 +44,7 @@ export function WorkoutSummaryScreen() {
   const location = useLocation()
   const { trainingBlocks } = useAppData()
   const s = (location.state as SummaryState | null) ?? null
-  if (!s) return <EmptyState title={t('workout.summary.title')} body={t('workout.summary.lost')} action={<Link to="/plan" className="inline-flex min-h-11 items-center text-accent-text underline">{t('workout.summary.toTraining')}</Link>} />
+  if (!s) return <EmptyState title={t('workout.summary.title')} body={t('workout.summary.lost')} action={<Link to="/plan" className="k-action inline-flex min-h-12 items-center px-6 text-[15px] font-semibold">{t('workout.summary.toTraining')}</Link>} />
 
   const block = trainingBlocks.find((b) => b.status === 'active') ?? null
   const today = localDay()

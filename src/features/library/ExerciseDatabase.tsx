@@ -129,7 +129,7 @@ export function ExerciseDatabase({ exercises }: { exercises: LibraryExercise[] }
                         <span aria-hidden>·</span>
                         <span>{t(`lib.complexity.${e.complexity}`)}</span>
                         <CoachPill gate={e.coachGate} />
-                        {e.caution.slice(0, 2).map((c) => <span key={c} className="rounded-pill bg-warning/15 px-2 py-0.5 text-warning">{t(`lib.cautionShort.${c}`)}</span>)}
+                        {e.caution.slice(0, 2).map((c) => <span key={c} className="rounded-pill bg-[var(--k-tone-note)] px-2 py-0.5 text-[var(--k-tone-note-ink)]">{t(`lib.cautionShort.${c}`)}</span>)}
                       </span>
                     </span>
                     <ChevronRight size={16} aria-hidden className="text-ink-muted" />

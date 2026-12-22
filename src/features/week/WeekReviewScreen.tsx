@@ -83,7 +83,7 @@ export function WeekReviewScreen() {
           </section>
           <section data-testid="week-activity" className="panel flex flex-col items-center px-2 pt-3 pb-3 text-center hyphens-auto [overflow-wrap:anywhere]">
             <p className="text-[14px] font-medium text-ink">{t('week.coach.ring')}</p>
-            <span className="relative mt-1.5 grid aspect-square w-[78%] max-w-[150px] place-items-center">
+            <span className="relative isolate mt-1.5 grid aspect-square w-[78%] max-w-[150px] place-items-center">
               <KydonArc fraction={checkFrac} variant="nutrition" />
               <span className="block text-[26px] leading-none font-semibold tabular-nums text-ink">{review.checkinDays}/7</span>
             </span>
