@@ -19,7 +19,7 @@ PROZENTE = ('p5', 'p10', 'p25', 'p50', 'p75', 'p90', 'p95')
 
 def modul(datensatz_id):
     for pfad in sorted(HIER.glob('*.py')):
-        if pfad.stem in ('gemeinsam', 'laden', 'abgleich') or pfad.stem.startswith('kontrolle'):
+        if pfad.stem in ('gemeinsam', 'laden', 'abgleich', 'verzeichnis') or pfad.stem.startswith('kontrolle'):
             continue
         m = importlib.import_module(pfad.stem)
         if getattr(m, 'DATENSATZ', {}).get('id') == datensatz_id:

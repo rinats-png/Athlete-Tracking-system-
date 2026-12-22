@@ -1,0 +1,216 @@
+[
+ {
+  "abruf": "2026-12-22",
+  "art": "datensatz",
+  "id": "sprint-pjonbm",
+  "titel": "40m sprint mechanics dataset, UiA/Olympiatoppen",
+  "paket_nr": 29,
+  "feld": "Sprint",
+  "quelle": "Haugen, Seiler, Breitschädel 2019",
+  "doi": "10.18710/PJONBM",
+  "url": "https://doi.org/10.18710/PJONBM",
+  "version": "1",
+  "lizenz": "ungeklaert",
+  "lizenz_fundstelle": "DataverseNO nennt CC0 1.0; die Datenerklärung von 10.1371/journal.pone.0215551 sagt, die Daten gehörten dem norwegischen Verband und könnten nicht geteilt werden",
+  "lizenz_urteil": "ungeklaert",
+  "dateien": [
+   {
+    "name": "original.xlsx",
+    "url": "https://dataverse.no/api/access/datafile/7965?format=original",
+    "bytes": 122364,
+    "sha256": "4fe2b7e2c677d4c610118dadc079fe0cae8bf1c25a7ca206670b1bf054b73373"
+   }
+  ],
+  "zeilen": 666,
+  "personen": 665,
+  "messungen_verwertbar": 665,
+  "entscheidung": "betreiber",
+  "grund": "Rechte widersprüchlich. Werte gerechnet, aber zurückgehalten. Die Autoren haben zu jeder Zeit 0,5 s addiert; das ist in unserer Rechnung abgezogen.",
+  "tests": [
+   "sprint_10m",
+   "sprint_20m",
+   "sprint_30m",
+   "flying_sprint_20m"
+  ],
+  "werte": [],
+  "geprueft_von": "ki_doppelt"
+ },
+ {
+  "abruf": "2026-12-22",
+  "art": "supplement",
+  "id": "schwimmen-born",
+  "titel": "Alters- und geschlechtsbezogene Perzentile im Schwimmen, Zusatzdatei 1",
+  "paket_nr": null,
+  "feld": "Schwimmen",
+  "quelle": "Born, Rüeger, Beaven, Romann 2022",
+  "doi": "10.1038/s41598-022-13837-3",
+  "url": "https://doi.org/10.1038/s41598-022-13837-3",
+  "version": null,
+  "lizenz": "CC-BY-4.0",
+  "lizenz_fundstelle": "Abschnitt «Rights and permissions» des Artikels",
+  "lizenz_urteil": "frei",
+  "dateien": [
+   {
+    "name": "esm1.xlsx",
+    "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-022-13837-3/MediaObjects/41598_2022_13837_MOESM1_ESM.xlsx",
+    "bytes": 1473966,
+    "sha256": "d261d4270a907ce3c8bff5d797d682c8fa1fd3370912c34a4fcf04c8187183ca"
+   }
+  ],
+  "zeilen": null,
+  "personen": null,
+  "messungen_verwertbar": 0,
+  "entscheidung": "verwendet",
+  "grund": "Modellierte Perzentiltabellen der Autoren, keine Einzelwerte. Nur Einordnung im Wettkampffeld auf der 25-m-Bahn.",
+  "tests": [
+   "swim_50m",
+   "swim_100m",
+   "swim_400m",
+   "swim_100m_backstroke",
+   "swim_100m_breaststroke",
+   "swim_100m_butterfly"
+  ],
+  "werte": [
+   "schwimmen-born.json"
+  ],
+  "geprueft_von": "ki_doppelt"
+ },
+ {
+  "abruf": "2026-12-22",
+  "art": "datensatz",
+  "id": "openpowerlifting",
+  "titel": "OpenPowerlifting",
+  "paket_nr": 15,
+  "feld": "Kraftdreikampf",
+  "quelle": "OpenPowerlifting-Projekt, laufend",
+  "doi": null,
+  "url": "https://openpowerlifting.gitlab.io/opl-csv/",
+  "version": "Datenstand 2026-12-19",
+  "lizenz": "gemeinfrei",
+  "lizenz_fundstelle": "Lizenzhinweis auf der Datenseite des Projekts und in der ZIP-Datei",
+  "lizenz_urteil": "frei",
+  "dateien": [
+   {
+    "name": "openpowerlifting-latest.zip",
+    "url": "https://openpowerlifting.gitlab.io/opl-csv/files/openpowerlifting-latest.zip",
+    "bytes": 172099050,
+    "sha256": "1e158f9ba6c2840cc7ac432c6d28d603c32d5a775e12da625681651409d526f2"
+   }
+  ],
+  "zeilen": 4100791,
+  "personen": 307456,
+  "messungen_verwertbar": 934492,
+  "entscheidung": "verwendet",
+  "grund": "Wettkampflasten, nur Einordnung im Wettkampffeld. Gleiche Rohdaten wie die schon eingebaute Arbeit 10.1016/j.jsams.2024.07.005, also kein zweiter Beleg. «Personen» zählt die Personen mit verwertbarer Zeile.",
+  "tests": [
+   "back_squat_1rm",
+   "bench_press_1rm",
+   "deadlift_1rm"
+  ],
+  "werte": [
+   "openpowerlifting.json"
+  ],
+  "geprueft_von": "ki_doppelt"
+ },
+ {
+  "abruf": "2026-12-22",
+  "art": "datensatz",
+  "id": "jugend-14518979",
+  "titel": "Nachwuchsfussball: CMJ, 505 und Sprint",
+  "paket_nr": 35,
+  "feld": "Teamsport",
+  "quelle": "Núñez Fernández, García García 2024",
+  "doi": "10.5281/zenodo.14518979",
+  "url": "https://zenodo.org/records/14518979",
+  "version": null,
+  "lizenz": "CC-BY-4.0",
+  "lizenz_fundstelle": "Zenodo-Metadaten",
+  "lizenz_urteil": "frei",
+  "dateien": [
+   {
+    "name": "data.xlsx",
+    "url": "https://zenodo.org/api/records/14518979/files/DATA%20TEST.xlsx/content",
+    "bytes": 16456,
+    "sha256": "6774b6e3294dccc6e65d2f1bc0dcd553a18033516d6050b13e258ea316eb836d"
+   }
+  ],
+  "zeilen": 44,
+  "personen": 30,
+  "messungen_verwertbar": 0,
+  "entscheidung": "fachlich_ausgeschlossen",
+  "grund": "Zwei Gruppen mit 16 und 14 Personen, weder Geschlecht noch Alter angegeben. Zu klein für jede Referenz.",
+  "tests": [
+   "countermovement_jump"
+  ],
+  "werte": [
+   "jugend-14518979.json"
+  ],
+  "geprueft_von": "ki_doppelt"
+ },
+ {
+  "abruf": "2026-12-22",
+  "art": "datensatz",
+  "id": "cmj-15525532",
+  "titel": "CMJ: Bremsimpuls und Kraftentwicklung",
+  "paket_nr": 30,
+  "feld": "Sprung",
+  "quelle": "Kozinc, Šarabon 2025",
+  "doi": "10.5281/zenodo.15525532",
+  "url": "https://zenodo.org/records/15525532",
+  "version": null,
+  "lizenz": "CC-BY-4.0",
+  "lizenz_fundstelle": "Zenodo-Metadaten",
+  "lizenz_urteil": "frei",
+  "dateien": [
+   {
+    "name": "data.xlsx",
+    "url": "https://zenodo.org/api/records/15525532/files/DataSetCMJ_ExploratoryStudy.xlsx/content",
+    "bytes": 54279,
+    "sha256": "9db1e9cecdc131a6777d8536606ec6469351aafb1c4198324b74fc491561fe81"
+   }
+  ],
+  "zeilen": 206,
+  "personen": 206,
+  "messungen_verwertbar": 206,
+  "entscheidung": "verwendet",
+  "grund": "Median nur für Basketball (97 Männer, 54 Frauen). Nur eigene Variante: Mittel aus drei Sprüngen statt des höchsten.",
+  "tests": [
+   "countermovement_jump"
+  ],
+  "werte": [
+   "cmj-15525532.json"
+  ],
+  "geprueft_von": "ki_doppelt"
+ },
+ {
+  "abruf": "2026-12-22",
+  "art": "datensatz",
+  "id": "dublin-6325735",
+  "titel": "Stufentests Rad, Lauf, Kajak, Rudern",
+  "paket_nr": 1,
+  "feld": "Ausdauer",
+  "quelle": "Trinity College Dublin",
+  "doi": "10.5281/zenodo.6325735",
+  "url": "https://zenodo.org/records/6325735",
+  "version": null,
+  "lizenz": "vorbehalt",
+  "lizenz_fundstelle": "Zenodo-Metadaten CC BY 4.0; Beschreibung §4.1 «Terms of Use» beschränkt auf Forschung und Lehre",
+  "lizenz_urteil": "ausgeschlossen",
+  "dateien": [
+   {
+    "name": "data.zip",
+    "url": "https://zenodo.org/api/records/6325735/files/data.zip/content",
+    "bytes": 6656694,
+    "sha256": "608c745e7bad5547446e1588f2a4bb04be4c9f2775a2ab583ca3930021e98b09"
+   }
+  ],
+  "zeilen": null,
+  "personen": null,
+  "messungen_verwertbar": 0,
+  "entscheidung": "lizenz_ausgeschlossen",
+  "grund": "Nutzungsvorbehalt trotz CC-Angabe; die Dateien enthalten Geburts- und Testdatum. Geladene Kopie gelöscht. Klärung mit den Autoren wäre Sache des Betreibers.",
+  "tests": [],
+  "werte": [],
+  "geprueft_von": "ki_einfach"
+ }
+]
