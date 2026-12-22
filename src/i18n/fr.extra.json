@@ -565,13 +565,13 @@
       "intro": "Athlètes × axes, face à l'exigence de la discipline. Là où la moitié du groupe se situe sous l'exigence, cela apparaît au-dessus comme un motif.",
       "open": "ouvert",
       "pattern": "Motif du groupe",
-      "patternBody": "{{open}} sur {{covered}} se situent sous l'exigence sur « {{axis}} ». Ce ne sont pas {{open}} constats individuels — c'est une affirmation sur le programme.",
+      "patternBody": "{{open}} sur {{covered}} se situent sous l'exigence sur « {{axis}} ».",
       "noPattern": "Aucun motif : aucun axe où au moins {{min}} athlètes et la moitié des classés se situent sous l'exigence.",
       "noReference": "sans référence",
       "general": "Sans discipline",
       "athletes_one": "{{count}} athlète",
       "athletes_other": "{{count}} athlètes",
-      "method": "Ouvert signifie : exigence de la discipline à partir de {{req}} et percentile sous {{score}}. Motif à partir de {{min}} athlètes et de la moitié des classés. Le dénominateur figure toujours à côté. La carte montre le motif ; ce qu'on en fait relève de l'entraîneur.",
+      "method": "Ouvert signifie : exigence de la discipline à partir de {{req}} et percentile sous {{score}}. Règle KYDON, non vérifiée scientifiquement : Un motif, c'est au moins {{min}} athlètes et la moitié des classés. Le dénominateur figure toujours à côté. La carte montre le motif ; ce qu'on en fait relève de l'entraîneur.",
       "empty": "Dès que deux athlètes sont mesurés, la carte de chaleur apparaît ici."
     },
     "proof": {

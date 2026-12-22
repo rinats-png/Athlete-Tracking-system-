@@ -565,13 +565,13 @@
       "intro": "Atleten × assen, tegenover de eis van de discipline. Waar de helft van de groep onder de eis zit, verschijnt het hierboven als patroon.",
       "open": "open",
       "pattern": "Patroon van de groep",
-      "patternBody": "{{open}} van {{covered}} zitten op “{{axis}}” onder de eis. Dat zijn geen {{open}} individuele bevindingen — dat is een uitspraak over het programma.",
+      "patternBody": "{{open}} van {{covered}} zitten op “{{axis}}” onder de eis.",
       "noPattern": "Geen patroon: geen as waarop minstens {{min}} atleten en de helft van de geclassificeerden onder de eis zitten.",
       "noReference": "geen referentie",
       "general": "Geen discipline",
       "athletes_one": "{{count}} atleet",
       "athletes_other": "{{count}} atleten",
-      "method": "Open betekent: eis van de discipline vanaf {{req}} en percentiel onder {{score}}. Patroon vanaf {{min}} atleten en de helft van de geclassificeerden. De noemer staat er altijd naast. De heatmap toont het patroon; wat ermee te doen, is aan de trainer.",
+      "method": "Open betekent: eis van de discipline vanaf {{req}} en percentiel onder {{score}}. KYDON-regel, niet wetenschappelijk getoetst: Een patroon is: minstens {{min}} atleten en de helft van de geclassificeerden. De noemer staat er altijd naast. De heatmap toont het patroon; wat ermee te doen, is aan de trainer.",
       "empty": "Zodra twee atleten zijn gemeten, verschijnt hier de heatmap."
     },
     "proof": {

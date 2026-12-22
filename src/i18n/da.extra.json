@@ -565,13 +565,13 @@
       "intro": "Atleter × akser, mod disciplinens krav. Hvor halvdelen af gruppen ligger under kravet, vises det ovenfor som et mønster.",
       "open": "åben",
       "pattern": "Gruppens mønster",
-      "patternBody": "{{open}} af {{covered}} ligger under kravet på “{{axis}}”. Det er ikke {{open}} enkeltfund — det er et udsagn om programmet.",
+      "patternBody": "{{open}} af {{covered}} ligger under kravet på “{{axis}}”.",
       "noPattern": "Intet mønster: ingen akse, hvor mindst {{min}} atleter og halvdelen af de indplacerede ligger under kravet.",
       "noReference": "ingen reference",
       "general": "Ingen disciplin",
       "athletes_one": "{{count}} atlet",
       "athletes_other": "{{count}} atleter",
-      "method": "Åben betyder: disciplinens krav fra {{req}} og percentil under {{score}}. Mønster fra {{min}} atleter og halvdelen af de indplacerede. Nævneren står altid ved siden af. Heatmappet viser mønstret; hvad man gør med det, er trænerens afgørelse.",
+      "method": "Åben betyder: disciplinens krav fra {{req}} og percentil under {{score}}. KYDON-regel, ikke videnskabeligt gennemgået: Et mønster betyder mindst {{min}} atleter og halvdelen af de indplacerede. Nævneren står altid ved siden af. Heatmappet viser mønstret; hvad man gør med det, er trænerens afgørelse.",
       "empty": "Når to atleter er målt, vises heatmappet her."
     },
     "proof": {

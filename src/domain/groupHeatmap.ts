@@ -7,11 +7,10 @@ import { ratingContextOf } from '@/domain/referenceSelection'
 /**
  * Die Gruppen-Heatmap — wo die GANZE Gruppe unter der Anforderung liegt.
  *
- * DER BEFUND, DEN NUR DATEN ZEIGEN: liegen 14 von 20 Athleten auf derselben
- * Achse unter der Anforderung ihrer Disziplin, sind das keine 14
- * Einzelbefunde. Es ist ein Muster — und ein Muster über eine Gruppe, die
- * derselbe Trainer betreut, ist eine Aussage über das Programm, nicht über
- * die Athleten. Kein Trainer sieht das an zwanzig einzelnen Profilen.
+ * WAS SIE ZEIGT: wie viele Athleten einer Gruppe auf derselben Achse unter
+ * der Anforderung ihrer Disziplin liegen. Das ist eine Zählung. Sie nennt keine
+ * Ursache: Auswahl, Alter oder Sportart können genauso dahinterstehen wie das
+ * Training. An zwanzig einzelnen Profilen sieht man die Häufung nicht.
  *
  * WIE GERECHNET WIRD: je Athlet die Anforderungslücke (requirementGap.ts),
  * je Achse die Zahl derer, bei denen sie offen ist, neben der Zahl derer,
@@ -60,11 +59,7 @@ export interface HeatmapGroup {
   patterns: HeatmapColumn[]
 }
 
-/**
- * Ab wann eine offene Achse ein Muster ist: mindestens so viele Athleten
- * UND mindestens dieser Anteil der Eingeordneten. Beides Produktentscheidungen.
- * Drei von drei wären ein Zufall mit kleinem Nenner; deshalb die Mindestzahl.
- */
+/** Eigene Setzung, nur eine Zählung. Keine Aussage über Ursache oder Programm. */
 export const PATTERN_MIN_ATHLETES = 4
 export const PATTERN_MIN_SHARE = 0.5
 

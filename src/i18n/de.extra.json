@@ -565,13 +565,13 @@
       "intro": "Athleten × Achsen, gegen die Anforderung der Disziplin. Wo die halbe Gruppe unter der Anforderung liegt, steht es oben als Muster.",
       "open": "offen",
       "pattern": "Muster der Gruppe",
-      "patternBody": "{{open}} von {{covered}} liegen auf «{{axis}}» unter der Anforderung. Das sind nicht {{open}} Einzelbefunde — das ist eine Aussage über das Programm.",
+      "patternBody": "{{open}} von {{covered}} liegen auf «{{axis}}» unter der Anforderung.",
       "noPattern": "Kein Muster: keine Achse, auf der mindestens {{min}} Athleten und die Hälfte der Eingeordneten unter der Anforderung liegen.",
       "noReference": "ohne Referenz",
       "general": "Ohne Disziplin",
       "athletes_one": "{{count}} Athlet",
       "athletes_other": "{{count}} Athleten",
-      "method": "Offen heisst: Anforderung der Disziplin ab {{req}} und Perzentil unter {{score}}. Muster ab {{min}} Athleten und der Hälfte der Eingeordneten. Der Nenner steht immer daneben. Die Heatmap zeigt das Muster; was damit zu tun ist, entscheidet der Trainer.",
+      "method": "Offen heißt: Anforderung der Disziplin ab {{req}} und Perzentil unter {{score}}. KYDON-Regel, nicht wissenschaftlich geprüft: Ein Muster heißt: mindestens {{min}} Athleten und die Hälfte der Eingeordneten. Der Nenner steht immer daneben. Die Heatmap zeigt das Muster; was damit zu tun ist, entscheidet der Trainer.",
       "empty": "Sobald zwei Athleten gemessen sind, entsteht hier die Heatmap."
     },
     "proof": {

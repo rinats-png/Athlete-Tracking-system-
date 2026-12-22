@@ -565,13 +565,13 @@
       "intro": "Atletas × ejes, frente a la exigencia de la disciplina. Donde la mitad del grupo está por debajo de la exigencia, aparece arriba como patrón.",
       "open": "abierto",
       "pattern": "Patrón del grupo",
-      "patternBody": "{{open}} de {{covered}} están por debajo de la exigencia en «{{axis}}». No son {{open}} hallazgos individuales — es una afirmación sobre el programa.",
+      "patternBody": "{{open}} de {{covered}} están por debajo de la exigencia en «{{axis}}».",
       "noPattern": "Sin patrón: ningún eje en el que al menos {{min}} atletas y la mitad de los valorados estén por debajo de la exigencia.",
       "noReference": "sin referencia",
       "general": "Sin disciplina",
       "athletes_one": "{{count}} atleta",
       "athletes_other": "{{count}} atletas",
-      "method": "Abierto significa: exigencia de la disciplina desde {{req}} y percentil por debajo de {{score}}. Patrón a partir de {{min}} atletas y la mitad de los valorados. El denominador siempre figura al lado. El mapa de calor muestra el patrón; qué hacer con él es decisión del entrenador.",
+      "method": "Abierto significa: exigencia de la disciplina desde {{req}} y percentil por debajo de {{score}}. Regla de KYDON, sin revisión científica: Un patrón significa al menos {{min}} atletas y la mitad de los valorados. El denominador siempre figura al lado. El mapa de calor muestra el patrón; qué hacer con él es decisión del entrenador.",
       "empty": "Cuando dos atletas estén medidos, aquí aparece el mapa de calor."
     },
     "proof": {

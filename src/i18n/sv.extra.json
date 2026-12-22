@@ -565,13 +565,13 @@
       "intro": "Atleter × axlar, mot disciplinens krav. Där halva gruppen ligger under kravet visas det ovan som ett mönster.",
       "open": "öppet",
       "pattern": "Gruppens mönster",
-      "patternBody": "{{open}} av {{covered}} ligger under kravet på ”{{axis}}”. Det är inte {{open}} enskilda fynd — det är en utsaga om programmet.",
+      "patternBody": "{{open}} av {{covered}} ligger under kravet på ”{{axis}}”.",
       "noPattern": "Inget mönster: ingen axel där minst {{min}} atleter och hälften av de klassade ligger under kravet.",
       "noReference": "ingen referens",
       "general": "Ingen disciplin",
       "athletes_one": "{{count}} atlet",
       "athletes_other": "{{count}} atleter",
-      "method": "Öppet betyder: disciplinens krav från {{req}} och percentil under {{score}}. Mönster från {{min}} atleter och hälften av de klassade. Nämnaren står alltid bredvid. Heatmapen visar mönstret; vad som ska göras med det avgör tränaren.",
+      "method": "Öppet betyder: disciplinens krav från {{req}} och percentil under {{score}}. KYDON-regel, inte vetenskapligt granskad: Ett mönster betyder minst {{min}} atleter och hälften av de klassade. Nämnaren står alltid bredvid. Heatmapen visar mönstret; vad som ska göras med det avgör tränaren.",
       "empty": "När två atleter är mätta visas heatmapen här."
     },
     "proof": {

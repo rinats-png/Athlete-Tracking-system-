@@ -565,13 +565,13 @@
       "intro": "Athletes × axes, against the discipline's requirement. Where half the group sits below the requirement, it appears above as a pattern.",
       "open": "open",
       "pattern": "Pattern of the group",
-      "patternBody": "{{open}} of {{covered}} sit below the requirement on “{{axis}}”. Those are not {{open}} individual findings — that is a statement about the programme.",
+      "patternBody": "{{open}} of {{covered}} sit below the requirement on “{{axis}}”.",
       "noPattern": "No pattern: no axis where at least {{min}} athletes and half of those rated sit below the requirement.",
       "noReference": "no reference",
       "general": "No discipline",
       "athletes_one": "{{count}} athlete",
       "athletes_other": "{{count}} athletes",
-      "method": "Open means: requirement of the discipline from {{req}} and percentile below {{score}}. Pattern from {{min}} athletes and half of those rated. The denominator always stands next to it. The heatmap shows the pattern; what to do with it is the coach's call.",
+      "method": "Open means: requirement of the discipline from {{req}} and percentile below {{score}}. KYDON rule, not scientifically reviewed: A pattern means at least {{min}} athletes and half of those rated. The denominator always stands next to it. The heatmap shows the pattern; what to do with it is the coach's call.",
       "empty": "Once two athletes are measured, the heatmap appears here."
     },
     "proof": {
