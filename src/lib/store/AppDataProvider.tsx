@@ -1,5 +1,6 @@
 import { replacedActivities } from '@/domain/activityImport'
 import { DERIVE_VERSION } from '@/domain/metricContract'
+import { carryRetiredMetrics } from '@/domain/retiredMetrics'
 import { isEstimatedMax } from '@/domain/protocolMatch'
 import { coachTarget, ownProfileOf, type Area } from '@/domain/accountAreas'
 import { isOwnProfile } from '@/domain/athleteName'
@@ -1579,6 +1580,8 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           notes: patch.notes ?? previous.notes,
           deriveVersion: DERIVE_VERSION,
         }
+        // Abgeschaltete Kennzahlen: der gespeicherte Wert bleibt stehen.
+        next.metrics = carryRetiredMetrics(previous, next)
         next.reference = referenceStampOf(next, ratingContextOf(data.profile)) ?? undefined
 
         commitAthlete((current) => upsertResult(current, next), {

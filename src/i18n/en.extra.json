@@ -2527,7 +2527,8 @@
       "band": "Synthetic check",
       "bandText": "{{runs}} synthetic runs at {{fps}} frames/s and {{noise}} px noise; {{found}} of {{expected}} contacts found.",
       "bandConditions": "Reproduced as in this video: {{missing}} % missing frames, {{uncertain}} % uncertainly detected legs.",
-      "bandFrontal": "{{runs}} synthetic runs from the front/behind at {{fps}} frames/s with {{noise}} px noise; {{found}} analysed."
+      "bandFrontal": "{{runs}} synthetic runs from the front/behind at {{fps}} frames/s with {{noise}} px noise; {{found}} analysed.",
+      "noBand": "KYDON rule, not scientifically reviewed: If the image points are too unsteady or too uncertain, or too many frames are missing, we show no value. Otherwise the error band would be too narrow."
     },
     "demo": {
       "button": "Example with a synthetic runner",
@@ -2649,7 +2650,7 @@
     },
     "pelvic": {
       "title": "Pelvic obliquity, range",
-      "sub": "image angle of the hip line, mean movement over {{n}} strides; an oblique camera enlarges it by up to 19 % – included in the error"
+      "sub": "Image angle of the hip line, mean movement over {{n}} strides. KYDON rule, not scientifically reviewed: An oblique camera makes the angle too large. We allow for up to 39 % error for this."
     },
     "sections": {
       "title": "Start and end of the video",
@@ -5050,9 +5051,10 @@
         "wristsOverhead": "Hands above head",
         "flight": "Feet off the ground"
       },
+      "criterionNote": "KYDON rule, not scientifically reviewed: The camera only compares joint points. This is not a referee’s call and can be too lenient.",
       "criterionTally": "{{criterion}}: reached in {{yes}} of {{of}} reps",
       "criterion": {
-        "ipf_squat_depth": "Depth per IPF competition rule"
+        "ipf_squat_depth": "Hip point below knee point"
       },
       "unreviewed": "Rule not reviewed · preview",
       "say": {
@@ -5060,7 +5062,7 @@
         "count": "{{count}}",
         "target": "{{count}}. Target reached.",
         "criterion": {
-          "ipf_squat_depth": "{{count}}. Competition depth not reached."
+          "ipf_squat_depth": "{{count}}. Hip point not below the knee point."
         }
       },
       "flip": "Switch camera",
@@ -5519,6 +5521,7 @@
       },
       "hints": "Hints",
       "noHints": "No hints in this set.",
+      "ruleNote": "KYDON rule, not scientifically reviewed: If the recording is too uncertain, KYDON shows no value. Hints about your movement usually appear only after two noticeable reps.",
       "notCounted": "Not counted: {{count}}",
       "maybePartial": "{{count}} repetitions detected. {{maybe}} more possibly performed (small range). Add with +1 if they belong.",
       "history": "Earlier sessions",

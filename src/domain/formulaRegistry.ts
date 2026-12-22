@@ -216,9 +216,9 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   {
     metricKey: 'sinclair_points',
     source: 'published',
-    formula: 'Gehobene Last × 10^(A · (log10(Körpermasse / b))²) unter b, sonst × 1; A und b je Geschlecht (Zyklus 2021–2024)',
-    reference: 'International Weightlifting Federation, Sinclair-Koeffizienten 2021–2024',
-    note: 'Nur für olympisches Gewichtheben (Reissen, Stossen, Umsetzen). Die IWF bestimmt A und b je Olympiazyklus neu; ob für 2025–2028 neue Werte gelten, ist zu prüfen. Auf ein Einzellift-1RM statt des Zweikampfs angewendet ist der Wert nur innerhalb derselben Übung vergleichbar.',
+    formula: 'Geschätztes 1RM der Einzelübung × 10^(A · (log10(Körpermasse / b))²) unter b, sonst × 1; A und b 2021–2024, bei Frauen b = 153,655 aus 2017–2020 (Abweichung unter 0,1 %)',
+    reference: 'Tabellen der Alberta Weightlifting Association und BC Weightlifting (Zweitquellen; IWF-Dokument nicht eingesehen)',
+    note: 'Zurzeit abgeschaltet (retiredMetrics.ts). Die Formel ist für den Zweikampf gedacht. Hier steht eine geschätzte Einzelübung; nicht mit offiziellen Sinclair-Punkten vergleichen. Für 2025–2028 gibt es neue Tabellen, die App rechnet noch mit 2021–2024.',
   },
   {
     metricKey: 'avg_power_w',

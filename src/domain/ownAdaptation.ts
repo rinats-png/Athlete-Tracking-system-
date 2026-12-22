@@ -165,6 +165,15 @@ export function proposeOwnAdjustment(
   let noRuleRange = 0
 
   const push = (s: StoredPlannedSession, part: number, field: OwnField, from: number, to: number, bound: OwnBound) => {
+    // Kappung ohne Regel: ein zu grosser Schritt geht bis zur nächsten erlaubten Zahl, nie gegen die Richtung.
+    if (bound.source === 'cap') {
+      const capped = Math.min(bound.range[1], Math.max(bound.range[0], to))
+      if (to !== from && (capped === from || capped > from !== to > from)) {
+        atLimit++
+        return
+      }
+      to = capped
+    }
     if (to === from) return
     if (to < bound.range[0] || to > bound.range[1]) {
       atLimit++

@@ -246,7 +246,7 @@ export function techniqueSpec(c: TechniqueCriterion): HintSpec {
     moments: ['inSet', 'rest', 'afterSet'],
     stage: STAGE_SYNTH,
     review: c.review,
-    why: 'Urteil nur mit Quelle und Prüfstatus (Regel 11); die Grenze stammt aus der Quelle, nicht aus KYDON.',
+    why: 'Urteil nur mit Quelle und Prüfstatus (Regel 11); die Regel stammt aus der Quelle, die Näherung über Gelenkpunkte von KYDON.',
     textKey: 'feedback.hint.technique',
   }
 }
