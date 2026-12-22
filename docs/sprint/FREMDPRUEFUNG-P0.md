@@ -1,5 +1,7 @@
 # Fremdprüfung P0: Abgleich und Kontotrennung
 
+> **Tor und Schranke an `92a348e4`:** FP1 bis FP4 und FP11 sind dort nicht mehr nachstellbar. Fünf neue Funde (T1, T3, T4, T5, T8), zwei davon schwer (T3, T5). Insgesamt offen: 20, davon sechs schwere (Z2, Z10, W1, W7, T3, T5). Weiter nicht abgenommen. Einzelheiten ganz am Ende.
+
 > **Paket B an `686e7b45` (Widerruf und Löschung der Gesundheitsangaben):** fünf neue Funde, zwei davon schwer (W1 mit W2, W7). Insgesamt offen: 20, davon sechs schwere (FP1, FP2, Z2, Z10, W1, W7). Weiter nicht abgenommen. Einzelheiten ganz am Ende.
 
 > **Nachprüfung an `f429ba7b`:** FP6, FP9, FP12 und FP13 sind dort nicht mehr nachstellbar. Sechs neue Funde (Z1, Z2, Z7, Z8, Z10, Z13). Offen sind damit 15, davon drei schwere (FP1, FP2, Z10). Weiter nicht abgenommen. Einzelheiten am Ende. Alles davor beschreibt den Stand `454a270`.
@@ -192,3 +194,42 @@ Ein Laborbefund trägt die Zyklusphase mit (`cyclePhase`). Das Formular fragt si
 - Der echte Server und die Migration `20261222140000`: läuft laut Bearbeitung in einer anderen Sitzung.
 - Die früheren Fälle FP und Z wurden an `686e7b45` nicht wiederholt.
 - Beiseitegelegte Sicherungen (`unsent`) und Zweitschriften nach einem Widerruf: nicht eigens nachgestellt.
+
+## Tor und Schranke an `92a348e4`: Schreibwege, fremder Bestand, Anzeige
+
+Gelesen: der Unterschied zu `686e7b45`. Prüffälle: `tests/fremdpruefung-tor.spec.ts`, je dreimal, jedes Mal gleich.
+
+**Behoben:** FP1, FP2, FP3, FP4, FP11 (je einmal grün). **Noch rot:** FP5, FP10, FP14, FP15 wie angekündigt, dazu unverändert Z1, Z2, Z7, Z8, Z10, Z13, W1 bis W4, W7, W8 (ein Lauf). Die mitgelieferten 134 Fälle in `ausgehend.spec.ts` und `schranke.spec.ts` sind grün (ein Lauf).
+
+### Neue Funde
+
+| Fall | Schwere | Schritte | Fundstelle |
+|---|---|---|---|
+| T3 | **schwer** | Bestand von A im Trainermodus, B ist angemeldet. Profil, Athletenliste, «Athlet ausgeben». Die Datei enthält Laborwerte, Symptom- und Zyklusnotizen, Schlaf und Schmerzmarke von As Athleten. Der Export des ganzen Bestands ist dagegen gefiltert (T2). | `src/lib/store/AppDataProvider.tsx:1748`: `exportAthlete(aimed(), …)` liest den Bestand selbst, nicht die gefilterte Ansicht `open` |
+| T5 | **schwer** | Eine Notiz von A liegt nur auf diesem Gerät. B löscht sein eigenes Konto. Danach ist der ganze Bestand von A vom Gerät verschwunden, auch in der Zweitschrift. Die Rückfrage sagt nicht, dass Daten eines anderen Kontos mitgehen. Offen steht das bisher nur für «Alle Daten löschen» und «Abmelden und Gerät leeren». | `src/features/auth/AccountPanel.tsx`, `delete-account-confirm`: ruft `wipeDevice()`, ohne zu fragen, wem der Bestand gehört |
+| T4 | mittel | Im Bestand von A steht ein Laborwert, den die Prüfung beim Laden abweist. B sieht die Meldung dazu und speichert über ihren Knopf die Rohwerte von A als Datei, samt Notiz. | `src/features/dashboard/DataLoadNotice.tsx` und `src/lib/store/quarantine.ts`: die Quarantäne kennt kein Konto |
+| T1 | mittel | Rundgang durch 29 Seiten als B. Zwei Stellen zeigen Gesundheitsnahes von A: das Feld «Einschränkungen» im Profil (der Beispieltext der App nennt eine Schulterbeschwerde) und unter «Läufe» die Pulszonen, gerechnet aus dem Höchstpuls eingelesener Läufe. | `src/domain/sensitiveData.ts`, `athleteWithoutSensitive`: `profile.constraints` und der Puls in `activities` fehlen in der Liste |
+| T8 | leicht | Die Suche nach Schreibaufrufen ohne Tor übersieht zehn von zehn anderen Schreibweisen, darunter `supabase?.from(…)`. So stand der Aufruf bis zu dieser Änderung in `push.ts`. Ausserdem gelten die Ausnahmen je Datei: ein neuer Aufruf in einer der sechs ausgenommenen Dateien fällt nicht auf (gelesen). | `tests/ausgehend.spec.ts`, die vier Muster in «jeder Schreibaufruf …» |
+
+T8 ist eine Lücke der Prüfung, kein Fehler der App: Eine zweite Suche über den Syntaxbaum (T9) fand ausserhalb der ausgenommenen Dateien keinen Schreibaufruf an den Dienst am Tor vorbei.
+
+### Beobachtung zu «Einschränkungen»
+
+Dieselbe Liste entscheidet, was ohne Einwilligung abgeglichen wird. Das Freitextfeld «Einschränkungen» steht nicht darauf, geht nach dem Quelltext also auch ohne Einwilligung in gesundheitsnahe Angaben auf den Server. Ob es dazugehört, entscheidet der Betreiber; Einwilligungstext und Datenschutzerklärung nennen die Bereiche der Liste. Dasselbe gilt für andere Freitexte wie Notizen. Nur gelesen, kein eigener Fall. Eingelesene Läufe gehen nicht in den Abgleich.
+
+### Was den Angriffen standhielt
+
+- Schreibwege: `rpc`, `functions.invoke`, `fetch`, `sendBeacon` und der Service Worker durchgesehen. `push-sw.js` sendet nichts; `sendBeacon` und das schreibende `fetch` stehen nur in der Nutzungszählung.
+- Kontowechsel zwischen Prüfung und Anfrage: durch die mitgelieferten Fälle an jeder Anfrage der 32 Wege gedeckt.
+- Zwei Fenster: Ein Fenster von A schreibt nichts mehr, sobald B angemeldet ist (mitgeliefert, alle Wege).
+- T6, T7: Bestand ohne Eigentümer. Sechs Wege als Stichprobe und ein Gast, der sich anmeldet: nichts zu Unrecht gesperrt.
+- T2: Der Export des ganzen Bestands enthält für B keine der gesuchten Gesundheitsangaben.
+- Heute, Wochenseite, Montagsbrief, Fragen, Hinweise, Cockpit, Tagebuch und Gesundheit zeigten B keinen der gesuchten Werte. Die Gegenprobe T0 zeigt, dass A sie auf Cockpit, Tagebuch, Läufe, Gesundheit und Profil sieht.
+
+### Nicht geprüft
+
+- Suche und die Wochenberichte des Trainers (`/trainer/…`): im Rundgang nicht enthalten.
+- Körperbilder und Fotos in der Anzeige: nur durch den mitgelieferten Fall an der Funktion gedeckt.
+- Der Rundgang sucht feste Werte. Eine Aussage, die ohne Zahl auf einen Gesundheitswert schliessen lässt, fände er nicht.
+- Kontowechsel in dem Augenblick, in dem der Dienst-Client nach der Prüfung noch seine Sitzung liest.
+- Der echte Server.
