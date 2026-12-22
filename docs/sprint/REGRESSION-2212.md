@@ -1,12 +1,35 @@
 # Regression 22.12.: Zweig `cloud/regression-2212`
 
-**Zwischenstand** (Zeiten in UTC). Lauf 1 ist ausgewertet, Lauf 2 läuft noch. Nichts ist damit abgenommen.
+**Zwischenstand 17:35 UTC.** Läufe 1 und 2 sind ausgewertet, Lauf 3 läuft. Nichts ist damit abgenommen.
 
 | Lauf | geprüfter Stand | Zustand |
 |---|---|---|
-| 1 | `87e91cd` (`cloud/integration` bei Start) | Telefon, getrennte Viewports und Desktop fertig; Tablet abgebrochen für den Stand-Wechsel; Querformat nicht gestartet |
-| 2 | `ec72439` mit den Korrekturen dieses Zweigs | läuft: Telefon, getrennte Viewports, Tablet, Querformat |
-| 3 | neuester `cloud/integration` | folgt nach Lauf 2 |
+| 1 | `87e91cd` | phone, getrennte Viewports, desktop fertig |
+| 2 | `ec72439` mit den Korrekturen dieses Zweigs | phone fertig; übrige Projekte zugunsten von Lauf 3 nicht gestartet |
+| 3 | `54f13c3` (`cloud/integration`, enthält `5b2f604`) | läuft: phone (3948 Fälle), getrennte Viewports, desktop, tablet, Querformat |
+
+Statische Prüfungen auf `54f13c3`: lint, security, sieben Sprachdateien, Referenzbasis (175 Einträge) und Prüfbau grün;
+`npm audit` 4 moderate.
+
+## Lauf 3, Stand 17:31 UTC: phone 1117 von 3948 Fällen
+
+| Fall | Ursache | Einordnung |
+|---|---|---|
+| `a11y-axe.spec.ts`, 8 Fälle (Athlet und Trainer, hell) | Karte «Nächster Test»: Begründungstext mit 75 % Deckkraft auf dem neuen Akzentgrün (`fdecc9a`, zusammengeführt mit `609b11a`) | **echter Fehler** (Kontrast); Korrektur folgt mit Nachprüfung |
+
+## Speichertrend `r12Belastung.spec.ts:543`: geklärt, kein Leck
+
+Einzellauf auf `54f13c3` ohne Nebenlast: JS-Objekte +0,48 KB je Zyklus (Schwelle 10 KB), ab Zyklus 11 flach
+(6268 bis 6276 KB), grün. Die roten Werte aus Lauf 1 (13,5 KB) entstanden unter Last. Auch in Lauf 2 war der Fall grün.
+
+## Lauf 2 (`ec72439`), phone: 3792 bestanden, 5 rot, 19 ausgelassen (71 min)
+
+| Fall | Einordnung |
+|---|---|
+| `advantage.spec.ts:65` | bekannt aus Lauf 1; laut Koordination in `64d1407` behoben, Lauf 3 bestätigt das noch |
+| `r12BandWorker.spec.ts:96` | Umgebung (Platzhalter-Backend), siehe unten |
+| `loading.spec.ts:48` und `:61` | neu gegenüber Lauf 1; Diagramm «Leistungsprofil» fehlt; Ursache offen, Vergleich mit Lauf 3 folgt |
+| `umbau-w3-nav.spec.ts:310` | neu gegenüber Lauf 1; `/plan/frei/neu` nicht rechtzeitig sichtbar; Ursache offen |
 
 ## Umgebung und Last
 
@@ -51,7 +74,7 @@ Ergebnisse und keine roten Fälle.
 | `r12-ablauf-rest.spec.ts:188` | desktop | Prüffallfehler | ab 1024 px ist der Profil-Eintrag der Kopfzeile ausgeblendet und hat keinen zugänglichen Namen | behoben; auf desktop einzeln grün |
 | `r12BandWorker.spec.ts:96` | phone, desktop | Umgebung (Platzhalter-Backend) | CSP aus `public/_headers` erlaubt nur die echte Backend-Herkunft. Gegenprobe mit vorübergehend ergänzter Platzhalter-Herkunft: grün; Datei zurückgesetzt | kein Produktfehler; unverändert, bleibt mit Platzhalter-Bau rot |
 | `advantage.spec.ts:65` | phone, desktop | Folge einer Produktänderung | einzeln rot; grün auf `ae006b9`, rot ab `503bded`, also seit der Rücknahme der Altvergleiche (`2ac2089`) | **offen**, siehe unten |
-| `r12Belastung.spec.ts:543` (Videoanalyse) | phone, desktop | **offen** | JS-Objekte wachsen um rund 13,5 KB je Zyklus (Schwelle 10 KB); auf phone einzeln wiederholt, aber neben der laufenden Suite | weder Leck noch Last belegt; Wiederholung ohne Nebenlast folgt |
+| `r12Belastung.spec.ts:543` (Videoanalyse) | phone, desktop | Last (siehe oben geklärt) | JS-Objekte wachsen um rund 13,5 KB je Zyklus (Schwelle 10 KB); auf phone einzeln wiederholt, aber neben der laufenden Suite | Einzellauf ohne Nebenlast grün |
 
 **`advantage.spec.ts:65`:** Im Demobestand entsteht keine Rangfolge der Anforderungslücke mehr, weil dem Demo-Athleten die
 belegten Referenzen fehlen. Die Werte sind zu Recht zurückgezogen (keine Referenz ohne Quelle). Offen ist, ob der
