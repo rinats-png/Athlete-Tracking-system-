@@ -2291,7 +2291,9 @@
     "newerVersion": "In je account staan gegevens uit een nieuwere KYDON-versie. Die blijven onaangeroerd. Werk de app bij om ze hier te zien.",
     "plans": "Er lopen twee trainingsplannen tegelijk. Beide zijn bewaard — kies welk plan doorloopt.",
     "openPlans": "Naar de plannen",
-    "unsent": "Op dit apparaat staat een kopie met items die niet worden gesynchroniseerd."
+    "unsent": "Op dit apparaat staat een kopie met items die niet worden gesynchroniseerd.",
+    "storageFull": "Er is te weinig opslagruimte op dit apparaat om te synchroniseren. Hier gaat niets verloren, maar nieuwe items komen niet in je account. Maak in je profiel een back-up van je gegevens en maak ruimte vrij.",
+    "unsentDeleted": "Een atleet is op een ander apparaat verwijderd. Gegevens die alleen hier stonden, zijn op dit apparaat bewaard."
   },
   "quickStart": {
     "title": "Meteen beginnen — zonder plan",

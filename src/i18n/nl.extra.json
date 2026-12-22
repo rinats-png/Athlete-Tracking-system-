@@ -685,7 +685,6 @@
     "export": "Exporteren",
     "import": "Importeren",
     "importFailed": "Het bestand kon niet worden gelezen.",
-    "loadDemo": "Demodata laden",
     "reset": "Alle gegevens verwijderen",
     "resetConfirm": "Werkelijk alles verwijderen?",
     "resetYes": "Ja, verwijderen",
@@ -4716,6 +4715,7 @@
     "otherDiffer": "De versies verschillen in verdere details.",
     "status": {
       "synced": "Alles gesynchroniseerd",
+      "removal": "Je intrekking is nog niet helemaal verwerkt",
       "working": "Synchroniseert …",
       "never": "Nog nooit gesynchroniseerd",
       "pending_one": "Eén wijziging wacht op synchronisatie",
@@ -4733,7 +4733,11 @@
     "unsentDrop": "Verwijderen",
     "unsentAsk": "Echt verwijderen? Dit kan niet ongedaan worden gemaakt.",
     "unsentDropNow": "Definitief verwijderen",
-    "unsentFailed": "De opgeslagen kopie kon niet worden gelezen."
+    "unsentFailed": "De opgeslagen kopie kon niet worden gelezen.",
+    "removalOpen": "In je account kunnen nog gezondheidsgerelateerde gegevens staan. KYDON verwijdert ze bij de volgende synchronisatie en blijft het proberen tot de server het bevestigt.",
+    "removalTeam": "In je eigen account kunnen nog gezondheidsgerelateerde gegevens staan. KYDON verwijdert ze zodra dit apparaat weer met je eigen gegevens werkt in plaats van die van je team.",
+    "unsentDeleted_one": "{{name}} is op een ander apparaat verwijderd en op {{date}} ook hier. Eén item stond alleen op dit apparaat. Sla het op als bestand als je het wilt bewaren.",
+    "unsentDeleted_other": "{{name}} is op een ander apparaat verwijderd en op {{date}} ook hier. {{count}} items stonden alleen op dit apparaat. Sla ze op als bestand als je ze wilt bewaren."
   },
   "sensitiveConsent": {
     "title": "Gezondheidsgerelateerde gegevens synchroniseren",

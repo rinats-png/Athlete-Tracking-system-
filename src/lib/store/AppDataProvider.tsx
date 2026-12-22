@@ -5,6 +5,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { backupNow, backupOwner, clearBackup, clearBackupNewer, clearRestorePoints, dropPendingBackup, dropRestorePoint, isBackupNewer, lastRestorePoint, markBackupNewer, recoverFromBackup, scheduleBackup, writeRestorePoint } from './backup'
 import { backupReminder, type BackupReminder } from '@/domain/backupReminder'
 import { buildDemoData, repairDemoTexts } from '@/data/demoSeed'
+import { isUntouched } from './placeholder'
 import { deriveMetrics, primaryValue } from '@/lib/metrics/derive'
 import { exportAthlete, importAthlete } from '@/lib/store/handover'
 import type { HandoverOutcome } from '@/lib/store/handover'
@@ -76,7 +77,6 @@ import { markDeletions } from '@/domain/syncRecords'
 import { applyRestore, undoRestore, type RestorePlan } from '@/domain/restore'
 import { adoptOwnership, claimStore, forgetSharedState, markAthleteDeleted, onSyncStateChange, ownerPrint, readSyncOwner, releaseStore, storeIsForeign, unmarkAthleteDeleted } from '@/lib/supabase/syncState'
 import { storedUser } from '@/lib/supabase/session'
-import { isUntouched } from './placeholder'
 import { forgetUnsent, setAside } from './unsent'
 import type { SyncTarget } from '@/lib/supabase/sync'
 import { mergeHealth, type IncomingHealth } from '@/lib/health/sync'
@@ -391,7 +391,6 @@ export interface AppDataValue {
   deleteTestDay: (id: string) => void
   deleteAssessment: (id: string) => void
   resetAll: () => void
-  loadDemo: () => void
   exportJson: () => string
   /**
    * Ausgewählte Einträge einer gelesenen Sicherung übernehmen
@@ -486,11 +485,13 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
    * ersten Rendern, nicht nachgeladen. Ein nachgereichter Bestand liesse erst
    * den Leerzustand erscheinen und würde das Layout verschieben, sobald er
    * eintrifft; genau darauf gehen Fehlklicks zurück.
+   *
+   * NUR IN EINEN LEEREN BESTAND. Steht schon etwas da — auch ohne ein einziges
+   * Ergebnis —, gehört es jemandem und bleibt.
    */
   const [initial] = useState(() => loadData())
-  const [store, setStore] = useState<StoredData>(() =>
-    mode === 'demo' ? (countResults(initial.data) === 0 ? buildDemoData() : repairDemoTexts(initial.data)) : initial.data,
-  )
+  const [seeding] = useState(() => mode === 'demo' && isUntouched(initial.data))
+  const [store, setStore] = useState<StoredData>(() => (seeding ? buildDemoData() : mode === 'demo' ? repairDemoTexts(initial.data) : initial.data))
   const [storageBlocked, setStorageBlocked] = useState(initial.unavailable)
   /**
    * Bericht des Ladens. Ein zweiter Tab kann ihn ändern: schreibt dort eine
@@ -638,7 +639,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
   }, [mode, store, rejected])
 
   useEffect(() => {
-    if (mode === 'demo' && countResults(initial.data) === 0 && countResults(store) > 0) {
+    if (seeding) {
       if (!persist(store) && !isWriteLocked()) setStorageBlocked(true)
     }
     // Nur beim Moduswechsel, nicht bei jeder Änderung.
@@ -1650,7 +1651,6 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         setStore(fresh)
         setStorageBlocked(false)
       },
-      loadDemo: () => void commitStore(buildDemoData(), { plain: true }),
       store,
       currentStore: () => storeRef.current,
       syncTarget,
@@ -1724,11 +1724,6 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
   const tracked = useMemo(() => withTracking(value), [value])
 
   return <AppDataContext.Provider value={tracked}>{children}</AppDataContext.Provider>
-}
-
-/** Messungen über alle Athleten — nur zur Frage «ist der Bestand leer?». */
-function countResults(store: StoredData): number {
-  return store.athletes.reduce((sum, athlete) => sum + athlete.results.length, 0)
 }
 
 export function useAppData() {

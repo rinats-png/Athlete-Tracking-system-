@@ -685,7 +685,6 @@
     "export": "Exporter",
     "import": "Importer",
     "importFailed": "Le fichier n'a pas pu être lu.",
-    "loadDemo": "Charger les données de démo",
     "reset": "Supprimer toutes les données",
     "resetConfirm": "Vraiment tout supprimer ?",
     "resetYes": "Oui, supprimer",
@@ -4716,6 +4715,7 @@
     "otherDiffer": "Les versions diffèrent sur d’autres détails.",
     "status": {
       "synced": "Tout est synchronisé",
+      "removal": "Ton retrait n’est pas encore entièrement appliqué",
       "working": "Synchronisation …",
       "never": "Jamais synchronisé",
       "pending_one": "Une modification attend la synchronisation",
@@ -4733,7 +4733,11 @@
     "unsentDrop": "Supprimer",
     "unsentAsk": "Vraiment supprimer ? C’est irréversible.",
     "unsentDropNow": "Supprimer définitivement",
-    "unsentFailed": "La copie enregistrée n’a pas pu être lue."
+    "unsentFailed": "La copie enregistrée n’a pas pu être lue.",
+    "removalOpen": "Ton compte peut encore contenir des données liées à la santé. KYDON les supprime à la prochaine synchronisation et réessaie jusqu’à ce que le serveur le confirme.",
+    "removalTeam": "Ton propre compte peut encore contenir des données liées à la santé. KYDON les supprime dès que cet appareil travaille à nouveau avec tes propres données et non avec celles de ton équipe.",
+    "unsentDeleted_one": "{{name}} a été supprimé sur un autre appareil et retiré ici le {{date}}. Une entrée n’existait que sur cet appareil. Enregistre-la dans un fichier si tu veux la garder.",
+    "unsentDeleted_other": "{{name}} a été supprimé sur un autre appareil et retiré ici le {{date}}. {{count}} entrées n’existaient que sur cet appareil. Enregistre-les dans un fichier si tu veux les garder."
   },
   "sensitiveConsent": {
     "title": "Synchroniser les données liées à la santé",

@@ -2,7 +2,7 @@ import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
 import { emptyAthlete } from '@/lib/store/schema'
 import { isBlankPlaceholder } from '@/lib/store/placeholder'
 import { DOC_AREAS, LOCAL_AREAS, SERIES_AREAS, entriesOf, fieldsOf, listOf, withList, type Entry, type ListArea } from './syncRecords'
-import { GONE, changedInDocument, isShared, type Conflict, type Shared } from './syncMerge'
+import { GONE, changedInDocument, isShared, sharedDocument, sharedOf, type Conflict, type Shared } from './syncMerge'
 import type { SeriesBase } from './syncSeries'
 
 /** Was nie auf den Server geht und deshalb nur auf diesem Gerät steht. */
@@ -99,4 +99,14 @@ export function unsentOnly(store: StoredData, base: SharedState | null, lost?: {
   // Nur Testtage: ein Bestand ohne Athleten ist nicht darstellbar.
   if (athletes.length === 0) athletes.push(emptyAthlete())
   return { data: { ...store, athletes, deletions: [], activeAthleteId: athletes[0].id }, count }
+}
+
+/**
+ * Was an einem Athleten nur auf diesem Gerät steht, obwohl alles Sendbare oben
+ * ist: Angaben, die ohne Einwilligung zurückbleiben, und was das Gerät nie
+ * verlässt. `sent` ist der Athlet, wie er gesendet wurde. `null` = nichts.
+ */
+export function onlyHere(store: StoredData, athlete: StoredAthlete, sent: StoredAthlete): { data: StoredData; count: number } | null {
+  const series: SeriesBase = Object.fromEntries(SERIES_AREAS.flatMap((area) => [...entriesOf(sent, area)].map(([id, e]) => [`${area}/${id}`, [0, sharedOf(area, e)] as [number, Shared]])))
+  return unsentOnly({ ...store, athletes: [athlete], testDays: [] }, { documents: { [athlete.id]: { items: sharedDocument(sent) } }, series: { [athlete.id]: series }, conflicts: [] })
 }

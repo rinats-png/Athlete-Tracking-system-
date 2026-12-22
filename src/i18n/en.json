@@ -2291,7 +2291,9 @@
     "newerVersion": "Your account holds data from a newer KYDON version. It stays untouched. Update the app to see it here.",
     "plans": "Two training plans are running at once. Both are kept — choose which one continues.",
     "openPlans": "Open plans",
-    "unsent": "This device holds a saved copy with entries that are not being synced."
+    "unsent": "This device holds a saved copy with entries that are not being synced.",
+    "storageFull": "There is too little storage on this device to sync. Nothing is lost here, but new entries do not reach your account. Back up your data in your profile and free up space.",
+    "unsentDeleted": "An athlete was deleted on another device. Data that existed only here is saved on this device."
   },
   "quickStart": {
     "title": "Go now — no plan needed",

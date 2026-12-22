@@ -685,7 +685,6 @@
     "export": "Eksporter",
     "import": "Importer",
     "importFailed": "Filen kunne ikke leses.",
-    "loadDemo": "Last inn demodata",
     "reset": "Slett alle data",
     "resetConfirm": "Virkelig slette alt?",
     "resetYes": "Ja, slett",
@@ -4716,6 +4715,7 @@
     "otherDiffer": "Versjonene er ulike i flere detaljer.",
     "status": {
       "synced": "Alt er synkronisert",
+      "removal": "Tilbaketrekkingen din er ikke helt gjennomført ennå",
       "working": "Synkroniserer …",
       "never": "Aldri synkronisert",
       "pending_one": "Én endring venter på synkronisering",
@@ -4733,7 +4733,11 @@
     "unsentDrop": "Forkast",
     "unsentAsk": "Vil du virkelig forkaste? Det kan ikke angres.",
     "unsentDropNow": "Forkast for godt",
-    "unsentFailed": "Den lagrede kopien kunne ikke leses."
+    "unsentFailed": "Den lagrede kopien kunne ikke leses.",
+    "removalOpen": "Det kan fortsatt ligge helserelaterte opplysninger i kontoen din. KYDON fjerner dem ved neste synkronisering og prøver igjen til serveren bekrefter det.",
+    "removalTeam": "Det kan fortsatt ligge helserelaterte opplysninger i din egen konto. KYDON fjerner dem så snart denne enheten igjen arbeider med dine egne data i stedet for teamets.",
+    "unsentDeleted_one": "{{name}} ble slettet på en annen enhet og fjernet her {{date}}. Én oppføring fantes bare på denne enheten. Lagre den som fil hvis du vil beholde den.",
+    "unsentDeleted_other": "{{name}} ble slettet på en annen enhet og fjernet her {{date}}. {{count}} oppføringer fantes bare på denne enheten. Lagre dem som fil hvis du vil beholde dem."
   },
   "sensitiveConsent": {
     "title": "Synkroniser helserelaterte opplysninger",

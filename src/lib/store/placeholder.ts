@@ -1,6 +1,6 @@
-import { sameDocument } from '@/domain/fingerprint'
 import type { StoredAthlete, StoredData } from './localStore'
 import { emptyAthlete } from './schema'
+import { LIST_AREAS, hashOf, listOf } from '@/domain/syncRecords'
 
 /**
  * Ein Athlet, der nur Einrichtungsangaben trägt: Profil, Körpermasse und
@@ -46,8 +46,38 @@ export function isBlankPlaceholder(a: StoredAthlete): boolean {
   return isFreshSetup(a) && a.assessments.length === 0 && a.biometrics.length === 0
 }
 
-/** Ein Bestand, in dem noch niemand etwas eingetragen hat — auch kein Profil. */
-export function isUntouched(store: StoredData): boolean {
-  const blank = emptyAthlete().profile
-  return store.testDays.length === 0 && store.deletions.length === 0 && store.athletes.every((a) => isBlankPlaceholder(a) && sameDocument(a.profile, blank))
+/** Angaben im Profil, die auch ohne Zutun eines Menschen gesetzt sind. */
+const SETUP = new Set(['onboardingCompletedAt', 'onboardingStep', 'locale', 'unitSystem'])
+
+/**
+ * Ein Bestand, in dem noch niemand etwas eingetragen hat. Nur an seine Stelle
+ * dürfen Beispieldaten treten — alles andere gehört jemandem.
+ */
+export function isUntouched(data: StoredData): boolean {
+  const blank = emptyAthlete().profile as unknown as Record<string, unknown>
+  const { organisation, logoDataUrl, footer } = data.branding
+  return (
+    data.testDays.length === 0 &&
+    data.deletions.length === 0 &&
+    !organisation && !logoDataUrl && !footer &&
+    data.athletes.every((a) => isBlankPlaceholder(a) && Object.entries(a.profile).every(([key, v]) => SETUP.has(key) || hashOf(v) === hashOf(blank[key])))
+  )
+}
+
+/** Der Athlet aus den Beispieldaten (`data/demoSeed.ts`). */
+export const DEMO_ATHLETE = 'demo-athlete'
+
+/**
+ * Reine Beispieldaten in einem eigenen Bestand (bis Dezember 2026 liessen sie
+ * sich im Profil laden). Sie gehen in kein Konto. Hat jemand danach etwas
+ * eingetragen oder geändert, ist es ein echter Athlet: seine Messungen dürfen
+ * nicht ungesichert bleiben.
+ *
+ * Woran man es erkennt: der Beispielathlet entsteht beim Laden, seine Einträge
+ * sind älter oder tragen eine Kennung `demo-…` und wurden nie geändert.
+ */
+export function isDemoOnly(a: StoredAthlete): boolean {
+  if (a.id !== DEMO_ATHLETE || a.notes || a.audit.some((e) => e.action !== 'deleted')) return false
+  const own = (e: Record<string, unknown>) => (String(e.id).startsWith('demo-') ? e.updatedAt !== undefined && e.updatedAt !== e.createdAt : String(e.createdAt ?? '') > a.createdAt)
+  return !LIST_AREAS.some((area) => listOf(a, area).some(own))
 }

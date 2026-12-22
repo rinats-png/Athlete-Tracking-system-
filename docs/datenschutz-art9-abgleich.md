@@ -1,6 +1,6 @@
 # Gesundheitsnahe Angaben im Abgleich (Art. 9 DSGVO)
 
-Stand: 13.10.2026 · gehört zu «Konto Pflicht, Abgleich automatisch»
+Stand: 22.12.2026 · gehört zu «Konto Pflicht, Abgleich automatisch»
 
 ## Warum
 
@@ -19,6 +19,12 @@ Die Liste steht an genau einer Stelle: `src/domain/sensitiveData.ts`.
 | Herz | Beobachtungen HRV und Ruhepuls; Ruhepuls in Profil und Körperwerten; Puls (Mittel, Max) erledigter Einheiten |
 | Körper | Körperfett (Körperwerte, Beobachtungen DXA/BIA), Magermasse, Grundumsatz |
 | Beschwerden | Magen-Darm-Angabe und Energiegefühl einer Einheit, Schmerzmarke, CK-Wert, DOMS |
+| Abgeleitetes | Quittierte Hinweise aus Schlaf, HRV, Ruhepuls und Belastung (`insightState`), gesundheitsnahe Kennzahlen und Auslöser einer Trainingsentscheidung (`decisions`) |
+
+Ein neues Feld im Bestand fällt auf: `tests/abgleich-felder.spec.ts` vergleicht
+das Schema mit einer eingestuften Liste (`tests/abgleichFelder.ts`) und
+scheitert, solange das Feld dort nicht als «geht mit», «gesundheitsnah» oder
+«nie» steht.
 
 Nicht dabei: die Gesundheitsschicht und die Peak Week — die gehen nie in den
 Abgleich (`stripHealth`), mit oder ohne diese Einwilligung.
@@ -42,8 +48,13 @@ Abgleich (`stripHealth`), mit oder ohne diese Einwilligung.
    schreibt es einen Eintrag, der dort welche trägt, gehen genau diese
    unverändert mit zurück (`keepHidden`, `Run.withHidden`).
 4. **Widerruf** im eigenen Bestand: der nächste Abgleich schreibt Dokument und
-   Tagebuchzeilen ohne die Angaben neu, je Gerät einmal
-   (`kydon.sync.sensitiveMode`); das Gerät behält sie. **Einwilligung:** der
+   Tagebuchzeilen ohne die Angaben neu, liest nach und hält fest, dass geräumt
+   ist; das Gerät behält sie. Geräumt wird **je Widerruf einmal**, nicht je
+   Gerät (`sensitive_consents.cleared_withdrawal`): sonst löschte ein zweites
+   Gerät, was ein Trainer mit eigener Einwilligung danach eingetragen hat. Bis
+   der Server alles bestätigt hat, gilt der Lauf als gescheitert, und das Profil
+   sagt statt «Alles abgeglichen», dass der Widerruf noch nicht ganz umgesetzt
+   ist (`removalOpen`). **Einwilligung:** der
    nächste Abgleich liest jeden Athleten neu und holt oder schickt, was fehlt.
    Mit welcher Regel zuletzt verglichen wurde, steht je Athlet im gemeinsamen
    Stand (`DocumentBase.sensitive`).
@@ -75,6 +86,15 @@ Zeitpunkt, Altersbestätigung, Widerruf. Neue Textfassung →
   Gerät, und verlässt er danach das Team, auch in der Sicherung des
   Ungesendeten: das Gerät kann eigene und erhaltene Angaben dann nicht mehr
   unterscheiden.
-- Die Migration muss live eingespielt werden
+- Wer in einem Team arbeitet und widerruft: sein eigenes Konto wird erst
+  geräumt, wenn das Gerät wieder mit dem eigenen Bestand arbeitet. Bis dahin
+  steht das im Profil.
+- Ein Athlet wurde anderswo gelöscht, und hier liegen Angaben, die nie im Konto
+  waren: das Gerät entfernt ihn, hebt sie aber in der Sicherung des
+  Ungesendeten auf und meldet es (Profil → Daten).
+- Schrieb ein Gerät während eines Widerrufs noch mit Einwilligung und führte
+  danach ein anderes, berechtigtes Gerät dasselbe Dokument weiter, lassen sich
+  die Reste nicht mehr zuordnen und bleiben stehen.
+- Die Migrationen (`20261013100000`, `20261222130000`) müssen live eingespielt werden
   (`supabase/einspielen/offene_migrationen.sql`). Bis dahin gehen die Felder
   bei niemandem mit.

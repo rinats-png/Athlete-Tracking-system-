@@ -2291,7 +2291,9 @@
     "newerVersion": "Im Konto liegen Daten aus einer neueren KYDON-Version. Sie bleiben unberührt. Aktualisiere die App, damit sie hier erscheinen.",
     "plans": "Zwei Trainingspläne laufen gleichzeitig. Beide sind erhalten — wähle, welcher weiterläuft.",
     "openPlans": "Zu den Plänen",
-    "unsent": "Auf diesem Gerät liegt eine Sicherung mit Einträgen, die nicht abgeglichen werden."
+    "unsent": "Auf diesem Gerät liegt eine Sicherung mit Einträgen, die nicht abgeglichen werden.",
+    "storageFull": "Auf diesem Gerät ist zu wenig Speicher für den Abgleich. Hier geht nichts verloren, aber Neues kommt nicht ins Konto. Sichere deine Daten im Profil und schaffe Platz.",
+    "unsentDeleted": "Ein Athlet wurde auf einem anderen Gerät gelöscht. Angaben, die nur hier standen, sind auf diesem Gerät gesichert."
   },
   "quickStart": {
     "title": "Sofort los — ohne Plan",

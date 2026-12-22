@@ -44,6 +44,10 @@ export class FakeServer {
   pools: Record<string, string> = {}
   /** Höchstens so viele Zeilen je Antwort, wie beim echten Dienst. */
   maxRows = 1000
+  /** Längere Adressen lehnt der Dienst ab — gemessen am lokalen Stack: 200 Kennungen gehen, 250 nicht. */
+  maxUrl = 8192
+  /** Die längste Adresse, die jemand angefragt hat. */
+  longestUrl = 0
   /** Antworten auf Bestellung: die nächste passende Anfrage bekommt diesen Fehler; 'lost' = geschrieben, Antwort verloren. */
   faults: { match: (method: string, url: string) => boolean; status: number | 'lost' }[] = []
   private gate: { match: (method: string, url: string) => boolean; reached: () => void; open: Promise<void> } | null = null
@@ -120,7 +124,7 @@ export class FakeServer {
     await context.route('**/*.supabase.co/**', (route) => this.handle(route, user))
   }
 
-  private async handle(route: Route, user: string) {
+  protected async handle(route: Route, user: string) {
     const req = route.request()
     const url = new URL(req.url())
     const method = req.method()
@@ -132,6 +136,8 @@ export class FakeServer {
       await gate.open
     }
     const path = url.pathname
+    this.longestUrl = Math.max(this.longestUrl, req.url().length)
+    if (req.url().length > this.maxUrl) return route.fulfill({ status: 414, contentType: 'text/html', body: '<html><head><title>414 Request-URI Too Large</title></head></html>' })
     const at = this.faults.findIndex((f) => f.match(method, req.url()))
     const fault = at >= 0 ? this.faults.splice(at, 1)[0].status : null
     if (typeof fault === 'number') return json(fault, { message: 'Fehler im Prüflauf' })
@@ -195,7 +201,7 @@ export class FakeServer {
         // Wie der Auslöser athlete_document_tombstone: ein Grabstein leert Dokument und Zeitreihen.
         const buried = table === this.documents && (body as Row).deleted_at && row.deleted_at !== (body as Row).deleted_at
         this.stamp(Object.assign(row, body))
-        this.writes.push(`document/${row.athlete_id}${buried ? ' gelöscht' : ''}`)
+        if (table === this.documents) this.writes.push(`document/${row.athlete_id}${buried ? ' gelöscht' : ''}`)
         if (!buried) continue
         row.document = {}
         for (const r of this.series.filter((r) => r.athlete_id === row.athlete_id)) this.stamp(Object.assign(r, { deleted_at: r.deleted_at ?? row.deleted_at, payload: {} }))
@@ -211,7 +217,7 @@ export class FakeServer {
         if (found && !url.searchParams.get('on_conflict')) return json(409, { code: '23505', message: 'duplicate key' })
         const row = found ?? { deleted_at: null }
         this.stamp(Object.assign(row, JSON.parse(JSON.stringify(incoming))))
-        this.writes.push(`document/${row.athlete_id}`)
+        if (table === this.documents) this.writes.push(`document/${row.athlete_id}`)
         if (!found) table.push(row)
         written.push(row)
       }

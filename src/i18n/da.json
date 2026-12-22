@@ -2291,7 +2291,9 @@
     "newerVersion": "I kontoen ligger data fra en nyere KYDON-version. De forbliver urørte. Opdater appen for at se dem her.",
     "plans": "To træningsplaner kører samtidig. Begge er bevaret — vælg, hvilken der fortsætter.",
     "openPlans": "Til planerne",
-    "unsent": "På denne enhed ligger en gemt kopi med poster, der ikke synkroniseres."
+    "unsent": "På denne enhed ligger en gemt kopi med poster, der ikke synkroniseres.",
+    "storageFull": "Der er for lidt hukommelse på denne enhed til at synkronisere. Intet går tabt her, men nye poster når ikke frem til kontoen. Sikkerhedskopiér dine data i profilen, og frigør plads.",
+    "unsentDeleted": "En atlet blev slettet på en anden enhed. Data, der kun fandtes her, er gemt på denne enhed."
   },
   "quickStart": {
     "title": "Kom i gang nu — uden plan",

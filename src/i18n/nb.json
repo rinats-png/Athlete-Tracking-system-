@@ -2291,7 +2291,9 @@
     "newerVersion": "I kontoen ligger data fra en nyere KYDON-versjon. De forblir urørt. Oppdater appen for å se dem her.",
     "plans": "To treningsplaner pågår samtidig. Begge er beholdt — velg hvilken som fortsetter.",
     "openPlans": "Til planene",
-    "unsent": "På denne enheten ligger en lagret kopi med oppføringer som ikke synkroniseres."
+    "unsent": "På denne enheten ligger en lagret kopi med oppføringer som ikke synkroniseres.",
+    "storageFull": "Det er for lite minne på denne enheten til å synkronisere. Ingenting går tapt her, men nye oppføringer når ikke kontoen. Sikkerhetskopier dataene dine i profilen, og frigjør plass.",
+    "unsentDeleted": "En utøver ble slettet på en annen enhet. Data som bare fantes her, er lagret på denne enheten."
   },
   "quickStart": {
     "title": "Kom i gang nå — uten plan",

@@ -685,7 +685,6 @@
     "export": "Exportera",
     "import": "Importera",
     "importFailed": "Filen kunde inte läsas.",
-    "loadDemo": "Ladda demodata",
     "reset": "Radera alla data",
     "resetConfirm": "Verkligen radera allt?",
     "resetYes": "Ja, radera",
@@ -4716,6 +4715,7 @@
     "otherDiffer": "Versionerna skiljer sig åt i fler detaljer.",
     "status": {
       "synced": "Allt är synkroniserat",
+      "removal": "Ditt återkallande är inte helt genomfört än",
       "working": "Synkroniserar …",
       "never": "Aldrig synkroniserat",
       "pending_one": "En ändring väntar på synkronisering",
@@ -4733,7 +4733,11 @@
     "unsentDrop": "Kasta",
     "unsentAsk": "Vill du verkligen kasta? Det går inte att ångra.",
     "unsentDropNow": "Kasta för gott",
-    "unsentFailed": "Den sparade kopian gick inte att läsa."
+    "unsentFailed": "Den sparade kopian gick inte att läsa.",
+    "removalOpen": "I ditt konto kan det fortfarande finnas hälsorelaterade uppgifter. KYDON tar bort dem vid nästa synkronisering och försöker igen tills servern bekräftar det.",
+    "removalTeam": "I ditt eget konto kan det fortfarande finnas hälsorelaterade uppgifter. KYDON tar bort dem så snart den här enheten arbetar med dina egna data igen i stället för teamets.",
+    "unsentDeleted_one": "{{name}} togs bort på en annan enhet och även här den {{date}}. En post fanns bara på den här enheten. Spara den som fil om du vill behålla den.",
+    "unsentDeleted_other": "{{name}} togs bort på en annan enhet och även här den {{date}}. {{count}} poster fanns bara på den här enheten. Spara dem som fil om du vill behålla dem."
   },
   "sensitiveConsent": {
     "title": "Synka hälsorelaterade uppgifter",

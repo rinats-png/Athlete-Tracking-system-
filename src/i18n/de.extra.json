@@ -685,7 +685,6 @@
     "export": "Exportieren",
     "import": "Importieren",
     "importFailed": "Die Datei liess sich nicht lesen.",
-    "loadDemo": "Demodaten laden",
     "reset": "Alle Daten löschen",
     "resetConfirm": "Wirklich alles löschen?",
     "resetYes": "Ja, löschen",
@@ -4716,6 +4715,7 @@
     "otherDiffer": "Die Fassungen unterscheiden sich in weiteren Einzelheiten.",
     "status": {
       "synced": "Alles abgeglichen",
+      "removal": "Dein Widerruf ist noch nicht ganz umgesetzt",
       "working": "Gleicht ab …",
       "never": "Noch nie abgeglichen",
       "pending_one": "Eine Änderung wartet auf den Abgleich",
@@ -4733,7 +4733,11 @@
     "unsentDrop": "Verwerfen",
     "unsentAsk": "Wirklich verwerfen? Das lässt sich nicht zurücknehmen.",
     "unsentDropNow": "Endgültig verwerfen",
-    "unsentFailed": "Die Sicherung liess sich nicht lesen."
+    "unsentFailed": "Die Sicherung liess sich nicht lesen.",
+    "removalOpen": "In deinem Konto können noch gesundheitsnahe Angaben liegen. KYDON entfernt sie beim nächsten Abgleich und versucht es weiter, bis der Server es bestätigt.",
+    "removalTeam": "In deinem eigenen Konto können noch gesundheitsnahe Angaben liegen. KYDON entfernt sie, sobald dieses Gerät wieder mit deinen eigenen Daten arbeitet statt mit denen deines Teams.",
+    "unsentDeleted_one": "{{name}} wurde auf einem anderen Gerät gelöscht und am {{date}} auch hier entfernt. Ein Eintrag stand nur auf diesem Gerät. Speichere ihn als Datei, wenn du ihn behalten willst.",
+    "unsentDeleted_other": "{{name}} wurde auf einem anderen Gerät gelöscht und am {{date}} auch hier entfernt. {{count}} Einträge standen nur auf diesem Gerät. Speichere sie als Datei, wenn du sie behalten willst."
   },
   "sensitiveConsent": {
     "title": "Gesundheitsnahe Angaben abgleichen",
