@@ -4362,7 +4362,18 @@
       "RUN_SHORT": "Kort løping",
       "ALL": "Alle idretter"
     },
-    "unreviewedShort": "Utkast · ikke faglig kontrollert ennå"
+    "unreviewedShort": "Utkast · ikke faglig kontrollert ennå",
+    "rom": {
+      "title": "I bevegelse eller holdt",
+      "active": "Aktivt, i bevegelse",
+      "passive": "Holdt"
+    },
+    "methodNote": {
+      "warmup": "Tøying i bevegelse rett før belastning hang i snitt sammen med en liten, kortvarig prestasjonsgevinst.",
+      "handball": "Håndball: et skulderprogram i oppvarmingen hjalp elitelag litt; en ny studie blant amatører fant ingen forskjell.",
+      "wrestling": "Bryting: hos 20 juniorer ga ekstra kjernetrening bedre bro og kast over hodet. Studien er liten.",
+      "running": "Løping: nybegynnere fikk færre beinskader med veiledet hofte- og kjernetrening enn med tøying. Uten veiledning er det uvisst."
+    }
   },
   "fuelPlan": {
     "title": "Planlagt i dag",
@@ -4592,6 +4603,34 @@
     "stage": {
       "set": "Sett",
       "weight": "Vekt"
+    },
+    "format": {
+      "title": "Settform",
+      "current": "Settform: {{name}}",
+      "none": "Vanlige sett",
+      "source": "Kilde: {{name}}, ikke faglig vurdert",
+      "totalOf": "{{done}} av {{plan}} repetisjoner",
+      "total": "{{done}} repetisjoner",
+      "missing_one": "{{count}} sett uten repetisjoner",
+      "missing_other": "{{count}} sett uten repetisjoner",
+      "name": {
+        "gvt_10x10": "10 × 10",
+        "volume_5x10": "5 × 10",
+        "cluster": "Cluster",
+        "rest_pause": "Rest-pause",
+        "drop_sets": "Droppsett",
+        "pyramid": "Pyramide",
+        "reverse_pyramid": "Omvendt pyramide"
+      },
+      "about": {
+        "gvt_10x10": "Ti sett med samme vekt, 90 s pause. Ikke bedre enn 5 × 10 i små studier. Skriv det du klarer.",
+        "volume_5x10": "Fem sett med samme vekt, 90 s pause.",
+        "cluster": "Tre blokker med 3 × 2, 20 s pause i blokken, deretter full pause.",
+        "rest_pause": "Ett sett, 20 s pause, videre med samme vekt, en gang til. Du skriver inn repetisjonene.",
+        "drop_sets": "Ett sett, så lettere uten pause. Vekten er et forslag, tilpass den.",
+        "pyramid": "12, 10, 8 repetisjoner. Du stiller inn vekten for hvert sett.",
+        "reverse_pyramid": "8, 10, 12 repetisjoner. Du stiller inn vekten for hvert sett."
+      }
     }
   },
   "fit": {
@@ -4669,7 +4708,9 @@
     "addOwn": "Legg til «{{name}}» som egen øvelse",
     "rest": "Pause etter settet",
     "restDefault": "Pause: standard",
-    "restN": "{{s}} s pause"
+    "restN": "{{s}} s pause",
+    "pair": "Veksle med øvelsen før",
+    "pairRest": "Pause også mellom de to"
   },
   "aiConsent": {
     "title": "Samtykke: la en språkmodell formulere tekster",

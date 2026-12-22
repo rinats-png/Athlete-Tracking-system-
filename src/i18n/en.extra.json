@@ -4362,7 +4362,18 @@
       "RUN_SHORT": "Short-distance running",
       "ALL": "All sports"
     },
-    "unreviewedShort": "Draft · not yet expert-reviewed"
+    "unreviewedShort": "Draft · not yet expert-reviewed",
+    "rom": {
+      "title": "Moving or held",
+      "active": "Active, moving",
+      "passive": "Held"
+    },
+    "methodNote": {
+      "warmup": "Moving stretches shortly before effort went along with a small, short-lived performance gain on average.",
+      "handball": "Handball: a shoulder programme in the warm-up helped elite teams a little; a second study in amateurs found no difference.",
+      "wrestling": "Wrestling: in 20 juniors, extra trunk training improved bridging and the overhead throw. The study is small.",
+      "running": "Running: beginners had fewer leg injuries with supervised hip and trunk training than with stretching. Without supervision this is open."
+    }
   },
   "fuelPlan": {
     "title": "Planned today",
@@ -4592,6 +4603,34 @@
     "stage": {
       "set": "Set",
       "weight": "Weight"
+    },
+    "format": {
+      "title": "Set format",
+      "current": "Set format: {{name}}",
+      "none": "Regular sets",
+      "source": "Source: {{name}}, not reviewed by experts",
+      "totalOf": "{{done}} of {{plan}} reps",
+      "total": "{{done}} reps",
+      "missing_one": "{{count}} set without reps",
+      "missing_other": "{{count}} sets without reps",
+      "name": {
+        "gvt_10x10": "10 × 10",
+        "volume_5x10": "5 × 10",
+        "cluster": "Cluster",
+        "rest_pause": "Rest-pause",
+        "drop_sets": "Drop sets",
+        "pyramid": "Pyramid",
+        "reverse_pyramid": "Reverse pyramid"
+      },
+      "about": {
+        "gvt_10x10": "Ten sets at the same load, 90 s rest. No better than 5 × 10 in small studies. Log what you manage.",
+        "volume_5x10": "Five sets at the same load, 90 s rest.",
+        "cluster": "Three blocks of 3 × 2, 20 s rest within the block, then the full rest.",
+        "rest_pause": "One set, 20 s rest, continue at the same load, once more. You enter the reps.",
+        "drop_sets": "One set, then lighter without rest. The load is a suggestion, adjust it.",
+        "pyramid": "12, 10, 8 reps. You set the load for each set.",
+        "reverse_pyramid": "8, 10, 12 reps. You set the load for each set."
+      }
     }
   },
   "fit": {
@@ -4669,7 +4708,9 @@
     "addOwn": "Add “{{name}}” as your own exercise",
     "rest": "Rest after each set",
     "restDefault": "Rest: default",
-    "restN": "{{s}} s rest"
+    "restN": "{{s}} s rest",
+    "pair": "Alternate with the exercise before",
+    "pairRest": "Rest between the two as well"
   },
   "aiConsent": {
     "title": "Consent: have texts phrased by a language model",

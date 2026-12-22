@@ -4362,7 +4362,18 @@
       "RUN_SHORT": "Laufen kurz/schnell",
       "ALL": "Alle Sportarten"
     },
-    "unreviewedShort": "Entwurf · fachlich noch nicht geprüft"
+    "unreviewedShort": "Entwurf · fachlich noch nicht geprüft",
+    "rom": {
+      "title": "Bewegt oder gehalten",
+      "active": "Aktiv bewegt",
+      "passive": "Gehalten"
+    },
+    "methodNote": {
+      "warmup": "Bewegtes Dehnen kurz vor der Belastung ging im Mittel mit einem kleinen, kurzen Leistungsplus einher.",
+      "handball": "Handball: Ein Schulterprogramm im Aufwärmen half in Eliteteams etwas, im Amateurbereich fand eine zweite Studie keinen Unterschied.",
+      "wrestling": "Ringen: Bei 20 Junioren verbesserte zusätzliches Rumpftraining Brücken und Überkopfwurf. Die Studie ist klein.",
+      "running": "Laufen: Bei Anfängern gab es mit angeleitetem Hüft- und Rumpftraining weniger Beinverletzungen als mit Dehnen. Ohne Anleitung ist das offen."
+    }
   },
   "fuelPlan": {
     "title": "Heute geplant",
@@ -4592,6 +4603,34 @@
     "stage": {
       "set": "Satz",
       "weight": "Gewicht"
+    },
+    "format": {
+      "title": "Satzform",
+      "current": "Satzform: {{name}}",
+      "none": "Normale Sätze",
+      "source": "Quelle: {{name}}, fachlich ungeprüft",
+      "totalOf": "{{done}} von {{plan}} Wiederholungen",
+      "total": "{{done}} Wiederholungen",
+      "missing_one": "{{count}} Satz ohne Wiederholungen",
+      "missing_other": "{{count}} Sätze ohne Wiederholungen",
+      "name": {
+        "gvt_10x10": "10 × 10",
+        "volume_5x10": "5 × 10",
+        "cluster": "Cluster",
+        "rest_pause": "Rest-Pause",
+        "drop_sets": "Reduktionssätze",
+        "pyramid": "Pyramide",
+        "reverse_pyramid": "Umgekehrte Pyramide"
+      },
+      "about": {
+        "gvt_10x10": "Zehn Sätze mit gleicher Last, 90 s Pause. In kleinen Studien nicht besser als 5 × 10. Trag ein, was du schaffst.",
+        "volume_5x10": "Fünf Sätze mit gleicher Last, 90 s Pause.",
+        "cluster": "Drei Blöcke zu 3 × 2, im Block 20 s Pause, danach die volle Pause.",
+        "rest_pause": "Ein Satz, 20 s Pause, weiter mit derselben Last, noch einmal. Wiederholungen trägst du ein.",
+        "drop_sets": "Ein Satz, dann ohne Pause leichter weiter. Die Last ist ein Vorschlag, passe sie an.",
+        "pyramid": "12, 10, 8 Wiederholungen. Die Last je Satz stellst du ein.",
+        "reverse_pyramid": "8, 10, 12 Wiederholungen. Die Last je Satz stellst du ein."
+      }
     }
   },
   "fit": {
@@ -4669,7 +4708,9 @@
     "addOwn": "„{{name}}“ als eigene Übung",
     "rest": "Pause nach dem Satz",
     "restDefault": "Pause: Vorgabe",
-    "restN": "{{s}} s Pause"
+    "restN": "{{s}} s Pause",
+    "pair": "Mit der Übung davor abwechseln",
+    "pairRest": "Pause auch zwischen den beiden"
   },
   "aiConsent": {
     "title": "Einwilligung: Texte von einem Sprachmodell formulieren lassen",

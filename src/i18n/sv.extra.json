@@ -4362,7 +4362,18 @@
       "RUN_SHORT": "Kort löpning",
       "ALL": "Alla idrotter"
     },
-    "unreviewedShort": "Utkast · ännu inte fackgranskat"
+    "unreviewedShort": "Utkast · ännu inte fackgranskat",
+    "rom": {
+      "title": "I rörelse eller hållet",
+      "active": "Aktivt, i rörelse",
+      "passive": "Hållet"
+    },
+    "methodNote": {
+      "warmup": "Rörlig stretching strax före belastning hängde i snitt ihop med en liten, kortvarig prestationsvinst.",
+      "handball": "Handboll: ett axelprogram i uppvärmningen hjälpte elitlag något; en andra studie på amatörer fann ingen skillnad.",
+      "wrestling": "Brottning: hos 20 juniorer förbättrade extra bålträning brygga och kast över huvudet. Studien är liten.",
+      "running": "Löpning: nybörjare fick färre benskador med handledd höft- och bålträning än med stretching. Utan handledning är det oklart."
+    }
   },
   "fuelPlan": {
     "title": "Planerat idag",
@@ -4592,6 +4603,34 @@
     "stage": {
       "set": "Set",
       "weight": "Vikt"
+    },
+    "format": {
+      "title": "Setform",
+      "current": "Setform: {{name}}",
+      "none": "Vanliga set",
+      "source": "Källa: {{name}}, inte fackgranskad",
+      "totalOf": "{{done}} av {{plan}} repetitioner",
+      "total": "{{done}} repetitioner",
+      "missing_one": "{{count}} set utan repetitioner",
+      "missing_other": "{{count}} set utan repetitioner",
+      "name": {
+        "gvt_10x10": "10 × 10",
+        "volume_5x10": "5 × 10",
+        "cluster": "Cluster",
+        "rest_pause": "Rest-pause",
+        "drop_sets": "Dropset",
+        "pyramid": "Pyramid",
+        "reverse_pyramid": "Omvänd pyramid"
+      },
+      "about": {
+        "gvt_10x10": "Tio set med samma vikt, 90 s vila. Inte bättre än 5 × 10 i små studier. Skriv vad du klarar.",
+        "volume_5x10": "Fem set med samma vikt, 90 s vila.",
+        "cluster": "Tre block med 3 × 2, 20 s vila i blocket, sedan full vila.",
+        "rest_pause": "Ett set, 20 s vila, fortsätt med samma vikt, en gång till. Du skriver in repetitionerna.",
+        "drop_sets": "Ett set, sedan lättare utan vila. Vikten är ett förslag, anpassa den.",
+        "pyramid": "12, 10, 8 repetitioner. Du ställer in vikten för varje set.",
+        "reverse_pyramid": "8, 10, 12 repetitioner. Du ställer in vikten för varje set."
+      }
     }
   },
   "fit": {
@@ -4669,7 +4708,9 @@
     "addOwn": "Lägg till ”{{name}}” som egen övning",
     "rest": "Vila efter setet",
     "restDefault": "Vila: standard",
-    "restN": "{{s}} s vila"
+    "restN": "{{s}} s vila",
+    "pair": "Växla med övningen före",
+    "pairRest": "Vila även mellan de två"
   },
   "aiConsent": {
     "title": "Samtycke: låt en språkmodell formulera texter",

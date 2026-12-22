@@ -4362,7 +4362,18 @@
       "RUN_SHORT": "Carrera corta",
       "ALL": "Todos los deportes"
     },
-    "unreviewedShort": "Borrador · aún sin revisión experta"
+    "unreviewedShort": "Borrador · aún sin revisión experta",
+    "rom": {
+      "title": "En movimiento o mantenido",
+      "active": "Activo, en movimiento",
+      "passive": "Mantenido"
+    },
+    "methodNote": {
+      "warmup": "Los estiramientos en movimiento justo antes del esfuerzo se asociaron de media a una pequeña mejora breve del rendimiento.",
+      "handball": "Balonmano: un programa de hombro en el calentamiento ayudó un poco a equipos de élite; un segundo estudio con aficionados no halló diferencias.",
+      "wrestling": "Lucha: en 20 júniores, el trabajo extra de tronco mejoró el puente y el lanzamiento por encima de la cabeza. El estudio es pequeño.",
+      "running": "Carrera: los principiantes tuvieron menos lesiones de pierna con trabajo guiado de cadera y tronco que con estiramientos. Sin guía, no se sabe."
+    }
   },
   "fuelPlan": {
     "title": "Previsto para hoy",
@@ -4592,6 +4603,34 @@
     "stage": {
       "set": "Serie",
       "weight": "Peso"
+    },
+    "format": {
+      "title": "Formato de series",
+      "current": "Formato de series: {{name}}",
+      "none": "Series normales",
+      "source": "Fuente: {{name}}, sin revisión experta",
+      "totalOf": "{{done}} de {{plan}} repeticiones",
+      "total": "{{done}} repeticiones",
+      "missing_one": "{{count}} serie sin repeticiones",
+      "missing_other": "{{count}} series sin repeticiones",
+      "name": {
+        "gvt_10x10": "10 × 10",
+        "volume_5x10": "5 × 10",
+        "cluster": "Cluster",
+        "rest_pause": "Rest-pause",
+        "drop_sets": "Series descendentes",
+        "pyramid": "Pirámide",
+        "reverse_pyramid": "Pirámide inversa"
+      },
+      "about": {
+        "gvt_10x10": "Diez series con la misma carga, 90 s de descanso. En estudios pequeños no fue mejor que 5 × 10. Anota lo que logres.",
+        "volume_5x10": "Cinco series con la misma carga, 90 s de descanso.",
+        "cluster": "Tres bloques de 3 × 2, 20 s de descanso dentro del bloque y luego el descanso completo.",
+        "rest_pause": "Una serie, 20 s de descanso, sigues con la misma carga, y otra vez. Tú anotas las repeticiones.",
+        "drop_sets": "Una serie y luego más ligero sin descanso. La carga es una propuesta, ajústala.",
+        "pyramid": "12, 10, 8 repeticiones. Tú ajustas la carga de cada serie.",
+        "reverse_pyramid": "8, 10, 12 repeticiones. Tú ajustas la carga de cada serie."
+      }
     }
   },
   "fit": {
@@ -4669,7 +4708,9 @@
     "addOwn": "Añadir «{{name}}» como ejercicio propio",
     "rest": "Descanso tras la serie",
     "restDefault": "Descanso: predeterminado",
-    "restN": "{{s}} s de descanso"
+    "restN": "{{s}} s de descanso",
+    "pair": "Alternar con el ejercicio anterior",
+    "pairRest": "Descanso también entre los dos"
   },
   "aiConsent": {
     "title": "Consentimiento: que un modelo de lenguaje redacte textos",

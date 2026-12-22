@@ -4362,7 +4362,18 @@
       "RUN_SHORT": "Korte afstand",
       "ALL": "Alle sporten"
     },
-    "unreviewedShort": "Concept · nog niet vakinhoudelijk gecontroleerd"
+    "unreviewedShort": "Concept · nog niet vakinhoudelijk gecontroleerd",
+    "rom": {
+      "title": "Bewegend of vastgehouden",
+      "active": "Actief, bewegend",
+      "passive": "Vastgehouden"
+    },
+    "methodNote": {
+      "warmup": "Bewegend rekken kort voor de inspanning ging gemiddeld samen met een kleine, korte prestatiewinst.",
+      "handball": "Handbal: een schouderprogramma in de warming-up hielp topteams iets; een tweede studie bij amateurs vond geen verschil.",
+      "wrestling": "Worstelen: bij 20 junioren verbeterde extra romptraining de brug en de bovenhandse worp. De studie is klein.",
+      "running": "Hardlopen: beginners hadden minder beenblessures met begeleide heup- en romptraining dan met rekken. Zonder begeleiding is dat onbekend."
+    }
   },
   "fuelPlan": {
     "title": "Vandaag gepland",
@@ -4592,6 +4603,34 @@
     "stage": {
       "set": "Set",
       "weight": "Gewicht"
+    },
+    "format": {
+      "title": "Setvorm",
+      "current": "Setvorm: {{name}}",
+      "none": "Gewone sets",
+      "source": "Bron: {{name}}, niet door deskundigen beoordeeld",
+      "totalOf": "{{done}} van {{plan}} herhalingen",
+      "total": "{{done}} herhalingen",
+      "missing_one": "{{count}} set zonder herhalingen",
+      "missing_other": "{{count}} sets zonder herhalingen",
+      "name": {
+        "gvt_10x10": "10 × 10",
+        "volume_5x10": "5 × 10",
+        "cluster": "Cluster",
+        "rest_pause": "Rest-pause",
+        "drop_sets": "Dropsets",
+        "pyramid": "Piramide",
+        "reverse_pyramid": "Omgekeerde piramide"
+      },
+      "about": {
+        "gvt_10x10": "Tien sets met hetzelfde gewicht, 90 s rust. In kleine studies niet beter dan 5 × 10. Noteer wat je haalt.",
+        "volume_5x10": "Vijf sets met hetzelfde gewicht, 90 s rust.",
+        "cluster": "Drie blokken van 3 × 2, 20 s rust binnen het blok, daarna de volledige rust.",
+        "rest_pause": "Eén set, 20 s rust, verder met hetzelfde gewicht, nog een keer. Jij vult de herhalingen in.",
+        "drop_sets": "Eén set, dan lichter verder zonder rust. Het gewicht is een voorstel, pas het aan.",
+        "pyramid": "12, 10, 8 herhalingen. Jij stelt het gewicht per set in.",
+        "reverse_pyramid": "8, 10, 12 herhalingen. Jij stelt het gewicht per set in."
+      }
     }
   },
   "fit": {
@@ -4669,7 +4708,9 @@
     "addOwn": "‘{{name}}’ als eigen oefening toevoegen",
     "rest": "Rust na de set",
     "restDefault": "Rust: standaard",
-    "restN": "{{s}} s rust"
+    "restN": "{{s}} s rust",
+    "pair": "Afwisselen met de vorige oefening",
+    "pairRest": "Ook rust tussen de twee"
   },
   "aiConsent": {
     "title": "Toestemming: teksten laten formuleren door een taalmodel",

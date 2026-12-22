@@ -4362,7 +4362,18 @@
       "RUN_SHORT": "Course courte",
       "ALL": "Tous les sports"
     },
-    "unreviewedShort": "Brouillon · pas encore validé"
+    "unreviewedShort": "Brouillon · pas encore validé",
+    "rom": {
+      "title": "En mouvement ou tenu",
+      "active": "Actif, en mouvement",
+      "passive": "Tenu"
+    },
+    "methodNote": {
+      "warmup": "Les étirements en mouvement juste avant l’effort étaient associés en moyenne à un petit gain de performance de courte durée.",
+      "handball": "Handball : un programme d’épaule à l’échauffement a un peu aidé des équipes d’élite ; une deuxième étude chez des amateurs n’a trouvé aucune différence.",
+      "wrestling": "Lutte : chez 20 juniors, un travail du tronc en plus a amélioré le pont et le lancer au-dessus de la tête. L’étude est petite.",
+      "running": "Course : chez des débutants, moins de blessures aux jambes avec un travail encadré des hanches et du tronc qu’avec des étirements. Sans encadrement, on ne sait pas."
+    }
   },
   "fuelPlan": {
     "title": "Prévu aujourd’hui",
@@ -4592,6 +4603,34 @@
     "stage": {
       "set": "Série",
       "weight": "Charge"
+    },
+    "format": {
+      "title": "Format des séries",
+      "current": "Format des séries : {{name}}",
+      "none": "Séries normales",
+      "source": "Source : {{name}}, non vérifiée par des experts",
+      "totalOf": "{{done}} répétitions sur {{plan}}",
+      "total": "{{done}} répétitions",
+      "missing_one": "{{count}} série sans répétitions",
+      "missing_other": "{{count}} séries sans répétitions",
+      "name": {
+        "gvt_10x10": "10 × 10",
+        "volume_5x10": "5 × 10",
+        "cluster": "Cluster",
+        "rest_pause": "Rest-pause",
+        "drop_sets": "Séries dégressives",
+        "pyramid": "Pyramide",
+        "reverse_pyramid": "Pyramide inversée"
+      },
+      "about": {
+        "gvt_10x10": "Dix séries à la même charge, 90 s de pause. Pas mieux que 5 × 10 dans de petites études. Note ce que tu fais.",
+        "volume_5x10": "Cinq séries à la même charge, 90 s de pause.",
+        "cluster": "Trois blocs de 3 × 2, 20 s de pause dans le bloc, puis la pause complète.",
+        "rest_pause": "Une série, 20 s de pause, on continue à la même charge, encore une fois. Tu saisis les répétitions.",
+        "drop_sets": "Une série, puis plus léger sans pause. La charge est une proposition, adapte-la.",
+        "pyramid": "12, 10, 8 répétitions. Tu règles la charge de chaque série.",
+        "reverse_pyramid": "8, 10, 12 répétitions. Tu règles la charge de chaque série."
+      }
     }
   },
   "fit": {
@@ -4669,7 +4708,9 @@
     "addOwn": "Ajouter « {{name}} » comme exercice personnel",
     "rest": "Repos après la série",
     "restDefault": "Repos : par défaut",
-    "restN": "{{s}} s de repos"
+    "restN": "{{s}} s de repos",
+    "pair": "Alterner avec l’exercice précédent",
+    "pairRest": "Pause aussi entre les deux"
   },
   "aiConsent": {
     "title": "Consentement : faire formuler des textes par un modèle de langage",

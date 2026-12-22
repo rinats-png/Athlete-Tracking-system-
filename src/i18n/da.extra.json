@@ -4362,7 +4362,18 @@
       "RUN_SHORT": "Kort løb",
       "ALL": "Alle sportsgrene"
     },
-    "unreviewedShort": "Udkast · endnu ikke fagligt gennemgået"
+    "unreviewedShort": "Udkast · endnu ikke fagligt gennemgået",
+    "rom": {
+      "title": "I bevægelse eller holdt",
+      "active": "Aktivt, i bevægelse",
+      "passive": "Holdt"
+    },
+    "methodNote": {
+      "warmup": "Strækøvelser i bevægelse lige før belastning hang i gennemsnit sammen med en lille, kortvarig fremgang i præstation.",
+      "handball": "Håndbold: et skulderprogram i opvarmningen hjalp elitehold lidt; et andet studie blandt amatører fandt ingen forskel.",
+      "wrestling": "Brydning: hos 20 juniorer forbedrede ekstra kropstræning bro og kast over hovedet. Studiet er lille.",
+      "running": "Løb: begyndere fik færre benskader med vejledt hofte- og kropstræning end med udstrækning. Uden vejledning er det uvist."
+    }
   },
   "fuelPlan": {
     "title": "Planlagt i dag",
@@ -4592,6 +4603,34 @@
     "stage": {
       "set": "Sæt",
       "weight": "Vægt"
+    },
+    "format": {
+      "title": "Sætform",
+      "current": "Sætform: {{name}}",
+      "none": "Almindelige sæt",
+      "source": "Kilde: {{name}}, ikke fagligt gennemgået",
+      "totalOf": "{{done}} af {{plan}} gentagelser",
+      "total": "{{done}} gentagelser",
+      "missing_one": "{{count}} sæt uden gentagelser",
+      "missing_other": "{{count}} sæt uden gentagelser",
+      "name": {
+        "gvt_10x10": "10 × 10",
+        "volume_5x10": "5 × 10",
+        "cluster": "Cluster",
+        "rest_pause": "Rest-pause",
+        "drop_sets": "Dropsæt",
+        "pyramid": "Pyramide",
+        "reverse_pyramid": "Omvendt pyramide"
+      },
+      "about": {
+        "gvt_10x10": "Ti sæt med samme vægt, 90 s pause. Ikke bedre end 5 × 10 i små studier. Skriv det, du når.",
+        "volume_5x10": "Fem sæt med samme vægt, 90 s pause.",
+        "cluster": "Tre blokke a 3 × 2, 20 s pause i blokken, derefter fuld pause.",
+        "rest_pause": "Et sæt, 20 s pause, videre med samme vægt, en gang til. Du skriver gentagelserne.",
+        "drop_sets": "Et sæt, så lettere videre uden pause. Vægten er et forslag, tilpas den.",
+        "pyramid": "12, 10, 8 gentagelser. Du indstiller vægten for hvert sæt.",
+        "reverse_pyramid": "8, 10, 12 gentagelser. Du indstiller vægten for hvert sæt."
+      }
     }
   },
   "fit": {
@@ -4669,7 +4708,9 @@
     "addOwn": "Tilføj »{{name}}« som egen øvelse",
     "rest": "Pause efter sættet",
     "restDefault": "Pause: standard",
-    "restN": "{{s}} s pause"
+    "restN": "{{s}} s pause",
+    "pair": "Skift med øvelsen før",
+    "pairRest": "Pause også mellem de to"
   },
   "aiConsent": {
     "title": "Samtykke: lad en sprogmodel formulere tekster",
