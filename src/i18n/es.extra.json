@@ -4697,7 +4697,14 @@
       "offline_other": "Sin conexión: {{count}} cambios esperan en este dispositivo",
       "conflicts_one": "Una entrada necesita tu decisión",
       "conflicts_other": "{{count}} entradas necesitan tu decisión"
-    }
+    },
+    "unsent_one": "El {{date}} este dispositivo cambió a otros datos. Una entrada aún no se había sincronizado. Solo está aquí: guárdala como archivo para poder importarla en los datos anteriores.",
+    "unsent_other": "El {{date}} este dispositivo cambió a otros datos. {{count}} entradas aún no se habían sincronizado. Solo están aquí: guárdalas como archivo para poder importarlas en los datos anteriores.",
+    "unsentSave": "Guardar como archivo",
+    "unsentDrop": "Descartar",
+    "unsentAsk": "¿Descartar de verdad? No se puede deshacer.",
+    "unsentDropNow": "Descartar definitivamente",
+    "unsentFailed": "No se pudo leer la copia guardada."
   },
   "sensitiveConsent": {
     "title": "Sincronizar datos relacionados con la salud",

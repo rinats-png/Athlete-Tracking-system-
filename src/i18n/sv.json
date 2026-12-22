@@ -2244,7 +2244,8 @@
     "unreadable": "En del av dina data i kontot kunde inte läsas och saknas på den här enheten. Den ligger oförändrad kvar där; allt annat är synkroniserat.",
     "newerVersion": "I kontot finns data från en nyare KYDON-version. De lämnas orörda. Uppdatera appen så visas de här.",
     "plans": "Två träningsplaner pågår samtidigt. Båda finns kvar — välj vilken som ska fortsätta.",
-    "openPlans": "Till planerna"
+    "openPlans": "Till planerna",
+    "unsent": "När data byttes fanns poster som inte var synkroniserade. De är sparade på den här enheten."
   },
   "quickStart": {
     "title": "Kör direkt — utan plan",

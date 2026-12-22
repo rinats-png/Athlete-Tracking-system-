@@ -4697,7 +4697,14 @@
       "offline_other": "Hors ligne : {{count}} modifications attendent sur cet appareil",
       "conflicts_one": "Une entrée attend ta décision",
       "conflicts_other": "{{count}} entrées attendent ta décision"
-    }
+    },
+    "unsent_one": "Le {{date}}, cet appareil est passé à d’autres données. Une entrée n’était pas encore synchronisée. Elle n’existe qu’ici : enregistre-la dans un fichier pour pouvoir l’importer dans les données précédentes.",
+    "unsent_other": "Le {{date}}, cet appareil est passé à d’autres données. {{count}} entrées n’étaient pas encore synchronisées. Elles n’existent qu’ici : enregistre-les dans un fichier pour pouvoir les importer dans les données précédentes.",
+    "unsentSave": "Enregistrer dans un fichier",
+    "unsentDrop": "Supprimer",
+    "unsentAsk": "Vraiment supprimer ? C’est irréversible.",
+    "unsentDropNow": "Supprimer définitivement",
+    "unsentFailed": "La copie enregistrée n’a pas pu être lue."
   },
   "sensitiveConsent": {
     "title": "Synchroniser les données liées à la santé",

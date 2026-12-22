@@ -2244,7 +2244,8 @@
     "unreadable": "En del af dine data i kontoen kunne ikke læses og mangler på denne enhed. Den ligger uændret der; alt andet er synkroniseret.",
     "newerVersion": "I kontoen ligger data fra en nyere KYDON-version. De forbliver urørte. Opdater appen for at se dem her.",
     "plans": "To træningsplaner kører samtidig. Begge er bevaret — vælg, hvilken der fortsætter.",
-    "openPlans": "Til planerne"
+    "openPlans": "Til planerne",
+    "unsent": "Da data skiftede, var nogle poster ikke synkroniseret. De er gemt på denne enhed."
   },
   "quickStart": {
     "title": "Kom i gang nu — uden plan",

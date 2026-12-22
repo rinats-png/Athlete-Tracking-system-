@@ -2244,7 +2244,8 @@
     "unreadable": "Una parte de los datos de tu cuenta no se pudo leer y falta en este dispositivo. Allí sigue intacta; todo lo demás está sincronizado.",
     "newerVersion": "Tu cuenta contiene datos de una versión más nueva de KYDON. Quedan intactos. Actualiza la app para verlos aquí.",
     "plans": "Hay dos planes de entrenamiento en curso a la vez. Se conservan ambos: elige cuál continúa.",
-    "openPlans": "Ir a los planes"
+    "openPlans": "Ir a los planes",
+    "unsent": "Al cambiar los datos había entradas sin sincronizar. Están guardadas en este dispositivo."
   },
   "quickStart": {
     "title": "Empieza ya — sin plan",

@@ -4697,7 +4697,14 @@
       "offline_other": "Offline: {{count}} changes are waiting on this device",
       "conflicts_one": "One entry needs your decision",
       "conflicts_other": "{{count}} entries need your decision"
-    }
+    },
+    "unsent_one": "On {{date}} this device switched to different data. One entry had not been synced yet. It exists only here: save it as a file, then it can be imported into the previous data.",
+    "unsent_other": "On {{date}} this device switched to different data. {{count}} entries had not been synced yet. They exist only here: save them as a file, then they can be imported into the previous data.",
+    "unsentSave": "Save as file",
+    "unsentDrop": "Discard",
+    "unsentAsk": "Really discard? This cannot be undone.",
+    "unsentDropNow": "Discard for good",
+    "unsentFailed": "The saved copy could not be read."
   },
   "sensitiveConsent": {
     "title": "Sync health-related details",

@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { isSupabaseConfigured } from '@/lib/supabase/client'
-import { hasStoredSession } from '@/lib/supabase/session'
+import { hasStoredSession, onSessionLost, sessionLost } from '@/lib/supabase/session'
+import { onUnsentChange, readUnsent } from '@/lib/store/unsent'
 import { onSyncPreferenceChange, syncEnabled } from '@/lib/supabase/syncPreference'
-import { onSyncStateChange, readSyncState } from '@/lib/supabase/syncState'
+import { onSyncStateChange, readSyncOwner, readSyncState } from '@/lib/supabase/syncState'
 import { planMode } from '@/domain/planMode'
 
 /**
@@ -24,7 +25,7 @@ import { planMode } from '@/domain/planMode'
  * Zurück kommt, was der Mensch wissen muss — und nur das. Ein fehlendes Netz
  * ist kein Hinweis wert, es ist der Normalfall in der Halle.
  */
-export type SyncAttention = null | 'signedOut' | 'conflict' | 'otherAccount' | 'unreadable' | 'newerVersion' | 'plans'
+export type SyncAttention = null | 'signedOut' | 'conflict' | 'otherAccount' | 'unreadable' | 'newerVersion' | 'plans' | 'unsent'
 
 const START_DELAY_MS = 2_000
 const AFTER_CHANGE_MS = 12_000
@@ -39,6 +40,13 @@ export function useAutoSync(): SyncAttention {
   const [attention, setAttention] = useState<SyncAttention>(() =>
     readSyncState().conflicts.length > 0 ? 'conflict' : null,
   )
+
+  // Der Dienst hat die Sitzung beendet: das zeigt sich mitten im Betrieb und
+  // auch ohne einen Lauf des Abgleichs.
+  const [lost, setLost] = useState(sessionLost)
+  useEffect(() => onSessionLost(() => setLost(true)), [])
+  const [unsent, setUnsent] = useState(() => readUnsent(readSyncOwner()).length > 0)
+  useEffect(() => onUnsentChange(() => setUnsent(readUnsent(readSyncOwner()).length > 0)), [])
 
   const running = useRef(false)
   const again = useRef(false)
@@ -141,5 +149,6 @@ export function useAutoSync(): SyncAttention {
 
   // Nach einem Abgleich können zwei Pläne laufen: das entscheidet ein Mensch.
   const plansOpen = planMode(import.meta.env?.VITE_TRAINING_PLAN) !== 'off' && (store.athletes.find((a) => a.id === store.activeAthleteId)?.trainingBlocks.filter((b) => b.status === 'active').length ?? 0) > 1
-  return (active ? attention : null) ?? (plansOpen ? 'plans' : null)
+  if (lost && enabled && mode !== 'demo') return 'signedOut'
+  return (active ? attention : null) ?? (unsent ? 'unsent' : null) ?? (plansOpen ? 'plans' : null)
 }
