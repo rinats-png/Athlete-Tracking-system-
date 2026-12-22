@@ -4765,7 +4765,9 @@
       "kept": "No se ha guardado en estos datos. Tu entrada está en una copia en este dispositivo. La encontrarás en tu perfil, en la sección de sincronización.",
       "lost": "No se ha guardado, tampoco como copia. Deja esta página abierta y anota el valor.",
       "blocked": "Sin cambios: estos datos pertenecen a otra cuenta.",
-      "failed": "No se ha podido hacer una copia de los datos actuales. No se ha cambiado nada. Libera espacio en el dispositivo e inténtalo de nuevo."
+      "failed": "No se ha podido hacer una copia de los datos actuales. No se ha cambiado nada. Libera espacio en el dispositivo e inténtalo de nuevo.",
+      "accountStays": "En este dispositivo también hay datos de otra cuenta. Se quedan aquí sin cambios.",
+      "wipeTakes": "En este dispositivo también hay datos de otra cuenta. También se eliminan, incluso lo que aún no se ha sincronizado."
     },
     "gone": {
       "shown": "«{{name}}» ya no está en tus datos, por ejemplo porque se eliminó en otro dispositivo. Lo que registres aquí no se asigna a nadie más. Se queda en una copia en este dispositivo.",

@@ -4765,7 +4765,9 @@
       "kept": "Niet in deze gegevens opgeslagen. Je invoer staat als kopie op dit apparaat. Je vindt die in je profiel bij de synchronisatie.",
       "lost": "Niet opgeslagen, ook niet als kopie. Laat deze pagina open en noteer de waarde.",
       "blocked": "Niets gewijzigd: deze gegevens horen bij een ander account.",
-      "failed": "Van de huidige gegevens kon geen kopie worden gemaakt. Er is niets gewijzigd. Maak ruimte vrij op het apparaat en probeer het opnieuw."
+      "failed": "Van de huidige gegevens kon geen kopie worden gemaakt. Er is niets gewijzigd. Maak ruimte vrij op het apparaat en probeer het opnieuw.",
+      "accountStays": "Op dit apparaat staan ook gegevens van een ander account. Die blijven hier ongewijzigd.",
+      "wipeTakes": "Op dit apparaat staan ook gegevens van een ander account. Die worden ook verwijderd, ook wat nog niet is gesynchroniseerd."
     },
     "gone": {
       "shown": "‘{{name}}’ staat niet meer in je gegevens, bijvoorbeeld omdat deze persoon op een ander apparaat is verwijderd. Wat je hier nog invoert, komt bij niemand anders terecht. Het blijft als kopie op dit apparaat staan.",

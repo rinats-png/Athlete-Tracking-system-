@@ -169,7 +169,10 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   geöffnet wurde (`foreignKeep.ts`). «Eigenen Bestand beginnen» sichert zuerst
   den fremden Bestand für sein Konto und gibt danach den Speicher frei.
   Gesundheitsangaben und Gesundheitsnahes zeigt der Hinweisfall nicht
-  (`withoutPrivate`); im Bestand selbst bleiben sie.
+  (`withoutPrivate`); im Bestand selbst bleiben sie. Dasselbe gilt für jede
+  Datei, die das zweite Konto daraus ausgibt. Löscht es sein eigenes Konto, geht
+  von diesem Gerät nur, was ihm gehört (`wipeAccount` in `store/wipeDevice.ts`);
+  `wipeDevice` räumt weiter alles und sagt vorher, dass Fremdes mitgeht.
 - **Tor für alle anderen Schreibaufrufe** (`supabase/outgoing.ts`): Kalender-Abo,
   Push, Planzuweisung, Freigaben, KI-Texte, Kasse. `outgoing('store')` für
   Inhalte aus dem Bestand: er muss dem angemeldeten Konto gehören.

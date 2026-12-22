@@ -4765,7 +4765,9 @@
       "kept": "Ikke lagret i disse dataene. Det du skrev inn, ligger som en lagret kopi på enheten. Du finner den i profilen under synkronisering.",
       "lost": "Ikke lagret, heller ikke som kopi. La siden stå åpen, og noter verdien.",
       "blocked": "Ingenting endret: Disse dataene tilhører en annen konto.",
-      "failed": "De nåværende dataene kunne ikke sikkerhetskopieres. Ingenting er endret. Frigjør plass på enheten og prøv igjen."
+      "failed": "De nåværende dataene kunne ikke sikkerhetskopieres. Ingenting er endret. Frigjør plass på enheten og prøv igjen.",
+      "accountStays": "På enheten ligger det også data fra en annen konto. De blir værende her uendret.",
+      "wipeTakes": "På enheten ligger det også data fra en annen konto. De slettes også, selv det som ikke er synkronisert ennå."
     },
     "gone": {
       "shown": "«{{name}}» er ikke lenger i dataene dine, for eksempel fordi personen er slettet på en annen enhet. Det du skriver inn her, havner ikke hos noen andre. Det blir liggende som en lagret kopi på enheten.",

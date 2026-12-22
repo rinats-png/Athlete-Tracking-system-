@@ -4765,7 +4765,9 @@
       "kept": "Non enregistré dans ces données. Ta saisie est conservée dans une copie sur cet appareil. Tu la trouveras dans ton profil, à la rubrique synchronisation.",
       "lost": "Non enregistré, même pas dans une copie. Laisse cette page ouverte et note la valeur.",
       "blocked": "Aucune modification : ces données appartiennent à un autre compte.",
-      "failed": "Impossible de sauvegarder les données actuelles. Rien n’a été modifié. Libère de la place sur l’appareil et réessaie."
+      "failed": "Impossible de sauvegarder les données actuelles. Rien n’a été modifié. Libère de la place sur l’appareil et réessaie.",
+      "accountStays": "Cet appareil contient aussi des données d’un autre compte. Elles y restent inchangées.",
+      "wipeTakes": "Cet appareil contient aussi des données d’un autre compte. Elles sont supprimées aussi, même ce qui n’est pas encore synchronisé."
     },
     "gone": {
       "shown": "« {{name}} » ne fait plus partie de tes données, par exemple parce que cette personne a été supprimée sur un autre appareil. Ce que tu saisis encore ici n’est attribué à personne d’autre. C’est conservé dans une copie sur cet appareil.",
