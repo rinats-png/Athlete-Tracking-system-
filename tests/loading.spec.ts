@@ -1,8 +1,44 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { expect, test } from '@playwright/test'
-import { openDemo } from './helpers'
+import { expect, test, type Page } from '@playwright/test'
+import { emptyData } from '../src/lib/store/schema'
+import type { StoredResult } from '../src/lib/store/localStore'
+import { blockFonts, openDemo } from './helpers'
+
+/**
+ * Ein Bestand mit belegten Perzentilen (Kraftdreikampf). Der Demobestand hat
+ * seit dem Rückzug unbelegter Referenzen keine Achse mehr – also kein
+ * Diagramm, an dem sich Laden und Layout prüfen liessen.
+ */
+async function openRated(page: Page) {
+  await blockFonts(page)
+  await page.context().route('**/*.supabase.co/**', (route) => route.abort())
+  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  const store = emptyData()
+  const a = store.athletes[0]
+  Object.assign(a.profile, { onboardingCompletedAt: '2026-01-01T00:00:00.000Z', sex: 'male', birthDate: '1998-01-01', disciplineId: 'powerlifting', performanceLevel: 'competitive' })
+  a.results = ([['back_squat_1rm', 2.3], ['bench_press_1rm', 1.6], ['deadlift_1rm', 2.7]] as const).map(
+    ([slug, ratio]) =>
+      ({
+        id: slug, testSlug: slug, performedAt: '2026-05-02T09:00:00.000Z', values: { weightKg: ratio * 80, reps: 1 }, metrics: { relative_strength_bw: ratio }, score: ratio * 80, bodyWeightKg: 80, ageYears: 28, sex: 'male', assessmentId: null, attempts: [], attemptSelection: null,
+        protocol: { version: '1.0', method: 'direct_1rm', tester: '', deviation: '', abortReason: '', invalidAttempts: [] },
+        context: { surface: '', temperatureC: null, timeOfDay: null, equipment: '', trainingStatus: '' },
+        photo: null, createdAt: '2026-05-02T09:00:00.000Z',
+      }) as StoredResult,
+  )
+  await page.evaluate((data) => {
+    localStorage.clear()
+    localStorage.setItem('kydon.locale', 'de')
+    localStorage.setItem('kydon.intro', 'off')
+    localStorage.setItem('kydon.account.v1', JSON.stringify({ name: 'Prueflauf', email: 'pruef@baseline.test', role: 'athlete', planId: null, createdAt: '2026-01-01T00:00:00.000Z' }))
+    localStorage.setItem('kydon.data.v1', JSON.stringify(data))
+    localStorage.setItem('kydon.mode', 'guest')
+    localStorage.setItem('kydon.auth', JSON.stringify({ access_token: 'stub', refresh_token: 'stub', token_type: 'bearer', expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600, user: { id: '00000000-0000-4000-8000-000000000001', email: 'pruef@baseline.test' } }))
+    localStorage.setItem('kydon.sync.enabled', 'off')
+  }, store)
+  await page.reload({ waitUntil: 'domcontentloaded' })
+}
 
 /**
  * Gebaute Bausteine des geprüften Baus: `KYDON_DIST` (scripts/pruefbau.sh),
@@ -47,7 +83,7 @@ test.describe('Auslieferung', () => {
 
   test('das Profil steht sofort, ohne einen zweiten Ladevorgang', async ({ page }) => {
     const scripts: string[] = []
-    await openDemo(page)
+    await openRated(page)
     page.on('request', (r) => {
       if (r.resourceType() === 'script') scripts.push(r.url())
     })
@@ -59,7 +95,7 @@ test.describe('Auslieferung', () => {
   })
 
   test('das Diagramm verschiebt das Layout nicht', async ({ page }) => {
-    await openDemo(page)
+    await openRated(page)
     await page.goto('/analyse', { waitUntil: 'domcontentloaded' })
     await page.evaluate(() => document.fonts.ready)
 
@@ -188,7 +224,10 @@ test.describe("Grösse des Startpakets", () => {
 
   test(`das Hauptpaket bleibt unter ${BUDGET_KB} KB`, () => {
     const dir = ASSETS;
-    const entry = readdirSync(dir).find((f) => /^index-.*\.js$/.test(f));
+    // Das Hauptpaket ist das Skript, das `index.html` lädt. Mehrere Bausteine
+    // heissen `index-*`; der erste davon war nur zufällig der richtige.
+    const html = readFileSync(new URL("../index.html", dir), "utf8");
+    const entry = /<script type="module"[^>]* src="\/assets\/([^"]+\.js)"/.exec(html)?.[1];
     expect(entry, "kein gebautes Hauptpaket gefunden").toBeTruthy();
     const kb = statSync(new URL(entry!, dir)).size / 1024;
     expect(Math.round(kb), `${entry} ist ${Math.round(kb)} KB`).toBeLessThanOrEqual(BUDGET_KB);
