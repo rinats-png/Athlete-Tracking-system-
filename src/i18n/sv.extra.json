@@ -3134,6 +3134,7 @@
       "title": "Dimensioner",
       "sub": "Percentil mot referensen, med åldern på senaste mätningen.",
       "unmeasured": "Ännu inte mätt",
+      "pending": "KYDON mäter inte detta ännu",
       "noReference": "Värde finns, percentil kan inte beräknas",
       "reference": "Percentil mot referensen",
       "age_one": "Test för {{count}} dag sedan",

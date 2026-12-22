@@ -1077,6 +1077,7 @@
     "noDiscipline": "Without a chosen discipline there is no requirement to read the profile against. Choose one in your profile.",
     "tooFew": "As soon as one axis of your discipline is covered, this shows where the time belongs.",
     "unmeasured": "Not measured yet — the biggest unknown, not a finding:",
+    "pending": "KYDON has no measure for this yet:",
     "unweighted": "Metric axes without a requirement level, so not ranked:",
     "where": "The app says where the time belongs. What to do there is your call — with your coach.",
     "all": "Full ranking",

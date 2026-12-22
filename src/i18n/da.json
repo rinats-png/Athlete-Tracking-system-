@@ -1077,6 +1077,7 @@
     "noDiscipline": "Uden en valgt disciplin er der intet krav at læse profilen mod. Vælg en i din profil.",
     "tooFew": "Så snart én akse i din disciplin er dækket, viser dette, hvor tiden hører hjemme.",
     "unmeasured": "Ikke målt endnu — det største ubekendte, ikke et fund:",
+    "pending": "KYDON har endnu ingen måleværdi for dette:",
     "unweighted": "Metriske akser uden kravniveau, derfor ikke rangeret:",
     "where": "Appen siger, hvor tiden hører hjemme. Hvad du gør der, er din beslutning — sammen med din træner.",
     "all": "Fuld rangering",

@@ -3134,6 +3134,7 @@
       "title": "Dimensies",
       "sub": "Percentiel ten opzichte van de referentie, met de leeftijd van de laatste meting.",
       "unmeasured": "Nog niet gemeten",
+      "pending": "KYDON meet dit nog niet",
       "noReference": "Waarde aanwezig, percentiel niet te berekenen",
       "reference": "Percentiel ten opzichte van de referentie",
       "age_one": "Test {{count}} dag geleden",

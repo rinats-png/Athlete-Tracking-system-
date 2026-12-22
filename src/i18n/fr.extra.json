@@ -3134,6 +3134,7 @@
       "title": "Dimensions",
       "sub": "Centile par rapport à la référence, avec l'âge de la dernière mesure.",
       "unmeasured": "Pas encore mesuré",
+      "pending": "KYDON ne mesure pas encore cela",
       "noReference": "Valeur présente, centile non calculable",
       "reference": "Centile par rapport à la référence",
       "age_one": "Test il y a {{count}} jour",

@@ -50,6 +50,8 @@ export interface ProfileAxis {
   source:
     | { kind: 'dimension'; dimension: PerformanceDimension }
     | { kind: 'metric'; metricKey: string; direction: ScoringDirection }
+  /** Noch nicht messbar: die Achse steht im Profil, aber KYDON hat keinen Messwert dafür. */
+  pending?: boolean
 }
 
 const dimensionAxis = (
@@ -112,6 +114,8 @@ export const PROFILE_AXES: Record<string, ProfileAxis> = {
       en: 'Repeatability of maximal actions with incomplete recovery.',
     },
     source: { kind: 'metric', metricKey: 'fight_endurance_score', direction: 'higher_is_better' },
+    // Kein Test speichert diese Kennzahl. Die Achse gilt als «noch nicht messbar», bis ein belegter Wert angeschlossen ist.
+    pending: true,
   },
   fatigue_resistance: {
     id: 'fatigue_resistance',
@@ -130,6 +134,8 @@ export const PROFILE_AXES: Record<string, ProfileAxis> = {
       en: 'How close to threshold pace a race is held. Does not replace spiroergometry.',
     },
     source: { kind: 'metric', metricKey: 'run_economy_score', direction: 'higher_is_better' },
+    // Kein Test speichert diese Kennzahl. Die Achse gilt als «noch nicht messbar», bis ein belegter Wert angeschlossen ist.
+    pending: true,
   },
   durability: {
     id: 'durability',
@@ -187,6 +193,10 @@ export const GENERAL_AXIS_IDS: string[] = [...PERFORMANCE_DIMENSIONS]
 
 export function axisById(id: string): ProfileAxis | undefined {
   return PROFILE_AXES[id]
+}
+
+export function isPendingAxis(axisId: string): boolean {
+  return PROFILE_AXES[axisId]?.pending === true
 }
 
 /**

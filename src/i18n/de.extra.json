@@ -3134,6 +3134,7 @@
       "title": "Dimensionen",
       "sub": "Perzentil gegenüber der Referenz, mit Alter der letzten Messung.",
       "unmeasured": "Noch nicht gemessen",
+      "pending": "KYDON misst das noch nicht",
       "noReference": "Wert vorhanden, Perzentil nicht berechenbar",
       "reference": "Perzentil gegenüber der Referenz",
       "age_one": "Test vor {{count}} Tag",

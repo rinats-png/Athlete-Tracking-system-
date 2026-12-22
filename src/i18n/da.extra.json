@@ -3134,6 +3134,7 @@
       "title": "Dimensioner",
       "sub": "Percentil mod referencen, med alderen på seneste måling.",
       "unmeasured": "Endnu ikke målt",
+      "pending": "KYDON måler ikke dette endnu",
       "noReference": "Værdi findes, percentil kan ikke beregnes",
       "reference": "Percentil mod referencen",
       "age_one": "Test for {{count}} dag siden",

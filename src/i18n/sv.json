@@ -1077,6 +1077,7 @@
     "noDiscipline": "Utan vald disciplin finns inget krav att läsa profilen mot. Välj en i din profil.",
     "tooFew": "Så snart en axel i din disciplin är täckt visar detta var tiden hör hemma.",
     "unmeasured": "Inte mätt ännu — den största okända, inget fynd:",
+    "pending": "KYDON har ännu inget mätvärde för detta:",
     "unweighted": "Mätta axlar utan kravnivå, alltså inte rangordnade:",
     "where": "Appen säger var tiden hör hemma. Vad som ska göras där avgör du — med din tränare.",
     "all": "Hela rangordningen",
