@@ -3419,7 +3419,8 @@
     },
     "sessions": {
       "title": "Sessions",
-      "none": "With the chosen days and the available data, no session results."
+      "none": "With the chosen days and the available data, no session results.",
+      "noGap": "Your values do not currently show a gap. A comparison that is for orientation only is not enough for that."
     },
     "session": {
       "line": "{{day}} · {{intent}}",
@@ -3547,7 +3548,8 @@
     "adopt": {
       "button": "Adopt as block",
       "hint": "The block starts next Monday. After that you can change sessions; every change needs a reason.",
-      "toBlock": "To the active block"
+      "toBlock": "To the active block",
+      "pauses": "Your current plan will be paused. You will find it under “Paused plans” and can resume it there."
     },
     "openSession": "Open session: intent without a sourced dose"
   },
@@ -4135,8 +4137,8 @@
     "shareDetails": "Moves and sets: your coach sees when you move a session (day, time) and the sets you log per session",
     "detailsNote": "On by default together with “Completed”. Switching it off stops future reports and deletes what your coach could already see.",
     "detailsFailed": "The plan was accepted, but “Moves and sets” could not be switched off. Switch it off on the plan once you are back online.",
-    "emptyUnits_one": "{{count}} session would arrive empty because its rule does not apply to your profile. Add your sport and training years to your profile, or ask for a different plan.",
-    "emptyUnits_other": "{{count}} sessions would arrive empty because their rules do not apply to your profile. Add your sport and training years to your profile, or ask for a different plan."
+    "emptyUnits_one": "{{count}} session would arrive empty because its rule does not apply to you or has not been reviewed yet. Check your sport and training years in your profile, or ask for a different plan.",
+    "emptyUnits_other": "{{count}} sessions would arrive empty because their rules do not apply to you or have not been reviewed yet. Check your sport and training years in your profile, or ask for a different plan."
   },
   "assign": {
     "off": "Assign plan",
@@ -4174,7 +4176,8 @@
     "setsOf": "{{name}}: {{sets}}",
     "moves": "Moved sessions",
     "noMoves": "No moves.",
-    "moveLine": "{{from}} → {{to}}"
+    "moveLine": "{{from}} → {{to}}",
+    "ruleNote": "This plan contains rule-based sessions. They only arrive if the person’s profile has a sport and training years and the rule applies to them. Otherwise they cannot accept the plan."
   },
   "lib": {
     "save": "Save as template",

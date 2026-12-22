@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef } from 'react'
 import { pauseWorkout, resumeWorkout, startWorkout, touchWorkout, validPlannedMin, workoutElapsedS, type ActiveWorkout, type WorkoutKind } from '@/domain/activeWorkout'
 import { readActiveWorkout, useActiveWorkout, writeActiveWorkout } from '@/lib/activeWorkout'
 import { useWakeLock } from '@/lib/useWakeLock'
+import { useAppData } from '@/lib/store/AppDataProvider'
 import { useTicker } from './useTicker'
 
 /**
@@ -24,20 +25,24 @@ export function useWorkoutSession(input: { kind: WorkoutKind; title: string; pat
   // `unit`: Kennung der Einheit, wo eine Adresse mehrere trägt (freies Training).
   // Ein Zwischenstand einer anderen Einheit ist dann ein Konflikt, nicht «meiner».
   const { path, unit, parentPath } = input
+  // Trainer: derselbe Plan bei zwei Athleten hat dieselbe Adresse — die Einheit gehört nur einem.
+  const { activeAthleteId: athleteId, athletes } = useAppData()
+  // Eine Kennung, die es nicht mehr gibt (Abgleich), sperrt die Einheit nicht aus.
+  const sameAthlete = useCallback((w: ActiveWorkout) => w.athleteId == null || w.athleteId === athleteId || !athletes.some((a) => a.id === w.athleteId), [athleteId, athletes])
   const owns = useCallback((w: ActiveWorkout) => {
-    if (path == null || w.path !== path) return false
+    if (path == null || w.path !== path || !sameAthlete(w)) return false
     const other = (w.data as { session?: { id?: unknown } } | null)?.session?.id
     return unit == null || other == null || other === unit
-  }, [path, unit])
+  }, [path, unit, sameAthlete])
   const mine = active && owns(active) ? active : null
   // Lauf oder Uhr aus der laufenden Plan-Einheit (`parentPath`): kein Konflikt, sie ruht darunter.
-  const isParent = (w: ActiveWorkout) => parentPath != null && w.kind === 'plan' && w.path === parentPath
+  const isParent = (w: ActiveWorkout) => parentPath != null && w.kind === 'plan' && w.path === parentPath && sameAthlete(w)
   const conflict = active != null && mine == null && !isParent(active)
   // Die eigene Einheit ruht unter Lauf oder Uhr.
   const parked = mine == null && active?.parent && owns(active.parent) ? active.parent : null
   const begin = (data: unknown): ActiveWorkout | null => {
     if (input.path == null) return null
-    const fresh = startWorkout({ kind: input.kind, title: input.title, path: input.path, now: Date.now(), data, plannedMin: input.plannedMin })
+    const fresh = startWorkout({ kind: input.kind, title: input.title, path: input.path, now: Date.now(), data, plannedMin: input.plannedMin, athleteId })
     const cur = readActiveWorkout()
     // Eine schon ruhende Einheit bleibt ruhen, auch wenn die darüber ersetzt wird: sonst gingen ihre Sätze verloren.
     const parent = cur && (isParent(cur) ? cur : (cur.parent ?? null))
@@ -52,16 +57,16 @@ export function useWorkoutSession(input: { kind: WorkoutKind; title: string; pat
     if (started.current || input.path == null || input.autoStart === false) return
     started.current = true
     if (readActiveWorkout()) return
-    writeActiveWorkout(startWorkout({ kind: input.kind, title: input.title, path: input.path, now: Date.now(), data: input.data, plannedMin: input.plannedMin }))
-  }, [input.kind, input.title, input.path, input.data, input.autoStart, input.plannedMin])
+    writeActiveWorkout(startWorkout({ kind: input.kind, title: input.title, path: input.path, now: Date.now(), data: input.data, plannedMin: input.plannedMin, athleteId }))
+  }, [input.kind, input.title, input.path, input.data, input.autoStart, input.plannedMin, athleteId])
 
   // Geplante Dauer nachtragen (Zwischenstand von vorher oder Plan erst später geladen) — keine Aktivität.
   const plannedMin = validPlannedMin(input.plannedMin) ? input.plannedMin : undefined
   useEffect(() => {
     if (plannedMin == null || input.path == null) return
     const cur = readActiveWorkout()
-    if (cur && cur.path === input.path && cur.plannedMin !== plannedMin) writeActiveWorkout({ ...cur, plannedMin })
-  }, [plannedMin, input.path])
+    if (cur && cur.path === input.path && sameAthlete(cur) && cur.plannedMin !== plannedMin) writeActiveWorkout({ ...cur, plannedMin })
+  }, [plannedMin, input.path, sameAthlete])
 
   const running = mine != null && mine.pausedAt == null
   useWakeLock(running)

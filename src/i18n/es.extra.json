@@ -3419,7 +3419,8 @@
     },
     "sessions": {
       "title": "Sesiones",
-      "none": "Con los días elegidos y los datos disponibles no resulta ninguna sesión."
+      "none": "Con los días elegidos y los datos disponibles no resulta ninguna sesión.",
+      "noGap": "Tus valores no muestran ahora ninguna carencia. Una comparación que solo sirve de orientación no basta para ello."
     },
     "session": {
       "line": "{{day}} · {{intent}}",
@@ -3547,7 +3548,8 @@
     "adopt": {
       "button": "Adoptar como bloque",
       "hint": "El bloque empieza el próximo lunes. Después puedes cambiar sesiones; cada cambio necesita un motivo.",
-      "toBlock": "Al bloque activo"
+      "toBlock": "Al bloque activo",
+      "pauses": "Tu plan actual quedará en pausa. Lo encontrarás en «Planes en pausa» y podrás reanudarlo allí."
     },
     "openSession": "Sesión abierta: intención sin dosis documentada"
   },
@@ -4135,8 +4137,8 @@
     "shareDetails": "Cambios y series: tu entrenador ve cuándo mueves una sesión (día, hora) y las series que registras",
     "detailsNote": "Activado por defecto junto con «Hecho». Desactivarlo detiene los envíos futuros y borra lo que tu entrenador ya veía.",
     "detailsFailed": "El plan se ha aceptado, pero «Cambios y series» no se pudo desactivar. Desactívalo en el plan en cuanto vuelvas a tener conexión.",
-    "emptyUnits_one": "{{count}} sesión llegaría vacía porque su regla no se aplica a tu perfil. Añade tu deporte y tus años de entrenamiento en el perfil o pide otro plan.",
-    "emptyUnits_other": "{{count}} sesiones llegarían vacías porque sus reglas no se aplican a tu perfil. Añade tu deporte y tus años de entrenamiento en el perfil o pide otro plan."
+    "emptyUnits_one": "{{count}} sesión llegaría vacía porque su regla no se aplica a ti o aún no está revisada. Comprueba tu deporte y tus años de entrenamiento en el perfil o pide otro plan.",
+    "emptyUnits_other": "{{count}} sesiones llegarían vacías porque sus reglas no se aplican a ti o aún no están revisadas. Comprueba tu deporte y tus años de entrenamiento en el perfil o pide otro plan."
   },
   "assign": {
     "off": "Asignar plan",
@@ -4174,7 +4176,8 @@
     "setsOf": "{{name}}: {{sets}}",
     "moves": "Sesiones movidas",
     "noMoves": "Sin cambios.",
-    "moveLine": "{{from}} → {{to}}"
+    "moveLine": "{{from}} → {{to}}",
+    "ruleNote": "Este plan contiene sesiones basadas en reglas. Solo llegan si el perfil de la persona indica deporte y años de entrenamiento y la regla se le aplica. Si no, no puede aceptar el plan."
   },
   "lib": {
     "save": "Guardar como plantilla",

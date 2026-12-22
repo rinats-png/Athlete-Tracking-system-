@@ -3419,7 +3419,8 @@
     },
     "sessions": {
       "title": "Pass",
-      "none": "Med de valda dagarna och tillgängliga data blir det inget pass."
+      "none": "Med de valda dagarna och tillgängliga data blir det inget pass.",
+      "noGap": "Dina värden visar för närvarande ingen brist. En jämförelse som bara är vägledande räcker inte för det."
     },
     "session": {
       "line": "{{day}} · {{intent}}",
@@ -3547,7 +3548,8 @@
     "adopt": {
       "button": "Ta över som block",
       "hint": "Blocket börjar nästa måndag. Därefter kan du ändra pass; varje ändring kräver en anledning.",
-      "toBlock": "Till aktivt block"
+      "toBlock": "Till aktivt block",
+      "pauses": "Din pågående plan pausas. Du hittar den under ”Pausade planer” och kan återuppta den där."
     },
     "openSession": "Öppet pass: avsikt utan belagd dos"
   },
@@ -4135,8 +4137,8 @@
     "shareDetails": "Flyttar och set: tränaren ser när du flyttar ett pass (dag, tid) och de set du loggar per pass",
     "detailsNote": "På som standard tillsammans med ”Klart”. Stänger du av det stoppas framtida rapporter och det tränaren redan kunde se raderas.",
     "detailsFailed": "Planen är accepterad, men ”Flyttar och set” gick inte att stänga av. Stäng av det vid planen när du är uppkopplad igen.",
-    "emptyUnits_one": "{{count}} pass skulle komma fram tomt eftersom regeln inte gäller för din profil. Ange din idrott och dina träningsår i profilen eller be om en annan plan.",
-    "emptyUnits_other": "{{count}} pass skulle komma fram tomma eftersom reglerna inte gäller för din profil. Ange din idrott och dina träningsår i profilen eller be om en annan plan."
+    "emptyUnits_one": "{{count}} pass skulle komma fram tomt eftersom regeln inte gäller för dig eller inte är granskad än. Kontrollera din idrott och dina träningsår i profilen eller be om en annan plan.",
+    "emptyUnits_other": "{{count}} pass skulle komma fram tomma eftersom reglerna inte gäller för dig eller inte är granskade än. Kontrollera din idrott och dina träningsår i profilen eller be om en annan plan."
   },
   "assign": {
     "off": "Tilldela plan",
@@ -4174,7 +4176,8 @@
     "setsOf": "{{name}}: {{sets}}",
     "moves": "Flyttade pass",
     "noMoves": "Inga flyttar.",
-    "moveLine": "{{from}} → {{to}}"
+    "moveLine": "{{from}} → {{to}}",
+    "ruleNote": "Planen innehåller regelbaserade pass. De kommer bara fram om personens profil har idrott och träningsår och regeln gäller. Annars kan personen inte acceptera planen."
   },
   "lib": {
     "save": "Spara som mall",

@@ -122,6 +122,7 @@ export function AssignScreen() {
               ) : (
                 <>
                   <ReviewMark state={review} testId="assign-unreviewed" />
+                  {block.sessions.some((x) => x.kind === 'rule' && !x.removed) && <p className="text-[12px] text-ink-secondary" data-testid="assign-rule-note">{t('assign.ruleNote')}</p>}
                   {losses.length > 0 ? <PlanLossNote losses={losses} testId="assign-loss" /> : <PlanSuspectNote plan={outgoing} testId="assign-suspect" />}
                   <label className="block text-[13px]"><span className="label-tag">{t('own.name')}</span><input value={name} maxLength={60} onChange={(e) => setName(e.target.value)} data-testid="assign-name" className="mt-1.5 block min-h-11 w-full rounded-md border border-line bg-surface px-3 text-[16px]" /></label>
                   <div role="radiogroup" aria-label={t('assign.athlete')} data-testid="assign-athletes">

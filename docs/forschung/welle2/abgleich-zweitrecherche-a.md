@@ -4,7 +4,7 @@ Stand 22.12.2026. KI-Lesung, keine menschliche Fachprüfung, nichts freigegeben,
 
 35 Tests: alle 27 Zeilen «Protokoll weicht ab» und 8 Schwerpunkte aus der Liste ohne Quelle.
 
-**Ergebnis:** Zwei Tests werden durch das Paket zusätzlich auswertbar, beide nur als eigene Variante und als Orientierung: `illinois_agility` und `ruffier_dickson_test`. Beim Ringertest kommen nur Zahlen zu einer vorhandenen Variante hinzu. HYROX ist gesperrt, bis der Betreiber über die Ranglistendaten entschieden hat.
+**Ergebnis:** Kein Test wird durch das Paket sicher zusätzlich auswertbar. `illinois_agility` und `ruffier_dickson_test` haben je eine freie Quelle für eine eigene Variante, aber alle Gruppen liegen unter 30 Personen. Beide sind zurückgestellt, bis der Betreiber über so kleine Gruppen entscheidet. Beim Ringertest kommen nur Zahlen zu einer vorhandenen Variante hinzu. HYROX ist gesperrt, bis der Betreiber über die Ranglistendaten entschieden hat.
 
 Die drei Protokollfehler (Sprint-Drag-Carry, Wenden, fliegende 20 m) sind bestätigt: `protokollfehler-vorschlag.json`.
 
@@ -12,7 +12,7 @@ Die drei Protokollfehler (Sprint-Drag-Carry, Wenden, fliegende 20 m) sind bestä
 |---|---|---|---|---|---|---|---|
 | `clean_and_jerk_1rm` | variante_moeglich | gleiche quelle | variante | zwei | nein | Gillen ZM. Percentile rankings and normalization of performance for International Weightlifting Federation World Championships competitors. Int J Strength Cond 2024;4(1) 10.47206/ijsc.v4i1.252 | CC BY 4.0 |
 | `snatch_1rm` | variante_moeglich | gleiche quelle | variante | zwei | nein | Gillen ZM. Percentile rankings and normalization of performance for International Weightlifting Federation World Championships competitors. Int J Strength Cond 2024;4(1) 10.47206/ijsc.v4i1.252 | CC BY 4.0 |
-| `illinois_agility` | variante_moeglich | neue quelle | variante | zwei | neue Auswertung möglich | Andrašić S, Gušić M, Stanković M, et al. Speed, change of direction speed and reactive agility in adolescent soccer players: age related differences. Int J Environ Res Public Health 2021;18:5883 10.3390/ijerph18115883 | CC BY 4.0 (Lizenztext im Artikel) |
+| `illinois_agility` | variante_moeglich | neue quelle | variante | zwei | zurückgestellt (unter 30 je Gruppe) | Andrašić S, Gušić M, Stanković M, et al. Speed, change of direction speed and reactive agility in adolescent soccer players: age related differences. Int J Environ Res Public Health 2021;18:5883 10.3390/ijerph18115883 | CC BY 4.0 (Lizenztext im Artikel) |
 | `repeated_jump_15s` | protokoll_abweichend | neue quelle | quelle ungeprueft | kurzfassung | nein | Comparison between player specialization, anthropometric and jumping ability in top-level volleyball players. Med Sport 2008;61(1):24-43 – | ungeklärt: Datei im Hochschularchiv nicht öffentlich |
 | `peak_power_5s` | protokoll_abweichend | gleiche quelle | nur verweis | kurzfassung | nein | The Record Power Profile of Male Professional Cyclists, Int J Sports Physiol Perform 2022 10.1123/ijspp.2021-0263 | ungeklärt (Verlag) |
 | `hyrox_simulation` | variante_moeglich | neue quelle | variante | Drittentscheid | gesperrt | Shi u. a. 2026, Structural screening and event-aware analysis of official HYROX split data, BMC Sports Sci Med Rehabil 10.1186/s13102-026-02187-6 | CC BY 4.0 |
@@ -33,7 +33,7 @@ Die drei Protokollfehler (Sprint-Drag-Carry, Wenden, fliegende 20 m) sind bestä
 | `modified_push_up_test` | variante_moeglich | gleiche quelle | variante | zwei | nein | UKK-Institut: Testi: Muunneltu punnerrus (Testanleitung, Stand 7.1.2025) – | geschützt: alle Rechte vorbehalten |
 | `isometric_adduction_single_leg` | protokoll_abweichend | neue quelle | nur verweis | kurzfassung | nein | Normative values of hip strength in adult male association football players, J Sci Med Sport 10.1016/j.jsams.2009.05.001 | ungeklärt (Verlag) |
 | `hr_recovery_60s` | variante_moeglich | gleiche quelle | nur verweis | kurzfassung | nein | Heart rate response and recovery in cycle exercise testing, Eur J Prev Cardiol 10.1093/eurjpc/zwae308 | ungeklärt (nicht frei) |
-| `ruffier_dickson_test` | protokoll_abweichend | neue quelle | variante | zwei | neue Auswertung möglich | A 3-minute test of cardiorespiratory fitness for use in primary care clinics, PLoS One 2018 10.1371/journal.pone.0201598 | CC BY 4.0 |
+| `ruffier_dickson_test` | protokoll_abweichend | neue quelle | variante | zwei | zurückgestellt (unter 30 je Gruppe) | A 3-minute test of cardiorespiratory fitness for use in primary care clinics, PLoS One 2018 10.1371/journal.pone.0201598 | CC BY 4.0 |
 | `drop_jump_rsi` | protokoll_abweichend | neue quelle | quelle ungeprueft | kurzfassung | nein | Reliability of the reactive strength index and time to stabilization during depth jumps. J Strength Cond Res 2008;22(5):1677-1682 10.1519/JSC.0b013e318182034b | ungeklärt: keine freie Lizenz, Zugang geschlossen |
 | `bosco_jump_60s` | quelle_ungeprueft | neue quelle | nur verweis | Drittentscheid | nein | Kirkendall DT, Street GM. Mechanical jumping power in athletes. Br J Sports Med 1986;20(4):163-164 10.1136/bjsm.20.4.163 | ungeklärt: kein Lizenztext auf den Artikelseiten, PMC nennt nur «courtesy of BMJ Publishing Group» |
 | `shuttle_4x10m` | variante_moeglich | gleiche quelle | variante | zwei | nein | Percentiles and principal component analysis of physical fitness from a big sample of children and adolescents aged 6-18 years: the DAFIS project. Front Psychol 2021;12:627834 10.3389/fpsyg.2021.627834 | CC BY 4.0 |
@@ -216,7 +216,7 @@ Die drei Protokollfehler (Sprint-Drag-Carry, Wenden, fliegende 20 m) sind bestä
 
 - `clean_and_jerk_1rm`: Neuberechnung liegt bei der anderen Sitzung; hier nur Abgleich.
 - `snatch_1rm`: Neuberechnung liegt bei der anderen Sitzung; hier nur Abgleich.
-- `illinois_agility`: Gruppengrössen: Aus Mittel und SD nachgerechnet treffen die Tabellen-n die gedruckten F-Werte für Illinois und beide Richtungswechseltests auf zwei Nachkommastellen, die Text-n nicht. Das spricht für die Tabellen, ist wegen der Rundung aber kein Beweis.
+- `illinois_agility`: Gruppengrössen widersprechen sich: Tabellen U15 = 25 und U17 = 27, Abstract und Methodenteil umgekehrt. Zweimal nachgerechnet: Mit den Tabellen-n treffen drei gedruckte F-Werte genau, wegen der Rundung von Mittel und SD sind aber beide Angaben möglich. Nicht auflösbar ohne die Autoren.
 - `illinois_agility`: Zeitmessgerät und Pause beim Illinois-Lauf sind nicht angegeben; Handzeit und Lichtschranke daher nicht unterscheidbar.
 - `illinois_agility`: Freiheitsgrade in Tabelle 2 (1, 144) passen nicht zu drei Gruppen mit 75 Personen.
 - `illinois_agility`: Dieselbe Tabelle enthält 5-, 10- und 20-m-Zeiten (Start 0,5 m hinter der Schranke, bester aus 2): für die Sprinttests gesondert prüfen.

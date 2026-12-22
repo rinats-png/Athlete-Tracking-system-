@@ -3419,7 +3419,8 @@
     },
     "sessions": {
       "title": "Sessioner",
-      "none": "Med de valgte dage og de tilgængelige data bliver der ingen session."
+      "none": "Med de valgte dage og de tilgængelige data bliver der ingen session.",
+      "noGap": "Dine værdier viser lige nu ingen mangel. En sammenligning, der kun er til orientering, er ikke nok til det."
     },
     "session": {
       "line": "{{day}} · {{intent}}",
@@ -3547,7 +3548,8 @@
     "adopt": {
       "button": "Tag i brug som blok",
       "hint": "Blokken starter næste mandag. Derefter kan du ændre sessioner; hver ændring kræver en begrundelse.",
-      "toBlock": "Til aktiv blok"
+      "toBlock": "Til aktiv blok",
+      "pauses": "Din igangværende plan sættes på pause. Du finder den under »Planer på pause« og kan fortsætte den der."
     },
     "openSession": "Åben session: hensigt uden belagt dosis"
   },
@@ -4135,8 +4137,8 @@
     "shareDetails": "Flytninger og sæt: din træner ser, når du flytter en træning (dag, klokkeslæt), og de sæt, du registrerer",
     "detailsNote": "Som standard slået til sammen med “Gennemført”. Slår du det fra, stopper fremtidige meldinger, og det, træneren allerede kunne se, slettes.",
     "detailsFailed": "Planen er accepteret, men “Flytninger og sæt” kunne ikke slås fra. Slå det fra ved planen, når du er online igen.",
-    "emptyUnits_one": "{{count}} pas ville ankomme tomt, fordi reglen ikke gælder for din profil. Angiv din sportsgren og dine træningsår i profilen, eller bed om en anden plan.",
-    "emptyUnits_other": "{{count}} pas ville ankomme tomme, fordi reglerne ikke gælder for din profil. Angiv din sportsgren og dine træningsår i profilen, eller bed om en anden plan."
+    "emptyUnits_one": "{{count}} pas ville ankomme tomt, fordi reglen ikke gælder for dig eller ikke er kontrolleret endnu. Tjek din sportsgren og dine træningsår i profilen, eller bed om en anden plan.",
+    "emptyUnits_other": "{{count}} pas ville ankomme tomme, fordi reglerne ikke gælder for dig eller ikke er kontrolleret endnu. Tjek din sportsgren og dine træningsår i profilen, eller bed om en anden plan."
   },
   "assign": {
     "off": "Tildel plan",
@@ -4174,7 +4176,8 @@
     "setsOf": "{{name}}: {{sets}}",
     "moves": "Flyttede træninger",
     "noMoves": "Ingen flytninger.",
-    "moveLine": "{{from}} → {{to}}"
+    "moveLine": "{{from}} → {{to}}",
+    "ruleNote": "Planen indeholder regelbaserede pas. De ankommer kun, hvis personens profil har sportsgren og træningsår, og reglen gælder. Ellers kan personen ikke acceptere planen."
   },
   "lib": {
     "save": "Gem som skabelon",

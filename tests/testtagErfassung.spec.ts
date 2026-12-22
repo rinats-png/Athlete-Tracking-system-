@@ -148,3 +148,14 @@ test.describe('Testtag: Erfassen', () => {
     await expect(field(page)).toBeFocused()
   })
 })
+
+test('Testtag und Gruppentest teilen auch das Messverfahren', async ({ page }) => {
+  await open(page)
+  await page.getByRole('button', { name: 'An dieser Station erfassen' }).nth(1).click()
+  await card(page).getByText('Messmethode').first().click()
+  const method = card(page).getByRole('combobox', { name: 'Messmethode' })
+  const value = await method.locator('option').nth(1).getAttribute('value')
+  await method.selectOption(value!)
+  await page.goto(`/trainer/gruppentest?test=countermovement_jump&tag=${TODAY}&testtag=d1`, { waitUntil: 'domcontentloaded' })
+  await expect(page.getByRole('combobox', { name: 'Messmethode' })).toHaveValue(value!)
+})

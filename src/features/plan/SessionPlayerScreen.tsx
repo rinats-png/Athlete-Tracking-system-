@@ -18,11 +18,12 @@ import { ReviewMark, useReviewState } from '@/features/plan/ReviewMark'
 import { blockText, diaryKindOf, sessionName, sessionSource } from '@/features/plan/planText'
 import { trainingPlanMode } from '@/features/plan/PlanPreviewScreen'
 import { cn } from '@/lib/utils'
-import type { StoredPlannedSession } from '@/lib/store/localStore'
+import type { StoredPlannedSession, StoredTrainingBlock } from '@/lib/store/localStore'
 import { SetLogger, type SetLoggerState, type Swap } from '@/features/plan/SetLogger'
 import { useWorkoutSession } from '@/features/workout/useWorkoutSession'
 import { WorkoutConflict } from '@/features/workout/WorkoutConflict'
-import { measuredMinutes, validMinutes } from '@/domain/activeWorkout'
+import { measuredMinutes, validMinutes, type ActiveWorkout } from '@/domain/activeWorkout'
+import { useActiveWorkout } from '@/lib/activeWorkout'
 import { formatClock } from '@/domain/workoutClock'
 import { mergeHr, parseHrSummary, parseIntervalTimer } from '@/domain/workoutResume'
 import { summarizeSession } from '@/domain/workoutSummary'
@@ -94,15 +95,35 @@ function targetOf(session: StoredPlannedSession): { min: number; max: number } |
 
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.max(0, Math.ceil(s % 60)) % 60).padStart(2, '0')}`
 
+/** Je Athlet neu aufgebaut: abgehakte Sätze im Bildschirm gehen nie zum nächsten mit. */
+function heldBlock(blocks: StoredTrainingBlock[], active: StoredTrainingBlock | null, unit: ActiveWorkout | null, s: string | null, d: string | null) {
+  if (!unit || !s || !d || unit.path !== `/plan/heute?s=${encodeURIComponent(s)}&d=${d}`) return null
+  if (active && findOpenOccurrence(active, s, d)) return null
+  for (const b of blocks) {
+    if (b.status !== 'paused') continue
+    const held = { ...b, status: 'active' as const }
+    if (findOpenOccurrence(held, s, d)) return held
+  }
+  return null
+}
+
 export function SessionPlayerScreen() {
+  const { activeAthleteId } = useAppData()
+  return <SessionPlayer key={activeAthleteId} />
+}
+
+function SessionPlayer() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const { data, trainingBlocks, completePlannedSession, workouts } = useAppData()
   const locale = useLocale()
-  const block = trainingBlocks.find((b) => b.status === 'active') ?? null
+  const activeBlock = trainingBlocks.find((b) => b.status === 'active') ?? null
   const today = localDay()
   // Gewählt über die Startauswahl oder den Kalender: auch eine Einheit eines anderen Tages.
   const [params, setParams] = useSearchParams()
+  // Läuft die verlangte Einheit noch, während ihr Plan schon abgelöst ist (neuer Block übernommen), wird sie dort beendet.
+  const heldUnit = useActiveWorkout()
+  const block = heldBlock(trainingBlocks, activeBlock, heldUnit?.parent ?? heldUnit, params.get('s'), params.get('d')) ?? activeBlock
   const wanted = block && params.get('s') && params.get('d') ? findOpenOccurrence(block, params.get('s') as string, params.get('d') as string) : null
   const keyOf = (o: { session: StoredPlannedSession; planned: string }) => `${o.session.id}|${o.planned}`
   // Kennung des Satz-Logs: in der Rotation wandert das Datum, die Einheit bleibt dieselbe.
@@ -134,7 +155,13 @@ export function SessionPlayerScreen() {
   const elsewhere = auto && (plan?.target === 'run' || plan?.target === 'clock')
   // Geplante Dauer: über drei Stunden verschiebt sie das automatische Sichern (domain/activeWorkout.ts).
   const run = useWorkoutSession({ kind: 'plan', title: session ? sessionName(session, t) : '', path, autoStart: !elsewhere, plannedMin: session?.plannedDurationMin ?? null })
-  const saved = (run.workout ?? run.parked)?.data as { logger?: SetLoggerState; sets?: SetLogEntry[]; finish?: unknown; timer?: unknown; hr?: unknown } | null
+  const saved = (run.workout ?? run.parked)?.data as { logger?: SetLoggerState; sets?: SetLogEntry[]; finish?: unknown; timer?: unknown; hr?: unknown; units?: Record<string, { logger: SetLoggerState | null; finish: FinishDraft }> } | null
+  // Stand der anderen Einheiten aus dem Zwischenstand (Neuladen); die gezeigte Einheit steht in `saved.logger`.
+  const unitsRestored = useRef(false)
+  if (!unitsRestored.current && occurrence && saved) {
+    unitsRestored.current = true
+    for (const [k, v] of Object.entries(saved.units ?? {})) if (k !== unitKey(occurrence)) units.current.set(k, { logger: v.logger, finish: finishDraftOf(v.finish) ?? EMPTY_FINISH })
+  }
   const kept = occurrence ? units.current.get(unitKey(occurrence)) : undefined
   const initial = kept ? kept.logger : (saved?.logger ?? null)
   /**
@@ -303,7 +330,7 @@ export function SessionPlayerScreen() {
     const next = units.current.get(unitKey(o))
     const finish = next?.finish ?? EMPTY_FINISH
     loggerNow.current = next?.logger ?? null
-    run.retarget({ path: `/plan/heute?s=${encodeURIComponent(o.session.id)}&d=${o.planned}`, title: sessionName(o.session, t), plannedMin: o.session.plannedDurationMin, data: next ? { logger: next.logger, finish } : null })
+    run.retarget({ path: `/plan/heute?s=${encodeURIComponent(o.session.id)}&d=${o.planned}`, title: sessionName(o.session, t), plannedMin: o.session.plannedDurationMin, data: { ...(next ? { logger: next.logger, finish } : {}), units: Object.fromEntries(units.current) } })
     setPickedKey(keyOf(o))
     setParams({ s: o.session.id, d: o.planned }, { replace: true })
     // Alles, was nur für die bisherige Einheit galt.

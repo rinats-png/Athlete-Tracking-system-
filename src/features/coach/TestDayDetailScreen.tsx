@@ -22,7 +22,7 @@ import { StationResults } from './StationResults'
 import { StationProgress } from './StationProgress'
 import { StationEntryCard } from './StationEntryCard'
 import { useStationSave } from './useStationSave'
-import { writeDraftEntry } from './groupDraft'
+import { readMeta, writeDraftEntry, writeMeta, type DraftMeta } from './groupDraft'
 import { consentStatus } from '@/domain/consent'
 import { LimitNotice } from '@/features/billing/CoachPlanPanel'
 import { useSportName } from './RosterFilter'
@@ -95,9 +95,8 @@ export function TestDayDetailScreen() {
   const nameOf = useAthleteNames()
   const [chosenStation, setStation] = useState<string | null>(null)
   const [chosenPerson, setPerson] = useState<string | null>(null)
-  /** Messverfahren gilt je Station; ohne Wahl bleibt es unbekannt. */
-  const [methods, setMethods] = useState<Record<string, string | null>>({})
-  const [variants, setVariants] = useState<Record<string, Record<string, number | null>>>({})
+  /** Messverfahren und Variante gelten je Station und Tag — dieselben wie im Gruppentest; ohne Wahl unbekannt. */
+  const [metas, setMetas] = useState<Record<string, DraftMeta>>({})
   const [saved, setSaved] = useState('')
   const navigate = useNavigate()
   const { switchAthlete } = useAppData()
@@ -136,6 +135,11 @@ export function TestDayDetailScreen() {
   // Ohne Wahl die erste offene Person, die gemessen werden darf; Gesperrte nur, wenn sonst niemand offen ist.
   const person = openPeople.find((a) => a.id === chosenPerson) ?? openPeople.find((a) => !stationSave.blocked(a)) ?? openPeople[0] ?? null
   const draftKey = `${current?.slug}|${day.plannedOn}`
+  const meta = metas[draftKey] ?? readMeta(draftKey)
+  const setMeta = (next: DraftMeta) => {
+    writeMeta(draftKey, next)
+    setMetas((all) => ({ ...all, [draftKey]: next }))
+  }
   /** Die nächste offene, nicht gesperrte Person nach der jetzigen. */
   const nextAfter = (athleteId: string) => {
     const at = openPeople.findIndex((a) => a.id === athleteId)
@@ -153,7 +157,7 @@ export function TestDayDetailScreen() {
 
   const saveValue = (value: number) => {
     if (!test || !person) return
-    const written = stationSave.save([person], test, day.plannedOn, { [person.id]: value }, day, methods[test.slug] ?? null, variants[test.slug])
+    const written = stationSave.save([person], test, day.plannedOn, { [person.id]: value }, day, meta.method, meta.variant)
     if (written === 0) return
     writeDraftEntry(draftKey, person.id, null)
     setSaved(t('testDay.savedFor', { name: nameOf(person.id) }))
@@ -211,10 +215,10 @@ export function TestDayDetailScreen() {
                   switchAthlete(person.id)
                   navigate('/profil')
                 }}
-                method={methods[current.slug] ?? null}
-                onMethod={(m) => setMethods((all) => ({ ...all, [current.slug]: m }))}
-                variant={variants[current.slug] ?? {}}
-                onVariant={(key, v) => setVariants((all) => ({ ...all, [current.slug]: { ...all[current.slug], [key]: v } }))}
+                method={meta.method}
+                onMethod={(m) => setMeta({ ...meta, method: m })}
+                variant={meta.variant}
+                onVariant={(key, v) => setMeta({ ...meta, variant: { ...meta.variant, [key]: v } })}
                 onSave={saveValue}
                 onAbsent={person.results.some((r) => day.testSlugs.includes(r.testSlug) && r.performedAt.slice(0, 10) === day.plannedOn) ? undefined : () => {
                   setPerson(nextAfter(person.id))
