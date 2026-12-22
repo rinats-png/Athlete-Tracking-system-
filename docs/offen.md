@@ -14,7 +14,7 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Was | Wartet auf |
 |---|---|
 | Abgleich mit der Zweitrecherche fertig: Gruppe A/C/D 35 Tests, Gruppe B 96 von 96 (`docs/forschung/welle2/abgleich-zweitrecherche-*.md`). Zusätzlich möglich nur 2 Tests als eigene Variante zur Orientierung (Illinois, Ruffier-Dickson; Illinois wegen kleiner Gruppen nochmals strittig). Nichts davon eingebaut. Drei Protokollfehler bestätigt | Einbau: Sitzung Referenzen |
-| Referenzdatenbank ([Übersicht](forschung/referenzdb/README.md)): 704 Kraftdreikampf-Gruppen doppelt gerechnet und unabhängig nachgerechnet (KI, keine Fachprüfung), noch nicht in der App. Rohdaten nur in flüchtigen Cloud-Containern, per `scripts/referenzdb/laden.py` neu ladbar, läuft monatlich mit. Dauerhafter privater Ablageort? | Einbau: Sitzung Referenzen; Ablageort: Betreiber |
+| Referenzdatenbank ([Übersicht](forschung/referenzdb/README.md)): 704 Kraftdreikampf-Gruppen doppelt gerechnet und unabhängig nachgerechnet (KI, keine Fachprüfung), 352 davon als Wettkampffeld in der App (die andere Hälfte sind dieselben Personen in der zweiten Kennzahl). Rohdaten nur in flüchtigen Cloud-Containern, per `scripts/referenzdb/laden.py` neu ladbar, läuft monatlich mit. Dauerhafter privater Ablageort? | Einbau: Sitzung Referenzen; Ablageort: Betreiber |
 | Sprintdaten Olympiatoppen: Das Archiv nennt CC0, der Artikel sagt, die Daten gehörten dem Verband und seien nicht weiterzugeben. Werte zurückgehalten, im aktuellen Stand gelöscht. In der öffentlichen Historie eines Arbeitszweigs stehen noch zusammengefasste Sprintwerte und zwei Personenkennungen aus Forschungsdaten (ohne Namen). Entfernen ginge nur durch Umschreiben der Historie oder Löschen des Zweigs | Betreiber |
 | Kraftdreikampf (OpenPowerlifting): Das Projekt gibt die Daten gemeinfrei, sammelt sie aber von Verbänden, deren Rechte nicht geprüft sind. Betrifft auch die schon eingebauten Werte aus van den Hoek 2024 | rechtliche Prüfung |
 | Vergleichswerte aus offiziellen Ranglisten (HYROX, Schwimmen Born 2022) nutzen, wenn nur der Artikel frei lizenziert ist? Die Schwimmwerte sind bis dahin gesperrt, HYROX ist nicht eingebaut; bei einem Ja kämen 6 Schwimmtests als Orientierung dazu | Betreiber, rechtliche Prüfung |
@@ -64,7 +64,6 @@ Ergebnis in `docs/forschung/referenzdb/GEGENPRUEFUNG.md` (KI-Prüfung, keine Fre
 | Sprintwerte mit ungeklärten Rechten stehen noch in der Historie von `cloud/r-daten-leistung` (Commit `49ebd65`). Vor einem Merge klären, wie sie draussen bleiben | Entscheidung des Nutzers |
 | Schwimmen und HYROX: Artikel frei, Ausgangsdaten aus Ranglisten mit ungeklärten Bedingungen. Beide Fälle gleich entscheiden | Entscheidung des Nutzers |
 | Gruppen mit 20 bis 29 Personen (Illinois, Ruffier-Dickson, drei wartende Kampfsportdateien): zeigen oder nicht? | Entscheidung des Nutzers |
-| Kraftdreikampf ist nachgerechnet und haltbar; vor der Anzeige muss die App Wettkampf, Ausrüstungsklasse und Dopingwertung abfragen | Sitzung Referenzen |
 
 ## Stand 22.12. — Abgleich der Zweitrecherche, Arbeitspaket A (Zweig `cloud/s-wissenschaft-ad`)
 

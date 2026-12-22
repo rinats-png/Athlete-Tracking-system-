@@ -1,6 +1,7 @@
 # Einbauplan für Zulieferungen der Referenzdatenbank
 
-Stand 22.12.2026, Entwurf der Referenzsitzung. **Noch nichts davon ist eingebaut.** Der Plan sagt den liefernden Sitzungen, was ein
+Stand 22.12.2026, Entwurf der Referenzsitzung. **Eingebaut ist bisher nur der Kraftdreikampf** ([EINBAU.md](../EINBAU.md)): Entstehung, Fundweise und
+Altersregel stehen dort im Feld `herkunft`, die Angaben zum Wettkampf als Messvarianten. Der Plan sagt den liefernden Sitzungen, was ein
 Gruppenwert mitbringen muss, und hält fest, was die App dafür noch lernen muss. Grundlage: [EIGENE-REFERENZDATENBANK.md](../EIGENE-REFERENZDATENBANK.md).
 
 ## Was je Gruppe geliefert wird
@@ -18,6 +19,9 @@ Gruppenwert mitbringen muss, und hält fest, was die App dafür noch lernen muss
 | Gerät | Bauart und Einstellung, soweit sie den Wert beeinflussen |
 | Stellung in der Testreihe | einzeln und ausgeruht oder nach anderen Tests; bei Reihen die Reihenfolge |
 | Stützstellen | nur besetzte; nichts über den Rand hinaus fortsetzen, nichts zwischen Altersgruppen einschieben |
+| `hausvorschlag` | bei eigener Auswertung: `keine`, `quartile` (P25, P50, P75, ab 120 Personen) oder `p10p90` (ab 400). Die App zeigt nie mehr, auch wenn weitere Stützstellen in der Datei stehen |
+| `publiziert_zeigen` | bei veröffentlichten Werten: `keine`, `orientierung` (Mittel, Streuung oder Median, ohne Rang und Stufe), `quartile` (ab 120), `p10p90` (ab 400). Fehlt das Feld, wird nichts gezeigt |
+| `zusammengerechnet` | gesetzt, wenn die Datensitzung Teilgruppen einer Quelle vereinigt hat; die Anzeige muss es nennen |
 | Herkunft | Quelle, Fassung, Abrufdatum, Prüfsumme, Lizenz mit Fundstelle, Skript |
 
 Keine Namen, keine Kennungen, keine Einzelwerte. Ohne erlaubende Lizenz bleibt es bei der Fundstelle.
@@ -37,11 +41,11 @@ modelliert und zugleich publiziert. Die Angabe steht am Eintrag und nicht an der
 | Wettkampf oder Training | freiwillige Angabe `raceTime` | «Jahresbestzeit» als eigene Aussage: Eine beliebige Wettkampfzeit fällt gegen Jahresbestzeiten zu schlecht aus |
 | Zeitnahme | Messverfahren (Lichtschranke, Stoppuhr, App) | nichts für den Bestand; vollautomatische Zeitnahme erst, wenn eine Quelle sie verlangt |
 | Anlauf, fliegender Sprint | nur als Hinweis in der Anleitung | Zahlenfeld in Metern, das Reihen trennt |
-| Wettkampfversuch | nichts | Angabe «Wettkampf» oder «Training» bei Maximalkraft und Gewichtheben |
+| Wettkampfversuch | Maximalkraft: `liftEvent`, dazu `liftGear` und `dopingTested` | Gewichtheben |
 | Versuchszahl und Wertung | Versuche und Auswahl (Bestwert, Median) werden gespeichert | Abgleich mit der Quelle vor dem Vergleich; beim 3RM-Kreuzheben zum Beispiel höchstens zwei Versuche |
 | Gerät | teils als Messverfahren | je Test entscheiden, sobald eine Quelle es verlangt |
 | Vorermüdung | nichts | Angabe «ausgeruht» oder «nach anderen Tests»; ohne sie kein Vergleich mit Werten aus einer Testreihe |
-| Historische Gewichtsklasse | Freitext im Profil, kein Jahr | Vergleich über das Körpergewicht am Messtag, nicht über den Namen der Klasse. Klassen verschiedener Jahre werden nie gleichgesetzt |
+| Historische Gewichtsklasse | Freitext im Profil, kein Jahr | Vergleich über das Körpergewicht an der Messung (`koerpergewichtKg`), nicht über den Namen der Klasse; eingebaut. Klassen verschiedener Jahre werden nie gleichgesetzt |
 
 Neue Angaben sind Kennzahlen in `values` wie die bisherigen Varianten und brauchen voraussichtlich keine Migration. Zeigt sich beim Bau das
 Gegenteil, ist Schemaversion 53 vorgesehen und wird vorher mit der Koordination abgestimmt.

@@ -47,7 +47,30 @@ Männer Kreuzheben 18–35 P30 und P70. `entscheide.md` hält dort den Vertrauen
 Nachbarwerten nennt die App nur den Bereich.
 
 Nicht übernommen: alle Konfidenzgrenzen, Ergänzung S1–S3 (gesperrt), Gewichtsklassen (Table 5 und 6 nennen kein
-Alter), eigene Auswertung von OpenPowerlifting (Regel bei gleichem Total offen, verschiebt 49 Werte).
+Alter), die erste eigene Auswertung von OpenPowerlifting (Regel bei gleichem Total offen, verschiebt 49 Werte). Die neue Auswertung steht im
+nächsten Abschnitt.
+
+### Kniebeuge, Bankdrücken, Kreuzheben: Wettkampffeld aus OpenPowerlifting (nur Orientierung)
+
+Eigene Auswertung eines gemeinfreien Datenbestands, Stand 19.12.2026, keine Veröffentlichung. Rechenweg und Gegenprüfung: [referenzdb](referenzdb/README.md).
+Übernahme: `scripts/buildOpenpowerlifting.mjs`; `npm run check:refquellen` vergleicht. Von einer KI doppelt gerechnet, keine menschliche Fachprüfung.
+
+| Punkt | Regel in der App |
+|---|---|
+| Gruppe | nur Wettkampffeld, nie die Allgemeinheit und nie eine Stufe; Sportart Kraftdreikampf im Profil |
+| Pflichtangaben an der Messung | Wettkampf (Dreikampf oder nur diese Übung), Raw, dopinggeprüft oder nicht so vermerkt; ein Versuch, eine Wiederholung. Fehlt eine Angabe, gibt es keinen Vergleich |
+| Gewichtsklasse | nach dem Körpergewicht an der Messung, nicht nach dem Namen der Klasse im Profil |
+| Alter | Alter am Messtag, 20–79 in Jahrzehnten; die Quelle nennt das Alter am Wettkampftag |
+| Stützstellen | nach `hausvorschlag`: P10 bis P90 ab 400 Personen, sonst nur P25, P50, P75. P5 und P95 nie |
+| Hinweis | Wettkampffeld, Personen je mit jüngstem Wettkampf, Anteil Starts ohne Alter, eigene Auswertung |
+
+**352 der 704 freigegebenen Gruppen stehen in der App.** Jede Personengruppe liegt zweimal vor, als Last und als Last je Körpergewicht. In der
+Gewichtsklasse gilt die Last in kg; über alle Klassen zusammen gilt nur die Last je Körpergewicht, weil kg dort ohne Klasse nichts aussagen. Die andere
+Hälfte wäre ein zweites Perzentil über dieselben Personen. Sie bleibt in der Auswertung.
+
+**Nie neben van den Hoek 2024.** Beide beruhen auf denselben Rohdaten. Je Messung erscheint genau ein Vergleich: die Gruppe mit Stufe, sonst die
+Gewichtsklasse, sonst alle Klassen zusammen (`oncePerDataset` in `referenceSelection.ts`). Wer mit Kniebandagen oder Stützanzug gehoben hat, bekommt auch
+keine Stufe aus van den Hoek 2024.
 
 ### VO2max gemessen, Laufband: Norwegen (mit Auflage eingebaut, Mittelwert)
 
