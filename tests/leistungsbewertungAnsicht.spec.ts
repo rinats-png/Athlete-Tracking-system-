@@ -100,7 +100,7 @@ test('ab der fünften: zuerst gegen das Mittel der vier davor, der Umschalter f�
 
 test('Kurve bei 320 px: Die Daten unter der Achse überlappen sich nicht, erstes und letztes stehen da', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 })
-  const block = await open(page, series(JUMP, [40, 41, 40, 41, 42, 41, 43, 44]))
+  await open(page, series(JUMP, [40, 41, 40, 41, 42, 41, 43, 44]))
   const dates = await page.getByTestId('development-chart').locator('svg text').evaluateAll((els) =>
     els.filter((e) => /20\d\d/.test(e.textContent ?? '')).map((e) => ({ text: e.textContent, left: e.getBoundingClientRect().left, right: e.getBoundingClientRect().right })))
   expect(dates.length).toBeGreaterThanOrEqual(2)

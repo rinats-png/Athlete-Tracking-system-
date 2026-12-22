@@ -109,7 +109,9 @@ export function OnePagerScreen() {
             measured: covered,
             planned: axes.length,
             confidence: confidence.score,
-          })}
+          })}{' '}
+          {/* Womit gezählt wird: /performance zählt voreingestellt gegen Referenzen. */}
+          <span data-testid="onepager-basis">({t('radar.modePersonalBest')})</span>
         </p>
 
         {/* --- Profil ----------------------------------------------------- */}

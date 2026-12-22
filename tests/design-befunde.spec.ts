@@ -160,3 +160,14 @@ for (const url of [`/ergebnis/${JUMP}-4`, '/performance', '/analyse', '/verlauf'
     expect(over.page, over.who.join(' | ')).toBeLessThanOrEqual(0)
   })
 }
+
+test('Einseiter nennt, womit die Achsen gezählt sind', async ({ page }) => {
+  await open(page, '/einseiter', series(JUMP, [30, 32]))
+  await expect(page.getByTestId('onepager-basis')).toContainText('Bestleistung')
+})
+
+test('Bericht: die Vergleichsgruppe bricht um, die Spalte Qualität bleibt auf dem Blatt', async ({ page }) => {
+  await open(page, '/bericht', series(JUMP, [30, 32]))
+  await page.emulateMedia({ media: 'print' })
+  await expect(page.locator('.report-table .num > span').first()).toHaveCSS('white-space', 'normal')
+})
