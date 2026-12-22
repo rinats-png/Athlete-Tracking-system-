@@ -10,7 +10,7 @@ const SPRACHEN = {
   fr: ['affirmation sur le programme', 'Règle KYDON, non vérifiée scientifiquement :'],
   nl: ['uitspraak over het programma', 'KYDON-regel, niet wetenschappelijk getoetst:'],
   sv: ['utsaga om programmet', 'KYDON-regel, inte vetenskapligt granskad:'],
-  da: ['udsagn om programmet', 'KYDON-regel, ikke videnskabeligt gennemgået:'],
+  da: ['udsagn om programmet', 'KYDON-regel, ikke videnskabeligt efterprøvet:'],
   nb: ['utsagn om programmet', 'KYDON-regel, ikke vitenskapelig vurdert:'],
 }
 
