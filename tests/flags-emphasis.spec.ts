@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { openDemo } from "./helpers";
 import { flagsFor, largestRegression } from "../src/domain/flags";
-import { DETECTION_FACTOR, changeReport, typicalErrorPercent } from "../src/domain/change";
+import { changeReport, typicalErrorPercent } from "../src/domain/change";
 import { allEmphasis, emphasisConfidence, emphasisFor } from "../src/domain/emphasis";
 import { testsForDimension } from "../src/domain/insights";
 import { PERFORMANCE_DIMENSIONS } from "../src/types/domain";
@@ -74,10 +74,9 @@ test.describe("Markierungen", () => {
     const flag = flagsFor(history[5], history).find(
       (f) => f.kind === "significant_improvement",
     );
-    expect(flag?.values.changePercent).toBe(10);
-    // Der Beleg nennt auch die Schwelle, ab der eine Änderung nachweisbar ist.
-    expect(flag?.values.detectablePercent).toBeGreaterThan(0);
-    expect(flag?.values.detectablePercent).toBeLessThan(10);
+    // Gegen das Mittel der vier davor: (165 − 150,5) / 150,5.
+    expect(flag?.values.changePercent).toBe(9.6);
+    expect(flag?.values.difference).toBe(14.5);
   });
 
   test("eine Verschlechterung wird genauso benannt wie eine Verbesserung", () => {
@@ -97,7 +96,7 @@ test.describe("Markierungen", () => {
     expect(kinds).not.toContain("significant_regression");
   });
 
-  test("Regel 7: ohne bekannte Streuung (unter vier Messungen) keine Bewertung, auch nicht bei 10 %", () => {
+  test("Regel 7: ohne bekannte Streuung (unter fünf Messungen) keine Bewertung, auch nicht bei 10 %", () => {
     // Früher: feste 5-%-Schwelle, hier also «deutliche Verbesserung».
     const history = series("back_squat_1rm", [150, 165]);
     expect(typicalErrorPercent(history, "back_squat_1rm")).toBeNull();
@@ -109,16 +108,18 @@ test.describe("Markierungen", () => {
   });
 
   test("Regel 7: dieselbe Schwelle wie change.ts, von Hand nachgerechnet", () => {
-    // Reihe 100, 101, 100, 101, 100, 106.
-    // Differenzen in %: +1, −0,990099, +1, −0,990099, +6.
-    // Mittel 1,203960; Abweichungen² ergeben die Summe 32,712989,
-    // Varianz /4 = 8,178247, SD 2,859763, TE = SD/√2 = 2,022158 → 2,02.
-    // Schwelle 2,02 · 1,96 · √2 = 5,599 → 5,6 %. Änderung +6 % → besser.
+    // Reihe 100, 101, 100, 101, 100, dann 106.
+    // Schwankung nur aus den fünf davor: √(4·1² / (2·4)) = 0,707107,
+    // Freiheitsgrade 2·4²/(3·5−4) = 2,909, t = 3,24.
+    // Vergleichswert: Mittel der vier davor (101, 100, 101, 100) = 100,5.
+    // Schwelle 3,24 · 0,707107 · √(1 + 1/4) = 2,56 → 2,6 % von 100,5.
+    // Änderung (106 − 100,5) / 100,5 = +5,5 % → besser.
     const history = series("back_squat_1rm", [100, 101, 100, 101, 100, 106]);
-    expect(typicalErrorPercent(history, "back_squat_1rm")).toBe(2.02);
     const report = changeReport(history, history[5]);
-    expect(report.detectablePercent).toBe(Math.round(2.02 * DETECTION_FACTOR * 10) / 10);
-    expect(report.detectablePercent).toBe(5.6);
+    expect(report.base).toMatchObject({ value: 100.5, count: 4 });
+    expect(report.detectable!).toBeCloseTo(2.56, 1);
+    expect(report.detectablePercent).toBe(2.6);
+    expect(report.changePercent).toBe(5.5);
     expect(report.verdict).toBe("better");
     expect(flagsFor(history[5], history).map((f) => f.kind)).toContain(
       "significant_improvement",
@@ -138,7 +139,7 @@ test.describe("Markierungen", () => {
       i === 4 ? { values: { rpe: 9 } } : i === 5 ? { values: { rpe: 8 } } : {},
     );
     const flag = flagsFor(history[5], history).find((f) => f.kind === "efficiency_gain");
-    expect(flag?.values.changePercent).toBe(10);
+    expect(flag?.values.changePercent).toBe(9.6);
     expect(flag?.values.rpeDelta).toBe(1);
   });
 
@@ -166,7 +167,8 @@ test.describe("Grösste Verschlechterung", () => {
     ];
     const worst = largestRegression(results);
     expect(worst?.result.id).toBe("cooper_12min-5");
-    expect(worst?.changePercent).toBe(-20);
+    // Gegen das Mittel der vier davor (3010, 3000, 3010, 3000 → 3005).
+    expect(worst?.report.changePercent).toBe(-20.1);
   });
 
   test("ohne Verschlechterung über der eigenen Streuung gibt es keine Meldung", () => {

@@ -1,0 +1,7 @@
+quelle_doi,tabelle,test,variante,kennzahl,einheit,geschlecht,alter_von,alter_bis,gruppe,n,statistik,wert,lesestand
+10.3389/fphys.2026.1902583,Table 1,countermovement_jump,verfahren_video_imu,"CMJ: MyJump Lab 3 (Video 240 fps, Flugzeit) minus Kraftplatte (Impuls)",cm,m,,,Profivolleyball Polen; n = Beobachtungen von 13 Personen,24,mean_differenz,4.16,zwei
+10.3389/fphys.2026.1902583,Table 1,countermovement_jump,verfahren_video_imu,"CMJ: MyJump Lab 3 (Video 240 fps, Flugzeit) minus Kraftplatte (Impuls)",cm,m,,,Profivolleyball Polen; n = Beobachtungen von 13 Personen,24,loa_lo,-1.24,zwei
+10.3389/fphys.2026.1902583,Table 1,countermovement_jump,verfahren_video_imu,"CMJ: MyJump Lab 3 (Video 240 fps, Flugzeit) minus Kraftplatte (Impuls)",cm,m,,,Profivolleyball Polen; n = Beobachtungen von 13 Personen,24,loa_hi,9.56,zwei
+10.3389/fphys.2026.1902583,Table 1,countermovement_jump,verfahren_video_imu,CMJ: Baiobit-IMU minus Kraftplatte (Impuls),cm,m,,,Profivolleyball Polen; n = Beobachtungen von 12 Personen,22,mean_differenz,-2.59,zwei
+10.3389/fphys.2026.1902583,Table 1,countermovement_jump,verfahren_video_imu,CMJ: Baiobit-IMU minus Kraftplatte (Impuls),cm,m,,,Profivolleyball Polen; n = Beobachtungen von 12 Personen,22,loa_lo,-10.92,zwei
+10.3389/fphys.2026.1902583,Table 1,countermovement_jump,verfahren_video_imu,CMJ: Baiobit-IMU minus Kraftplatte (Impuls),cm,m,,,Profivolleyball Polen; n = Beobachtungen von 12 Personen,22,loa_hi,5.74,zwei

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { pictureProps } from '@/data/exerciseImages'
+import { NEUTRAL_IMAGE, pictureProps } from '@/data/exerciseImages'
 import { useTranslation } from 'react-i18next'
 import { Info } from 'lucide-react'
 import { Sheet, SheetText } from '@/components/ui/Sheet'
@@ -32,6 +32,8 @@ export function ScreenHeader({
   image?: string | null
   className?: string
 }) {
+  // Ohne eigenes Motiv kein Platzhalter neben dem Titel (Vorschau 17B: Kennung und Titel allein).
+  if (image === NEUTRAL_IMAGE) image = null
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   return (
@@ -41,7 +43,7 @@ export function ScreenHeader({
       <div className="min-w-0 flex-1">
         <span className="eyebrow block">{eyebrow}</span>
         <div className="flex items-center gap-1">
-          <h1 className="min-w-0 hyphens-auto [overflow-wrap:anywhere] font-display text-[32px] leading-[1.1] font-bold sm:text-[40px]">{title}</h1>
+          <h1 className="min-w-0 hyphens-auto [overflow-wrap:anywhere] font-display text-[32px] leading-[1.12] font-bold sm:text-[40px]">{title}</h1>
           {intro && (
             <button
               type="button"

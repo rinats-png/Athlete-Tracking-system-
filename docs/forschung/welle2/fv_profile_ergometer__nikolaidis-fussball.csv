@@ -1,0 +1,9 @@
+test,geschlecht,altersgruppe,population,n,kennzahl,wert,einheit,doi,fundstelle
+fv_profile_ergometer,m,"22,6 ± 3,9","Fußballer regional, Monark 874",158,mittel_pmax,1129,W,10.3389/fpsyg.2021.729247,Tabelle 1
+fv_profile_ergometer,m,"22,6 ± 3,9","Fußballer regional, Monark 874",158,sd_pmax,222,W,10.3389/fpsyg.2021.729247,Tabelle 1
+fv_profile_ergometer,m,"22,6 ± 3,9","Fußballer regional, Monark 874",158,mittel_rpmax,15.12,W/kg,10.3389/fpsyg.2021.729247,Tabelle 1
+fv_profile_ergometer,m,"22,6 ± 3,9","Fußballer regional, Monark 874",158,sd_rpmax,2.66,W/kg,10.3389/fpsyg.2021.729247,Tabelle 1
+fv_profile_ergometer,m,"22,6 ± 3,9","Fußballer regional, Monark 874",158,mittel_v0,220.3,U/min,10.3389/fpsyg.2021.729247,Tabelle 1
+fv_profile_ergometer,m,"22,6 ± 3,9","Fußballer regional, Monark 874",158,sd_v0,18.9,U/min,10.3389/fpsyg.2021.729247,Tabelle 1
+fv_profile_ergometer,m,"22,6 ± 3,9","Fußballer regional, Monark 874",158,mittel_f0,20.74,kg,10.3389/fpsyg.2021.729247,Tabelle 1
+fv_profile_ergometer,m,"22,6 ± 3,9","Fußballer regional, Monark 874",158,sd_f0,4.94,kg,10.3389/fpsyg.2021.729247,Tabelle 1

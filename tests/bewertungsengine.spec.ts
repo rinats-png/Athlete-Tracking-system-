@@ -41,14 +41,14 @@ import { withReference } from './referenceFixture'
 
 // --- Unabhängige Beschreibung -------------------------------------------------
 
-const BEKANNTE_METHODEN = ['mean_sd', 'percentiles', 'bands', 'anchor', 'median']
-const BEKANNTE_MERKMALE = ['performanceLevels', 'event', 'position', 'weightClass', 'methods', 'protocolVersions']
+const BEKANNTE_METHODEN = ['mean_sd', 'percentiles', 'bands', 'anchor', 'median', 'mean']
+const BEKANNTE_MERKMALE = ['performanceLevels', 'event', 'position', 'weightClass', 'methods', 'protocolVersions', 'values']
 
 const text = (s: string | null | undefined) => (s ?? '').trim().toLowerCase().replace(/[−–]/g, '-').replace(/\s+/g, ' ')
 const klasse = (s: string | null | undefined) => text(s).replace(/kg$/, '').replace(/\s/g, '')
 
-/** Gehört die Person zur Gruppe des Eintrags? */
-function passt(e: ReferenceEntry, s: SubjectContext): boolean {
+/** Gehört die Person mit dieser Messung zur Gruppe des Eintrags? */
+function passt(e: ReferenceEntry, s: SubjectContext, values: Record<string, number> = {}): boolean {
   if (e.disciplineIds && !e.disciplineIds.some((d) => s.disciplineIds.includes(d))) return false
   if (e.sex !== 'all' && e.sex !== s.sex) return false
   if (s.ageYears == null) {
@@ -59,6 +59,9 @@ function passt(e: ReferenceEntry, s: SubjectContext): boolean {
   const haupt = s.mainSport
   const eigen = !e.disciplineIds || e.disciplineIds.includes(haupt?.disciplineId ?? '')
   if (r.protocolVersions && !r.protocolVersions.includes(s.protocolVersion ?? '')) return false
+  // Abbruch oder Abweichung: gilt für jede Norm, die Verfahren oder Fassung verlangt.
+  if ((r.protocolVersions || r.methods) && s.protocolDeviated) return false
+  if (Object.entries(r.values ?? {}).some(([k, soll]) => values[k] !== soll)) return false
   if (r.methods && !(r.methods as string[]).includes(s.method ?? '')) return false
   if (r.performanceLevels && !(eigen && haupt?.performanceLevel && r.performanceLevels.includes(haupt.performanceLevel))) return false
   for (const verlangt of [r.event, r.position]) {
@@ -89,6 +92,9 @@ function profilFuer(e: ReferenceEntry): SubjectContext {
   }
 }
 
+/** Die Messung in der Kennzahl des Eintrags, samt den Eingaben, die er verlangt. */
+const messung = (e: ReferenceEntry, wert: number): Record<string, number> => ({ ...e.requires?.values, [e.metricKey]: wert })
+
 const testsVon = (e: ReferenceEntry) =>
   e.testSlug === '*'
     ? TEST_CATALOG.filter((t) => metricKeysFor(t).includes(e.metricKey)).map((t) => t.slug)
@@ -101,16 +107,20 @@ function marken(e: ReferenceEntry): number[] {
   return [
     ...(e.values ?? []),
     ...(e.bands ?? []).flatMap((b) => (b.upTo == null ? [] : [b.upTo])),
-    ...(e.mean != null && e.sd ? [-4, -2, -1, 0, 1, 2, 4].map((z) => e.mean! + z * e.sd!) : []),
+    ...(e.method === 'mean' ? [e.mean!] : []),
+    ...(e.method !== 'mean' && e.mean != null && e.sd ? [-4, -2, -1, 0, 1, 2, 4].map((z) => e.mean! + z * e.sd!) : []),
     ...[e.anchor, e.median].filter((x): x is number => x != null),
   ]
 }
+
+/** Ein Wert aus der Mitte des Eintrags: möglich zu messen, auch wo die Randmarke unter der Feldgrenze liegt (P5 ab 100 Jahren). */
+const mittlerer = (e: ReferenceEntry) => marken(e)[Math.floor(marken(e).length / 2)]
 
 /** Grenzen, knapp daneben, Null, negativ, riesig — aufsteigend. */
 function proben(eintraege: ReferenceEntry[]): number[] {
   const werte = new Set([0, -1, 1, 1e9])
   for (const e of eintraege) {
-    const schritt = e.bandRounding ?? 0.5
+    const schritt = e.bandRounding ?? e.valueFloor ?? 0.5
     for (const m of marken(e)) for (const d of [0, 1e-6, -1e-6, schritt * 0.4, -schritt * 0.4, schritt, -schritt]) werte.add(m + d)
   }
   return [...werte].sort((a, b) => a - b)
@@ -140,13 +150,6 @@ function sammler() {
 
 const profilText = (slug: string, s: SubjectContext) => `${slug} ${s.sex}/${s.ageYears}/${s.disciplineIds.join('+') || '-'}`
 
-/**
- * Bekannter Produktfehler (eigener `test.fail`-Fall unten): liegt ein Wert
- * ausserhalb der Stützstellen, lautet der Grund «nur ein Bezugswert».
- */
-const ausserhalbDerStuetzstellen = (sel: Selection) =>
-  sel.gap === 'anchor_only' && sel.all[0]?.comparison.entry.method === 'percentiles' && sel.all[0].comparison.percentile == null
-
 /** Was für JEDE Auswahl gilt. */
 function pruefeAuswahl(
   p: ReturnType<typeof sammler>['pruefe'],
@@ -160,7 +163,7 @@ function pruefeAuswahl(
   const erwartet: string[] = []
   for (const k of keys) {
     for (const e of REFERENCES) {
-      if (e.metricKey === k && (e.testSlug === '*' || e.testSlug === slug) && passt(e, s)) erwartet.push(`${k} ${ruleIdOf(e)}`)
+      if (e.metricKey === k && (e.testSlug === '*' || e.testSlug === slug) && passt(e, s, values)) erwartet.push(`${k} ${ruleIdOf(e)}`)
     }
   }
   const bekommen = sel.all.map((c) => `${c.metricKey} ${c.ruleId}`)
@@ -176,7 +179,7 @@ function pruefeAuswahl(
       p(x == null || (x >= 0 && x <= 100), () => `${wo()} ${c.ruleId}: Perzentil ${x}`)
     }
     if (e.orientationOnly) p(percentile == null && c.level == null && c.comparison.band == null, () => `${wo()} ${c.ruleId}: Orientierung trägt eine Einordnung`)
-    if (e.method === 'anchor' || e.method === 'median') p(percentile == null && c.level == null, () => `${wo()} ${c.ruleId}: ${e.method} mit Stufe`)
+    if (e.method === 'anchor' || e.method === 'median' || e.method === 'mean') p(percentile == null && c.level == null, () => `${wo()} ${c.ruleId}: ${e.method} mit Stufe`)
     if (percentile != null) p(c.level === ratingFromPercentile(percentile), () => `${wo()} ${c.ruleId}: Stufe ${c.level} zu P${percentile}`)
     else if (!c.comparison.band) p(c.level == null, () => `${wo()} ${c.ruleId}: Stufe ohne Grundlage`)
   }
@@ -184,8 +187,11 @@ function pruefeAuswahl(
   p((sel.primary == null) === (sel.gap != null), () => `${wo()}: primary ${sel.primary?.ruleId} und Grund ${sel.gap}`)
   if (sel.primary) p(sel.primary.level != null, () => `${wo()}: führender Vergleich ohne Stufe`)
   p(sel.percentile == null || (sel.percentile === sel.primary && sel.primary.comparison.percentile != null), () => `${wo()}: Perzentil aus nachrangiger Gruppe`)
-  if (sel.gap === 'anchor_only' && !ausserhalbDerStuetzstellen(sel)) {
-    p(sel.all[0].comparison.entry.method === 'anchor', () => `${wo()}: «nur Bezugswert» bei ${sel.all[0].comparison.entry.method}`)
+  // Der Grund nennt, was die Quelle wirklich hergibt.
+  const zumGrund = { anchor_only: 'anchor', median_only: 'median', mean_only: 'mean', above_range: 'percentiles', below_range: 'percentiles', range_only: 'percentiles' }
+  if (sel.gap && sel.gap in zumGrund) {
+    const { method } = sel.all[0].comparison.entry
+    p(method === zumGrund[sel.gap as keyof typeof zumGrund], () => `${wo()}: ${sel.gap} bei ${method}`)
   }
   if (!keys.length) p(sel.gap === 'no_value' && sel.all.length === 0, () => `${wo()}: ohne Wert ${sel.gap}`)
 }
@@ -202,7 +208,7 @@ const ergebnis = (slug: string, metrics: Record<string, number>, over: Partial<S
 const protokoll = (slug: string, s: SubjectContext) =>
   ({ version: s.protocolVersion ?? revisedVersionOf(slug), method: s.method ?? undefined, invalidAttempts: [] }) as unknown as StoredResult['protocol']
 
-const LUECKE: Record<string, RatingGap> = { protocol: 'comparison_locked', license: 'license_pending', review: 'reference_withdrawn' }
+const LUECKE: Record<string, RatingGap> = { protocol: 'comparison_locked', license: 'license_pending', review: 'reference_withdrawn', age: 'age_open' }
 
 // --- Bestand ------------------------------------------------------------------
 
@@ -242,6 +248,10 @@ test('Bestand: jeder Eintrag ist in sich stimmig und erreichbar', () => {
     if (e.method === 'mean_sd') pruefe(Number.isFinite(e.mean) && (e.sd ?? 0) > 0, () => `${id}: Mittelwert/SD fehlt`)
     if (e.method === 'anchor') pruefe((e.anchor ?? 0) > 0, () => `${id}: Bezugswert fehlt`)
     if (e.method === 'median') pruefe((e.median ?? 0) > 0, () => `${id}: Median fehlt`)
+    if (e.method === 'mean') pruefe((e.mean ?? 0) > 0, () => `${id}: Mittelwert fehlt`)
+    for (const k of Object.keys(e.requires?.values ?? {})) {
+      for (const slug of testsVon(e)) pruefe(getTest(slug)!.fields.some((f) => f.key === k), () => `${id}: ${slug} erfasst ${k} nicht`)
+    }
   }
   for (const w of WITHHELD_REFERENCES) {
     for (const k of w.metricKeys) {
@@ -293,7 +303,7 @@ test('jeder Eintrag: Gruppenmitglied bekommt ihn, ohne Merkmal gibt es den Grund
   for (const e of REFERENCES) {
     for (const slug of testsVon(e)) {
       const s = profilFuer(e)
-      const values = { [e.metricKey]: marken(e)[0] }
+      const values = messung(e, marken(e)[0])
       const id = ruleIdOf(e)
       const sel = selectReferences(slug, values, s)
       pruefe(sel.all.some((c) => c.ruleId === id), () => `${id}: passendes Profil bekommt den Eintrag nicht`)
@@ -309,7 +319,8 @@ test('jeder Eintrag: Gruppenmitglied bekommt ihn, ohne Merkmal gibt es den Grund
         pruefeAuswahl(pruefe, slug, values, person, r)
         if (r.all.length) continue
         const gesperrt = withheldFor(slug, e.metricKey, person.sex, person.ageYears, person.disciplineIds[0] ?? null)
-        const erlaubt = [gesperrt ? LUECKE[gesperrt.reason] : grund]
+        // Fehlt nur eine Angabe zur Person, wird sie genannt; eine gesperrte Norm hilft da nicht weiter.
+        const erlaubt = [gesperrt && grund === 'no_reference' ? LUECKE[gesperrt.reason] : grund]
         pruefe(erlaubt.includes(r.gap!), () => `${id}: ohne ${was} Grund ${r.gap} statt ${erlaubt}`)
       }
     }
@@ -338,10 +349,20 @@ test('jeder Eintrag: Eintragswerte ergeben genau ihr Perzentil, daneben nie extr
       }
       const [min, max] = [Math.min(...werte), Math.max(...werte)]
       for (const x of [min - 1e-6, max + 1e-6, 0, -1, 1e9]) {
-        if (x < min || x > max) pruefe(von(x).p == null, () => `${id}: ${x} ausserhalb ${min}–${max} ergibt P${von(x).p}`)
+        if (x >= min && x <= max) continue
+        const { p, percentileRange: bereich } = von(x)
+        // Eine Stufe tiefer als das Raster der Quelle ist noch derselbe Wert.
+        if (e.valueFloor && Math.floor(x) <= max && Math.floor(x) >= min) continue
+        pruefe(p == null, () => `${id}: ${x} ausserhalb ${min}–${max} ergibt P${p}`)
+        const besser = x > max === (richtung !== 'lower_is_better')
+        const rand = besser ? { from: punkte.at(-1), to: null } : { from: null, to: punkte[0] }
+        pruefe(JSON.stringify(bereich) === JSON.stringify(rand), () => `${id}: ${x} nennt Bereich ${JSON.stringify(bereich)} statt ${JSON.stringify(rand)}`)
       }
       for (const x of proben([e])) {
-        if (x >= min && x <= max) pruefe(von(x).p != null, () => `${id}: Lücke bei ${x}`)
+        if (x < min || x > max || von(x).p != null) continue
+        // Nur eine gesperrte Stützstelle darf eine Lücke lassen, und dann steht der Bereich da.
+        const { from, to } = von(x).percentileRange ?? {}
+        pruefe(from != null && to != null && !!e.withheldAnchors?.some((p) => p > from && p < to), () => `${id}: Lücke bei ${x}`)
       }
     }
     if (e.method === 'mean_sd') {
@@ -362,6 +383,7 @@ test('jeder Eintrag: Eintragswerte ergeben genau ihr Perzentil, daneben nie extr
     }
     if (e.method === 'anchor') pruefe(Math.abs(von(e.anchor!).percentOfAnchor! - 100) < 1e-9, () => `${id}: Anker ≠ 100 %`)
     if (e.method === 'median') pruefe(von(e.median!).percentFromMedian === 0, () => `${id}: Median ≠ 0 %`)
+    if (e.method === 'mean') pruefe(von(e.mean!).percentFromMean === 0, () => `${id}: Mittelwert ≠ 0 %`)
   }
   fertig()
 })
@@ -373,13 +395,14 @@ test('jeder Eintrag: bessere Leistung nie schlechter eingeordnet', () => {
     for (const slug of testsVon(e)) {
       const s = profilFuer(e)
       const werte = nachLeistung(e, proben(REFERENCES.filter((x) => x.metricKey === e.metricKey)))
-      const alle = werte.map((w) => selectReferences(slug, { [e.metricKey]: w }, s))
+      const alle = werte.map((w) => selectReferences(slug, messung(e, w), s))
       const eigene = alle.map((sel) => sel.all.find((c) => c.ruleId === id))
       pruefe(!faellt(eigene.map((c) => c?.comparison.percentile)), () => `${id}: Perzentil fällt`)
       pruefe(!faellt(eigene.map((c) => c?.comparison.orientationPercentile)), () => `${id}: Orientierungsperzentil fällt`)
       pruefe(!faellt(eigene.map((c) => c?.comparison.sdFromMean)), () => `${id}: SD-Abstand fällt`)
       pruefe(!faellt(eigene.map((c) => c?.comparison.percentOfAnchor && (richtungVon(e) === 'lower_is_better' ? -1 : 1) * c.comparison.percentOfAnchor)), () => `${id}: Ankeranteil läuft falsch`)
       pruefe(!faellt(eigene.map((c) => c?.comparison.percentFromMedian)), () => `${id}: Medianabstand fällt`)
+      pruefe(!faellt(eigene.map((c) => c?.comparison.percentFromMean)), () => `${id}: Mittelabstand fällt`)
       pruefe(!faellt(eigene.map((c) => stufenrang(c?.level ?? null))), () => `${id}: Stufe fällt`)
       // Auch über Gruppen hinweg: die angezeigte Stufe sinkt nie, wenn der Wert besser wird.
       pruefe(!faellt(alle.map((sel) => stufenrang(sel.primary?.level ?? null))), () => `${id} (${slug}): führende Stufe fällt`)
@@ -417,8 +440,9 @@ test('jeder Eintrag: massgeblich ist das Alter am Messtag', () => {
     const kontext: RatingContext = { sex: s.sex, birthDate: null, disciplineIds: s.disciplineIds, mainSport: s.mainSport }
     const gilt = (birthDate: string | null, over: Partial<StoredResult>) =>
       selectForResult(
-        ergebnis(slug, { [e.metricKey]: marken(e)[0] }, {
+        ergebnis(slug, { [e.metricKey]: mittlerer(e) }, {
           sex: s.sex,
+          values: e.requires?.values ?? {},
           protocol: protokoll(slug, s),
           ...over,
         }),
@@ -453,8 +477,9 @@ test('29. Februar: ausserhalb des Schaltjahrs zählt der 1. März', () => {
     const s = profilFuer(e)
     const gilt = (mmtt: string) =>
       selectForResult(
-        ergebnis(testsVon(e)[0], { [e.metricKey]: marken(e)[0] }, {
+        ergebnis(testsVon(e)[0], { [e.metricKey]: mittlerer(e) }, {
           sex: s.sex,
+          values: e.requires?.values ?? {},
           performedAt: `${2000 + e.ageMin}-${mmtt}T12:00:00.000Z`,
           protocol: protokoll(testsVon(e)[0], s),
         }),
@@ -492,13 +517,14 @@ test('verlangte Merkmale: ohne Angabe oder abweichend gibt es den Grund statt de
     mainSport: { disciplineId: 'karate', performanceLevel: null, position: '', weightClass: '', ...haupt },
     ...over,
   })
-  const pruefeMerkmal = (requires: ReferenceEntry['requires'], faelle: [SubjectContext, RatingGap | null][]) =>
+  const pruefeMerkmal = (requires: ReferenceEntry['requires'], faelle: [SubjectContext, RatingGap | null, Record<string, number>?][]) =>
     withReference({ ...basis, requires }, (e) => {
-      for (const [s, grund] of faelle) {
-        const sel = selectReferences('grip_strength', { gripKg: 45 }, s)
+      for (const [s, grund, eingaben] of faelle) {
+        const values = { gripKg: 45, ...eingaben }
+        const sel = selectReferences('grip_strength', values, s)
         const wo = `${JSON.stringify(requires)} ${JSON.stringify(s)}`
         expect(sel.all.some((c) => c.comparison.entry === e), wo).toBe(grund == null)
-        expect(sel.all.some((c) => c.comparison.entry === e), wo).toBe(passt(e, s))
+        expect(sel.all.some((c) => c.comparison.entry === e), wo).toBe(passt(e, s, values))
         if (grund != null && !sel.all.length) expect(sel.gap, wo).toBe(grund)
       }
     })
@@ -516,11 +542,23 @@ test('verlangte Merkmale: ohne Angabe oder abweichend gibt es den Grund statt de
     [person({}, { method: 'light_gate' }), null],
     [person(), 'no_method'],
     [person({}, { method: 'hand_stopwatch' }), 'other_method'],
+    [person({}, { method: 'light_gate', protocolDeviated: true }), 'protocol_deviation'],
   ])
   pruefeMerkmal({ protocolVersions: ['2'] }, [
     [person({}, { protocolVersion: '2' }), null],
     [person(), 'no_method'],
     [person({}, { protocolVersion: '1' }), 'other_method'],
+    [person({}, { protocolVersion: '2', protocolDeviated: true }), 'protocol_deviation'],
+  ])
+  pruefeMerkmal({ values: { reps: 1 } }, [
+    [person(), null, { reps: 1 }],
+    [person(), 'other_setting', { reps: 3 }],
+    [person(), 'other_setting'],
+  ])
+  // Steht die Abweichung fest, fragt niemand mehr nach einer fehlenden Angabe.
+  pruefeMerkmal({ methods: ['light_gate'], performanceLevels: ['elite'] }, [
+    [person({}, { method: 'hand_stopwatch' }), 'other_method'],
+    [person({}, { method: 'light_gate' }), 'no_level'],
   ])
   pruefeMerkmal({ weightClass: '-73 kg' }, [
     [person({ weightClass: '−73' }), null],
@@ -547,6 +585,11 @@ test('Bezugswert, Median und «kleiner ist besser»: keine Stufe ohne Verteilung
   withReference({ ...fuer, method: 'median', median: 100 }, () => {
     const sel = selectReferences(slug, { durationSeconds: 90 }, s)
     expect([sel.gap, sel.primary, sel.all[0].level, sel.all[0].comparison.percentFromMedian]).toEqual(['median_only', null, null, 10])
+  })
+  withReference({ ...fuer, method: 'mean', mean: 100, sd: 10 }, () => {
+    const sel = selectReferences(slug, { durationSeconds: 90 }, s)
+    const { percentFromMean, percentile, sdFromMean } = sel.all[0].comparison
+    expect([sel.gap, sel.primary, sel.all[0].level, percentFromMean, percentile, sdFromMean]).toEqual(['mean_only', null, null, 10, null, null])
   })
   withReference({ ...fuer, method: 'mean_sd', mean: 100, sd: 10 }, () => {
     expect(selectReferences(slug, { durationSeconds: 90 }, s).primary?.comparison.sdFromMean).toBe(1)
@@ -595,7 +638,8 @@ test('gesperrte und zurückgezogene Werte erscheinen nirgends', () => {
     for (const key of w.metricKeys) {
       const sel = selectReferences(w.testSlug, { [key]: 10 }, s)
       pruefeAuswahl(pruefe, w.testSlug, { [key]: 10 }, s, sel)
-      pruefe(sel.all.length > 0 || Object.values(LUECKE).includes(sel.gap!), () => `${w.basisId}: Grund ${sel.gap} statt «gesperrt»`)
+      // Gilt daneben eine Norm für eine bestimmte Messvariante, geht die nachtragbare Angabe vor.
+      pruefe(sel.all.length > 0 || Object.values(LUECKE).includes(sel.gap!) || sel.excluded.variant_unknown != null, () => `${w.basisId}: Grund ${sel.gap} statt «gesperrt»`)
       pruefe(sel.all.length > 0 || compareToReferences(w.testSlug, key, 10, directionOf(w.testSlug, key), s.sex, s.ageYears, s.disciplineIds[0] ?? null).length === 0, () => `${w.basisId}: compareToReferences vergleicht trotzdem`)
     }
   }
@@ -613,6 +657,7 @@ test('jeder Eintrag: Bewertung, Perzentil, Stempel und Archiv sagen dasselbe wie
     for (const wert of marken(e)) {
       const r = ergebnis(slug, { [e.metricKey]: wert }, {
         sex: s.sex,
+        values: e.requires?.values ?? {},
         ageYears: s.ageYears!,
         protocol: protokoll(slug, s),
       })
@@ -637,15 +682,80 @@ test('jeder Eintrag: Bewertung, Perzentil, Stempel und Archiv sagen dasselbe wie
   fertig()
 })
 
-// --- Bekannte Produktfehler -------------------------------------------------------
+// --- Rand der Quelle, unmögliche Werte, Aufforderungen zur Angabe --------------------
 
-/*
- * `test.fail`: grün, solange der Fehler besteht. Wird er behoben, scheitert der
- * Fall — dann `test.fail` zu `test` machen und die Ausnahme
- * `ausserhalbDerStuetzstellen` streichen.
- */
-test.fail('Wert über der obersten Stützstelle: der Grund darf nicht «nur ein Bezugswert» heissen', () => {
+test('Wert über der obersten Stützstelle: der Grund nennt den höchsten belegten Wert, kein Perzentil', () => {
   const e = REFERENCES.find((x) => x.method === 'percentiles' && !x.orientationOnly && !x.disciplineIds)!
-  const sel = selectReferences(e.testSlug, { [e.metricKey]: Math.max(...e.values!) + 1 }, profilFuer(e))
-  expect(sel.gap).not.toBe('anchor_only')
+  const sel = selectReferences(e.testSlug, { ...e.requires?.values, [e.metricKey]: Math.max(...e.values!) + 1 }, profilFuer(e))
+  expect([sel.gap, sel.primary, sel.all[0].level, sel.all[0].comparison.percentile]).toEqual(['above_range', null, null, null])
+  expect(sel.all[0].comparison.percentileRange).toEqual({ from: e.percentileAnchors!.at(-1), to: null })
+  // Mädchen, 10 Jahre, 22 kg: über P90 von Dodds.
+  const kind = selectReferences('grip_strength', { gripKg: 22, posture: 1 }, { sex: 'female', ageYears: 10, disciplineIds: [] })
+  expect([kind.gap, kind.all[0].comparison.percentileRange]).toEqual(['above_range', { from: 90, to: null }])
+  expect(selectReferences('grip_strength', { gripKg: 5, posture: 1 }, { sex: 'female', ageYears: 10, disciplineIds: [] }).gap).toBe('below_range')
+})
+
+test('gesperrte Stützstelle: dazwischen steht nur der Bereich', () => {
+  withReference({
+    testSlug: 'grip_strength', metricKey: 'gripKg', method: 'percentiles', values: [30, 40, 50], percentileAnchors: [25, 50, 90],
+    withheldAnchors: [75], disciplineIds: ['karate'],
+  }, () => {
+    const s: SubjectContext = { sex: 'male', ageYears: 18, disciplineIds: ['karate'] }
+    const von = (gripKg: number) => selectReferences('grip_strength', { gripKg }, s).all.find((c) => c.comparison.entry.withheldAnchors)!.comparison
+    expect([von(35).percentile, von(40).percentile, von(50).percentile]).toEqual([37.5, 50, 90])
+    expect([von(45).percentile, von(45).percentileRange]).toEqual([null, { from: 50, to: 90 }])
+  })
+})
+
+test('unmögliche Werte aus einer Sicherung oder einem Abgleich bekommen keine Stufe', () => {
+  const judo: RatingContext = { sex: 'male', birthDate: null, disciplineIds: ['judo'] }
+  const kind: RatingContext = { sex: 'male', birthDate: null, disciplineIds: [] }
+  const sjft = 'special_judo_fitness_test'
+  const faelle: [StoredResult, RatingContext][] = [
+    // Index 0 ergäbe bei «kleiner ist besser» die höchste Stufe.
+    [ergebnis(sjft, { sjft_index: 0 }), judo],
+    [ergebnis(sjft, { sjft_index: -3 }), judo],
+    // Eingabe ausserhalb der Grenzen des Katalogfelds (hrEnd ab 80).
+    [ergebnis(sjft, { sjft_index: 2, totalThrows: 25 }, { values: { throwsA: 5, throwsB: 10, throwsC: 10, hrEnd: 10, hrAfter1min: 40 } }), judo],
+    [ergebnis('grip_strength', { gripKg: 9999 }, { ageYears: 12 }), kind],
+  ]
+  for (const [r, kontext] of faelle) {
+    const wo = JSON.stringify([r.metrics, r.values])
+    expect([rateResult(r, kontext).gap, rateResult(r, kontext).level], wo).toEqual(['implausible_value', null])
+    expect([lookupPercentile(r, kontext), referenceStampOf(r, kontext)], wo).toEqual([null, null])
+  }
+  // Ein möglicher Wert bleibt eingeordnet.
+  expect(rateResult(ergebnis(sjft, { sjft_index: 12 }, { values: { throwsA: 5, throwsB: 10, throwsC: 10, hrEnd: 180, hrAfter1min: 120 } }), judo).level).not.toBeNull()
+})
+
+test('fehlende Angabe: nur ein Grund, der sich mit der Angabe auch beheben lässt', () => {
+  const { pruefe, fertig } = sammler()
+  const nachtragen: Partial<Record<RatingGap, (s: SubjectContext) => SubjectContext[]>> = {
+    no_sex: (s) => (['male', 'female'] as const).map((sex) => ({ ...s, sex })),
+    no_age: (s) => Array.from({ length: 121 }, (_, ageYears) => ({ ...s, ageYears })),
+  }
+  const alter = [null, ...new Set(REFERENCES.flatMap((e) => [e.ageMin, e.ageMax + 1]).filter((a) => a <= 120))]
+  const tests = [...new Set([...REFERENCES, ...WITHHELD_REFERENCES].flatMap((e) => (e.testSlug === '*' ? [] : [e.testSlug])))]
+  for (const slug of tests) {
+    const eintraege = REFERENCES.filter((e) => e.testSlug === slug)
+    const key = eintraege[0]?.metricKey ?? WITHHELD_REFERENCES.find((w) => w.testSlug === slug)!.metricKeys[0]
+    const values = eintraege[0] ? messung(eintraege[0], marken(eintraege[0])[0]) : { [key]: 10 }
+    for (const sport of [null, ...new Set([...eintraege, ...WITHHELD_REFERENCES.filter((w) => w.testSlug === slug)].flatMap((e) => e.disciplineIds ?? []))]) {
+      for (const ageYears of alter) {
+        for (const sex of [null, 'male', 'female'] as const) {
+          const s: SubjectContext = { sex, ageYears, disciplineIds: sport ? [sport] : [] }
+          const { gap } = selectReferences(slug, values, s)
+          const versuche = gap && nachtragen[gap]?.(s)
+          if (!versuche) continue
+          // Mit der Angabe muss sich der Grund ändern, und zwar nicht zu «keine Referenz».
+          pruefe(versuche.some((v) => !['no_reference', gap, ...Object.values(LUECKE)].includes(selectReferences(slug, values, v).gap ?? '')),
+            () => `${profilText(slug, s)}: ${gap} hilft nichts`)
+        }
+      }
+    }
+  }
+  // Gesperrte Norm ohne Geschlecht: «keine Referenz» stimmt mit und ohne die Angabe.
+  const ringer = (sex: Sex | null) => selectReferences('special_wrestling_fitness_test', { swft_index: 15 }, { sex, ageYears: 25, disciplineIds: ['wrestling'] }).gap
+  expect([ringer(null), ringer('female'), ringer('male')]).toEqual(['no_reference', 'no_reference', 'comparison_locked'])
+  fertig()
 })

@@ -224,7 +224,8 @@ Gemeinsamer Code: `_shared/stripe.ts` (ohne SDK, rein und prüfbar),
 | Referenzen | `data/referenceModel.ts`, `references*.ts` | Methode (mean_sd, Perzentile, Bänder …), Qualität A–D, Quelle {Studie, n}, Lückenliste |
 | Radar | `lib/scoring.ts` | Bestleistung oder Perzentil, Fenster 18 Monate |
 | Score | `domain/performanceScore.ts` | erst ab 3 Achsen mit Referenz |
-| Messfehler | `domain/change.ts` | typischer Fehler je Athlet und Test ab 4 Messungen; Schwelle 1,96·√2; Urteile besser / schlechter / Rauschen / unbekannt / erste. `judgeChange` ist das einzige Urteil: auch der Trend (`analytics.ts`, Veränderung entlang der Geraden über den Zeitraum) und der Trainernachweis (`coachProof.ts`) urteilen darüber; unbekannter Messfehler = «unklar», keine Ersatzschwelle |
+| Messfehler | `domain/change.ts` | Urteil ab 4 früheren Messungen gegen die eigene Streuung: Unterschied > max(t·s·√(1+1/k), Ableseschritt); der beurteilte Wert steckt weder im Vergleichswert noch in der Streuung. Urteile besser / schlechter / Rauschen / unbekannt / erste. `judgeAgainst` / `judgeDifference` ist das einzige Urteil, auch für erste gegen letzte Messung (Verlauf, Trainernachweis, Jahresrückblick, Berichte); der Trend (`analytics.ts`) prüft die Steigung gegen ihren eigenen Fehler; unbekannte Streuung = «noch offen», keine Ersatzschwelle. Zahlen: `docs/sprint/OFFEN-AENDERUNGSREGEL.md` |
+| Entwicklung | `domain/performanceAssessment.ts` | Stufe (1 / 2 / 3–4 / ab 5 vergleichbare Messungen), vier getrennte Aussagen und die umschaltbaren Vergleiche; Anzeige `features/shared/DevelopmentBlock.tsx` |
 
 ## 9. Internationalisierung
 
@@ -323,7 +324,8 @@ ein zweiter gebaut.
 | Suche über Sportarten, Tests, Einheiten, Pläne, Übungen | `src/domain/search.ts` (`searchAll`); Trainingsziele und ihre Zuordnung `src/data/searchFocus.ts`; Bildschirm `/suche` |
 | Referenzwerte und Quellen | `src/data/referenceModel.ts`, `references*.ts` |
 | Einordnung, Profil, Score | `src/lib/scoring.ts`, `src/domain/performanceScore.ts` |
-| Veränderung gegen Messfehler | `src/domain/change.ts` |
+| Veränderung gegen Messfehler | `src/domain/change.ts`; Literaturwerte je Verfahren und Gruppe `src/data/measurementError.ts` |
+| Persönliche Entwicklung: Stufen, Aussagen, Vergleiche | `src/domain/performanceAssessment.ts` |
 | Abgeleitete Kennzahlen | `src/lib/metrics/*` |
 | Texte der Oberfläche | `src/i18n/<lang>.json` / `.extra.json` |
 | Texte der Inhalte (Testnamen …) | `{ de, en }` im Datenmodul + `src/i18n/content/<lang>.json` |

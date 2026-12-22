@@ -13,10 +13,15 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { formatDate } from '@/lib/format'
 import { downloadFile } from '@/lib/export/csv'
 import { BulkAddAthletes } from './BulkAddAthletes'
+import { RosterFilter, ShowMore } from './RosterFilter'
+import { useRosterFilter } from './useRosterFilter'
 import { ConsentForm, ConsentPanel } from './ConsentPanel'
 import type { HandoverOutcome } from '@/lib/store/handover'
 import type { AppLocale } from '@/types/domain'
 import { importFileTooBig } from '@/domain/fileLimits'
+
+/** Zeilen je Seite der Athletenliste. */
+const PAGE = 25
 
 /**
  * Rolle des Geräts und Verwaltung der betreuten Athleten.
@@ -47,6 +52,17 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
   const both = useBoth()
   // «Beides»: die Liste führt nur betreute Personen.
   const listed = both ? athletes.filter((a) => !isOwnProfile(a)) : athletes
+  const filter = useRosterFilter(listed, nameOf)
+  const [limit, setLimit] = useState(PAGE)
+  // Die Zeile in Arbeit bleibt stehen: wer beim Umbenennen nicht mehr zur Suche
+  // passt, soll nicht unter dem Finger verschwinden.
+  // Mit neuer Suche gilt die Ausnahme nicht mehr.
+  const [focused, setFocused] = useState<{ id: string; search: string } | null>(null)
+  const search = `${filter.query}|${filter.sport}`
+  const editing = focused?.search === search ? focused.id : null
+  const inFilter = new Set(filter.filtered.map((a) => a.id))
+  const matching = listed.filter((a) => inFilter.has(a.id) || a.id === editing)
+  const shown = matching.filter((a, i) => i < limit || a.id === editing || a.id === activeAthleteId)
   const toggleBoth = (on: boolean) => {
     void chooseRole(on || role === 'coach' ? 'coach' : 'athlete', on)
     if (on) switchArea(role === 'coach' ? 'coach' : 'athlete')
@@ -89,16 +105,26 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
           <div className="border-t border-line pt-4">
             <div className="flex items-center justify-between gap-2">
               <span className="label-tag">{t('coach.athletes')}</span>
-              <Button variant="ghost" size="sm" onClick={() => addAthlete('')}>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  // Sonst bliebe die neue, noch namenlose Person hinter der Suche verborgen.
+                  filter.setQuery('')
+                  filter.setSport('')
+                  addAthlete('')
+                }}
+              >
                 <Plus size={13} aria-hidden />
                 {t('coach.addAthlete')}
               </Button>
             </div>
             <BulkAddAthletes />
+            <RosterFilter filter={filter} className="mt-2" />
 
             <ul className="mt-2 divide-y divide-line border border-line">
-              {listed.map((athlete) => (
-                <li key={athlete.id} className="px-3 py-2.5">
+              {shown.map((athlete) => (
+                <li key={athlete.id} className="px-3 py-2.5" onFocus={() => setFocused({ id: athlete.id, search })}>
                   {/* Eigene Zeile für den Namen, wenn es eng wird: die Knöpfe bleiben 44 px,
                       Löschen steht mit Abstand zum Archivieren. */}
                   <div className="flex flex-wrap items-center gap-2">
@@ -210,6 +236,7 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
                 </li>
               ))}
             </ul>
+            <ShowMore rest={matching.length - shown.length} onMore={() => setLimit((n) => n + PAGE)} />
 
             {/* --- Aufnehmen ------------------------------------------- */}
             <div className="mt-3 border border-line px-3 py-3">

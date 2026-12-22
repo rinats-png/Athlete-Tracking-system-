@@ -26,7 +26,9 @@ const ungekuerzt = (l: Locator) => l.evaluateAll((els) => els.filter((e) => e.sc
 test.describe('Fachlogik', () => {
   test('Richtung: bei «weniger ist besser» zählt ein gesunkener Wert als Plus', () => {
     expect(directionOf('special_judo_fitness_test')).toBe('lower_is_better')
-    expect(directedPercent('special_judo_fitness_test', 15, 12)).toBeCloseTo(20)
+    expect(directedPercent('sprint_10m', 2, 1.6)).toBeCloseTo(20)
+    // Ein zusammengesetzter Index hat keinen Nullpunkt, der «nichts» heisst: nur die Differenz.
+    expect(directedPercent('special_judo_fitness_test', 15, 12)).toBeNull()
     expect(directedPercent('grip_strength', 50, 55)).toBeCloseTo(10)
     expect(directedPercent('grip_strength', 0, 55)).toBeNull()
   })
@@ -68,7 +70,7 @@ test.describe('Trainer bei 320 px', () => {
   test('Leiste beschriftet; Archivieren, Löschen und Namensfeld gross genug', async ({ page }) => {
     await openStore(page, trainerDemo())
     await page.goto('/profil', { waitUntil: 'domcontentloaded' })
-    for (const key of ['coachToday', 'coachAthletes', 'coachTeam', 'dockProfile']) {
+    for (const key of ['coachToday', 'coachAthletes', 'coachTest', 'coachTeam', 'dockProfile']) {
       const text = page.getByTestId(`dock-${key}`).locator('span').last()
       await expect(text).not.toHaveClass(/sr-only/)
       await expect(text).not.toBeEmpty()
@@ -97,17 +99,18 @@ async function sjft(page: Page) {
 test('SJFT: Übersicht und Verlauf zeigen dasselbe Vorzeichen und nennen die Richtung, auch bei 320 px', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 })
   await sjft(page)
-  const richtung = 'Weniger ist besser · Plus = Wert gesunken'
+  // Der Index hat keine Prozentskala: Es steht der gemessene Unterschied da, und nur, was besser ist.
+  const richtung = 'Weniger ist besser'
   await page.goto('/', { waitUntil: 'domcontentloaded' })
   const zeile = page.getByTestId('change-special_judo_fitness_test')
-  await expect(zeile).toContainText('+8,8 %')
+  await expect(zeile).toContainText(/−1,2\sIndex/)
   await expect(zeile).toContainText('Weniger ist besser')
   await zeile.getByRole('button').click()
-  await expect(zeile).toContainText(richtung)
+  await expect(zeile).not.toContainText('Plus =')
   await page.goto('/verlauf', { waitUntil: 'domcontentloaded' })
   const verlauf = page.getByTestId('history-trend')
-  await expect(verlauf).toContainText('+8,8 %')
-  await expect(verlauf).not.toContainText('−8,8 %')
+  await expect(verlauf).toContainText(/−1,2\sIndex/)
+  await expect(verlauf).not.toContainText('%')
   await expect(verlauf).toContainText('Erste gegen letzte Messung')
   await expect(verlauf.getByTestId('direction-special_judo_fitness_test')).toHaveText(richtung)
   // Der Testname bricht wortweise um, nicht Buchstabe für Buchstabe.

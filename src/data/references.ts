@@ -24,7 +24,7 @@ import { WITHDRAWN_WITHHELD } from './referencesWithdrawn.ts'
  *   — die QUELLE mit Stichprobengrösse,
  *   — die DATENQUALITÄT A–D aus der Quellübersicht.
  *
- * VIER METHODEN, WEIL DIE QUELLEN VIER FORMEN HABEN
+ * SECHS METHODEN, WEIL DIE QUELLEN SECHS FORMEN HABEN
  *
  *   `mean_sd`      Mittelwert und Streuung. Daraus wird ein Perzentil über die
  *                  Normalverteilung gerechnet — eine ANNAHME, die in der
@@ -36,6 +36,9 @@ import { WITHDRAWN_WITHHELD } from './referencesWithdrawn.ts'
  *                  «very poor»). Kein Perzentil — die Quelle gibt keines her.
  *   `anchor`       Ein einzelner belegter Bezugswert, etwa der Altersgipfel der
  *                  Griffkraft. Zeigt den Abstand dazu, mehr nicht.
+ *   `mean`         Mittelwert (und Streuung) einer benannten Gruppe, bei der
+ *                  ein gerechnetes Perzentil nicht zulässig ist. Gezeigt wird
+ *                  der Abstand zum Mittel in Prozent, KEINE Stufe.
  *   `median`       Der publizierte Median einer benannten Gruppe, ohne
  *                  Streuung. Daraus folgt genau eine Aussage: darüber oder
  *                  darunter, und um wie viel Prozent. KEINE Stufe — für
@@ -69,25 +72,7 @@ export type {
  * in `referencesWithdrawn.ts` geführt. Griffkraft und SJFT kommen aus der
  * Referenzbasis (`referencesBase.ts`).
  */
-const BASE_REFERENCES: ReferenceEntry[] = [
-  // Noch nicht gegen die Primärquelle geprüft (docs/referenzlizenzen.md).
-  {
-    testSlug: 'grip_strength',
-    metricKey: 'gripKg',
-    cohort: 'athlete',
-    cohortLabel: { de: 'Fechten, nationalteamnah (rechte Hand)', en: 'Fencing, near national team (right hand)' },
-    categories: ['R4'],
-    disciplineIds: ['fencing'],
-    sex: 'male',
-    ageMin: 16,
-    ageMax: 120,
-    method: 'mean_sd',
-    mean: 33.3,
-    sd: 9.6,
-    source: { study: 'Fitness Assessment of Fencers', n: null, license: 'published_values' },
-    quality: 'C',
-  },
-]
+const BASE_REFERENCES: ReferenceEntry[] = []
 
 /**
  * Alle Referenzwerte: der Grundbestand und die zweitgelesene Referenzbasis.
@@ -104,7 +89,7 @@ export const REFERENCES: ReferenceEntry[] = [...BASE_REFERENCES, ...BASIS_REFERE
 export const WITHHELD_REFERENCES: WithheldReference[] = [...BASIS_WITHHELD, ...EXTENDED_WITHHELD, ...WITHDRAWN_WITHHELD]
 
 // Protokoll vor Lizenz: ein Protokollunterschied bleibt, auch wenn die Lizenz geklärt wird.
-const GRUND_RANG: Record<WithheldReference['reason'], number> = { protocol: 0, license: 1, review: 2 }
+const GRUND_RANG: Record<WithheldReference['reason'], number> = { protocol: 0, license: 1, age: 2, review: 3 }
 
 /** Passt eine gesperrte Norm auf diese Messung? Dieselben Regeln wie bei den Werten. */
 export function withheldFor(
@@ -159,19 +144,19 @@ export interface ReferenceGap {
 
 export const REFERENCE_GAPS: ReferenceGap[] = [
   {
-    subject: 'Counter Movement Jump — Bevölkerungsreferenz',
+    subject: 'Counter Movement Jump: nur je Messverfahren',
     reason:
-      'Hildebrandt et al. 2015 (Knee Surg Sports Traumatol Arthrosc, doi:10.1007/s00167-015-3529-4) haben an 434 gesunden Personen aus Innsbruck Normwerte für den beidbeinigen CMJ nach Alter (10–14, 15–19, 20–29, 30–50) und Geschlecht erhoben und in fünf Stufen um den Mittelwert eingeteilt. Die Mittelwerte und Streuungen stehen nur in den Tabellen der Druckfassung, nicht im frei zugänglichen Volltext. Ohne diese Zahlen liesse sich eine Einordnung nur schätzen — deshalb bleibt der CMJ vorerst ohne Referenz und wird nur mit dir selbst verglichen.',
+      'Verglichen wird nur bei gleichem Messverfahren: Kontaktmatte ab 21 Jahren (Koivunen et al. 2026, Abstand zum Mittel), optische Messung für Nachwuchs von 12 bis 15 Jahren (Lesinski et al. 2020, Orientierung). Für Kraftmessplatte, Video und Reichhöhe gibt es keine freigegebene Quelle. Die Normwerte von Hildebrandt et al. 2015 (doi:10.1007/s00167-015-3529-4) stehen nur in den Tabellen der Druckfassung.',
   },
   {
     subject: 'FRIEND-Register, Fahrradergometer (Kaminsky et al. 2016)',
     reason:
-      'Belegt sind nur die Dekaden 20–29 und 70–79. Eine Fortschreibung dazwischen ergäbe 14 % Abfall je Dekade, die Arbeit berichtet rund 10 % — die eigene Rechnung widerspräche also der Quelle. Ausserdem bildet in dieser App kein Radtest die VO2max, sondern Leistung in Watt.',
+      'Belegt sind nur die Dekaden 20–29 und 70–79. Eine Fortschreibung dazwischen ergäbe 14 % Abfall je Dekade, die Arbeit berichtet rund 10 % — die eigene Rechnung widerspräche also der Quelle. Für die gemessene VO2max auf dem Fahrrad gilt nur Houtkamp et al. 2026 (55–75 Jahre).',
   },
   {
     subject: 'Griffkraft Erwachsene: nur Orientierung',
     reason:
-      'Ab 20 Jahren gilt Tomkinson et al. 2025 (69 Länder, Perzentile P5–P95). Die Quelle ist auf das Protokoll «sitzend, hydraulisches Dynamometer» harmonisiert, die Anleitung der App misst stehend. Das Perzentil steht deshalb nur zur Orientierung mit dem Protokollhinweis da — ohne Stufe, ohne Profil und ohne Bericht. Bis 19 Jahre gelten die Stützstellen von Dodds et al. 2014.',
+      'Ab 20 Jahren gilt Tomkinson et al. 2025 (69 Länder, Perzentile P5–P95). Die Quelle ist auf das Protokoll «sitzend, hydraulisches Dynamometer» harmonisiert, gemessen wird in der App auch stehend oder mit anderen Geräten. Das Perzentil steht deshalb nur zur Orientierung mit dem Protokollhinweis da — ohne Stufe, ohne Profil und ohne Bericht. Bis 19 Jahre gelten die Stützstellen von Dodds et al. 2014: bis 17 mit Stufe und nur für sitzend Gemessenes, mit 18 und 19 zur Orientierung.',
   },
   {
     subject: 'FRIEND-Register, Laufband (Peterman et al. 2019)',
@@ -274,10 +259,10 @@ export const REFERENCE_GAPS: ReferenceGap[] = [
     },
   },
   {
-    subject: 'Kraftdreikampf (Kniebeuge, Bankdrücken, Kreuzheben) — kein Vergleich hinterlegt',
+    subject: 'Kniebeuge, Bankdrücken, Kreuzheben: Vergleich nur im Wettkampf-Kraftdreikampf',
     testSlugs: ['back_squat_1rm', 'bench_press_1rm', 'deadlift_1rm'],
     reason:
-      'Es gibt veröffentlichte Auswertungen von Wettkampfdaten und frei zugängliche Wettkampfdatenbanken. Beides beschreibt Wettkämpfer, keine Bevölkerung und keine Trainierenden allgemein: ein Perzentil daraus sagt, wo jemand unter Wettkämpfern steht, nicht in der Bevölkerung. Ein solcher Vergleich ist hier noch nicht geprüft und deshalb nicht hinterlegt.',
+      'Die hinterlegten Perzentile stammen aus Wettkampfeinträgen im Kraftdreikampf ohne Ausrüstung. Sie sagen, wo jemand unter Wettkämpfern steht, nicht in der Bevölkerung und nicht unter Trainierenden allgemein. Sie erscheinen deshalb nur mit Hauptsportart Kraftdreikampf auf Wettkampfniveau, von 18 bis 79 Jahren und für ein gehobenes Einer-Maximum. Für alle anderen fehlt eine freie, passende Quelle. Die Altersklassen 12–17 und ab 80 der Quelle sind nicht übernommen.',
     source: {
       study:
         'van den Hoek et al. 2024, J Sci Med Sport 27:734 — Perzentile aus Wettkampfdaten im Kraftdreikampf ohne Ausrüstung',
@@ -329,6 +314,15 @@ export interface ReferenceComparison {
    * Tests, bei denen ein kleinerer Wert besser ist.
    */
   percentFromMedian: number | null
+  /** Nur bei `mean`: Abstand zum Gruppenmittel in Prozent, vorzeichenrichtig zur Leistung. */
+  percentFromMean?: number | null
+  /**
+   * Nur bei `percentiles`, wenn sich kein Perzentil angeben lässt: der Wert
+   * liegt ausserhalb der belegten Reihe (`to: null` = über dem höchsten,
+   * `from: null` = unter dem tiefsten Perzentil) oder zwischen den Nachbarn
+   * einer gesperrten Stützstelle. Trägt keine Stufe.
+   */
+  percentileRange?: { from: number | null; to: number | null } | null
 }
 
 function matches(
@@ -378,7 +372,8 @@ export function compareToReferences(
 }
 
 /** Der Vergleich eines Messwerts mit genau einer Referenz — ob sie zur Person passt, ist schon entschieden. */
-export function compareToEntry(entry: ReferenceEntry, value: number, passedDirection: ScoringDirection): ReferenceComparison {
+export function compareToEntry(entry: ReferenceEntry, measured: number, passedDirection: ScoringDirection): ReferenceComparison {
+  const value = entry.valueFloor ? Math.floor(Number((measured / entry.valueFloor).toFixed(9))) * entry.valueFloor : measured
   // Die Richtung der Quelle gilt vor der übergebenen; sie stimmen überein
   // (Prüffall), aber der Eintrag weiss es genauer.
   const direction = entry.direction ?? passedDirection
@@ -387,6 +382,8 @@ export function compareToEntry(entry: ReferenceEntry, value: number, passedDirec
   let band: ReferenceBand | null = null
   let percentOfAnchor: number | null = null
   let percentFromMedian: number | null = null
+  let percentFromMean: number | null = null
+  let percentileRange: ReferenceComparison['percentileRange'] = null
 
   if (entry.method === 'mean_sd' && entry.mean != null && entry.sd) {
     // Vorzeichen zur Leistung drehen: bei «kleiner ist besser» liegt ein
@@ -396,7 +393,9 @@ export function compareToEntry(entry: ReferenceEntry, value: number, passedDirec
     // Modellperzentil (Normalverteilung angenommen): nie P0 oder P100.
     percentile = Math.min(99, Math.max(1, normalCdf(sdFromMean) * 100))
   } else if (entry.method === 'percentiles' && entry.values) {
-    percentile = interpolate(entry.values, value, entry.percentileAnchors)
+    const place = placeInPercentiles(entry, value)
+    percentile = place.percentile
+    percentileRange = place.range
   } else if (entry.method === 'bands' && entry.bands) {
     const v = roundTo(value, entry.bandRounding)
     band = entry.bands.find((b) => b.upTo == null || v <= b.upTo) ?? null
@@ -405,14 +404,17 @@ export function compareToEntry(entry: ReferenceEntry, value: number, passedDirec
   } else if (entry.method === 'median' && entry.median) {
     const raw = ((value - entry.median) / entry.median) * 100
     percentFromMedian = direction === 'lower_is_better' ? -raw : raw
+  } else if (entry.method === 'mean' && entry.mean) {
+    const raw = ((value - entry.mean) / entry.mean) * 100
+    percentFromMean = direction === 'lower_is_better' ? -raw : raw
   }
 
   if (entry.orientationOnly) {
     // Nur zur Orientierung: das Perzentil wandert in ein eigenes Feld.
     // Stufe, Profil und Bericht lesen `percentile` — dort steht nichts.
-    return { entry, percentile: null, orientationPercentile: percentile, sdFromMean: null, band: null, percentOfAnchor: null, percentFromMedian: null }
+    return { entry, percentile: null, orientationPercentile: percentile, percentileRange, sdFromMean: null, band: null, percentOfAnchor: null, percentFromMedian: null, percentFromMean: null }
   }
-  return { entry, percentile, sdFromMean, band, percentOfAnchor, percentFromMedian }
+  return { entry, percentile, percentileRange, sdFromMean, band, percentOfAnchor, percentFromMedian, percentFromMean }
 }
 
 /**
@@ -427,22 +429,34 @@ export function roundTo(value: number, step: number | undefined): number {
 }
 
 /**
- * Lineare Interpolation zwischen Stützstellen.
+ * Platz eines Werts in der Perzentilreihe: lineare Interpolation zwischen
+ * Stützstellen, die in der Quelle benachbart sind.
  *
  * Nur im belegten Bereich: unterhalb der ersten und oberhalb der letzten
  * Stützstelle sagt die Quelle nichts, dort gibt es kein Perzentil. Klemmen
- * hiesse, einen Randwert als gemessene Einordnung auszugeben.
+ * hiesse, einen Randwert als gemessene Einordnung auszugeben. Dasselbe gilt
+ * über eine gesperrte Stützstelle hinweg. In beiden Fällen steht statt des
+ * Perzentils der Bereich da, der belegt ist («über P90»).
  */
-function interpolate(values: number[], value: number, points?: number[]): number | null {
-  const scale = points ?? (P_ANCHORS as readonly number[])
-  const anchors = values.map((v, i) => ({ value: v, percentile: scale[i] as number }))
+function placeInPercentiles(entry: ReferenceEntry, value: number): { percentile: number | null; range: ReferenceComparison['percentileRange'] } {
+  const scale = entry.percentileAnchors ?? (P_ANCHORS as readonly number[])
+  const anchors = entry.values!.map((v, i) => ({ value: v, percentile: scale[i] as number }))
   const sorted = [...anchors].sort((a, b) => a.value - b.value)
   const lower = [...sorted].reverse().find((a) => a.value <= value)
   const upper = sorted.find((a) => a.value >= value)
-  if (!lower || !upper) return null
-  if (upper.value === lower.value) return Math.max(lower.percentile, upper.percentile)
+  if (!lower || !upper) {
+    const edge = (lower ?? upper)?.percentile
+    if (edge == null) return { percentile: null, range: null }
+    // Welche Seite das ist, sagen die Perzentile selbst — auch bei «kleiner ist besser».
+    const top = edge === Math.max(...anchors.map((a) => a.percentile))
+    return { percentile: null, range: top ? { from: edge, to: null } : { from: null, to: edge } }
+  }
+  if (upper.value === lower.value) return { percentile: Math.max(lower.percentile, upper.percentile), range: null }
+  const from = Math.min(lower.percentile, upper.percentile)
+  const to = Math.max(lower.percentile, upper.percentile)
+  if (entry.withheldAnchors?.some((p) => p > from && p < to)) return { percentile: null, range: { from, to } }
   const share = (value - lower.value) / (upper.value - lower.value)
-  return lower.percentile + share * (upper.percentile - lower.percentile)
+  return { percentile: lower.percentile + share * (upper.percentile - lower.percentile), range: null }
 }
 
 /**

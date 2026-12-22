@@ -3,7 +3,7 @@ import { teamRoster } from '@/domain/athleteName'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, Plus } from 'lucide-react'
+import { ArrowLeft, Plus, X } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { EmptyState } from '@/components/ui/EmptyState'
@@ -13,12 +13,14 @@ import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { newId } from '@/lib/store/localStore'
 import { TEST_BATTERIES } from '@/data/testBatteries'
-import { getTest } from '@/data/testCatalog'
+import { getTest, TEST_CATALOG } from '@/data/testCatalog'
 import { MAX_PARTICIPANTS, runPlan } from '@/domain/testDay'
 import { formatDate } from '@/lib/format'
 import { pick } from '@/i18n/pick'
 import { isDay } from '@/domain/validation'
 import { localDay } from '@/domain/diary'
+import { RosterFilter } from './RosterFilter'
+import { useRosterFilter } from './useRosterFilter'
 
 /**
  * Testtage anlegen und wiederfinden.
@@ -40,12 +42,15 @@ export function TestDayScreen() {
   const [plannedOn, setPlannedOn] = useState(() => localDay())
   const [batterySlug, setBatterySlug] = useState('')
   const [picked, setPicked] = useState<string[]>(() => roster.map((a) => a.id))
+  const filter = useRosterFilter(roster, nameOf)
   const [stationMinutes, setStationMinutes] = useState(20)
   const [startTime, setStartTime] = useState('')
   const [breakMinutes, setBreakMinutes] = useState(0)
 
+  // Ohne Batterie werden die Stationen einzeln gewählt.
+  const [own, setOwn] = useState<string[]>([])
   const battery = TEST_BATTERIES.find((b) => b.slug === batterySlug) ?? null
-  const stations = battery?.testSlugs ?? []
+  const stations = battery?.testSlugs ?? own
   // Mehr nimmt der Speicher nicht an: ein grösserer Testtag ginge beim nächsten Laden verloren.
   const tooMany = picked.length > MAX_PARTICIPANTS
   const canCreate = stations.length > 0 && picked.length > 0 && !tooMany && isDay(plannedOn)
@@ -71,6 +76,7 @@ export function TestDayScreen() {
     })
     setOpen(false)
     setTitle('')
+    setOwn([])
   }
 
   if (role !== 'coach') {
@@ -173,8 +179,20 @@ export function TestDayScreen() {
 
           <div className="border-t border-line px-4 py-3">
             <span className="label-tag">{t('testDay.participants')}</span>
+            <RosterFilter filter={filter} className="mt-2" />
+            {(filter.showSearch || filter.showSport) && (
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                <Button variant="outline" size="sm" onClick={() => setPicked(filter.filtered.map((a) => a.id))} data-testid="pick-shown">
+                  {t('coach.filter.onlyShown')}
+                </Button>
+                <Button variant="ghost" size="sm" onClick={() => setPicked((prev) => prev.filter((id) => !filter.filtered.some((a) => a.id === id)))} data-testid="unpick-shown">
+                  {t('coach.filter.removeShown')}
+                </Button>
+                <span role="status" className="text-[12px] text-ink-muted">{t('compare.selected', { count: picked.length })}</span>
+              </div>
+            )}
             <div className="mt-2 flex flex-wrap gap-2">
-              {roster.map((athlete) => {
+              {filter.filtered.map((athlete) => {
                 const on = picked.includes(athlete.id)
                 return (
                   <label
@@ -200,6 +218,34 @@ export function TestDayScreen() {
           </div>
 
           <div className="border-t border-line px-4 py-3">
+            {!battery && (
+              <div className="mb-2">
+                <label className="block text-[13px]">
+                  <span className="label-tag">{t('testDay.addStation')}</span>
+                  <select
+                    value=""
+                    // Der Speicher fasst 20 Stationen je Testtag (schema.ts).
+                    disabled={own.length >= 20}
+                    onChange={(e) => e.target.value && setOwn((list) => [...list, e.target.value])}
+                    data-testid="testday-add-station"
+                    className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[14px]"
+                  >
+                    <option value="">{t('group.chooseTest')}</option>
+                    {TEST_CATALOG.filter((entry) => !own.includes(entry.slug)).map((entry) => (
+                      <option key={entry.slug} value={entry.slug}>{pick(entry.name, locale)}</option>
+                    ))}
+                  </select>
+                </label>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {own.map((slug) => (
+                    <Button key={slug} variant="outline" size="sm" onClick={() => setOwn((list) => list.filter((s) => s !== slug))} data-testid={`testday-remove-${slug}`} aria-label={t('testDay.removeStation', { name: pick(getTest(slug)?.name, locale) ?? slug })}>
+                      {pick(getTest(slug)?.shortName, locale) ?? slug}
+                      <X size={14} aria-hidden />
+                    </Button>
+                  ))}
+                </div>
+              </div>
+            )}
             {stations.length === 0 ? (
               <p className="text-[12px] text-ink-muted">{t('testDay.needStations')}</p>
             ) : (

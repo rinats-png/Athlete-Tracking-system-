@@ -75,7 +75,8 @@ export type ProcedureSource = 'specific' | 'generic'
  * solche gekennzeichnet — ein allgemeiner Hinweis, der sich als Protokoll
  * ausgibt, wäre schlechter als ein sichtbar allgemeiner Hinweis.
  */
-const GENERIC: Record<ProtocolMode, TestProcedure> = {
+/** Exportiert nur, damit die Übersetzung die Texte findet (`contentRegistry`). */
+export const GENERIC: Record<ProtocolMode, TestProcedure> = {
   attempts: {
     prepare: [
       {
@@ -161,8 +162,8 @@ const GENERIC: Record<ProtocolMode, TestProcedure> = {
     },
     valid: [
       {
-        de: 'Die volle Strecke wurde zurückgelegt und die Zeit von der ersten Bewegung bis zum Ziel genommen.',
-        en: 'The full distance was covered and time taken from first movement to the finish.',
+        de: 'Die ganze Strecke oder Aufgabe wurde bewältigt und die Zeit von der ersten Bewegung bis zum Ende genommen.',
+        en: 'The whole course or task was completed and time taken from first movement to the end.',
       },
     ],
     abort: [
@@ -253,6 +254,17 @@ const GENERIC: Record<ProtocolMode, TestProcedure> = {
 // steht als Parameter davor — so bleibt sichtbar, dass Kniebeuge und Bankdrücken
 // nach demselben Verfahren gemessen werden.
 
+const HEAVY_SINGLES: Bilingual = {
+  de: 'Nach dem Aufwärmen höchstens drei bis fünf schwere Einzelversuche mit 3 bis 5 Minuten Pause. Gewertet wird die höchste Last mit gültiger Ausführung.',
+  en: 'After warm-up, at most three to five heavy singles with 3 to 5 minutes rest. The heaviest load with valid execution counts.',
+}
+
+/** Gewichtheben: Katalog und Protokoll v1.0 erlauben sechs Versuche. */
+const SIX_SINGLES: Bilingual = {
+  de: 'Nach dem Aufwärmen höchstens sechs schwere Einzelversuche mit 3 bis 5 Minuten Pause. Gewertet wird die höchste Last mit gültiger Ausführung.',
+  en: 'After warm-up, at most six heavy singles with 3 to 5 minutes rest. The heaviest load with valid execution counts.',
+}
+
 /**
  * Maximalkraft in einer Wiederholung.
  *
@@ -260,21 +272,18 @@ const GENERIC: Record<ProtocolMode, TestProcedure> = {
  * wenige Sätze mit steigender Last und wachsender Pause, damit die Ermüdung
  * das Ergebnis nicht vor dem letzten Versuch begrenzt.
  */
-const oneRepMax = (lift: Bilingual, depth: Bilingual): TestProcedure => ({
+const oneRepMax = (lift: Bilingual, depth: Bilingual, attempts: Bilingual = HEAVY_SINGLES): TestProcedure => ({
   prepare: [
     {
       de: 'Allgemein aufwärmen, dann Aufwärmsätze mit steigender Last: etwa 8 Wiederholungen leicht, 5 mittel, 3 schwer, 1 nahe am erwarteten Maximum.',
       en: 'Warm up generally, then ramping sets: roughly 8 reps light, 5 moderate, 3 heavy, 1 near the expected maximum.',
     },
     {
-      de: `Aufbau der ${lift.de} vor dem ersten schweren Satz festlegen: Griff- und Standbreite, Ablagen, Hilfsmittel.`,
+      de: `Den Aufbau (${lift.de}) vor dem ersten schweren Satz festlegen: Griff- und Standbreite, Ablagen, Hilfsmittel.`,
       en: `Fix the setup for the ${lift.en} before the first heavy set: grip and stance width, rack position, aids.`,
     },
   ],
-  attempts: {
-    de: 'Nach dem Aufwärmen höchstens drei bis fünf schwere Einzelversuche mit 3 bis 5 Minuten Pause. Gewertet wird die höchste Last mit gültiger Ausführung.',
-    en: 'After warm-up, at most three to five heavy singles with 3 to 5 minutes rest. The heaviest load with valid execution counts.',
-  },
+  attempts,
   valid: [
     depth,
     {
@@ -395,7 +404,7 @@ const verticalJump = (style: Bilingual, extraValid: Bilingual[]): TestProcedure 
 })
 
 /** Richtungswechsel auf einem festen Parcours. */
-const agilityCourse = (layout: Bilingual): TestProcedure => ({
+const agilityCourse = (layout: Bilingual, own: Partial<TestProcedure> = {}): TestProcedure => ({
   prepare: [
     {
       de: 'Aufwärmen mit Läufen, Richtungswechseln und zwei langsamen Durchgängen des Parcours.',
@@ -429,6 +438,7 @@ const agilityCourse = (layout: Bilingual): TestProcedure => ({
       en: 'Keep surface, footwear, starting side and timing method the same.',
     },
   ],
+  ...own,
 })
 
 /** Lauf über eine feste Distanz auf Zeit. */
@@ -558,6 +568,7 @@ export const TEST_PROCEDURES: Record<string, TestProcedure> = {
       'Die Hantel wird in einer Bewegung auf den Schultern aufgefangen und im aufrechten Stand kontrolliert.',
       'The bar is received on the shoulders in one movement and controlled standing upright.',
     ),
+    SIX_SINGLES,
   ),
   snatch_1rm: oneRepMax(
     bi('Reissen', 'snatch'),
@@ -565,6 +576,7 @@ export const TEST_PROCEDURES: Record<string, TestProcedure> = {
       'Die Hantel geht in einer Bewegung vom Boden über den Kopf und wird dort im Stand kontrolliert.',
       'The bar travels from floor to overhead in one movement and is controlled standing.',
     ),
+    SIX_SINGLES,
   ),
   clean_and_jerk_1rm: oneRepMax(
     bi('Umsetzen und Stossen', 'clean and jerk'),
@@ -572,6 +584,7 @@ export const TEST_PROCEDURES: Record<string, TestProcedure> = {
       'Beide Teile werden abgeschlossen; die Hantel steht am Ende über dem Kopf, Arme und Beine gestreckt.',
       'Both parts are completed; the bar finishes overhead with arms and legs extended.',
     ),
+    SIX_SINGLES,
   ),
   weighted_pull_up_1rm: oneRepMax(
     bi('Klimmzug mit Zusatzlast', 'weighted pull-up'),
@@ -602,8 +615,8 @@ export const TEST_PROCEDURES: Record<string, TestProcedure> = {
   ),
   squat_jump: verticalJump(
     bi(
-      'Aus der gehaltenen Hocke, etwa 90 Grad im Knie, zwei Sekunden ruhig stehen.',
-      'From a held squat, about 90 degrees at the knee, still for two seconds.',
+      'Aus der gehaltenen Hocke, etwa 90 Grad im Knie, zwei oder drei Sekunden ruhig stehen.',
+      'From a held squat, about 90 degrees at the knee, still for two or three seconds.',
     ),
     [
       bi(
@@ -669,6 +682,15 @@ export const TEST_PROCEDURES: Record<string, TestProcedure> = {
       'Drei Markierungen in einer Linie im Abstand von 4,57 m (5 yd) setzen; Start an der mittleren.',
       'Set three markers in a line 4.57 m (5 yd) apart; start at the middle one.',
     ),
+    {
+      // Der Katalog verlangt die Berührung mit der Hand — Umlaufen genügt hier nicht.
+      valid: [
+        bi(
+          'Jede Linie wird mit der Hand berührt. Ohne Berührung ist der Versuch ungültig.',
+          'Each line is touched by hand. Without the touch the attempt is invalid.',
+        ),
+      ],
+    },
   ),
   t_test_agility: agilityCourse(
     bi(
@@ -681,6 +703,13 @@ export const TEST_PROCEDURES: Record<string, TestProcedure> = {
       'Feld von 10 m Länge und 5 m Breite abstecken, vier Markierungen mittig im Abstand von 3,3 m.',
       'Mark a 10 m by 5 m area with four cones down the centre 3.3 m apart.',
     ),
+    {
+      // Katalog und Protokoll v1.0: genau zwei Läufe.
+      attempts: bi(
+        'Zwei Versuche mit mindestens 3 Minuten Pause. Gewertet wird der schnellste gültige.',
+        'Two attempts with at least 3 minutes rest. The fastest valid one counts.',
+      ),
+    },
   ),
 
   // Ausdauer über feste Distanz
@@ -930,8 +959,8 @@ export const TEST_PROCEDURES: Record<string, TestProcedure> = {
     ],
     standardise: [
       bi(
-        'Armhaltung gleich halten: am Körper anliegend oder ausgestreckt ergibt verschiedene Werte.',
-        'Keep the arm position: at the side or extended gives different values.',
+        'Körper- und Armhaltung gleich halten: sitzend oder stehend, am Körper anliegend oder ausgestreckt ergibt verschiedene Werte.',
+        'Keep body posture and arm position: seated or standing, at the side or extended gives different values.',
       ),
       bi(
         'Dasselbe Gerät und dieselbe Griffweite verwenden.',
@@ -985,6 +1014,65 @@ export const TEST_PROCEDURES: Record<string, TestProcedure> = {
 }
 
 /**
+ * Allgemeine Vorschrift für Tests, auf die die Vorschrift ihres Modus nicht
+ * passt: Halten, Zählen, Sprünge, Läufe in Serie, Schwellenstufen. Sie nennt
+ * selbst keine Versuchszahl und keine Pause, sondern verweist auf die
+ * Anleitung — sonst widersprächen sich zwei Texte auf demselben Bildschirm.
+ */
+export const AS_INSTRUCTED: TestProcedure = {
+  prepare: [GENERIC.attempts.prepare[0]],
+  attempts: {
+    de: 'Versuche und Pausen so wie in der Anleitung dieses Tests; wo sie nichts vorgibt, bei jeder Messung gleich halten.',
+    en: 'Attempts and rest as in the instructions for this test; where they give none, keep them the same every time.',
+  },
+  valid: GENERIC.attempts.valid,
+  abort: [
+    {
+      de: 'Bei Schmerz oder Schwindel abbrechen; diesen Versuch nicht eintragen.',
+      en: 'Stop on pain or dizziness; do not record that attempt.',
+    },
+  ],
+  standardise: GENERIC.attempts.standardise,
+}
+
+/** Die Anleitung dieser Tests gibt Ablauf, Versuche oder Wertung selbst vor. */
+const OWN_SEQUENCE = new Set([
+  'fatigue_circuit_4x30s',
+  'repeated_sprint_bike',
+  'opener_simulation',
+  'dips_max_reps',
+  'inverted_row_max_reps',
+  'vt1_talk_test',
+  'lactate_step_test',
+])
+
+/** Diese Anleitungen verlangen Ruhe oder ein eigenes, ruhiges Einfahren — nicht das Aufwärmen bis zur Zielintensität. */
+const OWN_WARM_UP = new Set(['ruffier_dickson_test', 'hr_drift_test', 'submax_efficiency_bike', 'hr_recovery_60s'])
+
+export const COUNT_REPS: TestProcedure = {
+  ...GENERIC.amrap,
+  attempts: {
+    de: 'Ein Versuch über die feste Zeit. Gezählt werden vollständige Wiederholungen.',
+    en: 'One attempt over the fixed time. Count complete repetitions.',
+  },
+}
+
+export function genericProcedureFor(test: TestDefinition): TestProcedure {
+  const { mode } = test.protocol
+  // «Ein Versuch auf Zeit» gilt nur, wo eine kürzere Zeit das bessere Ergebnis ist.
+  const timeTrial = test.primaryMetric === 'durationSeconds' && test.direction === 'lower_is_better'
+  if (OWN_SEQUENCE.has(test.slug) || (mode === 'stopwatch' && !timeTrial)) return AS_INSTRUCTED
+  if (mode === 'countdown' && OWN_WARM_UP.has(test.slug)) {
+    return { ...GENERIC.countdown, prepare: GENERIC.countdown.prepare.slice(1) }
+  }
+  // Ohne Feld für angefangene Runden werden Wiederholungen gezählt, keine Runden.
+  if (mode === 'amrap' && !test.fields.some((f) => f.key === 'partialReps')) {
+    return COUNT_REPS
+  }
+  return GENERIC[mode]
+}
+
+/**
  * Die Vorschrift zu einem Test, mit der Angabe, woher sie stammt.
  *
  * `generic` heisst: aus dem Testmodus abgeleitet, nicht für diesen Test
@@ -1004,13 +1092,23 @@ export function procedureFor(test: TestDefinition): {
   if (library && isCompleteProcedure(library)) {
     return { procedure: withProtocolV1(test.slug, library), source: 'specific' }
   }
-  return { procedure: withProtocolV1(test.slug, GENERIC[test.protocol.mode]), source: 'generic' }
+  return { procedure: withProtocolV1(test.slug, genericProcedureFor(test)), source: 'generic' }
 }
 
 /**
  * Hängt die Entscheidungen aus Protokoll v1.0 an die Vorschrift an. Die
  * Grundvorschrift bleibt stehen; v1.0 präzisiert sie, ersetzt sie nicht.
  */
+/** Zwei Sätze aneinander, in jeder Sprache, die beide kennen — sonst fiele der Text auf Englisch zurück. */
+function joinText(a: Bilingual, b: Bilingual): Bilingual {
+  const out = { de: `${a.de} ${b.de}`, en: `${a.en} ${b.en}` } as Record<string, string>
+  for (const [lang, text] of Object.entries(a)) {
+    const next = (b as Record<string, string>)[lang]
+    if (next) out[lang] = `${text} ${next}`
+  }
+  return out as Bilingual
+}
+
 function withProtocolV1(slug: string, base: TestProcedure): TestProcedure {
   const spec = protocolSpecFor(slug)
   if (!spec) return base
@@ -1018,7 +1116,7 @@ function withProtocolV1(slug: string, base: TestProcedure): TestProcedure {
     ...base,
     attempts: spec.attempts
       ? base.attempts
-        ? { de: `${base.attempts.de} ${spec.attempts.de}`, en: `${base.attempts.en} ${spec.attempts.en}` }
+        ? joinText(base.attempts, spec.attempts)
         : spec.attempts
       : base.attempts,
     valid: [...base.valid, ...(spec.valid ?? [])],

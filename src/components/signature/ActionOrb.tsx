@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils'
 /**
  * Der Action Orb — die eine Schnellaktion, überall erreichbar.
  *
- * Beim Antippen fächern die Aktionen nach oben auf und ziehen sich beim
+ * Beim Antippen fächern die Aktionen nach unten auf und ziehen sich beim
  * Schliessen in den Orb zurück. Die Bewegung ist die Aussage: die Aktionen
  * KOMMEN aus diesem Knopf, sie erscheinen nicht daneben.
  *
@@ -20,28 +20,23 @@ import { cn } from '@/lib/utils'
  * und der Timer, der auf jedem Bildschirm läuft (27. Oktober 2026). «Aus
  * Tabelle übernehmen» steht dafür im Profil.
  *
- * PLATZ: Der Knopf überdeckt nie Inhalt. Als schwebender Knopf über dem
- * Inhalt lag er über den Treffern der Listen (Suche) und verdeckte dort den
- * rechten «Start»-Knopf. Jetzt sitzt er dort, wo ohnehin kein Inhalt ist:
- *
- *   dock    auf dem Telefon in der Navigationsleiste unten rechts; das Dock
- *           daneben ist um seine Breite schmaler (`BottomNav`). Der Fächer
- *           öffnet sich nach oben und liegt nur offen über dem Inhalt.
- *   header  ab lg in der Kopfzeile; der Fächer öffnet sich nach unten.
+ * PLATZ: Der Knopf überdeckt nie Inhalt. Er sitzt auf jeder Breite in der
+ * Kopfzeile (17B: die Leiste unten trägt nur die Bereiche) und bleibt dort
+ * leise — die Haupttaste einer Seite steht in der Seite. Der Fächer öffnet
+ * sich nach unten und liegt nur offen über dem Inhalt.
  *
  * ZUR BEDIENBARKEIT: der Fächer ist ein Menü mit echtem Fokus, schliesst
  * auf Escape und bei einem Klick daneben, und jede Aktion ist ein Knopf mit
  * sichtbarer Beschriftung — nicht nur ein Symbol. Ein Symbolfächer ohne
  * Text ist für den, der ihn zum ersten Mal sieht, ein Rätsel.
  */
-export function ActionOrb({ placement = 'dock' }: { placement?: 'dock' | 'header' }) {
+export function ActionOrb() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
   const root = useRef<HTMLDivElement>(null)
   const toggle = useRef<HTMLButtonElement>(null)
   const menuId = useId()
-  const header = placement === 'header'
 
   useEffect(() => {
     if (!open) return
@@ -49,7 +44,7 @@ export function ActionOrb({ placement = 'dock' }: { placement?: 'dock' | 'header
     // Fokuswechsel liefe Tab an den Aktionen vorbei. Beim Öffnen geht der
     // Fokus auf die Aktion am Knopf, Escape bringt ihn zum Knopf zurück.
     const items = root.current?.querySelectorAll<HTMLButtonElement>(':scope > ul button')
-    if (items?.length) items[header ? 0 : items.length - 1].focus()
+    if (items?.length) items[0].focus()
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setOpen(false)
@@ -65,7 +60,7 @@ export function ActionOrb({ placement = 'dock' }: { placement?: 'dock' | 'header
       document.removeEventListener('keydown', onKey)
       document.removeEventListener('pointerdown', onPointer)
     }
-  }, [open, header])
+  }, [open])
 
   const { role } = useAppData()
   // Trainer: der Testtag stand vorher als eigene Position in der Leiste;
@@ -83,26 +78,15 @@ export function ActionOrb({ placement = 'dock' }: { placement?: 'dock' | 'header
   return (
     <div
       ref={root}
-      data-placement={placement}
-      className={cn(
-        // Ein schwebender Knopf im Ausdruck ist ein Fleck auf dem Papier.
-        'no-print',
-        header
-          ? // Kopfzeile: nur ab lg, dort trägt sie die Navigation.
-            'relative hidden lg:block'
-          : // Dock: mittlere der fünf Positionen (BottomNav); der Fächer öffnet nach oben.
-            'relative flex flex-col items-center lg:hidden',
-      )}
+      // Ein schwebender Knopf im Ausdruck ist ein Fleck auf dem Papier.
+      className="no-print relative shrink-0"
     >
       <ul
         id={menuId}
         hidden={!open}
-        className={cn(
-          'flex flex-col items-end gap-2',
-          // Offen liegt der Fächer über dem Inhalt: das ist gewollt und
-          // dauert nur, bis man wählt, daneben tippt oder Escape drückt.
-          header ? 'absolute top-full right-0 mt-2 w-max' : 'absolute bottom-full left-1/2 mb-4 w-max -translate-x-1/2 items-center',
-        )}
+        // Offen liegt der Fächer über dem Inhalt: das ist gewollt und
+        // dauert nur, bis man wählt, daneben tippt oder Escape drückt.
+        className="absolute top-full right-0 mt-2 flex w-max max-w-[calc(100vw-5rem)] flex-col items-end gap-2"
       >
         {actions.map((action, i) => (
           <li
@@ -111,7 +95,7 @@ export function ActionOrb({ placement = 'dock' }: { placement?: 'dock' | 'header
               // Gestaffelt, vom Knopf weg: der Fächer öffnet sich aus dem
               // Orb heraus, statt als Block zu erscheinen.
               animation: `rise var(--motion-base) var(--ease-out) backwards`,
-              animationDelay: `${(header ? i : actions.length - 1 - i) * 45}ms`,
+              animationDelay: `${i * 45}ms`,
             }}
           >
             <button
@@ -142,16 +126,14 @@ export function ActionOrb({ placement = 'dock' }: { placement?: 'dock' | 'header
         aria-controls={menuId}
         aria-label={open ? t('actionOrb.close') : t('actionOrb.open')}
         onClick={() => setOpen((v) => !v)}
-        style={{ background: 'var(--k-action)', color: 'var(--k-action-ink)' }}
         className={cn(
-          'flex items-center justify-center rounded-pill shadow-[inset_0_1px_0_var(--glass-edge),var(--elev-2)]',
-          header ? 'size-11' : 'size-[54px]',
+          'flex size-11 items-center justify-center rounded-pill text-ink-secondary hover:text-ink',
           'transition-transform duration-[var(--motion-base)] ease-[var(--ease-out)]',
           'active:scale-95',
           open && 'rotate-45',
         )}
       >
-        <Plus size={header ? 22 : 24} strokeWidth={2.2} aria-hidden />
+        <Plus size={23} strokeWidth={2} aria-hidden />
       </button>
     </div>
   )

@@ -1,0 +1,5 @@
+test,geschlecht,altersgruppe,population,n,kennzahl,wert,einheit,doi,fundstelle
+lactate_step_test,m,"15,8 ± 1,4","Nachwuchskader verschiedener Sportarten, NRW",45,mittel_vlt2,3.61,m/s,10.1007/s00421-022-05084-1,Tabelle 1
+lactate_step_test,m,"15,8 ± 1,4","Nachwuchskader verschiedener Sportarten, NRW",45,sd_vlt2,0.41,m/s,10.1007/s00421-022-05084-1,Tabelle 1
+lactate_step_test,w,"15,2 ± 1,1","Nachwuchskader verschiedener Sportarten, NRW",55,mittel_vlt2,3.19,m/s,10.1007/s00421-022-05084-1,Tabelle 1
+lactate_step_test,w,"15,2 ± 1,1","Nachwuchskader verschiedener Sportarten, NRW",55,sd_vlt2,0.24,m/s,10.1007/s00421-022-05084-1,Tabelle 1

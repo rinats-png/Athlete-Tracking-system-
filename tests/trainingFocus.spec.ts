@@ -193,11 +193,8 @@ test.describe('Im Bericht und in der App', () => {
     await expect(page.getByRole('heading', { name: 'Trainingsschwerpunkte' })).toBeVisible()
     await expect(page.getByText(/Gewicht halten, Last weiter aufbauen/)).toBeVisible()
     // Daneben steht die GEMESSENE Antwort, nicht eine Einschätzung. Im
-    // Demobestand liegen je Test drei Messungen — zu wenige für eine Aussage
-    // über die Streuung, und genau das sagt der Bericht dann auch, statt
-    // einen Fortschritt zu behaupten.
-    await expect(
-      page.getByText(/Für eine Aussage über die Streuung fehlen noch Messungen/).first(),
-    ).toBeVisible()
+    // Demobestand liegen je Test drei Messungen — zu wenige für ein Urteil.
+    // Der Unterschied steht da, und dass offen ist, was er bedeutet.
+    await expect(page.getByText(/nachgemessen: .*Unterschied\. Ob das mehr ist als Schwankung, ist noch offen\./).first()).toBeVisible()
   })
 })

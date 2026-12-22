@@ -12,8 +12,10 @@ import { groupStats } from '@/domain/groupStats'
 import { progressOf, stationState } from '@/domain/testDay'
 import { formatDate, formatNumber } from '@/lib/format'
 import { pick } from '@/i18n/pick'
-import { ScrollRegion } from './ScrollRegion'
+import { ScrollRegion } from '@/components/ui/ScrollRegion'
 import { useAthleteNames } from './useAthleteNames'
+import { RosterFilter, useSportName } from './RosterFilter'
+import { useRosterFilter } from './useRosterFilter'
 
 /**
  * Das Blatt zu einem Testtag. Nenner je Station sind die Anwesenden ohne die
@@ -26,8 +28,14 @@ export function TestDayReport({ day }: { day: StoredTestDay }) {
   const { athletes } = useAppData()
   const nameOf = useAthleteNames()
 
-  const present = athletes.filter((a) => day.athleteIds.includes(a.id))
-  const absent = athletes.filter((a) => day.absentIds.includes(a.id))
+  const invited = athletes.filter((a) => day.athleteIds.includes(a.id) || day.absentIds.includes(a.id))
+  const filter = useRosterFilter(invited, nameOf)
+  const sportName = useSportName()
+  const inFilter = new Set(filter.filtered.map((a) => a.id))
+  const present = filter.filtered.filter((a) => day.athleteIds.includes(a.id))
+  const absent = filter.filtered.filter((a) => day.absentIds.includes(a.id))
+  // Stationszahlen gelten für dieselbe Auswahl wie die Namen.
+  const shownDay = filter.active ? { ...day, athleteIds: day.athleteIds.filter((id) => inFilter.has(id)) } : day
   const names = (list: { id: string }[]) => list.map((a) => nameOf(a.id)).join(', ')
   const num = (v: number | null) => (v == null ? '—' : formatNumber(v, locale, 2))
 
@@ -50,6 +58,14 @@ export function TestDayReport({ day }: { day: StoredTestDay }) {
           </Button>
         }
       />
+
+      <RosterFilter filter={filter} className="mb-4" />
+      {/* Ein gedrucktes Teilblatt muss sagen, dass es eines ist. */}
+      {filter.active && (
+        <p className="mb-3 text-[13px] text-ink-secondary" data-testid="report-selection">
+          {[filter.sport && sportName(filter.sport), filter.query.trim()].filter(Boolean).join(' · ')} · {t('coach.filter.shown', { shown: filter.filtered.length, total: filter.total })}
+        </p>
+      )}
 
       <Panel className="mb-4">
         <PanelHeader title={t('testDay.attendance')} />
@@ -74,7 +90,7 @@ export function TestDayReport({ day }: { day: StoredTestDay }) {
               </tr>
             </thead>
             <tbody>
-              {progressOf(day, athletes).map((station) => {
+              {progressOf(shownDay, athletes).map((station) => {
                 const test = getTest(station.slug)
                 const by = (state: string) => present.filter((a) => stationState(day, a, station.slug) === state)
                 const skipped = by('skipped')

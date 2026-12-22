@@ -195,18 +195,19 @@ test('M4: bei Zeiten liegen die Schwächeren über dem eigenen Wert, in 8 Sprach
   }
 })
 
-test('M5: Messstreuung ist die Schwankung, nicht die Nachweisgrenze; Zahlen im Format der Sprache', async ({ page }) => {
+test('M5: der Text nennt die Nachweisgrenze mit Einheit, wie der Block darunter; Zahlen im Format der Sprache', async ({ page }) => {
   const series = [50, 51, 50, 51].map((gripKg, i) => result('grip_strength', { gripKg }, { performedAt: `2026-0${i + 1}-05T09:00:00.000Z` }))
   const last = result('grip_strength', { gripKg: 51.5 })
   const all = [...series, last]
   const change = changeReport(all, last)
   const { params } = linesOf(last, ratingOn('grip_strength', 'gripKg', 50, 'percentiles'), all)[1]
-  expect(params).toMatchObject({ error: formatNumber(change.typicalErrorPercent, 'de', 1), detectable: formatNumber(change.detectablePercent, 'de', 1) })
-  expect(params!.error).not.toBe(params!.detectable)
-  for (const locale of LOCALES) for (const key of ['changeNoise', 'changeBetter', 'changeWorse']) expect(extra(locale).meaning[key], locale).toMatch(/\{\{error\}\}.*\{\{detectable\}\}/)
+  // Mittel 50,5, Streuung 0,707: 51,5 liegt 2,0 % darüber, die Grenze bei 6,2 %.
+  expect(params).toMatchObject({ change: '2,0\u00a0%', limit: `${formatNumber(change.detectablePercent, 'de', 1)}\u00a0%` })
+  for (const locale of LOCALES) for (const key of ['changeNoise', 'changeBetter', 'changeWorse']) expect(extra(locale).meaning[key], locale).toMatch(/\{\{change\}\}[^]*\{\{limit\}\}/)
   await seed(page, all)
   await open(page, last)
-  await expect(page.getByText(`Deine Messstreuung liegt bei ${params!.error} %`)).toBeVisible()
+  await expect(page.getByText(/Unterschied zu deinen Messungen davor\. Erst mehr als/)).toBeVisible()
+  await expect(page.getByTestId('development-comparison')).toContainText(String(params!.limit))
 })
 
 test('M6: Sprintzeiten tragen Hundertstel, gerundet wird vor dem Zerlegen', async ({ page }) => {

@@ -7,6 +7,7 @@ import { referenceAt } from '@/data/referencesArchive'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { PerformanceLevel, ScoringDirection, Sex } from '@/types/domain'
 import { isOutdatedProtocol } from '@/domain/protocolRevision'
+import { isVariantKey } from '@/domain/testVariants'
 
 /**
  * Die EINE Auswahl der Referenz — für Ergebnis, Testdetail, Profil, Bericht,
@@ -97,6 +98,10 @@ export interface SubjectContext {
   method?: string | null
   /** Fassung der Anleitung, nach der gemessen wurde; fehlend oder null: unbekannt. */
   protocolVersion?: string | null
+  /** An der Messung ist eine Abweichung vom Protokoll oder ein Abbruch vermerkt. */
+  protocolDeviated?: boolean
+  /** Die Eingaben der Messung; `selectReferences` trägt sie ein. */
+  values?: Record<string, number>
 }
 
 /** Alles, was eine Einordnung über die Person wissen muss — Hauptsportart zuerst. */
@@ -137,6 +142,7 @@ export function subjectOf(result: StoredResult, context: RatingContext): Subject
     mainSport: context.mainSport,
     method: result.protocol?.method ?? null,
     protocolVersion: result.protocol?.version ?? null,
+    protocolDeviated: !!((result.protocol?.deviation ?? '').trim() || (result.protocol?.abortReason ?? '').trim()),
   }
 }
 
@@ -150,35 +156,50 @@ export type SelectionReason =
 export type ExclusionReason =
   | 'sex_unknown' | 'age_unknown' | 'sex_mismatch' | 'age_mismatch' | 'discipline_mismatch'
   // Von der Quelle verlangt (`ReferenceEntry.requires`): unbekannt schliesst aus wie abweichend.
-  | 'protocol_unknown' | 'protocol_mismatch' | 'method_unknown' | 'method_mismatch'
+  | 'protocol_unknown' | 'protocol_mismatch' | 'protocol_deviation' | 'method_unknown' | 'method_mismatch'
+  | 'setting_unknown' | 'setting_mismatch' | 'variant_unknown' | 'variant_mismatch'
   | 'level_unknown' | 'level_mismatch' | 'position_unknown' | 'position_mismatch'
   | 'weight_class_unknown' | 'weight_class_mismatch'
 /**
  * Warum es keine Stufe gibt.
  *
- *   orientation_only    nur ein Perzentil zur Orientierung (Protokoll weicht ab)
+ *   orientation_only    nur ein Perzentil zur Orientierung (Protokoll oder Gruppe weicht ab)
+ *   mean_only           die Quelle erlaubt nur den Abstand zum Gruppenmittel
+ *   above_range, below_range  die Leistung liegt über dem höchsten oder unter
+ *                       dem niedrigsten belegten Wert der Gruppe
+ *   range_only          belegt ist nur ein Bereich, kein Rang (gesperrte Stützstelle)
+ *   implausible_value   der gespeicherte Wert kann kein Messwert sein
+ *   age_open            die Altersgrenze der Quelle ist für dieses Alter ungeklärt
  *   comparison_locked   belegte Norm, Fremdvergleich gesperrt (Protokoll weicht ab)
  *   old_protocol        nach einer früheren Anleitung gemessen (protocolRevision.ts)
  *   license_pending     belegte Norm, Nutzung nicht geklärt (etwa CC BY-NC)
  *   reference_withdrawn der frühere Vergleichswert ist zurückgezogen (Quellenprüfung)
  *   no_level …          die Quelle verlangt eine Angabe, die am Profil oder an der Messung fehlt
  *   other_method        die Norm gilt für ein anderes Messverfahren oder eine andere Anleitung
+ *   protocol_deviation  an der Messung ist eine Abweichung vom Protokoll vermerkt
+ *   other_setting       eine Vorgabe der Quelle ist nicht erfüllt (Einzelwiederholung, Ballgewicht)
+ *   no_variant, other_variant  die Norm gilt für eine Durchführung (sitzend, Haltezeit …),
+ *                       die an der Messung fehlt oder abweicht
  *   other_group         die Norm gilt für ein anderes Niveau, eine andere Position oder Gewichtsklasse
  */
 export type RatingGap =
-  | 'no_value' | 'no_sex' | 'no_age' | 'no_reference' | 'anchor_only' | 'median_only'
+  | 'no_value' | 'no_sex' | 'no_age' | 'no_reference' | 'anchor_only' | 'median_only' | 'mean_only'
+  | 'above_range' | 'below_range' | 'range_only' | 'implausible_value' | 'age_open'
   | 'orientation_only' | 'comparison_locked' | 'license_pending' | 'old_protocol' | 'reference_withdrawn'
   | 'no_level' | 'no_position' | 'no_weight_class' | 'no_method' | 'other_method' | 'other_group'
+  | 'protocol_deviation' | 'other_setting' | 'no_variant' | 'other_variant'
 
 const WITHHELD_GAP: Record<WithheldReference['reason'], RatingGap> = {
   protocol: 'comparison_locked',
   license: 'license_pending',
   review: 'reference_withdrawn',
+  age: 'age_open',
 }
 
 /**
- * Ausschlüsse von Normen, die nach Sportart, Alter und Geschlecht passen, als
- * Grund. Behebbares zuerst: eine fehlende Angabe lässt sich nachtragen.
+ * Ausschlüsse von Normen, deren Sportart, Alter und Geschlecht nicht
+ * widersprechen, als Grund. Behebbares zuerst: eine fehlende Angabe lässt sich
+ * nachtragen.
  */
 const REQUIREMENT_GAPS: [ExclusionReason, RatingGap][] = [
   ['level_unknown', 'no_level'],
@@ -186,12 +207,23 @@ const REQUIREMENT_GAPS: [ExclusionReason, RatingGap][] = [
   ['weight_class_unknown', 'no_weight_class'],
   ['method_unknown', 'no_method'],
   ['protocol_unknown', 'no_method'],
+  ['variant_unknown', 'no_variant'],
+  ['protocol_deviation', 'protocol_deviation'],
+  ['setting_unknown', 'other_setting'],
+  ['setting_mismatch', 'other_setting'],
+  ['variant_mismatch', 'other_variant'],
   ['method_mismatch', 'other_method'],
   ['protocol_mismatch', 'other_method'],
   ['level_mismatch', 'other_group'],
   ['position_mismatch', 'other_group'],
   ['weight_class_mismatch', 'other_group'],
 ]
+
+/** Was die Quelle hergibt, wenn daraus keine Stufe folgt. */
+function gapOfComparison({ entry, percentileRange }: ReferenceComparison): RatingGap {
+  if (percentileRange) return percentileRange.to == null ? 'above_range' : percentileRange.from == null ? 'below_range' : 'range_only'
+  return entry.method === 'median' ? 'median_only' : entry.method === 'mean' ? 'mean_only' : 'anchor_only'
+}
 
 export interface Candidate {
   ruleId: string
@@ -237,7 +269,7 @@ function rank(c: ReferenceComparison, disciplineIds: string[]): number {
   }
   score += { A: 30, B: 20, C: 10, D: 0 }[entry.quality]
   if (ratable(c)) score += 5
-  else if (entry.method === 'median') score += 2
+  else if (entry.method === 'median' || entry.method === 'mean') score += 2
   return score
 }
 
@@ -265,51 +297,85 @@ const plain = (value: string | null | undefined) =>
 const plainClass = (value: string | null | undefined) => plain(value).replace(/kg$/, '').replace(/\s/g, '')
 
 /**
- * Weitere Merkmale, die die Quelle verlangt. Freitext zählt nur bei gleicher
- * Angabe: ein ähnlich klingendes Wort ist keine Bestätigung.
+ * Weitere Merkmale, die die Quelle verlangt und die fehlen oder abweichen.
+ * Freitext zählt nur bei gleicher Angabe: ein ähnlich klingendes Wort ist
+ * keine Bestätigung.
  */
-function requirementOf(entry: ReferenceEntry, subject: SubjectContext): ExclusionReason | null {
+function requirementsNotMet(entry: ReferenceEntry, subject: SubjectContext): ExclusionReason[] {
   const { requires } = entry
-  if (!requires) return null
+  if (!requires) return []
+  const reasons: ExclusionReason[] = []
   if (requires.protocolVersions) {
-    if (!subject.protocolVersion) return 'protocol_unknown'
-    if (!requires.protocolVersions.includes(subject.protocolVersion)) return 'protocol_mismatch'
+    if (!subject.protocolVersion) reasons.push('protocol_unknown')
+    else if (!requires.protocolVersions.includes(subject.protocolVersion)) reasons.push('protocol_mismatch')
   }
+  // Wer Verfahren oder Fassung verlangt, meint den vollständigen Ablauf: Abbruch und Abweichung zählen.
+  if ((requires.protocolVersions || requires.methods) && subject.protocolDeviated) reasons.push('protocol_deviation')
   if (requires.methods) {
-    if (!subject.method) return 'method_unknown'
-    if (!(requires.methods as string[]).includes(subject.method)) return 'method_mismatch'
+    if (!subject.method) reasons.push('method_unknown')
+    else if (!(requires.methods as string[]).includes(subject.method)) reasons.push('method_mismatch')
+  }
+  for (const [key, wanted] of Object.entries(requires.values ?? {})) {
+    const value = subject.values?.[key]
+    const kind = isVariantKey(entry.testSlug, key) ? 'variant' : 'setting'
+    if (value == null) reasons.push(`${kind}_unknown`)
+    else if (value !== wanted) reasons.push(`${kind}_mismatch`)
   }
   const main = subject.mainSport
   const own = !entry.disciplineIds || (main?.disciplineId != null && entry.disciplineIds.includes(main.disciplineId))
   if (requires.performanceLevels) {
-    if (!own || !main?.performanceLevel) return 'level_unknown'
-    if (!requires.performanceLevels.includes(main.performanceLevel)) return 'level_mismatch'
+    if (!own || !main?.performanceLevel) reasons.push('level_unknown')
+    else if (!requires.performanceLevels.includes(main.performanceLevel)) reasons.push('level_mismatch')
   }
   // Das Profil hat für Position und Disziplin ein Feld; verlangt die Quelle beides, passt es nie.
   for (const wanted of [requires.event, requires.position]) {
     if (!wanted) continue
-    if (!own || !plain(main?.position)) return 'position_unknown'
-    if (plain(main?.position) !== plain(wanted)) return 'position_mismatch'
+    if (!own || !plain(main?.position)) reasons.push('position_unknown')
+    else if (plain(main?.position) !== plain(wanted)) reasons.push('position_mismatch')
   }
   if (requires.weightClass) {
-    if (!own || !plainClass(main?.weightClass)) return 'weight_class_unknown'
-    if (plainClass(main?.weightClass) !== plainClass(requires.weightClass)) return 'weight_class_mismatch'
+    if (!own || !plainClass(main?.weightClass)) reasons.push('weight_class_unknown')
+    else if (plainClass(main?.weightClass) !== plainClass(requires.weightClass)) reasons.push('weight_class_mismatch')
   }
-  return null
+  return reasons
 }
 
-/** Warum eine Referenz nicht zur Person passt; null: sie passt. */
+/**
+ * Warum eine Referenz nicht zur Person passt; null: sie passt.
+ *
+ * Eine Abweichung geht vor einer fehlenden Angabe: passt schon das Alter
+ * nicht, ändert ein nachgetragenes Geschlecht nichts, und niemand soll dazu
+ * aufgefordert werden.
+ */
 export function exclusionOf(entry: ReferenceEntry, subject: SubjectContext): ExclusionReason | null {
   if (entry.disciplineIds && !subject.disciplineIds.some((id) => entry.disciplineIds!.includes(id))) {
     return 'discipline_mismatch'
   }
+  const reasons: ExclusionReason[] = []
   if (entry.sex !== 'all' && entry.sex !== subject.sex) {
-    return subject.sex === 'male' || subject.sex === 'female' ? 'sex_mismatch' : 'sex_unknown'
+    reasons.push(subject.sex === 'male' || subject.sex === 'female' ? 'sex_mismatch' : 'sex_unknown')
   }
   if (subject.ageYears == null) {
-    if (entry.ageMin > 0 || entry.ageMax < 120) return 'age_unknown'
-  } else if (subject.ageYears < entry.ageMin || subject.ageYears > entry.ageMax) return 'age_mismatch'
-  return requirementOf(entry, subject)
+    if (entry.ageMin > 0 || entry.ageMax < 120) reasons.push('age_unknown')
+  } else if (subject.ageYears < entry.ageMin || subject.ageYears > entry.ageMax) reasons.push('age_mismatch')
+  reasons.push(...requirementsNotMet(entry, subject))
+  return reasons.find((reason) => !reason.endsWith('_unknown')) ?? reasons[0] ?? null
+}
+
+/**
+ * Die Messvarianten, für die es einen Vergleich mit Stufe oder Rang gibt; mit
+ * Person nur die, deren Gruppe ihr nicht widerspricht. Die Oberfläche schlägt
+ * sie vor, vorbelegt wird nichts.
+ */
+export function referencedChoices(testSlug: string, key: string, person?: SubjectContext): number[] {
+  const fits = (entry: ReferenceEntry) => {
+    const reason = person && exclusionOf(entry, { ...person, values: entry.requires?.values })
+    return !reason || reason.endsWith('_unknown')
+  }
+  const wanted = REFERENCES.flatMap((e) =>
+    e.testSlug === testSlug && !e.orientationOnly && e.requires?.values?.[key] != null && fits(e) ? [e.requires.values[key]] : [],
+  )
+  return [...new Set(wanted)]
 }
 
 function candidateOf(comparison: ReferenceComparison, metricKey: string, direction: ScoringDirection, reasons: SelectionReason[]): Candidate {
@@ -335,9 +401,10 @@ function candidateOf(comparison: ReferenceComparison, metricKey: string, directi
 export function selectReferences(
   testSlug: string,
   values: Record<string, number>,
-  subject: SubjectContext,
+  person: SubjectContext,
   metricKeys?: string[],
 ): Selection {
+  const subject: SubjectContext = { ...person, values }
   const test = getTest(testSlug)
   const keys = (metricKeys ?? (test ? metricKeysFor(test) : [])).filter((key) => Number.isFinite(values[key]))
   const excluded: Selection['excluded'] = {}
@@ -373,18 +440,26 @@ export function selectReferences(
   const withheld = !primary && !all.length && keys.length ? withheldOf(testSlug, keys, subject) : null
   if (!primary) {
     if (all.some((c) => c.comparison.entry.orientationOnly)) gap = 'orientation_only'
-    else if (all.length) gap = all[0].comparison.entry.method === 'median' ? 'median_only' : 'anchor_only'
+    else if (all.length) gap = gapOfComparison(all[0].comparison)
     else if (!keys.length) gap = 'no_value'
-    else if (missing) gap = missing[1]
-    else if (withheld) gap = WITHHELD_GAP[withheld.reason]
+    else if (missing?.[0].endsWith('_unknown')) gap = missing[1]
+    // Fehlt nur Geschlecht oder Alter, passt sonst alles: das geht jeder Norm vor, die nicht passt oder gesperrt ist.
     else if (excluded.sex_unknown) gap = 'no_sex'
     else if (excluded.age_unknown) gap = 'no_age'
+    else if (missing) gap = missing[1]
+    else if (withheld) gap = WITHHELD_GAP[withheld.reason]
     else gap = 'no_reference'
   }
   return { primary, percentile: primary?.comparison.percentile != null ? primary : null, all, excluded, gap }
 }
 
-/** Die gesperrte Norm, die auf diese Messung passt — über alle Kennzahlen und Sportarten. */
+/**
+ * Die gesperrte Norm, die auf diese Messung passt — über alle Kennzahlen und
+ * Sportarten. Fehlt Alter oder Geschlecht, passt keine: ob sie die Person
+ * beträfe, ist offen, und vergleichen dürfte sie ohnehin nicht. Es bleibt bei
+ * «keine Referenz» — das stimmt mit und ohne die Angabe, «Geschlecht fehlt»
+ * verspräche dagegen einen Vergleich, den es nicht gibt.
+ */
 function withheldOf(testSlug: string, keys: string[], subject: SubjectContext) {
   for (const key of keys) {
     for (const disciplineId of subject.disciplineIds.length ? subject.disciplineIds : [null]) {
@@ -395,10 +470,29 @@ function withheldOf(testSlug: string, keys: string[], subject: SubjectContext) {
   return null
 }
 
+/**
+ * Kann das Gespeicherte ein Messwert sein? Formular, Kiosk und CSV-Übernahme
+ * prüfen die Grenzen des Katalogfelds beim Speichern; eine Sicherung, ein
+ * Abgleich oder ein alter Bestand kommt ungeprüft herein. Für abgeleitete
+ * Kennzahlen gibt es keine Feldgrenze — aber null oder weniger ist bei keiner
+ * verglichenen Grösse (kg, m, Würfe, Schläge je Wurf) ein Messwert, und bei
+ * «kleiner ist besser» ergäbe es die höchste Stufe.
+ */
+function isImplausible(result: StoredResult): boolean {
+  const test = getTest(result.testSlug)
+  if (!test) return false
+  const all = { ...result.values, ...result.metrics }
+  return (
+    test.fields.some(({ key, min, max }) => all[key] != null && ((min != null && all[key] < min) || (max != null && all[key] > max))) ||
+    REFERENCES.some((entry) => (entry.testSlug === '*' || entry.testSlug === test.slug) && all[entry.metricKey] <= 0)
+  )
+}
+
 /** Auswahl für ein gespeichertes Ergebnis — der gemeinsame Einstieg aller Oberflächen. */
 export function selectForResult(result: StoredResult, context: RatingContext, metricKeys?: string[]): Selection {
   // Anders durchgeführt als die Referenzen: keine Einordnung, kein Perzentil.
   if (isOutdatedProtocol(result)) return { primary: null, percentile: null, all: [], excluded: {}, gap: 'old_protocol' }
+  if (isImplausible(result)) return { primary: null, percentile: null, all: [], excluded: {}, gap: 'implausible_value' }
   return selectReferences(
     result.testSlug,
     { ...result.values, ...result.metrics },

@@ -10,10 +10,11 @@ import { deriveMetrics, primaryValue } from '@/lib/metrics/derive'
 import { exportAthlete, importAthlete } from '@/lib/store/handover'
 import type { HandoverOutcome } from '@/lib/store/handover'
 import { getTest } from '@/data/testCatalog'
+import { disciplineById } from '@/data/sportProfiles'
 import { athleteAtMeasurementAge } from '@/domain/measurementAge'
 import { ageAt, ratingContextOf, referenceStampOf } from '@/domain/referenceSelection'
 import { clearSkipped } from '@/domain/testDay'
-import { diaryKindOf, type ActiveWorkout } from '@/domain/activeWorkout'
+import { diaryKindOf, diaryKindOfSession, type ActiveWorkout } from '@/domain/activeWorkout'
 import {
   bodyWeightAt,
   clearData,
@@ -37,6 +38,7 @@ import {
   type StoredDiaryEntry,
   type StoredWorkout,
   type StoredTrainingBlock,
+  type StoredPlannedSession,
   type StoredPlanTemplate,
   type StoredCustomExercise,
   type StoredActivity,
@@ -157,7 +159,7 @@ export interface AppDataValue {
    * unter dem laufenden Ablauf weg.
    */
   addAthlete: (name: string, options?: { activate?: boolean }) => string
-  addAthletes: (names: string[]) => number
+  addAthletes: (names: string[], disciplineId?: string | null) => number
   renameAthlete: (id: string, name: string) => void
   /**
    * Beobachtungswerte des aktiven Athleten. Sie tragen KEINEN Score und
@@ -414,15 +416,19 @@ export interface AppDataValue {
 }
 
 /** Woher eine neue Einheit im Trainingslog stammt, wenn sie nicht dort eingetippt wurde. */
-type WorkoutOrigin = Pick<ActiveWorkout, 'kind' | 'path'>
+type WorkoutOrigin = Pick<ActiveWorkout, 'kind' | 'path'> & { data?: unknown }
 
 /**
  * Die Tagebuch-Art einer neuen Einheit: Lauf und Uhr sind Ausdauer, eine
- * geplante Einheit folgt ihrer Absicht (`/plan/heute?s=<Einheit>`), alles
- * andere ist Kraft.
+ * geplante Einheit folgt ihrer Absicht (`/plan/heute?s=<Einheit>`), eine freie
+ * reine Ergometer-Einheit ist Ausdauer, alles andere Kraft.
  */
 function originKindOf(blocks: StoredTrainingBlock[], origin: WorkoutOrigin | undefined): 'strength' | 'endurance' {
   if (origin?.kind === 'run' || origin?.kind === 'clock') return 'endurance'
+  if (origin?.kind === 'free') {
+    const s = (origin.data as { session?: StoredPlannedSession } | null | undefined)?.session
+    return s && Array.isArray(s.blocks) ? diaryKindOfSession(s) : 'strength'
+  }
   const id = origin?.kind === 'plan' ? new URLSearchParams(origin.path.split('?')[1]).get('s') : null
   const planned = id ? blocks.flatMap((b) => b.sessions).find((s) => s.id === id) : undefined
   return planned ? diaryKindOf(planned.primaryIntent) : 'strength'
@@ -432,9 +438,18 @@ function originKindOf(blocks: StoredTrainingBlock[], origin: WorkoutOrigin | und
  * Ein vom Trainer angelegter Kunde gilt als eingerichtet: seine Angaben kommen
  * aus dem Profil, nicht aus dem Einstieg.
  */
-function coachedAthlete(name: string) {
+function coachedAthlete(name: string, disciplineId: string | null = null) {
   const base = emptyAthlete(newId())
-  return { ...base, name: name.trim().slice(0, 120), profile: { ...base.profile, onboardingCompletedAt: new Date().toISOString() } }
+  const discipline = disciplineById(disciplineId)
+  return {
+    ...base,
+    name: name.trim().slice(0, 120),
+    profile: {
+      ...base.profile,
+      onboardingCompletedAt: new Date().toISOString(),
+      ...(discipline && { disciplineId: discipline.id, sportCategoryId: discipline.categoryId }),
+    },
+  }
 }
 
 const AppDataContext = createContext<AppDataValue | null>(null)
@@ -942,10 +957,10 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         return athlete.id
       },
       // Mehrfachaufnahme: EIN Schreibvorgang, der aktive Athlet bleibt.
-      addAthletes: (names) => {
+      addAthletes: (names, disciplineId) => {
         if (names.length === 0) return 0
         const source = latest()
-        commitStore({ ...source, athletes: [...source.athletes, ...names.map(coachedAthlete)] })
+        commitStore({ ...source, athletes: [...source.athletes, ...names.map((name) => coachedAthlete(name, disciplineId))] })
         return names.length
       },
       renameAthlete: (id, name) =>

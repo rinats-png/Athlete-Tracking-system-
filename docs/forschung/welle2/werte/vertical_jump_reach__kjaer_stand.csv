@@ -1,0 +1,49 @@
+quelle_doi,tabelle,test,variante,kennzahl,einheit,geschlecht,alter_von,alter_bis,gruppe,n,statistik,wert,lesestand
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,w,20,64,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund, alle Alter",237,mean,24.7,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,w,20,64,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund, alle Alter",237,sd,7.1,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,w,20,64,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund, alle Alter",237,p25,20.0,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,w,20,64,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund, alle Alter",237,p75,29.2,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,m,20,64,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund, alle Alter",247,mean,38.0,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,m,20,64,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund, alle Alter",247,sd,8.5,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,m,20,64,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund, alle Alter",247,p25,32.0,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,m,20,64,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund, alle Alter",247,p75,45.0,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,w,20,29,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",16,mean,29.8,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,w,20,29,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",16,sd,5.8,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,w,20,29,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",16,p25,25.5,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,w,20,29,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",16,p75,32.8,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,m,20,29,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",25,mean,44.7,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,m,20,29,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",25,sd,9.1,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,m,20,29,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",25,p25,40.8,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,m,20,29,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",25,p75,49.5,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,w,30,39,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",50,mean,29.8,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,w,30,39,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",50,sd,6.4,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,w,30,39,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",50,p25,26.0,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,w,30,39,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",50,p75,34.0,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,m,30,39,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",51,mean,43.1,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,m,30,39,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",51,sd,7.4,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,m,30,39,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",51,p25,38.5,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,m,30,39,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",51,p75,48.0,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,w,40,49,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",84,mean,25.8,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,w,40,49,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",84,sd,6.1,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,w,40,49,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",84,p25,22.0,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,w,40,49,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",84,p75,29.5,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,m,40,49,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",69,mean,38.6,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,m,40,49,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",69,sd,7.5,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,m,40,49,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",69,p25,34.8,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,m,40,49,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",69,p75,43.5,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,w,50,59,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",57,mean,20.7,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,w,50,59,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",57,sd,5.6,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,w,50,59,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",57,p25,16.5,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,w,50,59,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",57,p75,24.3,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,m,50,59,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",69,mean,35.9,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,m,50,59,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",69,sd,6.1,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,m,50,59,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",69,p25,31.5,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,m,50,59,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",69,p75,39.0,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,w,60,64,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",30,mean,18.6,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,w,60,64,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",30,sd,5.3,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,w,60,64,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",30,p25,15.6,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,w,60,64,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",30,p75,23.3,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,m,60,64,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",33,mean,28.4,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,m,60,64,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",33,sd,5.4,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,m,60,64,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",33,p25,24.3,zwei
+10.1186/s13102-016-0059-4,Table 2,vertical_jump_reach,kjaer_stand,Sprunghöhe (Sprungreichhöhe minus Standreichhöhe),cm,m,60,64,"Allgemeinbevölkerung Norwegen, augenscheinlich gesund",33,p75,31.5,zwei

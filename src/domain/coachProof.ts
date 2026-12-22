@@ -1,6 +1,6 @@
 import { athleteNames, teamRoster } from '@/domain/athleteName'
 import { getTest } from '@/data/testCatalog'
-import { judgeChange, comparableResults, typicalErrorPercent } from '@/domain/change'
+import { comparableResults, judgeAgainst, type NoVerdictReason } from '@/domain/change'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
 import { comparableByProtocol } from '@/domain/protocolRevision'
@@ -15,8 +15,8 @@ import { comparableByProtocol } from '@/domain/protocolRevision'
  * zweite gewinnt den Vertrag — und es ist das, was diese Datei rechnet.
  *
  * DERSELBE MASSSTAB WIE AM EINZELNEN ERGEBNIS: eine Veränderung zählt nur,
- * wenn sie grösser ist als die eigene Streuung des Athleten in diesem Test
- * mal DETECTION_FACTOR (change.ts). Ein Nachweis, der Tagesform als Erfolg
+ * wenn sie über der Schwelle aus der eigenen Streuung des Athleten in diesem
+ * Test liegt (`judgeAgainst` in change.ts). Ein Nachweis, der Tagesform als Erfolg
  * zählte, wäre am Tag der Nachfrage wertlos. Deshalb stehen die Rückgänge
  * genauso dabei wie die Verbesserungen, und die unbelegten daneben.
  *
@@ -34,9 +34,12 @@ export interface ProofChange {
   last: number
   firstAt: string
   lastAt: string
-  /** Richtungsbereinigt: positiv heisst besser. */
-  changePercent: number
+  /** Richtungsbereinigt: positiv heisst besser; null, wo Prozent nichts bedeuten. */
+  changePercent: number | null
+  /** In der Einheit des Tests, Vorzeichen wie gemessen. */
+  difference: number
   verdict: ProofVerdict
+  reason: NoVerdictReason | null
 }
 
 export interface AthleteProof {
@@ -111,27 +114,23 @@ function changesFor(results: StoredResult[], from: number, to: number): ProofCha
     const latest = list.reduce((a, b) => (b.performedAt > a.performedAt ? b : a))
     const series = comparableResults(list, slug, undefined, latest)
     if (series.length < 2) continue
-    const first = series[0].score as number
-    const last = series[series.length - 1].score as number
-    if (first === 0) continue
-    const raw = ((last - first) / Math.abs(first)) * 100
-    const changePercent = Math.round((test.direction === 'lower_is_better' ? -raw : raw) * 10) / 10
-    // Die Streuung aus der GESAMTEN Historie, nicht nur dem Fenster: mehr
+    const [first, last] = [series[0], series[series.length - 1]]
+    // Die Streuung aus der GESAMTEN Historie davor, nicht nur dem Fenster: mehr
     // Messungen, bessere Schätzung — und derselbe Wert wie am Ergebnis.
-    const typical = typicalErrorPercent(results, slug, undefined, latest)
-    const judged = judgeChange(changePercent, typical).verdict
-    const verdict: ProofVerdict = judged === 'better' ? 'gain' : judged === 'worse' ? 'drop' : judged
+    const judged = judgeAgainst(results, last, [first])
     out.push({
       testSlug: slug,
-      first,
-      last,
-      firstAt: series[0].performedAt,
-      lastAt: series[series.length - 1].performedAt,
-      changePercent,
-      verdict,
+      first: first.score as number,
+      last: last.score as number,
+      firstAt: first.performedAt,
+      lastAt: last.performedAt,
+      changePercent: judged.changePercent,
+      difference: judged.difference,
+      verdict: judged.verdict === 'better' ? 'gain' : judged.verdict === 'worse' ? 'drop' : judged.verdict,
+      reason: judged.reason,
     })
   }
-  return out.sort((a, b) => Math.abs(b.changePercent) - Math.abs(a.changePercent))
+  return out.sort((a, b) => Math.abs(b.changePercent ?? 0) - Math.abs(a.changePercent ?? 0))
 }
 
 export function coachProof(
@@ -186,7 +185,7 @@ export function coachProof(
     }
   }
 
-  const allGains = perAthlete.flatMap((a) => a.changes.filter((c) => c.verdict === 'gain').map((c) => c.changePercent))
+  const allGains = perAthlete.flatMap((a) => a.changes.filter((c) => c.verdict === 'gain').map((c) => c.changePercent)).filter((p) => p != null)
 
   return {
     // Ortstage des Geräts (R11.5): «bis heute» ist der Tag vor dem Gerät.

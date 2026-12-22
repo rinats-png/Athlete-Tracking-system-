@@ -6,6 +6,19 @@ const M_PER_MILE = 1609.344
 
 export type UnitSystem = 'metric' | 'imperial'
 
+/**
+ * Formatierer sind teuer im Anlegen und eine Liste über 250 Personen braucht
+ * hunderte davon je Neuzeichnen. Der Zeitversatz steht im Schlüssel, weil ein
+ * Formatierer die Zeitzone beim Anlegen festhält.
+ */
+const DATE_FORMATS = new Map<string, Intl.DateTimeFormat>()
+function dayFormat(locale: AppLocale): Intl.DateTimeFormat {
+  const key = `${locale}|${new Date().getTimezoneOffset()}`
+  let format = DATE_FORMATS.get(key)
+  if (!format) DATE_FORMATS.set(key, (format = new Intl.DateTimeFormat(locale, { day: '2-digit', month: 'short', year: 'numeric' })))
+  return format
+}
+
 /** mm:ss bzw. h:mm:ss — für Testzeiten und Pace. */
 export function formatDuration(seconds_: number, withTenths = false): string {
   if (!Number.isFinite(seconds_) || seconds_ < 0) return '—'
@@ -110,24 +123,9 @@ export function formatSigned(value: number | null | undefined, locale: AppLocale
   }).format(value)
 }
 
-/** Vorzeichenbehaftete Prozentangabe für Delta-Anzeigen. */
-export function formatDelta(value: number | null | undefined, locale: AppLocale): string {
-  if (value == null || !Number.isFinite(value)) return '—'
-  const formatted = new Intl.NumberFormat(locale, {
-    minimumFractionDigits: 1,
-    maximumFractionDigits: 1,
-    signDisplay: 'exceptZero',
-  }).format(value)
-  return `${formatted} %`
-}
-
 export function formatDate(iso: string | null | undefined, locale: AppLocale): string {
   if (!iso) return '—'
-  return new Intl.DateTimeFormat(locale, {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-  }).format(new Date(iso))
+  return dayFormat(locale).format(new Date(iso))
 }
 
 /** "vor 3 Monaten" — im Diagnostikkontext die wichtigere Zeitangabe. */
@@ -191,7 +189,8 @@ export function formatMeasurement(
       // Sprunghöhen in Fuss anzugeben wäre unbrauchbar grob.
       return units === 'imperial'
         ? { value: formatNumber(value / 2.54, locale, 1), unit: 'in' }
-        : { value: formatNumber(value, locale, 0), unit: 'cm' }
+        : // Gemessen wird auf halbe und Zehntelzentimeter: 42,5 cm sind nicht 43 cm.
+          { value: formatNumber(value, locale, Number.isInteger(Math.round(value * 10) / 10) ? 0 : 1), unit: 'cm' }
 
     default:
       return { value: formatNumber(value, locale, value < 10 ? 2 : 0), unit }

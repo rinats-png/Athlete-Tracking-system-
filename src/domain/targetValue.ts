@@ -98,7 +98,10 @@ function valueForPercentile(
     // Quelle sagt dort nichts, und eine Fortschreibung wäre erfunden.
     if (percentile < anchors[0] || percentile > anchors[anchors.length - 1]) return null
     for (let i = 1; i < anchors.length; i++) {
-      if (percentile <= anchors[i]) {
+      if (percentile === anchors[i]) return entry.values[i]
+      if (percentile < anchors[i]) {
+        // Fehlt dazwischen eine gesperrte Stützstelle, ist der Verlauf nicht belegt: kein Zielwert.
+        if (entry.withheldAnchors?.some((p) => p > anchors[i - 1] && p < anchors[i])) return null
         const share = (percentile - anchors[i - 1]) / (anchors[i] - anchors[i - 1])
         return entry.values[i - 1] + share * (entry.values[i] - entry.values[i - 1])
       }

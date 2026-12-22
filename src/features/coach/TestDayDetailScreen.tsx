@@ -12,7 +12,9 @@ import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
 import { attendanceOf, isComplete, MAX_PARTICIPANTS, progressOf, roundWindow, runPlan, stationForGroup, withAttendance } from '@/domain/testDay'
-import { ScrollRegion } from './ScrollRegion'
+import { ScrollRegion } from '@/components/ui/ScrollRegion'
+import { RosterFilter, ShowMore } from './RosterFilter'
+import { useRosterFilter } from './useRosterFilter'
 import { StationResults } from './StationResults'
 import { kioskSupported } from '@/domain/kiosk'
 import { procedureFor } from '@/data/testProcedure'
@@ -20,6 +22,11 @@ import { formatDate } from '@/lib/format'
 import type { AppLocale } from '@/types/domain'
 import type { StoredTestDay } from '@/lib/store/localStore'
 import { pick } from '@/i18n/pick'
+
+/** Ab so vielen Personen je Gruppe zeigt der Laufplan die Zahl statt aller Namen. */
+const NAMES_OPEN = 8
+/** Anwesenheit je Seite. */
+const PAGE = 60
 
 /**
  * Ein Testtag in der Durchführung.
@@ -40,7 +47,12 @@ export function TestDayDetailScreen() {
   const { role, athletes, testDays, saveTestDay, deleteTestDay } = useAppData()
 
   const day = testDays.find((d) => d.id === id) ?? null
-  const plan = useMemo(() => (day ? runPlan(day) : null), [day])
+  // Wer inzwischen gelöscht wurde, steht sonst als «ohne Namen» im Laufplan.
+  const plan = useMemo(() => {
+    if (!day) return null
+    const known = new Set(athletes.map((a) => a.id))
+    return runPlan({ ...day, athleteIds: day.athleteIds.filter((id) => known.has(id)) })
+  }, [day, athletes])
   const progress = useMemo(() => (day ? progressOf(day, athletes) : []), [day, athletes])
 
   const nameOf = useAthleteNames()
@@ -50,6 +62,9 @@ export function TestDayDetailScreen() {
   const invitable = athletes.filter((a) => day?.athleteIds.includes(a.id) || day?.absentIds.includes(a.id) || teamRoster([a]).length > 0)
   const present = invitable.filter((a) => day?.athleteIds.includes(a.id))
   const absentCount = invitable.filter((a) => day?.absentIds.includes(a.id)).length
+  const filter = useRosterFilter(invitable, nameOf)
+  const [limit, setLimit] = useState(PAGE)
+  const [showNames, setShowNames] = useState(false)
 
   if (role !== 'coach' || !day || !plan) {
     return (
@@ -80,6 +95,13 @@ export function TestDayDetailScreen() {
       {/* --- Laufplan ------------------------------------------------- */}
       <Panel className="mb-4">
         <PanelHeader title={t('testDay.plan')} note={t('testDay.planHint')} />
+        {plan.groups.some((g) => g.length > NAMES_OPEN) && (
+          <div className="no-print px-3 py-2">
+            <Button variant="ghost" size="sm" aria-expanded={showNames} onClick={() => setShowNames((v) => !v)} data-testid="plan-names">
+              {t(showNames ? 'coach.filter.hideNames' : 'coach.filter.showNames')}
+            </Button>
+          </div>
+        )}
         <ScrollRegion label={t('testDay.plan')}>
           <table className="w-full min-w-[520px] border-collapse text-[13px]">
             <thead>
@@ -88,7 +110,11 @@ export function TestDayDetailScreen() {
                 {plan.groups.map((group, i) => (
                   <th key={i} className="label-tag px-3 py-2 font-semibold">
                     {t('testDay.group', { n: i + 1 })}
-                    <span className="mt-0.5 block text-[11px] font-normal text-ink-muted">
+                    {group.length > NAMES_OPEN && !showNames && (
+                      <span className="no-print mt-0.5 block text-[11px] font-normal text-ink-muted">{t('coach.filter.people', { count: group.length })}</span>
+                    )}
+                    {/* Im Druck stehen die Namen immer: das Blatt sagt, wer wo anfängt. */}
+                    <span className={`mt-0.5 text-[11px] font-normal text-ink-muted ${group.length > NAMES_OPEN && !showNames ? 'hidden print:block' : 'block'}`}>
                       {group.map(nameOf).join(', ') || '—'}
                     </span>
                   </th>
@@ -186,8 +212,9 @@ export function TestDayDetailScreen() {
             <span data-testid="testday-present">{t('testDay.presentOf', { present: present.length, total: invitable.length })}</span>
             {absentCount > 0 && <span data-testid="testday-absent"> · {t('testDay.absentCount', { count: absentCount })}</span>}
           </p>
+          <RosterFilter filter={filter} className="mt-2" />
           <div className="mt-2 flex flex-wrap gap-2">
-            {invitable.map((athlete) => {
+            {filter.filtered.slice(0, limit).map((athlete) => {
               const attendance = attendanceOf(day, athlete.id)
               const on = attendance === 'present'
               // Wer an diesem Tag schon einen Wert hat, war da.
@@ -217,6 +244,7 @@ export function TestDayDetailScreen() {
               )
             })}
           </div>
+          <ShowMore rest={filter.filtered.length - limit} onMore={() => setLimit((n) => n + PAGE)} />
         </div>
       </Panel>
 
@@ -251,13 +279,13 @@ export function TestDayDetailScreen() {
                   </Button>
                   {kioskSupported(station.slug) && (
                     <Button asChild variant="primary" size="sm">
-                      <Link to={`/trainer/kiosk?test=${station.slug}&tag=${day.plannedOn}`} data-testid={`kiosk-link-${station.slug}`}>
+                      <Link to={`/trainer/kiosk?test=${station.slug}&tag=${day.plannedOn}&testtag=${day.id}`} data-testid={`kiosk-link-${station.slug}`}>
                         {t('testDay.kiosk')}
                       </Link>
                     </Button>
                   )}
                   <Button asChild variant={done ? 'ghost' : 'outline'} size="sm">
-                    <Link to={`/trainer/gruppentest?test=${station.slug}&tag=${day.plannedOn}`}>
+                    <Link to={`/trainer/gruppentest?test=${station.slug}&tag=${day.plannedOn}&testtag=${day.id}`}>
                       {done && <Check size={14} aria-hidden />}
                       {t('testDay.capture')}
                     </Link>

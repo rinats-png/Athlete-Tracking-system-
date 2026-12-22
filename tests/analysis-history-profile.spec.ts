@@ -41,7 +41,7 @@ test.describe('Verlauf', () => {
     // gemeint sind hier die Beschriftungen der Kennzahlen darunter.
     await expect(page.getByText('Erste', { exact: true })).toBeVisible()
     await expect(page.getByText('Letzte', { exact: true })).toBeVisible()
-    await expect(page.getByText(/Verbessert|Verschlechtert|Keine belegte Veränderung|Keine Aussage|Noch zu wenige/)).toBeVisible()
+    await expect(page.getByText(/Verbessert|Verschlechtert|Innerhalb deiner Schwankung|Keine Aussage|Noch zu wenige/)).toBeVisible()
     // Ein enger Zeitraum ohne Messung sagt das, statt ein leeres Diagramm zu zeigen.
     await page.getByRole('radio', { name: '1 Monat' }).click()
     await expect(page.getByText('In diesem Zeitraum liegt keine Messung.')).toBeVisible()

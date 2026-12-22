@@ -169,8 +169,9 @@ export interface CoachSummary {
 export function coachSummary(
   athletes: StoredAthlete[],
   asOf: Date = new Date(),
+  /** Schon gerechnete Zeilen, damit die Übersicht nicht zweimal rechnet. */
+  rows: AthleteRow[] = athleteRows(athletes, asOf),
 ): CoachSummary {
-  const rows = athleteRows(athletes, asOf)
   const month = localDay(asOf).slice(0, 7)
 
 

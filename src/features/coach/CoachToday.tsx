@@ -19,8 +19,10 @@ import { checkinShareEnabled } from '@/lib/checkinShare'
 import { CoverImage } from '@/components/ui/CoverImage'
 import { fetchLinkedCheckins, type LinkedCheckins } from '@/lib/supabase/checkinShare'
 import { localDay, shiftDay } from '@/domain/diary'
-import { ScrollRegion } from './ScrollRegion'
+import { ScrollRegion } from '@/components/ui/ScrollRegion'
 import { AddAthleteButton } from './AddAthleteButton'
+import { useSportName } from './RosterFilter'
+import { hasMixedDisciplines } from '@/domain/rosterFilter'
 
 /**
  * Heute — die Startseite des Trainers (Produktdoktrin §36).
@@ -36,6 +38,9 @@ export function CoachToday() {
   const { athletes, testDays, data, switchAthlete } = useAppData()
   const today = useMemo(() => coachToday(athletes, testDays), [athletes, testDays])
   const { status } = today
+  const sportName = useSportName()
+  // Bei gemischten Gruppen gilt Matrix und Muster nur für eine Sportart — sagen, für welche.
+  const mixed = useMemo(() => hasMixedDisciplines(teamRoster(athletes)), [athletes])
   const d = (day: string) => formatDate(`${day}T12:00:00Z`, locale)
 
   if (status.total === 0) {
@@ -150,7 +155,7 @@ export function CoachToday() {
           <Panel data-testid="today-matrix">
             <PanelHeader
               title={t('coachToday.matrix.title')}
-              subtitle={t('coachToday.matrix.sub')}
+              subtitle={mixed ? `${sportName(today.matrix.disciplineId)} · ${t('coachToday.matrix.sub')}` : t('coachToday.matrix.sub')}
               action={
                 <Link to="/trainer/heatmap" className="inline-flex min-h-11 min-w-11 items-center justify-end text-[12px] text-accent-text underline underline-offset-2">
                   {t('coachToday.matrix.open')}
@@ -206,6 +211,7 @@ export function CoachToday() {
           <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[38%]"><KydonCurve type="exercise" /></div>
           <div className="relative px-5 pt-4 pb-10">
             <p className="text-[14px] font-medium text-ink-secondary">{t('coachToday.pattern.title')}</p>
+            {today.pattern && mixed && <p className="mt-1 text-[12px] text-ink-secondary">{sportName(today.pattern.disciplineId)}</p>}
             {today.pattern ? (
               <p className="mt-1 text-[14px] leading-relaxed">
                 {t('coachToday.pattern.body', {

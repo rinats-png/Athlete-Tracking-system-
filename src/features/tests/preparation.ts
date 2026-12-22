@@ -56,6 +56,27 @@ export function matchingReferences(
 }
 
 /**
+ * Gruppen, denen nur noch die Messung selbst fehlt: Verfahren, Fassung der
+ * Anleitung und Vorgaben stehen erst danach fest. Dieselbe Passregel, mit der
+ * Messung, die der Eintrag verlangt.
+ */
+export function possibleReferences(references: ReferenceEntry[], person: ReferencePerson, measuredOn: string): ReferenceEntry[] {
+  const subject = subjectBefore(person, measuredOn)
+  return references.filter(({ requires, ...entry }) =>
+    requires != null &&
+    exclusionOf({ ...entry, requires }, subject) != null &&
+    exclusionOf({ ...entry, requires }, {
+      ...subject, method: requires.methods?.[0], protocolVersion: requires.protocolVersions?.[0], values: requires.values,
+    }) == null)
+}
+
+/** Käme mit Geschlecht oder Geburtsdatum im Profil eine Gruppe dazu? Nur dann lohnt die Aufforderung. */
+export function profileWouldHelp(references: ReferenceEntry[], person: ReferencePerson, measuredOn: string): boolean {
+  const subject = subjectBefore(person, measuredOn)
+  return references.some((entry) => ['sex_unknown', 'age_unknown'].includes(exclusionOf(entry, subject) ?? ''))
+}
+
+/**
  * Warum es trotz belegter Norm keinen Vergleich geben wird (Protokoll weicht
  * ab, Nutzung ungeklärt …) — dieselbe Auskunft, die später am Ergebnis steht.
  * `null`, wenn keine solche Norm auf die Person passt. Der Grund hängt nicht
@@ -64,5 +85,5 @@ export function matchingReferences(
 export function withheldGap(test: TestDefinition, person: ReferencePerson, measuredOn: string): RatingGap | null {
   const values = Object.fromEntries(metricKeysFor(test).map((key) => [key, 1]))
   const { gap } = selectReferences(test.slug, values, subjectBefore(person, measuredOn))
-  return gap != null && ['comparison_locked', 'license_pending', 'old_protocol', 'reference_withdrawn'].includes(gap) ? gap : null
+  return gap != null && ['comparison_locked', 'license_pending', 'old_protocol', 'reference_withdrawn', 'age_open'].includes(gap) ? gap : null
 }

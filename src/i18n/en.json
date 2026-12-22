@@ -480,7 +480,60 @@
     "rtValidTrials": "Valid trials",
     "rtFalseStarts": "False starts",
     "rtErrors": "Errors (wrong box)",
-    "refreshHz": "Refresh rate"
+    "refreshHz": "Refresh rate",
+    "time400S": "400 m time",
+    "time200S": "200 m time",
+    "peakTorqueNm": "Peak torque",
+    "peakForceN": "Peak force",
+    "punchPowerWkg": "Punch power",
+    "vo2max_ml_kg_min": "VO₂max",
+    "pmaxWkg": "Maximal power per kg",
+    "f0NKg": "Theoretical maximal force F0",
+    "v0Ms": "Theoretical maximal velocity V0",
+    "totalKicks": "Total kicks",
+    "fatigueIndexPercent": "Fatigue index",
+    "taaaScore": "TAAA score",
+    "hrDifference": "Heart rate difference",
+    "criticalPowerW": "Critical power (CP)",
+    "wPrimeKj": "W′",
+    "pmaxW": "Maximal power",
+    "f0N": "Theoretical maximal force F0",
+    "v0Rpm": "Theoretical maximal cadence V0",
+    "meanForceN": "Mean force",
+    "hopLeftCm": "Hop distance left",
+    "hopRightCm": "Hop distance right",
+    "meanPowerW": "Mean power",
+    "totalDistanceM": "Total distance",
+    "sprint1S": "Sprint 1",
+    "sprint2S": "Sprint 2",
+    "sprint3S": "Sprint 3",
+    "sprint4S": "Sprint 4",
+    "sprint5S": "Sprint 5",
+    "sprint6S": "Sprint 6",
+    "touches": "Touches",
+    "forceLeftN": "Force left",
+    "forceRightN": "Force right",
+    "meanJumpHeightCm": "Mean jump height",
+    "meanContactTimeMs": "Mean ground contact time",
+    "rsi": "Reactive strength index (RSI)",
+    "load3RmKg": "3RM load",
+    "squat5RmKg": "Squat 5RM",
+    "bench5RmKg": "Bench press 5RM",
+    "deadlift5RmKg": "Deadlift 5RM",
+    "squat3RmKg": "Squat 3RM",
+    "bench3RmKg": "Bench press 3RM",
+    "deadlift3RmKg": "Deadlift 3RM",
+    "squat10RmKg": "Squat 10RM",
+    "press10RmKg": "Press 10RM",
+    "hrEndBpm": "Heart rate at end",
+    "hrAfter60Bpm": "Heart rate after 60 s",
+    "successfulAttempts": "Successful attempts",
+    "posture": "Posture",
+    "holdSeconds": "Hold time",
+    "takeOff": "Take-off",
+    "punchType": "Punch type",
+    "bodySide": "Body side",
+    "pullGrip": "Grip"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -591,7 +644,8 @@
     "repsUnreliable": "Above {{limit}} repetitions the 1RM estimate varies considerably.",
     "deviceRequired": "For this test the result depends on the device. Record what was used — otherwise the value is not comparable later.",
     "notANumber": "Not a clear number – e.g. {{example}}",
-    "date": "Please enter a valid date"
+    "date": "Please enter a valid date",
+    "choice": "Please choose one of the options"
   },
   "attempts": {
     "title": "Attempts",
@@ -783,15 +837,15 @@
   },
   "flags": {
     "personal_best": "New personal best",
-    "personal_best_change": "New personal best — previously {{previous}}, {{changePercent}} %",
-    "significant_improvement": "Marked improvement: {{changePercent}} %",
-    "significant_regression": "Marked decline: {{changePercent}} %",
+    "personal_best_change": "New personal best — previously {{previous}}, {{change}}",
+    "significant_improvement": "Improvement beyond your usual variation: {{change}}",
+    "significant_regression": "Decline beyond your usual variation: {{change}}",
     "insufficient_data": "First measurement of this test",
     "submaximal_effort": "Not taken to maximum (RPE {{rpe}})",
     "missing_context": "Details incomplete",
     "outlier": "Unusual value — please verify the measurement",
-    "efficiency_gain": "{{changePercent}} % more output at {{rpeDelta}} points lower perceived effort",
-    "threshold": "A change only counts as marked when it is larger than your own measurement variation in this test (1.96 · √2 × typical error). That needs at least four measurements; until then nothing is reported as an improvement or a decline.",
+    "efficiency_gain": "{{change}} more output at {{rpeDelta}} points lower perceived effort",
+    "threshold": "A change is only named once it is larger than your own usual variation in this test. That takes at least five comparable measurements. This threshold is a choice made by the app.",
     "regressionTitle": "Largest decline",
     "regressionNeutral": "A decline is named here just as a improvement is. It can have many causes — daily form, illness, a training block with a different focus."
   },
@@ -1007,7 +1061,7 @@
       "no_reference": "There is no robust reference for this test. The value stays comparable with yourself.",
       "anchor_only": "The source names only a single anchor, no distribution — that shows a distance, not a level.",
       "median_only": "The source names only the group median, no spread — that shows a distance, not a level.",
-      "orientation_only": "The source measures with a different protocol than the app. Its percentile is therefore shown for orientation only, with a note on the protocol — it does not yield a level.",
+      "orientation_only": "The source’s protocol or group does not match your measurement exactly. The comparison is therefore shown for orientation only, with a note on the difference — it does not yield a level.",
       "comparison_locked": "A published norm exists for this test, but its protocol differs from the app’s — a comparison would not be valid. The value stays comparable with yourself.",
       "license_pending": "A published norm exists for this group, but its use is not cleared — it is not shown. The value stays comparable with yourself.",
       "reference_withdrawn": "The earlier comparison value for this test has been withdrawn: checking the source did not confirm it for this group. The value stays comparable with yourself.",
@@ -1017,7 +1071,17 @@
       "no_weight_class": "The comparison values apply to a specific weight class. Your profile does not state one for this sport.",
       "no_method": "The comparison values apply to a specific measurement method. This measurement does not record how it was taken.",
       "other_method": "The comparison values apply to a different measurement method than yours. The value stays comparable with yourself.",
-      "other_group": "The comparison values apply to a different performance level, position or weight class. The value stays comparable with yourself."
+      "other_group": "The comparison values apply to a different performance level, position or weight class. The value stays comparable with yourself.",
+      "mean_only": "The source only allows the distance to the group mean, not a rank — it does not yield a level.",
+      "above_range": "Your performance is above the highest documented value of the group. The source gives no finer rank, so there is no level.",
+      "below_range": "Your performance is below the lowest documented value of the group. The source gives no finer rank, so there is no level.",
+      "range_only": "Only a range is documented for this value, not an exact rank. That is why there is no level.",
+      "implausible_value": "A stored value lies outside what this test can measure. It is not rated — please check the entry.",
+      "age_open": "It is unclear which age class of the source applies at your age. Until that is settled there is no comparison. The value stays comparable with yourself.",
+      "protocol_deviation": "A deviation from the protocol or an early stop is noted for this measurement. The comparison values apply only to the complete procedure.",
+      "other_setting": "The comparison values apply only to a specific setting, such as a single repetition or a fixed ball weight. Your measurement differs and stays comparable with yourself.",
+      "no_variant": "The reference values apply to one specific way of performing the test. This measurement does not record how it was performed; you can add it under “Correct value”.",
+      "other_variant": "The reference values apply to a different way of performing the test than your measurement. The value stays comparable with yourself."
     },
     "basisPercentile": "from percentile {{percentile}} against {{group}}",
     "basisBand": "from the source's band \"{{band}}\", against {{group}}",
@@ -1025,7 +1089,8 @@
     "scaleLabel": "Rating scale",
     "orientationPercentile": "Percentile {{percentile}} · orientation only",
     "ruleWithdrawn": "Rule withdrawn",
-    "ruleRecalculated": "Rating recalculated"
+    "ruleRecalculated": "Rating recalculated",
+    "orientationRange": "{{range}} · orientation only"
   },
   "overview": {
     "eyebrow": "Your performance",
@@ -1231,12 +1296,13 @@
     "emptyBody": "As soon as results exist, the development per test appears here.",
     "observations": "Observations",
     "observationsHint": "Recovery, environment, sensors, body — recorded, not rated.",
-    "withinNoise": "No proven change",
+    "withinNoise": "Within your variation",
     "noVerdict": "No statement",
-    "errorBasis": "Your measurement error: {{error}} %, proven from {{detect}} %",
-    "errorUnknown": "Measurement error not yet known (from 4 measurements) – so neither better nor worse.",
+    "errorBasis": "Only a difference of more than {{limit}} is more than your usual variation.",
+    "errorUnknown": "Your usual variation is known from five measurements on. Until then this says neither better nor worse.",
     "deviceOnly": "Only measurements on this device: {{device}}. Other devices measure differently and are not compared.",
-    "otherProtocol": "Not in the curve because measured differently (method, protocol or load): {{count}}. Only measurements taken under the same conditions are compared."
+    "otherProtocol": "Not in the curve because measured differently (method, execution, protocol or load): {{count}}. Only measurements taken under the same conditions are compared.",
+    "noBasis": "Whether this is more than variation cannot be said here."
   },
   "calendar": {
     "eyebrow": "History",
@@ -1266,22 +1332,9 @@
     "hint": "The counter tracks the stages reached and runs from the first one. The signal tones come from your protocol's audio — the app deliberately sets no beat of its own, which would be a different load under the same name."
   },
   "change": {
-    "title": "Change",
-    "first": "This is your first measurement in this test. From the second one on, the change appears here.",
-    "sincePrevious": "against the measurement {{days}} days ago",
-    "unknownError": "How much your values in this test vary from day to day is not known yet. After {{count}} more measurements the app can tell whether a change exceeds that variation.",
-    "verdict": {
-      "better": "That is more than needed to establish a real change: with your usual variation of {{error}} % in this test (from {{points}} measurements), it counts from {{detectable}} %. The improvement holds.",
-      "worse": "That is more than needed to establish a real change: with your usual variation of {{error}} % (from {{points}} measurements), it counts from {{detectable}} %. So the drop is not measurement noise.",
-      "within_noise": "Too little to tell apart from your usual variation. At {{error}} % variation in this test (from {{points}} measurements), a change would be detectable from {{detectable}} %.",
-      "unknown_error": "How much your values in this test vary is not known yet."
-    },
-    "provenTitle": "Proven change",
-    "provenBody": "This is more than a good day. That is what the report is for: the change recorded with variation, reference and provenance — for you, your coach or the club.",
+    "provenBody": "The report records the change with its limit, reference group and origin — for you, your coach or the club.",
     "toReport": "Record in report",
-    "toPricing": "Bundles",
     "noiseAdvantage": "The advantage of knowing this: those who don't change their programme now — over a number that looks different tomorrow.",
-    "firstProtocol": "This is your first measurement under these conditions. Earlier measurements with a different method, protocol or load are not compared: {{count}}.",
     "plus": {
       "higher_is_better": "Plus = value went up",
       "lower_is_better": "Plus = value went down"
@@ -1348,8 +1401,8 @@
     "ofTwelve": "{{count}} of 12",
     "development": "Development",
     "developmentHint": "Only what exceeds your own variation is counted.",
-    "gain": "Largest established gain: {{test}}, +{{percent}} %.",
-    "drop": "Largest established drop: {{test}}, −{{percent}} %.",
+    "gain": "Largest gain beyond your usual variation: {{test}}, {{change}}.",
+    "drop": "Largest drop beyond your usual variation: {{test}}, {{change}}.",
     "noGain": "No change this year exceeds your usual variation. That does not mean nothing happened — only that these measurements cannot establish it.",
     "withinNoise": "{{count}} further tests changed, but within your usual variation.",
     "generalProfile": "General profile",
@@ -1360,12 +1413,12 @@
     "cardFooter": "{{results}} measurements in {{year}}",
     "cardCaveat": "Mean of the percentiles of the sourced axes. Not a medical statement and not comparable across sports.",
     "cardPrivacy": "The image is made on your device and uploaded nowhere. What you do with it is up to you.",
-    "cardSentenceGain": "{{test}}: +{{percent}} % — beyond your own variation.",
+    "cardSentenceGain": "{{test}}: {{change}} — beyond your own variation.",
     "cardSentenceNone": "No change beyond your own variation. And none invented.",
-    "cardProven": "proven",
+    "cardProven": "beyond variation",
     "cardWithinNoise": "within variation",
     "cardProfile": "Profile",
-    "noVerdict": "No statement for {{count}} more tests: your measurement error there is not yet known (from 4 measurements; for reaction time on the same device)."
+    "noVerdict": "No statement for {{count}} further tests: that takes at least five comparable measurements on different days."
   },
   "orb": {
     "alt": "Performance profile as a shape: value {{score}}, from {{rated}} of {{total}} axes with a sourced reference.",
@@ -1447,10 +1500,10 @@
     "firstMeasure": "Measured on {{date}} — no earlier measurement to compare against.",
     "noTests": "No tests are mapped to this area. You decide the follow-up measurement yourself.",
     "verdict": {
-      "better": "Measured {{amount}} % better since ({{date}}) — beyond your own spread.",
-      "worse": "Measured {{amount}} % lower since ({{date}}) — beyond your own spread.",
-      "within_noise": "{{amount}} % difference since ({{date}}) — within your own spread, no demonstrated progress.",
-      "unknown_error": "Measured again on {{date}}. Too few measurements to state the spread.",
+      "better": "Measured {{change}} better since ({{date}}) — more than your own variation.",
+      "worse": "Measured {{change}} worse since ({{date}}) — more than your own variation.",
+      "within_noise": "{{change}} difference since ({{date}}) — within your own variation.",
+      "unknown_error": "Measured again on {{date}}: {{change}} difference. Whether that is more than variation is still open.",
       "first": "Measured on {{date}} — no earlier measurement to compare against."
     },
     "notATrainingPlan": "KYDON measures and classifies. Exercises, sets and training plans are deliberately absent — the sentence above is yours, the app adds nothing and does not analyse it.",
@@ -2145,17 +2198,18 @@
     "coverage": "{{measured}} of {{total}} core tests",
     "changes": {
       "title": "Changes",
-      "sub": "Compared with the previous measurement, checked against measurement error.",
       "all": "History",
       "none": "From the second measurement of a test, the change appears here.",
       "verdict": {
         "better": "above measurement noise, better",
         "worse": "above measurement noise, worse",
-        "within_noise": "within noise, no proven difference",
-        "unknown_error": "measurement error not yet known",
+        "within_noise": "within measurement noise",
+        "unknown_error": "measurement noise not yet known",
         "first": "first measurement"
       },
-      "unsure": "unproven"
+      "unsure": "unproven",
+      "sub_average": "compared with the average of the four measurements before",
+      "sub_previous": "compared with the measurement before"
     },
     "gap": {
       "title": "Largest measurable gap",
@@ -2314,5 +2368,40 @@
   "sheet": {
     "close": "Close",
     "infoTitle": "Explanation"
+  },
+  "variants": {
+    "title": "Variant",
+    "hint": "The way the test is performed changes the value. Only like is compared with like; without a statement, only with others that have none.",
+    "changed": "Performed differently last time. This value is not compared with the earlier ones.",
+    "firstStated": "Earlier measurements do not state how the test was performed and are not compared with this one. If it was the same, add it there under “Correct value”.",
+    "withReference": "reference values available",
+    "suggestion": "Suggestion: {{variant}}. Documented reference values exist for it.",
+    "posture": {
+      "1": "Seated",
+      "2": "Standing"
+    },
+    "holdSeconds": {
+      "2": "2 s",
+      "3": "3 s"
+    },
+    "takeOff": {
+      "1": "From standing",
+      "2": "With an approach step"
+    },
+    "punchType": {
+      "1": "Jab",
+      "2": "Cross",
+      "3": "Hook",
+      "4": "Uppercut"
+    },
+    "bodySide": {
+      "1": "Left",
+      "2": "Right"
+    },
+    "pullGrip": {
+      "1": "Overhand grip",
+      "2": "Neutral grip",
+      "3": "Underhand grip"
+    }
   }
 }

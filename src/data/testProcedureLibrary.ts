@@ -40,7 +40,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     setup: bi("Kraftplatte oder validierte Sprungmatte; alternativ optisches System.", "Force plate or validated jump mat; alternatively an optical system."),
     steps: [
       bi("Aufrecht stehen.", "Stand upright."),
-      bi("Hände gemäß gewählter Variante an Hüften halten.", "Hold hands on hips according to the chosen variant."),
+      bi("Hände an Hüften.", "Hands on hips."),
       bi("Schnelle Gegenbewegung ausführen.", "Perform a rapid countermovement."),
       bi("Ohne Pause maximal vertikal abspringen.", "Without pause, jump vertically with maximal effort."),
       bi("Mit gestreckten Beinen in der Flugphase landen.", "Land with legs extended during the flight phase."),
@@ -54,11 +54,11 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     steps: [
       bi("Hände an Hüften.", "Hands on hips."),
       bi("Kniebeugeposition ca. 90° einnehmen.", "Take a squat position of approx. 90°."),
-      bi("2 s statisch halten.", "Hold statically for 2 s."),
+      bi("2 oder 3 s statisch halten; Haltezeit angeben.", "Hold statically for 2 or 3 s; state the hold time."),
       bi("Ohne Gegenbewegung maximal springen.", "Jump maximally without countermovement."),
       bi("Drei Versuche.", "Three attempts."),
     ],
-    timeSpec: bi("2 s Haltephase.", "2 s hold phase."),
+    timeSpec: bi("2 oder 3 s Haltephase, immer gleich.", "2 or 3 s hold phase, always the same."),
     scoring: bi("Sprunghöhe in cm.", "Jump height in cm."),
   },
   sprint_10m: {
@@ -95,7 +95,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
       bi("Von Linie bis hinterstem Bodenkontakt messen.", "Measure from the line to the rearmost ground contact."),
       bi("3 Versuche.", "3 attempts."),
     ],
-    scoring: bi("Bestweite cm.", "Best distance in cm."),
+    scoring: bi("Bestweite in m.", "Best distance in m."),
   },
   special_judo_fitness_test: {
     prepare: [],
@@ -287,7 +287,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     ],
     abort: [bi("Fehlausrichtung, Kompensationsbewegung, Schmerz.", "Misalignment, compensatory movement, pain.")],
     standardise: [bi("Gerät, ROM, Winkelgeschwindigkeit, Sitz-/Fixierposition zwingend speichern.", "Device, ROM, angular velocity, seat/fixation position must be saved.")],
-    scoring: bi("Peak Torque Nm und ggf. Flexor/Extensor-Verhältnis. Keine universelle Norm in Quelle.", "Peak torque in Nm and, if applicable, flexor/extensor ratio. No universal norm in the source."),
+    scoring: bi("Peak Torque Nm und ggf. Flexor/Extensor-Verhältnis. Die App hat dafür keine Norm.", "Peak torque in Nm and, if applicable, flexor/extensor ratio. The app has no norm for this."),
   },
   peak_punch_force: {
     prepare: [],
@@ -304,7 +304,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     ],
     abort: [bi("Fehlkontakt, Schritt außerhalb Vorgabe, Gerätfehler, Schmerz.", "Missed contact, step outside the specification, device error, pain.")],
     standardise: [bi("Gerät, Handschuh, Schlagart, Distanz, Stand und Zielhöhe speichern; Werte verschiedener Systeme nicht direkt vergleichen.", "Save device, glove, punch type, distance, stance and target height; do not compare values from different systems directly.")],
-    scoring: bi("Peak Force N je Jab/Cross/Hook; geräteabhängig.", "Peak force in N per jab/cross/hook; device-dependent."),
+    scoring: bi("Peak Force in N, getrennt nach Schlagart und Körperseite; geräteabhängig.", "Peak force in N, separately for each punch type and body side; device-dependent."),
   },
   powerkube_punch_power: {
     prepare: [],
@@ -314,7 +314,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     steps: [
       bi("Körpergewicht erfassen.", "Record body weight."),
       bi("PowerKube kalibrieren.", "Calibrate the PowerKube."),
-      bi("Jab, Cross und Hook getrennt testen.", "Test jab, cross and hook separately."),
+      bi("Jede Schlagart und Körperseite getrennt testen.", "Test each punch type and body side separately."),
       bi("Je Schlagart 3 maximale gültige Versuche.", "3 maximal valid attempts per punch type."),
       bi("Bestwert speichern.", "Save the best value."),
     ],
@@ -369,7 +369,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     ],
     abort: [bi("Technikänderung, fehlerhafte Last, ungültiger Sprung.", "Change of technique, incorrect load, invalid jump.")],
     standardise: [bi("Gleiche Laststufen, Gerät, Sprungtechnik und Armregel.", "Same load levels, device, jump technique and arm rule.")],
-    scoring: bi("F0, V0, Pmax bzw. Sprunghöhe/Power; keine universelle Karate-Norm in Quelle.", "F0, V0, Pmax or jump height/power; no universal karate norm in the source."),
+    scoring: bi("F0, V0, Pmax bzw. Sprunghöhe/Power. Die App hat dafür keine Norm.", "F0, V0, Pmax or jump height/power. The app has no norm for this."),
   },
   taikt_kick_test: {
     prepare: [],
@@ -489,8 +489,10 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     goal: bi("Beschleunigungsleistung über 20 m.", "Acceleration performance over 20 m."),
     setup: bi("Timing Gates, 20 m.", "Timing gates, 20 m."),
     steps: [
-      bi("Wie 10-m-Sprint; Zielgate bei 20 m.", "As for the 10-m sprint; finish gate at 20 m."),
-      bi("3 Versuche.", "3 attempts."),
+      bi("Mit Lichtschranke: Start 0,5 m hinter der ersten Schranke.", "With light gates: start 0.5 m behind the first gate."),
+      bi("Selbstgewählter statischer Start.", "Self-selected static start."),
+      bi("Maximal durch das 20-m-Ziel sprinten.", "Sprint maximally through the 20 m finish."),
+      bi("3 Versuche mit vollständiger Erholung.", "3 attempts with full recovery."),
     ],
     distanceSpec: bi("20 m.", "20 m."),
     scoring: bi("Bestzeit s.", "Best time s."),
@@ -580,17 +582,17 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     prepare: [],
     valid: [],
     goal: bi("Progressive schwimmspezifische Ausdauer bis zur höchsten haltbaren Stufe.", "Progressive swim-specific endurance up to the highest sustainable stage."),
-    setup: bi("Schwimmbecken, Audio/Pace-System, Zeitmessung.", "Swimming pool, audio/pace system, timing."),
+    setup: bi("Schwimmbecken, eigener Taktgeber, Zeitmessung.", "Swimming pool, your own pace signal, timing."),
     steps: [
       bi("Standardisiert einschwimmen.", "Warm up by swimming in a standardised way."),
       bi("Mit vorgegebener Anfangsgeschwindigkeit starten.", "Start at the prescribed initial speed."),
-      bi("Geschwindigkeit stufenweise gemäß App-Audio erhöhen.", "Increase speed in steps according to the app audio."),
+      bi("Geschwindigkeit stufenweise erhöhen, nach dem eigenen Taktgeber.", "Increase speed in steps, following your own pace signal."),
       bi("Wenden nach einheitlicher Regel.", "Turn according to a uniform rule."),
       bi("Bis Tempo nicht mehr gehalten wird.", "Until the pace can no longer be maintained."),
     ],
-    timeSpec: bi("Stufenprotokoll gemäß App-Version.", "Stage protocol according to app version."),
+    timeSpec: bi("Stufen über je 100 oder 200 m mit fester Steigerung.", "Stages of 100 or 200 m each with a fixed increase."),
     abort: [bi("Zielzeit wiederholt verfehlt, medizinischer Abbruch.", "Target time repeatedly missed, medical stop.")],
-    standardise: [bi("App-Standard v1.0: identische Audio-/Stufendatei, Beckenlänge und Startart.", "App standard v1.0: identical audio/stage file, pool length and start type.")],
+    standardise: [bi("Gleiche Stufen, gleicher Taktgeber, gleiche Beckenlänge und Startart.", "Same stages, same pace signal, same pool length and start type.")],
     scoring: bi("Letzte vollständige Stufe/Geschwindigkeit; Quelle beschreibt Reproduzierbarkeit, keine universelle Norm.", "Last completed stage/speed; source describes reproducibility, not a universal norm."),
   },
   swim_100m: {
@@ -634,7 +636,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     timeSpec: bi("App-Standard: z.B. 3, 7 und 12 min maximal; ausreichende Erholung.", "App standard: e.g. 3, 7 and 12 min maximal; sufficient recovery."),
     abort: [bi("Pacingfehler, unvollständige Maximalleistung, technische Datenlücke.", "Pacing error, incomplete maximal effort, technical data gap.")],
     standardise: [bi("Gleiches Gerät, gleiche Testdauern und Modellgleichung.", "Same device, same test durations and model equation.")],
-    scoring: bi("CP W und W′ kJ; nicht mit FTP gleichsetzen.", "CP W and W′ kJ; do not equate with FTP."),
+    scoring: bi("CP W und W′ kJ; nicht mit FTP gleichsetzen. Eingetragen wird die berechnete CP, nicht die Leistung eines einzelnen Zeitfahrens.", "CP W and W′ kJ; do not equate with FTP. Enter the calculated CP, not the power of a single time trial."),
   },
   fv_profile_ergometer: {
     prepare: [],
@@ -790,12 +792,14 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
   },
   vertical_jump_reach: {
     goal: bi("Vertikale Explosivkraft.", "Vertical explosive strength."),
-    setup: bi("Jump-System/Kraftplatte.", "Jump system/force plate."),
+    setup: bi("Wand oder Messsystem für die Reichhöhe, Massband.", "Wall or measurement system for reach height, measuring tape."),
     steps: [
-      bi("CMJ nach Standard durchführen.", "Perform the CMJ according to the standard."),
+      bi("Standreichhöhe mit ausgestrecktem Arm markieren.", "Mark standing reach with an outstretched arm."),
+      bi("Mit Anlaufschritt oder aus dem Stand maximal springen und den höchsten Punkt markieren.", "Jump maximally with an approach step or from standing and mark the highest point."),
+      bi("Die Differenz zur Standreichhöhe ist das Ergebnis.", "The difference to standing reach is the result."),
       bi("3 Versuche.", "3 attempts."),
     ],
-    scoring: bi("cm/Power; Quelle: sportliche Kohorten, keine universelle CT-Norm. Allgemein: cm; alters-/geschlechtsspezifische Perzentile verwenden.", "cm/power; source: athletic cohorts, no universal CT norm. General: cm; use age-/sex-specific percentiles."),
+    scoring: bi("Sprunghöhe in cm. Die App hat dafür keine Norm; vergleiche mit deinen eigenen Werten.", "Jump height in cm. The app has no norm for this; compare with your own results."),
   },
   illinois_agility: {
     goal: bi("Vorgeplante Richtungswechselgeschwindigkeit.", "Pre-planned change-of-direction speed."),
@@ -811,7 +815,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     scoring: bi("Bestzeit s; niedriger = besser.", "Best time s; lower = better."),
   },
   sprint_40yd: {
-    goal: bi("Beschleunigung/Sprintleistung bei Fast Bowlern.", "Acceleration/sprint performance in fast bowlers."),
+    goal: bi("Beschleunigung und Sprintleistung.", "Acceleration and sprint performance."),
     setup: bi("Timing Gates, 40-yard-Strecke.", "Timing gates, 40-yard course."),
     steps: [
       bi("Statischer Start.", "Static start."),
@@ -1056,13 +1060,13 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
       bi("Bauchlage.", "Prone position."),
       bi("Körper hochdrücken.", "Push the body up."),
       bi("Absenken bis Brust Boden.", "Lower until the chest touches the floor."),
-      bi("Hände regelkonform lösen/ausstrecken gemäß AFT-Version.", "Release/extend the hands in compliance with the rules according to the AFT version."),
+      bi("Hände heben, Arme seitlich zu einem T strecken, Hände zurücksetzen.", "Lift the hands, extend the arms sideways into a T, place the hands back."),
       bi("Wiederholen.", "Repeat."),
     ],
-    timeSpec: bi("Aktuelle AFT-Zeitvorgabe speichern.", "Save the current AFT time limit."),
+    timeSpec: bi("2 Minuten.", "2 minutes."),
     abort: [bi("No-reps bei Technikfehler.", "No-reps for technique errors.")],
-    standardise: [bi("Aktuelle AFT-Technik und Zeitvorgabe verwenden.", "Use the current AFT technique and time limit.")],
-    scoring: bi("Wiederholungen/Punktzahl.", "Reps/score."),
+    standardise: [bi("Immer 2 Minuten und dieselbe Technik.", "Always 2 minutes and the same technique.")],
+    scoring: bi("Gültige Wiederholungen. AFT-Punkte berechnet die App nicht.", "Valid repetitions. The app does not calculate AFT points."),
   },
   sprint_drag_carry: {
     prepare: [],
@@ -1087,11 +1091,11 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     steps: [
       bi("Unterarme am Boden.", "Keep the forearms on the floor."),
       bi("Körper von Kopf bis Fersen gerade.", "Keep the body straight from head to heels."),
-      bi("Position gemäß AFT-Regel halten.", "Hold the position according to the AFT rule."),
+      bi("Position halten, bis die Hüfte sichtbar absinkt.", "Hold the position until the hips visibly sink."),
       bi("Zeit stoppen bei Abbruch/Regelverletzung.", "Stop the time on abort/rule violation."),
     ],
-    timeSpec: bi("Bis maximaler Score bzw. Abbruch.", "Until maximum score or abort."),
-    scoring: bi("Haltezeit/Punktzahl.", "Hold time/score."),
+    timeSpec: bi("Bis die Hüfte sichtbar absinkt.", "Until the hips visibly sink."),
+    scoring: bi("Haltezeit in Sekunden.", "Hold time in seconds."),
   },
   run_2_mile: {
     goal: bi("Aerobe Laufleistung über zwei Meilen.", "Aerobic running performance over two miles."),
@@ -1101,7 +1105,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
       bi("Gesamtzeit erfassen.", "Record the total time."),
     ],
     distanceSpec: bi("2 mi = 3.218,688 m.", "2 mi = 3,218.688 m."),
-    scoring: bi("Zeit/Punktzahl.", "Time/score."),
+    scoring: bi("Zeit in min:s. AFT-Punkte berechnet die App nicht.", "Time in min:s. The app does not calculate AFT points."),
   },
   isometric_mid_thigh_pull: {
     prepare: [],
@@ -1145,8 +1149,8 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
       bi("Drei aufeinanderfolgende gültige Wiederholungen mit gewählter Last absolvieren.", "Complete three consecutive valid repetitions with the chosen load."),
     ],
     abort: [bi("Ungültige Wiederholung oder medizinischer Abbruch.", "Invalid repetition or medical abort.")],
-    standardise: [bi("Nur aktuelle offizielle AFT-Regeln/Scoringtabellen verwenden.", "Use only current official AFT rules/scoring tables.")],
-    scoring: bi("Last/Punktzahl.", "Load/score."),
+    standardise: [bi("Nur aktuelle offizielle AFT-Regeln verwenden.", "Use only current official AFT rules.")],
+    scoring: bi("Last in kg. AFT-Punkte berechnet die App nicht.", "Load in kg. The app does not calculate AFT points."),
   },
 }
 

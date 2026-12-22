@@ -1,7 +1,9 @@
 import { useAthleteNames } from './useAthleteNames'
+import { RosterFilter } from './RosterFilter'
+import { useRosterFilter } from './useRosterFilter'
 import { useBoth } from '@/features/auth/useBoth'
 import { isOwnProfile } from '@/domain/athleteName'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { Check, ChevronDown, LayoutList, Plus, Users } from 'lucide-react'
@@ -24,11 +26,16 @@ export function AthleteSwitcher() {
   const [open, setOpen] = useState(false)
   const nameOf = useAthleteNames()
   const both = useBoth()
+  // «Beides»: das eigene Profil gehört in den Athletenbereich, nicht in die Auswahl.
+  const visible = useMemo(() => athletes.filter((a) => !a.archived && !(both && isOwnProfile(a))), [athletes, both])
+  const filter = useRosterFilter(visible, nameOf)
+  const close = () => {
+    setOpen(false)
+    filter.setQuery('')
+    filter.setSport('')
+  }
 
   if (role !== 'coach') return null
-
-  // «Beides»: das eigene Profil gehört in den Athletenbereich, nicht in die Auswahl.
-  const visible = athletes.filter((a) => !a.archived && !(both && isOwnProfile(a)))
   const active = athletes.find((a) => a.id === activeAthleteId)
   const label = (athlete: (typeof athletes)[number]) => (both && isOwnProfile(athlete) ? t('auth.area.own') : nameOf(athlete.id))
 
@@ -54,14 +61,12 @@ export function AthleteSwitcher() {
             type="button"
             aria-label={t('actions.close')}
             className="fixed inset-0 z-30 cursor-default"
-            onClick={() => setOpen(false)}
+            onClick={close}
           />
-          <ul
-            role="listbox"
-            aria-label={t('coach.athletes')}
-            className="absolute right-0 z-40 mt-1 max-h-[60vh] w-64 max-w-[calc(100vw-1.5rem)] overflow-y-auto rounded-[var(--radius-md)] border border-line bg-surface-raised shadow-elev-3"
-          >
-            {visible.map((athlete) => (
+          <div className="absolute right-0 z-40 mt-1 flex max-h-[60vh] w-64 max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-[var(--radius-md)] border border-line bg-surface-raised shadow-elev-3">
+          <RosterFilter filter={filter} className="border-b border-line p-2" />
+          <ul role="listbox" aria-label={t('coach.athletes')} className="min-h-0 overflow-y-auto">
+            {filter.filtered.map((athlete) => (
               <li key={athlete.id}>
                 <button
                   type="button"
@@ -69,7 +74,7 @@ export function AthleteSwitcher() {
                   aria-selected={athlete.id === activeAthleteId}
                   onClick={() => {
                     switchAthlete(athlete.id)
-                    setOpen(false)
+                    close()
                   }}
                   className={cn(
                     'flex min-h-11 w-full items-center gap-2 px-3 text-left text-[14px] transition-colors hover:bg-surface-sunken',
@@ -94,7 +99,7 @@ export function AthleteSwitcher() {
             <li className="border-t border-line">
               <Link
                 to="/trainer"
-                onClick={() => setOpen(false)}
+                onClick={close}
                 className="flex min-h-11 w-full items-center gap-2 px-3 text-left text-[14px] transition-colors hover:bg-surface-sunken"
               >
                 <LayoutList size={14} className="shrink-0" aria-hidden />
@@ -106,7 +111,7 @@ export function AthleteSwitcher() {
                 type="button"
                 onClick={() => {
                   addAthlete('')
-                  setOpen(false)
+                  close()
                 }}
                 className="flex min-h-11 w-full items-center gap-2 px-3 text-left text-[14px] transition-colors hover:bg-surface-sunken"
               >
@@ -115,6 +120,7 @@ export function AthleteSwitcher() {
               </button>
             </li>
           </ul>
+          </div>
         </>
       )}
     </div>

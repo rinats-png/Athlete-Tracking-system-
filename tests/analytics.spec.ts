@@ -96,6 +96,7 @@ test.describe('Trend', () => {
         result('illinois_agility', '2026-02-01', 17.0),
         result('illinois_agility', '2026-03-01', 16.7),
         result('illinois_agility', '2026-04-01', 16.3),
+        result('illinois_agility', '2026-05-01', 15.9),
       ],
       'illinois_agility',
     )
@@ -136,8 +137,7 @@ test.describe('Trend', () => {
     expect(trend.label).toBe('stable')
   })
 
-  test('keine feste Schwelle mehr: das Urteil ist das von change.ts', async () => {
-    const { judgeChange } = await import('../src/domain/change')
+  test('keine feste Schwelle: auch eine kleine, aber stetige Steigerung zählt', () => {
     // Eine stetige Steigerung von etwa 0,3 % je Monat: unter dem alten festen
     // Band von 0,5 % je 30 Tage hiess das «stabil». Bei sehr geringer eigener
     // Streuung ist das über acht Monate aber eine belegte Veränderung.
@@ -145,8 +145,7 @@ test.describe('Trend', () => {
     const series = values.map((v, i) => result('back_squat_1rm', `2026-${String(i + 1).padStart(2, '0')}-01`, v))
     const trend = testTrend(series, 'back_squat_1rm')
     expect(Math.abs(trend.percentPer30Days!)).toBeLessThan(0.5)
-    const expected = judgeChange(trend.changeOverSpanPercent!, trend.typicalErrorPercent).verdict
-    expect(expected).toBe('better')
+    expect(trend.changeOverSpanPercent!).toBeGreaterThan(trend.detectablePercent!)
     expect(trend.label).toBe('improving')
   })
 

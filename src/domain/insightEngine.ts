@@ -1,5 +1,5 @@
 import { getTest } from '@/data/testCatalog'
-import { changeReport, DETECTION_FACTOR, comparableResults, typicalErrorPercent } from '@/domain/change'
+import { changeReport, comparableResults, detectionLimit, directionOf, hasRatioScale, ownScatter, readingStep } from '@/domain/change'
 import { overdueDecisions } from '@/domain/cockpit'
 import { assessQuality } from '@/domain/dataQuality'
 import { completeness, localDay, toDay } from '@/domain/diary'
@@ -289,14 +289,15 @@ const performancePr: InsightRule = {
  * Bezug ist der Median der früheren gültigen Messungen (mindestens vier;
  * aus ihnen stammt auch die Messschwankung).
  * Ein Hinweis entsteht nur, wenn BEIDE jüngsten Messungen weiter darunter
- * liegen, als die eigene Messschwankung erklären kann (typischer Fehler ×
- * 1,96·√2, wie in change.ts). Eine einzelne schwache Messung oder ein
+ * liegen, als die eigene Messschwankung erklären kann (`detectionLimit` in
+ * change.ts). Eine einzelne schwache Messung oder ein
  * Rückgang von einem halben Prozent löst nichts aus.
  */
 const performanceRegression: InsightRule = {
   id: 'performance_regression',
   // 1.1.1: Median bei gerader Anzahl als Mittel der beiden mittleren (vorher der obere).
-  version: '1.1.1',
+  // 1.2.0: Schwelle aus change.ts (t statt 1,96, mindestens ein Ableseschritt).
+  version: '1.2.0',
   category: 'performance',
   severity: 'notice',
   cooldownDays: 21,
@@ -309,20 +310,19 @@ const performanceRegression: InsightRule = {
       const recent = series.slice(-2)
       // Die Schwankung aus der Zeit DAVOR: ein echter Rückgang soll seine
       // eigene Schwelle nicht anheben.
-      const typical = typicalErrorPercent(series.slice(0, -2), slug)
-      if (typical == null) continue
-      const detectable = typical * DETECTION_FACTOR
-      const ref = median(series.slice(0, -2).map((r) => r.score as number))
-      if (!ref) continue
-      const worseBy = (r: StoredResult) => {
-        const raw = (((r.score as number) - ref) / Math.abs(ref)) * 100
-        return test.direction === 'lower_is_better' ? raw : -raw
-      }
+      const before = series.slice(0, -2).map((r) => r.score as number)
+      const detectable = detectionLimit(ownScatter(before), before.length, readingStep(slug))
+      const ref = median(before)
+      if (detectable == null || ref == null) continue
+      const worseBy = (r: StoredResult) => ((r.score as number) - ref) * (directionOf(slug) === 'lower_is_better' ? 1 : -1)
       const drops = recent.map(worseBy)
       if (!drops.every((d) => d > detectable)) continue
+      // Prozent nur, wo sie etwas bedeuten (Regel in change.ts); sonst die Einheit des Tests.
+      const relative = ref > 0 && hasRatioScale(slug)
+      const shown = (v: number) => Math.round((relative ? (v / ref) * 100 : v) * 10) / 10
       hits.push({
         subject: slug,
-        values: { change: -Math.round(Math.max(...drops) * 10) / 10, detectable: Math.round(detectable * 10) / 10 },
+        values: { change: -shown(Math.max(...drops)), detectable: shown(detectable), unit: relative ? '%' : test.primaryUnit },
         evidence: recent.map((r) => ({ kind: 'result' as const, id: r.id, key: slug, value: r.score as number, day: r.performedAt.slice(0, 10) })),
         whyNow: 'two_declines_beyond_noise',
         confidence: series.length >= 7 ? 0.8 : 0.6,

@@ -1,0 +1,24 @@
+quelle_doi,tabelle,test,variante,kennzahl,einheit,geschlecht,alter_von,alter_bis,gruppe,n,statistik,wert,lesestand
+10.1590/s1980-657420220009921,Table 2,ckcuest,92cm_mittel3,beruehrungen,n/15s,gemischt,18,25,"junge Erwachsene, Brasilien, sehr inaktiv",126,mean,18.8,zwei
+10.1590/s1980-657420220009921,Table 2,ckcuest,92cm_mittel3,beruehrungen,n/15s,gemischt,18,25,"junge Erwachsene, Brasilien, sehr inaktiv",126,sd,3.45,zwei
+10.1590/s1980-657420220009921,Table 2,ckcuest,92cm_mittel3,beruehrungen,n/15s,w,18,25,"junge Erwachsene, Brasilien, sehr inaktiv",,mean,18.68,zwei
+10.1590/s1980-657420220009921,Table 2,ckcuest,92cm_mittel3,beruehrungen,n/15s,w,18,25,"junge Erwachsene, Brasilien, sehr inaktiv",,sd,3.51,zwei
+10.1590/s1980-657420220009921,Table 2,ckcuest,92cm_mittel3,beruehrungen,n/15s,m,18,25,"junge Erwachsene, Brasilien, sehr inaktiv",,mean,18.98,zwei
+10.1590/s1980-657420220009921,Table 2,ckcuest,92cm_mittel3,beruehrungen,n/15s,m,18,25,"junge Erwachsene, Brasilien, sehr inaktiv",,sd,3.39,zwei
+10.1590/s1980-657420220009921,Table 2,ckcuest,92cm_mittel3,normierter_wert,n/inch,gemischt,18,25,"junge Erwachsene, Brasilien, sehr inaktiv",126,mean,0.28,zwei
+10.1590/s1980-657420220009921,Table 2,ckcuest,92cm_mittel3,normierter_wert,n/inch,gemischt,18,25,"junge Erwachsene, Brasilien, sehr inaktiv",126,sd,0.05,zwei
+10.1590/s1980-657420220009921,Table 2,ckcuest,92cm_mittel3,normierter_wert,n/inch,w,18,25,"junge Erwachsene, Brasilien, sehr inaktiv",,mean,0.29,zwei
+10.1590/s1980-657420220009921,Table 2,ckcuest,92cm_mittel3,normierter_wert,n/inch,w,18,25,"junge Erwachsene, Brasilien, sehr inaktiv",,sd,0.05,zwei
+10.1590/s1980-657420220009921,Table 2,ckcuest,92cm_mittel3,normierter_wert,n/inch,m,18,25,"junge Erwachsene, Brasilien, sehr inaktiv",,mean,0.27,zwei
+10.1590/s1980-657420220009921,Table 2,ckcuest,92cm_mittel3,normierter_wert,n/inch,m,18,25,"junge Erwachsene, Brasilien, sehr inaktiv",,sd,0.05,zwei
+10.1590/s1980-657420220009921,Table 2,ckcuest,92cm_mittel3,power_score,kg/s,gemischt,18,25,"junge Erwachsene, Brasilien, sehr inaktiv",126,mean,56.48,zwei
+10.1590/s1980-657420220009921,Table 2,ckcuest,92cm_mittel3,power_score,kg/s,gemischt,18,25,"junge Erwachsene, Brasilien, sehr inaktiv",126,sd,16.55,zwei
+10.1590/s1980-657420220009921,Table 2,ckcuest,92cm_mittel3,power_score,kg/s,w,18,25,"junge Erwachsene, Brasilien, sehr inaktiv",,mean,51.07,zwei
+10.1590/s1980-657420220009921,Table 2,ckcuest,92cm_mittel3,power_score,kg/s,w,18,25,"junge Erwachsene, Brasilien, sehr inaktiv",,sd,13.87,zwei
+10.1590/s1980-657420220009921,Table 2,ckcuest,92cm_mittel3,power_score,kg/s,m,18,25,"junge Erwachsene, Brasilien, sehr inaktiv",,mean,64.19,zwei
+10.1590/s1980-657420220009921,Table 2,ckcuest,92cm_mittel3,power_score,kg/s,m,18,25,"junge Erwachsene, Brasilien, sehr inaktiv",,sd,17.1,zwei
+10.1590/s1980-657420220009921,Table 4,ckcuest,92cm_mittel3,beruehrungen,n/15s,gemischt,18,40,"junge Erwachsene, Brasilien, sehr inaktiv (Reliabilitätsteilgruppe)",35,ICC,0.82,zwei
+10.1590/s1980-657420220009921,Table 4,ckcuest,92cm_mittel3,beruehrungen,n/15s,gemischt,18,40,"junge Erwachsene, Brasilien, sehr inaktiv (Reliabilitätsteilgruppe)",35,ICC_ci_unten,0.55,zwei
+10.1590/s1980-657420220009921,Table 4,ckcuest,92cm_mittel3,beruehrungen,n/15s,gemischt,18,40,"junge Erwachsene, Brasilien, sehr inaktiv (Reliabilitätsteilgruppe)",35,ICC_ci_oben,0.92,zwei
+10.1590/s1980-657420220009921,Table 4,ckcuest,92cm_mittel3,beruehrungen,n/15s,gemischt,18,40,"junge Erwachsene, Brasilien, sehr inaktiv (Reliabilitätsteilgruppe)",35,SEM,1,zwei
+10.1590/s1980-657420220009921,Table 4,ckcuest,92cm_mittel3,beruehrungen,n/15s,gemischt,18,40,"junge Erwachsene, Brasilien, sehr inaktiv (Reliabilitätsteilgruppe)",35,SDC,3,zwei

@@ -38,6 +38,11 @@ const statistikSchema = z.discriminatedUnion('art', [
     beschreibung: text,
     /** Perzentil = Leistungsrang: bei «kleiner ist besser» fallen die Werte. */
     werte: z.array(z.strictObject({ p: zahl.gt(0).lt(100), wert: zahl })).min(1),
+    /**
+     * Nach der Prüfung gesperrte Stützstellen (Druckfehler der Quelle), ohne
+     * Wert. Steht nur da, wo es welche gibt; darüber wird nicht interpoliert.
+     */
+    gesperrt: z.array(zahl.gt(0).lt(100)).min(1).optional(),
     mittelwert: zahl.nullable(),
     sd: zahl.positive().nullable(),
     /** Veröffentlichter Median; steht P50 in der Reihe, ist es derselbe Wert. */
@@ -114,7 +119,7 @@ export const eintragSchema = z.strictObject({
   kategorien: z.array(z.enum(REFERENZKATEGORIEN)).min(1),
   testSlug: text,
   metricKey: text,
-  einheit: z.enum(['kg', 'Würfe', 'bpm/Wurf']),
+  einheit: z.enum(['kg', 'Würfe', 'bpm/Wurf', 'kg/kg', 'ml/kg/min', 'm', 'cm', 'Stufe', 's']),
   richtung: z.enum(['higher_is_better', 'lower_is_better']),
   verfahren: z.strictObject({
     /** Fassung des Protokolls, wie die Quelle sie nennt. */
@@ -123,6 +128,10 @@ export const eintragSchema = z.strictObject({
     appProtokolle: z.array(text).min(1).nullable(),
     /** Messmethoden der App, für die der Vergleich gilt. `null` = die Quelle verlangt keine. */
     appMethoden: z.array(z.enum(MEASUREMENT_METHODS)).min(1).nullable(),
+    /** Eingaben der App mit festem Wert (Einzelwiederholung, Ballgewicht). Fehlt, wenn die Quelle keinen verlangt. */
+    appVorgaben: z.record(text, zahl).optional(),
+    /** Raster, auf das der Messwert vor dem Vergleich abgerundet wird: die Quelle zählt nur volle Stufen. */
+    abrunden: zahl.positive().optional(),
     messverfahren: text,
     materialGeraet: textOderNull,
     erfassung: z.enum(['direkt', 'direkt_adjustiert', 'geschaetzt']),

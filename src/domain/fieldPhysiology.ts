@@ -102,7 +102,8 @@ export function criticalSpeedFromRuns(runs: RunPoint[]): CriticalSpeedFit | null
  * 3-Minuten-All-Out-Lauf (Pettitt, Jamnick & Clark 2012).
  *
  * CS = mittlere Geschwindigkeit der letzten 30 s; D′ = Strecke über CS
- * während der 180 s. CS ist gut reproduzierbar (SEM 1,3–2,2 %, Busso 2024),
+ * während der 180 s. CS ist gut reproduzierbar (Busso 2024; die Spanne SEM 1,3–2,2 %
+ * gilt für CS und zwei Vorhersagezeiten zusammen),
  * D′ nicht (SEM 27 %) — D′ steht deshalb nur als Rohwert da.
  */
 export function threeMinuteAllOut(totalMeters: number, metersAt150s: number): { speed: number; reserve: number } | null {
@@ -163,8 +164,8 @@ export function speedKmh(meters: number, seconds: number): number | null {
  *
  * G = 1 Männer, 2 Frauen; A = Alter in Jahren; M = Körpermasse in kg;
  * V = V_IFT in km/h (Buchheit 2008). Gegen Spiroergometrie bei Fussballern:
- * Standardfehler 4,9 ml/kg/min, Bias +4,1 (2025, PMID 41178987) — ein
- * Schätzwert, kein Messwert.
+ * Standardfehler 4,9 ml/kg/min, Bias +4,1 (Cheng 2025, PMID 41178987). Das ist die
+ * Gültigkeit, kein Messfehler zwischen Testtagen — ein Schätzwert, kein Messwert.
  */
 export const IFT_VO2MAX_SEE = 4.9
 
@@ -206,7 +207,8 @@ export function jumpHeightFromFlightTime(flightSeconds: number): number | null {
 
 /**
  * Reactive Strength Index: Sprunghöhe / Bodenkontaktzeit, in m/s
- * (Young 1995; Reliabilität CV 2–3 %, Markwick et al. 2015).
+ * (Young 1995). CV 2–3 % innerhalb eines Tages bei 20–50 cm (Markwick et al. 2015);
+ * für 30 cm nicht belegt, kein Messfehler zwischen Testtagen.
  */
 export function reactiveStrengthIndex(jumpHeightCm: number, contactMs: number): number | null {
   if (!finite(jumpHeightCm, contactMs) || jumpHeightCm <= 0 || contactMs <= 0) return null
