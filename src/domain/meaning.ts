@@ -110,10 +110,9 @@ export function nextStep(input: NextTestInput, currentSlug: string): NextTestSug
 export type Reclassification = 'recalculated' | 'withdrawn' | null
 
 /**
- * Gilt noch die Regel, nach der beim Speichern eingeordnet wurde?
- * «Zurückgezogen» heisst: die Regel gibt es nicht mehr. Passt sie nur nicht
- * mehr zum geänderten Profil, ist die Einordnung neu berechnet. Ohne Stempel
- * (Altbestand) lässt sich nichts sagen — dann kein Hinweis.
+ * Gilt noch die Regel, nach der beim Speichern eingeordnet wurde? Ohne
+ * Stempel (Altbestand) lässt sich das nicht sagen — dann kein Hinweis.
+ * Das Urteil selbst fällt an einer Stelle: `referenceStampStatus`.
  */
 export function reclassification(result: StoredResult, context: RatingContext): Reclassification {
   // Frühere Anleitung: das sagt der Protokollhinweis, keine «zurückgezogene Regel».
@@ -173,7 +172,7 @@ export function meaningLines(input: MeaningInput): MeaningLine[] {
   // --- 2. Gegenüber der eigenen Vorgeschichte ------------------------------
   const change = changeReport(results, result)
   if (change.verdict === 'first') {
-    lines.push({ key: 'changeFirst' })
+    lines.push({ key: change.otherProtocol > 0 ? 'changeFirstProtocol' : 'changeFirst' })
   } else if (change.verdict === 'unknown_error') {
     lines.push({ key: 'changeUnknown', params: { points: change.points } })
   } else if (change.changePercent != null && change.detectablePercent != null) {

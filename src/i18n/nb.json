@@ -125,10 +125,12 @@
     "axisUnitPopulation": "Persentil",
     "emptyTitle": "Ingen profil ennå",
     "emptyBody": "Fullfør minst én test per akse for å bygge profilen.",
-    "coverage": "{{count}} av 6 akser dekket",
+    "coverage": "{{count}} av {{total}} akser dekket",
     "modeHintPersonalBest": "100 = ditt beste resultat på denne aksen så langt. Viser form i forhold til deg selv.",
-    "modeHintPopulation": "Persentil mot trente voksne med din alder og ditt kjønn.",
-    "hatchMeaning": "Skravert: ikke dekket"
+    "modeHintPopulation": "Persentil mot den nevnte sammenligningsgruppen.",
+    "hatchMeaning": "Skravert: ikke dekket",
+    "mixedBasis": "Aksene måles mot ulike grupper. Sammenlign bare akser som står på samme linje.",
+    "otherBasisTests": "Ikke med i akseverdien fordi de er vurdert mot en annen gruppe – tester: {{count}}."
   },
   "dashboard": {
     "greeting": "Prestasjonsprofil",
@@ -1012,7 +1014,8 @@
     "caveat": "Nivåene ligger ved −1, 0, +1 og +2 standardavvik i en normalfordeling. De er fastsatt, ikke utledet fra dataene, og en referanseverdi er et sammenligningsgrunnlag, ikke en fysiologisk grense.",
     "scaleLabel": "Vurderingsskala",
     "orientationPercentile": "Persentil {{percentile}} · bare til orientering",
-    "ruleWithdrawn": "Regelen er trukket tilbake"
+    "ruleWithdrawn": "Regelen er trukket tilbake",
+    "ruleRecalculated": "Vurderingen er beregnet på nytt"
   },
   "overview": {
     "eyebrow": "Din prestasjon",
@@ -1222,7 +1225,8 @@
     "noVerdict": "Ingen vurdering",
     "errorBasis": "Din målefeil: {{error}} %, påvist fra {{detect}} %",
     "errorUnknown": "Målefeilen er ennå ukjent (fra 4 målinger) – derfor verken bedre eller dårligere.",
-    "deviceOnly": "Bare målinger på denne enheten: {{device}}. Andre enheter måler annerledes og sammenlignes ikke."
+    "deviceOnly": "Bare målinger på denne enheten: {{device}}. Andre enheter måler annerledes og sammenlignes ikke.",
+    "otherProtocol": "Ikke i kurven fordi det er målt annerledes (metode, protokoll eller belastning): {{count}}. Bare målinger under samme betingelser sammenlignes."
   },
   "calendar": {
     "eyebrow": "Historikk",
@@ -1266,14 +1270,17 @@
     "provenBody": "Dette er mer enn en god dag. Det er det rapporten er til: endringen dokumentert med variasjon, referanse og opphav — for deg, treneren din eller klubben.",
     "toReport": "Før inn i rapport",
     "toPricing": "Pakker",
-    "noiseAdvantage": "Fordelen med å vite dette: du endrer ikke programmet nå — på grunn av et tall som ser annerledes ut i morgen."
+    "noiseAdvantage": "Fordelen med å vite dette: du endrer ikke programmet nå — på grunn av et tall som ser annerledes ut i morgen.",
+    "firstProtocol": "Dette er din første måling under disse betingelsene. Tidligere målinger med annen metode, protokoll eller belastning sammenlignes ikke: {{count}}."
   },
   "score": {
     "title": "Sammendrag",
     "coverage": "fra {{rated}} av {{total}} akser med kildebelagt referanse",
     "tooFew": "Et sammendrag trenger fortsatt {{count}} akser til med kildebelagt referanse. Fra én eller to akser ville det ikke vært et sammendrag, bare de aksene under et annet navn.",
     "measuredWithoutReference": "Du har målt {{count}} akser til, men det finnes ingen kildebelagt referanse for dem. De inngår ikke i tallet — talt som null ville de fått deg til å se svakere ut enn du ble målt.",
-    "caveat": "Snittet av persentilene for dine kildebelagte akser. Ikke en formverdi, ikke en dom over deg, og ikke sammenlignbart på tvers av idretter — referansegruppene er ulike."
+    "caveat": "Gjennomsnittet av persentilene for aksene dine mot den samme sammenligningsgruppen. Ikke et formtall, ikke en vurdering av deg som person og ikke sammenlignbart mellom idretter.",
+    "provisional": "foreløpig",
+    "otherBasis": "Akser vurdert mot andre sammenligningsgrupper: {{count}} (sammenligningsgrunnlag totalt: {{groups}}). Persentiler fra ulike grupper slås ikke sammen til ett tall."
   },
   "goal": {
     "title": "Målet ditt",

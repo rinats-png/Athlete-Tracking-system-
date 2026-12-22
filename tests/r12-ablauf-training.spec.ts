@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { openGuest } from './helpers'
+import { openGuest, PLAN_ON, PLAN_OFF_REASON } from './helpers'
 import { bestand, ueberMehr } from './r12-ablauf-helfer'
 
 /**
@@ -30,6 +30,7 @@ async function freieEinheit(page: Page, kg: string, wdh: string) {
 
 test.describe('Training (R12.1b)', () => {
   test('T17: Übung suchen, Detail öffnen, Ersatzübung wählen, zurück', async ({ page }) => {
+    test.skip(!PLAN_ON, PLAN_OFF_REASON)
     await openGuest(page)
     await zuTraining(page)
     await page.getByTestId('hub-to-exercises').click()

@@ -1,7 +1,8 @@
 import { getTest } from '@/data/testCatalog'
 import type { StoredResult } from '@/lib/store/localStore'
+import { protocolKey, sameProtocol } from '@/domain/protocolMatch'
 import { sameDevice } from '@/domain/reactionTime'
-import { comparableByProtocol, sameProtocolAs } from '@/domain/protocolRevision'
+import { comparableByProtocol } from '@/domain/protocolRevision'
 
 /**
  * Ist eine Veränderung echt — oder Rauschen?
@@ -67,6 +68,8 @@ export interface ChangeReport {
   points: number
   daysSincePrevious: number | null
   previous: StoredResult | null
+  /** Frühere Messungen dieses Tests, die unter anderen Bedingungen entstanden und nicht verglichen werden. */
+  otherProtocol: number
 }
 
 /** Das Urteil über eine Veränderung, ohne «erste Messung». */
@@ -95,7 +98,7 @@ export function judgeChange(
   return { verdict, detectablePercent: Math.round(threshold * 10) / 10 }
 }
 
-const empty = (verdict: ChangeVerdict, points: number): ChangeReport => ({
+const empty = (verdict: ChangeVerdict, points: number, otherProtocol = 0): ChangeReport => ({
   verdict,
   changePercent: null,
   typicalErrorPercent: null,
@@ -103,6 +106,7 @@ const empty = (verdict: ChangeVerdict, points: number): ChangeReport => ({
   points,
   daysSincePrevious: null,
   previous: null,
+  otherProtocol,
 })
 
 /**
@@ -117,8 +121,8 @@ const empty = (verdict: ChangeVerdict, points: number): ChangeReport => ({
  * klein, und das ist die richtige Richtung: lieber eine Veränderung zu
  * vorsichtig als eine erfundene.
  */
-export function typicalErrorPercent(results: StoredResult[], testSlug: string, device?: string | null): number | null {
-  return typicalErrorOfSeries(comparableResults(results, testSlug, device).filter((r) => r.score !== 0).map((r) => r.score as number))
+export function typicalErrorPercent(results: StoredResult[], testSlug: string, device?: string | null, like?: StoredResult): number | null {
+  return typicalErrorOfSeries(comparableResults(results, testSlug, device, like).filter((r) => r.score !== 0).map((r) => r.score as number))
 }
 
 /** Geräteangabe einer Messung (`context.equipment`), leer = null. */
@@ -148,18 +152,35 @@ export function comparableDevice(results: StoredResult[], testSlug: string): str
  * zeitlicher Folge (nur mit Wert). Für gerätegebundene Tests nur die auf
  * einem Gerät — sonst stünde der Unterschied zweier Telefone als
  * «schneller» oder «langsamer» da (Regel 7), und der Messfehler enthielte
- * den Geräteunterschied.
+ * den Geräteunterschied. Für alle Tests nur die unter EINEM Protokoll
+ * (`protocolMatch.ts`): Methode, Vorgaben und Zählweise müssen gleich sein.
  *
+ * `like`: die Messung, deren Protokoll gilt; weggelassen = die jüngste.
  * `device`: weggelassen = {@link comparableDevice}; `null` oder leer = keine
  * Trennung (Messung ohne Geräteangabe, wie vor der Geräteangabe).
  */
-export function comparableResults(results: StoredResult[], testSlug: string, device?: string | null): StoredResult[] {
-  results = comparableByProtocol(results)
+export function comparableResults(results: StoredResult[], testSlug: string, device?: string | null, like?: StoredResult): StoredResult[] {
+  if (like && device === undefined) {
+    return results
+      .filter((r) => r.testSlug === testSlug && r.score != null && (r.id === like.id || sameProtocol(r, like)))
+      .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
+  }
+  // Berichtigte Anleitung: neue Messungen verdrängen ältere, auch wenn eine ältere später datiert ist.
+  if (!like) results = comparableByProtocol(results)
   const on = device === undefined ? comparableDevice(results, testSlug) : (device ?? '').trim() || null
   const split = on != null && getTest(testSlug)?.deviceBound === 'critical'
-  return results
+  const series = results
     .filter((r) => r.testSlug === testSlug && r.score != null && (!split || sameDevice(r.context?.equipment, on)))
     .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
+  const reference = like ?? series[series.length - 1]
+  if (!reference) return series
+  const key = protocolKey(reference)
+  return series.filter((r) => protocolKey(r) === key)
+}
+
+/** Messungen mit Wert, die der Vergleich auslässt, weil sie anders entstanden sind. */
+export function otherProtocolCount(results: StoredResult[], testSlug: string, comparable: StoredResult[]): number {
+  return results.filter((r) => r.testSlug === testSlug && r.score != null).length - comparable.length
 }
 
 /**
@@ -188,42 +209,37 @@ export function typicalErrorOfSeries(values: number[]): number | null {
  * Die Einordnung einer einzelnen Messung gegenüber der Messung davor.
  *
  * `result` muss aus `results` stammen; verglichen wird mit der letzten
- * Messung desselben Tests, die davor liegt.
+ * Messung desselben Tests unter demselben Protokoll, die davor liegt.
  */
 export function changeReport(results: StoredResult[], result: StoredResult): ChangeReport {
   const test = getTest(result.testSlug)
-  // Berichtigte Anleitung: nur Messungen nach derselben Anleitung wie diese.
-  results = sameProtocolAs(results, result)
-  // Gerätegebundene Tests (`deviceBound: 'critical'`, z. B. Reaktionszeit am
-  // Bildschirm): verglichen wird nur mit Messungen auf demselben Gerät
-  // (`context.equipment`), und auch der Messfehler stammt nur von dort. Ein
-  // anderes Gerät ist eine andere Messung, kein Fortschritt und kein Rückschritt.
-  // Ohne Geräteangabe an der Messung (ältere Ergebnisse, Tests ohne
-  // Pflichtangabe) bleibt es beim Vergleich über alle Messungen wie bisher.
-  if (test?.deviceBound === 'critical' && (result.context?.equipment ?? '').trim() !== '') {
-    results = results.filter((r) => r.testSlug !== result.testSlug || r.id === result.id || sameDevice(r.context?.equipment, result.context?.equipment))
-  }
-  const series = results
-    .filter((r) => r.testSlug === result.testSlug && r.score != null)
-    .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
+  // Verglichen wird nur, was unter demselben Protokoll entstand — bei
+  // gerätegebundenen Tests auf demselben Gerät. Auch der Messfehler stammt nur
+  // von dort. Eine andere Methode, Last oder Strecke ist eine andere Messung,
+  // kein Fortschritt und kein Rückschritt.
+  const series = comparableResults(results, result.testSlug, undefined, result)
   if (!test || result.score == null) return empty('unknown_error', series.length)
 
-  const previous = [...series]
-    .reverse()
-    .find((r) => r.id !== result.id && r.performedAt < result.performedAt)
-  if (!previous || previous.score == null || previous.score === 0) {
-    return empty('first', series.length)
+  const earlier = (r: StoredResult) => r.id !== result.id && r.performedAt < result.performedAt
+  const previous = [...series].reverse().find(earlier)
+  const otherProtocol =
+    results.filter((r) => r.testSlug === result.testSlug && r.score != null && earlier(r)).length - series.filter(earlier).length
+  if (!previous || previous.score == null) return empty('first', series.length, otherProtocol)
+
+  const daysSincePrevious = Math.round(
+    (new Date(result.performedAt).getTime() - new Date(previous.performedAt).getTime()) /
+      86_400_000,
+  )
+  // Von null aus gibt es keine Prozentangabe — eine Vormessung aber schon.
+  if (previous.score === 0) {
+    return { ...empty('unknown_error', series.length, otherProtocol), previous, daysSincePrevious }
   }
 
   const raw = ((result.score - previous.score) / Math.abs(previous.score)) * 100
   const changePercent =
     Math.round((test.direction === 'lower_is_better' ? -raw : raw) * 10) / 10
-  const daysSincePrevious = Math.round(
-    (new Date(result.performedAt).getTime() - new Date(previous.performedAt).getTime()) /
-      86_400_000,
-  )
 
-  const typical = typicalErrorPercent(results, result.testSlug, test.deviceBound === 'critical' ? deviceOf(result) : null)
+  const typical = typicalErrorOfSeries(series.map((r) => r.score as number))
   const { verdict, detectablePercent } = judgeChange(changePercent, typical)
 
   return {
@@ -234,6 +250,7 @@ export function changeReport(results: StoredResult[], result: StoredResult): Cha
     points: series.length,
     daysSincePrevious,
     previous,
+    otherProtocol,
   }
 }
 
@@ -241,6 +258,6 @@ export function changeReport(results: StoredResult[], result: StoredResult): Cha
  * Wie viele Messungen noch fehlen, bis die Streuung geschätzt werden kann.
  * Damit kann die App sagen, was sie braucht, statt nur zu schweigen.
  */
-export function missingForError(results: StoredResult[], testSlug: string, device?: string | null): number {
-  return Math.max(0, MIN_POINTS_FOR_ERROR - comparableResults(results, testSlug, device).length)
+export function missingForError(results: StoredResult[], testSlug: string, device?: string | null, like?: StoredResult): number {
+  return Math.max(0, MIN_POINTS_FOR_ERROR - comparableResults(results, testSlug, device, like).length)
 }

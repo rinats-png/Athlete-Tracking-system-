@@ -125,10 +125,12 @@
     "axisUnitPopulation": "Percentile",
     "emptyTitle": "Pas encore de profil",
     "emptyBody": "Réalise au moins un test par axe pour construire le profil.",
-    "coverage": "{{count}} axes sur 6 couverts",
+    "coverage": "{{count}} axes sur {{total}} couverts",
     "modeHintPersonalBest": "100 = ton meilleur résultat sur cet axe à ce jour. Montre la forme par rapport à toi-même.",
-    "modeHintPopulation": "Percentile par rapport à des adultes entraînés de ton âge et de ton sexe.",
-    "hatchMeaning": "Hachuré : non couvert"
+    "modeHintPopulation": "Percentile par rapport au groupe de comparaison indiqué.",
+    "hatchMeaning": "Hachuré : non couvert",
+    "mixedBasis": "Les axes se rapportent à des groupes différents. Ne compare entre eux que les axes d'une même ligne.",
+    "otherBasisTests": "Non inclus dans la valeur de l'axe, car situés par rapport à un autre groupe – tests : {{count}}."
   },
   "dashboard": {
     "greeting": "Profil de performance",
@@ -1012,7 +1014,8 @@
     "caveat": "Les niveaux se situent à −1, 0, +1 et +2 écarts-types d'une distribution normale. Ils sont fixés, pas dérivés des données, et une valeur de référence est une base de comparaison, pas une limite physiologique.",
     "scaleLabel": "Échelle de classement",
     "orientationPercentile": "Percentile {{percentile}} · orientation seulement",
-    "ruleWithdrawn": "Règle retirée"
+    "ruleWithdrawn": "Règle retirée",
+    "ruleRecalculated": "Évaluation recalculée"
   },
   "overview": {
     "eyebrow": "Ta performance",
@@ -1222,7 +1225,8 @@
     "noVerdict": "Pas de conclusion",
     "errorBasis": "Ton erreur de mesure : {{error}} %, établi à partir de {{detect}} %",
     "errorUnknown": "Erreur de mesure encore inconnue (à partir de 4 mesures) – donc ni meilleur ni moins bon.",
-    "deviceOnly": "Uniquement les mesures sur cet appareil : {{device}}. Les autres appareils mesurent différemment et ne sont pas comparés."
+    "deviceOnly": "Uniquement les mesures sur cet appareil : {{device}}. Les autres appareils mesurent différemment et ne sont pas comparés.",
+    "otherProtocol": "Hors de la courbe, car mesuré autrement (méthode, protocole ou charge) : {{count}}. Seules les mesures prises dans les mêmes conditions sont comparées."
   },
   "calendar": {
     "eyebrow": "Historique",
@@ -1266,14 +1270,17 @@
     "provenBody": "C'est plus qu'un bon jour. Le rapport sert à cela : le changement consigné avec variation, référence et provenance — pour toi, ton entraîneur ou le club.",
     "toReport": "Consigner dans le rapport",
     "toPricing": "Forfaits",
-    "noiseAdvantage": "L'avantage de le savoir : on ne change pas son programme maintenant — pour un chiffre qui aura une autre allure demain."
+    "noiseAdvantage": "L'avantage de le savoir : on ne change pas son programme maintenant — pour un chiffre qui aura une autre allure demain.",
+    "firstProtocol": "C'est ta première mesure dans ces conditions. Les mesures antérieures avec une autre méthode, un autre protocole ou une autre charge ne sont pas comparées : {{count}}."
   },
   "score": {
     "title": "Synthèse",
     "coverage": "d'après {{rated}} axes sur {{total}} avec référence sourcée",
     "tooFew": "Une synthèse demande encore {{count}} axes de plus avec référence sourcée. À partir d'un ou deux axes, ce ne serait pas une synthèse, juste ces axes sous un autre nom.",
     "measuredWithoutReference": "Tu as mesuré {{count}} axes de plus, mais ils n'ont pas de référence sourcée. Ils n'entrent pas dans le chiffre — comptés à zéro, ils te feraient paraître plus faible que mesuré.",
-    "caveat": "La moyenne des percentiles de tes axes sourcés. Ni une valeur de forme, ni un jugement sur toi, ni comparable entre sports — les groupes de référence diffèrent."
+    "caveat": "La moyenne des percentiles de tes axes par rapport au même groupe de comparaison. Ni un score de forme, ni un jugement sur ta personne, et non comparable entre sports.",
+    "provisional": "provisoire",
+    "otherBasis": "Axes situés par rapport à d'autres groupes : {{count}} (bases de comparaison au total : {{groups}}). Des percentiles de groupes différents ne sont pas réunis en un seul chiffre."
   },
   "goal": {
     "title": "Ton objectif",

@@ -12,6 +12,7 @@ import { isModelPercentile } from '@/domain/referenceSelection'
 import { percentileLabel } from '@/features/shared/BenchmarkRow'
 import { GoalBlock } from '@/features/shared/GoalBlock'
 import { ReferenceSpectrum, type SpectrumMark } from '@/components/signature/ReferenceSpectrum'
+import { PersonalComparisonBlock } from '@/features/shared/PersonalComparison'
 import { useLocale } from '@/features/shared/useLocale'
 import { ratingContextOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -29,10 +30,10 @@ import { preparePhoto, type PhotoError } from '@/lib/photo'
 import { EditResultPanel } from './EditResultPanel'
 import type { ReferenceComparison } from '@/data/references'
 import { REFERENCE_VERSION } from '@/data/referenceModel'
-import { ratingFromBand, ratingFromPercentile, ruleIdOf } from '@/domain/referenceSelection'
+import { ratingFromBand, ratingFromPercentile, ruleById, ruleIdOf } from '@/domain/referenceSelection'
 import { pick } from '@/i18n/pick'
 import { protocolSpecFor } from '@/data/protocolV1'
-import { isOutdatedProtocol, sameProtocolAs } from '@/domain/protocolRevision'
+import { isOutdatedProtocol } from '@/domain/protocolRevision'
 
 /**
  * Die Ergebnisanalyse (Konzept §15–§18).
@@ -90,6 +91,8 @@ export function ResultScreen() {
   const value = (key: string) => result.metrics[key] ?? result.values[key] ?? null
   const pace = paceFigure(result)
   const reclassified = reclassification(result, context)
+  // Die damalige Gruppe wird genannt, solange ihre Regel noch bekannt ist.
+  const formerRule = reclassified === 'recalculated' && result.reference ? ruleById(result.reference.ruleId) : null
 
   return (
     <>
@@ -175,8 +178,10 @@ export function ResultScreen() {
           <div data-testid="result-comparison" data-rule={primary ? ruleIdOf(primary.entry) : ''}>
           <PanelHeader title={t('result.comparison')} subtitle={primary ? pick(primary.entry.cohortLabel, locale) : undefined} />
           {reclassified && (
-            <p className="mx-4 mt-3 rounded-[var(--radius-sm)] bg-accent-quiet px-3 py-2 text-[12px] leading-relaxed" data-testid="reclassified">
+            <p className="mx-4 mt-3 rounded-[var(--radius-sm)] bg-accent-quiet px-3 py-2 text-[12px] leading-relaxed" data-testid="reclassified" data-status={reclassified}>
+              {reclassified === 'withdrawn' && <strong className="block font-semibold">{t('rating.ruleWithdrawn')}</strong>}
               {t(`result.${reclassified}`, { version: formatDate(result.reference?.referenceVersion, locale), current: formatDate(REFERENCE_VERSION, locale) })}
+              {formerRule && formerRule !== primary?.entry && ` ${t('result.formerGroup', { group: pick(formerRule.cohortLabel, locale) })}`}
             </p>
           )}
           {primary ? (
@@ -206,8 +211,9 @@ export function ResultScreen() {
           <ChangeBlock
             result={result}
             change={change}
-            missing={missingForError(sameProtocolAs(data.results, result), result.testSlug, result.context?.equipment ?? null)}
+            missing={missingForError(data.results, result.testSlug, undefined, result)}
           />
+          <PersonalComparisonBlock results={data.results} result={result} noNorm={!primary} previousId={change.previous?.id} className="border-t border-line px-4 py-3" />
         </Panel>
 
         <MeaningPanel result={result} rating={rating} />
@@ -591,7 +597,7 @@ function ChangeBlock({ result, change, missing }: { result: StoredResult; change
     return (
       <div className="border-t border-line px-4 py-3">
         <span className="label-tag">{t('change.title')}</span>
-        <p className="mt-1 text-[13px] text-ink-secondary">{t('change.first')}</p>
+        <p className="mt-1 text-[13px] text-ink-secondary">{change.otherProtocol > 0 ? t('change.firstProtocol', { count: change.otherProtocol }) : t('change.first')}</p>
       </div>
     )
   }
@@ -611,7 +617,8 @@ function ChangeBlock({ result, change, missing }: { result: StoredResult; change
       : change.verdict === 'unknown_error'
         ? 'result.errorUnknown'
         : 'result.realChange'
-  const signed = `${formatSigned(percent, locale, 1)} %`
+  // Nach einer Vormessung von null gibt es keine Prozentangabe; die Differenz steht darunter.
+  const signed = change.changePercent == null ? '—' : `${formatSigned(percent, locale, 1)} %`
   const tone =
     change.verdict === 'better'
       ? 'text-good'

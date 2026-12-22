@@ -125,10 +125,12 @@
     "axisUnitPopulation": "Percentile",
     "emptyTitle": "No profile yet",
     "emptyBody": "Complete at least one test per axis to build the profile.",
-    "coverage": "{{count}} of 6 axes covered",
+    "coverage": "{{count}} of {{total}} axes covered",
     "modeHintPersonalBest": "100 = your best result on this axis so far. Shows form relative to yourself.",
-    "modeHintPopulation": "Percentile against trained adults of your age and sex.",
-    "hatchMeaning": "Hatched: not covered"
+    "modeHintPopulation": "Percentile against the comparison group named.",
+    "hatchMeaning": "Hatched: not covered",
+    "mixedBasis": "The axes are measured against different groups. Only compare axes listed on the same line.",
+    "otherBasisTests": "Not included in the axis value because rated against another group – tests: {{count}}."
   },
   "dashboard": {
     "greeting": "Performance profile",
@@ -1012,7 +1014,8 @@
     "caveat": "The levels sit at −1, 0, +1 and +2 standard deviations of a normal distribution. They are set, not derived from the data, and a reference value is a basis for comparison, not a physiological limit.",
     "scaleLabel": "Rating scale",
     "orientationPercentile": "Percentile {{percentile}} · orientation only",
-    "ruleWithdrawn": "Rule withdrawn"
+    "ruleWithdrawn": "Rule withdrawn",
+    "ruleRecalculated": "Rating recalculated"
   },
   "overview": {
     "eyebrow": "Your performance",
@@ -1222,7 +1225,8 @@
     "noVerdict": "No statement",
     "errorBasis": "Your measurement error: {{error}} %, proven from {{detect}} %",
     "errorUnknown": "Measurement error not yet known (from 4 measurements) – so neither better nor worse.",
-    "deviceOnly": "Only measurements on this device: {{device}}. Other devices measure differently and are not compared."
+    "deviceOnly": "Only measurements on this device: {{device}}. Other devices measure differently and are not compared.",
+    "otherProtocol": "Not in the curve because measured differently (method, protocol or load): {{count}}. Only measurements taken under the same conditions are compared."
   },
   "calendar": {
     "eyebrow": "History",
@@ -1266,14 +1270,17 @@
     "provenBody": "This is more than a good day. That is what the report is for: the change recorded with variation, reference and provenance — for you, your coach or the club.",
     "toReport": "Record in report",
     "toPricing": "Bundles",
-    "noiseAdvantage": "The advantage of knowing this: those who don't change their programme now — over a number that looks different tomorrow."
+    "noiseAdvantage": "The advantage of knowing this: those who don't change their programme now — over a number that looks different tomorrow.",
+    "firstProtocol": "This is your first measurement under these conditions. Earlier measurements with a different method, protocol or load are not compared: {{count}}."
   },
   "score": {
     "title": "Summary",
     "coverage": "from {{rated}} of {{total}} axes with a sourced reference",
     "tooFew": "A summary still needs {{count}} more axes with a sourced reference. From one or two axes it would not be a summary, just those axes under another name.",
     "measuredWithoutReference": "You measured {{count}} further axes, but there is no sourced reference for them. They do not enter the number — counted as zero they would make you look worse than you were measured.",
-    "caveat": "The mean of the percentiles of your sourced axes. Not a fitness value, not a judgement of you, and not comparable across sports — the reference groups differ."
+    "caveat": "The mean of the percentiles of your axes against the same comparison group. Not a fitness score, not a judgement of you, and not comparable between sports.",
+    "provisional": "provisional",
+    "otherBasis": "Axes rated against other comparison groups: {{count}} (comparison bases in total: {{groups}}). Percentiles from different groups are not combined into one number."
   },
   "goal": {
     "title": "Your goal",

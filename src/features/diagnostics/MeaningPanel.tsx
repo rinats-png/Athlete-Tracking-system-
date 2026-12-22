@@ -7,6 +7,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { meaningLines } from '@/domain/meaning'
 import { compareOnTest } from '@/domain/groupCompare'
+import { teamRoster } from '@/domain/athleteName'
 import { getTest } from '@/data/testCatalog'
 import { formatMeasurement } from '@/lib/format'
 import type { Rating } from '@/domain/rating'
@@ -85,13 +86,14 @@ export function GroupStandingPanel({ result }: { result: StoredResult }) {
   const locale = useLocale()
   const { role, athletes, activeAthleteId } = useAppData()
 
-  const roster = useMemo(() => athletes.filter((a) => !a.archived), [athletes])
+  const roster = useMemo(() => teamRoster(athletes), [athletes])
   const comparison = useMemo(
     () => (role === 'coach' ? compareOnTest(result.testSlug, roster) : null),
     [role, roster, result.testSlug],
   )
 
-  if (role !== 'coach' || roster.length < 2) return null
+  // Das Eigenprofil des Trainers gehört nicht zur Gruppe — weder im Rang noch als Leser.
+  if (role !== 'coach' || roster.length < 2 || !roster.some((a) => a.id === activeAthleteId)) return null
   const test = getTest(result.testSlug)
   if (!test) return null
 

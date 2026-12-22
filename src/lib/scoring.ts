@@ -1,9 +1,11 @@
 import { getTest, TEST_CATALOG } from '@/data/testCatalog'
 import { directionOf } from '@/data/metricDirection'
+import { basisOf } from '@/domain/comparisonBasis'
+import { protocolKey, sameProtocol } from '@/domain/protocolMatch'
 import { selectForResult, type RatingContext } from '@/domain/referenceSelection'
 import { GENERAL_AXIS_IDS, axisById } from '@/data/profileAxes'
 import { disciplineById } from '@/data/sportProfiles'
-import type { PerformanceDimension, RadarAxis, ScoreMode } from '@/types/domain'
+import type { AxisBasis, PerformanceDimension, RadarAxis, ScoreMode } from '@/types/domain'
 import type { StoredResult } from '@/lib/store/localStore'
 
 /**
@@ -31,6 +33,10 @@ export function axisIdsFor(disciplineId: string | null | undefined): string[] {
  * Zwei Modi:
  *   personal_best  aktueller Wert gegen die eigene Bestleistung (100 = PB)
  *   population     Perzentil gegen die Referenztabelle
+ *
+ * Stehen auf einer Achse mehrere Tests gegen verschiedene Gruppen, zählt nur
+ * eine Grundlage: gleiche benannte Gruppe, gleiche Belegart. Die übrigen
+ * Tests bleiben gezählt (`otherBasisTests`), gehen aber nicht in den Wert ein.
  */
 
 /** Betrachtungsfenster: ältere Messungen zählen nicht mehr als "aktuell". */
@@ -46,6 +52,12 @@ interface Measurement {
   performedAt: string
   direction: 'higher_is_better' | 'lower_is_better'
   result: StoredResult
+}
+
+/** Eine Bestleistung gilt nur unter demselben Protokoll; ein anderes Gerät zählt bei gerätegebundenen Tests ebenso. */
+const bestKey = (m: Measurement) => {
+  const device = getTest(m.testSlug)?.deviceBound === 'critical' ? (m.result.context?.equipment ?? '').trim().toLowerCase() : ''
+  return [m.testSlug, m.axisId, m.metricKey, device, protocolKey(m.result)].join('|')
 }
 
 /**
@@ -122,10 +134,10 @@ export function radarProfile(
 
   const all = toMeasurements(results, axisIds).filter((m) => new Date(m.performedAt) <= asOf)
 
-  // Bestleistung je Test und Achse über die gesamte Historie bis zum Stichtag.
+  // Bestleistung je Test, Protokoll und Achse über die gesamte Historie bis zum Stichtag.
   const best = new Map<string, number>()
   for (const m of all) {
-    const key = `${m.testSlug}|${m.axisId}|${m.metricKey}`
+    const key = bestKey(m)
     const current = best.get(key)
     const better =
       current == null
@@ -140,7 +152,7 @@ export function radarProfile(
   // überhaupt einen Bezug gibt.
   const countPerKey = new Map<string, number>()
   for (const m of all) {
-    const key = `${m.testSlug}|${m.axisId}|${m.metricKey}`
+    const key = bestKey(m)
     countPerKey.set(key, (countPerKey.get(key) ?? 0) + 1)
   }
 
@@ -155,21 +167,30 @@ export function radarProfile(
     if (!current || age > 0 || (age === 0 && m.result.id > current.result.id)) latest.set(key, m)
   }
 
-  const byAxis = new Map<string, { scores: number[]; latest: string; measured: number }>()
+  const byAxis = new Map<string, { scores: AxisScore[]; latest: string; measured: number }>()
   for (const m of latest.values()) {
     let score: number | null = null
-    const key = `${m.testSlug}|${m.axisId}|${m.metricKey}`
+    let basis: AxisBasis | null = null
+    let rank = 0
 
     if (mode === 'population') {
       // Ausschliesslich belegte Referenzwerte. Früher stand hier ein
       // Rückfall auf eine unvalidierte Startbelegung; damit trug jede Achse
       // eine Zahl, auch wo es keine Referenz gab. Eine Achse ohne Referenz
       // bleibt jetzt leer, und die Oberfläche sagt warum.
-      score = selectForResult(m.result, subjectContext, [m.metricKey]).percentile?.comparison.percentile ?? null
+      const hit = selectForResult(m.result, subjectContext, [m.metricKey]).percentile
+      score = hit?.comparison.percentile ?? null
+      if (hit) {
+        basis = basisOf(hit.comparison)
+        rank =
+          (hit.reasons.includes('own_discipline') ? 4 : hit.reasons.includes('other_discipline') ? 2 : 0) +
+          (basis.evidence === 'published' ? 1 : 0)
+      }
     } else {
       // Erst ab der zweiten Messung gibt es einen Bezug. Die erste wäre ihr
       // eigener Massstab und stünde immer bei 100 % — ein volles Profil beim
       // allerersten Termin, das nichts bedeutet.
+      const key = bestKey(m)
       const measurements = countPerKey.get(key) ?? 0
       const reference = best.get(key)
       if (measurements >= 2 && reference != null && reference > 0 && m.value > 0) {
@@ -183,7 +204,7 @@ export function radarProfile(
     const entry = byAxis.get(m.axisId) ?? { scores: [], latest: m.performedAt, measured: 0 }
     entry.measured += 1
     if (new Date(m.performedAt) > new Date(entry.latest)) entry.latest = m.performedAt
-    if (score != null && Number.isFinite(score)) entry.scores.push(score)
+    if (score != null && Number.isFinite(score)) entry.scores.push({ score, basis, rank, performedAt: m.performedAt })
     byAxis.set(m.axisId, entry)
   }
 
@@ -207,10 +228,9 @@ export function radarProfile(
     // gemessen» und «gemessen, aber kein Bezug vorhanden» ist für den Nutzer
     // wesentlich — im einen Fall fehlt ein Test, im anderen fehlen Daten der
     // Wissenschaft.
-    const mean =
-      entry.scores.length > 0
-        ? entry.scores.reduce((a, b) => a + b, 0) / entry.scores.length
-        : null
+    const lead = [...entry.scores].sort(leadingFirst)[0] ?? null
+    const used = lead ? entry.scores.filter((s) => s.basis?.key === lead.basis?.key) : []
+    const mean = used.length > 0 ? used.reduce((a, b) => a + b.score, 0) / used.length : null
     return {
       axisId,
       dimension,
@@ -218,20 +238,31 @@ export function radarProfile(
       testCount: entry.measured,
       latestPerformedAt: entry.latest,
       hasData: entry.measured > 0,
+      basis: lead?.basis ?? null,
+      otherBasisTests: entry.scores.length - used.length,
     }
   })
 }
 
-/** Mittel der belegten Achsen. Achsen ohne Daten senken den Index nicht. */
-export function baselineIndex(axes: RadarAxis[]): number | null {
-  const scored = axes.filter((a) => a.score != null)
-  if (scored.length === 0) return null
-  return scored.reduce((sum, a) => sum + (a.score as number), 0) / scored.length
+interface AxisScore {
+  score: number
+  basis: AxisBasis | null
+  rank: number
+  performedAt: string
+}
+
+/** Welche Grundlage eine Achse trägt: eigene Sportart, publiziert vor Schätzung, dann die jüngste Messung. */
+function leadingFirst(a: AxisScore, b: AxisScore): number {
+  return (
+    b.rank - a.rank ||
+    b.performedAt.localeCompare(a.performedAt) ||
+    (a.basis?.key ?? '').localeCompare(b.basis?.key ?? '')
+  )
 }
 
 /**
- * Veränderung der Leistung gegenüber dem vorherigen Ergebnis desselben Tests,
- * in Prozent. Bei Zeit-Tests wird das Vorzeichen gedreht, damit "schneller"
+ * Veränderung der Leistung gegenüber dem vorherigen Ergebnis desselben Tests
+ * unter demselben Protokoll, in Prozent. Bei Zeit-Tests wird das Vorzeichen gedreht, damit "schneller"
  * positiv erscheint.
  */
 export function deltaPercent(
@@ -242,7 +273,7 @@ export function deltaPercent(
   if (!test) return null
 
   const history = results
-    .filter((r) => r.testSlug === result.testSlug && new Date(r.performedAt) < new Date(result.performedAt))
+    .filter((r) => sameProtocol(r, result) && new Date(r.performedAt) < new Date(result.performedAt))
     .sort((a, b) => new Date(b.performedAt).getTime() - new Date(a.performedAt).getTime())
 
   const previous = history[0]
@@ -252,6 +283,10 @@ export function deltaPercent(
   return Math.round((test.direction === 'lower_is_better' ? -raw : raw) * 10) / 10
 }
 
+/**
+ * Bestwert unter demselben Protokoll. Die erste Messung überhaupt gilt als
+ * solcher; die erste unter neuen Bedingungen nicht — ihr fehlt der Bezug.
+ */
 export function isPersonalBest(results: StoredResult[], result: StoredResult): boolean {
   const test = getTest(result.testSlug)
   if (!test || result.score == null) return false
@@ -259,9 +294,11 @@ export function isPersonalBest(results: StoredResult[], result: StoredResult): b
     (r) => r.testSlug === result.testSlug && r.id !== result.id && r.score != null,
   )
   if (others.length === 0) return true
+  const comparable = others.filter((r) => sameProtocol(r, result))
+  if (comparable.length === 0) return false
   return test.direction === 'higher_is_better'
-    ? others.every((r) => (r.score as number) <= (result.score as number))
-    : others.every((r) => (r.score as number) >= (result.score as number))
+    ? comparable.every((r) => (r.score as number) <= (result.score as number))
+    : comparable.every((r) => (r.score as number) >= (result.score as number))
 }
 
 export const CATALOG_SLUGS = TEST_CATALOG.map((t) => t.slug)

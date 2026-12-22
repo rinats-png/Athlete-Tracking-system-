@@ -129,21 +129,30 @@ test('6: Ergebnisansicht und CSV nennen dieselbe Regel', async ({ page }) => {
   expect(resultsToCsv({ ...athlete, branding: emptyData().branding } as Parameters<typeof resultsToCsv>[0], 'de')).toContain(candidate.ruleId)
 })
 
-test('7: ein Stempel mit unbekannter Regel zeigt «Einordnung neu berechnet» samt zurückgezogener Gruppe', async ({ page }) => {
+test('7: alter Stempel zeigt «neu berechnet», eine verschwundene Regel «Regel zurückgezogen»', async ({ page }) => {
   const base = result('grip_strength', { gripKg: 35 })
-  const current = { ...base, reference: referenceStampOf(base, context(['fencing'])) }
+  const stamp = referenceStampOf(base, context(['fencing']))!
+  const current = { ...base, reference: stamp }
   expect(reclassification(base, context(['fencing']))).toBeNull()
   expect(reclassification(current, context(['fencing']))).toBeNull()
-  const old = result('grip_strength', { gripKg: 36 }, { performedAt: '2026-05-02T09:00:00.000Z', reference: { ruleId: 'frueher', referenceVersion: '2025-01-01' } })
-  expect(reclassification(old, context(['fencing']))).toBe('withdrawn')
-  const gone = result('rope_climb', { reps: 4, ropeHeightM: 5 }, { reference: { ruleId: 'frueher', referenceVersion: '2025-01-01' } })
-  expect(reclassification(gone, context())).toBe('withdrawn')
+  const old = result('grip_strength', { gripKg: 36 }, { performedAt: '2026-05-02T09:00:00.000Z', reference: { ...stamp, referenceVersion: '2025-01-01' } })
+  expect(reclassification(old, context(['fencing']))).toBe('recalculated')
+  // Die Regel gibt es noch, sie passt nur nicht mehr zur Person: neu berechnet, nicht zurückgezogen.
+  expect(reclassification(old, context())).toBe('recalculated')
+  const gone = result('grip_strength', { gripKg: 37 }, { performedAt: '2026-05-03T09:00:00.000Z', reference: { ruleId: 'frueher', referenceVersion: '2025-01-01' } })
+  expect(reclassification(gone, context(['fencing']))).toBe('withdrawn')
 
-  await seed(page, [current, old], 'fencing')
+  await seed(page, [current, old, gone], 'fencing')
   await open(page, current)
   await expect(page.getByTestId('reclassified')).toHaveCount(0)
   await open(page, old)
   await expect(page.getByTestId('reclassified')).toContainText('Einordnung neu berechnet')
+  await expect(page.getByTestId('reclassified')).not.toContainText('Regel zurückgezogen')
+  await open(page, gone)
+  await expect(page.getByTestId('reclassified')).toContainText('Regel zurückgezogen')
+  await expect(page.getByTestId('reclassified')).toContainText('Dein Messwert ist unverändert')
+  await page.goto('/einseiter', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByTestId('rule-status-grip_strength')).toHaveText('Regel zurückgezogen')
 })
 
 test('Aktionsleiste: Messtag, Rohdaten, Nochmals, Wiederholung, Bericht — ohne Preisliste, 320 px ohne Überlauf', async ({ page }) => {

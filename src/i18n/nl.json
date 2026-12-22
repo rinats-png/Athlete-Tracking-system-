@@ -125,10 +125,12 @@
     "axisUnitPopulation": "Percentiel",
     "emptyTitle": "Nog geen profiel",
     "emptyBody": "Voer minstens één test per as uit om het profiel op te bouwen.",
-    "coverage": "{{count}} van 6 assen gedekt",
+    "coverage": "{{count}} van {{total}} assen gedekt",
     "modeHintPersonalBest": "100 = je beste resultaat op deze as tot nu toe. Toont je vorm ten opzichte van jezelf.",
-    "modeHintPopulation": "Percentiel ten opzichte van getrainde volwassenen van jouw leeftijd en geslacht.",
-    "hatchMeaning": "Gearceerd: niet gedekt"
+    "modeHintPopulation": "Percentiel ten opzichte van de genoemde vergelijkingsgroep.",
+    "hatchMeaning": "Gearceerd: niet gedekt",
+    "mixedBasis": "De assen staan tegenover verschillende groepen. Vergelijk alleen assen die op dezelfde regel staan.",
+    "otherBasisTests": "Niet in de aswaarde, omdat ze tegenover een andere groep staan – tests: {{count}}."
   },
   "dashboard": {
     "greeting": "Prestatieprofiel",
@@ -1012,7 +1014,8 @@
     "caveat": "De niveaus liggen op −1, 0, +1 en +2 standaardafwijkingen van een normale verdeling. Ze zijn vastgesteld, niet uit de data afgeleid, en een referentiewaarde is een vergelijkingsbasis, geen fysiologische grens.",
     "scaleLabel": "Classificatieschaal",
     "orientationPercentile": "Percentiel {{percentile}} · alleen ter oriëntatie",
-    "ruleWithdrawn": "Regel ingetrokken"
+    "ruleWithdrawn": "Regel ingetrokken",
+    "ruleRecalculated": "Beoordeling opnieuw berekend"
   },
   "overview": {
     "eyebrow": "Je prestatie",
@@ -1222,7 +1225,8 @@
     "noVerdict": "Geen uitspraak",
     "errorBasis": "Jouw meetfout: {{error}} %, aangetoond vanaf {{detect}} %",
     "errorUnknown": "Meetfout nog onbekend (vanaf 4 metingen) – dus niet beter en niet slechter.",
-    "deviceOnly": "Alleen metingen op dit apparaat: {{device}}. Andere apparaten meten anders en worden niet vergeleken."
+    "deviceOnly": "Alleen metingen op dit apparaat: {{device}}. Andere apparaten meten anders en worden niet vergeleken.",
+    "otherProtocol": "Niet in de curve omdat anders is gemeten (methode, protocol of last): {{count}}. Alleen metingen onder dezelfde omstandigheden worden vergeleken."
   },
   "calendar": {
     "eyebrow": "Historie",
@@ -1266,14 +1270,17 @@
     "provenBody": "Dit is meer dan een goede dag. Daarvoor is het rapport: de verandering vastgelegd met variatie, referentie en herkomst — voor jou, je trainer of de club.",
     "toReport": "In rapport vastleggen",
     "toPricing": "Bundels",
-    "noiseAdvantage": "Het voordeel van dit te weten: wie dit weet, gooit zijn programma niet om — voor een getal dat er morgen anders uitziet."
+    "noiseAdvantage": "Het voordeel van dit te weten: wie dit weet, gooit zijn programma niet om — voor een getal dat er morgen anders uitziet.",
+    "firstProtocol": "Dit is je eerste meting onder deze omstandigheden. Eerdere metingen met een andere methode, een ander protocol of een andere last worden niet vergeleken: {{count}}."
   },
   "score": {
     "title": "Samenvatting",
     "coverage": "uit {{rated}} van {{total}} assen met een gedocumenteerde referentie",
     "tooFew": "Een samenvatting vereist nog {{count}} assen meer met een gedocumenteerde referentie. Uit één of twee assen zou het geen samenvatting zijn, alleen die assen onder een andere naam.",
     "measuredWithoutReference": "Je hebt {{count}} verdere assen gemeten, maar daarvoor bestaat geen gedocumenteerde referentie. Ze gaan niet in het getal — als nul geteld zou je er slechter uitzien dan je bent gemeten.",
-    "caveat": "Het gemiddelde van de percentielen van je gedocumenteerde assen. Geen fitheidswaarde, geen oordeel over jou, en niet vergelijkbaar tussen sporten — de referentiegroepen verschillen."
+    "caveat": "Het gemiddelde van de percentielen van je assen tegenover dezelfde vergelijkingsgroep. Geen fitheidsscore, geen oordeel over jou, en niet vergelijkbaar tussen sporten.",
+    "provisional": "voorlopig",
+    "otherBasis": "Assen tegenover andere vergelijkingsgroepen: {{count}} (vergelijkingsgrondslagen in totaal: {{groups}}). Percentielen van verschillende groepen worden niet tot één getal samengevoegd."
   },
   "goal": {
     "title": "Je doel",

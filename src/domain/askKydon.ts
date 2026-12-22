@@ -1,5 +1,5 @@
 import { confidenceScore } from '@/domain/analytics'
-import { changeReport, DETECTION_FACTOR, typicalErrorPercent, type ChangeVerdict } from '@/domain/change'
+import { changeReport, DETECTION_FACTOR, comparableResults, typicalErrorPercent, type ChangeVerdict } from '@/domain/change'
 import { overdueTests, type ReminderSettings } from '@/domain/reminders'
 import { athleteToday, dataConfidence, recentChanges, type ConfidenceLevel } from '@/domain/performanceView'
 import { getTest } from '@/data/testCatalog'
@@ -84,13 +84,17 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
       if (!slug || s.length === 0) return base([fact('noMeasurements')], '/tests', true)
       const test = getTest(slug)
       const unit = test?.primaryUnit ?? ''
-      const first = s[0]
       const last = s[s.length - 1]
+      // Verglichen wird nur unter dem Protokoll der jüngsten Messung.
+      const same = comparableResults(results, slug, undefined, last)
+      const first = same[0]
       const facts = [fact('count', { n: s.length, unit })]
       if (s.length === 1) return base([...facts, fact('single', { value: last.score as number, unit, day: day(last.performedAt) })], `/verlauf/test/${slug}`)
+      if (same.length === 1) return base([...facts, fact('single', { value: last.score as number, unit, day: day(last.performedAt) }), fact('otherProtocol', { n: s.length - 1 })], `/verlauf/test/${slug}`)
       const rep = changeReport(results, last)
       facts.push(fact('firstLast', { first: first.score as number, last: last.score as number, unit, firstDay: day(first.performedAt), lastDay: day(last.performedAt) }))
       facts.push(...verdictFacts(rep.verdict, rep.changePercent, rep.detectablePercent))
+      if (s.length > same.length) facts.push(fact('otherProtocol', { n: s.length - same.length }))
       return base(facts, `/verlauf/test/${slug}`)
     }
     case 'changed': {
@@ -112,8 +116,8 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
       if (!slug || s.length === 0) return base([fact('noMeasurements')], '/tests', true)
       const last = s[s.length - 1]
       const rep = changeReport(results, last)
-      const typical = typicalErrorPercent(results, slug)
-      if (rep.verdict === 'first') return base([fact('first')], `/verlauf/test/${slug}`)
+      const typical = typicalErrorPercent(results, slug, undefined, last)
+      if (rep.verdict === 'first') return base([rep.otherProtocol > 0 ? fact('otherProtocol', { n: rep.otherProtocol }) : fact('first')], `/verlauf/test/${slug}`)
       if (rep.verdict === 'unknown_error') return base([fact('errorUnknown', { points: rep.points }), fact('change', { percent: rep.changePercent ?? 0 })], `/verlauf/test/${slug}`)
       if (rep.verdict === 'within_noise') {
         return base(

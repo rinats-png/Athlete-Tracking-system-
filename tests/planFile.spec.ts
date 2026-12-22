@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openDemo } from './helpers'
+import { openDemo, PLAN_ON, PLAN_OFF_REASON, PLAN_LIVE } from './helpers'
 import { exportPlan, importPlan, PLAN_FILE_MAX_BYTES, type ImportContext } from '../src/domain/planFile'
 import { TRAINING_RULES } from '../src/data/trainingRules'
 import { addOwnSession, addExercise, createOwnBlock } from '../src/domain/trainingBlock'
@@ -67,6 +67,7 @@ test.describe('Planaustausch: Fachlogik', () => {
 })
 
 test.describe('Planaustausch: Bildschirm', () => {
+  test.skip(!PLAN_ON, PLAN_OFF_REASON)
   test('Import legt den Block an und meldet die Zählung; Export lädt eine JSON-Datei', async ({ page }) => {
     await openDemo(page)
     await page.evaluate(() => {
@@ -77,7 +78,8 @@ test.describe('Planaustausch: Bildschirm', () => {
     })
     await page.goto('/plan/eigen', { waitUntil: 'domcontentloaded' })
     await page.getByTestId('plan-import-input').setInputFiles({ name: 'p.json', mimeType: 'application/json', buffer: Buffer.from(file([s({ day: 1, ruleId: 'max_strength_80' }), s({ day: 2, title: 'Lauf', intent: 'AEROBIC_BASE' }), s({ day: 2 })])) })
-    await expect(page.getByTestId('plan-import-report')).toContainText('1 Einheiten aus Regeln')
+    // Im Betrieb (`on`) ist die Regel ungeprüft: die Einheit wird eigene Einheit und gezählt.
+    await expect(page.getByTestId('plan-import-report')).toContainText(PLAN_LIVE ? '0 Einheiten aus Regeln, 2 eigene Einheiten, davon 1 mit unbekannter oder nicht zulässiger Regel' : '1 Einheiten aus Regeln')
     await expect(page.getByTestId('plan-import-report')).toContainText('1 übersprungen')
     await expect(page.getByTestId('own-plan')).toBeVisible()
     const [download] = await Promise.all([page.waitForEvent('download'), page.getByTestId('plan-export').click()])

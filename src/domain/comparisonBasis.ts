@@ -1,0 +1,38 @@
+import type { ReferenceComparison } from '@/data/references'
+import type { AxisBasis } from '@/types/domain'
+
+/**
+ * Wogegen ein Perzentil steht — und was sich miteinander verrechnen lässt.
+ *
+ * Ein P60 gegen eine Elitekohorte und ein P60 gegen nicht-athletische
+ * Erwachsene sind zwei verschiedene Aussagen; ihr Mittel ist keine. Dasselbe
+ * gilt für ein publiziertes Perzentil und eines, das aus Mittelwert und
+ * Streuung geschätzt ist. Verrechnet und gegeneinander gestellt wird deshalb
+ * nur, was dieselbe benannte Gruppe UND dieselbe Belegart hat.
+ *
+ * Massgeblich ist der Name der Gruppe in der Quelle: er trägt Sportart und
+ * Leistungsniveau («Nationalmannschaft», «Regionalliga»). Alter und
+ * Geschlecht stehen nicht im Schlüssel, weil jede ausgewählte Gruppe darin
+ * ohnehin zur Person passt.
+ */
+export function basisOf(comparison: ReferenceComparison): AxisBasis {
+  const { entry } = comparison
+  const evidence = entry.method === 'mean_sd' ? 'model' : 'published'
+  return {
+    key: [evidence, entry.cohort, [...(entry.disciplineIds ?? [])].sort().join('+'), entry.cohortLabel.de].join('|'),
+    cohort: entry.cohort,
+    label: entry.cohortLabel,
+    evidence,
+  }
+}
+
+/** Belegte Achsen, nach gemeinsamer Grundlage gebündelt — grösste Gruppe zuerst, sonst in Achsenreihenfolge. */
+export function axesByBasis<T extends { score: number | null; basis?: AxisBasis | null }>(axes: T[]): (T & { score: number })[][] {
+  const groups = new Map<string, (T & { score: number })[]>()
+  for (const axis of axes) {
+    if (axis.score == null) continue
+    const key = axis.basis?.key ?? ''
+    groups.set(key, [...(groups.get(key) ?? []), axis as T & { score: number }])
+  }
+  return [...groups.values()].sort((a, b) => b.length - a.length)
+}

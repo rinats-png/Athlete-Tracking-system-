@@ -129,7 +129,7 @@ export function AssessmentSummaryScreen() {
                         <OutdatedMark result={result} />
                       </td>
                       <td className="px-4 py-2.5 tabular-nums text-ink-secondary">
-                        {candidate ? percentileShort(candidate.comparison) : '—'}
+                        {candidate?.comparison.percentile != null ? percentileShort(candidate.comparison) : candidate?.level ? t(`rating.levels.${candidate.level}`) : '—'}
                         {candidate && (
                           <span className="block text-[11px] text-ink-muted">
                             {pick(candidate.comparison.entry.cohortLabel, locale)}

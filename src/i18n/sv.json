@@ -125,10 +125,12 @@
     "axisUnitPopulation": "Percentil",
     "emptyTitle": "Ingen profil ännu",
     "emptyBody": "Genomför minst ett test per axel för att bygga profilen.",
-    "coverage": "{{count}} av 6 axlar täckta",
+    "coverage": "{{count}} av {{total}} axlar täckta",
     "modeHintPersonalBest": "100 = ditt hittills bästa resultat på axeln. Visar form i förhållande till dig själv.",
-    "modeHintPopulation": "Percentil mot tränade vuxna i din ålder och av ditt kön.",
-    "hatchMeaning": "Skrafferat: inte täckt"
+    "modeHintPopulation": "Percentil mot den angivna jämförelsegruppen.",
+    "hatchMeaning": "Skrafferat: inte täckt",
+    "mixedBasis": "Axlarna jämförs med olika grupper. Jämför bara axlar som står på samma rad.",
+    "otherBasisTests": "Ingår inte i axelvärdet eftersom de jämförs med en annan grupp – tester: {{count}}."
   },
   "dashboard": {
     "greeting": "Prestationsprofil",
@@ -1012,7 +1014,8 @@
     "caveat": "Nivåerna ligger vid −1, 0, +1 och +2 standardavvikelser i en normalfördelning. De är satta, inte härledda ur data, och ett referensvärde är en jämförelsegrund, inte en fysiologisk gräns.",
     "scaleLabel": "Klassningsskala",
     "orientationPercentile": "Percentil {{percentile}} · endast orientering",
-    "ruleWithdrawn": "Regeln har dragits tillbaka"
+    "ruleWithdrawn": "Regeln har dragits tillbaka",
+    "ruleRecalculated": "Bedömningen har räknats om"
   },
   "overview": {
     "eyebrow": "Din prestation",
@@ -1222,7 +1225,8 @@
     "noVerdict": "Inget utlåtande",
     "errorBasis": "Ditt mätfel: {{error}} %, belagt från {{detect}} %",
     "errorUnknown": "Mätfelet är ännu okänt (från 4 mätningar) – därför varken bättre eller sämre.",
-    "deviceOnly": "Endast mätningar på den här enheten: {{device}}. Andra enheter mäter annorlunda och jämförs inte."
+    "deviceOnly": "Endast mätningar på den här enheten: {{device}}. Andra enheter mäter annorlunda och jämförs inte.",
+    "otherProtocol": "Inte i kurvan eftersom mätningen gjordes på annat sätt (metod, protokoll eller belastning): {{count}}. Bara mätningar under samma förhållanden jämförs."
   },
   "calendar": {
     "eyebrow": "Historik",
@@ -1266,14 +1270,17 @@
     "provenBody": "Det här är mer än en bra dag. Det är vad rapporten är till för: förändringen dokumenterad med variation, referens och ursprung — för dig, din tränare eller klubben.",
     "toReport": "Dokumentera i rapport",
     "toPricing": "Paket",
-    "noiseAdvantage": "Fördelen med att veta det: den som vet ändrar inte programmet nu — på grund av en siffra som ser annorlunda ut i morgon."
+    "noiseAdvantage": "Fördelen med att veta det: den som vet ändrar inte programmet nu — på grund av en siffra som ser annorlunda ut i morgon.",
+    "firstProtocol": "Det här är din första mätning under dessa förhållanden. Tidigare mätningar med annan metod, annat protokoll eller annan belastning jämförs inte: {{count}}."
   },
   "score": {
     "title": "Sammanfattning",
     "coverage": "från {{rated}} av {{total}} axlar med källbelagd referens",
     "tooFew": "En sammanfattning kräver ännu {{count}} axlar till med källbelagd referens. Från en eller två axlar vore det ingen sammanfattning, bara de axlarna under ett annat namn.",
     "measuredWithoutReference": "Du har mätt {{count}} axlar till, men det finns ingen källbelagd referens för dem. De ingår inte i siffran — räknade som noll skulle de få dig att se sämre ut än du mättes.",
-    "caveat": "Medelvärdet av percentilerna för dina källbelagda axlar. Inget fitnessvärde, ingen bedömning av dig, och inte jämförbart mellan idrotter — referensgrupperna skiljer sig åt."
+    "caveat": "Medelvärdet av percentilerna för dina axlar mot samma jämförelsegrupp. Inget konditionsvärde, ingen bedömning av dig som person och inte jämförbart mellan idrotter.",
+    "provisional": "preliminär",
+    "otherBasis": "Axlar som jämförs med andra grupper: {{count}} (jämförelsegrunder totalt: {{groups}}). Percentiler från olika grupper slås inte ihop till ett tal."
   },
   "goal": {
     "title": "Ditt mål",

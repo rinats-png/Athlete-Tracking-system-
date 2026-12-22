@@ -321,7 +321,8 @@
     "percentileModel": "Uppskattning från medelvärde och spridning: av 100 personer i gruppen ”{{group}}” skulle cirka ≈{{below}} ligga under ditt värde och ≈{{above}} över.",
     "limitSwim": "För att nästa mätning ska gå att jämföra: samma bassäng, simsätt, starttyp, tidtagning och tid på dagen.",
     "percentileLower": "Av 100 personer ur gruppen ”{{group}}” skulle ungefär {{above}} ligga över ditt värde och {{below}} under. Här är det lägre värdet det bättre.",
-    "percentileModelLower": "Uppskattning från medelvärde och spridning: av 100 personer i gruppen ”{{group}}” skulle cirka ≈{{above}} ligga över ditt värde och ≈{{below}} under. Här är det lägre värdet det bättre."
+    "percentileModelLower": "Uppskattning från medelvärde och spridning: av 100 personer i gruppen ”{{group}}” skulle cirka ≈{{above}} ligga över ditt värde och ≈{{below}} under. Här är det lägre värdet det bättre.",
+    "changeFirstProtocol": "Ännu ingen tidigare mätning under samma förhållanden. Mätningar med annan metod, annat protokoll eller annan belastning visar ingen förändring hos dig, utan en annan mätning."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Medelhastighet över distansen. I korta sprinter innehåller den också accelerationsfasen.",
@@ -917,7 +918,7 @@
     "date": "Datum",
     "method": "Om metoden",
     "methodConfidence": "Konfidensen består i lika delar av axeltäckning, aktualitet, datakvalitet och djup. Den är oviktad eftersom en viktning inte gick att motivera.",
-    "methodNorms": "Percentilerna vilar på preliminära referensvärden i den här applikationen (baseline_v0_placeholder). De har ännu inte stämts av mot ett publicerat normativt urval och bör läsas som sammanhang, inte som ett normativt fynd.",
+    "methodNorms": "Varje percentil avser den jämförelsegrupp som anges vid värdet. Percentiler märkta med ≈ är uppskattade från källans medelvärde och spridning. Percentiler från olika grupper slås inte ihop.",
     "methodDerived": "Härledda värden: 1RM enligt Epley, VO2max enligt Cooper från löpdistans. Båda är skattningsformler; deras spridning växer med antalet repetitioner respektive med ojämn terräng.",
     "branding": "Anpassa rapport",
     "brandingHint": "Namn och logotyp för utskrivna rapporter.",
@@ -1009,7 +1010,7 @@
     "noVerdict": "inget utlåtande – mätfelet ännu okänt",
     "deviceOnly": "endast mätningar på {{device}}",
     "otherDevice": "annan enhet – inte jämförbar",
-    "otherProtocol": "Annan instruktion – inte jämförbart"
+    "otherProtocol": "annat protokoll – inte jämförbart"
   },
   "result": {
     "modelPercentile": "Modellskattning utifrån medelvärde och spridning",
@@ -1081,8 +1082,9 @@
     "report": "Rapport",
     "rawData": "Rådata",
     "recalculated": "Bedömningen har räknats om: sedan värdet sparades (referensläge {{version}}) har jämförelseunderlaget ändrats (nu {{current}}). Ditt uppmätta värde är oförändrat.",
-    "withdrawn": "Bedömningen har räknats om: dåtidens jämförelsegrupp (referensläge {{version}}) gäller inte längre för detta värde. Ditt uppmätta värde är oförändrat.",
-    "targetLineClose": "För ”{{level}}” kräver den här referensen {{value}}. Avståndet till ditt värde är mindre än den visade noggrannheten."
+    "withdrawn": "Den dåvarande referensregeln (referensläge {{version}}) används inte längre. Det som står här följer dagens läge ({{current}}). Ditt mätvärde är oförändrat.",
+    "targetLineClose": "För ”{{level}}” kräver den här referensen {{value}}. Avståndet till ditt värde är mindre än den visade noggrannheten.",
+    "formerGroup": "Då jämfört med: {{group}}."
   },
   "reminders": {
     "eyebrow": "Historik",
@@ -3070,7 +3072,8 @@
       "reference": "Percentil mot referensen",
       "age_one": "Test för {{count}} dag sedan",
       "age_other": "Test för {{count}} dagar sedan",
-      "open": "under referensens mitt vid högt krav"
+      "open": "under referensens mitt vid högt krav",
+      "personal": "{{percent}} % av ditt personbästa"
     },
     "status": {
       "noReference": "ingen referens",
@@ -3093,7 +3096,8 @@
       "overview": "Detaljerad översikt",
       "values": "Alla värden",
       "reminders": "Planerade omtester"
-    }
+    },
+    "view": "Jämför med"
   },
   "week": {
     "eyebrow": "Tillbakablick",
@@ -3206,7 +3210,8 @@
       "methodsDiffer": "{{name}}: {{n}} olika mätförhållanden, jämförelsen är begränsad.",
       "allComparable": "För {{count}} test med upprepning stämmer de registrerade förhållandena överens.",
       "level": "Datakvalitet: {{level}}.",
-      "component": "{{name}}: {{value}} %"
+      "component": "{{name}}: {{value}} %",
+      "otherProtocol": "Uppmätta under andra förhållanden och därför inte jämförda: {{n}}."
     },
     "comp": {
       "coverage": "Täckning",
@@ -4560,6 +4565,7 @@
     "eyebrow": "Fri träning",
     "catalogTitle": "Pass från katalogen",
     "catalogIntro": "Välj en plan och ett pass ur den. Planen tas inte över.",
+    "catalogNone": "Det finns ännu ingen fackgranskad plan. Sätt ihop passet själv.",
     "pickSession": "Välj ett pass",
     "week": "Vecka",
     "items": "Delar: {{n}}",
@@ -6377,5 +6383,15 @@
     "listEmpty": "Inget är planerat än. Öppna ett test i historiken och välj intervall.",
     "remove": "Ta bort",
     "removeNamed": "Ta bort planeringen för {{test}}"
+  },
+  "ownCompare": {
+    "title": "Din egen jämförelse",
+    "best": "Bästa värde",
+    "first": "Första mätningen",
+    "count": "Jämförbara mätningar",
+    "ofBest": "Andel av bästa värdet",
+    "sinceFirst": "Sedan första mätningen",
+    "isBest": "det här värdet",
+    "noNorm": "Den här jämförelsen behöver ingen norm: den ställer dig bara mot dina egna värden som mätts på samma sätt."
   }
 }

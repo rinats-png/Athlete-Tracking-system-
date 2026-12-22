@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import type { LibraryExercise, PlanWeek, ProgramIndex } from '../src/domain/libraryTypes'
-import { openDemo } from './helpers'
+import { openDemo, PLAN_ON, PLAN_OFF_REASON } from './helpers'
 import { plateLine, plateLoad } from '../src/domain/plates'
 import { setVolumeKg, workoutFromSets } from '../src/domain/setLog'
 
@@ -60,6 +60,7 @@ test.describe('Satzart im Satz-Log', () => {
 
 test.describe('Satz-Log: Bildschirm', () => {
   test('Scheiben je Seite, Satzart, kopieren, löschen und zurückholen', async ({ page }) => {
+    test.skip(!PLAN_ON, PLAN_OFF_REASON)
     const { materializePlan } = await import('../src/domain/library')
     const { moveOccurrence, occurrences } = await import('../src/domain/trainingBlock')
     const p = index.plans.find((x) => x.plan_id === 'PLN_STR_BASE_8W')!

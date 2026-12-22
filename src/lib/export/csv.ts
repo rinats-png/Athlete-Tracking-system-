@@ -87,7 +87,7 @@ export function resultsToCsv(data: AthleteData, locale: AppLocale): string {
         test?.primaryUnit ?? '',
         test?.direction ?? '',
         reference?.comparison.percentile ?? '',
-        reference ? (isModelPercentile(reference.comparison) ? 'model' : 'published') : '',
+        !reference ? '' : reference.comparison.percentile == null ? 'band' : isModelPercentile(reference.comparison) ? 'model' : 'published',
         pick(reference?.comparison.entry.cohortLabel, locale) ?? '',
         reference?.ruleId ?? '',
         reference ? REFERENCE_VERSION : '',

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openDemo, profileEntry } from './helpers'
+import { openDemo, profileEntry, PLAN_ON, PLAN_OFF_REASON, PLAN_LIVE } from './helpers'
 import { navItemsFor, navKeyForPath, NAV_ITEMS } from '../src/features/dashboard/BottomNav'
 
 /** Neuer Trainingsbereich, Etappe 1: Navigation mit sechs Tabs, Hub, Weg zum Plan. */
@@ -35,6 +35,7 @@ const seed = (page: import('@playwright/test').Page, withSession: boolean) =>
 
 test.describe('Bildschirm', () => {
   test('Training ist über Profil → Mehr erreichbar, Antippen öffnet den Hub', async ({ page }) => {
+    test.skip(!PLAN_ON, PLAN_OFF_REASON)
     test.skip((page.viewportSize()?.width ?? 0) >= 1024, 'der Weg Profil → Mehr gehört zur Leiste; ab lg steht Training direkt in der Kopfzeile')
     await openDemo(page)
     await profileEntry(page).click()
@@ -46,6 +47,7 @@ test.describe('Bildschirm', () => {
   })
 
   test('ohne Block: ruhiger Anfang mit einem Weg nach vorn, Weg-Seite verlinkt nur, was es gibt', async ({ page }) => {
+    test.skip(!PLAN_ON, PLAN_OFF_REASON)
     await openDemo(page)
     await seed(page, false)
     await page.goto('/plan', { waitUntil: 'domcontentloaded' })
@@ -58,12 +60,20 @@ test.describe('Bildschirm', () => {
     await expect(page.getByTestId('way-own')).toHaveAttribute('href', '/plan/eigen')
     await page.getByTestId('way-computed').click()
     await expect(page).toHaveURL(/\/plan\/pruefung/)
+    if (PLAN_LIVE) {
+      // Im Betrieb gibt es am geschlossenen Tor keine Vorschau: der Weg führt zu den Tests.
+      await expect(page.getByTestId('gate-closed')).toBeVisible()
+      await expect(page.getByTestId('gate-plan-tests')).toBeVisible()
+      await expect(page.getByTestId('gate-preview')).toHaveCount(0)
+      return
+    }
     await page.getByTestId('gate-compute').or(page.getByTestId('gate-preview')).click()
     await expect(page).toHaveURL(/\/plan\/neu/)
     await expect(page.getByTestId('plan-preview')).toBeVisible()
   })
 
   test('mit Block: Woche, vier Karten, Begründung mit Evidenz und Prüfstatus, Wettkampf-Zähler, Start führt in den Player', async ({ page }) => {
+    test.skip(!PLAN_ON, PLAN_OFF_REASON)
     await openDemo(page)
     await seed(page, true)
     await page.goto('/plan', { waitUntil: 'domcontentloaded' })

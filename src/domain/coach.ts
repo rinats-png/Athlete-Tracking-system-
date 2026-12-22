@@ -1,7 +1,8 @@
 import { athleteNames, teamRoster } from '@/domain/athleteName'
 import { getTest } from '@/data/testCatalog'
 import { activeFocuses } from '@/domain/trainingFocus'
-import { radarProfile, baselineIndex } from '@/lib/scoring'
+import { radarProfile } from '@/lib/scoring'
+import { performanceScore } from '@/domain/performanceScore'
 import { confidenceScore, testTrend } from '@/domain/analytics'
 import { limiters } from '@/domain/insights'
 import { nextAssessment } from '@/domain/insights'
@@ -135,7 +136,7 @@ export function athleteRows(
       return {
         id: athlete.id,
         name: names.get(athlete.id) ?? '',
-        overall: baselineIndex(axes),
+        overall: performanceScore(axes).value,
         confidence,
         trend,
         primaryLimiter: limiter?.dimension ?? null,

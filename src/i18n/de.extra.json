@@ -321,7 +321,8 @@
     "percentileModel": "Schätzung aus Mittelwert und Streuung: Von 100 Personen aus der Gruppe «{{group}}» lägen etwa ≈{{below}} unter deinem Wert und ≈{{above}} darüber.",
     "limitSwim": "Damit die nächste Messung vergleichbar ist: Becken, Schwimmstil, Startart, Zeitnahme und Tageszeit gleich halten.",
     "percentileLower": "Von 100 Personen aus der Gruppe «{{group}}» lägen rund {{above}} über deinem Wert und {{below}} darunter. Hier ist der niedrigere Wert der bessere.",
-    "percentileModelLower": "Schätzung aus Mittelwert und Streuung: Von 100 Personen aus der Gruppe «{{group}}» lägen etwa ≈{{above}} über deinem Wert und ≈{{below}} darunter. Hier ist der niedrigere Wert der bessere."
+    "percentileModelLower": "Schätzung aus Mittelwert und Streuung: Von 100 Personen aus der Gruppe «{{group}}» lägen etwa ≈{{above}} über deinem Wert und ≈{{below}} darunter. Hier ist der niedrigere Wert der bessere.",
+    "changeFirstProtocol": "Noch keine Vormessung unter denselben Bedingungen. Messungen mit anderer Methode, anderem Protokoll oder anderer Last zeigen keine Veränderung von dir, sondern eine andere Messung."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Die mittlere Geschwindigkeit über die Strecke. Bei kurzen Sprints steckt darin auch die Beschleunigungsphase.",
@@ -917,7 +918,7 @@
     "date": "Datum",
     "method": "Zur Methode",
     "methodConfidence": "Die Belastbarkeit setzt sich zu gleichen Teilen aus Achsenabdeckung, Aktualität, Datenqualität und Messtiefe zusammen. Sie ist ungewichtet, weil sich eine Gewichtung nicht begründen liesse.",
-    "methodNorms": "Die Perzentile beruhen auf vorläufigen Referenzwerten dieser Anwendung (baseline_v0_placeholder). Sie sind noch nicht gegen eine publizierte Normstichprobe abgeglichen und daher als Einordnung, nicht als Normbefund zu lesen.",
+    "methodNorms": "Jedes Perzentil bezieht sich auf die beim Wert genannte Vergleichsgruppe. Mit ≈ gekennzeichnete Perzentile sind aus Mittelwert und Streuung der Quelle geschätzt. Perzentile verschiedener Gruppen werden nicht miteinander verrechnet.",
     "methodDerived": "Abgeleitete Werte: 1RM nach Epley, VO2max nach Cooper aus der Laufdistanz. Beides sind Schätzformeln; die Streuung nimmt mit der Zahl der Wiederholungen bzw. mit unebenem Gelände zu.",
     "branding": "Bericht anpassen",
     "brandingHint": "Name und Logo für ausgedruckte Berichte.",
@@ -1009,7 +1010,7 @@
     "noVerdict": "keine Aussage – Messfehler noch unbekannt",
     "deviceOnly": "nur Messungen auf {{device}}",
     "otherDevice": "anderes Gerät – nicht vergleichbar",
-    "otherProtocol": "Andere Anleitung – nicht vergleichbar"
+    "otherProtocol": "anderes Protokoll – nicht vergleichbar"
   },
   "result": {
     "modelPercentile": "Modellschätzung aus Mittelwert und Streuung",
@@ -1081,8 +1082,9 @@
     "report": "Bericht",
     "rawData": "Rohdaten",
     "recalculated": "Einordnung neu berechnet: Seit dem Speichern (Referenzstand {{version}}) hat sich die Vergleichsgrundlage geändert (heute {{current}}). Dein Messwert ist unverändert.",
-    "withdrawn": "Einordnung neu berechnet: Die Vergleichsgruppe von damals (Referenzstand {{version}}) gilt für diesen Wert nicht mehr. Dein Messwert ist unverändert.",
-    "targetLineClose": "Für «{{level}}» verlangt diese Referenz {{value}}. Der Abstand zu deinem Wert ist kleiner als die angezeigte Genauigkeit."
+    "withdrawn": "Die Referenzregel von damals (Referenzstand {{version}}) wird nicht mehr verwendet. Was hier steht, folgt dem heutigen Stand ({{current}}). Dein Messwert ist unverändert.",
+    "targetLineClose": "Für «{{level}}» verlangt diese Referenz {{value}}. Der Abstand zu deinem Wert ist kleiner als die angezeigte Genauigkeit.",
+    "formerGroup": "Damals verglichen mit: {{group}}."
   },
   "reminders": {
     "eyebrow": "Verlauf",
@@ -3070,7 +3072,8 @@
       "reference": "Perzentil gegenüber der Referenz",
       "age_one": "Test vor {{count}} Tag",
       "age_other": "Test vor {{count}} Tagen",
-      "open": "unter der Referenzmitte bei hoher Anforderung"
+      "open": "unter der Referenzmitte bei hoher Anforderung",
+      "personal": "{{percent}} % deiner Bestleistung"
     },
     "status": {
       "noReference": "keine Referenz",
@@ -3093,7 +3096,8 @@
       "overview": "Ausführliche Übersicht",
       "values": "Alle Werte",
       "reminders": "Geplante Wiederholungen"
-    }
+    },
+    "view": "Vergleich mit"
   },
   "week": {
     "eyebrow": "Rückblick",
@@ -3206,7 +3210,8 @@
       "methodsDiffer": "{{name}}: {{n}} verschiedene Messbedingungen, der Vergleich ist eingeschränkt.",
       "allComparable": "Bei {{count}} Tests mit Wiederholung stimmen die erfassten Bedingungen überein.",
       "level": "Datenlage: {{level}}.",
-      "component": "{{name}}: {{value}} %"
+      "component": "{{name}}: {{value}} %",
+      "otherProtocol": "Unter anderen Bedingungen gemessen und deshalb nicht verglichen: {{n}}."
     },
     "comp": {
       "coverage": "Abdeckung",
@@ -4560,6 +4565,7 @@
     "eyebrow": "Freies Training",
     "catalogTitle": "Einheit aus dem Katalog",
     "catalogIntro": "Wähle einen Plan und daraus eine Einheit. Der Plan wird dabei nicht übernommen.",
+    "catalogNone": "Noch gibt es keinen fachlich geprüften Plan. Stelle dir die Einheit selbst zusammen.",
     "pickSession": "Wähle eine Einheit",
     "week": "Woche",
     "items": "Teile: {{n}}",
@@ -6377,5 +6383,15 @@
     "listEmpty": "Noch nichts geplant. Öffne einen Test im Verlauf und wähle den Abstand.",
     "remove": "Entfernen",
     "removeNamed": "Planung für {{test}} entfernen"
+  },
+  "ownCompare": {
+    "title": "Dein eigener Vergleich",
+    "best": "Bestwert",
+    "first": "Erste Messung",
+    "count": "Vergleichbare Messungen",
+    "ofBest": "Anteil am Bestwert",
+    "sinceFirst": "Seit der ersten Messung",
+    "isBest": "dieser Wert",
+    "noNorm": "Dieser Vergleich braucht keine Norm: Er stellt dich nur deinen eigenen, gleich gemessenen Werten gegenüber."
   }
 }

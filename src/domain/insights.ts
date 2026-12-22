@@ -3,6 +3,7 @@ import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import { coveredDimensions } from '@/domain/assessment'
 import { assessQuality } from '@/domain/dataQuality'
 import { confidenceScore, testTrend } from '@/domain/analytics'
+import { axesByBasis } from '@/domain/comparisonBasis'
 import type { PerformanceDimension, RadarAxis } from '@/types/domain'
 import { emphasisConfidence, emphasisFor, type Emphasis } from '@/domain/emphasis'
 import type { StoredAssessment, StoredResult } from '@/lib/store/localStore'
@@ -96,9 +97,10 @@ export function strengths(axes: RadarAxis[], results: StoredResult[]): AxisFindi
 }
 
 function axisFindings(axes: RadarAxis[], results: StoredResult[]): AxisFinding[] {
-  const scored = axes.filter(
-    (a): a is RadarAxis & { score: number } => a.score != null,
-  )
+  // «Über» und «unter dem Rest» gibt es nur innerhalb derselben Vergleichsgruppe
+  // und Belegart: P40 gegen eine Elitekohorte ist nicht schwächer als P60 gegen
+  // die Bevölkerung.
+  const scored = axesByBasis(axes)[0] ?? []
   // Unter drei Achsen ist «über» und «unter dem Rest» keine belastbare Aussage:
   // bei zwei Achsen ist die eine immer die schwächere.
   if (scored.length < 3) return []

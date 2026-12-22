@@ -125,10 +125,12 @@
     "axisUnitPopulation": "Percentil",
     "emptyTitle": "Ingen profil endnu",
     "emptyBody": "Gennemfør mindst én test pr. akse for at opbygge profilen.",
-    "coverage": "{{count}} af 6 akser dækket",
+    "coverage": "{{count}} af {{total}} akser dækket",
     "modeHintPersonalBest": "100 = dit hidtil bedste resultat på denne akse. Viser formen i forhold til dig selv.",
-    "modeHintPopulation": "Percentil mod trænede voksne af din alder og dit køn.",
-    "hatchMeaning": "Skraveret: ikke dækket"
+    "modeHintPopulation": "Percentil i forhold til den nævnte sammenligningsgruppe.",
+    "hatchMeaning": "Skraveret: ikke dækket",
+    "mixedBasis": "Akserne sammenlignes med forskellige grupper. Sammenlign kun akser, der står på samme linje.",
+    "otherBasisTests": "Indgår ikke i akseværdien, fordi de er vurderet mod en anden gruppe – tests: {{count}}."
   },
   "dashboard": {
     "greeting": "Præstationsprofil",
@@ -1012,7 +1014,8 @@
     "caveat": "Niveauerne ligger ved −1, 0, +1 og +2 standardafvigelser i en normalfordeling. De er fastsat, ikke udledt af data, og en referenceværdi er et sammenligningsgrundlag, ikke en fysiologisk grænse.",
     "scaleLabel": "Skala for indplacering",
     "orientationPercentile": "Percentil {{percentile}} · kun til orientering",
-    "ruleWithdrawn": "Reglen er trukket tilbage"
+    "ruleWithdrawn": "Reglen er trukket tilbage",
+    "ruleRecalculated": "Vurderingen er beregnet igen"
   },
   "overview": {
     "eyebrow": "Din præstation",
@@ -1222,7 +1225,8 @@
     "noVerdict": "Intet udsagn",
     "errorBasis": "Din målefejl: {{error}} %, påvist fra {{detect}} %",
     "errorUnknown": "Målefejlen er endnu ukendt (fra 4 målinger) – derfor hverken bedre eller dårligere.",
-    "deviceOnly": "Kun målinger på denne enhed: {{device}}. Andre enheder måler anderledes og sammenlignes ikke."
+    "deviceOnly": "Kun målinger på denne enhed: {{device}}. Andre enheder måler anderledes og sammenlignes ikke.",
+    "otherProtocol": "Ikke i kurven, fordi der er målt anderledes (metode, protokol eller belastning): {{count}}. Kun målinger under samme betingelser sammenlignes."
   },
   "calendar": {
     "eyebrow": "Historik",
@@ -1266,14 +1270,17 @@
     "provenBody": "Dette er mere end en god dag. Det er det, rapporten er til: ændringen dokumenteret med variation, reference og oprindelse — til dig, din træner eller klubben.",
     "toReport": "Dokumentér i rapport",
     "toPricing": "Pakker",
-    "noiseAdvantage": "Fordelen ved at vide dette: man ændrer ikke sit program nu — på grund af et tal, der ser anderledes ud i morgen."
+    "noiseAdvantage": "Fordelen ved at vide dette: man ændrer ikke sit program nu — på grund af et tal, der ser anderledes ud i morgen.",
+    "firstProtocol": "Det er din første måling under disse betingelser. Tidligere målinger med en anden metode, protokol eller belastning sammenlignes ikke: {{count}}."
   },
   "score": {
     "title": "Sammenfatning",
     "coverage": "fra {{rated}} af {{total}} akser med kildebelagt reference",
     "tooFew": "En sammenfatning kræver stadig {{count}} akser mere med kildebelagt reference. Fra én eller to akser ville det ikke være en sammenfatning, blot de akser under et andet navn.",
     "measuredWithoutReference": "Du har målt {{count}} yderligere akser, men der findes ingen kildebelagt reference for dem. De indgår ikke i tallet — talt som nul ville de få dig til at se svagere ud, end du blev målt.",
-    "caveat": "Gennemsnittet af percentilerne for dine kildebelagte akser. Ikke en fitnessværdi, ikke en bedømmelse af dig, og ikke sammenlignelig på tværs af sportsgrene — referencegrupperne er forskellige."
+    "caveat": "Gennemsnittet af percentilerne for dine akser mod den samme sammenligningsgruppe. Ikke et fitnesstal, ikke en vurdering af dig som person og ikke sammenligneligt mellem sportsgrene.",
+    "provisional": "foreløbig",
+    "otherBasis": "Akser vurderet mod andre sammenligningsgrupper: {{count}} (sammenligningsgrundlag i alt: {{groups}}). Percentiler fra forskellige grupper lægges ikke sammen til ét tal."
   },
   "goal": {
     "title": "Dit mål",

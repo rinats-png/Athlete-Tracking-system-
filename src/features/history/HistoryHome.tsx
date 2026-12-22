@@ -10,17 +10,18 @@ import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { Thumb } from '@/components/ui/PhotoCard'
 import { testThumbImage } from '@/data/testImages'
+import { ExcludedNote } from '@/features/shared/ExcludedNote'
 import { useLocale } from '@/features/shared/useLocale'
 import { PlanRetest } from './PlanRetest'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
 import { journey } from '@/domain/journey'
 import { comparableDevice, comparableResults, judgeChange, typicalErrorPercent } from '@/domain/change'
+import { sameDevice } from '@/domain/reactionTime'
 import { PerformanceJourney } from '@/components/signature/PerformanceJourney'
 import { formatDate, formatMeasurement, formatNumber, formatSigned } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
-import { comparableByProtocol } from '@/domain/protocolRevision'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
 
 type Range = '1m' | '3m' | '6m' | '1y' | 'all'
@@ -73,6 +74,9 @@ export function HistoryHome() {
       .filter((r) => new Date(r.performedAt).getTime() >= cutoff)
       .map((r) => ({ performedAt: r.performedAt, value: r.score as number, testSlug: r.testSlug, protocol: r.protocol }))
   }, [data.results, activeSlug, range, device])
+  // Andere Geräte nennt schon der Gerätehinweis; hier zählt nur, was am selben Gerät anders gemessen ist.
+  const onDevice = device ? data.results.filter((r) => sameDevice(r.context?.equipment, device)) : data.results
+  const comparable = activeSlug ? comparableResults(data.results, activeSlug, device) : []
   const error = activeSlug ? typicalErrorPercent(data.results, activeSlug, device) : null
 
   if (measured.length === 0) {
@@ -198,9 +202,7 @@ export function HistoryHome() {
                 )}
               </div>
             </dl>
-            {activeSlug && comparableByProtocol(data.results).filter((r) => r.testSlug === activeSlug).length < data.results.filter((r) => r.testSlug === activeSlug).length && (
-              <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted" data-testid="protocol-excluded">{t('protocol.excluded')}</p>
-            )}
+            <ExcludedNote results={onDevice} comparable={comparable} className="border-t border-line px-4 py-2 text-[11px] text-ink-muted" />
             {device && (
               <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted" data-testid="history-device">
                 {t('historyHome.deviceOnly', { device })}
