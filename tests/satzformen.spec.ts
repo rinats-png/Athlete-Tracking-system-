@@ -242,6 +242,51 @@ test.describe('Satzgrenze: nie still kürzen', () => {
   })
 })
 
+test.describe('Gegenlesen: gelöste und fertige Satzformen', () => {
+  const form = (id: string) => applyFormat(open(3, 100, 5), id, steps(id))
+
+  test('Gelöst und offene Sätze gelöscht: die Form kommt nicht zurück, auch nicht durch eine Kopie', () => {
+    const released = clearFormat(doSet(doSet(form('volume_5x10'), 0, { reps: 10 }), 1, { reps: 10 }))
+    const done = released.filter((r) => r.done)
+    expect(currentFormat(done)).toBeUndefined()
+    const copy = copyRow(done[1])
+    expect(copy).toMatchObject({ done: false, values: done[1].values })
+    expect(copy.fmt ?? copy.goal ?? copy.restS).toBeUndefined()
+    expect(currentFormat([...done, copy])).toBeUndefined()
+    // Dieselbe Form noch einmal: sie geht dort weiter und gilt wieder als gewählt, auch ohne offene Sätze.
+    const again = applyFormat(released, 'volume_5x10', steps('volume_5x10'))
+    expect(again.filter((r) => !r.done)).toHaveLength(3)
+    expect(currentFormat(again.filter((r) => r.done))).toBe('volume_5x10')
+  })
+
+  test('Form ganz fertig, ein Satz ergänzt und abgehakt: die Form bleibt stehen', () => {
+    let rows: FormatRow[] = form('cluster').map((r) => ({ ...r, done: true }))
+    rows = [...rows, { done: false, values: { ...rows.at(-1)!.values } }]
+    expect(currentFormat(rows)).toBe('cluster')
+    expect(currentFormat(doSet(rows, rows.length - 1, { reps: 2 }))).toBe('cluster')
+  })
+})
+
+test('«Satz hinzufügen» in einem Aufwärmteil: nach einem von Hand gestellten Arbeitssatz kommt ein Arbeitssatz', async ({ page }) => {
+  await openGuest(page)
+  await page.goto('/plan/frei/neu')
+  await page.getByTestId('free-search').fill('goblet')
+  await page.getByTestId('free-add-EX_KB_082_GOBLET_SQUAT').click()
+  await page.getByTestId('free-warmup-add').click()
+  await page.getByTestId('free-build-start').click()
+  await page.getByTestId('setlog-stage-close').click()
+  const last = () => page.evaluate(() => (JSON.parse(localStorage.getItem('kydon.workout.active.v1')!).data.logger.rows[0] as { kind?: string }[]).map((r) => r.kind ?? 'work'))
+  // Nach einem Aufwärmsatz kommt ein Aufwärmsatz.
+  await page.getByTestId('setlog-add-0').click()
+  await expect.poll(last).toEqual(['warmup', 'warmup'])
+  for (const n of [0, 1]) {
+    await page.getByTestId(`setlog-menu-0-${n}`).click()
+    await page.getByTestId(`setlog-kind-0-${n}-work`).click()
+  }
+  await page.getByTestId('setlog-add-0').click()
+  await expect.poll(last).toEqual(['work', 'work', 'work'])
+})
+
 test('Offene Ziele bleiben offen, wenn die Übungsdatenbank nachlädt', () => {
   const rows = applyFormat(open(3, 100, 8), 'rest_pause', steps('rest_pause'))
   expect(rowsWithFields(rows, open(3, null, 8)).map((r) => r.values.reps)).toEqual([null, null, null])

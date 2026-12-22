@@ -35,6 +35,8 @@ export interface FormatRow {
   share?: number
   /** Vor einem Tausch erledigt: gehört zu einer anderen Übung. */
   was?: unknown
+  /** Erledigt, und die Form wurde danach gelöst: zählt noch als schon gemacht, gilt aber nicht mehr als gewählt. Nur im Zwischenstand. */
+  released?: boolean
 }
 
 const LOAD_STEP = 2.5
@@ -44,17 +46,16 @@ export const shareOf = (kg: number, share: number): number => Math.min(kg, Math.
 /** Arbeitssatz mit voller Last, mit der Übung, die jetzt dran ist. */
 const plain = (r: FormatRow): boolean => r.kind == null && r.share == null && !r.was
 
-/** Kennung der Satzform: aus den offenen Sätzen; ist alles erledigt, aus dem letzten Arbeitssatz der jetzigen Übung (eine gelöste Form bleibt weg). */
+/** Kennung der Satzform: aus den offenen Sätzen, sonst aus dem letzten erledigten Arbeitssatz der jetzigen Übung, der sie noch trägt (ein danach ergänzter Satz nimmt sie nicht weg; eine gelöste Form bleibt weg). */
 export function currentFormat(rows: FormatRow[]): string | undefined {
   const mine = rows.filter((r) => !r.was && r.kind !== 'warmup')
-  const open = mine.filter((r) => !r.done)
-  return open.length > 0 ? open.find((r) => r.fmt)?.fmt : mine.at(-1)?.fmt
+  return (mine.find((r) => !r.done && r.fmt) ?? [...mine].reverse().find((r) => r.fmt && !r.released))?.fmt
 }
 
 /** Kopie eines Satzes: Zahlen und Satzform ja, Haken, Handeingabe und Bewegungsdaten nein. */
 export function copyRow<R extends FormatRow>(row: R): R {
-  const { edited: _e, motion: _m, lapsed: _l, short: _s, was, fmt, goal, restS, share, ...rest } = row as R & { motion?: unknown; lapsed?: unknown; short?: unknown }
-  const form = was ? {} : { ...(fmt ? { fmt } : {}), ...(goal !== undefined ? { goal } : {}), ...(restS != null ? { restS } : {}), ...(share != null ? { share } : {}) }
+  const { edited: _e, motion: _m, lapsed: _l, short: _s, was, released, fmt, goal, restS, share, ...rest } = row as R & { motion?: unknown; lapsed?: unknown; short?: unknown }
+  const form = was || released ? {} : { ...(fmt ? { fmt } : {}), ...(goal !== undefined ? { goal } : {}), ...(restS != null ? { restS } : {}), ...(share != null ? { share } : {}) }
   return { ...rest, ...form, done: false, values: { ...row.values } } as unknown as R
 }
 
@@ -77,7 +78,8 @@ function formatPlan<R extends FormatRow>(rows: R[], id: string, steps: FormatSte
     else if ('weightKg' in values && kg != null && s.share != null) values.weightKg = shareOf(kg, s.share)
     return { ...row, values, ...(s.share != null ? { kind: 'drop' as const } : {}) } as unknown as R
   })
-  return { kept, next }
+  // Dieselbe Form wieder gewählt: ihre erledigten Sätze gehören wieder dazu.
+  return { kept: kept.map((r) => (r.fmt === id && r.released ? { ...r, released: undefined } : r)), next }
 }
 
 /**
@@ -112,7 +114,7 @@ export function clearFormat<R extends FormatRow>(rows: R[]): R[] {
   return rows.map((r) => {
     if (plain(r)) full = r.values.weightKg ?? full
     if (!r.fmt) return r
-    if (r.done && running) return r
+    if (r.done && running) return { ...r, released: true }
     const { fmt: _f, goal, restS: _r, share, kind, ...rest } = r
     if (r.done) return { ...rest, ...(goal !== undefined ? { goal } : {}), ...(kind ? { kind } : {}) } as unknown as R
     // War es ein Vorschlag (oder die Stufe leer), gilt wieder die volle Last; Eingetragenes bleibt.
