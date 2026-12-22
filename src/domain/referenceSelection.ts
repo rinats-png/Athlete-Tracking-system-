@@ -1,5 +1,5 @@
 import { getTest, type TestDefinition } from '@/data/testCatalog'
-import { compareToReferences, REFERENCES, type ReferenceComparison } from '@/data/references'
+import { compareToReferences, REFERENCES, withheldFor, type ReferenceComparison } from '@/data/references'
 import { directionOf } from '@/data/metricDirection'
 import { REFERENCE_VERSION, type ReferenceEntry } from '@/data/referenceModel'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -42,7 +42,8 @@ export function ratingFromBand(comparison: ReferenceComparison): RatingLevel | n
   if (!bands || !comparison.band) return null
   const index = bands.indexOf(comparison.band)
   if (index < 0) return null
-  const lower = directionOf(comparison.entry.testSlug, comparison.entry.metricKey) === 'lower_is_better'
+  const { entry } = comparison
+  const lower = (entry.direction ?? directionOf(entry.testSlug, entry.metricKey)) === 'lower_is_better'
   const rankFromBest = lower ? index : bands.length - 1 - index
   const steps = bands.length - 1
   if (steps <= 0) return 'good'
@@ -129,7 +130,16 @@ export type SelectionReason =
   | 'own_discipline' | 'other_discipline' | 'population'
   | 'age_match' | 'sex_match' | 'quality_A' | 'quality_B' | 'quality_C' | 'quality_D' | 'protocol_note'
 export type ExclusionReason = 'sex_unknown' | 'age_unknown' | 'sex_mismatch' | 'age_mismatch' | 'discipline_mismatch'
-export type RatingGap = 'no_value' | 'no_sex' | 'no_age' | 'no_reference' | 'anchor_only' | 'median_only'
+/**
+ * Warum es keine Stufe gibt.
+ *
+ *   orientation_only    nur ein Perzentil zur Orientierung (Protokoll weicht ab)
+ *   comparison_locked   belegte Norm, Fremdvergleich gesperrt (Protokoll weicht ab)
+ *   license_pending     belegte Norm, Nutzung nicht geklärt (etwa CC BY-NC)
+ */
+export type RatingGap =
+  | 'no_value' | 'no_sex' | 'no_age' | 'no_reference' | 'anchor_only' | 'median_only'
+  | 'orientation_only' | 'comparison_locked' | 'license_pending'
 
 export interface Candidate {
   ruleId: string
@@ -150,7 +160,12 @@ export interface Selection {
   gap: RatingGap | null
 }
 
+/**
+ * Regelkennung am Ergebnis. Einträge der Referenzbasis tragen ihre stabile
+ * Kennung; die übrigen werden über ihre Felder benannt.
+ */
 export function ruleIdOf(entry: ReferenceEntry): string {
+  if (entry.id) return entry.id
   return [
     entry.testSlug,
     entry.metricKey,
@@ -170,8 +185,12 @@ export function metricKeysFor(test: TestDefinition): string[] {
   return keys.filter((key, index) => keys.indexOf(key) === index)
 }
 
-/** Ein Median sagt mehr als ein Bezugswert, beide tragen keine Stufe. */
-const ratable = (c: ReferenceComparison) => c.percentile != null || c.band != null
+/**
+ * Ein Median sagt mehr als ein Bezugswert, beide tragen keine Stufe. Ein
+ * Eintrag nur zur Orientierung trägt ebenfalls keine — sein Perzentil steht
+ * in `orientationPercentile`, nicht in `percentile`.
+ */
+const ratable = (c: ReferenceComparison) => !c.entry.orientationOnly && (c.percentile != null || c.band != null)
 
 /** Athletenkohorte der eigenen Sportart vor Bevölkerung, dann Datenqualität, dann Methode. */
 function rank(c: ReferenceComparison, disciplineIds: string[]): number {
@@ -232,7 +251,7 @@ export function selectReferences(
   const found = new Map<ReferenceEntry, Candidate>()
 
   for (const key of keys) {
-    const direction = directionOf(testSlug, key)
+    const metricDirection = directionOf(testSlug, key)
     for (const entry of REFERENCES) {
       if (entry.metricKey !== key || (entry.testSlug !== '*' && entry.testSlug !== testSlug)) continue
       const reason = exclusionOf(entry, subject)
@@ -240,7 +259,7 @@ export function selectReferences(
     }
     for (const disciplineId of subject.disciplineIds.length ? subject.disciplineIds : [null]) {
       for (const comparison of compareToReferences(
-        testSlug, key, values[key], direction, subject.sex, subject.ageYears, disciplineId,
+        testSlug, key, values[key], metricDirection, subject.sex, subject.ageYears, disciplineId,
       )) {
         const { entry } = comparison
         if (found.has(entry)) continue
@@ -248,9 +267,13 @@ export function selectReferences(
         found.set(entry, {
           ruleId: ruleIdOf(entry),
           metricKey: key,
-          direction,
+          direction: entry.direction ?? metricDirection,
           comparison,
-          level: comparison.percentile != null ? ratingFromPercentile(comparison.percentile) : ratingFromBand(comparison),
+          level: !ratable(comparison)
+            ? null
+            : comparison.percentile != null
+              ? ratingFromPercentile(comparison.percentile)
+              : ratingFromBand(comparison),
           reasons: [
             entry.cohort === 'population' ? 'population' : own ? 'own_discipline' : 'other_discipline',
             'age_match',
@@ -266,14 +289,28 @@ export function selectReferences(
   const all = [...found.values()].sort(compareCandidates(keys, subject.disciplineIds))
   const primary = all.find((c) => ratable(c.comparison)) ?? null
   let gap: RatingGap | null = null
+  const withheld = !primary && !all.length && keys.length ? withheldOf(testSlug, keys, subject) : null
   if (!primary) {
-    if (all.length) gap = all[0].comparison.entry.method === 'median' ? 'median_only' : 'anchor_only'
+    if (all.some((c) => c.comparison.entry.orientationOnly)) gap = 'orientation_only'
+    else if (all.length) gap = all[0].comparison.entry.method === 'median' ? 'median_only' : 'anchor_only'
     else if (!keys.length) gap = 'no_value'
+    else if (withheld) gap = withheld.reason === 'protocol' ? 'comparison_locked' : 'license_pending'
     else if (excluded.sex_unknown) gap = 'no_sex'
     else if (excluded.age_unknown) gap = 'no_age'
     else gap = 'no_reference'
   }
   return { primary, percentile: all.find((c) => c.comparison.percentile != null) ?? null, all, excluded, gap }
+}
+
+/** Die gesperrte Norm, die auf diese Messung passt — über alle Kennzahlen und Sportarten. */
+function withheldOf(testSlug: string, keys: string[], subject: SubjectContext) {
+  for (const key of keys) {
+    for (const disciplineId of subject.disciplineIds.length ? subject.disciplineIds : [null]) {
+      const hit = withheldFor(testSlug, key, subject.sex, subject.ageYears, disciplineId)
+      if (hit) return hit
+    }
+  }
+  return null
 }
 
 /** Auswahl für ein gespeichertes Ergebnis — der gemeinsame Einstieg aller Oberflächen. */
@@ -293,4 +330,35 @@ export function referenceStampOf(
 ): { ruleId: string; referenceVersion: string } | null {
   const rule = selectForResult(result, context).primary
   return rule ? { ruleId: rule.ruleId, referenceVersion: REFERENCE_VERSION } : null
+}
+
+// --- Gespeicherte Regelkennungen ---------------------------------------------
+
+const BY_RULE_ID = new Map<string, ReferenceEntry>()
+for (const entry of REFERENCES) BY_RULE_ID.set(ruleIdOf(entry), entry)
+
+/** Der Eintrag zu einer gespeicherten Regelkennung — null, wenn es ihn nicht mehr gibt. */
+export function ruleById(ruleId: string): ReferenceEntry | null {
+  return BY_RULE_ID.get(ruleId) ?? null
+}
+
+/**
+ * Wie die gespeicherte Einordnung zur heutigen steht.
+ *
+ *   current       dieselbe Regel, derselbe Referenzstand
+ *   recalculated  heute gilt eine andere Regel oder ein anderer Stand
+ *   withdrawn     die gespeicherte Regel gibt es nicht mehr («Regel zurückgezogen»)
+ *   null          kein Nachweis gespeichert (ältere Ergebnisse)
+ *
+ * Wirft nie: eine unbekannte oder verstümmelte Kennung ist «zurückgezogen»,
+ * kein Fehler — das Ergebnis selbst bleibt gültig und wird neu eingeordnet.
+ */
+export type ReferenceStampStatus = 'current' | 'recalculated' | 'withdrawn' | null
+
+export function referenceStampStatus(result: StoredResult, context: RatingContext): ReferenceStampStatus {
+  const stamp = result.reference
+  if (!stamp || typeof stamp.ruleId !== 'string') return null
+  if (!BY_RULE_ID.has(stamp.ruleId)) return 'withdrawn'
+  const now = referenceStampOf(result, context)
+  return now && now.ruleId === stamp.ruleId && now.referenceVersion === stamp.referenceVersion ? 'current' : 'recalculated'
 }

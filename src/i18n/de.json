@@ -997,12 +997,17 @@
       "no_age": "Ohne Geburtsdatum passt keine Altersklasse.",
       "no_reference": "Für diesen Test liegt keine belastbare Referenz vor. Der Wert bleibt vergleichbar mit dir selbst.",
       "anchor_only": "Die Quelle nennt nur einen Bezugswert, keine Verteilung — daraus lässt sich ein Abstand zeigen, aber keine Stufe.",
-      "median_only": "Die Quelle nennt nur den Median der Gruppe, keine Streuung — daraus lässt sich ein Abstand zeigen, aber keine Stufe."
+      "median_only": "Die Quelle nennt nur den Median der Gruppe, keine Streuung — daraus lässt sich ein Abstand zeigen, aber keine Stufe.",
+      "orientation_only": "Die Quelle misst nach einem anderen Protokoll als die App. Ihr Perzentil steht deshalb nur zur Orientierung da, mit Hinweis zum Protokoll — eine Stufe ergibt sich daraus nicht.",
+      "comparison_locked": "Für diesen Test gibt es eine publizierte Norm, aber ihr Protokoll weicht von dem der App ab — ein Vergleich wäre nicht zulässig. Der Wert bleibt vergleichbar mit dir selbst.",
+      "license_pending": "Für diese Gruppe gibt es eine publizierte Norm, ihre Nutzung ist aber nicht geklärt — sie wird nicht angezeigt. Der Wert bleibt vergleichbar mit dir selbst."
     },
     "basisPercentile": "aus Perzentil {{percentile}} gegenüber {{group}}",
     "basisBand": "aus dem Band «{{band}}» der Quelle, gegenüber {{group}}",
     "caveat": "Die Stufen liegen bei −1, 0, +1 und +2 Standardabweichungen einer Normalverteilung. Sie sind gesetzt, nicht aus den Daten abgeleitet, und ein Referenzwert ist eine Vergleichsgrundlage, kein physiologischer Grenzwert.",
-    "scaleLabel": "Einordnungsskala"
+    "scaleLabel": "Einordnungsskala",
+    "orientationPercentile": "Perzentil {{percentile}} · nur Orientierung",
+    "ruleWithdrawn": "Regel zurückgezogen"
   },
   "overview": {
     "eyebrow": "Deine Leistung",

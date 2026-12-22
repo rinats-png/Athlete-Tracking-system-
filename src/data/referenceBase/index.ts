@@ -7,7 +7,8 @@ import type { Referenzbasis } from './schema.ts'
  * `scripts/buildReferenceBase.mjs` aus den geprüften Abrufen; Zahlen werden
  * dort nie von Hand geändert.
  *
- * Noch nicht an die Bewertung angebunden.
+ * An die Bewertung angebunden über `src/data/referencesBase.ts` — dort steht
+ * je Gruppe, ob sie eine Stufe trägt, nur orientiert oder gesperrt ist.
  */
 export const REFERENZBASIS: Referenzbasis = {
   version: REFERENZBASIS_VERSION,

@@ -5,7 +5,18 @@ Wird am Ende jeder Antwort in einer Zeile pro Punkt wiederholt und hier
 nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 `docs/entscheidungen.md`.
 
-Stand: 21. Dezember 2026
+Stand: 22. Dezember 2026
+
+## Stand 22.12. — Referenzbasis angebunden (Umbau, Sprint refint)
+
+Angebunden über `src/data/referencesBase.ts`: Dodds (Griffkraft bis 19, Stufe), Tomkinson (ab 20 nur Orientierung mit Protokollhinweis), SJFT-Metaanalyse (Männer 18–20 und 21+, Index auf 0,01 gerundet), SWFT gesperrt (Puppe statt Partner). Entfernt: FRIEND-I, «ACSM/Cooper» (FRIEND 2015), Dodds-Gipfel, NIH-Anker, SJFT 11,73/14,84, Agostinho (CC BY-NC, nur gesperrte Norm), SWFT-Würfe/Handbuch-Index, 30-m-Sprint, FTP-Kategorien (`docs/referenzlizenzen.md`). Offen:
+
+| Was | Wartet auf |
+|---|---|
+| «Regel zurückgezogen» am Ergebnis anzeigen: `referenceStampStatus()` liefert `withdrawn`, Text `rating.ruleWithdrawn` steht in 8 Sprachen; die Anzeige gehört in die Ergebnisansicht (W3-E) | Zusammenführung W3-E |
+| CSV, Radar und Bericht nehmen den Perzentil-Kandidaten: bei einer Bandregel (SJFT) bleiben Regelkennung und Perzentil dort leer, das Ergebnis nennt die Bandregel | Entscheidung, ob der Export auch Bandregeln führen soll |
+| Ungeprüfte Einträge (`unclear`, `published_table`, Cooper 1968 u. a.) stehen unverändert — sie waren nicht Teil der Zweitlesung | Zweitlesung |
+| Dodds 25–90 Jahre (Erwachsene) nicht angebunden, weil ab 20 Tomkinson gilt | Fachentscheidung, falls Dodds für Erwachsene gewünscht |
 
 ## Stand 21.12. — Bezahlweg-Prüfung D05
 

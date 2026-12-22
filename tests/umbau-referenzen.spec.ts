@@ -2,15 +2,34 @@ import { expect, test } from '@playwright/test'
 import { compareToReferences, REFERENCES } from '../src/data/references'
 import { getTest } from '../src/data/testCatalog'
 import { ratingFromBand } from '../src/domain/rating'
+import { selectReferences, type RatingGap } from '../src/domain/referenceSelection'
 
 /**
  * Umbau Welle 1: die neun Diagnostik-Proben aus dem Auftrag (02-Diagnostik-Proben.ts)
- * und die 22 Bandtabellen je Grenze unterhalb, exakt und oberhalb.
+ * und die 12 Bandtabellen je Grenze unterhalb, exakt und oberhalb (Stand nach
+ * Anbindung der zweitgelesenen Referenzbasis).
  * Reine Fachlogik (KYDON_NO_SERVER=1 reicht). Die neun Proben sind auf der
  * Basis d785cd0a rot; die Bandtabellen halten den Ist-Stand fest.
  */
 
 const levels = ['weak', 'average', 'good', 'very_good', 'elite']
+
+/**
+ * Welche Gruppe nach der Zweitlesung eine Tabelle hat — und warum die übrigen
+ * keine haben: Agostinho (Kadetten, Juniorinnen) steht unter CC BY-NC, der
+ * SWFT wirft in der Quelle auf eine Puppe (18–29, Männer), darunter und für
+ * Frauen gibt es keine Norm.
+ */
+const THROWS: Record<string, 'bands' | RatingGap> = {
+  'judo male 16': 'license_pending',
+  'judo male 19': 'bands',
+  'judo female 16': 'license_pending',
+  'judo female 19': 'license_pending',
+  'wrestling male 16': 'no_reference',
+  'wrestling male 19': 'comparison_locked',
+  'wrestling female 16': 'no_reference',
+  'wrestling female 19': 'no_reference',
+}
 
 for (const [sport, slug] of [['judo', 'special_judo_fitness_test'], ['wrestling', 'special_wrestling_fitness_test']] as const) {
   for (const sex of ['male', 'female'] as const) {
@@ -19,6 +38,12 @@ for (const [sport, slug] of [['judo', 'special_judo_fitness_test'], ['wrestling'
         const band = (n: number) => compareToReferences(slug, 'totalThrows', n, 'higher_is_better', sex, age, sport).find((c) => c.band != null)
         const a = band(18)
         const b = band(36)
+        const expected = THROWS[`${sport} ${sex} ${age}`]
+        if (expected !== 'bands') {
+          expect(a ?? b ?? null).toBeNull()
+          expect(selectReferences(slug, { totalThrows: 18 }, { sex, ageYears: age, disciplineIds: [sport] }).gap).toBe(expected)
+          return
+        }
         expect(a && b, 'fehlende Vergleichsgruppe, Quelle prüfen').toBeTruthy()
         expect(levels.indexOf(ratingFromBand(b!) ?? ''), `${ratingFromBand(a!)} vs ${ratingFromBand(b!)}`).toBeGreaterThan(levels.indexOf(ratingFromBand(a!) ?? ''))
       })
@@ -33,31 +58,22 @@ test('Ohne Alter keine Altersklasse 30–39', () => {
 
 /** [Test, Kennzahl, Geschlecht, Alter von, bis, Sport, Obergrenzen, Messauflösung] */
 const TABLES: [string, string, 'male' | 'female' | 'all', number, number, string | null, number[], number][] = [
-  ['special_judo_fitness_test', 'sjft_index', 'male', 21, 120, 'judo', [11.73, 14.84], 0.01],
+  // SJFT-Metaanalyse (Sterkowicz-Przybycień, Fukuda & Franchini 2019), Grenzen laut Zweitlesung.
+  ['special_judo_fitness_test', 'sjft_index', 'male', 18, 20, 'judo', [11.04, 12.23, 14.73, 15.92], 0.01],
+  ['special_judo_fitness_test', 'totalThrows', 'male', 18, 20, 'judo', [20, 22, 26, 28], 1],
+  ['special_judo_fitness_test', 'sjft_index', 'male', 21, 120, 'judo', [10.47, 11.68, 14.22, 15.43], 0.01],
+  ['special_judo_fitness_test', 'totalThrows', 'male', 21, 120, 'judo', [21, 23, 27, 29], 1],
   ['*', 'vo2max_ml_kg_min', 'male', 16, 120, 'judo', [44, 60], 0.1],
   ['*', 'vo2max_ml_kg_min', 'male', 16, 120, 'bjj', [42, 52], 0.1],
   ['pull_up_max_reps', 'reps', 'male', 16, 120, 'mma', [8, 11.2], 0.1],
-  ['special_judo_fitness_test', 'sjft_index', 'male', 14, 17, 'judo', [11.15, 15.93], 0.01],
-  ['special_judo_fitness_test', 'totalThrows', 'male', 14, 17, 'judo', [22, 29], 1],
-  ['special_judo_fitness_test', 'sjft_index', 'male', 18, 20, 'judo', [10.4, 11.29, 13.52, 14.18], 0.01],
-  ['special_judo_fitness_test', 'totalThrows', 'male', 18, 20, 'judo', [22, 25, 29, 30], 1],
-  ['special_judo_fitness_test', 'sjft_index', 'female', 14, 17, 'judo', [11.53, 18.01], 0.01],
-  ['special_judo_fitness_test', 'totalThrows', 'female', 14, 17, 'judo', [20, 27], 1],
-  ['special_judo_fitness_test', 'sjft_index', 'female', 18, 20, 'judo', [11.48, 17.46], 0.01],
-  ['special_judo_fitness_test', 'totalThrows', 'female', 18, 20, 'judo', [21, 29], 1],
-  ['special_wrestling_fitness_test', 'totalThrows', 'all', 15, 120, 'wrestling', [19, 22, 24, 29, 32, 34], 1],
   ['cooper_12min', 'distanceM', 'male', 20, 29, null, [1599, 2199, 2399, 2800], 1],
   ['cooper_12min', 'distanceM', 'male', 30, 39, null, [1499, 1999, 2299, 2700], 1],
   ['cooper_12min', 'distanceM', 'male', 40, 49, null, [1399, 1699, 2099, 2500], 1],
   ['cooper_12min', 'distanceM', 'male', 50, 120, null, [1299, 1599, 1999, 2400], 1],
-  ['sprint_30m', 'durationSeconds', 'male', 16, 19, null, [4, 4.6], 0.01],
-  ['sprint_30m', 'durationSeconds', 'female', 16, 19, null, [4.5, 5], 0.01],
-  ['ftp_20min', 'ftp_watt_per_kg', 'all', 16, 120, null, [2.625, 3.36, 4.2], 0.001],
   ['swim_css_test', 'css_pace_s_100m', 'all', 14, 120, 'freestyle', [85, 100, 120, 150], 0.1],
-  ['special_wrestling_fitness_test', 'swft_index', 'all', 15, 120, 'wrestling', [9.6, 10.8, 12, 14.5, 15.8, 17], 0.01],
 ]
 
-test('Es gibt genau diese 22 Bandtabellen', () => {
+test('Es gibt genau diese 12 Bandtabellen', () => {
   expect(REFERENCES.filter((e) => e.method === 'bands').length).toBe(TABLES.length)
 })
 

@@ -98,35 +98,24 @@ test.describe('Referenzen aus dem Referenzhandbuch', () => {
     }
   })
 
-  test('der SWFT-Index ist jetzt belegt und nicht mehr als Lücke geführt', async () => {
-    const { REFERENCES, REFERENCE_GAPS } = await import('../src/data/references')
+  test('der SWFT ist gesperrt — und die Sperre steht mit Grund als Lücke', async () => {
+    const { REFERENCES, REFERENCE_GAPS, WITHHELD_REFERENCES } = await import('../src/data/references')
 
-    const index = REFERENCES.filter(
-      (e) => e.testSlug === 'special_wrestling_fitness_test' && e.metricKey === 'swft_index',
-    )
-    expect(index).toHaveLength(1)
-    expect(index[0].bands).toHaveLength(7)
+    // Handbuch-Index und PMC-Würfe sind entfernt; die zweitgelesene Quelle
+    // (Marković et al. 2022) wirft auf eine Puppe, die App am Partner.
+    expect(REFERENCES.filter((e) => e.testSlug === 'special_wrestling_fitness_test')).toHaveLength(0)
+    const locked = WITHHELD_REFERENCES.filter((w) => w.testSlug === 'special_wrestling_fitness_test')
+    expect(locked.map((w) => w.metricKeys[0]).sort()).toEqual(['swft_index', 'totalThrows'])
+    expect(locked.every((w) => w.reason === 'protocol')).toBe(true)
 
-    // Die Lücke war benannt, solange die Indexspalte unbelegt war. Sie darf
-    // nicht stehen bleiben, wenn sie geschlossen ist — sonst meldet die App
-    // eine Lücke, die es nicht mehr gibt.
     expect(REFERENCE_GAPS.some((g) => g.subject.includes('SWPT-Index'))).toBe(false)
+    expect(REFERENCE_GAPS.some((g) => g.subject.startsWith('SWFT: Fremdvergleich gesperrt'))).toBe(true)
   })
 
-  test('ein Praxisstandard ist als solcher gekennzeichnet — und nicht doppelt', async () => {
+  test('die Radkategorien einer Trainingsplattform sind keine Norm mehr', async () => {
     const { REFERENCES } = await import('../src/data/references')
-    const ftp = REFERENCES.filter(
-      (e) => e.testSlug === 'ftp_20min' && e.metricKey === 'ftp_watt_per_kg',
-    )
-    // Die Praxiseinteilung stand schon in der App. Das Handbuch nennt sie
-    // ebenfalls — sie ein zweites Mal einzutragen hiesse, dieselbe Quelle
-    // als zwei Belege auszugeben.
-    expect(ftp).toHaveLength(1)
-    // Das Handbuch schreibt dazu ausdrücklich: nicht als wissenschaftliche
-    // Norm behandeln. Qualität D ist genau diese Aussage im Datenmodell.
-    expect(ftp[0].quality).toBe('D')
-    expect(ftp[0].protocolNote?.de).toMatch(/ohne peer-review/i)
-    // Und die nicht belegte Spanne wird benannt statt gefüllt.
-    expect(ftp[0].protocolNote?.de).toMatch(/nicht belegt/)
+    // Zwift-Kategoriegrenzen: Praxisstandard ohne Normbasis, von der
+    // Zweitlesung abgelehnt — nur noch Fundstelle.
+    expect(REFERENCES.filter((e) => e.testSlug === 'ftp_20min')).toHaveLength(0)
   })
 })
