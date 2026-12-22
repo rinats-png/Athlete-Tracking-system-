@@ -336,7 +336,9 @@
     "equipmentNoneDoable": "Rien ici n'est mesurable avec ce matériel. Un élément de plus et le catalogue se remplit à nouveau.",
     "attachToOpen": "Compter dans la session ouverte « {{title}} ». Sans coche, le résultat reste un test isolé et la session reste ouverte.",
     "phaseSet": "Série {{n}} sur {{of}}",
-    "phaseRest": "Repos"
+    "phaseRest": "Repos",
+    "showMore": "Afficher {{count}} de plus",
+    "showLess": "Afficher moins"
   },
   "history": {
     "title": "Historique",

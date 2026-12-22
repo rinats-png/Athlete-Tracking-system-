@@ -336,7 +336,9 @@
     "equipmentNoneDoable": "Mit dieser Ausrüstung lässt sich hier nichts messen. Ein Stück mehr, und der Katalog füllt sich wieder.",
     "attachToOpen": "Zum laufenden Termin «{{title}}» zählen. Ohne Haken bleibt das Ergebnis ein Einzeltest und der Termin offen.",
     "phaseSet": "Serie {{n}} von {{of}}",
-    "phaseRest": "Pause"
+    "phaseRest": "Pause",
+    "showMore": "{{count}} weitere anzeigen",
+    "showLess": "Weniger anzeigen"
   },
   "history": {
     "title": "Verlauf",

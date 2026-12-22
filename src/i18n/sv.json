@@ -336,7 +336,9 @@
     "equipmentNoneDoable": "Inget här kan mätas med den utrustningen. Ett föremål till och katalogen fylls igen.",
     "attachToOpen": "Räkna in i det öppna testtillfället ”{{title}}”. Utan bock förblir resultatet ett enskilt test och tillfället förblir öppet.",
     "phaseSet": "Serie {{n}} av {{of}}",
-    "phaseRest": "Vila"
+    "phaseRest": "Vila",
+    "showMore": "Visa {{count}} till",
+    "showLess": "Visa färre"
   },
   "history": {
     "title": "Historik",

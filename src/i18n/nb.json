@@ -336,7 +336,9 @@
     "equipmentNoneDoable": "Ingenting her kan måles med dette utstyret. Én ting til, og katalogen fylles igjen.",
     "attachToOpen": "Tell med i den åpne økten «{{title}}». Uten avkrysning forblir resultatet en enkelttest og økten forblir åpen.",
     "phaseSet": "Serie {{n}} av {{of}}",
-    "phaseRest": "Pause"
+    "phaseRest": "Pause",
+    "showMore": "Vis {{count}} flere",
+    "showLess": "Vis færre"
   },
   "history": {
     "title": "Historikk",

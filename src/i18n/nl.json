@@ -336,7 +336,9 @@
     "equipmentNoneDoable": "Niets hiervan is met dit materiaal te meten. Eén item erbij en de catalogus vult zich weer.",
     "attachToOpen": "Meetellen bij de open sessie \"{{title}}\". Zonder vinkje blijft het resultaat een losse test en blijft de sessie open.",
     "phaseSet": "Serie {{n}} van {{of}}",
-    "phaseRest": "Rust"
+    "phaseRest": "Rust",
+    "showMore": "Nog {{count}} tonen",
+    "showLess": "Minder tonen"
   },
   "history": {
     "title": "Historie",

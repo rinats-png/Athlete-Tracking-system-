@@ -336,7 +336,9 @@
     "equipmentNoneDoable": "Con este equipamiento no se puede medir nada de aquí. Un elemento más y el catálogo vuelve a llenarse.",
     "attachToOpen": "Contar para la sesión abierta «{{title}}». Sin marcar, el resultado queda como test suelto y la sesión sigue abierta.",
     "phaseSet": "Serie {{n}} de {{of}}",
-    "phaseRest": "Descanso"
+    "phaseRest": "Descanso",
+    "showMore": "Ver {{count}} más",
+    "showLess": "Ver menos"
   },
   "history": {
     "title": "Historial",

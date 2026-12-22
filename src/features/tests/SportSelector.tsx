@@ -94,13 +94,13 @@ export function SportSelector({ compact = false }: { compact?: boolean }) {
     return (
       <div
         className={cn(
-          'flex flex-wrap items-center justify-between gap-3 border border-line bg-plane px-4 py-3',
+          'panel flex flex-wrap items-center justify-between gap-3 px-[18px] py-3',
           compact && 'py-2.5',
         )}
       >
         <div className="min-w-0">
           <span className="label-tag">{t('tests.yourSport')}</span>
-          <p className="mt-0.5 font-display text-[20px] leading-none font-semibold">
+          <p className="mt-0.5 text-[17px] leading-tight font-bold">
             {pick(selected.name, lang)}
           </p>
         </div>
@@ -112,7 +112,7 @@ export function SportSelector({ compact = false }: { compact?: boolean }) {
   }
 
   return (
-    <div className="overflow-hidden rounded-[var(--radius-md)] border border-line bg-surface-sunken">
+    <div className="panel overflow-hidden">
       <div className="border-b border-line px-4 py-3">
         <span className="label-tag">{t('tests.chooseSport')}</span>
         <p className="mt-1 text-[13px] leading-snug text-ink-secondary">
