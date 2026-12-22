@@ -2,7 +2,7 @@
 
     python3 -I scripts/referenzdb/laden.py [--ordner PFAD] [--nur id,id] [--schreiben]
 
-Jedes Modul in diesem Ordner mit DATENSATZ und rechnen(ordner) zählt mit.
+Jedes Modul in diesem Ordner mit DATENSATZ und rechnen(ordner) zählt mit, ebenso jeder Eintrag in MEHRERE.
 Zurückgehaltene Datensätze (`zurueckgehalten` in DATENSATZ) laufen nur mit --nur und nur in den Rohdatenordner.
 Rückkehrcode 1 bei Unterschieden oder Fehlern. Schaltet nichts frei.
 """
@@ -35,6 +35,7 @@ def module():
         m = importlib.import_module(name)
         if hasattr(m, 'DATENSATZ') and hasattr(m, 'rechnen'):
             yield m
+        yield from getattr(m, 'MEHRERE', [])
 
 
 def holen(ordner, datensatz):

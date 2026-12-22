@@ -24,6 +24,9 @@ def modul(datensatz_id):
         m = importlib.import_module(pfad.stem)
         if getattr(m, 'DATENSATZ', {}).get('id') == datensatz_id:
             return m
+        for eintrag in getattr(m, 'MEHRERE', []):
+            if eintrag.DATENSATZ['id'] == datensatz_id:
+                return eintrag
     raise SystemExit(f'kein Modul für {datensatz_id}')
 
 
@@ -94,10 +97,22 @@ def ausdauer(m, erste, zweite):
     return {schluessel(x): x for x in erste}, b
 
 
+def sprung(m, erste, zweite):
+    def schluessel(x):
+        klasse = x['merkmale'].get('altersklasse')
+        return x['test'], x['geschlecht'], klasse or (None if x['alter_von'] != x['alter_bis'] else x['alter_von'])
+    b = {(x['test'], x['geschlecht'], x['alter']): x for x in zweite['gruppen'] if x['datensatz'] == m.DATENSATZ['id']}
+    return {schluessel(x): x for x in erste}, b
+
+
+SPRUNG = ('sprung-untrainiert-17298', 'laas-fussball-laengsschnitt-15542515', 'kroatien-u15-327878', 'fussball-elite-pmc9080430',
+          'irland-plank-235293', 'china-studierende-20293', 'rugby-league-u15-155047')
+JE_EINHEIT = {'cm': 0.5, 'm': 0.01, 's': 0.01}
 ARTEN = {'sprint-pjonbm': (sprint, 'sprint', 0.01), 'cmj-15525532': (cmj, 'cmj_bremsimpuls', 0.1),
          'openpowerlifting': (opl, 'openpowerlifting', None), 'schwimmen-born': (None, 'schwimmen', None),
          'conte-college-15-meilen': (ausdauer, 'ausdauer', 1), 'katalonien-20m-shuttle': (ausdauer, 'ausdauer', 0.5),
-         'rubin-tschechien-fitness-jugend': (ausdauer, 'ausdauer', 1)}
+         'rubin-tschechien-fitness-jugend': (ausdauer, 'ausdauer', 1),
+         **{i: (sprung, 'sprung', JE_EINHEIT) for i in SPRUNG}}
 
 
 def main():
@@ -131,7 +146,8 @@ def main():
                     if wert_ab <= 8:
                         print('  Wert', k, p, x[p], y[p])
                 (u1, o1), (u2, o2) = x['ki95'][p], y['ki95'][p]
-                grenze = max(schritt or (0.01 if 'je' in str(x['kennzahl']) else 0.5), 0.1 * max(o1 - u1, o2 - u2)) + 1e-9
+                je = 1 if x['test'] == 'plank_hold' else schritt[x['einheit']] if isinstance(schritt, dict) else schritt
+                grenze = max(je or (0.01 if 'je' in str(x['kennzahl']) else 0.5), 0.1 * max(o1 - u1, o2 - u2)) + 1e-9
                 kis += 1
                 if abs(u1 - u2) > grenze or abs(o1 - o2) > grenze:
                     ki_ab += 1
