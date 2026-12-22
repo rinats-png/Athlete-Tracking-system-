@@ -295,3 +295,27 @@ test('die neuen Texte stehen in allen 8 Sprachen', () => {
     expect(dict.rating.ruleWithdrawn?.length ?? 0, lang).toBeGreaterThan(5)
   }
 })
+
+// --- In der Oberfläche ---------------------------------------------------------
+
+test('Ergebnis Griffkraft Erwachsener: Orientierung mit Protokollhinweis, keine Stufe', async ({ page }) => {
+  const { openGuest } = await import('./helpers')
+  await openGuest(page)
+  await page.evaluate(() => {
+    const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    store.athletes[0].profile.sex = 'male'
+    store.athletes[0].profile.birthDate = '1998-01-01'
+    localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+  })
+  await page.goto('/tests/grip_strength', { waitUntil: 'domcontentloaded' })
+  await page.getByLabel(/^Griffkraft rechts/).fill('50')
+  // Die Griffkraft verlangt das Messgerät.
+  await page.getByRole('button', { name: /Bedingungen/ }).click()
+  await page.getByLabel('Ausrüstung / Schuhe').fill('Handdynamometer')
+  await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
+  await page.waitForURL('**/ergebnis/**')
+
+  await expect(page.getByText(/· nur Orientierung$/).first()).toBeVisible()
+  await expect(page.getByTestId('orientation-note').first()).toContainText('misst stehend')
+  await expect(page.getByText(/Perzentil steht deshalb nur zur Orientierung/).first()).toBeVisible()
+})
