@@ -1,0 +1,17 @@
+quelle_doi,tabelle,test,variante,kennzahl,einheit,geschlecht,alter_von,alter_bis,gruppe,n,statistik,wert,lesestand
+https://www.cdc.gov/nchs/data/databriefs/db139.pdf,Datentabelle zu Figure 1 (db139_table.pdf),plank_hold,eine_korrektur_nyfs,haltezeit,s,m,6,11,"USA 2012, bevölkerungsrepräsentativ (gewichtet)",352,mean,59.5,zwei
+https://www.cdc.gov/nchs/data/databriefs/db139.pdf,Datentabelle zu Figure 1 (db139_table.pdf),plank_hold,eine_korrektur_nyfs,haltezeit,s,m,6,11,"USA 2012, bevölkerungsrepräsentativ (gewichtet)",352,se,3.1,zwei
+https://www.cdc.gov/nchs/data/databriefs/db139.pdf,Datentabelle zu Figure 1 (db139_table.pdf),plank_hold,eine_korrektur_nyfs,haltezeit,s,m,6,11,"USA 2012, bevölkerungsrepräsentativ (gewichtet)",352,ci95_unten,52.7,zwei
+https://www.cdc.gov/nchs/data/databriefs/db139.pdf,Datentabelle zu Figure 1 (db139_table.pdf),plank_hold,eine_korrektur_nyfs,haltezeit,s,m,6,11,"USA 2012, bevölkerungsrepräsentativ (gewichtet)",352,ci95_oben,66.2,zwei
+https://www.cdc.gov/nchs/data/databriefs/db139.pdf,Datentabelle zu Figure 1 (db139_table.pdf),plank_hold,eine_korrektur_nyfs,haltezeit,s,m,12,15,"USA 2012, bevölkerungsrepräsentativ (gewichtet)",244,mean,90.9,zwei
+https://www.cdc.gov/nchs/data/databriefs/db139.pdf,Datentabelle zu Figure 1 (db139_table.pdf),plank_hold,eine_korrektur_nyfs,haltezeit,s,m,12,15,"USA 2012, bevölkerungsrepräsentativ (gewichtet)",244,se,5.7,zwei
+https://www.cdc.gov/nchs/data/databriefs/db139.pdf,Datentabelle zu Figure 1 (db139_table.pdf),plank_hold,eine_korrektur_nyfs,haltezeit,s,m,12,15,"USA 2012, bevölkerungsrepräsentativ (gewichtet)",244,ci95_unten,78.7,zwei
+https://www.cdc.gov/nchs/data/databriefs/db139.pdf,Datentabelle zu Figure 1 (db139_table.pdf),plank_hold,eine_korrektur_nyfs,haltezeit,s,m,12,15,"USA 2012, bevölkerungsrepräsentativ (gewichtet)",244,ci95_oben,103.1,zwei
+https://www.cdc.gov/nchs/data/databriefs/db139.pdf,Datentabelle zu Figure 1 (db139_table.pdf),plank_hold,eine_korrektur_nyfs,haltezeit,s,w,6,11,"USA 2012, bevölkerungsrepräsentativ (gewichtet)",373,mean,60.6,zwei
+https://www.cdc.gov/nchs/data/databriefs/db139.pdf,Datentabelle zu Figure 1 (db139_table.pdf),plank_hold,eine_korrektur_nyfs,haltezeit,s,w,6,11,"USA 2012, bevölkerungsrepräsentativ (gewichtet)",373,se,1.8,zwei
+https://www.cdc.gov/nchs/data/databriefs/db139.pdf,Datentabelle zu Figure 1 (db139_table.pdf),plank_hold,eine_korrektur_nyfs,haltezeit,s,w,6,11,"USA 2012, bevölkerungsrepräsentativ (gewichtet)",373,ci95_unten,56.7,zwei
+https://www.cdc.gov/nchs/data/databriefs/db139.pdf,Datentabelle zu Figure 1 (db139_table.pdf),plank_hold,eine_korrektur_nyfs,haltezeit,s,w,6,11,"USA 2012, bevölkerungsrepräsentativ (gewichtet)",373,ci95_oben,64.5,zwei
+https://www.cdc.gov/nchs/data/databriefs/db139.pdf,Datentabelle zu Figure 1 (db139_table.pdf),plank_hold,eine_korrektur_nyfs,haltezeit,s,w,12,15,"USA 2012, bevölkerungsrepräsentativ (gewichtet)",234,mean,77.3,zwei
+https://www.cdc.gov/nchs/data/databriefs/db139.pdf,Datentabelle zu Figure 1 (db139_table.pdf),plank_hold,eine_korrektur_nyfs,haltezeit,s,w,12,15,"USA 2012, bevölkerungsrepräsentativ (gewichtet)",234,se,3.6,zwei
+https://www.cdc.gov/nchs/data/databriefs/db139.pdf,Datentabelle zu Figure 1 (db139_table.pdf),plank_hold,eine_korrektur_nyfs,haltezeit,s,w,12,15,"USA 2012, bevölkerungsrepräsentativ (gewichtet)",234,ci95_unten,69.7,zwei
+https://www.cdc.gov/nchs/data/databriefs/db139.pdf,Datentabelle zu Figure 1 (db139_table.pdf),plank_hold,eine_korrektur_nyfs,haltezeit,s,w,12,15,"USA 2012, bevölkerungsrepräsentativ (gewichtet)",234,ci95_oben,85.0,zwei

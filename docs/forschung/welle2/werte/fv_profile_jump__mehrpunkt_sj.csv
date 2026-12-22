@@ -1,0 +1,189 @@
+quelle_doi,tabelle,test,variante,kennzahl,einheit,geschlecht,alter_von,alter_bis,gruppe,n,statistik,wert,lesestand
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Basketball, Profi/hoch (HL)",,mean,32.7,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Basketball, Profi/hoch (HL)",,sd,3.78,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,m,,,"Basketball, Profi/hoch (HL)",,mean,3.37,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,m,,,"Basketball, Profi/hoch (HL)",,sd,0.47,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Basketball, Profi/hoch (HL)",,mean,26.8,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Basketball, Profi/hoch (HL)",,sd,3.24,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Basketball, mittel/halbprofessionell (ML)",,mean,32.4,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Basketball, mittel/halbprofessionell (ML)",,sd,3.72,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,m,,,"Basketball, mittel/halbprofessionell (ML)",,mean,3.13,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,m,,,"Basketball, mittel/halbprofessionell (ML)",,sd,0.43,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Basketball, mittel/halbprofessionell (ML)",,mean,25.3,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Basketball, mittel/halbprofessionell (ML)",,sd,4.15,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,w,,,"Basketball, mittel/halbprofessionell (ML)",17,mean,29.7,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,w,,,"Basketball, mittel/halbprofessionell (ML)",17,sd,4.32,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,w,,,"Basketball, mittel/halbprofessionell (ML)",17,mean,2.94,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,w,,,"Basketball, mittel/halbprofessionell (ML)",17,sd,0.39,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,w,,,"Basketball, mittel/halbprofessionell (ML)",17,mean,21.5,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,w,,,"Basketball, mittel/halbprofessionell (ML)",17,sd,2.10,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Futsal, Elite/international (EL)",39,mean,34.8,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Futsal, Elite/international (EL)",39,sd,3.61,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,m,,,"Futsal, Elite/international (EL)",39,mean,3.27,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,m,,,"Futsal, Elite/international (EL)",39,sd,0.45,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Futsal, Elite/international (EL)",39,mean,28.2,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Futsal, Elite/international (EL)",39,sd,2.33,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Futsal, Profi/hoch (HL)",10,mean,34.4,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Futsal, Profi/hoch (HL)",10,sd,2.21,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,m,,,"Futsal, Profi/hoch (HL)",10,mean,3.03,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,m,,,"Futsal, Profi/hoch (HL)",10,sd,0.21,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Futsal, Profi/hoch (HL)",10,mean,26.0,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Futsal, Profi/hoch (HL)",10,sd,2.51,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,w,,,"Futsal, mittel/halbprofessionell (ML)",28,mean,31.7,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,w,,,"Futsal, mittel/halbprofessionell (ML)",28,sd,2.49,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,w,,,"Futsal, mittel/halbprofessionell (ML)",28,mean,2.89,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,w,,,"Futsal, mittel/halbprofessionell (ML)",28,sd,0.27,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,w,,,"Futsal, mittel/halbprofessionell (ML)",28,mean,22.8,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,w,,,"Futsal, mittel/halbprofessionell (ML)",28,sd,2.01,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Turnen, Elite/international (EL)",14,mean,35.5,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Turnen, Elite/international (EL)",14,sd,2.23,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,m,,,"Turnen, Elite/international (EL)",14,mean,3.35,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,m,,,"Turnen, Elite/international (EL)",14,sd,0.31,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Turnen, Elite/international (EL)",14,mean,29.7,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Turnen, Elite/international (EL)",14,sd,2.79,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,w,,,"Turnen, Elite/international (EL)",12,mean,33.5,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,w,,,"Turnen, Elite/international (EL)",12,sd,2.45,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,w,,,"Turnen, Elite/international (EL)",12,mean,3.04,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,w,,,"Turnen, Elite/international (EL)",12,sd,0.24,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,w,,,"Turnen, Elite/international (EL)",12,mean,25.3,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,w,,,"Turnen, Elite/international (EL)",12,sd,0.84,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Handball, Elite/international (EL)",31,mean,31.7,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Handball, Elite/international (EL)",31,sd,4.09,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,m,,,"Handball, Elite/international (EL)",31,mean,3.69,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,m,,,"Handball, Elite/international (EL)",31,sd,1.06,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Handball, Elite/international (EL)",31,mean,28.7,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Handball, Elite/international (EL)",31,sd,6.78,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,w,,,"Handball, Elite/international (EL)",15,mean,31.4,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,w,,,"Handball, Elite/international (EL)",15,sd,3.26,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,w,,,"Handball, Elite/international (EL)",15,mean,3.08,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,w,,,"Handball, Elite/international (EL)",15,sd,0.38,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,w,,,"Handball, Elite/international (EL)",15,mean,24.0,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,w,,,"Handball, Elite/international (EL)",15,sd,1.87,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Judo, Profi/hoch (HL)",10,mean,31.1,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Judo, Profi/hoch (HL)",10,sd,2.15,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,m,,,"Judo, Profi/hoch (HL)",10,mean,3.29,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,m,,,"Judo, Profi/hoch (HL)",10,sd,0.23,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Judo, Profi/hoch (HL)",10,mean,25.5,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Judo, Profi/hoch (HL)",10,sd,1.76,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,w,,,"Judo, Profi/hoch (HL)",10,mean,31.2,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,w,,,"Judo, Profi/hoch (HL)",10,sd,2.41,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,w,,,"Judo, Profi/hoch (HL)",10,mean,2.54,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,w,,,"Judo, Profi/hoch (HL)",10,sd,0.29,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,w,,,"Judo, Profi/hoch (HL)",10,mean,19.7,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,w,,,"Judo, Profi/hoch (HL)",10,sd,1.64,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Karate, mittel/halbprofessionell (ML)",18,mean,35.8,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Karate, mittel/halbprofessionell (ML)",18,sd,3.64,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,m,,,"Karate, mittel/halbprofessionell (ML)",18,mean,3.13,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,m,,,"Karate, mittel/halbprofessionell (ML)",18,sd,0.31,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Karate, mittel/halbprofessionell (ML)",18,mean,27.9,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Karate, mittel/halbprofessionell (ML)",18,sd,2.81,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,w,,,"Karate, mittel/halbprofessionell (ML)",14,mean,31.1,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,w,,,"Karate, mittel/halbprofessionell (ML)",14,sd,1.85,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,w,,,"Karate, mittel/halbprofessionell (ML)",14,mean,2.89,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,w,,,"Karate, mittel/halbprofessionell (ML)",14,sd,0.33,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,w,,,"Karate, mittel/halbprofessionell (ML)",14,mean,22.4,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,w,,,"Karate, mittel/halbprofessionell (ML)",14,sd,2.43,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,w,,,"Rugby, Elite/international (EL), Kraftplatte (Flugzeit)",15,mean,32.9,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,w,,,"Rugby, Elite/international (EL), Kraftplatte (Flugzeit)",15,sd,2.22,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,w,,,"Rugby, Elite/international (EL), Kraftplatte (Flugzeit)",15,mean,3.06,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,w,,,"Rugby, Elite/international (EL), Kraftplatte (Flugzeit)",15,sd,0.32,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,w,,,"Rugby, Elite/international (EL), Kraftplatte (Flugzeit)",15,mean,24.9,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,w,,,"Rugby, Elite/international (EL), Kraftplatte (Flugzeit)",15,sd,1.48,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Fussball, Elite/international (EL)",21,mean,36.7,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Fussball, Elite/international (EL)",21,sd,5.68,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,m,,,"Fussball, Elite/international (EL)",21,mean,3.22,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,m,,,"Fussball, Elite/international (EL)",21,sd,0.61,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Fussball, Elite/international (EL)",21,mean,28.9,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Fussball, Elite/international (EL)",21,sd,3.16,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Fussball, Profi/hoch (HL)",18,mean,35.5,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Fussball, Profi/hoch (HL)",18,sd,3.19,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,m,,,"Fussball, Profi/hoch (HL)",18,mean,2.98,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,m,,,"Fussball, Profi/hoch (HL)",18,sd,0.37,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Fussball, Profi/hoch (HL)",18,mean,26.3,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Fussball, Profi/hoch (HL)",18,sd,2.95,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Fussball, mittel/halbprofessionell (ML)",34,mean,33.1,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Fussball, mittel/halbprofessionell (ML)",34,sd,4.56,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,m,,,"Fussball, mittel/halbprofessionell (ML)",34,mean,3.16,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,m,,,"Fussball, mittel/halbprofessionell (ML)",34,sd,0.52,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Fussball, mittel/halbprofessionell (ML)",34,mean,25.7,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Fussball, mittel/halbprofessionell (ML)",34,sd,2.48,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,w,,,"Fussball, Elite/international (EL)",18,mean,32.9,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,w,,,"Fussball, Elite/international (EL)",18,sd,3.56,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,w,,,"Fussball, Elite/international (EL)",18,mean,3.03,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,w,,,"Fussball, Elite/international (EL)",18,sd,0.33,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,w,,,"Fussball, Elite/international (EL)",18,mean,24.7,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,w,,,"Fussball, Elite/international (EL)",18,sd,0.95,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,w,,,"Fussball, mittel/halbprofessionell (ML)",20,mean,31.8,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,w,,,"Fussball, mittel/halbprofessionell (ML)",20,sd,1.84,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,w,,,"Fussball, mittel/halbprofessionell (ML)",20,mean,2.88,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,w,,,"Fussball, mittel/halbprofessionell (ML)",20,sd,0.19,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,w,,,"Fussball, mittel/halbprofessionell (ML)",20,mean,22.8,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,w,,,"Fussball, mittel/halbprofessionell (ML)",20,sd,1.65,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Sprint, Profi/hoch (HL), Kraftplatte (Flugzeit)",15,mean,40.9,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Sprint, Profi/hoch (HL), Kraftplatte (Flugzeit)",15,sd,3.12,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,m,,,"Sprint, Profi/hoch (HL), Kraftplatte (Flugzeit)",15,mean,3.11,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,m,,,"Sprint, Profi/hoch (HL), Kraftplatte (Flugzeit)",15,sd,0.24,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Sprint, Profi/hoch (HL), Kraftplatte (Flugzeit)",15,mean,31.7,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Sprint, Profi/hoch (HL), Kraftplatte (Flugzeit)",15,sd,3.55,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,w,,,"Sprint, Profi/hoch (HL), Kraftplatte (Flugzeit)",13,mean,38.3,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,w,,,"Sprint, Profi/hoch (HL), Kraftplatte (Flugzeit)",13,sd,2.78,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,w,,,"Sprint, Profi/hoch (HL), Kraftplatte (Flugzeit)",13,mean,2.86,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,w,,,"Sprint, Profi/hoch (HL), Kraftplatte (Flugzeit)",13,sd,0.22,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,w,,,"Sprint, Profi/hoch (HL), Kraftplatte (Flugzeit)",13,mean,27.3,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,w,,,"Sprint, Profi/hoch (HL), Kraftplatte (Flugzeit)",13,sd,2.15,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Taekwondo, mittel/halbprofessionell (ML)",13,mean,35.6,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Taekwondo, mittel/halbprofessionell (ML)",13,sd,4.15,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,m,,,"Taekwondo, mittel/halbprofessionell (ML)",13,mean,3.06,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,m,,,"Taekwondo, mittel/halbprofessionell (ML)",13,sd,0.31,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Taekwondo, mittel/halbprofessionell (ML)",13,mean,27.0,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Taekwondo, mittel/halbprofessionell (ML)",13,sd,2.80,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,w,,,"Taekwondo, mittel/halbprofessionell (ML)",10,mean,33.4,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,w,,,"Taekwondo, mittel/halbprofessionell (ML)",10,sd,2.21,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,w,,,"Taekwondo, mittel/halbprofessionell (ML)",10,mean,2.56,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,w,,,"Taekwondo, mittel/halbprofessionell (ML)",10,sd,0.35,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,w,,,"Taekwondo, mittel/halbprofessionell (ML)",10,mean,21.2,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,w,,,"Taekwondo, mittel/halbprofessionell (ML)",10,sd,1.98,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Tennis, Profi/hoch (HL)",17,mean,31.1,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Tennis, Profi/hoch (HL)",17,sd,2.10,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,m,,,"Tennis, Profi/hoch (HL)",17,mean,3.48,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,m,,,"Tennis, Profi/hoch (HL)",17,sd,0.27,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Tennis, Profi/hoch (HL)",17,mean,27.0,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Tennis, Profi/hoch (HL)",17,sd,2.03,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,w,,,"Tennis, Profi/hoch (HL)",14,mean,31.7,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,w,,,"Tennis, Profi/hoch (HL)",14,sd,1.94,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,w,,,"Tennis, Profi/hoch (HL)",14,mean,3.12,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,w,,,"Tennis, Profi/hoch (HL)",14,sd,0.24,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,w,,,"Tennis, Profi/hoch (HL)",14,mean,24.7,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,w,,,"Tennis, Profi/hoch (HL)",14,sd,1.28,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Sportstudierende, Amateur (LL)",16,mean,28.3,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Sportstudierende, Amateur (LL)",16,sd,3.11,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Sportstudierende, Amateur (LL)",16,mean,23.5,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Sportstudierende, Amateur (LL)",16,sd,3.00,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,w,,,"Sportstudierende, Amateur (LL)",14,mean,25.7,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,w,,,"Sportstudierende, Amateur (LL)",14,sd,2.76,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,w,,,"Sportstudierende, Amateur (LL)",14,mean,3.10,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,w,,,"Sportstudierende, Amateur (LL)",14,sd,0.33,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Volleyball, mittel/halbprofessionell (ML)",19,mean,32.1,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Volleyball, mittel/halbprofessionell (ML)",19,sd,3.12,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,m,,,"Volleyball, mittel/halbprofessionell (ML)",19,mean,3.46,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,m,,,"Volleyball, mittel/halbprofessionell (ML)",19,sd,0.32,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Volleyball, mittel/halbprofessionell (ML)",19,mean,27.6,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Volleyball, mittel/halbprofessionell (ML)",19,sd,2.01,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,w,,,"Volleyball, mittel/halbprofessionell (ML)",16,mean,28.8,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,w,,,"Volleyball, mittel/halbprofessionell (ML)",16,sd,2.23,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,w,,,"Volleyball, mittel/halbprofessionell (ML)",16,mean,3.39,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,w,,,"Volleyball, mittel/halbprofessionell (ML)",16,sd,0.34,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,w,,,"Volleyball, mittel/halbprofessionell (ML)",16,mean,24.3,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,w,,,"Volleyball, mittel/halbprofessionell (ML)",16,sd,2.07,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Gewichtheben, Profi/hoch (HL)",9,mean,47.5,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,m,,,"Gewichtheben, Profi/hoch (HL)",9,sd,2.58,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,m,,,"Gewichtheben, Profi/hoch (HL)",9,mean,2.74,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,m,,,"Gewichtheben, Profi/hoch (HL)",9,sd,0.27,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Gewichtheben, Profi/hoch (HL)",9,mean,32.6,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,m,,,"Gewichtheben, Profi/hoch (HL)",9,sd,3.80,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,w,,,"Gewichtheben, Profi/hoch (HL)",8,mean,38.1,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,F0,N/kg,w,,,"Gewichtheben, Profi/hoch (HL)",8,sd,0.76,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,w,,,"Gewichtheben, Profi/hoch (HL)",8,mean,2.77,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,v0,m/s,w,,,"Gewichtheben, Profi/hoch (HL)",8,sd,0.12,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,w,,,"Gewichtheben, Profi/hoch (HL)",8,mean,26.4,zwei
+10.7717/peerj.5937,Table 2,fv_profile_jump,mehrpunkt_sj,Pmax,W/kg,w,,,"Gewichtheben, Profi/hoch (HL)",8,sd,0.91,zwei
