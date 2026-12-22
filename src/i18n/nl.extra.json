@@ -4078,7 +4078,9 @@
     "minor": "Je bent jonger dan 18. Accepteer het plan alleen als je ouders hebben ingestemd; je trainer regelt dat met hen. Je hartslag kun je niet delen.",
     "shareDetails": "Verplaatsingen en sets: je trainer ziet wanneer je een training verplaatst (dag, tijd) en de sets die je per training vastlegt",
     "detailsNote": "Standaard aan samen met “Gedaan”. Uitzetten stopt toekomstige meldingen en wist wat je trainer al kon zien.",
-    "detailsFailed": "Het plan is aangenomen, maar “Verplaatsingen en sets” kon niet worden uitgezet. Zet het uit bij het plan zodra je weer verbonden bent."
+    "detailsFailed": "Het plan is aangenomen, maar “Verplaatsingen en sets” kon niet worden uitgezet. Zet het uit bij het plan zodra je weer verbonden bent.",
+    "emptyUnits_one": "{{count}} training zou leeg aankomen omdat de regel niet bij jouw profiel past. Vul je sport en trainingsjaren in je profiel in of vraag om een ander plan.",
+    "emptyUnits_other": "{{count}} trainingen zouden leeg aankomen omdat de regels niet bij jouw profiel passen. Vul je sport en trainingsjaren in je profiel in of vraag om een ander plan."
   },
   "assign": {
     "off": "Plan toewijzen",
