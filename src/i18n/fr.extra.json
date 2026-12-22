@@ -2674,6 +2674,13 @@
       "runs": "Courses"
     },
     "preview": {
+      "ambiguous": "«{{sample}}» : le fichier n'indique pas quel signe sépare les décimales.",
+      "commaDecimal": "La virgule est le séparateur décimal",
+      "dotDecimal": "Le point est le séparateur décimal",
+      "implausible_one": "{{count}} séance avec une distance ou une allure invraisemblable. Vérifiez le fichier avant d'appliquer.",
+      "implausible_other": "{{count}} séances avec une distance ou une allure invraisemblable. Vérifiez le fichier avant d'appliquer.",
+      "replaced_one": "{{count}} séance est déjà enregistrée avec des valeurs lues autrement ; « Appliquer » la remplace.",
+      "replaced_other": "{{count}} séances sont déjà enregistrées avec des valeurs lues autrement ; « Appliquer » les remplace.",
       "title": "Ce que j'ai reconnu",
       "source": "Source : {{source}} · fuseau {{tz}}",
       "period": "{{n}} séances du {{from}} au {{to}}",
@@ -2683,6 +2690,8 @@
     },
     "addedNone": "Rien de nouveau : toutes les séances étaient déjà là.",
     "stored": {
+      "implausible_one": "{{count}} séance enregistrée a une distance invraisemblable. Importez à nouveau le fichier d'origine.",
+      "implausible_other": "{{count}} séances enregistrées ont une distance invraisemblable. Importez à nouveau le fichier d'origine.",
       "title": "Dans tes données",
       "empty": "Rien importé pour le moment.",
       "period": "{{n}} séances du {{from}} au {{to}}",

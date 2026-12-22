@@ -137,6 +137,7 @@
     "percentOfBest": "% Bestleistung"
   },
   "storage": {
+    "reimportRuns": "Abgewiesene Läufe: Importiere die ursprüngliche Datei unter Analyse → Läufe noch einmal. Die alten Einträge bleiben aufbewahrt.",
     "blocked": "Der Gerätespeicher ist voll oder nicht verfügbar (privater Modus). Neue Eingaben sind nicht sicher gespeichert — exportiere deine Daten jetzt.",
     "migrated": "Deine Daten stammen aus einer älteren Version (Stand {{from}}) und wurden übernommen. Es ist nichts verloren gegangen.",
     "newerVersion": "Diese Daten wurden mit einer neueren KYDON-Version gespeichert. Diese App ist älter und lässt sie unangetastet: Sie werden nicht angezeigt, und Änderungen in dieser Sitzung werden nicht gespeichert. Bitte aktualisiere die App, bevor du weiterarbeitest.",

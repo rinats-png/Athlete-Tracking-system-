@@ -2674,6 +2674,13 @@
       "runs": "Carreras"
     },
     "preview": {
+      "ambiguous": "«{{sample}}»: el archivo no indica qué signo separa los decimales.",
+      "commaDecimal": "La coma es el signo decimal",
+      "dotDecimal": "El punto es el signo decimal",
+      "implausible_one": "{{count}} sesión con distancia o ritmo inverosímil. Revisa el archivo antes de aplicar.",
+      "implausible_other": "{{count}} sesiones con distancia o ritmo inverosímil. Revisa el archivo antes de aplicar.",
+      "replaced_one": "{{count}} sesión ya está guardada con valores leídos de otra forma; «Aplicar» la sustituye.",
+      "replaced_other": "{{count}} sesiones ya están guardadas con valores leídos de otra forma; «Aplicar» las sustituye.",
       "title": "Lo que he reconocido",
       "source": "Fuente: {{source}} · zona horaria {{tz}}",
       "period": "{{n}} sesiones del {{from}} al {{to}}",
@@ -2683,6 +2690,8 @@
     },
     "addedNone": "Nada nuevo: todas las sesiones ya estaban.",
     "stored": {
+      "implausible_one": "{{count}} sesión guardada tiene una distancia inverosímil. Vuelve a importar el archivo original.",
+      "implausible_other": "{{count}} sesiones guardadas tienen una distancia inverosímil. Vuelve a importar el archivo original.",
       "title": "En tus datos",
       "empty": "Aún no se ha importado nada.",
       "period": "{{n}} sesiones del {{from}} al {{to}}",

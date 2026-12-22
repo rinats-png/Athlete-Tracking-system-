@@ -2674,6 +2674,13 @@
       "runs": "Lopen"
     },
     "preview": {
+      "ambiguous": "«{{sample}}»: het bestand laat niet zien welk teken de decimalen scheidt.",
+      "commaDecimal": "Komma is het decimaalteken",
+      "dotDecimal": "Punt is het decimaalteken",
+      "implausible_one": "{{count}} sessie met een onwaarschijnlijke afstand of tempo. Controleer het bestand vóór het overnemen.",
+      "implausible_other": "{{count}} sessies met een onwaarschijnlijke afstand of tempo. Controleer het bestand vóór het overnemen.",
+      "replaced_one": "{{count}} sessie staat al met anders gelezen waarden opgeslagen; «Overnemen» vervangt die.",
+      "replaced_other": "{{count}} sessies staan al met anders gelezen waarden opgeslagen; «Overnemen» vervangt ze.",
       "title": "Dit heb ik herkend",
       "source": "Bron: {{source}} · tijdzone {{tz}}",
       "period": "{{n}} trainingen van {{from}} tot {{to}}",
@@ -2683,6 +2690,8 @@
     },
     "addedNone": "Niets nieuws: alle trainingen waren er al.",
     "stored": {
+      "implausible_one": "{{count}} opgeslagen sessie heeft een onwaarschijnlijke afstand. Importeer het oorspronkelijke bestand opnieuw.",
+      "implausible_other": "{{count}} opgeslagen sessies hebben een onwaarschijnlijke afstand. Importeer het oorspronkelijke bestand opnieuw.",
       "title": "In je gegevens",
       "empty": "Nog niets geïmporteerd.",
       "period": "{{n}} trainingen van {{from}} tot {{to}}",

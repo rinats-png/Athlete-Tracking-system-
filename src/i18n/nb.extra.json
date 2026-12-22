@@ -2674,6 +2674,13 @@
       "runs": "Løping"
     },
     "preview": {
+      "ambiguous": "«{{sample}}»: filen viser ikke hvilket tegn som skiller desimalene.",
+      "commaDecimal": "Komma er desimaltegnet",
+      "dotDecimal": "Punktum er desimaltegnet",
+      "implausible_one": "{{count}} økt med usannsynlig distanse eller fart. Sjekk filen før du tar den inn.",
+      "implausible_other": "{{count}} økter med usannsynlig distanse eller fart. Sjekk filen før du tar dem inn.",
+      "replaced_one": "{{count}} økt finnes allerede med annerledes leste verdier; «Ta inn» erstatter den.",
+      "replaced_other": "{{count}} økter finnes allerede med annerledes leste verdier; «Ta inn» erstatter dem.",
       "title": "Dette kjente jeg igjen",
       "source": "Kilde: {{source}} · tidssone {{tz}}",
       "period": "{{n}} økter fra {{from}} til {{to}}",
@@ -2683,6 +2690,8 @@
     },
     "addedNone": "Ingenting nytt: alle øktene fantes fra før.",
     "stored": {
+      "implausible_one": "{{count}} lagret økt har en usannsynlig distanse. Importer den opprinnelige filen på nytt.",
+      "implausible_other": "{{count}} lagrede økter har en usannsynlig distanse. Importer den opprinnelige filen på nytt.",
       "title": "I dataene dine",
       "empty": "Ingenting importert ennå.",
       "period": "{{n}} økter fra {{from}} til {{to}}",

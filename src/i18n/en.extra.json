@@ -2674,6 +2674,13 @@
       "runs": "Runs"
     },
     "preview": {
+      "ambiguous": "«{{sample}}»: the file does not reveal which mark separates the decimals.",
+      "commaDecimal": "Comma is the decimal mark",
+      "dotDecimal": "Dot is the decimal mark",
+      "implausible_one": "{{count}} session with an implausible distance or pace. Please check the file before applying.",
+      "implausible_other": "{{count}} sessions with an implausible distance or pace. Please check the file before applying.",
+      "replaced_one": "{{count}} session is already stored with differently read values; «Apply» replaces it.",
+      "replaced_other": "{{count}} sessions are already stored with differently read values; «Apply» replaces them.",
       "title": "What I found",
       "source": "Source: {{source}} · time zone {{tz}}",
       "period": "{{n}} sessions from {{from}} to {{to}}",
@@ -2683,6 +2690,8 @@
     },
     "addedNone": "Nothing new: all sessions were already there.",
     "stored": {
+      "implausible_one": "{{count}} stored session has an implausible distance. Import the original file again.",
+      "implausible_other": "{{count}} stored sessions have an implausible distance. Import the original file again.",
       "title": "In your data",
       "empty": "Nothing imported yet.",
       "period": "{{n}} sessions from {{from}} to {{to}}",
