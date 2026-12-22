@@ -372,6 +372,7 @@ export interface Consistency {
   longestActiveDayStreak: number
 }
 
+// Zählt Wochen mit mindestens drei Läufen. Das ist NICHT das Wochenziel (Kilometer, derivedWeeklyGoal) und keine Trainingsempfehlung.
 /** Wochen mit mindestens drei Läufen; aktive Tage der zwölf Monate. */
 export function consistency(acts: StoredActivity[], today: string): Consistency {
   const weeks = weeklyVolume(acts, today).filter((w) => w.closed)

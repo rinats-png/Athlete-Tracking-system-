@@ -395,7 +395,6 @@
     "squat10RmKg": "Kniebeuge 10RM",
     "press10RmKg": "Drücken 10RM",
     "hrEndBpm": "Puls am Ende",
-    "hrAfter1min": "Puls nach 1 min",
     "hrAfter60Bpm": "Puls nach 60 s",
     "successfulAttempts": "Gelungene Versuche",
     "posture": "Körperhaltung",
@@ -403,13 +402,15 @@
     "takeOff": "Absprung",
     "punchType": "Schlagart",
     "bodySide": "Körperseite",
-    "pullGrip": "Griff"
+    "pullGrip": "Griff",
+    "turnLeftS": "Zeit, Wende auf dem linken Bein",
+    "turnRightS": "Zeit, Wende auf dem rechten Bein"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Relativkraft",
-    "sinclair_points": "Sinclair-Punkte",
+    "sinclair_points": "Sinclair-Schätzung (Einzelübung, Faktoren 2021–2024)",
     "avg_pace_s_per_500m": "Pace je 500 m",
     "avg_power_w": "Ø Leistung",
     "watts_per_kg": "Watt je kg",
@@ -493,7 +494,20 @@
     "run_taper_projection": "Formprognose im Tapering",
     "lactate_threshold_4mmol": "Laktatschwelle 4 mmol/l",
     "readiness_band": "Bereitschaft gegen das eigene Band",
-    "e1rm_block_compare": "e1RM-Blockvergleich"
+    "e1rm_block_compare": "e1RM-Blockvergleich",
+    "reps": "Wiederholungen",
+    "durationSeconds": "Zeit",
+    "peakForceN": "Spitzenkraft",
+    "reboundHeightCm": "Sprunghöhe",
+    "hopDistanceCm": "Sprungweite, schwächere Seite (cm)",
+    "limbSymmetryIndex": "Schwächere Seite in % der stärkeren",
+    "meanSprintTimeS": "Mittlere Sprintzeit (s)",
+    "rsaDecrementPercent": "Leistungsabfall über die Sprints (%)",
+    "total5RmKg": "Summe der drei 5RM (kg)",
+    "hrDropBpm": "Pulsabfall (bpm)",
+    "total3RmKg": "Summe der drei 3RM (kg)",
+    "total10RmKg": "Summe der drei 10RM (kg)",
+    "slowerSideTimeS": "Zeit, langsamere Seite (s)"
   },
   "categoriesShort": {
     "endurance": "Ausdauer",
@@ -515,7 +529,8 @@
     "deviceRequired": "Bei diesem Test hängt das Ergebnis am Messgerät. Trage ein, womit gemessen wurde — sonst ist der Wert später nicht vergleichbar.",
     "notANumber": "Keine eindeutige Zahl – z. B. {{example}}",
     "date": "Bitte ein gültiges Datum eintragen",
-    "choice": "Bitte eine der Möglichkeiten wählen"
+    "choice": "Bitte eine der Möglichkeiten wählen",
+    "flightPerJump": "Mehr als 1 s Flugzeit je Sprung ist nicht möglich. Bitte Sprungzahl und Flugzeit prüfen."
   },
   "attempts": {
     "title": "Versuche",
@@ -540,7 +555,8 @@
       "line_missed": "Ungültig: Linie verfehlt",
       "equipment": "Ungültig: Gerät",
       "other": "Ungültig: anderer Grund"
-    }
+    },
+    "hintSides": "Jede Zeile ist ein Versuch je Seite (Versuch 1, 2, 3). Gewertet wird je Seite der Bestwert oder der Mittelwert, alle Versuche bleiben erhalten. Ist nur eine Seite ungültig, ihr Feld leer lassen."
   },
   "quality": {
     "status": {
@@ -615,14 +631,14 @@
   },
   "emphasis": {
     "title": "Schwerpunkt",
-    "volume": "{{minSessions}}–{{maxSessions}} Einheiten pro Woche, Wiederholungsmessung nach {{minWeeks}}–{{maxWeeks}} Wochen",
+    "volume": "KYDON-Regel, nicht wissenschaftlich geprüft: Wiederholungsmessung nach {{minWeeks}}–{{maxWeeks}} Wochen.",
     "verifyWith": "Nachprüfen mit: {{tests}}",
     "confidence": {
-      "high": "Gut belegt",
-      "medium": "Eingeschränkt belegt",
-      "low": "Schwach belegt"
+      "high": "Achse mindestens dreimal gemessen",
+      "medium": "Achse zweimal gemessen",
+      "low": "Achse höchstens einmal gemessen"
     },
-    "disclaimer": "Performance-Empfehlung, keine medizinische oder trainingsplanerische Beratung. Benannt sind die Qualitäten der Achse und ein Umfang als Bandbreite — keine Übungen, Sätze oder Wiederholungen. Die Zeitfenster sind eine Voreinstellung dieser App und keine Vorgabe aus der Literatur.",
+    "disclaimer": "Performance-Empfehlung, keine medizinische oder trainingsplanerische Beratung. Benannt sind nur die Qualitäten der Achse, kein Umfang, keine Übungen, Sätze oder Wiederholungen.",
     "focus": {
       "explosiveStrength": "Explosivkraft",
       "jumpTechnique": "Sprungtechnik",
@@ -733,7 +749,7 @@
     "axisNoRatingShort": "keine Referenz",
     "axisUnmeasured": "noch nicht gemessen",
     "strengths": "Deine Stärken",
-    "noStrengths": "Für Stärken braucht es mindestens drei belegte Achsen.",
+    "noStrengths": "Für Stärken braucht es mindestens drei Achsen mit Messwerten.",
     "potential": "Grösstes Potenzial",
     "potentialBody": "Die bisherige Diagnostik zeigt hier das grösste Verbesserungspotenzial.",
     "potentialUnmeasured": "Hier fehlt noch jede Messung — die grösste Lücke im Profil.",
@@ -833,7 +849,8 @@
     "setMain": "Als Hauptsportart",
     "isMain": "Hauptsportart",
     "isAdditional": "Weitere Sportart",
-    "profileTitle": "Performance-Profil {{sport}}"
+    "profileTitle": "Performance-Profil {{sport}}",
+    "rationaleNote": "Einschätzung von KYDON, nicht wissenschaftlich geprüft."
   },
   "testCard": {
     "lastValue": "Letztes Ergebnis",
@@ -1077,6 +1094,7 @@
     "noDiscipline": "Ohne gewählte Disziplin gibt es keine Anforderung, gegen die sich das Profil lesen liesse. Wähle sie im Profil.",
     "tooFew": "Sobald eine Achse deiner Disziplin belegt ist, steht hier, wo die Zeit hingehört.",
     "unmeasured": "Noch nicht gemessen — die grösste Unbekannte, kein Befund:",
+    "pending": "Dafür hat KYDON noch keinen Messwert:",
     "unweighted": "Kennzahlachsen ohne Anforderungshöhe, deshalb nicht eingereiht:",
     "where": "Die App sagt, wo die Zeit hingehört. Was dort zu tun ist, entscheidest du — mit deinem Trainer.",
     "all": "Ganze Rangfolge",
@@ -1250,6 +1268,8 @@
       "repeatSet": "Satz wiederholen",
       "newSet": "Leerer Satz",
       "e1rmUnsure": "(über 10 Wdh + RIR unsicher, kein Bestwert)",
+      "rirOver5": "Mehr als 5 in Reserve: keine e1RM-Schätzung",
+      "noReserve": "Reserve nicht angegeben, gerechnet bis zur Grenze",
       "duration": "Dauer",
       "rpe": "Anstrengung (RPE 1–10)",
       "toDiary": "Fliesst als Einheit mit {{load}} AU ins Tagebuch dieses Tages.",

@@ -105,6 +105,8 @@ export interface AttemptContext {
   /** Feldschlüssel, nach dem sortiert wird (der Leistungswert des Tests). */
   key: string
   direction: 'higher_is_better' | 'lower_is_better'
+  /** Zweite Seite bei Tests je Bein: jede Zeile trägt beide, gewertet wird je Seite für sich. */
+  other?: string
 }
 
 /**
@@ -121,6 +123,14 @@ export function aggregateAttempts(
   selection: AttemptSelection,
   context: AttemptContext,
 ): Record<string, number> | null {
+  if (context.other) {
+    const merged: Record<string, number> = {}
+    for (const key of [context.key, context.other]) {
+      const side = attempts.flatMap((a) => (Number.isFinite(a[key]) ? [{ [key]: a[key] }] : []))
+      Object.assign(merged, aggregateAttempts(side, selection, { key, direction: context.direction }))
+    }
+    return Object.keys(merged).length > 0 ? merged : null
+  }
   const usable = attempts.filter((a) => Number.isFinite(a[context.key]))
   if (usable.length === 0) return null
 
@@ -172,6 +182,12 @@ const RESULT_OVER_SEVERAL_ATTEMPTS = new Set([
   'opener_simulation',
 ])
 
+/** Tests mit einem Versuch je Seite und Zeile. */
+const SIDES: Record<string, [string, string]> = {
+  single_leg_hop: ['hopLeftCm', 'hopRightCm'],
+  agility_505: ['turnLeftS', 'turnRightS'],
+}
+
 /**
  * Welches Feld trägt EIN Versuch — und gibt es überhaupt eines?
  *
@@ -183,6 +199,8 @@ const RESULT_OVER_SEVERAL_ATTEMPTS = new Set([
 export function attemptContextFor(testSlug: string): AttemptContext | null {
   const test = getTest(testSlug)
   if (!test || RESULT_OVER_SEVERAL_ATTEMPTS.has(testSlug)) return null
+  const sides = SIDES[testSlug]
+  if (sides) return { key: sides[0], other: sides[1], direction: test.direction }
   const key = LOAD_FIELD_OF[test.primaryMetric] ?? test.primaryMetric
   if (!test.fields.some((f) => f.key === key)) return null
   // Jedes weitere Pflichtfeld wäre ein zweiter Messwert je Versuch.

@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { DEFAULT_RETEST_DAYS, nextTests } from '../src/domain/nextTest'
 import type { StoredResult } from '../src/lib/store/localStore'
+import { withReference } from './referenceFixture'
 
 const asOf = new Date('2026-06-01T12:00:00.000Z')
 const daysAgo = (days: number) => new Date(asOf.getTime() - days * 86_400_000).toISOString()
@@ -97,4 +98,17 @@ test.describe('Nächster Test', () => {
     expect(list[0].reasons.length).toBeGreaterThan(0)
     expect(list[0].score).toBeGreaterThanOrEqual(list[list.length - 1].score)
   })
+})
+
+test('10 km: eine Achse ohne Messwert verdrängt die gemessene Ausdauer nicht', () => {
+  // «Laufökonomie» speichert kein Test (Vorschlag 19). Die Ausdauer braucht einen Vergleichswert, sonst hat sie kein Perzentil.
+  withReference(
+    { testSlug: 'cooper_12min', metricKey: 'vo2max_ml_kg_min', method: 'percentiles', values: [40, 50, 60], percentileAnchors: [25, 50, 90], disciplineIds: ['run_10k_discipline'] },
+    () => {
+      const cooper = { ...result('cooper_12min', daysAgo(100), { distanceM: 2800 }), metrics: { vo2max_ml_kg_min: 45 } }
+      const list = nextTests({ ...base, disciplineId: 'run_10k_discipline', results: [cooper] }, asOf)
+      expect(list.filter((s) => s.weakAxisId === 'run_economy')).toEqual([])
+      expect(list.find((s) => s.slug === 'threshold_run_30min')).toMatchObject({ weakAxisId: 'endurance' })
+    },
+  )
 })

@@ -395,7 +395,6 @@
     "squat10RmKg": "Squat 10RM",
     "press10RmKg": "Press 10RM",
     "hrEndBpm": "Hartslag aan het einde",
-    "hrAfter1min": "Hartslag na 1 min",
     "hrAfter60Bpm": "Hartslag na 60 s",
     "successfulAttempts": "Geslaagde pogingen",
     "posture": "Lichaamshouding",
@@ -403,13 +402,15 @@
     "takeOff": "Afzet",
     "punchType": "Stoottype",
     "bodySide": "Lichaamszijde",
-    "pullGrip": "Greep"
+    "pullGrip": "Greep",
+    "turnLeftS": "Tijd, draai op het linkerbeen",
+    "turnRightS": "Tijd, draai op het rechterbeen"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Relatieve kracht",
-    "sinclair_points": "Sinclair-punten",
+    "sinclair_points": "Sinclair-schatting (één oefening, factoren 2021–2024)",
     "avg_pace_s_per_500m": "Tempo per 500 m",
     "avg_power_w": "Gem. vermogen",
     "watts_per_kg": "Watt per kg",
@@ -493,7 +494,20 @@
     "run_taper_projection": "Vormprognose bij tapering",
     "lactate_threshold_4mmol": "Lactaatdrempel 4 mmol/l",
     "readiness_band": "Paraatheid ten opzichte van je eigen bandbreedte",
-    "e1rm_block_compare": "e1RM-blokvergelijking"
+    "e1rm_block_compare": "e1RM-blokvergelijking",
+    "reps": "Herhalingen",
+    "durationSeconds": "Tijd",
+    "peakForceN": "Piekkracht",
+    "reboundHeightCm": "Spronghoogte",
+    "hopDistanceCm": "Sprongafstand, zwakkere kant (cm)",
+    "limbSymmetryIndex": "Zwakkere kant in % van de sterkere",
+    "meanSprintTimeS": "Gemiddelde sprinttijd (s)",
+    "rsaDecrementPercent": "Prestatieverlies over de sprints (%)",
+    "total5RmKg": "Som van de drie 5RM (kg)",
+    "hrDropBpm": "Hartslagdaling (bpm)",
+    "total3RmKg": "Som van de drie 3RM (kg)",
+    "total10RmKg": "Som van de drie 10RM (kg)",
+    "slowerSideTimeS": "Tijd, langzamere kant (s)"
   },
   "categoriesShort": {
     "endurance": "Uithouding",
@@ -515,7 +529,8 @@
     "deviceRequired": "Bij deze test hangt het resultaat af van het apparaat. Leg vast wat is gebruikt — anders is de waarde later niet vergelijkbaar.",
     "notANumber": "Geen eenduidig getal – bijv. {{example}}",
     "date": "Vul een geldige datum in",
-    "choice": "Kies een van de mogelijkheden"
+    "choice": "Kies een van de mogelijkheden",
+    "flightPerJump": "Meer dan 1 s vluchttijd per sprong kan niet. Controleer het aantal sprongen en de vluchttijd."
   },
   "attempts": {
     "title": "Pogingen",
@@ -540,7 +555,8 @@
       "line_missed": "Ongeldig: lijn gemist",
       "equipment": "Ongeldig: materiaal",
       "other": "Ongeldig: andere reden"
-    }
+    },
+    "hintSides": "Elke rij is één poging per kant (poging 1, 2, 3). Per kant telt de beste of het gemiddelde; alle pogingen blijven bewaard. Is maar één kant ongeldig, laat dat veld dan leeg."
   },
   "quality": {
     "status": {
@@ -615,14 +631,14 @@
   },
   "emphasis": {
     "title": "Accent",
-    "volume": "{{minSessions}}–{{maxSessions}} sessies per week, hertest na {{minWeeks}}–{{maxWeeks}} weken",
+    "volume": "KYDON-regel, niet wetenschappelijk getoetst: opnieuw meten na {{minWeeks}}–{{maxWeeks}} weken.",
     "verifyWith": "Controleren met: {{tests}}",
     "confidence": {
-      "high": "Goed onderbouwd",
-      "medium": "Deels onderbouwd",
-      "low": "Zwak onderbouwd"
+      "high": "As minstens drie keer gemeten",
+      "medium": "As twee keer gemeten",
+      "low": "As hooguit één keer gemeten"
     },
-    "disclaimer": "Een prestatieaanbeveling, geen medisch advies en geen trainingsschema. Benoemd worden de kwaliteiten van de as en een omvang als bandbreedte — geen oefeningen, sets of herhalingen. De tijdvensters zijn een standaardwaarde van deze app, geen voorschrift uit de literatuur.",
+    "disclaimer": "Een prestatieaanbeveling, geen medisch advies en geen trainingsschema. Alleen de kwaliteiten van de as worden benoemd, geen omvang, oefeningen, sets of herhalingen.",
     "focus": {
       "explosiveStrength": "Explosieve kracht",
       "jumpTechnique": "Sprongtechniek",
@@ -833,7 +849,8 @@
     "setMain": "Tot hoofdsport maken",
     "isMain": "Hoofdsport",
     "isAdditional": "Verdere sport",
-    "profileTitle": "Prestatieprofiel {{sport}}"
+    "profileTitle": "Prestatieprofiel {{sport}}",
+    "rationaleNote": "Inschatting van KYDON, niet wetenschappelijk getoetst."
   },
   "testCard": {
     "lastValue": "Laatste resultaat",
@@ -1077,6 +1094,7 @@
     "noDiscipline": "Zonder gekozen discipline is er geen eis om het profiel tegen af te lezen. Kies er een in je profiel.",
     "tooFew": "Zodra één as van je discipline is gedekt, toont dit waar de tijd thuishoort.",
     "unmeasured": "Nog niet gemeten — de grootste onbekende, geen bevinding:",
+    "pending": "Hiervoor heeft KYDON nog geen meetwaarde:",
     "unweighted": "Metrische assen zonder eisniveau, dus niet gerangschikt:",
     "where": "De app zegt waar de tijd thuishoort. Wat je daar doet, is jouw beslissing — met je trainer.",
     "all": "Volledige rangschikking",
@@ -1250,6 +1268,8 @@
       "repeatSet": "Set herhalen",
       "newSet": "Lege set",
       "e1rmUnsure": "(onzeker boven 10 herh. + RIR, geen record)",
+      "rirOver5": "Meer dan 5 in reserve: geen e1RM-schatting",
+      "noReserve": "Reserve niet opgegeven, gerekend tot de grens",
       "duration": "Duur",
       "rpe": "Inspanning (RPE 1–10)",
       "toDiary": "Gaat in het dagboek van die dag als sessie met {{load}} AU.",

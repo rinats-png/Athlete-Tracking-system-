@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/Button'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { coreSlugs, disciplineById } from '@/data/sportProfiles'
 import { FORMULA_REGISTRY } from '@/domain/formulaRegistry'
+import { isMetricShown } from '@/domain/retiredMetrics'
 import { resultsForAssessment, coveredDimensions, missingDimensions } from '@/domain/assessment'
 import { baselineComparisons, confidenceScore, testTrend } from '@/domain/analytics'
 import { buildInsights } from '@/domain/insights'
@@ -86,7 +87,7 @@ export function ReportScreen() {
   const coverage = useMemo(() => coverageByDimension(data.results), [data.results])
   const usedFormulas = useMemo(() => {
     const keys = new Set(results.flatMap((r) => Object.keys(r.metrics ?? {})))
-    return FORMULA_REGISTRY.filter((f) => keys.has(f.metricKey))
+    return FORMULA_REGISTRY.filter((f) => keys.has(f.metricKey) && isMetricShown(f.metricKey))
   }, [results])
 
   /**
@@ -463,8 +464,8 @@ export function ReportScreen() {
                 <strong className="font-semibold">{t(`dimensions.${finding.dimension}`)}</strong>{' '}
                 {t('insights.limiterGap', { gap: Math.abs(finding.gapToMean) })} —{' '}
                 <span className="text-ink-secondary">
-                  {t('insights.basedOn', { count: finding.measurements })},{' '}
-                  {t(`insights.evidence.${finding.evidence}`)}
+                  {t('insights.basedOn', { count: finding.measurements })}
+                  {finding.evidence === 'weak' && `, ${t('insights.evidence.weak')}`}
                 </span>
               </li>
             ))}
@@ -473,8 +474,8 @@ export function ReportScreen() {
                 <strong className="font-semibold">{t(`dimensions.${finding.dimension}`)}</strong>{' '}
                 {t('insights.strengthGap', { gap: Math.abs(finding.gapToMean) })} —{' '}
                 <span className="text-ink-secondary">
-                  {t('insights.basedOn', { count: finding.measurements })},{' '}
-                  {t(`insights.evidence.${finding.evidence}`)}
+                  {t('insights.basedOn', { count: finding.measurements })}
+                  {finding.evidence === 'weak' && `, ${t('insights.evidence.weak')}`}
                 </span>
               </li>
             ))}
@@ -563,16 +564,12 @@ export function ReportScreen() {
                   <span className="block text-ink-secondary">
                     {recommendation.emphasis.focusKeys.map((key) => t(key)).join(' · ')} ·{' '}
                     {t('emphasis.volume', {
-                      minSessions: recommendation.emphasis.sessionsPerWeek[0],
-                      maxSessions: recommendation.emphasis.sessionsPerWeek[1],
                       minWeeks: recommendation.emphasis.weeksToRetest[0],
                       maxWeeks: recommendation.emphasis.weeksToRetest[1],
                     })}
                   </span>
                 )}
-                <span className="block text-ink-muted">
-                  {t(`insights.evidence.${recommendation.evidence}`)}
-                </span>
+                {recommendation.evidence === 'weak' && <span className="block text-ink-muted">{t('insights.evidence.weak')}</span>}
               </li>
             ))}
           </ol>

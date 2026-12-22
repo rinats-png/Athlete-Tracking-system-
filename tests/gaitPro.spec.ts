@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
-import { analyzeGait, gaitReport, GAIT_ANALYSIS_VERSION, type GaitErrorBand } from '../src/domain/gait'
+import { readFileSync } from 'node:fs'
+import { analyzeGait, gaitEntry, gaitReport, GAIT_ANALYSIS_VERSION, type GaitErrorBand } from '../src/domain/gait'
 import { analyzeFrontal } from '../src/domain/gaitFrontal'
 import { gaitKinematics, interiorAngle, jointFlexion, kinematicsInput, periodicRange, pooledPeriodicRange, segmentAngle, stepTiming, uprightAngle } from '../src/domain/gaitKinematics'
 import { compareProfiles, compareSections, FRONTAL_PERSPECTIVE_SHARE, gaitProfile, gateMetric, meanBand, METRIC_REQUIREMENTS, MIN_CYCLES, PRO_ORDER, shownCurves, type GaitProfile } from '../src/domain/gaitProfile'
@@ -38,6 +39,12 @@ const tightBand = (fps: number, extra: Partial<GaitErrorBand> = {}): GaitErrorBa
   ...extra,
 })
 
+/** Kein Band: kein Rauschwert, keine Schranke, kein Durchlauf. */
+const expectNoBand = (b: GaitErrorBand) => {
+  for (const x of [b.noisePx, b.cadence95, b.strikeStep95, b.strikeMean95, b.contactMean95Ms]) expect(x).toBeNaN()
+  expect([b.found, b.expected]).toEqual([0, 0])
+}
+
 test.describe('Laufanalyse R11.9: offene Befunde', () => {
   test('O2: fehlen Bilder, gilt die wirksame Bildrate — Kontaktzeit bei 120 B/s mit der Hälfte verloren nicht gezeigt', () => {
     const { e } = side(120, { dropShare: 0.5 })
@@ -61,7 +68,7 @@ test.describe('Laufanalyse R11.9: offene Befunde', () => {
     expect(Number.isFinite(hard.cadence95)).toBe(true)
     // unsinnige Angaben werden begrenzt, nicht übernommen
     const clipped = await errorBandForVideo(60, 0.01, { probeRuns: 1, runs: 1, seed: 5, conditions: { dropShare: 5, jitter: -1 } })
-    expect(clipped.conditions).toEqual({ dropShare: 0.6, jitter: 0, lowVisShare: 0 })
+    expect(clipped.conditions).toEqual({ dropShare: 0.5, jitter: 0, lowVisShare: 0 })
   })
 
   test('O3: vorzeitig beendetes Lesen wird gemeldet', () => {
@@ -78,7 +85,89 @@ test.describe('Laufanalyse R11.9: offene Befunde', () => {
   })
 
   test('Fassung der Auswertung ist erhöht', () => {
-    expect(GAIT_ANALYSIS_VERSION).toBe('1.1.0')
+    expect(GAIT_ANALYSIS_VERSION).toBe('1.2.1')
+  })
+})
+
+test.describe('Laufanalyse: außerhalb des nachgebildeten Bereichs kein Band (Schwellen nr 48)', () => {
+  test('sehr unruhiges Video: was gezeigt wird, enthält den echten Fehler — sonst kein Wert', async () => {
+    // Künstlicher Läufer mit 75 px Rauschen: weit über den 25 px, die das Band nachbildet
+    const d = syntheticRunner({ frameRate: 60, noisePx: 75, seed: 5 })
+    const e = analyzeGait(d.t, d.frames)
+    if (!e.ok) throw new Error(e.reason)
+    const band = await errorBandForVideo(e.frameRate, e.noiseFootPx / e.legLengthPx, { runs: 8, kinematics: true })
+    const r = gaitReport(e, band, { speedMs: 3.4 })
+    if (r.cadence.shown) expect(Math.abs(r.cadence.value - d.truth.stepsPerMin)).toBeLessThanOrEqual(r.cadence.band)
+    expect(r.cadence).toEqual({ shown: false, reason: 'no_band' })
+    expect(r.stepLength).toEqual({ shown: false, reason: 'no_band' })
+    expect(r.footStrike.shown).toBe(false)
+    expect(r.contactTime.shown).toBe(false)
+    expectNoBand(band)
+    expect(Object.values(band.kin!).every(Number.isNaN)).toBe(true)
+    expect(Object.values(band.section95!).every(Number.isNaN)).toBe(true)
+    for (const x of [band.stepAsym95, band.stepSd95Ms, band.toeOff95Pct]) expect(x).toBeNaN()
+    const k = gaitKinematics(d.t, d.frames, kinematicsInput(e))
+    const p = gaitProfile({ view: 'side', fps: e.effectiveFrameRate, seekTiming: false, speedMs: 3.4, side: { analysis: e, report: r, band, kin: k } })
+    for (const m of PRO_ORDER) expect(p.metrics[m].shown, m).toBe(false)
+    expect(p.sections).toEqual([])
+    const g = gaitEntry(r, { id: 'x', now: '2026-12-22T10:00:00.000Z', speedKmh: 12 }).gait
+    expect([g.cadence, g.contactTimeMs, g.footStrike, g.stepLengthM]).toEqual([null, null, null, null])
+  })
+
+  test('ohne Rauschwert, mit zu großem Rauschen oder zu vielen Störungen: kein Band (Seite und vorn)', async () => {
+    const opts = { probeRuns: 1, runs: 1, seed: 5 }
+    for (const noise of [NaN, 0.3]) {
+      expectNoBand(await errorBandForVideo(60, noise, opts))
+      const f = await errorBandFrontal(60, noise, opts)
+      expect([f.noisePx, f.cadence95, f.stepAsym95, f.stepSd95Ms, f.pelvic95].every(Number.isNaN)).toBe(true)
+      expect(f.found).toBe(0)
+    }
+    for (const conditions of [{ dropShare: 0.51 }, { lowVisShare: 0.61 }, { jitter: 0.46 }]) {
+      expectNoBand(await errorBandForVideo(60, 0.01, { ...opts, conditions }))
+      expect((await errorBandFrontal(60, 0.004, { ...opts, conditions })).cadence95).toBeNaN()
+    }
+    // an der Grenze selbst wird noch gerechnet
+    const edge = await errorBandForVideo(60, 0.01, { ...opts, conditions: { dropShare: 0.5, lowVisShare: 0.6, jitter: 0.45 } })
+    expect(Number.isFinite(edge.noisePx)).toBe(true)
+  })
+})
+
+test.describe('Laufanalyse: schräge Kamera von vorn (Schwellen nr 47)', () => {
+  const frontal = () => {
+    const d = syntheticRunner({ frameRate: 60, noisePx: 3, seed: 7, yaw: -90, treadmill: true, pelvicDrop: 4 })
+    const f = analyzeFrontal(d.t, d.frames)
+    if (!f.ok) throw new Error(f.reason)
+    const band = { frameRate: 60, noisePx: 1, runs: 0, found: 0, cadence95: 0.7, stepAsym95: 3, stepSd95Ms: 20, pelvic95: 0.7, conditions: { dropShare: 0, jitter: 0, lowVisShare: 0 } }
+    return { view: 'front' as const, fps: f.effectiveFrameRate, seekTiming: false, frontal: { analysis: f, band } }
+  }
+
+  test('Anteil für die Vergrößerung: 0,9/0,65 − 1 (breite Schultern), nicht nur 19 %', () => {
+    expect(FRONTAL_PERSPECTIVE_SHARE).toBeCloseTo(0.9 / 0.65 - 1, 12)
+  })
+
+  test('selbst gewählt «von vorn», aber Schultern unter 0,65 Rumpflängen: kein Beckenwert', () => {
+    const low = gaitProfile({ ...frontal(), hipRatio: 0.4, shoulderRatio: 0.64 }).metrics.pelvicObliquity
+    expect(low).toEqual({ shown: false, reason: 'view', unit: 'deg' })
+    for (const shoulderRatio of [0.65, 0.8, NaN, undefined]) {
+      expect(gaitProfile({ ...frontal(), hipRatio: 0.4, shoulderRatio }).metrics.pelvicObliquity.shown, String(shoulderRatio)).toBe(true)
+    }
+  })
+
+  test('der Bildschirm gibt das Schulterverhältnis mit', () => {
+    const src = readFileSync('src/features/motion/RunAnalysisScreen.tsx', 'utf8')
+    const calls = src.split('\n').filter((l) => l.includes('gaitProfile({'))
+    expect(calls).toHaveLength(2)
+    for (const l of calls) expect(l).toContain('shoulderRatio: ev.detected.shoulderRatio')
+  })
+
+  test('der Text nennt die eigene Regel mit 39 % in allen 8 Sprachen', () => {
+    for (const lang of ['de', 'en', 'es', 'fr', 'nl', 'sv', 'da', 'nb']) {
+      const sub = JSON.parse(readFileSync(`src/i18n/${lang}.extra.json`, 'utf8')).gait.pelvic.sub as string
+      expect(sub, lang).toContain('KYDON')
+      expect(sub, lang).toContain('39 %')
+      expect(sub, lang).not.toContain('19 %')
+      expect(sub, lang).toContain('{{n}}')
+    }
   })
 })
 
@@ -132,6 +221,67 @@ test.describe('Laufanalyse: Zeitbasis', () => {
   test('Bildzahl laut Datei zählt, auch wenn die Abstände gleichmäßig sind', () => {
     const t = Array.from({ length: 200 }, (_, i) => i / 30)
     expect(gaitTimebase({ t, timing: 'frame', containerFrames: 240 })!.missingFrames).toBe(40)
+  })
+
+  test('fehlende Bilder: der Anteil stimmt auch, wenn mehr als die Hälfte fehlt', () => {
+    for (const fps of [30, 60, 120])
+      for (const drop of [0, 0.1, 0.3, 0.45, 0.55, 0.6, 0.7, 0.8]) {
+        const r = rng(100 * drop + fps)
+        const t = Array.from({ length: 1200 }, (_, i) => i / fps).filter(() => r.uniform() >= drop)
+        const tb = gaitTimebase({ t, timing: 'frame' })!
+        // Wahrheit: was zwischen erstem und letztem gelesenen Bild fehlt
+        const all = Math.round((t[t.length - 1] - t[0]) * fps) + 1
+        expect(tb.missingShare, `${fps} B/s, ${drop}`).toBeCloseTo(1 - t.length / all, 2)
+        expect(tb.nominalFps, `${fps} B/s, ${drop}`).toBeCloseTo(fps, 3)
+        expect(tb.variable, `${fps} B/s, ${drop}`).toBe(false)
+      }
+  })
+
+  test('schwankende Bildrate ist kein Bildausfall', () => {
+    for (const spread of [0.05, 0.2, 0.3]) {
+      const r = rng(5)
+      let x = 0
+      const t = Array.from({ length: 400 }, () => (x += (1 / 30) * (1 + r.uniform(-spread, spread))))
+      const tb = gaitTimebase({ t, timing: 'frame' })!
+      expect(tb.missingShare, `${spread}`).toBeLessThan(0.01)
+      expect(tb.nominalFps, `${spread}`).toBeGreaterThan(28)
+      expect(tb.nominalFps, `${spread}`).toBeLessThan(33)
+    }
+  })
+
+  test('abschnittsweise wechselnde Bildrate ist kein Bildausfall', () => {
+    for (const [slow, fast] of [[30, 60], [60, 120], [25, 50], [30, 120]])
+      for (const share of [0.05, 0.1, 0.15, 0.2, 0.3])
+        for (const blocks of [1, 4]) {
+          // Bekannte Grenze: sind die schnellen Abstände in der Mehrheit, hält der Median die langsamen für Lücken
+          if (share * fast >= 0.45 * (share * fast + (1 - share) * slow)) continue
+          // Zeitanteil `share` mit hoher Rate, in `blocks` Abschnitten; kein Bild fehlt
+          const t = [0]
+          while (t[t.length - 1] < 8) {
+            const x = t[t.length - 1]
+            const phase = ((x * blocks) / 8) % 1
+            t.push(x + 1 / (phase >= 0.4 && phase < 0.4 + share ? fast : slow))
+          }
+          const name = `${slow}/${fast}, ${share}, ${blocks}`
+          expect(gaitTimebase({ t, timing: 'frame' })!.missingShare, name).toBeLessThan(0.02)
+          expect(gaitTimebase({ t, timing: 'frame', containerFrames: t.length })!.missingShare, name).toBeLessThan(0.02)
+        }
+  })
+
+  test('verliert schon die Aufnahme Bilder, bleibt der Ausfall trotz vollständiger Bildzahl der Datei sichtbar', () => {
+    const r = rng(11)
+    const t = Array.from({ length: 1200 }, (_, i) => i / 60).filter(() => r.uniform() >= 0.6)
+    expect(gaitTimebase({ t, timing: 'frame', containerFrames: t.length })!.missingShare).toBeGreaterThan(0.55)
+  })
+
+  test('über die Hälfte fehlt, Zeitstempel auf 1 ms gerundet: der Anteil stimmt', () => {
+    for (const fps of [60, 120])
+      for (const drop of [0.6, 0.7]) {
+        const r = rng(100 * drop + fps)
+        const t = Array.from({ length: 1200 }, (_, i) => Math.round((1000 * i) / fps) / 1000).filter(() => r.uniform() >= drop)
+        const all = Math.round((t[t.length - 1] - t[0]) * fps) + 1
+        expect(gaitTimebase({ t, timing: 'frame' })!.missingShare, `${fps} B/s, ${drop}`).toBeCloseTo(1 - t.length / all, 1)
+      }
   })
 
   test('schwankende Abstände heißen variabel', () => {

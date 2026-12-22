@@ -53,6 +53,8 @@ export interface RadarAxis {
   /** 0–100. Bedeutung hängt vom Modus ab: % der Bestleistung oder Perzentil. */
   score: number | null
   testCount: number
+  /** Messungen (Ergebnisse) im Zeitfenster; `testCount` zählt verschiedene Tests. */
+  measurementCount?: number
   latestPerformedAt: string | null
   hasData: boolean
   /** Grundlage des Werts im Populationsmodus; null oder leer ohne Perzentil. */

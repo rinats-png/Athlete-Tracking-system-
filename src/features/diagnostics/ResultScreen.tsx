@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { isMetricShown } from '@/domain/retiredMetrics'
 import { statedMethod } from '@/domain/protocolMatch'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -18,6 +19,7 @@ import { ratingContextOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
 import { rateResult } from '@/domain/rating'
+import { SideBlock } from '@/features/diagnostics/SideBlock'
 import { GroupStandingPanel } from './MeaningPanel'
 import { ResultViews } from './ResultViews'
 import { gapKey, nextStep, paceFigure, reclassification } from '@/domain/meaning'
@@ -181,10 +183,10 @@ export function ResultScreen() {
                 {t(`metrics.${rating.metricKey}`)}: <span className="readout">{formatNumber(value(rating.metricKey)!, locale, 1)}</span>
               </p>
             )}
-            {test.derivedMetrics.some((key) => result.metrics[key] != null) && (
+            {test.derivedMetrics.some((key) => isMetricShown(key) && result.metrics[key] != null) && (
               <dl className="mt-3 grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1 border-t border-line pt-3 text-[13px]">
                 {test.derivedMetrics
-                  .filter((key) => result.metrics[key] != null)
+                  .filter((key) => isMetricShown(key) && result.metrics[key] != null)
                   .map((key) => (
                     <div key={key} className="contents">
                       <dt className="text-ink-muted">
@@ -203,6 +205,7 @@ export function ResultScreen() {
                   ))}
               </dl>
             )}
+            <SideBlock results={data.results} result={result} />
             {result.notes && <p className="mt-3 text-[13px] text-ink-secondary">{t('result.note')}: {result.notes}</p>}
             {!isOutdatedProtocol(result) && <ProtocolLine result={result} documented={protocolSpecFor(result.testSlug) != null} />}
             <ContextLine context={result.context} />
@@ -253,7 +256,7 @@ export function ResultScreen() {
             </div>
           </Disclosure>
           {/* Auch ohne passende Gruppe (etwa ohne Alter) bleibt die Kennzahl erklärt. */}
-          <MetricMeaning metricKey={rating.metricKey ?? test.derivedMetrics.find((key) => result.metrics[key] != null) ?? test.primaryMetric} />
+          <MetricMeaning metricKey={rating.metricKey ?? test.derivedMetrics.find((key) => isMetricShown(key) && result.metrics[key] != null) ?? test.primaryMetric} />
         </Panel>
 
         <Panel className="lg:col-span-2">

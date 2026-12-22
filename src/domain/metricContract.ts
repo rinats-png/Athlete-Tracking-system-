@@ -57,10 +57,7 @@ export interface DerivedMetric<T = number> {
   computedAt: string
 }
 
-/**
- * Stufen der Konfidenz. Die Grenzen sind eine Festlegung dieser App und
- * gelten für alle Kennzahlen gleich — damit «mittel» überall dasselbe heisst.
- */
+/** Eigene Setzung. Anteil der Zielmenge mal Vollständigkeit: nur Datenmenge, keine Aussage zur Richtigkeit. */
 export function confidenceLabel(confidence: number | null): ConfidenceLabel | null {
   if (confidence == null || !Number.isFinite(confidence)) return null
   if (confidence >= 0.7) return 'HIGH'
@@ -171,4 +168,5 @@ export function buildMetric<T = number>(
 // 2026.12.1 (R11.4): Shuttle-Run nach Léger 1988 (Geschwindigkeit, Alter ab
 // 18 fest, ohne Alter kein Wert), Cooper unter 505 m kein Wert, Sinclair nur
 // für Tests, die ihn ausweisen.
-export const DERIVE_VERSION = '2026.12.1'
+// 2026.12.2: Sinclair wird nicht mehr berechnet (retiredMetrics.ts).
+export const DERIVE_VERSION = '2026.12.2'

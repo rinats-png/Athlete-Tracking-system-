@@ -534,7 +534,8 @@ export function firstNumber(text: string | null | undefined): number | null {
 export function plannedDose(text: string | null | undefined): { reps: number | null; durationS: number | null; distanceM: number | null } {
   const n = firstNumber(text)
   const none = { reps: null, durationS: null, distanceM: null }
-  if (n == null || !text) return none
+  // «AMRAP−2»: so viele wie möglich minus zwei. Die 2 ist keine Wiederholungszahl.
+  if (n == null || !text || /amrap/i.test(text)) return none
   if (/\d\s*min\b/i.test(text)) return { ...none, durationS: n * 60 }
   if (/\d\s*(s|sek|sec)\b/i.test(text)) return { ...none, durationS: n }
   if (/\d\s*m\b/i.test(text)) return { ...none, distanceM: n }

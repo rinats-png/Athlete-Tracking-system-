@@ -815,7 +815,6 @@ test.describe('Trend und Analyse', () => {
   })
 
   test('A-24b Viele Wiederholungen eines Wiederholungstests sind kein geschätztes 1RM (M-A04)', () => {
-    test.fail(true, 'Mangel M-A04: jeder Test mit über 10 Wdh. gilt als «1RM geschätzt» und als zweifelhaft')
     // 25 Klimmzüge, 60 Burpees: die Wiederholungen SIND das Messergebnis
     for (const [slug, reps] of [['pull_up_max_reps', 25], ['burpee_test_3min', 60]] as const) {
       const got = An.confidenceScore([res(slug, reps, 1)], new Date(iso(2))).components.find((c) => c.key === 'quality')!
@@ -1645,6 +1644,14 @@ const levelOf = (p: number) => (p >= 97.7 ? 'elite' : p >= 84.1 ? 'very_good' : 
 test.describe('Vergleichsliste der Bewertung', () => {
   const KEYS = ['previous', 'baseline', 'average', 'best', 'longterm', 'reference', 'sport', 'organisation']
 
+  test('A-80c Durchschnitt erst ab der fünften Messung (LEISTUNGSBEWERTUNG Nr. 4)', () => {
+    const available = [3, 4, 5].map((n) => {
+      const list = Array.from({ length: n }, (_, d) => res('plank_hold', 90 + d, d * 7))
+      return assessPerformance(list, list[n - 1]).comparisons.find((c) => c.key === 'average')!.available
+    })
+    expect(available).toEqual([false, false, true])
+  })
+
   test('A-80 acht Vergleiche nach LEISTUNGSBEWERTUNG Nr. 1–6: eigene Messungen', () => {
     const r = rng(80)
     const verdicts = new Set<string>()
@@ -1694,7 +1701,8 @@ test.describe('Vergleichsliste der Bewertung', () => {
         expect([c.longterm.available, c.longterm.reason]).toEqual([false, 'too_few'])
       } else {
         judged('baseline', earlier.slice(0, 1))
-        judged('average', earlier.slice(-4))
+        // Unter fünf Messungen: eigener Fall M-A06.
+        if (n >= 5) judged('average', earlier.slice(-4))
       }
       const best = lower ? Math.min(...earlier) : Math.max(...earlier)
       own('best', [best])
@@ -1950,7 +1958,6 @@ test.describe('Nachkommastellen, führende Grundlage, Belegstufe, Kohorte', () =
   })
 
   test('A-54c «aus N Messungen» zählt Messungen, nicht Tests (M-A05)', () => {
-    test.fail(true, 'Mangel M-A05: angezeigt wird die Zahl der verschiedenen Tests auf der Achse')
     // fünf Ausdauermessungen desselben Tests; die Oberfläche schreibt «aus {count} Messungen»
     const list = [1, 2, 3, 4, 5].map((d) => res('cooper_12min', 2500 + d * 10, d * 20, { metrics: { vo2max_ml_kg_min: 40 + d } }))
     const axes = radarProfile(list, 'personal_best', new Date(iso(120)), discipline.id)
