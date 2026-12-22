@@ -444,6 +444,8 @@ class Run {
   unreadable = false
   /** Etwas, das nur hier steht, liess sich nicht sichern; es blieb, wo es ist. */
   unsaved = false
+  /** Sicherungen anderswo Gelöschter aus diesem Lauf: Athlet → Zeitpunkt. */
+  private readonly kept = new Map<string, string>()
   private readonly withSensitive: boolean
 
   constructor(
@@ -633,7 +635,11 @@ class Run {
         continue
       }
       saved = true
-      for (const old of copies) if (old.deleted?.id === deleted.id) await dropUnsent(old.at)
+      // Nur der eigene Anlauf davor: eine ältere Sicherung unter derselben Kennung hält anderes —
+      // ein zurückgeholter Athlet, oder in einem anderen Bestand ein anderer Mensch.
+      const before = this.kept.get(deleted.id)
+      this.kept.set(deleted.id, copy)
+      if (before) await dropUnsent(before)
     }
     return saved
   }

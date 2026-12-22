@@ -405,6 +405,8 @@ test.describe('Anderswo gelöscht, hier nie Übertragenes (Nr. 9)', () => {
     expect(a.k.readUnsent(USER)).toEqual([])
   })
 
+  const sleeps = (d: Geraet) => [...d.ablage.values()].map((v) => (v as StoredData).athletes.flatMap((x) => x.diary.map((e) => e.sleepHours)))
+
   for (const [what, leave] of [['geleert', (d: Geraet) => { d.speicher.clear(); d.ablage.clear(); d.speicher.setItem('kydon.data.v1', JSON.stringify(d.k.emptyData())) }], ['abgemeldet', (d: Geraet) => d.speicher.removeItem('kydon.auth')]] as const) {
     test(`wird das Gerät während des Sicherns ${what}, bleibt davon nichts auf ihm liegen`, async () => {
       const server = new KernServer()
@@ -427,6 +429,54 @@ test.describe('Anderswo gelöscht, hier nie Übertragenes (Nr. 9)', () => {
       expect(a.data.athletes.map((x) => x.name)).toEqual(what === 'geleert' ? [''] : ['Ich', 'Person u1', 'Person u2'])
     })
   }
+
+  test('zurückgeholt und noch einmal gelöscht: die erste Sicherung bleibt neben der zweiten', async () => {
+    const server = new KernServer()
+    const a = await Geraet.neu(server, storeOf(person('athlete-1', 'Ich', { workouts: [workout('w1', 'A')] }), person('u-anna', 'Anna', { diary: [day('2026-12-19', { sleepHours: 7.5, note: 'gesendet' })] })))
+    expect((await a.sync()).ok).toBe(true)
+    const row = () => server.documents.find((d) => d.athlete_id === 'u-anna')!
+    const document = structuredClone(row().document)
+    server.bury('u-anna')
+    expect((await a.sync()).ok).toBe(true)
+    expect(sleeps(a)).toEqual([[7.5]])
+    // Anderswo zurückgeholt, hier weitergeführt, anderswo wieder gelöscht.
+    server.stamp(Object.assign(row(), { deleted_at: null, document, device_id: 'fremd' }))
+    expect((await a.sync()).ok).toBe(true)
+    a.edit('u-anna', (x) => ({ diary: [...x.diary, day('2026-12-21', { sleepHours: 5, note: 'neu' })] }))
+    expect((await a.sync()).ok).toBe(true)
+    server.bury('u-anna')
+    expect((await a.sync()).ok).toBe(true)
+    expect(a.athlete('u-anna')).toBeUndefined()
+    expect(sleeps(a)).toEqual([[7.5], [5]])
+    expect(a.k.readUnsent(USER)).toHaveLength(2)
+  })
+
+  test('dieselbe Kennung in zwei Beständen sind zwei Personen: keine Sicherung verdrängt die andere', async () => {
+    const server = new KernServer()
+    const owner = await Geraet.neu(server, storeOf(person('athlete-1', 'Inhaber', { workouts: [workout('w1', 'A')] }), person('u9', 'Rest', { workouts: [workout('w9', 'R')] })))
+    expect((await owner.sync()).ok).toBe(true)
+    const bury = (pool: string) => {
+      server.stamp(Object.assign(server.documents.find((d) => d.owner_id === pool && d.athlete_id === 'athlete-1')!, { deleted_at: server.now(), document: {}, device_id: 'fremd' }))
+      for (const r of server.series.filter((x) => x.owner_id === pool && x.athlete_id === 'athlete-1')) server.stamp(Object.assign(r, { deleted_at: server.now(), payload: {} }))
+    }
+    server.pools[TRAINER] = USER
+    const t = await Geraet.neu(server, null, TRAINER)
+    expect((await t.sync()).ok).toBe(true)
+    t.edit('athlete-1', (x) => ({ diary: [...x.diary, day('2026-12-18', { sleepHours: 4.25, note: 'gesendet' })] }))
+    expect((await t.sync()).ok).toBe(true)
+    bury(USER)
+    expect((await t.sync()).ok).toBe(true)
+    // Zurück im eigenen Bestand: dort ist `athlete-1` die Trainerin selbst.
+    server.pools[TRAINER] = TRAINER
+    expect((await t.sync()).ok).toBe(true)
+    t.act((d) => ({ ...d, athletes: [person('athlete-1', 'Trainerin', { workouts: [workout('t1', 'T')], diary: [day('2026-12-20', { sleepHours: 8.5, note: 'gesendet' })] }), person('u8', 'X', { workouts: [workout('w8', 'X')] })] }))
+    expect((await t.sync()).ok).toBe(true)
+    bury(TRAINER)
+    expect((await t.sync()).ok).toBe(true)
+    expect(t.data.athletes.map((x) => x.name)).toEqual(['X'])
+    expect(sleeps(t).flat()).toEqual([4.25, 8.5])
+    expect(t.k.readUnsent(TRAINER)).toHaveLength(2)
+  })
 
   test('das Profil sagt, von wem die Sicherung ist und warum es sie gibt', async ({ browser }) => {
     const server = new FakeServer()
