@@ -2527,7 +2527,8 @@
       "band": "Kunstmatige test",
       "bandText": "{{runs}} kunstmatige lopen met {{fps}} beelden/s en {{noise}} px ruis; {{found}} van {{expected}} landingen gevonden.",
       "bandConditions": "Nagebootst zoals in deze video: {{missing}} % ontbrekende beelden, {{uncertain}} % onzeker herkende benen.",
-      "bandFrontal": "{{runs}} synthetische lopen van voren/achteren met {{fps}} beelden/s en {{noise}} px ruis; {{found}} geanalyseerd."
+      "bandFrontal": "{{runs}} synthetische lopen van voren/achteren met {{fps}} beelden/s en {{noise}} px ruis; {{found}} geanalyseerd.",
+      "noBand": "KYDON-regel, niet wetenschappelijk getoetst: Als de beeldpunten te onrustig of te onzeker zijn, of als er te veel beelden ontbreken, tonen we geen waarde. De foutmarge zou anders te smal zijn."
     },
     "demo": {
       "button": "Voorbeeld met een synthetische loper",
@@ -2649,7 +2650,7 @@
     },
     "pelvic": {
       "title": "Bekkenscheefstand, bereik",
-      "sub": "beeldhoek van de heuplijn, gemiddelde beweging over {{n}} schreden; een schuine camera vergroot hem tot 19 % – in de fout opgenomen"
+      "sub": "Beeldhoek van de heuplijn, gemiddelde beweging over {{n}} schreden. KYDON-regel, niet wetenschappelijk getoetst: Een schuine camera maakt de hoek te groot. Daarvoor rekenen we met een fout tot 39 %."
     },
     "sections": {
       "title": "Begin en einde van de video",
@@ -5032,9 +5033,10 @@
         "wristsOverhead": "Handen boven het hoofd",
         "flight": "Voeten van de grond"
       },
+      "criterionNote": "KYDON-regel, niet wetenschappelijk getoetst: de camera vergelijkt alleen gewrichtspunten. Dit is geen oordeel van een scheidsrechter en kan te soepel zijn.",
       "criterionTally": "{{criterion}}: gehaald in {{yes}} van {{of}} herh.",
       "criterion": {
-        "ipf_squat_depth": "Diepte volgens IPF-wedstrijdregel"
+        "ipf_squat_depth": "Heuppunt onder kniepunt"
       },
       "unreviewed": "Regel niet gecontroleerd · voorbeeld",
       "say": {
@@ -5042,7 +5044,7 @@
         "count": "{{count}}",
         "target": "{{count}}. Doel gehaald.",
         "criterion": {
-          "ipf_squat_depth": "{{count}}. Wedstrijddiepte niet gehaald."
+          "ipf_squat_depth": "{{count}}. Heuppunt niet onder het kniepunt."
         }
       },
       "flip": "Camera wisselen",
@@ -5487,6 +5489,7 @@
       },
       "hints": "Aanwijzingen",
       "noHints": "Geen aanwijzingen in deze set.",
+      "ruleNote": "KYDON-regel, niet wetenschappelijk getoetst: Is de opname te onzeker, dan toont KYDON geen waarde. Aanwijzingen over de beweging komen meestal pas na twee opvallende herhalingen.",
       "notCounted": "Niet geteld: {{count}}",
       "maybePartial": "{{count}} herhalingen herkend. {{maybe}} meer mogelijk uitgevoerd (klein bereik). Voeg toe met +1 als ze meetellen.",
       "history": "Eerdere trainingen",

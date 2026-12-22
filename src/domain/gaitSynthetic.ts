@@ -611,8 +611,26 @@ export async function errorBandForVideo(
   const total = probeRuns + runs
   const conditions = cleanConditions(opts.conditions)
   const probe = await checkChain(frameRate, 3, probeRuns, seed, (k) => opts.onProgress?.(k / total), conditions)
-  const factor = probe.noiseMeasuredRel / 3
-  const noisePx = Number.isFinite(factor) && factor > 0 && Number.isFinite(noiseRel) ? Math.min(Math.max(noiseRel / factor, 0.3), 25) : 3
+  const noisePx = bandNoisePx(probe.noiseMeasuredRel / 3, noiseRel, opts.conditions)
+  if (!Number.isFinite(noisePx)) {
+    await opts.onProgress?.(1)
+    const none = <K extends string>(keys: readonly K[]) => Object.fromEntries(keys.map((k) => [k, NaN])) as Record<K, number>
+    return {
+      frameRate,
+      noisePx,
+      runs,
+      found: 0,
+      expected: 0,
+      cadence95: NaN,
+      strikeStep95: NaN,
+      strikeMean95: NaN,
+      contactMean95Ms: NaN,
+      conditions,
+      ...(opts.kinematics
+        ? { kin: none(CYCLE_METRICS), kinRuns: 0, stepAsym95: NaN, stepSd95Ms: NaN, toeOff95Pct: NaN, section95: none(SECTION_METRICS) }
+        : {}),
+    }
+  }
   const res = await checkChain(frameRate, noisePx, runs, seed + 1, (k) => opts.onProgress?.((probeRuns + k) / total), conditions, opts.kinematics ?? false)
   return {
     frameRate,
@@ -638,10 +656,28 @@ export async function errorBandForVideo(
   }
 }
 
-/** Nur sinnvolle Werte nachbilden; ganz zerfallene Videos nicht schönrechnen (Obergrenzen). */
+/** Nachgebildeter Bereich: mehr Rauschen oder mehr Störungen bildet der künstliche Läufer nicht ab. */
+const MAX_NOISE_PX = 25
+const MAX_CONDITIONS: Required<VideoConditions> = { dropShare: 0.6, jitter: 0.45, lowVisShare: 0.6 }
+
+/** Nur sinnvolle Werte nachbilden; das Feld `conditions` hält die gekappten Werte. */
 function cleanConditions(c: VideoConditions = {}): Required<VideoConditions> {
   const clip = (v: number | undefined, hi: number) => (v != null && Number.isFinite(v) ? Math.min(Math.max(v, 0), hi) : 0)
-  return { dropShare: clip(c.dropShare, 0.6), jitter: clip(c.jitter, 0.45), lowVisShare: clip(c.lowVisShare, 0.6) }
+  return { dropShare: clip(c.dropShare, MAX_CONDITIONS.dropShare), jitter: clip(c.jitter, MAX_CONDITIONS.jitter), lowVisShare: clip(c.lowVisShare, MAX_CONDITIONS.lowVisShare) }
+}
+
+/**
+ * Rauschen der Prüffigur in px; NaN = kein Band. Außerhalb des nachgebildeten
+ * Bereichs (über 25 px) oder ohne Rauschwert gibt es kein Band, also keinen
+ * Wert. 25 px ist eine eigene Setzung. Nie ersatzweise mit 25 oder 3 px
+ * rechnen: das Band würde zu schmal. Dasselbe, wenn die gemessenen Störungen
+ * über den Grenzen der Nachbildung liegen. Die Untergrenze 0,3 px macht das
+ * Band breiter und bleibt.
+ */
+function bandNoisePx(factor: number, noiseRel: number, measured: VideoConditions = {}): number {
+  if (!Number.isFinite(factor) || factor <= 0 || !Number.isFinite(noiseRel) || noiseRel / factor > MAX_NOISE_PX) return NaN
+  if ((Object.keys(MAX_CONDITIONS) as (keyof VideoConditions)[]).some((k) => (measured[k] ?? 0) > MAX_CONDITIONS[k]!)) return NaN
+  return Math.max(noiseRel / factor, 0.3)
 }
 
 // ---------------------------------------------------------------------------
@@ -705,8 +741,11 @@ export async function errorBandFrontal(
     return res
   }
   const probe = await run(3, probeRuns, seed, 0)
-  const factor = mean(probe.noise) / 3
-  const noisePx = Number.isFinite(factor) && factor > 0 && Number.isFinite(noiseRel) ? Math.min(Math.max(noiseRel / factor, 0.3), 25) : 3
+  const noisePx = bandNoisePx(mean(probe.noise) / 3, noiseRel, opts.conditions)
+  if (!Number.isFinite(noisePx)) {
+    await opts.onProgress?.(1)
+    return { frameRate, noisePx, runs, found: 0, cadence95: NaN, stepAsym95: NaN, stepSd95Ms: NaN, pelvic95: NaN, conditions }
+  }
   const res = await run(noisePx, runs, seed + 1, probeRuns)
   return {
     frameRate,

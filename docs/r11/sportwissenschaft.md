@@ -91,8 +91,11 @@ richtig.
 ### K4 Sinclair (A)
 - **Rechnung:** 10^(A·log10(m/b)²) unterhalb von b, sonst 1.
 - **Koeffizienten 2021–2024:** Männer A = 0,722762521, b = 193,609; Frauen
-  A = 0,787004341, b = 153,655. Quelle ist die IWF-Webseite; am Dokument
-  selbst nicht geprüft.
+  A = 0,787004341, b = 153,655. Am IWF-Dokument nicht geprüft. **Berichtigt:**
+  b bei den Frauen stammt aus 2017–2020; die Tabellen 2021–2024 ergeben 153,757
+  (nur Zweitquellen). Wirkung unter 0,1 %.
+- **Stand:** Berechnung und Anzeige abgeschaltet (`src/domain/retiredMetrics.ts`);
+  gespeicherte Werte bleiben im Bestand und im Export.
 - **Tests:** Koeffizient für einen 80 kg schweren Mann = 1,277863 (von Hand).
 - **Offen:** Ob die IWF für 2025–2028 neue Koeffizienten führt, war nicht
   festzustellen (E4).

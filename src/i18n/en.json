@@ -409,7 +409,7 @@
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Relative strength",
-    "sinclair_points": "Sinclair points",
+    "sinclair_points": "Sinclair estimate (single lift, 2021–2024 factors)",
     "avg_pace_s_per_500m": "Pace per 500 m",
     "avg_power_w": "Avg power",
     "watts_per_kg": "Watts per kg",
