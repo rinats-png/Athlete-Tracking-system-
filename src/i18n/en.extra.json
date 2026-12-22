@@ -3494,7 +3494,7 @@
       "text": "At the end of week {{week}} you measure again: {{tests}}.",
       "none": "Without sessions there is no measurement at the end of the block."
     },
-    "budget": "KYDON rule, not scientifically reviewed: at most {{max}} hard sessions per week. Planned: {{used}}, hard rounds count.",
+    "budget": "KYDON rule, not scientifically reviewed: KYDON only plans up to {{max}} hard sessions per week. With your hard rounds that makes {{used}}.",
     "note": "This plan is a suggestion from stored rules and not medical or therapeutic advice. The coach changes and decides.",
     "rules": {
       "vo2_4x4": {
@@ -4614,7 +4614,8 @@
     "progression": {
       "title": "Preview · unreviewed: 2-for-2 rule met",
       "why": "In your last {{n}} sessions your final set was at least {{over}} reps above the target ({{target}}): {{reps}}. This is not a recommendation: whether and how much to add is your call, and only with clean technique.",
-      "source": "2-for-2 rule, NSCA (Haff & Triplett 2016). Its effect is not substantiated here. Not yet reviewed by an expert."
+      "source": "2-for-2 rule, NSCA (Haff & Triplett 2016). Its effect is not substantiated here. Not yet reviewed by an expert.",
+      "short": "Not a recommendation: whether to add load is your call, and only with clean technique."
     },
     "superset": "Superset {{letter}}",
     "gear": "What do you have here?",

@@ -5,13 +5,13 @@ import { PROGRESSION_RULES } from '../src/data/progressionRules'
 import { allEmphasis } from '../src/domain/emphasis'
 import { reviewFeedback } from '../src/domain/adaptation'
 import { recentLastSets } from '../src/domain/progression'
-import { coachRecommendation, type CoachInput } from '../src/domain/coachRecommend'
+import { coachRecommendation, shownWarnings, type CoachInput } from '../src/domain/coachRecommend'
 import { blocksFor } from '../src/domain/trainingPlan'
 import { exportPlan, importPlan, type ImportContext } from '../src/domain/planFile'
 import { coreSlugs, disciplineById } from '../src/data/sportProfiles'
 import type { ProgramIndex } from '../src/domain/libraryTypes'
 import type { StoredResult, StoredTrainingBlock } from '../src/lib/store/localStore'
-import { readDict } from './helpers'
+import { openDemo, readDict } from './helpers'
 
 /**
  * Risikogruppe «Trainingsdosis, Steigerung und Schmerz»
@@ -130,4 +130,31 @@ test.describe('Nr. 136: unter einem Jahr Trainingsalter', () => {
     expect(r.alternatives.map((a) => a.plan.plan_id)).toEqual(['PLN_HYROX_PERF_12W'])
     for (const lang of LANGS) expect(readDict(lang).coachRec.status.only_advanced, lang).toBeTruthy()
   })
+
+  test('ohne besten Plan bleiben alle Warnungen sichtbar', () => {
+    const r = coachRecommendation({ ...input([advanced]), sessionsPerWeek: 2 })
+    const codes = shownWarnings(r.alternatives[0], false, r.status).map((w) => w.code)
+    expect(codes).toEqual(expect.arrayContaining(['level_high', 'too_long', 'time_over']))
+    // Neben einem besten Plan bleibt es bei der Stufenwarnung.
+    const ready = coachRecommendation({ ...input([advanced, beginner]), sessionsPerWeek: 2 })
+    expect(shownWarnings(ready.alternatives[0], false, ready.status).map((w) => w.code)).toEqual(['level_high'])
+    expect(shownWarnings(ready.best!, true, ready.status)).toEqual(ready.best!.warnings)
+  })
+})
+
+test('Nr. 63: die Zahl ist als eigene harte Runden mitgerechnet, nicht als «geplant» ausgegeben', () => {
+  const d = readDict('de')
+  expect(d.plan.budget).not.toContain('Geplant')
+  expect(d.plan.budget).toContain('Mit deinen harten Runden')
+})
+
+test('Nr. 8: Hinweise nennen die Zahl der Messungen statt «gut belegt»', async ({ page }) => {
+  await openDemo(page)
+  for (const [path, id] of [['/analyse', 'recommendation'], ['/bericht', 'report-recommendation']]) {
+    await page.goto(path, { waitUntil: 'domcontentloaded' })
+    const rows = page.getByTestId(id)
+    await expect(rows.first()).toBeVisible()
+    for (const row of await rows.all()) await expect(row).not.toContainText(/gut belegt|eingeschränkt belegt|schwach belegt/)
+    await expect(page.locator(`[data-testid="${id}"][data-kind="retest_stale"]`).first()).toContainText(/\d+ Messung/)
+  }
 })

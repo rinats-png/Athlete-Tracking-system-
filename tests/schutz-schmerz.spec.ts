@@ -78,7 +78,7 @@ test.describe('Bildschirm', () => {
     await expect(page.getByTestId('adjust-panel').getByTestId('pain-unknown')).toBeVisible()
   })
 
-  test('im Startblatt steht der Hinweis neben «Zeit für mehr Last?»', async ({ page }) => {
+  test('im Startblatt steht der Hinweis neben dem 2-für-2-Hinweis', async ({ page }) => {
     const { materializePlan } = await import('../src/domain/library')
     const { moveOccurrence, occurrences } = await import('../src/domain/trainingBlock')
     const dir = new URL('../src/data/library/', import.meta.url)
@@ -110,5 +110,8 @@ test.describe('Bildschirm', () => {
     const sheet = page.getByTestId('start-sheet')
     await expect(sheet.locator('[data-testid^="start-sheet-progression"]').first()).toBeVisible()
     await expect(sheet.getByTestId('pain-unknown').first()).toBeVisible()
+    const hint = sheet.locator('[data-testid^="start-sheet-progression"]').first()
+    await expect(hint).toContainText('Keine Empfehlung')
+    await expect(hint).toContainText('sauberer Technik')
   })
 })

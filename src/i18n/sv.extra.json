@@ -3494,7 +3494,7 @@
       "text": "I slutet av vecka {{week}} mäts det igen: {{tests}}.",
       "none": "Utan pass finns ingen mätning vid blockets slut."
     },
-    "budget": "KYDON-regel, inte vetenskapligt granskad: högst {{max}} hårda pass per vecka. Planerat: {{used}}, hårda ronder räknas med.",
+    "budget": "KYDON-regel, inte vetenskapligt granskad: KYDON planerar bara upp till {{max}} hårda pass per vecka. Med dina hårda ronder blir det {{used}}.",
     "note": "Planen är ett förslag från lagrade regler och inget medicinskt eller terapeutiskt råd. Tränaren ändrar och bestämmer.",
     "rules": {
       "vo2_4x4": {
@@ -4614,7 +4614,8 @@
     "progression": {
       "title": "Förhandsvisning · ej granskad: 2-för-2-regeln uppfylld",
       "why": "Under dina senaste {{n}} pass låg du i sista setet minst {{over}} repetitioner över målet ({{target}}): {{reps}}. Det här är ingen rekommendation: om och hur mycket du ökar bestämmer du, och bara med ren teknik.",
-      "source": "2-för-2-regeln, NSCA (Haff & Triplett 2016). Dess effekt är inte belagd här. Ännu inte fackgranskad."
+      "source": "2-för-2-regeln, NSCA (Haff & Triplett 2016). Dess effekt är inte belagd här. Ännu inte fackgranskad.",
+      "short": "Ingen rekommendation: om du ökar bestämmer du, och bara med ren teknik."
     },
     "superset": "Superset {{letter}}",
     "gear": "Vad har du här?",

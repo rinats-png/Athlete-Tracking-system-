@@ -82,7 +82,8 @@ export function findFinding(m: RunMetrics): Finding {
         { key: 'vdot', value: Math.round((m.predictions?.vdot.vdot ?? 0) * 10) / 10 },
       ],
       params: { delta: Math.abs(d), lo: m.paceAtHr.bandLo, hi: m.paceAtHr.bandHi },
-      basis: m.paceAtHr.runsInBand >= 10 ? 'evidenced' : 'hint',
+      // Ohne Quelle und nicht gegen die Streuung geprüft: immer ein Hinweis.
+      basis: 'hint',
     }
   }
   // Auffangfall: zählt Wochen mit mindestens drei Läufen. Das ist NICHT das Wochenziel

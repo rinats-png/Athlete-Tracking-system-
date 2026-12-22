@@ -3494,7 +3494,7 @@
       "text": "À la fin de la semaine {{week}}, on mesure à nouveau : {{tests}}.",
       "none": "Sans séances, il n'y a pas de mesure en fin de bloc."
     },
-    "budget": "Règle KYDON, non vérifiée scientifiquement : au plus {{max}} séances dures par semaine. Prévues : {{used}}, les rounds durs comptent.",
+    "budget": "Règle KYDON, non vérifiée scientifiquement : KYDON ne planifie que jusqu’à {{max}} séances dures par semaine. Avec tes rounds durs, cela en fait {{used}}.",
     "note": "Ce plan est une proposition issue de règles enregistrées et non un conseil médical ou thérapeutique. L'entraîneur modifie et décide.",
     "rules": {
       "vo2_4x4": {
@@ -4614,7 +4614,8 @@
     "progression": {
       "title": "Aperçu · non vérifié : règle du 2 pour 2 remplie",
       "why": "Lors de tes {{n}} dernières séances, ta dernière série dépassait l’objectif ({{target}}) d’au moins {{over}} répétitions : {{reps}}. Ce n’est pas une recommandation : c’est toi qui décides si et de combien augmenter, et seulement avec une technique propre.",
-      "source": "Règle du 2 pour 2, NSCA (Haff & Triplett 2016). Son effet n’est pas établi ici. Pas encore vérifiée par un expert."
+      "source": "Règle du 2 pour 2, NSCA (Haff & Triplett 2016). Son effet n’est pas établi ici. Pas encore vérifiée par un expert.",
+      "short": "Ce n’est pas une recommandation : c’est toi qui décides d’augmenter, et seulement avec une technique propre."
     },
     "superset": "Superset {{letter}}",
     "gear": "Qu'as-tu ici ?",
@@ -5565,7 +5566,7 @@
   },
   "ownAdapt": {
     "mark": "Tes propres limites, pas une règle vérifiée. Les paliers ±10/20/30 sont une demande de modification issue du concept produit, pas une règle d’étude. Les séances issues d’une règle restent dans sa plage ; tes propres séances dans les limites que tu fixes – sinon au plus ±30 % autour de la valeur prévue au départ (plafond sans règle).",
-    "manualNote": "Règle KYDON, non vérifiée scientifiquement : ±10 change d’une répétition, ±20 d’une série, ±30 de deux séries ; les intervalles changent de répétitions, les séances à durée seule changent de ce pourcentage en minutes. Uniquement les séances à venir.",
+    "manualNote": "Règle KYDON, non vérifiée scientifiquement : ±10 change d’une répétition, ±20 d’une série, ±30 de deux séries ; pour les intervalles, le nombre de répétitions change ; pour les séances définies seulement par leur durée, les minutes changent de ce pourcentage. Uniquement les séances à venir.",
     "boundsTitle": "Tes limites par position",
     "boundsNote": "Laissé vide, le plafond sans règle s’applique (±{{pct}} % autour de la valeur d’origine). Les limites sont enregistrées avec le plan.",
     "min": "min",

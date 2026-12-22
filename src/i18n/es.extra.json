@@ -3494,7 +3494,7 @@
       "text": "Al final de la semana {{week}} se mide de nuevo: {{tests}}.",
       "none": "Sin sesiones no hay medición al final del bloque."
     },
-    "budget": "Regla de KYDON, sin revisión científica: como máximo {{max}} sesiones duras por semana. Planificadas: {{used}}, los rounds duros cuentan.",
+    "budget": "Regla de KYDON, sin revisión científica: KYDON solo planifica hasta {{max}} sesiones duras por semana. Con tus rounds duros son {{used}}.",
     "note": "Este plan es una propuesta a partir de reglas guardadas y no un consejo médico ni terapéutico. El entrenador cambia y decide.",
     "rules": {
       "vo2_4x4": {
@@ -4614,7 +4614,8 @@
     "progression": {
       "title": "Vista previa · sin revisar: regla 2 por 2 cumplida",
       "why": "En tus últimas {{n}} sesiones, la última serie superó el objetivo ({{target}}) en al menos {{over}} repeticiones: {{reps}}. No es una recomendación: si subes y cuánto lo decides tú, y solo con buena técnica.",
-      "source": "Regla 2 por 2, NSCA (Haff & Triplett 2016). Su efecto no está acreditado aquí. Aún sin revisión experta."
+      "source": "Regla 2 por 2, NSCA (Haff & Triplett 2016). Su efecto no está acreditado aquí. Aún sin revisión experta.",
+      "short": "No es una recomendación: si subes lo decides tú, y solo con buena técnica."
     },
     "superset": "Superserie {{letter}}",
     "gear": "¿Qué tienes aquí?",

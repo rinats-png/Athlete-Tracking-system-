@@ -3494,7 +3494,7 @@
       "text": "På slutten av uke {{week}} måles det på nytt: {{tests}}.",
       "none": "Uten økter finnes det ingen måling ved blokkens slutt."
     },
-    "budget": "KYDON-regel, ikke vitenskapelig vurdert: høyst {{max}} harde økter per uke. Planlagt: {{used}}, harde runder teller med.",
+    "budget": "KYDON-regel, ikke vitenskapelig vurdert: KYDON planlegger bare opptil {{max}} harde økter per uke. Med dine harde runder blir det {{used}}.",
     "note": "Planen er et forslag fra lagrede regler og ikke medisinsk eller terapeutisk råd. Treneren endrer og bestemmer.",
     "rules": {
       "vo2_4x4": {
@@ -4614,7 +4614,8 @@
     "progression": {
       "title": "Forhåndsvisning · ikke gjennomgått: 2-for-2-regelen oppfylt",
       "why": "De siste {{n}} øktene dine lå du i siste sett minst {{over}} repetisjoner over målet ({{target}}): {{reps}}. Dette er ingen anbefaling: om og hvor mye du øker, bestemmer du, og bare med ren teknikk.",
-      "source": "2-for-2-regelen, NSCA (Haff & Triplett 2016). Virkningen er ikke dokumentert her. Ennå ikke faglig gjennomgått."
+      "source": "2-for-2-regelen, NSCA (Haff & Triplett 2016). Virkningen er ikke dokumentert her. Ennå ikke faglig gjennomgått.",
+      "short": "Ingen anbefaling: om du øker, bestemmer du, og bare med ren teknikk."
     },
     "superset": "Supersett {{letter}}",
     "gear": "Hva har du her?",

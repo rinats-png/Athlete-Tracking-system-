@@ -148,7 +148,7 @@ function RecommendationRow({
     : ''
 
   return (
-    <li className="border-t border-line px-4 py-3 first:border-t-0">
+    <li data-testid="recommendation" data-kind={recommendation.kind} className="border-t border-line px-4 py-3 first:border-t-0">
       <p className="text-[14px] leading-snug">
         {t(`insights.recommendation.${recommendation.kind}`, {
           ...recommendation.values,
@@ -156,9 +156,10 @@ function RecommendationRow({
           test: pick(suggested[0]?.name, locale) ?? '',
         })}
       </p>
-      <p className="mt-1 text-[12px] text-ink-muted">
-        {t(`insights.evidence.${recommendation.evidence}`)}
-      </p>
+      {/* Die Zahl der Messungen statt «gut belegt»: nur wo eine dahintersteht. */}
+      {typeof recommendation.values.measurements === 'number' && (
+        <p className="mt-1 text-[12px] text-ink-muted">{t('insights.basedOn', { count: recommendation.values.measurements })}</p>
+      )}
       {/* Trainingsschwerpunkt (§30). Ausdrücklich als Performance-Empfehlung
           gekennzeichnet — was daraus für den Trainingsplan folgt, entscheidet
           der Athlet oder sein Trainer. */}

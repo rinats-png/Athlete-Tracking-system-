@@ -3494,7 +3494,7 @@
       "text": "Am Ende von Woche {{week}} wird erneut gemessen: {{tests}}.",
       "none": "Ohne Einheiten gibt es keine Messung am Blockende."
     },
-    "budget": "KYDON-Regel, nicht wissenschaftlich geprüft: höchstens {{max}} harte Einheiten je Woche. Geplant sind {{used}}, harte Runden zählen mit.",
+    "budget": "KYDON-Regel, nicht wissenschaftlich geprüft: KYDON plant nur bis zu {{max}} harte Einheiten je Woche. Mit deinen harten Runden sind es {{used}}.",
     "note": "Dieser Plan ist ein Vorschlag aus hinterlegten Regeln und kein ärztlicher oder therapeutischer Rat. Der Trainer ändert und entscheidet.",
     "rules": {
       "vo2_4x4": {
@@ -4614,7 +4614,8 @@
     "progression": {
       "title": "Vorschau · ungeprüft: 2-für-2-Regel erfüllt",
       "why": "In den letzten {{n}} Einheiten lagst du im letzten Satz je mindestens {{over}} Wiederholungen über dem Ziel ({{target}}): {{reps}}. Das ist keine Empfehlung: Ob und um wie viel du steigerst, entscheidest du, und nur bei sauberer Technik.",
-      "source": "2-für-2-Regel, NSCA (Haff & Triplett 2016). Ihre Wirkung ist hier nicht belegt. Fachlich noch nicht geprüft."
+      "source": "2-für-2-Regel, NSCA (Haff & Triplett 2016). Ihre Wirkung ist hier nicht belegt. Fachlich noch nicht geprüft.",
+      "short": "Keine Empfehlung: Ob du steigerst, entscheidest du, und nur bei sauberer Technik."
     },
     "superset": "Supersatz {{letter}}",
     "gear": "Was hast du hier?",

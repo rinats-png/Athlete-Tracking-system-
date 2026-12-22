@@ -235,3 +235,12 @@ export function coachRecommendation(input: CoachInput): CoachResult {
   if (tooHigh(shown[0])) return { ...base, status: 'only_advanced', alternatives: shown.slice(0, 3).map(strip) }
   return { ...base, status: 'ready', best: strip(shown[0]), alternatives: shown.slice(1, 3).map(strip) }
 }
+
+/**
+ * Welche Warnungen eine Plankarte zeigt: beim besten Plan alle, bei Alternativen
+ * nur die Stufenwarnung. Ohne besten Plan (`only_advanced`) wieder alle, sonst
+ * verschwänden falsche Phase, Dauer und Einheitenzahl ganz.
+ */
+export function shownWarnings(rec: PlanRecommendation, main: boolean, status: CoachStatus): Reason[] {
+  return main || status === 'only_advanced' ? rec.warnings : rec.warnings.filter((w) => w.code === 'level_high')
+}

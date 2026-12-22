@@ -549,7 +549,7 @@ export function ReportScreen() {
         <Section no={++sectionNo} title={t('insights.recommendations')}>
           <ol className="space-y-2 text-[12px]">
             {insights.recommendations.slice(0, 5).map((recommendation, index) => (
-              <li key={`${recommendation.kind}-${index}`}>
+              <li key={`${recommendation.kind}-${index}`} data-testid="report-recommendation" data-kind={recommendation.kind}>
                 <strong className="font-semibold">
                   {t('report.priority', { rank: index + 1 })}
                 </strong>{' '}
@@ -569,9 +569,9 @@ export function ReportScreen() {
                     })}
                   </span>
                 )}
-                <span className="block text-ink-muted">
-                  {t(`insights.evidence.${recommendation.evidence}`)}
-                </span>
+                {typeof recommendation.values.measurements === 'number' && (
+                  <span className="block text-ink-muted">{t('insights.basedOn', { count: recommendation.values.measurements })}</span>
+                )}
               </li>
             ))}
           </ol>

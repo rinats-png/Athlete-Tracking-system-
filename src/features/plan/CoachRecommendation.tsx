@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
-import { coachRecommendation, type PlanRecommendation, type Reason } from '@/domain/coachRecommend'
+import { coachRecommendation, shownWarnings, type PlanRecommendation, type Reason } from '@/domain/coachRecommend'
 import type { GateResult } from '@/domain/planGate'
 import type { RequirementGap } from '@/domain/requirementGap'
 import type { PlanMode } from '@/domain/planMode'
@@ -77,7 +77,7 @@ export function CoachRecommendation({ discipline, gate, gap, mode }: { disciplin
           )}
         </>
       )}
-      {!main && rec.warnings.some((w) => w.code === 'level_high') && <p className="mt-1 text-[12px] text-ink-secondary">{t('coachRec.reason.level_high')}</p>}
+      {!main && shownWarnings(rec, false, result.status).map((w, i) => <p key={i} data-code={w.code} className="mt-1 text-[12px] text-ink-secondary">{reasonText(w)}</p>)}
       <p className="mt-2 text-[12px]" data-testid={main ? 'coach-review' : undefined} data-reviewed={rec.reviewed}>
         {rec.reviewed ? t('coachRec.reviewed') : t('coachRec.unreviewed', { n: rec.unreviewedRules, total: rec.totalRules })}
       </p>

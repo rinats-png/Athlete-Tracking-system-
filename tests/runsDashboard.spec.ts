@@ -193,3 +193,10 @@ test.describe('Befund: Rangfolge und Einstufung', () => {
     expect(de.dash.findingNote).toContain('30 Wochenkilometern')
   })
 })
+
+test('der Tempo-Befund bleibt auch ab 10 Läufen ein Hinweis (schwellen.md: ohne Quelle)', () => {
+  const m = computeRunMetrics(steadyBlock())!
+  const f = findFinding({ ...m, jump: null, form: null, intensity: { ...m.intensity, easyRuns12w: [], hardSessions12w: 0 }, paceAtHr: { ...(m.paceAtHr ?? { bandLo: 135, bandHi: 145 }), deltaSPerKm: -20, runsInBand: 12 } as NonNullable<typeof m.paceAtHr> })
+  expect(f.kind).toBe('progress')
+  expect(f.basis).toBe('hint')
+})

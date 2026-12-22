@@ -3494,7 +3494,7 @@
       "text": "Aan het einde van week {{week}} wordt opnieuw gemeten: {{tests}}.",
       "none": "Zonder trainingen is er geen meting aan het einde van het blok."
     },
-    "budget": "KYDON-regel, niet wetenschappelijk getoetst: hooguit {{max}} zware trainingen per week. Gepland: {{used}}, harde rondes tellen mee.",
+    "budget": "KYDON-regel, niet wetenschappelijk getoetst: KYDON plant alleen tot {{max}} zware trainingen per week. Met je harde rondes zijn het er {{used}}.",
     "note": "Dit plan is een voorstel uit opgeslagen regels en geen medisch of therapeutisch advies. De trainer past aan en beslist.",
     "rules": {
       "vo2_4x4": {
@@ -4614,7 +4614,8 @@
     "progression": {
       "title": "Voorbeeld · ongecontroleerd: 2-voor-2-regel gehaald",
       "why": "In je laatste {{n}} trainingen zat je in de laatste set telkens minstens {{over}} herhalingen boven het doel ({{target}}): {{reps}}. Dit is geen aanbeveling: of en hoeveel je verhoogt, bepaal je zelf, en alleen met een zuivere techniek.",
-      "source": "2-voor-2-regel, NSCA (Haff & Triplett 2016). Het effect is hier niet onderbouwd. Nog niet inhoudelijk gecontroleerd."
+      "source": "2-voor-2-regel, NSCA (Haff & Triplett 2016). Het effect is hier niet onderbouwd. Nog niet inhoudelijk gecontroleerd.",
+      "short": "Geen aanbeveling: of je verhoogt, bepaal je zelf, en alleen met een zuivere techniek."
     },
     "superset": "Superset {{letter}}",
     "gear": "Wat heb je hier?",

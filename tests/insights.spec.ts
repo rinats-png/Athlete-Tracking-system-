@@ -249,7 +249,7 @@ test.describe('Hinweise im Bildschirm', () => {
     await page.goto('/analyse', { waitUntil: 'domcontentloaded' })
 
     await expect(page.getByText('Auffälligkeiten')).toBeVisible()
-    await expect(page.getByText(/gut belegt|eingeschränkt belegt|schwach belegt/).first()).toBeVisible()
+    await expect(page.getByText(/\d+ Messung(en)?$|gut belegt|eingeschränkt belegt|schwach belegt/).first()).toBeVisible()
     await expect(page.getByText('Nächster Termin')).toBeVisible()
     // Die Herleitung des Terminvorschlags steht dabei, nicht in einer Fussnote.
     await expect(page.getByText(/Voreinstellung dieser App|letzte Messung/).first()).toBeVisible()

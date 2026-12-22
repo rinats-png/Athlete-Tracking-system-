@@ -1709,7 +1709,7 @@
     "doneWhy": "Bekræftede bemærkninger, hvis fund stadig består. Efter hvileperioden vurderes de på ny.",
     "suppressed_one": "{{count}} skjult bemærkning hviler lige nu.",
     "suppressed_other": "{{count}} skjulte bemærkninger hviler lige nu.",
-    "noAdvice": "En bemærkning er en anledning til at se efter, ikke en anvisning og ikke en diagnose. Om og hvad der skal ændres, afgør et menneske. KYDON-regel, ikke videnskabeligt afprøvet: KYDON har selv valgt, hvor mange værdier og dage der skal til, før en bemærkning vises. Ingen bemærkning er ikke en friseddel.",
+    "noAdvice": "En bemærkning er en anledning til at se efter, ikke en anvisning og ikke en diagnose. Om og hvad der skal ændres, afgør et menneske. KYDON-regel, ikke videnskabeligt efterprøvet: KYDON har selv valgt, hvor mange værdier og dage der skal til, før en bemærkning vises. Ingen bemærkning er ikke en friseddel.",
     "summaryTitle_one": "{{count}} bemærkning",
     "summaryTitle_other": "{{count}} bemærkninger",
     "summaryNew_one": "{{count}} af dem ny",
@@ -2768,7 +2768,7 @@
         "fitness": "Kondition",
         "fatigue": "Træthed",
         "ramp": "Ændring 7 dage",
-        "note": "Form = kondition minus træthed (Banister, 42 og 7 dage). Belastning er varighed gange pulsandel i anden. KYDON-regel, ikke videnskabeligt afprøvet: KYDON har selv valgt grænserne for ordene. ”Udhvilet” betyder kun mindre belastning end før og er ikke en tilladelse.",
+        "note": "Form = kondition minus træthed (Banister, 42 og 7 dage). Belastning er varighed gange pulsandel i anden. KYDON-regel, ikke videnskabeligt efterprøvet: KYDON har selv valgt grænserne for ordene. ”Udhvilet” betyder kun mindre belastning end før og er ikke en tilladelse.",
         "estimated": "For {{n}} pas uden puls er belastningen anslået."
       },
       "year": {
@@ -2800,7 +2800,7 @@
         "sub": "Ud fra din stærkeste tur: VDOT {{vdot}} ({{km}} km den {{date}})",
         "half": "Halvmaraton",
         "marathon": "Maraton",
-        "easy": "KYDON-regel, ikke videnskabeligt afprøvet: roligt betyder her ikke hurtigere end {{fast}} pr. km. Føles det ikke roligt, så løb langsommere.",
+        "easy": "KYDON-regel, ikke videnskabeligt efterprøvet: roligt betyder her ikke hurtigere end {{fast}} pr. km. Føles det ikke roligt, så løb langsommere.",
         "target": "Måldistance",
         "outlook": {
           "ambitious": "Ambitiøst",
@@ -2845,7 +2845,7 @@
       },
       "shoes": {
         "title": "Sko",
-        "sub": "Kilometer pr. par. KYDON-regel, ikke videnskabeligt afprøvet: farvemarkeret fra 600 km."
+        "sub": "Kilometer pr. par. KYDON-regel, ikke videnskabeligt efterprøvet: farvemarkeret fra 600 km."
       },
       "data": {
         "title": "Data og antagelser",
@@ -2855,7 +2855,7 @@
         "noHr": "Pas uden puls",
         "assumed": "antaget",
         "none": "kan ikke udledes",
-        "formula": "Formler: VDOT efter Daniels og Gilbert, løbstider efter Riegel, form efter Banister. Tærskelpuls, belastning uden puls og inddeling af ture er egne, foreløbige antagelser. KYDON-regel, ikke videnskabeligt afprøvet: uden din egen hvilepuls i profilen regner KYDON med 50 slag. Det ændrer belastning og formkurve."
+        "formula": "Formler: VDOT efter Daniels og Gilbert, løbstider efter Riegel, form efter Banister. Tærskelpuls, belastning uden puls og inddeling af ture er egne, foreløbige antagelser. KYDON-regel, ikke videnskabeligt efterprøvet: uden din egen hvilepuls i profilen regner KYDON med 50 slag. Det ændrer belastning og formkurve."
       },
       "weather": {
         "title": "Vejr på løbsdagen (frivilligt)",
@@ -2955,7 +2955,7 @@
       },
       "gear": {
         "title": "Sko i brug",
-        "text": "{{name}} har {{km}} registrerede km. KYDON-regel, ikke videnskabeligt afprøvet: fra 600 km kan det betale sig at se på standen. Tallet alene er ingen grund til nye sko."
+        "text": "{{name}} har {{km}} registrerede km. KYDON-regel, ikke videnskabeligt efterprøvet: fra 600 km kan det betale sig at se på standen. Tallet alene er ingen grund til nye sko."
       }
     },
     "fileError": {
@@ -3494,7 +3494,7 @@
       "text": "I slutningen af uge {{week}} måles der igen: {{tests}}.",
       "none": "Uden sessioner er der ingen måling ved blokkens slutning."
     },
-    "budget": "KYDON-regel, ikke videnskabeligt gennemgået: højst {{max}} hårde pas om ugen. Planlagt: {{used}}, hårde runder tæller med.",
+    "budget": "KYDON-regel, ikke videnskabeligt efterprøvet: KYDON planlægger kun op til {{max}} hårde pas om ugen. Med dine hårde runder bliver det {{used}}.",
     "note": "Planen er et forslag fra gemte regler og ikke medicinsk eller terapeutisk rådgivning. Træneren ændrer og beslutter.",
     "rules": {
       "vo2_4x4": {
@@ -3502,7 +3502,7 @@
         "limit0": "Styrken gælder udviklingen af VO₂max, ikke præstationen i sporten.",
         "limit1": "Direkte belæg for hybrid og kampsport for netop denne form er lavt.",
         "limit2": "Andre intervalformer kan være ligeværdige; 4 × 4 er ikke generelt overlegent.",
-        "limit3": "KYDON-regel, ikke videnskabeligt gennemgået: kun ét pas om ugen og først efter et års træning. Evidensgraden gælder studiets program, ikke denne lavere hyppighed."
+        "limit3": "KYDON-regel, ikke videnskabeligt efterprøvet: kun ét pas om ugen og først efter et års træning. Evidensgraden gælder studiets program, ikke denne lavere hyppighed."
       },
       "rst_30m": {
         "title": "Gentagne sprint, 3 sæt × 6 × 30 m",
@@ -3722,7 +3722,7 @@
     "openDose": "Åben: ingen belagt dosis, sessionen angiver kun hensigten",
     "unknown": "Denne skabelon findes ikke.",
     "structure": "Opbygning",
-    "structureNote": "KYDON-regel, ikke videnskabeligt gennemgået: bloklængde, opstartsuger og hyppighed af åbne pas. Dosis fastlægger du eller din træner.",
+    "structureNote": "KYDON-regel, ikke videnskabeligt efterprøvet: bloklængde, opstartsuger og hyppighed af åbne pas. Dosis fastlægger du eller din træner.",
     "fit": {
       "cta": "Tilpas og tag i brug",
       "title": "Tilpas planen",
@@ -3939,7 +3939,7 @@
       "done": "Fil oprettet. Åbn den nu, så din kalender overtager aftalerne – ved en ny eksport erstatter den eksisterende aftaler i stedet for at fordoble dem.",
       "cancelled": "Medtaget som aflyst: {{count}}."
     },
-    "warnNote": "KYDON-regel, ikke videnskabeligt gennemgået: disse henvisninger skal gøre dig opmærksom. De spærrer intet og frigiver intet."
+    "warnNote": "KYDON-regel, ikke videnskabeligt efterprøvet: disse henvisninger skal gøre dig opmærksom. De spærrer intet og frigiver intet."
   },
   "own": {
     "tag": "Egen session",
@@ -4064,7 +4064,7 @@
     "intent": "Hensigt: {{intent}}",
     "template": "Fra skabelonen “{{name}}”.",
     "rule": "Dosis kommer fra reglen “{{rule}}” (version {{version}}). KYDON har ikke ændret den.",
-    "day": "KYDON-regel, ikke videnskabeligt gennemgået: højst ét pas om dagen, ingen hård belastning ved siden af hårde runder, højst tre hårde belastninger om ugen. Angiver reglen ingen hyppighed, planlægger KYDON ét pas om ugen.",
+    "day": "KYDON-regel, ikke videnskabeligt efterprøvet: højst ét pas om dagen, ingen hård belastning ved siden af hårde runder, højst tre hårde belastninger om ugen. Angiver reglen ingen hyppighed, planlægger KYDON ét pas om ugen.",
     "own": "Du har selv oprettet denne session. Den er din beslutning og ikke belagt af studier.",
     "open": "Denne session angiver kun hensigten. Der findes ingen belagt dosis, derfor står der ingen tal her.",
     "retest": "Måles ved blokkens slutning: {{test}}",
@@ -4542,7 +4542,7 @@
     },
     "useSuggestion": "Se forslag ({{pct}} %)",
     "manual": "Eget ønske",
-    "manualNote": "KYDON-regel, ikke videnskabeligt gennemgået: ±10 ændrer anstrengelsen (RPE ±1), ±20 ét sæt, ±30 to sæt; i udholdenhedsdele ændres varigheden med denne procentdel. Altid inden for reglens grænser og kun for kommende pas.",
+    "manualNote": "KYDON-regel, ikke videnskabeligt efterprøvet: ±10 ændrer anstrengelsen (RPE ±1), ±20 ét sæt, ±30 to sæt; i udholdenhedsdele ændres varigheden med denne procentdel. Altid inden for reglens grænser og kun for kommende pas.",
     "preview": "{{n}} ændringer; {{limit}} poster bliver, fordi de står ved regelgrænsen.",
     "none": "Ingen ændring mulig: alle {{n}} poster står allerede ved deres regelgrænse.",
     "blocked": "Øgning er spærret, fordi der er meldt smerter de seneste 14 dage.",
@@ -4614,7 +4614,8 @@
     "progression": {
       "title": "Forhåndsvisning · ikke gennemgået: 2-for-2-reglen opfyldt",
       "why": "I dine seneste {{n}} træninger lå du i sidste sæt mindst {{over}} gentagelser over målet ({{target}}): {{reps}}. Det er ikke en anbefaling: om og hvor meget du øger, bestemmer du, og kun med ren teknik.",
-      "source": "2-for-2-reglen, NSCA (Haff & Triplett 2016). Dens virkning er ikke dokumenteret her. Endnu ikke fagligt gennemgået."
+      "source": "2-for-2-reglen, NSCA (Haff & Triplett 2016). Dens virkning er ikke dokumenteret her. Endnu ikke fagligt gennemgået.",
+      "short": "Ikke en anbefaling: om du øger, bestemmer du, og kun med ren teknik."
     },
     "superset": "Supersæt {{letter}}",
     "gear": "Hvad har du her?",
@@ -5565,7 +5566,7 @@
   },
   "ownAdapt": {
     "mark": "Egne grænser, ingen kontrolleret regel. Trinnene ±10/20/30 er et ændringsønske fra produktkonceptet, ikke en studieregel. Pas fra en regel bliver inden for dens interval; egne pas inden for de grænser, du sætter – ellers højst ±30 % omkring den oprindeligt planlagte værdi (loft uden regel).",
-    "manualNote": "KYDON-regel, ikke videnskabeligt gennemgået: ±10 ændrer gentagelserne med én, ±20 ét sæt, ±30 to sæt; intervaller ændrer gentagelserne, rene varighedspas ændrer minutterne med denne procentdel. Kun kommende aftaler.",
+    "manualNote": "KYDON-regel, ikke videnskabeligt efterprøvet: ±10 ændrer gentagelserne med én, ±20 ét sæt, ±30 to sæt; intervaller ændrer gentagelserne, rene varighedspas ændrer minutterne med denne procentdel. Kun kommende aftaler.",
     "boundsTitle": "Egne grænser pr. position",
     "boundsNote": "Står feltet tomt, gælder loftet uden regel (±{{pct}} % omkring den oprindelige værdi). Grænserne gemmes sammen med planen.",
     "min": "min.",
@@ -5620,7 +5621,7 @@
       "unreviewed_hidden": "Der findes passende planer, men deres regler er endnu ikke kontrolleret. De vises efter kontrollen.",
       "only_advanced": "De passende planer er kun for øvede. KYDON anbefaler dig ingen af dem."
     },
-    "ruleNote": "KYDON-regel, ikke videnskabeligt gennemgået: udvalget følger egne fastsættelser, for eksempel konkurrencefase fra 12 uger før datoen. Med under et års træning står ingen plan for øvede øverst."
+    "ruleNote": "KYDON-regel, ikke videnskabeligt efterprøvet: udvalget følger egne fastsættelser, for eksempel konkurrencefase fra 12 uger før datoen. Med under et års træning står ingen plan for øvede øverst."
   },
   "coachMaxAge": {
     "title": "Højeste alder for målinger",

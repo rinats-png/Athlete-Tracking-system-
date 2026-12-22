@@ -617,7 +617,7 @@
   },
   "emphasis": {
     "title": "Fokus",
-    "volume": "KYDON-regel, ikke videnskabeligt gennemgået: gentest efter {{minWeeks}}–{{maxWeeks}} uger.",
+    "volume": "KYDON-regel, ikke videnskabeligt efterprøvet: gentest efter {{minWeeks}}–{{maxWeeks}} uger.",
     "verifyWith": "Verificér med: {{tests}}",
     "confidence": {
       "high": "Aksen målt mindst tre gange",
