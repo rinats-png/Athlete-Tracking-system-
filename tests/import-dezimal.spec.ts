@@ -1,0 +1,74 @@
+import { expect, test } from '@playwright/test'
+import { parseActivityExport, readNumber, replacedActivities } from '../src/domain/activityImport'
+import { openDemo } from './helpers'
+
+const csv = (distances: string[], sep = ';') =>
+  [
+    ['Datum', 'Aktivitätstyp', 'Titel', 'Distanz', 'Zeit'].join(sep),
+    ...distances.map((d, i) => [`2026-12-0${i + 1} 08:00:00`, 'Laufen', `L${i}`, sep === ',' ? `"${d}"` : d, '00:40:00'].join(sep)),
+  ].join('\n')
+const metres = (text: string, decimal?: ',' | '.') => parseActivityExport(text, 'Europe/Berlin', decimal)!.activities.map((a) => a.distanceM)
+
+test('das Trennzeichen kommt aus der Spalte, nicht aus dem einzelnen Wert', () => {
+  expect(metres(csv(['10,02', '5,125', '0,850']))).toEqual([10020, 5125, 850])
+  expect(metres(csv(['10,02', '8,41', '5,125', '6,30', '7,77']))).toEqual([10020, 8410, 5125, 6300, 7770])
+  expect(readNumber('0,850')).toBe(0.85)
+  // Englisch mit Tausenderkomma in Metern bleibt, was es war.
+  expect(metres(csv(['1,500', '12,000.5'], ','))).toEqual([1500, 12001])
+})
+
+test('bleibt es mehrdeutig, wird gefragt', () => {
+  const report = parseActivityExport(csv(['1,500', '400']), 'Europe/Berlin')!
+  expect(report.ambiguousNumber).toBe('1,500')
+  expect(metres(csv(['1,500', '400']), '.')).toEqual([1500, 400])
+  expect(parseActivityExport(csv(['1,500', '400']), 'Europe/Berlin', ',')!.ambiguousNumber).toBeNull()
+  // Ob km oder Meter: dieselbe Strecke, also keine Frage.
+  expect(parseActivityExport(csv(['5,125', '6,250']), 'Europe/Berlin')!.ambiguousNumber).toBeNull()
+  expect(metres(csv(['5,125', '6,250']))).toEqual([5125, 6250])
+  expect(parseActivityExport(csv(['10,02', '5,125']), 'Europe/Berlin')!.ambiguousNumber).toBeNull()
+})
+
+test('unplausible Strecken und Tempi werden gezählt', () => {
+  expect(parseActivityExport(csv(['650', '720']), 'Europe/Berlin')!.implausible).toBe(0) // Meter
+  expect(parseActivityExport(csv(['8,4', '650,0']), 'Europe/Berlin')!.implausible).toBe(1)
+  expect(parseActivityExport(csv(['10,02', '8,41']), 'Europe/Berlin')!.implausible).toBe(0)
+})
+
+test('ersetzt wird nur dieselbe Einheit, eins zu eins', () => {
+  const day = (rows: string[]) => parseActivityExport(['Datum;Aktivitätstyp;Titel;Distanz;Zeit', ...rows.map((r) => `2026-12-01;Laufen;${r}`)].join('\n'), 'Europe/Berlin')!.activities
+  // Ohne Uhrzeit beginnen alle um Mitternacht: eine dritte Einheit verdrängt keine.
+  const zwei = day(['morgens;5,0;00:30:00', 'abends;8,0;00:45:00'])
+  expect(replacedActivities(zwei, day(['mittags;3,0;00:20:00']))).toEqual([])
+  // Gleiche Einheit mit anderer Zahl: genau sie.
+  expect(replacedActivities(zwei, day(['abends;8,5;00:45:00'])).map((a) => a.name)).toEqual(['abends'])
+  // Zwei gleiche alte: nicht eindeutig, nichts.
+  expect(replacedActivities([...day(['x;5,0;00:30:00']), ...day(['x;6,0;00:30:00'])], day(['x;7,0;00:30:00']))).toEqual([])
+  // Was wieder in der Datei steht, bleibt.
+  expect(replacedActivities(day(['x;5,0;00:30:00']), day(['x;5,0;00:30:00', 'x;6,0;00:30:00']))).toEqual([])
+})
+
+const stored = (page: import('@playwright/test').Page) =>
+  page.evaluate(() =>
+    (JSON.parse(localStorage.getItem('kydon.data.v1') ?? '{}').athletes as { activities: { distanceM: number }[] }[]).flatMap((a) => a.activities.map((x) => x.distanceM)),
+  )
+const upload = (page: import('@playwright/test').Page, text: string) =>
+  page.getByTestId('runs-file').setInputFiles({ name: 'a.csv', mimeType: 'text/csv', buffer: Buffer.from(text, 'utf-8') })
+
+test('Vorschau fragt bei Mehrdeutigkeit, warnt und ersetzt falsch gelesene Einheiten', async ({ page }) => {
+  await openDemo(page)
+  await page.goto('/analyse/laeufe', { waitUntil: 'domcontentloaded' })
+  await upload(page, csv(['1,500', '400']))
+  await expect(page.getByTestId('runs-apply')).toBeDisabled()
+  await page.getByTestId('runs-decimal-comma').click() // 400 wird so zu 400 km
+  await expect(page.getByTestId('runs-apply')).toBeEnabled()
+  await page.getByTestId('runs-apply').click()
+  await expect.poll(() => stored(page)).toEqual([1500, 400000])
+  await expect(page.getByTestId('runs-suspicious')).toBeVisible()
+
+  await upload(page, csv(['1,500', '400']))
+  await page.getByTestId('runs-decimal-dot').click()
+  await expect(page.getByTestId('runs-replaced')).toBeVisible()
+  await page.getByTestId('runs-apply').click()
+  await expect.poll(() => stored(page)).toEqual([1500, 400])
+  await expect(page.getByTestId('runs-suspicious')).toHaveCount(0)
+})
