@@ -3395,7 +3395,8 @@
     },
     "sessions": {
       "title": "Einheiten",
-      "none": "Mit den gewählten Tagen und den vorhandenen Daten ergibt sich keine Einheit."
+      "none": "Mit den gewählten Tagen und den vorhandenen Daten ergibt sich keine Einheit.",
+      "noGap": "Deine Werte belegen derzeit keine Lücke. Ein Vergleich, der nur zur Orientierung dient, reicht dafür nicht."
     },
     "session": {
       "line": "{{day}} · {{intent}}",

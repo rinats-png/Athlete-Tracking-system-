@@ -3395,7 +3395,8 @@
     },
     "sessions": {
       "title": "Økter",
-      "none": "Med de valgte dagene og tilgjengelige data blir det ingen økt."
+      "none": "Med de valgte dagene og tilgjengelige data blir det ingen økt.",
+      "noGap": "Verdiene dine viser for øyeblikket ingen mangel. En sammenligning som bare er veiledende, er ikke nok til det."
     },
     "session": {
       "line": "{{day}} · {{intent}}",
