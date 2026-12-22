@@ -161,3 +161,23 @@ test('errechneter Leitwert: der Gruppentest nimmt die Rohwerte und prüft sie', 
   expect(result.score).toBeGreaterThan(5)
   expect(result.score).toBeLessThan(80)
 })
+
+test('Drop Jump: ohne Flugzeit oder Sprunghöhe wird nichts gespeichert', async ({ page }) => {
+  await openGuest(page)
+  await page.evaluate(() => {
+    const data = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    data.role = 'coach'
+    data.athletes[0].name = 'Probe Eins'
+    data.athletes[0].consent = { dataStorage: true, sharing: false, status: 'granted', grantedAt: '2026-10-01T00:00:00.000Z', guardian: null }
+    localStorage.setItem('kydon.data.v1', JSON.stringify(data))
+  })
+  await page.goto('/trainer/gruppentest?test=drop_jump_rsi', { waitUntil: 'domcontentloaded' })
+  const save = page.getByRole('button', { name: /Werte? speichern/ })
+  await page.getByLabel('Bodenkontaktzeit').fill('200')
+  await page.getByLabel('Fallhöhe (Box)').fill('30')
+  await expect(save).toBeDisabled()
+  await page.getByLabel('Sprunghöhe', { exact: true }).fill('32')
+  await save.click()
+  const result = await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes[0].results[0])
+  expect(result.score).toBeGreaterThan(0)
+})

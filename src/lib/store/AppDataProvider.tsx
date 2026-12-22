@@ -1414,6 +1414,8 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
             sex: athlete.profile.sex,
           }
           const metrics = deriveMetrics(test, input, context)
+          // Ohne Leitwert entstünde ein leeres Ergebnis.
+          if (primaryValue(test, input, metrics) == null) return athlete
           const result: StoredResult = {
             id: newId(),
             testSlug,

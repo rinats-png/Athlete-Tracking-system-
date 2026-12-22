@@ -134,8 +134,9 @@ export function GroupTestScreen() {
   const entryOf = (id: string): Record<string, number> | null => {
     if (!test) return null
     if (!rawFields) return entries[id] == null ? null : { [test.primaryMetric]: entries[id] as number }
+    if (hasErrors(rawIssues(test, rawFields, rawFields.map((f) => entries[`${id}|${f.key}`] ?? null)))) return null
     const got = rawFields.flatMap((f) => (entries[`${id}|${f.key}`] == null ? [] : [[f.key, entries[`${id}|${f.key}`] as number]]))
-    return got.length === rawFields.length ? Object.fromEntries(got) : null
+    return got.length > 0 ? Object.fromEntries(got) : null
   }
   const started = (id: string) => (rawFields ? rawFields.some((f) => entries[`${id}|${f.key}`] != null) : entries[id] != null)
   const filled = active.filter((a) => !locked.has(a.id) && entryOf(a.id) != null).length
@@ -414,7 +415,7 @@ const EntryRow = memo(function EntryRow({
     const values = JSON.parse(raw as string) as (number | null)[]
     const issues = rawIssues(test, fields, values)
     return (
-      <li className="px-4 py-2" data-testid={`group-row-${id}`}>
+      <li className="px-4 py-2 [contain-intrinsic-size:auto_160px] [content-visibility:auto]" data-testid={`group-row-${id}`}>
         <span className="block truncate text-[14px]">
           {name}
           {skipped && <span className="ml-2 text-[11px] text-ink-muted">{t('testDay.skippedState')}</span>}
@@ -460,16 +461,23 @@ const EntryRow = memo(function EntryRow({
 
 /** Pflichtfelder, wenn der Leitwert errechnet wird; sonst `null` (Leitwert direkt). */
 function rawFieldsOf(test: TestDefinition) {
-  return test.fields.some((f) => f.key === test.primaryMetric) ? null : test.fields.filter((f) => f.required)
+  if (test.fields.some((f) => f.key === test.primaryMetric)) return null
+  return test.fields.filter((f) => f.required || EITHER[test.slug]?.includes(f.key))
 }
+
+/** Wahlfelder, von denen eines gebraucht wird, weil sonst kein Leitwert entsteht. */
+const EITHER: Record<string, string[]> = { drop_jump_rsi: ['flightTimeMs', 'reboundHeightCm'] }
 
 /** Fehler einer Zeile mit Rohwerten. Angefangen und nicht fertig sperrt: sonst ginge die Person still leer aus. */
 function rawIssues(test: TestDefinition, fields: TestDefinition['fields'], values: (number | null)[]): ValidationIssue[] {
   if (values.every((v) => v == null)) return []
   const got = Object.fromEntries(fields.map((f, i) => [f.key, values[i]]))
+  const either = EITHER[test.slug] ?? []
+  const none = !either.some((key) => got[key] != null)
   return [
     ...fields.flatMap((f, i) =>
-      values[i] == null ? [{ field: f.key, severity: 'error' as const, messageKey: 'validation.required' }] : valueIssues(test, f.key, values[i]),
+      values[i] != null ? valueIssues(test, f.key, values[i])
+        : f.required || (none && f.key === either[0]) ? [{ field: f.key, severity: 'error' as const, messageKey: 'validation.required' }] : [],
     ),
     ...crossIssues(got),
   ]
