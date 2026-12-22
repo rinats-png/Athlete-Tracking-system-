@@ -240,7 +240,7 @@ const COMBAT: Discipline[] = [
     // Die Vorlage führte «Ringen» und «Wrestling» als zwei Einträge. Es ist
     // dieselbe Sportart; doppelt geführt würde sie das Vergleichskollektiv
     // aufteilen und beide Hälften schwächen.
-    aliases: ['Wrestling', 'Freistil', 'Griechisch-römisch'],
+    aliases: ['Wrestling', 'Freistilringen', 'Griechisch-römisch'],
     dimensionWeights: { relative_strength: 1, strength_endurance: 1, max_strength: 0.7, power: 0.7, endurance: 0.5, agility: 0.4 },
     tests: [
       docCore('special_wrestling_fitness_test', 'Special Wrestling Fitness Test (SWFT)'),
@@ -1223,4 +1223,14 @@ export function disciplineTest(
 ): DisciplineTest | undefined {
   if (!disciplineId) return undefined
   return disciplineById(disciplineId)?.tests.find((t) => t.slug === slug)
+}
+
+/**
+ * Alltagswörter je Bereich, mit denen Menschen suchen («Lauf», «Rad», «swim»).
+ * Nur fürs Finden — sie stehen nirgends am Bildschirm.
+ */
+export const CATEGORY_SEARCH_TERMS: Partial<Record<SportCategoryId, string[]>> = {
+  running: ['Lauf', 'Laufen', 'Joggen', 'Run', 'Running'],
+  cycling: ['Rad', 'Radfahren', 'Radsport', 'Velo', 'Cycling', 'Bike'],
+  swimming: ['Schwimmen', 'Swim', 'Swimming'],
 }
