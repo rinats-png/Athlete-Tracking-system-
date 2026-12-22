@@ -2,6 +2,7 @@ import { sameProtocol } from '@/domain/protocolMatch'
 import type { StoredResult } from '@/lib/store/localStore'
 import { getTest } from '@/data/testCatalog'
 import { ageAt } from '@/domain/age'
+import { lowEffortIsFine } from '@/domain/testEffort'
 
 /**
  * Datenqualität je Ergebnis.
@@ -81,7 +82,7 @@ export function assessQuality(result: StoredResult, person?: QualityPerson): Qua
 /** Tests, die per Protokoll bis zur Ausbelastung gehen. */
 function isMaximalTest(slug: string): boolean {
   const test = getTest(slug)
-  if (!test) return false
+  if (!test || lowEffortIsFine(slug)) return false
   return test.category === 'max_strength' || test.protocol.mode === 'attempts' || test.category === 'endurance'
 }
 
