@@ -51,6 +51,24 @@ G12 (Widerruf ohne Netz, ab- und angemeldet), G13 (1103 Zeilen), G14 und G14b (a
   sich ihren Eintrag über die Stelle in einer zweiten, anders sortierten Liste).
 - Abmelden auf einem Gerät meldet das Konto auf allen Geräten ab (`auth.ts`, `signOut()` ohne `scope`); nichts geht verloren.
 
+**Stand `432744e0`, T3 und T5** (`tests/real/konto-loeschen.real.ts`), je 2 Läufe grün, ohne die Migration `20261222150000` (zurückgestellt und aus dem
+Teststack wieder entfernt; der erste Lauf von T5, T5c und T3 noch mit ihr):
+
+- T5 B löscht sein Konto vor dem Bestand von A: was A nie abgeglichen hat (Messung und Laborwert), bleibt auf dem Gerät und kommt nach As Anmeldung auf dem
+  Server an. T5b hatte B einen eigenen Bestand begonnen, bleibt As Sicherung vollständig liegen; A muss sie selbst zurückspielen. T5c wer allein auf
+  dem Gerät ist, hinterlässt nichts. Von B bleibt nie etwas.
+- T3 Export und Athletendatei vor fremdem Bestand tragen keine Laborwerte; As eigene Dateien schon.
+- Grenze: die Edge Function `delete-account` läuft im Teststack nicht. Der Prüffall macht ihre Schritte an der echten Datenbank
+  (Kennung aus dem geprüften Schlüssel, `delete_account_data`, Anmeldekonto); das Beenden von Abos ist damit nicht geprüft.
+
+**Gelöschte Person aus einer Sicherung, am selben Stand** (`gesundheit-person.real.ts`; die Nummern P2, P3, P10 sind die der Fremdprüfung):
+
+- Grün, 2 Läufe: P5 ohne Widerruf zurückgeholt, die Laborwerte sind auf Gerät, Server und zweitem Gerät wieder da.
+- **Rot, 3 von 3: P6 (P2)** über 90 Tage nach dem Löschen auf einem neuen Gerät. Die widerrufene Einwilligung gilt wieder, auch auf dem Gerät, das widerrufen
+  hat, und die widerrufenen Laborwerte stehen wieder auf dem Server. Es heilt nicht.
+- **Rot, 4 von 4: P7 ohne Phrase (P3).** Heilt, sobald das widerrufende Gerät abgleicht.
+- **P7 mit Phrase (P10):** mit der Migration rot, 2 von 2; ohne sie grün, 2 von 2. Heilt ebenso.
+
 **Stand `26c1cce9`, gelöschte Person** (`tests/real/gesundheit-person.real.ts`), ohne und mit der Migration `20261222150000` je 2 Läufe:
 
 - Grün: G9. P1 Gerät 2 führt Bea noch, seine Schicht schreibt sie nicht wieder hin. P1b dasselbe mit einem ohne Netz eingetragenen Befund: er kommt

@@ -1,8 +1,9 @@
+import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { abgleichen, abmelden, anmelden, bestand, konflikte, ungesendet, type Geraet } from './geraet'
 import { bestandSetzen } from './handgriffe'
 import { befund, gesundheit, neu, offen, schichtAbgleichen, schluesselAnlegen } from './schicht'
-import { APP, dokumente, festhalten, konto, sql, type Konto } from './stack'
+import { APP, ausfuehren, dokumente, festhalten, konto, sql, type Konto } from './stack'
 
 /**
  * Eine ganze Person wird gelöscht: was von ihren Gesundheitszeilen auf dem Server
@@ -137,6 +138,123 @@ test('P2 gelöscht ohne Netz, dann meldet sich B an: B bleibt unberührt, und Be
   expect.soft(beiB.dokumenteB, 'gelöschte Dokumente bei B').toBe(0)
   expect(ende, 'ohne dass jemand die Schicht anstösst').toEqual({ a: { Ada: 2, Bea: 0 }, b: { Ada: 2, Bea: 3 }, geraet: { Ada: [70] } })
 })
+
+// --- Aus einer Sicherung zurückgeholt --------------------------------------------------
+
+async function sichern(g: Geraet, pfad: string) {
+  await g.page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  const [datei] = await Promise.all([g.page.waitForEvent('download'), g.page.getByRole('button', { name: 'Exportieren', exact: true }).first().click()])
+  await datei.saveAs(pfad)
+}
+/** Die Datei einlesen und alles auswählen, auch Gelöschtes. */
+async function zurueckholen(g: Geraet, pfad: string) {
+  await g.page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  await expect(g.page.getByTestId('sync-panel')).toBeVisible({ timeout: 20_000 })
+  await g.page.getByLabel('Importieren').setInputFiles({ name: 'sicherung.json', mimeType: 'application/json', buffer: readFileSync(pfad) })
+  await expect(g.page.getByTestId('restore')).toBeVisible({ timeout: 15_000 })
+  for (const s of ['new', 'changed', 'conflict', 'deleted']) {
+    const alle = g.page.getByTestId(`restore-all-${s}`)
+    if (await alle.count()) await alle.check()
+  }
+  await g.page.getByTestId('restore-apply').click()
+  await expect.poll(() => namen(g), { timeout: 15_000 }).toContain('Bea')
+}
+const darf = async (g: Geraet) => (await bestand(g)).athletes.find((a) => a.name === 'Bea')?.health.consents.some((c) => c.category === 'lab' && (c.withdrawnAt == null || (c.grantedAt ?? '') > c.withdrawnAt)) ?? null
+async function widerrufen(g: Geraet) {
+  await wechseln(g, 'Bea')
+  await gesundheit(g)
+  await g.page.getByTestId('consent-lab').getByRole('button', { name: 'Widerrufen' }).click()
+  await g.page.getByRole('button', { name: 'Widerrufen und löschen' }).click()
+  await expect.poll(() => darf(g)).toBe(false)
+}
+const mitMigration = () => sql(`select 1 from pg_trigger where tgname = 'athlete_documents_health_tombstone'`).length > 0
+
+test('P5 gelöscht und aus einer Sicherung zurückgeholt, ohne Widerruf: ihre Laborwerte sind wieder da, auch auf dem Server und auf Gerät 2', async ({ browser }, info) => {
+  const { k, g, phrase, ids } = await adaUndBea(browser, 'p5')
+  const zwei = await zweites(browser, k, phrase)
+  const pfad = info.outputPath('sicherung.json')
+  await sichern(g, pfad)
+  await personLoeschen(g, 'Bea')
+  await abgleichen(g)
+  await schichtAbgleichen(g, phrase)
+  await abgleichen(zwei)
+  const weg = { server: server(k, ids), zwei: await labore(zwei) }
+  await zurueckholen(g, pfad)
+  await abgleichen(g)
+  await schichtAbgleichen(g, phrase)
+  await abgleichen(zwei)
+  await schichtAbgleichen(zwei, phrase)
+  await schichtAbgleichen(g, phrase)
+  const ende = { server: server(k, ids), eins: await labore(g), zwei: await labore(zwei), darf: [await darf(g), await darf(zwei)] }
+  festhalten('p5', { weg, ende })
+  expect.soft(weg).toEqual({ server: { Ada: 2, Bea: 0 }, zwei: { Ada: [70] } })
+  expect(ende).toEqual({ server: { Ada: 2, Bea: 3 }, eins: { Ada: [70], Bea: [48, 52] }, zwei: { Ada: [70], Bea: [48, 52] }, darf: [true, true] })
+})
+
+/**
+ * Laborwerte widerrufen, Person gelöscht, aus einer Sicherung von vor dem
+ * Widerruf zurückgeholt. Die Sicherung trägt einen Befund (61), den der Server
+ * nie hatte: für ihn steht dort kein Löschvermerk.
+ */
+test('P6 über 90 Tage nach dem Löschen auf einem neuen Gerät zurückgeholt: Widerrufenes bleibt weg', async ({ browser }, info) => {
+  const { k, g, phrase, ids } = await adaUndBea(browser, 'p6')
+  g.netz = false
+  await befund(g, 61, '2026-11-02')
+  const pfad = info.outputPath('sicherung.json')
+  await sichern(g, pfad)
+  await widerrufen(g)
+  await schichtAbgleichen(g, phrase)
+  await personLoeschen(g, 'Bea')
+  await abgleichen(g)
+  await schichtAbgleichen(g, phrase)
+  // 91 Tage später, nur für dieses Konto: die Löschvermerke gehen, wie es `purge_expired` tut.
+  ausfuehren(`delete from public.health_entries where owner_id = '${k.id}' and deleted_at is not null; delete from public.athlete_documents where owner_id = '${k.id}' and deleted_at is not null`)
+  const neues = await neu(browser, 'neues Gerät')
+  await anmelden(neues, k)
+  await abgleichen(neues)
+  await zurueckholen(neues, pfad)
+  for (const x of [neues, g, neues, g]) {
+    await abgleichen(x)
+    await schichtAbgleichen(x, phrase)
+  }
+  const ende = { darf: [await darf(neues), await darf(g)], neues: (await labore(neues)).Bea ?? [], eins: (await labore(g)).Bea ?? [], server: server(k, ids).Bea }
+  festhalten('p6', { ende })
+  expect.soft(ende.darf.includes(true), 'die widerrufene Einwilligung gilt wieder').toBe(false)
+  expect({ neues: ende.neues, eins: ende.eins }).toEqual({ neues: [], eins: [] })
+})
+
+for (const phraseDa of [false, true]) {
+  test(`P7 Gerät 1 widerruft, Gerät 2 ${phraseDa ? 'hat die Phrase, weiss davon aber noch nichts' : 'hat keine Phrase'}, löscht die Person und holt sie zurück: Widerrufenes bleibt weg`, async ({ browser }, info) => {
+    const nr = phraseDa ? 'p7-mit' : 'p7-ohne'
+    const { k, g, phrase, ids } = await adaUndBea(browser, nr)
+    const zwei = phraseDa ? await zweites(browser, k, phrase) : await neu(browser, 'Gerät 2')
+    if (!phraseDa) {
+      await anmelden(zwei, k)
+      await abgleichen(zwei)
+    }
+    g.netz = false
+    await befund(g, 61, '2026-11-02')
+    const pfad = info.outputPath('sicherung.json')
+    await sichern(g, pfad)
+    await widerrufen(g)
+    await schichtAbgleichen(g, phrase)
+    await personLoeschen(zwei, 'Bea')
+    await abgleichen(zwei)
+    await zurueckholen(zwei, pfad)
+    await abgleichen(zwei)
+    for (let i = 0; i < 2; i++) await schichtAbgleichen(zwei, phrase)
+    const vorher = { darf: await darf(zwei), befunde: (await labore(zwei)).Bea, server: server(k, ids).Bea }
+    for (const x of [g, zwei]) {
+      await abgleichen(x)
+      await schichtAbgleichen(x, phrase)
+    }
+    const danach = { darf: await darf(zwei), befunde: (await labore(zwei)).Bea, server: server(k, ids).Bea }
+    festhalten(nr, { migriert: mitMigration(), vorher, danach })
+    expect.soft(danach.darf, 'auch nachdem Gerät 1 abgeglichen hat').toBe(false)
+    expect.soft(danach.befunde).toEqual([])
+    expect(vorher, 'bevor Gerät 1 wieder abgleicht').toMatchObject({ darf: false, befunde: [] })
+  })
+}
 
 test.describe('alte App-Fassung daneben', () => {
   test.skip(process.env.REAL_FASSUNGEN !== '1', 'REAL_FASSUNGEN=1 fehlt: es braucht die Weiche (`weiche.mjs`) zwischen altem und neuem Bau')
