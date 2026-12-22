@@ -2,8 +2,12 @@ import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { REFERENCE_VERSION } from '../src/data/referenceModel'
 import { REFERENCES, WITHHELD_REFERENCES } from '../src/data/references'
-import { getTest } from '../src/data/testCatalog'
+import { getTest, TEST_CATALOG } from '../src/data/testCatalog'
+import { testImageUrl } from '../src/data/testImages'
+import { LIBRARY_PROCEDURES } from '../src/data/testProcedureLibrary'
+import { confidenceScore } from '../src/domain/analytics'
 import { changeReport } from '../src/domain/change'
+import { assessQuality } from '../src/domain/dataQuality'
 import { kioskResult } from '../src/domain/kiosk'
 import { gapKey, meaningLines, reclassification } from '../src/domain/meaning'
 import { nextTests, type NextTestInput } from '../src/domain/nextTest'
@@ -12,6 +16,7 @@ import { ruleIdOf } from '../src/domain/referenceSelection'
 import { targetForNextLevel } from '../src/domain/targetValue'
 import { referencesForTest } from '../src/domain/testModel'
 import { isDay, validateTestInput, valueIssues } from '../src/domain/validation'
+import { phaseAt } from '../src/domain/testPhases'
 import { withheldGap } from '../src/features/tests/preparation'
 import { formatDuration, formatMeasurement, formatNumber } from '../src/lib/format'
 import { deriveMetrics, primaryValue } from '../src/lib/metrics/derive'
@@ -232,19 +237,19 @@ test('M7: ein Abstand unter der Anzeigegenauigkeit steht nie als «0 schneller»
 })
 
 test('M7: am Ergebnis steht der knappe Abstand in Worten', async ({ page }) => {
-  const context = { sex: 'male' as const, birthDate: '1998-01-01', disciplineIds: ['mma'] }
-  const at = (jumpHeightCm: number) => {
-    const r = result('countermovement_jump', { jumpHeightCm })
+  // Mit 18 gemessen: die freigegebene Griffkraftreferenz gilt bis 19 Jahre.
+  const context = { sex: 'male' as const, birthDate: '1998-01-01', disciplineIds: [] }
+  const at = (gripKg: number) => {
+    const r = result('grip_strength', { gripKg }, { performedAt: '2016-05-01T09:00:00.000Z', ageYears: 18 })
     const rating = rateResult(r, context)
     return { r, target: targetForNextLevel(rating.comparison, rating.level, r.score, 'higher_is_better') }
   }
-  // Sprunghöhen in Zehntelzentimetern: eine liegt unter 0,5 cm vor der nächsten Stufe.
-  const near = Array.from({ length: 700 }, (_, i) => at(10 + i / 10)).find((x) => x.target && x.target.distance < 0.4)
-  test.skip(!near, 'zurzeit keine freigegebene Sprungreferenz')
-  await seed(page, [near!.r], 'de', 'mma')
+  const near = Array.from({ length: 6000 }, (_, i) => at(20 + i / 100)).find((x) => x.target && x.target.distance < 0.04)
+  expect(near).toBeTruthy()
+  await seed(page, [near!.r])
   await open(page, near!.r)
   await expect(page.getByText('Der Abstand zu deinem Wert ist kleiner als die angezeigte Genauigkeit.')).toBeVisible()
-  await expect(page.locator('main')).not.toContainText('— 0 cm')
+  await expect(page.locator('main')).not.toContainText('— 0 kg')
 })
 
 test('M8: der Untertitel behauptet weder vier Sätze noch nur eigene Daten', () => {
@@ -284,4 +289,91 @@ test('N2: die Vorbereitung nennt den Grund, wenn eine belegte Norm gesperrt ist'
   expect(locked).toBeTruthy()
   expect(withheldGap(getTest('special_wrestling_fitness_test')!, person, '2026-05-01')).toBe('comparison_locked')
   expect(withheldGap(getTest('rope_climb')!, person, '2026-05-01')).toBeNull()
+})
+
+test.describe('P0: Uhr mit Pausen', () => {
+  test('SWFT läuft 130 s, SJFT 95 s, und die Abschnitte ergeben die Dauer', () => {
+    expect(getTest('special_wrestling_fitness_test')!.protocol.durationSeconds).toBe(130)
+    expect(getTest('special_judo_fitness_test')!.protocol.durationSeconds).toBe(95)
+    for (const { slug, protocol } of TEST_CATALOG) {
+      if (protocol.phases) expect(protocol.phases.reduce((sum, p) => sum + p.seconds, 0), slug).toBe(protocol.durationSeconds)
+    }
+    const phases = getTest('special_judo_fitness_test')!.protocol.phases!
+    expect([0, 14.9, 15, 24.9, 25, 55, 65, 94.9].map((s) => { const p = phaseAt(phases, s)!; return `${p.rest ? 'P' : 'S'}${p.set}` })).toEqual(['S1', 'S1', 'P2', 'P2', 'S2', 'P3', 'S3', 'S3'])
+    expect(phaseAt(phases, 20)).toMatchObject({ left: 5, sets: 3 })
+    expect(phaseAt(phases, 95)).toBeNull()
+  })
+
+  test('die Uhr nennt Serie und Pause', async ({ page }) => {
+    await openGuest(page)
+    await page.clock.install()
+    await page.goto('/tests/special_wrestling_fitness_test', { waitUntil: 'domcontentloaded' })
+    const phase = page.getByTestId('timer-phase')
+    await expect(phase).toContainText('Serie 1 von 3')
+    await page.getByRole('checkbox', { name: /Leistungsgrenze/ }).check()
+    await page.getByRole('button', { name: 'Starten', exact: true }).or(page.getByRole('button', { name: 'Start', exact: true })).first().click()
+    await page.clock.runFor(31_000)
+    await expect(phase).toContainText('Pause')
+    await page.clock.runFor(20_000)
+    await expect(phase).toContainText('Serie 2 von 3')
+    await page.clock.runFor(80_000)
+    await expect(phase).toHaveCount(0)
+  })
+})
+
+test('P0: der SWFT nennt überall einen Partner, in allen Sprachen', () => {
+  const swft = getTest('special_wrestling_fitness_test')!
+  const library = LIBRARY_PROCEDURES.special_wrestling_fitness_test
+  const texts = [library.setup!, ...library.steps!, swft.instructions, swft.summary, swft.equipment!]
+  expect(texts.map((x) => x.de).join(' ')).not.toMatch(/zwei|abwechselnd|Partnern/i)
+  for (const locale of LOCALES.filter((l) => l !== 'de' && l !== 'en')) {
+    const content = JSON.parse(readFileSync(`src/i18n/content/${locale}.json`, 'utf8'))
+    for (const x of texts) expect(content[x.en], `${locale}: ${x.en}`).toBeTruthy()
+  }
+})
+
+test('P0: das Bild zum Anzuggriff zeigt die Haltung der Anleitung', () => {
+  // Vom Halten am Judogi: Ellenbogen gebeugt, Füsse frei. Das alte Bild hing gestreckt mit den Füssen am Boden.
+  expect(testImageUrl('gi_grip_hang')).toBe(testImageUrl('judogi_chin_up_hold'))
+})
+
+test('P0: ein nachgetragenes Geburtsdatum schliesst die Alterslücke der Datenqualität', async ({ page }) => {
+  const r = result('grip_strength', { gripKg: 40 }, { ageYears: null })
+  const person = { sex: 'male' as const, birthDate: '1998-01-01' }
+  expect(assessQuality(r).reasons).toContain('quality.noBenchmarkContext')
+  expect(assessQuality(r, { ...person, birthDate: null }).reasons).toContain('quality.noBenchmarkContext')
+  expect(assessQuality(r, person)).toEqual({ status: 'valid', reasons: [] })
+  const asOf = new Date('2026-05-02T12:00:00Z')
+  const share = (p?: typeof person) => confidenceScore([r], asOf, p).components.find((c) => c.key === 'quality')!.value
+  expect([share(), share(person)]).toEqual([0, 1])
+  await seed(page, [r])
+  await open(page, r)
+  await expect(page.locator('main')).not.toContainText('Alter fehlt')
+})
+
+test('P0: Werte nach früherer Anleitung sind auf jeder Seite gekennzeichnet', async ({ page }) => {
+  const values = { throwsA: 5, throwsB: 9, throwsC: 9, hrEnd: 180, hrAfter1min: 150 }
+  const old = [1, 2].map((d) => result('special_judo_fitness_test', values, { performedAt: `2026-05-0${d}T09:00:00.000Z`, assessmentId: 't1' }))
+  await seed(page, old, 'de', 'judo')
+  await page.evaluate(() => {
+    const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    store.athletes[0].assessments = [{ id: 't1', title: 'Mai', performedOn: '2026-05-01', status: 'completed', plannedTestSlugs: ['special_judo_fitness_test'], createdAt: '2026-05-01T09:00:00.000Z', completedAt: '2026-05-02T09:00:00.000Z' }]
+    localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+  })
+  const paths = ['/', '/uebersicht', '/performance', '/verlauf', '/verlauf/werte', '/diagnostik/t1', '/diagnostik/t1/abschluss', '/sport/judo', '/tests/special_judo_fitness_test/details', '/analyse']
+  for (const path of paths) {
+    await page.goto(path, { waitUntil: 'domcontentloaded' })
+    await expect.soft(page.locator('main').getByText(/Frühere Anleitung/).filter({ visible: true }).first(), path).toBeVisible()
+  }
+  // Nach der berichtigten Anleitung gemessen: keine Kennzeichnung.
+  await page.evaluate(() => {
+    const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    for (const r of store.athletes[0].results) r.protocol.version = '1.1'
+    localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+  })
+  for (const path of ['/uebersicht', '/diagnostik/t1/abschluss']) {
+    await page.goto(path, { waitUntil: 'domcontentloaded' })
+    await expect(page.locator('main').getByText(/Special Judo/).first()).toBeVisible()
+    await expect(page.getByText(/Frühere Anleitung/)).toHaveCount(0)
+  }
 })

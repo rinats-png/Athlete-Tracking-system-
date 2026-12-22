@@ -9,11 +9,12 @@ Stand: 22. Dezember 2026
 
 ## Stand 22.12. — Mängel der unabhängigen Abnahme
 
-Behoben mit Regressionsfällen in `tests/umbau-maengel.spec.ts`: M2–M12 und N2 (M1 und M13 liegen bei der Vergleichsgruppen-Auswahl und dem Gruppenrang).
+Behoben mit Regressionsfällen in `tests/umbau-maengel.spec.ts`: M2–M12 und N2, dazu aus der Abnahme P0: Uhr mit Pausen (SWFT, SJFT), Partnerzahl SWFT, Bild Anzuggriff, Datenqualität mit nachgetragenem Alter, Kennzeichnung alter Protokollwerte (M1 und M13 liegen bei der Vergleichsgruppen-Auswahl und dem Gruppenrang).
 
 | Was | Wartet auf |
 |---|---|
 | Gruppentest: 38 von 160 Tests haben als Leistungswert eine abgeleitete Kennzahl ohne eigenes Feld (z. B. `one_rm_kg`). Der Katalog nennt dafür keine Spanne, ein Tippfehler wird dort nicht erkannt | Fachentscheidung über Spannen |
+| Quellenstufen stehen weiter als Text in der Durchführung von SJFT, SWFT und Judogi-Halten (`testProcedureLibrary.ts`) | Entscheidung, ob die Referenzsperre auch für diesen Text gilt |
 | `planFit`: Taekwondo, Karate, Ju-Jutsu, Pencak Silat und Fechten sind keinem Planziel zugeordnet, Kampfsportvorlagen gelten dort als «Anderer Schwerpunkt» | Fachentscheidung |
 
 ## Stand 22.12. — Altvergleiche zurückgezogen (Umbau, Sprint sperren)
