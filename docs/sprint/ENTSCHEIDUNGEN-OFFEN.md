@@ -34,7 +34,7 @@ entscheidungsreif sind und die nur der Betreiber entscheiden oder freigeben kann
 ## Nur du kannst es tun (keine Entscheidung)
 
 - Messung am Pixel 10 Pro XL und echte Videos (Lauf, Hantel, Kamera-Zähler), ggf. Kraftplatte oder Wegaufnehmer: `docs/r13/pixel-lenovo-anleitung.md`.
-- Produktvorschauen aus dem externen Ordner in der Cloud zugänglich machen, falls das Design dagegen geprüft werden soll.
+- Erledigt: Die Produktvorschauen sind in der Cloud lesbar (22.12., 16:30).
 
 ## Abfrage zu Nr. 1 (nur lesend)
 
