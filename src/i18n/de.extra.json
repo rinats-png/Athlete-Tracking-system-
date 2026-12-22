@@ -2777,7 +2777,7 @@
         "fitness": "Fitness",
         "fatigue": "Ermüdung",
         "ramp": "Anstieg 7 Tage",
-        "note": "Form = Fitness minus Ermüdung (Banister, 42 und 7 Tage). Die Belastung ist Dauer mal Pulsanteil zum Quadrat. KYDON-Regel, nicht wissenschaftlich geprüft: Die Grenzen der Wörter hat KYDON selbst gewählt. «Frisch» heisst nur weniger Belastung als zuvor und ist keine Freigabe.",
+        "note": "Form = Fitness minus Ermüdung (Banister, 42 und 7 Tage). Die Belastung ist Dauer mal Pulsanteil zum Quadrat. KYDON-Regel, nicht wissenschaftlich geprüft: Die Grenzen der Wörter hat KYDON selbst gewählt. «Frisch» heißt nur weniger Belastung als zuvor und ist keine Freigabe.",
         "estimated": "Bei {{n}} Einheiten ohne Puls ist die Belastung geschätzt."
       },
       "year": {
@@ -2793,9 +2793,10 @@
         "title": "Wochenumfang",
         "sub": "Kilometer je Woche und Wochen mit mindestens drei Läufen",
         "noGoal": "Noch kein Wochenziel ableitbar",
-        "ringsAlt": "Diese Woche {{week}} Prozent des Kilometerziels, {{hits}} von 6 Wochen mit mindestens drei Läufen",
+        "ringsAlt": "Diese Woche {{week}} Prozent des Kilometerziels; wochen mit mindestens drei Läufen: {{hits}} von {{weeks}}",
+        "ringsAltNoGoal": "Wochen mit mindestens drei Läufen: {{hits}} von {{weeks}}",
         "ringWeek": "Diese Woche",
-        "ringConsistency": "Letzte 6 Wochen mit 3+ Läufen",
+        "ringConsistency": "Jüngste Wochen mit 3+ Läufen",
         "derived": "Das Ziel ist aus deinen letzten Wochen abgeleitet, nicht vorgegeben.",
         "w12": "12 Wochen",
         "w26": "26 Wochen",
@@ -2809,7 +2810,7 @@
         "sub": "Aus deinem stärksten Lauf: VDOT {{vdot}} ({{km}} km am {{date}})",
         "half": "Halbmarathon",
         "marathon": "Marathon",
-        "easy": "KYDON-Regel, nicht wissenschaftlich geprüft: Locker heisst hier nicht schneller als {{fast}} pro km. Fühlt es sich nicht locker an, lauf langsamer.",
+        "easy": "KYDON-Regel, nicht wissenschaftlich geprüft: Locker heißt hier nicht schneller als {{fast}} pro km. Fühlt es sich nicht locker an, lauf langsamer.",
         "target": "Zielstrecke",
         "outlook": {
           "ambitious": "Ehrgeizig",
@@ -2918,7 +2919,7 @@
       "steady": {
         "lead": "Gerade",
         "accent": "kein Hinweis",
-        "text": "In {{hits}} der letzten 6 abgeschlossenen Wochen bist du mindestens dreimal gelaufen. Kein Hinweis ist keine Entwarnung."
+        "text": "Abgeschlossene Wochen mit mindestens drei Läufen: {{hits}} von {{weeks}}. Kein Hinweis ist keine Entwarnung."
       },
       "num": {
         "easyAboveZ3": "über Zone 2",
@@ -2956,7 +2957,7 @@
       },
       "consistency": {
         "title": "Beständigkeit",
-        "text": "{{hits}} von 6 Wochen mit mindestens drei Läufen."
+        "text": "Wochen mit mindestens drei Läufen: {{hits}} von {{weeks}}."
       },
       "habit": {
         "title": "Frühlauf-Anteil",

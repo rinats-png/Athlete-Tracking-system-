@@ -2793,9 +2793,10 @@
         "title": "Weekly volume",
         "sub": "Kilometres per week and weeks with at least three runs",
         "noGoal": "No weekly goal can be derived yet",
-        "ringsAlt": "This week {{week}} percent of the distance target, {{hits}} of 6 weeks with at least three runs",
+        "ringsAlt": "This week {{week}} percent of the distance target; weeks with at least three runs: {{hits}} of {{weeks}}",
+        "ringsAltNoGoal": "Weeks with at least three runs: {{hits}} of {{weeks}}",
         "ringWeek": "This week",
-        "ringConsistency": "Last 6 weeks with 3+ runs",
+        "ringConsistency": "Recent weeks with 3+ runs",
         "derived": "The goal is derived from your recent weeks, not preset.",
         "w12": "12 weeks",
         "w26": "26 weeks",
@@ -2918,7 +2919,7 @@
       "steady": {
         "lead": "Right now",
         "accent": "no hint",
-        "text": "In {{hits}} of the last 6 completed weeks you ran at least three times. No hint does not mean all clear."
+        "text": "Completed weeks with at least three runs: {{hits}} of {{weeks}}. No hint does not mean all clear."
       },
       "num": {
         "easyAboveZ3": "above zone 2",
@@ -2956,7 +2957,7 @@
       },
       "consistency": {
         "title": "Consistency",
-        "text": "{{hits}} of 6 weeks with at least three runs."
+        "text": "Weeks with at least three runs: {{hits}} of {{weeks}}."
       },
       "habit": {
         "title": "Early-run share",

@@ -2793,9 +2793,10 @@
         "title": "Volume hebdomadaire",
         "sub": "Kilomètres par semaine et semaines avec au moins trois sorties",
         "noGoal": "Aucun objectif hebdomadaire déductible pour l'instant",
-        "ringsAlt": "Cette semaine {{week}} pour cent de l’objectif kilométrique, {{hits}} semaines sur 6 avec au moins trois sorties",
+        "ringsAlt": "Cette semaine {{week}} pour cent de l’objectif kilométrique; semaines avec au moins trois sorties : {{hits}} sur {{weeks}}",
+        "ringsAltNoGoal": "Semaines avec au moins trois sorties : {{hits}} sur {{weeks}}",
         "ringWeek": "Cette semaine",
-        "ringConsistency": "6 dernières semaines à 3+ sorties",
+        "ringConsistency": "Dernières semaines à 3+ sorties",
         "derived": "L'objectif est déduit de tes dernières semaines, pas imposé.",
         "w12": "12 semaines",
         "w26": "26 semaines",
@@ -2809,7 +2810,7 @@
         "sub": "À partir de ta meilleure sortie : VDOT {{vdot}} ({{km}} km le {{date}})",
         "half": "Semi-marathon",
         "marathon": "Marathon",
-        "easy": "Règle KYDON, non vérifiée scientifiquement : facile signifie ici pas plus vite que {{fast}} par km. Si cela ne vous paraît pas facile, courez plus lentement.",
+        "easy": "Règle KYDON, non vérifiée scientifiquement : facile signifie ici pas plus vite que {{fast}} par km. Si cela ne te paraît pas facile, cours plus lentement.",
         "target": "Distance visée",
         "outlook": {
           "ambitious": "Ambitieux",
@@ -2864,7 +2865,7 @@
         "noHr": "Séances sans fréquence cardiaque",
         "assumed": "supposée",
         "none": "non déductible",
-        "formula": "Formules : VDOT selon Daniels et Gilbert, temps de course selon Riegel, forme selon Banister. Fréquence cardiaque au seuil, charge sans fréquence cardiaque et classement des sorties sont des hypothèses propres et provisoires. Règle KYDON, non vérifiée scientifiquement : sans votre propre fréquence cardiaque au repos dans le profil, KYDON calcule avec 50 battements. Cela modifie la charge et la courbe de forme."
+        "formula": "Formules : VDOT selon Daniels et Gilbert, temps de course selon Riegel, forme selon Banister. Fréquence cardiaque au seuil, charge sans fréquence cardiaque et classement des sorties sont des hypothèses propres et provisoires. Règle KYDON, non vérifiée scientifiquement : sans ta propre fréquence cardiaque au repos dans le profil, KYDON calcule avec 50 battements. Cela modifie la charge et la courbe de forme."
       },
       "weather": {
         "title": "Météo le jour de la course (facultatif)",
@@ -2918,7 +2919,7 @@
       "steady": {
         "lead": "Pour l’instant",
         "accent": "aucune remarque",
-        "text": "Au cours de {{hits}} des 6 dernières semaines complètes, vous avez couru au moins trois fois. L’absence de remarque n’est pas un feu vert."
+        "text": "Semaines complètes avec au moins trois sorties : {{hits}} sur {{weeks}}. L’absence de remarque n’est pas un feu vert."
       },
       "num": {
         "easyAboveZ3": "au-dessus zone 2",
@@ -2956,7 +2957,7 @@
       },
       "consistency": {
         "title": "Régularité",
-        "text": "{{hits}} semaines sur 6 avec au moins trois sorties."
+        "text": "Semaines avec au moins trois sorties : {{hits}} sur {{weeks}}."
       },
       "habit": {
         "title": "Part des sorties matinales",

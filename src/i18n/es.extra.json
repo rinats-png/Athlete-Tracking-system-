@@ -2793,9 +2793,10 @@
         "title": "Volumen semanal",
         "sub": "Kilómetros por semana y semanas con al menos tres carreras",
         "noGoal": "Aún no se puede deducir un objetivo semanal",
-        "ringsAlt": "Esta semana {{week}} por ciento del objetivo de kilómetros, {{hits}} de 6 semanas con al menos tres carreras",
+        "ringsAlt": "Esta semana {{week}} por ciento del objetivo de kilómetros; semanas con al menos tres carreras: {{hits}} de {{weeks}}",
+        "ringsAltNoGoal": "Semanas con al menos tres carreras: {{hits}} de {{weeks}}",
         "ringWeek": "Esta semana",
-        "ringConsistency": "Últimas 6 semanas con 3+ carreras",
+        "ringConsistency": "Últimas semanas con 3+ carreras",
         "derived": "El objetivo se deduce de tus últimas semanas, no está predefinido.",
         "w12": "12 semanas",
         "w26": "26 semanas",
@@ -2918,7 +2919,7 @@
       "steady": {
         "lead": "Ahora mismo",
         "accent": "sin aviso",
-        "text": "En {{hits}} de las últimas 6 semanas completas has corrido al menos tres veces. Que no haya aviso no significa que no haya riesgo."
+        "text": "Semanas completas con al menos tres carreras: {{hits}} de {{weeks}}. Que no haya aviso no significa que no haya riesgo."
       },
       "num": {
         "easyAboveZ3": "sobre zona 2",
@@ -2956,7 +2957,7 @@
       },
       "consistency": {
         "title": "Constancia",
-        "text": "{{hits}} de 6 semanas con al menos tres carreras."
+        "text": "Semanas con al menos tres carreras: {{hits}} de {{weeks}}."
       },
       "habit": {
         "title": "Proporción de salidas tempranas",

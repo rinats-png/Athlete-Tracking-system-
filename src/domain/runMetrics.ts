@@ -320,13 +320,24 @@ export interface WeekRow {
   km: number
   runs: number
   closed: boolean
+  /** Falsch für Wochen vor der ersten Einheit: unbekannt, nicht «0 km». */
+  recorded?: boolean
 }
 
-/** 52 abgeschlossene Wochen (Mo–So) plus die laufende; Läufe = Lauf und Trail. */
+/**
+ * 52 abgeschlossene Wochen (Mo–So) plus die laufende; Läufe = Lauf und Trail.
+ * Der Bestand beginnt mit der Woche der ersten Einheit (jede Sportart). Leere
+ * Wochen danach sind echte Pausen und zählen als 0.
+ */
 export function weeklyVolume(acts: StoredActivity[], today: string): WeekRow[] {
   const cur = weekStart(today)
   const rows: WeekRow[] = []
-  for (let i = 52; i >= 0; i--) rows.push({ start: shiftDay(cur, -7 * i), km: 0, runs: 0, closed: i > 0 })
+  const first = acts.reduce<string | null>((m, a) => (m == null || a.day < m ? a.day : m), null)
+  const since = first == null ? null : weekStart(first)
+  for (let i = 52; i >= 0; i--) {
+    const start = shiftDay(cur, -7 * i)
+    rows.push({ start, km: 0, runs: 0, closed: i > 0, recorded: since != null && start >= since })
+  }
   const idx = new Map(rows.map((r, i) => [r.start, i]))
   for (const a of acts) {
     if (!isRunOrTrail(a)) continue
@@ -352,7 +363,7 @@ export function weeklyVolume(acts: StoredActivity[], today: string): WeekRow[] {
  * Hinschauen, kein Grenzwert für Verletzungsrisiko.
  */
 export function volumeJump(weeks: WeekRow[]): { start: string; km: number; pct: number } | null {
-  const closed = weeks.filter((w) => w.closed)
+  const closed = weeks.filter((w) => w.closed && w.recorded !== false)
   if (closed.length < 5) return null
   const last = closed[closed.length - 1]
   const avg = mean(closed.slice(-5, -1).map((w) => w.km))
@@ -361,7 +372,7 @@ export function volumeJump(weeks: WeekRow[]): { start: string; km: number; pct: 
 
 /** Wochenziel abgeleitet: Schnitt der letzten vier abgeschlossenen Wochen. */
 export function derivedWeeklyGoal(weeks: WeekRow[]): number | null {
-  const closed = weeks.filter((w) => w.closed).slice(-4)
+  const closed = weeks.filter((w) => w.closed && w.recorded !== false).slice(-4)
   return closed.length === 4 ? mean(closed.map((w) => w.km)) : null
 }
 
@@ -369,6 +380,8 @@ export interface Consistency {
   currentStreak: number
   longestStreak: number
   hitsLastSix: number
+  /** Abgeschlossene Wochen mit Bestand unter den letzten sechs (0–6). */
+  weeksLastSix: number
   activeDays: number
   longestActiveDayStreak: number
 }
@@ -397,7 +410,7 @@ export function consistency(acts: StoredActivity[], today: string): Consistency 
       bestDays = Math.max(bestDays, streak)
     } else streak = 0
   }
-  return { currentStreak: current, longestStreak: longest, hitsLastSix: hit.slice(-6).filter(Boolean).length, activeDays: active.size, longestActiveDayStreak: bestDays }
+  return { currentStreak: current, longestStreak: longest, hitsLastSix: hit.slice(-6).filter(Boolean).length, weeksLastSix: weeks.slice(-6).filter((w) => w.recorded).length, activeDays: active.size, longestActiveDayStreak: bestDays }
 }
 
 // --- Namen: lockere und harte Einheiten ------------------------------------------

@@ -2793,9 +2793,10 @@
         "title": "Ukevolum",
         "sub": "Kilometer per uke og uker med minst tre løpeturer",
         "noGoal": "Ukemål kan ikke utledes ennå",
-        "ringsAlt": "Denne uken {{week}} prosent av kilometermålet, {{hits}} av 6 uker med minst tre løpeturer",
+        "ringsAlt": "Denne uken {{week}} prosent av kilometermålet; uker med minst tre løpeturer: {{hits}} av {{weeks}}",
+        "ringsAltNoGoal": "Uker med minst tre løpeturer: {{hits}} av {{weeks}}",
         "ringWeek": "Denne uken",
-        "ringConsistency": "Siste 6 uker med 3+ løpeturer",
+        "ringConsistency": "Siste uker med 3+ løpeturer",
         "derived": "Målet er utledet fra de siste ukene dine, ikke forhåndsinnstilt.",
         "w12": "12 uker",
         "w26": "26 uker",
@@ -2918,7 +2919,7 @@
       "steady": {
         "lead": "Akkurat nå",
         "accent": "ingen merknad",
-        "text": "I {{hits}} av de siste 6 avsluttede ukene har du løpt minst tre ganger. Ingen merknad er ingen klarering."
+        "text": "Avsluttede uker med minst tre løpeturer: {{hits}} av {{weeks}}. Ingen merknad er ingen klarering."
       },
       "num": {
         "easyAboveZ3": "over sone 2",
@@ -2956,7 +2957,7 @@
       },
       "consistency": {
         "title": "Jevnhet",
-        "text": "{{hits}} av 6 uker med minst tre løpeturer."
+        "text": "Uker med minst tre løpeturer: {{hits}} av {{weeks}}."
       },
       "habit": {
         "title": "Andel tidlige turer",

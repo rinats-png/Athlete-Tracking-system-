@@ -2793,9 +2793,10 @@
         "title": "Ugevolumen",
         "sub": "Kilometer pr. uge og uger med mindst tre løbeture",
         "noGoal": "Intet ugemål kan udledes endnu",
-        "ringsAlt": "Denne uge {{week}} procent af kilometermålet, {{hits}} af 6 uger med mindst tre løbeture",
+        "ringsAlt": "Denne uge {{week}} procent af kilometermålet; uger med mindst tre løbeture: {{hits}} af {{weeks}}",
+        "ringsAltNoGoal": "Uger med mindst tre løbeture: {{hits}} af {{weeks}}",
         "ringWeek": "Denne uge",
-        "ringConsistency": "Seneste 6 uger med 3+ løbeture",
+        "ringConsistency": "Seneste uger med 3+ løbeture",
         "derived": "Målet er udledt af dine seneste uger, ikke forudindstillet.",
         "w12": "12 uger",
         "w26": "26 uger",
@@ -2918,7 +2919,7 @@
       "steady": {
         "lead": "Lige nu",
         "accent": "ingen bemærkning",
-        "text": "I {{hits}} af de seneste 6 afsluttede uger har du løbet mindst tre gange. Ingen bemærkning er ikke en friseddel."
+        "text": "Afsluttede uger med mindst tre løbeture: {{hits}} af {{weeks}}. Ingen bemærkning er ikke en friseddel."
       },
       "num": {
         "easyAboveZ3": "over zone 2",
@@ -2956,7 +2957,7 @@
       },
       "consistency": {
         "title": "Jævnhed",
-        "text": "{{hits}} af 6 uger med mindst tre løbeture."
+        "text": "Uger med mindst tre løbeture: {{hits}} af {{weeks}}."
       },
       "habit": {
         "title": "Andel tidlige ture",

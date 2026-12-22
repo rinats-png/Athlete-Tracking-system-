@@ -146,7 +146,6 @@ test('S15 und S16: Rangfolge der Lauf-Befunde in allen 16 Kombinationen, keiner 
 })
 
 test('A17-1: auch der Befund «Tempo bei gleichem Puls hat sich bewegt» gilt nicht als belegt', () => {
-  test.fail(true, 'Mangel A17-1: ab 10 Läufen «Belegt durch deine Daten», obwohl 10 s/km und 10 Läufe eigene Setzungen sind')
   const m = { ...metriken({ overload: false, jump: false, easy: false, hard: false }), paceAtHr: { deltaSPerKm: -10, runsInBand: 10, bandLo: 140, bandHi: 150 } } as unknown as RunMetrics
   const f = findFinding(m)
   if (f.kind !== 'progress') return // dann wird der Fall unerwartet grün und fällt auf

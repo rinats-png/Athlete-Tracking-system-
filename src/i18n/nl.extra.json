@@ -2793,9 +2793,10 @@
         "title": "Weekomvang",
         "sub": "Kilometers per week en weken met minstens drie loopjes",
         "noGoal": "Nog geen weekdoel af te leiden",
-        "ringsAlt": "Deze week {{week}} procent van het kilometerdoel, {{hits}} van 6 weken met minstens drie loopjes",
+        "ringsAlt": "Deze week {{week}} procent van het kilometerdoel; weken met minstens drie loopjes: {{hits}} van {{weeks}}",
+        "ringsAltNoGoal": "Weken met minstens drie loopjes: {{hits}} van {{weeks}}",
         "ringWeek": "Deze week",
-        "ringConsistency": "Laatste 6 weken met 3+ loopjes",
+        "ringConsistency": "Recente weken met 3+ loopjes",
         "derived": "Het doel is afgeleid van je laatste weken, niet vooraf ingesteld.",
         "w12": "12 weken",
         "w26": "26 weken",
@@ -2918,7 +2919,7 @@
       "steady": {
         "lead": "Nu",
         "accent": "geen aandachtspunt",
-        "text": "In {{hits}} van de laatste 6 afgeronde weken heb je minstens drie keer gelopen. Geen aandachtspunt betekent niet dat alles in orde is."
+        "text": "Afgeronde weken met minstens drie loopjes: {{hits}} van {{weeks}}. Geen aandachtspunt betekent niet dat alles in orde is."
       },
       "num": {
         "easyAboveZ3": "boven zone 2",
@@ -2956,7 +2957,7 @@
       },
       "consistency": {
         "title": "Regelmaat",
-        "text": "{{hits}} van 6 weken met minstens drie loopjes."
+        "text": "Weken met minstens drie loopjes: {{hits}} van {{weeks}}."
       },
       "habit": {
         "title": "Aandeel vroege loopjes",

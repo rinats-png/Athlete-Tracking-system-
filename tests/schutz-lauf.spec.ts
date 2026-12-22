@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { findInsights } from '../src/domain/runFinding'
+import { easyPaceVisible } from '../src/domain/planMode'
 import { computeRunMetrics, shiftDay } from '../src/domain/runMetrics'
 import type { StoredActivity } from '../src/lib/store/localStore'
 import { openDemo, readDict } from './helpers'
@@ -22,7 +23,12 @@ test.describe('Texte in allen Sprachen', () => {
       const r = readDict(lang).runs
       for (const s of [r.finding.steady.lead, r.finding.steady.accent, r.finding.steady.text, r.finding.num.weeksHit, r.dash.week.sub, r.dash.week.ringConsistency, r.insight.consistency.text])
         expect(s).not.toMatch(GOAL[lang])
-      for (const s of [r.finding.steady.text, r.insight.consistency.text, r.dash.week.ringsAlt]) expect(s).toContain('{{hits}}')
+      for (const s of [r.finding.steady.text, r.insight.consistency.text, r.dash.week.ringsAlt, r.dash.week.ringsAltNoGoal]) {
+        expect(s).toContain('{{hits}}')
+        // Bei kurzem Bestand gibt es keine sechs Wochen.
+        expect(s).toContain('{{weeks}}')
+      }
+      expect(r.dash.week.ringConsistency).not.toContain('6')
       for (const s of [r.finding.num.weeksHit, r.dash.week.ringConsistency]) expect(s).toContain('3+')
     })
 
@@ -76,7 +82,9 @@ test('Nr. 13, 64, 223, 224: die Laufauswertung sagt, was gezählt und angenommen
   await expect(week).not.toContainText('Wochenziel erreichst')
   await expect(page.getByTestId('runs-form')).toContainText('ist keine Freigabe')
   await expect(page.getByTestId('runs-data')).toContainText('mit 50 Schlägen')
-  await expect(page.getByTestId('runs-pred')).toContainText(/nicht schneller als \d+:\d\d/)
+  // Nr. 224: ungeprüft, also nur in der Vorschau (Regel 11).
+  if (process.env.VITE_TRAINING_PLAN === 'preview') await expect(page.getByTestId('runs-pred')).toContainText(/nicht schneller als \d+:\d\d/)
+  else await expect(page.getByTestId('runs-pred')).not.toContainText('nicht schneller als')
   await expect(page.getByTestId('runs-pred')).not.toContainText('Lockeres Tempo:')
   const shoes = page.getByTestId('runs-shoes')
   await expect(shoes).toContainText('Ab 600 km farbig markiert')
@@ -88,4 +96,62 @@ test('Nr. 178: kein Hinweis ist keine Entwarnung', async ({ page }) => {
   await openDemo(page)
   await page.goto('/hinweise', { waitUntil: 'domcontentloaded' })
   await expect(page.getByText('Kein Hinweis ist keine Entwarnung.')).toBeVisible()
+})
+
+test('Nr. 224: lockeres Tempo nur in der Vorschau, bis der Betreiber entscheidet', () => {
+  expect((['off', 'live', 'preview'] as const).map(easyPaceVisible)).toEqual([false, false, true])
+})
+
+test('Nr. 3 der Gegenprüfung: französisch duzt, deutsch schreibt «heißt»', () => {
+  const fr = readDict('fr').runs
+  for (const s of [fr.finding.steady.text, fr.dash.pred.easy, fr.dash.data.formula]) expect(s).not.toMatch(/\b(vous|votre|vos)\b/i)
+  const de = readDict('de').runs
+  for (const s of [de.dash.pred.easy, de.dash.form.note]) expect(s).not.toContain('heisst')
+})
+
+/** Je Woche ab Montag, 1. Juni 2026: Kilometer, verteilt auf drei Läufe; 0 = keine Einheit. */
+function weeks(kms: number[], extra: StoredActivity[] = []): StoredActivity[] {
+  const runs = kms.flatMap((k, w) =>
+    k === 0 ? [] : [1, 3, 5].map((d) => ({ ...act(0), id: `w${w}-${d}`, day: shiftDay('2026-06-01', w * 7 + d), distanceM: (k * 1000) / 3 })),
+  )
+  return [...runs, ...extra]
+}
+
+test.describe('Kurzer Bestand: Wochen vor der ersten Einheit sind unbekannt, nicht null', () => {
+  test('9 Läufe in 3 Wochen: kein Sprung, kein Wochenziel, «2 von 2»', () => {
+    const m = computeRunMetrics(weeks([30, 30, 30]))!
+    expect(m.jump).toBeNull()
+    expect(m.weeklyGoal).toBeNull()
+    expect(m.consistency.hitsLastSix).toBe(2)
+    expect(m.consistency.weeksLastSix).toBe(2)
+    expect(findInsights(m).find((x) => x.key === 'consistency')!.value).toEqual({ type: 'text', text: '2/2' })
+  })
+
+  test('echte leere Wochen mitten im Verlauf zählen weiter als 0: die Pause lässt die Warnung stehen', () => {
+    const m = computeRunMetrics(weeks([30, 30, 0, 0, 40, 3]))!
+    expect(m.jump).toMatchObject({ km: expect.closeTo(40, 6), pct: 167 })
+    expect(m.weeklyGoal).toBeCloseTo(17.5, 6)
+    expect(m.consistency.weeksLastSix).toBe(5)
+  })
+
+  test('der Bestand beginnt mit der ersten Einheit jeder Sportart', () => {
+    const bike = { ...act(0), id: 'bike', sport: 'bike', day: '2026-06-02', gear: null } as StoredActivity
+    const m = computeRunMetrics(weeks([0, 0, 30, 0, 40, 3], [bike]))!
+    expect(m.jump).not.toBeNull()
+    expect(m.weeklyGoal).not.toBeNull()
+  })
+})
+
+test('Kurzer Bestand auf dem Bildschirm: kein Ziel, kein Sprung', async ({ page }) => {
+  await openDemo(page)
+  await page.goto('/analyse/laeufe', { waitUntil: 'domcontentloaded' })
+  const head = csv().split('\n')[0]
+  const rows = [head, ...csv().split('\n').slice(1, 10)]
+  await page.getByTestId('runs-file').setInputFiles({ name: 'activities.csv', mimeType: 'text/csv', buffer: Buffer.from(rows.join('\n'), 'utf-8') })
+  await page.getByTestId('runs-apply').click()
+  const week = page.getByTestId('runs-week')
+  await expect(week).toContainText('Noch kein Wochenziel ableitbar')
+  await expect(week).toContainText('2/2')
+  await expect(week).not.toContainText('/6')
+  await expect(week.locator('svg[aria-label*="Kilometerziel"]')).toHaveCount(0)
 })

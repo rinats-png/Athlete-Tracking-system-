@@ -10,6 +10,7 @@ import { forecastWindow, msToKmh, type Place, type RaceWeather } from '@/domain/
 import { findPlaces, METEO_ATTRIBUTION, raceDayWeather, raceWeatherEnabled } from '@/lib/openMeteo'
 import { ageFromBirthDate, formatDate, formatNumber } from '@/lib/format'
 import { riegelExponent, riegelGroup } from '@/domain/riegel'
+import { easyPaceVisible, planMode } from '@/domain/planMode'
 import type { StoredActivity } from '@/lib/store/localStore'
 import type { AppLocale } from '@/i18n/locales'
 
@@ -273,19 +274,20 @@ function WeekPanel({ m }: { m: RunMetrics }) {
   const bw = Math.min(24, 330 / rows.length - 3)
   const step = 340 / rows.length
   const weekPct = goal ? cur.km / goal : 0
-  const consistPct = m.consistency.hitsLastSix / 6
+  const { hitsLastSix: hits, weeksLastSix: weeksSeen } = m.consistency
+  const consistPct = weeksSeen ? hits / weeksSeen : 0
   return (
     <Panel className="mb-4" data-testid="runs-week">
       <PanelHeader title={t('runs.dash.week.title')} subtitle={goal ? t('runs.dash.week.sub') : t('runs.dash.week.noGoal')} />
       <div className="px-4 py-3">
         <div className="flex items-center gap-4">
-          <svg viewBox="0 0 140 140" width="132" role="img" aria-label={t('runs.dash.week.ringsAlt', { week: Math.round(weekPct * 100), hits: m.consistency.hitsLastSix })}>
+          <svg viewBox="0 0 140 140" width="132" role="img" aria-label={goal ? t('runs.dash.week.ringsAlt', { week: Math.round(weekPct * 100), hits, weeks: weeksSeen }) : t('runs.dash.week.ringsAltNoGoal', { hits, weeks: weeksSeen })}>
             <Ring r={58} value={weekPct} color="var(--accent)" />
             <Ring r={42} value={consistPct} color="var(--accent-glow)" />
           </svg>
           <div className="flex-1 text-[13px]">
             <div className="flex justify-between"><span>{t('runs.dash.week.ringWeek')}</span><b className="readout font-normal">{goal ? `${Math.round(weekPct * 100)} %` : '–'}</b></div>
-            <div className="flex justify-between"><span>{t('runs.dash.week.ringConsistency')}</span><b className="readout font-normal">{m.consistency.hitsLastSix}/6</b></div>
+            <div className="flex justify-between"><span>{t('runs.dash.week.ringConsistency')}</span><b className="readout font-normal">{hits}/{weeksSeen}</b></div>
             {goal && <p className="mt-2 text-[11px] text-ink-muted">{t('runs.dash.week.derived')}</p>}
           </div>
         </div>
@@ -309,7 +311,7 @@ function WeekPanel({ m }: { m: RunMetrics }) {
         {goal && <p className="text-[11px] text-ink-muted">{t('runs.dash.week.goalLine', { km: formatNumber(goal, locale, 0) })}</p>}
         <div className="mt-3 grid grid-cols-2 gap-2">
           {[
-            ['runs.finding.num.weeksHit', `${m.consistency.hitsLastSix}/6`],
+            ['runs.finding.num.weeksHit', `${hits}/${weeksSeen}`],
             ['runs.dash.week.active', m.consistency.activeDays],
           ].map(([k, v]) => (
             <div key={k as string} className="rounded-md bg-surface-sunken px-3 py-2.5">
@@ -345,7 +347,7 @@ function PredictionPanel({ m }: { m: RunMetrics }) {
             <b className="readout text-[20px] font-light">{clock(x.low)}{x.low !== x.high ? `–${clock(x.high)}` : ''}</b>
           </div>
         ))}
-        {m.easyPace && <p className="mt-1 text-[12px] text-ink-secondary">{t('runs.dash.pred.easy', { fast: pace(m.easyPace.fast) })}</p>}
+        {m.easyPace && easyPaceVisible(planMode(import.meta.env?.VITE_TRAINING_PLAN)) && <p className="mt-1 text-[12px] text-ink-secondary">{t('runs.dash.pred.easy', { fast: pace(m.easyPace.fast) })}</p>}
       </div>
       <div className="border-t border-line px-4 py-3">
         <Label>{t('runs.dash.pred.target')}</Label>

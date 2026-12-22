@@ -250,6 +250,9 @@ test.describe('Hinweise im Bildschirm', () => {
 
     await expect(page.getByText('Auffälligkeiten')).toBeVisible()
     await expect(page.getByText(/\d+ Messung(en)?$|gut belegt|eingeschränkt belegt|schwach belegt/).first()).toBeVisible()
+    // An der Empfehlung steht die Zahl der Messungen, nie eine Belegstärke.
+    await expect(page.getByTestId('recommendation').first()).toBeVisible()
+    for (const row of await page.getByTestId('recommendation').all()) await expect(row).not.toContainText(/gut belegt|eingeschränkt belegt|schwach belegt/)
     await expect(page.getByText('Nächster Termin')).toBeVisible()
     // Die Herleitung des Terminvorschlags steht dabei, nicht in einer Fussnote.
     await expect(page.getByText(/Voreinstellung dieser App|letzte Messung/).first()).toBeVisible()

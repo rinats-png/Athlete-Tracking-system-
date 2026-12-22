@@ -2793,9 +2793,10 @@
         "title": "Veckovolym",
         "sub": "Kilometer per vecka och veckor med minst tre löppass",
         "noGoal": "Inget veckomål kan härledas ännu",
-        "ringsAlt": "Den här veckan {{week}} procent av kilometermålet, {{hits}} av 6 veckor med minst tre löppass",
+        "ringsAlt": "Den här veckan {{week}} procent av kilometermålet; veckor med minst tre löppass: {{hits}} av {{weeks}}",
+        "ringsAltNoGoal": "Veckor med minst tre löppass: {{hits}} av {{weeks}}",
         "ringWeek": "Den här veckan",
-        "ringConsistency": "Senaste 6 veckorna med 3+ pass",
+        "ringConsistency": "Senaste veckorna med 3+ pass",
         "derived": "Målet är härlett från dina senaste veckor, inte förinställt.",
         "w12": "12 veckor",
         "w26": "26 veckor",
@@ -2918,7 +2919,7 @@
       "steady": {
         "lead": "Just nu",
         "accent": "ingen flagga",
-        "text": "Under {{hits}} av de 6 senaste avslutade veckorna har du sprungit minst tre gånger. Ingen flagga är inget klartecken."
+        "text": "Avslutade veckor med minst tre löppass: {{hits}} av {{weeks}}. Ingen flagga är inget klartecken."
       },
       "num": {
         "easyAboveZ3": "över zon 2",
@@ -2956,7 +2957,7 @@
       },
       "consistency": {
         "title": "Jämnhet",
-        "text": "{{hits}} av 6 veckor med minst tre löppass."
+        "text": "Veckor med minst tre löppass: {{hits}} av {{weeks}}."
       },
       "habit": {
         "title": "Andel tidiga turer",
