@@ -2,17 +2,985 @@
  "stand": "2026-12-22",
  "gruppe": "B",
  "hinweis": "KI-Recherche und KI-Prüfung, keine menschliche Fachprüfung, keine Freigabe.",
- "geprueft": 64,
+ "geprueft": 72,
  "von": 96,
  "zaehlung": {
   "fremdvergleich_nutzbar": 2,
-  "zusaetzliche_testvariante_moeglich": 8,
-  "nutzungsstatus_ungeklaert": 2,
-  "quelle_vorhanden_protokoll_abweichend": 33,
+  "zusaetzliche_testvariante_moeglich": 10,
+  "nutzungsstatus_ungeklaert": 5,
+  "quelle_vorhanden_protokoll_abweichend": 35,
   "quelle_gefunden_nicht_ausreichend_geprueft": 6,
-  "keine_quelle_gefunden": 13
+  "keine_quelle_gefunden": 14
  },
  "tests": [
+  {
+   "familie": "01-klimmzug",
+   "test": "pull_up_max_reps",
+   "status": "zusaetzliche_testvariante_moeglich",
+   "weitere_status": [],
+   "kurzbefund": "Beste freie Vergleichsgruppe: norwegische Musterung, 17–21 Jahre (18847 Männer, 11927 Frauen). Obergriff, Streckhang, Kinn über dem Balken, volle Streckung und kein Schwung sind dort vorgeschrieben. Die App lässt die Griffart frei; der Vergleich braucht deshalb eine feste oder erfasste Angabe «Obergriff». Die anderen Gruppen bleiben getrennt und sind nicht freigegeben.",
+   "quellen": [
+    {
+     "titel": "Reference data on anthropometrics, aerobic fitness and muscle strength in young Norwegian men and women",
+     "autoren": "Aandstad",
+     "jahr": 2021,
+     "zeitschrift": "European Journal of Applied Physiology",
+     "doi": "10.1007/s00421-021-04784-4",
+     "url": "https://doi.org/10.1007/s00421-021-04784-4",
+     "doi_geprueft": true,
+     "population": "Musterung Stufe 2 (Pflicht, aber nach Selbstauskunft vorausgewählt), Norwegen, 17–21 J., m und w, Klimmzüge Herbst 2017 bis Frühjahr 2019",
+     "n": "18847 m, 11927 w",
+     "kennzahl": "Median/IQR und Perzentile 5–95 Wiederholungen",
+     "protokollvergleich": "Obergriff, senkrechter Hang mit gestreckten Armen und Beinen, Kinn über den Balken, volle Streckung, kein Kicken oder Schwingen: passt zur App-Vorschrift bis auf die dort freie Griffart. Abweichungen: konvexer 2×6-Zoll-Balken statt Rundstange; Aufwärmen mit u. a. 10 Liegestützen. Horizontale Ersatzzüge nur, wenn kein vertikaler Klimmzug gelang; in der Perzentiltabelle stehen alle H-Werte unter den V-Werten.",
+     "passung": "passt mit Auflage",
+     "fundstelle": "Tab. 1; Online Resource 6 (MOESM2), Zeile Pull-ups",
+     "lizenz": "CC BY 4.0",
+     "lizenz_beleg": "Lizenztext im Volltext; Crossref; Europe PMC",
+     "lizenzklasse": "frei",
+     "gelesen": "voll",
+     "wertart": "Perzentile",
+     "neu_gegenueber_welle1": true
+    },
+    {
+     "titel": "Four-Year Training Course for Police Officers (CFOP) and Fitness Outcomes of Police Academy Cadets: A Cohort Study from 2004 to 2020",
+     "autoren": "Massuça u. a.",
+     "jahr": 2023,
+     "zeitschrift": "Healthcare",
+     "doi": "10.3390/healthcare11212901",
+     "url": "https://doi.org/10.3390/healthcare11212901",
+     "doi_geprueft": true,
+     "population": "Polizeiakademie-Kadetten Portugal, m und w, 2004–2020 (nach Aufnahmeprüfung)",
+     "n": "Messungen (nicht Personen): 1848 m, 284 w; Personen höchstens 555 m, 131 w",
+     "kennzahl": "Mittel/SD und Perzentile P5–P95",
+     "protokollvergleich": "Obergriff etwas weiter als schulterbreit, gestreckte Ellbogen, Kinn über die Stange, zurück in die Ausgangsstellung; Schwung nicht geregelt. Werte sind Messungen über bis zu fünf Zeitpunkte derselben Personen, auch nach Ausbildungsjahren.",
+     "passung": "passt mit Auflage",
+     "fundstelle": "Tab. 4, Block Total, Zeile Pull-ups",
+     "lizenz": "CC BY 4.0",
+     "lizenz_beleg": "Lizenztext im Volltext; Crossref",
+     "lizenzklasse": "frei",
+     "gelesen": "voll",
+     "wertart": "Perzentile|Mittel/SD",
+     "neu_gegenueber_welle1": true
+    },
+    {
+     "titel": "Percentile Curves for Multiple Physical Fitness Components Among Chinese Han Children and Adolescents Aged 7-18 Years From a National Survey Based on the Total and the Normal Weight Population",
+     "autoren": "Ma u. a.",
+     "jahr": 2022,
+     "zeitschrift": "Frontiers in Nutrition",
+     "doi": "10.3389/fnut.2021.770349",
+     "url": "https://doi.org/10.3389/fnut.2021.770349",
+     "doi_geprueft": true,
+     "population": "Han-chinesische Jungen 13–18 J., nationale Schülererhebung 2014, 31 Provinzen",
+     "n": "53207 laut Fig. 1 (13–18 J. zusammen; dieselbe Zahl steht dort auch beim schrägen Klimmzug, und für Normalgewichtige sind mit 53212 mehr angegeben). Tab. S1 nennt n je Alter nur für beide Geschlechter zusammen und nicht je Test.",
+     "kennzahl": "GAMLSS-Perzentile P5–P95 je Alter",
+     "protokollvergleich": "Sprung in den Streckhang, Ausschwingen abwarten, Kinn über die Stange, zurück in den Streckhang. Griffart in Arbeit und Supplement nicht genannt; Schwung während des Satzes nicht geregelt.",
+     "passung": "offen",
+     "fundstelle": "Ergänzungstab. S12 (Gesamtpopulation; S13 = Normalgewicht); Fig. 1 (n: dort 53207 gesamt, aber 53212 normalgewichtig, Widerspruch)",
+     "lizenz": "CC BY 4.0",
+     "lizenz_beleg": "Crossref-Lizenzfeld und Europe PMC (cc by)",
+     "lizenzklasse": "frei",
+     "gelesen": "voll",
+     "wertart": "Perzentile",
+     "neu_gegenueber_welle1": true
+    },
+    {
+     "titel": "Endurance tests capture complementary dimensions of physical performance",
+     "autoren": "Kellner u. a.",
+     "jahr": 2026,
+     "zeitschrift": "Frontiers in Physiology",
+     "doi": "10.3389/fphys.2026.1973746",
+     "url": "https://doi.org/10.3389/fphys.2026.1973746",
+     "doi_geprueft": true,
+     "population": "Erstsemester einer Militäruniversität, Tschechien, m 20,9 ± 1,2 J.",
+     "n": "157 m (w: nur Halten, n=29)",
+     "kennzahl": "Mittel/SD/Median (Männer)",
+     "protokollvergleich": "Nur «overhand grip» und «correctly completed repetitions»; Start, Kinnregel, Streckung und Schwung nicht beschrieben.",
+     "passung": "offen",
+     "fundstelle": "Deskriptivtabelle, Zeile M Pull-up (rep)",
+     "lizenz": "CC BY 4.0",
+     "lizenz_beleg": "Crossref-Lizenzfeld und Europe PMC (cc by)",
+     "lizenzklasse": "frei",
+     "gelesen": "voll",
+     "wertart": "Mittel/SD",
+     "neu_gegenueber_welle1": true
+    },
+    {
+     "titel": "Physical Fitness Index and body mass index: A cross‐sectional study based on 1.3 million college students",
+     "autoren": "Yin u. a.",
+     "jahr": 2025,
+     "zeitschrift": "PLOS One",
+     "doi": "10.1371/journal.pone.0335194",
+     "url": "https://doi.org/10.1371/journal.pone.0335194",
+     "doi_geprueft": true,
+     "population": "Studierende (Bachelor) 18–24 J., Hochschulen der Provinz Jiangsu, China, 2021; Kranke und Unwillige sowie Extremwerte ausgeschlossen",
+     "n": "706858 m (Studienjahre 1–4: 211463, 208673, 188148, 98574)",
+     "kennzahl": "Mittel/SD je Studienjahr und gesamt",
+     "protokollvergleich": "Handflächen nach vorn (Obergriff), Kinn über die Stange, deutlicher Schwung verboten: passt. Abweichung: Unten genügt ein Ellbogenwinkel über 150 Grad; die App verlangt volle Streckung. Nur Mittel und SD, die SD ist fast so groß wie das Mittel (stark schiefe Verteilung).",
+     "passung": "passt mit Auflage",
+     "fundstelle": "Tab. 3, Spalte Pull-up (Times); Methode «Pull-up (for males)»",
+     "lizenz": "CC BY 4.0",
+     "lizenz_beleg": "Lizenztext im Volltext (CC BY); Crossref; Europe PMC",
+     "lizenzklasse": "frei",
+     "gelesen": "voll",
+     "wertart": "Mittel/SD",
+     "neu_gegenueber_welle1": true
+    }
+   ],
+   "alternativtest": null,
+   "alternativtest_grund_wenn_null": "Der Test selbst ist mit freien Werten belegt (Norwegen). Für Personen ohne vollen Klimmzug wäre ein horizontaler Zug sinnvoll, der norwegische (Fersen auf einer Bank, Brust an den Balken) ist aber eine andere Aufgabe und hier nicht geprüft.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex",
+     "Zenodo",
+     "Figshare",
+     "WebSearch"
+    ],
+    "sprachen": [
+     "en",
+     "de",
+     "es",
+     "pt",
+     "fr",
+     "ru",
+     "pl",
+     "ja",
+     "ko",
+     "zh",
+     "tr"
+    ],
+    "suchbegriffe": [
+     "\"pull-up\" AND (normative OR percentile OR \"reference values\") AND (adults OR military OR students)",
+     "\"pull-ups\" AND (recruits OR cadets OR soldiers) AND (percentile OR normative) AND \"body mass\"",
+     "Klimmzüge Normwerte Erwachsene Bundeswehr Studie Perzentile",
+     "dominadas valores normativos percentiles",
+     "barra fixa valores normativos percentis militares",
+     "tractions à la barre fixe normes percentiles",
+     "подтягивания на перекладине нормативные значения юношей обследование",
+     "podciąganie na drążku normy percentyle studenci",
+     "懸垂 回数 基準値 体力テスト 大学生",
+     "턱걸이 국민체력 규준 남자 대학생",
+     "引体向上 大学生 体质健康 百分位数 常模",
+     "barfiks norm değerleri üniversite öğrencileri",
+     "Zenodo/Figshare: pull-ups normative dataset",
+     "Endurteil: \"pull-ups\" AND percentile AND (police OR firefighter OR soldiers OR cadets) AND overhand",
+     "Endurteil: \"pull-ups\" AND \"overhand grip\" AND (percentiles OR percentile)",
+     "Endurteil: \"pull-ups\" AND \"Chinese National Student Physical Fitness Standard\" AND \"college students\" AND percentile",
+     "Endurteil: 国家学生体质健康标准 引体向上 测试方法 双手正握杠 两手与肩同宽 直臂悬垂 下颌超过横杠上缘",
+     "Endurteil: pull-ups maximum repetitions dataset (Figshare)"
+    ],
+    "nicht_erreichbar": [
+     "OSF, Dryad, MDPI-Seiten und CyberLeninka per curl gesperrt (nur über WebSearch/Europe PMC/OpenAlex)",
+     "Amtliche chinesische Testanleitung zum Griff: in den geöffneten Dokumenten nur Bewertungstabellen, keine Ausführungsregel gefunden"
+    ],
+    "zitationen_verfolgt": [
+     "10.1007/s00421-021-04784-4 (Vorwärtszitationen)"
+    ]
+   },
+   "naechster_schritt": "Produktentscheid: «Obergriff» in der Anleitung festschreiben oder abfragen, danach Norwegen einbauen.",
+   "endurteil": {
+    "status_begruendung": "Drei Punkte entscheiden. (1) App: voller Hang, Kinn über die Stange, volle Streckung, kein Schwung. Die Griffart ist nur «vor dem Satz festzulegen» und wird nicht gespeichert; ein Messverfahren wird bei diesem Test nicht abgefragt. Zwar gibt es den Untergriff als eigenen Test, doch zwei Sportprofile führen diesen Test als «chin-up» bzw. «Pull-up/Chin-up-Varianten». Ein ehrlicher Vergleich braucht darum die Angabe Obergriff. (2) Norwegen: Die Ersatzübung war nur erlaubt, wenn kein vertikaler Zug gelang. In Online Resource 6 liegen alle H-Werte unter den V-Werten, bei n aller Personen: Männer 5-H, 9-H, dann 2-V; Frauen bis 12-H, dann 2-V. Auch die Quartile der Tab. 1 passen nur zur Gesamtreihe. Die V-Perzentile sind damit Ränge unter allen Getesteten und gültig. Zu Klimmzügen nennt die Arbeit eine Wiederholungszuverlässigkeit von ICC 0,95–0,96 (33 Personen, aus einer Vorarbeit zitiert). (3) Die übrigen Gruppen sind schwächer: Portugal Messungen statt Personen, China ohne Griff und mit widersprüchlichem n, Tschechien ohne Ausführungsregeln, Jiangsu ohne volle Streckung und nur mit Mittel/SD. Die frühere Norm (MMA) wurde zurückgezogen, weil CC BY-NC-SA, n = 10, halbe Wiederholungen zählten und die untere Bandgrenze nicht in der Quelle stand; keiner dieser Gründe trifft Norwegen.",
+    "einbaufaehig": true,
+    "auflagen": [
+     "Nur mit fester oder erfasster Angabe «Obergriff»; Ergebnisse ohne Griffangabe, im Untergriff oder im neutralen Griff nicht vergleichen",
+     "Gruppe nennen: «Musterung Norwegen 2017–2019, 17–21 Jahre»; außerhalb 17–21 Jahren kein Vergleich",
+     "Hinweis Vorauswahl: Fittere sind überrepräsentiert; die Autoren schätzen für Ausdauer und Kraft insgesamt 3–8 %, für Klimmzüge selbst gibt es keine Korrektur (N/A)",
+     "Männer: Perzentile ab p20; darunter nur sagen «unter dem 20. Perzentil»",
+     "Frauen: nur p90 und p95; mindestens 80 % schafften keinen vollen Klimmzug. Keine Stufen darunter, keinen Median anzeigen",
+     "Hinweis Gerät: konvexer 2×6-Zoll-Balken statt Rundstange",
+     "Gruppen nie mitteln oder zu einer Skala verbinden"
+    ],
+    "gesperrte_werte": [
+     "Norwegen: alle Perzentile mit H (Männer p5, p10; Frauen p5–p80) und der Frauen-Median der Tab. 1 (horizontal)",
+     "Portugal: Altersblöcke der Tab. 4 (Männer vertauscht: n 200 mit den Werten der über 29-Jährigen aus Tab. 3 steht unter «≤29»)",
+     "Portugal: Block «Total» nicht freigegeben. In sich stimmig (n, Mittel, SD wie Tab. 2; die Altersblöcke sind kleiner, vermutlich weil das Alter nur bei einem Teil vorliegt, 304 Frauen und 1332 Männer in Tab. 2), aber Ränge unter Messungen bis zu fünf Zeitpunkten je Person, p90 = p95 bei Männern (möglicher Deckel)",
+     "China: Tab. S12 vollständig (Griff nicht genannt, n je Alter für Jungen nirgends gedruckt, n in Fig. 1 widersprüchlich)",
+     "Tschechien: Mittel, SD, Median (Ausführung nicht beschrieben)",
+     "Jiangsu: nicht freigegeben, obwohl beide Lesungen gleich sind (unten genügt ein Ellbogenwinkel über 150 Grad; nur Mittel/SD bei stark schiefer Verteilung); Effektgrößen der Tab. 4 passen nicht zu Mittel und SD der Tab. 3"
+    ],
+    "zweitlesung": "Norwegen 14 von 14, Portugal 30 von 30, China 66 von 66, Tschechien 5 von 5 Werten gleich; Jiangsu 10 von 10 Werten gleich",
+    "geaendert_gegenueber_erstlesung": "fremdvergleich_nutzbar → zusaetzliche_testvariante_moeglich (Griffangabe fehlt in der App); von vier Gruppen nur Norwegen freigegeben; Jiangsu neu aufgenommen"
+   }
+  },
+  {
+   "familie": "01-klimmzug",
+   "test": "weighted_pull_up_1rm",
+   "status": "zusaetzliche_testvariante_moeglich",
+   "weitere_status": [],
+   "kurzbefund": "Eine freie Quelle: australische Spezialpolizei (47 Männer), direktes 1RM als Gesamtlast und je Körpermasse. Vergleichbar nur bei 1 Wiederholung im weiten Obergriff; sehr spezielle Gruppe, Alter nicht berichtet. Für Frauen nichts.",
+   "quellen": [
+    {
+     "titel": "Profiling the absolute and relative strength of a special operations police unit",
+     "autoren": "Talaber u. a.",
+     "jahr": 2022,
+     "zeitschrift": "BMC Sports Science, Medicine and Rehabilitation",
+     "doi": "10.1186/s13102-022-00502-5",
+     "url": "https://doi.org/10.1186/s13102-022-00502-5",
+     "doi_geprueft": true,
+     "population": "Männliche Spezialeinsatz-Polizisten, Australien (Alter nicht berichtet; Körpermasse 88,8 kg)",
+     "n": 47,
+     "kennzahl": "Mittel/SD 1RM Gesamtlast (kg) und Gesamtlast/Körpermasse, 5 Zeitpunkte (Zeitpunkt 1 verwenden)",
+     "protokollvergleich": "Gürtel, 1RM = Körpergewicht + Zusatzlast (wie App), Kinn über Stangenhöhe, kein Beinschwung. Die App rechnet bei einer Wiederholung nichts hoch und übernimmt die Gesamtlast direkt; mit 1 Wiederholung ist es dieselbe Größe. Abweichungen: Obergriff weiter als schulterbreit vorgegeben (App: frei), gestreckte Arme beim Start nicht ausdrücklich genannt, Test am zweiten Tag zusammen mit dem Kniebeugen-1RM.",
+     "passung": "passt mit Auflage",
+     "fundstelle": "Ergebnistabelle «Bodyweight, strength data…», Zeilen Pull Up Absolute/Relative, Spalte TP 1; Methode «1RM pull-up»",
+     "lizenz": "CC BY 4.0",
+     "lizenz_beleg": "Lizenztext im Volltext; Crossref; Europe PMC",
+     "lizenzklasse": "frei",
+     "gelesen": "voll",
+     "wertart": "Mittel/SD",
+     "neu_gegenueber_welle1": true
+    },
+    {
+     "titel": "Fitness profile and training of Special Operation Forces: a comparison with sports athletes",
+     "autoren": "Dössegger u. a.",
+     "jahr": 2025,
+     "zeitschrift": "Frontiers in Sports and Active Living",
+     "doi": "10.3389/fspor.2025.1594714",
+     "url": "https://doi.org/10.3389/fspor.2025.1594714",
+     "doi_geprueft": true,
+     "population": "SOF-Anwärter, Operatoren, Sportler, Schweiz, Männer",
+     "n": 262,
+     "kennzahl": "geschätztes 1RM Klimmzug",
+     "protokollvergleich": "1RM aus Wiederholungen mit 12,6-kg-Weste (teils weit über 5 Wdh.) und Plattenträger-Kontext: nicht die Messvorschrift.",
+     "passung": "passt nicht",
+     "fundstelle": "Abschnitt 2 (Equations), Ergebnistabelle",
+     "lizenz": "CC BY 4.0",
+     "lizenz_beleg": "Crossref-Lizenzfeld und Europe PMC (cc by)",
+     "lizenzklasse": "frei",
+     "gelesen": "teilweise",
+     "wertart": "Mittel/SD",
+     "neu_gegenueber_welle1": true
+    }
+   ],
+   "alternativtest": null,
+   "alternativtest_grund_wenn_null": "Kein besser abgesicherter Test für maximale Zugkraft mit freien Normen gefunden.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex"
+    ],
+    "sprachen": [
+     "en",
+     "de",
+     "es",
+     "pt",
+     "fr",
+     "pl",
+     "ru"
+    ],
+    "suchbegriffe": [
+     "weighted pull-up 1RM strength athletes relative strength mean",
+     "\"one repetition maximum\" AND (\"weighted pull-up\" OR \"weighted chin-up\" OR \"pull-up 1RM\")",
+     "weighted pull-up one repetition maximum normative strength standards",
+     "streetlifting weighted pull-up performance competitive athletes",
+     "Klimmzug mit Zusatzgewicht Maximalkraft 1RM Studie",
+     "dominadas lastradas 1RM fuerza relativa estudio",
+     "barra fixa com carga adicional 1RM força relativa",
+     "traction lestée 1RM force relative grimpeurs",
+     "podciąganie z obciążeniem 1RM siła względna",
+     "подтягивание с отягощением максимальная сила стритлифтинг",
+     "Endurteil: weighted pull-up one-repetition maximum strength pronated grip men",
+     "Endurteil: \"1RM\" AND (\"weighted pull-up\" OR \"pull-up 1RM\" OR \"1RM pull-up\")"
+    ],
+    "nicht_erreichbar": [
+     "sportrxiv-Preprint 10.51224/sportrxiv.902 (Calisthenics, Zusatzlast): PDF-Abruf 404"
+    ],
+    "zitationen_verfolgt": []
+   },
+   "naechster_schritt": "Nur zusammen mit der Griffangabe einbauen; nachrangig hinter pull_up_max_reps.",
+   "endurteil": {
+    "status_begruendung": "Direktes 1RM ist kein Widerspruch: Die App übernimmt bei 1 Wiederholung die Gesamtlast unverändert, Epley greift erst ab 2. Weil Griffart und -breite in der App frei sind, braucht der Vergleich eine Variante mit weitem Obergriff. Die Werte sind stimmig (121,43 / 88,84 ≈ 1,37). Schwach bleibt die Gruppe: eine einzige Einheit, Alter aus Sicherheitsgründen nicht berichtet, betreutes Krafttraining.",
+    "einbaufaehig": true,
+    "auflagen": [
+     "Nur bei genau 1 Wiederholung und erfasstem Obergriff (weiter als schulterbreit); hochgerechnete Werte nicht vergleichen",
+     "Nur als Kontext «Spezialeinheit Polizei, Australien, 47 Männer, Alter nicht berichtet»; keine Stufen und keine Perzentile",
+     "Nur Zeitpunkt 1; die Autoren warnen selbst, dass ein einzelner Zeitpunkt für Normwerte nicht ideal ist",
+     "Hinweis: Quelle nennt den Streckhang beim Start nicht ausdrücklich",
+     "Nur Männer"
+    ],
+    "gesperrte_werte": [
+     "Zeitpunkte 2–5 (dieselben Personen nach Training)",
+     "Geschätzte 1RM aus 10.3389/fspor.2025.1594714"
+    ],
+    "zweitlesung": "6 von 6 Werten gleich",
+    "geaendert_gegenueber_erstlesung": "fremdvergleich_nutzbar → zusaetzliche_testvariante_moeglich; Auflage 1 Wiederholung und weiter Obergriff"
+   }
+  },
+  {
+   "familie": "01-klimmzug",
+   "test": "chin_up_max_reps",
+   "status": "keine_quelle_gefunden",
+   "weitere_status": [],
+   "kurzbefund": "Keine Studie mit eindeutigem Untergriff und Vergleichswerten gefunden. Die Pekinger Spur ist sehr wahrscheinlich ein Obergriff.",
+   "quellen": [
+    {
+     "titel": "The relationship between BMI and physical fitness among 7451 college freshmen: a cross-sectional study in Beijing, China",
+     "autoren": "Guo u. a.",
+     "jahr": 2024,
+     "zeitschrift": "Frontiers in Physiology",
+     "doi": "10.3389/fphys.2024.1435157",
+     "url": "https://doi.org/10.3389/fphys.2024.1435157",
+     "doi_geprueft": true,
+     "population": "Studienanfänger Peking 2018–2021 (Männer: Klimmzug)",
+     "n": "7451 gesamt (m+w)",
+     "kennzahl": "Mittelwerte nach BMI/Jahrgang (nicht ausgelesen)",
+     "protokollvergleich": "«Hands inverted» ist mehrdeutig. Die Daten folgen dem chinesischen Schülerstandard von 2014; eine zweite Arbeit nach demselben Standard (10.1371/journal.pone.0335194) beschreibt Handflächen nach vorn, also Obergriff. Als Beleg für den Untergriff nicht brauchbar.",
+     "passung": "passt nicht",
+     "fundstelle": "Tab. 1 und Ergebnistabellen (Spalte Pull-up/1min sit-up)",
+     "lizenz": "CC BY 4.0",
+     "lizenz_beleg": "Crossref-Lizenzfeld und Europe PMC (cc by)",
+     "lizenzklasse": "frei",
+     "gelesen": "teilweise",
+     "wertart": "Mittel/SD",
+     "neu_gegenueber_welle1": true
+    }
+   ],
+   "alternativtest": {
+    "name": "Klimmzug im Obergriff (maximale Wiederholungen)",
+    "slug_im_katalog": "pull_up_max_reps",
+    "begruendung": "Gleiche Leistungsdimension (Zug-Kraftausdauer), freie Perzentile und in derselben Arbeit genannte Wiederholungszuverlässigkeit (ICC 0,95–0,96 aus einer Vorarbeit). Werte nicht auf den Untergriff übertragen.",
+    "quellen_doi": [
+     "10.1007/s00421-021-04784-4"
+    ]
+   },
+   "alternativtest_grund_wenn_null": "",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex",
+     "WebSearch",
+     "Zenodo"
+    ],
+    "sprachen": [
+     "en",
+     "de",
+     "es",
+     "pt",
+     "fr",
+     "tr"
+    ],
+    "suchbegriffe": [
+     "(\"chin-up\" OR \"pull-up\") AND repetitions AND \"normative values\"",
+     "chin-up supinated grip maximum repetitions normative data adults",
+     "chin-up maximum repetitions reliability",
+     "Klimmzüge Untergriff Wiederholungen Test Normwerte",
+     "dominadas en supinación repeticiones máximas valores de referencia",
+     "barra fixa pegada supinada repetições máximas valores de referência",
+     "tractions en supination nombre maximal répétitions valeurs de référence",
+     "ters tutuş barfiks maksimum tekrar norm",
+     "Endurteil: \"chin-ups\" AND (\"supinated\" OR \"underhand\") AND (\"maximum repetitions\" OR \"repetitions to failure\") AND (mean OR normative)",
+     "Endurteil: (\"chin-up test\" OR \"chin-ups test\") AND (percentile OR \"reference values\" OR normative)",
+     "Endurteil: chin-up test supinated grip military recruits reference values repetitions",
+     "Endurteil: flexiones de brazos en barra supinación prueba valores de referencia adolescentes percentiles",
+     "Endurteil: Klimmzüge Untergriff Sportstudierende Kraftausdauer Normwerte",
+     "Endurteil: chin-up test underhand supinated grip maximum repetitions percentile norms university students OR recruits study",
+     "Endurteil: gabbard pull-ups forearm position supinated pronated comparison male students",
+     "Endurteil: chin-up repetitions (Zenodo)"
+    ],
+    "nicht_erreichbar": [
+     "OSF, Dryad, MDPI-Seiten und CyberLeninka per curl gesperrt (nur über WebSearch/Europe PMC/OpenAlex)"
+    ],
+    "zitationen_verfolgt": []
+   },
+   "naechster_schritt": "Eigenvergleich; Untergriff als eigenen Test getrennt halten.",
+   "endurteil": {
+    "status_begruendung": "Gegensuche ohne Fund. Gefunden wurden nur Seiten ohne Quellenangabe und ältere Griffvergleiche ohne Normen (nur Suchauszug, nicht als Quelle aufgenommen).",
+    "einbaufaehig": false,
+    "auflagen": [],
+    "gesperrte_werte": [
+     "Pekinger Mittelwerte (10.3389/fphys.2024.1435157)"
+    ],
+    "zweitlesung": "entfällt",
+    "geaendert_gegenueber_erstlesung": "quelle_gefunden_nicht_ausreichend_geprueft → keine_quelle_gefunden"
+   }
+  },
+  {
+   "familie": "01-klimmzug",
+   "test": "judogi_chin_up_reps",
+   "status": "nutzungsstatus_ungeklaert",
+   "weitere_status": [],
+   "kurzbefund": "Protokoll passt zu Agostinho 2018 (Kadetten/Junioren, n je Gruppe ≥35), Lizenz CC BY-NC; keine freie Alternative mit ausreichendem n.",
+   "quellen": [
+    {
+     "titel": "Comparison of special judo fitness test and dynamic and isometric judo chin-up tests’ performance and classificatory tables’ development for cadet and junior athletes",
+     "autoren": "Agostinho u. a.",
+     "jahr": 2018,
+     "zeitschrift": "Journal of Exercise Rehabilitation",
+     "doi": "10.12965/jer.1836020.010",
+     "url": "https://doi.org/10.12965/jer.1836020.010",
+     "doi_geprueft": true,
+     "population": "Judo-Nationalkader Kadetten und Junioren, m und w, Brasilien/Serbien/Spanien, Wettkampfphase",
+     "n": "dynamisch 60/80 (Kadetten w/m), 35/47 (Junioren w/m); isometrisch 52/83, 30/43",
+     "kennzahl": "Perzentilbasierte Klassifikationstabellen (keine Werte übernommen)",
+     "protokollvergleich": "Revers am Judogi über der Stange, Arme voll gestreckt bzw. gebeugt, Kinn über den Händen: passt. Zusatzauflage: Knie gestreckt, kein Anhocken/Rumpfbeugen; isometrisch Start in gebeugter Position, Ende bei Armstreckung; 15 min Abstand zwischen beiden Tests.",
+     "passung": "passt mit Auflage",
+     "fundstelle": "Methode (Abschnitte Dynamic/Isometric judogi chin-up); Klassifikationstabellen",
+     "lizenz": "CC BY-NC 4.0 (PMC-Text), Crossref CC BY-NC 3.0",
+     "lizenz_beleg": "Volltextlizenz PMC5931161; Crossref; Europe PMC (alle nicht kommerziell)",
+     "lizenzklasse": "nc",
+     "gelesen": "teilweise",
+     "wertart": "Perzentile",
+     "neu_gegenueber_welle1": false
+    },
+    {
+     "titel": "Normative tables for the dynamic and isometric judogi chin-up tests for judo athletes",
+     "autoren": "Branco u. a.",
+     "jahr": 2016,
+     "zeitschrift": "Sport Sciences for Health",
+     "doi": "10.1007/s11332-016-0331-8",
+     "url": "https://doi.org/10.1007/s11332-016-0331-8",
+     "doi_geprueft": true,
+     "population": "Judoka (laut Titel); Details nicht gelesen",
+     "n": "nicht gelesen",
+     "kennzahl": "Normtabellen",
+     "protokollvergleich": "nicht prüfbar, Volltext nicht offen",
+     "passung": "offen",
+     "fundstelle": "nur Titel/Metadaten",
+     "lizenz": "Verlag (Springer TDM)",
+     "lizenz_beleg": "Crossref-Lizenzfeld",
+     "lizenzklasse": "verlag",
+     "gelesen": "nein",
+     "wertart": "Perzentile",
+     "neu_gegenueber_welle1": false
+    },
+    {
+     "titel": "The Effect of the Experimental Training Program ‘Grappler Quest’ on the Motor Fitness of Brazilian Jiu-Jitsu Athletes",
+     "autoren": "Wąsacz u. a.",
+     "jahr": 2026,
+     "zeitschrift": "Journal of Clinical Medicine",
+     "doi": "10.3390/jcm15135176",
+     "url": "https://doi.org/10.3390/jcm15135176",
+     "doi_geprueft": true,
+     "population": "Männliche Elite-BJJ-Athleten, Polen, 21–31 J., Blau- bis Schwarzgurt",
+     "n": "44 gesamt, Ausgangswerte nur je Gruppe (22+22)",
+     "kennzahl": "Mittel/SD Judogi-Klimmzüge, Beugehang und Streckhang am Judogi",
+     "protokollvergleich": "Judogi über der Stange; Beugehang endet erst, wenn der Ellbogen über 90° öffnet (App: Kinn sinkt); je Gruppe n<30.",
+     "passung": "passt nicht",
+     "fundstelle": "Methode (Strength endurance assessments), Tabellen Pre-test",
+     "lizenz": "CC BY 4.0",
+     "lizenz_beleg": "Crossref-Lizenzfeld und Europe PMC (cc by)",
+     "lizenzklasse": "frei",
+     "gelesen": "teilweise",
+     "wertart": "Mittel/SD",
+     "neu_gegenueber_welle1": true
+    }
+   ],
+   "alternativtest": null,
+   "alternativtest_grund_wenn_null": "Kein besser abgesicherter Test derselben judospezifischen Dimension bekannt; der Judogi-Test ist selbst der spezifische Standard.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex",
+     "Zenodo"
+    ],
+    "sprachen": [
+     "en",
+     "de",
+     "es",
+     "pt",
+     "fr",
+     "pl",
+     "ru",
+     "ja",
+     "ko"
+    ],
+    "suchbegriffe": [
+     "\"judogi\" AND (\"chin-up\" OR \"grip strength test\" OR \"hang\")",
+     "judogi grip strength test normative judo dynamic isometric chin-up",
+     "Judogi Klimmzug Test Judoka Normwerte",
+     "test de dominadas con judogi judokas valores",
+     "teste de barra com judogi dinâmico judocas tabela classificatória",
+     "test de traction avec judogi judokas",
+     "podciąganie na judodze test judocy",
+     "подтягивание на кимоно тест дзюдоистов",
+     "柔道 柔道衣懸垂 テスト 選手",
+     "유도 도복 턱걸이 검사 선수"
+    ],
+    "nicht_erreichbar": [
+     "OSF, Dryad, MDPI-Seiten und CyberLeninka per curl gesperrt (nur über WebSearch/Europe PMC/OpenAlex)"
+    ],
+    "zitationen_verfolgt": [
+     "10.12965/jer.1836020.010 (Vorwärtszitationen)"
+    ]
+   },
+   "naechster_schritt": "Rechtefrage CC BY-NC durch den Nutzer entscheiden; bis dahin nur Verweis.",
+   "endurteil": {
+    "status_begruendung": "Protokoll am Original bestätigt: volle Streckung, Kinn über den Händen, so viele korrekte Wiederholungen wie möglich. Die Quelle verlangt zusätzlich gestreckte Knie und kein Beugen des Rumpfs. Gruppen 35 bis 80, die weiblichen nur aus Brasilien. Lizenz im Volltext CC BY-NC 4.0, bei Crossref CC BY-NC 3.0: nicht frei.",
+    "einbaufaehig": false,
+    "auflagen": [
+     "Vor einer Nutzung Rechte klären (nur auf Entscheid des Nutzers) und Zweitlesung",
+     "Gruppe nur Judo-Nationalkader Kadetten und Junioren"
+    ],
+    "gesperrte_werte": [
+     "Klassifikationstabellen aus 10.12965/jer.1836020.010 (CC BY-NC)"
+    ],
+    "zweitlesung": "entfällt",
+    "geaendert_gegenueber_erstlesung": "nein"
+   }
+  },
+  {
+   "familie": "01-klimmzug",
+   "test": "judogi_chin_up_hold",
+   "status": "nutzungsstatus_ungeklaert",
+   "weitere_status": [],
+   "kurzbefund": "Protokoll passt zu Agostinho 2018 (Ende bei Armstreckung; App: Kinn sinkt), Lizenz CC BY-NC. Freie BJJ-Quelle zu klein und anderes Abbruchkriterium.",
+   "quellen": [
+    {
+     "titel": "Comparison of special judo fitness test and dynamic and isometric judo chin-up tests’ performance and classificatory tables’ development for cadet and junior athletes",
+     "autoren": "Agostinho u. a.",
+     "jahr": 2018,
+     "zeitschrift": "Journal of Exercise Rehabilitation",
+     "doi": "10.12965/jer.1836020.010",
+     "url": "https://doi.org/10.12965/jer.1836020.010",
+     "doi_geprueft": true,
+     "population": "Judo-Nationalkader Kadetten und Junioren, m und w, Brasilien/Serbien/Spanien, Wettkampfphase",
+     "n": "dynamisch 60/80 (Kadetten w/m), 35/47 (Junioren w/m); isometrisch 52/83, 30/43",
+     "kennzahl": "Perzentilbasierte Klassifikationstabellen (keine Werte übernommen)",
+     "protokollvergleich": "Revers am Judogi über der Stange, Arme voll gestreckt bzw. gebeugt, Kinn über den Händen: passt. Zusatzauflage: Knie gestreckt, kein Anhocken/Rumpfbeugen; isometrisch Start in gebeugter Position, Ende bei Armstreckung; 15 min Abstand zwischen beiden Tests.",
+     "passung": "passt mit Auflage",
+     "fundstelle": "Methode (Abschnitte Dynamic/Isometric judogi chin-up); Klassifikationstabellen",
+     "lizenz": "CC BY-NC 4.0 (PMC-Text), Crossref CC BY-NC 3.0",
+     "lizenz_beleg": "Volltextlizenz PMC5931161; Crossref; Europe PMC (alle nicht kommerziell)",
+     "lizenzklasse": "nc",
+     "gelesen": "teilweise",
+     "wertart": "Perzentile",
+     "neu_gegenueber_welle1": false
+    },
+    {
+     "titel": "Normative tables for the dynamic and isometric judogi chin-up tests for judo athletes",
+     "autoren": "Branco u. a.",
+     "jahr": 2016,
+     "zeitschrift": "Sport Sciences for Health",
+     "doi": "10.1007/s11332-016-0331-8",
+     "url": "https://doi.org/10.1007/s11332-016-0331-8",
+     "doi_geprueft": true,
+     "population": "Judoka (laut Titel); Details nicht gelesen",
+     "n": "nicht gelesen",
+     "kennzahl": "Normtabellen",
+     "protokollvergleich": "nicht prüfbar, Volltext nicht offen",
+     "passung": "offen",
+     "fundstelle": "nur Titel/Metadaten",
+     "lizenz": "Verlag (Springer TDM)",
+     "lizenz_beleg": "Crossref-Lizenzfeld",
+     "lizenzklasse": "verlag",
+     "gelesen": "nein",
+     "wertart": "Perzentile",
+     "neu_gegenueber_welle1": false
+    },
+    {
+     "titel": "The Effect of the Experimental Training Program ‘Grappler Quest’ on the Motor Fitness of Brazilian Jiu-Jitsu Athletes",
+     "autoren": "Wąsacz u. a.",
+     "jahr": 2026,
+     "zeitschrift": "Journal of Clinical Medicine",
+     "doi": "10.3390/jcm15135176",
+     "url": "https://doi.org/10.3390/jcm15135176",
+     "doi_geprueft": true,
+     "population": "Männliche Elite-BJJ-Athleten, Polen, 21–31 J., Blau- bis Schwarzgurt",
+     "n": "44 gesamt, Ausgangswerte nur je Gruppe (22+22)",
+     "kennzahl": "Mittel/SD Judogi-Klimmzüge, Beugehang und Streckhang am Judogi",
+     "protokollvergleich": "Judogi über der Stange; Beugehang endet erst, wenn der Ellbogen über 90° öffnet (App: Kinn sinkt); je Gruppe n<30.",
+     "passung": "passt nicht",
+     "fundstelle": "Methode (Strength endurance assessments), Tabellen Pre-test",
+     "lizenz": "CC BY 4.0",
+     "lizenz_beleg": "Crossref-Lizenzfeld und Europe PMC (cc by)",
+     "lizenzklasse": "frei",
+     "gelesen": "teilweise",
+     "wertart": "Mittel/SD",
+     "neu_gegenueber_welle1": true
+    }
+   ],
+   "alternativtest": null,
+   "alternativtest_grund_wenn_null": "Kein besser abgesicherter Test derselben judospezifischen Dimension bekannt; der Judogi-Test ist selbst der spezifische Standard.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex"
+    ],
+    "sprachen": [
+     "en",
+     "de",
+     "es",
+     "pt",
+     "fr",
+     "pl",
+     "ja"
+    ],
+    "suchbegriffe": [
+     "\"judogi\" AND (\"chin-up\" OR \"grip strength test\" OR \"hang\")",
+     "judogi grip strength test normative judo dynamic isometric chin-up",
+     "isometric judogi grip strength test hold time judo athletes mean seconds",
+     "Judogi isometrischer Halteversuch Griffkraftausdauer Judo",
+     "test isométrico de agarre con judogi tiempo judo",
+     "teste de força de preensão no judogi isométrico judocas",
+     "endurance isométrique de préhension au judogi judo",
+     "test izometryczny chwytu judogi czas zwisu judocy",
+     "柔道衣 保持時間 懸垂 持久力 柔道選手"
+    ],
+    "nicht_erreichbar": [
+     "OSF, Dryad, MDPI-Seiten und CyberLeninka per curl gesperrt (nur über WebSearch/Europe PMC/OpenAlex)"
+    ],
+    "zitationen_verfolgt": [
+     "10.12965/jer.1836020.010 (Vorwärtszitationen)"
+    ]
+   },
+   "naechster_schritt": "Rechtefrage CC BY-NC durch den Nutzer entscheiden; bis dahin nur Verweis.",
+   "endurteil": {
+    "status_begruendung": "Protokoll am Original bestätigt: Kinn über den Händen halten; Ende, sobald die Ausgangsstellung nicht mehr gehalten wird. Gruppen 30 bis 83; Randklassen von je 5 % ruhen dort auf ein bis vier Personen. Lizenz CC BY-NC: nicht frei.",
+    "einbaufaehig": false,
+    "auflagen": [
+     "Vor einer Nutzung Rechte klären (nur auf Entscheid des Nutzers) und Zweitlesung",
+     "Gruppe nur Judo-Nationalkader Kadetten und Junioren"
+    ],
+    "gesperrte_werte": [
+     "Klassifikationstabellen aus 10.12965/jer.1836020.010 (CC BY-NC)"
+    ],
+    "zweitlesung": "entfällt",
+    "geaendert_gegenueber_erstlesung": "nein"
+   }
+  },
+  {
+   "familie": "01-klimmzug",
+   "test": "gi_grip_hang",
+   "status": "nutzungsstatus_ungeklaert",
+   "weitere_status": [],
+   "kurzbefund": "Inhaltlich derselbe Versuch wie judogi_chin_up_hold; passende Werte nur für Judo-Nachwuchs unter CC BY-NC, für erwachsene BJJ-Athleten nichts Ausreichendes.",
+   "quellen": [
+    {
+     "titel": "Comparison of special judo fitness test and dynamic and isometric judo chin-up tests’ performance and classificatory tables’ development for cadet and junior athletes",
+     "autoren": "Agostinho u. a.",
+     "jahr": 2018,
+     "zeitschrift": "Journal of Exercise Rehabilitation",
+     "doi": "10.12965/jer.1836020.010",
+     "url": "https://doi.org/10.12965/jer.1836020.010",
+     "doi_geprueft": true,
+     "population": "Judo-Nationalkader Kadetten und Junioren, m und w, Brasilien/Serbien/Spanien, Wettkampfphase",
+     "n": "dynamisch 60/80 (Kadetten w/m), 35/47 (Junioren w/m); isometrisch 52/83, 30/43",
+     "kennzahl": "Perzentilbasierte Klassifikationstabellen (keine Werte übernommen)",
+     "protokollvergleich": "Revers am Judogi über der Stange, Arme voll gestreckt bzw. gebeugt, Kinn über den Händen: passt. Zusatzauflage: Knie gestreckt, kein Anhocken/Rumpfbeugen; isometrisch Start in gebeugter Position, Ende bei Armstreckung; 15 min Abstand zwischen beiden Tests.",
+     "passung": "passt mit Auflage",
+     "fundstelle": "Methode (Abschnitte Dynamic/Isometric judogi chin-up); Klassifikationstabellen",
+     "lizenz": "CC BY-NC 4.0 (PMC-Text), Crossref CC BY-NC 3.0",
+     "lizenz_beleg": "Volltextlizenz PMC5931161; Crossref; Europe PMC (alle nicht kommerziell)",
+     "lizenzklasse": "nc",
+     "gelesen": "teilweise",
+     "wertart": "Perzentile",
+     "neu_gegenueber_welle1": false
+    },
+    {
+     "titel": "The Effect of the Experimental Training Program ‘Grappler Quest’ on the Motor Fitness of Brazilian Jiu-Jitsu Athletes",
+     "autoren": "Wąsacz u. a.",
+     "jahr": 2026,
+     "zeitschrift": "Journal of Clinical Medicine",
+     "doi": "10.3390/jcm15135176",
+     "url": "https://doi.org/10.3390/jcm15135176",
+     "doi_geprueft": true,
+     "population": "Männliche Elite-BJJ-Athleten, Polen, 21–31 J., Blau- bis Schwarzgurt",
+     "n": "44 gesamt, Ausgangswerte nur je Gruppe (22+22)",
+     "kennzahl": "Mittel/SD Judogi-Klimmzüge, Beugehang und Streckhang am Judogi",
+     "protokollvergleich": "Judogi über der Stange; Beugehang endet erst, wenn der Ellbogen über 90° öffnet (App: Kinn sinkt); je Gruppe n<30.",
+     "passung": "passt nicht",
+     "fundstelle": "Methode (Strength endurance assessments), Tabellen Pre-test",
+     "lizenz": "CC BY 4.0",
+     "lizenz_beleg": "Crossref-Lizenzfeld und Europe PMC (cc by)",
+     "lizenzklasse": "frei",
+     "gelesen": "teilweise",
+     "wertart": "Mittel/SD",
+     "neu_gegenueber_welle1": true
+    }
+   ],
+   "alternativtest": null,
+   "alternativtest_grund_wenn_null": "Der Katalog führt denselben Versuch als judogi_chin_up_hold; kein besserer Test derselben Dimension.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex"
+    ],
+    "sprachen": [
+     "en",
+     "de",
+     "es",
+     "pt",
+     "fr",
+     "ja"
+    ],
+    "suchbegriffe": [
+     "(\"gi grip\" OR \"kimono grip\" OR \"kimono grip strength\") AND (jiu-jitsu OR judo)",
+     "kimono grip strength test jiu-jitsu (pegada no kimono)",
+     "Brazilian jiu-jitsu gi grip isometric endurance time athletes",
+     "Brazilian Jiu-Jitsu Griffausdauer Gi Haltezeit",
+     "jiu-jitsu brasileño resistencia de agarre kimono tiempo",
+     "resistência isométrica de pegada no quimono atletas de jiu-jitsu",
+     "jiu-jitsu brésilien endurance de préhension au kimono",
+     "ブラジリアン柔術 道着 握力持久力"
+    ],
+    "nicht_erreichbar": [
+     "OSF, Dryad, MDPI-Seiten und CyberLeninka per curl gesperrt (nur über WebSearch/Europe PMC/OpenAlex)"
+    ],
+    "zitationen_verfolgt": []
+   },
+   "naechster_schritt": "Prüfen, ob gi_grip_hang und judogi_chin_up_hold zusammengeführt werden sollen (Produktentscheidung).",
+   "endurteil": {
+    "status_begruendung": "Derselbe Versuch wie judogi_chin_up_hold und dieselbe nicht freie Quelle (CC BY-NC). Bei Freigabe wären die Werte nur für Judo-Nachwuchs, nicht für erwachsene BJJ-Athleten.",
+    "einbaufaehig": false,
+    "auflagen": [
+     "Vor einer Nutzung Rechte klären (nur auf Entscheid des Nutzers) und Zweitlesung",
+     "Gruppe nur Judo-Nationalkader Kadetten und Junioren"
+    ],
+    "gesperrte_werte": [
+     "Klassifikationstabellen aus 10.12965/jer.1836020.010 (CC BY-NC)"
+    ],
+    "zweitlesung": "entfällt",
+    "geaendert_gegenueber_erstlesung": "nein"
+   }
+  },
+  {
+   "familie": "01-klimmzug",
+   "test": "grip_hang_time",
+   "status": "quelle_vorhanden_protokoll_abweichend",
+   "weitere_status": [],
+   "kurzbefund": "Keine Streckhang-Normen für Erwachsene. Vorhandenes ist gedeckelt und geschlechtsgemischt, klein oder in Wahrheit ein Beugehang.",
+   "quellen": [
+    {
+     "titel": "The Relationship Between Functional Movement and Physical Health-Related Quality of Life in Active Adults",
+     "autoren": "Kawahata u. a.",
+     "jahr": 2026,
+     "zeitschrift": "Journal of Functional Morphology and Kinesiology",
+     "doi": "10.3390/jfmk11040400",
+     "url": "https://doi.org/10.3390/jfmk11040400",
+     "doi_geprueft": true,
+     "population": "Fitnessstudio-Mitglieder, Kalifornien, Mittel 43 J., 80 % Frauen",
+     "n": "123 (98 w, 25 m)",
+     "kennzahl": "Mittel/SD Hangzeit",
+     "protokollvergleich": "Streckhang, Obergriff, gerade Stange: passt, aber bei 120 s gedeckelt und Mittelwert über beide Geschlechter.",
+     "passung": "passt nicht",
+     "fundstelle": "Methode 2.3 Dead Hang; Tab. 2",
+     "lizenz": "CC BY 4.0",
+     "lizenz_beleg": "Volltextlizenz; Crossref",
+     "lizenzklasse": "frei",
+     "gelesen": "teilweise",
+     "wertart": "Mittel/SD",
+     "neu_gegenueber_welle1": true
+    },
+    {
+     "titel": "Impact of 6-Week Combined Gym and Climbing Training on Handgrip Strength and Arm Size-GRIP-6 Study",
+     "autoren": "Chomiuk u. a.",
+     "jahr": 2025,
+     "zeitschrift": "Journal of Functional Morphology and Kinesiology",
+     "doi": "10.3390/jfmk10040427",
+     "url": "https://doi.org/10.3390/jfmk10040427",
+     "doi_geprueft": true,
+     "population": "Gesunde Freizeitsportler, Kletter-/Krafttraining",
+     "n": "25 (11 m, 14 w)",
+     "kennzahl": "Mittel/SD Hangzeit vor/nach Training",
+     "protokollvergleich": "Streckhang an der Stange; kleine Stichprobe, Interventionsstudie.",
+     "passung": "passt nicht",
+     "fundstelle": "Ergebnistabellen Hanging time",
+     "lizenz": "CC BY 4.0",
+     "lizenz_beleg": "Crossref-Lizenzfeld und Europe PMC (cc by)",
+     "lizenzklasse": "frei",
+     "gelesen": "teilweise",
+     "wertart": "Mittel/SD",
+     "neu_gegenueber_welle1": true
+    },
+    {
+     "titel": "Physical fitness field-test dataset in sport sciences university students",
+     "autoren": "nicht ausgelesen (Zenodo-Datensatz)",
+     "jahr": 2026,
+     "zeitschrift": "Zenodo",
+     "doi": "10.5281/zenodo.18190244",
+     "url": "https://doi.org/10.5281/zenodo.18190244",
+     "doi_geprueft": true,
+     "population": "Sportstudierende Valencia, 128 m, 28 w",
+     "n": 156,
+     "kennzahl": "Rohdaten, Variable Dead_hang (s)",
+     "protokollvergleich": "Laut beiliegendem Protokoll ein Beugehang (Kinn über der Stange), kein Streckhang: Variable ist irreführend benannt.",
+     "passung": "passt nicht",
+     "fundstelle": "CSV CF_dataset_final, Protocolo.docx",
+     "lizenz": "CC BY 4.0",
+     "lizenz_beleg": "DataCite-Rechtefeld",
+     "lizenzklasse": "frei",
+     "gelesen": "voll",
+     "wertart": "Rohdaten",
+     "neu_gegenueber_welle1": true
+    }
+   ],
+   "alternativtest": null,
+   "alternativtest_grund_wenn_null": "Handkraftmessung (grip_strength, im Katalog) misst Maximalkraft, nicht Griffausdauer; kein gleichwertiger besser normierter Ausdauertest gefunden.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex",
+     "WebSearch",
+     "Zenodo",
+     "Figshare"
+    ],
+    "sprachen": [
+     "en",
+     "de",
+     "es",
+     "pt",
+     "fr",
+     "pl",
+     "ru",
+     "ja",
+     "tr"
+    ],
+    "suchbegriffe": [
+     "(\"dead hang\" OR \"dead-hang\" OR \"bar hang\") AND (time OR endurance) AND (normative OR reliability)",
+     "dead hang time normative values adults",
+     "\"dead hang\" OR \"straight arm hang\" time seconds university students mean SD study pronated grip bar n=100 open access",
+     "Hängetest gestreckte Arme Hangzeit Klimmzugstange Normwerte",
+     "tiempo de suspensión en barra brazos extendidos valores de referencia",
+     "suspensão na barra braços estendidos tempo máximo valores de referência",
+     "suspension bras tendus à la barre temps maximal normes",
+     "zwis na drążku o ramionach wyprostowanych czas normy",
+     "вис на перекладине на прямых руках время норматив тест выносливости хвата",
+     "ぶら下がり時間 鉄棒 握力持久力 基準値",
+     "barda asılı kalma süresi kavrama dayanıklılığı norm",
+     "Zenodo/Figshare: dead hang dataset",
+     "Endurteil: (\"dead hang\" OR \"hanging time\" OR \"passive hang\" OR \"bar hang\") AND (percentile OR \"reference values\" OR \"cross-sectional\") AND (grip OR forearm)",
+     "Endurteil: dead hang grip endurance test reference values men women bar",
+     "Endurteil: straight arm hang endurance pull-up bar climbers judo firefighters grip endurance test reliability",
+     "Endurteil: dead hang time normative values adults study mean seconds pronated straight arm hang men women reference data"
+    ],
+    "nicht_erreichbar": [
+     "OSF, Dryad, MDPI-Seiten und CyberLeninka per curl gesperrt (nur über WebSearch/Europe PMC/OpenAlex)"
+    ],
+    "zitationen_verfolgt": []
+   },
+   "naechster_schritt": "Eigene Verlaufswerte anzeigen, keinen Fremdvergleich.",
+   "endurteil": {
+    "status_begruendung": "Gegensuche ohne Fund: im Netz nur Blogtabellen ohne Studie. Die vorhandenen Studien sind gedeckelt und geschlechtsgemischt, zu klein oder messen einen Beugehang.",
+    "einbaufaehig": false,
+    "auflagen": [],
+    "gesperrte_werte": [
+     "Hangzeiten aus 10.3390/jfmk11040400, 10.3390/jfmk10040427 und 10.5281/zenodo.18190244 sowie alle Blog-Richtwerte"
+    ],
+    "zweitlesung": "entfällt",
+    "geaendert_gegenueber_erstlesung": "nein"
+   }
+  },
+  {
+   "familie": "01-klimmzug",
+   "test": "rope_climb",
+   "status": "quelle_vorhanden_protokoll_abweichend",
+   "weitere_status": [],
+   "kurzbefund": "Keine Werte für «so viele Aufstiege wie möglich in 5 min». Die Literatur misst den einzelnen Aufstieg auf Zeit.",
+   "quellen": [
+    {
+     "titel": "Five-Meter Rope-Climbing: A Commando-Specific Power Test of the Upper Limbs",
+     "autoren": "Dhahbi u. a.",
+     "jahr": 2015,
+     "zeitschrift": "International Journal of Sports Physiology and Performance",
+     "doi": "10.1123/ijspp.2014-0334",
+     "url": "https://doi.org/10.1123/ijspp.2014-0334",
+     "doi_geprueft": true,
+     "population": "Anti-Terror-Kommandosoldaten",
+     "n": 21,
+     "kennzahl": "Reliabilität, Validität",
+     "protokollvergleich": "Einmaliger 5-m-Aufstieg auf Zeit statt Anzahl Aufstiege in 5 min.",
+     "passung": "passt nicht",
+     "fundstelle": "Abstract",
+     "lizenz": "Verlag",
+     "lizenz_beleg": "keine freie Lizenz bei Crossref/Europe PMC",
+     "lizenzklasse": "verlag",
+     "gelesen": "abstract",
+     "wertart": "Reliabilität",
+     "neu_gegenueber_welle1": true
+    },
+    {
+     "titel": "External Responsiveness and Intrasession Reliability of the Rope-Climbing Test",
+     "autoren": "Dhahbi u. a.",
+     "jahr": 2016,
+     "zeitschrift": "Journal of Strength and Conditioning Research",
+     "doi": "10.1519/jsc.0000000000001367",
+     "url": "https://hal.science/hal-01449480v1/file/doc00024577.pdf",
+     "doi_geprueft": true,
+     "population": "Soldaten (Kommando)",
+     "n": 40,
+     "kennzahl": "Reliabilität (ICC), Trennschärfe",
+     "protokollvergleich": "5 m auf Zeit, Start im Sitzen, ohne Beine; kein 5-min-AMRAP.",
+     "passung": "passt nicht",
+     "fundstelle": "Methode und Ergebnisse (HAL-Autorenfassung)",
+     "lizenz": "ungeklärt (HAL-Autorenfassung ohne freie Lizenz)",
+     "lizenz_beleg": "HAL-PDF",
+     "lizenzklasse": "ungeklaert",
+     "gelesen": "teilweise",
+     "wertart": "Reliabilität",
+     "neu_gegenueber_welle1": true
+    },
+    {
+     "titel": "The Reliability of Specific Physical Fitness Assessments in Elite Female Chinese Wrestlers",
+     "autoren": "Bai u. a.",
+     "jahr": 2024,
+     "zeitschrift": "Journal of Human Kinetics",
+     "doi": "10.5114/jhk/187855",
+     "url": "https://doi.org/10.5114/jhk/187855",
+     "doi_geprueft": true,
+     "population": "Elite-Ringerinnen, China, 26,9 ± 2,8 J.",
+     "n": 28,
+     "kennzahl": "Reliabilität 6-m-Seilklettern ohne Beine (ICC über 0,9)",
+     "protokollvergleich": "Ein Aufstieg über 6 m auf Zeit, Start im Stand, ohne Beine; kein 5-min-Test. Gruppe unter 30.",
+     "passung": "passt nicht",
+     "fundstelle": "Abstract; Methode «6-m Rope Climb without Legs»",
+     "lizenz": "CC BY 4.0",
+     "lizenz_beleg": "Crossref; Europe PMC",
+     "lizenzklasse": "frei",
+     "gelesen": "teilweise",
+     "wertart": "Reliabilität",
+     "neu_gegenueber_welle1": true
+    }
+   ],
+   "alternativtest": null,
+   "alternativtest_grund_wenn_null": "Der einzelne Aufstieg über 5 oder 6 m auf Zeit ist zuverlässig, misst aber eher Schnellkraft als die Kraftausdauer über 5 Minuten. Freie Normen fehlen auch dort.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex",
+     "WebSearch",
+     "Zenodo"
+    ],
+    "sprachen": [
+     "en",
+     "de",
+     "es",
+     "pt",
+     "fr",
+     "pl",
+     "ru"
+    ],
+    "suchbegriffe": [
+     "(\"rope climb\" OR \"rope climbing\") AND (firefighters OR wrestlers OR military OR gymnasts) AND (test OR time)",
+     "\"rope climbing test\" OR \"rope-climb test\"",
+     "rope climbing test normative data time 5 m rope climb wrestlers judo military mean SD study open access",
+     "Tauklettern Test Zeit Normwerte",
+     "trepa de cuerda test tiempo militares",
+     "subida na corda teste tempo militares",
+     "grimper à la corde test militaires performance",
+     "wspinanie po linie test czas żołnierze",
+     "лазание по канату на время результаты спортсменов",
+     "лазание по канату норматив борцов тест надежность",
+     "Endurteil: (\"rope climb\" OR \"rope climbing\" OR \"rope ascent\") AND (repetitions OR \"as many\" OR endurance) AND (time OR ascents)",
+     "Endurteil: rope climbing test tactical athletes normative percentile",
+     "Endurteil: rope climb wrestlers performance time 5 m Greco-Roman",
+     "Endurteil: rope climbing test maximum number of ascents in 5 minutes OR time to climb reference values wrestlers firefighters military study percentiles",
+     "Endurteil: rope climbing test (Zenodo)"
+    ],
+    "nicht_erreichbar": [
+     "OSF, Dryad, MDPI-Seiten und CyberLeninka per curl gesperrt (nur über WebSearch/Europe PMC/OpenAlex)"
+    ],
+    "zitationen_verfolgt": []
+   },
+   "naechster_schritt": "Eigenvergleich.",
+   "endurteil": {
+    "status_begruendung": "Gegensuche ohne Fund für Aufstiege in 5 Minuten; alle gefundenen Tests messen einen einzelnen Aufstieg auf Zeit.",
+    "einbaufaehig": false,
+    "auflagen": [],
+    "gesperrte_werte": [],
+    "zweitlesung": "entfällt",
+    "geaendert_gegenueber_erstlesung": "Alternativtest 5-m-Seilklettern gestrichen (andere Leistungsdimension); Ringerinnen-Studie ergänzt"
+   }
+  },
   {
    "familie": "02-maximalkraft",
    "test": "overhead_press_1rm",
@@ -9192,6 +10160,22 @@
   }
  ],
  "referenztabellen": [
+  {
+   "test": "pull_up_max_reps",
+   "doi": "10.1007/s00421-021-04784-4",
+   "tabelle": "Online Resource 6 und Tab. 1",
+   "datei": "pull_up_max_reps__norwegen.csv",
+   "pmcid_oder_url": "PMC8505311; https://static-content.springer.com/esm/art%3A10.1007%2Fs00421-021-04784-4/MediaObjects/421_2021_4784_MOESM2_ESM.pdf",
+   "was_auslesen": "Zeile Pull-ups je Geschlecht: nur die mit V (vertikal) markierten Perzentile (H = horizontale Ersatzübung weglassen); aus Tab. 1 Median und Quartile nur für Männer; n je Geschlecht."
+  },
+  {
+   "test": "weighted_pull_up_1rm",
+   "doi": "10.1186/s13102-022-00502-5",
+   "tabelle": "Tabelle «Bodyweight, strength data…»",
+   "datei": "weighted_pull_up_1rm__polizei-tp1.csv",
+   "pmcid_oder_url": "PMC9208152",
+   "was_auslesen": "Spalte TP 1: Körpermasse, Pull Up Absolute und Relative Strength (Mittel, SD); n aus der Methode."
+  },
   {
    "test": "strength_10rm",
    "doi": "10.47206/ijsc.v1i1.40",
