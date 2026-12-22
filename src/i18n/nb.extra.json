@@ -2020,7 +2020,7 @@
       "wallBalls": "Wall balls"
     },
     "verdict": {
-      "no_history": "første simulering",
+      "no_history": "ingen sammenligning med samme forutsetninger ennå",
       "within_noise": "ingen vurdering",
       "slower": "langsommere i begge de siste simuleringene enn spredningen din forklarer (fra {{detectable}} %)",
       "faster": "raskere i begge de siste simuleringene enn spredningen din forklarer (fra {{detectable}} %)"
@@ -2028,8 +2028,8 @@
     "hyrox": {
       "title": "HYROX-simulering",
       "empty": "Ingen simulering ennå. Åtte løp og åtte stasjoner registreres hver for seg — av dem beregnes tempofall og stasjonsandeler.",
-      "of_one": "Fra {{date}} · mot {{count}} tidligere simulering",
-      "of_other": "Fra {{date}} · mot {{count}} tidligere simuleringer",
+      "of_one": "Fra {{date}} · mot {{count}} tidligere simulering med samme forutsetninger",
+      "of_other": "Fra {{date}} · mot {{count}} tidligere simuleringer med samme forutsetninger",
       "total": "Totalt",
       "runs": "Løp",
       "stations": "Stasjoner",

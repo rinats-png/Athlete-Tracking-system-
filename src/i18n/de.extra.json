@@ -2020,7 +2020,7 @@
       "wallBalls": "Wall Balls"
     },
     "verdict": {
-      "no_history": "erste Simulation",
+      "no_history": "noch kein Vergleich mit gleichen Vorgaben",
       "within_noise": "ohne Urteil",
       "slower": "in beiden jüngsten Simulationen langsamer, als deine Streuung erklärt (ab {{detectable}} %)",
       "faster": "in beiden jüngsten Simulationen schneller, als deine Streuung erklärt (ab {{detectable}} %)"
@@ -2028,8 +2028,8 @@
     "hyrox": {
       "title": "HYROX-Simulation",
       "empty": "Noch keine Simulation. Erfasst werden acht Läufe und acht Stationen einzeln — daraus entstehen Laufabfall und Stationsanteile.",
-      "of_one": "Vom {{date}} · gegen {{count}} frühere Simulation",
-      "of_other": "Vom {{date}} · gegen {{count}} frühere Simulationen",
+      "of_one": "Vom {{date}} · gegen {{count}} frühere Simulation mit gleichen Vorgaben",
+      "of_other": "Vom {{date}} · gegen {{count}} frühere Simulationen mit gleichen Vorgaben",
       "total": "Gesamt",
       "runs": "Läufe",
       "stations": "Stationen",
