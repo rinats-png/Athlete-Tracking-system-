@@ -46,8 +46,8 @@ export const TEST_BATTERIES: TestBattery[] = [
     durationMinutes: 95,
     name: { de: 'Judo Performance Check', en: 'Judo performance check' },
     description: {
-      de: 'SJFT-Index und Würfe, Griffhaltezeit, Klimmzüge, Griffkraft, aerobe Kapazität. Die fünf Grössen, für die es im Judo publizierte Referenzen gibt.',
-      en: 'SJFT index and throws, grip hang time, pull-ups, grip strength, aerobic capacity. The five quantities with published judo references.',
+      de: 'SJFT-Index und Würfe, Griffhaltezeit, Klimmzüge, Griffkraft, aerobe Kapazität.',
+      en: 'SJFT index and throws, grip hang time, pull-ups, grip strength, aerobic capacity.',
     },
   },
   {

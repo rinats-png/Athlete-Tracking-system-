@@ -365,8 +365,8 @@ export const HYBRID_TESTS: TestBlueprint[] = [
     name: { de: 'Wall Balls (75 Wdh.)', en: 'Wall balls (75 reps)' },
     shortName: { de: 'Wall Balls', en: 'Wall balls' },
     summary: {
-      de: 'Die abschliessende Station im HYROX-Format und regelmässig die, an der das Rennen entschieden wird. Ganzkörper-Kraftausdauer unter hoher Atemlast.',
-      en: 'The closing station of the HYROX format and regularly where the race is decided. Whole-body strength endurance under high respiratory load.',
+      de: '75 Wiederholungen auf Zeit. Im HYROX-Regelwerk 26/27 ist die Wall-Ball-Station länger (100 Wiederholungen). Ganzkörper-Kraftausdauer unter hoher Atemlast.',
+      en: '75 repetitions for time. In the HYROX 26/27 rulebook the wall ball station is longer (100 repetitions). Whole-body strength endurance under high respiratory load.',
     },
     instructions: {
       de: '75 Wiederholungen auf Zeit, volle Hocke und Zielhöhe erreichen. Ballgewicht und Zielhöhe festhalten — beides verändert die Zeit erheblich.',
@@ -497,8 +497,8 @@ export const ENDURANCE_SPORT_TESTS: TestBlueprint[] = [
     name: { de: 'FTP-Test (20 Minuten)', en: 'FTP test (20 minutes)' },
     shortName: { de: 'FTP 20 min', en: 'FTP 20 min' },
     summary: {
-      de: 'Die etablierte Feldschätzung der Schwellenleistung: 95 % der mittleren Leistung über 20 Minuten. Kein Laborwert, aber die genaueste Zahl, die ohne Labor erreichbar ist.',
-      en: 'The established field estimate of threshold power: 95 % of mean power over 20 minutes. Not a lab value, but the most accurate number obtainable without one.',
+      de: 'Die etablierte Feldschätzung der Schwellenleistung: 95 % der mittleren Leistung über 20 Minuten. Kein Laborwert.',
+      en: 'The established field estimate of threshold power: 95 % of mean power over 20 minutes. Not a lab value.',
     },
     instructions: {
       de: 'Nach gründlichem Aufwärmen 20 Minuten maximal gleichmässig fahren. Die App rechnet 95 % daraus als FTP. Gleiches Rad und gleiche Position wie beim Vergleichswert.',
@@ -582,8 +582,8 @@ export const ENDURANCE_SPORT_TESTS: TestBlueprint[] = [
     name: { de: 'Wingate-Test (30 s)', en: 'Wingate test (30 s)' },
     shortName: { de: 'Wingate', en: 'Wingate' },
     summary: {
-      de: 'Anaerobe Leistungsfähigkeit über 30 Sekunden. Der Abfall von der Spitzen- zur Endleistung ist die aussagekräftigere Zahl als die mittlere Leistung.',
-      en: 'Anaerobic capacity over 30 seconds. The drop from peak to end power is more informative than mean power.',
+      de: 'Anaerobe Leistungsfähigkeit über 30 Sekunden.',
+      en: 'Anaerobic capacity over 30 seconds.',
     },
     instructions: {
       de: 'Widerstand nach Körpergewicht einstellen, 30 Sekunden maximal. Sehr belastend — nicht am selben Tag wie andere Maximaltests.',

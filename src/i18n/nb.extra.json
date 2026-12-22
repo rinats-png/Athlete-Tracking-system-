@@ -130,7 +130,7 @@
     "time": "Tidsangivelser",
     "distance": "Avstander",
     "scoring": "Vurdering og evaluering",
-    "scoringNote": "Tallene i denne beskrivelsen er kohortverdier fra protokollens kilde, ikke normer. Appen plasserer bare et resultat der en dokumentert referanse er lagret.",
+    "scoringNote": "Appen plasserer bare et resultat der en dokumentert referanse er lagret.",
     "figure": "Skisse",
     "imageAlt": "Illustrasjon til testen: {{name}}"
   },

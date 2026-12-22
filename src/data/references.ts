@@ -223,7 +223,7 @@ export const REFERENCE_GAPS: ReferenceGap[] = [
   {
     subject: 'Taekwondo TAIKT, Fechten FET, HYROX-Segmentzeiten',
     reason:
-      'Die Quellen beschreiben Unterschiede zwischen Leistungsgruppen, ohne die Gruppenwerte zu beziffern. Für den FET nennt sie eine ROC-Schwelle (≥14,3 min), aber die App führt diesen Test nicht.',
+      'Die Quellen beschreiben Unterschiede zwischen Leistungsgruppen, ohne die Gruppenwerte zu beziffern.',
   },
   {
     subject: 'Fechten 5×5-m-Shuttle und Ausfallzeit',
@@ -271,14 +271,14 @@ export const REFERENCE_GAPS: ReferenceGap[] = [
     },
   },
   {
-    subject: 'Kraftdreikampf (Kniebeuge, Bankdrücken, Kreuzheben) — keine belegte Normerhebung',
+    subject: 'Kraftdreikampf (Kniebeuge, Bankdrücken, Kreuzheben) — kein Vergleich hinterlegt',
     testSlugs: ['back_squat_1rm', 'bench_press_1rm', 'deadlift_1rm'],
     reason:
-      'Gesucht wurde nach einer publizierten Normerhebung für das Einer-Maximum dieser drei Übungen an einer benannten Gruppe. Gefunden wurde nur eine Arbeit zu Para-Powerlifting, die Wettkampfdaten auswertet — ein anderer Sport mit anderen Klassen und anderem Bankdrück-Protokoll. Die grossen frei zugänglichen Bestände (Wettkampfdatenbanken) sind Register von Wettkämpfern, keine Erhebung an einer beschriebenen Grundgesamtheit: wer dort steht, hat sich zum Wettkampf angemeldet. Ein Perzentil daraus sagt, wo jemand unter Wettkämpfern steht, und nicht, wo er steht — solange das nicht danebensteht, wäre es irreführend.',
+      'Es gibt veröffentlichte Auswertungen von Wettkampfdaten und frei zugängliche Wettkampfdatenbanken. Beides beschreibt Wettkämpfer, keine Bevölkerung und keine Trainierenden allgemein: ein Perzentil daraus sagt, wo jemand unter Wettkämpfern steht, nicht in der Bevölkerung. Ein solcher Vergleich ist hier noch nicht geprüft und deshalb nicht hinterlegt.',
     source: {
       study:
-        'Latella et al. 2026, Int J Sports Physiol Perform — normative Kraftwerte im Para-Powerlifting (anderer Sport, hier nicht übertragbar)',
-      doi: '10.1123/ijspp.2026-0062',
+        'van den Hoek et al. 2024, J Sci Med Sport 27:734 — Perzentile aus Wettkampfdaten im Kraftdreikampf ohne Ausrüstung',
+      doi: '10.1016/j.jsams.2024.07.005',
     },
   },
   {

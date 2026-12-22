@@ -304,7 +304,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     ],
     abort: [bi("Fehlkontakt, Schritt außerhalb Vorgabe, Gerätfehler, Schmerz.", "Missed contact, step outside the specification, device error, pain.")],
     standardise: [bi("Gerät, Handschuh, Schlagart, Distanz, Stand und Zielhöhe speichern; Werte verschiedener Systeme nicht direkt vergleichen.", "Save device, glove, punch type, distance, stance and target height; do not compare values from different systems directly.")],
-    scoring: bi("Peak Force N je Jab/Cross/Hook. Quellenanker geräteabhängig: Olympia-Cross 3427±811 N; weitere Elite-Cross ~3000–4300 N.", "Peak force in N per jab/cross/hook. Source anchor device-dependent: Olympic cross 3427±811 N; other elite cross ~3000–4300 N."),
+    scoring: bi("Peak Force N je Jab/Cross/Hook; geräteabhängig.", "Peak force in N per jab/cross/hook; device-dependent."),
   },
   powerkube_punch_power: {
     prepare: [],
@@ -320,7 +320,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     ],
     abort: [bi("Fehlkontakt, nicht definierte Schlagart, technische Störung.", "Missed contact, undefined punch type, technical malfunction.")],
     standardise: [bi("Nur PowerKube-Werte untereinander vergleichen; gleiches Setup und Handschuhe.", "Compare only PowerKube values with each other; same setup and gloves.")],
-    scoring: bi("W/kg. Quellenanker Top-10 vs Bottom-10: M Jab 274/90, Cross 484/199, Hook 638/291; F 140/62, 287/145, 330/184.", "W/kg. Source anchor top 10 vs bottom 10: male jab 274/90, cross 484/199, hook 638/291; female 140/62, 287/145, 330/184."),
+    scoring: bi("W/kg.", "W/kg."),
   },
   vo2max_ergospirometry: {
     prepare: [],
@@ -351,7 +351,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
       bi("Bis zur protokollgemäßen Erschöpfung fortsetzen.", "Continue until protocol-defined exhaustion."),
       bi("Zeit, HF und optional Laktat erfassen.", "Record time, HR and optionally lactate."),
     ],
-    timeSpec: bi("Bis Erschöpfung; Quelle: mittlere TTE ~896 s.", "Until exhaustion; source: mean TTE ~896 s."),
+    timeSpec: bi("Bis Ausbelastung.", "Until exhaustion."),
     abort: [bi("Tempo mehrfach verfehlt, Technik nicht mehr regelkonform, medizinischer Abbruch.", "Pace missed repeatedly, technique no longer compliant with the rules, medical stop.")],
     standardise: [bi("Nur identisches KSAT-Protokoll; gleiche Technikfolge, Fläche und Audiodatei.", "Identical KSAT protocol only; same technique sequence, area and audio file.")],
     scoring: bi("Zeit bis zur Erschöpfung.", "Time to exhaustion."),
@@ -419,10 +419,10 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
       bi("Bis zum protokollgemäßen Abbruch fortsetzen.", "Continue until stopping as defined by the protocol."),
       bi("Gesamtdauer erfassen.", "Record total duration."),
     ],
-    timeSpec: bi("Bis Erschöpfung; Elite-ROC-Anker 14,3 min.", "Until exhaustion; elite ROC anchor 14.3 min."),
+    timeSpec: bi("Bis Ausbelastung.", "Until exhaustion."),
     abort: [bi("Tempo/Bewegungsziel wiederholt verfehlt, technische Unsicherheit, medizinischer Abbruch.", "Pace/movement target missed repeatedly, technical instability, medical stop.")],
     standardise: [bi("Nur identisches FET-Audio und Bewegungsmuster; gleiche Ausrüstung und Fläche.", "Identical FET audio and movement pattern only; same equipment and area.")],
-    scoring: bi("Zeit min. Quellenanker für Eliteklassifikation: ≥14,3 min.", "Time in min. Source anchor for elite classification: ≥14.3 min."),
+    scoring: bi("Zeit min.", "Time in min."),
   },
   shuttle_5x5m: {
     prepare: [],
@@ -439,7 +439,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     distanceSpec: bi("5 m zwischen Wendelinien; 5 Abschnitte.", "5 m between turning lines; 5 segments."),
     abort: [bi("Linie nicht erreicht, falsche Abschnittszahl, Timingfehler.", "Line not reached, wrong number of segments, timing error.")],
     standardise: [bi("Gleiche Shuttledefinition, Starttechnik und Timing.", "Same shuttle definition, start technique and timing.")],
-    scoring: bi("Zeit s. Elite 12,43±0,95 s; Sub-Elite 13,28±0,93 s in Quelle.", "Time in s. Elite 12.43±0.95 s; Sub-Elite 13.28±0.93 s in the source."),
+    scoring: bi("Zeit s.", "Time in s."),
   },
   lunge_time: {
     prepare: [],
@@ -454,7 +454,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     ],
     abort: [bi("Frühstart, Ziel verfehlt, Technikabweichung.", "False start, target missed, technique deviation.")],
     standardise: [bi("Gleiche Startstellung, Zielentfernung und Zeitdefinition.", "Same starting position, target distance and time definition.")],
-    scoring: bi("Zeit s. Elite 0,18±0,03; Sub-Elite 0,21±0,04 in Quelle.", "Time in s. Elite 0.18±0.03; Sub-Elite 0.21±0.04 in the source."),
+    scoring: bi("Zeit s.", "Time in s."),
   },
   pencak_silat_agility: {
     prepare: [],
@@ -469,7 +469,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     ],
     abort: [bi("Abkürzen, Markierung auslassen, Ausrutschen.", "Cutting corners, skipping a marker, slipping.")],
     standardise: [bi("Identischer Parcours, Untergrund und Timing.", "Identical course, surface and timing.")],
-    scoring: bi("Zeit s; Quellenanker Kader 5,63±0,28 s.", "Time in s; source anchor squad 5.63±0.28 s."),
+    scoring: bi("Zeit s.", "Time in s."),
   },
   cooper_12min: {
     goal: bi("Aerobe Feldleistungsfähigkeit über maximale Distanz in 12 Minuten.", "Aerobic field performance over the maximum distance in 12 minutes."),
@@ -493,7 +493,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
       bi("3 Versuche.", "3 attempts."),
     ],
     distanceSpec: bi("20 m.", "20 m."),
-    scoring: bi("Bestzeit s. Basketball: Bestzeit; Quellenband Jugend/Profi ca. 2,5–3,5 s je Niveau/Geschlecht.", "Best time s. Basketball: best time; source band youth/professional approx. 2.5–3.5 s per level/sex."),
+    scoring: bi("Bestzeit s.", "Best time s."),
   },
   run_10k: {
     goal: bi("Ausdauerleistung über standardisierte 10 km.", "Endurance performance over a standardised 10 km."),
@@ -504,7 +504,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
       bi("Gesamtzeit und Splits erfassen.", "Record total time and splits."),
     ],
     distanceSpec: bi("10 km.", "10 km."),
-    scoring: bi("Gesamtzeit min:s; Eliteanker Quelle M <28:00, F <32:00.", "Total time min:s; elite anchor source M <28:00, F <32:00."),
+    scoring: bi("Gesamtzeit min:s.", "Total time min:s."),
   },
   ftp_20min: {
     goal: bi("Schätzung der Functional Threshold Power aus einer maximalen 20-min-Leistung.", "Estimate of Functional Threshold Power from a maximal 20-min effort."),
@@ -619,7 +619,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     distanceSpec: bi("42,195 km.", "42.195 km."),
     abort: [bi("Wettkampf-/medizinischer Abbruch.", "Competition/medical stop.")],
     standardise: [bi("Streckenprofil, Wetter und Wettkampfstatus dokumentieren.", "Document course profile, weather and race status.")],
-    scoring: bi("Finish Time; Quellenbänder 2:30–3:00, 3:00–3:30, 3:30–4:00, 4:00–4:30, >4:30.", "Finish time; source ranges 2:30–3:00, 3:00–3:30, 3:30–4:00, 4:00–4:30, >4:30."),
+    scoring: bi("Finish Time.", "Finish time."),
   },
   critical_power_test: {
     prepare: [],
@@ -695,7 +695,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     distanceSpec: bi("Typisch 750 m Swim +20 km Bike +5 km Run; Eventdistanz exakt speichern.", "Typically 750 m swim + 20 km bike + 5 km run; record the exact event distance."),
     abort: [bi("Wettkampfregeln/medizinischer Abbruch.", "Competition rules/medical stop.")],
     standardise: [bi("Distanz, Kurs, Wetter, Wind, Drafting-Regel und Eventtyp speichern.", "Record distance, course, weather, wind, drafting rule and event type.")],
-    scoring: bi("Gesamtzeit. Quellenbenchmark: M Ø ~1:36, F Ø ~1:46; Top 20% M ~1:26, F ~1:30.", "Total time. Source benchmark: M mean ~1:36, F mean ~1:46; top 20% M ~1:26, F ~1:30."),
+    scoring: bi("Gesamtzeit.", "Total time."),
   },
   triathlon_olympic_time: {
     prepare: [],
@@ -709,7 +709,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     distanceSpec: bi("1,5 km +40 km +10 km.", "1.5 km + 40 km + 10 km."),
     abort: [bi("Wettkampf-/medizinischer Abbruch.", "Competition/medical stop.")],
     standardise: [bi("Event-/Streckenbedingungen speichern.", "Record event/course conditions.")],
-    scoring: bi("Quellenbenchmark Ø M ~2:53, F ~3:07; Top 20% M ~2:35, F ~2:49.", "Source benchmark mean M ~2:53, F ~3:07; top 20% M ~2:35, F ~2:49."),
+    scoring: bi("Gesamtzeit.", "Total time."),
   },
   whole_body_isometric_force: {
     prepare: [],
@@ -879,7 +879,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     ],
     abort: [bi("Anlaufvariante geändert, Fehlmessung.", "Approach variant changed, faulty measurement.")],
     standardise: [bi("Anlaufart, Absprungbein/ein- oder beidbeinig speichern.", "Store approach type, take-off leg/one- or two-legged.")],
-    scoring: bi("Sprunghöhe cm; Profi-Benchmarks in Quelle etwa M 68–74 cm, F 51–56 cm; geräteabhängig.", "Jump height cm; professional benchmarks in the source approx. M 68–74 cm, F 51–56 cm; device-dependent."),
+    scoring: bi("Sprunghöhe cm; geräteabhängig.", "Jump height cm; device-dependent."),
   },
   ckcuest: {
     prepare: [],
@@ -1013,7 +1013,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     distanceSpec: bi("8 × 1 km Lauf plus 8 Stationen.", "8 × 1 km run plus 8 stations."),
     abort: [bi("Regel-/medizinischer Abbruch.", "Rule or medical stop.")],
     standardise: [bi("Division, Lasten und Eventstandard speichern; nur gleiche Division vergleichen.", "Record division, loads and event standard; only compare the same division.")],
-    scoring: bi("Gesamtzeit. Quellenbenchmark M Beginner 1:40–1:54, Average 1:24–1:39, Advanced 1:15–1:23, Elite <1:15; F 1:51–2:06, 1:36–1:50, 1:26–1:35, Elite <1:26.", "Total time. Source benchmark M Beginner 1:40–1:54, Average 1:24–1:39, Advanced 1:15–1:23, Elite <1:15; F 1:51–2:06, 1:36–1:50, 1:26–1:35, Elite <1:26."),
+    scoring: bi("Gesamtzeit.", "Total time."),
   },
   sled_push: {
     prepare: [],
@@ -1118,7 +1118,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     timeSpec: bi("3–5 s Maximalzug.", "3–5 s maximal pull."),
     abort: [bi("Pre-tension außerhalb Regel, Positionsänderung, Schmerz.", "Pre-tension outside the rule, change of position, pain.")],
     standardise: [bi("Stangenhöhe, Winkel, Kraftplatte/Sampling identisch.", "Keep bar height, angles, force plate/sampling identical.")],
-    scoring: bi("Peak Force N/Nkg, RFD. Box-Quellenanker: M Heavyweight ~3418 N bis Flyweight ~2199 N; F Flyweight ~1929 N, Strawweight ~1740 N.", "Peak force N/Nkg, RFD. Box source anchor: M heavyweight ~3418 N to flyweight ~2199 N; F flyweight ~1929 N, strawweight ~1740 N."),
+    scoring: bi("Peak Force N/Nkg, RFD.", "Peak force N/Nkg, RFD."),
   },
   multiple_jump_test: {
     prepare: [],
@@ -1328,7 +1328,7 @@ export const OBSERVATION_PROCEDURES: Record<string, LibraryProcedure> = {
     ],
     abort: [bi("Antizipation, Fehlreaktion, Gerätefehler.", "Anticipation, incorrect reaction, device error.")],
     standardise: [bi("Nur identisches Gerät/Protokoll.", "Identical device/protocol only.")],
-    scoring: bi("ms. Quellenbefund: Elite im Mittel ~66 ms schneller; Gesamtantwortzeit Ausfall ~753 ms.", "ms. Source finding: elite on average ~66 ms faster; total lunge response time ~753 ms."),
+    scoring: bi("Zeit in ms.", "Time in ms."),
   },
   punch_peak_g: {
     prepare: [],
@@ -1523,7 +1523,7 @@ export const OBSERVATION_PROCEDURES: Record<string, LibraryProcedure> = {
     timeSpec: bi("Matchdauer speichern.", "Record match duration."),
     abort: [bi("Datenverlust, verkürzte Spielzeit ohne Normalisierung.", "Data loss, shortened playing time without normalisation.")],
     standardise: [bi("Gleiches Gerät/Sampling; Spielzeit und Position speichern.", "Same device/sampling; record playing time and position.")],
-    scoring: bi("km; Profiquellenanker M ~10–12 km, F ~8–10 km pro Match.", "km; professional source anchor M ~10–12 km, F ~8–10 km per match."),
+    scoring: bi("Distanz in km.", "Distance in km."),
   },
   hsr_distance_m: {
     prepare: [],

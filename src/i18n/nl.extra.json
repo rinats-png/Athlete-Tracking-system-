@@ -130,7 +130,7 @@
     "time": "Tijdsaanduidingen",
     "distance": "Afstanden",
     "scoring": "Beoordeling en evaluatie",
-    "scoringNote": "Getallen in deze beschrijving zijn cohortwaarden uit de bron van het protocol, geen normen. De app plaatst een resultaat alleen in context waar een onderbouwde referentie is opgeslagen.",
+    "scoringNote": "De app plaatst een resultaat alleen in context waar een onderbouwde referentie is opgeslagen.",
     "figure": "Schets",
     "imageAlt": "Illustratie bij de test: {{name}}"
   },
