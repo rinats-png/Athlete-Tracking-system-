@@ -715,7 +715,7 @@
      "population": "Dienstvorschrift, keine Stichprobe",
      "n": "keine",
      "kennzahl": "Ausführungsregeln",
-     "protokollvergleich": "Hexbar, drei zusammenhängende Wiederholungen. Höchstens zwei Wertungsversuche: nach Fehlversuch einer mit weniger, nach Erfolg wahlweise einer mit mehr Last. Die App speichert ein Ergebnis und verweist auf den offiziellen Ablauf, nennt die Versuchsgrenze aber nicht",
+     "protokollvergleich": "Hexbar, drei zusammenhängende Wiederholungen. Höchstens zwei Wertungsversuche: nach Fehlversuch einer mit weniger, nach Erfolg wahlweise einer mit mehr Last. Die App verweist auf den offiziellen Ablauf, lässt aber bis zu zwölf Versuche eintragen (gewertet wird der beste) und nennt die Grenze nicht",
      "lizenz": "ungeklärt (US-Heer; auf der Seite kein Rechtevermerk gefunden, Gemeinfreiheit nach 17 USC 105 anzunehmen, aber nicht belegt)",
      "lizenz_fundstelle": "army.mil/aft, ganzer Seitentext"
     },
@@ -754,7 +754,7 @@
    "blockiert_grund_gesamt": null,
    "urteil_gruppe_b_bisher": "fremdvergleich_nutzbar",
    "urteil_gruppe_b_neu": null,
-   "begruendung": "«fremdvergleich_nutzbar» bleibt haltbar, nur für Frauen 18–29: Die «1» in der App ist die Zahl der gespeicherten Ergebnisse, kein anderes Protokoll. Neue Auflage: Vergleich nur für Ergebnisse nach offiziellem Ablauf mit höchstens zwei Wertungsversuchen; ein frei gesteigertes 3RM kann höher ausfallen. «Historische Tabelle» ist kein Paketfehler: Die verlinkte Fassung vom 1.5.2025 wurde am 15.5.2025 ersetzt; ihre Kreuzheben-Seite ist mit der neuen wertgleich, abweichend ist nur der 2-Meilen-Lauf.",
+   "begruendung": "«fremdvergleich_nutzbar» bleibt haltbar, nur für Frauen 18–29: Übung und Kennzahl sind gleich, die «1» im Katalog begrenzt die Versuche nicht. Neue Auflage: Vergleich nur für Ergebnisse mit höchstens zwei Wertungsversuchen, denn ein frei gesteigertes 3RM kann höher ausfallen. «Historische Tabelle» ist kein Paketfehler: Die verlinkte Fassung vom 1.5.2025 wurde am 15.5.2025 ersetzt; ihre Kreuzheben-Seite ist mit der neuen wertgleich, abweichend ist nur der 2-Meilen-Lauf.",
    "fehler_im_paket": [],
    "wir_weiter": "Freie Gruppenwerte für Frauen; das Paket hat nur Punkte. App-Hinweis: Versuchsgrenze (höchstens zwei Wertungsversuche) im Text ergänzen, bevor der Vergleich angezeigt wird. Punktetabellen, falls je genutzt, nur in der Fassung vom 15.5.2025.",
    "lesungen_einig": false
