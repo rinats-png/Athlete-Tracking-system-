@@ -5011,9 +5011,10 @@
         "wristsOverhead": "Mains au-dessus de la tête",
         "flight": "Pieds décollés du sol"
       },
+      "criterionNote": "Règle KYDON, non vérifiée scientifiquement : la caméra compare uniquement des points articulaires. Ce n’est pas une décision d’arbitre et elle peut être trop indulgente.",
       "criterionTally": "{{criterion}} : atteinte sur {{yes}} de {{of}} rép.",
       "criterion": {
-        "ipf_squat_depth": "Profondeur selon la règle de compétition IPF"
+        "ipf_squat_depth": "Point de la hanche sous le point du genou"
       },
       "unreviewed": "Règle non vérifiée · aperçu",
       "say": {
@@ -5021,7 +5022,7 @@
         "count": "{{count}}",
         "target": "{{count}}. Objectif atteint.",
         "criterion": {
-          "ipf_squat_depth": "{{count}}. Profondeur de compétition non atteinte."
+          "ipf_squat_depth": "{{count}}. Point de la hanche pas sous le point du genou."
         }
       },
       "flip": "Changer de caméra",

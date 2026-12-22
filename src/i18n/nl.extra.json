@@ -5011,9 +5011,10 @@
         "wristsOverhead": "Handen boven het hoofd",
         "flight": "Voeten van de grond"
       },
+      "criterionNote": "KYDON-regel, niet wetenschappelijk getoetst: de camera vergelijkt alleen gewrichtspunten. Dit is geen oordeel van een scheidsrechter en kan te soepel zijn.",
       "criterionTally": "{{criterion}}: gehaald in {{yes}} van {{of}} herh.",
       "criterion": {
-        "ipf_squat_depth": "Diepte volgens IPF-wedstrijdregel"
+        "ipf_squat_depth": "Heuppunt onder kniepunt"
       },
       "unreviewed": "Regel niet gecontroleerd · voorbeeld",
       "say": {
@@ -5021,7 +5022,7 @@
         "count": "{{count}}",
         "target": "{{count}}. Doel gehaald.",
         "criterion": {
-          "ipf_squat_depth": "{{count}}. Wedstrijddiepte niet gehaald."
+          "ipf_squat_depth": "{{count}}. Heuppunt niet onder het kniepunt."
         }
       },
       "flip": "Camera wisselen",

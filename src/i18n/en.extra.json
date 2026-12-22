@@ -5011,9 +5011,10 @@
         "wristsOverhead": "Hands above head",
         "flight": "Feet off the ground"
       },
+      "criterionNote": "KYDON rule, not scientifically reviewed: The camera only compares joint points. This is not a referee’s call and can be too lenient.",
       "criterionTally": "{{criterion}}: reached in {{yes}} of {{of}} reps",
       "criterion": {
-        "ipf_squat_depth": "Depth per IPF competition rule"
+        "ipf_squat_depth": "Hip point below knee point"
       },
       "unreviewed": "Rule not reviewed · preview",
       "say": {
@@ -5021,7 +5022,7 @@
         "count": "{{count}}",
         "target": "{{count}}. Target reached.",
         "criterion": {
-          "ipf_squat_depth": "{{count}}. Competition depth not reached."
+          "ipf_squat_depth": "{{count}}. Hip point not below the knee point."
         }
       },
       "flip": "Switch camera",
