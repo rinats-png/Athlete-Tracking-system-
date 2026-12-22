@@ -152,7 +152,7 @@
     "shareOfBest": "% van beste waarde",
     "gapsTitle": "Met voorbehoud",
     "gaps": {
-      "method": "Er is met verschillende of deels niet opgegeven meetmethoden gemeten; de waarden zijn niet rechtstreeks vergelijkbaar.",
+      "method": "Niet in de rangorde omdat met een andere of niet opgegeven meetmethode of uitvoering is gemeten: {{count}}.",
       "surface": "De metingen zijn op verschillende ondergronden gedaan.",
       "equipment": "Er is verschillend materiaal vastgelegd.",
       "time_of_day": "De metingen zijn op verschillende tijdstippen gedaan.",
@@ -210,6 +210,8 @@
     "incomplete": "Nog niet alles is vastgelegd. Je kunt de dag toch afronden — het rapport zegt dan wat ontbreekt.",
     "needCoach": "Testdagen bestaan in de trainersmodus. In de solomodus is er maar één deelnemer.",
     "needStations": "Kies minstens één station.",
+    "addStation": "Station toevoegen",
+    "removeStation": "{{name}} verwijderen",
     "needParticipants": "Kies minstens één deelnemer.",
     "notFound": "Deze testdag bestaat niet.",
     "conditions": "Omstandigheden van de dag",
@@ -303,11 +305,11 @@
     "percentile": "Van 100 mensen uit de groep “{{group}}” zouden er ongeveer {{below}} onder jouw waarde liggen en {{above}} erboven.",
     "band": "De bron deelt deze waarde in bij de band “{{band}}”, ten opzichte van {{group}}. Ze levert geen percentiel op.",
     "noReference": "Voor deze test bestaat geen gepubliceerde vergelijkingsgroep. De waarde zegt iets over jou vergeleken met jezelf — en de app beweert hier niets meer.",
-    "changeFirst": "Nog geen eerdere meting: een verandering verschijnt vanaf de tweede. Vanaf de vierde kent de app ook je meetspreiding en kan ze werkelijke verandering daarvan onderscheiden.",
-    "changeUnknown": "Tot nu toe {{points}} metingen. Voor een deugdelijke uitspraak over verandering heeft de app er minstens vier nodig — daaronder is werkelijke vooruitgang niet van meetspreiding te onderscheiden.",
-    "changeNoise": "{{percent}} % verschil met de laatste meting {{days}} dagen geleden. Je meetspreiding is {{error}} %; een verandering is pas aantoonbaar vanaf {{detectable}} %. Het verschil telt daarom niet als verandering.",
-    "changeBetter": "{{percent}} % beter dan {{days}} dagen geleden. Bij je meetspreiding van {{error}} % is een verandering aantoonbaar vanaf {{detectable}} % — dit is dus een werkelijke verandering.",
-    "changeWorse": "{{percent}} % zwakker dan {{days}} dagen geleden. Bij je meetspreiding van {{error}} % is een verandering aantoonbaar vanaf {{detectable}} % — dit is dus een werkelijke verandering, geen meetfout.",
+    "changeFirst": "Nog geen eerdere meting: vanaf de tweede zie je het verschil, vanaf de vijfde ook of het meer is dan je gebruikelijke variatie.",
+    "changeUnknown": "Tot nu toe {{points}} metingen onder dezelfde omstandigheden. Vanaf de vijfde is te zeggen of een verschil meer is dan je gebruikelijke variatie.",
+    "changeNoise": "{{change}} verschil met je metingen ervoor. Pas meer dan {{limit}} zou meer zijn dan je gebruikelijke variatie. Het verschil telt daarom niet als verandering.",
+    "changeBetter": "{{change}} beter dan je metingen ervoor. Dat is meer dan je gebruikelijke variatie: de grens ligt bij {{limit}}.",
+    "changeWorse": "{{change}} zwakker dan je metingen ervoor. Dat is meer dan je gebruikelijke variatie: de grens ligt bij {{limit}}.",
     "limit": "Zodat de volgende meting vergelijkbaar blijft: {{text}}",
     "limitGeneric": "Voor deze test is nog geen eigen uitvoering opgeslagen. In het algemeen: {{text}}",
     "next": "Zinvol om als volgende te meten: {{test}}. Wat daaruit getraind wordt, is een beslissing van de trainer — niet van deze app.",
@@ -323,7 +325,8 @@
     "limitSwim": "Om de volgende meting vergelijkbaar te houden: hetzelfde bad, dezelfde slag, startwijze, tijdmeting en tijd van de dag.",
     "changeFirstProtocol": "Nog geen eerdere meting onder dezelfde omstandigheden. Metingen met een andere methode, een ander protocol of een andere last tonen geen verandering bij jou, maar een andere meting.",
     "percentileLower": "Van 100 mensen uit de groep “{{group}}” zouden er ongeveer {{above}} boven jouw waarde liggen en {{below}} eronder. Hier is de lagere waarde de betere.",
-    "percentileModelLower": "Schatting uit gemiddelde en spreiding: van 100 personen uit de groep ‘{{group}}’ zouden er ongeveer ≈{{above}} boven jouw waarde zitten en ≈{{below}} eronder. Hier is de lagere waarde de betere."
+    "percentileModelLower": "Schatting uit gemiddelde en spreiding: van 100 personen uit de groep ‘{{group}}’ zouden er ongeveer ≈{{above}} boven jouw waarde zitten en ≈{{below}} eronder. Hier is de lagere waarde de betere.",
+    "changeNoBasis": "Of het verschil meer is dan je gebruikelijke variatie, is deze keer niet te zeggen. De reden staat onder ‘Jouw ontwikkeling’."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Gemiddelde snelheid over de afstand. Bij korte sprints bevat ze ook de versnellingsfase.",
@@ -511,7 +514,8 @@
     "progress": "{{filled}} van {{total}} ingevoerd",
     "result": "De groep op dit station",
     "resultHint": "Mediaan en spreiding, niet het gemiddelde.",
-    "written": "{{count}} resultaten opgeslagen.",
+    "written_one": "{{count}} resultaat opgeslagen.",
+    "written_other": "{{count}} resultaten opgeslagen.",
     "median": "Mediaan",
     "best": "Beste waarde",
     "worst": "Zwakste waarde",
@@ -586,7 +590,7 @@
       "compared": "vergeleken",
       "bestGain": "Grootste aangetoonde winst",
       "print": "Bewijs afdrukken",
-      "caveat": "Aangetoond betekent: groter dan de eigen variatie van de atleet in deze test maal {{factor}}. Dat iets veranderde terwijl iemand werd getraind, is een observatie — geen oorzaak. De dalingen staan er om dezelfde reden als de winsten.",
+      "caveat": "Aangetoond betekent hier: groter dan de gebruikelijke variatie van de atleet in deze test, geschat uit minstens vier metingen ervoor. Dat iets veranderde terwijl iemand werd getraind, is een observatie — geen oorzaak. De dalingen staan er om dezelfde reden als de winsten.",
       "empty": "Zonder twee metingen van dezelfde test binnen twaalf maanden valt er niets aan te tonen."
     },
     "signals": {
@@ -1005,13 +1009,13 @@
     "trendLabel": {
       "improving": "Verbetert",
       "stable": "Geen duidelijke verandering",
-      "declining": "Daalt",
+      "declining": "Verslechtert",
       "unclear": "Onduidelijk",
       "insufficient_one": "{{count}} meting",
       "insufficient_other": "{{count}} metingen"
     },
     "trendInsufficientHint": "Een regressielijn wordt vanaf drie metingen berekend. Twee punten vormen altijd een perfecte lijn — dat is geen trend.",
-    "trendUnclearHint": "De meetfout voor deze test is nog niet bekend — vanaf vier metingen is die te schatten. Tot dan zegt KYDON niet „verbetert” of „daalt”.",
+    "trendUnclearHint": "Voor een oordeel zijn minstens vijf metingen op verschillende dagen nodig. Tot dan staat hier alleen een voorlopige richting.",
     "sinceBaseline": "Sinds het begin",
     "sinceBaselineHint": "Per test de eerste vergelijkbare meting tegenover de nieuwste.",
     "trendBasis": "{{points}} metingen, {{days}} dagen, R² {{r2}}",
@@ -1025,12 +1029,17 @@
       "before": "alleen voor gemeten",
       "after": "alleen na gemeten"
     },
-    "beyondNoise": "boven je variatie van {{error}} %",
-    "withinNoise": "binnen je variatie van {{error}} %",
-    "noVerdict": "geen uitspraak – meetfout nog onbekend",
+    "beyondNoise": "meer dan je gebruikelijke variatie (grens {{limit}})",
+    "withinNoise": "binnen je gebruikelijke variatie (grens {{limit}})",
+    "noVerdict": "geen uitspraak – je gebruikelijke variatie is nog onbekend",
     "deviceOnly": "alleen metingen op {{device}}",
     "otherDevice": "ander apparaat – niet vergelijkbaar",
-    "otherProtocol": "ander protocol – niet vergelijkbaar"
+    "otherProtocol": "ander protocol – niet vergelijkbaar",
+    "tendency": {
+      "better": "voorlopig eerder beter",
+      "worse": "voorlopig eerder slechter",
+      "mixed": "nog geen duidelijk beeld"
+    }
   },
   "result": {
     "modelPercentile": "Modelschatting op basis van gemiddelde en spreiding",
@@ -1091,13 +1100,6 @@
     "shareHint": "Eén regel om door te geven — datum, test, waarde en, waar beschikbaar, de classificatie.",
     "pace": "Dat is {{pace}} {{unit}}.",
     "sources": "Bron en cijfers",
-    "previous": "Vorige waarde {{value}} van {{date}}",
-    "diffMore": "{{amount}} meer dan toen",
-    "diffLess": "{{amount}} minder dan toen",
-    "diffSame": "dezelfde waarde als toen",
-    "noiseWithin": "Binnen de meetfout",
-    "realChange": "Echte verandering",
-    "errorUnknown": "Meetfout nog onbekend",
     "planRetest": "Herhaaltest plannen",
     "report": "Rapport",
     "rawData": "Ruwe gegevens",
@@ -1814,7 +1816,7 @@
       },
       "performance_regression": {
         "title": "{{subject}} gaat achteruit",
-        "body": "De twee meest recente metingen liggen tot {{change}} % onder je eerdere niveau; een verandering is aantoonbaar vanaf {{detectable}} %. Een aanleiding om omstandigheden en belasting te bekijken."
+        "body": "De twee meest recente metingen liggen tot {{change}} {{unit}} onder je eerdere niveau; een verandering is aantoonbaar vanaf {{detectable}} {{unit}}. Een aanleiding om omstandigheden en belasting te bekijken."
       },
       "load_spike_review": {
         "title": "Belasting duidelijk boven je niveau",
@@ -2017,7 +2019,7 @@
       "largestShare": "Grootste tijdsaandeel: {{station}} — een beschrijving, nog geen bevinding.",
       "share": "{{pct}} % van de totale tijd",
       "vsMedian": "je mediaan {{median}}, {{delta}} %",
-      "method": "De mediaan komt uit je eerdere simulaties. Een oordeel is er vanaf vier eerdere simulaties: dan is bekend hoe sterk een station bij jou van keer tot keer schommelt (× 1,96·√2, minstens 3 %). Deze drempel is een keuze van de app."
+      "method": "De mediaan komt uit je eerdere simulaties. Een oordeel is er vanaf vier eerdere simulaties: dan is bekend hoe sterk een station bij jou van keer tot keer schommelt (minstens 3 %). Deze drempel is een keuze van de app."
     },
     "combat": {
       "title": "Vechtsportrondes",
@@ -3149,8 +3151,8 @@
     },
     "win": {
       "title": "Grootste bewezen vooruitgang",
-      "beyond": "boven de meetruis (bewezen vanaf {{detectable}} %)",
-      "note": "Vergeleken met de vorige meting van dezelfde test.",
+      "beyond": "boven de meetruis (grens {{limit}})",
+      "note": "Vergeleken met je metingen ervoor in dezelfde test.",
       "none": "Deze week geen verandering boven de meetruis."
     },
     "due": {
@@ -3182,6 +3184,8 @@
     "saved": "{{name}}: {{value}} {{unit}} opgeslagen",
     "allDone": "Allen gemeten",
     "allDoneBody": "Alle atleten op dit station hebben een waarde voor deze dag.",
+    "allDoneLocked_one": "{{count}} atleet is geblokkeerd en heeft geen waarde. Alle anderen zijn vastgelegd.",
+    "allDoneLocked_other": "{{count}} atleten zijn geblokkeerd en hebben geen waarde. Alle anderen zijn vastgelegd.",
     "report": "Groepsrapport openen",
     "nextOpen": "Volgende openstaande atleet",
     "blocked": "geblokkeerd",
@@ -3216,21 +3220,21 @@
       "count": "{{n}} metingen aanwezig.",
       "single": "Enige meting: {{value}} {{unit}} op {{day}}. Voor een verloop is een tweede nodig.",
       "firstLast": "Eerste meting {{first}} {{unit}} ({{firstDay}}), laatste {{last}} {{unit}} ({{lastDay}}).",
-      "verdict_better": "Verbetering van {{percent}} %, aangetoond vanaf {{detectable}} %.",
-      "verdict_worse": "Verslechtering van {{percent}} %, aangetoond vanaf {{detectable}} %.",
-      "verdictNoise": "Verandering van {{percent}} %, binnen de meetfout (aangetoond vanaf {{detectable}} %).",
-      "verdictUnknown": "Verandering van {{percent}} %; de meetfout is nog niet bekend.",
+      "verdict_better": "Verbetering van {{amount}} {{unit}}, aangetoond vanaf {{limit}} {{unit}}.",
+      "verdict_worse": "Verslechtering van {{amount}} {{unit}}, aangetoond vanaf {{limit}} {{unit}}.",
+      "verdictNoise": "Verandering van {{amount}} {{unit}}, binnen de meetfout (aangetoond vanaf {{limit}} {{unit}}).",
+      "verdictUnknown": "Verandering van {{amount}} {{unit}}; de meetfout is nog niet bekend.",
       "noneProven": "Op dit moment is geen verandering boven de meetfout aangetoond.",
-      "changed_better": "{{name}}: {{percent}} % beter, aangetoond vanaf {{detectable}} %.",
-      "changed_worse": "{{name}}: {{percent}} % slechter, aangetoond vanaf {{detectable}} %.",
+      "changed_better": "{{name}}: {{amount}} {{unit}} beter, aangetoond vanaf {{limit}} {{unit}}.",
+      "changed_worse": "{{name}}: {{amount}} {{unit}} slechter, aangetoond vanaf {{limit}} {{unit}}.",
       "remindersOff": "Herinneringen staan uit, daarom zijn er geen vervaldata.",
       "noneOverdue": "Niets is te laat.",
       "overdue": "{{name}}: {{days}} dagen te laat, laatst op {{last}}.",
       "first": "Er is maar één meting, vergelijken kan nog niet.",
       "errorUnknown": "De meetfout is onbekend ({{points}} meetpunten), een verandering is nog niet te duiden.",
-      "change": "Berekende verandering: {{percent}} %.",
-      "withinNoise": "De verandering van {{percent}} % ligt onder de drempel van {{detectable}} %. De typische meetfout is {{error}} % ({{points}} meetpunten).",
-      "notUnchanged": "Deze test geldt niet als ongewijzigd: {{percent}} % verandering.",
+      "change": "Berekende verandering: {{amount}} {{unit}}.",
+      "withinNoise": "De verandering van {{amount}} {{unit}} ligt onder de grens van {{limit}} {{unit}}. De grens is geschat uit je eigen metingen ervoor ({{points}} meetpunten met deze).",
+      "notUnchanged": "Deze test geldt niet als ongewijzigd: {{amount}} {{unit}} verandering.",
       "noDiscipline": "Er is geen discipline gekozen, dus er is geen lijst met ontbrekende tests.",
       "coverage": "{{measured}} van {{total}} tests van de discipline zijn gemeten.",
       "missingTest": "Ontbreekt: {{name}}",
@@ -3262,7 +3266,7 @@
     },
     "finding": {
       "title": "De ene bevinding",
-      "text": "{{name}}: {{percent}} % beter, boven de meetfout (aangetoond vanaf {{detectable}} %).",
+      "text": "{{name}}: {{amount}} {{unit}} beter, boven de meetfout (aangetoond vanaf {{limit}} {{unit}}).",
       "none": "Deze week is er geen verandering boven de meetfout."
     },
     "load": {
@@ -3532,9 +3536,9 @@
       "noMetrics": "Dit blok heeft geen meting aan het einde.",
       "missing": "Geen meting aan het einde van het blok vastgelegd.",
       "open": "De meting aan het einde van het blok moet nog.",
-      "better": "Verbetering van {{percent}} %, boven de meetfout (aangetoond vanaf {{detectable}} %).",
-      "worse": "Verslechtering van {{percent}} %, boven de meetfout (aangetoond vanaf {{detectable}} %).",
-      "noise": "Verandering van {{percent}} %, binnen de meetfout (aangetoond vanaf {{detectable}} %). Een verandering is niet aangetoond.",
+      "better": "Verbetering van {{change}}, boven de meetfout (aangetoond vanaf {{limit}}).",
+      "worse": "Verslechtering van {{change}}, boven de meetfout (aangetoond vanaf {{limit}}).",
+      "noise": "Verandering van {{change}}, binnen de meetfout (aangetoond vanaf {{limit}}). Een verandering is niet aangetoond.",
       "unknown": "De meetfout is nog niet bekend, de verandering is niet te duiden.",
       "note": "Het rapport zet plan en meting naast elkaar. Het zegt niet of het plan een verandering veroorzaakte."
     },
@@ -4088,6 +4092,7 @@
     "sendButton": "Plan versturen",
     "sent": "Het plan is verstuurd. De atleet beslist.",
     "failed": "Versturen is niet gelukt.",
+    "actionFailed": "Dat is niet gelukt. Controleer de verbinding en probeer het opnieuw.",
     "list": "Toewijzingen",
     "none": "Nog geen toewijzing.",
     "shares": "Delen van de atleet: gedaan {{done}}, duur en RPE {{results}}, hartslag {{hr}}.",
@@ -5087,13 +5092,14 @@
         "within_noise": "Binnen de ruis, geen aangetoond verschil (drempel {{detectable}} %)."
       },
       "estimate": "e1RM is een schatting.",
-      "note": "Vergeleken wordt met de laatste sessie van dezelfde oefening. ‘Beter’ pas als de verandering boven je eigen schommeling ligt — daarvoor zijn minstens vier sessies nodig.",
+      "note": "Vergeleken wordt met de laatste sessie van dezelfde oefening. ‘Beter’ pas als de verandering boven je eigen schommeling ligt — daarvoor zijn minstens vijf sessies nodig.",
       "splits": "Tussentijden",
       "retest": "Volgende retest:",
       "retestIn_one": "over {{count}} dag",
       "retestIn_other": "over {{count}} dagen",
       "view": "Bekijken",
-      "done": "Klaar"
+      "done": "Klaar",
+      "same": "Vorige keer {{previous}}. Tot nu toe was de waarde altijd gelijk, daarom is je gebruikelijke variatie niet bekend."
     },
     "fromPlan": "Uit je plan: {{text}}",
     "forgotten": {
@@ -6326,7 +6332,7 @@
       "higher": "hoger dan de vorige vergelijkbare set: +{{pct}} % (aantoonbaar vanaf {{min}} %)",
       "lower": "lager dan de vorige vergelijkbare set: −{{pct}} % (aantoonbaar vanaf {{min}} %)",
       "within_noise": "gelijk aan de vorige vergelijkbare set – binnen de meetfout (aantoonbaar vanaf {{min}} %)",
-      "unknown_error": "Een verandering is pas vanaf vier vergelijkbare sets te beoordelen"
+      "unknown_error": "Een verandering is pas vanaf vijf vergelijkbare sets te beoordelen"
     }
   },
   "calib": {
@@ -6454,16 +6460,6 @@
     "remove": "Verwijderen",
     "removeNamed": "Planning voor {{test}} verwijderen"
   },
-  "ownCompare": {
-    "title": "Je eigen vergelijking",
-    "best": "Beste waarde",
-    "first": "Eerste meting",
-    "count": "Vergelijkbare metingen",
-    "ofBest": "Aandeel van de beste waarde",
-    "sinceFirst": "Sinds de eerste meting",
-    "isBest": "deze waarde",
-    "noNorm": "Deze vergelijking heeft geen norm nodig: ze zet je alleen af tegen je eigen, op dezelfde manier gemeten waarden."
-  },
   "record": {
     "status": {
       "active": "loopt",
@@ -6564,5 +6560,90 @@
     "conditioning": "Duurdeel ontbreekt in: {{sessions}}",
     "dose": "Een waarde met eenheid of bereik werd een aantal herhalingen – {{items}}",
     "action": "De oorzaak was een eerdere fout bij het opslaan. Er is niets verwijderd. Maak het plan opnieuw aan vanuit de bibliotheek."
+  },
+  "development": {
+    "title": "Jouw ontwikkeling",
+    "count_one": "{{count}} vergelijkbare meting.",
+    "count_other": "{{count}} vergelijkbare metingen.",
+    "otherProtocol": "Niet meegeteld, omdat anders gemeten: {{count}}.",
+    "first": "Dit is je beginwaarde: {{value}} op {{date}}. Daarmee vergelijk je alles wat je later onder dezelfde omstandigheden meet.",
+    "retest": "Voorstel: meet na ongeveer {{days}} dagen opnieuw. Zelfde methode, zelfde apparaat, ongeveer hetzelfde tijdstip.",
+    "compareWith": "Vergelijken met",
+    "option": {
+      "previous": "Laatste meting",
+      "baseline": "Beginwaarde",
+      "average": "Gemiddelde",
+      "best": "Persoonlijk record",
+      "longterm": "Lange termijn",
+      "reference": "Referentiegroep",
+      "sport": "Mijn sport",
+      "organisation": "Organisatie"
+    },
+    "observed": "Gemeten verschil",
+    "meaning": "Wat dat betekent",
+    "base": {
+      "previous": "met je laatste meting: {{value}} op {{date}}, {{days}} dagen eerder",
+      "baseline": "met je beginwaarde: {{value}} op {{date}}",
+      "average": "met het gemiddelde van de {{count}} metingen ervoor: {{value}} ({{date}} tot {{to}})",
+      "best": "met je beste meting tot nu toe: {{value}} op {{date}}",
+      "longterm": "over {{count}} metingen in {{days}} dagen"
+    },
+    "best": "Persoonlijk record",
+    "isBest": "deze meting",
+    "tendencyLabel": "Richting van de meetreeks",
+    "tendency": {
+      "better": "voorlopig eerder beter",
+      "worse": "voorlopig eerder slechter",
+      "mixed": "nog geen duidelijk beeld",
+      "improving": "beter",
+      "declining": "slechter",
+      "stable": "geen duidelijke verandering"
+    },
+    "verdict": {
+      "better": "Beter, meer dan de gebruikelijke variatie",
+      "worse": "Slechter, meer dan de gebruikelijke variatie",
+      "within_noise": "Binnen de gebruikelijke variatie",
+      "unknown_error": "Nog open"
+    },
+    "limit": {
+      "own": "Pas een verschil van meer dan {{limit}} is meer dan je gebruikelijke variatie, geschat uit je {{count}} metingen ervoor.",
+      "published": "Pas een verschil van meer dan {{limit}} is meer dan de meetfout. Je eigen variatie is nog niet bekend, daarom komt deze grens uit een studie."
+    },
+    "literature": {
+      "burpee_tai_2022": "Waarde uit de literatuur: 20 vrouwen en mannen op nationaal niveau, gemiddeld 23 jaar, na gewenning.",
+      "ift_cheng_2025": "Waarde uit de literatuur: 20 mannelijke universiteitsvoetballers, gemiddeld 19,5 jaar (pilotstudie).",
+      "caution": "Een kleine groep: bij jou kan de grens anders liggen."
+    },
+    "noCause": "De meting zegt niet waarom de waarde is veranderd.",
+    "unknown": {
+      "too_few_one": "Of dit meer is dan dagvorm, is nog open. Na {{count}} meting meer is het te schatten.",
+      "too_few_other": "Of dit meer is dan dagvorm, is nog open. Na {{count}} metingen meer is het te schatten.",
+      "same_day": "Meerdere metingen zijn van dezelfde dag. Ze laten niet zien hoe sterk je waarden van dag tot dag variëren.",
+      "equipment": "Het apparaat is een ander dan eerder. Het verschil kan aan het apparaat liggen.",
+      "no_scatter": "Tot nu toe was de waarde altijd dezelfde. Dat laat niet zien hoe sterk je waarden variëren."
+    },
+    "bestNote": "Alleen de afstand, geen oordeel: naast een record lijkt ook een gewone meting zwakker.",
+    "longterm": {
+      "better": "Beter over alle metingen heen, meer dan de gebruikelijke variatie.",
+      "worse": "Slechter over alle metingen heen, meer dan de gebruikelijke variatie.",
+      "within_noise": "Geen duidelijke verandering over alle metingen heen.",
+      "unknown": "Voorlopig: één meting meer kan het beeld al veranderen."
+    },
+    "few": "Pas {{count}} vergelijkbare metingen, dat is weinig. Vanaf de vijfde is je eigen gebruikelijke variatie te schatten.",
+    "longGap": "Tussen deze en de laatste meting liggen {{days}} dagen. Na zo'n lange tijd zegt het verschil weinig over losse trainingsweken.",
+    "conditions": "Anders dan de vorige keer: {{list}}. Dat kan de waarde ook hebben veranderd.",
+    "condition": "{{name}} {{now}} (eerder {{before}})",
+    "outlier": "Van de vier metingen ervoor valt {{value}} op {{date}} op. Hun gemiddelde is {{mean}}, hun mediaan {{median}}: één waarde verschuift de mediaan nauwelijks.",
+    "chart": "Verloop: {{test}}",
+    "missing_one": "{{count}} vergelijking is niet mogelijk. Waarom?",
+    "missing_other": "{{count}} vergelijkingen zijn niet mogelijk. Waarom?",
+    "reason": {
+      "first": "Daarvoor is een tweede vergelijkbare meting nodig.",
+      "same_as_previous": "Bij twee metingen is dat hetzelfde als de laatste meting.",
+      "too_few": "Daarvoor zijn drie metingen op verschillende dagen nodig.",
+      "no_sport": "Je sport ontbreekt in je profiel.",
+      "no_organisation": "Voor deze test zijn geen eisen van een organisatie opgeslagen."
+    },
+    "otherNote": "Dit laat zien waar je staat ten opzichte van deze groep. Over je eigen ontwikkeling zegt het niets."
   }
 }

@@ -123,17 +123,6 @@ export function formatSigned(value: number | null | undefined, locale: AppLocale
   }).format(value)
 }
 
-/** Vorzeichenbehaftete Prozentangabe für Delta-Anzeigen. */
-export function formatDelta(value: number | null | undefined, locale: AppLocale): string {
-  if (value == null || !Number.isFinite(value)) return '—'
-  const formatted = new Intl.NumberFormat(locale, {
-    minimumFractionDigits: 1,
-    maximumFractionDigits: 1,
-    signDisplay: 'exceptZero',
-  }).format(value)
-  return `${formatted} %`
-}
-
 export function formatDate(iso: string | null | undefined, locale: AppLocale): string {
   if (!iso) return '—'
   return dayFormat(locale).format(new Date(iso))
@@ -200,7 +189,8 @@ export function formatMeasurement(
       // Sprunghöhen in Fuss anzugeben wäre unbrauchbar grob.
       return units === 'imperial'
         ? { value: formatNumber(value / 2.54, locale, 1), unit: 'in' }
-        : { value: formatNumber(value, locale, 0), unit: 'cm' }
+        : // Gemessen wird auf halbe und Zehntelzentimeter: 42,5 cm sind nicht 43 cm.
+          { value: formatNumber(value, locale, Number.isInteger(Math.round(value * 10) / 10) ? 0 : 1), unit: 'cm' }
 
     default:
       return { value: formatNumber(value, locale, value < 10 ? 2 : 0), unit }

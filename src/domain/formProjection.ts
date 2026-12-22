@@ -1,6 +1,6 @@
 import { getTest } from '@/data/testCatalog'
 import { MIN_TREND_POINTS } from '@/domain/analytics'
-import { comparableResults, typicalErrorPercent } from '@/domain/change'
+import { comparableResults, ownScatter } from '@/domain/change'
 import { studentT975 } from '@/domain/studentT'
 import type { StoredResult } from '@/lib/store/localStore'
 
@@ -52,8 +52,6 @@ export interface FormProjection {
   projected: number | null
   /** Unter- und Obergrenze (95 %) für die Messung am Stichtag. Null, solange die eigene Streuung unbekannt ist. */
   band: [number, number] | null
-  /** Die typische Abweichung in Prozent (change.ts); ohne sie gibt es kein Band. */
-  typicalErrorPercent: number | null
   /** Letzter gemessener Wert. */
   latest: number | null
   latestPerformedAt: string | null
@@ -82,7 +80,6 @@ const empty = (
   verdict,
   projected: null,
   band: null,
-  typicalErrorPercent: null,
   latest: null,
   latestPerformedAt: null,
   points,
@@ -147,14 +144,13 @@ export function projectForm(
   const projected = Math.round(atTarget * 100) / 100
   const rSquared = syy === 0 ? 1 : Math.max(0, Math.min(1, (sxy * sxy) / (sxx * syy)))
 
-  const typical = typicalErrorPercent(results, testSlug)
   const residualVariance = values.reduce((sum, y, i) => sum + (y - intercept - slope * days[i]) ** 2, 0) / (n - 2)
   const half = studentT975(n - 2) * Math.sqrt(residualVariance * (1 + 1 / n + (xTarget - meanX) ** 2 / sxx))
   // Wiederholungen, Zeiten oder Lasten unter null gibt es nicht — ein breites Band endet dort.
   const field = test.fields.find((f) => f.key === test.primaryMetric)
   const floor = atTarget >= 0 && field?.min != null && field.min >= 0 ? 0 : -Infinity
   const band: [number, number] | null =
-    typical == null ? null : [Math.round(Math.max(floor, atTarget - half) * 100) / 100, Math.round((atTarget + half) * 100) / 100]
+    ownScatter(values) == null ? null : [Math.round(Math.max(floor, atTarget - half) * 100) / 100, Math.round((atTarget + half) * 100) / 100]
 
   let goalOutlook: GoalOutlook | null = null
   if (goal != null && Number.isFinite(goal)) {
@@ -176,7 +172,6 @@ export function projectForm(
     verdict: 'projected',
     projected,
     band,
-    typicalErrorPercent: typical,
     latest: latest!.score,
     latestPerformedAt: latest!.performedAt,
     points,

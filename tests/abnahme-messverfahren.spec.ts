@@ -14,10 +14,9 @@ import { runInsights } from '../src/domain/insightEngine'
 import { journey } from '../src/domain/journey'
 import { answer } from '../src/domain/askKydon'
 import { recentChanges } from '../src/domain/performanceView'
-import { personalComparison } from '../src/domain/personalComparison'
 import { weekReview } from '../src/domain/weekReview'
 import { yearReview } from '../src/domain/yearReview'
-import { isPersonalBest, deltaPercent, radarProfile } from '../src/lib/scoring'
+import { isPersonalBest, radarProfile } from '../src/lib/scoring'
 import { resultsToCsv } from '../src/lib/export/csv'
 import type { StoredAthlete, StoredResult } from '../src/lib/store/localStore'
 import { emptyData } from '../src/lib/store/schema'
@@ -86,8 +85,7 @@ test.describe('A03 Fachlogik: jede vergleichende Ausgabe', () => {
 
       expect(changeReport(all, neu)).toMatchObject({ verdict: 'first', previous: null, otherProtocol: 4 })
       expect(isPersonalBest(all, neu)).toBe(false)
-      expect(deltaPercent(all, neu)).toBeNull()
-      expect(personalComparison(all, neu)).toBeNull()
+      expect(changeReport(all, neu).sincePrevious).toBeNull()
       expect(comparableResults(all, slug).map((r) => r.id)).toEqual(['n'])
       expect(personalBests(all)[0]).toMatchObject({ attempts: 1, result: { id: 'n' } })
       expect(journey(all, [], asOf).filter((n) => n.kind === 'personal_best')).toEqual([])
@@ -95,7 +93,7 @@ test.describe('A03 Fachlogik: jede vergleichende Ausgabe', () => {
       expect(testTrend(all, slug).points).toBe(1)
       expect(baselineComparisons(all)).toEqual([])
       const data = { ...person('p', all), assessments: [] } as never
-      expect(compareAssessments(data, 'T1', 'T2')[0]).toMatchObject({ changePercent: null, verdict: null, otherProtocol: true })
+      expect(compareAssessments(data, 'T1', 'T2')[0]).toMatchObject({ changePercent: null, judged: null, otherProtocol: true })
       expect(yearReview(all, [], 2026)).toMatchObject({ changes: [], personalBests: 0, biggestGain: null })
       expect(coachProof([person('p', all)], asOf).athletes[0]).toMatchObject({ testsCompared: 0, gains: 0 })
       expect(flagsFor(neu, all).map((f) => f.kind)).not.toContain('personal_best')

@@ -4,7 +4,8 @@ import { directionOf } from '../src/data/metricDirection'
 import { TEST_CATALOG } from '../src/data/testCatalog'
 import { performanceBalance } from '../src/domain/analytics'
 import { axisCoverage, performanceScore } from '../src/domain/performanceScore'
-import { deltaPercent, radarProfile } from '../src/lib/scoring'
+import { changeReport } from '../src/domain/change'
+import { radarProfile } from '../src/lib/scoring'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { openGuest } from './helpers'
 
@@ -48,9 +49,9 @@ test.describe('A04 Fachlogik', () => {
 
   test('«niedriger ist besser»: Vorzeichen der Veränderung folgt der Leistung', () => {
     const all = [r('sprint_30m', 5, '2026-01-01'), r('sprint_30m', 4.5, '2026-02-01')]
-    expect(deltaPercent(all, all[1])).toBe(10)
+    expect(changeReport(all, all[1]).sincePrevious?.changePercent).toBe(10)
     const schlecht = [r('sprint_30m', 5, '2026-01-01'), r('sprint_30m', 5.5, '2026-02-01')]
-    expect(deltaPercent(schlecht, schlecht[1])).toBe(-10)
+    expect(changeReport(schlecht, schlecht[1]).sincePrevious?.changePercent).toBe(-10)
   })
 
   test('Netz: 0, 1, 2, viele Achsen — belegt zählt richtig, ohne Messung keine Schwäche', () => {

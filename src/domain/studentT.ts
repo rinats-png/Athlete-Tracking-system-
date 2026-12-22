@@ -18,3 +18,15 @@ export function studentT975(df: number): number {
   const z = 1.959964
   return z + (z ** 3 + z) / (4 * d) + (5 * z ** 5 + 16 * z ** 3 + 3 * z) / (96 * d * d)
 }
+
+/**
+ * Dasselbe für gebrochene Freiheitsgrade, zwischen den ganzen Werten linear in
+ * 1/df (höchstens 1,5 % über dem genauen Wert). Abgerundet wäre die Schwelle
+ * bei 2,25 Freiheitsgraden um 11 % zu hoch.
+ */
+export function studentT975At(df: number): number {
+  const low = Math.floor(df)
+  if (!(low >= 1) || low === df) return studentT975(df)
+  const [a, b] = [studentT975(low), studentT975(low + 1)]
+  return a + ((1 / low - 1 / df) / (1 / low - 1 / (low + 1))) * (b - a)
+}

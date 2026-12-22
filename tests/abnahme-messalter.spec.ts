@@ -203,7 +203,7 @@ test.describe('A02 Oberfläche', () => {
   test('Geburtsdatum nachtragen und korrigieren wirkt sofort in Ergebnis, Bericht und CSV', async ({ page }) => {
     await seed(page, null, null)
     await page.goto('/ergebnis/r0', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByRole('main')).toContainText('Vergleichbare Messungen')
+    await expect(page.getByRole('main')).toContainText(/vergleichbare Messung/i)
     await expect(page.getByRole('main').getByText(/^Perzentil \d+/)).toHaveCount(0)
     const before = await rawResults(page)
     expect((await csv(page)).map((r) => [r.age_years ?? r.age, r.percentile])).toEqual([['', ''], ['', '']])
@@ -259,7 +259,7 @@ test.describe('A02 Oberfläche', () => {
         localStorage.setItem('kydon.data.v1', JSON.stringify(s))
       })
       await page.goto('/ergebnis/r1', { waitUntil: 'domcontentloaded' })
-      await expect(page.getByRole('main')).toContainText('Vergleichbare Messungen')
+      await expect(page.getByRole('main')).toContainText(/vergleichbare Messung/i)
       expect(await fits()).toBeLessThanOrEqual(0)
       await page.screenshot({ path: `${SHOTS}/ohne-alter-320-${theme}.png`, fullPage: true })
     })

@@ -41,7 +41,7 @@ import { REACTION_TESTS } from './testCatalogReaction'
 import { vo2maxFromBeepTest, vo2maxFromCooper } from '@/lib/metrics'
 import { deriveRowing } from './testDeriveShared'
 
-export type FieldType = 'number' | 'integer' | 'duration' | 'rpe' | 'stages'
+export type FieldType = 'number' | 'integer' | 'duration' | 'rpe' | 'stages' | 'choice'
 
 export interface TestField {
   key: string
@@ -51,6 +51,13 @@ export interface TestField {
   min?: number
   max?: number
   step?: number
+  /**
+   * Nur bei `choice`: die zulässigen Kennzahlen der Messvariante. Gespeichert
+   * wird die Zahl in `values` — sie ist eine Bedingung der Messung, nie eine
+   * Leistung (`domain/testVariants.ts`). Beschriftung: `variants.<key>.<Zahl>`.
+   * Eine vergebene Zahl wird nie umgedeutet.
+   */
+  choices?: readonly number[]
 }
 
 export type ProtocolMode = 'countdown' | 'stopwatch' | 'amrap' | 'attempts' | 'stages'
