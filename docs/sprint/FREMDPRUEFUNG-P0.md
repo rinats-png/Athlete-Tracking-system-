@@ -1,5 +1,7 @@
 # Fremdprüfung P0: Abgleich und Kontotrennung
 
+> **T3 und T5, gemessen an `432744e0`:** beide behoben. Drei neue Funde (K1, K2, K9), keiner davon schwer. Insgesamt offen: 30, davon drei schwere (Z2, Z10, E2). Einzelheiten ganz am Ende.
+
 > **Gelöschte Person (G9 im Bau), gemessen an `26c1cce9`:** Das Räumen hält. Drei neue Funde betreffen das Gedächtnis für Widerrufe (P2, P3, P10). Insgesamt offen: 29, davon fünf schwere. Einzelheiten ganz am Ende.
 
 > **Vorbereitung auf «Kennung je Zusage», gemessen an `15001be0`:** ein weiterer Fund (G4), dazu eine Spielart von E2 mit älterer App (G5). Insgesamt offen: 26, davon fünf schwere. Einzelheiten ganz am Ende.
@@ -335,3 +337,23 @@ P10 spricht dagegen, die Migration so einzuspielen: Sie nimmt der App den einzig
 **Beobachtung, kein Fund dieses Umbaus:** Wer nach einem Widerruf eine alte Athletendatei auf demselben Gerät aufnimmt, bekommt eine zweite Person mit neuer Kennung und der alten, geltenden Einwilligung. Das gilt mit und ohne Löschung (einmal nachgestellt, kein Prüffall).
 
 **Geändert:** In E2 darf die Freigabe von B auch abgelehnt werden; es zählt, was der Trainer am Ende liest. In E8 verlangt die unklare Fassung seit `369fcae0` keine leere Liste mehr. In der eindeutigen Fassung («A hatte Cs Zusage vor dem Widerruf abgeglichen») bleibt sie verlangt, weil dort feststeht, dass der Eintrag widerrufen ist.
+
+## Athletendatei und Kontolöschung an `432744e0`
+
+Prüffälle: `tests/fremdpruefung-loeschen.spec.ts` (K) und `tests/fremdpruefung-tor.spec.ts` (T), je dreimal, jedes Mal gleich.
+
+**Behoben:** T3 und T5. **Weiter rot:** T1, T4 und zehn der elf Schreibweisen in T8. P2, P3 und P10 sind hier erwartungsgemäss noch rot (ein Lauf). E, W, G, FP und Z sind an diesem Stand nicht wiederholt.
+
+**Hält:** ein zweites offenes Fenster (K3), auch wenn dort kurz vor dem Löschen getippt wird (K7); ein laufender Abgleich im selben oder in einem zweiten Fenster (K4); das andere Konto meldet sich wieder an, und was nur auf dem Gerät lag, kommt hinauf (K5); ein Fenster, das noch das frühere Konto zeigt, löscht niemanden (K6); nach dem Abbruch aus K1 taucht der Bestand bei einem anderen Konto nicht auf (K8). Fotos liegen im Bestand selbst, eine eigene Ablage für Fotos oder Videos hat die App nicht.
+
+| Fund | Schwere | Was geschieht | Ursache |
+|---|---|---|---|
+| K1 | mittel | Das Fenster schliesst nach dem Leeren des `localStorage`, aber bevor IndexedDB geräumt ist. Zweitschrift samt Laborwerten, Sicherungen und Gesundheitsschlüssel des gelöschten Kontos bleiben liegen, und kein späterer Start räumt sie. Liegt fremder Bestand da, bleiben Sicherung und Schlüssel | `wipeAccount` löscht zuerst Anmeldung und Verzeichnis der Sicherungen, danach die Inhalte. Was noch zu tun war, steht nirgends. `wipeDevice` räumt in derselben Reihenfolge; das Muster ist also älter |
+| K2 | mittel | Der Server hat gelöscht, die Antwort ging verloren. Der zweite Versuch meldet «Die Sitzung ist abgelaufen. Bitte neu anmelden und erneut versuchen.» Anmelden geht nicht mehr, die Daten bleiben auf dem Gerät. Es bleibt nur «Abmelden und Gerät leeren», und das nimmt den Bestand anderer Konten mit | `deleteAccount` unterscheidet eine abgelaufene Sitzung nicht von einem Konto, das es nicht mehr gibt |
+| K9 | leicht | Eine Eingabe vor fremdem Bestand fehlt in der Sicherung, wenn die Seite unmittelbar danach neu lädt | Die abgewiesene Eingabe wird erst nach einem Umweg über IndexedDB gesichert |
+
+In K1 ist der Abbruch nachgestellt, indem IndexedDB ab der Bestätigung nicht mehr antwortet; in K2 antwortet der nachgestellte Dienst erst gar nicht, dann mit 401.
+
+K9 hat keinen eigenen Prüffall. Er zeigt sich im mitgelieferten Fall `sync-abmelden.spec.ts` («Check-in, Profil, Athlet löschen und Plan»), der deshalb schwankt: zwei von fünf Läufen rot, am Stand davor vier von fünf. Mit einer Sekunde Pause nach dem Check-in waren acht von acht grün. Die Pause gehört nicht in den Fall, sie verdeckte den Fehler.
+
+Die übrigen mitgelieferten Fälle (`konto-loeschen`, `ausgehend`, `schranke`, `sync-abmelden`, `gesundheit-person`) waren in einem Lauf grün.

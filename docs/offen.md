@@ -9,7 +9,7 @@ Stand: 22. Dezember 2026
 
 ## Stand 22.12., nachts — Fremdprüfung P0 (`docs/sprint/FREMDPRUEFUNG-P0.md`)
 
-Nachgeprüft an `f429ba7b`: Die falsche Zuordnung nach einer Löschung und die laufende Einheit (FP6, FP9, FP12, FP13) sind behoben. Paket B (Widerruf der Gesundheitsangaben) geprüft an `686e7b45`. Tor und Schranke geprüft an `92a348e4`: FP1 bis FP4 und FP11 sind behoben, fünf neue Funde. Entzug der Freigaben geprüft an `15001be0`: W1, W2 und W7 sind behoben, elf neue Funde. 29 Funde sind offen, fünf davon schwer, je mit rotem Prüffall in `tests/fremdpruefung-person.spec.ts`, `tests/fremdpruefung-zusage.spec.ts`, `tests/fremdpruefung-entzug.spec.ts`, `tests/fremdpruefung-tor.spec.ts`, `tests/fremdpruefung-p0.spec.ts`, `tests/fremdpruefung-zuordnung.spec.ts` oder `tests/fremdpruefung-widerruf.spec.ts`. **Keine Abnahme.**
+Nachgeprüft an `f429ba7b`: Die falsche Zuordnung nach einer Löschung und die laufende Einheit (FP6, FP9, FP12, FP13) sind behoben. Paket B (Widerruf der Gesundheitsangaben) geprüft an `686e7b45`. Tor und Schranke geprüft an `92a348e4`: FP1 bis FP4 und FP11 sind behoben, fünf neue Funde. Entzug der Freigaben geprüft an `15001be0`: W1, W2 und W7 sind behoben, elf neue Funde. Kontolöschung und Athletendatei geprüft an `432744e0`: T3 und T5 sind behoben, drei neue Funde. 30 Funde sind offen, drei davon schwer, je mit rotem Prüffall in `tests/fremdpruefung-loeschen.spec.ts`, `tests/fremdpruefung-person.spec.ts`, `tests/fremdpruefung-zusage.spec.ts`, `tests/fremdpruefung-entzug.spec.ts`, `tests/fremdpruefung-tor.spec.ts`, `tests/fremdpruefung-p0.spec.ts`, `tests/fremdpruefung-zuordnung.spec.ts` oder `tests/fremdpruefung-widerruf.spec.ts`. **Keine Abnahme.**
 
 | Was | Wartet auf |
 |---|---|
@@ -20,8 +20,10 @@ Nachgeprüft an `f429ba7b`: Die falsche Zuordnung nach einer Löschung und die l
 | Ein Gerät hat eingewilligt, ohne einen Widerruf auf einem anderen zu kennen; die Reihenfolge ist nicht feststellbar. Nachfragen und bis dahin nur auf dem Gerät halten (so plant es die steuernde Sitzung), oder gilt immer der Widerruf? | Betreiber |
 | Mittel: Falsche Uhr löscht eine neue Freigabe oder neue Angaben; ältere App-Fassung macht W1 wieder möglich; Freigabe eines früheren Profils ist nicht zurückziehbar (E1, E8, E7, E9) | Entwicklung |
 | Leicht: Alter Vermerk löscht eine neue Freigabe; Freigabe, die beim Widerruf unterwegs war, bleibt bis zum nächsten Öffnen (E3, E6) | Entwicklung |
-| Schwer: Vor fremdem Bestand gibt «Athlet ausgeben» im Trainermodus die Gesundheitsangaben des Athleten mit aus (T3) | Entwicklung |
-| Schwer: Löscht das zweite Konto sich selbst, geht der Bestand des ersten auf diesem Gerät ohne Warnung mit verloren (T5) | Entwicklung; ob warnen oder behalten: Betreiber |
+| Mittel: Schliesst das Fenster mitten im Kontolöschen, bleiben Zweitschrift, Sicherungen und Gesundheitsschlüssel des gelöschten Kontos auf dem Gerät liegen (K1) | Entwicklung |
+| Mittel: Hat der Server das Konto gelöscht und die Antwort ging verloren, meldet die App «Bitte neu anmelden». Das geht nicht mehr, und die Daten bleiben auf dem Gerät (K2) | Entwicklung |
+| Leicht: Eine Eingabe vor fremdem Bestand geht verloren, wenn die Seite unmittelbar danach neu lädt oder schliesst (K9) | Entwicklung |
+| Kontolöschung vor fremdem Bestand: gebaut ist «behalten, und die Rückfrage sagt es». So lassen? | Betreiber |
 | Mittel: Die Datei der abgewiesenen Einträge gibt dem zweiten Konto Rohwerte des ersten; «Einschränkungen» und Pulszonen bleiben sichtbar (T4, T1) | Entwicklung |
 | Leicht: Die Suche nach Schreibaufrufen ohne Tor übersieht andere Schreibweisen wie `supabase?.from` (T8) | Entwicklung |
 | Das Freitextfeld «Einschränkungen» wird auch ohne Einwilligung in gesundheitsnahe Angaben abgeglichen. Gehört es auf diese Liste? | Betreiber |
