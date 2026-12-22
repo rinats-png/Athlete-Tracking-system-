@@ -218,3 +218,42 @@ test('trifft der Vermerk «geräumt» nichts, ist der Widerruf nicht erledigt', 
   expect(consentOf(server, USER)!.cleared_withdrawal).toBe(consentOf(server, USER)!.withdrawn_at)
   expect(a.k.removalOpen()).toBeNull()
 })
+
+for (const column of [true, false]) {
+  test(`widerrufen und das Gerät geleert, während geräumt wird, Server ${column ? 'mit' : 'ohne'} Räumvermerk: nach der nächsten Anmeldung ist das Konto geräumt`, async () => {
+    /** Ein Räumlauf, bei dem das Gerät vor oder nach der n-ten Anfrage geleert wird. Zurück kommt, wie viele es waren. */
+    async function run(n: number, after: boolean) {
+      const server = new KernServer()
+      server.consentOf(USER, true)
+      if (!column) delete server.consent[0].cleared_withdrawal
+      const a = await Geraet.neu(server, store())
+      expect((await a.sync()).ok).toBe(true)
+      expect(heartOf(server, USER)).toBe(51)
+      server.consentOf(USER, false)
+      const request = server.request.bind(server)
+      let asked = 0
+      server.request = async (user, input, init) => {
+        const now = asked++ === n
+        const wipe = () => { a.speicher.clear(); a.ablage.clear() }
+        if (now && !after) wipe()
+        const answer = await request(user, input, init)
+        if (now && after) wipe()
+        return answer
+      }
+      await a.sync().catch(() => undefined)
+      server.request = request
+      if (n >= 0) {
+        const next = await Geraet.neu(server, null, USER, a)
+        next.speicher.setItem('kydon.data.v1', JSON.stringify(next.k.emptyData()))
+        for (let i = 0; i < 3 && !(await next.sync()).ok; i++) { /* der nächste Lauf holt nach */ }
+        const where = `Anfrage ${n}, ${after ? 'danach' : 'davor'}`
+        expect.soft(heartOf(server, USER), where).toBeNull()
+        expect.soft(next.k.removalOpen(), where).toBeNull()
+      }
+      return asked
+    }
+    const all = await run(-1, false)
+    expect(all).toBeGreaterThan(4)
+    for (let n = 0; n < all; n++) for (const after of [false, true]) await run(n, after)
+  })
+}
