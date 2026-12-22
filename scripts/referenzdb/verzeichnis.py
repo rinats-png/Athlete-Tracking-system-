@@ -49,7 +49,7 @@ def fehler_in(eintraege):
             yield f'{k}: geprueft_von {e["geprueft_von"]}'
         if e['entscheidung'] == 'verwendet' and (e['lizenz_urteil'] != 'frei' or not e['werte']):
             yield f'{k}: verwendet ohne freie Lizenz oder ohne Werte'
-        if re.search(r'-NC|-ND', e['lizenz']) and e['lizenz_urteil'] == 'frei':
+        if re.search(r'-NC|-ND|GPL|EPL', e['lizenz']) and e['lizenz_urteil'] == 'frei':
             yield f'{k}: {e["lizenz"]} gilt nicht als frei'
         for t in e['tests']:
             if not re.search(rf"['\"]{re.escape(t)}['\"]", katalog):
