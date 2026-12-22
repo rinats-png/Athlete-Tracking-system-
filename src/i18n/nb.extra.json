@@ -303,7 +303,9 @@
       "rank": "Rang {{rank}} av {{count}}",
       "median": "Gruppemedian: {{median}}",
       "alone": "Ingen andre i troppen har målt denne testen ennå. Fra to målinger vises en sammenligning her."
-    }
+    },
+    "percentileModel": "Anslag fra gjennomsnitt og spredning: av 100 personer i gruppen «{{group}}» ville omtrent ≈{{below}} ligge under verdien din og ≈{{above}} over.",
+    "limitSwim": "For at neste måling skal kunne sammenlignes: samme basseng, svømmeart, starttype, tidtaking og tid på døgnet."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Gjennomsnittshastighet over distansen. I korte sprinter inneholder den også akselerasjonsfasen.",
@@ -1031,7 +1033,21 @@
     "metricTitle": "Hva dette målet er",
     "share": "Kopier linje",
     "shared": "Kopiert.",
-    "shareHint": "Én linje til å gi videre — dato, test, verdi og, der det finnes, klassifiseringen."
+    "shareHint": "Én linje til å gi videre — dato, test, verdi og, der det finnes, klassifiseringen.",
+    "pace": "Det tilsvarer {{pace}} {{unit}}.",
+    "sources": "Kilde og tall",
+    "previous": "Forrige verdi {{value}} fra {{date}}",
+    "diffMore": "{{amount}} mer enn da",
+    "diffLess": "{{amount}} mindre enn da",
+    "diffSame": "samme verdi som da",
+    "noiseWithin": "Innenfor målefeilen",
+    "realChange": "Reell endring",
+    "errorUnknown": "Målefeil ennå ukjent",
+    "planRetest": "Planlegg ny test",
+    "report": "Rapport",
+    "rawData": "Rådata",
+    "recalculated": "Vurderingen er beregnet på nytt: siden verdien ble lagret (referansestand {{version}}), er sammenligningsgrunnlaget endret (nå {{current}}). Den målte verdien din er uendret.",
+    "withdrawn": "Vurderingen er beregnet på nytt: sammenligningsgruppen fra den gang (referansestand {{version}}) gjelder ikke lenger for denne verdien. Den målte verdien din er uendret."
   },
   "reminders": {
     "eyebrow": "Historikk",
@@ -4818,7 +4834,7 @@
         "eingeschraenkteZusatzwerte": "Ekstra verdier begrenset",
         "eingeschraenktBeobachtbar": "Delvis observerbar",
         "nichtBewertbar": "Kan ikke vurderes"
-    },
+      },
       "ref": {
         "within": "Utslag innenfor referansen din (± {{u}}).",
         "change": "Utslag sammenlignet med referansen din: {{delta}} (± {{u}})."
@@ -5745,7 +5761,7 @@
       "2d": "2D (standard)",
       "raeumlich": "Romlig (eksperimentell)",
       "adaptiv": "Adaptiv (eksperimentell)"
-  },
+    },
     "guided": {
       "title": "Veiledet testforløp",
       "intro": "Fjorten trinn for godkjenning på {{device}}. For hvert trinn: les veiledningen, utfør den, noter resultatet. Appen registrerer selv målinger så langt nettleseren leverer dem.",

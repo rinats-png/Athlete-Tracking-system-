@@ -303,7 +303,9 @@
       "rank": "Rang {{rank}} van {{count}}",
       "median": "Groepsmediaan: {{median}}",
       "alone": "Niemand anders in de lijst heeft deze test al gemeten. Vanaf twee metingen verschijnt hier een vergelijking."
-    }
+    },
+    "percentileModel": "Schatting uit gemiddelde en spreiding: van 100 personen uit de groep ‘{{group}}’ zouden er ongeveer ≈{{below}} onder jouw waarde zitten en ≈{{above}} erboven.",
+    "limitSwim": "Om de volgende meting vergelijkbaar te houden: hetzelfde bad, dezelfde slag, startwijze, tijdmeting en tijd van de dag."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Gemiddelde snelheid over de afstand. Bij korte sprints bevat ze ook de versnellingsfase.",
@@ -1031,7 +1033,21 @@
     "metricTitle": "Wat deze maat is",
     "share": "Regel kopiëren",
     "shared": "Gekopieerd.",
-    "shareHint": "Eén regel om door te geven — datum, test, waarde en, waar beschikbaar, de classificatie."
+    "shareHint": "Eén regel om door te geven — datum, test, waarde en, waar beschikbaar, de classificatie.",
+    "pace": "Dat is {{pace}} {{unit}}.",
+    "sources": "Bron en cijfers",
+    "previous": "Vorige waarde {{value}} van {{date}}",
+    "diffMore": "{{amount}} meer dan toen",
+    "diffLess": "{{amount}} minder dan toen",
+    "diffSame": "dezelfde waarde als toen",
+    "noiseWithin": "Binnen de meetfout",
+    "realChange": "Echte verandering",
+    "errorUnknown": "Meetfout nog onbekend",
+    "planRetest": "Herhaaltest plannen",
+    "report": "Rapport",
+    "rawData": "Ruwe gegevens",
+    "recalculated": "Beoordeling opnieuw berekend: sinds het opslaan (referentiestand {{version}}) is de vergelijkingsbasis veranderd (nu {{current}}). Je gemeten waarde is ongewijzigd.",
+    "withdrawn": "Beoordeling opnieuw berekend: de vergelijkingsgroep van toen (referentiestand {{version}}) geldt niet meer voor deze waarde. Je gemeten waarde is ongewijzigd."
   },
   "reminders": {
     "eyebrow": "Historie",
@@ -4818,7 +4834,7 @@
         "eingeschraenkteZusatzwerte": "Extra waarden beperkt",
         "eingeschraenktBeobachtbar": "Beperkt waarneembaar",
         "nichtBewertbar": "Niet te beoordelen"
-    },
+      },
       "ref": {
         "within": "Uitslag binnen je referentie (± {{u}}).",
         "change": "Uitslag ten opzichte van je referentie: {{delta}} (± {{u}})."
@@ -5745,7 +5761,7 @@
       "2d": "2D (standaard)",
       "raeumlich": "Ruimtelijk (experimenteel)",
       "adaptiv": "Adaptief (experimenteel)"
-  },
+    },
     "guided": {
       "title": "Begeleide testprocedure",
       "intro": "Veertien stappen voor de acceptatietest op de {{device}}. Per stap: instructie lezen, uitvoeren, resultaat vastleggen. De app legt metingen zelf vast voor zover de browser ze levert.",

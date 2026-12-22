@@ -2,14 +2,14 @@ import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import type { StoredResult } from '@/lib/store/localStore'
-import { ArrowLeft, ArrowRight, Camera, Play, Trash2 } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CalendarClock, Camera, FileText, Play, Trash2 } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { KydonCurve } from '@/components/kydon/KydonFormen'
 import { RatingScale, RatingWord } from '@/features/shared/RatingScale'
 import { isModelPercentile } from '@/domain/referenceSelection'
-import { BenchmarkRow, percentileLabel } from '@/features/shared/BenchmarkRow'
+import { percentileLabel } from '@/features/shared/BenchmarkRow'
 import { GoalBlock } from '@/features/shared/GoalBlock'
 import { ReferenceSpectrum, type SpectrumMark } from '@/components/signature/ReferenceSpectrum'
 import { useLocale } from '@/features/shared/useLocale'
@@ -18,16 +18,18 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
 import { rateResult } from '@/domain/rating'
 import { GroupStandingPanel, MeaningPanel } from './MeaningPanel'
+import { nextStep, paceFigure, reclassification } from '@/domain/meaning'
 import { MetricMeaning, ShareLine, TargetPanel } from './TargetAndShare'
 import { assessQuality } from '@/domain/dataQuality'
-import { nextTests } from '@/domain/nextTest'
 import { changeReport, missingForError, type ChangeReport } from '@/domain/change'
 import { formulaFor } from '@/domain/formulaRegistry'
-import { formatDate, formatNumber, formatSigned } from '@/lib/format'
+import { formatDate, formatDuration, formatMeasurement, formatNumber, formatSigned } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
 import { preparePhoto, type PhotoError } from '@/lib/photo'
 import { EditResultPanel } from './EditResultPanel'
 import type { ReferenceComparison } from '@/data/references'
+import { REFERENCE_VERSION } from '@/data/referenceModel'
+import { ratingFromBand, ratingFromPercentile, ruleIdOf } from '@/domain/referenceSelection'
 import { pick } from '@/i18n/pick'
 import { protocolSpecFor } from '@/data/protocolV1'
 
@@ -50,18 +52,23 @@ export function ResultScreen() {
   const context = ratingContextOf(data.profile)
   const rating = useMemo(() => (result ? rateResult(result, context) : null), [result, context])
   const quality = result ? assessQuality(result) : null
-  const suggestions = useMemo(
+  const next = useMemo(
     () =>
-      nextTests({
-        disciplineId: data.profile.disciplineId,
-        additionalDisciplineIds: data.profile.additionalDisciplineIds,
-        goalKey: data.profile.goalKey,
-        sex: data.profile.sex,
-        birthDate: data.profile.birthDate,
-        reminderIntervalDays: data.profile.reminderIntervalDays,
-        results: data.results,
-      }),
-    [data.profile, data.results],
+      result
+        ? nextStep(
+            {
+              disciplineId: data.profile.disciplineId,
+              additionalDisciplineIds: data.profile.additionalDisciplineIds,
+              goalKey: data.profile.goalKey,
+              sex: data.profile.sex,
+              birthDate: data.profile.birthDate,
+              reminderIntervalDays: data.profile.reminderIntervalDays,
+              results: data.results,
+            },
+            result.testSlug,
+          )
+        : null,
+    [result, data.profile, data.results],
   )
 
   if (!result || !test || !rating) {
@@ -78,9 +85,10 @@ export function ResultScreen() {
   const change = changeReport(data.results, result)
   const primary = rating.comparison
   const all = [...(primary ? [primary] : []), ...rating.alternatives]
-  const next = suggestions.find((s) => s.slug !== test.slug) ?? null
   const nextTest = next ? getTest(next.slug) : null
   const value = (key: string) => result.metrics[key] ?? result.values[key] ?? null
+  const pace = paceFigure(result)
+  const reclassified = reclassification(result, context)
 
   return (
     <>
@@ -103,6 +111,11 @@ export function ResultScreen() {
             <p className="readout text-[64px] leading-[0.95] font-semibold tracking-[-0.02em] tabular-nums sm:text-[72px]">
               {formatResultValue(result, locale)}
             </p>
+            {pace && (
+              <p className="mt-2 text-[16px] font-medium" data-testid="result-pace">
+                {t('result.pace', { pace: pace.pace, unit: pace.unit })}
+              </p>
+            )}
             {rating.metricKey && rating.metricKey !== test.primaryMetric && value(rating.metricKey) != null && (
               <p className="mt-2 text-[13px] text-ink-secondary">
                 {t(`metrics.${rating.metricKey}`)}: <span className="readout">{formatNumber(value(rating.metricKey)!, locale, 1)}</span>
@@ -125,7 +138,12 @@ export function ResultScreen() {
                           <span className="ml-1 text-[10px]">{t('tests.provisional')}</span>
                         )}
                       </dt>
-                      <dd className="readout text-right">{formatNumber(result.metrics[key], locale, 2)}</dd>
+                      <dd className="readout text-right">
+                        {/* Ein Tempo liest man als Minuten und Sekunden, nicht als «285,00». */}
+                        {key.startsWith('avg_pace_s_')
+                          ? formatDuration(result.metrics[key])
+                          : formatNumber(result.metrics[key], locale, 2)}
+                      </dd>
                     </div>
                   ))}
               </dl>
@@ -134,7 +152,6 @@ export function ResultScreen() {
             <ProtocolLine protocol={result.protocol} documented={protocolSpecFor(result.testSlug) != null} />
             <ContextLine context={result.context} />
           </div>
-          <ChangeBlock change={change} missing={missingForError(data.results, result.testSlug, result.context?.equipment ?? null)} />
           <GoalBlock testSlug={result.testSlug} />
           <PhotoBlock
             photo={result.photo}
@@ -148,7 +165,13 @@ export function ResultScreen() {
         </Panel>
 
         <Panel>
+          <div data-testid="result-comparison" data-rule={primary ? ruleIdOf(primary.entry) : ''}>
           <PanelHeader title={t('result.comparison')} subtitle={primary ? pick(primary.entry.cohortLabel, locale) : undefined} />
+          {reclassified && (
+            <p className="mx-4 mt-3 rounded-[var(--radius-sm)] bg-accent-quiet px-3 py-2 text-[12px] leading-relaxed" data-testid="reclassified">
+              {t(`result.${reclassified}`, { version: formatDate(result.reference?.referenceVersion, locale), current: formatDate(REFERENCE_VERSION, locale) })}
+            </p>
+          )}
           {primary ? (
             <ComparisonBlock
               comparison={primary}
@@ -171,6 +194,13 @@ export function ResultScreen() {
           ) : (
             <p className="px-4 py-3 text-[13px] text-ink-secondary">{t(`rating.gap.${rating.gap ?? 'no_reference'}`)}</p>
           )}
+          </div>
+          {/* Der Vergleich mit sich selbst trägt auch dort, wo es keine Norm gibt. */}
+          <ChangeBlock
+            result={result}
+            change={change}
+            missing={missingForError(data.results, result.testSlug, result.context?.equipment ?? null)}
+          />
         </Panel>
 
         <MeaningPanel result={result} rating={rating} />
@@ -185,63 +215,183 @@ export function ResultScreen() {
         />
         <GroupStandingPanel result={result} />
 
+        {/*
+          Stufe, Benchmark und Quellen sind Nachschlagewerk und zugeklappt. Fehlt
+          die Referenz, steht die Auskunft offen da — eine Lücke versteckt man nicht.
+        */}
         <Panel className="lg:col-span-2">
-          <PanelHeader title={t('rating.title')} action={<RatingWord level={rating.level} />} />
-          <div className="px-4 py-4">
-            <RatingScale level={rating.level} />
-            <p className="mt-3 text-[12px] leading-relaxed text-ink-secondary">
-              {rating.level && primary
-                ? primary.percentile != null
-                  ? t('rating.basisPercentile', { percentile: percentileLabel(primary.percentile, locale), group: pick(primary.entry.cohortLabel, locale) })
-                  : t('rating.basisBand', { band: pick(primary.band?.label, locale) ?? '', group: pick(primary.entry.cohortLabel, locale) })
-                : `${t('rating.none')} ${t(`rating.gap.${rating.gap ?? 'no_reference'}`)}`}
-              {rating.level && primary && isModelPercentile(primary) && ` ${t('result.modelPercentile')}.`}
-            </p>
-            <p className="mt-2 text-[11px] leading-relaxed text-ink-muted">{t('rating.caveat')}</p>
-          </div>
+          <Disclosure title={t('rating.title')} aside={<RatingWord level={rating.level} />} open={!rating.level}>
+            <div className="px-4 pb-4">
+              <RatingScale level={rating.level} />
+              <p className="mt-3 text-[12px] leading-relaxed text-ink-secondary">
+                {rating.level && primary
+                  ? primary.percentile != null
+                    ? t('rating.basisPercentile', {
+                        percentile: `${isModelPercentile(primary) ? '≈' : ''}${percentileLabel(primary.percentile, locale)}`,
+                        group: pick(primary.entry.cohortLabel, locale),
+                      })
+                    : t('rating.basisBand', { band: pick(primary.band?.label, locale) ?? '', group: pick(primary.entry.cohortLabel, locale) })
+                  : `${t('rating.none')} ${t(`rating.gap.${rating.gap ?? 'no_reference'}`)}`}
+                {rating.level && primary && isModelPercentile(primary) && ` ${t('result.modelPercentile')}.`}
+              </p>
+              <p className="mt-2 text-[11px] leading-relaxed text-ink-muted">{t('rating.caveat')}</p>
+            </div>
+          </Disclosure>
           {/* Auch ohne passende Gruppe (etwa ohne Alter) bleibt die Kennzahl erklärt. */}
           <MetricMeaning metricKey={rating.metricKey ?? test.derivedMetrics.find((key) => result.metrics[key] != null) ?? test.primaryMetric} />
         </Panel>
 
         <Panel className="lg:col-span-2">
-          <PanelHeader title={t('result.benchmark')} note={t('result.benchmarkHint')} />
-          {all.length === 0 ? (
-            <p className="px-4 py-3 text-[13px] text-ink-secondary">{t('result.noSociety')}</p>
-          ) : (
-            <ul className="divide-y divide-line">
-              {all.map((comparison) => (
-                <BenchmarkRow key={`${comparison.entry.cohort}-${comparison.entry.cohortLabel.de}-${comparison.entry.ageMin}`} comparison={comparison} />
-              ))}
-            </ul>
-          )}
-          {!all.some((c) => c.entry.cohort === 'population') && all.length > 0 && (
-            <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('result.noSociety')}</p>
-          )}
+          <Disclosure title={t('result.benchmark')} open={all.length === 0}>
+            <p className="px-4 pb-2 text-[12px] text-ink-muted">{t('result.benchmarkHint')}</p>
+            {all.length === 0 ? (
+              <p className="px-4 py-3 text-[13px] text-ink-secondary">{t('result.noSociety')}</p>
+            ) : (
+              <ul className="divide-y divide-line">
+                {all.map((comparison) => (
+                  <BenchmarkLine key={ruleIdOf(comparison.entry)} comparison={comparison} />
+                ))}
+              </ul>
+            )}
+            {!all.some((c) => c.entry.cohort === 'population') && all.length > 0 && (
+              <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('result.noSociety')}</p>
+            )}
+          </Disclosure>
         </Panel>
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-2">
-        <ShareLine result={result} test={test} rating={rating} />
-        <Button asChild variant="outline" size="sm">
-          <Link to={`/verlauf/test/${test.slug}`}>{t('result.toHistory')}</Link>
-        </Button>
-        <Button asChild variant="outline" size="sm">
-          <Link to={`/tests/${test.slug}`}>
-            <Play size={13} aria-hidden />
-            {t('result.again')}
-          </Link>
-        </Button>
-        {nextTest && (
-          <Button asChild variant="primary" size="sm">
-            <Link to={`/tests/${nextTest.slug}`}>
-              {t('result.next')}: {pick(nextTest.name, locale)}
-              <ArrowRight size={13} aria-hidden />
+      {/* Aktionsleiste: Messtag, Rohdaten, Nochmals, Wiederholung, Bericht — immer erreichbar. */}
+      <div className="mt-4 space-y-2" data-testid="result-actions">
+        <p className="text-[12px] text-ink-muted">{t('result.measuredOn', { date: formatDate(result.performedAt, locale) })}</p>
+        <div className="flex flex-wrap gap-2">
+          <Button asChild variant="outline" size="sm">
+            <Link to={`/tests/${test.slug}`}>
+              <Play size={13} aria-hidden />
+              {t('result.again')}
             </Link>
           </Button>
-        )}
+          <Button asChild variant="outline" size="sm">
+            <Link to={`/verlauf/erinnerungen?test=${test.slug}`}>
+              <CalendarClock size={13} aria-hidden />
+              {t('result.planRetest')}
+            </Link>
+          </Button>
+          <Button asChild variant="outline" size="sm">
+            <Link to="/bericht">
+              <FileText size={13} aria-hidden />
+              {t('result.report')}
+            </Link>
+          </Button>
+          <Button asChild variant="outline" size="sm">
+            <Link to={`/verlauf/test/${test.slug}`}>{t('result.toHistory')}</Link>
+          </Button>
+          <ShareLine result={result} test={test} rating={rating} />
+          {nextTest && (
+            <Button asChild variant="primary" size="sm">
+              <Link to={`/tests/${nextTest.slug}`}>
+                {t('result.next')}: {pick(nextTest.name, locale)}
+                <ArrowRight size={13} aria-hidden />
+              </Link>
+            </Button>
+          )}
+        </div>
+        <RawData result={result} />
       </div>
     </>
   )
+}
+
+/** Aufklappbarer Abschnitt ohne eigenes Skript: Überschrift immer sichtbar. */
+function Disclosure({
+  title,
+  aside,
+  open,
+  children,
+}: {
+  title: string
+  aside?: React.ReactNode
+  open?: boolean
+  children: React.ReactNode
+}) {
+  return (
+    <details open={open}>
+      <summary className="flex min-h-11 cursor-pointer flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2">
+        <h2 className="min-w-0 flex-1 text-[14px] font-semibold">{title}</h2>
+        {aside}
+        <span aria-hidden className="text-ink-muted">▾</span>
+      </summary>
+      {children}
+    </details>
+  )
+}
+
+/** Die eingegebenen Werte, unverändert. */
+function RawData({ result }: { result: StoredResult }) {
+  const { t } = useTranslation()
+  const locale = useLocale()
+  const unitOf = (key: string) => getTest(result.testSlug)?.fields.find((f) => f.key === key)?.unit
+  return (
+    <details data-testid="result-raw">
+      <summary className="flex min-h-11 cursor-pointer items-center gap-2 text-[13px] text-ink-secondary">
+        {t('result.rawData')} <span aria-hidden>▾</span>
+      </summary>
+      <dl className="max-w-sm space-y-1 text-[13px]">
+        {Object.entries(result.values).map(([key, raw]) => (
+          <div key={key} className="flex justify-between gap-3">
+            <dt className="text-ink-muted">{t(`fields.${key}`)}</dt>
+            <dd className="readout text-right">
+              {new Intl.NumberFormat(locale, { maximumFractionDigits: 3 }).format(raw)}
+              {unitOf(key) ? `\u00a0${unitOf(key)}` : ''}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </details>
+  )
+}
+
+/** Eine Referenzgruppe mit dem eigenen Ergebnis darin; Modellschätzungen mit ≈. */
+function BenchmarkLine({ comparison }: { comparison: ReferenceComparison }) {
+  const { t } = useTranslation()
+  const locale = useLocale()
+  const { entry } = comparison
+  const level = comparison.percentile != null ? ratingFromPercentile(comparison.percentile) : comparison.band ? ratingFromBand(comparison) : null
+  return (
+    <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2.5">
+      <span className="min-w-0">
+        <span className="label-tag">{t(`result.groups.${entry.cohort}`)}</span>
+        <span className="block text-[13px]">{pick(entry.cohortLabel, locale)}</span>
+        <span className="block text-[11px] text-ink-muted">
+          {t('result.quality', { quality: entry.quality })} · {entry.source.study}
+          {isModelPercentile(comparison) && ` · ${t('result.modelPercentile')}`}
+        </span>
+      </span>
+      <span className="flex items-center gap-3">
+        {comparison.sdFromMean != null && (
+          <span className="text-[12px] text-ink-secondary">{t('result.sdFromMean', { sd: formatNumber(comparison.sdFromMean, locale, 1) })}</span>
+        )}
+        <span className="readout text-[14px]">
+          <Standing comparison={comparison} />
+        </span>
+        <RatingWord level={level} />
+      </span>
+    </li>
+  )
+}
+
+/** Wo der Wert in der Gruppe liegt, in einer Angabe: Perzentil (≈ bei Modell), Band oder Abstand. */
+function Standing({ comparison }: { comparison: ReferenceComparison }) {
+  const { t } = useTranslation()
+  const locale = useLocale()
+  const { percentile, band, percentFromMedian, percentOfAnchor } = comparison
+  if (percentile != null) {
+    const text = percentile >= 99.5 ? t('result.percentileTop') : t('result.percentile', { percentile: percentileLabel(percentile, locale) })
+    return <>{isModelPercentile(comparison) ? `≈ ${text}` : text}</>
+  }
+  if (band) return <>{pick(band.label, locale)}</>
+  if (percentFromMedian != null) return <>{t('result.percentFromMedian', { percent: formatSigned(percentFromMedian, locale, 0) })}</>
+  if (percentOfAnchor != null) return <>{t('result.percentOfAnchor', { percent: formatNumber(percentOfAnchor, locale, 0) })}</>
+  return <>—</>
 }
 
 /** Dein Wert gegen Mittel, Untergrenze und Elitebereich der Gruppe. */
@@ -300,9 +450,19 @@ function ComparisonBlock({
   }
   return (
     <div className="px-4 py-3">
-      {marks.length >= 2 && (
-        <ReferenceSpectrum marks={marks} direction={direction} className="mb-4" ripple />
+      <p className="readout text-[22px]" data-testid="result-standing">
+        <Standing comparison={comparison} />
+      </p>
+      {isModelPercentile(comparison) && (
+        <p className="text-[12px] text-ink-muted">{t('result.modelPercentile')}</p>
       )}
+      {marks.length >= 2 && (
+        <ReferenceSpectrum marks={marks} direction={direction} className="mt-3" ripple />
+      )}
+      <details className="mt-2" data-testid="result-sources">
+      <summary className="flex min-h-11 cursor-pointer items-center gap-2 text-[13px] text-ink-secondary">
+        {t('result.sources')} <span aria-hidden>▾</span>
+      </summary>
       <dl className="space-y-1 text-[13px]">
         {rows.map((row) => (
           <div key={row.label} className="flex justify-between gap-3">
@@ -316,6 +476,7 @@ function ComparisonBlock({
         {entry.source.n != null && ` · ${t('testInfo.n', { n: entry.source.n })}`}
         {entry.protocolNote && <span className="block">{t('result.protocolNote', { note: pick(entry.protocolNote, locale) })}</span>}
       </p>
+      </details>
     </div>
   )
 }
@@ -403,7 +564,7 @@ function PhotoBlock({
  * daneben, und solange sie unbekannt ist, sagt der Block das, statt die
  * Prozentzahl allein zu feiern.
  */
-function ChangeBlock({ change, missing }: { change: ChangeReport; missing: number }) {
+function ChangeBlock({ result, change, missing }: { result: StoredResult; change: ChangeReport; missing: number }) {
   const { t } = useTranslation()
   const locale = useLocale()
   if (change.verdict === 'first') {
@@ -416,6 +577,22 @@ function ChangeBlock({ change, missing }: { change: ChangeReport; missing: numbe
   }
 
   const percent = change.changePercent ?? 0
+  const previous = change.previous
+  const unit = getTest(result.testSlug)?.primaryUnit ?? ''
+  const difference = previous?.score != null && result.score != null ? result.score - previous.score : null
+  const amount = () => {
+    const size = Math.abs(difference!)
+    // Sekunden als Sekunden: «0:14.0» läse sich wie eine Endzeit.
+    if (unit === 's' && size < 60) return `${formatNumber(size, locale, 1)} s`
+    const shown = formatMeasurement(size, unit, locale)
+    return `${shown.value}${shown.unit ? `\u00a0${shown.unit}` : ''}`
+  }
+  const certainty =
+    change.verdict === 'within_noise'
+      ? 'result.noiseWithin'
+      : change.verdict === 'unknown_error'
+        ? 'result.errorUnknown'
+        : 'result.realChange'
   const signed = `${formatSigned(percent, locale, 1)} %`
   const tone =
     change.verdict === 'better'
@@ -428,10 +605,23 @@ function ChangeBlock({ change, missing }: { change: ChangeReport; missing: numbe
     <div className="border-t border-line px-4 py-3">
       <span className="label-tag">{t('change.title')}</span>
       <p className="mt-1 flex items-baseline gap-2">
-        <span className={`readout text-[22px] tabular-nums ${tone}`}>{signed}</span>
+        <span className={`readout text-[22px] whitespace-nowrap tabular-nums ${tone}`}>{signed}</span>
         <span className="text-[12px] text-ink-muted">
           {t('change.sincePrevious', { days: change.daysSincePrevious ?? 0 })}
         </span>
+      </p>
+      {previous && difference != null && (
+        <p className="mt-1 text-[13px]" data-testid="self-comparison">
+          {t('result.previous', {
+            value: formatResultValue(previous, locale),
+            date: formatDate(previous.performedAt, locale),
+          })}
+          {' · '}
+          {difference === 0 ? t('result.diffSame') : t(difference > 0 ? 'result.diffMore' : 'result.diffLess', { amount: amount() })}
+        </p>
+      )}
+      <p className={`mt-1 text-[13px] font-medium ${tone}`} data-testid="change-certainty">
+        {t(certainty)}
       </p>
       <p className="mt-1 text-[13px] leading-relaxed text-ink-secondary">
         {change.typicalErrorPercent == null
@@ -461,9 +651,6 @@ function ChangeBlock({ change, missing }: { change: ChangeReport; missing: numbe
           <div className="mt-2 flex flex-wrap gap-2">
             <Button asChild variant="primary" size="sm">
               <Link to="/bericht">{t('change.toReport')}</Link>
-            </Button>
-            <Button asChild variant="ghost" size="sm">
-              <Link to="/preise">{t('change.toPricing')}</Link>
             </Button>
           </div>
         </div>

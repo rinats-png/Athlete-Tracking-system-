@@ -303,7 +303,9 @@
       "rank": "Puesto {{rank}} de {{count}}",
       "median": "Mediana del grupo: {{median}}",
       "alone": "Nadie más de la lista ha medido aún este test. A partir de dos mediciones aparece aquí una comparación."
-    }
+    },
+    "percentileModel": "Estimación a partir de la media y la dispersión: de 100 personas del grupo «{{group}}», unas ≈{{below}} quedarían por debajo de tu valor y ≈{{above}} por encima.",
+    "limitSwim": "Para que la próxima medición sea comparable: misma piscina, estilo, tipo de salida, cronometraje y hora del día."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Velocidad media sobre la distancia. En sprints cortos incluye también la fase de aceleración.",
@@ -1031,7 +1033,21 @@
     "metricTitle": "Qué es esta métrica",
     "share": "Copiar línea",
     "shared": "Copiado.",
-    "shareHint": "Una línea para compartir — fecha, test, valor y, si existe, la clasificación."
+    "shareHint": "Una línea para compartir — fecha, test, valor y, si existe, la clasificación.",
+    "pace": "Son {{pace}} {{unit}}.",
+    "sources": "Fuente y cifras",
+    "previous": "Valor anterior {{value}} del {{date}}",
+    "diffMore": "{{amount}} más que entonces",
+    "diffLess": "{{amount}} menos que entonces",
+    "diffSame": "el mismo valor que entonces",
+    "noiseWithin": "Dentro del error de medición",
+    "realChange": "Cambio real",
+    "errorUnknown": "Error de medición aún desconocido",
+    "planRetest": "Planificar repetición",
+    "report": "Informe",
+    "rawData": "Datos brutos",
+    "recalculated": "Clasificación recalculada: desde que se guardó (estado de referencias {{version}}) ha cambiado la base de comparación (hoy {{current}}). Tu valor medido no cambia.",
+    "withdrawn": "Clasificación recalculada: el grupo de comparación de entonces (estado de referencias {{version}}) ya no se aplica a este valor. Tu valor medido no cambia."
   },
   "reminders": {
     "eyebrow": "Historial",
@@ -4818,7 +4834,7 @@
         "eingeschraenkteZusatzwerte": "Valores adicionales limitados",
         "eingeschraenktBeobachtbar": "Observable con limitaciones",
         "nichtBewertbar": "No evaluable"
-    },
+      },
       "ref": {
         "within": "Rango dentro de tu referencia (± {{u}}).",
         "change": "Rango frente a tu referencia: {{delta}} (± {{u}})."
@@ -5745,7 +5761,7 @@
       "2d": "2D (estándar)",
       "raeumlich": "Espacial (experimental)",
       "adaptiv": "Adaptativo (experimental)"
-  },
+    },
     "guided": {
       "title": "Procedimiento de prueba guiado",
       "intro": "Catorce pasos para la aceptación en el {{device}}. En cada paso: leer las instrucciones, ejecutarlas, anotar el resultado. La app registra las mediciones por sí misma en la medida en que el navegador las ofrece.",
