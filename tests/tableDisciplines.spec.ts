@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test'
 import { openGuest } from './helpers'
 import { DISCIPLINES, BLOCKED_DISCIPLINES, coreSlugs, disciplineById } from '../src/data/sportProfiles'
 import { TABLE_DISCIPLINES } from '../src/data/sportProfilesAdditions'
+import { additionReason } from '../src/data/documentCoverage'
 import { getTest } from '../src/data/testCatalog'
 import { rationaleFor } from '../src/data/sportRationale'
 
@@ -42,7 +43,7 @@ test.describe('Neue Disziplinen', () => {
         const id = `${discipline.id} -> ${entry.slug}`
         if (entry.provenance === 'addition') {
           expect(entry.role, id).toBe('optional')
-          expect(entry.reason?.length ?? 0, id).toBeGreaterThan(10)
+          expect(additionReason(discipline.id, entry.slug)?.de.length ?? 0, id).toBeGreaterThan(10)
         } else {
           expect(entry.provenance, id).toBe('master_table')
         }

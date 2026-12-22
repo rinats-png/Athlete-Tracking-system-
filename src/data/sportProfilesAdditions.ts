@@ -1,3 +1,4 @@
+import type { AdditionReasonKey } from './additionReasons'
 import type { Discipline, DisciplineTest, SportCategory } from './sportProfiles'
 
 /**
@@ -22,7 +23,7 @@ const tableOptional = (slug: string, documentLabel: string): DisciplineTest => (
 })
 
 /** Später ergänzt, mit Grund. Trägt nie ein Profil. */
-const addedOptional = (slug: string, reason: string): DisciplineTest => ({
+const addedOptional = (slug: string, reason: AdditionReasonKey): DisciplineTest => ({
   slug,
   role: 'optional',
   provenance: 'addition',
@@ -73,7 +74,7 @@ export const TEAM_SPORTS: Discipline[] = [
       tableCore('beep_test_20m', 'Intermittierende Ausdauer'),
       tableOptional('back_squat_1rm', 'Lower-body strength'),
       tableOptional('standing_broad_jump', 'Horizontale Sprungkraft'),
-      addedOptional('approach_vertical_jump', "Die Testbibliothek (Protokoll 1.0) nennt «Approach Vertical Jump» für diese Disziplin."),
+      addedOptional('approach_vertical_jump', 'libraryApproachVerticalJump'),
     ],
     eventDurationSeconds: [2400, 2880],
     typicalLimiter: 'power',
@@ -91,8 +92,8 @@ export const TEAM_SPORTS: Discipline[] = [
       tableCore('beep_test_20m', 'Intermittierende Ausdauer'),
       tableOptional('bench_press_1rm', 'Oberkörperkraft'),
       tableOptional('grip_strength', 'Griffkraft für Wurf und Zweikampf'),
-      addedOptional('ckcuest', "Die Testbibliothek (Protokoll 1.0) nennt «CKCUEST» für diese Disziplin."),
-      addedOptional('modified_push_up_test', "Die Testbibliothek (Protokoll 1.0) nennt «Modified Push-up Test» für diese Disziplin."),
+      addedOptional('ckcuest', 'libraryCKCUEST'),
+      addedOptional('modified_push_up_test', 'libraryModifiedPushUpTest'),
     ],
     eventDurationSeconds: [3600, 3600],
     typicalLimiter: 'power',
@@ -229,7 +230,7 @@ export const STRENGTH_SPORTS: Discipline[] = [
       tableCore('deadlift_1rm', '1RM Deadlift'),
       tableOptional('grip_strength', 'Griffkraft als Begrenzer beim Kreuzheben'),
       tableOptional('overhead_press_1rm', 'Oberkörperkraft über Kopf'),
-      addedOptional('isometric_mid_thigh_pull', "Die Testbibliothek (Protokoll 1.0) nennt «Isometric Mid-Thigh Pull (IMTP)» für diese Disziplin."),
+      addedOptional('isometric_mid_thigh_pull', 'libraryIsometricMidThighPullIMTP'),
     ],
     eventDurationSeconds: null,
     typicalLimiter: 'max_strength',
