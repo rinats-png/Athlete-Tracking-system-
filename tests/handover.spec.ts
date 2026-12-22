@@ -38,6 +38,7 @@ const store = (...list: StoredAthlete[]): StoredData =>
     athletes: list,
     activeAthleteId: list[0]?.id ?? '',
     testDays: [],
+    deletions: [],
   }) as unknown as StoredData
 
 test.describe('Übergabedatei', () => {
