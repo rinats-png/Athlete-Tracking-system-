@@ -6488,7 +6488,10 @@
     "cameraEstimate": "Camera counting is an estimate and has not been checked against video counting. Check the number after every set.",
     "cameraManual": "Without camera: build your own workout and record it by hand",
     "noMethod": "measurement method not stated",
-    "compareIf": "Can be compared with: {{groups}} — provided the measurement method and procedure match the source."
+    "compareIf": "Can be compared with: {{groups}} — provided the measurement method and procedure match the source.",
+    "warningSigns": "KYDON rule, not scientifically reviewed: Stop immediately if you have chest pain, unusual shortness of breath, palpitations or feel faint. If you pass out or it does not ease quickly, call the emergency services.",
+    "notToday": "KYDON rule, not scientifically reviewed: Do not test with a fever or an infection. With a heart condition, during pregnancy or if a doctor has told you not to exercise, get medical clearance first.",
+    "groupWarning": "KYDON rule, not scientifically reviewed: Anyone with a fever, an infection or symptoms does no maximal test today. With a heart condition, pregnancy or a medical ban on exercise, get medical clearance first. Stop immediately with chest pain, shortness of breath, palpitations, dizziness or pain; call the emergency services if someone passes out or it does not ease quickly."
   },
   "retest": {
     "title": "Plan a retest",

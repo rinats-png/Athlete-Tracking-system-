@@ -6488,7 +6488,10 @@
     "cameraEstimate": "Kameraoptællingen er et skøn og er ikke kontrolleret mod videotælling. Tjek tallet efter hvert sæt.",
     "cameraManual": "Uden kamera: sammensæt selv træningen og registrer i hånden",
     "noMethod": "målemetode ikke angivet",
-    "compareIf": "Kan sammenlignes med: {{groups}} — forudsat at målemetode og udførelse passer til kilden."
+    "compareIf": "Kan sammenlignes med: {{groups}} — forudsat at målemetode og udførelse passer til kilden.",
+    "warningSigns": "KYDON-regel, ikke videnskabeligt efterprøvet: Stop straks ved brystsmerter, usædvanlig åndenød, hjertebanken eller følelse af at besvime. Ring 112 ved besvimelse, eller hvis det ikke hurtigt aftager.",
+    "notToday": "KYDON-regel, ikke videnskabeligt efterprøvet: Test ikke med feber eller infektion. Ved hjertesygdom, under graviditet eller hvis en læge har forbudt dig at dyrke sport, skal du først tale med en læge.",
+    "groupWarning": "KYDON-regel, ikke videnskabeligt efterprøvet: Den, der har feber, infektion eller gener, laver ikke maksimaltest i dag. Ved hjertesygdom, graviditet eller lægeligt sportsforbud skal man først tale med en læge. Stop straks ved brystsmerter, åndenød, hjertebanken, svimmelhed eller smerter; ring 112 ved besvimelse, eller hvis det ikke hurtigt aftager."
   },
   "retest": {
     "title": "Planlæg gentest",

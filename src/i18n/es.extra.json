@@ -6488,7 +6488,10 @@
     "cameraEstimate": "El recuento con cámara es una estimación y no se ha verificado con un recuento en vídeo. Revisa el número después de cada serie.",
     "cameraManual": "Sin cámara: crea tu entrenamiento y anótalo a mano",
     "noMethod": "sin método de medición indicado",
-    "compareIf": "Se puede comparar con: {{groups}} — siempre que el método de medición y la ejecución coincidan con la fuente."
+    "compareIf": "Se puede comparar con: {{groups}} — siempre que el método de medición y la ejecución coincidan con la fuente.",
+    "warningSigns": "Regla de KYDON, sin revisión científica: Para de inmediato si sientes dolor en el pecho, falta de aire inusual, palpitaciones o sensación de desmayo. Si hay desmayo o no mejora pronto, llama a emergencias.",
+    "notToday": "Regla de KYDON, sin revisión científica: No hagas el test con fiebre o una infección. Si tienes una enfermedad cardíaca, estás embarazada o un médico te ha prohibido hacer deporte, consulta antes con un médico.",
+    "groupWarning": "Regla de KYDON, sin revisión científica: Quien tenga fiebre, una infección o molestias no hace hoy un test máximo. Con enfermedad cardíaca, embarazo o prohibición médica de hacer deporte, consultar antes con un médico. Parar de inmediato ante dolor en el pecho, falta de aire, palpitaciones, mareo o dolor; llamar a emergencias si hay desmayo o no mejora pronto."
   },
   "retest": {
     "title": "Planificar la repetición",

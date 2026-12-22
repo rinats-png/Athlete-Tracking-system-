@@ -1,0 +1,18 @@
+import { useTranslation } from 'react-i18next'
+import type { TestDefinition } from '@/data/testCatalog'
+import { needsEffortConfirmation } from './preparation'
+
+/**
+ * Sicherheitshinweis, wo andere testen (Gruppentest, Kiosk). Nur Anzeige:
+ * kein Häkchen, keine Sperre (mitten am Testtag wird nie gesperrt), nichts
+ * wird gespeichert — es wäre eine Gesundheitsangabe.
+ */
+export function MaxTestWarning({ test }: { test: TestDefinition | undefined }) {
+  const { t } = useTranslation()
+  if (!test || !needsEffortConfirmation(test)) return null
+  return (
+    <p role="note" className="mb-3 rounded-[var(--radius-md)] border border-line-strong px-4 py-3 text-[13px] leading-relaxed text-warning" data-testid="group-warning">
+      {t('prep.groupWarning')}
+    </p>
+  )
+}

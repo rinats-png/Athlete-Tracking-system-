@@ -6488,7 +6488,10 @@
     "cameraEstimate": "De cameratelling is een schatting en niet getoetst aan een videotelling. Controleer het aantal na elke set.",
     "cameraManual": "Zonder camera: stel zelf een training samen en leg die met de hand vast",
     "noMethod": "meetmethode niet opgegeven",
-    "compareIf": "Te vergelijken met: {{groups}} — mits meetmethode en uitvoering bij de bron passen."
+    "compareIf": "Te vergelijken met: {{groups}} — mits meetmethode en uitvoering bij de bron passen.",
+    "warningSigns": "KYDON-regel, niet wetenschappelijk getoetst: Stop direct bij pijn op de borst, ongewone kortademigheid, hartkloppingen of het gevoel flauw te vallen. Bel het alarmnummer bij flauwvallen of als het niet snel afneemt.",
+    "notToday": "KYDON-regel, niet wetenschappelijk getoetst: Test niet bij koorts of een infectie. Overleg eerst met een arts bij een hartaandoening, tijdens zwangerschap of als een arts je sporten heeft verboden.",
+    "groupWarning": "KYDON-regel, niet wetenschappelijk getoetst: Wie koorts, een infectie of klachten heeft, doet vandaag geen maximale test. Bij een hartaandoening, zwangerschap of een medisch sportverbod eerst met een arts overleggen. Direct stoppen bij pijn op de borst, kortademigheid, hartkloppingen, duizeligheid of pijn; bel het alarmnummer bij flauwvallen of als het niet snel afneemt."
   },
   "retest": {
     "title": "Herhaaltest plannen",

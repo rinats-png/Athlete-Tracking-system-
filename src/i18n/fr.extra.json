@@ -6488,7 +6488,10 @@
     "cameraEstimate": "Le comptage par caméra est une estimation qui n’a pas été vérifiée par comptage vidéo. Vérifie le nombre après chaque série.",
     "cameraManual": "Sans caméra : compose ta séance et saisis-la à la main",
     "noMethod": "méthode de mesure non indiquée",
-    "compareIf": "Comparaison possible avec : {{groups}} — à condition que la méthode de mesure et l'exécution correspondent à la source."
+    "compareIf": "Comparaison possible avec : {{groups}} — à condition que la méthode de mesure et l'exécution correspondent à la source.",
+    "warningSigns": "Règle KYDON, non vérifiée scientifiquement : Arrête immédiatement en cas de douleur dans la poitrine, d’essoufflement inhabituel, de palpitations ou de sensation de malaise. En cas d’évanouissement ou si cela ne passe pas vite, appelle les secours.",
+    "notToday": "Règle KYDON, non vérifiée scientifiquement : Ne passe pas le test avec de la fièvre ou une infection. En cas de maladie cardiaque, de grossesse ou d’interdiction médicale de sport, demande d’abord un avis médical.",
+    "groupWarning": "Règle KYDON, non vérifiée scientifiquement : Toute personne ayant de la fièvre, une infection ou des symptômes ne passe pas de test maximal aujourd’hui. En cas de maladie cardiaque, de grossesse ou d’interdiction médicale de sport, demander d’abord un avis médical. Arrêter immédiatement en cas de douleur dans la poitrine, d’essoufflement, de palpitations, de vertiges ou de douleur ; appeler les secours en cas d’évanouissement ou si cela ne passe pas vite."
   },
   "retest": {
     "title": "Planifier un nouveau test",
