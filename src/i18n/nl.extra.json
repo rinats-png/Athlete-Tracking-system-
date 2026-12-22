@@ -298,7 +298,7 @@
   },
   "meaning": {
     "title": "Wat betekent dit?",
-    "hint": "Vier zinnen, allemaal berekend uit je eigen gegevens. Geen ervan is een medische uitspraak.",
+    "hint": "Berekend uit je metingen en, waar die er is, uit de genoemde vergelijkingsgroep. Niets daarvan is een medische uitspraak.",
     "percentile": "Van 100 mensen uit de groep “{{group}}” zouden er ongeveer {{below}} onder jouw waarde liggen en {{above}} erboven.",
     "band": "De bron deelt deze waarde in bij de band “{{band}}”, ten opzichte van {{group}}. Ze levert geen percentiel op.",
     "noReference": "Voor deze test bestaat geen gepubliceerde vergelijkingsgroep. De waarde zegt iets over jou vergeleken met jezelf — en de app beweert hier niets meer.",

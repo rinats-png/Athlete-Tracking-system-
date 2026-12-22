@@ -298,7 +298,7 @@
   },
   "meaning": {
     "title": "Qu'est-ce que cela signifie ?",
-    "hint": "Quatre phrases, toutes calculées à partir de tes propres données. Aucune n'est un avis médical.",
+    "hint": "Calculé à partir de tes mesures et, lorsqu'il existe, du groupe de comparaison nommé. Rien de cela n'est un avis médical.",
     "percentile": "Sur 100 personnes du groupe « {{group}} », environ {{below}} seraient sous ta valeur et {{above}} au-dessus.",
     "band": "La source attribue cette valeur à la bande « {{band}} », par rapport à {{group}}. Elle ne donne pas de percentile.",
     "noReference": "Il n'existe pas de groupe de comparaison publié pour ce test. La valeur dit quelque chose de toi par rapport à toi-même — et l'app n'affirme rien de plus ici.",

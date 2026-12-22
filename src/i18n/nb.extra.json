@@ -298,7 +298,7 @@
   },
   "meaning": {
     "title": "Hva betyr dette?",
-    "hint": "Fire setninger, alle beregnet fra dine egne data. Ingen av dem er en medisinsk uttalelse.",
+    "hint": "Beregnet fra målingene dine og, der den finnes, den nevnte sammenligningsgruppen. Ingenting av dette er en medisinsk uttalelse.",
     "percentile": "Av 100 personer fra gruppen «{{group}}» ville omtrent {{below}} ligget under verdien din og {{above}} over.",
     "band": "Kilden plasserer denne verdien i båndet «{{band}}», relativt til {{group}}. Det gir ingen persentil.",
     "noReference": "Det finnes ingen publisert sammenligningsgruppe for denne testen. Verdien sier noe om deg sammenlignet med deg selv — og appen påstår ikke mer her.",

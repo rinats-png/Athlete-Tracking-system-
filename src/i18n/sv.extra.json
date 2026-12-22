@@ -298,7 +298,7 @@
   },
   "meaning": {
     "title": "Vad betyder det här?",
-    "hint": "Fyra meningar, alla beräknade ur dina egna data. Ingen av dem är ett medicinskt utlåtande.",
+    "hint": "Beräknat ur dina mätningar och, där en sådan finns, den angivna jämförelsegruppen. Inget av detta är ett medicinskt utlåtande.",
     "percentile": "Av 100 personer ur gruppen ”{{group}}” skulle ungefär {{below}} ligga under ditt värde och {{above}} över.",
     "band": "Källan placerar värdet i bandet ”{{band}}”, i förhållande till {{group}}. Det ger ingen percentil.",
     "noReference": "Det finns ingen publicerad jämförelsegrupp för det här testet. Värdet säger något om dig jämfört med dig själv — och appen påstår inget mer här.",

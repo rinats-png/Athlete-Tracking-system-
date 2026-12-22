@@ -298,7 +298,7 @@
   },
   "meaning": {
     "title": "¿Qué significa esto?",
-    "hint": "Cuatro frases, todas calculadas a partir de tus propios datos. Ninguna es una afirmación médica.",
+    "hint": "Calculado a partir de tus mediciones y, cuando lo hay, del grupo de comparación indicado. Nada de ello es una afirmación médica.",
     "percentile": "De 100 personas del grupo «{{group}}», aproximadamente {{below}} estarían por debajo de tu valor y {{above}} por encima.",
     "band": "La fuente asigna este valor a la banda «{{band}}», respecto a {{group}}. No da ningún percentil.",
     "noReference": "No hay grupo de comparación publicado para este test. El valor dice algo de ti comparado contigo mismo — y la app no afirma nada más aquí.",

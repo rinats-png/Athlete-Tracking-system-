@@ -298,7 +298,7 @@
   },
   "meaning": {
     "title": "What does this mean?",
-    "hint": "Four sentences, all computed from your own data. None of them is a medical statement.",
+    "hint": "Computed from your measurements and, where there is one, from the named comparison group. None of it is a medical statement.",
     "percentile": "Of 100 people from the group “{{group}}”, roughly {{below}} would be below your value and {{above}} above it.",
     "band": "The source assigns this value to the band “{{band}}”, relative to {{group}}. It yields no percentile.",
     "noReference": "There is no published comparison group for this test. The value says something about you compared with yourself — and the app claims nothing more here.",
