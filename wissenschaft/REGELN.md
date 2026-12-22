@@ -6,5 +6,10 @@ Werkzeuge: forschung/venv; Europe PMC, OpenAlex, Crossref, PubMed direkt. Vor je
 Ausgabe: forschung/extrakte/<bereich>.json (je Referenz Felder aus §9, Unbekanntes "unbekannt", exakte Fundstelle Tabelle/Zeile, Lizenz, Status "extraktion_A") und <bereich>.md (Testabdeckung, Lücken). Nichts erfinden, keine Perzentile aus Mittel±SD. Kein Produktcode.
 Antwort an die Leitung höchstens 8 Zeilen. Nach jedem Fund speichern (Kontingent kann jederzeit enden).
 
+## Beobachtet ist nicht geprüft
+`lauf/config/beobachtet.json` enthält nur DOI, PMID und Archivkennungen mit Test-ID bzw. Themengebiet – keine Texte, Werte oder
+Kommentare. Neue Einträge vorher gegen Crossref, DataCite, Europe PMC bzw. das Archiv auflösen; nicht Auflösbares weglassen.
+Eine Aufnahme belegt nichts über Inhalt, Güte oder Lizenz. Datenarchive: nur Metadaten, keine Rohdaten.
+
 ## Sperre (22.12.)
 bundeswehr.de: laut Impressum ist automatisches Auslesen zur Speicherung untersagt, Veröffentlichung/unternehmerische Nutzung zustimmungspflichtig. NICHT mehr automatisch abrufen (auch nicht im Monatslauf), bis der Nutzer entscheidet.

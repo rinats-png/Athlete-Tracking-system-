@@ -16,6 +16,12 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Abgleich mit der Zweitrecherche (123 Tests), Protokollkorrekturen (u. a. «doppelt so viele Wenden» beim 100-m-Schwimmen ist falsch: drei statt einer) | Sitzungen Wissenschaft 1 und 2, Einbau Referenzen |
 | Referenzdatenbank aus offenen Datensätzen; Rohdaten liegen nur in den flüchtigen Cloud-Containern und sind über Skript und Prüfsumme neu ladbar. Dauerhafter privater Ablageort? | Datensitzungen; Ablageort: Betreiber |
 | Weitere Fehler im Abgleich aus zwei Gegenprüfungen, darunter schwer: offene Einwilligung kann auf einem geteilten Gerät ins falsche Konto gelangen; neue Sicherung verdrängt ältere | Entwicklung (läuft), danach echter Stack |
+| Schwer, am echten Stack gefunden (cloud/p0-abmelden, 2 von 2): Misst Konto B auf einem Gerät mit dem Bestand von Konto A, geht die Messung in den Bestand von A | Entwicklung (läuft) |
+| Messfehler aller 160 Tests (`cloud/s-wissenschaft-ad`): 9 Werte für 7 Tests könnten ein Urteil vor der 5. Messung tragen, nur mit Auflagen; für 77 Tests keine passende Quelle | Nachsuche und Gegenprüfung, dann Einbau |
+| Datensatz Dublin-Stufentests: Archiv nennt CC BY, die Beschreibung nur Forschung und Lehre. Ausgeschlossen. Autoren anfragen? | Betreiber |
+| Startpaket 1496 von 1500 KiB | Sitzung Training |
+| Monatslauf beobachtet jetzt auch 211 Veröffentlichungen der Zweitrecherche, 12 Datensätze und neue offene Datensätze je Testbereich (60 Prüfungen ohne Netz grün, dazu eine Teilprobe mit Netz). Offen: der Befehl zum Neuladen der Referenzdatenbank in `wissenschaft/CLOUD-LAUF.md` §3b, sobald `scripts/referenzdb/` integriert ist | Koordination, erster fälliger Lauf 03.01.2027 |
+| 3 beobachtete Veröffentlichungen tragen einen Korrekturhinweis; Bedeutung für die Zweitrecherche prüfen | Sitzungen Wissenschaft |
 | Fremden Bestand nach einem Kontowechsel sperren oder sichtbar lassen? Geräte, die sich noch mit der alten Fassung abgemeldet haben: hinnehmen oder einmal nachfragen? Zweitschrift ohne bekannten Besitzer anzeigen? | Betreiber |
 | Nie abgeglichene Symptome oder Schlafwerte, wenn der Athlet auf einem anderen Gerät gelöscht wird: heute gesichert und angezeigt | Betreiber (Grundsatz) |
 | 137 Schwellen und 13 von 51 Formeln auf Quellen geprüft (`cloud/s-wissenschaft-b`), 12 dringlich; darunter 4 × 30 s, Kampfrunden 3 gegen 5, 1-%-Regel im Training | Sitzung Korrekturen |
