@@ -121,7 +121,9 @@ test.describe("Belegbarkeit der Einträge", () => {
   test("Athletenkohorten sind an Disziplinen gebunden", () => {
     // Ohne diese Bindung würde ein Elitewert jedem Nutzer vorgehalten.
     for (const e of REFERENCES.filter((x) => x.cohort === "athlete")) {
-      expect(e.disciplineIds?.length, e.cohortLabel.de).toBeGreaterThan(0);
+      // Eine Gruppe über viele Sportarten hat keine; dann muss das Niveau verlangt sein, und mehr als Orientierung ist sie nie.
+      const uebergreifend = !!e.requires?.performanceLevels?.length && !!e.orientationOnly;
+      expect((e.disciplineIds?.length ?? 0) > 0 || uebergreifend, e.cohortLabel.de).toBe(true);
     }
   });
 

@@ -65,4 +65,18 @@ export const GRUPPENTEXT: Record<string, Gruppentext> = {
   yyir1_basketball_maenner: { name: { de: 'Basketball Männer, Profiniveau', en: "Men's basketball, professional level" }, hinweis: YYIR1_HINWEIS },
   yyir1_basketball_frauen: { name: { de: 'Basketball Frauen, nationales bis Profiniveau', en: "Women's basketball, national to professional level" }, hinweis: YYIR1_HINWEIS },
   yyir1_handball_maenner: { name: { de: 'Handball Männer, Profiniveau', en: "Men's handball, professional level" }, hinweis: YYIR1_HINWEIS },
+  cmj_matte: {
+    name: { de: 'Erwachsene in Finnland, Sprung auf der Kontaktmatte', en: 'Adults in Finland, jump on a contact mat' },
+    hinweis: {
+      de: 'Hände an den Hüften, Höhe aus der Flugzeit. Die Gruppe stammt aus Messveranstaltungen und Studien und ist keine Zufallsauswahl; deshalb nur der Abstand zum Mittel.',
+      en: 'Hands on hips, height from flight time. The group comes from testing events and studies and is not a random sample; therefore only the distance to the average.',
+    },
+  },
+  cmj_optisch: {
+    name: { de: 'Nachwuchs an Sportschulen in Deutschland, optisch gemessen', en: 'Young athletes at sports schools in Germany, measured optically' },
+    hinweis: {
+      de: '18 Sportarten gemischt, mindestens 10 Stunden Training pro Woche, Hände an den Hüften. Bei gleichem Alter unterscheiden sich Nachwuchssportler durch ihre körperliche Reife; das Perzentil dient deshalb nur zur Orientierung.',
+      en: '18 sports combined, at least 10 hours of training per week, hands on hips. Young athletes of the same age differ in physical maturity; the percentile is therefore for orientation only.',
+    },
+  },
 }

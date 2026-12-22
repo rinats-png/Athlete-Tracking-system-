@@ -228,6 +228,54 @@ test.describe('Yo-Yo IR1 (Schmitz et al. 2018)', () => {
   })
 })
 
+test.describe('Counter Movement Jump (Koivunen Kontaktmatte, Lesinski optisch)', () => {
+  const CMJ = 'countermovement_jump'
+  const hoehe = (jumpHeightCm: number) => ({ jumpHeightCm })
+  const matte = (alter: number | null, over: Partial<SubjectContext> = {}) => person(null, null, alter, { method: 'contact_mat', ...over })
+  const optisch = (alter: number | null, over: Partial<SubjectContext> = {}) => person('football', 'elite', alter, { method: 'optical_system', ...over })
+  const wen = (s: SubjectContext) => selectReferences(CMJ, hoehe(27), s).all.map((c) => c.ruleId)
+
+  test('Kontaktmatte: Erwachsene, nur der Abstand zum Mittel', () => {
+    const sel = selectReferences(CMJ, hoehe(34.9 * 0.9), matte(28))
+    expect([sel.all.map((c) => c.ruleId), sel.gap]).toEqual([['cmj-koivunen-male-26-30'], 'mean_only'])
+    expect([Math.round(sel.all[0].comparison.percentFromMean!), sel.all[0].comparison.percentile, sel.all[0].level]).toEqual([-10, null, null])
+    // Bis 20 stammt die Tabelle fast nur aus Fussball und Floorball, über 50 (Männer) sind es zu wenige.
+    expect([20, 21, 50, 51].map((a) => wen(matte(a)))).toEqual([[], ['cmj-koivunen-male-21-25'], ['cmj-koivunen-male-46-50'], []])
+    expect([55, 56, 63].map((a) => wen(matte(a, { sex: 'female' })))).toEqual([['cmj-koivunen-female-51-55'], [], []])
+  })
+
+  test('Optisch: Nachwuchs von 12 bis 15, Perzentil zur Orientierung', () => {
+    const sel = selectReferences(CMJ, hoehe(28.5), optisch(14))
+    expect([sel.all[0].ruleId, sel.all[0].comparison.orientationPercentile, sel.primary, sel.gap]).toEqual(['cmj-lesinski-male-14', 50, null, 'orientation_only'])
+    // Die Sportart ist gemischt, das Niveau nicht.
+    expect(wen(optisch(14, { disciplineIds: ['handball'], mainSport: { ...optisch(14).mainSport!, disciplineId: 'handball' } }))).toEqual(['cmj-lesinski-male-14'])
+    expect([11, 12, 13, 14, 15, 16].map((a) => wen(optisch(a)).length)).toEqual([0, 1, 1, 1, 1, 0])
+    expect([11, 12, 13, 14, 15, 16].map((a) => wen(optisch(a, { sex: 'female' })).length)).toEqual([0, 1, 1, 1, 1, 0])
+    // Wo die Rohdaten der Arbeit der Tabelle widersprechen, fehlt die Marke; dazwischen steht nur der Bereich.
+    expect(regel('cmj-lesinski-female-13').percentileAnchors).toEqual([40, 50, 60, 80])
+    expect(regel('cmj-lesinski-male-13').percentileAnchors).toEqual([20, 40])
+    expect([regel('cmj-lesinski-female-12').percentileAnchors, regel('cmj-lesinski-female-12').withheldAnchors]).toEqual([[20, 80], [40, 50, 60]])
+    const zwischen = selectReferences(CMJ, hoehe(23.5), optisch(12, { sex: 'female' })).all[0].comparison
+    expect([zwischen.orientationPercentile, zwischen.percentileRange]).toEqual([null, { from: 20, to: 80 }])
+    expect(selectReferences(CMJ, hoehe(28.4), optisch(13)).all[0].comparison.percentileRange).toEqual({ from: 40, to: null })
+  })
+
+  test('Verfahren, Niveau und fehlende Angaben', () => {
+    keinVergleich(CMJ, hoehe(27), [
+      ['Kraftmessplatte', matte(28, { method: 'force_plate' }), 'other_method'],
+      ['Video-App', matte(28, { method: 'video_app' }), 'other_method'],
+      ['optisch gemessener Erwachsener', matte(28, { method: 'optical_system' }), 'other_method'],
+      ['Nachwuchs auf der Matte', optisch(14, { method: 'contact_mat' }), 'other_method'],
+      ['Verfahren nicht angegeben', matte(28, { method: null }), 'no_method'],
+      ['Freizeitsport mit 14', person('football', 'recreational', 14, { method: 'optical_system' }), 'other_group'],
+      ['Niveau nicht angegeben', person('football', null, 14, { method: 'optical_system' }), 'no_level'],
+      ['Abweichung vermerkt', matte(28, { protocolDeviated: true }), 'protocol_deviation'],
+      ['ohne Alter', matte(null), 'no_age'],
+      ['ohne Geschlecht', matte(28, { sex: null }), 'no_sex'],
+    ])
+  })
+})
+
 // --- In der Oberfläche ---------------------------------------------------------
 
 test('Ergebnis Kniebeuge: Perzentil, Quelle, Lizenz, Hinweis und Prüfstand stehen beim Vergleich', async ({ page }) => {

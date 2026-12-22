@@ -28,6 +28,9 @@ export const KENNZAHLEN: Record<
   yo_yo_ir1: {
     totalDistanceM: { einheit: 'm', richtung: 'higher_is_better', min: 40, max: 4000 },
   },
+  countermovement_jump: {
+    jumpHeightCm: { einheit: 'cm', richtung: 'higher_is_better', min: 5, max: 120 },
+  },
   ...Object.fromEntries(
     ['back_squat_1rm', 'bench_press_1rm', 'deadlift_1rm'].map((slug) => [
       slug,

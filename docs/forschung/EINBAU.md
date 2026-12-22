@@ -95,6 +95,41 @@ Handball Männer Elite. Nicht eingebaut: Zeilen mit weniger als drei Studien ode
 Siebenerrugby vermischt); Futsal, Schiedsrichter und Freizeitgruppen (keine Entsprechung bei Sportart oder Niveau); Basketball und
 Handball Männer Sub-Elite, weil die regionalen Werte fehlen oder nur aus einer Studie stammen und «Wettkampf» in KYDON beides umfasst.
 
+### Counter Movement Jump, Kontaktmatte: Erwachsene (mit Auflage eingebaut, Mittelwert)
+
+Koivunen et al. 2026, 10.1111/sms.70322, CC BY 4.0, Table 1 und 2. Erstlesung C06 §4.1, Zweitlesung `sprung-mobilitaet.json`; eine
+blinde dritte Lesung gibt es nicht. 13 Zeilen, Mittel, SD und n gleich.
+
+| Punkt | Quelle | App | Urteil |
+|---|---|---|---|
+| Ausführung | Hände an den Hüften | Hände an den Hüften | passt |
+| Verfahren | Kontaktmatte, Höhe aus Flugzeit | fünf Verfahren, wird gefragt | nur bei Angabe «Kontaktmatte» |
+| Versuche | 3 bis 6, bester | 3, bester | passt |
+| Statistik | Mittelwert (SD), keine Perzentile | – | nur Abstand zum Mittel |
+| Alter | 5-Jahres-Gruppen 6–75 | – | Männer 21–50, Frauen 21–55 |
+| Gruppe | Messveranstaltungen, Kohorten, Trainingsstudien | Bevölkerung | Hinweis «keine Zufallsauswahl» am Vergleich |
+
+Weggelassen: bis 20 Jahre (fast nur Fussball und Floorball), Zeilen unter 30 Personen, Frauen 61–65 (steht allein zwischen zwei
+solchen Zeilen).
+
+### Counter Movement Jump, optisch: Nachwuchs 12–15 Jahre (mit Auflage eingebaut, Orientierung)
+
+Lesinski et al. 2020, 10.1371/journal.pone.0237423, CC BY 4.0, Table 3. Erstlesung C06 §4.2, Zweitlesung `sprung-mobilitaet.json`,
+blinde Lesung `lesinski_cmj.csv`: gleich.
+
+| Punkt | Quelle | App | Urteil |
+|---|---|---|---|
+| Ausführung, Versuche | Hände an den Hüften, 3 Versuche, bester | ebenso | passt |
+| Verfahren | Optojump | wird gefragt | nur bei Angabe «optisches System» |
+| Alter | 12, 13, 14, 15 Jahre einzeln | – | wie Quelle |
+| Gruppe | Eliteschulen des Sports, ab 10 h Training pro Woche, 18 Sportarten | Leistungsniveau | nur Wettkampf- und Spitzenniveau, ohne Bindung an eine Sportart |
+
+Die blinde Lesung hat die veröffentlichten Rohdaten nachgerechnet und bei drei Gruppen Abweichungen gefunden. Die
+betroffenen Marken fehlen: Jungen 13 P50, P60, P80; Mädchen 12 P40, P50, P60; Mädchen 13 P20. Orientierung statt Stufe, weil
+Sportarten gemischt sind und die Reife nicht erfasst wird.
+
+**Abweichung von der Einbauliste:** Sie bindet alle Marken; die sieben betroffenen sind hier ausgelassen.
+
 ## Bestehende Vergleiche berichtigt
 
 ### Auswahl: Abweichung und fehlende Angabe

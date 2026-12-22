@@ -162,9 +162,9 @@ export interface ReferenceGap {
 
 export const REFERENCE_GAPS: ReferenceGap[] = [
   {
-    subject: 'Counter Movement Jump — Bevölkerungsreferenz',
+    subject: 'Counter Movement Jump: nur je Messverfahren',
     reason:
-      'Hildebrandt et al. 2015 (Knee Surg Sports Traumatol Arthrosc, doi:10.1007/s00167-015-3529-4) haben an 434 gesunden Personen aus Innsbruck Normwerte für den beidbeinigen CMJ nach Alter (10–14, 15–19, 20–29, 30–50) und Geschlecht erhoben und in fünf Stufen um den Mittelwert eingeteilt. Die Mittelwerte und Streuungen stehen nur in den Tabellen der Druckfassung, nicht im frei zugänglichen Volltext. Ohne diese Zahlen liesse sich eine Einordnung nur schätzen — deshalb bleibt der CMJ vorerst ohne Referenz und wird nur mit dir selbst verglichen.',
+      'Verglichen wird nur bei gleichem Messverfahren: Kontaktmatte ab 21 Jahren (Koivunen et al. 2026, Abstand zum Mittel), optische Messung für Nachwuchs von 12 bis 15 Jahren (Lesinski et al. 2020, Orientierung). Für Kraftmessplatte, Video und Reichhöhe gibt es keine freigegebene Quelle. Die Normwerte von Hildebrandt et al. 2015 (doi:10.1007/s00167-015-3529-4) stehen nur in den Tabellen der Druckfassung.',
   },
   {
     subject: 'FRIEND-Register, Fahrradergometer (Kaminsky et al. 2016)',

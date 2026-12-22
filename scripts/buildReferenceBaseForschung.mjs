@@ -24,7 +24,7 @@ const lies = (pfad) => readFileSync(new URL(`docs/forschung/${pfad}`, wurzel), '
 const json = (name) => JSON.parse(lies(`zweitlesung/${name}.json`))
 const DATUM = '2026-12-22'
 /** Fassung dieser Übernahme; bei jeder Änderung des Bestands erhöhen. */
-const VERSION = 'forschung.3'
+const VERSION = 'forschung.4'
 
 const sicher = (bedingung, text) => {
   if (!bedingung) throw new Error(text)
@@ -352,7 +352,94 @@ function yoyo() {
   return eintraege
 }
 
-const QUELLEN = [kraftdreikampf, vo2maxLaufband, vo2maxFahrrad, yoyo]
+/** CMJ mit Kontaktmatte (Koivunen et al. 2026, Table 1/2): Erwachsene, Mittelwert und Streuung. */
+function cmjMatte() {
+  const tabellen = json('sprung-mobilitaet').quellen[0].tabellen
+  return tabelle('C06-sprung-sprint-agilitaet', '### 4.1 CMJ, nur Kontaktmatte').flatMap(([alter, nM, maenner, nW, frauen]) => {
+    const [min, max] = alter.split('–').map(Number)
+    // Bis 20 fast nur Fussball- und Floorballnachwuchs; 61–65 steht allein zwischen Zeilen unter 30 Personen.
+    if (min < 21 || min > 51) return []
+    return [['m', nM, maenner, 'TABLE 1'], ['w', nW, frauen, 'TABLE 2']].flatMap(([g, n, zelle, ort]) => {
+      if (n.startsWith('(')) return []
+      const zeilen = tabellen.find((t) => t.fundstelle === ort).zeilen.filter((z) => z[0] === alter)
+      sicher(zeilen.length === 1, `Koivunen ${g} ${alter}: ${zeilen.length} Zeilen`)
+      // «27.9 (8.8)ref»: der Zusatz markiert in der Quelle nur die Vergleichsgruppe.
+      const [, mittel2, sd2] = zeilen[0][5].match(/^([\d.]+) \(([\d.]+)\)(?:ref)?$/)
+      const [, mittel, sd] = zelle.match(/^([\d,]+) \(([\d,]+)\)$/)
+      const wo = `Koivunen ${g} ${alter}`
+      const personen = beide(`${wo} n`, n, zeilen[0][1])
+      sicher(personen >= 30, `${wo}: nur ${personen} Personen`)
+      return [eintrag({
+        id: `cmj-koivunen-${SEX[g]}-${min}-${max}`,
+        gruppe: 'cmj_matte', test: 'countermovement_jump', kennzahl: 'jumpHeightCm', einheit: 'cm', kohorte: 'population',
+        methoden: ['contact_mat'],
+        messverfahren: 'Beidbeiniger Counter Movement Jump, Hände an den Hüften, Höhe aus der Flugzeit, bester Versuch',
+        geraet: 'Kontaktmatte', land: 'Finnland',
+        bereich: 'Erwachsene aus Messveranstaltungen, Kohorten und Trainingsstudien, keine Zufallsauswahl',
+        alter: { min, max, angabeQuelle: alter },
+        geschlecht: SEX[g],
+        statistik: mittelSd('Mittelwert (Standardabweichung)', beide(`${wo} Mittel`, mittel, mittel2), beide(`${wo} SD`, sd, sd2)),
+        n: personen, nBedeutung: 'Personen je Alters- und Geschlechtsgruppe',
+        qualitaet: 'C',
+        namensnennung: 'Koivunen et al. (2026), Scand J Med Sci Sports 36(6):e70322, https://doi.org/10.1111/sms.70322, © The Author(s), CC BY 4.0',
+        punkt: 'zweitlesung/sprung-mobilitaet.json (Koivunen); entscheide.md §2',
+        quelle: {
+          titel: 'Koivunen et al., Effect of Age and Sex on Lower Extremity Power Production Capacity Throughout the Lifespan',
+          seite: null, doi: '10.1111/sms.70322', pmid: '42316776', pmcid: 'PMC13280190',
+          url: 'https://doi.org/10.1111/sms.70322', jahr: 2026,
+        },
+        fund: { tabelle: ort === 'TABLE 1' ? 'Table 1' : 'Table 2', zeile: alter, spalte: 'CMJ (cm), Mean (SD)' },
+      })]
+    })
+  })
+}
+
+/** CMJ optisch gemessen (Lesinski et al. 2020, Table 3): Nachwuchs an Sportschulen, 12–15 Jahre. */
+function cmjOptisch() {
+  const zweit = json('sprung-mobilitaet').quellen[1].tabellen.find((t) => t.fundstelle === 'Table 3').zeilen
+  const blind = blindlesung('lesinski_cmj')
+  const P = [20, 40, 50, 60, 80]
+  // blindlesung/notizen.md: hier weichen die veröffentlichten Rohdaten von der Tabelle ab.
+  const GESPERRT = { 'm 13': [50, 60, 80], 'w 12': [40, 50, 60], 'w 13': [20] }
+  return tabelle('C06-sprung-sprint-agilitaet', '### 4.2 CMJ, nur optische Messung').map(([kopf, n, ...rest]) => {
+    const [g, alter] = kopf.split(' ')
+    const gesperrt = GESPERRT[kopf] ?? []
+    let block = null
+    const zeilen = zweit.filter((z) => {
+      if (['boys', 'girls'].includes(z[0])) block = z[0]
+      return z[0].startsWith('countermovement jump') && z[1] === alter && block === (g === 'm' ? 'boys' : 'girls')
+    })
+    sicher(zeilen.length === 1, `Lesinski ${kopf}: ${zeilen.length} Zeilen`)
+    const b = (p) => blind({ tabelle: 'Table 3', kennzahl: 'CMJ-Hoehe', geschlecht: g, alter_von: alter, statistik: `P${p}` })
+    const werte = P.map((p, i) => [p, drei(`Lesinski ${kopf} P${p}`, rest[i], zeilen[0][3 + i], b(p).wert)]).filter(([p]) => !gesperrt.includes(p))
+    // Am Rand fehlt eine gesperrte Marke einfach, innen bleibt sie als Lücke benannt.
+    const innen = gesperrt.filter((p) => p > werte[0][0] && p < werte.at(-1)[0])
+    return eintrag({
+      id: `cmj-lesinski-${SEX[g]}-${alter}`,
+      gruppe: 'cmj_optisch', test: 'countermovement_jump', kennzahl: 'jumpHeightCm', einheit: 'cm', kohorte: 'athlete',
+      niveau: { stufen: ['competitive', 'elite'], angabeQuelle: 'Eliteschulen des Sports, mindestens 10 h Training pro Woche' },
+      methoden: ['optical_system'],
+      messverfahren: 'Beidbeiniger Counter Movement Jump, Hände an den Hüften, drei Versuche, bester',
+      geraet: 'Optische Messung (Optojump)', land: 'Deutschland',
+      bereich: 'Nachwuchs an Sportschulen, 18 Sportarten gemischt',
+      alter: { min: Number(alter), max: Number(alter), angabeQuelle: `${alter} Jahre` },
+      geschlecht: SEX[g],
+      statistik: perzentile('Perzentile P20–P80 je Lebensjahr; Marken, die den Rohdaten der Arbeit widersprechen, fehlen', werte, innen),
+      n: drei(`Lesinski ${kopf} n`, n, zeilen[0][2], b(50).n), nBedeutung: 'Personen je Alters- und Geschlechtsgruppe',
+      qualitaet: 'C',
+      namensnennung: 'Lesinski et al. (2020), PLoS One 15(8):e0237423, https://doi.org/10.1371/journal.pone.0237423, © Lesinski et al., CC BY 4.0',
+      punkt: 'zweitlesung/sprung-mobilitaet.json (Lesinski); entscheide.md §2; blindlesung/lesinski_cmj.csv',
+      quelle: {
+        titel: 'Lesinski et al., Maturation-, age-, and sex-specific anthropometric and physical fitness percentiles of German elite young athletes',
+        seite: null, doi: '10.1371/journal.pone.0237423', pmid: '32790710', pmcid: 'PMC7425964',
+        url: 'https://doi.org/10.1371/journal.pone.0237423', jahr: 2020,
+      },
+      fund: { tabelle: 'Table 3', zeile: `countermovement jump [cm], ${g === 'm' ? 'boys' : 'girls'}, ${alter}`, spalte: 'P20–P80' },
+    })
+  })
+}
+
+const QUELLEN = [kraftdreikampf, vo2maxLaufband, vo2maxFahrrad, yoyo, cmjMatte, cmjOptisch]
 
 // --- Schreiben -------------------------------------------------------------------
 

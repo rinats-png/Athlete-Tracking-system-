@@ -54,6 +54,10 @@ export const BINDUNG: Record<string, Bindung> = {
   yyir1_basketball_maenner: 'mittelwert',
   yyir1_basketball_frauen: 'mittelwert',
   yyir1_handball_maenner: 'mittelwert',
+  // Koivunen et al. 2026, Kontaktmatte: Mittelwert und Streuung, keine Perzentile.
+  cmj_matte: 'mittelwert',
+  // Lesinski et al. 2020, optisch, 12–15 Jahre: gemischte Sportarten, Reife nicht erfasst.
+  cmj_optisch: 'orientierung',
 }
 
 /**
