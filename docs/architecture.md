@@ -482,7 +482,8 @@ Link /team/beitreten#token  →  accept_team_invite(token)  (SHA-256-Vergleich)
 |---|---|---|
 | Neuer Test | `src/data/testCatalog*.ts` (passende Datei nach Herkunft) | Protokoll in `testProcedure.ts`, Kennzahlen in `lib/metrics`, Texte in `i18n/content/*`, Prüffall |
 | Test aus der Testbibliothek | `src/data/testCatalogLibrary.ts`, Beschreibung in `testProcedureLibrary.ts` | siehe [testbibliothek.md](testbibliothek.md) |
-| Neue Referenzwerte | `src/data/references*.ts` | Quelle {Studie, n}, Qualitätsstufe; Lücke aus `REFERENCE_GAPS` entfernen |
+| Neue Referenzwerte | `src/data/referenceBase/` (erzeugt), Bindung in `src/data/referencesBase.ts` | alle Pflichtfelder (`null` = unbekannt), Kategorien R1–R6, verlangte Merkmale, Versionshistorie; Lücke aus `REFERENCE_GAPS` entfernen; neuer Referenzstand (nächste Zeile) |
+| Geänderte oder entfallene Referenzregel | bisherige Fassung nach `src/data/referencesArchive.ts` | `REFERENCE_VERSION` hochsetzen, `npm run check:refbase -- --stand`; ohne Archiv bricht der Bau ab, weil alte Einordnungen nicht mehr nachrechenbar wären |
 | Neue Sportart / Disziplin | `src/data/sportProfiles*.ts` | Achsen (`profileAxes.ts`), Bild (`sportArt.ts`), ggf. Batterie |
 | Neue Rechenregel | `src/domain/<thema>.ts`, reine Funktion | Prüffall in `tests/`, ohne Browser |
 | Neues gespeichertes Feld | `src/lib/store/schema.ts` | Migration, Version +1, Store-Methode in `AppDataProvider`, Prüffall für die Migration |

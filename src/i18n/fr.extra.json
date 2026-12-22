@@ -1084,6 +1084,7 @@
     "recalculated": "Classement recalculé : depuis l’enregistrement (état des références {{version}}), la base de comparaison a changé (aujourd’hui {{current}}). Ta valeur mesurée est inchangée.",
     "withdrawn": "La règle de référence d'alors (état des références {{version}}) n'est plus utilisée. Ce qui figure ici suit l'état actuel ({{current}}). Ta valeur mesurée est inchangée.",
     "formerGroup": "Comparé à l'époque avec : {{group}}.",
+    "formerRating": "Évaluation à l’époque : {{rating}}.",
     "targetLineClose": "Pour « {{level}} », cette référence demande {{value}}. L'écart avec ta valeur est plus petit que la précision affichée."
   },
   "reminders": {

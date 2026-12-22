@@ -1007,7 +1007,13 @@
       "comparison_locked": "Für diesen Test gibt es eine publizierte Norm, aber ihr Protokoll weicht von dem der App ab — ein Vergleich wäre nicht zulässig. Der Wert bleibt vergleichbar mit dir selbst.",
       "license_pending": "Für diese Gruppe gibt es eine publizierte Norm, ihre Nutzung ist aber nicht geklärt — sie wird nicht angezeigt. Der Wert bleibt vergleichbar mit dir selbst.",
       "reference_withdrawn": "Der frühere Vergleichswert für diesen Test ist zurückgezogen: Die Prüfung der Quelle hat ihn für diese Gruppe nicht bestätigt. Der Wert bleibt vergleichbar mit dir selbst.",
-      "old_protocol": "Nach einer früheren Anleitung gemessen — keine Einordnung gegenüber Referenzwerten."
+      "old_protocol": "Nach einer früheren Anleitung gemessen — keine Einordnung gegenüber Referenzwerten.",
+      "no_level": "Die Vergleichswerte gelten für ein bestimmtes Leistungsniveau. Für diese Sportart ist im Profil keines angegeben.",
+      "no_position": "Die Vergleichswerte gelten für eine bestimmte Position oder Disziplin. Für diese Sportart ist im Profil keine angegeben.",
+      "no_weight_class": "Die Vergleichswerte gelten für eine bestimmte Gewichtsklasse. Für diese Sportart ist im Profil keine angegeben.",
+      "no_method": "Die Vergleichswerte gelten für ein bestimmtes Messverfahren. An dieser Messung ist nicht festgehalten, wie gemessen wurde.",
+      "other_method": "Die Vergleichswerte gelten für ein anderes Messverfahren als deine Messung. Der Wert bleibt vergleichbar mit dir selbst.",
+      "other_group": "Die Vergleichswerte gelten für ein anderes Leistungsniveau, eine andere Position oder Gewichtsklasse. Der Wert bleibt vergleichbar mit dir selbst."
     },
     "basisPercentile": "aus Perzentil {{percentile}} gegenüber {{group}}",
     "basisBand": "aus dem Band «{{band}}» der Quelle, gegenüber {{group}}",

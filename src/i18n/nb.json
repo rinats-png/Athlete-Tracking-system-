@@ -1007,7 +1007,13 @@
       "comparison_locked": "Det finnes en publisert norm for denne testen, men protokollen avviker fra appens — en sammenligning ville ikke vært gyldig. Verdien forblir sammenlignbar med deg selv.",
       "license_pending": "Det finnes en publisert norm for denne gruppen, men bruken er ikke avklart — den vises ikke. Verdien forblir sammenlignbar med deg selv.",
       "reference_withdrawn": "Den tidligere sammenligningsverdien for denne testen er trukket tilbake: gjennomgangen av kilden bekreftet den ikke for denne gruppen. Verdien forblir sammenlignbar med deg selv.",
-      "old_protocol": "Målt etter en tidligere instruksjon — ingen vurdering mot referanseverdier."
+      "old_protocol": "Målt etter en tidligere instruksjon — ingen vurdering mot referanseverdier.",
+      "no_level": "Sammenligningsverdiene gjelder for et bestemt prestasjonsnivå. Profilen din oppgir ikke noe for denne idretten.",
+      "no_position": "Sammenligningsverdiene gjelder for en bestemt posisjon eller øvelse. Profilen din oppgir ingen for denne idretten.",
+      "no_weight_class": "Sammenligningsverdiene gjelder for en bestemt vektklasse. Profilen din oppgir ingen for denne idretten.",
+      "no_method": "Sammenligningsverdiene gjelder for en bestemt målemetode. Det er ikke notert hvordan denne målingen ble gjort.",
+      "other_method": "Sammenligningsverdiene gjelder for en annen målemetode enn din. Verdien forblir sammenlignbar med deg selv.",
+      "other_group": "Sammenligningsverdiene gjelder for et annet prestasjonsnivå, en annen posisjon eller vektklasse. Verdien forblir sammenlignbar med deg selv."
     },
     "basisPercentile": "fra persentil {{percentile}} mot {{group}}",
     "basisBand": "fra kildens bånd «{{band}}», mot {{group}}",

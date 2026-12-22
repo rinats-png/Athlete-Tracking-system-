@@ -1007,7 +1007,13 @@
       "comparison_locked": "Voor deze test bestaat een gepubliceerde norm, maar het protocol wijkt af van dat van de app — een vergelijking zou niet geldig zijn. De waarde blijft vergelijkbaar met jezelf.",
       "license_pending": "Voor deze groep bestaat een gepubliceerde norm, maar het gebruik is niet geklaard — ze wordt niet getoond. De waarde blijft vergelijkbaar met jezelf.",
       "reference_withdrawn": "De eerdere vergelijkingswaarde voor deze test is ingetrokken: de controle van de bron bevestigde die niet voor deze groep. De waarde blijft vergelijkbaar met jezelf.",
-      "old_protocol": "Gemeten volgens een eerdere instructie — geen beoordeling ten opzichte van referentiewaarden."
+      "old_protocol": "Gemeten volgens een eerdere instructie — geen beoordeling ten opzichte van referentiewaarden.",
+      "no_level": "De vergelijkingswaarden gelden voor een bepaald prestatieniveau. In je profiel staat er geen voor deze sport.",
+      "no_position": "De vergelijkingswaarden gelden voor een bepaalde positie of discipline. In je profiel staat er geen voor deze sport.",
+      "no_weight_class": "De vergelijkingswaarden gelden voor een bepaalde gewichtsklasse. In je profiel staat er geen voor deze sport.",
+      "no_method": "De vergelijkingswaarden gelden voor een bepaalde meetmethode. Bij deze meting is niet vastgelegd hoe er is gemeten.",
+      "other_method": "De vergelijkingswaarden gelden voor een andere meetmethode dan die van jou. De waarde blijft vergelijkbaar met jezelf.",
+      "other_group": "De vergelijkingswaarden gelden voor een ander prestatieniveau, een andere positie of gewichtsklasse. De waarde blijft vergelijkbaar met jezelf."
     },
     "basisPercentile": "uit percentiel {{percentile}} ten opzichte van {{group}}",
     "basisBand": "uit de band \"{{band}}\" van de bron, ten opzichte van {{group}}",

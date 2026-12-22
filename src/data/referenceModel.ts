@@ -1,4 +1,5 @@
-import type { ScoringDirection, Sex } from '@/types/domain'
+import type { PerformanceLevel, ScoringDirection, Sex } from '@/types/domain'
+import type { MeasurementMethod } from './protocolV1'
 
 /**
  * Die Form eines Referenzwerts — ohne die Werte selbst.
@@ -13,6 +14,18 @@ import type { ScoringDirection, Sex } from '@/types/domain'
 
 export type ReferenceCohort = 'population' | 'athlete'
 export type ReferenceMethod = 'mean_sd' | 'percentiles' | 'bands' | 'anchor' | 'median'
+/**
+ * Wen eine Referenz abdeckt (Sprintauftrag §9). Mehrere können nebeneinander
+ * gelten. Über die Güte sagen sie nichts — die steht in `ReferenceQuality`.
+ *
+ *   R0  persönliche Entwicklung (eigener Verlauf, keine Norm)
+ *   R1  allgemeine Bevölkerung          R2  Bevölkerung nach Alter
+ *   R3  Bevölkerung nach Alter und Geschlecht
+ *   R4  Sportart    R5  Sportart und Leistungsniveau
+ *   R6  Position, Disziplin oder Gewichtsklasse
+ *   T   Anforderung einer Organisation (keine Norm)
+ */
+export type ReferenceCategory = 'R0' | 'R1' | 'R2' | 'R3' | 'R4' | 'R5' | 'R6' | 'T'
 /** A = Normtabelle/Metaanalyse · B = gute Vergleichsstudie · C/D = Einzelstudie oder indirekt. */
 export type ReferenceQuality = 'A' | 'B' | 'C' | 'D'
 
@@ -50,6 +63,18 @@ export interface ReferenceBand {
   label: { de: string; en: string }
 }
 
+export interface ReferenceRequirements {
+  performanceLevels?: PerformanceLevel[]
+  /** Disziplin innerhalb der Sportart (Strecke, Stil). */
+  event?: string
+  position?: string
+  weightClass?: string
+  /** Messmethoden, unter denen die Werte gelten (Handzeit, Lichtschranke …). */
+  methods?: MeasurementMethod[]
+  /** Fassungen der App-Anleitung, für die der Vergleich gilt. */
+  protocolVersions?: string[]
+}
+
 export interface ReferenceEntry {
   /**
    * Stabile Kennung aus der Referenzbasis. Wo sie steht, ist sie die
@@ -62,8 +87,15 @@ export interface ReferenceEntry {
   cohort: ReferenceCohort
   /** Wie die Gruppe dem Nutzer genannt wird — der wichtigste Teil des Eintrags. */
   cohortLabel: { de: string; en: string }
+  categories?: ReferenceCategory[]
   /** Nur bei Athletenkohorten: für welche Disziplinen der Eintrag gilt. */
   disciplineIds?: string[]
+  /**
+   * Weitere Merkmale, die die Quelle VERLANGT. Der Eintrag gilt nur, wenn sie
+   * bekannt sind und passen (`exclusionOf`); fehlt die Angabe hier, unterscheidet
+   * die Quelle danach nicht.
+   */
+  requires?: ReferenceRequirements
   sex: Exclude<Sex, 'other'> | 'all'
   ageMin: number
   ageMax: number
@@ -154,6 +186,32 @@ export interface WithheldReference {
   basisId: string
 }
 
+/** Eine frühere Fassung einer Regel, gültig von `from` (einschliesslich) bis `until` (ausschliesslich). */
+export interface ArchivedReference {
+  from: string
+  until: string
+  entry: ReferenceEntry
+}
+
+/**
+ * Regelkennung am Ergebnis. Einträge der Referenzbasis tragen ihre stabile
+ * Kennung; die übrigen werden über ihre Felder benannt.
+ */
+export function ruleIdOf(entry: ReferenceEntry): string {
+  if (entry.id) return entry.id
+  return [
+    entry.testSlug,
+    entry.metricKey,
+    entry.cohort,
+    (entry.disciplineIds ?? []).join('+'),
+    entry.sex,
+    `${entry.ageMin}-${entry.ageMax}`,
+    entry.method,
+    entry.source.study,
+    entry.cohortLabel.en,
+  ].join('|')
+}
+
 /** Ein zurückgezogener Eintrag (`referencesWithdrawn.ts`) — bewusst ohne Feld für Werte. */
 export interface WithdrawnReference {
   id: string
@@ -176,6 +234,8 @@ export interface WithdrawnReference {
  * Stand des Referenzbestands. Bei jeder Änderung an Werten, Grenzen oder
  * Auswahlregeln hochsetzen — er steht neben der Regelkennung am Ergebnis.
  * Als Zeitpunkt (ISO), damit er sich wie ein Datum lesen und anzeigen lässt.
+ * Die Fassungen je Stand hält `referenceBase/staende.generated.ts` fest; der
+ * Build bricht ab, wenn eine alte Fassung verloren ginge (`referencesArchive.ts`).
  *
  *   2026-12-22        Auswahl des Kerns (Schema 50)
  *   2026-12-22T07:00  Referenzbasis angebunden, abgelehnte Einträge entfernt

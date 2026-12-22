@@ -1084,6 +1084,7 @@
     "recalculated": "Einordnung neu berechnet: Seit dem Speichern (Referenzstand {{version}}) hat sich die Vergleichsgrundlage geändert (heute {{current}}). Dein Messwert ist unverändert.",
     "withdrawn": "Die Referenzregel von damals (Referenzstand {{version}}) wird nicht mehr verwendet. Was hier steht, folgt dem heutigen Stand ({{current}}). Dein Messwert ist unverändert.",
     "formerGroup": "Damals verglichen mit: {{group}}.",
+    "formerRating": "Damalige Einordnung: {{rating}}.",
     "targetLineClose": "Für «{{level}}» verlangt diese Referenz {{value}}. Der Abstand zu deinem Wert ist kleiner als die angezeigte Genauigkeit."
   },
   "reminders": {

@@ -28,6 +28,17 @@ Behoben: Band der Formvorhersage (hielt statt 95 % nur 44–89 %) und der Median
 |---|---|
 | Einzelvergleich, erste gegen letzte Messung, Trendwort und Untergrenze der Schwelle: drei Fragen mit Simulationszahlen und Empfehlung (`docs/sprint/OFFEN-AENDERUNGSREGEL.md`) | Betreiber |
 | Fachliche Freigabe des neuen Bandes der Formvorhersage (Prüfbogen U2); es ist bei wenigen Messungen deutlich breiter | fachliche Abnahme |
+## Stand 22.12. — Referenzmodell: Pflichtfelder, Auswahl nach Merkmalen, Nachrechnen (AP-06, AP-08, AP-09)
+
+Gebaut, nicht unabhängig abgenommen: fehlende Felder des Referenzschemas samt Bauprüfung (`src/data/referenceBase/`), Auswahl nur bei bekannten und passenden Merkmalen (`requires`, `src/domain/referenceSelection.ts`), Archiv früherer Fassungen und Prüfung je Referenzstand (`src/data/referencesArchive.ts`). Keine neuen Zahlenwerte; Prüffälle `tests/referenzmodell.spec.ts`. Offen:
+
+| Was | Wartet auf |
+|---|---|
+| Bestand: Zeile, Spalte, Leser (KI oder Mensch), Protokollversion, Messunsicherheit und Reliabilität stehen auf `null` | Nachlesen an der Quelle |
+| Die 31 zurückgezogenen Altvergleiche sind nicht nachrechenbar, ihre Werte stehen bewusst nicht im Bestand. Neue Einordnungen liessen sich zusätzlich am Ergebnis festhalten (Stufe, Perzentil, Gruppe im Feld `reference`) | Erhöhung des Gerätebestands |
+| Leistungsniveau, Position und Gewichtsklasse gelten nach dem heutigen Profil, nicht nach dem Stand am Messtag | Erhöhung des Gerätebestands |
+| Position und Disziplin teilen sich ein Freitextfeld; verglichen wird nur bei gleichem Wortlaut | Auswahlliste, sobald eine Norm sie verlangt |
+| Zeilen nur mit Mittelwert und Streuung bleiben ohne Vergleich (sonst gerechnetes Perzentil) | Fachentscheidung |
 
 ## Stand 22.12. — Mängel der unabhängigen Abnahme
 

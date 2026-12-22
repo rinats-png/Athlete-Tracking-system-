@@ -1084,6 +1084,7 @@
     "recalculated": "Classification recalculated: since you saved this (reference state {{version}}) the basis of comparison has changed (now {{current}}). Your measured value is unchanged.",
     "withdrawn": "The reference rule used back then (reference state {{version}}) is no longer in use. What you see here follows today's state ({{current}}). Your measured value is unchanged.",
     "formerGroup": "Compared back then with: {{group}}.",
+    "formerRating": "Rating back then: {{rating}}.",
     "targetLineClose": "For “{{level}}” this reference requires {{value}}. The gap to your value is smaller than the displayed precision."
   },
   "reminders": {
