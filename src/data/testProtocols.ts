@@ -130,8 +130,8 @@ export function strikeTest(params: StrikeTestParams): TestBlueprint {
     shortName: params.shortName,
     summary: params.summary,
     instructions: {
-      de: `${time.de} ${words.de.plural} ${words.de.place}, maximale Frequenz bei voller Ausführung. ${words.de.note} Die Zwischensumme nach 30 Sekunden ist freiwillig, macht das Ergebnis aber deutlich aussagekräftiger: gezählt wird die Zahl, nicht die Härte — Schlagkraft misst dieser Test ausdrücklich nicht.`,
-      en: `${time.en} of ${words.en.plural} ${words.en.place}, maximal frequency with full execution. ${words.en.note} The 30-second subtotal is optional but makes the result markedly more informative: what is counted is the number, not the force — this test explicitly does not measure striking power.`,
+      de: `${time.de} ${words.de.plural} ${words.de.place}, maximale Frequenz bei voller Ausführung. ${words.de.note} Die Zwischensumme nach 30 Sekunden ist freiwillig; mit ihr zeigt die App auch den Abfall. Gezählt wird die Zahl, nicht die Härte — Schlagkraft misst dieser Test ausdrücklich nicht.`,
+      en: `${time.en} of ${words.en.plural} ${words.en.place}, maximal frequency with full execution. ${words.en.note} The 30-second subtotal is optional; with it the app also shows the drop-off. What is counted is the number, not the force — this test explicitly does not measure striking power.`,
     },
     equipmentIds: words.equipmentIds,
     equipment: words.equipment,

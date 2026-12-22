@@ -631,14 +631,14 @@
   },
   "emphasis": {
     "title": "Vektlegging",
-    "volume": "{{minSessions}}–{{maxSessions}} økter per uke, retest etter {{minWeeks}}–{{maxWeeks}} uker",
+    "volume": "KYDON-regel, ikke vitenskapelig vurdert: mål på nytt etter {{minWeeks}}–{{maxWeeks}} uker.",
     "verifyWith": "Kontroller med: {{tests}}",
     "confidence": {
-      "high": "Godt belagt",
-      "medium": "Delvis belagt",
-      "low": "Svakt belagt"
+      "high": "Aksen målt minst tre ganger",
+      "medium": "Aksen målt to ganger",
+      "low": "Aksen målt høyst én gang"
     },
-    "disclaimer": "En prestasjonsanbefaling, ikke medisinsk råd eller treningsplan. Det som nevnes, er aksens egenskaper og et volum som spenn — ingen øvelser, sett eller repetisjoner. Tidsvinduene er en standard i denne appen, ikke en anvisning fra litteraturen.",
+    "disclaimer": "En prestasjonsanbefaling, ikke medisinsk råd eller treningsplan. Bare aksens egenskaper nevnes, ingen mengde, øvelser, sett eller repetisjoner.",
     "focus": {
       "explosiveStrength": "Eksplosiv styrke",
       "jumpTechnique": "Hoppteknikk",
@@ -849,7 +849,8 @@
     "setMain": "Gjør til hovedidrett",
     "isMain": "Hovedidrett",
     "isAdditional": "Tilleggsidrett",
-    "profileTitle": "Prestasjonsprofil {{sport}}"
+    "profileTitle": "Prestasjonsprofil {{sport}}",
+    "rationaleNote": "KYDONs vurdering, ikke vitenskapelig vurdert."
   },
   "testCard": {
     "lastValue": "Siste resultat",
@@ -1093,6 +1094,7 @@
     "noDiscipline": "Uten valgt disiplin finnes det ikke noe krav å lese profilen mot. Velg én i profilen din.",
     "tooFew": "Så snart én akse i disiplinen din er dekket, viser dette hvor tiden hører hjemme.",
     "unmeasured": "Ikke målt ennå — den største ukjente, ikke et funn:",
+    "pending": "KYDON har ennå ingen måleverdi for dette:",
     "unweighted": "Metriske akser uten kravnivå, derfor ikke rangert:",
     "where": "Appen sier hvor tiden hører hjemme. Hva du gjør der, er ditt valg — sammen med treneren din.",
     "all": "Full rangering",

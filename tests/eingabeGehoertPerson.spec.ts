@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { openGuest } from './helpers'
+import { screenKeyFor } from '../src/routes/screenKey'
 
 /** Befunde der Abnahme vom 22.12.2026: TE-1 (Einstieg erneut durchlaufen), TE-2 (Labor- und Medikamentenformular) und TE-3 (Peak Week beim Personenwechsel). Fiktive Daten. */
 
@@ -90,4 +91,22 @@ test('TE-2: Labor- und Medikamentenformular behalten Getipptes bei Änderungen i
   for (const c of ['lab', 'meds']) await page.getByTestId(`consent-${c}`).getByRole('button', { name: 'Einwilligen' }).click()
   // Offene Formulare dürfen leer dastehen, nur nicht mit Angaben der ersten Person.
   for (const feld of [wert, name]) if (await feld.count()) await expect(feld).toHaveValue('')
+})
+
+test('Welcher Bildschirm beim Personenwechsel neu beginnt', () => {
+  for (const pfad of ['/tests/strength_5rm', '/tagebuch', '/hrv-messung', '/plan/hantelweg', '/profil', '/trainerin']) expect(screenKeyFor(pfad, 'coach', 'a'), pfad).toBe('a')
+  // Mehrere Personen zugleich oder Auswahl der Person: Getipptes bleibt stehen.
+  for (const pfad of ['/', '/trainer', '/trainer/gruppentest?test=grip_strength', '/trainer/testtag/7', '/profil/import']) expect(screenKeyFor(pfad, 'coach', 'a'), pfad).toBe('mehrere')
+  expect(screenKeyFor('/', 'solo', 'a')).toBe('a')
+})
+
+test('Gruppentest: getippte Werte bleiben beim Personenwechsel in der Kopfzeile stehen', async ({ page }) => {
+  await zweiPersonen(page)
+  await page.goto('/trainer/gruppentest?test=grip_strength', { waitUntil: 'domcontentloaded' })
+  const feld = page.locator('main').getByRole('spinbutton').first()
+  await feld.fill('42')
+  await page.locator('header button[aria-haspopup=listbox]').click()
+  await page.getByRole('option', { name: /Zweite Person/ }).click()
+  await expect(page.locator('header button[aria-haspopup=listbox]')).toContainText('Zweite')
+  await expect(feld).toHaveValue('42')
 })

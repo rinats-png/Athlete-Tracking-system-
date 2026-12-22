@@ -15,7 +15,7 @@ import type { Insight, InsightAction } from '@/domain/insightEngine'
  * Ein Hinweis der Insight Engine.
  *
  * Aufbau, immer gleich: Titel · Satz mit den Zahlen · «Warum jetzt» ·
- * Belastbarkeit · aufklappbare Belege · Handlungen. Die Handlungen sind
+ * aufklappbare Belege · Handlungen. Die Handlungen sind
  * «Erledigt» (ruht die Sperrfrist lang in «Erledigt») und «Ausblenden»
  * (erscheint während der Sperrfrist nicht). Es gibt keinen Knopf, der
  * etwas im Training ändert — ein Hinweis ist ein Anlass, keine Anweisung.
@@ -58,7 +58,6 @@ export function InsightCard({
         <>
           <p className="mt-1 text-[12px] text-ink-muted">
             <span className="font-medium">{t('hints.whyNow')}</span> {t(`hints.why.${insight.whyNow}`, values)}
-            {insight.confidenceLabel && ` · ${t(`metric.confidence.${insight.confidenceLabel}`)}`}
           </p>
           {insight.evidence.length > 0 && (
             <div className="mt-1">

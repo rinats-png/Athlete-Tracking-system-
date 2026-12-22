@@ -631,14 +631,14 @@
   },
   "emphasis": {
     "title": "Emphasis",
-    "volume": "{{minSessions}}–{{maxSessions}} sessions per week, re-test after {{minWeeks}}–{{maxWeeks}} weeks",
+    "volume": "KYDON rule, not scientifically reviewed: re-test after {{minWeeks}}–{{maxWeeks}} weeks.",
     "verifyWith": "Verify with: {{tests}}",
     "confidence": {
-      "high": "Well evidenced",
-      "medium": "Partly evidenced",
-      "low": "Weakly evidenced"
+      "high": "Axis measured at least three times",
+      "medium": "Axis measured twice",
+      "low": "Axis measured once at most"
     },
-    "disclaimer": "A performance recommendation, not medical or training-plan advice. What is named are the qualities of the axis and a volume as a range — no exercises, sets or repetitions. The time windows are a default of this app, not a prescription from the literature.",
+    "disclaimer": "A performance recommendation, not medical or training-plan advice. Only the qualities of the axis are named, no volume, exercises, sets or repetitions.",
     "focus": {
       "explosiveStrength": "Explosive strength",
       "jumpTechnique": "Jump technique",
@@ -849,7 +849,8 @@
     "setMain": "Make main sport",
     "isMain": "Main sport",
     "isAdditional": "Further sport",
-    "profileTitle": "Performance profile {{sport}}"
+    "profileTitle": "Performance profile {{sport}}",
+    "rationaleNote": "KYDON’s assessment, not scientifically reviewed."
   },
   "testCard": {
     "lastValue": "Last result",
@@ -1093,6 +1094,7 @@
     "noDiscipline": "Without a chosen discipline there is no requirement to read the profile against. Choose one in your profile.",
     "tooFew": "As soon as one axis of your discipline is covered, this shows where the time belongs.",
     "unmeasured": "Not measured yet — the biggest unknown, not a finding:",
+    "pending": "KYDON has no measure for this yet:",
     "unweighted": "Metric axes without a requirement level, so not ranked:",
     "where": "The app says where the time belongs. What to do there is your call — with your coach.",
     "all": "Full ranking",

@@ -631,14 +631,14 @@
   },
   "emphasis": {
     "title": "Énfasis",
-    "volume": "{{minSessions}}–{{maxSessions}} sesiones por semana, retest tras {{minWeeks}}–{{maxWeeks}} semanas",
+    "volume": "Regla de KYDON, sin revisión científica: nueva medición tras {{minWeeks}}–{{maxWeeks}} semanas.",
     "verifyWith": "Verificar con: {{tests}}",
     "confidence": {
-      "high": "Bien fundamentado",
-      "medium": "Parcialmente fundamentado",
-      "low": "Poco fundamentado"
+      "high": "Eje medido al menos tres veces",
+      "medium": "Eje medido dos veces",
+      "low": "Eje medido una vez como máximo"
     },
-    "disclaimer": "Una recomendación de rendimiento, no un consejo médico ni un plan de entrenamiento. Se nombran las cualidades del eje y un volumen como rango — sin ejercicios, series ni repeticiones. Las ventanas temporales son un valor por defecto de esta app, no una prescripción de la literatura.",
+    "disclaimer": "Una recomendación de rendimiento, no un consejo médico ni un plan de entrenamiento. Solo se nombran las cualidades del eje, sin volumen, ejercicios, series ni repeticiones.",
     "focus": {
       "explosiveStrength": "Fuerza explosiva",
       "jumpTechnique": "Técnica de salto",
@@ -849,7 +849,8 @@
     "setMain": "Hacer deporte principal",
     "isMain": "Deporte principal",
     "isAdditional": "Deporte adicional",
-    "profileTitle": "Perfil de rendimiento {{sport}}"
+    "profileTitle": "Perfil de rendimiento {{sport}}",
+    "rationaleNote": "Valoración de KYDON, sin revisión científica."
   },
   "testCard": {
     "lastValue": "Último resultado",
@@ -1093,6 +1094,7 @@
     "noDiscipline": "Sin disciplina elegida no hay exigencia contra la que leer el perfil. Elige una en tu perfil.",
     "tooFew": "En cuanto un eje de tu disciplina esté cubierto, aquí se muestra dónde va el tiempo.",
     "unmeasured": "Aún sin medir — la mayor incógnita, no un hallazgo:",
+    "pending": "KYDON todavía no tiene una medición para esto:",
     "unweighted": "Ejes métricos sin nivel de exigencia, por eso sin clasificar:",
     "where": "La app dice dónde va el tiempo. Qué hacer ahí es decisión tuya — con tu entrenador.",
     "all": "Clasificación completa",

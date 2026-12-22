@@ -181,8 +181,8 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
     name: { de: 'Bronco-Test (1200 m Pendel)', en: 'Bronco test (1200 m shuttle)' },
     shortName: { de: 'Bronco', en: 'Bronco' },
     summary: {
-      de: 'Fünf Durchgänge 20-40-60 m Pendellauf ohne Pause, 1200 m insgesamt. Mannschaftssporttest für die aerobe Leistungsfähigkeit.',
-      en: 'Five sets of 20-40-60 m shuttles without rest, 1200 m in total. A team-sport test of aerobic capacity.',
+      de: 'Fünf Durchgänge 20-40-60 m Pendellauf ohne Pause, 1200 m insgesamt. Ausdauertest aus dem Mannschaftssport.',
+      en: 'Five sets of 20-40-60 m shuttles without rest, 1200 m in total. An endurance test from team sport.',
     },
     instructions: {
       de: 'Markierungen bei 0, 20, 40 und 60 m. Ein Durchgang: 20 m hin und zurück, 40 m hin und zurück, 60 m hin und zurück. Fünf Durchgänge ohne Pause auf Zeit.',
@@ -749,8 +749,8 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
       en: 'Drag a dummy or partner 20 m backwards in a rescue grip. A job-related task for fire, police, military and emergency services.',
     },
     instructions: {
-      de: 'Puppe oder Partner von hinten unter den Achseln greifen und 20 m rückwärts ziehen. Masse der Puppe eintragen und bei Wiederholung gleich lassen — sie bestimmt das Ergebnis mehr als alles andere.',
-      en: 'Grip the dummy or partner from behind under the arms and drag 20 m backwards. Enter the dummy mass and keep it the same when retesting — it drives the result more than anything else.',
+      de: 'Puppe oder Partner von hinten unter den Achseln greifen und 20 m rückwärts ziehen. Masse der Puppe eintragen und bei Wiederholung gleich lassen — sie beeinflusst das Ergebnis.',
+      en: 'Grip the dummy or partner from behind under the arms and drag 20 m backwards. Enter the dummy mass and keep it the same when retesting — it affects the result.',
     },
     equipmentIds: [['added_load', 'partner'], ['measured_course'], ['stopwatch']],
     equipment: { de: 'Rettungspuppe oder Partner, 20 m Strecke, Stoppuhr', en: 'Rescue dummy or partner, 20 m course, stopwatch' },
