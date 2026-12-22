@@ -341,7 +341,7 @@ export const LOADED_TESTS: TestBlueprint[] = [
       [['stairs'], ['added_load']],
   ),
   loadedTask(
-    'loaded_march', 524, 'Marsch unter Last', 'Loaded march', 'Marsch', 600, 28800,
+    'loaded_march', 524, 'Marsch unter Last', 'Loaded march', 'Marsch', 600, 86400,
     'Gehen oder Laufen mit Rucksacklast über lange Distanz. Die Kombination aus Zusatzlast und Dauer unterscheidet das militärische Profil von jedem Sportprofil.',
     'Walking or running with pack load over long distance. The combination of added load and duration separates the military profile from any sporting one.',
     'Feste Strecke mit fester Last, so schnell wie möglich. Last, Strecke und Höhenmeter müssen zwischen zwei Messungen gleich sein.',

@@ -4,6 +4,7 @@ import { directionOf } from '../src/data/metricDirection'
 import { TEST_CATALOG } from '../src/data/testCatalog'
 import { performanceBalance } from '../src/domain/analytics'
 import { axisCoverage, performanceScore } from '../src/domain/performanceScore'
+import { assessPerformance } from '../src/domain/performanceAssessment'
 import { changeReport } from '../src/domain/change'
 import { radarProfile } from '../src/lib/scoring'
 import type { StoredResult } from '../src/lib/store/localStore'
@@ -48,8 +49,10 @@ test.describe('A04 Fachlogik', () => {
 
   test('«niedriger ist besser»: Vorzeichen der Veränderung folgt der Leistung', () => {
     const all = [r('sprint_30m', 5, '2026-01-01'), r('sprint_30m', 4.5, '2026-02-01')]
-    expect(changeReport(all, all[1]).sincePrevious?.changePercent).toBe(10)
+    expect(assessPerformance(all, all[1]).observed!.changePercent).toBeCloseTo(10, 6)
     const schlecht = [r('sprint_30m', 5, '2026-01-01'), r('sprint_30m', 5.5, '2026-02-01')]
+    expect(assessPerformance(schlecht, schlecht[1]).observed!.changePercent).toBeCloseTo(-10, 6)
+    expect(changeReport(all, all[1]).sincePrevious?.changePercent).toBe(10)
     expect(changeReport(schlecht, schlecht[1]).sincePrevious?.changePercent).toBe(-10)
   })
 

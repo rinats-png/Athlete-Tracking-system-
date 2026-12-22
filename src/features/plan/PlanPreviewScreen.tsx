@@ -212,6 +212,7 @@ export function PlanPreviewScreen() {
             {t('plan.adopt.button')}
           </button>
           <p className="text-[12px] text-ink-secondary">{t('plan.adopt.hint')}</p>
+          {trainingBlocks.some((b) => b.status === 'active') && <p className="text-[12px] text-ink-secondary" data-testid="plan-adopt-pauses">{t('plan.adopt.pauses')}</p>}
           {trainingBlocks.some((b) => b.status === 'active') && (
             <button type="button" onClick={() => navigate('/plan/block')} className="min-h-11 text-[13px] text-accent-text underline underline-offset-2" data-testid="plan-to-block">
               {t('plan.adopt.toBlock')}

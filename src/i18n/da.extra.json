@@ -3524,7 +3524,8 @@
     "adopt": {
       "button": "Tag i brug som blok",
       "hint": "Blokken starter næste mandag. Derefter kan du ændre sessioner; hver ændring kræver en begrundelse.",
-      "toBlock": "Til aktiv blok"
+      "toBlock": "Til aktiv blok",
+      "pauses": "Din igangværende plan sættes på pause. Du finder den under »Planer på pause« og kan fortsætte den der."
     },
     "openSession": "Åben session: hensigt uden belagt dosis"
   },
@@ -4366,7 +4367,18 @@
       "RUN_SHORT": "Kort løb",
       "ALL": "Alle sportsgrene"
     },
-    "unreviewedShort": "Udkast · endnu ikke fagligt gennemgået"
+    "unreviewedShort": "Udkast · endnu ikke fagligt gennemgået",
+    "rom": {
+      "title": "I bevægelse eller holdt",
+      "active": "Aktivt, i bevægelse",
+      "passive": "Holdt"
+    },
+    "methodNote": {
+      "warmup": "Strækøvelser i bevægelse lige før belastning hang i gennemsnit sammen med en lille, kortvarig fremgang i præstation.",
+      "handball": "Håndbold: et skulderprogram i opvarmningen hjalp elitehold lidt; et andet studie blandt amatører fandt ingen forskel.",
+      "wrestling": "Brydning: hos 20 juniorer forbedrede ekstra kropstræning bro og kast over hovedet. Studiet er lille.",
+      "running": "Løb: begyndere fik færre benskader med vejledt hofte- og kropstræning end med udstrækning. Uden vejledning er det uvist."
+    }
   },
   "fuelPlan": {
     "title": "Planlagt i dag",
@@ -4596,6 +4608,35 @@
     "stage": {
       "set": "Sæt",
       "weight": "Vægt"
+    },
+    "format": {
+      "title": "Sætform",
+      "current": "Sætform: {{name}}",
+      "none": "Almindelige sæt",
+      "source": "Kilde: {{name}}, ikke fagligt gennemgået",
+      "totalOf": "{{done}} af {{plan}} gentagelser",
+      "total": "{{done}} gentagelser",
+      "missing_one": "{{count}} sæt uden gentagelser",
+      "missing_other": "{{count}} sæt uden gentagelser",
+      "name": {
+        "gvt_10x10": "10 × 10",
+        "volume_5x10": "5 × 10",
+        "cluster": "Cluster",
+        "rest_pause": "Rest-pause",
+        "drop_sets": "Dropsæt",
+        "pyramid": "Pyramide",
+        "reverse_pyramid": "Omvendt pyramide"
+      },
+      "about": {
+        "gvt_10x10": "Ti sæt med samme vægt, 90 s pause. Skriv det, du når.",
+        "volume_5x10": "Fem sæt med samme vægt, 90 s pause.",
+        "cluster": "Tre blokke a 3 × 2, 20 s pause i blokken, derefter fuld pause.",
+        "rest_pause": "Et sæt, 20 s pause, videre med samme vægt, en gang til. Du skriver gentagelserne.",
+        "drop_sets": "Et sæt, så lettere videre uden pause. Vægten er et forslag, tilpas den.",
+        "pyramid": "12, 10, 8 gentagelser. Du indstiller vægten for hvert sæt.",
+        "reverse_pyramid": "8, 10, 12 gentagelser. Du indstiller vægten for hvert sæt."
+      },
+      "own": "Pauser og opdeling er vores udgangspunkt, alt kan ændres."
     }
   },
   "fit": {
@@ -4673,7 +4714,8 @@
     "addOwn": "Tilføj »{{name}}« som egen øvelse",
     "rest": "Pause efter sættet",
     "restDefault": "Pause: standard",
-    "restN": "{{s}} s pause"
+    "restN": "{{s}} s pause",
+    "pair": "Skift med øvelsen før"
   },
   "aiConsent": {
     "title": "Samtykke: lad en sprogmodel formulere tekster",
@@ -5032,7 +5074,25 @@
         "tabata": "Tabata",
         "emom": "EMOM",
         "amrap": "AMRAP",
-        "intervals": "Intervaller"
+        "intervals": "Intervaller",
+        "steady_60_60": "60/60 jævnt",
+        "max_60_60": "60/60 så meget som muligt",
+        "four_by_four": "4 × 4 minutter",
+        "sit_30_240": "30 s sprint / 4 min",
+        "blocks_30_15": "30/15",
+        "sprints_30m": "30 m-sprinter",
+        "for_time": "På tid",
+        "ladder": "Stige",
+        "wrestling": "Brydning",
+        "judo": "Judo",
+        "taekwondo": "Taekwondo",
+        "karate": "Karate",
+        "muay_thai": "Muay Thai",
+        "kickboxing": "Kickboxing",
+        "box_bursts": "Boksning: korte serier",
+        "kick_bursts": "Spark: korte serier",
+        "boxing_olympic": "Olympisk boksning",
+        "bjj": "BJJ"
       },
       "work": "Arbejde (sek)",
       "total": "Samlet tid (sek)",
@@ -5056,6 +5116,81 @@
         "warn": "Sidste {{count}} sekunder",
         "done": "Klaret",
         "lastRound": "Sidste runde"
+      },
+      "more": "Flere formater",
+      "group": {
+        "intervals": "Intervaller",
+        "circuit": "Cirkel",
+        "combat": "Kampsport"
+      },
+      "about": {
+        "steady_60_60": "Alle runder i samme tempo. Studiet var på cykel.",
+        "max_60_60": "Så meget som muligt i hver runde. Ikke det samme som 60/60 jævnt.",
+        "four_by_four": "Fire lange intervaller med tre rolige minutter imellem.",
+        "sit_30_240": "Fire sprinter med lange pauser. Meget hårdt, varm godt op først.",
+        "blocks_30_15": "Kort arbejde, kortere pause. Du vælger selv runder og blokke.",
+        "sprints_30m": "Tryk efter hver sprint, så starter pausen.",
+        "for_time": "Uret tæller op, til alle runder er trykket af.",
+        "ladder": "Én øvelse, gentagelserne stiger og falder igen.",
+        "box_bursts": "Fem sekunders hurtige slag på sækken, femten sekunder roligt.",
+        "kick_bursts": "Seks sekunders spark, ti sekunders pause. Studiet begyndte med tre blokke.",
+        "rules": "Kamptid efter reglerne ({{name}}).",
+        "own": "Neutral indstilling. Sæt runder, kamptid og pause efter dit regelsæt.",
+        "practice": "Almindeligt praksisformat, ikke fra et studie."
+      },
+      "source": "Kilde: {{name}} · endnu ikke fagligt godkendt",
+      "cap": "Højst (sek.)",
+      "blocks": "Blokke",
+      "roundsPerBlock": "Runder pr. blok",
+      "blockRest": "Pause mellem blokke (sek.)",
+      "cooldown": "Nedkøling (sek.)",
+      "cooldownPhase": "Nedkøling",
+      "thenCooldown": "derefter {{time}} nedkøling",
+      "totalMax": "Varer højst {{time}}",
+      "steps": "Gentagelser pr. trin",
+      "stations": "Gentagelser pr. station (valgfrit)",
+      "sides": {
+        "label": "Hvordan tæller du?",
+        "total": "Alle sammen",
+        "each": "Pr. side"
+      },
+      "stepsDone": "Trin",
+      "now": "Gent. nu",
+      "nowEach": "Nu pr. side",
+      "doneReps": "Gent. klaret",
+      "doneEach": "Klaret pr. side",
+      "tapStep": "Trin færdigt",
+      "tapStation": "Station færdig",
+      "untap": "Fortryd sidste tryk",
+      "sprintDone": "Sprint færdig",
+      "minuteDone": "Minut klaret",
+      "minuteTicked": "Klaret, pause til næste minut",
+      "openMinutes": "Ikke afkrydset: minut {{list}}.",
+      "checkRounds": "Skærmen var slukket undervejs. Tjek runderne.",
+      "cutShort": "Afsluttet før tid: runde {{list}}.",
+      "note": {
+        "steps": "Rækkefølge {{steps}}",
+        "stepsEach": "Rækkefølge {{steps}} pr. side",
+        "time": "Tid {{time}}"
+      },
+      "fight": {
+        "title": "Side, makker, aktioner",
+        "sideLabel": "Side eller fodstilling",
+        "side": {
+          "left": "venstre",
+          "right": "højre",
+          "alternate": "skiftevis"
+        },
+        "opponentLabel": "Overfor",
+        "opponent": {
+          "partner": "Makker",
+          "dummy": "Dukke"
+        },
+        "mass": "Masse i kg",
+        "tap": "Gyldig aktion · {{n}}",
+        "less": "Én aktion mindre",
+        "total": "Aktioner: {{n}}",
+        "count": "Tæl gyldige aktioner"
       }
     },
     "punch": {

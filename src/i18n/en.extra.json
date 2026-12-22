@@ -3524,7 +3524,8 @@
     "adopt": {
       "button": "Adopt as block",
       "hint": "The block starts next Monday. After that you can change sessions; every change needs a reason.",
-      "toBlock": "To the active block"
+      "toBlock": "To the active block",
+      "pauses": "Your current plan will be paused. You will find it under “Paused plans” and can resume it there."
     },
     "openSession": "Open session: intent without a sourced dose"
   },
@@ -4366,7 +4367,18 @@
       "RUN_SHORT": "Short-distance running",
       "ALL": "All sports"
     },
-    "unreviewedShort": "Draft · not yet expert-reviewed"
+    "unreviewedShort": "Draft · not yet expert-reviewed",
+    "rom": {
+      "title": "Moving or held",
+      "active": "Active, moving",
+      "passive": "Held"
+    },
+    "methodNote": {
+      "warmup": "Moving stretches shortly before effort went along with a small, short-lived performance gain on average.",
+      "handball": "Handball: a shoulder programme in the warm-up helped elite teams a little; a second study in amateurs found no difference.",
+      "wrestling": "Wrestling: in 20 juniors, extra trunk training improved bridging and the overhead throw. The study is small.",
+      "running": "Running: beginners had fewer leg injuries with supervised hip and trunk training than with stretching. Without supervision this is open."
+    }
   },
   "fuelPlan": {
     "title": "Planned today",
@@ -4596,6 +4608,35 @@
     "stage": {
       "set": "Set",
       "weight": "Weight"
+    },
+    "format": {
+      "title": "Set format",
+      "current": "Set format: {{name}}",
+      "none": "Regular sets",
+      "source": "Source: {{name}}, not reviewed by experts",
+      "totalOf": "{{done}} of {{plan}} reps",
+      "total": "{{done}} reps",
+      "missing_one": "{{count}} set without reps",
+      "missing_other": "{{count}} sets without reps",
+      "name": {
+        "gvt_10x10": "10 × 10",
+        "volume_5x10": "5 × 10",
+        "cluster": "Cluster",
+        "rest_pause": "Rest-pause",
+        "drop_sets": "Drop sets",
+        "pyramid": "Pyramid",
+        "reverse_pyramid": "Reverse pyramid"
+      },
+      "about": {
+        "gvt_10x10": "Ten sets at the same load, 90 s rest. Log what you manage.",
+        "volume_5x10": "Five sets at the same load, 90 s rest.",
+        "cluster": "Three blocks of 3 × 2, 20 s rest within the block, then the full rest.",
+        "rest_pause": "One set, 20 s rest, continue at the same load, once more. You enter the reps.",
+        "drop_sets": "One set, then lighter without rest. The load is a suggestion, adjust it.",
+        "pyramid": "12, 10, 8 reps. You set the load for each set.",
+        "reverse_pyramid": "8, 10, 12 reps. You set the load for each set."
+      },
+      "own": "Rest and set layout are our starting point, everything can be changed."
     }
   },
   "fit": {
@@ -4673,7 +4714,8 @@
     "addOwn": "Add “{{name}}” as your own exercise",
     "rest": "Rest after each set",
     "restDefault": "Rest: default",
-    "restN": "{{s}} s rest"
+    "restN": "{{s}} s rest",
+    "pair": "Alternate with the exercise before"
   },
   "aiConsent": {
     "title": "Consent: have texts phrased by a language model",
@@ -5032,7 +5074,25 @@
         "tabata": "Tabata",
         "emom": "EMOM",
         "amrap": "AMRAP",
-        "intervals": "Intervals"
+        "intervals": "Intervals",
+        "steady_60_60": "60/60 steady",
+        "max_60_60": "60/60 all you can",
+        "four_by_four": "4 × 4 minutes",
+        "sit_30_240": "30 s sprint / 4 min",
+        "blocks_30_15": "30/15",
+        "sprints_30m": "30 m sprints",
+        "for_time": "For time",
+        "ladder": "Ladder",
+        "wrestling": "Wrestling",
+        "judo": "Judo",
+        "taekwondo": "Taekwondo",
+        "karate": "Karate",
+        "muay_thai": "Muay Thai",
+        "kickboxing": "Kickboxing",
+        "box_bursts": "Boxing: short bursts",
+        "kick_bursts": "Kicks: short bursts",
+        "boxing_olympic": "Olympic boxing",
+        "bjj": "BJJ"
       },
       "work": "Work (sec)",
       "total": "Total time (sec)",
@@ -5056,6 +5116,81 @@
         "warn": "Last {{count}} seconds",
         "done": "Done",
         "lastRound": "Last round"
+      },
+      "more": "More formats",
+      "group": {
+        "intervals": "Intervals",
+        "circuit": "Circuit",
+        "combat": "Combat sports"
+      },
+      "about": {
+        "steady_60_60": "Every round at the same pace. The study was done on a bike.",
+        "max_60_60": "As much as you can every round. Not the same as 60/60 steady.",
+        "four_by_four": "Four long intervals with three easy minutes between.",
+        "sit_30_240": "Four sprints with long rests. Very hard, warm up well first.",
+        "blocks_30_15": "Short effort, shorter rest. You set rounds and blocks yourself.",
+        "sprints_30m": "Tap after each sprint, then the rest starts.",
+        "for_time": "The clock counts up until every round is tapped.",
+        "ladder": "One exercise, the reps go up and back down.",
+        "box_bursts": "Five seconds of fast punches on the bag, fifteen seconds easy.",
+        "kick_bursts": "Six seconds of kicks, ten seconds rest. The study started with three blocks.",
+        "rules": "Bout time from the rules ({{name}}).",
+        "own": "Neutral default. Set rounds, bout time and rest to match your rule book.",
+        "practice": "Common practice format, not taken from a study."
+      },
+      "source": "Source: {{name}} · not yet reviewed by an expert",
+      "cap": "At most (sec)",
+      "blocks": "Blocks",
+      "roundsPerBlock": "Rounds per block",
+      "blockRest": "Rest between blocks (sec)",
+      "cooldown": "Cool-down (sec)",
+      "cooldownPhase": "Cool-down",
+      "thenCooldown": "then {{time}} cool-down",
+      "totalMax": "Takes at most {{time}}",
+      "steps": "Reps per rung",
+      "stations": "Reps per station (optional)",
+      "sides": {
+        "label": "How do you count?",
+        "total": "All together",
+        "each": "Per side"
+      },
+      "stepsDone": "Rungs",
+      "now": "Reps now",
+      "nowEach": "Now per side",
+      "doneReps": "Reps done",
+      "doneEach": "Done per side",
+      "tapStep": "Rung done",
+      "tapStation": "Station done",
+      "untap": "Undo last tap",
+      "sprintDone": "Sprint done",
+      "minuteDone": "Minute done",
+      "minuteTicked": "Done, rest until the next minute",
+      "openMinutes": "Not ticked: minute {{list}}.",
+      "checkRounds": "The screen was off for a while. Please check the rounds.",
+      "cutShort": "Ended early: round {{list}}.",
+      "note": {
+        "steps": "Sequence {{steps}}",
+        "stepsEach": "Sequence {{steps}} per side",
+        "time": "Time {{time}}"
+      },
+      "fight": {
+        "title": "Side, partner, actions",
+        "sideLabel": "Side or stance",
+        "side": {
+          "left": "left",
+          "right": "right",
+          "alternate": "alternating"
+        },
+        "opponentLabel": "Opposite you",
+        "opponent": {
+          "partner": "Partner",
+          "dummy": "Dummy"
+        },
+        "mass": "Mass in kg",
+        "tap": "Valid action · {{n}}",
+        "less": "One action fewer",
+        "total": "Actions: {{n}}",
+        "count": "Count valid actions"
       }
     },
     "punch": {

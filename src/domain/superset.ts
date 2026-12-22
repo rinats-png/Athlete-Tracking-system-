@@ -9,7 +9,7 @@ import type { StoredPlannedSession, StoredTrainingBlock } from '@/lib/store/loca
  * er bleibt nach dem Löschen eines Partners stehen und stört nichts.
  */
 export type SupersetLetter = 'A' | 'B' | 'C' | 'D' | 'E' | 'F'
-const LETTERS: SupersetLetter[] = ['A', 'B', 'C', 'D', 'E', 'F']
+export const SUPERSET_LETTERS: SupersetLetter[] = ['A', 'B', 'C', 'D', 'E', 'F']
 type Part = StoredPlannedSession['blocks'][number]
 
 const letterOf = (p: Part | undefined): SupersetLetter | undefined => (p && (p.type === 'exercise' || p.type === 'library_exercise') ? p.superset : undefined)
@@ -51,7 +51,7 @@ export function toggleSupersetWithPrevious(block: StoredTrainingBlock, sessionId
     if (supersetGroups(blocks).get(index - 1) == null) blocks = blocks.map((p, i) => (i === index - 1 ? withLetter(p, undefined) : p))
   } else {
     const used = new Set(supersetGroups(s.blocks).values())
-    const letter = prevL ?? LETTERS.find((l) => !used.has(l))
+    const letter = prevL ?? SUPERSET_LETTERS.find((l) => !used.has(l))
     if (!letter) return { ok: false, error: 'no_letter' }
     blocks = s.blocks.map((p, i) => (i === index || i === index - 1 ? withLetter(p, letter) : p))
   }

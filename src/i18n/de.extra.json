@@ -3524,7 +3524,8 @@
     "adopt": {
       "button": "Als Block übernehmen",
       "hint": "Der Block beginnt am nächsten Montag. Danach kannst du Einheiten ändern; jede Änderung braucht einen Grund.",
-      "toBlock": "Zum aktiven Block"
+      "toBlock": "Zum aktiven Block",
+      "pauses": "Dein laufender Plan wird dabei pausiert. Du findest ihn unter «Pausierte Pläne» und kannst ihn dort fortsetzen."
     },
     "openSession": "Offene Einheit: Absicht ohne belegte Dosis"
   },
@@ -4366,7 +4367,18 @@
       "RUN_SHORT": "Laufen kurz/schnell",
       "ALL": "Alle Sportarten"
     },
-    "unreviewedShort": "Entwurf · fachlich noch nicht geprüft"
+    "unreviewedShort": "Entwurf · fachlich noch nicht geprüft",
+    "rom": {
+      "title": "Bewegt oder gehalten",
+      "active": "Aktiv bewegt",
+      "passive": "Gehalten"
+    },
+    "methodNote": {
+      "warmup": "Bewegtes Dehnen kurz vor der Belastung ging im Mittel mit einem kleinen, kurzen Leistungsplus einher.",
+      "handball": "Handball: Ein Schulterprogramm im Aufwärmen half in Eliteteams etwas, im Amateurbereich fand eine zweite Studie keinen Unterschied.",
+      "wrestling": "Ringen: Bei 20 Junioren verbesserte zusätzliches Rumpftraining Brücken und Überkopfwurf. Die Studie ist klein.",
+      "running": "Laufen: Bei Anfängern gab es mit angeleitetem Hüft- und Rumpftraining weniger Beinverletzungen als mit Dehnen. Ohne Anleitung ist das offen."
+    }
   },
   "fuelPlan": {
     "title": "Heute geplant",
@@ -4596,6 +4608,35 @@
     "stage": {
       "set": "Satz",
       "weight": "Gewicht"
+    },
+    "format": {
+      "title": "Satzform",
+      "current": "Satzform: {{name}}",
+      "none": "Normale Sätze",
+      "source": "Quelle: {{name}}, fachlich ungeprüft",
+      "totalOf": "{{done}} von {{plan}} Wiederholungen",
+      "total": "{{done}} Wiederholungen",
+      "missing_one": "{{count}} Satz ohne Wiederholungen",
+      "missing_other": "{{count}} Sätze ohne Wiederholungen",
+      "name": {
+        "gvt_10x10": "10 × 10",
+        "volume_5x10": "5 × 10",
+        "cluster": "Cluster",
+        "rest_pause": "Rest-Pause",
+        "drop_sets": "Reduktionssätze",
+        "pyramid": "Pyramide",
+        "reverse_pyramid": "Umgekehrte Pyramide"
+      },
+      "about": {
+        "gvt_10x10": "Zehn Sätze mit gleicher Last, 90 s Pause. Trag ein, was du schaffst.",
+        "volume_5x10": "Fünf Sätze mit gleicher Last, 90 s Pause.",
+        "cluster": "Drei Blöcke zu 3 × 2, im Block 20 s Pause, danach die volle Pause.",
+        "rest_pause": "Ein Satz, 20 s Pause, weiter mit derselben Last, noch einmal. Wiederholungen trägst du ein.",
+        "drop_sets": "Ein Satz, dann ohne Pause leichter weiter. Die Last ist ein Vorschlag, passe sie an.",
+        "pyramid": "12, 10, 8 Wiederholungen. Die Last je Satz stellst du ein.",
+        "reverse_pyramid": "8, 10, 12 Wiederholungen. Die Last je Satz stellst du ein."
+      },
+      "own": "Pausen und Aufteilung sind unser Startwert, alles ist änderbar."
     }
   },
   "fit": {
@@ -4673,7 +4714,8 @@
     "addOwn": "„{{name}}“ als eigene Übung",
     "rest": "Pause nach dem Satz",
     "restDefault": "Pause: Vorgabe",
-    "restN": "{{s}} s Pause"
+    "restN": "{{s}} s Pause",
+    "pair": "Mit der Übung davor abwechseln"
   },
   "aiConsent": {
     "title": "Einwilligung: Texte von einem Sprachmodell formulieren lassen",
@@ -5032,7 +5074,25 @@
         "tabata": "Tabata",
         "emom": "EMOM",
         "amrap": "AMRAP",
-        "intervals": "Intervalle"
+        "intervals": "Intervalle",
+        "steady_60_60": "60/60 gleichmäßig",
+        "max_60_60": "60/60 so viel wie möglich",
+        "four_by_four": "4 × 4 Minuten",
+        "sit_30_240": "30 s Sprint / 4 min",
+        "blocks_30_15": "30/15",
+        "sprints_30m": "30-m-Sprints",
+        "for_time": "Auf Zeit",
+        "ladder": "Leiter",
+        "wrestling": "Ringen",
+        "judo": "Judo",
+        "taekwondo": "Taekwondo",
+        "karate": "Karate",
+        "muay_thai": "Muay Thai",
+        "kickboxing": "Kickboxen",
+        "box_bursts": "Boxen: Kurzserien",
+        "kick_bursts": "Tritte: Kurzserien",
+        "boxing_olympic": "Boxen olympisch",
+        "bjj": "BJJ"
       },
       "work": "Arbeit (Sek.)",
       "total": "Gesamtzeit (Sek.)",
@@ -5056,6 +5116,81 @@
         "warn": "Letzte {{count}} Sekunden",
         "done": "Geschafft",
         "lastRound": "Letzte Runde"
+      },
+      "more": "Weitere Formate",
+      "group": {
+        "intervals": "Intervalle",
+        "circuit": "Zirkel",
+        "combat": "Kampfsport"
+      },
+      "about": {
+        "steady_60_60": "Alle Runden gleich schnell. Der Versuch dazu lief auf dem Rad.",
+        "max_60_60": "Jede Runde so viel wie möglich. Nicht dasselbe wie 60/60 gleichmäßig.",
+        "four_by_four": "Vier lange Intervalle, dazwischen drei Minuten locker.",
+        "sit_30_240": "Vier Sprints mit langer Pause. Sehr anstrengend, vorher gut aufwärmen.",
+        "blocks_30_15": "Kurze Belastung, kürzere Pause. Runden und Blöcke stellst du selbst ein.",
+        "sprints_30m": "Nach jedem Sprint tippen, dann läuft die Pause.",
+        "for_time": "Die Uhr zählt hoch, bis alle Runden angetippt sind.",
+        "ladder": "Eine Übung, die Wiederholungen steigen und fallen.",
+        "box_bursts": "Fünf Sekunden schnelle Schläge am Sandsack, fünfzehn Sekunden locker.",
+        "kick_bursts": "Sechs Sekunden Tritte, zehn Sekunden Pause. Der Versuch begann mit drei Blöcken.",
+        "rules": "Kampfzeit nach dem Regelwerk ({{name}}).",
+        "own": "Neutral voreingestellt. Stell Runden, Kampfzeit und Pause nach deinem Regelwerk ein.",
+        "practice": "Übliches Praxisformat, nicht aus einer Studie."
+      },
+      "source": "Quelle: {{name}} · fachlich noch nicht freigegeben",
+      "cap": "Höchstens (Sek.)",
+      "blocks": "Blöcke",
+      "roundsPerBlock": "Runden je Block",
+      "blockRest": "Pause zwischen Blöcken (Sek.)",
+      "cooldown": "Auslaufen (Sek.)",
+      "cooldownPhase": "Auslaufen",
+      "thenCooldown": "danach {{time}} auslaufen",
+      "totalMax": "Dauert höchstens {{time}}",
+      "steps": "Wiederholungen je Stufe",
+      "stations": "Wiederholungen je Station (freiwillig)",
+      "sides": {
+        "label": "Wie zählst du?",
+        "total": "Alle zusammen",
+        "each": "Je Seite"
+      },
+      "stepsDone": "Stufen",
+      "now": "Jetzt Wdh",
+      "nowEach": "Jetzt je Seite",
+      "doneReps": "Wdh fertig",
+      "doneEach": "Fertig je Seite",
+      "tapStep": "Stufe fertig",
+      "tapStation": "Station fertig",
+      "untap": "Letzten Tipp zurücknehmen",
+      "sprintDone": "Sprint fertig",
+      "minuteDone": "Minute geschafft",
+      "minuteTicked": "Abgehakt, Pause bis zur nächsten Minute",
+      "openMinutes": "Ohne Haken: Minute {{list}}.",
+      "checkRounds": "Der Bildschirm war zwischendurch aus. Bitte prüf die Runden.",
+      "cutShort": "Vorzeitig beendet: Runde {{list}}.",
+      "note": {
+        "steps": "Folge {{steps}}",
+        "stepsEach": "Folge {{steps}} je Seite",
+        "time": "Zeit {{time}}"
+      },
+      "fight": {
+        "title": "Seite, Partner, Aktionen",
+        "sideLabel": "Seite oder Auslage",
+        "side": {
+          "left": "links",
+          "right": "rechts",
+          "alternate": "im Wechsel"
+        },
+        "opponentLabel": "Gegenüber",
+        "opponent": {
+          "partner": "Partner",
+          "dummy": "Puppe"
+        },
+        "mass": "Masse in kg",
+        "tap": "Gültige Aktion · {{n}}",
+        "less": "Eine Aktion weniger",
+        "total": "Aktionen: {{n}}",
+        "count": "Gültige Aktionen zählen"
       }
     },
     "punch": {
