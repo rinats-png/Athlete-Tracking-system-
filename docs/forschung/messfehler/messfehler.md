@@ -2,13 +2,13 @@
 
 Stand 22.12.2026. KI-Lesung mit Endurteil je Gruppe. Einträge, die ein Urteil tragen, sind zweimal unabhängig gelesen und am Original geprüft; bei den übrigen steht der Lesestand je Eintrag, manche sind nur einmal gelesen. Keine menschliche Fachprüfung, nichts freigegeben. Zahlen nur aus frei lizenzierten Quellen. Nur Forschung, kein Einbau.
 
-**Ergebnis:** 160 Tests, 137 Einträge. 9 Einträge für 7 Tests können ein Urteil vor der fünften Messung tragen, jeweils nur mit den genannten Auflagen.
+**Ergebnis:** 160 Tests, 141 Einträge. 9 Einträge für 7 Tests können ein Urteil vor der fünften Messung tragen, jeweils nur mit den genannten Auflagen.
 
 | Status | Tests | Bedeutung |
 |---|---|---|
-| passt_mit_auflage | 15 | Passt nur unter den genannten Bedingungen |
+| passt_mit_auflage | 17 | Protokoll passt unter den genannten Bedingungen; ob der Wert ein Urteil trägt, steht je Eintrag |
 | nur_variante | 10 | Passt nur zu einer zusätzlichen Variante aus welle2 |
-| protokoll_abweichend | 31 | Messfehler vorhanden, Protokoll oder Auswertung anders |
+| protokoll_abweichend | 29 | Messfehler vorhanden, Protokoll oder Auswertung anders |
 | nur_verweis | 13 | Lizenz erlaubt keine Übernahme der Zahlen |
 | quelle_ungeprueft | 14 | Nur Kurzfassung lesbar |
 | keine_quelle | 77 | Gezielt gesucht, nichts Passendes gefunden |
@@ -286,9 +286,9 @@ Keine Wiederholungsstudie zur 80-m-Zeit; kein Wert von anderen Burpee-Tests übe
 
 Keine Studie zur Wiederholungszahl in 10 s; Kraftplatten-Liegestütze messen etwas anderes.
 
-### `sprint_10m` — protokoll_abweichend
+### `sprint_10m` — passt_mit_auflage
 
-Kein freier Wert passt: Franklin 2024 (Start 0,3 m, Wertung unbekannt, SEM zu klein), Fristrup 2024 (Zeitstart beim Abheben des Fusses). Darrall-Jones 2016 passt im Protokoll, ist aber nicht frei. Kein Wert für Handzeit oder Zeit-App; alle Einträge gelten nur für Lichtschranken.
+Kein tragender Wert. Jimenez-Iglesias 2024 passt im Protokoll (0,5 m, Lichtschranke, Bestwert aus 3, eine Woche, männlicher Nachwuchs), druckt aber keinen Messfehler und enthält unerklärte Widersprüche. Franklin 2024 und Fristrup 2024 weichen im Start ab, Darrall-Jones 2016 ist nicht frei. Für Handzeit und Zeit-App gibt es nichts.
 
 - **sprint_10m__franklin2024** — protokoll_abweichend, trägt ein Urteil: nein
   - Quelle: Franklin E, Stebbings GK, Morse CI, Runacres A, Dos'Santos T (2024). Between-Session Reliability of Athletic Performance and Injury Mitigation Measures in Female Adolescent Athletes in the United States. Life 14(7):892 · 10.3390/life14070892 · CC BY 4.0 · Endfassung · gelesen: voll
@@ -309,6 +309,17 @@ Kein freier Wert passt: Franklin 2024 (Start 0,3 m, Wertung unbekannt, SEM zu kl
   - Aufbau: Nachwuchs-Rugbyspieler Union und League; n = 28; Alter 17,7 ± 0,6; Abstand 3 Tage Ruhe zwischen den Sitzungen; Einstrahl-Lichtschranken (Brower), Start genau 0,5 m hinter der ersten Schranke, Zwei-Punkt-Stand, Kunstrasen; 3 Versuche, 3 min Pause; Auswertung: bester
   - Grund: Keine freie Lizenz; keine Zahlen übernommen.
   - Auflagen: Bestes Protokoll-Gegenstück gefunden (0,5 m, bester von 3, zwischen Tagen); Nutzung der Zahl braucht Rechteklärung
+
+- **sprint_10m__jimenezIglesias2024** — passt_mit_auflage, trägt ein Urteil: nein
+  - Quelle: Jimenez-Iglesias J, Gonzalo-Skok O, Landi-Fernández M, Perez-Bey A, Castro-Piñero J et al. Age-Related Differences and Reliability of a Field-Based Fitness Test Battery in Young Trained Footballers: The Role of Biological Age. Life 2024;14(11):1448 · 10.3390/life14111448 · CC BY 4.0 · Endfassung · gelesen: voll
+  - Aufbau: Nachwuchsfussballer eines Profiklubs (U13–U19), mitten in der Saison, nach PHV geteilt; n = 197; Alter 14,74 ± 2,2 Jahre (PHV0 n=68, PHV1 n=30, PHV2 n=99); Abstand 1 Woche; Witty-Einstrahl-Lichtschranken (Start, 10 m, 30 m; Höhe 0,75 m), Start aus dem Stand 0,5 m hinter der ersten Schranke, Kunstrasen, Fussballschuhe; 3 Versuche, Pause laut 2.3 «3 min zwischen Sätzen, 5 min zwischen Versuchen»; Auswertung: bester
+  - SD der Test-Retest-Differenz (s, alle (n=197)): ICC 0,979 [Tab. 2 (Differenz, ICC, RMSE), Tab. 1 (Mittel/SD)]
+  - SD der Test-Retest-Differenz (s, PHV0 (n=68)): ICC 0,944 [Tab. 2 (Differenz, ICC, RMSE), Tab. 1 (Mittel/SD)]
+  - SD der Test-Retest-Differenz (s, PHV1 (n=30)): ICC 0,973 [Tab. 2 (Differenz, ICC, RMSE), Tab. 1 (Mittel/SD)]
+  - SD der Test-Retest-Differenz (s, PHV2 (n=99)): ICC 0,942 [Tab. 2 (Differenz, ICC, RMSE), Tab. 1 (Mittel/SD)]
+  - Grund: Das Protokoll passt (0,5 m, Stand, Bestwert aus 3, eine Woche), die Quelle ist aber nicht belastbar genug. Kein Messfehler ist gedruckt; er müsste aus der SD der Differenz selbst gerechnet werden. In derselben Zeile widersprechen sich %SEM, p-Wert und Cohens d, und ICC mit SD ergibt einen um rund 30 % kleineren Fehler. Dazu unmögliche Spannweiten und ein Text, der andere Werte nennt als die Tabelle. Die Quelle erklärt nichts davon und ist nicht berichtigt. Der Gesamtwert passt ausserdem zu keiner Reifegruppe genau.
+  - Auflagen: nur Einstrahl-Lichtschranken, nicht Handzeit oder Zeit-App · nur männliche Nachwuchsfussballer einer Akademie · keine Schwelle ableiten, solange Autoren oder Zeitschrift die Tabellen nicht berichtigt haben
+  - Fehler der Quelle: «%SEM» ist die mittlere Differenz in Prozent, kein Messfehler; MDC90 daraus unbrauchbar («close to 0» laut Text) · Text nennt %SEM 1,82–7,73, Tab. 2 druckt 0,04–1,25; Text nennt ICC 0,97–0,99 für alle Tests, Tab. 2 druckt je Reifegruppe bis 0,887 · ICC-Modell nicht genannt, Spalte «95% CI» ohne Intervall; angekündigte Formeln fehlen im Text · Bland-Altman-Diagramme und Grenzen erwähnt, aber nirgends gezeigt · Altersangabe uneinheitlich: 12–19 (Abstract), 11–18 (Diskussion), U13 im Mittel 11,25 J. (Tab. S1); Tab. S1 ergibt 199 statt 197 Spieler · Zeile «All»: %SEM 0,467 entspricht einer Differenz von 0,009 s; dazu passen weder p < 0,001 (rechnerisch p ≈ 0,004) noch Cohens d 0,088 noch die Reifegruppen (gewichtet 0,014 s) · Tab. 1, PHV1 Retest: SD 0,92 s (die übrigen Angaben sprechen für 0,09) · Tab. 1, PHV0: SD 0,12 und 0,13 s sind mit den gedruckten Spannweiten 2,1–2,36 und 2,1–2,4 s unmöglich (höchstens 0,09 und 0,07) · Diskussion nennt für PHV1 0,02 s Unterschied, Tab. 2 druckt 0,01 s
 
 ### `sprint_20m` — protokoll_abweichend
 
@@ -342,9 +353,9 @@ Kein freier Wert trägt. Am nächsten ist Jenner 2025: bester von 3, 7 Tage, CC 
   - Grund: Keine freie Lizenz; keine Zahlen übernommen.
   - Auflagen: Bestes Protokoll-Gegenstück gefunden (0,5 m, bester von 3, zwischen Tagen); Nutzung der Zahl braucht Rechteklärung
 
-### `sprint_30m` — protokoll_abweichend
+### `sprint_30m` — passt_mit_auflage
 
-Frei nur 0,3-m-Start bei Jugendathletinnen; Darrall-Jones (0,5 m, Rugby-Nachwuchs) nur als Verweis. Kein Wert für Handzeit oder Zeit-App; alle Einträge gelten nur für Lichtschranken.
+Kein tragender Wert. Jimenez-Iglesias 2024 passt im Protokoll, aber die Tabellen widersprechen sich gerade beim 30-m-Gesamtwert, und die Reifegruppen streuen sehr verschieden. Manouras 2023 und Franklin 2024 starten mit 0,3 m Abstand, Darrall-Jones 2016 ist nicht frei. Für Handzeit und Zeit-App gibt es nichts.
 
 - **sprint_30m__franklin2024** — protokoll_abweichend, trägt ein Urteil: nein
   - Quelle: Franklin E, Stebbings GK, Morse CI, Runacres A, Dos'Santos T (2024). Between-Session Reliability of Athletic Performance and Injury Mitigation Measures in Female Adolescent Athletes in the United States. Life 14(7):892 · 10.3390/life14070892 · CC BY 4.0 · Endfassung · gelesen: voll
@@ -358,6 +369,25 @@ Frei nur 0,3-m-Start bei Jugendathletinnen; Darrall-Jones (0,5 m, Rugby-Nachwuch
   - Aufbau: Nachwuchs-Rugbyspieler Union und League; n = 28; Alter 17,7 ± 0,6; Abstand 3 Tage Ruhe zwischen den Sitzungen; Einstrahl-Lichtschranken (Brower), Start genau 0,5 m hinter der ersten Schranke, Zwei-Punkt-Stand, Kunstrasen; 3 Versuche, 3 min Pause; Auswertung: bester
   - Grund: Keine freie Lizenz; keine Zahlen übernommen.
   - Auflagen: Bestes Protokoll-Gegenstück gefunden (0,5 m, bester von 3, zwischen Tagen); Nutzung der Zahl braucht Rechteklärung
+
+- **sprint_30m__jimenezIglesias2024** — passt_mit_auflage, trägt ein Urteil: nein
+  - Quelle: Jimenez-Iglesias J, Gonzalo-Skok O, Landi-Fernández M, Perez-Bey A, Castro-Piñero J et al. Age-Related Differences and Reliability of a Field-Based Fitness Test Battery in Young Trained Footballers: The Role of Biological Age. Life 2024;14(11):1448 · 10.3390/life14111448 · CC BY 4.0 · Endfassung · gelesen: voll
+  - Aufbau: Nachwuchsfussballer eines Profiklubs (U13–U19), mitten in der Saison, nach PHV geteilt; n = 197; Alter 14,74 ± 2,2 Jahre (PHV0 n=68, PHV1 n=30, PHV2 n=99); Abstand 1 Woche; Witty-Einstrahl-Lichtschranken (Start, 10 m, 30 m; Höhe 0,75 m), Start aus dem Stand 0,5 m hinter der ersten Schranke, Kunstrasen, Fussballschuhe; 3 Versuche, Pause laut 2.3 «3 min zwischen Sätzen, 5 min zwischen Versuchen»; Auswertung: bester
+  - SD der Test-Retest-Differenz (s, alle (n=197)): ICC 0,981 [Tab. 2 (Differenz, ICC, RMSE), Tab. 1 (Mittel/SD)]
+  - SD der Test-Retest-Differenz (s, PHV0 (n=68)): ICC 0,961 [Tab. 2 (Differenz, ICC, RMSE), Tab. 1 (Mittel/SD)]
+  - SD der Test-Retest-Differenz (s, PHV1 (n=30)): ICC 0,993 [Tab. 2 (Differenz, ICC, RMSE), Tab. 1 (Mittel/SD)]
+  - SD der Test-Retest-Differenz (s, PHV2 (n=99)): ICC 0,887 [Tab. 2 (Differenz, ICC, RMSE), Tab. 1 (Mittel/SD)]
+  - Grund: Das Protokoll passt (0,5 m, Stand, Bestwert aus 3, eine Woche), die Quelle ist aber nicht belastbar genug. Kein Messfehler ist gedruckt; er müsste aus der SD der Differenz selbst gerechnet werden. Gerade für die 30-m-Gesamtgruppe widersprechen sich Tab. 1 (−0,27 s) und Tab. 2 (−0,01 s), und ICC mit SD ergibt einen um rund 30 % kleineren Fehler. Dazu unmögliche Spannweiten und ein Text, der andere Werte nennt als die Tabelle. Die Quelle erklärt nichts davon und ist nicht berichtigt. Ausserdem streuen die Reifegruppen um mehr als das Dreifache, ein gemeinsamer Wert gilt also für keine sicher.
+  - Auflagen: nur Einstrahl-Lichtschranken, nicht Handzeit oder Zeit-App · nur männliche Nachwuchsfussballer einer Akademie · keine Schwelle ableiten, solange Autoren oder Zeitschrift die Tabellen nicht berichtigt haben
+  - Fehler der Quelle: «%SEM» ist die mittlere Differenz in Prozent, kein Messfehler; MDC90 daraus unbrauchbar («close to 0» laut Text) · Text nennt %SEM 1,82–7,73, Tab. 2 druckt 0,04–1,25; Text nennt ICC 0,97–0,99 für alle Tests, Tab. 2 druckt je Reifegruppe bis 0,887 · ICC-Modell nicht genannt, Spalte «95% CI» ohne Intervall; angekündigte Formeln fehlen im Text · Bland-Altman-Diagramme und Grenzen erwähnt, aber nirgends gezeigt · Altersangabe uneinheitlich: 12–19 (Abstract), 11–18 (Diskussion), U13 im Mittel 11,25 J. (Tab. S1); Tab. S1 ergibt 199 statt 197 Spieler · Zeile «All»: Tab. 1 fällt von 4,74 auf 4,47 s (−0,27 s), Tab. 2 druckt −0,01 ± 0,12 s; Zahlendreher für 4,74 wahrscheinlich, aber nicht berichtigt · Tab. 1: SD mit den gedruckten Spannweiten unmöglich bei PHV0 (0,34 und 0,39 bei höchstens 0,28), PHV1 (0,25 und 0,24 bei höchstens 0,12 und 0,18) und PHV2 im Retest (0,21 bei höchstens 0,19) · Tab. 1 Retest-SD «All» 0,43 passt nicht zu den Gruppen (rechnerisch rund 0,46) · Diskussion schreibt dem 30-m-Sprint die ICC des 10-m-Sprints zu · Text: keine Heteroskedastizität, zugleich ein proportionaler Fehler (r = 0,227, p = 0,001)
+
+- **sprint_30m__manouras2023** — protokoll_abweichend, trägt ein Urteil: nein
+  - Quelle: Manouras N, Batatolis C, Ioakimidis P, Karatrantou K, Gerodimos V. The Reliability of Linear Speed with and without Ball Possession of Pubertal Soccer Players. J Funct Morphol Kinesiol 2023;8:147 · 10.3390/jfmk8040147 · CC BY 4.0 · Endfassung · gelesen: voll
+  - Aufbau: Fussballer U16 aus Akademien der Region Thessalien; n = 40; Alter 14,87 ± 1,23 Jahre; Abstand 72 h; Newtest-Lichtschranken 0 und 30 m, stehender Start 0,3 m hinter der Linie, Naturrasen, Fussballschuhe; Auswertung: bester von 2
+  - SEM (zwischen Tagen) (s, alle): ICC 0,995 · SEM 0,03 [Tab. 1]
+  - Grund: Anderes Protokoll: Start 0,3 statt 0,5 m vor der Schranke und bester von 2 statt von 3 Läufen. Dazu widersprechen die gedruckten Grenzen der Aussage «kein Unterschied», und der Fehler zwischen Tagen ist kleiner als der innerhalb einer Sitzung. Keine zweite Lesung.
+  - Auflagen: nur Lichtschranken · nur männliche Jugendliche
+  - Fehler der Quelle: Kein signifikanter Unterschied laut Text (p > 0,05), aber aus Bias 0,04 s und den Grenzen −0,045 bis 0,13 s folgt t ≈ 6 bei n = 40, also p < 0,001: Widerspruch, den die Quelle nicht erklärt · SEM zwischen Tagen (0,03 s) halb so gross wie innerhalb einer Sitzung (0,06 s, Tab. 2): auffällig günstig; Bestwert gegen Einzelversuch erklärt es nur zum Teil · SEM-Formel nicht gedruckt
 
 ### `sprint_40yd` — quelle_ungeprueft
 
@@ -663,7 +693,7 @@ Zählwert gültiger Versuche (0-3); kein Messfehler in der Literatur.
 
 ### `grip_strength` — nur_variante
 
-Kein tragender Wert. Mathews 2026 (CC BY, n = 85, TE 2,6 kg bzw. 5,4 %) passt in Haltung und Wertung zur Variante «sitzend, Maximum beider Hände», wurde aber digital statt hydraulisch gemessen. Für stehend mit 90°-Ellbogen gibt es keinen freien Wert.
+Kein tragender Wert. Am nächsten bleibt Mathews 2026 für die Variante «sitzend, Maximum beider Hände», gemessen mit einem anderen Gerätetyp. Neu ist Venegas-Carro 2022: sitzend mit gestrecktem Arm, passt weder zur App noch zu einer Variante. Für stehend mit 90°-Ellbogen gibt es keinen freien Wert.
 
 - **grip_strength__mathews2026** — nur_variante, trägt ein Urteil: nein
   - Quelle: Mathews LO, Jaekel HR, Ridgers ND, Catley MJ, Tomkinson GR. Test-retest reliability of handgrip muscle function among Australian rules football athletes. J Exerc Sci Fit 2026;24:200476 · 10.1016/j.jesf.2026.200476 · CC BY 4.0 · Endfassung · gelesen: voll
@@ -689,6 +719,15 @@ Kein tragender Wert. Mathews 2026 (CC BY, n = 85, TE 2,6 kg bzw. 5,4 %) passt in
   - SEM (kg, linke Hand): ICC 0,95 · SEM 2,5 · CV 5,22 % [Tab. 3]
   - Grund: Arm gestreckt an der Seite statt Ellbogen 90°; nur n = 8 (unter 15); systematischer Unterschied der rechten Hand zwischen den Sitzungen.
   - Auflagen: nur bei gestrecktem Arm; sehr kleines n
+
+- **grip_strength__venegascarro2022** — protokoll_abweichend, trägt ein Urteil: nein
+  - Quelle: Venegas-Carro M, Kramer A, Moreno-Villanueva M, Gruber M. Test-Retest Reliability and Sensitivity of Common Strength and Power Tests over a Period of 9 Weeks. Sports 2022;10:171 · 10.3390/sports10110171 · CC BY 4.0 · Endfassung · gelesen: voll
+  - Aufbau: gesunde Freizeitsportler; n = 17; Alter 24,2 ± 2,2 Jahre; Abstand 1 Woche (S1–S2); S2–S3 8 Wochen; Jamar Plus+ (digital), sitzend, Arm hängt gestreckt (180°), bevorzugte Hand; Auswertung: bester von 3 (Hv); daneben Mittel (Avg)
+  - SEm (S1–S2) (kg, bester Versuch): ICC 0,991 · SEM 1,1 · CV 2,2 % · MDC 3,1, 95 % (Faktor 1,96·√2) [Tab. 2, Tab. 4, Spalte S1–S2, Zeile Hv]
+  - SEm (S1–S2) (kg, Mittel aus 3): ICC 0,995 · SEM 0,8 · CV 2,2 % · MDC 2,2, 95 % (Faktor 1,96·√2) [Tab. 2, Tab. 4, Spalte S1–S2, Zeile Avg]
+  - Grund: Andere Haltung: sitzend mit gestrecktem Arm statt Ellbogen 90°. Das entspricht weder der App noch einer Variante. Werte, Lizenz und n = 17 wären in Ordnung, eine zweite Lesung fehlt.
+  - Auflagen: passt zu keiner Variante: Die Varianten mit gestrecktem Arm werden stehend gemessen (am nächsten grip_strength__stehend_dominant), die sitzende mit gebeugtem Ellbogen
+  - Fehler der Quelle: ICC-Modell unklar benannt: «two-way mixed» mit dem Kürzel (2,1), das zum zufälligen Modell gehört
 
 ### `pull_up_max_reps` — nur_variante
 
@@ -1014,7 +1053,7 @@ Zwei tragende Werte für V_IFT: Cheng 2025 (Männer, Fussball, TE 0,35 km/h, sch
   - Quelle: Jimenez-Iglesias et al. 2024, Age-Related Differences and Reliability of a Field-Based Fitness Test Battery in Young Trained Footballers, Life 14(11):1448 · 10.3390/life14111448 · CC BY 4.0 · Endfassung · gelesen: voll
   - Aufbau: Junge trainierte Fussballer (Gesamtstichprobe 197, 30-15 n = 162); n = 162; Alter 12–19 J. (Mittel 14,7 ± 2,2); Abstand 1 Woche, gleiche Uhrzeit; 30-15 IFT nach Buchheit 2008, Kunstrasen, Mannschaft gleichzeitig; Auswertung: V_IFT
   - V_IFT (km/h, alle): ICC 0,985 [Tab. 1 und 2]
-  - Grund: Kein Messfehler gedruckt: %SEM ist die mittlere Differenz, MDC90 daraus abgeleitet, CV die Streuung zwischen Personen; der Text nennt zudem andere Spannen als die Tabelle. Dazu Widerspruch zur Stichprobe (30-15 laut Text nicht in der U13, Tabelle führt aber 35 Werte der jüngsten Reifegruppe) und auffällig hohe Mittelwerte.
+  - Grund: Kein Messfehler gedruckt: %SEM ist die mittlere Differenz, MDC90 daraus abgeleitet, CV die Streuung zwischen Personen; der Text nennt zudem andere Spannen als die Tabelle. Dazu auffällig hohe Mittelwerte.
   - Auflagen: nur männliche Nachwuchsfussballer · TE ist eigene Rechnung; wegen Plausibilität nicht als Schwelle empfohlen
   - Fehler der Quelle: %SEM ist als mittlere Differenz/Mittel definiert, kein SEM; MDC90 daraus unbrauchbar · Mittlere V_IFT 19,5 km/h (auch PHV0 19,0) für diese Altersgruppe auffällig hoch
 

@@ -3,7 +3,7 @@
  "hinweis": "KI-Lesung mit Endurteil je Gruppe. Einträge, die ein Urteil tragen, sind zweimal unabhängig gelesen und am Original geprüft; bei den übrigen steht der Lesestand je Eintrag, manche sind nur einmal gelesen. Keine menschliche Fachprüfung, nichts freigegeben. Zahlen nur aus frei lizenzierten Quellen. Nur Forschung, kein Einbau.",
  "status_bedeutung": {
   "passt": "Heutiges App-Protokoll und Auswertung stimmen mit der Quelle überein",
-  "passt_mit_auflage": "Passt nur unter den genannten Bedingungen",
+  "passt_mit_auflage": "Protokoll passt unter den genannten Bedingungen; ob der Wert ein Urteil trägt, steht je Eintrag",
   "nur_variante": "Passt nur zu einer zusätzlichen Variante aus welle2",
   "protokoll_abweichend": "Messfehler vorhanden, Protokoll oder Auswertung anders",
   "nur_verweis": "Lizenz erlaubt keine Übernahme der Zahlen",
@@ -15,8 +15,8 @@
  "zaehlung": {
   "tests": 160,
   "status": {
-   "passt_mit_auflage": 15,
-   "protokoll_abweichend": 31,
+   "passt_mit_auflage": 17,
+   "protokoll_abweichend": 29,
    "quelle_ungeprueft": 14,
    "keine_quelle": 77,
    "nur_variante": 10,
@@ -25,7 +25,7 @@
   "pruefstufe": {
    "endurteil": 160
   },
-  "eintraege": 137,
+  "eintraege": 141,
   "tragen_urteil": 9,
   "tests_mit_tragendem_wert": 7
  },
@@ -2713,8 +2713,8 @@
    "slug": "sprint_10m",
    "gruppe": "M03",
    "pruefstufe": "endurteil",
-   "status": "protokoll_abweichend",
-   "kurzbefund": "Kein freier Wert passt: Franklin 2024 (Start 0,3 m, Wertung unbekannt, SEM zu klein), Fristrup 2024 (Zeitstart beim Abheben des Fusses). Darrall-Jones 2016 passt im Protokoll, ist aber nicht frei. Kein Wert für Handzeit oder Zeit-App; alle Einträge gelten nur für Lichtschranken.",
+   "status": "passt_mit_auflage",
+   "kurzbefund": "Kein tragender Wert. Jimenez-Iglesias 2024 passt im Protokoll (0,5 m, Lichtschranke, Bestwert aus 3, eine Woche, männlicher Nachwuchs), druckt aber keinen Messfehler und enthält unerklärte Widersprüche. Franklin 2024 und Fristrup 2024 weichen im Start ab, Darrall-Jones 2016 ist nicht frei. Für Handzeit und Zeit-App gibt es nichts.",
    "gesucht": "",
    "eintraege": [
     {
@@ -2946,6 +2946,171 @@
       "abstand": "3 Tage Ruhe dazwischen"
      },
      "pruefnotiz": "Protokoll am Autorenmanuskript bestätigt: 0,5 m, bester Lauf, TE zwischen Tagen. Einzige Quelle mit genau gleichem Start; Nutzung nur nach Rechteklärung."
+    },
+    {
+     "id": "sprint_10m__jimenezIglesias2024",
+     "status": "passt_mit_auflage",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Jimenez-Iglesias J, Gonzalo-Skok O, Landi-Fernández M, Perez-Bey A, Castro-Piñero J et al. Age-Related Differences and Reliability of a Field-Based Fitness Test Battery in Young Trained Footballers: The Role of Biological Age. Life 2024;14(11):1448",
+      "doi": "10.3390/life14111448",
+      "version": "Endfassung",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Volltext-Lizenzsatz und Lizenzabfrage Crossref/OpenAlex (Crossref/OpenAlex/Europe PMC)",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "kein Hinweis"
+     },
+     "design": {
+      "population": "Nachwuchsfussballer eines Profiklubs (U13–U19), mitten in der Saison, nach PHV geteilt",
+      "n": 197,
+      "geschlecht": "m",
+      "alter": "14,74 ± 2,2 Jahre (PHV0 n=68, PHV1 n=30, PHV2 n=99)",
+      "niveau": "Akademie, mindestens 4 Jahre Fussball",
+      "sitzungen": 2,
+      "abstand": "1 Woche",
+      "eingewoehnung": "Gewöhnungseinheit 2 Wochen vorher (niedrige bis mittlere Intensität)",
+      "verfahren": "Witty-Einstrahl-Lichtschranken (Start, 10 m, 30 m; Höhe 0,75 m), Start aus dem Stand 0,5 m hinter der ersten Schranke, Kunstrasen, Fussballschuhe; 3 Versuche, Pause laut 2.3 «3 min zwischen Sätzen, 5 min zwischen Versuchen»",
+      "auswertung": "bester",
+      "fundstelle": "Methods 2.2, 2.3, 2.3.3, 2.4; Tab. 1, Tab. 2; Tab. S1"
+     },
+     "werte": [
+      {
+       "kennzahl": "SD der Test-Retest-Differenz",
+       "einheit": "s",
+       "gruppe": "alle (n=197)",
+       "mittel_1": 1.97,
+       "sd_1": 0.15,
+       "mittel_2": 1.96,
+       "sd_2": 0.16,
+       "icc": 0.979,
+       "icc_ki": "",
+       "icc_typ": "nicht angegeben",
+       "sem": null,
+       "te": null,
+       "cv_prozent": null,
+       "mdc": null,
+       "mdc_niveau": "",
+       "swc": null,
+       "loa": "",
+       "ki95_fehler": "",
+       "sd_differenz": 0.04,
+       "rmse": 0.046,
+       "mittlere_differenz": -0.01,
+       "definition": "Gedruckt: Differenz Retest−Test als Mittel ± SD, dazu SSE und RMSE derselben Differenzen. Kein SEM und kein TE gedruckt: «%SEM» ist laut Methods die mittlere Differenz in Prozent des ersten Mittels, MDC90 ist daraus gerechnet, «% CV» entspricht der Streuung zwischen den Spielern.",
+       "fundstelle": "Tab. 2 (Differenz, ICC, RMSE), Tab. 1 (Mittel/SD)"
+      },
+      {
+       "kennzahl": "SD der Test-Retest-Differenz",
+       "einheit": "s",
+       "gruppe": "PHV0 (n=68)",
+       "mittel_1": 2.14,
+       "sd_1": 0.12,
+       "mittel_2": 2.12,
+       "sd_2": 0.13,
+       "icc": 0.944,
+       "icc_ki": "",
+       "icc_typ": "nicht angegeben",
+       "sem": null,
+       "te": null,
+       "cv_prozent": null,
+       "mdc": null,
+       "mdc_niveau": "",
+       "swc": null,
+       "loa": "",
+       "ki95_fehler": "",
+       "sd_differenz": 0.06,
+       "rmse": 0.057,
+       "mittlere_differenz": -0.01,
+       "definition": "Gedruckt: Differenz Retest−Test als Mittel ± SD, dazu SSE und RMSE derselben Differenzen. Kein SEM und kein TE gedruckt: «%SEM» ist laut Methods die mittlere Differenz in Prozent des ersten Mittels, MDC90 ist daraus gerechnet, «% CV» entspricht der Streuung zwischen den Spielern.",
+       "fundstelle": "Tab. 2 (Differenz, ICC, RMSE), Tab. 1 (Mittel/SD)"
+      },
+      {
+       "kennzahl": "SD der Test-Retest-Differenz",
+       "einheit": "s",
+       "gruppe": "PHV1 (n=30)",
+       "mittel_1": 1.95,
+       "sd_1": 0.09,
+       "mittel_2": 1.94,
+       "sd_2": 0.92,
+       "icc": 0.973,
+       "icc_ki": "",
+       "icc_typ": "nicht angegeben",
+       "sem": null,
+       "te": null,
+       "cv_prozent": null,
+       "mdc": null,
+       "mdc_niveau": "",
+       "swc": null,
+       "loa": "",
+       "ki95_fehler": "",
+       "sd_differenz": 0.03,
+       "rmse": 0.03,
+       "mittlere_differenz": -0.01,
+       "definition": "Gedruckt: Differenz Retest−Test als Mittel ± SD, dazu SSE und RMSE derselben Differenzen. Kein SEM und kein TE gedruckt: «%SEM» ist laut Methods die mittlere Differenz in Prozent des ersten Mittels, MDC90 ist daraus gerechnet, «% CV» entspricht der Streuung zwischen den Spielern.",
+       "fundstelle": "Tab. 2 (Differenz, ICC, RMSE), Tab. 1 (Mittel/SD)"
+      },
+      {
+       "kennzahl": "SD der Test-Retest-Differenz",
+       "einheit": "s",
+       "gruppe": "PHV2 (n=99)",
+       "mittel_1": 1.87,
+       "sd_1": 0.08,
+       "mittel_2": 1.86,
+       "sd_2": 0.09,
+       "icc": 0.942,
+       "icc_ki": "",
+       "icc_typ": "nicht angegeben",
+       "sem": null,
+       "te": null,
+       "cv_prozent": null,
+       "mdc": null,
+       "mdc_niveau": "",
+       "swc": null,
+       "loa": "",
+       "ki95_fehler": "",
+       "sd_differenz": 0.04,
+       "rmse": 0.041,
+       "mittlere_differenz": -0.01,
+       "definition": "Gedruckt: Differenz Retest−Test als Mittel ± SD, dazu SSE und RMSE derselben Differenzen. Kein SEM und kein TE gedruckt: «%SEM» ist laut Methods die mittlere Differenz in Prozent des ersten Mittels, MDC90 ist daraus gerechnet, «% CV» entspricht der Streuung zwischen den Spielern.",
+       "fundstelle": "Tab. 2 (Differenz, ICC, RMSE), Tab. 1 (Mittel/SD)"
+      }
+     ],
+     "nachrechnung": "Eigene Rechnung, kein Quellenwert. SDdiff aus SSE und mittlerer Differenz: alle 0,044, PHV0 0,055, PHV1 0,029, PHV2 0,038 s; passt zum Druck (0,04 / 0,06 / 0,03 / 0,04). TE = SDdiff/√2: 0,031 / 0,039 / 0,020 / 0,027 s; aus der gerundeten 0,04 nur 0,028 s. SD·√(1−ICC) = 0,022 s passt nicht zum TE; erst wenn man die ICC 0,979 als ICC des Mittels zweier Sitzungen liest (einzeln rund 0,959), ergeben sich 0,031 s. Die Quelle sagt das nicht. SSE der Gruppen 0,218 + 0,028 + 0,163 = 0,409: stimmt. Eine gemeinsame Schwelle (1,96·0,044 = 0,086 s) gäbe bei PHV0 rund 12 % statt 5 % Fehlalarme.",
+     "quellenfehler": [
+      "«%SEM» ist die mittlere Differenz in Prozent, kein Messfehler; MDC90 daraus unbrauchbar («close to 0» laut Text)",
+      "Text nennt %SEM 1,82–7,73, Tab. 2 druckt 0,04–1,25; Text nennt ICC 0,97–0,99 für alle Tests, Tab. 2 druckt je Reifegruppe bis 0,887",
+      "ICC-Modell nicht genannt, Spalte «95% CI» ohne Intervall; angekündigte Formeln fehlen im Text",
+      "Bland-Altman-Diagramme und Grenzen erwähnt, aber nirgends gezeigt",
+      "Altersangabe uneinheitlich: 12–19 (Abstract), 11–18 (Diskussion), U13 im Mittel 11,25 J. (Tab. S1); Tab. S1 ergibt 199 statt 197 Spieler",
+      "Zeile «All»: %SEM 0,467 entspricht einer Differenz von 0,009 s; dazu passen weder p < 0,001 (rechnerisch p ≈ 0,004) noch Cohens d 0,088 noch die Reifegruppen (gewichtet 0,014 s)",
+      "Tab. 1, PHV1 Retest: SD 0,92 s (die übrigen Angaben sprechen für 0,09)",
+      "Tab. 1, PHV0: SD 0,12 und 0,13 s sind mit den gedruckten Spannweiten 2,1–2,36 und 2,1–2,4 s unmöglich (höchstens 0,09 und 0,07)",
+      "Diskussion nennt für PHV1 0,02 s Unterschied, Tab. 2 druckt 0,01 s"
+     ],
+     "systematischer_unterschied": "Ja, sehr klein: −0,01 s, p < 0,001 (Tab. 2); nach Ansicht der Autoren kein Lerneffekt.",
+     "abweichung_app": [
+      "Wippen beim Start nicht geregelt",
+      "Kunstrasen und Schuhwerk schreibt die App nicht vor"
+     ],
+     "auflagen": [
+      "nur Einstrahl-Lichtschranken, nicht Handzeit oder Zeit-App",
+      "nur männliche Nachwuchsfussballer einer Akademie",
+      "keine Schwelle ableiten, solange Autoren oder Zeitschrift die Tabellen nicht berichtigt haben"
+     ],
+     "lesestand": "zwei",
+     "traegt_urteil": false,
+     "app_wert": null,
+     "grund": "Das Protokoll passt (0,5 m, Stand, Bestwert aus 3, eine Woche), die Quelle ist aber nicht belastbar genug. Kein Messfehler ist gedruckt; er müsste aus der SD der Differenz selbst gerechnet werden. In derselben Zeile widersprechen sich %SEM, p-Wert und Cohens d, und ICC mit SD ergibt einen um rund 30 % kleineren Fehler. Dazu unmögliche Spannweiten und ein Text, der andere Werte nennt als die Tabelle. Die Quelle erklärt nichts davon und ist nicht berichtigt. Der Gesamtwert passt ausserdem zu keiner Reifegruppe genau.",
+     "geltung": {
+      "geschlecht": "m",
+      "alter": "Mittel 14,7 ± 2,2 J. (U13 bis U19); Reifegruppen nach PHV: PHV0 unter −1, PHV1 −1 bis +1, PHV2 über +1 (Mirwald)",
+      "niveau": "Nachwuchsakademie eines Profiklubs",
+      "verfahren": "Einstrahl-Lichtschranken 0,75 m hoch, Start aus dem Stand 0,5 m hinter der ersten Schranke, Kunstrasen",
+      "auswertung": "bester von 3",
+      "eingewoehnung": "ja, zwei Wochen vorher, niedrige bis mittlere Intensität",
+      "abstand": "1 Woche, gleiche Tageszeit"
+     },
+     "pruefnotiz": "Beide Lesungen stimmen in Mittel, SD, ICC, SD der Differenz und RMSE aller vier Gruppen überein; am Volltext nachgeprüft. Zur Pause hat die Zweitlesung recht: Sie steht in 2.3. Die Bestätigung der SD der Differenz aus SSE, RMSE und p-Wert ist echt nachgerechnet, aber nicht unabhängig: Alle vier stammen aus denselben Differenzen und zeigen nur, dass die Zahl richtig gedruckt ist, nicht, dass die Rohdaten stimmen. Von anderer Seite kommt nur der Abgleich mit ICC und SD aus Tab. 1, und der gelingt nur mit einer Annahme zum ICC-Modell. Die Tabellenfehler treffen die SD der Differenz rechnerisch nicht; sie wäre also vermutlich richtig, aber eine Vermutung genügt nicht für eine Schwelle. Reifegruppe: Das Profil kennt vor, um und nach dem Wachstumsschub als freiwillige Angabe. Damit wären die Gruppenwerte zuzuordnen, sofern dieselben Grenzen gelten; ohne Angabe gälte keine Gruppe, aus dem Alter ist sie nicht abzuleiten. Gleich entschieden wie beim 30-15 in M08: gleiche Tabellen, gleiche Mängel. Unterschied: Beim Sprint gab es eine Eingewöhnung, und die Protokollpassung ist gut; sauber berichtigte Zahlen könnten hier tragen."
     }
    ],
    "weitere_quellen": [
@@ -3331,8 +3496,8 @@
    "slug": "sprint_30m",
    "gruppe": "M03",
    "pruefstufe": "endurteil",
-   "status": "protokoll_abweichend",
-   "kurzbefund": "Frei nur 0,3-m-Start bei Jugendathletinnen; Darrall-Jones (0,5 m, Rugby-Nachwuchs) nur als Verweis. Kein Wert für Handzeit oder Zeit-App; alle Einträge gelten nur für Lichtschranken.",
+   "status": "passt_mit_auflage",
+   "kurzbefund": "Kein tragender Wert. Jimenez-Iglesias 2024 passt im Protokoll, aber die Tabellen widersprechen sich gerade beim 30-m-Gesamtwert, und die Reifegruppen streuen sehr verschieden. Manouras 2023 und Franklin 2024 starten mit 0,3 m Abstand, Darrall-Jones 2016 ist nicht frei. Für Handzeit und Zeit-App gibt es nichts.",
    "gesucht": "",
    "eintraege": [
     {
@@ -3486,6 +3651,253 @@
       "abstand": "3 Tage Ruhe dazwischen"
      },
      "pruefnotiz": "Protokoll am Autorenmanuskript bestätigt: 0,5 m, bester Lauf, TE zwischen Tagen. Einzige Quelle mit genau gleichem Start; Nutzung nur nach Rechteklärung."
+    },
+    {
+     "id": "sprint_30m__jimenezIglesias2024",
+     "status": "passt_mit_auflage",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Jimenez-Iglesias J, Gonzalo-Skok O, Landi-Fernández M, Perez-Bey A, Castro-Piñero J et al. Age-Related Differences and Reliability of a Field-Based Fitness Test Battery in Young Trained Footballers: The Role of Biological Age. Life 2024;14(11):1448",
+      "doi": "10.3390/life14111448",
+      "version": "Endfassung",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Volltext-Lizenzsatz und Lizenzabfrage Crossref/OpenAlex (Crossref/OpenAlex/Europe PMC)",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "kein Hinweis"
+     },
+     "design": {
+      "population": "Nachwuchsfussballer eines Profiklubs (U13–U19), mitten in der Saison, nach PHV geteilt",
+      "n": 197,
+      "geschlecht": "m",
+      "alter": "14,74 ± 2,2 Jahre (PHV0 n=68, PHV1 n=30, PHV2 n=99)",
+      "niveau": "Akademie, mindestens 4 Jahre Fussball",
+      "sitzungen": 2,
+      "abstand": "1 Woche",
+      "eingewoehnung": "Gewöhnungseinheit 2 Wochen vorher (niedrige bis mittlere Intensität)",
+      "verfahren": "Witty-Einstrahl-Lichtschranken (Start, 10 m, 30 m; Höhe 0,75 m), Start aus dem Stand 0,5 m hinter der ersten Schranke, Kunstrasen, Fussballschuhe; 3 Versuche, Pause laut 2.3 «3 min zwischen Sätzen, 5 min zwischen Versuchen»",
+      "auswertung": "bester",
+      "fundstelle": "Methods 2.2, 2.3, 2.3.3, 2.4; Tab. 1, Tab. 2; Tab. S1"
+     },
+     "werte": [
+      {
+       "kennzahl": "SD der Test-Retest-Differenz",
+       "einheit": "s",
+       "gruppe": "alle (n=197)",
+       "mittel_1": 4.74,
+       "sd_1": 0.43,
+       "mittel_2": 4.47,
+       "sd_2": 0.43,
+       "icc": 0.981,
+       "icc_ki": "",
+       "icc_typ": "nicht angegeben",
+       "sem": null,
+       "te": null,
+       "cv_prozent": null,
+       "mdc": null,
+       "mdc_niveau": "",
+       "swc": null,
+       "loa": "",
+       "ki95_fehler": "",
+       "sd_differenz": 0.12,
+       "rmse": 0.123,
+       "mittlere_differenz": -0.01,
+       "definition": "Gedruckt: Differenz Retest−Test als Mittel ± SD, dazu SSE und RMSE derselben Differenzen. Kein SEM und kein TE gedruckt: «%SEM» ist laut Methods die mittlere Differenz in Prozent des ersten Mittels, MDC90 ist daraus gerechnet, «% CV» entspricht der Streuung zwischen den Spielern.",
+       "fundstelle": "Tab. 2 (Differenz, ICC, RMSE), Tab. 1 (Mittel/SD)"
+      },
+      {
+       "kennzahl": "SD der Test-Retest-Differenz",
+       "einheit": "s",
+       "gruppe": "PHV0 (n=68)",
+       "mittel_1": 5.22,
+       "sd_1": 0.34,
+       "mittel_2": 5.23,
+       "sd_2": 0.39,
+       "icc": 0.961,
+       "icc_ki": "",
+       "icc_typ": "nicht angegeben",
+       "sem": null,
+       "te": null,
+       "cv_prozent": null,
+       "mdc": null,
+       "mdc_niveau": "",
+       "swc": null,
+       "loa": "",
+       "ki95_fehler": "",
+       "sd_differenz": 0.14,
+       "rmse": 0.142,
+       "mittlere_differenz": 0.01,
+       "definition": "Gedruckt: Differenz Retest−Test als Mittel ± SD, dazu SSE und RMSE derselben Differenzen. Kein SEM und kein TE gedruckt: «%SEM» ist laut Methods die mittlere Differenz in Prozent des ersten Mittels, MDC90 ist daraus gerechnet, «% CV» entspricht der Streuung zwischen den Spielern.",
+       "fundstelle": "Tab. 2 (Differenz, ICC, RMSE), Tab. 1 (Mittel/SD)"
+      },
+      {
+       "kennzahl": "SD der Test-Retest-Differenz",
+       "einheit": "s",
+       "gruppe": "PHV1 (n=30)",
+       "mittel_1": 4.62,
+       "sd_1": 0.25,
+       "mittel_2": 4.61,
+       "sd_2": 0.24,
+       "icc": 0.993,
+       "icc_ki": "",
+       "icc_typ": "nicht angegeben",
+       "sem": null,
+       "te": null,
+       "cv_prozent": null,
+       "mdc": null,
+       "mdc_niveau": "",
+       "swc": null,
+       "loa": "",
+       "ki95_fehler": "",
+       "sd_differenz": 0.04,
+       "rmse": 0.039,
+       "mittlere_differenz": 0.0,
+       "definition": "Gedruckt: Differenz Retest−Test als Mittel ± SD, dazu SSE und RMSE derselben Differenzen. Kein SEM und kein TE gedruckt: «%SEM» ist laut Methods die mittlere Differenz in Prozent des ersten Mittels, MDC90 ist daraus gerechnet, «% CV» entspricht der Streuung zwischen den Spielern.",
+       "fundstelle": "Tab. 2 (Differenz, ICC, RMSE), Tab. 1 (Mittel/SD)"
+      },
+      {
+       "kennzahl": "SD der Test-Retest-Differenz",
+       "einheit": "s",
+       "gruppe": "PHV2 (n=99)",
+       "mittel_1": 4.46,
+       "sd_1": 0.17,
+       "mittel_2": 4.44,
+       "sd_2": 0.21,
+       "icc": 0.887,
+       "icc_ki": "",
+       "icc_typ": "nicht angegeben",
+       "sem": null,
+       "te": null,
+       "cv_prozent": null,
+       "mdc": null,
+       "mdc_niveau": "",
+       "swc": null,
+       "loa": "",
+       "ki95_fehler": "",
+       "sd_differenz": 0.12,
+       "rmse": 0.125,
+       "mittlere_differenz": -0.01,
+       "definition": "Gedruckt: Differenz Retest−Test als Mittel ± SD, dazu SSE und RMSE derselben Differenzen. Kein SEM und kein TE gedruckt: «%SEM» ist laut Methods die mittlere Differenz in Prozent des ersten Mittels, MDC90 ist daraus gerechnet, «% CV» entspricht der Streuung zwischen den Spielern.",
+       "fundstelle": "Tab. 2 (Differenz, ICC, RMSE), Tab. 1 (Mittel/SD)"
+      }
+     ],
+     "nachrechnung": "Eigene Rechnung, kein Quellenwert. SDdiff aus SSE und mittlerer Differenz: alle 0,123, PHV0 0,143, PHV1 0,040, PHV2 0,125 s; passt zum Druck (0,12 / 0,14 / 0,04 / 0,12). TE = SDdiff/√2: 0,087 / 0,101 / 0,028 / 0,088 s. SD·√(1−ICC) = 0,059 s passt nicht zum TE; mit der ICC 0,981 als ICC des Mittels zweier Sitzungen (einzeln rund 0,963) ergeben sich 0,083 s. Die Quelle sagt das nicht. SSE der Gruppen 2,966 gegen 2,965: stimmt; −0,27 s aus Tab. 1 wäre damit unvereinbar (SSE mindestens 14). Eine gemeinsame Schwelle (1,96·0,123 = 0,24 s) gäbe bei PHV0 rund 9 % Fehlalarme und bei PHV1 praktisch nie ein Urteil.",
+     "quellenfehler": [
+      "«%SEM» ist die mittlere Differenz in Prozent, kein Messfehler; MDC90 daraus unbrauchbar («close to 0» laut Text)",
+      "Text nennt %SEM 1,82–7,73, Tab. 2 druckt 0,04–1,25; Text nennt ICC 0,97–0,99 für alle Tests, Tab. 2 druckt je Reifegruppe bis 0,887",
+      "ICC-Modell nicht genannt, Spalte «95% CI» ohne Intervall; angekündigte Formeln fehlen im Text",
+      "Bland-Altman-Diagramme und Grenzen erwähnt, aber nirgends gezeigt",
+      "Altersangabe uneinheitlich: 12–19 (Abstract), 11–18 (Diskussion), U13 im Mittel 11,25 J. (Tab. S1); Tab. S1 ergibt 199 statt 197 Spieler",
+      "Zeile «All»: Tab. 1 fällt von 4,74 auf 4,47 s (−0,27 s), Tab. 2 druckt −0,01 ± 0,12 s; Zahlendreher für 4,74 wahrscheinlich, aber nicht berichtigt",
+      "Tab. 1: SD mit den gedruckten Spannweiten unmöglich bei PHV0 (0,34 und 0,39 bei höchstens 0,28), PHV1 (0,25 und 0,24 bei höchstens 0,12 und 0,18) und PHV2 im Retest (0,21 bei höchstens 0,19)",
+      "Tab. 1 Retest-SD «All» 0,43 passt nicht zu den Gruppen (rechnerisch rund 0,46)",
+      "Diskussion schreibt dem 30-m-Sprint die ICC des 10-m-Sprints zu",
+      "Text: keine Heteroskedastizität, zugleich ein proportionaler Fehler (r = 0,227, p = 0,001)"
+     ],
+     "systematischer_unterschied": "Nein laut Tab. 2: −0,01 s, p = 0,521. Tab. 1 widerspricht mit −0,27 s, wohl ein Druckfehler.",
+     "abweichung_app": [
+      "Wippen beim Start nicht geregelt",
+      "Kunstrasen und Schuhwerk schreibt die App nicht vor"
+     ],
+     "auflagen": [
+      "nur Einstrahl-Lichtschranken, nicht Handzeit oder Zeit-App",
+      "nur männliche Nachwuchsfussballer einer Akademie",
+      "keine Schwelle ableiten, solange Autoren oder Zeitschrift die Tabellen nicht berichtigt haben"
+     ],
+     "lesestand": "zwei",
+     "traegt_urteil": false,
+     "app_wert": null,
+     "grund": "Das Protokoll passt (0,5 m, Stand, Bestwert aus 3, eine Woche), die Quelle ist aber nicht belastbar genug. Kein Messfehler ist gedruckt; er müsste aus der SD der Differenz selbst gerechnet werden. Gerade für die 30-m-Gesamtgruppe widersprechen sich Tab. 1 (−0,27 s) und Tab. 2 (−0,01 s), und ICC mit SD ergibt einen um rund 30 % kleineren Fehler. Dazu unmögliche Spannweiten und ein Text, der andere Werte nennt als die Tabelle. Die Quelle erklärt nichts davon und ist nicht berichtigt. Ausserdem streuen die Reifegruppen um mehr als das Dreifache, ein gemeinsamer Wert gilt also für keine sicher.",
+     "geltung": {
+      "geschlecht": "m",
+      "alter": "Mittel 14,7 ± 2,2 J. (U13 bis U19); Reifegruppen nach PHV: PHV0 unter −1, PHV1 −1 bis +1, PHV2 über +1 (Mirwald)",
+      "niveau": "Nachwuchsakademie eines Profiklubs",
+      "verfahren": "Einstrahl-Lichtschranken 0,75 m hoch, Start aus dem Stand 0,5 m hinter der ersten Schranke, Kunstrasen",
+      "auswertung": "bester von 3",
+      "eingewoehnung": "ja, zwei Wochen vorher, niedrige bis mittlere Intensität",
+      "abstand": "1 Woche, gleiche Tageszeit"
+     },
+     "pruefnotiz": "Beide Lesungen stimmen in Mittel, SD, ICC, SD der Differenz und RMSE aller vier Gruppen überein; am Volltext nachgeprüft. Zur Pause hat die Zweitlesung recht: Sie steht in 2.3. Die Bestätigung der SD der Differenz aus SSE, RMSE und p-Wert ist echt nachgerechnet, aber nicht unabhängig: Alle vier stammen aus denselben Differenzen und zeigen nur, dass die Zahl richtig gedruckt ist, nicht, dass die Rohdaten stimmen. Von anderer Seite kommt nur der Abgleich mit ICC und SD aus Tab. 1, und der gelingt nur mit einer Annahme zum ICC-Modell. Die Tabellenfehler treffen die SD der Differenz rechnerisch nicht; sie wäre also vermutlich richtig, aber eine Vermutung genügt nicht für eine Schwelle. Reifegruppe: Das Profil kennt vor, um und nach dem Wachstumsschub als freiwillige Angabe. Damit wären die Gruppenwerte zuzuordnen, sofern dieselben Grenzen gelten; ohne Angabe gälte keine Gruppe, aus dem Alter ist sie nicht abzuleiten. Gleich entschieden wie beim 30-15 in M08: gleiche Tabellen, gleiche Mängel. Unterschied: Beim Sprint gab es eine Eingewöhnung, und die Protokollpassung ist gut; sauber berichtigte Zahlen könnten hier tragen."
+    },
+    {
+     "id": "sprint_30m__manouras2023",
+     "status": "protokoll_abweichend",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Manouras N, Batatolis C, Ioakimidis P, Karatrantou K, Gerodimos V. The Reliability of Linear Speed with and without Ball Possession of Pubertal Soccer Players. J Funct Morphol Kinesiol 2023;8:147",
+      "doi": "10.3390/jfmk8040147",
+      "version": "Endfassung",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Volltext-Lizenzsatz und Lizenzabfrage Crossref/OpenAlex (Crossref/OpenAlex/Europe PMC)",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "kein Hinweis"
+     },
+     "design": {
+      "population": "Fussballer U16 aus Akademien der Region Thessalien",
+      "n": 40,
+      "geschlecht": "m",
+      "alter": "14,87 ± 1,23 Jahre",
+      "niveau": "nationale Meisterschaft U16",
+      "sitzungen": 2,
+      "abstand": "72 h",
+      "eingewoehnung": "ja, am ersten Tag (Ablauf geübt)",
+      "verfahren": "Newtest-Lichtschranken 0 und 30 m, stehender Start 0,3 m hinter der Linie, Naturrasen, Fussballschuhe",
+      "auswertung": "bester von 2",
+      "fundstelle": "Methods 2.2–2.4; Tab. 1"
+     },
+     "werte": [
+      {
+       "kennzahl": "SEM (zwischen Tagen)",
+       "einheit": "s",
+       "gruppe": "alle",
+       "mittel_1": 4.85,
+       "sd_1": 0.43,
+       "mittel_2": 4.89,
+       "sd_2": 0.42,
+       "icc": 0.995,
+       "icc_ki": "0,960–0,998",
+       "icc_typ": "zweifach zufällig, absolute Übereinstimmung, Einzelmessung",
+       "sem": 0.03,
+       "te": null,
+       "cv_prozent": null,
+       "mdc": null,
+       "mdc_niveau": "",
+       "swc": null,
+       "loa": "−0,045 bis 0,13 s",
+       "ki95_fehler": "",
+       "definition": "SEM in s; SEM% = SEM/Mittel beider Tage ×100 = 0,62; SEM-Formel nicht gedruckt",
+       "fundstelle": "Tab. 1"
+      }
+     ],
+     "nachrechnung": "SD·√(1−ICC) = 0,425·√0,005 ≈ 0,030 s: passt. Aus den Grenzen: SDdiff = (0,13 + 0,045)/3,92 ≈ 0,045 s, TE ≈ 0,032 s: passt. Aber t = 0,0425/(0,045/√40) ≈ 6. Wäre p > 0,05 richtig, müsste SDdiff mindestens rund 0,13 s betragen.",
+     "quellenfehler": [
+      "Kein signifikanter Unterschied laut Text (p > 0,05), aber aus Bias 0,04 s und den Grenzen −0,045 bis 0,13 s folgt t ≈ 6 bei n = 40, also p < 0,001: Widerspruch, den die Quelle nicht erklärt",
+      "SEM zwischen Tagen (0,03 s) halb so gross wie innerhalb einer Sitzung (0,06 s, Tab. 2): auffällig günstig; Bestwert gegen Einzelversuch erklärt es nur zum Teil",
+      "SEM-Formel nicht gedruckt"
+     ],
+     "systematischer_unterschied": "Unklar: Text verneint ihn, die gedruckten Grenzen zeigen den Retest um 0,04 s langsamer und deutlich von null verschieden.",
+     "abweichung_app": [
+      "Startabstand 0,3 m statt 0,5 m",
+      "bester von 2 statt von 3 Versuchen",
+      "Naturrasen (die App legt den Untergrund nicht fest)"
+     ],
+     "auflagen": [
+      "nur Lichtschranken",
+      "nur männliche Jugendliche"
+     ],
+     "lesestand": "eine",
+     "traegt_urteil": false,
+     "app_wert": null,
+     "grund": "Anderes Protokoll: Start 0,3 statt 0,5 m vor der Schranke und bester von 2 statt von 3 Läufen. Dazu widersprechen die gedruckten Grenzen der Aussage «kein Unterschied», und der Fehler zwischen Tagen ist kleiner als der innerhalb einer Sitzung. Keine zweite Lesung.",
+     "geltung": {
+      "geschlecht": "m",
+      "alter": "14,87 ± 1,23 J.",
+      "niveau": "U16, nationale Meisterschaft",
+      "verfahren": "Lichtschranken 0 und 30 m, Start aus dem Stand 0,3 m davor, Naturrasen",
+      "auswertung": "bester von 2",
+      "eingewoehnung": "ja, eigener Tag",
+      "abstand": "72 h"
+     },
+     "pruefnotiz": "Zahlen am Volltext geprüft (Tab. 1, 2.2–2.4): richtig übernommen. Den Widerspruch zwischen p-Wert und Grenzen hatte die Erstlesung nicht genannt. Wie Franklin 2024 (ebenfalls 0,3 m) als abweichend eingestuft."
     }
    ],
    "weitere_quellen": [
@@ -5774,7 +6186,7 @@
    "gruppe": "M06",
    "pruefstufe": "endurteil",
    "status": "nur_variante",
-   "kurzbefund": "Kein tragender Wert. Mathews 2026 (CC BY, n = 85, TE 2,6 kg bzw. 5,4 %) passt in Haltung und Wertung zur Variante «sitzend, Maximum beider Hände», wurde aber digital statt hydraulisch gemessen. Für stehend mit 90°-Ellbogen gibt es keinen freien Wert.",
+   "kurzbefund": "Kein tragender Wert. Am nächsten bleibt Mathews 2026 für die Variante «sitzend, Maximum beider Hände», gemessen mit einem anderen Gerätetyp. Neu ist Venegas-Carro 2022: sitzend mit gestrecktem Arm, passt weder zur App noch zu einer Variante. Für stehend mit 90°-Ellbogen gibt es keinen freien Wert.",
    "gesucht": "",
    "eintraege": [
     {
@@ -6074,6 +6486,106 @@
       "abstand": "7 Tage"
      },
      "pruefnotiz": "Werte in der angegebenen Tabelle am Original nachgesehen und bestätigt."
+    },
+    {
+     "id": "grip_strength__venegascarro2022",
+     "status": "protokoll_abweichend",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Venegas-Carro M, Kramer A, Moreno-Villanueva M, Gruber M. Test-Retest Reliability and Sensitivity of Common Strength and Power Tests over a Period of 9 Weeks. Sports 2022;10:171",
+      "doi": "10.3390/sports10110171",
+      "version": "Endfassung",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Volltext-Lizenzsatz und Lizenzabfrage Crossref/OpenAlex (Crossref/OpenAlex/Europe PMC)",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "kein Hinweis"
+     },
+     "design": {
+      "population": "gesunde Freizeitsportler",
+      "n": 17,
+      "geschlecht": "gemischt (7 Frauen, 10 Männer)",
+      "alter": "24,2 ± 2,2 Jahre",
+      "niveau": "freizeitaktiv",
+      "sitzungen": 3,
+      "abstand": "1 Woche (S1–S2); S2–S3 8 Wochen",
+      "eingewoehnung": "Wahl der Griffstufe, sonst keine eigene Einheit",
+      "verfahren": "Jamar Plus+ (digital), sitzend, Arm hängt gestreckt (180°), bevorzugte Hand",
+      "auswertung": "bester von 3 (Hv); daneben Mittel (Avg)",
+      "fundstelle": "Methods 2.1, 2.2, 2.4, Statistik; Tab. 2, Tab. 4"
+     },
+     "werte": [
+      {
+       "kennzahl": "SEm (S1–S2)",
+       "einheit": "kg",
+       "gruppe": "bester Versuch",
+       "mittel_1": 47.7,
+       "sd_1": 12,
+       "mittel_2": 47.9,
+       "sd_2": 12,
+       "icc": 0.991,
+       "icc_ki": "0,977–0,997",
+       "icc_typ": "zweifach gemischt, absolute Übereinstimmung, Einzelmessung, in der Quelle «(2,1)»",
+       "sem": 1.1,
+       "te": null,
+       "cv_prozent": 2.2,
+       "mdc": 3.1,
+       "mdc_niveau": "95 % (Faktor 1,96·√2)",
+       "swc": null,
+       "loa": "",
+       "ki95_fehler": "",
+       "definition": "SEm = SDpooled·√(1−ICC), 2,4 %; MD laut Quelle 3,1 kg (6,6 %)",
+       "fundstelle": "Tab. 2, Tab. 4, Spalte S1–S2, Zeile Hv"
+      },
+      {
+       "kennzahl": "SEm (S1–S2)",
+       "einheit": "kg",
+       "gruppe": "Mittel aus 3",
+       "mittel_1": 45.5,
+       "sd_1": 12,
+       "mittel_2": 45.9,
+       "sd_2": 12,
+       "icc": 0.995,
+       "icc_ki": "0,987–0,998",
+       "icc_typ": "zweifach gemischt, absolute Übereinstimmung, Mittelwerts-ICC, in der Quelle «(2,k)»",
+       "sem": 0.8,
+       "te": null,
+       "cv_prozent": 2.2,
+       "mdc": 2.2,
+       "mdc_niveau": "95 % (Faktor 1,96·√2)",
+       "swc": null,
+       "loa": "",
+       "ki95_fehler": "",
+       "definition": "SEm = SDpooled·√(1−ICC), 1,7 %; MD laut Quelle 2,2 kg (4,8 %)",
+       "fundstelle": "Tab. 2, Tab. 4, Spalte S1–S2, Zeile Avg"
+      }
+     ],
+     "nachrechnung": "Bester Versuch: 12·√(1−0,991) = 1,14 kg, gedruckt 1,1: passt; 1,96·√2·1,1 = 3,05 kg, gedruckt 3,1: passt. Mittel aus 3: 12·√0,005 = 0,85 kg, gedruckt 0,8: passt.",
+     "quellenfehler": [
+      "ICC-Modell unklar benannt: «two-way mixed» mit dem Kürzel (2,1), das zum zufälligen Modell gehört"
+     ],
+     "systematischer_unterschied": "Nein: keine signifikanten Unterschiede zwischen den Tagen (rmANOVA); laut Autoren keine Eingewöhnung nötig.",
+     "abweichung_app": [
+      "sitzend; die App-Anleitung verlangt Stehen",
+      "Ellbogen gestreckt statt 90°",
+      "nur die bevorzugte Hand, die App erfasst Bestwerte je Hand"
+     ],
+     "auflagen": [
+      "passt zu keiner Variante: Die Varianten mit gestrecktem Arm werden stehend gemessen (am nächsten grip_strength__stehend_dominant), die sitzende mit gebeugtem Ellbogen"
+     ],
+     "lesestand": "eine",
+     "traegt_urteil": false,
+     "app_wert": null,
+     "grund": "Andere Haltung: sitzend mit gestrecktem Arm statt Ellbogen 90°. Das entspricht weder der App noch einer Variante. Werte, Lizenz und n = 17 wären in Ordnung, eine zweite Lesung fehlt.",
+     "geltung": {
+      "geschlecht": "gemischt",
+      "alter": "24,2 ± 2,2 J.",
+      "niveau": "gesund, freizeitaktiv",
+      "verfahren": "Jamar Plus+ digital, sitzend, Arm hängt gestreckt, bevorzugte Hand",
+      "auswertung": "bester von 3 (daneben Mittel)",
+      "eingewoehnung": "keine eigene Sitzung; Griffstufe in Sitzung 1 gewählt",
+      "abstand": "1 Woche (S1–S2)"
+     },
+     "pruefnotiz": "Zahlen am Volltext geprüft (Tab. 2 und 4): richtig. Der Fehler wächst mit dem Abstand: über 8 Wochen (S2–S3) druckt die Quelle für den besten Versuch SEm 2,2 kg, doppelt so viel wie nach einer Woche."
     }
    ],
    "weitere_quellen": [
@@ -8856,7 +9368,7 @@
      ],
      "lesestand": "Drittentscheid",
      "traegt_urteil": false,
-     "grund": "Kein Messfehler gedruckt: %SEM ist die mittlere Differenz, MDC90 daraus abgeleitet, CV die Streuung zwischen Personen; der Text nennt zudem andere Spannen als die Tabelle. Dazu Widerspruch zur Stichprobe (30-15 laut Text nicht in der U13, Tabelle führt aber 35 Werte der jüngsten Reifegruppe) und auffällig hohe Mittelwerte.",
+     "grund": "Kein Messfehler gedruckt: %SEM ist die mittlere Differenz, MDC90 daraus abgeleitet, CV die Streuung zwischen Personen; der Text nennt zudem andere Spannen als die Tabelle. Dazu auffällig hohe Mittelwerte.",
      "app_wert": null,
      "geltung": {
       "geschlecht": "m",

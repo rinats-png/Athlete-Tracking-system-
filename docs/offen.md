@@ -35,6 +35,20 @@ Wortlaut: `docs/masterauftraege/04-NACHSTEUERUNG-1600.md`. Aufteilung: `docs/spr
 | Zweite Recherchewelle (Gruppen A–D), Messvarianten, Konzept eigene Referenzdatenbank | Sitzungen Wissenschaft und Referenzen |
 | Designumsetzung nach Marke 17B und den sechs Produktvorschauen (in der Cloud lesbar) | Sitzung Design |
 
+## Stand 22.12. — Messfehler aller 160 Tests (Zweig `cloud/s-wissenschaft-ad`)
+
+Ergebnis in `docs/forschung/messfehler/` (KI-Lesung, keine Fachprüfung, kein Einbau): 9 Einträge für 7 Tests können ein Urteil vor der
+fünften Messung tragen, jeweils nur mit Auflagen. Für 77 Tests fand sich keine passende Quelle.
+
+| Offen | Wartet auf |
+|---|---|
+| Bestand berichtigen: Burpee 3 min `ageMin` 15 → 17; 30-15 IFT Männer `minEarlier` 1 → 2 (`src/data/measurementError.ts`) | Sitzung Referenzen |
+| `publishedErrorFor` prüft Messverfahren und Rechenweg nicht; ohne das griffe ein Sprungwert der Kraftplatte auch bei Matte und Reichhöhe | Sitzung Referenzen, vor jedem neuen Sprungwert |
+| App speichert nicht: Griffart beim Klimmzug, Rechenweg der Kraftplatte, Video-App mit Bildrate; Schwelle in Prozent fehlt (Rumpfstreckung) | Sitzung Referenzen |
+| Dossier `C01-ausdauer.md`, Zeile 184: «TE 0,24» beim 30-15 IFT ist standardisiert, nicht km/h | Koordination |
+| Kniebeuge 1RM: fest 10 kg oder das Grössere aus 10 kg und 9,7 %? Varianten «Bankdrücken ohne Pause» und «Kniebeuge parallel»? Eishockeywert beim Sprung auf andere Elitesportler übertragen? | Entscheidung des Nutzers bzw. Fachprüfung |
+| Autoren oder Verlage anfragen (u. a. Atkins 2024, Raya 2013, Darrall-Jones 2016, Jenner 2025, Jimenez-Iglesias 2024) | Freigabe des Nutzers |
+
 ## Stand 22.12. — Forschung Welle 2: Messvarianten (Zweig `cloud/s-wissenschaft-ad`)
 
 Alle 50 Tests der Gruppen A, D und Ziffer 2 sind entschieden, dazu 3 Schwimmtests als Zusatz. Ergebnis: `docs/forschung/welle2/varianten.md` und `varianten.json`, Tabellen in `werte/`. Je Quelle zwei getrennte Lesungen und ein Endurteil, durch KI-Agenten, nicht durch Menschen. In der App ist noch nichts eingebaut.
