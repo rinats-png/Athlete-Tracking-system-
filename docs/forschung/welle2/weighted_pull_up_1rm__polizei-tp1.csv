@@ -1,0 +1,7 @@
+test,geschlecht,altersgruppe,population,n,kennzahl,wert,einheit,doi,fundstelle
+weighted_pull_up_1rm,m,nicht berichtet,"Spezialeinsatz-Polizisten Australien, direktes 1RM, Zeitpunkt 1",47,mittel_total_load_kg,121.43,kg,10.1186/s13102-022-00502-5,"Tabelle Bodyweight/strength, TP 1"
+weighted_pull_up_1rm,m,nicht berichtet,"Spezialeinsatz-Polizisten Australien, direktes 1RM, Zeitpunkt 1",47,sd_total_load_kg,14.91,kg,10.1186/s13102-022-00502-5,"Tabelle Bodyweight/strength, TP 1"
+weighted_pull_up_1rm,m,nicht berichtet,"Spezialeinsatz-Polizisten Australien, direktes 1RM, Zeitpunkt 1",47,mittel_total_load_bw,1.37,ratio,10.1186/s13102-022-00502-5,"Tabelle Bodyweight/strength, TP 1"
+weighted_pull_up_1rm,m,nicht berichtet,"Spezialeinsatz-Polizisten Australien, direktes 1RM, Zeitpunkt 1",47,sd_total_load_bw,0.15,ratio,10.1186/s13102-022-00502-5,"Tabelle Bodyweight/strength, TP 1"
+weighted_pull_up_1rm,m,nicht berichtet,"Spezialeinsatz-Polizisten Australien, direktes 1RM, Zeitpunkt 1",47,mittel_koerpermasse,88.84,kg,10.1186/s13102-022-00502-5,"Tabelle Bodyweight/strength, TP 1"
+weighted_pull_up_1rm,m,nicht berichtet,"Spezialeinsatz-Polizisten Australien, direktes 1RM, Zeitpunkt 1",47,sd_koerpermasse,8.25,kg,10.1186/s13102-022-00502-5,"Tabelle Bodyweight/strength, TP 1"

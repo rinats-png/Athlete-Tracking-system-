@@ -6,10 +6,9 @@
  * Speichern und Lesen übernimmt R12.9 (Bewegungsdaten); diese Datei rechnet
  * nur.
  *
- * DAS URTEIL KOMMT AUS `domain/change.ts` (Regel 7): die eigene Streuung der
- * Satzmittel von Einheit zu Einheit (`typicalErrorOfSeries`, ab vier
- * Werten), die Schwelle `DETECTION_FACTOR` über `judgeChange`. Eine zweite
- * Schwelle gibt es hier nicht. «Besser/schlechter» wird daraus NICHT: ein
+ * DAS URTEIL KOMMT AUS `domain/change.ts` (Regel 7): `judgeSeries` hält den
+ * Satz gegen den davor, die Streuung stammt aus mindestens vier früheren
+ * Satzmitteln. Eine zweite Schwelle gibt es hier nicht. «Besser/schlechter» wird daraus NICHT: ein
  * größerer Umfang oder ein höheres Tempo ist ein Messwert, keine
  * Verbesserung — die Engine sagt «größer/kleiner», «schneller/langsamer».
  *
@@ -22,7 +21,7 @@
  */
 import type { BiomechView } from '@/domain/biomech/types'
 import type { Rep } from '@/domain/repCounter'
-import { judgeChange, MIN_POINTS_FOR_ERROR, typicalErrorOfSeries } from '@/domain/change'
+import { judgeSeries, MIN_POINTS_FOR_VERDICT } from '@/domain/change'
 import { HISTORY_MIN_REPS, MIN_OBSERVATION_QUALITY } from './catalog'
 import { repQuality } from './observe'
 
@@ -106,13 +105,11 @@ export function compareWithHistory(current: { ruleId: string; unit: 'deg' | 'per
     const series = same.map((s) => ({ date: s.date, v: pastMean(s, metric) })).filter((x): x is { date: string; v: number } => x.v != null)
     const prev = series.at(-1) ?? null
     const base = { metric, n: cur.n, current: cur.value == null ? null : round1(cur.value), previous: prev ? round1(prev.v) : null, previousDate: prev?.date ?? null }
-    const missing = Math.max(0, MIN_POINTS_FOR_ERROR - (series.length + (cur.value != null ? 1 : 0)))
+    const missing = Math.max(0, MIN_POINTS_FOR_VERDICT - (series.length + (cur.value != null ? 1 : 0)))
     if (cur.value == null || cur.n < HISTORY_MIN_REPS) return { ...base, verdict: 'notEnough', changePercent: null, detectablePercent: null, missing }
     if (!prev) return { ...base, verdict: 'first', changePercent: null, detectablePercent: null, missing }
-    const changePercent = round1(((cur.value - prev.v) / Math.abs(prev.v)) * 100)
-    // Messfehler über die ganze Reihe einschließlich dieses Satzes (wie `changeReport`).
-    const typical = typicalErrorOfSeries([...series.map((x) => x.v), cur.value])
-    const { verdict, detectablePercent } = judgeChange(changePercent, typical)
+    // Schwankung nur aus den früheren Sätzen, dieser eingeschlossen hiesse, sein Sprung hebt die eigene Schwelle an.
+    const { verdict, changePercent, detectablePercent } = judgeSeries([...series.map((x) => x.v), cur.value])
     const v: HistoryVerdict = verdict === 'better' ? 'higher' : verdict === 'worse' ? 'lower' : verdict
     return { ...base, verdict: v, changePercent, detectablePercent, missing }
   })

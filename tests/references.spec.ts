@@ -19,11 +19,13 @@ test.describe("Vergleich mit Referenzwerten", () => {
   });
 
   test("die Athletenkohorte greift nur bei der passenden Disziplin", () => {
-    const mitFechten = compareToReferences("grip_strength", "gripKg", 43, "higher_is_better", "male", 28, "fencing");
-    const mitMarathon = compareToReferences("grip_strength", "gripKg", 43, "higher_is_better", "male", 28, "marathon");
-    expect(mitFechten.some((c) => c.entry.cohort === "athlete")).toBe(true);
-    // Ein Fechtwert darf einem Marathonläufer nicht als Massstab untergeschoben werden.
-    expect(mitMarathon.some((c) => c.entry.cohort === "athlete")).toBe(false);
+    withReference({ testSlug: "grip_strength", metricKey: "gripKg", method: "mean_sd", mean: 40, sd: 8, disciplineIds: ["fencing"] }, () => {
+      const mitFechten = compareToReferences("grip_strength", "gripKg", 43, "higher_is_better", "male", 28, "fencing");
+      const mitMarathon = compareToReferences("grip_strength", "gripKg", 43, "higher_is_better", "male", 28, "marathon");
+      expect(mitFechten.some((c) => c.entry.cohort === "athlete")).toBe(true);
+      // Ein Fechtwert darf einem Marathonläufer nicht als Massstab untergeschoben werden.
+      expect(mitMarathon.some((c) => c.entry.cohort === "athlete")).toBe(false);
+    });
   });
 
   test("ohne Disziplin bleiben nur Bevölkerungswerte", () => {

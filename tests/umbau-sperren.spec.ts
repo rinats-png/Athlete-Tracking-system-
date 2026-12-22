@@ -6,11 +6,11 @@ import { REFERENCES } from '../src/data/references'
 import { WITHDRAWN_REFERENCES } from '../src/data/referencesWithdrawn'
 import { getTest } from '../src/data/testCatalog'
 import { LIBRARY_PROCEDURES } from '../src/data/testProcedureLibrary'
-import { changeReport } from '../src/domain/change'
+import { changeReport, hasRatioScale } from '../src/domain/change'
 import { personalBests } from '../src/domain/historyQuery'
 import { rateResult } from '../src/domain/rating'
 import { metricKeysFor, referenceStampStatus, ruleById, ruleIdOf, selectReferences, type RatingContext } from '../src/domain/referenceSelection'
-import { deltaPercent, isPersonalBest } from '../src/lib/scoring'
+import { isPersonalBest } from '../src/lib/scoring'
 import { emptyData } from '../src/lib/store/schema'
 import type { StoredResult } from '../src/lib/store/localStore'
 
@@ -34,7 +34,7 @@ const result = (testSlug: string, over: Partial<StoredResult> = {}): StoredResul
   }) as StoredResult
 
 test('die Liste ist in sich stimmig und enthält keine Zahlen', () => {
-  expect(WITHDRAWN_REFERENCES).toHaveLength(31)
+  expect(WITHDRAWN_REFERENCES).toHaveLength(32)
   expect(pruefeZurueckgezogen(WITHDRAWN_REFERENCES, REFERENZBASIS)).toEqual([])
   // Die Prüfung schlägt an, wenn ein Wert, eine Dublette oder eine aktive Regel dazukommt.
   const [w] = WITHDRAWN_REFERENCES
@@ -46,8 +46,8 @@ test('die Liste ist in sich stimmig und enthält keine Zahlen', () => {
 test('kein zurückgezogener Wert ist noch Referenz', () => {
   const aktiv = new Set(REFERENCES.map(ruleIdOf))
   for (const w of WITHDRAWN_REFERENCES) for (const id of w.ruleIds) expect(aktiv.has(id), id).toBe(false)
-  // Aktiv bleiben die Referenzbasis und die eine nicht beanstandete Kohorte.
-  expect(REFERENCES.filter((e) => !e.id).map((e) => e.source.study)).toEqual(['Fitness Assessment of Fencers'])
+  // Aktiv ist nur die Referenzbasis: jeder Eintrag hat dort eine Kennung und eine gelesene Quelle.
+  expect(REFERENCES.filter((e) => !e.id).map((e) => e.source.study)).toEqual([])
   // Die frühere VO2max (FRIEND) ist weg; gemessen verglichen wird nur mit den zweimal gelesenen Quellen.
   expect(REFERENCES.filter((e) => /vo2max/i.test(e.metricKey) && !/^vo2max-(hunt3|amcohf)-/.test(ruleIdOf(e)))).toEqual([])
 })
@@ -109,11 +109,13 @@ test.describe('Vergleich mit sich selbst', () => {
       const last = series[series.length - 1]
       const report = changeReport(series, last)
       expect(report.previous?.id).toBe('r4')
-      expect(report.changePercent).toBe(20)
+      // Gegen die letzte Messung 20 %, gegen das Mittel der vier davor (100,5) etwas weniger oder mehr.
+      expect(report.sincePrevious?.difference).toBe(higher ? 20 : -20)
+      expect(report.sincePrevious?.changePercent).toBe(hasRatioScale(slug) ? 20 : null)
+      expect(report.base).toMatchObject({ value: 100.5, count: 4 })
       expect(report.points).toBe(6)
-      expect(['better', 'within_noise']).toContain(report.verdict)
-      expect(report.typicalErrorPercent).not.toBeNull()
-      expect(deltaPercent(series, last)).toBe(20)
+      expect(report.verdict).toBe('better')
+      expect(report.typicalErrorPercent != null).toBe(hasRatioScale(slug))
       expect(isPersonalBest(series, last)).toBe(true)
       expect(isPersonalBest(series, series[1])).toBe(false)
       expect(personalBests(series).map((b) => b.result.id)).toEqual(['r5'])
@@ -167,7 +169,8 @@ test('Ergebnisansicht: Grund und Eigenvergleich stehen da, die alte Einordnung n
     localStorage.setItem('kydon.mode', 'guest')
   }, data)
   await page.goto('/ergebnis/neu', { waitUntil: 'domcontentloaded' })
-  await expect(page.getByTestId('self-comparison')).toContainText('mehr als damals')
+  await expect(page.getByTestId('self-comparison')).toContainText('+200 m')
+  await expect(page.getByTestId('self-comparison')).toContainText('2.500 m')
   await expect(page.getByTestId('reclassified')).toBeVisible()
   await expect(page.getByText(/frühere Vergleichswert für diesen Test ist zurückgezogen/).first()).toBeVisible()
   await expect(page.getByTestId('result-comparison')).not.toContainText(/Perzentil|Cooper-Originalnormen/)

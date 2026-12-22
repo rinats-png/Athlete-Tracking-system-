@@ -271,8 +271,9 @@ export interface WithdrawnReference {
  *   2026-12-22T17:00  Counter Movement Jump: Kontaktmatte (Koivunen), optisch 12–15 Jahre (Lesinski)
  *   2026-12-22T18:00  Standweitsprung 4–16 Jahre (MoMo) und Handball-Nachwuchs (Krichen)
  *   2026-12-22T19:00  SJFT: Junioren bis einschliesslich 21, Senioren ab 22, wie die Quelle
+ *   2026-12-22T20:00  Griffkraft an die Körperhaltung gebunden, Fechten zurückgezogen
  */
-export const REFERENCE_VERSION = '2026-12-22T19:00'
+export const REFERENCE_VERSION = '2026-12-22T20:00'
 
 /** Die Standardreihe, wenn ein Eintrag keine eigene nennt. */
 export const P_ANCHORS = [10, 25, 50, 75, 90, 99] as const

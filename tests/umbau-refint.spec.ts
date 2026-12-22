@@ -79,9 +79,10 @@ test.describe('Bindung der Referenzbasis', () => {
     // Wer nur orientiert oder nur ein Mittel hergibt, sagt am Vergleich, warum.
     for (const e of BASIS_REFERENCES.filter((x) => x.orientationOnly || x.method === 'mean')) expect(e.protocolNote, e.id).toBeTruthy()
     const orientierung = BASIS_REFERENCES.filter((e) => e.orientationOnly && e.testSlug === 'grip_strength')
-    expect(orientierung).toHaveLength(34)
+    // 34 Bänder Tomkinson und die gemischt erhobene Stützstelle 20 von Dodds je Geschlecht.
+    expect(orientierung).toHaveLength(36)
     for (const e of orientierung) {
-      expect(e.protocolNote?.de, e.id).toMatch(/stehend/)
+      expect(e.protocolNote?.de, e.id).toMatch(/im Stehen|stehend/i)
       expect(e.protocolNote?.en, e.id).toMatch(/standing/)
     }
   })
@@ -91,8 +92,10 @@ test.describe('Bindung der Referenzbasis', () => {
       for (let age = 3; age <= 110; age++) {
         const hits = BASIS_REFERENCES.filter((e) => e.testSlug === 'grip_strength' && e.sex === sex && age >= e.ageMin && age <= e.ageMax)
         expect(hits.map((e) => e.id), `${sex} ${age}`).toHaveLength(1)
-        // Bis 19 Dodds mit Stufe, ab 20 Tomkinson zur Orientierung.
-        expect(hits[0].orientationOnly ?? false, `${sex} ${age}`).toBe(age > DODDS_BIS_ALTER)
+        // Bis 17 Dodds mit Stufe, aber nur sitzend gemessen; danach Orientierung: erst Dodds (Haltung gemischt), ab 20 Tomkinson.
+        expect(hits[0].orientationOnly ?? false, `${sex} ${age}`).toBe(age > 17)
+        expect(hits[0].requires?.values, `${sex} ${age}`).toEqual(age > 17 ? undefined : { posture: 1 })
+        expect(hits[0].id!.startsWith('grip-dodds-'), `${sex} ${age}`).toBe(age <= DODDS_BIS_ALTER)
       }
     }
   })
@@ -160,7 +163,7 @@ test('SJFT: Grenzwert und Nachbarwert je Stufe (Junioren und Senioren)', () => {
 
 test('Kind: Dodds trägt Stufe und Perzentil — in Ergebnis, Radar, Bericht, CSV und Stempel dieselbe Regel', () => {
   const context = ctx([], { birthDate: '2014-01-10' })
-  const r = result('grip_strength', { gripKg: 18.5 }, { ageYears: 12 })
+  const r = result('grip_strength', { gripKg: 18.5, posture: 1 }, { ageYears: 12 })
   const rating = rateResult(r, context)
   const candidate = lookupCandidate(r, context)!
   expect(rating.level).toBe('good')
@@ -189,13 +192,19 @@ test('Erwachsener: Tomkinson nur Orientierung — keine Stufe, kein Radar, kein 
   expect(csvOf([r])).not.toContain('grip-intl')
 })
 
-test('Erwachsener mit eigener Athletenkohorte: die Kohorte trägt die Stufe, Tomkinson bleibt Orientierung', () => {
-  const context = ctx(['fencing'], { birthDate: '1998-01-01' })
-  const r = result('grip_strength', { gripKg: 43 }, { ageYears: 28 })
-  const rating = rateResult(r, context)
-  expect(rating.comparison?.entry.cohort).toBe('athlete')
-  expect(rating.level).not.toBeNull()
-  expect(rating.alternatives.some((c) => c.entry.orientationOnly && c.percentile == null)).toBe(true)
+test('Griffkraft bis 17: stehend oder ohne Angabe gemessen gibt es keine Stufe aus Sitzend-Daten', () => {
+  const context = ctx([], { birthDate: '2011-01-10' })
+  const bei = (values: Record<string, number>) => rateResult(result('grip_strength', { gripKg: 30, ...values }, { ageYears: 15 }), context)
+  expect(bei({ posture: 1 }).level).not.toBeNull()
+  expect(bei({ posture: 1 }).comparison?.entry.protocolNote?.de).toContain('sitzend gemessen')
+  expect(bei({ posture: 2 })).toMatchObject({ level: null, gap: 'other_variant' })
+  expect(bei({})).toMatchObject({ level: null, gap: 'no_variant' })
+})
+
+test('Fechten: ohne Primärquelle kein Vergleich mehr, es bleibt die Orientierung an der Bevölkerung', () => {
+  const rating = rateResult(result('grip_strength', { gripKg: 43 }, { ageYears: 28 }), ctx(['fencing'], { birthDate: '1998-01-01' }))
+  expect(rating).toMatchObject({ level: null, gap: 'orientation_only' })
+  expect(rating.comparison?.entry.cohort).toBe('population')
 })
 
 test('SJFT Junior: die Bandregel steht am Ergebnis und im Stempel; Radar und Bericht erfinden kein Perzentil', () => {
@@ -227,7 +236,7 @@ test('gesperrt und offen: der Grund steht da statt «keine Referenz»', () => {
 
 test('Auswahl ist von der Reihenfolge der Referenzen unabhängig (Basis, Orientierung, Sperre)', () => {
   const cases: [string, Record<string, number>, SubjectContext][] = [
-    ['grip_strength', { gripKg: 18.5 }, { sex: 'male', ageYears: 12, disciplineIds: [] }],
+    ['grip_strength', { gripKg: 18.5, posture: 1 }, { sex: 'male', ageYears: 12, disciplineIds: [] }],
     ['grip_strength', { gripKg: 30 }, { sex: 'female', ageYears: 19, disciplineIds: [] }],
     ['grip_strength', { gripKg: 50 }, { sex: 'male', ageYears: 28, disciplineIds: [] }],
     ['grip_strength', { gripKg: 43 }, { sex: 'male', ageYears: 28, disciplineIds: ['fencing', 'bjj'] }],
@@ -277,7 +286,7 @@ test('eine gespeicherte Regel, die es nicht mehr gibt, heisst «zurückgezogen»
 
 test('Stempel: gleich, neu berechnet oder ohne Nachweis', () => {
   const context = ctx([], { birthDate: '2014-01-10' })
-  const r = result('grip_strength', { gripKg: 18.5 }, { ageYears: 12 })
+  const r = result('grip_strength', { gripKg: 18.5, posture: 1 }, { ageYears: 12 })
   const stamp = referenceStampOf(r, context)!
   expect(referenceStampStatus({ ...r, reference: stamp }, context)).toBe('current')
   expect(referenceStampStatus({ ...r, reference: { ...stamp, referenceVersion: '2026-12-22' } }, context)).toBe('recalculated')
@@ -322,6 +331,6 @@ test('Ergebnis Griffkraft Erwachsener: Orientierung mit Protokollhinweis, keine 
   await page.waitForURL('**/ergebnis/**')
 
   await expect(page.getByText(/· nur Orientierung$/).first()).toBeVisible()
-  await expect(page.getByTestId('orientation-note').first()).toContainText('misst stehend')
+  await expect(page.getByTestId('orientation-note').first()).toContainText('sitzend, hydraulisches Dynamometer')
   await expect(page.getByText(/Vergleich steht deshalb nur zur Orientierung/).first()).toBeVisible()
 })

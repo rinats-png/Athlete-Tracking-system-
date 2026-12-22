@@ -1,0 +1,13 @@
+quelle_doi,tabelle,test,variante,kennzahl,einheit,geschlecht,alter_von,alter_bis,gruppe,n,statistik,wert,lesestand
+10.1371/journal.pone.0264910,Table 3,taaa_test,taaa_test__taati,kicks_max_je_intervall,Kicks,m,17,35,"Männer, Schwarz-/Rotgurt, regional und national, Iran",48,mean,13,zwei
+10.1371/journal.pone.0264910,Table 3,taaa_test,taaa_test__taati,kicks_max_je_intervall,Kicks,m,17,35,"Männer, Schwarz-/Rotgurt, regional und national, Iran",48,sd,1.25,zwei
+10.1371/journal.pone.0264910,Table 3,taaa_test,taaa_test__taati,kicks_mittel_je_intervall,Kicks,m,17,35,"Männer, Schwarz-/Rotgurt, regional und national, Iran",48,mean,11,zwei
+10.1371/journal.pone.0264910,Table 3,taaa_test,taaa_test__taati,kicks_mittel_je_intervall,Kicks,m,17,35,"Männer, Schwarz-/Rotgurt, regional und national, Iran",48,sd,1,zwei
+10.1371/journal.pone.0264910,Table 3,taaa_test,taaa_test__taati,kicks_min_je_intervall,Kicks,m,17,35,"Männer, Schwarz-/Rotgurt, regional und national, Iran",48,mean,9.4,zwei
+10.1371/journal.pone.0264910,Table 3,taaa_test,taaa_test__taati,kicks_min_je_intervall,Kicks,m,17,35,"Männer, Schwarz-/Rotgurt, regional und national, Iran",48,sd,1.14,zwei
+10.1371/journal.pone.0264910,"Results, Agility records (Table 3 gerundet)",taaa_test,taaa_test__taati,zeit_6_kicks_agilitaet,s,m,17,35,"Männer, Schwarz-/Rotgurt, regional und national, Iran",50,mean,12.09,Drittentscheid
+10.1371/journal.pone.0264910,"Results, Agility records (Table 3 gerundet)",taaa_test,taaa_test__taati,zeit_6_kicks_agilitaet,s,m,17,35,"Männer, Schwarz-/Rotgurt, regional und national, Iran",50,sd,0.83,zwei
+10.1371/journal.pone.0264910,"Results, Anaerobic power",taaa_test,taaa_test__taati,kick_fatigue_index,%,m,17,35,"Männer, Schwarz-/Rotgurt, regional und national, Iran",48,mean,5.58,zwei
+10.1371/journal.pone.0264910,"Results, Anaerobic power",taaa_test,taaa_test__taati,kick_fatigue_index,%,m,17,35,"Männer, Schwarz-/Rotgurt, regional und national, Iran",48,sd,2.04,zwei
+10.1371/journal.pone.0264910,"Results, Anaerobic power",taaa_test,taaa_test__taati,kick_fatigue_index,%,m,17,35,"Männer, Schwarz-/Rotgurt, regional und national, Iran",48,min,1.43,zwei
+10.1371/journal.pone.0264910,"Results, Anaerobic power",taaa_test,taaa_test__taati,kick_fatigue_index,%,m,17,35,"Männer, Schwarz-/Rotgurt, regional und national, Iran",48,max,11.11,zwei

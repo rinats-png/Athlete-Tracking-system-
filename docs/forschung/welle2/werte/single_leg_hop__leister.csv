@@ -1,0 +1,13 @@
+quelle_doi,tabelle,test,variante,kennzahl,einheit,geschlecht,alter_von,alter_bis,gruppe,n,statistik,wert,lesestand
+10.1007/s11332-017-0410-5,Tab. 3,single_leg_hop,single_leg_hop__leister,weite_mittel_beide,cm,w,18,47,"gesunde Erwachsene, Pilotstudie",22,mean,122.5,zwei
+10.1007/s11332-017-0410-5,Tab. 3,single_leg_hop,single_leg_hop__leister,weite_mittel_beide,cm,w,18,47,"gesunde Erwachsene, Pilotstudie",22,sd,25,zwei
+10.1007/s11332-017-0410-5,Tab. 3,single_leg_hop,single_leg_hop__leister,weite_dominant,cm,w,18,47,"gesunde Erwachsene, Pilotstudie",22,mean,122.5,zwei
+10.1007/s11332-017-0410-5,Tab. 3,single_leg_hop,single_leg_hop__leister,weite_dominant,cm,w,18,47,"gesunde Erwachsene, Pilotstudie",22,sd,25.8,zwei
+10.1007/s11332-017-0410-5,Tab. 3,single_leg_hop,single_leg_hop__leister,weite_nichtdominant,cm,w,18,47,"gesunde Erwachsene, Pilotstudie",22,mean,122.6,zwei
+10.1007/s11332-017-0410-5,Tab. 3,single_leg_hop,single_leg_hop__leister,weite_nichtdominant,cm,w,18,47,"gesunde Erwachsene, Pilotstudie",22,sd,24.5,zwei
+10.1007/s11332-017-0410-5,Tab. 3,single_leg_hop,single_leg_hop__leister,weite_mittel_beide,cm,m,18,47,"gesunde Erwachsene, Pilotstudie",20,mean,156.6,zwei
+10.1007/s11332-017-0410-5,Tab. 3,single_leg_hop,single_leg_hop__leister,weite_mittel_beide,cm,m,18,47,"gesunde Erwachsene, Pilotstudie",20,sd,28.3,zwei
+10.1007/s11332-017-0410-5,Tab. 3,single_leg_hop,single_leg_hop__leister,weite_dominant,cm,m,18,47,"gesunde Erwachsene, Pilotstudie",20,mean,158.2,zwei
+10.1007/s11332-017-0410-5,Tab. 3,single_leg_hop,single_leg_hop__leister,weite_dominant,cm,m,18,47,"gesunde Erwachsene, Pilotstudie",20,sd,29,zwei
+10.1007/s11332-017-0410-5,Tab. 3,single_leg_hop,single_leg_hop__leister,weite_nichtdominant,cm,m,18,47,"gesunde Erwachsene, Pilotstudie",20,mean,155.1,zwei
+10.1007/s11332-017-0410-5,Tab. 3,single_leg_hop,single_leg_hop__leister,weite_nichtdominant,cm,m,18,47,"gesunde Erwachsene, Pilotstudie",20,sd,28.1,zwei

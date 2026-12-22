@@ -527,7 +527,13 @@
     "press10RmKg": "Pres 10RM",
     "hrEndBpm": "Puls ved slut",
     "hrAfter60Bpm": "Puls efter 60 s",
-    "successfulAttempts": "Vellykkede forsøg"
+    "successfulAttempts": "Vellykkede forsøg",
+    "posture": "Kropsstilling",
+    "holdSeconds": "Holdetid",
+    "takeOff": "Afsæt",
+    "punchType": "Slagtype",
+    "bodySide": "Kropsside",
+    "pullGrip": "Greb"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -638,7 +644,8 @@
     "repsUnreliable": "Over {{limit}} gentagelser varierer 1RM-estimatet betydeligt.",
     "deviceRequired": "I denne test afhænger resultatet af apparatet. Notér, hvad der blev brugt — ellers er værdien ikke sammenlignelig senere.",
     "notANumber": "Intet entydigt tal – f.eks. {{example}}",
-    "date": "Angiv en gyldig dato"
+    "date": "Angiv en gyldig dato",
+    "choice": "Vælg en af mulighederne"
   },
   "attempts": {
     "title": "Forsøg",
@@ -830,15 +837,15 @@
   },
   "flags": {
     "personal_best": "Ny personlig rekord",
-    "personal_best_change": "Ny personlig rekord — tidligere {{previous}}, {{changePercent}} %",
-    "significant_improvement": "Markant fremgang: {{changePercent}} %",
-    "significant_regression": "Markant tilbagegang: {{changePercent}} %",
+    "personal_best_change": "Ny personlig rekord — tidligere {{previous}}, {{change}}",
+    "significant_improvement": "Fremgang ud over din sædvanlige variation: {{change}}",
+    "significant_regression": "Tilbagegang ud over din sædvanlige variation: {{change}}",
     "insufficient_data": "Første måling i denne test",
     "submaximal_effort": "Ikke ført til maksimum (RPE {{rpe}})",
     "missing_context": "Detaljer ufuldstændige",
     "outlier": "Usædvanlig værdi — kontrollér venligst målingen",
-    "efficiency_gain": "{{changePercent}} % mere ydelse ved {{rpeDelta}} point lavere oplevet anstrengelse",
-    "threshold": "En ændring regnes først som markant, når den er større end din egen målespredning i denne test (1,96 · √2 × typisk afvigelse). Det kræver mindst fire målinger; før da meldes intet som forbedring eller forværring. Denne tærskel er appens eget valg.",
+    "efficiency_gain": "{{change}} mere ydelse ved {{rpeDelta}} point lavere oplevet anstrengelse",
+    "threshold": "En ændring nævnes først, når den er større end din egen sædvanlige variation i testen. Det kræver mindst fem sammenlignelige målinger. Denne tærskel er appens eget valg.",
     "regressionTitle": "Største tilbagegang",
     "regressionNeutral": "En tilbagegang nævnes her på samme måde som en fremgang. Den kan have mange årsager — dagsform, sygdom, en træningsblok med et andet fokus."
   },
@@ -1072,7 +1079,9 @@
       "implausible_value": "En gemt værdi ligger uden for det, denne test kan måle. Den bliver ikke vurderet — kontrollér indtastningen.",
       "age_open": "For din alder er det ikke afklaret, hvilken aldersklasse i kilden du hører til. Indtil da er der ingen sammenligning. Værdien forbliver sammenlignelig med dig selv.",
       "protocol_deviation": "Der er noteret en afvigelse fra protokollen eller en afbrydelse for denne måling. Sammenligningsværdierne gælder kun for den fulde udførelse.",
-      "other_setting": "Sammenligningsværdierne gælder kun for en bestemt betingelse, for eksempel en enkelt gentagelse eller en fast boldvægt. Din måling afviger og forbliver sammenlignelig med dig selv."
+      "other_setting": "Sammenligningsværdierne gælder kun for en bestemt betingelse, for eksempel en enkelt gentagelse eller en fast boldvægt. Din måling afviger og forbliver sammenlignelig med dig selv.",
+      "no_variant": "Referenceværdierne gælder for en bestemt udførelse af testen. Ved denne måling er det ikke noteret, hvordan den blev udført; du kan tilføje det ved at rette værdien.",
+      "other_variant": "Referenceværdierne gælder for en anden udførelse af testen end din måling. Værdien kan stadig sammenlignes med dig selv."
     },
     "basisPercentile": "fra percentil {{percentile}} mod {{group}}",
     "basisBand": "fra kildens bånd \"{{band}}\", mod {{group}}",
@@ -1287,12 +1296,13 @@
     "emptyBody": "Så snart der findes resultater, vises udviklingen pr. test her.",
     "observations": "Observationer",
     "observationsHint": "Restitution, omgivelser, sensorer, krop — registreret, ikke vurderet.",
-    "withinNoise": "Ingen påvist ændring",
+    "withinNoise": "Inden for din variation",
     "noVerdict": "Intet udsagn",
-    "errorBasis": "Din målefejl: {{error}} %, påvist fra {{detect}} %",
-    "errorUnknown": "Målefejlen er endnu ukendt (fra 4 målinger) – derfor hverken bedre eller dårligere.",
+    "errorBasis": "Først en forskel på mere end {{limit}} er mere end din sædvanlige variation.",
+    "errorUnknown": "Din sædvanlige variation er kendt fra fem målinger. Indtil da står der hverken bedre eller dårligere.",
     "deviceOnly": "Kun målinger på denne enhed: {{device}}. Andre enheder måler anderledes og sammenlignes ikke.",
-    "otherProtocol": "Ikke i kurven, fordi der er målt anderledes (metode, protokol eller belastning): {{count}}. Kun målinger under samme betingelser sammenlignes."
+    "otherProtocol": "Ikke i kurven, fordi der er målt anderledes (metode, udførelse, protokol eller belastning): {{count}}. Kun målinger under samme betingelser sammenlignes.",
+    "noBasis": "Om det er mere end variation, kan ikke siges her."
   },
   "calendar": {
     "eyebrow": "Historik",
@@ -1322,22 +1332,9 @@
     "hint": "Tælleren følger de nåede trin og løber fra det første. Signaltonerne kommer fra din protokols lydfil — appen sætter bevidst ingen egen takt, som ville være en anden belastning under samme navn."
   },
   "change": {
-    "title": "Ændring",
-    "first": "Dette er din første måling i denne test. Fra den anden vises ændringen her.",
-    "sincePrevious": "mod målingen for {{days}} dage siden",
-    "unknownError": "Hvor meget dine værdier i denne test varierer fra dag til dag, vides endnu ikke. Efter {{count}} målinger mere kan appen sige, om en ændring overstiger den variation.",
-    "verdict": {
-      "better": "Det er mere end nødvendigt for at fastslå en reel ændring: med din sædvanlige variation på {{error}} % i denne test (fra {{points}} målinger) tæller det fra {{detectable}} %. Fremgangen holder.",
-      "worse": "Det er mere end nødvendigt for at fastslå en reel ændring: med din sædvanlige variation på {{error}} % (fra {{points}} målinger) tæller det fra {{detectable}} %. Faldet er altså ikke målestøj.",
-      "within_noise": "For lidt til at skelne fra din sædvanlige variation. Ved {{error}} % variation i denne test (fra {{points}} målinger) ville en ændring kunne påvises fra {{detectable}} %.",
-      "unknown_error": "Hvor meget dine værdier i denne test varierer, vides endnu ikke."
-    },
-    "provenTitle": "Påvist ændring",
-    "provenBody": "Dette er mere end en god dag. Det er det, rapporten er til: ændringen dokumenteret med variation, reference og oprindelse — til dig, din træner eller klubben.",
+    "provenBody": "I rapporten står ændringen med grænse, referencegruppe og oprindelse — til dig, din træner eller klubben.",
     "toReport": "Dokumentér i rapport",
-    "toPricing": "Pakker",
     "noiseAdvantage": "Fordelen ved at vide dette: man ændrer ikke sit program nu — på grund af et tal, der ser anderledes ud i morgen.",
-    "firstProtocol": "Det er din første måling under disse betingelser. Tidligere målinger med en anden metode, protokol eller belastning sammenlignes ikke: {{count}}.",
     "plus": {
       "higher_is_better": "Plus = værdien er steget",
       "lower_is_better": "Plus = værdien er faldet"
@@ -1407,8 +1404,8 @@
     "ofTwelve": "{{count}} af 12",
     "development": "Udvikling",
     "developmentHint": "Kun det, der overstiger din egen variation, tælles.",
-    "gain": "Største påviste fremgang: {{test}}, +{{percent}} %.",
-    "drop": "Største påviste tilbagegang: {{test}}, −{{percent}} %.",
+    "gain": "Største fremgang ud over din sædvanlige variation: {{test}}, {{change}}.",
+    "drop": "Største tilbagegang ud over din sædvanlige variation: {{test}}, {{change}}.",
     "noGain": "Ingen ændring i år overstiger din sædvanlige variation. Det betyder ikke, at intet skete — kun at disse målinger ikke kan fastslå det.",
     "withinNoise": "{{count}} yderligere tests ændrede sig, men inden for din sædvanlige variation.",
     "generalProfile": "Generel profil",
@@ -1419,12 +1416,12 @@
     "cardFooter": "{{results}} målinger i {{year}}",
     "cardCaveat": "Gennemsnit af percentilerne for de kildebelagte akser. Ikke en medicinsk udtalelse og ikke sammenlignelig på tværs af sportsgrene.",
     "cardPrivacy": "Billedet dannes på din enhed og uploades ingen steder. Hvad du gør med det, er op til dig.",
-    "cardSentenceGain": "{{test}}: +{{percent}} % — ud over din egen variation.",
+    "cardSentenceGain": "{{test}}: {{change}} — ud over din egen variation.",
     "cardSentenceNone": "Ingen ændring ud over din egen variation. Og ingen opfundet.",
-    "cardProven": "påvist",
+    "cardProven": "ud over variationen",
     "cardWithinNoise": "inden for variation",
     "cardProfile": "Profil",
-    "noVerdict": "Intet udsagn for {{count}} andre tests: din målefejl er der endnu ukendt (fra 4 målinger; for reaktionstid på samme enhed)."
+    "noVerdict": "Intet udsagn for {{count}} yderligere tests: det kræver mindst fem sammenlignelige målinger på forskellige dage."
   },
   "orb": {
     "alt": "Præstationsprofil som form: værdi {{score}}, fra {{rated}} af {{total}} akser med kildebelagt reference.",
@@ -1506,10 +1503,10 @@
     "firstMeasure": "Målt den {{date}} — ingen tidligere måling at sammenligne med.",
     "noTests": "Ingen tests er knyttet til dette område. Du bestemmer selv opfølgningsmålingen.",
     "verdict": {
-      "better": "Målt {{amount}} % bedre siden ({{date}}) — ud over din egen spredning.",
-      "worse": "Målt {{amount}} % lavere siden ({{date}}) — ud over din egen spredning.",
-      "within_noise": "{{amount}} % forskel siden ({{date}}) — inden for din egen spredning, ingen påvist fremgang.",
-      "unknown_error": "Målt igen den {{date}}. For få målinger til at angive spredningen.",
+      "better": "Målt {{change}} bedre siden ({{date}}) — mere end din egen variation.",
+      "worse": "Målt {{change}} dårligere siden ({{date}}) — mere end din egen variation.",
+      "within_noise": "{{change}} forskel siden ({{date}}) — inden for din egen variation.",
+      "unknown_error": "Målt igen den {{date}}: {{change}} forskel. Om det er mere end variation, er endnu åbent.",
       "first": "Målt den {{date}} — ingen tidligere måling at sammenligne med."
     },
     "notATrainingPlan": "KYDON måler og indplacerer. Øvelser, sæt og træningsplaner er bevidst udeladt — sætningen ovenfor er din, appen tilføjer intet og analyserer den ikke.",
@@ -2204,17 +2201,18 @@
     "coverage": "{{measured}} af {{total}} kernetests",
     "changes": {
       "title": "Ændringer",
-      "sub": "Sammenlignet med forrige måling, vurderet mod målefejlen.",
       "all": "Historik",
       "none": "Fra den anden måling af en test vises ændringen her.",
       "verdict": {
         "better": "over målestøjen, bedre",
         "worse": "over målestøjen, dårligere",
-        "within_noise": "inden for støjen, ingen påvist forskel",
-        "unknown_error": "målefejl endnu ukendt",
+        "within_noise": "inden for målestøjen",
+        "unknown_error": "målestøj endnu ukendt",
         "first": "første måling"
       },
-      "unsure": "ubelagt"
+      "unsure": "ubelagt",
+      "sub_average": "sammenlignet med gennemsnittet af de fire målinger før",
+      "sub_previous": "sammenlignet med målingen før"
     },
     "gap": {
       "title": "Største målbare hul",
@@ -2371,5 +2369,40 @@
   "sheet": {
     "close": "Luk",
     "infoTitle": "Forklaring"
+  },
+  "variants": {
+    "title": "Udførelse",
+    "hint": "Udførelsen ændrer værdien. Kun det, der er udført ens, sammenlignes; uden angivelse kun med målinger uden angivelse.",
+    "changed": "Udført anderledes sidste gang. Værdien sammenlignes ikke med de tidligere.",
+    "firstStated": "Tidligere målinger angiver ikke udførelsen og sammenlignes ikke med denne. Var den den samme, så tilføj den dér under »Ret værdi«.",
+    "withReference": "referenceværdier findes",
+    "suggestion": "Forslag: {{variant}}. Der findes dokumenterede referenceværdier for det.",
+    "posture": {
+      "1": "Siddende",
+      "2": "Stående"
+    },
+    "holdSeconds": {
+      "2": "2 s",
+      "3": "3 s"
+    },
+    "takeOff": {
+      "1": "Fra stående",
+      "2": "Med tilløbsskridt"
+    },
+    "punchType": {
+      "1": "Jab",
+      "2": "Cross",
+      "3": "Hook",
+      "4": "Uppercut"
+    },
+    "bodySide": {
+      "1": "Venstre",
+      "2": "Højre"
+    },
+    "pullGrip": {
+      "1": "Overhåndsgreb",
+      "2": "Neutralt greb",
+      "3": "Underhåndsgreb"
+    }
   }
 }

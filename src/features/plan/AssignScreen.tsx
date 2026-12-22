@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ReviewMark, useReviewState } from '@/features/plan/ReviewMark'
@@ -13,7 +13,16 @@ import { PlanLossNote } from '@/features/plan/PlanLossNote'
 import { PlanSuspectNote } from '@/features/plan/PlanSuspectNote'
 import { fetchCoachAssignments, fetchLinkedAthletes, fetchMoves, fetchProgress, offerAssignment, withdrawAssignment, type Assignment, type LinkedAthlete, type ProgressRow } from '@/lib/supabase/planAssign'
 import { setsByExercise, type ReportedMove, type ReportedSet } from '@/domain/assignmentReport'
+import { athleteNames } from '@/domain/athleteName'
+import { matchesRoster } from '@/domain/rosterFilter'
+import { SEARCH_FROM } from '@/features/coach/useRosterFilter'
+import { ShowMore } from '@/features/coach/RosterFilter'
+import type { StoredAthlete } from '@/lib/store/localStore'
 import { cn } from '@/lib/utils'
+
+/** So viele Empfänger stehen ohne Suche da; der Rest kommt auf Wunsch. */
+const PAGE = 30
+const NO_PROFILE = {} as StoredAthlete['profile']
 
 /**
  * Plan zuweisen (Trainer, Trainingsbereich Etappe 10). Der Trainer schickt
@@ -36,6 +45,28 @@ export function AssignScreen() {
   const [state, setState] = useState<'idle' | 'sent' | 'failed' | 'unavailable'>('idle')
   const [progress, setProgress] = useState<{ id: string; rows: ProgressRow[]; moves: ReportedMove[] } | null>(null)
 
+  const [query, setQuery] = useState('')
+  const [shown, setShown] = useState(PAGE)
+  const [busy, setBusy] = useState(false)
+  // Sperrt sofort, nicht erst nach dem nächsten Rendern (Doppeltippen).
+  const sending = useRef(false)
+  const [actionFailed, setActionFailed] = useState(false)
+  // Gleiche Namen bekommen eine Kennung — sonst geht der Plan an den Falschen.
+  const names = useMemo(() => athleteNames((athletes ?? []).map((a) => ({ id: a.athleteId, name: a.name, profile: NO_PROFILE })), t('assign.athlete')), [athletes, t])
+  const matching = (athletes ?? []).filter((a) => matchesRoster({ id: a.athleteId, profile: NO_PROFILE }, names.get(a.athleteId) ?? '', query, ''))
+  // Die Wahl bleibt sichtbar, auch wenn die Suche sie nicht mehr trifft.
+  const visible = matching.slice(0, shown)
+  const chosen = athletes?.find((a) => a.athleteId === target)
+  const chips = chosen && !visible.includes(chosen) ? [chosen, ...visible] : visible
+  // Die Bestätigung (volljährig oder Einwilligung der Eltern) gilt für genau
+  // eine Person; bei einem Wechsel wird neu gefragt.
+  const choose = (id: string) => {
+    if (id === target) return
+    setTarget(id)
+    setConsent(false)
+    setState('idle')
+  }
+
   const reload = () => void fetchCoachAssignments().then((r) => r.ok && setAssignments(r.value))
   useEffect(() => {
     if (!planAssignEnabled()) return
@@ -44,23 +75,34 @@ export function AssignScreen() {
   }, [])
 
   if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off' || !planAssignEnabled()) return <EmptyState title={t('plan.title')} body={t('assign.off')} />
-  const nameOf = (id: string) => athletes?.find((a) => a.athleteId === id)?.name || t('assign.athlete')
+  const nameOf = (id: string) => names.get(id) || t('assign.athlete')
   const dm = (d: string) => `${d.slice(8, 10)}.${d.slice(5, 7)}.`
   const sessionLabel = (key: string) => t('assign.sessionN', { n: Number(key.split('-').pop()) + 1 })
   const setText = (s: ReportedSet) => [s.reps != null ? (s.weightKg != null ? `${s.reps} × ${s.weightKg} kg` : `${s.reps}×`) : s.weightKg != null ? `${s.weightKg} kg` : '', s.durationS != null ? `${s.durationS} s` : '', s.distanceM != null ? `${s.distanceM} m` : ''].filter(Boolean).join(' ') || '–'
   const openProgress = async (a: Assignment) => {
+    setActionFailed(false)
     const r = await fetchProgress(a.id)
-    if (!r.ok) return
+    if (!r.ok) return setActionFailed(true)
     // Verschiebungen nur mit der Freigabe «Verschiebungen und Sätze»; ohne sie fragt die App nicht.
     const m = a.shareDetails ? await fetchMoves(a.id) : null
     setProgress({ id: a.id, rows: r.value, moves: m?.ok ? m.value : [] })
   }
 
   const send = async () => {
-    if (!block || !target || losses.length > 0) return
+    if (!block || !target || losses.length > 0 || sending.current) return
+    sending.current = true
+    setBusy(true)
     const r = await offerAssignment(target, name, JSON.parse(exportPlan(block)), consent)
+    sending.current = false
+    setBusy(false)
     setState(r.ok ? 'sent' : 'failed')
     if (r.ok) reload()
+  }
+
+  const withdraw = async (id: string) => {
+    setActionFailed(false)
+    if ((await withdrawAssignment(id)).ok) reload()
+    else setActionFailed(true)
   }
 
   return (
@@ -83,18 +125,23 @@ export function AssignScreen() {
                   <div role="radiogroup" aria-label={t('assign.athlete')} data-testid="assign-athletes">
                     <span className="label-tag">{t('assign.athlete')}</span>
                     {athletes && athletes.length === 0 && <p className="mt-1.5 text-[13px] text-ink-secondary" data-testid="assign-noathletes">{t('assign.noAthletes')}</p>}
+                    {athletes && athletes.length > SEARCH_FROM && (
+                      <input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setShown(PAGE) }} aria-label={t('coach.filter.search')} placeholder={t('coach.filter.search')} data-testid="assign-search" className="mt-1.5 block min-h-11 w-full rounded-md border border-line bg-surface px-3 text-[16px]" />
+                    )}
+                    {query && <p role="status" className="mt-1 text-[12px] text-ink-muted">{matching.length === 0 ? t('coach.filter.none') : t('coach.filter.shown', { shown: matching.length, total: athletes?.length ?? 0 })}</p>}
                     <div className="mt-1.5 flex flex-wrap gap-2">
-                      {athletes?.map((a) => (
-                        <button key={a.athleteId} type="button" role="radio" aria-checked={target === a.athleteId} data-testid={`assign-athlete-${a.athleteId}`} onClick={() => setTarget(a.athleteId)} className={cn('min-h-11 rounded-pill border px-4 text-[13px]', target === a.athleteId ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line')}>{a.name || t('assign.athlete')}</button>
+                      {chips.map((a) => (
+                        <button key={a.athleteId} type="button" role="radio" aria-checked={target === a.athleteId} data-testid={`assign-athlete-${a.athleteId}`} onClick={() => choose(a.athleteId)} className={cn('min-h-11 rounded-pill border px-4 text-[13px]', target === a.athleteId ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line')}>{nameOf(a.athleteId)}</button>
                       ))}
                     </div>
+                    <ShowMore rest={matching.length - visible.length} onMore={() => setShown((n) => n + PAGE)} />
                   </div>
                   <label className="flex min-h-11 items-start gap-3 text-[13px]">
                     <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} data-testid="assign-consent" className="mt-1 h-5 w-5" />
                     <span>{t('assign.consent')}</span>
                   </label>
                   <p className="text-[12px] text-ink-secondary">{t('assign.note')}</p>
-                  <button type="button" data-testid="assign-send" disabled={!target || !consent || losses.length > 0} onClick={() => void send()} className="k-action min-h-11 px-5 text-[13px] font-semibold disabled:opacity-45">{t('assign.sendButton')}</button>
+                  <button type="button" data-testid="assign-send" disabled={!target || !consent || busy || losses.length > 0} onClick={() => void send()} className="k-action min-h-11 px-5 text-[13px] font-semibold disabled:opacity-45">{t('assign.sendButton')}</button>
                   {state === 'sent' && <p className="text-[13px]" data-testid="assign-sent">{t('assign.sent')}</p>}
                   {state === 'failed' && <p role="alert" className="text-[13px] text-accent-text" data-testid="assign-failed">{t('assign.failed')}</p>}
                 </>
@@ -104,6 +151,7 @@ export function AssignScreen() {
 
           <Panel data-testid="assign-list">
             <PanelHeader title={t('assign.list')} />
+            {actionFailed && <p role="alert" className="px-4 pb-3 text-[13px] text-accent-text" data-testid="assign-action-failed">{t('assign.actionFailed')}</p>}
             {assignments.length === 0 ? (
               <p className="px-4 pb-4 text-[14px] text-ink-secondary">{t('assign.none')}</p>
             ) : (
@@ -120,7 +168,7 @@ export function AssignScreen() {
                     )}
                     <div className="mt-2 flex flex-wrap gap-2">
                       {a.status === 'accepted' && a.shareDone && <button type="button" data-testid={`assignment-progress-${a.id}`} onClick={() => void openProgress(a)} className="min-h-11 rounded-pill border border-line px-4 text-[13px]">{t('assign.progress')}</button>}
-                      {(a.status === 'offered' || a.status === 'accepted') && <button type="button" data-testid={`assignment-withdraw-${a.id}`} onClick={() => void withdrawAssignment(a.id).then(reload)} className="min-h-11 px-3 text-[13px] text-accent-text underline underline-offset-2">{t('assign.withdraw')}</button>}
+                      {(a.status === 'offered' || a.status === 'accepted') && <button type="button" data-testid={`assignment-withdraw-${a.id}`} onClick={() => void withdraw(a.id)} className="min-h-11 px-3 text-[13px] text-accent-text underline underline-offset-2">{t('assign.withdraw')}</button>}
                     </div>
                     {progress?.id === a.id && (
                       <ul className="mt-2 text-[13px]" data-testid={`progress-${a.id}`}>
