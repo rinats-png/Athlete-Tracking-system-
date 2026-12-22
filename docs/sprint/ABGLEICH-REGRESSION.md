@@ -59,8 +59,11 @@ G12 (Widerruf ohne Netz, ab- und angemeldet), G13 (1103 Zeilen), G14 und G14b (a
   das neue Gerät zieht die Freigabe zurück, sobald es abgleicht.
 - **Rot, 2 von 2: E3 mit einer Geräteuhr, die 1 h vorgeht.** Widerrufen, neu eingewilligt, neu freigegeben: beim nächsten Start ist die neue
   Freigabe weg. `mustRetract` vergleicht `updated_at` (Serveruhr) mit `withdrawnAt` (Geräteuhr). Mit richtiger und mit nachgehender Uhr grün.
-- **Rot, 2 von 2: E7 mit einer alten App daneben.** Sie ändert den Trainingsumsatz und lässt die Eintreffzeit weg; eine neue Zusage, die ein
-  neues Gerät ohne Netz erteilt hat, gilt danach als widerrufen. Das ist W1 in der Übergangszeit.
+- **Rot, 3 von 3: E7 mit einer alten App daneben.** Sie ändert den Trainingsumsatz und lässt die Eintreffzeit weg; eine neue Zusage, die ein
+  neues Gerät ohne Netz erteilt hat, gilt danach als widerrufen. Ein dort neu eingetragener Befund wird vom Gerät gelöscht (1 Lauf).
+  Entschieden: beheben mit einer Kennung je Zusage. Der Fall erwartet jetzt: nichts verloren, nichts ungefragt gesendet.
+- **Rot, 1 von 1: E8.** Die alte App mit einer Uhr, die 1 h nachgeht, widerruft und willigt neu ein: die Freigabe von vor dem Widerruf
+  bleibt stehen, der Trainer liest weiter. Dieselbe Ursache wie E3.
 - W4 rot (1 Lauf), dort nicht behoben. G14 und G14b mit `92a348e4` als alter App grün (1 Lauf).
 
 **Stand `92a348e4`, Tor für ausgehende Schreibaufrufe** (mit den Migrationen `consent_cleared` und `20261222140000`), je 2 Läufe grün:

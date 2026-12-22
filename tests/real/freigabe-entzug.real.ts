@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { abgleichen, abmelden, aktiver, anmelden, type Geraet } from './geraet'
-import { befunde, einGeraet, gesundheit, laborErlaubt, laborWiderrufen, neu, offen, schichtAbgleichen, trainerMitSchluessel, verknuepfen, zweiGeraete } from './schicht'
+import { befund, befunde, einGeraet, gesundheit, laborErlaubt, laborWiderrufen, lebende, neu, offen, schichtAbgleichen, trainerMitSchluessel, verknuepfen, zweiGeraete } from './schicht'
 import { anfrage, APP, ausfuehren, festhalten, konto, sql, type Konto } from './stack'
 
 /**
@@ -166,8 +166,9 @@ test.describe('alte App-Fassung daneben', () => {
     expect(zahl(k)).toBe(0)
   })
 
-  test('E7 die alte App ändert nur den Trainingsumsatz, nachdem ein neues Gerät neu eingewilligt hat: Zusage und Befund bleiben', async ({ browser }) => {
-    // W1 mit einem Gerät, das die Eintreffzeit nicht kennt und beim Schreiben weglässt.
+  test('E7 die alte App ändert nur den Trainingsumsatz, nachdem ein neues Gerät neu eingewilligt hat: nichts geht verloren, nichts geht ungefragt hinaus', async ({ browser }) => {
+    // W1 mit einem Gerät, das die neuen Angaben zur Zusage nicht kennt und beim Schreiben weglässt.
+    // Danach ist die Zusage unklar: einmal nachfragen, bis dahin weder löschen noch senden.
     const { k, eins, phrase } = await einGeraet(browser, 'e7', { vorher: aktualisieren })
     const alt = await neu(browser, 'Gerät mit alter App')
     await anmelden(alt, k)
@@ -182,11 +183,35 @@ test.describe('alte App-Fassung daneben', () => {
     await abgleichen(drei)
     drei.netz = false
     await einwilligen(drei)
+    await befund(drei, 61, '2026-11-02')
     await gesundheit(alt)
     await alt.page.getByLabel('Geschätzter Trainingsumsatz je Tag').fill('500')
     await schichtAbgleichen(alt, phrase)
     await schichtAbgleichen(drei, phrase)
-    festhalten('e7', { erlaubt: await laborErlaubt(drei) })
-    expect(await laborErlaubt(drei), 'die neue Zusage gilt').toBe(true)
+    const ende = { drei: await befunde(drei), server: lebende(k) }
+    festhalten('e7', { ende, erlaubt: await laborErlaubt(drei) })
+    expect.soft(ende.drei, 'der neue Befund ist noch auf dem Gerät').toEqual([61])
+    expect(ende.server, 'auf dem Server steht nur die Angabe zur Einwilligung').toBe(1)
+  })
+
+  test('E8 die alte App, deren Uhr 1 h nachgeht, widerruft und willigt neu ein: die alte Freigabe bleibt nicht stehen', async ({ browser }) => {
+    const { trainer } = await trainerMitSchluessel(browser, 'e8-tr')
+    const { k, eins: alt, phrase } = await einGeraet(browser, 'e8', { uhrMs: -STUNDE })
+    const neues = await neu(browser, 'Gerät mit neuer App')
+    await aktualisieren(neues)
+    await anmelden(neues, k)
+    await abgleichen(neues)
+    await schichtAbgleichen(neues, phrase)
+    await verknuepfen(trainer, k)
+    await freigeben(neues, k)
+    await laborWiderrufen(alt)
+    await einwilligen(alt)
+    await schichtAbgleichen(alt, phrase)
+    const vorher = zahl(k)
+    await schichtAbgleichen(neues, phrase)
+    await starten(neues)
+    festhalten('e8', { vorher, ende: zahl(k), einwilligung: (await aktiver(neues)).health.consents })
+    expect(vorher, 'Ausgangslage: die alte App lässt sie stehen').toBe(1)
+    expect(zahl(k)).toBe(0)
   })
 })
