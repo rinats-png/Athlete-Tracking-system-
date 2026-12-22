@@ -936,7 +936,12 @@
     "formulas": "De beräknade värdenas ursprung",
     "formulaSource": "Källa: {{source}}.",
     "formulaProvisional": "Preliminär: definierad av appen, ingen publicerad formel.",
-    "themeHint": "På skärmen följer rapporten valt utseende. Utskriven och som PDF har den alltid ljus bakgrund — det sparar bläck och läses bäst på papper."
+    "themeHint": "På skärmen följer rapporten valt utseende. Utskriven och som PDF har den alltid ljus bakgrund — det sparar bläck och läses bäst på papper.",
+    "testCount": "Mätta test",
+    "comparison": "Jämförelse",
+    "selfOnly": "ingen jämförelsegrupp, bara egna värden",
+    "anchorOnly": "referensvärde utan nivå",
+    "notMeasured": "Inte mätt: {{names}}. Ett saknat test bedöms inte."
   },
   "analysis": {
     "title": "Analys",
@@ -3081,7 +3086,9 @@
       "history": "Historik",
       "analysis": "Analys",
       "report": "Rapport",
-      "overview": "Detaljerad översikt"
+      "overview": "Detaljerad översikt",
+      "values": "Alla värden",
+      "reminders": "Planerade omtester"
     }
   },
   "week": {
@@ -3930,7 +3937,30 @@
     "closed": "För en beräknad plan saknas fortfarande:",
     "reliabilityMissing": "Den totala datatillförlitligheten är fortfarande för låg.",
     "planTests": "Planera tester",
-    "preview": "Utvecklarförhandsvisning: beräkna ändå"
+    "preview": "Utvecklarförhandsvisning: beräkna ändå",
+    "alt": {
+      "title": "Andra vägar",
+      "noPlan": "Det finns ännu ingen passande beräknad plan för {{sport}}. KYDON ersätter den inte med en plan från en annan sport.",
+      "noCompute": "Det finns ännu ingen beräknad plan för {{sport}}. Dina mätningar och din rapport gäller ändå.",
+      "closed": "För en tillförlitlig bedömning saknas:",
+      "free": {
+        "name": "Fri träning",
+        "why": "Du väljer och loggar övningarna själv. Bra om du redan vet vad du vill träna."
+      },
+      "own": {
+        "name": "Egen plan",
+        "why": "Du sätter själv ihop pass och veckor. KYDON föreskriver ingen dos."
+      },
+      "block": {
+        "name": "Utvecklingsblock",
+        "why": "Ett tidsbegränsat block från biblioteket, mät sedan igen. Ingen lucka är belagd än; kontrollera att planen passar din sport.",
+        "whyGap": "Ett tidsbegränsat block, eftersom din största belagda lucka gäller {{dimension}}. Kontrollera att planen passar din sport och mät sedan igen."
+      },
+      "external": {
+        "name": "Extern coachning",
+        "why": "Ge din rapport till en tränare eller mottagning och träna där."
+      }
+    }
   },
   "why": {
     "title": "Varför det här passet?",
@@ -6325,5 +6355,20 @@
     "confirmed": "Bekräftat – du kan börja.",
     "cameraEstimate": "Kameraräkningen är en uppskattning och har inte kontrollerats mot videoräkning. Kontrollera antalet efter varje set.",
     "cameraManual": "Utan kamera: sätt ihop passet själv och registrera för hand"
+  },
+  "retest": {
+    "title": "Planera omtest",
+    "since": "Intervallet räknas från senaste mätningen {{date}}.",
+    "tooOld": "Senaste mätningen är från {{date}}. Mät igen nu och planera sedan nästa omtest.",
+    "weeks": "{{n}} veckor",
+    "planned": "Planerat till {{date}}.",
+    "due": "Förfallet sedan {{date}}.",
+    "off": "Påminnelser är avstängda; datumet finns kvar.",
+    "now": "Mät nu",
+    "manage": "Alla påminnelser",
+    "listTitle": "Planerade omtester",
+    "listEmpty": "Inget är planerat än. Öppna ett test i historiken och välj intervall.",
+    "remove": "Ta bort",
+    "removeNamed": "Ta bort planeringen för {{test}}"
   }
 }

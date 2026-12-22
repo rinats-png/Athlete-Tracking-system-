@@ -936,7 +936,12 @@
     "formulas": "Origine des valeurs calculées",
     "formulaSource": "Source : {{source}}.",
     "formulaProvisional": "Provisoire : défini par cette app, pas une formule publiée.",
-    "themeHint": "À l'écran, le rapport suit l'apparence choisie. Imprimé et en PDF, il est toujours sur fond clair — cela économise l'encre et se lit mieux sur papier."
+    "themeHint": "À l'écran, le rapport suit l'apparence choisie. Imprimé et en PDF, il est toujours sur fond clair — cela économise l'encre et se lit mieux sur papier.",
+    "testCount": "Tests mesurés",
+    "comparison": "Comparaison",
+    "selfOnly": "pas de groupe de comparaison, uniquement tes propres valeurs",
+    "anchorOnly": "valeur repère sans niveau",
+    "notMeasured": "Non mesuré : {{names}}. Un test manquant n’est pas évalué."
   },
   "analysis": {
     "title": "Analyse",
@@ -3081,7 +3086,9 @@
       "history": "Historique",
       "analysis": "Analyse",
       "report": "Rapport",
-      "overview": "Vue d'ensemble détaillée"
+      "overview": "Vue d'ensemble détaillée",
+      "values": "Toutes les valeurs",
+      "reminders": "Nouveaux tests prévus"
     }
   },
   "week": {
@@ -3930,7 +3937,30 @@
     "closed": "Pour un plan calculé, il manque encore :",
     "reliabilityMissing": "La fiabilité globale des données est encore trop basse.",
     "planTests": "Planifier des tests",
-    "preview": "Aperçu développeur : calculer quand même"
+    "preview": "Aperçu développeur : calculer quand même",
+    "alt": {
+      "title": "Autres possibilités",
+      "noPlan": "Il n’existe pas encore de plan calculé adapté à {{sport}}. KYDON ne le remplace pas par le plan d’un autre sport.",
+      "noCompute": "Il n’y a pas encore de plan calculé pour {{sport}}. Tes mesures et ton bilan restent valables.",
+      "closed": "Pour une évaluation fiable, il manque encore :",
+      "free": {
+        "name": "Entraînement libre",
+        "why": "Tu choisis et notes toi-même les exercices. Utile si tu sais déjà ce que tu veux travailler."
+      },
+      "own": {
+        "name": "Plan personnel",
+        "why": "Tu composes toi-même les séances et les semaines. KYDON n’impose aucune charge."
+      },
+      "block": {
+        "name": "Bloc de développement",
+        "why": "Un bloc limité dans le temps issu de la bibliothèque, puis une nouvelle mesure. Aucune lacune n’est encore établie ; vérifie que le plan convient à ton sport.",
+        "whyGap": "Un bloc limité dans le temps, car ta plus grande lacune établie concerne : {{dimension}}. Vérifie que le plan convient à ton sport, puis mesure à nouveau."
+      },
+      "external": {
+        "name": "Accompagnement externe",
+        "why": "Transmets ton bilan à un entraîneur ou à un cabinet et entraîne-toi avec eux."
+      }
+    }
   },
   "why": {
     "title": "Pourquoi cette séance ?",
@@ -6325,5 +6355,20 @@
     "confirmed": "Confirmé – tu peux commencer.",
     "cameraEstimate": "Le comptage par caméra est une estimation qui n’a pas été vérifiée par comptage vidéo. Vérifie le nombre après chaque série.",
     "cameraManual": "Sans caméra : compose ta séance et saisis-la à la main"
+  },
+  "retest": {
+    "title": "Planifier un nouveau test",
+    "since": "Intervalle compté à partir de la dernière mesure du {{date}}.",
+    "tooOld": "La dernière mesure date du {{date}}. Mesure à nouveau maintenant, puis planifie la suite.",
+    "weeks": "{{n}} semaines",
+    "planned": "Prévu le {{date}}.",
+    "due": "Dû depuis le {{date}}.",
+    "off": "Les rappels sont désactivés ; la date reste enregistrée.",
+    "now": "Mesurer maintenant",
+    "manage": "Tous les rappels",
+    "listTitle": "Nouveaux tests prévus",
+    "listEmpty": "Rien de prévu. Ouvre un test dans l’historique et choisis l’intervalle.",
+    "remove": "Retirer",
+    "removeNamed": "Retirer la planification de {{test}}"
   }
 }

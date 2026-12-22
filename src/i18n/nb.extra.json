@@ -936,7 +936,12 @@
     "formulas": "Opphav for de beregnede verdiene",
     "formulaSource": "Kilde: {{source}}.",
     "formulaProvisional": "Foreløpig: definert av denne appen, ikke en publisert formel.",
-    "themeHint": "På skjermen følger rapporten valgt utseende. Utskrevet og som PDF har den alltid lys bakgrunn — det sparer blekk og leses best på papir."
+    "themeHint": "På skjermen følger rapporten valgt utseende. Utskrevet og som PDF har den alltid lys bakgrunn — det sparer blekk og leses best på papir.",
+    "testCount": "Målte tester",
+    "comparison": "Sammenligning",
+    "selfOnly": "ingen sammenligningsgruppe, bare egne verdier",
+    "anchorOnly": "referanseverdi uten nivå",
+    "notMeasured": "Ikke målt: {{names}}. En manglende test vurderes ikke."
   },
   "analysis": {
     "title": "Analyse",
@@ -3081,7 +3086,9 @@
       "history": "Historikk",
       "analysis": "Analyse",
       "report": "Rapport",
-      "overview": "Detaljert oversikt"
+      "overview": "Detaljert oversikt",
+      "values": "Alle verdier",
+      "reminders": "Planlagte nye tester"
     }
   },
   "week": {
@@ -3930,7 +3937,30 @@
     "closed": "For en beregnet plan mangler fortsatt:",
     "reliabilityMissing": "Den samlede datapåliteligheten er fortsatt for lav.",
     "planTests": "Planlegg tester",
-    "preview": "Utviklerforhåndsvisning: beregn likevel"
+    "preview": "Utviklerforhåndsvisning: beregn likevel",
+    "alt": {
+      "title": "Andre veier",
+      "noPlan": "Det finnes ennå ingen passende beregnet plan for {{sport}}. KYDON erstatter den ikke med en plan fra en annen idrett.",
+      "noCompute": "Det finnes ennå ingen beregnet plan for {{sport}}. Målingene og rapporten din gjelder likevel.",
+      "closed": "For en pålitelig vurdering mangler:",
+      "free": {
+        "name": "Fri trening",
+        "why": "Du velger og logger øvelsene selv. Nyttig hvis du allerede vet hva du vil trene."
+      },
+      "own": {
+        "name": "Egen plan",
+        "why": "Du setter selv sammen økter og uker. KYDON foreskriver ingen dose."
+      },
+      "block": {
+        "name": "Utviklingsblokk",
+        "why": "En tidsbegrenset blokk fra biblioteket, mål deretter på nytt. Ingen svakhet er påvist ennå; sjekk at planen passer idretten din.",
+        "whyGap": "En tidsbegrenset blokk, fordi den største påviste svakheten din er {{dimension}}. Sjekk at planen passer idretten din, og mål deretter på nytt."
+      },
+      "external": {
+        "name": "Ekstern veiledning",
+        "why": "Gi rapporten til en trener eller klinikk og tren der."
+      }
+    }
   },
   "why": {
     "title": "Hvorfor denne økten?",
@@ -6325,5 +6355,20 @@
     "confirmed": "Bekreftet – du kan starte.",
     "cameraEstimate": "Kameratellingen er et anslag og er ikke kontrollert mot videotelling. Sjekk tallet etter hvert sett.",
     "cameraManual": "Uten kamera: sett sammen økten selv og registrer for hånd"
+  },
+  "retest": {
+    "title": "Planlegg ny test",
+    "since": "Intervallet regnes fra siste måling {{date}}.",
+    "tooOld": "Siste måling er fra {{date}}. Mål på nytt nå, og planlegg deretter neste test.",
+    "weeks": "{{n}} uker",
+    "planned": "Planlagt til {{date}}.",
+    "due": "Forfalt siden {{date}}.",
+    "off": "Påminnelser er av; datoen er fortsatt lagret.",
+    "now": "Mål nå",
+    "manage": "Alle påminnelser",
+    "listTitle": "Planlagte nye tester",
+    "listEmpty": "Ingenting er planlagt ennå. Åpne en test i historikken og velg intervall.",
+    "remove": "Fjern",
+    "removeNamed": "Fjern planen for {{test}}"
   }
 }

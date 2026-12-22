@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Bell, CalendarArrowDown } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
@@ -9,7 +9,7 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { reminderSettingsOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { dueTests, suggestedIntervalDays } from '@/domain/reminders'
+import { dueTests, plannedRetests, suggestedIntervalDays } from '@/domain/reminders'
 import { DEFAULT_RETEST_DAYS } from '@/domain/nextTest'
 import { getTest } from '@/data/testCatalog'
 import { formatDate } from '@/lib/format'
@@ -17,6 +17,7 @@ import { downloadFile } from '@/lib/export/csv'
 import { buildIcs } from '@/lib/export/ics'
 import { notifyPermission, requestNotifyPermission } from '@/lib/notify'
 import { PushPanel } from '@/features/push/PushPanel'
+import { PlanRetest } from './PlanRetest'
 import type { NotifyPermission } from '@/lib/notify'
 import { pick } from '@/i18n/pick'
 
@@ -28,6 +29,10 @@ export function RemindersScreen() {
   const settings = reminderSettingsOf(data.profile)
   const due = useMemo(() => dueTests(data.results, settings), [data.results, settings])
   const overdue = due.filter((d) => d.overdueDays >= 0)
+  const planned = useMemo(() => plannedRetests(data.results, settings), [data.results, settings])
+  // Planen geht auch hier: der verlangte Test (`?test=`), sonst der zuletzt gemessene.
+  const [params] = useSearchParams()
+  const planSlug = params.get('test') ?? due.reduce<(typeof due)[number] | null>((a, d) => (a == null || d.lastPerformedAt > a.lastPerformedAt ? d : a), null)?.slug
   const [permission, setPermission] = useState<NotifyPermission>(() => notifyPermission())
 
   const loadCalendar = () => {
@@ -50,6 +55,32 @@ export function RemindersScreen() {
         </Link>
       </Button>
       <ScreenHeader eyebrow={t('reminders.eyebrow')} title={t('reminders.title')} intro={t('reminders.intro')} />
+
+      {planSlug && <PlanRetest slug={planSlug} className="mb-4" />}
+
+      <Panel className="mb-4" data-testid="retest-list">
+        <PanelHeader title={t('retest.listTitle')} subtitle={settings.remindersEnabled ? undefined : t('retest.off')} />
+        {planned.length === 0 ? (
+          <p className="px-4 py-3 text-[13px] text-ink-secondary">{t('retest.listEmpty')}</p>
+        ) : (
+          <ul className="divide-y divide-line">
+            {planned.map((d) => {
+              const name = pick(getTest(d.slug)?.name, locale) ?? d.slug
+              return (
+                <li key={d.slug} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5" data-testid={`retest-item-${d.slug}`}>
+                  <span className="min-w-0">
+                    <Link to={`/verlauf/test/${d.slug}`} className="inline-flex min-h-6 items-center text-[14px] font-medium">{name}</Link>
+                    <span className="block text-[12px] text-ink-secondary">{t(d.overdueDays >= 0 ? 'retest.due' : 'retest.planned', { date: formatDate(d.dueOn, locale) })}</span>
+                  </span>
+                  <Button variant="ghost" size="sm" aria-label={t('retest.removeNamed', { test: name })} onClick={() => setInterval(d.slug, null)}>
+                    {t('retest.remove')}
+                  </Button>
+                </li>
+              )
+            })}
+          </ul>
+        )}
+      </Panel>
 
       <div className="grid gap-4 lg:grid-cols-2 [&>*]:min-w-0">
         <Panel>

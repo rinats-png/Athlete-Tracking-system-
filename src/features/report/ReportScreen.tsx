@@ -4,15 +4,14 @@ import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Download, Printer } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { disciplineById } from '@/data/sportProfiles'
+import { coreSlugs, disciplineById } from '@/data/sportProfiles'
 import { FORMULA_REGISTRY } from '@/domain/formulaRegistry'
 import { resultsForAssessment, coveredDimensions, missingDimensions } from '@/domain/assessment'
 import { baselineComparisons, confidenceScore, testTrend } from '@/domain/analytics'
 import { buildInsights } from '@/domain/insights'
 import { assessQuality } from '@/domain/dataQuality'
 import { radarProfile } from '@/lib/scoring'
-import { lookupCandidate } from '@/domain/benchmark'
-import { isModelPercentile, percentileShort } from '@/domain/referenceSelection'
+import { isModelPercentile, percentileShort, selectForResult } from '@/domain/referenceSelection'
 import { getTest } from '@/data/testCatalog'
 import { ageFromBirthDate, formatDate, formatNumber, formatSigned } from '@/lib/format'
 import { axisLabel } from '@/data/profileAxes'
@@ -30,6 +29,9 @@ import type { StoredResult } from '@/lib/store/localStore'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
 import { localDay } from '@/domain/diary'
+import { plannedRetests } from '@/domain/reminders'
+import { athleteNames } from '@/domain/athleteName'
+import { reminderSettingsOf } from '@/features/shared/profileContext'
 import { ratingContextOf } from '@/domain/referenceSelection'
 
 /**
@@ -49,7 +51,7 @@ export function ReportScreen() {
   const { id } = useParams()
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, athleteNotes, focuses } = useAppData()
+  const { data, athleteNotes, focuses, athletes, activeAthleteId } = useAppData()
   // Anforderungskontur der Disziplin, sofern eine gewählt ist.
   const discipline = disciplineById(data.profile.disciplineId ?? '')
   const [searchParams] = useSearchParams()
@@ -108,9 +110,15 @@ export function ReportScreen() {
   )
   const showInsights = searchParams.get('hinweise') !== 'aus'
 
-  const athlete =
-    [data.profile.firstName, data.profile.lastName].filter(Boolean).join(' ') ||
-    t('report.anonymousAthlete')
+  // Derselbe Name wie in den Listen (`domain/athleteName.ts`).
+  const athlete = athleteNames(athletes).get(activeAthleteId) || t('report.anonymousAthlete')
+  // Gezählt werden gemessene Tests, nicht Messungen. Ein Pflichttest ohne
+  // Messung steht als «nicht gemessen» da und wird nicht bewertet.
+  const testsMeasured = new Set(results.filter((r) => r.score != null).map((r) => r.testSlug)).size
+  const everMeasured = new Set(data.results.filter((r) => r.score != null).map((r) => r.testSlug))
+  const notMeasured = (discipline ? coreSlugs(discipline) : []).filter((slug) => !everMeasured.has(slug))
+  const planned = plannedRetests(data.results, reminderSettingsOf(data.profile))
+  const nextDate = insights.next.basis === 'planned' ? insights.next.date : (planned[0]?.dueOn ?? insights.next.date)
   const age = ageFromBirthDate(data.profile.birthDate)
 
   /*
@@ -244,7 +252,7 @@ export function ReportScreen() {
                   : formatDate(new Date().toISOString(), locale)
               }
             />
-            <CoverField label={t('report.testsMeasured')} value={String(results.length)} />
+            <CoverField label={t('report.testCount')} value={String(testsMeasured)} />
             <CoverField
               label={t('report.axesCovered')}
               value={`${covered.length} / ${PERFORMANCE_DIMENSIONS.length}`}
@@ -256,7 +264,7 @@ export function ReportScreen() {
 
       <Section no={++sectionNo} title={t('report.summary')}>
         <dl className="grid grid-cols-2 gap-x-6 gap-y-2 text-[13px] sm:grid-cols-4">
-          <Figure label={t('report.testsMeasured')} value={String(results.length)} />
+          <Figure label={t('report.testCount')} value={String(testsMeasured)} />
           <Figure
             label={t('report.axesCovered')}
             value={`${covered.length} / ${PERFORMANCE_DIMENSIONS.length}`}
@@ -264,13 +272,18 @@ export function ReportScreen() {
           <Figure label={t('analysis.confidence')} value={`${confidence.score} / 100`} />
           <Figure
             label={t('insights.nextAssessment')}
-            value={insights.next.date ? formatDate(insights.next.date, locale) : '—'}
+            value={nextDate ? formatDate(nextDate, locale) : '—'}
           />
         </dl>
 
         {missing.length > 0 && (
           <p className="mt-3 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed">
             {t('report.gaps', { axes: missing.map((d) => t(`dimensions.${d}`)).join(', ') })}
+          </p>
+        )}
+        {notMeasured.length > 0 && (
+          <p className="mt-2 text-[12px] leading-relaxed text-ink-secondary" data-testid="report-not-measured">
+            {t('report.notMeasured', { names: notMeasured.map((slug) => pick(getTest(slug)?.name, locale) ?? slug).join(', ') })}
           </p>
         )}
       </Section>
@@ -338,14 +351,18 @@ export function ReportScreen() {
               <th scope="col">{t('table.test')}</th>
               <th scope="col">{t('report.date')}</th>
               <th scope="col">{t('table.value')}</th>
-              <th scope="col">{t('table.percentile')}</th>
+              <th scope="col">{t('report.comparison')}</th>
               <th scope="col">{t('table.quality')}</th>
             </tr>
           </thead>
           <tbody>
             {results.map((result) => {
               const test = getTest(result.testSlug)
-              const candidate = lookupCandidate(result, ratingContextOf(data.profile))
+              // Dieselbe Auswahl wie alle Oberflächen (Vertrag a): Perzentil vor Stufe,
+              // und die Vergleichsgruppe steht bei jedem Wert.
+              const selection = test ? selectForResult(result, ratingContextOf(data.profile)) : null
+              const candidate = selection?.percentile ?? selection?.primary ?? null
+              const reference = candidate ?? selection?.all[0] ?? null
               const quality = assessQuality(result)
               return (
                 <tr key={result.id}>
@@ -358,14 +375,13 @@ export function ReportScreen() {
                   <td className="num">
                     {formatResultValue(result, locale, data.profile.unitSystem)}
                   </td>
-                  <td className="num">
-                    {candidate ? percentileShort(candidate.comparison) : '—'}
-                    {candidate && (
-                      <span className="block text-[11px] text-ink-muted">
-                        {pick(candidate.comparison.entry.cohortLabel, locale)}
-                        {isModelPercentile(candidate.comparison) && ` · ${t('result.modelPercentile')}`}
-                      </span>
-                    )}
+                  <td className="num" data-rule={reference?.ruleId}>
+                    {candidate?.comparison.percentile != null ? percentileShort(candidate.comparison) : candidate?.level ? t(`rating.levels.${candidate.level}`) : '—'}
+                    <span className="block text-[11px] text-ink-muted" data-testid={`report-group-${result.testSlug}`}>
+                      {reference ? pick(reference.comparison.entry.cohortLabel, locale) : t('report.selfOnly')}
+                      {reference && !candidate && ` · ${t('report.anchorOnly')}`}
+                      {candidate && isModelPercentile(candidate.comparison) && ` · ${t('result.modelPercentile')}`}
+                    </span>
                   </td>
                   <td>{t(`quality.status.${quality.status}`)}</td>
                 </tr>
@@ -551,6 +567,19 @@ export function ReportScreen() {
           <p className="mt-2 text-[11px] leading-relaxed text-ink-muted">
             {t('emphasis.disclaimer')}
           </p>
+        </Section>
+      )}
+
+      {planned.length > 0 && (
+        <Section no={++sectionNo} title={t('retest.listTitle')}>
+          <ul className="space-y-1 text-[12px]" data-testid="report-retests">
+            {planned.map((d) => (
+              <li key={d.slug} className="flex justify-between gap-3">
+                <span>{pick(getTest(d.slug)?.name, locale) ?? d.slug}</span>
+                <span className="num">{formatDate(d.dueOn, locale)}</span>
+              </li>
+            ))}
+          </ul>
         </Section>
       )}
 
