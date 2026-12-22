@@ -1,3 +1,4 @@
+import { PersonName } from './PersonName'
 import { useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ArrowRight, ChevronDown } from 'lucide-react'
@@ -68,7 +69,7 @@ export function StationEntryCard({
       }}
     >
       <p className="eyebrow">{t('testDay.entry')}</p>
-      <p className="mt-2 text-[28px] leading-tight font-bold tracking-[-0.02em] [overflow-wrap:anywhere] hyphens-auto" data-testid="station-entry-name">{name}</p>
+      <p className="mt-2 text-[28px] leading-tight font-bold tracking-[-0.02em] [overflow-wrap:anywhere] hyphens-auto" data-testid="station-entry-name"><PersonName name={name} /></p>
       <p className="mt-2 text-[14px] text-[color:var(--k-deep-soft)]">{stationLabel}</p>
 
       {!locked && methodChoicesFor(test.slug).length > 0 && (

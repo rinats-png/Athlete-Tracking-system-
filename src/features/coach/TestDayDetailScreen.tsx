@@ -1,3 +1,4 @@
+import { PersonName, PersonNames } from './PersonName'
 import { useAthleteNames } from './useAthleteNames'
 import { teamRoster } from '@/domain/athleteName'
 import { useMemo, useState, useSyncExternalStore } from 'react'
@@ -343,7 +344,7 @@ export function TestDayDetailScreen() {
                     )}
                     {/* Im Druck stehen die Namen immer: das Blatt sagt, wer wo anfängt. */}
                     <span className={`mt-0.5 text-[11px] font-normal text-ink-muted ${group.length > NAMES_OPEN && !showNames ? 'hidden print:block' : 'block'}`}>
-                      {group.map(nameOf).join(', ') || '—'}
+                      {group.length > 0 ? <PersonNames names={group.map(nameOf)} /> : '—'}
                     </span>
                   </th>
                 ))}
@@ -456,7 +457,7 @@ export function TestDayDetailScreen() {
                       disabled={!on && day.athleteIds.length >= MAX_PARTICIPANTS}
                       onChange={() => saveTestDay(withAttendance(day, athlete.id, on ? 'out' : 'present'))}
                     />
-                    <span className="min-w-0 [overflow-wrap:anywhere]">{nameOf(athlete.id)}</span>
+                    <span className="min-w-0 [overflow-wrap:anywhere]"><PersonName name={nameOf(athlete.id)} /></span>
                   </label>
                   <button
                     type="button"

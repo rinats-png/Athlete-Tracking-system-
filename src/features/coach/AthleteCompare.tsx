@@ -1,3 +1,4 @@
+import { PersonName } from './PersonName'
 import { useAthleteNames } from './useAthleteNames'
 import { teamRoster } from '@/domain/athleteName'
 import { useMemo, useState } from 'react'
@@ -107,7 +108,7 @@ export function AthleteCompare() {
                     )
                   }
                 />
-                {nameOf(athlete.id)}
+                <PersonName name={nameOf(athlete.id)} />
               </label>
             )
           })}
@@ -130,7 +131,7 @@ export function AthleteCompare() {
                     <th className="label-tag px-3 py-2 font-semibold">{t('compare.axes')}</th>
                     {selected.map((a) => (
                       <th key={a.id} className="label-tag px-3 py-2 font-semibold">
-                        {nameOf(a.id)}
+                        <PersonName name={nameOf(a.id)} />
                       </th>
                     ))}
                   </tr>
@@ -203,7 +204,7 @@ function TestBlock({ comparison, locale }: { comparison: TestComparison; locale:
                 <tr key={entry.athleteId} className="border-b border-line/60">
                   <td className="px-3 py-2">
                     <span className="readout mr-2">{entry.rank}</span>
-                    {nameOf(entry.athleteId)}
+                    <PersonName name={nameOf(entry.athleteId)} />
                   </td>
                   <td className="readout px-3 py-2">
                     {shown.value}

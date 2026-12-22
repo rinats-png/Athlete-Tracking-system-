@@ -1,3 +1,4 @@
+import { PersonName } from './PersonName'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -87,7 +88,7 @@ export function CoachProofScreen() {
                   <tbody>
                     {proof.athletes.map((a) => (
                       <tr key={a.athleteId} className="border-b border-line last:border-b-0" data-testid="proof-row">
-                        <th scope="row" className="px-3 py-2 text-left font-normal whitespace-nowrap">{a.name || t('coach.unnamed')}</th>
+                        <th scope="row" className="min-w-40 px-3 py-2 text-left font-normal"><PersonName name={a.name || t('coach.unnamed')} /></th>
                         <td className="readout px-2 py-2 text-right tabular-nums">{a.testsCompared}</td>
                         <td className="readout px-2 py-2 text-right tabular-nums text-good">{a.gains}</td>
                         <td className={cn('readout px-2 py-2 text-right tabular-nums', a.drops > 0 && 'text-critical')}>{a.drops}</td>

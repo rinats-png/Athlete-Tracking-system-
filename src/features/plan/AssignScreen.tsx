@@ -1,3 +1,4 @@
+import { PersonName } from '@/features/coach/PersonName'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -132,7 +133,7 @@ export function AssignScreen() {
                     {query && <p role="status" className="mt-1 text-[12px] text-ink-muted">{matching.length === 0 ? t('coach.filter.none') : t('coach.filter.shown', { shown: matching.length, total: athletes?.length ?? 0 })}</p>}
                     <div className="mt-1.5 flex flex-wrap gap-2">
                       {chips.map((a) => (
-                        <button key={a.athleteId} type="button" role="radio" aria-checked={target === a.athleteId} data-testid={`assign-athlete-${a.athleteId}`} onClick={() => choose(a.athleteId)} className={cn('min-h-11 rounded-pill border px-4 text-[13px]', target === a.athleteId ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line')}>{nameOf(a.athleteId)}</button>
+                        <button key={a.athleteId} type="button" role="radio" aria-checked={target === a.athleteId} data-testid={`assign-athlete-${a.athleteId}`} onClick={() => choose(a.athleteId)} className={cn('min-h-11 rounded-pill border px-4 text-[13px]', target === a.athleteId ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line')}><PersonName name={nameOf(a.athleteId)} /></button>
                       ))}
                     </div>
                     <ShowMore rest={matching.length - visible.length} onMore={() => setShown((n) => n + PAGE)} />
@@ -159,7 +160,7 @@ export function AssignScreen() {
               <ul>
                 {assignments.map((a) => (
                   <li key={a.id} className="border-t border-line px-4 py-3 first:border-t-0" data-testid={`assignment-${a.id}`}>
-                    <p className="font-display text-[15px] font-semibold">{a.name || t('offers.unnamed')} · {nameOf(a.athleteId)}</p>
+                    <p className="font-display text-[15px] font-semibold">{a.name || t('offers.unnamed')} · <PersonName name={nameOf(a.athleteId)} /></p>
                     <p className="text-[12px] text-ink-secondary" data-testid={`assignment-status-${a.id}`}>{t(`assign.status.${a.status}`)}</p>
                     {a.status === 'accepted' && (
                       <p className="mt-1 text-[12px] text-ink-secondary" data-testid={`assignment-shares-${a.id}`}>

@@ -1,3 +1,4 @@
+import { PersonNames } from './PersonName'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Printer } from 'lucide-react'
@@ -36,7 +37,7 @@ export function TestDayReport({ day }: { day: StoredTestDay }) {
   const absent = filter.filtered.filter((a) => day.absentIds.includes(a.id))
   // Stationszahlen gelten für dieselbe Auswahl wie die Namen.
   const shownDay = filter.active ? { ...day, athleteIds: day.athleteIds.filter((id) => inFilter.has(id)) } : day
-  const names = (list: { id: string }[]) => list.map((a) => nameOf(a.id)).join(', ')
+  const names = (list: { id: string }[]) => <PersonNames names={list.map((a) => nameOf(a.id))} />
   const num = (v: number | null) => (v == null ? '—' : formatNumber(v, locale, 2))
 
   return (
@@ -73,7 +74,7 @@ export function TestDayReport({ day }: { day: StoredTestDay }) {
           <p>{t('testDay.presentCount', { count: present.length })}</p>
           <p className="text-ink-secondary">
             {t('testDay.absentCount', { count: absent.length })}
-            {absent.length > 0 && `: ${names(absent)}`}
+            {absent.length > 0 && <>: {names(absent)}</>}
           </p>
         </div>
       </Panel>
@@ -104,8 +105,8 @@ export function TestDayReport({ day }: { day: StoredTestDay }) {
                       {test && <span className="text-ink-muted"> · {test.primaryUnit}</span>}
                     </th>
                     <td role="cell" className="readout px-3 py-2 max-sm:border-0! max-sm:p-0! max-sm:py-1! max-sm:col-span-3!"><Label>{t('testDay.progress')}</Label>{t('testDay.progressOf', { measured: station.measured, planned: station.planned })}</td>
-                    <td role="cell" className="px-3 py-2 [overflow-wrap:anywhere] max-sm:border-0! max-sm:p-0! max-sm:py-1! max-sm:col-span-3!"><Label>{t('testDay.skippedState')}</Label>{skipped.length === 0 ? '—' : `${skipped.length}: ${names(skipped)}`}</td>
-                    <td role="cell" className="px-3 py-2 [overflow-wrap:anywhere] max-sm:border-0! max-sm:p-0! max-sm:py-1! max-sm:col-span-3!"><Label>{t('testDay.openState')}</Label>{open.length === 0 ? '—' : `${open.length}: ${names(open)}`}</td>
+                    <td role="cell" className="px-3 py-2 [overflow-wrap:anywhere] max-sm:border-0! max-sm:p-0! max-sm:py-1! max-sm:col-span-3!"><Label>{t('testDay.skippedState')}</Label>{skipped.length === 0 ? '—' : <>{skipped.length}: {names(skipped)}</>}</td>
+                    <td role="cell" className="px-3 py-2 [overflow-wrap:anywhere] max-sm:border-0! max-sm:p-0! max-sm:py-1! max-sm:col-span-3!"><Label>{t('testDay.openState')}</Label>{open.length === 0 ? '—' : <>{open.length}: {names(open)}</>}</td>
                     <td role="cell" className="readout px-3 py-2 max-sm:border-0! max-sm:p-0! max-sm:py-1!">
                       <Label>{t('group.median')}</Label>
                       {num(stats.median)}

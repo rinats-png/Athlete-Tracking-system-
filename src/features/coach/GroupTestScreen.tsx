@@ -1,3 +1,4 @@
+import { PersonName } from './PersonName'
 import { useAthleteNames } from './useAthleteNames'
 import { teamRoster } from '@/domain/athleteName'
 import { memo, useCallback, useMemo, useState } from 'react'
@@ -390,7 +391,7 @@ const EntryRow = memo(function EntryRow({
   if (locked) {
     return (
       <li className="flex items-center gap-3 py-2" data-testid={`group-locked-${id}`}>
-        <span className="w-2/5 min-w-0 text-[15px] font-semibold [overflow-wrap:anywhere]">{name}</span>
+        <span className="w-2/5 min-w-0 text-[15px] font-semibold [overflow-wrap:anywhere]"><PersonName name={name} /></span>
         <span className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[12px] text-ink-secondary">
           <span>
             {t('kiosk.blocked')}
@@ -416,7 +417,7 @@ const EntryRow = memo(function EntryRow({
     // Zeilen ausserhalb des Bildschirms rechnet der Browser nicht bei jedem Tastendruck neu aus.
     <li className="flex items-center gap-3 py-2 [contain-intrinsic-size:auto_60px] [content-visibility:auto]">
       <span className="w-2/5 min-w-0 text-[15px] font-semibold [overflow-wrap:anywhere]">
-        {name}
+        <PersonName name={name} />
         {skipped && <span className="block text-[11px] text-ink-muted">{t('testDay.skippedState')}</span>}
       </span>
       <div className="min-w-0 flex-1 [&_label]:sr-only [&_label+div]:mt-0 [&_label+div]:rounded-[14px]">

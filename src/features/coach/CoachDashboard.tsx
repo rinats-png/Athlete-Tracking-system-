@@ -1,3 +1,4 @@
+import { PersonName } from './PersonName'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
@@ -165,7 +166,7 @@ function Row({
           onClick={onSelect}
           className="min-h-11 min-w-11 text-left underline underline-offset-2"
         >
-          {row.name || t('coach.unnamed')}
+          <PersonName name={row.name || t('coach.unnamed')} />
         </button>
         {sport && <span className="block text-[11px] text-ink-secondary">{sport}</span>}
         <span className="block text-[11px] text-ink-muted">

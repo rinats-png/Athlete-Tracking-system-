@@ -1,3 +1,4 @@
+import { PersonName } from './PersonName'
 import { useAthleteNames } from './useAthleteNames'
 import { useBoth } from '@/features/auth/useBoth'
 import { readAccount } from '@/features/auth/account'
@@ -215,7 +216,7 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
                     })}
                     {athlete.archived && ` · ${t('coach.archived')}`}
                     {/* Gleiche Namen: die Kennung, unter der die Person überall erscheint. */}
-                    {nameOf(athlete.id) !== (athlete.name.trim() || athlete.profile.firstName) && ` · ${nameOf(athlete.id)}`}
+                    {nameOf(athlete.id) !== (athlete.name.trim() || athlete.profile.firstName) && <> · <PersonName name={nameOf(athlete.id)} /></>}
                   </p>
 
                   {confirmDelete === athlete.id && (

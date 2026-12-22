@@ -1,3 +1,4 @@
+import { PersonName } from './PersonName'
 import { useId, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -78,7 +79,7 @@ export function StationResults({
               // Rundung innen: am Listeneintrag bögen sich die Trennlinien mit.
               <li key={athlete.id} className={cn('grid py-0.5', ROW)}>
                 <div className={cn('grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 rounded-[14px] px-3 py-2', ROW, selectedId === athlete.id && 'bg-accent-quiet')}>
-                  <span id={nameId} className="min-w-0 text-[15px] font-semibold [overflow-wrap:anywhere]">{nameOf(athlete.id)}</span>
+                  <span id={nameId} className="min-w-0 text-[15px] font-semibold [overflow-wrap:anywhere]"><PersonName name={nameOf(athlete.id)} /></span>
                   <span className="readout flex flex-col items-end text-[15px] @[40rem]:items-start">
                     {results.length === 0 ? <span className="text-ink-muted">—</span> : results.map((result) => (
                       <span key={result.id}>{formatResultValue(result, locale)}<OutdatedMark result={result} /></span>

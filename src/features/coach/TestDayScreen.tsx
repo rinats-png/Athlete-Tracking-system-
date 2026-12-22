@@ -1,3 +1,4 @@
+import { PersonName } from './PersonName'
 import { useAthleteNames } from './useAthleteNames'
 import { teamRoster } from '@/domain/athleteName'
 import { useMemo, useState } from 'react'
@@ -213,7 +214,7 @@ export function TestDayScreen() {
                         )
                       }
                     />
-                    {nameOf(athlete.id)}
+                    <PersonName name={nameOf(athlete.id)} />
                   </label>
                 )
               })}

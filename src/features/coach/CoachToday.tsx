@@ -1,3 +1,4 @@
+import { PersonName } from './PersonName'
 import { athleteNames, teamRoster } from '@/domain/athleteName'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
@@ -127,7 +128,7 @@ export function CoachToday() {
                       {(p.name || '?').slice(0, 1).toUpperCase()}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[15px] font-semibold [overflow-wrap:anywhere]">{p.name || t('coach.unnamed')}</span>
+                      <span className="block text-[15px] font-semibold [overflow-wrap:anywhere]"><PersonName name={p.name || t('coach.unnamed')} /></span>
                       <span className="block text-[12px] text-ink-secondary">{reasonText(p, t)}</span>
                     </span>
                     <ChevronRight size={18} aria-hidden className="shrink-0 text-ink-muted" />
@@ -166,7 +167,7 @@ export function CoachToday() {
                 <tbody>
                   {today.matrix.athletes.map((a) => (
                     <tr key={a.id}>
-                      <th scope="row" className="truncate pr-2 text-left font-normal">{a.name || t('coach.unnamed')}</th>
+                      <th scope="row" className="max-w-0 pr-2 text-left font-normal"><PersonName name={a.name || t('coach.unnamed')} clip /></th>
                       {today.matrix!.axisIds.map((axis) => {
                         const cell = today.matrix!.cells.find((c) => c.athleteId === a.id && c.axisId === axis)
                         const score = cell?.score ?? null
@@ -275,7 +276,7 @@ function CheckinsCard() {
           <ul>
             {team.flagged.map((r) => (
               <li key={r.id} className="border-t border-line py-2 first:border-t-0" data-testid={`checkin-flag-${r.id}`}>
-                <p className="text-[14px] font-medium">{r.name || t('coach.unnamed')}</p>
+                <p className="text-[14px] font-medium [overflow-wrap:anywhere]"><PersonName name={r.name || t('coach.unnamed')} /></p>
                 {r.deviations.map((d) => (
                   <p key={d.field} className="text-[12px] text-ink-secondary">
                     {dev(d.field)} · {t('coachToday.checkins.values', { recent: formatNumber(d.recent, locale, 1), baseline: formatNumber(d.baseline, locale, 1) })}
@@ -329,7 +330,7 @@ function CopilotCard({ today }: { today: CoachTodayView }) {
             return (
               <div key={d.athleteId} className="mt-2" data-testid={`draft-${d.athleteId}`}>
                 <label className="block text-[12px] text-ink-secondary" htmlFor={`draft-${d.athleteId}-text`}>
-                  {d.name || t('coach.unnamed')}
+                  <PersonName name={d.name || t('coach.unnamed')} />
                 </label>
                 <textarea
                   id={`draft-${d.athleteId}-text`}

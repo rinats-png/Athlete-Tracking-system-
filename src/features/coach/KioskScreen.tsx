@@ -1,3 +1,4 @@
+import { PersonName } from './PersonName'
 import { useAthleteNames } from './useAthleteNames'
 import { teamRoster } from '@/domain/athleteName'
 import { useMemo, useState } from 'react'
@@ -240,7 +241,7 @@ export function KioskScreen() {
                         data-testid={`kiosk-athlete-${a.id}`}
                         className={cn('flex min-h-16 w-full items-center gap-3 rounded-[18px] border px-4 text-left text-[17px]', isDone ? 'border-accent bg-accent-quiet' : 'border-line bg-surface', isBlocked && 'opacity-50')}
                       >
-                        <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{nameOf(a.id)}</span>
+                        <span className="min-w-0 flex-1 py-1 [overflow-wrap:anywhere]"><PersonName name={nameOf(a.id)} /></span>
                         {isDone && <Check size={20} aria-hidden className="text-accent-text" />}
                         {isBlocked && <span className="text-[11px] text-ink-muted">{t('kiosk.blocked')}</span>}
                         {skipped.has(a.id) && <span className="text-[11px] text-ink-muted">{t('testDay.skippedState')}</span>}
@@ -254,7 +255,7 @@ export function KioskScreen() {
 
           {selectedAthlete && (
             <section data-testid="kiosk-entry" aria-label={nameOf(selectedAthlete.id)}>
-              <p className="font-display text-[34px] leading-tight font-semibold" data-testid="kiosk-athlete-name">{nameOf(selectedAthlete.id)}</p>
+              <p className="font-display text-[34px] leading-tight font-semibold" data-testid="kiosk-athlete-name"><PersonName name={nameOf(selectedAthlete.id)} /></p>
               {methodChoicesFor(slug).length > 0 && (
                 <p className="mt-1 text-[14px] text-ink-secondary" data-testid="kiosk-method">
                   {t('protocol.method')}: {t(method ? `protocol.methods.${method}` : 'protocol.methodUnstated')}

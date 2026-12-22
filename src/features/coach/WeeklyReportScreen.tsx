@@ -1,3 +1,4 @@
+import { codeFirst } from './nameCode'
 import { useAthleteNames } from './useAthleteNames'
 import { teamRoster } from '@/domain/athleteName'
 import { useMemo, useState } from 'react'
@@ -101,7 +102,7 @@ export function WeeklyReportScreen() {
           <select data-testid="report-athlete" value={athlete.id} onChange={(e) => { setId(e.target.value); setChecked(false); setCopied(false) }} className="mt-1.5 block min-h-11 max-w-full rounded-[14px] border border-line bg-surface px-3 text-[16px]">
             {active.map((a) => (
               <option key={a.id} value={a.id}>
-                {nameOf(a.id)}
+                {codeFirst(nameOf(a.id))}
               </option>
             ))}
           </select>
