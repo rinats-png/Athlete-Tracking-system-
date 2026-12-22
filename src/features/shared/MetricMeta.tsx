@@ -5,8 +5,8 @@ import { cn } from '@/lib/utils'
 /**
  * Die Beschriftung einer Kennzahl nach dem Metric Contract.
  *
- * Eine Zeile unter der Zahl: auf wie vielen Werten sie steht, wie belastbar
- * sie ist, und was sie einschränkt. Die Fassung des Algorithmus steht im
+ * Eine Zeile unter der Zahl: auf wie vielen Werten sie steht, wie viele Daten
+ * dahinter stehen, und was sie einschränkt. Die Fassung des Algorithmus steht im
  * Titel (Hover/Langdruck) — wer nachfragt, bekommt sie; wer nicht fragt,
  * wird nicht mit Versionsnummern belastet.
  *

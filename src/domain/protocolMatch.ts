@@ -84,6 +84,10 @@ export function statedMethod(result: WithProtocol): string | null {
 const versionOf = ({ testSlug, protocol }: WithProtocol): string | null =>
   protocol?.version != null && protocol.version === PRESET_METHODS[testSlug]?.since ? PROTOCOL_VERSION : (protocol?.version ?? null)
 
+/** Zahl der erfassten Kampfsport-Runden; null bei anderen Tests. Auch die Gruppenauswertung trennt danach. */
+export const roundCount = ({ testSlug, values }: Pick<StoredResult, 'testSlug' | 'values'>): number | null =>
+  testSlug === 'combat_rounds' ? [1, 2, 3, 4, 5].filter((n) => values?.[`round${n}Actions`] != null).length : null
+
 /** Alles ausser dem Gerät. Gleicher Schlüssel = gleiches Protokoll. */
 export function protocolKey(result: StoredResult): string {
   const { protocol } = result
@@ -96,7 +100,7 @@ export function protocolKey(result: StoredResult): string {
     selection == null || selection === 'best' ? null : selection,
     ...(CONDITION_FIELDS[result.testSlug] ?? []).map((key) => result.values[key] ?? null),
     // Andere Vorgaben sind eine andere Messung (Regel wie in change.ts). Bei Runden zählen auch Pause und Rundenzahl.
-    result.testSlug === 'combat_rounds' ? [1, 2, 3, 4, 5].filter((n) => result.values[`round${n}Actions`] != null).length : null,
+    roundCount(result),
     ...(getTest(result.testSlug)?.fields ?? []).filter((f) => f.type === 'choice' && !VARIANT_NOT_SEPARATING.has(f.key)).map((f) => result.values[f.key] ?? null),
   ])
 }

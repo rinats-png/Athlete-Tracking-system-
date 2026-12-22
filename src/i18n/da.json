@@ -649,14 +649,14 @@
   },
   "emphasis": {
     "title": "Fokus",
-    "volume": "{{minSessions}}–{{maxSessions}} pas om ugen, gentest efter {{minWeeks}}–{{maxWeeks}} uger",
+    "volume": "KYDON-regel, ikke videnskabeligt efterprøvet: mål igen efter {{minWeeks}}–{{maxWeeks}} uger.",
     "verifyWith": "Verificér med: {{tests}}",
     "confidence": {
-      "high": "Godt belagt",
-      "medium": "Delvist belagt",
-      "low": "Svagt belagt"
+      "high": "Aksen målt mindst tre gange",
+      "medium": "Aksen målt to gange",
+      "low": "Aksen målt højst én gang"
     },
-    "disclaimer": "En præstationsanbefaling, ikke medicinsk rådgivning eller en træningsplan. Det, der nævnes, er aksens kvaliteter og et volumen som interval — ingen øvelser, sæt eller gentagelser. Tidsvinduerne er en standard i denne app, ikke en forskrift fra litteraturen.",
+    "disclaimer": "En præstationsanbefaling, ikke medicinsk rådgivning eller en træningsplan. Kun aksens kvaliteter nævnes, intet volumen, ingen øvelser, sæt eller gentagelser.",
     "focus": {
       "explosiveStrength": "Eksplosiv styrke",
       "jumpTechnique": "Springteknik",
@@ -871,7 +871,8 @@
     "setMain": "Gør til hovedsport",
     "isMain": "Hovedsport",
     "isAdditional": "Yderligere sport",
-    "profileTitle": "Præstationsprofil {{sport}}"
+    "profileTitle": "Præstationsprofil {{sport}}",
+    "rationaleNote": "KYDONs vurdering, ikke videnskabeligt gennemgået."
   },
   "testCard": {
     "lastValue": "Seneste resultat",
@@ -1115,6 +1116,7 @@
     "noDiscipline": "Uden en valgt disciplin er der intet krav at læse profilen mod. Vælg en i din profil.",
     "tooFew": "Så snart én akse i din disciplin er dækket, viser dette, hvor tiden hører hjemme.",
     "unmeasured": "Ikke målt endnu — det største ubekendte, ikke et fund:",
+    "pending": "KYDON har endnu ingen måleværdi for dette:",
     "unweighted": "Metriske akser uden kravniveau, derfor ikke rangeret:",
     "where": "Appen siger, hvor tiden hører hjemme. Hvad du gør der, er din beslutning — sammen med din træner.",
     "all": "Fuld rangering",
@@ -1288,6 +1290,8 @@
       "repeatSet": "Gentag sæt",
       "newSet": "Tomt sæt",
       "e1rmUnsure": "(usikker over 10 gent. + RIR, ikke en rekord)",
+      "rirOver5": "Mere end 5 i reserve: ingen e1RM-vurdering",
+      "noReserve": "Reserve ikke angivet, beregnet til grænsen",
       "duration": "Varighed",
       "rpe": "Anstrengelse (RPE 1–10)",
       "toDiary": "Indgår i dagens dagbog som pas med {{load}} AU.",

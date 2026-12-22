@@ -167,7 +167,7 @@
       "noData": "No measurement for this axis exists in the group.",
       "print": "Print report",
       "generated": "Created on {{date}}",
-      "medianHint": "Median rather than mean: a single outlier shifts the mean by more than a training block shifts the group."
+      "medianHint": "Median rather than mean: a single outlier shifts the mean."
     }
   },
   "testDay": {
@@ -531,7 +531,10 @@
     "toKiosk": "Record in kiosk mode",
     "otherMethod": "Other or missing measurement method, not included",
     "openFields_one": "Required fields still open: {{count}}",
-    "openFields_other": "Required fields still open: {{count}}"
+    "openFields_other": "Required fields still open: {{count}}",
+    "otherRounds": "Other or missing number of rounds or other settings, not included",
+    "forRounds_one": "for {{count}} round",
+    "forRounds_other": "for {{count}} rounds"
   },
   "coachDash": {
     "title": "Coach area",
@@ -568,13 +571,13 @@
       "intro": "Athletes × axes, against the discipline's requirement. Where half the group sits below the requirement, it appears above as a pattern.",
       "open": "open",
       "pattern": "Pattern of the group",
-      "patternBody": "{{open}} of {{covered}} sit below the requirement on “{{axis}}”. Those are not {{open}} individual findings — that is a statement about the programme.",
+      "patternBody": "{{open}} of {{covered}} sit below the requirement on “{{axis}}”.",
       "noPattern": "No pattern: no axis where at least {{min}} athletes and half of those rated sit below the requirement.",
       "noReference": "no reference",
       "general": "No discipline",
       "athletes_one": "{{count}} athlete",
       "athletes_other": "{{count}} athletes",
-      "method": "Open means: requirement of the discipline from {{req}} and percentile below {{score}}. Pattern from {{min}} athletes and half of those rated. The denominator always stands next to it. The heatmap shows the pattern; what to do with it is the coach's call.",
+      "method": "Open means: requirement of the discipline from {{req}} and percentile below {{score}}. KYDON rule, not scientifically reviewed: A pattern means at least {{min}} athletes and half of those rated. The denominator always stands next to it. The heatmap shows the pattern; what to do with it is the coach's call.",
       "empty": "Once two athletes are measured, the heatmap appears here."
     },
     "proof": {
@@ -1213,7 +1216,7 @@
   },
   "evidence": {
     "title": "Method evidence",
-    "hint": "Not a reference value. A registry entry documents that a method is measured this way in registered research — not that a norm exists for it, and nothing about the study’s quality or efficacy.",
+    "hint": "Not a reference value. A registry entry shows that a measure is recorded in registered research — not necessarily with this procedure, not that a norm exists for it, and nothing about the quality or effectiveness of the study.",
     "outcomes": "Registered measures",
     "caveat": "To note",
     "open": "Open study",
@@ -1690,9 +1693,9 @@
     "sample_one": "from {{count}} value",
     "sample_other": "from {{count}} values",
     "confidence": {
-      "LOW": "low confidence",
-      "MEDIUM": "medium confidence",
-      "HIGH": "good confidence"
+      "LOW": "Amount of data: low",
+      "MEDIUM": "Amount of data: medium",
+      "HIGH": "Amount of data: high"
     },
     "warning": {
       "insufficient_data": "no value yet — not enough data",
@@ -2334,15 +2337,15 @@
       "too_short": "Too few usable beats for a result — please measure again."
     },
     "noContact": "No skin contact — adjust the strap, moisten the electrodes.",
-    "method": "RMSSD according to Task Force (1996), common in training monitoring (Plews et al. 2013), reliable from one minute (Esco & Flatt 2014). Artefacts: intervals outside 300–2000 ms or a jump of more than 20 % from the previous beat — a common convention, not a norm.",
+    "method": "RMSSD according to Task Force (1996), common in training monitoring (Plews et al. 2013). Artefacts: intervals outside 300–2000 ms or a jump of more than 20 % from the previous beat — a common convention, not a norm. KYDON rule, not scientifically reviewed: The first 30 seconds do not count. At least one minute is evaluated.",
     "straps": {
-      "title": "Which straps work",
+      "title": "Which straps usually work",
       "why": "Every Bluetooth strap provides heart rate. HRV needs the intervals between heartbeats — only chest straps with ECG electrodes send those.",
       "hrOnly": "heart rate only",
+      "unchecked": "Not checked by KYDON: device details may be out of date. The manufacturer’s information applies.",
       "browsers": "Connection via Web Bluetooth: Chrome or Edge on Android, Windows, macOS, Linux. Not in Safari on iPhone and iPad.",
       "hrv": "HRV + heart rate",
-      "watch": "Sports watches in “broadcast heart rate” mode",
-      "recommended": "Recommended"
+      "watch": "Sports watches in “broadcast heart rate” mode"
     },
     "cancel": "Cancel",
     "unsupported": {
@@ -2369,7 +2372,7 @@
     "linkTitle": "Measure HRV with a chest strap",
     "connecting": "Select your strap in the browser dialogue …",
     "strapNote": {
-      "budget": "Inexpensive, usually provides beat intervals; quality varies more.",
+      "budget": "Inexpensive. Before buying, check that the strap sends beat intervals.",
       "dualBluetooth": "Two Bluetooth connections at once — watch and KYDON together.",
       "singleBluetooth": "Only one Bluetooth connection: disconnect from the watch first.",
       "antPlus": "Sends to the watch via ANT+, leaving Bluetooth free for KYDON.",
@@ -2795,11 +2798,11 @@
       },
       "week": {
         "title": "Weekly volume",
-        "sub": "Kilometres per week and how often you hit your weekly goal",
+        "sub": "Kilometres per week and weeks with at least three runs",
         "noGoal": "No weekly goal can be derived yet",
-        "ringsAlt": "This week {{week}} percent of the goal, {{hits}} of 6 weeks reached",
+        "ringsAlt": "This week {{week}} percent of the distance goal, {{hits}} of 6 weeks with at least three runs",
         "ringWeek": "This week",
-        "ringConsistency": "Last 6 weeks",
+        "ringConsistency": "Last 6 weeks with 3+ runs",
         "derived": "The goal is derived from your recent weeks, not preset.",
         "w12": "12 weeks",
         "w26": "26 weeks",
@@ -2917,12 +2920,12 @@
       "progress": {
         "lead": "Your pace at the same heart rate",
         "accent": "has moved",
-        "text": "At {{lo}} to {{hi}} beats per minute the difference between the start and lately is {{delta}} seconds per km."
+        "text": "At {{lo}} to {{hi}} beats per minute the difference between the start and lately is {{delta}} seconds per km. Whether this is more than your normal variation has not been checked."
       },
       "steady": {
-        "lead": "You are",
-        "accent": "staying on it",
-        "text": "You hit your weekly goal in {{hits}} of the last 6 weeks. Nothing stands out — which is a good sign here."
+        "lead": "Right now",
+        "accent": "no note",
+        "text": "You ran at least three times in {{hits}} of the last 6 completed weeks. No note is not an all-clear."
       },
       "num": {
         "easyAboveZ3": "above zone 2",
@@ -2940,7 +2943,7 @@
         "deltaPace": "difference",
         "runsInBand": "runs in band",
         "vdot": "VDOT",
-        "weeksHit": "weeks reached",
+        "weeksHit": "weeks with 3+ runs",
         "activeDays": "active days",
         "runs": "runs"
       }
@@ -2960,7 +2963,7 @@
       },
       "consistency": {
         "title": "Consistency",
-        "text": "{{hits}} of 6 weeks reached."
+        "text": "{{hits}} of 6 weeks with at least three runs."
       },
       "habit": {
         "title": "Early-run share",
@@ -3156,6 +3159,7 @@
       "title": "Dimensions",
       "sub": "Percentile against the reference, with age of the latest measurement.",
       "unmeasured": "Not measured yet",
+      "pending": "KYDON does not measure this yet",
       "noReference": "Value present, percentile cannot be calculated",
       "reference": "Percentile against the reference",
       "age_one": "Test {{count}} day ago",
@@ -3463,7 +3467,7 @@
       "interval": "{{reps}} × {{work}} min work, {{rec}} min active rest, {{min}}–{{max}} % of maximum heart rate",
       "sprint": "{{sets}} sets × {{reps}} × {{dist}} m, maximal, rest at most {{rec}} s",
       "strength": "{{sets}} sets at {{min}}–{{max}} % 1RM. The coach chooses the exercise.",
-      "strengthMax": "{{min}}–{{max}} % 1RM, at most {{reps}} repetitions per set, maximal movement intent. The coach chooses exercise and sets.",
+      "strengthOpen": "{{min}}–{{max}} % 1RM, maximal movement intent. The coach chooses exercise, sets and repetitions.",
       "jumps": "The coach chooses jump forms and volume."
     },
     "evidence": {
@@ -3531,7 +3535,7 @@
       },
       "power_30_70": {
         "title": "Power at 30 to 70 % 1RM",
-        "limit0": "At most 24 repetitions per set, maximal concentric movement intent; the source gives no frequency.",
+        "limit0": "Maximal concentric movement intent. KYDON does not set sets or repetitions; the source gives no frequency.",
         "limit1": "In combat sports, strength training also improved specific actions; women under-represented."
       },
       "plyo_combat": {
@@ -4553,7 +4557,7 @@
     },
     "useSuggestion": "View suggestion ({{pct}} %)",
     "manual": "Your own wish",
-    "manualNote": "The percentage is a wish, not a multiplier: ±10 changes effort (RPE ±1), ±20 one set, ±30 two sets – always within the rule limits and only for upcoming sessions.",
+    "manualNote": "KYDON rule, not scientifically reviewed: ±10 changes effort (RPE ±1), ±20 one set, ±30 two sets; in endurance parts the duration changes by this percentage. Always within the rule limits and only for upcoming sessions.",
     "preview": "{{n}} changes; {{limit}} items stay because they are at the rule limit.",
     "none": "No change possible: all {{n}} affected items are already at their rule limit.",
     "blocked": "Increasing is locked because pain was reported in the last 14 days.",
@@ -4623,9 +4627,9 @@
       "bar": "Bar {{kg}} kg"
     },
     "progression": {
-      "title": "Preview · unreviewed: time for more load?",
-      "why": "In your last {{n}} sessions your final set was at least {{over}} reps above the target ({{target}}): {{reps}}. How much to add is your call.",
-      "source": "2-for-2 rule, NSCA (Haff & Triplett 2016). Not yet reviewed by an expert."
+      "title": "Preview · unreviewed: 2-for-2 rule met",
+      "why": "In your last {{n}} sessions your final set was at least {{over}} reps above the target ({{target}}): {{reps}}. This is not a recommendation: whether and how much to add is your call, and only with clean technique.",
+      "source": "2-for-2 rule, NSCA (Haff & Triplett 2016). Applied in studies, but its effect has not been tested. Not yet reviewed by an expert."
     },
     "superset": "Superset {{letter}}",
     "gear": "What do you have here?",
@@ -5576,7 +5580,7 @@
   },
   "ownAdapt": {
     "mark": "Your own limits, not a reviewed rule. The ±10/20/30 steps are a change request from the product concept, not a study rule. Sessions from a rule stay within its range; your own sessions within the limits you set – otherwise at most ±30% around the originally planned value (cap without a rule).",
-    "manualNote": "The percentage is a request, not a multiplier: ±10 changes reps by one, ±20 one set, ±30 two sets; intervals change the repetitions, duration-only sessions the minutes. Upcoming dates only.",
+    "manualNote": "KYDON rule, not scientifically reviewed: ±10 changes reps by one, ±20 one set, ±30 two sets; intervals change the repetitions, duration-only sessions the minutes by this percentage. Upcoming dates only.",
     "boundsTitle": "Your own limits per item",
     "boundsNote": "If left empty, the cap without a rule applies (±{{pct}}% around the original value). The limits are saved with the plan.",
     "min": "min",
@@ -7019,22 +7023,20 @@
   "insights": {
     "findings": "Notable axes",
     "findingsHint": "Axes clearly above or below your others.",
-    "noFindings": "No axis sits clearly above or below the others. This statement needs at least three evidenced axes — with two, one is always the weaker.",
-    "findingsMethod": "Each axis is compared against the mean of the others, not the overall mean: otherwise a weak axis drags down its own reference. It is named here from a gap of 10 points. Unmeasured axes do not appear — a missing measurement is not a weak performance.",
+    "noFindings": "No axis sits clearly above or below the others. This statement needs at least three axes with measurements — with two, one is always the weaker.",
+    "findingsMethod": "Each axis is compared against the mean of the others, not the overall mean: otherwise a weak axis drags down its own reference. KYDON rule, not scientifically reviewed: An axis is named from a gap of 10 points to the others. Unmeasured axes do not appear — a missing measurement is not a weak performance.",
     "limiterGap": "sits {{gap}} points below your other axes",
     "strengthGap": "sits {{gap}} points above your other axes",
     "basedOn_one": "{{count}} measurement",
     "basedOn_other": "{{count}} measurements",
     "evidence": {
-      "strong": "well evidenced",
-      "moderate": "partly evidenced",
-      "weak": "weakly evidenced — only one measurement so far"
+      "weak": "only one measurement so far"
     },
     "nextAssessment": "Next session",
     "nextNone": "Once an assessment is completed, a suggestion appears here.",
     "overdue": "overdue",
     "nextBasis": {
-      "last_assessment": "{{days}} days after your last completed assessment. The interval is a default of this app, not a prescription from the literature: it is chosen so a change larger than measurement spread can occur between two sessions.",
+      "last_assessment": "{{days}} days after your last completed assessment. The interval is a default of this app, not a prescription from the literature.",
       "last_result": "{{days}} days after your last measurement — there is no completed assessment yet.",
       "none": "No basis for a suggestion yet.",
       "planned": "Set by you."

@@ -165,15 +165,16 @@ export function testDocs(tests: TestDefinition[], disciplines: Discipline[]): Se
   return tests.map((t) => {
     const sports = sportsOf.get(t.slug) ?? []
     const names = variants([...localizedTexts(t.name), ...localizedTexts(t.shortName), ...(TEST_SYNONYMS[t.slug] ?? [])])
-    // «Laufen» ist kein Teil von «5-km-Lauf»; ohne das Verb fände es keinen Lauftest.
-    if (names.some((n) => n.includes('lauf'))) names.push('laufen')
+    const secondary = variants([t.slug.replace(/_/g, ' '), ...TEST_CATEGORY_SYNONYMS[t.category], ...sports.flatMap(disciplineNames)])
+    // «Laufen» ist kein Teil von «5-km-Lauf»; als Beiwort findet es Lauftests, ohne die Sportarten zu verdrängen.
+    if (names.some((n) => n.includes('lauf'))) secondary.push('laufen')
     return {
       kind: 'test',
       id: t.slug,
       name: t.name,
       primary: names.join(' '),
       aliases: names,
-      secondary: variants([t.slug.replace(/_/g, ' '), ...TEST_CATEGORY_SYNONYMS[t.category], ...sports.flatMap(disciplineNames)]).join(' '),
+      secondary: secondary.join(' '),
       focus: testFoci(t),
       sportIds: sports.map((d) => d.id),
     }

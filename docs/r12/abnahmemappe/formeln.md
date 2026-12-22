@@ -163,8 +163,8 @@ Prüfer/in: ______________ Datum: __________
 
 - **Rechnung:** Schwellenpuls = Durchschnittspuls des stärksten Laufs über 9,5–21,5 km, unter 15 km · 0,98 (C). Zonen 85/90/95/100 % davon (`runMetrics.ts:196`, B: Lauf-Zonierung nach Friel, Buch, nicht gegengelesen). Maximalpuls ≤ 215, durch zweiten Lauf ± 3 Schläge bestätigt (C).
 - **Nachrechnung:** `tests/sportwissenschaft-r12.spec.ts:282`: zoneBounds(170) = [145, 153, 162, 170].
-- **Befund:** `TRAINING_ZONES` in `src/lib/metrics/endurance.ts:147` (0,81/0,89/0,96/1,02) ist unbelegt und unbenutzt (R11 V7, nicht entfernt — fremde Datei, keine Wirkung).
-- **Offene Frage:** V7 umsetzen? Friel-Zonen am Buch gegenlesen?
+- **Befund:** Die unbelegte, unbenutzte Zonentabelle `TRAINING_ZONES` ist entfernt (Schwellenvorschlag 244).
+- **Offene Frage:** Friel-Zonen am Buch gegenlesen?
 
 **Entscheidung:** ☐ freigegeben ☐ abgelehnt ☐ ändern  
 Prüfer/in: ______________ Datum: __________

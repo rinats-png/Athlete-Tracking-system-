@@ -318,7 +318,7 @@ export function GroupTestScreen() {
               {t('group.written', { count: written })}
             </p>
             <dl className="mt-3 space-y-1 text-[14px]">
-              <Row label={t('group.median')} value={fmt(stats.median, locale)} />
+              <Row label={stats.rounds == null ? t('group.median') : `${t('group.median')} ${t('group.forRounds', { count: stats.rounds })}`} value={fmt(stats.median, locale)} />
               <Row label={t('group.best')} value={fmt(stats.best, locale)} />
               <Row label={t('group.worst')} value={fmt(stats.worst, locale)} />
               <Row
@@ -333,7 +333,7 @@ export function GroupTestScreen() {
                 label={t('group.measured')}
                 value={t('group.ofTotal', { measured: stats.measured, total: stats.total })}
               />
-              {stats.otherMethod > 0 && <Row label={t('group.otherMethod')} value={String(stats.otherMethod)} />}
+              {stats.otherMethod > 0 && <Row label={t(slug === 'combat_rounds' ? 'group.otherRounds' : 'group.otherMethod')} value={String(stats.otherMethod)} />}
               {skipped.size > 0 && <Row label={t('testDay.skippedState')} value={String(skipped.size)} />}
             </dl>
             <p className="mt-3 text-[12px] leading-relaxed text-ink-muted">{t('group.caveat')}</p>

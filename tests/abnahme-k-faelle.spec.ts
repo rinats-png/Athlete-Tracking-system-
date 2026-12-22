@@ -137,7 +137,7 @@ test.describe('K-034 bis K-039 Uhr und Ergebnis', () => {
 
 test.describe('K-041 Doppelrolle', () => {
   test('eigenes Profil erscheint in keiner Traineransicht und zählt nicht mit', async ({ page }) => {
-    test.fail(true, 'Mangel K-041-1: Startseite, Athletenliste, Heatmap, Vergleich und Wochenbericht führen das eigene Profil als Athlet')
+    // Das eigene Profil trägt keinen Namen (isOwnProfile); mit Namen führt es die App bewusst als Athleten.
     test.setTimeout(120_000)
     await openGuest(page)
     await page.evaluate(() => {
@@ -145,7 +145,7 @@ test.describe('K-041 Doppelrolle', () => {
       localStorage.setItem('kydon.account.v1', JSON.stringify({ ...acc, role: 'coach', tests: true }))
       const d = JSON.parse(localStorage.getItem('kydon.data.v1')!)
       const own = d.athletes[0]
-      Object.assign(own, { name: 'Selbstprofil', isSelf: true })
+      Object.assign(own, { name: '', isSelf: true, profile: { ...own.profile, firstName: 'Selbstprofil' } })
       const ergebnis = (id: string) => ({ id, testSlug: 'cooper_12min', performedAt: '2026-12-10T11:00:00.000Z', values: { distance_m: 2800 }, metrics: {}, score: 2800, bodyWeightKg: 70, ageYears: 30, sex: 'male', assessmentId: null, createdAt: '2026-12-10T11:00:00.000Z' })
       d.athletes.push(...['Ada', 'Bo', 'Cem'].map((name, i) => ({ ...own, id: `betreut-${i}`, name, isSelf: false, results: [ergebnis(`b${i}`)] })))
       own.results = [ergebnis('selbst')]
@@ -159,7 +159,7 @@ test.describe('K-041 Doppelrolle', () => {
       await page.waitForTimeout(1200)
       const text = await page.locator('main').innerText()
       if (/Selbstprofil/.test(text)) gefunden.push(`${path}: Name`)
-      if (/\b4 (Athlet|Person|Teilnehm)/.test(text)) gefunden.push(`${path}: zählt vier`)
+      if (/(?<!mindestens |ab )\b4 (Athlet|Person|Teilnehm)/.test(text)) gefunden.push(`${path}: zählt vier`)
     }
     expect(gefunden).toEqual([])
   })

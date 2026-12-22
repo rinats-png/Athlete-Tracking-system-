@@ -649,14 +649,14 @@
   },
   "emphasis": {
     "title": "Schwerpunkt",
-    "volume": "{{minSessions}}–{{maxSessions}} Einheiten pro Woche, Wiederholungsmessung nach {{minWeeks}}–{{maxWeeks}} Wochen",
+    "volume": "KYDON-Regel, nicht wissenschaftlich geprüft: Wiederholungsmessung nach {{minWeeks}}–{{maxWeeks}} Wochen.",
     "verifyWith": "Nachprüfen mit: {{tests}}",
     "confidence": {
-      "high": "Gut belegt",
-      "medium": "Eingeschränkt belegt",
-      "low": "Schwach belegt"
+      "high": "Achse mindestens dreimal gemessen",
+      "medium": "Achse zweimal gemessen",
+      "low": "Achse höchstens einmal gemessen"
     },
-    "disclaimer": "Performance-Empfehlung, keine medizinische oder trainingsplanerische Beratung. Benannt sind die Qualitäten der Achse und ein Umfang als Bandbreite — keine Übungen, Sätze oder Wiederholungen. Die Zeitfenster sind eine Voreinstellung dieser App und keine Vorgabe aus der Literatur.",
+    "disclaimer": "Performance-Empfehlung, keine medizinische oder trainingsplanerische Beratung. Benannt sind nur die Qualitäten der Achse, kein Umfang, keine Übungen, Sätze oder Wiederholungen.",
     "focus": {
       "explosiveStrength": "Explosivkraft",
       "jumpTechnique": "Sprungtechnik",
@@ -871,7 +871,8 @@
     "setMain": "Als Hauptsportart",
     "isMain": "Hauptsportart",
     "isAdditional": "Weitere Sportart",
-    "profileTitle": "Performance-Profil {{sport}}"
+    "profileTitle": "Performance-Profil {{sport}}",
+    "rationaleNote": "Einschätzung von KYDON, nicht wissenschaftlich geprüft."
   },
   "testCard": {
     "lastValue": "Letztes Ergebnis",
@@ -1115,6 +1116,7 @@
     "noDiscipline": "Ohne gewählte Disziplin gibt es keine Anforderung, gegen die sich das Profil lesen liesse. Wähle sie im Profil.",
     "tooFew": "Sobald eine Achse deiner Disziplin belegt ist, steht hier, wo die Zeit hingehört.",
     "unmeasured": "Noch nicht gemessen — die grösste Unbekannte, kein Befund:",
+    "pending": "Dafür hat KYDON noch keinen Messwert:",
     "unweighted": "Kennzahlachsen ohne Anforderungshöhe, deshalb nicht eingereiht:",
     "where": "Die App sagt, wo die Zeit hingehört. Was dort zu tun ist, entscheidest du — mit deinem Trainer.",
     "all": "Ganze Rangfolge",
@@ -1288,6 +1290,8 @@
       "repeatSet": "Satz wiederholen",
       "newSet": "Leerer Satz",
       "e1rmUnsure": "(über 10 Wdh + RIR unsicher, kein Bestwert)",
+      "rirOver5": "Mehr als 5 in Reserve: keine e1RM-Schätzung",
+      "noReserve": "Reserve nicht angegeben, gerechnet bis zur Grenze",
       "duration": "Dauer",
       "rpe": "Anstrengung (RPE 1–10)",
       "toDiary": "Fliesst als Einheit mit {{load}} AU ins Tagebuch dieses Tages.",

@@ -5,6 +5,9 @@
  * liefert: den Puls (alle) und die RR-Intervalle (nur Gurte mit
  * EKG-Elektroden). Ohne RR-Intervalle gibt es keinen RMSSD, nur den Puls.
  *
+ * Allgemeine Geräteangaben, je Gerät nicht belegt und nicht selbst geprüft;
+ * darum keine Empfehlung.
+ *
  * `note` ist ein Schlüssel unter `hrv.strapNote.*` — die Namen selbst sind
  * Produktnamen und werden nicht übersetzt. Dieselbe Liste steht auf der
  * Landingpage (landing/src/i18n, Abschnitt «straps»); ändert sich hier
@@ -16,12 +19,11 @@ export interface HeartRateStrap {
   name: string
   /** Liefert RR-Intervalle über Bluetooth — Voraussetzung für die HRV. */
   rr: boolean
-  recommended?: boolean
   note: 'dualBluetooth' | 'singleBluetooth' | 'antPlus' | 'budget' | 'opticalNoRr' | 'broadcastNoRr'
 }
 
 export const HEART_RATE_STRAPS: HeartRateStrap[] = [
-  { id: 'polar_h10', name: 'Polar H10', rr: true, recommended: true, note: 'dualBluetooth' },
+  { id: 'polar_h10', name: 'Polar H10', rr: true, note: 'dualBluetooth' },
   { id: 'polar_h9', name: 'Polar H9', rr: true, note: 'singleBluetooth' },
   { id: 'garmin_hrm_pro', name: 'Garmin HRM-Pro / HRM-Pro Plus / HRM 600', rr: true, note: 'antPlus' },
   { id: 'garmin_hrm_dual', name: 'Garmin HRM-Dual', rr: true, note: 'antPlus' },
