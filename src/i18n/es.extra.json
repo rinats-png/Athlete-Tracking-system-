@@ -1777,7 +1777,6 @@
       "several_days_below": "{{days}} de los últimos {{of}} días con un valor por debajo de tu propio rango.",
       "several_days_above": "{{days}} de los últimos {{of}} días con un valor por encima de tu propio rango.",
       "diary_sparse": "Solo está registrado el {{pct}} % de los últimos 14 días.",
-      "e1rm_flat_two_blocks": "El e1RM se ha mantenido igual durante dos bloques de cuatro semanas.",
       "review_date_passed": "Se ha alcanzado la fecha de revisión.",
       "two_lower_beyond_noise": "Los dos valores más recientes están más por debajo de tu mediana anterior de lo que explica tu dispersión.",
       "two_higher_beyond_noise": "Los dos valores más recientes están más por encima de tu mediana anterior de lo que explica tu dispersión.",
@@ -1844,10 +1843,6 @@
       "data_incomplete": {
         "title": "Diario incompleto",
         "body": "Está registrado el {{pct}} % de los últimos 14 días. Por debajo de la mitad, las tendencias apenas se pueden leer."
-      },
-      "strength_plateau": {
-        "title": "{{subject}}: e1RM sin cambios",
-        "body": "Último {{current}} kg, en el bloque anterior {{previous}} kg. Un hallazgo, no una pauta."
       },
       "decision_review_due": {
         "title": "Revisar decisión",

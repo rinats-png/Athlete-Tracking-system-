@@ -1,6 +1,6 @@
 import { comparableResults, detectionLimit, ownScatter } from '@/domain/change'
 import { acuteChronic, completeness, dayLoad, localDay, rollingMean, toDay, weightTrend, window as diaryWindow } from '@/domain/diary'
-import { bestE1rmInWorkout, blockCompare, exerciseSummary } from '@/domain/training'
+import { bestE1rmInWorkout } from '@/domain/training'
 import type { StoredDecision, StoredDiaryEntry, StoredResult, StoredWorkout } from '@/lib/store/localStore'
 
 /**
@@ -9,7 +9,7 @@ import type { StoredDecision, StoredDiaryEntry, StoredResult, StoredWorkout } fr
  * ZWEI DINGE, UND SIE SIND STRENG GETRENNT:
  *
  *   1. SIGNALE. Die Regeln des Coach-Cockpits v4 («Schlaf unter Baseline»,
- *      «Adhärenz niedrig», «Plateau im Training»). Jede vergleicht sieben
+ *      «Adhärenz niedrig»). Jede vergleicht sieben
  *      Tage mit achtundzwanzig, jede Schwelle ist ein Parameter, den ein
  *      Mensch setzt. Ein Signal ist ein HINWEIS ZUM HINSCHAUEN — v4 nennt es
  *      «Coach Review». Es ist keine Vorgabe, keine Farbe, keine Diagnose.
@@ -70,15 +70,12 @@ export type SignalKey =
   | 'stress_above_baseline'
   | 'weight_change_fast'
   | 'adherence_low'
-  | 'plateau'
   | 'data_thin'
 
 export interface Signal {
   key: SignalKey
   /** Zahlen für den Satz — was, gegen was, um wie viel. */
   values: Record<string, number | string>
-  /** Für ein Plateau: welche Übung. */
-  exerciseKey?: string
 }
 
 const BASELINE_DAYS = 28
@@ -99,7 +96,7 @@ function drop(recent: { mean: number | null; n: number }, base: { mean: number |
  */
 export function cockpitSignals(
   diary: StoredDiaryEntry[],
-  workouts: StoredWorkout[],
+  _workouts: StoredWorkout[],
   thresholds: CockpitThresholds,
   today = localDay(),
 ): Signal[] {
@@ -136,14 +133,6 @@ export function cockpitSignals(
   const adherence = rollingMean(diary, 'adherence', today, RECENT_DAYS)
   if (adherence.n >= MIN_RECENT && adherence.mean != null && adherence.mean < thresholds.adherenceBelow) {
     out.push({ key: 'adherence_low', values: { recent: adherence.mean, limit: thresholds.adherenceBelow } })
-  }
-
-  for (const ex of exerciseSummary(workouts)) {
-    if (ex.exerciseKey === 'custom') continue
-    const block = blockCompare(workouts, ex.exerciseKey, today)
-    if (block.verdict === 'unchanged') {
-      out.push({ key: 'plateau', exerciseKey: ex.exerciseKey, values: { current: block.current ?? 0, previous: block.previous ?? 0 } })
-    }
   }
 
   // Erst, wenn das Tagebuch mindestens vierzehn Tage alt ist: wer gestern

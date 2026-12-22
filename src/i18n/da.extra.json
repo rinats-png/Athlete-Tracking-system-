@@ -1777,7 +1777,6 @@
       "several_days_below": "{{days}} af de sidste {{of}} dage med en værdi under din egen variationsbredde.",
       "several_days_above": "{{days}} af de sidste {{of}} dage med en værdi over din egen variationsbredde.",
       "diary_sparse": "Kun {{pct}} % af de sidste 14 dage er registreret.",
-      "e1rm_flat_two_blocks": "e1RM er forblevet uændret over to firugersblokke.",
       "review_date_passed": "Datoen for opfølgning er nået.",
       "two_lower_beyond_noise": "De to seneste værdier ligger længere under din tidligere median, end din spredning forklarer.",
       "two_higher_beyond_noise": "De to seneste værdier ligger længere over din tidligere median, end din spredning forklarer.",
@@ -1844,10 +1843,6 @@
       "data_incomplete": {
         "title": "Dagbog med huller",
         "body": "{{pct}} % af de sidste 14 dage er registreret. Under halvdelen kan forløb næppe aflæses."
-      },
-      "strength_plateau": {
-        "title": "{{subject}}: e1RM uændret",
-        "body": "Senest {{current}} kg, i blokken før {{previous}} kg. Et fund, ikke en forskrift."
       },
       "decision_review_due": {
         "title": "Følg op på beslutning",

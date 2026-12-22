@@ -50,10 +50,6 @@ export function CockpitScreen() {
 
   const signalText = (s: Signal) => {
     const v = Object.fromEntries(Object.entries(s.values).map(([k, x]) => [k, typeof x === 'number' ? formatNumber(x, locale, k === 'kg' ? 1 : k.startsWith('pct') || k === 'limit' ? 1 : 1) : x]))
-    if (s.key === 'plateau' && s.exerciseKey) {
-      const def = exerciseByKey(s.exerciseKey)
-      return t('cockpit.signals.plateau', { ...v, exercise: def ? pick(def.name, locale) : s.exerciseKey })
-    }
     return t(`cockpit.signals.${s.key}`, v)
   }
   const metricName = (d: StoredDecision) => {
@@ -120,7 +116,7 @@ export function CockpitScreen() {
               </li>
             ))}
             {signals.map((s, i) => (
-              <li key={`${s.key}-${s.exerciseKey ?? i}`} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-[13px]">
+              <li key={`${s.key}-${i}`} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-[13px]">
                 <span>{signalText(s)}</span>
                 <Button
                   variant="outline"
@@ -128,7 +124,7 @@ export function CockpitScreen() {
                   onClick={() =>
                     setEditing({
                       trigger: s.key,
-                      metric: s.key === 'plateau' && s.exerciseKey ? { kind: 'exercise', key: s.exerciseKey } : s.key === 'sleep_below_baseline' ? { kind: 'diary', key: 'sleepHours' } : s.key === 'energy_below_baseline' ? { kind: 'diary', key: 'energy' } : s.key === 'stress_above_baseline' ? { kind: 'diary', key: 'stress' } : s.key === 'weight_change_fast' ? { kind: 'diary', key: 'weightKg' } : s.key === 'adherence_low' ? { kind: 'diary', key: 'adherence' } : null,
+                      metric: s.key === 'sleep_below_baseline' ? { kind: 'diary', key: 'sleepHours' } : s.key === 'energy_below_baseline' ? { kind: 'diary', key: 'energy' } : s.key === 'stress_above_baseline' ? { kind: 'diary', key: 'stress' } : s.key === 'weight_change_fast' ? { kind: 'diary', key: 'weightKg' } : s.key === 'adherence_low' ? { kind: 'diary', key: 'adherence' } : null,
                     })
                   }
                 >

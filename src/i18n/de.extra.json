@@ -1777,7 +1777,6 @@
       "several_days_below": "{{days}} der letzten {{of}} Tage mit Wert unter deiner eigenen Bandbreite.",
       "several_days_above": "{{days}} der letzten {{of}} Tage mit Wert über deiner eigenen Bandbreite.",
       "diary_sparse": "Nur {{pct}} % der letzten 14 Tage sind erfasst.",
-      "e1rm_flat_two_blocks": "Der e1RM ist über zwei Vierwochenblöcke gleich geblieben.",
       "review_date_passed": "Das Überprüfungsdatum ist erreicht.",
       "two_lower_beyond_noise": "Die beiden jüngsten Werte liegen weiter unter deinem früheren Median, als deine Streuung erklärt.",
       "two_higher_beyond_noise": "Die beiden jüngsten Werte liegen weiter über deinem früheren Median, als deine Streuung erklärt.",
@@ -1844,10 +1843,6 @@
       "data_incomplete": {
         "title": "Tagebuch lückenhaft",
         "body": "{{pct}} % der letzten 14 Tage sind erfasst. Unter der Hälfte lassen sich Verläufe kaum lesen."
-      },
-      "strength_plateau": {
-        "title": "{{subject}}: e1RM unverändert",
-        "body": "Zuletzt {{current}} kg, im Block davor {{previous}} kg. Ein Befund, keine Vorgabe."
       },
       "decision_review_due": {
         "title": "Entscheidung überprüfen",

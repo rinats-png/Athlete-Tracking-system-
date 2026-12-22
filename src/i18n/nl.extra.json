@@ -1777,7 +1777,6 @@
       "several_days_below": "{{days}} van de laatste {{of}} dagen met een waarde onder je eigen bandbreedte.",
       "several_days_above": "{{days}} van de laatste {{of}} dagen met een waarde boven je eigen bandbreedte.",
       "diary_sparse": "Slechts {{pct}} % van de laatste 14 dagen is vastgelegd.",
-      "e1rm_flat_two_blocks": "De e1RM is over twee blokken van vier weken gelijk gebleven.",
       "review_date_passed": "De evaluatiedatum is bereikt.",
       "two_lower_beyond_noise": "De twee meest recente waarden liggen verder onder je eerdere mediaan dan je spreiding verklaart.",
       "two_higher_beyond_noise": "De twee meest recente waarden liggen verder boven je eerdere mediaan dan je spreiding verklaart.",
@@ -1844,10 +1843,6 @@
       "data_incomplete": {
         "title": "Dagboek onvolledig",
         "body": "{{pct}} % van de laatste 14 dagen is vastgelegd. Onder de helft zijn verlopen nauwelijks te lezen."
-      },
-      "strength_plateau": {
-        "title": "{{subject}}: e1RM onveranderd",
-        "body": "Laatst {{current}} kg, in het blok daarvoor {{previous}} kg. Een bevinding, geen voorschrift."
       },
       "decision_review_due": {
         "title": "Besluit evalueren",

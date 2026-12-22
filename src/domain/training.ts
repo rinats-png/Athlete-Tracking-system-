@@ -1,3 +1,4 @@
+import { detectionLimit, MIN_POINTS_FOR_ERROR, ownScatter } from '@/domain/change'
 import { exerciseByKey, MUSCLES, type Muscle } from '@/data/exercises'
 import type { StoredWorkout, StoredWorkoutSet } from '@/lib/store/localStore'
 import type { TrendPoint } from '@/types/domain'
@@ -22,9 +23,10 @@ import type { TrendPoint } from '@/types/domain'
  *   Volumen     Σ Gewicht × Wdh über die Arbeitssätze
  *   Muskel-     Arbeitssätze je Woche, zugeordnet über den PRIMÄRmuskel des
  *   volumen     Katalogs; Sekundärmuskeln zählen nicht (v4, Muskelvolumen)
- *   Block-      e1RM der letzten 4 Wochen gegen die 4 davor, je Übung. v4
- *   vergleich   nennt es «Plateau prüfen» — hier heisst es nur, was es ist:
- *               «unverändert», mit Zahl.
+ *   Block-      e1RM der letzten 4 Wochen gegen die 4 davor, je Übung. Ein
+ *   vergleich   Unterschied gilt erst über der eigenen Schwankung (change.ts).
+ *               Eine Plateau-Meldung wie in v4 gibt es nicht: «kein
+ *               erkennbarer Unterschied» ist der Normalfall, kein Befund.
  *
  * AUFWÄRMSÄTZE (Satzart `warmup`, ab Schema 43) zählen nirgends: nicht im
  * Volumen, nicht als Satz je Muskel, nicht im e1RM. Sie stehen im Log, damit
@@ -54,6 +56,7 @@ export const e1rmReliable = (set: Pick<StoredWorkoutSet, 'reps' | 'rir'>): boole
   (set.reps ?? 0) >= 1 && setEffort(set) <= E1RM_RELIABLE_MAX_REPS
 
 /** Epley mit RIR. Ein Satz mit 1 Wdh bei RIR 0 IST der 1RM — dann keine Formel. */
+// Epley-Faustformel, Originalarbeit nicht geprüft; RIR-Zusatz ist eine Heuristik von KYDON.
 export function e1rm(set: Pick<StoredWorkoutSet, 'weightKg' | 'reps' | 'rir'>): number {
   const effort = setEffort(set)
   // Ohne erfasstes Gewicht keine Last — `hasLoad` lässt solche Sätze nicht zum Bestwert.
@@ -172,28 +175,29 @@ export function setsPerMuscle(workouts: StoredWorkout[], endDay: string, days = 
   return out
 }
 
-export type BlockVerdict = 'up' | 'down' | 'unchanged' | 'insufficient'
+export type BlockVerdict = 'up' | 'down' | 'within_noise' | 'insufficient'
 
-/** Unter dieser relativen Änderung gilt ein Block als unverändert (v4: 1 %). */
-export const BLOCK_THRESHOLD = 0.01
+// 28 Tage, 2 Einheiten, 7 Tage: Festlegung von KYDON, keine Quelle.
 export const BLOCK_DAYS = 28
-/** Je Block mindestens so viele Einheiten, sonst ist der Vergleich zwei Tage gegen zwei Tage. */
+/** Im jüngsten Block mindestens so viele Trainingstage; der frühere braucht {@link MIN_POINTS_FOR_ERROR} für die Streuung. */
 export const BLOCK_MIN_SESSIONS = 2
 
 /**
  * Der e1RM des aktuellen 4-Wochen-Blocks gegen den Block davor.
  *
- * «unverändert» ist eine Beschreibung, keine Diagnose: ob das ein Plateau
- * ist, das jemand brechen sollte, oder eine geplante Erhaltungsphase, weiss
- * die App nicht. Sie sagt nur die Zahl.
+ * KYDON-Regel, nicht wissenschaftlich geprüft. Je Trainingstag zählt der
+ * beste e1RM. «up» und «down» gibt es erst, wenn die Mittel weiter
+ * auseinanderliegen als die eigene Nachweisgrenze — sonst «within_noise».
+ * Das ist eine Beschreibung, keine Diagnose.
  */
 export function blockCompare(
   workouts: StoredWorkout[],
   exerciseKey: string,
   endDay: string,
 ): { verdict: BlockVerdict; deltaPercent: number | null; current: number | null; previous: number | null } {
-  const cur: number[] = []
-  const prev: number[] = []
+  // Trainingstag → bester e1RM des Tages.
+  const cur = new Map<string, number>()
+  const prev = new Map<string, number>()
   // Nur die beiden Blöcke zählen. Der Tagesvergleich als Text (ISO-Tage
   // sortieren wie Daten) schliesst alles Ältere aus, BEVOR je Einheit der
   // e1RM gerechnet wird — sonst lief jede Übung über den ganzen Bestand,
@@ -206,16 +210,20 @@ export function blockCompare(
     if (best == null) continue
     const age = daysBetween(w.day, endDay)
     if (age < 0) continue
-    if (age < BLOCK_DAYS) cur.push(best)
-    else if (age < BLOCK_DAYS * 2) prev.push(best)
+    const block = age < BLOCK_DAYS ? cur : age < BLOCK_DAYS * 2 ? prev : null
+    block?.set(w.day, Math.max(best, block.get(w.day) ?? 0))
   }
-  if (cur.length < BLOCK_MIN_SESSIONS || prev.length < BLOCK_MIN_SESSIONS) {
+  if (cur.size < BLOCK_MIN_SESSIONS || prev.size < MIN_POINTS_FOR_ERROR) {
     return { verdict: 'insufficient', deltaPercent: null, current: null, previous: null }
   }
   const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length
-  const current = mean(cur)
-  const previous = mean(prev)
+  // Die Streuung liest aufeinanderfolgende Werte: nach Tag sortiert.
+  const before = [...prev].sort(([a], [b]) => a.localeCompare(b)).map(([, v]) => v)
+  const current = mean([...cur.values()])
+  const previous = mean(before)
   const delta = (current - previous) / previous
-  const verdict: BlockVerdict = Math.abs(delta) < BLOCK_THRESHOLD ? 'unchanged' : delta > 0 ? 'up' : 'down'
+  // Gleiche Regel wie change.ts: eigene Streuung, mindestens eine Wiederholung (Epley: 1/30). Tage statt Einheiten, damit zwei Einheiten am selben Tag nicht doppelt zählen.
+  const limit = detectionLimit(ownScatter(before), before.length, previous / 30, cur.size)!
+  const verdict: BlockVerdict = Math.abs(current - previous) <= limit * (1 + 1e-9) ? 'within_noise' : delta > 0 ? 'up' : 'down'
   return { verdict, deltaPercent: delta * 100, current, previous }
 }

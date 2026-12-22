@@ -1777,7 +1777,6 @@
       "several_days_below": "{{days}} des {{of}} derniers jours avec une valeur sous ta propre plage habituelle.",
       "several_days_above": "{{days}} des {{of}} derniers jours avec une valeur au-dessus de ta propre plage habituelle.",
       "diary_sparse": "Seuls {{pct}} % des 14 derniers jours sont renseignés.",
-      "e1rm_flat_two_blocks": "Le e1RM est resté inchangé sur deux blocs de quatre semaines.",
       "review_date_passed": "La date de révision est atteinte.",
       "two_lower_beyond_noise": "Les deux valeurs les plus récentes sont plus en dessous de ta médiane antérieure que ta dispersion ne l'explique.",
       "two_higher_beyond_noise": "Les deux valeurs les plus récentes sont plus au-dessus de ta médiane antérieure que ta dispersion ne l'explique.",
@@ -1844,10 +1843,6 @@
       "data_incomplete": {
         "title": "Journal lacunaire",
         "body": "{{pct}} % des 14 derniers jours sont renseignés. En dessous de la moitié, les évolutions sont difficiles à lire."
-      },
-      "strength_plateau": {
-        "title": "{{subject}} : e1RM inchangé",
-        "body": "Dernièrement {{current}} kg, dans le bloc précédent {{previous}} kg. Un constat, pas une consigne."
       },
       "decision_review_due": {
         "title": "Réviser la décision",

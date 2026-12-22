@@ -1266,7 +1266,7 @@
     },
     "best": {
       "title": "Records",
-      "why": "Meilleur e1RM par exercice, avec l'historique. Estimé par Epley avec RIR — pas un 1RM mesuré.",
+      "why": "Meilleur e1RM par exercice, avec l'historique. Estimé par Epley avec RIR — pas un 1RM mesuré. Règle KYDON, non vérifiée scientifiquement : la réserve (RIR) compte comme des répétitions. Les 4 dernières semaines sont comparées aux 4 précédentes, à partir de quatre jours d’entraînement dans le bloc précédent ; une différence ne compte qu’au-delà de ta variation habituelle.",
       "empty": "Les records apparaissent avec la première séance.",
       "sessions_one": "{{count}} séance",
       "sessions_other": "{{count}} séances",
@@ -1274,7 +1274,7 @@
       "block": {
         "up": "4 dernières semaines {{delta}} % au-dessus des 4 précédentes",
         "down": "4 dernières semaines {{delta}} % en dessous des 4 précédentes",
-        "unchanged": "4 dernières semaines inchangées par rapport aux 4 précédentes"
+        "within_noise": "4 dernières semaines : aucune différence avec les 4 précédentes au-delà de ta variation habituelle"
       }
     },
     "week": {
@@ -1334,7 +1334,6 @@
       "stress_above_baseline": "Stress : moy7 {{recent}} est {{pct}} % au-dessus de moy28 {{base}}.",
       "weight_change_fast": "Poids : {{kg}} kg en sept jours ({{pct}} %), au-delà du cadre fixé de {{limit}} % par semaine.",
       "adherence_low": "Respect du plan : moy7 {{recent}} sur 5, sous le seuil fixé {{limit}}.",
-      "plateau": "{{exercise}} : e1RM des quatre dernières semaines ({{current}} kg) inchangé par rapport aux quatre précédentes ({{previous}} kg).",
       "data_thin": "Complétude {{pct}} % des 14 derniers jours, sous les {{limit}} % fixés."
     },
     "decision": {
