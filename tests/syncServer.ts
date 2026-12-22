@@ -291,7 +291,8 @@ export const syncState = (page: Page): Promise<{ lastSyncedAt: string | null; co
 export async function syncRun(page: Page, path = '/') {
   const before = page.url() === 'about:blank' ? null : (await syncState(page)).lastSyncedAt
   await page.goto(path, { waitUntil: 'domcontentloaded' })
-  await expect.poll(async () => (await syncState(page)).lastSyncedAt, { timeout: 20_000 }).not.toBe(before)
+  // Ein Bestandswechsel leert den Zeitpunkt zwischendurch: das ist noch kein fertiger Lauf.
+  await expect.poll(async () => { const at = (await syncState(page)).lastSyncedAt; return at != null && at !== before }, { timeout: 20_000 }).toBe(true)
 }
 
 export const doc = (server: FakeServer, id = 'athlete-1') => server.documents.find((d) => d.athlete_id === id)!.document as StoredAthlete

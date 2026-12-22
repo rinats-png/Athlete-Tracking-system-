@@ -2337,7 +2337,7 @@
   },
   "syncAttention": {
     "signedOut": "Je aanmelding is verlopen. Meten gaat door op dit apparaat; synchroniseren pas na opnieuw inloggen.",
-    "otherAccount": "De gegevens op dit apparaat horen bij een ander account en worden daarom niet gesynchroniseerd. Log in met dat account of leeg het apparaat in je profiel.",
+    "otherAccount": "De gegevens op dit apparaat horen bij een ander account. Je kunt ze bekijken, maar er niets in opslaan. Ze worden niet gesynchroniseerd.",
     "conflict": "Een item is op twee apparaten verschillend gewijzigd. Beide versies zijn bewaard — beslis in je profiel.",
     "signIn": "Opnieuw inloggen",
     "open": "Naar synchronisatie",

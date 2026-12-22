@@ -2337,7 +2337,7 @@
   },
   "syncAttention": {
     "signedOut": "Dit login er udløbet. Du kan stadig måle på denne enhed; synkronisering sker først efter et nyt login.",
-    "otherAccount": "Dataene på denne enhed hører til en anden konto og synkroniseres derfor ikke. Log ind med den konto, eller ryd enheden i profilen.",
+    "otherAccount": "Dataene på denne enhed hører til en anden konto. Du kan se dem, men ikke gemme noget i dem. De synkroniseres ikke.",
     "conflict": "En post er ændret forskelligt på to enheder. Begge versioner er bevaret — beslut i profilen.",
     "signIn": "Log ind igen",
     "open": "Til synkronisering",

@@ -404,6 +404,221 @@ test.describe('Ein anderes Konto am selben Gerät', () => {
 
 // =============================================================================
 
+/** Bestand von A, abgeglichen; abgemeldet; danach ist B am selben Gerät angemeldet. */
+async function handedOver(browser: Browser, extra: Record<string, string> = {}) {
+  const server = new FakeServer()
+  server.pools = ownPools()
+  const { page, context } = await device(browser, server, twoAthletes(), extra)
+  await syncRun(page)
+  await signOut(page)
+  await serverAs(context, server, TRAINER)
+  await signIn(page)
+  return { server, page, context, before: await storeOf(page), account: JSON.stringify(rowsOf(server, USER)) }
+}
+
+/** Zurück zu A am selben Gerät, und ein ganzer Abgleich. */
+async function backToFirst(page: Page, context: BrowserContext, server: FakeServer) {
+  await signOut(page)
+  await serverAs(context, server, USER)
+  await signIn(page)
+}
+
+const copiesOf = (page: Page, user: string) =>
+  page.evaluate((user) => (JSON.parse(localStorage.getItem('kydon.unsent.v1') ?? '[]') as { at: string; user: string; count: number }[]).filter((c) => c.user === user), user)
+const copyData = async (page: Page, user: string) =>
+  Promise.all((await copiesOf(page, user)).map((c) => snapshot(page, `unsent:${c.at}`) as Promise<StoredData>))
+
+async function measure(page: Page, metres: string) {
+  await page.goto('/tests/cooper_12min', { waitUntil: 'domcontentloaded' })
+  await page.getByLabel(/^Distanz/).fill(metres)
+  await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
+}
+
+const notice = (page: Page) => page.getByTestId('foreign-store')
+
+test.describe('Fremder Bestand: ansehen ja, schreiben nein', () => {
+  test('die Messung von B geht nicht in den Bestand und nicht ins Konto von A; sie liegt als Sicherung für B da', async ({ browser }) => {
+    const { server, page, context, before, account } = await handedOver(browser)
+    await page.goto('/tests/cooper_12min', { waitUntil: 'domcontentloaded' })
+    // Vor der Messung, nicht erst beim Speichern.
+    await expect.soft(notice(page)).toBeVisible()
+    await expect.soft(page.getByTestId('foreign-begin')).toBeVisible()
+    await measure(page, '3210')
+    await page.waitForTimeout(2_000)
+    expect.soft(JSON.stringify((await storeOf(page)).athletes), 'der Bestand von A').toBe(JSON.stringify(before.athletes))
+    await expect.soft(page.getByLabel(/^Distanz/), 'die Eingabe steht noch da').toHaveValue('3210')
+    await expect.soft(page.getByTestId('foreign-refused')).toHaveAttribute('data-kept', 'yes')
+    const kept = await copyData(page, TRAINER)
+    expect.soft(kept.flatMap((d) => d.athletes.flatMap((a) => a.results.map((r) => r.score)))).toEqual([3210])
+    expect.soft(JSON.stringify(kept), 'nichts vom Bestand des anderen').not.toMatch(/Einheit w1|"w1"/)
+
+    await backToFirst(page, context, server)
+    await settle(page)
+    expect(JSON.stringify(rowsOf(server, USER)), 'das Konto von A').not.toContain('3210')
+    expect((await storeOf(page)).athletes.flatMap((a) => a.results)).toEqual(before.athletes.flatMap((a) => a.results))
+    expect(rowsOf(server, TRAINER)).toEqual([])
+    expect(JSON.parse(account).length).toBe(rowsOf(server, USER).length)
+  })
+
+  test('Check-in, Profil, Athlet löschen und Plan: auch davon kommt nichts bei A an, und nichts wird gelöscht', async ({ browser }) => {
+    const { server, page, context, before } = await handedOver(browser)
+    await page.goto('/checkin', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('checkin-open').first()).toBeVisible()
+    if (!(await page.getByTestId('checkin-panel').isVisible())) await page.getByTestId('checkin-open').first().click()
+    for (const next of ['checkin-next', 'checkin-next', 'checkin-save']) {
+      await page.getByTestId('checkin-panel').getByRole('radio').nth(3).click()
+      await page.getByTestId(next).click()
+    }
+    await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+    await page.getByLabel('Grösse').first().fill('201')
+    await page.getByLabel('Grösse').first().blur()
+    await page.getByRole('button', { name: 'Athlet löschen' }).last().click()
+    await page.getByRole('button', { name: 'Endgültig löschen', exact: true }).click()
+    await page.goto('/plan/programme/PLN_RUN5K_BASE_8W', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('prog-adopt-button').click()
+    await page.waitForTimeout(1_000)
+    expect.soft(JSON.stringify((await storeOf(page)).athletes)).toBe(JSON.stringify(before.athletes))
+    const kept = await copyData(page, TRAINER)
+    expect.soft(kept.flatMap((d) => d.athletes.flatMap((a) => a.diary.map((e) => [e.energy, e.soreness, e.stress])))).toEqual([[4, 4, 4]])
+    expect.soft(kept.flatMap((d) => d.athletes.flatMap((a) => a.trainingBlocks.length))).toEqual([1])
+
+    await backToFirst(page, context, server)
+    await settle(page)
+    expect((await storeOf(page)).athletes.map((a) => a.id), 'keine Löschung vorgemerkt').toEqual(before.athletes.map((a) => a.id))
+    expect(server.documents.filter((d) => d.owner_id === USER && d.deleted_at)).toEqual([])
+    expect(JSON.stringify(rowsOf(server, USER))).not.toMatch(/201|PLN_RUN5K/)
+  })
+
+  test('«Eigenen Bestand beginnen»: A liegt vollständig beiseite, B beginnt leer; kommt A zurück, ist alles da', async ({ browser }) => {
+    const { server, page, context, before } = await handedOver(browser)
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('foreign-begin').click()
+    await expect.poll(async () => JSON.stringify(await storeOf(page)) ?? '').not.toMatch(/Ada|Bea/)
+    const aside = await copyData(page, USER)
+    expect(aside.map((d) => d.athletes)).toEqual([before.athletes])
+    // B legt los und gleicht ab: nur B in B.
+    const mine = blankStore()
+    Object.assign(mine.athletes[0], { name: 'Tomke', workouts: [workout('t1', 'Eigene Einheit')] })
+    await setKeys(page, { 'kydon.data.v1': JSON.stringify(mine), 'kydon.mode': 'own' })
+    await settle(page)
+    expect(server.series.filter((r) => r.owner_id === TRAINER).map((r) => r.entry_id)).toEqual(['t1'])
+    expect(JSON.stringify(rowsOf(server, TRAINER))).not.toMatch(/Ada|Bea/)
+
+    await backToFirst(page, context, server)
+    await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('sync-unsent')).toHaveCount(1)
+    await expect(notice(page)).toBeVisible()
+    await page.getByTestId('foreign-begin').click()
+    await expect.poll(() => copiesOf(page, TRAINER).then((c) => c.length)).toBe(1)
+    expect((await copiesOf(page, USER)).length, 'die Sicherung von A wird nicht verdrängt').toBe(1)
+    expect(JSON.stringify(await copyData(page, TRAINER))).toContain('Eigene Einheit')
+  })
+
+  test('lässt sich der Bestand nicht beiseitelegen, bleibt alles stehen, und die Meldung sagt es', async ({ browser }) => {
+    const { page, before } = await handedOver(browser)
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await expect(notice(page)).toBeVisible()
+    // Voller Gerätespeicher: IndexedDB nimmt nichts mehr an.
+    await page.evaluate(() => {
+      IDBObjectStore.prototype.put = function () { throw new DOMException('voll', 'QuotaExceededError') }
+    })
+    await page.getByTestId('foreign-begin').click()
+    await expect(page.getByTestId('foreign-failed')).toBeVisible()
+    expect((await storeOf(page)).athletes).toEqual(before.athletes)
+    expect(await page.evaluate(() => localStorage.getItem('kydon.sync.user'))).toBe(USER)
+    expect(await copiesOf(page, USER)).toEqual([])
+    // Auch der Eintrag dazu (localStorage voll) zählt: ohne ihn fände niemand die Sicherung.
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect(notice(page)).toBeVisible()
+    await page.evaluate(() => {
+      const set = Storage.prototype.setItem
+      Storage.prototype.setItem = function (key: string, value: string) {
+        if (key === 'kydon.unsent.v1') throw new DOMException('voll', 'QuotaExceededError')
+        return set.call(this, key, value)
+      }
+    })
+    await page.getByTestId('foreign-begin').click()
+    await expect(page.getByTestId('foreign-failed')).toBeVisible()
+    expect((await storeOf(page)).athletes).toEqual(before.athletes)
+  })
+
+  test('ohne Netz: Hinweis, Sicherung der Messung und eigener Bestand gehen auch in der Halle', async ({ browser }) => {
+    const { page, context, before } = await handedOver(browser, { 'kydon.sync.enabled': 'on' })
+    await page.goto('/tests/cooper_12min', { waitUntil: 'domcontentloaded' })
+    await expect(notice(page)).toBeVisible()
+    await context.setOffline(true)
+    await page.getByLabel(/^Distanz/).fill('2900')
+    await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
+    await expect(page.getByTestId('foreign-refused')).toHaveAttribute('data-kept', 'yes')
+    await page.getByTestId('foreign-begin').click()
+    await expect.poll(async () => JSON.stringify(await storeOf(page)) ?? '').not.toMatch(/Ada|Bea/)
+    expect((await copyData(page, USER)).map((d) => d.athletes)).toEqual([before.athletes])
+    expect(JSON.stringify(await copyData(page, TRAINER))).toContain('2900')
+  })
+
+  test('eine laufende Einheit von A wartet auf A: sie landet weder in der Sicherung noch im Bestand von B', async ({ browser }) => {
+    const { page, context, server } = await handedOver(browser)
+    await page.goto('/third-party-notices.txt', { waitUntil: 'domcontentloaded' })
+    // Vor vier Stunden liegen geblieben: beim nächsten Start sichert die App sie von selbst.
+    const at = Date.now() - 4 * 3600_000
+    await setKeys(page, { 'kydon.workout.active.v1': JSON.stringify({ v: 1, kind: 'run', title: 'Lauf von A', path: '/plan/lauf', startedAt: at, pausedMs: 0, pausedAt: null, restEnd: null, data: null, lastActiveAt: at + 1_800_000 }) })
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await expect(notice(page)).toBeVisible()
+    await page.waitForTimeout(2_000)
+    expect.soft(await copiesOf(page, TRAINER), 'nicht für B gesichert').toEqual([])
+    await page.getByTestId('foreign-begin').click()
+    await expect.poll(async () => JSON.stringify(await storeOf(page)) ?? '').not.toMatch(/Ada|Bea/)
+    const mine = blankStore()
+    Object.assign(mine.athletes[0], { name: 'Tomke' })
+    await setKeys(page, { 'kydon.data.v1': JSON.stringify(mine), 'kydon.mode': 'own' })
+    await settle(page)
+    expect((await athlete(page)).workouts).toEqual([])
+
+    await backToFirst(page, context, server)
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await expect(notice(page)).toBeVisible()
+    // Vergessen ist sie immer noch: die App sichert sie jetzt, und zwar für A.
+    await expect.poll(async () => JSON.stringify(await copyData(page, USER)), { timeout: 15_000 }).toContain('"durationMin":30')
+    expect(JSON.stringify((await storeOf(page)).athletes)).not.toContain('"durationMin":30')
+  })
+
+  test('zweiter Reiter, unter A geöffnet: wechselt das Konto mitten in der Messung, bleibt sie A zugeordnet — auch wenn B inzwischen neu begonnen hat', async ({ browser }) => {
+    const server = new FakeServer()
+    server.pools = ownPools()
+    const { page, context } = await device(browser, server, twoAthletes())
+    await syncRun(page)
+    const old = await context.newPage()
+    await old.addInitScript(() => sessionStorage.setItem('geraet', '1'))
+    await old.goto('/tests/cooper_12min', { waitUntil: 'domcontentloaded' })
+    await old.getByLabel(/^Distanz/).fill('3100')
+    await signOut(page)
+    await serverAs(context, server, TRAINER)
+    await signIn(page)
+    // Der Wechsel ist im alten Reiter zu sehen, bevor gespeichert wird; die Eingabe steht noch da.
+    await expect.soft(notice(old)).toBeVisible()
+    await expect(old.getByLabel(/^Distanz/)).toHaveValue('3100')
+    await old.getByRole('button', { name: 'Ergebnis speichern' }).click()
+    await expect.soft(old.getByTestId('foreign-refused')).toHaveAttribute('data-kept', 'yes')
+    expect.soft(JSON.stringify((await copyData(page, USER)).flatMap((d) => d.athletes.flatMap((a) => a.results.map((r) => r.score))))).toBe('[3100]')
+
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('foreign-begin').click()
+    await expect.poll(async () => JSON.stringify(await storeOf(page)) ?? '').not.toMatch(/Ada|Bea/)
+    const mine = blankStore()
+    Object.assign(mine.athletes[0], { name: 'Tomke' })
+    await setKeys(page, { 'kydon.data.v1': JSON.stringify(mine), 'kydon.mode': 'own' })
+    await settle(page)
+    await old.getByLabel(/^Distanz/).fill('3105')
+    await old.getByRole('button', { name: 'Ergebnis speichern' }).click()
+    await old.waitForTimeout(1_000)
+    expect((await storeOf(page)).athletes.flatMap((a) => a.results), 'nichts von A im Bestand von B').toEqual([])
+    expect(JSON.stringify(await copyData(page, USER))).toContain('3105')
+    expect(JSON.stringify(rowsOf(server, TRAINER))).not.toMatch(/310[05]/)
+  })
+})
+
+// =============================================================================
+
 test.describe('Der Browser hat den Gerätespeicher geräumt', () => {
   test('eine Zweitschrift ohne Besitzer landet nicht im Konto des Nächsten — und geht nicht verloren', async ({ browser }) => {
     const server = new FakeServer()

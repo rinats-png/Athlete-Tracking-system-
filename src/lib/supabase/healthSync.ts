@@ -1,5 +1,5 @@
 import { getSupabase, isSupabaseConfigured } from './client'
-import { claimStore, readEpoch, renewEpoch, storeIsForeign } from './syncState'
+import { HEALTH_SYNC_KEY as STATE_KEY, claimStore, readEpoch, renewEpoch, storeIsForeign } from './syncState'
 import { storedUser } from './session'
 import { getHealthKey, putHealthKey } from '@/lib/store/backup'
 import { checkVerifier, decryptJson, deriveKey, encryptJson, makeVerifier, newSalt, opaqueId, type HealthKeys } from '@/lib/health/crypto'
@@ -26,8 +26,6 @@ import type { StoredData } from '@/lib/store/localStore'
  * mal die Metadaten hoch». Wer die Phrase nicht eingegeben hat, gleicht
  * diese Schicht nicht ab — und der Bildschirm sagt das.
  */
-
-const STATE_KEY = 'kydon.health.sync.v1'
 
 export type KeyState =
   | { state: 'unavailable' }

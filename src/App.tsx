@@ -2,6 +2,7 @@ import { Suspense, lazy, useCallback, useEffect, useRef, useState, type Componen
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
 import { applyPendingUpdate } from '@/lib/pwaUpdate'
 import { AppShell } from '@/routes/AppShell'
+import { ForeignStoreNotice } from '@/features/shared/ForeignStore'
 import { RouteError } from '@/routes/RouteError'
 import { OverviewScreen } from '@/features/overview/OverviewScreen'
 import { AthleteToday } from '@/features/today/AthleteToday'
@@ -382,7 +383,7 @@ function RoleFromAccount({ role, both }: { role: Account['role']; both: boolean 
  * und «alles löschen» führt ehrlich wieder durch den Einstieg.
  */
 function OnboardingGate() {
-  const { data, loadReport } = useAppData()
+  const { data, loadReport, foreign } = useAppData()
   const [target, setTarget] = useState<string | null>(null)
 
   // Die Rolle wird IM Einstieg gewählt — er läuft deshalb für beide. Ein
@@ -393,6 +394,14 @@ function OnboardingGate() {
   // Bestand dieser Sitzung nur ein Platzhalter: kein Einstieg, sondern die
   // App mit der Meldung, dass sie zu alt ist (DataLoadNotice).
   if (data.profile.onboardingCompletedAt == null && !loadReport.fromNewerVersion) {
+    // Der begonnene Einstieg eines anderen Kontos: hier liesse sich nichts speichern.
+    if (foreign) {
+      return (
+        <main className="mx-auto max-w-xl px-5 py-10">
+          <ForeignStoreNotice link={false} />
+        </main>
+      )
+    }
     return (
       <Suspense fallback={null}>
         <OnboardingFlow onDone={setTarget} />

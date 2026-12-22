@@ -2,7 +2,7 @@ import { DERIVE_VERSION } from '@/domain/metricContract'
 import { coachTarget, ownProfileOf, type Area } from '@/domain/accountAreas'
 import { isOwnProfile } from '@/domain/athleteName'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { backupNow, backupOwner, backupOwnerStale, clearBackup, clearBackupNewer, clearRestorePoints, dropPendingBackup, dropRestorePoint, isBackupNewer, lastRestorePoint, markBackupNewer, recoverFromBackup, scheduleBackup, writeRestorePoint } from './backup'
+import { backupNow, backupOwner, backupOwnerStale, clearBackup, clearBackupNewer, clearRestorePoints, dropPendingBackup, dropRestorePoint, dropSnapshot, isBackupNewer, lastRestorePoint, markBackupNewer, recoverFromBackup, scheduleBackup, writeRestorePoint } from './backup'
 import { backupReminder, type BackupReminder } from '@/domain/backupReminder'
 import { buildDemoData, repairDemoTexts } from '@/data/demoSeed'
 import { isUntouched } from './placeholder'
@@ -79,7 +79,9 @@ import { markDeletions } from '@/domain/syncRecords'
 import { applyRestore, undoRestore, type RestorePlan } from '@/domain/restore'
 import { adoptOwnership, claimStore, forgetSharedState, markAthleteDeleted, onSyncStateChange, ownerPrint, readSyncOwner, releaseStore, storeIsForeign, unmarkAthleteDeleted } from '@/lib/supabase/syncState'
 import { storedUser } from '@/lib/supabase/session'
-import { forgetUnsent, setAside } from './unsent'
+import { dropUnsent, forgetUnsent, setAside } from './unsent'
+import { handOverActiveWorkout } from '@/lib/activeWorkout'
+import { useForeignStore, type Foreign, type Refused } from './foreignStore'
 import type { SyncTarget } from '@/lib/supabase/sync'
 import { mergeHealth, type IncomingHealth } from '@/lib/health/sync'
 import { FOCUS_HARD_LIMIT } from '@/domain/trainingFocus'
@@ -393,6 +395,15 @@ export interface AppDataValue {
   deleteTestDay: (id: string) => void
   deleteAssessment: (id: string) => void
   resetAll: () => void
+  /** Der Bestand hier gehört einem anderen Konto: ansehen ja, schreiben nein (`foreignStore.ts`). */
+  foreign: Foreign
+  /** Was aus der letzten abgewiesenen Eingabe wurde. */
+  refused: Refused
+  /**
+   * Eigenen Bestand beginnen: der fremde wird für sein Konto auf dem Gerät
+   * gesichert, erst danach ist der Speicher frei. `false`: nichts verändert.
+   */
+  beginOwnStore: () => Promise<boolean>
   exportJson: () => string
   /**
    * Ausgewählte Einträge einer gelesenen Sicherung übernehmen
@@ -525,6 +536,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
    * gerendert ist.
    */
   const storeRef = useRef<StoredData>(store)
+  const { foreign, foreignNow, refused, refuse, refusing } = useForeignStore(mode)
   const [recoveredAt, setRecoveredAt] = useState<string | null>(null)
   /** Der Speichertext, auf dem `storeRef` steht. Weicht er ab, hat ein anderer Tab geschrieben. */
   const lastRawRef = useRef<string | null | undefined>(undefined)
@@ -587,6 +599,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
    * Sicherung einen frischen Bestand — genau der Datenverlust, den sie
    * verhindern soll.
    */
+  const recovering = useRef<Promise<void>>(Promise.resolve())
   useEffect(() => {
     if (mode === 'demo') return
     if (initial.unavailable) return
@@ -599,7 +612,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
     const newer = !initial.absent && !initial.locked && isBackupNewer()
     if (!initial.absent && !newer) return
     let abgebrochen = false
-    void recoverFromBackup().then((recovery) => {
+    recovering.current = recoverFromBackup().then((recovery) => {
       if (abgebrochen) return
       if (!recovery) {
         if (newer) clearBackupNewer()
@@ -688,6 +701,19 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
   const writeGen = useRef(0)
   const commitStore = useCallback(
     (next: StoredData, options?: { plain: true }): boolean => {
+      // Die eine Stelle, an der jeder Schreibweg vorbeikommt: in den Bestand
+      // eines anderen Kontos schreibt niemand (`foreignStore.ts`). Der Abgleich
+      // prüft selbst, für wen er läuft, und hat nichts zu sichern.
+      if (options?.plain ? mode !== 'demo' && storeIsForeign() : foreignNow()) {
+        const now = storeRef.current
+        if (options?.plain) return false
+        if (next.athletes === now.athletes && next.testDays === now.testDays && next.branding === now.branding) {
+          // Nur die Ansicht: ein anderer Athlet, der andere Bereich. Sie gilt für diese Sitzung.
+          storeRef.current = next
+          setStore(next)
+        } else refuse(now, next)
+        return false
+      }
       // Was eine Handlung gelöscht hat, bekommt hier seine Löschmarke. Der
       // Abgleich und das Zurückspielen bringen ihre Marken selbst mit (`plain`).
       if (!options?.plain) next = markDeletions(storeRef.current, next)
@@ -722,7 +748,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       if (mode !== 'demo') scheduleBackup(next)
       return true
     },
-    [mode, persist],
+    [mode, persist, foreignNow, refuse],
   )
 
   /** Sicht auf den aktiven Athleten eines beliebigen Stands. */
@@ -847,9 +873,10 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         entityId: result.id,
         label: test.name.de,
       })
-      return result
+      // Nicht angenommen: die Eingabe bleibt stehen, der Hinweis sagt, wo sie liegt.
+      return foreignNow() ? null : result
     },
-    [commitAthlete, latest],
+    [commitAthlete, latest, foreignNow],
   )
 
 
@@ -934,11 +961,12 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         const found = ownProfileOf(source.athletes)
         // Ohne eigenes Profil entsteht eines — ein neues, nie eine frühere Kennung.
         const base = found ?? { ...coachedAthlete(''), isSelf: true }
-        const own = { ...base, profile: { ...base.profile, onboardingCompletedAt: base.profile.onboardingCompletedAt ?? new Date().toISOString() } }
+        const ready = found?.profile.onboardingCompletedAt != null
+        const own = ready ? base : { ...base, profile: { ...base.profile, onboardingCompletedAt: base.profile.onboardingCompletedAt ?? new Date().toISOString() } }
         commitStore({
           ...source,
           role: 'solo',
-          athletes: found ? source.athletes.map((a) => (a.id === own.id ? own : a)) : [...source.athletes, own],
+          athletes: ready ? source.athletes : found ? source.athletes.map((a) => (a.id === own.id ? own : a)) : [...source.athletes, own],
           activeAthleteId: own.id,
         })
       },
@@ -1380,7 +1408,8 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         if (rest.length === 0) return
         // Für den Abgleich vormerken — sonst holt er den Athleten vom Server zurück.
         // Sofort, nicht nachgeladen: wird die App jetzt geschlossen, muss die Marke stehen.
-        markAthleteDeleted(id)
+        // Nicht im Bestand eines anderen Kontos: sie löschte ihn dort nach der nächsten Anmeldung.
+        if (!foreignNow()) markAthleteDeleted(id)
         commitStore({
           ...latest(),
           athletes: rest,
@@ -1476,7 +1505,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         if (athletes.some((a, i) => a !== source.athletes[i])) {
           commitStore({ ...source, athletes, testDays: clearSkipped(source.testDays, saved, testSlug, performedAt.slice(0, 10)) })
         }
-        return written
+        return foreignNow() ? 0 : written
       },
       recordKioskResult: (athleteId, testSlug, performedAt, res, conditions, method = null) => {
         const test = getTest(testSlug)
@@ -1536,7 +1565,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
               : a,
           ),
         })
-        return true
+        return foreignNow() == null
       },
       setResultPhoto: (id, dataUrl) => {
         const data = viewOf(latest())
@@ -1660,13 +1689,49 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         // Gerät ist leer, das Konto nicht: der nächste Abgleich holt es wieder.
         forgetSharedState()
         // War es der Bestand eines anderen Kontos, ist das Gerät jetzt frei.
-        if (storeIsForeign()) releaseStore()
+        const owner = readSyncOwner()
+        if (owner && storeIsForeign()) {
+          releaseStore()
+          handOverActiveWorkout(owner, storedUser()?.id ?? null)
+        }
         clearData()
         lastRawRef.current = null
         void clearBackup()
         forgetUnsent()
         setStore(fresh)
         setStorageBlocked(false)
+      },
+      foreign,
+      refused,
+      beginOwnStore: async () => {
+        // Was noch unterwegs ist, zuerst: eine abgewiesene Eingabe, die Wiederherstellung beim Start.
+        await Promise.all([refusing.current, recovering.current])
+        const owner = readSyncOwner()
+        if (foreignNow() !== 'store' || !owner || isWriteLocked()) return false
+        const before = latest()
+        // Erst die Sicherung, für das Konto, dem der Bestand gehört. Ein leerer ist nicht der Rede wert.
+        const empty = isUntouched(before)
+        const at = empty ? null : await (await import('./foreignKeep')).keepStore(owner, before)
+        if (!empty && !at) return false
+        // Inzwischen geschrieben oder das Konto gewechselt: dann stimmt die Sicherung nicht mehr.
+        if (latest() !== before || readSyncOwner() !== owner || foreignNow() !== 'store') {
+          if (at) await dropUnsent(at)
+          return false
+        }
+        const fresh = emptyData()
+        storeRef.current = fresh
+        forgetSharedState()
+        releaseStore()
+        handOverActiveWorkout(owner, storedUser()?.id ?? null)
+        clearData()
+        lastRawRef.current = null
+        // Die Zweitschrift des fremden Bestands käme beim nächsten Start zurück; die Sicherungen bleiben.
+        dropPendingBackup()
+        clearBackupNewer()
+        await Promise.all([dropSnapshot('current'), clearRestorePoints()])
+        setStore(fresh)
+        setStorageBlocked(false)
+        return true
       },
       store,
       currentStore: () => storeRef.current,
@@ -1706,6 +1771,10 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       restoreBackup: async (backup, plan, selected) => {
         const at = new Date().toISOString()
         const before = latest()
+        if (foreignNow()) {
+          refuse(before, before)
+          return 'changed'
+        }
         const { data: next, applied } = applyRestore(before, backup, plan, selected, at)
         // Erst die Sicherung, dann die Änderung.
         if (!(await writeRestorePoint({ at, before, applied }))) return 'no_backup'
@@ -1723,7 +1792,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       },
       undoRestore: async () => {
         const point = await lastRestorePoint()
-        if (!point) return null
+        if (!point || foreignNow()) return null
         const current = latest()
         const { data: next, undone, kept } = undoRestore(current, point.before, point.applied)
         for (const a of point.applied) if (a.area === 'person' && !next.athletes.some((x) => x.id === a.id) && current.athletes.some((x) => x.id === a.id)) markAthleteDeleted(a.id)
@@ -1733,7 +1802,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       },
       storageBlocked,
     }),
-    [mode, data, store, athletesView, active.id, active.focuses, initial.report, recordResult, commitAthlete, commitFocuses, commitStore, syncTarget, storageBlocked, loadReport, recoveredAt],
+    [mode, data, store, athletesView, active.id, active.focuses, initial.report, recordResult, commitAthlete, commitFocuses, commitStore, syncTarget, storageBlocked, loadReport, recoveredAt, foreign, refused, foreignNow, refuse, refusing, latest],
   )
 
   // Die Zählung hängt an den Aktionen, nicht an den Bildschirmen — siehe

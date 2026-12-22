@@ -1,7 +1,7 @@
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
-import { emptyAthlete } from '@/lib/store/schema'
+import { emptyAthlete, emptyData } from '@/lib/store/schema'
 import { isBlankPlaceholder } from '@/lib/store/placeholder'
-import { DOC_AREAS, LOCAL_AREAS, SERIES_AREAS, entriesOf, fieldsOf, listOf, withList, type Entry, type ListArea } from './syncRecords'
+import { DOC_AREAS, LIST_AREAS, LOCAL_AREAS, SERIES_AREAS, entriesOf, fieldsOf, hashOf, idOf, listOf, signatureOf, valueOf, withList, type Entry, type ListArea } from './syncRecords'
 import { GONE, changedInDocument, isShared, sharedDocument, sharedOf, type Conflict, type Shared } from './syncMerge'
 import type { SeriesBase } from './syncSeries'
 
@@ -110,3 +110,72 @@ export function onlyHere(store: StoredData, athlete: StoredAthlete, sent: Stored
   const series: SeriesBase = Object.fromEntries(SERIES_AREAS.flatMap((area) => [...entriesOf(sent, area)].map(([id, e]) => [`${area}/${id}`, [0, sharedOf(area, e)] as [number, Shared]])))
   return unsentOnly({ ...store, athletes: [athlete], testDays: [] }, { documents: { [athlete.id]: { items: sharedDocument(sent) } }, series: { [athlete.id]: series }, conflicts: [] })
 }
+
+/**
+ * Was EINE Handlung eingetragen hat, wenn dieser Bestand sie nicht annimmt
+ * (er gehört einem anderen Konto): nur das Neue, sonst nichts aus dem Bestand.
+ * Von einem schon vorhandenen Tag (Tagebuch, Körperwerte) nur die geänderten
+ * Felder. Andere vorhandene Einträge, die jemand geändert hat, nur mit `own` —
+ * sonst läge eine fremde Einheit in der Sicherung eines anderen Kontos.
+ * `null`: nichts eingetragen (gelöscht, umgestellt, Profil geändert).
+ */
+export function entered(before: StoredData, after: StoredData, own: boolean): StoredData | null {
+  const known = new Map(before.athletes.map((a) => [a.id, a]))
+  const athletes: StoredAthlete[] = []
+  for (const athlete of after.athletes) {
+    const old = known.get(athlete.id)
+    if (old === athlete) continue
+    let rest: StoredAthlete = old ? { ...emptyAthlete(athlete.id), name: athlete.name, isSelf: athlete.isSelf, createdAt: athlete.createdAt } : athlete
+    let found = old || !athlete.name ? 0 : 1
+    for (const area of LIST_AREAS) {
+      const had = old ? entriesOf(old, area) : new Map<string, Entry>()
+      const list: Entry[] = []
+      for (const [id, entry] of entriesOf(athlete, area)) {
+        const was = had.get(id)
+        if (was && hashOf(was) === hashOf(entry)) continue
+        if (!was || (own && !byDay(area))) list.push(entry)
+        else if (byDay(area)) {
+          const past = fieldsOf(area, was)
+          list.push(valueOf(area, new Map([...fieldsOf(area, entry)].filter(([k, v]) => hashOf(v) !== hashOf(past.get(k)))), entry))
+        }
+      }
+      rest = withList(rest, area, list)
+      found += list.length
+    }
+    if (found > 0) athletes.push(rest)
+  }
+  const days = new Map(before.testDays.map((d) => [d.id, hashOf(d)]))
+  const testDays = after.testDays.filter((d) => days.get(d.id) !== hashOf(d) && (own || !days.has(d.id)))
+  if (athletes.length === 0 && testDays.length === 0) return null
+  if (athletes.length === 0) athletes.push(emptyAthlete())
+  return { ...emptyData(), role: after.role, testDays, athletes, activeAthleteId: athletes[0].id }
+}
+
+const byDay = (area: ListArea): area is 'diary' | 'biometrics' => area === 'diary' || area === 'biometrics'
+
+/** Weitere Eingaben zu den schon gesicherten: derselbe Eintrag in neuer Fassung, derselbe Tag zusammengeführt, dieselbe Eingabe noch einmal nur einmal. */
+export function withEntered(kept: StoredData, more: StoredData): StoredData {
+  const athletes = kept.athletes.filter((a) => !isBlankPlaceholder(a) || more.athletes.some((b) => b.id === a.id))
+  for (const athlete of more.athletes) {
+    const at = athletes.findIndex((a) => a.id === athlete.id)
+    if (at < 0) {
+      if (athletes.length === 0 || !isBlankPlaceholder(athlete)) athletes.push(athlete)
+      continue
+    }
+    for (const area of LIST_AREAS) {
+      const list = [...listOf(athletes[at], area)]
+      for (const entry of listOf(athlete, area)) {
+        const same = list.findIndex((e) => (area === 'diary' ? e.day === entry.day : idOf(area, e) === idOf(area, entry)) || signatureOf(e) === signatureOf(entry))
+        if (same < 0) list.push(entry)
+        else list[same] = byDay(area) ? valueOf(area, new Map([...fieldsOf(area, list[same]), ...fieldsOf(area, entry)]), list[same]) : entry
+      }
+      athletes[at] = withList(athletes[at], area, list)
+    }
+  }
+  const testDays = [...kept.testDays.filter((d) => !more.testDays.some((m) => m.id === d.id)), ...more.testDays]
+  return { ...kept, athletes, testDays, activeAthleteId: athletes[0].id }
+}
+
+/** Einträge eines Bestands, für die Anzeige einer Sicherung. */
+export const entriesIn = (data: StoredData): number =>
+  data.testDays.length + data.athletes.reduce((n, a) => n + LIST_AREAS.reduce((m, area) => m + listOf(a, area).length, 0), 0)

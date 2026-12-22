@@ -2337,7 +2337,7 @@
   },
   "syncAttention": {
     "signedOut": "Your sign-in has expired. Measuring continues on this device; syncing resumes after you sign in again.",
-    "otherAccount": "The records on this device belong to another account, so they are not synced. Sign in with that account or clear the device in your profile.",
+    "otherAccount": "The records on this device belong to another account. You can view them, but you cannot save anything in them. They are not synced.",
     "conflict": "An entry was changed differently on two devices. Both versions are kept — decide in your profile.",
     "signIn": "Sign in again",
     "open": "Open sync",

@@ -232,6 +232,7 @@ export function storeIsForeign(): boolean {
 export const CONSENT_KEY = 'kydon.sensitive.consent.v1'
 export const consentKey = (userId: string): string => `${CONSENT_KEY}:${userId}`
 export const SENSITIVE_MODE_KEY = 'kydon.sync.sensitiveMode'
+export const HEALTH_SYNC_KEY = 'kydon.health.sync.v1'
 
 /**
  * Bis zum 22.12.2026 stand auch eine Wahl aus dem Profil ohne Konto da. Sie
@@ -260,6 +261,8 @@ export function releaseStore(): void {
     // Mit dem Bestand geht, was das Gerät über die Einwilligung seines Kontos wusste; der Server weiss es auch.
     // Nur ein Widerruf, den er noch nicht hat, bleibt: er geht hinaus, sobald sich das Konto wieder anmeldet.
     localStorage.removeItem(SENSITIVE_MODE_KEY)
+    // Bis wann der Gesundheitsabgleich geholt hat, galt für jenen Bestand: sonst fehlte dem nächsten alles Ältere.
+    localStorage.removeItem(HEALTH_SYNC_KEY)
     if (owner) {
       const choice = JSON.parse(localStorage.getItem(consentKey(owner)) ?? 'null') as { state?: unknown; pending?: unknown } | null
       if (choice?.state !== 'withdrawn' || choice.pending !== true) localStorage.removeItem(consentKey(owner))

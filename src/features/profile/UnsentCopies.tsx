@@ -30,7 +30,7 @@ export function UnsentCopies() {
       <p className="text-ink-secondary">
         {c.deleted
           ? t('sync.unsentDeleted', { count: c.count, date: formatDate(c.at, locale), name: c.deleted.name || t('coach.unnamed') })
-          : t(c.owner ? 'sync.unsent' : 'sync.unsentUnknown', { count: c.count, date: formatDate(c.at, locale) })}
+          : t(c.kind === 'store' ? 'sync.unsentStore' : c.kind === 'entered' ? 'sync.unsentEntered' : c.owner ? 'sync.unsent' : 'sync.unsentUnknown', { count: c.count, date: formatDate(c.at, locale) })}
       </p>
       {asking === c.at && <p className="font-medium">{t('sync.unsentAsk')}</p>}
       {failed && <p role="alert" className="text-critical">{t('sync.unsentFailed')}</p>}

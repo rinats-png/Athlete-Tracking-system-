@@ -2337,7 +2337,7 @@
   },
   "syncAttention": {
     "signedOut": "Ta connexion a expiré. La mesure continue sur cet appareil ; la synchronisation reprend après une nouvelle connexion.",
-    "otherAccount": "Les données de cet appareil appartiennent à un autre compte et ne sont donc pas synchronisées. Connecte-toi avec ce compte-là ou vide l’appareil dans le profil.",
+    "otherAccount": "Les données de cet appareil appartiennent à un autre compte. Tu peux les consulter, mais rien y enregistrer. Elles ne sont pas synchronisées.",
     "conflict": "Une entrée a été modifiée différemment sur deux appareils. Les deux versions sont conservées — décide dans le profil.",
     "signIn": "Se reconnecter",
     "open": "Voir la synchronisation",

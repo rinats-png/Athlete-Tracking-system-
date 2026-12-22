@@ -2337,7 +2337,7 @@
   },
   "syncAttention": {
     "signedOut": "Deine Anmeldung ist abgelaufen. Gemessen wird weiter auf diesem Gerät, abgeglichen erst nach einer neuen Anmeldung.",
-    "otherAccount": "Der Bestand auf diesem Gerät gehört zu einem anderen Konto und wird deshalb nicht abgeglichen. Melde dich mit jenem Konto an oder leere das Gerät im Profil.",
+    "otherAccount": "Der Bestand auf diesem Gerät gehört zu einem anderen Konto. Du kannst ihn ansehen, aber nichts darin speichern. Abgeglichen wird er nicht.",
     "conflict": "Ein Eintrag wurde auf zwei Geräten verschieden geändert. Beide Fassungen sind erhalten — entscheide im Profil.",
     "signIn": "Neu anmelden",
     "open": "Zum Abgleich",
