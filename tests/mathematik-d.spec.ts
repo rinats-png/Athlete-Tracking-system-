@@ -201,7 +201,6 @@ const gapDoc = () => {
 }
 
 test('D-03 GPX über zwei Abschnitte (M-D01)', () => {
-  test.fail(true, 'Mangel M-D01: Sprung zwischen zwei trkseg zählt als gelaufene Strecke')
   const res = parseGpx(gapDoc(), TZ, NOW)
   expect(res.ok).toBe(true)
   if (!res.ok) return
