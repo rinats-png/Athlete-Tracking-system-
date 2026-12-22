@@ -3659,17 +3659,17 @@
     "en": "Wrestling-specific repeated throwing performance and fatigue response.",
     "de": "Ringerspezifische wiederholte Wurfleistung und Ermüdungsreaktion."
   },
-  "Mat, two throwing partners of equal weight, timer, heart rate measurement.": {
-    "en": "Mat, two throwing partners of equal weight, timer, heart rate measurement.",
-    "de": "Matte, zwei gleich schwere Wurfpartner, Timer, Herzfrequenzmessung."
+  "Mat, one throwing partner of the same weight class, timer, heart rate measurement.": {
+    "en": "Mat, one throwing partner of the same weight class, timer, heart rate measurement.",
+    "de": "Matte, ein Wurfpartner gleicher Gewichtsklasse, Timer, Herzfrequenzmessung."
   },
   "Position the test subject centrally.": {
     "en": "Position the test subject centrally.",
     "de": "Testperson zentral positionieren."
   },
-  "Perform the standardised throwing technique with alternating partners.": {
-    "en": "Perform the standardised throwing technique with alternating partners.",
-    "de": "Standardisierte Wurftechnik mit abwechselnden Partnern ausführen."
+  "Perform the standardised throwing technique on the same partner throughout.": {
+    "en": "Perform the standardised throwing technique on the same partner throughout.",
+    "de": "Standardisierte Wurftechnik durchgehend am selben Partner ausführen."
   },
   "Complete the SWFT series stored in the app in full.": {
     "en": "Complete the SWFT series stored in the app in full.",
