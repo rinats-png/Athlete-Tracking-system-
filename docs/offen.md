@@ -18,10 +18,11 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Weitere Fehler im Abgleich aus zwei Gegenprüfungen, darunter schwer: offene Einwilligung kann auf einem geteilten Gerät ins falsche Konto gelangen; neue Sicherung verdrängt ältere | Entwicklung (läuft), danach echter Stack |
 | Schwer, am echten Stack gefunden (cloud/p0-abmelden, 2 von 2): Misst Konto B auf einem Gerät mit dem Bestand von Konto A, geht die Messung in den Bestand von A | Entwicklung (läuft) |
 | Messfehler aller 160 Tests (`cloud/s-wissenschaft-ad`): 9 Werte für 7 Tests könnten ein Urteil vor der 5. Messung tragen, nur mit Auflagen; für 77 Tests keine passende Quelle | Nachsuche und Gegenprüfung, dann Einbau |
-| Datensatz Dublin-Stufentests: Archiv nennt CC BY, die Beschreibung nur Forschung und Lehre. Ausgeschlossen. Autoren anfragen? | Betreiber |
+| Datensatz Dublin-Stufentests: Archiv nennt CC BY, die Beschreibung nur Forschung und Lehre. Ausgeschlossen; auch die neuere Fassung trägt denselben Widerspruch. Autoren anfragen? | Betreiber |
 | Startpaket 1496 von 1500 KiB | Sitzung Training |
 | Monatslauf beobachtet jetzt auch 211 Veröffentlichungen der Zweitrecherche, 12 Datensätze und neue offene Datensätze je Testbereich (60 Prüfungen ohne Netz grün, dazu eine Teilprobe mit Netz). Offen: der Befehl zum Neuladen der Referenzdatenbank in `wissenschaft/CLOUD-LAUF.md` §3b, sobald `scripts/referenzdb/` integriert ist | Koordination, erster fälliger Lauf 03.01.2027 |
-| 3 beobachtete Veröffentlichungen tragen einen Korrekturhinweis; Bedeutung für die Zweitrecherche prüfen | Sitzungen Wissenschaft |
+| Korrekturhinweise zu zwei Quellen der Gruppe B: `ramp_test_bike` (falscher Faktor in Gleichung 2, in der App nicht verwendet), `reaction_choice_tap` (Inhalt der Korrektur unbekannt, bis dahin keine Werte) | Sitzung Wissenschaft 2 |
+| `tests/planTorAblauf.spec.ts`: 2 von 3 rot auf `89d43920` und `53071ea0`. Das Prüftor ist offen, der berechnete Plan hat keine Einheit | Sitzung Training |
 | Fremden Bestand nach einem Kontowechsel sperren oder sichtbar lassen? Geräte, die sich noch mit der alten Fassung abgemeldet haben: hinnehmen oder einmal nachfragen? Zweitschrift ohne bekannten Besitzer anzeigen? | Betreiber |
 | Nie abgeglichene Symptome oder Schlafwerte, wenn der Athlet auf einem anderen Gerät gelöscht wird: heute gesichert und angezeigt | Betreiber (Grundsatz) |
 | Schwellen (245 Einträge, 15 dringlich), Formeln (51 von 51, 11 dringlich) und Testdauern (108 von 108) auf Quellen geprüft (`docs/forschung/schwellen`, `formeln`, `dauer`). Darunter: Belastungsverhältnis zeigt bei gleicher Last an Tag 14 den Wert 2,0; Schweissrate rechnet fehlende Trinkmenge als 0; 4 × 30 s; Kampfrunden 3 gegen 5; 1-%-Regel | Sitzung Korrekturen |
