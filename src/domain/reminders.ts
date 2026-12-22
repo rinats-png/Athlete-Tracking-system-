@@ -62,6 +62,24 @@ export function dueTests(
     .sort((a, b) => b.overdueDays - a.overdueDays)
 }
 
+/**
+ * Wiederholungstest planen: Abstand für diesen Test setzen und Erinnerungen
+ * einschalten. `days` zählt ab der letzten Messung. Rein — das Ergebnis geht
+ * unverändert in `saveProfile`, andere Tests behalten ihren Abstand.
+ */
+export function planRetest(slug: string, days: number, settings: ReminderSettings): ReminderSettings {
+  // Grenzen wie im Schema (`reminderIntervalDays`): 1 bis 730 Tage.
+  const clean = Math.round(Math.min(730, Math.max(1, days)))
+  return { remindersEnabled: true, reminderIntervalDays: { ...settings.reminderIntervalDays, [slug]: clean } }
+}
+
+/** Ausdrücklich geplante Wiederholungen (eigener Abstand), nächster Termin zuerst. */
+export function plannedRetests(results: StoredResult[], settings: ReminderSettings, asOf: Date = new Date()): DueTest[] {
+  return dueTests(results, settings, asOf)
+    .filter((d) => settings.reminderIntervalDays[d.slug] != null)
+    .reverse()
+}
+
 /** Nur die überfälligen — und nur, wenn Erinnerungen eingeschaltet sind. */
 export function overdueTests(
   results: StoredResult[],
