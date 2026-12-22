@@ -520,6 +520,7 @@ export function buildDemoData(): StoredData {
       {
         id: 'demo-athlete',
         name: '',
+        isSelf: false,
         profile,
         biometrics,
         assessments,

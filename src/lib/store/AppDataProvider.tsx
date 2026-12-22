@@ -8,6 +8,7 @@ import { exportAthlete, importAthlete } from '@/lib/store/handover'
 import type { HandoverOutcome } from '@/lib/store/handover'
 import { getTest } from '@/data/testCatalog'
 import { ageFromBirthDate } from '@/lib/format'
+import { ratingContextOf, referenceStampOf } from '@/domain/referenceSelection'
 import {
   bodyWeightAt,
   clearData,
@@ -722,6 +723,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         deriveVersion: DERIVE_VERSION,
         createdAt: new Date().toISOString(),
       }
+      result.reference = referenceStampOf(result, ratingContextOf(view.profile)) ?? undefined
       commitAthlete((current) => upsertResult(current, result), {
         action: 'created',
         entity: 'result',
@@ -1288,6 +1290,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
             photo: null,
             createdAt: new Date().toISOString(),
           }
+          result.reference = referenceStampOf(result, ratingContextOf(athlete.profile)) ?? undefined
           written++
           const entry: ValidatedAudit = {
             id: newId(),
@@ -1346,6 +1349,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           photo: null,
           createdAt: new Date().toISOString(),
         }
+        result.reference = referenceStampOf(result, ratingContextOf(athlete.profile)) ?? undefined
         const entry: ValidatedAudit = {
           id: newId(),
           at: new Date().toISOString(),
@@ -1419,6 +1423,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           protocol: { ...previous.protocol, ...patch.protocol },
           notes: patch.notes ?? previous.notes,
         }
+        next.reference = referenceStampOf(next, ratingContextOf(data.profile)) ?? undefined
 
         commitAthlete((current) => upsertResult(current, next), {
           action: 'edited',

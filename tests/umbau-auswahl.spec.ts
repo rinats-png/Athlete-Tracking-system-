@@ -234,3 +234,18 @@ test('Schema 50: 250 Teilnehmende je Testtag laden', () => {
   expect(read.report.rejected).toEqual([])
   expect(read.data!.testDays[0]?.athleteIds).toHaveLength(250)
 })
+
+test('Schema 50: Eigenprofil markiert, Abwesende und Ausgelassene, auf einer Kopie', () => {
+  const migrate = MIGRATIONS.find((m) => m.from === 49)!
+  const old = { version: 49, athletes: [{ id: 'athlete-1', name: ' ' }, { id: 'athlete-1', name: 'Alex' }, { id: 'xyz', name: '' }] }
+  const original = JSON.parse(JSON.stringify(old))
+  expect(migrate.run(old).athletes.map((a: { isSelf: boolean }) => a.isSelf)).toEqual([true, false, false])
+  expect(old).toEqual(original)
+
+  const store = emptyData() as any
+  expect(store.athletes[0].isSelf).toBe(true)
+  store.testDays = [{ id: 'd', plannedOn: '2026-05-01', absentIds: ['a'], skipped: [{ athleteId: 'b', testSlug: 'cooper_12min' }], createdAt: '2026-05-01T09:00:00.000Z' }]
+  const read = parseStoredData(store)
+  expect(read.report.rejected).toEqual([])
+  expect(read.data!.testDays[0]).toMatchObject({ absentIds: ['a'], skipped: [{ athleteId: 'b', testSlug: 'cooper_12min' }] })
+})

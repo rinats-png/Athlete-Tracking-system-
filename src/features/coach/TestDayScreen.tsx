@@ -59,6 +59,8 @@ export function TestDayScreen() {
       batterySlug: battery?.slug ?? null,
       testSlugs: stations,
       athleteIds: picked,
+      absentIds: [],
+      skipped: [],
       stationMinutes,
       startTime: /^([01]\d|2[0-3]):[0-5]\d$/.test(startTime) ? startTime : null,
       breakMinutes,
