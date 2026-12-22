@@ -152,7 +152,7 @@
     "shareOfBest": "% van beste waarde",
     "gapsTitle": "Met voorbehoud",
     "gaps": {
-      "method": "Er is met verschillende of deels niet opgegeven meetmethoden gemeten; de waarden zijn niet rechtstreeks vergelijkbaar.",
+      "method": "Niet in de rangorde omdat met een andere of niet opgegeven meetmethode of uitvoering is gemeten: {{count}}.",
       "surface": "De metingen zijn op verschillende ondergronden gedaan.",
       "equipment": "Er is verschillend materiaal vastgelegd.",
       "time_of_day": "De metingen zijn op verschillende tijdstippen gedaan.",

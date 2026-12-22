@@ -152,7 +152,7 @@
     "shareOfBest": "% del mejor valor",
     "gapsTitle": "Con reservas",
     "gaps": {
-      "method": "Se midió con métodos distintos o en parte no indicados; los valores no son directamente comparables.",
+      "method": "Fuera de la clasificación por haberse medido con otro método u otra ejecución, o sin indicarlos: {{count}}.",
       "surface": "Las mediciones se hicieron en superficies distintas.",
       "equipment": "Se registró equipamiento distinto.",
       "time_of_day": "Las mediciones se hicieron a horas distintas del día.",

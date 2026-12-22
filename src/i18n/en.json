@@ -527,7 +527,13 @@
     "press10RmKg": "Press 10RM",
     "hrEndBpm": "Heart rate at end",
     "hrAfter60Bpm": "Heart rate after 60 s",
-    "successfulAttempts": "Successful attempts"
+    "successfulAttempts": "Successful attempts",
+    "posture": "Posture",
+    "holdSeconds": "Hold time",
+    "takeOff": "Take-off",
+    "punchType": "Punch type",
+    "bodySide": "Body side",
+    "pullGrip": "Grip"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -638,7 +644,8 @@
     "repsUnreliable": "Above {{limit}} repetitions the 1RM estimate varies considerably.",
     "deviceRequired": "For this test the result depends on the device. Record what was used — otherwise the value is not comparable later.",
     "notANumber": "Not a clear number – e.g. {{example}}",
-    "date": "Please enter a valid date"
+    "date": "Please enter a valid date",
+    "choice": "Please choose one of the options"
   },
   "attempts": {
     "title": "Attempts",
@@ -1072,7 +1079,9 @@
       "implausible_value": "A stored value lies outside what this test can measure. It is not rated — please check the entry.",
       "age_open": "It is unclear which age class of the source applies at your age. Until that is settled there is no comparison. The value stays comparable with yourself.",
       "protocol_deviation": "A deviation from the protocol or an early stop is noted for this measurement. The comparison values apply only to the complete procedure.",
-      "other_setting": "The comparison values apply only to a specific setting, such as a single repetition or a fixed ball weight. Your measurement differs and stays comparable with yourself."
+      "other_setting": "The comparison values apply only to a specific setting, such as a single repetition or a fixed ball weight. Your measurement differs and stays comparable with yourself.",
+      "no_variant": "The reference values apply to one specific way of performing the test. This measurement does not record how it was performed; you can add it under “Correct value”.",
+      "other_variant": "The reference values apply to a different way of performing the test than your measurement. The value stays comparable with yourself."
     },
     "basisPercentile": "from percentile {{percentile}} against {{group}}",
     "basisBand": "from the source's band \"{{band}}\", against {{group}}",
@@ -1292,7 +1301,7 @@
     "errorBasis": "Only a difference of more than {{limit}} is more than your usual variation.",
     "errorUnknown": "Your usual variation is known from five measurements on. Until then this says neither better nor worse.",
     "deviceOnly": "Only measurements on this device: {{device}}. Other devices measure differently and are not compared.",
-    "otherProtocol": "Not in the curve because measured differently (method, protocol or load): {{count}}. Only measurements taken under the same conditions are compared.",
+    "otherProtocol": "Not in the curve because measured differently (method, execution, protocol or load): {{count}}. Only measurements taken under the same conditions are compared.",
     "noBasis": "Whether this is more than variation cannot be said here."
   },
   "calendar": {
@@ -2357,5 +2366,40 @@
   "sheet": {
     "close": "Close",
     "infoTitle": "Explanation"
+  },
+  "variants": {
+    "title": "Variant",
+    "hint": "The way the test is performed changes the value. Only like is compared with like; without a statement, only with others that have none.",
+    "changed": "Performed differently last time. This value is not compared with the earlier ones.",
+    "firstStated": "Earlier measurements do not state how the test was performed and are not compared with this one. If it was the same, add it there under “Correct value”.",
+    "withReference": "reference values available",
+    "suggestion": "Suggestion: {{variant}}. Documented reference values exist for it.",
+    "posture": {
+      "1": "Seated",
+      "2": "Standing"
+    },
+    "holdSeconds": {
+      "2": "2 s",
+      "3": "3 s"
+    },
+    "takeOff": {
+      "1": "From standing",
+      "2": "With an approach step"
+    },
+    "punchType": {
+      "1": "Jab",
+      "2": "Cross",
+      "3": "Hook",
+      "4": "Uppercut"
+    },
+    "bodySide": {
+      "1": "Left",
+      "2": "Right"
+    },
+    "pullGrip": {
+      "1": "Overhand grip",
+      "2": "Neutral grip",
+      "3": "Underhand grip"
+    }
   }
 }

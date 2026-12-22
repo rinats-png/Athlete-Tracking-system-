@@ -152,7 +152,7 @@
     "shareOfBest": "% des besten Werts",
     "gapsTitle": "Mit Vorbehalt",
     "gaps": {
-      "method": "Es wurde mit verschiedenen oder teils nicht angegebenen Messmethoden gemessen; die Werte sind nicht direkt vergleichbar.",
+      "method": "Nicht im Rang, weil mit anderer oder nicht angegebener Messmethode oder Ausführung gemessen: {{count}}.",
       "surface": "Die Messungen fanden auf verschiedenem Untergrund statt.",
       "equipment": "Es wurde verschiedene Ausrüstung festgehalten.",
       "time_of_day": "Die Messungen fanden zu verschiedenen Tageszeiten statt.",

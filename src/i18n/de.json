@@ -527,7 +527,13 @@
     "press10RmKg": "Drücken 10RM",
     "hrEndBpm": "Puls am Ende",
     "hrAfter60Bpm": "Puls nach 60 s",
-    "successfulAttempts": "Gelungene Versuche"
+    "successfulAttempts": "Gelungene Versuche",
+    "posture": "Körperhaltung",
+    "holdSeconds": "Haltezeit",
+    "takeOff": "Absprung",
+    "punchType": "Schlagart",
+    "bodySide": "Körperseite",
+    "pullGrip": "Griff"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -638,7 +644,8 @@
     "repsUnreliable": "Ab {{limit}} Wiederholungen streut die 1RM-Schätzung deutlich.",
     "deviceRequired": "Bei diesem Test hängt das Ergebnis am Messgerät. Trage ein, womit gemessen wurde — sonst ist der Wert später nicht vergleichbar.",
     "notANumber": "Keine eindeutige Zahl – z. B. {{example}}",
-    "date": "Bitte ein gültiges Datum eintragen"
+    "date": "Bitte ein gültiges Datum eintragen",
+    "choice": "Bitte eine der Möglichkeiten wählen"
   },
   "attempts": {
     "title": "Versuche",
@@ -1072,7 +1079,9 @@
       "implausible_value": "Ein gespeicherter Wert liegt ausserhalb dessen, was dieser Test messen kann. Er wird nicht eingeordnet — bitte prüfe die Eingabe.",
       "age_open": "Für dein Alter ist nicht geklärt, zu welcher Altersklasse der Quelle du gehörst. Bis dahin gibt es keinen Vergleich. Der Wert bleibt vergleichbar mit dir selbst.",
       "protocol_deviation": "An dieser Messung ist eine Abweichung vom Protokoll oder ein Abbruch vermerkt. Die Vergleichswerte gelten nur für die vollständige Durchführung.",
-      "other_setting": "Die Vergleichswerte gelten nur für eine bestimmte Vorgabe, etwa eine einzelne Wiederholung oder ein festes Ballgewicht. Deine Messung weicht davon ab und bleibt vergleichbar mit dir selbst."
+      "other_setting": "Die Vergleichswerte gelten nur für eine bestimmte Vorgabe, etwa eine einzelne Wiederholung oder ein festes Ballgewicht. Deine Messung weicht davon ab und bleibt vergleichbar mit dir selbst.",
+      "no_variant": "Die Vergleichswerte gelten für eine bestimmte Ausführung des Tests. An dieser Messung ist nicht festgehalten, wie er ausgeführt wurde; unter «Wert korrigieren» lässt sich das nachtragen.",
+      "other_variant": "Die Vergleichswerte gelten für eine andere Ausführung des Tests als deine Messung. Der Wert bleibt vergleichbar mit dir selbst."
     },
     "basisPercentile": "aus Perzentil {{percentile}} gegenüber {{group}}",
     "basisBand": "aus dem Band «{{band}}» der Quelle, gegenüber {{group}}",
@@ -1292,7 +1301,7 @@
     "errorBasis": "Erst mehr als {{limit}} Unterschied ist mehr als deine übliche Schwankung.",
     "errorUnknown": "Deine übliche Schwankung ist ab fünf Messungen bekannt. Bis dahin steht hier weder besser noch schlechter.",
     "deviceOnly": "Nur Messungen auf diesem Gerät: {{device}}. Andere Geräte messen anders und werden nicht verglichen.",
-    "otherProtocol": "Nicht in der Kurve, weil anders gemessen (Methode, Protokoll oder Last): {{count}}. Verglichen wird nur, was unter denselben Bedingungen gemessen wurde.",
+    "otherProtocol": "Nicht in der Kurve, weil anders gemessen (Methode, Ausführung, Protokoll oder Last): {{count}}. Verglichen wird nur, was unter denselben Bedingungen gemessen wurde.",
     "noBasis": "Ob das mehr ist als Schwankung, lässt sich hier nicht sagen."
   },
   "calendar": {
@@ -2357,5 +2366,40 @@
   "sheet": {
     "close": "Schließen",
     "infoTitle": "Erklärung"
+  },
+  "variants": {
+    "title": "Ausführung",
+    "hint": "Die Ausführung ändert den Wert. Verglichen wird nur, was gleich ausgeführt wurde; ohne Angabe nur mit Messungen ohne Angabe.",
+    "changed": "Zuletzt anders ausgeführt. Dieser Wert wird nicht mit den früheren verglichen.",
+    "firstStated": "Frühere Messungen nennen keine Ausführung und werden mit dieser nicht verglichen. War sie gleich, trag sie dort unter «Wert korrigieren» nach.",
+    "withReference": "Vergleichswerte vorhanden",
+    "suggestion": "Vorschlag: {{variant}}. Dafür gibt es belegte Vergleichswerte.",
+    "posture": {
+      "1": "Sitzend",
+      "2": "Stehend"
+    },
+    "holdSeconds": {
+      "2": "2 s",
+      "3": "3 s"
+    },
+    "takeOff": {
+      "1": "Aus dem Stand",
+      "2": "Mit Anlaufschritt"
+    },
+    "punchType": {
+      "1": "Jab",
+      "2": "Cross",
+      "3": "Hook (Haken)",
+      "4": "Uppercut (Aufwärtshaken)"
+    },
+    "bodySide": {
+      "1": "Links",
+      "2": "Rechts"
+    },
+    "pullGrip": {
+      "1": "Obergriff",
+      "2": "Neutralgriff",
+      "3": "Untergriff"
+    }
   }
 }

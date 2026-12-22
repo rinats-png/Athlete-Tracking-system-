@@ -152,7 +152,7 @@
     "shareOfBest": "% of best value",
     "gapsTitle": "With reservations",
     "gaps": {
-      "method": "Different or partly unstated measurement methods were used; the values are not directly comparable.",
+      "method": "Not ranked because measured with a different or unstated method or way of performing the test: {{count}}.",
       "surface": "The measurements were taken on different surfaces.",
       "equipment": "Different equipment was recorded.",
       "time_of_day": "The measurements were taken at different times of day.",
