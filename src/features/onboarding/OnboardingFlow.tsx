@@ -19,7 +19,8 @@ import { buildDiagnosticProfile, type RankedTest } from '@/domain/diagnosticProf
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
-import { readAccount, writeAccount } from '@/features/auth/account'
+import { readAccount } from '@/features/auth/account'
+import { chooseRole } from '@/features/auth/roleSync'
 import { localDay } from '@/domain/diary'
 
 /**
@@ -193,8 +194,7 @@ export function OnboardingFlow({ onDone }: { onDone: (path: string) => void }) {
     const coach = role !== 'coach'
     setRole(coach ? 'coach' : 'solo')
     setTests(false)
-    const account = readAccount()
-    if (account) writeAccount({ ...account, role: coach ? 'coach' : 'athlete', tests: false, planId: null })
+    void chooseRole(coach ? 'coach' : 'athlete', false)
   }
 
   const next = () => {

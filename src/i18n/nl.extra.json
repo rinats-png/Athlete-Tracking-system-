@@ -1636,7 +1636,10 @@
       "invite_other_email": "Deze uitnodiging is voor een ander e-mailadres.",
       "not_team_owner": "Alleen de eigenaar van het team mag dit.",
       "failed": "Dat is niet gelukt. Probeer het opnieuw."
-    }
+    },
+    "selfNotice": "Je eigen profiel hoort bij de gegevens van het team: trainers in het team zien je eigen prestatiegegevens.",
+    "selfConfirm": "Ik wil dit delen.",
+    "selfCarry": "Neem je je gegevens mee, dan ziet het team ook je eigen profiel."
   },
   "metric": {
     "algorithm": "Berekening: {{algorithm}} · versie {{version}}",

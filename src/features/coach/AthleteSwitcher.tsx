@@ -1,4 +1,6 @@
 import { useAthleteNames } from './useAthleteNames'
+import { useBoth } from '@/features/auth/useBoth'
+import { isOwnProfile } from '@/domain/athleteName'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
@@ -21,12 +23,14 @@ export function AthleteSwitcher() {
   const { role, athletes, activeAthleteId, switchAthlete, addAthlete } = useAppData()
   const [open, setOpen] = useState(false)
   const nameOf = useAthleteNames()
+  const both = useBoth()
 
   if (role !== 'coach') return null
 
-  const visible = athletes.filter((a) => !a.archived)
+  // «Beides»: das eigene Profil gehört in den Athletenbereich, nicht in die Auswahl.
+  const visible = athletes.filter((a) => !a.archived && !(both && isOwnProfile(a)))
   const active = athletes.find((a) => a.id === activeAthleteId)
-  const label = (athlete: (typeof athletes)[number]) => nameOf(athlete.id)
+  const label = (athlete: (typeof athletes)[number]) => (both && isOwnProfile(athlete) ? t('auth.area.own') : nameOf(athlete.id))
 
   return (
     <div className="relative min-w-0">

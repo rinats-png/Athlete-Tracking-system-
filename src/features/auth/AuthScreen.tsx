@@ -12,6 +12,7 @@ import {
   type AuthOutcome,
 } from '@/lib/supabase/auth'
 import { plansForRole, writeAccount, type Account, type AccountRole } from './account'
+import { roleFromServer } from './roleSync'
 import { Atmosphere } from './Atmosphere'
 import { BrandMark } from '@/components/kydon/BrandMark'
 import { useLocale } from '@/features/shared/useLocale'
@@ -214,15 +215,18 @@ function SignInPane({ onDone, initialEmail }: { onDone: (account: Account) => vo
 
     setBusy(true)
     const outcome = await signIn(email, password)
-    setBusy(false)
     if (!outcome.ok) {
+      setBusy(false)
       setError(message(outcome.reason))
       return
     }
+    // Die Rolle gehört zum Konto, nicht zum Gerät: ein weiteres Gerät holt sie hier.
+    const role = await roleFromServer()
+    setBusy(false)
     onDone({
       name: email.split('@')[0] || t('auth.defaultName'),
       email,
-      role: 'athlete',
+      ...role,
       planId: null,
       createdAt: new Date().toISOString(),
       dpaAcceptedAt: null,
@@ -483,6 +487,7 @@ function RegisterDetails({
       password,
       displayName: account.name,
       role,
+      selfTesting: both,
       planId,
     })
     setBusy(false)

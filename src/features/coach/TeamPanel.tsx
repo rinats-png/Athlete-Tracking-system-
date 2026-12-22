@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/Button'
 import { useBilling } from '@/features/billing/BillingProvider'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { useLocale } from '@/features/shared/useLocale'
+import { useBoth } from '@/features/auth/useBoth'
 import { formatDate } from '@/lib/format'
 import {
   acceptTeamInvite,
@@ -138,6 +139,7 @@ export function JoinTeam({ initialCode = '' }: { initialCode?: string }) {
   const after = useAfterTeamChange()
   const [code, setCode] = useState(initialCode)
   const [carry, setCarry] = useState<'carry' | 'keep' | null>(null)
+  const both = useBoth()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<TeamError | null>(null)
   const [joined, setJoined] = useState<string | null>(null)
@@ -176,6 +178,7 @@ export function JoinTeam({ initialCode = '' }: { initialCode?: string }) {
           </label>
         </fieldset>
       )}
+      {both && carry === 'carry' && <p className="text-[12px] text-warning">{t('team.selfCarry')}</p>}
       <p className="text-[12px] text-ink-muted">{t('team.joinPrivacy')}</p>
       <Button
         size="sm"
@@ -254,6 +257,9 @@ function OwnerView() {
   const [invites, setInvites] = useState<TeamInvite[]>([])
   const [link, setLink] = useState<string | null>(null)
   const [error, setError] = useState<TeamError | null>(null)
+  // «Beides»: das eigene Profil liegt im Teambestand — geteilt wird erst nach ausdrücklicher Bestätigung.
+  const both = useBoth()
+  const [shareSelf, setShareSelf] = useState(false)
   const [askDissolve, setAskDissolve] = useState(false)
   const after = useAfterTeamChange()
   const free = coach.seats - team.members.length - invites.length
@@ -289,7 +295,15 @@ function OwnerView() {
               <span className="label-tag">{t('team.inviteEmail')}</span>
               <input type="email" className="w-full border border-line bg-surface-sunken px-3 py-2 text-[16px]" value={email} maxLength={254} onChange={(e) => setEmail(e.target.value)} />
             </label>
-            <Button size="sm" variant="primary" onClick={async () => {
+            {both && (
+              <label className="flex min-h-11 items-start gap-2 py-1">
+                <input type="checkbox" className="mt-1" checked={shareSelf} onChange={(e) => setShareSelf(e.target.checked)} />
+                <span>
+                  {t('team.selfNotice')} {t('team.selfConfirm')}
+                </span>
+              </label>
+            )}
+            <Button size="sm" variant="primary" disabled={both && !shareSelf} onClick={async () => {
               setError(null)
               const r = await createTeamInvite(email.trim() || null)
               if (!r.ok) {

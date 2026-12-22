@@ -1471,7 +1471,7 @@
     "roleHint": {
       "athlete": "Dine egne værdier, din historik, dine rapporter.",
       "coach": "Flere atleter, gruppetests, træningsfokus pr. person.",
-      "both": "Du tester dig selv og træner atleter."
+      "both": "Jeg vil bruge KYDON til mine egne præstationstest og til at træne mine atleter. De to områder holdes adskilt. Jeg bestemmer selv, hvilke data jeg deler med andre."
     },
     "planQuestion": "Hvilken pakke passer? Du kan altid ændre det.",
     "planNotYet": "Intet kan købes endnu: der er ingen betalingsbehandling. Valget huskes og former, hvad appen tilbyder — det er ikke en bestilling.",
@@ -1531,6 +1531,12 @@
       "yearly": "{{amount}} € / år",
       "coachFree": "gratis · op til {{count}} målte atleter om året",
       "coachPaid": "{{amount}} € / år · op til {{count}} målte atleter"
+    },
+    "area": {
+      "label": "Område",
+      "athlete": "Atletområde",
+      "coach": "Trænerområde",
+      "own": "Egen profil"
     }
   },
   "editResult": {

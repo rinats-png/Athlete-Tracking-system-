@@ -1636,7 +1636,10 @@
       "invite_other_email": "Diese Einladung gilt für eine andere E-Mail-Adresse.",
       "not_team_owner": "Das darf nur der Inhaber des Teams.",
       "failed": "Das hat nicht geklappt. Versuch es noch einmal."
-    }
+    },
+    "selfNotice": "Dein eigenes Profil gehört zum Teambestand: Trainer im Team sehen deine eigenen Leistungsdaten.",
+    "selfConfirm": "Ich will das teilen.",
+    "selfCarry": "Nimmst du deinen Bestand mit, sieht das Team auch dein eigenes Profil."
   },
   "metric": {
     "algorithm": "Rechnung: {{algorithm}} · Fassung {{version}}",

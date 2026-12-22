@@ -1,4 +1,8 @@
 import { useAthleteNames } from './useAthleteNames'
+import { useBoth } from '@/features/auth/useBoth'
+import { readAccount } from '@/features/auth/account'
+import { chooseRole } from '@/features/auth/roleSync'
+import { isOwnProfile } from '@/domain/athleteName'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Archive, ArchiveRestore, Download, Plus, Trash2, Upload } from 'lucide-react'
@@ -24,8 +28,10 @@ import { importFileTooBig } from '@/domain/fileLimits'
 export function CoachSettings({ locale }: { locale: AppLocale }) {
   const { t } = useTranslation()
   const {
+    mode,
     role,
     setRole,
+    switchArea,
     athletes,
     activeAthleteId,
     switchAthlete,
@@ -38,6 +44,13 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
     deleteAthlete,
   } = useAppData()
   const nameOf = useAthleteNames()
+  const both = useBoth()
+  // «Beides»: die Liste führt nur betreute Personen.
+  const listed = both ? athletes.filter((a) => !isOwnProfile(a)) : athletes
+  const toggleBoth = (on: boolean) => {
+    void chooseRole(on || role === 'coach' ? 'coach' : 'athlete', on)
+    if (on) switchArea(role === 'coach' ? 'coach' : 'athlete')
+  }
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null)
   const [handover, setHandover] = useState<HandoverOutcome | null>(null)
   const [handoverTooBig, setHandoverTooBig] = useState(false)
@@ -48,17 +61,28 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
       <div className="space-y-4 px-4 py-4">
         <div>
           <SegmentedControl<'solo' | 'coach'>
-            label={t('coach.role')}
+            label={t(both ? 'auth.area.label' : 'coach.role')}
             value={role}
-            onChange={setRole}
+            onChange={both ? (next) => switchArea(next === 'coach' ? 'coach' : 'athlete') : setRole}
             options={[
-              { value: 'solo', label: t('coach.roleSolo') },
-              { value: 'coach', label: t('coach.roleCoach') },
+              { value: 'solo', label: t(both ? 'auth.area.athlete' : 'coach.roleSolo') },
+              { value: 'coach', label: t(both ? 'auth.area.coach' : 'coach.roleCoach') },
             ]}
           />
-          <p className="mt-1.5 text-[12px] leading-relaxed text-ink-muted">
-            {t(`coach.roleHint.${role}`)}
-          </p>
+          {!both && (
+            <p className="mt-1.5 text-[12px] leading-relaxed text-ink-muted">
+              {t(`coach.roleHint.${role}`)}
+            </p>
+          )}
+          {mode !== 'demo' && readAccount() && (
+            <label className="mt-2 flex min-h-11 items-start gap-2 py-1">
+              <input type="checkbox" className="mt-1" checked={both} onChange={(e) => toggleBoth(e.target.checked)} />
+              <span className="text-[13px]">
+                {t('auth.role.both')}
+                <span className="block text-[12px] leading-relaxed text-ink-muted">{t('auth.roleHint.both')}</span>
+              </span>
+            </label>
+          )}
         </div>
 
         {role === 'coach' && (
@@ -73,7 +97,7 @@ export function CoachSettings({ locale }: { locale: AppLocale }) {
             <BulkAddAthletes />
 
             <ul className="mt-2 divide-y divide-line border border-line">
-              {athletes.map((athlete) => (
+              {listed.map((athlete) => (
                 <li key={athlete.id} className="px-3 py-2.5">
                   <div className="flex items-center gap-2">
                     <input

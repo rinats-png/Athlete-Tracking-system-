@@ -1636,7 +1636,10 @@
       "invite_other_email": "This invitation is for a different email address.",
       "not_team_owner": "Only the team owner can do this.",
       "failed": "That did not work. Please try again."
-    }
+    },
+    "selfNotice": "Your own profile is part of the team data: coaches in the team can see your own performance data.",
+    "selfConfirm": "I want to share this.",
+    "selfCarry": "If you bring your data along, the team will also see your own profile."
   },
   "metric": {
     "algorithm": "Calculation: {{algorithm}} · version {{version}}",

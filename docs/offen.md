@@ -39,6 +39,9 @@ Gebaut, nicht unabhängig abgenommen: fehlende Felder des Referenzschemas samt B
 | Leistungsniveau, Position und Gewichtsklasse gelten nach dem heutigen Profil, nicht nach dem Stand am Messtag | Erhöhung des Gerätebestands |
 | Position und Disziplin teilen sich ein Freitextfeld; verglichen wird nur bei gleichem Wortlaut | Auswahlliste, sobald eine Norm sie verlangt |
 | Zeilen nur mit Mittelwert und Streuung bleiben ohne Vergleich (sonst gerechnetes Perzentil) | Fachentscheidung |
+## Stand 22.12. — Rolle «Beides» (AP-11)
+
+Gebaut, mit nachgestelltem Server geprüft, nicht abgenommen; Migration `20261222120000_account_both.sql` nicht eingespielt und nur statisch geprüft. Offene Entscheidungen (Teambestand, Einwilligung, Datenschutzerklärung, Stufen): [sprint/OFFEN-ROLLE.md](sprint/OFFEN-ROLLE.md).
 
 ## Stand 22.12. — Mängel der unabhängigen Abnahme
 

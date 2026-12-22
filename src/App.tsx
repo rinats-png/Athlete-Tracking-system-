@@ -51,7 +51,7 @@ import { introEnabled, markIntroSeen } from '@/features/intro/introPreference'
 import { AuthScreen } from '@/features/auth/AuthScreen'
 import { RecoveryScreen } from '@/features/auth/RecoveryScreen'
 import { recoveryLinkOf, type RecoveryLink } from '@/lib/supabase/session'
-import { readAccount, type Account } from '@/features/auth/account'
+import { isBoth, readAccount, type Account } from '@/features/auth/account'
 import { hasStoredSession, sessionLost } from '@/lib/supabase/session'
 import { BillingProvider } from '@/features/billing/BillingProvider'
 import { Gate } from '@/features/billing/Gate'
@@ -347,7 +347,7 @@ export default function App() {
   return (
     <AppDataProvider mode={mode}>
       <BillingProvider>
-        <RoleFromAccount role={account.role} />
+        <RoleFromAccount role={account.role} both={isBoth(account)} />
         <OnboardingGate />
       </BillingProvider>
     </AppDataProvider>
@@ -362,14 +362,16 @@ export default function App() {
  * Registrierung gibt den Anfangszustand vor, nicht die Wahrheit über alle
  * Zeit — sonst wäre der Schalter im Profil eine Attrappe.
  */
-function RoleFromAccount({ role }: { role: Account['role'] }) {
-  const { role: current, setRole } = useAppData()
+function RoleFromAccount({ role, both }: { role: Account['role']; both: boolean }) {
+  const { role: current, setRole, data } = useAppData()
   const applied = useRef(false)
   useEffect(() => {
     if (applied.current) return
     applied.current = true
+    // «Beides»: nach dem Einstieg bleibt der zuletzt gewählte Bereich.
+    if (both && data.profile.onboardingCompletedAt != null) return
     if (role === 'coach' && current === 'solo') setRole('coach')
-  }, [role, current, setRole])
+  }, [role, both, current, setRole, data.profile.onboardingCompletedAt])
   return null
 }
 
