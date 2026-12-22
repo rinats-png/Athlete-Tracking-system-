@@ -167,3 +167,25 @@ test.describe('Konto Pflicht', () => {
     expect(app).toContain('if (!account || !hasStoredSession())')
   })
 })
+
+test.describe('Nach einem Schemawechsel', () => {
+  test('holt das Gerät die Zeitreihen einmal vollständig nach, danach nur Neues', async ({ page }) => {
+    const calls = await fakeServer(page)
+    await openGuest(page)
+    // Stand einer älteren Fassung: schon abgeglichen, ohne Schemavermerk.
+    await page.evaluate((id) => {
+      localStorage.setItem('kydon.sync.user', id)
+      localStorage.setItem('kydon.sync.v1', JSON.stringify({ seen: {}, seriesSyncedAt: '2026-10-01T00:00:00.000Z', pool: id }))
+    }, USER.id)
+    await syncDefault(page)
+    const reads = () => calls.filter((c) => c.method === 'GET' && c.url.includes('athlete_series') && c.url.includes('payload')).map((c) => c.url)
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect.poll(() => reads().length, { timeout: 15_000 }).toBeGreaterThan(0)
+    expect(reads()[0]).not.toContain('updated_at=gt.')
+    await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.sync.v1')!).seriesSchema)).toBeGreaterThanOrEqual(50)
+    const before = reads().length
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect.poll(() => reads().length, { timeout: 15_000 }).toBeGreaterThan(before)
+    expect(reads().at(-1)).toContain('updated_at=gt.')
+  })
+})

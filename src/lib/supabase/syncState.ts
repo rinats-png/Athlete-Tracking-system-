@@ -18,6 +18,13 @@ export interface SyncState {
    * als die Zeilen, die der Lauf selbst schreibt.
    */
   seriesPushedAt: string | null
+  /**
+   * Schemaversion, mit der die Zeitreihen zuletzt abgeglichen wurden. Eine
+   * ältere Fassung legt Zeilen, die sie nicht versteht (ab 50: leeres
+   * Satzgewicht, über 100 Wiederholungen), beim Laden in die Quarantäne —
+   * und holt sie nie wieder. Deshalb holt die neue Fassung einmal alles.
+   */
+  seriesSchema: number | null
   /** Athleten, deren Serverstand fremd ist. Solange gesetzt: Dokument nicht schreiben. */
   conflicts: string[]
   /** Gegen welchen Bestand zuletzt abgeglichen wurde (owner_id). null = noch nie. */
@@ -45,7 +52,7 @@ export interface DeletedEntry {
 
 export const entryKey = (e: { athlete_id: string; kind: string; entry_id: string }): string => `${e.athlete_id}/${e.kind}/${e.entry_id}`
 
-export const EMPTY: SyncState = { seen: {}, lastSyncedAt: null, seriesSyncedAt: null, seriesPushedAt: null, conflicts: [], pool: null, deleted: {}, deletedEntries: {} }
+export const EMPTY: SyncState = { seen: {}, lastSyncedAt: null, seriesSyncedAt: null, seriesPushedAt: null, seriesSchema: null, conflicts: [], pool: null, deleted: {}, deletedEntries: {} }
 
 export function readSyncState(): SyncState {
   try {
@@ -57,6 +64,7 @@ export function readSyncState(): SyncState {
       lastSyncedAt: typeof parsed.lastSyncedAt === 'string' ? parsed.lastSyncedAt : null,
       seriesSyncedAt: typeof parsed.seriesSyncedAt === 'string' ? parsed.seriesSyncedAt : null,
       seriesPushedAt: typeof parsed.seriesPushedAt === 'string' ? parsed.seriesPushedAt : null,
+      seriesSchema: typeof parsed.seriesSchema === 'number' ? parsed.seriesSchema : null,
       conflicts: Array.isArray(parsed.conflicts) ? parsed.conflicts.filter((c) => typeof c === 'string') : [],
       pool: typeof parsed.pool === 'string' ? parsed.pool : null,
       deleted:

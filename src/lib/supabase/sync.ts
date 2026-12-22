@@ -336,7 +336,9 @@ async function syncUnlocked(
     .from('athlete_series')
     .select('athlete_id, kind, entry_id, day, payload, device_id, updated_at, deleted_at')
     .eq('owner_id', uid)
-  if (state.seriesSyncedAt) seriesQuery = seriesQuery.gt('updated_at', state.seriesSyncedAt)
+  // Erster Lauf nach einem Schemawechsel: alles holen (siehe `seriesSchema`).
+  const upgraded = state.seriesSyncedAt != null && state.seriesSchema !== CURRENT_SCHEMA_VERSION
+  if (state.seriesSyncedAt && !upgraded) seriesQuery = seriesQuery.gt('updated_at', state.seriesSyncedAt)
   const { data: seriesRowsRemote, error: seriesError } = await seriesQuery
   if (seriesError) return failAfter({ pushed, pulled, seriesPushed, seriesPulled, conflicts })
   const remoteSeries = (seriesRowsRemote ?? []) as SeriesRow[]
@@ -353,9 +355,10 @@ async function syncUnlocked(
   // Vorgemerkt Gelöschtes kommt nicht zurück — der Grabstein folgt unten.
   const marked = poolSwitched ? {} : readSyncState().deletedEntries
   // Bei eben geholten Athleten zählen auch eigene Zeilen (nach «alles
-  // löschen» fehlen sie hier).
+  // löschen» fehlen sie hier), ebenso nach einem Schemawechsel: die alte
+  // Fassung hat geholte Zeilen womöglich unter eigener Kennung neu geschrieben.
   const foreign = [...history, ...remoteSeries].filter(
-    (r) => (r.device_id !== device || (arriving.has(r.athlete_id) && !r.deleted_at)) && !(entryKey(r) in marked),
+    (r) => (r.device_id !== device || ((upgraded || arriving.has(r.athlete_id)) && !r.deleted_at)) && !(entryKey(r) in marked),
   )
   if (foreign.length > 0) seriesPulled = onSeries(foreign)
 
@@ -487,7 +490,7 @@ async function syncUnlocked(
     .maybeSingle()
   const seriesSyncedAt = newest?.updated_at ?? newestServerTime ?? state.seriesSyncedAt
 
-  writeSyncState({ seen, lastSyncedAt: new Date().toISOString(), seriesSyncedAt, seriesPushedAt: readAt, conflicts, pool: uid, ...openMarks() })
+  writeSyncState({ seen, lastSyncedAt: new Date().toISOString(), seriesSyncedAt, seriesPushedAt: readAt, seriesSchema: CURRENT_SCHEMA_VERSION, conflicts, pool: uid, ...openMarks() })
   writeSensitiveMode(sensitiveMode)
   return { ok: conflicts.length === 0, pushed, pulled, seriesPushed, seriesPulled, conflicts, reason: null, poolSwitched }
 }
