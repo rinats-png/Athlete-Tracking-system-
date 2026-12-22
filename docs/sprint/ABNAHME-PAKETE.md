@@ -96,7 +96,7 @@ Alle Mangelfälle ohne die Kennzeichnung «erwartet rot» wiederholt und jede Fe
 | Nr. | Ergebnis | Belege und Mängel |
 |---|---|---|
 | A13 Gruppen bis 250 | **nicht abnahmefähig** (Mängel A13-2 bis A13-5, A13-1 behoben; Nachweis fehlt: Firefox, WebKit, Trainerteam über den Server) | Zahlen bei 1, 2, 30, 249, 250, 251 stimmen in Gruppentest, Kiosk, Testtag und Bericht; 250 Werte je bei der richtigen Person, kein Doppel bei Wiederholung; Korrektur bei Gleichnamigen; 8 Sprachen bei 320 px; ohne Netz; `abnahme-gruppen` |
-| A14 Barrierefreiheit aller Seiten | **nicht abnahmefähig** (Mängel A14-1 bis A14-10, A14-12 bis A14-15; Nachweis fehlt: Firefox, WebKit, echter Bildschirmleser) | axe 2.0 bis 2.2 A/AA hell und dunkel, eigene Kontrastmessung mit Gegenprobe, Tastaturlauf über 109 Routen ohne Falle, Zoom 200 und 400 % ohne waagrechtes Rollen; `abnahme-a11y` |
+| A14 Barrierefreiheit aller Seiten | **nicht abnahmefähig** (Mängel A14-1 bis A14-10, A14-12 bis A14-14; Nachweis fehlt: Firefox, WebKit, echter Bildschirmleser) | axe 2.0 bis 2.2 A/AA hell und dunkel, eigene Kontrastmessung mit Gegenprobe, Tastaturlauf über 109 Routen ohne Falle, Zoom 200 und 400 % ohne waagrechtes Rollen; `abnahme-a11y` |
 
 ### Nachprüfung auf `b1946b00` (cloud/integration, 22.12., abends)
 
@@ -110,8 +110,10 @@ Eigene Prüffälle auf einem frischen Bau. Die Kennzeichnung «erwartet rot» is
 | A10-5 bis A10-8 | **behoben** |
 | A11-1, A11-3, A11-4 | **behoben** |
 | K-050-1 | **behoben**, der Rest K-050-2 ebenfalls (nachgeprüft auf `ee2c1156`) |
-| A01-1 bis A01-4, A05-4, A07-1, A08-2 bis A08-4, A08-12, A08-13, A11-2, A13-1 bis A13-5, A14-1 bis A14-10, A14-12 bis A14-15, übrige K-Mängel | **bestehen weiter** |
-| nicht erneut geprüft | A07-2, A08-5, A08-7 bis A08-11; axe, Tastatur und Zoom über alle Seiten zuletzt auf `a89c6753` |
+| A01-1 bis A01-4, A05-4, A07-1, A08-2 bis A08-4, A08-12, A08-13, A11-2, A13-1 bis A13-5, A14-1 bis A14-10, A14-12 bis A14-14, übrige K-Mängel | **bestehen weiter** |
+| A14-15 | **behoben** (`758dec8b`), nachgeprüft auf `eebf016d` |
+| nicht erneut geprüft | A07-2, A08-5, A08-7 bis A08-11 |
+| Barrierefreiheit | axe, Tastatur und Zoom über alle Seiten am 22.12. auf `eebf016d` wiederholt: 47 Fälle, 46 wie erwartet, die eine Abweichung ist die Korrektur A14-15 |
 
 **Gegenprobe:** Dieselben Prüffälle gegen Bauten des fehlerhaften Codes. Auf `a89c6753` werden die Fälle zu A02-1, A03-2 bis A03-5, A04-5, A09-1 bis A09-4, A10-4 bis A10-8, A11-1, A11-3 und A11-4 rot, auf `61e7ad20` die zu A03-1, A04-1 bis A04-3, A05-2, A08-6 und A10-1 bis A10-3. A04-2 war schon auf `a89c6753` behoben. Leer war nur A05-1.
 
@@ -231,7 +233,7 @@ Von den früher 21 Fällen sind drei inzwischen grün, zwei halb da, **16 fehlen
 | A14-8, A14-9 | mittel, gering | Kontrast: Nachbarmonat 2,7:1 hell, 3,7:1 dunkel; gesperrte Stufen 4,0:1; Zeitangabe 4,45:1 hell, 4,15:1 dunkel | Kalender, Tarifseite, neue Diagnostik |
 | A14-10, A14-12 | gering | Verweise 19,5 px hoch; Liste im Neuigkeiten-Fenster ohne Tastaturzugang | Testdetails, Neuigkeiten |
 | A14-11 | gering | Tabelle im Diagnostik-Abschluss ohne Tastaturzugang. Auf `a89c6753` **nicht mehr nachstellbar** | `/diagnostik/…/abschluss` |
-| A14-15 | gering | Begründung auf der grünen Karte 4,49:1 statt 4,5:1 (hell), neu auf `a89c6753` | `/uebersicht` |
+| A14-15 | gering | Begründung auf der grünen Karte 4,49:1 statt 4,5:1 (hell), neu auf `a89c6753`, **behoben** mit `758dec8b` | `/uebersicht` |
 | K-050-1 | schwer | Der Monatslauf kann die Referenzbasis nicht lesen: `entries.generated.ts` ist seit `c83bc685` kompakt, `bestand.py:16` erwartet je Zeile JSON. Auch die Sperre nach einer Retraktion fällt aus | `cd wissenschaft/lauf && python3 -m unittest discover -s tests`: 28 von 60 mit Fehler; auf `38366a70` 48 von 48 grün |
 | K-050-2 | mittel | **Behoben** (`82918b17`, 63 von 63 grün). Acht Prüffälle des Monatslaufs sind rot: `tests/test_archive.py` setzt ein Repo ohne Verzeichnis voraus, `konfig.repo` zeigt im Lauf aber auf das echte, das seit `51bbe2a2` ein `verzeichnis.json` enthält. Fehler der Prüffälle, nicht des Laufs: ohne die Datei sind alle grün. Seit `45e13c70` ruft `npm run check:monatslauf` sie auf; auch dieser Befehl ist auf `4f2df7c3` rot | `cd wissenschaft/lauf && python3 -m unittest discover -s tests`: 8 von 63 rot |
 | K-041-1 | schwer | Eigenes Profil steht in Startseite, Neuzugängen, Heatmap, Vergleich und Wochenbericht; Startseite und Heatmap zählen «4 Athleten» statt 3 (Entscheidung N3: nie als Athlet) | Rolle «Beides», drei Betreute |
