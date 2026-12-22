@@ -49,6 +49,18 @@ Die App rechnet heute überall mit dem Alter am Messtag. Schwimmen und Gewichthe
 Regeln liegen bis zu einem Jahr auseinander und dürfen nicht vermischt werden. Geplant: ein Feld am Eintrag mit `messtag` oder `jahrgang`,
 Vorgabe `messtag`. Nennt die Quelle keine Regel, wird die Gruppe nicht mit einer Stufe eingebaut.
 
+## Vorschlag: «Knie zur Wand» als eigene Grösse
+
+Nicht gebaut, Entscheidung der Koordination. Quelle: [10.3390/ijerph191811740](https://doi.org/10.3390/ijerph191811740), CC BY 4.0, Basketball-Nachwuchs. Angaben der
+Datensitzung, von der Referenzsitzung noch nicht am Original gegengelesen.
+
+- Eigene Messgrösse in cm, ohne Umrechnung in die vorhandene Gradmessung.
+- Ablauf der Quelle: barfuss, Platte mit Metallstab, Ferse am Boden, 3 s halten, bester von drei Versuchen je Seite. Die Werte gelten für das dominante
+  Bein. Ein Massband an der Wand wäre eine Übertragung durch die App und eine Abweichung vom Ablauf.
+- Alter: Die Quelle nennt nur die Klassen U12, U14, U16 und U17 des Verbands, keine Jahresgrenzen. Ohne belegte Grenzen fragt die App nach der Klasse
+  oder vergleicht nicht; sie leitet sie nicht aus dem Alter ab.
+- Der P75-Wert der U12 männlich (10,04 cm) ist auffällig und bleibt gesperrt.
+
 ## Reihenfolge und Abnahme
 
 1. Art und Altersregel mit roten Prüffällen, noch ohne neue Werte.
