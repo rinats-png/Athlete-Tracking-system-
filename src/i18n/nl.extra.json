@@ -319,7 +319,8 @@
       "alone": "Niemand anders in de lijst heeft deze test al gemeten. Vanaf twee metingen verschijnt hier een vergelijking."
     },
     "percentileModel": "Schatting uit gemiddelde en spreiding: van 100 personen uit de groep ‘{{group}}’ zouden er ongeveer ≈{{below}} onder jouw waarde zitten en ≈{{above}} erboven.",
-    "limitSwim": "Om de volgende meting vergelijkbaar te houden: hetzelfde bad, dezelfde slag, startwijze, tijdmeting en tijd van de dag."
+    "limitSwim": "Om de volgende meting vergelijkbaar te houden: hetzelfde bad, dezelfde slag, startwijze, tijdmeting en tijd van de dag.",
+    "changeFirstProtocol": "Nog geen eerdere meting onder dezelfde omstandigheden. Metingen met een andere methode, een ander protocol of een andere last tonen geen verandering bij jou, maar een andere meting."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Gemiddelde snelheid over de afstand. Bij korte sprints bevat ze ook de versnellingsfase.",
@@ -915,7 +916,7 @@
     "date": "Datum",
     "method": "Over de methode",
     "methodConfidence": "Betrouwbaarheid is in gelijke delen samengesteld uit asdekking, actualiteit, datakwaliteit en diepte. Ze is ongewogen omdat een weging niet te verantwoorden was.",
-    "methodNorms": "Percentielen berusten op voorlopige referentiewaarden van deze applicatie (baseline_v0_placeholder). Ze zijn nog niet afgestemd op een gepubliceerde normsteekproef en moeten als context worden gelezen, niet als normatieve bevinding.",
+    "methodNorms": "Elk percentiel hoort bij de vergelijkingsgroep die bij de waarde staat. Percentielen met ≈ zijn geschat uit het gemiddelde en de spreiding van de bron. Percentielen van verschillende groepen worden niet samengevoegd.",
     "methodDerived": "Afgeleide waarden: 1RM volgens Epley, VO2max volgens Cooper uit de loopafstand. Beide zijn schattingsformules; hun spreiding groeit met het aantal herhalingen respectievelijk met oneffen terrein.",
     "branding": "Rapport aanpassen",
     "brandingHint": "Naam en logo voor afgedrukte rapporten.",
@@ -1006,7 +1007,8 @@
     "withinNoise": "binnen je variatie van {{error}} %",
     "noVerdict": "geen uitspraak – meetfout nog onbekend",
     "deviceOnly": "alleen metingen op {{device}}",
-    "otherDevice": "ander apparaat – niet vergelijkbaar"
+    "otherDevice": "ander apparaat – niet vergelijkbaar",
+    "otherProtocol": "ander protocol – niet vergelijkbaar"
   },
   "result": {
     "modelPercentile": "Modelschatting op basis van gemiddelde en spreiding",
@@ -1078,7 +1080,8 @@
     "report": "Rapport",
     "rawData": "Ruwe gegevens",
     "recalculated": "Beoordeling opnieuw berekend: sinds het opslaan (referentiestand {{version}}) is de vergelijkingsbasis veranderd (nu {{current}}). Je gemeten waarde is ongewijzigd.",
-    "withdrawn": "Beoordeling opnieuw berekend: de vergelijkingsgroep van toen (referentiestand {{version}}) geldt niet meer voor deze waarde. Je gemeten waarde is ongewijzigd."
+    "withdrawn": "De referentieregel van toen (referentiestand {{version}}) wordt niet meer gebruikt. Wat hier staat, volgt de huidige stand ({{current}}). Je meetwaarde is ongewijzigd.",
+    "formerGroup": "Toen vergeleken met: {{group}}."
   },
   "reminders": {
     "eyebrow": "Historie",
@@ -3066,7 +3069,8 @@
       "reference": "Percentiel ten opzichte van de referentie",
       "age_one": "Test {{count}} dag geleden",
       "age_other": "Test {{count}} dagen geleden",
-      "open": "onder het midden van de referentie bij een hoge eis"
+      "open": "onder het midden van de referentie bij een hoge eis",
+      "personal": "{{percent}} % van je persoonlijk record"
     },
     "status": {
       "noReference": "geen referentie",
@@ -3089,7 +3093,8 @@
       "overview": "Uitgebreid overzicht",
       "values": "Alle waarden",
       "reminders": "Geplande herhaaltests"
-    }
+    },
+    "view": "Vergelijken met"
   },
   "week": {
     "eyebrow": "Terugblik",
@@ -6370,5 +6375,15 @@
     "listEmpty": "Nog niets gepland. Open een test in je verloop en kies het interval.",
     "remove": "Verwijderen",
     "removeNamed": "Planning voor {{test}} verwijderen"
+  },
+  "ownCompare": {
+    "title": "Je eigen vergelijking",
+    "best": "Beste waarde",
+    "first": "Eerste meting",
+    "count": "Vergelijkbare metingen",
+    "ofBest": "Aandeel van de beste waarde",
+    "sinceFirst": "Sinds de eerste meting",
+    "isBest": "deze waarde",
+    "noNorm": "Deze vergelijking heeft geen norm nodig: ze zet je alleen af tegen je eigen, op dezelfde manier gemeten waarden."
   }
 }

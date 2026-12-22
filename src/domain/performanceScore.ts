@@ -1,3 +1,4 @@
+import { axesByBasis } from '@/domain/comparisonBasis'
 import type { RadarAxis } from '@/types/domain'
 
 /**
@@ -21,6 +22,12 @@ import type { RadarAxis } from '@/types/domain'
  *      Ein Mittel aus einer Achse ist keine Zusammenfassung, sondern diese
  *      eine Achse mit einem anderen Namen.
  *
+ *   4. Gemittelt wird nur innerhalb EINER Grundlage: dieselbe benannte Gruppe,
+ *      dieselbe Belegart (`comparisonBasis.ts`). Achsen gegen verschiedene
+ *      Gruppen ergeben zusammen keine Zahl — die App sagt das, statt zu mitteln.
+ *   5. Eine Zahl aus Schätzungen oder aus unvollständiger Abdeckung heisst
+ *      ausdrücklich «vorläufig».
+ *
  * Was die Zahl NICHT ist: kein Fitnesswert, keine Bewertung eines Menschen
  * und nichts, was sich zwischen Sportarten vergleichen liesse. Sie ist das
  * Mittel der Perzentile der belegten Achsen, nicht mehr.
@@ -32,7 +39,7 @@ export const MIN_AXES_FOR_SCORE = 3
 export interface PerformanceScore {
   /** Das gerundete Mittel der Perzentile — oder null bei zu wenig Grundlage. */
   value: number | null
-  /** Achsen mit belegtem Perzentil. */
+  /** Achsen mit belegtem Perzentil auf der gemeinsamen Grundlage — die in der Zahl. */
   ratedAxes: number
   /** Achsen, die für dieses Profil überhaupt vorgesehen sind. */
   totalAxes: number
@@ -40,22 +47,30 @@ export interface PerformanceScore {
   measuredWithoutReference: number
   /** Abdeckung als Anteil 0–1: belegte Achsen von allen vorgesehenen. */
   coverage: number
+  /** Eingeordnete Achsen, die gegen eine andere Gruppe stehen und deshalb nicht mitzählen. */
+  otherBasisAxes: number
+  /** Wie viele verschiedene Grundlagen die eingeordneten Achsen haben. */
+  basisCount: number
+  /** Aus Schätzungen oder nicht aus allen Achsen gebildet. */
+  provisional: boolean
   /** Die einzelnen Achsen mit ihrem Perzentil, stärkste zuerst. */
   parts: { axisId: string; score: number }[]
 }
 
 export function performanceScore(axes: RadarAxis[]): PerformanceScore {
-  const rated = axes.filter((a) => a.score != null)
+  const groups = axesByBasis(axes)
+  const rated = groups[0] ?? []
+  const allRated = groups.reduce((sum, g) => sum + g.length, 0)
   const measuredWithoutReference = axes.filter((a) => a.hasData && a.score == null).length
   const total = axes.length
 
   const parts = rated
-    .map((a) => ({ axisId: a.axisId, score: Math.round(a.score as number) }))
+    .map((a) => ({ axisId: a.axisId, score: Math.round(a.score) }))
     .sort((a, b) => b.score - a.score)
 
   const value =
     rated.length >= MIN_AXES_FOR_SCORE
-      ? Math.round(rated.reduce((sum, a) => sum + (a.score as number), 0) / rated.length)
+      ? Math.round(rated.reduce((sum, a) => sum + a.score, 0) / rated.length)
       : null
 
   return {
@@ -64,6 +79,9 @@ export function performanceScore(axes: RadarAxis[]): PerformanceScore {
     totalAxes: total,
     measuredWithoutReference,
     coverage: total === 0 ? 0 : rated.length / total,
+    otherBasisAxes: allRated - rated.length,
+    basisCount: groups.length,
+    provisional: value != null && (rated.length < total || rated.some((a) => a.basis?.evidence === 'model')),
     parts,
   }
 }
@@ -73,5 +91,5 @@ export function performanceScore(axes: RadarAxis[]): PerformanceScore {
  * Damit kann die App sagen, was sie braucht, statt nur ein Feld leer zu lassen.
  */
 export function missingAxesForScore(axes: RadarAxis[]): number {
-  return Math.max(0, MIN_AXES_FOR_SCORE - axes.filter((a) => a.score != null).length)
+  return Math.max(0, MIN_AXES_FOR_SCORE - (axesByBasis(axes)[0]?.length ?? 0))
 }

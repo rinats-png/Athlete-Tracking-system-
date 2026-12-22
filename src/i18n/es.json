@@ -125,10 +125,12 @@
     "axisUnitPopulation": "Percentil",
     "emptyTitle": "Aún no hay perfil",
     "emptyBody": "Completa al menos un test por eje para construir el perfil.",
-    "coverage": "{{count}} de 6 ejes cubiertos",
+    "coverage": "{{count}} de {{total}} ejes cubiertos",
     "modeHintPersonalBest": "100 = tu mejor resultado en este eje hasta ahora. Muestra la forma respecto a ti mismo.",
-    "modeHintPopulation": "Percentil frente a adultos entrenados de tu edad y sexo.",
-    "hatchMeaning": "Rayado: no cubierto"
+    "modeHintPopulation": "Percentil frente al grupo de comparación indicado.",
+    "hatchMeaning": "Rayado: no cubierto",
+    "mixedBasis": "Los ejes se refieren a grupos distintos. Compara entre sí solo los ejes de una misma línea.",
+    "otherBasisTests": "No incluidos en el valor del eje por referirse a otro grupo – pruebas: {{count}}."
   },
   "dashboard": {
     "greeting": "Perfil de rendimiento",
@@ -1007,7 +1009,8 @@
     "caveat": "Los niveles se sitúan en −1, 0, +1 y +2 desviaciones típicas de una distribución normal. Están fijados, no derivados de los datos, y un valor de referencia es una base de comparación, no un límite fisiológico.",
     "scaleLabel": "Escala de valoración",
     "orientationPercentile": "Percentil {{percentile}} · solo orientación",
-    "ruleWithdrawn": "Regla retirada"
+    "ruleWithdrawn": "Regla retirada",
+    "ruleRecalculated": "Valoración recalculada"
   },
   "overview": {
     "eyebrow": "Tu rendimiento",
@@ -1217,7 +1220,8 @@
     "noVerdict": "Sin conclusión",
     "errorBasis": "Tu error de medición: {{error}} %, demostrado a partir de {{detect}} %",
     "errorUnknown": "Error de medición aún desconocido (a partir de 4 mediciones): por eso ni mejor ni peor.",
-    "deviceOnly": "Solo mediciones en este dispositivo: {{device}}. Otros dispositivos miden de otra forma y no se comparan."
+    "deviceOnly": "Solo mediciones en este dispositivo: {{device}}. Otros dispositivos miden de otra forma y no se comparan.",
+    "otherProtocol": "Fuera de la curva por haberse medido de otra forma (método, protocolo o carga): {{count}}. Solo se comparan mediciones hechas en las mismas condiciones."
   },
   "calendar": {
     "eyebrow": "Historial",
@@ -1261,14 +1265,17 @@
     "provenBody": "Esto es más que un buen día. Para eso está el informe: el cambio documentado con variación, referencia y procedencia — para ti, tu entrenador o el club.",
     "toReport": "Documentar en el informe",
     "toPricing": "Paquetes",
-    "noiseAdvantage": "La ventaja de saberlo: quien lo sabe no cambia su programa ahora — por un número que mañana será distinto."
+    "noiseAdvantage": "La ventaja de saberlo: quien lo sabe no cambia su programa ahora — por un número que mañana será distinto.",
+    "firstProtocol": "Es tu primera medición en estas condiciones. Las mediciones anteriores con otro método, protocolo o carga no se comparan: {{count}}."
   },
   "score": {
     "title": "Resumen",
     "coverage": "de {{rated}} de {{total}} ejes con referencia documentada",
     "tooFew": "Un resumen necesita todavía {{count}} ejes más con referencia documentada. Con uno o dos ejes no sería un resumen, solo esos ejes con otro nombre.",
     "measuredWithoutReference": "Has medido {{count}} ejes más, pero no hay referencia documentada para ellos. No entran en la cifra — contados como cero te harían parecer peor de lo medido.",
-    "caveat": "La media de los percentiles de tus ejes con referencia. No es un valor de forma física, no es un juicio sobre ti y no es comparable entre deportes — los grupos de referencia difieren."
+    "caveat": "La media de los percentiles de tus ejes frente al mismo grupo de comparación. No es un índice de forma física ni una valoración de tu persona, y no es comparable entre deportes.",
+    "provisional": "provisional",
+    "otherBasis": "Ejes referidos a otros grupos de comparación: {{count}} (bases de comparación en total: {{groups}}). Los percentiles de grupos distintos no se combinan en una sola cifra."
   },
   "goal": {
     "title": "Tu objetivo",

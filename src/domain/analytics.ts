@@ -6,7 +6,8 @@ import { assessQuality } from '@/domain/dataQuality'
 import { coveredDimensions } from '@/domain/assessment'
 import { comparableDevice, comparableResults, judgeChange, typicalErrorPercent, type ChangeJudgement } from '@/domain/change'
 import { sameDevice } from '@/domain/reactionTime'
-import type { PerformanceDimension } from '@/types/domain'
+import { axesByBasis } from '@/domain/comparisonBasis'
+import type { AxisBasis, PerformanceDimension } from '@/types/domain'
 import type { StoredAssessment, AthleteData, StoredResult } from '@/lib/store/localStore'
 
 /**
@@ -400,10 +401,12 @@ export interface BalanceReport {
  * ergeben.
  */
 export function performanceBalance(
-  axes: { axisId: string; score: number | null }[],
+  axes: { axisId: string; score: number | null; hasData?: boolean; basis?: AxisBasis | null }[],
 ): BalanceReport {
-  const scored = axes.filter((a): a is { axisId: string; score: number } => a.score != null)
-  const unmeasured = axes.filter((a) => a.score == null).map((a) => a.axisId)
+  // Ein Abstand zwischen zwei Perzentilen sagt nur innerhalb derselben Gruppe etwas.
+  const scored = axesByBasis(axes)[0] ?? []
+  // Gemessen ohne Referenz ist nicht «nicht gemessen».
+  const unmeasured = axes.filter((a) => a.score == null && !a.hasData).map((a) => a.axisId)
 
   if (scored.length < 2) {
     return { balance: null, strongest: null, weakest: null, spread: null, unmeasured }

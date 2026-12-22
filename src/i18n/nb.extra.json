@@ -319,7 +319,8 @@
       "alone": "Ingen andre i troppen har målt denne testen ennå. Fra to målinger vises en sammenligning her."
     },
     "percentileModel": "Anslag fra gjennomsnitt og spredning: av 100 personer i gruppen «{{group}}» ville omtrent ≈{{below}} ligge under verdien din og ≈{{above}} over.",
-    "limitSwim": "For at neste måling skal kunne sammenlignes: samme basseng, svømmeart, starttype, tidtaking og tid på døgnet."
+    "limitSwim": "For at neste måling skal kunne sammenlignes: samme basseng, svømmeart, starttype, tidtaking og tid på døgnet.",
+    "changeFirstProtocol": "Ingen tidligere måling under samme betingelser ennå. Målinger med annen metode, protokoll eller belastning viser ikke en endring hos deg, men en annen måling."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Gjennomsnittshastighet over distansen. I korte sprinter inneholder den også akselerasjonsfasen.",
@@ -915,7 +916,7 @@
     "date": "Dato",
     "method": "Om metoden",
     "methodConfidence": "Konfidens består i like deler av aksedekning, aktualitet, datakvalitet og dybde. Den er uvektet fordi en vekting ikke lot seg begrunne.",
-    "methodNorms": "Persentiler bygger på foreløpige referanseverdier i denne applikasjonen (baseline_v0_placeholder). De er ennå ikke avstemt mot et publisert normutvalg og bør leses som kontekst, ikke som et normativt funn.",
+    "methodNorms": "Hver persentil gjelder sammenligningsgruppen som er nevnt ved verdien. Persentiler merket med ≈ er anslått fra kildens gjennomsnitt og spredning. Persentiler fra ulike grupper slås ikke sammen.",
     "methodDerived": "Avledede verdier: 1RM etter Epley, VO2max etter Cooper fra løpsdistanse. Begge er estimeringsformler; spredningen øker med henholdsvis antall repetisjoner og ujevnt terreng.",
     "branding": "Tilpass rapport",
     "brandingHint": "Navn og logo for utskrevne rapporter.",
@@ -1006,7 +1007,8 @@
     "withinNoise": "innenfor din variasjon på {{error}} %",
     "noVerdict": "ingen vurdering – målefeil ennå ukjent",
     "deviceOnly": "bare målinger på {{device}}",
-    "otherDevice": "annen enhet – ikke sammenlignbar"
+    "otherDevice": "annen enhet – ikke sammenlignbar",
+    "otherProtocol": "annen protokoll – ikke sammenlignbart"
   },
   "result": {
     "modelPercentile": "Modellanslag ut fra gjennomsnitt og spredning",
@@ -1078,7 +1080,8 @@
     "report": "Rapport",
     "rawData": "Rådata",
     "recalculated": "Vurderingen er beregnet på nytt: siden verdien ble lagret (referansestand {{version}}), er sammenligningsgrunnlaget endret (nå {{current}}). Den målte verdien din er uendret.",
-    "withdrawn": "Vurderingen er beregnet på nytt: sammenligningsgruppen fra den gang (referansestand {{version}}) gjelder ikke lenger for denne verdien. Den målte verdien din er uendret."
+    "withdrawn": "Den daværende referanseregelen (referansestand {{version}}) brukes ikke lenger. Det som står her, følger dagens stand ({{current}}). Måleverdien din er uendret.",
+    "formerGroup": "Den gang sammenlignet med: {{group}}."
   },
   "reminders": {
     "eyebrow": "Historikk",
@@ -3066,7 +3069,8 @@
       "reference": "Persentil mot referansen",
       "age_one": "Test for {{count}} dag siden",
       "age_other": "Test for {{count}} dager siden",
-      "open": "under referansens midtpunkt ved høyt krav"
+      "open": "under referansens midtpunkt ved høyt krav",
+      "personal": "{{percent}} % av din personlige rekord"
     },
     "status": {
       "noReference": "ingen referanse",
@@ -3089,7 +3093,8 @@
       "overview": "Detaljert oversikt",
       "values": "Alle verdier",
       "reminders": "Planlagte nye tester"
-    }
+    },
+    "view": "Sammenlign med"
   },
   "week": {
     "eyebrow": "Tilbakeblikk",
@@ -6370,5 +6375,15 @@
     "listEmpty": "Ingenting er planlagt ennå. Åpne en test i historikken og velg intervall.",
     "remove": "Fjern",
     "removeNamed": "Fjern planen for {{test}}"
+  },
+  "ownCompare": {
+    "title": "Din egen sammenligning",
+    "best": "Beste verdi",
+    "first": "Første måling",
+    "count": "Sammenlignbare målinger",
+    "ofBest": "Andel av beste verdi",
+    "sinceFirst": "Siden første måling",
+    "isBest": "denne verdien",
+    "noNorm": "Denne sammenligningen trenger ingen norm: Den stiller deg bare opp mot dine egne verdier målt på samme måte."
   }
 }

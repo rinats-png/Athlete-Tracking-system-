@@ -5,6 +5,8 @@ import { Button } from '@/components/ui/Button'
 import { HatchPattern, stripeFan, useHatchId } from './marks'
 import { formatNumber, formatDate } from '@/lib/format'
 import { axisLabel } from '@/data/profileAxes'
+import { axesByBasis } from '@/domain/comparisonBasis'
+import { pick } from '@/i18n/pick'
 import type { AppLocale, PerformanceDimension, RadarAxis, ScoreMode } from '@/types/domain'
 
 interface RadarProfileProps {
@@ -114,6 +116,8 @@ export function RadarProfile({
   }
 
   const covered = axes.filter((axis) => axis.hasData).length
+  const bases = mode === 'population' ? axesByBasis(axes).filter((group) => group[0].basis) : []
+  const leftOut = mode === 'population' ? axes.reduce((sum, axis) => sum + (axis.otherBasisTests ?? 0), 0) : 0
 
   return (
     <div>
@@ -161,8 +165,9 @@ export function RadarProfile({
               const nx = -Math.sin(angle)
               const ny = Math.cos(angle)
 
-              // Ungemessene Achse: ganz schraffiert, kein Strahl.
-              if (!axis.hasData) {
+              // Ohne Messung oder ohne Einordnung: ganz schraffiert, kein Strahl —
+              // eine fehlende Norm ist keine Null.
+              if (axis.score == null) {
                 const a = point(angle - 0.16, 1)
                 const b = point(angle + 0.16, 1)
                 return (
@@ -374,8 +379,24 @@ export function RadarProfile({
         </div>
       )}
 
+      {/* Wogegen die Perzentile stehen. Ohne diese Zeilen läsen sich zwei
+          Strahlen gegen verschiedene Gruppen wie eine gemeinsame Skala. */}
+      {bases.length > 0 && (
+        <div className="border-t border-line px-4 py-2 text-[12px] leading-relaxed text-ink-secondary" data-testid="radar-basis">
+          <ul>
+            {bases.map((group) => (
+              <li key={group[0].basis!.key}>
+                {group.map((axis) => axisLabel(axis.axisId, t, lang)).join(', ')}: {pick(group[0].basis!.label, locale)}
+                {group[0].basis!.evidence === 'model' && ` · ${t('result.modelPercentile')}`}
+              </li>
+            ))}
+          </ul>
+          {bases.length > 1 && <p className="mt-1 text-ink-muted" data-testid="radar-mixed">{t('radar.mixedBasis')}</p>}
+          {leftOut > 0 && <p className="mt-1 text-ink-muted" data-testid="radar-left-out">{t('radar.otherBasisTests', { count: leftOut })}</p>}
+        </div>
+      )}
       <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">
-        {t('radar.coverage', { count: covered })} ·{' '}
+        {t('radar.coverage', { count: covered, total: axes.length })} ·{' '}
         {mode === 'population' ? t('radar.modeHintPopulation') : t('radar.modeHintPersonalBest')}
       </p>
     </div>

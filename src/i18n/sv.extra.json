@@ -319,7 +319,8 @@
       "alone": "Ingen annan i truppen har mätt det här testet ännu. Från två mätningar visas en jämförelse här."
     },
     "percentileModel": "Uppskattning från medelvärde och spridning: av 100 personer i gruppen ”{{group}}” skulle cirka ≈{{below}} ligga under ditt värde och ≈{{above}} över.",
-    "limitSwim": "För att nästa mätning ska gå att jämföra: samma bassäng, simsätt, starttyp, tidtagning och tid på dagen."
+    "limitSwim": "För att nästa mätning ska gå att jämföra: samma bassäng, simsätt, starttyp, tidtagning och tid på dagen.",
+    "changeFirstProtocol": "Ännu ingen tidigare mätning under samma förhållanden. Mätningar med annan metod, annat protokoll eller annan belastning visar ingen förändring hos dig, utan en annan mätning."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Medelhastighet över distansen. I korta sprinter innehåller den också accelerationsfasen.",
@@ -915,7 +916,7 @@
     "date": "Datum",
     "method": "Om metoden",
     "methodConfidence": "Konfidensen består i lika delar av axeltäckning, aktualitet, datakvalitet och djup. Den är oviktad eftersom en viktning inte gick att motivera.",
-    "methodNorms": "Percentilerna vilar på preliminära referensvärden i den här applikationen (baseline_v0_placeholder). De har ännu inte stämts av mot ett publicerat normativt urval och bör läsas som sammanhang, inte som ett normativt fynd.",
+    "methodNorms": "Varje percentil avser den jämförelsegrupp som anges vid värdet. Percentiler märkta med ≈ är uppskattade från källans medelvärde och spridning. Percentiler från olika grupper slås inte ihop.",
     "methodDerived": "Härledda värden: 1RM enligt Epley, VO2max enligt Cooper från löpdistans. Båda är skattningsformler; deras spridning växer med antalet repetitioner respektive med ojämn terräng.",
     "branding": "Anpassa rapport",
     "brandingHint": "Namn och logotyp för utskrivna rapporter.",
@@ -1006,7 +1007,8 @@
     "withinNoise": "inom din variation på {{error}} %",
     "noVerdict": "inget utlåtande – mätfelet ännu okänt",
     "deviceOnly": "endast mätningar på {{device}}",
-    "otherDevice": "annan enhet – inte jämförbar"
+    "otherDevice": "annan enhet – inte jämförbar",
+    "otherProtocol": "annat protokoll – inte jämförbart"
   },
   "result": {
     "modelPercentile": "Modellskattning utifrån medelvärde och spridning",
@@ -1078,7 +1080,8 @@
     "report": "Rapport",
     "rawData": "Rådata",
     "recalculated": "Bedömningen har räknats om: sedan värdet sparades (referensläge {{version}}) har jämförelseunderlaget ändrats (nu {{current}}). Ditt uppmätta värde är oförändrat.",
-    "withdrawn": "Bedömningen har räknats om: dåtidens jämförelsegrupp (referensläge {{version}}) gäller inte längre för detta värde. Ditt uppmätta värde är oförändrat."
+    "withdrawn": "Den dåvarande referensregeln (referensläge {{version}}) används inte längre. Det som står här följer dagens läge ({{current}}). Ditt mätvärde är oförändrat.",
+    "formerGroup": "Då jämfört med: {{group}}."
   },
   "reminders": {
     "eyebrow": "Historik",
@@ -3066,7 +3069,8 @@
       "reference": "Percentil mot referensen",
       "age_one": "Test för {{count}} dag sedan",
       "age_other": "Test för {{count}} dagar sedan",
-      "open": "under referensens mitt vid högt krav"
+      "open": "under referensens mitt vid högt krav",
+      "personal": "{{percent}} % av ditt personbästa"
     },
     "status": {
       "noReference": "ingen referens",
@@ -3089,7 +3093,8 @@
       "overview": "Detaljerad översikt",
       "values": "Alla värden",
       "reminders": "Planerade omtester"
-    }
+    },
+    "view": "Jämför med"
   },
   "week": {
     "eyebrow": "Tillbakablick",
@@ -6370,5 +6375,15 @@
     "listEmpty": "Inget är planerat än. Öppna ett test i historiken och välj intervall.",
     "remove": "Ta bort",
     "removeNamed": "Ta bort planeringen för {{test}}"
+  },
+  "ownCompare": {
+    "title": "Din egen jämförelse",
+    "best": "Bästa värde",
+    "first": "Första mätningen",
+    "count": "Jämförbara mätningar",
+    "ofBest": "Andel av bästa värdet",
+    "sinceFirst": "Sedan första mätningen",
+    "isBest": "det här värdet",
+    "noNorm": "Den här jämförelsen behöver ingen norm: den ställer dig bara mot dina egna värden som mätts på samma sätt."
   }
 }

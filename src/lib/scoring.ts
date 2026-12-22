@@ -1,9 +1,10 @@
 import { getTest, TEST_CATALOG } from '@/data/testCatalog'
 import { directionOf } from '@/data/metricDirection'
+import { basisOf } from '@/domain/comparisonBasis'
 import { selectForResult, type RatingContext } from '@/domain/referenceSelection'
 import { GENERAL_AXIS_IDS, axisById } from '@/data/profileAxes'
 import { disciplineById } from '@/data/sportProfiles'
-import type { PerformanceDimension, RadarAxis, ScoreMode } from '@/types/domain'
+import type { AxisBasis, PerformanceDimension, RadarAxis, ScoreMode } from '@/types/domain'
 import type { StoredResult } from '@/lib/store/localStore'
 
 /**
@@ -31,6 +32,10 @@ export function axisIdsFor(disciplineId: string | null | undefined): string[] {
  * Zwei Modi:
  *   personal_best  aktueller Wert gegen die eigene Bestleistung (100 = PB)
  *   population     Perzentil gegen die Referenztabelle
+ *
+ * Stehen auf einer Achse mehrere Tests gegen verschiedene Gruppen, zählt nur
+ * eine Grundlage: gleiche benannte Gruppe, gleiche Belegart. Die übrigen
+ * Tests bleiben gezählt (`otherBasisTests`), gehen aber nicht in den Wert ein.
  */
 
 /** Betrachtungsfenster: ältere Messungen zählen nicht mehr als "aktuell". */
@@ -155,9 +160,11 @@ export function radarProfile(
     if (!current || age > 0 || (age === 0 && m.result.id > current.result.id)) latest.set(key, m)
   }
 
-  const byAxis = new Map<string, { scores: number[]; latest: string; measured: number }>()
+  const byAxis = new Map<string, { scores: AxisScore[]; latest: string; measured: number }>()
   for (const m of latest.values()) {
     let score: number | null = null
+    let basis: AxisBasis | null = null
+    let rank = 0
     const key = `${m.testSlug}|${m.axisId}|${m.metricKey}`
 
     if (mode === 'population') {
@@ -165,7 +172,14 @@ export function radarProfile(
       // Rückfall auf eine unvalidierte Startbelegung; damit trug jede Achse
       // eine Zahl, auch wo es keine Referenz gab. Eine Achse ohne Referenz
       // bleibt jetzt leer, und die Oberfläche sagt warum.
-      score = selectForResult(m.result, subjectContext, [m.metricKey]).percentile?.comparison.percentile ?? null
+      const hit = selectForResult(m.result, subjectContext, [m.metricKey]).percentile
+      score = hit?.comparison.percentile ?? null
+      if (hit) {
+        basis = basisOf(hit.comparison)
+        rank =
+          (hit.reasons.includes('own_discipline') ? 4 : hit.reasons.includes('other_discipline') ? 2 : 0) +
+          (basis.evidence === 'published' ? 1 : 0)
+      }
     } else {
       // Erst ab der zweiten Messung gibt es einen Bezug. Die erste wäre ihr
       // eigener Massstab und stünde immer bei 100 % — ein volles Profil beim
@@ -183,7 +197,7 @@ export function radarProfile(
     const entry = byAxis.get(m.axisId) ?? { scores: [], latest: m.performedAt, measured: 0 }
     entry.measured += 1
     if (new Date(m.performedAt) > new Date(entry.latest)) entry.latest = m.performedAt
-    if (score != null && Number.isFinite(score)) entry.scores.push(score)
+    if (score != null && Number.isFinite(score)) entry.scores.push({ score, basis, rank, performedAt: m.performedAt })
     byAxis.set(m.axisId, entry)
   }
 
@@ -207,10 +221,9 @@ export function radarProfile(
     // gemessen» und «gemessen, aber kein Bezug vorhanden» ist für den Nutzer
     // wesentlich — im einen Fall fehlt ein Test, im anderen fehlen Daten der
     // Wissenschaft.
-    const mean =
-      entry.scores.length > 0
-        ? entry.scores.reduce((a, b) => a + b, 0) / entry.scores.length
-        : null
+    const lead = [...entry.scores].sort(leadingFirst)[0] ?? null
+    const used = lead ? entry.scores.filter((s) => s.basis?.key === lead.basis?.key) : []
+    const mean = used.length > 0 ? used.reduce((a, b) => a + b.score, 0) / used.length : null
     return {
       axisId,
       dimension,
@@ -218,15 +231,26 @@ export function radarProfile(
       testCount: entry.measured,
       latestPerformedAt: entry.latest,
       hasData: entry.measured > 0,
+      basis: lead?.basis ?? null,
+      otherBasisTests: entry.scores.length - used.length,
     }
   })
 }
 
-/** Mittel der belegten Achsen. Achsen ohne Daten senken den Index nicht. */
-export function baselineIndex(axes: RadarAxis[]): number | null {
-  const scored = axes.filter((a) => a.score != null)
-  if (scored.length === 0) return null
-  return scored.reduce((sum, a) => sum + (a.score as number), 0) / scored.length
+interface AxisScore {
+  score: number
+  basis: AxisBasis | null
+  rank: number
+  performedAt: string
+}
+
+/** Welche Grundlage eine Achse trägt: eigene Sportart, publiziert vor Schätzung, dann die jüngste Messung. */
+function leadingFirst(a: AxisScore, b: AxisScore): number {
+  return (
+    b.rank - a.rank ||
+    b.performedAt.localeCompare(a.performedAt) ||
+    (a.basis?.key ?? '').localeCompare(b.basis?.key ?? '')
+  )
 }
 
 /**

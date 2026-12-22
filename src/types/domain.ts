@@ -30,6 +30,16 @@ export type ScoreMode = 'personal_best' | 'population'
 export type Sex = 'male' | 'female' | 'other'
 export type { AppLocale } from '@/i18n/locales'
 
+/** Wogegen ein Perzentil steht: benannte Gruppe und Belegart (domain/comparisonBasis.ts). */
+export interface AxisBasis {
+  /** Nur Werte mit gleichem Schlüssel dürfen verrechnet oder gegeneinander gestellt werden. */
+  key: string
+  cohort: 'population' | 'athlete'
+  label: { de: string; en: string }
+  /** `model`: aus Mittelwert und Streuung geschätzt; `published`: Perzentile der Quelle. */
+  evidence: 'published' | 'model'
+}
+
 /** Eine Achse des Spider-Web-Diagramms. */
 export interface RadarAxis {
   /** Kennung der Profilachse (siehe data/profileAxes.ts). */
@@ -45,6 +55,10 @@ export interface RadarAxis {
   testCount: number
   latestPerformedAt: string | null
   hasData: boolean
+  /** Grundlage des Werts im Populationsmodus; null oder leer ohne Perzentil. */
+  basis?: AxisBasis | null
+  /** Eingeordnete Tests, die gegen eine andere Gruppe stehen und deshalb nicht im Wert sind. */
+  otherBasisTests?: number
 }
 
 export interface RadarDelta {
