@@ -160,7 +160,7 @@ test('Aktionsleiste: Messtag, Rohdaten, Nochmals, Wiederholung, Bericht — ohne
   const bar = page.getByTestId('result-actions')
   await expect(bar).toContainText('gemessen am 01. Mai 2026')
   await expect(bar.getByRole('link', { name: 'Nochmals messen' })).toHaveAttribute('href', '/tests/grip_strength')
-  await expect(bar.getByRole('link', { name: 'Wiederholung planen' })).toHaveAttribute('href', '/verlauf/erinnerungen')
+  await expect(bar.getByRole('link', { name: 'Wiederholung planen' })).toHaveAttribute('href', '/verlauf/erinnerungen?test=grip_strength')
   await expect(bar.getByRole('link', { name: 'Bericht' })).toHaveAttribute('href', '/bericht')
   await bar.getByText('Rohdaten').click()
   await expect(page.getByTestId('result-raw').locator('dd').first()).toContainText('62')

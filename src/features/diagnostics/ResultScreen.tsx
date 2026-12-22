@@ -271,7 +271,7 @@ export function ResultScreen() {
             </Link>
           </Button>
           <Button asChild variant="outline" size="sm">
-            <Link to="/verlauf/erinnerungen">
+            <Link to={`/verlauf/erinnerungen?test=${test.slug}`}>
               <CalendarClock size={13} aria-hidden />
               {t('result.planRetest')}
             </Link>
