@@ -3180,6 +3180,8 @@
     "saved": "{{name}}: {{value}} {{unit}} guardado",
     "allDone": "Todos medidos",
     "allDoneBody": "Todos los atletas de esta estación tienen un valor para este día.",
+    "allDoneLocked_one": "{{count}} atleta está bloqueado y no tiene valor. Todos los demás están registrados.",
+    "allDoneLocked_other": "{{count}} atletas están bloqueados y no tienen valor. Todos los demás están registrados.",
     "report": "Abrir informe de grupo",
     "nextOpen": "Siguiente atleta pendiente",
     "blocked": "bloqueado",

@@ -3180,6 +3180,8 @@
     "saved": "{{name}}: {{value}} {{unit}} sparat",
     "allDone": "Alla mätta",
     "allDoneBody": "Alla atleter vid den här stationen har ett värde för dagen.",
+    "allDoneLocked_one": "{{count}} atlet är spärrad och saknar värde. Alla andra är registrerade.",
+    "allDoneLocked_other": "{{count}} atleter är spärrade och saknar värde. Alla andra är registrerade.",
     "report": "Öppna grupprapport",
     "nextOpen": "Nästa öppna atlet",
     "blocked": "spärrad",

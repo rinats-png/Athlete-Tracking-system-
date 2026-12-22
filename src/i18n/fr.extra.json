@@ -3180,6 +3180,8 @@
     "saved": "{{name}} : {{value}} {{unit}} enregistré",
     "allDone": "Tous mesurés",
     "allDoneBody": "Tous les athlètes de cette station ont une valeur pour ce jour.",
+    "allDoneLocked_one": "{{count}} athlète est bloqué et n’a pas de valeur. Tous les autres sont saisis.",
+    "allDoneLocked_other": "{{count}} athlètes sont bloqués et n’ont pas de valeur. Tous les autres sont saisis.",
     "report": "Ouvrir le rapport de groupe",
     "nextOpen": "Prochain athlète ouvert",
     "blocked": "bloqué",

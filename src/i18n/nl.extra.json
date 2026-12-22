@@ -3180,6 +3180,8 @@
     "saved": "{{name}}: {{value}} {{unit}} opgeslagen",
     "allDone": "Allen gemeten",
     "allDoneBody": "Alle atleten op dit station hebben een waarde voor deze dag.",
+    "allDoneLocked_one": "{{count}} atleet is geblokkeerd en heeft geen waarde. Alle anderen zijn vastgelegd.",
+    "allDoneLocked_other": "{{count}} atleten zijn geblokkeerd en hebben geen waarde. Alle anderen zijn vastgelegd.",
     "report": "Groepsrapport openen",
     "nextOpen": "Volgende openstaande atleet",
     "blocked": "geblokkeerd",
