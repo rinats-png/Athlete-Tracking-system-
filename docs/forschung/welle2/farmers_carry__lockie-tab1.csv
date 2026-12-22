@@ -1,0 +1,5 @@
+test,geschlecht,altersgruppe,population,n,kennzahl,wert,einheit,doi,fundstelle
+farmers_carry,m,18+ (Alter nicht berichtet),"Feuerwehr-Anwärter USA (Südkalifornien, 2020), Variante 2x18 kg, 4x22,86 m, letzter Test einer Batterie",274,mittel,28.46,s,10.3390/ijerph192113918,Tab. 1 (n laut Tabellenkopf)
+farmers_carry,m,18+ (Alter nicht berichtet),"Feuerwehr-Anwärter USA (Südkalifornien, 2020), Variante 2x18 kg, 4x22,86 m, letzter Test einer Batterie",274,sd,4.03,s,10.3390/ijerph192113918,Tab. 1 (n laut Tabellenkopf)
+farmers_carry,w,18+ (Alter nicht berichtet),"Feuerwehr-Anwärter USA (Südkalifornien, 2020), Variante 2x18 kg, 4x22,86 m, letzter Test einer Batterie",31,mittel,32.67,s,10.3390/ijerph192113918,Tab. 1 (n laut Tabellenkopf)
+farmers_carry,w,18+ (Alter nicht berichtet),"Feuerwehr-Anwärter USA (Südkalifornien, 2020), Variante 2x18 kg, 4x22,86 m, letzter Test einer Batterie",31,sd,3.13,s,10.3390/ijerph192113918,Tab. 1 (n laut Tabellenkopf)
