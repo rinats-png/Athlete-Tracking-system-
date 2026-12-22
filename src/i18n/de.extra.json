@@ -908,7 +908,12 @@
     "formulas": "Herkunft der Rechenwerte",
     "formulaSource": "Quelle: {{source}}.",
     "formulaProvisional": "Vorläufig: von dieser App festgelegt, keine publizierte Formel.",
-    "themeHint": "Am Bildschirm folgt der Bericht der gewählten Darstellung. Gedruckt und als PDF steht er immer auf hellem Grund — das spart Tinte und liest sich auf Papier am besten."
+    "themeHint": "Am Bildschirm folgt der Bericht der gewählten Darstellung. Gedruckt und als PDF steht er immer auf hellem Grund — das spart Tinte und liest sich auf Papier am besten.",
+    "testCount": "Gemessene Tests",
+    "comparison": "Vergleich",
+    "selfOnly": "keine Vergleichsgruppe, nur Eigenvergleich",
+    "anchorOnly": "Bezugswert ohne Stufe",
+    "notMeasured": "Nicht gemessen: {{names}}. Ein fehlender Test wird nicht bewertet."
   },
   "analysis": {
     "title": "Analyse",
@@ -3039,7 +3044,9 @@
       "history": "Verlauf",
       "analysis": "Analyse",
       "report": "Bericht",
-      "overview": "Ausführliche Übersicht"
+      "overview": "Ausführliche Übersicht",
+      "values": "Alle Werte",
+      "reminders": "Geplante Wiederholungen"
     }
   },
   "week": {
@@ -3888,7 +3895,30 @@
     "closed": "Für einen berechneten Plan fehlt noch:",
     "reliabilityMissing": "Die Datenzuverlässigkeit insgesamt ist noch zu niedrig.",
     "planTests": "Tests planen",
-    "preview": "Entwicklervorschau: trotzdem rechnen"
+    "preview": "Entwicklervorschau: trotzdem rechnen",
+    "alt": {
+      "title": "Andere Wege",
+      "noPlan": "Für {{sport}} gibt es noch keinen passenden berechneten Plan. KYDON setzt keinen Plan einer anderen Sportart als Ersatz ein.",
+      "noCompute": "Einen berechneten Plan gibt es für {{sport}} noch nicht. Deine Messungen und der Bericht gelten trotzdem.",
+      "closed": "Für eine belastbare Einschätzung fehlt noch:",
+      "free": {
+        "name": "Freies Training",
+        "why": "Du wählst die Übungen selbst und protokollierst sie. Sinnvoll, wenn du schon weißt, was du trainieren willst."
+      },
+      "own": {
+        "name": "Persönlicher Plan",
+        "why": "Du stellst Einheiten und Wochen selbst zusammen. KYDON setzt dabei keine Dosis vor."
+      },
+      "block": {
+        "name": "Entwicklungsblock",
+        "why": "Ein befristeter Block aus der Bibliothek, danach neu messen. Noch ist keine Lücke belegt; prüfe, ob der Plan zu deiner Sportart passt.",
+        "whyGap": "Ein befristeter Block, weil deine größte belegte Lücke bei {{dimension}} liegt. Prüfe, ob der Plan zu deiner Sportart passt, und miss danach neu."
+      },
+      "external": {
+        "name": "Externe Betreuung",
+        "why": "Gib deinen Bericht an Trainerin, Trainer oder Praxis weiter und trainiere dort."
+      }
+    }
   },
   "why": {
     "title": "Warum diese Einheit?",
@@ -4818,7 +4848,7 @@
         "eingeschraenkteZusatzwerte": "Zusatzwerte eingeschränkt",
         "eingeschraenktBeobachtbar": "Eingeschränkt beobachtbar",
         "nichtBewertbar": "Nicht bewertbar"
-    },
+      },
       "ref": {
         "within": "Umfang im Bereich deiner Referenz (± {{u}}).",
         "change": "Umfang gegenüber deiner Referenz: {{delta}} (± {{u}})."
@@ -5745,7 +5775,7 @@
       "2d": "2D (Standard)",
       "raeumlich": "Räumlich (experimentell)",
       "adaptiv": "Adaptiv (experimentell)"
-  },
+    },
     "guided": {
       "title": "Geführter Testablauf",
       "intro": "Vierzehn Schritte für die Abnahme auf dem {{device}}. Je Schritt: Anleitung lesen, ausführen, Ergebnis festhalten. Messwerte erfasst die App selbst, soweit der Browser sie liefert.",
@@ -6257,5 +6287,20 @@
         "percent": "{{v}} %"
       }
     }
+  },
+  "retest": {
+    "title": "Wiederholung planen",
+    "since": "Abstand ab der letzten Messung am {{date}}.",
+    "tooOld": "Die letzte Messung ist vom {{date}}. Miss jetzt neu, danach kannst du die nächste Wiederholung planen.",
+    "weeks": "{{n}} Wochen",
+    "planned": "Geplant für {{date}}.",
+    "due": "Fällig seit {{date}}.",
+    "off": "Erinnerungen sind aus, der Termin bleibt gespeichert.",
+    "now": "Jetzt messen",
+    "manage": "Alle Erinnerungen",
+    "listTitle": "Geplante Wiederholungen",
+    "listEmpty": "Noch nichts geplant. Öffne einen Test im Verlauf und wähle den Abstand.",
+    "remove": "Entfernen",
+    "removeNamed": "Planung für {{test}} entfernen"
   }
 }
