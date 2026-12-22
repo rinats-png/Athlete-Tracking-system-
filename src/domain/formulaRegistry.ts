@@ -286,9 +286,9 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   {
     metricKey: 'race_station_change',
     source: 'provisional',
-    formula: 'Zeit einer Station gegen den eigenen Median; «langsamer»/«schneller» erst über der eigenen Streuung, mindestens 3 %',
+    formula: 'Zeit einer Station gegen den eigenen Median der früheren Simulationen; «langsamer»/«schneller» erst ab sechs vergleichbaren Simulationen und nur, wenn die beiden jüngsten über der eigenen Streuung und über 3 % abweichen',
     reference: null,
-    note: 'Die Untergrenze von 3 % ist eine Festlegung dieser App ohne Quelle. Sie greift nur, wenn die eigene Streuung kleiner ausfällt. Zu ersetzen durch einen veröffentlichten Messfehler je Station.',
+    note: 'Die Untergrenze von 3 %, die Mindestzahl von sechs und die Bestätigung durch zwei Simulationen sind Festlegungen dieser App ohne Quelle. Die 3 % greifen nur, wenn die eigene Streuung kleiner ausfällt. Zu ersetzen durch einen veröffentlichten Messfehler je Station.',
   },
   {
     metricKey: 'hrv_artifact_rule',

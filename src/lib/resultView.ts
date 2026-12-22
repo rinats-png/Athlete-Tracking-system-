@@ -83,7 +83,7 @@ export function formatReferenceValue(entry: { testSlug: string; metricKey: strin
   const unit = test?.fields.find((f) => f.key === entry.metricKey)?.unit ?? (test?.primaryMetric === entry.metricKey ? test.primaryUnit : METRIC_UNITS[entry.metricKey]) ?? ''
   const shown = ['s', 'kg', 'm', 'cm', 'km', 'W'].includes(unit)
     ? formatMeasurement(value, unit, locale)
-    : { value: formatNumber(value, locale, Math.abs(value) < 10 ? 2 : 1), unit }
+    : { value: formatNumber(value, locale, Math.abs(value) >= 10 || Math.abs(value * 10 - Math.round(value * 10)) < 1e-9 ? 1 : 2), unit }
   return `${shown.value}${shown.unit ? `\u00a0${shown.unit}` : ''}`
 }
 

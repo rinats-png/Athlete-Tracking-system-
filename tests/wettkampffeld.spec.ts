@@ -106,6 +106,9 @@ test.describe('Bestand', () => {
     expect(mit((e) => { delete e.herkunft })).toContain('eigene Auswertung')
     expect(mit((e) => { e.nutzung.art = 'cc_by' })).toContain('eigene Auswertung')
     expect(mit((e) => { e.n = null })).toContain('ohne Personenzahl')
+    for (const hinweis of [null, 'Männer eines Vereins.', 'Das Niveau hat KYDON zugeordnet.']) {
+      expect(mit((e) => { e.verfahren.protokollhinweis = hinweis }), String(hinweis)).toContain('der Hinweis nennt sie nicht')
+    }
     expect(mit((e) => { e.herkunft!.altersregel = 'jahrgang' })).toContain('Jahrgang')
     expect(mit((e) => { e.koerpergewichtKg = { ueber: 83, bis: 74 } })).toContain('verdreht')
   })

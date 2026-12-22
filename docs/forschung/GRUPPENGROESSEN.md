@@ -57,7 +57,7 @@ alle übrigen dienen aus fachlichen Gründen nur zur Orientierung oder nennen nu
 | Klimmzüge | 2 Orientierung | – | – | – | – | 2 | – | unverändert, über 11 000 Personen |
 | Lauf 1000 m | 3 Mittel | – | – | – | – | – | 3 | nicht die Grösse: mögliche Schreibfehler in den Zeiten, siehe unten |
 
-Zusammen 590 Gruppen vorher, 541 nachher (Stand vor den Bewegungsdaten; mit ihnen 547 Gruppen in 17 Tests, siehe EINBAU.md). Der Ringertest bleibt gesperrt (anderer Ablauf); nach der Grösse (50–119) wäre ohnehin keine Stufe erlaubt.
+Zusammen 590 Gruppen vorher, 541 nachher (Stand vor den Bewegungsdaten; mit ihnen 545 Gruppen in 17 Tests, siehe EINBAU.md). Der Ringertest bleibt gesperrt (anderer Ablauf); nach der Grösse (50–119) wäre ohnehin keine Stufe erlaubt.
 Schwimmen und HYROX: keine Nutzung. Die Schwimmwerte stehen auch nicht mehr im Auslieferungspaket.
 
 Gespeicherte Ergebnisse bleiben unverändert. Eine früher gezeigte Einordnung aus einer Gruppe, die heute keine belegte Grösse hat, wird nicht mehr wiederholt.
