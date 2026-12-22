@@ -870,8 +870,10 @@ function matches(
   if (entry.metricKey !== metricKey) return false
   if (entry.testSlug !== '*' && entry.testSlug !== testSlug) return false
   if (entry.sex !== 'all' && entry.sex !== sex) return false
-  const effectiveAge = age ?? 30
-  if (effectiveAge < entry.ageMin || effectiveAge > entry.ageMax) return false
+  // Ohne Alter nur Referenzen ohne Altersgrenze — nie ein Ersatzwert.
+  if (age == null) {
+    if (entry.ageMin > 0 || entry.ageMax < 120) return false
+  } else if (age < entry.ageMin || age > entry.ageMax) return false
   if (entry.disciplineIds && (disciplineId == null || !entry.disciplineIds.includes(disciplineId))) {
     return false
   }
@@ -909,7 +911,8 @@ export function compareToReferences(
         // Wert UNTER dem Mittel über dem Mittel im Sinne der Leistung.
         const raw = (value - entry.mean) / entry.sd
         sdFromMean = direction === 'lower_is_better' ? -raw : raw
-        percentile = Math.min(99.9, Math.max(0.1, normalCdf(sdFromMean) * 100))
+        // Modellperzentil (Normalverteilung angenommen): nie P0 oder P100.
+        percentile = Math.min(99, Math.max(1, normalCdf(sdFromMean) * 100))
       } else if (entry.method === 'percentiles' && entry.values) {
         percentile = interpolate(entry.values, value, entry.percentileAnchors)
       } else if (entry.method === 'bands' && entry.bands) {
@@ -929,17 +932,9 @@ export function compareToReferences(
 /**
  * Lineare Interpolation zwischen Stützstellen.
  *
- * AN DEN RÄNDERN GILT ZWEIERLEI, und der Unterschied ist wichtig:
- *
- * Die Standardreihe (10 … 99) umspannt die Verteilung. Ein Wert darunter
- * oder darüber wird geklemmt — «bei oder unter dem 10. Perzentil» ist eine
- * richtige Aussage, und die Ungenauigkeit ist an den Rändern eingesperrt.
- *
- * Eine Reihe mit EIGENEN Stützstellen kann bei P50 anfangen, wie die
- * ACSM-Tabellen. Dort hiesse Klemmen: wer unter dem Median liegt, bekäme den
- * Median gemeldet — ein unterdurchschnittlicher Wert würde als Mittelmass
- * ausgewiesen. Ausserhalb der belegten Reihe gibt es deshalb kein Perzentil,
- * sondern nichts; andere Referenzen beantworten die Frage dann weiter.
+ * Nur im belegten Bereich: unterhalb der ersten und oberhalb der letzten
+ * Stützstelle sagt die Quelle nichts, dort gibt es kein Perzentil. Klemmen
+ * hiesse, einen Randwert als gemessene Einordnung auszugeben.
  */
 function interpolate(values: number[], value: number, points?: number[]): number | null {
   const scale = points ?? (P_ANCHORS as readonly number[])
@@ -947,10 +942,7 @@ function interpolate(values: number[], value: number, points?: number[]): number
   const sorted = [...anchors].sort((a, b) => a.value - b.value)
   const lower = [...sorted].reverse().find((a) => a.value <= value)
   const upper = sorted.find((a) => a.value >= value)
-  if (!lower && !upper) return null
-
-  if (!lower) return points ? null : upper!.percentile
-  if (!upper) return points ? null : lower.percentile
+  if (!lower || !upper) return null
   if (upper.value === lower.value) return Math.max(lower.percentile, upper.percentile)
   const share = (value - lower.value) / (upper.value - lower.value)
   return lower.percentile + share * (upper.percentile - lower.percentile)

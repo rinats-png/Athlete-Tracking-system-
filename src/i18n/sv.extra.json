@@ -976,6 +976,7 @@
     "otherDevice": "annan enhet – inte jämförbar"
   },
   "result": {
+    "modelPercentile": "Modellskattning utifrån medelvärde och spridning",
     "eyebrow": "Utvärdering",
     "yourValue": "Ditt värde",
     "measuredOn": "mätt {{date}}",

@@ -66,8 +66,8 @@ export function OverviewScreen() {
   const reminders = reminderSettingsOf(profile)
 
   const axes = useMemo(
-    () => radarProfile(data.results, 'population', new Date(), profile.disciplineId),
-    [data.results, profile.disciplineId],
+    () => radarProfile(data.results, 'population', new Date(), profile.disciplineId, ratingContextOf(profile)),
+    [data.results, profile],
   )
   const strong = useMemo(() => strengths(axes, data.results), [axes, data.results])
   const weak = useMemo(() => limiters(axes, data.results), [axes, data.results])

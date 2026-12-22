@@ -976,6 +976,7 @@
     "otherDevice": "ander apparaat – niet vergelijkbaar"
   },
   "result": {
+    "modelPercentile": "Modelschatting op basis van gemiddelde en spreiding",
     "eyebrow": "Evaluatie",
     "yourValue": "Jouw waarde",
     "measuredOn": "gemeten op {{date}}",

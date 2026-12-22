@@ -1,5 +1,7 @@
 import { getTest } from '@/data/testCatalog'
-import { resultPercentile } from '@/domain/analytics'
+import { lookupCandidate } from '@/domain/benchmark'
+import { isModelPercentile, ratingContextOf } from '@/domain/referenceSelection'
+import { REFERENCE_VERSION } from '@/data/referenceModel'
 import { assessQuality } from '@/domain/dataQuality'
 import type { AppLocale } from '@/types/domain'
 import type { AthleteData } from '@/lib/store/localStore'
@@ -27,6 +29,10 @@ const COLUMNS = [
   'primary_unit',
   'direction',
   'percentile',
+  'percentile_kind',
+  'reference_group',
+  'reference_rule_id',
+  'reference_version',
   'quality',
   'body_weight_kg',
   'age_years',
@@ -66,6 +72,7 @@ export function resultsToCsv(data: AthleteData, locale: AppLocale): string {
     .map((result) => {
       const test = getTest(result.testSlug)
       const quality = assessQuality(result)
+      const reference = lookupCandidate(result, ratingContextOf(data.profile))
       return [
         result.id,
         result.assessmentId ?? '',
@@ -78,7 +85,11 @@ export function resultsToCsv(data: AthleteData, locale: AppLocale): string {
         result.score ?? '',
         test?.primaryUnit ?? '',
         test?.direction ?? '',
-        resultPercentile(result) ?? '',
+        reference?.comparison.percentile ?? '',
+        reference ? (isModelPercentile(reference.comparison) ? 'model' : 'published') : '',
+        pick(reference?.comparison.entry.cohortLabel, locale) ?? '',
+        reference?.ruleId ?? '',
+        reference ? REFERENCE_VERSION : '',
         quality.status,
         result.bodyWeightKg ?? '',
         result.ageYears ?? '',

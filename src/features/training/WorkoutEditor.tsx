@@ -55,7 +55,7 @@ export function WorkoutEditor({
     update({ exercises: workout.exercises.map((ex) => (ex.id === id ? fn(ex) : ex)) })
 
   const addExercise = (exerciseKey: string, name = '') => {
-    const first: StoredWorkoutSet = { id: newId(), weightKg: 0, reps: 8, rir: null }
+    const first: StoredWorkoutSet = { id: newId(), weightKg: null, reps: 8, rir: null }
     update({
       exercises: [...workout.exercises, { id: newId(), exerciseKey, customName: name, sets: [first] }],
     })
@@ -66,7 +66,7 @@ export function WorkoutEditor({
   const addSet = (ex: StoredWorkoutExercise, copyLast: boolean) => {
     const last = ex.sets[ex.sets.length - 1]
     // Die Kopie übernimmt die Zahlen, nicht die Bewegungsdaten: die gehören zum gemessenen Satz.
-    const next: StoredWorkoutSet = copyLast && last ? { ...withoutMotion(last), id: newId() } : { id: newId(), weightKg: 0, reps: 8, rir: null }
+    const next: StoredWorkoutSet = copyLast && last ? { ...withoutMotion(last), id: newId() } : { id: newId(), weightKg: null, reps: 8, rir: null }
     updateExercise(ex.id, (e) => ({ ...e, sets: [...e.sets, next] }))
   }
   const patchSet = (exId: string, setId: string, p: Partial<StoredWorkoutSet>) =>
@@ -74,7 +74,7 @@ export function WorkoutEditor({
   const removeSet = (exId: string, setId: string) =>
     updateExercise(exId, (e) => ({ ...e, sets: e.sets.filter((s) => s.id !== setId) }))
 
-  const canSave = workout.exercises.some((e) => e.sets.some((s) => s.weightKg > 0 || (s.reps ?? 0) > 0 || (s.durationS ?? 0) > 0 || (s.distanceM ?? 0) > 0))
+  const canSave = workout.exercises.some((e) => e.sets.some((s) => (s.weightKg != null && s.weightKg > 0) || (s.reps ?? 0) > 0 || (s.durationS ?? 0) > 0 || (s.distanceM ?? 0) > 0))
   // Wiederholungen, Zeit oder Strecke: genau eins trägt den Satz.
   const modeOf = (set: StoredWorkoutSet): SetMode => (set.reps != null ? 'reps' : set.durationS != null ? 'time' : 'distance')
   const switchMode = (exId: string, set: StoredWorkoutSet, mode: SetMode) =>
@@ -160,8 +160,8 @@ export function WorkoutEditor({
                       <span className="label-tag">kg</span>
                       <DecimalInput
                         aria-label={`${t('training.editor.set')} ${i + 1}: ${t('training.editor.weight')}`}
-                        value={set.weightKg || null}
-                        onValue={(x) => patchSet(ex.id, set.id, { weightKg: Math.min(1000, Math.max(0, x ?? 0)) })}
+                        value={set.weightKg}
+                        onValue={(x) => patchSet(ex.id, set.id, { weightKg: x == null ? null : Math.min(1000, Math.max(0, x)) })}
                         className="readout mt-1 min-h-11 w-full border border-line bg-surface px-2 text-[16px]"
                       />
                     </label>
@@ -189,7 +189,7 @@ export function WorkoutEditor({
                         <button
                           type="button"
                           aria-label={`${t('training.editor.set')} ${i + 1}: ${t('training.editor.moreReps')}`}
-                          onClick={() => patchSet(ex.id, set.id, { reps: Math.min(100, (set.reps ?? 0) + 1) })}
+                          onClick={() => patchSet(ex.id, set.id, { reps: Math.min(300, (set.reps ?? 0) + 1) })}
                           className="min-h-11 w-10 text-ink-secondary hover:bg-accent-quiet"
                         >
                           <Plus size={14} aria-hidden className="mx-auto" />
@@ -221,7 +221,7 @@ export function WorkoutEditor({
                     />
                     <div className="flex items-end justify-between gap-2 sm:flex-col sm:items-end">
                       <p className="readout text-[12px] text-ink-secondary" data-testid="set-e1rm">
-                        {set.weightKg > 0 && set.reps != null ? (
+                        {set.weightKg != null && set.weightKg > 0 && set.reps != null ? (
                           <>
                             e1RM {formatNumber(est, locale, 1)} kg
                             {!e1rmReliable(set) && <span className="ml-1 text-ink-muted">{t('training.editor.e1rmUnsure')}</span>}

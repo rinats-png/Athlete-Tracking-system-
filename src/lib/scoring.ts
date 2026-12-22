@@ -1,8 +1,9 @@
 import { getTest, TEST_CATALOG } from '@/data/testCatalog'
-import { compareToReferences } from '@/data/references'
+import { directionOf } from '@/data/metricDirection'
+import { selectForResult, type RatingContext } from '@/domain/referenceSelection'
 import { GENERAL_AXIS_IDS, axisById } from '@/data/profileAxes'
 import { disciplineById } from '@/data/sportProfiles'
-import type { PerformanceDimension, RadarAxis, ScoreMode, Sex } from '@/types/domain'
+import type { PerformanceDimension, RadarAxis, ScoreMode } from '@/types/domain'
 import type { StoredResult } from '@/lib/store/localStore'
 
 /**
@@ -44,8 +45,7 @@ interface Measurement {
   value: number
   performedAt: string
   direction: 'higher_is_better' | 'lower_is_better'
-  sex: Sex | null
-  ageYears: number | null
+  result: StoredResult
 }
 
 /**
@@ -70,8 +70,7 @@ function toMeasurements(results: StoredResult[], axisIds: string[]): Measurement
     const common = {
       testSlug: test.slug,
       performedAt: result.performedAt,
-      sex: result.sex ?? null,
-      ageYears: result.ageYears ?? null,
+      result,
     }
 
     for (const [dimension, metricKey] of Object.entries(test.dimensionMetrics)) {
@@ -83,7 +82,7 @@ function toMeasurements(results: StoredResult[], axisIds: string[]): Measurement
         dimension: dimension as PerformanceDimension,
         metricKey: metricKey as string,
         value,
-        direction: test.direction,
+        direction: directionOf(test.slug, metricKey as string),
       })
     }
 
@@ -109,7 +108,14 @@ export function radarProfile(
   mode: ScoreMode,
   asOf: Date = new Date(),
   disciplineId: string | null = null,
+  /** `ratingContextOf(profile)`; ohne ihn zählt nur, was am Ergebnis steht. */
+  context: RatingContext = { sex: null, birthDate: null, disciplineIds: [] },
 ): RadarAxis[] {
+  // Die gewählte Disziplin zuerst, dann die übrigen Sportarten der Person.
+  const subjectContext: RatingContext = {
+    ...context,
+    disciplineIds: [...new Set([...(disciplineId ? [disciplineId] : []), ...context.disciplineIds])],
+  }
   const axisIds = axisIdsFor(disciplineId)
   const cutoff = new Date(asOf)
   cutoff.setMonth(cutoff.getMonth() - RADAR_WINDOW_MONTHS)
@@ -144,7 +150,9 @@ export function radarProfile(
     if (new Date(m.performedAt) < cutoff) continue
     const key = `${m.testSlug}|${m.axisId}`
     const current = latest.get(key)
-    if (!current || new Date(m.performedAt) > new Date(current.performedAt)) latest.set(key, m)
+    // Bei gleichem Zeitpunkt entscheidet die Kennung, nicht die Reihenfolge im Bestand.
+    const age = current ? new Date(m.performedAt).getTime() - new Date(current.performedAt).getTime() : 1
+    if (!current || age > 0 || (age === 0 && m.result.id > current.result.id)) latest.set(key, m)
   }
 
   const byAxis = new Map<string, { scores: number[]; latest: string; measured: number }>()
@@ -157,16 +165,7 @@ export function radarProfile(
       // Rückfall auf eine unvalidierte Startbelegung; damit trug jede Achse
       // eine Zahl, auch wo es keine Referenz gab. Eine Achse ohne Referenz
       // bleibt jetzt leer, und die Oberfläche sagt warum.
-      const comparisons = compareToReferences(
-        m.testSlug,
-        m.metricKey,
-        m.value,
-        m.direction,
-        m.sex,
-        m.ageYears,
-        disciplineId,
-      ).filter((c) => c.percentile != null)
-      score = comparisons[0]?.percentile ?? null
+      score = selectForResult(m.result, subjectContext, [m.metricKey]).percentile?.comparison.percentile ?? null
     } else {
       // Erst ab der zweiten Messung gibt es einen Bezug. Die erste wäre ihr
       // eigener Massstab und stünde immer bei 100 % — ein volles Profil beim

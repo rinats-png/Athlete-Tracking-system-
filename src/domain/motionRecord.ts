@@ -440,7 +440,7 @@ export function motionHistory(workouts: StoredWorkout[]): MotionPoint[] {
       for (const s of ex.sets) {
         if (!s.motion || seen.has(s.motion.id)) continue
         seen.add(s.motion.id)
-        out.push({ motion: s.motion, workoutId: w.id, day: w.day, exerciseKey: ex.exerciseKey, name: ex.customName, weightKg: s.weightKg > 0 ? s.weightKg : null, reps: s.reps, kind: s.kind })
+        out.push({ motion: s.motion, workoutId: w.id, day: w.day, exerciseKey: ex.exerciseKey, name: ex.customName, weightKg: s.weightKg != null && s.weightKg > 0 ? s.weightKg : null, reps: s.reps, kind: s.kind })
       }
     }
   }

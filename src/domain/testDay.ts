@@ -21,7 +21,7 @@ import type { StoredAthlete, StoredResult, StoredTestDay } from '@/lib/store/loc
  * Teilnehmende je Testtag. Muss zu `testDaySchema.athleteIds` in
  * `lib/store/schema.ts` passen — mehr verwirft das Laden.
  */
-export const MAX_PARTICIPANTS = 60
+export const MAX_PARTICIPANTS = 250
 
 /** Grösser wird eine Gruppe an einer Station nicht sinnvoll. */
 export const MAX_GROUP_SIZE = 6

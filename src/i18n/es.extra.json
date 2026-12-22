@@ -976,6 +976,7 @@
     "otherDevice": "otro dispositivo: no comparable"
   },
   "result": {
+    "modelPercentile": "Estimación por modelo a partir de media y desviación estándar",
     "eyebrow": "Valoración",
     "yourValue": "Tu valor",
     "measuredOn": "medido el {{date}}",

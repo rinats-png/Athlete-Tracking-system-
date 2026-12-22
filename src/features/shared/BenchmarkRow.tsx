@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { RatingWord } from './RatingScale'
 import { useLocale } from './useLocale'
 import { ratingFromBand, ratingFromPercentile } from '@/domain/rating'
+import { isModelPercentile } from '@/domain/referenceSelection'
 import { formatNumber, formatSigned } from '@/lib/format'
 import type { ReferenceComparison } from '@/data/references'
 import type { AppLocale } from '@/i18n/locales'
@@ -39,6 +40,7 @@ export function BenchmarkRow({ comparison }: { comparison: ReferenceComparison }
         <span className="block text-[13px]">{pick(entry.cohortLabel, locale)}</span>
         <span className="block text-[11px] text-ink-muted">
           {t('result.quality', { quality: entry.quality })} · {entry.source.study}
+          {isModelPercentile(comparison) && ` · ${t('result.modelPercentile')}`}
         </span>
       </span>
       <span className="flex items-center gap-3">

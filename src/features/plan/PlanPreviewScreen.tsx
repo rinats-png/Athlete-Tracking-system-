@@ -7,6 +7,7 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { radarProfile } from '@/lib/scoring'
+import { ratingContextOf } from '@/domain/referenceSelection'
 import { requirementGap } from '@/domain/requirementGap'
 import { blockText } from '@/features/plan/planText'
 import { DayChips } from '@/features/plan/DayChips'
@@ -48,7 +49,7 @@ export function PlanPreviewScreen() {
   const [available, setAvailable] = useState<number[]>([1, 2, 3, 4, 6])
   const [hard, setHard] = useState<number[]>([])
 
-  const axes = useMemo(() => radarProfile(data.results, 'population', new Date(), profile.disciplineId), [data.results, profile.disciplineId])
+  const axes = useMemo(() => radarProfile(data.results, 'population', new Date(), profile.disciplineId, ratingContextOf(profile)), [data.results, profile])
   const gap = useMemo(() => requirementGap(axes, profile.disciplineId), [axes, profile.disciplineId])
   const plan = useMemo(
     () =>

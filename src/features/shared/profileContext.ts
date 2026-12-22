@@ -1,17 +1,8 @@
 import type { AthleteData } from '@/lib/store/localStore'
-import type { RatingContext } from '@/domain/rating'
+import { ratingContextOf } from '@/domain/rating'
 import type { ReminderSettings } from '@/domain/reminders'
 
-/** Alles, was eine Einordnung über die Person wissen muss — Hauptsportart zuerst. */
-export function ratingContextOf(profile: AthleteData['profile']): RatingContext {
-  return {
-    sex: profile.sex,
-    birthDate: profile.birthDate,
-    disciplineIds: [profile.disciplineId, ...profile.additionalDisciplineIds].filter(
-      (id): id is string => id != null,
-    ),
-  }
-}
+export { ratingContextOf }
 
 export function reminderSettingsOf(profile: AthleteData['profile']): ReminderSettings {
   return {

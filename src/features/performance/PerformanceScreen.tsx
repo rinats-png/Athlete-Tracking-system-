@@ -16,6 +16,7 @@ import { getTest } from '@/data/testCatalog'
 import { disciplineById } from '@/data/sportProfiles'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
+import { ratingContextOf } from '@/domain/referenceSelection'
 
 /**
  * Performance — das Leistungsprofil des Athleten (Produktdoktrin §8–§10, §14).
@@ -31,7 +32,7 @@ export function PerformanceScreen() {
   const { data, workouts } = useAppData()
   const { profile, results } = data
   const today = useMemo(() => athleteToday({ profile, results, workouts }), [profile, results, workouts])
-  const axes = useMemo(() => radarProfile(results.filter((r) => r.score != null), 'population', new Date(), profile.disciplineId), [results, profile.disciplineId])
+  const axes = useMemo(() => radarProfile(results.filter((r) => r.score != null), 'population', new Date(), profile.disciplineId, ratingContextOf(profile)), [results, profile])
   const discipline = disciplineById(profile.disciplineId)
   const covered = today.dimensions.filter((d) => d.status === 'referenced').length
   const oldest = today.dimensions.reduce<number | null>((acc, d) => (d.ageDays != null && (acc == null || d.ageDays > acc) ? d.ageDays : acc), null)

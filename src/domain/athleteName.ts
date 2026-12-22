@@ -9,16 +9,15 @@ import type { StoredAthlete } from '@/lib/store/localStore'
  */
 
 /**
- * Das Eigenprofil des Geräts: der erste, namenlose Athlet eines Bestands
- * (`emptyAthlete`). Vom Trainer angelegte Personen tragen immer eine neue ID.
+ * Das Eigenprofil des Geräts (`isSelf`): der erste Athlet eines Bestands.
  * Wer diesem Profil selbst einen Namen gibt, führt es als Athleten.
  */
-export function isOwnProfile(a: Pick<StoredAthlete, 'id' | 'name'>): boolean {
-  return a.id === 'athlete-1' && !a.name.trim()
+export function isOwnProfile(a: Pick<StoredAthlete, 'isSelf' | 'name'>): boolean {
+  return a.isSelf && !a.name.trim()
 }
 
 /** Die betreuten Personen: ohne Archivierte und ohne das Eigenprofil. Grundlage aller Teamzahlen. */
-export function teamRoster<T extends Pick<StoredAthlete, 'id' | 'name' | 'archived'>>(athletes: T[]): T[] {
+export function teamRoster<T extends Pick<StoredAthlete, 'isSelf' | 'name' | 'archived'>>(athletes: T[]): T[] {
   return athletes.filter((a) => !a.archived && !isOwnProfile(a))
 }
 

@@ -28,6 +28,7 @@ import { cn } from '@/lib/utils'
 import { DETECTION_FACTOR, typicalErrorPercent } from '@/domain/change'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
+import { ratingContextOf } from '@/domain/referenceSelection'
 
 /**
  * Auswertung über die Zeit.
@@ -48,9 +49,9 @@ export function AnalysisDeepDive() {
   const { data } = useAppData()
 
   const confidence = useMemo(() => confidenceScore(data.results), [data.results])
-  const axes = useMemo(() => radarProfile(data.results, 'population', new Date(), data.profile.disciplineId), [
+  const axes = useMemo(() => radarProfile(data.results, 'population', new Date(), data.profile.disciplineId, ratingContextOf(data.profile)), [
     data.results,
-    data.profile.disciplineId,
+    data.profile,
   ])
   const balance = useMemo(() => performanceBalance(axes), [axes])
   const coverage = useMemo(() => coverageByDimension(data.results), [data.results])

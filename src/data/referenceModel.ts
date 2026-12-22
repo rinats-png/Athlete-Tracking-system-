@@ -96,5 +96,11 @@ export interface ReferenceEntry {
   protocolNote?: { de: string; en: string }
 }
 
+/**
+ * Stand des Referenzbestands. Bei jeder Änderung an Werten, Grenzen oder
+ * Auswahlregeln hochsetzen — er steht neben der Regelkennung am Ergebnis.
+ */
+export const REFERENCE_VERSION = '2026-12-22'
+
 /** Die Standardreihe, wenn ein Eintrag keine eigene nennt. */
 export const P_ANCHORS = [10, 25, 50, 75, 90, 99] as const

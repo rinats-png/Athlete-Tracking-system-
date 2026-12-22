@@ -976,6 +976,7 @@
     "otherDevice": "anden enhed – ikke sammenlignelig"
   },
   "result": {
+    "modelPercentile": "Modelskøn ud fra middelværdi og spredning",
     "eyebrow": "Evaluering",
     "yourValue": "Din værdi",
     "measuredOn": "målt den {{date}}",

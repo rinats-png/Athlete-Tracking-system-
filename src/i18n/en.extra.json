@@ -976,6 +976,7 @@
     "otherDevice": "different device – not comparable"
   },
   "result": {
+    "modelPercentile": "Model estimate from mean and standard deviation",
     "eyebrow": "Evaluation",
     "yourValue": "Your value",
     "measuredOn": "measured on {{date}}",

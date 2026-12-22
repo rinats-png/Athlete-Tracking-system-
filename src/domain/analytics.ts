@@ -1,5 +1,6 @@
 import { getTest } from '@/data/testCatalog'
 import { lookupPercentile } from '@/domain/benchmark'
+import type { RatingContext } from '@/domain/referenceSelection'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import { assessQuality } from '@/domain/dataQuality'
 import { coveredDimensions } from '@/domain/assessment'
@@ -432,6 +433,6 @@ export function performanceBalance(
  * die frühere Fassung hier stur unter der primären Kennzahl suchte und beim
  * Cooper-Test deshalb nie etwas fand.
  */
-export function resultPercentile(result: StoredResult): number | null {
-  return lookupPercentile(result)
+export function resultPercentile(result: StoredResult, context?: RatingContext): number | null {
+  return lookupPercentile(result, context)
 }

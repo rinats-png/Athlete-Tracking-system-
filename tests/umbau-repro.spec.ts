@@ -79,6 +79,7 @@ function teamStore() {
   self.profile.onboardingCompletedAt = '2026-01-01T00:00:00.000Z'
   const kim = structuredClone(self)
   kim.id = 'athlete-2'
+  kim.isSelf = false
   kim.profile.firstName = 'Kim'
   store.athletes.push(kim)
   return store
