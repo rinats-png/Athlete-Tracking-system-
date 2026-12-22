@@ -7,14 +7,16 @@ const M_PER_MILE = 1609.344
 export type UnitSystem = 'metric' | 'imperial'
 
 /** mm:ss bzw. h:mm:ss — für Testzeiten und Pace. */
-export function formatDuration(totalSeconds: number, withTenths = false): string {
-  if (!Number.isFinite(totalSeconds) || totalSeconds < 0) return '—'
+export function formatDuration(seconds_: number, withTenths = false): string {
+  if (!Number.isFinite(seconds_) || seconds_ < 0) return '—'
+  // Zuerst runden, dann zerlegen: sonst stünde für 119,7 s «1:60».
+  const totalSeconds = withTenths ? Math.round(seconds_ * 10) / 10 : Math.round(seconds_)
   const hours = Math.floor(totalSeconds / 3600)
   const minutes = Math.floor((totalSeconds % 3600) / 60)
   const seconds = totalSeconds % 60
   const secondsText = withTenths
     ? seconds.toFixed(1).padStart(4, '0')
-    : String(Math.round(seconds)).padStart(2, '0')
+    : String(seconds).padStart(2, '0')
 
   return hours > 0
     ? `${hours}:${String(minutes).padStart(2, '0')}:${secondsText}`
@@ -150,7 +152,13 @@ export function formatMeasurement(
 ): { value: string; unit: string } {
   switch (unit) {
     case 's':
-      return { value: formatDuration(value, value < 60), unit: '' }
+      // Kurze Zeiten sind Sekunden im Format der Sprache, mit Hundertsteln,
+      // wo welche gemessen sind: beim Sprint entscheiden sie («1,95 s»).
+      if (value >= 0 && value < 60) {
+        const rounded = Math.round(value * 100) / 100
+        return { value: formatNumber(rounded, locale, Number.isInteger(Math.round(rounded * 100) / 10) ? 1 : 2), unit: 's' }
+      }
+      return { value: formatDuration(value), unit: '' }
     case 'kg':
       return units === 'imperial'
         ? { value: formatNumber(value / KG_PER_LB, locale, 1), unit: 'lb' }

@@ -425,6 +425,8 @@ function ComparisonBlock({
    * bei einem blossen Median nicht. Eine erfundene Marke wäre hier
    * besonders schädlich, weil eine Achse Genauigkeit suggeriert.
    */
+  // Streut die Gruppe um weniger als 1, trägt erst die zweite Stelle den Unterschied (Sprintzeiten).
+  const digits = entry.sd != null && entry.sd < 1 ? 2 : 1
   const marks: SpectrumMark[] = []
   if (entry.method === 'mean_sd' && entry.mean != null && entry.sd != null) {
     const sign = direction === 'lower_is_better' ? -1 : 1
@@ -441,9 +443,9 @@ function ComparisonBlock({
   if (entry.method === 'mean_sd' && entry.mean != null && entry.sd != null) {
     const direction = getTest(entry.testSlug)?.direction ?? 'higher_is_better'
     const sign = direction === 'lower_is_better' ? -1 : 1
-    rows.push({ label: t('result.groupMean', { group: '' }).trim(), value: `${formatNumber(entry.mean, locale, 1)} ${t('result.groupSd', { sd: formatNumber(entry.sd, locale, 1) })}` })
-    rows.push({ label: t('result.elite'), value: formatNumber(entry.mean + sign * 2 * entry.sd, locale, 1) })
-    rows.push({ label: t('result.cutoff'), value: formatNumber(entry.mean - sign * entry.sd, locale, 1) })
+    rows.push({ label: t('result.groupMean', { group: '' }).trim(), value: `${formatNumber(entry.mean, locale, digits)} ${t('result.groupSd', { sd: formatNumber(entry.sd, locale, digits) })}` })
+    rows.push({ label: t('result.elite'), value: formatNumber(entry.mean + sign * 2 * entry.sd, locale, digits) })
+    rows.push({ label: t('result.cutoff'), value: formatNumber(entry.mean - sign * entry.sd, locale, digits) })
   }
   if (entry.method === 'bands' && entry.bands) {
     rows.push({ label: t('result.band'), value: entry.bands.map((b) => `${pick(b.label, locale)}${b.upTo != null ? ` ≤ ${formatNumber(b.upTo, locale, 2)}` : ''}`).join(' · ') })
@@ -467,7 +469,7 @@ function ComparisonBlock({
         <p className="text-[12px] text-ink-muted">{t('result.modelPercentile')}</p>
       )}
       {marks.length >= 2 && (
-        <ReferenceSpectrum marks={marks} direction={direction} className="mt-3" ripple />
+        <ReferenceSpectrum marks={marks} direction={direction} digits={digits} className="mt-3" ripple />
       )}
       <details className="mt-2" data-testid="result-sources">
       <summary className="flex min-h-11 cursor-pointer items-center gap-2 text-[13px] text-ink-secondary">
@@ -592,8 +594,6 @@ function ChangeBlock({ result, change, missing }: { result: StoredResult; change
   const difference = previous?.score != null && result.score != null ? result.score - previous.score : null
   const amount = () => {
     const size = Math.abs(difference!)
-    // Sekunden als Sekunden: «0:14.0» läse sich wie eine Endzeit.
-    if (unit === 's' && size < 60) return `${formatNumber(size, locale, 1)} s`
     const shown = formatMeasurement(size, unit, locale)
     return `${shown.value}${shown.unit ? `\u00a0${shown.unit}` : ''}`
   }
