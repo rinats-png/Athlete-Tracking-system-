@@ -10,7 +10,7 @@
 --   20261222100000_sync_revisions.sql
 --   20261222110000_new_user_identity.sql
 --   20261222120000_account_both.sql
---   20261222130000_personal_profile.sql
+--   20261222140000_personal_profile.sql
 --
 -- EINMAL ausführen. Alles läuft in EINER Transaktion: schlägt ein Schritt
 -- fehl, wird nichts übernommen — dann die Fehlermeldung weitergeben, nicht
@@ -549,7 +549,7 @@ $$;
 
 revoke execute on function public.pool_measured_count(uuid, timestamptz) from public, anon, authenticated;
 
--- ########## 20261222130000_personal_profile.sql ##########
+-- ########## 20261222140000_personal_profile.sql ##########
 
 -- =============================================================================
 -- Eigenes Profil getrennt vom Teambestand (22.12.2026)

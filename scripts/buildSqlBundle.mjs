@@ -20,7 +20,7 @@ export const OPEN_MIGRATIONS = [
   '20261222100000_sync_revisions.sql',
   '20261222110000_new_user_identity.sql',
   '20261222120000_account_both.sql',
-  '20261222130000_personal_profile.sql',
+  '20261222140000_personal_profile.sql',
 ]
 
 export function buildBundle(read = (f) => readFileSync(`supabase/migrations/${f}`, 'utf8')) {

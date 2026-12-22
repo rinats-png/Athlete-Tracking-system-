@@ -1,7 +1,7 @@
 # Offen: Rolle «Beides» (AP-11)
 
 Stand: 22.12.2026, abends. Beide Migrationen (`20261222120000_account_both.sql`,
-`20261222130000_personal_profile.sql`) sind am lokalen Supabase-Stack mehrfach
+`20261222140000_personal_profile.sql`) sind am lokalen Supabase-Stack mehrfach
 eingespielt; produktiv ist nichts eingespielt. **Nicht abgenommen.**
 
 ## Trennung vom Teambestand: Stand
