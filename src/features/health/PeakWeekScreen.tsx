@@ -34,6 +34,12 @@ import { localDay } from '@/domain/diary'
  * kein Zusammenhang lesen, und die App behauptet auch keinen.
  */
 export function PeakWeekScreen() {
+  // Geöffnetes und Getipptes gehört der Person: beim Wechsel beginnt der Bildschirm neu.
+  const { activeAthleteId } = useAppData()
+  return <PeakWeeks key={activeAthleteId} />
+}
+
+function PeakWeeks() {
   const { t } = useTranslation()
   const locale = useLocale()
   const { data, peakWeeks, savePeakWeek, deletePeakWeek } = useAppData()
