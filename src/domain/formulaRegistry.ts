@@ -195,7 +195,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   {
     metricKey: 'intra_carbs_g_per_h',
     source: 'published',
-    formula: 'Kohlenhydrate in der Einheit / Stunden; Spanne 30–60 g/h für 75–150 min, 60–90 g/h darüber',
+    formula: 'Kohlenhydrate in der Einheit / Stunden; Spanne 30–60 g/h für 75–150 min, darüber bis etwa 90 g/h',
     reference: 'Thomas et al. (2016); Jeukendrup (2014)',
     note: 'Unter 45 min ist keine Zufuhr nötig, 45–75 min kleine Mengen oder Mundspülung. 90 g/h setzen Glukose-Fruktose-Gemische und Gewöhnung voraus.',
   },
