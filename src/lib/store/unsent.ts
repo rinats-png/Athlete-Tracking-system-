@@ -29,24 +29,28 @@ export interface UnsentCopy {
   kind?: 'store' | 'entered' | 'gone'
 }
 
-const KEY = `${STORAGE_PREFIX}unsent.v1`
+export const UNSENT_KEY = `${STORAGE_PREFIX}unsent.v1`
 const EVENT = 'kydon:unsent'
-const slot = (at: string) => `unsent:${at}`
+export const unsentSlot = (at: string) => `unsent:${at}`
 
-/** Vorgabe: wer angemeldet ist — auch, wenn der Bestand einem anderen Konto gehört. */
-export function readUnsent(user: string | null = storedUser()?.id ?? readSyncOwner()): UnsentCopy[] {
+/** Alle Sicherungen auf dem Gerät, gleich für wen. */
+export function copiesHere(): UnsentCopy[] {
   try {
-    const list = JSON.parse(localStorage.getItem(KEY) ?? '[]') as UnsentCopy[]
-    return Array.isArray(list) ? list.filter((c) => user != null && c.user === user) : []
+    const list = JSON.parse(localStorage.getItem(UNSENT_KEY) ?? '[]') as UnsentCopy[]
+    return Array.isArray(list) ? list : []
   } catch {
     return []
   }
 }
 
+/** Vorgabe: wer angemeldet ist — auch, wenn der Bestand einem anderen Konto gehört. */
+export function readUnsent(user: string | null = storedUser()?.id ?? readSyncOwner()): UnsentCopy[] {
+  return user == null ? [] : copiesHere().filter((c) => c.user === user)
+}
+
 function writeList(change: (list: UnsentCopy[]) => UnsentCopy[]): boolean {
   try {
-    const list = JSON.parse(localStorage.getItem(KEY) ?? '[]') as UnsentCopy[]
-    localStorage.setItem(KEY, JSON.stringify(change(Array.isArray(list) ? list : [])))
+    localStorage.setItem(UNSENT_KEY, JSON.stringify(change(copiesHere())))
     window.dispatchEvent(new Event(EVENT))
     return true
   } catch {
@@ -56,19 +60,19 @@ function writeList(change: (list: UnsentCopy[]) => UnsentCopy[]): boolean {
 
 /** Erst der Inhalt, dann der Eintrag. `false`: nicht gesichert — dann darf der Bestand nicht geräumt werden. */
 export async function keepUnsent(copy: UnsentCopy, data: StoredData): Promise<boolean> {
-  return (await writeSnapshot(slot(copy.at), data)) && writeList((list) => [...list.filter((c) => c.at !== copy.at), copy])
+  return (await writeSnapshot(unsentSlot(copy.at), data)) && writeList((list) => [...list.filter((c) => c.at !== copy.at), copy])
 }
 
-export const unsentData = (at: string): Promise<StoredData | null> => readSnapshot<StoredData>(slot(at))
+export const unsentData = (at: string): Promise<StoredData | null> => readSnapshot<StoredData>(unsentSlot(at))
 
 export async function dropUnsent(at: string): Promise<void> {
-  await dropSnapshot(slot(at))
+  await dropSnapshot(unsentSlot(at))
   writeList((list) => list.filter((c) => c.at !== at))
 }
 
-/** Mit «alles löschen» geht der Inhalt (`clearBackup`) — dann auch die Einträge dazu. */
-export function forgetUnsent(): void {
-  writeList(() => [])
+/** Mit «alles löschen» geht der Inhalt (`clearBackup`) — dann auch die Einträge dazu, ausser den genannten. */
+export function forgetUnsent(keep: (copy: UnsentCopy) => boolean = () => false): void {
+  writeList((list) => list.filter(keep))
 }
 
 export function onUnsentChange(listener: () => void): () => void {

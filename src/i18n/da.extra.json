@@ -4765,7 +4765,9 @@
       "kept": "Ikke gemt i disse data. Din indtastning ligger som en gemt kopi på denne enhed. Du finder den i profilen under synkronisering.",
       "lost": "Ikke gemt, heller ikke som kopi. Lad siden være åben, og skriv værdien ned.",
       "blocked": "Intet ændret: Disse data hører til en anden konto.",
-      "failed": "De nuværende data kunne ikke sikres. Intet er ændret. Frigør plads på enheden, og prøv igen."
+      "failed": "De nuværende data kunne ikke sikres. Intet er ændret. Frigør plads på enheden, og prøv igen.",
+      "accountStays": "På enheden ligger der også data fra en anden konto. De bliver her uændret.",
+      "wipeTakes": "På enheden ligger der også data fra en anden konto. De slettes også, selv det, der endnu ikke er synkroniseret."
     },
     "gone": {
       "shown": "»{{name}}« er ikke længere i dine data, for eksempel fordi personen er slettet på en anden enhed. Det, du indtaster her, havner ikke hos en anden. Det bliver på enheden som en gemt kopi.",

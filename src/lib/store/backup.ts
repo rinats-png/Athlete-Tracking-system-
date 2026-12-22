@@ -301,20 +301,19 @@ export async function readBackup(): Promise<BackupRecord | null> {
   return migrateLegacyBackup()
 }
 
-export async function clearBackup(): Promise<void> {
+/** `keep`: welche Ablagen bleiben; ohne Angabe geht alles. */
+export async function clearBackup(keep: (key: string) => boolean = () => false): Promise<void> {
   // Ein noch ausstehender Stand darf das Löschen nicht überleben.
   dropPendingBackup()
   clearBackupNewer()
-  const db = await openDb()
-  if (!db) return
-  try {
-    const tx = db.transaction(STORE, 'readwrite')
-    // Alles, auch die Sicherungen vor einer Wiederherstellung.
-    tx.objectStore(STORE).clear()
-    tx.oncomplete = () => db.close()
-  } catch {
-    db.close()
-  }
+  // Alles, auch die Sicherungen vor einer Wiederherstellung.
+  await points('readwrite', (store, done) => {
+    const keys = store.getAllKeys()
+    keys.onsuccess = () => {
+      for (const key of keys.result) if (!keep(String(key))) store.delete(key)
+      done(true)
+    }
+  }, false)
   // Ein Gerät zu leeren heisst auch: nichts unter dem alten Namen zurücklassen.
   await deleteDatabase(LEGACY_DB_NAME)
 }
@@ -502,7 +501,8 @@ export async function getHealthKey(userId: string): Promise<HealthKeys | null> {
   }
 }
 
-export async function clearHealthKeys(): Promise<void> {
+/** Alle, oder nur den eines Kontos. */
+export async function clearHealthKeys(userId?: string): Promise<void> {
   const db = await openDb()
   if (!db) return
   try {
@@ -511,7 +511,8 @@ export async function clearHealthKeys(): Promise<void> {
       tx.oncomplete = () => resolve()
       tx.onerror = () => resolve()
       tx.onabort = () => resolve()
-      tx.objectStore(KEY_STORE).clear()
+      if (userId) tx.objectStore(KEY_STORE).delete(userId)
+      else tx.objectStore(KEY_STORE).clear()
     })
   } catch {
     /* Ohne IndexedDB gibt es nichts zu raeumen. */

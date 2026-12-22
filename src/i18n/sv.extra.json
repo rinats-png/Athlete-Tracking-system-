@@ -4765,7 +4765,9 @@
       "kept": "Inte sparat i den här datan. Det du skrev in finns som en sparad kopia på enheten. Du hittar den i profilen under synkronisering.",
       "lost": "Inte sparat, inte heller som kopia. Låt sidan vara öppen och skriv upp värdet.",
       "blocked": "Inget ändrat: datan hör till ett annat konto.",
-      "failed": "Den nuvarande datan gick inte att säkerhetskopiera. Inget har ändrats. Frigör utrymme på enheten och försök igen."
+      "failed": "Den nuvarande datan gick inte att säkerhetskopiera. Inget har ändrats. Frigör utrymme på enheten och försök igen.",
+      "accountStays": "På enheten finns också data från ett annat konto. Den blir kvar här oförändrad.",
+      "wipeTakes": "På enheten finns också data från ett annat konto. Den tas också bort, även det som inte har synkats än."
     },
     "gone": {
       "shown": "”{{name}}” finns inte längre i din data, till exempel för att personen har raderats på en annan enhet. Det du skriver in här hamnar inte hos någon annan. Det blir kvar som en sparad kopia på enheten.",

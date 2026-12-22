@@ -4,7 +4,8 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { clearAccount, isBoth, plansForRole, readAccount } from './account'
 import { deleteAccount, signOut } from '@/lib/supabase/auth'
-import { wipeDevice } from '@/lib/store/wipeDevice'
+import { othersHere, wipeAccount, wipeDevice } from '@/lib/store/wipeDevice'
+import { storedUser } from '@/lib/supabase/session'
 import { useBilling } from '@/features/billing/BillingProvider'
 import { openBillingPortal } from '@/lib/billing'
 import { athletePlan, coachTier } from '@/data/pricing'
@@ -143,6 +144,7 @@ export function AccountPanel() {
           <div className="panel mt-3 space-y-3 border border-critical p-3" role="alertdialog">
             <p className="text-[13px] font-semibold">{t('auth.deleteConfirmTitle')}</p>
             <p className="text-[12px] text-ink-secondary">{t('auth.deleteConfirmBody')}</p>
+            {othersHere() && <p className="text-[12px] text-ink-secondary">{t('sync.foreign.accountStays')}</p>}
             {deleteError && (
               <p role="alert" className="text-[12px] text-critical">
                 {deleteError}
@@ -158,6 +160,8 @@ export function AccountPanel() {
                 onClick={async () => {
                   setBusy(true)
                   setDeleteError(null)
+                  // Vorher gemerkt: danach ist die Anmeldung vielleicht schon weg.
+                  const user = storedUser()?.id
                   const outcome = await deleteAccount()
                   if (!outcome.ok) {
                     // Nichts lokal anfassen, solange der Server nicht bestätigt
@@ -167,7 +171,8 @@ export function AccountPanel() {
                     setDeleteError(t(`auth.deleteFailed.${outcome.reason}`))
                     return
                   }
-                  await wipeDevice()
+                  if (user) await wipeAccount(user)
+                  else await wipeDevice()
                   clearAccount()
                   window.location.assign('/')
                 }}
@@ -185,6 +190,7 @@ export function AccountPanel() {
           <div className="panel mt-3 space-y-3 border border-line p-3" role="alertdialog" aria-live="polite">
             <p className="text-[13px] font-semibold">{t('auth.wipeConfirmTitle')}</p>
             <p className="text-[12px] text-ink-secondary">{t('auth.wipeConfirmBody')}</p>
+            {othersHere() && <p className="text-[12px] font-semibold">{t('sync.foreign.wipeTakes')}</p>}
             <div className="flex flex-wrap gap-2">
               <Button
                 type="button"

@@ -1,5 +1,8 @@
-import { clearBackup, clearHealthKeys } from './backup'
+import { clearBackup, clearHealthKeys, dropSnapshot } from './backup'
 import { LEGACY_PREFIX, STORAGE_PREFIX } from './migrateStorage'
+import { UNSENT_KEY, copiesHere, forgetUnsent, unsentSlot } from './unsent'
+import { readSyncOwner } from '@/lib/supabase/syncState'
+import { AUTH_KEY, storedUser } from '@/lib/supabase/session'
 
 /**
  * Alles löschen, was diese App auf diesem Gerät abgelegt hat.
@@ -74,4 +77,62 @@ export async function wipeDevice(): Promise<WipeReport> {
   }
 
   return { keys, backupCleared }
+}
+
+/** Gehört der Bestand auf diesem Gerät einem anderen Konto als diesem? */
+const storeOfOther = (user: string) => (readSyncOwner() ?? user) !== user
+const copiesOfOthers = (user: string) => copiesHere().filter((c) => c.user !== user)
+
+/** Liegt auf diesem Gerät etwas, das nicht dem angemeldeten Konto gehört? Dann sagen es die Rückfragen. */
+export function othersHere(user: string | undefined = storedUser()?.id): boolean {
+  return user != null && (storeOfOther(user) || copiesOfOthers(user).length > 0)
+}
+
+/** Was die Anmeldung und ihre Stufe betrifft, ohne ein Konto zu nennen. */
+const SESSION_KEYS = [AUTH_KEY, 'kydon.account', 'kydon.billing', 'kydon.coachStatus', 'kydon.autoUpgrade']
+
+/**
+ * Nach dem Löschen eines Kontos: von diesem Gerät geht, was ihm gehörte.
+ *
+ * DER FEHLER, DEN DAS BEHEBT: hier lief `wipeDevice()`. Lag auf dem Gerät der
+ * Bestand eines anderen Kontos, ging er mit, samt Zweitschrift und allem, was
+ * noch nicht abgeglichen war.
+ *
+ * Ein Eintrag gehört dem Konto, dessen Kennung am Ende seines Schlüssels steht;
+ * eine Sicherung dem, für den sie gemacht wurde. Alles Übrige gehört zum
+ * Bestand: war es der des gelöschten Kontos, geht es, sonst bleibt es, ausser
+ * der Anmeldung und dem, was das gelöschte Konto beim Namen nennt.
+ */
+export async function wipeAccount(user: string): Promise<void> {
+  const keepStore = storeOfOther(user)
+  const others = copiesOfOthers(user)
+  const mine = copiesHere().filter((c) => c.user === user)
+  const goes = (key: string): boolean => {
+    const account = /:([\da-f]{8}-[\da-f-]{27})$/i.exec(key)?.[1]
+    if (account) return account === user
+    if (key === UNSENT_KEY) return false
+    if (!keepStore || SESSION_KEYS.some((k) => key.startsWith(k))) return true
+    // Der Bestand selbst nennt vielleicht das Konto, etwa als Trainer: er bleibt, wie er ist.
+    return !key.startsWith(`${STORAGE_PREFIX}data.`) && !key.startsWith(`${STORAGE_PREFIX}sync.`) && (localStorage.getItem(key) ?? '').includes(user)
+  }
+  try {
+    const keys = Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i) ?? '')
+    for (const key of keys) if ((key.startsWith(STORAGE_PREFIX) || key.startsWith(LEGACY_PREFIX)) && goes(key)) localStorage.removeItem(key)
+  } catch {
+    /* Ohne Speicherzugriff gibt es nichts zu räumen. */
+  }
+  forgetUnsent((c) => c.user !== user)
+  try {
+    if (keepStore) for (const c of mine) await dropSnapshot(unsentSlot(c.at))
+    else await clearBackup((key) => others.some((c) => unsentSlot(c.at) === key))
+    await clearHealthKeys(user)
+  } catch {
+    /* Kein IndexedDB in diesem Browser. */
+  }
+  try {
+    // Angefangenes in diesem Reiter gehört zum Bestand.
+    if (!keepStore) sessionStorage.clear()
+  } catch {
+    /* Nicht überall vorhanden. */
+  }
 }

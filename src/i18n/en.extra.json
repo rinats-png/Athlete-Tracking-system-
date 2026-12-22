@@ -4765,7 +4765,9 @@
       "kept": "Not saved to these records. Your entry is kept as a saved copy on this device. You will find it in your profile under sync.",
       "lost": "Not saved, not even as a copy. Keep this page open and write the value down.",
       "blocked": "Not changed: these records belong to another account.",
-      "failed": "The existing records could not be backed up. Nothing was changed. Free up space on the device and try again."
+      "failed": "The existing records could not be backed up. Nothing was changed. Free up space on the device and try again.",
+      "accountStays": "This device also holds data of another account. It stays here unchanged.",
+      "wipeTakes": "This device also holds data of another account. It is deleted too, including anything not yet synced."
     },
     "gone": {
       "shown": "“{{name}}” is no longer in your records, for example deleted on another device. Anything you still enter here is not added to anyone else. It stays on this device as a saved copy.",

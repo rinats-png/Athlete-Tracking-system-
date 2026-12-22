@@ -4765,7 +4765,9 @@
       "kept": "Nicht in diesen Bestand gespeichert. Deine Eingabe liegt als Sicherung auf diesem Gerät. Du findest sie im Profil beim Abgleich.",
       "lost": "Nicht gespeichert, auch nicht als Sicherung. Lass diese Seite offen und notiere dir den Wert.",
       "blocked": "Nicht geändert: Dieser Bestand gehört zu einem anderen Konto.",
-      "failed": "Der bisherige Bestand liess sich nicht sichern. Es wurde nichts verändert. Schaffe Platz auf dem Gerät und versuche es noch einmal."
+      "failed": "Der bisherige Bestand liess sich nicht sichern. Es wurde nichts verändert. Schaffe Platz auf dem Gerät und versuche es noch einmal.",
+      "accountStays": "Auf diesem Gerät liegen auch Daten eines anderen Kontos. Sie bleiben unverändert hier.",
+      "wipeTakes": "Auf diesem Gerät liegen auch Daten eines anderen Kontos. Sie werden mitgelöscht, auch was noch nicht abgeglichen ist."
     },
     "gone": {
       "shown": "«{{name}}» ist nicht mehr in deinem Bestand, zum Beispiel auf einem anderen Gerät gelöscht. Was du hier noch einträgst, kommt zu niemand anderem. Es bleibt als Sicherung auf diesem Gerät.",
