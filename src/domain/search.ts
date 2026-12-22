@@ -8,6 +8,9 @@
  *   Ziel       «Griffkraft», «VO2max», «Kraftausdauer» — als Wort im Suchfeld
  *              oder als gewählter Chip (`TrainingFocus`)
  *
+ * Zweitnamen und Oberbegriffe stehen in `data/searchSynonyms.ts`. Findet die
+ * genaue Suche nichts, folgt ein zweiter Durchgang, der Tippfehler verzeiht.
+ *
  * Gefunden wird nur, was es gibt. Die Ziele sind eine Einordnung zum Finden
  * (`data/searchFocus.ts`), keine Aussage über die Wirkung; die Einheiten der
  * Bibliothek bleiben fachlich ungeprüft und werden so angezeigt (Regel 11).
@@ -34,6 +37,7 @@ import {
   TRAINING_FOCI,
   type TrainingFocus,
 } from '@/data/searchFocus'
+import { CATEGORY_SYNONYMS, DISCIPLINE_SYNONYMS, TEST_CATEGORY_SYNONYMS, TEST_SYNONYMS } from '@/data/searchSynonyms'
 
 export type SearchKind = 'session' | 'test' | 'sport' | 'plan' | 'exercise'
 
@@ -96,6 +100,16 @@ export function focusOfQuery(query: string): TrainingFocus[] {
 const localizedTexts = (l: Localized) => Object.values(l).filter((x): x is string => typeof x === 'string')
 const uniq = <T,>(xs: T[]) => [...new Set(xs)]
 
+/** Umschrift ohne Sondertasten: «Ruecken», «Loeb», «Raaning» neben «Rucken», «Lob», «Raning». */
+const transcribe = (s: string) =>
+  s.toLowerCase().replace(/ä|æ/g, 'ae').replace(/ö|ø/g, 'oe').replace(/ü/g, 'ue').replace(/å/g, 'aa')
+
+/** Namen samt Umschrift, normalisiert und ohne Doppelte. */
+const variants = (names: string[]) => uniq(names.flatMap((n) => [normalizeSearch(n), normalizeSearch(transcribe(n))]))
+
+/** Alle Namen einer Disziplin ohne den Sportbereich. */
+const disciplineNames = (d: Discipline) => [...localizedTexts(d.name), ...(d.aliases ?? []), ...(DISCIPLINE_SYNONYMS[d.id] ?? [])]
+
 // ---------------------------------------------------------------------------
 // Dokumente
 // ---------------------------------------------------------------------------
@@ -103,20 +117,20 @@ const uniq = <T,>(xs: T[]) => [...new Set(xs)]
 export function sportDocs(disciplines: Discipline[]): SearchDoc[] {
   return disciplines.map((d) => {
     const category = SPORT_CATEGORIES.find((c) => c.id === d.categoryId)
-    const names = [
-      ...localizedTexts(d.name),
-      ...(d.aliases ?? []),
+    const names = variants([
+      ...disciplineNames(d),
       ...(category ? localizedTexts(category.name) : []),
       ...(CATEGORY_SEARCH_TERMS[d.categoryId] ?? []),
-    ]
+      ...CATEGORY_SYNONYMS[d.categoryId],
+    ])
     return {
       kind: 'sport',
       id: d.id,
       name: d.name,
-      primary: normalizeSearch(uniq(names).join(' ')),
+      primary: names.join(' '),
       secondary: '',
       focus: [],
-      aliases: names.map(normalizeSearch),
+      aliases: names,
     }
   })
 }
@@ -145,12 +159,14 @@ export function testDocs(tests: TestDefinition[], disciplines: Discipline[]): Se
   for (const d of disciplines) for (const t of d.tests) sportsOf.set(t.slug, [...(sportsOf.get(t.slug) ?? []), d])
   return tests.map((t) => {
     const sports = sportsOf.get(t.slug) ?? []
+    const names = variants([...localizedTexts(t.name), ...localizedTexts(t.shortName), ...(TEST_SYNONYMS[t.slug] ?? [])])
     return {
       kind: 'test',
       id: t.slug,
       name: t.name,
-      primary: normalizeSearch([...localizedTexts(t.name), ...localizedTexts(t.shortName)].join(' ')),
-      secondary: normalizeSearch([t.slug.replace(/_/g, ' '), ...sports.flatMap((d) => [...localizedTexts(d.name), ...(d.aliases ?? [])])].join(' ')),
+      primary: names.join(' '),
+      aliases: names,
+      secondary: variants([t.slug.replace(/_/g, ' '), ...TEST_CATEGORY_SYNONYMS[t.category], ...sports.flatMap(disciplineNames)]).join(' '),
       focus: testFoci(t),
       sportIds: sports.map((d) => d.id),
     }
@@ -184,7 +200,7 @@ function sportsOfGoal(goal: string, disciplines: Discipline[]): Discipline[] {
   return disciplines.filter((d) => (GOALS_OF_DISCIPLINE[d.id] ?? []).includes(goal))
 }
 
-const sportText = (ds: Discipline[]) => ds.flatMap((d) => [...localizedTexts(d.name), ...(d.aliases ?? [])]).join(' ')
+const sportText = (ds: Discipline[]) => ds.flatMap(disciplineNames).join(' ')
 
 /**
  * Fertige Einheiten aus den Plänen. Dieselbe Einheit steht in vielen Wochen
@@ -269,13 +285,59 @@ export function scoreDoc(doc: SearchDoc, query: string, queryFoci: TrainingFocus
     else if (doc.primary.includes(w)) score += 20
     else if (doc.secondary.includes(w)) score += 6
     else if (focusOfQuery(w).some((f) => doc.focus.includes(f))) score += 10
-    else return null
+    else return sameCompact(doc, q) ? 100 : null
   }
   if (doc.primary === q || doc.aliases?.includes(q)) score += 100
   else if (doc.primary.startsWith(q)) score += 50
   else if (name.includes(` ${q}`)) score += 25
   return score
 }
+
+/**
+ * Ein Vertipper: ein Zeichen falsch, zu viel, zu wenig oder zwei vertauscht
+ * (ab neun Zeichen zwei davon). Bei vier Zeichen zählt nur der Dreher, darunter
+ * und bei Zahlen nichts — sonst wird aus «5k» ein «5x».
+ */
+export function isTypo(word: string, token: string): boolean {
+  if (word.length < 4 || /\d/.test(word)) return false
+  if (word.length === 4) {
+    const at = [0, 1, 2, 3].filter((i) => word[i] !== token[i])
+    return token.length === 4 && at.length === 2 && at[1] === at[0] + 1 && word[at[0]] === token[at[1]] && word[at[1]] === token[at[0]]
+  }
+  const max = word.length >= 9 ? 2 : 1
+  if (Math.abs(word.length - token.length) > max) return false
+  let before: number[] = []
+  let prev = Array.from({ length: token.length + 1 }, (_, i) => i)
+  for (let i = 1; i <= word.length; i++) {
+    const row = [i]
+    for (let j = 1; j <= token.length; j++) {
+      let d = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (word[i - 1] === token[j - 1] ? 0 : 1))
+      if (i > 1 && j > 1 && word[i - 1] === token[j - 2] && word[i - 2] === token[j - 1]) d = Math.min(d, before[j - 2] + 1)
+      row.push(d)
+    }
+    before = prev
+    prev = row
+  }
+  return prev[token.length] <= max
+}
+
+/** Rang mit Nachsicht: jedes Wort steht im Dokument oder ist ein Vertipper davon. */
+function typoScore(doc: SearchDoc, qs: string[]): number | null {
+  const primary = words(doc.primary)
+  const secondary = words(doc.secondary)
+  let score = 0
+  for (const w of qs) {
+    if (doc.primary.includes(w)) score += 4
+    else if (primary.some((t) => isTypo(w, t))) score += 3
+    else if (doc.secondary.includes(w) || secondary.some((t) => isTypo(w, t))) score += 1
+    else return null
+  }
+  return score
+}
+
+/** «halfmarathon» und «half marathon» sind derselbe Name. */
+const compact = (s: string) => s.replace(/ /g, '')
+const sameCompact = (doc: SearchDoc, q: string) => doc.aliases?.some((a) => compact(a) === compact(q)) ?? false
 
 const nameLength = (d: SearchDoc) => d.primary.length
 
@@ -287,12 +349,15 @@ export function searchAll(docs: SearchDoc[], query: string, chips: TrainingFocus
   const q = normalizeSearch(query)
   if (!q && chips.length === 0) return []
   const qf = focusOfQuery(q)
-  const hits: SearchHit[] = []
-  for (const doc of docs) {
-    if (chips.length > 0 && !chips.every((c) => doc.focus.includes(c))) continue
-    const score = scoreDoc(doc, q, qf)
-    if (score != null) hits.push({ doc, score })
-  }
+  const pool = chips.length > 0 ? docs.filter((doc) => chips.every((c) => doc.focus.includes(c))) : docs
+  const rank = (score: (doc: SearchDoc) => number | null) =>
+    pool.flatMap((doc): SearchHit[] => {
+      const s = score(doc)
+      return s == null ? [] : [{ doc, score: s }]
+    })
+  let hits = rank((doc) => scoreDoc(doc, q, qf))
+  // Erst wenn nichts genau passt: Tippfehler verzeihen.
+  if (hits.length === 0 && q) hits = rank((doc) => typoScore(doc, words(q)))
   return hits.sort((a, b) => b.score - a.score || nameLength(a.doc) - nameLength(b.doc) || a.doc.primary.localeCompare(b.doc.primary))
 }
 
