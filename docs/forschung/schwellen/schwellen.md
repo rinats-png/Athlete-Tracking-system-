@@ -2,9 +2,7 @@
 
 KI-Lesung in zwei getrennten Durchgängen mit abschließendem Urteil. Freigegeben oder eingebaut ist damit nichts; der Code wurde nicht geändert. «Abstract» oder «sekundär» heißt: der Volltext wurde nicht gelesen.
 
-**Zwischenstand.** Noch ohne Endurteil: ausdauer-gesundheit.
-
-212 Einträge. Urteil: ohne Quelle 133, belegt 25, abweichend 23, statistische Konvention 20, Plausibilitätsgrenze 11. Dringlichkeit: hoch 12, mittel 42, niedrig 158.
+245 Einträge. Urteil: ohne Quelle 148, abweichend 33, belegt 30, statistische Konvention 22, Plausibilitätsgrenze 12. Dringlichkeit: hoch 15, mittel 52, niedrig 178.
 
 «Ohne Quelle» heißt: keine gefunden, nicht: falsch. Dringlich ist ein Eintrag nur, wenn eine unbelegte oder falsche Aussage beim Nutzer ankommt.
 
@@ -105,6 +103,30 @@ KI-Lesung in zwei getrennten Durchgängen mit abschließendem Urteil. Freigegebe
 - **Quelle:** Sterkowicz-Przybycień, Fukuda, Franchini 2019: [Meta-Analysis to Determine Normative Values for the Special Judo Fitness Test in Male Athletes](https://doi.org/10.3390/sports7080194) (Methoden (Statistik); Tabelle 3; gelesen: voll). Dort: Perzentilgrenzen 95 / 80 / 20 / 5
 - **Zweitlesung:** entfällt (keine Quelle)
 
+### hardSessions12w >= 3, Anteil >= 0.5 (src/domain/runFinding.ts:48)
+
+- **Wert:** 3; 50 %
+- **Verwendung:** Befund «harte Einheiten an der Schwelle».
+- **Urteil:** ohne Quelle. Gemessen wird nur, ob der Schwellenpuls erreicht wurde. Der Text schließt daraus «viel Reiz bei wenig Erholung dazwischen»; Erholung oder Abstand zwischen Einheiten geht nicht ein. Schwellen 3 und 50 % ohne Quelle.
+- **Vorschlag:** Halbsatz «— viel Reiz bei wenig Erholung dazwischen» in allen 8 Sprachen streichen; der Rest des Satzes ist reine Zählung. Mindestzahlen 3 und 50 % als Festlegung der App kennzeichnen.
+- **Zweitlesung:** entfällt (keine Quelle)
+
+### form < -25; volume_jump basis 'evidenced' (src/domain/runFinding.ts:60)
+
+- **Wert:** -25 Formpunkte
+- **Verwendung:** Befunde «Umfang gesprungen» und «stark belastet» tragen die Marke «Belegt durch deine Daten».
+- **Urteil:** ohne Quelle. Umfang: Der Sprung in Prozent ist gerechnet, die Marke deckt aber auch den Folgesatz «Größere Sprünge fallen vielen Läufern auf, bevor der Körper nachkommt». Die im Code genannte Studie (Nielsen et al. 2014, Laufanfänger) ist nach Angabe von Code und Register explorativ und statistisch nicht signifikant (HR 1,59; 95-%-KI 0,96–2,66; hier nicht erneut am Original gelesen) und trägt ihn nicht. Form: «stark belastet» hängt an der eigenen Grenze −25; Einheiten ohne Puls gehen mit geschätzter Last ein. Beides ist keine Belegung durch Daten.
+- **Vorschlag:** basis in beiden Befunden auf 'hint' setzen (zwei Wörter im Code, Marke «Hinweis, keine Diagnose» besteht schon in 8 Sprachen). Folgesatz zum Umfang streichen. Keine neue Zahl nötig. Dasselbe gilt für easy_too_hard (runFinding.ts:33): «locker» ist nach Tempo, Länge und Namen vermutet, die Zone aus einem geschätzten Schwellenpuls.
+- **Zweitlesung:** entfällt (keine Quelle)
+
+### w.runs >= 3 (src/domain/runMetrics.ts:378)
+
+- **Wert:** 3 Läufe je Woche
+- **Verwendung:** Zählt eine Woche als getroffen; der Befundtext «steady» sagt, das Wochenziel sei erreicht.
+- **Urteil:** abweichend. Kein Literaturproblem, sondern Widerspruch im Code: Gezählt werden Wochen mit mindestens 3 Läufen, gesagt wird «In {{hits}} der letzten 6 Wochen hast du dein Wochenziel erreicht». Das Wochenziel ist aber eine Kilometerzahl. Betroffene Texte in src/i18n/de.extra.json: runs.finding.steady.text (2872), runs.dash.week.sub (2745), runs.dash.week.ringsAlt, runs.finding.num.weeksHit («Wochen erreicht»), runs.insight.consistency.text («{{hits}} von 6 Wochen erreicht»). Zusätzlich: steady ist der Auffangbefund (runFinding.ts:84–94) und erscheint auch bei 0 von 6 Wochen, dann ebenfalls mit «Du bleibst dran … ein gutes Zeichen».
+- **Vorschlag:** Kleinste Lösung, nur Text (alle 8 Sprachen): «In {{hits}} der letzten 6 Wochen bist du mindestens dreimal gelaufen.», entsprechend «Wochen mit mindestens drei Läufen» in den vier anderen Texten. Den Satz «Nichts sticht heraus …» und «Du bleibst dran» nicht zeigen, wenn hits 0 ist. Ob stattdessen gegen das Kilometerziel gezählt werden soll, ist Produktentscheid. Die Zahl 3 bleibt eine Festlegung der App.
+- **Zweitlesung:** entfällt (keine Quelle)
+
 ### BLOCK_THRESHOLD (src/domain/training.ts:178)
 
 - **Wert:** 1 % (Betrag der e1RM-Änderung)
@@ -124,6 +146,15 @@ KI-Lesung in zwei getrennten Durchgängen mit abschließendem Urteil. Freigegebe
 - **Urteil:** ohne Quelle. Keine externe Quelle; Wert stammt aus eigener synthetischer Prüfung bzw. Gestaltung.
 - **Vorschlag:** als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen
 - **Zweitlesung:** entfällt (keine Quelle)
+
+### carbsPerKg Kampf-, Fecht- und Teamsport (src/data/fuelRules.ts:241)
+
+- **Wert:** 4–7, 3–6, 5–10, 4–7, 5–8 u. a. g/kg/Tag
+- **Verwendung:** Tages-Kohlenhydratziel je Disziplin.
+- **Urteil:** ohne Quelle. Die genauen Bänder je Disziplin stehen weder in Ricci 2025 noch in den gelesenen Teilen von Thomas 2016; es sind Arbeitsbereiche. Der Code führt teils selbst «extrapolation, low»; combat_weight trägt «moderate». Football/Court-Quellen wurden nicht je Band geprüft.
+- **Vorschlag:** Bänder als Festlegung der App kennzeichnen; bei combat_weight die Evidenz von 'moderate' auf 'low' setzen, weil das Band selbst nicht belegt ist (fuelRules.ts:241). Team- und Fechtbänder als nicht einzeln geprüft führen.
+- **Quelle:** Ricci et al. 2025: [International society of sports nutrition position stand: nutrition and weight cut strategies for mixed martial arts and other combat sports](https://doi.org/10.1080/15502783.2025.2467909) (PMC11894756, Abschnitt Vorbereitung; gelesen: teilweise). Dort: 3–5; 8–12; >= 3–4
+- **Zweitlesung:** abweichend: Zweitlesung nennt nur die Untergrenze 3–4 g/kg und 4–7 g/kg nach dem Wiegen
 
 ### Text (src/data/methodEvidence.ts:88)
 
@@ -404,6 +435,15 @@ KI-Lesung in zwei getrennten Durchgängen mit abschließendem Urteil. Freigegebe
 - **Vorschlag:** als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen
 - **Zweitlesung:** entfällt (keine Quelle)
 
+### HRV_SETTLE_S; HRV_MIN_ANALYSIS_S (src/domain/hrv.ts:39)
+
+- **Wert:** 30; 60 s
+- **Verwendung:** Eingewöhnung und Mindestauswertdauer der RMSSD-Messung; Text «ab einer Minute verlässlich (Esco & Flatt 2014)».
+- **Urteil:** abweichend. Die 60 s sind belegt, die Eingewöhnung von nur 30 s ist es durch diese Quelle nicht (Ruhephase deutlich länger). Geprüft wurde lnRMSSD.
+- **Vorschlag:** Text: «Eine Minute stimmte bei College-Athleten nach zehn Minuten Ruhe im Liegen gut mit fünf Minuten überein (Esco & Flatt 2014)». Die 30 s Einschwingen als Festlegung der App kennzeichnen.
+- **Quelle:** Esco, Flatt 2014: [Ultra-short-term heart rate variability indexes at rest and post-exercise in athletes: evaluating the agreement with accepted recommendations](https://pmc.ncbi.nlm.nih.gov/articles/PMC4126289/) (Methode und Abstract (Journal of Sports Science and Medicine); gelesen: teilweise). Dort: 60 s
+- **Zweitlesung:** gleich
+
 ### AXIS_GAP_THRESHOLD; >=3 Achsen; Evidenz >=3 'strong', 2 'moderate' (60-61); 2 Testvorschläge (src/domain/insights.ts:49)
 
 - **Wert:** 10; 3; 3/2 Punkte/Werte
@@ -452,6 +492,44 @@ KI-Lesung in zwei getrennten Durchgängen mit abschließendem Urteil. Freigegebe
 - **Vorschlag:** als Festlegung der App kennzeichnen (im Code bereits so beschrieben); an echten Aufnahmen prüfen
 - **Zweitlesung:** entfällt (keine Quelle)
 
+### KCAL_PER_KG (src/domain/nutrition.ts:32)
+
+- **Wert:** 7700 kcal/kg
+- **Verwendung:** Schätzt aus Gewichtsverlauf und Protokoll den beobachteten Tagesumsatz.
+- **Urteil:** abweichend. Athleten sind meist schlank; der Faktor ist für sie vermutlich zu hoch. Kurzfristige Gewichtsschwankungen (Wasser) kommen hinzu.
+- **Vorschlag:** Im Text zum beobachteten Umsatz ergänzen: «grobe Näherung, bei wenig Körperfett ungenauer». Keine neue Zahl. Eine Spanne nur, wenn dafür eine Quelle vorliegt.
+- **Quelle:** Hall 2008: [What is the required energy deficit per unit weight loss?](https://doi.org/10.1038/sj.ijo.0803720) (Abstract; gelesen: abstract). Dort: 32,2 MJ/kg (rund 7700 kcal/kg)
+- **Zweitlesung:** gleich
+
+### MIFFLIN_ERROR_PCT (src/domain/nutrition.ts:42)
+
+- **Wert:** 10 %
+- **Verwendung:** Nutzertext «Schätzfehler etwa ±10 %».
+- **Urteil:** abweichend. ±10 % liest sich als Obergrenze; die Quelle sagt nur, dass viele, nicht alle, innerhalb von 10 % liegen.
+- **Vorschlag:** Text: «trifft bei vielen, nicht allen Erwachsenen auf etwa 10 % genau». Produktentscheid: unter 19 Jahren keinen Wert zeigen oder den Geltungsbereich nennen.
+- **Quelle:** Frankenfield, Roth-Yousey, Compher 2005: [Comparison of Predictive Equations for Resting Metabolic Rate in Healthy Nonobese and Obese Adults: A Systematic Review](https://doi.org/10.1016/j.jada.2005.02.005) (Abstract; gelesen: abstract). Dort: within 10 % (Anteil der Personen, keine Fehlergrenze)
+- **Quelle:** Mifflin, St Jeor, Hill, Scott 1990: [A new predictive equation for resting energy expenditure in healthy individuals](https://doi.org/10.1093/ajcn/51.2.241) (Titel/DOI geprüft, Inhalt nicht gelesen; gelesen: sekundaer)
+- **Zweitlesung:** gleich
+
+### PAL_LEVELS (Vorgabe 1.55) (src/domain/nutrition.ts:45)
+
+- **Wert:** 1.2 / 1.375 / 1.55 / 1.725 / 1.9
+- **Verwendung:** Multipliziert den Ruheumsatz zum Tagesbedarf.
+- **Urteil:** abweichend. Die App-Stufen stammen nicht aus dieser Quelle und liegen tiefer (1.2 unter der Untergrenze 1.40; Maximum 1.9 statt 2.40). Eine Quelle für die fünf Stufen wurde nicht gefunden.
+- **Vorschlag:** Kleinste Lösung: im Text ergänzen, dass die Stufen eine übliche Rechnerkonvention ohne geprüfte Quelle sind. Umstellung auf FAO-Klassen ist Produktentscheid (ändert angezeigte Bedarfswerte).
+- **Quelle:** FAO/WHO/UNU 2004: [Human energy requirements (FAO/WHO/UNU)](https://www.fao.org/4/y5686e/y5686e07.htm) (Tabelle 5.3; gelesen: teilweise). Dort: 1.40–2.40
+- **Zweitlesung:** gleich
+
+### sleepLean / SLEEP_TARGET_MINUTES (src/domain/readiness.ts:134)
+
+- **Wert:** günstig >= 7 h, ungünstig < 6 h; Ziel 480 min h
+- **Verwendung:** Stuft den Schlaf im Check-in als günstig/mittel/ungünstig ein, unabhängig vom Alter.
+- **Urteil:** abweichend. Für Erwachsene passt die Grenze 7 h; beide Empfehlungen gelten für regelmäßigen Schlaf, die App stuft eine einzelne Nacht ein. Bei Minderjährigen wird 7:00 h als günstig und 6:00–6:59 h als mittel geführt, beides unter der Empfehlung für 13–18 Jahre (8–10 h je 24 h, also samt Nickerchen). Mit 18 Jahren überlappen die beiden Papiere. Ungünstig unter 6 h und das Ziel 8 h sind Festlegungen der App; sie stehen nicht in den gelesenen Empfehlungen.
+- **Vorschlag:** Kleinste Lösung: Unter 18 Jahren (Alter am Testtag über ageAt, minor-Regel vorhanden) die Schlafdauer nur als Zahl zeigen, ohne günstig/mittel/ungünstig. Kommt ohne neue Schwelle und ohne Gesundheitsaussage aus. Alternative als Produktentscheid: günstig für 13–17 erst ab 8 h, für 6–12 ab 9 h (Paruthi et al. 2016). In keinem Fall einen Rat oder eine Warnung zum Schlaf ausgeben. Offen und mitzuentscheiden: Verhalten ohne Geburtsdatum. 6 h und 8 h als Festlegung der App kennzeichnen.
+- **Quelle:** Watson et al. 2015: [Recommended Amount of Sleep for a Healthy Adult: A Joint Consensus Statement](https://doi.org/10.5665/sleep.4716) (PMC4434546, Empfehlung; gelesen: teilweise). Dort: >= 7 h
+- **Quelle:** Paruthi et al. 2016: [Recommended Amount of Sleep for Pediatric Populations: A Consensus Statement](https://doi.org/10.5664/jcsm.5866) (PMC4877308, Empfehlungen; gelesen: teilweise). Dort: 9–12 h; 8–10 h
+- **Zweitlesung:** gleich
+
 ### RATING_THRESHOLDS (src/domain/referenceSelection.ts:23)
 
 - **Wert:** 97.7 / 84.1 / 50 / 15.9 Perzentil
@@ -468,6 +546,14 @@ KI-Lesung in zwei getrennten Durchgängen mit abschließendem Urteil. Freigegebe
 - **Vorschlag:** als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen
 - **Zweitlesung:** entfällt (keine Quelle)
 
+### >=6 lockere Läufe & >=50 % über Z2; Fortschritt <= -10 s/km, >=10 Läufe; VDOT-Hinweis <= 90 Tage (src/domain/runFinding.ts:24)
+
+- **Wert:** 6; 50 %; 10 s/km; 10; 90 d
+- **Verwendung:** Ab wann ein Befund erscheint und als belegt gilt.
+- **Urteil:** ohne Quelle. Festlegungen der App. Der Fortschrittsbefund prüft die Differenz nicht gegen die Streuung des Tempos bei gleichem Puls, trägt ab 10 Läufen aber «evidenced». Der Text selbst wertet nicht.
+- **Vorschlag:** Kleinste Lösung: basis bei progress immer 'hint'. Später gegen die eigene Streuung prüfen (Hausregel 7).
+- **Zweitlesung:** entfällt (keine Quelle)
+
 ### HIGH_INTENSITY_BUDGET / DEFAULT_FREQUENCY / DEFAULT_BLOCK_WEEKS / MIN_MEASUREMENTS; Nachbartag-Sperre (140,192) (src/domain/trainingPlan.ts:28)
 
 - **Wert:** 3 / 1 / 6 / 2 Einheiten/Wochen
@@ -475,6 +561,38 @@ KI-Lesung in zwei getrennten Durchgängen mit abschließendem Urteil. Freigegebe
 - **Urteil:** ohne Quelle. Laut Code Produktentscheidung; Abstandsregel zum Kombinationstraining dort ohne Quelle. Keine gezielte Suche.
 - **Vorschlag:** Zahlen behalten als Festlegung hinter dem Vorschauschalter; den Literaturverweis im Kommentar mit Quelle belegen oder streichen.
 - **Zweitlesung:** entfällt (keine Quelle)
+
+### runs.insight.gear; Strich bei 700 km (src/features/runs/RunsDashboard.tsx Zeile 700) (src/i18n/de.extra.json:2918)
+
+- **Wert:** 600–800; 700; Skala 800 km
+- **Verwendung:** Rät, den Laufschuh zu prüfen.
+- **Urteil:** ohne Quelle. Keine Quelle für eine Kilometergrenze gefunden.
+- **Vorschlag:** Kleinste Lösung: «Faustregel ohne feste Grenze» in den Text und Marke auf 'hint'. Sauberer, aber Produktentscheid: Kilometer nur als Zahl zeigen, ohne Strich und Warnfarbe.
+- **Quelle:** Taunton et al. 2003: [A prospective study of running injuries: the Vancouver Sun Run «In Training» clinics](https://doi.org/10.1136/bjsm.37.3.239) (Abstract, PMC1724633; gelesen: abstract). Dort: keine
+- **Zweitlesung:** gleich
+
+### SINCLAIR_COEFFICIENTS (cycle 2021-2024, A und b beider Geschlechter) (src/lib/metrics/strength.ts:66)
+
+- **Wert:** 2021–2024
+- **Verwendung:** Sinclair-Punkte für alle Hebungen, auch ab 2025.
+- **Urteil:** abweichend. Für 2025–2028 gibt es neue Tafeln; die App rechnet mit dem abgelaufenen Zyklus. Wirkung gegen den heutigen Code: Frauen 50 kg/60 kg Last 92,31 → 90,66 (−1,65 Punkte, −1,8 %); 60/80 108,23 → 107,53 (−0,70); 75/90 107,30 → 107,64 (+0,34); 90/100 110,27 → 111,10 (+0,82). Männer 60/90 138,46 → 140,50 (+2,04, +1,5 %); 75/110 145,88 → 147,93 (+2,05); 90/130 156,29 → 158,29 (+1,99); 110/150 165,83 → 167,59 (+1,76). Die App nennt den Zyklus im Formelregister und schreibt, 2025–2028 sei «zu prüfen»; sie behauptet also nichts Falsches, der Wert ist aber veraltet. Zudem rechnet sie mit einer Einzelhebung (geschätztes 1RM), nicht mit dem Zweikampf.
+- **Vorschlag:** Entscheidung des Nutzers, weil gespeicherte Werte und Verläufe betroffen sind. Empfehlung bei Zustimmung: Koeffizienten nach Datum der Hebung wählen (bis Ende 2024 alter, danach neuer Zyklus), Zyklus am Ergebnis nennen, Werte verschiedener Zyklen nicht als Verbesserung oder Verschlechterung vergleichen, DERIVE_VERSION erhöhen. Vorher möglichst ein IWF-Dokument gegenlesen. Kleinste Zwischenlösung: Registertext von «ist zu prüfen» auf «für 2025–2028 gibt es neue Werte, die App rechnet noch mit 2021–2024» ändern.
+- **Quelle:** Alberta Weightlifting Association, Kopie beim polnischen Verband (pzpc.pl) –: [Male Sinclair Coefficients (2025-2028)](https://pzpc.pl/download/file/7343) (ganze Tafel Körpermasse → Koeffizient, Kopf «Affiliated with the WCH and IWF»; gelesen: sekundaer). Dort: 1693 Tafelwerte, alle auf 5e-7 getroffen mit A = 0,700767819 und b = 201,159
+- **Quelle:** Alberta Weightlifting Association, Kopie beim polnischen Verband (pzpc.pl) –: [Female Sinclair Coefficients (2025-2028)](https://pzpc.pl/download/file/7344) (ganze Tafel Körpermasse → Koeffizient, Kopf «Affiliated with the WCH and IWF»; gelesen: sekundaer). Dort: 1361 Tafelwerte, alle auf 5e-7 getroffen mit A = 0,674107991 und b = 163,918
+- **Quelle:** rpetraining.com (privater Rechner) –: [Sinclair calculator](https://rpetraining.com/sinclair-calculator) (Erläuterungstext; gelesen: sekundaer). Dort: wie genannt
+- **Zweitlesung:** nur in der Zweitlesung enthalten
+
+### SINCLAIR_COEFFICIENTS.female.b (src/lib/metrics/strength.ts:68)
+
+- **Wert:** 153.655 kg
+- **Verwendung:** Sinclair-Punkte der Frauen.
+- **Urteil:** abweichend. Der Code kombiniert A aus 2021–2024 mit b aus 2017–2020. Wirkung (Körpermasse, Last): 50 kg, 60 kg: 92,31 statt 92,36 Punkte; 60 kg, 80 kg: 108,23 statt 108,28; 75 kg, 90 kg: 107,30 statt 107,34; 90 kg, 100 kg: 110,27 statt 110,30. Die Anzeige mit einer Nachkommastelle ändert sich in rund einem Drittel der Fälle um 0,1. Männerwerte stimmen. Der Prüffall tests/sportwissenschaft.spec.ts:195–196 schreibt den falschen Wert fest; docs/r11/sportwissenschaft.md (K4) führt ihn ebenfalls und sagt selbst, das Dokument sei nicht geprüft.
+- **Vorschlag:** Tippfehlerkorrektur b = 153.757 (sekundär belegt), Prüffall auf 1,353466 bei 60 kg, Quelle im Register und in K4 anpassen, DERIVE_VERSION erhöhen (metricContract.ts:162–174 verlangt das). Gespeicherte Werte (result.metrics) werden nicht neu gerechnet; ob alte Frauenwerte nachgerechnet werden, ist Entscheidung des Nutzers. Wird ohnehin auf 2025–2028 umgestellt, beides in einem Schritt.
+- **Quelle:** BC Weightlifting (Verbandsseite, nicht die IWF) 2021: [Sinclair Formula (Zyklus 2021–2024)](https://bcweightlifting.ca/sinclair-formula) (Konstanten; gelesen: sekundaer). Dort: b = 153.757
+- **Quelle:** Alberta Weightlifting Association, Kopie beim polnischen Verband (pzpc.pl) –: [Female Sinclair Coefficients (2021-2024)](https://pzpc.pl/download/file/5813) (ganze Tafel Körpermasse → Koeffizient, Kopf «Affiliated with the WCH and IWF»; gelesen: sekundaer). Dort: 1259 Tafelwerte, alle auf 5e-7 getroffen mit A = 0,787004341 und b = 153,757
+- **Quelle:** Alberta Weightlifting Association, Kopie beim polnischen Verband (pzpc.pl) –: [Male Sinclair Coefficients (2021-2024)](https://pzpc.pl/download/file/5814) (ganze Tafel Körpermasse → Koeffizient, Kopf «Affiliated with the WCH and IWF»; gelesen: sekundaer). Dort: 1617 Tafelwerte, alle auf 5e-7 getroffen mit den Männerwerten der App
+- **Quelle:** Alberta Weightlifting Association (Kopie bei BC Weightlifting) 2017: [The Sinclair Coefficients for the Olympiad January 1, 2017 to December 31, 2020](https://bcweightlifting.ca/documents/sinclair/Sinclair_Coefficients_2017.pdf) (Seite 1, Tabelle A und b; gelesen: teilweise). Dort: b Frauen = 153,655
+- **Zweitlesung:** gleich
 
 ## Dringlichkeit niedrig
 
@@ -485,15 +603,18 @@ KI-Lesung in zwei getrennten Durchgängen mit abschließendem Urteil. Freigegebe
 | src/data/cameraExercises.ts:206 | returnFraction | 0.8 Anteil | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
 | src/data/cameraExercises.ts:436 | conditions.flight fraction | 0.1 Anteil Beinlänge | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
 | src/data/coachSettings.ts:29 | DEFAULT_TEST_MAX_AGE_DAYS / MAX_REQUIRED_TESTS (42); testMaxAge 14-730 | 120; 6 Tage; Tests | ohne Quelle | als Festlegung kennzeichnen (ist einstellbar) |
+| src/data/heartRateStraps.ts:23 | HEART_RATE_STRAPS | Fähigkeiten je Gurt  | ohne Quelle | als Herstellerangabe kennzeichnen |
 | src/data/measurementError.ts:39 | Alter = Mittel der Quelle ± 2 SD; nur zweitgelesene Werte; minEarlier 2 bzw. 1; Stufenzuordnung | ±2 SD; 2; 1 SD / Messungen | statistische Konvention | behalten, als Festlegung kennzeichnen |
 | src/data/methodEvidence.ts:43 | Text | 10/20/30 m; SJ/CMJ u. a.  | belegt | Behalten mit Quelle; «10 Männer, 18–30 Jahre» ergänzen. |
 | src/data/methodEvidence.ts:103 | Text | Kinder 6–18  | abweichend | «20-m-Shuttle-Run» aus der Liste nehmen und als «Belastung: 20-m-Shuttle-Run; gemessen davor und danach: …» schreiben. |
 | src/data/observations.ts:85 | Grenzen der Messgrößen (CK 10–50000, HRV 1–300, Ruhepuls 25–120, Fett 2–60 %, fettfreie Masse 20–120 kg, u. a.) | diverse diverse | Plausibilitätsgrenze | Behalten. |
+| src/data/paceRules.ts:74 | minM 1500, maxM 42195, maxAgeDays 365; Text «gültig für etwa 3,5–230 min» | 1500; 42195; 365; 3,5–230 m; d; min | ohne Quelle | als Festlegung bzw. Sekundärangabe kennzeichnen |
 | src/data/progressionRules.ts:40 | repsOverTarget / consecutiveSessions | 2 / 2 Wdh. / Einheiten | ohne Quelle | Fundstelle im Lehrbuch nachprüfen (dann sekundär/Lehrbuch) |
 | src/data/references.ts:412 | Perzentil-Klemme | 1–99 Perzentil | statistische Konvention | Behalten. |
 | src/data/sportRationale.ts:65 | Text | 1500 m: aerobes Rennen mit anaerobem Finale  | belegt | Behalten mit Quelle; Trainingssatz als Einschätzung kennzeichnen. |
 | src/data/sportRationale.ts:121 | Text | erste Distanz, auf der Ökonomie über VO2max dominiert; 10-km-Zeit sagt nur so gut voraus wie Ökonomie  | ohne Quelle | Als Einschätzung formulieren oder streichen. |
 | src/data/sportRationale.ts:177 | Text | Sprint: durchgehend nahe Schwelle, Wechsel anteilig am teuersten; Olympisch: Lauf nach Rad ist Kernfrage  | ohne Quelle | Als Einschätzung kennzeichnen. |
+| src/data/supplements.ts:20 | beta_alanine Belastungsdauer | 0,5–10 min | belegt | behalten mit Quelle |
 | src/data/testBatteries.ts:222 | MINUTES_PER_TEST und durationMinutes 90–150 (ab Z. 46) | 15; 90–150 min | ohne Quelle | Durch Bausteinrechnung (Dauer-Auftrag) ersetzen. |
 | src/data/testCatalog*.ts:0 | übrige Feldgrenzen (HF 30–240 bzw. 80–240, RPE 1–10, Zeiten, Distanzen, Wiederholungen) | diverse diverse | Plausibilitätsgrenze | Behalten. |
 | src/data/testCatalog.ts:182 | Text | Robuster Feldtest zur Schätzung der VO2max  | belegt | Behalten mit Quelle; auf Wunsch «robust» durch «gebräuchlich» ersetzen. |
@@ -524,6 +645,7 @@ KI-Lesung in zwei getrennten Durchgängen mit abschließendem Urteil. Freigegebe
 | src/data/trainingRules.ts:115 | max_strength_80 | >=80 %, 2–3 Sätze, 2/Woche Einheiten, Wochen, % | belegt | Werte behalten. Einschränkung «Reihenfolge legt die Quelle nicht fest» berichtigen: Die Quelle nennt Krafttraining zu Beginn der Einheit. |
 | src/data/trainingRules.ts:178 | plyo_combat | 2–3/Woche, 4–12 Wochen, 1 Trainingsjahr Einheiten, Wochen, % | belegt | Dosis behalten; Trainingsjahr als Festlegung kennzeichnen; Einstufung «direkt» für Judo und Ringen fachlich prüfen lassen. |
 | src/domain/activeWorkout.ts:63 | FORGOTTEN_HOURS; LONG_SESSION_BUFFER_MIN (80); Höchstplan 24 h | 3; 60 h; min | ohne Quelle | Behauptung streichen |
+| src/domain/activityFiles.ts:107 | Puls 30–230 (max 60–230), Kadenz 1–300 (<120 bei Lauf verdoppelt), Distanz 1–1 000 000 m, Dauer 7 d, Höhe 0–20000, kcal 1–50000; activityImport.ts Z. 275; liveHr.ts Z. 10; runTrack.ts (30 m, 12 m/s); targetPace.ts Z. 30 | wie genannt  | Plausibilitätsgrenze | behalten; Grenzen vereinheitlichen |
 | src/domain/adaptation.ts:25 | ±10/20/30; >=3 Tage, >=2 Rückmeldungen in 14 Tagen; Mittel <=2 -> +10, >=4 -> -10; Schmerz -10 (41-49,86-104) | 10/20/30 % (Wunschstufe) | ohne Quelle | Behalten; als Festlegung kennzeichnen. Umbenennung in «leicht/mittel/deutlich» wäre ein Produktentscheid. |
 | src/domain/analytics.ts:75 | MIN_TREND_POINTS; Urteil ab 5 Tagen | 3; 5 Messungen | statistische Konvention | behalten |
 | src/domain/analytics.ts:331 | RECENCY_FULL_DAYS / ZERO; vier Teile gleich gewichtet; balance = 100 - Spannweite | 90 / 540; 1:1:1:1 Tage | ohne Quelle | Kommentar berichtigen; Grenzen als Festlegung kennzeichnen. |
@@ -553,11 +675,13 @@ KI-Lesung in zwei getrennten Durchgängen mit abschließendem Urteil. Freigegebe
 | src/domain/cockpit.ts:84 | BASELINE_DAYS / RECENT_DAYS / MIN_RECENT / MIN_BASELINE; EFFECT_MIN_BEFORE/AFTER/WINDOW (194-196) | 28/7/3/10; 4/2/28 Tage / Werte | ohne Quelle | als Festlegung kennzeichnen |
 | src/domain/combinedMetrics.ts:21 | MAX_DAYS_APART | 30 Tage | ohne Quelle | als Festlegung kennzeichnen, Abstand anzeigen |
 | src/domain/communityCohort.ts:166 | minSample (kein Vorgabewert) | — n | statistische Konvention | Vor Einbau Mindestzahl begründen. |
+| src/domain/cycleStability.ts:24 | ROM 2, Sprung 12°/0.25, Effizienz 0.8, Umkehrungen 2, Wende 6° | wie genannt  | ohne Quelle | als Festlegung der App kennzeichnen |
 | src/domain/dataQuality.ts:115 | 3·SD und RELATIVE_OUTLIER_FLOOR, mind. 3 Vorwerte | 3 SD; 25 %; 3 SD, Anteil | statistische Konvention | Als Festlegung behalten. |
 | src/domain/depthReliability.ts:81 | DEFAULT_DEPTH | 0.5; 15; 0.06; 0.25; 0.2; 1 s; 0.25; 2 s; 120°/s; 0.5 s gemischt | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
 | src/domain/development.ts:36 | DEVELOPMENT_WEEKS | 12 Wochen | ohne Quelle | Behalten. |
 | src/domain/deviceProtocol.ts:71 | MIN_CYCLES (Geräteprüfprotokoll) | 20 Zyklen | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
 | src/domain/diagnosticProfile.ts:94 | Punkte +3/+1/+2/+1/-2; START 3 | 3 Punkte, Tests | ohne Quelle | Als Festlegung behalten. |
+| src/domain/diary.ts:149 | akut/chronisch 7/28, >=50 % Einträge, Trend ab 3; nutrition.ts OBSERVED_MIN_DAYS 14, Fenster 28, Spanne 21, 2 Wägungen | wie genannt d | statistische Konvention | als Festlegung der App kennzeichnen |
 | src/domain/durability.ts:41 | DURABILITY_MIN_BASELINE | 4 (plus 2 jüngste) Messungen | statistische Konvention | als Festlegung kennzeichnen (behalten) |
 | src/domain/durability.ts:154 | Mindestrunden / Lauf 1-2 gegen 7-8 | 3 Runden; je 2 Läufe Runden/Läufe | ohne Quelle | als Festlegung kennzeichnen |
 | src/domain/durability.ts:246 | confidence / cooldownDays | 0,8 ab 8 Punkten, sonst 0,6; 28 Tage Anteil / Tage | ohne Quelle | als Festlegung der App kennzeichnen |
@@ -566,6 +690,12 @@ KI-Lesung in zwei getrennten Durchgängen mit abschließendem Urteil. Freigegebe
 | src/domain/feedback/catalog.ts:224 | TECHNIQUE_PRIORITY | 25 Rang | ohne Quelle | behalten (Gestaltung, Produktentscheid) |
 | src/domain/feedback/observe.ts:58 | ROM_ROUNDING | 1 Grad bzw. Einheit | statistische Konvention | behalten |
 | src/domain/formProjection.ts:69 | MAX_HORIZON_FACTOR / DAYS; 95-%-Vorhersageintervall | 2 / 365 Faktor/Tage | statistische Konvention | behalten, als Festlegung kennzeichnen |
+| src/domain/fuelPlan.ts:79 | preCarbs, Ladung, Trinken, rasche Auffüllung, Protein je Mahlzeit, Rehydrierung | 1–4 g/kg; 10–12 g/kg 36–48 h bei >90 min; 5–10 ml/kg; 1.0–1.2 g/kg/h 4 h bei <8 h; 0.3 g/kg; 1250–1500 ml je kg  | belegt | behalten mit Quelle |
+| src/domain/fuelPlan.ts:88 | Rennen >= 120 min bei g60_90 | 120; 60–90 min; g/h | abweichend | Zeile 88 streichen: Die allgemeine Staffel intraSessionBand gibt über 150 min ohnehin 60–90 g/h. |
+| src/domain/fueling.ts:44 | CARB_BANDS | 3–5 / 5–7 / 6–10 / 8–12 g/kg/Tag | belegt | behalten mit Quelle |
+| src/domain/fueling.ts:56 | PROTEIN_BAND | 1.6–2.2 g/kg/Tag | abweichend | Behalten; im Quellentext ergänzen, dass Morton et al. Krafttraining untersucht haben und Thomas et al. allgemein 1,2–2,0 g/kg nennen. |
+| src/domain/fueling.ts:116 | intraSessionBand | <45 keine; <75 klein; <=150 30–60; darüber 60–90 min; g/h | belegt | behalten mit Quelle |
+| src/domain/fueling.ts:192 | Hinweisregeln: >=2 Einheiten/14 d, Sperre 14 d, giScore >=2 zweimal, je 2 Wägungen zwei Wochen; fuelPlan: Turnierlücke <10/<30 min, Verträglichkeit <=1 | wie genannt  | ohne Quelle | als Festlegung der App kennzeichnen |
 | src/domain/gait.ts:89 | GAIT_DEFAULTS und Ereigniserkennung (0.3/0.75 Sichtbarkeit, flach 15–55 %, Toleranzen) | 0.3; 0.75; 0.25; 0.15; 0.55; 0.2; 0.15 gemischt | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
 | src/domain/gait.ts:698 | Kadenz = 120 / Doppelschrittdauer; Schrittlänge = v / (Kadenz/60) | 120; 60 Schritte/min | belegt | behalten |
 | src/domain/gait.ts:924 | GAIT_MIN_FPS; MIN_FPS_EVENT_ANGLE 60; MIN_FPS_CYCLE 25 | 100; 60; 25 Bilder/s | ohne Quelle | als Festlegung der App kennzeichnen (bereits so) |
@@ -577,6 +707,7 @@ KI-Lesung in zwei getrennten Durchgängen mit abschließendem Urteil. Freigegebe
 | src/domain/groupCompare.ts:27 | COMPARABLE_WINDOW_DAYS | 180 Tage | ohne Quelle | Als Festlegung behalten. |
 | src/domain/groupHeatmap.ts:68 | PATTERN_MIN_ATHLETES / SHARE | 4; 0.5 Athleten, Anteil | ohne Quelle | Behalten als Festlegung. |
 | src/domain/groupStats.ts:20 | MIN_FOR_SPREAD; lineare Quantile | 4 Werte | statistische Konvention | Behalten. |
+| src/domain/health.ts:178 | EA_SOURCE; HEALTH_MIN_AGE 18 | 18 Jahre | ohne Quelle | Behalten; 18 als Produktfestlegung führen. |
 | src/domain/insightEngine.ts:154 | confidence 0,9/0,6/0,3 u. a.; cooldown 3-30 Tage | 0,9/0,6/0,3 Anteil/Tage | ohne Quelle | als Festlegung kennzeichnen; nicht als Wahrscheinlichkeit zeigen |
 | src/domain/insightEngine.ts:224 | Qualität 60 Tage; Bestleistung 14 (260); Regression ab 6 Werten, letzte 2 (309-313); Marker >=2 (379); 3 von 4 Tagen (404) | 60/14/6/2/3 Tage/Werte | ohne Quelle | als Festlegung kennzeichnen |
 | src/domain/insightEngine.ts:436 | pct >= 50; ab 14 Tagen | 50 % von 14 Tagen | ohne Quelle | Als Festlegung kennzeichnen; Vereinheitlichung mit dem Cockpit ist ein Produktentscheid. |
@@ -613,6 +744,7 @@ KI-Lesung in zwei getrennten Durchgängen mit abschließendem Urteil. Freigegebe
 | src/domain/reactionTime.ts:43 | ANTICIPATION_MS, TIMEOUT_MS | 100; 2000 ms | ohne Quelle | als Festlegung der App kennzeichnen (bereits so) |
 | src/domain/reactionTime.ts:47 | OUTLIER_Z, OUTLIER_MIN_MS, 1,4826·MAD | 3; 50 ms robuste Streuungen / ms | statistische Konvention | behalten; als Festlegung gekennzeichnet lassen |
 | src/domain/reactionTime.ts:55 | MIN_VALID_SHARE, MAX_FALSE_STARTS, rts>=3, refreshHz ±5 % | 0.5; 10; 3; 5 % Anteil / Anzahl | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
+| src/domain/readinessContext.ts:36 | BASELINE_DAYS 28, MIN 7, Alter <= 2 d, Band z = 1, Mindeststreuungen; checkin.ts: 28/3 Tage, 7/2 Werte, 1 Punkt | 28; 7; 2; 1  | statistische Konvention | als Festlegung der App kennzeichnen |
 | src/domain/referenceSelection.ts:256 | rank() | 100/80/60; A30 B20 C10; +5/+2 Punkte | ohne Quelle | Als Festlegung der App belassen. |
 | src/domain/repCounter.ts:91 | MIN_VISIBILITY (auch SIGNAL_MIN_VISIBILITY, MIN_POINT_VISIBILITY, BODY_MIN_VISIBILITY, DEFAULT_QUALITY 0.5/0.8) | 0.5 Sichtbarkeit 0–1 | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
 | src/domain/repCounter.ts:312 | VIEW_FRONT_MIN (= signals FRONT_MIN) | 0.5 Verhältnis / Grad | ohne Quelle | als Festlegung der App kennzeichnen (ist im Code so gekennzeichnet); an echten Aufnahmen bzw. durch eigene Streuung prüfen |
@@ -621,6 +753,9 @@ KI-Lesung in zwei getrennten Durchgängen mit abschließendem Urteil. Freigegebe
 | src/domain/repCounter.ts:862 | velocityLossPercent (schnellste der ersten zwei gegen letzte); Band: 40 künstliche Läufe, 99-%-Punkt, mind. 80 % gefunden | 2 Wdh.; 40; 0.99; 0.8 – | ohne Quelle | als Festlegung der App kennzeichnen; Band beibehalten |
 | src/domain/repCounter.ts:909 | SIDE_SWITCH_S | 0.5 s | ohne Quelle | als Festlegung der App kennzeichnen (im Code bereits so beschrieben) |
 | src/domain/repTempo.ts:96 | TEMPO_SIM_RUNS, MIN_FOUND, 99-%-Punkt, mind. 3 Wdh.; Referenz = erste zwei | 40; 0.8; 0.99; 3 – | statistische Konvention | behalten; Kennzeichnung als Untergrenze beibehalten |
+| src/domain/runMetrics.ts:120 | >=4900 m, VDOT >= Bestwert-2.5, 365 d (Zeile 111: 150 d); acuteChronic >=35 d; Wochenserie >=3; Schuh zuletzt <90 d | wie genannt  | ohne Quelle | als Festlegung der App kennzeichnen |
+| src/domain/runMetrics.ts:669 | restHr ?? 50; HFmax <= 215 (Zeile 170) | 50; 215 bpm | ohne Quelle | Behalten; Plausibilitätsgrenzen bei Gelegenheit vereinheitlichen. |
+| src/domain/runMetrics.ts:695 | paceAtVo2Fraction 0.62–0.70 | 62–70 % VDOT-VO2 | ohne Quelle | als Festlegung der App kennzeichnen (angelehnt an Daniels) |
 | src/domain/seasonPlan.ts:42 | CHECKPOINT_WEEKS; Fenster ±7 Tage; max. 4 Tests (Formcheck 2) | 12/6/2 Wochen vor Wettkampf | ohne Quelle | Begründung streichen, als Festlegung kennzeichnen |
 | src/domain/setLog.ts:31 | Wdh. 300; Last 0-1000 kg; RIR 0-10; RPE 1-10; Dauer <=36000 s; Distanz <=100000 m | 300 u. a. - | Plausibilitätsgrenze | behalten |
 | src/domain/setLog.ts:77 | RIR <= 5, sonst null | 5 Wdh. in Reserve | ohne Quelle | Grund dokumentieren oder angleichen |
@@ -638,3 +773,6 @@ KI-Lesung in zwei getrennten Durchgängen mit abschließendem Urteil. Freigegebe
 | src/domain/training.ts:179 | BLOCK_DAYS / BLOCK_MIN_SESSIONS / setsPerMuscle days | 28; 2; 7 Tage; Einheiten; Tage | ohne Quelle | 28 und 7 Tage als Festlegung kennzeichnen; Mindestzahl des früheren Blocks über MIN_POINTS_FOR_ERROR. |
 | src/domain/trainingBlock.ts:265 | MOVE_GRACE_DAYS; Nachbartag 1; event_close 2; crowded >=2 (268-284); openToDo 14 (245); Bericht +14 Tage (449) | 14; 1; 2; 2 Tage | ohne Quelle | als Festlegung kennzeichnen |
 | src/domain/trainingBlock.ts:556 | Wochen 1-26; Dauer<=600 min; Sätze 1-20; Wdh. 1-100; <=10 Teile; Erinnerung <=720 min (355) | 26/600/20/100/10/720 - | Plausibilitätsgrenze | behalten |
+| src/domain/workoutClock.ts:68 | CLOCK_PRESETS | 12×3:00/1:00, 3×5:00/1:00, 5×6:00, 8×20/10 u. a. s | ohne Quelle | behalten |
+| src/features/nutrition/FuelingPanels.tsx:132 | massLossPct > 2 | 2 % Körpermasse | belegt | behalten mit Quelle |
+| src/lib/metrics/endurance.ts:147 | TRAINING_ZONES | 0.81/0.89/0.96/1.02/1.2 Anteil Schwellen-HF | ohne Quelle | entfernen (ungenutzt), nach Prüfung |

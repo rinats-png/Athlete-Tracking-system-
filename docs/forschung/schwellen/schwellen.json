@@ -2,25 +2,24 @@
  "stand": "Endurteil",
  "gruppen": [
   "training",
+  "ausdauer-gesundheit",
   "bewegung",
   "kataloge",
   "kataloge2"
  ],
- "fehlende_gruppen": [
-  "ausdauer-gesundheit"
- ],
+ "fehlende_gruppen": [],
  "summe": {
   "urteil": {
-   "abweichend": 23,
-   "ohne_quelle": 133,
-   "plausibilitaetsgrenze": 11,
-   "belegt": 25,
-   "statistische_konvention": 20
+   "abweichend": 33,
+   "ohne_quelle": 148,
+   "plausibilitaetsgrenze": 12,
+   "belegt": 30,
+   "statistische_konvention": 22
   },
   "dringlichkeit": {
-   "hoch": 12,
-   "mittel": 42,
-   "niedrig": 158
+   "hoch": 15,
+   "mittel": 52,
+   "niedrig": 178
   }
  },
  "eintraege": [
@@ -459,6 +458,93 @@
    }
   },
   {
+   "gruppe": "ausdauer-gesundheit",
+   "id": "runFinding-hart-erholung",
+   "datei": "src/domain/runFinding.ts",
+   "zeile": 48,
+   "konstante": "hardSessions12w >= 3, Anteil >= 0.5",
+   "wert": "3; 50 %",
+   "einheit": "",
+   "verwendung": "Befund «harte Einheiten an der Schwelle».",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Gemessen wird nur, ob der Schwellenpuls erreicht wurde. Der Text schließt daraus «viel Reiz bei wenig Erholung dazwischen»; Erholung oder Abstand zwischen Einheiten geht nicht ein. Schwellen 3 und 50 % ohne Quelle.",
+   "vorschlag": "Halbsatz «— viel Reiz bei wenig Erholung dazwischen» in allen 8 Sprachen streichen; der Rest des Satzes ist reine Zählung. Mindestzahlen 3 und 50 % als Festlegung der App kennzeichnen.",
+   "dringlichkeit": "hoch",
+   "dringlichkeit_grund": "Unbelegtes Urteil über die Erholung.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "Begründung ergänzt",
+    "begruendung": "runFinding.ts:48–58 verwendet nur Zahl und Durchschnittspuls der harten Einheiten in 84 Tagen. Drei harte Einheiten im Abstand von vier Wochen lösen den Text «viel Reiz bei wenig Erholung dazwischen» (de.extra.json, runs.finding.hard_too_hard) genauso aus. Der Abstand wird sogar gerechnet (hardBackToBack), hier aber nicht genutzt. Mildernd: Marke «Hinweis, keine Diagnose»."
+   }
+  },
+  {
+   "gruppe": "ausdauer-gesundheit",
+   "id": "runFinding-umfang-form-evidenced",
+   "datei": "src/domain/runFinding.ts",
+   "zeile": 60,
+   "konstante": "form < -25; volume_jump basis 'evidenced'",
+   "wert": "-25",
+   "einheit": "Formpunkte",
+   "verwendung": "Befunde «Umfang gesprungen» und «stark belastet» tragen die Marke «Belegt durch deine Daten».",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Umfang: Der Sprung in Prozent ist gerechnet, die Marke deckt aber auch den Folgesatz «Größere Sprünge fallen vielen Läufern auf, bevor der Körper nachkommt». Die im Code genannte Studie (Nielsen et al. 2014, Laufanfänger) ist nach Angabe von Code und Register explorativ und statistisch nicht signifikant (HR 1,59; 95-%-KI 0,96–2,66; hier nicht erneut am Original gelesen) und trägt ihn nicht. Form: «stark belastet» hängt an der eigenen Grenze −25; Einheiten ohne Puls gehen mit geschätzter Last ein. Beides ist keine Belegung durch Daten.",
+   "vorschlag": "basis in beiden Befunden auf 'hint' setzen (zwei Wörter im Code, Marke «Hinweis, keine Diagnose» besteht schon in 8 Sprachen). Folgesatz zum Umfang streichen. Keine neue Zahl nötig. Dasselbe gilt für easy_too_hard (runFinding.ts:33): «locker» ist nach Tempo, Länge und Namen vermutet, die Zone aus einem geschätzten Schwellenpuls.",
+   "dringlichkeit": "hoch",
+   "dringlichkeit_grund": "Eine App-Festlegung erscheint als belegt.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": "run_volume_jump, run_form_banister",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "Zeilen, Abgleich und Vorschlag präzisiert",
+    "begruendung": "runFinding.ts:45 (volume_jump) und :69 (overload) setzen basis «evidenced»; RunsDashboard.tsx:78 zeigt dazu «Belegt durch deine Daten». Die Kilometerzahl stammt wirklich aus den Daten, die Grenzen und die Deutung nicht. Das Formelregister nennt die Formgrenzen selbst eine Festlegung der App und den Umfangssprung «Hinweis, kein Risikowert»."
+   }
+  },
+  {
+   "gruppe": "ausdauer-gesundheit",
+   "id": "runMetrics-wochenziel",
+   "datei": "src/domain/runMetrics.ts",
+   "zeile": 378,
+   "konstante": "w.runs >= 3",
+   "wert": "3",
+   "einheit": "Läufe je Woche",
+   "verwendung": "Zählt eine Woche als getroffen; der Befundtext «steady» sagt, das Wochenziel sei erreicht.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "abweichend",
+   "quellen": [],
+   "abgleich": "Kein Literaturproblem, sondern Widerspruch im Code: Gezählt werden Wochen mit mindestens 3 Läufen, gesagt wird «In {{hits}} der letzten 6 Wochen hast du dein Wochenziel erreicht». Das Wochenziel ist aber eine Kilometerzahl. Betroffene Texte in src/i18n/de.extra.json: runs.finding.steady.text (2872), runs.dash.week.sub (2745), runs.dash.week.ringsAlt, runs.finding.num.weeksHit («Wochen erreicht»), runs.insight.consistency.text («{{hits}} von 6 Wochen erreicht»). Zusätzlich: steady ist der Auffangbefund (runFinding.ts:84–94) und erscheint auch bei 0 von 6 Wochen, dann ebenfalls mit «Du bleibst dran … ein gutes Zeichen».",
+   "vorschlag": "Kleinste Lösung, nur Text (alle 8 Sprachen): «In {{hits}} der letzten 6 Wochen bist du mindestens dreimal gelaufen.», entsprechend «Wochen mit mindestens drei Läufen» in den vier anderen Texten. Den Satz «Nichts sticht heraus …» und «Du bleibst dran» nicht zeigen, wenn hits 0 ist. Ob stattdessen gegen das Kilometerziel gezählt werden soll, ist Produktentscheid. Die Zahl 3 bleibt eine Festlegung der App.",
+   "dringlichkeit": "hoch",
+   "dringlichkeit_grund": "Nutzer liest eine falsche Aussage über das eigene Training.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "Abgleich und Vorschlag ergänzt",
+    "begruendung": "Am Code nachvollzogen: consistency() (src/domain/runMetrics.ts:378) prüft nur w.runs >= 3; das Wochenziel (derivedWeeklyGoal, Zeile 361–364) ist der Kilometerschnitt der letzten vier Wochen. RunsDashboard.tsx:279–309 zeigt beides in derselben Karte. Beide Irrtümer sind möglich: drei Läufe zu 3 km bei einem Ziel von 40 km gelten als erreicht, zwei Läufe zu 25 km nicht."
+   }
+  },
+  {
    "gruppe": "training",
    "id": "training-block-threshold",
    "datei": "src/domain/training.ts",
@@ -558,6 +644,55 @@
     "zweitlesung": "entfällt (keine Quelle)",
     "geaendert": "nein",
     "begruendung": "Wirkt auf die gezeigte Wiederholungszahl oder den Grund «passt nicht zur Übung»; Wert nur an künstlichen bzw. Entwicklungsdaten abgestimmt. Nicht als falsch nachgewiesen, daher nicht «hoch»."
+   }
+  },
+  {
+   "gruppe": "ausdauer-gesundheit",
+   "id": "fueling-teamsport-kampfsport-baender",
+   "datei": "src/data/fuelRules.ts",
+   "zeile": 241,
+   "konstante": "carbsPerKg Kampf-, Fecht- und Teamsport",
+   "wert": "4–7, 3–6, 5–10, 4–7, 5–8 u. a.",
+   "einheit": "g/kg/Tag",
+   "verwendung": "Tages-Kohlenhydratziel je Disziplin.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [
+    {
+     "titel": "International society of sports nutrition position stand: nutrition and weight cut strategies for mixed martial arts and other combat sports",
+     "autoren": "Ricci et al.",
+     "jahr": 2025,
+     "doi": "10.1080/15502783.2025.2467909",
+     "url": "https://doi.org/10.1080/15502783.2025.2467909",
+     "fundstelle": "PMC11894756, Abschnitt Vorbereitung",
+     "was_die_quelle_sagt": "3–5 g/kg/Tag bei leichter, 8–12 bei intensiver Belastung; in der Gewichtsabnahme nicht unter 3–4 g/kg.",
+     "wert_in_quelle": "3–5; 8–12; >= 3–4",
+     "geltung": "Kampfsport",
+     "gelesen": "teilweise"
+    }
+   ],
+   "abgleich": "Die genauen Bänder je Disziplin stehen weder in Ricci 2025 noch in den gelesenen Teilen von Thomas 2016; es sind Arbeitsbereiche. Der Code führt teils selbst «extrapolation, low»; combat_weight trägt «moderate». Football/Court-Quellen wurden nicht je Band geprüft.",
+   "vorschlag": "Bänder als Festlegung der App kennzeichnen; bei combat_weight die Evidenz von 'moderate' auf 'low' setzen, weil das Band selbst nicht belegt ist (fuelRules.ts:241). Team- und Fechtbänder als nicht einzeln geprüft führen.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Disziplinwerte wirken genauer als belegt.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex",
+     "Crossref",
+     "Websuche"
+    ],
+    "suchbegriffe": [
+     "combat sports carbohydrate position stand"
+    ]
+   },
+   "formelregister": "fuel_sport_carbs_g_per_kg",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "abweichend: Zweitlesung nennt nur die Untergrenze 3–4 g/kg und 4–7 g/kg nach dem Wiegen",
+    "geaendert": "Fundstellen geklärt",
+    "begruendung": "Volltext geprüft, beide Lesungen haben recht: 3–5 g/kg für leichte und 8–12 für intensive Belastung stehen im Text (dort aus einer anderen Arbeit zitiert), 3–4 g/kg als Untergrenze im Fight Camp, 4–7 g/kg nur nach dem Wiegen. Ein Tagesband 4–7 für Kampfsport steht dort nicht."
    }
   },
   {
@@ -1892,6 +2027,55 @@
    }
   },
   {
+   "gruppe": "ausdauer-gesundheit",
+   "id": "hrv-fenster",
+   "datei": "src/domain/hrv.ts",
+   "zeile": 39,
+   "konstante": "HRV_SETTLE_S; HRV_MIN_ANALYSIS_S",
+   "wert": "30; 60",
+   "einheit": "s",
+   "verwendung": "Eingewöhnung und Mindestauswertdauer der RMSSD-Messung; Text «ab einer Minute verlässlich (Esco & Flatt 2014)».",
+   "art": "fenster",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "abweichend",
+   "quellen": [
+    {
+     "titel": "Ultra-short-term heart rate variability indexes at rest and post-exercise in athletes: evaluating the agreement with accepted recommendations",
+     "autoren": "Esco, Flatt",
+     "jahr": 2014,
+     "doi": null,
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4126289/",
+     "fundstelle": "Methode und Abstract (Journal of Sports Science and Medicine)",
+     "was_die_quelle_sagt": "60 s lnRMSSD stimmen bei College-Athleten ausreichend mit 5 min überein; die 60-s-Abschnitte lagen nach mehreren Minuten Ruhe in Rückenlage.",
+     "wert_in_quelle": "60 s",
+     "geltung": "College-Athleten, Rückenlage",
+     "gelesen": "teilweise"
+    }
+   ],
+   "abgleich": "Die 60 s sind belegt, die Eingewöhnung von nur 30 s ist es durch diese Quelle nicht (Ruhephase deutlich länger). Geprüft wurde lnRMSSD.",
+   "vorschlag": "Text: «Eine Minute stimmte bei College-Athleten nach zehn Minuten Ruhe im Liegen gut mit fünf Minuten überein (Esco & Flatt 2014)». Die 30 s Einschwingen als Festlegung der App kennzeichnen.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Verlässlichkeit wird ohne die Messbedingung zugesagt.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex",
+     "Crossref",
+     "Websuche"
+    ],
+    "suchbegriffe": [
+     "ultra-short-term HRV athletes 60 s"
+    ]
+   },
+   "formelregister": "hrv_rmssd_ms",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Vorschlag gekürzt",
+    "begruendung": "Nachgelesen: 60-s-Abschnitte aus den letzten 5 von 10 min Ruhe in Rückenlage, lnRMSSD, College-Athleten. Der Methodentext «ab einer Minute verlässlich» (de.extra.json:2331) nennt diese Bedingung nicht. Die Anleitung verlangt Liegen am Morgen, aber keine Ruhezeit."
+   }
+  },
+  {
    "gruppe": "training",
    "id": "insights-luecke",
    "datei": "src/domain/insights.ts",
@@ -2066,6 +2250,227 @@
    }
   },
   {
+   "gruppe": "ausdauer-gesundheit",
+   "id": "nutrition-kcal-je-kg",
+   "datei": "src/domain/nutrition.ts",
+   "zeile": 32,
+   "konstante": "KCAL_PER_KG",
+   "wert": "7700",
+   "einheit": "kcal/kg",
+   "verwendung": "Schätzt aus Gewichtsverlauf und Protokoll den beobachteten Tagesumsatz.",
+   "art": "faktor",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "abweichend",
+   "quellen": [
+    {
+     "titel": "What is the required energy deficit per unit weight loss?",
+     "autoren": "Hall",
+     "jahr": 2008,
+     "doi": "10.1038/sj.ijo.0803720",
+     "url": "https://doi.org/10.1038/sj.ijo.0803720",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "Die Faustregel 32,2 MJ/kg passt ungefähr bei Adipösen mit über 30 kg Körperfett, überschätzt aber das nötige Defizit je kg bei Menschen mit weniger Fett.",
+     "wert_in_quelle": "32,2 MJ/kg (rund 7700 kcal/kg)",
+     "geltung": "Modellrechnung zu Gewichtsverlust",
+     "gelesen": "abstract"
+    }
+   ],
+   "abgleich": "Athleten sind meist schlank; der Faktor ist für sie vermutlich zu hoch. Kurzfristige Gewichtsschwankungen (Wasser) kommen hinzu.",
+   "vorschlag": "Im Text zum beobachteten Umsatz ergänzen: «grobe Näherung, bei wenig Körperfett ungenauer». Keine neue Zahl. Eine Spanne nur, wenn dafür eine Quelle vorliegt.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Zahl kann systematisch verzerrt sein.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex",
+     "Crossref",
+     "Websuche"
+    ],
+    "suchbegriffe": [
+     "energy deficit per unit weight loss"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "nein",
+    "begruendung": "Verwendung in observedTdeeFormula (nutrition.ts:124) bestätigt; der Wert erscheint als «beobachteter» Umsatz vorne (NutritionScreen.tsx:90–94). Die Quelle wurde hier nicht erneut geöffnet, beide Lesungen stimmen überein. Zu hoher Faktor überschätzt den Umsatz bei Gewichtsverlust und unterschätzt ihn bei Zunahme."
+   }
+  },
+  {
+   "gruppe": "ausdauer-gesundheit",
+   "id": "nutrition-mifflin-fehler",
+   "datei": "src/domain/nutrition.ts",
+   "zeile": 42,
+   "konstante": "MIFFLIN_ERROR_PCT",
+   "wert": "10",
+   "einheit": "%",
+   "verwendung": "Nutzertext «Schätzfehler etwa ±10 %».",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "abweichend",
+   "quellen": [
+    {
+     "titel": "Comparison of Predictive Equations for Resting Metabolic Rate in Healthy Nonobese and Obese Adults: A Systematic Review",
+     "autoren": "Frankenfield, Roth-Yousey, Compher",
+     "jahr": 2005,
+     "doi": "10.1016/j.jada.2005.02.005",
+     "url": "https://doi.org/10.1016/j.jada.2005.02.005",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "Mifflin-St Jeor sagt den Ruheumsatz bei mehr Personen als andere Gleichungen auf 10 % genau voraus; bei Einzelnen bleiben erhebliche Fehler, ältere Erwachsene und Minderheiten sind unterrepräsentiert.",
+     "wert_in_quelle": "within 10 % (Anteil der Personen, keine Fehlergrenze)",
+     "geltung": "Gesunde Erwachsene, keine Sportpopulation",
+     "gelesen": "abstract"
+    },
+    {
+     "titel": "A new predictive equation for resting energy expenditure in healthy individuals",
+     "autoren": "Mifflin, St Jeor, Hill, Scott",
+     "jahr": 1990,
+     "doi": "10.1093/ajcn/51.2.241",
+     "url": "https://doi.org/10.1093/ajcn/51.2.241",
+     "fundstelle": "Titel/DOI geprüft, Inhalt nicht gelesen",
+     "was_die_quelle_sagt": "Ursprung der Gleichung.",
+     "wert_in_quelle": "",
+     "geltung": "Erwachsene",
+     "gelesen": "sekundaer"
+    }
+   ],
+   "abgleich": "±10 % liest sich als Obergrenze; die Quelle sagt nur, dass viele, nicht alle, innerhalb von 10 % liegen.",
+   "vorschlag": "Text: «trifft bei vielen, nicht allen Erwachsenen auf etwa 10 % genau». Produktentscheid: unter 19 Jahren keinen Wert zeigen oder den Geltungsbereich nennen.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Genauigkeit wird zu gut dargestellt.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex",
+     "Crossref",
+     "Websuche"
+    ],
+    "suchbegriffe": [
+     "Mifflin St Jeor accuracy systematic review"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "nein",
+    "begruendung": "Text nutrition.reference.formula (de.json:2028) bestätigt: «Schätzfehler etwa ±10 %». Das Abstract nennt keinen Anteil und keine Fehlergrenze. Die Gleichung wurde an 19- bis 78-Jährigen gewonnen; der Code rechnet auch für Jüngere."
+   }
+  },
+  {
+   "gruppe": "ausdauer-gesundheit",
+   "id": "nutrition-pal",
+   "datei": "src/domain/nutrition.ts",
+   "zeile": 45,
+   "konstante": "PAL_LEVELS (Vorgabe 1.55)",
+   "wert": "1.2 / 1.375 / 1.55 / 1.725 / 1.9",
+   "einheit": "",
+   "verwendung": "Multipliziert den Ruheumsatz zum Tagesbedarf.",
+   "art": "faktor",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "abweichend",
+   "quellen": [
+    {
+     "titel": "Human energy requirements (FAO/WHO/UNU)",
+     "autoren": "FAO/WHO/UNU",
+     "jahr": 2004,
+     "doi": null,
+     "url": "https://www.fao.org/4/y5686e/y5686e07.htm",
+     "fundstelle": "Tabelle 5.3",
+     "was_die_quelle_sagt": "Lebensstile: sitzend/leicht 1.40–1.69, aktiv 1.70–1.99, sehr aktiv 2.00–2.40.",
+     "wert_in_quelle": "1.40–2.40",
+     "geltung": "Erwachsene Bevölkerung; keine freie Lizenz geprüft, nur Fundstelle und Spannen",
+     "gelesen": "teilweise"
+    }
+   ],
+   "abgleich": "Die App-Stufen stammen nicht aus dieser Quelle und liegen tiefer (1.2 unter der Untergrenze 1.40; Maximum 1.9 statt 2.40). Eine Quelle für die fünf Stufen wurde nicht gefunden.",
+   "vorschlag": "Kleinste Lösung: im Text ergänzen, dass die Stufen eine übliche Rechnerkonvention ohne geprüfte Quelle sind. Umstellung auf FAO-Klassen ist Produktentscheid (ändert angezeigte Bedarfswerte).",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Bei Ausdauerathleten kann der Bedarf zu niedrig geschätzt werden.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex",
+     "Crossref",
+     "Websuche",
+     "FAO"
+    ],
+    "suchbegriffe": [
+     "physical activity level classification FAO"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Vorschlag gekürzt",
+    "begruendung": "FAO-Spannen 1,40–1,69 / 1,70–1,99 / 2,00–2,40 auf der Seite nachgelesen. Der Nutzer wählt die Stufe selbst, der Text nennt sie Selbstauskunft."
+   }
+  },
+  {
+   "gruppe": "ausdauer-gesundheit",
+   "id": "readiness-schlaf-alter",
+   "datei": "src/domain/readiness.ts",
+   "zeile": 134,
+   "konstante": "sleepLean / SLEEP_TARGET_MINUTES",
+   "wert": "günstig >= 7 h, ungünstig < 6 h; Ziel 480 min",
+   "einheit": "h",
+   "verwendung": "Stuft den Schlaf im Check-in als günstig/mittel/ungünstig ein, unabhängig vom Alter.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "abweichend",
+   "quellen": [
+    {
+     "titel": "Recommended Amount of Sleep for a Healthy Adult: A Joint Consensus Statement",
+     "autoren": "Watson et al.",
+     "jahr": 2015,
+     "doi": "10.5665/sleep.4716",
+     "url": "https://doi.org/10.5665/sleep.4716",
+     "fundstelle": "PMC4434546, Empfehlung",
+     "was_die_quelle_sagt": "Erwachsene sollen regelmäßig 7 oder mehr Stunden je Nacht schlafen.",
+     "wert_in_quelle": ">= 7 h",
+     "geltung": "18–60 Jahre; Gesundheit, nicht sportliche Leistung",
+     "gelesen": "teilweise"
+    },
+    {
+     "titel": "Recommended Amount of Sleep for Pediatric Populations: A Consensus Statement",
+     "autoren": "Paruthi et al.",
+     "jahr": 2016,
+     "doi": "10.5664/jcsm.5866",
+     "url": "https://doi.org/10.5664/jcsm.5866",
+     "fundstelle": "PMC4877308, Empfehlungen",
+     "was_die_quelle_sagt": "6–12 Jahre: 9 bis 12 Stunden je 24 h; 13–18 Jahre: 8 bis 10 Stunden.",
+     "wert_in_quelle": "9–12 h; 8–10 h",
+     "geltung": "Kinder und Jugendliche",
+     "gelesen": "teilweise"
+    }
+   ],
+   "abgleich": "Für Erwachsene passt die Grenze 7 h; beide Empfehlungen gelten für regelmäßigen Schlaf, die App stuft eine einzelne Nacht ein. Bei Minderjährigen wird 7:00 h als günstig und 6:00–6:59 h als mittel geführt, beides unter der Empfehlung für 13–18 Jahre (8–10 h je 24 h, also samt Nickerchen). Mit 18 Jahren überlappen die beiden Papiere. Ungünstig unter 6 h und das Ziel 8 h sind Festlegungen der App; sie stehen nicht in den gelesenen Empfehlungen.",
+   "vorschlag": "Kleinste Lösung: Unter 18 Jahren (Alter am Testtag über ageAt, minor-Regel vorhanden) die Schlafdauer nur als Zahl zeigen, ohne günstig/mittel/ungünstig. Kommt ohne neue Schwelle und ohne Gesundheitsaussage aus. Alternative als Produktentscheid: günstig für 13–17 erst ab 8 h, für 6–12 ab 9 h (Paruthi et al. 2016). In keinem Fall einen Rat oder eine Warnung zum Schlaf ausgeben. Offen und mitzuentscheiden: Verhalten ohne Geburtsdatum. 6 h und 8 h als Festlegung der App kennzeichnen.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Einstufung für Minderjährige widerspricht der Konsensempfehlung und es gibt keinen Altersschutz; sichtbar ist sie aber nur für Vorleseprogramme.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex",
+     "Crossref",
+     "Websuche"
+    ],
+    "suchbegriffe": [
+     "recommended amount of sleep consensus adult / pediatric"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Dringlichkeit von hoch auf mittel; Vorschlag vorsichtiger",
+    "begruendung": "Beide Empfehlungen auf den PMC-Seiten nachgelesen (über Seitenabruf): ab 7 h für Erwachsene, 8–10 h für 13–18, 9–12 h für 6–12 Jahre. Kein Schutz im Code: readinessParts() und readinessScore() bekommen kein Alter; isMinor wird nur bei der Pulsfreigabe in Plänen benutzt (AssignmentShares.tsx, PlanOffersPanel.tsx), HEALTH_MIN_AGE sperrt nur den Gesundheitsbereich, ageClass ist nur Anzeige und Vergleichsgruppe. Herabgestuft, weil die Einstufung «günstig» sichtbar nicht als Wort erscheint: ReadinessBreakdown.tsx schreibt nur «ungünstig» aus, «günstig» steht allein im Text für Vorleseprogramme. Sehende Jugendliche sehen also keine falsche Zusage, sondern keinen Hinweis; mit Vorleseprogramm wird «günstig» vorgelesen. Der Haftungstext (readiness.disclaimer) schließt eine gesundheitliche Bewertung aus."
+   }
+  },
+  {
    "gruppe": "kataloge",
    "id": "referenceSelection-stufen",
    "datei": "src/domain/referenceSelection.ts",
@@ -2124,6 +2529,35 @@
    }
   },
   {
+   "gruppe": "ausdauer-gesundheit",
+   "id": "runFinding-mindestzahlen",
+   "datei": "src/domain/runFinding.ts",
+   "zeile": 24,
+   "konstante": ">=6 lockere Läufe & >=50 % über Z2; Fortschritt <= -10 s/km, >=10 Läufe; VDOT-Hinweis <= 90 Tage",
+   "wert": "6; 50 %; 10 s/km; 10; 90 d",
+   "einheit": "",
+   "verwendung": "Ab wann ein Befund erscheint und als belegt gilt.",
+   "art": "mindestzahl",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Festlegungen der App. Der Fortschrittsbefund prüft die Differenz nicht gegen die Streuung des Tempos bei gleichem Puls, trägt ab 10 Läufen aber «evidenced». Der Text selbst wertet nicht.",
+   "vorschlag": "Kleinste Lösung: basis bei progress immer 'hint'. Später gegen die eigene Streuung prüfen (Hausregel 7).",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Fortschritt kann Rauschen sein.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": "run_pace_same_hr",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "Abgleich gemildert",
+    "begruendung": "Der Text zum Fortschritt ist neutral («hat sich bewegt», Unterschied in Sekunden) und behauptet keine Verbesserung. Zu beanstanden bleibt die Marke «Belegt durch deine Daten» ab 10 Läufen ohne Prüfung gegen die Streuung."
+   }
+  },
+  {
    "gruppe": "training",
    "id": "plan-budget",
    "datei": "src/domain/trainingPlan.ts",
@@ -2150,6 +2584,214 @@
     "zweitlesung": "entfällt (keine Quelle)",
     "geaendert": "Kennzeichnung berichtigt",
     "begruendung": "trainingPlan.ts:15-25 erklärt die Regeln ausdrücklich zu Produktentscheidungen und zum Teil der fachlichen Prüfung. Offen bleibt der Verweis auf eine nicht genannte «Concurrent-Training-Literatur» (Regel 6)."
+   }
+  },
+  {
+   "gruppe": "ausdauer-gesundheit",
+   "id": "runsdashboard-schuh-km",
+   "datei": "src/i18n/de.extra.json",
+   "zeile": 2918,
+   "konstante": "runs.insight.gear; Strich bei 700 km (src/features/runs/RunsDashboard.tsx Zeile 700)",
+   "wert": "600–800; 700; Skala 800",
+   "einheit": "km",
+   "verwendung": "Rät, den Laufschuh zu prüfen.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [
+    {
+     "titel": "A prospective study of running injuries: the Vancouver Sun Run «In Training» clinics",
+     "autoren": "Taunton et al.",
+     "jahr": 2003,
+     "doi": "10.1136/bjsm.37.3.239",
+     "url": "https://doi.org/10.1136/bjsm.37.3.239",
+     "fundstelle": "Abstract, PMC1724633",
+     "was_die_quelle_sagt": "Das Alter der Laufschuhe trug zum Verletzungsmodell bei; eine Kilometergrenze nennt das Abstract nicht.",
+     "wert_in_quelle": "keine",
+     "geltung": "Freizeitläufer im 13-Wochen-Programm",
+     "gelesen": "abstract"
+    }
+   ],
+   "abgleich": "Keine Quelle für eine Kilometergrenze gefunden.",
+   "vorschlag": "Kleinste Lösung: «Faustregel ohne feste Grenze» in den Text und Marke auf 'hint'. Sauberer, aber Produktentscheid: Kilometer nur als Zahl zeigen, ohne Strich und Warnfarbe.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Zahl wirkt wie gesicherte Empfehlung.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex",
+     "Websuche"
+    ],
+    "suchbegriffe": [
+     "running shoe mileage midsole degradation",
+     "shoe age injury prospective cohort"
+    ]
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Zeilen ergänzt",
+    "begruendung": "Drei Zahlen ohne Quelle erreichen den Nutzer: Text «Ab etwa 600 bis 800 km» (de.extra.json:2918), Strich bei 700 km (runs.dash.shoes.sub, RunsDashboard.tsx:700) und Warnfarbe ab 600 km (RunsDashboard.tsx:699). Dazu die Marke «Belegt durch deine Daten» (runFinding.ts, gear)."
+   }
+  },
+  {
+   "gruppe": "ausdauer-gesundheit",
+   "id": "strength-sinclair-zyklus-2025",
+   "datei": "src/lib/metrics/strength.ts",
+   "zeile": 66,
+   "konstante": "SINCLAIR_COEFFICIENTS (cycle 2021-2024, A und b beider Geschlechter)",
+   "wert": "2021–2024",
+   "einheit": "",
+   "verwendung": "Sinclair-Punkte für alle Hebungen, auch ab 2025.",
+   "art": "faktor",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "abweichend",
+   "quellen": [
+    {
+     "titel": "Male Sinclair Coefficients (2025-2028)",
+     "autoren": "Alberta Weightlifting Association, Kopie beim polnischen Verband (pzpc.pl)",
+     "jahr": null,
+     "doi": null,
+     "url": "https://pzpc.pl/download/file/7343",
+     "fundstelle": "ganze Tafel Körpermasse → Koeffizient, Kopf «Affiliated with the WCH and IWF»",
+     "was_die_quelle_sagt": "Eigene Anpassung: A = 0,7007678, b = 201,159.",
+     "wert_in_quelle": "1693 Tafelwerte, alle auf 5e-7 getroffen mit A = 0,700767819 und b = 201,159",
+     "geltung": "Zyklus 2025–2028",
+     "gelesen": "sekundaer"
+    },
+    {
+     "titel": "Female Sinclair Coefficients (2025-2028)",
+     "autoren": "Alberta Weightlifting Association, Kopie beim polnischen Verband (pzpc.pl)",
+     "jahr": null,
+     "doi": null,
+     "url": "https://pzpc.pl/download/file/7344",
+     "fundstelle": "ganze Tafel Körpermasse → Koeffizient, Kopf «Affiliated with the WCH and IWF»",
+     "was_die_quelle_sagt": "Eigene Anpassung: A = 0,6741080, b = 163,918.",
+     "wert_in_quelle": "1361 Tafelwerte, alle auf 5e-7 getroffen mit A = 0,674107991 und b = 163,918",
+     "geltung": "Zyklus 2025–2028",
+     "gelesen": "sekundaer"
+    },
+    {
+     "titel": "Sinclair calculator",
+     "autoren": "rpetraining.com (privater Rechner)",
+     "jahr": null,
+     "doi": null,
+     "url": "https://rpetraining.com/sinclair-calculator",
+     "fundstelle": "Erläuterungstext",
+     "was_die_quelle_sagt": "2025–2028: Männer A = 0.700767819, b = 201.159; Frauen A = 0.674107991, b = 163.918. Rät, den Satz des Jahres zu nehmen, in dem gehoben wurde.",
+     "wert_in_quelle": "wie genannt",
+     "geltung": "Zyklus 2025–2028",
+     "gelesen": "sekundaer"
+    }
+   ],
+   "abgleich": "Für 2025–2028 gibt es neue Tafeln; die App rechnet mit dem abgelaufenen Zyklus. Wirkung gegen den heutigen Code: Frauen 50 kg/60 kg Last 92,31 → 90,66 (−1,65 Punkte, −1,8 %); 60/80 108,23 → 107,53 (−0,70); 75/90 107,30 → 107,64 (+0,34); 90/100 110,27 → 111,10 (+0,82). Männer 60/90 138,46 → 140,50 (+2,04, +1,5 %); 75/110 145,88 → 147,93 (+2,05); 90/130 156,29 → 158,29 (+1,99); 110/150 165,83 → 167,59 (+1,76). Die App nennt den Zyklus im Formelregister und schreibt, 2025–2028 sei «zu prüfen»; sie behauptet also nichts Falsches, der Wert ist aber veraltet. Zudem rechnet sie mit einer Einzelhebung (geschätztes 1RM), nicht mit dem Zweikampf.",
+   "vorschlag": "Entscheidung des Nutzers, weil gespeicherte Werte und Verläufe betroffen sind. Empfehlung bei Zustimmung: Koeffizienten nach Datum der Hebung wählen (bis Ende 2024 alter, danach neuer Zyklus), Zyklus am Ergebnis nennen, Werte verschiedener Zyklen nicht als Verbesserung oder Verschlechterung vergleichen, DERIVE_VERSION erhöhen. Vorher möglichst ein IWF-Dokument gegenlesen. Kleinste Zwischenlösung: Registertext von «ist zu prüfen» auf «für 2025–2028 gibt es neue Werte, die App rechnet noch mit 2021–2024» ändern.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Veraltete Koeffizienten, Unterschied bis rund 2 Punkte; Zyklus ist in der App ausgewiesen.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "pzpc.pl",
+     "bcweightlifting.ca",
+     "rpetraining.com",
+     "iwf.sport (403)"
+    ],
+    "suchbegriffe": [
+     "Sinclair Coefficients 2025-2028"
+    ]
+   },
+   "formelregister": "sinclair_points",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "nur in der Zweitlesung enthalten",
+    "geaendert": "neuer Eintrag",
+    "begruendung": "Beide Tafeln selbst geladen und zurückgerechnet; Anpassung und Rechnerseite ergeben dieselben Parameter. Belegstufe sekundär: Provinzverband und privater Rechner, kein IWF-Dokument lesbar (403)."
+   }
+  },
+  {
+   "gruppe": "ausdauer-gesundheit",
+   "id": "strength-sinclair-b-frauen",
+   "datei": "src/lib/metrics/strength.ts",
+   "zeile": 68,
+   "konstante": "SINCLAIR_COEFFICIENTS.female.b",
+   "wert": "153.655",
+   "einheit": "kg",
+   "verwendung": "Sinclair-Punkte der Frauen.",
+   "art": "faktor",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "abweichend",
+   "quellen": [
+    {
+     "titel": "Sinclair Formula (Zyklus 2021–2024)",
+     "autoren": "BC Weightlifting (Verbandsseite, nicht die IWF)",
+     "jahr": 2021,
+     "doi": null,
+     "url": "https://bcweightlifting.ca/sinclair-formula",
+     "fundstelle": "Konstanten",
+     "was_die_quelle_sagt": "Frauen: Koeffizient 0.787004341, Höchstgewicht 153.757; Männer: 0.722762521 und 193.609. «The above formulae are for the 2021-2024 cycle.»",
+     "wert_in_quelle": "b = 153.757",
+     "geltung": "Zyklus 2021–2024",
+     "gelesen": "sekundaer"
+    },
+    {
+     "titel": "Female Sinclair Coefficients (2021-2024)",
+     "autoren": "Alberta Weightlifting Association, Kopie beim polnischen Verband (pzpc.pl)",
+     "jahr": null,
+     "doi": null,
+     "url": "https://pzpc.pl/download/file/5813",
+     "fundstelle": "ganze Tafel Körpermasse → Koeffizient, Kopf «Affiliated with the WCH and IWF»",
+     "was_die_quelle_sagt": "Tafel ohne Angabe von A und b. Eigene Anpassung ohne Vorwissen: A = 0,7870044, b = 153,757.",
+     "wert_in_quelle": "1259 Tafelwerte, alle auf 5e-7 getroffen mit A = 0,787004341 und b = 153,757",
+     "geltung": "Zyklus 2021–2024",
+     "gelesen": "sekundaer"
+    },
+    {
+     "titel": "Male Sinclair Coefficients (2021-2024)",
+     "autoren": "Alberta Weightlifting Association, Kopie beim polnischen Verband (pzpc.pl)",
+     "jahr": null,
+     "doi": null,
+     "url": "https://pzpc.pl/download/file/5814",
+     "fundstelle": "ganze Tafel Körpermasse → Koeffizient, Kopf «Affiliated with the WCH and IWF»",
+     "was_die_quelle_sagt": "Eigene Anpassung: A = 0,7227624, b = 193,609.",
+     "wert_in_quelle": "1617 Tafelwerte, alle auf 5e-7 getroffen mit den Männerwerten der App",
+     "geltung": "Zyklus 2021–2024",
+     "gelesen": "sekundaer"
+    },
+    {
+     "titel": "The Sinclair Coefficients for the Olympiad January 1, 2017 to December 31, 2020",
+     "autoren": "Alberta Weightlifting Association (Kopie bei BC Weightlifting)",
+     "jahr": 2017,
+     "doi": null,
+     "url": "https://bcweightlifting.ca/documents/sinclair/Sinclair_Coefficients_2017.pdf",
+     "fundstelle": "Seite 1, Tabelle A und b",
+     "was_die_quelle_sagt": "Frauen A 0.783497476, b 153.655 kg; Männer A 0.751945030, b 175.508 kg.",
+     "wert_in_quelle": "b Frauen = 153,655",
+     "geltung": "Zyklus 2017–2020",
+     "gelesen": "teilweise"
+    }
+   ],
+   "abgleich": "Der Code kombiniert A aus 2021–2024 mit b aus 2017–2020. Wirkung (Körpermasse, Last): 50 kg, 60 kg: 92,31 statt 92,36 Punkte; 60 kg, 80 kg: 108,23 statt 108,28; 75 kg, 90 kg: 107,30 statt 107,34; 90 kg, 100 kg: 110,27 statt 110,30. Die Anzeige mit einer Nachkommastelle ändert sich in rund einem Drittel der Fälle um 0,1. Männerwerte stimmen. Der Prüffall tests/sportwissenschaft.spec.ts:195–196 schreibt den falschen Wert fest; docs/r11/sportwissenschaft.md (K4) führt ihn ebenfalls und sagt selbst, das Dokument sei nicht geprüft.",
+   "vorschlag": "Tippfehlerkorrektur b = 153.757 (sekundär belegt), Prüffall auf 1,353466 bei 60 kg, Quelle im Register und in K4 anpassen, DERIVE_VERSION erhöhen (metricContract.ts:162–174 verlangt das). Gespeicherte Werte (result.metrics) werden nicht neu gerechnet; ob alte Frauenwerte nachgerechnet werden, ist Entscheidung des Nutzers. Wird ohnehin auf 2025–2028 umgestellt, beides in einem Schritt.",
+   "dringlichkeit": "mittel",
+   "dringlichkeit_grund": "Nachweislich falscher Wert unter dem Namen einer veröffentlichten Formel, Wirkung aber nur wenige Hundertstel Punkte.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex",
+     "Crossref",
+     "Websuche"
+    ],
+    "suchbegriffe": [
+     "IWF Sinclair coefficient 2021-2024 b 153.757",
+     "Sinclair 2025-2028"
+    ]
+   },
+   "formelregister": "sinclair_points",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Dringlichkeit von hoch auf mittel; Quellen um selbst nachgerechnete Tafeln ergänzt",
+    "begruendung": "Tafel 2021–2024 selbst geladen und ohne vorgegebene Parameter angepasst: b = 153,757. Mit dem Wert der App werden 1255 von 1259 Tafelwerten verfehlt (höchstens 0,0021 bei 28 kg). 153,655 steht im Dokument zum Zyklus 2017–2020. Belegstufe sekundär: iwf.sport antwortete mit 403, kein IWF-Dokument zu 2021–2024 gelesen. Herabgestuft, weil die Wirkung unter 0,15 % liegt."
    }
   },
   {
@@ -2311,6 +2953,35 @@
    }
   },
   {
+   "gruppe": "ausdauer-gesundheit",
+   "id": "heartRateStraps-herstellerangaben",
+   "datei": "src/data/heartRateStraps.ts",
+   "zeile": 23,
+   "konstante": "HEART_RATE_STRAPS",
+   "wert": "Fähigkeiten je Gurt",
+   "einheit": "",
+   "verwendung": "Sagt, welches Gerät RR-Intervalle liefert.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Herstellerangaben, hier nicht nachgeprüft.",
+   "vorschlag": "als Herstellerangabe kennzeichnen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Geräteinfo.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Niedrige Dringlichkeit; Einordnung als Festlegung ohne Quelle übernommen, nicht einzeln nachgeprüft."
+   }
+  },
+  {
    "gruppe": "training",
    "id": "messfehler-festlegungen",
    "datei": "src/data/measurementError.ts",
@@ -2458,6 +3129,35 @@
     "zweitlesung": "entfällt (keine Quelle)",
     "geaendert": "nein",
     "begruendung": "Niedrige Dringlichkeit; Einordnung der Erstlesung übernommen, Code nicht erneut vollständig gelesen."
+   }
+  },
+  {
+   "gruppe": "ausdauer-gesundheit",
+   "id": "paceRules-grenzen",
+   "datei": "src/data/paceRules.ts",
+   "zeile": 74,
+   "konstante": "minM 1500, maxM 42195, maxAgeDays 365; Text «gültig für etwa 3,5–230 min»",
+   "wert": "1500; 42195; 365; 3,5–230",
+   "einheit": "m; d; min",
+   "verwendung": "Welche Leistungen für Tempoableitungen zählen.",
+   "art": "fenster",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Die 3,5–230 min sind laut Codekommentar sekundär übernommen; hier nicht an der Primärquelle geprüft. Evidenz im Code «low».",
+   "vorschlag": "als Festlegung bzw. Sekundärangabe kennzeichnen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Bereits als schwach markiert.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": "run_race_riegel",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Niedrige Dringlichkeit; Einordnung als Festlegung ohne Quelle übernommen, nicht einzeln nachgeprüft."
    }
   },
   {
@@ -2643,6 +3343,48 @@
     "zweitlesung": "entfällt (keine Quelle)",
     "geaendert": "nein",
     "begruendung": "Text und Verwendung nachgelesen; Einschätzung ohne Messurteil."
+   }
+  },
+  {
+   "gruppe": "ausdauer-gesundheit",
+   "id": "supplements-beta-alanin",
+   "datei": "src/data/supplements.ts",
+   "zeile": 20,
+   "konstante": "beta_alanine Belastungsdauer",
+   "wert": "0,5–10",
+   "einheit": "min",
+   "verwendung": "Text zur Wirkung von Beta-Alanin.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "belegt",
+   "quellen": [
+    {
+     "titel": "IOC consensus statement: dietary supplements and the high-performance athlete",
+     "autoren": "Maughan et al.",
+     "jahr": 2018,
+     "doi": "10.1136/bjsports-2018-099027",
+     "url": "https://doi.org/10.1136/bjsports-2018-099027",
+     "fundstelle": "PMC5867441, Tabelle Beta-Alanin (CC BY-NC)",
+     "was_die_quelle_sagt": "Kleiner, möglicherweise bedeutsamer Nutzen (~0,2–3 %) bei Belastungen von 30 s bis 10 min.",
+     "wert_in_quelle": "30 s–10 min",
+     "geltung": "Hochleistungsathleten",
+     "gelesen": "teilweise"
+    }
+   ],
+   "abgleich": "Stimmt. Die Einstufungen der übrigen Präparate wurden nicht einzeln nachgeprüft.",
+   "vorschlag": "behalten mit Quelle",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Belegt.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "nein",
+    "begruendung": "Niedrige Dringlichkeit; beide Lesungen stimmen überein, Quelle hier nicht erneut geöffnet."
    }
   },
   {
@@ -3842,6 +4584,35 @@
    }
   },
   {
+   "gruppe": "ausdauer-gesundheit",
+   "id": "plausibilitaet-puls-aktivitaet",
+   "datei": "src/domain/activityFiles.ts",
+   "zeile": 107,
+   "konstante": "Puls 30–230 (max 60–230), Kadenz 1–300 (<120 bei Lauf verdoppelt), Distanz 1–1 000 000 m, Dauer 7 d, Höhe 0–20000, kcal 1–50000; activityImport.ts Z. 275; liveHr.ts Z. 10; runTrack.ts (30 m, 12 m/s); targetPace.ts Z. 30",
+   "wert": "wie genannt",
+   "einheit": "",
+   "verwendung": "Verwirft offensichtlich falsche Import- und Messwerte.",
+   "art": "plausibilitaetsgrenze",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "plausibilitaetsgrenze",
+   "quellen": [],
+   "abgleich": "Keine Normen. HFmax-Grenze 215 (runMetrics) gegen 230 (Import) uneinheitlich.",
+   "vorschlag": "behalten; Grenzen vereinheitlichen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Kein Urteil.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Niedrige Dringlichkeit; Einordnung als Festlegung ohne Quelle übernommen, nicht einzeln nachgeprüft."
+   }
+  },
+  {
    "gruppe": "training",
    "id": "adaptation-stufen",
    "datei": "src/domain/adaptation.ts",
@@ -4739,6 +5510,35 @@
    }
   },
   {
+   "gruppe": "ausdauer-gesundheit",
+   "id": "cycleStability-pruefstand",
+   "datei": "src/domain/cycleStability.ts",
+   "zeile": 24,
+   "konstante": "ROM 2, Sprung 12°/0.25, Effizienz 0.8, Umkehrungen 2, Wende 6°",
+   "wert": "wie genannt",
+   "einheit": "",
+   "verwendung": "Verwirft instabile Bewegungszyklen der Kamera.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Technische Festlegung aus eigenem Prüfstand.",
+   "vorschlag": "als Festlegung der App kennzeichnen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Filter, kein Urteil.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Niedrige Dringlichkeit; Einordnung als Festlegung ohne Quelle übernommen, nicht einzeln nachgeprüft."
+   }
+  },
+  {
    "gruppe": "kataloge",
    "id": "dataQuality-ausreisser",
    "datei": "src/domain/dataQuality.ts",
@@ -4881,6 +5681,35 @@
     "zweitlesung": "entfällt (keine Quelle)",
     "geaendert": "nein",
     "begruendung": "Niedrige Dringlichkeit; Einordnung der Erstlesung übernommen, Code nicht erneut vollständig gelesen."
+   }
+  },
+  {
+   "gruppe": "ausdauer-gesundheit",
+   "id": "diary-nutrition-mindestzahlen",
+   "datei": "src/domain/diary.ts",
+   "zeile": 149,
+   "konstante": "akut/chronisch 7/28, >=50 % Einträge, Trend ab 3; nutrition.ts OBSERVED_MIN_DAYS 14, Fenster 28, Spanne 21, 2 Wägungen",
+   "wert": "wie genannt",
+   "einheit": "d",
+   "verwendung": "Ab wann Kennzahlen gerechnet werden.",
+   "art": "mindestzahl",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "statistische_konvention",
+   "quellen": [],
+   "abgleich": "Datenmenge, keine Norm.",
+   "vorschlag": "als Festlegung der App kennzeichnen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Zurückhaltend gewählt.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": "acute_chronic_ratio",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Niedrige Dringlichkeit; Einordnung als Festlegung ohne Quelle übernommen, nicht einzeln nachgeprüft."
    }
   },
   {
@@ -5113,6 +5942,283 @@
     "zweitlesung": "entfällt (keine Quelle)",
     "geaendert": "nein",
     "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "ausdauer-gesundheit",
+   "id": "fuelPlan-akutwerte",
+   "datei": "src/domain/fuelPlan.ts",
+   "zeile": 79,
+   "konstante": "preCarbs, Ladung, Trinken, rasche Auffüllung, Protein je Mahlzeit, Rehydrierung",
+   "wert": "1–4 g/kg; 10–12 g/kg 36–48 h bei >90 min; 5–10 ml/kg; 1.0–1.2 g/kg/h 4 h bei <8 h; 0.3 g/kg; 1250–1500 ml je kg",
+   "einheit": "",
+   "verwendung": "Mengen im Versorgungsplan.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "belegt",
+   "quellen": [
+    {
+     "titel": "Nutrition and Athletic Performance",
+     "autoren": "Thomas, Erdman, Burke",
+     "jahr": 2016,
+     "doi": "10.1249/MSS.0000000000000852",
+     "url": "https://doi.org/10.1249/MSS.0000000000000852",
+     "fundstelle": "Tabellen Akutversorgung, Flüssigkeit, Protein (gelesen in der Fassung der Dietitians of Canada, dietitians.ca, noap-position-paper.pdf)",
+     "was_die_quelle_sagt": "Vor Belastungen über 60 min 1–4 g/kg 1–4 h vorher; Laden 10–12 g/kg je 24 h über 36–48 h bei über 90 min; 5–10 ml/kg 2–4 h vorher; bei unter 8 h Pause 1–1,2 g/kg/h in den ersten 4 h; 0,25–0,3 g/kg Protein; 125–150 % des Defizits trinken.",
+     "wert_in_quelle": "wie genannt",
+     "geltung": "Athletinnen und Athleten allgemein; Verlags-/Verbandstext, nur Einzelwerte zitieren",
+     "gelesen": "teilweise"
+    }
+   ],
+   "abgleich": "Stimmt überein (Protein am oberen Rand).",
+   "vorschlag": "behalten mit Quelle",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Belegt.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "nein",
+    "begruendung": "Niedrige Dringlichkeit; beide Lesungen stimmen überein, Quelle hier nicht erneut geöffnet."
+   }
+  },
+  {
+   "gruppe": "ausdauer-gesundheit",
+   "id": "fuelPlan-g60_90-ab-2h",
+   "datei": "src/domain/fuelPlan.ts",
+   "zeile": 88,
+   "konstante": "Rennen >= 120 min bei g60_90",
+   "wert": "120; 60–90",
+   "einheit": "min; g/h",
+   "verwendung": "Zielmenge im Rennen.",
+   "art": "fenster",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "abweichend",
+   "quellen": [
+    {
+     "titel": "Nutrition and Athletic Performance",
+     "autoren": "Thomas, Erdman, Burke",
+     "jahr": 2016,
+     "doi": "10.1249/MSS.0000000000000852",
+     "url": "https://doi.org/10.1249/MSS.0000000000000852",
+     "fundstelle": "Tabelle «during exercise» (gelesen in der Fassung der Dietitians of Canada, dietitians.ca, noap-position-paper.pdf)",
+     "was_die_quelle_sagt": "1–2,5 h: 30–60 g/h; über 2,5–3 h: bis 90 g/h mit mehreren Kohlenhydratarten.",
+     "wert_in_quelle": "30–60; bis 90",
+     "geltung": "Athletinnen und Athleten allgemein; Verlags-/Verbandstext, nur Einzelwerte zitieren",
+     "gelesen": "teilweise"
+    },
+    {
+     "titel": "A Step Towards Personalized Sports Nutrition: Carbohydrate Intake During Exercise",
+     "autoren": "Jeukendrup",
+     "jahr": 2014,
+     "doi": "10.1007/s40279-014-0148-z",
+     "url": "https://doi.org/10.1007/s40279-014-0148-z",
+     "fundstelle": "PMC4008807 (CC BY)",
+     "was_die_quelle_sagt": "2–3 h: bis 60 g/h; Ultra: rund 90 g/h.",
+     "wert_in_quelle": "60; 90",
+     "geltung": "trainierte Athleten",
+     "gelesen": "voll"
+    }
+   ],
+   "abgleich": "Die App empfiehlt 60–90 g/h bereits ab 2 h; beide Quellen sehen bis zu 90 erst ab etwa 2,5 h.",
+   "vorschlag": "Zeile 88 streichen: Die allgemeine Staffel intraSessionBand gibt über 150 min ohnehin 60–90 g/h.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Abweichung nur in einem Fall, der bei diesen Strecken praktisch nicht vorkommt.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex",
+     "Crossref",
+     "Websuche"
+    ],
+    "suchbegriffe": [
+     "carbohydrate intake during exercise"
+    ]
+   },
+   "formelregister": "intra_carbs_g_per_h",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Dringlichkeit von mittel auf niedrig",
+    "begruendung": "Jeukendrup nachgelesen: rund 60 g/h bei 2–3 h, rund 90 g/h bei Ultra. Zeile 88 greift nur für Rennen der Regel triathlon_long (70.3 und Langdistanz, fuelRules.ts:211–219); diese dauern praktisch immer länger als 2,5 h. Der abweichende Bereich 120–150 min wird kaum erreicht."
+   }
+  },
+  {
+   "gruppe": "ausdauer-gesundheit",
+   "id": "fueling-carb-baender",
+   "datei": "src/domain/fueling.ts",
+   "zeile": 44,
+   "konstante": "CARB_BANDS",
+   "wert": "3–5 / 5–7 / 6–10 / 8–12",
+   "einheit": "g/kg/Tag",
+   "verwendung": "Tagesziel nach Trainingsumfang.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "belegt",
+   "quellen": [
+    {
+     "titel": "Nutrition and Athletic Performance",
+     "autoren": "Thomas, Erdman, Burke",
+     "jahr": 2016,
+     "doi": "10.1249/MSS.0000000000000852",
+     "url": "https://doi.org/10.1249/MSS.0000000000000852",
+     "fundstelle": "Tabelle Tagesbedarf (gelesen in der Fassung der Dietitians of Canada, dietitians.ca, noap-position-paper.pdf)",
+     "was_die_quelle_sagt": "Leicht (geringe Intensität oder Technik) 3–5; mittel (etwa 1 h/Tag) 5–7; hoch (1–3 h/Tag) 6–10; sehr hoch (über 4–5 h/Tag) 8–12.",
+     "wert_in_quelle": "3–5; 5–7; 6–10; 8–12",
+     "geltung": "Athletinnen und Athleten allgemein; Verlags-/Verbandstext, nur Einzelwerte zitieren",
+     "gelesen": "teilweise"
+    }
+   ],
+   "abgleich": "Werte stimmen. Die Quelle lässt 3–4 h offen (App: hoch) und definiert «leicht» über die Intensität, nicht über unter 45 min.",
+   "vorschlag": "behalten mit Quelle",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Werte belegt.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": "fuel_carbs_g_per_kg",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "nein",
+    "begruendung": "Niedrige Dringlichkeit; beide Lesungen stimmen überein, Quelle hier nicht erneut geöffnet."
+   }
+  },
+  {
+   "gruppe": "ausdauer-gesundheit",
+   "id": "fueling-protein-band",
+   "datei": "src/domain/fueling.ts",
+   "zeile": 56,
+   "konstante": "PROTEIN_BAND",
+   "wert": "1.6–2.2",
+   "einheit": "g/kg/Tag",
+   "verwendung": "Protein-Zielband für alle Athleten.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "abweichend",
+   "quellen": [
+    {
+     "titel": "A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults",
+     "autoren": "Morton et al.",
+     "jahr": 2018,
+     "doi": "10.1136/bjsports-2017-097608",
+     "url": "https://doi.org/10.1136/bjsports-2017-097608",
+     "fundstelle": "PMC5867436, Ergebnisse (Abb. 5) und Schluss",
+     "was_die_quelle_sagt": "Knickpunkt 1,62 g/kg/Tag (95 %-KI 1,03 bis 2,20; p = 0,079) für fettfreie Masse unter Krafttraining.",
+     "wert_in_quelle": "1.6; obere KI-Grenze 2.2",
+     "geltung": "Gesunde Erwachsene im Krafttraining; CC BY-NC",
+     "gelesen": "teilweise"
+    },
+    {
+     "titel": "Nutrition and Athletic Performance",
+     "autoren": "Thomas, Erdman, Burke",
+     "jahr": 2016,
+     "doi": "10.1249/MSS.0000000000000852",
+     "url": "https://doi.org/10.1249/MSS.0000000000000852",
+     "fundstelle": "Abschnitt Protein (gelesen in der Fassung der Dietitians of Canada, dietitians.ca, noap-position-paper.pdf)",
+     "was_die_quelle_sagt": "Der Bedarf liegt allgemein bei 1,2 bis 2,0 g/kg/Tag.",
+     "wert_in_quelle": "1.2–2.0",
+     "geltung": "Athletinnen und Athleten allgemein; Verlags-/Verbandstext, nur Einzelwerte zitieren",
+     "gelesen": "teilweise"
+    }
+   ],
+   "abgleich": "1.6–2.2 ist für Krafttraining vertretbar, gilt aber in der App auch für Ausdauer; die Positionsarbeit nennt 1.2–2.0. Ein Wert unter 1.6 kann als zu wenig erscheinen.",
+   "vorschlag": "Behalten; im Quellentext ergänzen, dass Morton et al. Krafttraining untersucht haben und Thomas et al. allgemein 1,2–2,0 g/kg nennen.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Bewusste, mit Quelle ausgewiesene Festlegung; kein Urteil über den Nutzer.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Europe PMC",
+     "OpenAlex",
+     "Crossref",
+     "Websuche"
+    ],
+    "suchbegriffe": [
+     "protein supplementation resistance training meta-analysis"
+    ]
+   },
+   "formelregister": "fuel_carbs_g_per_kg",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Dringlichkeit von mittel auf niedrig",
+    "begruendung": "Der Code (fueling.ts:49–55) hält fest, dass 1,6–2,2 eine Entscheidung des Auftraggebers ist; der Nutzertext nennt Quelle und «Ein Maßstab, kein Ziel». «Unter Plan» wird nicht als Urteil angezeigt, nur ein Balken mit Marke (FuelingPanels.tsx:41–54)."
+   }
+  },
+  {
+   "gruppe": "ausdauer-gesundheit",
+   "id": "fueling-intra-stufen",
+   "datei": "src/domain/fueling.ts",
+   "zeile": 116,
+   "konstante": "intraSessionBand",
+   "wert": "<45 keine; <75 klein; <=150 30–60; darüber 60–90",
+   "einheit": "min; g/h",
+   "verwendung": "Kohlenhydrate während der Einheit.",
+   "art": "fenster",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "belegt",
+   "quellen": [
+    {
+     "titel": "Nutrition and Athletic Performance",
+     "autoren": "Thomas, Erdman, Burke",
+     "jahr": 2016,
+     "doi": "10.1249/MSS.0000000000000852",
+     "url": "https://doi.org/10.1249/MSS.0000000000000852",
+     "fundstelle": "Tabelle «during exercise» (gelesen in der Fassung der Dietitians of Canada, dietitians.ca, noap-position-paper.pdf)",
+     "was_die_quelle_sagt": "Unter 45 min nicht nötig; 45–75 min kleine Mengen/Mundspülung; 1–2,5 h 30–60 g/h; über 2,5–3 h bis 90 g/h.",
+     "wert_in_quelle": "45; 75; 2,5 h",
+     "geltung": "Athletinnen und Athleten allgemein; Verlags-/Verbandstext, nur Einzelwerte zitieren",
+     "gelesen": "teilweise"
+    }
+   ],
+   "abgleich": "Deckt sich weitgehend; 60–75 min fällt in der App noch unter «klein», und die Untergrenze 60 im obersten Band ist App-Setzung.",
+   "vorschlag": "behalten mit Quelle",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Kleine Randabweichung.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": "intra_carbs_g_per_h",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "nein",
+    "begruendung": "Code nachgelesen (fueling.ts:116–121). Die Untergrenze 60 über 150 min steht nicht in der Quelle («bis 90»), ist dort also Festlegung der App."
+   }
+  },
+  {
+   "gruppe": "ausdauer-gesundheit",
+   "id": "fueling-hinweis-mindestzahlen",
+   "datei": "src/domain/fueling.ts",
+   "zeile": 192,
+   "konstante": "Hinweisregeln: >=2 Einheiten/14 d, Sperre 14 d, giScore >=2 zweimal, je 2 Wägungen zwei Wochen; fuelPlan: Turnierlücke <10/<30 min, Verträglichkeit <=1",
+   "wert": "wie genannt",
+   "einheit": "",
+   "verwendung": "Wann ein Versorgungs- oder Gewichtshinweis erscheint.",
+   "art": "mindestzahl",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Produktfestlegungen ohne Messaussage.",
+   "vorschlag": "als Festlegung der App kennzeichnen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Kein Leistungsurteil.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Niedrige Dringlichkeit; Einordnung als Festlegung ohne Quelle übernommen, nicht einzeln nachgeprüft."
    }
   },
   {
@@ -5432,6 +6538,48 @@
     "zweitlesung": "entfällt (keine Quelle)",
     "geaendert": "nein",
     "begruendung": "Niedrige Dringlichkeit; Einordnung der Erstlesung übernommen, Code nicht erneut vollständig gelesen."
+   }
+  },
+  {
+   "gruppe": "ausdauer-gesundheit",
+   "id": "health-ea",
+   "datei": "src/domain/health.ts",
+   "zeile": 178,
+   "konstante": "EA_SOURCE; HEALTH_MIN_AGE 18",
+   "wert": "18",
+   "einheit": "Jahre",
+   "verwendung": "Energieverfügbarkeit ohne Schwellenwert, erst ab 18.",
+   "art": "nutzertext",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [
+    {
+     "titel": "Energy availability in athletes",
+     "autoren": "Loucks, Kiens, Wright",
+     "jahr": 2011,
+     "doi": "10.1080/02640414.2011.588958",
+     "url": "https://doi.org/10.1080/02640414.2011.588958",
+     "fundstelle": "DOI und Titel geprüft, Inhalt nicht gelesen",
+     "was_die_quelle_sagt": "Quelle der Formel.",
+     "wert_in_quelle": "",
+     "geltung": "Athleten",
+     "gelesen": "sekundaer"
+    }
+   ],
+   "abgleich": "Bewusst keine Schwelle. Altersgrenze ist eine Produkt-/Rechtsentscheidung.",
+   "vorschlag": "Behalten; 18 als Produktfestlegung führen.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Kein Urteil.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "Urteil von belegt auf ohne_quelle",
+    "begruendung": "Das Abstract (Zweitlesung) enthält weder Schwelle noch Altersgrenze; 18 ist eine Festlegung der App, kein belegter Wert."
    }
   },
   {
@@ -6633,6 +7781,35 @@
    }
   },
   {
+   "gruppe": "ausdauer-gesundheit",
+   "id": "readinessContext-checkin-fenster",
+   "datei": "src/domain/readinessContext.ts",
+   "zeile": 36,
+   "konstante": "BASELINE_DAYS 28, MIN 7, Alter <= 2 d, Band z = 1, Mindeststreuungen; checkin.ts: 28/3 Tage, 7/2 Werte, 1 Punkt",
+   "wert": "28; 7; 2; 1",
+   "einheit": "",
+   "verwendung": "Ab wann ein Wert als auffällig gegenüber der eigenen Basis gilt.",
+   "art": "fenster",
+   "im_code_als_vorlaeufig_gekennzeichnet": true,
+   "urteil": "statistische_konvention",
+   "quellen": [],
+   "abgleich": "Festlegungen auf Basis der eigenen Streuung; nicht einzeln belegt.",
+   "vorschlag": "als Festlegung der App kennzeichnen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Im Code als Setzung beschrieben.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": "readiness_band",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Niedrige Dringlichkeit; Einordnung als Festlegung ohne Quelle übernommen, nicht einzeln nachgeprüft."
+   }
+  },
+  {
    "gruppe": "kataloge",
    "id": "referenceSelection-rang",
    "datei": "src/domain/referenceSelection.ts",
@@ -6875,6 +8052,111 @@
     "zweitlesung": "entfällt (keine Quelle)",
     "geaendert": "nein",
     "begruendung": "Einordnung am Code nachvollzogen."
+   }
+  },
+  {
+   "gruppe": "ausdauer-gesundheit",
+   "id": "runMetrics-rennfenster",
+   "datei": "src/domain/runMetrics.ts",
+   "zeile": 120,
+   "konstante": ">=4900 m, VDOT >= Bestwert-2.5, 365 d (Zeile 111: 150 d); acuteChronic >=35 d; Wochenserie >=3; Schuh zuletzt <90 d",
+   "wert": "wie genannt",
+   "einheit": "",
+   "verwendung": "Auswahl der Läufe für Kennzahlen.",
+   "art": "fenster",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Auswahlregeln der App.",
+   "vorschlag": "als Festlegung der App kennzeichnen",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Keine Norm behauptet.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": "run_vdot",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Niedrige Dringlichkeit; Einordnung als Festlegung ohne Quelle übernommen, nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "ausdauer-gesundheit",
+   "id": "runMetrics-resthr-hfmax",
+   "datei": "src/domain/runMetrics.ts",
+   "zeile": 669,
+   "konstante": "restHr ?? 50; HFmax <= 215 (Zeile 170)",
+   "wert": "50; 215",
+   "einheit": "bpm",
+   "verwendung": "Fehlender Ruhepuls wird als 50 angenommen und geht in Belastung und Formkurve ein; 215 begrenzt die HFmax.",
+   "art": "faktor",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Keine Quelle für 50 bpm (Festlegung), aber dem Nutzer als «angenommen» gezeigt. 215 ist eine Plausibilitätsgrenze und weicht von 230 beim Import ab.",
+   "vorschlag": "Behalten; Plausibilitätsgrenzen bei Gelegenheit vereinheitlichen.",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Annahme ist sichtbar, Einfluss im Beispiel klein.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": false,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "Dringlichkeit von mittel auf niedrig",
+    "begruendung": "«Still» trifft nicht zu: RunsDashboard.tsx:714 zeigt «Ruhepuls 50 bpm · angenommen», dazu steht im Datenblock «eigene, vorläufige Annahmen». Beispielrechnung (180 Tage, danach harte Woche): Form −44 bis −41 bei Ruhepuls 40 bis 70, der Befund bleibt gleich."
+   }
+  },
+  {
+   "gruppe": "ausdauer-gesundheit",
+   "id": "runMetrics-easy-tempo",
+   "datei": "src/domain/runMetrics.ts",
+   "zeile": 695,
+   "konstante": "paceAtVo2Fraction 0.62–0.70",
+   "wert": "62–70",
+   "einheit": "% VDOT-VO2",
+   "verwendung": "Angezeigtes «lockeres Tempo».",
+   "art": "faktor",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [
+    {
+     "titel": "Easy Run Training: Jack Daniels’ E Pace & Heart Rate Zones",
+     "autoren": "Shuichi Running (Laufblog)",
+     "jahr": null,
+     "doi": null,
+     "url": "https://shuichi-running.com/en/easy-run-training/",
+     "fundstelle": "Text",
+     "was_die_quelle_sagt": "Schreibt Daniels für lockeres Tempo 59–74 % VO2max zu; keine Auflage genannt.",
+     "wert_in_quelle": "59–74",
+     "geltung": "Sekundärangabe zu einem Lehrbuch",
+     "gelesen": "sekundaer"
+    }
+   ],
+   "abgleich": "Das Lehrbuch selbst wurde nicht gelesen. Die App-Spanne liegt innerhalb der zugeschriebenen, ist aber enger.",
+   "vorschlag": "als Festlegung der App kennzeichnen (angelehnt an Daniels)",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Plausibler Bereich.",
+   "suchprotokoll": {
+    "datenbanken": [
+     "Websuche",
+     "Europe PMC"
+    ],
+    "suchbegriffe": [
+     "Daniels easy pace 59-74 VO2max"
+    ]
+   },
+   "formelregister": "run_vdot",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "nein",
+    "begruendung": "Niedrige Dringlichkeit; beide Lesungen stimmen überein, Quelle hier nicht erneut geöffnet. Angabe nur sekundär (Laufblog), Lehrbuch nicht gelesen."
    }
   },
   {
@@ -7461,6 +8743,119 @@
     "zweitlesung": "entfällt (keine Quelle)",
     "geaendert": "nein",
     "begruendung": "Fundstelle und Wert der genannten Zeile stimmen; niedrige Dringlichkeit, Nebenwerte des Eintrags nicht einzeln nachgeprüft."
+   }
+  },
+  {
+   "gruppe": "ausdauer-gesundheit",
+   "id": "workoutClock-vorlagen",
+   "datei": "src/domain/workoutClock.ts",
+   "zeile": 68,
+   "konstante": "CLOCK_PRESETS",
+   "wert": "12×3:00/1:00, 3×5:00/1:00, 5×6:00, 8×20/10 u. a.",
+   "einheit": "s",
+   "verwendung": "Uhrvorlagen.",
+   "art": "fenster",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [
+    {
+     "titel": "Effects of moderate-intensity endurance and high-intensity intermittent training on anaerobic capacity and VO2max",
+     "autoren": "Tabata et al.",
+     "jahr": 1996,
+     "doi": "10.1097/00005768-199610000-00018",
+     "url": "https://doi.org/10.1097/00005768-199610000-00018",
+     "fundstelle": "DOI und Titel geprüft, Inhalt nicht gelesen",
+     "was_die_quelle_sagt": "Herkunft des 20/10-Schemas.",
+     "wert_in_quelle": "",
+     "geltung": "",
+     "gelesen": "sekundaer"
+    }
+   ],
+   "abgleich": "Übliche Wettkampf-/Trainingsformate; laut Code keine Trainingsregel. Regelwerke nicht geprüft.",
+   "vorschlag": "behalten",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Frei änderbare Vorlagen.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "nein",
+    "begruendung": "Niedrige Dringlichkeit; beide Lesungen stimmen überein, Quelle hier nicht erneut geöffnet."
+   }
+  },
+  {
+   "gruppe": "ausdauer-gesundheit",
+   "id": "fueling-massenverlust-2pct",
+   "datei": "src/features/nutrition/FuelingPanels.tsx",
+   "zeile": 132,
+   "konstante": "massLossPct > 2",
+   "wert": "2",
+   "einheit": "% Körpermasse",
+   "verwendung": "Hinweis bei hohem Flüssigkeitsverlust.",
+   "art": "schwelle",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "belegt",
+   "quellen": [
+    {
+     "titel": "American College of Sports Medicine position stand. Exercise and fluid replacement",
+     "autoren": "Sawka et al.",
+     "jahr": 2007,
+     "doi": "10.1249/mss.0b013e31802ca597",
+     "url": "https://doi.org/10.1249/mss.0b013e31802ca597",
+     "fundstelle": "Abstract",
+     "was_die_quelle_sagt": "Trinken soll mehr als 2 % Körpermasseverlust durch Schwitzen verhindern.",
+     "wert_in_quelle": ">2 %",
+     "geltung": "Belastung allgemein",
+     "gelesen": "abstract"
+    }
+   ],
+   "abgleich": "Stimmt.",
+   "vorschlag": "behalten mit Quelle",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Belegt.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": "sweat_rate_l_per_h",
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "gleich",
+    "geaendert": "nein",
+    "begruendung": "Niedrige Dringlichkeit; beide Lesungen stimmen überein, Quelle hier nicht erneut geöffnet."
+   }
+  },
+  {
+   "gruppe": "ausdauer-gesundheit",
+   "id": "lib-metrics-zonen",
+   "datei": "src/lib/metrics/endurance.ts",
+   "zeile": 147,
+   "konstante": "TRAINING_ZONES",
+   "wert": "0.81/0.89/0.96/1.02/1.2",
+   "einheit": "Anteil Schwellen-HF",
+   "verwendung": "Pulszonen; die Funktion scheint außerhalb der Datei ungenutzt und weicht von runMetrics (0.85/0.90/0.95/1.00) ab.",
+   "art": "faktor",
+   "im_code_als_vorlaeufig_gekennzeichnet": false,
+   "urteil": "ohne_quelle",
+   "quellen": [],
+   "abgleich": "Zwei Zonensysteme im Code.",
+   "vorschlag": "entfernen (ungenutzt), nach Prüfung",
+   "dringlichkeit": "niedrig",
+   "dringlichkeit_grund": "Nicht sichtbar.",
+   "suchprotokoll": {
+    "datenbanken": [],
+    "suchbegriffe": []
+   },
+   "formelregister": null,
+   "endurteil": {
+    "bestaetigt": true,
+    "zweitlesung": "entfällt (keine Quelle)",
+    "geaendert": "nein",
+    "begruendung": "Bestätigt: TRAINING_ZONES wird außerhalb von src/lib/metrics/endurance.ts nirgends verwendet, erreicht den Nutzer also nicht."
    }
   }
  ]
