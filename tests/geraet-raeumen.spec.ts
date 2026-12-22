@@ -164,3 +164,61 @@ test.describe('K2 «Konto löschen» ohne klare Antwort', () => {
     await expect(offer(page)).toHaveCount(0)
   })
 })
+
+test.describe('K9 vor fremdem Bestand eingetragen und sofort neu geladen', () => {
+  const copies = (page: Page) =>
+    page.evaluate(async (user) => {
+      const list = (JSON.parse(localStorage.getItem('kydon.unsent.v1') ?? '[]') as { at: string; user: string; count: number }[]).filter((c) => c.user === user)
+      const db = await new Promise<IDBDatabase>((done) => { const r = indexedDB.open('kydon'); r.onsuccess = () => done(r.result) })
+      const out: unknown[] = []
+      for (const c of list) out.push(await new Promise((done) => { const r = db.transaction('snapshots').objectStore('snapshots').get(`unsent:${c.at}`); r.onsuccess = () => done(r.result) }))
+      db.close()
+      return (out as { athletes: { results: { score: number }[] }[] }[]).map((d) => d.athletes.flatMap((a) => a.results.map((r) => r.score)).sort())
+    }, TRAINER)
+  async function measure(page: Page, metres: string) {
+    await page.goto('/tests/cooper_12min', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('foreign-store')).toBeVisible({ timeout: 20_000 })
+    await page.waitForTimeout(1_000)
+    await page.getByLabel(/^Distanz/).fill(metres)
+  }
+
+  test('die Messung liegt danach in der Sicherung, einmal; die nächste kommt zur selben', async ({ browser }) => {
+    const { page } = await open(browser, USER)
+    await measure(page, '3210')
+    await hang(page)
+    await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect.poll(() => copies(page), { timeout: 20_000 }).toEqual([[3210]])
+    await measure(page, '3300')
+    await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
+    await expect(page.getByTestId('foreign-refused')).toHaveAttribute('data-kept', 'yes')
+    expect(await copies(page)).toEqual([[3210, 3300]])
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await page.waitForTimeout(2_000)
+    expect(await copies(page)).toEqual([[3210, 3300]])
+    expect(await page.evaluate(() => localStorage.getItem('kydon.unsent.entering.v1'))).toBeNull()
+  })
+
+  test('löscht das andere Konto sich vorher selbst, bleibt die Eingabe', async ({ browser }) => {
+    const { page } = await open(browser, USER)
+    await measure(page, '3210')
+    await hang(page)
+    await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
+    const entering = await page.evaluate(() => localStorage.getItem('kydon.unsent.entering.v1'))
+    expect(entering).toContain('3210')
+    expect((JSON.parse(entering!) as { copy: { user: string } }[]).map((e) => e.copy.user)).toEqual([TRAINER])
+    // USER räumt sein Konto: der Bestand geht, das Angefangene von TRAINER nicht.
+    await page.evaluate((user) => {
+      const s = JSON.parse(localStorage.getItem('kydon.auth')!)
+      s.user.id = user
+      localStorage.setItem('kydon.auth', JSON.stringify(s))
+      sessionStorage.clear()
+    }, USER)
+    await answer(page, 200, '')
+    await profile(page)
+    await remove(page)
+    await expect(page.locator('[data-state="formed"]')).toBeAttached({ timeout: 20_000 })
+    await expect.poll(async () => of(await lies(page), ['QBESTAND'])).toEqual([])
+    await expect.poll(() => copies(page), { timeout: 30_000 }).toEqual([[3210]])
+  })
+})

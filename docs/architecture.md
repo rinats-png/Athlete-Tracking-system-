@@ -166,7 +166,8 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   `commitStore` ist die eine Stelle, die das durchsetzt. Der Hinweis steht über
   jedem Bildschirm, also vor der Messung. Eine trotzdem gemachte Eingabe geht
   nicht verloren: sie liegt als Sicherung für das Konto da, unter dem der Reiter
-  geöffnet wurde (`foreignKeep.ts`). «Eigenen Bestand beginnen» sichert zuerst
+  geöffnet wurde (`foreignKeep.ts`). Bis sie dort liegt, steht sie in
+  `kydon.unsent.entering.v1`, auch über ein Neuladen hinweg. «Eigenen Bestand beginnen» sichert zuerst
   den fremden Bestand für sein Konto und gibt danach den Speicher frei.
   Gesundheitsangaben und Gesundheitsnahes zeigt der Hinweisfall nicht
   (`withoutPrivate`); im Bestand selbst bleiben sie. Dasselbe gilt für jede

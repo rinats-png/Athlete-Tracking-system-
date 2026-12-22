@@ -84,7 +84,7 @@ import { adoptOwnership, claimStore, forgetSharedState, markAthleteDeleted, onSy
 import { storedUser } from '@/lib/supabase/session'
 import { dropUnsent, forgetUnsent, setAside } from './unsent'
 import { handOverActiveWorkout, readActiveWorkout, workoutPerson } from '@/lib/activeWorkout'
-import { useForeignStore, withoutPrivate, type Foreign, type Refused } from './foreignStore'
+import { loadKeep, useForeignStore, withoutPrivate, type Foreign, type Refused } from './foreignStore'
 import { NOBODY, aimedStore, departed, shownStore, splitGone, withPerson, type Gone } from '@/domain/goneAthletes'
 import type { SyncTarget } from '@/lib/supabase/sync'
 import { mergeHealth, type IncomingHealth } from '@/lib/health/sync'
@@ -556,7 +556,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
   const setGone = useCallback((next: Gone) => {
     if (next === goneRef.current) return
     // Vorab laden: gebraucht wird es vielleicht erst ohne Netz.
-    if (next.people.length > 0) void import('./foreignKeep').catch(() => undefined)
+    if (next.people.length > 0) void loadKeep().catch(() => undefined)
     goneRef.current = next
     setGoneState(next)
   }, [])

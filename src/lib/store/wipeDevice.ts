@@ -1,6 +1,6 @@
 import { CLEARING_KEY, clearingOpen, dropPendingBackup, finishClearing, noteClearing, type Clearing } from './backup'
 import { LEGACY_PREFIX, STORAGE_PREFIX } from './migrateStorage'
-import { UNSENT_KEY, copiesHere, forgetUnsent, unsentSlot } from './unsent'
+import { ENTERING_KEY, UNSENT_KEY, copiesHere, forgetUnsent, unsentSlot } from './unsent'
 import { readSyncOwner } from '@/lib/supabase/syncState'
 import { AUTH_KEY, storedUser } from '@/lib/supabase/session'
 
@@ -122,7 +122,7 @@ export async function wipeAccount(user: string): Promise<void> {
   const goes = (key: string): boolean => {
     const account = /:([\da-f]{8}-[\da-f-]{27})$/i.exec(key)?.[1]
     if (account) return account === user
-    if (key === UNSENT_KEY || key === CLEARING_KEY) return false
+    if (key === UNSENT_KEY || key === ENTERING_KEY || key === CLEARING_KEY) return false
     if (!keepStore || SESSION_KEYS.some((k) => key.startsWith(k))) return true
     // Der Bestand selbst nennt vielleicht das Konto, etwa als Trainer: er bleibt, wie er ist.
     return !key.startsWith(`${STORAGE_PREFIX}data.`) && !key.startsWith(`${STORAGE_PREFIX}sync.`) && (localStorage.getItem(key) ?? '').includes(user)
