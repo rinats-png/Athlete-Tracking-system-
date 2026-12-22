@@ -69,7 +69,8 @@ import { isEmptyEntry } from '@/domain/diary'
 import { cleanBounds, type OwnBounds } from '@/domain/ownAdaptation'
 import { cleanMaxAgeSettings, type MaxAgeSettings } from '@/domain/testMaxAge'
 import type { KioskResult } from '@/domain/kiosk'
-import { mergeSeries, type SeriesRow } from '@/lib/supabase/series'
+import { mergeSeries, removedEntries, type SeriesRow } from '@/lib/supabase/series'
+import { markEntriesDeleted } from '@/lib/supabase/syncState'
 import { mergeHealth, type IncomingHealth } from '@/lib/health/sync'
 import { FOCUS_HARD_LIMIT } from '@/domain/trainingFocus'
 import { withTracking } from './trackedActions'
@@ -644,6 +645,22 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
     [mode, persist],
   )
 
+  /** `commitStore` für Handlungen, die Zeitreihen-Einträge entfernen können: sie werden für den Abgleich vorgemerkt. */
+  const commitRemoving = useCallback(
+    (before: StoredData, next: StoredData) => {
+      if (mode !== 'demo') {
+        markEntriesDeleted(
+          before.athletes.flatMap((a) => {
+            const after = next.athletes.find((b) => b.id === a.id)
+            return after ? removedEntries(a, after) : []
+          }),
+        )
+      }
+      commitStore(next)
+    },
+    [mode, commitStore],
+  )
+
   /** Sicht auf den aktiven Athleten eines beliebigen Stands. */
   const viewOf = (source: StoredData): AthleteData => {
     const athlete = source.athletes.find((a) => a.id === source.activeAthleteId) ?? source.athletes[0]
@@ -869,7 +886,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       saveDiaryEntry: (day, patch) => {
         const current = latest()
         const now = new Date().toISOString()
-        commitStore({
+        commitRemoving(current, {
           ...current,
           athletes: current.athletes.map((a) => {
             if (a.id !== current.activeAthleteId) return a
@@ -947,7 +964,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       saveWorkout: (workout, opts) => {
         const current = latest()
         const now = new Date().toISOString()
-        commitStore({
+        commitRemoving(current, {
           ...current,
           athletes: current.athletes.map((a) => {
             if (a.id !== current.activeAthleteId) return a
@@ -1142,7 +1159,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       },
       deleteMeal: (id) => {
         const current = latest()
-        commitStore({
+        commitRemoving(current, {
           ...current,
           athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, meals: a.meals.filter((m) => m.id !== id) } : a)),
         })
@@ -1200,7 +1217,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       },
       deleteWorkout: (id) => {
         const current = latest()
-        commitStore({
+        commitRemoving(current, {
           ...current,
           athletes: current.athletes.map((a) => {
             if (a.id !== current.activeAthleteId) return a

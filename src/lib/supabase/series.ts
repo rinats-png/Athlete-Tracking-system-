@@ -23,10 +23,10 @@ import type { StoredAthlete, StoredDecision, StoredDiaryEntry, StoredMeal, Store
  * Stand. Wer am Abend auf dem Telefon Schlaf eintraegt und am Morgen am
  * Rechner das Gewicht, will beides sehen, nicht eine Rueckfrage.
  *
- * LOESCHEN: Ein Eintrag, der beim letzten Abgleich auf dem Server war und
- * jetzt lokal fehlt, wurde lokal geloescht — er bekommt einen Grabstein.
- * Dafuer braucht es keine lokale Loeschliste: der Vergleich mit dem
- * Serverstand seit dem letzten Abgleich sagt es.
+ * LOESCHEN: Die loeschende Handlung merkt den Eintrag vor
+ * (`syncState.markEntriesDeleted`), der Abgleich schreibt daraus den
+ * Grabstein. Aus dem Vergleich mit dem Server laesst sich das nicht ablesen:
+ * geholt wird nur, was seit dem letzten Lauf neu ist.
  */
 
 export type SeriesKind = 'diary' | 'workout' | 'decision' | 'meal'
@@ -109,6 +109,16 @@ export function seriesRows(athlete: StoredAthlete, deviceId = ''): SeriesRow[] {
     }
   }
   return rows
+}
+
+/** Einträge, die `before` hatte und `after` nicht mehr hat — das, was eine Handlung gelöscht hat. */
+export function removedEntries(before: StoredAthlete, after: StoredAthlete): { athlete_id: string; kind: SeriesKind; entry_id: string }[] {
+  return SERIES_KINDS.flatMap((kind) => {
+    const left = new Set(listOf(after, kind).map((e) => e.id))
+    return listOf(before, kind)
+      .filter((e) => !left.has(e.id))
+      .map((e) => ({ athlete_id: before.id, kind, entry_id: e.id }))
+  })
 }
 
 /**

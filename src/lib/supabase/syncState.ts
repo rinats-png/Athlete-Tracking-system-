@@ -20,9 +20,25 @@ export interface SyncState {
    * (Kennung → Zeitpunkt). Bis dahin darf der Abgleich sie nicht zurückholen.
    */
   deleted: Record<string, string>
+  /**
+   * Lokal gelöschte Zeitreihen-Einträge, deren Grabstein noch nicht auf dem
+   * Server steht. Ausdrücklich vorgemerkt, nie aus «fehlt lokal» abgeleitet:
+   * ein zurückgespielter älterer Bestand darf nichts löschen.
+   */
+  deletedEntries: Record<string, DeletedEntry>
 }
 
-export const EMPTY: SyncState = { seen: {}, lastSyncedAt: null, seriesSyncedAt: null, conflicts: [], pool: null, deleted: {} }
+export interface DeletedEntry {
+  athlete_id: string
+  kind: 'diary' | 'workout' | 'decision' | 'meal'
+  entry_id: string
+  /** Zeitpunkt der Löschung. */
+  at: string
+}
+
+export const entryKey = (e: { athlete_id: string; kind: string; entry_id: string }): string => `${e.athlete_id}/${e.kind}/${e.entry_id}`
+
+export const EMPTY: SyncState = { seen: {}, lastSyncedAt: null, seriesSyncedAt: null, conflicts: [], pool: null, deleted: {}, deletedEntries: {} }
 
 export function readSyncState(): SyncState {
   try {
@@ -39,6 +55,7 @@ export function readSyncState(): SyncState {
         typeof parsed.deleted === 'object' && parsed.deleted
           ? Object.fromEntries(Object.entries(parsed.deleted).filter(([, v]) => typeof v === 'string'))
           : {},
+      deletedEntries: typeof parsed.deletedEntries === 'object' && parsed.deletedEntries ? (parsed.deletedEntries as Record<string, DeletedEntry>) : {},
     }
   } catch {
     return EMPTY
@@ -62,6 +79,17 @@ export function markAthleteDeleted(athleteId: string, at = new Date().toISOStrin
   const state = readSyncState()
   if (state.pool == null && Object.keys(state.seen).length === 0) return // nie abgeglichen: nichts auf dem Server
   writeSyncState({ ...state, deleted: { ...state.deleted, [athleteId]: at } })
+}
+
+/** Gelöschte Zeitreihen-Einträge für den nächsten Abgleich vormerken. */
+export function markEntriesDeleted(entries: Omit<DeletedEntry, 'at'>[], at = new Date().toISOString()): void {
+  if (entries.length === 0) return
+  const state = readSyncState()
+  // Nie abgeglichen: nichts auf dem Server. Der Besitzer steht schon, während der erste Abgleich läuft.
+  if (state.pool == null && Object.keys(state.seen).length === 0 && readSyncOwner() == null) return
+  const deletedEntries = { ...state.deletedEntries }
+  for (const e of entries) deletedEntries[entryKey(e)] = { ...e, at }
+  writeSyncState({ ...state, deletedEntries })
 }
 
 /**
