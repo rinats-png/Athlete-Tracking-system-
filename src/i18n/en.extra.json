@@ -167,7 +167,7 @@
       "noData": "No measurement for this axis exists in the group.",
       "print": "Print report",
       "generated": "Created on {{date}}",
-      "medianHint": "Median rather than mean: a single outlier shifts the mean by more than a training block shifts the group."
+      "medianHint": "Median rather than mean: a single outlier shifts the mean."
     }
   },
   "testDay": {
@@ -528,7 +528,10 @@
     "soloTitle": "The group test belongs to coach mode",
     "soloBody": "In coach mode you manage several athletes and can test them at one station in turn.",
     "toKiosk": "Record in kiosk mode",
-    "otherMethod": "Other or missing measurement method, not included"
+    "otherMethod": "Other or missing measurement method, not included",
+    "otherRounds": "Other or missing number of rounds or other settings, not included",
+    "forRounds_one": "for {{count}} round",
+    "forRounds_other": "for {{count}} rounds"
   },
   "coachDash": {
     "title": "Coach area",
@@ -7007,7 +7010,7 @@
   "insights": {
     "findings": "Notable axes",
     "findingsHint": "Axes clearly above or below your others.",
-    "noFindings": "No axis sits clearly above or below the others. This statement needs at least three evidenced axes — with two, one is always the weaker.",
+    "noFindings": "No axis sits clearly above or below the others. This statement needs at least three axes with measurements — with two, one is always the weaker.",
     "findingsMethod": "Each axis is compared against the mean of the others, not the overall mean: otherwise a weak axis drags down its own reference. KYDON rule, not scientifically reviewed: An axis is named from a gap of 10 points to the others. Unmeasured axes do not appear — a missing measurement is not a weak performance.",
     "limiterGap": "sits {{gap}} points below your other axes",
     "strengthGap": "sits {{gap}} points above your other axes",

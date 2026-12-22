@@ -26,6 +26,8 @@ export interface GroupStats {
   measured: number
   /** Werte mit anderem oder ohne angegebenes Messverfahren — nicht eingerechnet. */
   otherMethod: number
+  /** Rundenzahl, für die Median und Werte gelten (Kampfsport-Runden); sonst null. */
+  rounds: number | null
   /** Zahl der Athleten in der Gruppe insgesamt. */
   total: number
   median: number | null
@@ -78,12 +80,14 @@ export function groupStats(
   })
   // Am selben Tag nach zwei Anleitungen gemessen (älterer App-Stand): nicht mischen.
   const sameInstruction = comparableByProtocol(hits)
-  const values = leadingMethod(sameInstruction).map((hit) => hit.score as number)
+  const leading = leadingMethod(sameInstruction)
+  const values = leading.map((hit) => hit.score as number)
 
   const empty: GroupStats = {
     testSlug,
     measured: values.length,
     otherMethod: sameInstruction.length - values.length,
+    rounds: leading.length > 0 ? roundCount(leading[0]) : null,
     total: athletes.length,
     median: null,
     best: null,

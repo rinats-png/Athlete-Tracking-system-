@@ -167,7 +167,7 @@
       "noData": "Voor deze as bestaat geen meting in de groep.",
       "print": "Rapport afdrukken",
       "generated": "Aangemaakt op {{date}}",
-      "medianHint": "Mediaan in plaats van gemiddelde: één uitschieter verschuift het gemiddelde meer dan een trainingsblok de groep verschuift."
+      "medianHint": "Mediaan in plaats van gemiddelde: één uitschieter verschuift het gemiddelde."
     }
   },
   "testDay": {
@@ -528,7 +528,10 @@
     "soloTitle": "De groepstest hoort bij de trainersmodus",
     "soloBody": "In de trainersmodus beheer je meerdere atleten en kun je ze om de beurt op één station testen.",
     "toKiosk": "In kioskmodus vastleggen",
-    "otherMethod": "Andere of ontbrekende meetmethode, niet meegerekend"
+    "otherMethod": "Andere of ontbrekende meetmethode, niet meegerekend",
+    "otherRounds": "Ander of ontbrekend aantal rondes of andere voorwaarden, niet meegerekend",
+    "forRounds_one": "voor {{count}} ronde",
+    "forRounds_other": "voor {{count}} rondes"
   },
   "coachDash": {
     "title": "Trainersgedeelte",
@@ -7007,7 +7010,7 @@
   "insights": {
     "findings": "Opvallende assen",
     "findingsHint": "Assen die duidelijk boven of onder je andere liggen.",
-    "noFindings": "Geen as ligt duidelijk boven of onder de andere. Deze uitspraak vereist minstens drie onderbouwde assen — bij twee is er altijd één de zwakkere.",
+    "noFindings": "Geen as ligt duidelijk boven of onder de andere. Deze uitspraak vereist minstens drie assen met meetwaarden — bij twee is er altijd één de zwakkere.",
     "findingsMethod": "Elke as wordt vergeleken met het gemiddelde van de andere, niet met het totaalgemiddelde: anders trekt een zwakke as zijn eigen referentie omlaag. KYDON-regel, niet wetenschappelijk getoetst: Een as wordt genoemd vanaf een verschil van 10 punten met de andere. Ongemeten assen verschijnen niet — een ontbrekende meting is geen zwakke prestatie.",
     "limiterGap": "ligt {{gap}} punten onder je andere assen",
     "strengthGap": "ligt {{gap}} punten boven je andere assen",
