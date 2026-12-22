@@ -1,6 +1,6 @@
 # Welle 2: Messvarianten zu den Gruppen A und D
 
-Stand 22.12.2026. 43 Tests: Gruppe A (Protokoll passt nicht), Gruppe D (offene Angaben), Z2 (Varianten aus Ziffer 2 der Nachsteuerung) und Zusatz (Nebenfunde für Tests anderer Gruppen). Maschinenlesbar: [varianten.json](varianten.json); Werte: [werte/](werte/).
+Stand 22.12.2026. 53 Tests: Gruppe A (Protokoll passt nicht), Gruppe D (offene Angaben), Z2 (Varianten aus Ziffer 2 der Nachsteuerung) und Zusatz (Nebenfunde für Tests anderer Gruppen). Maschinenlesbar: [varianten.json](varianten.json); Werte: [werte/](werte/).
 
 **KI-Lesung.** Jede übernommene Tabelle lasen zwei Leser, der zweite ohne Kenntnis der Erstwerte; das Endurteil prüfte am Original. Keine menschliche Fachprüfung, freigegeben ist damit nichts (§19). Am App-Code wurde nichts geändert.
 
@@ -8,14 +8,14 @@ Stand 22.12.2026. 43 Tests: Gruppe A (Protokoll passt nicht), Gruppe D (offene A
 
 | Status | Tests | A | D | Z2 | Zusatz |
 |---|---|---|---|---|---|
-| wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 1 | 0 | 0 | 1 | 0 |
-| zusätzliche Testvariante möglich | 26 | 13 | 7 | 3 | 3 |
+| wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 2 | 0 | 1 | 1 | 0 |
+| zusätzliche Testvariante möglich | 34 | 16 | 10 | 5 | 3 |
 | Nutzungsstatus ungeklärt | 2 | 2 | 0 | 0 | 0 |
-| Quelle vorhanden, Protokoll abweichend | 10 | 7 | 3 | 0 | 0 |
+| Quelle vorhanden, Protokoll abweichend | 11 | 8 | 3 | 0 | 0 |
 | Quelle gefunden, aber nicht ausreichend geprüft | 2 | 1 | 1 | 0 | 0 |
 | keine Quelle gefunden | 2 | 0 | 0 | 2 | 0 |
 
-Varianten insgesamt 86, davon 47 als zusätzliche Testvariante möglich. Einbau: Referenz 18 · nur Orientierung 29 · nur Verweis 9 · keine Werte 30.
+Varianten insgesamt 98, davon 55 als zusätzliche Testvariante möglich. Einbau: Referenz 19 · nur Orientierung 37 · nur Verweis 9 · keine Werte 33.
 
 - **Referenz**: Norm- oder Vergleichswerte mit freier Lizenz, übereinstimmend gelesen. Auflagen in der JSON-Datei gelten.
 - **Nur Orientierung**: kleine oder besondere Gruppe, nur Mittel und SD oder eine offene Protokollangabe.
@@ -34,6 +34,7 @@ Varianten insgesamt 86, davon 47 als zusätzliche Testvariante möglich. Einbau:
 | `plank_hold` | Unterarmstütz mit einer Verwarnung (CAPL) | Kinder aus 11 Standorten, kein Zufallssample; Plank n=9606; Alter: 8–12 | Referenz | 10.1186/s12889-018-5891-x | CC BY 4.0 | Zusatzdatei 3 Table 5 (P5–P95), Zusatzdatei 2 Table 1/2 (Mittel, SD, n je Alter) | [csv](werte/plank_hold__eine_korrektur_capl.csv) |
 | `plank_hold` | Unterarmstütz, Ende beim dritten Fehler | Schülerinnen und Schüler aus 60 Schulen, geschichtete Zufallsstichprobe, Südpunjab, erhoben 2020; Alter: 12–16 | Referenz | 10.3389/fphys.2026.1802720 | CC BY 4.0 | Table 2 (Mittel, SD), Table 3 (n), Table 5 (LMS P3–P90) | [csv](werte/plank_hold__drei_fehler_yanlan.csv) |
 | `pull_up_max_reps` | Obergriff, aus gestreckten Armen und Beinen, ohne Kippen/Schwung | Teilnehmende der Musterung (zweite Auswahlstufe), Klimmzüge Herbst 2017 bis Frühjahr 2019; Fittere sind überrepräsentiert. Andere Krafttests lägen in der Gesamtbevölkerung geschätzt 3–8 % tiefer, für Klimmzüge gibt es keine Schätzung; Alter: 17–21 (Mittel 18,8 m / 18,6 w) | Referenz | 10.1007/s00421-021-04784-4 | CC BY 4.0 | Online Resource 6 | [csv](werte/pull_up_max_reps__obergriff_strikt.csv) |
+| `shuttle_4x10m` | 4×10 m mit Schwammwechsel (ALPHA-Ablauf) | Schulsport in Galicien, nicht zufällig ausgewählt; 15 287 Kinder insgesamt, n für diesen Test und je Alter nicht angegeben; Alter: 6–18 | Referenz | 10.3389/fpsyg.2021.627834 | CC BY 4.0 | Tabelle 3, Block «4x10mSRT (s)»; P5 = schnellste, P95 = langsamste Zeit | [csv](werte/shuttle_4x10m__schwamm_dafis.csv) |
 | `snatch_1rm` | Wettkampf-Bestversuch nach IWF-Regeln, Senioren-WM | Teilnehmende der IWF-Senioren-WM 2018, 2019, 2021, 2022 mit gültigem Total; je Geschlecht 10 Gewichtsklassen; Spitzensport. Ob Mehrfachteilnahmen derselben Person bereinigt sind, ist nicht angegeben; Alter: nicht angegeben (Seniorenklasse; laut 10.47206/ijsc.v5i1.404 ab 15 Jahren) | Referenz | 10.47206/ijsc.v4i1.252 | CC BY 4.0 | Table 1, S. 5 (oben Männer, unten Frauen) | [csv](werte/snatch_1rm__iwf_senior.csv) |
 | `snatch_1rm` | Wettkampf-Bestversuch nach IWF-Regeln, Jugend-WM | Teilnehmende der IWF-Jugend-WM 2019, 2021, 2022, 2023 mit gültigem Total; je Geschlecht 10 Gewichtsklassen; Spitzensport. Ob Mehrfachteilnahmen derselben Person bereinigt sind, ist nicht angegeben; Alter: 13–17 Jahre | Referenz | 10.47206/ijsc.v5i1.404 | CC BY 4.0 | Table 1, S. 5 (oben Jungen, unten Mädchen) | [csv](werte/snatch_1rm__iwf_jugend.csv) |
 | `swim_100m` | Offizielle Wettkampfzeit 100 m Freistil, Kurzbahn 25 m (Jahresbestzeit, Altersperzentile) | Wettkampfschwimmende der LEN-Datenbank, Kurzbahn 2003–2019. Querschnitt: 15 928 723 Jahresbestzeiten über alle 34 Disziplinen. Längsschnitt: 262 071 Jahresbestzeiten; nur Schwimmende, die 2019 im Alter 21–26 starteten (n = 8205) und mindestens zwei Jahresbestzeiten hatten. n je Disziplin und Alter nicht angegeben. Keine Zufallsstichprobe; Alter: 11–20 in Einzeljahren, 21–26 zusammengefasst | Referenz | 10.1038/s41598-022-13837-3 | CC BY 4.0 | Supplementary Information 1 (MOESM1, XLSX), Blätter M_FR_100_cross, M_FR_100_long, F_FR_100_cross, F_FR_100_long; Spalten C1…C99 (Sekunden) | [csv](werte/swim_100m__wettkampf_kurzbahn.csv) |
@@ -53,21 +54,29 @@ Varianten insgesamt 86, davon 47 als zusätzliche Testvariante möglich. Einbau:
 | `hr_recovery_60s` | HRR 60 s nach maximalem Bruce-Laufbandtest, passive Erholung stehend | Gesunde Erwachsene ohne Sportgewohnheit; 260 Personen (164 m, 96 w), davon Modellgruppe 200 (120 m, 80 w). Auf welche Gruppe sich Tab. 3 bezieht, ist nicht angegeben; Alter: 30–60 | nur Orientierung | 10.3389/fphys.2024.1437962 | CC BY 4.0 | Tab. 3, Zeile HRR1, Spalten Male und Female | [csv](werte/hr_recovery_60s__bruce_stehend.csv) |
 | `hyrox_simulation` | Offizielles HYROX-Rennen, PRO Männer (Segmentzeiten) | Männer der Division PRO, je Athlet ein Rennen (erste Saison im Datensatz), 143 Events an 69 Orten 2018–2025; Alter: nicht angegeben | nur Orientierung | 10.3390/app162110832 | CC BY 4.0 | Table 1, S. 7 | [csv](werte/hyrox_simulation__rennen_pro_m.csv) |
 | `hyrox_simulation` | Offizielles Rennen PRO, 100 schnellste Ergebnisse je Geschlecht (Saison 2024/25) | Division PRO, die 100 schnellsten Ergebnisse je Geschlecht der Saison 7 (2024/25), alle Altersklassen; in der Haupttabelle Ergebnisse, nicht zwingend verschiedene Personen; Alter: nicht angegeben | nur Orientierung | 10.3389/fphys.2026.1847569 | CC BY 4.0 | Table 2 (m), Table 3 (w), Spalte Season 7 | [csv](werte/hyrox_simulation__rennen_pro_top100.csv) |
+| `illinois_agility` | Illinois aus Bauchlage, Handstoppung ab erster Bewegung (Feuerwehranwärter) | Anwärter einer einzigen Feuerwehr in Südkalifornien, sechs Akademieklassen 2020, Test zu Beginn der Ausbildung (Gelegenheitsstichprobe); Alter: über 18; Alter, Grösse und Gewicht wurden nicht mitgeteilt | nur Orientierung | 10.3390/su14116548 | CC BY 4.0 | Tabelle 2 (Zeitbänder je Perzentilrang) | [csv](werte/illinois_agility__feuerwehr_handzeit.csv) |
 | `isometric_mid_thigh_pull` | IMTP auf Kraftmessplatte, Stange in Power-Position (Knie 125–145°, Hüfte 140–150°), Zughilfen | wettkampforientierte CrossFit-Athleten (trainiert, Tier 2), ohne Verletzung in den letzten 12 Monaten; Alter: um 36 Jahre (Mittel beider Gruppen; SD gut 8 Jahre) | nur Orientierung | 10.3390/jfmk11010118 | CC BY 4.0 | Table 1 (Perzentile), Table 3 (Mittel, SD) | [csv](werte/isometric_mid_thigh_pull__kraftplatte_powerposition.csv) |
 | `isometric_mid_thigh_pull` | Zugdynamometer (Kette), Kniewinkel 110°, je fettfreie Masse | gesunde Nichtraucher mit BMI unter 30, ohne belastungslimitierende Krankheit, nach Dekaden rekrutiert (Text: 613, Summe Table 1: 612); Alter: 20 bis 91 Jahre | nur Orientierung | 10.1177/19417381221116345 | CC BY 4.0 | Table 1, Spalte MTP (kg/kg) | [csv](werte/isometric_mid_thigh_pull__zugdynamometer_110.csv) |
 | `jjapt` | JJAPT 5×1 min / 45 s (auch 4 Durchgänge), Preprint | Amateur-BJJ, Blau- bis Schwarzgurt (5/6/4/8), Medaille in den letzten 6 Monaten; Alter: 29,3 ± 6,8 J. | nur Orientierung | 10.64898/2026.06.24.26356347 | CC BY 4.0 | Table 1 (Mittel, SD, ICC) | [csv](werte/jjapt__intervall_preprint.csv) |
 | `jjapt` | JJAPT 5×1 min / 45 s (Peveler 2026) | Wettkampf- und Vereinsathleten, Weiss- bis Schwarzgurt, mind. 1 Jahr; Alter: m 27,35 ± 6,98; w 28,38 ± 9,49 J. | nur Orientierung | 10.47206/ijsc.v6i1.541 | CC BY 4.0 | Table 2 (Summe aller 5 Runden) | [csv](werte/jjapt__intervall_peveler.csv) |
 | `jjapt` | JJAPT 5×1 min / 45 s (Fussbad-Studie, Kontrollbedingung) | Regionale Wettkampfathleten, Blau-/Purpurgurt; Alter: 20,3 ± 1,4 J. | nur Orientierung | 10.22514/jomh.2026.011 | CC BY 4.0 | Abschnitt 3, Fliesstext («Set 1», Kontrollbedingung = 5 Durchgänge) | [csv](werte/jjapt__intervall_footcooling.csv) |
+| `ksat_karate` | KSAT nach Nunan (Originalprotokoll) | Werte aus Folgestudie, nicht aus dem Original: Elite, Kumite-Athleten der Seniorenklasse mit Medaillen bei EM und WM; Alter: 28 ± 3 | nur Orientierung |  | keine CC-Lizenz angegeben | Nema u. a. 2024 (10.3389/fspor.2024.1433117), Table 1, Zeile KSAT: Median und Quartilsabweichung | [csv](werte/ksat_karate__nunan.csv) |
 | `modified_push_up_test` | UKK modifizierter Liegestütz auf den Knien, 40 s | Norwegische Erwachsene aus einer landesweiten Zufallsstichprobe; Teilnahme in der ersten Phase 32 %, in der zweiten 904 von 1930 Eingeladenen; laut Autoren Werte vermutlich eher zu hoch; Alter: 20–64 (vollendete Jahre; Quelle 20,0–64,9; Klassen 20–29, 30–39, 40–49, 50–59, 60–64) | nur Orientierung | 10.1186/s13102-016-0059-4 | CC BY 4.0 | Tab. 2 | [csv](werte/modified_push_up_test__ukk40s_knie.csv) |
 | `multiple_jump_test` | 10/5 Repeated Jump Test (RSI beste 5) | Freizeitaktive Erwachsene, mehr als 4 h Training je Woche; Alter: ≥ 18; m 37,2 ± 10,5, w 36,8 ± 8,3 | nur Orientierung | 10.3390/sports14110482 | CC BY 4.0 | Abschn. 3.3 (Fliesstext) | [csv](werte/multiple_jump_test__rjt105_freizeit.csv) |
 | `multiple_jump_test` | 10/5 RJT auf Kraftmessplatte | Männer aus Mannschafts- und Einzelsport, ≥1 J. Krafttraining; Alter: 24,13 ± 5,44 | nur Orientierung | 10.3390/biomechanics1010001 | CC BY 4.0 | Tab. 3 | [csv](werte/multiple_jump_test__rjt105_platte.csv) |
+| `peak_punch_force` | Kraftmessplatte an Wand-/Bodengestell | Elite: Senior-Amateurboxer mit Teilnahme an nationalen Elite-Meisterschaften; Alter: 19,7 ± 1,2 | nur Orientierung | 10.1371/journal.pone.0289791 | CC BY 4.0 | Table 1, Block «Between-day» (Tagesmittel, ICC, SEM) | [csv](werte/peak_punch_force__vertikale_kmp.csv) |
 | `plank_hold` | Unterarmstütz mit einer Korrektur (NHANES NYFS) | Bevölkerungsrepräsentativ, gewichtet; Alter: 6–15 | nur Orientierung |  | gemeinfrei (US-Bundeswerk) | db139_table.pdf, Datentabelle zu Figure 1 (Mittel, Standardfehler, 95-%-Intervall; KEINE SD) | [csv](werte/plank_hold__eine_korrektur_nyfs.csv) |
+| `powerkube_punch_power` | PowerKube: Gerade und Haken, Protokoll Lusófona | Breitensport: Boxtreibende eines Studios, ≥1 Jahr, ≥2×/Woche, 3,6 ± 4,3 Jahre Praxis; keine Elite; Alter: 27,0 ± 6,1 | nur Orientierung | 10.3390/sports13080281 | CC BY 4.0 | Table 1 | [csv](werte/powerkube_punch_power__gerade_haken.csv) |
+| `repeated_sprint_ability` | 6×40 m (20+20, 180°), 20 s passive Pause | Elitefussballer: fünf Studien mit Senioren-Profis, drei mit Elite-Jugend; n in der Übersicht nicht angegeben; Alter: Gruppenmittel über 17 Jahre | nur Orientierung | 10.1007/s40279-025-02188-4 | CC BY 4.0 | Tabelle 8 (8 Studien) | [csv](werte/repeated_sprint_ability__6x40_wende.csv) |
 | `side_plank_endurance` | Seitstütz nach McGill (Füsse hintereinander) | gesunde Erwachsene, m und w zusammen; Alter: 20–45 | nur Orientierung | 10.7717/peerj.14469 | CC BY 4.0 | Table 4, Gruppe A (Median, IQR) | [csv](werte/side_plank_endurance__mcgill_tandem.csv) |
 | `single_leg_hop` | Einbeinsprung auf Weite, Arme frei, Mittel aus 3 | Gesunde Erwachsene ohne Verletzung von Hüfte, Knie oder Sprunggelenk; freiwillige Gelegenheitsstichprobe, Pilotstudie; Alter: 30,4 ± 6,6 (18–47) | nur Orientierung | 10.1007/s11332-017-0410-5 | CC BY 4.0 | Tab. 3, Zeile SLHD (deckungsgleich mit Tab. 1) | [csv](werte/single_leg_hop__leister.csv) |
 | `special_wrestling_fitness_test` | SWFT mit Wurfpuppe (Marković) | Leistungssport: aktive Ringer (griechisch-römisch und Freistil) – Nationalteam 15, 1. Liga 20, 2. Liga 26; letzte Woche vor der Wettkampfphase; Alter: Gruppenmittel 20,3 / 22,9 / 21,5 J. | nur Orientierung | 10.2478/hukin-2022-0069 | CC BY 4.0 | Table 2, Spalten «Specific Wrestling Fitness Test» (Nummer am Volltext bestätigt; nicht Tab. 4) | [csv](werte/special_wrestling_fitness_test__puppe_suplex.csv) |
 | `special_wrestling_fitness_test` | SWFT mit Puppe, Junioren/Kadetten (kroatisches Puppengewicht) | Leistungssport Nachwuchs: griechisch-römische Ringer, Kadetten und Junioren; Medaille an der letzten Landesmeisterschaft 26, ohne Medaille 23; Alter: 17,75 ± 1,51 J. | nur Orientierung | 10.3390/jfmk8030090 | CC BY 4.0 | Table 1 | [csv](werte/special_wrestling_fitness_test__puppe_jugend_hr.csv) |
 | `squat_jump` | Squat Jump, etwa 2 s Halten, optisches System | Sportler, vier Niveaus (Amateur bis international). Die Tabelle hier umfasst 12 der 14 Sportarten; Zellen n = 8–39, ausgewiesen wird die Gesamtstichprobe der Arbeit; Alter: 16–34 J. (Gesamtstichprobe; je Zelle nicht angegeben) | nur Orientierung | 10.7717/peerj.5937 | CC BY 4.0 | Tab. 2, Spalte SJ height | [csv](werte/squat_jump__halten2s_optisch.csv) |
 | `squat_jump` | Squat Jump 3 s Halten, optisches System (Nachwuchs-Basketball) | Vereinsspieler Nachwuchs-Basketball, nach Angabe der Arbeit zufällig ausgewählt; n je Alterszelle nicht angegeben; Alter: U13–U20 (Mittel 15,3 J.); Altersgrenzen der Klassen in Tab. 2 nicht angegeben | nur Orientierung | 10.3390/children11111346 | CC BY 4.0 | Tab. 2 | [csv](werte/squat_jump__halten3s_optisch.csv) |
+| `t_test_agility` | T-Test 9,14/4,57 m, Lichtschranke (Schulkinder Chile) | Schulkinder aus 15 Regionen, Sichtung des staatlichen Talentprogramms (3060 Kinder, davon 2576 mit T-Test); keine Zufallsstichprobe, keine reine Athletengruppe; Alter: 9,0–14,9 | nur Orientierung | 10.3390/jfmk10010006 | CC BY 4.0 | Tabelle 2, Block «T-test (s)»; n je Zelle 89–365, Reihenfolge in der Quelle Mädchen/Jungen | [csv](werte/t_test_agility__chile_talent.csv) |
+| `taaa_test` | TAAA nach Taati et al. 2022 | Schwarz-/Rotgurte, ≥3 Jahre Training; überwiegend regional, 9 national; allgemeine Vorbereitungsphase. n = 48 Tritte, 50 Agility, 46 VO2max; Alter: laut Text 18–35; Rohdaten 17–35 (je Teilgruppe neun Siebzehnjährige); Mittel 20,9 bis 21,3 | nur Orientierung | 10.1371/journal.pone.0264910 | CC BY 4.0 | Table 3 (Mittel/SD der Tritte); Results (Kick Fatigue Index, Agility) | [csv](werte/taaa_test__taati.csv) |
+| `taikt_kick_test` | TAIKT (Brust) mit normalem Körperschutz und Videoauszählung | Leistungssport: Schwarzgurte eines Vereins, nationale und internationale Wettkämpfe, ≥5 Trainings pro Woche; auch Minderjährige; Alter: 17,4 ± 2,0 (15–22) | nur Orientierung | 10.3389/fphys.2026.1825858 | CC BY 4.0 | Table 3, Zeile TOTAL, Spalte TAIKTchest (Mittel, SD); Table 2, Zeile TAIKTTOTAL (Auswerter-Reliabilität) | [csv](werte/taikt_kick_test__video.csv) |
 | `vertical_jump_reach` | Reichhöhe an der Wand aus dem Stand (Kjær) | Zufallsauswahl aus dem Bevölkerungsregister, augenscheinlich gesund; Gesamtstudie 726, Vertikalsprung nur an ausgewählten Testzentren (237 w, 247 m); Alter: 20–64 J. in ganzen Jahren (jüngste Person 20,99, älteste 64,97) | nur Orientierung | 10.1186/s13102-016-0059-4 | CC BY 4.0 | Table 2, Zeilen Vertical jump: Mittel, SD, Q1, Q3 | [csv](werte/vertical_jump_reach__kjaer_stand.csv) |
 | `wingate_30s` | Wingate 7,5 %, stehender Start (Monark 874E) | Junioren- und Senioren-Nationalkader Polens im Eisschnelllauf, 120 Personen, 213 Bestwerte je Altersklasse (m 12/26/41/44, w 14/25/28/23); einzelne Personen in mehreren Klassen; Alter: 13 bis ≥19 | nur Orientierung | 10.5114/biolsport.2025.144407 | CC BY (laut Volltext ohne Versionsnennung) | Tab. 1 (Männer), Tab. 2 (Frauen) | [csv](werte/wingate_30s__monark75_stehend.csv) |
 | `wingate_30s` | Wingate 7,5 %, Fussball-Perzentile | Fussballer aus Vereinen der Region Athen (3./4. Liga bzw. Nachwuchs), Messjahre 2009–2018; Tab. 3 umfasst 977 (12 bis ≥22 J.); Alter: 12 bis ≥22 (Tab. 3) | nur Orientierung | 10.3389/fphys.2018.01619 | CC BY 4.0 | Tab. 3 (Spitzen- und Mittelleistung), n aus Tab. 2 | [csv](werte/wingate_30s__monark75_fussball.csv) |
@@ -180,6 +189,17 @@ Zwei freie Arbeiten (CC BY) liefern Mittel und SD aus offiziellen Rennen: 11 592
 
 Empfehlung: Merkmal «offizielles Rennen» mit Division und Pflicht-Roxzone ergänzen und nur dort Mittel und SD zur Orientierung zeigen. Simulationen weiter nur im Eigenvergleich bei gleicher Division, Last und Strecke. Vor Einbau die Nutzung der vom Veranstalterportal stammenden Daten rechtlich klären.
 
+### `illinois_agility` (Gruppe A) – zusätzliche Testvariante möglich
+
+Feld, Laufweg und Bauchlage der US-Feuerwehranwärter-Tabelle (CC BY) stimmen mit der App überein. Die Zeit läuft dort aber ab der ersten Bewegung, nicht ab dem Kommando; die App legt den Zeitstart nicht fest. Die Tabelle taugt deshalb nur für eine festgelegte Handzeit-Variante und nur als Orientierung: ein einziges Kollektiv, Männer und Frauen in gemeinsamen Zeitbändern, ungeklärtes n. Für Lichtschranke und für die Allgemeinbevölkerung gibt es keine freie Referenz; das brasilianische Schülernormwerk ist CC BY-NC-ND.
+
+- **Illinois aus Bauchlage, Handstoppung ab erster Bewegung (Feuerwehranwärter)** – zusätzliche Testvariante möglich; nur Orientierung. Quelle: Lockie RG, et al. Differences in Fitness between Firefighter Trainee Academy Classes and Normative Percentile Rankings. Sustainability 2022;14:6548, DOI 10.3390/su14116548, CC BY 4.0, gelesen: voll.
+  - Abweichung: Zeitstart: Quelle ab erster Bewegung; App legt ihn nicht fest. Wer beim Kommando drückt, misst die Reaktionszeit mit. Die mittleren Zeitbänder sind nur 0,1–0,4 s breit, der Rang kann sich dadurch verschieben · Quelle 1–2 Versuche; App 2 Versuche mit 3 min Pause · Quelle: Hütchen nicht berühren; App-Vorschrift lässt «berührt oder umlaufen» zu · Quelle nur Handzeit; App auch Lichtschranke und Zeitmess-App · Zeiten in der Tabelle auf 0,1 s, App auf 0,01 s · Quelle im Freien gegen 6 Uhr, erster Test einer 90-min-Testbatterie; Aufwärmen nicht beschrieben
+  - Alte Messungen vergleichbar: bedingt. Alte Messungen mit der Angabe «Handstoppung» und nachweislichem Zeitstart bei der ersten Bewegung sind mit der Tabelle vergleichbar. Handzeiten ohne Angabe des Zeitstarts nicht einstufen. Messungen mit Lichtschranke, Zeitmess-App oder ohne Verfahrensangabe sind nicht vergleichbar. Alle alten Messungen bleiben untereinander gültig, solange Verfahren und Zeitstart gleich waren.
+  - Auflagen: Nicht an das heutige Protokoll binden, nur an die Variante «Handzeit, Start mit der ersten Bewegung» · Beschriften: «Feuerwehranwärter, eine US-Feuerwehr, Männer und Frauen gemeinsam»; nicht «Norm», nicht «Männer» oder «Frauen» · Nur Zeitband und Rangbereich zeigen, keine Zwischenwerte berechnen; Rang 100 = schnellste · Nur Erwachsene; nie für Lichtschranke
+
+Empfehlung: Heutigen Test als Eigenvergleich führen. Zeitstart in der Vorschrift festlegen und als Angabe speichern; danach die Feuerwehr-Tabelle höchstens als benannte Orientierung bei Handzeit zeigen. «Berührt oder umlaufen» auf «umlaufen, nicht berühren» schärfen.
+
 ### `isometric_adduction_single_leg` (Gruppe A) – Quelle vorhanden, Protokoll abweichend
 
 Zwei freie Quellen in Rückenlage, beide in Nm/kg, aber keine mit belastbaren absoluten Werten. Jaenada-Carrilero u. a. (Fussballerinnen) beschreiben den Hebelarm nicht; der Abgleich mit ihrer eigenen Zusatzdatei in Newton ergibt rechnerisch einen anatomisch unmöglichen Hebelarm von rund 1,2 m. Marušič und Šarabon (männlicher Nachwuchs) liegen bei rund einem Drittel des Werts, den sie selbst als Ziel zitieren. Bis zur Klärung wird nichts freigegeben; es bleibt beim Eigenvergleich.
@@ -246,6 +266,17 @@ Keine frei lizenzierte, im Volltext geprüfte Norm für 5 s aus dem Rollen mit L
 
 Empfehlung: Eigenvergleich. Gerät, Startart (rollend), Mittelungsfenster 5 s und Sitz-/Stehposition in die Vorschrift schreiben; die App-Anzeige «Versuche» (3) mit dem generischen Text («mehrere») angleichen.
 
+### `reactive_agility_test` (Gruppe A) – Quelle vorhanden, Protokoll abweichend
+
+Die untersuchten reaktiven Agilitätstests sind sportartspezifische Eigenaufbauten (Y-Form, Handball, Fussball, Badminton) mit kleinen Gruppen. Zum App-Aufbau (3 Ziele je 3 m, 6 Versuche, Median) wurde keine Quelle und keine freie Norm gefunden. Eine zusätzliche Variante brächte keinen Referenzgewinn.
+
+- **Fussballspezifischer reaktiver Test mit 4 LED-Zielen und Ball (Beispiel)** – Quelle vorhanden, Protokoll abweichend; keine Werte. Quelle: Importance of Reactive Agility and Change of Direction Speed … Junior Soccer Players. Front Physiol 2018;9:506, DOI 10.3389/fphys.2018.00506, CC BY 4.0, gelesen: voll.
+  - Abweichung: vier statt drei Ziele, Wege anders als 3 × 3 m · mit Ballkontakt · Zeitstart beim Durchqueren der Lichtschranke, App: Reaktion auf das Signal aus dem Stand · Bestwert je Protokoll statt Median aus 6 Einzelreaktionen
+  - Alte Messungen vergleichbar: nein. Keine alte App-Messung ist mit der Quelle vergleichbar. Alte App-Messungen bleiben untereinander gültig bei gleichem Aufbau (3 × 3 m), gleicher Reizsteuerung, gleicher Zeitmessung und gleicher Wertung (Median oder Bestwert).
+  - Auflagen: Eigenvergleich beibehalten; ICC und SEM nicht auf den App-Aufbau übertragen
+
+Empfehlung: Eigenvergleich bei gleichem Aufbau, gleicher Reizsteuerung und Zeitmessung. Keine Variante bauen.
+
 ### `repeated_jump_15s` (Gruppe A) – Quelle vorhanden, Protokoll abweichend
 
 Freie Perzentile der Sprunghöhe im 15-s-Test gibt es nur für spanische Skirennkinder von 11 bis 14 Jahren (8 Mädchen, 20 Jungen). Handhaltung und Bildung der Sprunghöhe sind nicht angegeben. Das ist weder Norm noch brauchbare Orientierung. Arbeiten mit Armschwung (Leistung in W/kg) weichen vom App-Protokoll ab.
@@ -256,6 +287,17 @@ Freie Perzentile der Sprunghöhe im 15-s-Test gibt es nur für spanische Skirenn
   - Auflagen: Nicht als Vergleichswert anzeigen
 
 Empfehlung: Eigenvergleich beibehalten. Keine Referenz einblenden.
+
+### `repeated_sprint_ability` (Gruppe A) – zusätzliche Testvariante möglich
+
+Für 6×30 m gerade mit 20 s Pause (App) fand sich keine freie Norm. Der im Männerfussball häufigste Test ist 6×40 m mit Wende (20+20) und 20 s passiver Pause; ein CC-BY-Review listet dafür Mittel ± SD aus acht Elitestudien. Das sind studienweise Vergleichswerte ohne n in der Tabelle, keine Norm.
+
+- **6×40 m (20+20, 180°), 20 s passive Pause** – zusätzliche Testvariante möglich; nur Orientierung. Quelle: Asimakidis ND et al. Assessment of Aerobic Fitness and Repeated Sprint Ability in Elite Male Soccer: A Systematic Review of Test Protocols Used in Practice and Research. Sports Med 2025, DOI 10.1007/s40279-025-02188-4, CC BY 4.0, gelesen: voll.
+  - Abweichung: 40 m mit 180°-Wende statt 30 m geradeaus · Pause passiv; App: aktiv oder passiv · Zeitmessung und Startabstand in der Übersicht nicht angegeben; Einzelstudien nicht gelesen
+  - Alte Messungen vergleichbar: nein. Keine alte App-Messung (6 × 30 m geradeaus) ist mit der Variante vergleichbar oder umrechenbar. Alte Messungen bleiben untereinander gültig, wenn Zeitverfahren, Startabstand und Pausenart gleich waren; ohne Angabe der Pausenart nur mit Vorbehalt.
+  - Auflagen: Als «Elitefussballer, Männer, einzelne Studien» beschriften, getrennt nach Profis und Elite-Jugend; keine Norm, nicht für Freizeitsport oder Frauen · Studien nicht mitteln (n fehlt) · Leistungsabfall nicht bewerten, nur Best- und Mittelzeit vergleichen · Vor dem Bau eine Einzelstudie lesen und Zeitmessung samt Startabstand festlegen
+
+Empfehlung: App-Test als Eigenvergleich behalten (Startabstand und Pausenart festlegen). 6×40-m-Variante nur anbieten, wenn Fussball-Nutzen gewünscht ist; Werte dann als Studienvergleich, nicht als Norm.
 
 ### `ruffier_dickson_test` (Gruppe A) – Quelle vorhanden, Protokoll abweichend
 
@@ -275,6 +317,17 @@ Die Formeln der App (Ruffier (P0+P1+P2−200)/10, Dickson ((P1−70)+2(P2−P0))
   - Auflagen: Nicht als Dickson-Werte verwenden; Protokoll unvollständig
 
 Empfehlung: Eigenvergleich ohne Klassen (wie heute). Zu entscheiden: Lage direkt nach den Beugen eindeutig festlegen (stehend/liegend/sitzend ergibt andere Werte), Messzeitpunkt (z. B. erste 15 s), Metronom 80/min, Beugetiefe. Französische, spanische, polnische, russische und türkische Suche (OpenAlex) ergab keine verwendbare Norm; das ist keine erschöpfende Suche.
+
+### `shuttle_4x10m` (Gruppe A) – zusätzliche Testvariante möglich
+
+Die Variante mit Schwammwechsel (ALPHA/HELENA-Ablauf) bringt freie Perzentile P5–P95 für 6–18 J. (DAFIS, CC BY, Handzeit auf 0,1 s, Schulsport Galicien). Die heutige App-Ausführung ohne Schwämme passt nicht dazu. Für «ohne Schwämme» gibt es nur eine Quelle mit inneren Widersprüchen; FitBack ist CC BY-NC, HELENA ohne freie Lizenz.
+
+- **4×10 m mit Schwammwechsel (ALPHA-Ablauf)** – zusätzliche Testvariante möglich; Referenz. Quelle: Iglesias-Soler E et al. Percentiles and Principal Component Analysis of Physical Fitness … DAFIS. Front Psychol 2021;12:627834, DOI 10.3389/fpsyg.2021.627834, CC BY 4.0, gelesen: voll.
+  - Abweichung: Schwämme aufnehmen und tauschen; App: nur mit einem Fuss hinter die Linie treten · Nur Handzeit ab Signal; App lässt Lichtschranke und Zeitmess-App zu · Auflösung 0,1 s; App 0,01 s · 2 Versuche wie im App-Katalog; die Vorschrift der App sagt «mehrere»
+  - Alte Messungen vergleichbar: nein. Alle bisherigen App-Messungen liefen nach Vorschrift ohne Schwammwechsel und dürfen nicht mit DAFIS verglichen werden, gleich mit welchem Zeitverfahren. Sie bleiben untereinander gültig, wenn das Verfahren gleich war. Die Variante braucht eine eigene Verlaufsreihe.
+  - Auflagen: Nur für die neue Variante mit Schwammwechsel, nie für den heutigen Test · Richtung umkehren: App-Rang = 100 minus Quellenperzentil, oder «schneller als …» schreiben; nie P95 als gut anzeigen · Nur Handzeit ab Signal, auf 0,1 s; 6–18 Jahre, nach Geschlecht · Als «Schulsport Galicien (DAFIS), Spanien, nicht zufällig ausgewählt» beschriften
+
+Empfehlung: Variante «mit Klotz-/Schwammwechsel» zusätzlich anbieten und DAFIS nach Zweitlesung nur dort binden; bisherigen Test als Eigenvergleich lassen. Vorschrift (heute generisch) ausformulieren.
 
 ### `side_plank_endurance` (Gruppe A) – zusätzliche Testvariante möglich
 
@@ -478,6 +531,19 @@ Zwei freie Quellen (CC BY) mit Werten: Perzentile einer kleinen Gruppe trainiert
 
 Empfehlung: Plattenprotokoll festschreiben (Kniewinkel, Hüftwinkel, Zughilfen, Vorspannung, Brutto/Netto, Dauer, Versuche) und Gerät als Pflichtfeld führen. CrossFit-Werte höchstens als eng beschriftete Orientierung. Zugdynamometer nur als eigene Kennzahl, nie zusammen mit Plattenwerten.
 
+### `ksat_karate` (Gruppe D) – zusätzliche Testvariante möglich
+
+Der Ablauf steht vollständig in der Originalarbeit (Nunan 2006): feste Schlag-/Trittfolge in 7 s am schweren Sack, elf Stufen mit kürzer werdenden Pausen, höchstens 1182 s. Die App nennt weder Folge noch Stufen. Frei übernehmbar ist nur ein Median von sechs Medaillengewinnern (CC BY); das ist ein Einzelbefund aus der Weltspitze, keine Norm.
+
+**Offene Angabe:** Technikfolge, Belastungs- und Pausenzeiten, Abbruch des KSAT → Folge: vorderer gerader Fauststoss (kizami-zuki), Rundtritt hinteres Bein, hinterer gerader Fauststoss (gyaku-zuki), Rundtritt vorderes Bein, «repeated twice»; 7 s je Zyklus, jede Technik mit maximaler Kraft. Stufen (Zyklen × Pause in s): 1: 10×20; 2: 6×15; 3: 6×13; 4: 6×11; 5: 6×9; 6: 6×7; 7: 6×5; 8: 6×4; 9: 6×3; 10: 6×2; 11: 15×1; Summe 1182 s (nachgerechnet). 5-s-Countdown, dann je ein Ton für Beginn und Pause. Abbruch bei Nunan nur: willentliche Erschöpfung. Chaabene 2015 beendet zusätzlich, wenn die Folge zweimal nicht in 7 s gelingt oder die Kraft deutlich abfällt, und beruft sich dafür auf Nunan, wo diese Regel nicht steht. Wertung: Zeit in s, dazu Stufe und Zyklus. (Nunan 2006, J Sports Sci Med CSSI:47–53, Methods «Sport specific protocol development», «Procedures», Table 1; Chaabene 2015, Abschnitt 3.3; geklärt)
+
+- **KSAT nach Nunan (Originalprotokoll)** – zusätzliche Testvariante möglich; nur Orientierung. Quelle: Nunan D. Development of a sports specific aerobic capacity test for karate – a pilot study. J Sports Sci Med. 2006;CSSI:47–53., DOI keine, keine CC-Lizenz angegeben, gelesen: voll.
+  - Abweichung: App nennt keine Technikfolge («standardisierte KSAT-Bewegungssequenz») · App nennt keine 7-s-Belastung und keine Pausenstufen, verweist auf ein «festes KSAT-Audio», das die App nicht bereitstellt · Gerät in App «Schlag-/Kickziel», Original: schwerer Sack, gehalten · Abbruch in der App «Tempo mehrfach verfehlt» ohne Zahl; Nunan nur Erschöpfung, Chaabene 2015 zweimal · App erlaubt bis 3600 s; das Protokoll endet bei 1182 s
+  - Alte Messungen vergleichbar: nein. Bisherige Messungen (Protokoll 1.0) tragen keine Angabe zu Folge, Stufen oder Audiodatei; sie sind weder mit der Nunan-Variante noch mit der Studie vergleichbar. Untereinander gelten sie nur weiter, wenn dieselbe Audiodatei und Technikfolge benutzt wurden. Werte über 1182 s können nicht aus dem Nunan-Protokoll stammen.
+  - Auflagen: nur bei Messung mit der Stufentabelle nach Nunan · Beschriftung «Weltspitze, 6 Männer, Median», keine Einstufung, kein Perzentil, kein Ziel · Protokollende bei 1182 s kennzeichnen (Deckeneffekt) · nicht mit dem gleichnamigen Test nach Tabben mischen
+
+Empfehlung: Ablauf nach Nunan in eigenen Worten in die App schreiben und die Signalfolge selbst erzeugen; Test «KSAT (Nunan 2006)» nennen. Eigenvergleich; der Studienwert höchstens als beschrifteter Einzelbefund.
+
 ### `multiple_jump_test` (Gruppe D) – zusätzliche Testvariante möglich
 
 Die Wertungsregel ist für die nutzbaren Quellen geklärt: ein ungewerteter Countermovement Jump, danach zehn Rebound-Sprünge, gewertet wird das Mittel der fünf Sprünge mit dem höchsten RSI. Die App legt die Wertung nicht eindeutig fest und führt die Höhe als Hauptwert; ihr heutiges Protokoll passt deshalb nicht. Als eigene Variante «10/5» werden Mittel und SD von 91 freizeitaktiven Erwachsenen (45 m, 46 w) als Orientierung nutzbar.
@@ -566,6 +632,53 @@ Beide Haltezeiten sind publiziert. Für 2 s (90°, Hände an der Hüfte, optisch
   - Auflagen: Nur mit eigener Variante «3 s Halten» und optischem System · Als Nachwuchs-Basketball Tunesien beschriften, n je Zelle «nicht angegeben» · U-Klassen nicht in Lebensjahre umrechnen · Nicht mit der 2-s-Variante mischen
 
 Empfehlung: Vorschrift bei 2 s belassen, Katalogtext («drei Sekunden») angleichen; Haltezeit als Angabe speichern. Referenz höchstens als Orientierung (Sportart/Niveau, optisch).
+
+### `t_test_agility` (Gruppe D) – wissenschaftlicher Fremdvergleich tatsächlich nutzbar
+
+Die chilenische Quelle (CC BY, 9–14 J., Lichtschranke) nennt genau die Kursmasse der App: 9,14 m und je 4,57 m. Die Bewegungsfolge steht dort nicht, sondern im zitierten Protokoll (Negra 2017); eine zweite freie Arbeit gibt dieses Protokoll wieder, und es gleicht der App. Nutzbar sind Mittel ± SD je Altersjahr und Geschlecht als Orientierung, nur bei Lichtschranke. Lesinski (Sportschulen) bleibt zurückgestellt: Kursmasse fehlen; beim Nachrechnen aus den Rohdaten fand sich zudem ein Druckfehler (Jungen 13 J., P20).
+
+**Offene Angabe:** Welche Kursmasse hat der bei Lesinski verwendete T-Test (Zitat 27: Pauole 2000; voller oder modifizierter Kurs)? → Nicht geklärt. Lesinski nennt weder Masse noch eine Änderung und zitiert nur Pauole 2000 (J Strength Cond Res 14:443), kostenpflichtig und nicht gelesen. Sekundär nach Pauole: 9,14 m vorwärts, je 4,57 m seitlich. Das macht den vollen Kurs wahrscheinlich, belegt ihn für Lesinski aber nicht; auch die Rohdaten der Arbeit nennen keine Masse. (PMC7425964 Methods «Assessment of change-of-direction speed»; sekundär PMC7345253 Methods «T-Test» und PMC13337512 Abb. 1 («adapted from Pauole»); nicht geklärt)
+
+- **T-Test 9,14/4,57 m, Lichtschranke (Schulkinder Chile)** – wissenschaftlicher Fremdvergleich tatsächlich nutzbar; nur Orientierung. Quelle: Chilean National Sports Talent Detection System: Influence of Biological Age, Sex, and Geographic Area. J Funct Morphol Kinesiol 2025;10(1):6, DOI 10.3390/jfmk10010006, CC BY 4.0, gelesen: voll.
+  - Abweichung: Startstellung und Abstand zur Schranke fehlen in der Quelle und in der App · Berühren der Hütchen: nach Negra (sekundär) Pflicht, App lässt «berührt oder umlaufen» zu · Verbot des Überkreuzens steht in der App, nicht in der Quelle · Quelle 2 + 3 Versuche mit 2 min Pause; App 2–3 Versuche mit mindestens 3 min · Quelle nur Lichtschranke; App auch Handzeit und Zeitmess-App
+  - Alte Messungen vergleichbar: bedingt. Alte T-Test-Messungen mit der Angabe «Lichtschranke» gelten weiter und dürfen für 9- bis 14-Jährige neben den Werten stehen. Messungen mit Handstoppung, Zeitmess-App oder ohne Verfahrensangabe nicht. Für andere Altersgruppen gibt es hier keine Werte.
+  - Auflagen: Nur Lichtschranke, nur 9–14 Jahre, nach Geschlecht getrennt · Als «Schulkinder in Chile, Talentsichtung» beschriften; nicht «Norm» · Nur Mittel ± SD zeigen; keine Perzentile oder Einstufung ableiten · Hinweis anzeigen: Startabstand in der Quelle nicht angegeben · Nicht mit Lesinski (Sportschul-Athleten) zusammenlegen
+- **T-Test, Sportschul-Athleten Deutschland (Lesinski)** – Quelle gefunden, aber nicht ausreichend geprüft; keine Werte. Quelle: Lesinski M et al. Maturation-, age-, and sex-specific anthropometric and physical fitness percentiles of German elite young athletes. PLoS One 2020;15:e0237423, DOI 10.1371/journal.pone.0237423, CC BY 4.0, gelesen: voll.
+  - Abweichung: Kursmasse in der Quelle nicht genannt · 2 gewertete Versuche (App 2–3) · Start ohne Signal; Startabstand nicht angegeben · Überkreuzen und Berühren nicht geregelt · nur Lichtschranke
+  - Alte Messungen vergleichbar: bedingt. Vorerst keine alte Messung damit vergleichen. Bestätigt sich der volle Kurs, gelten alte Lichtschranken-Messungen von 12- bis 15-Jährigen; Handzeiten und Messungen ohne Verfahrensangabe nie.
+  - Auflagen: Zurückgestellt, bis Pauole 2000 gelesen ist, die Autorengruppe die Masse nennt oder der Nutzer das Sekundärzeugnis ausdrücklich annimmt · Danach als Sportschul-Athleten benennen; Jungen 13 J. P20 weglassen · Geprüfte Werte liegen bereit: docs/forschung/welle2/zurueckgestellt/t_test_agility__lesinski.csv
+
+Empfehlung: Chile-Werte als benannte Orientierung bei Lichtschranke anbinden. In der Vorschrift Startabstand zur Schranke und Berühren der Hütchen festlegen. Lesinski erst nach Klärung der Kursmasse; Beschaffung über eine Bibliothek entscheidet der Nutzer.
+
+### `taaa_test` (Gruppe D) – zusätzliche Testvariante möglich
+
+TAAA steht für Taekwondo-specific Aerobic-Anaerobic-Agility (Taati u. a. 2022, CC BY); der Ablauf ist vollständig beschrieben. Einen Punktwert kennt die Quelle nicht, die App-Kennzahl «TAAA Score» ist unbelegt. Nach Umstellung auf Tritte gibt es Mittelwerte von 48 bis 50 Männern als Orientierung. Alle Klassengrenzen bleiben gesperrt: Die frei veröffentlichten Rohdaten zeigen, dass die Klassen für Agility und Maximaltritte nicht zur eigenen Perzentilregel passen.
+
+**Offene Angabe:** Was heisst TAAA, Ablauf und Rechenweg der Punkte → Taekwondo-specific Aerobic-Anaerobic-Agility. Kein Punktwert, auch keine Verrechnung der Teilwerte. Rechnungen: Kick Fatigue Index % = (max − min) / Gesamttritte × 100; VO2max (ml/kg/min) = 56,316 + 0,742 · HRdiff − 0,924 · BMI, HRdiff = Puls direkt nach dem Test minus Puls 1 min später, Schätzfehler 4,54; mittlere Leistung (W/kg) = 0,648 · mittlere Tritte je Intervall, Schätzfehler 0,53; Agility = Zeit für sechs gültige Tritte, bester von 2 Versuchen, 3 min Pause, eigener Termin. (Taati 2022, Methods «TAAA test» und «Agility performance», Gleichungen 1–3, Abb. 2; Gleichung 1 und 2 an den Rohdaten (S2, S3) nachgerechnet; geklärt)
+
+- **TAAA nach Taati et al. 2022** – zusätzliche Testvariante möglich; nur Orientierung. Quelle: Taati B, Arazi H, Bridge CA, Franchini E. A new taekwondo-specific field test for estimating aerobic power, anaerobic fitness, and agility performance. PLoS One 2022;17:e0264910, DOI 10.1371/journal.pone.0264910, CC BY 4.0, gelesen: voll.
+  - Abweichung: App: Kennzahl «TAAA Score» 0–1000 Punkte; in der Quelle nicht vorhanden · App nennt die Folge nicht (Sprint, Tritt rechts, 180°-Drehung, Tritt links), auch nicht zwei Ziele je Seite, Startpunkt in der Mitte und Pausenort · Gültigkeitskriterien der Tritte fehlen · App erfasst nur eine HF-Differenz ohne Messzeitpunkte und keinen BMI im Feld, zeigt aber die VO2-Schätzung als Ergebnis an · Zeitstruktur 6 × 20 s / 10 s und 4 m stimmen überein
+  - Alte Messungen vergleichbar: nein. Bisherige «Punkte» (Protokoll 1.0) haben keinen definierten Rechenweg und lassen sich nicht in Tritte umrechnen; sie bleiben als unveränderter Altbestand ohne Vergleich stehen. Die alte HF-Differenz ist nur verwendbar, wenn Messung am Ende und genau 1 min danach belegt ist.
+  - Auflagen: erst nach Umstellung der Kennzahl von Punkten auf Tritte · keine Klassen und keine Noten · Beschriftung «Männer 17–35, Iran, 48 bzw. 50 Personen, Mittel ± SD», nicht für Frauen · VO2max und W/kg nur als Schätzung mit Schätzfehler, nicht als Messung · kein «besser/schlechter», solange kein Messfehler belegt ist
+
+Empfehlung: «Punkte» durch Tritte je Intervall ersetzen und den Ablauf nach Taati ausschreiben. Mittelwerte höchstens als beschriftete Orientierung; keine Klasseneinteilung. Bis zur Umstellung die Punktkennzahl als nicht belegt kennzeichnen.
+
+### `taikt_kick_test` (Gruppe D) – zusätzliche Testvariante möglich
+
+Der Ablauf ist geklärt: 6 Serien zu 5 s Rundtritt im Beinwechsel, dazwischen 10 s aktive Pause. Per Video lassen sich die Tritte ohne Elektronik zuverlässig zählen; freigegeben ist nur die Gesamtzahl der Tritte von 22 jungen Leistungssportlern (Mittel ± SD, Frauen und Männer gemeinsam), keine Norm. Die «Watt» sind in beiden Quellen keine gemessene mechanische Leistung und bleiben gesperrt.
+
+**Offene Angabe:** Serien, Intervalle, Technik, Kennzahlen des TAIKT → 6 × 5 s maximale Rundtritte zum Rumpf (bandal-chagi) abwechselnd rechts/links, dazwischen 10 s aktive Pause (leichtes Federn, laut Übersicht 1 pro s). Ziel in Rumpfhöhe, individueller Abstand mit Bodenmarke, die nicht überschritten wird. Kennzahlen: Tritte je Serie und gesamt, Kick Decrement Index aus Trittzahlen, Fatigue Index aus «Leistung». Diese «Leistung» ist je nach Quelle anders gebildet: Video = Beinmasse × (Abstand × Tritte)² / Serienzeit³; elektronische Weste = Summe der vom System ausgegebenen Wattwerte aller Tritte einer Serie. (Apollaro 2024 (10.3390/sports12100278) Abschn. 4.3, Abb. 4; Apollaro 2026 (10.3389/fphys.2026.1825858), Methods und Supplementary Table 1; Boutios 2022 (10.3390/sports10100154), Abschn. 2.2; geklärt)
+
+- **TAIKT (Brust) mit normalem Körperschutz und Videoauszählung** – zusätzliche Testvariante möglich; nur Orientierung. Quelle: Apollaro G, Franchini E, Kons RL et al. Convergent validity of taekwondo high-intensity intermittent sport-specific tests and their relationship with lower limb muscle power performance. Front Physiol 2026, DOI 10.3389/fphys.2026.1825858, CC BY 4.0, gelesen: voll.
+  - Abweichung: App nennt die Intervallfolge nicht: Quelle 6 × 5 s mit voller Anstrengung, 10 s aktive Pause · App nennt weder Trefferziel in Rumpfhöhe noch Abstandsmarke · Quelle wechselt rechts/links; App lässt die Wechselregel offen · App speichert nur Gesamttritte, nicht die Tritte je Serie · App-Fatigue-Index ohne Formel; in der Quelle beruht er auf einem Rechenindex, nicht auf Trittzahlen
+  - Alte Messungen vergleichbar: bedingt. Alte Gesamttritte (Protokoll 1.0) gelten nur weiter, wenn nachgetragen werden kann, dass 6 × 5 s / 10 s, Beinwechsel, Rumpfziel und dieselbe Zählweise benutzt wurden. Ohne diese Angabe nur untereinander bei gleichem Vorgehen. Der alte Fatigue Index gilt nicht weiter, weil seine Formel fehlt.
+  - Auflagen: nur Gesamttritte bei Videoauszählung, nicht bei elektronischer Weste · Beschriftung «Leistungssport Nachwuchs/Senioren, 22 Personen, Frauen und Männer gemeinsam, Mittel ± SD», keine Einstufung · keine Watt und keinen Fatigue Index aus der Quelle zeigen · Auswerter-Reliabilität nicht als Messfehler für «besser/schlechter» verwenden
+- **TAIKT mit elektronischem Körperschutz** – Quelle vorhanden, Protokoll abweichend; keine Werte. Quelle: Boutios S et al. Does the type of anaerobic test matter? Sports 2022;10:154, DOI 10.3390/sports10100154, CC BY 4.0, gelesen: voll.
+  - Abweichung: App nennt die Intervallfolge nicht: Quelle 6 × 5 s mit voller Anstrengung, 10 s aktive Pause · App nennt weder Trefferziel in Rumpfhöhe noch Abstandsmarke · Quelle wechselt rechts/links; App lässt die Wechselregel offen · App speichert nur Gesamttritte, nicht die Tritte je Serie · App-Fatigue-Index ohne Formel; in der Quelle beruht er auf einem Rechenindex, nicht auf Trittzahlen · App erfasst keine Wattwerte je Tritt
+  - Alte Messungen vergleichbar: nein. Keine bisherige App-Messung enthält Watt je Tritt; der alte Fatigue Index hat keine angegebene Formel. Gesamttritte aus einer Weste bleiben nur untereinander und mit demselben System vergleichbar.
+  - Auflagen: keine Wattwerte übernehmen · Weste und Videozählung getrennt führen
+
+Empfehlung: Ablauf in die App übernehmen, Tritte je Serie erfassen, Video und elektronische Weste als getrennte Verfahren führen. Index nur aus Trittzahlen mit angezeigter Formel. Eigenvergleich; Gesamttritte der Videostudie höchstens als beschriftete Orientierung.
 
 ### `trunk_peak_torque` (Gruppe D) – Quelle gefunden, aber nicht ausreichend geprüft
 
@@ -673,6 +786,28 @@ Die App schreibt in der Kurzanleitung stehend mit 90° Ellbogen vor, in der Vors
   - Auflagen: Nicht zur Einordnung einer Person nutzbar: nur Mittel und Standardfehler für zwei breite Altersgruppen
 
 Empfehlung: Zwei getrennte Fassungen mit Pflichtangabe der Haltung und beiden Händen: (1) stehend, Arm gestreckt, Mittel der Bestwerte → GenoFit ab 18 Jahren als Referenz, Japan als Orientierung für 6–17 Jahre; (2) sitzend, Ellbogen gebeugt, Maximum beider Hände → Tomkinson ab 20 Jahren. Stehend mit 90° bleibt Eigenvergleich.
+
+### `peak_punch_force` (Gruppe Z2) – zusätzliche Testvariante möglich
+
+Beste freie Quelle ist eine senkrecht montierte Kraftmessplatte mit Jab, Cross, vorderem und hinterem Haken (CC BY). Sie liefert Mittel ± SD und Test-Retest-Kennwerte von zehn Elite-Amateurboxern, keine Norm. Schlagkraft hängt an Gerät, Polster, Handschuh und Schlagart; die App speichert nichts davon, deshalb ist heute kein Fremdvergleich möglich. Für den Aufwärtshaken wurde keine belastbare freie Quelle gefunden.
+
+- **Kraftmessplatte an Wand-/Bodengestell** – zusätzliche Testvariante möglich; nur Orientierung. Quelle: Finlay MJ, Page RM, Greig M, Bridge CA. Test-retest reliability and sensitivity of senior elite amateur boxers maximal punch force, as quantified by a vertically mounted force plate. PLoS One 2023, DOI 10.1371/journal.pone.0289791, CC BY 4.0, gelesen: voll.
+  - Abweichung: App: 3 Versuche, 60–90 s Pause; Quelle 2 Versuche, 5 s · App: ein Feld ohne Schlagart und Hand · App lässt Gerät, Polster, Handschuh offen · App nennt Jab/Cross/Hook; Quelle unterscheidet vorderen und hinteren Haken · Wertung: Quelle Tagesmittel, App legt Bestwert oder Mittel nicht fest
+  - Alte Messungen vergleichbar: nein. Alte Messungen (Protokoll 1.0) enthalten weder Schlagart noch Hand noch Gerät und sind mit der Studie nicht vergleichbar. Untereinander gelten sie nur weiter, wenn Gerät, Handschuh, Schlagart und Hand aus Notizen belegt gleich waren.
+  - Auflagen: nur bei senkrechter Kraftmessplatte mit gleichwertigem Polster (10 cm Schaum) und 12-oz-Handschuhen · Schlagart und Hand immer getrennt; nie Jab, Cross und Haken zusammenfassen · nie gegen Sackplatten, Beschleunigungssensoren, Puppen oder PowerKube stellen · Beschriftung «Elite-Amateurboxer, 10 Männer, Mittel ± SD», keine Einstufung · SEM nur für dasselbe Gerät und denselben Aufbau; ersetzt keinen eigenen Messfehler
+
+Empfehlung: Schlagart, Hand, Gerät (Modell, Aufbau), Polster und Handschuh als Pflichtangaben erfassen und nur innerhalb gleicher Angaben vergleichen. Eigenvergleich; Studienwerte höchstens als Einordnung bei gleichartigem Aufbau.
+
+### `powerkube_punch_power` (Gruppe Z2) – zusätzliche Testvariante möglich
+
+Für den PowerKube gibt es freie Mittelwerte (CC BY) in W und W/kg von 69 männlichen Boxtreibenden eines Studios, getrennt nach Geraden und Haken. Beide Hände sind zusammengefasst, und ob Bestwert oder Mittel eingeht, ist nicht angegeben. Deshalb nur Orientierung für dieses Gerät. Das Supplement S1 der Folgestudie enthält keine PowerKube-Werte.
+
+- **PowerKube: Gerade und Haken, Protokoll Lusófona** – zusätzliche Testvariante möglich; nur Orientierung. Quelle: Pinto M, Crisóstomo J, Kirk C, Abián-Vicén J, Monteiro L. Influence of anthropometric characteristics and muscle performance on punch impact. Sports 2025;13:281, DOI 10.3390/sports13080281, CC BY 4.0, gelesen: voll.
+  - Abweichung: App: ein Wert ohne Schlagart und Hand; Quelle Gerade und Haken getrennt, beide Hände zusammen · App: 3 Versuche je Schlagart, Bestwert; Quelle 6 je Schlagart und Hand, Zusammenfassung nicht angegeben · App: Jab, Cross, Hook; Quelle nur Gerade und Haken · App ohne Zielhöhe, Distanz, Handschuhgewicht, Gerätestand · Einheit W/kg stimmt überein (W geteilt durch Körpermasse)
+  - Alte Messungen vergleichbar: nein. Alte Messungen (Protokoll 1.0) enthalten keine Schlagart und keine Hand und sind Bestwerte aus drei Versuchen; kein Vergleich mit der Studie. Untereinander gelten sie nur weiter, wenn Schlagart, Hand, Handschuh und Geräteaufbau belegt gleich waren.
+  - Auflagen: nur PowerKube, nie geräteübergreifend und nie gegen Schlagkraft in N · Gerade und Haken getrennt; nicht als Wert für Jab oder Cross oder für eine einzelne Hand ausgeben · Beschriftung «Breitensport, 69 Männer, ein Studio, Mittel ± SD», keine Einstufung · Hinweis «Wertungsregel der Studie nicht angegeben» · Ziel auf Kinnhöhe, 10-oz-Handschuhe, Treffer in der Mitte
+
+Empfehlung: Schlagart und Hand als Pflichtangaben, dazu Zielhöhe, Ausrichtung, Handschuh und Gerätestand; Bestwert und Mittel speichern. Eigenvergleich am selben Gerät; Studienwerte nur als beschriftete Orientierung. Das Supplement S1 ist erledigt, keine Beschaffung nötig.
 
 ### `pull_up_max_reps` (Gruppe Z2) – zusätzliche Testvariante möglich
 
