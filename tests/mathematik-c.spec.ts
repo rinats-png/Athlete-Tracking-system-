@@ -1,5 +1,5 @@
 import { parseWorkoutExport } from '../src/domain/workoutImport'
-import { exerciseSummary } from '../src/domain/training'
+import { e1rmReliable, exerciseSummary } from '../src/domain/training'
 import { workoutSetSchema } from '../src/lib/store/schema'
 import { expect, test } from '@playwright/test'
 
@@ -2556,4 +2556,10 @@ test('M-C12: Import mit RPE unter 5 heisst «mehr als 5 in Reserve»; fehlende R
   const w = (rir: number | null) => ({ id: `w${rir}`, day: '2026-12-01', exercises: [{ id: 'e', exerciseKey: 'back_squat', customName: '', sets: [{ id: 's', weightKg: 100, reps: 5, rir }] }] }) as never
   expect(exerciseSummary([w(null)])[0].noReserve).toBe(true)
   expect(exerciseSummary([w(0)])[0].noReserve).toBe(false)
+})
+
+test('M-C12: ein angetippter Wert geht der Marke vor, nach dem Abwählen gilt sie wieder', () => {
+  const set = { weightKg: 100, reps: 5, rirOver5: true }
+  expect(e1rmReliable({ ...set, rir: null })).toBe(false)
+  expect(e1rmReliable({ ...set, rir: 3 })).toBe(true)
 })

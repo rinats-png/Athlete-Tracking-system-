@@ -203,7 +203,7 @@ export function parseWorkoutExport(text: string): WorkoutImportReport | null {
         durationS: col.seconds >= 0 ? num(r[col.seconds]) : null,
         distanceM: null,
         // RIR-basierte RPE-Skala (Zourdos et al. 2016, J Strength Cond Res 30:267–275):
-        // RPE 10 = 0 Wiederholungen in Reserve, RPE 9 = 1 … Unter RPE 5 ist die Skala nicht über RIR definiert.
+        // RPE 10 = 0 Wiederholungen in Reserve, RPE 9 = 1 … Unter RPE 5 nennt die Skala keine Zahl: KYDON führt das als «mehr als 5 in Reserve».
         rir: rirFromRpe(rpe),
         kind,
       })

@@ -53,7 +53,7 @@ export const setEffort = (set: Pick<StoredWorkoutSet, 'reps' | 'rir'>): number =
 
 /** Liegt der Satz im belegten Bereich der e1RM-Schätzung (1 bis 10 Wdh + RIR)? */
 export const e1rmReliable = (set: Pick<StoredWorkoutSet, 'reps' | 'rir' | 'rirOver5'>): boolean =>
-  !set.rirOver5 && (set.reps ?? 0) >= 1 && setEffort(set) <= E1RM_RELIABLE_MAX_REPS
+  !(set.rirOver5 && set.rir == null) && (set.reps ?? 0) >= 1 && setEffort(set) <= E1RM_RELIABLE_MAX_REPS
 
 /** Epley mit RIR. Ein Satz mit 1 Wdh bei RIR 0 IST der 1RM — dann keine Formel. */
 // Epley-Faustformel, Originalarbeit nicht geprüft; RIR-Zusatz ist eine Heuristik von KYDON.
