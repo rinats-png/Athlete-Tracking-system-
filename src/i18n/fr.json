@@ -617,14 +617,14 @@
   },
   "emphasis": {
     "title": "Priorité",
-    "volume": "{{minSessions}}–{{maxSessions}} séances par semaine, retest après {{minWeeks}}–{{maxWeeks}} semaines",
+    "volume": "Règle KYDON, non vérifiée scientifiquement : nouvelle mesure après {{minWeeks}}–{{maxWeeks}} semaines.",
     "verifyWith": "Vérifier avec : {{tests}}",
     "confidence": {
-      "high": "Bien étayé",
-      "medium": "Partiellement étayé",
-      "low": "Faiblement étayé"
+      "high": "Axe mesuré au moins trois fois",
+      "medium": "Axe mesuré deux fois",
+      "low": "Axe mesuré une fois au plus"
     },
-    "disclaimer": "Une recommandation de performance, pas un avis médical ni un plan d'entraînement. Sont nommées les qualités de l'axe et un volume sous forme de fourchette — pas d'exercices, de séries ni de répétitions. Les fenêtres de temps sont un réglage par défaut de cette app, pas une prescription de la littérature.",
+    "disclaimer": "Une recommandation de performance, pas un avis médical ni un plan d'entraînement. Seules les qualités de l'axe sont nommées, sans volume, exercices, séries ni répétitions.",
     "focus": {
       "explosiveStrength": "Force explosive",
       "jumpTechnique": "Technique de saut",
@@ -835,7 +835,8 @@
     "setMain": "Définir comme sport principal",
     "isMain": "Sport principal",
     "isAdditional": "Sport secondaire",
-    "profileTitle": "Profil de performance {{sport}}"
+    "profileTitle": "Profil de performance {{sport}}",
+    "rationaleNote": "Appréciation de KYDON, non vérifiée scientifiquement."
   },
   "testCard": {
     "lastValue": "Dernier résultat",
@@ -1079,6 +1080,7 @@
     "noDiscipline": "Sans discipline choisie, il n'y a pas d'exigence pour lire le profil. Choisis-en une dans ton profil.",
     "tooFew": "Dès qu'un axe de ta discipline est couvert, ceci montre où le temps est le mieux placé.",
     "unmeasured": "Pas encore mesuré — la plus grande inconnue, pas un constat :",
+    "pending": "KYDON n'a pas encore de mesure pour cela :",
     "unweighted": "Axes mesurés sans niveau d'exigence, donc non classés :",
     "where": "L'app dit où le temps est le mieux placé. Ce que tu y fais est ton affaire — avec ton entraîneur.",
     "all": "Classement complet",
@@ -1252,6 +1254,8 @@
       "repeatSet": "Répéter la série",
       "newSet": "Série vide",
       "e1rmUnsure": "(incertain au-delà de 10 rép. + RIR, pas un record)",
+      "rirOver5": "Plus de 5 en réserve : pas d’estimation d’e1RM",
+      "noReserve": "Réserve non indiquée, calculé jusqu’à la limite",
       "duration": "Durée",
       "rpe": "Effort (RPE 1–10)",
       "toDiary": "Entre dans le journal de ce jour comme séance de {{load}} AU.",

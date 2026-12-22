@@ -197,6 +197,7 @@ export function TrainingScreen() {
                         <p className="truncate text-[14px]">{name}</p>
                         <p className="text-[12px] text-ink-secondary">
                           <span className="readout">{formatNumber(s.best, locale, 1)}</span> kg e1RM · {t('training.best.sessions', { count: s.sessions })}
+                          {s.noReserve && ` · ${t('training.editor.noReserve')}`}
                         </p>
                         {block && block.verdict !== 'insufficient' && (
                           <p className="mt-0.5 text-[12px] text-ink-muted">

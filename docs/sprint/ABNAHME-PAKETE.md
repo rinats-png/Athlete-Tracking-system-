@@ -41,6 +41,7 @@ O4 hell und dunkel · O5 ohne Netz · O6 Firefox und WebKit (Abschnitt G verlang
 | A12 | Speicherwachstum der Videoanalyse (P14-11) | N | Steigung über 20 Analysen gegen den Stand davor; Punkte bitgleich; Messung am Telefon |
 | A13 | Gruppen bis 250 (F6, P12-10, P16-12) | N, O | 1, 2, 30, 249, 250 und 251 Personen; gleiche Namen unterscheidbar; Nenner im Bericht stimmt; mehrere Sportarten |
 | A14 | Barrierefreiheit aller Seiten (G4) | O | axe, Tastatur, Fokus, 200 % Zoom, Namen für Bildschirmleser, reduzierte Bewegung |
+| A17 | Schutzregeln (L1 bis L13, L19, Nr. 11, 12) | N, O | 19 Kriterien in [ABNAHMEKRITERIEN-NEU.md](ABNAHMEKRITERIEN-NEU.md), A17. A15 und A16 stehen ebenfalls dort, dafür liegt noch kein Stand vor |
 
 Nicht Teil dieser Abnahme: Abgleich, Rolle «Beides», Wiederherstellung (hängen am Abgleich).
 
@@ -51,18 +52,19 @@ Prüfstand `aac2f64`, Prüfbau mit `scripts/cloud/bau.sh`, Chromium. KI-Prüfung
 
 | Nr. | Ergebnis | Belege und Mängel |
 |---|---|---|
-| A01 | **nicht abnahmefähig** (mittlere Mängel; Nachweis fehlt: Firefox, WebKit) | Reihenfolge bei «Freistil», ß/ss, Verwechslungen, Tastatur, ohne Netz und Kaltstart in 8 Sprachen halten; Mängel A01-1 bis A01-4; `abnahme-sportsuche` |
+| A01 | **nicht abnahmefähig** (nur der Nachweis Firefox, WebKit fehlt; A01-1 bis A01-4 behoben) | Reihenfolge bei «Freistil», ß/ss, Verwechslungen, Tastatur, ohne Netz und Kaltstart in 8 Sprachen halten; `abnahme-sportsuche` |
 | A02 | **nicht abnahmefähig** (nur der Nachweis Firefox, WebKit fehlt; A02-1 behoben) | Altersregel selbst hält: eigene Rechnung gleich `ageAt` über drei Zeitzonen, 29. Februar, Zukunftsdatum, Bereichsenden, Nachtrag und Korrektur; Rohbestand unverändert; `abnahme-messalter`. Zeitzonen im Browser nicht geprüft |
 | A03 | **nicht abnahmefähig** (A03-1 bis A03-5 behoben; Nachweis fehlt: Firefox, WebKit und die Oberflächen am Zeilenende) | Bestwert, Verlauf und Jahresrückblick trennen in 7 Verfahrenspaaren richtig; `abnahme-messverfahren`. Mit gemischten Verfahren nicht in der Oberfläche geprüft: Kiosk, Testtag-, Gruppen- und Wochenbericht |
 | A04 | **nicht abnahmefähig** (nur der Nachweis Firefox, WebKit fehlt; A04-1 bis A04-3 und A04-5 behoben) | Ohne Messung keine Schwäche, kein Gesamtwert über gemischte Gruppen; `abnahme-richtung` |
 | A05 | **nicht abnahmefähig** (Mängel A05-1, A05-4) | A05-2 behoben, A05-1 und A05-4 offen (auch auf `6d0e397b`; A05-4 trifft dort auch neue Vergleiche wie den Yo-Yo-Test); `abnahme-referenzauswahl` |
 | A06 | **abnahmefähig** (Einschränkung) | 18 absichtliche Fehler in getrenntem Arbeitsbaum: `check:engine` allein findet 12, zusammen mit `check:refbase` und den übrigen Referenzfällen 17. Unerkannt: Vergleich «nur zur Orientierung» trägt eine Stufe (`candidateOf`), auch in 45 Oberflächenfällen. Für die Abnahme müssen die drei Läufe zusammen laufen, `check:engine` allein genügt nicht |
 | A07 | **nicht abnahmefähig** (geringer Mangel A07-1) | 159 von 159 Zahlen stimmen mit Table 3 und 4 im Verlags-PDF (UniSC Research Bank) überein; die drei fehlenden sind dort verdruckt. 8 Sprachen, 320 px, hell/dunkel, ohne Netz, fünf Wiederholungen und fehlendes Gewicht geprüft; `abnahme-kraftdreikampf` |
-| A08 | **nicht abnahmefähig** (Nachweis fehlt: Firefox, WebKit) | Mängel A08-2 bis A08-13; der Datenverlust A08-1 ist behoben (Nachprüfung unten). Kein Abgleich der Anleitungen mit den Originalquellen; `abnahme-anleitungen` |
+| A08 | **nicht abnahmefähig** (Mängel A08-4, A08-12; Nachweis fehlt: Firefox, WebKit) | A08-1 bis A08-3, A08-5 bis A08-11 und A08-13 behoben (Nachprüfung unten). Kein Abgleich der Anleitungen mit den Originalquellen; `abnahme-anleitungen` |
 | A09 | **nicht abnahmefähig** (nur der Nachweis Firefox, WebKit fehlt; A09-1 bis A09-4 behoben) | Band sonst mit eigener Rechnung gleich (400 Reihen), Abdeckung eines einzelnen Tests 95 %; 8 Sprachen und 320 px in Ordnung; `abnahme-formvorhersage` |
 | A10 | **nicht abnahmefähig** (nur der Nachweis Firefox, WebKit fehlt; A10-1 bis A10-8 behoben) | T1 bis T13 nach den Audit-Schritten behoben; `abnahme-training` |
-| A11 | **nicht abnahmefähig** (geringer Mangel A11-2) | Formelschutz selbst hält für `=`, `+`, `-`, `@`, Tabulator, Zeilenumbruch; negative Zahlen bleiben Zahlen. Wiedereinlesen: A11-1, A11-3, A11-4 behoben; `abnahme-csv` |
+| A11 | **nicht abnahmefähig** (geringer Mangel A11-5) | Formelschutz hält bei 20 000 Zufallstexten, auch an Semikolon und Tabulator getrennt; negative Zahlen bleiben Zahlen. A11-1 bis A11-4 behoben. Nicht in Excel geprüft; `abnahme-csv` |
 | A12 | **nicht prüfbar** (Messung am Telefon fehlt), in Chromium kein Mangel | 20 Laufanalysen je Bau, JS-Objekte: vorher +13,8 ± 0,9 KB je Analyse, nachher +0,5 ± 0,1 KB. Punkte bei 22 von 22 Bildern bitgleich, CPU und GPU. Der gesamte JS-Speicher wächst in beiden Bauten weiter (0,063 und 0,052 MB je Analyse), Ursache nicht geklärt. Im Prüfvideo der Messung wurde keine Person erkannt |
+| A17 | **nicht abnahmefähig** (geringer Mangel A17-1; Nachweis fehlt: Firefox, WebKit) | Schutzregeln, 19 Kriterien, siehe Abschnitt A17 unten; `abnahme-schutzregeln` |
 
 ### Nachprüfung auf `61e7ad20` (mit `cloud/integration` `609b11a`)
 
@@ -124,6 +126,69 @@ Prüffälle waren am alten Code rot, geändert wurde an ihnen nur die Markierung
 A10-1 bis A10-8, A11-1, A11-3 und A11-4 bleiben behoben. Alle übrigen Mängel bestehen weiter. Die Rechenwege stehen in
 [MATHEMATIK-PRUEFUNG.md](MATHEMATIK-PRUEFUNG.md).
 
+### Nachprüfung auf `2df30430` (cloud/integration mit Schutzregeln, 22.12., nachts)
+
+286 von 286 Abnahmefällen ohne Barrierefreiheit und 326 von 326 Mathematikfällen wie erwartet. Barrierefreiheit: 47 von 47 wie erwartet.
+
+| Gegenstand | Ergebnis |
+|---|---|
+| A01-1 bis A01-4, A08-2, A08-3, A08-5, A08-7 bis A08-11, A08-13, A11-2 | **behoben**. Die Bauseite hat an meinen Prüffällen die Markierung entfernt und bei A01 die Fundstelle, bei A11 den Vergleich angepasst. Gelesen: Die Suche nach abgeschnittenen Namen greift weiter. Der Vergleich in A11 verdeckte einen Rest, siehe A11-5 |
+| A11-5, A17-1 | **neu**, beide gering |
+| A05-1, A05-4, A07-1, A08-4, A08-12, A13-2 bis A13-5, A14-1 bis A14-10, A14-12 bis A14-14, K-010-1, K-015-1, K-025-1, K-027-1, K-032-1, K-041-1, K-043-1 | **bestehen weiter** |
+
+### Nachprüfung auf `9e3ceb23` (cloud/integration, 22.12., spätabends)
+
+| Gegenstand | Ergebnis |
+|---|---|
+| Barrierefreiheit | 96 von 96 Fällen wie erwartet, in zwei Läufen (der erste endete am Zeitlimit, die 26 fehlenden und der unterbrochene Fall sind nachgeholt). 14 Fälle davon belegen weiter die Mängel A14-1 bis A14-10 und A14-12 bis A14-14. **Neu:** A14-16 |
+| Geöffnete Tagesformulare | Eigene Fälle `abnahme-a11yFormulare`: axe, 320 px, hell und dunkel ohne Fund ausser A14-16. Nur auf Deutsch |
+| GPX (M-D01) | **behoben**. 200 Zufallsdateien mit mehreren Spuren und Abschnitten auf 0,5 m richtig, am alten Code rot. Eine neu gelesene Datei ersetzt die alte Fassung |
+| Läufe (`fcb974e1`) | kein Mangel gefunden |
+| CSV (A11-5) | **behoben**, Fälle am alten Code rot |
+| Tageseinträge (`ef1ed154`) | **nicht abnahmefähig**. Symptome, Peak-Week-Tag und Körperfett im Profil halten (Symptome und Peak Week am alten Bau rot). Der Rückschritt TE-3 kam mit der Korrektur, TE-1 und TE-2 sind älter und nicht erfasst |
+| Übrige Prüffälle zu Import, CSV, Gesundheit, Läufen, Schutzregeln | 194 von 194 wie erwartet |
+
+Nachweis fehlt: Firefox, WebKit (Lauf 51169434950 wartet). KI-Prüfung, keine menschliche Fachabnahme.
+
+### Nachprüfung auf `7b8d885e` (cloud/integration, 22.12., spätabends)
+
+TE-1, TE-2, TE-3, A13-3, A13-5 und A14-13 **behoben**: eigene Fälle grün, auf dem Stand davor rot. Dazu geprüft: Ein im erneuten Einstieg
+geändertes Gewicht zählt für heute, Körperfett und Ruhepuls von heute bleiben. A14-16 besteht weiter. Gelaufen sind nur die betroffenen Fälle,
+nicht die ganze Abnahme. Tageseinträge: kein offener Mangel mehr bekannt, Nachweis fehlt: Firefox, WebKit.
+
+Zweite Runde, gezielt zum Personenwechsel (`tests/abnahme-personenwechsel.spec.ts`):
+
+| Gegenstand | Ergebnis |
+|---|---|
+| Gewicht im Einstieg bewusst geleert | grün: nichts gelöscht, nichts angelegt |
+| Offene Formulare für Labor, Mittel und Symptome beim Wechsel | grün: danach leer |
+| Peak Week, offener Tageseintrag beim Wechsel | grün, auf `9e3ceb23` rot |
+| Rolle «Beides», Wechsel in den eigenen Bereich | grün; der Bereichswechsel verlässt die Seite, die Eingabe endet damit |
+| In `ef1ed154` auf Modulebene gehobene Formulare | Symptome, Peak Week und Profilgewicht sind an die Person gebunden, kein Fund |
+| Übrige Bildschirme mit angefangener Eingabe | **neu PW-1, PW-2, PW-3**; alle drei schon auf `7e108656`, also kein Rückschritt |
+| K-041-1 | **zurückgenommen als schwerer Mangel**: Mein Fall gab dem eigenen Profil einen Namen; ein benanntes führt die App bewusst als Athleten (`isOwnProfile`). Ohne Namen, wie die App es anlegt, fehlt es in allen zehn Traineransichten und zählt nicht mit. Offen als Frage an den Betreiber, ob das auch für ein benanntes gelten soll (N3: «nie als Athlet») |
+
+### A17 Schutzregeln
+
+**Nicht abnahmefähig** (geringer Mangel A17-1; Nachweis fehlt: Firefox, WebKit). KI-Prüfung; die in `vorschlaege.md` verlangte Fachprüfung fehlt weiter.
+Eigene Fälle `abnahme-schutzregeln`, dazu `schutz-*` der Bauseite.
+
+| Kriterien | Ergebnis |
+|---|---|
+| S1 Altersgrenze auf den Tag, S2 Peak Week, S4 Umsatz, S5 Gewichtsband, S19 Erwachsene | erfüllt, am 18. Geburtstag, am Tag davor und ohne Geburtsdatum |
+| S3 Stoffe | erfüllt in 8 Sprachen auf Ernährung, Fuel und dem HYROX-Programm, auch bei gewählter Hitze. Bekannter Rest: Koffein als Messhinweis in zwei Kampfsportplänen und bei `hr_recovery_60s` |
+| S6, S7 Gewichtsabnahme und Massezunahme | erfüllt, −1,0 gegen −1,1 % je Woche |
+| S8, S9 Hinweise vor Maximaltests | erfüllt; im Browser an fünf Tests, für die übrigen über die Regel. Die Bestätigung hinterlässt keine Spur im Speicher, der Gruppentest speichert trotz Hinweis |
+| S10 Hitze | erfüllt. Für die Fachperson: `wall_balls_75`, `fran`, `grace` und `burpee_test_3min` tragen den Hinweis nicht, vergleichbare Belastungen wie `cindy_20min_amrap` und `sandbag_lunges_100m` schon |
+| S11 bis S15, S17 | erfüllt; die Altersgrenze der Sprintregel gilt auch beim Einlesen einer Plandatei |
+| S16 Lauf-Befunde | die vier Warnungen erfüllt, der Befund zum Tempo nicht (A17-1) |
+| S18 Bildschirm | 320 px in 8 Sprachen, axe hell und dunkel, ohne Netz in Ordnung; Firefox und WebKit fehlen |
+
+**Gegenprobe:** 33 absichtlich eingebaute Fehler, alle erkannt, 15 davon in der Fachlogik. Einer fiel erst nach einer Verschärfung auf
+(Aufsichtshinweis ohne Geburtsdatum). Kiosk, Stationsblatt, Aufsichtshinweis und «Schmerz unbekannt» am Bildschirm belegen dabei die Fälle der Bauseite.
+**Am Rand:** In `schutz-alter.spec.ts` fehlt den Mahlzeiten `updatedAt`, die App sortiert alle 28 aus. Der Fall prüft den beobachteten Umsatz damit nicht;
+die eigenen Fälle tun es.
+
 ### Abnahmefälle K-001 bis K-050 (Auftrag 05, Paket H)
 
 Eigene Prüffälle mit eigenen Zahlen, Stand `a89c6753`, Uhrfälle `eebf016d` (alle acht bei eingebautem Fehler rot); `abnahme-k-faelle`, sonst genannt. Das Forschungspaket liegt ausserhalb des Repositorys.
@@ -142,7 +207,7 @@ Eigene Prüffälle mit eigenen Zahlen, Stand `a89c6753`, Uhrfälle `eebf016d` (a
 | K-036 | grün, Sperren im Browser nachgebildet, nicht am Telefon |
 | K-038 | Abbruch behält die geschafften Runden. K-038-1 behoben auf `eebf016d`. Verpasste Minuten nennt der Abschluss, grün auf `eebf016d`; im gespeicherten Eintrag stehen sie nicht mehr |
 | K-039 | Summe, Runden und Folge der Wiederholungen grün auf `eebf016d`; die Übung, bei der abgebrochen wurde, steht nicht im Eintrag |
-| K-041 | **Mangel K-041-1** |
+| K-041 | grün mit eigenem Profil ohne Namen; K-041-1 zurückgestuft, siehe Nachprüfung `7b8d885e` |
 | K-042 | bis 250 über A13 geprüft, ohne Netz grün, keine Nullen; Wiederanmeldung nicht geprüft |
 | K-043 | übertragen wird nichts. **Mangel K-043-1**, wartet auf eine Entscheidung des Betreibers (`docs/offen.md`) |
 | K-046 | grün gegen den nachgebildeten Server (zweites eigenes Gerät, Trainerkopie); kein Nachweis gegen den echten Dienst |
@@ -216,15 +281,24 @@ Von den früher 21 Fällen sind drei inzwischen grün, zwei halb da, **16 fehlen
 | A10-7 | gering | Nicht abgehakte Eingaben der anderen Einheit gehen beim Neuladen verloren | tippen, Einheit wechseln, neu laden |
 | A10-8 | mittel | Korrektur im Log erreicht die Planerledigung nicht | 100 kg abschliessen, im Log auf 110 |
 | A11-1 | schwer | Import trennt Zeilen vor den Anführungszeichen; der Wert nach einer mehrzeiligen Notiz fehlt (`parseCsv`) | `Datum;Weitsprung;Notiz;Weitsprung 2` |
+| A11-5 | gering | **Behoben** (`0c0b7f8b`). Beginnt ein Text schon selbst mit Apostroph und Formelzeichen, geht der Apostroph beim Wiedereinlesen verloren (`escapeField` zählt vorhandene Apostrophe nur hinter Trennern, nicht am Anfang) | Notiz «'=schon» exportieren und einlesen: «=schon» |
+| TE-1 | mittel bis schwer | **Behoben** (`7b8d885e`). «Einstieg erneut durchlaufen» löscht Körperfett und Ruhepuls von heute und speichert ein altes Gewicht als Messung von heute; der Hinweis verspricht, dass Messwerte bleiben (`OnboardingFlow.tsx:149`) | Profil, Schritt zur Person ohne Änderung weiter |
+| TE-2 | mittel | **Behoben** (`7b8d885e`). Labor- und Medikamentenformular verlieren Getipptes, sobald sich im Gesundheitsbereich etwas ändert (`LabForm`, `MedForm` in der Elternkomponente) | Wert tippen, dann Zyklusphase antippen |
+| TE-3 | mittel | **Behoben** (`7b8d885e`). Rückschritt aus `ef1ed154`: ein angefangener Peak-Week-Wettkampf geht beim Personenwechsel mit und wird bei der anderen Person gespeichert | «Neuer Wettkampf», Name, Person wechseln, «Speichern» |
+| PW-1 | schwer | Nach dem Personenwechsel in der Kopfzeile bleibt die angefangene Eingabe stehen; «Speichern» legt sie bei der anderen Person ab. Nachgestellt: Testergebnis (5RM), Tagebucheinheit, Beobachtungswert, Trainingseinheit, Entscheidung im Cockpit. Eingaben bleiben auch in «Eigener Plan» und Laufanalyse stehen, Speichern dort nicht geprüft; HRV-Messung, Hantelweg und Sprunganalyse nur im Code gesehen: kein Schlüssel je Person | Trainer, zwei Personen, Test öffnen, Werte tippen, Person wechseln, «Ergebnis speichern» |
+| PW-2 | mittel | Offene Rückfrage zum Widerruf der Gesundheitseinwilligung bleibt beim Wechsel offen und gilt dann für die andere Person | Gesundheit, Labor «Widerrufen», Person wechseln |
+| PW-3 | mittel | Fotoformular verliert Notiz und Bildauswahl bei jeder Änderung im Gesundheitsbestand (Muster TE-2; Komponente liegt in `PhotoPanel`) | Foto öffnen, Notiz tippen, Zyklustag antippen |
+| A14-16 | gering | Zehnerskalen (Peak Week gemessen; Körperbild, Libido und RPE nutzen dasselbe Element): Tasten 18,6 px breit bei 22,6 px Abstand statt 24 px (WCAG 2.5.8) | Peak Week, Tag eintragen, 320 px |
+| A17-1 | gering | Der Befund «Tempo bei gleichem Puls hat sich bewegt» trägt ab 10 Läufen «Belegt durch deine Daten»; 10 s/km und 10 Läufe sind eigene Setzungen. `schwellen.md:554` schlägt «Hinweis» vor, in `vorschlaege.md` fehlt der Punkt | `runFinding.ts:85`, 10 Läufe im selben Pulsband, 10 s/km schneller |
 | A11-2 | gering | Trennt ein Programm am Semikolon, wird aus `Text;=1+1` eine Formelzelle; nicht in Excel geprüft | Notiz im Export |
 | A11-3 | mittel | Die eigene Export-CSV wird beim Einlesen nicht erkannt | Bericht-CSV einlesen |
 | A11-4 | mittel | Notizen gehen beim Wiedereinlesen verloren | wie A11-3 |
 | A13-1 | schwer | **Behoben** (`eebf016d`). Voller Testtag lässt sich über «Abwesend» auf 251 bringen; beim nächsten Laden fehlt er (Quarantäne mit Hinweis und Sicherung, Messwerte bleiben). `TestDayDetailScreen.tsx:238` prüft die Grenze nicht | 251 Personen, 250 anwesend; bei der 251. zweimal «Abwesend», neu laden |
-| A13-3 | schwer | Lange gleiche Namen bei 320 px: die unterscheidende Kennung ist abgeschnitten, Verwechslungsgefahr | 12 Personen gleichen langen Namens; Kiosk und Testtag |
-| A13-5 | mittel | Langer Name lässt den Kiosk 149 px waagrecht rollen | Kiosk, 320 px |
+| A13-3 | schwer | **Behoben** (`7b8d885e`). Lange gleiche Namen bei 320 px: die unterscheidende Kennung ist abgeschnitten, Verwechslungsgefahr | 12 Personen gleichen langen Namens; Kiosk und Testtag |
+| A13-5 | mittel | **Behoben** (`7b8d885e`). Langer Name lässt den Kiosk 149 px waagrecht rollen | Kiosk, 320 px |
 | A13-4 | mittel | Heatmap, Nachweis, Wochenbericht, CSV-Zielperson ohne Suche und Sportartfilter | 30 Personen |
 | A13-2 | gering | Doppeltes Leerzeichen oder zerlegtes «ü» erscheint ohne Kennung wie ein anderer Name | «Max  Muster» |
-| A14-13 | schwer | Suchfeld verliert getippte Zeichen (`SearchScreen.tsx`, Wert hängt an der Adresszeile) | `/suche`, CPU 4-fach, 100 ms je Taste: aus «Griffkraft» wird etwa «Gt» |
+| A14-13 | schwer | **Behoben** (`7b8d885e`). Suchfeld verliert getippte Zeichen (`SearchScreen.tsx`, Wert hängt an der Adresszeile) | `/suche`, CPU 4-fach, 100 ms je Taste: aus «Griffkraft» wird etwa «Gt» |
 | A14-14 | mittel | Speichern gesperrt mit «markierte Felder korrigieren», nichts ist markiert; die Pflichtangabe steckt zugeklappt unter freiwilligen Bedingungen | `/tests/grip_strength` |
 | A14-3 | mittel | Athletenwahl: Escape schliesst nicht; falsche Listenrollen (axe critical) | Trainermodus |
 | A14-1 | mittel | «Grundlage»-Blatt: Tab läuft hinaus, Fokus kehrt nicht zurück | Grundlage öffnen, Tab, Escape |
@@ -236,7 +310,7 @@ Von den früher 21 Fällen sind drei inzwischen grün, zwei halb da, **16 fehlen
 | A14-15 | gering | Begründung auf der grünen Karte 4,49:1 statt 4,5:1 (hell), neu auf `a89c6753`, **behoben** mit `758dec8b` | `/uebersicht` |
 | K-050-1 | schwer | Der Monatslauf kann die Referenzbasis nicht lesen: `entries.generated.ts` ist seit `c83bc685` kompakt, `bestand.py:16` erwartet je Zeile JSON. Auch die Sperre nach einer Retraktion fällt aus | `cd wissenschaft/lauf && python3 -m unittest discover -s tests`: 28 von 60 mit Fehler; auf `38366a70` 48 von 48 grün |
 | K-050-2 | mittel | **Behoben** (`82918b17`, 63 von 63 grün). Acht Prüffälle des Monatslaufs sind rot: `tests/test_archive.py` setzt ein Repo ohne Verzeichnis voraus, `konfig.repo` zeigt im Lauf aber auf das echte, das seit `51bbe2a2` ein `verzeichnis.json` enthält. Fehler der Prüffälle, nicht des Laufs: ohne die Datei sind alle grün. Seit `45e13c70` ruft `npm run check:monatslauf` sie auf; auch dieser Befehl ist auf `4f2df7c3` rot | `cd wissenschaft/lauf && python3 -m unittest discover -s tests`: 8 von 63 rot |
-| K-041-1 | schwer | Eigenes Profil steht in Startseite, Neuzugängen, Heatmap, Vergleich und Wochenbericht; Startseite und Heatmap zählen «4 Athleten» statt 3 (Entscheidung N3: nie als Athlet) | Rolle «Beides», drei Betreute |
+| K-041-1 | Frage | **Zurückgestuft** (`7b8d885e`): gilt nur, wenn das eigene Profil einen Namen trägt. Eigenes Profil steht in Startseite, Neuzugängen, Heatmap, Vergleich und Wochenbericht; Startseite und Heatmap zählen «4 Athleten» statt 3 (Entscheidung N3: nie als Athlet) | Rolle «Beides», drei Betreute |
 | K-043-1 | schwer | Nach einfachem «Abmelden» sieht das nächste Konto Werte und ungesendete Messung der ersten Person; ein Hinweis nennt den fremden Bestand. `docs/architecture.md` §10 sagt «Abmelden leert das Gerät» | messen ohne Netz, abmelden, anderes Konto |
 | K-027-1 | mittel | Bosco 60 s wertet unmögliche Eingaben: 12 Sprünge mit 48 s Flugzeit ergeben 481 W/kg | `/tests/bosco_jump_60s` |
 | K-038-1 | mittel | **Behoben** (`eebf016d`). Mit «Weiter» übersprungene Arbeit zählt als geschaffte Runde | Intervalluhr, Runde 1 überspringen, beenden |

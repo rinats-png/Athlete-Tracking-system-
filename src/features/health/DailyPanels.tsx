@@ -37,7 +37,7 @@ function lastDays(n: number): string[] {
 export function SymptomPanel() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { health, updateHealth } = useAppData()
+  const { health, activeAthleteId } = useAppData()
   const [open, setOpen] = useState(false)
   const days = useMemo(() => lastDays(DAYS_SHOWN), [])
   const used = symptomsUsed(health.symptoms)
@@ -54,7 +54,7 @@ export function SymptomPanel() {
         }
       />
       <div className="px-4 py-3">
-        {open && <SymptomForm onDone={() => setOpen(false)} />}
+        {open && <SymptomForm key={activeAthleteId} onDone={() => setOpen(false)} />}
         {used.length === 0 && !open && <p className="text-[13px] text-ink-secondary">{t('health.symptoms.empty')}</p>}
         {used.map((key) => {
           const series = symptomSeries(health.symptoms, key, days)
@@ -78,68 +78,74 @@ export function SymptomPanel() {
       </div>
     </Panel>
   )
+}
 
-  function SymptomForm({ onDone }: { onDone: () => void }) {
-    const today = localDay()
-    const [day, setDay] = useState(today)
-    const existing = health.symptoms.find((s) => s.day === day)
-    const [items, setItems] = useState<Record<string, number>>(() => Object.fromEntries((existing?.items ?? []).map((i) => [i.key, i.severity])))
-    const [note, setNote] = useState(existing?.note ?? '')
+/** Gemerkt wird nur, was geändert wurde; alles andere zeigt den Eintrag des gewählten Tages. */
+function SymptomForm({ onDone }: { onDone: () => void }) {
+  const { t } = useTranslation()
+  const { health, updateHealth } = useAppData()
+  const [day, setDay] = useState(localDay)
+  const existing = health.symptoms.find((s) => s.day === day)
+  const [touched, setTouched] = useState<Record<string, number | null>>({})
+  const [noteInput, setNote] = useState<string | null>(null)
+  const items = Object.fromEntries(
+    Object.entries({ ...Object.fromEntries((existing?.items ?? []).map((i) => [i.key, i.severity])), ...touched }).filter((e): e is [string, number] => e[1] != null),
+  )
+  const note = noteInput ?? existing?.note ?? ''
 
-    const save = () => {
-      const at = new Date().toISOString()
-      const entry: StoredSymptomEntry = {
-        id: existing?.id ?? newId(),
-        day,
-        items: Object.entries(items).map(([key, severity]) => ({ key: key as (typeof SYMPTOM_KEYS)[number], severity })),
-        note: note.trim().slice(0, 400),
-        createdAt: existing?.createdAt ?? at,
-        updatedAt: at,
-      }
-      updateHealth((h) => ({ ...h, symptoms: [...h.symptoms.filter((s) => s.id !== entry.id), entry] }))
-      onDone()
+  const save = () => {
+    const at = new Date().toISOString()
+    const entry: StoredSymptomEntry = {
+      id: existing?.id ?? newId(),
+      day,
+      items: Object.entries(items).map(([key, severity]) => ({ key: key as (typeof SYMPTOM_KEYS)[number], severity })),
+      note: note.trim().slice(0, 400),
+      createdAt: existing?.createdAt ?? at,
+      updatedAt: at,
     }
-
-    return (
-      <div className="mb-3 border border-dashed border-line-strong p-3" data-testid="symptom-form">
-        <label className="block text-[13px]">
-          <span className="label-tag">{t('health.day')}</span>
-          <input type="date" value={day} onChange={(e) => setDay(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
-        </label>
-        <p className="mt-3 text-[12px] text-ink-muted">{t('health.symptoms.scale')}</p>
-        <div className="mt-2 space-y-2">
-          {SYMPTOM_KEYS.map((key) => (
-            <div key={key} className="flex flex-wrap items-center gap-2" role="group" aria-label={t(`health.symptomNames.${key}`)}>
-              <span className="min-w-[10rem] text-[13px]">{t(`health.symptomNames.${key}`)}</span>
-              {[0, 1, 2, 3].map((v) => (
-                <button
-                  key={v}
-                  type="button"
-                  aria-pressed={items[key] === v}
-                  onClick={() => setItems((cur) => (cur[key] === v ? Object.fromEntries(Object.entries(cur).filter(([k]) => k !== key)) : { ...cur, [key]: v }))}
-                  className={cn('readout min-h-11 w-11 rounded-pill border text-[13px]', items[key] === v ? 'border-accent bg-accent text-accent-ink' : 'border-line text-ink-muted')}
-                >
-                  {v}
-                </button>
-              ))}
-            </div>
-          ))}
-        </div>
-        <label className="mt-3 block text-[13px]">
-          <span className="label-tag">{t('health.note')}</span>
-          <input value={note} onChange={(e) => setNote(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
-        </label>
-        <div className="mt-3 flex gap-2">
-          <Button type="button" variant="primary" size="sm" onClick={save}>
-            {t('actions.save')}
-          </Button>
-          <Button type="button" variant="ghost" size="sm" onClick={onDone}>
-            {t('actions.cancel')}
-          </Button>
-        </div>
-      </div>
-    )
+    updateHealth((h) => ({ ...h, symptoms: [...h.symptoms.filter((s) => s.id !== entry.id), entry] }))
+    onDone()
   }
+
+  return (
+    <div className="mb-3 border border-dashed border-line-strong p-3" data-testid="symptom-form">
+      <label className="block text-[13px]">
+        <span className="label-tag">{t('health.day')}</span>
+        <input type="date" value={day} onChange={(e) => setDay(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+      </label>
+      <p className="mt-3 text-[12px] text-ink-muted">{t('health.symptoms.scale')}</p>
+      <div className="mt-2 space-y-2">
+        {SYMPTOM_KEYS.map((key) => (
+          <div key={key} className="flex flex-wrap items-center gap-2" role="group" aria-label={t(`health.symptomNames.${key}`)}>
+            <span className="min-w-[10rem] text-[13px]">{t(`health.symptomNames.${key}`)}</span>
+            {[0, 1, 2, 3].map((v) => (
+              <button
+                key={v}
+                type="button"
+                aria-pressed={items[key] === v}
+                onClick={() => setTouched((cur) => ({ ...cur, [key]: items[key] === v ? null : v }))}
+                className={cn('readout min-h-11 w-11 rounded-pill border text-[13px]', items[key] === v ? 'border-accent bg-accent text-accent-ink' : 'border-line text-ink-muted')}
+              >
+                {v}
+              </button>
+            ))}
+          </div>
+        ))}
+      </div>
+      <label className="mt-3 block text-[13px]">
+        <span className="label-tag">{t('health.note')}</span>
+        <input value={note} onChange={(e) => setNote(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+      </label>
+      <div className="mt-3 flex gap-2">
+        <Button type="button" variant="primary" size="sm" onClick={save} disabled={!day}>
+          {t('actions.save')}
+        </Button>
+        <Button type="button" variant="ghost" size="sm" onClick={onDone}>
+          {t('actions.cancel')}
+        </Button>
+      </div>
+    </div>
+  )
 }
 
 /**
