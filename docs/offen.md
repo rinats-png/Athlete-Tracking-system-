@@ -9,11 +9,13 @@ Stand: 22. Dezember 2026
 
 ## Stand 22.12., nachts — Fremdprüfung P0 (`docs/sprint/FREMDPRUEFUNG-P0.md`)
 
-Neun Funde an `cloud/p0-gesamt` @ `454a270`, je mit rotem Prüffall in `tests/fremdpruefung-p0.spec.ts`. **Keine Abnahme.**
+13 Funde an `cloud/p0-gesamt` @ `454a270`, je mit rotem Prüffall in `tests/fremdpruefung-p0.spec.ts`. **Keine Abnahme.**
 
 | Was | Wartet auf |
 |---|---|
-| Schwer: Wird der Athlet während der Eingabe gelöscht (anderes Gerät oder zweiter Reiter), landet der Wert beim ersten der Liste (FP6, FP9) | Entwicklung |
+| Schwer: Wird der Athlet während der Eingabe gelöscht (anderes Gerät oder zweiter Reiter), landet der Wert beim ersten der Liste (FP6, FP9, FP13) | Entwicklung |
+| Schwer: Eine laufende Einheit wird bei dem Athleten gespeichert, der am Ende aktiv ist, nicht bei dem, für den sie begann (FP12) | Entwicklung |
+| Wechselt der Trainer bei offener Eingabe den Athleten, wandert die Eingabe mit (FP14, FP15). Leeren, nachfragen oder so lassen? | Betreiber |
 | Schwer: Nach einem Kontowechsel geht der Plan des ersten Kontos in das Kalender-Abo des zweiten (FP1) | Entwicklung |
 | Schwer: Ein wartender KI-Widerruf trifft das nächste Konto statt des eigenen (FP2) | Entwicklung |
 | Mittel und leicht: Push-Termine, KI-Text, Planannahme, Löschung nach «Eigenen Bestand beginnen», Importmeldung (FP3, FP4, FP5, FP10, FP11) | Entwicklung |

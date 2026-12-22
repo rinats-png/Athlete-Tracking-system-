@@ -287,3 +287,88 @@ test.describe('Fremder Bestand: weitere Schreibwege', () => {
     expect(sent.filter((s) => s.table === 'respond_plan_assignment').map((s) => s.body), 'Annahme auf dem Server').toEqual([])
   })
 })
+
+function twoAthletes(): StoredData {
+  const store = filledStore()
+  const none = { results: [], workouts: [], diary: [] }
+  Object.assign(store.athletes[0], { name: 'Ada', ...none })
+  store.athletes.push({ ...filledStore().athletes[0], id: 'b2', name: 'Bea', isSelf: false, ...none })
+  store.role = 'coach'
+  store.activeAthleteId = 'b2'
+  return store
+}
+
+/** Wie viele Einheiten bei wem liegen: [Tagebuch, Training]. */
+const sessionsOf = async (page: Page) =>
+  Object.fromEntries((await storeOf(page)).athletes.map((a) => [a.name, [a.diary.flatMap((d) => d.sessions).length, a.workouts.length]]))
+
+async function switchTo(page: Page, from: string, to: string) {
+  await page.getByRole('button', { name: from, exact: true }).first().click()
+  await page.getByRole('option', { name: new RegExp(`^${to}`) }).click()
+  await expect.poll(async () => (await storeOf(page)).activeAthleteId).toBe(to === 'Ada' ? 'athlete-1' : 'b2')
+}
+
+async function openSession(page: Page) {
+  await page.goto('/training', { waitUntil: 'domcontentloaded' })
+  await page.getByRole('button', { name: 'Neue Einheit' }).click()
+  await page.getByLabel('Übung hinzufügen').fill('knie')
+  await page.getByRole('option', { name: /Kniebeuge \(Langhantel\)/ }).click()
+  await page.getByLabel('Satz 1: Gewicht').fill('100')
+}
+
+test.describe('Trainer: offene Eingabe, während sich der Athlet ändert', () => {
+  test('FP12 laufende Einheit für Bea, dazwischen zu Ada gewechselt: sie wird nicht bei Ada gespeichert', async ({ browser }) => {
+    const { page } = await device(browser, new FakeServer(), twoAthletes(), { 'kydon.sync.enabled': 'off' })
+    await page.goto('/plan/frei/neu', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('free-search').fill('Kniebeuge')
+    await page.getByTestId('free-add-EX_STR_BAR_001_KNIEBEUGE').click()
+    await page.getByTestId('free-build-start').click()
+    await page.getByTestId('setlog-stage-close').click()
+    await page.getByTestId('setlog-focus-weightKg').fill('100')
+    await page.getByTestId('setlog-focus-reps').fill('5')
+    await page.getByTestId('setlog-done-set').click()
+    await page.goto('/verlauf', { waitUntil: 'domcontentloaded' })
+    await switchTo(page, 'Bea', 'Ada')
+    await page.getByTestId('active-workout-back').click()
+    await page.getByTestId('free-rpe-7').click()
+    await page.getByTestId('free-save').click()
+    await expect(page.getByTestId('workout-summary')).toBeVisible()
+    expect((await sessionsOf(page)).Ada, 'Beas Einheit bei Ada').toEqual([0, 0])
+  })
+
+  test('FP13 offener Trainingseintrag für Bea, sie wird anderswo gelöscht: er landet nicht bei Ada', async ({ browser }) => {
+    const server = new FakeServer()
+    const { page } = await device(browser, server, twoAthletes())
+    await syncRun(page)
+    await openSession(page)
+    server.bury('b2')
+    await page.evaluate(() => window.dispatchEvent(new Event('online')))
+    await expect.poll(async () => (await storeOf(page)).athletes.map((a) => a.id), { timeout: 20_000 }).toEqual(['athlete-1'])
+    await page.waitForTimeout(500)
+    const save = page.getByRole('button', { name: 'Einheit speichern' })
+    if (await save.count()) await save.click()
+    await page.waitForTimeout(500)
+    expect(await sessionsOf(page), 'Beas Einheit bei Ada').toEqual({ Ada: [0, 0] })
+  })
+
+  test('FP14 offener Trainingseintrag für Bea, oben zu Ada gewechselt: er wird nicht bei Ada gespeichert', async ({ browser }) => {
+    const { page } = await device(browser, new FakeServer(), twoAthletes(), { 'kydon.sync.enabled': 'off' })
+    await openSession(page)
+    await switchTo(page, 'Bea', 'Ada')
+    const save = page.getByRole('button', { name: 'Einheit speichern' })
+    if (await save.count()) await save.click()
+    await page.waitForTimeout(500)
+    expect((await sessionsOf(page)).Ada, 'Beas Einheit bei Ada').toEqual([0, 0])
+  })
+
+  test('FP15 offene Testeingabe für Bea, oben zu Ada gewechselt: der Wert wird nicht bei Ada gespeichert', async ({ browser }) => {
+    const { page } = await device(browser, new FakeServer(), twoAthletes(), { 'kydon.sync.enabled': 'off' })
+    await page.goto('/tests/cooper_12min', { waitUntil: 'domcontentloaded' })
+    await page.getByLabel(/^Distanz/).fill('2222')
+    await switchTo(page, 'Bea', 'Ada')
+    const save = page.getByRole('button', { name: 'Ergebnis speichern' })
+    if ((await save.count()) && (await page.getByLabel(/^Distanz/).inputValue()) === '2222' && (await save.isEnabled())) await save.click()
+    await page.waitForTimeout(1_000)
+    expect((await storeOf(page)).athletes.map((a) => [a.name, a.results.map((r) => r.score)]), 'Beas Wert bei Ada').toEqual([['Ada', []], ['Bea', []]])
+  })
+})
