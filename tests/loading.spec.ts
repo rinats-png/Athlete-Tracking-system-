@@ -63,6 +63,9 @@ const ASSETS = pathToFileURL(path.resolve(fileURLToPath(new URL('../', import.me
  */
 
 test.describe('Auslieferung', () => {
+  // Der Service Worker lieferte das Paket ohne die im Test gesetzte Stufe (`doddsMitStufe`).
+  test.use({ serviceWorkers: 'block' })
+
   test('es wird überhaupt keine Diagrammbibliothek ausgeliefert', () => {
     // Geprüft wird die Abhängigkeit selbst, nicht ein Dateiname: gebaute
     // Bausteine tragen zufällige Kennungen, und ein Suchmuster darauf trifft

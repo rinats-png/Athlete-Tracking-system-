@@ -2,7 +2,7 @@ import { isDeepStrictEqual } from 'node:util'
 import { EINTRAEGE } from '../src/data/referenceBase/entries.generated.ts'
 import { FORSCHUNG_EINTRAEGE } from '../src/data/referenceBase/forschung.generated.ts'
 import type { ReferenzEintrag } from '../src/data/referenceBase/schema.ts'
-import { referencesFromBase, withheldFromBase } from '../src/data/referencesBase.ts'
+import { frueherAngebunden, referencesFromBase, withheldFromBase } from '../src/data/referencesBase.ts'
 
 /**
  * Referenzbasis für das ausgelieferte Paket.
@@ -46,9 +46,24 @@ export function verpackt(eintraege: readonly ReferenzEintrag[]): { gruppen: obje
 
 export const entpackt = ({ gruppen, zeilen }: ReturnType<typeof verpackt>) => zeilen.map(([g, z]) => ({ ...gruppen[g], ...z })) as ReferenzEintrag[]
 
-/** Bricht ab, sobald ein Vergleich aus dem gekürzten Bestand anders ausfiele als aus dem vollen. */
+/**
+ * Alles, was die App aus der Basis macht: Vergleiche, Sperren, Prüfvermerk und
+ * jede Gruppe unter jeder Bindung, wie das Archiv sie braucht — auch Angaben,
+ * die heute kein Vergleich nutzt (Rundung der SJFT-Klassen).
+ */
+function abgeleitet(eintraege: readonly ReferenzEintrag[]) {
+  const gruppen = [...new Set(eintraege.map((e) => e.gruppe.id))]
+  return [
+    referencesFromBase(eintraege),
+    withheldFromBase(eintraege),
+    eintraege.map((e) => [e.id, e.pruefung.leser]),
+    ...([undefined, 'stufe', 'orientierung', 'mittelwert', 'mittel_orientierung', 'feldrang'] as const).map((b) => frueherAngebunden(gruppen, b, eintraege)),
+  ]
+}
+
+/** Bricht ab, sobald ein Vergleich aus dem gekürzten Bestand anders ausfiele als aus dem vollen, auch im Archiv. */
 export function sicherGleich(eintraege: readonly ReferenzEintrag[], kurz: readonly ReferenzEintrag[]): void {
-  if (!isDeepStrictEqual(referencesFromBase(kurz), referencesFromBase(eintraege)) || !isDeepStrictEqual(withheldFromBase(kurz), withheldFromBase(eintraege)))
+  if (!isDeepStrictEqual(abgeleitet(kurz), abgeleitet(eintraege)))
     throw new Error('Referenzpaket: der gekürzte Bestand vergleicht anders als der volle (scripts/referenzpaket.ts, gekuerzt)')
 }
 

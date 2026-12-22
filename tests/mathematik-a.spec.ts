@@ -1352,6 +1352,7 @@ test.describe('Referenzen', () => {
     const r = rng(60)
     let inside = 0
     let outside = 0
+    const abweichend: string[] = []
     for (const roh of list) {
       const { entry, scale, values } = vollGross(roh)
       const lower = ownDirection(entry) === 'lower_is_better'
@@ -1366,18 +1367,20 @@ test.describe('Referenzen', () => {
         const p = got.percentile
         // Dieselbe Reihe nur zur Orientierung: gleiche Zahl im eigenen Feld, nie als Perzentil.
         const nur = compareToEntry({ ...entry, orientationOnly: true }, v, ownDirection(entry))
-        expect(nur.percentile).toBeNull()
-        expect(nur.orientationPercentile ?? null).toBe(p ?? null)
+        let gleich = nur.percentile === null && (nur.orientationPercentile ?? null) === (p ?? null)
         if (mine.percentile == null) {
-          expect(p ?? null).toBeNull()
-          expect(got.percentileRange).toEqual(mine.range)
+          const range = got.percentileRange
+          gleich &&= p == null && range != null && range.from === mine.range!.from && range.to === mine.range!.to
           outside++
         } else {
-          close(p, mine.percentile, 1e-9, entry.id)
+          gleich &&= typeof p === 'number' && Math.abs(p - mine.percentile) <= 1e-9
           inside++
         }
+        // Gesammelt statt je Probe geprüft: über 15 000 Einzelprüfungen dauern Minuten.
+        if (!gleich) abweichend.push(`${entry.id} ${v}: App ${p} ${JSON.stringify(got.percentileRange)}, eigen ${JSON.stringify(mine)}, Orientierung ${nur.percentile}/${nur.orientationPercentile}`)
       }
     }
+    expect(abweichend).toEqual([])
     expect(inside).toBeGreaterThan(1500)
     expect(outside).toBeGreaterThan(300)
   })
@@ -1514,15 +1517,19 @@ test.describe('Referenzen', () => {
       return sport + { A: 30, B: 20, C: 10, D: 0 }[e.quality] + (rated ? 5 : e.method === 'median' || e.method === 'mean' ? 2 : 0)
     }
     let multi = 0
+    let mitStufe = 0
     const r = rng(67)
     const slugs = [...new Set(REFERENCES.map((e) => e.testSlug).filter((x) => x !== '*'))]
     for (let i = 0; i < 1200; i++) {
       const own = REFERENCES.filter((e) => e.testSlug === slugs[i % slugs.length])
+      // Im Bestand trägt zurzeit keine Regel eine Stufe; in jedem zweiten Durchgang tragen sie die Regeln dieses Tests.
+      const vorher = own.map((e) => ({ e, orientationOnly: e.orientationOnly, persons: e.persons }))
+      if (Math.floor(i / slugs.length) % 2) for (const e of own) { delete e.orientationOnly; e.persons = 500 }
       const base = own[Math.floor(r() * own.length)]
       const p = personFor(base)
       if (i % 3 === 0) p.ageYears = 18 + Math.floor(r() * 60)
       const values: Record<string, number> = { ...(base.requires?.values ?? {}) }
-      for (const e of own) values[e.metricKey] = e.values ? (e.values[1] + e.values[2]) / 2 : (e.mean ?? e.median ?? e.anchor ?? e.bands?.[0]?.upTo ?? 10)
+      for (const e of own) values[e.metricKey] = e.values ? (e.values.length > 2 ? (e.values[1] + e.values[2]) / 2 : e.values[0]) : (e.mean ?? e.median ?? e.anchor ?? e.bands?.[0]?.upTo ?? 10)
       const sel = selectReferences(base.testSlug, values, p)
       const ids = sel.all.map((c) => c.ruleId)
       REFERENCES.reverse()
@@ -1544,8 +1551,16 @@ test.describe('Referenzen', () => {
       const first = sel.all.find((c) => !c.comparison.entry.orientationOnly && (c.comparison.percentile != null || c.comparison.band != null))
       expect(sel.primary?.ruleId).toBe(first?.ruleId)
       expect(sel.percentile?.ruleId).toBe(sel.primary?.comparison.percentile != null ? sel.primary.ruleId : undefined)
+      if (first) mitStufe++
+      for (const { e, orientationOnly, persons } of vorher) {
+        if (orientationOnly == null) delete e.orientationOnly
+        else e.orientationOnly = orientationOnly
+        if (persons == null) delete e.persons
+        else e.persons = persons
+      }
     }
     expect(multi).toBeGreaterThan(20)
+    expect(mitStufe).toBeGreaterThan(100)
   })
 
   test('A-68 Gründe ohne Stufe, gesperrte Normen, Varianten, Nachschlagen', () => {

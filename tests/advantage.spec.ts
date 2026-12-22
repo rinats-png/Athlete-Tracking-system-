@@ -68,6 +68,9 @@ async function openSeeded(page: Page, results: StoredResult[], sport?: { discipl
 }
 
 test.describe('Anforderungslücke und Wettkampf auf der Übersicht', () => {
+  // Der Service Worker lieferte das Paket ohne die im Test gesetzte Stufe (`doddsMitStufe`).
+  test.use({ serviceWorkers: 'block' })
+
   test('der Demobestand zeigt Anforderungslücke, Wettkampf und die Fläche zwischen den Tests', async ({ page }) => {
     await openDemo(page)
     await page.goto('/uebersicht', { waitUntil: 'domcontentloaded' })

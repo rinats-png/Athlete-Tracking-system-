@@ -372,8 +372,8 @@ export function referencesFromBase(eintraege: readonly ReferenzEintrag[]): Refer
 }
 
 /** Dieselben Einträge mit einer früheren Bindung und ohne Prüfung der Gruppengrösse; nur für das Archiv. */
-export function frueherAngebunden(gruppen: readonly string[], bindung?: Bindung): ReferenceEntry[] {
-  return REFERENZBASIS.eintraege
+export function frueherAngebunden(gruppen: readonly string[], bindung?: Bindung, eintraege: readonly ReferenzEintrag[] = REFERENZBASIS.eintraege): ReferenceEntry[] {
+  return eintraege
     .filter((e) => gruppen.includes(e.gruppe.id))
     .map((e) => alsReferenz(e, bindung))
     .filter((e): e is ReferenceEntry => e != null)
