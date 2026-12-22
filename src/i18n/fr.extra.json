@@ -4321,7 +4321,12 @@
       "high_velocity": "Vitesse élevée",
       "high_contact_plyometric": "Nombreux contacts",
       "high_technical_complexity": "Techniquement exigeant",
-      "avoid_forced_rom": "Pas d’amplitude forcée"
+      "avoid_forced_rom": "Pas d’amplitude forcée",
+      "cervical_load": "Nuque",
+      "partner_contact": "Partenaire",
+      "head_contact_fall": "Risque de chute",
+      "fall_from_height": "Hauteur",
+      "pregnancy": "Grossesse"
     },
     "caution": {
       "knee_load": "Genou : en cas de gêne, vérifier profondeur et charge ou choisir une variante.",
@@ -4334,7 +4339,12 @@
       "high_velocity": "Vitesse élevée : seulement reposé et avec une technique propre.",
       "high_contact_plyometric": "Nombreux contacts : limiter le total, garder des réceptions propres.",
       "high_technical_complexity": "Techniquement exigeant : la technique avant la charge, idéalement avec un entraîneur.",
-      "avoid_forced_rom": "Pas d'amplitude forcée : seulement jusqu'où cela va sans douleur."
+      "avoid_forced_rom": "Pas d'amplitude forcée : seulement jusqu'où cela va sans douleur.",
+      "cervical_load": "Nuque : les cervicales peuvent être sollicitées. Ne heurte pas le sol avec la tête et ne t’appuie pas dessus ; arrête en cas de douleur, de vertige ou de fourmillements. Après une blessure à la tête ou au cou, demande d’abord un avis médical.",
+      "partner_contact": "Partenaire : convenez d’abord d’un signal d’arrêt et évitez les chocs et les coups. Après une blessure à la tête ou au cou, demande d’abord un avis médical.",
+      "head_contact_fall": "Risque de chute : tu peux perdre l’équilibre, y compris tête la première. Choisis une surface dégagée et antidérapante, sans rien de dur dans le sens de la chute.",
+      "fall_from_height": "Hauteur : une chute depuis une box, une barre ou les barres parallèles est possible. Vérifie la stabilité, garde la zone de réception libre et ne monte que si tu peux redescendre en sécurité.",
+      "pregnancy": "En cas de grossesse : demande d’abord l’avis d’un médecin ou d’une sage-femme pour les exercices avec risque de chute ou de choc et ceux sur le dos ou sur le ventre."
     },
     "param": {
       "added_load_optional": "Charge ajoutée (option)",
@@ -4404,7 +4414,9 @@
       "handball": "Handball : un programme d’épaule à l’échauffement a un peu aidé des équipes d’élite ; une deuxième étude chez des amateurs n’a trouvé aucune différence.",
       "wrestling": "Lutte : chez 20 juniors, un travail du tronc en plus a amélioré le pont et le lancer au-dessus de la tête. L’étude est petite.",
       "running": "Course : chez des débutants, moins de blessures aux jambes avec un travail encadré des hanches et du tronc qu’avec des étirements. Sans encadrement, on ne sait pas."
-    }
+    },
+    "safetyTitle": "Consigne de sécurité",
+    "safetyRule": "Règle KYDON, non vérifiée scientifiquement."
   },
   "fuelPlan": {
     "title": "Prévu aujourd’hui",

@@ -4321,7 +4321,12 @@
       "high_velocity": "Hohe Geschwindigkeit",
       "high_contact_plyometric": "Viele Sprungkontakte",
       "high_technical_complexity": "Technisch anspruchsvoll",
-      "avoid_forced_rom": "Kein erzwungener Bewegungsumfang"
+      "avoid_forced_rom": "Kein erzwungener Bewegungsumfang",
+      "cervical_load": "Nacken",
+      "partner_contact": "Partner",
+      "head_contact_fall": "Sturzgefahr",
+      "fall_from_height": "Höhe",
+      "pregnancy": "Schwangerschaft"
     },
     "caution": {
       "knee_load": "Knie: bei Kniebeschwerden Tiefe und Last prüfen oder eine Variante wählen.",
@@ -4334,7 +4339,12 @@
       "high_velocity": "Hohe Geschwindigkeit: nur ausgeruht und mit sauberer Technik.",
       "high_contact_plyometric": "Viele Sprungkontakte: Gesamtzahl der Kontakte begrenzen, Landungen sauber halten.",
       "high_technical_complexity": "Technisch anspruchsvoll: Technik vor Last, am besten mit Trainer lernen.",
-      "avoid_forced_rom": "Kein erzwungener Bewegungsumfang: nur so weit, wie es ohne Schmerz geht."
+      "avoid_forced_rom": "Kein erzwungener Bewegungsumfang: nur so weit, wie es ohne Schmerz geht.",
+      "cervical_load": "Nacken: Die Halswirbelsäule kann Last abbekommen. Kopf nicht aufschlagen und nicht darauf abstützen; bei Schmerz, Schwindel oder Kribbeln abbrechen. Nach einer Kopf- oder Halsverletzung erst ärztlich abklären.",
+      "partner_contact": "Partner: Vorher ein Zeichen zum Stoppen absprechen, Zusammenstöße und Treffer vermeiden. Nach einer Kopf- oder Halsverletzung erst ärztlich abklären.",
+      "head_contact_fall": "Sturzgefahr: Du kannst das Gleichgewicht verlieren, auch mit dem Kopf voran. Freie, rutschfeste Fläche wählen, nichts Hartes in Fallrichtung.",
+      "fall_from_height": "Höhe: Sturz von Kasten, Stange oder Barren möglich. Standfestigkeit prüfen, Landefläche frei halten, nur so hoch wählen, dass du sicher absteigen kannst.",
+      "pregnancy": "Bei Schwangerschaft: Übungen mit Sturz- oder Stoßgefahr und Übungen in Rücken- oder Bauchlage vorher ärztlich oder mit der Hebamme abklären."
     },
     "param": {
       "added_load_optional": "Zusatzlast (optional)",
@@ -4404,7 +4414,9 @@
       "handball": "Handball: Ein Schulterprogramm im Aufwärmen half in Eliteteams etwas, im Amateurbereich fand eine zweite Studie keinen Unterschied.",
       "wrestling": "Ringen: Bei 20 Junioren verbesserte zusätzliches Rumpftraining Brücken und Überkopfwurf. Die Studie ist klein.",
       "running": "Laufen: Bei Anfängern gab es mit angeleitetem Hüft- und Rumpftraining weniger Beinverletzungen als mit Dehnen. Ohne Anleitung ist das offen."
-    }
+    },
+    "safetyTitle": "Sicherheitshinweis",
+    "safetyRule": "KYDON-Regel, nicht wissenschaftlich geprüft."
   },
   "fuelPlan": {
     "title": "Heute geplant",

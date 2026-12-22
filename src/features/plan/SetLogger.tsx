@@ -23,6 +23,8 @@ import { BAR_WEIGHTS_KG, plateLine, plateLoad } from '@/domain/plates'
 import { PROGRESSION_RULES } from '@/data/progressionRules'
 import { progressionBlockers, progressionVisible, recentLastSets, suggestsIncrease, targetRepsOf } from '@/domain/progression'
 import { localDay } from '@/domain/diary'
+import { safetyCautions } from '@/domain/exerciseCaution'
+import { SafetyNote, SafetyTags } from '@/features/library/SafetyNote'
 import { planMode } from '@/domain/planMode'
 import { applyFormat, carryFormat, clearFormat, copyRow } from '@/domain/setFormats'
 import { RepTotalLine, SetFormatPicker } from '@/features/plan/SetFormatPicker'
@@ -472,6 +474,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
         of: list.length,
         order: k + 1,
         name: c.name,
+        safety: safetyCautions(c.id).map((k) => t(`lib.cautionShort.${k}`)).join(' · ') || null,
         fields,
         // Nur das Bild DIESER Übung, sonst ein neutrales Sportbild (A7).
         image: exerciseStageImage(c.id ?? (p.type === 'strength' || p.type === 'exercise' ? p.exerciseKey : null)),
@@ -514,6 +517,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
         <span className="text-[12px] text-ink-secondary" data-testid="setlog-count">{t('setlog.count', { n: doneCount })}</span>
       </div>
       <p className="mb-3 text-[12px] text-ink-secondary">{t('setlog.note')}</p>
+      <SafetyNote ids={parts.map(({ p, i }) => current(i, p).id)} className="mb-3" />
       {focus ? (
         <div
           data-testid="setlog-focus"
@@ -627,6 +631,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
         const values = rows[focus.i]?.[focus.n]?.values ?? {}
         return (
           <SetStage
+            safety={focus.safety}
             name={focus.name}
             order={focus.order}
             ofParts={parts.length}
@@ -692,6 +697,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                     {groups.get(i) && <span className="mr-2 rounded-pill bg-accent-quiet px-2 align-middle text-[11px] text-accent-text" data-testid={`setlog-superset-${i}`}>{t('setlog.superset', { letter: groups.get(i) })}</span>}
                     {c.name}
                   </p>
+                  <SafetyTags id={c.id} />
                   <p className="text-[12px] text-ink-secondary">{p.type === 'library_exercise' ? blockText({ ...p, name: c.name }, t).split(': ').slice(1).join(': ') : p.type === 'exercise' ? blockText(p, t) : ''}</p>
                   {sw && <p className="mt-1 text-[12px] text-accent-text" data-testid={`setlog-swapped-${i}`}>{t('setlog.swappedFrom', { name: sw.fromName })}</p>}
                   {last && <p className="mt-1 text-[12px] text-ink-muted" data-testid={`setlog-last-${i}`}>{t('setlog.last', { day: `${last.day.slice(8, 10)}.${last.day.slice(5, 7)}.`, sets: last.sets.map((s) => [s.weightKg != null ? `${kg(s.weightKg)} kg` : '', s.reps != null ? `× ${s.reps}` : '', s.durationS != null ? `${s.durationS} s` : ''].filter(Boolean).join(' ')).join(' · ') })}</p>}

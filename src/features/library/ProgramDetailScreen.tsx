@@ -17,6 +17,7 @@ import { SEED_TEST_TO_SLUG } from '@/data/library/testMap'
 import { useLibrary, usePlanWeeks } from './useLibrary'
 import { FitTag, UnreviewedBanner, useMySport } from './bits'
 import { localDay } from '@/domain/diary'
+import { SafetyNote, SafetyTags } from './SafetyNote'
 
 const field = 'mt-1.5 block min-h-11 w-full rounded-md border border-line bg-surface px-3 text-[16px]'
 
@@ -96,6 +97,7 @@ export function ProgramDetailScreen() {
               </button>
             ))}
           </div>
+          <SafetyNote ids={current.sessions.flatMap((s) => s.items.map((it) => (it.kind === 'exercise' ? it.exercise_id : null)))} className="mb-3" />
           {current.reduced && <p className="mb-2 text-[12px] text-ink-secondary" data-testid="prog-reduced">{t('prog.reducedWeek')}</p>}
           <div className="space-y-3">
             {current.sessions.map((s, i) => (
@@ -107,6 +109,7 @@ export function ProgramDetailScreen() {
                       <li key={j} className="flex flex-wrap gap-x-2">
                         <Link to={`/plan/uebungen/${it.exercise_id}`} className="text-accent-text underline underline-offset-2">{names.get(it.exercise_id) ?? it.exercise_id}</Link>
                         <span className="text-ink-secondary">{[it.sets != null && it.reps ? `${it.sets} × ${it.reps}` : it.reps, it.intensity, it.rpe != null ? `RPE ${it.rpe}` : null, it.rest_s != null ? t('lib.restS', { s: it.rest_s }) : null].filter(Boolean).join(' · ')}</span>
+                        <SafetyTags id={it.exercise_id} />
                       </li>
                     ) : (
                       <li key={j} className="text-ink-secondary">{[it.description, it.duration_min != null ? t('lib.minutes', { n: it.duration_min }) : null, it.distance, it.zone].filter(Boolean).join(' · ')}</li>

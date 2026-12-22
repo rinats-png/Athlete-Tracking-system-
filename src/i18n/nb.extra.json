@@ -4321,7 +4321,12 @@
       "high_velocity": "Høy hastighet",
       "high_contact_plyometric": "Mange hoppkontakter",
       "high_technical_complexity": "Teknisk krevende",
-      "avoid_forced_rom": "Ikke tvunget bevegelsesutslag"
+      "avoid_forced_rom": "Ikke tvunget bevegelsesutslag",
+      "cervical_load": "Nakke",
+      "partner_contact": "Partner",
+      "head_contact_fall": "Fallfare",
+      "fall_from_height": "Høyde",
+      "pregnancy": "Graviditet"
     },
     "caution": {
       "knee_load": "Kne: ved kneplager, sjekk dybde og belastning eller velg en variant.",
@@ -4334,7 +4339,12 @@
       "high_velocity": "Høy hastighet: bare uthvilt og med ren teknikk.",
       "high_contact_plyometric": "Mange hoppkontakter: begrens totalen, hold landingene rene.",
       "high_technical_complexity": "Teknisk krevende: teknikk før belastning, helst med trener.",
-      "avoid_forced_rom": "Ikke tvunget utslag: bare så langt det går uten smerte."
+      "avoid_forced_rom": "Ikke tvunget utslag: bare så langt det går uten smerte.",
+      "cervical_load": "Nakke: nakkevirvlene kan bli belastet. Ikke slå hodet og ikke støtt deg på det; stopp ved smerte, svimmelhet eller prikking. Etter en hode- eller nakkeskade må du få medisinsk avklaring først.",
+      "partner_contact": "Partner: avtal et stoppsignal på forhånd, og unngå sammenstøt og treff. Etter en hode- eller nakkeskade må du få medisinsk avklaring først.",
+      "head_contact_fall": "Fallfare: du kan miste balansen, også med hodet først. Velg et fritt, sklisikkert underlag uten noe hardt i fallretningen.",
+      "fall_from_height": "Høyde: du kan falle fra en kasse, stang eller skranke. Sjekk at det står støtt, hold landingsområdet fritt, og ikke gå høyere enn at du kommer deg trygt ned.",
+      "pregnancy": "Ved graviditet: avklar først med lege eller jordmor øvelser med fall- eller støtfare og øvelser på rygg eller mage."
     },
     "param": {
       "added_load_optional": "Ekstra vekt (valgfritt)",
@@ -4404,7 +4414,9 @@
       "handball": "Håndball: et skulderprogram i oppvarmingen hjalp elitelag litt; en ny studie blant amatører fant ingen forskjell.",
       "wrestling": "Bryting: hos 20 juniorer ga ekstra kjernetrening bedre bro og kast over hodet. Studien er liten.",
       "running": "Løping: nybegynnere fikk færre beinskader med veiledet hofte- og kjernetrening enn med tøying. Uten veiledning er det uvisst."
-    }
+    },
+    "safetyTitle": "Sikkerhetsmerknad",
+    "safetyRule": "KYDON-regel, ikke vitenskapelig vurdert."
   },
   "fuelPlan": {
     "title": "Planlagt i dag",

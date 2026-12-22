@@ -4321,7 +4321,12 @@
       "high_velocity": "Hoge snelheid",
       "high_contact_plyometric": "Veel sprongcontacten",
       "high_technical_complexity": "Technisch veeleisend",
-      "avoid_forced_rom": "Geen geforceerde bewegingsuitslag"
+      "avoid_forced_rom": "Geen geforceerde bewegingsuitslag",
+      "cervical_load": "Nek",
+      "partner_contact": "Partner",
+      "head_contact_fall": "Valgevaar",
+      "fall_from_height": "Hoogte",
+      "pregnancy": "Zwangerschap"
     },
     "caution": {
       "knee_load": "Knie: bij knieklachten diepte en belasting nagaan of een variant kiezen.",
@@ -4334,7 +4339,12 @@
       "high_velocity": "Hoge snelheid: alleen uitgerust en met zuivere techniek.",
       "high_contact_plyometric": "Veel sprongcontacten: totaal beperken, landingen zuiver houden.",
       "high_technical_complexity": "Technisch veeleisend: techniek vóór belasting, bij voorkeur met trainer leren.",
-      "avoid_forced_rom": "Geen geforceerde uitslag: alleen zo ver als het pijnvrij gaat."
+      "avoid_forced_rom": "Geen geforceerde uitslag: alleen zo ver als het pijnvrij gaat.",
+      "cervical_load": "Nek: de halswervelkolom kan belast worden. Stoot je hoofd niet en steun er niet op; stop bij pijn, duizeligheid of tintelingen. Na een hoofd- of nekblessure eerst medisch laten beoordelen.",
+      "partner_contact": "Partner: spreek vooraf een stopteken af en vermijd botsingen en treffers. Na een hoofd- of nekblessure eerst medisch laten beoordelen.",
+      "head_contact_fall": "Valgevaar: je kunt je evenwicht verliezen, ook met je hoofd vooruit. Kies een vrij, stroef oppervlak zonder iets hards in de valrichting.",
+      "fall_from_height": "Hoogte: je kunt van een box, stang of brug vallen. Controleer of alles stevig staat, houd de landingsplek vrij en ga niet hoger dan waar je veilig vanaf komt.",
+      "pregnancy": "Bij zwangerschap: bespreek oefeningen met val- of stootgevaar en oefeningen op je rug of buik eerst met een arts of verloskundige."
     },
     "param": {
       "added_load_optional": "Extra gewicht (optioneel)",
@@ -4404,7 +4414,9 @@
       "handball": "Handbal: een schouderprogramma in de warming-up hielp topteams iets; een tweede studie bij amateurs vond geen verschil.",
       "wrestling": "Worstelen: bij 20 junioren verbeterde extra romptraining de brug en de bovenhandse worp. De studie is klein.",
       "running": "Hardlopen: beginners hadden minder beenblessures met begeleide heup- en romptraining dan met rekken. Zonder begeleiding is dat onbekend."
-    }
+    },
+    "safetyTitle": "Veiligheidsaanwijzing",
+    "safetyRule": "KYDON-regel, niet wetenschappelijk getoetst."
   },
   "fuelPlan": {
     "title": "Vandaag gepland",

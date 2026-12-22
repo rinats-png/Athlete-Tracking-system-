@@ -4321,7 +4321,12 @@
       "high_velocity": "Høj hastighed",
       "high_contact_plyometric": "Mange springkontakter",
       "high_technical_complexity": "Teknisk krævende",
-      "avoid_forced_rom": "Intet tvunget bevægeudsving"
+      "avoid_forced_rom": "Intet tvunget bevægeudsving",
+      "cervical_load": "Nakke",
+      "partner_contact": "Partner",
+      "head_contact_fall": "Faldrisiko",
+      "fall_from_height": "Højde",
+      "pregnancy": "Graviditet"
     },
     "caution": {
       "knee_load": "Knæ: ved knægener, tjek dybde og belastning eller vælg en variant.",
@@ -4334,7 +4339,12 @@
       "high_velocity": "Høj hastighed: kun udhvilet og med ren teknik.",
       "high_contact_plyometric": "Mange springkontakter: begræns det samlede antal, hold landingerne rene.",
       "high_technical_complexity": "Teknisk krævende: teknik før belastning, helst med træner.",
-      "avoid_forced_rom": "Intet tvunget udsving: kun så langt, det går uden smerte."
+      "avoid_forced_rom": "Intet tvunget udsving: kun så langt, det går uden smerte.",
+      "cervical_load": "Nakke: halshvirvelsøjlen kan blive belastet. Slå ikke hovedet, og støt dig ikke på det; stop ved smerter, svimmelhed eller prikken. Efter en hoved- eller nakkeskade skal du først have en lægelig afklaring.",
+      "partner_contact": "Partner: aftal et stopsignal på forhånd, og undgå sammenstød og træffere. Efter en hoved- eller nakkeskade skal du først have en lægelig afklaring.",
+      "head_contact_fall": "Faldrisiko: du kan miste balancen, også med hovedet først. Vælg et frit, skridsikkert underlag uden noget hårdt i faldretningen.",
+      "fall_from_height": "Højde: du kan falde fra en kasse, stang eller barre. Tjek, at det står fast, hold landingsområdet frit, og gå ikke højere op, end at du kan komme sikkert ned.",
+      "pregnancy": "Ved graviditet: tal først med en læge eller jordemoder om øvelser med risiko for fald eller stød og øvelser på ryggen eller maven."
     },
     "param": {
       "added_load_optional": "Ekstra vægt (valgfrit)",
@@ -4404,7 +4414,9 @@
       "handball": "Håndbold: et skulderprogram i opvarmningen hjalp elitehold lidt; et andet studie blandt amatører fandt ingen forskel.",
       "wrestling": "Brydning: hos 20 juniorer forbedrede ekstra kropstræning bro og kast over hovedet. Studiet er lille.",
       "running": "Løb: begyndere fik færre benskader med vejledt hofte- og kropstræning end med udstrækning. Uden vejledning er det uvist."
-    }
+    },
+    "safetyTitle": "Sikkerhedsanvisning",
+    "safetyRule": "KYDON-regel, ikke videnskabeligt efterprøvet."
   },
   "fuelPlan": {
     "title": "Planlagt i dag",

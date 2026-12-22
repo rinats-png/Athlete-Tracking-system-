@@ -30,6 +30,7 @@ import { cn } from '@/lib/utils'
 import { CoverImage } from '@/components/ui/CoverImage'
 import { REST_CHOICES, startWithCard } from '@/lib/workoutPrefs'
 import { localDay } from '@/domain/diary'
+import { SafetyNote, SafetyTags } from '@/features/library/SafetyNote'
 
 /**
  * Freies Training: Einheiten ohne Termin im Plan (`domain/freeSession.ts`).
@@ -194,11 +195,12 @@ export function FreeBuildScreen() {
       <Panel className="mb-4" data-testid="free-picks">
         <PanelHeader title={t('free.exercises')} subtitle={`${picks.length} / ${MAX_FREE_EXERCISES}`} />
         <div className="px-4 pb-4">
+          <SafetyNote ids={picks.map((p) => p.exerciseId)} className="mb-2" />
           {picks.length === 0 && <p className="text-[14px] text-ink-secondary">{t('free.empty')}</p>}
           <ul className="divide-y divide-line">
             {picks.map((p, i) => (
               <li key={p.exerciseId || `own-${p.name}`} className="flex flex-wrap items-center gap-2 py-2">
-                <span className="min-w-0 flex-1 basis-40 text-[14px]">{p.name}</span>
+                <span className="min-w-0 flex-1 basis-40 text-[14px]">{p.name} <SafetyTags id={p.exerciseId} /></span>
                 <span className="flex items-center gap-1" role="group" aria-label={t('free.sets')}>
                   <button type="button" aria-label={t('free.fewer')} onClick={() => update(i, { sets: Math.max(1, p.sets - 1) })} className="inline-flex size-11 items-center justify-center rounded-pill border border-line"><Minus size={14} aria-hidden /></button>
                   <span className="readout w-14 text-center text-[13px]" data-testid={`free-sets-${i}`}>{t('free.setsN', { n: p.sets })}</span>

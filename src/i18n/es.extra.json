@@ -4321,7 +4321,12 @@
       "high_velocity": "Alta velocidad",
       "high_contact_plyometric": "Muchos contactos",
       "high_technical_complexity": "Técnicamente exigente",
-      "avoid_forced_rom": "Sin rango forzado"
+      "avoid_forced_rom": "Sin rango forzado",
+      "cervical_load": "Cuello",
+      "partner_contact": "Compañero",
+      "head_contact_fall": "Riesgo de caída",
+      "fall_from_height": "Altura",
+      "pregnancy": "Embarazo"
     },
     "caution": {
       "knee_load": "Rodilla: si hay molestias, revisa profundidad y carga o elige una variante.",
@@ -4334,7 +4339,12 @@
       "high_velocity": "Alta velocidad: solo descansado y con técnica limpia.",
       "high_contact_plyometric": "Muchos contactos: limita el total y mantén aterrizajes limpios.",
       "high_technical_complexity": "Técnicamente exigente: técnica antes que carga, mejor con entrenador.",
-      "avoid_forced_rom": "Sin rango forzado: solo hasta donde no duela."
+      "avoid_forced_rom": "Sin rango forzado: solo hasta donde no duela.",
+      "cervical_load": "Cuello: la columna cervical puede recibir carga. No golpees ni apoyes la cabeza; para si sientes dolor, mareo u hormigueo. Tras una lesión de cabeza o cuello, consulta antes con un médico.",
+      "partner_contact": "Compañero: acordad antes una señal para parar y evitad choques y golpes. Tras una lesión de cabeza o cuello, consulta antes con un médico.",
+      "head_contact_fall": "Riesgo de caída: puedes perder el equilibrio, también de cabeza. Elige una superficie despejada y antideslizante, sin nada duro en la dirección de la caída.",
+      "fall_from_height": "Altura: es posible caer desde un cajón, una barra o las paralelas. Comprueba que esté firme, deja libre la zona de caída y sube solo hasta donde puedas bajar con seguridad.",
+      "pregnancy": "En caso de embarazo: consulta antes con un médico o una matrona los ejercicios con riesgo de caída o impacto y los que se hacen boca arriba o boca abajo."
     },
     "param": {
       "added_load_optional": "Carga añadida (opcional)",
@@ -4404,7 +4414,9 @@
       "handball": "Balonmano: un programa de hombro en el calentamiento ayudó un poco a equipos de élite; un segundo estudio con aficionados no halló diferencias.",
       "wrestling": "Lucha: en 20 júniores, el trabajo extra de tronco mejoró el puente y el lanzamiento por encima de la cabeza. El estudio es pequeño.",
       "running": "Carrera: los principiantes tuvieron menos lesiones de pierna con trabajo guiado de cadera y tronco que con estiramientos. Sin guía, no se sabe."
-    }
+    },
+    "safetyTitle": "Aviso de seguridad",
+    "safetyRule": "Regla de KYDON, no revisada científicamente."
   },
   "fuelPlan": {
     "title": "Previsto para hoy",

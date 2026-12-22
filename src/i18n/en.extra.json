@@ -4321,7 +4321,12 @@
       "high_velocity": "High velocity",
       "high_contact_plyometric": "High jump contacts",
       "high_technical_complexity": "Technically demanding",
-      "avoid_forced_rom": "No forced range"
+      "avoid_forced_rom": "No forced range",
+      "cervical_load": "Neck",
+      "partner_contact": "Partner",
+      "head_contact_fall": "Fall risk",
+      "fall_from_height": "Height",
+      "pregnancy": "Pregnancy"
     },
     "caution": {
       "knee_load": "Knee: with knee complaints, check depth and load or choose a variation.",
@@ -4334,7 +4339,12 @@
       "high_velocity": "High velocity: only when rested and with clean technique.",
       "high_contact_plyometric": "Many jump contacts: limit total contacts, keep landings clean.",
       "high_technical_complexity": "Technically demanding: technique before load, best learned with a coach.",
-      "avoid_forced_rom": "No forced range: only as far as it goes without pain."
+      "avoid_forced_rom": "No forced range: only as far as it goes without pain.",
+      "cervical_load": "Neck: the cervical spine can take load. Do not let your head hit or bear your weight; stop with pain, dizziness or tingling. After a head or neck injury, get medical clearance first.",
+      "partner_contact": "Partner: agree on a stop signal beforehand and avoid collisions and hits. After a head or neck injury, get medical clearance first.",
+      "head_contact_fall": "Fall risk: you can lose your balance, also head first. Choose a clear, non-slip area with nothing hard in the direction of a fall.",
+      "fall_from_height": "Height: a fall from a box, bar or parallel bars is possible. Check that it stands firmly, keep the landing area clear, and only go as high as you can safely get down.",
+      "pregnancy": "During pregnancy: check exercises with a risk of falling or impact, and exercises lying on your back or front, with a doctor or midwife first."
     },
     "param": {
       "added_load_optional": "Added load (optional)",
@@ -4404,7 +4414,9 @@
       "handball": "Handball: a shoulder programme in the warm-up helped elite teams a little; a second study in amateurs found no difference.",
       "wrestling": "Wrestling: in 20 juniors, extra trunk training improved bridging and the overhead throw. The study is small.",
       "running": "Running: beginners had fewer leg injuries with supervised hip and trunk training than with stretching. Without supervision this is open."
-    }
+    },
+    "safetyTitle": "Safety note",
+    "safetyRule": "KYDON rule, not scientifically reviewed."
   },
   "fuelPlan": {
     "title": "Planned today",

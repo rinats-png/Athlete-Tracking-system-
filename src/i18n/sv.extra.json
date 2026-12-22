@@ -4321,7 +4321,12 @@
       "high_velocity": "Hög hastighet",
       "high_contact_plyometric": "Många hoppkontakter",
       "high_technical_complexity": "Tekniskt krävande",
-      "avoid_forced_rom": "Inget forcerat rörelseomfång"
+      "avoid_forced_rom": "Inget forcerat rörelseomfång",
+      "cervical_load": "Nacke",
+      "partner_contact": "Partner",
+      "head_contact_fall": "Fallrisk",
+      "fall_from_height": "Höjd",
+      "pregnancy": "Graviditet"
     },
     "caution": {
       "knee_load": "Knä: vid knäbesvär, kontrollera djup och belastning eller välj en variant.",
@@ -4334,7 +4339,12 @@
       "high_velocity": "Hög hastighet: bara utvilad och med ren teknik.",
       "high_contact_plyometric": "Många hoppkontakter: begränsa totalen, håll landningarna rena.",
       "high_technical_complexity": "Tekniskt krävande: teknik före belastning, helst med tränare.",
-      "avoid_forced_rom": "Inget forcerat rörelseomfång: bara så långt det går utan smärta."
+      "avoid_forced_rom": "Inget forcerat rörelseomfång: bara så långt det går utan smärta.",
+      "cervical_load": "Nacke: halsryggen kan belastas. Slå inte i huvudet och stöd dig inte på det; avbryt vid smärta, yrsel eller stickningar. Efter en huvud- eller nackskada, få medicinskt klartecken först.",
+      "partner_contact": "Partner: kom överens om ett stopptecken i förväg och undvik krockar och träffar. Efter en huvud- eller nackskada, få medicinskt klartecken först.",
+      "head_contact_fall": "Fallrisk: du kan tappa balansen, även med huvudet före. Välj en fri, halkfri yta utan något hårt i fallriktningen.",
+      "fall_from_height": "Höjd: du kan falla från en låda, stång eller barr. Kontrollera att allt står stadigt, håll landningsytan fri och gå inte högre än att du kan ta dig ner säkert.",
+      "pregnancy": "Vid graviditet: stäm först av med läkare eller barnmorska om övningar med fall- eller stötrisk och övningar på rygg eller mage."
     },
     "param": {
       "added_load_optional": "Extra vikt (valfritt)",
@@ -4404,7 +4414,9 @@
       "handball": "Handboll: ett axelprogram i uppvärmningen hjälpte elitlag något; en andra studie på amatörer fann ingen skillnad.",
       "wrestling": "Brottning: hos 20 juniorer förbättrade extra bålträning brygga och kast över huvudet. Studien är liten.",
       "running": "Löpning: nybörjare fick färre benskador med handledd höft- och bålträning än med stretching. Utan handledning är det oklart."
-    }
+    },
+    "safetyTitle": "Säkerhetsanvisning",
+    "safetyRule": "KYDON-regel, inte vetenskapligt granskad."
   },
   "fuelPlan": {
     "title": "Planerat idag",
