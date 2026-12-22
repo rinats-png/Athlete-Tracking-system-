@@ -58,3 +58,6 @@ tools/motion-validation/**/*.rar
 tools/motion-validation/**/*.tar
 tools/motion-validation/**/*.mat
 tools/motion-validation/**/*.part
+
+# Python-Zwischendateien
+scripts/**/__pycache__/

@@ -3395,7 +3395,8 @@
     },
     "sessions": {
       "title": "Séances",
-      "none": "Avec les jours choisis et les données disponibles, aucune séance n'en résulte."
+      "none": "Avec les jours choisis et les données disponibles, aucune séance n'en résulte.",
+      "noGap": "Tes valeurs ne montrent actuellement aucune lacune. Une comparaison donnée à titre indicatif ne suffit pas pour cela."
     },
     "session": {
       "line": "{{day}} · {{intent}}",
@@ -4111,8 +4112,8 @@
     "shareDetails": "Déplacements et séries : ton entraîneur voit quand tu déplaces une séance (jour, heure) et les séries que tu saisis",
     "detailsNote": "Activé par défaut avec « Fait ». Le désactiver arrête les envois futurs et supprime ce que ton entraîneur voyait déjà.",
     "detailsFailed": "Le plan est accepté, mais « Déplacements et séries » n’a pas pu être désactivé. Désactive-le sur le plan dès que tu es reconnecté.",
-    "emptyUnits_one": "{{count}} séance arriverait vide, car sa règle ne s’applique pas à ton profil. Indique ton sport et tes années d’entraînement dans le profil, ou demande un autre plan.",
-    "emptyUnits_other": "{{count}} séances arriveraient vides, car leurs règles ne s’appliquent pas à ton profil. Indique ton sport et tes années d’entraînement dans le profil, ou demande un autre plan."
+    "emptyUnits_one": "{{count}} séance arriverait vide, car sa règle ne s’applique pas à toi ou n’est pas encore vérifiée. Vérifie ton sport et tes années d’entraînement dans le profil, ou demande un autre plan.",
+    "emptyUnits_other": "{{count}} séances arriveraient vides, car leurs règles ne s’appliquent pas à toi ou ne sont pas encore vérifiées. Vérifie ton sport et tes années d’entraînement dans le profil, ou demande un autre plan."
   },
   "assign": {
     "off": "Attribuer un plan",
@@ -4150,7 +4151,8 @@
     "setsOf": "{{name}} : {{sets}}",
     "moves": "Séances déplacées",
     "noMoves": "Aucun déplacement.",
-    "moveLine": "{{from}} → {{to}}"
+    "moveLine": "{{from}} → {{to}}",
+    "ruleNote": "Ce plan contient des séances issues de règles. Elles n’arrivent que si le profil de la personne indique un sport et des années d’entraînement et si la règle s’applique. Sinon, elle ne peut pas accepter le plan."
   },
   "lib": {
     "save": "Enregistrer comme modèle",

@@ -45,6 +45,7 @@ test('T13: nur Ergometer ergeben eine Ausdauereinheit, Katalogeinheiten behalten
 
 test('eigene Übung: das Feld behält nur Zahlen von 1 bis 100', () => {
   expect([wholeRepsInput('30 s'), wholeRepsInput('150'), wholeRepsInput('0'), wholeRepsInput('abc')]).toEqual(['30', '100', '', ''])
+  expect(wholeRepsInput('8-10')).toBe('8')
 })
 
 test('F1/F3: Pause je Übung und eigene Übung landen in der freien Einheit', () => {

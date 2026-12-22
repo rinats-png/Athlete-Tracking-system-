@@ -250,7 +250,8 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
     const id = current(i, p).id
     const e = id ? byId.get(id) : undefined
     const fields: SetField[] = e ? setFieldsFor(e.parameters) : p.type === 'library_exercise' ? ['weightKg', 'reps', 'rpe'] : LEGACY_FIELDS
-    return fieldsForDose(fields, plannedReps(p))
+    // Die Vorgabe gilt der geplanten Übung; ein Ersatz behält seine eigenen Felder.
+    return swaps.some((s) => s.part === i) ? fields : fieldsForDose(fields, plannedReps(p))
   }
 
   // Neue Einheit oder getauschte Übung: Zeilen neu anlegen (mit dem, was beim letzten Mal war).
@@ -363,6 +364,12 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
     // Mit ungültiger Eingabe wird nichts abgehakt; die Meldung steht in der Karte.
     if (!was && invalidSetFields(rows[i]?.[n]?.values ?? {}).length > 0) {
       setStage(false)
+      return
+    }
+    // Unlesbarer Text im Feld (rot markiert) kommt als «leer» an: nicht abhaken, sondern hinspringen.
+    const bad = !was && document.querySelector<HTMLInputElement>(`:is([data-testid^="setlog-${i}-${n}-"], [data-testid^="setlog-focus-"])[data-number-state="invalid"]`)
+    if (bad) {
+      bad.focus()
       return
     }
     const next = { ...rows, [i]: rows[i].map((row, k) => (k === n ? { ...row, done: !row.done } : row)) }

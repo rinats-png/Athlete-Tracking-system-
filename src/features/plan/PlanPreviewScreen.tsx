@@ -108,6 +108,12 @@ export function PlanPreviewScreen() {
         {plan.sessions.length === 0 ? (
           <p className="px-4 pb-4 text-[14px] text-ink-secondary" data-testid="plan-none">
             {t('plan.sessions.none')}
+            {!gap.ranked.some((r) => r.open) && (
+              // Ohne belegte Lücke gäbe es sonst keinen Hinweis, woran es liegt.
+              <span className="mt-2 block" data-testid="plan-no-gap">
+                {t('plan.sessions.noGap')}
+              </span>
+            )}
           </p>
         ) : (
           <ul>
