@@ -43,7 +43,7 @@ export function ScreenHeader({
       <div className="min-w-0 flex-1">
         <span className="eyebrow block">{eyebrow}</span>
         <div className="flex items-center gap-1">
-          <h1 className="min-w-0 hyphens-auto [overflow-wrap:anywhere] font-display text-[32px] leading-[1.12] font-bold sm:text-[40px]">{title}</h1>
+          <h1 className="min-w-0 hyphens-auto [overflow-wrap:anywhere] font-display text-[32px] leading-[1.12] font-bold max-[359px]:text-[28px] sm:text-[40px]">{title}</h1>
           {intro && (
             <button
               type="button"

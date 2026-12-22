@@ -1440,3 +1440,16 @@ input[type='checkbox'] {
   min-width: 24px;
   min-height: 24px;
 }
+
+/* Breite Tabellen (Audit 16): ein weicher Schatten am Rand zeigt, dass es
+   seitlich weitergeht. Die Deckflächen laufen mit dem Inhalt (local) und
+   verdecken den Schatten, sobald das Ende erreicht ist. */
+.scroll-hint {
+  --scroll-shade: rgb(var(--shadow-hue) / 0.22);
+  background:
+    linear-gradient(to right, var(--surface) 40%, transparent) left / 48px 100% no-repeat local,
+    linear-gradient(to left, var(--surface) 40%, transparent) right / 48px 100% no-repeat local,
+    radial-gradient(farthest-side at left, var(--scroll-shade), transparent) left / 16px 100% no-repeat scroll,
+    radial-gradient(farthest-side at right, var(--scroll-shade), transparent) right / 16px 100% no-repeat scroll;
+}
+@media print { .scroll-hint { background: none; padding-inline: 0; } }
