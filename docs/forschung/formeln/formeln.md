@@ -2,7 +2,7 @@
 
 KI-Lesung in zwei getrennten Durchgängen mit abschließendem Urteil. Freigegeben oder eingebaut ist damit nichts; der Code wurde nicht geändert. «Abstract» oder «sekundär» heißt: der Volltext wurde nicht gelesen.
 
-Fertig: 25 von 51.
+Fertig: 38 von 51.
 
 | Nr. | Formel | Urteil | Dringlichkeit |
 |---|---|---|---|
@@ -19,6 +19,19 @@ Fertig: 25 von 51.
 | 10 | `fatigue_index_percent` | Abweichung | hoch |
 | 11 | `load_spike` | Festlegung der App | niedrig |
 | 12 | `durability_retention_pct` | Festlegung der App | niedrig |
+| 13 | `fuel_carbs_g_per_kg` | stimmt mit Auflage | niedrig |
+| 14 | `fuel_sport_carbs_g_per_kg` | Festlegung der App | hoch |
+| 15 | `run_vdot` | nicht am Original prüfbar | niedrig |
+| 16 | `run_race_riegel` | stimmt mit Auflage | hoch |
+| 17 | `run_form_banister` | nicht am Original prüfbar | mittel |
+| 18 | `run_load` | Festlegung der App | niedrig |
+| 19 | `run_threshold_hr` | Festlegung der App | mittel |
+| 20 | `run_pace_same_hr` | Festlegung der App | niedrig |
+| 21 | `run_intensity_rules` | Festlegung der App | hoch |
+| 22 | `fuel_load_level` | Festlegung der App | niedrig |
+| 23 | `intra_carbs_g_per_h` | Abweichung | hoch |
+| 24 | `sweat_rate_l_per_h` | Abweichung | hoch |
+| 25 | `hrv_rmssd_ms` | stimmt mit Auflage | mittel |
 | 26 | `sinclair_points` | Abweichung | mittel |
 | 27 | `avg_power_w` | stimmt mit Auflage | niedrig |
 | 28 | `typical_error_percent` | Festlegung der App | niedrig |
@@ -288,6 +301,273 @@ Fertig: 25 von 51.
 - **Quelle:** Maunder E, Seiler S, Mildenhall MJ, Kilding AE, Plews DJ 2021: [The importance of 'durability' in the physiological profiling of endurance athletes](https://doi.org/10.1007/s40279-021-01459-0) (Abstract; gelesen: abstract). Dort: keine Schwelle
 - **Quelle:** Glaister M, Howatson G, Pattison JR, McInnes G 2008: [The Reliability and Validity of Fatigue Measures During Multiple-Sprint Work: An Issue Revisited](https://doi.org/10.1519/JSC.0b013e318181ab80) (Autorenmanuskript, F7; gelesen: teilweise). Dort: keine 3-Punkte-Schwelle
 - **Endurteil:** Urteil erst ab vier früheren und zwei jüngsten Werten, beide jenseits der Schwelle. Die Untergrenze von 3 Punkten ist gesetzt und im Register so benannt. Zweitlesung: gleich
+
+## 13 fuel_carbs_g_per_kg
+
+- **code:** src/domain/fueling.ts:44 · src/domain/fueling.ts:56 · src/domain/fueling.ts:85
+- **register gleich code:** ja
+- **gleichung in quelle:** Thomas: 3–5 / 5–7 / 6–10 / 8–12 g/kg/d; Protein 1,2–2,0 g/kg/d. Morton: Knickpunkt 1,62 (95 %-KI 1,03–2,20) g/kg/d.
+- **koeffizienten stimmen:** ja
+- **einheiten:** quelle: g je kg Körpermasse und Tag; app: g/kg/d × kg = g/d; stimmt: ja
+- **gueltigkeitsbereich:** quelle: Kohlenhydrate: Athleten, Stufen nach Dauer und Intensität. Protein 1,6: Krafttraining gesunder Erwachsener.; app: alle Sportarten; Protein 1,6–2,2 auch für Ausdauer; stimmt: nein
+- **rundung:** quelle: keine; app: Math.round je Grenze nach Multiplikation (fueling.ts); befund: unkritisch
+- **rechenprobe:** eingabe: 70 kg, moderat; Rand: Gewicht 0; erwartet nach quelle: KH 350–490 g; Protein nach Thomas 84–140 g, nach Morton-KI bis 154 g; code ergibt: KH 350–490 g; Protein 112–154 g; Gewicht ≤0 → null; gleich: ja
+- **zitat richtig:** Thomas 2016 MSSE und Morton (BJSM 52:376–384) per DOI aufgelöst; Protein-Spanne 1,6–2,2 stammt nicht aus Thomas. Burke 2011 nur Abstract: trägt die Tagesspannen hier nicht nachgewiesen.
+- **zusatzaussagen im register:** aussage: Spannen, keine Ziele; befund: belegt; fundstelle: Thomas, Vorbemerkung zur Tabelle: individuell anzupassen · aussage: 2,2 als obere Grenze; befund: belegt; fundstelle: Morton: obere Grenze des 95 %-KI, kein empfohlener Höchstwert; Regression p=0,079
+- **urteil:** stimmt mit Auflage
+- **vorschlag:** Behalten. Im Register und im Nutzertext ergänzen: Das Proteinband stammt aus Daten zum Krafttraining (Morton); 2,2 ist der obere Rand des Vertrauensbereichs, keine Empfehlung der Autoren. Thomas nennt 1,2–2,0. Der Wechsel auf 1,6–2,2 war ein Produktentscheid des Auftraggebers und bleibt bei ihm.
+- **dringlichkeit:** niedrig
+- **dringlichkeit grund:** Zahlen stehen in den genannten Quellen; nur die Geltung des Proteinbands ist zu weit
+- **Quelle:** Thomas, Erdman, Burke 2016: [Nutrition and Athletic Performance (gelesen: freie Fassung der Dietitians of Canada)](https://doi.org/10.1249/MSS.0000000000000852) (Tabelle Kohlenhydrate (Daily needs; during exercise); Abschnitt Protein; Hydration; gelesen: teilweise). Dort: wie beschrieben
+- **Quelle:** Morton, Murphy, McKellar, Schoenfeld u. a. 2018: [A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults](https://doi.org/10.1136/bjsports-2017-097608) (Results; Abb. 5 (segmentierte Regression); Korrektur 10.1136/bjsports-2017-097608corr1 vorhanden, nicht gelesen; gelesen: teilweise). Dort: 1,62 (1,03–2,20)
+- **Quelle:** Burke, Hawley, Wong, Jeukendrup 2011: [Carbohydrates for training and competition](https://doi.org/10.1080/02640414.2011.585473) (Abstract; gelesen: abstract). Dort: 30–60; bis 90 g/h
+- **Endurteil:** Tabelle und Knickpunkt am Text geprüft. Knickpunktregression nicht signifikant (p = 0,079). Zweitlesung: gleich
+
+## 14 fuel_sport_carbs_g_per_kg
+
+- **code:** src/data/fuelRules.ts:138 · src/data/fuelRules.ts:165 · src/domain/fuel.ts:20 · src/domain/fuel.ts:36 · src/features/nutrition/FuelingPanels.tsx:227
+- **register gleich code:** nein
+- **gleichung in quelle:** keine Disziplintabelle in Thomas; einzelne Disziplinquellen siehe quellen
+- **koeffizienten stimmen:** nein
+- **einheiten:** quelle: g/kg/d; app: g/kg/d × kg; stimmt: ja
+- **gueltigkeitsbereich:** quelle: Schwimmen 3–10; Ultra typisch 5–8 (7–10 bei hohem Umfang); Rudern und Allgemein nach Trainingslast; app: Schwimmen 5–8, Marathon/Ultra 6–10, Rad 5–12, Rudern 5–8, Lauf 5–10 km 5–8, Triathlon 5–10/6–12; stimmt: nein
+- **rundung:** quelle: keine; app: Math.round der Grammwerte (fuel.ts); befund: unkritisch
+- **rechenprobe:** eingabe: 70 kg, Schwimmen; Rand: ohne Regel; erwartet nach quelle: Shaw: 210–700 g; code ergibt: 350–560 g; ohne Regel null; gleich: nein
+- **zitat richtig:** Regeln nennen thomas2016 und burke2011 als sourceIds; Thomas enthält keine Disziplinspannen.
+- **zusatzaussagen im register:** aussage: aus den Konsensuspapieren auf die Disziplin übertragen, nicht am Primärtext geprüft; befund: belegt; fundstelle: Stimmt: Thomas gliedert nach Trainingslast, nicht nach Disziplin · aussage: Register nennt nur Ausdauer; befund: falsch; fundstelle: Code führt zusätzlich Regeln für Kampfsport, Fechten und Spielsport (fuelRules.ts) · aussage: Anzeige «Evidenz hoch · Konsensuspapier · Gleiche Sportart» (Code, nicht Register); befund: falsch; fundstelle: src/features/nutrition/FuelingPanels.tsx:227; src/data/fuelRules.ts:149–152
+- **urteil:** Festlegung der App
+- **vorschlag:** 1. Abzeichen richtigstellen: src/features/nutrition/FuelingPanels.tsx:227 und :289 übergeben die Zuordnung der Disziplin (same_sport) statt der Belegnähe der Regel (evidence.specificity). 2. Evidenzstärke in src/data/fuelRules.ts nicht als «hoch» führen, solange die Spanne übertragen ist. 3. Produktentscheid: Disziplinspannen durch die belegten Laststufen nach Thomas ersetzen, oder Schwimmen auf 3–10 (Shaw 2014) und Ultra auf 5–8 bzw. 7–10 bei hohem Umfang (ISSN 2019) setzen. Für Triathlon wurde keine disziplineigene Quelle gelesen.
+- **dringlichkeit:** hoch
+- **dringlichkeit grund:** Die App zeigt «Evidenz hoch», «Konsensuspapier» und «Gleiche Sportart» an Spannen, die in den gelesenen Konsensuspapieren nicht für diese Disziplin stehen
+- **Quelle:** Thomas, Erdman, Burke 2016: [Nutrition and Athletic Performance (gelesen: freie Fassung der Dietitians of Canada)](https://doi.org/10.1249/MSS.0000000000000852) (Tabelle Kohlenhydrate (Daily needs; during exercise); Abschnitt Protein; Hydration; gelesen: teilweise). Dort: wie beschrieben
+- **Quelle:** Shaw, Boyd, Burke, Koivisto 2014: [Nutrition for Swimming](https://doi.org/10.1123/ijsnem.2014-0015) (Abstract; gelesen: abstract). Dort: 3–10
+- **Quelle:** Tiller u. a. 2019: [International Society of Sports Nutrition Position Stand: nutritional considerations for single-stage ultra-marathon training and racing](https://doi.org/10.1186/s12970-019-0312-9) (Abschnitt Training, Kohlenhydrate; gelesen: teilweise). Dort: 5–8; 7–10; 5–12
+- **Quelle:** Kim, Kim 2020: [Nutritional Strategies to Optimize Performance and Recovery in Rowing Athletes](https://doi.org/10.3390/nu12061685) (Abschnitt Kohlenhydrate; gelesen: teilweise). Dort: Stufen nach Last
+- **Quelle:** Jeukendrup, Redegeld, Martins u. a. 2026: [UCI Sports Nutrition Project: Race Nutrition for Road Cycling](https://doi.org/10.1123/ijsnem.2025-0239) (Autorenfassung, Abschnitt Daily intake; Renntage; gelesen: teilweise). Dort: keine Tagesspanne
+- **Quelle:** Burke, Castell, Casa u. a. 2019: [International Association of Athletics Federations Consensus Statement 2019: Nutrition for Athletics (gelesen: Autorenfassung)](https://doi.org/10.1123/ijsnem.2019-0065) (Volltext nach g/kg durchsucht; gelesen: teilweise). Dort: —
+- **Endurteil:** Die Spannen selbst sind als vorläufig geführt und tragen «Noch nicht am Primärtext geprüft». Falsch ist das gleichzeitige «Gleiche Sportart»: Die Regeldaten selbst sagen «general_athlete» (Ausdauer, Team) oder «related_sport» (Kampf, Fechten), die Oberfläche zeigt bei direkter Zuordnung immer «Gleiche Sportart». Zweitlesung: gleich in den Spannen; Abzeichen dort nicht geprüft
+
+## 15 run_vdot
+
+- **code:** src/domain/runMetrics.ts:61 · src/domain/runMetrics.ts:95 · src/domain/runMetrics.ts:108
+- **register gleich code:** ja
+- **gleichung in quelle:** VO2 = −4,60 + 0,182258·v + 0,000104·v²; %VO2max = 0,8 + 0,2989558·e^(−0,1932605·t) + 0,1894393·e^(−0,012778·t); VDOT = VO2/%VO2max (Drake schreibt t in Sekunden/60)
+- **koeffizienten stimmen:** ja
+- **einheiten:** quelle: v m/min, t min, ml/kg/min; app: Meter / Minuten; stimmt: ja
+- **gueltigkeitsbereich:** quelle: Gleichungen für Wettkampfleistungen (maximal); Gültigkeitsspanne am Original nicht gelesen; app: jeder Lauf ab 3 km der letzten 150 Tage, auch Training; Trail ausgeschlossen; stimmt: nein
+- **rundung:** quelle: keine; app: VDOT ungerundet; Zeit aus Bisektion auf ganze Sekunden; befund: unkritisch
+- **rechenprobe:** eingabe: 5000 m in 20:00; Rand 3000 m in 12:00; erwartet nach quelle: 49,81; 47,85; code ergibt: 49,81; 47,85; gleich: ja
+- **zitat richtig:** Daniels & Gilbert 1979 (Buch) nicht gelesen, Koeffizienten sekundär über Drake bestätigt; Daniels 2014 nicht gelesen.
+- **zusatzaussagen im register:** aussage: bester Lauf ab 3 km, 150 Tage, Bewegungszeit, ohne Trail; befund: belegt; fundstelle: Code: diff<150, movingS ?? elapsedS, sport run
+- **urteil:** nicht am Original prüfbar
+- **vorschlag:** Behalten. Drake als Zweitbeleg nennen. Als Festlegung der App kennzeichnen: ab 3 km, 150 Tage, auch Trainingsläufe. Ein Trainingslauf ergibt eher einen zu niedrigen Wert, Bewegungszeit ohne Pausen eher einen zu hohen.
+- **dringlichkeit:** niedrig
+- **dringlichkeit grund:** Koeffizienten stimmen mit der Wiedergabe bei Drake; die App nennt den Lauf, aus dem der Wert stammt
+- **Quelle:** Drake, Finke, Ferguson 2022: [Modelling human endurance: Power laws vs critical power (Preprint v1; begutachtet: 10.1007/s00421-023-05274-5)](https://doi.org/10.1101/2022.08.31.506028) (Anhang D.1 Gl. 16–17; Tabelle 1; Abschnitt 5.3; gelesen: teilweise). Dort: Koeffizienten wie genannt
+- **Endurteil:** Nachgerechnet: 5000 m in 20:00 = 49,81; 3000 m in 12:00 = 47,85; daraus Marathon 3:11:17. Zweitlesung: gleich
+
+## 16 run_race_riegel
+
+- **code:** src/domain/riegel.ts:14 · src/domain/riegel.ts:23 · src/data/paceRules.ts:57 · src/domain/runMetrics.ts:119 · src/domain/runMetrics.ts:142
+- **register gleich code:** ja
+- **gleichung in quelle:** T2 = T1·(D2/D1)^F; F: Männer 1,07732, Frauen 1,08283, Männer >40 1,05352
+- **koeffizienten stimmen:** ja
+- **einheiten:** quelle: Zeit und Strecke beliebig, gleich; app: s, m; stimmt: ja
+- **gueltigkeitsbereich:** quelle: aus Weltrekorden; bei Freizeitläufern bis Halbmarathon brauchbar; app: 5 km bis Marathon, aus längstem «Rennen» (≥4,9 km, VDOT höchstens 2,5 unter dem Jahresbesten); stimmt: nein
+- **rundung:** quelle: keine; app: Math.round auf Sekunden; befund: unkritisch
+- **rechenprobe:** eingabe: 10 km 40:00 → Marathon; Rand d2=d1; erwartet nach quelle: Männer 11319 s, Frauen 11409 s, Männer 40+ 10938 s; 1,06: 11040 s; code ergibt: gleich; d2=d1 → t1; gleich: ja
+- **zitat richtig:** American Scientist 69(3):285–290 (1981) nicht gelesen; Werte sekundär über Drake, Tabelle 1.
+- **zusatzaussagen im register:** aussage: Exponenten aus Riegels Tabelle 1; befund: belegt; fundstelle: Drake Tab. 1 (sekundär) · aussage: 1,06 gebräuchliche Näherung; befund: belegt; fundstelle: Drake Abschnitt 5.3 · aussage: aus dem längsten Rennen der zwölf Monate; befund: belegt; fundstelle: Code: «Rennen» ist eine Heuristik, keine Wettkampfmarke
+- **urteil:** stimmt mit Auflage
+- **vorschlag:** Kleinste Lösung: beim Marathon die Wörter «Sicher» und «Realistisch» weglassen (src/domain/runMetrics.ts:160, Anzeige src/features/runs/RunsDashboard.tsx:366) und den belegten Hinweis zeigen, dass Riegel beim Marathon für viele Freizeitläufer zu schnell ist (Vickers & Vertosick 2016). Keine neue Zahl nötig. Später prüfen: deren Modell mit Wochenumfang; Koeffizienten stehen im Zusatzmaterial und wurden nicht gelesen. Im Register sagen, dass «Rennen» aus Strecke und VDOT vermutet wird. Kommentar «Gültig für 3,5–230 min» (src/data/paceRules.ts:44 und :83) belegen oder streichen.
+- **dringlichkeit:** hoch
+- **dringlichkeit grund:** Beim Marathon nennt die App ein Ziel knapp über der Spanne «Sicher», obwohl die Vorhersage laut gelesener Studie bei Freizeitläufern häufig zu schnell ist
+- **Quelle:** Drake, Finke, Ferguson 2022: [Modelling human endurance: Power laws vs critical power (Preprint v1; begutachtet: 10.1007/s00421-023-05274-5)](https://doi.org/10.1101/2022.08.31.506028) (Anhang D.1 Gl. 16–17; Tabelle 1; Abschnitt 5.3; gelesen: teilweise). Dort: Koeffizienten wie genannt
+- **Quelle:** Vickers, Vertosick 2016: [An empirical study of race times in recreational endurance runners](https://doi.org/10.1186/s13102-016-0052-y) (Ergebnisse, Abb. 2, Tabelle zu Vorhersagefehlern; gelesen: teilweise). Dort: k = 1,07 und 1,08
+- **Endurteil:** Rechenprobe 10 km in 40:00, Mann unter 40: VDOT 3:04:38, Riegel 3:08:39; ein Ziel von 3:10:00 heißt «Sicher». Vickers & Vertosick: Mit k = 1,07 etwa die Hälfte mindestens 10 min zu schnell vorhergesagt, mit 1,08 noch etwa 75 % zu hohes Tempo. Die App-Exponenten für Männer (1,077) und Frauen (1,083) liegen nahe daran; für Männer ab 40 (1,054) und ohne Angabe (1,06) sagt sie noch schnellere Zeiten voraus. Einschränkung: Die App rechnet oft aus Trainingsläufen, das wirkt in die Gegenrichtung. Zweitlesung: gleich (dort ebenfalls Marathonvorbehalt)
+
+## 17 run_form_banister
+
+- **code:** src/domain/runMetrics.ts:233 · src/domain/runMetrics.ts:262
+- **register gleich code:** ja
+- **gleichung in quelle:** Banister 1975 nicht gelesen
+- **koeffizienten stimmen:** nicht pruefbar
+- **einheiten:** quelle: Lasteinheiten, τ in Tagen; app: run_load-Punkte, 42/7 Tage; stimmt: ja
+- **gueltigkeitsbereich:** quelle: an Leistungen angepasstes Modell; app: feste Parameter, alle Sportarten; stimmt: nein
+- **rundung:** quelle: keine; app: keine; befund: Faktor 1/τ statt 1−e^(−1/τ): kleine Abweichung zur exponentiellen Schreibweise
+- **rechenprobe:** eingabe: Start 50/50, 7 Tage Last 100; Rand konstante Last; erwartet nach quelle: nach App-Formel: Fitness 57,8, Ermüdung 83,0, Form −25,2; konstant → 0; code ergibt: gleich (Wort very_loaded); gleich: ja
+- **zitat richtig:** Hellard: J Sports Sci, 2006, DOI aufgelöst. Banister 1975 ohne DOI, nicht beschafft.
+- **zusatzaussagen im register:** aussage: Hellard fand sehr weite Vertrauensbereiche; befund: belegt; fundstelle: Abstract · aussage: 42/7 Praxiskonvention; befund: nicht pruefbar; fundstelle: nur Softwarehersteller-Beiträge in der Websuche gesehen, nicht begutachtet · aussage: Wortgrenzen −25/−10/+5/+15 Festlegung der App; befund: belegt; fundstelle: Code formWord
+- **urteil:** nicht am Original prüfbar
+- **vorschlag:** Im Register als Festlegung/vorläufig führen; «published» gilt nur für die Modellidee. Nutzertext «Banister, 42 und 7 Tage» trennen: Idee nach Banister, Zeitkonstanten Festlegung der App. «Stark belastet» (unter −25) nicht mit «Belegt durch deine Daten» auszeichnen (src/domain/runFinding.ts:60). Bei kurzer Historie kein Formwort zeigen; die nötige Mindestdauer ist ein Produktentscheid.
+- **dringlichkeit:** mittel
+- **dringlichkeit grund:** 42/7 und die Formwörter haben keine gelesene Quelle; die App schreibt sie Banister zu
+- **Quelle:** Hellard, Avalos, Lacoste u. a. 2006: [Assessing the limitations of the Banister model in monitoring training](https://doi.org/10.1080/02640410500244697) (Abstract; gelesen: abstract). Dort: τ 38 / 19 d
+- **Endurteil:** Nachgerechnet: 50/50, sieben Tage Last 100 ergibt −25,2 («Stark belastet»). Eine einzige Einheit ergibt Fitness = Ermüdung, also Form 0 und «Ausgewogen», ohne dass Daten das tragen. Zweitlesung: abweichend: dort «festlegung_der_app», in der Sache gleich
+
+## 18 run_load
+
+- **code:** src/domain/runMetrics.ts:205 · src/domain/runMetrics.ts:213
+- **register gleich code:** ja
+- **gleichung in quelle:** TRIMP = D·x·0,64·e^(1,92·x), x = Anteil der Pulsreserve bezogen auf HRmax (Männer)
+- **koeffizienten stimmen:** nein
+- **einheiten:** quelle: TRIMP (D in min); app: Punkte, 1 h an der Schwelle = 100; stimmt: ja
+- **gueltigkeitsbereich:** quelle: Pulsreserve bis HRmax; app: Bezug Schwellenpuls, nach oben offen; Ruhepuls sonst 50 angenommen; stimmt: nein
+- **rundung:** quelle: —; app: keine; befund: 
+- **rechenprobe:** eingabe: 1 h, Ø150, Ruhe 50, Schwelle 170; ohne Puls Lauf 1 h; Rand Ø< Ruhe; erwartet nach quelle: App-Formel: 69,4; 56,25; 0; code ergibt: 69,4; 56,25; 0; gleich: ja
+- **zitat richtig:** Banister 1991 nicht gelesen.
+- **zusatzaussagen im register:** aussage: quadrierter Anteil und Faktoren sind Festlegungen; befund: belegt; fundstelle: Code · aussage: wie viele Einheiten geschätzt wurden steht dabei; befund: belegt; fundstelle: estimatedLoadCount
+- **urteil:** Festlegung der App
+- **vorschlag:** Kennzeichnung behalten. Belegte Alternative wäre Session-RPE (Foster 2001), braucht aber eine Anstrengungsangabe. Banister-TRIMP erst nach Prüfung der Koeffizienten am Original.
+- **dringlichkeit:** niedrig
+- **dringlichkeit grund:** Als eigene Annahme gekennzeichnet, geschätzte Einheiten werden gezählt
+- **Quelle:** Teixeira, Forte u. a. 2021: [Monitoring Accumulated Training and Match Load in Football: A Systematic Review](https://doi.org/10.3390/ijerph18083906) (Methodentabelle, Zeile Banister TRIMP; gelesen: sekundaer). Dort: b=1,92 (Männer)
+- **Quelle:** Foster, Florhaug, Franklin u. a. 2001: [A New Approach to Monitoring Exercise Training](https://doi.org/10.1519/00124278-200102000-00019) (Abstract; gelesen: abstract). Dort: —
+- **Endurteil:** Nachgerechnet: 69,4; ohne Puls 56,25 (1 h Lauf); 45,4 (1,5 h Kraft). Zweitlesung: gleich
+
+## 19 run_threshold_hr
+
+- **code:** src/domain/runMetrics.ts:183 · src/domain/runMetrics.ts:196
+- **register gleich code:** ja
+- **gleichung in quelle:** keine Gleichung; Verfahren 30-min-Zeitlauf
+- **koeffizienten stimmen:** nicht pruefbar
+- **einheiten:** quelle: Schläge/min; app: Schläge/min; stimmt: ja
+- **gueltigkeitsbereich:** quelle: maximaler 30-min-Lauf unter Testbedingungen; app: stärkster Lauf 9,5–21,5 km ohne Altersgrenze des Belegs; stimmt: nein
+- **rundung:** quelle: —; app: Math.round nach Faktor; Zonen einzeln gerundet; befund: unkritisch
+- **rechenprobe:** eingabe: 10 km Ø172; 16 km Ø172; Zonen 170; erwartet nach quelle: App-Regel: 169; 172; 145/153/162/170; code ergibt: 169; 172; 145/153/162/170; gleich: ja
+- **zitat richtig:** kein Zitat im Register
+- **zusatzaussagen im register:** aussage: Schätzwert aus einem Lauf, kein Laktattest; befund: belegt; fundstelle: Code
+- **urteil:** Festlegung der App
+- **vorschlag:** Kleinste Lösung: dasselbe Zeitfenster wie beim VDOT (150 Tage, bereits Festlegung der App) auch in src/domain/runMetrics.ts:183. Faktor 0,98 und Zonen 85/90/95/100 % bleiben Festlegungen. Belegte Alternative: eigener 30-min-Zeitlauf nach McGehee 2005 (Produktentscheid).
+- **dringlichkeit:** mittel
+- **dringlichkeit grund:** Der Schwellenpuls trägt Zonen, Belastung und Befunde, kann aber aus einem beliebig alten Lauf stammen
+- **Quelle:** McGehee, Tanner, Houmard 2005: [A comparison of methods for estimating the lactate threshold](https://doi.org/10.1519/15444.1) (Abstract (PubMed); gelesen: abstract). Dort: SEE 8,0
+- **Endurteil:** Datum und Strecke des Laufs stehen unter «Daten und Annahmen», nicht bei den Zonen. Der Schätzfehler von 8 Schlägen ist etwa so groß wie eine Zone der App breit ist. Zweitlesung: gleich
+
+## 20 run_pace_same_hr
+
+- **code:** src/domain/runMetrics.ts:420
+- **register gleich code:** ja
+- **gleichung in quelle:** Formel nicht im Abstract
+- **koeffizienten stimmen:** nicht pruefbar
+- **einheiten:** quelle: —; app: s/km; stimmt: ja
+- **gueltigkeitsbereich:** quelle: Dauerläufe; app: saubere Läufe nach App-Filtern; stimmt: ja
+- **rundung:** quelle: —; app: Mediane auf ganze Sekunden, Differenz aus gerundeten Werten; befund: unkritisch
+- **rechenprobe:** eingabe: Band ab 140 → 140–145; Monat mit 2 Läufen; Quartal mit 2 Läufen; erwartet nach quelle: App-Regel; code ergibt: 6 Schläge inklusiv; Monat entfällt; Quartal null; gleich: ja
+- **zitat richtig:** kein Zitat im Register
+- **zusatzaussagen im register:** aussage: 6–25 km, ≤12 hm/km, ±25 % Median, kein Rennen, kein Qualitätsname; befund: belegt; fundstelle: Code; fehlende Höhenmeter zählen als 0 · aussage: Monatsmedian; befund: belegt; fundstelle: Code verlangt zusätzlich mindestens 3 Läufe je Monat und Quartal, im Register nicht genannt
+- **urteil:** Festlegung der App
+- **vorschlag:** Behalten. Register ergänzen: mindestens drei Läufe je Monat und Quartal. Befund ab 10 s/km (src/domain/runFinding.ts:73) hat keine Quelle und keinen Bezug zum Messfehler; vor einer Deutung als Fortschritt eigene Streuung nutzen (Hausregel 7).
+- **dringlichkeit:** niedrig
+- **dringlichkeit grund:** Als vorläufig gekennzeichnet, der Nutzertext bleibt beschreibend
+- **Quelle:** Vesterinen, Hokka, Hynynen u. a. 2014: [Heart rate-running speed index may be an efficient method of monitoring endurance training adaptation](https://doi.org/10.1519/JSC.0000000000000349) (Abstract (PubMed); gelesen: abstract). Dort: r 0,43–0,61
+- **Endurteil:** Der Text sagt nur «hat sich bewegt» und nennt den Unterschied; der interne Name «progress» wird nicht angezeigt. Zweitlesung: gleich
+
+## 21 run_intensity_rules
+
+- **code:** src/domain/runMetrics.ts:401 · src/domain/runMetrics.ts:492
+- **register gleich code:** ja
+- **gleichung in quelle:** keine
+- **koeffizienten stimmen:** nicht pruefbar
+- **einheiten:** quelle: —; app: min je Zone, Anzahl Einheiten; stimmt: ja
+- **gueltigkeitsbereich:** quelle: Einheit nach Ziel oder RPE; app: Schlüsselwörter nur Deutsch/Englisch bei 8 App-Sprachen; Durchschnittspuls für ganze Einheit; stimmt: nein
+- **rundung:** quelle: —; app: Tempo gerundet, Strecke auf 0,1 km; befund: 
+- **rechenprobe:** eingabe: «6×800», «Seuil 3x10», «Fractionné court», «Lockerer Lauf ohne Tempo»; erwartet nach quelle: die ersten drei hart, der letzte nicht; code ergibt: hart: die ersten zwei (über ×/x); «Fractionné» nicht erkannt; «ohne Tempo» zählt als hart; gleich: nein
+- **zitat richtig:** kein Zitat im Register
+- **zusatzaussagen im register:** aussage: Lockerer Lauf 5–22 km, langsamer als Marathonprognose; befund: belegt; fundstelle: Code; zusätzlich nur die letzten 84 Tage, im Register nicht genannt · aussage: jede Einheit komplett in der Zone des Durchschnittspulses; befund: belegt; fundstelle: Code, 365 Tage, Lauf und Trail · aussage: harte Einheit: Intervall, Schwelle, Tempo, ×; befund: belegt; fundstelle: Code auch «n x m», threshold, interval; Rennen ausgenommen · aussage: Nutzertext «Verteilung der letzten 12 Wochen auf fünf Pulszonen» (nicht Register); befund: falsch; fundstelle: src/domain/runMetrics.ts:496–497: 365 Tage
+- **urteil:** Festlegung der App
+- **vorschlag:** 1. Untertitel oder Zeitraum angleichen: src/domain/runMetrics.ts:496 nimmt 365 Tage, Text runs.dash.int.sub sagt in allen acht Sprachen 12 Wochen. 2. Einheiten ohne Namen (FIT-Dateien) oder ohne erkanntes Wort als «nicht einzuordnen» zählen und den Befund «nicht locker» daraus nicht als «Belegt durch deine Daten» zeigen (src/domain/runFinding.ts:24–35). 3. Wörter der übrigen sechs Sprachen ergänzen; das hilft nicht bei leeren Namen. Belegte Alternative: Einordnung über Session-RPE oder Einheitenziel (Seiler & Kjerland 2006; Sylta 2014).
+- **dringlichkeit:** hoch
+- **dringlichkeit grund:** Zwei nachweislich falsche Anzeigen: harte Läufe ohne deutsches oder englisches Schlüsselwort zählen als locker; «letzte 12 Wochen» steht über Daten aus 12 Monaten
+- **Quelle:** Sylta, Tønnessen, Seiler 2014: [From heart-rate data to training quantification: a comparison of 3 methods of training-intensity analysis](https://doi.org/10.1123/IJSPP.2013-0298) (Abstract (PubMed); gelesen: abstract). Dort: 96,1 % / 86,6 %
+- **Quelle:** Seiler, Kjerland 2006: [Quantifying training intensity distribution in elite endurance athletes](https://doi.org/10.1111/j.1600-0838.2004.00418.x) (Abstract; gelesen: abstract). Dort: drei Zonen um VT1/VT2
+- **Endurteil:** Nachgebaut: «Fractionné court», «Séance au seuil», «Umbral 20 min», «Terskeløkt», «Tröskelpass», «Drempeltraining», «Fartlek» und leerer Name werden nicht als hart erkannt; «Lockerer Lauf ohne Tempo» und «Contemporary run» schon. 9 km Intervalle mit 5:30 min/km und Puls 156 gelten bei Schwelle 169 dann als lockerer Lauf über Zone 2. Ab sechs lockeren Läufen und der Hälfte über Zone 2 folgt «Deine lockeren Läufe sind nicht locker». Zweitlesung: gleich zur Namensregel; falscher Zeitraum im Text dort nicht bemerkt
+
+## 22 fuel_load_level
+
+- **code:** src/domain/fueling.ts:59 · src/domain/fueling.ts:85
+- **register gleich code:** ja
+- **gleichung in quelle:** Moderat ~1 h/d; High 1–3 h/d moderat bis hoch; Very High >4–5 h/d
+- **koeffizienten stimmen:** nein
+- **einheiten:** quelle: Stunden je Tag plus Intensität; app: Minuten je erfasstem Tag, ohne Intensität; stimmt: ja
+- **gueltigkeitsbereich:** quelle: Dauer und Intensität; app: nur Dauer; stimmt: nein
+- **rundung:** quelle: —; app: Stufe aus ungerundetem Mittel, Anzeige gerundet; befund: 89,6 min zeigt 90 und bleibt «moderat»
+- **rechenprobe:** eingabe: 44 / 45 / 75 / 90 / 210 / 240 min; Rand kein Eintrag; erwartet nach quelle: 75 min eher «high» (1–3 h) bei entsprechender Intensität; 210 min zwischen den Quellstufen; code ergibt: light / moderate / moderate / high / high / very_high; null; gleich: nein
+- **zitat richtig:** kein Zitat im Register; die Note gibt Thomas richtig wieder
+- **zusatzaussagen im register:** aussage: Stufenbeschreibung der Quelle; befund: belegt; fundstelle: Thomas, Tabelle Daily needs · aussage: Minutengrenzen sind Übersetzung der App; befund: belegt; fundstelle: Code
+- **urteil:** Festlegung der App
+- **vorschlag:** Behalten. Keine gelesene Quelle nennt Minutengrenzen. Zu überlegen: Ab wie vielen erfassten Tagen eine Stufe gezeigt wird (heute genügt einer), ist ein Produktentscheid.
+- **dringlichkeit:** niedrig
+- **dringlichkeit grund:** Der Nutzertext nennt die Stufe ausdrücklich eine Festlegung von KYDON
+- **Quelle:** Thomas, Erdman, Burke 2016: [Nutrition and Athletic Performance (gelesen: freie Fassung der Dietitians of Canada)](https://doi.org/10.1249/MSS.0000000000000852) (Tabelle Kohlenhydrate (Daily needs; during exercise); Abschnitt Protein; Hydration; gelesen: teilweise). Dort: wie beschrieben
+- **Endurteil:** Grenzen 45/90/240 min am Code geprüft; Zahl der erfassten Tage wird angezeigt. Zweitlesung: gleich
+
+## 23 intra_carbs_g_per_h
+
+- **code:** src/domain/fueling.ts:116-121 · src/domain/fueling.ts:143-144 · src/domain/fueling.ts:200-207 · src/domain/fuelPlan.ts:85-88 · src/domain/fuelPlan.ts:165 · src/features/nutrition/FuelingPanels.tsx:124-125
+- **register gleich code:** ja
+- **gleichung in quelle:** unter 45 min nichts; 45–75 min klein; 1–2,5 h 30–60 g/h; über 2,5–3 h bis zu 90 g/h. Je Wettbewerb: Marathon 30–60, 50 km Gehen 60–90, Ultra 30–90
+- **koeffizienten stimmen:** nein
+- **einheiten:** quelle: g/h; app: g/h; stimmt: ja
+- **gueltigkeitsbereich:** quelle: Ausdauer und Stop-and-go; Jeukendrup: gut Trainierte; app: jede Einheit nach Dauer, auch Krafttraining; stimmt: nein
+- **rundung:** quelle: —; app: g/h gerundet vor dem Vergleich; befund: unkritisch
+- **rechenprobe:** eingabe: 120 g in 150 min; 120 g in 151 min; erwartet nach quelle: beide 48 g/h und innerhalb (bis 90 g/h ist Obergrenze); code ergibt: 150 min: in der Spanne; 151 min: «unter der Spanne» (Untergrenze 60); gleich: nein
+- **zitat richtig:** Thomas 2016; Jeukendrup 2014 Sports Med 44 Suppl 1 (DOI aufgelöst).
+- **zusatzaussagen im register:** aussage: <45 min keine, 45–75 min kleine Mengen; befund: belegt; fundstelle: Thomas · aussage: 90 g/h nur mit Glukose-Fruktose und Gewöhnung; befund: belegt; fundstelle: Jeukendrup · aussage: 60–90 g/h darüber; befund: falsch; fundstelle: Keine allgemeine Leitlinie nennt 60 als Untergrenze (Thomas: bis zu 90). 60–90 steht nur als Wettkampfziel für 50 km Gehen (Konsens Leichtathletik 2019, Tabelle 3)
+- **urteil:** Abweichung
+- **vorschlag:** Über 150 min die Spanne 30–90 statt 60–90 g/h setzen (src/domain/fueling.ts:120). 30–90 steht so in Tabelle 3 des Konsenses 2019 für Ultraläufe; die Übertragung auf andere lange Einheiten ist im Register zu kennzeichnen. Mitziehen: src/domain/fuelPlan.ts:88 (Langdistanz-Triathlon, 60–90 schon ab 120 min), Text fueling.rule.intra.g60_90, Register, Formelbeschreibung, tests/fueling.spec.ts:93. Alternativ für über 150 min nur «bis zu 90 g/h» ohne Warnung (Produktentscheid). Krafttraining von der Warnung ausnehmen, die Quelle spricht von Ausdauer und Spielsport.
+- **dringlichkeit:** hoch
+- **dringlichkeit grund:** Ab 151 min nennt die App 60 g/h als Untergrenze einer «publizierten Spanne»; die genannten Quellen Thomas und Jeukendrup tun das nicht
+- **Quelle:** Thomas, Erdman, Burke 2016: [Nutrition and Athletic Performance (gelesen: freie Fassung der Dietitians of Canada)](https://doi.org/10.1249/MSS.0000000000000852) (Tabelle Kohlenhydrate (Daily needs; during exercise); Abschnitt Protein; Hydration; gelesen: teilweise). Dort: wie beschrieben
+- **Quelle:** Jeukendrup 2014: [A Step Towards Personalized Sports Nutrition: Carbohydrate Intake During Exercise](https://doi.org/10.1007/s40279-014-0148-z) (Abstract, Abb. 1 (Bildunterschrift), Fazit; gelesen: teilweise). Dort: ~60 g/h; ~90 g/h
+- **Quelle:** Burke, Hawley, Wong, Jeukendrup 2011: [Carbohydrates for training and competition](https://doi.org/10.1080/02640414.2011.585473) (Abstract; gelesen: abstract). Dort: 30–60; bis 90 g/h
+- **Quelle:** Burke, Castell, Casa u. a. 2019: [International Association of Athletics Federations Consensus Statement 2019: Nutrition for Athletics (gelesen: Autorenfassung)](https://doi.org/10.1123/ijsnem.2019-0065) (Tabelle 3, Zeile «In race fueling goals»; gelesen: teilweise). Dort: 30–60; bis 90; 60–90 nur 50 km Gehen; 30–90 Ultra
+- **Quelle:** Tiller u. a. 2019: [International Society of Sports Nutrition Position Stand: nutritional considerations for single-stage ultra-marathon training and racing](https://doi.org/10.1186/s12970-019-0312-9) (Tabelle zu Beispielnahrungsmitteln (Fußnote) und Empfehlungen für das Rennen; gelesen: teilweise). Dort: 30–50 g/h
+- **Quelle:** Jeukendrup, Redegeld, Martins u. a. 2026: [UCI Sports Nutrition Project: Race Nutrition for Road Cycling](https://doi.org/10.1123/ijsnem.2025-0239) (Autorenfassung, Tabelle 2; gelesen: teilweise). Dort: 60; 90 g/h als Beispielwerte
+- **Endurteil:** Der Nutzer liest: «Spanne für diese Dauer: 60–90 g/h · unter der Spanne» (src/features/nutrition/FuelingPanels.tsx:124–125) und ab zwei Einheiten in 14 Tagen den Hinweis «lagen unter der publizierten Spanne für ihre Dauer» (src/domain/fueling.ts:200–207, alle acht Sprachen). Rechenprobe: 120 g in 150 min = 48 g/h, in der Spanne; 120 g in 151 min = 48 g/h, darunter. Allgemeine Leitlinien nennen über 2,5 h nur «bis zu 90»; der ISSN empfiehlt im Ultralauf 30–50, der Leichtathletik-Konsens beim Marathon 30–60. Auch die Regelkarte der App für den Marathon sagt «bis etwa 90» und widerspricht damit dem Band. Betroffen ist ebenso die Auswertung «Energie nach Zufuhr» (src/domain/fuelPlan.ts:165). Zweitlesung: gleich im Kern
+
+## 24 sweat_rate_l_per_h
+
+- **code:** src/domain/fueling.ts:151 · src/features/nutrition/FuelingPanels.tsx:132 · src/domain/fuelPlan.ts:130
+- **register gleich code:** ja
+- **gleichung in quelle:** Masseänderung, korrigiert um Trinkmenge und Urin, je Zeit (in Worten)
+- **koeffizienten stimmen:** ja
+- **einheiten:** quelle: l/h (kg ≈ l); app: kg + ml/1000, je h; stimmt: ja
+- **gueltigkeitsbereich:** quelle: nackte bzw. trockene Wägung, Urin erfasst; app: fehlende Trinkmenge wird als 0 gerechnet; stimmt: nein
+- **rundung:** quelle: —; app: 0,01 l/h; Verlust 0,1 %; Vergleich >2 auf gerundetem Wert; befund: unkritisch
+- **rechenprobe:** eingabe: 70→69 kg, 500 ml, 60 min; ohne Trinkangabe; Zunahme 70→70,5 ohne Trinken; erwartet nach quelle: 1,5 l/h (mit 300 ml Urin 1,2); ohne Angabe unbestimmt; negativ unplausibel; code ergibt: 1,5 l/h, 1,4 %; ohne Angabe 1,0; −0,5 wird angezeigt (im Profil ausgefiltert); gleich: nein
+- **zitat richtig:** Sawka: MSSE 39(2):377–390 (DOI aufgelöst), nur Abstract.
+- **zusatzaussagen im register:** aussage: Urin und Atemwasser nicht abgezogen; befund: belegt; fundstelle: Code; Baker: deshalb Überschätzung · aussage: >2 % Marke; befund: belegt; fundstelle: Sawka Abstract; Thomas
+- **urteil:** Abweichung
+- **vorschlag:** src/domain/fueling.ts:151: Ohne Trinkangabe keine Rate, nur den Masseverlust zeigen; eingetragene 0 ml zählt weiter als 0. Ist das Ergebnis null oder kleiner, keine Rate zeigen, sondern die Eingaben prüfen lassen. Eine Gewichtszunahme nicht als «Masseverlust −0,7 %» ausgeben, sondern als Zunahme; nicht verstecken, die App nennt sie selbst ein Warnzeichen. Text fueling.form.why ergänzen: Es braucht auch die Trinkmenge. Ein optionales Urinfeld (Baker 2017) ist Produktentscheid.
+- **dringlichkeit:** hoch
+- **dringlichkeit grund:** Ohne Trinkangabe zeigt die App eine zu niedrige Schweißrate als Messwert; Werte unter null werden angezeigt
+- **Quelle:** Sawka u. a. 2007: [American College of Sports Medicine position stand. Exercise and fluid replacement](https://doi.org/10.1249/mss.0b013e31802ca597) (Abstract; gelesen: abstract). Dort: >2 %
+- **Quelle:** Baker 2017: [Sweating Rate and Sweat Sodium Concentration in Athletes: A Review of Methodology and Intra/Interindividual Variability](https://doi.org/10.1007/s40279-017-0691-5) (Abschnitt Sweating Rate; gelesen: teilweise). Dort: 5–15 %
+- **Quelle:** Thomas, Erdman, Burke 2016: [Nutrition and Athletic Performance (gelesen: freie Fassung der Dietitians of Canada)](https://doi.org/10.1249/MSS.0000000000000852) (Tabelle Kohlenhydrate (Daily needs; during exercise); Abschnitt Protein; Hydration; gelesen: teilweise). Dort: wie beschrieben
+- **Endurteil:** Rechenprobe: 70 auf 69 kg in 2 h bei 1500 ml ergibt 1,25 l/h; ohne Eintrag zeigt die App 0,50. Zunahme 70 auf 70,5 kg in 1 h ohne Eintrag: −0,50 l/h. Widerspricht der eigenen Datenregel in src/lib/store/schema.ts: leer heißt «nicht erfasst». Der Text im Formular legt nahe, dass die Masse allein genügt. Zu niedrige positive Werte gehen in «Deine Werte» ein (src/domain/fuelPlan.ts:131), negative werden dort ausgefiltert. Zweitlesung: gleich
+
+## 25 hrv_rmssd_ms
+
+- **code:** src/domain/hrv.ts:39 · src/domain/hrv.ts:128 · src/domain/hrv.ts:136 · src/features/hrv/HrvMeasureScreen.tsx:152 · src/data/testProcedureLibrary.ts:1597
+- **register gleich code:** ja
+- **gleichung in quelle:** RMSSD = √(Mittel der (RRi+1 − RRi)²)
+- **koeffizienten stimmen:** ja
+- **einheiten:** quelle: ms; app: Gurtwerte 1/1024 s → ms (gerundet) → ms; stimmt: ja
+- **gueltigkeitsbereich:** quelle: 60 s belegt nach ausgiebiger Ruhe (lnRMSSD, Athleten); app: Standard 120 s gesamt, 30 s Einschwingen, ≥60 s gültige RR; Testbibliothek nennt 5 min; stimmt: nein
+- **rundung:** quelle: —; app: RR auf ms, RMSSD auf 0,1, beim Speichern auf ganze ms (Math.round); befund: doppelte Rundung, Wirkung gering
+- **rechenprobe:** eingabe: RR 1000, 1050, 980, 1010; Rand: nur ein Schlag; erwartet nach quelle: 52,6 ms; nicht berechenbar; code ergibt: 52,6 ms; null (zusätzlich Ablehnung unter 60 s); gleich: ja
+- **zitat richtig:** Task Force 1996 nicht gelesen; Esco & Flatt und Plews 2013 stimmen als Angaben (DOI von Plews aufgelöst; für Esco & Flatt keine DOI verwendet).
+- **zusatzaussagen im register:** aussage: mindestens 60 s ausgewertet; befund: belegt; fundstelle: Esco & Flatt · aussage: 30 s Einschwingen; befund: nicht pruefbar; fundstelle: Esco & Flatt: 10 min Rückenlage, Empfehlung 5 min Ruhe, andere Arbeiten 1 min; keine gelesene Quelle nennt 30 s · aussage: Nur gegen eigene Bandbreite; Lage/Zeit/Gerät verschieben den Wert; befund: nicht pruefbar; fundstelle: nicht gesondert recherchiert · aussage: Artefaktgrenzen; befund: nicht pruefbar; fundstelle: eigener Registereintrag, nicht Teil dieser Spanne
+- **urteil:** stimmt mit Auflage
+- **vorschlag:** Kleinste Lösung: Vorschrift in src/data/testProcedureLibrary.ts:1597–1612 an die App angleichen: 2, 3 oder 5 min; liegend; gestörte Schläge werden verworfen; kein SDNN. Hinweis auf dem Messbildschirm: «ab einer Minute verlässlich» gilt nach vorheriger Ruhe (Esco & Flatt empfehlen 5 min). 30 s Einschwingen als Festlegung kennzeichnen. Immer dieselbe Messdauer empfehlen. Ob 5 min Standard wird oder eine Ruhezeit vorgeschaltet wird, ist Produktentscheid.
+- **dringlichkeit:** mittel
+- **dringlichkeit grund:** Formel richtig, aber die gezeigte Messvorschrift beschreibt eine andere Messung als die App, und die zitierte Quelle verlangt mehr Ruhe
+- **Quelle:** Shaffer, Ginsberg 2017: [An Overview of Heart Rate Variability Metrics and Norms](https://doi.org/10.3389/fpubh.2017.00258) (Abschnitt RMSSD; gelesen: teilweise). Dort: Definition
+- **Quelle:** Esco, Flatt 2014: [Ultra-Short-Term Heart Rate Variability Indexes at Rest and Post-Exercise in Athletes: Evaluating the Agreement with Accepted Recommendations](https://www.jssm.org/jssm-13-535.xml-Fulltext) (J Sports Sci Med 13(3):535–541, Methoden und Ergebnisse; gelesen: teilweise). Dort: ≥ 60 s nach 5 min Ruhe; ICC 0,98
+- **Quelle:** Plews, Laursen, Stanley u. a. 2013: [Training adaptation and heart rate variability in elite endurance athletes: opening the door to effective monitoring](https://doi.org/10.1007/s40279-013-0071-8) (Abstract; gelesen: abstract). Dort: —
+- **Quelle:** Task Force ESC/NASPE 1996: [Heart rate variability: standards of measurement, physiological interpretation, and clinical use](https://doi.org/10.1093/oxfordjournals.eurheartj.a014868) (nur bibliografisch; Volltext nicht abrufbar (403); gelesen: nein). Dort: —
+- **Endurteil:** Sichtbar für den Nutzer: Unter «Beobachtung» steht «App-Standard: 5 min Messung», «liegen oder sitzen», «Artefakte korrigieren» und SDNN (src/features/observations/ObservationScreen.tsx:203). Der Messbildschirm misst standardmäßig 2 min im Liegen, verwirft Artefakte und liefert nur RMSSD (src/domain/hrv.ts:39–51). Mildernd: Gemessen wird morgens nach dem Aufwachen im Liegen, und der Wert wird nur mit eigenen Werten verglichen. Zweitlesung: gleich
 
 ## 26 sinclair_points
 
