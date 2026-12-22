@@ -838,7 +838,7 @@
     "missing_context": "Detaljer ufullstendige",
     "outlier": "Uvanlig verdi — kontroller målingen",
     "efficiency_gain": "{{changePercent}} % mer ytelse ved {{rpeDelta}} poeng lavere opplevd anstrengelse",
-    "threshold": "En endring regnes først som markant når den er større enn din egen målespredning i denne testen (1,96 · √2 × typisk avvik). Det krever minst fire målinger; før det meldes ingenting som forbedring eller forverring.",
+    "threshold": "En endring regnes først som markant når den er større enn din egen målespredning i denne testen (1,96 · √2 × typisk avvik). Det krever minst fire målinger; før det meldes ingenting som forbedring eller forverring. Denne terskelen er appens eget valg.",
     "regressionTitle": "Største tilbakegang",
     "regressionNeutral": "En tilbakegang nevnes her på samme måte som en framgang. Den kan ha mange årsaker — dagsform, sykdom, en treningsblokk med annet fokus."
   },

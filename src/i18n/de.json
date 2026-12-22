@@ -838,7 +838,7 @@
     "missing_context": "Angaben unvollständig",
     "outlier": "Ungewöhnlicher Wert — bitte die Messung prüfen",
     "efficiency_gain": "{{changePercent}} % mehr Leistung bei {{rpeDelta}} Punkten weniger empfundener Anstrengung",
-    "threshold": "Als deutlich gilt eine Veränderung erst, wenn sie grösser ist als deine eigene Messstreuung in diesem Test (1,96 · √2 × typische Abweichung). Dafür braucht es mindestens vier Messungen; vorher wird nichts als Verbesserung oder Verschlechterung gemeldet.",
+    "threshold": "Als deutlich gilt eine Veränderung erst, wenn sie grösser ist als deine eigene Messstreuung in diesem Test (1,96 · √2 × typische Abweichung). Dafür braucht es mindestens vier Messungen; vorher wird nichts als Verbesserung oder Verschlechterung gemeldet. Diese Schwelle ist eine Festlegung der App.",
     "regressionTitle": "Grösste Verschlechterung",
     "regressionNeutral": "Eine Verschlechterung wird hier genauso benannt wie eine Verbesserung. Sie kann viele Gründe haben — Tagesform, Krankheit, ein Trainingsblock mit anderem Schwerpunkt."
   },

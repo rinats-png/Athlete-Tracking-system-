@@ -838,7 +838,7 @@
     "missing_context": "Datos incompletos",
     "outlier": "Valor inusual — verifica la medición",
     "efficiency_gain": "{{changePercent}} % más de rendimiento con {{rpeDelta}} puntos menos de esfuerzo percibido",
-    "threshold": "Un cambio solo cuenta como marcado si supera tu propia variación de medición en este test (1,96 · √2 × error típico). Para ello hacen falta al menos cuatro mediciones; antes no se indica ninguna mejora ni empeoramiento.",
+    "threshold": "Un cambio solo cuenta como marcado si supera tu propia variación de medición en este test (1,96 · √2 × error típico). Para ello hacen falta al menos cuatro mediciones; antes no se indica ninguna mejora ni empeoramiento. Este umbral es una decisión de la app.",
     "regressionTitle": "Mayor descenso",
     "regressionNeutral": "Un descenso se nombra aquí igual que una mejora. Puede tener muchas causas — forma del día, enfermedad, un bloque de entrenamiento con otro enfoque."
   },
