@@ -4801,7 +4801,9 @@
       "motionEntries": "Bewegungsanalysen",
       "calibrations": "Kamera-Kalibrierungen",
       "referenceReps": "Eigene Referenzwiederholungen"
-    }
+    },
+    "trimmed_one": "Testtage hatten mehr als 250 Teilnehmende und wurden auf 250 gekürzt: {{count}}.",
+    "trimmed_other": "Testtage hatten mehr als 250 Teilnehmende und wurden auf 250 gekürzt: {{count}}."
   },
   "sync": {
     "title": "Abgleich mit dem Konto",
@@ -5567,7 +5569,7 @@
     "boundsNote": "Leer gelassen gilt die Kappung ohne Regel (±{{pct}} % um den ursprünglichen Wert). Die Grenzen werden mit dem Plan gespeichert.",
     "min": "min.",
     "max": "max.",
-    "none": "Keine Änderung möglich: {{n}} Positionen stehen an ihrer Grenze, {{open}} haben keine Spanne in ihrer Regel.",
+    "none": "Keine Änderung möglich. An der Grenze: {{n}} (ohne eigene Vorgabe nach oben höchstens 30 % über dem ursprünglichen Plan; unter «Eigene Grenzen je Position» kannst du mehr zulassen). Ohne Spanne in der Regel: {{open}}.",
     "preview": "{{n}} Änderungen; {{limit}} Positionen bleiben, weil sie an ihrer Grenze stehen.",
     "bound": {
       "rule": "Spanne der Regel «{{rule}}» {{min}}–{{max}}, ungeprüft",
@@ -6842,7 +6844,8 @@
       "same_as_previous": "Bei zwei Messungen ist das dasselbe wie die letzte Messung.",
       "too_few": "Dafür braucht es drei Messungen an verschiedenen Tagen.",
       "no_sport": "Dafür fehlt deine Sportart im Profil.",
-      "no_organisation": "Für diesen Test sind keine Anforderungen einer Organisation hinterlegt."
+      "no_organisation": "Für diesen Test sind keine Anforderungen einer Organisation hinterlegt.",
+      "needs_five": "Ab der fünften Messung: Vergleich mit dem Mittel der vier vorherigen."
     },
     "otherNote": "Das zeigt, wo du gegenüber dieser Gruppe stehst. Über deine eigene Entwicklung sagt es nichts."
   },

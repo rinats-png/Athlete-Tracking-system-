@@ -4801,7 +4801,9 @@
       "motionEntries": "Rörelseanalyser",
       "calibrations": "Kamerakalibreringar",
       "referenceReps": "Egna referensrepetitioner"
-    }
+    },
+    "trimmed_one": "Testdagar med fler än 250 deltagare har kortats till 250: {{count}}.",
+    "trimmed_other": "Testdagar med fler än 250 deltagare har kortats till 250: {{count}}."
   },
   "sync": {
     "title": "Synkning med kontot",
@@ -5567,7 +5569,7 @@
     "boundsNote": "Lämnas tomt gäller taket utan regel (±{{pct}} % kring det ursprungliga värdet). Gränserna sparas med planen.",
     "min": "min",
     "max": "max",
-    "none": "Ingen ändring möjlig: {{n}} positioner är vid sin gräns, {{open}} har inget intervall i sin regel.",
+    "none": "Ingen ändring möjlig. Vid gränsen: {{n}} (utan egen inställning uppåt högst 30 % över den ursprungliga planen; under ”Egna gränser per position” kan du tillåta mer). Utan intervall i regeln: {{open}}.",
     "preview": "{{n}} ändringar; {{limit}} positioner blir kvar eftersom de är vid sin gräns.",
     "bound": {
       "rule": "intervall för regeln ”{{rule}}” {{min}}–{{max}}, ogranskad",
@@ -6842,7 +6844,8 @@
       "same_as_previous": "Med två mätningar är det samma sak som den senaste mätningen.",
       "too_few": "Det kräver tre mätningar på olika dagar.",
       "no_sport": "Din idrott saknas i profilen.",
-      "no_organisation": "För det här testet finns inga krav från någon organisation inlagda."
+      "no_organisation": "För det här testet finns inga krav från någon organisation inlagda.",
+      "needs_five": "Från femte mätningen: jämförelse med medelvärdet av de fyra föregående."
     },
     "otherNote": "Det här visar var du står jämfört med gruppen. Det säger inget om din egen utveckling."
   },

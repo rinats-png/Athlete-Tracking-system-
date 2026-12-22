@@ -2469,7 +2469,7 @@
   },
   "On a 25 m lane, each task down and back: sprint · drag a 41 kg sled backwards · lateral shuffle · carry two 18 kg kettlebells · sprint. No rest between segments, timed from the start to the final line. Record weights and surface: sled friction can differ between artificial turf and a gym floor.": {
     "en": "On a 25 m lane, each task down and back: sprint · drag a 41 kg sled backwards · lateral shuffle · carry two 18 kg kettlebells · sprint. No rest between segments, timed from the start to the final line. Record weights and surface: sled friction can differ between artificial turf and a gym floor.",
-    "de": "Auf einer 25-m-Strecke, jede Aufgabe hin und zurück: Sprint · Schlitten mit 41 kg rückwärts ziehen · seitliches Überkreuzlaufen · zwei Kettlebells zu je 18 kg tragen · Sprint. Ohne Pause zwischen den Abschnitten, Zeit vom Start bis zur letzten Linie. Gewichte und Bodenbelag festhalten: Schlittenreibung auf Kunstrasen und auf Hallenboden kann sich unterscheiden."
+    "de": "Auf einer 25-m-Strecke, jede Aufgabe hin und zurück: Sprint · Schlitten mit 41 kg rückwärts ziehen · seitliche Nachstellschritte · zwei Kettlebells zu je 18 kg tragen · Sprint. Ohne Pause zwischen den Abschnitten, Zeit vom Start bis zur letzten Linie. Gewichte und Bodenbelag festhalten: Schlittenreibung auf Kunstrasen und auf Hallenboden kann sich unterscheiden."
   },
   "25 m lane, sled with 41 kg, two 18 kg kettlebells, stopwatch": {
     "en": "25 m lane, sled with 41 kg, two 18 kg kettlebells, stopwatch",
@@ -7835,9 +7835,9 @@
     "en": "20 m flying",
     "de": "20 m fliegend"
   },
-  "20 m timed zone after a run-up. The speed through it is the maximal sprint speed (MSS).": {
-    "en": "20 m timed zone after a run-up. The speed through it is the maximal sprint speed (MSS).",
-    "de": "20 m Messstrecke nach Anlauf. Die Geschwindigkeit darauf ist die maximale Sprintgeschwindigkeit (MSS)."
+  "20 m timed zone after a run-up. The time gives the mean speed over these 20 m, not the highest instantaneous value.": {
+    "en": "20 m timed zone after a run-up. The time gives the mean speed over these 20 m, not the highest instantaneous value.",
+    "de": "20 m Messstrecke nach Anlauf. Die Zeit ergibt die mittlere Geschwindigkeit auf diesen 20 m, nicht den höchsten Augenblickswert."
   },
   "About 20–30 m run-up, then through the 20 m timed zone at full speed. Time with timing gates at the start and end of the zone. Three attempts, full rest.": {
     "en": "About 20–30 m run-up, then through the 20 m timed zone at full speed. Time with timing gates at the start and end of the zone. Three attempts, full rest.",

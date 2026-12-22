@@ -1958,7 +1958,7 @@
   "Stairs (at least 9 steps), timing, tape measure": "Trapp (minst 9 trinn), tidtaking, målebånd",
   "Flying 20 m sprint": "Flygende 20 m sprint",
   "20 m flying": "20 m flygende",
-  "20 m timed zone after a run-up. The speed through it is the maximal sprint speed (MSS).": "20 m tidtakingssone etter tilløp. Hastigheten gjennom den er maksimal sprinthastighet (MSS).",
+  "20 m timed zone after a run-up. The time gives the mean speed over these 20 m, not the highest instantaneous value.": "20 m tidtakingssone etter tilløp. Tiden gir gjennomsnittsfarten over disse 20 m, ikke den høyeste øyeblikksverdien.",
   "About 20–30 m run-up, then through the 20 m timed zone at full speed. Time with timing gates at the start and end of the zone. Three attempts, full rest.": "Ca. 20–30 m tilløp, deretter gjennom tidtakingssonen på 20 m i full fart. Tid med tidtakingsporter ved starten og slutten av sonen. Tre forsøk, full pause.",
   "Timing gates, tape measure, markers": "Tidtakingsporter, målebånd, markører",
   "Drop jump (reactive strength index)": "Drop jump (reaktiv styrkeindeks)",

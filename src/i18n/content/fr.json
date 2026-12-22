@@ -1958,7 +1958,7 @@
   "Stairs (at least 9 steps), timing, tape measure": "Escalier (au moins 9 marches), chronométrage, mètre ruban",
   "Flying 20 m sprint": "Sprint lancé de 20 m",
   "20 m flying": "20 m lancé",
-  "20 m timed zone after a run-up. The speed through it is the maximal sprint speed (MSS).": "Zone chronométrée de 20 m après un élan. La vitesse sur cette zone est la vitesse de sprint maximale (MSS).",
+  "20 m timed zone after a run-up. The time gives the mean speed over these 20 m, not the highest instantaneous value.": "Zone chronométrée de 20 m après un élan. Le temps donne la vitesse moyenne sur ces 20 m, pas la valeur instantanée la plus élevée.",
   "About 20–30 m run-up, then through the 20 m timed zone at full speed. Time with timing gates at the start and end of the zone. Three attempts, full rest.": "Environ 20–30 m d'élan, puis traverse la zone chronométrée de 20 m à pleine vitesse. Temps pris avec des cellules de chronométrage au début et à la fin de la zone. Trois tentatives, récupération complète.",
   "Timing gates, tape measure, markers": "Cellules de chronométrage, mètre ruban, marques",
   "Drop jump (reactive strength index)": "Drop jump (indice de force réactive)",
