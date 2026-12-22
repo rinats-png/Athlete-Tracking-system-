@@ -12,7 +12,7 @@ import { CoverImage } from '@/components/ui/CoverImage'
 import { NEUTRAL_IMAGE } from '@/data/exerciseImages'
 import { localDay } from '@/domain/diary'
 import { Fold } from './Fold'
-import { matchingReferences } from './preparation'
+import { heatSensitive, matchingReferences, needsEffortConfirmation } from './preparation'
 import { RatingScale, RatingWord } from '@/features/shared/RatingScale'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
 import { ExcludedNote } from '@/features/shared/ExcludedNote'
@@ -59,7 +59,7 @@ export function TestDetailScreen() {
   if (!model) {
     return (
       <Panel className="p-6">
-        <p className="text-ink-secondary">{t('tests.notFound')}</p>
+        <h1 className="section-title">{t('tests.notFound')}</h1>
         <Button asChild variant="outline" size="sm" className="mt-4">
           <Link to="/tests">{t('actions.backToCatalog')}</Link>
         </Button>
@@ -91,6 +91,8 @@ export function TestDetailScreen() {
     .join(' / ')
   const image = testImageUrl(test.slug)
 
+  const urgent = needsEffortConfirmation(test) || heatSensitive(test)
+
   return (
     <>
       <Button asChild variant="ghost" size="sm" className="mb-3 -ml-2">
@@ -105,7 +107,7 @@ export function TestDetailScreen() {
       <div className="grid items-start gap-4 lg:grid-cols-2 [&>*]:min-w-0">
         <div className="space-y-3">
           {image && image !== NEUTRAL_IMAGE && (
-            <div className="photo-card photo-card--plain aspect-[350/110] w-full lg:aspect-[350/173]" data-testid="test-detail-hero">
+            <div className="photo-card photo-card--plain aspect-[350/66] w-full sm:aspect-[350/110] lg:aspect-[350/173]" data-testid="test-detail-hero">
               <CoverImage src={image} className="photo-card__img" lazy={false} />
             </div>
           )}
@@ -116,7 +118,10 @@ export function TestDetailScreen() {
             <p className="mt-2 text-[14px] leading-relaxed text-ink-secondary">{pick(test.summary, locale)}</p>
           </Panel>
 
-          <div className="pt-1 text-center">
+          {/* Die Hinweise vor der Taste: bei Belastung das Dringende, sonst alles. */}
+          <SafetyNotice test={test} part={urgent ? 'urgent' : undefined} />
+
+          <div className="text-center">
             <Button asChild variant="primary" size="lg" className="min-h-[52px] w-full">
               <Link to={`/tests/${test.slug}`}>
                 {t('testDetail.prepareStart')}
@@ -142,7 +147,7 @@ export function TestDetailScreen() {
             </dl>
           </Panel>
 
-          <SafetyNotice test={test} />
+          {urgent && <SafetyNotice test={test} part="rest" />}
 
           <Fold
             title={t('testDetail.guide')}

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Check, Clock, TriangleAlert } from 'lucide-react'
@@ -208,8 +208,11 @@ export function AssessmentCreateScreen() {
     )
   }
 
+  // Sofortsperre: zwei Tipps vor dem nächsten Rendern legten zwei Termine an.
+  const startedRef = useRef(false)
   const start = () => {
-    if (selected.length === 0) return
+    if (selected.length === 0 || startedRef.current) return
+    startedRef.current = true
     const id = newId()
     const now = new Date().toISOString()
     saveAssessment({

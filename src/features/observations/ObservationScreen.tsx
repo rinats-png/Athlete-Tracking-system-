@@ -245,8 +245,17 @@ export function ObservationScreen() {
                     >
                       <div>
                         <p className="text-[14px]">
-                          <span className="readout">{formatNumber(entry.value, locale, 1)}</span>
-                          {def ? ` ${def.unit}` : ''}
+                          {/* Eine Skala ist keine Einheit: «6 von 10», nicht «6,0 1–10». */}
+                          {def && /^\d+–\d+$/.test(def.unit) ? (
+                            <span className="readout">
+                              {t('observation.ofMax', { value: formatNumber(entry.value, locale, Number.isInteger(entry.value) ? 0 : 1), max: def.unit.split('–')[1] })}
+                            </span>
+                          ) : (
+                            <>
+                              <span className="readout">{formatNumber(entry.value, locale, 1)}</span>
+                              {def ? ` ${def.unit}` : ''}
+                            </>
+                          )}
                         </p>
                         <p className="text-[11px] text-ink-muted">
                           {formatDate(entry.observedAt, locale)}

@@ -111,7 +111,8 @@
       "dxa_fat_mass_percent": "Body fat share from a DXA scan. Do not mix DXA and BIA: only compare values from the same method and device; note hydration and time in the note.",
       "bia_fat_mass_percent": "Body fat share from a bioimpedance measurement. Only comparable with the same device, time of day and similar hydration; do not mix with DXA.",
       "rmr_kcal_day": "The energy the body uses at rest, measured by indirect calorimetry, in kcal per day. Only comparable with the same device, fasting time and time of day; not a performance measure."
-    }
+    },
+    "ofMax": "{{value}} out of {{max}}"
   },
   "procedure": {
     "title": "How to perform it",
@@ -923,7 +924,9 @@
     "axesWord": "axes",
     "scopeHint": "Every additional test widens the basis: more covered axes mean a more dependable classification and a more complete history. It does not change the precision of the individual measurement.",
     "alsoIncluded": "Also in this session",
-    "alsoIncludedHint": "Added from a battery or the rest of the catalogue."
+    "alsoIncludedHint": "Added from a battery or the rest of the catalogue.",
+    "finishNeedsResult": "Record at least one result, then you can finish.",
+    "nextPast": "This date is in the past."
   },
   "report": {
     "open": "Report",
@@ -7382,5 +7385,12 @@
     "total5RmKg": "5RM total",
     "total10RmKg": "10RM total",
     "hrDropBpm": "Heart rate drop"
+  },
+  "entryDraft": {
+    "restored": "Your unfinished entry has been restored.",
+    "discard": "Discard"
+  },
+  "diag": {
+    "areaNotFound": "This area does not exist."
   }
 }

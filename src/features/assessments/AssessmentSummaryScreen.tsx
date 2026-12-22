@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { localDay } from '@/domain/diary'
 import { ArrowLeft, FileText, TriangleAlert } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
@@ -41,7 +42,7 @@ export function AssessmentSummaryScreen() {
   if (!assessment) {
     return (
       <Panel className="p-6">
-        <p className="text-ink-secondary">{t('assessments.notFound')}</p>
+        <h1 className="section-title">{t('assessments.notFound')}</h1>
         <Button asChild variant="outline" size="sm" className="mt-4">
           <Link to="/diagnostik">{t('assessments.back')}</Link>
         </Button>
@@ -51,6 +52,9 @@ export function AssessmentSummaryScreen() {
 
   const results = resultsForAssessment(data, assessment.id)
   const progress = assessmentProgress(assessment, results)
+  // Ein nächster Termin, der schon vorbei ist, wird benannt.
+  const nextDate = assessment.nextAssessmentOn ?? nextAssessment(data.assessments, data.results).date
+  const nextIsPast = !!nextDate && nextDate < localDay()
   const missing = missingDimensions(results)
   const covered = coveredDimensions(results)
 
@@ -173,6 +177,9 @@ export function AssessmentSummaryScreen() {
             <span className="label-tag block">{t('assessments.nextDate')}</span>
             <input
               type="date"
+              min={localDay()}
+              aria-invalid={nextIsPast || undefined}
+              aria-describedby={nextIsPast ? 'termin-vergangen' : undefined}
               value={
                 assessment.nextAssessmentOn ??
                 nextAssessment(data.assessments, data.results).date ??
@@ -189,6 +196,11 @@ export function AssessmentSummaryScreen() {
               ? t('assessments.nextFixed')
               : t('assessments.nextSuggested')}
           </p>
+          {nextIsPast && (
+            <p id="termin-vergangen" role="alert" className="w-full text-[13px] text-critical">
+              {t('assessments.nextPast')}
+            </p>
+          )}
         </div>
       </Panel>
 

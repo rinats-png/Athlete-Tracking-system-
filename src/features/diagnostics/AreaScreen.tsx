@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
+import { Panel } from '@/components/ui/Panel'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { TestCard } from '@/features/shared/TestCard'
 import { MoreList } from '@/features/shared/TestRows'
@@ -18,7 +19,16 @@ export function AreaScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
   const { data } = useAppData()
-  if (!AREAS.includes(area as Area)) return null
+  if (!AREAS.includes(area as Area)) {
+    return (
+      <Panel className="p-6">
+        <h1 className="section-title">{t('diag.areaNotFound')}</h1>
+        <Button asChild variant="outline" size="sm" className="mt-4">
+          <Link to="/diagnostik">{t('diag.eyebrow')}</Link>
+        </Button>
+      </Panel>
+    )
+  }
   const key = area as Area
   const main = disciplineById(data.profile.disciplineId)
   const all = testsForArea(key)

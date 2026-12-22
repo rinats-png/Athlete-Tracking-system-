@@ -43,7 +43,7 @@ export function AssessmentDetailScreen() {
   if (!assessment) {
     return (
       <Panel className="p-6">
-        <p className="text-ink-secondary">{t('assessments.notFound')}</p>
+        <h1 className="section-title">{t('assessments.notFound')}</h1>
         <Button asChild variant="outline" size="sm" className="mt-4">
           <Link to="/diagnostik">{t('assessments.back')}</Link>
         </Button>
@@ -228,11 +228,17 @@ export function AssessmentDetailScreen() {
                     size="md"
                     className="w-full"
                     disabled={results.length === 0}
+                    aria-describedby={results.length === 0 ? 'abschluss-grund' : undefined}
                     onClick={finish}
                   >
                     <Check size={15} strokeWidth={2.5} aria-hidden />
                     {t('assessments.finish')}
                   </Button>
+                  {results.length === 0 && (
+                    <p id="abschluss-grund" className="text-[13px] text-ink-secondary">
+                      {t('assessments.finishNeedsResult')}
+                    </p>
+                  )}
                 </>
               )}
 

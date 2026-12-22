@@ -5,8 +5,10 @@ import { procedureFor } from '@/data/testProcedure'
 import type { Bilingual, TestProcedure } from '@/data/testProcedure'
 import type { TestDefinition } from '@/data/testCatalog'
 import { pick } from '@/i18n/pick'
+import { cn } from '@/lib/utils'
 import type { AppLocale } from '@/i18n/locales'
 import { TestImage } from './TestImage'
+import { heatSensitive, needsEffortConfirmation } from './preparation'
 
 /**
  * Die Durchführungsvorschrift zu einem Test.
@@ -42,17 +44,37 @@ export function ProcedurePanel({ test, bare = false }: { test: TestDefinition; b
 }
 
 /**
- * Abbruchhinweise und Eignungssatz — IMMER offen, nie hinter einem
- * Aufklappen: wer vor einem Test bestätigt, sie gelesen zu haben, muss sie
- * gesehen haben.
+ * Abbruchhinweise, Warnzeichen, Hitze und Eignungssatz — IMMER offen, nie
+ * hinter einem Aufklappen: wer vor einem Test bestätigt, sie gelesen zu haben,
+ * muss sie gesehen haben.
+ *
+ * `part` teilt sie auf der Detailseite: das Dringende (`urgent`) steht vor der
+ * Starttaste, der Rest darunter.
  */
-export function SafetyNotice({ test }: { test: TestDefinition }) {
+export function SafetyNotice({ test, part }: { test: TestDefinition; part?: 'urgent' | 'rest' }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const { procedure, source } = procedureFor(test)
+  const gated = needsEffortConfirmation(test)
+  const hot = heatSensitive(test)
+  const frame = 'rounded-[14px] bg-[var(--k-tone-note)] px-[18px] py-3 text-[13px] leading-relaxed break-words hyphens-auto text-[color:var(--k-tone-note-ink)]'
+  const urgent = (
+    <>
+      {gated && <p className="font-semibold">{t('prep.warningSigns')}</p>}
+      {hot && <p className="mt-1.5">{t('prep.heat')}</p>}
+    </>
+  )
+
+  if (part === 'urgent') {
+    return (
+      <div className={cn(frame, 'px-3 py-2 leading-snug [&_p+p]:mt-1')} data-testid="safety-urgent">
+        {urgent}
+      </div>
+    )
+  }
 
   return (
-    <div className="rounded-[14px] bg-[var(--k-tone-note)] px-[18px] py-3 text-[13px] leading-relaxed break-words hyphens-auto text-[color:var(--k-tone-note-ink)]" data-testid="safety-notice">
+    <div className={frame} data-testid="safety-notice">
       <h2 className="text-[15px] leading-snug font-bold">
         {t('prep.abort')}
         {source === 'generic' && <span className="ml-1.5 text-[12px] font-normal">({t('procedure.genericTag')})</span>}
@@ -62,6 +84,7 @@ export function SafetyNotice({ test }: { test: TestDefinition }) {
           <li key={item.de}>{pick(item, locale)}</li>
         ))}
       </ul>
+      {!part && (gated || hot) && <div className="mt-2">{urgent}</div>}
       <p className="mt-2">{t('prep.suitabilityNote')}</p>
     </div>
   )

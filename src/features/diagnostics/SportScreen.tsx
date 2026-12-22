@@ -64,7 +64,7 @@ export function SportScreen() {
   if (!sport) {
     return (
       <Panel className="p-6">
-        <p className="text-ink-secondary">{t('sport.notFound')}</p>
+        <h1 className="section-title">{t('sport.notFound')}</h1>
         <Button asChild variant="outline" size="sm" className="mt-4">
           <Link to="/diagnostik">{t('diag.eyebrow')}</Link>
         </Button>

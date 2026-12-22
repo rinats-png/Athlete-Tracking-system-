@@ -111,7 +111,8 @@
       "dxa_fat_mass_percent": "Porcentaje de grasa corporal de un escáner DXA. No mezclar DXA y BIA: comparar solo valores del mismo método y equipo; anotar la hidratación y la hora en la nota.",
       "bia_fat_mass_percent": "Porcentaje de grasa corporal de una medición por bioimpedancia. Solo comparable con el mismo equipo, la misma hora del día y una hidratación similar; no mezclar con DXA.",
       "rmr_kcal_day": "La energía que el cuerpo usa en reposo, medida por calorimetría indirecta, en kcal por día. Solo comparable con el mismo dispositivo, tiempo de ayuno y hora del día; no es una medida de rendimiento."
-    }
+    },
+    "ofMax": "{{value}} de {{max}}"
   },
   "procedure": {
     "title": "Cómo realizarlo",
@@ -923,7 +924,9 @@
     "axesWord": "ejes",
     "scopeHint": "Cada test adicional amplía la base: más ejes cubiertos significan una clasificación más fiable y un historial más completo. No cambia la precisión de la medición individual.",
     "alsoIncluded": "También en esta sesión",
-    "alsoIncludedHint": "Añadidos desde una batería o del resto del catálogo."
+    "alsoIncludedHint": "Añadidos desde una batería o del resto del catálogo.",
+    "finishNeedsResult": "Registra al menos un resultado y podrás finalizar.",
+    "nextPast": "Esta fecha ya ha pasado."
   },
   "report": {
     "open": "Informe",
@@ -7382,5 +7385,12 @@
     "total5RmKg": "Suma 5RM",
     "total10RmKg": "Suma 10RM",
     "hrDropBpm": "Caída del pulso"
+  },
+  "entryDraft": {
+    "restored": "Se ha recuperado la entrada que habías empezado.",
+    "discard": "Descartar"
+  },
+  "diag": {
+    "areaNotFound": "Esta área no existe."
   }
 }

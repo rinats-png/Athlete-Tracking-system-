@@ -111,7 +111,8 @@
       "dxa_fat_mass_percent": "Kropsfedtandel fra en DXA-scanning. Bland ikke DXA og BIA: sammenlign kun værdier fra samme metode og apparat; notér hydrering og tidspunkt i noten.",
       "bia_fat_mass_percent": "Kropsfedtandel fra en bioimpedansmåling. Kun sammenlignelig med samme apparat, tidspunkt på dagen og tilsvarende hydrering; bland ikke med DXA.",
       "rmr_kcal_day": "Den energi, kroppen bruger i hvile, målt ved indirekte kalorimetri, i kcal pr. dag. Kun sammenlignelig med samme udstyr, fastetid og tidspunkt på dagen; ikke et præstationsmål."
-    }
+    },
+    "ofMax": "{{value}} ud af {{max}}"
   },
   "procedure": {
     "title": "Sådan udføres den",
@@ -923,7 +924,9 @@
     "axesWord": "akser",
     "scopeHint": "Hver ekstra test udvider grundlaget: flere dækkede akser betyder en mere pålidelig indplacering og en mere komplet historik. Det ændrer ikke præcisionen af den enkelte måling.",
     "alsoIncluded": "Også i denne session",
-    "alsoIncludedHint": "Tilføjet fra et batteri eller resten af kataloget."
+    "alsoIncludedHint": "Tilføjet fra et batteri eller resten af kataloget.",
+    "finishNeedsResult": "Registrer mindst ét resultat, så kan du afslutte.",
+    "nextPast": "Denne dato ligger i fortiden."
   },
   "report": {
     "open": "Rapport",
@@ -7382,5 +7385,12 @@
     "total5RmKg": "5RM i alt",
     "total10RmKg": "10RM i alt",
     "hrDropBpm": "Pulsfald"
+  },
+  "entryDraft": {
+    "restored": "Din påbegyndte indtastning er gendannet.",
+    "discard": "Kassér"
+  },
+  "diag": {
+    "areaNotFound": "Dette område findes ikke."
   }
 }

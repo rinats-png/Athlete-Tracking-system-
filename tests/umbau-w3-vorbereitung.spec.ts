@@ -43,6 +43,11 @@ test.describe('Vorschaltblock', () => {
     for (const item of TEST_CATALOG.filter((t) => procedureFor(t).source === 'specific')) {
       await visit(page, `/tests/${item.slug}/details`)
       await expect(page.getByRole('heading', { level: 1, name: item.name.de, exact: true })).toBeVisible()
+      // Ohne Aufklappen: die Abbruchhinweise stehen offen da.
+      for (const stop of procedureFor(item).procedure.abort) {
+        await expect(page.getByTestId('safety-notice'), item.slug).toContainText(stop.de)
+      }
+      await expect(page.getByTestId('safety-notice')).toBeVisible()
       for (const field of FIELDS) {
         await expect(page.locator(`[data-testid="preparation"] [data-field="${field}"] dd`), `${item.slug}/${field}`).not.toBeEmpty()
       }
@@ -63,6 +68,14 @@ test.describe('Kein Start ohne Bestätigung', () => {
       await openGuest(page)
       await page.goto(`/tests/${slug}`, { waitUntil: 'domcontentloaded' })
       const gate = page.getByTestId('effort-gate')
+      // Vor dem Start sichtbar, ohne etwas aufzuklappen.
+      const notice = page.getByTestId('safety-notice')
+      await expect(notice).toBeVisible()
+      for (const stop of procedureFor(TEST_CATALOG.find((t) => t.slug === slug)!).procedure.abort) {
+        await expect(notice).toContainText(stop.de)
+      }
+      await expect(notice).toContainText('Brich sofort ab')
+      expect(await notice.evaluate((n) => !!n.closest('details'))).toBe(false)
       await expect(gate.getByRole('checkbox')).not.toBeChecked()
       await expect(gate.locator('[aria-live]')).toContainText('Ohne Bestätigung nicht starten')
       const start = page.getByRole('button', { name: 'Start', exact: true })

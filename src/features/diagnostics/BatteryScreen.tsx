@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Circle, CircleCheck, Play } from 'lucide-react'
@@ -32,6 +33,8 @@ export function BatteryScreen() {
   const locale = useLocale()
   const navigate = useNavigate()
   const { data, saveAssessment } = useAppData()
+  // Sofortsperre: zwei Tipps vor dem nächsten Rendern legten zwei Termine an.
+  const startedRef = useRef(false)
   const decoded = decodeURIComponent(slug)
   const battery =
     BATTERY_BY_SLUG.get(decoded) ??
@@ -40,7 +43,7 @@ export function BatteryScreen() {
   if (!battery) {
     return (
       <Panel className="p-6">
-        <p className="text-ink-secondary">{t('battery.notFound')}</p>
+        <h1 className="section-title">{t('battery.notFound')}</h1>
         <Button asChild variant="outline" size="sm" className="mt-4">
           <Link to="/diagnostik">{t('diag.eyebrow')}</Link>
         </Button>
@@ -57,6 +60,8 @@ export function BatteryScreen() {
   const doneCount = rows.filter((r) => r.done).length
 
   const start = () => {
+    if (startedRef.current) return
+    startedRef.current = true
     const id = newId()
     const today = localDay()
     saveAssessment({

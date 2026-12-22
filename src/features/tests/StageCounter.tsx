@@ -29,7 +29,7 @@ export function StageCounter({
   step: number
   min: number
   max: number
-  onChange: (next: number) => void
+  onChange: (next: number | null) => void
   label: string
   /** Vor der Bestätigung eines Ausbelastungstests zählt und läuft nichts. */
   locked?: boolean
@@ -57,7 +57,9 @@ export function StageCounter({
       started.current = Date.now()
       setRunning(true)
     }
-    const next = Math.min(max, Math.max(min, Math.round((current + delta) / step) * step))
+    // Der erste Tipp ist die erste Stufe, nicht die zweite. Ein von Hand
+    // eingetragener halber Wert behält seine Hälfte.
+    const next = value == null && delta > 0 ? min : Math.min(max, Math.max(min, current + delta))
     onChange(Number(next.toFixed(2)))
   }
 
@@ -65,7 +67,7 @@ export function StageCounter({
     setRunning(false)
     setSeconds(0)
     started.current = null
-    onChange(min)
+    onChange(null)
   }
 
   const mm = String(Math.floor(seconds / 60)).padStart(2, '0')

@@ -111,7 +111,8 @@
       "dxa_fat_mass_percent": "Kroppsfettandel från en DXA-skanning. Blanda inte DXA och BIA: jämför bara värden från samma metod och samma apparat; notera vätskestatus och tidpunkt i anteckningen.",
       "bia_fat_mass_percent": "Kroppsfettandel från en bioimpedansmätning. Jämförbar endast med samma apparat, tid på dagen och liknande vätskestatus; blanda inte med DXA.",
       "rmr_kcal_day": "Den energi kroppen förbrukar i vila, mätt med indirekt kalorimetri, i kcal per dag. Jämförbar endast med samma enhet, fastetid och tid på dygnet; inte ett prestationsmått."
-    }
+    },
+    "ofMax": "{{value}} av {{max}}"
   },
   "procedure": {
     "title": "Så genomförs testet",
@@ -923,7 +924,9 @@
     "axesWord": "axlar",
     "scopeHint": "Varje ytterligare test breddar underlaget: fler täckta axlar ger en mer pålitlig klassning och en mer komplett historik. Det ändrar inte precisionen i den enskilda mätningen.",
     "alsoIncluded": "Också i det här tillfället",
-    "alsoIncludedHint": "Tillagt från ett batteri eller resten av katalogen."
+    "alsoIncludedHint": "Tillagt från ett batteri eller resten av katalogen.",
+    "finishNeedsResult": "Registrera minst ett resultat så kan du avsluta.",
+    "nextPast": "Det här datumet har redan passerat."
   },
   "report": {
     "open": "Rapport",
@@ -7382,5 +7385,12 @@
     "total5RmKg": "5RM totalt",
     "total10RmKg": "10RM totalt",
     "hrDropBpm": "Pulsfall"
+  },
+  "entryDraft": {
+    "restored": "Din påbörjade inmatning har återställts.",
+    "discard": "Kasta"
+  },
+  "diag": {
+    "areaNotFound": "Det här området finns inte."
   }
 }

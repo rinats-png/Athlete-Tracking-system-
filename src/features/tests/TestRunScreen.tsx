@@ -26,7 +26,8 @@ import { consentStatus } from '@/domain/consent'
 import { useBilling } from '@/features/billing/BillingProvider'
 import { LimitNotice } from '@/features/billing/CoachPlanPanel'
 import { deriveMetrics } from '@/lib/metrics/derive'
-import { formatNumber } from '@/lib/format'
+import { formatMetric } from '@/features/shared/metricUnit'
+import { readRunDraft, runDraftKey, writeRunDraft } from './runDraft'
 import { ageAt } from '@/domain/age'
 import { ratingContextOf } from '@/domain/referenceSelection'
 import { formulaFor } from '@/domain/formulaRegistry'
@@ -52,6 +53,15 @@ import { localDay } from '@/domain/diary'
  * den Rohwerten entsteht.
  */
 export function TestRunScreen() {
+  const { slug = '' } = useParams()
+  const { activeAthleteId } = useAppData()
+  const [searchParams] = useSearchParams()
+  // Anderer Test, andere Person, anderer Termin: neuer Bildschirm. Sonst
+  // blieben Werte stehen und gingen an den Falschen.
+  return <TestRun key={`${activeAthleteId}|${slug}|${searchParams.get('diagnostik') ?? ''}`} />
+}
+
+function TestRun() {
   const { slug = '' } = useParams()
   const { t } = useTranslation()
   const locale = useLocale()
@@ -86,14 +96,16 @@ export function TestRunScreen() {
   const assessment = namedAssessment ?? (useOpen ? openAssessment : null)
 
   const test = getTest(slug)
-  const [values, setValues] = useState<Record<string, number | null>>({})
-  const [performedOn, setPerformedOn] = useState(() =>
-    assessment ? assessment.performedOn : localDay(),
-  )
-  const [attempts, setAttempts] = useState<Record<string, number>[]>([])
-  const [selection, setSelection] = useState<AttemptSelection>(() => defaultSelectionFor(slug))
-  const [notes, setNotes] = useState('')
-  const [measurementContext, setMeasurementContext] = useState<Partial<ValidatedContext>>({})
+  const draftKey = runDraftKey(activeAthleteId, slug, namedAssessment?.id ?? openAssessment?.id ?? null)
+  const [draft] = useState(() => readRunDraft(draftKey))
+  const [restored, setRestored] = useState(draft != null)
+  const [defaultDay] = useState(() => (assessment ? assessment.performedOn : localDay()))
+  const [values, setValues] = useState<Record<string, number | null>>(draft?.values ?? {})
+  const [performedOn, setPerformedOn] = useState(draft?.performedOn ?? defaultDay)
+  const [attempts, setAttempts] = useState<Record<string, number>[]>(draft?.attempts ?? [])
+  const [selection, setSelection] = useState<AttemptSelection>(() => draft?.selection ?? defaultSelectionFor(slug))
+  const [notes, setNotes] = useState(draft?.notes ?? '')
+  const [measurementContext, setMeasurementContext] = useState<Partial<ValidatedContext>>(draft?.measurementContext ?? {})
   const [saved, setSaved] = useState(false)
   /** Bestätigung vor einem Maximaltest: je Test und Person, nie gespeichert. */
   const [confirmedFor, setConfirmedFor] = useState<string | null>(null)
@@ -102,9 +114,38 @@ export function TestRunScreen() {
   const lastResult = data.results
     .filter((r) => r.testSlug === slug)
     .reduce<StoredResult | null>((a, r) => (a == null || r.performedAt > a.performedAt ? r : a), null)
-  const [protocol, setProtocol] = useState<Partial<ProtocolInfo>>({})
+  const [protocol, setProtocol] = useState<Partial<ProtocolInfo>>(draft?.protocol ?? {})
   /** Index des Versuchs -> Grund, warum er nicht zählt. */
-  const [invalid, setInvalid] = useState<Record<number, string>>({})
+  const [invalid, setInvalid] = useState<Record<number, string>>(draft?.invalid ?? {})
+
+  // Was getippt ist, sichern; ein leeres Formular braucht keinen Entwurf.
+  const touched =
+    Object.values(values).some((v) => v != null) ||
+    attempts.length > 0 ||
+    notes !== '' ||
+    performedOn !== defaultDay ||
+    Object.values(measurementContext).some(Boolean) ||
+    Object.values(protocol).some(Boolean)
+  useEffect(() => {
+    writeRunDraft(
+      draftKey,
+      touched && !saved
+        ? { values, attempts, invalid, selection, notes, performedOn, measurementContext, protocol }
+        : null,
+    )
+  }, [draftKey, touched, saved, values, attempts, invalid, selection, notes, performedOn, measurementContext, protocol])
+
+  const discard = () => {
+    setValues({})
+    setAttempts([])
+    setInvalid({})
+    setSelection(defaultSelectionFor(slug))
+    setNotes('')
+    setPerformedOn(defaultDay)
+    setMeasurementContext({})
+    setProtocol({})
+    setRestored(false)
+  }
 
   const attemptContext = attemptContextFor(slug)
   // Der Zähler erscheint nur, wo wirklich Stufen gezählt werden — nicht bei
@@ -163,7 +204,7 @@ export function TestRunScreen() {
   if (!test) {
     return (
       <Panel className="p-6">
-        <p className="text-ink-secondary">{t('tests.notFound')}</p>
+        <h1 className="section-title">{t('tests.notFound')}</h1>
         <Button asChild variant="outline" size="sm" className="mt-4">
           <Link to="/tests">{t('actions.backToCatalog')}</Link>
         </Button>
@@ -242,6 +283,7 @@ export function TestRunScreen() {
     })
     if (!result) savingRef.current = false
     if (result) {
+      writeRunDraft(draftKey, null)
       setSaved(true)
       // Kurz die Bestätigung zeigen, dann weiter: innerhalb eines Termins
       // zurück zum Termin, sonst direkt in die Auswertung (Konzept §14:
@@ -369,7 +411,9 @@ export function TestRunScreen() {
           {stageField && (
             <StageCounter
               value={values[stageField.key] ?? null}
-              step={stageField.step ?? 1}
+              // Stufe und Shuttle sind getrennte Felder: die Taste zählt ganze
+              // Stufen, halbe bleiben von Hand möglich.
+              step={1}
               min={stageField.min ?? 1}
               max={stageField.max ?? 99}
               label={t(`fields.${stageField.key}`)}
@@ -383,6 +427,14 @@ export function TestRunScreen() {
         <Panel className="scroll-mt-20 lg:col-span-2" id="ergebnis-erfassen">
           <PanelHeader title={t('tests.enterResult')} />
           <div className="space-y-4 px-[18px] pb-[18px] [&_input.readout]:h-14 [&_input.readout]:text-[22px]">
+            {restored && (
+              <div className="flex flex-wrap items-center justify-between gap-x-3 rounded-[14px] bg-[var(--k-tone-note)] px-3 py-1 text-[13px] text-[color:var(--k-tone-note-ink)]">
+                <span role="status" className="py-1.5">{t('entryDraft.restored')}</span>
+                <button type="button" className="min-h-11 font-semibold underline underline-offset-2" onClick={discard}>
+                  {t('entryDraft.discard')}
+                </button>
+              </div>
+            )}
             <label className="block">
               <span className="label-tag">{t('tests.performedOn')}</span>
               <input
@@ -480,7 +532,7 @@ export function TestRunScreen() {
                     .map((key) => (
                       <li key={key} className="flex justify-between gap-3 text-[13px]">
                         <span className="text-ink-secondary">
-                          {t(`metrics.${key}`)}
+                          {t([`metrics.${key}`, `fields.${key}`])}
                           {/* Kennzeichnet Werte, deren Formel diese App
                               festgelegt hat und die noch durch eine belegte
                               zu ersetzen ist (§81). Ohne die Kennzeichnung
@@ -494,7 +546,7 @@ export function TestRunScreen() {
                             </span>
                           ) : null}
                         </span>
-                        <span className="readout">{formatNumber(preview[key], locale, 2)}</span>
+                        <span className="readout text-right">{formatMetric(test, key, preview[key], locale)}</span>
                       </li>
                     ))}
                 </ul>

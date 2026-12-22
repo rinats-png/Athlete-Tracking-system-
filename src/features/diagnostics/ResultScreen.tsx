@@ -26,7 +26,8 @@ import { gapKey, nextStep, paceFigure, reclassification } from '@/domain/meaning
 import { MetricMeaning, ShareLine, TargetPanel } from './TargetAndShare'
 import { assessQuality } from '@/domain/dataQuality'
 import { formulaFor } from '@/domain/formulaRegistry'
-import { formatDate, formatDuration, formatNumber, formatSigned } from '@/lib/format'
+import { formatMetric } from '@/features/shared/metricUnit'
+import { formatDate, formatNumber, formatSigned } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
 import { preparePhoto, type PhotoError } from '@/lib/photo'
 import { EditResultPanel } from './EditResultPanel'
@@ -82,7 +83,7 @@ export function ResultScreen() {
   if (!result || !test || !rating) {
     return (
       <Panel className="p-6">
-        <p className="text-ink-secondary">{t('result.notFound')}</p>
+        <h1 className="section-title">{t('result.notFound')}</h1>
         <Button asChild variant="outline" size="sm" className="mt-4">
           <Link to="/verlauf">{t('nav.history')}</Link>
         </Button>
@@ -128,7 +129,7 @@ export function ResultScreen() {
             )}
             {rating.metricKey && rating.metricKey !== test.primaryMetric && value(rating.metricKey) != null && (
               <p className="mt-2 text-[13px] text-ink-secondary">
-                {t(`metrics.${rating.metricKey}`)}: <span className="readout">{formatNumber(value(rating.metricKey)!, locale, 1)}</span>
+                {t([`metrics.${rating.metricKey}`, `fields.${rating.metricKey}`])}: <span className="readout">{formatMetric(test, rating.metricKey, value(rating.metricKey)!, locale)}</span>
               </p>
             )}
             {quality && quality.status !== 'valid' && (
@@ -143,16 +144,13 @@ export function ResultScreen() {
                   .map((key) => (
                     <div key={key} className="contents">
                       <dt className="text-ink-muted">
-                        {t(`metrics.${key}`)}
+                        {t([`metrics.${key}`, `fields.${key}`])}
                         {formulaFor(key)?.source === 'provisional' && (
                           <span className="ml-1 text-[10px]">{t('tests.provisional')}</span>
                         )}
                       </dt>
                       <dd className="readout text-right">
-                        {/* Ein Tempo liest man als Minuten und Sekunden, nicht als «285,00». */}
-                        {key.startsWith('avg_pace_s_')
-                          ? formatDuration(result.metrics[key])
-                          : formatNumber(result.metrics[key], locale, 2)}
+                        {formatMetric(test, key, result.metrics[key], locale)}
                       </dd>
                     </div>
                   ))}
