@@ -485,8 +485,8 @@ test.describe('Leistungsbewertung', () => {
     result.sex = null as never
     for (let age = 10; age <= 30; age++) {
       for (const sex of ['male', 'female'] as const) {
-        for (const earlier of [0, 1, 3]) {
-          const want = age >= 17 && age <= 22 && sex === 'male' && earlier >= 1
+        for (const earlier of [0, 1, 2, 3]) {
+          const want = age >= 17 && age <= 22 && sex === 'male' && earlier >= 2
           expect(!!fits(age, sex, ['football'], earlier), `${age} ${sex} ${earlier}`).toBe(want)
         }
       }
@@ -1805,7 +1805,7 @@ test.describe('Vergleichsliste der Bewertung', () => {
       const earlier = v.slice(0, -1)
       const base = k >= 4 ? avg(earlier.slice(-4)) : earlier[k - 1]
       const count = k >= 4 ? 4 : 1
-      const published = k >= 4 ? false : k >= (ift ? 1 : 2)
+      const published = k >= 4 ? false : k >= 2
       const limit = k >= 4 ? myLimit(earlier, 4, step) : published ? Math.max(1.96 * (ift ? 0.35 : 2.8) * Math.sqrt(1 + 1 / count), step) : null
       const diff = v[k] - base
       if (limit != null && k >= 4 && nearLimit(diff, limit)) continue
