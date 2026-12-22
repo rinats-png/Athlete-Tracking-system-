@@ -120,7 +120,7 @@ function freshPace(r: StoredResult): number | null {
   return d == null ? null : d / 5
 }
 
-/** Ein Punkt je gültigem Ergebnis der vier Quellen, älteste zuerst. */
+/** Ein Punkt je gültigem Ergebnis der sechs Quellen, älteste zuerst. */
 export function durabilityPoints(results: StoredResult[]): DurabilityPoint[] {
   // Ein Satz mit niedriger Anstrengung (RPE) ist kein Erhalt unter Ermüdung.
   const sound = results.filter((r) => assessQuality(r).status !== 'questionable')

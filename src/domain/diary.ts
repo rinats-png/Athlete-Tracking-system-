@@ -134,32 +134,55 @@ export function loadSum(entries: StoredDiaryEntry[], endDay: string, days = 7): 
 }
 
 /**
+ * Tageslast, soweit bekannt. Ein Eintrag ohne Einheit ist ein Ruhetag (0).
+ * Kein Eintrag oder eine Einheit ohne RPE heisst unbekannt, nicht 0.
+ */
+export function knownDayLoad(entry: StoredDiaryEntry | null | undefined): number | null {
+  return !entry || entry.sessions.some(isRpeMissing) ? null : dayLoad(entry)
+}
+
+/** Mittel der bekannten Tageslasten der letzten `days` Tage, mit der Zahl dieser Tage. */
+export function knownLoad(entries: StoredDiaryEntry[], endDay: string, days: number): { mean: number | null; n: number } {
+  const loads = window(entries, endDay, days)
+    .map((w) => knownDayLoad(w.entry))
+    .filter((v): v is number => v != null)
+  return { mean: loads.length ? loads.reduce((a, b) => a + b, 0) / loads.length : null, n: loads.length }
+}
+
+/** So viele bekannte Tage braucht eine Woche, damit sie für die Woche steht (wie bei der Monotonie). */
+export const WEEK_MIN_KNOWN = 5
+
+/** Wochenlast aus den bekannten Tagen, auf sieben Tage gerechnet; null mit weniger als fünf. */
+export function weekLoad(entries: StoredDiaryEntry[], endDay: string): number | null {
+  const { mean, n } = knownLoad(entries, endDay, 7)
+  return n >= WEEK_MIN_KNOWN ? mean! * 7 : null
+}
+
+/**
  * Belastungsverhältnis: 7-Tage-Mittel zu 28-Tage-Mittel der Tageslast.
  *
  * Bewusst nur als Zahl, ohne «Korridor». Die Literatur zum acute:chronic
  * workload ratio ist umstritten; als Vorhersage von Verletzungen taugt er
  * nicht. Als Beschreibung — «diese Woche war das 1,4-fache deiner letzten
- * vier» — ist er ehrlich und nützlich. Null, solange keine vier Wochen da
- * sind: ein Quotient aus drei Tagen wäre Zahlenzauber. Vier Wochen heisst,
- * jede der vier Wochen hat mindestens einen Eintrag. Ein einzelner Ruhetag
- * ohne Eintrag zählt als null; eine Woche ganz ohne ist nicht beobachtet, und
- * ein Eintrag von früher macht die Lücke danach nicht zur Aufzeichnung.
+ * vier» — ist er ehrlich und nützlich. Gemittelt wird nur über bekannte Tage
+ * (`knownDayLoad`). Ohne Wert bleibt die Zahl, solange das Tagebuch keine vier
+ * Wochen zurückreicht, weniger als 14 der 28 Tage bekannt sind, eine der vier
+ * Wochen ganz unbekannt ist oder von den letzten sieben weniger als fünf
+ * bekannt sind.
  */
 export const CHRONIC_DAYS = 28
 export const ACUTE_DAYS = 7
 export function acuteChronic(entries: StoredDiaryEntry[], endDay: string): number | null {
   for (let week = 0; week < CHRONIC_DAYS / ACUTE_DAYS; week++) {
-    if (!window(entries, shiftDay(endDay, -week * ACUTE_DAYS), ACUTE_DAYS).some((w) => w.entry != null)) return null
+    if (knownLoad(entries, shiftDay(endDay, -week * ACUTE_DAYS), ACUTE_DAYS).n === 0) return null
   }
-  const chronicEntries = window(entries, endDay, CHRONIC_DAYS).filter((w) => w.entry != null)
-  if (chronicEntries.length < CHRONIC_DAYS * 0.5) return null
   // Das Fenster muss ganz abgedeckt sein: Tage vor dem ersten Eintrag sind unbekannt, nicht Ruhe.
   const covered = shiftDay(endDay, -(CHRONIC_DAYS - 1))
   if (!entries.some((e) => e.day <= covered)) return null
-  const chronic = loadSum(entries, endDay, CHRONIC_DAYS) / CHRONIC_DAYS
-  if (chronic <= 0) return null
-  const acute = loadSum(entries, endDay, ACUTE_DAYS) / ACUTE_DAYS
-  return acute / chronic
+  const chronic = knownLoad(entries, endDay, CHRONIC_DAYS)
+  const acute = knownLoad(entries, endDay, ACUTE_DAYS)
+  if (chronic.n < CHRONIC_DAYS * 0.5 || acute.n < WEEK_MIN_KNOWN || !chronic.mean) return null
+  return acute.mean! / chronic.mean
 }
 
 /**

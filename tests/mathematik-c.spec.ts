@@ -284,7 +284,7 @@ test.describe('Belastung', () => {
     expect(empty.strain.value).toBeNull()
     expect(loadSum([], TODAY, 7)).toBe(0)
     const one = loadSummary([entry(TODAY, [session(60, 7)])], TODAY)
-    expect(one.weeks[11]).toEqual({ end: TODAY, load: 420, daysWithEntry: 1 })
+    expect(one.weeks[11]).toEqual({ end: TODAY, load: 420, daysWithEntry: 1, comparable: null })
     expect(one.load7.value).toBeNull()
     expect(loadSum([entry(TODAY, [session(60, 7), session(30, null)])], TODAY, 7)).toBe(420)
   })
@@ -309,7 +309,8 @@ test.describe('Belastung', () => {
     const build = (thisWeek: number, prev: number[]) => {
       const diary: Any[] = []
       ;[thisWeek, ...prev].forEach((total, w) => {
-        for (let i = 0; i < 3; i++) diary.push(loadEntry(add(TODAY, -7 * w - i), i === 0 ? total - 2 : 1))
+        // Alle sieben Tage erfasst: unbekannte Tage zählen nicht als 0.
+        for (let i = 0; i < 7; i++) diary.push(loadEntry(add(TODAY, -7 * w - i), i === 0 ? total - 6 : 1))
       })
       return loadSummary(diary, TODAY)
     }
@@ -337,7 +338,7 @@ test.describe('Belastung', () => {
     test.fail(true, 'Mangel M-C01: typische Woche vor dem 30-%-Vergleich gerundet')
     const diary: Any[] = []
     ;[1301, 1000, 1001].forEach((total, w) => {
-      for (let i = 0; i < 3; i++) diary.push(loadEntry(add(TODAY, -7 * w - i), i === 0 ? total - 2 : 1))
+      for (let i = 0; i < 7; i++) diary.push(loadEntry(add(TODAY, -7 * w - i), i === 0 ? total - 6 : 1))
     })
     // Mittel 1000,5 → 1301 liegt 30,03 % darüber, also «mehr als 30 %»
     expect((1301 / ((1000 + 1001) / 2) - 1) * 100).toBeGreaterThan(30)
@@ -355,7 +356,8 @@ test.describe('Belastung', () => {
       const m = avg(x)
       const mono = m / Math.sqrt(avg(x.map((v) => (v - m) ** 2)))
       near(s.monotony.value, r2(mono), 1e-9, 'monotonie')
-      near(s.strain.value, Math.round(sum(x) * r2(mono)), 0, 'strain')
+      if (x.length === 7) near(s.strain.value, Math.round(sum(x) * r2(mono)), 0, 'strain')
+      else expect(s.strain.value).toBeNull()
     }
     expect(loadSummary([0, 1, 2, 3].map((i) => loadEntry(add(TODAY, -i), 100 + i)), TODAY).monotony.value).toBeNull()
     expect(loadSummary([0, 1, 2, 3, 4].map((i) => loadEntry(add(TODAY, -i), 100)), TODAY).monotony.value).toBeNull()
@@ -2447,13 +2449,13 @@ test.describe('Hinweisregeln', () => {
     expect(hit(ctx({ results: circuit([800, 800, 800, 800, 700, 700]) }), 'combat_round_decay')).toHaveLength(0)
   })
 
-  const weeksLoad = (now: number) => [now, 1000, 1000, 1000, 1000].flatMap((total, w) => [0, 1, 2].map((i) => entry(add(TODAY, -7 * w - i), [session(i === 0 ? total - 2 : 1, 1)])))
+  const weeksLoad = (now: number) => [now, 1000, 1000, 1000, 1000].flatMap((total, w) => [0, 1, 2, 3, 4, 5, 6].map((i) => entry(add(TODAY, -7 * w - i), [session(i === 0 ? total - 6 : 1, 1)])))
 
   test('C-76 Lastsprung und Lastsprung mit Erholungsmarkern', () => {
     expect(hit(ctx({ diary: weeksLoad(1300) }), 'load_spike_review')).toHaveLength(0)
     const got = hit(ctx({ diary: weeksLoad(1301) }), 'load_spike_review')[0]
     expect(got.values).toEqual({ load: 1301, typical: 1000, pct: 30 })
-    near(got.confidence, 3 / 7, 1e-12)
+    near(got.confidence, 1, 1e-12)
     const marked = (fields: Any) => weeksLoad(1600).map((e) => ({ ...e, ...(jdn(TODAY) === jdn(e.day) ? fields : { sleepHours: 8, sleepQuality: 4 }) }))
     expect(hit(ctx({ diary: marked({ sleepHours: 5, sleepQuality: 4 }) }), 'load_plus_recovery')).toHaveLength(0)
     expect(hit(ctx({ diary: marked({ sleepHours: 5, sleepQuality: 1 }) }), 'load_plus_recovery')[0].values).toEqual({ pct: 60, markers: 2 })

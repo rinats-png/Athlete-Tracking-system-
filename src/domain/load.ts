@@ -1,5 +1,5 @@
 import type { StoredDiaryEntry } from '@/lib/store/localStore'
-import { dayLoad, localDay, toDay, isRpeMissing } from '@/domain/diary'
+import { dayLoad, knownDayLoad, localDay, toDay, weekLoad } from '@/domain/diary'
 import { buildMetric, type DerivedMetric } from '@/domain/metricContract'
 
 /**
@@ -34,6 +34,8 @@ export interface WeekLoad {
   load: number
   /** An wie vielen Tagen der Woche es einen Eintrag gab. */
   daysWithEntry: number
+  /** Aus den bekannten Tagen auf sieben gerechnet, für Vergleiche; null mit weniger als fünf. */
+  comparable: number | null
 }
 
 export interface LoadSummary {
@@ -82,12 +84,14 @@ export function loadSummary(diary: StoredDiaryEntry[], today: string = localDay(
   for (let i = 11; i >= 0; i--) {
     const end = shift(today, -7 * i)
     const w = sumWindow(byDay, end, 7)
-    weeks.push({ end, ...w })
+    weeks.push({ end, ...w, comparable: weekLoad(diary, end) })
   }
 
   const thisWeek = weeks[11]
   const prevWeek = weeks[10]
-  const changeValue = prevWeek.load > 0 && prevWeek.daysWithEntry >= 3 ? ((thisWeek.load - prevWeek.load) / prevWeek.load) * 100 : null
+  // Summen, wie sie angezeigt werden; mit einer Einheit ohne RPE ist eine Woche zu klein gerechnet.
+  const unrated = diary.some((e) => e.day > shift(today, -14) && e.day <= today && knownDayLoad(e) == null)
+  const changeValue = !unrated && prevWeek.load > 0 && prevWeek.daysWithEntry >= 3 ? ((thisWeek.load - prevWeek.load) / prevWeek.load) * 100 : null
   const weeklyChangePct = buildMetric(
     { key: 'load_weekly_change_pct', algorithm: LOAD_ALGORITHM, algorithmVersion: LOAD_VERSION, unit: '%', minSample: 3, targetSample: 6 },
     {
@@ -98,17 +102,16 @@ export function loadSummary(diary: StoredDiaryEntry[], today: string = localDay(
     },
   )
 
-  const previousFour = weeks.slice(7, 11).filter((w) => w.daysWithEntry >= 3)
-  const typicalWeek = previousFour.length >= 2 ? previousFour.reduce((s, w) => s + w.load, 0) / previousFour.length : null
+  const previousFour = weeks.slice(7, 11).flatMap((w) => (w.comparable == null ? [] : [w.comparable]))
+  const typicalWeek = previousFour.length >= 2 ? previousFour.reduce((a, b) => a + b, 0) / previousFour.length : null
 
   // Monotonie nach Foster: Tageslasten der laufenden Woche, Ruhetage mit 0 —
   // aber nur Tage, an denen es einen Eintrag gibt. Ein Tag ohne Eintrag ist
   // «nicht erfasst», nicht «Ruhetag» (§89).
   const dayLoads: number[] = []
   for (let i = 0; i < 7; i++) {
-    const e = byDay.get(shift(today, -i))
-    // Eine Einheit ohne RPE macht die Tageslast unbekannt, nicht null.
-    if (e && !e.sessions.some(isRpeMissing)) dayLoads.push(dayLoad(e))
+    const known = knownDayLoad(byDay.get(shift(today, -i)))
+    if (known != null) dayLoads.push(known)
   }
   let monotonyValue: number | null = null
   if (dayLoads.length >= 5) {
@@ -124,7 +127,8 @@ export function loadSummary(diary: StoredDiaryEntry[], today: string = localDay(
   const strain = buildMetric(
     { ...monoSpec, key: 'load_strain', unit: 'AU' },
     {
-      value: monotonyValue == null ? null : Math.round(thisWeek.load * monotonyValue),
+      // Strain nimmt die Wochenlast: nur, wenn jeder Tag der Woche bekannt ist.
+      value: monotonyValue == null || dayLoads.length < 7 ? null : Math.round(thisWeek.load * monotonyValue),
       sampleSize: dayLoads.length,
       period: period(7),
       warnings: ['self_report'],
@@ -153,7 +157,7 @@ export const LOAD_SPIKE_PCT = 30
 
 export function loadSpike(summary: LoadSummary): { spike: boolean; pct: number | null } {
   const week = summary.weeks[summary.weeks.length - 1]
-  if (summary.typicalWeek == null || summary.typicalWeek <= 0 || week.daysWithEntry < 3) return { spike: false, pct: null }
-  const pct = ((week.load - summary.typicalWeek) / summary.typicalWeek) * 100
+  if (summary.typicalWeek == null || summary.typicalWeek <= 0 || week.comparable == null) return { spike: false, pct: null }
+  const pct = ((week.comparable - summary.typicalWeek) / summary.typicalWeek) * 100
   return { spike: pct > LOAD_SPIKE_PCT, pct: Math.round(pct) }
 }

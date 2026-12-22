@@ -99,10 +99,13 @@ export function SportModuleScreen() {
               {t('sportModule.reserve', { meters: formatNumber(cs.reserve, locale, 0) })}
             </p>
             <p className="mt-2 text-[12px] text-ink-muted">
-              {t('sportModule.fromTwoRuns', {
-                first: t(`tests.${cs.from[0].testSlug}.name`, { defaultValue: cs.from[0].testSlug }),
-                second: t(`tests.${cs.from[1].testSlug}.name`, { defaultValue: cs.from[1].testSlug }),
-              })}
+              {cs.from.length === 2
+                ? t('sportModule.fromTwoRuns', {
+                    first: t(`tests.${cs.from[0].testSlug}.name`, { defaultValue: cs.from[0].testSlug }),
+                    second: t(`tests.${cs.from[1].testSlug}.name`, { defaultValue: cs.from[1].testSlug }),
+                  })
+                : t('sportModule.fromRuns', { n: cs.from.length })}
+              {cs.outside > 0 && <> {t('sportModule.runsOutside', { n: cs.outside })}</>}
             </p>
             {domains && (
               <p className="mt-2 text-ink-secondary" data-testid="cs-domains">

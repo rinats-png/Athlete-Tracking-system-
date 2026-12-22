@@ -1,5 +1,5 @@
 import type { StoredDiaryEntry, StoredObservation } from '@/lib/store/localStore'
-import { dayLoad, localDay, toDay } from '@/domain/diary'
+import { localDay, toDay, weekLoad } from '@/domain/diary'
 import { buildMetric, type DerivedMetric } from '@/domain/metricContract'
 
 /**
@@ -157,19 +157,7 @@ function observationSeries(observations: StoredObservation[], key: string): Poin
  */
 function loadComponent(diary: StoredDiaryEntry[], today: string): { current: number | null; baseline: number[] } {
   if (diary.length === 0) return { current: null, baseline: [] }
-  const byDay = new Map(diary.map((e) => [e.day, e]))
-  const weekSum = (end: string) => {
-    let sum = 0
-    let days = 0
-    for (let i = 0; i < 7; i++) {
-      const e = byDay.get(shift(end, -i))
-      if (e) {
-        days++
-        sum += dayLoad(e)
-      }
-    }
-    return days === 0 ? null : sum
-  }
+  const weekSum = (end: string) => weekLoad(diary, end)
   const current = weekSum(today)
   const baseline: number[] = []
   // Nicht überlappende Wochen: 7–13, 14–20 … Tage zurück. Für die Bandbreite

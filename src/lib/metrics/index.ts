@@ -86,7 +86,8 @@ export function sjftIndex(
 }
 
 /**
- * Ermüdungsindex in Prozent: (bester − schlechtester) / bester × 100.
+ * Ermüdungsindex in Prozent: (erster Wert − Vergleichswert) / erster Wert × 100. Welche
+ * zwei Werte verglichen werden, legt der Test fest (beim Zirkel erster und letzter Satz).
  *
  * Die Rechnung ist in der Sprintliteratur üblich. Was als auffälliger Abfall
  * gilt, ist damit noch nicht gesagt — siehe Formelregister, Eintrag

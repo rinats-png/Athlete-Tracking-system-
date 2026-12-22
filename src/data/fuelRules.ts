@@ -152,7 +152,7 @@ const ev = (strength: EvidenceStrength, sourceIds: string[], type: EvidenceType 
   specificity,
   verification: 'not_reverified',
   sourceIds,
-  ruleVersion: '1.0.0',
+  ruleVersion: '1.0.1',
   reviewed: REVIEWED,
 })
 

@@ -1,4 +1,5 @@
-import { CS_MAX_SECONDS, CS_MIN_SECONDS } from '@/domain/fieldPhysiology'
+import { assessQuality } from '@/domain/dataQuality'
+import { criticalSpeedFromRuns, CS_MAX_SECONDS, CS_MIN_SECONDS } from '@/domain/fieldPhysiology'
 import { outdatedMetric } from '@/domain/metricContract'
 import { RUN_DISTANCES, moduleFor, type ModuleMetric, type SportModule } from '@/data/sportModules'
 import type { SportCategoryId } from '@/data/sportProfiles'
@@ -89,18 +90,20 @@ export interface CriticalSpeed {
   speed: number
   /** Die anaerobe Distanzreserve D′ in Metern. */
   reserve: number
-  /** Die beiden Läufe, aus denen sie entstand. */
+  /** Läufe, die wegen der Dauer (unter 2 oder über 15 min) nicht zählen. */
+  outside: number
+  /** Die Läufe, aus denen sie entstand, jüngster zuerst. */
   from: { testSlug: string; meters: number; seconds: number; performedAt: string }[]
 }
 
 /**
- * Kritische Geschwindigkeit aus zwei maximalen Läufen.
+ * Kritische Geschwindigkeit aus maximalen Läufen.
  *
  * DIE EINZIGE KENNZAHL IN DIESER APP, DIE ZWEI TESTS BRAUCHT — und deshalb
  * die einzige, die nicht in einer Testdefinition stehen kann.
  *
  * Das Modell ist linear: Über zwei maximale Läufe verschiedener Dauer gilt
- * `d = CS · t + D′`. Die Steigung ist die Geschwindigkeit, die sich lange
+ * `d = CS · t + D′` (`criticalSpeedFromRuns`). Die Steigung ist die Geschwindigkeit, die sich lange
  * halten lässt; der Achsenabschnitt die Distanzreserve darüber hinaus.
  *
  * DREI BEDINGUNGEN, sonst gibt es keine Zahl:
@@ -119,35 +122,28 @@ const MAX_DAYS_APART = 90
 
 export function criticalSpeed(results: StoredResult[]): CriticalSpeed | null {
   const runs: { testSlug: string; meters: number; seconds: number; performedAt: string }[] = []
-  for (const result of results) {
+  let outside = 0
+  // Ein nicht maximaler oder abgebrochener Lauf trägt das Modell nicht.
+  for (const result of results.filter((r) => assessQuality(r).status !== 'questionable' && !r.protocol?.abortReason)) {
     const spec = RUN_DISTANCES[result.testSlug]
     if (!spec) continue
     const meters = spec.meters ?? result.values.distanceM
     const seconds = spec.secondsFixed ?? result.values.durationSeconds
     if (typeof meters !== 'number' || typeof seconds !== 'number' || meters <= 0) continue
     // Das Modell gilt für maximale Belastungen von 2 bis 15 Minuten (Poole 2016).
-    if (seconds < CS_MIN_SECONDS || seconds > CS_MAX_SECONDS) continue
+    if (seconds < CS_MIN_SECONDS || seconds > CS_MAX_SECONDS) {
+      outside++
+      continue
+    }
     runs.push({ testSlug: result.testSlug, meters, seconds, performedAt: result.performedAt })
   }
-  if (runs.length < 2) return null
-
   runs.sort((a, b) => b.performedAt.localeCompare(a.performedAt))
   const recent = runs[0]
-  // Der jüngste Lauf und der jüngste ANDERSLANGE Lauf innerhalb des Fensters.
-  const partner = runs
-    .slice(1)
-    .find(
-      (r) =>
-        Math.abs(r.seconds - recent.seconds) > 60 &&
-        Math.abs(new Date(recent.performedAt).getTime() - new Date(r.performedAt).getTime()) <= MAX_DAYS_APART * 86_400_000,
-    )
-  if (!partner) return null
-
-  const longer = recent.seconds > partner.seconds ? recent : partner
-  const shorter = longer === recent ? partner : recent
-  const speed = (longer.meters - shorter.meters) / (longer.seconds - shorter.seconds)
-  const reserve = shorter.meters - speed * shorter.seconds
-  if (!Number.isFinite(speed) || speed <= 0 || reserve <= 0) return null
-
-  return { speed, reserve, from: [recent, partner] }
+  if (!recent) return null
+  // Alle Läufe im Zeitfenster um den jüngsten; die Rechnung ist dieselbe wie im Test.
+  const used = runs.filter((r) => Date.parse(recent.performedAt) - Date.parse(r.performedAt) <= MAX_DAYS_APART * 86_400_000)
+  // Zwei fast gleich lange Läufe bestimmen die Steigung nicht.
+  if (!used.some((r) => Math.abs(r.seconds - recent.seconds) > 60)) return null
+  const fit = criticalSpeedFromRuns(used)
+  return fit ? { speed: fit.speed, reserve: fit.reserve, from: used, outside } : null
 }
