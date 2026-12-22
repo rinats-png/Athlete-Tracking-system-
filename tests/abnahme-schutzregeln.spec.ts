@@ -94,6 +94,8 @@ test('S13: wiederholte Sprints nur von 14 bis 35, Aufsicht bei Maximalkraft bis 
   expect([13, 14, 35, 36, null].map(hat)).toEqual([false, true, true, false, true])
   expect(needsSupervisionNote('max_strength_80', '2008-12-23', '2026-12-22')).toBe(true)
   expect(needsSupervisionNote('max_strength_80', '2008-12-22', '2026-12-22')).toBe(false)
+  // Ohne Geburtsdatum bleibt der Hinweis stehen: unbekannt ist nicht erwachsen.
+  expect(needsSupervisionNote('max_strength_80', null, '2026-12-22')).toBe(true)
   expect(needsSupervisionNote('max_strength_80', '2000-02-30', '2026-12-22')).toBe(true)
 })
 
