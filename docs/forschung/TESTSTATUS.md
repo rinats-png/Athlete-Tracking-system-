@@ -9,8 +9,8 @@ Erzeugt mit `npm run status:referenzen -- --stand`. Nicht von Hand ändern: «ta
 | Quelle gefunden, aber nicht ausreichend geprüft | 17 |
 | Quelle vorhanden, Protokoll abweichend | 18 |
 | Nutzungsstatus ungeklärt | 13 |
-| keine Quelle gefunden | 98 |
-| **Summe** | **161** |
+| keine Quelle gefunden | 99 |
+| **Summe** | **162** |
 
 Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach einer passend durchgeführten Messung einen Vergleich zeigt. Es heisst nicht, dass jede Person einen bekommt. Bei 5 dieser Tests gibt es eine Stufe, bei 4 nur eine Orientierung oder ein Gruppenmittel.
 
@@ -175,5 +175,6 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach ei
 | `burpee_test_3min` | keine Quelle gefunden | 10.3390/ijerph19105928 | Gefundene freie Quelle nennt nur Reliabilität oder Gültigkeit, keine Vergleichswerte | – |
 | `sprawl_test_60s` | keine Quelle gefunden | – | Eigenes Verfahren der App | – |
 | `casualty_drag_20m` | keine Quelle gefunden | – | Organisationsabläufe weichen ab | – |
+| `agility_505` | keine Quelle gefunden | – | Neu im Katalog; Ablauf nach 10.3390/sports7010029, keine Vergleichswerte übernommen, bewusst ohne Norm | – |
 | `reaction_simple_tap` | keine Quelle gefunden | – | Gerätegebunden | – |
 | `reaction_choice_tap` | keine Quelle gefunden | – | Gerätegebunden | – |

@@ -7412,5 +7412,16 @@
       "observedRule": "KYDON-regel, ikke vitenskapelig vurdert: Grovt anslag med 7700 kcal per kg vektendring. Vann, lite kroppsfett eller manglende måltider kan forskyve det mye.",
       "palRule": "KYDON-regel, ikke vitenskapelig vurdert: De fem nivåene er en grov inndeling. Med mye trening kan behovet ditt være klart høyere."
     }
+  },
+  "sides": {
+    "title": "Venstre og høyre",
+    "left": "Vending på venstre bein",
+    "right": "Vending på høyre bein",
+    "left_slower": "På venstre er du {{difference}} tregere. Det er mer enn din vanlige variasjon (påvist fra {{limit}}).",
+    "right_slower": "På høyre er du {{difference}} tregere. Det er mer enn din vanlige variasjon (påvist fra {{limit}}).",
+    "within_noise": "Forskjell {{difference}}, innenfor din vanlige variasjon (påvist fra {{limit}}). Det er ikke påvist at den ene siden er tregere.",
+    "open_one": "Forskjell {{difference}}. Om det er mer enn dagsformen, er åpent. Etter {{count}} måling til på en annen dag kan det anslås.",
+    "open_other": "Forskjell {{difference}}. Om det er mer enn dagsformen, er åpent. Etter {{count}} målinger til på ulike dager kan det anslås.",
+    "note": "Det sammenlignes bare med dine egne målinger. Testen sier ikke hvor en forskjell kommer fra."
   }
 }

@@ -7412,5 +7412,16 @@
       "observedRule": "KYDON rule, not scientifically reviewed: A rough estimate using 7,700 kcal per kg of weight change. Water, low body fat or missing meals can shift it considerably.",
       "palRule": "KYDON rule, not scientifically reviewed: The five levels are a rough grouping. With a lot of training your needs can be considerably higher."
     }
+  },
+  "sides": {
+    "title": "Left and right",
+    "left": "Turn on the left leg",
+    "right": "Turn on the right leg",
+    "left_slower": "You are {{difference}} slower on the left. That is more than your usual variation (established from {{limit}}).",
+    "right_slower": "You are {{difference}} slower on the right. That is more than your usual variation (established from {{limit}}).",
+    "within_noise": "Difference {{difference}}, within your usual variation (established from {{limit}}). It is not established that one side is slower.",
+    "open_one": "Difference {{difference}}. Whether that is more than day-to-day form is open. After {{count}} more measurement on another day it can be estimated.",
+    "open_other": "Difference {{difference}}. Whether that is more than day-to-day form is open. After {{count}} more measurements on different days it can be estimated.",
+    "note": "Compared only with your own measurements. The test does not say where a difference comes from."
   }
 }

@@ -692,6 +692,24 @@ export const TEST_PROCEDURES: Record<string, TestProcedure> = {
       ],
     },
   ),
+  agility_505: agilityCourse(
+    bi(
+      'Drei Marken in einer Linie setzen: Start bei 0 m, Zeitmarke bei 10 m, Wendelinie bei 15 m. Die Zeitnahme steht an der 10-m-Marke.',
+      'Set three marks in one line: start at 0 m, timing mark at 10 m, turning line at 15 m. Timing takes place at the 10 m mark.',
+    ),
+    {
+      attempts: bi(
+        'Zwei Versuche je Drehbein mit mindestens 90 Sekunden Pause. Gewertet wird je Seite der schnellste gültige, das Ergebnis ist die langsamere Seite.',
+        'Two attempts per turning leg with at least 90 seconds rest. The fastest valid one per side counts; the result is the slower side.',
+      ),
+      valid: [
+        bi(
+          'Der drehende Fuss steht auf oder hinter der Wendelinie, und gedreht wird auf dem vorgesehenen Bein. Sonst ist der Versuch ungültig.',
+          'The turning foot is on or behind the turning line, and the turn is made on the intended leg. Otherwise the attempt is invalid.',
+        ),
+      ],
+    },
+  ),
   t_test_agility: agilityCourse(
     bi(
       'T-Form auslegen: 9,14 m vom Start zur Mitte, von dort 4,57 m nach jeder Seite.',

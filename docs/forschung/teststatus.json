@@ -158,6 +158,7 @@
   {"test": "sprawl_test_60s", "status": "keine_quelle", "quelle": null, "grund": "Eigenes Verfahren der App", "stand": "2026-12-22"},
   {"test": "casualty_drag_20m", "status": "keine_quelle", "quelle": null, "grund": "Organisationsabläufe weichen ab", "stand": "2026-12-22"},
   {"test": "shuttle_4x10m", "status": "variante_moeglich", "quelle": "10.3389/fpsyg.2021.627834", "grund": "Variante mit Schwammwechsel; die App läuft ohne", "stand": "2026-12-22"},
+  {"test": "agility_505", "status": "keine_quelle", "quelle": null, "grund": "Neu im Katalog; Ablauf nach 10.3390/sports7010029, keine Vergleichswerte übernommen, bewusst ohne Norm", "stand": "2026-12-22"},
   {"test": "reaction_simple_tap", "status": "keine_quelle", "quelle": null, "grund": "Gerätegebunden", "stand": "2026-12-22"},
   {"test": "reaction_choice_tap", "status": "keine_quelle", "quelle": null, "grund": "Gerätegebunden", "stand": "2026-12-22"}
 ]

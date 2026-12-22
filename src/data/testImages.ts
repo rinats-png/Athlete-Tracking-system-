@@ -163,6 +163,8 @@ export const TEST_IMAGE_NUMBER: Record<string, number> = {
   sprawl_test_60s: 9,
   casualty_drag_20m: 117,
   shuttle_4x10m: 41,
+  // Wende um 180° zwischen zwei Marken im Abstand von 5 m.
+  agility_505: 41,
 }
 
 /**

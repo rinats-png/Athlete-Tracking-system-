@@ -984,6 +984,12 @@ export const TEST_CLASSIFICATION: Record<string, TestClassification> = {
     dimensionMetrics: { agility: 'durationSeconds' },
     direction: 'lower_is_better',
   },
+  agility_505: {
+    category: 'agility',
+    dimension: 'agility',
+    dimensionMetrics: { agility: 'durationSeconds' },
+    direction: 'lower_is_better',
+  },
   /*
    * Reaktionszeit am Bildschirm: BEWUSST OHNE ACHSE (`NO_AXIS_TESTS`). Die
    * Millisekunden hängen am Gerät; auf einer Achse gingen sie in Perzentil,

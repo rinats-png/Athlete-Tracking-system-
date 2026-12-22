@@ -91,6 +91,7 @@ add('burpee_test_3min', ['general_fitness', 'mma', 'kickboxing'], ['boxing', 'mu
 add('sprawl_test_60s', ['mma', 'wrestling'], ['bjj', 'judo', 'ju_jutsu', 'boxing', 'kickboxing', 'muay_thai', 'police', 'special_forces'])
 add('casualty_drag_20m', ['firefighter', 'ems'], ['police', 'military', 'special_forces'])
 add('shuttle_4x10m', ['firefighter', 'ems', 'police'], ['military', 'special_forces', 'general_fitness', 'basketball', 'handball', 'football', 'volleyball', 'boxing', 'ju_jutsu'])
+add('agility_505', [], ['football', 'basketball', 'handball', 'rugby', 'volleyball', 'cricket'])
 // Tabelle Nr. 91 (Zusatz) — im Katalog der Feldtest, weil die Tabelle «Smartphone-Video
 // oder Kraftmessplatte» nennt; die Messsystem-Variante steht bei Karate
 // (Katalog-Vorschlag A1, freigegeben 27.10.2026).
