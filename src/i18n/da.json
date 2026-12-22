@@ -555,7 +555,7 @@
     "noScore": "Ingen brugbar værdi",
     "noBodyWeight": "Ingen kropsvægt registreret — relativ styrke kan ikke beregnes",
     "noBenchmarkContext": "Køn eller alder mangler — ingen percentilsammenligning mulig",
-    "submaximal": "RPE under 8: ikke ført til maksimum",
+    "submaximal": "KYDON-regel, ikke videnskabeligt efterprøvet: Ved RPE under 8 blev testen måske ikke ført til maksimum.",
     "estimatedFromManyReps": "1RM estimeret fra mange gentagelser — større spredning"
   },
   "charts": {
@@ -1400,7 +1400,7 @@
     },
     "thresholds": {
       "title": "Tærskler",
-      "why": "Startværdierne stammer fra coachingsystemet v4. De er parametre, ikke sandheder — indstil dem, så de giver mening for denne person.",
+      "why": "KYDON-regel, ikke videnskabeligt efterprøvet: Alle startværdier er valgt, ikke dokumenteret; indstil dem, så de passer til denne person. Intet signal betyder ikke, at alt er i orden.",
       "sleepDropPct": "Søvn under basis fra",
       "energyDropPct": "Energi under basis fra",
       "stressRisePct": "Stress over basis fra",

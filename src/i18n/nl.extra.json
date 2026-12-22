@@ -132,7 +132,8 @@
     "scoring": "Beoordeling en evaluatie",
     "scoringNote": "De app plaatst een resultaat alleen in context waar een onderbouwde referentie is opgeslagen.",
     "figure": "Schets",
-    "imageAlt": "Illustratie bij de test: {{name}}"
+    "imageAlt": "Illustratie bij de test: {{name}}",
+    "houseRule": "KYDON-regel, niet wetenschappelijk getoetst: Warming-up, opwarmsets, pauzes en herhalingsintervallen legt KYDON vast waar hier geen bron staat."
   },
   "compare": {
     "title": "Atletenvergelijking",
@@ -1807,7 +1808,7 @@
       },
       "measurement_quality_low": {
         "title": "Metingen met voorbehoud",
-        "body": "{{count}} van {{total}} recente metingen zijn niet volledig geldig, bijvoorbeeld omdat een maximaaltest niet tot uitputting ging. De waarden blijven staan, ze wegen alleen minder zwaar."
+        "body": "{{count}} van {{total}} recente metingen zijn niet volledig geldig, bijvoorbeeld omdat een maximaaltest misschien niet tot uitputting ging. De waarden blijven staan, ze wegen alleen minder zwaar."
       },
       "benchmark_gap": {
         "title": "{{subject}} ligt onder je andere assen",
@@ -1843,7 +1844,7 @@
       },
       "data_incomplete": {
         "title": "Dagboek onvolledig",
-        "body": "{{pct}} % van de laatste 14 dagen is vastgelegd. Onder de helft zijn verlopen nauwelijks te lezen."
+        "body": "KYDON-regel, niet wetenschappelijk getoetst: Onder de helft wijst KYDON op gaten in het dagboek. {{pct}} % van de laatste 14 dagen is vastgelegd."
       },
       "decision_review_due": {
         "title": "Besluit evalueren",
@@ -1949,7 +1950,9 @@
     "noAnswers": "Nog geen vraag beantwoord.",
     "save": "Toepassen",
     "skip": "Overslaan",
-    "disclaimer": "Alle invoer bestaat uit zelfbeoordelingen op één dag, geen metingen. Gereedheid is het ongewogen gemiddelde van de beantwoorde vragen — een weging was niet te verantwoorden. KYDON leidt hieruit geen trainingsvrijgave en geen gezondheidsoordeel af."
+    "disclaimer": "Alle invoer bestaat uit zelfbeoordelingen op één dag, geen metingen. Gereedheid is het ongewogen gemiddelde van de beantwoorde vragen — een weging was niet te verantwoorden. KYDON leidt hieruit geen trainingsvrijgave en geen gezondheidsoordeel af.",
+    "sleepRule": "KYDON-regel, niet wetenschappelijk getoetst: Voor deze ene nacht geldt minder dan 6 uur als «ongunstig», vanaf 7 uur als «gunstig».",
+    "sleepRuleMinor": "KYDON-regel, niet wetenschappelijk getoetst: Voor deze ene nacht geldt minder dan 8 uur (tot en met 12 jaar minder dan 9 uur) als «ongunstig». De Amerikaanse dienst CDC gebruikt deze uurgrenzen voor de gebruikelijke slaap."
   },
   "load": {
     "eyebrow": "Belasting",
@@ -7043,7 +7046,7 @@
       "measure_missing_axis": "{{dimension}} is niet gemeten. Zolang deze as ontbreekt, is het profiel een fragment.",
       "retest_stale": "De laatste meting is {{days}} dagen oud. Ze beschrijft niet noodzakelijk meer waar je vandaag staat.",
       "deepen_axis": "{{dimension}} berust op één meting. Een tweede waarde laat zien of de eerste de regel was of de uitschieter.",
-      "improve_data_quality": "{{count}} van {{total}} metingen zijn alleen met voorbehoud te lezen — meestal ontbreekt het lichaamsgewicht of is de test niet tot het maximum uitgevoerd.",
+      "improve_data_quality": "{{count}} van {{total}} metingen zijn alleen met voorbehoud te lezen — meestal ontbreekt het lichaamsgewicht of is de test misschien niet tot het maximum uitgevoerd.",
       "address_limiter": "{{dimension}} ligt {{gap}} punten onder je andere assen, op basis van {{measurements}} metingen. KYDON meet en plaatst in context; wat je daaruit voor je training concludeert, is aan jou of je trainer."
     }
   },
@@ -7158,7 +7161,7 @@
     "significant_improvement": "Verbetering boven je gebruikelijke variatie: {{change}}",
     "significant_regression": "Achteruitgang boven je gebruikelijke variatie: {{change}}",
     "insufficient_data": "Eerste meting van deze test",
-    "submaximal_effort": "Niet tot het maximum uitgevoerd (RPE {{rpe}})",
+    "submaximal_effort": "KYDON-regel, niet wetenschappelijk getoetst: RPE {{rpe}} is lager dan 8, misschien niet tot het maximum uitgevoerd.",
     "missing_context": "Details onvolledig",
     "outlier": "Ongewone waarde — controleer de meting",
     "efficiency_gain": "{{change}} meer output bij {{rpeDelta}} punten lagere ervaren inspanning",
@@ -7381,5 +7384,8 @@
       "observedRule": "KYDON-regel, niet wetenschappelijk getoetst: Grove schatting met 7700 kcal per kg gewichtsverandering. Water, weinig lichaamsvet of ontbrekende maaltijden kunnen die sterk verschuiven.",
       "palRule": "KYDON-regel, niet wetenschappelijk getoetst: De vijf niveaus zijn een grove indeling. Bij veel training kan je behoefte duidelijk hoger zijn."
     }
+  },
+  "competition": {
+    "houseRule": "KYDON-regel, niet wetenschappelijk getoetst: De testmomenten 12, 6 en 2 weken voor de wedstrijd zijn een voorstel."
   }
 }

@@ -132,7 +132,8 @@
     "scoring": "Bewertung und Auswertung",
     "scoringNote": "Eine Einordnung gibt die App nur, wo eine belegte Referenz hinterlegt ist.",
     "figure": "Skizze",
-    "imageAlt": "Illustration zum Test: {{name}}"
+    "imageAlt": "Illustration zum Test: {{name}}",
+    "houseRule": "KYDON-Regel, nicht wissenschaftlich geprüft: Aufwärmen, Aufwärmsätze, Pausen und Wiederholungsabstände legt KYDON fest, soweit hier keine Quelle steht."
   },
   "compare": {
     "title": "Athletenvergleich",
@@ -1807,7 +1808,7 @@
       },
       "measurement_quality_low": {
         "title": "Messungen mit Vorbehalt",
-        "body": "{{count}} von {{total}} jüngeren Messungen sind nicht voll gültig, etwa weil ein Maximaltest nicht ausbelastet war. Die Werte bleiben, sie wiegen nur weniger."
+        "body": "{{count}} von {{total}} jüngeren Messungen sind nicht voll gültig, etwa weil ein Maximaltest vielleicht nicht ausbelastet war. Die Werte bleiben, sie wiegen nur weniger."
       },
       "benchmark_gap": {
         "title": "{{subject}} liegt unter deinen übrigen Achsen",
@@ -1843,7 +1844,7 @@
       },
       "data_incomplete": {
         "title": "Tagebuch lückenhaft",
-        "body": "{{pct}} % der letzten 14 Tage sind erfasst. Unter der Hälfte lassen sich Verläufe kaum lesen."
+        "body": "KYDON-Regel, nicht wissenschaftlich geprüft: Unter der Hälfte weist KYDON auf Lücken im Tagebuch hin. Erfasst sind {{pct}} % der letzten 14 Tage."
       },
       "decision_review_due": {
         "title": "Entscheidung überprüfen",
@@ -1949,7 +1950,9 @@
     "noAnswers": "Noch keine Frage beantwortet.",
     "save": "Übernehmen",
     "skip": "Überspringen",
-    "disclaimer": "Alle Angaben sind Selbsteinschätzungen an einem Tag, keine Messwerte. Die Bereitschaft ist das ungewichtete Mittel der beantworteten Fragen — eine Gewichtung liesse sich nicht begründen. KYDON leitet daraus keine Trainingsfreigabe und keine gesundheitliche Bewertung ab."
+    "disclaimer": "Alle Angaben sind Selbsteinschätzungen an einem Tag, keine Messwerte. Die Bereitschaft ist das ungewichtete Mittel der beantworteten Fragen — eine Gewichtung liesse sich nicht begründen. KYDON leitet daraus keine Trainingsfreigabe und keine gesundheitliche Bewertung ab.",
+    "sleepRule": "KYDON-Regel, nicht wissenschaftlich geprüft: Für diese eine Nacht gilt unter 6 h als «ungünstig», ab 7 h als «günstig».",
+    "sleepRuleMinor": "KYDON-Regel, nicht wissenschaftlich geprüft: Für diese eine Nacht gilt unter 8 h (bis 12 Jahre unter 9 h) als «ungünstig». Die Stundengrenzen nutzt die US-Behörde CDC für den üblichen Schlaf."
   },
   "load": {
     "eyebrow": "Belastung",
@@ -7043,7 +7046,7 @@
       "measure_missing_axis": "{{dimension}} ist noch nicht gemessen. Solange diese Achse fehlt, ist das Profil ein Ausschnitt.",
       "retest_stale": "Die letzte Messung liegt {{days}} Tage zurück. Sie beschreibt nicht mehr zwingend deinen heutigen Stand.",
       "deepen_axis": "{{dimension}} beruht auf einer einzigen Messung. Ein zweiter Wert zeigt, ob der erste die Regel oder der Ausreisser war.",
-      "improve_data_quality": "{{count}} von {{total}} Messungen sind nur mit Vorbehalt lesbar — meist fehlt Körpergewicht oder der Test war nicht ausbelastet.",
+      "improve_data_quality": "{{count}} von {{total}} Messungen sind nur mit Vorbehalt lesbar — meist fehlt Körpergewicht oder der Test war vielleicht nicht ausbelastet.",
       "address_limiter": "{{dimension}} liegt {{gap}} Punkte unter deinen übrigen Achsen, auf Basis von {{measurements}} Messungen. KYDON misst und ordnet ein; welche Schlüsse du fürs Training ziehst, entscheidest du oder dein Trainer."
     }
   },
@@ -7158,7 +7161,7 @@
     "significant_improvement": "Verbesserung über deiner üblichen Schwankung: {{change}}",
     "significant_regression": "Verschlechterung über deiner üblichen Schwankung: {{change}}",
     "insufficient_data": "Erste Messung dieses Tests",
-    "submaximal_effort": "Nicht ausbelastet (RPE {{rpe}})",
+    "submaximal_effort": "KYDON-Regel, nicht wissenschaftlich geprüft: RPE {{rpe}} ist unter 8, vielleicht nicht ausbelastet.",
     "missing_context": "Angaben unvollständig",
     "outlier": "Ungewöhnlicher Wert — bitte die Messung prüfen",
     "efficiency_gain": "{{change}} mehr Leistung bei {{rpeDelta}} Punkten weniger empfundener Anstrengung",
@@ -7381,5 +7384,8 @@
       "observedRule": "KYDON-Regel, nicht wissenschaftlich geprüft: Grobe Schätzung mit 7700 kcal je kg Gewichtsänderung. Wasser, wenig Körperfett oder fehlende Mahlzeiten können sie stark verschieben.",
       "palRule": "KYDON-Regel, nicht wissenschaftlich geprüft: Die fünf Stufen sind eine grobe Einteilung. Bei viel Training kann dein Bedarf deutlich höher sein."
     }
+  },
+  "competition": {
+    "houseRule": "KYDON-Regel, nicht wissenschaftlich geprüft: Die Testtermine 12, 6 und 2 Wochen vor dem Wettkampf sind ein Vorschlag."
   }
 }

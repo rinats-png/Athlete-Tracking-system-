@@ -419,6 +419,7 @@ const sleepDeviation = deviationRule('sleep_deviation', 'sleepHours', 'several_d
 const hrvDeviation = deviationRule('hrv_deviation', 'hrv', 'several_days_below')
 const rhrDeviation = deviationRule('rhr_deviation', 'restingHr', 'several_days_above')
 
+// KYDON-Regel: Cockpit meldet unter 70 % (einstellbar), dieser Hinweis erst unter 50 %. Zwei Stufen, gewollt.
 const dataIncomplete: InsightRule = {
   id: 'data_incomplete',
   version: '1.0.0',

@@ -538,7 +538,7 @@ export function ReportScreen() {
 
       {assessment?.readiness && (
         <Section no={++sectionNo} title={t('readiness.title')}>
-          <ReadinessBreakdown readiness={assessment.readiness} dense />
+          <ReadinessBreakdown readiness={assessment.readiness} ageYears={age} dense />
           <p className="mt-1 text-[11px] leading-relaxed text-ink-muted">
             {t('readiness.disclaimer')}
           </p>

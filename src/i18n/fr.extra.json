@@ -132,7 +132,8 @@
     "scoring": "Évaluation et interprétation",
     "scoringNote": "L’application ne situe un résultat que là où une référence documentée est enregistrée.",
     "figure": "Schéma",
-    "imageAlt": "Illustration du test : {{name}}"
+    "imageAlt": "Illustration du test : {{name}}",
+    "houseRule": "Règle KYDON, non vérifiée scientifiquement : L’échauffement, les séries d’échauffement, les pauses et les délais avant répétition sont fixés par KYDON lorsqu’aucune source n’est indiquée ici."
   },
   "compare": {
     "title": "Comparaison d'athlètes",
@@ -1807,7 +1808,7 @@
       },
       "measurement_quality_low": {
         "title": "Mesures avec réserve",
-        "body": "{{count}} des {{total}} mesures récentes ne sont pas pleinement valides, par exemple parce qu'un test maximal n'a pas été mené à épuisement. Les valeurs restent, elles pèsent simplement moins."
+        "body": "{{count}} des {{total}} mesures récentes ne sont pas pleinement valides, par exemple parce qu'un test maximal n'a peut-être pas été mené à épuisement. Les valeurs restent, elles pèsent simplement moins."
       },
       "benchmark_gap": {
         "title": "{{subject}} se situe sous tes autres axes",
@@ -1843,7 +1844,7 @@
       },
       "data_incomplete": {
         "title": "Journal lacunaire",
-        "body": "{{pct}} % des 14 derniers jours sont renseignés. En dessous de la moitié, les évolutions sont difficiles à lire."
+        "body": "Règle KYDON, non vérifiée scientifiquement : En dessous de la moitié, KYDON signale des lacunes dans le journal. {{pct}} % des 14 derniers jours sont renseignés."
       },
       "decision_review_due": {
         "title": "Réviser la décision",
@@ -1949,7 +1950,9 @@
     "noAnswers": "Aucune question répondue pour l'instant.",
     "save": "Appliquer",
     "skip": "Passer",
-    "disclaimer": "Toutes les entrées sont des auto-évaluations d'un jour donné, pas des mesures. La disponibilité est la moyenne non pondérée des questions répondues — une pondération ne pourrait pas être justifiée. KYDON n'en tire ni feu vert pour l'entraînement ni évaluation de santé."
+    "disclaimer": "Toutes les entrées sont des auto-évaluations d'un jour donné, pas des mesures. La disponibilité est la moyenne non pondérée des questions répondues — une pondération ne pourrait pas être justifiée. KYDON n'en tire ni feu vert pour l'entraînement ni évaluation de santé.",
+    "sleepRule": "Règle KYDON, non vérifiée scientifiquement : Pour cette seule nuit, moins de 6 h compte comme « défavorable », à partir de 7 h comme « favorable ».",
+    "sleepRuleMinor": "Règle KYDON, non vérifiée scientifiquement : Pour cette seule nuit, moins de 8 h (jusqu’à 12 ans, moins de 9 h) compte comme « défavorable ». L’agence américaine CDC utilise ces limites d’heures pour le sommeil habituel."
   },
   "load": {
     "eyebrow": "Charge",
@@ -7043,7 +7046,7 @@
       "measure_missing_axis": "{{dimension}} n'a pas été mesuré. Tant que cet axe manque, le profil est un fragment.",
       "retest_stale": "La dernière mesure date de {{days}} jours. Elle ne décrit plus forcément où tu en es aujourd'hui.",
       "deepen_axis": "{{dimension}} repose sur une seule mesure. Une deuxième valeur montre si la première était la règle ou l'exception.",
-      "improve_data_quality": "{{count}} mesures sur {{total}} ne se lisent que sous réserve — en général le poids de corps manque ou le test n'a pas été mené au maximum.",
+      "improve_data_quality": "{{count}} mesures sur {{total}} ne se lisent que sous réserve — en général le poids de corps manque ou le test n'a peut-être pas été mené au maximum.",
       "address_limiter": "{{dimension}} se situe {{gap}} points sous tes autres axes, d'après {{measurements}} mesures. KYDON mesure et situe ; ce que tu en conclus pour ton entraînement t'appartient, à toi ou à ton entraîneur."
     }
   },
@@ -7158,7 +7161,7 @@
     "significant_improvement": "Amélioration au-delà de ta variation habituelle : {{change}}",
     "significant_regression": "Recul au-delà de ta variation habituelle : {{change}}",
     "insufficient_data": "Première mesure de ce test",
-    "submaximal_effort": "Effort non maximal (RPE {{rpe}})",
+    "submaximal_effort": "Règle KYDON, non vérifiée scientifiquement : Le RPE {{rpe}} est inférieur à 8 : effort peut-être non maximal.",
     "missing_context": "Détails incomplets",
     "outlier": "Valeur inhabituelle — vérifie la mesure",
     "efficiency_gain": "{{change}} de plus pour un effort perçu inférieur de {{rpeDelta}} points",
@@ -7381,5 +7384,8 @@
       "observedRule": "Règle KYDON, non vérifiée scientifiquement : Estimation grossière avec 7 700 kcal par kg de variation de poids. L’eau, une faible masse grasse ou des repas manquants peuvent la décaler fortement.",
       "palRule": "Règle KYDON, non vérifiée scientifiquement : Les cinq niveaux sont un classement grossier. Avec beaucoup d’entraînement, tes besoins peuvent être nettement plus élevés."
     }
+  },
+  "competition": {
+    "houseRule": "Règle KYDON, non vérifiée scientifiquement : Les dates de test 12, 6 et 2 semaines avant la compétition sont une proposition."
   }
 }

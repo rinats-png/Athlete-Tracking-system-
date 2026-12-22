@@ -132,7 +132,8 @@
     "scoring": "Scoring and evaluation",
     "scoringNote": "The app classifies a result only where a sourced reference is stored.",
     "figure": "Sketch",
-    "imageAlt": "Illustration for the test: {{name}}"
+    "imageAlt": "Illustration for the test: {{name}}",
+    "houseRule": "KYDON rule, not scientifically reviewed: KYDON sets warm-up, warm-up sets, rests and retest intervals wherever no source is given here."
   },
   "compare": {
     "title": "Athlete comparison",
@@ -1807,7 +1808,7 @@
       },
       "measurement_quality_low": {
         "title": "Measurements with a caveat",
-        "body": "{{count}} of {{total}} recent measurements are not fully valid, for instance because a maximal test was not taken to exhaustion. The values remain; they just carry less weight."
+        "body": "{{count}} of {{total}} recent measurements are not fully valid, for instance because a maximal test was possibly not taken to exhaustion. The values remain; they just carry less weight."
       },
       "benchmark_gap": {
         "title": "{{subject}} is below your other axes",
@@ -1843,7 +1844,7 @@
       },
       "data_incomplete": {
         "title": "Diary incomplete",
-        "body": "{{pct}} % of the last 14 days are recorded. Below half, trends are hard to read."
+        "body": "KYDON rule, not scientifically reviewed: Below half, KYDON points out gaps in the diary. {{pct}} % of the last 14 days are recorded."
       },
       "decision_review_due": {
         "title": "Review decision",
@@ -1949,7 +1950,9 @@
     "noAnswers": "No question answered yet.",
     "save": "Apply",
     "skip": "Skip",
-    "disclaimer": "All entries are self-assessments on one day, not measurements. Readiness is the unweighted mean of the questions answered — a weighting could not be justified. KYDON derives no training clearance and no health assessment from this."
+    "disclaimer": "All entries are self-assessments on one day, not measurements. Readiness is the unweighted mean of the questions answered — a weighting could not be justified. KYDON derives no training clearance and no health assessment from this.",
+    "sleepRule": "KYDON rule, not scientifically reviewed: For this single night, under 6 h counts as “unfavourable”, 7 h or more as “favourable”.",
+    "sleepRuleMinor": "KYDON rule, not scientifically reviewed: For this single night, under 8 h (up to age 12, under 9 h) counts as “unfavourable”. The US agency CDC uses these hour limits for usual sleep."
   },
   "load": {
     "eyebrow": "Load",
@@ -7043,7 +7046,7 @@
       "measure_missing_axis": "{{dimension}} has not been measured. While this axis is missing, the profile is a fragment.",
       "retest_stale": "The last measurement is {{days}} days old. It no longer necessarily describes where you stand today.",
       "deepen_axis": "{{dimension}} rests on a single measurement. A second value shows whether the first was the rule or the outlier.",
-      "improve_data_quality": "{{count}} of {{total}} measurements read only with caveats — usually body weight is missing or the test was not taken to maximum.",
+      "improve_data_quality": "{{count}} of {{total}} measurements read only with caveats — usually body weight is missing or the test was possibly not taken to maximum.",
       "address_limiter": "{{dimension}} sits {{gap}} points below your other axes, based on {{measurements}} measurements. KYDON measures and contextualises; what you conclude for your training is up to you or your coach."
     }
   },
@@ -7158,7 +7161,7 @@
     "significant_improvement": "Improvement beyond your usual variation: {{change}}",
     "significant_regression": "Decline beyond your usual variation: {{change}}",
     "insufficient_data": "First measurement of this test",
-    "submaximal_effort": "Not taken to maximum (RPE {{rpe}})",
+    "submaximal_effort": "KYDON rule, not scientifically reviewed: RPE {{rpe}} is below 8, possibly not taken to maximum.",
     "missing_context": "Details incomplete",
     "outlier": "Unusual value — please verify the measurement",
     "efficiency_gain": "{{change}} more output at {{rpeDelta}} points lower perceived effort",
@@ -7381,5 +7384,8 @@
       "observedRule": "KYDON rule, not scientifically reviewed: A rough estimate using 7,700 kcal per kg of weight change. Water, low body fat or missing meals can shift it considerably.",
       "palRule": "KYDON rule, not scientifically reviewed: The five levels are a rough grouping. With a lot of training your needs can be considerably higher."
     }
+  },
+  "competition": {
+    "houseRule": "KYDON rule, not scientifically reviewed: The test dates 12, 6 and 2 weeks before the competition are a suggestion."
   }
 }

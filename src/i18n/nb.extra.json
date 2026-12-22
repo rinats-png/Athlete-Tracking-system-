@@ -132,7 +132,8 @@
     "scoring": "Vurdering og evaluering",
     "scoringNote": "Appen plasserer bare et resultat der en dokumentert referanse er lagret.",
     "figure": "Skisse",
-    "imageAlt": "Illustrasjon til testen: {{name}}"
+    "imageAlt": "Illustrasjon til testen: {{name}}",
+    "houseRule": "KYDON-regel, ikke vitenskapelig vurdert: Oppvarming, oppvarmingssett, pauser og intervaller før ny test fastsetter KYDON der det ikke står noen kilde her."
   },
   "compare": {
     "title": "Utøversammenligning",
@@ -1807,7 +1808,7 @@
       },
       "measurement_quality_low": {
         "title": "Målinger med forbehold",
-        "body": "{{count}} av {{total}} nyere målinger er ikke fullt gyldige, for eksempel fordi en maksimaltest ikke ble gjennomført til utmattelse. Verdiene blir stående, de veier bare mindre."
+        "body": "{{count}} av {{total}} nyere målinger er ikke fullt gyldige, for eksempel fordi en maksimaltest kanskje ikke ble gjennomført til utmattelse. Verdiene blir stående, de veier bare mindre."
       },
       "benchmark_gap": {
         "title": "{{subject}} ligger under de andre aksene dine",
@@ -1843,7 +1844,7 @@
       },
       "data_incomplete": {
         "title": "Dagbok med hull",
-        "body": "{{pct}} % av de siste 14 dagene er registrert. Under halvparten kan forløp knapt leses."
+        "body": "KYDON-regel, ikke vitenskapelig vurdert: Under halvparten gjør KYDON oppmerksom på hull i dagboken. {{pct}} % av de siste 14 dagene er registrert."
       },
       "decision_review_due": {
         "title": "Gjennomgå beslutning",
@@ -1949,7 +1950,9 @@
     "noAnswers": "Ingen spørsmål besvart ennå.",
     "save": "Bruk",
     "skip": "Hopp over",
-    "disclaimer": "Alle oppføringer er egenvurderinger på én dag, ikke målinger. Dagsform er det uvektede snittet av de besvarte spørsmålene — en vekting lot seg ikke begrunne. KYDON utleder verken treningsklarering eller helsevurdering av dette."
+    "disclaimer": "Alle oppføringer er egenvurderinger på én dag, ikke målinger. Dagsform er det uvektede snittet av de besvarte spørsmålene — en vekting lot seg ikke begrunne. KYDON utleder verken treningsklarering eller helsevurdering av dette.",
+    "sleepRule": "KYDON-regel, ikke vitenskapelig vurdert: For denne ene natten regnes under 6 t som «ugunstig» og fra 7 t som «gunstig».",
+    "sleepRuleMinor": "KYDON-regel, ikke vitenskapelig vurdert: For denne ene natten regnes under 8 t (til og med 12 år under 9 t) som «ugunstig». Den amerikanske etaten CDC bruker disse timegrensene for vanlig søvn."
   },
   "load": {
     "eyebrow": "Belastning",
@@ -7043,7 +7046,7 @@
       "measure_missing_axis": "{{dimension}} er ikke målt. Så lenge denne aksen mangler, er profilen et fragment.",
       "retest_stale": "Siste måling er {{days}} dager gammel. Den beskriver ikke nødvendigvis lenger hvor du står i dag.",
       "deepen_axis": "{{dimension}} bygger på én enkelt måling. En andre verdi viser om den første var regelen eller unntaket.",
-      "improve_data_quality": "{{count}} av {{total}} målinger leses bare med forbehold — vanligvis mangler kroppsvekt, eller testen ble ikke tatt til maksimum.",
+      "improve_data_quality": "{{count}} av {{total}} målinger leses bare med forbehold — vanligvis mangler kroppsvekt, eller testen ble kanskje ikke tatt til maksimum.",
       "address_limiter": "{{dimension}} ligger {{gap}} poeng under dine andre akser, basert på {{measurements}} målinger. KYDON måler og setter i kontekst; hva du slutter av det for treningen, er opp til deg eller treneren din."
     }
   },
@@ -7158,7 +7161,7 @@
     "significant_improvement": "Framgang utover din vanlige variasjon: {{change}}",
     "significant_regression": "Nedgang utover din vanlige variasjon: {{change}}",
     "insufficient_data": "Første måling av denne testen",
-    "submaximal_effort": "Ikke tatt til maksimum (RPE {{rpe}})",
+    "submaximal_effort": "KYDON-regel, ikke vitenskapelig vurdert: RPE {{rpe}} er under 8, kanskje ikke tatt til maksimum.",
     "missing_context": "Detaljer ufullstendige",
     "outlier": "Uvanlig verdi — kontroller målingen",
     "efficiency_gain": "{{change}} mer ytelse ved {{rpeDelta}} poeng lavere opplevd anstrengelse",
@@ -7381,5 +7384,8 @@
       "observedRule": "KYDON-regel, ikke vitenskapelig vurdert: Grovt anslag med 7700 kcal per kg vektendring. Vann, lite kroppsfett eller manglende måltider kan forskyve det mye.",
       "palRule": "KYDON-regel, ikke vitenskapelig vurdert: De fem nivåene er en grov inndeling. Med mye trening kan behovet ditt være klart høyere."
     }
+  },
+  "competition": {
+    "houseRule": "KYDON-regel, ikke vitenskapelig vurdert: Testdatoene 12, 6 og 2 uker før konkurransen er et forslag."
   }
 }

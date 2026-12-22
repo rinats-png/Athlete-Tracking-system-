@@ -4,6 +4,7 @@ import { sameProtocol } from '@/domain/protocolMatch'
 import { assessQuality, isOutlier, type QualityPerson } from '@/domain/dataQuality'
 import { isPersonalBest } from '@/lib/scoring'
 import type { StoredResult } from '@/lib/store/localStore'
+import { lowEffortIsFine, SUBMAXIMAL_RPE } from '@/domain/testEffort'
 
 /**
  * Automatische Markierungen je Ergebnis (§70, §71, §72).
@@ -45,9 +46,6 @@ export interface Flag {
  * Ausdauertests mit grösserer Streuung zu fein: eine Tagesschwankung konnte
  * als «deutliche Verschlechterung» erscheinen.
  */
-
-/** Unterhalb dieses RPE gilt ein Maximaltest als nicht ausbelastet. */
-export const SUBMAXIMAL_RPE = 8
 
 export function flagsFor(result: StoredResult, history: StoredResult[], person?: QualityPerson): Flag[] {
   const test = getTest(result.testSlug)
@@ -96,7 +94,7 @@ export function flagsFor(result: StoredResult, history: StoredResult[], person?:
   }
 
   const rpe = result.values.rpe
-  if (typeof rpe === 'number' && rpe < SUBMAXIMAL_RPE) {
+  if (typeof rpe === 'number' && rpe < SUBMAXIMAL_RPE && !lowEffortIsFine(result.testSlug)) {
     flags.push({ kind: 'submaximal_effort', values: { rpe } })
   }
 
