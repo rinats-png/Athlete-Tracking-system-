@@ -174,7 +174,7 @@ export function nextTests(input: NextTestInput, asOf: Date = new Date()): NextTe
       // verdrängt ein uralter Test jeden fehlenden.
       score += WEIGHT.overdue + Math.min(1.5, daysSince / interval - 1)
     }
-    if (latest && assessQuality(latest).status !== 'valid') {
+    if (latest && assessQuality(latest, input).status !== 'valid') {
       reasons.push('questionable_last')
       score += WEIGHT.questionable_last
     }

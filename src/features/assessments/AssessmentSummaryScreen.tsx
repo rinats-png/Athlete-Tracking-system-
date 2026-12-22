@@ -110,7 +110,7 @@ export function AssessmentSummaryScreen() {
               <tbody>
                 {results.map((result) => {
                   const test = getTest(result.testSlug)
-                  const quality = assessQuality(result)
+                  const quality = assessQuality(result, data.profile)
                   const outlier = isOutlier(result, data.results)
                   const candidate = test && result.score != null ? lookupCandidate(result, ratingContextOf(data.profile)) : null
                   return (

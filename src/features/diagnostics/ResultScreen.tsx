@@ -52,7 +52,7 @@ export function ResultScreen() {
   const test = result ? getTest(result.testSlug) : undefined
   const context = ratingContextOf(data.profile)
   const rating = useMemo(() => (result ? rateResult(result, context) : null), [result, context])
-  const quality = result ? assessQuality(result) : null
+  const quality = result ? assessQuality(result, data.profile) : null
   const next = useMemo(
     () =>
       result

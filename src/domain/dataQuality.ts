@@ -1,5 +1,6 @@
 import type { StoredResult } from '@/lib/store/localStore'
 import { getTest } from '@/data/testCatalog'
+import { ageAt } from '@/domain/age'
 import { sameProtocolAs } from '@/domain/protocolRevision'
 
 /**
@@ -27,7 +28,18 @@ const SUBMAXIMAL_RPE = 8
 /** Mindestabweichung vom eigenen Mittel, ab der ein Wert überhaupt auffällt. */
 const RELATIVE_OUTLIER_FLOOR = 0.25
 
-export function assessQuality(result: StoredResult): QualityAssessment {
+/** Profilangaben, die eine Lücke am Ergebnis füllen (wie `subjectOf` in `referenceSelection.ts`). */
+export interface QualityPerson {
+  sex: string | null
+  birthDate: string | null
+}
+
+/**
+ * `person`: das Profil zum Ergebnis. Das Alter zählt am Messdatum aus dem
+ * Geburtsdatum, auch wenn es erst später eingetragen wurde — sonst stünde
+ * «Alter fehlt» neben einem gültigen Vergleich.
+ */
+export function assessQuality(result: StoredResult, person?: QualityPerson): QualityAssessment {
   const test = getTest(result.testSlug)
   const reasons: string[] = []
   let status: QualityStatus = 'valid'
@@ -44,7 +56,9 @@ export function assessQuality(result: StoredResult): QualityAssessment {
   }
 
   // Perzentilvergleich braucht Geschlecht und Alter.
-  if (result.sex == null || result.sex === 'other' || result.ageYears == null) {
+  const sex = result.sex ?? person?.sex ?? null
+  const age = person?.birthDate ? ageAt(person.birthDate, result.performedAt) : result.ageYears
+  if (sex == null || sex === 'other' || age == null) {
     reasons.push('quality.noBenchmarkContext')
     if (status === 'valid') status = 'incomplete'
   }

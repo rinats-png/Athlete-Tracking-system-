@@ -53,7 +53,7 @@ export function TestCard({
     .filter((r) => r.testSlug === slug && r.score != null)
     .sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
   const rating = latest ? rateResult(latest, context) : null
-  const quality = latest ? assessQuality(latest) : null
+  const quality = latest ? assessQuality(latest, context) : null
   const daysSince = latest
     ? Math.floor((asOf.getTime() - new Date(latest.performedAt).getTime()) / 86_400_000)
     : null

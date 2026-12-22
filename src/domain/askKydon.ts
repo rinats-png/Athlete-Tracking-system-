@@ -156,9 +156,9 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
       return base(differing, '/verlauf')
     }
     case 'confidence': {
-      const conf = dataConfidence(results, asOf)
+      const conf = dataConfidence(results, asOf, athlete.profile)
       const facts: Fact[] = [fact('level', { level: conf.level as ConfidenceLevel, score: Math.round(conf.score) })]
-      if (conf.level !== 'INSUFFICIENT') for (const c of confidenceScore(results, asOf).components) facts.push(fact('component', { name: c.key, value: Math.round(c.value * 100) }))
+      if (conf.level !== 'INSUFFICIENT') for (const c of confidenceScore(results, asOf, athlete.profile).components) facts.push(fact('component', { name: c.key, value: Math.round(c.value * 100) }))
       return base(facts, '/performance', conf.level === 'INSUFFICIENT')
     }
   }

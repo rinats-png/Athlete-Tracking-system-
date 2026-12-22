@@ -48,7 +48,7 @@ export function AnalysisDeepDive() {
   const locale = useLocale()
   const { data } = useAppData()
 
-  const confidence = useMemo(() => confidenceScore(data.results), [data.results])
+  const confidence = useMemo(() => confidenceScore(data.results, new Date(), data.profile), [data.results, data.profile])
   const axes = useMemo(() => radarProfile(data.results, 'population', new Date(), data.profile.disciplineId, ratingContextOf(data.profile)), [
     data.results,
     data.profile,
@@ -228,7 +228,7 @@ export function AnalysisDeepDive() {
                       <td className="px-4 py-2.5">
                         <TrendBadge trend={trend} />
                         <FlagList
-                          flags={flagsFor(row.current, data.results)}
+                          flags={flagsFor(row.current, data.results, data.profile)}
                           className="mt-1"
                         />
                       </td>

@@ -71,7 +71,7 @@ export function resultsToCsv(data: AthleteData, locale: AppLocale): string {
     .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
     .map((result) => {
       const test = getTest(result.testSlug)
-      const quality = assessQuality(result)
+      const quality = assessQuality(result, data.profile)
       const context = ratingContextOf(data.profile)
       const reference = lookupCandidate(result, context)
       return [

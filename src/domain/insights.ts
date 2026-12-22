@@ -253,7 +253,7 @@ export function recommendations(
   }
 
   // 5. Messungen mit Vorbehalt.
-  const questionable = scored.filter((r) => assessQuality(r).status !== 'valid').length
+  const questionable = scored.filter((r) => assessQuality(r, profile).status !== 'valid').length
   if (questionable > 0 && scored.length > 0) {
     out.push({
       kind: 'improve_data_quality',
@@ -419,6 +419,6 @@ export function buildInsights(
     strengths: strengths(axes, results),
     recommendations: recommendations(axes, results, profile, asOf),
     next: nextAssessment(assessments, results, asOf),
-    confidence: confidenceScore(results, asOf),
+    confidence: confidenceScore(results, asOf, profile),
   }
 }

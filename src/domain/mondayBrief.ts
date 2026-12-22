@@ -31,7 +31,7 @@ const fact = (key: string, params: Fact['params'] = {}): Fact => ({ key, params 
 export function mondayBrief(input: BriefInput, asOf: Date = new Date()): MondayBrief {
   const { athlete, reminders } = input
   const review = weekReview({ diary: athlete.diary, results: athlete.results, reminders }, asOf)
-  const conf = dataConfidence(athlete.results, asOf)
+  const conf = dataConfidence(athlete.results, asOf, athlete.profile)
   const facts: Fact[] = [fact('form', { level: conf.level, score: Math.round(conf.score) })]
 
   if (review.win) {

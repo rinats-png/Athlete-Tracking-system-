@@ -74,7 +74,7 @@ export function ReportScreen() {
     [axes, data.results, data.assessments, data.profile],
   )
   const openFocuses = useMemo(() => activeFocuses(focuses), [focuses])
-  const confidence = useMemo(() => confidenceScore(data.results), [data.results])
+  const confidence = useMemo(() => confidenceScore(data.results, new Date(), data.profile), [data.results, data.profile])
   const comparisons = useMemo(() => baselineComparisons(data.results), [data.results])
 
   const covered = coveredDimensions(results)
@@ -366,7 +366,7 @@ export function ReportScreen() {
               const selection = test ? selectForResult(result, ratingContextOf(data.profile)) : null
               const candidate = selection?.percentile ?? selection?.primary ?? null
               const reference = candidate ?? selection?.all[0] ?? null
-              const quality = assessQuality(result)
+              const quality = assessQuality(result, data.profile)
               return (
                 <tr key={result.id}>
                   <th scope="row" className="text-left font-normal">
