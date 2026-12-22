@@ -4400,16 +4400,7 @@
       "wrestling": "Lutte : chez 20 juniors, un travail du tronc en plus a amélioré le pont et le lancer de médecine-ball au-dessus de la tête. L’étude est petite.",
       "running": "Course : chez des débutants, moins de blessures aux jambes avec un travail encadré des hanches et du tronc qu’avec des étirements. Sans encadrement, on ne sait pas."
     },
-    "doseNote": "Les durées, distances et répétitions de la description sont notre propre proposition, pas une dose démontrée. Pas encore vérifié par un expert.",
-    "sled": {
-      "title": "Perte de vitesse avec le traîneau",
-      "intro": "Chronomètre la même distance une fois sans et une fois avec le traîneau, avec le même départ.",
-      "free": "Temps sans",
-      "with": "Temps avec",
-      "result": "Avec le traîneau, ta vitesse baisse de {{percent}} %.",
-      "faster": "Plus rapide avec le traîneau que sans : vérifie si les temps sont inversés ou si la distance était la même.",
-      "note": "On compare la vitesse moyenne sur la distance, pas la vitesse maximale. Nous ne recommandons pas de charge. Les temps ne sont pas enregistrés. Les temps pris à la main sont imprécis : de petits écarts veulent alors dire peu."
-    }
+    "doseNote": "Les durées, distances et répétitions de la description sont notre propre proposition, pas une dose démontrée. Pas encore vérifié par un expert."
   },
   "fuelPlan": {
     "title": "Prévu aujourd’hui",

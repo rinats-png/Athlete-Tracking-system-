@@ -78,6 +78,15 @@ test('Copenhagen-Adduktion: Hebelstufen in jeder Sprache vom kurzen zum langen H
   }
 })
 
+test('Schlittensprint: keine Prozentvorgabe für die Last, in keiner Sprache', () => {
+  const [german] = json<Record<string, { steps: string[] }>>('exerciseTexts/PLYO.json').EX_PLYO_066_SPRINT_START_BESCHLEUNIGUNG_.steps
+  for (const lang of LANGS) {
+    const text = lang === 'de' ? german : json<Record<string, string>>(`i18n/${lang}/texts_PLYO.json`)[textKey(german)]
+    expect(text, lang).toBeTruthy()
+    expect(text, lang).not.toMatch(/\d/)
+  }
+})
+
 test('Übungsbild: Dosiszahlen in den häufigen Fehlern sind als eigene Vorgabe gekennzeichnet', async ({ page }) => {
   await openGuest(page)
   await page.goto('/plan/uebungen/EX_PLYO_062_MEDIZINBALL_UBERKOPF_WURF_NA')

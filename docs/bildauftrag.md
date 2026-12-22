@@ -84,7 +84,7 @@ Spalte «Bild»: `T<Nr>` = Bild vorhanden (nur bei Bedarf ersetzen), **fehlt** =
 | `sprint_30m` | 30 m Sprint / 30 m sprint | Feld | Measured course, Cones, Stopwatch; 30 m track, timing gates. | Linear sprint speed. — Start 0.5 m behind the gate. → Sprint maximally until past the finish. → 3 attempts, full recovery. | T045 |
 | `sprint_40yd` | 40 Yards Sprint / 40 yard dash | Feld | Measured course, Cones, Stopwatch; Timing gates, 40-yard course. | Acceleration/sprint performance in fast bowlers. — Static start. → Sprint 40 yd at maximum effort. → 3 attempts with recovery. | T091 |
 | `shuttle_5_10_5` | 5-10-5 Shuttle (Pro Agility) / 5-10-5 shuttle (pro agility) | Feld | Cones, Stopwatch | Two 180-degree changes of direction over 20 yards in total. “Pro agility” is the same test under a different name — hence one entry, not two. — Three lines 4.57 m (5 yards) apart. Start in the middle, 5 yards one way, 10 yards the other, 5 yards back to the middle. Each line must be touched by hand. | **fehlt** |
-| `agility_505` | 505-Richtungswechsel (je Bein) / 505 change of direction (each leg) | Feld | Cones, Tape measure, Stopwatch or timing gates | Bis dahin das Motiv von `shuttle_5x5m` (zwei Marken, 5 m). Eigenes Motiv: eine Wende um 180° auf einem Bein an einer Linie, Zeitmarke 5 m davor, ohne Handberührung am Boden. | **fehlt** |
+| `agility_505` | 505-Richtungswechsel (je Bein) / 505 change of direction (each leg) | Feld | Cones, Tape measure, Stopwatch or timing gates | Bis dahin das Motiv von `shuttle_5x5m` (zwei Marken, 5 m). Eigenes Motiv: eine Wende um 180° auf einem Bein an einer Linie, Zeitmarke 5 m davor, ohne Handberührung am Boden, siehe Abschnitt 8.1. | **fehlt** |
 | `t_test_agility` | T-Test / T-test | Feld | Cones, Stopwatch; 4 cones, timing. | Lateral movement, forward and backward acceleration. — Cone A start; B 9.14 m straight ahead. → C and D each 4.57 m left/right of B. → A→B forward; sideways B→C; sideways C→D; sideways D→B; backward B→A. → Record the time. | T092 |
 | `countermovement_jump` | Countermovement Jump / Countermovement jump | Feld | Jump mat or measurement system; Force plate or validated jump mat; alternatively an optical system. | Vertical explosive strength of the lower extremities. — Stand upright. → Hold hands on hips according to the chosen variant. → Perform a rapid countermovement. → Without pause, jump vertically with maximal effort. | T010 |
 | `squat_jump` | Squat Jump / Squat jump | Feld | Jump mat or measurement system; Force plate/jump mat. | Explosive strength without countermovement. — Hands on hips. → Take a squat position of approx. 90°. → Hold statically for 2 s. → Jump maximally without countermovement. | T031 |
@@ -335,11 +335,42 @@ Werte, die erfasst, aber nicht bewertet werden (Screening, Sensor, Körper, Erho
 - Übungen: 72, **alle ohne** Bild (die Anzeige kennt für Übungen noch keine Bilder; Namensform `U_<key>.jpg`).
 - Ergänzung «KYDON-Testbilder» vom 3. Oktober 2026: 55 Bilder, eingebaut über `SLUG_IMAGE_KEYS` in `src/data/testImages.ts`.
 
-Übungen der Datenbank ohne Freisteller (zeigen heute das neutrale Bild), je `public/uebungen/<Kennung>-<Breite>.webp`:
+## 8. Offene Motive (22. Dezember 2026)
 
-| Kennung | Motiv |
-|---|---|
-| `EX_BW_129_RINGSTUTZ_HALTEN` | Gestreckter Stütz an zwei Turnringen, Schultern tief, Ringe nah am Körper |
-| `EX_MOB_130_HURDEN_SCHWUNGBEIN` | Gehend über einer niedrigen Hürde, Knie des vorderen Beins hoch |
-| `EX_MOB_131_HURDEN_NACHZIEHBEIN` | Hinteres Bein gebeugt und seitlich über die niedrige Hürde geführt |
-| `EX_MOB_132_AKTIVE_ARABESQUE` | Stand auf einem Bein, eine Hand an der Stange, anderes Bein gestreckt nach hinten gehoben |
+Fünf Motive fehlen. Die Beschreibungen folgen den Übungs- und Testtexten der App; eine Fachperson prüft jedes gelieferte Bild gegen die Punkte «Muss stimmen».
+
+### 8.1 Test `agility_505`: 505-Richtungswechsel je Bein
+
+Datei `S_agility_505.jpg`, Stil und Format nach Abschnitt 1 und 2. Bis zur Lieferung zeigt die App das Motiv von `shuttle_5x5m`.
+
+- **Motiv:** Ein Athlet wendet nach einem Sprint um 180°, seitlich gesehen. Ein Bein ist weit vor dem Körper aufgesetzt, der Fuss quer an der Wendelinie, das Knie gebeugt, der Körper tief und schon in Richtung Rückweg geneigt. Mehrfachbelichtung in drei Phasen: Anlauf, Wende (am hellsten), Antritt zurück.
+- **Aufbau:** Gerade Bahn, zwei Marken: vorn das Zeittor (zwei Lichtschranken mit kleinen grünen LEDs), 5 m dahinter die Wendelinie am Boden mit zwei niedrigen Hütchen.
+- **Muss stimmen:** Genau eine Wende, auf einem Bein. Keine Hand am Boden. Nur ein Zeittor, vor der Wendelinie. Keine dritte Marke (sonst liest es sich als 5-10-5).
+- **Ausschuss, wenn:** Der Athlet läuft um ein Hütchen herum, steht auf beiden Beinen oder das Knie knickt deutlich nach innen.
+
+Prompt (Englisch, nach Abschnitt 3):
+
+```
+Cinematic dark sports photo composite, 3:2 landscape, near-black background, wet reflective floor,
+dramatic rim lighting, high contrast. One athlete performing a single 180-degree turn at a line on the
+floor, seen from the side: one leg planted far in front of the body, foot turned sideways at the
+line, knee bent and aligned over the foot, body low and already leaning back the way he came, hands off
+the floor. Multiple exposure, 3 phases: sprinting in, turning (brightest), accelerating back.
+Fine glowing lightning and water-particle trails, cool white with a subtle jade-green tint (#3FBF93).
+Equipment: one timing gate of two black posts with small green LEDs, a floor line 5 m behind it with two
+low cones. No other markers.
+No text, no numbers, no logos, no brand marks, no watermark. Leave the bottom ~9% dark and empty.
+```
+
+### 8.2 Vier Übungen der Datenbank: Freisteller
+
+Ablieferung und Einbau wie in [uebungsbilder.md](uebungsbilder.md), «Freigestellte Vorschaubilder»: transparente PNG, quadratisch, **ein** Athlet, **eine** Phase, natürliche Haut, gleiches Licht und gleiche neutrale Kleidung wie die vorhandenen Freisteller, Gerät vollständig im Bild. Keine Partikel, keine Mehrfachbelichtung, kein Text, keine Marken. Dateiname `<Kennung>.png`; daraus entstehen `public/uebungen/<Kennung>-<80|128|184|276>.webp`. Bis dahin zeigt die App das neutrale Bild. Das Motiv muss noch in 80 px Breite erkennbar sein.
+
+| Kennung | Motiv und Ansicht | Gerät | Muss stimmen | Ausschuss, wenn |
+|---|---|---|---|---|
+| `EX_BW_129_RINGSTUTZ_HALTEN` | Gestreckter Stütz zwischen zwei Turnringen, halb von vorn. Füsse frei, Beine geschlossen, Blick nach vorn | Zwei Holzringe an Gurten, Gurte bis zum oberen Bildrand | Ellenbogen gestreckt, Schultern tief und weg von den Ohren, Ringe nah am Körper, Rumpf gespannt | Hang statt Stütz, gebeugte Arme (Dip), Ringe weit vom Körper, Barren statt Ringe |
+| `EX_MOB_130_HURDEN_SCHWUNGBEIN` | Gehend über einer niedrigen Hürde, seitlich. Knie des vorderen Beins hoch, Unterschenkel beginnt sich über der Hürde zu strecken; hinteres Bein steht noch vor der Hürde | Eine niedrige Übungshürde, etwa knöchel- bis kniehoch | Vorderes Bein führt mit dem Knie, Becken zeigt nach vorn, Oberkörper aufrecht, ruhiges Gehen | Wettkampfhürde, Sprung mit beiden Füssen in der Luft, gestrecktes Bein geschwungen, Oberkörper weicht zurück |
+| `EX_MOB_131_HURDEN_NACHZIEHBEIN` | Neben einer niedrigen Hürde gehend, halb von hinten. Das hintere Bein ist gebeugt und seitlich angehoben, Knie zur Seite, Fuss angezogen, genau über der Hürde | Eine niedrige Übungshürde, seitlich neben dem Athleten; eine Hand an der Wand ist erlaubt | Bewegtes Bein ist das hintere, Knie mindestens so hoch wie der Fuss, Becken ruhig, anderes Bein trägt am Boden | Verwechslung mit dem Schwungbein (Bein vorn), Knie hängt tiefer als der Fuss, Oberkörper kippt stark zur Seite |
+| `EX_MOB_132_AKTIVE_ARABESQUE` | Aufrecht auf einem gestreckten Bein, seitlich. Das andere Bein gestreckt nach hinten gehoben, unterhalb der Hüfthöhe; eine Hand an der Stange | Ballettstange oder schlichte Stange in Hüfthöhe, vollständig | Beide Knie gestreckt, Rumpf lang, Becken möglichst gerade, kein starkes Hohlkreuz | Standwaage mit waagrechtem Oberkörper, Bein über Hüfthöhe, freier Stand ohne Stange, Bühnenkostüm |
+
+Nach der Lieferung: Kennung in `EXERCISE_CUTOUT_KEYS` eintragen und aus `OHNE_BILD` in `tests/exerciseImages.spec.ts` streichen (der Prüffall wird sonst rot).

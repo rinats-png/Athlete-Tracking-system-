@@ -56,7 +56,7 @@ const CASES: { method: string; missing: string; does: (keyof typeof EX)[] }[] = 
   { method: 'Nr. 13 geplanter und reaktiver Richtungswechsel', missing: 'nichts, Seitenvergleich siehe seitenvergleich', does: ['shuttle', 'reactive'] },
   { method: 'Nr. 77 Basketball, Landen und Richtungswechsel', missing: 'Programm', does: ['landing', 'brake'] },
   { method: 'Nr. 38 Kraft im nutzbaren Bewegungsumfang', missing: 'Bewegungsumfang festhalten', does: ['squat'] },
-  { method: 'Nr. 12 Schlittensprints', missing: 'Zielzone, keine belegt', does: ['sled'] },
+  { method: 'Nr. 12 Schlittensprints', missing: 'Last aus dem Tempoverlust, Entscheid offen', does: ['sled'] },
   { method: 'Nr. 39 Knie zur Wand', missing: 'Messung in Zentimetern', does: ['ankle'] },
   { method: 'Nr. 64 Taekwondo, aktive Hüftbeweglichkeit', missing: 'Programm', does: ['swings', 'hip'] },
   { method: 'Nr. 78 Ski alpin, Beinachse und Rumpf', missing: 'Programm', does: ['nordic', 'deadBug'] },

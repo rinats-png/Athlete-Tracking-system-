@@ -4400,16 +4400,7 @@
       "wrestling": "Wrestling: in 20 juniors, extra trunk training improved bridging and the overhead medicine ball throw. The study is small.",
       "running": "Running: beginners had fewer leg injuries with supervised hip and trunk training than with stretching. Without supervision this is open."
     },
-    "doseNote": "Times, distances and repetitions in the description are our own suggestion, not a proven dose. Not yet reviewed by an expert.",
-    "sled": {
-      "title": "Speed loss with the sled",
-      "intro": "Time the same distance once without and once with the sled, using the same start.",
-      "free": "Time without",
-      "with": "Time with",
-      "result": "You are {{percent}}% slower with the sled.",
-      "faster": "Faster with the sled than without: check whether the times are swapped or the distance was the same.",
-      "note": "This compares average speed over the distance, not top speed. We do not recommend a load. The times are not saved. Hand-timed results are imprecise, so small differences say little."
-    }
+    "doseNote": "Times, distances and repetitions in the description are our own suggestion, not a proven dose. Not yet reviewed by an expert."
   },
   "fuelPlan": {
     "title": "Planned today",

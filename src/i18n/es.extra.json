@@ -4400,16 +4400,7 @@
       "wrestling": "Lucha: en 20 júniores, el trabajo extra de tronco mejoró el puente y el lanzamiento de balón medicinal por encima de la cabeza. El estudio es pequeño.",
       "running": "Carrera: los principiantes tuvieron menos lesiones de pierna con trabajo guiado de cadera y tronco que con estiramientos. Sin guía, no se sabe."
     },
-    "doseNote": "Los tiempos, distancias y repeticiones de la descripción son nuestra propia propuesta, no una dosis demostrada. Aún sin revisión experta.",
-    "sled": {
-      "title": "Pérdida de velocidad con el trineo",
-      "intro": "Cronometra la misma distancia una vez sin y otra con el trineo, con la misma salida.",
-      "free": "Tiempo sin",
-      "with": "Tiempo con",
-      "result": "Con el trineo tu velocidad baja un {{percent}} %.",
-      "faster": "Más rápido con el trineo que sin él: comprueba si los tiempos están cambiados o si la distancia era la misma.",
-      "note": "Se compara la velocidad media en la distancia, no la máxima. No recomendamos ninguna carga. Los tiempos no se guardan. Los tiempos tomados a mano son imprecisos; las diferencias pequeñas dicen poco."
-    }
+    "doseNote": "Los tiempos, distancias y repeticiones de la descripción son nuestra propia propuesta, no una dosis demostrada. Aún sin revisión experta."
   },
   "fuelPlan": {
     "title": "Previsto para hoy",
