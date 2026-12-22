@@ -1,4 +1,5 @@
 import { getTest, type TestDefinition } from '@/data/testCatalog'
+import { ageAt } from '@/domain/age'
 import { compareToReferences, REFERENCES, withheldFor, type ReferenceComparison } from '@/data/references'
 import { directionOf } from '@/data/metricDirection'
 import { REFERENCE_VERSION, type ReferenceEntry } from '@/data/referenceModel'
@@ -94,24 +95,6 @@ export function ratingContextOf(profile: {
 }
 
 /**
- * Vollendete Jahre an einem Stichtag. Null bei fehlendem, unvollständigem oder
- * unmöglichem Geburtsdatum (auch: Stichtag vor der Geburt). Wer am 29. Februar
- * geboren ist, wird ausserhalb eines Schaltjahrs am 1. März ein Jahr älter.
- */
-export function ageAt(birthDate: string | null, at: string | Date): number | null {
-  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(birthDate ?? '')
-  if (!match) return null
-  const [year, month, day] = [Number(match[1]), Number(match[2]), Number(match[3])]
-  const born = new Date(Date.UTC(year, month - 1, day))
-  if (born.getUTCMonth() !== month - 1 || born.getUTCDate() !== day) return null
-  const now = new Date(at)
-  if (Number.isNaN(now.getTime())) return null
-  let age = now.getFullYear() - year
-  if (now.getMonth() + 1 < month || (now.getMonth() + 1 === month && now.getDate() < day)) age -= 1
-  return age >= 0 && age <= 120 ? age : null
-}
-
-/**
  * Die Person zum Zeitpunkt der Messung. Mit Geburtsdatum zählt das Alter am
  * Messdatum; ohne gilt das am Ergebnis festgehaltene. Gespeichertes wird nie
  * umgeschrieben.
@@ -123,6 +106,8 @@ export function subjectOf(result: StoredResult, context: RatingContext): Subject
     disciplineIds: context.disciplineIds,
   }
 }
+
+export { ageAt }
 
 // --- Auswahl -----------------------------------------------------------------
 
@@ -224,7 +209,8 @@ function compareCandidates(keys: string[], disciplineIds: string[]) {
   }
 }
 
-function exclusionOf(entry: ReferenceEntry, subject: SubjectContext): ExclusionReason | null {
+/** Warum eine Referenz nicht zur Person passt; null: sie passt. */
+export function exclusionOf(entry: ReferenceEntry, subject: SubjectContext): ExclusionReason | null {
   if (entry.disciplineIds && !subject.disciplineIds.some((id) => entry.disciplineIds!.includes(id))) {
     return 'discipline_mismatch'
   }

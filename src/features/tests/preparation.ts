@@ -1,6 +1,7 @@
 import type { ReferenceEntry } from '@/data/references'
 import type { TestDefinition } from '@/data/testCatalog'
-import { ageFromBirthDate } from '@/lib/format'
+import { ageAt } from '@/domain/age'
+import { exclusionOf, type SubjectContext } from '@/domain/referenceSelection'
 import type { Sex } from '@/types/domain'
 
 /**
@@ -37,20 +38,20 @@ export type ReferencePerson = {
 /**
  * Die Vergleichsgruppen, die zu dieser Person am Messtag passen.
  *
- * Nie mit Ersatzwerten (VERTRAG b): ohne Alter nur Gruppen ohne
- * Altersgrenze, ohne Geschlecht nur `all`.
+ * Dieselbe Passregel wie `selectForResult` nach dem Speichern: was hier als
+ * Einordnung angekündigt wird, gilt auch am Ergebnis. Nie mit Ersatzwerten
+ * (VERTRAG b): ohne Alter nur Gruppen ohne Altersgrenze, ohne Geschlecht nur
+ * `all`.
  */
 export function matchingReferences(
   references: ReferenceEntry[],
   person: ReferencePerson,
-  measuredOn: Date,
+  measuredOn: string,
 ): ReferenceEntry[] {
-  const age = ageFromBirthDate(person.birthDate, measuredOn)
-  return references.filter((entry) => {
-    if (entry.sex !== 'all' && entry.sex !== person.sex) return false
-    if (age == null || !Number.isFinite(age)) {
-      if (entry.ageMin > 0 || entry.ageMax < 120) return false
-    } else if (age < entry.ageMin || age > entry.ageMax) return false
-    return !entry.disciplineIds || entry.disciplineIds.some((id) => person.disciplineIds.includes(id))
-  })
+  const subject: SubjectContext = {
+    sex: person.sex,
+    ageYears: ageAt(person.birthDate, measuredOn),
+    disciplineIds: person.disciplineIds,
+  }
+  return references.filter((entry) => exclusionOf(entry, subject) == null)
 }

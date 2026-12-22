@@ -128,7 +128,7 @@ export function diagnosticFocus(assessments: StoredAssessment[], results: Stored
 export function nextTests(input: NextTestInput, asOf: Date = new Date()): NextTestSuggestion[] {
   const discipline = input.disciplineId ? disciplineById(input.disciplineId) : undefined
   const scored = input.results.filter((r) => r.score != null)
-  const age = ageFromBirthDate(input.birthDate)
+  const age = ageFromBirthDate(input.birthDate, asOf)
 
   // Kandidaten: Tests der Hauptsportart, dazu die universellen.
   const pool = new Map<string, { role: 'sport' | 'universal'; core: boolean }>()

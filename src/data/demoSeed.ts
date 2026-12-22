@@ -1,4 +1,5 @@
 import { deriveMetrics, primaryValue } from '@/lib/metrics/derive'
+import { ageAt } from '@/domain/age'
 import { getTest } from '@/data/testCatalog'
 import { CURRENT_SCHEMA_VERSION, newId } from '@/lib/store/localStore'
 import type {
@@ -444,14 +445,7 @@ export function buildDemoData(): StoredData {
     createdAt: new Date(`${s.date}T08:00:00Z`).toISOString(),
   }))
 
-  const age = (iso: string) => {
-    const born = new Date(profile.birthDate as string)
-    const at = new Date(iso)
-    let years = at.getFullYear() - born.getFullYear()
-    const m = at.getMonth() - born.getMonth()
-    if (m < 0 || (m === 0 && at.getDate() < born.getDate())) years -= 1
-    return years
-  }
+  const age = (iso: string) => ageAt(profile.birthDate, iso)
 
   const assessments: StoredAssessment[] = []
   const results: StoredResult[] = []
