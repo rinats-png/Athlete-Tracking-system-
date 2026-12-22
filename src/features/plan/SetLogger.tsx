@@ -364,6 +364,12 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
       setStage(false)
       return
     }
+    // Unlesbarer Text im Feld (rot markiert) kommt als «leer» an: nicht abhaken, sondern hinspringen.
+    const bad = !was && document.querySelector<HTMLInputElement>(`:is([data-testid^="setlog-${i}-${n}-"], [data-testid^="setlog-focus-"])[data-number-state="invalid"]`)
+    if (bad) {
+      bad.focus()
+      return
+    }
     const next = { ...rows, [i]: rows[i].map((row, k) => (k === n ? { ...row, done: !row.done } : row)) }
     // Erledigt: die offenen Folgesätze übernehmen Gewicht und Wdh dieses Satzes (A7).
     setRows((r) => {
@@ -523,7 +529,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                 {t('workout.focus.exercise', { n: focus.order, of: parts.length })}
                 {focus.superset && <span className="ml-2 rounded-pill bg-accent-quiet px-2 text-accent-text" data-testid="setlog-focus-superset">{t('setlog.superset', { letter: focus.superset })}</span>}
               </p>
-              <p className="font-display text-[30px] leading-none font-semibold" data-testid="setlog-focus-name">{focus.name}</p>
+              <p className="font-display text-[30px] leading-none font-semibold [overflow-wrap:anywhere]" data-testid="setlog-focus-name">{focus.name}</p>
             </div>
           </div>
           <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">

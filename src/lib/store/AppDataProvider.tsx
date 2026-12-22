@@ -57,7 +57,7 @@ import {
   type StoredResult,
   type StoredPlanCompletion,
 } from './localStore'
-import { workoutFromSets, type SetLogEntry } from '@/domain/setLog'
+import { workoutFromSets, correctedSets, type SetLogEntry } from '@/domain/setLog'
 import { keepWithin } from '@/domain/listLimit'
 import { compactWorkoutsMotion, keepCalibrations, keepMotionEntries, withoutMotion } from '@/domain/motionRecord'
 import type { CalibrationRecordV1 } from '@/domain/biomech/types'
@@ -1068,9 +1068,10 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
             }
             diary = diary.filter((e) => !isEmptyEntry(e))
             const saved: StoredWorkout = { ...workout, diarySessionId: session ? sessionId : null, updatedAt: now }
+            const trainingBlocks = !previous ? a.trainingBlocks : a.trainingBlocks.map((b) => (b.completions.some((c) => c.diarySessionId === previous.diarySessionId && c.sets?.length) ? { ...b, updatedAt: now, completions: b.completions.map((c) => (c.diarySessionId === previous.diarySessionId && c.sets ? { ...c, sets: correctedSets(c.sets, previous, saved) } : c)) } : b))
             const others = a.workouts.filter((w) => w.id !== workout.id)
             // Mit Bewegungsdaten: Grenzen im Gerätespeicher (R12.9) einhalten.
-            return { ...a, diary, workouts: saved.exercises.some((ex) => ex.sets.some((x) => x.motion)) ? compactWorkoutsMotion([...others, saved]) : [...others, saved] }
+            return { ...a, diary, trainingBlocks, workouts: saved.exercises.some((ex) => ex.sets.some((x) => x.motion)) ? compactWorkoutsMotion([...others, saved]) : [...others, saved] }
           }),
         })
       },

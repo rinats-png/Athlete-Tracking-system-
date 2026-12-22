@@ -9,12 +9,11 @@ Stand: 22. Dezember 2026
 
 ## Stand Sitzung Training — Abnahmemängel A10
 
-A10-1 bis A10-4 behoben (`cloud/s-training-nachbesserung`, Prüffälle `tests/a10Maengel.spec.ts`). Die erwarteten Fehlschläge zu A10-1 bis A10-4 in `tests/abnahme-training.spec.ts` sind zu entfernen.
+A10-1 bis A10-8 behoben (`cloud/s-training-nachbesserung`, Prüffälle `tests/a10Maengel.spec.ts`). Die erwarteten Fehlschläge zu A10-1 bis A10-8 in `tests/abnahme-training.spec.ts` sind zu entfernen.
 
 | Was | Wartet auf |
 |---|---|
 | A10-4: Ein Angebot mit Regeln, die für die Person nicht gelten, lässt sich jetzt nicht annehmen (mit Erklärung) statt leer anzukommen. Der Abnahmefall erwartet noch eine Annahme und ist anzupassen | Abnahme |
-| A10-5 bis A10-8 (ungültiges Gewicht, langer Übungsname, Eingaben der anderen Einheit, Korrektur im Log) | Entwicklung |
 
 ## Stand 22.12., 16:35 — Nachsteuerung und neue Fehler im Abgleich
 
