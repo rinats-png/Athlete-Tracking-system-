@@ -199,7 +199,8 @@ export function ResultScreen() {
             </p>
             <p className="mt-2 text-[11px] leading-relaxed text-ink-muted">{t('rating.caveat')}</p>
           </div>
-          <MetricMeaning metricKey={rating.metricKey} />
+          {/* Auch ohne passende Gruppe (etwa ohne Alter) bleibt die Kennzahl erklärt. */}
+          <MetricMeaning metricKey={rating.metricKey ?? test.derivedMetrics.find((key) => result.metrics[key] != null) ?? test.primaryMetric} />
         </Panel>
 
         <Panel className="lg:col-span-2">

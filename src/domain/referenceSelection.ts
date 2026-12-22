@@ -8,7 +8,8 @@ import type { ScoringDirection, Sex } from '@/types/domain'
 /**
  * Die EINE Auswahl der Referenz — für Ergebnis, Testdetail, Profil, Bericht,
  * Export und Coach. Sie hängt nicht an der Reihenfolge der Referenzdateien:
- * bei Gleichstand entscheiden belegte Rechtelage, engere Altersgruppe,
+ * bei Gleichstand entscheiden belegte Rechtelage, Gruppe des eigenen
+ * Geschlechts, engere Altersgruppe,
  * grössere Stichprobe und zuletzt die Regelkennung.
  */
 
@@ -85,7 +86,7 @@ export function ratingContextOf(profile: {
   return {
     sex: profile.sex,
     birthDate: profile.birthDate,
-    disciplineIds: [profile.disciplineId, ...profile.additionalDisciplineIds].filter(
+    disciplineIds: [profile.disciplineId, ...(profile.additionalDisciplineIds ?? [])].filter(
       (id): id is string => id != null,
     ),
   }
@@ -196,6 +197,7 @@ function compareCandidates(keys: string[], disciplineIds: string[]) {
       rank(b.comparison, disciplineIds) - rank(a.comparison, disciplineIds) ||
       keys.indexOf(a.metricKey) - keys.indexOf(b.metricKey) ||
       Number(x.source.license === 'unclear') - Number(y.source.license === 'unclear') ||
+      Number(x.sex === 'all') - Number(y.sex === 'all') ||
       x.ageMax - x.ageMin - (y.ageMax - y.ageMin) ||
       (y.source.n ?? 0) - (x.source.n ?? 0) ||
       (a.ruleId < b.ruleId ? -1 : a.ruleId > b.ruleId ? 1 : 0)

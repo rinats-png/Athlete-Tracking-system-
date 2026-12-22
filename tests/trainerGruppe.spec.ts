@@ -42,7 +42,9 @@ test.describe('Gruppen-Heatmap mit Kader (C07)', () => {
 
     // Jede Zeile trägt die Zahl, die offene zusätzlich die Marke — Farbe trägt nie allein.
     const row = (name: string) => group.getByRole('row').filter({ has: page.getByRole('rowheader', { name }) })
-    await expect(row('Alex Roth').locator('[data-open="false"]')).toHaveCount(1)
+    // Zwei eingeordnete, nicht offene Achsen: Kraftausdauer und Relativkraft —
+    // letztere aus der BJJ-Gruppe (weitere Sportart), wie auf der Ergebnisseite.
+    await expect(row('Alex Roth').locator('[data-open="false"]')).toHaveCount(2)
     for (const k of KADER) {
       const cell = row(k.name).locator('[data-open="true"]')
       await expect(cell).toHaveCount(1)
