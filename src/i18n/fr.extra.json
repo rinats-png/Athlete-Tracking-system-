@@ -4562,6 +4562,7 @@
     "eyebrow": "Entraînement libre",
     "catalogTitle": "Séance du catalogue",
     "catalogIntro": "Choisis un plan puis une séance. Le plan lui-même n’est pas adopté.",
+    "catalogNone": "Aucun plan n’a encore été vérifié par un spécialiste. Composez vous-même la séance.",
     "pickSession": "Choisis une séance",
     "week": "Semaine",
     "items": "Éléments : {{n}}",

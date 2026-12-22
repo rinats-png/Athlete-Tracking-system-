@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import type { LibraryExercise, PlanWeek, ProgramIndex } from '../src/domain/libraryTypes'
 import type { StoredTrainingBlock } from '../src/lib/store/localStore'
-import { openDemo } from './helpers'
+import { openDemo, PLAN_ON, PLAN_OFF_REASON, PLAN_LIVE } from './helpers'
 
 /**
  * Training starten: Startauswahl im Plan, Einheiten an einem anderen Tag
@@ -82,6 +82,7 @@ test.describe('Bildschirme', () => {
   const athlete = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1') as string).athletes[0])
 
   test('Hub: «Training starten» mit und ohne Plan; Heute führt dorthin', async ({ page }) => {
+    test.skip(!PLAN_ON, PLAN_OFF_REASON)
     await seed(page, [])
     await page.goto('/plan', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('hub-empty')).toBeVisible()
@@ -94,6 +95,7 @@ test.describe('Bildschirme', () => {
   })
 
   test('kommende Einheit heute durchführen: Termin gilt als erledigt, nicht der heutige', async ({ page }) => {
+    test.skip(!PLAN_ON, PLAN_OFF_REASON)
     // Block ab dem Montag der Vorwoche: jeden Tag eine Einheit — es gibt Verpasstes, Heutiges und Kommendes.
     const block = mk({ startDay: addDays(mondayOfToday(), -7), sessions: [1, 2, 3, 4, 5, 6, 7].map((d) => mkSession(`s${d}`, d)) })
     const { openToDo } = await import('../src/domain/trainingBlock')
@@ -125,6 +127,7 @@ test.describe('Bildschirme', () => {
   })
 
   test('Kalender: «Jetzt durchführen» öffnet den Player mit diesem Termin', async ({ page }) => {
+    test.skip(!PLAN_ON, PLAN_OFF_REASON)
     const block = mk({ startDay: mondayOfToday(), sessions: [1, 2, 3, 4, 5, 6, 7].map((d) => mkSession(`s${d}`, d)) })
     const { openToDo } = await import('../src/domain/trainingBlock')
     const next = openToDo(block, today()).upcoming[0]
@@ -167,11 +170,17 @@ test.describe('Bildschirme', () => {
   test('Einheit aus dem Katalog starten; ohne Einheit erklärt der Player den Weg zurück', async ({ page }) => {
     await seed(page, [])
     await page.goto('/plan/frei/katalog', { waitUntil: 'domcontentloaded' })
-    await page.getByTestId('free-plan-PLN_STR_BASE_8W').click()
-    await expect(page.getByTestId('free-sessions')).toBeVisible()
-    const first = weeksOf('PLN_STR_BASE_8W')[0].sessions[0].name
-    await page.getByTestId('free-session-0').click()
-    await expect(page.getByTestId('free-player')).toContainText(first.slice(0, 20))
+    if (PLAN_ON && !PLAN_LIVE) {
+      await page.getByTestId('free-plan-PLN_STR_BASE_8W').click()
+      await expect(page.getByTestId('free-sessions')).toBeVisible()
+      const first = weeksOf('PLN_STR_BASE_8W')[0].sessions[0].name
+      await page.getByTestId('free-session-0').click()
+      await expect(page.getByTestId('free-player')).toContainText(first.slice(0, 20))
+    } else {
+      // Ohne Vorschau keine ungeprüften Pläne: im Betrieb sagt der Katalog das, sonst bleibt der Bereich zu.
+      if (PLAN_LIVE) await expect(page.getByTestId('free-catalog-none')).toBeVisible()
+      await expect(page.locator('[data-testid^="free-plan-"]')).toHaveCount(0)
+    }
     // Direkt aufgerufen (ohne gewählte Einheit im Navigationszustand) und ohne
     // laufende Einheit auf dem Gerät — mit ihr ginge es dort weiter (workout.spec.ts).
     await page.goto('/plan', { waitUntil: 'domcontentloaded' })

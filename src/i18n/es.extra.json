@@ -4562,6 +4562,7 @@
     "eyebrow": "Entrenamiento libre",
     "catalogTitle": "Sesión del catálogo",
     "catalogIntro": "Elige un plan y una sesión de él. El plan no se adopta.",
+    "catalogNone": "Todavía no hay ningún plan revisado por especialistas. Crea la sesión tú mismo.",
     "pickSession": "Elige una sesión",
     "week": "Semana",
     "items": "Partes: {{n}}",

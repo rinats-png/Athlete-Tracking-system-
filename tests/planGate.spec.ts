@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openDemo } from './helpers'
+import { openDemo, PLAN_ON, PLAN_OFF_REASON } from './helpers'
 import { assessmentGate, GATE_MAX_AGE_DAYS } from '../src/domain/planGate'
 import type { RequirementGap, RequirementRow } from '../src/domain/requirementGap'
 import type { RadarAxis } from '../src/types/domain'
@@ -45,6 +45,7 @@ test.describe('Bewertungstor: Fachlogik', () => {
 
 test.describe('Bewertungstor: Bildschirm', () => {
   test('mit einer einzigen Messung gesperrt mit Liste und Weg zu den Tests; Abdeckung als Anzahl', async ({ page }) => {
+    test.skip(!PLAN_ON, PLAN_OFF_REASON)
     await openDemo(page)
     await page.evaluate(() => {
       const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
@@ -64,6 +65,7 @@ test.describe('Bewertungstor: Bildschirm', () => {
   })
 
   test('das Demo-Profil zeigt je Bereich Status und Zuverlässigkeit', async ({ page }) => {
+    test.skip(!PLAN_ON, PLAN_OFF_REASON)
     await openDemo(page)
     await page.evaluate(() => {
       const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)

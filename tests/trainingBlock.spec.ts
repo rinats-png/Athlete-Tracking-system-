@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openDemo } from './helpers'
+import { openDemo, PLAN_ON, PLAN_OFF_REASON } from './helpers'
 import { planBlock, type PlanInput } from '../src/domain/trainingPlan'
 import { adoptBlock, blockEndDay, blockReport, blockWeek, mondayOnOrAfter, openSessionsOn, overrideSession, weekChecks, weekdayOf } from '../src/domain/trainingBlock'
 import { CURRENT_SCHEMA_VERSION, emptyData, parseStoredData } from '../src/lib/store/schema'
@@ -130,6 +130,7 @@ test.describe('Block: Bildschirme', () => {
   const sess = (id: string, day: number, ruleId = 'vo2_4x4', intent = 'VO2MAX') => ({ id, day, ruleId, ruleVersion: '1.0.0', primaryIntent: intent, evidenceStrength: 'HIGH', evidenceSpecificity: 'EXTRAPOLATED', plannedDurationMin: 25, highIntensity: true, blocks: [{ type: 'interval', modality: 'mixed', repetitions: 4, workSeconds: 240, recoverySeconds: 180, intensity: { type: 'hr_percent_max', min: 90, max: 95 } }], retestMetric: 'countermovement_jump', coachModified: false, coachModificationReason: null, removed: false })
 
   test('Einheit mit Grund ändern; ohne Grund und auf einen belegten Tag wird abgewiesen', async ({ page }) => {
+    test.skip(!PLAN_ON, PLAN_OFF_REASON)
     await prepare(page)
     await seedBlock(page, [sess('s1', 1), sess('s2', 3, 'power_30_70', 'POWER')])
     await page.goto('/plan/block', { waitUntil: 'domcontentloaded' })
@@ -154,6 +155,7 @@ test.describe('Block: Bildschirme', () => {
   })
 
   test('Block zu Ende: nächste Phase vorgeschlagen, Plan öffnet damit; abgeschlossen bleibt zur Ansicht', async ({ page }) => {
+    test.skip(!PLAN_ON, PLAN_OFF_REASON)
     await prepare(page)
     await page.evaluate((list) => {
       const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
@@ -180,6 +182,7 @@ test.describe('Block: Bildschirme', () => {
   })
 
   test('Player: Einheit abschließen legt Last ins Tagebuch und zählt in der Woche', async ({ page }) => {
+    test.skip(!PLAN_ON, PLAN_OFF_REASON)
     await prepare(page)
     await page.evaluate(() => {
       // Ein Block, der heute beginnt und an jedem Wochentag eine Einheit hat.

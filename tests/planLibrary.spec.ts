@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openDemo } from './helpers'
+import { openDemo, PLAN_ON, PLAN_OFF_REASON } from './helpers'
 import { deleteTemplate, deleteVersion, latestVersion, MAX_TEMPLATES, MAX_TOTAL_CHARS, MAX_VERSIONS, saveAsTemplate } from '../src/domain/planLibrary'
 import { importPlan } from '../src/domain/planFile'
 import { addOwnSession, createOwnBlock } from '../src/domain/trainingBlock'
@@ -83,6 +83,7 @@ test.describe('Planvorlagen: Fachlogik', () => {
 
 test.describe('Planvorlagen: Bildschirm', () => {
   test('Plan als Vorlage speichern, erneut als Version 2, in der Bibliothek verwenden', async ({ page }) => {
+    test.skip(!PLAN_ON, PLAN_OFF_REASON)
     await openDemo(page)
     await page.evaluate(() => {
       const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)

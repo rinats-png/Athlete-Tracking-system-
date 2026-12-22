@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { openDemo } from './helpers'
+import { openDemo, PLAN_ON, PLAN_OFF_REASON, PLAN_LIVE } from './helpers'
 
 /**
  * Vom Prüftor zum Block (T04) und die Langzeitentwicklung mit Block (T15),
@@ -69,6 +69,7 @@ function naechsterMontag(): string {
 const dateDe = (iso: string) => new Intl.DateTimeFormat('de-DE', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`))
 
 test.describe('Prüftor → berechneter Plan → Block (T04)', () => {
+  test.skip(!PLAN_ON, PLAN_OFF_REASON)
   test('alte Messungen: das Tor bleibt zu, es gibt keinen Weg zum Berechnen', async ({ page }) => {
     await ringerMitLuecke(page, { aktuell: false })
     await page.goto('/plan/pruefung', { waitUntil: 'domcontentloaded' })
@@ -89,6 +90,16 @@ test.describe('Prüftor → berechneter Plan → Block (T04)', () => {
 
     await page.getByTestId('gate-compute').click()
     await expect(page).toHaveURL(/\/plan\/neu/)
+    if (PLAN_LIVE) {
+      // Keine geprüfte Regel: beide Lücken stehen offen da, es entsteht kein Block.
+      await expect(page.getByTestId('plan-preview-banner')).toHaveCount(0)
+      await expect(page.getByTestId('plan-none')).toBeVisible()
+      await expect(page.locator('[data-testid^="plan-session-"]')).toHaveCount(0)
+      await expect(page.getByTestId('plan-skipped')).toContainText('Kraftausdauer: keine passende Regel')
+      await expect(page.getByTestId('plan-skipped')).toContainText('Relativkraft: keine passende Regel')
+      await expect(page.getByTestId('plan-adopt-button')).toBeDisabled()
+      return
+    }
     await expect(page.getByTestId('plan-preview-banner')).toBeVisible()
     // Zwei Einheiten Maximalkraft an den ersten freien Tagen (Mo, Di), jede als ungeprüft gekennzeichnet.
     const sessions = page.locator('[data-testid^="plan-session-"]')
@@ -126,7 +137,9 @@ test.describe('Prüftor → berechneter Plan → Block (T04)', () => {
 })
 
 test.describe('Langzeitentwicklung mit Block (T15)', () => {
+  test.skip(!PLAN_ON, PLAN_OFF_REASON)
   test('der übernommene Block erscheint als laufend mit offener Messung; zwölf Wochen ohne Prognose', async ({ page }) => {
+    test.skip(PLAN_LIVE, 'ohne geprüfte Regel lässt sich kein berechneter Block übernehmen')
     await ringerMitLuecke(page, { aktuell: true })
     await page.goto('/plan/neu', { waitUntil: 'domcontentloaded' })
     await page.getByTestId('plan-adopt-button').click()

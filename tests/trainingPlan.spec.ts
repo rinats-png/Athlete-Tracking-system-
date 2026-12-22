@@ -124,7 +124,7 @@ test.describe('Planbauer', () => {
   })
 })
 
-import { readDict } from './helpers'
+import { readDict, PLAN_ON, PLAN_OFF_REASON, PLAN_LIVE } from './helpers'
 import { openDemo } from './helpers'
 
 test.describe('Texte der Regeln in allen Sprachen', () => {
@@ -141,6 +141,7 @@ test.describe('Texte der Regeln in allen Sprachen', () => {
 
 test.describe('Bildschirm Plan (Vorschau)', () => {
   test('Judo mit Demodaten: Vorschau-Hinweis, Einheiten mit Beleg, Messung am Blockende', async ({ page }) => {
+    test.skip(!PLAN_ON, PLAN_OFF_REASON)
     await openDemo(page)
     await page.evaluate(() => {
       const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
@@ -151,7 +152,12 @@ test.describe('Bildschirm Plan (Vorschau)', () => {
     })
     await page.goto('/plan/neu', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('plan-preview')).toBeVisible()
-    await expect(page.getByTestId('plan-preview-banner')).toBeVisible()
+    // Der Vorschau-Hinweis gehört zur Vorschau; im Betrieb (`on`) entsteht ohne geprüfte Regel keine Einheit.
+    if (PLAN_LIVE) {
+      await expect(page.getByTestId('plan-preview-banner')).toHaveCount(0)
+      await expect(page.getByTestId('plan-none')).toBeVisible()
+      await expect(page.locator('[data-testid^="plan-session-"]')).toHaveCount(0)
+    } else await expect(page.getByTestId('plan-preview-banner')).toBeVisible()
     await expect(page.getByTestId('plan-retest')).toBeVisible()
     const text = await page.getByTestId('plan-preview').innerText()
     expect(text).not.toMatch(/plan\.[a-z]+\.|\{\{/)
@@ -167,6 +173,7 @@ test.describe('Bildschirm Plan (Vorschau)', () => {
   })
 
   test('Disziplin ohne Pilotregeln: ehrlicher Hinweis statt Plan', async ({ page }) => {
+    test.skip(!PLAN_ON, PLAN_OFF_REASON)
     await openDemo(page)
     await page.evaluate(() => {
       const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
@@ -232,6 +239,7 @@ test.describe('Pilot Hybrid (Etappe 9d)', () => {
 })
 
 test('Bildschirm Plan: HYROX zeigt Hinweise zur Studienlage mit Quellen', async ({ page }) => {
+  test.skip(!PLAN_ON, PLAN_OFF_REASON)
   await openDemo(page)
   await page.evaluate(() => {
     const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
