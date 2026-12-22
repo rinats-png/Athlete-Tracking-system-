@@ -4737,7 +4737,9 @@
     "rest": "Vila efter setet",
     "restDefault": "Vila: standard",
     "restN": "{{s}} s vila",
-    "pair": "Växla med övningen före"
+    "pair": "Växla med övningen före",
+    "warmupAdd": "Börja med en uppvärmning i rörelse",
+    "warmupAbout": "Fyra övningar i rörelse, ett set av varje utan vila. Urvalet och repetitionerna är vårt eget förslag."
   },
   "aiConsent": {
     "title": "Samtycke: låt en språkmodell formulera texter",

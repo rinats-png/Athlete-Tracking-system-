@@ -4737,7 +4737,9 @@
     "rest": "Descanso tras la serie",
     "restDefault": "Descanso: predeterminado",
     "restN": "{{s}} s de descanso",
-    "pair": "Alternar con el ejercicio anterior"
+    "pair": "Alternar con el ejercicio anterior",
+    "warmupAdd": "Empezar con un calentamiento en movimiento",
+    "warmupAbout": "Cuatro ejercicios en movimiento, una serie de cada uno sin pausa. La selección y las repeticiones son nuestra propia propuesta."
   },
   "aiConsent": {
     "title": "Consentimiento: que un modelo de lenguaje redacte textos",

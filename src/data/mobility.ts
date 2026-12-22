@@ -47,3 +47,18 @@ export function notesFor(pattern: string | null, disciplineId: string | null): M
   const about = pattern === 'MOBILITY_ROM' ? 'mobility' : pattern && STABILITY.has(pattern) ? 'stability' : null
   return METHOD_NOTES.filter((n) => n.about === about && (n.disciplines == null || (disciplineId != null && n.disciplines.includes(disciplineId))))
 }
+
+/**
+ * Bewegtes Aufwärmen (Methode 37): eine feste Folge aus bewegten Übungen, je
+ * ein Satz. Auswahl und Reihenfolge sind unsere Vorgabe, die Wiederholungen
+ * stehen so in der Übungsdatenbank; belegt ist nur der Satz `warmup` oben.
+ */
+export const WARMUP_FLOW: { status: 'unreviewed' | 'reviewed'; steps: readonly { exerciseId: string; reps: string }[] } = {
+  status: 'unreviewed',
+  steps: [
+    { exerciseId: 'EX_MOB_104_KATZE_KUH_SEGMENTALE_WIRBELS', reps: '8–12' },
+    { exerciseId: 'EX_MOB_099_90_90_HIP_SWITCH', reps: '5–10' },
+    { exerciseId: 'EX_MOB_100_SPRUNGGELENK_DORSALFLEXIONS_', reps: '10–15' },
+    { exerciseId: 'EX_MOB_106_AKTIVE_BEINSCHWINGEN', reps: '10–15' },
+  ],
+}

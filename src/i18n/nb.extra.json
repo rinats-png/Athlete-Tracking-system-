@@ -4737,7 +4737,9 @@
     "rest": "Pause etter settet",
     "restDefault": "Pause: standard",
     "restN": "{{s}} s pause",
-    "pair": "Veksle med øvelsen før"
+    "pair": "Veksle med øvelsen før",
+    "warmupAdd": "Start med en oppvarming i bevegelse",
+    "warmupAbout": "Fire øvelser i bevegelse, ett sett av hver uten pause. Utvalget og repetisjonene er vårt eget forslag."
   },
   "aiConsent": {
     "title": "Samtykke: la en språkmodell formulere tekster",

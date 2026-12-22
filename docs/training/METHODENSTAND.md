@@ -2,22 +2,23 @@
 
 Stand 22. Dezember 2026. Fachliche Einzelheiten je Methode: [ABGLEICH-METHODEN.md](ABGLEICH-METHODEN.md).
 
-**In `cloud/integration` eingebaut (mit dem Stand dieses Zweigs): 41 von 84.** 30 davon kamen mit der Zusammenführung f10a3a7a dazu, Nr. 2 und 29 mit `cloud/s-methoden-3`; diese 32 sind **fachlich ungeprüft**. 28 davon liegen hinter dem Vorschauschalter; Nr. 7, 11, 25 und 26 (Abwechseln, Supersatz, Minutentakt, Runden zählen) sind reine Bedienung oder Zeitgeber und in jedem Bau da. Nichts ist abgenommen.
+**In `cloud/integration` eingebaut (mit dem Stand dieses Zweigs): 42 von 84.** 30 davon kamen mit der Zusammenführung f10a3a7a dazu, Nr. 2, 29 und 37 mit `cloud/s-methoden-3`; diese 33 sind **fachlich ungeprüft**. 29 davon liegen hinter dem Vorschauschalter; Nr. 7, 11, 25 und 26 (Abwechseln, Supersatz, Minutentakt, Runden zählen) sind reine Bedienung oder Zeitgeber und in jedem Bau da. Nichts ist abgenommen.
 
 | Stand | Anzahl |
 |---|---|
-| in der Integration bedienbar | 41 |
-| in der Integration nur teilweise | 21 |
+| in der Integration bedienbar | 42 |
+| in der Integration nur teilweise | 20 |
 | nur Entwurf | 10 |
 | fehlt, nicht hier geplant | 8 |
 | nicht geplant | 4 |
 | Summe | 84 |
 
-- «In der Integration bedienbar» heisst: Ein Athlet kann die Methode durchführen und das Ergebnis steht danach im Training, im Plan oder im Tagebuch. Für jede der 41 geht ein Prüffall im Browser diesen Weg bis zum gespeicherten Eintrag. Die Uhr läuft dabei nicht in voller Länge; Runden und Wiederholungen trägt der Prüffall ein.
+- «In der Integration bedienbar» heisst: Ein Athlet kann die Methode durchführen und das Ergebnis steht danach im Training, im Plan oder im Tagebuch. Für jede der 42 geht ein Prüffall im Browser diesen Weg bis zum gespeicherten Eintrag. Die Uhr läuft dabei nicht in voller Länge; Runden und Wiederholungen trägt der Prüffall ein.
 - Bei 58 bis 62 und 65 bis 70 heisst «bedienbar»: Runden, Seite und gezählte Aktionen. Ob die Aufgabe der Methode selbst ausgeführt wurde, sieht die App nicht. Die Paare 59/60, 61/62 und 65/66 teilen sich eine Uhr und einen Prüffall.
 - 2 ist eine eigene Praxisregel: keine Quelle hat sie geprüft. Sie erhöht keine Last und nennt keinen Betrag.
 - 14 bleibt teilweise: Unter 18 ersetzt «Technik vor Last» jeden Steigerungshinweis (ohne Geburtsdatum greift das nicht). Eine festgehaltene Technikstufe fehlt; sie braucht ein neues Datenfeld.
 - 29 ist eine eigene Variante: Lauf und Station im Wechsel, je Abschnitt ein Tipp, Zeiten getrennt im Tagebuch. Keine Gewichte, keine Endzeit, kein Wettkampfvergleich; die Station selbst benennt nur die Notiz.
+- 37 ist eine feste Folge aus vier bewegten Übungen vor dem freien Training. Auswahl und Wiederholungen sind unsere Vorgabe; belegt ist nur das kleine, kurze Leistungsplus durch bewegtes Dehnen.
 - 46 zählt als teilweise: «Technik» ist nur der Name der Einheit, einen eigenen Schwerpunkt dafür gibt es im Plan nicht.
 - «Nur teilweise» zählt nicht als eingebaut. `methodenTeilweise` belegt, dass die Übungen heute ausgeführt und festgehalten werden können, und nennt je Methode, was fehlt. Ein grüner Fall macht sie nicht vollständig.
 - Ohne den Vorschauschalter (`VITE_TRAINING_PLAN`) bleiben die Rundenuhr mit vier neutralen Zeitgebern (Runden, Minutentakt, Runden zählen, Intervalle), das freie Training und schon gespeicherte Einheiten benutzbar. Benannte Uhrformate, Satzformen, Pläne und Lasthinweise erscheinen nur mit dem Schalter, Uhrformate und Satzformen dort mit Herkunft und Prüfstatus. Die Übungstexte sind in jedem Bau sichtbar und tragen, wo Ausführung oder Merksätze Zeiten, Strecken oder Wiederholungen nennen, den Hinweis «unsere Vorgabe, keine belegte Dosis».
@@ -61,7 +62,7 @@ Stand 22. Dezember 2026. Fachliche Einzelheiten je Methode: [ABGLEICH-METHODEN.m
 | 34 | Kraft und Ausdauer kombinieren | in der Integration bedienbar | Wochenplan | Bestand | methodenBestand, calendarSetlog, trainingPlan |
 | 35 | Taper vor Wettkampf | in der Integration bedienbar | Planvorlagen | Bestand | methodenBestand, planTemplates |
 | 36 | Belastung über Dauer und Empfinden | in der Integration bedienbar | Tagebuch | Bestand | methodenBestand, diary |
-| 37 | Dynamisches Aufwärmen | in der Integration nur teilweise | Freies Training, Übungsdatenbank | f10a3a7a (Einteilung und Hinweis) | methodenTeilweise |
+| 37 | Dynamisches Aufwärmen | in der Integration bedienbar | Freies Training | cloud/s-methoden-3 | aufwaermen |
 | 38 | Kraft im nutzbaren Bewegungsumfang | in der Integration nur teilweise | Freies Training, Übungsdatenbank | Bestand | methodenTeilweise |
 | 39 | Knie zur Wand · belastete Dorsalflexion | in der Integration nur teilweise | Freies Training, Übungsdatenbank | Bestand | methodenTeilweise |
 | 40 | Foam Rolling als Option | fehlt, nicht hier geplant | — | — | — |

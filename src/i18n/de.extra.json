@@ -4737,7 +4737,9 @@
     "rest": "Pause nach dem Satz",
     "restDefault": "Pause: Vorgabe",
     "restN": "{{s}} s Pause",
-    "pair": "Mit der Übung davor abwechseln"
+    "pair": "Mit der Übung davor abwechseln",
+    "warmupAdd": "Bewegtes Aufwärmen voranstellen",
+    "warmupAbout": "Vier bewegte Übungen, je ein Satz ohne Pause. Auswahl und Wiederholungen sind unsere Vorgabe."
   },
   "aiConsent": {
     "title": "Einwilligung: Texte von einem Sprachmodell formulieren lassen",

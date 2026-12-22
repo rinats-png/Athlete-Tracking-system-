@@ -8,7 +8,8 @@ import { Thumb } from '@/components/ui/PhotoCard'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { readActiveWorkout } from '@/lib/activeWorkout'
-import { planMode } from '@/domain/planMode'
+import { planMode, statusVisible } from '@/domain/planMode'
+import { METHOD_NOTES, WARMUP_FLOW } from '@/data/mobility'
 import { libraryPlanUsable, librarySession } from '@/domain/library'
 import { diaryKindOfSession } from '@/domain/activeWorkout'
 import { canStartCustom, customSession, MAX_FREE_EXERCISES, removePick, wholeRepsInput, type FreePick } from '@/domain/freeSession'
@@ -54,6 +55,7 @@ import { isMinor } from '@/domain/minor'
  */
 const field = 'mt-1.5 block min-h-11 w-full rounded-md border border-line bg-surface px-3 text-[16px]'
 const freeId = () => `free-${Date.now().toString(36)}`
+const WARMUP_NOTE = METHOD_NOTES.find((n) => n.id === 'warmup')!
 const off = () => planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off'
 
 export function FreeCatalogScreen() {
@@ -151,6 +153,16 @@ export function FreeBuildScreen() {
     return exercises.filter((e) => e.name.toLowerCase().includes(q) && !picks.some((p) => p.exerciseId === e.id)).slice(0, 8)
   }, [exercises, query, picks])
 
+  // Bewegtes Aufwärmen steht vorn; schon Gewähltes kommt nicht doppelt.
+  const warmup = useMemo((): FreePick[] => {
+    if (!exercises || !statusVisible(WARMUP_FLOW.status, planMode(import.meta.env?.VITE_TRAINING_PLAN))) return []
+    if (WARMUP_FLOW.steps.some((s) => picks.some((p) => p.exerciseId === s.exerciseId))) return []
+    return WARMUP_FLOW.steps.flatMap((s) => {
+      const e = exercises.find((x) => x.id === s.exerciseId)
+      return e ? [{ exerciseId: e.id, name: e.name, sets: 1, reps: s.reps, restS: 0 }] : []
+    })
+  }, [exercises, picks])
+
   const update = (i: number, patch: Partial<FreePick>) => setPicks(picks.map((p, j) => (j === i ? { ...p, ...patch } : p)))
   const start = () => {
     if (!canStartCustom(title, picks)) return
@@ -174,6 +186,17 @@ export function FreeBuildScreen() {
             <button type="button" onClick={() => { setPicks([...picks, { exerciseId: '', name: query.trim().slice(0, 60), sets: 3, reps: null }]); setQuery('') }} data-testid="free-add-own" className="inline-flex min-h-11 items-center gap-2 text-[13px] text-accent-text underline underline-offset-2">
               <Plus size={14} aria-hidden />{t('free.addOwn', { name: query.trim().slice(0, 60) })}
             </button>
+          )}
+          {warmup.length > 0 && picks.length + warmup.length <= MAX_FREE_EXERCISES && (
+            <div data-testid="free-warmup">
+              <button type="button" onClick={() => setPicks([...warmup, ...picks])} data-testid="free-warmup-add" className="inline-flex min-h-11 items-center gap-2 text-[13px] text-accent-text underline underline-offset-2">
+                <Plus size={14} aria-hidden />{t('free.warmupAdd')}
+              </button>
+              <p className="text-[12px] text-ink-secondary">
+                {t('free.warmupAbout')} {t('lib.methodNote.warmup')}{' '}
+                {WARMUP_NOTE.sources.map((x) => <a key={x.url} href={x.url} target="_blank" rel="noopener noreferrer" className="text-accent-text underline underline-offset-2">{t('setlog.format.source', { name: x.label })}</a>)}
+              </p>
+            </div>
           )}
           {!exercises && <p className="text-[13px] text-ink-secondary">{t('lib.loading')}</p>}
           {hits.length > 0 && (

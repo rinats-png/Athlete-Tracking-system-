@@ -4737,7 +4737,9 @@
     "rest": "Rust na de set",
     "restDefault": "Rust: standaard",
     "restN": "{{s}} s rust",
-    "pair": "Afwisselen met de vorige oefening"
+    "pair": "Afwisselen met de vorige oefening",
+    "warmupAdd": "Begin met een bewegende warming-up",
+    "warmupAbout": "Vier bewegende oefeningen, elk één set zonder rust. De keuze en de herhalingen zijn ons eigen voorstel."
   },
   "aiConsent": {
     "title": "Toestemming: teksten laten formuleren door een taalmodel",

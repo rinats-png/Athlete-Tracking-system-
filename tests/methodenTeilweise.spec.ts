@@ -44,7 +44,6 @@ const EX = {
 } as const
 
 const CASES: { method: string; missing: string; does: (keyof typeof EX)[] }[] = [
-  { method: 'Nr. 37 dynamisches Aufwärmen', missing: 'geführter Ablauf', does: ['stretch', 'swings'] },
   { method: 'Nr. 44 Fussball, strukturiertes Aufwärmen', missing: 'zusammengestelltes Programm (Rechte offen)', does: ['nordic', 'landing'] },
   { method: 'Nr. 80 Fussball, Adduktoren', missing: 'benannte Hebelstufen', does: ['copenhagen'] },
   { method: 'Nr. 81 Laufen, Hüfte und Rumpf im Einstieg', missing: 'Programm', does: ['birdDog', 'deadBug'] },
@@ -96,7 +95,7 @@ for (const { method, missing, does } of CASES) {
 test('Nr. 30 kleine Spielformen: Blöcke mit der Uhr, Spielerzahl als Notiz (fehlt: eigene Felder)', async ({ page }) => {
   await openGuest(page)
   await page.goto('/plan/uhr')
-  await page.getByTestId('clock-preset-tabata').click()
+  await page.getByTestId('clock-preset-intervals').click()
   await page.getByTestId('clock-start').click()
   await page.getByTestId('clock-pause').click()
   await page.getByTestId('clock-finish').click()

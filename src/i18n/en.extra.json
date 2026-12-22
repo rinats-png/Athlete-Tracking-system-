@@ -4737,7 +4737,9 @@
     "rest": "Rest after each set",
     "restDefault": "Rest: default",
     "restN": "{{s}} s rest",
-    "pair": "Alternate with the exercise before"
+    "pair": "Alternate with the exercise before",
+    "warmupAdd": "Put a moving warm-up first",
+    "warmupAbout": "Four moving exercises, one set each without rest. The selection and repetitions are our own suggestion."
   },
   "aiConsent": {
     "title": "Consent: have texts phrased by a language model",
