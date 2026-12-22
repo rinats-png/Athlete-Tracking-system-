@@ -21,10 +21,15 @@ test('Sprint-Drag-Carry: Nachstellschritt ohne Kreuzen, Start in Bauchlage, Umke
   expect(text.de).toContain('ohne die Füsse zu kreuzen')
   expect(text.de).not.toMatch(/überkreuz/i)
   uebersetzt(text.en)
-  const [start, , seitlich] = schritte('sprint_drag_carry')
+  // Regel je Teilstrecke nach army.mil/aft: beim Schlitten und beim Tragen gilt eine andere.
+  const [start, schlitten, seitlich, tragen, ende] = schritte('sprint_drag_carry')
   expect(start.de).toMatch(/Bauchlage.*Fuss und Hand/)
-  expect(seitlich.de).toContain('ohne die Füsse zu kreuzen')
-  for (const s of [start, seitlich]) uebersetzt(s.en)
+  expect(schlitten.de).toContain('der ganze Schlitten')
+  expect(seitlich.de).toMatch(/ohne die Füsse zu kreuzen.*Fuss und Hand.*dieselbe Richtung/)
+  expect(tragen.de).toContain('mit einem Fuss')
+  expect(tragen.de).not.toContain('Hand')
+  expect(ende.de).toContain('Fuss und Hand')
+  for (const s of [start, schlitten, seitlich, tragen, ende]) uebersetzt(s.en)
 })
 
 test('100 m Rücken, Brust, Schmetterling: drei Wenden auf der Kurzbahn, eine auf der Langbahn', () => {

@@ -2491,9 +2491,9 @@
     "en": "Five 50 m shuttles with changing tasks: sprint, sled drag, lateral run, carry, sprint. The only test in the battery that loads strength and endurance in one run.",
     "de": "Fünf Pendelstrecken über je 50 m mit wechselnder Aufgabe: Sprint, Schlittenziehen, seitliches Laufen, Tragen, Sprint. Der einzige Test der Batterie, der Kraft und Ausdauer im selben Durchgang belastet."
   },
-  "On a 25 m lane, each task down and back: sprint · drag a 41 kg sled backwards · lateral shuffle without crossing the feet or bringing them together · carry two 18 kg kettlebells · sprint. No rest between segments, timed from the start to the final line. Record weights and surface: sled friction differs considerably between artificial turf and a gym floor.": {
-    "en": "On a 25 m lane, each task down and back: sprint · drag a 41 kg sled backwards · lateral shuffle without crossing the feet or bringing them together · carry two 18 kg kettlebells · sprint. No rest between segments, timed from the start to the final line. Record weights and surface: sled friction differs considerably between artificial turf and a gym floor.",
-    "de": "Auf einer 25-m-Strecke, jede Aufgabe hin und zurück: Sprint · Schlitten mit 41 kg rückwärts ziehen · seitliche Nachstellschritte, ohne die Füsse zu kreuzen oder zusammenzuführen · zwei Kettlebells zu je 18 kg tragen · Sprint. Ohne Pause zwischen den Abschnitten, Zeit vom Start bis zur letzten Linie. Gewichte und Bodenbelag festhalten: Schlittenreibung auf Kunstrasen und auf Hallenboden unterscheidet sich erheblich."
+  "On a 25 m lane, each task down and back: sprint · drag a 41 kg sled backwards · lateral shuffle without crossing the feet · carry two 18 kg kettlebells · sprint. No rest between segments, timed from the start to the final line. Record weights and surface: sled friction differs considerably between artificial turf and a gym floor.": {
+    "en": "On a 25 m lane, each task down and back: sprint · drag a 41 kg sled backwards · lateral shuffle without crossing the feet · carry two 18 kg kettlebells · sprint. No rest between segments, timed from the start to the final line. Record weights and surface: sled friction differs considerably between artificial turf and a gym floor.",
+    "de": "Auf einer 25-m-Strecke, jede Aufgabe hin und zurück: Sprint · Schlitten mit 41 kg rückwärts ziehen · seitliche Nachstellschritte, ohne die Füsse zu kreuzen · zwei Kettlebells zu je 18 kg tragen · Sprint. Ohne Pause zwischen den Abschnitten, Zeit vom Start bis zur letzten Linie. Gewichte und Bodenbelag festhalten: Schlittenreibung auf Kunstrasen und auf Hallenboden unterscheidet sich erheblich."
   },
   "25 m lane, sled with 41 kg, two 18 kg kettlebells, stopwatch": {
     "en": "25 m lane, sled with 41 kg, two 18 kg kettlebells, stopwatch",
@@ -7059,25 +7059,25 @@
     "en": "25-m lane, sled, kettlebells/loads according to AFT.",
     "de": "25-m-Bahn, Schlitten, Kettlebells/Lasten gemäß AFT."
   },
-  "Start lying face down, then sprint there and back. Turn at the 25 m line with a foot and a hand touching it.": {
-    "en": "Start lying face down, then sprint there and back. Turn at the 25 m line with a foot and a hand touching it.",
-    "de": "Start in Bauchlage, dann Sprint hin und zurück. An der 25-m-Linie mit Fuss und Hand umkehren."
+  "Start lying face down with the head behind the start line, then sprint there and back. Touch the 25 m line with foot and hand.": {
+    "en": "Start lying face down with the head behind the start line, then sprint there and back. Touch the 25 m line with foot and hand.",
+    "de": "Start in Bauchlage, Kopf hinter der Startlinie, dann Sprint hin und zurück. Die 25-m-Linie mit Fuss und Hand berühren."
   },
-  "Drag the sled.": {
-    "en": "Drag the sled.",
-    "de": "Schlitten ziehen."
+  "Drag the sled. Turn once the entire sled is across the 25 m line.": {
+    "en": "Drag the sled. Turn once the entire sled is across the 25 m line.",
+    "de": "Schlitten ziehen. Umkehren, wenn der ganze Schlitten über der 25-m-Linie ist."
   },
-  "Lateral shuffle without crossing the feet or bringing them together.": {
-    "en": "Lateral shuffle without crossing the feet or bringing them together.",
-    "de": "Seitliche Nachstellschritte, ohne die Füsse zu kreuzen oder zusammenzuführen."
+  "Lateral shuffle without crossing the feet. Touch the 25 m line with foot and hand, and face the same direction on the way back.": {
+    "en": "Lateral shuffle without crossing the feet. Touch the 25 m line with foot and hand, and face the same direction on the way back.",
+    "de": "Seitliche Nachstellschritte, ohne die Füsse zu kreuzen. Die 25-m-Linie mit Fuss und Hand berühren, auf dem Rückweg in dieselbe Richtung blicken."
   },
-  "Carry the kettlebells.": {
-    "en": "Carry the kettlebells.",
-    "de": "Kettlebells tragen."
+  "Carry the kettlebells. At the 25 m line, step on or over it with one foot.": {
+    "en": "Carry the kettlebells. At the 25 m line, step on or over it with one foot.",
+    "de": "Kettlebells tragen. An der 25-m-Linie mit einem Fuss auf oder über die Linie treten."
   },
-  "final sprint; use the exact current AFT order.": {
-    "en": "final sprint; use the exact current AFT order.",
-    "de": "abschließender Sprint; genaue aktuelle AFT-Reihenfolge verwenden."
+  "Final sprint, again touching the 25 m line with foot and hand. Keep to the current AFT order.": {
+    "en": "Final sprint, again touching the 25 m line with foot and hand. Keep to the current AFT order.",
+    "de": "Abschliessender Sprint, wieder mit Fuss und Hand an der 25-m-Linie. Die aktuelle AFT-Reihenfolge einhalten."
   },
   "25-m lane with several out-and-back sections.": {
     "en": "25-m lane with several out-and-back sections.",
