@@ -1,0 +1,194 @@
+import { expect, test } from '@playwright/test'
+import { directionOf } from '../src/data/metricDirection'
+import { compareToReferences, REFERENCES } from '../src/data/references'
+import { lookupCandidate } from '../src/domain/benchmark'
+import { rateResult } from '../src/domain/rating'
+import {
+  ageAt, percentileShort, ratingFromBand, referenceStampOf, ruleIdOf, selectForResult, selectReferences, subjectOf,
+  type RatingContext,
+} from '../src/domain/referenceSelection'
+import { radarProfile } from '../src/lib/scoring'
+import { resultsToCsv } from '../src/lib/export/csv'
+import { CURRENT_SCHEMA_VERSION, emptyData, parseStoredData } from '../src/lib/store/schema'
+import type { StoredResult } from '../src/lib/store/localStore'
+
+/** Umbau Welle 1: Beispiele 1–8 des Datenvertrags, Auswahl, Alter, Migration. Reine Fachlogik, fiktive Daten. */
+
+const result = (testSlug: string, metrics: Record<string, number>, over: Partial<StoredResult> = {}): StoredResult =>
+  ({
+    id: 'r1', testSlug, performedAt: '2026-05-01T09:00:00.000Z', values: {}, metrics, score: Object.values(metrics)[0],
+    bodyWeightKg: 75, ageYears: 25, sex: 'male', assessmentId: null, attempts: [], attemptSelection: null,
+    createdAt: '2026-05-01T09:00:00.000Z', ...over,
+  }) as StoredResult
+const ctx = (disciplineIds: string[] = [], over: Partial<RatingContext> = {}): RatingContext => ({ sex: 'male', birthDate: null, disciplineIds, ...over })
+const SJFT = 'special_judo_fitness_test'
+const asOf = new Date('2026-06-01T00:00:00Z')
+const axis = (results: StoredResult[], mode: 'population' | 'personal_best', id: string, sport: string | null, context?: RatingContext) =>
+  radarProfile(results, mode, asOf, sport, context).find((a) => a.axisId === id)
+
+test('1: Richtung je Kennzahl', () => {
+  expect(directionOf(SJFT, 'totalThrows')).toBe('higher_is_better')
+  expect(directionOf(SJFT, 'sjft_index')).toBe('lower_is_better')
+  expect(directionOf('farmers_carry', 'load_relative')).toBe('higher_is_better')
+  expect(directionOf('swim_incremental', 'strokeLengthM')).toBe('higher_is_better')
+  expect(directionOf('wingate_30s', 'fatigue_index_percent')).toBe('lower_is_better')
+  expect(directionOf('cooper_12min', 'vo2max_ml_kg_min')).toBe('higher_is_better')
+  expect(directionOf('row_2000m', 'avg_power_w')).toBe('higher_is_better')
+})
+
+test('2: Eigenvergleich nimmt die grösste Wurfzahl als Bestleistung', () => {
+  const list = [
+    result(SJFT, { totalThrows: 26 }, { id: 'a', performedAt: '2026-03-01T09:00:00.000Z' }),
+    result(SJFT, { totalThrows: 30 }, { id: 'b', performedAt: '2026-04-01T09:00:00.000Z' }),
+  ]
+  expect(axis(list, 'personal_best', 'power', null)?.score).toBe(100)
+})
+
+test('3 und 4: Bänder sind nicht invertiert', () => {
+  const judo = (totalThrows: number) => rateResult(result(SJFT, { totalThrows }, { ageYears: 16 }), ctx(['judo'])).level
+  expect(judo(20)).toBe('weak')
+  expect(judo(31)).toBe('elite')
+  const swft = (swft_index: number) => rateResult(result('special_wrestling_fitness_test', { swft_index }), ctx(['wrestling'])).level
+  expect(swft(9)).toBe('elite')
+  expect(swft(18)).toBe('weak')
+})
+
+test('5: ohne Alter keine Altersgruppe und kein Ersatzwert', () => {
+  const r = result(SJFT, { sjft_index: 12 }, { ageYears: null })
+  const selection = selectForResult(r, ctx(['judo']))
+  expect(selection.primary).toBeNull()
+  expect(selection.gap).toBe('no_age')
+  expect(selection.excluded.age_unknown).toBeGreaterThan(0)
+})
+
+test('6: ohne Geschlecht keine geschlechtsgetrennte Gruppe', () => {
+  for (const sex of [null, 'other'] as const) {
+    const selection = selectReferences('cooper_12min', { distanceM: 2600, vo2max_ml_kg_min: 45 }, { sex, ageYears: 25, disciplineIds: ['karate'] })
+    expect(selection.all.every((c) => c.comparison.entry.sex === 'all')).toBe(true)
+    expect(selection.excluded.sex_unknown).toBeGreaterThan(0)
+  }
+})
+
+test('7: Ergebnis, Radar, Bericht und CSV nennen dieselbe Regel und dasselbe Perzentil', () => {
+  const context = ctx(['mma'])
+  const r = result('countermovement_jump', { jumpHeightCm: 35 })
+  const rating = rateResult(r, context)
+  const candidate = lookupCandidate(r, context)!
+  expect(ruleIdOf(rating.comparison!.entry)).toBe(candidate.ruleId)
+  expect(axis([r], 'population', 'power', 'mma', context)?.score).toBe(Math.round(candidate.comparison.percentile! * 10) / 10)
+  const data = emptyData().athletes[0]
+  data.profile = { ...data.profile, sex: 'male', disciplineId: 'mma' }
+  data.results = [{ ...r, protocol: {} as StoredResult['protocol'], context: {} as StoredResult['context'] }]
+  const csv = resultsToCsv({ ...data, branding: emptyData().branding } as Parameters<typeof resultsToCsv>[0], 'de')
+  expect(csv).toContain(candidate.ruleId)
+  expect(csv).toContain(String(candidate.comparison.percentile))
+  expect(csv).toContain('MMA — Elitekohorte')
+  expect(csv).toContain(',model,')
+  expect(percentileShort(candidate.comparison)).toMatch(/^≈P\d+$/)
+})
+
+test('8: Alter zum Messdatum, nicht zum heutigen Tag', () => {
+  const r = result(SJFT, { sjft_index: 12 }, { performedAt: '2023-06-01T09:00:00.000Z', ageYears: 20 })
+  const context = ctx(['judo'], { birthDate: '2006-01-15' })
+  expect(subjectOf(r, context).ageYears).toBe(17)
+  expect(rateResult(r, context).comparison?.entry.ageMax).toBe(17)
+  expect(r.ageYears).toBe(20)
+})
+
+test('Alter: Geburtstag, Schaltjahr, Zukunft, unvollständig, Bereichsende', () => {
+  expect(ageAt('2008-05-02', '2026-05-01T12:00:00Z')).toBe(17)
+  expect(ageAt('2008-05-01', '2026-05-01T12:00:00Z')).toBe(18)
+  expect(ageAt('2008-02-29', '2026-02-28T12:00:00Z')).toBe(17)
+  expect(ageAt('2008-02-29', '2026-03-01T12:00:00Z')).toBe(18)
+  expect(ageAt('2030-01-01', '2026-05-01T12:00:00Z')).toBeNull()
+  for (const bad of [null, '', '2008', '2008-13-01', '2007-02-29']) expect(ageAt(bad, '2026-05-01T12:00:00Z')).toBeNull()
+  const cooper = (age: number) => selectReferences('cooper_12min', { distanceM: 2000 }, { sex: 'male', ageYears: age, disciplineIds: [] }).primary?.comparison.entry
+  expect(cooper(29)?.ageMax).toBe(29)
+  expect(cooper(30)?.ageMin).toBe(30)
+})
+
+test('Auswahl ist von der Dateireihenfolge unabhängig', () => {
+  const subjects = ['mma', 'judo', 'wrestling', 'karate', 'bjj', 'taekwondo'].map((d) => ({ sex: 'male' as const, ageYears: 25, disciplineIds: [d] }))
+  const cases: [string, Record<string, number>][] = [
+    ['cooper_12min', { distanceM: 2600, vo2max_ml_kg_min: 50 }],
+    [SJFT, { sjft_index: 12, totalThrows: 27 }],
+    ['grip_strength', { gripKg: 50 }],
+    ['countermovement_jump', { jumpHeightCm: 35 }],
+  ]
+  const snapshot = () => JSON.stringify(subjects.flatMap((s) => cases.map(([slug, v]) => {
+    const sel = selectReferences(slug, v, s)
+    return [sel.primary?.ruleId, sel.percentile?.ruleId, sel.all.map((c) => c.ruleId)]
+  })))
+  const before = snapshot()
+  const original = [...REFERENCES]
+  try {
+    for (let seed = 1; seed <= 20; seed++) {
+      let x = seed
+      for (let i = REFERENCES.length - 1; i > 0; i--) {
+        x = (x * 48271) % 2147483647
+        const j = x % (i + 1)
+        ;[REFERENCES[i], REFERENCES[j]] = [REFERENCES[j], REFERENCES[i]]
+      }
+      expect(snapshot()).toBe(before)
+    }
+  } finally {
+    REFERENCES.splice(0, REFERENCES.length, ...original)
+  }
+})
+
+test('Regelkennungen sind eindeutig', () => {
+  expect(new Set(REFERENCES.map(ruleIdOf)).size).toBe(REFERENCES.length)
+})
+
+test('Perzentile nur im belegten Bereich, nie P0 oder P100', () => {
+  for (const entry of REFERENCES.filter((e) => e.method === 'percentiles' || e.method === 'mean_sd')) {
+    for (const value of [0.001, 1e6]) {
+      const hit = compareToReferences(entry.testSlug === '*' ? 'cooper_12min' : entry.testSlug, entry.metricKey, value, 'higher_is_better', entry.sex === 'all' ? 'male' : entry.sex, entry.ageMin, entry.disciplineIds?.[0] ?? null).find((c) => c.entry === entry)!
+      if (entry.method === 'percentiles') expect(hit.percentile).toBeNull()
+      else {
+        expect(hit.percentile!).toBeGreaterThanOrEqual(1)
+        expect(hit.percentile!).toBeLessThanOrEqual(99)
+      }
+    }
+  }
+})
+
+test('Stufe einer Bandtabelle folgt der Richtung der Kennzahl', () => {
+  for (const entry of REFERENCES.filter((e) => e.method === 'bands')) {
+    const levels = entry.bands!.map((band) => ['weak', 'average', 'good', 'very_good', 'elite'].indexOf(ratingFromBand({ entry, band, percentile: null, sdFromMean: null, percentOfAnchor: null, percentFromMedian: null })!))
+    const slug = entry.testSlug
+    const sign = directionOf(slug, entry.metricKey) === 'higher_is_better' ? 1 : -1
+    for (let i = 1; i < levels.length; i++) expect((levels[i] - levels[i - 1]) * sign, `${slug} ${entry.metricKey}`).toBeGreaterThanOrEqual(0)
+    // Mehr Bänder als Stufen dürfen sich eine Stufe teilen; die Enden nicht.
+    expect((levels.at(-1)! - levels[0]) * sign).toBeGreaterThan(0)
+  }
+})
+
+test('Schema 50: Referenzstempel, Wiederholung und Rückweg', () => {
+  expect(CURRENT_SCHEMA_VERSION).toBe(50)
+  const old = emptyData() as any
+  old.version = 49
+  const stored = result(SJFT, { sjft_index: 12 }, { ageYears: 25 })
+  old.athletes[0].results = [stored]
+  const original = JSON.parse(JSON.stringify(old))
+  const up = parseStoredData(old).data!
+  expect(up.version).toBe(50)
+  expect(old).toEqual(original)
+  expect(up.athletes[0].results[0].metrics).toEqual(stored.metrics)
+  expect(up.athletes[0].results[0].reference ?? null).toBeNull()
+  // Wiederholung: ein zweiter Durchlauf ändert nichts.
+  expect(parseStoredData(JSON.parse(JSON.stringify(up))).data).toEqual(up)
+  // Mit Stempel: bleibt beim Lesen erhalten.
+  const stamp = referenceStampOf(up.athletes[0].results[0] as StoredResult, ctx(['judo']))!
+  expect(stamp.ruleId).toContain('sjft_index')
+  up.athletes[0].results[0].reference = stamp
+  const again = parseStoredData(JSON.parse(JSON.stringify(up))).data!
+  expect(again.athletes[0].results[0].reference).toEqual(stamp)
+  // Rückweg: ohne Stempel und mit alter Versionsnummer steht wieder der Ausgangsbestand da.
+  const down = JSON.parse(JSON.stringify(again))
+  down.version = 49
+  delete down.athletes[0].results[0].reference
+  expect(parseStoredData(down).data).toEqual(parseStoredData(original).data)
+  // Ein neuerer Bestand wird nicht angefasst.
+  expect(parseStoredData({ ...again, version: 51 }).report.fromNewerVersion).toBe(true)
+})
