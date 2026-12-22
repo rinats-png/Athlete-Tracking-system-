@@ -102,6 +102,14 @@ test.describe('Verpflegung je Einheit', () => {
     expect(f.massLossPct).toBe(2)
   })
 
+  test('ohne Trinkmenge keine Schweissrate, der Masseverlust bleibt', () => {
+    const ohne = sessionFueling(session('b', 60, { massBeforeKg: 70, massAfterKg: 69 }), TODAY)
+    expect(ohne.sweatRateLph).toBeNull()
+    expect(ohne.massLossPct).toBe(1.4)
+    // Eine eingetragene Null ist eine Angabe.
+    expect(sessionFueling(session('c', 60, { fluidMl: 0, massBeforeKg: 70, massAfterKg: 69 }), TODAY).sweatRateLph).toBe(1)
+  })
+
   test('kurze Einheit: keine Spanne, also auch kein «darunter»', () => {
     expect(sessionFueling(session('b', 50, { carbsG: 0 }), TODAY).belowBand).toBeNull()
   })

@@ -125,12 +125,13 @@ function SessionFuelingPanel({ day }: { day: string }) {
                 {f.belowBand && ` · ${t('fueling.sessions.below')}`}
               </p>
               {f.energyFeel != null && <p className="mt-0.5 text-[11px] text-ink-muted">{t('fueling.sessions.feel', { score: f.energyFeel })}</p>}
-              {(f.sweatRateLph != null || f.giScore != null) && (
+              {(f.massLossPct != null || f.giScore != null) && (
                 <p className="mt-0.5 text-[11px] text-ink-muted">
-                  {f.sweatRateLph != null &&
-                    t('fueling.sessions.sweat', { rate: formatNumber(f.sweatRateLph, locale, 2), loss: formatNumber(f.massLossPct, locale, 1) })}
+                  {f.sweatRateLph != null
+                    ? t('fueling.sessions.sweat', { rate: formatNumber(f.sweatRateLph, locale, 2), loss: formatNumber(f.massLossPct, locale, 1) })
+                    : f.massLossPct != null && t('fueling.sessions.massLoss', { loss: formatNumber(f.massLossPct, locale, 1) })}
                   {f.massLossPct != null && f.massLossPct > 2 && ` · ${t('fueling.sessions.lossAbove2')}`}
-                  {f.sweatRateLph != null && f.giScore != null && ' · '}
+                  {f.massLossPct != null && f.giScore != null && ' · '}
                   {f.giScore != null && t('fueling.sessions.gi', { score: f.giScore })}
                 </p>
               )}
