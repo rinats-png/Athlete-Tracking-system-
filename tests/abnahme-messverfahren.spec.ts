@@ -14,6 +14,7 @@ import { runInsights } from '../src/domain/insightEngine'
 import { journey } from '../src/domain/journey'
 import { answer } from '../src/domain/askKydon'
 import { recentChanges } from '../src/domain/performanceView'
+import { assessPerformance } from '../src/domain/performanceAssessment'
 import { weekReview } from '../src/domain/weekReview'
 import { yearReview } from '../src/domain/yearReview'
 import { isPersonalBest, radarProfile } from '../src/lib/scoring'
@@ -85,6 +86,7 @@ test.describe('A03 Fachlogik: jede vergleichende Ausgabe', () => {
 
       expect(changeReport(all, neu)).toMatchObject({ verdict: 'first', previous: null, otherProtocol: 4 })
       expect(isPersonalBest(all, neu)).toBe(false)
+      expect(assessPerformance(all, neu)).toMatchObject({ stage: 'first', count: 1, otherProtocol: 4, previous: null, observed: null, tendency: null })
       expect(changeReport(all, neu).sincePrevious).toBeNull()
       expect(comparableResults(all, slug).map((r) => r.id)).toEqual(['n'])
       expect(personalBests(all)[0]).toMatchObject({ attempts: 1, result: { id: 'n' } })
@@ -249,6 +251,9 @@ test.describe('A03 Oberfläche', () => {
     const zeilen = page.getByRole('main').locator('table').last().locator('tbody tr')
     await expect(zeilen.first()).toBeVisible()
     await shot(page, 'vergleich-gemischt')
+    // Jonas (Handzeit 4,1 s) steht ausserhalb der Rangfolge, und die Seite sagt es.
+    await expect(zeilen).toHaveText([/^\s*1\s*Mara/, /^\s*2\s*Timo/])
+    await expect(page.getByRole('main')).toContainText('Nicht im Rang, weil mit anderer oder nicht angegebener Messmethode')
     // Anders Gemessene stehen nicht im Rang; die Zahl der Ausgelassenen wird genannt.
     await expect(zeilen.filter({ hasText: '4,1' })).toHaveCount(0)
   })

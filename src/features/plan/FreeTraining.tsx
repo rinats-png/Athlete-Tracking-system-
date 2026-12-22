@@ -11,7 +11,7 @@ import { readActiveWorkout } from '@/lib/activeWorkout'
 import { planMode } from '@/domain/planMode'
 import { libraryPlanUsable, librarySession } from '@/domain/library'
 import { diaryKindOfSession } from '@/domain/activeWorkout'
-import { canStartCustom, customSession, MAX_FREE_EXERCISES, wholeRepsInput, type FreePick } from '@/domain/freeSession'
+import { canStartCustom, customSession, MAX_FREE_EXERCISES, removePick, wholeRepsInput, type FreePick } from '@/domain/freeSession'
 import type { SetLogEntry } from '@/domain/setLog'
 import type { StoredPlannedSession } from '@/lib/store/localStore'
 import { AREA_IMAGES, exerciseThumbImage, goalImage, sessionImage } from '@/data/visuals'
@@ -132,6 +132,9 @@ export function FreeCatalogScreen() {
   )
 }
 
+/** Eigene Übung: Eingabe erst beim Verlassen oder Start lesen, nicht je Taste (sonst wird «8-10» zu 810). */
+const ownReps = (p: FreePick): FreePick => (p.exerciseId ? p : { ...p, reps: wholeRepsInput(p.reps ?? '') || null })
+
 export function FreeBuildScreen() {
   const { t } = useTranslation()
   const navigate = useNavigate()
@@ -150,7 +153,7 @@ export function FreeBuildScreen() {
   const update = (i: number, patch: Partial<FreePick>) => setPicks(picks.map((p, j) => (j === i ? { ...p, ...patch } : p)))
   const start = () => {
     if (!canStartCustom(title, picks)) return
-    navigate('/plan/frei', { state: { session: customSession(freeId(), title, picks) } })
+    navigate('/plan/frei', { state: { session: customSession(freeId(), title, picks.map(ownReps)) } })
   }
 
   return (
@@ -201,14 +204,20 @@ export function FreeBuildScreen() {
                   <span className="readout w-14 text-center text-[13px]" data-testid={`free-sets-${i}`}>{t('free.setsN', { n: p.sets })}</span>
                   <button type="button" aria-label={t('free.more')} onClick={() => update(i, { sets: Math.min(20, p.sets + 1) })} className="inline-flex size-11 items-center justify-center rounded-pill border border-line"><Plus size={14} aria-hidden /></button>
                 </span>
-                <input value={p.reps ?? ''} maxLength={p.exerciseId ? 20 : 3} inputMode={p.exerciseId ? undefined : 'numeric'} placeholder={t('free.reps')} aria-label={t('free.reps')} onChange={(e) => update(i, { reps: (p.exerciseId ? e.target.value : wholeRepsInput(e.target.value)) || null })} data-testid={`free-reps-${i}`} className="min-h-11 w-24 rounded-md border border-line bg-surface px-3 text-[16px]" />
+                <input value={p.reps ?? ''} maxLength={20} inputMode={p.exerciseId ? undefined : 'numeric'} placeholder={t('free.reps')} aria-label={t('free.reps')} onChange={(e) => update(i, { reps: e.target.value || null })} onBlur={() => setPicks((all) => all.map((x, j) => (j === i ? ownReps(x) : x)))} data-testid={`free-reps-${i}`} className="min-h-11 w-24 rounded-md border border-line bg-surface px-3 text-[16px]" />
                 {p.exerciseId && (
                   <select value={p.restS ?? ''} aria-label={t('free.rest')} onChange={(e) => update(i, { restS: e.target.value === '' ? null : Number(e.target.value) })} data-testid={`free-rest-${i}`} className="min-h-11 rounded-md border border-line bg-surface px-2 text-[16px]">
                     <option value="">{t('free.restDefault')}</option>
                     {REST_CHOICES.map((s) => <option key={s} value={s}>{s === 0 ? t('profile.training.restOff') : t('free.restN', { s })}</option>)}
                   </select>
                 )}
-                <button type="button" aria-label={t('free.remove')} onClick={() => setPicks(picks.filter((_, j) => j !== i))} className="inline-flex size-11 items-center justify-center text-ink-muted"><X size={16} aria-hidden /></button>
+                <button type="button" aria-label={t('free.remove')} onClick={() => setPicks(removePick(picks, i))} className="inline-flex size-11 items-center justify-center text-ink-muted"><X size={16} aria-hidden /></button>
+                {i > 0 && (
+                  <label className="flex min-h-11 basis-full items-center gap-3 text-[13px]">
+                    <input type="checkbox" checked={p.pair ?? false} onChange={(e) => update(i, { pair: e.target.checked })} data-testid={`free-pair-${i}`} className="size-5" />
+                    {t('free.pair')}
+                  </label>
+                )}
               </li>
             ))}
           </ul>
@@ -222,16 +231,22 @@ export function FreeBuildScreen() {
   )
 }
 
+/** Je Athlet neu aufgebaut: abgehakte Sätze im Bildschirm gehen nie zum nächsten mit. */
 export function FreePlayerScreen() {
+  const { activeAthleteId } = useAppData()
+  return <FreePlayer key={activeAthleteId} />
+}
+
+function FreePlayer() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const location = useLocation()
-  const { trainingBlocks, logFreeSession, workouts } = useAppData()
+  const { trainingBlocks, logFreeSession, workouts, activeAthleteId } = useAppData()
   const navState = location.state as { session?: StoredPlannedSession; camera?: boolean } | null
   const fromNav = navState?.session ?? null
   const [resumed] = useState(() => {
     const raw = readActiveWorkout()
-    const d = raw?.kind === 'free' ? (raw.data as { session?: StoredPlannedSession; logger?: SetLoggerState } | null) : null
+    const d = raw?.kind === 'free' && (raw.athleteId == null || raw.athleteId === activeAthleteId) ? (raw.data as { session?: StoredPlannedSession; logger?: SetLoggerState } | null) : null
     return d?.session && Array.isArray(d.session.blocks) && (!fromNav || fromNav.id === d.session.id) ? d : null
   })
   const session = fromNav ?? resumed?.session ?? null

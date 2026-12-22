@@ -18,11 +18,12 @@ import { ReviewMark, useReviewState } from '@/features/plan/ReviewMark'
 import { blockText, diaryKindOf, sessionName, sessionSource } from '@/features/plan/planText'
 import { trainingPlanMode } from '@/features/plan/PlanPreviewScreen'
 import { cn } from '@/lib/utils'
-import type { StoredPlannedSession } from '@/lib/store/localStore'
+import type { StoredPlannedSession, StoredTrainingBlock } from '@/lib/store/localStore'
 import { SetLogger, type SetLoggerState, type Swap } from '@/features/plan/SetLogger'
 import { useWorkoutSession } from '@/features/workout/useWorkoutSession'
 import { WorkoutConflict } from '@/features/workout/WorkoutConflict'
-import { measuredMinutes, validMinutes } from '@/domain/activeWorkout'
+import { measuredMinutes, validMinutes, type ActiveWorkout } from '@/domain/activeWorkout'
+import { useActiveWorkout } from '@/lib/activeWorkout'
 import { formatClock } from '@/domain/workoutClock'
 import { mergeHr, parseHrSummary, parseIntervalTimer } from '@/domain/workoutResume'
 import { summarizeSession } from '@/domain/workoutSummary'
@@ -94,15 +95,35 @@ function targetOf(session: StoredPlannedSession): { min: number; max: number } |
 
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.max(0, Math.ceil(s % 60)) % 60).padStart(2, '0')}`
 
+/** Je Athlet neu aufgebaut: abgehakte Sätze im Bildschirm gehen nie zum nächsten mit. */
+function heldBlock(blocks: StoredTrainingBlock[], active: StoredTrainingBlock | null, unit: ActiveWorkout | null, s: string | null, d: string | null) {
+  if (!unit || !s || !d || unit.path !== `/plan/heute?s=${encodeURIComponent(s)}&d=${d}`) return null
+  if (active && findOpenOccurrence(active, s, d)) return null
+  for (const b of blocks) {
+    if (b.status !== 'paused') continue
+    const held = { ...b, status: 'active' as const }
+    if (findOpenOccurrence(held, s, d)) return held
+  }
+  return null
+}
+
 export function SessionPlayerScreen() {
+  const { activeAthleteId } = useAppData()
+  return <SessionPlayer key={activeAthleteId} />
+}
+
+function SessionPlayer() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const { data, trainingBlocks, completePlannedSession, workouts } = useAppData()
   const locale = useLocale()
-  const block = trainingBlocks.find((b) => b.status === 'active') ?? null
+  const activeBlock = trainingBlocks.find((b) => b.status === 'active') ?? null
   const today = localDay()
   // Gewählt über die Startauswahl oder den Kalender: auch eine Einheit eines anderen Tages.
   const [params, setParams] = useSearchParams()
+  // Läuft die verlangte Einheit noch, während ihr Plan schon abgelöst ist (neuer Block übernommen), wird sie dort beendet.
+  const heldUnit = useActiveWorkout()
+  const block = heldBlock(trainingBlocks, activeBlock, heldUnit?.parent ?? heldUnit, params.get('s'), params.get('d')) ?? activeBlock
   const wanted = block && params.get('s') && params.get('d') ? findOpenOccurrence(block, params.get('s') as string, params.get('d') as string) : null
   const keyOf = (o: { session: StoredPlannedSession; planned: string }) => `${o.session.id}|${o.planned}`
   // Kennung des Satz-Logs: in der Rotation wandert das Datum, die Einheit bleibt dieselbe.
@@ -184,7 +205,7 @@ export function SessionPlayerScreen() {
 
   // Zurück aus Lauf oder Rundenuhr: gemessene Dauer und Anstrengung übernehmen; gespeichert wird hier.
   const location = useLocation()
-  const fromWorkout = (location.state as { fromWorkout?: { durationMin: number; rpe: number; distanceM: number | null; rounds?: number | null; reps?: number | null; hr?: HrSummary | null } } | null)?.fromWorkout ?? null
+  const fromWorkout = (location.state as { fromWorkout?: { durationMin: number; rpe: number; distanceM: number | null; rounds?: number | null; reps?: number | null; note?: string; hr?: HrSummary | null } } | null)?.fromWorkout ?? null
   // Mit `auto=1` einmal je Öffnen starten — bei Kraft erst, wenn die Übungsdatenbank weiß, welche Übung eine Last trägt.
   useEffect(() => {
     if (!auto || begun.current || !session || !plan || fromWorkout) return
@@ -433,6 +454,7 @@ export function SessionPlayerScreen() {
       substitutions: log.swaps.filter((x) => x.keep).map(({ from, fromName, to, toName }) => ({ from, fromName, to, toName })),
       // Ergebnis aus Rundenuhr oder Lauf (Schema 47): Runden, Wdh, Strecke an der Erledigung.
       result: fromWorkout ? { rounds: fromWorkout.rounds ?? null, reps: fromWorkout.reps ?? null, distanceM: fromWorkout.distanceM } : null,
+      note: fromWorkout?.note,
     })
     // Zugewiesener Block: Fortschritt nachmelden (best effort, ohne Netz geht es später).
     if (block.assignmentId) void syncAssignedCompletions({ ...block, completions: [...block.completions, { sessionId: session.id, day: today, durationMin, rpe, diarySessionId: null, avgHr: pulse?.avg ?? null, maxHr: pulse?.max ?? null, feedback, pain, planDay, sets: log.sets, swaps }] })
@@ -489,6 +511,7 @@ export function SessionPlayerScreen() {
             <Link to={`/plan/lauf?${new URLSearchParams({ back })}`} onClick={leave} data-testid="player-start-run" className="inline-flex min-h-11 items-center gap-2 rounded-pill border border-line px-4 text-[13px]"><Play size={15} aria-hidden />{t('player.startRun')}</Link>
           </div>
           {fromWorkout && <p className="text-[13px] text-accent-text" data-testid="player-from-workout">{fromWorkout.distanceM ? t('player.fromWorkoutDist', { min: fromWorkout.durationMin, km: (fromWorkout.distanceM / 1000).toFixed(2).replace('.', ',') }) : t('player.fromWorkout', { min: fromWorkout.durationMin })}{fromWorkout.rounds != null ? ` · ${t('stage.result.rounds')} ${fromWorkout.rounds}` : ''}{fromWorkout.reps != null ? ` · ${t('workout.summary.reps')} ${fromWorkout.reps}` : ''}</p>}
+          {fromWorkout?.note && <p className="text-[13px] text-ink-secondary" data-testid="player-workout-note">{fromWorkout.note}</p>}
           <p className="text-[11px] text-ink-muted">{t('player.startNote')}</p>
         </div>
       </Panel>
