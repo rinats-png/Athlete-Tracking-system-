@@ -2548,7 +2548,7 @@
       "apply": "Analizar de nuevo",
       "captureWhy": "Solo hace falta si el vídeo se reproduce a cámara lenta y el archivo no indica la frecuencia de grabación. Entonces todos los tiempos se convierten a tiempo real.",
       "effective": "Frecuencia de imagen efectiva",
-      "effectiveSub": "imágenes leídas por segundo de tiempo real, huecos incluidos; separación mediana: {{nominal}} imágenes/s",
+      "effectiveSub": "imágenes leídas por segundo de tiempo real, huecos incluidos; la separación sin huecos equivale a {{nominal}} imágenes/s",
       "missing": "Imágenes que faltan",
       "missingSub": "{{missing}} imágenes en {{gaps}} huecos; sin persona detectada: {{noPerson}}",
       "intervals": "Variación de la separación entre imágenes",
@@ -7379,6 +7379,19 @@
       "observedRule": "Regla de KYDON, sin revisión científica: Estimación aproximada con 7700 kcal por kg de cambio de peso. El agua, poca grasa corporal o comidas sin registrar pueden desviarla mucho.",
       "palRule": "Regla de KYDON, sin revisión científica: Los cinco niveles son una clasificación aproximada. Si entrenas mucho, tus necesidades pueden ser bastante mayores."
     }
+  },
+  "sides": {
+    "title": "Izquierda y derecha",
+    "left": "Giro sobre la pierna izquierda",
+    "right": "Giro sobre la pierna derecha",
+    "left_slower": "En esta medición tardaste {{difference}} más con la izquierda. Es más que tu variación habitual (demostrado solo por encima de {{limit}}).",
+    "right_slower": "En esta medición tardaste {{difference}} más con la derecha. Es más que tu variación habitual (demostrado solo por encima de {{limit}}).",
+    "within_noise": "Diferencia de {{difference}}, dentro de tu variación habitual (demostrado solo por encima de {{limit}}). No está demostrado que un lado sea más lento.",
+    "open_one": "Diferencia de {{difference}}. Aún no se sabe si es más que la forma del día. Tras {{count}} medición más en otro día se podrá estimar.",
+    "open_other": "Diferencia de {{difference}}. Aún no se sabe si es más que la forma del día. Tras {{count}} mediciones más en días distintos se podrá estimar.",
+    "note": "Solo se compara con tus propias mediciones. La prueba no dice de dónde viene una diferencia.",
+    "open_past": "Diferencia de {{difference}}. No se sabe si es más que la forma del día: antes había muy pocas mediciones comparables.",
+    "reversed": "En promedio, en tus mediciones anteriores fue el otro lado."
   },
   "metrics": {
     "hopDistanceCm": "Distancia del salto",

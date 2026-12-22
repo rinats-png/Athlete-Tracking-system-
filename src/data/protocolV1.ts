@@ -130,6 +130,7 @@ export const METHOD_CHOICES: Record<string, MeasurementMethod[]> = {
   shuttle_5_10_5: TIMING,
   shuttle_5x5m: TIMING,
   shuttle_4x10m: TIMING,
+  agility_505: TIMING,
   t_test_agility: TIMING,
   illinois_agility: TIMING,
   pencak_silat_agility: TIMING,

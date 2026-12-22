@@ -1001,7 +1001,7 @@
     },
     "balance": "Balans",
     "balanceHint": "Verschil tussen de sterkste en de zwakste gemeten as.",
-    "balanceTooFew": "Hiervoor zijn minstens twee onderbouwde assen nodig.",
+    "balanceTooFew": "Hiervoor zijn minstens twee assen met meetwaarden nodig.",
     "strongest": "Sterkste as",
     "weakest": "Zwakste as",
     "spread": "Verschil",
@@ -2548,7 +2548,7 @@
       "apply": "Opnieuw analyseren",
       "captureWhy": "Alleen nodig als de video in slowmotion wordt afgespeeld en het bestand de opnamesnelheid niet vermeldt. Alle tijden worden dan omgerekend naar echte tijd.",
       "effective": "Effectieve beeldsnelheid",
-      "effectiveSub": "gelezen beelden per seconde echte tijd, gaten meegerekend; mediane afstand: {{nominal}} beelden/s",
+      "effectiveSub": "gelezen beelden per seconde echte tijd, gaten meegerekend; de beeldafstand zonder gaten komt overeen met {{nominal}} beelden/s",
       "missing": "Ontbrekende beelden",
       "missingSub": "{{missing}} beelden in {{gaps}} gaten; zonder herkende persoon: {{noPerson}}",
       "intervals": "Schommeling van de beeldafstanden",
@@ -7379,6 +7379,19 @@
       "observedRule": "KYDON-regel, niet wetenschappelijk getoetst: Grove schatting met 7700 kcal per kg gewichtsverandering. Water, weinig lichaamsvet of ontbrekende maaltijden kunnen die sterk verschuiven.",
       "palRule": "KYDON-regel, niet wetenschappelijk getoetst: De vijf niveaus zijn een grove indeling. Bij veel training kan je behoefte duidelijk hoger zijn."
     }
+  },
+  "sides": {
+    "title": "Links en rechts",
+    "left": "Draai op het linkerbeen",
+    "right": "Draai op het rechterbeen",
+    "left_slower": "In deze meting was je links {{difference}} langzamer. Dat is meer dan je gebruikelijke schommeling (pas aangetoond boven {{limit}}).",
+    "right_slower": "In deze meting was je rechts {{difference}} langzamer. Dat is meer dan je gebruikelijke schommeling (pas aangetoond boven {{limit}}).",
+    "within_noise": "Verschil {{difference}}, binnen je gebruikelijke schommeling (pas aangetoond boven {{limit}}). Dat één kant langzamer is, is niet aangetoond.",
+    "open_one": "Verschil {{difference}}. Of dat meer is dan je dagvorm, is nog open. Na nog {{count}} meting op een andere dag is het te schatten.",
+    "open_other": "Verschil {{difference}}. Of dat meer is dan je dagvorm, is nog open. Na nog {{count}} metingen op verschillende dagen is het te schatten.",
+    "note": "Alleen vergeleken met je eigen metingen. Waar een verschil vandaan komt, zegt de test niet.",
+    "open_past": "Verschil {{difference}}. Of dat meer is dan je dagvorm, blijft open: ervoor waren er te weinig vergelijkbare metingen.",
+    "reversed": "Gemiddeld was het in je eerdere metingen de andere kant."
   },
   "metrics": {
     "hopDistanceCm": "Sprongafstand",

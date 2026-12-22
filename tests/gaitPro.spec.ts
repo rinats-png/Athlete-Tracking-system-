@@ -68,7 +68,7 @@ test.describe('Laufanalyse R11.9: offene Befunde', () => {
     expect(Number.isFinite(hard.cadence95)).toBe(true)
     // unsinnige Angaben werden begrenzt, nicht übernommen
     const clipped = await errorBandForVideo(60, 0.01, { probeRuns: 1, runs: 1, seed: 5, conditions: { dropShare: 5, jitter: -1 } })
-    expect(clipped.conditions).toEqual({ dropShare: 0.6, jitter: 0, lowVisShare: 0 })
+    expect(clipped.conditions).toEqual({ dropShare: 0.5, jitter: 0, lowVisShare: 0 })
   })
 
   test('O3: vorzeitig beendetes Lesen wird gemeldet', () => {
@@ -85,7 +85,7 @@ test.describe('Laufanalyse R11.9: offene Befunde', () => {
   })
 
   test('Fassung der Auswertung ist erhöht', () => {
-    expect(GAIT_ANALYSIS_VERSION).toBe('1.2.0')
+    expect(GAIT_ANALYSIS_VERSION).toBe('1.2.1')
   })
 })
 
@@ -122,12 +122,12 @@ test.describe('Laufanalyse: außerhalb des nachgebildeten Bereichs kein Band (Sc
       expect([f.noisePx, f.cadence95, f.stepAsym95, f.stepSd95Ms, f.pelvic95].every(Number.isNaN)).toBe(true)
       expect(f.found).toBe(0)
     }
-    for (const conditions of [{ dropShare: 0.61 }, { lowVisShare: 0.61 }, { jitter: 0.46 }]) {
+    for (const conditions of [{ dropShare: 0.51 }, { lowVisShare: 0.61 }, { jitter: 0.46 }]) {
       expectNoBand(await errorBandForVideo(60, 0.01, { ...opts, conditions }))
       expect((await errorBandFrontal(60, 0.004, { ...opts, conditions })).cadence95).toBeNaN()
     }
     // an der Grenze selbst wird noch gerechnet
-    const edge = await errorBandForVideo(60, 0.01, { ...opts, conditions: { dropShare: 0.6, lowVisShare: 0.6, jitter: 0.45 } })
+    const edge = await errorBandForVideo(60, 0.01, { ...opts, conditions: { dropShare: 0.5, lowVisShare: 0.6, jitter: 0.45 } })
     expect(Number.isFinite(edge.noisePx)).toBe(true)
   })
 })
@@ -221,6 +221,67 @@ test.describe('Laufanalyse: Zeitbasis', () => {
   test('Bildzahl laut Datei zählt, auch wenn die Abstände gleichmäßig sind', () => {
     const t = Array.from({ length: 200 }, (_, i) => i / 30)
     expect(gaitTimebase({ t, timing: 'frame', containerFrames: 240 })!.missingFrames).toBe(40)
+  })
+
+  test('fehlende Bilder: der Anteil stimmt auch, wenn mehr als die Hälfte fehlt', () => {
+    for (const fps of [30, 60, 120])
+      for (const drop of [0, 0.1, 0.3, 0.45, 0.55, 0.6, 0.7, 0.8]) {
+        const r = rng(100 * drop + fps)
+        const t = Array.from({ length: 1200 }, (_, i) => i / fps).filter(() => r.uniform() >= drop)
+        const tb = gaitTimebase({ t, timing: 'frame' })!
+        // Wahrheit: was zwischen erstem und letztem gelesenen Bild fehlt
+        const all = Math.round((t[t.length - 1] - t[0]) * fps) + 1
+        expect(tb.missingShare, `${fps} B/s, ${drop}`).toBeCloseTo(1 - t.length / all, 2)
+        expect(tb.nominalFps, `${fps} B/s, ${drop}`).toBeCloseTo(fps, 3)
+        expect(tb.variable, `${fps} B/s, ${drop}`).toBe(false)
+      }
+  })
+
+  test('schwankende Bildrate ist kein Bildausfall', () => {
+    for (const spread of [0.05, 0.2, 0.3]) {
+      const r = rng(5)
+      let x = 0
+      const t = Array.from({ length: 400 }, () => (x += (1 / 30) * (1 + r.uniform(-spread, spread))))
+      const tb = gaitTimebase({ t, timing: 'frame' })!
+      expect(tb.missingShare, `${spread}`).toBeLessThan(0.01)
+      expect(tb.nominalFps, `${spread}`).toBeGreaterThan(28)
+      expect(tb.nominalFps, `${spread}`).toBeLessThan(33)
+    }
+  })
+
+  test('abschnittsweise wechselnde Bildrate ist kein Bildausfall', () => {
+    for (const [slow, fast] of [[30, 60], [60, 120], [25, 50], [30, 120]])
+      for (const share of [0.05, 0.1, 0.15, 0.2, 0.3])
+        for (const blocks of [1, 4]) {
+          // Bekannte Grenze: sind die schnellen Abstände in der Mehrheit, hält der Median die langsamen für Lücken
+          if (share * fast >= 0.45 * (share * fast + (1 - share) * slow)) continue
+          // Zeitanteil `share` mit hoher Rate, in `blocks` Abschnitten; kein Bild fehlt
+          const t = [0]
+          while (t[t.length - 1] < 8) {
+            const x = t[t.length - 1]
+            const phase = ((x * blocks) / 8) % 1
+            t.push(x + 1 / (phase >= 0.4 && phase < 0.4 + share ? fast : slow))
+          }
+          const name = `${slow}/${fast}, ${share}, ${blocks}`
+          expect(gaitTimebase({ t, timing: 'frame' })!.missingShare, name).toBeLessThan(0.02)
+          expect(gaitTimebase({ t, timing: 'frame', containerFrames: t.length })!.missingShare, name).toBeLessThan(0.02)
+        }
+  })
+
+  test('verliert schon die Aufnahme Bilder, bleibt der Ausfall trotz vollständiger Bildzahl der Datei sichtbar', () => {
+    const r = rng(11)
+    const t = Array.from({ length: 1200 }, (_, i) => i / 60).filter(() => r.uniform() >= 0.6)
+    expect(gaitTimebase({ t, timing: 'frame', containerFrames: t.length })!.missingShare).toBeGreaterThan(0.55)
+  })
+
+  test('über die Hälfte fehlt, Zeitstempel auf 1 ms gerundet: der Anteil stimmt', () => {
+    for (const fps of [60, 120])
+      for (const drop of [0.6, 0.7]) {
+        const r = rng(100 * drop + fps)
+        const t = Array.from({ length: 1200 }, (_, i) => Math.round((1000 * i) / fps) / 1000).filter(() => r.uniform() >= drop)
+        const all = Math.round((t[t.length - 1] - t[0]) * fps) + 1
+        expect(gaitTimebase({ t, timing: 'frame' })!.missingShare, `${fps} B/s, ${drop}`).toBeCloseTo(1 - t.length / all, 1)
+      }
   })
 
   test('schwankende Abstände heißen variabel', () => {

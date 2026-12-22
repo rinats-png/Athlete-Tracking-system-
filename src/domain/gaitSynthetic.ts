@@ -656,9 +656,13 @@ export async function errorBandForVideo(
   }
 }
 
-/** Nachgebildeter Bereich: mehr Rauschen oder mehr Störungen bildet der künstliche Läufer nicht ab. */
+/**
+ * Nachgebildeter Bereich: mehr Rauschen oder mehr Störungen bildet der künstliche
+ * Läufer nicht ab. Bildausfall bis zur Hälfte: vorsichtige eigene Setzung, seit der
+ * Anteil auch darüber richtig gemessen wird (Seite wie vorn).
+ */
 const MAX_NOISE_PX = 25
-const MAX_CONDITIONS: Required<VideoConditions> = { dropShare: 0.6, jitter: 0.45, lowVisShare: 0.6 }
+const MAX_CONDITIONS: Required<VideoConditions> = { dropShare: 0.5, jitter: 0.45, lowVisShare: 0.6 }
 
 /** Nur sinnvolle Werte nachbilden; das Feld `conditions` hält die gekappten Werte. */
 function cleanConditions(c: VideoConditions = {}): Required<VideoConditions> {

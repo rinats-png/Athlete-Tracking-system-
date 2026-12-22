@@ -60,6 +60,8 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | `umbau-maengel.spec.ts:240` (M7, knapper Abstand) ist rot, weil Griffkraft nur noch Orientierungswert ohne Stufe ist und es daher kein «nächstes Ziel» gibt. Kein Programmfehler. Der Fall braucht einen Test mit einstufbarer Referenz; nicht überspringen, die Anzeige bleibt sonst ungeprüft | Cloud (Referenzen) |
 | Gilt die Grenze von 30 Personen auch für die Rangliste innerhalb des eigenen Trainerteams? Bis zur Antwort bleibt sie, aber ohne wissenschaftlichen Anstrich | Betreiber (Grundsatz) |
 | Rolle «Beides»: Trägt das eigene Profil einen Namen, erscheint es im Trainerbereich wie ein Athlet; ohne Namen fehlt es dort überall. Soll es auch mit Namen nie als Athlet zählen? Empfehlung: ja | Betreiber (Grundsatz) |
+| Zur Kenntnis: Nach Auftrag 07 («alle anderen Werkzeuge bleiben zugänglich») werden in «off» Übungsliste, selbst erstellte Pläne samt Kalender und Tagesansicht geöffnet; Pläne aus KYDON-Regeln, Programme und Steigerungsvorschläge bleiben gesperrt. Im Bau bei der Sitzung Wissenschaft 1 | Entwicklung, Betreiber zur Kenntnis |
+| Schlittenrechner (Methode Nr. 12): vergleicht beladene mit freien Sprintzeiten; die eigene Quellenprüfung untersagt genau das. Bis zu einer Entscheidung bleibt er draussen. Empfehlung: weglassen | Betreiber (Grundsatz) |
 | Formelregister (rund 100 Texte in Profil, Bericht, Sportmodul) ist nur deutsch. Übersetzung in 7 Sprachen als eigenes Paket, sobald die Referenzen übernommen sind | Entwicklung |
 | Website: Der Abschnitt Brustgurte nennt den Polar H10 noch «Empfohlen». Die App tut das nicht mehr, weil KYDON keinen Gurt geprüft hat. Fertiger Text in 8 Sprachen liegt auf `cloud/s-schwellen-bau-4` (Ordner `landing/`). Übernehmen? | Betreiber (Website) |
 | Einwilligung auf einem Gerät, Widerruf auf einem anderen ohne Netz, Reihenfolge nicht feststellbar: Gebaut wird die vorsichtige Fassung (nichts löschen, nichts senden, einmal nachfragen). Einverstanden? | Betreiber |
@@ -72,6 +74,14 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | «Nächstes Ziel» aus der Einstufung erscheint nach der Grössenregel bei keinem Test mehr. Karte entfernen oder bis zu passenden Referenzen stehen lassen? Bis zur Antwort bleibt der Code, sichtbar ist nichts | Betreiber (Produkt) |
 | Plateau-Meldung entfernt, HYROX-Station erst nach zwei gleichgerichteten Abweichungen beurteilt: in der empfohlenen Fassung gebaut, Widerspruch möglich | Betreiber (zur Kenntnis) |
 | Einladung: `athlete_invitations` verlangt eine E-Mail-Adresse und erlaubt Trainern direktes Schreiben; vor dem Bau über eine neue Migration lösen (Kriterien E1–E16 in `docs/sprint/ABNAHMEKRITERIEN-NEU.md`) | Cloud, nach Abnahme des Abgleichs |
+## Sitzung Methoden, Zweig `cloud/s-methoden-4` (22.12. abends)
+
+| Was | Wartet auf |
+|---|---|
+| Nr. 13, neuer Test `agility_505` (505 je Bein): ohne Norm, Verlauf nur gegen eigene Messungen, Seitenunterschied nur gegen die eigene Schwankung. Eigene Festlegungen, nicht aus der Studie: die langsamere Seite zählt als Gesamtwert, Versuch ohne Berühren der Linie ist ungültig | Fachperson |
+| 505 benutzt vorerst Motiv 41 mit; eigenes Bild ist in `docs/bildauftrag.md` vermerkt | Betreiber (Bild) |
+| Nr. 39, Knie zur Wand: heute Winkel in Grad als Beobachtungswert. Vorschlag Abstand Zehe–Wand in Zentimetern je Seite; die beiden Werte lassen sich nicht umrechnen | Betreiber (Einheit) |
+
 ## Stand Sitzung Methoden (übernommen mit f10a3a7a, Fortsetzung auf `cloud/s-methoden-2`)
 
 Uhr und Kampfsport, Satzformen, Beweglichkeit bewegt/gehalten sind umgesetzt, nicht abgenommen. Unterlagen in `docs/training/`. Stand je Methode (84): `docs/training/METHODENSTAND.md`.

@@ -265,7 +265,7 @@
     "throwsB": "Proyecciones serie B",
     "throwsC": "Proyecciones serie C",
     "hrEnd": "FC justo al terminar",
-    "hrAfter1min": "FC tras 1 min",
+    "hrAfter1min": "Frecuencia cardíaca tras 1 min",
     "gripKg": "Fuerza de prensión derecha",
     "gripLeftKg": "Fuerza de prensión izquierda",
     "repsFirst30": "De ellas en los primeros 30 s",
@@ -397,7 +397,6 @@
     "squat10RmKg": "Sentadilla 10RM",
     "press10RmKg": "Press 10RM",
     "hrEndBpm": "Frecuencia cardíaca al final",
-    "hrAfter1min": "Frecuencia cardíaca tras 1 min",
     "hrAfter60Bpm": "Frecuencia cardíaca tras 60 s",
     "successfulAttempts": "Intentos válidos",
     "posture": "Postura",
@@ -405,7 +404,9 @@
     "takeOff": "Despegue",
     "punchType": "Tipo de golpe",
     "bodySide": "Lado del cuerpo",
-    "pullGrip": "Agarre"
+    "pullGrip": "Agarre",
+    "turnLeftS": "Tiempo, giro sobre la pierna izquierda",
+    "turnRightS": "Tiempo, giro sobre la pierna derecha"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -495,7 +496,20 @@
     "run_taper_projection": "Proyección de forma en el tapering",
     "lactate_threshold_4mmol": "Umbral de lactato 4 mmol/l",
     "readiness_band": "Disposición frente a tu propio rango",
-    "e1rm_block_compare": "Comparación de bloques e1RM"
+    "e1rm_block_compare": "Comparación de bloques e1RM",
+    "reps": "Repeticiones",
+    "durationSeconds": "Tiempo",
+    "peakForceN": "Fuerza máxima",
+    "reboundHeightCm": "Altura de salto",
+    "hopDistanceCm": "Distancia de salto, lado más débil (cm)",
+    "limbSymmetryIndex": "Lado más débil en % del más fuerte",
+    "meanSprintTimeS": "Tiempo medio de sprint (s)",
+    "rsaDecrementPercent": "Caída del rendimiento en los sprints (%)",
+    "total5RmKg": "Suma de los tres 5RM (kg)",
+    "hrDropBpm": "Descenso del pulso (ppm)",
+    "total3RmKg": "Suma de los tres 3RM (kg)",
+    "total10RmKg": "Suma de los tres 10RM (kg)",
+    "slowerSideTimeS": "Tiempo, lado más lento (s)"
   },
   "categoriesShort": {
     "endurance": "Resistencia",

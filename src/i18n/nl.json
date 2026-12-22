@@ -397,7 +397,6 @@
     "squat10RmKg": "Squat 10RM",
     "press10RmKg": "Press 10RM",
     "hrEndBpm": "Hartslag aan het einde",
-    "hrAfter1min": "Hartslag na 1 min",
     "hrAfter60Bpm": "Hartslag na 60 s",
     "successfulAttempts": "Geslaagde pogingen",
     "posture": "Lichaamshouding",
@@ -405,7 +404,9 @@
     "takeOff": "Afzet",
     "punchType": "Stoottype",
     "bodySide": "Lichaamszijde",
-    "pullGrip": "Greep"
+    "pullGrip": "Greep",
+    "turnLeftS": "Tijd, draai op het linkerbeen",
+    "turnRightS": "Tijd, draai op het rechterbeen"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -495,7 +496,20 @@
     "run_taper_projection": "Vormprognose bij tapering",
     "lactate_threshold_4mmol": "Lactaatdrempel 4 mmol/l",
     "readiness_band": "Paraatheid ten opzichte van je eigen bandbreedte",
-    "e1rm_block_compare": "e1RM-blokvergelijking"
+    "e1rm_block_compare": "e1RM-blokvergelijking",
+    "reps": "Herhalingen",
+    "durationSeconds": "Tijd",
+    "peakForceN": "Piekkracht",
+    "reboundHeightCm": "Spronghoogte",
+    "hopDistanceCm": "Sprongafstand, zwakkere kant (cm)",
+    "limbSymmetryIndex": "Zwakkere kant in % van de sterkere",
+    "meanSprintTimeS": "Gemiddelde sprinttijd (s)",
+    "rsaDecrementPercent": "Prestatieverlies over de sprints (%)",
+    "total5RmKg": "Som van de drie 5RM (kg)",
+    "hrDropBpm": "Hartslagdaling (bpm)",
+    "total3RmKg": "Som van de drie 3RM (kg)",
+    "total10RmKg": "Som van de drie 10RM (kg)",
+    "slowerSideTimeS": "Tijd, langzamere kant (s)"
   },
   "categoriesShort": {
     "endurance": "Uithouding",

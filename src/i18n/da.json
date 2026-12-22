@@ -397,7 +397,6 @@
     "squat10RmKg": "Squat 10RM",
     "press10RmKg": "Pres 10RM",
     "hrEndBpm": "Puls ved slut",
-    "hrAfter1min": "Puls efter 1 min",
     "hrAfter60Bpm": "Puls efter 60 s",
     "successfulAttempts": "Vellykkede forsøg",
     "posture": "Kropsstilling",
@@ -405,7 +404,9 @@
     "takeOff": "Afsæt",
     "punchType": "Slagtype",
     "bodySide": "Kropsside",
-    "pullGrip": "Greb"
+    "pullGrip": "Greb",
+    "turnLeftS": "Tid, vending på venstre ben",
+    "turnRightS": "Tid, vending på højre ben"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -495,7 +496,20 @@
     "run_taper_projection": "Formprognose ved nedtrapning",
     "lactate_threshold_4mmol": "Laktattærskel 4 mmol/l",
     "readiness_band": "Parathed i forhold til dit eget spænd",
-    "e1rm_block_compare": "e1RM-blokammenligning"
+    "e1rm_block_compare": "e1RM-blokammenligning",
+    "reps": "Gentagelser",
+    "durationSeconds": "Tid",
+    "peakForceN": "Spidskraft",
+    "reboundHeightCm": "Springhøjde",
+    "hopDistanceCm": "Hoplængde, svagere side (cm)",
+    "limbSymmetryIndex": "Svagere side i % af den stærkere",
+    "meanSprintTimeS": "Gennemsnitlig sprinttid (s)",
+    "rsaDecrementPercent": "Præstationsfald over sprintene (%)",
+    "total5RmKg": "Sum af de tre 5RM (kg)",
+    "hrDropBpm": "Pulsfald (bpm)",
+    "total3RmKg": "Sum af de tre 3RM (kg)",
+    "total10RmKg": "Sum af de tre 10RM (kg)",
+    "slowerSideTimeS": "Tid, langsommere side (s)"
   },
   "categoriesShort": {
     "endurance": "Udholdenhed",
