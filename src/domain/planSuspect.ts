@@ -62,7 +62,7 @@ export function planSuspicion(plan: unknown, references: SuspectReference[]): Pl
     if (!candidates) continue
     // Derselbe Titel steht in mehreren Wochen: erst wenn jede Fassung Ausdauer hat, fehlt sie sicher.
     if (candidates.every((c) => c.conditioning)) conditioning.add(s.title)
-    for (const e of s.exercises ?? []) {
+    for (const e of Array.isArray(s.exercises) ? s.exercises : []) {
       if (typeof e?.name !== 'string' || typeof e.reps !== 'number') continue
       const originals = candidates.flatMap((c) => c.exercises).filter((x) => x.name.slice(0, 60) === e.name).flatMap((x) => (x.reps == null ? [] : [x.reps]))
       if (originals.some((r) => plain(r) && Number(r) === e.reps)) continue

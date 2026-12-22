@@ -6554,10 +6554,10 @@
     "isPaused": "Este plan está en pausa. Conserva todas sus sesiones."
   },
   "planSuspect": {
-    "title": "Este plan está incompleto",
+    "title": "Probablemente este plan está incompleto",
     "conditioning": "Falta la parte de resistencia en: {{sessions}}",
     "dose": "Un valor con unidad o un intervalo se convirtió en un número de repeticiones – {{items}}",
-    "action": "La causa fue un error anterior al guardar. No se ha borrado nada. Vuelve a crear el plan desde la biblioteca."
+    "action": "También pueden faltar las pausas y los objetivos de esfuerzo. La causa fue un error anterior al guardar. No se ha borrado nada. Vuelve a crear el plan desde la biblioteca."
   },
   "development": {
     "title": "Tu evolución",
