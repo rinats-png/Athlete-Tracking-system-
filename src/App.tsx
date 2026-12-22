@@ -2,7 +2,7 @@ import { Suspense, lazy, useCallback, useEffect, useRef, useState, type Componen
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
 import { applyPendingUpdate } from '@/lib/pwaUpdate'
 import { AppShell } from '@/routes/AppShell'
-import { RouteError } from '@/routes/RouteError'
+import { ChunkBoundary, RouteError } from '@/routes/RouteError'
 
 /*
  * Der Einstieg läuft genau einmal je Bestand. Er liegt deshalb in einem
@@ -43,17 +43,18 @@ const OnboardingFlow = lazy(() =>
 )
 // Anmeldung, Zurücksetzen und Vorspann sieht man nicht bei jedem Start; sie liegen
 // nicht im Startpaket (der Service Worker hält sie trotzdem für offline vor).
-const AuthScreen = lazy(() =>
-  Promise.all([import('@/features/auth/AuthScreen'), loadExtra()]).then(([m]) => ({ default: m.AuthScreen })),
-)
-const RecoveryScreen = lazy(() =>
-  Promise.all([import('@/features/auth/RecoveryScreen'), loadExtra()]).then(([m]) => ({ default: m.RecoveryScreen })),
-)
-const IntroSequence = lazy(() =>
-  Promise.all([import('@/features/intro/IntroSequence'), loadExtra()]).then(([m]) => ({ default: m.IntroSequence })),
-)
+// Fehlt der Zusatzteil, stünden hier Schlüsselnamen: dann lieber die Fehleransicht mit «Neu laden».
+function mitTexten<T>(load: () => Promise<T>): Promise<T> {
+  return Promise.all([load(), loadExtra()]).then(([m]) => {
+    if (!i18n.exists('auth.signIn')) throw new TypeError('Failed to fetch dynamically imported module (Wörterbuch)')
+    return m
+  })
+}
+const AuthScreen = lazy(() => mitTexten(() => import('@/features/auth/AuthScreen')).then((m) => ({ default: m.AuthScreen })))
+const RecoveryScreen = lazy(() => mitTexten(() => import('@/features/auth/RecoveryScreen')).then((m) => ({ default: m.RecoveryScreen })))
+const IntroSequence = lazy(() => mitTexten(() => import('@/features/intro/IntroSequence')).then((m) => ({ default: m.IntroSequence })))
 import { AppDataProvider, readMode, writeMode, useAppData, type AppMode } from '@/lib/store/AppDataProvider'
-import { loadExtra } from '@/i18n'
+import i18n, { loadExtra } from '@/i18n'
 import { introEnabled, markIntroSeen } from '@/features/intro/introPreference'
 import { recoveryLinkOf, type RecoveryLink } from '@/lib/supabase/session'
 import { isBoth, readAccount, type Account } from '@/features/auth/account'
@@ -92,8 +93,8 @@ import { Gate } from '@/features/billing/Gate'
  * Aufruf.
  *
  * DER GEMESSENE GRUND: das Startpaket war 1,0 MB. Bezahlt hat das jeder
- * Start — auch der, bei dem jemand nur einen Wert einträgt. Übersicht,
- * Diagnostik, Testdurchführung und Verlauf bleiben deshalb fest eingebunden;
+ * Start — auch der, bei dem jemand nur einen Wert einträgt. Testdurchführung
+ * und Verlauf bleiben deshalb fest eingebunden;
  * alles Übrige wird nachgeladen. Offline bleibt es trotzdem verfügbar: der
  * Service Worker legt die Teilpakete beim ersten Besuch mit ab.
  */
@@ -308,7 +309,7 @@ export default function App() {
   // sich gerade nicht anmelden.
   if (recovery) {
     return (
-      <Suspense fallback={null}>
+      <ChunkBoundary><Suspense fallback={null}>
         <RecoveryScreen
           link={recovery}
           onDone={(next) => {
@@ -316,7 +317,7 @@ export default function App() {
             if (next) signedIn(next)
           }}
         />
-      </Suspense>
+      </Suspense></ChunkBoundary>
     )
   }
 
@@ -325,9 +326,9 @@ export default function App() {
   // die App offen und bittet um eine neue Anmeldung (SyncAttentionNotice).
   if (!account || !(hasStoredSession() || sessionLost())) {
     return (
-      <Suspense fallback={null}>
+      <ChunkBoundary><Suspense fallback={null}>
         <AuthScreen onSignedIn={signedIn} />
-      </Suspense>
+      </Suspense></ChunkBoundary>
     )
   }
 
@@ -338,23 +339,23 @@ export default function App() {
    */
   if (intro) {
     return (
-      <Suspense fallback={null}>
+      <ChunkBoundary><Suspense fallback={null}>
         <IntroSequence
           onDone={() => {
             markIntroSeen()
             setIntro(false)
           }}
         />
-      </Suspense>
+      </Suspense></ChunkBoundary>
     )
   }
 
   // 3. Welcher Bestand: der eigene oder der Beispielsatz.
   if (!mode) {
     return (
-      <Suspense fallback={null}>
+      <ChunkBoundary><Suspense fallback={null}>
         <WelcomeScreen onEnter={enter} />
-      </Suspense>
+      </Suspense></ChunkBoundary>
     )
   }
 
@@ -408,9 +409,9 @@ function OnboardingGate() {
   // App mit der Meldung, dass sie zu alt ist (DataLoadNotice).
   if (data.profile.onboardingCompletedAt == null && !loadReport.fromNewerVersion) {
     return (
-      <Suspense fallback={null}>
+      <ChunkBoundary><Suspense fallback={null}>
         <OnboardingFlow onDone={setTarget} />
-      </Suspense>
+      </Suspense></ChunkBoundary>
     )
   }
   if (target && window.location.pathname !== target) {
