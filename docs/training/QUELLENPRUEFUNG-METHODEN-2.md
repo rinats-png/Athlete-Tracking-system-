@@ -1,6 +1,6 @@
 # Quellenprüfung: Trainingsmethoden, Teil 2
 
-Stand 22. Dezember 2026. Beurteilt: **22 von 27** Methoden, die in [Teil 1](QUELLENPRUEFUNG-METHODEN.md) offen waren; offen: Nr. 14, 15, 16, 31, 32.
+Stand 22. Dezember 2026. Beurteilt: **27 von 27** Methoden, die in [Teil 1](QUELLENPRUEFUNG-METHODEN.md) offen waren.
 Je Methode haben zwei KI-Agenten die Quelle unabhängig voneinander gelesen, ein dritter hat Streitfälle am Original entschieden. **Das ist keine fachliche oder medizinische Prüfung durch Menschen. Nichts hier ist medizinisch freigegeben.**
 
 - «Karte» meint die Beschreibung im Forschungspaket. Das Paket selbst liegt nicht im Repository.
@@ -8,7 +8,7 @@ Je Methode haben zwei KI-Agenten die Quelle unabhängig voneinander gelesen, ein
 - «Nur Verweis»: Die Lizenz erlaubt keine Übernahme. Der Inhalt ist nicht wiedergegeben, auch nicht in Teilen.
 - Oft war nur die Zusammenfassung frei lesbar; das steht bei der Quelle.
 
-Ergebnis: teilweise 21, nicht gedeckt 1.
+Ergebnis: teilweise 25, nicht gedeckt 1, nicht prüfbar 1.
 
 ## Überblick
 
@@ -29,13 +29,41 @@ Ergebnis: teilweise 21, nicht gedeckt 1.
 | 10 | Schwungradtraining | teilweise | LOW |
 | 12 | Schlittensprints | teilweise | LOW |
 | 13 | Geplanter und reaktiver Richtungswechsel | teilweise | LOW |
+| 14 | Nachwuchs · Technik vor Last | teilweise | LOW |
+| 15 | Ältere Einsteiger · Alltagskraft | nicht prüfbar | LOW |
+| 16 | Rollstuhlsport · Belastung der oberen Extremität | teilweise | LOW |
 | 29 | Hybrid · Lauf und Stationen | teilweise | LOW |
 | 30 | Kleine Spielformen im Fussball | teilweise | LOW |
+| 31 | Laufen · Kraft als Ergänzung | teilweise | MODERATE |
+| 32 | Rad · niedrige Trittfrequenz | teilweise | LOW |
 | 33 | Schwimmen · Atemmuskeltraining | teilweise | LOW |
 | 34 | Kraft und Ausdauer kombinieren | teilweise | LOW |
 | 35 | Taper vor Wettkampf | teilweise | MODERATE |
 | 36 | Belastung über Dauer und Empfinden | teilweise | MODERATE |
 | 44 | Fussball · strukturiertes Aufwärmen | teilweise | MODERATE |
+
+## Wichtigste Korrekturen an den Karten
+
+**Sicherheit**
+
+- Nr. 33 Schwimmen: «Kein unbetreutes Luftanhalten» ist zu schwach. Die Gefahr besteht auch mit Aufsicht; solche Übungen nicht vorschlagen.
+- Nr. 16 Rollstuhlsport: Der Hinweis auf autonome Dysreflexie fehlt.
+- Nr. 55 Rücken: Die Warnzeichen brauchen eine eigene Quelle. Bei Zeichen eines Cauda-equina-Syndroms gilt in der App immer: am selben Tag in den Notfall (unsere Vorsichtsregel).
+- Nr. 49 Kreuzband: Die Leitlinie vermerkt fehlende Evidenz für die Rückkehrkriterien, nicht «unterschiedliche» Evidenz.
+- Nr. 54 Knie: Gilt nur für patellofemoralen Schmerz, nicht für jeden vorderen Knieschmerz.
+
+**Falsche oder unpassende Quellenangaben**
+
+- Nr. 7: Beide Quellen behandeln keine Supersätze. Ersatz: [10.1007/s40279-025-02176-8](https://doi.org/10.1007/s40279-025-02176-8).
+- Nr. 31: Die zweite Adresse führt zur Arbeit über Laufleistung. Richtig: [Universität Essex, 37272](https://repository.essex.ac.uk/37272/).
+- Nr. 48: Die zweite Adresse führt zu einer Arbeit über Gleichgewichtstraining zur Vorbeugung.
+- Nr. 34, 36 und 49: Die zweite Adresse führt zu einer anderen Arbeit, die im Quellenfeld nicht genannt ist.
+- Nr. 16: Die zweite Adresse führt zu einer Studie gegen Schulterschmerz, nicht zu einer Messung der Schulterbelastung.
+- Nr. 50: Der Titel nennt die Fassung 2018, verlinkt ist die Fassung 2024.
+
+**Eigene Regeln kennzeichnen**
+
+Viele Praxisregeln der Karten stehen nicht in den Quellen, zum Beispiel die Steigerungsregel bei Nr. 2, die Einweisungspflicht bei Nr. 10 und das getrennte Freischalten von Stufen beim Wiedereinstieg. Sie dürfen höchstens als eigene Vorsichts- oder Praxisregel erscheinen.
 
 ## Wiedereinstieg nach Verletzung
 
@@ -565,6 +593,100 @@ Abgleich der Lesungen: Urteil und Evidenz gleich. Reibung: eine Lesung «teilwei
 
 Abgleich der Lesungen: Beide Lesungen fanden keine Quelle für die reaktive Übung. Eigene Suche: Thieschäfer und Büsch 2022 (CC BY 4.0) trägt sie begrenzt für Jugendliche. Zhao 2026 behandelt genau dieses Thema im Mannschaftssport, bleibt aber wegen widersprüchlicher Lizenzangaben nur Verweis. Zhang 2025 trägt keine Wirkung auf reaktive Tests. Evidenz bleibt LOW.
 
+### Nr. 14 · Nachwuchs · Technik vor Last
+
+**Karte teilweise, Evidenz LOW.** Die Lesungen nannten MODERATE und LOW; die niedrigere gilt. Grundlage sind Expertenkonsens und eine nicht systematische Übersicht. Einen Evidenzgrad vergibt der gelesene Teil nicht.
+
+- **Was die Quellen tragen:** Krafttraining gilt für Kinder und Jugendliche als sicher, wenn Technik Vorrang hat, qualifizierte Trainerinnen oder Trainer betreuen und das Programm altersgerecht ist. Schwierigere und intensivere Übungen kommen erst, wenn die Technik beherrscht wird (Chaabene, Abschnitte «The Compound Threat…» und «The Era…»). Eigene Feststellung: Der Befund und die Alters- und Reifegrenze der Karte passen zur Kartenquelle.
+- **Grenze:** Kniebeuge zur Bank, Tragen, Stationen, Bewegungsumfang als Fortschrittsmass und subjektive Belastung sind nicht belegt. Sie bleiben eigene Praxisvorschläge.
+- **Dosis:** Keine übernommen. Die Kartenquelle ist nicht frei lizenziert. Die freie Übersicht wurde nicht als Dosisquelle herangezogen.
+- **Gegenanzeigen:** Laut freier Quelle steigt das Verletzungsrisiko, wenn Technik fehlt, die Last nicht passt oder qualifizierte erwachsene Aufsicht fehlt (Chaabene, Abschnitt «The Era…»). Voraussetzung ist, dass das Kind Anweisungen versteht und die Bewegung richtig zeigen kann (Abschnitt «The Compound Threat…»). Medizinische Gegenanzeigen: keine in den gelesenen freien Stellen gefunden. Das heisst nicht, dass es keine gibt.
+- **Fehler und Lücken der Karte:**
+  - Die Übungen «Kniebeuge zur Bank» und «Tragen» stehen nicht in den gelesenen Quellen.
+  - Subjektive Belastung als Messgrösse ist nicht belegt.
+  - Die zweite Adresse (IOC 2015) sagt im Abstract nichts zum Krafttraining.
+  - Der Hinweis fehlt, dass ungeeignete Last, fehlende Technik und fehlende Aufsicht das Verletzungsrisiko erhöhen.
+- **Die App darf nicht:**
+  - Kindern oder Jugendlichen Krafttraining ohne qualifizierte erwachsene Aufsicht vorschlagen.
+  - Ein Mindestalter als Freigabe anzeigen.
+  - Last allein nach Alter oder nach Erwachsenenwerten steigern.
+- **Möglicher Text, ungeprüft:** «Zuerst die Technik, dann mehr Last: Kinder und Jugendliche trainieren Kraft nur unter Aufsicht und mit Fachperson.»
+
+| Quelle | Art | Gelesen | Gruppe | Lizenz |
+|---|---|---|---|---|
+| Lloyd RS, Faigenbaum AD, Stone MH u. a. 2014: Position statement on youth resistance training: the 2014 International Consensus. [10.1136/bjsports-2013-092952](https://doi.org/10.1136/bjsports-2013-092952) | Konsens | teilweise: englisch nur Abstract; offizielle spanische Übersetzung (Arch Med Deporte 2014;31(2):111-124) im Volltext durchsucht | Kinder und Jugendliche; keine eigene Stichprobe | ungeklärt/Verlagsrecht – nur Verweis |
+| Bergeron MF, Mountjoy M, Armstrong N u. a. 2015: International Olympic Committee consensus statement on youth athletic development. [10.1136/bjsports-2015-094962](https://doi.org/10.1136/bjsports-2015-094962) | Konsens | abstract | Nachwuchs im Sport; keine eigene Stichprobe | ungeklärt – nur Verweis |
+| Chaabene H, Ramirez-Campillo R, Moran J u. a. 2025: The Era of Resistance Training as a Primary Form of Physical Activity for Physical Fitness and Health in Youth Has Come. [10.1007/s40279-025-02240-3](https://doi.org/10.1007/s40279-025-02240-3) (zusätzlich) | Übersicht (Meinungsbeitrag, nicht systematisch; keine Leitlinie) | teilweise (Volltext PMC12476322, Stellen zu Technik, Aufsicht, Verletzung, Einstieg) | Kinder und Jugendliche; keine eigene Stichprobe | CC BY 4.0 |
+
+Abgleich der Lesungen: Uneinig: Urteil (teilweise gegen nicht prüfbar) und Evidenz. Entschieden: teilweise, weil die offizielle Übersetzung frei beim Verlag der Zeitschrift lesbar ist und am Text nachgeprüft wurde. Evidenz LOW. Inhalte stehen hier nur aus der CC-BY-Quelle.
+
+### Nr. 15 · Ältere Einsteiger · Alltagskraft
+
+**Karte nicht prüfbar, Evidenz LOW.** Die Lesungen nannten MODERATE und LOW; die niedrigere gilt. Die Grade der Kartenquelle sind nicht einsehbar, und die Übungs- und Messdetails sind nicht belegt.
+
+- **Was die Quellen tragen:** Krafttraining ist auch im hohen Alter und bei Gebrechlichkeit machbar und wirksam. Alltagsnahe Übungen wie Aufstehen vom Stuhl gehören bei Gebrechlichkeit dazu; der Einstieg kann langsam und mit Hilfe einer Person erfolgen (ICFSR 2021, Kraft- und Schnellkrafttraining).
+- **Grenze:** Unterstütztes Rudern, Tragen und die Sitzhöhe als Stufe sind in den gelesenen Teilen nicht belegt. Auch die Regel «Zeit erst bei stabiler Technik» fehlt. Die Kartenquelle selbst war nur als Abstract lesbar.
+- **Dosis:** Aus der Kartenquelle keine. Quelle nennt (ICFSR 2021, «Resistance training recommendations»): 2–3 Einheiten pro Woche, Beginn mit 1–2 Sätzen, später 2–3 Sätze zu 8–12 Wiederholungen, für Neulinge aufgeteilt in 3–4 Übungen, mindestens ein Tag Pause für dieselbe Muskelgruppe. Fachperson entscheidet.
+- **Gegenanzeigen:** Aus ICFSR 2021: Selbst starke Gebrechlichkeit ist für sich allein keine Gegenanzeige. Menschen mit Einschränkungen brauchen eventuell mehr direkte Aufsicht; zu Beginn ist Vorsicht nötig («Resistance training recommendations»). Vor explosivem Training sollen Fachleute nach Schäden an Rotatorenmanschette und Meniskus suchen; Arthrose erhöht das Risiko («Power training recommendations»). Bauch- und Leistenbrüche können sich dabei verschlimmern («Falls»). Wer sein Gewicht nicht vom Stuhl heben oder nicht sicher stehen kann, hat bei Gehversuchen ein erhöhtes Sturzrisiko («Evidence for specific modalities»). Nach Schlaganfall: Pressatmung vermeiden (Tabelle 3).
+- **Fehler und Lücken der Karte:**
+  - Die Übungs- und Messdetails sind an der genannten Quelle nicht prüfbar, weil nur das Abstract frei ist.
+  - Die zweite Adresse war nicht abrufbar.
+  - Hinweise auf Vorsicht bei schnellen Bewegungen, Gelenkschäden und Leisten- oder Bauchbruch fehlen.
+  - Eine frei lizenzierte Leitlinie (ICFSR 2021) wäre die bessere Quelle.
+- **Die App darf nicht:**
+  - Eine Freigabe trotz Erkrankung oder Sturzrisiko geben.
+  - Schnelles oder explosives Aufstehen als Einstieg vorschlagen.
+  - Alter mit Anfänger oder Gebrechlichkeit gleichsetzen.
+- **Möglicher Text, ungeprüft:** «Aufstehen vom Stuhl ist eine alltagsnahe Kraftübung. Beginne langsam und bei Bedarf mit Hilfe; bei Beschwerden, Sturzrisiko oder Erkrankungen plane mit Fachperson.»
+
+| Quelle | Art | Gelesen | Gruppe | Lizenz |
+|---|---|---|---|---|
+| Fragala MS, Cadore EL, Dorgo S u. a. 2019: Resistance Training for Older Adults: Position Statement From the National Strength and Conditioning Association. [10.1519/JSC.0000000000003230](https://doi.org/10.1519/JSC.0000000000003230) | Konsens (Positionspapier) | abstract | Ältere Erwachsene; keine eigene Stichprobe | ungeklärt/Verlagsrecht – nur Verweis |
+| NSCA 2019: NSCA-Webseite zum selben Positionspapier. [Adresse](https://www.nsca.com/about-us/position-statements/resistance-training-for-older-adults/) | Verbandsseite | nicht erreichbar (403 in beiden Lesungen) | keine Angabe | ungeklärt – nur Verweis |
+| Izquierdo M, Merchant RA, Morley JE u. a. 2021: International Exercise Recommendations in Older Adults (ICFSR): Expert Consensus Guidelines. [10.1007/s12603-021-1665-8](https://doi.org/10.1007/s12603-021-1665-8) (zusätzlich) | Konsensleitlinie | teilweise (Volltext PMC12369211: Kraft-, Schnellkraft-, Gleichgewichtstraining, Sicherheit, Tabelle Krankheiten, Stürze) | Ältere Erwachsene, auch gebrechliche; keine eigene Stichprobe | CC BY 4.0 |
+| Izquierdo M, de Souto Barreto P, Arai H u. a. 2025: Global consensus on optimal exercise recommendations for enhancing healthy longevity in older adults (ICFSR). [10.1016/j.jnha.2024.100401](https://doi.org/10.1016/j.jnha.2024.100401) (zusätzlich) | Konsens (neuere Arbeit derselben Gruppe) | Inhalt nicht gelesen, nur Titel- und Lizenzdaten geprüft | Ältere Erwachsene | CC BY-NC-ND – nur Verweis |
+
+Abgleich der Lesungen: Urteil einig, Evidenz uneinig: LOW. ICFSR 2021 ist wirklich CC BY 4.0. Mit ihr als Hauptquelle wären Stuhlaufstehen, Aufsicht und Anstrengungsskala gedeckt, die übrigen Details nicht. Das Urteil gilt für die Karte mit ihrer jetzigen Quelle.
+
+### Nr. 16 · Rollstuhlsport · Belastung der oberen Extremität
+
+**Karte teilweise, Evidenz LOW.** Die Lesungen nannten MODERATE und LOW; die niedrigere gilt. Die Leitlinie betrifft Fitness, nicht Rollstuhlsport. Praxis- und Messteil der Karte sind eigene Übertragung. Die Angaben zur Dysreflexie stammen aus narrativen und Scoping-Übersichten.
+
+- **Was die Quellen tragen:** Für Erwachsene mit Rückenmarkverletzung gibt es eigene Bewegungsempfehlungen für Ausdauer und Kraft (Hoekstra 2020). Bei hoher Läsion kann eine autonome Dysreflexie auftreten, auch rund um Training und Wettkampf (Pavese 2023; Hodgkiss 2025). Kernaussage des STOMPS-Abstracts: Ein Heimprogramm senkte bestehende Schulterschmerzen bei Paraplegie.
+- **Grenze:** Keine Quelle trägt Gerätedaten, Sitzkonfiguration, Streckenmass oder eine Belastungssteuerung im Rollstuhlsport. Nichts gilt ungeprüft für Rollstuhlnutzende ohne Rückenmarkverletzung.
+- **Dosis:** Quelle nennt (Hoekstra 2020, Einleitung, zitiert die internationale Leitlinie): für Fitness mindestens 20 min Ausdauer mittlerer bis hoher Intensität 2× pro Woche und 3 Sätze Kraft je grosse funktionierende Muskelgruppe 2× pro Woche; für die Stoffwechselgesundheit mindestens 30 min Ausdauer 3× pro Woche. Kein Plan für Rollstuhlsport. Fachperson entscheidet.
+- **Gegenanzeigen:** Autonome Dysreflexie: potenziell lebensbedrohlich. Geltungsbereich laut Quelle: vor allem neurologisches Niveau T6 oder höher; bei Urodynamik wurde sie auch unterhalb von T6 beobachtet (Pavese, 2.4 und 3.4). Eine Tabellenzeile bei Yadav nennt T8 oder höher; die Grenze ist also nicht einheitlich. Sie kommt bei vollständiger und unvollständiger Verletzung vor (Yadav, Tabellenzeile Krassioukov 2007). Auslöser sind oft volle Blase, Harnwegsinfekt oder Verstopfung (Pavese, 2.4), auch enge Gurte (Hodgkiss, Diskussion). Absichtliches Auslösen («Boosting») ist gefährlich und laut Hodgkiss vom Internationalen Paralympischen Komitee verboten. Vor Trainingsbeginn mit einer Fachperson klären, die sich mit Rückenmarkverletzung auskennt. Die Kartenleitlinie behandelt das Thema in Abb. 1 (nur Verweis).
+- **Fehler und Lücken der Karte:**
+  - Der Hinweis auf autonome Dysreflexie bei hoher Rückenmarkverletzung fehlt; das ist die wichtigste Lücke.
+  - Die zweite Adresse ist eine Studie gegen Schulterschmerz, keine Untersuchung der Schulterbelastung im Rollstuhl.
+  - Der Geltungsbereich der Leitlinie (Alter, Dauer und Höhe der Verletzung) fehlt.
+  - Die Messgrössen sind durch die Quellen nicht belegt.
+- **Warnzeichen (nicht vollständig):**
+  - Autonome Dysreflexie: plötzlicher Blutdruckanstieg. Quelle nennt einen systolischen Anstieg von mindestens 20 mmHg. Betrifft vor allem Verletzungen auf Höhe T6 oder höher. ([10.3390/biomedicines11061644](https://doi.org/10.3390/biomedicines11061644); Abschnitt 2.4)
+  - Oberhalb der Verletzung: Kopfschmerz, verschwommenes Sehen, verstopfte Nase, Hautrötung mit Schwitzen. ([10.3390/biomedicines11061644](https://doi.org/10.3390/biomedicines11061644); Abschnitt 2.4)
+  - Unterhalb der Verletzung: Blässe, kühle Haut, Gänsehaut. ([10.3390/biomedicines11061644](https://doi.org/10.3390/biomedicines11061644); Abschnitt 2.4)
+  - Bei Belastung genannt: starkes Schwitzen, Gänsehaut, gerötete Haut, starker Kopfschmerz. Manche Betroffene spüren nichts. ([10.1186/s40798-025-00909-7](https://doi.org/10.1186/s40798-025-00909-7); Diskussion, Absatz zur autonomen Dysreflexie)
+  - Weitere genannte Zeichen: Frösteln, Kribbeln, Angst, Unwohlsein, Übelkeit. ([10.1080/10790268.2025.2485509](https://doi.org/10.1080/10790268.2025.2485509); Tabellenzeile Krassioukov u. a. 2007)
+  - Dringlichkeit laut Quelle: potenziell lebensbedrohlich, rasche Behandlung nötig (Auslöser beseitigen, bei anhaltend hohem Blutdruck Medikamente). Ohne rasche Behandlung drohen unter anderem Hirnblutung, Krampfanfall, Herzrhythmusstörung und Herzstillstand. ([10.3390/biomedicines11061644](https://doi.org/10.3390/biomedicines11061644); Abschnitt 2.4)
+- **Die App darf nicht:**
+  - Eine autonome Dysreflexie erkennen, ausschliessen oder behandeln wollen.
+  - Aus fehlenden Zeichen auf Sicherheit schliessen; sie kann unbemerkt verlaufen.
+  - T6 als sichere Grenze anzeigen.
+  - Boosting erwähnen, ohne vor der Gefahr zu warnen, oder eine Leistung unter Dysreflexie als Fortschritt werten.
+  - Lauf- oder Radnormen auf den Rollstuhl umrechnen.
+- **Möglicher Text, ungeprüft:** «Bei Rückenmarkverletzung, besonders ab Höhe T6 aufwärts, kann eine autonome Dysreflexie auftreten: plötzlicher Kopfschmerz, Schwitzen oder Hautrötung oberhalb der Verletzung brauchen rasch medizinische Hilfe. Kläre Training und Notfallplan vorher mit Fachperson.»
+
+| Quelle | Art | Gelesen | Gruppe | Lizenz |
+|---|---|---|---|---|
+| Martin Ginis KA, van der Scheer JW, Latimer-Cheung AE u. a. 2018: Evidence-based scientific exercise guidelines for adults with spinal cord injury: an update and a new guideline. [10.1038/s41393-017-0017-3](https://doi.org/10.1038/s41393-017-0017-3) | Leitlinie | teilweise (Einleitung, Geltungsbereich, Abb. 1; beide Lesungen: Volltext) | Erwachsene 18–64 Jahre, Rückenmarkverletzung seit mehr als 12 Monaten, Niveau C3 oder tiefer | CC BY-NC-ND 4.0 – nur Verweis |
+| Mulroy SJ, Thompson L, Kemp B u. a. 2011: Strengthening and Optimal Movements for Painful Shoulders (STOMPS) in Chronic Spinal Cord Injury: A Randomized Controlled Trial. [10.2522/ptj.20100182](https://doi.org/10.2522/ptj.20100182) | RCT (Einzelstudie) | abstract | 80 Personen mit Paraplegie und Schulterschmerz | ungeklärt/Verlagsrecht – nur Verweis |
+| Hoekstra F, McBride CB, Borisoff J u. a. 2020: Translating the international scientific spinal cord injury exercise guidelines into community and clinical practice guidelines: a Canadian evidence-informed resource. [10.1038/s41393-019-0410-1](https://doi.org/10.1038/s41393-019-0410-1) (zusätzlich) | Umsetzungsarbeit zur Leitlinie (Konsens) | teilweise (Volltext PMC7283041, Einleitung und Ergebnisse) | Erwachsene mit Rückenmarkverletzung | CC BY 4.0 |
+| Pavese C, Kessler TM 2023: Prediction of Lower Urinary Tract, Sexual, and Bowel Function, and Autonomic Dysreflexia after Spinal Cord Injury. [10.3390/biomedicines11061644](https://doi.org/10.3390/biomedicines11061644) (zusätzlich) | Übersicht (narrativ) | teilweise (Volltext PMC10296173, Abschnitte 2.4 und 3.4) | Menschen mit Rückenmarkverletzung | CC BY 4.0 |
+| Hodgkiss DD, Balthazaar SJT, Gee CM u. a. 2025: Strategies to Augment the Cardiovascular System and Acutely Enhance Exercise Performance in Individuals with Spinal Cord Injury: A Systematic Scoping Review. [10.1186/s40798-025-00909-7](https://doi.org/10.1186/s40798-025-00909-7) (zusätzlich) | Übersicht (systematisches Scoping-Review) | teilweise (Volltext PMC12592629, Nebenwirkungen und Diskussion zur autonomen Dysreflexie) | 32 Arbeiten zu Menschen mit Rückenmarkverletzung und Belastung | CC BY 4.0 |
+| Yadav RL, Martin JC, Galea MP 2026: Evaluation and management of autonomic functions in patients with spinal cord injury: A scoping review. [10.1080/10790268.2025.2485509](https://doi.org/10.1080/10790268.2025.2485509) (zusätzlich) | Übersicht (Scoping-Review) | teilweise (Volltext PMC13123063, Einleitung, Tabellenzeilen zur autonomen Dysreflexie, Diskussion) | 92 Arbeiten | CC BY 4.0 |
+
+Abgleich der Lesungen: Uneinig: Evidenz (LOW gilt) und wie weit die Leitlinie Rücksprache verlangt. Am Original (Abb. 1 als Bild) bestätigt: Sie spricht Rücksprache und autonome Dysreflexie an; wegen CC BY-NC-ND nur Verweis. Inhalt, Läsionshöhe, Zeichen und Dringlichkeit stammen aus drei neu gelesenen CC-BY-Übersichten. «Medizinische Hilfe» und «Notfallplan» sind unsere vorsichtige Umsetzung von «rasche Behandlung»; eine Notrufregel steht in den gelesenen Stellen nicht.
+
 ### Nr. 29 · Hybrid · Lauf und Stationen
 
 **Karte teilweise, Evidenz LOW.** Eine Beobachtung mit 11 Personen ohne Vergleichsgruppe. Für die 3 × 400-m-Variante: NONE.
@@ -623,6 +745,57 @@ Abgleich der Lesungen: Ausschlüsse am Original bestätigt. Widerspruch bei den 
 | Chootsungnoen P et al. 2026: Effects of Task Constraint Manipulation on Physical, Physiological and Technical–Tactical Demands of Small-Sided Games in Soccer: A Systematic Review. [10.3390/jfmk11030354](https://doi.org/10.3390/jfmk11030354) (zusätzlich) | Übersicht | teilweise (Abstract, Methoden, Ergebnisse, Diskussion, Limitationen) | 40 Studien im Fussball, überwiegend männlich | CC BY 4.0 |
 
 Abgleich der Lesungen: Eine Lesung hielt die körperliche Seite für unbelegt, die andere nicht. Am Original von Chootsungnoen 2026 bestätigt: Fläche und andere Bedingungen verändern die körperliche Last. Grenze «verschiedene Aufgaben»: beide «nicht prüfbar»; die freie Übersicht stützt sie teilweise, denn neutrale Zusatzspieler liefen deutlich weniger als feste Spieler (3.6). Dass daraus kein fairer Rang folgt, ist unsere Folgerung.
+
+### Nr. 31 · Laufen · Kraft als Ergänzung
+
+**Karte teilweise, Evidenz MODERATE.** Die Quelle nennt nach GRADE mässige Sicherheit für hohe Last, mittlere Last, Sprungtraining und Halteübungen, aber niedrige für Kombinationen. Für Kombinationen gilt daher LOW.
+
+- **Was die Quellen tragen:** Zusätzliches Krafttraining mit hoher Last kann die Laufökonomie leicht verbessern (ES −0,266), kombinierte Methoden mässig (ES −0,426). Sprungtraining half nur bis 12 km/h. Mittlere Lasten und Halteübungen zeigten keine Verbesserung (Abstract). Die zweite Arbeit fand bei hoher Last und Kombinationen auch bessere Laufleistung.
+- **Grenze:** Kein Vergleich einzelner Übungen. Keine Aussage zum Abstand vom Tempolauf und keine zum Puls als Feldmass. Nichts zu unter 16-Jährigen, Verletzten oder Menschen ohne Lauftraining.
+- **Dosis:** Quelle nennt (Abstract): Programme von 6 bis 24 Wochen mit 1 bis 4 Einheiten pro Woche. Hohe Last heisst dort mindestens 80 % der Maximallast für eine Wiederholung. Das ist die untersuchte Spanne, keine beste Dosis.
+- **Gegenanzeigen:** Zu Nebenwirkungen wurde nichts gefunden. Verletzte und Personen mit Begleiterkrankungen waren ausgeschlossen (Tabelle 1). Daraus folgt keine Aussage zur Sicherheit.
+- **Fehler und Lücken der Karte:**
+  - Die zweite Adresse führt zu einer anderen Arbeit (DOI 10.1007/s40279-024-02018-z, Laufleistung), nicht zur genannten Übersicht.
+  - Die passende Repositoriumsfassung der genannten Übersicht ist https://repository.essex.ac.uk/37272/.
+  - Die Karte sagt nicht, dass die Wirkung an hohe Last, Sprünge oder Kombinationen gebunden war.
+  - Die Trennung vom wichtigsten Tempolauf und das Tempo bei gleichem Puls stehen nicht in der Quelle.
+- **Die App darf nicht:**
+  - Eine Verbesserung der Laufökonomie aus Puls und Tempo behaupten.
+  - Anfängern ohne Technik sofort hohe Lasten vorschlagen; das prüft die Quelle nicht.
+- **Möglicher Text, ungeprüft:** «Zusätzliches Krafttraining kann die Laufökonomie trainierter Läuferinnen und Läufer etwas verbessern. Untersucht wurden vor allem hohe Lasten, Sprünge und Kombinationen; plane den Einstieg mit Fachperson.»
+
+| Quelle | Art | Gelesen | Gruppe | Lizenz |
+|---|---|---|---|---|
+| Llanos-Lagos C, Ramirez-Campillo R, Moran J, Sáez de Villarreal E 2024: Effect of Strength Training Programs in Middle- and Long-Distance Runners’ Economy at Different Running Speeds: A Systematic Review with Meta-analysis. [10.1007/s40279-023-01978-y](https://doi.org/10.1007/s40279-023-01978-y) | Übersicht mit Meta-Analyse | teilweise (Volltext PMC11052887, Abstract, Methoden, Ergebnisse; beide Lesungen: Volltext) | 31 Studien, 652 Laufende (472 Männer, 180 Frauen), über 16 Jahre, mässig bis hoch trainiert | CC BY 4.0 |
+| Llanos-Lagos C, Ramirez-Campillo R, Moran J, Sáez de Villarreal E 2024: The Effect of Strength Training Methods on Middle-Distance and Long-Distance Runners’ Athletic Performance: A Systematic Review with Meta-analysis. [10.1007/s40279-024-02018-z](https://doi.org/10.1007/s40279-024-02018-z) | Übersicht mit Meta-Analyse | teilweise (Abstract, Kernpunkte, Einleitung; PMC11258194) | 38 Studien, 894 Laufende (651 männlich, 243 weiblich), 17–40 Jahre | CC BY 4.0 |
+
+Abgleich der Lesungen: Einig in Urteil und Evidenz. Falsche url2 bestätigt: Repositoriumsseite 37960 und Crossref nennen beide Titel und DOI der Leistungsarbeit; 37272 nennt die DOI der Karte. Kleine Abweichung bei der Übungsauswahl: Kniebeuge, Hüftstreckung und Wadenheben kommen in geprüften Programmen vor, wurden aber nicht einzeln verglichen.
+
+### Nr. 32 · Rad · niedrige Trittfrequenz
+
+**Karte teilweise, Evidenz LOW.** Wenige, unterschiedliche Studien. Die neuere Übersicht ist nicht systematisch, nennt selbst mögliche Auswahlverzerrung und stützt sich bei hoher Last zum Teil auf eigene Arbeiten der Gruppe.
+
+- **Was die Quellen tragen:** Zwei Dinge sind zu trennen (de Pablos, «On-Bike Strength (Torque) Training»). Tiefe Last: längere Abschnitte bei 40–60 U/min und nicht maximaler Leistung erreichen selten mehr als 40–50 % der maximalen Pedalkraft; das reicht laut Quelle nicht als Kraftreiz, und die Ergebnisse sind gemischt. Hohe Last: kurze maximale Einsätze ab etwa 70 % verbesserten Drehmoment und einige Leistungswerte, ähnlich wie Kniebeugen bei gleicher relativer Last. Kernaussage des Abstracts von Hansen: Ein klarer Nutzen niedriger Trittfrequenz ist nicht belegt.
+- **Grenze:** Im direkten Vergleich mit drei Gruppen gab es keinen signifikanten Unterschied zwischen hoher und tiefer Last; nur innerhalb der Hochlast-Gruppe waren die Verbesserungen durchgehend. Der Kadenzvergleich der Karte kommt in keiner Quelle vor. Für Frauen, Freizeit- und ältere Radfahrende ist die Übertragbarkeit unbekannt.
+- **Dosis:** Für den Vergleich auf der Karte keine. Als Studienbeispiel für hohe Last nennt die Quelle 5 Sätze zu 7 maximalen Pedalumdrehungen bei etwa 70 % der maximalen dynamischen Pedalkraft mit 4 min Pause. Das braucht eine spezielle Messung und ist keine Empfehlung für die App.
+- **Gegenanzeigen:** Quelle nennt mögliche Belastung von Gelenken und Sehnen bei maximalem Einsatz und sehr niedriger Trittfrequenz. In den wenigen Studien fiel bisher kein grosses Sicherheitsproblem auf. «Bei Kniebeschwerden stoppen» ist eine vertretbare eigene Vorsicht, aber keine Regel der Quelle.
+- **Fehler und Lücken der Karte:**
+  - Der Vergleich zweier Abschnitte mit gleicher Leistung steht in keiner Quelle.
+  - Die Karte trennt nicht zwischen tiefer Last und kurzen Einsätzen mit hoher Last, obwohl ihre zweite Quelle das tut.
+  - Die Aussage «kein Krafttraining» stimmt für tiefe Last, ist für hohe Last nach der zweiten Quelle aber zu allgemein.
+  - Die Stoppregel bei Kniebeschwerden ist als eigene Vorsicht zu kennzeichnen.
+- **Die App darf nicht:**
+  - Niedrige Trittfrequenz als Ersatz für Krafttraining empfehlen.
+  - Einen Prozentwert der maximalen Pedalkraft ohne passende Messung anzeigen.
+  - Einen Unterschied zwischen zwei Abschnitten als Trainingswirkung deuten.
+- **Möglicher Text, ungeprüft:** «Langsames Treten bei mässiger Leistung ersetzt nach heutigem Stand kein Krafttraining. Kurze maximale Einsätze mit hoher Kraft sind erst wenig untersucht; plane sie nur mit Fachperson.»
+
+| Quelle | Art | Gelesen | Gruppe | Lizenz |
+|---|---|---|---|---|
+| Hansen EA, Rønnestad BR 2017: Effects of Cycling Training at Imposed Low Cadences: A Systematic Review. [10.1123/ijspp.2016-0574](https://doi.org/10.1123/ijspp.2016-0574) | Übersicht (systematisch) | abstract | 7 Studien mit sehr unterschiedlichen Radfahrenden; Suche bis April 2016 | ungeklärt/Verlagsrecht – nur Verweis |
+| de Pablos R, Sánchez-Redondo IR, Alejo LB u. a. 2026: Resistance Training for Cyclists: Scientific Evidence and Practical Recommendations. [10.1111/sms.70377](https://doi.org/10.1111/sms.70377) | Übersicht (narrativ, nicht systematisch) | teilweise (Volltext PMC13633594, Einleitung, Abschnitt «On-Bike Strength (Torque) Training», Perspektiven; beide Lesungen: Volltext) | Radfahrende; Hochlast-Studien vor allem mit jungen, gut trainierten Männern | CC BY 4.0 |
+
+Abgleich der Lesungen: Einig in Urteil und Evidenz. Abweichung nur bei der Grenze «keine Gleichsetzung mit Krafttraining» (teilweise gegen ja): am Original entschieden als teilweise, weil sie nur für tiefe Last klar gilt. Zusätzlich aus dem Original: kein signifikanter Unterschied im direkten Vergleich hohe gegen tiefe Last.
 
 ### Nr. 33 · Schwimmen · Atemmuskeltraining
 
