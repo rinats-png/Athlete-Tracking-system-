@@ -223,8 +223,50 @@ export function storeIsForeign(): boolean {
   return owner != null && user != null && owner !== user.id
 }
 
+/**
+ * Einwilligung in den Abgleich gesundheitsnaher Angaben (`lib/sensitiveConsent.ts`):
+ * je Konto ein Eintrag, denn am selben Gerät wählt nicht immer derselbe Mensch.
+ * Ohne Kennung im Schlüssel steht nur eine Wahl aus der Registrierung, die ihr
+ * Konto noch nicht kennt.
+ */
+export const CONSENT_KEY = 'kydon.sensitive.consent.v1'
+export const consentKey = (userId: string): string => `${CONSENT_KEY}:${userId}`
+export const SENSITIVE_MODE_KEY = 'kydon.sync.sensitiveMode'
+
+/**
+ * Bis zum 22.12.2026 stand auch eine Wahl aus dem Profil ohne Konto da. Sie
+ * gehört dem Besitzer des Bestands. Ausser einer Einwilligung, die der Server
+ * noch nicht hat: wer sie gegeben hat, weiss niemand sicher, also gilt sie für
+ * niemanden, und das Profil fragt wieder.
+ */
+export function adoptOldConsent(): void {
+  const owner = readSyncOwner()
+  try {
+    const raw = localStorage.getItem(CONSENT_KEY)
+    const old = JSON.parse(raw ?? 'null') as { state?: unknown; pending?: unknown; email?: unknown } | null
+    if (!owner || !raw || !old || old.email) return
+    if (localStorage.getItem(consentKey(owner)) == null && !(old.state === 'granted' && old.pending === true)) localStorage.setItem(consentKey(owner), raw)
+    localStorage.removeItem(CONSENT_KEY)
+  } catch {
+    /* Unlesbar oder kein Platz: der Eintrag bleibt liegen und gilt für niemanden. */
+  }
+}
+
 /** Der Bestand eines anderen Kontos ist von diesem Gerät gelöscht: es gehört keinem mehr. */
 export function releaseStore(): void {
+  adoptOldConsent()
+  const owner = readSyncOwner()
+  try {
+    // Mit dem Bestand geht, was das Gerät über die Einwilligung seines Kontos wusste; der Server weiss es auch.
+    // Nur ein Widerruf, den er noch nicht hat, bleibt: er geht hinaus, sobald sich das Konto wieder anmeldet.
+    localStorage.removeItem(SENSITIVE_MODE_KEY)
+    if (owner) {
+      const choice = JSON.parse(localStorage.getItem(consentKey(owner)) ?? 'null') as { state?: unknown; pending?: unknown } | null
+      if (choice?.state !== 'withdrawn' || choice.pending !== true) localStorage.removeItem(consentKey(owner))
+    }
+  } catch {
+    /* Unlesbar: der Eintrag gilt ohnehin nur für sein Konto. */
+  }
   try {
     localStorage.removeItem(OWNER_KEY)
   } catch {

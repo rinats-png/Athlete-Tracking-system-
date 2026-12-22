@@ -26,7 +26,7 @@ import { dropUnsent, keepUnsent, readUnsent, type UnsentCopy } from '@/lib/store
 import { carriesSeries, stripSeries } from './series'
 import { meansSignedOut } from './authError'
 import { clearCarryChoice, readCarryChoice } from '@/lib/coachStatus'
-import { markCleared, resolveSensitiveConsent, type ConsentState } from './sensitiveConsent'
+import { markCleared, pushPending, resolveSensitiveConsent, type ConsentState } from './sensitiveConsent'
 import { readSensitiveMode, writeSensitiveMode } from '@/lib/sensitiveConsent'
 import { emptyBase, readSyncBase, writeSyncBase, type SyncBase } from './syncBase'
 import { storedUser } from './session'
@@ -254,7 +254,12 @@ async function syncUnlocked(target: SyncTarget, again = true): Promise<SyncRepor
   // Wem gehört der Bestand auf diesem Gerät? Beim ersten Abgleich dem, der
   // angemeldet ist; danach nur noch ihm.
   const owner = readSyncOwner()
-  if (owner && owner !== me) return fail('other_account')
+  if (owner && owner !== me) {
+    // Der Bestand geht dieses Konto nichts an; seine eigene Wahl zur Einwilligung schon — vor allem ein
+    // Widerruf, der hier liegen blieb, bevor das Gerät jemand anderem gehörte.
+    await pushPending(supabase, me, auth.user?.email ?? null).catch(() => {})
+    return fail('other_account')
+  }
   // Während der Antwort abgemeldet oder gewechselt.
   if (storedUser()?.id !== me) return fail('unknown')
   // Bis zum 22.12.2026 vergass das Abmelden, aus welchem Bestand die Daten stammen.

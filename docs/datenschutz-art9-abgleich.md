@@ -37,7 +37,14 @@ Abgleich (`stripHealth`), mit oder ohne diese Einwilligung.
    trotzdem (keine Kopplung, Art. 7 Abs. 4).
 2. Die Wahl liegt zuerst auf dem Gerät (`kydon.sensitive.consent.v1`,
    `pending`), weil es vor der E-Mail-Bestätigung keine Sitzung gibt. Sie
-   gilt nur für die E-Mail, mit der sie getroffen wurde.
+   gilt nur für die E-Mail, mit der sie getroffen wurde. Eine Wahl aus dem
+   Profil steht **je Konto** da (`kydon.sensitive.consent.v1:<Konto>`): am
+   selben Gerät geht sie nie in das Konto des Nächsten. Räumt der Nächste das
+   Gerät mit «Alle Daten löschen», verschwindet sie mit dem Bestand — nur ein
+   Widerruf, den der Server noch nicht hat, bleibt liegen und geht hinaus,
+   sobald sich sein Konto dort wieder anmeldet. Ältere Einträge ohne Konto
+   gehören dem Besitzer des Bestands; eine Einwilligung darunter, die der Server
+   noch nicht hat, gilt nicht, und das Profil fragt neu.
 3. **Jeder Abgleich** (`resolveSensitiveConsent`) schickt eine offene Wahl
    zum Server und fragt dann `sensitive_consents`. Nur bei gültiger
    Einwilligung (aktuelle Fassung, nicht widerrufen) gehen die Felder mit.
@@ -70,6 +77,9 @@ Zeitpunkt, Altersbestätigung, Widerruf. Neue Textfassung →
 
 ## Grenzen
 
+- «Abmelden und Gerät leeren» entfernt alles, auch einen Widerruf, den der
+  Server noch nicht hat (ohne Netz widerrufen, sofort geleert). Er muss dann im
+  Profil wiederholt werden; ob das Leeren vorher darauf hinweisen soll, ist offen.
 - Freitexte (Notizen, «Einschränkungen») werden nicht gefiltert; was jemand
   dort schreibt, entscheidet er selbst.
 - Zwei Geräte desselben Kontos mit unterschiedlichem Wissensstand gleichen
