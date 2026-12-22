@@ -6,6 +6,24 @@ Dritter Lauf am Stand von `cloud/integration` um 17 Uhr (`54f2dda3`): unverände
 **Rot heisst hier: der Fehler ist nachgewiesen.** Grün nach der Korrektur ist ein
 Nachweis für diesen Fall, keine Abnahme des Pakets.
 
+## Stand nach den Korrekturen: `cb6e54de` (`cloud/p0-gesamt`)
+
+Echter lokaler Stack, Migration `20261222130000_consent_cleared.sql` zweimal eingespielt, ohne Rollen-Migration.
+
+| Umfang | Ergebnis |
+|---|---|
+| alle Regressionsfälle dieser Seite (F1–F4, Nr. 1–11, 250 Athleten, 21a–c) | grün, je 2 Läufe |
+| 20 bis 22 samt 20b, 20c, 20d, 21b | grün, je 2 Läufe |
+| 01 bis 19 | grün, je 2 Läufe |
+| Bruchfälle W1 bis W5, B1 bis B7 | grün, je 2 Läufe |
+| B8 (250 Athleten, Kontowechsel) | grün, 1 Lauf |
+| Gesundheitsschicht G1 bis G8 (`gesundheit`) | **rot**, je 2 Läufe, siehe `ABGLEICH-REAL.md` |
+
+B3 war zuerst rot, weil der Prüffall auf einen Bildschirmwechsel wartete, den die App absichtlich verhindert;
+gezählt sind die Läufe nach der Berichtigung. Auf `cb6e54de` nicht geprüft: Betrieb ohne die Spalte.
+
+## Stand vor den Korrekturen
+
 Aufruf (Umgebung siehe `ABGLEICH-REAL.md`):
 `npx playwright test -c tests/real/playwright.real.config.ts regression --fully-parallel --workers=3`
 
