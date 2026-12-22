@@ -3546,7 +3546,8 @@
     "fromWorkoutDist": "Übernommen: {{min}} min, {{km}} km und deine Anstrengung. Prüfen und unten eintragen.",
     "startNote": "Danach geht es hierher zurück; eingetragen wird die Einheit hier, einmal.",
     "goNext": "Weiter: nächster Block",
-    "goOn": "Weiter im Vollbild"
+    "goOn": "Weiter im Vollbild",
+    "switchLocked": "Sätze abgehakt oder Dauer gemessen: zum Wechseln die Einheit erst abschliessen oder die Haken lösen."
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -3991,6 +3992,14 @@
       "too_big": "Die Datei ist zu groß.",
       "not_json": "Die Datei ist kein gültiges JSON.",
       "not_a_plan": "Die Datei ist kein KYDON-Plan."
+    },
+    "loss": {
+      "intro": "Verlustfrei geht das nicht, deshalb wird nichts exportiert, gespeichert oder zugewiesen. Der Plan hat:",
+      "conditioning": "Ausdauer- und Konditionsteile",
+      "dose": "Zeit-, Strecken- oder Textvorgaben statt Wiederholungen",
+      "restRpe": "Pausen, RPE-Vorgaben oder Übungshinweise",
+      "parts": "Blöcke, die die Datei nicht tragen kann",
+      "limits": "zu viele Übungen, zu lange Namen oder offene Satzzahlen"
     }
   },
   "hr": {

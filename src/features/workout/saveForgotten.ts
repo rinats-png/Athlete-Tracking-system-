@@ -1,7 +1,7 @@
 import i18n from 'i18next'
 import { forgottenAssumedPlanned, lastActivity, type ActiveWorkout } from '@/domain/activeWorkout'
 import { forgottenWorkout, setsOf } from '@/domain/forgottenWorkout'
-import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
+import { catalogKeyOf } from '@/domain/catalogKey'
 import { loadExtra } from '@/i18n'
 import { readActiveWorkout, writeActiveWorkout } from '@/lib/activeWorkout'
 import { newId, type StoredWorkout } from '@/lib/store/localStore'
@@ -26,7 +26,7 @@ export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWor
     id: newId(),
     now: now.toISOString(),
     newId,
-    legacyOf: (id) => REGISTRY_TO_LEGACY[id],
+    legacyOf: catalogKeyOf,
     note: i18n.t('workout.forgotten.note'),
     notePlanned: i18n.t('workout.forgotten.notePlanned', { min: unit.plannedMin ?? 0 }),
   })

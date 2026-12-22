@@ -8,7 +8,8 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { planAssignEnabled } from '@/lib/planAssign'
 import { planMode } from '@/domain/planMode'
-import { exportPlan } from '@/domain/planFile'
+import { exportPlan, planFileLosses } from '@/domain/planFile'
+import { PlanLossNote } from '@/features/plan/PlanLossNote'
 import { fetchCoachAssignments, fetchLinkedAthletes, fetchMoves, fetchProgress, offerAssignment, withdrawAssignment, type Assignment, type LinkedAthlete, type ProgressRow } from '@/lib/supabase/planAssign'
 import { setsByExercise, type ReportedMove, type ReportedSet } from '@/domain/assignmentReport'
 import { cn } from '@/lib/utils'
@@ -24,6 +25,8 @@ export function AssignScreen() {
   const { trainingBlocks } = useAppData()
   const block = trainingBlocks.find((b) => b.status === 'active') ?? null
   const review = useReviewState(block)
+  // Verlustbehaftet wird nicht zugewiesen: der Athlet bekäme leere oder andere Einheiten.
+  const losses = block ? planFileLosses(block) : []
   const [athletes, setAthletes] = useState<LinkedAthlete[] | null>(null)
   const [assignments, setAssignments] = useState<Assignment[]>([])
   const [target, setTarget] = useState<string | null>(null)
@@ -53,7 +56,7 @@ export function AssignScreen() {
   }
 
   const send = async () => {
-    if (!block || !target) return
+    if (!block || !target || losses.length > 0) return
     const r = await offerAssignment(target, name, JSON.parse(exportPlan(block)), consent)
     setState(r.ok ? 'sent' : 'failed')
     if (r.ok) reload()
@@ -74,6 +77,7 @@ export function AssignScreen() {
               ) : (
                 <>
                   <ReviewMark state={review} testId="assign-unreviewed" />
+                  {losses.length > 0 && <PlanLossNote losses={losses} testId="assign-loss" />}
                   <label className="block text-[13px]"><span className="label-tag">{t('own.name')}</span><input value={name} maxLength={60} onChange={(e) => setName(e.target.value)} data-testid="assign-name" className="mt-1.5 block min-h-11 w-full rounded-md border border-line bg-surface px-3 text-[16px]" /></label>
                   <div role="radiogroup" aria-label={t('assign.athlete')} data-testid="assign-athletes">
                     <span className="label-tag">{t('assign.athlete')}</span>
@@ -89,7 +93,7 @@ export function AssignScreen() {
                     <span>{t('assign.consent')}</span>
                   </label>
                   <p className="text-[12px] text-ink-secondary">{t('assign.note')}</p>
-                  <button type="button" data-testid="assign-send" disabled={!target || !consent} onClick={() => void send()} className="k-action min-h-11 px-5 text-[13px] font-semibold disabled:opacity-45">{t('assign.sendButton')}</button>
+                  <button type="button" data-testid="assign-send" disabled={!target || !consent || losses.length > 0} onClick={() => void send()} className="k-action min-h-11 px-5 text-[13px] font-semibold disabled:opacity-45">{t('assign.sendButton')}</button>
                   {state === 'sent' && <p className="text-[13px]" data-testid="assign-sent">{t('assign.sent')}</p>}
                   {state === 'failed' && <p role="alert" className="text-[13px] text-accent-text" data-testid="assign-failed">{t('assign.failed')}</p>}
                 </>

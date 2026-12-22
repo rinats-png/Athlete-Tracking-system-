@@ -31,7 +31,6 @@ import {
   type StoredTestDay,
   type StoredObservation,
   type StoredDiaryEntry,
-  type StoredDiarySession,
   type StoredWorkout,
   type StoredTrainingBlock,
   type StoredPlanTemplate,
@@ -59,7 +58,8 @@ import type { CalibrationRecordV1 } from '@/domain/biomech/types'
 import { keepReferences, type ReferenceRepsV1 } from '@/domain/referenceRecord'
 import { completionResultFields } from '@/domain/workoutResult'
 import { applySubstitution } from '@/domain/adaptation'
-import { REGISTRY_TO_LEGACY } from '@/data/library/legacyExerciseMap'
+import { catalogKeyOf } from '@/domain/catalogKey'
+import { diarySessionAfterSave } from '@/domain/workoutDiary'
 import { hasErrors, valueIssues } from '@/domain/validation'
 import { AUDIT_LIMIT, emptyAthlete, type DiaryOptionalField } from './schema'
 import { isRepeatSave } from '@/domain/kiosk'
@@ -67,7 +67,7 @@ import { isEmptyEntry } from '@/domain/diary'
 import { cleanBounds, type OwnBounds } from '@/domain/ownAdaptation'
 import { cleanMaxAgeSettings, type MaxAgeSettings } from '@/domain/testMaxAge'
 import type { KioskResult } from '@/domain/kiosk'
-import { continueBlock } from '@/domain/trainingBlock'
+import { continueBlock, isRecordedCompletion, planDayFor } from '@/domain/trainingBlock'
 import { markDeletions } from '@/domain/syncRecords'
 import { applyRestore, undoRestore, type RestorePlan } from '@/domain/restore'
 import { forgetSharedState, markAthleteDeleted, ownerPrint, unmarkAthleteDeleted } from '@/lib/supabase/syncState'
@@ -983,24 +983,22 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
             // Einheit, und weiter, solange sie ohne RPE gespeichert wird.
             const previousUnrated = !!previous?.diarySessionId && a.diary.some((e) => e.sessions.some((s) => s.id === previous.diarySessionId && s.rpeNotRecorded))
             const unrated = workout.rpe == null && (opts?.rpeNotRecorded === true || previousUnrated)
-            const wantsSession = workout.durationMin != null && (workout.rpe != null || unrated)
             // Eine bestehende Einheit behält ihre Art; eine neue folgt ihrer
             // Herkunft (`originKindOf`).
-            const kind = a.diary.flatMap((e) => e.sessions).find((s) => s.id === sessionId)?.kind ?? originKindOf(a.trainingBlocks, opts?.origin)
+            const old = a.diary.flatMap((e) => e.sessions).find((s) => s.id === sessionId)
+            const kind = old?.kind ?? originKindOf(a.trainingBlocks, opts?.origin)
+            // Was nach dem Speichern steht; die Player-Einheit bleibt (`workoutDiary.ts`).
+            const session = diarySessionAfterSave({ old, workout, previous, sessionId, kind, unrated, previousUnrated })
             // Die alte Tagebuch-Einheit weicht — auch wenn der Tag gewechselt hat.
             let diary = a.diary.map((e) => ({ ...e, sessions: e.sessions.filter((s) => s.id !== sessionId) }))
-            if (wantsSession) {
+            if (session) {
               const existing = diary.find((e) => e.day === workout.day)
-              const session: StoredDiarySession =
-                workout.rpe != null
-                  ? { id: sessionId, kind, durationMin: workout.durationMin!, rpe: workout.rpe, note: workout.title.slice(0, Math.max(200, (a.motionEntries ?? []).length)) }
-                  : { id: sessionId, kind, durationMin: workout.durationMin!, rpe: null, rpeNotRecorded: true, note: workout.title.slice(0, 200) }
               diary = existing
                 ? diary.map((e) => (e.day === workout.day ? { ...e, sessions: [...e.sessions, session], updatedAt: now } : e))
                 : [...diary, { id: newId(), day: workout.day, weightKg: null, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [session], note: '', createdAt: now, updatedAt: now }]
             }
             diary = diary.filter((e) => !isEmptyEntry(e))
-            const saved: StoredWorkout = { ...workout, diarySessionId: wantsSession ? sessionId : null, updatedAt: now }
+            const saved: StoredWorkout = { ...workout, diarySessionId: session ? sessionId : null, updatedAt: now }
             const others = a.workouts.filter((w) => w.id !== workout.id)
             // Mit Bewegungsdaten: Grenzen im Gerätespeicher (R12.9) einhalten.
             return { ...a, diary, workouts: saved.exercises.some((ex) => ex.sets.some((x) => x.motion)) ? compactWorkoutsMotion([...others, saved]) : [...others, saved] }
@@ -1043,19 +1041,19 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           athletes: current.athletes.map((a) => {
             if (a.id !== current.activeAthleteId) return a
             const block = a.trainingBlocks.find((b) => b.id === blockId)
-            const planned = planDay ?? day
-            if (!block || block.completions.some((c) => c.sessionId === sessionId && (c.planDay ?? c.day) === planned)) return a
+            if (!block) return a
+            const logged = (sets ?? []).slice(0, 160)
             const diarySessionId = newId()
+            // Bewegungsdaten (R12.9) stehen nur am Training, nicht doppelt an der Erledigung.
+            const completion = { sessionId, day, durationMin, rpe, diarySessionId, avgHr: hr?.avg ?? null, maxHr: hr?.max ?? null, feedback: feedback ?? null, pain: pain ?? false, planDay: planDayFor(block, planDay ?? day, day), sets: logged.map(withoutMotion), swaps: (swaps ?? []).slice(0, 12), ...completionResultFields(result) }
+            if (isRecordedCompletion(block, completion)) return a
             const session = { id: diarySessionId, kind, durationMin, rpe, note: `plan:${sessionId}`.slice(0, 200) }
             const existing = a.diary.find((e) => e.day === day)
             const diary = existing
               ? a.diary.map((e) => (e.day === day ? { ...e, sessions: [...e.sessions, session], updatedAt: now } : e))
               : [...a.diary, { id: newId(), day, weightKg: null, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [session], note: '', createdAt: now, updatedAt: now }]
-            const logged = (sets ?? []).slice(0, 160)
-            // Bewegungsdaten (R12.9) stehen nur am Training, nicht doppelt an der Erledigung.
-            const completion = { sessionId, day, durationMin, rpe, diarySessionId, avgHr: hr?.avg ?? null, maxHr: hr?.max ?? null, feedback: feedback ?? null, pain: pain ?? false, planDay: planned === day ? null : planned, sets: logged.map(withoutMotion), swaps: (swaps ?? []).slice(0, 12), ...completionResultFields(result) }
             // Sätze mit Wiederholungen auch ins Trainingslog (Verlauf, e1RM); die Last bleibt beim Tagebuch.
-            const workout = workoutFromSets(logged, { id: newId(), day, title: title ?? '', diarySessionId, now, newId, legacyOf: (id) => REGISTRY_TO_LEGACY[id] })
+            const workout = workoutFromSets(logged, { id: newId(), day, title: title ?? '', diarySessionId, now, newId, legacyOf: catalogKeyOf })
             // Ersatz «auch künftig»: in den folgenden Einheiten tauschen, als neue Planversion (rücknehmbar).
             const withSubs = (b: StoredTrainingBlock) => (substitutions ?? []).reduce((acc, sub) => applySubstitution(acc, sub, { id: newId(), now, today: day }), b)
             return { ...a, diary, workouts: workout ? compactWorkoutsMotion([...a.workouts, workout]) : a.workouts, trainingBlocks: a.trainingBlocks.map((b) => (b.id === blockId ? withSubs({ ...b, completions: [...b.completions, completion], updatedAt: now }) : b)) }
@@ -1076,7 +1074,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
             const diary = existing
               ? a.diary.map((e) => (e.day === day ? { ...e, sessions: [...e.sessions, session], updatedAt: now } : e))
               : [...a.diary, { id: newId(), day, weightKg: null, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [session], note: '', createdAt: now, updatedAt: now }]
-            const workout = workoutFromSets((sets ?? []).slice(0, 160), { id: newId(), day, title, diarySessionId, now, newId, legacyOf: (id) => REGISTRY_TO_LEGACY[id] })
+            const workout = workoutFromSets((sets ?? []).slice(0, 160), { id: newId(), day, title, diarySessionId, now, newId, legacyOf: catalogKeyOf })
             return { ...a, diary, workouts: workout ? compactWorkoutsMotion([...a.workouts, workout]) : a.workouts }
           }),
         })

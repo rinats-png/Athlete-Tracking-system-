@@ -3546,7 +3546,8 @@
     "fromWorkoutDist": "Overgenomen: {{min}} min, {{km}} km en je inspanning. Controleer en registreer hieronder.",
     "startNote": "Daarna kom je hier terug; de training wordt hier geregistreerd, één keer.",
     "goNext": "Verder: volgend blok",
-    "goOn": "Verder op volledig scherm"
+    "goOn": "Verder op volledig scherm",
+    "switchLocked": "Sets afgevinkt of duur gemeten: rond deze training eerst af of haal de vinkjes weg om te wisselen."
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -3991,6 +3992,14 @@
       "too_big": "Het bestand is te groot.",
       "not_json": "Het bestand is geen geldige JSON.",
       "not_a_plan": "Het bestand is geen KYDON-plan."
+    },
+    "loss": {
+      "intro": "Dit kan niet zonder verlies, dus er wordt niets geëxporteerd, opgeslagen of toegewezen. Het plan bevat:",
+      "conditioning": "duur- en conditieonderdelen",
+      "dose": "tijd-, afstand- of tekstdoelen in plaats van herhalingen",
+      "restRpe": "rusttijden, RPE-doelen of oefennotities",
+      "parts": "blokken die het bestand niet kan bevatten",
+      "limits": "te veel oefeningen, te lange namen of open aantallen sets"
     }
   },
   "hr": {
