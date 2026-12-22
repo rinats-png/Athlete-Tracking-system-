@@ -27,3 +27,8 @@ auswertbare Tests; umgesetzte Funktionen; Fehler im Paket; je abgenommener Ände
 (untersuchte Projekte von 107, geladene Datensätze, verwertbare Messungen, neue Referenzgruppen, zusätzlich auswertbare Tests, neue
 Trainingsmethoden und Übungen, ausgeschlossene Daten mit Grund, Stand der automatischen Aktualisierung). Quellen, Tabellenzeilen
 und Tests nie addieren.
+
+Ab den Betreiberentscheidungen vom 22.12. (docs/masterauftraege/06-BETREIBERENTSCHEIDUNGEN-1900.md) zusätzlich: Auswirkungen der neuen
+Mindestgruppengrössen; Anzahl zusätzlich nutzbarer Vergleichsgruppen; Anzahl zusätzlich auswertbarer Tests; Anzahl der tatsächlich
+eingebauten Trainingsmethoden; Stand der mathematischen Gesamtprüfung; Stand der unabhängigen Abnahmen; verbleibende P0-Fehler;
+aktualisierte Fertigstellungsprognose. Neu heisst auch strenger: verlorene Einstufungen ebenso nennen wie gewonnene.

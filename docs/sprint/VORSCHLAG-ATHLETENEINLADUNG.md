@@ -1,7 +1,7 @@
 # Vorschlag: Athleten mit eigenem Konto einladen
 
-Stand 22.12.2026. **Vorschlag, nicht gebaut.** Die Umsetzung berührt Nutzerdaten und Zugriffsregeln und braucht deshalb ein Ja des
-Betreibers (CLAUDE.md, Arbeitsweise).
+**Vom Betreiber genehmigt am 22.12.2026, nicht gebaut.** Umsetzung erst nach Abnahme der betroffenen Abgleich- und
+Kontotrennungsfunktionen ([Entscheid](../masterauftraege/06-BETREIBERENTSCHEIDUNGEN-1900.md)).
 
 ## Lage
 
