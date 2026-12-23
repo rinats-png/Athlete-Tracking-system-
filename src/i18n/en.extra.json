@@ -1198,8 +1198,6 @@
     "errorPublished": "Your own measurement variation cannot be estimated yet; the verdict uses a published value",
     "refPrevious": "vs. last",
     "refFirst": "since the first",
-    "vsPrevious": "compared with the last test",
-    "vsAverage": "compared with the average of the {{count}} before",
     "ageRange": "Source age range: {{from}}–{{to}} years",
     "ageFrom": "Source age range: {{from}} years and over",
     "ageTo": "Source age range: up to {{to}} years",

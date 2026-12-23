@@ -149,7 +149,7 @@ export function AnalysisDeepDive() {
           Eine App, die nur Verbesserungen zeigt, ist ein Motivationswerkzeug
           und keine Diagnostik. */}
       {regression && (
-        <div className="mt-4 border-l-2 border-critical bg-critical/8 px-4 py-3">
+        <div className="mt-4 rounded-[var(--radius-card)] bg-critical/8 p-[18px]">
           <p className="label-tag">{t('flags.regressionTitle')}</p>
           <p className="mt-1 text-[14px]">
             {pick(getTest(regression.result.testSlug)?.name, locale) ?? regression.result.testSlug}{' '}
@@ -157,7 +157,7 @@ export function AnalysisDeepDive() {
               {formatChange(regression.result.testSlug, regression.report, locale)}
             </span>{' '}
             <span className="text-ink-secondary">
-              ({t(`athleteToday.changes.sub_${regression.report.comparedTo}`)}{' '}
+              ({t(`athleteToday.changes.sub_${regression.report.comparedTo}`)} ·{' '}
               {formatDate(regression.result.performedAt, locale)})
             </span>
           </p>

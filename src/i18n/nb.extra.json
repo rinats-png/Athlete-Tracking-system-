@@ -1198,8 +1198,6 @@
     "errorPublished": "Din egen målevariasjon kan ikke anslås ennå; vurderingen bruker en litteraturverdi",
     "refPrevious": "mot forrige",
     "refFirst": "siden første",
-    "vsPrevious": "mot forrige måling",
-    "vsAverage": "mot snittet av de {{count}} før",
     "ageRange": "Kildens aldersspenn: {{from}}–{{to}} år",
     "ageFrom": "Kildens aldersspenn: fra {{from}} år",
     "ageTo": "Kildens aldersspenn: opptil {{to}} år",

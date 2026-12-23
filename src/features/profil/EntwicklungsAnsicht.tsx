@@ -12,6 +12,7 @@ import { reminderSettingsOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { pick } from '@/i18n/pick'
 import { formatDate, type UnitSystem } from '@/lib/format'
+import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { formatChange, formatLimit, formatResultValue } from '@/lib/resultView'
 import { axisIdsFor } from '@/lib/scoring'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -143,6 +144,7 @@ function DevelopmentLine({ row, units }: { row: DevelopmentRow; units: UnitSyste
           </p>
         </>
       )}
+      <OutdatedMark result={row.current} />
     </div>
   )
 }

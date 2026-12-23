@@ -9,7 +9,7 @@ export function OutdatedMark({ result, className }: { result: Pick<StoredResult,
   const mark = resultMark(result)
   if (!mark) return null
   return (
-    <span className={cn('block font-sans text-[11px] leading-snug font-normal tracking-normal text-ink-muted', className)} data-testid="outdated-mark">
+    <span className={cn('block font-sans text-[12px] leading-snug font-normal tracking-normal text-ink-muted', className)} data-testid="outdated-mark">
       {t(mark)}
     </span>
   )

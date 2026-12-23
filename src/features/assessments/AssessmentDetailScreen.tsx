@@ -245,7 +245,7 @@ export function AssessmentDetailScreen() {
               )}
 
               {confirmDelete ? (
-                <div className="border-l-2 border-critical bg-critical/10 px-3 py-2">
+                <div className="rounded-[var(--radius-md)] bg-critical/10 px-4 py-3">
                   <p className="text-[12px] leading-snug text-ink-secondary">
                     {t('assessments.deleteHint')}
                   </p>

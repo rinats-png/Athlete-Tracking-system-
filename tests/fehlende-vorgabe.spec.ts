@@ -239,8 +239,8 @@ test('Bildschirm: der Vorbehalt steht auf jeder Seite, die den Wert zeigt', asyn
     await expect(main).toBeVisible()
     await page.waitForLoadState('networkidle')
     const text = await main.innerText()
-    // Leistung und Analyse zeigen den Wert gar nicht erst.
-    const shown = !['/performance', '/analyse'].includes(path)
+    // Die Analyse zeigt den Wert gar nicht erst; die Leistung zeigt ihn in der eigenen Entwicklung, mit Vorbehalt.
+    const shown = path !== '/analyse'
     expect.soft(/226,8/.test(text), `${path}: Wert sichtbar`).toBe(shown)
     expect.soft(text.includes('Mit Vorbehalt, kein Vergleich'), `${path}: Vorbehalt`).toBe(shown)
     expect.soft(text, path).not.toContain('704')

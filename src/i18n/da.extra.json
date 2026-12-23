@@ -1198,8 +1198,6 @@
     "errorPublished": "Dit eget måleudsving kan endnu ikke anslås; vurderingen bruger en litteraturværdi",
     "refPrevious": "ift. forrige",
     "refFirst": "siden første",
-    "vsPrevious": "i forhold til forrige måling",
-    "vsAverage": "i forhold til gennemsnittet af de {{count}} før",
     "ageRange": "Kildens aldersspænd: {{from}}–{{to}} år",
     "ageFrom": "Kildens aldersspænd: fra {{from}} år",
     "ageTo": "Kildens aldersspænd: op til {{to}} år",

@@ -1198,8 +1198,6 @@
     "errorPublished": "Din egen mätvariation kan inte skattas än; bedömningen använder ett litteraturvärde",
     "refPrevious": "mot förra",
     "refFirst": "sedan första",
-    "vsPrevious": "mot förra mätningen",
-    "vsAverage": "mot medelvärdet av de {{count}} före",
     "ageRange": "Källans åldersspann: {{from}}–{{to}} år",
     "ageFrom": "Källans åldersspann: från {{from}} år",
     "ageTo": "Källans åldersspann: upp till {{to}} år",

@@ -1198,8 +1198,6 @@
     "errorPublished": "Je eigen meetschommeling is nog niet te schatten; het oordeel gebruikt een literatuurwaarde",
     "refPrevious": "t.o.v. vorige",
     "refFirst": "sinds de eerste",
-    "vsPrevious": "t.o.v. de vorige meting",
-    "vsAverage": "t.o.v. het gemiddelde van de {{count}} ervoor",
     "ageRange": "Leeftijden in de bron: {{from}}–{{to}} jaar",
     "ageFrom": "Leeftijden in de bron: vanaf {{from}} jaar",
     "ageTo": "Leeftijden in de bron: tot {{to}} jaar",

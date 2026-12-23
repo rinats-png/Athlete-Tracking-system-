@@ -1198,8 +1198,6 @@
     "errorPublished": "Ta propre variation ne peut pas encore être estimée ; le verdict utilise une valeur publiée",
     "refPrevious": "vs la dernière",
     "refFirst": "depuis la première",
-    "vsPrevious": "par rapport à la dernière mesure",
-    "vsAverage": "par rapport à la moyenne des {{count}} précédentes",
     "ageRange": "Âges de la source : {{from}}–{{to}} ans",
     "ageFrom": "Âges de la source : à partir de {{from}} ans",
     "ageTo": "Âges de la source : jusqu’à {{to}} ans",

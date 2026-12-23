@@ -1161,6 +1161,7 @@ h2.font-display { letter-spacing: -0.025em; }
   .report-stack,
   .report-stack tbody,
   .report-stack tr,
+  .report-stack tbody th,
   .report-stack td {
     display: block;
   }
@@ -1174,9 +1175,19 @@ h2.font-display { letter-spacing: -0.025em; }
   .report-stack tr {
     padding: 0.4rem 0;
   }
-  .report-stack td {
+  .report-stack.report-table tbody th,
+  .report-stack.report-table td {
     border: 0;
     padding: 0.1rem 0;
+    text-align: left;
+    white-space: normal;
+  }
+  .report-stack.report-table tbody tr {
+    border-bottom: 1px solid var(--line);
+  }
+  .report-stack.report-table tbody th {
+    color: var(--ink);
+    font-size: 14px;
   }
   .report-stack td[data-label]::before {
     content: attr(data-label) ': ';

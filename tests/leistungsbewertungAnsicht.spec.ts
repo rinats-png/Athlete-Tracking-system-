@@ -47,8 +47,11 @@ test('erste Messung: Ausgangswert und Vorschlag zur Wiederholung, kein Vergleich
   const block = await open(page, series(JUMP, [40]))
   await expect(block).toHaveAttribute('data-stage', 'first')
   await expect(block.getByTestId('development-baseline')).toContainText('40')
-  await expect(block.getByTestId('development-retest')).toContainText('Miss später noch einmal')
-  await expect(block.getByRole('link', { name: 'Wiederholung planen' })).toHaveAttribute('href', `/verlauf/erinnerungen?test=${JUMP}`)
+  // Auf dem Ergebnis steht das Wiederholen in einer eigenen Karte, genau einmal.
+  const retest = page.getByTestId('outlook-retest')
+  await expect(page.getByTestId('development-retest')).toHaveCount(1)
+  await expect(retest.getByTestId('development-retest')).toContainText('Miss später noch einmal')
+  await expect(retest.getByRole('link', { name: 'Wiederholung planen' })).toHaveAttribute('href', `/verlauf/erinnerungen?test=${JUMP}`)
   await expect(block.getByTestId('self-comparison')).toHaveCount(0)
   await expect(block.getByTestId('development-best')).toHaveCount(0)
 })

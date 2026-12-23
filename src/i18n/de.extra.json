@@ -1198,8 +1198,6 @@
     "errorPublished": "Eigene Messschwankung noch nicht schätzbar; das Urteil nutzt einen Literaturwert",
     "refPrevious": "zur letzten",
     "refFirst": "seit der ersten",
-    "vsPrevious": "zur letzten Messung",
-    "vsAverage": "zum Mittel der {{count}} davor",
     "ageRange": "Altersspanne der Quelle: {{from}}–{{to}} Jahre",
     "ageFrom": "Altersspanne der Quelle: ab {{from}} Jahren",
     "ageTo": "Altersspanne der Quelle: bis {{to}} Jahre",

@@ -38,7 +38,7 @@ export function Schwerpunkte({ compact = false, className }: { compact?: boolean
           <li key={r.testSlug} className="text-[13px] leading-relaxed text-ink-secondary">
             {link(r.testSlug)}
             <p>
-              {formatChange(r.testSlug, r.report, locale)} · {t(`athleteToday.changes.sub_${r.report.comparedTo}`)} {formatDate(r.result.performedAt, locale)}
+              {formatChange(r.testSlug, r.report, locale)} · {t(`athleteToday.changes.sub_${r.report.comparedTo}`)} · {formatDate(r.result.performedAt, locale)}
             </p>
           </li>
         ))}

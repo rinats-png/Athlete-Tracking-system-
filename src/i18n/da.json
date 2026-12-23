@@ -2360,5 +2360,9 @@
   },
   "testDay": {
     "plural": "Testdage"
+  },
+  "result": {
+    "vsPrevious": "i forhold til forrige måling",
+    "vsAverage": "i forhold til gennemsnittet af de {{count}} før"
   }
 }
