@@ -15,7 +15,10 @@ Stand 23.12.2026. **Nichts eingespielt.** B ist ein Entwurf ohne Freigabe: [entw
 | 6 | `…150000_health_person_tombstone` | – | **ja** |
 | 7 | **B**, eine neue Datei mit späterer Nummer | **1 und 6** | B2 und B3 ja; B1 erst mit der neuen App |
 
-**Danach** `delete-account` ausliefern, **dann** die App. Zurück in umgekehrter Folge; B muss vor Nummer 1 weg.
+**Danach die App, zuletzt `delete-account`** mit dem neuen Aufruf. Zurück in umgekehrter Folge; B muss vor Nummer 1 weg.
+
+**Berichtigt:** Früher stand hier `delete-account` vor der App. Das wäre falsch. Erst dieser Aufruf setzt den Vermerk, und scheitert danach das Löschen, ist das Konto gesperrt. «Konto weiter nutzen» bietet bisher
+keine App an, weder die ausgelieferte noch `cloud/p0-nachtrag` oder `cloud/b-konto-abo` (Hinweis der Sitzung Zahlung/Konto, nachgesehen). B allein sperrt niemanden. Der Bildschirm ist also Voraussetzung für den Aufruf, nicht für B.
 
 **Überholt:** `delete_person` aus `VORSCHLAG-PERSON-LOESCHEN.md` und der Löschschutz aus `vorschlag-loeschschutz.md`, beide in B enthalten. Zwei Fassungen von `delete_person` nebeneinander
 darf es nicht geben: Sie haben verschiedene Parameter, Postgres behielte beide.
@@ -39,11 +42,30 @@ darf es nicht geben: Sie haben verschiedene Parameter, Postgres behielte beide.
 
 Daten blieben in keinem gelungenen Lauf zurück. Die Last ist weit über dem Alltag.
 
-**Das betrifft die Einspielanleitung.** Dort steht, ein späteres `db push` führe die sechs erneut aus und das sei folgenlos. Mit B stimmt das nicht mehr. Regel: **B immer zuletzt; laufen die sechs noch einmal, danach B noch einmal.**
-Das stellt den Sollstand wieder her (gemessen). Oder die sechs gleich im Migrationsverzeichnis als erledigt eintragen. Nachsehen, nur lesend, muss `true` ergeben:
+### Behebung: Die Schutzzeile gehört in `…100000`
+
+[entwurf-schutzzeile.patch](entwurf-schutzzeile.patch) ergänzt dort vier Zeilen: `lock_sync_revision` ruft den Löschschutz auf, **sobald es ihn gibt**. B legt die Funktion nicht mehr selbst an. Damit entsteht sie nur noch an einer Stelle.
+Die Datei ändert der Bearbeiter, nicht diese Prüfung. Noch ist keine der sechs eingespielt; danach ginge das nur mit einer weiteren Migration.
+
+| Gemessen mit Patch, 46 Migrationen als Grundlage | Ergebnis |
+|---|---|
+| B an jeder Stelle vor und zwischen den sechs, die sechs in ihrer Nummernfolge | immer dasselbe Schema wie der Sollstand |
+| Sechs, B, sechs, und B, sechs, B, sechs | ebenso |
+| 40 zufällige Reihenfolgen, alles zweimal | keine Fehlermeldung, die Schutzzeile ist immer da |
+| Last wie oben, 15 s, Sollreihenfolge | 114 Kontolöschungen, **0 gescheitert**, 0 Verklemmungen |
+| Last, B zuerst und die sechs zuletzt noch einmal | 112, **0 gescheitert**, 0 Verklemmungen |
+| Zum Vergleich ohne Patch, B vor den sechs | 32 gelungen, **32 gescheitert** |
+| `…100000` mit Patch, aber ohne B | läuft, wie bisher |
+| Fälle zu Personenlöschung, späten Zeilen und Wettläufen | gleiches Ergebnis wie mit der alten Fassung von B |
+
+**Zweiter Fund, unabhängig von B:** `…110000` und `…120000` legen beide `handle_new_user` an. Läuft `…110000` zuletzt, geht `self_testing` bei neuen Konten still verloren (18 der 40 Zufallsreihenfolgen). In der Nummernfolge passiert das nicht,
+auch nicht beim Wiederholen. Regel deshalb: **die sechs immer in ihrer Nummernfolge**, nie `…110000` einzeln nachholen.
+
+Nachsehen, nur lesend, muss zweimal `true` ergeben:
 
 ```sql
 select position('refuse_if_deleted' in prosrc) > 0 from pg_proc where oid = 'public.lock_sync_revision(uuid)'::regprocedure;
+select position('self_testing' in prosrc) > 0 from pg_proc where oid = 'public.handle_new_user()'::regprocedure;
 ```
 
 ## 2. Der zusätzliche Aufruf in `delete-account`
@@ -65,7 +87,7 @@ if (markError && markError.code !== 'PGRST202') {
 | `PGRST202` | Funktion fehlt, B ist nicht eingespielt: weiter wie heute. Jeder andere Fehler: nichts löschen |
 | Warum nach Stripe | Scheitert das Beenden der Abos, darf das Konto nicht gesperrt zurückbleiben |
 | Warum eigene Anfrage | In einer Transaktion mit dem Löschen verklemmt es sich (gemessen) |
-| Scheitert danach `delete_account_data` | Daten noch da, Konto nimmt nichts an. Erneut löschen genügt |
+| Scheitert danach `delete_account_data` | Daten noch da, Konto nimmt nichts an. Erneut löschen genügt; behalten kann man es erst mit dem neuen Bildschirm |
 | `auth_delete_failed` | Daten weg, Konto nimmt nichts an. Erneut löschen genügt |
 | Gelingt alles | Der Vermerk verschwindet mit dem Konto |
 

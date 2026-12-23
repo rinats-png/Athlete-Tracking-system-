@@ -15,7 +15,9 @@ Ergebnis: gezielte Korrektur, kein Neubau. [Prüfung](sync/ARCHITEKTURPRUEFUNG.m
 |---|---|
 | **Abgleich hängt dauerhaft** auf `ac5393c4`: ein Tag unter zwei Kennungen, danach Widerruf der Einwilligung (`tests/widerruf-tag.spec.ts`). Auf `4af5f4c2` behoben, der Fall ist dort grün | Fremdprüfung |
 | Bewusst Zurückgestelltes wird nach einer verlorenen Antwort still überschrieben (`tests/inhaltsbeleg.spec.ts`). Auf `4af5f4c2` behoben, der Fall ist dort grün | Fremdprüfung |
-| Migration B nur nach den sechs einspielen, nach jedem erneuten Lauf der sechs auch B noch einmal: [Reihenfolge](sync/EINSPIELREIHENFOLGE.md). Noch offen: ausgelieferte App gegen den Server mit B messen | Sitzung Supabase; Betreiber gibt frei |
+| Schutzzeile in `20261222100000` aufnehmen (`sync/entwurf-schutzzeile.patch`), solange nichts eingespielt ist: Dann ist die Stelle von B egal | Entwicklung |
+| Bildschirm «Löschung unterbrochen: erneut löschen oder Konto weiter nutzen» fehlt. Voraussetzung für den neuen Aufruf in `delete-account`, nicht für B | Entwicklung |
+| Migration B: [Reihenfolge](sync/EINSPIELREIHENFOLGE.md). Noch offen: ausgelieferte App gegen den Server mit B messen | Sitzung Supabase; Betreiber gibt frei |
 | Tagesregel (`cloud/p0-tagesregel`): trägt mit vier Bedingungen, vor dem Bau aufnehmen: [Beurteilung](sync/BEURTEILUNG-TAGESREGEL.md) | Entwicklung |
 | Seite schliesst zwischen Daten und gemeinsamem Stand: Geleertes kommt zurück. [Entwurf](sync/ENTWURF-ABBRUCH.md) liegt bei und ist gemessen, noch nicht eingebaut | Entwicklung |
 | Vier weitere rote Saaten klären: 9100009, 9100098, 9100345, 9100453 (treten mit dem Entwurf zum Abbruch auf, vermutlich derselbe Tag auf mehreren Geräten) | Entwicklung |

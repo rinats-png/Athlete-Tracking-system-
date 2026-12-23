@@ -1,0 +1,16 @@
+diff --git a/supabase/migrations/20261222100000_sync_revisions.sql b/supabase/migrations/20261222100000_sync_revisions.sql
+index bda40f7..55283c9 100644
+--- a/supabase/migrations/20261222100000_sync_revisions.sql
++++ b/supabase/migrations/20261222100000_sync_revisions.sql
+@@ -166,6 +166,11 @@ begin
+   if public.can_use_pool(p_owner) is not true then
+     raise exception 'kein Zugriff auf diesen Bestand' using errcode = '42501';
+   end if;
++  -- Der Löschschutz fürs Konto kommt mit einer eigenen Migration. Der Aufruf steht schon hier, damit diese Funktion
++  -- nur an EINER Stelle entsteht: Sonst nähme ein erneuter Lauf dieser Datei den Schutz still wieder weg.
++  if to_regprocedure('public.refuse_if_deleted(uuid)') is not null then
++    perform public.refuse_if_deleted(p_owner);
++  end if;
+   insert into public.sync_revisions (owner_id) values (p_owner) on conflict (owner_id) do nothing;
+   perform 1 from public.sync_revisions s where s.owner_id = p_owner for update;
+ end;

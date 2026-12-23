@@ -1,7 +1,7 @@
 -- ENTWURF zu docs/sync/KORREKTURVORSCHLAG.md, Teil B. Nicht eingespielt, keine Migration.
 -- Setzt 20261222100000 und 20261222150000 voraus. Zweimal ausführbar.
--- IMMER ZULETZT: Läuft 20261222100000 danach noch einmal, legt es lock_sync_revision ohne die Schutzzeile neu an.
--- Dann diese Datei noch einmal ausführen (EINSPIELREIHENFOLGE.md).
+-- Setzt voraus, dass 20261222100000 die Schutzzeile schon enthält (entwurf-schutzzeile.patch). Dann ist egal, ob diese
+-- Datei vor oder nach den sechs läuft und wie oft (EINSPIELREIHENFOLGE.md). Ohne den Patch fehlt der Schutz vor Verklemmungen.
 --
 -- B1  delete_person: Löschen einer Person samt Prüfung ihrer Trainings- und Gesundheitszeilen
 -- B2  späte Gesundheits- und Trainingszeilen leben nach der Löschung einer Person nicht wieder auf
@@ -150,23 +150,8 @@ end;
 $$;
 revoke execute on function public.refuse_deleted_account() from public, anon, authenticated;
 
--- Wie in 20261222100000, dazu die eine Zeile mit refuse_if_deleted: push_series und delete_person
--- sperren den Zähler vor den Zeilen, die Kontolöschung umgekehrt.
-create or replace function public.lock_sync_revision(p_owner uuid)
-returns void
-language plpgsql security definer set search_path = ''
-as $$
-begin
-  if public.can_use_pool(p_owner) is not true then
-    raise exception 'kein Zugriff auf diesen Bestand' using errcode = '42501';
-  end if;
-  perform public.refuse_if_deleted(p_owner);
-  insert into public.sync_revisions (owner_id) values (p_owner) on conflict (owner_id) do nothing;
-  perform 1 from public.sync_revisions s where s.owner_id = p_owner for update;
-end;
-$$;
-revoke execute on function public.lock_sync_revision(uuid) from public, anon;
-grant execute on function public.lock_sync_revision(uuid) to authenticated;
+-- `lock_sync_revision` (20261222100000) ruft `refuse_if_deleted`, sobald es sie gibt: push_series und delete_person
+-- sperren den Zähler vor den Zeilen, die Kontolöschung umgekehrt. Hier wird die Funktion darum NICHT neu angelegt.
 
 -- «a_» im Namen: Auslöser laufen in der Reihenfolge ihrer Namen, dieser muss vor dem Zähler kommen.
 drop trigger if exists a_refuse_deleted on public.athlete_documents;
@@ -206,7 +191,7 @@ grant execute on function public.my_account_deletion(), public.resume_account() 
 -- RÜCKWEG (Nutzdaten nicht betroffen; vorher eine App ausliefern, die delete_person nicht mehr ruft):
 --   drop trigger a_refuse_deleted on public.athlete_documents;   -- ebenso athlete_series, health_entries,
 --                                                                -- shared_checkins, plan_assignments
---   lock_sync_revision wieder wie in 20261222100000 anlegen;
+--   (lock_sync_revision bleibt: Ohne refuse_if_deleted ruft es nichts.)
 --   drop function public.begin_account_deletion(uuid), public.my_account_deletion(), public.resume_account(),
 --                 public.refuse_deleted_account(), public.refuse_if_deleted(uuid);
 --   drop table public.account_deletions;
