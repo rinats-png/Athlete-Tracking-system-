@@ -89,7 +89,6 @@
 "1kp1a6o": "Full rests; never fatigued; quality stop",
 "dhudcx": "Plyometrics/ballistics: good general evidence, transferred to combat sports.",
 "ncpon1": "Aerobic base (combat sports, low dose)",
-"1nlhvcq": "Any modality to spare the joints; no endurance volume",
 "1mzcgwk": "Aerobic base well supported (Seiler 2010); combat-sport-specific dosing transferred → RELATED. Downgraded from DIRECT in v4.1.",
 "j67aep": "Concurrent training / session integration",
 "1l82q0m": "Strength before conditioning; ≥6 h apart where possible",
@@ -379,5 +378,6 @@
 "191fq9e": "Weather and daily form distort the result (Regel 7).",
 "acjawz": "Daily form and technique (Regel 7); e1RM only as an internal progression aid, not as a test metric.",
 "17v9ruu": "Daily form (Regel 7).",
-"1s32ars": "Fatigue status (Regel 7)."
+"1s32ars": "Fatigue status (Regel 7).",
+"arkwrk": "Any modality; no endurance volume"
 }

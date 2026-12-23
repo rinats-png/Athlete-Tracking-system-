@@ -1,3 +1,4 @@
+import { monotonyFrom } from '@/domain/monotony'
 import { RIEGEL_EXPONENTS } from '@/data/paceRules'
 import type { StoredActivity } from '@/lib/store/localStore'
 import { riegelTime } from './riegel'
@@ -166,6 +167,7 @@ export function raceOutlook(targetS: number, p: RacePrediction): RaceOutlook {
 // --- Parameter ------------------------------------------------------------------
 
 /** Maximalpuls: höchster Wert aus Läufen, den ein zweiter Lauf bis auf 3 Schläge erreicht; über 215 ist Messfehler. */
+// 215 = eigener Messfehlerfilter nur für die Anzeige «Maximalpuls»; der Import lässt bis 230 zu.
 export function maxHeartRate(acts: StoredActivity[]): number | null {
   const vals = acts.filter(isRunOrTrail).map((a) => a.maxHr).filter((v): v is number => v != null && v <= 215).sort((a, b) => b - a)
   for (let i = 0; i < vals.length; i++) if (vals.some((w, j) => j !== i && Math.abs(w - vals[i]) <= 3)) return vals[i]
@@ -281,7 +283,7 @@ export function monotony(s: DailySeries): number | null {
   if (w.length < 7) return null
   const m = mean(w)
   const sd = Math.sqrt(mean(w.map((x) => (x - m) ** 2)))
-  return sd > 0 ? m / sd : null
+  return monotonyFrom(m, sd)
 }
 
 /**
@@ -319,13 +321,24 @@ export interface WeekRow {
   km: number
   runs: number
   closed: boolean
+  /** Falsch für Wochen vor der ersten Einheit: unbekannt, nicht «0 km». */
+  recorded?: boolean
 }
 
-/** 52 abgeschlossene Wochen (Mo–So) plus die laufende; Läufe = Lauf und Trail. */
+/**
+ * 52 abgeschlossene Wochen (Mo–So) plus die laufende; Läufe = Lauf und Trail.
+ * Der Bestand beginnt mit der Woche der ersten Einheit (jede Sportart). Leere
+ * Wochen danach sind echte Pausen und zählen als 0.
+ */
 export function weeklyVolume(acts: StoredActivity[], today: string): WeekRow[] {
   const cur = weekStart(today)
   const rows: WeekRow[] = []
-  for (let i = 52; i >= 0; i--) rows.push({ start: shiftDay(cur, -7 * i), km: 0, runs: 0, closed: i > 0 })
+  const first = acts.reduce<string | null>((m, a) => (m == null || a.day < m ? a.day : m), null)
+  const since = first == null ? null : weekStart(first)
+  for (let i = 52; i >= 0; i--) {
+    const start = shiftDay(cur, -7 * i)
+    rows.push({ start, km: 0, runs: 0, closed: i > 0, recorded: since != null && start >= since })
+  }
   const idx = new Map(rows.map((r, i) => [r.start, i]))
   for (const a of acts) {
     if (!isRunOrTrail(a)) continue
@@ -340,19 +353,21 @@ export function weeklyVolume(acts: StoredActivity[], today: string): WeekRow[] {
 
 /**
  * Sprung: jüngste abgeschlossene Woche ab 30 km, mehr als 30 % über dem
- * Schnitt der vier Wochen davor.
+ * Schnitt der bekannten Wochen davor (höchstens vier). Schon ab zwei
+ * abgeschlossenen Wochen im Bestand, damit eine echte Warnung bei kurzem
+ * Bestand nicht verloren geht; das Wochenziel bleibt bei vier.
  *
  * Die 30 % stammen aus Nielsen et al. (2014), J Orthop Sports Phys Ther
  * 44(10):739–747, PMID 25155475: Laufanfänger mit mehr als 30 % Steigerung
  * hatten mehr umfangsbedingte Verletzungen (HR 1,59; 95-%-KI 0,96–2,66;
  * explorativ, nicht signifikant). Die Studie verglich mit der Vorwoche über
- * zwei Wochen; der Vergleich mit dem Vier-Wochen-Schnitt und die
+ * zwei Wochen; der Vergleich mit dem Schnitt der bis zu vier Vorwochen und die
  * Mindestmenge von 30 km sind Festlegungen dieser App. Ein Hinweis zum
  * Hinschauen, kein Grenzwert für Verletzungsrisiko.
  */
 export function volumeJump(weeks: WeekRow[]): { start: string; km: number; pct: number } | null {
-  const closed = weeks.filter((w) => w.closed)
-  if (closed.length < 5) return null
+  const closed = weeks.filter((w) => w.closed && w.recorded !== false)
+  if (closed.length < 2) return null
   const last = closed[closed.length - 1]
   const avg = mean(closed.slice(-5, -1).map((w) => w.km))
   return last.km >= 30 && avg > 0 && last.km > avg * 1.3 ? { start: last.start, km: last.km, pct: Math.round((last.km / avg - 1) * 100) } : null
@@ -360,7 +375,7 @@ export function volumeJump(weeks: WeekRow[]): { start: string; km: number; pct: 
 
 /** Wochenziel abgeleitet: Schnitt der letzten vier abgeschlossenen Wochen. */
 export function derivedWeeklyGoal(weeks: WeekRow[]): number | null {
-  const closed = weeks.filter((w) => w.closed).slice(-4)
+  const closed = weeks.filter((w) => w.closed && w.recorded !== false).slice(-4)
   return closed.length === 4 ? mean(closed.map((w) => w.km)) : null
 }
 
@@ -368,12 +383,16 @@ export interface Consistency {
   currentStreak: number
   longestStreak: number
   hitsLastSix: number
+  /** Abgeschlossene Wochen mit Bestand unter den letzten sechs (0–6). */
+  weeksLastSix: number
   activeDays: number
   longestActiveDayStreak: number
 }
 
-// Zählt Wochen mit mindestens drei Läufen. Das ist NICHT das Wochenziel (Kilometer, derivedWeeklyGoal) und keine Trainingsempfehlung.
-/** Wochen mit mindestens drei Läufen; aktive Tage der zwölf Monate. */
+/**
+ * Wochen mit mindestens drei Läufen; aktive Tage der zwölf Monate. Die Zahl 3
+ * ist nicht das Wochenziel (Kilometer) und keine Trainingsempfehlung.
+ */
 export function consistency(acts: StoredActivity[], today: string): Consistency {
   const weeks = weeklyVolume(acts, today).filter((w) => w.closed)
   const hit = weeks.map((w) => w.runs >= 3)
@@ -394,13 +413,13 @@ export function consistency(acts: StoredActivity[], today: string): Consistency 
       bestDays = Math.max(bestDays, streak)
     } else streak = 0
   }
-  return { currentStreak: current, longestStreak: longest, hitsLastSix: hit.slice(-6).filter(Boolean).length, activeDays: active.size, longestActiveDayStreak: bestDays }
+  return { currentStreak: current, longestStreak: longest, hitsLastSix: hit.slice(-6).filter(Boolean).length, weeksLastSix: weeks.slice(-6).filter((w) => w.recorded).length, activeDays: active.size, longestActiveDayStreak: bestDays }
 }
 
 // --- Namen: lockere und harte Einheiten ------------------------------------------
 
-const QUALITY = /×|\d\s*x\s*\d|schwelle|tempo|intervall|rennen|wettkampf|steigerung|einlaufen|threshold|interval|race|tempo/i
-const HARD = /×|\d\s*x\s*\d|intervall|schwelle|tempo|threshold|interval/i
+const QUALITY = /×|\d\s*x\s*\d|schwelle|tempo|intervall|rennen|wettkampf|steigerung|einlaufen|threshold|interval|race|umbral|seuil|fraction|drempel|tærskel|terskel|tröskel|wedstrijd|competici|compétition|konkurr|tävling/i
+const HARD = /×|\d\s*x\s*\d|intervall|schwelle|tempo|threshold|interval|umbral|seuil|fraction|drempel|tærskel|terskel|tröskel/i
 export const soundsLikeQuality = (name: string) => QUALITY.test(name)
 export const soundsHard = (name: string) => HARD.test(name)
 
@@ -667,6 +686,7 @@ export interface RunMetrics {
 export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: number | null; riegelExponent?: number } = {}): RunMetrics | null {
   const today = todayOf(acts)
   if (!today) return null
+  // 50 = KYDON-Annahme ohne Profilwert; sie geht in Belastung, Form und den Befund `overload` ein.
   const restHr = opts.restHr ?? 50
   const thr = thresholdHr(acts)
   const series = dailySeries(acts, { restHr, thresholdHr: thr?.hr ?? null }, today)
@@ -693,6 +713,8 @@ export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: numbe
     weeklyGoal: derivedWeeklyGoal(weeklyVolume(acts, today)),
     consistency: consistency(acts, today),
     predictions: pred,
+    // KYDON-Regel: angezeigt wird nur `fast` (70 % des VDOT) als Obergrenze für lockere Läufe; angelehnt an
+    // Daniels, Lehrbuch nicht am Original geprüft. Der VDOT kann bis 150 Tage alt sein.
     easyPace: pred ? { fast: Math.round(paceAtVo2Fraction(pred.vdot.vdot, 0.7)), slow: Math.round(paceAtVo2Fraction(pred.vdot.vdot, 0.62)) } : null,
     paceAtHr: paceAtSameHr(acts, today),
     intensity: intensity(acts, today, thr?.hr ?? null, marathonPace),

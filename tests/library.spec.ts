@@ -356,7 +356,7 @@ test.describe('Adaptive Anpassung', () => {
     const b = await mkBlock('PLN_STR_BASE_8W')
     expect(reviewFeedback(b, '2026-10-06').reason).toBe('too_early')
     expect(reviewFeedback({ ...b, completions: [done('x', '2026-10-06', 1)] }, '2026-10-09').reason).toBe('too_few')
-    expect(reviewFeedback({ ...b, completions: [done('x', '2026-10-06', 1), done('y', '2026-10-08', 2)] }, '2026-10-09')).toMatchObject({ reason: 'too_easy', suggestedPct: 10 })
+    expect(reviewFeedback({ ...b, completions: [done('x', '2026-10-06', 1), done('y', '2026-10-08', 2)] }, '2026-10-09')).toMatchObject({ reason: 'too_easy', suggestedPct: null })
     expect(reviewFeedback({ ...b, completions: [done('x', '2026-10-06', 5), done('y', '2026-10-08', 4)] }, '2026-10-09')).toMatchObject({ reason: 'too_hard', suggestedPct: -10 })
     expect(reviewFeedback({ ...b, completions: [done('x', '2026-10-06', 3), done('y', '2026-10-08', 3)] }, '2026-10-09')).toMatchObject({ reason: 'fits', suggestedPct: null })
     expect(reviewFeedback({ ...b, completions: [done('x', '2026-10-06', 1, true)] }, '2026-10-09')).toMatchObject({ reason: 'pain', suggestedPct: -10 })

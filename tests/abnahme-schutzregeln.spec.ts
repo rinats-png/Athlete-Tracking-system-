@@ -13,6 +13,7 @@ import { eligibleRules, needsSupervisionNote } from '../src/domain/trainingRules
 import { heatSensitive, needsEffortConfirmation } from '../src/features/tests/preparation'
 import type { StoredTrainingBlock } from '../src/lib/store/localStore'
 import { openDemo, openGuest, readDict } from './helpers'
+import { netz } from './ohneNetz'
 
 /**
  * Unabhängige Abnahme der Schutzregeln (docs/sprint/ABNAHMEKRITERIEN-NEU.md,
@@ -110,12 +111,20 @@ test('S13: eine eingelesene Plandatei umgeht die Altersgrenze nicht', () => {
   expect([13, 14, 35, 36].map(art)).toEqual(['own', 'rule', 'rule', 'own'])
 })
 
-test('S14: ohne Einwilligung kein automatischer Vorschlag nach oben, die eigene Marke sperrt weiter', () => {
+test('S14: nie ein automatischer Vorschlag nach oben, mit und ohne Einwilligung; die eigene Marke sperrt weiter', () => {
   const leicht = (day: string, pain = false) => ({ sessionId: day, day, durationMin: 45, rpe: 5, diarySessionId: null, avgHr: null, maxHr: null, feedback: 1, pain, planDay: null, sets: [], swaps: [] })
   const block = (...c: ReturnType<typeof leicht>[]) => ({ id: 'b', startDay: '2026-12-01', weeks: 6, sessions: [], completions: c }) as unknown as StoredTrainingBlock
   const b = block(leicht('2026-12-15'), leicht('2026-12-18'), leicht('2026-12-20'))
-  expect(reviewFeedback(b, '2026-12-22', true).suggestedPct).toBeGreaterThan(0)
-  expect(reviewFeedback(b, '2026-12-22', false).suggestedPct).toBeNull()
+  expect(reviewFeedback(b, '2026-12-22', true)).toMatchObject({ eligible: true, reason: 'too_easy', suggestedPct: null })
+  expect(reviewFeedback(b, '2026-12-22', false)).toMatchObject({ eligible: true, reason: 'too_easy_held', suggestedPct: null })
+  // CLAUDE.md, Regel 11: keine Steigerung ohne Quelle. Alle Rückmeldungen 1 bis 5 aus zwei Einheiten, mit und ohne Schmerz.
+  for (const x of [1, 2, 3, 4, 5]) for (const y of [1, 2, 3, 4, 5]) for (const pain of [false, true]) for (const bekannt of [false, true]) {
+    const c = block({ ...leicht('2026-12-18', pain), feedback: x }, { ...leicht('2026-12-20'), feedback: y })
+    const pct = reviewFeedback(c, '2026-12-22', bekannt).suggestedPct
+    expect(pct ?? 0, `${x}/${y} Schmerz ${pain} Einwilligung ${bekannt}`).toBeLessThanOrEqual(0)
+    // Die Rücknahme bleibt: Schmerz oder ein Mittel ab 4 schlägt weniger vor.
+    if (pain || (x + y) / 2 >= 4) expect(pct ?? 0, `${x}/${y} Rücknahme`).toBeLessThan(0)
+  }
   const p = block(leicht('2026-12-08', true), leicht('2026-12-18'), leicht('2026-12-20'))
   // 8. Dezember liegt genau 14 Tage zurück und zählt noch.
   expect(proposeAdjustment(p, 10, [], '2026-12-22', [p]).blocked).toBe(true)
@@ -146,10 +155,9 @@ test('S15 und S16: Rangfolge der Lauf-Befunde in allen 16 Kombinationen, keiner 
 })
 
 test('A17-1: auch der Befund «Tempo bei gleichem Puls hat sich bewegt» gilt nicht als belegt', () => {
-  test.fail(true, 'Mangel A17-1: ab 10 Läufen «Belegt durch deine Daten», obwohl 10 s/km und 10 Läufe eigene Setzungen sind')
   const m = { ...metriken({ overload: false, jump: false, easy: false, hard: false }), paceAtHr: { deltaSPerKm: -10, runsInBand: 10, bandLo: 140, bandHi: 150 } } as unknown as RunMetrics
   const f = findFinding(m)
-  if (f.kind !== 'progress') return // dann wird der Fall unerwartet grün und fällt auf
+  expect(f.kind).toBe('progress')
   expect(f.basis).toBe('hint')
 })
 
@@ -388,7 +396,7 @@ test('S18: ohne Netz stehen Sperre und Warnzeichen', async ({ page, context }) =
   await page.reload()
   await page.waitForFunction(() => !!navigator.serviceWorker.controller)
   await auf(page, '/ernaehrung')
-  await context.setOffline(true)
+  await netz(context, false)
   await auf(page, '/ernaehrung')
   await expect(page.getByTestId('nutrition-reference-minor')).toBeVisible()
   await auf(page, '/peakweek')

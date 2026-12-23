@@ -139,7 +139,7 @@ test.describe("Einordnung eines Ergebnisses", () => {
 
   test("jede Einordnung trägt Kohorte, Quelle und Datenqualität mit", () => {
     const rating = rateResult(
-      result({ testSlug: "grip_strength", values: { gripKg: 35 }, metrics: {}, score: 35 }),
+      result({ testSlug: "grip_strength", values: { gripKg: 35, posture: 1 }, metrics: {}, score: 35 }),
       { sex: "male", birthDate: null, disciplineIds: ["fencing"] },
     );
     const entry = rating.comparison!.entry;

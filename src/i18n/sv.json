@@ -205,7 +205,9 @@
     "equipmentNoneDoable": "Inget här kan mätas med den utrustningen. Ett föremål till och katalogen fylls igen.",
     "attachToOpen": "Räkna in i det öppna testtillfället ”{{title}}”. Utan bock förblir resultatet ett enskilt test och tillfället förblir öppet.",
     "phaseSet": "Serie {{n}} av {{of}}",
-    "phaseRest": "Vila"
+    "phaseRest": "Vila",
+    "splitTime": "Mätsträcka enligt mellantiderna: {{time}} s",
+    "splitHint": "Fyll i antingen tiden för mätsträckan eller båda mellantiderna från en 40 m-sprint."
   },
   "history": {
     "title": "Historik",
@@ -403,10 +405,32 @@
     "punchType": "Slagtyp",
     "bodySide": "Kroppssida",
     "pullGrip": "Grepp",
+    "raceTime": "Typ av tid",
+    "brakeLoad": "Bromslast",
+    "stopRule": "Stoppregel",
+    "pushUpForm": "Armhävningens form",
+    "workoutLoad": "Belastning i passet",
+    "liftEvent": "Var lyftet gjordes",
+    "liftGear": "Utrustning",
+    "dopingTested": "Dopningskontroll",
+    "broncoForm": "Genomförande",
+    "rugbyPosition": "Position (rugby union)",
+    "lineRule": "Vändning vid linjen",
+    "rowForm": "Utförande",
+    "pressExercise": "Pressövning",
+    "carryForm": "Vikt och sträcka",
+    "jumpForm": "Beräkning",
+    "fvForm": "Upplägg",
+    "lactateForm": "Steg och tröskel",
+    "dragFactor": "Drag factor (visas på maskinen)",
+    "split20S": "Tid vid 20 m",
+    "split40S": "Tid vid 40 m",
+    "flyingRunUp": "Ansats",
     "turnLeftS": "Tid, vändning på vänster ben",
     "turnRightS": "Tid, vändning på höger ben"
   },
   "metrics": {
+    "reps": "Repetitioner",
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Relativ styrka",
@@ -428,6 +452,7 @@
     "totalThrows": "Totalt antal kast",
     "grip_relative": "Greppstyrka per kroppsvikt",
     "grip_asymmetry_percent": "Greppasymmetri",
+    "grip_mean_kg": "Greppstyrka, medelvärde av båda händerna",
     "load_relative": "Belastning per kroppsvikt",
     "ftp_watt": "FTP",
     "ftp_watt_per_kg": "FTP per kg",
@@ -495,6 +520,9 @@
     "lactate_threshold_4mmol": "Laktattröskel 4 mmol/l",
     "readiness_band": "Beredskap mot ditt eget spann",
     "e1rm_block_compare": "e1RM-blockjämförelse",
+    "race_station_change": "Minsta förändring per station",
+    "press10RmKg": "Press 10RM",
+    "rsi": "Reaktivt styrkeindex (RSI)",
     "reps": "Repetitioner",
     "durationSeconds": "Tid",
     "peakForceN": "Toppkraft",
@@ -530,6 +558,12 @@
     "notANumber": "Inget entydigt tal – t.ex. {{example}}",
     "date": "Ange ett giltigt datum",
     "choice": "Välj ett av alternativen",
+    "splitBoth": "Fyll i båda mellantiderna",
+    "splitOrder": "Tiden vid 40 m måste vara större än tiden vid 20 m",
+    "splitConflict": "Tiden stämmer inte med mellantiderna. Fyll bara i det ena",
+    "splitRunUp": "Med mellantider är ansatsen 20 m från stillastående. Ändra uppgiften om ansatsen",
+    "carryMismatch": "Vikten eller sträckan stämmer inte med 2 × 18 kg och 4 × 22,86 m (91 m). Så här blir det ingen jämförelse.",
+    "rsiMismatch": "Indexet stämmer inte med hopphöjd och kontakttid. Det avser höjd i meter delat med kontakttid i sekunder. Så här blir det ingen jämförelse.",
     "flightPerJump": "Mer än 1 s flygtid per hopp är inte möjligt. Kontrollera antal hopp och flygtid."
   },
   "attempts": {
@@ -559,6 +593,7 @@
     "hintSides": "Varje rad är ett försök per sida (försök 1, 2, 3). För varje sida räknas det bästa eller medelvärdet, och alla försök sparas. Är bara ena sidan ogiltig, lämna dess fält tomt."
   },
   "quality": {
+    "csImplausible": "De här loppen ger inget rimligt värde: minst ett var troligen inte maximalt (KYDON-regel, inte vetenskapligt granskad).",
     "status": {
       "valid": "Tillförlitlig",
       "questionable": "Med förbehåll",
@@ -569,8 +604,9 @@
     "noScore": "Inget användbart värde",
     "noBodyWeight": "Ingen kroppsvikt registrerad — relativ styrka kan inte beräknas",
     "noBenchmarkContext": "Kön eller ålder saknas — ingen percentiljämförelse möjlig",
-    "submaximal": "RPE under 8: inte utfört till max",
-    "estimatedFromManyReps": "1RM skattat från många repetitioner — större spridning"
+    "submaximal": "KYDON-regel, inte vetenskapligt granskad: Vid RPE under 8 utfördes testet kanske inte till max.",
+    "estimatedFromManyReps": "1RM skattat från många repetitioner — större spridning",
+    "runOutside": "Ett lopp under 2 eller över 15 minuter räknas inte; utan tre giltiga lopp finns inget skattningsfel."
   },
   "charts": {
     "unavailable": "Diagrammet kunde inte laddas. Värdena finns i sin helhet i tabellvyn.",
@@ -709,9 +745,13 @@
       "anchor_only": "Källan anger bara ett enda ankarvärde, ingen fördelning — det visar ett avstånd, inte en nivå.",
       "median_only": "Källan anger bara gruppens median, ingen spridning — det visar ett avstånd, inte en nivå.",
       "orientation_only": "Källans protokoll eller grupp stämmer inte exakt med din mätning. Jämförelsen visas därför bara som orientering, med en anmärkning om skillnaden — någon nivå ger den inte.",
+      "small_sample": "Jämförelsegruppen har bara 30 till 49 personer. Därför visas bara gruppens mittvärde som grov orientering; en nivå eller en rang vore inte tillförlitlig med så få personer.",
+      "field_only": "Jämförelsen gäller bara personer som har deltagit i tävlingar, inte alla som tränar. Därför visas jämförelsen med tävlingsfältet, men ingen nivå.",
+      "sample_unproven": "Det finns jämförelsevärden för den här mätningen, men gruppen är för liten eller så styrker källan inte hur många olika personer den omfattar. Därför jämför KYDON här bara med dina egna värden.",
       "comparison_locked": "Det finns en publicerad norm för det här testet, men dess protokoll skiljer sig från appens — en jämförelse vore inte giltig. Värdet förblir jämförbart med dig själv.",
       "license_pending": "Det finns en publicerad norm för den här gruppen, men användningen är inte klarlagd — den visas inte. Värdet förblir jämförbart med dig själv.",
       "reference_withdrawn": "Det tidigare jämförelsevärdet för det här testet har dragits tillbaka: granskningen av källan bekräftade det inte för den här gruppen. Värdet förblir jämförbart med dig själv.",
+      "data_doubt": "Det finns jämförelsevärden för det här testet, men det råder tvivel om källans ursprungliga data som inte har gått att reda ut. Därför jämför KYDON här bara med dina egna värden.",
       "old_protocol": "Uppmätt enligt en tidigare instruktion — ingen bedömning mot referensvärden.",
       "no_level": "Jämförelsevärdena gäller för en viss prestationsnivå. Din profil anger ingen för den här idrotten.",
       "no_position": "Jämförelsevärdena gäller för en viss position eller gren. Din profil anger ingen för den här idrotten.",
@@ -1229,7 +1269,7 @@
       "trendMeta": "7-dagarsmedel mot de 7 innan",
       "trendNeeds": "kräver 3 vägningar i var och en av två veckor",
       "ratio": "Belastningskvot {{ratio}} (7 mot 28 dagar)",
-      "ratioNeeds": "kvot från 14 registrerade dagar av 28",
+      "ratioNeeds": "kvot efter fyra fullständigt registrerade veckor; en vilodag är en post utan pass",
       "completeness": "{{pct}} % av de senaste 14 dagarna registrerade",
       "noJudgement": "Inget här är en rekommendation."
     },
@@ -1418,7 +1458,7 @@
     },
     "thresholds": {
       "title": "Trösklar",
-      "why": "Startvärdena kommer från coachingsystemet v4. De är parametrar, inte sanningar — ställ in dem så de passar den här personen.",
+      "why": "KYDON-regel, inte vetenskapligt granskad: Alla startvärden är valda, inte belagda; ställ in dem så de passar den här personen. Ingen signal betyder inte att allt är bra.",
       "sleepDropPct": "Sömn under bas från",
       "energyDropPct": "Energi under bas från",
       "stressRisePct": "Stress över bas från",
@@ -1547,15 +1587,17 @@
     "noCategory": "Ingen sport i profilen",
     "noCategoryBody": "En sportmodul behöver en sport. Ange den i profilen, så står dina siffror här.",
     "criticalSpeed": "Kritisk hastighet",
-    "criticalSpeedSub": "Från två maximala löpningar med olika längd.",
+    "criticalSpeedSub": "Från maximala lopp med olika längd (2 till 15 minuter).",
     "criticalSpeedPace": "{{pace}} per km",
     "reserve": "Distansreserv {{meters}} m",
-    "fromTwoRuns": "Från {{first}} och {{second}}.",
+    "fromTwoRuns": "Från {{first}} och {{second}}. Uppskattning: två lopp visar inte hur väl linjen passar.",
+    "fromRuns": "Från {{n}} lopp.",
+    "runsOutside": "Inte medräknade eftersom de är kortare än 2 eller längre än 15 minuter: {{n}}.",
     "toHistory": "Om en förändring överstiger mätfelet syns i det enskilda testets historik.",
     "domains": "Måttlig upp till {{moderate}} per km, tung upp till {{heavy}} per km, snabbare är mycket tungt.",
     "combined": "Från två tester",
     "combinedSub": "Nyckeltal som förenar två mätningar.",
-    "speedReserve": "Sprint {{mss}} km/h (flygande 20 m), aerob {{mas}} km/h (5-minuterslopp).",
+    "speedReserve": "Sprint Ø {{mss}} km/h (flygande 20 m), aerob {{mas}} km/h (5-minuterslopp).",
     "eur": "CMJ/SJ",
     "eurFrom": "CMJ {{cmj}} cm, squat jump {{sj}} cm, den {{date}}.",
     "combinedNote": "Bara siffrorna och deras formel. Publicerade gränser finns bara för enskilda grupper — därför klassar appen inget här."
@@ -1850,11 +1892,13 @@
     "suggestion": "Förslag: {{variant}}. För det finns belagda referensvärden.",
     "posture": {
       "1": "Sittande",
-      "2": "Stående"
+      "2": "Stående",
+      "3": "Stående, rak arm"
     },
     "holdSeconds": {
       "2": "2 s",
-      "3": "3 s"
+      "3": "3 s",
+      "4": "4 s"
     },
     "takeOff": {
       "1": "Från stillastående",
@@ -1874,6 +1918,289 @@
       "1": "Överhandsgrepp",
       "2": "Neutralt grepp",
       "3": "Underhandsgrepp"
+    },
+    "poolLengthM": {
+      "25": "25 m",
+      "50": "50 m"
+    },
+    "raceTime": {
+      "1": "Officiell tävling",
+      "2": "Test eller träning"
+    },
+    "brakeLoad": {
+      "75": "7,5 % av kroppsvikten",
+      "90": "9 % av kroppsvikten",
+      "100": "10 % av kroppsvikten"
+    },
+    "stopRule": {
+      "1": "Första sänkningen av höfterna",
+      "2": "En korrigering tillåten"
+    },
+    "workoutLoad": {
+      "1": "Enligt föreskrift",
+      "2": "Anpassad"
+    },
+    "liftEvent": {
+      "1": "Tävling, tre lyft",
+      "2": "Tävling, bara detta lyft",
+      "3": "Test eller träning"
+    },
+    "liftGear": {
+      "1": "Raw (knäsleeves tillåtna)",
+      "2": "Med knälindor eller stöddräkt"
+    },
+    "dopingTested": {
+      "1": "Dopningstestad kategori",
+      "2": "Inte angiven som testad"
+    },
+    "pushUpForm": {
+      "1": "40 s, rak kropp",
+      "2": "40 s, på knä",
+      "3": "Utan tidsgräns, rak kropp",
+      "4": "Utan tidsgräns, på knä"
+    },
+    "broncoForm": {
+      "1": "Gräs, dobbskor, fot på linjen vid varje vändning",
+      "2": "Annat"
+    },
+    "rugbyPosition": {
+      "1": "Första raden (props, hooker)",
+      "2": "Andra raden",
+      "3": "Tredje raden",
+      "4": "Halvbackar",
+      "5": "Centrar",
+      "6": "Wingar och fullback"
+    },
+    "lineRule": {
+      "1": "Båda fötterna över linjen",
+      "2": "Linjen bara vidrörd"
+    },
+    "rowForm": {
+      "1": "Stång i höfthöjd, hälarna i golvet",
+      "2": "Modifierat räckhäv: bröstet till ett band 20 cm under stången"
+    },
+    "pressExercise": {
+      "1": "Bänkpress med skivstång",
+      "2": "Annan pressövning"
+    },
+    "carryForm": {
+      "1": "2 × 18 kg, 4 × 22,86 m, tillåtet att ställa ned",
+      "2": "Annan vikt eller sträcka"
+    },
+    "jumpForm": {
+      "1": "Medelvärde av alla 10 hopp",
+      "2": "Medelvärde av de 5 bästa av 10 hopp"
+    },
+    "fvForm": {
+      "1": "Friktionsergometer, 4 × 7 s mot 2, 3, 4 och 5 kg",
+      "2": "Annat"
+    },
+    "lactateForm": {
+      "1": "Löpband 0 %, från 7,2 km/h, +1,8 km/h var 3:e min, tröskel 4 mmol/l",
+      "2": "Löpband 1 %, från 8,6 km/h, +1,4 km/h var 5:e min, tröskel enligt modifierad Dmax",
+      "3": "Annat"
+    },
+    "flyingRunUp": {
+      "1": "20 m från stillastående",
+      "2": "30 m från stillastående",
+      "3": "Annan ansats"
     }
+  },
+  "assessments": {
+    "all": "Alla tillfällen"
+  },
+  "block": {
+    "report": {
+      "better": "Förbättring med {{change}}, över mätfelet (belagd från {{limit}}).",
+      "missing": "Ingen mätning registrerad vid blockets slut.",
+      "noise": "Förändring på {{change}}, inom mätfelet (belagd från {{limit}}). En förändring är inte belagd.",
+      "open": "Mätningen vid blockets slut återstår.",
+      "unknown": "Mätfelet är ännu inte känt, förändringen kan inte bedömas.",
+      "worse": "Försämring med {{change}}, över mätfelet (belagd från {{limit}})."
+    }
+  },
+  "cal": {
+    "remind": {
+      "notifyBody": "I dag är ett träningspass planerat.",
+      "notifyBodyAt": "Träning kl. {{time}}.",
+      "notifyTitle": "Träning i dag"
+    },
+    "time": {
+      "at": "kl. {{time}}"
+    }
+  },
+  "coach": {
+    "addAthlete": "Lägg till atlet",
+    "athletes": "Atleter",
+    "filter": {
+      "allSports": "Alla idrotter",
+      "more": "Visa {{count}} till",
+      "noSport": "Utan idrott",
+      "none": "Ingen matchar sökningen.",
+      "search": "Sök idrottare",
+      "shown": "Visar {{shown}} av {{total}}",
+      "sport": "Idrott"
+    },
+    "unnamed": "Namnlös"
+  },
+  "coachDash": {
+    "title": "Tränarområde"
+  },
+  "lib": {
+    "minutes": "{{n}} min",
+    "restS": "Vila {{s}} s",
+    "sessionTag": "Biblioteksplan",
+    "unreviewed": "Ännu inte fackgranskat – testfas. Doseringar kommer från regler som ingen granskning har godkänt ännu. Stäm av med en tränare om du är osäker."
+  },
+  "look": {
+    "info": "Mer info",
+    "today": {
+      "missed": "missad · ta igen?",
+      "percentile": "Percentil {{score}}"
+    }
+  },
+  "own": {
+    "tag": "Eget pass"
+  },
+  "plan": {
+    "block": {
+      "interval": "{{reps}} × {{work}} min arbete, {{rec}} min aktiv vila, {{min}}–{{max}} % av maxpulsen",
+      "jumps": "Tränaren väljer hoppformer och omfattning.",
+      "sprint": "{{sets}} set × {{reps}} × {{dist}} m, maximalt, vila högst {{rec}} s",
+      "strength": "{{sets}} set vid {{min}}–{{max}} % 1RM. Tränaren väljer övningen.",
+      "strengthOpen": "{{min}}–{{max}} % 1RM, maximal rörelseintention. Tränaren väljer övning, set och repetitioner."
+    },
+    "intent": {
+      "ACCELERATION": "Acceleration",
+      "AEROBIC_BASE": "Grundkondition",
+      "AGILITY_COD": "Smidighet och riktningsändringar",
+      "COMBAT_ROUNDS": "Kampronder",
+      "COMPROMISED_RUNNING": "Löpning under trötthet",
+      "FIGHT_SIMULATION": "Matchsimulering",
+      "GPP": "Allmän grund",
+      "GRIP_ENDURANCE": "Grepputhållighet",
+      "HYPERTROPHY_SUPPORT": "Muskelbyggande",
+      "HYROX_STATIONS": "Hyrox-stationer",
+      "ISOMETRIC_STRENGTH": "Isometrisk styrka",
+      "LONG_ENDURANCE": "Lång uthållighet",
+      "MAX_SPEED": "Maxfart",
+      "MAX_STRENGTH": "Maximal styrka",
+      "METCON": "Metcon",
+      "MOBILITY": "Rörlighet",
+      "PLYOMETRIC": "Plyometri",
+      "POWER": "Power",
+      "PRIMING": "Priming",
+      "RACE_REHEARSAL": "Tävlingsrepetition",
+      "RECOVERY_AEROBIC": "Aktiv återhämtning",
+      "RELATIVE_STRENGTH": "Relativ styrka",
+      "REPEATED_HIGH_INTENSITY": "Upprepad hög intensitet",
+      "REPEATED_SPRINT": "Upprepade sprinter",
+      "STRENGTH_ENDURANCE": "Styrkeuthållighet",
+      "STRENGTH_VOLUME": "Styrkevolym",
+      "TAPER_MAINTENANCE": "Taper och bibehållande",
+      "THRESHOLD": "Tröskel",
+      "VO2MAX": "VO₂max"
+    },
+    "openSession": "Öppet pass: avsikt utan belagd dos",
+    "rules": {
+      "max_strength_80": {
+        "limit0": "Allmänt är beläggen höga, i kampsport måttliga (kvinnor underrepresenterade). Här gäller den försiktigare nivån.",
+        "limit1": "Källan fastställer inte repetitioner, övning eller ordning: valet av övning ligger hos tränaren.",
+        "limit2": "Periodisering i sig är inte belagd för styrkeeffekten.",
+        "limit3": "Hos uthållighetsidrottare (cykling, låga belägg) förbättrade tung styrketräning effektivitet och prestation utan att ändra VO₂max; styrka finns därför kvar i hybridplaner.",
+        "title": "Maximal styrka från 80 % 1RM"
+      },
+      "plyo_combat": {
+        "limit0": "Urvalen var mest manliga och mestadels under 18 år; ingen automatisk överföring till kvinnor, masters eller elit.",
+        "limit1": "Ingen effekt på kropps-, fett- eller muskelmassa.",
+        "limit2": "Källan fastställer inte hoppformer, kontakter eller uppbyggnad: tränaren väljer dem.",
+        "title": "Plyometri i kampsport"
+      },
+      "power_30_70": {
+        "limit0": "Maximal koncentrisk rörelseintention. KYDON bestämmer inte set eller repetitioner; källan anger ingen frekvens.",
+        "limit1": "I kampsport förbättrade styrketräning också specifika handlingar; kvinnor underrepresenterade.",
+        "title": "Power vid 30 till 70 % 1RM"
+      },
+      "rst_30m": {
+        "limit0": "Löpningar upp till 10 sekunder, vila upp till 60 sekunder; ålder 14 till 35 år, 2 till 12 veckor.",
+        "limit1": "Mer frekvens, längd, volym eller distans gav ingen belagd extra nytta.",
+        "limit2": "Bara överfört för hybrid; besläktat för grappling (lag- och kampsport), inte direkt undersökt.",
+        "title": "Upprepade sprinter, 3 set × 6 × 30 m"
+      },
+      "vo2_4x4": {
+        "limit0": "Styrkan gäller utvecklingen av VO₂max, inte prestationen i idrotten.",
+        "limit1": "Direkta belägg för hybrid och kampsport för just den här formen är låga.",
+        "limit2": "Andra intervallformer kan vara likvärdiga; 4 × 4 är inte generellt överlägset.",
+        "title": "Intervaller 4 × 4 minuter"
+      }
+    },
+    "review": {
+      "unreviewed": "Ännu inte fackgranskat"
+    }
+  },
+  "pricing": {
+    "feature": {
+      "card": "Performance card att dela",
+      "coachProof": "Effektbevis — visa att din coachning fungerar",
+      "cockpit": "Cockpit med signaler och justerbara trösklar",
+      "csvImport": "Läs in befintliga tabeller",
+      "decisionLog": "Beslutslogg med effektkontroll",
+      "diaryFull": "Full dagbok: sömnkvalitet, stress, träningsvärk, steg, följsamhet, anteckning",
+      "diaryLight": "Dagbok light: vikt, sömn, energi, pass",
+      "durability": "Trötthetsresistens: utvilad mot trött, från dina tester, över tid",
+      "errorBand": "Mätfel och bedömningen av om en förändring är verklig",
+      "export": "Fullständig export, när som helst och gratis",
+      "forecast": "Formprognos till ett datum, med osäkerhetsband",
+      "groupTest": "Grupptestläge för en hel testdag",
+      "health": "Hälsodel: labbförlopp, symtom, cykel, medicinering (art. 9)",
+      "heatmap": "Gruppens värmekarta",
+      "history": "Din egen historik, obegränsat antal mätningar",
+      "loadMonitoring": "Belastning: veckobelastning, kvot 7:28, blockjämförelse",
+      "measure": "Alla tester med protokoll och villkor",
+      "multiAthlete": "Upp till tre adepter på ett konto",
+      "multiCoach": "Fler tränare i teamet — samma register, en räkning",
+      "nutrition": "Kost: måltider, makron, referensförbrukning, Open Food Facts",
+      "ownProfile": "Sex axlar mot ditt eget bästa",
+      "peakWeek": "Peak Week som logg",
+      "percentile": "Percentil där en belagd referens finns",
+      "plusForAthletes": "Dina adepter får Plus utan att betala själva",
+      "reminders": "Omtestdatum och kalenderfil",
+      "reportPdf": "Utskriftsfärdig rapport",
+      "requirementGap": "Vilken axel som ger din gren mest",
+      "runAnalysis": "Löpning: import från Strava eller Garmin, form, prognoser",
+      "seasonPlan": "Kontrollpunkter fram till tävlingen",
+      "sportAnalysis": "HYROX- och kampsportsanalys: tempotapp, stationer, ronder",
+      "sportModule": "Nyckeltalen i din egen sport på ett ställe",
+      "sync": "Automatisk synkning: säkerhetskopia och alla dina enheter",
+      "targetStandards": "Målvärden för det aktuella antagningstestet",
+      "trainingLog": "Träningslogg med set, e1RM och muskelvolym",
+      "unlimitedReports": "Rapporter utan tak",
+      "whiteLabel": "Egen logotyp i rapporten",
+      "yearReview": "Årssammanfattning"
+    }
+  },
+  "reminders": {
+    "notifyBody_one": "{{test}} är aktuellt för omtest.",
+    "notifyBody_other": "{{count}} tester är aktuella för omtest.",
+    "notifyTitle": "Omtest aktuellt"
+  },
+  "whatsNew": {
+    "close": "Uppfattat",
+    "eyebrow": "Nyheter",
+    "items": {
+      "account": "Konto och synkning: KYDON synkar nu av sig själv med ditt konto. Dina data är säkrade på servrar i EU och aktuella på alla dina enheter. Du kan stänga av det i profilen — först ser du vad som då slutar fungera.",
+      "design": "Ny design: kort av frostat glas med nivåer, monosiffror för mätvärden och lugnare övergångar — ljust och mörkt.",
+      "energy": "Dagbok: nytt fält ”Energi under passet” (1–5) bredvid kost och magbesvär.",
+      "fuel": "Nytt område Fuel i nedre fältet: regeln för din gren (uthållighet, kampsport, lagsport) med källor och evidensmärken, en plan för ett pass och för tävling, din svettmängd och magens gräns.",
+      "images": "Foton av testuppställningarna i beskrivningarna i stället för skisser.",
+      "pro": "Kost och Fuel ingår i Pro.",
+      "protein": "Proteinintervall nu 1,6–2,2 g/kg och dag (tidigare 1,2–2,0).",
+      "search": "Sök: förstoringsglaset överst hittar idrotter, tester, pass, planer och övningar, till exempel ”Norwegian 4×4”, ”Cooper” eller ”Judo”. Eller välj vad du vill träna: uthållighet, VO2max, styrka, styrkeuthållighet, greppstyrka med mera. Ett pass du hittat startar du direkt.",
+      "sensitive": "Hälsorelaterade uppgifter — sömn, stress, puls, kroppsfett, besvär — synkar KYDON nu bara med ditt uttryckliga samtycke. Utan det stannar de på enheten. Du bestämmer i profilen under ”Data”.",
+      "supplements": "Informationssida om kosttillskott med evidens, källänkar och antidopingvarning — utan dosering och utan märken.",
+      "tests": "Testbibliotek enligt protokoll 1.0: 126 tester i 29 områden, vart och ett med mål, uppställning, steg och bedömning.",
+      "tournament": "Tävlingsdagsplanerare för kampsport: mat och vätska mellan matcherna."
+    },
+    "title": "Nytt i KYDON:"
   }
 }

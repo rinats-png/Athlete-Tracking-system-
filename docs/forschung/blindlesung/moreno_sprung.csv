@@ -1,0 +1,409 @@
+quelle_doi,tabelle,test,kennzahl,einheit,geschlecht,alter_von,alter_bis,niveau,n,statistik,wert
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,m,6,6,"sporttreibend, Spanien",115,mean,24.7
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,m,6,6,"sporttreibend, Spanien",115,sd,6.0
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,m,6,6,"sporttreibend, Spanien",115,mean,120.1
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,m,6,6,"sporttreibend, Spanien",115,sd,7.8
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,m,6,6,"sporttreibend, Spanien",115,mean,16.9
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,m,6,6,"sporttreibend, Spanien",115,sd,2.6
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,6,6,"sporttreibend, Spanien",115,mean,16.3
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,6,6,"sporttreibend, Spanien",115,sd,3.6
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,w,6,6,"sporttreibend, Spanien",116,mean,23.4
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,w,6,6,"sporttreibend, Spanien",116,sd,4.3
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,w,6,6,"sporttreibend, Spanien",116,mean,118.1
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,w,6,6,"sporttreibend, Spanien",116,sd,5.1
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,w,6,6,"sporttreibend, Spanien",116,mean,16.7
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,w,6,6,"sporttreibend, Spanien",116,sd,2.2
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,6,6,"sporttreibend, Spanien",116,mean,16.5
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,6,6,"sporttreibend, Spanien",116,sd,3.6
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,m,7,7,"sporttreibend, Spanien",148,mean,26.6
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,m,7,7,"sporttreibend, Spanien",148,sd,5.2
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,m,7,7,"sporttreibend, Spanien",148,mean,124.7
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,m,7,7,"sporttreibend, Spanien",148,sd,5.3
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,m,7,7,"sporttreibend, Spanien",148,mean,17.0
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,m,7,7,"sporttreibend, Spanien",148,sd,2.4
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,7,7,"sporttreibend, Spanien",148,mean,18.6
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,7,7,"sporttreibend, Spanien",148,sd,3.8
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,w,7,7,"sporttreibend, Spanien",100,mean,26.5
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,w,7,7,"sporttreibend, Spanien",100,sd,5.5
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,w,7,7,"sporttreibend, Spanien",100,mean,123.7
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,w,7,7,"sporttreibend, Spanien",100,sd,6.9
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,w,7,7,"sporttreibend, Spanien",100,mean,17.6
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,w,7,7,"sporttreibend, Spanien",100,sd,3.5
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,7,7,"sporttreibend, Spanien",100,mean,16.8
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,7,7,"sporttreibend, Spanien",100,sd,3.7
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,m,8,8,"sporttreibend, Spanien",185,mean,32.3
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,m,8,8,"sporttreibend, Spanien",185,sd,8.3
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,m,8,8,"sporttreibend, Spanien",185,mean,131.0
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,m,8,8,"sporttreibend, Spanien",185,sd,5.7
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,m,8,8,"sporttreibend, Spanien",185,mean,18.6
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,m,8,8,"sporttreibend, Spanien",185,sd,3.7
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,8,8,"sporttreibend, Spanien",185,mean,19.8
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,8,8,"sporttreibend, Spanien",185,sd,4.2
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,w,8,8,"sporttreibend, Spanien",118,mean,30.0
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,w,8,8,"sporttreibend, Spanien",118,sd,5.8
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,w,8,8,"sporttreibend, Spanien",118,mean,130.1
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,w,8,8,"sporttreibend, Spanien",118,sd,5.7
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,w,8,8,"sporttreibend, Spanien",118,mean,17.7
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,w,8,8,"sporttreibend, Spanien",118,sd,2.8
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,8,8,"sporttreibend, Spanien",118,mean,18.5
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,8,8,"sporttreibend, Spanien",118,sd,3.7
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,m,9,9,"sporttreibend, Spanien",213,mean,35.1
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,m,9,9,"sporttreibend, Spanien",213,sd,7.7
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,m,9,9,"sporttreibend, Spanien",213,mean,137.1
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,m,9,9,"sporttreibend, Spanien",213,sd,7.2
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,m,9,9,"sporttreibend, Spanien",213,mean,18.5
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,m,9,9,"sporttreibend, Spanien",213,sd,2.9
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,9,9,"sporttreibend, Spanien",213,mean,21.0
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,9,9,"sporttreibend, Spanien",213,sd,4.1
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,w,9,9,"sporttreibend, Spanien",143,mean,33.6
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,w,9,9,"sporttreibend, Spanien",143,sd,8.4
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,w,9,9,"sporttreibend, Spanien",143,mean,134.7
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,w,9,9,"sporttreibend, Spanien",143,sd,7.5
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,w,9,9,"sporttreibend, Spanien",143,mean,18.4
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,w,9,9,"sporttreibend, Spanien",143,sd,3.3
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,9,9,"sporttreibend, Spanien",143,mean,19.7
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,9,9,"sporttreibend, Spanien",143,sd,4.1
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,m,10,10,"sporttreibend, Spanien",223,mean,39.7
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,m,10,10,"sporttreibend, Spanien",223,sd,10.2
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,m,10,10,"sporttreibend, Spanien",223,mean,142.0
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,m,10,10,"sporttreibend, Spanien",223,sd,7.1
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,m,10,10,"sporttreibend, Spanien",223,mean,19.5
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,m,10,10,"sporttreibend, Spanien",223,sd,3.8
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,10,10,"sporttreibend, Spanien",223,mean,21.3
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,10,10,"sporttreibend, Spanien",223,sd,4.4
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,w,10,10,"sporttreibend, Spanien",126,mean,36.8
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,w,10,10,"sporttreibend, Spanien",126,sd,8.2
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,w,10,10,"sporttreibend, Spanien",126,mean,139.9
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,w,10,10,"sporttreibend, Spanien",126,sd,7.8
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,w,10,10,"sporttreibend, Spanien",126,mean,18.7
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,w,10,10,"sporttreibend, Spanien",126,sd,3.4
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,10,10,"sporttreibend, Spanien",126,mean,21.5
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,10,10,"sporttreibend, Spanien",126,sd,4.7
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,m,11,11,"sporttreibend, Spanien",227,mean,43.0
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,m,11,11,"sporttreibend, Spanien",227,sd,10.4
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,m,11,11,"sporttreibend, Spanien",227,mean,146.4
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,m,11,11,"sporttreibend, Spanien",227,sd,6.7
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,m,11,11,"sporttreibend, Spanien",227,mean,19.9
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,m,11,11,"sporttreibend, Spanien",227,sd,3.9
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,11,11,"sporttreibend, Spanien",227,mean,22.0
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,11,11,"sporttreibend, Spanien",227,sd,4.9
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,w,11,11,"sporttreibend, Spanien",138,mean,43.1
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,w,11,11,"sporttreibend, Spanien",138,sd,8.8
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,w,11,11,"sporttreibend, Spanien",138,mean,147.6
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,w,11,11,"sporttreibend, Spanien",138,sd,7.9
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,w,11,11,"sporttreibend, Spanien",138,mean,19.7
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,w,11,11,"sporttreibend, Spanien",138,sd,3.4
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,11,11,"sporttreibend, Spanien",138,mean,22.1
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,11,11,"sporttreibend, Spanien",138,sd,4.6
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,m,12,12,"sporttreibend, Spanien",220,mean,47.9
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,m,12,12,"sporttreibend, Spanien",220,sd,10.9
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,m,12,12,"sporttreibend, Spanien",220,mean,154.1
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,m,12,12,"sporttreibend, Spanien",220,sd,8.4
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,m,12,12,"sporttreibend, Spanien",220,mean,20.1
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,m,12,12,"sporttreibend, Spanien",220,sd,3.7
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,12,12,"sporttreibend, Spanien",220,mean,24.7
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,12,12,"sporttreibend, Spanien",220,sd,5.0
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,w,12,12,"sporttreibend, Spanien",151,mean,48.1
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,w,12,12,"sporttreibend, Spanien",151,sd,11.3
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,w,12,12,"sporttreibend, Spanien",151,mean,152.7
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,w,12,12,"sporttreibend, Spanien",151,sd,6.8
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,w,12,12,"sporttreibend, Spanien",151,mean,20.5
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,w,12,12,"sporttreibend, Spanien",151,sd,3.7
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,12,12,"sporttreibend, Spanien",151,mean,24.8
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,12,12,"sporttreibend, Spanien",151,sd,5.1
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,m,13,13,"sporttreibend, Spanien",204,mean,53.4
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,m,13,13,"sporttreibend, Spanien",204,sd,11.1
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,m,13,13,"sporttreibend, Spanien",204,mean,159.7
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,m,13,13,"sporttreibend, Spanien",204,sd,8.3
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,m,13,13,"sporttreibend, Spanien",204,mean,20.8
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,m,13,13,"sporttreibend, Spanien",204,sd,3.6
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,13,13,"sporttreibend, Spanien",204,mean,27.5
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,13,13,"sporttreibend, Spanien",204,sd,5.4
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,w,13,13,"sporttreibend, Spanien",124,mean,52.0
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,w,13,13,"sporttreibend, Spanien",124,sd,10.0
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,w,13,13,"sporttreibend, Spanien",124,mean,158.0
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,w,13,13,"sporttreibend, Spanien",124,sd,7.4
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,w,13,13,"sporttreibend, Spanien",124,mean,20.7
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,w,13,13,"sporttreibend, Spanien",124,sd,3.4
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,13,13,"sporttreibend, Spanien",124,mean,25.9
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,13,13,"sporttreibend, Spanien",124,sd,4.1
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,m,14,14,"sporttreibend, Spanien",164,mean,58.7
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,m,14,14,"sporttreibend, Spanien",164,sd,11.9
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,m,14,14,"sporttreibend, Spanien",164,mean,166.1
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,m,14,14,"sporttreibend, Spanien",164,sd,8.7
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,m,14,14,"sporttreibend, Spanien",164,mean,21.2
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,m,14,14,"sporttreibend, Spanien",164,sd,3.7
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,14,14,"sporttreibend, Spanien",164,mean,30.9
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,14,14,"sporttreibend, Spanien",164,sd,6.7
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,w,14,14,"sporttreibend, Spanien",109,mean,53.3
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,w,14,14,"sporttreibend, Spanien",109,sd,11.1
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,w,14,14,"sporttreibend, Spanien",109,mean,156.8
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,w,14,14,"sporttreibend, Spanien",109,sd,8.7
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,w,14,14,"sporttreibend, Spanien",109,mean,21.5
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,w,14,14,"sporttreibend, Spanien",109,sd,3.7
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,14,14,"sporttreibend, Spanien",109,mean,24.6
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,14,14,"sporttreibend, Spanien",109,sd,4.5
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,m,15,15,"sporttreibend, Spanien",116,mean,64.0
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,m,15,15,"sporttreibend, Spanien",116,sd,11.8
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,m,15,15,"sporttreibend, Spanien",116,mean,169.9
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,m,15,15,"sporttreibend, Spanien",116,sd,6.7
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,m,15,15,"sporttreibend, Spanien",116,mean,22.2
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,m,15,15,"sporttreibend, Spanien",116,sd,4.0
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,15,15,"sporttreibend, Spanien",116,mean,32.6
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,15,15,"sporttreibend, Spanien",116,sd,6.2
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,w,15,15,"sporttreibend, Spanien",101,mean,57.9
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,w,15,15,"sporttreibend, Spanien",101,sd,8.9
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,w,15,15,"sporttreibend, Spanien",101,mean,159.6
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,w,15,15,"sporttreibend, Spanien",101,sd,4.9
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,w,15,15,"sporttreibend, Spanien",101,mean,22.8
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,w,15,15,"sporttreibend, Spanien",101,sd,3.6
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,15,15,"sporttreibend, Spanien",101,mean,25.7
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,15,15,"sporttreibend, Spanien",101,sd,5.4
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,m,16,16,"sporttreibend, Spanien",125,mean,65.8
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,m,16,16,"sporttreibend, Spanien",125,sd,11.1
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,m,16,16,"sporttreibend, Spanien",125,mean,172.5
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,m,16,16,"sporttreibend, Spanien",125,sd,8.8
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,m,16,16,"sporttreibend, Spanien",125,mean,22.1
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,m,16,16,"sporttreibend, Spanien",125,sd,2.9
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,16,16,"sporttreibend, Spanien",125,mean,39.3
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,16,16,"sporttreibend, Spanien",125,sd,6.7
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,w,16,16,"sporttreibend, Spanien",111,mean,57.5
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,w,16,16,"sporttreibend, Spanien",111,sd,9.8
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,w,16,16,"sporttreibend, Spanien",111,mean,161.9
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,w,16,16,"sporttreibend, Spanien",111,sd,5.9
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,w,16,16,"sporttreibend, Spanien",111,mean,21.9
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,w,16,16,"sporttreibend, Spanien",111,sd,3.0
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,16,16,"sporttreibend, Spanien",111,mean,26.1
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,16,16,"sporttreibend, Spanien",111,sd,5.5
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,m,17,17,"sporttreibend, Spanien",136,mean,70.6
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,m,17,17,"sporttreibend, Spanien",136,sd,11.0
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,m,17,17,"sporttreibend, Spanien",136,mean,175.0
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,m,17,17,"sporttreibend, Spanien",136,sd,6.5
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,m,17,17,"sporttreibend, Spanien",136,mean,23.0
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,m,17,17,"sporttreibend, Spanien",136,sd,3.3
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,17,17,"sporttreibend, Spanien",136,mean,39.1
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,17,17,"sporttreibend, Spanien",136,sd,7.2
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,w,17,17,"sporttreibend, Spanien",112,mean,60.9
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpermasse,kg,w,17,17,"sporttreibend, Spanien",112,sd,12.1
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,w,17,17,"sporttreibend, Spanien",112,mean,164.0
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,Koerpergroesse,cm,w,17,17,"sporttreibend, Spanien",112,sd,7.3
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,w,17,17,"sporttreibend, Spanien",112,mean,22.6
+10.1186/s12887-026-07796-1,Table 1,Stichprobe,BMI,kg/m²,w,17,17,"sporttreibend, Spanien",112,sd,4.0
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,17,17,"sporttreibend, Spanien",112,mean,26.5
+10.1186/s12887-026-07796-1,Table 1,"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,17,17,"sporttreibend, Spanien",112,sd,5.3
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,6,6,"sporttreibend, Spanien",115,P1,7.9
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,6,6,"sporttreibend, Spanien",115,P3,9.6
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,6,6,"sporttreibend, Spanien",115,P10,11.9
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,6,6,"sporttreibend, Spanien",115,P25,14.1
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,6,6,"sporttreibend, Spanien",115,P50,16.5
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,6,6,"sporttreibend, Spanien",115,P75,18.8
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,6,6,"sporttreibend, Spanien",115,P90,20.9
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,6,6,"sporttreibend, Spanien",115,P97,23.0
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,6,6,"sporttreibend, Spanien",115,P99,24.4
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,7,7,"sporttreibend, Spanien",148,P1,9.1
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,7,7,"sporttreibend, Spanien",148,P3,10.9
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,7,7,"sporttreibend, Spanien",148,P10,13.4
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,7,7,"sporttreibend, Spanien",148,P25,15.8
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,7,7,"sporttreibend, Spanien",148,P50,18.5
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,7,7,"sporttreibend, Spanien",148,P75,21.1
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,7,7,"sporttreibend, Spanien",148,P90,23.4
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,7,7,"sporttreibend, Spanien",148,P97,25.7
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,7,7,"sporttreibend, Spanien",148,P99,27.4
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,8,8,"sporttreibend, Spanien",185,P1,10.1
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,8,8,"sporttreibend, Spanien",185,P3,12.0
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,8,8,"sporttreibend, Spanien",185,P10,14.5
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,8,8,"sporttreibend, Spanien",185,P25,17.1
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,8,8,"sporttreibend, Spanien",185,P50,19.9
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,8,8,"sporttreibend, Spanien",185,P75,22.7
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,8,8,"sporttreibend, Spanien",185,P90,25.2
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,8,8,"sporttreibend, Spanien",185,P97,27.7
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,8,8,"sporttreibend, Spanien",185,P99,29.5
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,9,9,"sporttreibend, Spanien",213,P1,10.9
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,9,9,"sporttreibend, Spanien",213,P3,12.8
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,9,9,"sporttreibend, Spanien",213,P10,15.4
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,9,9,"sporttreibend, Spanien",213,P25,18.0
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,9,9,"sporttreibend, Spanien",213,P50,20.9
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,9,9,"sporttreibend, Spanien",213,P75,23.8
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,9,9,"sporttreibend, Spanien",213,P90,26.4
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,9,9,"sporttreibend, Spanien",213,P97,29.0
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,9,9,"sporttreibend, Spanien",213,P99,30.9
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,10,10,"sporttreibend, Spanien",223,P1,11.4
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,10,10,"sporttreibend, Spanien",223,P3,13.3
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,10,10,"sporttreibend, Spanien",223,P10,15.9
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,10,10,"sporttreibend, Spanien",223,P25,18.5
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,10,10,"sporttreibend, Spanien",223,P50,21.5
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,10,10,"sporttreibend, Spanien",223,P75,24.5
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,10,10,"sporttreibend, Spanien",223,P90,27.2
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,10,10,"sporttreibend, Spanien",223,P97,29.8
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,10,10,"sporttreibend, Spanien",223,P99,31.8
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,11,11,"sporttreibend, Spanien",227,P1,12.1
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,11,11,"sporttreibend, Spanien",227,P3,14.1
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,11,11,"sporttreibend, Spanien",227,P10,16.7
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,11,11,"sporttreibend, Spanien",227,P25,19.4
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,11,11,"sporttreibend, Spanien",227,P50,22.5
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,11,11,"sporttreibend, Spanien",227,P75,25.6
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,11,11,"sporttreibend, Spanien",227,P90,28.3
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,11,11,"sporttreibend, Spanien",227,P97,31.1
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,11,11,"sporttreibend, Spanien",227,P99,33.2
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,12,12,"sporttreibend, Spanien",220,P1,13.4
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,12,12,"sporttreibend, Spanien",220,P3,15.5
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,12,12,"sporttreibend, Spanien",220,P10,18.3
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,12,12,"sporttreibend, Spanien",220,P25,21.3
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,12,12,"sporttreibend, Spanien",220,P50,24.6
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,12,12,"sporttreibend, Spanien",220,P75,27.9
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,12,12,"sporttreibend, Spanien",220,P90,30.9
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,12,12,"sporttreibend, Spanien",220,P97,33.9
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,12,12,"sporttreibend, Spanien",220,P99,36.2
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,13,13,"sporttreibend, Spanien",204,P1,15.1
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,13,13,"sporttreibend, Spanien",204,P3,17.5
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,13,13,"sporttreibend, Spanien",204,P10,20.6
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,13,13,"sporttreibend, Spanien",204,P25,23.9
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,13,13,"sporttreibend, Spanien",204,P50,27.5
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,13,13,"sporttreibend, Spanien",204,P75,31.2
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,13,13,"sporttreibend, Spanien",204,P90,34.5
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,13,13,"sporttreibend, Spanien",204,P97,37.9
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,13,13,"sporttreibend, Spanien",204,P99,40.4
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,14,14,"sporttreibend, Spanien",164,P1,17.0
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,14,14,"sporttreibend, Spanien",164,P3,19.6
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,14,14,"sporttreibend, Spanien",164,P10,23.2
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,14,14,"sporttreibend, Spanien",164,P25,26.8
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,14,14,"sporttreibend, Spanien",164,P50,30.8
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,14,14,"sporttreibend, Spanien",164,P75,34.9
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,14,14,"sporttreibend, Spanien",164,P90,38.6
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,14,14,"sporttreibend, Spanien",164,P97,42.3
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,14,14,"sporttreibend, Spanien",164,P99,45.0
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,15,15,"sporttreibend, Spanien",116,P1,18.9
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,15,15,"sporttreibend, Spanien",116,P3,21.8
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,15,15,"sporttreibend, Spanien",116,P10,25.8
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,15,15,"sporttreibend, Spanien",116,P25,29.8
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,15,15,"sporttreibend, Spanien",116,P50,34.3
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,15,15,"sporttreibend, Spanien",116,P75,38.8
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,15,15,"sporttreibend, Spanien",116,P90,42.8
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,15,15,"sporttreibend, Spanien",116,P97,46.8
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,15,15,"sporttreibend, Spanien",116,P99,49.7
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,16,16,"sporttreibend, Spanien",125,P1,20.6
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,16,16,"sporttreibend, Spanien",125,P3,23.9
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,16,16,"sporttreibend, Spanien",125,P10,28.3
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,16,16,"sporttreibend, Spanien",125,P25,32.7
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,16,16,"sporttreibend, Spanien",125,P50,37.5
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,16,16,"sporttreibend, Spanien",125,P75,42.3
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,16,16,"sporttreibend, Spanien",125,P90,46.6
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,16,16,"sporttreibend, Spanien",125,P97,50.9
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,16,16,"sporttreibend, Spanien",125,P99,54.0
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,17,17,"sporttreibend, Spanien",136,P1,21.7
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,17,17,"sporttreibend, Spanien",136,P3,25.3
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,17,17,"sporttreibend, Spanien",136,P10,30.0
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,17,17,"sporttreibend, Spanien",136,P25,34.7
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,17,17,"sporttreibend, Spanien",136,P50,39.8
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,17,17,"sporttreibend, Spanien",136,P75,44.9
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,17,17,"sporttreibend, Spanien",136,P90,49.3
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,17,17,"sporttreibend, Spanien",136,P97,53.7
+10.1186/s12887-026-07796-1,Table 2 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,m,17,17,"sporttreibend, Spanien",136,P99,56.9
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,6,6,"sporttreibend, Spanien",116,P1,8.1
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,6,6,"sporttreibend, Spanien",116,P3,9.6
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,6,6,"sporttreibend, Spanien",116,P10,11.8
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,6,6,"sporttreibend, Spanien",116,P25,13.9
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,6,6,"sporttreibend, Spanien",116,P50,16.3
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,6,6,"sporttreibend, Spanien",116,P75,18.6
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,6,6,"sporttreibend, Spanien",116,P90,20.8
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,6,6,"sporttreibend, Spanien",116,P97,22.9
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,6,6,"sporttreibend, Spanien",116,P99,24.4
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,7,7,"sporttreibend, Spanien",100,P1,8.6
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,7,7,"sporttreibend, Spanien",100,P3,10.3
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,7,7,"sporttreibend, Spanien",100,P10,12.5
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,7,7,"sporttreibend, Spanien",100,P25,14.7
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,7,7,"sporttreibend, Spanien",100,P50,17.2
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,7,7,"sporttreibend, Spanien",100,P75,19.6
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,7,7,"sporttreibend, Spanien",100,P90,21.9
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,7,7,"sporttreibend, Spanien",100,P97,24.0
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,7,7,"sporttreibend, Spanien",100,P99,25.7
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,8,8,"sporttreibend, Spanien",118,P1,9.3
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,8,8,"sporttreibend, Spanien",118,P3,11.1
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,8,8,"sporttreibend, Spanien",118,P10,13.4
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,8,8,"sporttreibend, Spanien",118,P25,15.7
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,8,8,"sporttreibend, Spanien",118,P50,18.4
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,8,8,"sporttreibend, Spanien",118,P75,21.0
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,8,8,"sporttreibend, Spanien",118,P90,23.3
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,8,8,"sporttreibend, Spanien",118,P97,25.6
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,8,8,"sporttreibend, Spanien",118,P99,27.3
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,9,9,"sporttreibend, Spanien",143,P1,10.2
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,9,9,"sporttreibend, Spanien",143,P3,12.0
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,9,9,"sporttreibend, Spanien",143,P10,14.5
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,9,9,"sporttreibend, Spanien",143,P25,17.0
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,9,9,"sporttreibend, Spanien",143,P50,19.8
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,9,9,"sporttreibend, Spanien",143,P75,22.6
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,9,9,"sporttreibend, Spanien",143,P90,25.0
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,9,9,"sporttreibend, Spanien",143,P97,27.5
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,9,9,"sporttreibend, Spanien",143,P99,29.3
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,10,10,"sporttreibend, Spanien",126,P1,11.1
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,10,10,"sporttreibend, Spanien",126,P3,13.1
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,10,10,"sporttreibend, Spanien",126,P10,15.7
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,10,10,"sporttreibend, Spanien",126,P25,18.4
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,10,10,"sporttreibend, Spanien",126,P50,21.3
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,10,10,"sporttreibend, Spanien",126,P75,24.3
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,10,10,"sporttreibend, Spanien",126,P90,26.9
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,10,10,"sporttreibend, Spanien",126,P97,29.5
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,10,10,"sporttreibend, Spanien",126,P99,31.5
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,11,11,"sporttreibend, Spanien",138,P1,12.0
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,11,11,"sporttreibend, Spanien",138,P3,14.1
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,11,11,"sporttreibend, Spanien",138,P10,16.9
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,11,11,"sporttreibend, Spanien",138,P25,19.7
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,11,11,"sporttreibend, Spanien",138,P50,22.8
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,11,11,"sporttreibend, Spanien",138,P75,26.0
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,11,11,"sporttreibend, Spanien",138,P90,28.8
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,11,11,"sporttreibend, Spanien",138,P97,31.6
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,11,11,"sporttreibend, Spanien",138,P99,33.6
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,12,12,"sporttreibend, Spanien",151,P1,12.9
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,12,12,"sporttreibend, Spanien",151,P3,15.0
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,12,12,"sporttreibend, Spanien",151,P10,18.0
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,12,12,"sporttreibend, Spanien",151,P25,20.9
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,12,12,"sporttreibend, Spanien",151,P50,24.2
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,12,12,"sporttreibend, Spanien",151,P75,27.5
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,12,12,"sporttreibend, Spanien",151,P90,30.4
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,12,12,"sporttreibend, Spanien",151,P97,33.4
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,12,12,"sporttreibend, Spanien",151,P99,35.5
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,13,13,"sporttreibend, Spanien",124,P1,13.4
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,13,13,"sporttreibend, Spanien",124,P3,15.6
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,13,13,"sporttreibend, Spanien",124,P10,18.6
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,13,13,"sporttreibend, Spanien",124,P25,21.7
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,13,13,"sporttreibend, Spanien",124,P50,25.0
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,13,13,"sporttreibend, Spanien",124,P75,28.4
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,13,13,"sporttreibend, Spanien",124,P90,31.4
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,13,13,"sporttreibend, Spanien",124,P97,34.4
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,13,13,"sporttreibend, Spanien",124,P99,36.6
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,14,14,"sporttreibend, Spanien",109,P1,13.7
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,14,14,"sporttreibend, Spanien",109,P3,15.9
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,14,14,"sporttreibend, Spanien",109,P10,18.9
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,14,14,"sporttreibend, Spanien",109,P25,22.0
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,14,14,"sporttreibend, Spanien",109,P50,25.4
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,14,14,"sporttreibend, Spanien",109,P75,28.8
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,14,14,"sporttreibend, Spanien",109,P90,31.8
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,14,14,"sporttreibend, Spanien",109,P97,34.8
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,14,14,"sporttreibend, Spanien",109,P99,37.1
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,15,15,"sporttreibend, Spanien",101,P1,13.9
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,15,15,"sporttreibend, Spanien",101,P3,16.1
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,15,15,"sporttreibend, Spanien",101,P10,19.2
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,15,15,"sporttreibend, Spanien",101,P25,22.2
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,15,15,"sporttreibend, Spanien",101,P50,25.7
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,15,15,"sporttreibend, Spanien",101,P75,29.1
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,15,15,"sporttreibend, Spanien",101,P90,32.2
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,15,15,"sporttreibend, Spanien",101,P97,35.2
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,15,15,"sporttreibend, Spanien",101,P99,37.5
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,16,16,"sporttreibend, Spanien",111,P1,14.1
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,16,16,"sporttreibend, Spanien",111,P3,16.4
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,16,16,"sporttreibend, Spanien",111,P10,19.5
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,16,16,"sporttreibend, Spanien",111,P25,22.6
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,16,16,"sporttreibend, Spanien",111,P50,26.1
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,16,16,"sporttreibend, Spanien",111,P75,29.5
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,16,16,"sporttreibend, Spanien",111,P90,32.7
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,16,16,"sporttreibend, Spanien",111,P97,35.8
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,16,16,"sporttreibend, Spanien",111,P99,38.1
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,17,17,"sporttreibend, Spanien",112,P1,14.4
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,17,17,"sporttreibend, Spanien",112,P3,16.7
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,17,17,"sporttreibend, Spanien",112,P10,19.8
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,17,17,"sporttreibend, Spanien",112,P25,23.0
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,17,17,"sporttreibend, Spanien",112,P50,26.5
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,17,17,"sporttreibend, Spanien",112,P75,30.0
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,17,17,"sporttreibend, Spanien",112,P90,33.2
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,17,17,"sporttreibend, Spanien",112,P97,36.3
+10.1186/s12887-026-07796-1,Table 3 (n aus Table 1),"Vertikalsprung CMJ mit Armschwung (Abalakov, Optojump)",Sprunghoehe,cm,w,17,17,"sporttreibend, Spanien",112,P99,38.7

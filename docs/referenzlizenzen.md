@@ -100,7 +100,7 @@ damit an jedem Vergleich.
 
 | Quelle | Tests | Verwendung |
 |---|---|---|
-| Dodds et al., Grip Strength across the Life Course (2014), CC BY 4.0 | grip_strength | Stufe, 5–19 Jahre (Stützstellen ±2,5 J) |
+| Dodds et al., Grip Strength across the Life Course (2014), CC BY 4.0 | grip_strength | nur Orientierung, genau 5, 10 und 15 Jahre, sitzend |
 | Tomkinson et al. 2025, 69 Länder und Regionen, CC BY | grip_strength | ab 20 nur Orientierung (Quelle sitzend, App stehend) |
 | Sterkowicz-Przybycień, Fukuda & Franchini 2019, CC BY | special_judo_fitness_test | Stufe, Männer Junioren 18–20 und Senioren 21+ |
 | Marković et al. 2022, J Hum Kinet, CC BY 4.0 | special_wrestling_fitness_test | gesperrt (Protokoll) |

@@ -13,6 +13,7 @@ export const KENNZAHLEN: Record<
 > = {
   grip_strength: {
     gripKg: { einheit: 'kg', richtung: 'higher_is_better', min: 1, max: 120 },
+    grip_mean_kg: { einheit: 'kg', richtung: 'higher_is_better', min: 1, max: 120 },
   },
   special_judo_fitness_test: {
     sjft_index: { einheit: 'bpm/Wurf', richtung: 'lower_is_better', min: 5, max: 40 },
@@ -31,13 +32,95 @@ export const KENNZAHLEN: Record<
   countermovement_jump: {
     jumpHeightCm: { einheit: 'cm', richtung: 'higher_is_better', min: 5, max: 120 },
   },
+  squat_jump: {
+    jumpHeightCm: { einheit: 'cm', richtung: 'higher_is_better', min: 5, max: 120 },
+  },
+  vertical_jump_reach: {
+    jumpHeightCm: { einheit: 'cm', richtung: 'higher_is_better', min: 5, max: 120 },
+  },
+  seated_med_ball_throw: {
+    distanceM: { einheit: 'm', richtung: 'higher_is_better', min: 1, max: 15 },
+  },
+  pull_up_max_reps: {
+    reps: { einheit: 'Wdh.', richtung: 'higher_is_better', min: 0, max: 80 },
+  },
+  modified_push_up_test: {
+    reps: { einheit: 'Wdh.', richtung: 'higher_is_better', min: 0, max: 150 },
+  },
+  judogi_chin_up_reps: {
+    reps: { einheit: 'Wdh.', richtung: 'higher_is_better', min: 0, max: 100 },
+  },
+  bronco_shuttle_1200m: {
+    durationSeconds: { einheit: 's', richtung: 'lower_is_better', min: 180, max: 900 },
+  },
+  shuttle_5x5m: {
+    durationSeconds: { einheit: 's', richtung: 'lower_is_better', min: 4, max: 30 },
+  },
+  inverted_row_max_reps: {
+    reps: { einheit: 'Wdh.', richtung: 'higher_is_better', min: 0, max: 100 },
+  },
+  strength_10rm: {
+    press10RmKg: { einheit: 'kg', richtung: 'higher_is_better', min: 5, max: 300 },
+  },
+  farmers_carry: {
+    durationSeconds: { einheit: 's', richtung: 'lower_is_better', min: 10, max: 600 },
+  },
+  multiple_jump_test: {
+    rsi: { einheit: 'm/s', richtung: 'higher_is_better', min: 0.1, max: 5 },
+  },
+  weighted_pull_up_1rm: {
+    total_load_kg: { einheit: 'kg', richtung: 'higher_is_better', min: 30, max: 350 },
+    total_load_bw: { einheit: 'kg/kg', richtung: 'higher_is_better', min: 0.5, max: 4 },
+  },
+  lactate_step_test: {
+    thresholdSpeed: { einheit: 'km/h', richtung: 'higher_is_better', min: 4, max: 25 },
+  },
+  fv_profile_ergometer: {
+    pmaxW: { einheit: 'W', richtung: 'higher_is_better', min: 100, max: 3000 },
+  },
+  t_test_agility: {
+    durationSeconds: { einheit: 's', richtung: 'lower_is_better', min: 6, max: 25 },
+  },
+  plank_hold: {
+    durationSeconds: { einheit: 's', richtung: 'higher_is_better', min: 5, max: 900 },
+  },
+  beep_test_20m: {
+    // Geglättete Perzentile jüngerer Kinder liegen unter Stufe 1.
+    level: { einheit: 'Stufe', richtung: 'higher_is_better', min: 0.5, max: 21 },
+  },
+  wingate_30s: {
+    avgPowerW: { einheit: 'W', richtung: 'higher_is_better', min: 100, max: 1500 },
+  },
+  row_2000m: {
+    durationSeconds: { einheit: 's', richtung: 'lower_is_better', min: 330, max: 900 },
+    avg_power_w: { einheit: 'W', richtung: 'higher_is_better', min: 50, max: 700 },
+  },
+  ...Object.fromEntries(
+    ([
+      ['run_1000m', 130, 900],
+      ['fran', 90, 1800],
+      ['grace', 60, 1800],
+      ['swim_50m', 15, 120],
+      ['swim_100m', 40, 300],
+      ['swim_400m', 200, 1200],
+      ['swim_100m_backstroke', 40, 300],
+      ['swim_100m_breaststroke', 40, 300],
+      ['swim_100m_butterfly', 40, 300],
+    ] as const).map(([slug, min, max]) => [
+      slug,
+      { durationSeconds: { einheit: 's' as const, richtung: 'lower_is_better' as const, min, max } },
+    ]),
+  ),
   standing_broad_jump: {
     distanceM: { einheit: 'm', richtung: 'higher_is_better', min: 0.5, max: 4 },
   },
   ...Object.fromEntries(
     ['back_squat_1rm', 'bench_press_1rm', 'deadlift_1rm'].map((slug) => [
       slug,
-      { relative_strength_bw: { einheit: 'kg/kg' as const, richtung: 'higher_is_better' as const, min: 0.1, max: 6 } },
+      {
+        one_rm_kg: { einheit: 'kg' as const, richtung: 'higher_is_better' as const, min: 20, max: 500 },
+        relative_strength_bw: { einheit: 'kg/kg' as const, richtung: 'higher_is_better' as const, min: 0.1, max: 6 },
+      },
     ]),
   ),
 }
@@ -51,9 +134,11 @@ const ALTER_MAX = 110
  * verlangt; ob sich die Listen überschneiden, prüft `listenUeberschneiden`.
  */
 function vergleichsschluessel(e: ReferenzEintrag): string {
-  const { appMethoden, appProtokolle } = e.verfahren
+  const { appMethoden, appProtokolle, appVorgaben } = e.verfahren
   return [
     e.testSlug, e.metricKey, e.gruppe.id, e.sport, e.disziplin, e.position, e.gewichtsklasse,
+    // Andere Vorgabe oder andere Klasse des Körpergewichts: anderer Vergleich, kein Widerspruch.
+    JSON.stringify(appVorgaben ?? null), JSON.stringify(e.koerpergewichtKg ?? null),
     !!e.niveau, !!appMethoden, !!appProtokolle,
   ].join('|')
 }
@@ -85,7 +170,7 @@ function pruefeAngaben(e: ReferenzEintrag, melde: (text: string) => void): void 
     alter: e.alter.min !== null && !(e.alter.min === 0 && e.alter.max === null),
     geschlecht: e.geschlecht !== 'all',
     niveau: e.niveau !== null,
-    position: [e.position, e.disziplin, e.gewichtsklasse].some((x) => x !== null),
+    position: [e.position, e.disziplin, e.gewichtsklasse].some((x) => x !== null) || e.koerpergewichtKg != null,
   })
   if ([...e.kategorien].sort().join() !== erwartet.join()) {
     melde(`Kategorien ${e.kategorien.join(', ')} passen nicht zu den Merkmalen, erwartet ${erwartet.join(', ')}`)
@@ -105,6 +190,18 @@ function pruefeAngaben(e: ReferenzEintrag, melde: (text: string) => void): void 
   if ((status === 'zweitgelesen' || status === 'drittgelesen') && !(e.quelle.zeile && e.quelle.spalte)) {
     melde(`Prüfstatus ${status} ohne Zeile und Spalte der Tabelle`)
   }
+
+  const eigen = e.herkunft?.fundweise === 'eigene_auswertung'
+  if (e.nutzung.art === 'gemeinfrei' && !eigen && !e.quelle.url) melde('gemeinfreie Veröffentlichung ohne Adresse')
+  // Eine Tabelle aus dem eigenen Ordner hat niemand veröffentlicht: Sie ist von KYDON gerechnet.
+  if (!eigen && /^docs\//.test(e.quelle.tabelle ?? '')) melde('Tabelle von KYDON, aber nicht als eigene Auswertung gekennzeichnet')
+  if (eigen && e.nutzung.art === 'cc_by' && !e.quelle.doi) melde('eigene Auswertung unter CC BY ohne DOI des Datensatzes')
+  if (eigen && !/KYDON[^.]*(gerechnet|ausgewertet)|(gerechnet|ausgewertet)[^.]*KYDON/.test(e.verfahren.protokollhinweis ?? '')) melde('eigene Auswertung, aber der Hinweis nennt sie nicht')
+  if (eigen && e.n === null) melde('eigene Auswertung ohne Personenzahl')
+  // Die Auswahl rechnet mit dem Alter am Messtag; nach Jahrgang gruppierte Werte passten bis zu ein Jahr daneben.
+  if (e.herkunft?.altersregel === 'jahrgang') melde('Altersregel Jahrgang kann die Auswahl noch nicht')
+  const kg = e.koerpergewichtKg
+  if (kg && kg.bis !== null && kg.bis <= kg.ueber) melde(`Körpergewicht von ${kg.ueber} bis ${kg.bis} kg ist verdreht`)
 
   if (e.nUntergruppe !== null && e.n !== null && e.nUntergruppe > e.n) {
     melde(`Untergruppe (${e.nUntergruppe}) grösser als die Stichprobe (${e.n})`)
@@ -313,4 +410,24 @@ export function pruefeZurueckgezogen(roh: readonly unknown[], basis: Pick<Refere
     }
   })
   return fehler
+}
+
+/**
+ * Jeder aktive Vergleichswert muss aus der Referenzbasis stammen und seine
+ * Quelle mit DOI nennen. Von Hand eingetragene Werte wie die frühere
+ * Griffkraft beim Fechten fallen damit beim Bau auf.
+ */
+export function pruefeHerkunft(
+  aktiv: readonly { id?: string; testSlug: string; metricKey: string; source: { study: string } }[],
+  basis: Pick<Referenzbasis, 'eintraege'>,
+): string[] {
+  const bekannt = new Map(basis.eintraege.map((e) => [e.id, e]))
+  return aktiv.flatMap((r) => {
+    const name = r.id ?? `${r.testSlug}/${r.metricKey}`
+    const e = r.id ? bekannt.get(r.id) : undefined
+    if (!e) return [`${name}: aktiver Vergleichswert ohne Eintrag in der Referenzbasis`]
+    if (e.testSlug !== r.testSlug || e.metricKey !== r.metricKey) return [`${name}: gehört in der Basis zu einer anderen Kennzahl`]
+    if (e.herkunft?.fundweise === 'eigene_auswertung' || e.nutzung.art === 'gemeinfrei') return /https:\/\//.test(r.source.study) ? [] : [`${name}: Quellenangabe ohne Adresse`]
+    return /https:\/\/doi\.org\/10\./.test(r.source.study) ? [] : [`${name}: Quellenangabe ohne DOI`]
+  })
 }

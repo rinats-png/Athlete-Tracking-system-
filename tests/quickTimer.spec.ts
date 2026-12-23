@@ -35,7 +35,8 @@ test.describe('Timer: Bildschirm', () => {
     await openDemo(page)
     await page.getByRole('button', { name: 'Schnellaktionen öffnen' }).click()
     await page.getByTestId('orb-timer').filter({ visible: true }).click()
-    await expect(page.getByTestId('quick-timer')).toBeVisible()
+    // Das Feld selbst: «quick-timer» trägt auch die Kachel unter «Sofort los».
+    await expect(page.getByRole('dialog', { name: 'Timer' })).toBeVisible()
     await page.getByTestId('quick-timer-90').click()
     await expect(page.getByTestId('quick-timer-time')).toContainText(/1:[23]\d/)
     await page.getByTestId('quick-timer-plus').click()

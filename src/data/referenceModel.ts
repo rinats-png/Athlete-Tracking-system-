@@ -38,7 +38,8 @@ export type ReferenceQuality = 'A' | 'B' | 'C' | 'D'
  *   cc_by             zweitgelesener Eintrag der Referenzbasis unter CC BY;
  *                     die Namensnennung steht in `source.study`.
  *   open_access       Artikel unter offener Lizenz (PMC-OA, PLoS: CC BY).
- *   public_domain     amtlicher Standard einer Behörde, gemeinfrei.
+ *   public_domain     amtlicher Standard einer Behörde oder eigene Auswertung
+ *                     eines gemeinfreien Datenbestands.
  *   published_values  einzelne Kennwerte (Mittel, SD) aus einer Arbeit, mit
  *                     Quelle zitiert — Tatsachen, keine übernommene Tabelle.
  *   published_table   eine ganze Normtabelle aus einer nicht offenen
@@ -69,6 +70,8 @@ export interface ReferenceRequirements {
   event?: string
   position?: string
   weightClass?: string
+  /** Körpergewicht an der Messung: über `above` bis einschliesslich `upTo` (null = offen). Kein Abgleich über den Namen einer Klasse. */
+  bodyWeightKg?: { above: number; upTo: number | null }
   /** Messmethoden, unter denen die Werte gelten (Handzeit, Lichtschranke …). */
   methods?: MeasurementMethod[]
   /**
@@ -122,6 +125,8 @@ export interface ReferenceEntry {
    * schon in den Stützstellen; sie wird nicht noch einmal gedreht.
    */
   values?: number[]
+  /** 95-%-Intervall des Medians. Darin unterscheidet sich ein Wert nicht von der Mitte der Gruppe. */
+  medianCi?: [number, number]
   /**
    * Welche Perzentile die Werte in `values` bezeichnen. Ohne diese Angabe
    * gilt die Standardreihe 10/25/50/75/90/99.
@@ -168,11 +173,22 @@ export interface ReferenceEntry {
    */
   orientationOnly?: boolean
   /**
-   * Stützstelle: die Quelle gibt den Wert für genau dieses Alter an. Die
-   * Altersgrenzen des Eintrags sind dann die Zuordnung ±2,5 Jahre in
-   * vollendeten Jahren, kein Altersband der Quelle.
+   * Stützstelle: die Quelle gibt den Wert für genau dieses Alter an. Er gilt
+   * nur in diesem Lebensjahr; dazwischen wird nicht geschätzt.
    */
   ageAnchor?: number
+  /**
+   * Vergleich nur innerhalb des Wettkampffelds: ab 120 Personen nennt er, in
+   * welchem Viertel der Angetretenen der Wert liegt. Eine Stufe (Schwach bis
+   * Elite) folgt daraus nicht, denn das Feld ist keine Bevölkerung.
+   */
+  fieldRanking?: boolean
+  /**
+   * Belegte Untergrenze der Personenzahl, wo `source.n` fehlt oder etwas
+   * anderes zählt als Personen. Sie entscheidet, was gezeigt werden darf
+   * (`domain/groupSize.ts`); die Begründung steht in `referencesBase.ts`.
+   */
+  persons?: number
   /** `anchor`: der Bezugswert selbst. */
   anchor?: number
   /** `median`: der publizierte Median der Gruppe. */
@@ -193,7 +209,8 @@ export interface ReferenceEntry {
  * Für die beschriebene Gruppe gibt es eine Quelle, sie darf aber nicht
  * vergleichen: das Protokoll weicht von dem der App ab (`protocol`), die
  * Nutzung ist nicht geklärt (`license`, etwa CC BY-NC) oder der frühere Wert
- * ist nach der Quellenprüfung zurückgezogen (`review`). Bei `age` vergleicht
+ * ist nach der Quellenprüfung zurückgezogen (`review`). Bei `sample` ist die
+ * Gruppe zu klein oder ihre Personenzahl nicht belegt (`domain/groupSize.ts`). Bei `age` vergleicht
  * die Norm selbst weiterhin, nur für dieses Alter ist ihre Grenze ungeklärt.
  * Gesperrte Werte stehen nirgends im Produkt; die Auswahl nennt statt «keine Referenz» den Grund,
  * und der Wert bleibt mit der Person selbst vergleichbar.
@@ -205,7 +222,7 @@ export interface WithheldReference {
   ageMin: number
   ageMax: number
   disciplineIds?: string[]
-  reason: 'protocol' | 'license' | 'review' | 'age'
+  reason: 'protocol' | 'license' | 'review' | 'data_doubt' | 'age' | 'sample'
   /** Kennung der Fundstelle oder des gesperrten Eintrags in der Referenzbasis. */
   basisId: string
 }
@@ -245,7 +262,7 @@ export interface WithdrawnReference {
   sex: WithheldReference['sex']
   ageMin: number
   ageMax: number
-  reason: Exclude<WithheldReference['reason'], 'age'>
+  reason: Exclude<WithheldReference['reason'], 'data_doubt' | 'age' | 'sample'>
   /** Die tatsächliche Fundstelle; null, wenn sich keine finden liess. */
   source: { study: string; doi: string | null; url: string | null } | null
   /** Befund der Prüfung. Nur für die Pflege, erscheint nicht in der Oberfläche. */
@@ -272,8 +289,13 @@ export interface WithdrawnReference {
  *   2026-12-22T18:00  Standweitsprung 4–16 Jahre (MoMo) und Handball-Nachwuchs (Krichen)
  *   2026-12-22T19:00  SJFT: Junioren bis einschliesslich 21, Senioren ab 22, wie die Quelle
  *   2026-12-22T20:00  Griffkraft an die Körperhaltung gebunden, Fechten zurückgezogen
+ *   2026-12-22T23:30  Gruppe C und Welle 2: weitere Tests; Griffkraft nur im genannten Alter und nur
+ *                     sitzend, ohne Stufe (Dodds, Tomkinson); was eine Gruppe zeigen darf, folgt ihrer
+ *                     Personenzahl; Kraftdreikampf aus OpenPowerlifting statt van den Hoek et al.
+ *                     (docs/forschung/EINBAU.md, docs/forschung/GRUPPENGROESSEN.md).
+ *                     T21:00 bis T23:00 waren Zwischenstände auf Arbeitszweigen und wurden nie ausgeliefert.
  */
-export const REFERENCE_VERSION = '2026-12-22T20:00'
+export const REFERENCE_VERSION = '2026-12-22T23:30'
 
 /** Die Standardreihe, wenn ein Eintrag keine eigene nennt. */
 export const P_ANCHORS = [10, 25, 50, 75, 90, 99] as const

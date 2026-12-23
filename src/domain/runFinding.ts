@@ -87,14 +87,17 @@ export function findFinding(m: RunMetrics): Finding {
       basis: 'hint',
     }
   }
+  // Auffangfall: zählt Wochen mit mindestens drei Läufen. Das ist NICHT das Wochenziel
+  // (Kilometer, derivedWeeklyGoal), keine Trainingsempfehlung und keine Entwarnung.
   return {
     kind: 'steady',
     numbers: [
-      { key: 'weeksHit', value: m.consistency.hitsLastSix },
+      // Ohne abgeschlossene Woche gibt es nichts zu zählen: kein «0 von 0».
+      ...(m.consistency.weeksLastSix > 0 ? [{ key: 'weeksHit', value: m.consistency.hitsLastSix }] : []),
       { key: 'activeDays', value: m.consistency.activeDays },
       { key: 'runs', value: m.totals.runs },
     ],
-    params: { hits: m.consistency.hitsLastSix },
+    params: { hits: m.consistency.hitsLastSix, weeks: m.consistency.weeksLastSix },
     basis: 'hint',
   }
 }
@@ -121,19 +124,20 @@ export function findInsights(m: RunMetrics): Insight[] {
     out.push({ key: 'progress', value: { type: 'number', n: v, digits: 1 }, unit: 'vdot', params: { vdot: v, days: age }, basis: age <= 90 ? 'evidenced' : 'hint' })
   }
   if (m.acuteChronic != null) {
-    out.push({ key: 'risk', value: { type: 'number', n: Math.round(m.acuteChronic * 100) / 100, digits: 2 }, params: { ac: Math.round(m.acuteChronic * 100) / 100, mono: m.monotony != null ? Math.round(m.monotony * 10) / 10 : 0 }, basis: 'hint' })
+    out.push({ key: 'risk', value: { type: 'number', n: Math.round(m.acuteChronic * 100) / 100, digits: 2 }, params: { ac: Math.round(m.acuteChronic * 100) / 100, ...(m.monotony != null ? { mono: Math.round(m.monotony * 10) / 10 } : {}) }, basis: 'hint' })
   }
   if (m.predictions) {
     const p = m.predictions.list.find((x) => x.key === 'half')!
     out.push({ key: 'race', value: { type: 'seconds', s: p.low }, params: { low: p.low, high: p.high }, basis: m.predictions.baseRaceId ? 'evidenced' : 'hint' })
   }
-  out.push({ key: 'consistency', value: { type: 'text', text: `${m.consistency.hitsLastSix}/6` }, params: { hits: m.consistency.hitsLastSix }, basis: 'evidenced' })
+  if (m.consistency.weeksLastSix > 0) out.push({ key: 'consistency', value: { type: 'text', text: `${m.consistency.hitsLastSix}/${m.consistency.weeksLastSix}` }, params: { hits: m.consistency.hitsLastSix, weeks: m.consistency.weeksLastSix }, basis: 'evidenced' })
   if (m.habit.before9Share != null) {
     out.push({ key: 'habit', value: { type: 'number', n: Math.round(m.habit.before9Share * 100), digits: 0 }, unit: 'percent', params: { share: Math.round(m.habit.before9Share * 100), weekday: m.habit.mostCommon?.weekday ?? 0, hour: m.habit.mostCommon?.hour ?? 0 }, basis: m.totals.runs >= 20 ? 'evidenced' : 'hint' })
   }
   if (m.shoes.length > 0) {
     const s = m.shoes[0]
-    out.push({ key: 'gear', value: { type: 'number', n: Math.round(s.km), digits: 0 }, unit: 'km', params: { name: s.name, km: Math.round(s.km) }, basis: 'evidenced' })
+    // KYDON-Regel: eine Marke bei 600 km (unteres Ende der früheren Angabe), keine belegte Verschleissgrenze.
+    out.push({ key: 'gear', value: { type: 'number', n: Math.round(s.km), digits: 0 }, unit: 'km', params: { name: s.name, km: Math.round(s.km) }, basis: 'hint' })
   }
   return out
 }

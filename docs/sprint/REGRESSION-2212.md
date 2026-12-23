@@ -154,3 +154,84 @@ Demobestand angepasst wird oder die Demo diese Fläche ohne Rangfolge zeigt. Der
 
 Der Speicherfall in `r12Performance` misst 200 Hantelweg-Einträge (unter einem Zehntel der Quote). Zulässig sind nach dem
 Zusammenführen 600; das wäre rechnerisch rund das Dreifache und ist nicht eigens geprüft.
+
+## Ladezeit vor und nach der Aufteilung des Startpakets
+
+Gemessen direkt um die Zusammenführung `c14adfb7` (vorher `94cd7fa1`), gegengeprüft mit `e1700171` und `754a089a`
+(gleiche Werte). Chromium, Telefonformat, CPU 4-fach gedrosselt, Netz 150 ms Verzögerung und 1,6 Mbit/s, Service Worker
+gesperrt, Browser-Cache vor jeder Runde geleert (also erster Besuch), Demobestand, Median aus 5 Runden.
+Zeit bis die Überschrift des Bildschirms steht.
+
+| Weg | vorher | nachher | Unterschied |
+|---|---|---|---|
+| Kaltstart `/` | 3063 ms | 4896 ms | **+1833 ms** |
+| Wechsel `/diagnostik` | 48 ms | 376 ms | **+328 ms** |
+| Wechsel `/plan` | 719 ms | 842 ms | +123 ms |
+| Wechsel `/profil` | 1137 ms | 1205 ms | +68 ms (auf `754a089a`: 1141 ms) |
+| Wechsel `/tests/grip_strength/details` | 776 ms | 839 ms | +63 ms |
+| Wechsel `/suche`, `/verlauf`, `/team` | 545 / 747 / 101 ms | 577 / 770 / 106 ms | +5 bis +32 ms |
+
+Das Startpaket ist nur von 445 auf 405 KB (gzip) geschrumpft. Die Startseite wird seither selbst nachgeladen; die
+Verzögerung beim Start kommt vermutlich daher, dass dieses Teilpaket und der Zusatzteil des Wörterbuchs erst nach dem
+Startpaket angefordert werden. Diese Ursache ist nicht einzeln nachgemessen. Nicht gemessen: Folgebesuche mit aktivem
+Service Worker, dort liegen die Teilpakete im Cache und der Netzanteil entfällt. Nichts umgebaut.
+
+## Lauf 4, Desktop (Stand 990fa669)
+
+Vollständiger Durchlauf `desktop`, 2 Worker, 1,8 h: **4996 bestanden, 9 rot, 63 ausgelassen**.
+
+| Fall | Einordnung | Stand |
+|---|---|---|
+| `abnahme-a11y` «axe vor dem Tor» (dark) | Produktfehler: Fliesstext im Einstieg liegt ab breiten Fenstern über dem Bergfoto, gemessen 4,27:1 statt 4,5:1 | behoben (`text-ink` statt `text-ink-secondary` in `OnboardingFlow.tsx`) |
+| `abnahme-a11y:977` und `:987` (A14-6, A14-7) | Prüffallfehler: die erwarteten Fehlschläge treten nur auf schmalen Bildschirmen auf | behoben (Erwartung an Breite unter 700 px gebunden) |
+| `abnahme-schutzregeln:148` (A17-1) | überholter Vermerk, der Mangel ist im Produkt behoben (auch auf `phone`) | Vermerk entfernt, Erwartung unverändert |
+| `mobile-tablet:47` | Prüffallfehler: misst, bevor der nachgeladene Startbildschirm steht | behoben (wartet auf das Raster) |
+| `abnahme-personenwechsel:153` | Prüffallfehler, in f0f6dc7a bereits behoben | grün mit dem neuen Prüffall |
+| `sync-konflikte:427` | Last: einzeln grün | keine Änderung |
+| `r12BandWorker:96` | Umgebung: Platzhalteradresse gegen die Auslieferungs-CSP | unverändert |
+| `umbau-maengel:240` (M7) | bekannt (Referenzen) | offen |
+
+Gegenprüfung nach den Korrekturen (Stand cloud/integration 6f391d64, neuer Prüfbau): die fünf betroffenen
+Prüfdateien bzw. Fälle auf `desktop` und `tablet` je 42 bestanden, auf `phone` 41 bestanden und 1 ausgelassen,
+0 rot. Kein Gesamtlauf auf diesem Stand; `tablet` und `phone-landscape` sind als Gesamtlauf nicht gelaufen.
+
+## Nachmessung der Ladezeit (Stand 27db9475)
+
+Gleiche Methode wie oben, alle drei Stände neu auf derselben Maschine, Median aus 5 Runden, Millisekunden.
+Trainer: Bestand `trainerDemo()`. Folgebesuch: Service Worker zugelassen, neue Seite im selben Kontext.
+
+| | vor Aufteilung (94cd7fa1) | vor Korrektur (6f391d64) | neu (27db9475) |
+|---|---|---|---|
+| Athlet kalt, Start | 3094 | 4969 | 3058 |
+| Athlet, /plan | 735 | 853 | 336 |
+| Athlet, /diagnostik | 53 | 390 | 42 |
+| Trainer kalt, Start | 3060 | 4701 | 4704 |
+| Trainer, /plan | 744 | 1092 | 338 |
+| Trainer, /diagnostik | 54 | 426 | 58 |
+| Athlet, Folgebesuch | 643 | 879 | 810 |
+| Trainer, Folgebesuch | 544 | 840 | 871 |
+
+Befunde: Der Kaltstart der Athleten ist behoben. Der Kaltstart der Trainer ist es nicht; `COACH_TODAY`
+wird in `src/App.tsx` weiter nachgeladen (naheliegende Ursache, nicht einzeln belegt). Folgebesuche sind
+noch langsamer als vor der Aufteilung.
+
+## Gesamtlauf «phone» auf e630a69b
+
+5205 Fälle. Der Lauf erreichte die Zeitgrenze (7150 s); die 14 offenen Fälle
+wurden in einem zweiten Lauf über die drei betroffenen Dateien nachgeholt
+(16 bestanden, 0 rot).
+
+| | Anzahl |
+|---|---|
+| bestanden (einschliesslich erwarteter Fehlschläge) | 5182 |
+| rot | 4 |
+| ausgelassen | 19 |
+
+| Prüffall | Einordnung |
+|---|---|
+| `quickTimer.spec.ts:34` | Prüffallfehler: «quick-timer» trägt Feld und Kachel; grün, solange das Feld später kam. Prüft jetzt den Dialog |
+| `abnahme-a11y.spec.ts:964` (Rollposition, Mangel A14-5) | Mangel besteht weiter; nur beim ersten Besuch setzt die Ladeanzeige die Position zurück (nachgemessen: 0, dann 1226 und 1226 px). Prüffall besucht die Seite jetzt zweimal |
+| `r12BandWorker.spec.ts:96` | Umgebung: CSP mit Platzhalteradresse, wie zuvor |
+| `sync-konflikte.spec.ts:427` | Last: einzeln 3 von 3 grün |
+
+Neuere Stände von `cloud/integration` sind mit diesem Lauf nicht abgedeckt.

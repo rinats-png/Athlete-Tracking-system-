@@ -1,6 +1,6 @@
 import { FUEL_NOTES, type ContextKey, type FuelNote } from '@/data/fuelContext'
 import type { FuelRule } from '@/data/fuelRules'
-import { intraSessionBand, type IntraBand, type SessionFueling } from '@/domain/fueling'
+import { intraBasis, intraSessionBand, type IntraBand, type IntraBasis, type SessionFueling } from '@/domain/fueling'
 import { PROTEIN_BAND } from '@/domain/fueling'
 
 /**
@@ -34,6 +34,8 @@ export interface FuelPlanInput {
   gutTroubleGPerH: number | null
   /** Gemessener Körpermasseverlust der Einheit in kg. Null = nicht gemessen. */
   lossKg: number | null
+  /** Unter 18 oder Alter unbekannt: keine Proteinmenge. */
+  minor?: boolean
 }
 
 export interface FuelPlan {
@@ -50,9 +52,11 @@ export interface FuelPlan {
   }
   during: {
     band: IntraBand
+    /** Quelle und Prüfstatus der Spanne; null ohne Zahlen. */
+    basis: IntraBasis | null
     /** Obergrenze wegen früherer Beschwerden abgesenkt; der Wert ist die Grenze. */
     gutCapGPerH: number | null
-    /** Mehrere Kohlenhydratarten und Gewöhnung nötig (ab 60 g/h). */
+    /** Mehrere Kohlenhydratarten und Gewöhnung nötig (Spanne reicht über 60 g/h). */
     needsMixAndPractice: boolean
     /** Wettkampf im Kampfformat: während des Kampfes nichts, zwischen den Kämpfen der Turniertag-Planer. */
     betweenBouts: boolean
@@ -85,7 +89,7 @@ export function planFuel(i: FuelPlanInput): FuelPlan {
   let band: IntraBand = intraSessionBand(i.durationMin)
   if (race && band.kind === 'range') {
     if (i.rule.intra === 'g30_60') band = { kind: 'range', lo: band.lo, hi: Math.min(band.hi, 60) }
-    if (i.rule.intra === 'g60_90' && i.durationMin >= 120) band = { kind: 'range', lo: 60, hi: 90 }
+    // Auch im Rennen gilt die Dauerstaffel: bei 2–3 h rund 60 g/h, mehr erst bei sehr langer Belastung (Jeukendrup 2014).
   }
   const betweenBouts = race && i.rule.intra === 'between_bouts'
   if (betweenBouts) band = { kind: 'none' }
@@ -107,10 +111,10 @@ export function planFuel(i: FuelPlanInput): FuelPlan {
       load: loadOk ? { carbsPerKg: loadPerKg, carbsG: g(loadPerKg, kg), hours: [36, 48] } : null,
       loadNotNeeded: race && i.rule.carbLoad === 'not_essential' && i.durationMin <= 90,
     },
-    during: { band, gutCapGPerH, needsMixAndPractice: band.kind === 'range' && band.hi >= 60, betweenBouts },
+    during: { band, basis: intraBasis(i.durationMin, band), gutCapGPerH, needsMixAndPractice: band.kind === 'range' && band.hi > 60, betweenBouts },
     after: {
       rapid: rapidOn ? { carbsPerKgH: rapidPerKgH, hours: 4, carbsG: g(rapidPerKgH, kg) } : null,
-      proteinPerMealG: kg ? Math.round(0.3 * kg) : null,
+      proteinPerMealG: kg && !i.minor ? Math.round(0.3 * kg) : null,
       rehydrateMl: i.lossKg != null && i.lossKg > 0 ? [Math.round(i.lossKg * 1250), Math.round(i.lossKg * 1500)] : null,
     },
     sourceIds: ['thomas2016', 'jeukendrup2014', 'sawka2007', 'hewbutler2015'],

@@ -205,7 +205,9 @@
     "equipmentNoneDoable": "Intet her kan måles med dette udstyr. Én ting mere, og kataloget fyldes igen.",
     "attachToOpen": "Tæl med i den åbne session \"{{title}}\". Uden markering forbliver resultatet en enkelt test, og sessionen forbliver åben.",
     "phaseSet": "Serie {{n}} af {{of}}",
-    "phaseRest": "Pause"
+    "phaseRest": "Pause",
+    "splitTime": "Målestrækning ud fra mellemtiderne: {{time}} s",
+    "splitHint": "Indtast enten tiden for målestrækningen eller begge mellemtider fra en 40 m sprint."
   },
   "history": {
     "title": "Historik",
@@ -403,10 +405,32 @@
     "punchType": "Slagtype",
     "bodySide": "Kropsside",
     "pullGrip": "Greb",
+    "raceTime": "Type tid",
+    "brakeLoad": "Bremsebelastning",
+    "stopRule": "Stopregel",
+    "pushUpForm": "Armbøjningens form",
+    "workoutLoad": "Belastning i workouten",
+    "liftEvent": "Hvor løftet",
+    "liftGear": "Udstyr",
+    "dopingTested": "Dopingkontrol",
+    "broncoForm": "Gennemførelse",
+    "rugbyPosition": "Position (rugby union)",
+    "lineRule": "Vending ved linjen",
+    "rowForm": "Udførelse",
+    "pressExercise": "Presøvelse",
+    "carryForm": "Vægt og strækning",
+    "jumpForm": "Beregning",
+    "fvForm": "Forløb",
+    "lactateForm": "Trin og tærskel",
+    "dragFactor": "Drag factor (vises på maskinen)",
+    "split20S": "Tid ved 20 m",
+    "split40S": "Tid ved 40 m",
+    "flyingRunUp": "Tilløb",
     "turnLeftS": "Tid, vending på venstre ben",
     "turnRightS": "Tid, vending på højre ben"
   },
   "metrics": {
+    "reps": "Gentagelser",
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Relativ styrke",
@@ -428,6 +452,7 @@
     "totalThrows": "Kast i alt",
     "grip_relative": "Gribestyrke pr. kropsvægt",
     "grip_asymmetry_percent": "Gribeasymmetri",
+    "grip_mean_kg": "Gribestyrke, gennemsnit af begge hænder",
     "load_relative": "Belastning pr. kropsvægt",
     "ftp_watt": "FTP",
     "ftp_watt_per_kg": "FTP pr. kg",
@@ -495,6 +520,9 @@
     "lactate_threshold_4mmol": "Laktattærskel 4 mmol/l",
     "readiness_band": "Parathed i forhold til dit eget spænd",
     "e1rm_block_compare": "e1RM-blokammenligning",
+    "race_station_change": "Mindste ændring pr. station",
+    "press10RmKg": "Pres 10RM",
+    "rsi": "Reaktivstyrkeindeks (RSI)",
     "reps": "Gentagelser",
     "durationSeconds": "Tid",
     "peakForceN": "Spidskraft",
@@ -530,6 +558,12 @@
     "notANumber": "Intet entydigt tal – f.eks. {{example}}",
     "date": "Angiv en gyldig dato",
     "choice": "Vælg en af mulighederne",
+    "splitBoth": "Indtast begge mellemtider",
+    "splitOrder": "Tiden ved 40 m skal være større end tiden ved 20 m",
+    "splitConflict": "Tiden passer ikke til mellemtiderne. Indtast kun den ene del",
+    "splitRunUp": "Med mellemtider er tilløbet 20 m fra stående. Ret angivelsen af tilløbet",
+    "carryMismatch": "Vægten eller distancen passer ikke til 2 × 18 kg og 4 × 22,86 m (91 m). Sådan er der ingen sammenligning.",
+    "rsiMismatch": "Indekset passer ikke til springhøjde og kontakttid. Det er højde i meter divideret med kontakttid i sekunder. Sådan er der ingen sammenligning.",
     "flightPerJump": "Mere end 1 s svævetid pr. spring er ikke muligt. Tjek antal spring og svævetid."
   },
   "attempts": {
@@ -559,6 +593,7 @@
     "hintSides": "Hver række er ét forsøg pr. side (forsøg 1, 2, 3). For hver side tæller det bedste eller gennemsnittet, og alle forsøg gemmes. Er kun den ene side ugyldig, så lad dens felt stå tomt."
   },
   "quality": {
+    "csImplausible": "Disse løb giver ingen plausibel værdi: mindst ét var sandsynligvis ikke maksimalt (KYDON-regel, ikke videnskabeligt efterprøvet).",
     "status": {
       "valid": "Pålidelig",
       "questionable": "Med forbehold",
@@ -569,8 +604,9 @@
     "noScore": "Ingen brugbar værdi",
     "noBodyWeight": "Ingen kropsvægt registreret — relativ styrke kan ikke beregnes",
     "noBenchmarkContext": "Køn eller alder mangler — ingen percentilsammenligning mulig",
-    "submaximal": "RPE under 8: ikke ført til maksimum",
-    "estimatedFromManyReps": "1RM estimeret fra mange gentagelser — større spredning"
+    "submaximal": "KYDON-regel, ikke videnskabeligt efterprøvet: Ved RPE under 8 blev testen måske ikke ført til maksimum.",
+    "estimatedFromManyReps": "1RM estimeret fra mange gentagelser — større spredning",
+    "runOutside": "Et løb under 2 eller over 15 minutter tæller ikke; uden tre gyldige løb er der ingen estimationsfejl."
   },
   "charts": {
     "unavailable": "Grafen kunne ikke indlæses. Værdierne findes fuldt ud i tabelvisningen.",
@@ -709,9 +745,13 @@
       "anchor_only": "Kilden angiver kun et enkelt ankerpunkt, ingen fordeling — det viser en afstand, ikke et niveau.",
       "median_only": "Kilden angiver kun gruppens median, ingen spredning — det viser en afstand, ikke et niveau.",
       "orientation_only": "Kildens protokol eller gruppe passer ikke helt til din måling. Sammenligningen vises derfor kun til orientering, med en bemærkning om forskellen — den giver ikke et niveau.",
+      "small_sample": "Sammenligningsgruppen har kun 30 til 49 personer. Derfor vises kun gruppens midterste værdi som grov orientering; et niveau eller en rang ville ikke være pålidelig med så få personer.",
+      "field_only": "Der sammenlignes kun med personer, som har deltaget i konkurrencer, ikke med alle, der træner. Derfor står her sammenligningen med konkurrencefeltet, men intet niveau.",
+      "sample_unproven": "Der findes sammenligningsværdier for denne måling, men gruppen er for lille, eller kilden dokumenterer ikke, hvor mange forskellige personer den omfatter. Derfor sammenligner KYDON her kun med dine egne værdier.",
       "comparison_locked": "Der findes en publiceret norm for denne test, men dens protokol afviger fra appens — en sammenligning ville ikke være gyldig. Værdien forbliver sammenlignelig med dig selv.",
       "license_pending": "Der findes en publiceret norm for denne gruppe, men brugen er ikke afklaret — den vises ikke. Værdien forbliver sammenlignelig med dig selv.",
       "reference_withdrawn": "Den tidligere sammenligningsværdi for denne test er trukket tilbage: gennemgangen af kilden bekræftede den ikke for denne gruppe. Værdien forbliver sammenlignelig med dig selv.",
+      "data_doubt": "Der findes sammenligningsværdier for denne test, men der er tvivl om kildens oprindelige data, som ikke kunne afklares. Derfor sammenligner KYDON her kun med dine egne værdier.",
       "old_protocol": "Målt efter en tidligere instruktion — ingen vurdering mod referenceværdier.",
       "no_level": "Sammenligningsværdierne gælder for et bestemt præstationsniveau. Din profil angiver ikke noget for denne sportsgren.",
       "no_position": "Sammenligningsværdierne gælder for en bestemt position eller disciplin. Din profil angiver ikke nogen for denne sportsgren.",
@@ -1229,7 +1269,7 @@
       "trendMeta": "7-dages gennemsnit mod de 7 før",
       "trendNeeds": "kræver 3 vejninger i hver af to uger",
       "ratio": "Belastningsforhold {{ratio}} (7 mod 28 dage)",
-      "ratioNeeds": "forhold fra 14 registrerede dage af 28",
+      "ratioNeeds": "forhold efter fire fuldt registrerede uger; en hviledag er en registrering uden træningspas",
       "completeness": "{{pct}} % af de sidste 14 dage registreret",
       "noJudgement": "Intet her er en anbefaling."
     },
@@ -1418,7 +1458,7 @@
     },
     "thresholds": {
       "title": "Tærskler",
-      "why": "Startværdierne stammer fra coachingsystemet v4. De er parametre, ikke sandheder — indstil dem, så de giver mening for denne person.",
+      "why": "KYDON-regel, ikke videnskabeligt efterprøvet: Alle startværdier er valgt, ikke dokumenteret; indstil dem, så de passer til denne person. Intet signal betyder ikke, at alt er i orden.",
       "sleepDropPct": "Søvn under basis fra",
       "energyDropPct": "Energi under basis fra",
       "stressRisePct": "Stress over basis fra",
@@ -1547,15 +1587,17 @@
     "noCategory": "Ingen sport i profilen",
     "noCategoryBody": "Et sportmodul har brug for en sport. Skriv den i profilen, så står dine tal her.",
     "criticalSpeed": "Kritisk hastighed",
-    "criticalSpeedSub": "Ud fra to maksimale løb af forskellig varighed.",
+    "criticalSpeedSub": "Fra maksimale løb af forskellig varighed (2 til 15 minutter).",
     "criticalSpeedPace": "{{pace}} pr. km",
     "reserve": "Distancereserve {{meters}} m",
-    "fromTwoRuns": "Ud fra {{first}} og {{second}}.",
+    "fromTwoRuns": "Fra {{first}} og {{second}}. Tilnærmelse: to løb viser ikke, hvor godt linjen passer.",
+    "fromRuns": "Fra {{n}} løb.",
+    "runsOutside": "Ikke medregnet, fordi de er kortere end 2 eller længere end 15 minutter: {{n}}.",
     "toHistory": "Om en ændring overstiger måleusikkerheden, ses i den enkelte tests forløb.",
     "domains": "Moderat op til {{moderate}} pr. km, hård op til {{heavy}} pr. km, hurtigere er meget hård.",
     "combined": "Fra to tests",
     "combinedSub": "Nøgletal, der forbinder to målinger.",
-    "speedReserve": "Sprint {{mss}} km/t (flyvende 20 m), aerob {{mas}} km/t (5-minutters løb).",
+    "speedReserve": "Sprint Ø {{mss}} km/t (flyvende 20 m), aerob {{mas}} km/t (5-minutters løb).",
     "eur": "CMJ/SJ",
     "eurFrom": "CMJ {{cmj}} cm, squat jump {{sj}} cm, den {{date}}.",
     "combinedNote": "Kun tallene og deres formel. Offentliggjorte grænser findes kun for enkelte grupper — derfor klassificerer appen ikke noget her."
@@ -1850,11 +1892,13 @@
     "suggestion": "Forslag: {{variant}}. Der findes dokumenterede referenceværdier for det.",
     "posture": {
       "1": "Siddende",
-      "2": "Stående"
+      "2": "Stående",
+      "3": "Stående, strakt arm"
     },
     "holdSeconds": {
       "2": "2 s",
-      "3": "3 s"
+      "3": "3 s",
+      "4": "4 s"
     },
     "takeOff": {
       "1": "Fra stående",
@@ -1874,6 +1918,289 @@
       "1": "Overhåndsgreb",
       "2": "Neutralt greb",
       "3": "Underhåndsgreb"
+    },
+    "poolLengthM": {
+      "25": "25 m",
+      "50": "50 m"
+    },
+    "raceTime": {
+      "1": "Officiel konkurrence",
+      "2": "Test eller træning"
+    },
+    "brakeLoad": {
+      "75": "7,5 % af kropsvægten",
+      "90": "9 % af kropsvægten",
+      "100": "10 % af kropsvægten"
+    },
+    "stopRule": {
+      "1": "Første fald i hofterne",
+      "2": "Én korrektion tilladt"
+    },
+    "workoutLoad": {
+      "1": "Som foreskrevet",
+      "2": "Tilpasset"
+    },
+    "liftEvent": {
+      "1": "Konkurrence, tre løft",
+      "2": "Konkurrence, kun dette løft",
+      "3": "Test eller træning"
+    },
+    "liftGear": {
+      "1": "Raw (knæsleeves tilladt)",
+      "2": "Med knæbind eller støttedragt"
+    },
+    "dopingTested": {
+      "1": "Dopingtestet kategori",
+      "2": "Ikke angivet som testet"
+    },
+    "pushUpForm": {
+      "1": "40 s, strakt krop",
+      "2": "40 s, på knæene",
+      "3": "Uden tidsgrænse, strakt krop",
+      "4": "Uden tidsgrænse, på knæene"
+    },
+    "broncoForm": {
+      "1": "Græs, støvler med knopper, fod på linjen ved hver vending",
+      "2": "Andet"
+    },
+    "rugbyPosition": {
+      "1": "Første række (props, hooker)",
+      "2": "Anden række",
+      "3": "Tredje række",
+      "4": "Halvbacks",
+      "5": "Centre",
+      "6": "Wings og fullback"
+    },
+    "lineRule": {
+      "1": "Begge fødder over linjen",
+      "2": "Linjen kun berørt"
+    },
+    "rowForm": {
+      "1": "Stang i hoftehøjde, hæle på gulvet",
+      "2": "Modificeret pull-up: brystet til et bånd 20 cm under stangen"
+    },
+    "pressExercise": {
+      "1": "Bænkpres med vægtstang",
+      "2": "Anden presøvelse"
+    },
+    "carryForm": {
+      "1": "2 × 18 kg, 4 × 22,86 m, tilladt at stille ned",
+      "2": "Anden vægt eller strækning"
+    },
+    "jumpForm": {
+      "1": "Gennemsnit af alle 10 hop",
+      "2": "Gennemsnit af de 5 bedste af 10 hop"
+    },
+    "fvForm": {
+      "1": "Friktionsergometer, 4 × 7 s mod 2, 3, 4 og 5 kg",
+      "2": "Andet"
+    },
+    "lactateForm": {
+      "1": "Løbebånd 0 %, fra 7,2 km/t, +1,8 km/t hvert 3. min, tærskel 4 mmol/l",
+      "2": "Løbebånd 1 %, fra 8,6 km/t, +1,4 km/t hvert 5. min, tærskel efter modificeret Dmax",
+      "3": "Andet"
+    },
+    "flyingRunUp": {
+      "1": "20 m fra stående",
+      "2": "30 m fra stående",
+      "3": "Andet tilløb"
     }
+  },
+  "assessments": {
+    "all": "Alle sessioner"
+  },
+  "block": {
+    "report": {
+      "better": "Forbedring på {{change}}, over målefejlen (påvist fra {{limit}}).",
+      "missing": "Ingen måling registreret ved blokkens slutning.",
+      "noise": "Ændring på {{change}}, inden for målefejlen (påvist fra {{limit}}). En ændring er ikke påvist.",
+      "open": "Målingen ved blokkens slutning mangler stadig.",
+      "unknown": "Målefejlen er endnu ikke kendt, ændringen kan ikke vurderes.",
+      "worse": "Forværring på {{change}}, over målefejlen (påvist fra {{limit}})."
+    }
+  },
+  "cal": {
+    "remind": {
+      "notifyBody": "I dag er der planlagt en træning.",
+      "notifyBodyAt": "Træning kl. {{time}}.",
+      "notifyTitle": "Træning i dag"
+    },
+    "time": {
+      "at": "kl. {{time}}"
+    }
+  },
+  "coach": {
+    "addAthlete": "Tilføj atlet",
+    "athletes": "Atleter",
+    "filter": {
+      "allSports": "Alle sportsgrene",
+      "more": "Vis {{count}} mere",
+      "noSport": "Uden sportsgren",
+      "none": "Ingen passer til søgningen.",
+      "search": "Søg atleter",
+      "shown": "Viser {{shown}} af {{total}}",
+      "sport": "Sportsgren"
+    },
+    "unnamed": "Unavngivet"
+  },
+  "coachDash": {
+    "title": "Trænerområde"
+  },
+  "lib": {
+    "minutes": "{{n}} min",
+    "restS": "Pause {{s}} s",
+    "sessionTag": "Biblioteksplan",
+    "unreviewed": "Endnu ikke fagligt gennemgået – testfase. Doseringerne stammer fra regler, som ingen gennemgang har godkendt endnu. Afstem med en træner ved tvivl."
+  },
+  "look": {
+    "info": "Mere info",
+    "today": {
+      "missed": "misset · indhente?",
+      "percentile": "Percentil {{score}}"
+    }
+  },
+  "own": {
+    "tag": "Egen session"
+  },
+  "plan": {
+    "block": {
+      "interval": "{{reps}} × {{work}} min arbejde, {{rec}} min aktiv pause, {{min}}–{{max}} % af maksimalpuls",
+      "jumps": "Træneren vælger springformer og omfang.",
+      "sprint": "{{sets}} sæt × {{reps}} × {{dist}} m, maksimalt, pause højst {{rec}} s",
+      "strength": "{{sets}} sæt ved {{min}}–{{max}} % 1RM. Træneren vælger øvelsen.",
+      "strengthOpen": "{{min}}–{{max}} % 1RM, maksimal bevægelsesintention. Træneren vælger øvelse, sæt og gentagelser."
+    },
+    "intent": {
+      "ACCELERATION": "Acceleration",
+      "AEROBIC_BASE": "Grundkondition",
+      "AGILITY_COD": "Smidighed og retningsskift",
+      "COMBAT_ROUNDS": "Kampsrunder",
+      "COMPROMISED_RUNNING": "Løb under træthed",
+      "FIGHT_SIMULATION": "Kampsimulering",
+      "GPP": "Generel grundtræning",
+      "GRIP_ENDURANCE": "Grebsudholdenhed",
+      "HYPERTROPHY_SUPPORT": "Muskelopbygning",
+      "HYROX_STATIONS": "Hyrox-stationer",
+      "ISOMETRIC_STRENGTH": "Isometrisk styrke",
+      "LONG_ENDURANCE": "Lang udholdenhed",
+      "MAX_SPEED": "Tophastighed",
+      "MAX_STRENGTH": "Maksimal styrke",
+      "METCON": "Metcon",
+      "MOBILITY": "Bevægelighed",
+      "PLYOMETRIC": "Pliometri",
+      "POWER": "Power",
+      "PRIMING": "Priming",
+      "RACE_REHEARSAL": "Konkurrenceprøve",
+      "RECOVERY_AEROBIC": "Aktiv restitution",
+      "RELATIVE_STRENGTH": "Relativ styrke",
+      "REPEATED_HIGH_INTENSITY": "Gentagen høj intensitet",
+      "REPEATED_SPRINT": "Gentagne sprint",
+      "STRENGTH_ENDURANCE": "Styrkeudholdenhed",
+      "STRENGTH_VOLUME": "Styrkevolumen",
+      "TAPER_MAINTENANCE": "Nedtrapning og vedligehold",
+      "THRESHOLD": "Tærskel",
+      "VO2MAX": "VO₂max"
+    },
+    "openSession": "Åben session: hensigt uden belagt dosis",
+    "rules": {
+      "max_strength_80": {
+        "limit0": "Generelt er belæggene høje, i kampsport moderate (kvinder underrepræsenteret). Her gælder det mere forsigtige niveau.",
+        "limit1": "Kilden fastlægger ikke gentagelser, øvelse eller rækkefølge: valget af øvelse bliver hos træneren.",
+        "limit2": "Periodisering i sig selv er ikke dokumenteret for styrkeeffekten.",
+        "limit3": "Hos udholdenhedsudøvere (cykling, lavt belæg) forbedrede tung styrketræning effektivitet og præstation uden at ændre VO₂max; styrke bliver derfor i hybridplaner.",
+        "title": "Maksimal styrke fra 80 % 1RM"
+      },
+      "plyo_combat": {
+        "limit0": "Stikprøverne var for det meste mandlige og for det meste under 18 år; ingen automatisk overførsel til kvinder, masters eller elite.",
+        "limit1": "Ingen effekt på krops-, fedt- eller muskelmasse.",
+        "limit2": "Kilden fastlægger ikke springformer, kontakter eller opbygning: træneren vælger dem.",
+        "title": "Pliometri i kampsport"
+      },
+      "power_30_70": {
+        "limit0": "Maksimal koncentrisk bevægelsesintention. KYDON fastlægger ikke sæt eller gentagelser; kilden angiver ingen frekvens.",
+        "limit1": "I kampsport forbedrede styrketræning også specifikke handlinger; kvinder underrepræsenteret.",
+        "title": "Power ved 30 til 70 % 1RM"
+      },
+      "rst_30m": {
+        "limit0": "Løb op til 10 sekunder, pause op til 60 sekunder; alder 14 til 35 år, 2 til 12 uger.",
+        "limit1": "Mere frekvens, varighed, volumen eller distance gav ingen dokumenteret ekstra gevinst.",
+        "limit2": "Kun overført for hybrid; beslægtet for grappling (hold- og kampsport), ikke undersøgt direkte.",
+        "title": "Gentagne sprint, 3 sæt × 6 × 30 m"
+      },
+      "vo2_4x4": {
+        "limit0": "Styrken gælder udviklingen af VO₂max, ikke præstationen i sporten.",
+        "limit1": "Direkte belæg for hybrid og kampsport for netop denne form er lavt.",
+        "limit2": "Andre intervalformer kan være ligeværdige; 4 × 4 er ikke generelt overlegent.",
+        "title": "Intervaller 4 × 4 minutter"
+      }
+    },
+    "review": {
+      "unreviewed": "Endnu ikke fagligt gennemgået"
+    }
+  },
+  "pricing": {
+    "feature": {
+      "card": "Performance card til deling",
+      "coachProof": "Effektbevis — vis, at din træning virker",
+      "cockpit": "Cockpit med signaler og justerbare tærskler",
+      "csvImport": "Indlæs eksisterende tabeller",
+      "decisionLog": "Beslutningslog med effekttjek",
+      "diaryFull": "Fuld dagbog: søvnkvalitet, stress, ømhed, skridt, adhærens, note",
+      "diaryLight": "Dagbog light: vægt, søvn, energi, pas",
+      "durability": "Træthedsresistens: frisk mod træt, fra dine tests, over tid",
+      "errorBand": "Måleusikkerhed og vurderingen af, om en ændring er reel",
+      "export": "Fuldstændig eksport, når som helst og gratis",
+      "forecast": "Formprognose til en dato, med usikkerhedsbånd",
+      "groupTest": "Gruppetesttilstand til en hel testdag",
+      "health": "Helbredslag: laboratorieforløb, symptomer, cyklus, medicinering (art. 9)",
+      "heatmap": "Gruppens varmekort",
+      "history": "Din egen historik, ubegrænset antal målinger",
+      "loadMonitoring": "Belastning: ugebelastning, forhold 7:28, bloksammenligning",
+      "measure": "Alle tests med protokol og betingelser",
+      "multiAthlete": "Op til tre atleter på én konto",
+      "multiCoach": "Flere trænere i teamet — samme register, én optælling",
+      "nutrition": "Ernæring: måltider, makroer, referenceforbrug, Open Food Facts",
+      "ownProfile": "Seks akser mod din egen bedste præstation",
+      "peakWeek": "Peak Week som log",
+      "percentile": "Percentil dér, hvor der findes en dokumenteret reference",
+      "plusForAthletes": "Dine atleter får Plus uden selv at betale",
+      "reminders": "Gentestdatoer og kalenderfil",
+      "reportPdf": "Printklar rapport",
+      "requirementGap": "Hvilken akse der giver din disciplin mest",
+      "runAnalysis": "Løb: import fra Strava eller Garmin, form, prognoser",
+      "seasonPlan": "Kontrolpunkter frem til konkurrencen",
+      "sportAnalysis": "HYROX- og kampsportsanalyse: løbefald, stationer, runder",
+      "sportModule": "Nøgletallene i din egen sport ét sted",
+      "sync": "Automatisk synkronisering: sikkerhedskopi og alle dine enheder",
+      "targetStandards": "Målværdier for den konkrete optagelsesprøve",
+      "trainingLog": "Træningslog med sæt, e1RM og muskelvolumen",
+      "unlimitedReports": "Rapporter uden loft",
+      "whiteLabel": "Eget logo i rapporten",
+      "yearReview": "Året der gik"
+    }
+  },
+  "reminders": {
+    "notifyBody_one": "{{test}} forfalder til gentest.",
+    "notifyBody_other": "{{count}} tests forfalder til gentest.",
+    "notifyTitle": "Gentest forfalden"
+  },
+  "whatsNew": {
+    "close": "Forstået",
+    "eyebrow": "Nyheder",
+    "items": {
+      "account": "Konto og synkronisering: KYDON synkroniserer nu af sig selv med din konto. Dine data er sikret på servere i EU og opdateret på alle dine enheder. Du kan slå det fra i profilen — først ser du, hvad der så ikke længere virker.",
+      "design": "Nyt design: kort af matteret glas med niveauer, monotal til måleværdier og roligere overgange — lyst og mørkt.",
+      "energy": "Dagbog: nyt felt »Energi under træningen« (1–5) ved siden af kost og mavegener.",
+      "fuel": "Nyt område Fuel i den nederste bjælke: reglen for din disciplin (udholdenhed, kampsport, holdsport) med kilder og evidensmærker, en plan for en træning og for konkurrence, din svedrate og din mavegrænse.",
+      "images": "Fotos af testopstillingerne i beskrivelserne i stedet for skitser.",
+      "pro": "Kost og Fuel er en del af Pro.",
+      "protein": "Proteinspænd nu 1,6–2,2 g/kg om dagen (tidligere 1,2–2,0).",
+      "search": "Søg: luppen øverst finder sportsgrene, tests, pas, planer og øvelser, for eksempel »Norwegian 4×4«, »Cooper« eller »Judo«. Eller vælg, hvad du vil træne: udholdenhed, VO2max, styrke, styrkeudholdenhed, gribestyrke og mere. Et pas, du har fundet, starter du direkte.",
+      "sensitive": "Helbredsrelaterede oplysninger — søvn, stress, puls, kropsfedt, gener — synkroniserer KYDON nu kun med dit udtrykkelige samtykke. Uden bliver de på enheden. Du beslutter det i profilen under »Data«.",
+      "supplements": "Informationsside om kosttilskud med evidens, kildelinks og antidopingadvarsel — uden dosering og uden mærker.",
+      "tests": "Testbibliotek efter protokol 1.0: 126 tests i 29 områder, hver med mål, opstilling, trin og vurdering.",
+      "tournament": "Konkurrencedagsplanlægger til kampsport: mad og væske mellem kampene."
+    },
+    "title": "Nyt i KYDON:"
   }
 }

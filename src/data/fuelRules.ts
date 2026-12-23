@@ -146,13 +146,13 @@ export interface FuelRule {
 }
 
 const REVIEWED = '2026-09-30'
-const ev = (strength: EvidenceStrength, sourceIds: string[], type: EvidenceType = 'consensus', specificity: SportSpecificity = 'general_athlete'): FuelEvidence => ({
+const ev = (strength: EvidenceStrength, sourceIds: string[], type: EvidenceType = 'extrapolation', specificity: SportSpecificity = 'general_athlete', ruleVersion = '1.0.1'): FuelEvidence => ({
   type,
   strength,
   specificity,
   verification: 'not_reverified',
   sourceIds,
-  ruleVersion: '1.0.0',
+  ruleVersion,
   reviewed: REVIEWED,
 })
 
@@ -165,7 +165,7 @@ export const FUEL_RULES: FuelRule[] = [
     carbsPerKg: [5, 8],
     intra: 'none_in_race',
     carbLoad: 'not_essential',
-    evidence: ev('high', ['thomas2016', 'burke2011']),
+    evidence: ev('moderate', ['thomas2016', 'burke2011']),
   },
   {
     id: 'run_long',
@@ -175,7 +175,7 @@ export const FUEL_RULES: FuelRule[] = [
     carbsPerKg: [6, 10],
     intra: 'g30_90',
     carbLoad: 'appropriate',
-    evidence: ev('high', ['thomas2016', 'jeukendrup2014', 'hewbutler2015', 'costa2017']),
+    evidence: ev('moderate', ['thomas2016', 'jeukendrup2014', 'hewbutler2015', 'costa2017']),
   },
   {
     id: 'cycling',
@@ -185,7 +185,7 @@ export const FUEL_RULES: FuelRule[] = [
     carbsPerKg: [5, 12],
     intra: 'g30_90',
     carbLoad: null,
-    evidence: ev('high', ['thomas2016', 'jeukendrup2014', 'costa2017']),
+    evidence: ev('moderate', ['thomas2016', 'jeukendrup2014', 'costa2017']),
   },
   {
     id: 'swimming',
@@ -215,7 +215,7 @@ export const FUEL_RULES: FuelRule[] = [
     carbsPerKg: [6, 12],
     intra: 'g60_90',
     carbLoad: 'appropriate',
-    evidence: ev('high', ['thomas2016', 'jeukendrup2014', 'hewbutler2015', 'costa2017']),
+    evidence: ev('moderate', ['thomas2016', 'jeukendrup2014', 'hewbutler2015', 'costa2017']),
   },
   {
     id: 'rowing',
@@ -238,7 +238,8 @@ export const FUEL_RULES: FuelRule[] = [
     carbLoad: null,
     tournament: true,
     weightClass: true,
-    evidence: ev('moderate', ['ricci2025', 'reale2017', 'thomas2016'], 'consensus', 'related_sport'),
+    // Spanne je Disziplin: Festlegung von KYDON. Die Quellen nennen Belastungsstufen oder Untergrenzen, nicht diese Spanne.
+    evidence: ev('low', ['ricci2025', 'reale2017', 'thomas2016'], 'extrapolation', 'related_sport', '1.0.1'),
   },
   {
     id: 'combat_extrapolated',
@@ -284,7 +285,8 @@ export const FUEL_RULES: FuelRule[] = [
     carbsPerKg: [5, 10],
     intra: 'g30_60',
     carbLoad: null,
-    evidence: ev('moderate', ['thomas2016', 'jeukendrup2014']),
+    // Spanne je Disziplin: Festlegung von KYDON. Die Quellen nennen Belastungsstufen oder Untergrenzen, nicht diese Spanne.
+    evidence: ev('low', ['thomas2016', 'jeukendrup2014'], 'extrapolation', 'general_athlete', '1.0.1'),
   },
   {
     id: 'team_court',
@@ -294,7 +296,8 @@ export const FUEL_RULES: FuelRule[] = [
     carbsPerKg: [4, 7],
     intra: 'breaks',
     carbLoad: null,
-    evidence: ev('moderate', ['thomas2016']),
+    // Spanne je Disziplin: Festlegung von KYDON. Die Quellen nennen Belastungsstufen oder Untergrenzen, nicht diese Spanne.
+    evidence: ev('low', ['thomas2016'], 'extrapolation', 'general_athlete', '1.0.1'),
   },
   {
     id: 'rugby',
@@ -304,7 +307,8 @@ export const FUEL_RULES: FuelRule[] = [
     carbsPerKg: [5, 8],
     intra: 'breaks',
     carbLoad: null,
-    evidence: ev('moderate', ['thomas2016']),
+    // Spanne je Disziplin: Festlegung von KYDON. Die Quellen nennen Belastungsstufen oder Untergrenzen, nicht diese Spanne.
+    evidence: ev('low', ['thomas2016'], 'extrapolation', 'general_athlete', '1.0.1'),
   },
   {
     id: 'volleyball',
@@ -314,7 +318,8 @@ export const FUEL_RULES: FuelRule[] = [
     carbsPerKg: [3, 6],
     intra: 'breaks',
     carbLoad: null,
-    evidence: ev('moderate', ['thomas2016']),
+    // Spanne je Disziplin: Festlegung von KYDON. Die Quellen nennen Belastungsstufen oder Untergrenzen, nicht diese Spanne.
+    evidence: ev('low', ['thomas2016'], 'extrapolation', 'general_athlete', '1.0.1'),
   },
   {
     id: 'cricket',

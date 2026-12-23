@@ -1,5 +1,5 @@
 import { comparableResults, detectionLimit, ownScatter } from '@/domain/change'
-import { acuteChronic, completeness, dayLoad, localDay, rollingMean, toDay, weightTrend, window as diaryWindow } from '@/domain/diary'
+import { acuteChronic, completeness, dayLoad, loadGaps, restDays, localDay, rollingMean, toDay, weightTrend, window as diaryWindow } from '@/domain/diary'
 import { bestE1rmInWorkout } from '@/domain/training'
 import type { StoredDecision, StoredDiaryEntry, StoredResult, StoredWorkout } from '@/lib/store/localStore'
 
@@ -55,6 +55,7 @@ export interface CockpitThresholds {
 export const GEWICHTSTREND_SIGNAL_AKTIV = false
 
 /** Die Vorgaben aus v4, Blatt Athleten-Profil — Startwerte, keine Wahrheiten. */
+// KYDON-Regel ohne Quelle: Startwerte. Prozent auf Stufenskalen (Energie, Stress) ist eine Vereinfachung.
 export const DEFAULT_THRESHOLDS: CockpitThresholds = {
   sleepDropPct: 15,
   energyDropPct: 15,
@@ -78,6 +79,8 @@ export interface Signal {
   values: Record<string, number | string>
 }
 
+// KYDON-Festlegung ohne Literaturbeleg: 7 gegen 28 Tage, mindestens 3 bzw. 10 Werte; Wirkung ab 4 Werten davor
+// (wie MIN_POINTS_FOR_ERROR in change.ts) und 2 danach. Die 28 Tage enthalten die letzten 7; das dämpft die Abweichung.
 const BASELINE_DAYS = 28
 const RECENT_DAYS = 7
 /** Ein Vergleich von sieben gegen achtundzwanzig Tage braucht in beiden Fenstern Substanz. */
@@ -147,7 +150,7 @@ export function cockpitSignals(
 }
 
 /** Beschreibende Kennzahlen für den Kopf des Cockpits — Ø7 gegen Ø28. */
-export function cockpitOverview(diary: StoredDiaryEntry[], today = localDay()) {
+export function cockpitOverview(diary: StoredDiaryEntry[], today = localDay(), busy?: ReadonlySet<string>) {
   const pair = (field: 'sleepHours' | 'energy' | 'weightKg') => ({
     recent: rollingMean(diary, field, today, RECENT_DAYS),
     base: rollingMean(diary, field, today, BASELINE_DAYS),
@@ -159,7 +162,9 @@ export function cockpitOverview(diary: StoredDiaryEntry[], today = localDay()) {
     energy: pair('energy'),
     weight: pair('weightKg'),
     load: { recent: load7, baseWeekly: load28 / 4 },
-    ratio: acuteChronic(diary, today),
+    ratio: acuteChronic(diary, today, busy),
+    loadGaps: loadGaps(diary, today, busy),
+    restDays: restDays(diary, today, busy).length,
     completeness: completeness(diary, today, 14),
   }
 }

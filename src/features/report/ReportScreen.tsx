@@ -1,3 +1,4 @@
+import { OutdatedNote } from '@/features/shared/OutdatedNote'
 import { useMemo } from 'react'
 import { MethodLine } from '@/features/shared/MethodMark'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
@@ -55,7 +56,7 @@ import { isOutdatedProtocol } from '@/domain/protocolRevision'
  */
 export function ReportScreen() {
   const { id } = useParams()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const locale = useLocale()
   const { data, athleteNotes, focuses, athletes, activeAthleteId } = useAppData()
   const verdictNote = (j: JudgedComparison) => t(`athleteToday.changes.verdict.${j.verdict}`)
@@ -311,6 +312,7 @@ export function ReportScreen() {
             disciplineLabel={pick(discipline?.name, locale)}
           />
         </div>
+        <OutdatedNote results={data.results} />
       </Section>
 
       <Section no={++sectionNo} title={t('coverage.title')}>
@@ -538,7 +540,7 @@ export function ReportScreen() {
 
       {assessment?.readiness && (
         <Section no={++sectionNo} title={t('readiness.title')}>
-          <ReadinessBreakdown readiness={assessment.readiness} dense />
+          <ReadinessBreakdown readiness={assessment.readiness} ageYears={age} dense />
           <p className="mt-1 text-[11px] leading-relaxed text-ink-muted">
             {t('readiness.disclaimer')}
           </p>
@@ -549,7 +551,7 @@ export function ReportScreen() {
         <Section no={++sectionNo} title={t('insights.recommendations')}>
           <ol className="space-y-2 text-[12px]">
             {insights.recommendations.slice(0, 5).map((recommendation, index) => (
-              <li key={`${recommendation.kind}-${index}`}>
+              <li key={`${recommendation.kind}-${index}`} data-testid="report-recommendation" data-kind={recommendation.kind}>
                 <strong className="font-semibold">
                   {t('report.priority', { rank: index + 1 })}
                 </strong>{' '}
@@ -570,6 +572,10 @@ export function ReportScreen() {
                   </span>
                 )}
                 {recommendation.evidence === 'weak' && <span className="block text-ink-muted">{t('insights.evidence.weak')}</span>}
+                {/* Nur hier zusätzlich die Zahl: die übrigen Empfehlungen nennen sie schon im Satz oder im Kennsatz. */}
+                {recommendation.kind === 'retest_stale' && typeof recommendation.values.measurements === 'number' && (
+                  <span className="block text-ink-muted">{t('insights.basedOn', { count: recommendation.values.measurements })}</span>
+                )}
               </li>
             ))}
           </ol>
@@ -682,10 +688,11 @@ export function ReportScreen() {
             {usedFormulas.map((f) => (
               <li key={f.metricKey}>
                 <span className="font-semibold text-ink">{t(`metrics.${f.metricKey}`)}</span>{' '}
-                — {f.formula}.{' '}
+                — {t(`formulaText.${f.metricKey}.formula`, { defaultValue: f.formula })}.{' '}
                 {f.reference
-                  ? t('report.formulaSource', { source: f.reference })
+                  ? t('report.formulaSource', { source: t(`formulaText.${f.metricKey}.reference`, { defaultValue: f.reference }) })
                   : t('report.formulaProvisional')}
+                {i18n.exists(`formulaText.${f.metricKey}.note`) && <span className="block text-ink-muted">{t(`formulaText.${f.metricKey}.note`)}</span>}
               </li>
             ))}
           </ul>
