@@ -2734,7 +2734,7 @@
         "evidenced": "Belegt durch deine Daten",
         "hint": "Hinweis, keine Diagnose"
       },
-      "findingNote": "Ein Befund beschreibt, was in deinen Daten am deutlichsten steht. Er ersetzt weder Training noch ärztlichen Rat. KYDON-Regel, nicht wissenschaftlich geprüft: Einen Umfangssprung meldet KYDON erst ab 30 Wochenkilometern und mehr als 30 % Zuwachs. Darunter gibt es keine Warnung. Und erst, wenn zwei abgeschlossene Wochen mit Daten vorliegen; verglichen wird mit dem Schnitt der bis zu vier Wochen davor.",
+      "findingNote": "Ein Befund beschreibt, was in deinen Daten am deutlichsten steht. Er ersetzt weder Training noch ärztlichen Rat. KYDON-Regel, nicht wissenschaftlich geprüft: Einen Umfangssprung meldet KYDON erst ab 30 Wochenkilometern und mehr als 30 % Zuwachs. Darunter gibt es keine Warnung. Und erst, wenn zwei abgeschlossene Wochen mit Daten vorliegen. Verglichen wird mit dem Schnitt der gezählten unter den vier Wochen davor (eingetragene Läufe oder belegte Ruhe); die Woche direkt davor muss zählen.",
       "period": "Zeitraum",
       "sourceNote": "Alle Werte werden aus deinen importierten Einheiten auf diesem Gerät berechnet.",
       "form": {
@@ -2875,7 +2875,7 @@
       "volume_jump": {
         "lead": "Dein Umfang ist",
         "accent": "gesprungen",
-        "text": "Die letzte Woche war {{pct}} Prozent über dem Schnitt davor: {{km}} km. KYDON-Regel, nicht wissenschaftlich geprüft: Achte nach so einem Sprung genauer auf Beschwerden."
+        "text": "Die letzte Woche war {{pct}} Prozent über dem Schnitt davor: {{km}} km. Vergleichswochen mit eingetragenen Läufen oder belegter Ruhe: {{weeks}}. KYDON-Regel, nicht wissenschaftlich geprüft: Achte nach so einem Sprung genauer auf Beschwerden."
       },
       "hard_too_hard": {
         "lead": "Harte Einheiten liegen",

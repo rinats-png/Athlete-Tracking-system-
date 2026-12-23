@@ -2734,7 +2734,7 @@
         "evidenced": "Understøttet af dine data",
         "hint": "Et fingerpeg, ingen diagnose"
       },
-      "findingNote": "Et fund beskriver det, der træder tydeligst frem i dine data. Det erstatter hverken træning eller lægelig rådgivning. KYDON-regel, ikke videnskabeligt efterprøvet: KYDON melder først et spring i mængden fra 30 km om ugen og mere end 30 % stigning. Derunder er der ingen advarsel. Der skal også være to afsluttede uger med data; der sammenlignes med gennemsnittet af op til fire uger før.",
+      "findingNote": "Et fund beskriver det, der træder tydeligst frem i dine data. Det erstatter hverken træning eller lægelig rådgivning. KYDON-regel, ikke videnskabeligt efterprøvet: KYDON melder først et spring i mængden fra 30 km om ugen og mere end 30 % stigning. Derunder er der ingen advarsel. Der skal også være to afsluttede uger med data. Der sammenlignes med gennemsnittet af de talte uger blandt de fire før (registrerede løb eller dokumenteret hvile); ugen lige før skal tælle.",
       "period": "Periode",
       "sourceNote": "Alle værdier beregnes ud fra dine importerede pas på denne enhed.",
       "form": {
@@ -2875,7 +2875,7 @@
       "volume_jump": {
         "lead": "Din volumen er",
         "accent": "sprunget",
-        "text": "Sidste uge lå {{pct}} procent over gennemsnittet før: {{km}} km. KYDON-regel, ikke videnskabeligt efterprøvet: Vær ekstra opmærksom på gener efter sådan et spring."
+        "text": "Sidste uge lå {{pct}} procent over gennemsnittet før: {{km}} km. Sammenligningsuger med registrerede løb eller dokumenteret hvile: {{weeks}}. KYDON-regel, ikke videnskabeligt efterprøvet: Vær ekstra opmærksom på gener efter sådan et spring."
       },
       "hard_too_hard": {
         "lead": "Hårde pas ligger",
