@@ -26,7 +26,7 @@ import type { SportCategoryId } from './sportProfiles'
  */
 
 export interface ModuleMetric {
-  /** Schlüssel der Kennzahl, so wie `testDerive.ts` sie ablegt. */
+  /** Schlüssel der Kennzahl, so wie `testDerive.ts` sie ablegt, oder ein Eingabefeld des Tests. */
   key: string
   /** Aus welchen Tests sie kommen kann, in absteigender Eignung. */
   fromTests: string[]

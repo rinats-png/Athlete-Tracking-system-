@@ -1,20 +1,20 @@
 # Zurückgezogene und berichtigte Quellen
 
-Stand 23.12.2026. Alle Kennungen aus `src/`, `docs/`, `landing/` und `supabase/`, abgefragt bei PubMed, Crossref und Europe PMC. Maschinenliste mit allen Fundstellen:
+Stand 23.12.2026. Alle Kennungen aus `src/`, `content/`, `docs/`, `landing/`, `supabase/` und `wissenschaft/`, abgefragt bei PubMed, Crossref und Europe PMC. Maschinenliste mit allen Fundstellen:
 [rueckzuege.json](rueckzuege.json). Maschinell geprüft und von KI gelesen, keine fachliche Freigabe. **An Werten der App wurde nichts geändert.**
 
-**Ergebnis:** Kein Wert und kein Text der App stützt sich auf eine zurückgezogene Arbeit. Vier zurückgezogene Arbeiten stehen in Forschungsunterlagen. Eine Übersicht, aus der
+**Ergebnis:** Kein Wert und kein Text der App stützt sich auf eine zurückgezogene Arbeit. Sechs zurückgezogene Arbeiten stehen in Forschungsunterlagen, drei davon nur als bereits erkannte Rückzüge (Zeile Metaanalyse Frauenfussball). Eine Übersicht, aus der
 die App eine Zahl nennt, zitiert eine zurückgezogene Arbeit; in dieser Zahl steckt sie nicht.
 
 ## Umfang
 
 | Geprüft | Zahl |
 |---|---|
-| Arbeiten in PubMed | 1345 |
-| weitere DOI, nur bei Crossref | 183 |
-| Übersichtsarbeiten mit Literaturliste, davon 41 in der App | 142 |
-| darin zitierte Arbeiten | rund 7300 |
-| DOI ohne Eintrag bei Crossref, meist Datensätze (Zenodo, Mendeley, OSF) | 188 |
+| Arbeiten in PubMed | 1355 |
+| weitere DOI, nur bei Crossref | 185 |
+| Übersichtsarbeiten mit Literaturliste, davon 41 in der App | 144 |
+| darin zitierte Arbeiten | rund 7400 |
+| DOI ohne Eintrag bei Crossref, meist Datensätze (Zenodo, Mendeley, OSF) | 186 |
 | Quellen ohne PMID und DOI: App | 33 |
 | Quellen ohne PMID und DOI: Forschungsregister | 223 |
 
@@ -53,7 +53,7 @@ Die Judo-Übersicht vergleicht in der App heute nicht (Mehrfachzählung nicht au
 | Lorenzetti 2018, Kniebeuge, [10.1186/s13102-018-0103-7](https://doi.org/10.1186/s13102-018-0103-7) | Vorzeichen in einem Satz | keine: in `biomech/sources.ts` schon vermerkt |
 | Richtungswechsel und Agilität 2025, [10.1007/s42978-025-00333-z](https://doi.org/10.1007/s42978-025-00333-z) | Autorenliste | keine |
 | ACSM Ernährung 2016, [10.1249/mss.0000000000000852](https://doi.org/10.1249/mss.0000000000000852) | **nicht lesbar** (Bezahlschranke) | dient 16 Regeln in `fuelRules.ts` als Beleg: Berichtigung beschaffen und lesen |
-| IOC REDs 2023, [10.1136/bjsports-2023-106994](https://doi.org/10.1136/bjsports-2023-106994) | **nicht lesbar** (Seite sperrt den Abruf) | in `fuelRules.ts` hinterlegt, von keiner Regel genutzt: vor einer Nutzung lesen |
+| IOC REDs 2023, [10.1136/bjsports-2023-106994](https://doi.org/10.1136/bjsports-2023-106994) | **nicht lesbar** (Seite sperrt den Abruf) | **die App zeigt die Quelle**: Link unter dem Hinweis für Gewichtsklassen (`FuelingPanels.tsx`), keine Zahl daraus. Berichtigung beschaffen und lesen |
 | Bobbert 1988, Sprungkoordination, [10.1016/0021-9290(88)90175-3](https://doi.org/10.1016/0021-9290(88)90175-3) | **nicht gelesen** | nur fachliche Grundlage in `biomech/sources.ts`, keine Zahl daraus |
 
 ## Berichtigungen nur in Forschungsunterlagen
@@ -74,14 +74,17 @@ Nicht gelesen: [10.3390/ijerph21121554](https://doi.org/10.3390/ijerph21121554) 
   Kennung in der Nähe). Im Register zählt jeder Eintrag mit leerem Feld «doi», auch Datensätze und Webseiten.
 - **Zitate ohne Kennung.** In den 41 Übersichten der App tragen rund 3140 von 3560 Literaturangaben eine Kennung.
 - **Zitiert ist nicht eingeschlossen.** Das Skript meldet jede zitierte Arbeit mit Vermerk; ob sie in ein Ergebnis einging, zeigt erst der Volltext.
+- **Zitierte DOI ausserhalb von PubMed** fragt das Skript nicht ab. Vier Übersichten haben keine abrufbare Literaturliste, keine davon steht in der App.
 - Zusatzmaterial liest das Skript nicht. Berichtigungen von zitierten Arbeiten meldet es nicht.
 
 ## Wiederholen
 
 ```bash
-python3 -I scripts/referenzdb/rueckzuege.py              # nur vergleichen, 5 bis 10 Minuten
+python3 -I scripts/referenzdb/rueckzuege.py              # nur vergleichen, rund 15 Minuten
 python3 -I scripts/referenzdb/rueckzuege.py --schreiben  # rueckzuege.json neu schreiben
 ```
 
-Rückkehrcode 0: nichts Neues, 1: neuer Vermerk (Zeilen mit «NEU»), 2: Crossref hat nicht vollständig geantwortet, dann wiederholen. Neue Vermerke hier von Hand beurteilen.
+Rückkehrcode 0: nichts Neues, 1: neuer Vermerk (Zeilen mit «NEU»), 2: unvollständig geprüft oder abgebrochen, dann wiederholen. Unvollständig
+heisst auch: Eine Kennung, die beim letzten gespeicherten Lauf gefunden wurde, kam nicht zurück (Zeilen mit «UNVOLLSTÄNDIG», auch bei 1 möglich). Prüffälle ohne Netz:
+`scripts/referenzdb/test_rueckzuege.py`. Neue Vermerke hier von Hand beurteilen.
 Werte der App ändert erst eine zweite Prüfung.

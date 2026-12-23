@@ -2,29 +2,35 @@
 
     python3 -I scripts/referenzdb/rueckzuege.py [--schreiben] [--ordner PFAD] [--ohne-crossref]
 
-Liest die Kennungen aus src/, docs/, landing/ und supabase/, fragt PubMed und für DOI ausserhalb von
-PubMed Crossref. Bei Übersichtsarbeiten prüft es auch die Literaturliste (PubMed und Europe PMC).
-Vergleicht mit docs/forschung/rueckzuege.json; nur --schreiben ändert diese Datei. Ändert nie Werte der App.
-Rückkehrcode 0: kein neuer Vermerk. 1: neuer Vermerk. 2: unvollständig geprüft, kein Freispruch.
+Liest die Kennungen aus src/, content/, docs/, landing/, supabase/ und wissenschaft/, fragt PubMed und für DOI
+ausserhalb von PubMed Crossref. Bei Übersichtsarbeiten prüft es auch die Literaturliste (PubMed und Europe PMC),
+zitierte DOI ausserhalb von PubMed nicht. Vergleicht mit docs/forschung/rueckzuege.json; nur --schreiben ändert
+diese Datei. Ändert nie Werte der App. Prüffälle: test_rueckzuege.py.
+Rückkehrcode 0: kein neuer Vermerk. 1: neuer Vermerk. 2: unvollständig geprüft oder abgebrochen, kein Freispruch.
+Unvollständig heisst: Ein Dienst fiel aus, oder eine Kennung kam nicht zurück, die in rueckzuege.json nicht schon
+als Lücke steht. Mit neuem Vermerk bleibt es bei 1; die Zeile «UNVOLLSTÄNDIG» steht trotzdem da.
 """
 import argparse
 import json
 import re
 import sys
 import time
+import traceback
 import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from collections import defaultdict
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 ERGEBNIS = REPO / 'docs' / 'forschung' / 'rueckzuege.json'
-ORTE = ('src', 'docs', 'landing/src', 'supabase')
+ORTE = ('src', 'content', 'docs', 'landing/src', 'supabase', 'wissenschaft')
 ENDUNGEN = {'.ts', '.tsx', '.md', '.json', '.csv', '.sql'}
+AUSGELASSEN = {'node_modules', 'tests'}  # Prüfdaten tragen erfundene Kennungen
+SPEICHER_TAGE = 7
 EIGENE = {'rueckzuege.json', 'RUECKZUEGE.md'}
 EUTILS = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/'
 IDCONV = 'https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/'
@@ -43,7 +49,9 @@ CROSSREF_ARTEN = {
     'expression_of_concern': 'bedenken', 'correction': 'berichtigung', 'corrigendum': 'berichtigung', 'erratum': 'berichtigung',
 }
 DOI = re.compile(r'10\.\d{4,9}/[^\s"\'`<>|,;\\\]}{«»]+', re.I)
-PMID = re.compile(r'(?:pmid["\'\s:=]*|pubmed\.ncbi\.nlm\.nih\.gov/|/med/)(\d{5,9})\b', re.I)
+# Ältere DOI der Form «10.1519/1533-4287(2004)18<459:TRAVOF>2.0.CO;2» tragen Zeichen, an denen DOI sonst endet.
+SICI = re.compile(r'10\.\d{4,9}/[\d-]+\(\d+\)[\w.:-]*(?:<|%3c|&lt;)\w+:\w+(?:>|%3e|&gt;)\d\.\d\.co(?:;|%3b)[\dx-]', re.I)
+PMID = re.compile(r'(?:pmids?["\'\s:=]*|pubmed\.ncbi\.nlm\.nih\.gov/|/med/)(\d{5,9}(?:(?:\s*[,;/]\s*|\s+und\s+)\d{5,9})*)\b', re.I)
 PMC = re.compile(r'\bPMC\d{5,9}\b', re.I)
 
 
@@ -59,21 +67,32 @@ def doi_saubern(roh):
     return re.split(r'\)\]|\)\(|\*\*', roh)[0]
 
 
+def kennungen(zeile):
+    """(Art, Kennung) je Fund in einer Zeile."""
+    for m in SICI.findall(zeile):
+        yield 'doi', urllib.parse.unquote(m).lower().replace('&lt;', '<').replace('&gt;', '>')
+    for m in DOI.findall(SICI.sub(' ', zeile)):
+        yield 'doi', doi_saubern(m)
+    for m in PMID.findall(zeile):
+        for k in re.findall(r'\d{5,9}', m):
+            yield 'pmid', k
+    for m in PMC.findall(zeile):
+        yield 'pmcid', m.upper()
+
+
 def sammeln():
     """Kennung -> Fundstellen «datei:zeile»."""
     funde = {'doi': defaultdict(list), 'pmid': defaultdict(list), 'pmcid': defaultdict(list)}
     for ort in ORTE:
         for pfad in sorted((REPO / ort).rglob('*')):
-            if pfad.suffix not in ENDUNGEN or pfad.name in EIGENE or 'node_modules' in pfad.parts:
+            if pfad.suffix not in ENDUNGEN or pfad.name in EIGENE or AUSGELASSEN & set(pfad.relative_to(REPO).parts):
                 continue
             kurz = pfad.relative_to(REPO).as_posix()
             for nr, zeile in enumerate(pfad.read_text(encoding='utf-8', errors='replace').splitlines(), 1):
                 stelle = f'{kurz}:{nr}'
-                for art, muster, form in (('doi', DOI, doi_saubern), ('pmid', PMID, str), ('pmcid', PMC, str.upper)):
-                    for m in muster.findall(zeile):
-                        k = form(m)
-                        if k and stelle not in funde[art][k]:
-                            funde[art][k].append(stelle)
+                for art, k in kennungen(zeile):
+                    if k and stelle not in funde[art][k]:
+                        funde[art][k].append(stelle)
     return funde
 
 
@@ -143,7 +162,15 @@ def text(knoten, pfad):
 def pubmed(pmids):
     """PMID -> Eintrag mit Vermerken und Literaturliste."""
     aus = {}
-    for paket in pakete(sorted(pmids), 150):
+    # Was im ersten Durchgang fehlt, wird einmal nachgefragt. Was dann noch fehlt, meldet main() als Lücke.
+    for _ in range(2):
+        aus |= pubmed_laden(sorted(set(pmids) - set(aus)))
+    return aus
+
+
+def pubmed_laden(pmids):
+    aus = {}
+    for paket in pakete(pmids, 150):
         baum = ET.fromstring(holen(EUTILS + 'efetch.fcgi', {'db': 'pubmed', 'retmode': 'xml', 'id': ','.join(paket)}))
         for a in baum.iter('PubmedArticle'):
             pmid = text(a, 'MedlineCitation/PMID')
@@ -170,13 +197,19 @@ def pubmed(pmids):
     return aus
 
 
-def doi_zu_pmid(dois):
+def doi_zu_pmid(dois, ausfaelle):
     """PubMed-Suche; die Zuordnung prüft der Aufrufer über die DOI im geladenen Eintrag."""
     treffer = set()
     for paket in pakete(sorted(dois), 40):
         frage = ' OR '.join(f'"{d}"[doi]' for d in paket)
-        antwort = json.loads(holen(EUTILS + 'esearch.fcgi', {'db': 'pubmed', 'retmode': 'json', 'retmax': 500, 'term': frage}))
-        treffer.update(antwort['esearchresult'].get('idlist', []))
+        for n in range(4):
+            antwort = json.loads(holen(EUTILS + 'esearch.fcgi', {'db': 'pubmed', 'retmode': 'json', 'retmax': 500, 'term': frage})).get('esearchresult') or {}
+            if 'ERROR' not in antwort and 'idlist' in antwort and int(antwort.get('count', -1)) == len(antwort['idlist']):
+                treffer.update(antwort['idlist'])
+                break
+            time.sleep(2 * 2 ** n)
+        else:
+            ausfaelle.append(f'PubMed-Suche für {len(paket)} DOI ab {paket[0]}')
         time.sleep(1)
     return treffer
 
@@ -230,10 +263,11 @@ def main():
     p.add_argument('--ordner', type=Path, help='Zwischenspeicher für Crossref-Antworten, ausserhalb des Repositorys')
     a = p.parse_args()
 
+    ausfaelle = []  # Dienst antwortet nicht brauchbar
     funde = sammeln()
     print({k: len(v) for k, v in funde.items()}, flush=True)
     pmc = pmc_zu_pmid(funde['pmcid'])
-    kandidaten = set(funde['pmid']) | set(pmc.values()) | doi_zu_pmid(funde['doi'])
+    kandidaten = set(funde['pmid']) | set(pmc.values()) | doi_zu_pmid(funde['doi'], ausfaelle)
     eintraege = pubmed(kandidaten)
     nach_doi = {e['doi']: k for k, e in eintraege.items() if e['doi']}
 
@@ -244,7 +278,7 @@ def main():
             if ziel in eintraege:
                 stellen[ziel] += [o for o in orte if o not in stellen[ziel]]
 
-    offen = {'pmid': sorted(set(funde['pmid']) - set(eintraege)), 'pmcid': sorted(set(funde['pmcid']) - set(pmc)), 'doi': [], 'uebersicht_ohne_literaturliste': []}
+    offen = {'pmid': sorted(kandidaten - set(eintraege)), 'pmcid': sorted(set(funde['pmcid']) - set(pmc)), 'doi': [], 'uebersicht_ohne_literaturliste': []}
     gefunden = []
     for k, orte in stellen.items():
         e = eintraege[k]
@@ -255,7 +289,10 @@ def main():
     ohne_antwort = []
     crossref_ok = 0
     speicher = a.ordner / 'crossref.json' if a.ordner else None
-    bekannt = json.loads(speicher.read_text()) if speicher and speicher.exists() else {}
+    grenze = (date.today() - timedelta(days=SPEICHER_TAGE)).isoformat()
+    gespeichert = json.loads(speicher.read_text()) if speicher and speicher.exists() else {}
+    gespeichert = {d: v for d, v in gespeichert.items() if isinstance(v, dict) and v['am'] > grenze}
+    bekannt = {d: v['antwort'] for d, v in gespeichert.items()}
     if not a.ohne_crossref:
         # Kommas trennen im Filter; solche Kennungen sind ohnehin Lesefehler.
         for paket in pakete([d for d in ausserhalb if d not in bekannt], 40):
@@ -266,7 +303,9 @@ def main():
             time.sleep(1)
         if speicher:
             a.ordner.mkdir(parents=True, exist_ok=True)
-            speicher.write_text(json.dumps(bekannt))
+            heute = date.today().isoformat()
+            # Nicht gefundene DOI nie speichern: nächstes Mal neu fragen.
+            speicher.write_text(json.dumps({d: gespeichert.get(d) or {'am': heute, 'antwort': v} for d, v in bekannt.items() if v[0]}))
         for d in ausserhalb:
             if d in ohne_antwort:
                 continue
@@ -298,7 +337,9 @@ def main():
                 zitiert[r['pubmed']].add(k)
             elif r.get('doi'):
                 zitiert_doi[r['doi'].lower()].add(k)
-    zusatz = pubmed((set(zitiert) | doi_zu_pmid(zitiert_doi)) - set(eintraege))
+    zusatz_pmids = (set(zitiert) | doi_zu_pmid(zitiert_doi, ausfaelle)) - set(eintraege)
+    zusatz = pubmed(zusatz_pmids)
+    offen['zitierte_pmid'] = sorted(zusatz_pmids - set(zusatz))
     alle = eintraege | zusatz
     for k, e in alle.items():
         for u in zitiert_doi.get(e['doi'], ()):
@@ -335,12 +376,24 @@ def main():
     print(json.dumps(neu['zahlen'], ensure_ascii=False))
     for f in sorted(frisch, key=str):
         print('NEU', *f)
+    luecken = [f'{len(ohne_antwort)} DOI ohne Antwort von Crossref'] if ohne_antwort else []
+    luecken += ausfaelle
+    if alt:
+        for art, liste in offen.items():
+            luecken += [f'{art} {k}: vom Dienst nicht zurückgegeben' for k in sorted(set(liste) - set(alt['nicht_zuordenbar'].get(art, [])))]
+        vorher = {u['pmid']: u['mit_kennung'] for u in alt['uebersichten']}
+        luecken += [f'Übersicht {k}: nur {angaben[k][1]} statt {vorher[k]} zitierte Arbeiten mit Kennung' for k in sorted(uebersichten) if angaben[k][1] < vorher.get(k, 0)]
+    for z in luecken:
+        print('UNVOLLSTÄNDIG:', z)
     if a.schreiben:
         ERGEBNIS.write_text(json.dumps(neu, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    if ohne_antwort:
-        print(f'UNVOLLSTÄNDIG: {len(ohne_antwort)} DOI ohne Antwort von Crossref')
-    return 1 if frisch else 2 if ohne_antwort else 0
+    return 1 if frisch else 2 if luecken else 0
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except Exception:
+        traceback.print_exc()
+        print('UNVOLLSTÄNDIG: abgebrochen')
+        sys.exit(2)
