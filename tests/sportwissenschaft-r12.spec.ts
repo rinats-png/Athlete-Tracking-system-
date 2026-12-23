@@ -27,7 +27,7 @@ import type { StoredActivity, StoredDiaryEntry, StoredMeal } from '../src/lib/st
 const lib = new URL('../src/data/library/', import.meta.url)
 const index = JSON.parse(readFileSync(new URL('programIndex.json', lib), 'utf8')) as ProgramIndex
 const seedKorr = JSON.parse(readFileSync(new URL('../content/library/kydon_program_seed_korrekturen.json', import.meta.url), 'utf8')) as {
-  corrections: { nr: number; rule_id: string; test_id?: string; field: string; from: unknown; to: unknown; grund: string }[]
+  corrections: { nr: number; rule_id: string; test_id?: string; plan_id?: string; field: string; from: unknown; to: unknown; grund: string }[]
 }
 const exerciseSources = readdirSync(lib.pathname + 'exerciseTexts').flatMap((f) =>
   Object.entries(JSON.parse(readFileSync(new URL(`exerciseTexts/${f}`, lib), 'utf8')) as Record<string, { sources: { label: string; url: string }[] }>).flatMap(([id, x]) =>
@@ -67,9 +67,9 @@ test.describe('Quellen der Trainingsbibliothek (R12.15)', () => {
   test('jede Seed-Korrektur ist im Bau angekommen; keine berührt Prüfstatus oder Kennung (Regel 11)', () => {
     expect(seedKorr.corrections.length).toBeGreaterThan(0)
     for (const c of seedKorr.corrections) {
-      expect(['review_status', 'rule_id', 'method_id', 'test_id'], `${c.nr}`).not.toContain(c.field)
-      const ziel = c.test_id ? index.tests.find((x) => x.test_id === c.test_id) : rule(c.rule_id)
-      expect((ziel as unknown as Record<string, unknown>)[c.field], `${c.nr} ${c.test_id ?? c.rule_id}.${c.field}`).toEqual(c.to)
+      expect(['review_status', 'rule_id', 'method_id', 'test_id', 'plan_id'], `${c.nr}`).not.toContain(c.field)
+      const ziel = c.plan_id ? index.plans.find((x) => x.plan_id === c.plan_id) : c.test_id ? index.tests.find((x) => x.test_id === c.test_id) : rule(c.rule_id)
+      expect((ziel as unknown as Record<string, unknown>)[c.field], `${c.nr} ${c.plan_id ?? c.test_id ?? c.rule_id}.${c.field}`).toEqual(c.to)
       expect(c.grund.length, `${c.nr}: Begründung`).toBeGreaterThan(20)
     }
     for (const r of index.methodRules) expect(r.review_status, r.rule_id).toBe('DRAFT_UNREVIEWED')
