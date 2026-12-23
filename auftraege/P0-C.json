@@ -32,7 +32,8 @@
   "tests/zwei-reiter-start.spec.ts",
   "src/domain/gone.ts",
   "tests/geloescht-zweitschriften.spec.ts",
-  "tests/fremdpruefung-zweitschrift.spec.ts"
+  "tests/fremdpruefung-zweitschrift.spec.ts",
+  "src/lib/store/goneCopies.ts"
  ],
  "haengtAb": [
   "P0-S1"
@@ -47,7 +48,7 @@
  "wer": "P0-C Nachfolge",
  "uebergaben": 1,
  "seit": "2026-12-23T17:39Z",
- "aktiv": "2026-12-23T21:26Z",
+ "aktiv": "2026-12-23T22:01Z",
  "verdichtungen": 4,
  "ergebnis": "Z2, Z3a, Z1 der Fremdprüfung an b672f1e1 rot nachgestellt und behoben, Nachprüfung offen. Grenze: Uhr geht nach und Einheit/Tag/Mahlzeit gelöscht, kommt weiter zurück. Nicht abgenommen.",
  "gleich": 0,
