@@ -23,6 +23,7 @@ for (const weg of [true, false]) {
     let vorgemerkt = true
     await context.route('**/rest/v1/rpc/my_account_deletion', (r) => r.fulfill(json(200, vorgemerkt)))
     await context.route('**/rest/v1/rpc/resume_account', (r) => { vorgemerkt = false; return r.fulfill(json(200, null)) })
+    // Der Räumungsstand rückt beim Löschen der Kontodaten auch in der echten Datenbank nach (gemessen); ohne ihn wäre D1 leer grün.
     if (weg) { server.documents = []; server.series = []; server.purgedThrough = 1_000_000 }
     await page.goto('/profil', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('deletion-pending')).toContainText('noch da', { timeout: 20_000 })

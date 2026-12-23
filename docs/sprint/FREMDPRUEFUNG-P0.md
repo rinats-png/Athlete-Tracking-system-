@@ -815,10 +815,11 @@ Migration B nur nachgestellt, sie liegt noch nicht vor. Prüffälle: `tests/frem
 - **D1, mittel, neu:** `delete-account` entfernt jetzt zwischen Datenlöschung und Vermerk `data_deleted` alle Dateien (je
   Athlet bis zu zwei Anfragen nacheinander). Bricht es dort ab, sind die Daten weg, der Vermerk fehlt, und die App sagt «deine
   Daten auf dem Server sind noch da». «Konto weiter nutzen» startet den Abgleich gegen den leeren Stand: Das Gerät leert sich.
-  Kontrolle mit vorhandenen Daten grün. Naheliegend: Vermerk unmittelbar nach dem Löschen der Daten setzen, und nach
+  Am echten lokalen Stapel (nur die zwei Funktionen von Migration B nachgestellt) 2 von 2, Kontrolle mit vorhandenen
+  Daten 2 von 2 unversehrt; eine Sicherung bleibt auf dem Gerät. Naheliegend: Vermerk unmittelbar nach dem Löschen der Daten setzen, und nach
   «Konto weiter nutzen» immer den gemeinsamen Stand vergessen, wie beim Wiedereinschalten.
 - **D2, leicht:** Nach «Konto weiter nutzen» steht im Profil weiter «Bitte lösche noch einmal».
-- **Prüffall wackelt:** «Erneut löschen braucht zwei Tipps» liest während des Seitenwechsels.
+- **Prüffall wackelt:** «Erneut löschen braucht zwei Tipps» (7 von 10 rot): Er liest während des Seitenwechsels.
 - **Gelesen:** Die entfernten Berichte sind genau die der Athleten, die auch die Datenbank löscht.
 
 Nicht geprüft: Kasse (`02971b1f`), echte Migration B, Entfernen der Dateien am echten Speicher.
