@@ -242,14 +242,14 @@ test.describe('Abnahme M1 und M13', () => {
       const rating = rateResult(r, context)
       const label = `${definition.slug} ${sex} ${ageYears} ${sport}`
       const row = lookupCandidate(r, context)
-      if (rating.level) expect(row?.ruleId, label).toBe(ruleIdOf(rating.comparison!.entry))
+      if (rating.basis !== 'none') expect(row?.ruleId, label).toBe(ruleIdOf(rating.comparison!.entry))
       else expect(row, label).toBeNull()
       if (rating.basis === 'band') bands++
       for (const key of Object.values(definition.dimensionMetrics) as string[]) {
         // Die Achse fragt nach IHRER Kennzahl; ist es die des Ergebnisses, gilt dieselbe Regel.
         const onAxis = selectForResult(r, context, [key])
         if (onAxis.percentile) expect(onAxis.percentile, label).toBe(onAxis.primary)
-        if (rating.level && key === rating.metricKey) expect(onAxis.primary!.ruleId, label).toBe(ruleIdOf(rating.comparison!.entry))
+        if (rating.basis !== 'none' && key === rating.metricKey) expect(onAxis.primary!.ruleId, label).toBe(ruleIdOf(rating.comparison!.entry))
       }
     }
     expect(bands).toBeGreaterThan(0)

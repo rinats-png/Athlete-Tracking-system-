@@ -209,6 +209,46 @@ export function attemptContextFor(testSlug: string): AttemptContext | null {
 }
 
 /**
+ * Die Versuche nach einer Korrektur des Ergebnisses.
+ *
+ * Korrigiert wird der gewertete Wert, nicht die Tabelle. Ist er weiterhin das,
+ * was die Auswahl behauptet, wird der Versuch dahinter mit berichtigt. Sonst
+ * steht fest, dass ein Versuch falsch war, aber nicht welcher: dann bleiben
+ * alle, wie sie eingetragen wurden, und der Wert heisst nicht mehr «bester
+ * Versuch». Mittelwert, Median und schlechtester Versuch behalten ihre
+ * Angabe, weil sie das Ergebnis von anderen trennt (`protocolKey`).
+ */
+export function attemptsAfterEdit(
+  previous: { testSlug: string; values: Record<string, number>; attempts: Record<string, number>[]; attemptSelection: AttemptSelection | null; protocol: { invalidAttempts: { index: number }[] } },
+  values: Record<string, number>,
+): { attempts: Record<string, number>[]; attemptSelection: AttemptSelection | null } {
+  const { attempts, attemptSelection: selection } = previous
+  const unchanged = { attempts, attemptSelection: selection }
+  if (selection == null || attempts.length === 0) return unchanged
+  const context = attemptContextFor(previous.testSlug)
+  const keys = context ? [context.key, ...(context.other ? [context.other] : [])] : [...new Set(attempts.flatMap((a) => Object.keys(a)))]
+  const changed = keys.filter((key) => previous.values[key] !== values[key])
+  if (changed.length === 0) return unchanged
+
+  const invalid = new Set(previous.protocol.invalidAttempts.map((a) => a.index))
+  const next = attempts.map((a) => ({ ...a }))
+  const corrected = context != null && (selection === 'best' || selection === 'worst') && changed.every((key) => {
+    if (previous.values[key] == null || values[key] == null) return false
+    const holding = (value: number) => attempts.flatMap((a, i) => (!invalid.has(i) && a[key] === value ? [i] : []))
+    // Zwei gleiche Versuche oder der neue Wert steht schon da: welcher falsch war, ist offen.
+    const counted = holding(previous.values[key])
+    if (counted.length !== 1 || holding(values[key]).length > 0) return false
+    next[counted[0]][key] = values[key]
+    return true
+  })
+  if (corrected) {
+    const counted = aggregateAttempts(next.filter((_, i) => !invalid.has(i)), selection, context)
+    if (counted && keys.every((key) => counted[key] === values[key])) return { attempts: next, attemptSelection: selection }
+  }
+  return { attempts, attemptSelection: selection === 'best' ? null : selection }
+}
+
+/**
  * Standardregel je Test.
  *
  * Derzeit für alle Tests der beste Versuch: jeder Test im Katalog fragt nach

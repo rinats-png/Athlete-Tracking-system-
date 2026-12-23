@@ -1,5 +1,5 @@
 import { athleteRows, type AthleteRow, type AttentionReason } from '@/domain/coach'
-import { groupHeatmap, type HeatmapCell, type HeatmapColumn } from '@/domain/groupHeatmap'
+import { patternKnown, unratedColumns, groupHeatmap, type HeatmapCell, type HeatmapColumn } from '@/domain/groupHeatmap'
 import type { StoredAthlete, StoredTestDay } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
 
@@ -63,6 +63,10 @@ export interface CoachToday {
   priority: PriorityAthlete[]
   matrix: TodayMatrix | null
   pattern: TodayPattern | null
+  /** Gemessene Achsen der Gruppe, solange niemand eingestuft ist: der Grund für ein fehlendes Muster. */
+  patternUnrated: number
+  /** Falsch, solange niemand aktuell eingestuft ist: dann gibt es zu einem Muster keine Aussage. */
+  patternKnown: boolean
   testDay: UpcomingTestDay | null
 }
 
@@ -135,5 +139,5 @@ export function coachToday(athletes: StoredAthlete[], testDays: StoredTestDay[],
     ? { id: next.id, title: next.title, plannedOn: next.plannedOn, athletes: next.athleteIds.length, stations: next.testSlugs.length, firstTestSlug: next.testSlugs[0] ?? null }
     : null
 
-  return { week: weekOf(asOf), status, priority, matrix, pattern, testDay }
+  return { week: weekOf(asOf), status, priority, matrix, pattern, patternUnrated: group ? unratedColumns(group) : 0, patternKnown: group != null && patternKnown(group), testDay }
 }

@@ -11,7 +11,7 @@ import { RadarProfile } from '@/components/charts/RadarProfile'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { RatingWord } from '@/features/shared/RatingScale'
 import { ScoreSummary } from '@/features/shared/ScoreSummary'
-import { performanceScore } from '@/domain/performanceScore'
+import { performanceScore, unratedAxesBlocking } from '@/domain/performanceScore'
 import { BenchmarkRow } from '@/features/shared/BenchmarkRow'
 import { useLocale } from '@/features/shared/useLocale'
 import { ratingContextOf, disciplineIdsOf } from '@/features/shared/profileContext'
@@ -90,6 +90,7 @@ export function AnalysisHome() {
     )
   }
 
+  const unrated = unratedAxesBlocking(axes, 1)
   const potential = weak[0] ?? axes.find((a) => !a.hasData) ?? null
   const shownStrengths =
     strong.length > 0
@@ -118,7 +119,7 @@ export function AnalysisHome() {
             </p>
           </div>
         ) : (
-          <p className="relative mt-1.5 text-[14px] text-ink-secondary">{t('insights.noFindings')}</p>
+          <p className="relative mt-1.5 text-[14px] text-ink-secondary">{unrated > 0 ? t('overview.unrated', { count: unrated }) : t('insights.noFindings')}</p>
         )}
       </section>
 
@@ -132,7 +133,7 @@ export function AnalysisHome() {
                 <RatingWord level={ratingFromPercentile(f.score)} />
               </li>
             ))}
-            {shownStrengths.length === 0 && <li className="px-4 py-3 text-[13px] text-ink-secondary">{t('overview.noStrengths')}</li>}
+            {shownStrengths.length === 0 && <li className="px-4 py-3 text-[13px] text-ink-secondary">{unrated > 0 ? t('overview.unrated', { count: unrated }) : t('overview.noStrengths')}</li>}
           </ul>
         </Panel>
         <Panel float>

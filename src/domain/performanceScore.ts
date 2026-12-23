@@ -98,6 +98,16 @@ export function axisCoverage(axes: RadarAxis[]): { rated: number; measuredUnrate
 }
 
 /**
+ * Gemessene Achsen ohne Einstufung, wenn sie allein eine Aussage verhindern,
+ * die `needed` eingestufte Achsen braucht. 0 heisst, der Grund liegt woanders:
+ * genug eingestuft oder zu wenig gemessen.
+ */
+export function unratedAxesBlocking(axes: RadarAxis[], needed: number): number {
+  const { rated, measuredUnrated } = axisCoverage(axes)
+  return rated < needed && rated + measuredUnrated >= needed ? measuredUnrated : 0
+}
+
+/**
  * Wie viele belegte Achsen noch fehlen, bis eine Zusammenfassung entsteht.
  * Damit kann die App sagen, was sie braucht, statt nur ein Feld leer zu lassen.
  */

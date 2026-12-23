@@ -28,7 +28,7 @@ import { ScoreSummary } from '@/features/shared/ScoreSummary'
 import { PerformanceOrb } from '@/components/signature/PerformanceOrb'
 import { ValueCard } from '@/components/signature/ValueCard'
 import { NextTestCard } from '@/components/signature/NextTestCard'
-import { performanceScore } from '@/domain/performanceScore'
+import { performanceScore, unratedAxesBlocking } from '@/domain/performanceScore'
 import { requirementGap } from '@/domain/requirementGap'
 import { LeverPanel } from './LeverPanel'
 import { BetweenTestsPanel } from './BetweenTestsPanel'
@@ -101,6 +101,7 @@ export function OverviewScreen() {
           .sort((a, b) => (b.score ?? 0) - (a.score ?? 0))
           .slice(0, 2)
           .map((a) => ({ axisId: a.axisId, score: a.score as number }))
+  const unrated = unratedAxesBlocking(axes, 1)
   const score = useMemo(() => performanceScore(axes), [axes])
   const gap = useMemo(() => requirementGap(axes, profile.disciplineId), [axes, profile.disciplineId])
   /**
@@ -231,10 +232,10 @@ export function OverviewScreen() {
 
       <div className="grid gap-4 md:grid-cols-2">
         <div className="grid gap-4">
-          <Panel>
+          <Panel data-testid="overview-strengths">
             <PanelHeader title={t('overview.strengths')} />
             {shownStrengths.length === 0 ? (
-              <p className="px-4 py-3 text-[13px] text-ink-secondary">{t('overview.noStrengths')}</p>
+              <p className="px-4 py-3 text-[13px] text-ink-secondary">{unrated > 0 ? t('overview.unrated', { count: unrated }) : t('overview.noStrengths')}</p>
             ) : (
               <ul className="divide-y divide-line">
                 {shownStrengths.map((finding) => (
@@ -263,7 +264,7 @@ export function OverviewScreen() {
                   )}
                 </>
               ) : (
-                <p className="text-[13px] text-ink-secondary">{t('overview.axisUnmeasured')}</p>
+                <p className="text-[13px] text-ink-secondary">{unrated > 0 ? t('overview.unrated', { count: unrated }) : t('overview.axisUnmeasured')}</p>
               )}
               <Button asChild variant="outline" size="sm" className="mt-3">
                 <Link to="/analyse">
