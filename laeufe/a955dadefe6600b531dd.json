@@ -1,0 +1,12 @@
+{
+ "schluessel": "a955dadefe6600b531dd",
+ "commit": "9e69e788",
+ "baum": "0ec6b0c810d3e399",
+ "projekt": "phone",
+ "tests": "tests/kunstzahlen.spec.ts -g ohne Sportart nennt",
+ "umwelt": [],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "status": "läuft",
+ "am": "2026-12-23T17:43Z"
+}
