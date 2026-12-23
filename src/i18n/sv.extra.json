@@ -4519,8 +4519,8 @@
         "reverse_pyramid": "Omvänd pyramid"
       },
       "about": {
-        "gvt_10x10": "Tio set med tio repetitioner på samma vikt, 90 s vila. I två små studier gav tio set inte mer än fem.",
-        "volume_5x10": "Fem set med tio repetitioner på samma vikt, 90 s vila. Så tränade jämförelsegruppen i två små studier.",
+        "gvt_10x10": "Tio set med tio repetitioner, 90 s vila. I två små studier gav tio set inte mer än fem; där gjordes tio set bara i enstaka övningar.",
+        "volume_5x10": "Fem set med tio repetitioner, som i jämförelsegruppen i två små studier. 90 s vila är inställningen här; en av studierna anger 60–90 s.",
         "cluster": "Tre block med 3 × 2, 20 s vila i blocket, sedan full vila.",
         "rest_pause": "Ett set, 20 s vila, fortsätt med samma vikt, en gång till. Du skriver in repetitionerna.",
         "drop_sets": "Ett set, sedan lättare utan vila. Vikten är ett förslag, anpassa den.",
@@ -7495,7 +7495,7 @@
     },
     "sweat_rate_l_per_h": {
       "formula": "(kroppsmassa före − efter + druckna mängden) / timmar",
-      "note": "Urin och utandat vatten är inte avdragna. En massförlust över 2 % räknas i källan som märket för nedsatt uthållighetsprestation.",
+      "note": "Urin och utandat vatten är inte avdragna. Källan råder till att inte förlora mer än 2 % av kroppsmassan i vatten under träning, så att prestationen inte blir lidande.",
       "reference": "Sawka et al. (2007), ACSM Position Stand: Exercise and Fluid Replacement"
     },
     "hrv_rmssd_ms": {

@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import type { LibraryExercise, PlanWeek, ProgramIndex } from '../src/domain/libraryTypes'
 import type { StoredTrainingBlock, StoredWorkout } from '../src/lib/store/localStore'
-import { materializePlan } from '../src/domain/library'
+import { heldRules, materializePlan } from '../src/domain/library'
 import { customSession, type FreePick } from '../src/domain/freeSession'
 import { addDays, addExercise, addOwnSession, createOwnBlock, mondayOf, moveOccurrence, occurrences } from '../src/domain/trainingBlock'
 import { TRAINING_RULES } from '../src/data/trainingRules'
@@ -531,7 +531,8 @@ test.describe('A10 T6', () => {
     expect(index.plans.length).toBe(16)
     // Was der Plan vorgibt, ohne die beim Einlesen neu vergebenen Kennungen.
     const content = (b: StoredTrainingBlock) => b.sessions.map((s) => ({ day: s.day, weekFrom: s.weekFrom, weekTo: s.weekTo, kind: s.kind, title: s.title, intent: s.primaryIntent, blocks: s.blocks })).map((s) => JSON.stringify(s)).sort()
-    for (const p of index.plans) {
+    // Pläne mit zurückgehaltener Regel nimmt die App nicht neu an (quellenwortlaut.spec.ts).
+    for (const p of index.plans.filter((x) => heldRules(x, index.methodRules).length === 0)) {
       const block = materializePlan(p, weeksOf(p.plan_id), index, exercises, { id: `b-${p.plan_id}`.slice(0, 60), startDay: mondayOf(today()), now: new Date().toISOString(), disciplineId: null })
       await page.evaluate((b) => {
         const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)

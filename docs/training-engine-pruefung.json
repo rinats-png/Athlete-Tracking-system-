@@ -349,7 +349,7 @@
       ],
       "quelle_hinweis": "",
       "pruefstatus": "offen",
-      "befund": "Rhea & Alderman 2004 untersucht keine Blockperiodisierung. Issurin 2010 und 2016 (narrative Übersichten) beschreiben das Blockmodell; Autor ist Modellurheber. Blocklänge 2–6 Wochen ist Modellannahme.",
+      "befund": "Rhea & Alderman 2004 untersucht keine Blockperiodisierung. Issurin 2010 und 2016 (narrative Übersichten) beschreiben das Blockmodell; Autor ist Modellurheber. Blocklänge 2–6 Wochen ist Modellannahme. Einwand vom 23.12.2026: Issurin 2016 (nur Kurzfassung gelesen, kein frei zugänglicher Volltext gefunden) fand für einseitige Blöcke in Kampf- und Mannschaftssport bessere Fitnesswerte, aber keine bessere sportartspezifische Leistung; Blöcke mit mehreren abgestimmten Zielen waren herkömmlichem Training überlegen, auch bei Kraft- und Schnellkraftsportlern. Die Regel verlangt einen Schwerpunkt je Block und ist bis zur Fachprüfung zurückgehalten.",
       "technische_pruefung": {
         "maschinell": "nichts — die Werte werden nur im Plandetail angezeigt",
         "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/sportwissenschaft-r12.spec.ts:77"

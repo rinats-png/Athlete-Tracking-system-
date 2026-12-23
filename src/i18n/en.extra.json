@@ -4519,8 +4519,8 @@
         "reverse_pyramid": "Reverse pyramid"
       },
       "about": {
-        "gvt_10x10": "Ten sets of ten at the same load, 90 s rest. In two small studies, ten sets brought no more than five.",
-        "volume_5x10": "Five sets of ten at the same load, 90 s rest. This is how the comparison group trained in two small studies.",
+        "gvt_10x10": "Ten sets of ten, 90 s rest. In two small studies, ten sets brought no more than five; there, ten sets were done only for some exercises.",
+        "volume_5x10": "Five sets of ten, as in the comparison group of two small studies. 90 s rest is the setting here; one of the studies gives 60–90 s.",
         "cluster": "Three blocks of 3 × 2, 20 s rest within the block, then the full rest.",
         "rest_pause": "One set, 20 s rest, continue at the same load, once more. You enter the reps.",
         "drop_sets": "One set, then lighter without rest. The load is a suggestion, adjust it.",
@@ -7495,7 +7495,7 @@
     },
     "sweat_rate_l_per_h": {
       "formula": "(body mass before − after + amount drunk) / hours",
-      "note": "Urine and respiratory water are not subtracted. In the source, a mass loss over 2 % is the mark for impaired endurance performance.",
+      "note": "Urine and respiratory water are not subtracted. The source advises losing no more than 2 % of body mass as water during exercise, so that performance does not suffer.",
       "reference": "Sawka et al. (2007), ACSM Position Stand: Exercise and Fluid Replacement"
     },
     "hrv_rmssd_ms": {

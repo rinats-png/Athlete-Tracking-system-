@@ -1,7 +1,7 @@
 import { coreSlugs, type Discipline } from '@/data/sportProfiles'
 import { MAX_REQUIRED_TESTS } from '@/data/coachSettings'
 import { EMPTY_MAX_AGE, resolveMaxAge, type MaxAgeSettings } from '@/domain/testMaxAge'
-import { DIMS_OF_GOAL, FIT_ORDER, hasGear, planFit, planReviewed, type PlanFit } from '@/domain/library'
+import { DIMS_OF_GOAL, FIT_ORDER, hasGear, heldRules, planFit, planReviewed, type PlanFit } from '@/domain/library'
 import type { LibraryExercise, MethodRule, PlanHead, PlanWeek } from '@/domain/libraryTypes'
 import type { GateResult } from '@/domain/planGate'
 import type { RequirementGap } from '@/domain/requirementGap'
@@ -196,6 +196,7 @@ export function coachRecommendation(input: CoachInput): CoachResult {
 
   const candidates: (PlanRecommendation & { penalty: number })[] = []
   for (const plan of input.plans) {
+    if (heldRules(plan, input.rules).length > 0) continue
     const fit = planFit(plan.goal, input.discipline)
     if (fit == null || fit === 'other') continue
     const reasons: Reason[] = [{ code: fit === 'match' ? 'fit_match' : 'fit_supports', params: { goal: plan.goal } }]

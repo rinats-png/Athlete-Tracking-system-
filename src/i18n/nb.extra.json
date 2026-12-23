@@ -4519,8 +4519,8 @@
         "reverse_pyramid": "Omvendt pyramide"
       },
       "about": {
-        "gvt_10x10": "Ti sett med ti repetisjoner på samme vekt, 90 s pause. I to små studier ga ti sett ikke mer enn fem.",
-        "volume_5x10": "Fem sett med ti repetisjoner på samme vekt, 90 s pause. Slik trente sammenligningsgruppen i to små studier.",
+        "gvt_10x10": "Ti sett med ti repetisjoner, 90 s pause. I to små studier ga ti sett ikke mer enn fem; der ble ti sett bare brukt i enkelte øvelser.",
+        "volume_5x10": "Fem sett med ti repetisjoner, som i sammenligningsgruppen i to små studier. 90 s pause er innstillingen her; en av studiene oppgir 60–90 s.",
         "cluster": "Tre blokker med 3 × 2, 20 s pause i blokken, deretter full pause.",
         "rest_pause": "Ett sett, 20 s pause, videre med samme vekt, en gang til. Du skriver inn repetisjonene.",
         "drop_sets": "Ett sett, så lettere uten pause. Vekten er et forslag, tilpass den.",
@@ -7495,7 +7495,7 @@
     },
     "sweat_rate_l_per_h": {
       "formula": "(kroppsmasse før − etter + drikkemengde) / timer",
-      "note": "Urin og utåndet vann er ikke trukket fra. Et massetap over 2 % regnes i kilden som merket for nedsatt utholdenhetsprestasjon.",
+      "note": "Urin og utåndet vann er ikke trukket fra. Kilden råder til ikke å tape mer enn 2 % av kroppsmassen som vann under trening, så prestasjonen ikke blir dårligere.",
       "reference": "Sawka et al. (2007), ACSM Position Stand: Exercise and Fluid Replacement"
     },
     "hrv_rmssd_ms": {

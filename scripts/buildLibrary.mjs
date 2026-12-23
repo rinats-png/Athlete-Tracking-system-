@@ -61,7 +61,8 @@ for (const c of corrections) {
  * Prüfstatus und Kennung sind gesperrt: «geprüft» trägt nur ein Mensch ein
  * (Regel 11), nie eine Korrekturliste.
  */
-const seedCorrections = JSON.parse(readFileSync(join(src, 'kydon_program_seed_korrekturen.json'), 'utf8')).corrections
+const seedFixes = JSON.parse(readFileSync(join(src, 'kydon_program_seed_korrekturen.json'), 'utf8'))
+const seedCorrections = seedFixes.corrections
 for (const c of seedCorrections) {
   // Ziel: eine Methodenregel (`rule_id`) oder ein Test des Katalogs (`test_id`,
   // R12.15 M1) oder ein Plan (`plan_id`). Für Tests sind nur die
@@ -72,9 +73,22 @@ for (const c of seedCorrections) {
   const id = c.plan_id ?? c.test_id ?? c.rule_id
   if (!r) throw new Error(`Seed-Korrektur ${c.nr}: ${isPlan ? 'Plan' : isTest ? 'Test' : 'Regel'} ${id} fehlt`)
   const allowed = isPlan ? c.field === 'conflict_guard_notes' : isTest ? ['typical_error', 'measurement_error_note'].includes(c.field) : !['rule_id', 'method_id', 'review_status'].includes(c.field)
+  // `evidence_note` fehlt in der Rohquelle bei manchen Regeln; dann steht `from: null`.
+  if (!(c.field in r) && c.field === 'evidence_note' && !isPlan && !isTest) r.evidence_note = null
   if (!allowed || !(c.field in r)) throw new Error(`Seed-Korrektur ${c.nr}: Feld ${c.field} unzulässig`)
   if (JSON.stringify(r[c.field]) !== JSON.stringify(c.from)) throw new Error(`Seed-Korrektur ${c.nr} ${id}.${c.field}: alter Wert passt nicht`)
   r[c.field] = c.to
+}
+
+/**
+ * Zurückgehaltene Regeln (`holds`): ein fachlicher Einwand steht aus. Kein Bau
+ * bietet einen Plan mit so einer Regel an (`libraryPlanUsable`), auch nicht die
+ * Vorschau. Aufheben kann das nur die Fachprüfung, zusammen mit dem Prüfstatus.
+ */
+for (const h of seedFixes.holds) {
+  const r = seed.method_rules.find((x) => x.rule_id === h.rule_id)
+  if (!r || !h.since || !h.reason) throw new Error(`Zurückhaltung ${h.rule_id}: Regel, Datum oder Grund fehlt`)
+  r.review_hold = { since: h.since, reason: h.reason }
 }
 
 const LINK = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g

@@ -212,5 +212,7 @@ test('Fertige Pläne: fehlende ungeprüfte Programme werden genannt, nicht versc
   await page.goto('/plan/programme', { waitUntil: 'domcontentloaded' })
   await expect(page.getByTestId('prog-count')).toBeVisible()
   await expect(page.getByTestId('prog-PLN_STR_BASE_8W')).toHaveCount(PLAN_LIVE ? 0 : 1)
-  await expect(page.getByTestId('prog-hidden')).toHaveCount(PLAN_LIVE ? 1 : 0)
+  // Auch in der Vorschau fehlt ein Plan: der mit der zurückgehaltenen Regel MR_TS2.
+  await expect(page.getByTestId('prog-PLN_PL_PEAK_8W')).toHaveCount(0)
+  await expect(page.getByTestId('prog-hidden')).toHaveCount(1)
 })
