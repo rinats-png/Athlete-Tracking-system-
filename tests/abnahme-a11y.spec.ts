@@ -559,7 +559,9 @@ for (const [wer, teil] of [['Athlet', 0], ['Athlet', 1], ['Trainer', 0]] as cons
       for (const b of BREITEN) {
         await page.setViewportSize({ width: b, height: 800 })
         await page.waitForTimeout(80)
-        const u = await umbruch(page)
+        let u = await umbruch(page)
+        // WebKit rechnet nach dem Umstellen teils verzögert neu: gewertet wird, was stehen bleibt.
+        for (let i = 0; i < 20 && (u.quer > 1 || u.abgeschnitten.some((x) => x.startsWith('ragt raus'))); i++) { await page.waitForTimeout(150); u = await umbruch(page) }
         if (u.quer > 1) quer.push(`${route} ${b}: +${u.quer}px`)
         for (const x of u.abgeschnitten) if (x.startsWith('ragt raus')) raus.push(`${route} ${b}: ${x}`)
       }
@@ -1145,7 +1147,8 @@ test('Neuigkeiten-Fenster: Liste mit der Tastatur rollbar', async ({ page }) => 
   expect(f.map((x) => x.regel)).toEqual([])
 })
 
-test('Suchfeld behält jedes getippte Zeichen (langsames Gerät, normales Tipptempo)', async ({ page }) => {
+test('Suchfeld behält jedes getippte Zeichen (langsames Gerät, normales Tipptempo)', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'die Drosselung der CPU gibt es nur in Chromium')
   await openStore(page, athlet().store)
   await lade(page, '/suche')
   const cdp = await page.context().newCDPSession(page)

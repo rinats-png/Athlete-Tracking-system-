@@ -512,7 +512,8 @@ test('CSV-Import mit Vorschau geht an die gewählte von zwei gleichnamigen Perso
 
 // --- Bedienzeiten, Sprachen, Breite, Farbschema, ohne Netz -----------------------------
 
-test('Bedienzeiten bei 250 Personen mit 4-fach gedrosselter CPU', async ({ page }) => {
+test('Bedienzeiten bei 250 Personen mit 4-fach gedrosselter CPU', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'die Drosselung der CPU gibt es nur in Chromium')
   test.setTimeout(400_000)
   const basis = bestand(250)
   const p = team(basis)
@@ -625,11 +626,29 @@ test('A13-3: 12 gleiche lange Namen bei 320 px – die Kennung ist überall ganz
   for (const pfad of ['/trainer/kiosk?test=grip_strength', '/trainer/testtag/tag-1', '/trainer/gruppentest?test=grip_strength']) {
     await geh(page, pfad)
     // Jedes Vorkommen einer Kennung: weder abgeschnitten noch rechts aus dem Bild.
-    const schlecht = await page.locator('main span, main p').evaluateAll((els) =>
-      els.filter((e) => e.children.length === 0 && /#[0-9A-Z]{4}/.test(e.textContent ?? '')).filter((e) => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().right > innerWidth).length)
-    const gefunden = await page.locator('main').getByText(/#[0-9A-Z]{4}/).count()
-    expect(gefunden, pfad).toBeGreaterThanOrEqual(12)
-    expect(schlecht, pfad).toBe(0)
+    const messen = () => page.locator('main span, main p').evaluateAll((els) => {
+      // Nur Dargestelltes: Texte für den Ausdruck haben auf dem Bildschirm keine Fläche.
+      const da = els.filter((e) => e.children.length === 0 && /#[0-9A-Z]{4}/.test(e.textContent ?? '') && e.getClientRects().length > 0)
+      const schlecht = da.filter((e) => {
+        // Bei Inline-Elementen ist clientWidth immer 0; dort zählt, ob ein Elternteil abschneidet.
+        if (getComputedStyle(e).display !== 'inline' && e.scrollWidth > e.clientWidth + 1) return true
+        const r = e.getBoundingClientRect()
+        if (r.right > innerWidth) return true
+        for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) {
+          const o = p.getBoundingClientRect()
+          if (/hidden|clip/.test(getComputedStyle(p).overflowX) && (r.right > o.right + 1 || r.left < o.left - 1)) return true
+        }
+        return false
+      })
+      return { sichtbar: da.length, schlecht: schlecht.length }
+    })
+    const m = await messen()
+    expect(m.sichtbar, pfad).toBeGreaterThanOrEqual(12)
+    expect(m.schlecht, pfad).toBe(0)
     expect(await quer(page), pfad).toBeLessThanOrEqual(1)
+    if (!pfad.includes('kiosk')) continue
+    // Gegenprobe: schneidet die Zeile ab wie vor der Behebung, meldet die Messung alle zwölf.
+    await page.addStyleTag({ content: '[data-testid="kiosk-list"] button span { white-space: nowrap; overflow: hidden }' })
+    expect((await messen()).schlecht, 'Gegenprobe').toBeGreaterThanOrEqual(12)
   }
 })
