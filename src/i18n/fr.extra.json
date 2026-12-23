@@ -6562,6 +6562,8 @@
     "notToday": "Règle KYDON, non vérifiée scientifiquement : Ne passe pas le test avec de la fièvre ou une infection. En cas de maladie cardiaque, de grossesse ou d’interdiction médicale de sport, demande d’abord un avis médical.",
     "time": {
       "about": "environ {{time}}",
+      "atLeast": "au moins {{time}}",
+      "noWarmup": "Sans échauffement : les consignes n’en mentionnent pas.",
       "upTo": "jusqu’à {{time}}",
       "part": {
         "warmup": "échauffement {{time}}",

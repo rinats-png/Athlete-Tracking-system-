@@ -6562,6 +6562,8 @@
     "notToday": "KYDON-regel, inte vetenskapligt granskad: Testa inte med feber eller infektion. Vid hjärtsjukdom, under graviditet eller om en läkare har förbjudit dig att träna: rådgör med läkare först.",
     "time": {
       "about": "cirka {{time}}",
+      "atLeast": "minst {{time}}",
+      "noWarmup": "Utan uppvärmning: instruktionerna nämner ingen.",
       "upTo": "upp till {{time}}",
       "part": {
         "warmup": "uppvärmning {{time}}",

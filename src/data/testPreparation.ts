@@ -26,6 +26,8 @@ export interface TestTime {
   pause?: Seconds
   /** Nachmessung, zum Beispiel der Puls nach einer Minute. */
   after?: Seconds
+  /** Die Anleitung nennt eine Mindestzeit. */
+  atLeast?: true
   own?: OwnTime
   extra?: readonly ExtraTime[]
 }
@@ -79,7 +81,7 @@ const TIMES: readonly (readonly [TestTime, string])[] = [
   [{ test: 300, extra: ['warmup'] }, 'grappling_circuit_5min rope_climb'],
   [{ test: 120, pause: 90, extra: ['warmup'] }, 'fatigue_circuit_4x30s'],
   [{ ease: 300, test: 180, extra: ['warmup'] }, 'rope_skipping_3min run_3min_all_out'],
-  [{ test: 3600 }, 'hr_drift_test'],
+  [{ test: 3600, atLeast: true }, 'hr_drift_test'],
   [{ warmup: 900, test: 600 }, 'submax_efficiency_bike'],
   [{ test: 60, pause: 150, extra: ['warmup'] }, 'repeated_sprint_bike'],
   [{ pause: 600, own: 'distance', extra: ['warmup'] }, 'swim_css_test'],

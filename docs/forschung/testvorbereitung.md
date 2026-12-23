@@ -7,11 +7,12 @@ Erzeugt aus `testvorbereitung.json`; dieselben Angaben stehen in `src/data/testP
 ## Regeln
 
 - **Dauer** ist die Summe der Zeiten, die die Anleitung nennt. Was sie ohne Zeit verlangt, steht als «+ Aufwärmen», «+ die Versuche selbst» daneben und ist nicht geschätzt. Aufbau zählt nicht.
-- «Mindestens» in der Anleitung zählt mit dem genannten Wert. «Höchstens sechs Versuche» ergibt «bis zu».
+- «Mindestens» in der Anleitung zählt mit dem genannten Wert; gilt es dem ganzen Test (`hr_drift_test`), steht «mindestens» auch in der App.
+- Nennt die Anleitung eines maximalen Tests kein Aufwärmen, steht «Ohne Aufwärmen: Die Anleitung nennt keins» dabei. Ergänzt wird keins. «Höchstens sechs Versuche» ergibt «bis zu».
 - Die Dauer eines Laufs, eines Haltens oder eines Stufentests hängt von der Person ab. Dafür steht «deine Zeit über die Strecke» und Ähnliches, keine Zahl.
 - Gibt die Anleitung nichts her, fehlt die Zeile. Das betrifft 32 Tests. Bei 4 davon steht stattdessen die Zeitvorgabe der Vorschrift (`whole_body_isometric_force`, `ckcuest`, `isometric_adduction_single_leg`, `isometric_mid_thigh_pull`).
 - `docs/forschung/dauer/` nennt weitergehende Gesamtzeiten, die auf Annahmen beruhen. Sie sind hier bewusst nicht übernommen.
-- **Eignung** nennt Zielgruppe und Ausschlüsse nur aus der eigenen Beschreibung, dazu «braucht ein Institut» bei Labortests und «nicht an die Leistungsgrenze» bei den fünf Tests ohne Bestätigung. Sagt die Anleitung nichts Eigenes, fehlt die Zeile. Der Schutzhinweis «Teste nicht mit Fieber …» (`prep.notToday`) steht nur vor der Bestätigung im Test; «KYDON prüft nicht, ob dieser Test für dich geeignet ist» steht unter den Angaben jedes Tests.
+- **Eignung** nennt Zielgruppe und Ausschlüsse nur aus der eigenen Beschreibung, dazu «braucht ein Institut» bei Labortests und «nicht an die Leistungsgrenze» bei `hr_drift_test`, `submax_efficiency_bike` und `vt1_talk_test`, immer zusammen mit dem Schutzhinweis. Sagt die Anleitung nichts Eigenes, fehlt die Zeile. Der Schutzhinweis «Teste nicht mit Fieber …» (`prep.notToday`) steht auf der Startseite jedes Tests genau einmal, ausser bei den zwei Reaktionstests: vor der Bestätigung, bei den drei Tests ohne Bestätigung unter «Eignung»; «KYDON prüft nicht, ob dieser Test für dich geeignet ist» steht unter den Angaben jedes Tests.
 - **Altersgrenzen:** Im Katalog und in den Vorschriften steht bei keinem Test eine. Deshalb nennt die App keine. Altersspannen der Vergleichsgruppen sind keine Eignungsgrenze und stehen unter «Einordnung».
 
 ## Ausgelegte Stellen
@@ -102,7 +103,7 @@ Erzeugt aus `testvorbereitung.json`; dieselben Angaben stehen in `src/data/testP
 | Hindernisbahn (`obstacle_course_sim`) | deine Zeit für den ganzen Durchgang + Aufwärmen | «Aufwärmen mit steigender Belastung bis nahe an das erwartete Tempo.» · «Ein Versuch auf Zeit.» |
 | Bergauflauf (`uphill_run_test`) | deine Zeit über die Strecke + Aufwärmen | «Aufwärmen mit steigender Belastung bis nahe an das erwartete Tempo.» · «Ein Versuch auf Zeit.» |
 | Bergablauf (`downhill_run_test`) | deine Zeit über die Strecke + Aufwärmen | «Aufwärmen mit steigender Belastung bis nahe an das erwartete Tempo.» · «Ein Versuch auf Zeit.» |
-| Herzfrequenzdrift (`hr_drift_test`) | etwa 60 min | «Mindestens 60 Minuten» |
+| Herzfrequenzdrift (`hr_drift_test`) | mindestens 60 min | «Mindestens 60 Minuten» |
 | Submaximaler Effizienztest (`submax_efficiency_bike`) | etwa 25 min | «Zehn Minuten bei fest eingestellter Leistung» · «nach 15 Minuten Einfahren» |
 | Wiederholter Sprint auf dem Rad (`repeated_sprint_bike`) | etwa 4 min + Aufwärmen | «Sechs Sprints à 10 s» · «dazwischen 30 s locker» · «Allgemein aufwärmen» |
 | Rücken 100 m (`swim_100m_backstroke`) | deine Zeit über die Strecke + Aufwärmen | «Aufwärmen mit steigender Belastung bis nahe an das erwartete Tempo.» · «Ein Versuch auf Zeit.» |
@@ -194,4 +195,4 @@ Erzeugt aus `testvorbereitung.json`; dieselben Angaben stehen in `src/data/testP
 | Sandbag Lunges 100 m (`sandbag_lunges_100m`) | Gedacht für: HYROX | «Die HYROX-Station als Einzeltest.» |
 | Personenrettung ziehen (20 m) (`casualty_drag_20m`) | Gedacht für: Feuerwehr, Polizei, Militär | «Feuerwehr, Polizei, Militär und Rettungsdienst» |
 
-Dazu aus Kennfeldern: «Braucht Geräte oder Personal, die es meist nur in einem Institut gibt.» bei `setting: 'lab'` (`wingate_30s`, `lactate_step_test`, `trunk_peak_torque`, `peak_punch_force`, `powerkube_punch_power`, `vo2max_ergospirometry`, `force_velocity_jump_profile`, `fv_profile_ergometer`, `tethered_swim_30s`, `whole_body_isometric_force`, `eccentric_adductor_strength`, `isometric_adduction_single_leg`, `isometric_mid_thigh_pull`) und «Geht nach seiner Anleitung nicht an die Leistungsgrenze.» bei `hr_drift_test`, `reaction_choice_tap`, `reaction_simple_tap`, `submax_efficiency_bike`, `vt1_talk_test`.
+Dazu aus Kennfeldern: «Braucht Geräte oder Personal, die es meist nur in einem Institut gibt.» bei `setting: 'lab'` (`wingate_30s`, `lactate_step_test`, `trunk_peak_torque`, `peak_punch_force`, `powerkube_punch_power`, `vo2max_ergospirometry`, `force_velocity_jump_profile`, `fv_profile_ergometer`, `tethered_swim_30s`, `whole_body_isometric_force`, `eccentric_adductor_strength`, `isometric_adduction_single_leg`, `isometric_mid_thigh_pull`) und «Geht nach seiner Anleitung nicht an die Leistungsgrenze.» bei `hr_drift_test`, `submax_efficiency_bike`, `vt1_talk_test`.

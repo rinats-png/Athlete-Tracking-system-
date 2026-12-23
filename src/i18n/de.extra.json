@@ -6562,6 +6562,8 @@
     "notToday": "KYDON-Regel, nicht wissenschaftlich geprüft: Teste nicht mit Fieber oder Infekt. Bei Herzleiden, in der Schwangerschaft oder nach ärztlichem Sportverbot kläre den Test vorher ärztlich ab.",
     "time": {
       "about": "etwa {{time}}",
+      "atLeast": "mindestens {{time}}",
+      "noWarmup": "Ohne Aufwärmen: Die Anleitung nennt keins.",
       "upTo": "bis zu {{time}}",
       "part": {
         "warmup": "Aufwärmen {{time}}",

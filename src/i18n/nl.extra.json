@@ -6562,6 +6562,8 @@
     "notToday": "KYDON-regel, niet wetenschappelijk getoetst: Test niet bij koorts of een infectie. Overleg eerst met een arts bij een hartaandoening, tijdens zwangerschap of als een arts je sporten heeft verboden.",
     "time": {
       "about": "ongeveer {{time}}",
+      "atLeast": "minstens {{time}}",
+      "noWarmup": "Zonder warming-up: de instructies noemen er geen.",
       "upTo": "tot {{time}}",
       "part": {
         "warmup": "warming-up {{time}}",

@@ -931,7 +931,8 @@
   },
   "hr_drift_test": {
    "angabe": {
-    "test": 3600
+    "test": 3600,
+    "atLeast": true
    },
    "fundstellen": [
     "Mindestens 60 Minuten"

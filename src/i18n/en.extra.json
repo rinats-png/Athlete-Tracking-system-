@@ -6562,6 +6562,8 @@
     "notToday": "KYDON rule, not scientifically reviewed: Do not test with a fever or an infection. With a heart condition, during pregnancy or if a doctor has told you not to exercise, get medical clearance first.",
     "time": {
       "about": "about {{time}}",
+      "atLeast": "at least {{time}}",
+      "noWarmup": "Without warm-up: the instructions do not mention one.",
       "upTo": "up to {{time}}",
       "part": {
         "warmup": "warm-up {{time}}",

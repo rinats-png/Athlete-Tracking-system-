@@ -65,11 +65,21 @@ test('Summen: gerechnet, gerundet, ohne erfundene Teile', () => {
   expect(timeNeeded('run_5k')).toMatchObject({ total: { lo: 10, hi: 15, unit: 'min' }, own: 'distance' })
   expect(timeNeeded('grip_hang_time')).toMatchObject({ total: null, own: 'hold', extra: ['warmup'] })
   expect(timeNeeded('five_bound_test')).toBeNull()
+  expect(timeNeeded('hr_drift_test')).toMatchObject({ total: { lo: 60, hi: 60, unit: 'min' }, atLeast: true, noWarmup: false })
+})
+
+test('kein Aufwärmen in der Anleitung: bei maximalen Tests gesagt, nie ergänzt', () => {
+  const ohne = TEST_CATALOG.filter((t) => timeNeeded(t.slug)?.noWarmup)
+  expect(ohne.map((t) => t.slug)).toEqual(expect.arrayContaining(['special_judo_fitness_test', 'special_wrestling_fitness_test', 'punch_test_180s']))
+  for (const t of ohne) {
+    const texts = germanTexts(t.slug).filter((x) => /aufw[aä]rm/i.test(x))
+    expect(texts, t.slug).toEqual([])
+  }
 })
 
 test('Eignung: Leistungsgrenze, Labor und Zielgruppe', () => {
   expect(TEST_CATALOG.filter((t) => suitabilityOf(t)?.submaximal).map((t) => t.slug).sort())
-    .toEqual(['hr_drift_test', 'reaction_choice_tap', 'reaction_simple_tap', 'submax_efficiency_bike', 'vt1_talk_test'])
+    .toEqual(['hr_drift_test', 'submax_efficiency_bike', 'vt1_talk_test'])
   expect(suitabilityOf(getTest('wingate_30s')!)).toMatchObject({ lab: true, submaximal: false, notWhen: 'otherMax' })
   expect(suitabilityOf(getTest('strength_3rm')!)).toMatchObject({ only: 'experienced' })
   for (const slug of ['cooper_12min', 'back_squat_1rm', 'plank_hold']) expect(suitabilityOf(getTest(slug)!), slug).toBeNull()
@@ -101,8 +111,29 @@ test('Bildschirm: Dauer als «etwa» und als Angabe von KYDON, Eignung nur mit E
   await expect(field(page, 'duration')).toContainText('Bis zu 25 min + Aufwärmen + die Versuche selbst')
   await open(page, 'special_judo_fitness_test')
   await expect(field(page, 'suitability')).toContainText('Gedacht für: Judo')
-  await open(page, 'vt1_talk_test')
-  await expect(field(page, 'suitability')).toContainText('nicht an die Leistungsgrenze')
+  await open(page, 'hr_drift_test')
+  await expect(field(page, 'duration')).toContainText('Mindestens 60 min')
+  await open(page, 'special_judo_fitness_test')
+  await expect(field(page, 'duration')).toContainText('Ohne Aufwärmen: Die Anleitung nennt keins.')
+  for (const slug of ['vt1_talk_test', 'hr_drift_test', 'submax_efficiency_bike']) for (const details of [true, false]) {
+    await open(page, slug, details)
+    await expect(field(page, 'suitability')).toContainText('nicht an die Leistungsgrenze')
+    await expect(field(page, 'suitability')).toContainText('Teste nicht mit Fieber')
+  }
+})
+
+test('Startseite jedes Tests: Schutzhinweis genau einmal, bei den zwei Reaktionstests nicht', async ({ page }) => {
+  test.setTimeout(240_000)
+  await openGuest(page)
+  const wrong: string[] = []
+  for (const t of TEST_CATALOG) {
+    await page.goto(`/tests/${t.slug}`, { waitUntil: 'domcontentloaded' })
+    await expect(page.getByRole('heading', { level: 1, name: t.name.de, exact: true })).toBeVisible()
+    await page.getByTestId('preparation').waitFor()
+    const n = await page.getByText('Teste nicht mit Fieber').count()
+    if (n !== (t.slug.startsWith('reaction_') ? 0 : 1)) wrong.push(`${t.slug}: ${n}`)
+  }
+  expect(wrong).toEqual([])
 })
 
 test('Bildschirm: ohne ableitbare Dauer fehlt die Zeile, eine Zeitvorgabe der Vorschrift bleibt', async ({ page }) => {

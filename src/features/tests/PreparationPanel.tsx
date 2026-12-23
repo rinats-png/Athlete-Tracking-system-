@@ -125,7 +125,7 @@ const showSpan = ({ lo, hi, unit }: TimeSpan, t: TFunction) =>
 function TimeLines({ time }: { time: TimeNeeded }) {
   const { t } = useTranslation()
   const sum = [
-    ...(time.total ? [time.total.lo == null ? showSpan(time.total, t) : t('prep.time.about', { time: showSpan(time.total, t) })] : []),
+    ...(time.total ? [time.total.lo == null ? showSpan(time.total, t) : t(time.atLeast ? 'prep.time.atLeast' : 'prep.time.about', { time: showSpan(time.total, t) })] : []),
     ...(time.own ? [t(`prep.time.own.${time.own}`)] : []),
     ...time.extra.map((key) => t(`prep.time.extra.${key}`)),
   ].join(' + ')
@@ -133,6 +133,7 @@ function TimeLines({ time }: { time: TimeNeeded }) {
   return (
     <>
       <span className="block">{sum.charAt(0).toLocaleUpperCase() + sum.slice(1)}</span>
+      {time.noWarmup && <span className="block">{t('prep.time.noWarmup')}</span>}
       {parts.length > 0 && <span className="block text-[12px]">{parts.join(' · ')}</span>}
       <span className="block text-[12px] text-ink-muted">{t('prep.time.note')}</span>
     </>
@@ -147,7 +148,8 @@ function suitabilityLines(fit: Suitability, t: TFunction, locale: ReturnType<typ
     ...(fit.only ? [t(`prep.fit.${fit.only}`)] : []),
     ...(fit.lab ? [t('prep.fit.lab')] : []),
     ...(fit.notWhen ? [t(`prep.fit.${fit.notWhen}`)] : []),
-    ...(fit.submaximal ? [t('prep.fit.submaximal')] : []),
+    // Nie ohne den Schutzhinweis: Der Satz allein läse sich wie eine Entwarnung.
+    ...(fit.submaximal ? [t('prep.fit.submaximal'), t('prep.notToday')] : []),
   ]
 }
 

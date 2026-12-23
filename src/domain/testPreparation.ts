@@ -1,5 +1,5 @@
 import { TEST_FIT, TEST_TIMES, type ExtraTime, type OwnTime, type Seconds, type TestFit } from '@/data/testPreparation'
-import { startsWithoutConfirmation } from '@/domain/testEffort'
+import { lowEffortIsFine, startsWithoutConfirmation } from '@/domain/testEffort'
 
 /**
  * Zeitbedarf und Eignung vor dem Test, nur aus der eigenen Anleitung.
@@ -21,6 +21,10 @@ export interface TimeNeeded {
   total: TimeSpan | null
   parts: { key: TimePart; span: TimeSpan }[]
   own: OwnTime | null
+  /** Die Anleitung sagt «mindestens». */
+  atLeast: boolean
+  /** Maximaler Test, dessen Anleitung kein Aufwärmen nennt: Die Angabe sagt es dazu, statt zu kurz zu wirken. */
+  noWarmup: boolean
   extra: readonly ExtraTime[]
 }
 
@@ -51,6 +55,8 @@ export function timeNeeded(slug: string): TimeNeeded | null {
     total: given.length ? { ...totalSpan(sum), ...(openBelow ? { lo: null } : {}) } : null,
     parts: given.map(({ key, range }) => ({ key, span: partSpan(range) })),
     own: time.own ?? null,
+    atLeast: time.atLeast ?? false,
+    noWarmup: time.warmup == null && !time.extra?.includes('warmup') && !startsWithoutConfirmation(slug),
     extra: time.extra ?? [],
   }
 }
@@ -58,17 +64,19 @@ export function timeNeeded(slug: string): TimeNeeded | null {
 export interface Suitability extends TestFit {
   /** Braucht Geräte oder Personal, die es meist nur in einem Institut gibt (`setting: 'lab'`). */
   lab: boolean
-  /** Geht laut Anleitung nicht an die Leistungsgrenze; die Ausnahme unter den Tests. */
+  /** Körperlicher Test, der laut Anleitung nicht an die Leistungsgrenze geht. Hat keine Bestätigung, deshalb steht der Schutzhinweis hier. */
   submaximal: boolean
 }
 
 /**
  * Nur, was für diesen Test etwas Eigenes sagt; sonst `null`, und die Zeile
- * entfällt. Der allgemeine Schutzhinweis steht vor der Bestätigung im Test.
+ * entfällt. Der allgemeine Schutzhinweis steht vor der Bestätigung im Test;
+ * wo es keine gibt, hier.
  */
 export function suitabilityOf(test: { slug: string; setting?: 'field' | 'lab' }): Suitability | null {
   const own: TestFit | undefined = TEST_FIT[test.slug]
   const lab = test.setting === 'lab'
-  const submaximal = startsWithoutConfirmation(test.slug)
+  // Ohne die zwei Reaktionstests: Sie belasten nicht.
+  const submaximal = startsWithoutConfirmation(test.slug) && lowEffortIsFine(test.slug)
   return own || lab || submaximal ? { ...own, lab, submaximal } : null
 }

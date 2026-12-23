@@ -6562,6 +6562,8 @@
     "notToday": "Regla de KYDON, sin revisión científica: No hagas el test con fiebre o una infección. Si tienes una enfermedad cardíaca, estás embarazada o un médico te ha prohibido hacer deporte, consulta antes con un médico.",
     "time": {
       "about": "unos {{time}}",
+      "atLeast": "al menos {{time}}",
+      "noWarmup": "Sin calentamiento: las instrucciones no mencionan ninguno.",
       "upTo": "hasta {{time}}",
       "part": {
         "warmup": "calentamiento {{time}}",
