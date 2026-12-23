@@ -990,7 +990,10 @@ test.describe('Trend und Analyse', () => {
       close(g.start, start, 0)
       close(g.current, current, 0)
       close(g.remaining, reached ? 0 : Math.abs(goal - current), 0.00501)
-      if (reached) close(g.percent, 100, 0)
+      // Schon am Ausgangswert erfüllt heisst: keine Strecke, also kein Anteil.
+      const metAtStart = lower ? start <= goal : start >= goal
+      if (metAtStart) expect(g.percent).toBeNull()
+      else if (reached) close(g.percent, 100, 0)
       else if (goal === start) expect(g.percent).toBeNull()
       else {
         const share = (current - start) / (goal - start)
