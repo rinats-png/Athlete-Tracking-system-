@@ -49,7 +49,7 @@ export function CameraExerciseList({ onPick, limit = 40 }: { onPick: (e: Countab
     <>
       <label className="mt-4 block text-[13px]">
         <span className="label-tag">{t('free.search')}</span>
-        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} data-testid="camera-search" className="mt-1.5 block min-h-11 w-full rounded-md border border-line bg-surface px-3 text-[16px]" />
+        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} data-testid="camera-search" className="mt-1.5 block min-h-11 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
       </label>
       {!countable && <p className="mt-3 text-[14px] text-ink-secondary">{t('lib.loading')}</p>}
       <ul className="mt-3 divide-y divide-line rounded-2xl bg-surface">
@@ -58,7 +58,7 @@ export function CameraExerciseList({ onPick, limit = 40 }: { onPick: (e: Countab
             <button type="button" onClick={() => onPick(e)} data-testid={`camera-ex-${e.id}`} className="flex min-h-14 w-full items-center gap-3 px-4 py-2 text-left">
               <Thumb src={exerciseThumbImage(e.id)} className="size-10" />
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[15px]">{e.name}</span>
+                <span className="block text-[15px] leading-snug hyphens-auto [overflow-wrap:anywhere]">{e.name}</span>
                 <span className="block text-[12px] text-ink-secondary">{label(e.rule)}</span>
               </span>
               <Camera size={18} aria-hidden className="text-accent-text" />

@@ -6,7 +6,6 @@ import { ArrowRight, CalendarRange, Gauge, Play, Users, Activity, Lightbulb, Tim
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
-import { KydonCurve } from '@/components/kydon/KydonFormen'
 import { RadarProfile } from '@/components/charts/RadarProfile'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { RatingWord } from '@/features/shared/RatingScale'
@@ -102,24 +101,18 @@ export function AnalysisHome() {
       <ScreenHeader eyebrow={t('analysisHome.eyebrow')} title={t('analysisHome.title')} intro={t('analysisHome.intro')} />
       <AnalysisTabs active="profile" />
 
-      {/*
-       * Analyse-Muster der Vorlage (63461, kleines Bild «Analyse»): genau ein
-       * Blickfang — das grösste Potenzial als breite Glasfläche mit ruhiger
-       * Welle am Fuss (Dekoration, keine Zeitreihe). Darunter Stärken und
-       * Empfehlung als ruhige Flächen mit geraden Leselinien.
-       */}
-      <section className="k-glass relative mb-3 overflow-hidden px-5 pt-4 pb-12" data-testid="analysis-potential">
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[46%]"><KydonCurve type="week" /></div>
-        <h2 className="relative text-[14px] font-medium text-ink-secondary">{t('overview.potential')}</h2>
+      {/* Ein Blickfang: das grösste Potenzial. Darunter Stärken und Empfehlung. */}
+      <section className="panel mb-3 p-[18px]" data-testid="analysis-potential">
+        <h2 className="eyebrow">{t('overview.potential')}</h2>
         {potential ? (
-          <div className="relative">
+          <div>
             <p className="mt-1.5 text-[27px] leading-[1.15] font-semibold tracking-[-0.02em] text-ink hyphens-auto [overflow-wrap:anywhere]">{axisLabel(potential.axisId, t, locale)}</p>
             <p className="mt-1.5 max-w-[34ch] text-[14px] leading-snug text-ink-secondary">
               {'hasData' in potential && !potential.hasData ? t('overview.potentialUnmeasured') : t('overview.potentialBody')}
             </p>
           </div>
         ) : (
-          <p className="relative mt-1.5 text-[14px] text-ink-secondary">{t('insights.noFindings')}</p>
+          <p className="mt-1.5 text-[14px] text-ink-secondary">{t('insights.noFindings')}</p>
         )}
       </section>
 
@@ -142,7 +135,7 @@ export function AnalysisHome() {
           <PanelHeader title={t('analysisHome.recommendation')} />
           {suggestion && suggestedTest ? (
             <div className="px-4 py-3">
-              <p className="text-[21px] leading-tight font-semibold tracking-[-0.01em]">{pick(suggestedTest.name, locale)}</p>
+              <p className="text-[21px] leading-tight font-semibold tracking-[-0.01em] hyphens-auto [overflow-wrap:anywhere]">{pick(suggestedTest.name, locale)}</p>
               <p className="mt-2 text-[13px] leading-relaxed text-ink-secondary">
                 <span className="label-tag mr-1.5">{t('analysisHome.reasonLabel')}</span>
                 {suggestion.reasons.slice(0, 3).map((r) => t(`overview.reasons.${r}`)).join(' ')}
@@ -179,7 +172,7 @@ export function AnalysisHome() {
                 aria-label={t('analysisHome.chooseTest')}
                 value={activeSlug ?? ''}
                 onChange={(e) => setBenchmarkSlug(e.target.value)}
-                className="h-11 max-w-[200px] rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-2 text-[16px]"
+                className="h-11 max-w-full rounded-pill border border-line bg-surface-sunken px-3 text-[16px]"
               >
                 {measuredSlugs.map((slug) => (
                   <option key={slug} value={slug}>
@@ -215,7 +208,7 @@ export function AnalysisHome() {
           und nicht in der Navigation: Es ist eine Vertiefung der Analyse,
           keine eigene Ebene. Hinter der Stufe Elite — der Gate an der Route
           sagt es, wenn sie fehlt. */}
-      <RowGroup className="mt-4">
+      <RowGroup className="mt-4 hyphens-auto [overflow-wrap:anywhere]">
         <Row to="/analyse/jahr" lead={<RowThumb><CalendarRange aria-hidden /></RowThumb>} title={t('year.title', { year: new Date().getFullYear() })} sub={t('year.intro')} />
         <Row to="/hinweise" lead={<RowThumb><Lightbulb aria-hidden /></RowThumb>} title={t('hints.title')} sub={t('hints.summarySub')} />
         <Row to="/belastung" lead={<RowThumb><Activity aria-hidden /></RowThumb>} title={t('load.title')} sub={t('load.eyebrow')} />
@@ -224,7 +217,7 @@ export function AnalysisHome() {
         <Row to="/community" lead={<RowThumb><Users aria-hidden /></RowThumb>} title={t('analysisHome.community')} sub={t('analysisHome.communityHint')} />
       </RowGroup>
 
-      <h2 className="mt-8 mb-3 px-1 text-[17px] font-semibold text-ink">{t('analysisHome.deepDive')}</h2>
+      <h2 className="section-title mt-8">{t('analysisHome.deepDive')}</h2>
       <AnalysisDeepDive />
     </>
   )

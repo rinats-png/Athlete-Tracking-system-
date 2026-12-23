@@ -24,6 +24,8 @@ import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
 import type { StoredPlannedSession } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
+import { SafetyNote, SafetyTags } from '@/features/library/SafetyNote'
+import { safetyIdOfBlock } from '@/domain/exerciseCaution'
 
 /**
  * Aktiver Trainingsblock: Wochenprüfung, Einheiten mit Coach Override (Grund
@@ -46,7 +48,7 @@ export function BlockScreen() {
   const report = useMemo(() => (block ? blockReport(block, data.results, today) : null), [block, data.results, today])
 
   if (trainingPlanMode() === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
-  if (!block || !report) return <EmptyState title={t('block.title')} body={t('block.none')} action={<Link to="/plan/waehlen" className="inline-flex min-h-11 items-center text-accent-text underline">{t('block.toPlan')}</Link>} />
+  if (!block || !report) return <EmptyState title={t('block.title')} body={t('block.none')} action={<Link to="/plan/waehlen" className="k-action inline-flex min-h-12 items-center px-6 text-[15px] font-semibold">{t('block.toPlan')}</Link>} />
 
   const week = blockWeek(block, today)
   // Bibliothekspläne tragen jede Woche eigene Einheiten: gezeigt wird die laufende (vor dem Start Woche 1, danach die letzte).
@@ -83,16 +85,16 @@ export function BlockScreen() {
       />
 
       <p className="mb-3">
-        <Link to="/plan/kalender" data-testid="block-to-calendar" className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">
+        <Link to="/plan/kalender" data-testid="block-to-calendar" className="inline-flex min-h-11 items-center rounded-pill border border-line bg-surface-raised px-4 text-[14px] font-semibold text-ink">
           {t('cal.link')}
         </Link>
       </p>
 
       {!readOnly && (
-        <div className="mb-3 flex flex-wrap items-center gap-4">
+        <div className="mb-3 flex flex-wrap items-center gap-2">
           <PlanExportButton block={block} />
           <SaveTemplateButton block={block} />
-          {planAssignEnabled() && <Link to="/plan/zuweisen" data-testid="block-to-assign" className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">{t('assign.link')}</Link>}
+          {planAssignEnabled() && <Link to="/plan/zuweisen" data-testid="block-to-assign" className="inline-flex min-h-11 items-center rounded-pill border border-line bg-surface-raised px-4 text-[14px] font-semibold text-ink">{t('assign.link')}</Link>}
         </div>
       )}
 
@@ -118,7 +120,7 @@ export function BlockScreen() {
             </Link>
           </p>
         )}
-        <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">{t('block.checkNote')}</p>
+        <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('block.checkNote')}</p>
       </Panel>
 
       {block.libraryPlanId && !readOnly && <AdjustPanel block={block} />}
@@ -126,6 +128,7 @@ export function BlockScreen() {
 
       <Panel className="mb-4" data-testid="block-sessions">
         <PanelHeader title={block.libraryPlanId ? t('adapt.sessionsOfWeek', { n: shownWeek }) : t('block.sessions')} />
+        <SafetyNote ids={block.sessions.filter((s) => !s.removed && (!block.libraryPlanId || sessionInWeek(s, shownWeek, block.weeks))).flatMap((s) => s.blocks.map(safetyIdOfBlock))} className="mx-4 mb-2" />
         <ul>
           {[...block.sessions].filter((s) => !block.libraryPlanId || sessionInWeek(s, shownWeek, block.weeks)).sort((a, b) => a.day - b.day).map((s) => (
             <li key={s.id} className={cn('border-t border-line px-4 py-3 first:border-t-0', s.removed && 'opacity-60')} data-testid={`block-session-${s.id}`}>
@@ -150,12 +153,12 @@ export function BlockScreen() {
               {!readOnly && !s.removed && (
                 <label className="mt-1 flex flex-wrap items-center gap-2 text-[12px] text-ink-secondary">
                   <span>{t('cal.remind.sessionTime')}</span>
-                  <input type="time" value={s.time ?? ''} onChange={(e) => { const r = setSessionTime(block, s.id, e.target.value === '' ? null : e.target.value, new Date().toISOString()); if (r.ok) saveTrainingBlock(r.block) }} data-testid={`block-session-time-${s.id}`} className="min-h-11 rounded-md border border-line bg-surface px-2 text-[16px]" />
+                  <input type="time" value={s.time ?? ''} onChange={(e) => { const r = setSessionTime(block, s.id, e.target.value === '' ? null : e.target.value, new Date().toISOString()); if (r.ok) saveTrainingBlock(r.block) }} data-testid={`block-session-time-${s.id}`} className="min-h-11 rounded-[12px] border border-line-strong bg-surface-raised px-2 text-[16px]" />
                   {!s.time && <span>{block.defaultTime ? t('cal.remind.inheritAt', { time: block.defaultTime }) : t('cal.time.none')}</span>}
                 </label>
               )}
               {s.blocks.map((b, i) => (
-                <p key={i} className="mt-1 text-[14px]">{blockText(b, t)}</p>
+                <p key={i} className="mt-1 text-[14px]">{blockText(b, t)} <SafetyTags id={safetyIdOfBlock(b)} /></p>
               ))}
               <SessionWhy session={s} block={block} />
               {s.coachModified && (
@@ -167,7 +170,7 @@ export function BlockScreen() {
                 <div className="mt-2 space-y-2" data-testid="block-edit">
                   <label className="block text-[13px]">
                     <span className="label-tag">{t('block.newDay')}</span>
-                    <select value={day} onChange={(e) => setDay(Number(e.target.value))} data-testid="block-edit-day" className="mt-1.5 block min-h-11 rounded-md border border-line bg-surface px-3 text-[16px]">
+                    <select value={day} onChange={(e) => setDay(Number(e.target.value))} data-testid="block-edit-day" className="mt-1.5 block min-h-11 rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]">
                       {[1, 2, 3, 4, 5, 6, 7].map((n) => (
                         <option key={n} value={n}>{t(`plan.day.${n}`)}</option>
                       ))}
@@ -175,7 +178,7 @@ export function BlockScreen() {
                   </label>
                   <label className="block text-[13px]">
                     <span className="label-tag">{t('block.reason')}</span>
-                    <input type="text" maxLength={200} value={reason} onChange={(e) => setReason(e.target.value)} data-testid="block-edit-reason" className="mt-1.5 min-h-11 w-full rounded-md border border-line bg-surface px-3 text-[16px]" />
+                    <input type="text" maxLength={200} value={reason} onChange={(e) => setReason(e.target.value)} data-testid="block-edit-reason" className="mt-1.5 min-h-11 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
                   </label>
                   {error && <p className="text-[12px] text-red-600" data-testid="block-edit-error">{t(`block.error.${error}`)}</p>}
                   <div className="flex flex-wrap gap-2">
@@ -192,7 +195,7 @@ export function BlockScreen() {
             </li>
           ))}
         </ul>
-        <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">{t('block.overrideNote')}</p>
+        <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('block.overrideNote')}</p>
       </Panel>
 
       {next && (
@@ -244,7 +247,7 @@ export function BlockScreen() {
           </button>
         </div>
         )}
-        <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">{t('block.report.note')}</p>
+        <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('block.report.note')}</p>
       </Panel>
     </div>
   )

@@ -25,7 +25,7 @@ export function ConflictList({ conflicts, busy, onChoose }: { conflicts: Conflic
         const { rows, more } = deleted ? { rows: [], more: false } : differences(c.area, mine, c.theirs, t, locale)
         const name = several && c.area !== 'person' ? store.athletes.find((a) => a.id === c.athleteId)?.name : null
         return (
-          <li key={conflictKey(c)} className="rounded-[var(--radius-sm)] border border-warning/35 bg-warning/10 px-3 py-3" data-testid="conflict" data-area={c.area}>
+          <li key={conflictKey(c)} className="rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-3" data-testid="conflict" data-area={c.area}>
             <p className="label-tag">{[areaLabel(c.area, t), name].filter(Boolean).join(' · ')}</p>
             <p className="font-medium">{title}</p>
             {deleted ? (

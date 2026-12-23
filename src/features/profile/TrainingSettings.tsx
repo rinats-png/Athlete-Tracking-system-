@@ -35,7 +35,7 @@ export function TrainingSettings() {
             <legend className="text-[13px] text-ink-secondary">{t('profile.training.voiceKind')}</legend>
             <div className="mt-1 flex flex-wrap gap-2" role="radiogroup" aria-label={t('profile.training.voiceKind')}>
               {kinds.map(([k, label]) => (
-                <button key={k} type="button" role="radio" aria-checked={kind === k} onClick={() => { setKind(k); setVoiceKind(k) }} data-testid={`settings-voice-${k}`} className={kind === k ? 'min-h-11 rounded-pill bg-ink px-4 text-[14px] text-surface' : 'min-h-11 rounded-pill border border-line px-4 text-[14px]'}>
+                <button key={k} type="button" role="radio" aria-checked={kind === k} onClick={() => { setKind(k); setVoiceKind(k) }} data-testid={`settings-voice-${k}`} className={kind === k ? 'min-h-11 rounded-pill bg-accent px-4 text-[14px] font-medium text-accent-ink' : 'min-h-11 rounded-pill border border-line bg-surface-raised px-4 text-[14px]'}>
                   {label}
                 </button>
               ))}
@@ -52,7 +52,7 @@ export function TrainingSettings() {
         </label>
         <label className="block text-[14px]">
           {t('profile.training.rest')}
-          <select value={rest} onChange={(e) => { setRest(Number(e.target.value)); setDefaultRestS(Number(e.target.value)) }} data-testid="settings-rest" className="mt-1.5 block min-h-11 w-40 rounded-md border border-line bg-surface px-3 text-[16px]">
+          <select value={rest} onChange={(e) => { setRest(Number(e.target.value)); setDefaultRestS(Number(e.target.value)) }} data-testid="settings-rest" className="mt-1.5 block h-12 w-40 max-w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]">
             {REST_CHOICES.map((s) => <option key={s} value={s}>{s === 0 ? t('profile.training.restOff') : t('free.restN', { s })}</option>)}
           </select>
           <span className="mt-1.5 block text-[12px] text-ink-secondary">{t('profile.training.restHint')}</span>

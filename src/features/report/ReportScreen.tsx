@@ -60,7 +60,7 @@ export function ReportScreen() {
   const { t, i18n } = useTranslation()
   const locale = useLocale()
   const { data, athleteNotes, focuses, athletes, activeAthleteId } = useAppData()
-  const verdictNote = (j: JudgedComparison) => t(`athleteToday.changes.verdict.${j.verdict}`)
+  const verdictNote = (j: JudgedComparison) => `${t(`athleteToday.changes.verdict.${j.verdict}`)}`
   // Anforderungskontur der Disziplin, sofern eine gewählt ist.
   const discipline = disciplineById(data.profile.disciplineId ?? '')
   const [searchParams] = useSearchParams()
@@ -82,7 +82,11 @@ export function ReportScreen() {
   )
   const openFocuses = useMemo(() => activeFocuses(focuses), [focuses])
   const confidence = useMemo(() => confidenceScore(data.results, new Date(), data.profile), [data.results, data.profile])
-  const comparisons = useMemo(() => baselineComparisons(data.results), [data.results])
+  // Derselbe Messfehler wie am Ergebnis: `baselineComparisons` kennt den veröffentlichten nicht.
+  const comparisons = useMemo(
+    () => baselineComparisons(data.results),
+    [data.results, data.profile],
+  )
 
   const covered = coveredDimensions(results)
   const missing = missingDimensions(results)
@@ -151,7 +155,7 @@ export function ReportScreen() {
         <span className="flex-1" />
         <Button
           variant="outline"
-          size="md"
+          size="sm"
           onClick={() =>
             downloadFile(
               `kydon-${assessment?.performedOn ?? localDay()}.csv`,
@@ -163,10 +167,10 @@ export function ReportScreen() {
           <Download size={15} aria-hidden />
           {t('report.csv')}
         </Button>
-        <Button asChild variant="outline" size="md">
+        <Button asChild variant="outline" size="sm">
           <Link to="/einseiter">{t('onePager.title')}</Link>
         </Button>
-        <Button variant="primary" size="md" onClick={() => window.print()}>
+        <Button variant="primary" size="sm" onClick={() => window.print()}>
           <Printer size={15} aria-hidden />
           {t('report.print')}
         </Button>
@@ -287,7 +291,7 @@ export function ReportScreen() {
         </dl>
 
         {missing.length > 0 && (
-          <p className="mt-3 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed">
+          <p className="mt-3 rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2 text-[12px] leading-relaxed">
             {t('report.gaps', { axes: missing.map((d) => t(`dimensions.${d}`)).join(', ') })}
           </p>
         )}
@@ -364,7 +368,7 @@ export function ReportScreen() {
               <th scope="col">{t('table.test')}</th>
               <th scope="col">{t('report.date')}</th>
               <th scope="col">{t('table.value')}</th>
-              <th scope="col">{t('report.comparison')}</th>
+              <th scope="col" className="w-[34%]">{t('report.comparison')}</th>
               <th scope="col">{t('table.quality')}</th>
             </tr>
           </thead>
@@ -543,7 +547,7 @@ export function ReportScreen() {
 
       {assessment?.readiness && (
         <Section no={++sectionNo} title={t('readiness.title')}>
-          <ReadinessBreakdown readiness={assessment.readiness} dense />
+          <ReadinessBreakdown readiness={assessment.readiness} ageYears={age} dense />
           <p className="mt-1 text-[11px] leading-relaxed text-ink-muted">
             {t('readiness.disclaimer')}
           </p>
@@ -554,7 +558,7 @@ export function ReportScreen() {
         <Section no={++sectionNo} title={t('insights.recommendations')}>
           <ol className="space-y-2 text-[12px]">
             {insights.recommendations.slice(0, 5).map((recommendation, index) => (
-              <li key={`${recommendation.kind}-${index}`}>
+              <li key={`${recommendation.kind}-${index}`} data-testid="report-recommendation" data-kind={recommendation.kind}>
                 <strong className="font-semibold">
                   {t('report.priority', { rank: index + 1 })}
                 </strong>{' '}
@@ -575,6 +579,10 @@ export function ReportScreen() {
                   </span>
                 )}
                 {recommendation.evidence === 'weak' && <span className="block text-ink-muted">{t('insights.evidence.weak')}</span>}
+                {/* Nur hier zusätzlich die Zahl: die übrigen Empfehlungen nennen sie schon im Satz oder im Kennsatz. */}
+                {recommendation.kind === 'retest_stale' && typeof recommendation.values.measurements === 'number' && (
+                  <span className="block text-ink-muted">{t('insights.basedOn', { count: recommendation.values.measurements })}</span>
+                )}
               </li>
             ))}
           </ol>
@@ -698,7 +706,8 @@ export function ReportScreen() {
         </Section>
       )}
 
-      <footer className="mt-7 border-t border-line pt-3 text-[10px] leading-relaxed text-ink-muted">
+      {/* Zusammenhalten: das Wortzeichen steht nie allein auf einer letzten Seite. */}
+      <footer className="mt-7 break-inside-avoid border-t border-line pt-3 text-[10px] leading-relaxed text-ink-muted">
         <p>{t('assessments.disclaimer')}</p>
         {data.branding.footer && <p className="mt-1">{data.branding.footer}</p>}
         {/* Das Wortzeichen schliesst das Dokument, wie es die Landeseite tut —

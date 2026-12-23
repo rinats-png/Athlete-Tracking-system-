@@ -50,7 +50,8 @@ const ohneServer = process.env.KYDON_NO_SERVER === '1'
  * sofort und sichtbar. Sonst prüfte er still gegen einen fremden Server, der zufällig
  * auf 4173 läuft (R12.10).
  */
-const pruefAdresse = ohneServer ? 'http://127.0.0.1:9' : `http://127.0.0.1:${PRUEF_PORT}`
+// `KYDON_ADRESSE`: Prüffälle über den Netzschalter statt unmittelbar am Server (scripts/cloud/netzschalter.mjs).
+const pruefAdresse = ohneServer ? 'http://127.0.0.1:9' : (process.env.KYDON_ADRESSE ?? `http://127.0.0.1:${PRUEF_PORT}`)
 
 /**
  * End-to-End-Konfiguration.

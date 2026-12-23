@@ -15,14 +15,17 @@ export function ReadinessBreakdown({
   readiness,
   className,
   dense = false,
+  ageYears,
 }: {
   readiness: ValidatedReadiness | null
   className?: string
   /** Für Bericht und Druck: ohne Hintergrundflächen. */
   dense?: boolean
+  /** Alter am Messdatum. Unter 18 gelten strengere Grenzen für die Schlafdauer. */
+  ageYears: number | null
 }) {
   const { t } = useTranslation()
-  const parts = readinessParts(readiness)
+  const parts = readinessParts(readiness, ageYears)
   const score = readinessScore(readiness)
   if (parts.length === 0) return null
 
@@ -51,6 +54,11 @@ export function ReadinessBreakdown({
           </li>
         ))}
       </ul>
+      {parts.some((p) => p.key === 'sleepMinutes') && (
+        <p className="mt-1.5 text-[11px] leading-relaxed text-ink-muted" data-testid="readiness-sleep-rule">
+          {t(ageYears != null && ageYears < 18 ? 'readiness.sleepRuleMinor' : 'readiness.sleepRule')}
+        </p>
+      )}
       {score.score != null && (
         <p className="mt-1.5 text-[12px] text-ink-muted">
           {t('readiness.summary')}: <span className="readout tabular-nums text-ink-secondary">{score.score} %</span>{' '}

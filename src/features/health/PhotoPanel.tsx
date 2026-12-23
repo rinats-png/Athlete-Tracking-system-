@@ -90,21 +90,21 @@ export function PhotoPanel() {
           </div>
         ))}
 
-        <p role="note" className="mt-3 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed text-ink-secondary" data-testid="photo-safety">
+        <p role="note" className="mt-3 rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2 text-[13px] leading-snug" data-testid="photo-safety">
           {t('health.photos.safety')}
         </p>
-        <p className="mt-2 max-w-[62ch] text-[12px] leading-relaxed text-ink-muted">{t('health.photos.method')}</p>
+        <p className="mt-2 max-w-[62ch] text-[13px] leading-snug text-ink-muted">{t('health.photos.method')}</p>
       </div>
     </Panel>
   )
 }
 
 /**
- * Zwei Tage derselben Pose nebeneinander.
- *
- * Es steht NICHTS zwischen den Bildern — kein Pfeil, kein Delta, kein Wort.
- * Wer vergleicht, ist der Mensch davor.
- */
+   * Zwei Tage derselben Pose nebeneinander.
+   *
+   * Es steht NICHTS zwischen den Bildern — kein Pfeil, kein Delta, kein Wort.
+   * Wer vergleicht, ist der Mensch davor.
+   */
 function Compare({ poses }: { poses: PhotoPose[] }) {
   const { t } = useTranslation()
   const locale = useLocale()
@@ -112,163 +112,163 @@ function Compare({ poses }: { poses: PhotoPose[] }) {
   const [chosen, setPose] = useState<PhotoPose>(poses[0])
   // Das letzte Bild einer Pose gelöscht: zurück zur ersten vorhandenen.
   const pose = poses.includes(chosen) ? chosen : poses[0]
-  const forPose = health.photos.filter((p) => p.pose === pose).sort((a, b) => a.day.localeCompare(b.day))
-  const [leftId, setLeftId] = useState('')
-  const [rightId, setRightId] = useState('')
-  const left = forPose.find((p) => p.id === leftId) ?? forPose[0]
-  const right = forPose.find((p) => p.id === rightId) ?? forPose[forPose.length - 1]
-  if (forPose.length < 2) return null
+    const forPose = health.photos.filter((p) => p.pose === pose).sort((a, b) => a.day.localeCompare(b.day))
+    const [leftId, setLeftId] = useState('')
+    const [rightId, setRightId] = useState('')
+    const left = forPose.find((p) => p.id === leftId) ?? forPose[0]
+    const right = forPose.find((p) => p.id === rightId) ?? forPose[forPose.length - 1]
+    if (forPose.length < 2) return null
 
-  return (
-    <div className="mb-4 border border-line p-3" data-testid="photo-compare">
-      <p className="label-tag">{t('health.photos.compare')}</p>
-      <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={t('health.photos.compare')}>
-        {poses.map((p) => (
-          <button
-            key={p}
-            type="button"
-            aria-pressed={pose === p}
-            onClick={() => {
-              setPose(p)
-              setLeftId('')
-              setRightId('')
-            }}
-            className={cn('readout min-h-11 rounded-pill border px-3 text-[13px]', pose === p ? 'border-accent bg-accent text-accent-ink' : 'border-line text-ink-muted')}
-          >
-            {t(`health.poses.${p}`)}
-          </button>
-        ))}
+    return (
+      <div className="mb-4 border border-line p-3" data-testid="photo-compare">
+        <p className="label-tag">{t('health.photos.compare')}</p>
+        <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={t('health.photos.compare')}>
+          {poses.map((p) => (
+            <button
+              key={p}
+              type="button"
+              aria-pressed={pose === p}
+              onClick={() => {
+                setPose(p)
+                setLeftId('')
+                setRightId('')
+              }}
+              className={cn('readout min-h-11 rounded-pill border px-3 text-[13px]', pose === p ? 'border-accent bg-accent text-accent-ink' : 'border-line text-ink-muted')}
+            >
+              {t(`health.poses.${p}`)}
+            </button>
+          ))}
+        </div>
+        <div className="mt-3 grid grid-cols-2 gap-3">
+          {[
+            { side: 'left' as const, photo: left, value: leftId || left.id, set: setLeftId },
+            { side: 'right' as const, photo: right, value: rightId || right.id, set: setRightId },
+          ].map(({ side, photo, value, set }) => (
+            <div key={side}>
+              <label className="block text-[13px]">
+                <span className="label-tag">{t(`health.photos.${side}`)}</span>
+                <select value={value} onChange={(e) => set(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-2 text-[16px]">
+                  {forPose.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {formatDate(p.day, locale)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <img
+                src={photo.dataUrl}
+                alt={t('health.photos.alt', { pose: t(`health.poses.${pose}`), date: formatDate(photo.day, locale) })}
+                className="mt-2 w-full border border-line"
+              />
+            </div>
+          ))}
+        </div>
       </div>
-      <div className="mt-3 grid grid-cols-2 gap-3">
-        {[
-          { side: 'left' as const, photo: left, value: leftId || left.id, set: setLeftId },
-          { side: 'right' as const, photo: right, value: rightId || right.id, set: setRightId },
-        ].map(({ side, photo, value, set }) => (
-          <div key={side}>
-            <label className="block text-[13px]">
-              <span className="label-tag">{t(`health.photos.${side}`)}</span>
-              <select value={value} onChange={(e) => set(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-2 text-[16px]">
-                {forPose.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {formatDate(p.day, locale)}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <img
-              src={photo.dataUrl}
-              alt={t('health.photos.alt', { pose: t(`health.poses.${pose}`), date: formatDate(photo.day, locale) })}
-              className="mt-2 w-full border border-line"
-            />
-          </div>
-        ))}
-      </div>
-    </div>
-  )
+    )
 }
 
 /** Steht auf Modulebene, damit eine Änderung im Bestand Bild und Notiz nicht verwirft. */
 function PhotoForm({ onDone }: { onDone: () => void }) {
   const { t } = useTranslation()
   const { updateHealth } = useAppData()
-  const [day, setDay] = useState(() => localDay())
-  const [pose, setPose] = useState<PhotoPose>('frontRelaxed')
-  const [note, setNote] = useState('')
-  const [dataUrl, setDataUrl] = useState('')
-  const [error, setError] = useState<PhotoError | null>(null)
-  const [busy, setBusy] = useState(false)
+    const [day, setDay] = useState(() => localDay())
+    const [pose, setPose] = useState<PhotoPose>('frontRelaxed')
+    const [note, setNote] = useState('')
+    const [dataUrl, setDataUrl] = useState('')
+    const [error, setError] = useState<PhotoError | null>(null)
+    const [busy, setBusy] = useState(false)
 
-  const pick = async (file: File) => {
-    setBusy(true)
-    setError(null)
-    const outcome = await preparePhoto(file, HEALTH_LIMITS)
-    setBusy(false)
-    if (outcome.dataUrl) setDataUrl(outcome.dataUrl)
-    else setError(outcome.error)
-  }
-
-  const save = () => {
-    if (!dataUrl) return
-    const at = new Date().toISOString()
-    const entry: StoredPhotoEntry = {
-      id: newId(),
-      day,
-      pose,
-      dataUrl,
-      note: note.trim().slice(0, 400),
-      createdAt: at,
-      updatedAt: at,
+    const pick = async (file: File) => {
+      setBusy(true)
+      setError(null)
+      const outcome = await preparePhoto(file, HEALTH_LIMITS)
+      setBusy(false)
+      if (outcome.dataUrl) setDataUrl(outcome.dataUrl)
+      else setError(outcome.error)
     }
-    updateHealth((h) => ({ ...h, photos: [...h.photos, entry] }))
-    onDone()
-  }
 
-  return (
-    <div className="mb-3 border border-dashed border-line-strong p-3" data-testid="photo-form">
-      <label className="block text-[13px]">
-        <span className="label-tag">{t('health.day')}</span>
-        <input type="date" value={day} onChange={(e) => setDay(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
-      </label>
+    const save = () => {
+      if (!dataUrl) return
+      const at = new Date().toISOString()
+      const entry: StoredPhotoEntry = {
+        id: newId(),
+        day,
+        pose,
+        dataUrl,
+        note: note.trim().slice(0, 400),
+        createdAt: at,
+        updatedAt: at,
+      }
+      updateHealth((h) => ({ ...h, photos: [...h.photos, entry] }))
+      onDone()
+    }
 
-      <p className="label-tag mt-3">{t('health.photos.pose')}</p>
-      <div className="mt-1 flex flex-wrap gap-2" role="group" aria-label={t('health.photos.pose')}>
-        {PHOTO_POSES.map((p) => (
-          <button
-            key={p}
-            type="button"
-            aria-pressed={pose === p}
-            onClick={() => setPose(p)}
-            className={cn('readout min-h-11 rounded-pill border px-3 text-[13px]', pose === p ? 'border-accent bg-accent text-accent-ink' : 'border-line text-ink-muted')}
-          >
-            {t(`health.poses.${p}`)}
-          </button>
-        ))}
-      </div>
+    return (
+      <div className="mb-3 border border-dashed border-line-strong p-3" data-testid="photo-form">
+        <label className="block text-[13px]">
+          <span className="label-tag">{t('health.day')}</span>
+          <input type="date" value={day} onChange={(e) => setDay(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
+        </label>
 
-      {dataUrl ? (
-        <div className="mt-3">
-          <img src={dataUrl} alt={t('health.photos.preview')} className="max-h-64 w-auto border border-line" />
-          <Button type="button" variant="ghost" size="sm" className="-ml-3 mt-1" onClick={() => setDataUrl('')}>
-            <Trash2 size={14} aria-hidden />
-            {t('health.photos.remove')}
+        <p className="label-tag mt-3">{t('health.photos.pose')}</p>
+        <div className="mt-1 flex flex-wrap gap-2" role="group" aria-label={t('health.photos.pose')}>
+          {PHOTO_POSES.map((p) => (
+            <button
+              key={p}
+              type="button"
+              aria-pressed={pose === p}
+              onClick={() => setPose(p)}
+              className={cn('readout min-h-11 rounded-pill border px-3 text-[13px]', pose === p ? 'border-accent bg-accent text-accent-ink' : 'border-line text-ink-muted')}
+            >
+              {t(`health.poses.${p}`)}
+            </button>
+          ))}
+        </div>
+
+        {dataUrl ? (
+          <div className="mt-3">
+            <img src={dataUrl} alt={t('health.photos.preview')} className="max-h-64 w-auto border border-line" />
+            <Button type="button" variant="ghost" size="sm" className="-ml-3 mt-1" onClick={() => setDataUrl('')}>
+              <Trash2 size={14} aria-hidden />
+              {t('health.photos.remove')}
+            </Button>
+          </div>
+        ) : (
+          <label className="mt-3 inline-flex min-h-11 cursor-pointer items-center gap-2 text-[13px] text-ink-secondary">
+            <Camera size={16} aria-hidden />
+            <span>{busy ? t('health.photos.working') : t('health.photos.choose')}</span>
+            <input
+              type="file"
+              accept="image/*"
+              aria-label={t('health.photos.choose')}
+              className="sr-only"
+              onChange={(e) => {
+                const file = e.target.files?.[0]
+                if (file) void pick(file)
+                e.target.value = ''
+              }}
+            />
+          </label>
+        )}
+        {error && (
+          <p role="alert" className="mt-2 text-[12px] text-warning">
+            {t(`health.photos.error.${error}`)}
+          </p>
+        )}
+
+        <label className="mt-3 block text-[13px]">
+          <span className="label-tag">{t('health.note')}</span>
+          <input type="text" value={note} onChange={(e) => setNote(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
+        </label>
+
+        <div className="mt-3 flex gap-2">
+          <Button type="button" variant="primary" size="sm" disabled={!dataUrl} onClick={save}>
+            {t('actions.save')}
+          </Button>
+          <Button type="button" variant="ghost" size="sm" onClick={onDone}>
+            {t('actions.cancel')}
           </Button>
         </div>
-      ) : (
-        <label className="mt-3 inline-flex min-h-11 cursor-pointer items-center gap-2 text-[13px] text-ink-secondary">
-          <Camera size={16} aria-hidden />
-          <span>{busy ? t('health.photos.working') : t('health.photos.choose')}</span>
-          <input
-            type="file"
-            accept="image/*"
-            aria-label={t('health.photos.choose')}
-            className="sr-only"
-            onChange={(e) => {
-              const file = e.target.files?.[0]
-              if (file) void pick(file)
-              e.target.value = ''
-            }}
-          />
-        </label>
-      )}
-      {error && (
-        <p role="alert" className="mt-2 text-[12px] text-warning">
-          {t(`health.photos.error.${error}`)}
-        </p>
-      )}
-
-      <label className="mt-3 block text-[13px]">
-        <span className="label-tag">{t('health.note')}</span>
-        <input type="text" value={note} onChange={(e) => setNote(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
-      </label>
-
-      <div className="mt-3 flex gap-2">
-        <Button type="button" variant="primary" size="sm" disabled={!dataUrl} onClick={save}>
-          {t('actions.save')}
-        </Button>
-        <Button type="button" variant="ghost" size="sm" onClick={onDone}>
-          {t('actions.cancel')}
-        </Button>
       </div>
-    </div>
-  )
+    )
 }

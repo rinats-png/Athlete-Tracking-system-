@@ -10,6 +10,7 @@ import { forecastWindow, msToKmh, type Place, type RaceWeather } from '@/domain/
 import { findPlaces, METEO_ATTRIBUTION, raceDayWeather, raceWeatherEnabled } from '@/lib/openMeteo'
 import { ageFromBirthDate, formatDate, formatNumber } from '@/lib/format'
 import { riegelExponent, riegelGroup } from '@/domain/riegel'
+import { easyPaceVisible, planMode } from '@/domain/planMode'
 import type { StoredActivity } from '@/lib/store/localStore'
 import type { AppLocale } from '@/i18n/locales'
 
@@ -80,7 +81,7 @@ function FindingPanel({ m }: { m: RunMetrics }) {
         <h2 className="mt-3 font-display text-[28px] font-semibold leading-[1.02] tracking-[0.02em]">
           {t(`runs.finding.${f.kind}.lead`)} <span className="whitespace-nowrap text-accent-text">{t(`runs.finding.${f.kind}.accent`)}</span>
         </h2>
-        <p className="mt-2 text-[14px] text-ink-secondary">{t(`runs.finding.${f.kind}.text`, f.params)}</p>
+        <p className="mt-2 text-[14px] text-ink-secondary">{t(f.kind === 'steady' && f.params.weeks === 0 ? 'runs.finding.steady.textNoWeek' : `runs.finding.${f.kind}.text`, f.params)}</p>
       </div>
       <div className="mt-3 grid grid-cols-3 gap-2 px-4 pb-4">
         {f.numbers.map((n) => (
@@ -273,22 +274,26 @@ function WeekPanel({ m }: { m: RunMetrics }) {
   const bw = Math.min(24, 330 / rows.length - 3)
   const step = 340 / rows.length
   const weekPct = goal ? cur.km / goal : 0
-  const consistPct = m.consistency.hitsLastSix / 6
+  const { hitsLastSix: hits, weeksLastSix: weeksSeen } = m.consistency
+  const consistPct = weeksSeen ? hits / weeksSeen : 0
   return (
     <Panel className="mb-4" data-testid="runs-week">
       <PanelHeader title={t('runs.dash.week.title')} subtitle={goal ? t('runs.dash.week.sub') : t('runs.dash.week.noGoal')} />
       <div className="px-4 py-3">
-        <div className="flex items-center gap-4">
-          <svg viewBox="0 0 140 140" width="132" role="img" aria-label={t('runs.dash.week.ringsAlt', { week: Math.round(weekPct * 100), hits: m.consistency.hitsLastSix })}>
-            <Ring r={58} value={weekPct} color="var(--accent)" />
-            <Ring r={42} value={consistPct} color="var(--accent-glow)" />
-          </svg>
-          <div className="flex-1 text-[13px]">
-            <div className="flex justify-between"><span>{t('runs.dash.week.ringWeek')}</span><b className="readout font-normal">{goal ? `${Math.round(weekPct * 100)} %` : '–'}</b></div>
-            <div className="flex justify-between"><span>{t('runs.dash.week.ringConsistency')}</span><b className="readout font-normal">{m.consistency.hitsLastSix}/6</b></div>
-            {goal && <p className="mt-2 text-[11px] text-ink-muted">{t('runs.dash.week.derived')}</p>}
+        {/* Ringe erst mit einer abgeschlossenen Woche; davor gäbe es nur «0/0». */}
+        {weeksSeen > 0 && (
+          <div className="flex items-center gap-4">
+            <svg viewBox="0 0 140 140" width="132" role="img" aria-label={goal ? t('runs.dash.week.ringsAlt', { week: Math.round(weekPct * 100), hits, weeks: weeksSeen }) : t('runs.dash.week.ringsAltNoGoal', { hits, weeks: weeksSeen })}>
+              <Ring r={58} value={weekPct} color="var(--accent)" />
+              <Ring r={42} value={consistPct} color="var(--accent-glow)" />
+            </svg>
+            <div className="flex-1 text-[13px]">
+              <div className="flex justify-between"><span>{t('runs.dash.week.ringWeek')}</span><b className="readout font-normal">{goal ? `${Math.round(weekPct * 100)} %` : '–'}</b></div>
+              <div className="flex justify-between"><span>{t('runs.dash.week.ringConsistency')}</span><b className="readout font-normal">{hits}/{weeksSeen}</b></div>
+              {goal && <p className="mt-2 text-[11px] text-ink-muted">{t('runs.dash.week.derived')}</p>}
+            </div>
           </div>
-        </div>
+        )}
         <div className="mt-3 flex justify-end">
           <SegmentedControl label={t('runs.dash.period')} value={weeks} onChange={setWeeks} options={[{ value: '12', label: t('runs.dash.week.w12') }, { value: '26', label: t('runs.dash.week.w26') }, { value: '52', label: t('runs.dash.week.w52') }]} />
         </div>
@@ -309,7 +314,7 @@ function WeekPanel({ m }: { m: RunMetrics }) {
         {goal && <p className="text-[11px] text-ink-muted">{t('runs.dash.week.goalLine', { km: formatNumber(goal, locale, 0) })}</p>}
         <div className="mt-3 grid grid-cols-2 gap-2">
           {[
-            ['runs.finding.num.weeksHit', `${m.consistency.hitsLastSix}/6`],
+            ...(weeksSeen > 0 ? [['runs.finding.num.weeksHit', `${hits}/${weeksSeen}`]] : []),
             ['runs.dash.week.active', m.consistency.activeDays],
           ].map(([k, v]) => (
             <div key={k as string} className="rounded-md bg-surface-sunken px-3 py-2.5">
@@ -345,7 +350,7 @@ function PredictionPanel({ m }: { m: RunMetrics }) {
             <b className="readout text-[20px] font-light">{clock(x.low)}{x.low !== x.high ? `–${clock(x.high)}` : ''}</b>
           </div>
         ))}
-        {m.easyPace && <p className="mt-1 text-[12px] text-ink-secondary">{t('runs.dash.pred.easy', { fast: pace(m.easyPace.fast), slow: pace(m.easyPace.slow) })}</p>}
+        {m.easyPace && easyPaceVisible(planMode(import.meta.env?.VITE_TRAINING_PLAN)) && <p className="mt-1 text-[12px] text-ink-secondary">{t('runs.dash.pred.easy', { fast: pace(m.easyPace.fast) })}</p>}
       </div>
       <div className="border-t border-line px-4 py-3">
         <Label>{t('runs.dash.pred.target')}</Label>
@@ -696,8 +701,8 @@ function ShoesPanel({ m }: { m: RunMetrics }) {
           <li key={s.name} className="border-t border-line py-2.5 first:border-t-0">
             <div className="flex justify-between text-[13px]"><span>{s.name}</span><b className="readout font-normal">{formatNumber(s.km, locale, 0)} km</b></div>
             <div className="relative mt-1.5 h-2 rounded-pill bg-surface-sunken" aria-hidden>
+              {/* KYDON-Regel: eine Marke bei 600 km, keine belegte Verschleissgrenze. 800 ist nur die Balkenskala. */}
               <i className="absolute inset-y-0 left-0 rounded-pill" style={{ width: `${Math.min(100, (s.km / 800) * 100)}%`, background: s.km >= 600 ? 'var(--warning)' : 'var(--accent)' }} />
-              <i className="absolute inset-y-[-2px] w-[2px] bg-ink-muted" style={{ left: `${(700 / 800) * 100}%` }} />
             </div>
           </li>
         ))}

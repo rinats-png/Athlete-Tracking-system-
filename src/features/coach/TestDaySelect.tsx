@@ -11,7 +11,7 @@ export function TestDaySelect({ days, value, onChange }: { days: StoredTestDay[]
     <label className="block">
       <span className="label-tag">{t('testDay.title')}</span>
       <select
-        className="mt-1 min-h-11 w-full border border-line bg-surface px-2 text-[14px]"
+        className="mt-1 min-h-11 w-full rounded-[14px] border border-line bg-surface px-3 text-[16px]"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         data-testid="testday-select"

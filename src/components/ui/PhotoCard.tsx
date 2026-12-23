@@ -1,6 +1,7 @@
+import { Activity } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { CoverImage } from '@/components/ui/CoverImage'
-import { pictureProps } from '@/data/exerciseImages'
+import { NEUTRAL_IMAGE, pictureProps } from '@/data/exerciseImages'
 
 /**
  * Fotokarte: das Bild füllt die Karte, der Text steht unten auf einem
@@ -37,5 +38,7 @@ export function Segments({ total, done, current, className }: { total: number; d
 
 /** Vorschaubild in Listen (48 px); ohne Bild eine ruhige Fläche gleicher Größe. */
 export function Thumb({ src, className }: { src: string | null | undefined; className?: string }) {
+  // Das neutrale Ersatzbild sagt in Listengröße nichts; ein ruhiges Zeichen schon.
+  if (src === NEUTRAL_IMAGE) return <span className={cn('thumb grid place-items-center !bg-accent-quiet text-accent-text', className)} aria-hidden><Activity size={20} /></span>
   return src ? <img {...pictureProps(src, 48)} alt="" loading="lazy" decoding="async" className={cn('thumb', className)} /> : <span className={cn('thumb', className)} aria-hidden />
 }

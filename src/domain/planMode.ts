@@ -14,3 +14,9 @@ export function planMode(flag: string | undefined): PlanMode {
 
 /** Ist der Trainingsbereich in diesem Bau sichtbar? */
 export const planEnabled = (): boolean => planMode(import.meta.env?.VITE_TRAINING_PLAN) !== 'off'
+
+/**
+ * Lockeres Tempo in der Laufauswertung: eine ungeprüfte Regel, darum nur in der
+ * Vorschau (Regel 11), bis der Betreiber entscheidet (Vorschläge Nr. 224).
+ */
+export const easyPaceVisible = (mode: PlanMode): boolean => mode === 'preview'

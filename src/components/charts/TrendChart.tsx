@@ -1,28 +1,21 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { HatchPattern, STRIPE_GAP, useHatchId, useMeasuredWidth } from './marks'
-import { formatDate, formatMeasurement, formatNumber } from '@/lib/format'
+import { HatchPattern, useHatchId, useMeasuredWidth } from './marks'
+import { decimals, formatDate, formatMeasurement, formatNumber } from '@/lib/format'
 import type { AppLocale, TrendPoint } from '@/types/domain'
 
 /**
- * Verlauf eines einzelnen Tests über die Messzeitpunkte.
+ * Verlauf eines einzelnen Tests über die Messzeitpunkte (Vorschau 17B):
+ * 3 px Linie, Punkte, gestrichelte Hilfslinien, Werte- und Zeitachse.
  *
- * WARUM KEINE LINIE MEHR
- *
- * Eine durchgezogene Linie zwischen zwei Diagnostikterminen behauptet, dass
- * dazwischen etwas gemessen wurde. Dazwischen wurde nichts gemessen. Bei drei
- * Tests in einer Woche und danach einem halben Jahr Pause führt sie geradezu
- * in die Irre: die Pause sieht aus wie eine ruhige Entwicklung.
- *
- * Jetzt ist der Verlauf ein SEISMOGRAMM. Die feinen Striche sind die
- * angenommene Verbindung — sie sind blass, weil sie nur eine Lesehilfe sind.
- * Die kräftigen Striche sind die tatsächlichen Messungen. Und ein Zeitraum,
- * der deutlich länger ist als der übliche Abstand, wird SCHRAFFIERT: dort
- * liegt keine Messung, und das soll man sehen.
+ * Die Punkte liegen nach Datum. Ein Zeitraum, der deutlich länger ist als der
+ * übliche Abstand, ist SCHRAFFIERT und gestrichelt überbrückt: dort liegt
+ * keine Messung, und das soll man sehen. Ist der Messfehler bekannt, trägt
+ * jeder Punkt einen senkrechten Balken ±Fehler. Die Farben kommen aus Rollen,
+ * damit dieselbe Kurve auch auf der dunklen Wertkarte steht.
  *
  * Die Achse beginnt nicht bei null: bei Diagnostikwerten ist der interessante
- * Bereich die Spanne der tatsächlichen Messwerte, und die Nulllinie hätte
- * keine Aussage.
+ * Bereich die Spanne der tatsächlichen Messwerte.
  */
 
 const PAD_L = 46
@@ -48,6 +41,8 @@ export function TrendChart({
   label,
   height = 180,
   showFit = false,
+  errorPercent = null,
+  errorAbsolute = null,
 }: {
   points: TrendPoint[]
   unit: string
@@ -56,6 +51,10 @@ export function TrendChart({
   height?: number
   /** Ausgleichsgerade einblenden. Erst ab drei Messungen sinnvoll. */
   showFit?: boolean
+  /** Typische Abweichung in Prozent aus `domain/change.ts`; null = unbekannt. */
+  errorPercent?: number | null
+  /** Dieselbe Schwankung in der Einheit des Tests, wo Prozent nichts bedeuten. */
+  errorAbsolute?: number | null
 }) {
   const { t } = useTranslation()
   const hatch = useHatchId()
@@ -68,16 +67,18 @@ export function TrendChart({
     const values = sorted.map((p) => p.value)
     const days = sorted.map((p) => new Date(p.performedAt).getTime() / 86_400_000)
 
-    const min = Math.min(...values)
-    const max = Math.max(...values)
+    const spread = (v: number) => errorAbsolute ?? (errorPercent == null ? 0 : (Math.abs(v) * errorPercent) / 100)
+    const min = Math.min(...values.map((v) => v - spread(v)))
+    const max = Math.max(...values.map((v) => v + spread(v)))
     // Etwas Luft, damit der höchste Wert nicht am Rand klebt. Bei einer
     // einzigen Messung eine feste Spanne, sonst wäre der Nenner null.
     const span = max - min || Math.abs(max) * 0.1 || 1
     const lo = min - span * 0.18
     const hi = max + span * 0.18
 
+    const [from, to] = [days[0], days[days.length - 1]]
     const x = (i: number) =>
-      PAD_L + (sorted.length === 1 ? (W - PAD_L - PAD_R) / 2 : (i * (W - PAD_L - PAD_R)) / (sorted.length - 1))
+      PAD_L + (to === from ? (sorted.length === 1 ? 0.5 : i / (sorted.length - 1)) : (days[i] - from) / (to - from)) * (W - PAD_L - PAD_R)
     const y = (v: number) => H - 26 - ((v - lo) / (hi - lo)) * (H - 26 - PAD_T)
 
     /**
@@ -105,17 +106,20 @@ export function TrendChart({
       })
     }
 
-    return { sorted, values, x, y, lo, hi, fit, gaps }
-  }, [points, showFit, H, W])
+    return { sorted, values, x, y, lo, hi, fit, gaps, spread }
+  }, [points, showFit, errorPercent, errorAbsolute, H, W])
 
-  const formatValue = (value: number) => {
-    if (unit !== 's') return formatNumber(value, locale, value < 10 ? 2 : 0)
+  const formatValue = (value: number, digits = value < 10 ? 2 : value < 100 ? decimals(value) : Number.isInteger(Math.round(value * 10) / 10) ? 0 : 1) => {
+    if (unit !== 's') return formatNumber(value, locale, digits)
     const shown = formatMeasurement(value, unit, locale)
     return `${shown.value}${shown.unit ? ` ${shown.unit}` : ''}`
   }
 
   if (!view) return null
-  const { sorted, x, y, lo, hi, fit, gaps } = view
+  const { sorted, x, y, lo, hi, fit, gaps, spread } = view
+  const dense = sorted.length > 24
+  // Ab so vielen Punkten liefen die Einzelbalken ineinander: ein Band, markiert nur der letzte Punkt.
+  const band = sorted.length >= 30
 
   // Drei Marken auf der Werteachse: mehr wäre ein Gitter, weniger kein Bezug.
   // Zeitmarken ab einer Minute auf ganze Sekunden: eine gerechnete Marke hat keine Hundertstel.
@@ -124,6 +128,10 @@ export function TrendChart({
     // Ganze Sekunden nur, wo die Spanne die Marken auseinanderhält und im Bild lässt; sonst Hundertstel.
     return hi - lo >= 5 ? Math.round(v) : Math.round(v * 100) / 100
   })
+
+  // So viele Stellen, dass keine zwei Marken dieselbe Zahl zeigen.
+  let digits = (lo + hi) / 2 < 10 ? 2 : 0
+  while (unit !== 's' && digits < 2 && new Set(ticks.map((v) => formatNumber(v, locale, digits))).size < ticks.length) digits += 1
 
   // Daten unter der Achse nur, wo sie nebeneinander passen; erstes und letztes immer.
   const last = sorted.length - 1
@@ -149,107 +157,78 @@ export function TrendChart({
 
         {ticks.map((v, i) => (
           <g key={i}>
-            <line
-              x1={PAD_L}
-              y1={y(v)}
-              x2={W - PAD_R}
-              y2={y(v)}
-              stroke="var(--line)"
-              strokeWidth={0.7}
-            />
-            <text
-              x={PAD_L - 6}
-              y={y(v) + 3}
-              textAnchor="end"
-              className="readout"
-              fontSize={9}
-              fill="var(--ink-muted)"
-            >
-              {formatValue(v)}
+            <line x1={PAD_L} y1={y(v)} x2={W - PAD_R} y2={y(v)} stroke="var(--line)" strokeWidth={1} strokeDasharray="3 5" />
+            <text x={PAD_L - 6} y={y(v) + 3} textAnchor="end" className="readout" fontSize={10} fill="var(--ink-muted)">
+              {formatValue(v, digits)}
             </text>
           </g>
         ))}
 
         {/* Zeiträume ohne Messung. */}
         {gaps.map((g) => (
-          <rect
-            key={g.from}
-            x={x(g.from)}
-            y={PAD_T}
-            width={x(g.to) - x(g.from)}
-            height={H - 26 - PAD_T}
-            fill={`url(#${hatch})`}
-          />
+          <rect key={g.from} x={x(g.from)} y={PAD_T} width={x(g.to) - x(g.from)} height={H - 26 - PAD_T} fill={`url(#${hatch})`} />
         ))}
 
-        {/* Die feinen Striche: die angenommene Verbindung, keine Messung. */}
-        {sorted.length > 1 &&
-          Array.from({ length: Math.floor((W - PAD_L - PAD_R) / STRIPE_GAP) }, (_, k) => {
-            const px = PAD_L + k * STRIPE_GAP
-            const pos = ((px - PAD_L) / (W - PAD_L - PAD_R)) * (sorted.length - 1)
-            const i0 = Math.min(sorted.length - 2, Math.floor(pos))
-            const f = pos - i0
-            const v = sorted[i0].value + (sorted[i0 + 1].value - sorted[i0].value) * f
-            return (
-              <line
-                key={k}
-                x1={px}
-                y1={H - 26}
-                x2={px}
-                y2={y(v)}
-                stroke="var(--series-1)"
-                strokeWidth={1}
-                opacity={0.32}
-              />
-            )
-          })}
+        {sorted.length > 1 && (
+          <polygon
+            points={`${x(0)},${H - 26} ${sorted.map((p, i) => `${x(i)},${y(p.value)}`).join(' ')} ${x(sorted.length - 1)},${H - 26}`}
+            fill="var(--series-1)"
+            opacity={0.12}
+          />
+        )}
+
+        {band && (errorPercent != null || errorAbsolute != null) && (
+          <polygon
+            data-testid="error-band"
+            points={[...sorted.map((p, i) => `${x(i)},${y(p.value + spread(p.value))}`), ...sorted.map((p, i) => `${x(i)},${y(p.value - spread(p.value))}`).reverse()].join(' ')}
+            fill="var(--series-1)"
+            opacity={0.22}
+          />
+        )}
+
+        {!band && (errorPercent != null || errorAbsolute != null) &&
+          sorted.map((p, i) => (
+            <line key={`e${p.performedAt}${i}`} x1={x(i)} x2={x(i)} y1={y(p.value - spread(p.value))} y2={y(p.value + spread(p.value))} stroke="var(--series-1)" strokeOpacity={0.35} strokeWidth={8} strokeLinecap="round" />
+          ))}
 
         {/* Die Ausgleichsgerade als Lesehilfe. */}
         {fit && (
-          <line
-            x1={x(0)}
-            y1={y(fit[0])}
-            x2={x(sorted.length - 1)}
-            y2={y(fit[fit.length - 1])}
-            stroke="var(--ink-muted)"
-            strokeWidth={1}
-            strokeDasharray="4 3"
-            opacity={0.8}
-          />
+          <line x1={x(0)} y1={y(fit[0])} x2={x(sorted.length - 1)} y2={y(fit[fit.length - 1])} stroke="var(--ink-muted)" strokeWidth={1} strokeDasharray="4 3" opacity={0.8} />
         )}
+
+        {sorted.slice(1).map((p, i) => (
+          <line
+            key={`l${p.performedAt}${i}`}
+            x1={x(i)}
+            y1={y(sorted[i].value)}
+            x2={x(i + 1)}
+            y2={y(p.value)}
+            stroke="var(--series-1)"
+            strokeWidth={3}
+            strokeLinecap="round"
+            strokeDasharray={gaps.some((g) => g.from === i) ? '2 7' : undefined}
+          />
+        ))}
 
         {/* Die Messungen selbst. */}
         {sorted.map((p, i) => (
           <g key={p.performedAt + i}>
             <title>{`${formatDate(p.performedAt, locale)}: ${formatValue(p.value)} ${unit === 's' ? '' : unit}`}</title>
-            <line
-              x1={x(i)}
-              y1={H - 26}
-              x2={x(i)}
-              y2={y(p.value) - 4}
-              stroke="var(--series-1)"
-              strokeWidth={2}
-            />
-            <line
-              x1={x(i) - 4}
-              y1={y(p.value)}
-              x2={x(i) + 4}
-              y2={y(p.value)}
-              stroke="var(--ink)"
-              strokeWidth={2}
-            />
-            {dated.has(i) && <text
-              x={x(i)}
-              y={H - 10}
-              // Am Rand bündig, sonst mittig: das letzte Datum lief sonst
-              // über die Kante hinaus und wurde abgeschnitten.
-              textAnchor={i === 0 ? 'start' : i === sorted.length - 1 ? 'end' : 'middle'}
-              className="readout"
-              fontSize={8.5}
-              fill="var(--ink-muted)"
-            >
-              {formatDate(p.performedAt, locale)}
-            </text>}
+            {(!band || i === last) && <circle cx={x(i)} cy={y(p.value)} r={band ? 4.5 : dense ? 2.5 : 4.5} fill="var(--series-1)" stroke="var(--surface-raised)" strokeWidth={dense && !band ? 1 : 2} />}
+            {dated.has(i) && (
+              <text
+                x={x(i)}
+                y={H - 8}
+                // Am Rand bündig, sonst mittig: das letzte Datum lief sonst
+                // über die Kante hinaus und wurde abgeschnitten.
+                textAnchor={i === 0 ? 'start' : i === sorted.length - 1 ? 'end' : 'middle'}
+                className="readout"
+                fontSize={9}
+                fill="var(--ink-muted)"
+              >
+                {formatDate(p.performedAt, locale)}
+              </text>
+            )}
           </g>
         ))}
 

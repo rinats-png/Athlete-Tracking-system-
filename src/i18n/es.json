@@ -206,6 +206,8 @@
     "attachToOpen": "Contar para la sesión abierta «{{title}}». Sin marcar, el resultado queda como test suelto y la sesión sigue abierta.",
     "phaseSet": "Serie {{n}} de {{of}}",
     "phaseRest": "Descanso",
+    "showMore": "Ver {{count}} más",
+    "showLess": "Ver menos",
     "splitTime": "Tramo cronometrado según los parciales: {{time}} s",
     "splitHint": "Introduce el tiempo del tramo cronometrado o los dos parciales de un sprint de 40 m."
   },
@@ -405,6 +407,8 @@
     "punchType": "Tipo de golpe",
     "bodySide": "Lado del cuerpo",
     "pullGrip": "Agarre",
+    "turnLeftS": "Tiempo, giro sobre la pierna izquierda",
+    "turnRightS": "Tiempo, giro sobre la pierna derecha",
     "raceTime": "Tipo de tiempo",
     "brakeLoad": "Carga de freno",
     "stopRule": "Regla de parada",
@@ -425,12 +429,9 @@
     "dragFactor": "Drag factor (indicado en el aparato)",
     "split20S": "Tiempo a los 20 m",
     "split40S": "Tiempo a los 40 m",
-    "flyingRunUp": "Carrera previa",
-    "turnLeftS": "Tiempo, giro sobre la pierna izquierda",
-    "turnRightS": "Tiempo, giro sobre la pierna derecha"
+    "flyingRunUp": "Carrera previa"
   },
   "metrics": {
-    "reps": "Repeticiones",
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Fuerza relativa",
@@ -452,7 +453,6 @@
     "totalThrows": "Proyecciones totales",
     "grip_relative": "Prensión por peso corporal",
     "grip_asymmetry_percent": "Asimetría de prensión",
-    "grip_mean_kg": "Fuerza de prensión, media de ambas manos",
     "load_relative": "Carga por peso corporal",
     "ftp_watt": "FTP",
     "ftp_watt_per_kg": "FTP por kg",
@@ -520,9 +520,6 @@
     "lactate_threshold_4mmol": "Umbral de lactato 4 mmol/l",
     "readiness_band": "Disposición frente a tu propio rango",
     "e1rm_block_compare": "Comparación de bloques e1RM",
-    "race_station_change": "Cambio mínimo por estación",
-    "press10RmKg": "Press 10RM",
-    "rsi": "Índice de fuerza reactiva (RSI)",
     "reps": "Repeticiones",
     "durationSeconds": "Tiempo",
     "peakForceN": "Fuerza máxima",
@@ -535,7 +532,11 @@
     "hrDropBpm": "Descenso del pulso (ppm)",
     "total3RmKg": "Suma de los tres 3RM (kg)",
     "total10RmKg": "Suma de los tres 10RM (kg)",
-    "slowerSideTimeS": "Tiempo, lado más lento (s)"
+    "slowerSideTimeS": "Tiempo, lado más lento (s)",
+    "grip_mean_kg": "Fuerza de prensión, media de ambas manos",
+    "race_station_change": "Cambio mínimo por estación",
+    "press10RmKg": "Press 10RM",
+    "rsi": "Índice de fuerza reactiva (RSI)"
   },
   "categoriesShort": {
     "endurance": "Resistencia",
@@ -558,13 +559,13 @@
     "notANumber": "Número no válido o ambiguo – p. ej. {{example}}",
     "date": "Introduce una fecha válida",
     "choice": "Elige una de las opciones",
+    "flightPerJump": "No es posible más de 1 s de vuelo por salto. Revisa el número de saltos y el tiempo de vuelo.",
     "splitBoth": "Introduce los dos tiempos parciales",
     "splitOrder": "El tiempo a los 40 m debe ser mayor que el tiempo a los 20 m",
     "splitConflict": "El tiempo no coincide con los parciales. Introduce solo una de las dos cosas",
     "splitRunUp": "Con tiempos parciales la carrera previa es de 20 m desde parado. Ajusta ese dato",
     "carryMismatch": "La carga o la distancia no coincide con 2 × 18 kg y 4 × 22,86 m (91 m). Así no hay comparación.",
-    "rsiMismatch": "El índice no coincide con la altura del salto y el tiempo de contacto. Es la altura en metros dividida por el tiempo de contacto en segundos. Así no hay comparación.",
-    "flightPerJump": "No es posible más de 1 s de vuelo por salto. Revisa el número de saltos y el tiempo de vuelo."
+    "rsiMismatch": "El índice no coincide con la altura del salto y el tiempo de contacto. Es la altura en metros dividida por el tiempo de contacto en segundos. Así no hay comparación."
   },
   "attempts": {
     "title": "Intentos",
@@ -593,7 +594,6 @@
     "hintSides": "Cada fila es un intento por lado (intento 1, 2, 3). Cuenta el mejor o la media de cada lado y se conservan todos los intentos. Si solo un lado no es válido, deja su campo vacío."
   },
   "quality": {
-    "csImplausible": "Estas carreras no dan un valor plausible: probablemente al menos una no fue máxima (Regla de KYDON, sin revisión científica).",
     "status": {
       "valid": "Fiable",
       "questionable": "Con reservas",
@@ -604,8 +604,9 @@
     "noScore": "Sin valor utilizable",
     "noBodyWeight": "Sin peso corporal registrado — la fuerza relativa no se puede calcular",
     "noBenchmarkContext": "Falta sexo o edad — no es posible la comparación por percentil",
-    "submaximal": "RPE inferior a 8: no llevado al máximo",
+    "submaximal": "Regla de KYDON, sin revisión científica: Con un RPE inferior a 8, quizá el test no se llevó al máximo.",
     "estimatedFromManyReps": "1RM estimado a partir de muchas repeticiones — mayor dispersión",
+    "csImplausible": "Estas carreras no dan un valor plausible: probablemente al menos una no fue máxima (Regla de KYDON, sin revisión científica).",
     "runOutside": "Una carrera de menos de 2 o más de 15 minutos no cuenta; sin tres carreras válidas no hay error de estimación."
   },
   "charts": {
@@ -663,7 +664,15 @@
     "lower_is_better": "Más bajo es mejor",
     "attempts": "Intentos según protocolo",
     "needs": "Requiere",
-    "bodyWeight": "Peso corporal en el perfil"
+    "bodyWeight": "Peso corporal en el perfil",
+    "measuredHead": "¿Qué se mide?",
+    "need": "Necesitas",
+    "compareRow": "Comparación",
+    "ownMeasurements": "Tus mediciones anteriores",
+    "guide": "Instrucciones e idoneidad",
+    "guideOpen": "Abrir",
+    "guideHint": "Lee las instrucciones y los criterios de interrupción antes de empezar.",
+    "prepareStart": "Preparar inicio"
   },
   "emphasis": {
     "title": "Énfasis",
@@ -745,13 +754,9 @@
       "anchor_only": "La fuente indica solo un ancla, sin distribución — eso muestra una distancia, no un nivel.",
       "median_only": "La fuente indica solo la mediana del grupo, sin dispersión — eso muestra una distancia, no un nivel.",
       "orientation_only": "El protocolo o el grupo de la fuente no coincide exactamente con tu medición. Por eso la comparación se muestra solo como orientación, con una nota sobre la diferencia — no da lugar a un nivel.",
-      "small_sample": "El grupo de comparación tiene solo entre 30 y 49 personas. Por eso se muestra únicamente su valor central como orientación aproximada; un nivel o un rango no serían fiables con tan pocas personas.",
-      "field_only": "La comparación es solo con personas que han participado en competiciones, no con todas las que entrenan. Por eso aparece la comparación con el campo de competición, pero ningún nivel.",
-      "sample_unproven": "Hay valores de comparación para esta medición, pero el grupo es demasiado pequeño o la fuente no acredita cuántas personas distintas incluye. Por eso KYDON compara aquí solo con tus propios valores.",
       "comparison_locked": "Existe una norma publicada para este test, pero su protocolo difiere del de la app — una comparación no sería válida. El valor sigue siendo comparable contigo mismo.",
       "license_pending": "Existe una norma publicada para este grupo, pero su uso no está aclarado — no se muestra. El valor sigue siendo comparable contigo mismo.",
       "reference_withdrawn": "El valor de comparación anterior de este test se ha retirado: la revisión de la fuente no lo confirmó para este grupo. El valor sigue siendo comparable contigo mismo.",
-      "data_doubt": "Existen valores de comparación para este test, pero hay dudas sobre los datos originales de la fuente que no se han podido aclarar. Por eso KYDON compara aquí solo con tus propios valores.",
       "old_protocol": "Medido con unas instrucciones anteriores: sin valoración frente a valores de referencia.",
       "no_level": "Los valores de comparación valen para un nivel de rendimiento concreto. Tu perfil no indica ninguno para este deporte.",
       "no_position": "Los valores de comparación valen para una posición o prueba concreta. Tu perfil no indica ninguna para este deporte.",
@@ -768,7 +773,11 @@
       "protocol_deviation": "En esta medición consta una desviación del protocolo o una interrupción. Los valores de comparación solo valen para la ejecución completa.",
       "other_setting": "Los valores de comparación solo valen para una condición concreta, por ejemplo una sola repetición o un peso de balón fijo. Tu medición difiere y sigue siendo comparable contigo mismo.",
       "no_variant": "Los valores de referencia valen para una ejecución concreta del test. En esta medición no consta cómo se ejecutó; puedes añadirlo al corregir el valor.",
-      "other_variant": "Los valores de referencia valen para una ejecución del test distinta de la tuya. El valor sigue siendo comparable contigo mismo."
+      "other_variant": "Los valores de referencia valen para una ejecución del test distinta de la tuya. El valor sigue siendo comparable contigo mismo.",
+      "small_sample": "El grupo de comparación tiene solo entre 30 y 49 personas. Por eso se muestra únicamente su valor central como orientación aproximada; un nivel o un rango no serían fiables con tan pocas personas.",
+      "field_only": "La comparación es solo con personas que han participado en competiciones, no con todas las que entrenan. Por eso aparece la comparación con el campo de competición, pero ningún nivel.",
+      "sample_unproven": "Hay valores de comparación para esta medición, pero el grupo es demasiado pequeño o la fuente no acredita cuántas personas distintas incluye. Por eso KYDON compara aquí solo con tus propios valores.",
+      "data_doubt": "Existen valores de comparación para este test, pero hay dudas sobre los datos originales de la fuente que no se han podido aclarar. Por eso KYDON compara aquí solo con tus propios valores."
     },
     "basisPercentile": "desde el percentil {{percentile}} frente a {{group}}",
     "basisBand": "desde la banda «{{band}}» de la fuente, frente a {{group}}",
@@ -1022,10 +1031,6 @@
     "cardWithinNoise": "dentro de la variación",
     "cardProfile": "Perfil",
     "noVerdict": "Sin conclusión en {{count}} tests más: hacen falta al menos cinco mediciones comparables en días distintos."
-  },
-  "orb": {
-    "alt": "Perfil de rendimiento como forma: valor {{score}}, de {{rated}} de {{total}} ejes con referencia documentada.",
-    "altNoScore": "Perfil de rendimiento como forma. Un resumen necesita todavía más ejes con referencia."
   },
   "actionOrb": {
     "open": "Abrir acciones rápidas",
@@ -1458,7 +1463,7 @@
     },
     "thresholds": {
       "title": "Umbrales",
-      "why": "Los valores iniciales vienen del sistema de coaching v4. Son parámetros, no verdades: ajústalos como tengan sentido para esta persona.",
+      "why": "Regla de KYDON, sin revisión científica: Todos los valores iniciales son elegidos, no demostrados; ajústalos a esta persona. Que no haya señal no significa que todo vaya bien.",
       "sleepDropPct": "Sueño bajo la base a partir de",
       "energyDropPct": "Energía bajo la base a partir de",
       "stressRisePct": "Estrés sobre la base a partir de",
@@ -1591,8 +1596,6 @@
     "criticalSpeedPace": "{{pace}} por km",
     "reserve": "Reserva de distancia {{meters}} m",
     "fromTwoRuns": "A partir de {{first}} y {{second}}. Aproximación: dos carreras no muestran cuánto se ajusta la recta.",
-    "fromRuns": "A partir de {{n}} carreras.",
-    "runsOutside": "No se cuentan por durar menos de 2 o más de 15 minutos: {{n}}.",
     "toHistory": "Si un cambio supera el error de medición se ve en el historial de cada test.",
     "domains": "Moderado hasta {{moderate}} por km, intenso hasta {{heavy}} por km, más rápido es severo.",
     "combined": "A partir de dos tests",
@@ -1600,7 +1603,9 @@
     "speedReserve": "Sprint Ø {{mss}} km/h (20 m lanzados), aeróbica {{mas}} km/h (carrera de 5 minutos).",
     "eur": "CMJ/SJ",
     "eurFrom": "CMJ {{cmj}} cm, squat jump {{sj}} cm, el {{date}}.",
-    "combinedNote": "Solo los números y su fórmula. Los umbrales publicados solo existen para grupos concretos — por eso la app no clasifica nada aquí."
+    "combinedNote": "Solo los números y su fórmula. Los umbrales publicados solo existen para grupos concretos — por eso la app no clasifica nada aquí.",
+    "fromRuns": "A partir de {{n}} carreras.",
+    "runsOutside": "No se cuentan por durar menos de 2 o más de 15 minutos: {{n}}."
   },
   "analytics": {
     "consent": {

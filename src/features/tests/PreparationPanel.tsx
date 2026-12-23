@@ -21,7 +21,12 @@ import { heatSensitive, matchingReferences, needsEffortConfirmation, possibleRef
  * Platzhalter wäre eine Erfindung. Die Eignung ist heute bei keinem Test
  * hinterlegt.
  */
-export function PreparationPanel({ test, measuredOn }: { test: TestDefinition; measuredOn?: string }) {
+export function PreparationPanel({ test, measuredOn, inRun = false }: {
+  test: TestDefinition
+  measuredOn?: string
+  /** Durchführung: «abort» steht offen im Hinweiskasten, die Kennung trägt die ganze Spalte. */
+  inRun?: boolean
+}) {
   const { t } = useTranslation()
   const locale = useLocale()
   const { data } = useAppData()
@@ -49,10 +54,13 @@ export function PreparationPanel({ test, measuredOn }: { test: TestDefinition; m
     test.protocol.durationSeconds != null
       ? formatDuration(test.protocol.durationSeconds)
       : pick(procedure.timeSpec, locale)
-  const material = [pick(test.equipment, locale), pick(procedure.setup, locale)].filter(Boolean)
+  // Ein Aufbau, der Material nennt, ersetzt die Kurzangabe des Katalogs:
+  // beides untereinander stand doppelt da. Die Kurzangabe steht über der
+  // Karte unter «Du brauchst».
+  const material = [pick(procedure.setup, locale) || pick(test.equipment, locale)].filter(Boolean)
 
   return (
-    <div data-testid="preparation">
+    <div data-testid={inRun ? undefined : 'preparation'}>
       <dl className="divide-y divide-line">
         <Field name="purpose">{purpose}</Field>
         <Field name="material">
@@ -68,15 +76,17 @@ export function PreparationPanel({ test, measuredOn }: { test: TestDefinition; m
           <span className="block">{t('prep.notStored')}</span>
           <span className="block text-[12px] text-ink-muted">{t('prep.suitabilityNote')}</span>
         </Field>
-        <Field name="abort" tag={source === 'generic' ? t('procedure.genericTag') : undefined}>
-          {procedure.abort.map((item) => (
-            <span key={item.de} className="block">
-              {pick(item, locale)}
-            </span>
-          ))}
-          {needsEffortConfirmation(test) && <span className="mt-1 block font-semibold text-warning">{t('prep.warningSigns')}</span>}
-          {heatSensitive(test) && <span className="mt-1 block text-warning">{t('prep.heat')}</span>}
-        </Field>
+        {!inRun && (
+          <Field name="abort" tag={source === 'generic' ? t('procedure.genericTag') : undefined}>
+            {procedure.abort.map((item) => (
+              <span key={item.de} className="block">
+                {pick(item, locale)}
+              </span>
+            ))}
+            {needsEffortConfirmation(test) && <span className="mt-1 block font-semibold text-warning">{t('prep.warningSigns')}</span>}
+            {heatSensitive(test) && <span className="mt-1 block text-warning">{t('prep.heat')}</span>}
+          </Field>
+        )}
         <Field name="context">
           <span className="block">
             {groups

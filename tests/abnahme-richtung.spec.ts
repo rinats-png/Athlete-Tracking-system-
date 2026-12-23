@@ -9,6 +9,7 @@ import { changeReport } from '../src/domain/change'
 import { radarProfile } from '../src/lib/scoring'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { openGuest } from './helpers'
+import { netz } from './ohneNetz'
 
 /** Unabhängige Abnahme A04: Richtungsangabe und Netzdiagramm (Auftrag D.2, D.5). Fiktive Daten. */
 
@@ -222,7 +223,7 @@ test.describe('A04 Oberfläche', () => {
       await reload(page)
       await page.waitForFunction(() => !!navigator.serviceWorker.controller)
       for (const url of ['/verlauf/test/sprint_30m', '/verlauf/werte', '/performance']) await page.goto(url, { waitUntil: 'load' })
-      await context.setOffline(true)
+      await netz(context, false)
       for (const [url, name] of [['/verlauf/test/sprint_30m', 'verlauf'], ['/verlauf/werte', 'werte'], ['/performance', 'profil']]) {
         await open(page, url)
         await expect(page.getByRole('main')).toContainText(/\d/)

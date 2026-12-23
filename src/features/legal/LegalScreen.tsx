@@ -50,7 +50,7 @@ export function ImprintScreen() {
       {missing.length > 0 && (
         <p
           role="alert"
-          className="mb-4 rounded-[var(--radius-sm)] border border-warning/35 bg-warning/10 px-3 py-2 text-[13px] leading-relaxed"
+          className="mb-4 rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2 text-[13px] leading-relaxed"
         >
           {t('legal.imprint.incomplete', {
             fields: missing.map((f) => t(`legal.imprint.${f === 'street' || f === 'city' ? 'address' : f}`)).join(', '),
@@ -62,7 +62,7 @@ export function ImprintScreen() {
         <dl className="divide-y divide-line">
           {rows.map((row) => (
             <div key={row.label} className="flex flex-wrap gap-x-4 gap-y-1 px-4 py-3 text-[13px]">
-              <dt className="label-tag min-w-[12rem]">{row.label}</dt>
+              <dt className="label-tag w-full sm:w-48">{row.label}</dt>
               <dd className={row.value ? '' : 'text-warning'}>
                 {row.value || t('legal.imprint.missing')}
               </dd>
@@ -112,7 +112,7 @@ export function ImprintScreen() {
           </a>
         </p>
       </Panel>
-      <p className="mt-4 text-[12px] leading-relaxed text-ink-muted">{t('legal.imprint.note')}</p>
+      <p className="mt-4 text-[13px] leading-snug text-ink-muted">{t('legal.imprint.note')}</p>
     </Frame>
   )
 }
@@ -272,7 +272,7 @@ function LanguageNote() {
     <p
       role="note"
       data-testid="legal-language-note"
-      className="mb-4 rounded-[var(--radius-sm)] border border-warning/35 bg-warning/10 px-3 py-2 text-[13px] leading-relaxed text-ink-secondary"
+      className="mb-4 rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2 text-[13px] leading-relaxed"
     >
       {t('legal.languageNote')}
     </p>

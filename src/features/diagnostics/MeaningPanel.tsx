@@ -20,7 +20,7 @@ import type { StoredResult } from '@/lib/store/localStore'
  * sieht, die er nicht einordnen kann, liest keine Tabelle mehr. Der Satz
  * muss vor der Tabelle kommen, nicht als ihre Fussnote.
  */
-export function MeaningPanel({ result, rating }: { result: StoredResult; rating: Rating }) {
+export function MeaningPanel({ result, rating, sem = null }: { result: StoredResult; rating: Rating; /** Literaturwert wie unter «Deine Entwicklung». */ sem?: number | null }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const { data } = useAppData()
@@ -33,6 +33,8 @@ export function MeaningPanel({ result, rating }: { result: StoredResult; rating:
         rating,
         results: data.results,
         locale,
+        sem,
+        units: profile.unitSystem,
         nextInput: {
           disciplineId: profile.disciplineId,
           additionalDisciplineIds: profile.additionalDisciplineIds,
@@ -43,14 +45,14 @@ export function MeaningPanel({ result, rating }: { result: StoredResult; rating:
           results: data.results,
         },
       }),
-    [result, rating, data.results, locale, profile],
+    [result, rating, data.results, locale, profile, sem],
   )
 
   if (lines.length === 0) return null
 
   return (
     <Panel className="lg:col-span-2">
-      <PanelHeader title={t('meaning.title')} subtitle={t('meaning.hint')} />
+      <PanelHeader title={t('meaning.title')} note={t('meaning.hint')} />
       <ol className="divide-y divide-line">
         {lines.map((line) => (
           <li key={line.key} className="px-4 py-3">

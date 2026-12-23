@@ -10,6 +10,7 @@ import type { Rating } from '@/domain/rating'
 import { isModelPercentile, referenceStampStatus, type RatingContext } from '@/domain/referenceSelection'
 import { formatDuration } from '@/lib/format'
 import { formatChange, formatLimit } from '@/lib/resultView'
+import type { UnitSystem } from '@/lib/format'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { AppLocale } from '@/i18n/locales'
 import { pick } from '@/i18n/pick'
@@ -51,6 +52,10 @@ export interface MeaningLine {
 }
 
 export interface MeaningInput {
+  /** Veröffentlichter Messfehler zu diesem Ergebnis (`performanceAssessment.ts`); gilt nur ohne eigene Streuung. */
+  sem?: number | null
+  /** Einheitensystem für die Zahlen in den Sätzen. */
+  units?: UnitSystem
   result: StoredResult
   rating: Rating
   /** Alle Ergebnisse dieses Athleten — für Streuung und nächsten Test. */
@@ -171,18 +176,18 @@ export function meaningLines(input: MeaningInput): MeaningLine[] {
   }
 
   // --- 2. Gegenüber der eigenen Vorgeschichte ------------------------------
-  const change = changeReport(results, result)
+  const change = changeReport(results, result, { sem: input.sem })
   if (change.verdict === 'first') {
     lines.push({ key: change.otherProtocol > 0 ? 'changeFirstProtocol' : 'changeFirst' })
   } else if (change.verdict === 'unknown_error') {
     lines.push(change.points < MIN_POINTS_FOR_VERDICT ? { key: 'changeUnknown', params: { points: change.points } } : { key: 'changeNoBasis' })
   } else {
     lines.push({
-      key: change.verdict === 'within_noise' ? 'changeNoise' : change.verdict === 'better' ? 'changeBetter' : 'changeWorse',
+      key: `${change.verdict === 'within_noise' ? 'changeNoise' : change.verdict === 'better' ? 'changeBetter' : 'changeWorse'}${change.basis === 'published' ? 'Published' : ''}`,
       params: {
-        change: formatChange(result.testSlug, change, locale, { signed: false }),
+        change: formatChange(result.testSlug, change, locale, { signed: false, units: input.units }),
         // Dieselbe Grenze wie unter «Deine Entwicklung».
-        limit: formatLimit(result.testSlug, change, locale),
+        limit: formatLimit(result.testSlug, change, locale, input.units),
       },
     })
   }

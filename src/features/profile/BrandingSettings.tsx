@@ -54,7 +54,7 @@ export function BrandingSettings() {
             maxLength={80}
             placeholder={t('app.name')}
             onChange={(e) => saveBranding({ organisation: e.target.value })}
-            className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+            className="mt-1.5 h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]"
           />
         </label>
 
@@ -116,11 +116,11 @@ export function BrandingSettings() {
             maxLength={200}
             placeholder={t('report.footerPlaceholder')}
             onChange={(e) => saveBranding({ footer: e.target.value })}
-            className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+            className="mt-1.5 h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]"
           />
         </label>
 
-        <p className="text-[12px] leading-relaxed text-ink-muted">{t('report.brandingNote')}</p>
+        <p className="text-[13px] leading-snug text-ink-muted">{t('report.brandingNote')}</p>
       </div>
     </Panel>
   )

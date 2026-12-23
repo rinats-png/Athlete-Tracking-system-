@@ -5,8 +5,10 @@ import { procedureFor } from '@/data/testProcedure'
 import type { Bilingual, TestProcedure } from '@/data/testProcedure'
 import type { TestDefinition } from '@/data/testCatalog'
 import { pick } from '@/i18n/pick'
+import { cn } from '@/lib/utils'
 import type { AppLocale } from '@/i18n/locales'
 import { TestImage } from './TestImage'
+import { heatSensitive, needsEffortConfirmation } from './preparation'
 
 /**
  * Die Durchführungsvorschrift zu einem Test.
@@ -20,12 +22,14 @@ import { TestImage } from './TestImage'
  * gekennzeichnet. Ohne diese Kennzeichnung läse sich ein allgemeiner
  * Hinweis wie ein geprüftes Protokoll.
  */
-export function ProcedurePanel({ test }: { test: TestDefinition }) {
+export function ProcedurePanel({ test, bare = false }: { test: TestDefinition; bare?: boolean }) {
   const { t } = useTranslation()
   const { source } = procedureFor(test)
+  // `bare`: Inhalt einer aufklappbaren Karte, ohne eigene Fläche darin.
+  const Frame = bare ? 'div' : Panel
 
   return (
-    <Panel>
+    <Frame>
       <PanelHeader
         title={t('procedure.title')}
         subtitle={t('procedure.intro')}
@@ -35,34 +39,98 @@ export function ProcedurePanel({ test }: { test: TestDefinition }) {
         <p className="border-b border-line px-4 py-2 text-[12px] text-ink-muted">{t('procedure.genericHint')}</p>
       )}
       <ProcedureBody test={test} />
-    </Panel>
+    </Frame>
   )
 }
 
 /**
- * Dieselbe Vorschrift während der Durchführung: zugeklappt, weil dort das
- * Formular die Hauptsache ist — aber erreichbar, ohne die Seite zu wechseln
- * und die begonnene Eingabe zu verlieren.
+ * Abbruchhinweise, Warnzeichen, Hitze und Eignungssatz — IMMER offen, nie
+ * hinter einem Aufklappen: wer vor einem Test bestätigt, sie gelesen zu haben,
+ * muss sie gesehen haben.
+ *
+ * `part` teilt sie auf der Detailseite: das Dringende (`urgent`) steht vor der
+ * Starttaste, der Rest darunter.
  */
-export function ProcedureDetails({ test }: { test: TestDefinition }) {
+export function SafetyNotice({ test, part, field = false }: {
+  test: TestDefinition
+  part?: 'urgent' | 'rest'
+  /** Durchführung: der Kasten IST die Angabe «abort» der Vorbereitung. */
+  field?: boolean
+}) {
   const { t } = useTranslation()
-  const { source } = procedureFor(test)
+  const locale = useLocale()
+  const { procedure, source } = procedureFor(test)
+  const gated = needsEffortConfirmation(test)
+  const hot = heatSensitive(test)
+  const frame = 'rounded-[14px] bg-[var(--k-tone-note)] px-[18px] py-3 text-[13px] leading-relaxed break-words hyphens-auto text-[color:var(--k-tone-note-ink)]'
+  // Braucht der Versuch eine zweite Person, steht das offen da — nicht nur in
+  // der zugeklappten Anleitung. Die Sätze sind die des Katalogs.
+  const spotting = [
+    /spotter/i.test(procedure.setup?.en ?? '') ? procedure.setup : undefined,
+    /spotting/i.test(test.instructions.en) ? test.instructions : undefined,
+  ].filter((item) => item != null)
+  // Was vor oder beim Test zu beachten ist und sonst nur in der zugeklappten
+  // Anleitung stünde: Wettkampfnähe, Befestigen des Judogi, Wind.
+  const notes = [
+    /week before|secure the judogi|\bwind\b/i.test(test.instructions.en) ? test.instructions : undefined,
+    ...procedure.standardise.filter((item) => /heat/i.test(item.en) && /\bwind\b/i.test(item.en)),
+  ].filter((item) => item != null && !spotting.includes(item))
+  const urgent = (
+    <>
+      {spotting.map((item) => <p key={item.de} className="font-semibold">{pick(item, locale)}</p>)}
+      {gated && <p className="font-semibold">{t('prep.warningSigns')}</p>}
+      {hot && <p className="mt-1.5">{t('prep.heat')}</p>}
+    </>
+  )
+
+  if (part === 'urgent') {
+    return (
+      <div className={cn(frame, 'px-3 py-2 leading-snug [&_p+p]:mt-1')} data-testid="safety-urgent">
+        {urgent}
+      </div>
+    )
+  }
+
+  const body = (
+    <>
+      {procedure.abort.length > 0 && (
+        <ul className="mt-1 space-y-1">
+          {procedure.abort.map((item) => (
+            <li key={item.de}>{pick(item, locale)}</li>
+          ))}
+        </ul>
+      )}
+      {!part && (gated || hot || spotting.length > 0) && <div className="mt-2">{urgent}</div>}
+      {notes.map((item) => <p key={item!.de} className="mt-2">{pick(item!, locale)}</p>)}
+      <p className="mt-2">{t('prep.suitabilityNote')}</p>
+    </>
+  )
 
   return (
-    <details className="border-t border-line">
-      <summary className="cursor-pointer px-4 py-2.5 text-[13px] font-semibold">
-        {t('procedure.title')}
-        {source === 'generic' && <span className="label-tag ml-2">{t('procedure.genericTag')}</span>}
-      </summary>
-      <ProcedureBody test={test} />
-    </details>
+    <div className={frame} data-testid="safety-notice" data-field={field ? 'abort' : undefined}>
+      {(procedure.abort.length > 0 || gated || hot) && (
+        <h2 className="text-[15px] leading-snug font-bold">
+          {t('prep.abort')}
+          {source === 'generic' && <span className="ml-1.5 text-[12px] font-normal">({t('procedure.genericTag')})</span>}
+        </h2>
+      )}
+      {field ? <dl><dd>{body}</dd></dl> : body}
+    </div>
   )
 }
 
 function ProcedureBody({ test }: { test: TestDefinition }) {
   const { procedure } = procedureFor(test)
   const locale = useLocale()
-  return <ProcedureContent procedure={procedure} image={{ id: test.slug, name: pick(test.name, locale) }} />
+  const { t } = useTranslation()
+  return (
+    <>
+      <ProcedureContent procedure={procedure} image={{ id: test.slug, name: pick(test.name, locale) }} />
+      <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted" data-testid="procedure-house-rule">
+        {t('procedure.houseRule')}
+      </p>
+    </>
+  )
 }
 
 /** Der Inhalt einer Vorschrift — für Tests und für Beobachtungswerte gleich. */

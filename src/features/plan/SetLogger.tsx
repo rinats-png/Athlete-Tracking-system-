@@ -2,6 +2,7 @@ import { PainUnknownNote } from '@/features/plan/PainUnknownNote'
 import { defaultRestS } from '@/lib/workoutPrefs'
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Umbruch } from '@/components/ui/Umbruch'
 import { Camera, Check, Copy, Maximize2, Minus, Plus, Repeat2, Trash2, X } from 'lucide-react'
 import { fieldsForDose, plannedDose, setFieldsFor, substituteOptions, type SetField } from '@/domain/library'
 import { readGear, writeGear } from '@/features/plan/gear'
@@ -23,6 +24,8 @@ import { BAR_WEIGHTS_KG, plateLine, plateLoad } from '@/domain/plates'
 import { PROGRESSION_RULES } from '@/data/progressionRules'
 import { progressionBlockers, progressionVisible, recentLastSets, suggestsIncrease, targetRepsOf } from '@/domain/progression'
 import { localDay } from '@/domain/diary'
+import { safetyCautions } from '@/domain/exerciseCaution'
+import { SafetyNote, SafetyTags } from '@/features/library/SafetyNote'
 import { planMode } from '@/domain/planMode'
 import { applyFormat, carryFormat, clearFormat, copyRow } from '@/domain/setFormats'
 import { RepTotalLine, SetFormatPicker } from '@/features/plan/SetFormatPicker'
@@ -172,6 +175,8 @@ function applyOverride(rows: Row[], o: SetOverrides[number]): Row[] {
     const values = { ...r.values }
     if (o.weightKg !== undefined && 'weightKg' in values) values.weightKg = o.weightKg
     if (o.reps !== undefined && 'reps' in values && o.reps != null) values.reps = o.reps
+    // Tragen und Schieben: das Blatt führt dieselbe Zahl als Strecke.
+    else if (o.reps != null && !('reps' in values) && 'distanceM' in values) values.distanceM = o.reps
     return { ...r, values }
   })
   if (o.sets != null) {
@@ -472,6 +477,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
         of: list.length,
         order: k + 1,
         name: c.name,
+        safety: safetyCautions(c.id).map((k) => t(`lib.cautionShort.${k}`)).join(' · ') || null,
         fields,
         // Nur das Bild DIESER Übung, sonst ein neutrales Sportbild (A7).
         image: exerciseStageImage(c.id ?? (p.type === 'strength' || p.type === 'exercise' ? p.exerciseKey : null)),
@@ -507,6 +513,14 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
     return null
   })()
 
+  /** «82,5 kg × 6»: was «Satz fertig» abhakt. */
+  const focusDose = (() => {
+    const v = focus ? rows[focus.i]?.[focus.n]?.values : null
+    if (!v) return null
+    const work = v.reps != null ? kg(v.reps) + (v.weightKg == null ? ` ${t('setlog.f.reps')}` : '') : v.distanceM != null ? `${kg(v.distanceM)} m` : v.durationS != null ? `${kg(v.durationS)} s` : null
+    return [v.weightKg != null ? `${kg(v.weightKg)} kg` : null, work].filter(Boolean).join(' × ') || null
+  })()
+
   return (
     <section className="mt-4" data-testid="set-logger" aria-label={t('setlog.title')}>
       <div className="mb-2 flex items-center justify-between">
@@ -514,6 +528,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
         <span className="text-[12px] text-ink-secondary" data-testid="setlog-count">{t('setlog.count', { n: doneCount })}</span>
       </div>
       <p className="mb-3 text-[12px] text-ink-secondary">{t('setlog.note')}</p>
+      <SafetyNote ids={parts.map(({ p, i }) => current(i, p).id)} className="mb-3" />
       {focus ? (
         <div
           data-testid="setlog-focus"
@@ -541,7 +556,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                 {t('workout.focus.exercise', { n: focus.order, of: parts.length })}
                 {focus.superset && <span className="ml-2 rounded-pill bg-accent-quiet px-2 text-accent-text" data-testid="setlog-focus-superset">{t('setlog.superset', { letter: focus.superset })}</span>}
               </p>
-              <p className="font-display text-[30px] leading-none font-semibold [overflow-wrap:anywhere]" data-testid="setlog-focus-name">{focus.name}</p>
+              <p className="font-display text-[22px] leading-[1.15] font-bold hyphens-auto [overflow-wrap:anywhere]" data-testid="setlog-focus-name"><Umbruch text={focus.name} /></p>
             </div>
           </div>
           <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
@@ -597,7 +612,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                 {t('setlog.progression.why', { n: focus.progression.rule.consecutiveSessions, over: focus.progression.rule.repsOverTarget, target: focus.progression.target, reps: focus.progression.recent.map((r) => r.reps).join(' · ') })}
               </p>
               <PainUnknownNote className="mt-1" />
-              <p className="mt-1 text-[11px] text-ink-muted">{t('setlog.progression.source')}</p>
+              <p className="mt-1 text-[12px] text-ink-muted">{t('setlog.progression.source')}</p>
             </div>
           )}
           <div className="mt-3 flex flex-wrap gap-2">
@@ -616,7 +631,12 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
       {focus && (
         <div className="sticky bottom-[calc(var(--bottom-nav-h,0px)+env(safe-area-inset-bottom)+0.75rem)] z-[55] mb-4">
           <button type="button" onClick={() => tick(focus.i, focus.n, focus.p, true)} data-testid="setlog-done-set" className="k-action flex min-h-16 w-full items-center justify-center gap-2 text-[19px] font-semibold">
-            <Check size={22} aria-hidden />{t('workout.focus.done')}
+            <Check size={22} aria-hidden className="shrink-0" />
+            <span>
+              {t('workout.focus.done')}
+              {/* Die Taste klebt unten, die Felder können unter dem Falz liegen: sie sagt, was sie abhakt. */}
+              {focusDose && <span className="block text-[13px] leading-tight font-medium tabular-nums" data-testid="setlog-done-dose">{focusDose}</span>}
+            </span>
           </button>
         </div>
       )}
@@ -627,6 +647,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
         const values = rows[focus.i]?.[focus.n]?.values ?? {}
         return (
           <SetStage
+            safety={focus.safety}
             name={focus.name}
             order={focus.order}
             ofParts={parts.length}
@@ -688,10 +709,11 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
             <li key={i} className="rounded-md border border-line p-3" data-testid={`setlog-part-${i}`}>
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="font-display text-[15px] font-semibold" data-testid={`setlog-name-${i}`}>
-                    {groups.get(i) && <span className="mr-2 rounded-pill bg-accent-quiet px-2 align-middle text-[11px] text-accent-text" data-testid={`setlog-superset-${i}`}>{t('setlog.superset', { letter: groups.get(i) })}</span>}
+                  <p className="hyphens-auto font-display text-[15px] font-semibold" data-testid={`setlog-name-${i}`}>
+                    {groups.get(i) && <span className="mr-2 rounded-pill bg-accent-quiet px-2 align-middle text-[12px] text-accent-text" data-testid={`setlog-superset-${i}`}>{t('setlog.superset', { letter: groups.get(i) })}</span>}
                     {c.name}
                   </p>
+                  <SafetyTags id={c.id} />
                   <p className="text-[12px] text-ink-secondary">{p.type === 'library_exercise' ? blockText({ ...p, name: c.name }, t).split(': ').slice(1).join(': ') : p.type === 'exercise' ? blockText(p, t) : ''}</p>
                   {sw && <p className="mt-1 text-[12px] text-accent-text" data-testid={`setlog-swapped-${i}`}>{t('setlog.swappedFrom', { name: sw.fromName })}</p>}
                   {last && <p className="mt-1 text-[12px] text-ink-muted" data-testid={`setlog-last-${i}`}>{t('setlog.last', { day: `${last.day.slice(8, 10)}.${last.day.slice(5, 7)}.`, sets: last.sets.map((s) => [s.weightKg != null ? `${kg(s.weightKg)} kg` : '', s.reps != null ? `× ${s.reps}` : '', s.durationS != null ? `${s.durationS} s` : ''].filter(Boolean).join(' ')).join(' · ') })}</p>}
@@ -716,7 +738,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                           </button>
                         ))}
                       </div>
-                      <p className="mt-1 text-[11px] text-ink-muted" data-testid={`setlog-gear-note-${i}`}>
+                      <p className="mt-1 text-[12px] text-ink-muted" data-testid={`setlog-gear-note-${i}`}>
                         {gear.length === 0 ? t('setlog.gearNone') : hidden > 0 ? t('setlog.gearHidden', { count: hidden }) : t('setlog.gearAll')}
                         {gear.length > 0 && <button type="button" onClick={() => setGear([])} className="ml-2 underline underline-offset-2" data-testid={`setlog-gear-clear-${i}`}>{t('setlog.gearClear')}</button>}
                       </p>
@@ -728,8 +750,8 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                         <li key={e.id}>
                           <button type="button" onClick={() => pick(i, p, e)} data-testid={`setlog-option-${e.id}`} className="flex min-h-11 w-full items-center gap-2 rounded px-1 text-left text-[14px] hover:bg-accent-quiet">
                             <ComplexityDot level={e.complexity} />
-                            <span className="flex-1">{e.name}</span>
-                            {fromPlan && <span className="rounded-pill border border-line px-2 text-[11px] text-ink-secondary">{t('setlog.fromPlan')}</span>}
+                            <span className="min-w-0 flex-1">{e.name} <SafetyTags id={e.id} /></span>
+                            {fromPlan && <span className="rounded-pill border border-line px-2 text-[12px] text-ink-secondary">{t('setlog.fromPlan')}</span>}
                           </button>
                         </li>
                       ))}
@@ -747,7 +769,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
 
               <table className="mt-2 w-full text-[13px]">
                 <thead>
-                  <tr className="text-left text-[11px] text-ink-secondary">
+                  <tr className="text-left text-[12px] text-ink-secondary">
                     <th className="w-10 font-normal">{t('setlog.set')}</th>
                     {fields.map((f) => <th key={f} className="font-normal">{t(`setlog.f.${f}`)}</th>)}
                     <th className="w-12" />
@@ -769,14 +791,14 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                           aria-expanded={menu?.i === i && menu.n === n}
                           aria-label={t('setlog.menu', { n: n + 1 })}
                           data-testid={`setlog-menu-${i}-${n}`}
-                          className={cn('grid min-h-11 min-w-9 place-items-center rounded-md', r.kind && 'text-[12px] text-ink-secondary')}
+                          className={cn('grid min-h-11 min-w-11 place-items-center rounded-md', r.kind && 'text-[12px] text-ink-secondary')}
                         >
                           {r.kind ? t(`setlog.kindShort.${r.kind}`) : n + 1}
                         </button>
                       </td>
                       {fields.map((f) => (
                         <td key={f} className="py-1 pr-1.5">
-                          <DecimalInput value={r.values[f]} step={STEP[f]} min={SET_LIMITS[f].min} max={SET_LIMITS[f].max} onValue={(x) => setValue(i, n, f, x == null ? '' : String(x))} aria-label={`${t('setlog.set')} ${n + 1} ${t(`setlog.f.${f}`)}`} data-testid={`setlog-${i}-${n}-${f}`} className="min-h-11 w-full min-w-0 rounded-md border border-line bg-surface px-2 text-[16px]" />
+                          <DecimalInput value={r.values[f]} step={STEP[f]} min={SET_LIMITS[f].min} max={SET_LIMITS[f].max} onValue={(x) => setValue(i, n, f, x == null ? '' : String(x))} aria-label={`${t('setlog.set')} ${n + 1} ${t(`setlog.f.${f}`)}`} data-testid={`setlog-${i}-${n}-${f}`} className="min-h-11 w-full min-w-0 rounded-[12px] border border-line-strong bg-surface-raised px-2 text-[16px]" />
                         </td>
                       ))}
                       <td className="py-1 text-right">

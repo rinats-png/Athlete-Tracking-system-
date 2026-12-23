@@ -2,7 +2,6 @@ import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Panel } from '@/components/ui/Panel'
-import { KydonCurve } from '@/components/kydon/KydonFormen'
 import { MetricMeta } from '@/features/shared/MetricMeta'
 import { useLocale } from '@/features/shared/useLocale'
 import { useExtraReady } from '@/features/shared/useExtraReady'
@@ -56,10 +55,9 @@ export function ReadinessContextPanel({ className, compact = false, hideRestDays
   return (
     <Panel className={cn('overflow-hidden', className)} data-testid="readiness-context">
       {/* Muster «Recovery» (63461): ruhige Kopfzone mit leisem grünem Verlauf; keine Gesamtzahl, nur die Aussage. */}
-      <div className="relative isolate px-4 pt-4 pb-9">
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[70%]"><KydonCurve type="focus" /></div>
-        <h2 className="text-[14px] font-medium text-ink-secondary">{t('readinessCtx.title')}</h2>
-        <p className="mt-1 max-w-[30ch] text-[19px] leading-snug font-semibold text-ink">{headline}</p>
+      <div className="px-4 pt-4 pb-4">
+        <h2 className="eyebrow">{t('readinessCtx.title')}</h2>
+        <p className="mt-1 text-[19px] leading-snug font-bold tracking-[-0.015em] text-ink">{headline}</p>
       </div>
       {assessed.length > 0 && (
         <ul className="divide-y divide-line">
@@ -77,7 +75,7 @@ export function ReadinessContextPanel({ className, compact = false, hideRestDays
         <p className="border-t border-line px-4 py-2 text-[12px] leading-relaxed text-ink-muted" data-testid="load-rest-days">{t('load.restDays', { weeks: 4, list: restList(rest, locale) })}</p>
       )}
       {!compact && pending.length > 0 && (
-        <p className="border-t border-line px-4 py-2 text-[12px] leading-relaxed text-ink-muted">
+        <p className="border-t border-line px-4 py-2 text-[13px] leading-snug text-ink-muted">
           {t('readinessCtx.pending', { list: pending.map((c) => t(`readinessCtx.component.${c.key}`)).join(', ') })}
         </p>
       )}
@@ -88,7 +86,7 @@ export function ReadinessContextPanel({ className, compact = false, hideRestDays
             {t('readinessCtx.openDiary')}
           </Link>
         ) : (
-          <p className="mt-1 text-[11px] leading-relaxed text-ink-muted">
+          <p className="mt-1 text-[13px] leading-snug text-ink-muted">
             {t('readinessCtx.method')}{' '}
             <Link to="/hrv-messung" className="underline underline-offset-2">
               {t('readinessCtx.measureStrap')}
@@ -121,11 +119,11 @@ function ComponentRow({ c, locale }: { c: ReadinessComponent; locale: ReturnType
       </span>
       <span className="flex items-center gap-2">
         <span className="readout tabular-nums">
-          {value(c.current)} {unit && <span className="text-[11px] text-ink-muted">{unit}</span>}
+          {value(c.current)} {unit && <span className="text-[12px] text-ink-muted">{unit}</span>}
         </span>
         <span
           className={cn(
-            'rounded-pill border px-2 py-0.5 text-[11px]',
+            'rounded-pill border px-2 py-0.5 text-[12px]',
             c.marker ? 'border-warning/60 bg-warning/10' : c.status === 'within' ? 'border-line text-ink-muted' : 'border-line-strong',
           )}
         >
