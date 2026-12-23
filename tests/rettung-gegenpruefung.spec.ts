@@ -315,6 +315,16 @@ test.describe('Unlesbares geht an keiner Maske still verloren', () => {
       const alt = Date.now() - 4 * 3_600_000
       localStorage.setItem(k, JSON.stringify({ ...w, startedAt: alt, lastActiveAt: alt + 600_000 }))
     })
+    // Kommen die Texte nicht an, wartet das Sichern: sonst stünden Schlüssel in der Notiz.
+    const texte = /\/de\.extra-[^/]*\.js$/
+    let gesperrt = 0
+    await page.context().route(texte, (r) => (gesperrt++, r.abort()))
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect.poll(() => gesperrt).toBeGreaterThan(0)
+    await page.waitForTimeout(1_500)
+    expect((await lies(page)).athletes[0].workouts.find((w) => w.title === 'Probe')?.note ?? '').toBe('')
+    expect(await zwischenstand(page)).toContain('90kg')
+    await page.context().unroute(texte)
     await page.reload({ waitUntil: 'domcontentloaded' })
     await expect.poll(async () => (await lies(page)).athletes[0].workouts.find((w) => w.title === 'Probe')?.note ?? '').toMatch(/keine gültige Zahl: .* 1: 90kg/)
     expect(await saetze(page)).toEqual([[80, 5]])
