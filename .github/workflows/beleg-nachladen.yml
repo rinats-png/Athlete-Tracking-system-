@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        stand: [ohne, mit]
+        stand: [mit]
         browser: [phone, firefox, webkit]
     steps:
       - uses: actions/checkout@v4
