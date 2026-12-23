@@ -1,0 +1,20 @@
+{
+ "art": "bau",
+ "prio": 2,
+ "schreibt": [
+  "src/domain/planAdvice.ts",
+  "src/features/training/"
+ ],
+ "haengtAb": [],
+ "status": "in Arbeit",
+ "id": "PLN-1",
+ "titel": "Zwei Trainingspläne zurückhalten, Warnhinweis Nr. 18",
+ "wer": "Methoden",
+ "fehler": "plaene-zurueckhalten",
+ "abnahme": "unabhängige Prüfung",
+ "stufe": "B",
+ "ausgang": "0567e080",
+ "angelegt": "2026-12-23T16:55Z",
+ "seit": "2026-12-23T16:55Z",
+ "aktiv": "2026-12-23T16:55Z"
+}
