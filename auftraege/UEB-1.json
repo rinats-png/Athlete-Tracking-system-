@@ -12,5 +12,11 @@
  "ausgang": "0567e080",
  "angelegt": "2026-12-23T16:56Z",
  "seit": "2026-12-23T16:56Z",
- "aktiv": "2026-12-23T16:56Z"
+ "aktiv": "2026-12-23T17:03Z",
+ "verdichtungen": 26,
+ "tokenAus": 1025914,
+ "tokenGelesenMio": 214,
+ "ergebnis": "b-referenzen-3 a58bb14d: Ja. b-quellenwortlaut beb33a74: Ja. b-uebungsnamen 03bf92b3: Ja mit sieben Änderungen. b-texte-pflicht: wartet auf Neulieferung",
+ "gleich": 0,
+ "commit": "00419a93"
 }
