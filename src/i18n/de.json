@@ -1373,7 +1373,8 @@
       "failed": "Das Löschen ist fehlgeschlagen. Es wurde nichts entfernt.",
       "partial": "Deine Daten auf dem Server sind gelöscht, das Anmeldekonto noch nicht. Auf diesem Gerät bleibt alles erhalten. Bitte tippe erneut auf «Konto endgültig löschen».",
       "unknown": "Es kam keine eindeutige Antwort. Ob etwas gelöscht wurde, ist offen. Bitte versuche es mit Verbindung erneut.",
-      "team_has_members": "Dein Team hat noch weitere Mitglieder. Entferne sie oder löse das Team auf und lösche das Konto dann erneut."
+      "team_has_members": "Dein Team hat noch weitere Mitglieder. Entferne sie oder löse das Team auf und lösche das Konto dann erneut.",
+      "team_has_members_after_billing": "Dein Team hat noch weitere Mitglieder. Entferne sie oder löse das Team auf und lösche das Konto dann erneut. Ein laufendes Abo wurde bereits beendet."
     },
     "signedInAs": "Angemeldet als {{name}}",
     "planChosen": "Gewählte Stufe: {{plan}}",

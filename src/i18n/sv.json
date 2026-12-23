@@ -1373,7 +1373,8 @@
       "failed": "Raderingen misslyckades. Inget togs bort.",
       "partial": "Dina data på servern är raderade, men inloggningskontot är kvar. Inget har tagits bort från den här enheten. Tryck på ”Radera kontot permanent” igen.",
       "unknown": "Det kom inget entydigt svar. Det är oklart om något raderades. Försök igen när du har anslutning.",
-      "team_has_members": "Ditt team har fortfarande andra medlemmar. Ta bort dem eller upplös teamet och radera sedan kontot igen."
+      "team_has_members": "Ditt team har fortfarande andra medlemmar. Ta bort dem eller upplös teamet och radera sedan kontot igen.",
+      "team_has_members_after_billing": "Ditt team har fortfarande andra medlemmar. Ta bort dem eller upplös teamet och radera sedan kontot igen. En pågående prenumeration har redan avslutats."
     },
     "signedInAs": "Inloggad som {{name}}",
     "planChosen": "Vald nivå: {{plan}}",

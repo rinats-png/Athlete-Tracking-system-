@@ -25,7 +25,9 @@ laufende Abos und offene Kassen enden vorher.
 - **Zweites Gerät oder Fenster:** Abgleich, Gesundheitsabgleich und -freigabe, Check-in-Freigabe und
   Push-Einträge laden nichts hoch, sobald der Server `data_deleted` meldet. Der Abgleich fragt vor jedem
   Schreibblock erneut (`src/lib/supabase/accountState.ts`).
-- **409 Teaminhaber:** eigene Meldung mit dem nächsten Schritt.
+- **409 Teaminhaber:** eigene Meldung mit dem nächsten Schritt. Kommt das Nein erst, nachdem Abos beendet sind
+  (jemand tritt währenddessen bei), sagt die Funktion `subscriptions_ended` und die App nennt es.
+- Ist der Kontozustand nicht abfragbar, behauptet die App weder «nichts entfernt» noch eine Löschung.
 
 ## Grenzen
 

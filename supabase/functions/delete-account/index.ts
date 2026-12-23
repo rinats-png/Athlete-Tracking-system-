@@ -182,6 +182,8 @@ Deno.serve(async (req: Request) => {
   const rows = entitlementRows ?? []
   const subscriptions = subscriptionsToCancel(rows)
   const stripeKey = env('STRIPE_SECRET_KEY')
+  // Für ein spätes Nein (Team): die App muss sagen können, dass ein Abo dann schon beendet ist.
+  let ended = 0
   // Ein dauerhaft falscher Schlüssel verhinderte sonst still jede Löschung (Art. 17 DSGVO): jeder Fall steht für
   // den Betreiber in `security_events`, nur mit dem Fingerabdruck des Kontos.
   const blocked = async (step: string, status: number, answer: number) => {
@@ -229,6 +231,7 @@ Deno.serve(async (req: Request) => {
       if (isEnded(status)) continue
       const res = await stripeDelete(`subscriptions/${encodeURIComponent(id)}`, stripeKey)
       if (!res.ok && !isMissing(res)) return failed('Abo beenden', res.status)
+      if (res.ok) ended++
     }
   }
 
@@ -258,7 +261,7 @@ Deno.serve(async (req: Request) => {
       console.error('delete-account: Team', failed.message)
       return json(req, { error: 'delete_failed' }, 500)
     }
-    if (joined.data?.length) return json(req, { error: 'team_has_members' }, 409)
+    if (joined.data?.length) return json(req, { error: 'team_has_members', ...(ended ? { subscriptions_ended: true } : {}) }, 409)
   }
 
   // ENTWURF (Migration B nicht freigegeben): das Konto nimmt ab jetzt nichts mehr an. Als EIGENE Anfrage, in einer

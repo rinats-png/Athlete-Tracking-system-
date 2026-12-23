@@ -1373,7 +1373,8 @@
       "failed": "Deletion failed. Nothing was removed.",
       "partial": "Your data on the server has been deleted, but the sign-in account has not. Nothing was removed from this device. Tap “Delete account permanently” again.",
       "unknown": "There was no clear answer. It is unknown whether anything was deleted. Please try again once you are online.",
-      "team_has_members": "Your team still has other members. Remove them or dissolve the team, then delete the account again."
+      "team_has_members": "Your team still has other members. Remove them or dissolve the team, then delete the account again.",
+      "team_has_members_after_billing": "Your team still has other members. Remove them or dissolve the team, then delete the account again. A running subscription has already been cancelled."
     },
     "signedInAs": "Signed in as {{name}}",
     "planChosen": "Chosen tier: {{plan}}",

@@ -1373,7 +1373,8 @@
       "failed": "La eliminación ha fallado. No se ha eliminado nada.",
       "partial": "Tus datos del servidor se han eliminado, pero la cuenta de acceso todavía no. No se ha borrado nada de este dispositivo. Vuelve a pulsar «Eliminar la cuenta definitivamente».",
       "unknown": "No llegó una respuesta clara. No se sabe si se ha eliminado algo. Vuelve a intentarlo cuando tengas conexión.",
-      "team_has_members": "Tu equipo aún tiene otros miembros. Quítalos o disuelve el equipo y elimina la cuenta de nuevo."
+      "team_has_members": "Tu equipo aún tiene otros miembros. Quítalos o disuelve el equipo y elimina la cuenta de nuevo.",
+      "team_has_members_after_billing": "Tu equipo aún tiene otros miembros. Quítalos o disuelve el equipo y elimina la cuenta de nuevo. Una suscripción activa ya se ha cancelado."
     },
     "signedInAs": "Sesión iniciada como {{name}}",
     "planChosen": "Nivel elegido: {{plan}}",

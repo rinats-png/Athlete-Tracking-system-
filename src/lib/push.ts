@@ -228,7 +228,7 @@ export async function readNotifyCoach(): Promise<boolean> {
 export async function saveNotifyCoach(on: boolean): Promise<boolean> {
   const supabase = await getSupabase()
   const userId = await currentUserId()
-  if (!supabase || !userId) return false
+  if (!supabase || !userId || !(await mayUpload(supabase, userId))) return false
   const { error } = await supabase.from('push_prefs').upsert({ user_id: userId, notify_coach: on })
   return !error
 }

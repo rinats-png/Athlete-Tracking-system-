@@ -251,7 +251,13 @@ export async function syncOnce(
 
   // Seit dem Start kann gelöscht worden sein — auf diesem oder einem anderen
   // Gerät. Deshalb vor jedem Schreibblock noch einmal fragen.
-  const stopped = async (): Promise<SyncReport> => ({ ok: false, pushed, pulled, seriesPushed, seriesPulled, conflicts, reason: (await accountState(supabase)) === 'active' ? 'unknown' : 'account_deleted' })
+  // «Gelöscht» nur, wenn der Server es sagt: ein Netzausfall oder eine abgelaufene Sitzung ist keine Löschung,
+  // und die Meldung dazu rät zum endgültigen Löschen.
+  const stopped = async (): Promise<SyncReport> => {
+    const state = await accountState(supabase)
+    const reason = state === 'data_deleted' || state === 'gone' ? 'account_deleted' : state === 'active' ? 'unknown' : 'offline'
+    return { ok: false, pushed, pulled, seriesPushed, seriesPulled, conflicts, reason }
+  }
 
   // --- 3. Dokumente schreiben -------------------------------------------------
   if (!(await mayUpload(supabase, me))) return stopped()

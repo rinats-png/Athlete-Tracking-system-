@@ -9,7 +9,7 @@ import { build } from 'vite'
 type Row = Record<string, unknown>
 const WIRKT = ['calendar_feeds', 'push_subscriptions', 'push_due', 'push_agenda', 'push_training', 'push_prefs', 'health_connections']
 
-async function run({ authFails = false, joins = false, missing = [] as string[] } = {}) {
+async function run({ authFails = false, joins = false, missing = [] as string[], paid = false } = {}) {
   const out = await build({
     configFile: false,
     logLevel: 'silent',
@@ -18,6 +18,16 @@ async function run({ authFails = false, joins = false, missing = [] as string[] 
     plugins: [{ name: 'fern', enforce: 'pre', resolveId: (id) => (/^(https:|npm:)/.test(id) ? '\0fern' : null), load: (id) => (id === '\0fern' ? 'export const createClient = (...a) => __client(...a)' : null) }],
   }) as { output: { code?: string }[] }
   const db: Record<string, Row[]> = { teams: [{ id: 't1', owner_id: 'u1' }], team_members: [{ team_id: 't1', user_id: 'u1' }], team_invites: [{ team_id: 't1' }] }
+  const env: Record<string, string> = { SUPABASE_URL: 'http://db', SUPABASE_SERVICE_ROLE_KEY: 's', SUPABASE_ANON_KEY: 'a' }
+  if (paid) {
+    db.entitlements = [{ user_id: 'u1', status: 'active', stripe_subscription_id: 'sub_1', stripe_customer_id: 'cus_1' }]
+    env.STRIPE_SECRET_KEY = 'sk_test_nachbau'
+  }
+  const ended: string[] = []
+  const stripe = async (url: string, init?: { method?: string }) => {
+    if (init?.method === 'DELETE') ended.push(url)
+    return new Response(JSON.stringify(url.includes('/subscriptions/') ? { id: 'sub_1', status: 'active' } : { data: [] }), { status: 200 })
+  }
   for (const t of WIRKT) db[t] = [{ user_id: 'u1' }, { user_id: 'u2' }]
   const state = { dataDeleted: false }
   const client = () => ({
@@ -35,6 +45,8 @@ async function run({ authFails = false, joins = false, missing = [] as string[] 
         if (missing.includes(table)) return done({ data: null, error: { code: 'PGRST205', message: 'fehlt' } })
         const rows = db[table] ?? []
         const hit = rows.filter((r) => where.every(([k, v, not]) => (r[k] === v) !== not))
+        // Der Vermerk wird zurückgelesen; welchen Fingerabdruck er trägt, ist hier gleich.
+        if (table === 'security_events') return done({ data: [{ id: 1 }], error: null })
         if (remove) db[table] = rows.filter((r) => !hit.includes(r))
         // Jemand nimmt die Einladung an, während die Funktion bei den Abos ist.
         if (joins && table === 'entitlements') db.team_members.push({ team_id: 't1', user_id: 'u3' })
@@ -54,10 +66,9 @@ async function run({ authFails = false, joins = false, missing = [] as string[] 
     },
   })
   let serve!: (req: Request) => Promise<Response>
-  const env: Record<string, string> = { SUPABASE_URL: 'http://db', SUPABASE_SERVICE_ROLE_KEY: 's', SUPABASE_ANON_KEY: 'a' }
-  new Function('__client', 'Deno', 'console', out.output[0].code!)(client, { env: { get: (k: string) => env[k] }, serve: (f: typeof serve) => (serve = f) }, { log() {}, error() {}, warn() {} })
+  new Function('__client', 'Deno', 'console', 'fetch', out.output[0].code!)(client, { env: { get: (k: string) => env[k] }, serve: (f: typeof serve) => (serve = f) }, { log() {}, error() {}, warn() {} }, stripe)
   const res = await serve(new Request('http://f/delete-account', { method: 'POST', headers: { Authorization: 'Bearer t' } }))
-  return { status: res.status, body: (await res.json()) as { error?: string }, db, state }
+  return { status: res.status, body: (await res.json()) as { error?: string; subscriptions_ended?: boolean }, db, state, ended }
 }
 
 const fremdOderWeg = (rows: Row[]) => rows.filter((r) => r.user_id !== 'u2')
@@ -78,4 +89,10 @@ test('tritt während der Löschung jemand dem Team bei, wird nichts gelöscht', 
   const f = await run({ joins: true })
   expect([f.status, f.body.error, f.state.dataDeleted]).toEqual([409, 'team_has_members', false])
   expect(f.db.calendar_feeds.length).toBe(2)
+})
+
+test('spätes 409 nach beendeten Abos: die Antwort sagt es', async () => {
+  const f = await run({ joins: true, paid: true })
+  expect([f.status, f.ended.length, f.body.subscriptions_ended]).toEqual([409, 1, true])
+  expect((await run({ joins: true })).body.subscriptions_ended).toBeUndefined()
 })

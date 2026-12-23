@@ -16,6 +16,12 @@ interface Server {
   onDelete: 'half' | 'team' | 'lost_gone' | 'lost_half' | 'lost' | 'refused'
   /** Die Löschung geschieht, während der Abgleich noch liest. */
   deletedWhileReading?: boolean
+  /** Der Anmeldedienst ist ab dem Lesen der Dokumente bzw. ab der Löschanfrage nicht erreichbar. */
+  authDropsOn?: 'read' | 'delete'
+  authDown?: boolean
+  /** Die Ablehnung kommt, nachdem Abos schon beendet sind. */
+  lateRefusal?: boolean
+  code?: string
 }
 
 async function open(page: Page, init: Partial<Server> = {}): Promise<Server> {
@@ -25,6 +31,7 @@ async function open(page: Page, init: Partial<Server> = {}): Promise<Server> {
     const method = route.request().method()
     const json = (status: number, body: unknown) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) })
     if (url.includes('/auth/v1/user')) {
+      if (server.authDown) return route.abort()
       return server.gone
         ? json(403, { code: 'user_not_found', error_code: 'user_not_found', msg: 'User from sub claim in JWT does not exist' })
         : json(200, { ...USER, app_metadata: server.dataDeleted ? { data_deleted: true } : {} })
@@ -32,8 +39,9 @@ async function open(page: Page, init: Partial<Server> = {}): Promise<Server> {
     if (url.includes('/auth/v1/logout')) return json(204, {})
     if (url.includes('/functions/v1/delete-account')) {
       if (method === 'OPTIONS') return json(200, {})
-      if (server.onDelete === 'team') return json(409, { error: 'team_has_members' })
-      if (server.onDelete === 'refused') return json(500, { error: 'delete_failed' })
+      if (server.authDropsOn === 'delete') server.authDown = true
+      if (server.onDelete === 'team') return json(409, { error: 'team_has_members', ...(server.lateRefusal ? { subscriptions_ended: true } : {}) })
+      if (server.onDelete === 'refused') return json(500, { error: server.code ?? 'delete_failed' })
       if (server.onDelete !== 'lost') server.dataDeleted = true
       if (server.onDelete === 'lost_gone') server.gone = true
       return server.onDelete === 'half' ? json(500, { error: 'auth_delete_failed' }) : route.abort()
@@ -43,6 +51,7 @@ async function open(page: Page, init: Partial<Server> = {}): Promise<Server> {
     if (url.includes('/rest/v1/')) {
       if (method === 'GET' || method === 'HEAD') {
         if (server.deletedWhileReading && url.includes('athlete_documents')) server.dataDeleted = true
+        if (server.authDropsOn === 'read' && url.includes('athlete_documents')) server.authDown = true
         return json(200, [])
       }
       if (method !== 'OPTIONS') server.writes.push(`${method} ${new URL(url).pathname}`)
@@ -135,6 +144,30 @@ test('Löschung während eines laufenden Abgleichs: danach wird nichts geschrieb
   expect(server.writes).toEqual([])
 })
 
+test('Netzausfall im Abgleich beim lebenden Konto: keine Rede von Löschung', async ({ page }) => {
+  const server = await open(page, { authDropsOn: 'read' })
+  await syncNow(page)
+  await expect(page.getByText('Keine Verbindung. Der Abgleich holt es nach')).toBeVisible()
+  await expect(page.getByText('Es wird nichts hochgeladen')).toHaveCount(0)
+  expect(server.writes).toEqual([])
+})
+
+for (const code of ['delete_failed', 'billing_cancel_failed']) {
+  test(`${code} und Zustand nicht abfragbar: keine Behauptung «nichts entfernt»`, async ({ page }) => {
+    await open(page, { onDelete: 'refused', code, authDropsOn: 'delete' })
+    const alert = await confirmDelete(page)
+    await expect(alert).toContainText('Ob etwas gelöscht wurde, ist offen')
+    await expect(alert).not.toContainText('nichts entfernt')
+  })
+}
+
+test('spätes 409 nach beendeten Abos: die Meldung nennt das', async ({ page }) => {
+  await open(page, { onDelete: 'team', lateRefusal: true })
+  const alert = await confirmDelete(page)
+  await expect(alert).toContainText('Team hat noch weitere Mitglieder')
+  await expect(alert).toContainText('Abo wurde bereits beendet')
+})
+
 /** Die übrigen Wege, die von selbst hochladen: Check-ins für den Trainer und die Push-Termine. */
 async function uploads(dataDeleted: boolean): Promise<string[]> {
   const fake = `export const isSupabaseConfigured = () => true; export const getSupabase = async () => globalThis.__supabase`
@@ -151,7 +184,7 @@ async function uploads(dataDeleted: boolean): Promise<string[]> {
         enforce: 'pre',
         resolveId: (id) => (id === 'virtual:ein' ? '\0ein' : /(^|\/)client$/.test(id) ? '\0client' : null),
         load: (id) =>
-          id === '\0client' ? fake : id === '\0ein' ? `export { publishCheckins } from '${entry}supabase/checkinShare'; export { syncPushDue, syncPushAgenda } from '${entry}push'` : null,
+          id === '\0client' ? fake : id === '\0ein' ? `export { publishCheckins } from '${entry}supabase/checkinShare'; export { syncPushDue, syncPushAgenda, saveNotifyCoach } from '${entry}push'` : null,
       },
     ],
   })) as { output: { code?: string }[] }
@@ -174,6 +207,7 @@ async function uploads(dataDeleted: boolean): Promise<string[]> {
     await mod.exports.publishCheckins([{ day: '2026-09-01', sleep: 3, soreness: 3, stress: 3, mood: 3, energy: 3 }])
     await mod.exports.syncPushDue('2026-09-01')
     await mod.exports.syncPushAgenda('competition', '2026-09-01')
+    await mod.exports.saveNotifyCoach(true)
   } finally {
     delete g.__supabase
     delete g.localStorage
@@ -182,6 +216,6 @@ async function uploads(dataDeleted: boolean): Promise<string[]> {
 }
 
 test('Check-ins und Push-Termine: nach halbem Abbruch wird nichts neu angelegt', async () => {
-  expect(await uploads(false)).toContain('push_due')
+  expect(await uploads(false)).toEqual(expect.arrayContaining(['push_due', 'push_prefs']))
   expect(await uploads(true)).toEqual([])
 })

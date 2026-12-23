@@ -210,7 +210,7 @@ export async function requestPasswordReset(email: string): Promise<boolean> {
  */
 export type DeleteAccountOutcome =
   | { ok: true }
-  | { ok: false; reason: 'not_configured' | 'offline' | 'unauthorized' | 'failed' | 'partial' | 'unknown' | 'team_has_members' }
+  | { ok: false; reason: 'not_configured' | 'offline' | 'unauthorized' | 'failed' | 'partial' | 'unknown' | 'team_has_members' | 'team_has_members_after_billing' }
 
 export async function deleteAccount(): Promise<DeleteAccountOutcome> {
   if (!isSupabaseConfigured()) return { ok: false, reason: 'not_configured' }
@@ -219,16 +219,19 @@ export async function deleteAccount(): Promise<DeleteAccountOutcome> {
 
   let status: number | undefined
   let code: unknown
+  let subscriptionsEnded = false
   try {
     const { data, error } = await supabase.functions.invoke('delete-account', { method: 'POST' })
     if (!error && (data as { ok?: boolean } | null)?.ok === true) return { ok: true }
     const response = (error as { context?: Response } | null)?.context
     status = response?.status
-    code = ((await response?.json?.().catch(() => null)) as { error?: unknown } | null)?.error
+    const body = (await response?.json?.().catch(() => null)) as { error?: unknown; subscriptions_ended?: unknown } | null
+    code = body?.error
+    subscriptionsEnded = body?.subscriptions_ended === true
   } catch {
     /* Keine Antwort: der Server kann trotzdem gelöscht haben. */
   }
-  if (code === 'team_has_members') return { ok: false, reason: 'team_has_members' }
+  if (code === 'team_has_members') return { ok: false, reason: subscriptionsEnded ? 'team_has_members_after_billing' : 'team_has_members' }
 
   // Eine verlorene Antwort oder ein Fehler sagt nicht, was geschehen ist. Der
   // Kontozustand schon: auch ein zweiter Anlauf nach halbem Abbruch, der
@@ -238,6 +241,7 @@ export async function deleteAccount(): Promise<DeleteAccountOutcome> {
   if (state === 'data_deleted' || code === 'auth_delete_failed') return { ok: false, reason: 'partial' }
   // Ein 401 heisst: die Sitzung trägt nicht mehr. Anmelden statt später versuchen.
   if (status === 401) return { ok: false, reason: 'unauthorized' }
-  // Nur diese Antworten kommen nachweislich VOR dem Löschen der Daten.
-  return { ok: false, reason: code === 'delete_failed' || code === 'billing_cancel_failed' ? 'failed' : 'unknown' }
+  // Diese Antworten kommen vor dem Löschen der Daten. Sie gelten aber nur für DIESEN Anlauf: ein früherer kann
+  // schon gelöscht haben, und das verneint erst ein beantworteter Kontozustand.
+  return { ok: false, reason: state === 'active' && (code === 'delete_failed' || code === 'billing_cancel_failed') ? 'failed' : 'unknown' }
 }

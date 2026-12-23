@@ -1373,7 +1373,8 @@
       "failed": "Verwijderen is mislukt. Er is niets verwijderd.",
       "partial": "Uw gegevens op de server zijn verwijderd, het inlogaccount nog niet. Op dit apparaat is niets verwijderd. Tik opnieuw op ‘Account definitief verwijderen’.",
       "unknown": "Er kwam geen duidelijk antwoord. Het is onbekend of er iets is verwijderd. Probeer het opnieuw zodra u verbinding hebt.",
-      "team_has_members": "Uw team heeft nog andere leden. Verwijder ze of hef het team op en verwijder het account daarna opnieuw."
+      "team_has_members": "Uw team heeft nog andere leden. Verwijder ze of hef het team op en verwijder het account daarna opnieuw.",
+      "team_has_members_after_billing": "Uw team heeft nog andere leden. Verwijder ze of hef het team op en verwijder het account daarna opnieuw. Een lopend abonnement is al beëindigd."
     },
     "signedInAs": "Aangemeld als {{name}}",
     "planChosen": "Gekozen niveau: {{plan}}",
