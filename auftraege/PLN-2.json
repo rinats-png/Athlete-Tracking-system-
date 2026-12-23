@@ -1,0 +1,19 @@
+{
+ "art": "bau",
+ "prio": 1,
+ "schreibt": [
+  "src/data/library/plans/PLN_PL_PEAK_8W.json",
+  "src/data/library/plans/PLN_HYROX_PERF_12W.json",
+  "tests/planUeberarbeitung.spec.ts",
+  "docs/training/UEBERARBEITUNG-ZWEI-PLAENE.md"
+ ],
+ "haengtAb": [],
+ "status": "in Arbeit",
+ "id": "PLN-2",
+ "titel": "Zurückgehaltene Pläne (PL Peaking, HYROX Performance) fachlich überarbeiten, Belastung rechnen",
+ "wer": "Gruppenrang-GR1",
+ "abnahme": "Fachprüfung; bis dahin zurückgehalten",
+ "angelegt": "2026-12-23T18:00Z",
+ "seit": "2026-12-23T18:00Z",
+ "aktiv": "2026-12-23T18:00Z"
+}
