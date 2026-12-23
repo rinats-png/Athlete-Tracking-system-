@@ -892,8 +892,12 @@ M-B53b, M-C78, M-D54, M-D73, M-D75, M-D86, M-D86b, M-D87, M-D87b behoben, dazu M
 Beobachtung). Tagesangaben aus Zeitpunkten laufen über `resultDay` (`src/domain/diary.ts`),
 Prüffälle in `tests/ortstag.spec.ts`. Nicht abgenommen.
 
-- **M-B53b** nach der Lesart des Auftrags: der Median ohne den geprüften Versuch. Bei drei Versuchen
-  zählt jetzt das Mittel der zwei anderen, es wird eher etwas aussortiert.
+- **M-B53b:** Median der übrigen Versuche; verworfen wird je Durchgang nur der grösste Abweichler,
+  dann neu gerechnet. Gleichstand zweier Lager: «nicht eindeutig, bitte wiederholen».
+- **Rot seit dem Einmischen von basis-formel, nicht berichtigt:** `mathematik-f.spec.ts` C-73
+  (erwartet noch 1,96 statt Welch).
+- **Offen, andere Sitzung (cloud/b-domainrechnen):** `DurationField` verteilt dreistellige Sekunden
+  schon beim Tippen (600 → 60 s).
 - **M-C78:** Geräte mit 50 oder 75 Hz melden jetzt diese Rate; ältere Messungen tragen 48 oder 72.
 - **Gemeldet, nicht geändert:** Altersklasse der Vergleichsgruppe nimmt das UTC-Jahr
   (`communityCohort.ts`, nur an Silvester); der Server-Wochenbeginn in

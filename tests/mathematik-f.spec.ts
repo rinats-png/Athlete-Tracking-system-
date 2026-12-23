@@ -177,6 +177,10 @@ test.describe('B-53b Auswahl der Referenzwiederholungen', () => {
     expect(byRom([50, 100, 100])).toEqual([O, null, null])
     expect(byRom([55, 58, 95, 100, 102])).toEqual([O, O, null, null, null])
     expect(byRom([100, 100, 100, 100, 100])).toEqual([null, null, null, null, null])
+    // Die guten fallen nicht mit, auch wenn sie nur knapp in der Überzahl sind
+    expect(byRom([90, 90, 170])).toEqual([null, null, O])
+    expect(byRom([90, 90, 40])).toEqual([null, null, O])
+    expect(byRom([90, 90, 90, 200, 200])).toEqual([null, null, null, O, O])
     const d = why(ev([0.4, 0.4, 1, 1, 1].map((upS, i) => mkRep(i + 1, { phase1S: upS, upS }))))
     expect(d).toEqual(['tempoOutlier', 'tempoOutlier', null, null, null])
   })
@@ -483,8 +487,10 @@ test.describe('C-78 Reaktionszeit', () => {
 test.describe('D-73 Montagsbericht und Bedeutungszeilen', () => {
   const add = (day: string, n: number) => new Date(Date.UTC(+day.slice(0, 4), +day.slice(5, 7) - 1, +day.slice(8, 10) + n)).toISOString().slice(0, 10)
   const TODAY = '2026-04-15'
-  const asOf = new Date(`${TODAY}T12:00:00Z`)
-  const res = (slug: string, at: string, score: number | null) => ({ id: `${slug}${at}`, testSlug: slug, performedAt: at.length > 10 ? at : `${at}T12:00:00.000Z`, createdAt: at, values: {}, metrics: {}, score, protocol: null, context: null, note: '', attempts: [] }) as Any
+  // Mittag nach Ortszeit: 12 Uhr UTC wäre in Auckland schon der Folgetag.
+  const noonOf = (day: string) => new Date(`${day}T12:00:00`)
+  const asOf = noonOf(TODAY)
+  const res = (slug: string, at: string, score: number | null) => ({ id: `${slug}${at}`, testSlug: slug, performedAt: at.length > 10 ? at : noonOf(at).toISOString(), createdAt: at, values: {}, metrics: {}, score, protocol: null, context: null, note: '', attempts: [] }) as Any
   const profile = (o: Any = {}) => ({ sex: 'male', birthDate: '1995-01-01', weeklyTarget: { sessions: null, loadAU: null }, reminderIntervalDays: {}, remindersEnabled: true, disciplineId: null, additionalDisciplineIds: [], goalKey: null, competition: null, ...o })
   const day = (d: string, n: number, min: number, rpe: number) => ({ id: d, day: d, createdAt: `${d}T10:00:00Z`, note: '', sessions: Array.from({ length: n }, (_, i) => ({ id: `${d}${i}`, durationMin: min, rpe, type: 'other', note: '' })) }) as Any
   const brief = (o: Any, reminders: Any = { remindersEnabled: false, reminderIntervalDays: {} }) => mondayBrief({ athlete: { profile: profile(o.profile), results: o.results ?? [], workouts: [], diary: o.diary ?? [] }, reminders } as Any, asOf)
@@ -503,9 +509,9 @@ test.describe('D-73 Montagsbericht und Bedeutungszeilen', () => {
     const b = brief({ diary, profile: { weeklyTarget: { sessions: 5, loadAU: null } } })
     expect(get(b, 'load')).toEqual({ week: 7 * 141, mean: Math.round((prior / 4) * 10) / 10 })
     expect(get(b, 'plan')).toEqual({ sessions: 7, sessionsTarget: 5, load: 987, loadTarget: -1 })
-    // 21 der 28 Tage genügen, 20 nicht
-    expect(get(brief({ diary: diary.slice(0, 28) }), 'load')).toBeDefined()
-    expect(get(brief({ diary: diary.slice(0, 27) }), 'load')).toBeUndefined()
+    // Die vier Wochen davor müssen ganz bekannt sein: 35 Tage genügen, 34 nicht (ein fehlender Tag ist nicht 0)
+    expect(get(brief({ diary: diary.slice(0, 35) }), 'load')).toBeDefined()
+    expect(get(brief({ diary: diary.slice(0, 34) }), 'load')).toBeUndefined()
   })
 
   test('D-73 Befund ist die größte Verbesserung in eigener Richtung, Zeit und Weite gemischt', () => {
