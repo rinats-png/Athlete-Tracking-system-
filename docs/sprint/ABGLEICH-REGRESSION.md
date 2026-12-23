@@ -317,6 +317,18 @@ Typprüfung und `npm run security` ohne Fehler.
 Im letzten Fall ist nichts verloren, solange das alte Gerät irgendwann aktualisiert wird. Dass die alte App den
 Befund nicht sendet, lässt sich in ihr nicht mehr ändern.
 
+### Stand `a712348c`: voller Satz
+
+Je ein Lauf, Stand 05:10 UTC.
+
+| Teil | ohne Migration | mit Migration |
+|---|---|---|
+| Gesundheit und Konten (mit W4) | 79 von 79 | 79 von 79 |
+| Regression, Abmelden, Rechte | 56 von 56 | läuft |
+| Abgleich | 39 von 39 | folgt |
+| alte App Schema 51 daneben | nicht gelaufen | 10 von 10 |
+| alte App Schema 42 daneben | nicht gelaufen | 5 grün, 3 rot: E6, E8, S7 (wie an `3e8bc32d`); A1 bis A3 siehe oben |
+
 ### Stand `a2b83a05`: Hinweis auf beendete Freigaben, Schemanummer in jeder Anfrage
 
 - **H1, H2, H3 behoben**, H4 grün, je 2 Läufe. Ohne Netz und solange der Name lädt, steht «ein Trainerkonto» da.
