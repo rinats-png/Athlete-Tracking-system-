@@ -3455,7 +3455,7 @@
     "goOn": "Fortsätt i helskärm",
     "switchLocked": "Set är avbockade eller tiden uppmätt: avsluta passet först, eller ta bort bockarna, för att byta.",
     "viewedPain": "Besvär är ikryssade för ”{{title}}” och det passet är inte sparat än. KYDON för inte över dem till passet som visas.",
-    "viewedPainKeep": "Notera smärtan ändå",
+    "viewedPainKeep": "Notera besvären ändå",
     "viewedPainKept": "Noterad utan pass, bara på den här enheten. Ökningar är spärrade här i 14 dagar."
   },
   "planHub": {
@@ -4753,7 +4753,7 @@
       "body": "Fortsätt där — eller släng det och börja om här.",
       "continue": "Fortsätt där",
       "replace": "Släng och starta här",
-      "absent": "Det tillhör en person som inte finns här just nu. ”Släng och starta här” raderar personens set och uppgifter, även ikryssad smärta."
+      "absent": "Det tillhör en person som inte finns här just nu. ”Släng och starta här” raderar personens set och uppgifter, även ikryssade besvär."
     },
     "focus": {
       "exercise": "Övning {{n}} av {{of}}",
@@ -5169,8 +5169,8 @@
       "askBody": "Du har angett besvär eller återkoppling för det här passet. Med ansträngningen sparas de i planen.",
       "later": "Senare",
       "unansweredTitle": "Inte besvarad: {{title}} den {{day}}",
-      "unansweredPain": "Du hade kryssat i smärta. Spärren för ökningar gällde i 14 dagar från den dagen och har upphört. Om smärtan håller i sig, låt en läkare undersöka den.",
-      "unansweredNoPain": "Ingen smärta var ikryssad. Det betyder inte att det inte fanns någon.",
+      "unansweredPain": "Du hade kryssat i besvär. Spärren för ökningar gällde i 14 dagar från den dagen och har upphört. Om besvären håller i sig, låt en läkare undersöka dem.",
+      "unansweredNoPain": "Inga besvär var ikryssade. Det betyder inte att det inte fanns några.",
       "unansweredBody": "Ansträngningen har saknats i mer än 14 dagar; KYDON frågar inte igen. Dina uppgifter är inte sparade i planen, och passet räknas inte som besvärsfritt.",
       "understood": "Jag förstår",
       "loose": "Besvär var ikryssade, men det finns inget sparat pass: KYDON kopplar dem inte till något pass. De är noterade på den här enheten; ökningar är spärrade här i 14 dagar.",

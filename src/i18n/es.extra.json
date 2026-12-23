@@ -3455,7 +3455,7 @@
     "goOn": "Seguir en pantalla completa",
     "switchLocked": "Hay series marcadas o duración medida: para cambiar, termina antes esta sesión o desmarca las series.",
     "viewedPain": "Hay molestias marcadas en «{{title}}» y esa sesión aún no está guardada. KYDON no las traslada a la sesión mostrada.",
-    "viewedPainKeep": "Registrar el dolor de todos modos",
+    "viewedPainKeep": "Registrar las molestias de todos modos",
     "viewedPainKept": "Registrado sin sesión, solo en este dispositivo. Los aumentos quedan bloqueados aquí durante 14 días."
   },
   "planHub": {
@@ -4753,7 +4753,7 @@
       "body": "Sigue allí — o descártalo y empieza de nuevo aquí.",
       "continue": "Seguir allí",
       "replace": "Descartar y empezar aquí",
-      "absent": "Pertenece a una persona que ahora mismo no está aquí. «Descartar y empezar aquí» borra sus series y datos, también el dolor marcado."
+      "absent": "Pertenece a una persona que ahora mismo no está aquí. «Descartar y empezar aquí» borra sus series y datos, también las molestias marcadas."
     },
     "focus": {
       "exercise": "Ejercicio {{n}} de {{of}}",
@@ -5169,8 +5169,8 @@
       "askBody": "Has anotado una molestia o una valoración en esta sesión. Con el esfuerzo percibido se guardan en el plan.",
       "later": "Más tarde",
       "unansweredTitle": "Sin respuesta: {{title}} del {{day}}",
-      "unansweredPain": "Habías marcado dolor. El bloqueo de los aumentos duró 14 días desde ese día y ha terminado. Si el dolor persiste, consúltalo con un médico.",
-      "unansweredNoPain": "No había ningún dolor marcado. Eso no significa que no lo hubiera.",
+      "unansweredPain": "Habías marcado molestias. El bloqueo de los aumentos duró 14 días desde ese día y ha terminado. Si las molestias persisten, consúltalo con un médico.",
+      "unansweredNoPain": "No había molestias marcadas. Eso no significa que no las hubiera.",
       "unansweredBody": "Falta el esfuerzo desde hace más de 14 días; KYDON ya no lo preguntará. Tus datos no están guardados en el plan y la sesión no cuenta como libre de molestias.",
       "understood": "Entendido",
       "loose": "Había molestias marcadas, pero no hay ninguna sesión guardada: KYDON no las asigna a ninguna sesión. Quedan registradas en este dispositivo; los aumentos quedan bloqueados aquí durante 14 días.",
