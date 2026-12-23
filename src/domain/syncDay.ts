@@ -386,8 +386,8 @@ export function answerDay(series: SeriesBase, c: Pick<Conflict, 'fields' | 'thei
 
 /**
  * Was dieses Gerät von einer Zeile weiss, das Gesendete ohne Antwort eingerechnet: `learned` (`syncMerge.ts`) mit den Zeichen
- * von oben. `later`: Dort wurde seither geschrieben. Steht trotzdem das Alte da, kam das Gesendete nie an, oder jemand hat
- * es gesehen und zurückgestellt. Zu unterscheiden ist das nicht: Hier ist es ersetzt, dort steht es, also wird gefragt.
+ * von oben. `later`: Dort wurde seither geschrieben. Steht dort nicht das Gesendete, kam es nie an, oder jemand hat es gesehen
+ * und geändert oder zurückgestellt. Zu unterscheiden ist das nicht, also wird gefragt, sobald das Eigene abweicht.
  */
 export function learnedDay(theirs: Entry | null, base: Shared | undefined, sent: Shared | undefined, later: boolean): Shared | undefined {
   if (sent === undefined || base === OPEN) return base
@@ -411,7 +411,8 @@ export function learnedDay(theirs: Entry | null, base: Shared | undefined, sent:
     } else if (later && now === said(old[f])) {
       if (now) out[f] = withReplaced('', [now])
       else out[f] = OPEN
-    } else continue
+    } else if (later) out[f] = OPEN + now
+    else continue
     changed = true
   }
   return changed ? out : base

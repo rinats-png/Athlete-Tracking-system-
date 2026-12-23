@@ -849,7 +849,9 @@ class Run {
           resting[key] = known[key]
           delete known[key]
         }
-        shaped = { ...shaped, diary: shaped.diary.filter((e) => known[`diary/${e.id}`] || !showsNothing('diary', e)) }
+        // Gesendet, ohne eine Antwort zu bekommen, ist auch bekannt: Steht danach nichts Sichtbares mehr darin, ist das geleert.
+        const sent = base.sent[raw.id]?.series
+        shaped = { ...shaped, diary: shaped.diary.filter((e) => known[`diary/${e.id}`] || sent?.[`diary/${e.id}`] !== undefined || !showsNothing('diary', e)) }
       }
       const plan = reconcileSeries(shaped, compared, known, previous, { full, purgedThrough, revive: options.revive, held: read.held, reread: options.reread, unsure: this.unsure, halfway: state.halfway, sent: base.sent[raw.id]?.series })
       // Dort steht eine neuere Fassung, und sie ist verglichen: ob das Gesendete ankam, ist geklärt.

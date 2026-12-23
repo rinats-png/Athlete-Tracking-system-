@@ -544,6 +544,29 @@ for (const { area, id, add, change, empty } of ROWS) {
     }
   }
 
+  // Saat 52372: Der Eintrag bleibt, nur steht nichts mehr darin. Das ist geleert, nicht «hier nie gesehen».
+  if (area === 'diary') for (const how of ['lost', 'stopAfter'] as const) for (const schlaf of [null, 7]) for (const fremd of [false, true]) {
+    test(`Tag geschrieben, ${how === 'lost' ? 'Antwort verloren' : 'Seite geschlossen'}${fremd ? ', dort geändert' : ''}, hier die einzige sichtbare Angabe geleert${schlaf ? ' (Schlaf steht noch da, ohne Einwilligung)' : ''}: ${fremd ? 'es wird gefragt' : 'es bleibt geleert, ohne Frage'}`, async () => {
+      const { a, b } = await sent(how)
+      const kg = (d: Geraet) => d.athlete('athlete-1')!.diary[0]?.weightKg ?? null
+      if (fremd) {
+        await b.sync()
+        b.edit('athlete-1', change)
+        await b.sync()
+      }
+      a.edit('athlete-1', (x) => ({ diary: x.diary.map((e) => ({ ...e, weightKg: null, sleepHours: schlaf })) }))
+      if (fremd) {
+        await a.sync()
+        expect(a.conflicts).toMatchObject([{ area, id, theirs: { weightKg: 87 } }])
+        await a.decide(a.conflicts[0], 'mine')
+      }
+      for (const d of [a, b, a]) expect(await d.sync()).toMatchObject({ ok: true, conflicts: [] })
+      const dort = a.server.series.filter((r) => r.kind === 'diary' && !r.deleted_at).map((r) => (r.payload as { weightKg: number | null }).weightKg)
+      expect([kg(a), kg(b), dort.find((v) => v !== null) ?? null]).toEqual([null, null, null])
+      expect(a.athlete('athlete-1')!.diary[0]?.sleepHours ?? null, 'der Schlaf bleibt auf dem Gerät').toBe(schlaf)
+    })
+  }
+
   test(`${area}: geholt, die Seite schliesst nach irgendeinem Speichern, gelöscht: nichts kommt ohne Frage zurück`, async () => {
     let asked = 0
     for (let after = 1; after <= 12; after++) {
