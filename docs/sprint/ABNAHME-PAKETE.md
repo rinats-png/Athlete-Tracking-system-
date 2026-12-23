@@ -47,6 +47,8 @@ Nicht Teil dieser Abnahme: Abgleich, Rolle «Beides», Wiederherstellung (hänge
 
 ## 3. Ergebnis
 
+**Der jüngste Stand je Paket steht in [ABNAHMEMATRIX.md](../../ABNAHMEMATRIX.md), Abschnitt 7.** Die Tabelle hier hält den Verlauf der ersten Prüfung fest.
+
 Prüfstand `aac2f64`, Prüfbau mit `scripts/cloud/bau.sh`, Chromium. KI-Prüfung. Prüffälle `tests/abnahme-*.spec.ts`; ein belegter Mangel steht dort mit
 `test.fail(true, 'Mangel …')` und wird von selbst rot, sobald er behoben ist.
 
@@ -828,3 +830,41 @@ Eigene Fälle: `tests/abnahme-regeln.spec.ts` auf `cloud/s-abnahme-regeln`. Kern
 | MR-1 | gering, heute ohne Wirkung | `planReviewed` in `library.ts` hält eine der 37 Regeln für geprüft, sobald das Statuswort und irgendeine Quelle dastehen, auch ohne Rolle, Datum und gelesenen Volltext. Das Generatorregister verlangt Prüfer und Datum schon im Typ. Vor der ersten Freigabe zu beheben |
 
 **Zahlen (25 Pakete):** abgenommen 0; abnahmefähig 10; offen mit Mangel 8 (A07, A08, A13, A14, A18, A20, A23, A24); wartet auf den Abgleich 1 (A19); extern blockiert 2 (A12, A17); nicht geprüft 4 (A15, A16, A21, A22).
+
+## Stand 23.12., 14:45 UTC: A18 und A24 abnahmefähig, A15 und A20 geprüft, A01 bis A11 wiederholt
+
+**A01 bis A11 auf `cloud/integration` `3bb37487` wiederholt** (Chromium, 20 Prüfdateien samt A07, A08, A13): 372 von 372 wie erwartet, davon 10 bekannte Mängel als erwartet rot
+(A07-1, A08-4, A08-12, A13-2, A13-4, K-043-1, K-050-3 mit zwei Fällen, TF-1, TF-2). Kein Rückschritt gegenüber den früheren Ständen.
+
+**Browserlauf 51348443600**, Firefox und WebKit, alle grün:
+
+| Teil | Stand | Firefox | WebKit |
+|---|---|---|---|
+| Bewertung (BW-10 bis BW-13, ohne Mangelmarke) | `d150d1a8` | 45 von 45 | 45 von 45 |
+| Profil P9 (PR-1 bis PR-5, ohne Mangelmarke) | `03196645` | 19 von 19 | 19 von 19 |
+| Gruppengrösse (A15, samt ohne Netz und Altbestand) | `38820c8e` | 27 von 27, davon VG-1 und VG-2 erwartet rot | ebenso |
+
+**A24:** MR-1 ist auf `c6479ab3` behoben. Elf fehlende oder ungültige Angaben im Prüfvermerk machen eine Regel nicht mehr zur geprüften. Schalter aus, fehlend und unbekannt je 20 von 20. **Abnahmefähig.**
+
+**A15** (`cloud/basis-formel` `38820c8e`, Fälle `abnahme-gruppengroesse`): Alle elf Grenzen (1, 29, 30, 49, 50, 119, 120, 199, 200, 399, 400) auf 22 Seiten für Athlet und Trainer richtig, 8 Sprachen,
+320 px, hell und dunkel, axe, ohne Netz, alter Bestand unverändert. Mit verschobenen Grenzen werden 8 Fälle rot. Eine früher gespeicherte Stufe erscheint nirgends mehr.
+
+**A20** (Designstand `6a978527`, Fälle `abnahme-profil-bezug`, `abnahme-profil-leer`): P1 bis P8 erfüllt, P10 am Gerät erfüllt; der Entzug einer Freigabe über den Server ist nicht geprüft.
+Das Profil ist mit keiner, einer, einer wertlosen und je einer Messung in zwei Tests nie leer (12 von 12, 8 Sprachen). Vier Gegenproben im Code machen die passenden Fälle rot. P9: Mangel PR-6.
+
+**A14 und A07 auf dem Designstand `6a978527`** (Chromium): behoben A07-1, A14-5, A14-6, A14-7, A14-8, A14-9, A14-10, A14-14, A14-16. Weiter offen A14-1, A14-2, A14-3 (a, b), A14-4, A14-12.
+Neu dazu: 320, 360, 375, 390, 412, 430, 768 und 1280 px auf allen Seiten (Athlet und Trainer) ohne Querrollen, Tab-Lauf und sichtbarer Fokus, 200 und 400 % Zoom, doppelte Schrift ohne Ausnahme.
+
+**Korrektur 3, R3-4 bis R3-7** (`cloud/b-k3-basis` `3ad0b390`, Fälle `abnahme-entfallen` auf `cloud/s-abnahme-k3`): an den gemeldeten Stellen behoben, Rest K3-1.
+
+**Betreiberentscheidungen 20, 21, 23, 29, 33** (`cloud/b-texte-pflicht` `f09b5614`): in Ordnung bis auf PF-1.
+
+| Mangel | Schwere | Was | Nachstellen |
+|---|---|---|---|
+| VG-1 | gering | Der Bericht erklärt «≈ … aus Mittelwert und Streuung geschätzt»; eine solche Schätzung gibt es nicht mehr | `/bericht` mit einem Griffkraftwert |
+| VG-2 | gering | Alle fünf Vergleichsspalten der CSV-Datei bleiben immer leer, obwohl das Ergebnis Gruppe und Bereich nennt. `lookupCandidate` liefert nur Einträge mit `primary`, davon gibt es keinen | Griffkraft, Mann, 34 Jahre, Export als CSV |
+| PR-6 | mittel | Netz und Tabelle auf `/analyse`, `/sport/…` und im Bericht zeigen die eigenen Gewichte aus `sportProfiles.ts` mal 100 als «Anforderung 90» auf der Perzentilskala. «Festlegung von KYDON, ohne Studienquelle» steht nur in der Anforderungslücke. Besteht schon in der Integration | Judo, eine Klimmzugmessung, `/bericht`, «Tabelle zeigen» |
+| K3-1 | mittel | Auf Ebene der Achse steht weiter «nicht gemessen», obwohl eine Messung ohne Wert oder ohne Pflichtangabe gespeichert ist: `/uebersicht`, `/analyse`, `/bericht`, `/hinweise`, Gruppenbericht | nur CSS-Test, 400 m 300 s und 200 m 160 s; oder ohne 200-m-Zeit |
+| PF-1 | mittel | Sprungprofil: Ein Ablesefehler um einen Schritt ändert das Ergebnis von 152 auf 95 W/kg oder löscht es ganz; es gilt trotzdem als stabil | 40 kg Zusatzlast, Höhen 35 und 33,5 cm; `tests/abnahme-pflicht.spec.ts` auf `cloud/s-abnahme-pflicht` |
+
+Firefox und WebKit für den Designstand (A07, A08, A13, A14, Profil ohne Norm), Pflichtangaben und Korrektur 3: Lauf 51356329302 steht aus.

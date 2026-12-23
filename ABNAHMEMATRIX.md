@@ -1,4 +1,4 @@
-# ABNAHMEMATRIX (Stand 22.12.2026, 18:00; Einzelbefunde je Paket: `docs/sprint/ABNAHME-PAKETE.md` auf `cloud/s-abnahme`)
+# ABNAHMEMATRIX (Abschnitt 7 und die Zeilen D2, D3, D5, E1, F3, F6, F7, G1, G3, G4: Stand 23.12.2026, 14:45 UTC; übrige Zeilen: Stand 22.12.2026, 18:00; Einzelbefunde je Paket: `docs/sprint/ABNAHME-PAKETE.md` auf `cloud/s-abnahme`)
 
 Statuswerte, getrennt gehalten: **erledigt** (integriert und nachgewiesen), **teilweise**, **blockiert** (externe Voraussetzung fehlt), **ungeprüft**, **offen**.
 **Abgenommen ist bisher nichts.** Die Spalte «Abnahme» wird erst «ja», wenn die unabhängige Prüfung nach Abschnitt G des Masterauftrags vorliegt
@@ -10,17 +10,17 @@ Belege: Quelltext und Prüffälle in diesem Repository, Prüfberichte in [docs/a
 | ID | Anforderung | Status | Nachweis / Lücke | Abnahme |
 |---|---|---|---|---|
 | D1 | Alter Zustand reproduziert, neun Regressionsproben, 27.885 Fälle um plausible Werte erweitern | teilweise | Proben auf Basis 9/9 rot (erwartet) und in die Suite übernommen; Erweiterung der 27.885 Fälle offen | nein |
-| D2 | Richtung je Kennzahl, 36 Würfe nie schlechter als 18; 22 Bandtabellen je Grenze | teilweise | Richtung je Kennzahl integriert (`src/data/metricDirection.ts`); `css_speed_m_s`, `swim_technique_score` laut Inventur noch zu prüfen; Grenzinklusion nicht vollständig je Tabelle | nein |
-| D3 | Kein Altersersatz, Alter am Messdatum | teilweise | Einordnung mit Alter zum Messdatum **bestanden** (unabhängige Prüfung, [docs/audit/abnahme_p0.md](docs/audit/abnahme_p0.md)); Datenqualität ohne gespeichertes Alter **nicht bestanden**; zwei Ansichten rechneten mit heutigem Alter | nein |
+| D2 | Richtung je Kennzahl, 36 Würfe nie schlechter als 18; 22 Bandtabellen je Grenze | teilweise | Richtung je Kennzahl unabhängig geprüft (A04, `tests/abnahme-richtung.spec.ts`, alle drei Browser). Offen: Grenzinklusion je Tabelle nicht vollständig | nein |
+| D3 | Kein Altersersatz, Alter am Messdatum | teilweise | Alter am Messtag unabhängig geprüft (A02, `tests/abnahme-messalter.spec.ts`, alle drei Browser). Einschränkung: Zeitzonen nur gerechnet | nein |
 | D4 | Gemeinsame Referenzauswahl für alle Ausgaben | teilweise | `src/domain/referenceSelection.ts` integriert; Einordnung in `features/tests` auf `selectForResult` umstellen (Nachlauf) | nein |
-| D5 | Perzentile nur im belegten Bereich, kein Gesamtwert mit Gruppenmischung | teilweise | Radar, Verlauf, Stempel, Eigenvergleich integriert (D5/D6, `6c4d0030`); Abnahme: 4 Pakete nicht bestanden, Behebung nicht integriert | nein |
+| D5 | Perzentile nur im belegten Bereich, kein Gesamtwert mit Gruppenmischung | teilweise | Keine Stufe ausserhalb des Belegs: A15, alle 11 Gruppengrössen in drei Browsern (`cloud/s-abnahme-basis`), Zweig `cloud/basis-formel` noch nicht integriert. Profil: A20, Mangel PR-6 | nein |
 | D6 | Rohdaten, Referenzversion, Regel-ID; historische Ansicht von Neuberechnung trennen; Altdaten erhalten | teilweise | Stempel integriert; Altwert-Kennzeichnung an allen Stellen **nicht bestanden** | nein |
 
 ## 2. Referenzen und Wissenschaft (Auftrag E, Wissenschaftsaufträge)
 
 | ID | Anforderung | Status | Nachweis / Lücke | Abnahme |
 |---|---|---|---|---|
-| E1 | Versionierte Referenzbasis mit Build-Prüfung | erledigt (Integration) | `src/data/referenceBase/`, `npm run check:refbase`, `tests/referenceBase.spec.ts` | nein |
+| E1 | Versionierte Referenzbasis mit Build-Prüfung | erledigt (Integration) | `src/data/referenceBase/`, `npm run check:refbase`; unabhängig geprüft (A05, A06: 17 von 18 absichtlichen Fehlern erkannt) | nein |
 | E2 | Geprüfte Referenzen anbinden, Ungeklärtes sperren | teilweise | Anbindung integriert (`refint`); 15 gezeigte Fremdvergleiche: 0 unverändert bestätigt, Sperrung/Korrektur (31 Einträge) in Arbeit | nein |
 | E3 | Entscheidung je Masterzeile mit Beleg | offen | Matrix nur heuristisch (624 Zeilen, 270 ungeprüft) | nein |
 | E4 | Priorität 1 (FRIEND, Cooper, Griffkraft, Jugend bis Senioren, CMJ, SJFT, Judogi) | teilweise | Risikofälle doppelt gelesen; Rest offen ([WISSENSCHAFT.md](WISSENSCHAFT.md) §6) | nein |
@@ -39,11 +39,11 @@ Belege: Quelltext und Prüffälle in diesem Repository, Prüfberichte in [docs/a
 |---|---|---|---|---|
 | F1 | Einstieg, Rollen, Login-Rückweg, Zeit/Material | teilweise | integriert (nur Chromium geprüft); Rolle «beides» nur lokal, Einwilligungstext offen | nein |
 | F2 | Navigation Übersicht/Messen/Leistungsprofil/Entwickeln, Sportsuche | teilweise | W3-N integriert, Suche integriert; Doku nachführen (`docs/produktdoktrin.md` §6) | nein |
-| F3 | Testvorbereitung (Zweck, Material, Dauer, Abbruch, Einordnung) | teilweise | W3-V integriert; Kamera nur bei belegter Eignung: offen | nein |
+| F3 | Testvorbereitung (Zweck, Material, Dauer, Abbruch, Einordnung) | teilweise | A08: Mängel A08-4 (Dauer fehlt) und A08-12 (Eignung nirgends genannt); Kamera nur bei belegter Eignung: offen | nein |
 | F4 | Ergebnis in Alltagssprache, 4:45 min/km, Eigenvergleich | teilweise | W3-E integriert; Textgegenlesung und Nachlauf offen | nein |
 | F5 | Reiner Diagnostikpfad mit Wiederholung und Bericht | teilweise | W3-D integriert (`planRetest`); Wiederholungskarte (selbst geplanter Retest) offen | nein |
-| F6 | Coach: Kennung, Namen, Testtag, Korrektur, Teams 1 bis 250, Verein/Multisport | teilweise | Coach integriert; Mehrfachaufnahme, Import mit Zielathlet offen | nein |
-| F7 | Trainingsdaten: 100/101/300 Wiederholungen, Dauer, Timer | teilweise | F7 integriert, Prüfungen je Modus `bf4d863f`; Uhr/Puls im Player überstehen kein Neuladen (offen) | nein |
+| F6 | Coach: Kennung, Namen, Testtag, Korrektur, Teams 1 bis 250, Verein/Multisport | teilweise | A13: Zahlen bei 1 bis 251 Personen stimmen; Mängel A13-2 und A13-4; Trainerteam über den Server nicht geprüft | nein |
+| F7 | Trainingsdaten: 100/101/300 Wiederholungen, Dauer, Timer | teilweise | A10: T1 bis T13 behoben und in drei Browsern geprüft; Uhr/Puls im Player nach Neuladen offen | nein |
 | F0 | Marke 17B, Designsystem, Produktvorschauen | teilweise | Originale und Design-Zweig integriert (`1526434f`); Vorschauabgleich offen | nein |
 
 ## 4. Abgleich und Datenintegrität (Entscheidungen N5, N8, N9)
@@ -61,10 +61,10 @@ Belege: Quelltext und Prüffälle in diesem Repository, Prüfberichte in [docs/a
 
 | ID | Anforderung | Status | Nachweis / Lücke | Abnahme |
 |---|---|---|---|---|
-| G1 | Typ, Lint, Build, Sprachprüfung | erledigt (zuletzt grün) | `npm run lint`, `check:refbase`, `checkLocale`; in der Cloud erneut ausführen | nein |
+| G1 | Typ, Lint, Build, Sprachprüfung | erledigt (zuletzt grün) | Typprüfung und Bau auf `3bb37487` grün (23.12.); vor der Abnahme auf dem endgültigen Stand wiederholen | nein |
 | G2 | Volle Suite Chromium; Plan off/on/preview | teilweise | Volllauf auf `87e91cd`: Telefon 3650 grün/7 rot/19 aus, Desktop 3630/6/40; neuer Lauf auf `5b2f604` unterwegs | nein |
-| G3 | Firefox, WebKit | ungeprüft | – | nein |
-| G4 | Breiten 320 bis 1920, Tastatur, 200 % Zoom, axe, Lighthouse | ungeprüft | a11y-Teil in nicht integriertem Zweig | nein |
+| G3 | Firefox, WebKit | teilweise | Abnahmefälle je Paket in Firefox und WebKit über GitHub (Läufe in Abschnitt 7). Kein Volllauf der Suite. WebKit ist nicht das echte iPhone ([docs/sprint/PRUEFUNG-IPHONE.md](docs/sprint/PRUEFUNG-IPHONE.md)) | nein |
+| G4 | Breiten 320 bis 1920, Tastatur, 200 % Zoom, axe, Lighthouse | teilweise | Designstand `6a978527`, Chromium: 320, 360, 375, 390, 412, 430, 768 und 1280 px auf allen Seiten ohne Querrollen, 200 und 400 % Zoom, Tab-Lauf, axe (`tests/abnahme-a11y.spec.ts` auf `cloud/s-abnahme-design`). Offen: A14-1 bis A14-4, A14-12, 1920 px, Lighthouse, echter Bildschirmleser | nein |
 | G5 | Offline-Kaltstart, Wiederanmeldung, Netzabbruch, zwölf Wochen Verlauf | teilweise | Offline-Fixes integriert; zwölf Wochen und Zwei-Client-Szenarien offen | nein |
 | G6 | Sicherheit, Datenschutz, Abhängigkeiten (`npm audit` 2 kritisch, 1 hoch) | offen | Audit lokal erstellt, nicht übertragen; Zahlen siehe [MASTERSTATUS.md](MASTERSTATUS.md) | nein |
 | G7 | Zwölf KI-Pilotrollen (8 Athleten, 4 Coaches), getrennt vom Aufbau | offen | – | nein |
@@ -75,3 +75,42 @@ Belege: Quelltext und Prüffälle in diesem Repository, Prüfberichte in [docs/a
 
 Eine Zeile wird nur mit Belegpfad (Commit, Prüfdatei, Berichtstelle) umgestellt. «Abnahme: ja» braucht die Prüfung durch eine Instanz,
 die den Code nicht selbst geschrieben hat; KI-Prüfungen werden als solche gekennzeichnet, eine menschliche Fachabnahme wird nicht behauptet.
+
+## 7. Stand je Arbeitspaket (23.12.2026, 14:45 UTC)
+
+Von der Sitzung «Unabhängige Abnahme», die nichts davon gebaut hat. KI-Prüfung, keine menschliche Abnahme. Einzelbelege: [docs/sprint/ABNAHME-PAKETE.md](docs/sprint/ABNAHME-PAKETE.md).
+**Abgenommen ist kein Paket.** «Commit» ist der Stand, an dem zuletzt geprüft wurde; `3bb37487` ist `cloud/integration`.
+
+**G** heisst: Es fehlt für jedes Paket noch der gemeinsame Nachweis aus Abschnitt G des Masterauftrags auf **einem** endgültigen integrierten Stand:
+volle Suite in den Bauten `off`, `on` und `preview`, dieselben Abnahmefälle dort noch einmal in Chromium, Firefox und WebKit, Lighthouse, Wiederanmeldung, Konflikt mit zwei Geräten,
+zwölf Wochen Verlauf, zwölf KI-Pilotrollen und der Abschlussbericht. Danach stellt die Koordination die Zeile um.
+
+| Nr. | Paket | Stufe | Commit | Was bis «abgenommen» fehlt |
+|---|---|---|---|---|
+| A01 | Sportsuche | **abnahmefähig** | `3bb37487` | G |
+| A02 | Alter am Messtag | **abnahmefähig** | `3bb37487` | G. Einschränkung: Zeitzonen nur gerechnet |
+| A03 | Messverfahren getrennt | **abnahmefähig** | `3bb37487` | G |
+| A04 | Richtung und Netzdiagramm | **abnahmefähig** | `3bb37487` | G |
+| A05 | Referenzschema und Auswahl | **abnahmefähig** | `3bb37487` | G |
+| A06 | Prüfung der Bewertungsengine | **abnahmefähig** | `3bb37487` | G. Einschränkung: Die drei Läufe müssen zusammen laufen, 1 von 18 Fehlern bleibt unerkannt |
+| A07 | Kraftdreikampf-Referenzen | **Mangel behoben, Nachweis fehlt** | `6a978527` | Firefox und WebKit auf dem Designstand (Lauf 51356329302), Integration des Designstands (in `3bb37487` steht A07-1 noch), G |
+| A08 | Testanleitungen | **Mangel** | `3bb37487` | A08-4 (Dauer fehlt vor dem Start) und A08-12 (Eignung bei keinem Test genannt) beheben; Firefox und WebKit (Lauf 51356329302); Abgleich mit den Originalquellen; G |
+| A09 | Formvorhersage | **abnahmefähig** | `3bb37487` | G |
+| A10 | Trainingsfehler T1 bis T13 | **abnahmefähig** | `3bb37487` | G |
+| A11 | CSV-Formelschutz | **abnahmefähig** | `3bb37487` | G. Einschränkung: nicht in Excel geöffnet |
+| A12 | Speicher der Videoanalyse | **extern blockiert** | `3bb37487` | Messung am echten Telefon; G |
+| A13 | Gruppen bis 250 | **Mangel** | `3bb37487` | A13-2 (Leerzeichen, zerlegtes «ü») und A13-4 (vier Ansichten ohne Suche und Filter) beheben; Firefox und WebKit (Lauf 51356329302); Trainerteam über den Server; G |
+| A14 | Barrierefreiheit aller Seiten | **Mangel** | `6a978527` | A14-1, A14-2, A14-3 (a und b), A14-4, A14-12 beheben; Integration des Designstands (dort behoben: A14-5 bis A14-10, A14-14, A14-16); Firefox und WebKit (Lauf 51356329302); echter Bildschirmleser; G |
+| A15 | Abgestufte Vergleichsgruppen | **Mangel (gering)** | `38820c8e` | VG-1 (Bericht erklärt eine Schätzung, die es nicht mehr gibt) und VG-2 (fünf Vergleichsspalten der CSV-Datei bleiben leer) beheben; Integration; G. Firefox und WebKit liegen vor (Lauf 51348443600) |
+| A16 | Athleteneinladung | **nicht geprüft** | kein Stand | Bau, dann alle Kriterien samt zwei Konten am lokalen Stack; G |
+| A17 | Schutzregeln | **extern blockiert** | `3bb37487` | Fachprüfung durch einen Menschen; G. Technisch alle 19 Kriterien belegt |
+| A18 | Fünf Auswertungsarten | **abnahmefähig** | `d150d1a8` | Integration von `d150d1a8`; G. BW-10 bis BW-13 in drei Browsern behoben (Lauf 51348443600) |
+| A19 | Entwicklung und Ziel | **wartet** | `cloud/p0-nachtrag` | D10: Ziele über den endgültigen Abgleich; echter lokaler Stack; G. Oberfläche ohne offenen Mangel |
+| A20 | Leistungsprofil | **Mangel** | `6a978527` | PR-6 (eigene Gewichte als «Anforderung 90» auf der Perzentilskala) beheben; Entzug der Freigabe über den Server (P10); Firefox und WebKit für das Profil ohne Norm (Lauf 51356329302); Integration; G. PR-1 bis PR-5 in drei Browsern behoben (Lauf 51348443600) |
+| A21 | Zahlung und Konto | **Mangel** | `b22ddac0` | ZK-1 (schwer), ZK-5 (mittel), ZK-2 und ZK-3 beheben; ZK-4 rechtlich klären; Einspielen durch den Betreiber und ein gesehener Durchgang; G. Stufe 1 (`delete-account`) örtlich in Ordnung, Einspielen nicht freigegeben |
+| A22 | Kontogebundene Aufbewahrung | **nicht geprüft** | kein Stand | Bau; bis dahin bleibt K-043-1 schwer offen (auf `3bb37487` erneut belegt); alle Kriterien; G |
+| A23 | Ruhetag | **Mangel** | `a1e85ad9` | RT-1 (Wochensumme «0 AU» ohne bekannte Belastung) beheben; RT-2 (alte Fassung löscht den Ruhetag) entscheiden; Integration; G. Firefox und WebKit liegen vor (Lauf 51332223822) |
+| A24 | Keine automatischen Empfehlungen | **abnahmefähig** | `c6479ab3` | Integration von `c6479ab3` (MR-1); G. Schalter aus, fehlend und unbekannt geprüft |
+| A25 | Messfehler nur beim passenden Verfahren | **abnahmefähig (nur die Regel)** | `3bb37487` | G. Der neue Zahlenwert für den Vertikalsprung ist ein eigenes, nicht freigegebenes Paket mit MF-1, MF-2, MF-5 |
+
+**Zahlen (25 Pakete):** abgenommen 0; abnahmefähig 12 (A01 bis A06, A09, A10, A11, A18, A24, A25); Mangel behoben, Nachweis fehlt 1 (A07); Mangel 7 (A08, A13, A14, A15, A20, A21, A23); wartet 1 (A19); extern blockiert 2 (A12, A17); nicht geprüft 2 (A16, A22).
