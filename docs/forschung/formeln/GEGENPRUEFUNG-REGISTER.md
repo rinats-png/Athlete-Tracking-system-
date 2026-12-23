@@ -193,3 +193,78 @@ Alle elf Schlüssel haben in acht Sprachen Formel und Einschränkung; die Zahlen
 - Cooper 1968, Allen & Coggan, Daniels & Gilbert sowie die Kohlenhydrattabelle bei Thomas und Burke: nicht im Volltext gelesen. Dazu gehören die «115 Männer der US Air Force», die Zuordnung des 5-min-Abschnitts zu Allen & Coggan (nur sekundär über Klitzke Borszcz) und die «1,2–2,0 g je kg» bei Thomas.
 - Drake et al. 2022: Der Preprint gibt die Gleichungen nach eigenem Text wieder, die Webfassung zeigt sie nur als Bild. Die Koeffizienten der Anteilsformel konnte ich dort nicht lesen.
 - Übersetzungen sind inhaltlich gelesen, nicht durch Muttersprachler geprüft.
+
+## Teil D: Nachprüfung von 9b6823da
+
+Der Nachtrag hält fest, was seit `6cb48e28` erledigt ist. B6 (Punktwerte Rad und Schwimmen) ist bewusst nicht gebaut und bleibt offen, bis der Betreiber entschieden hat.
+
+### Stand der Hindernisse
+
+| Nr. | Ergebnis |
+|---|---|
+| B1 | behoben für neue Messungen; **alter Wert bleibt sichtbar**, siehe D1 |
+| B2 | behoben: Mit nur einem alten Anlaufsprung steht keine Wattformel mehr im Bericht |
+| B3 | behoben: Fassung 2026.12.4 mit Begründung |
+| B4 | behoben, in acht Sprachen richtig |
+| B5 | behoben: Griffwert und Laufökonomie stehen nicht mehr im Profil |
+| B7 | behoben, in acht Sprachen |
+| B8 | behoben, in acht Sprachen richtig |
+| B9 | **teilweise**, siehe D2 |
+| B10 | behoben ab 10 m/s; **darunter zählen unmögliche Läufe weiter**, siehe D3 |
+
+### Offene Hindernisse
+
+**D1. Alte Reichhöhe mit Anlaufschritt zeigt weiter Watt.** Ein gespeichertes Ergebnis zeigt «Spitzenleistung 5.348,70» neben «Absprung: Mit Anlaufschritt», ohne Hinweis. Der Bericht führt dazu die Wattformel auf. Beim Anlaufsprung ist derselbe alte Wert unsichtbar, hier nicht. Der vorhandene Vermerk für Werte nach alter Formel (`outdatedMetric`) greift nicht, weil er nur Test und Kennzahl kennt und nicht den Absprung.
+
+**D2. Protein unter 18.** Am Bildschirm bei 320 px geprüft:
+
+| Profil | Ernährung | Fuel | Rest |
+|---|---|---|---|
+| 15 Jahre; morgen 18 | keine Spanne | keine Spanne | Quellenzeile auf «Ernährung» nennt weiter «Protein 1,6–2,2 g/kg»; «Fuel» zeigt «Protein je Mahlzeit (0,3 g/kg)» |
+| heute 18; 30 Jahre | Spanne | Spanne | – |
+| ohne Geburtsdatum | Spanne und «Die Proteinspanne gilt für Erwachsene» | ebenso | siehe unten |
+
+- Der Rest in der Quellenzeile ist ein Hindernis: Dieselbe Zahl, die oben ausgeblendet ist, steht unten im Text.
+- Ohne Geburtsdatum widerspricht die Lösung der eigenen Regel. `minor.ts` verlangt bei Essen und Gewicht ohne Geburtsdatum die vorsichtige Fassung; auf derselben Seite sind Gewichtsband und Kalorienumsatz deshalb ausgeblendet, die Proteinspanne nicht. Entweder folgt sie der Regel, oder die Ausnahme wird begründet.
+
+**D3. Unmögliche Läufe unter 10 m/s.** Kein echter Lauf fällt heraus: Zeiten auf dem Niveau der Weltspitze (3 km in 7:17 bis Marathon in 2:00:35) ergeben VDOT 84 bis 87 und zählen. Aber 5 km in 9:00 (9,3 m/s) ergibt VDOT 126 und halbiert die Prognose: 10 km 18:57 statt 40:00, Marathon 1:26:42 statt 3:04:38. Der Bildschirm warnt dabei nicht. Eine Obergrenze für den VDOT, als Festlegung der App benannt, würde genügen; sie muss über 87 liegen.
+
+### Vergleich mit den Vorwochen
+
+Alle vier Stellen rechnen richtig. Fall «sieben fehlende Trainingstage»:
+
+| Ansicht | vorher | jetzt |
+|---|---|---|
+| Woche | 1500 gegen 975 | 1500, dazu was für einen Vergleich vollständig sein muss |
+| Montagsbrief | 1500 gegen 975 | 1500, «Für einen Vergleich fehlen Angaben im Tagebuch» |
+| Wochenbericht des Trainers | 1500 gegen 975 | wie Montagsbrief |
+| Cockpit | Ø aus lückenhaften Tagen | «kein Vergleich: in den 28 Tagen fehlen Angaben» |
+
+- Vollständig: überall 1500 gegen 1500. Nur heute offen: 1200 gegen 1500. Gestern fehlt: kein Vergleich.
+- Einheit ohne RPE, Ruhetag mit Aktivität oder erfasstem Training: kein Vergleich.
+- Trainer: Im Wochenbericht stimmt es für drei Athleten mit verschiedenen Tagebüchern. Woche, Brief und Cockpit des aktiven Athleten stimmen auch in der Trainerrolle. Die Teamübersicht zeigt keinen Lastvergleich.
+- Fassung für den Verband enthält keine Last.
+- Alle acht Sprachen zeigen den passenden Satz; bei 320 px läuft nichts über den Rand.
+
+Klein: Wer nach früheren Einheiten 28 vollständige Ruhetage hat, liest im Cockpit «es fehlen Angaben», obwohl keine fehlen (Mittel 0).
+
+### Weiteres aus dem Diff
+
+- Der erste Kommentar über `NOT_COMPUTED` gehört zu `provisionalFormulas` und steht jetzt an der falschen Stelle (Kleinigkeit).
+- Die Rekorde auf dem Laufbildschirm nutzen `isImplausible` nicht: 5 km in 5:00 gilt dort als Bestzeit. Betrifft kein Registereintrag dieses Pakets.
+- Die beiden Zusammenführungen mit `cloud/integration` ändern an den geprüften Rechenwegen nichts; von Hand aufgelöst wurde nur `docs/offen.md`. Den übrigen Inhalt der Zusammenführungen habe ich nicht geprüft.
+
+### Urteil je Schlüssel
+
+| Schlüssel | Rechnung | Text |
+|---|---|---|
+| vo2max_ml_kg_min, sjft_index, swft_index, ftp_watt | ja | ja |
+| grip_score, run_economy_score | nicht in Gebrauch | ja |
+| peak_power_w | ja für neue Messungen | **nein** (D1) |
+| fuel_carbs_g_per_kg | ja | **nein** (D2) |
+| run_vdot | **nein** (D3) | ja |
+| bike_threshold_score, swim_technique_score | offen (B6) | ja |
+
+## Paket 2: Auswahl
+
+Die nächsten zehn noch unbearbeiteten Schlüssel in Registerreihenfolge: `run_race_riegel`, `run_form_banister`, `run_load`, `run_threshold_hr`, `run_pace_same_hr`, `run_intensity_rules`, `fuel_load_level`, `intra_carbs_g_per_h`, `sweat_rate_l_per_h`, `hrv_rmssd_ms`.
