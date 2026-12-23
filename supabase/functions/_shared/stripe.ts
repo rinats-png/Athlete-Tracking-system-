@@ -204,13 +204,13 @@ export async function findCustomers(userId: string, secretKey: string): Promise<
  * angelegte, sonst ein neuer. Der Idempotenzschlüssel sorgt dafür, dass zwei
  * gleichzeitige Aufrufe denselben bekommen, solange die Suche ihn noch nicht kennt.
  */
-export async function customerFor(userId: string, email: string | undefined, known: readonly unknown[], secretKey: string): Promise<{ all: string[] } | null> {
+export async function customerFor(userId: string, email: string | undefined, known: readonly unknown[], secretKey: string, dead = ''): Promise<{ all: string[] } | null> {
   const ids = known.filter((c): c is string => typeof c === 'string' && c.startsWith('cus_'))
   const found = await findCustomers(userId, secretKey)
   if (typeof found === 'number') return null
-  const all = [...new Set([...ids, ...found.sort()])]
+  const all = [...new Set([...ids, ...found.sort()])].filter((c) => c !== dead)
   if (all.length > 0) return { all }
-  const res = await stripePost('customers', secretKey, { 'metadata[user_id]': userId, 'metadata[app]': APP_MARK, ...(email ? { email } : {}) }, { 'Idempotency-Key': `kydon-customer-${await accountMark(`${userId} ${email ?? ''}`)}` })
+  const res = await stripePost('customers', secretKey, { 'metadata[user_id]': userId, 'metadata[app]': APP_MARK, ...(email ? { email } : {}) }, { 'Idempotency-Key': `kydon-customer-${await accountMark(`${userId} ${email ?? ''}${dead}`)}` })
   return res.ok && typeof res.body.id === 'string' ? { all: [res.body.id] } : null
 }
 

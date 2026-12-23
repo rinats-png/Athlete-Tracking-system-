@@ -26,7 +26,7 @@
 
 // @ts-expect-error — Deno-Modulauflösung.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-import { accountMark, isEnded, isMissing, isOurs, isRunning, listFor, liveSubscriptions, mayTakeOverRow, planFamily, planWebhook, stripeDelete, stripeGet, stripePost, subscriptionState, verifyStripeSignature, type WebhookEvent } from '../_shared/stripe.ts'
+import { accountMark, isEnded, isMissing, isOurs, isRunning, listFor, liveSubscriptions, mayTakeOverRow, planFamily, planWebhook, stripeDelete, stripeGet, stripePost, subscriptionState, verifyStripeSignature, type WebhookEvent, findCustomers } from '../_shared/stripe.ts'
 
 // @ts-expect-error — Deno-Laufzeit.
 const env = (key: string): string => Deno.env.get(key) ?? ''
@@ -175,17 +175,23 @@ Deno.serve(async (req: Request) => {
     }
   }
   await noteDuplicate(admin, fresh.body, userId, product, customer, secretKey)
-  // Endet das eingetragene Abo und läuft ein zweites derselben Stufe weiter (bezahlt), geht die Zeile darauf über.
-  if (userId && product && isEnded(fresh.body.status)) {
+  // Bucht das eingetragene Abo nicht mehr (beendet, unbezahlt, pausiert) und läuft ein zweites derselben Stufe weiter
+  // (bezahlt), geht die Zeile darauf über.
+  if (userId && product && !isRunning(state.status)) {
     const { data: held } = await admin.from('entitlements').select('id').eq('stripe_subscription_id', plan.subscriptionId).maybeSingle()
     const family = planFamily(product)
-    if (held && family && typeof customer === 'string') {
-      const subs = await listFor('subscriptions?status=all', [customer], secretKey)
+    if (held && family) {
+      // Alle Kunden dieses Kontos: ein älteres zweites Abo hängt womöglich an einem anderen als das beendete.
+      const { data: rows, error: rowsError } = await admin.from('entitlements').select('stripe_customer_id').eq('user_id', userId)
+      const found = await findCustomers(userId, secretKey)
+      if (rowsError || typeof found === 'number') return reply({ error: 'stripe_unavailable' }, 500)
+      const customers = [...new Set([customer, ...((rows ?? []) as { stripe_customer_id?: unknown }[]).map((r) => r.stripe_customer_id), ...found].filter((c): c is string => typeof c === 'string' && c !== ''))]
+      const subs = await listFor('subscriptions?status=all', customers, secretKey)
       // 500: Stripe wiederholt, sonst stünde jemand, der zahlt, ohne Zugang da.
       if (!subs) return reply({ error: 'stripe_unavailable' }, 500)
       const next = liveSubscriptions(subs, userId, family, env).find((s) => s.id !== plan.subscriptionId && s.metadata?.product === product && isRunning(subscriptionState(s as unknown as Record<string, unknown>).status))
       if (next) {
-        const { error } = await admin.from('entitlements').update({ ...subscriptionState(next as unknown as Record<string, unknown>).patch, stripe_subscription_id: next.id }).eq('stripe_subscription_id', plan.subscriptionId)
+        const { error } = await admin.from('entitlements').update({ ...subscriptionState(next as unknown as Record<string, unknown>).patch, stripe_subscription_id: next.id, scheduled_product: null, scheduled_at: null }).eq('stripe_subscription_id', plan.subscriptionId)
         if (error) return reply({ error: 'write_failed' }, 500)
         return reply({ ok: true, moved: true }, 200)
       }
