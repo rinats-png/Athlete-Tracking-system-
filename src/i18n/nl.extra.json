@@ -561,10 +561,10 @@
     "repeat": "De test op een andere dag herhalen helpt om te zien of de daling blijft: één daling kan ook toeval zijn.",
     "declined": "{{name}}: {{amount}} {{unit}} slechter, boven de meetfout (aangetoond vanaf {{limit}} {{unit}}).",
     "held": {
-      "above": "Sinds {{date}} liggen alle metingen duidelijk boven de eerdere waarde.",
-      "below": "Sinds {{date}} liggen alle metingen duidelijk onder de eerdere waarde.",
-      "aboveLower": "Sinds {{date}} liggen alle metingen duidelijk boven de eerdere waarde. Bij deze test is lager beter.",
-      "belowLower": "Sinds {{date}} liggen alle metingen duidelijk onder de eerdere waarde. Bij deze test is lager beter."
+      "above": "Sinds {{date}} ligt op alle meetdagen telkens de laatste meting duidelijk boven de eerdere waarde.",
+      "below": "Sinds {{date}} ligt op alle meetdagen telkens de laatste meting duidelijk onder de eerdere waarde.",
+      "aboveLower": "Sinds {{date}} ligt op alle meetdagen telkens de laatste meting duidelijk boven de eerdere waarde. Bij deze test is lager beter.",
+      "belowLower": "Sinds {{date}} ligt op alle meetdagen telkens de laatste meting duidelijk onder de eerdere waarde. Bij deze test is lager beter."
     },
     "otherWithin": "Overige beoordeelde tests: geen verandering groter dan de meetfout ({{count}})."
   },

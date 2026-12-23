@@ -561,10 +561,10 @@
     "repeat": "At gentage testen en anden dag hjælper med at afklare, om den varer ved: En enkelt tilbagegang kan også være tilfældig.",
     "declined": "{{name}}: {{amount}} {{unit}} dårligere, over målefejlen (påvist fra {{limit}} {{unit}}).",
     "held": {
-      "above": "Siden {{date}} ligger alle målinger tydeligt over den tidligere værdi.",
-      "below": "Siden {{date}} ligger alle målinger tydeligt under den tidligere værdi.",
-      "aboveLower": "Siden {{date}} ligger alle målinger tydeligt over den tidligere værdi. I denne test er lavere bedre.",
-      "belowLower": "Siden {{date}} ligger alle målinger tydeligt under den tidligere værdi. I denne test er lavere bedre."
+      "above": "Siden {{date}} ligger den sidste måling på hver måledag tydeligt over den tidligere værdi.",
+      "below": "Siden {{date}} ligger den sidste måling på hver måledag tydeligt under den tidligere værdi.",
+      "aboveLower": "Siden {{date}} ligger den sidste måling på hver måledag tydeligt over den tidligere værdi. I denne test er lavere bedre.",
+      "belowLower": "Siden {{date}} ligger den sidste måling på hver måledag tydeligt under den tidligere værdi. I denne test er lavere bedre."
     },
     "otherWithin": "Øvrige vurderede tests: ingen ændring ud over målefejlen ({{count}})."
   },

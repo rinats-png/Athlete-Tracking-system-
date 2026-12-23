@@ -125,8 +125,8 @@ for (const [name, werte] of [['zweite', ZWEITE], ['dritte', DRITTE]] as const) {
     test('Bildschirme: der Satz mit Datum steht da, die Verneinung nicht', async ({ page }) => {
       await page.clock.setFixedTime(HEUTE)
       await openStore(page, bestand(reihe(werte)))
-      const satz = /Seit .*2026 liegen alle Messungen deutlich unter dem früheren Wert\./
-      for (const [pfad, ort] of [['/woche', 'week-win'], ['/brief', 'brief-finding'], ['/analyse/jahr', 'year-development'], ['/verlauf/test/cooper_12min', 'history-held']] as const) {
+      const satz = /Seit .*2026 liegt an allen Messtagen jeweils die letzte Messung deutlich unter dem früheren Wert\./
+      for (const [pfad, ort] of [['/woche', 'week-win'], ['/brief', 'brief-finding'], ['/analyse/jahr', 'year-development'], ['/verlauf/test/cooper_12min', 'history-held'], ['/performance', 'perf-trend-held']] as const) {
         await page.goto(pfad)
         await expect(page.getByTestId(ort), pfad).toContainText(satz)
         await expect(page.getByTestId(ort), pfad).not.toContainText(/Kein beurteilter Test hat sich/)

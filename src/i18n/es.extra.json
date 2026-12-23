@@ -561,10 +561,10 @@
     "repeat": "Repetir el test otro día ayuda a aclarar si se mantiene: un descenso aislado también puede ser casualidad.",
     "declined": "{{name}}: {{amount}} {{unit}} peor, por encima del error de medición (demostrado a partir de {{limit}} {{unit}}).",
     "held": {
-      "above": "Desde el {{date}}, todas las mediciones están claramente por encima del valor anterior.",
-      "below": "Desde el {{date}}, todas las mediciones están claramente por debajo del valor anterior.",
-      "aboveLower": "Desde el {{date}}, todas las mediciones están claramente por encima del valor anterior. En este test, un valor más bajo es mejor.",
-      "belowLower": "Desde el {{date}}, todas las mediciones están claramente por debajo del valor anterior. En este test, un valor más bajo es mejor."
+      "above": "Desde el {{date}}, la última medición de cada día de test está claramente por encima del valor anterior.",
+      "below": "Desde el {{date}}, la última medición de cada día de test está claramente por debajo del valor anterior.",
+      "aboveLower": "Desde el {{date}}, la última medición de cada día de test está claramente por encima del valor anterior. En este test, un valor más bajo es mejor.",
+      "belowLower": "Desde el {{date}}, la última medición de cada día de test está claramente por debajo del valor anterior. En este test, un valor más bajo es mejor."
     },
     "otherWithin": "Otros tests evaluados: ningún cambio por encima del error de medición ({{count}})."
   },

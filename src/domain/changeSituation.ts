@@ -77,8 +77,7 @@ export interface HeldTest {
 export const heldFact = (slug: string, held: HeldChange): Fact => ({ key: held.above ? 'heldAbove' : 'heldBelow', params: { slug, day: resultDay(held.since) } })
 
 /**
- * Die Lagen als Fakten für Brief und Wochenrückblick; ihre Zahlen ergeben
- * zusammen `total`. Tests mit anhaltender Veränderung stehen einzeln da und
+ * Die Lagen als Fakten für Brief und Wochenrückblick. Tests mit anhaltender Veränderung stehen einzeln da und
  * nicht unter «kein Test hat sich verändert».
  */
 export function situationFacts(c: SituationCounts, heldTests: readonly HeldTest[] = []): Fact[] {

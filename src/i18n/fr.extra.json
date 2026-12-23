@@ -561,10 +561,10 @@
     "repeat": "Répéter le test un autre jour aide à savoir s'il persiste : un recul isolé peut aussi être dû au hasard.",
     "declined": "{{name}} : {{amount}} {{unit}} moins bien, au-delà de l'erreur de mesure (prouvé à partir de {{limit}} {{unit}}).",
     "held": {
-      "above": "Depuis le {{date}}, toutes les mesures sont nettement au-dessus de la valeur antérieure.",
-      "below": "Depuis le {{date}}, toutes les mesures sont nettement en dessous de la valeur antérieure.",
-      "aboveLower": "Depuis le {{date}}, toutes les mesures sont nettement au-dessus de la valeur antérieure. Pour ce test, une valeur plus basse est meilleure.",
-      "belowLower": "Depuis le {{date}}, toutes les mesures sont nettement en dessous de la valeur antérieure. Pour ce test, une valeur plus basse est meilleure."
+      "above": "Depuis le {{date}}, la dernière mesure de chaque jour de test est nettement au-dessus de la valeur antérieure.",
+      "below": "Depuis le {{date}}, la dernière mesure de chaque jour de test est nettement en dessous de la valeur antérieure.",
+      "aboveLower": "Depuis le {{date}}, la dernière mesure de chaque jour de test est nettement au-dessus de la valeur antérieure. Pour ce test, une valeur plus basse est meilleure.",
+      "belowLower": "Depuis le {{date}}, la dernière mesure de chaque jour de test est nettement en dessous de la valeur antérieure. Pour ce test, une valeur plus basse est meilleure."
     },
     "otherWithin": "Autres tests évalués : aucun changement au-delà de l'erreur de mesure ({{count}})."
   },

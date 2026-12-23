@@ -1,7 +1,6 @@
 import { resultDay } from '@/domain/diary'
 import type { RatingContext } from '@/domain/referenceSelection'
-import { judgedChange } from '@/domain/performanceAssessment'
-import { type ChangeReport } from '@/domain/change'
+import { judgedChange, type JudgedChange } from '@/domain/performanceAssessment'
 import type { BlockPlan } from '@/domain/trainingPlan'
 import type { SportFamily, Phase } from '@/domain/trainingTypes'
 import type { StoredPlanCompletion, StoredPlannedSession, StoredResult, StoredTrainingBlock } from '@/lib/store/localStore'
@@ -443,7 +442,7 @@ export function uniqueCompletions(block: Pick<StoredTrainingBlock, 'completions'
 export interface MetricReport {
   metric: string
   status: 'open' | 'measured'
-  report: ChangeReport | null
+  report: JudgedChange | null
 }
 export interface BlockReport {
   planned: number

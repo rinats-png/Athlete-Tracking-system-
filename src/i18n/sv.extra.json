@@ -561,10 +561,10 @@
     "repeat": "Att upprepa testet en annan dag hjälper till att klargöra om den består: En enstaka nedgång kan också vara slump.",
     "declined": "{{name}}: {{amount}} {{unit}} sämre, över mätfelet (belagt från {{limit}} {{unit}}).",
     "held": {
-      "above": "Sedan {{date}} ligger alla mätningar tydligt över det tidigare värdet.",
-      "below": "Sedan {{date}} ligger alla mätningar tydligt under det tidigare värdet.",
-      "aboveLower": "Sedan {{date}} ligger alla mätningar tydligt över det tidigare värdet. I det här testet är lägre bättre.",
-      "belowLower": "Sedan {{date}} ligger alla mätningar tydligt under det tidigare värdet. I det här testet är lägre bättre."
+      "above": "Sedan {{date}} ligger den sista mätningen på varje mätdag tydligt över det tidigare värdet.",
+      "below": "Sedan {{date}} ligger den sista mätningen på varje mätdag tydligt under det tidigare värdet.",
+      "aboveLower": "Sedan {{date}} ligger den sista mätningen på varje mätdag tydligt över det tidigare värdet. I det här testet är lägre bättre.",
+      "belowLower": "Sedan {{date}} ligger den sista mätningen på varje mätdag tydligt under det tidigare värdet. I det här testet är lägre bättre."
     },
     "otherWithin": "Övriga bedömda tester: ingen förändring utöver mätfelet ({{count}})."
   },
