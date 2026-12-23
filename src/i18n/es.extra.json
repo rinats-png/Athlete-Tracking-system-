@@ -1974,7 +1974,7 @@
     "sleepRuleMinor": "Regla de KYDON, sin revisión científica: Para esta sola noche, menos de 8 h (hasta los 12 años, menos de 9 h) cuenta como «desfavorable». La agencia estadounidense CDC usa estos límites de horas para el sueño habitual."
   },
   "load": {
-    "gaps": "Faltan datos en {{weeks}} de las últimas 4 semanas (días que faltan: {{days}}; los más recientes {{list}}). Un día de descanso es un registro sin sesión con al menos un dato; puedes añadirlo después en el diario. Los días anteriores a tu primera sesión y los días con entrenamiento o actividad sin sesión cuentan como desconocidos. Si un día hubo entrenamiento o actividad, registra la sesión.",
+    "gaps": "Faltan datos en {{weeks}} de las últimas 4 semanas (días sin datos: {{days}}; los últimos {{list}}). En el diario marcas un día de descanso con un toque, también después; una entrada sin sesión posterior a la primera sesión también cuenta como 0.",
     "gapsShort": "Faltan datos en {{weeks}} de 4 semanas",
     "spikeUnchecked": "Por eso no se puede descartar una semana alta.",
     "restDays": "Contados como descanso (últimas {{weeks}} semanas): {{list}}",
@@ -3293,6 +3293,7 @@
     }
   },
   "weeklyReport": {
+    "days": "Días de la semana: entrenamiento {{trained}}, descanso {{rest}}, sin sesión {{noSession}}, nada anotado {{undocumented}}.",
     "eyebrow": "Informe semanal",
     "title": "Informe semanal",
     "intro": "A partir de los datos de la semana. Lo revisas, añades una frase y lo entregas tú; KYDON no envía nada.",

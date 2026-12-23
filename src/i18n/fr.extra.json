@@ -1974,7 +1974,7 @@
     "sleepRuleMinor": "Règle KYDON, non vérifiée scientifiquement : Pour cette seule nuit, moins de 8 h (jusqu’à 12 ans, moins de 9 h) compte comme « défavorable ». L’agence américaine CDC utilise ces limites d’heures pour le sommeil habituel."
   },
   "load": {
-    "gaps": "Des données manquent dans {{weeks}} des 4 dernières semaines (jours manquants : {{days}} ; dernièrement {{list}}). Un jour de repos est une saisie sans séance avec au moins une donnée ; tu peux l’ajouter après coup dans le journal. Les jours avant ta première séance et les jours avec entraînement ou activité sans séance comptent comme inconnus. S’il y a eu entraînement ou activité un jour, saisis la séance.",
+    "gaps": "Des données manquent dans {{weeks}} des 4 dernières semaines (jours manquants : {{days}} ; dernièrement {{list}}). Un jour de repos se note dans le journal d’un seul geste, même après coup ; une entrée sans séance après la première séance compte aussi pour 0.",
     "gapsShort": "Données manquantes : {{weeks}} semaines sur 4",
     "spikeUnchecked": "Une semaine chargée ne peut donc pas être exclue.",
     "restDays": "Comptés comme jours de repos ({{weeks}} dernières semaines) : {{list}}",
@@ -3293,6 +3293,7 @@
     }
   },
   "weeklyReport": {
+    "days": "Jours de la semaine : entraînement {{trained}}, repos {{rest}}, sans séance {{noSession}}, rien de noté {{undocumented}}.",
     "eyebrow": "Rapport hebdomadaire",
     "title": "Rapport hebdomadaire",
     "intro": "À partir des données de la semaine. Tu le relis, ajoutes une phrase et le transmets toi-même ; KYDON n'envoie rien.",

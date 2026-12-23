@@ -24,7 +24,7 @@ test('Auswertung: alter Zirkelwert trägt den Hinweis, kein roher Schlüssel', a
 test('Belastung: ohne ganz erfasste Wochen steht, warum', async ({ page }) => {
   await saeen(page)
   await page.goto('/belastung')
-  await expect(page.getByTestId('load-needs-full-weeks')).toContainText('Ein Ruhetag ist ein Eintrag ohne Einheit')
+  await expect(page.getByTestId('load-needs-full-weeks')).toContainText('Einen Ruhetag setzt du im Tagebuch')
 })
 
 test('Profil: die Formeltexte erscheinen in der gewählten Sprache', async ({ page }) => {

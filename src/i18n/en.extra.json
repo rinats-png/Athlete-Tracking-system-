@@ -1974,7 +1974,7 @@
     "sleepRuleMinor": "KYDON rule, not scientifically reviewed: For this single night, under 8 h (up to age 12, under 9 h) counts as “unfavourable”. The US agency CDC uses these hour limits for usual sleep."
   },
   "load": {
-    "gaps": "Data is missing in {{weeks}} of the last 4 weeks (missing days: {{days}}; most recently {{list}}). A rest day is an entry without a session with at least one value; you can add it later in the diary. Days before your first session and days with training or activity but no session count as unknown. If there was training or activity on a day, enter the session.",
+    "gaps": "Data is missing in {{weeks}} of the last 4 weeks (missing days: {{days}}; most recently {{list}}). Set a rest day in the diary with one tap, also afterwards; an entry without a session after your first session also counts as 0.",
     "gapsShort": "Data missing in {{weeks}} of 4 weeks",
     "spikeUnchecked": "So a high week cannot be ruled out.",
     "restDays": "Counted as rest days (last {{weeks}} weeks): {{list}}",
@@ -3293,6 +3293,7 @@
     }
   },
   "weeklyReport": {
+    "days": "Days of the week: training {{trained}}, rest day {{rest}}, without session {{noSession}}, nothing documented {{undocumented}}.",
     "eyebrow": "Weekly report",
     "title": "Weekly report",
     "intro": "From the week's data. You review it, add a sentence and pass it on yourself; KYDON sends nothing.",

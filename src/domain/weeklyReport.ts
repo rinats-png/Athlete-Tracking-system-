@@ -2,7 +2,7 @@ import type { Fact } from '@/domain/askKydon'
 import { mondayBrief, type BriefInput, type MondayBrief } from '@/domain/mondayBrief'
 import { blockWeek, weekChecks, shownBlock } from '@/domain/trainingBlock'
 import type { StoredTrainingBlock } from '@/lib/store/localStore'
-import { localDay } from '@/domain/diary'
+import { busyDays, countTrainingDays, localDay, type TrainingDayCounts } from '@/domain/diary'
 
 /**
  * Wochenbericht des Trainers (Baustein B2): dieselben Fakten wie der
@@ -27,6 +27,8 @@ const HIDDEN: Record<Recipient, string[]> = {
 
 export interface WeeklyReport extends MondayBrief {
   recipient: Recipient
+  /** Die sieben Tage nach Ruhetag, Training und ungeklärt; null, wo Training nicht mitgeht (Verband). */
+  days: TrainingDayCounts | null
 }
 
 export function weeklyReport(input: BriefInput & { trainingBlocks?: StoredTrainingBlock[] }, recipient: Recipient, asOf: Date = new Date()): WeeklyReport {
@@ -46,5 +48,7 @@ export function weeklyReport(input: BriefInput & { trainingBlocks?: StoredTraini
       }
     }
   }
-  return { ...brief, facts: facts.filter((f) => !HIDDEN[recipient].includes(f.key)), recipient }
+  const { athlete } = input
+  const days = recipient === 'association' ? null : countTrainingDays(athlete.diary, brief.to, 7, today, busyDays(athlete.activities, athlete.workouts))
+  return { ...brief, facts: facts.filter((f) => !HIDDEN[recipient].includes(f.key)), recipient, days }
 }

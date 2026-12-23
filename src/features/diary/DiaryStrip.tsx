@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { HatchPattern, useHatchId, useMeasuredWidth } from '@/components/charts/marks'
-import { dayLoad, window as diaryWindow } from '@/domain/diary'
+import { dayLoad, localDay, trainingDayState, window as diaryWindow } from '@/domain/diary'
 import { formatNumber } from '@/lib/format'
 import type { StoredDiaryEntry } from '@/lib/store/localStore'
 import type { AppLocale } from '@/types/domain'
@@ -27,6 +27,7 @@ export function DiaryStrip({
   locale,
   days = 14,
   height = 72,
+  busy,
 }: {
   entries: StoredDiaryEntry[]
   endDay: string
@@ -34,6 +35,8 @@ export function DiaryStrip({
   locale: AppLocale
   days?: number
   height?: number
+  /** Tage mit Aktivität oder erfasstem Training, für die Beschriftung der Last. */
+  busy?: ReadonlySet<string>
 }) {
   const { t } = useTranslation()
   const hatch = useHatchId()
@@ -72,8 +75,10 @@ export function DiaryStrip({
         {list.map(({ day, entry }, i) => {
           const v = values[i]
           const x0 = PAD + i * slot
+          // Bei der Last steht dabei, warum ein Tag 0 ist: Ruhetag, ohne Einheit oder ungeklärt.
+          const state = metric === 'load' && entry && entry.sessions.length === 0 ? trainingDayState(entries, day, localDay(), busy) : null
           const title = entry
-            ? `${day}: ${v == null ? '—' : formatNumber(v, locale, digits)}`
+            ? `${day}: ${state ? t(`diary.restDay.state.${state === 'trained' ? 'activity' : state}`) : v == null ? '—' : formatNumber(v, locale, digits)}`
             : `${day}: ${t('diary.strip.gap')}`
           if (v == null) {
             return (
@@ -104,6 +109,7 @@ export function DiaryStrip({
                   opacity={v === 0 ? 0.25 : 0.9}
                   data-diary-bar={day}
                 />
+                {state === 'rest' && <circle cx={x0 + slot / 2} cy={H - PAD - 8} r={3} fill="none" stroke="var(--accent)" strokeWidth={1.5} data-diary-rest={day} />}
               </g>
             )
           }

@@ -1201,6 +1201,18 @@
     "why": "Søvn, belastning, kropp: ikke prestasjon, men de gjør neste måling lesbar. Et hopp med tre kilo mer kroppsvekt betyr noe annet. Ingenting vurderes."
   },
   "diary": {
+    "restDay": {
+      "label": "Hviledag",
+      "undo": "Angre hviledag",
+      "yes": "Ja",
+      "state": {
+        "rest": "Hviledag – teller som 0.",
+        "restOverridden": "Hviledagen gjelder ikke: det er registrert trening den dagen, og treningen teller.",
+        "noSession": "Ingen trening lagt inn – regnes som 0.",
+        "undocumented": "Ingenting notert om trening ennå – teller ikke som 0.",
+        "activity": "Trening registrert uten økt i dagboken – belastning ukjent."
+      }
+    },
     "eyebrow": "Hver kveld",
     "title": "Dagbok",
     "intro": "Vekt, søvn, energi, økter. Ingen vurdering — bare tallene som gjør neste testdag lesbar.",
@@ -1288,7 +1300,7 @@
       "trendMeta": "7-dagers snitt mot de 7 før",
       "trendNeeds": "krever 3 veiinger i hver av to uker",
       "ratio": "Belastningsforhold {{ratio}} (7 mot 28 dager)",
-      "ratioNeeds": "forhold etter fire fullt registrerte uker; en hviledag er en oppføring uten økt",
+      "ratioNeeds": "Forhold fra fire fullt registrerte uker; hviledager teller med",
       "completeness": "{{pct}} % av de siste 14 dagene registrert",
       "noJudgement": "Ingenting her er en anbefaling."
     },

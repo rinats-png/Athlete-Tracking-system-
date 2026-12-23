@@ -1201,6 +1201,18 @@
     "why": "Søvn, belastning, krop: ikke præstation, men de gør den næste måling læsbar. Et spring med tre kilo mere kropsvægt betyder noget andet. Intet vurderes."
   },
   "diary": {
+    "restDay": {
+      "label": "Hviledag",
+      "undo": "Fortryd hviledag",
+      "yes": "Ja",
+      "state": {
+        "rest": "Hviledag – tæller som 0.",
+        "restOverridden": "Hviledagen gælder ikke: der er registreret træning den dag, og træningen tæller.",
+        "noSession": "Ingen træning indtastet – regnes som 0.",
+        "undocumented": "Intet noteret om træning endnu – tæller ikke som 0.",
+        "activity": "Træning registreret uden pas i dagbogen – belastning ukendt."
+      }
+    },
     "eyebrow": "Hver aften",
     "title": "Dagbog",
     "intro": "Vægt, søvn, energi, pas. Ingen vurdering — kun de tal, der gør den næste testdag læselig.",
@@ -1288,7 +1300,7 @@
       "trendMeta": "7-dages gennemsnit mod de 7 før",
       "trendNeeds": "kræver 3 vejninger i hver af to uger",
       "ratio": "Belastningsforhold {{ratio}} (7 mod 28 dage)",
-      "ratioNeeds": "forhold efter fire fuldt registrerede uger; en hviledag er en registrering uden træningspas",
+      "ratioNeeds": "Forhold fra fire fuldt registrerede uger; hviledage tæller med",
       "completeness": "{{pct}} % af de sidste 14 dage registreret",
       "noJudgement": "Intet her er en anbefaling."
     },

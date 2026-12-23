@@ -1201,6 +1201,18 @@
     "why": "Sueño, carga, cuerpo: no es rendimiento, pero hace legible la siguiente medición. Un salto con tres kilos más de peso corporal significa otra cosa. Nada se valora."
   },
   "diary": {
+    "restDay": {
+      "label": "Día de descanso",
+      "undo": "Anular día de descanso",
+      "yes": "Sí",
+      "state": {
+        "rest": "Día de descanso: cuenta como 0.",
+        "restOverridden": "Descanso anulado: hay entrenamiento registrado ese día y es el que cuenta.",
+        "noSession": "Sin entrenamiento anotado: se calcula como 0.",
+        "undocumented": "Aún no hay nada anotado sobre el entrenamiento: no cuenta como 0.",
+        "activity": "Entrenamiento registrado sin sesión en el diario: carga desconocida."
+      }
+    },
     "eyebrow": "Cada noche",
     "title": "Diario",
     "intro": "Peso, sueño, energía, sesiones. Sin valoraciones: solo las cifras que hacen legible el próximo día de test.",
@@ -1288,7 +1300,7 @@
       "trendMeta": "media de 7 días frente a los 7 anteriores",
       "trendNeeds": "necesita 3 pesajes en cada una de dos semanas",
       "ratio": "Relación de carga {{ratio}} (7 frente a 28 días)",
-      "ratioNeeds": "relación tras cuatro semanas registradas por completo; un día de descanso es un registro sin sesión",
+      "ratioNeeds": "Proporción a partir de cuatro semanas completas; los descansos cuentan",
       "completeness": "{{pct}} % de los últimos 14 días registrados",
       "noJudgement": "Nada de esto es una recomendación."
     },

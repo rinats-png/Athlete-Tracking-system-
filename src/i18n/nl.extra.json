@@ -1974,7 +1974,7 @@
     "sleepRuleMinor": "KYDON-regel, niet wetenschappelijk getoetst: Voor deze ene nacht geldt minder dan 8 uur (tot en met 12 jaar minder dan 9 uur) als «ongunstig». De Amerikaanse dienst CDC gebruikt deze uurgrenzen voor de gebruikelijke slaap."
   },
   "load": {
-    "gaps": "In {{weeks}} van de laatste 4 weken ontbreken gegevens (ontbrekende dagen: {{days}}; laatst {{list}}). Een rustdag is een invoer zonder training met minstens één gegeven; je kunt hem later in het dagboek toevoegen. Dagen vóór je eerste training en dagen met training of activiteit zonder invoer van een training gelden als onbekend. Was er op een dag training of activiteit, voer dan de training in.",
+    "gaps": "In {{weeks}} van de laatste 4 weken ontbreken gegevens (ontbrekende dagen: {{days}}; laatst {{list}}). Een rustdag zet je in het dagboek met één tik, ook achteraf; een invoer zonder sessie na de eerste sessie telt ook als 0.",
     "gapsShort": "Gegevens ontbreken in {{weeks}} van 4 weken",
     "spikeUnchecked": "Een zware week is daarom niet uit te sluiten.",
     "restDays": "Als rustdag geteld (laatste {{weeks}} weken): {{list}}",
@@ -3293,6 +3293,7 @@
     }
   },
   "weeklyReport": {
+    "days": "Dagen van de week: training {{trained}}, rustdag {{rest}}, zonder sessie {{noSession}}, niets vastgelegd {{undocumented}}.",
     "eyebrow": "Weekrapport",
     "title": "Weekrapport",
     "intro": "Op basis van de gegevens van de week. Jij controleert, voegt een zin toe en geeft het zelf door; KYDON verstuurt niets.",
