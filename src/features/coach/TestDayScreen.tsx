@@ -1,4 +1,5 @@
 import { useAthleteNames } from './useAthleteNames'
+import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 import { teamRoster } from '@/domain/athleteName'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -43,9 +44,9 @@ export function TestDayScreen() {
   const [batterySlug, setBatterySlug] = useState('')
   const [picked, setPicked] = useState<string[]>(() => roster.map((a) => a.id))
   const filter = useRosterFilter(roster, nameOf)
-  const [stationMinutes, setStationMinutes] = useState(20)
+  const [stationMinutes, setStationMinutes] = useState<number | null>(20)
   const [startTime, setStartTime] = useState('')
-  const [breakMinutes, setBreakMinutes] = useState(0)
+  const [breakMinutes, setBreakMinutes] = useState<number | null>(0)
 
   // Ohne Batterie werden die Stationen einzeln gewählt.
   const [own, setOwn] = useState<string[]>([])
@@ -54,14 +55,14 @@ export function TestDayScreen() {
   // Mehr nimmt der Speicher nicht an: ein grösserer Testtag ginge beim nächsten Laden verloren.
   const tooMany = picked.length > MAX_PARTICIPANTS
   // Dieselben Grenzen wie im Speicher (schema.ts): sonst fehlt der Testtag nach dem Neuladen.
-  const rangeProblem = (value: number, min: number, max: number) =>
-    !Number.isInteger(value) ? t('validation.integer') : value < min ? t('validation.min', { min, unit: 'min' }) : value > max ? t('validation.max', { max, unit: 'min' }) : null
+  const rangeProblem = (value: number | null, min: number, max: number) =>
+    value == null ? t('validation.required') : !Number.isInteger(value) ? t('validation.integer') : value < min ? t('validation.min', { min, unit: 'min' }) : value > max ? t('validation.max', { max, unit: 'min' }) : null
   const stationProblem = rangeProblem(stationMinutes, 5, 120)
   const breakProblem = rangeProblem(breakMinutes, 0, 60)
   const canCreate = stations.length > 0 && stations.length <= 20 && picked.length > 0 && !tooMany && isDay(plannedOn) && !stationProblem && !breakProblem
 
   const create = () => {
-    if (!canCreate) return
+    if (!canCreate || stationMinutes == null || breakMinutes == null) return
     const id = newId()
     saveTestDay({
       id,
@@ -150,12 +151,13 @@ export function TestDayScreen() {
             </label>
             <label className="text-[13px]">
               <span className="label-tag">{t('testDay.stationMinutes')}</span>
-              <input
-                type="number"
+              <CheckedNumberInput
+                whole
+                report={false}
                 min={5}
                 max={120}
-                value={Number.isNaN(stationMinutes) ? '' : stationMinutes}
-                onChange={(e) => setStationMinutes(e.target.value === '' ? NaN : Number(e.target.value))}
+                value={stationMinutes}
+                onValue={setStationMinutes}
                 data-testid="testday-station-minutes"
                 className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[14px]"
               />
@@ -173,12 +175,13 @@ export function TestDayScreen() {
             </label>
             <label className="text-[13px]">
               <span className="label-tag">{t('testDay.breakMinutes')}</span>
-              <input
-                type="number"
+              <CheckedNumberInput
+                whole
+                report={false}
                 min={0}
                 max={60}
-                value={Number.isNaN(breakMinutes) ? '' : breakMinutes}
-                onChange={(e) => setBreakMinutes(e.target.value === '' ? NaN : Number(e.target.value))}
+                value={breakMinutes}
+                onValue={setBreakMinutes}
                 data-testid="testday-break"
                 className="mt-1 min-h-11 w-full border border-line bg-transparent px-3 text-[14px]"
               />

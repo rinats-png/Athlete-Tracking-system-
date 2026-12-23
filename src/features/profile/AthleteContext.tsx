@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { CheckedNumberInput } from '@/components/ui/CheckedNumberInput'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { PERFORMANCE_LEVELS, DOMINANT_SIDES } from '@/types/domain'
@@ -123,18 +124,12 @@ export function AthleteContext() {
 
         <label className="block">
           <span className="label-tag">{t('profile.sessionsPerWeek')}</span>
-          <input
-            type="number"
-            inputMode="numeric"
+          <CheckedNumberInput
+            strict
             min={0}
             max={21}
-            step={1}
-            value={p.sessionsPerWeek ?? ''}
-            onChange={(e) =>
-              saveProfile({
-                sessionsPerWeek: e.target.value === '' ? null : Number(e.target.value),
-              })
-            }
+            value={p.sessionsPerWeek}
+            onValue={(sessionsPerWeek) => saveProfile({ sessionsPerWeek })}
             className="mt-1.5 h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
           />
         </label>
