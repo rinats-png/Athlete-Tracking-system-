@@ -3197,6 +3197,9 @@
     "fact": {
       "noMeasurements": "Todavía no hay mediciones evaluadas de esta prueba.",
       "count": "{{n}} mediciones registradas.",
+      "notComparable": "Última medición: {{value}} {{unit}} el {{day}}, con reserva y sin comparación. {{reason}}",
+      "incomparable": "No comparables (falta un dato o no es verificable): {{n}}.",
+      "noValue": "Sin valor válido y por eso no incluidas: {{n}}.",
       "single": "Única medición: {{value}} {{unit}} el {{day}}. Una evolución necesita una segunda.",
       "firstLast": "Primera medición {{first}} {{unit}} ({{firstDay}}), última {{last}} {{unit}} ({{lastDay}}).",
       "verdict_better": "Mejora del {{amount}} {{unit}}, demostrada a partir del {{limit}} {{unit}}.",

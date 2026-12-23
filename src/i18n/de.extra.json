@@ -3197,6 +3197,9 @@
     "fact": {
       "noMeasurements": "Zu diesem Test gibt es noch keine bewertete Messung.",
       "count": "{{n}} Messungen vorhanden.",
+      "notComparable": "Letzte Messung {{value}} {{unit}} am {{day}}, mit Vorbehalt und ohne Vergleich. {{reason}}",
+      "incomparable": "Mit nichts vergleichbar (Angabe fehlt oder nicht nachprüfbar): {{n}}.",
+      "noValue": "Ohne gültigen Wert und deshalb nicht eingerechnet: {{n}}.",
       "single": "Einzige Messung: {{value}} {{unit}} am {{day}}. Für einen Verlauf braucht es eine zweite.",
       "firstLast": "Erste Messung {{first}} {{unit}} ({{firstDay}}), letzte {{last}} {{unit}} ({{lastDay}}).",
       "verdict_better": "Verbesserung um {{amount}} {{unit}}, ab {{limit}} {{unit}} belegt.",

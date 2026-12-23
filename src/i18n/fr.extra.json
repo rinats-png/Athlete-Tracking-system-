@@ -3197,6 +3197,9 @@
     "fact": {
       "noMeasurements": "Il n'y a pas encore de mesure évaluée pour ce test.",
       "count": "{{n}} mesures enregistrées.",
+      "notComparable": "Dernière mesure : {{value}} {{unit}} le {{day}}, sous réserve et sans comparaison. {{reason}}",
+      "incomparable": "Non comparables (donnée manquante ou invérifiable) : {{n}}.",
+      "noValue": "Sans valeur valide et donc non prises en compte : {{n}}.",
       "single": "Seule mesure : {{value}} {{unit}} le {{day}}. Une évolution demande une deuxième mesure.",
       "firstLast": "Première mesure {{first}} {{unit}} ({{firstDay}}), dernière {{last}} {{unit}} ({{lastDay}}).",
       "verdict_better": "Amélioration de {{amount}} {{unit}}, prouvée à partir de {{limit}} {{unit}}.",

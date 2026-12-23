@@ -3197,6 +3197,9 @@
     "fact": {
       "noMeasurements": "Der er endnu ingen vurderet måling for denne test.",
       "count": "{{n}} målinger findes.",
+      "notComparable": "Seneste måling: {{value}} {{unit}} den {{day}}, med forbehold og uden sammenligning. {{reason}}",
+      "incomparable": "Kan ikke sammenlignes (oplysning mangler eller kan ikke kontrolleres): {{n}}.",
+      "noValue": "Uden gyldig værdi og derfor ikke medregnet: {{n}}.",
       "single": "Eneste måling: {{value}} {{unit}} den {{day}}. En udvikling kræver en anden.",
       "firstLast": "Første måling {{first}} {{unit}} ({{firstDay}}), seneste {{last}} {{unit}} ({{lastDay}}).",
       "verdict_better": "Forbedring på {{amount}} {{unit}}, påvist fra {{limit}} {{unit}}.",

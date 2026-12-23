@@ -6,7 +6,7 @@ import { overdueTests, type ReminderSettings } from '@/domain/reminders'
 import { athleteToday, dataConfidence, recentChanges, type ConfidenceLevel } from '@/domain/performanceView'
 import { getTest } from '@/data/testCatalog'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
-import { latestComparable } from '@/domain/protocolMatch'
+import { latestComparable, incomparableReason } from '@/domain/protocolMatch'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 import { statedMethod } from '@/domain/protocolMatch'
 import { variantKeyOf } from '@/domain/testVariants'
@@ -86,20 +86,27 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
   switch (question) {
     case 'development': {
       const s = slug ? series(results, slug) : []
-      if (!slug || s.length === 0) return base([fact('noMeasurements')], '/tests', true)
+      const without = results.filter((r) => r.testSlug === slug && r.score == null).length
+      const dropped = without > 0 ? [fact('noValue', { n: without })] : []
+      if (!slug || s.length === 0) return base(dropped.length ? dropped : [fact('noMeasurements')], '/tests', dropped.length === 0)
       const test = getTest(slug)
       const unit = test?.primaryUnit ?? ''
       const last = latestComparable(s)!
       // Verglichen wird nur unter dem Protokoll der jüngsten Messung.
       const same = comparableResults(results, slug, undefined, last)
       const first = same[0]
-      const facts = [fact('count', { n: s.length, unit })]
+      const facts = [fact('count', { n: s.length, unit }), ...dropped]
+      // Ohne Vergleichbarkeit hilft keine zweite Messung: der Grund steht da.
+      const reason = incomparableReason(last)
+      if (reason) return base([...facts, fact('notComparable', { value: last.score as number, unit, day: day(last.performedAt), reason })], `/verlauf/test/${slug}`)
+      const unknown = s.filter((r) => incomparableReason(r) != null).length
+      const others = (n: number) => [...(n - unknown > 0 ? [fact('otherProtocol', { n: n - unknown })] : []), ...(unknown > 0 ? [fact('incomparable', { n: unknown })] : [])]
       if (s.length === 1) return base([...facts, fact('single', { value: last.score as number, unit, day: day(last.performedAt) })], `/verlauf/test/${slug}`)
-      if (same.length === 1) return base([...facts, fact('single', { value: last.score as number, unit, day: day(last.performedAt) }), fact('otherProtocol', { n: s.length - 1 })], `/verlauf/test/${slug}`)
+      if (same.length === 1) return base([...facts, fact('single', { value: last.score as number, unit, day: day(last.performedAt) }), ...others(s.length - 1)], `/verlauf/test/${slug}`)
       const rep = judgedChange(results, last, ratingContextOf(athlete.profile))
       facts.push(fact('firstLast', { first: first.score as number, last: last.score as number, unit, firstDay: day(first.performedAt), lastDay: day(last.performedAt) }))
       facts.push(...verdictFacts(slug, rep))
-      if (s.length > same.length) facts.push(fact('otherProtocol', { n: s.length - same.length }))
+      facts.push(...others(s.length - same.length))
       return base(facts, `/verlauf/test/${slug}`)
     }
     case 'changed': {
@@ -120,6 +127,8 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
       const s = slug ? series(results, slug) : []
       if (!slug || s.length === 0) return base([fact('noMeasurements')], '/tests', true)
       const last = latestComparable(s)!
+      const reason = incomparableReason(last)
+      if (reason) return base([fact('notComparable', { value: last.score as number, unit: getTest(slug)?.primaryUnit ?? '', day: day(last.performedAt), reason })], `/verlauf/test/${slug}`)
       const rep = judgedChange(results, last, ratingContextOf(athlete.profile))
       if (rep.verdict === 'first') return base([rep.otherProtocol > 0 ? fact('otherProtocol', { n: rep.otherProtocol }) : fact('first')], `/verlauf/test/${slug}`)
       if (rep.verdict === 'unknown_error') return base([fact('errorUnknown', { points: rep.points }), fact('change', changeNumbers(slug, rep))], `/verlauf/test/${slug}`)

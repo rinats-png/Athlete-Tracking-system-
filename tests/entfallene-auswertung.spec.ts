@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test'
 import { openGuest } from './helpers'
 import { compareOnAxes, coverageOnTest } from '../src/domain/groupCompare'
 import { groupStats } from '../src/domain/groupStats'
+import { answer } from '../src/domain/askKydon'
 import type { StoredAthlete, StoredResult } from '../src/lib/store/localStore'
 
 // R3-1/R3-2: jede Auswertung nennt, was nicht einfliesst und warum. Fiktive Daten.
@@ -47,4 +48,19 @@ test('Einseiter: nur entfallene Ergebnisse stehen mit Grund da, und eine ältere
   await setze([good('o', '2026-10-01'), css('n', '2026-12-01', { time400S: 340 }, 70)])
   await expect(page.locator('article')).toContainText('90 s/100 m')
   await expect(page.getByTestId('onepager-excluded')).toContainText('nicht vergleichbar')
+})
+
+test('/fragen nennt beim Sprungprofil und bei fehlender Angabe den richtigen Grund', () => {
+  const athlet = (slug: string, values: Record<string, number>, n: number) =>
+    person('a', ...Array.from({ length: n }, (_, i) => ({ ...css(`p${i}`, `2026-0${i + 1}-01`, values, 25), testSlug: slug })))
+  for (const [slug, values, grund] of [['fv_profile_jump', { pushOffCm: 40, sjHeight0Cm: 40, load1Kg: 20, sjHeight1Cm: 30 }, 'quality.fvUncertain'], ['sled_push', { durationSeconds: 20 }, 'quality.missingCondition']] as const) {
+    for (const n of [1, 3]) {
+      for (const frage of ['development', 'whyUnchanged'] as const) {
+        const facts = answer(frage, { athlete: athlet(slug, values, n), reminders: { remindersEnabled: false, reminderIntervalDays: {} }, testSlug: slug }).facts
+        expect(facts.map((f) => f.key), `${slug} ${frage} ${n}`).not.toEqual(expect.arrayContaining(['single']))
+        expect(facts.map((f) => f.key)).not.toContain('otherProtocol')
+        expect(facts.find((f) => f.key === 'notComparable')?.params).toMatchObject({ reason: grund })
+      }
+    }
+  }
 })

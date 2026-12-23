@@ -3197,6 +3197,9 @@
     "fact": {
       "noMeasurements": "There is no scored measurement for this test yet.",
       "count": "{{n}} measurements on record.",
+      "notComparable": "Latest measurement {{value}} {{unit}} on {{day}}, with reservation and without comparison. {{reason}}",
+      "incomparable": "Not comparable with anything (detail missing or unverifiable): {{n}}.",
+      "noValue": "Without a valid value and therefore not included: {{n}}.",
       "single": "Only measurement: {{value}} {{unit}} on {{day}}. A trend needs a second one.",
       "firstLast": "First measurement {{first}} {{unit}} ({{firstDay}}), latest {{last}} {{unit}} ({{lastDay}}).",
       "verdict_better": "Improvement of {{amount}} {{unit}}, proven from {{limit}} {{unit}}.",

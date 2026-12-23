@@ -3,17 +3,20 @@ import { compareSections } from '../src/domain/gaitProfile'
 import { analyzeHrv } from '../src/domain/hrv'
 import { sideDifferences } from '../src/domain/motionRecord'
 import { predictions } from '../src/domain/runMetrics'
-import { toggleSupersetWithPrevious } from '../src/domain/superset'
+import { supersetGroups, toggleSupersetWithPrevious } from '../src/domain/superset'
 import type { StoredActivity, StoredTrainingBlock } from '../src/lib/store/localStore'
 
 // Gegenprüfung der Rechenkorrekturen, R3–R6, und M-C14.
 
-// Der einzelne Buchstabe fällt dabei weg (so führt es der Stand in `superset.ts`).
 test('R3: ein übrig gebliebener Buchstabe zieht keine fremde Übung in die neue Gruppe', () => {
   const ex = (superset?: string) => ({ type: 'exercise', ...(superset ? { superset } : {}) })
   const block = { sessions: [{ id: 's', blocks: [ex('A'), ex(), ex()] }] } as unknown as StoredTrainingBlock
   const out = toggleSupersetWithPrevious(block, 's', 2, '2026-12-23T00:00:00Z')
-  expect(out.ok && out.block.sessions[0].blocks.map((p) => (p as { superset?: string }).superset)).toEqual([undefined, 'A', 'A'])
+  if (!out.ok) throw new Error(out.error)
+  const blocks = out.block.sessions[0].blocks
+  // Welcher Buchstabe frei ist, legt `superset.ts` fest; der einzelne darf dabei entfallen.
+  expect([...supersetGroups(blocks).keys()]).toEqual([1, 2])
+  expect((blocks[0] as { superset?: string }).superset).not.toBe((blocks[1] as { superset?: string }).superset)
 })
 
 test('R4: Seitenunterschied 8 Grad bei Streuung 2 und je drei Wiederholungen liegt ausserhalb', () => {

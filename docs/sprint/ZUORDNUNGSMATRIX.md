@@ -470,7 +470,7 @@ Hilfsliste für den Abgleich, keine vierte Zählung der Formeln: 74 Haupt- und a
 | `punchPowerWkg` | `powerkube_punch_power` | |
 | `reboundHeightCm` | `drop_jump_rsi` | |
 | `relative_strength_bw` | `back_squat_1rm`, `deadlift_1rm`, `bench_press_1rm`, `clean_and_jerk_1rm`, `snatch_1rm`, `bear_complex`, `overhead_press_1rm`, `clean_1rm` | |
-| `reps` | `pull_up_max_reps`, `repeated_throws_30s`, `punch_test_60s`, `kick_test_60s`, `uchi_komi_fitness_test`, `jjapt`, `punch_test_180s`, `fatigue_circuit_4x30s`, `rope_climb`, `rope_skipping_3min`, `hand_release_push_up`, `judogi_chin_up_reps`, `chin_up_max_reps`, `modified_push_up_test`, `plyo_push_up_10s`, `pistol_squat_test`, `dips_max_reps`, `inverted_row_max_reps`, `single_leg_hamstring_bridge`, `burpee_test_3min`, `sprawl_test_60s` | |
+| `reps` | `pull_up_max_reps`, `repeated_throws_30s`, `straight_punches_30s`, `punch_test_60s`, `kick_test_60s`, `uchi_komi_fitness_test`, `jjapt`, `punch_test_180s`, `fatigue_circuit_4x30s`, `rope_climb`, `rope_skipping_3min`, `hand_release_push_up`, `judogi_chin_up_reps`, `chin_up_max_reps`, `modified_push_up_test`, `plyo_push_up_10s`, `pistol_squat_test`, `dips_max_reps`, `inverted_row_max_reps`, `single_leg_hamstring_bridge`, `burpee_test_3min`, `sprawl_test_60s` | |
 | `reps_per_minute` | `cindy_20min_amrap`, `uchi_komi_fitness_test`, `punch_test_180s`, `rope_skipping_3min` | |
 | `round_decay_percent` | `combat_rounds` | |
 | `rounds` | `cindy_20min_amrap`, `grappling_circuit_5min` | |

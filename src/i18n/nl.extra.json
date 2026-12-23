@@ -3197,6 +3197,9 @@
     "fact": {
       "noMeasurements": "Er is nog geen beoordeelde meting voor deze test.",
       "count": "{{n}} metingen aanwezig.",
+      "notComparable": "Laatste meting: {{value}} {{unit}} op {{day}}, met voorbehoud en zonder vergelijking. {{reason}}",
+      "incomparable": "Niet vergelijkbaar (gegeven ontbreekt of is niet te controleren): {{n}}.",
+      "noValue": "Zonder geldige waarde en daarom niet meegeteld: {{n}}.",
       "single": "Enige meting: {{value}} {{unit}} op {{day}}. Voor een verloop is een tweede nodig.",
       "firstLast": "Eerste meting {{first}} {{unit}} ({{firstDay}}), laatste {{last}} {{unit}} ({{lastDay}}).",
       "verdict_better": "Verbetering van {{amount}} {{unit}}, aangetoond vanaf {{limit}} {{unit}}.",
