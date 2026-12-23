@@ -89,11 +89,19 @@ test.describe('Wortlaut nicht über der Quelle', () => {
     const audit = JSON.parse(readFileSync(new URL('../docs/training-engine-pruefung.json', import.meta.url), 'utf8')) as { regeln: { id: string; quellen: { doi: string; fulltext_geprueft: boolean }[] }[] }
     const proven = new Map(audit.regeln.flatMap((r) => r.quellen.map((q) => [`${r.id} ${q.doi}`, q.fulltext_geprueft] as const)))
     for (const r of index.methodRules) for (const e of r.evidence_refs ?? []) expect(e.fulltext_checked, `${r.rule_id} ${e.doi}`).toBe(proven.get(`${r.rule_id} ${e.doi}`))
-    expect([...proven].filter(([, read]) => read).map(([k]) => k)).toEqual(['MR_TS21 10.1007/s40279-015-0454-0'])
+    expect([...proven].filter(([, read]) => read).map(([k]) => k).sort()).toEqual([
+      'MR_H2 10.1007/s40279-017-0784-1',
+      'MR_K3 10.3390/sports11020033',
+      'MR_K8 10.1007/s40279-017-0784-1',
+      'MR_TS21 10.1007/s40279-015-0454-0',
+      'MR_TS21 10.3389/fphys.2018.00247',
+    ])
   })
 
   test('Abstand und Lastwahl nur so weit, wie die Studien tragen', () => {
-    expect(rule('MR_K8').evidence_note).toContain('Sauerstoffaufnahme erst mit 24 h')
+    expect(rule('MR_K8').evidence_note).toContain('Sauerstoffaufnahme stieg in allen drei Gruppen, mit 24 h am stärksten')
+    expect(rule('MR_K8').evidence_note).toContain('Tendenz für Kraft zuerst')
+    expect(rule('MR_K8').evidence_note).not.toContain('erst mit 24 h')
     expect(rule('MR_K8').evidence_note).toContain('Held 2026')
     expect(rule('MR_K8').evidence_note).not.toContain('sonst keinen Unterschied')
     expect(rule('MR_TS21').evidence_note).toContain('Die Last nach Anstrengungsgefühl')
@@ -101,9 +109,20 @@ test.describe('Wortlaut nicht über der Quelle', () => {
     for (const r of index.methodRules) expect(r.evidence_note ?? '', r.rule_id).not.toContain('Urheber')
   })
 
-  test('Pläne nennen je Methode dieselbe Stufe wie die Regel', () => {
+  test('Pläne nennen je Methode die schwächere Stufe aus Rohquelle und Regel', () => {
+    const order = ['DIRECT', 'RELATED', 'GENERAL', 'EXTRAPOLATED']
     const level = new Map(index.methodRules.map((r) => [r.method_id, r.evidence_default]))
-    for (const p of index.plans) for (const [m, e] of Object.entries(p.evidence)) expect(e, `${p.plan_id} ${m}`).toBe(level.get(m))
+    const seed = JSON.parse(readFileSync(new URL('../content/library/kydon_program_seed_v4_1.json', import.meta.url), 'utf8')) as { plans: { plan_id: string; evidence: Record<string, string> }[] }
+    for (const p of index.plans) {
+      const raw = seed.plans.find((x) => x.plan_id === p.plan_id)!.evidence
+      for (const [m, e] of Object.entries(p.evidence)) {
+        expect(order.indexOf(e), `${p.plan_id} ${m}: nicht stärker als die Regel`).toBeGreaterThanOrEqual(order.indexOf(level.get(m)!))
+        expect(order.indexOf(e), `${p.plan_id} ${m}: nicht stärker als die Rohquelle`).toBeGreaterThanOrEqual(order.indexOf(raw[m]))
+      }
+    }
+    // HYROX: die Laufquellen sind Ausdauerstudien, nicht an HYROX untersucht.
+    expect(index.plans.find((p) => p.plan_id === 'PLN_HYROX_PERF_12W')!.evidence).toMatchObject({ L1: 'RELATED', L2: 'RELATED', L3: 'RELATED' })
+    expect(index.plans.find((p) => p.plan_id === 'PLN_PL_OFFSEASON_10W')!.evidence.TS19).toBe('RELATED')
   })
 
   test('keine Dosis geändert', () => {

@@ -83,7 +83,9 @@ test.describe('Quellen der Trainingsbibliothek (R12.15)', () => {
     for (const c of m1) expect((c.from as { source_ref: { doi: string } }).source_ref.doi).toBe('10.2165/00007256-200030010-00001')
   })
 
-  test('neu eingetragene Quellen: DOI-Form, eindeutig je Regel, Volltext NICHT als geprüft ausgegeben', () => {
+  test('neu eingetragene Quellen: DOI-Form, eindeutig je Regel, Volltext nur mit Beleg als geprüft ausgegeben', () => {
+    const audit = JSON.parse(readFileSync(new URL('../docs/training-engine-pruefung.json', import.meta.url), 'utf8')) as { regeln: { id: string; quellen: { doi: string; fulltext_geprueft: boolean }[] }[] }
+    const belegt = new Set(audit.regeln.flatMap((r) => r.quellen.filter((q) => q.fulltext_geprueft).map((q) => `${r.id} ${q.doi}`)))
     for (const c of seedKorr.corrections.filter((x) => x.field === 'evidence_refs')) {
       const alt = new Set((c.from as { doi: string }[]).map((x) => x.doi))
       const refs = c.to as { doi: string; cite: string; fulltext_checked: boolean }[]
@@ -91,8 +93,8 @@ test.describe('Quellen der Trainingsbibliothek (R12.15)', () => {
       for (const ref of refs) {
         expect(ref.doi).toMatch(/^10\.\d{4,}\//)
         expect(ref.cite).toMatch(/\b(19|20)\d\d\b/)
-        // Neu eingetragen oder korrigiert: nur auf Abstract-Ebene gelesen, also nie «Volltext geprüft».
-        if (!alt.has(ref.doi)) expect(ref.fulltext_checked, `${c.rule_id} ${ref.doi}`).toBe(false)
+        // Neu eingetragen oder korrigiert: «Volltext geprüft» nur, wo die Quellenprüfung es belegt.
+        if (!alt.has(ref.doi)) expect(ref.fulltext_checked, `${c.rule_id} ${ref.doi}`).toBe(belegt.has(`${c.rule_id} ${ref.doi}`))
       }
     }
   })
