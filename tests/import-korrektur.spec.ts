@@ -32,6 +32,17 @@ test.describe('Tabellenimport: dieselben Grenzen wie das Formular', () => {
     expect([preview.rows.length, preview.outside.length]).toEqual([1, 1])
   })
 
+  test('TAAA: ein alter Punktwert bleibt Punkte und wird nie als Tritte gelesen', () => {
+    const long = (metric: string, value: number) =>
+      previewImport(parseCsv(`performed_on,test_slug,primary_metric,primary_value\n2026-01-05,taaa_test,${metric},${value}`)!, [
+        { kind: 'date' }, { kind: 'testColumn' }, { kind: 'ignore' }, { kind: 'value' },
+      ])
+    expect(long('taaaScore', 450).rows.map((r) => [r.metric, r.value])).toEqual([['taaaScore', 450]])
+    expect(long('taaaScore', 40).rows[0].metric).toBe('taaaScore')
+    expect(long('taaa_kicks_mean', 40).rows[0].metric).toBeUndefined()
+    expect(long('taaa_kicks_mean', 450).rows).toEqual([])
+  })
+
   test('ein Tag in der Zukunft oder einer, den es nicht gibt', () => {
     expect(read('Datum;Sprint\n05.01.2999;3,1', 'sprint_20m')).toMatchObject({ rows: [], outside: [{ day: '2999-01-05' }] })
     for (const day of ['2026-13-45', '30.02.2026', '2026-02-30']) expect(parseDay(day), day).toBeNull()

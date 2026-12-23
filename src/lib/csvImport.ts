@@ -3,7 +3,7 @@ import { parseVariants } from '@/domain/testVariantEntry'
 import { resultValueAllowed } from '@/domain/derivedLimits'
 import { isPastDay } from '@/domain/inputValidation'
 import { decimalOfCells, readCell } from '@/domain/numberText'
-import { TEST_CATALOG, getTest } from '@/data/testCatalog'
+import { TEST_CATALOG, getTest, isFormerMeasure, testOf } from '@/data/testCatalog'
 import { MEASUREMENT_METHODS } from '@/data/protocolV1'
 
 /**
@@ -178,6 +178,8 @@ export interface ImportRow {
   note?: string
   /** Nur Langformat: das Messverfahren, wie die Datei es nennt. */
   method?: string
+  /** Nur Langformat: die frühere Kennzahl, wenn die Datei nach ihr erfasst ist (`isFormerMeasure`). */
+  metric?: string
   /** Nur Langformat: die Messvarianten (`measurement_variant`). */
   variants?: Record<string, number>
 }
@@ -211,7 +213,8 @@ export function previewImport(table: CsvTable, roles: ColumnRole[]): CsvPreview 
   const numeric = roles.flatMap((r, i) => (r.kind === 'test' || r.kind === 'value' ? [i] : []))
   const decimal = decimalOfCells(table.rows.flatMap((cells) => numeric.map((i) => cells[i] ?? '')), table.delimiter)
   const take = (row: ImportRow) => {
-    const test = getTest(row.testSlug)
+    // Ein alter Wert bleibt in seiner früheren Einheit und gilt in deren Grenzen.
+    const test = testOf(row.testSlug, row.metric ? { [row.metric]: row.value } : null)
     const ok = test != null && isPastDay(row.day) && resultValueAllowed(test, row.value)
     ;(ok ? rows : outside).push(row)
   }
@@ -234,7 +237,9 @@ export function previewImport(table: CsvTable, roles: ColumnRole[]): CsvPreview 
         const method = cells[header('measurement_method')] ?? ''
         const known = (MEASUREMENT_METHODS as readonly string[]).includes(method)
         const variants = parseVariants(testSlug, cells[header('measurement_variant')] ?? '')
-        take({ line, day, testSlug, value, ...extra, ...(known ? { method } : {}), ...(Object.keys(variants).length ? { variants } : {}) })
+        const metric = cells[header('primary_metric')] ?? ''
+        const former = isFormerMeasure(testSlug, { [metric]: value })
+        take({ line, day, testSlug, value, ...extra, ...(former ? { metric } : {}), ...(known ? { method } : {}), ...(Object.keys(variants).length ? { variants } : {}) })
         taken++
       }
     }

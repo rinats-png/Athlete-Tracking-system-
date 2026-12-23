@@ -53,6 +53,7 @@ export const DERIVED_LIMITS: Record<string, [min: number, max: number]> = {
   single_leg_hamstring_bridge: [0, 150],
   fv_profile_jump: [1, 250000],
   agility_505: [1.5, 6],
+  taaa_test: [0, 60],
 }
 
 /** Darf dieser Leistungswert gespeichert werden? Mit eigenem Eingabefeld gelten dessen Grenzen. */

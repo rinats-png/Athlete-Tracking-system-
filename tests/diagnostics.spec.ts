@@ -117,7 +117,8 @@ test.describe('Ergebnis', () => {
 
   test('ohne jede Vergleichsgruppe steht der Grund, aber weder Skala noch leeres Benchmarking', async ({ page }) => {
     await openGuest(page)
-    await page.goto('/tests/plank_hold', { waitUntil: 'domcontentloaded' })
+    // Wandsitz: keine Referenz, auch keine gesperrte. (Die Unterarmstütze hat seit dem Referenzstand vom 23.12. Gruppen.)
+    await page.goto('/tests/wall_sit_hold', { waitUntil: 'domcontentloaded' })
     await page.getByPlaceholder('min').first().fill('1')
     await page.getByPlaceholder('sek').first().fill('30')
     await page.getByRole('button', { name: 'Ergebnis speichern' }).click()

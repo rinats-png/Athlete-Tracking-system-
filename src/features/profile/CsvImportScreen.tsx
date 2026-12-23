@@ -73,7 +73,7 @@ export function CsvImportScreen() {
       const result = recordResult({
         testSlug: row.testSlug,
         performedAt: new Date(`${row.day}T12:00:00`).toISOString(),
-        values: { ...row.variants, [test.primaryMetric]: row.value },
+        values: { ...row.variants, [row.metric ?? test.primaryMetric]: row.value },
         notes: row.note ?? t('csvImport.noteMarker'),
         // Nach welcher Anleitung die Datei gemessen wurde, ist unbekannt.
         protocol: { version: null, ...(row.method ? { method: row.method } : {}) },
