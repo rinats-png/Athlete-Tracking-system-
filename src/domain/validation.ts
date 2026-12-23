@@ -1,8 +1,5 @@
 import type { TestDefinition, TestField } from '@/data/testCatalog'
-import { localDay } from '@/domain/diary'
 import { entryHints } from '@/domain/entryHints'
-import { isEstimatedMax } from '@/domain/protocolMatch'
-import { entryConflict } from '@/domain/variantCheck'
 
 /**
  * Validierung der Testeingaben — eine Stelle, nicht je Formular.
@@ -30,78 +27,6 @@ export interface ValidationIssue {
   values?: Record<string, string | number>
 }
 
-/** Ab wie vielen Wiederholungen die 1RM-Schätzung merklich streut. */
-export const REPS_RELIABLE_LIMIT = 10
-
-/** Ein vollständiges Datum aus einem Datumsfeld (YYYY-MM-DD). Ein geleertes Feld liefert ''. */
-export function isDay(day: string): boolean {
-  return /^(19|2\d)\d{2}-\d{2}-\d{2}$/.test(day) && Number.isFinite(Date.parse(`${day}T12:00:00Z`))
-}
-
-export function validateTestInput(
-  test: TestDefinition,
-  values: Record<string, number | null | undefined>,
-  /** `stored`: beim Korrigieren die bisherigen Werte; was unverändert bleibt, wurde schon angenommen. */
-  context: { bodyWeightKg?: number | null; performedOn?: string; equipment?: string; stored?: Record<string, number | null | undefined> } = {},
-): ValidationIssue[] {
-  const issues: ValidationIssue[] = []
-
-  // Bei geräteabhängigen Messungen ist das Gerät Teil des Messwerts. Ohne es
-  // liesse sich das Ergebnis später mit einem anderen Gerät vergleichen —
-  // und das wäre ein Gerätevergleich, kein Leistungsvergleich.
-  if (test.deviceBound === 'critical' && !(context.equipment ?? '').trim()) {
-    issues.push({ field: 'equipment', severity: 'error', messageKey: 'validation.deviceRequired' })
-  }
-
-  for (const field of test.fields) {
-    const raw = values[field.key]
-    const present = raw != null && Number.isFinite(raw)
-
-    if (field.required && !present) {
-      issues.push({ field: field.key, severity: 'error', messageKey: 'validation.required' })
-      continue
-    }
-    if (!present) continue
-
-    const value = raw as number
-    if (context.stored?.[field.key] !== value) issues.push(...checkRange(field, value))
-  }
-
-  // Testübergreifende Regeln.
-  issues.push(...crossIssues(values, test.slug, context.bodyWeightKg))
-  if (test.requiresBodyWeight && context.bodyWeightKg == null) {
-    issues.push({ field: '*', severity: 'warning', messageKey: 'validation.noBodyWeight' })
-  }
-
-  // Widerspricht sich die Eingabe, wird gespeichert, aber nicht verglichen.
-  const conflict = entryConflict(test.slug, values)
-  if (conflict) issues.push({ field: conflict === 'rsiMismatch' ? 'rsi' : 'loadKg', severity: 'warning', messageKey: `validation.${conflict}` })
-
-  const reps = values.reps
-  // Nur wo aus Last und Wiederholungen ein 1RM gerechnet wird; bei Klimmzügen ist die Zahl das Ergebnis.
-  if (reps != null && reps > REPS_RELIABLE_LIMIT && isEstimatedMax({ testSlug: test.slug, values: { reps } })) {
-    issues.push({
-      field: 'reps',
-      severity: 'warning',
-      messageKey: 'validation.repsUnreliable',
-      values: { limit: REPS_RELIABLE_LIMIT },
-    })
-  }
-
-  if (context.performedOn != null && !isDay(context.performedOn.slice(0, 10))) {
-    // Ohne gültigen Tag gibt es keinen Messzeitpunkt (und `toISOString` wirft).
-    issues.push({ field: 'performedOn', severity: 'error', messageKey: 'validation.date' })
-  } else if (context.performedOn) {
-    const day = context.performedOn.slice(0, 10)
-    const today = localDay()
-    if (day > today) {
-      issues.push({ field: 'performedOn', severity: 'error', messageKey: 'validation.future' })
-    }
-  }
-
-  return issues
-}
-
 /**
  * Ein einzeln erfasster Leistungswert (Kiosk, Gruppentest) gegen die Grenzen
  * seines Katalogfelds — dieselbe Regel wie im Formular. Eine abgeleitete
@@ -111,9 +36,6 @@ export function valueIssues(test: TestDefinition, fieldKey: string, value: numbe
   const field = test.fields.find((f) => f.key === fieldKey)
   return !field || value == null || !Number.isFinite(value) ? [] : checkRange(field, value)
 }
-
-/** Ein gültiger Tag, der nicht in der Zukunft liegt. */
-export const isPastDay = (day: string): boolean => isDay(day) && day <= localDay()
 
 /** Regeln über mehrere Felder; gelten im Einzeltest wie im Gruppentest. */
 export function crossIssues(values: Record<string, number | null | undefined>, testSlug = '', bodyWeightKg?: number | null): ValidationIssue[] {
@@ -125,7 +47,7 @@ export function crossIssues(values: Record<string, number | null | undefined>, t
     : hints
 }
 
-function checkRange(field: TestField, value: number): ValidationIssue[] {
+export function checkRange(field: TestField, value: number): ValidationIssue[] {
   const issues: ValidationIssue[] = []
 
   // Eine Variante ausserhalb der Auswahl hat keine Bedeutung.
@@ -162,6 +84,4 @@ export function hasErrors(issues: ValidationIssue[]): boolean {
   return issues.some((issue) => issue.severity === 'error')
 }
 
-export function issuesFor(issues: ValidationIssue[], field: string): ValidationIssue[] {
-  return issues.filter((issue) => issue.field === field)
-}
+// Erst mit den Bildschirmen gebraucht: `inputValidation.ts` (nicht von hier weiterreichen, sonst kommt es mit dem Start).

@@ -128,11 +128,6 @@ export function rollingMean(
   return { mean: values.reduce((a, b) => a + b, 0) / values.length, n: values.length }
 }
 
-/** Summe der Tageslasten über die letzten `days` Tage. */
-export function loadSum(entries: StoredDiaryEntry[], endDay: string, days = 7): number {
-  return window(entries, endDay, days).reduce((sum, { entry }) => sum + (entry ? dayLoad(entry) : 0), 0)
-}
-
 /**
  * Tageslast, soweit bekannt. Ein Eintrag ohne Einheit ist ein Ruhetag (0).
  * Kein Eintrag oder eine Einheit ohne RPE heisst unbekannt, nicht 0.
@@ -155,11 +150,6 @@ export function loadDiary(entries: StoredDiaryEntry[], busy: ReadonlySet<string>
 /** Tage mit importierter Aktivität oder erfasstem Training. */
 export function busyDays(...lists: (readonly { day: string }[] | undefined)[]): Set<string> {
   return new Set(lists.flatMap((l) => (l ?? []).map((x) => x.day)))
-}
-
-/** Alle belegten Ruhetage: Eintrag ohne Einheit nach den Regeln von `loadDiary`. */
-export function documentedRestDays(entries: StoredDiaryEntry[], busy?: ReadonlySet<string>): Set<string> {
-  return new Set(loadDiary(entries, busy).flatMap((e) => (e.sessions.length === 0 ? [e.day] : [])))
 }
 
 /** Ruhetage der letzten vier Wochen, die in die Lastwerte eingehen. */
@@ -212,41 +202,6 @@ export function loadGaps(entries: StoredDiaryEntry[], today: string, busy?: Read
 }
 
 /**
- * Belastungsverhältnis: 7-Tage-Mittel zu 28-Tage-Mittel der Tageslast.
- *
- * Bewusst nur als Zahl, ohne «Korridor». Die Literatur zum acute:chronic
- * workload ratio ist umstritten; als Vorhersage von Verletzungen taugt er
- * nicht. Als Beschreibung — «diese Woche war das 1,4-fache deiner letzten
- * vier» — ist er ehrlich und nützlich. Gerechnet wird nur, wenn alle 28 Tage
- * bis zum letzten abgeschlossenen Tag bekannt sind (`closedEnd`,
- * `knownDayLoad`): ein Ruhetag ist ein Eintrag ohne Einheit.
- */
-export const CHRONIC_DAYS = 28
-export const ACUTE_DAYS = 7
-export function acuteChronic(all: StoredDiaryEntry[], endDay: string, busy?: ReadonlySet<string>): number | null {
-  const entries = loadDiary(all, busy)
-  const end = closedEnd(entries, endDay)
-  const chronic = fullLoadMean(entries, end, CHRONIC_DAYS)
-  if (chronic == null || chronic <= 0) return null
-  return fullLoadMean(entries, end, ACUTE_DAYS)! / chronic
-}
-
-/**
- * Gewichtstrend: Mittel der letzten sieben Tage gegen das Mittel der sieben
- * davor, in kg. Tagesgewichte schwanken um ein bis zwei Kilo durch Wasser
- * und Glykogen — deshalb Mittel gegen Mittel, nie Tag gegen Tag. Null,
- * solange nicht in beiden Fenstern mindestens drei Wägungen liegen.
- */
-export const TREND_MIN_POINTS = 3
-export function weightTrend(entries: StoredDiaryEntry[], endDay: string): number | null {
-  const recent = rollingMean(entries, 'weightKg', endDay, 7)
-  const before = rollingMean(entries, 'weightKg', shiftDay(endDay, -7), 7)
-  if (recent.n < TREND_MIN_POINTS || before.n < TREND_MIN_POINTS) return null
-  if (recent.mean == null || before.mean == null) return null
-  return recent.mean - before.mean
-}
-
-/**
  * Vollständigkeit: Anteil der Tage im Fenster mit einem Eintrag, der den
  * Kern trägt (Gewicht ODER Schlaf ODER eine Einheit). Ein Tag mit nur einer
  * Notiz zählt nicht als erfasst — sonst wäre die Zahl leicht zu schönen.
@@ -276,3 +231,6 @@ export function isEmptyEntry(entry: StoredDiaryEntry): boolean {
     entry.note.trim() === ''
   )
 }
+
+// Erst mit den Bildschirmen gebraucht, steht darum ausserhalb des Startpakets: `diaryLoad.ts`.
+export { loadSum, documentedRestDays, CHRONIC_DAYS, ACUTE_DAYS, acuteChronic, TREND_MIN_POINTS, weightTrend } from './diaryLoad'

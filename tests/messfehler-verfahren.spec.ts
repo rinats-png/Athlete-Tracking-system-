@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { PUBLISHED_ERRORS, type PublishedError } from '../src/data/measurementError'
-import { methodChoicesFor } from '../src/data/protocolV1'
+import { methodChoicesFor } from '../src/data/protocolTexts'
 import { assessPerformance } from '../src/domain/performanceAssessment'
 import { procedureKeys } from '../src/domain/protocolMatch'
 import type { RatingContext } from '../src/domain/referenceSelection'
