@@ -3,7 +3,7 @@ import { outgoing, type Outgoing } from './outgoing'
 import { keyStands } from './healthMetaRow'
 import { clearPeople, gonePeople, scopeOf } from './healthPerson'
 import { keyChange, othersKnow, readMemory, remember, rememberKeyChange } from './healthMemory'
-import { endSeenBefore, leftHere, notePeople, readHealthRun, seenBefore, seenHere, unparkHealthRun, wantedBack, writeHealthRun, type KnownRow } from './healthRun'
+import { changedSinceDrop, endSeenBefore, leftHere, notePeople, readHealthRun, seenBefore, seenHere, unparkHealthRun, wantedBack, writeHealthRun, type KnownRow } from './healthRun'
 import type { HealthCategory } from '@/lib/store/schema'
 import { noteRetraction } from './retractionQueue'
 import { claimStore, foreignHere, readEpoch, renewEpoch } from './syncState'
@@ -505,6 +505,7 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
     if (!holds()) return 'failed'
     const marks = deletedEntries(now)
     const back = restoredEntries(now)
+    const otherVersion = changedSinceDrop(athleteId)
     const local = new Map(healthRecords(now).map((record) => [record.entryId, record.updatedAt]))
     const incoming: IncomingHealth[] = []
     // Beim ersten Lauf nach einer älteren Fassung: was hier schon einmal war (`healthRun.ts`). Belegt ist es, wenn die
@@ -531,7 +532,8 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
     for (const { entryId, at } of buried) if (!((back.get(entryId) ?? '') > at)) incoming.push({ entryId, deleted: true, data: null })
     for (const row of opened) {
       const { id, at, entryId, data } = row
-      const gone = marks.get(entryId)
+      // Hat jemand die Zeile geändert, seit hier «Endgültig löschen» gesagt wurde, galt das nicht ihr.
+      const gone = otherVersion(id, at) ? undefined : marks.get(entryId)
       const was = wasHere(row)
       // Ohne Stand entscheidet der Zeitpunkt der Zeile; im Zweifel bleibt der Eintrag.
       if (gone && (last[id] ? last[id].mine !== '' : gone > at || was === 'proven' || was === 'repeated')) continue
@@ -617,11 +619,16 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
       payloads: open,
       bury: async (_, id, payload) => {
         if (!holds()) return false
-        const { data, error } = await table().update({ payload, deleted_at: new Date().toISOString(), device_id: device }).eq('owner_id', uid).eq('athlete_id', athleteId).eq('entry_id', id).select('updated_at')
+        const row = there.get(id)
+        const change = table().update({ payload, deleted_at: new Date().toISOString(), device_id: device }).eq('owner_id', uid).eq('athlete_id', athleteId).eq('entry_id', id)
+        // Wer nach einem fehlenden Eintrag gefragt wurde, löscht die Fassung, nach der gefragt war: der Server vergleicht.
+        const { data, error } = await (row?.held && !changedSinceDrop(athleteId)(id, row.at) ? change.eq('updated_at', row.at) : change).select('updated_at')
         if (error || !data) return false
         if (data[0]) there.set(id, { at: String(data[0].updated_at), mine: '' })
+        else again = true
         return true
       },
+      spared: (id) => changedSinceDrop(athleteId)(id, there.get(id)?.at),
     }
     const swept = await purgeWithdrawn(athlete(athleteId) ?? own, key, rows)
     if (swept == null) return 'failed'

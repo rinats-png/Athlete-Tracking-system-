@@ -250,7 +250,10 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   der Server als alt belegt, ist zum Löschen angekreuzt (`sure`): Die Zeile ist
   nicht jünger als der Merkstand oder kam von diesem Gerät. Hat ein anderes Gerät
   sie später hochgeladen, kann der Eintrag neu sein; er ist nicht angekreuzt und
-  wird nur gelöscht, wenn der Mensch ihn einzeln wählt. Die Zeit im Eintrag setzt
+  wird nur gelöscht, wenn der Mensch ihn einzeln wählt. «Endgültig löschen» gilt
+  der Fassung der Zeile, die er dabei sah (`drop` im Merkstand): Ändert ein anderes
+  Gerät sie vor oder nach der Antwort, bleibt sie und wird ohne Kreuz noch einmal
+  erfragt. Die Zeit im Eintrag setzt
   die Uhr eines Geräts: sie entscheidet höchstens, ob gefragt wird, nie, was
   gelöscht wird. Fehlt eine Kategorie ganz, gilt auch ihre Einwilligung
   auf diesem Gerät nicht, bis jemand antwortet; diese Frage kommt zuerst. Ohne
