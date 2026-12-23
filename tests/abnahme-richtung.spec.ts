@@ -1,14 +1,16 @@
-import { mkdirSync } from 'node:fs'
+import { mkdirSync, readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { directionOf } from '../src/data/metricDirection'
 import { TEST_CATALOG } from '../src/data/testCatalog'
-import { performanceBalance } from '../src/domain/analytics'
-import { axisCoverage, performanceScore } from '../src/domain/performanceScore'
+import * as analytics from '../src/domain/analytics'
+import * as performanceScore from '../src/domain/performanceScore'
+import { axisCoverage } from '../src/domain/performanceScore'
 import { assessPerformance } from '../src/domain/performanceAssessment'
 import { changeReport } from '../src/domain/change'
 import { radarProfile } from '../src/lib/scoring'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { openGuest } from './helpers'
+import { openStore, trainerDemo } from './trainerDemo'
 import { netz } from './ohneNetz'
 
 /** Unabhängige Abnahme A04: Richtungsangabe und Netzdiagramm (Auftrag D.2, D.5). Fiktive Daten. */
@@ -70,13 +72,10 @@ test.describe('A04 Fachlogik', () => {
     ]
     const belegt = faelle.map((results) => {
       const axes = radarProfile(results, 'personal_best', asOf)
-      const bal = performanceBalance(axes)
+      // Eine Achse ohne Messung trägt keine Zahl, auch keine Null.
+      for (const a of axes) if (!a.hasData) expect(a.score, a.axisId).toBeNull()
       const n = axisCoverage(axes).rated
-      for (const id of [bal.weakest?.axisId, bal.strongest?.axisId]) {
-        if (id) expect(axes.find((a) => a.axisId === id)!.score).not.toBeNull()
-      }
-      if (n < 2) expect([bal.weakest, bal.balance]).toEqual([null, null])
-      expect(performanceScore(axes).ratedAxes).toBe(n)
+      expect(axes.filter((a) => a.score != null)).toHaveLength(n)
       return n
     })
     expect(belegt[0]).toBe(0)
@@ -86,16 +85,12 @@ test.describe('A04 Fachlogik', () => {
     // Ohne Referenz: im Bevölkerungsvergleich keine Zahl und keine Schwäche.
     const pop = radarProfile(faelle[3], 'population', asOf)
     expect(pop.filter((a) => a.score != null)).toEqual([])
-    expect(performanceBalance(pop).weakest).toBeNull()
-    expect(performanceScore(pop).value).toBeNull()
   })
 
-  test('Gesamtwert und Balance mischen keine Vergleichsgruppen', () => {
-    type RadarAxis = ReturnType<typeof radarProfile>[number]
-    const axis = (axisId: string, score: number, key: string) => ({ axisId, score, hasData: true, basis: { key } }) as unknown as RadarAxis
-    const axes = [axis('a', 90, 'x'), axis('b', 80, 'x'), axis('c', 70, 'x'), axis('d', 5, 'y'), axis('e', 6, 'y')]
-    expect(performanceScore(axes)).toMatchObject({ value: 80, ratedAxes: 3 })
-    expect(performanceBalance(axes)).toMatchObject({ weakest: { axisId: 'c' }, spread: 20 })
+  test('kein Gesamtwert über Achsen in der Fachlogik', () => {
+    for (const m of [analytics, performanceScore] as Record<string, unknown>[]) {
+      expect(Object.keys(m).filter((k) => /performanceScore|performanceBalance|missingAxes|MIN_AXES_FOR_SCORE/.test(k))).toEqual([])
+    }
   })
 })
 
@@ -250,3 +245,78 @@ test.describe('A04 Oberfläche', () => {
     expect(seen.size).toBeGreaterThanOrEqual(6)
   })
 })
+
+/* --- Kein Punktwert, keine Ausgewogenheit --------------------------------- */
+
+/** Frühere Beschriftungen je Sprache: Kachel «Ausgewogenheit», Spalte «Gesamtleistung», Sätze zur Zusammenfassung. */
+const FRUEHER: Record<string, { kachel: string; spalte: string; saetze: string[] }> = {
+  de: { kachel: 'Ausgewogenheit', spalte: 'Gesamtleistung', saetze: ['Für eine Zusammenfassung fehlen', 'Mittel der Perzentile'] },
+  en: { kachel: 'Balance', spalte: 'Overall performance', saetze: ['A summary still needs', 'mean of the percentiles'] },
+  fr: { kachel: 'Équilibre', spalte: 'Performance globale', saetze: ['Une synthèse demande encore', 'moyenne des percentiles'] },
+  es: { kachel: 'Equilibrio', spalte: 'Rendimiento global', saetze: ['Un resumen necesita todavía', 'media de los percentiles'] },
+  nl: { kachel: 'Balans', spalte: 'Totaalprestatie', saetze: ['Een samenvatting vereist nog', 'gemiddelde van de percentielen'] },
+  da: { kachel: 'Balance', spalte: 'Samlet præstation', saetze: ['En sammenfatning kræver stadig', 'Gennemsnittet af percentilerne'] },
+  sv: { kachel: 'Balans', spalte: 'Samlad prestation', saetze: ['En sammanfattning kräver ännu', 'Medelvärdet av percentilerna'] },
+  nb: { kachel: 'Balanse', spalte: 'Samlet prestasjon', saetze: ['Et sammendrag trenger fortsatt', 'Gjennomsnittet av persentilene'] },
+}
+
+/** Alles, was man sieht oder vorgelesen bekommt, als einzelne Texte. */
+const texte = (page: Page) => page.evaluate(() => {
+  const out: string[] = []
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) if (n.textContent!.trim() && !n.parentElement!.closest('script, style')) out.push(n.textContent!.trim())
+  for (const e of document.querySelectorAll('*')) {
+    for (const a of ['aria-label', 'aria-description', 'aria-valuetext', 'title', 'alt']) if (e.getAttribute(a)) out.push(e.getAttribute(a)!)
+    if (e.children.length && e.children.length < 6 && e.textContent!.length < 60) out.push(e.textContent!.replace(/\s+/g, ' ').trim())
+  }
+  return out
+})
+
+const SEITEN = ['/', '/uebersicht', '/analyse', '/performance', '/bericht', '/analyse/jahr', '/trainer']
+
+for (const [lang, alt] of Object.entries(FRUEHER)) {
+  test(`weder Punktwert noch Ausgewogenheit, sichtbar oder vorgelesen (${lang})`, async ({ page }) => {
+    test.setTimeout(120_000)
+    // Was auf die Jahreskarte gemalt wird, steht nicht im Dokument: mitschreiben.
+    await page.addInitScript(() => {
+      const w = window as unknown as { gemalt: { text: string; px: number }[] }
+      w.gemalt = []
+      const f = CanvasRenderingContext2D.prototype.fillText
+      CanvasRenderingContext2D.prototype.fillText = function (this: CanvasRenderingContext2D, t: string, ...r: [number, number]) {
+        w.gemalt.push({ text: String(t), px: Number(/([\d.]+)px/.exec(this.font)?.[1] ?? 0) })
+        return f.call(this, t, ...r)
+      }
+    })
+    await openStore(page, trainerDemo())
+    await page.evaluate((l) => localStorage.setItem('kydon.locale', l), lang)
+    for (const seite of SEITEN) {
+      await open(page, seite)
+      await expect(page.locator('main h1').first()).toBeVisible()
+      await page.waitForLoadState('networkidle').catch(() => {})
+      const t = await texte(page)
+      expect(t.length, seite).toBeGreaterThan(15)
+      expect(t.filter((x) => x.toLowerCase() === alt.kachel.toLowerCase()), `${seite}: Kachel`).toEqual([])
+      expect(t.filter((x) => x.toLowerCase().includes(alt.spalte.toLowerCase())), `${seite}: Spalte`).toEqual([])
+      expect(t.filter((x) => alt.saetze.some((s) => x.toLowerCase().includes(s.toLowerCase()))), `${seite}: Sätze`).toEqual([])
+// Erlaubt ist nur die «Belastbarkeit»: Sie sagt, wie gut das Profil belegt ist, nicht wie gut jemand ist.
+const wort = JSON.parse(readFileSync(new URL(`../src/i18n/${lang}.extra.json`, import.meta.url), 'utf8')).analysis.confidence
+      const fremd = await page.evaluate((wort) => {
+        // Kleinstes Element mit «Zahl / 100», dann das engste Umfeld, das noch weitere Wörter enthält.
+        const treffer = [...document.querySelectorAll('body *')].filter((e) => /\d\s*\/\s*100(\D|$)/.test(e.textContent!) && ![...e.children].some((c) => /\d\s*\/\s*100(\D|$)/.test(c.textContent!)) && !e.closest('script, style'))
+        return treffer.map((e) => { let p: Element = e; while (p.parentElement && !/\p{L}{4}/u.test(p.textContent!)) p = p.parentElement; 
+          if (p.textContent!.toLowerCase().includes(wort.toLowerCase())) return null
+          // Oder die Karte, in der die Zahl steht, ist so überschrieben.
+          let k: Element | null = e; while (k && !k.querySelector('h2, h3')) k = k.parentElement
+          return k?.querySelector('h2, h3')?.textContent?.trim() === wort ? null : p.textContent!.trim().slice(0, 120) }).filter(Boolean)
+      }, wort)
+      expect(fremd, `${seite}: Wert von 100`).toEqual([])
+      if (seite === '/analyse/jahr') {
+        const g = await page.evaluate(() => (window as unknown as { gemalt: { text: string; px: number }[] }).gemalt)
+        expect(g.length, 'Jahreskarte gemalt').toBeGreaterThan(5)
+        // Früher stand hier eine einzelne Zahl in 168 px.
+        expect(g.filter((x) => x.px >= 60 && /^\d+$/.test(x.text.trim())), 'grosse Zahl auf der Karte').toEqual([])
+        expect(g.filter((x) => alt.saetze.some((s) => x.text.toLowerCase().includes(s.toLowerCase())))).toEqual([])
+      }
+    }
+  })
+}
