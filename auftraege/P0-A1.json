@@ -1,0 +1,18 @@
+{
+ "art": "bau",
+ "prio": 1,
+ "schreibt": [
+  "src/domain/syncSeries.ts",
+  "src/domain/syncMerge.ts"
+ ],
+ "haengtAb": [],
+ "status": "in Arbeit",
+ "id": "P0-A1",
+ "titel": "Leerer Wert bei offener Frage (syncSeries, syncMerge)",
+ "wer": "Architektur",
+ "abnahme": "Kernfälle grün, Fremdprüfung",
+ "ausgang": "e850eea8",
+ "angelegt": "2026-12-23T17:37Z",
+ "seit": "2026-12-23T17:37Z",
+ "aktiv": "2026-12-23T17:37Z"
+}
