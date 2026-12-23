@@ -7094,7 +7094,7 @@
     "startHint": "Creates a session with these tests. Each test is started individually; progress is kept.",
     "duration": "Estimated duration: {{minutes}} min",
     "notFound": "This battery does not exist.",
-    "doneWithin": "A result from the last {{days}} days counts as measured (KYDON default).",
+    "doneWithin": "A result counts as measured until the retest is due: after your own interval, otherwise after {{days}} days (KYDON default).",
     "summary": "After completion the app creates a summarised evaluation."
   },
   "calendar": {

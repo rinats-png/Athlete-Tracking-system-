@@ -8,7 +8,7 @@ import type { PerformanceDimension, RadarAxis } from '@/types/domain'
 import { suggestsFromFeedback, type PlanMode } from '@/domain/planMode'
 import { emphasisConfidence, emphasisFor, type Emphasis } from '@/domain/emphasis'
 import type { StoredAssessment, StoredResult } from '@/lib/store/localStore'
-import { localDay, shiftDay } from '@/domain/diary'
+import { daysSince, localDay, shiftDay } from '@/domain/diary'
 
 /**
  * Ableitungen aus dem Profil.
@@ -218,9 +218,7 @@ export function recommendations(
     }
   }
   for (const [testSlug, result] of latestPerTest) {
-    const ageDays = Math.round(
-      (asOf.getTime() - new Date(result.performedAt).getTime()) / 86_400_000,
-    )
+    const ageDays = daysSince(result.performedAt, asOf)
     if (ageDays < RETEST_AFTER_DAYS) continue
     out.push({
       kind: 'retest_stale',

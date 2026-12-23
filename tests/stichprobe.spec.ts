@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { compareOnTest } from '../src/domain/groupCompare'
 import { dueTests, overdueTests } from '../src/domain/reminders'
 import { nextAssessment } from '../src/domain/insights'
@@ -8,10 +8,11 @@ import { buildIcs } from '../src/lib/export/ics'
 import { formatDate } from '../src/lib/format'
 import { emptyData } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredResult } from '../src/lib/store/localStore'
-import { openGuest } from './helpers'
+import { addOwnSession, createOwnBlock } from '../src/domain/trainingBlock'
+import { openGuest, PLAN_ON, PLAN_OFF_REASON } from './helpers'
 
 /**
- * Befunde S-4 und S-5 der Rechenwege-Stichprobe (docs/sprint/STICHPROBE-RECHENWEGE.md).
+ * Befunde S-4, S-5, S-8 und S-11 (docs/sprint/STICHPROBE-RECHENWEGE.md, RECHNEN-AUSSERHALB-DOMAIN.md).
  * Sollwerte stehen von Hand da, nie aus einer Funktion der App.
  */
 
@@ -139,4 +140,63 @@ test('S-4 in der Oberfläche: bei Stufen fehlt die Spalte «% des besten Werts»
   await expect(beep).toHaveCount(1)
   await expect(beep).toContainText('12')
   await expect(beep).not.toContainText(/null|NaN/)
+})
+
+/** Bestand der eigenen Person setzen, danach neu laden. */
+const seed = (page: Page, patch: Record<string, unknown>, profile: Record<string, unknown> = {}) =>
+  page.evaluate(([a, p]) => {
+    const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    Object.assign(s.athletes[0], a)
+    Object.assign(s.athletes[0].profile, p)
+    localStorage.setItem('kydon.data.v1', JSON.stringify(s))
+  }, [patch, profile] as const)
+
+test.describe('S-11 überall derselbe Abstand', () => {
+  test.use({ timezoneId: 'Europe/Berlin' })
+  // Cooper-Test mit eigenem Abstand 90 Tage, Klimmzüge mit 14 Tagen, Sprung ohne eigenen (42).
+  const own = { reminderIntervalDays: { cooper_12min: 90, pull_up_max_reps: 14 }, remindersEnabled: true }
+  const NOW = new Date('2026-06-30T10:00:00.000Z')
+
+  test('Testbatterie zählt nach dem eigenen Abstand', async ({ page }) => {
+    await page.clock.setFixedTime(NOW)
+    await openGuest(page)
+    await seed(page, { results: [result('cooper_12min', '2026-05-01T10:00:00.000Z', 2600), result('pull_up_max_reps', '2026-06-10T10:00:00.000Z', 8), result('countermovement_jump', '2026-06-10T10:00:00.000Z', 40)] }, own)
+    await page.goto('/batterie/general_fitness')
+    const row = (slug: string) => page.getByRole('listitem').filter({ has: page.locator(`a[href="/tests/${slug}/details"]`) })
+    await expect(row('cooper_12min').getByLabel('gemessen')).toBeVisible() // 60 Tage alt, Abstand 90
+    await expect(row('pull_up_max_reps').getByLabel('offen')).toBeVisible() // 20 Tage alt, Abstand 14
+    await expect(row('countermovement_jump').getByLabel('gemessen')).toBeVisible() // 20 Tage alt, Vorgabe 42
+    await expect(page.locator('main')).toContainText('Abstand')
+  })
+})
+
+test.describe('S-5 Alter der Messung in Kalendertagen', () => {
+  test.use({ timezoneId: 'Europe/Berlin' })
+  test('Testkarte und Wiederholungsplaner kippen am Fälligkeitstag um Mitternacht, nicht zur Uhrzeit der Messung', async ({ page }) => {
+    // Gemessen am 2. Juni um 20:00, Abstand 28 Tage: fällig am 30. Juni, geöffnet um 8:00.
+    await page.clock.setFixedTime(new Date('2026-06-30T06:00:00.000Z'))
+    await openGuest(page)
+    await seed(page, { results: [result('plank_hold', '2026-06-02T18:00:00.000Z', 60)] }, { reminderIntervalDays: { plank_hold: 28 }, remindersEnabled: true })
+    await page.goto('/verlauf/erinnerungen?test=plank_hold')
+    await expect(page.getByTestId('retest-weeks-6')).toBeVisible()
+    await expect(page.getByTestId('retest-weeks-4')).toHaveCount(0)
+    await page.goto('/diagnostik/bereich/strength')
+    await expect(page.getByRole('article').filter({ has: page.locator('a[href="/tests/plank_hold/details"]') }).first()).toContainText(/fällig/i)
+  })
+})
+
+test('S-8 Planseite und Zusammenfassung nennen gleich viele Tage bis zum Retest', async ({ page }) => {
+  test.skip(!PLAN_ON, PLAN_OFF_REASON)
+  await page.clock.setFixedTime(new Date('2026-02-02T10:00:00.000Z'))
+  await openGuest(page)
+  const now = '2026-01-05T08:00:00.000Z'
+  const r = addOwnSession(createOwnBlock({ id: 'b1', name: 'Eigenplan', family: null, disciplineId: null, phase: 'BUILD', weeks: 6, startDay: '2026-01-05', now }), { id: 's1', day: 1, intent: 'MAX_STRENGTH', title: 'Krafttag', note: '', minutes: 60, weekFrom: 1, weekTo: null, highIntensity: false }, now)
+  if (!r.ok) throw new Error(r.error)
+  await seed(page, { trainingBlocks: [r.block] })
+  // Letzter Blocktag ist der 15. Februar, am 2. Februar also in 13 Tagen.
+  await page.goto('/plan')
+  await expect(page.locator('main')).toContainText('Retest in 13 Tagen')
+  await page.evaluate(() => history.replaceState({ usr: { title: 'Krafttag', kind: 'strength', durationMin: 60, rpe: 5, hr: null, summary: null, distanceM: null, rounds: null, back: '/plan' }, key: 'k', idx: 1 }, '', '/plan/fertig'))
+  await page.reload()
+  await expect(page.getByTestId('workout-summary')).toContainText('in 13 Tagen')
 })

@@ -10,9 +10,9 @@ Stand: 23. Dezember 2026
 
 **Betreiberfragen vom 23.12.:** alle 33 entschieden, Stand je Frage in [sprint/BETREIBERFRAGEN-33.md](sprint/BETREIBERFRAGEN-33.md). Nicht erneut vorlegen.
 
-## Stand 23.12. — Rechenwege S-4 und S-5 (`cloud/b-stichprobe`)
+## Stand 23.12. — Rechenwege S-4, S-5, S-8 und S-11 (`cloud/b-stichprobe`)
 
-Umgesetzt, Gegenprüfung steht aus: «% des besten Werts» nur mit echtem Nullpunkt und positiven Werten; der Termin der nächsten Messung zählt Kalendertage ab dem Ortstag, überall derselbe Tag. Der Server braucht dafür keine Zeitzone.
+Umgesetzt, Gegenprüfung steht aus: «% des besten Werts» nur mit echtem Nullpunkt und positiven Werten; der Termin der nächsten Messung zählt Kalendertage ab dem Ortstag, überall derselbe Tag. Der Server braucht dafür keine Zeitzone. Testkarte, Wiederholungsplaner, Testbatterie und Testvorschläge rechnen Alter und Fälligkeit mit denselben Funktionen (`daysSince`, `retestDue`); die Tage bis zum Retest kommen überall aus `daysToRetest`.
 
 - [ ] Weitere Stellen lesen den Messtag noch als UTC-Tag (`performedAt.slice(0, 10)`): Gruppentest, Stationen, Kiosk, Testtag, Verlaufsfilter, Rennsimulation, Hinweise, Bearbeiten eines Ergebnisses. Sichtbar wird das ab UTC+13 (Auckland im Sommer): eine heute um 12 Uhr eingetragene Messung zählt dort zum Vortag. Nicht Teil des Auftrags.
 - [ ] Der Ortstag richtet sich nach der Zeitzone des Geräts beim Lesen. Wer nach der Messung weit reist, kann einen Tag Unterschied sehen; die Zone der Messung ist nicht gespeichert.
