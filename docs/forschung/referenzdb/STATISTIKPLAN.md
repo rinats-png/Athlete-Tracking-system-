@@ -339,3 +339,8 @@ Alter 14,25 ± 0,66 Jahre), die Spaltennamen und dass jede Spalte 96 Einträge h
 - Prüfrechnung: Mittel und Standardabweichung gegen die gedruckten Werte. Weicht das gerundete Mittel um mehr als 0,01 s oder die Streuung um mehr als 0,01 s ab, wird die Gruppe zurückgestellt.
 - `variante`: Der Artikel nennt Lichtschranke und Start auf ein Signal, aber nicht, wodurch die Zeit beginnt (Signal oder Durchgang). Ein unklarer Ablauf gilt nie als `direkt` (§9).
 - Beschriftung: «U15-Fussballerinnen, Bosnien und Herzegowina». Kein Rang, keine Stufe, kein «besser» oder «schlechter» gegen die Gruppe.
+- **Nach der Rechnung (Ergebnisse bekannt): zurückgestellt, kein Wert.** Beide Rechnungen stimmten überein (96 Zeilen, Median 17,87 s; Intervall 17,76 bis 18,12 s und 17,76 bis 18,10 s, Abweichung innerhalb der Toleranz von §8). Die zweite fand aber
+  34 Zeilenpaare, die in allen Messwerten und im Körpergewicht gleich sind; nur das Alter ist jeweils um genau 0,54 Jahre verschieden. Von einer dritten Zählung bestätigt. Es gibt 62 verschiedene Messsätze.
+  Damit ist «eine Zählung je Person» (§2) nicht gesichert, und die Übereinstimmung mit den gedruckten Werten belegt nichts, weil auch diese die Doppelten enthalten. Die Ursache ist unbekannt; ein Vorwurf ist damit nicht verbunden.
+  Mit 62 Sätzen zu rechnen wäre keine Lösung: Unklar bleibt, welches Alter stimmt und ob die übrigen Zeilen verlässlich sind.
+- **Neue Prüfregel für alle Rohdaten:** Vor jeder Rechnung werden auch Zeilen gesucht, die in fast allen Messspalten gleich sind, nicht nur vollständig gleiche. Häufen sie sich, wird die Quelle zurückgestellt.

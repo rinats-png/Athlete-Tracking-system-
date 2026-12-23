@@ -1,6 +1,6 @@
 # Lizenz- und Auskunftsanfragen Leistung – Entwürfe
 
-Stand 22.12.2026. **Nichts wurde versendet und niemand kontaktiert. Versand nur nach ausdrücklicher Freigabe des Auftraggebers.** Die Entwürfe sind von
+Stand 23.12.2026. **Nichts wurde versendet und niemand kontaktiert. Versand nur nach ausdrücklicher Freigabe des Auftraggebers.** Die Entwürfe sind von
 einer KI erstellt und rechtlich nicht geprüft. Absender, Empfängeranschrift und Datum sind Platzhalter in eckigen Klammern.
 
 Vor dem Versand zu entscheiden:
@@ -22,6 +22,12 @@ Vor dem Versand zu entscheiden:
 | 8 | Autoren DAFIS (20-m-Shuttle-Run) | Auskunft | Englisch |
 | 9 | Autoren MoMo (Standweitsprung) | Auskunft | Deutsch |
 | 10 | Autoren Sportstudierende Valencia | Auskunft | Englisch |
+| 11 | Autoren Hamstring-Brücke, Slowenien | Auskunft | Englisch |
+| 12 | Autoren 30-15 IFT, Fussballakademie Polen | Auskunft | Englisch |
+| 13 | Autoren Adduktorenkraft, Nationalteams Niederlande | Auskunft | Englisch |
+| 14 | Autoren PowerKube, Portugal | Auskunft | Englisch |
+
+Fünf Anfragen betreffen Tests, die in KYDON gar keinen Vergleich haben: 5, 11, 12, 13 und 14 ([Auswahl](referenzdb/LUECKENQUELLEN.md)). Reihenfolge nach Nutzen: 12, 11, 5, 14, 13.
 
 ---
 
@@ -386,6 +392,155 @@ countermovement jump and squat jump. Before using it we would like to understand
 5. Records 28 to 53 show much shorter trunk extension times than the others. Was the stopping rule or the tester different?
 
 We would use only aggregated values, never individual rows. Thank you for your time.
+
+Yours sincerely,
+[Your name]
+[Role, organisation]
+
+---
+
+## 11. Einbeinige Hamstring-Brücke, slowenische Soldaten
+
+| | |
+|---|---|
+| Veröffentlichung | Pori u. a. 2021, [10.3390/app11041822](https://doi.org/10.3390/app11041822), CC BY 4.0; Daten laut Artikel auf Anfrage erhältlich |
+| Belegt | 181 Männer, 60-cm-Box, Wiederholungen je Bein bis zur Erschöpfung. Gedruckt ist nur ein Trennwert von 20 Wiederholungen, keine Verteilung |
+| Wirkung | Mit Median und Personenzahl wäre ein Mittelpunkt der Gruppe möglich, bei 120 und mehr auch das mittlere Band. Der Trennwert selbst wird nicht übernommen |
+| Empfänger | korrespondierende Person laut Artikelseite |
+| Vor dem Versand | Kontaktweg auf der Artikelseite nachsehen |
+
+**To:** [Corresponding author as stated on the article page]
+**From:** [Your name], [Organisation], [Postal address], [Contact e-mail]
+**Date:** [Date]
+
+**Subject:** Distribution of repetitions in the single leg hamstring bridge test (app11041822)
+
+Dear Colleague,
+
+[Product name] is a commercial performance diagnostics application. Your article (Predictive Validity of the Single Leg Hamstring Bridge Test in
+Military Settings, Appl Sci 2021) describes the same procedure that we use, but it reports a cut-off value and not the distribution of repetitions.
+We would like to show your group as a comparison, cited to you.
+
+1. For the 181 soldiers, what were the median and the 25th and 75th percentiles of repetitions, for the weaker leg and, if available, for each leg?
+2. What were the mean, standard deviation, minimum and maximum age of these 181 soldiers? If possible, could you give the values of question 1 by age group with the number of soldiers in each?
+3. Does each soldier count once?
+4. In Table 1, the standard error of measurement (2 repetitions) appears smaller than the limits of agreement suggest. Is this a misprint? Was the reliability group 20 or 22 soldiers?
+5. May the summary values you send us be used in a commercial product with citation, under the same licence as the article (CC BY 4.0)?
+
+Summary values are sufficient; please do not send individual data. Thank you for your time.
+
+Yours sincerely,
+[Your name]
+[Role, organisation]
+
+---
+
+## 12. 30-15 Intermittent Fitness Test, Fussballakademie
+
+| | |
+|---|---|
+| Veröffentlichung | Nowak u. a. 2025, [10.3389/fphys.2024.1502694](https://doi.org/10.3389/fphys.2024.1502694), CC BY 4.0; Daten laut Artikel bei den Autoren erhältlich |
+| Belegt | 495 Jungen, je Jahrgang 97 bis 102. Tabelle 4 zeigt nicht die Endgeschwindigkeit, sondern eine Schätzung: Endgeschwindigkeit × 0,8, in m/s auf eine Stelle gerundet |
+| Zweifel | Start bei 10 statt 8 km/h, also höchstens eigene Messvariante. Die Rückrechnung durch 0,8 wäre möglich, aber wegen der Rundung nur auf rund 0,2 km/h genau |
+| Wirkung | Mittelpunkt je Jahrgang für Fussballer von 12 bis 16 Jahren |
+| Empfänger | korrespondierende Person laut Artikelseite |
+| Vor dem Versand | Kontaktweg auf der Artikelseite nachsehen |
+
+**To:** [Corresponding author as stated on the article page]
+**From:** [Your name], [Organisation], [Postal address], [Contact e-mail]
+**Date:** [Date]
+
+**Subject:** Final speed (VIFT) in the 30-15 IFT, by age (fphys.2024.1502694)
+
+Dear Colleague,
+
+[Product name] is a commercial performance diagnostics application. We would like to show the 30-15 results of your article (Normative and limit values
+of speed, endurance and power tests results of young football players) as a comparison group, cited to you. Our users record the final speed of the
+test (VIFT) in km/h, while Table 4 reports MAS estimated as VIFT × 0.8.
+
+1. What were the median and the 25th and 75th percentiles of the measured VIFT in km/h for each age from 12 to 16?
+2. How many players of each age had a valid 30-15 result? Are these the numbers in Table 1 (97 to 102 per age)?
+3. Does each player count once, or do repeated seasons of the same player enter the table?
+4. The article gives an initial speed of 10 km/h. Was this the same for all ages, and was the increase 0.5 km/h per stage?
+5. Was VIFT the speed of the last completed stage?
+6. May the summary values you send us be used in a commercial product with citation, under the same licence as the article (CC BY 4.0)?
+
+Summary values are sufficient; please do not send individual data. Thank you for your time.
+
+Yours sincerely,
+[Your name]
+[Role, organisation]
+
+---
+
+## 13. Adduktorenkraft, Fussballerinnen der niederländischen Nationalteams
+
+| | |
+|---|---|
+| Veröffentlichung | Heijboer u. a. 2024, [10.1016/j.ptsp.2024.06.005](https://doi.org/10.1016/j.ptsp.2024.06.005), CC BY 4.0 |
+| Belegt | 504 Untersuchungen an 344 Spielerinnen, 107 davon mehrfach untersucht. Je Altersgruppe 32 bis 99 Untersuchungen; Personen je Gruppe nicht angegeben |
+| Zweifel | Gewertet ist das Mittel zweier Versuche; KYDON nimmt drei Versuche. Vergleichbar nur mit gleichem Gerät und gleicher Lage |
+| Wirkung | Mittelpunkt je Altersgruppe, sofern 30 oder mehr Personen |
+| Empfänger | korrespondierende Person laut Artikelseite |
+| Vor dem Versand | Kontaktweg auf der Artikelseite nachsehen |
+
+**To:** [Corresponding author as stated on the article page]
+**From:** [Your name], [Organisation], [Postal address], [Contact e-mail]
+**Date:** [Date]
+
+**Subject:** Number of players per age group, hip adduction strength (ptsp.2024.06.005)
+
+Dear Colleague,
+
+[Product name] is a commercial performance diagnostics application. We would like to show the hip adduction strength values of your article (Normal hip
+strength and range of motion values in youth and adult female national football teams) as a comparison group, cited to you. We count each person once
+per group, and the tables report assessments.
+
+1. How many different players are in each age group of Table 1?
+2. If each player is counted once per age group, for example with the first assessment, what are the mean, standard deviation and median of hip adduction strength in N and of torque in Nm/kg?
+3. Are the values the mean of both legs, or do both legs of a player enter separately?
+4. Was the same dynamometer model used in all years?
+5. May the summary values you send us be used in a commercial product with citation, under the same licence as the article (CC BY 4.0)?
+
+Summary values are sufficient; please do not send individual data. Thank you for your time.
+
+Yours sincerely,
+[Your name]
+[Role, organisation]
+
+---
+
+## 14. PowerKube, Boxtreibende
+
+| | |
+|---|---|
+| Veröffentlichung | Pinto u. a. 2025, [10.3390/sports13080281](https://doi.org/10.3390/sports13080281), CC BY 4.0; Daten laut Artikel auf begründete Anfrage |
+| Belegt | 69 Männer eines Studios, 27,0 ± 6,1 Jahre; je Hand 6 Gerade und 6 Haken, 10-Unzen-Handschuhe |
+| Offen | ob Bestwert oder Mittel in die Tabelle ging und wie beide Hände zusammengefasst sind |
+| Wirkung | Mittelpunkt für männliche Freizeitboxer, getrennt nach Schlagart; KYDON wertet den besten Schlag |
+| Empfänger | korrespondierende Person laut Artikelseite |
+| Vor dem Versand | Kontaktweg auf der Artikelseite nachsehen |
+
+**To:** [Corresponding author as stated on the article page]
+**From:** [Your name], [Organisation], [Postal address], [Contact e-mail]
+**Date:** [Date]
+
+**Subject:** How the PowerKube values were summarised (sports13080281)
+
+Dear Colleague,
+
+[Product name] is a commercial performance diagnostics application, also used in combat sports. We would like to show the punch power values of your
+article (Influence of Anthropometric Characteristics and Muscle Performance on Punch Impact) as a comparison group, cited to you. Participants
+performed six straight punches and six hooks with each hand, but we could not find how the table values were derived.
+
+1. Is the reported value the best of the six punches or their mean?
+2. Are both hands combined, and if so how, or is it the dominant hand only?
+3. If available: what are the median and the 25th and 75th percentiles of the best punch, in W and W/kg, for straight punches and hooks, by lead and rear hand?
+4. What were the minimum and maximum age of the 69 participants?
+5. Which PowerKube model and software version were used?
+6. May the summary values you send us be used in a commercial product with citation, under the same licence as the article (CC BY 4.0)?
+
+Summary values are sufficient; please do not send individual data. Thank you for your time.
 
 Yours sincerely,
 [Your name]

@@ -5,8 +5,8 @@ Stand 23.12.2026, Zwischenstand. KI-Auswahl, nicht menschlich geprüft, nichts f
 ## Ergebnis
 
 - **Aus den 107 Projekten und Datenquellen des Pakets schliesst keine eine Lücke.** Sechs betreffen einen Test ohne Vergleich, keine davon ist frei und passend.
-- **Ausserhalb des Pakets gibt es einen guten Fund:** `illinois_agility`, 96 Fussballerinnen (U15, Bosnien und Herzegowina), CC BY 4.0, Ablauf wie in der App.
-- **Fünf Anfragen lohnen sich.** Sie brauchen die Freigabe des Betreibers; verschickt ist nichts.
+- **Der Fund ausserhalb des Pakets trägt nicht:** Die Quelle zum Illinois-Test (U15-Fussballerinnen, Bosnien und Herzegowina) ist nach der Rechnung zurückgestellt, weil 34 Messsätze in der Rohdatei doppelt stehen. Frei nutzbar ist damit heute nichts.
+- **Fünf Anfragen lohnen sich.** Alle fünf Entwürfe liegen bereit ([anfragen-leistung.md](../anfragen-leistung.md), Nr. 5 und 11 bis 14). Sie brauchen die Freigabe des Betreibers; verschickt ist nichts.
 - Für die meisten Lückentests gibt es weiter keine Quelle. Dort bleibt der eigene Verlauf.
 
 **Gezählt wurde so:** 90 Tests haben laut [AUSWERTUNGSARTEN](../AUSWERTUNGSARTEN.md) (Zweig `cloud/b-bewertung`) weder Norm noch empirischen Vergleich noch Orientierung, auch nicht bedingt. 103 haben keine Orientierung; 13 davon haben einen anderen Vergleich, zumindest bedingt.
@@ -16,20 +16,20 @@ Die Zahl 92 bis 94 aus dem Auftrag liess sich nicht nachbilden. Durchsucht sind 
 
 | Test | Quelle | Gruppe | Personen | Rechte | Nächster Schritt |
 |---|---|---|---|---|---|
-| `illinois_agility` | [10.7717/peerj.21974](https://doi.org/10.7717/peerj.21974), nicht im Paket | Fussballerinnen, Nationalteam-Förderung U15 und Regionalteams, 14,25 ± 0,66 Jahre | 96 | CC BY 4.0 im Artikel gelesen; Rohdaten liegen bei | **Median aus den Rohdaten doppelt rechnen**, dann Orientierung ohne Note und Rang |
 | `fv_profile_jump` | [10.7717/peerj.5937](https://doi.org/10.7717/peerj.5937), nicht im Paket | 14 Sportarten, vier Männergruppen gross genug (Futsal, zweimal Fussball, Handball) | 31 bis 39 je Gruppe | CC BY | Erst wenn die App ein Profil aus fünf oder mehr Zusatzlasten erfasst. Heute nutzt sie höchstens zwei. Alter fehlt in der Datei |
 
-**Zum Illinois-Test:** Start in Bauchlage, Feld 10 × 5 m, vier Hütchen in der Mitte, zwei Versuche, der schnellere zählt. Das entspricht der App. Gemessen mit Lichtschranke, also nur für dieses Messverfahren.
-Einschränkungen: ein Land und ein Fördersystem; 3 Minuten Pause; Spielerinnen in den ersten drei Zyklustagen waren ausgeschlossen. Die Autoren nennen die Werte ausdrücklich keine allgemeinen Richtwerte.
-Als Altersgrenze ergäben sich 13 bis 15 Jahre (Mittel ± 2 Standardabweichungen, nach innen gerundet); das ist eine Festlegung von KYDON. Der Artikel ist einmal gelesen, die Rohdatei ist dafür noch nicht gerechnet.
+**Zum Illinois-Test** ([10.7717/peerj.21974](https://doi.org/10.7717/peerj.21974), CC BY 4.0): zurückgestellt. Die Rohdatei hat 96 Zeilen, aber nur 62 verschiedene Messsätze. 34 stehen doppelt, mit einem um genau 0,54 Jahre anderen Alter.
+Auch die gedruckten Mittelwerte enthalten die Doppelten. Das gilt für alle Tests dieser Quelle, auch Sprint, T-Test und Sprung. Näheres: [Statistikplan](STATISTIKPLAN.md), Nachtrag 15.
+Eine zweite Lesung des Artikels fand ausserdem: Die Lichtschranke ist nur beim T-Test eindeutig genannt, der Laufweg ist lückenhaft beschrieben, und gemessen wurde am letzten Tag eines fünftägigen Lagers.
+Weiterhelfen könnte nur eine Auskunft der Autoren. Der Einwand der Gegenprüfung zum Illinois-Test betrifft eine andere Quelle (Feuerwehranwärter, 10.3390/su14116548) und bleibt bestehen.
 
 ## Anfrage nötig
 
 | Test | Quelle | Gruppe | Personen | Rechte | Nächster Schritt |
 |---|---|---|---|---|---|
 | `single_leg_hamstring_bridge` | [10.3390/app11041822](https://doi.org/10.3390/app11041822) | Militär | 181 Männer | CC BY | Autoren: Verteilung der Wiederholungen. Der Ablauf passt, es fehlen nur die Werte |
-| `ift_30_15` | [10.3389/fphys.2024.1502694](https://doi.org/10.3389/fphys.2024.1502694) | Fussball, 12 bis 16 Jahre | 495 männlich, je Jahrgang 97 bis 102 | CC BY | Autoren: gemessene Endgeschwindigkeit. Start bei 10 statt 8 km/h, also eigene Variante |
-| `run_1_5_mile` | [10.6084/m9.figshare.25139216](https://doi.org/10.6084/m9.figshare.25139216) | US-Studierende | nicht belegt, Zeilen sind Messungen | CC0 | Autoren: Strecke, Zeitmessung, Laufregel. Entwurf liegt vor |
+| `ift_30_15` | [10.3389/fphys.2024.1502694](https://doi.org/10.3389/fphys.2024.1502694) | Fussball, 12 bis 16 Jahre | 495 männlich, je Jahrgang 97 bis 102 | CC BY | Autoren: gemessene Endgeschwindigkeit; gedruckt ist eine Schätzung (× 0,8). Start bei 10 statt 8 km/h, also eigene Variante |
+| `run_1_5_mile` | [10.6084/m9.figshare.25139216](https://doi.org/10.6084/m9.figshare.25139216) | US-Studierende | nicht belegt, Zeilen sind Messungen | CC0 | Autoren: Strecke, Zeitmessung, Laufregel |
 | `eccentric_adductor_strength` | [10.1016/j.ptsp.2024.06.005](https://doi.org/10.1016/j.ptsp.2024.06.005) | Fussballerinnen, Nationalteams, Jugend und Erwachsene | 344 | CC BY | Autoren: Zahl der Personen statt der Untersuchungen je Gruppe |
 | `powerkube_punch_power` | [10.3390/sports13080281](https://doi.org/10.3390/sports13080281) | Boxtreibende eines Studios | 69 Männer | CC BY | Autoren: Bestwert oder Mittel, welche Hand |
 | `ramp_test_bike` | [10.3389/fphys.2024.1456331](https://doi.org/10.3389/fphys.2024.1456331) | Sporttreibende bei der Vorsorgeuntersuchung | 8897 Männer, 3175 Frauen | CC BY | Nachrangig: andere Stufung, also eigene Variante; Tabelle nach Alter und Geschlecht fehlt |
@@ -70,5 +70,5 @@ Das sind keine Anfragen. Die Dateien liegen offen, der automatische Abruf wurde 
 
 ## Was geprüft ist
 
-Selbst nachgesehen am 23.12.2026: Artikel zum Illinois-Test (Ablauf, Gruppe, Lizenz) und der Zugang der beiden Zenodo-Einträge auf Antrag. Lizenz und Rückzug der fünf Artikel unter «Anfrage nötig» mit CC BY sowie von `fv_profile_jump` bei OpenAlex, der Rückzug auch beim Illinois-Artikel: keiner zurückgezogen.
+Selbst nachgesehen am 23.12.2026: Artikel und Rohdatei zum Illinois-Test (zwei Lesungen, zwei Rechnungen) und der Zugang der beiden Zenodo-Einträge auf Antrag. Lizenz und Rückzug der fünf Artikel unter «Anfrage nötig» mit CC BY sowie von `fv_profile_jump` bei OpenAlex, der Rückzug auch beim Illinois-Artikel: keiner zurückgezogen.
 Alles Übrige stammt aus den Verzeichnissen und der Bedarfsliste und wurde nicht neu gelesen.

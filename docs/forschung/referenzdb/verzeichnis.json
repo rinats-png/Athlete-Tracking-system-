@@ -2655,7 +2655,7 @@
    "personen": 96,
    "messungen_verwertbar": 0,
    "entscheidung": "geladen_nicht_verwendet",
-   "grund": "96 Spielerinnen: 10, 20, 30 m mit Lichtschranke (Start 20 cm dahinter), T-Test, Illinois aus Bauchlage, CMJ Hände an der Hüfte. Seltene Frauendaten mit gutem Protokoll, reicht aber nur für Mediane. Vor dem Rechnen ist ein Nachtrag im Statistikplan nötig.",
+   "grund": "Zurückgestellt am 23.12.2026: In der Rohdatei stehen 34 Messsätze doppelt, nur das Alter weicht jedes Mal um genau 0,54 Jahre ab. Es gibt 62 verschiedene Messsätze statt 96, die gedruckten Mittelwerte enthalten die Doppelten. Ursache unbekannt. Kein Wert dieser Quelle wird verwendet, auch nicht für Sprint, T-Test und Sprung.",
    "tests": [
     "sprint_10m",
     "sprint_20m",
