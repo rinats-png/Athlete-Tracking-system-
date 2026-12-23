@@ -131,7 +131,7 @@ export function AnalysisHome() {
           <PanelHeader title={t('analysisHome.recommendation')} />
           {suggestion && suggestedTest ? (
             <div className="px-4 py-3">
-              <p className="text-[21px] leading-tight font-semibold tracking-[-0.01em]">{pick(suggestedTest.name, locale)}</p>
+              <p className="text-[21px] leading-tight font-semibold tracking-[-0.01em] hyphens-auto [overflow-wrap:anywhere]">{pick(suggestedTest.name, locale)}</p>
               <p className="mt-2 text-[13px] leading-relaxed text-ink-secondary">
                 <span className="label-tag mr-1.5">{t('analysisHome.reasonLabel')}</span>
                 {suggestion.reasons.slice(0, 3).map((r) => t(`overview.reasons.${r}`)).join(' ')}

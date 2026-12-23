@@ -25,6 +25,7 @@ import { resultsToCsv, downloadFile } from '@/lib/export/csv'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import { RadarProfile } from '@/components/charts/RadarProfile'
 import { SportArt } from '@/components/signature/SportArt'
+import { judgedWithSem } from '@/features/shared/publishedSem'
 import { compareAssessments } from '@/domain/analytics'
 import { coverageByDimension } from '@/domain/benchmark'
 import { ReadinessBreakdown } from '@/features/assessments/ReadinessBreakdown'
@@ -58,7 +59,7 @@ export function ReportScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
   const { data, athleteNotes, focuses, athletes, activeAthleteId } = useAppData()
-  const verdictNote = (j: JudgedComparison) => t(`athleteToday.changes.verdict.${j.verdict}`)
+  const verdictNote = (j: JudgedComparison) => `${t(`athleteToday.changes.verdict.${j.verdict}`)}${j.basis === 'published' ? ` · ${t('historyHome.limitPublished')}` : ''}`
   // Anforderungskontur der Disziplin, sofern eine gewählt ist.
   const discipline = disciplineById(data.profile.disciplineId ?? '')
   const [searchParams] = useSearchParams()
@@ -80,7 +81,11 @@ export function ReportScreen() {
   )
   const openFocuses = useMemo(() => activeFocuses(focuses), [focuses])
   const confidence = useMemo(() => confidenceScore(data.results, new Date(), data.profile), [data.results, data.profile])
-  const comparisons = useMemo(() => baselineComparisons(data.results), [data.results])
+  // Derselbe Messfehler wie am Ergebnis: `baselineComparisons` kennt den veröffentlichten nicht.
+  const comparisons = useMemo(
+    () => baselineComparisons(data.results).map((row) => ({ ...row, judged: judgedWithSem(data.results, row.judged, row.current, row.baseline, ratingContextOf(data.profile)) })),
+    [data.results, data.profile],
+  )
 
   const covered = coveredDimensions(results)
   const missing = missingDimensions(results)
@@ -111,7 +116,7 @@ export function ReportScreen() {
   const comparisonRows = useMemo(
     () =>
       assessment && previousAssessment
-        ? compareAssessments(data, previousAssessment.id, assessment.id)
+        ? compareAssessments(data, previousAssessment.id, assessment.id).map((row) => (row.judged ? { ...row, judged: judgedWithSem(data.results, row.judged, row.after!, row.before!, ratingContextOf(data.profile)) } : row))
         : [],
     [data, assessment, previousAssessment],
   )
@@ -692,7 +697,8 @@ export function ReportScreen() {
         </Section>
       )}
 
-      <footer className="mt-7 border-t border-line pt-3 text-[10px] leading-relaxed text-ink-muted">
+      {/* Zusammenhalten: das Wortzeichen steht nie allein auf einer letzten Seite. */}
+      <footer className="mt-7 break-inside-avoid border-t border-line pt-3 text-[10px] leading-relaxed text-ink-muted">
         <p>{t('assessments.disclaimer')}</p>
         {data.branding.footer && <p className="mt-1">{data.branding.footer}</p>}
         {/* Das Wortzeichen schliesst das Dokument, wie es die Landeseite tut —

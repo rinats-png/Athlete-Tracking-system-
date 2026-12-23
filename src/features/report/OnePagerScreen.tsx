@@ -12,6 +12,7 @@ import { radarProfile } from '@/lib/scoring'
 import { axisLabel } from '@/data/profileAxes'
 import { confidenceScore } from '@/domain/analytics'
 import { changeReport } from '@/domain/change'
+import { publishedSem } from '@/features/shared/publishedSem'
 import { rateResult } from '@/domain/rating'
 import { athleteNames } from '@/domain/athleteName'
 import { getTest } from '@/data/testCatalog'
@@ -88,7 +89,7 @@ export function OnePagerScreen() {
         <span className="text-[12px] text-ink-muted">{t('onePager.intro')}</span>
       </div>
 
-      <article className="report-sheet mx-auto max-w-[820px] rounded-[var(--radius-card)] border border-line bg-surface p-4 sm:p-6 print:rounded-none print:border-0 print:p-0">
+      <article className="report-sheet onepager-sheet mx-auto max-w-[820px] rounded-[var(--radius-card)] border border-line bg-surface p-4 sm:p-6 print:rounded-none print:border-0 print:p-0">
         {/* --- Kopf ------------------------------------------------------ */}
         <header className="border-b border-line pb-3">
           <p className="text-[12px] font-medium text-ink-muted">
@@ -158,16 +159,17 @@ export function OnePagerScreen() {
             <thead role="rowgroup">
               <tr role="row" className="border-b border-line text-left">
                 <th role="columnheader" className="py-1 pr-2 font-semibold">{t('onePager.measured')}</th>
-                <th role="columnheader" className="py-1 pr-2 font-semibold sm:w-24">{t('onePager.value')}</th>
-                <th role="columnheader" className="py-1 pr-2 font-semibold sm:w-28">{t('onePager.rating')}</th>
-                <th role="columnheader" className="py-1 text-right font-semibold">{t('onePager.change')}</th>
+                <th role="columnheader" className="py-1 pr-2 font-semibold sm:w-[12%]">{t('onePager.value')}</th>
+                <th role="columnheader" className="py-1 pr-2 font-semibold sm:w-[40%]">{t('onePager.rating')}</th>
+                <th role="columnheader" className="py-1 !text-right font-semibold">{t('onePager.change')}</th>
               </tr>
             </thead>
             <tbody role="rowgroup">
               {latest.map((result) => {
                 const test = getTest(result.testSlug)
                 const rating = rateResult(result, context)
-                const change = changeReport(data.results, result)
+                // Derselbe Messfehler wie am Ergebnis, sonst stünde hier «noch unbekannt».
+                const change = changeReport(data.results, result, { sem: publishedSem(data.results, result, context) })
                 return (
                   <tr role="row" key={result.id} className="border-b border-line/50">
                     <td role="cell" className="py-1 pr-2 hyphens-auto [overflow-wrap:anywhere] max-sm:font-semibold">{pick(test?.name, locale) ?? result.testSlug}</td>
@@ -182,10 +184,10 @@ export function OnePagerScreen() {
                       </span>
                       <RuleStatusNote result={result} context={context} />
                     </td>
-                    <td role="cell" data-label={t('onePager.change')} className="py-1 text-right text-ink-secondary sm:whitespace-nowrap max-sm:text-left">
+                    <td role="cell" data-label={t('onePager.change')} className="py-1 text-right text-ink-secondary max-sm:text-left">
                       {change.verdict === 'first'
                         ? t('onePager.noChange')
-                        : `${formatChange(result.testSlug, change, locale)} · ${t(`athleteToday.changes.verdict.${change.verdict}`)}`}
+                        : `${formatChange(result.testSlug, change, locale)} · ${t(`athleteToday.changes.verdict.${change.verdict}`)}${change.basis === 'published' ? ` · ${t('historyHome.limitPublished')}` : ''}`}
                     </td>
                   </tr>
                 )
