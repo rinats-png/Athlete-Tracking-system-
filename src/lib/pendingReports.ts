@@ -78,6 +78,18 @@ export function followRenamedAthletes(before: Person[], after: Person[], renamed
 }
 
 /**
+ * Zurückspielen und Zurücknehmen: ersetzt wird nur eine leere oder dieselbe
+ * Person. Ihre Meldungen gehen auf die neue eigene über (gleiche Kennung, sonst
+ * das eigene Profil, sonst die gewählte) — im Zweifel sperren, nie still
+ * entsperren. Zurücknehmen ist derselbe Weg in die Gegenrichtung.
+ */
+export function followRestore(before: Person[], after: { athletes: (Person & { isSelf?: boolean })[]; activeAthleteId: string }): void {
+  const own = after.athletes.find((a) => a.isSelf) ?? after.athletes.find((a) => a.id === after.activeAthleteId)
+  const renamed = new Map(own ? before.filter((a) => !after.athletes.some((x) => x.id === a.id)).map((a) => [a.id, own.id]) : [])
+  followRenamedAthletes(before, after.athletes, renamed, true)
+}
+
+/**
  * Löschen heisst auch hier löschen: die Meldungen des angemeldeten Kontos, mit
  * `athlete` nur die dieser Person. Ohne (alles löschen) gehen auch dessen
  * laufende Einheit und der Hinweis mit. Andere Konten behalten ihre.

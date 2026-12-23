@@ -337,10 +337,10 @@ test.describe('Sicherung zurückspielen und zurücknehmen', () => {
   const OWN = '2026-02-02T08:00:00.000Z'
   const THEIRS = '2026-03-03T08:00:00.000Z'
   /** Datei mit einer Person unter `athlete-1`. */
-  const file = (createdAt: string, name: string, owner?: string) => {
-    const blank = emptyAthlete('athlete-1')
+  const file = (createdAt: string, name: string, owner?: string, id = 'athlete-1') => {
+    const blank = emptyAthlete(id)
     const a = { ...blank, createdAt, name, profile: { ...blank.profile, onboardingCompletedAt: OWN }, trainingBlocks: [plan()] }
-    return (base: StoredData) => ({ name: 'sicherung.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ format: 'KYDON_DATA_EXPORT', schemaVersion: base.version, appVersion: 'x', createdAt: `${day(-1)}T08:00:00.000Z`, data: { ...base, athletes: [a], activeAthleteId: 'athlete-1', testDays: [] }, ...(owner ? { owner } : {}) })) })
+    return (base: StoredData) => ({ name: 'sicherung.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ format: 'KYDON_DATA_EXPORT', schemaVersion: base.version, appVersion: 'x', createdAt: `${day(-1)}T08:00:00.000Z`, data: { ...base, athletes: [a], activeAthleteId: id, testDays: [] }, ...(owner ? { owner } : {}) })) })
   }
   async function setup(page: Page, own: 'leer' | 'gefüllt') {
     await seed(page)
@@ -373,12 +373,48 @@ test.describe('Sicherung zurückspielen und zurücknehmen', () => {
     expect(await holder(page)).toEqual([['mein', 'athlete-1', OWN]])
   })
 
-  test('Fremde Datei, eigene Person noch ohne Daten: die Meldung trifft nicht die fremde Person', async ({ page }) => {
+  // Entscheidung der Koordination nach der Prüfung (B3): Ersetzt die Datei die leere eigene Person, ist die
+  // Person aus der Datei die neue eigene. Meldung und Sperre gehen auf sie über; Zurücknehmen bringt beides zurück.
+  const undo = async (page: Page) => {
+    await page.goto('/profil')
+    await page.getByTestId('restore-undo').click()
+    const confirm = page.getByTestId('restore-undo-confirm')
+    if (await confirm.count()) await confirm.click()
+    await expect.poll(async () => Object.keys(await people(page))).toEqual([OWN])
+  }
+  for (const id of ['athlete-1', 'athlete-9']) {
+    test(`Fremde Datei (${id}) ersetzt die leere eigene Person: die Meldung sperrt die neue, nach dem Zurücknehmen wieder die alte`, async ({ page }) => {
+      const s = await setup(page, 'leer')
+      await restore(page, file(THEIRS, 'Fremde Person', 'anderes-konto', id)(s))
+      await expect.poll(async () => Object.keys(await people(page))).toEqual([THEIRS])
+      await expect.poll(() => holder(page)).toEqual([['mein', id, THEIRS]])
+      await blocked(page, true)
+      await undo(page)
+      expect(await holder(page)).toEqual([['mein', 'athlete-1', OWN]])
+      // Die eigene Person war ohne Plan; mit einem Plan sperrt die Meldung dort wieder.
+      const now = await read(page, STORE)
+      now.athletes[0].trainingBlocks = [plan()]
+      await put(page, STORE, now)
+      await blocked(page, true)
+    })
+  }
+
+  test('Eingespielte Person geändert, dann zurückgenommen: sie bleibt stehen, die Meldung mit ihr und sperrt', async ({ page }) => {
     const s = await setup(page, 'leer')
-    await restore(page, file(THEIRS, 'Fremde Person', 'anderes-konto')(s))
-    await expect.poll(async () => Object.keys(await people(page))).toContain(THEIRS)
-    expect(await holder(page)).toEqual([['mein', 'athlete-1', OWN]])
-    await blocked(page, false)
+    await restore(page, file(THEIRS, 'Fremde Person', 'anderes-konto', 'athlete-9')(s))
+    await expect.poll(() => holder(page)).toEqual([['mein', 'athlete-9', THEIRS]])
+    const now = await read(page, STORE)
+    now.athletes[0].name = 'Umbenannt'
+    now.athletes[0].updatedAt = new Date().toISOString()
+    await put(page, STORE, now)
+    await page.goto('/profil')
+    await page.getByTestId('restore-undo').click()
+    const confirm = page.getByTestId('restore-undo-confirm')
+    if (await confirm.count()) await confirm.click()
+    await expect(page.getByTestId('restore-undo')).toHaveCount(0)
+    expect(Object.keys(await people(page))).toEqual([THEIRS])
+    expect(await holder(page)).toEqual([['mein', 'athlete-9', THEIRS]])
+    await blocked(page, true)
   })
 
   test('Eigene Sicherung zurückspielen und zurücknehmen: die Meldung ist danach wieder bei derselben Person und sperrt', async ({ page }) => {

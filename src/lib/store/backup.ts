@@ -303,8 +303,6 @@ export interface RestorePoint {
   at: string
   before: StoredData
   applied: AppliedEntry[]
-  /** Datei aus einem anderen Konto: gemerkte Beschwerden ziehen weder hin noch zurück mit. */
-  foreign?: boolean
 }
 
 const POINT_PREFIX = 'restore:'
