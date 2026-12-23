@@ -1,3 +1,4 @@
+import { test } from '@playwright/test'
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, writeFileSync } from 'node:fs'
 
@@ -99,5 +100,7 @@ export function dbKurz(owner: string) {
 /** Den Stand eines Szenarios ablegen, damit der Bericht ihn belegen kann. */
 export function festhalten(nr: string, stand: unknown): void {
   mkdirSync(`${OUT}/stand`, { recursive: true })
-  writeFileSync(`${OUT}/stand/${nr}.json`, JSON.stringify(stand, null, 1))
+  // Jeder Durchgang für sich, sonst bliebe bei mehreren nur der letzte Endzustand.
+  const n = test.info().repeatEachIndex
+  writeFileSync(`${OUT}/stand/${nr}${n ? `.${n + 1}` : ''}.json`, JSON.stringify(stand, null, 1))
 }
