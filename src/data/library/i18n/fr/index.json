@@ -29,7 +29,6 @@
 "1e0nku0": "Périodisation linéaire",
 "1pqsd02": "Si une série échoue → garder la charge, ne pas augmenter",
 "cqrfgv": "Périodisation par blocs",
-"1ohspv1": "Un seul axe par bloc",
 "pvst9n": "Périodisation ondulatoire (WUP/DUP)",
 "dloxev": "Alternance lourd/volume au sein de la semaine",
 "wjsl5f": "Décharge / gestion des plateaux",
@@ -378,9 +377,11 @@
 "arkwrk": "Modalité libre ; pas de volume d'endurance",
 "fp5t2p": "Dans une méta-analyse, la variation planifiée du volume et de l’intensité a augmenté la force maximale un peu plus qu’un entraînement constant, mais pas la masse musculaire. La forme ondulatoire a fait mieux que la forme linéaire ; cela s’est vu chez les personnes entraînées, pas chez les non entraînées (Moesgaard 2022). Les plages de charge, les séries, les pauses et les augmentations sont fixées par KYDON.",
 "1dlrjty": "Régler les séries selon l’effort perçu a donné à 21 hommes entraînés, en 8 semaines, des gains de force comparables à ceux de pourcentages fixes (Helms 2018). L’échelle avec répétitions en réserve a été testée sur le squat (Zourdos 2016). Le plafond de 7–8 est fixé par KYDON.",
-"1r9t5ts": "Dans l’étude, des hommes moyennement entraînés se sont entraînés trois fois par semaine pendant 8 semaines ; 4 × 4 min à 90–95 % de la fréquence cardiaque maximale ont augmenté la VO2max davantage que la course facile (Helgerud 2007). KYDON prévoit une à deux fois par semaine. L’étude n’a pas vérifié si cela apporte autant.",
 "1dhilkr": "Les sportifs d’endurance s’entraînent surtout à faible intensité (Seiler 2010). Pour les sports de combat, c’est une transposition : l’intensité, la durée, la fréquence et le nombre de semaines sont fixés par KYDON.",
 "qihveo": "Au moins 6 h d’écart : 7 semaines avec 58 rugbymans amateurs, 24 h étaient encore mieux pour l’endurance (Robineau 2016). Dans une méta-analyse, la force avant l’endurance dans la même séance a apporté plus de force dynamique des jambes, sinon aucune différence (Eddens 2018). Le nombre de semaines est fixé par KYDON.",
 "1p1p1q4": "Le plafond RPE du plan prime sur la consigne en % (fixé par KYDON)",
-"10pjz3g": "Vérifier la FC aux minutes 2–4 ; max. 1–2×/semaine (fixé par KYDON)"
+"10pjz3g": "Vérifier la FC aux minutes 2–4 ; max. 1–2×/semaine (fixé par KYDON)",
+"19vxkfk": "Le modèle par blocs est décrit dans deux revues de son créateur (Issurin 2010, 2016) ; ce n’est pas une méta-analyse. C’est KYDON qui a fixé un seul axe par bloc.",
+"agvjoi": "Un seul axe par bloc (fixé par KYDON)",
+"18mjtrg": "Dans l’étude, 40 hommes moyennement entraînés, répartis en quatre groupes, se sont entraînés trois fois par semaine pendant 8 semaines ; 4 × 4 min à 90–95 % de la fréquence cardiaque maximale ont augmenté la VO2max davantage que la course facile (Helgerud 2007). KYDON prévoit une à deux fois par semaine. L’étude n’a pas vérifié si cela apporte autant."
 }

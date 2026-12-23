@@ -20,9 +20,7 @@ import type { StoredTrainingBlock } from '../src/lib/store/localStore'
 const dir = new URL('../src/data/library/', import.meta.url)
 const read = <T,>(f: string) => JSON.parse(readFileSync(new URL(f, dir), 'utf8')) as T
 const exercises = read<LibraryExercise[]>('exerciseRegistry.json')
-const shipped = read<ProgramIndex>('programIndex.json')
-// Das Format muss jeden Plan tragen; die Zurückhaltung einzelner Regeln prüft quellenwortlaut.spec.ts.
-const index: ProgramIndex = { ...shipped, methodRules: shipped.methodRules.map((r) => ({ ...r, review_hold: undefined })) }
+const index = read<ProgramIndex>('programIndex.json')
 const weeksOf = (id: string) => read<PlanWeek[]>(`plans/${id}.json`)
 const planOf = (id: string) => index.plans.find((p) => p.plan_id === id)!
 const libOf = (id: string, i: ProgramIndex = index) => ({ plan: i.plans.find((p) => p.plan_id === id)!, weeks: weeksOf(id), index: i, exercises })

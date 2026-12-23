@@ -330,7 +330,7 @@ test.describe('Programmbibliothek: Übernehmen', () => {
     await page.goto('/plan/programme', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('program-library')).toBeVisible()
     await expect(page.getByTestId('lib-unreviewed')).toBeVisible()
-    await expect(page.getByTestId('prog-count')).toContainText(String(15 + PLAN_TEMPLATES.length)) // 16 Pläne, einer zurückgehalten (MR_TS2)
+    await expect(page.getByTestId('prog-count')).toContainText(String(16 + PLAN_TEMPLATES.length))
     // Demo-Athlet: Judo → der Grappling-Plan steht oben und «passt».
     const first = page.locator('[data-testid^="prog-fit-"]').first()
     await expect(first).toHaveAttribute('data-fit', 'match')
@@ -362,10 +362,9 @@ test.describe('Programmbibliothek: Übernehmen', () => {
   test('Wiederholungstest: keine festen Schwellen und kein Freispruch, das Urteil steht im Verlauf (Regel 7)', async ({ page }) => {
     test.skip(!PREVIEW, OFF)
     const { openDemo } = await import('./helpers')
-    const { heldRules } = await import('../src/domain/library')
     test.setTimeout(90_000)
     await openDemo(page)
-    for (const p of index.plans.filter((x) => heldRules(x, index.methodRules).length === 0)) {
+    for (const p of index.plans) {
       await page.goto(`/plan/programme/${p.plan_id}`, { waitUntil: 'domcontentloaded' })
       await page.getByTestId('prog-background').locator('summary').first().click()
       const box = page.getByTestId('prog-retest')

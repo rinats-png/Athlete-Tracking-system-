@@ -224,7 +224,7 @@ adaptive Anpassung mit Planversionen, 7 neue Tests, Muay Thai, 800 m und
 1500 m. Regelkette, Entscheidungen und offene Bereiche:
 [trainingsbibliothek.md](trainingsbibliothek.md).
 
-**Zurückgehaltene Regeln (23. Dezember 2026):** Gibt es gegen eine Regel einen fachlichen Einwand, steht sie unter `holds` in `content/library/kydon_program_seed_korrekturen.json` mit Datum und Grund. Kein Bau bietet einen Plan mit dieser Regel neu an, auch die Vorschau nicht: weder in Liste, Suche und freiem Training noch über Datei, Vorlage oder Zuweisung. Ein schon laufender Block bleibt bedienbar. Aufheben kann das nur die Fachprüfung. Zurzeit betrifft es `MR_TS2` (Blockperiodisierung) und damit `PLN_PL_PEAK_8W`. Prüffall: `tests/quellenwortlaut.spec.ts`.
+**Zurückgehaltene Regeln (23. Dezember 2026):** Gibt es gegen eine Regel einen fachlichen Einwand, steht sie unter `holds` in `content/library/kydon_program_seed_korrekturen.json` mit Datum und Grund. Kein Bau bietet einen Plan mit dieser Regel neu an, auch die Vorschau nicht: weder in Liste, Suche und freiem Training noch über Datei, Vorlage oder Zuweisung. Ein schon laufender Block bleibt bedienbar. Aufheben kann das nur die Fachprüfung. Zurzeit ist keine Regel zurückgehalten: `MR_TS2` (Blockperiodisierung) stand am 23. Dezember kurz auf der Liste; die Gegenprüfung sah den Einwand für Kampf- und Mannschaftssport, nicht für den Kraftdreikampf. Prüffall: `tests/quellenwortlaut.spec.ts`.
 
 ## Progressionsregeln (27. Oktober 2026)
 

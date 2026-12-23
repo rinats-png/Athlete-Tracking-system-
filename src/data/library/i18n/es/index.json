@@ -29,7 +29,6 @@
 "1e0nku0": "Periodización lineal",
 "1pqsd02": "Si falla una serie → mantener el peso, no subir",
 "cqrfgv": "Periodización por bloques",
-"1ohspv1": "Un enfoque por bloque",
 "pvst9n": "Periodización ondulante (WUP/DUP)",
 "dloxev": "Alternancia pesado/volumen dentro de la semana",
 "wjsl5f": "Descarga / gestión de estancamientos",
@@ -378,9 +377,11 @@
 "arkwrk": "Modalidad libre; sin volumen de resistencia",
 "fp5t2p": "En un metaanálisis, la variación planificada de volumen e intensidad aumentó la fuerza máxima algo más que un entrenamiento constante, pero no la masa muscular. La forma ondulante dio mejor resultado que la lineal; esto se vio en personas entrenadas, no en no entrenadas (Moesgaard 2022). Los rangos de carga, las series, los descansos y los aumentos los ha fijado KYDON.",
 "1dlrjty": "Regular las series según el esfuerzo percibido dio a 21 hombres entrenados, en 8 semanas, mejoras de fuerza similares a las de porcentajes fijos (Helms 2018). La escala con repeticiones en reserva se probó en la sentadilla (Zourdos 2016). El tope de 7–8 lo ha fijado KYDON.",
-"1r9t5ts": "En el estudio, hombres moderadamente entrenados entrenaron tres veces por semana durante 8 semanas; 4 × 4 min al 90–95 % de la frecuencia cardíaca máxima aumentaron el VO2max más que la carrera suave (Helgerud 2007). KYDON planifica una o dos veces por semana. El estudio no comprobó si eso aporta lo mismo.",
 "1dhilkr": "Los deportistas de resistencia entrenan sobre todo a baja intensidad (Seiler 2010). En los deportes de combate esto es una extrapolación: la intensidad, la duración, la frecuencia y el número de semanas los ha fijado KYDON.",
 "qihveo": "Al menos 6 h de separación: 7 semanas con 58 jugadores de rugby aficionados; 24 h fueron aún mejores para la resistencia (Robineau 2016). En un metaanálisis, la fuerza antes de la resistencia en la misma sesión dio más fuerza dinámica de piernas y, por lo demás, ninguna diferencia (Eddens 2018). El número de semanas lo ha fijado KYDON.",
 "1p1p1q4": "El tope de RPE del plan prevalece sobre la pauta en % (fijado por KYDON)",
-"10pjz3g": "Comprobar la FC en los minutos 2–4; máx. 1–2×/semana (fijado por KYDON)"
+"10pjz3g": "Comprobar la FC en los minutos 2–4; máx. 1–2×/semana (fijado por KYDON)",
+"19vxkfk": "El modelo de bloques se describe en dos revisiones de su creador (Issurin 2010, 2016); eso no es un metaanálisis. Que cada bloque tenga exactamente un enfoque lo ha fijado KYDON.",
+"agvjoi": "Un enfoque por bloque (fijado por KYDON)",
+"18mjtrg": "En el estudio, 40 hombres moderadamente entrenados, en cuatro grupos, entrenaron tres veces por semana durante 8 semanas; 4 × 4 min al 90–95 % de la frecuencia cardíaca máxima aumentaron el VO2max más que la carrera suave (Helgerud 2007). KYDON planifica una o dos veces por semana. El estudio no comprobó si eso aporta lo mismo."
 }
