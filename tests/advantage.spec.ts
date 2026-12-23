@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { emptyData } from '../src/lib/store/schema'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { blockFonts, openDemo, openGuest } from './helpers'
+import { doddsMitStufe } from './referenceFixture'
 
 /**
  * Der unfaire Vorteil in der Oberfläche: Anforderungslücke, Wettkampf als
@@ -31,7 +32,7 @@ const result = (slug: string, day: string, score: number): StoredResult =>
   }) as StoredResult
 
 /** Ein eingerichteter Bestand mit vorgegebenen Messungen, direkt in den Speicher. */
-async function openSeeded(page: Page, results: StoredResult[], sport?: { disciplineId: string; level: 'competitive' }) {
+async function openSeeded(page: Page, results: StoredResult[], sport?: { disciplineId: string; level: 'competitive'; birthDate: string }) {
   await blockFonts(page)
   // Kein Fall spricht den echten Dienst an (siehe helpers.ts, offlineServer).
   await page.context().route('**/*.supabase.co/**', (route) => route.abort())
@@ -44,6 +45,7 @@ async function openSeeded(page: Page, results: StoredResult[], sport?: { discipl
   if (sport) {
     seeded.athletes[0].profile.disciplineId = sport.disciplineId
     seeded.athletes[0].profile.performanceLevel = sport.level
+    seeded.athletes[0].profile.birthDate = sport.birthDate
   }
   await page.evaluate(
     ({ store }) => {
@@ -66,6 +68,9 @@ async function openSeeded(page: Page, results: StoredResult[], sport?: { discipl
 }
 
 test.describe('Anforderungslücke und Wettkampf auf der Übersicht', () => {
+  // Der Service Worker lieferte das Paket ohne die im Test gesetzte Stufe (`doddsMitStufe`).
+  test.use({ serviceWorkers: 'block' })
+
   test('der Demobestand zeigt Anforderungslücke, Wettkampf und die Fläche zwischen den Tests', async ({ page }) => {
     await openDemo(page)
     await page.goto('/uebersicht', { waitUntil: 'domcontentloaded' })
@@ -88,13 +93,11 @@ test.describe('Anforderungslücke und Wettkampf auf der Übersicht', () => {
   })
 
   test('mit belegten Perzentilen steht die Rangfolge mit Hebel da', async ({ page }) => {
-    const lift = (slug: string, ratio: number): StoredResult => ({
-      ...result(slug, '2026-05-02', ratio * 80),
-      values: { weightKg: ratio * 80, reps: 1 },
-      metrics: { relative_strength_bw: ratio },
-      protocol: { version: '1.0', method: 'direct_1rm', tester: '', deviation: '', abortReason: '', invalidAttempts: [] },
-    })
-    await openSeeded(page, [lift('back_squat_1rm', 2.3), lift('bench_press_1rm', 1.6), lift('deadlift_1rm', 2.7)], { disciplineId: 'powerlifting', level: 'competitive' })
+    // Im Bestand trägt zurzeit keine Referenz eine Stufe; hier trägt sie die Griffkraft mit 15 Jahren.
+    const geprueft = await doddsMitStufe(page)
+    const griff = { ...result('grip_strength', '2026-05-02', 23), values: { gripKg: 23, posture: 1 }, metrics: { gripKg: 23 }, ageYears: 15 }
+    await openSeeded(page, [griff], { disciplineId: 'wrestling', level: 'competitive', birthDate: '2011-01-01' })
+    geprueft()
     await page.goto('/uebersicht', { waitUntil: 'domcontentloaded' })
     const lever = page.getByTestId('lever-panel')
     await expect(lever.getByText(/Hebel \d+/).first()).toBeVisible()

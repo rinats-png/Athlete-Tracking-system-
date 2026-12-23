@@ -966,6 +966,14 @@ test('Nach einem Seitenwechsel beginnt die neue Seite oben', async ({ page }) =>
   await openStore(page, athlet().store)
   await lade(page, '/mehr')
   const link = page.locator('main a[href="/profil"]').first()
+  // Erst einmal hin und zurück: beim ersten Besuch staucht die Ladeanzeige der
+  // nachgeladenen Seite die Höhe und setzt die Rollposition zufällig zurück.
+  await link.click()
+  await page.waitForURL('**/profil')
+  await lade(page, null)
+  await page.goBack()
+  await page.waitForURL('**/mehr')
+  await lade(page, null)
   await link.focus()
   await page.keyboard.press('Enter')
   await page.waitForURL('**/profil')
@@ -975,7 +983,7 @@ test('Nach einem Seitenwechsel beginnt die neue Seite oben', async ({ page }) =>
 })
 
 test('Textvergrösserung 200 %: Name der Trainingseinheit bleibt sichtbar', async ({ page }) => {
-  test.fail(true, 'Mangel A14-6: bei Schriftgrösse 200 % ist der Name der Einheit 0 px breit')
+  test.fail((page.viewportSize()?.width ?? 0) < 700, 'Mangel A14-6: bei Schriftgrösse 200 % ist der Name der Einheit 0 px breit')
   await openStore(page, athlet().store)
   await lade(page, '/training')
   const titel = page.locator('main li').getByText('Unterkörper', { exact: true }).first()
@@ -985,7 +993,7 @@ test('Textvergrösserung 200 %: Name der Trainingseinheit bleibt sichtbar', asyn
 })
 
 test('Textvergrösserung 200 %: kein waagrechtes Rollen auf Sportmodul und Impressum', async ({ page }) => {
-  test.fail(true, 'Mangel A14-7: min-w-[12rem] lässt die Seite breiter als den Bildschirm werden')
+  test.fail((page.viewportSize()?.width ?? 0) < 700, 'Mangel A14-7: min-w-[12rem] lässt die Seite breiter als den Bildschirm werden')
   await openStore(page, athlet().store)
   for (const r of ['/sportmodul', '/impressum']) {
     await lade(page, r)

@@ -2,6 +2,7 @@ import type { TestBlueprint, TestField } from './testCatalog'
 import { fatigueIndexPercent, hrDriftPercent, pacePer500m, pacePerKm, sjftIndex } from '@/lib/metrics'
 import { strikeTest } from './testProtocols'
 import { deriveRepsFatigue, deriveStrokeTimeTrial } from './testDeriveShared'
+import { variantField } from './testVariants'
 
 /**
  * Tests, die das Zielgruppendokument namentlich nennt.
@@ -189,10 +190,9 @@ export const DOCUMENT_COMBAT_TESTS: TestBlueprint[] = [
       const sets = [values.repsSet1, values.repsSet2, values.repsSet3, values.repsSet4].filter(
         (v): v is number => v != null && Number.isFinite(v),
       )
-      if (sets.length > 0) {
-        put('reps', sets.reduce((a, b) => a + b, 0))
-        put('fatigue_index_percent', fatigueIndexPercent(Math.max(...sets), Math.min(...sets)))
-      }
+      if (sets.length > 0) put('reps', sets.reduce((a, b) => a + b, 0))
+      // Erster gegen letzten Satz, wie Kurztext und Ermüdungsresistenz (`durability.ts`).
+      put('fatigue_index_percent', fatigueIndexPercent(values.repsSet1, values.repsSet4))
     },
     sortOrder: 606,
     name: { de: 'Ermüdungszirkel 4 × 30 s', en: 'Fatigue circuit 4 × 30 s' },
@@ -566,6 +566,7 @@ const strokeTimeTrial = (
     { key: 'durationSeconds', type: 'duration', unit: 's', required: true, min: 40, max: 300 },
     { key: 'strokeCount', type: 'integer', unit: 'Züge', required: false, min: 10, max: 200 },
     { key: 'poolLengthM', type: 'integer', unit: 'm', required: true, min: 20, max: 50 },
+    variantField('raceTime'),
     RPE,
   ],
   protocol: { mode: 'stopwatch', targetDistanceM: 100 },

@@ -1,9 +1,9 @@
-import { expect, test } from '@playwright/test'
-import { changeHealth, consentFor } from '../src/domain/health'
-import { deriveKey, newSalt, type HealthKeys } from '../src/lib/health/crypto'
-import type { StoredAthlete, StoredLabEntry } from '../src/lib/store/localStore'
+import { expect, test, type Browser, type Page } from '@playwright/test'
+import { changeHealth, consentFor, grantConsent } from '../src/domain/health'
+import { deriveKey, makeVerifier, newSalt, type HealthKeys } from '../src/lib/health/crypto'
+import type { StoredAthlete, StoredData, StoredLabEntry } from '../src/lib/store/localStore'
 import { AltGeraet, AUSGELIEFERT, vorhanden } from './altKern'
-import { USER } from './syncServer'
+import { TRAINER, USER, device, type Row } from './syncServer'
 import { Geraet, KernServer, person, storeOf } from './syncKern'
 import { aufServer, inhalt } from './zusageHilfen'
 
@@ -24,7 +24,7 @@ const PHRASE = 'K7M2-9XQR-ABCD-EFGH-JKMN-NPQR'
 const SALT = newSalt()
 let key: HealthKeys
 test.beforeAll(async () => { key = (await deriveKey(PHRASE, SALT))! })
-test.beforeEach(() => { test.setTimeout(170_000) })
+test.beforeEach(() => { test.setTimeout(100_000) })
 
 // --- Die alte App ---
 const altOk = async (g: AltGeraet) => expect(await g.sync(key)).toMatchObject({ ok: true, reason: null })
@@ -161,4 +161,104 @@ test('C5 alle Uhren richtig: ein drittes Gerät erfasst ohne Netz etwas, bevor d
   console.log(`C5 gefragt nach ${gefragt}; danach B ${labs(b)}, Server ${await aufServer(server, key, 'neu')}`)
   expect(labs(b)).toEqual(['bleibt', 'neu'])
   expect(gefragt).toEqual(['lab:weg'])
+})
+
+// --- A3 am Bildschirm: die Person wechselt, während die Frage offen ist ----------
+
+const altWithdraw = (g: AltGeraet, skew = 0) => g.change((h) => g.k.withdrawConsent(h, 'lab', now(skew)), now(skew))
+/** Das alte Gerät widerruft; sein Abgleich bekommt die Einwilligung vom anderen Gerät zurück und meldet den Widerruf nie. */
+async function widerrufenAlt(skew = 0) {
+  const server = new KernServer()
+  const a = await neu(server)
+  const keys = (await a.k.nebenwege.generateEnvelopeKeys())!
+  const request = server.request.bind(server)
+  server.request = (user, input, init) => (String(typeof input === 'string' ? input : input.url).includes('envelope_public_of') ? Promise.resolve(new Response(JSON.stringify(keys.publicKeyB64), { headers: { 'content-type': 'application/json' } })) : request(user, input, init))
+  change(a, (h) => grantConsent(h, 'lab', now()))
+  change(a, (h) => ({ ...h, labs: [lab('eins'), lab('zwei')] }))
+  await ok(a)
+  const alt = await AltGeraet.neu(server)
+  await altOk(alt)
+  expect(altLabs(alt)).toEqual(['eins', 'zwei'])
+  await pause()
+  altWithdraw(alt, skew)
+  await pause()
+  expect((await a.k.nebenwege.shareCategory('athlete-1', 'lab', health(a), TRAINER)).ok).toBe(true)
+  await ok(a)
+  await altOk(alt)
+  expect(altLabs(alt)).toEqual([])
+  expect(alt.k.hasConsent(alt.health, 'lab'), 'Ausgangslage: der Widerruf ist verloren').toBe(true)
+  expect(await aufServer(server, key, 'eins')).toBe(true)
+  return { server, a, alt }
+}
+
+test.describe('auf dem Bildschirm', () => {
+  test.skip(process.env.KYDON_NO_SERVER === '1', 'braucht den Bau')
+  async function geoeffnet(browser: Browser, server: KernServer, alt: AltGeraet, mehr: (s: StoredData) => void) {
+    const { store, extra } = alt.ablage
+    const s = store as StoredData
+    s.athletes[0].profile.birthDate = '1998-04-02'
+    s.athletes[0].profile.onboardingCompletedAt = '2026-12-01T08:00:00.000Z'
+    mehr(s)
+    const { page, context } = await device(browser, server, s, extra)
+    const account: Row = { id: USER, health_salt: SALT, health_verifier: await makeVerifier(key) }
+    await context.route(/\/rest\/v1\/accounts/, (route) => route.fulfill({ json: (route.request().headers().accept ?? '').includes('pgrst.object') ? account : [account] }))
+    await page.goto('/gesundheit', { waitUntil: 'domcontentloaded' })
+    await page.getByLabel('Phrase', { exact: true }).fill(PHRASE)
+    await page.getByRole('button', { name: 'Entsperren' }).click()
+    await sync(page)
+    return { page, context }
+  }
+  async function sync(page: Page) {
+    await page.getByRole('button', { name: 'Jetzt abgleichen' }).click()
+    await expect(page.getByTestId('health-key').getByRole('status')).toBeVisible({ timeout: 20_000 })
+  }
+
+  const mitBea = (s: StoredData) => {
+    const bea = person('bea', 'Bea')
+    bea.profile = { ...s.athletes[0].profile }
+    bea.health = changeHealth(grantConsent(bea.health, 'lab', now()), (h) => ({ ...h, labs: [lab('b1')] }), now())
+    s.role = 'coach'
+    s.athletes = [{ ...s.athletes[0], name: 'Ada' }, bea]
+  }
+  const stand = (page: Page) => page.evaluate(() => (JSON.parse(localStorage.getItem('kydon.data.v1')!) as StoredData).athletes.map((a) => [a.id, a.health.labs.map((l) => l.id)]))
+  const waehle = async (page: Page, name: string) => {
+    await page.locator('header button[aria-haspopup=listbox]').click()
+    await page.getByRole('option', { name: new RegExp(name) }).click()
+  }
+
+  test('C6 A3: im selben Fenster zu Bea gewechselt und zurück: bei Bea steht keine Frage, «Nein» trifft nur Ada', async ({ browser }) => {
+    const { server, alt } = await widerrufenAlt()
+    const { page } = await geoeffnet(browser, server, alt, mitBea)
+    const frage = page.getByTestId('consent-open-lab')
+    await expect(frage).toBeVisible()
+    await waehle(page, 'Bea')
+    await expect(page.locator('header button[aria-haspopup=listbox]')).toContainText('Bea')
+    await expect(frage).toHaveCount(0)
+    await waehle(page, 'Ada')
+    await frage.getByRole('button', { name: 'Nein, löschen' }).click()
+    await expect(frage).toHaveCount(0)
+    await sync(page)
+    await expect.poll(() => aufServer(server, key, 'eins'), { timeout: 20_000 }).toBe(false)
+    expect(await stand(page)).toEqual([['athlete-1', []], ['bea', ['b1']]])
+  })
+
+  test('C7 A3: ein zweites Fenster wechselt zu Bea, während im ersten die Frage zu Ada offen ist: «Nein» trifft nur Ada', async ({ browser }) => {
+    const { server, alt } = await widerrufenAlt()
+    const { page, context } = await geoeffnet(browser, server, alt, mitBea)
+    const frage = page.getByTestId('consent-open-lab')
+    await expect(frage).toBeVisible()
+    // Über das erste Fenster geöffnet: ein leeres neues brächte im Prüfstand den Ausgangsbestand mit.
+    const auf = context.waitForEvent('page')
+    await page.evaluate(() => { window.open('/verlauf') })
+    const zwei = await auf
+    await zwei.waitForLoadState('domcontentloaded')
+    await waehle(zwei, 'Bea')
+    await zwei.waitForTimeout(1_500)
+    await expect(page.locator('header button[aria-haspopup=listbox]')).toContainText('Ada')
+    await frage.getByRole('button', { name: 'Nein, löschen' }).click()
+    await expect(frage).toHaveCount(0)
+    await sync(page)
+    await expect.poll(() => aufServer(server, key, 'eins'), { timeout: 20_000 }).toBe(false)
+    expect(await stand(page)).toEqual([['athlete-1', []], ['bea', ['b1']]])
+  })
 })

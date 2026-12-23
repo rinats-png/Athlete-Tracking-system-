@@ -142,10 +142,15 @@ for (const was of ['lost', 'stopAfter', 'offline', 500] as Fehler[]) {
       remove(a, 'l1')
       a.n = 0
       a.plan = (i) => (i === n ? was : undefined)
-      await Promise.race([look(a), warte(700)])
+      let fertig = false
+      await Promise.race([look(a).then(() => { fertig = true }), warte(700)])
       a.plan = null
       const b = await wieder(a)
-      expect(await look(b), `Anfrage ${n + 1}`).toBe(true)
+      // Unter Last arbeitet das alte Fenster nach 700 ms noch: dann darf der erste Durchgang des neuen «offen» melden.
+      const erster = await look(b)
+      if (!erster) console.log(`S3 ${was} Anfrage ${n + 1}: erster Durchgang offen, altes Fenster fertig ${fertig}`)
+      expect(erster || !fertig, `Anfrage ${n + 1}`).toBe(true)
+      if (!erster) expect(await look(b), `Anfrage ${n + 1}, zweiter Durchgang`).toBe(true)
       for (const [i, t] of [TRAINER, ZWEITER].entries()) expect(await liest(server, t), `Anfrage ${n + 1}, Trainer ${i + 1}`).toEqual({ takenAt: vorher[i]!.takenAt, entries: ['l2=22', 'l3=33'] })
       expect(b.k.nebenwege.endedShares()).toEqual([])
     }

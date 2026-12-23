@@ -1,5 +1,7 @@
 # Fremdprüfung P0: Abgleich und Kontotrennung
 
+> **Nachgeprüft an `df2e758e` (Integration eingemischt):** Die vierzehn Funde bleiben behoben, die Gegenproben zu `fb314108` halten. Rot ist nur C2. Abschnitt ganz am Ende.
+>
 > **Zweite Runde, gemessen an `a2b83a05` und am Zweig `cloud/umbau-fassungswechsel` @ `aec35a4d`:** Alle offenen Funde an `cloud/p0-gesamt` sind in ihren Prüffällen behoben (B1, B2, B3, B7, B12, FP5, FP10, T1, T4, T8, W4, W8, N1, N10), am Zweig auch L1 und L2. Drei neue Funde: C2 (mittel), H2 (mittel, verschwindet mit dem Einmischen von P0) und H3 (leicht). Ein breiter Lauf auf `a2b83a05` fehlt. Weiter nicht abgenommen. Einzelheiten ganz am Ende.
 
 > **«Eingabe gehört ihrer Person», gemessen an `bea652ef`:** Z1, Z2, Z7, Z8, Z10 und Z13 sind in ihren Prüffällen behoben, damit die letzten beiden schweren Funde. Fünf neue Funde, keiner schwer: Die Suche nach verwaisten Einheiten beendet laufende (B1, B2, B12), dazu zwei leichte Fälle auf dem frischen Gerät (B3, B7). Offen sind 16, dazu L1 und L2 am Zweig für den Fassungswechsel. Weiter nicht abgenommen. Einzelheiten ganz am Ende.
@@ -646,3 +648,12 @@ Prüffälle: `tests/fremdpruefung-ueberholt.spec.ts`, je dreimal gleich. Sie lau
 - **H3, leicht:** Ist «Neu bei KYDON» offen, wenn das Fenster überholt wird, tut sein Knopf nichts mehr, und «Neu laden» liegt unerreichbar dahinter. Hinaus führt nur ein Tippen neben das Fenster. Die Rückfrage zum Abgleich im Profil benutzt dieselbe Bauart (gelesen, nicht gemessen). Vorschlag: Knöpfe in einem offenen `<dialog>` freigeben, die nur schliessen, oder solche Fenster beim Überholen schliessen.
 
 **Nicht geprüft:** Fenster ohne steuernden Worker im überholten Zustand, der volle Satz auf beiden Ständen, echter Server, Zeilenschutz, Migrationen, iPhone und Safari, installierte App.
+
+## Nachgeprüft an `df2e758e`
+
+Alle Dateien `tests/fremdpruefung-*` ausser `ueberholt` und den drei Bauten, dazu `sync-zuordnung` und `laufende-einheit`, je einmal: grün bis auf C2 und einmal S3.
+
+- **Behoben:** B1, B2, B3, B7, B12, N1, N10, FP5, FP10, T1, T4, T8, W4, W8. B13 (Konto noch ohne Person: der getippte Wert bleibt) ist ebenfalls grün.
+- **Einheit in mehreren Fenstern (`fb314108`, `tests/fremdpruefung-einmal.spec.ts`):** Drei Fenster, im ersten scheitert das Speichern (G1): ein anderes sichert, genau einmal. Zwei Einheiten kurz nacheinander (G2): jede genau einmal. Je viermal gemessen.
+- **A3 mit Personenwechsel (C6, C7), je dreimal grün:** Steht die Frage zu Ada offen und wechselt dieses oder ein zweites Fenster zu Bea, trifft «Nein» nur Ada. Wichtig für Prüffälle: Auf dem Server gelöscht wird erst mit dem nächsten Abgleich.
+- **S3 (offline) in `fremdpruefung-kuerzen` war einmal rot (Anfrage 14).** Der Prüffall öffnet das neue Fenster nach 700 ms, auch wenn das alte noch arbeitet. Er erlaubt dem neuen Fenster jetzt in genau diesem Fall einen zweiten Durchgang; verlangt wird weiter, dass danach beide Abschriften gekürzt sind. Danach 16-mal grün mit zusätzlicher Rechenlast. Dass dies die Ursache war, ist nicht bewiesen: Der rote Lauf liess sich nicht noch einmal erzeugen.

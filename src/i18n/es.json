@@ -205,7 +205,9 @@
     "equipmentNoneDoable": "Con este equipamiento no se puede medir nada de aquí. Un elemento más y el catálogo vuelve a llenarse.",
     "attachToOpen": "Contar para la sesión abierta «{{title}}». Sin marcar, el resultado queda como test suelto y la sesión sigue abierta.",
     "phaseSet": "Serie {{n}} de {{of}}",
-    "phaseRest": "Descanso"
+    "phaseRest": "Descanso",
+    "splitTime": "Tramo cronometrado según los parciales: {{time}} s",
+    "splitHint": "Introduce el tiempo del tramo cronometrado o los dos parciales de un sprint de 40 m."
   },
   "history": {
     "title": "Historial",
@@ -403,10 +405,32 @@
     "punchType": "Tipo de golpe",
     "bodySide": "Lado del cuerpo",
     "pullGrip": "Agarre",
+    "raceTime": "Tipo de tiempo",
+    "brakeLoad": "Carga de freno",
+    "stopRule": "Regla de parada",
+    "pushUpForm": "Forma de la flexión",
+    "workoutLoad": "Carga del workout",
+    "liftEvent": "Dónde se levantó",
+    "liftGear": "Equipamiento",
+    "dopingTested": "Control antidopaje",
+    "broncoForm": "Ejecución",
+    "rugbyPosition": "Posición (rugby union)",
+    "lineRule": "Giro en la línea",
+    "rowForm": "Ejecución",
+    "pressExercise": "Ejercicio de empuje",
+    "carryForm": "Carga y recorrido",
+    "jumpForm": "Cálculo del resultado",
+    "fvForm": "Procedimiento",
+    "lactateForm": "Escalones y umbral",
+    "dragFactor": "Drag factor (indicado en el aparato)",
+    "split20S": "Tiempo a los 20 m",
+    "split40S": "Tiempo a los 40 m",
+    "flyingRunUp": "Carrera previa",
     "turnLeftS": "Tiempo, giro sobre la pierna izquierda",
     "turnRightS": "Tiempo, giro sobre la pierna derecha"
   },
   "metrics": {
+    "reps": "Repeticiones",
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Fuerza relativa",
@@ -428,6 +452,7 @@
     "totalThrows": "Proyecciones totales",
     "grip_relative": "Prensión por peso corporal",
     "grip_asymmetry_percent": "Asimetría de prensión",
+    "grip_mean_kg": "Fuerza de prensión, media de ambas manos",
     "load_relative": "Carga por peso corporal",
     "ftp_watt": "FTP",
     "ftp_watt_per_kg": "FTP por kg",
@@ -495,6 +520,9 @@
     "lactate_threshold_4mmol": "Umbral de lactato 4 mmol/l",
     "readiness_band": "Disposición frente a tu propio rango",
     "e1rm_block_compare": "Comparación de bloques e1RM",
+    "race_station_change": "Cambio mínimo por estación",
+    "press10RmKg": "Press 10RM",
+    "rsi": "Índice de fuerza reactiva (RSI)",
     "reps": "Repeticiones",
     "durationSeconds": "Tiempo",
     "peakForceN": "Fuerza máxima",
@@ -530,6 +558,12 @@
     "notANumber": "Número no válido o ambiguo – p. ej. {{example}}",
     "date": "Introduce una fecha válida",
     "choice": "Elige una de las opciones",
+    "splitBoth": "Introduce los dos tiempos parciales",
+    "splitOrder": "El tiempo a los 40 m debe ser mayor que el tiempo a los 20 m",
+    "splitConflict": "El tiempo no coincide con los parciales. Introduce solo una de las dos cosas",
+    "splitRunUp": "Con tiempos parciales la carrera previa es de 20 m desde parado. Ajusta ese dato",
+    "carryMismatch": "La carga o la distancia no coincide con 2 × 18 kg y 4 × 22,86 m (91 m). Así no hay comparación.",
+    "rsiMismatch": "El índice no coincide con la altura del salto y el tiempo de contacto. Es la altura en metros dividida por el tiempo de contacto en segundos. Así no hay comparación.",
     "flightPerJump": "No es posible más de 1 s de vuelo por salto. Revisa el número de saltos y el tiempo de vuelo."
   },
   "attempts": {
@@ -559,6 +593,7 @@
     "hintSides": "Cada fila es un intento por lado (intento 1, 2, 3). Cuenta el mejor o la media de cada lado y se conservan todos los intentos. Si solo un lado no es válido, deja su campo vacío."
   },
   "quality": {
+    "csImplausible": "Estas carreras no dan un valor plausible: probablemente al menos una no fue máxima (Regla de KYDON, sin revisión científica).",
     "status": {
       "valid": "Fiable",
       "questionable": "Con reservas",
@@ -570,7 +605,8 @@
     "noBodyWeight": "Sin peso corporal registrado — la fuerza relativa no se puede calcular",
     "noBenchmarkContext": "Falta sexo o edad — no es posible la comparación por percentil",
     "submaximal": "RPE inferior a 8: no llevado al máximo",
-    "estimatedFromManyReps": "1RM estimado a partir de muchas repeticiones — mayor dispersión"
+    "estimatedFromManyReps": "1RM estimado a partir de muchas repeticiones — mayor dispersión",
+    "runOutside": "Una carrera de menos de 2 o más de 15 minutos no cuenta; sin tres carreras válidas no hay error de estimación."
   },
   "charts": {
     "unavailable": "El gráfico no pudo cargarse. Los valores están completos en la vista de tabla.",
@@ -709,9 +745,13 @@
       "anchor_only": "La fuente indica solo un ancla, sin distribución — eso muestra una distancia, no un nivel.",
       "median_only": "La fuente indica solo la mediana del grupo, sin dispersión — eso muestra una distancia, no un nivel.",
       "orientation_only": "El protocolo o el grupo de la fuente no coincide exactamente con tu medición. Por eso la comparación se muestra solo como orientación, con una nota sobre la diferencia — no da lugar a un nivel.",
+      "small_sample": "El grupo de comparación tiene solo entre 30 y 49 personas. Por eso se muestra únicamente su valor central como orientación aproximada; un nivel o un rango no serían fiables con tan pocas personas.",
+      "field_only": "La comparación es solo con personas que han participado en competiciones, no con todas las que entrenan. Por eso aparece la comparación con el campo de competición, pero ningún nivel.",
+      "sample_unproven": "Hay valores de comparación para esta medición, pero el grupo es demasiado pequeño o la fuente no acredita cuántas personas distintas incluye. Por eso KYDON compara aquí solo con tus propios valores.",
       "comparison_locked": "Existe una norma publicada para este test, pero su protocolo difiere del de la app — una comparación no sería válida. El valor sigue siendo comparable contigo mismo.",
       "license_pending": "Existe una norma publicada para este grupo, pero su uso no está aclarado — no se muestra. El valor sigue siendo comparable contigo mismo.",
       "reference_withdrawn": "El valor de comparación anterior de este test se ha retirado: la revisión de la fuente no lo confirmó para este grupo. El valor sigue siendo comparable contigo mismo.",
+      "data_doubt": "Existen valores de comparación para este test, pero hay dudas sobre los datos originales de la fuente que no se han podido aclarar. Por eso KYDON compara aquí solo con tus propios valores.",
       "old_protocol": "Medido con unas instrucciones anteriores: sin valoración frente a valores de referencia.",
       "no_level": "Los valores de comparación valen para un nivel de rendimiento concreto. Tu perfil no indica ninguno para este deporte.",
       "no_position": "Los valores de comparación valen para una posición o prueba concreta. Tu perfil no indica ninguna para este deporte.",
@@ -1229,7 +1269,7 @@
       "trendMeta": "media de 7 días frente a los 7 anteriores",
       "trendNeeds": "necesita 3 pesajes en cada una de dos semanas",
       "ratio": "Relación de carga {{ratio}} (7 frente a 28 días)",
-      "ratioNeeds": "relación a partir de 14 días registrados de 28",
+      "ratioNeeds": "relación tras cuatro semanas registradas por completo; un día de descanso es un registro sin sesión",
       "completeness": "{{pct}} % de los últimos 14 días registrados",
       "noJudgement": "Nada de esto es una recomendación."
     },
@@ -1547,15 +1587,17 @@
     "noCategory": "Sin deporte en el perfil",
     "noCategoryBody": "Un módulo de deporte necesita un deporte. Anótalo en el perfil y aquí aparecerán tus cifras.",
     "criticalSpeed": "Velocidad crítica",
-    "criticalSpeedSub": "A partir de dos carreras máximas de distinta duración.",
+    "criticalSpeedSub": "A partir de carreras máximas de distinta duración (2 a 15 minutos).",
     "criticalSpeedPace": "{{pace}} por km",
     "reserve": "Reserva de distancia {{meters}} m",
-    "fromTwoRuns": "A partir de {{first}} y {{second}}.",
+    "fromTwoRuns": "A partir de {{first}} y {{second}}. Aproximación: dos carreras no muestran cuánto se ajusta la recta.",
+    "fromRuns": "A partir de {{n}} carreras.",
+    "runsOutside": "No se cuentan por durar menos de 2 o más de 15 minutos: {{n}}.",
     "toHistory": "Si un cambio supera el error de medición se ve en el historial de cada test.",
     "domains": "Moderado hasta {{moderate}} por km, intenso hasta {{heavy}} por km, más rápido es severo.",
     "combined": "A partir de dos tests",
     "combinedSub": "Indicadores que combinan dos mediciones.",
-    "speedReserve": "Sprint {{mss}} km/h (20 m lanzados), aeróbica {{mas}} km/h (carrera de 5 minutos).",
+    "speedReserve": "Sprint Ø {{mss}} km/h (20 m lanzados), aeróbica {{mas}} km/h (carrera de 5 minutos).",
     "eur": "CMJ/SJ",
     "eurFrom": "CMJ {{cmj}} cm, squat jump {{sj}} cm, el {{date}}.",
     "combinedNote": "Solo los números y su fórmula. Los umbrales publicados solo existen para grupos concretos — por eso la app no clasifica nada aquí."
@@ -1852,11 +1894,13 @@
     "suggestion": "Sugerencia: {{variant}}. Para ello hay valores de referencia documentados.",
     "posture": {
       "1": "Sentado",
-      "2": "De pie"
+      "2": "De pie",
+      "3": "De pie, brazo estirado"
     },
     "holdSeconds": {
       "2": "2 s",
-      "3": "3 s"
+      "3": "3 s",
+      "4": "4 s"
     },
     "takeOff": {
       "1": "Desde parado",
@@ -1876,6 +1920,289 @@
       "1": "Agarre prono",
       "2": "Agarre neutro",
       "3": "Agarre supino"
+    },
+    "poolLengthM": {
+      "25": "25 m",
+      "50": "50 m"
+    },
+    "raceTime": {
+      "1": "Competición oficial",
+      "2": "Test o entrenamiento"
+    },
+    "brakeLoad": {
+      "75": "7,5 % del peso corporal",
+      "90": "9 % del peso corporal",
+      "100": "10 % del peso corporal"
+    },
+    "stopRule": {
+      "1": "Primera caída de la cadera",
+      "2": "Una corrección permitida"
+    },
+    "workoutLoad": {
+      "1": "Según lo prescrito",
+      "2": "Adaptada"
+    },
+    "liftEvent": {
+      "1": "Competición, tres levantamientos",
+      "2": "Competición, solo este levantamiento",
+      "3": "Test o entrenamiento"
+    },
+    "liftGear": {
+      "1": "Raw (rodilleras permitidas)",
+      "2": "Con vendas de rodilla o traje de soporte"
+    },
+    "dopingTested": {
+      "1": "Categoría con control",
+      "2": "No consta como controlada"
+    },
+    "pushUpForm": {
+      "1": "40 s, cuerpo recto",
+      "2": "40 s, sobre las rodillas",
+      "3": "Sin límite de tiempo, cuerpo recto",
+      "4": "Sin límite de tiempo, sobre las rodillas"
+    },
+    "broncoForm": {
+      "1": "Césped, botas con tacos, pie en la línea en cada giro",
+      "2": "Otra"
+    },
+    "rugbyPosition": {
+      "1": "Primera línea",
+      "2": "Segunda línea",
+      "3": "Tercera línea",
+      "4": "Medios",
+      "5": "Centros",
+      "6": "Alas y zaguero"
+    },
+    "lineRule": {
+      "1": "Los dos pies más allá de la línea",
+      "2": "Solo tocar la línea"
+    },
+    "rowForm": {
+      "1": "Barra a la altura de la cadera, talones en el suelo",
+      "2": "Dominada modificada: pecho hasta una banda 20 cm bajo la barra"
+    },
+    "pressExercise": {
+      "1": "Press de banca con barra",
+      "2": "Otro ejercicio de empuje"
+    },
+    "carryForm": {
+      "1": "2 × 18 kg, 4 × 22,86 m, se permite apoyar",
+      "2": "Otra carga o recorrido"
+    },
+    "jumpForm": {
+      "1": "Media de los 10 saltos",
+      "2": "Media de los 5 mejores de 10 saltos"
+    },
+    "fvForm": {
+      "1": "Ergómetro de fricción, 4 × 7 s contra 2, 3, 4 y 5 kg",
+      "2": "Otro"
+    },
+    "lactateForm": {
+      "1": "Cinta 0 %, desde 7,2 km/h, +1,8 km/h cada 3 min, umbral 4 mmol/l",
+      "2": "Cinta 1 %, desde 8,6 km/h, +1,4 km/h cada 5 min, umbral por Dmax modificado",
+      "3": "Otro"
+    },
+    "flyingRunUp": {
+      "1": "20 m desde parado",
+      "2": "30 m desde parado",
+      "3": "Otra carrera previa"
     }
+  },
+  "assessments": {
+    "all": "Todas las sesiones"
+  },
+  "block": {
+    "report": {
+      "better": "Mejora del {{change}}, por encima del error de medición (demostrada a partir del {{limit}}).",
+      "missing": "No se registró ninguna medición al final del bloque.",
+      "noise": "Cambio del {{change}}, dentro del error de medición (demostrado a partir del {{limit}}). Un cambio no está demostrado.",
+      "open": "La medición del final del bloque está pendiente.",
+      "unknown": "El error de medición aún no se conoce, el cambio no se puede interpretar.",
+      "worse": "Empeoramiento del {{change}}, por encima del error de medición (demostrado a partir del {{limit}})."
+    }
+  },
+  "cal": {
+    "remind": {
+      "notifyBody": "Hoy tienes una sesión de entrenamiento.",
+      "notifyBodyAt": "Entrenamiento a las {{time}}.",
+      "notifyTitle": "Entrenamiento hoy"
+    },
+    "time": {
+      "at": "{{time}}"
+    }
+  },
+  "coach": {
+    "addAthlete": "Añadir atleta",
+    "athletes": "Atletas",
+    "filter": {
+      "allSports": "Todos los deportes",
+      "more": "Mostrar {{count}} más",
+      "noSport": "Sin deporte",
+      "none": "Nadie coincide con la búsqueda.",
+      "search": "Buscar atletas",
+      "shown": "{{shown}} de {{total}} visibles",
+      "sport": "Deporte"
+    },
+    "unnamed": "Sin nombre"
+  },
+  "coachDash": {
+    "title": "Área de entrenador"
+  },
+  "lib": {
+    "minutes": "{{n}} min",
+    "restS": "Descanso {{s}} s",
+    "sessionTag": "Plan de la biblioteca",
+    "unreviewed": "Sin revisión experta – fase de prueba. Las dosis proceden de reglas que aún no ha aprobado ninguna revisión. En caso de duda, consúltalo con un entrenador."
+  },
+  "look": {
+    "info": "Más información",
+    "today": {
+      "missed": "perdida · ¿recuperarla?",
+      "percentile": "Percentil {{score}}"
+    }
+  },
+  "own": {
+    "tag": "Sesión propia"
+  },
+  "plan": {
+    "block": {
+      "interval": "{{reps}} × {{work}} min de trabajo, {{rec}} min de pausa activa, {{min}}–{{max}} % de la frecuencia cardíaca máxima",
+      "jumps": "El entrenador elige las formas de salto y el volumen.",
+      "sprint": "{{sets}} series × {{reps}} × {{dist}} m, máximo, pausa de {{rec}} s como mucho",
+      "strength": "{{sets}} series al {{min}}–{{max}} % 1RM. El entrenador elige el ejercicio.",
+      "strengthOpen": "{{min}}–{{max}} % 1RM, intención de movimiento máxima. El entrenador elige el ejercicio, las series y las repeticiones."
+    },
+    "intent": {
+      "ACCELERATION": "Aceleración",
+      "AEROBIC_BASE": "Resistencia de base",
+      "AGILITY_COD": "Agilidad y cambios de dirección",
+      "COMBAT_ROUNDS": "Asaltos de combate",
+      "COMPROMISED_RUNNING": "Correr con fatiga",
+      "FIGHT_SIMULATION": "Simulación de combate",
+      "GPP": "Preparación general",
+      "GRIP_ENDURANCE": "Resistencia de agarre",
+      "HYPERTROPHY_SUPPORT": "Apoyo a la hipertrofia",
+      "HYROX_STATIONS": "Estaciones Hyrox",
+      "ISOMETRIC_STRENGTH": "Fuerza isométrica",
+      "LONG_ENDURANCE": "Resistencia larga",
+      "MAX_SPEED": "Velocidad máxima",
+      "MAX_STRENGTH": "Fuerza máxima",
+      "METCON": "Metcon",
+      "MOBILITY": "Movilidad",
+      "PLYOMETRIC": "Pliometría",
+      "POWER": "Potencia",
+      "PRIMING": "Priming",
+      "RACE_REHEARSAL": "Ensayo de competición",
+      "RECOVERY_AEROBIC": "Recuperación activa",
+      "RELATIVE_STRENGTH": "Fuerza relativa",
+      "REPEATED_HIGH_INTENSITY": "Alta intensidad repetida",
+      "REPEATED_SPRINT": "Sprints repetidos",
+      "STRENGTH_ENDURANCE": "Resistencia de fuerza",
+      "STRENGTH_VOLUME": "Volumen de fuerza",
+      "TAPER_MAINTENANCE": "Tapering y mantenimiento",
+      "THRESHOLD": "Umbral",
+      "VO2MAX": "VO₂max"
+    },
+    "openSession": "Sesión abierta: intención sin dosis documentada",
+    "rules": {
+      "max_strength_80": {
+        "limit0": "En general la evidencia es alta, en deportes de combate moderada (mujeres infrarrepresentadas). Aquí se aplica el nivel más prudente.",
+        "limit1": "La fuente no fija repeticiones, ejercicio ni orden: la elección del ejercicio queda en manos del entrenador.",
+        "limit2": "La periodización en sí no está demostrada para el efecto sobre la fuerza.",
+        "limit3": "En deportistas de resistencia (ciclismo, evidencia baja), el entrenamiento de fuerza pesado mejoró la eficiencia y el rendimiento sin cambiar el VO₂max; por eso la fuerza se mantiene en los planes híbridos.",
+        "title": "Fuerza máxima desde el 80 % 1RM"
+      },
+      "plyo_combat": {
+        "limit0": "Las muestras eran sobre todo masculinas y mayoritariamente menores de 18 años; sin traslado automático a mujeres, másters o élite.",
+        "limit1": "Sin efecto sobre la masa corporal, grasa o muscular.",
+        "limit2": "La fuente no fija formas de salto, contactos ni progresión: los elige el entrenador.",
+        "title": "Pliometría en deportes de combate"
+      },
+      "power_30_70": {
+        "limit0": "Intención de movimiento concéntrica máxima. KYDON no fija series ni repeticiones; la fuente no indica frecuencia.",
+        "limit1": "En deportes de combate, el entrenamiento de fuerza también mejoró acciones específicas; mujeres infrarrepresentadas.",
+        "title": "Potencia al 30 al 70 % 1RM"
+      },
+      "rst_30m": {
+        "limit0": "Carreras de hasta 10 segundos, pausa de hasta 60 segundos; edad de 14 a 35 años, 2 a 12 semanas.",
+        "limit1": "Más frecuencia, duración, volumen o distancia no aportó un beneficio adicional demostrado.",
+        "limit2": "Solo extrapolado para híbrido; afín para grappling (deportes de equipo y de combate), no estudiado directamente.",
+        "title": "Sprints repetidos, 3 series × 6 × 30 m"
+      },
+      "vo2_4x4": {
+        "limit0": "La solidez se refiere al desarrollo del VO₂max, no al rendimiento en el deporte.",
+        "limit1": "La evidencia directa para híbrido y deportes de combate en esta forma exacta es baja.",
+        "limit2": "Otras formas de intervalos pueden ser equivalentes; 4 × 4 no es superior en general.",
+        "title": "Intervalos 4 × 4 minutos"
+      }
+    },
+    "review": {
+      "unreviewed": "Aún sin revisión experta"
+    }
+  },
+  "pricing": {
+    "feature": {
+      "card": "Tarjeta de rendimiento para compartir",
+      "coachProof": "Prueba de eficacia: demuestra que tu seguimiento funciona",
+      "cockpit": "Cockpit con señales y umbrales ajustables",
+      "csvImport": "Importar tablas existentes",
+      "decisionLog": "Registro de decisiones con comprobación del efecto",
+      "diaryFull": "Diario completo: calidad del sueño, estrés, agujetas, pasos, adherencia, nota",
+      "diaryLight": "Diario ligero: peso, sueño, energía, sesiones",
+      "durability": "Resistencia a la fatiga: fresco frente a fatigado, a partir de tus tests, en el historial",
+      "errorBand": "Error de medición y el veredicto sobre si un cambio es real",
+      "export": "Exportación completa, en cualquier momento y gratuita",
+      "forecast": "Proyección de forma a una fecha, con banda de incertidumbre",
+      "groupTest": "Modo de prueba en grupo para una jornada entera",
+      "health": "Capa de salud: historial de laboratorio, síntomas, ciclo, medicación (art. 9)",
+      "heatmap": "Mapa de calor del grupo",
+      "history": "Tu propio historial, mediciones ilimitadas",
+      "loadMonitoring": "Carga: carga semanal, ratio 7:28, comparación de bloques",
+      "measure": "Todas las pruebas con protocolo y condiciones",
+      "multiAthlete": "Hasta tres atletas en una cuenta",
+      "multiCoach": "Más entrenadores en el equipo: misma plantilla, un solo recuento",
+      "nutrition": "Nutrición: comidas, macros, gasto de referencia, Open Food Facts",
+      "ownProfile": "Seis ejes frente a tu propia mejor marca",
+      "peakWeek": "Peak Week como registro",
+      "percentile": "Percentil allí donde existe una referencia documentada",
+      "plusForAthletes": "Tus atletas obtienen Plus sin pagar ellos",
+      "reminders": "Fechas de repetición y archivo de calendario",
+      "reportPdf": "Informe listo para imprimir",
+      "requirementGap": "Qué eje aporta más a tu disciplina",
+      "runAnalysis": "Carreras: importación de Strava o Garmin, forma, previsiones",
+      "seasonPlan": "Puntos de control hasta la competición",
+      "sportAnalysis": "Análisis de HYROX y deportes de combate: caída en carrera, estaciones, asaltos",
+      "sportModule": "Las cifras de tu deporte en un solo sitio",
+      "sync": "Sincronización automática: copia de seguridad y todos tus dispositivos",
+      "targetStandards": "Valores objetivo de la prueba de acceso concreta",
+      "trainingLog": "Registro de entrenamiento con series, e1RM y volumen muscular",
+      "unlimitedReports": "Informes sin límite",
+      "whiteLabel": "Tu propio logotipo en el informe",
+      "yearReview": "Resumen del año"
+    }
+  },
+  "reminders": {
+    "notifyBody_one": "{{test}} está pendiente de retest.",
+    "notifyBody_other": "{{count}} tests están pendientes de retest.",
+    "notifyTitle": "Retest pendiente"
+  },
+  "whatsNew": {
+    "close": "Entendido",
+    "eyebrow": "Novedades",
+    "items": {
+      "account": "Cuenta y sincronización: KYDON ahora se sincroniza solo con tu cuenta. Tus datos están guardados en servidores de la UE y al día en todos tus dispositivos. Puedes desactivarlo en el perfil; antes verás lo que deja de funcionar.",
+      "design": "Nuevo diseño: tarjetas de cristal esmerilado con niveles, cifras mono para los valores medidos y transiciones más calmadas — claro y oscuro.",
+      "energy": "Diario: nuevo campo «Energía durante la sesión» (1–5) junto a la alimentación y las molestias digestivas.",
+      "fuel": "Nueva área Fuel en la barra inferior: la regla de tu disciplina (resistencia, deportes de combate, deportes de equipo) con fuentes e insignias de evidencia, un plan para una sesión y para la competición, tu tasa de sudoración y tu límite digestivo.",
+      "images": "Fotos de los montajes de las pruebas en las descripciones en lugar de bocetos.",
+      "pro": "La alimentación y Fuel forman parte de Pro.",
+      "protein": "Rango de proteína ahora 1,6–2,2 g/kg al día (antes 1,2–2,0).",
+      "search": "Búsqueda: la lupa de arriba encuentra deportes, tests, sesiones, planes y ejercicios, por ejemplo «Norwegian 4×4», «Cooper» o «Judo». O elige qué quieres entrenar: resistencia, VO2max, fuerza, resistencia a la fuerza, fuerza de agarre y más. Una sesión encontrada se inicia directamente.",
+      "sensitive": "Los datos relacionados con la salud (sueño, estrés, pulso, grasa corporal, molestias) ahora solo se sincronizan con tu consentimiento explícito. Sin él se quedan en el dispositivo. Puedes decidirlo en el perfil, en «Datos».",
+      "supplements": "Página informativa sobre suplementos con evidencia, enlaces a las fuentes y aviso antidopaje — sin dosis ni marcas.",
+      "tests": "Biblioteca de pruebas según el protocolo 1.0: 126 pruebas en 29 áreas, cada una con objetivo, montaje, pasos y valoración.",
+      "tournament": "Planificador de jornada de torneo para deportes de combate: comida y líquido entre combates."
+    },
+    "title": "Novedades en KYDON:"
   }
 }

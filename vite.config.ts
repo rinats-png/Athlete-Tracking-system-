@@ -5,6 +5,8 @@ import { VitePWA } from 'vite-plugin-pwa'
 import path from 'node:path'
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { reuseGlIds } from './scripts/mediapipeGl'
+import { referenzpaket } from './scripts/referenzpaket'
+import { vorab } from './scripts/vorab'
 
 /**
  * Die Laufzeit der Kameraerkennung (MediaPipe, WebAssembly) liegt im Paket
@@ -52,8 +54,10 @@ export default defineConfig({
   },
   plugins: [
     copyMediapipe(),
+    referenzpaket(),
     react(),
     tailwindcss(),
+    vorab(),
     VitePWA({
       // `prompt`: die neue Fassung wartet und wird beim nächsten
       // Bildschirmwechsel übernommen, nie mitten in einer Eingabe
