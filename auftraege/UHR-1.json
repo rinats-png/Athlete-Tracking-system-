@@ -1,0 +1,14 @@
+{
+ "art": "bau",
+ "prio": 2,
+ "schreibt": [],
+ "haengtAb": [],
+ "status": "in Arbeit",
+ "id": "UHR-1",
+ "titel": "Trainingsuhr erscheint nach Neuladen nicht: unter Last in Schleife nachstellen (Konsole, Netz, Fassungswechsel)",
+ "wer": "Methoden 2",
+ "abnahme": "Ursache oder belegt nicht reproduzierbar",
+ "angelegt": "2026-12-23T17:58Z",
+ "seit": "2026-12-23T17:58Z",
+ "aktiv": "2026-12-23T17:58Z"
+}
