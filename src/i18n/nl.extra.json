@@ -2050,6 +2050,7 @@
       "noWeight": "Zonder lichaamsmassa geen bereik — voer je gewicht in het dagboek in.",
       "noDiary": "Zonder dagboekinvoer in de laatste zeven dagen is de belasting onbekend.",
       "eaten": "Vandaag gegeten: {{value}} g",
+      "adults": "De eiwitband geldt voor volwassenen.",
       "source": "Bereiken per kg lichaamsmassa volgens Thomas, Erdman & Burke (2016, ACSM-standpunt) en Burke et al. (2011); eiwit: Morton et al. (2018): koolhydraten 3–5 / 5–7 / 6–10 / 8–12 g/kg per niveau, eiwit 1,6–2,2 g/kg. Het niveau uit de trainingsminuten is een keuze van KYDON. Een maatstaf, geen doel — wat je eet, bepaal je zelf."
     },
     "band": {
@@ -7259,7 +7260,7 @@
     },
     "swft_index": {
       "formula": "(hartslag direct na de belasting + hartslag na 1 min rust) / totaal aantal worpen (worstelen)",
-      "note": "Lager is beter. Eigen referentiewaarden, niet uitwisselbaar met de SJFT.",
+      "note": "Lager is beter. De bron (Marković et al. 2022) werpt een pop (22, 27 of 32 kg naar lichaamsgewicht), KYDON vraagt een partner; de waarden van de bron zijn daarom niet vergelijkbaar.",
       "reference": "Zelfde opbouw als de SJFT; protocol: Marković et al. (2022), PMC9465761"
     },
     "ftp_watt": {
@@ -7285,7 +7286,7 @@
     },
     "fuel_carbs_g_per_kg": {
       "formula": "Koolhydraten per dag naar belastingniveau: 3–5 / 5–7 / 6–10 / 8–12 g per kg; eiwit 1,6–2,2 g per kg",
-      "note": "Bandbreedtes, geen doelen. Hoe het niveau uit de trainingsminuten ontstaat, staat als voorlopig vermeld onder fuel_load_level. De eiwitband komt uit gegevens over krachttraining (Morton); 2,2 is de bovengrens van het betrouwbaarheidsinterval, geen aanbeveling van de auteurs. Thomas noemt 1,2–2,0 g per kg.",
+      "note": "Bandbreedtes, geen doelen. Hoe het niveau uit de trainingsminuten ontstaat, staat als voorlopig vermeld onder fuel_load_level. De eiwitband komt uit gegevens over krachttraining (Morton); 2,2 is de bovengrens van het betrouwbaarheidsinterval; Morton et al. noemen ongeveer 2,2 g per kg als voorzichtige aanbeveling voor maximale toename van vetvrije massa door krachttraining. Thomas noemt 1,2–2,0 g per kg.",
       "reference": "Thomas, Erdman & Burke (2016), ACSM/AND/DC Joint Position Statement; Burke et al. (2011); Morton et al. (2018) voor eiwit"
     },
     "run_vdot": {

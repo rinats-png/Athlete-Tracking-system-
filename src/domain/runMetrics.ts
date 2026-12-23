@@ -1,3 +1,4 @@
+import { isImplausible } from '@/domain/activityImport'
 import { monotonyFrom } from '@/domain/monotony'
 import { RIEGEL_EXPONENTS } from '@/data/paceRules'
 import type { StoredActivity } from '@/lib/store/localStore'
@@ -95,7 +96,8 @@ export type RaceKey = keyof typeof RACE_DISTANCES
 
 const activityVdot = (a: StoredActivity): number | null => {
   const s = seconds(a)
-  return isRun(a) && a.distanceM != null && a.distanceM >= 3000 && s ? vdotOf(a.distanceM, s / 60) : null
+  // Unmögliche Läufe (Messfehler) wie beim Import aussortieren.
+  return isRun(a) && !isImplausible(a) && a.distanceM != null && a.distanceM >= 3000 && s ? vdotOf(a.distanceM, s / 60) : null
 }
 
 export interface VdotEvidence {

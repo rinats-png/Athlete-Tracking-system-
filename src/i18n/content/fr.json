@@ -93,7 +93,7 @@
   "Bike threshold": "Seuil vélo",
   "Sustainable power per body weight.": "Puissance tenable par poids de corps.",
   "Swim technique": "Technique de nage",
-  "Stroke length relative to speed. Separates two swimmers with equal endurance.": "Amplitude de nage rapportée à la vitesse. Sépare deux nageurs d'endurance égale.",
+  "Stroke length times speed (stroke index). Separates two swimmers with equal endurance.": "Amplitude multipliée par la vitesse (stroke index). Sépare deux nageurs d'endurance égale.",
   "Load carriage": "Port de charge",
   "Additional load per body weight.": "Charge additionnelle par poids de corps.",
   "Climbing": "Montée",

@@ -2050,6 +2050,7 @@
       "noWeight": "Sin masa corporal no hay rango — el peso se registra en el diario.",
       "noDiary": "Sin entradas en el diario en los últimos siete días, la carga es desconocida.",
       "eaten": "Comido hoy: {{value}} g",
+      "adults": "El margen de proteína vale para adultos.",
       "source": "Rangos por kg de masa corporal según Thomas, Erdman & Burke (2016, documento de posición del ACSM) y Burke et al. (2011); proteína: Morton et al. (2018): hidratos de carbono 3–5 / 5–7 / 6–10 / 8–12 g/kg según el nivel, proteína 1,6–2,2 g/kg. El nivel a partir de los minutos de entrenamiento es una convención de KYDON. Una referencia, no un objetivo — lo que comes lo decides tú."
     },
     "band": {
@@ -7259,7 +7260,7 @@
     },
     "swft_index": {
       "formula": "(frecuencia cardiaca justo tras el esfuerzo + tras 1 min de descanso) / número total de proyecciones (lucha)",
-      "note": "Cuanto menor, mejor. Tiene sus propios valores de referencia y no es intercambiable con el SJFT.",
+      "note": "Cuanto menor, mejor. La fuente (Marković et al. 2022) proyecta un muñeco (22, 27 o 32 kg según el peso), KYDON pide un compañero; por eso los valores de la fuente no son comparables.",
       "reference": "Misma estructura que el SJFT; protocolo: Marković et al. (2022), PMC9465761"
     },
     "ftp_watt": {
@@ -7285,7 +7286,7 @@
     },
     "fuel_carbs_g_per_kg": {
       "formula": "Hidratos de carbono al día según el nivel de carga: 3–5 / 5–7 / 6–10 / 8–12 g por kg; proteína 1,6–2,2 g por kg",
-      "note": "Márgenes, no objetivos. Cómo se obtiene el nivel a partir de los minutos de entrenamiento figura como provisional en fuel_load_level. El margen de proteína procede de datos de entrenamiento de fuerza (Morton); 2,2 es el extremo superior del intervalo de confianza, no una recomendación de los autores. Thomas indica 1,2–2,0 g por kg.",
+      "note": "Márgenes, no objetivos. Cómo se obtiene el nivel a partir de los minutos de entrenamiento figura como provisional en fuel_load_level. El margen de proteína procede de datos de entrenamiento de fuerza (Morton); 2,2 es el extremo superior del intervalo de confianza; Morton et al. citan unos 2,2 g por kg como recomendación prudente para el máximo aumento de masa libre de grasa con entrenamiento de fuerza. Thomas indica 1,2–2,0 g por kg.",
       "reference": "Thomas, Erdman & Burke (2016), ACSM/AND/DC Joint Position Statement; Burke et al. (2011); Morton et al. (2018) para la proteína"
     },
     "run_vdot": {

@@ -72,7 +72,8 @@ export function deriveMetrics(
 
   // Sprungtests: geschätzte Spitzenleistung nach Sayers — nur, wo der Test sie
   // führt. Die Quelle beschreibt keinen Anlauf; der Anlaufsprung bekommt keinen Wert.
-  if (test.derivedMetrics.includes('peak_power_w') && values.jumpHeightCm != null && ctx.bodyWeightKg != null) {
+  // Reichhöhe mit Anlaufschritt (takeOff 2) ebenfalls nicht.
+  if (test.derivedMetrics.includes('peak_power_w') && values.takeOff !== 2 && values.jumpHeightCm != null && ctx.bodyWeightKg != null) {
     const watts = peakPowerSayers(values.jumpHeightCm, ctx.bodyWeightKg)
     put('peak_power_w', watts)
     if (watts != null) put('peak_power_w_per_kg', watts / ctx.bodyWeightKg)

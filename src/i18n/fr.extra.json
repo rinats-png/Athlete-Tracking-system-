@@ -2050,6 +2050,7 @@
       "noWeight": "Sans masse corporelle, pas de fourchette — le poids se saisit dans le journal.",
       "noDiary": "Sans entrée de journal au cours des sept derniers jours, la charge est inconnue.",
       "eaten": "Mangé aujourd'hui : {{value}} g",
+      "adults": "La fourchette de protéines vaut pour les adultes.",
       "source": "Fourchettes par kg de masse corporelle selon Thomas, Erdman & Burke (2016, prise de position de l'ACSM) et Burke et al. (2011) ; protéines : Morton et al. (2018) : glucides 3–5 / 5–7 / 6–10 / 8–12 g/kg selon le niveau, protéines 1,6–2,2 g/kg. Le niveau déduit des minutes d'entraînement est une convention de KYDON. Un repère, pas un objectif — ce que tu manges, c'est toi qui le décides."
     },
     "band": {
@@ -7259,7 +7260,7 @@
     },
     "swft_index": {
       "formula": "(fréquence cardiaque juste après l’effort + après 1 min de repos) / nombre total de projections (lutte)",
-      "note": "Plus bas est mieux. Valeurs de référence propres, non interchangeable avec le SJFT.",
+      "note": "Plus bas est mieux. La source (Marković et al. 2022) projette un mannequin (22, 27 ou 32 kg selon le poids), KYDON demande un partenaire ; les valeurs de la source ne sont donc pas comparables.",
       "reference": "Même structure que le SJFT; protocole: Marković et al. (2022), PMC9465761"
     },
     "ftp_watt": {
@@ -7285,7 +7286,7 @@
     },
     "fuel_carbs_g_per_kg": {
       "formula": "Glucides par jour selon le niveau de charge : 3–5 / 5–7 / 6–10 / 8–12 g par kg ; protéines 1,6–2,2 g par kg",
-      "note": "Des fourchettes, pas des objectifs. La façon dont le niveau découle des minutes d’entraînement est indiquée comme provisoire sous fuel_load_level. La fourchette de protéines provient de données sur le renforcement musculaire (Morton) ; 2,2 est la borne supérieure de l’intervalle de confiance, pas une recommandation des auteurs. Thomas indique 1,2–2,0 g par kg.",
+      "note": "Des fourchettes, pas des objectifs. La façon dont le niveau découle des minutes d’entraînement est indiquée comme provisoire sous fuel_load_level. La fourchette de protéines provient de données sur le renforcement musculaire (Morton) ; 2,2 est la borne supérieure de l’intervalle de confiance ; Morton et al. citent environ 2,2 g par kg comme recommandation prudente pour un gain maximal de masse maigre par le renforcement musculaire. Thomas indique 1,2–2,0 g par kg.",
       "reference": "Thomas, Erdman & Burke (2016), ACSM/AND/DC Joint Position Statement; Burke et al. (2011); Morton et al. (2018) pour les protéines"
     },
     "run_vdot": {

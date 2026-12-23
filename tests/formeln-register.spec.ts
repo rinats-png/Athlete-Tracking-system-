@@ -2,9 +2,13 @@ import { test, expect } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { TEST_BY_SLUG } from '../src/data/testCatalog'
 import { cockpitOverview } from '../src/domain/cockpit'
-import { FORMULA_REGISTRY } from '../src/domain/formulaRegistry'
+import { FORMULA_REGISTRY, provisionalFormulas } from '../src/domain/formulaRegistry'
+import { PROFILE_AXES } from '../src/data/profileAxes'
+import { dailyFuelNeed } from '../src/domain/fueling'
+import { DERIVE_VERSION } from '../src/domain/metricContract'
+import { currentVdot } from '../src/domain/runMetrics'
 import { weekReview } from '../src/domain/weekReview'
-import type { StoredDiaryEntry } from '../src/lib/store/localStore'
+import type { StoredActivity, StoredDiaryEntry } from '../src/lib/store/localStore'
 import { deriveMetrics } from '../src/lib/metrics/derive'
 
 /** Prüffälle zum Formelregister, Paket 1 (Nr. 1–5, 7–9, 13, 15; Zählung ab 0). */
@@ -76,4 +80,36 @@ test('Wochenrückblick: vergleicht nur mit vier ganz bekannten Vorwochen', () =>
 test('Cockpit: «Ø 28 Tage» nur, wenn alle 28 Tage bekannt sind', () => {
   expect(cockpitOverview(tagebuch(), HEUTE).load.baseWeekly).toBe(1500)
   expect(cockpitOverview(tagebuch([9]), HEUTE).load.baseWeekly).toBeNull()
+})
+
+// --- Gegenprüfung Paket 1 ----------------------------------------------------
+
+test('B1, B3: Reichhöhe mit Anlaufschritt gibt keinen Watt; neue Ableitungsfassung', () => {
+  const t = TEST_BY_SLUG.get('vertical_jump_reach')!
+  expect(deriveMetrics(t, { jumpHeightCm: 60, takeOff: 2 }, ctx).peak_power_w).toBeUndefined()
+  expect(deriveMetrics(t, { jumpHeightCm: 60, takeOff: 1 }, ctx).peak_power_w).toBeGreaterThan(0)
+  expect(DERIVE_VERSION).toBe('2026.12.4')
+})
+
+test('B4, B5, B7, B8: Texte und Profilliste', () => {
+  const note = (key: string) => FORMULA_REGISTRY.find((f) => f.metricKey === key)!.note
+  expect(note('swft_index')).toContain('Puppe')
+  expect(note('swft_index')).not.toContain('Eigene Referenzwerte')
+  const profil = provisionalFormulas().map((f) => f.metricKey)
+  expect(profil).not.toContain('grip_score')
+  expect(profil).not.toContain('run_economy_score')
+  expect(PROFILE_AXES.swim_technique.meaning.de).toContain('mal Geschwindigkeit')
+  expect(note('fuel_carbs_g_per_kg')).not.toContain('keine Empfehlung der Autoren')
+})
+
+test('B9: unter 18 keine Proteinspanne', () => {
+  const tag = [{ id: 'a', day: HEUTE, sessions: [{ durationMin: 60, rpe: 5 }] }] as unknown as StoredDiaryEntry[]
+  expect(dailyFuelNeed(tag, HEUTE, 70)!.proteinG).toEqual([112, 154])
+  expect(dailyFuelNeed(tag, HEUTE, 70, true)!.proteinG).toBeNull()
+  expect(dailyFuelNeed(tag, HEUTE, 70, true)!.carbsG).toBeTruthy()
+})
+
+test('B10: ein unmöglicher Lauf geht nicht in den VDOT ein', () => {
+  const lauf = (id: string, movingS: number) => ({ id, day: HEUTE, sport: 'run', distanceM: 5000, movingS, elapsedS: movingS }) as unknown as StoredActivity
+  expect(currentVdot([lauf('echt', 1200), lauf('gps', 300)], HEUTE)!.activityId).toBe('echt')
 })

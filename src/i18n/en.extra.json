@@ -2050,6 +2050,7 @@
       "noWeight": "No range without body mass — enter your weight in the diary.",
       "noDiary": "Without a diary entry in the last seven days, the load is unknown.",
       "eaten": "Eaten today: {{value}} g",
+      "adults": "The protein range applies to adults.",
       "source": "Ranges per kg body mass after Thomas, Erdman & Burke (2016, ACSM position stand) and Burke et al. (2011); protein: Morton et al. (2018): carbohydrate 3–5 / 5–7 / 6–10 / 8–12 g/kg by level, protein 1.6–2.2 g/kg. The level from training minutes is a KYDON setting. A yardstick, not a target — what you eat is your decision."
     },
     "band": {
@@ -7259,7 +7260,7 @@
     },
     "swft_index": {
       "formula": "(heart rate right after exercise + heart rate after 1 min rest) / total number of throws (wrestling)",
-      "note": "Lower is better. It has its own reference values and is not interchangeable with the SJFT.",
+      "note": "Lower is better. The source (Marković et al. 2022) throws a dummy (22, 27 or 32 kg by body weight), KYDON requires a partner; the source values are therefore not comparable.",
       "reference": "Same structure as the SJFT; protocol: Marković et al. (2022), PMC9465761"
     },
     "ftp_watt": {
@@ -7285,7 +7286,7 @@
     },
     "fuel_carbs_g_per_kg": {
       "formula": "Carbohydrate per day by load level: 3–5 / 5–7 / 6–10 / 8–12 g per kg; protein 1.6–2.2 g per kg",
-      "note": "Ranges, not targets. How the level is derived from training minutes is listed as provisional under fuel_load_level. The protein band comes from strength-training data (Morton); 2.2 is the upper end of the confidence interval, not a recommendation by the authors. Thomas gives 1.2–2.0 g per kg.",
+      "note": "Ranges, not targets. How the level is derived from training minutes is listed as provisional under fuel_load_level. The protein band comes from strength-training data (Morton); 2.2 is the upper limit of the confidence interval; Morton et al. name about 2.2 g per kg as a prudent recommendation for maximal gains in fat-free mass from strength training. Thomas gives 1.2–2.0 g per kg.",
       "reference": "Thomas, Erdman & Burke (2016), ACSM/AND/DC Joint Position Statement; Burke et al. (2011); Morton et al. (2018) for protein"
     },
     "run_vdot": {

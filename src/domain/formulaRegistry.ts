@@ -62,7 +62,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'published',
     formula: '(HF direkt nach Belastung + HF nach 1 min Pause) / Gesamtzahl der Würfe (Ringen)',
     reference: 'Aufbau wie der SJFT; Protokoll: Marković et al. (2022), PMC9465761',
-    note: 'Kleinerer Wert ist besser. Eigene Referenzwerte, nicht mit dem SJFT austauschbar.',
+    note: 'Kleinerer Wert ist besser. Die Quelle (Marković et al. 2022) wirft eine Puppe (22, 27 oder 32 kg nach Körpergewicht), KYDON verlangt einen Partner; die Werte der Quelle sind deshalb nicht vergleichbar.',
   },
   {
     metricKey: 'ftp_watt',
@@ -134,7 +134,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'published',
     formula: 'Kohlenhydrate je Tag nach Belastungsstufe: 3–5 / 5–7 / 6–10 / 8–12 g je kg; Protein 1,6–2,2 g je kg',
     reference: 'Thomas, Erdman & Burke (2016), ACSM/AND/DC Joint Position Statement; Burke et al. (2011); Morton et al. (2018) für Protein',
-    note: 'Spannen, keine Ziele. Wie die Stufe aus den Trainingsminuten entsteht, ist unter fuel_load_level als vorläufig geführt. Das Proteinband stammt aus Daten zum Krafttraining (Morton); 2,2 ist der obere Rand des Vertrauensbereichs, keine Empfehlung der Autoren. Thomas nennt 1,2–2,0 g je kg.',
+    note: 'Spannen, keine Ziele. Wie die Stufe aus den Trainingsminuten entsteht, ist unter fuel_load_level als vorläufig geführt. Das Proteinband stammt aus Daten zum Krafttraining (Morton); 2,2 ist die Obergrenze des Vertrauensbereichs; Morton et al. nennen etwa 2,2 g je kg als vorsichtige Empfehlung für maximalen Zuwachs an fettfreier Masse durch Krafttraining. Thomas nennt 1,2–2,0 g je kg.',
   },
   {
     metricKey: 'fuel_sport_carbs_g_per_kg',
@@ -401,8 +401,11 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
 export const FORMULA_BY_METRIC = new Map(FORMULA_REGISTRY.map((f) => [f.metricKey, f]))
 
 /** Alle Kennzahlen, deren Formel noch durch eine belegte zu ersetzen ist. */
+/** Im Register geführt, aber auf keinem Bildschirm gerechnet. */
+const NOT_COMPUTED = new Set(['grip_score', 'run_economy_score'])
+
 export function provisionalFormulas(): FormulaEntry[] {
-  return FORMULA_REGISTRY.filter((f) => f.source === 'provisional')
+  return FORMULA_REGISTRY.filter((f) => f.source === 'provisional' && !NOT_COMPUTED.has(f.metricKey))
 }
 
 export function formulaFor(metricKey: string): FormulaEntry | undefined {

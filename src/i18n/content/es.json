@@ -93,7 +93,7 @@
   "Bike threshold": "Umbral en bici",
   "Sustainable power per body weight.": "Potencia sostenible por peso corporal.",
   "Swim technique": "Técnica de nado",
-  "Stroke length relative to speed. Separates two swimmers with equal endurance.": "Longitud de brazada relativa a la velocidad. Separa a dos nadadores con igual resistencia.",
+  "Stroke length times speed (stroke index). Separates two swimmers with equal endurance.": "Longitud de brazada por velocidad (stroke index). Separa a dos nadadores con igual resistencia.",
   "Load carriage": "Transporte de carga",
   "Additional load per body weight.": "Carga adicional por peso corporal.",
   "Climbing": "Ascenso",

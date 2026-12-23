@@ -87,7 +87,8 @@ export function ReportScreen() {
   const missing = missingDimensions(results)
   const coverage = useMemo(() => coverageByDimension(data.results), [data.results])
   const usedFormulas = useMemo(() => {
-    const keys = new Set(results.flatMap((r) => Object.keys(r.metrics ?? {})))
+    // Wattwerte, die ein Test nicht (mehr) führt, stehen nirgends; dann auch keine Formel.
+    const keys = new Set(results.flatMap((r) => Object.keys(r.metrics ?? {}).filter((k) => !k.startsWith('peak_power_w') || getTest(r.testSlug)?.derivedMetrics.includes(k))))
     return FORMULA_REGISTRY.filter((f) => keys.has(f.metricKey) && isMetricShown(f.metricKey))
   }, [results])
 

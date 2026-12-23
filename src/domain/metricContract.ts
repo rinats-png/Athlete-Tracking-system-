@@ -172,7 +172,9 @@ export function buildMetric<T = number>(
 
 // 2026.12.3: Ermüdungszirkel 4 × 30 s erster gegen letzten Satz (vorher bester
 // gegen schwächsten); ältere Ergebnisse behalten ihre gespeicherte Zahl.
-export const DERIVE_VERSION = '2026.12.3'
+// 2026.12.4: kein Wattwert beim Sprung mit Anlauf (Anlaufsprung, Reichhöhe mit
+// Anlaufschritt); gespeicherte Zahlen bleiben stehen.
+export const DERIVE_VERSION = '2026.12.4'
 
 /** Kennzahlen, deren Formel sich geändert hat: die gespeicherte Zahl zählt erst ab dieser Fassung. */
 const REDEFINED: [testSlug: string, metric: string, since: string][] = [['fatigue_circuit_4x30s', 'fatigue_index_percent', '2026.12.3']]

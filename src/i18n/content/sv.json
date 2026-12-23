@@ -93,7 +93,7 @@
   "Bike threshold": "Cykeltröskel",
   "Sustainable power per body weight.": "Uthållig effekt per kroppsvikt.",
   "Swim technique": "Simteknik",
-  "Stroke length relative to speed. Separates two swimmers with equal endurance.": "Simtagslängd i förhållande till hastighet. Skiljer två simmare med lika uthållighet.",
+  "Stroke length times speed (stroke index). Separates two swimmers with equal endurance.": "Simtagslängd gånger hastighet (stroke index). Skiljer två simmare med lika uthållighet.",
   "Load carriage": "Bärande under last",
   "Additional load per body weight.": "Extra belastning per kroppsvikt.",
   "Climbing": "Klättring",

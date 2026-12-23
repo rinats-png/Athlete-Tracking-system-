@@ -93,7 +93,7 @@
   "Bike threshold": "Sykkelterskel",
   "Sustainable power per body weight.": "Holdbar effekt per kroppsvekt.",
   "Swim technique": "Svømmeteknikk",
-  "Stroke length relative to speed. Separates two swimmers with equal endurance.": "Taklengde i forhold til fart. Skiller to svømmere med lik utholdenhet.",
+  "Stroke length times speed (stroke index). Separates two swimmers with equal endurance.": "Taklengde ganger fart (stroke index). Skiller to svømmere med lik utholdenhet.",
   "Load carriage": "Bæring av last",
   "Additional load per body weight.": "Tilleggslast per kroppsvekt.",
   "Climbing": "Klatring",

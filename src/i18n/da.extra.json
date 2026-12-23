@@ -2050,6 +2050,7 @@
       "noWeight": "Uden kropsmasse intet spænd — registrer din vægt i dagbogen.",
       "noDiary": "Uden dagbogsindtastning i de sidste syv dage er belastningen ukendt.",
       "eaten": "Spist i dag: {{value}} g",
+      "adults": "Proteinintervallet gælder voksne.",
       "source": "Spænd pr. kg kropsmasse efter Thomas, Erdman & Burke (2016, ACSM-positionspapir) og Burke et al. (2011); protein: Morton et al. (2018): kulhydrater 3–5 / 5–7 / 6–10 / 8–12 g/kg efter trin, protein 1,6–2,2 g/kg. Trinnet ud fra træningsminutterne er fastsat af KYDON. En målestok, ikke et mål — hvad du spiser, afgør du."
     },
     "band": {
@@ -7259,7 +7260,7 @@
     },
     "swft_index": {
       "formula": "(puls lige efter belastning + puls efter 1 min pause) / samlet antal kast (brydning)",
-      "note": "Lavere er bedre. Egne referenceværdier, kan ikke byttes ud med SJFT.",
+      "note": "Lavere er bedre. Kilden (Marković et al. 2022) kaster en dukke (22, 27 eller 32 kg efter kropsvægt), KYDON kræver en partner; kildens værdier kan derfor ikke sammenlignes.",
       "reference": "Samme opbygning som SJFT; protokol: Marković et al. (2022), PMC9465761"
     },
     "ftp_watt": {
@@ -7285,7 +7286,7 @@
     },
     "fuel_carbs_g_per_kg": {
       "formula": "Kulhydrat pr. dag efter belastningstrin: 3–5 / 5–7 / 6–10 / 8–12 g pr. kg; protein 1,6–2,2 g pr. kg",
-      "note": "Intervaller, ikke mål. Hvordan trinnet udledes af træningsminutterne, er opført som foreløbigt under fuel_load_level. Proteinintervallet stammer fra data om styrketræning (Morton); 2,2 er den øvre grænse af konfidensintervallet, ikke forfatternes anbefaling. Thomas angiver 1,2–2,0 g pr. kg.",
+      "note": "Intervaller, ikke mål. Hvordan trinnet udledes af træningsminutterne, er opført som foreløbigt under fuel_load_level. Proteinintervallet stammer fra data om styrketræning (Morton); 2,2 er den øvre grænse af konfidensintervallet; Morton et al. nævner omkring 2,2 g pr. kg som en forsigtig anbefaling for størst mulig tilvækst i fedtfri masse ved styrketræning. Thomas angiver 1,2–2,0 g pr. kg.",
       "reference": "Thomas, Erdman & Burke (2016), ACSM/AND/DC Joint Position Statement; Burke et al. (2011); Morton et al. (2018) for protein"
     },
     "run_vdot": {
