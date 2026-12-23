@@ -1,7 +1,7 @@
 import type { StoredAthlete, StoredCycleEntry, StoredLabEntry, StoredMedEntry, StoredPeakWeek, StoredPhotoEntry, StoredSelfImageEntry, StoredSymptomEntry } from '@/lib/store/localStore'
 import { healthConsentSchema, type HealthCategory } from '@/lib/store/schema'
 import { remark, type RecordArea } from '@/domain/syncRecords'
-import { entryStanding, labelled, mergeConsents, sameConsents, sharedConsents, spelledOut, wasEverWithdrawn, withoutWithdrawn, type Standing } from '@/domain/healthConsent'
+import { entryStanding, grantLabel, isMarked, labelled, mergeConsents, sameConsents, sharedConsents, spelledOut, wasEverWithdrawn, withoutWithdrawn, type Standing } from '@/domain/healthConsent'
 import { isShareNote, mergeNotes, sameNotes, type ShareNote } from './shareNotes'
 
 /**
@@ -211,7 +211,8 @@ type AnyEntry = StoredLabEntry | StoredSymptomEntry | StoredCycleEntry | StoredS
  *   Grabstein            → der Eintrag verschwindet lokal
  *   unbekannter Eintrag  → kommt dazu
  *   bekannter Eintrag    → ist er hier unverändert (`wins`), gilt der fremde;
- *                          sonst der jüngere, bei Gleichstand der lokale
+ *                          sonst der jüngere, bei Gleichstand der lokale. Die
+ *                          Zusage, unter der er entstand, geht dabei nie verloren
  *
  *   Einwilligung         → vereinigt. Was unter eine widerrufene Zusage fällt,
  *                          kommt nicht herein, und was davon da ist, geht. Was
@@ -245,9 +246,6 @@ export function mergeHealth(athlete: StoredAthlete, incoming: IncomingHealth[]):
   for (const row of incoming) {
     const p = parts(row.entryId)
     if (!p || p.kind === 'meta') continue
-    const standing = row.deleted ? 'valid' : recordStanding(health, row.entryId, row.data)
-    if (standing === 'ended') continue
-
     if (p.kind === 'peak') {
       const index = peaks.findIndex((w) => w.id === p.id)
       if (row.deleted) {
@@ -281,20 +279,33 @@ export function mergeHealth(athlete: StoredAthlete, incoming: IncomingHealth[]):
     }
     const theirs = row.data as AnyEntry
     if (!theirs || typeof theirs !== 'object' || theirs.id !== p.id) continue
-    // Eine ältere App lässt die Kennung der Zusage weg: dann gilt die, unter der er hier liegt.
-    const entry = theirs.grant || !list[index]?.grant ? theirs : { ...theirs, grant: list[index].grant }
-    if (index < 0) {
-      if (standing === 'open' && entry.grant) continue
-      health = { ...health, [listKey]: [...list, entry] }
-      changed += 1
-    } else if (newer(entry, list[index], row.wins)) {
-      health = { ...health, [listKey]: list.map((e, i) => (i === index ? entry : e)) }
-      changed += 1
-    }
+    const mine = index < 0 ? null : list[index]
+    const theirsWins = !mine || newer(theirs, mine, row.wins)
+    const older = !theirsWins && theirs.updatedAt !== mine.updatedAt
+    // Bei gleicher Fassung gilt die Kennung vom Server: dort sehen sie alle.
+    const grant = older ? grantLabel(mine.grant, theirs.grant) : grantLabel(theirs.grant, mine?.grant)
+    const from = theirsWins ? theirs : mine
+    const entry = from.grant === grant ? from : { ...from, grant }
+    const standing = recordStanding(health, row.entryId, entry)
+    if (entry === mine || (!mine && (standing === 'ended' || (standing === 'open' && grant)))) continue
+    // Erfährt dieses Gerät erst jetzt, dass sein Eintrag unter einer widerrufenen Zusage entstand, geht er auch hier.
+    health = { ...health, [listKey]: !mine ? [...list, entry] : standing === 'ended' ? list.filter((e) => e !== mine) : list.map((e) => (e === mine ? entry : e)) }
+    changed += 1
   }
 
   if (changed === 0) return { athlete, changed }
   return { athlete: { ...athlete, health, peakWeeks: peaks }, changed }
+}
+
+/**
+ * Ob der Zeile die Kennung der Zusage fehlt, unter der ihr Eintrag hier liegt: eine
+ * ältere App hat sie weggelassen. Dann schreibt dieses Gerät sie zurück, sonst
+ * fragte ein drittes nach einem Eintrag, der gilt. Nur die Kennungen dieser
+ * Fassung: eine alte hat vielleicht erst dieses Gerät ergänzt.
+ */
+export function lacksGrant(record: HealthRecord, stored: unknown): boolean {
+  const [here, there] = [record.data, stored].map((data) => (data as { grant?: string } | null)?.grant)
+  return here != null && isMarked(here) && here !== there
 }
 
 /** Ob dieser Athlet überhaupt etwas zu verschlüsseln hat. */

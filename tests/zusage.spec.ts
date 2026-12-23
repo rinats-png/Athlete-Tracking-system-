@@ -210,8 +210,14 @@ test.describe('Die alte Zusage und der Widerruf, die nichts voneinander wussten'
     })
   }
 
-  test('liegt die neue Zusage nach dem Widerruf, gilt sie ohne Frage; nennt der Widerruf sie, ist sie widerrufen', () => {
-    expect(consentFor({ ...hier, consents: mergeConsents(hier.consents, zeile('2026-12-01T10:00:00.000Z', null)) }, 'lab').state).toBe('granted')
+  test('auch wenn die neue Zusage nach der Uhr hinter dem Widerruf liegt, wird gefragt, und zwar einmal (N1); nennt der Widerruf sie, ist sie widerrufen', () => {
+    const neu = zeile('2026-12-01T10:00:00.000Z', null)
+    for (const consents of [mergeConsents(hier.consents, neu), mergeConsents(neu, hier.consents)]) {
+      expect(consentFor({ ...hier, consents }, 'lab').state).toBe('open')
+      const ja = answerConsent({ ...hier, consents }, 'lab', true, '2026-12-01T11:00:00.000Z')
+      // Die ältere App schreibt dieselbe Zeile noch einmal: keine zweite Nachfrage.
+      expect(consentFor({ ...ja, consents: mergeConsents(ja.consents, neu) }, 'lab').state).toBe('granted')
+    }
     expect(consentFor({ ...hier, consents: mergeConsents(hier.consents, zeile('2026-11-01T08:00:00.000Z', null)) }, 'lab').state).toBe('withdrawn')
   })
 })
@@ -262,6 +268,69 @@ test.describe('Ein Eintrag ohne Kennung aus einer älteren App (M2 der Fremdprü
       for (const g of [a, b]) expect([labsOf(g), withoutHeld(healthOf(g)).labs.map((l) => l.id).sort(), openConsents(healthOf(g))]).toEqual([gilt ? ['neu', 'x'] : ['neu'], gilt ? ['neu', 'x'] : ['neu'], []])
     })
   }
+})
+
+test.describe('Die Kennung an einem Eintrag, den eine ältere App ohne sie zurückschreibt (N10 der Fremdprüfung)', () => {
+  /** Die Zeile des Eintrags, wie eine ältere App sie weiterreicht: gleiche Fassung, keine Kennung. */
+  async function ohneKennung(server: FakeServer, id: string) {
+    for (const row of server.health) {
+      const klar = (await decryptJson(key, String(row.payload))) as { e: string; d: Record<string, unknown> | null }
+      if (klar.e !== `lab:${id}`) continue
+      const { grant: _, ...d } = klar.d!
+      row.payload = (await encryptJson(key, { e: klar.e, d }))!
+      row.device_id = 'alt'
+      server.stamp(row)
+    }
+  }
+  const kennung = (g: Geraet) => healthOf(g).labs.map((l) => l.grant)
+
+  async function zweiGeraete() {
+    const server = new KernServer()
+    const [a, b] = [await Geraet.neu(server, storeOf(ada())), await Geraet.neu(server, storeOf(ada()))]
+    change(a, (h) => grantConsent(h, 'lab', after(0)))
+    change(a, (h) => withdrawConsent(h, 'lab', after(0)))
+    change(a, (h) => grantConsent(h, 'lab', after(0)))
+    change(a, (h) => ({ ...h, labs: [lab('x', after(0))] }))
+    await ok(a)
+    return { server, a, b, wahr: kennung(a)[0]! }
+  }
+
+  test('wer sie kennt, schreibt sie einmal zurück; wer den Eintrag schon ohne sie hat, übernimmt sie', async () => {
+    const { server, a, b, wahr } = await zweiGeraete()
+    await ohneKennung(server, 'x')
+    await ok(b)
+    expect([kennung(b), openConsents(healthOf(b))]).toEqual([[undefined], [{ category: 'lab', count: 1 }]])
+    await ok(a)
+    await ok(b)
+    expect([kennung(a), kennung(b), openConsents(healthOf(b))]).toEqual([[wahr], [wahr], []])
+    // Danach ruht es: kein Gerät schreibt die Zeile noch einmal.
+    const stand = server.health.map((r) => r.updated_at)
+    for (const g of [a, b, a]) await ok(g)
+    expect(server.health.map((r) => r.updated_at)).toEqual(stand)
+  })
+
+  test('auch, wenn das andere Gerät inzwischen eine alte Zusage ergänzt hat', async () => {
+    const { server, a, b, wahr } = await zweiGeraete()
+    await ohneKennung(server, 'x')
+    await ok(b)
+    b.edit('athlete-1', (x) => ({ health: { ...x.health, labs: x.health.labs.map((l) => ({ ...l, grant: AT })) } }))
+    await ok(a)
+    await ok(b)
+    expect(kennung(b)).toEqual([wahr])
+  })
+
+  test('stellt sich so heraus, dass die Zusage widerrufen ist, geht der Eintrag auch hier', async () => {
+    const { server, a, b } = await zweiGeraete()
+    await ohneKennung(server, 'x')
+    await ok(b)
+    expect(labsOf(b)).toEqual(['x'])
+    change(a, (h) => withdrawConsent(h, 'lab', after(0)))
+    await pause()
+    change(a, (h) => grantConsent(h, 'lab', after(0)))
+    await ok(a)
+    for (const g of [b, a, b]) await ok(g)
+    expect([labsOf(a), labsOf(b), await live(server)]).toEqual([[], [], []])
+  })
 })
 
 test.describe('Eine Kopie der Person aus ihrer Datei', () => {

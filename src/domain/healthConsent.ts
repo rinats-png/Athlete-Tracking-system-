@@ -68,6 +68,12 @@ const rowOf = (health: StoredHealth, category: HealthCategory) => health.consent
 
 /** Ob ein Zeitpunkt in dieser Fassung geschrieben ist: mehr als drei Stellen nach der Sekunde. */
 export const isMarked = (at: string): boolean => /\.\d{4,}Z$/.test(at)
+/**
+ * Unter welcher Zusage ein Eintrag entstand, wenn zwei Fassungen es verschieden
+ * sagen; `first` ist die, die sonst gilt. Eine ältere App lässt die Kennung weg,
+ * und eine alte ist vielleicht nur ergänzt (`labelled`): dann gilt die neue.
+ */
+export const grantLabel = (first: string | undefined, other: string | undefined): string | undefined => (first && (isMarked(first) || !other || !isMarked(other)) ? first : (other ?? first))
 /** Millisekunden. Die zusätzlichen Stellen zählen nicht; nicht jeder Browser liest sie gleich. */
 const ms = (at: string): number => Date.parse(at.replace(/(\.\d{3})\d+Z$/, '$1Z'))
 const canonical = (at: string): string => (isMarked(at) || Number.isNaN(ms(at)) ? at : new Date(at).toISOString())
@@ -167,12 +173,16 @@ function rowFrom(category: HealthCategory, { grants, withdrawals }: Lists): Heal
   return { category, grantedAt: now?.at ?? null, withdrawnAt, version: now?.version ?? '', ...lists }
 }
 
-/** Die alten Zusagen aus `own`, die `other` nicht kennt, während es von einem Widerruf weiss, nach dessen Uhr sie widerrufen wären: unklar. */
+/**
+ * Die alten Zusagen aus `own`, die `other` nicht kennt, während es von einem Widerruf weiss, den hier niemand kennt:
+ * unklar, gleich in welcher Reihenfolge die beiden Uhren sie nennen. Das kostet eine Nachfrage, wenn jemand nach dem
+ * Widerruf auf dem älteren Gerät neu eingewilligt hat; ob er davon wusste, sagt die ältere App nicht.
+ */
 function strangers(own: Lists, other: Lists): Grant[] {
   const news = other.withdrawals.filter((w) => !own.withdrawals.some((x) => x.at === w.at))
   return own.grants.map((g) => {
-    const late = !isMarked(g.at) && !grantOf(other.grants, g.at) && news.some((w) => order(w.at, g.at) >= 0 && !g.knew.includes(w.at) && !w.grants.some((x) => sameGrant(x, g.at)))
-    return late ? { ...g, doubts: union(g.doubts, [unclear(g.at)]) } : g
+    const strange = !isMarked(g.at) && !grantOf(other.grants, g.at) && news.some((w) => !g.knew.includes(w.at) && !w.grants.some((x) => sameGrant(x, g.at)))
+    return strange ? { ...g, doubts: union(g.doubts, [unclear(g.at)]) } : g
   })
 }
 

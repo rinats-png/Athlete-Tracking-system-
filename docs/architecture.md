@@ -247,6 +247,10 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   angewandt), laufende Freigaben gehen, und das Gesundheitsprofil fragt einmal je
   Kategorie (`consent-open-<kategorie>`). Einwilligungen aus einer Datei oder
   einer zurückgespielten Person sind immer unklar, ausser das Gerät kennt sie.
+  Unklar sind auch die Zusage einer älteren App und ein Widerruf von anderswo,
+  gleich in welcher Reihenfolge die Uhren sie nennen: die ältere App sagt nicht,
+  ob sie von ihm wusste. Lässt sie an einem Eintrag die Kennung weg, schreibt das
+  Gerät, das sie kennt, sie zurück.
   Was ein Gerät über Zusagen und Widerrufe weiss, hält es zusätzlich neben dem
   Bestand fest (`supabase/healthMemory.ts`, je Konto): das übersteht neue Phrase,
   alte Sicherung, gelöschte Person und eine ältere App, die die Zeile ohne die

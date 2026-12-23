@@ -12,7 +12,7 @@ import { deviceId } from './device'
 import { getHealthKey, putHealthKey } from '@/lib/store/backup'
 import { checkVerifier, decryptJson, deriveKey, encryptJson, makeVerifier, newSalt, opaqueId, type HealthKeys } from '@/lib/health/crypto'
 import { doubtMissing, doubtUnconfirmed, labelled, mergeConsents, recognised, rewritten, waitsFromFile } from '@/domain/healthConsent'
-import { asStored, categoryOf, deletedEntries, forServer, healthRecords, mergeHealth, metaData, metaOf, planHealthPush, recordStanding, restoredEntries, sameMeta, settleMeta, type HealthRecord, type IncomingHealth, type ServerMeta } from '@/lib/health/sync'
+import { asStored, categoryOf, deletedEntries, forServer, healthRecords, lacksGrant, mergeHealth, metaData, metaOf, planHealthPush, recordStanding, restoredEntries, sameMeta, settleMeta, type HealthRecord, type IncomingHealth, type ServerMeta } from '@/lib/health/sync'
 import { purgeWithdrawn, type HealthTable } from '@/lib/health/withdrawn'
 import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
 import type { SupabaseClient } from '@supabase/supabase-js'
@@ -545,6 +545,11 @@ export async function syncHealthOnce(read: () => StoredData, key: HealthKeys, on
     // --- Schreiben: was der Server nicht so hat wie dieses Gerät. ---
     const own = athlete(athleteId)
     if (!own) return 'ok'
+    const served = new Map(opened.map((row) => [row.entryId, row]))
+    for (const record of healthRecords(own)) {
+      const row = served.get(record.entryId)
+      if (row && lacksGrant(record, row.data)) there.set(row.id, { at: row.at, mine: '?' })
+    }
     const versions = new Map<string, string>()
     const records = healthRecords(own).filter((record) => record.kind !== 'meta' && recordStanding(own.health, record.entryId, record.data) === 'valid')
     for (const { entryId } of records) {
