@@ -1,21 +1,24 @@
-# Nur auf dem Prüfzweig; gehört nicht in die Integration. Bildschirmfälle zum Abgleich in WebKit und Firefox.
+# Nur auf dem Prüfzweig; gehört nicht in die Integration. Eigene Fälle und Ursachensuche, mit und ohne Service Worker.
 # Playwright-WebKit ist nicht Safari auf dem Gerät.
 name: Abgleich Browser, eigene Fälle
 on:
   push:
     branches: ['cloud/s-abgleich-browser']
-    paths: ['tests/abgleich-browser.spec.ts', '.github/workflows/abgleich-browser-eigene.yml']
+    paths: ['tests/abgleich-browser.spec.ts', 'tests/browser-ursache.spec.ts', '.github/workflows/abgleich-browser-eigene.yml']
 permissions:
   contents: read
 jobs:
   faelle:
-    name: ${{ matrix.browser }}
+    name: ${{ matrix.browser }} sw-gesperrt=${{ matrix.ohne }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        browser: [webkit, firefox]
+        include:
+          - { browser: webkit, ohne: '', dateien: 'tests/browser-ursache.spec.ts' }
+          - { browser: webkit, ohne: '1', dateien: 'tests/browser-ursache.spec.ts tests/abgleich-browser.spec.ts tests/abnahme-p0-sync.spec.ts tests/autoSync.spec.ts tests/fremdpruefung-einheit.spec.ts tests/fremdpruefung-p0.spec.ts tests/fremdpruefung-tor.spec.ts tests/fremdpruefung-zuordnung.spec.ts tests/geraet-raeumen.spec.ts tests/sync-abmelden.spec.ts tests/sync-zuordnung.spec.ts' }
+          - { browser: firefox, ohne: '', dateien: 'tests/browser-ursache.spec.ts tests/abgleich-browser.spec.ts tests/autoSync.spec.ts' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,7 +28,8 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: scripts/cloud/bau.sh "$PWD/dist"
-      - run: npx playwright test tests/abgleich-browser.spec.ts --project=${{ matrix.browser }} --repeat-each=3 --workers=2 --retries=0 --trace off
-        env:
-          KYDON_DIST: ${{ github.workspace }}/dist
-          KYDON_ALLE_BROWSER: '1'
+      - run: npx playwright test --config playwright.browser.config.ts tests/browser-ursache.spec.ts --project=${{ matrix.browser }} --repeat-each=3 --workers=1 --retries=0 --trace off
+        continue-on-error: true
+        env: { KYDON_DIST: '${{ github.workspace }}/dist', KYDON_ALLE_BROWSER: '1', KYDON_OHNE_SW: '${{ matrix.ohne }}' }
+      - run: npx playwright test --config playwright.browser.config.ts ${{ matrix.dateien }} --project=${{ matrix.browser }} --workers=2 --retries=0 --trace off
+        env: { KYDON_DIST: '${{ github.workspace }}/dist', KYDON_ALLE_BROWSER: '1', KYDON_OHNE_SW: '${{ matrix.ohne }}' }

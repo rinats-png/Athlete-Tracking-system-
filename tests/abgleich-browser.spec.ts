@@ -97,10 +97,12 @@ test.describe('App im Hintergrund', () => {
     await enter(page, 3100)
     await show(page, 'hidden')
     await expect.poll(() => currentCopy(page)).toContain('3100')
-    // Ein vom Fenster geöffnetes übernimmt die Marke des Prüfaufbaus; sonst säte er den Startbestand neu.
-    const [next] = await Promise.all([context.waitForEvent('page'), page.evaluate((to) => void window.open(to), STATIC)])
-    await next.waitForLoadState('domcontentloaded')
+    // Der Prüfaufbau sät in jedem neuen Fenster den Startbestand: danach steht wieder da, was das Gerät zuletzt hatte.
+    const left = await page.evaluate(() => JSON.stringify(localStorage))
     await page.close({ runBeforeUnload: false })
+    const next = await context.newPage()
+    await next.goto(STATIC)
+    await next.evaluate((all) => { localStorage.clear(); for (const [k, v] of Object.entries(JSON.parse(all) as Record<string, string>)) localStorage.setItem(k, v) }, left)
     expect(scores(await storeOf(next))).toEqual([3000, 3100])
     await syncRun(next)
     await expect.poll(() => onServer(server)).toEqual([3000, 3100])
@@ -118,6 +120,7 @@ test.describe('Zurück-Speicher', () => {
     await there()
     await page.goBack({ waitUntil: 'commit' })
     await expect.poll(() => page.evaluate(() => location.pathname).catch(() => '')).not.toBe(STATIC)
+    await page.waitForLoadState('domcontentloaded')
     const held = await page.evaluate(() => (window as never as { alt?: boolean }).alt === true)
     test.info().annotations.push({ type: 'aus dem Zurück-Speicher', description: String(held) })
     console.log(`Zurück-Speicher ${test.info().project.name}: ${held}`)
