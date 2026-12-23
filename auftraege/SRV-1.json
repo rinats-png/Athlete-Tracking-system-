@@ -10,10 +10,10 @@
  "abnahme": "echte lokale DB, Fremdprüfung",
  "angelegt": "2026-12-23T17:52Z",
  "seit": "2026-12-23T18:01Z",
- "aktiv": "2026-12-23T22:03Z",
+ "aktiv": "2026-12-23T23:00Z",
  "uebergaben": 0,
  "verdichtungen": 3,
- "ergebnis": "App-Teil: 409 still wiederholt, Hinweis nach Abbruch bleibt; Zweig cloud/srv-1-app, Fremdprüfung offen",
+ "ergebnis": "App-Teil: SV-a und SV-b behoben, Fremdprüfung offen",
  "gleich": 0,
- "commit": "b1f53bfb"
+ "commit": "6758f6a72"
 }
