@@ -1,0 +1,14 @@
+{
+ "schluessel": "b4cff7e1a14fd5a2cd16",
+ "commit": "e850eea8",
+ "baum": "b05409f513288250",
+ "projekt": "phone",
+ "tests": "tests/gesundheit-fassungen.spec.ts",
+ "umwelt": [
+  "KYDON_NO_SERVER"
+ ],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "status": "läuft",
+ "am": "2026-12-23T17:19Z"
+}
