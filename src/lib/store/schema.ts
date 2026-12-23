@@ -5,6 +5,7 @@ import { CALIBRATION_KEYS_MAX, CALIBRATION_MAX, MOTION_FEATURE_MAX, MOTION_REP_D
 import { REFERENCE_LIMITS, REFERENCE_MAX } from '@/domain/referenceRecord'
 import { mislabelledEnduranceIds } from '@/domain/activeWorkout'
 import { MERGE_ROOM } from '@/domain/listLimit'
+import { MAX_SETS_PER_EXERCISE, MAX_SETS_PER_SESSION } from '@/domain/setLog'
 
 /**
  * Schema, Validierung und Migration des lokalen Bestands.
@@ -862,7 +863,7 @@ const workoutExerciseSchema = z.object({
   /** Kennung aus `data/exercises.ts` oder 'custom' für eine freie Übung. */
   exerciseKey: z.string().min(1).max(60),
   customName: z.string().max(80).default(''),
-  sets: z.array(workoutSetSchema).max(20).default([]),
+  sets: z.array(workoutSetSchema).max(MAX_SETS_PER_EXERCISE).default([]),
 })
 
 /**
@@ -983,7 +984,7 @@ const planSetLogSchema = z.object({
   part: z.number().int().min(0).max(11),
   exerciseId: z.string().max(60).nullable(),
   name: z.string().min(1).max(120),
-  set: z.number().int().min(1).max(20),
+  set: z.number().int().min(1).max(MAX_SETS_PER_EXERCISE),
   reps: z.number().int().min(0).max(300).nullable().default(null),
   weightKg: finite.min(0).max(1000).nullable().default(null),
   rir: z.number().int().min(0).max(10).nullable().default(null),
@@ -1017,7 +1018,7 @@ const planCompletionSchema = z.object({
    */
   planDay: dayString.nullable().default(null),
   /** Satz-Log: was je Satz wirklich war. Leere Felder heißen «nicht erfasst», nie 0. */
-  sets: z.array(planSetLogSchema).max(160).default([]),
+  sets: z.array(planSetLogSchema).max(MAX_SETS_PER_SESSION).default([]),
   /** Übungen, die in dieser Einheit ersetzt wurden (nur heute). */
   swaps: z.array(planSwapSchema).max(12).default([]),
   /**

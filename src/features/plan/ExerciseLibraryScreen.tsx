@@ -2,11 +2,9 @@ import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toAppLocale } from '@/i18n/locales'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
-import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { newId } from '@/lib/store/localStore'
-import { planMode } from '@/domain/planMode'
 import { MUSCLES, type Muscle } from '@/data/exercises'
 import { exerciseThumbUrl, pictureProps } from '@/data/exerciseImages'
 import { addCustomExercise, removeCustomExercise, searchLibrary } from '@/domain/exerciseLibrary'
@@ -18,7 +16,7 @@ import { useLibrary } from '@/features/library/useLibrary'
 import { SafetyNote, SafetyTags } from '@/features/library/SafetyNote'
 
 /**
- * Übungsbibliothek: die kuratierte Übungsdatenbank (128, v1.1) als erster
+ * Übungsbibliothek: die Übungsdatenbank (132) als erster
  * Reiter; der zweite zeigt, was nur der alte Katalog kennt, und die eigenen
  * Übungen. Alte Einträge, die einer Datenbank-Übung entsprechen
  * (`legacyExerciseMap`), stehen nur noch einmal — in der Datenbank. Logs mit
@@ -39,8 +37,6 @@ export function ExerciseLibraryScreen() {
   const [tab, setTab] = useState<'db' | 'mine'>('db')
   const { exercises } = useLibrary()
 
-  if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
-
   const add = () => {
     const r = addCustomExercise(customExercises, name, newMuscle || null, newId)
     if (!r.ok) return setMessage(t(`exlib.err.${r.error}`))
@@ -58,7 +54,7 @@ export function ExerciseLibraryScreen() {
         value={tab}
         onChange={setTab}
         options={[
-          { value: 'db', label: t('lib.tabDb', { n: exercises?.length ?? 128 }) },
+          { value: 'db', label: t('lib.tabDb', { n: exercises?.length ?? 132 }) },
           { value: 'mine', label: t('lib.tabMine') },
         ]}
       />

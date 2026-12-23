@@ -23,6 +23,10 @@ import type { StoredResult } from '@/lib/store/localStore'
 import { pick } from '@/i18n/pick'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
+import { ExclusionLines } from '@/features/shared/ExclusionLines'
+import { WithoutValueList } from '@/features/shared/WithoutValueList'
+import { latestComparable } from '@/domain/protocolMatch'
+import { nothingExcluded, unusableReason } from '@/domain/resultCoverage'
 
 /** So viele Messwerte passen auf eine Seite, ohne dass sie zwei wird. */
 const MAX_ROWS = 8
@@ -56,18 +60,25 @@ export function OnePagerScreen() {
 
   /** Die jüngste Messung je Test — nicht die beste: der Einseiter ist ein Stand. */
   const latest = useMemo(() => {
-    const byTest = new Map<string, StoredResult>()
-    for (const result of data.results) {
+    const byTest = new Map<string, StoredResult[]>()
+    for (const result of [...data.results].sort((a, b) => a.performedAt.localeCompare(b.performedAt))) {
       if (result.score == null) continue
-      const current = byTest.get(result.testSlug)
-      if (!current || result.performedAt > current.performedAt) byTest.set(result.testSlug, result)
+      byTest.set(result.testSlug, [...(byTest.get(result.testSlug) ?? []), result])
     }
+    // Eine nicht vergleichbare Messung verdrängt die gültige ältere nicht.
     return [...byTest.values()]
+      .map((series) => latestComparable(series)!)
       .sort((a, b) => b.performedAt.localeCompare(a.performedAt))
       .slice(0, MAX_ROWS)
   }, [data.results])
 
-  if (latest.length === 0) {
+  const excluded = nothingExcluded()
+  for (const result of data.results) {
+    const reason = unusableReason(result)
+    if (reason) excluded[reason]++
+  }
+
+  if (data.results.length === 0) {
     return (
       <>
         <BackLink />
@@ -168,6 +179,7 @@ export function OnePagerScreen() {
                 const test = getTest(result.testSlug)
                 const rating = rateResult(result, context)
                 const change = judgedChange(data.results, result, context)
+                const unusable = unusableReason(result) != null
                 return (
                   <tr key={result.id} className="border-b border-line/50">
                     <td className="py-1 pr-2">{pick(test?.name, locale) ?? result.testSlug}</td>
@@ -183,10 +195,12 @@ export function OnePagerScreen() {
                       <RuleStatusNote result={result} context={context} />
                     </td>
                     <td className="py-1 text-ink-secondary">
-                      {change.verdict === 'first'
+                      {unusable
+                        ? t('protocol.notComparableShort')
+                        : change.verdict === 'first'
                         ? t('onePager.noChange')
                         : `${formatChange(result.testSlug, change, locale)} · ${t(`athleteToday.changes.verdict.${change.verdict}`)}`}
-                      {change.verdict !== 'first' && <JudgedLimit result={result} judged={change} />}
+                      {!unusable && change.verdict !== 'first' && <JudgedLimit result={result} judged={change} />}
                     </td>
                   </tr>
                 )
@@ -195,6 +209,14 @@ export function OnePagerScreen() {
           </table>
           </div>
         </section>
+
+        {excluded.noValue + excluded.incomparable > 0 && (
+          <section className="mt-4" data-testid="onepager-excluded">
+            <h2 className="label-tag">{t('exclusion.title')}</h2>
+            <ExclusionLines excluded={excluded} />
+            <WithoutValueList results={data.results} profile={data.profile} />
+          </section>
+        )}
 
         {/* --- Was das hier nicht ist ------------------------------------- */}
         <footer className="mt-4 border-t border-line pt-2">

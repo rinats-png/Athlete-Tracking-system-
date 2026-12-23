@@ -100,7 +100,7 @@ export function planStimuli(mode: ReactionMode, seed: number): PlannedStimulus[]
 
 /**
  * Bildwiederholrate aus gemessenen Bildabständen (ms), auf eine übliche Rate
- * gerundet, wenn sie innerhalb von 5 % liegt — sonst ganzzahlig. So trägt
+ * gerundet (die nächstliegende), wenn sie innerhalb von 5 % liegt — sonst ganzzahlig. So trägt
  * dasselbe Gerät an zwei Tagen dieselbe Angabe.
  */
 export function refreshHz(frameIntervalsMs: number[]): number | null {
@@ -108,8 +108,8 @@ export function refreshHz(frameIntervalsMs: number[]): number | null {
   if (xs.length < 5) return null
   const hz = 1000 / median(xs)
   const common = [30, 48, 50, 60, 72, 75, 90, 100, 120, 144, 165, 240]
-  const near = common.find((c) => Math.abs(hz - c) / c <= 0.05)
-  return near ?? Math.round(hz)
+  const near = common.reduce((a, b) => (Math.abs(hz - b) / b < Math.abs(hz - a) / a ? b : a))
+  return Math.abs(hz - near) / near <= 0.05 ? near : Math.round(hz)
 }
 
 /** Geräteangabe zum Mitspeichern (höchstens 80 Zeichen, Feld `context.equipment`). */

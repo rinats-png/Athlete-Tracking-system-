@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { REFERENCES } from '../src/data/references'
 import { getTest, TEST_CATALOG } from '../src/data/testCatalog'
@@ -57,6 +58,7 @@ const WECHSEL: [string, string, Record<string, number>, Record<string, number>][
   ['grace', 'durationSeconds', { workoutLoad: 1 }, { workoutLoad: 2 }],
   ['bronco_shuttle_1200m', 'durationSeconds', { broncoForm: 1 }, { broncoForm: 2 }],
   ['shuttle_5x5m', 'durationSeconds', { lineRule: 1 }, { lineRule: 2 }],
+  ['shuttle_5x5m', 'durationSeconds', { lineRule: 1 }, { lineRule: 3 }],
   ['inverted_row_max_reps', 'reps', { rowForm: 1 }, { rowForm: 2 }],
   ['strength_10rm', 'total10RmKg', { pressExercise: 1 }, { pressExercise: 2 }],
   ['farmers_carry', 'durationSeconds', { carryForm: 1 }, { carryForm: 2 }],
@@ -88,12 +90,15 @@ test.describe('Fachlogik', () => {
       expect(hasErrors(valueIssues(t, f.key, 9))).toBe(true)
       expect(Object.keys(de.fields)).toContain(f.key)
     }
+    // Neuere Varianten stehen im nachgeladenen Zusatzwörterbuch; doppelt steht keine da.
+    const extra = JSON.parse(readFileSync('src/i18n/de.extra.json', 'utf8'))
+    const namen = (d: unknown, key: string) => Object.keys((d as Record<string, object | undefined>)[key] ?? {})
     for (const [key, codes] of Object.entries(VARIANT_CODES))
-      expect(Object.keys((de.variants as unknown as Record<string, object>)[key])).toEqual(Object.keys(codes))
+      expect([...namen(de.variants, key), ...namen(extra.variants, key)].sort(), key).toEqual(Object.keys(codes).sort())
   })
 
   for (const [slug, metric, a, b] of WECHSEL) {
-    test(`${slug}: andere Variante ist weder Veränderung noch Bestwert, dieselbe schon`, () => {
+    test(`${slug} ${JSON.stringify(a)}/${JSON.stringify(b)}: andere Variante ist weder Veränderung noch Bestwert, dieselbe schon`, () => {
       const old = result('a', slug, '2026-01-01', 40, { [metric]: 40, ...PFLICHT[slug], ...a })
       const next = result('b', slug, '2026-02-01', 50, { [metric]: 50, ...PFLICHT[slug], ...b })
       const again = result('c', slug, '2026-03-01', 45, { [metric]: 45, ...PFLICHT[slug], ...a })

@@ -178,11 +178,45 @@ jobs:
             test-results/
           retention-days: 7
 
+  # Bau wie die Auslieferung: Vorschau an (netlify.toml), automatische Empfehlungen aus.
+  # Die Browserfälle oben fahren einen anderen Bau und sehen diese Fassung nicht.
+  auslieferung:
+    name: Bau wie die Auslieferung
+    needs: tor
+    if: needs.tor.outputs.nurtor != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
+      - name: Browser bereitstellen
+        run: npx playwright install --with-deps chromium
+
+      - name: Bauen ohne automatische Empfehlungen
+        env:
+          VITE_PLAN_ADVICE: 'off'
+        run: bash scripts/cloud/bau.sh /tmp/kydon-auslieferung
+
+      - name: Empfehlungen aus, Bestand bedienbar
+        env:
+          KYDON_DIST: /tmp/kydon-auslieferung
+        run: >
+          npx playwright test --project=phone tests/empfehlungenAus.spec.ts tests/regel11Schalter.spec.ts
+          tests/planTemplates.spec.ts tests/planHub.spec.ts tests/trainingBlock.spec.ts tests/methodenDurchfuehrung.spec.ts
+
   # Ein einziges Ergebnis für den ganzen Lauf, mit offener Angabe des Umfangs.
   gate:
     name: gate
     if: always()
-    needs: [tor, browser]
+    needs: [tor, browser, auslieferung]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -192,9 +226,10 @@ jobs:
           NURTOR: ${{ needs.tor.outputs.nurtor }}
           TOR: ${{ needs.tor.result }}
           BROWSER: ${{ needs.browser.result }}
+          AUSL: ${{ needs.auslieferung.result }}
         run: |
           {
-            echo "Schnelles Tor: $TOR. Browserfälle: $BROWSER."
+            echo "Schnelles Tor: $TOR. Browserfälle: $BROWSER. Bau wie die Auslieferung: $AUSL."
             if [ "$VOLL" = "true" ]; then
               echo "Umfang: VOLLSTÄNDIG (desktop und phone, 10 Teile)."
             elif [ "$NURTOR" = "true" ]; then
@@ -204,4 +239,4 @@ jobs:
             fi
           } >> "$GITHUB_STEP_SUMMARY"
           [ "$TOR" = "success" ] || exit 1
-          if [ "$NURTOR" = "true" ]; then [ "$BROWSER" = "skipped" ]; else [ "$BROWSER" = "success" ]; fi
+          if [ "$NURTOR" = "true" ]; then [ "$BROWSER" = "skipped" ]; else [ "$BROWSER" = "success" ] && [ "$AUSL" = "success" ]; fi

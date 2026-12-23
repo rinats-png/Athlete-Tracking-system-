@@ -207,6 +207,32 @@ export const COMBAT_TESTS: TestBlueprint[] = [
     equipmentIds: [['partner'], ['mat']],
     equipment: { de: 'Partner, Matte', en: 'Partner, mat' },
   },
+  /**
+   * Eigener Durchgang, nicht die Zwischensumme der 60 s (K-029). Aufbau angelehnt an
+   * Venckunas 2024 (doi 10.3390/sports12090231, 12 Elite-Boxer); deren Zahlen sind
+   * weder Norm noch Vergleich.
+   */
+  {
+    slug: 'straight_punches_30s',
+    primaryMetric: 'reps',
+    primaryUnit: 'Schläge',
+    fields: [
+      { key: 'reps', type: 'integer', unit: 'Schläge', required: true, min: 0, max: 300 },
+      { key: 'maxHeartRate', type: 'integer', unit: 'bpm', required: false, min: 80, max: 240 },
+      { key: 'rpe', type: 'rpe', required: false, min: 1, max: 10 },
+    ],
+    protocol: { mode: 'countdown', durationSeconds: 30 },
+    requiresBodyWeight: false,
+    derivedMetrics: [],
+    variant: { action: 'punch', durationSeconds: 30 },
+    sortOrder: 507,
+    name: { de: "Gerade Schläge 30 s", en: "Straight punches 30 s" },
+    shortName: { de: "Gerade Schläge 30 s", en: "Straight punches 30 s" },
+    summary: { de: "Maximale Zahl gerader Schläge in 30 Sekunden. Ein eigener Test, nicht die erste Hälfte des 60-Sekunden-Tests. Vergleichswerte gibt es nicht, nur den eigenen Verlauf.", en: "Maximum straight punches in 30 seconds. A test of its own, not the first half of the 60-second test. There are no comparison values, only your own trend." },
+    instructions: { de: "30 Sekunden gerade Schläge am Sandsack, links und rechts im Wechsel, so viele wie möglich bei voller Ausführung. Haken, Aufwärtshaken und halbe Schläge zählen nicht. Sackgewicht und Handschuhe in der Notiz festhalten. Gezählt wird die Zahl, nicht die Härte: Schlagkraft misst dieser Test nicht.", en: "30 seconds of straight punches on the heavy bag, left and right alternating, as many as possible with full execution. Hooks, uppercuts and half punches do not count. Record bag weight and gloves in the note. What is counted is the number, not the force: this test does not measure striking power." },
+    equipmentIds: [['heavy_bag'], ['counter']],
+    equipment: { de: 'Sandsack, Handschuhe, Zähler', en: 'Heavy bag, gloves, counter' },
+  },
   strikeTest({
     slug: 'punch_test_60s',
     sortOrder: 504,
@@ -249,8 +275,8 @@ export const COMBAT_TESTS: TestBlueprint[] = [
     name: { de: 'Unterarmstütz (isometrisch)', en: 'Plank hold' },
     shortName: { de: 'Unterarmstütz', en: 'Plank' },
     summary: {
-      de: 'Isometrische Rumpfausdauer. In Kampfsport, Trail und Ausdauerdisziplinen die Grösse, an der der Wirkungsgrad über die Dauer hängt.',
-      en: 'Isometric trunk endurance. In combat sports, trail and endurance disciplines the quantity that efficiency over duration depends on.',
+      de: 'Isometrische Rumpfausdauer.',
+      en: 'Isometric trunk endurance.',
     },
     instructions: {
       de: 'Unterarme und Fussspitzen, Körper in einer Linie. Gemessen wird bis zum ersten sichtbaren Absinken der Hüfte, nicht bis zum Abbruch. Wird eine Korrektur erlaubt und erst beim zweiten Absinken gestoppt, gib das unter «Abbruchregel» an.',
@@ -319,8 +345,8 @@ export const LOADED_TESTS: TestBlueprint[] = [
   ),
   loadedTask(
     'sled_push', 521, 'Sled Push', 'Sled push', 'Sled Push', 5, 600,
-    'Schieben eines beladenen Schlittens. Reine konzentrische Beinarbeit ohne exzentrischen Anteil, dadurch wenig muskelkatererzeugend und häufig testbar.',
-    'Pushing a loaded sled. Purely concentric leg work with no eccentric component, hence little soreness and frequently testable.',
+    'Schieben eines beladenen Schlittens. Reine konzentrische Beinarbeit ohne exzentrischen Anteil.',
+    'Pushing a loaded sled. Purely concentric leg work with no eccentric component.',
     'Schlitten mit fester Zuladung über eine vermessene Strecke schieben. Untergrund in der Notiz festhalten — Kunstrasen und Beton können sich unterscheiden.',
     'Push a sled with fixed load over a measured distance. Record the surface in the note — turf and concrete can differ.',
     'Schlitten, Gewichtsscheiben, vermessene Strecke',
@@ -349,8 +375,8 @@ export const LOADED_TESTS: TestBlueprint[] = [
   ),
   loadedTask(
     'loaded_march', 524, 'Marsch unter Last', 'Loaded march', 'Marsch', 600, 86400,
-    'Gehen oder Laufen mit Rucksacklast über lange Distanz. Die Kombination aus Zusatzlast und Dauer unterscheidet das militärische Profil von jedem Sportprofil.',
-    'Walking or running with pack load over long distance. The combination of added load and duration separates the military profile from any sporting one.',
+    'Gehen oder Laufen mit Rucksacklast über lange Distanz.',
+    'Walking or running with pack load over long distance.',
     'Feste Strecke mit fester Last, so schnell wie möglich. Last, Strecke und Höhenmeter müssen zwischen zwei Messungen gleich sein.',
     'A fixed route with fixed load, as fast as possible. Load, distance and elevation must match between measurements.',
     'Rucksack mit definierter Last, vermessene Strecke',
@@ -444,8 +470,8 @@ export const HYBRID_TESTS: TestBlueprint[] = [
 
 export const ENDURANCE_SPORT_TESTS: TestBlueprint[] = [
   timeTrial(
-    'run_10k', 540, 10000, 1500, 14400, '10 km Lauf', '10 km run', '10 km', 'Nahe an der Schwelle über die volle Distanz.',
-    'Close to threshold over the whole distance.',
+    'run_10k', 540, 10000, 1500, 14400, '10 km Lauf', '10 km run', '10 km', 'Zeitlauf über 10 km.',
+    'A 10 km time trial.',
     'Vermessene flache Strecke oder Bahn, gleichmässig eingeteilt. An einem anderen Tag als andere Ausdauertests durchführen.',
     'Measured flat route or track, evenly paced. Perform on a different day from other endurance tests.',
     'Vermessene Strecke, Stoppuhr', 'Measured route, stopwatch', [['measured_course'], ['stopwatch']], ['avg_pace_s_per_km'],
@@ -624,8 +650,8 @@ export const ENDURANCE_SPORT_TESTS: TestBlueprint[] = [
     name: { de: 'Laktatstufentest', en: 'Lactate step test' },
     shortName: { de: 'Laktattest', en: 'Lactate test' },
     summary: {
-      de: 'Stufentest mit Laktatmessung. Trennt die Schwelle von der maximalen Sauerstoffaufnahme — das leistet kein Feldtest. Braucht Messgerät und Betreuung.',
-      en: 'A step test with lactate sampling. Separates threshold from maximal oxygen uptake — no field test does that. Requires equipment and supervision.',
+      de: 'Stufentest mit Laktatmessung zur Bestimmung der Schwelle. Braucht Messgerät und Betreuung.',
+      en: 'A step test with lactate sampling to determine the threshold. Requires equipment and supervision.',
     },
     instructions: {
       de: 'Stufen von 3–5 Minuten mit fester Steigerung, Blutentnahme am Ende jeder Stufe. Erfasst wird das Ergebnis der Auswertung: Geschwindigkeit an der Schwelle. Stufenlänge und Schwellenmodell in der Notiz festhalten — ohne sie sind zwei Tests nicht vergleichbar.',
@@ -641,8 +667,8 @@ const SWIM_VARIANTS = [variantField('raceTime'), variantField('poolLengthM')]
 
 export const SWIM_TESTS: TestBlueprint[] = [
   timeTrial(
-    'swim_100m', 560, 100, 25, 900, '100 m Schwimmen', '100 m swim', '100 m', 'Kurzdistanz mit hohem anaeroben Anteil. Trennt Schwimmer mit gleicher Grundlagenausdauer über Antritt und Wendetechnik.',
-    'A short distance with a high anaerobic share. Separates swimmers of equal aerobic base through start and turn technique.',
+    'swim_100m', 560, 100, 25, 900, '100 m Schwimmen', '100 m swim', '100 m', 'Kurzdistanz mit hohem anaeroben Anteil.',
+    'A short distance with a high anaerobic share.',
     'Freistil aus dem Startsprung, maximale Zeit. Bahnlänge angeben: Kurz- und Langbahn sind nicht direkt vergleichbar.',
     'Freestyle from a dive start, maximal effort. State the pool length: short and long course are not directly comparable.',
     'Schwimmbahn, Stoppuhr', 'Pool lane, stopwatch',

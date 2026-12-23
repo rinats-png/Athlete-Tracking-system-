@@ -18,6 +18,7 @@ import { DecimalInput } from '@/components/ui/DecimalInput'
 import { localDay } from '@/domain/diary'
 import { withoutMotion } from '@/domain/motionRecord'
 import { MAX_SET_REPS } from '@/domain/setLog'
+import { MAX_SETS_PER_EXERCISE } from '@/domain/setLog'
 
 /**
  * Eine Einheit erfassen — ohne Tabelle.
@@ -251,14 +252,15 @@ export function WorkoutEditor({
               })}
             </ol>
             <div className="flex flex-wrap gap-2 border-t border-line px-3 py-2">
-              <Button variant="outline" size="sm" onClick={() => addSet(ex, true)} disabled={ex.sets.length >= 20}>
+              <Button variant="outline" size="sm" onClick={() => addSet(ex, true)} disabled={ex.sets.length >= MAX_SETS_PER_EXERCISE}>
                 <Copy size={13} aria-hidden />
                 {t('training.editor.repeatSet')}
               </Button>
-              <Button variant="ghost" size="sm" onClick={() => addSet(ex, false)} disabled={ex.sets.length >= 20}>
+              <Button variant="ghost" size="sm" onClick={() => addSet(ex, false)} disabled={ex.sets.length >= MAX_SETS_PER_EXERCISE}>
                 <Plus size={13} aria-hidden />
                 {t('training.editor.newSet')}
               </Button>
+              {ex.sets.length >= MAX_SETS_PER_EXERCISE && <p className="basis-full text-[12px] text-ink-secondary" data-testid="editor-sets-max">{t('setlog.max.exercise', { max: MAX_SETS_PER_EXERCISE })}</p>}
             </div>
           </section>
         )

@@ -226,9 +226,8 @@ test.describe('Schwebende Navigation', () => {
 
     const buttons = nav!.getByRole('button')
     await expect(buttons).toHaveCount(4)
-    const plan = ['preview', 'on'].includes(process.env.VITE_TRAINING_PLAN ?? '')
     const names = await buttons.evaluateAll((els) => els.map((el) => (el.getAttribute('aria-label') ?? el.textContent ?? '').replace(/\u00ad/g, '')))
-    expect(names).toEqual(['Übersicht', 'Messen', 'Leistungsprofil', plan ? 'Entwickeln' : 'Profil'])
+    expect(names).toEqual(['Übersicht', 'Messen', 'Leistungsprofil', 'Entwickeln'])
     // Treffflächen mindestens 44 px und überlappungsfrei.
     const boxes = await buttons.evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return [r.left, r.right, r.width, r.height] }))
     for (const [, , w, h] of boxes) expect(Math.min(w, h)).toBeGreaterThanOrEqual(43.5)
@@ -415,14 +414,16 @@ test.describe('Performance Journey', () => {
 })
 
 test('Leiste: jeder Eintrag führt auf seine eigene Adresse, für Athlet und Trainer', async () => {
-  const { dockItemsFor, pathForNavKey } = await import('../src/features/dashboard/BottomNav')
+  const { dockItemsFor, headerProfileFor, pathForNavKey } = await import('../src/features/dashboard/BottomNav')
   for (const role of ['solo', 'coach'] as const) {
     const items = dockItemsFor(role)
     for (const item of items) expect(pathForNavKey(item.key), `${role} ${item.key}`).toBe(item.path)
     expect(new Set(items.map((i) => i.path)).size, `${role}: keine Adresse doppelt`).toBe(items.length)
     expect(items).toHaveLength(role === 'coach' ? 5 : 4)
-    expect(items.at(-1)!.path, 'Profil rechts, mit Zugang zu Mehr').toBe('/profil')
-    expect(items.at(-1)!.alsoMatches).toContain('/mehr')
+    // Athlet: das Profil sitzt in der Kopfzeile; Trainer: rechts in der Leiste.
+    const profile = role === 'coach' ? items.at(-1)! : headerProfileFor(role)
+    expect(profile.path, 'Profil, mit Zugang zu Mehr').toBe('/profil')
+    expect(profile.alsoMatches).toContain('/mehr')
   }
 })
 

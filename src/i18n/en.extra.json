@@ -1,4 +1,15 @@
 {
+  "exclusion": {
+    "used_one": "From {{count}} value",
+    "used_other": "From {{count}} values",
+    "noValue": "{{count}} without a valid value",
+    "incomparable": "{{count}} not comparable (missing or unverifiable detail)",
+    "outdated": "{{count}} under an earlier instruction",
+    "method": "{{count}} measured differently",
+    "older": "{{count}} time(s) an older measurement counts, the latest is left out",
+    "unused": "Measured, not included",
+    "title": "Not included"
+  },
   "evaluation": {
     "gap": {
       "no_norm": "There is no verified norm for this test.",
@@ -20,17 +31,19 @@
     "deviation": {
       "pull_up_max_reps": "Different procedure: in the source, people pulled up on a beam, not a bar.",
       "vertical_jump_reach": "Procedure not fully known: the source does not state the number of attempts, the scoring or the arm swing.",
-      "judogi_chin_up_reps": "Different procedure: the source counts at maximum elbow flexion, the app only with the chin above grip height.",
       "shuttle_5x5m": "Procedure not fully known: the source does not state how time was taken or how the run started.",
-      "seated_med_ball_throw": "Different procedure: the source uses the best of two attempts, the app the best of three. It does not state leg position or measuring point."
+      "seated_med_ball_throw": "Procedure not fully known: the source states neither the leg position nor the measuring point."
     },
-    "rank": "Rank about {{rank}} of 100, possible range {{from}} to {{to}}",
-    "rankNote": "The range reflects only the number of people in the group, not the variation of your own measurement."
+    "class": {
+      "modelled": "Modelled reference: the source calculated these values with a statistical model and did not count them directly from the people measured. They are not a norm.",
+      "simulated": "Modelled reference: the source simulated individual values from the means and spreads of other studies and fitted a model to them. They are not a norm."
+    },
+    "attempts": "Different number of attempts: {{source}} in the source, {{app}} in the app. On average, more attempts slightly improve the best value."
   },
   "observation": {
     "title": "Observations",
     "intro": "Numbers that are not performance: recovery, environment, sensors, body, screening. They are recorded and shown over time — but never rated and never counted into the performance profile.",
-    "why": "No sound norm exists for any of these values. Putting a “weak” to “elite” scale on them would be invented — and here it could have health consequences.",
+    "why": "KYDON has no norm and no grade for these values. Where suitable studies exist, a group value is shown for orientation.",
     "noMedical": "KYDON does not interpret these values. What a laboratory value means is a doctor’s call, not a sports app’s.",
     "add": "Record value",
     "value": "Value",
@@ -139,6 +152,13 @@
       "dxa_fat_mass_percent": "Body fat share from a DXA scan. Do not mix DXA and BIA: only compare values from the same method and device; note hydration and time in the note.",
       "bia_fat_mass_percent": "Body fat share from a bioimpedance measurement. Only comparable with the same device, time of day and similar hydration; do not mix with DXA.",
       "rmr_kcal_day": "The energy the body uses at rest, measured by indirect calorimetry, in kcal per day. Only comparable with the same device, fasting time and time of day; not a performance measure."
+    },
+    "orientation": {
+      "title": "For orientation: values from studies",
+      "median": "Median {{median}} out of {{max}} points, {{n}} people",
+      "note": "Purely an observation of these groups: no norm, no grade, no cut-off and no statement about injuries.",
+      "source": "Source: {{source}}",
+      "fms_hockey": "Professional ice hockey players in Poland, men aged 18 to 38. Before warm-up, pain scores 0 points."
     }
   },
   "procedure": {
@@ -332,7 +352,6 @@
   "meaning": {
     "title": "What does this mean?",
     "hint": "Computed from your measurements and, where there is one, from the named comparison group. None of it is a medical statement.",
-    "percentile": "Of 100 values in the group “{{group}}”, roughly {{below}} would be below your value and {{above}} above it.",
     "band": "The source assigns this value to the band “{{band}}”, relative to {{group}}. It yields no percentile.",
     "noReference": "There is no published comparison group for this test. The value says something about you compared with yourself — and the app claims nothing more here.",
     "changeFirst": "No earlier measurement yet: from the second one you see the difference, from the fifth also whether it is more than your usual variation.",
@@ -351,19 +370,19 @@
       "median": "Group median: {{median}}",
       "alone": "Nobody else in the roster has measured this test yet. From two measurements, a comparison appears here."
     },
-    "percentileModel": "Estimate from mean and spread: out of 100 values in the group “{{group}}”, about ≈{{below}} would be below your value and ≈{{above}} above it.",
     "limitSwim": "To keep the next measurement comparable: same pool, stroke, start type, timing and time of day.",
     "changeFirstProtocol": "No earlier measurement under the same conditions yet. Measurements with a different method, protocol or load do not show a change in you, but a different measurement.",
-    "percentileLower": "Of 100 values in the group “{{group}}”, roughly {{above}} would be above your value and {{below}} below it. Here the lower value is the better one.",
-    "percentileModelLower": "Estimate from mean and spread: out of 100 values in the group “{{group}}”, about ≈{{above}} would be above your value and ≈{{below}} below it. Here the lower value is the better one.",
-    "changeNoBasis": "Whether the difference is more than your usual variation cannot be said this time. You will find the reason under “Your development”."
+    "changeNoBasis": "Whether the difference is more than your usual variation cannot be said this time. You will find the reason under “Your development”.",
+    "rankBetween": "In the group “{{group}}”, between {{from}} and {{to}} out of 100 people perform worse than you.",
+    "rankAbove": "In the group “{{group}}”, at least {{from}} out of 100 people perform worse than you. The source is no more precise.",
+    "rankBelow": "In the group “{{group}}”, at most {{to}} out of 100 people perform worse than you. The source is no more precise."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Mean velocity over the distance. In short sprints from a standing start it also contains the acceleration phase.",
     "fatigue_index_percent": "The drop in performance across the effort, in percent. It describes the course within this one test, not fatigability in general.",
     "ftp_watt": "The power sustainable over a longer period, estimated from a 20-minute segment. It depends on the power meter used.",
     "grip_asymmetry_percent": "The difference between both hands, in percent. A side difference is an observation, not a diagnosis.",
-    "grip_relative": "Grip strength per kilogram of body weight. Comparable only with the same device and the same arm position.",
+    "grip_relative": "Right-hand grip strength per kilogram of body weight. Comparable only with the same device and the same arm position.",
     "hr_drift_percent": "How much heart rate rises at constant pace. Heat, hydration and daily form shift the value independently of endurance.",
     "one_rm_kg": "The load that can be moved once. Estimated from several repetitions, it is a computed value, not a lifted weight.",
     "relative_strength_bw": "Load relative to body weight. It also rises when only body weight falls — which is why it stands beside the absolute load, not in its place.",
@@ -868,7 +887,7 @@
     "summaryGaps": "Not measured: {{axes}}. These axes are missing from this session's profile.",
     "stillOpen": "Still open: {{tests}}",
     "partOf": "Part of the assessment “{{title}}”",
-    "disclaimer": "KYDON is not medical diagnostics. The values describe athletic performance and are neither a diagnosis nor a treatment recommendation. The stored reference values are provisional placeholders and have not yet been reconciled against a published normative sample.",
+    "disclaimer": "KYDON is not medical diagnostics. The values describe athletic performance and are neither a diagnosis nor a treatment recommendation. The reference values come from published sources or datasets. They apply only to the group and test procedure studied there and are a basis for comparison, not a physiological limit. Where no suitable source exists, there is no norm comparison.",
     "status": {
       "planned": "Planned",
       "in_progress": "In progress",
@@ -925,7 +944,7 @@
     "date": "Date",
     "method": "On the method",
     "methodConfidence": "Confidence is composed in equal parts of axis coverage, recency, data quality and depth. It is unweighted because a weighting could not be justified.",
-    "methodNorms": "Each percentile refers to the comparison group named next to the value. Percentiles marked ≈ are estimated from the source's mean and spread. Percentiles from different groups are not combined.",
+    "methodNorms": "Each percentile refers to the comparison group named next to the value. Percentiles from different groups are not combined.",
     "methodDerived": "Derived values: 1RM by Epley, VO2max by Cooper from running distance. Both are estimation formulas; their spread grows with the number of repetitions and with uneven terrain respectively.",
     "branding": "Customise report",
     "brandingHint": "Name and logo for printed reports.",
@@ -951,6 +970,7 @@
     "comparison": "Comparison",
     "selfOnly": "no comparison group, only your own values",
     "anchorOnly": "reference point without a level",
+    "modelledOnly": "modelled reference without a level",
     "notMeasured": "Not measured: {{names}}. A missing test is not rated."
   },
   "analysis": {
@@ -1065,7 +1085,6 @@
     "derived": "Derived metrics",
     "note": "Note",
     "dataQuality": "Data quality",
-    "percentileTop": "Percentile >99",
     "photoAdd": "Photograph or choose a record",
     "photoWorking": "Shrinking image …",
     "photoRemove": "Remove record",
@@ -1111,7 +1130,13 @@
       "3": "Second quarter from the top within the competition field",
       "4": "Top quarter within the competition field"
     },
-    "readByAi": "Values read or calculated twice from the source by an AI, not yet checked by a specialist."
+    "readByAi": "Values read or calculated twice from the source by an AI, not yet checked by a specialist.",
+    "modelledRange": "{{range}} · modelled reference",
+    "quarterEdge": {
+      "1": "Between the bottom quarter and the second quarter from the bottom. With {{persons}} people, this cannot be stated more precisely.",
+      "2": "Between the two middle quarters. With {{persons}} people, this cannot be stated more precisely.",
+      "3": "Between the second quarter from the top and the top quarter. With {{persons}} people, this cannot be stated more precisely."
+    }
   },
   "reminders": {
     "eyebrow": "History",
@@ -2750,6 +2775,7 @@
       "tooOld": "The last imported run is over a year old; the analysis covers only the last 365 days.",
       "sourceNote": "All values are calculated from your imported sessions on this device.",
       "form": {
+        "estimatedRest": "Without your own resting heart rate in the profile, the load of {{n}} sessions with heart rate is an estimate (assumed: 50).",
         "title": "Form curve",
         "sub": "Fitness and fatigue from your load",
         "words": {
@@ -2789,20 +2815,22 @@
       "week": {
         "title": "Weekly volume",
         "sub": "Kilometres per week and weeks with at least three runs",
-        "noGoal": "No weekly goal can be derived yet",
-        "ringsAlt": "This week {{week}} percent of the distance target; weeks with at least three runs: {{hits}} of {{weeks}}",
+        "noGoal": "No four-week average yet",
+        "ringsAlt": "This week {{week}} percent of the average of the last four weeks; weeks with at least three runs: {{hits}} of {{weeks}}",
         "ringWeek": "This week",
         "ringConsistency": "Recent weeks with 3+ runs",
-        "derived": "The goal is derived from your recent weeks, not preset.",
+        "derived": "The comparison is the average of your last four completed weeks, not a goal.",
         "w12": "12 weeks",
         "w26": "26 weeks",
         "w52": "52 weeks",
         "barsAlt": "Weekly kilometres, this week {{km}} km",
-        "goalLine": "Weekly goal {{km}} km",
+        "goalLine": "Average of the last four weeks: {{km}} km",
         "active": "Active days",
         "ringsAltNoGoal": "Weeks with at least three runs: {{hits}} of {{weeks}}"
       },
       "pred": {
+        "timeTotal": "Calculated with the total time {{total}}; moving time was {{moving}}.",
+        "timeMoving": "This run has no total time: calculated with moving time.",
         "title": "Race forecast",
         "sub": "From your latest race in the last 150 days, otherwise your strongest run: VDOT {{vdot}} ({{km}} km on {{date}})",
         "half": "Half marathon",
@@ -2843,6 +2871,8 @@
         "alt": "Runs by weekday"
       },
       "rec": {
+        "movingOnly": "moving time",
+        "movingAlso": "moving {{time}}",
         "title": "Records",
         "longest": "Longest run",
         "week": "Biggest week",
@@ -4119,7 +4149,8 @@
       "eq_sled": "Sled",
       "eq_smith_machine": "Smith machine",
       "eq_stability_ball": "Stability ball",
-      "eq_track": "Track"
+      "eq_track": "Track",
+      "eq_rings": "Gymnastic rings"
     },
     "cat": {
       "STR_BAR": "Barbell strength",
@@ -4232,9 +4263,10 @@
     "methodNote": {
       "warmup": "Moving stretches shortly before effort went along with a small, short-lived performance gain on average.",
       "handball": "Handball: a shoulder programme in the warm-up helped elite teams a little; a second study in amateurs found no difference.",
-      "wrestling": "Wrestling: in 20 juniors, extra trunk training improved bridging and the overhead throw. The study is small.",
+      "wrestling": "Wrestling: in 20 juniors, extra trunk training improved bridging and the overhead medicine ball throw. The study is small.",
       "running": "Running: beginners had fewer leg injuries with supervised hip and trunk training than with stretching. Without supervision this is open."
     },
+    "doseNote": "Times, distances and repetitions in the description are our own suggestion, not a proven dose. Not yet reviewed by an expert.",
     "safetyTitle": "Safety note",
     "safetyRule": "KYDON rule, not scientifically reviewed."
   },
@@ -4380,7 +4412,10 @@
       "too_easy": "Your feedback ({{n}}) says: rather easy. Whether to change anything is up to you or your coach.",
       "too_hard": "Your feedback ({{n}}) says: rather hard. Suggestion: a little easier.",
       "pain": "You reported pain. Increases are locked; suggestion: a little easier. If complaints persist, see a doctor.",
-      "too_easy_held": "Your feedback ({{n}}) says: rather easy. KYDON does not suggest an increase here."
+      "easy_minor": "Your feedback ({{n}}) says: rather easy. Under 18, the app does not suggest an increase. Talk it over with the professional who supervises your training.",
+      "too_easy_held": "Your feedback ({{n}}) says: rather easy. KYDON does not suggest an increase here.",
+      "pain_held": "You reported pain. Increases are locked. If it persists, get it checked by a doctor.",
+      "too_hard_held": "Your feedback ({{n}}) says: rather hard. KYDON makes no suggestion from it here."
     },
     "useSuggestion": "View suggestion ({{pct}} %)",
     "manual": "Your own wish",
@@ -4407,6 +4442,7 @@
   },
   "setlog": {
     "invalid": "{{field}}: only {{min}} to {{max}}. Nothing was changed, the set is still open.",
+    "missing": "One entry is missing ({{field}}). The set is still open and only counts once you add it.",
     "title": "Set log",
     "count": "Sets logged: {{n}}",
     "note": "Tick a set once it is done. Prefilled numbers only count once ticked.",
@@ -4459,6 +4495,19 @@
       "source": "2-for-2 rule, NSCA (Haff & Triplett 2016). Applied in studies, but its effect has not been tested. Not yet reviewed by an expert.",
       "short": "Not a recommendation: whether to add load is your call, and only with clean technique."
     },
+    "double": {
+      "title": "Preview · unreviewed: Reps first, then load",
+      "raise": "Last time {{reps}} with {{kg}} kg: every set at the top of the range ({{target}}), at least {{rir}} reps in reserve. If your technique was clean, a small step up in load is an option. How much is up to you.",
+      "hold": "Last time {{reps}} with {{kg}} kg. Stay at this load until all planned sets reach {{target}} reps.",
+      "close": "Last time {{reps}} with {{kg}} kg: top of the range reached, but with fewer than {{rir}} reps in reserve. Stay at this load for now.",
+      "reserve": "Last time {{reps}} with {{kg}} kg: top of the range reached. Today, enter under RIR how many more reps would have been possible in each set. Only then can the next step be judged. The number is an estimate.",
+      "source": "Our own practice rule: no source has tested it, and expert review is pending. Related: Larsen et al. 2021, Plotkin et al. 2022."
+    },
+    "youth": {
+      "title": "Technique first, then more load",
+      "why": "Children and teenagers should do strength training only under the supervision of a qualified adult professional. Add load only once that professional considers your technique safe, never based on numbers or age alone.",
+      "source": "Preview, not yet reviewed by an expert. Related: Chaabene et al. 2025."
+    },
     "superset": "Superset {{letter}}",
     "gear": "What do you have here?",
     "gearNone": "Nothing selected: all substitutes.",
@@ -4489,15 +4538,23 @@
         "reverse_pyramid": "Reverse pyramid"
       },
       "about": {
-        "gvt_10x10": "Ten sets at the same load, 90 s rest. Log what you manage.",
-        "volume_5x10": "Five sets at the same load, 90 s rest.",
+        "gvt_10x10": "Ten sets of ten at the same load, 90 s rest. In two small studies, ten sets brought no more than five.",
+        "volume_5x10": "Five sets of ten at the same load, 90 s rest. This is how the comparison group trained in two small studies.",
         "cluster": "Three blocks of 3 × 2, 20 s rest within the block, then the full rest.",
         "rest_pause": "One set, 20 s rest, continue at the same load, once more. You enter the reps.",
         "drop_sets": "One set, then lighter without rest. The load is a suggestion, adjust it.",
+        "drop_sets_own": "One set, then lighter without rest. You enter the load of the lighter steps yourself.",
         "pyramid": "12, 10, 8 reps. You set the load for each set.",
         "reverse_pyramid": "8, 10, 12 reps. You set the load for each set."
       },
-      "own": "Rest and set layout are our starting point, everything can be changed."
+      "own": "Rest and set layout are our starting point, everything can be changed.",
+      "tooLong": "{{name}} was not applied because not all sets fit. Sets needed: {{need}}, still free: {{free}}. Delete sets, choose a shorter format or do it in a new workout.",
+      "ownPlain": "Everything can be changed."
+    },
+    "max": {
+      "exercise": "No more than {{max}} sets per exercise.",
+      "delete": "To add a set, delete one first.",
+      "session": "No more than {{max}} sets per workout. Start a new workout for further sets."
     }
   },
   "fit": {
@@ -4573,7 +4630,9 @@
     "rest": "Rest after each set",
     "restDefault": "Rest: default",
     "restN": "{{s}} s rest",
-    "pair": "Alternate with the exercise before"
+    "pair": "Alternate with the exercise before",
+    "warmupAdd": "Put a moving warm-up first",
+    "warmupAbout": "Moving exercises, one set each without rest, one-sided ones per side. They count as warm-up, not as working sets. The selection and repetitions are our own suggestion."
   },
   "storage": {
     "newerTitle": "Newer KYDON version detected",
@@ -4901,15 +4960,15 @@
     },
     "clock": {
       "title": "Rounds and intervals",
-      "intro": "A clock for combat-sport rounds, Tabata, EMOM, AMRAP and intervals. Sound, vibration and voice — the screen stays on.",
+      "intro": "A clock for rounds, every-minute work and intervals. Sound, vibration and voice — the screen stays on.",
       "presets": "Presets",
       "preset": {
         "boxing": "Boxing 12 × 3:00",
         "mma": "MMA 3 × 5:00",
         "grappling": "Grappling 5 × 6:00",
         "tabata": "Tabata",
-        "emom": "EMOM",
-        "amrap": "AMRAP",
+        "emom": "Every minute (EMOM)",
+        "amrap": "Count rounds (AMRAP)",
         "intervals": "Intervals",
         "steady_60_60": "60/60 steady",
         "max_60_60": "60/60 all you can",
@@ -4928,7 +4987,9 @@
         "box_bursts": "Boxing: short bursts",
         "kick_bursts": "Kicks: short bursts",
         "boxing_olympic": "Olympic boxing",
-        "bjj": "BJJ"
+        "bjj": "BJJ",
+        "run_station": "Run + station",
+        "rounds": "Rounds"
       },
       "work": "Work (sec)",
       "total": "Total time (sec)",
@@ -4962,19 +5023,25 @@
       "about": {
         "steady_60_60": "Every round at the same pace. The study was done on a bike.",
         "max_60_60": "As much as you can every round. Not the same as 60/60 steady.",
-        "four_by_four": "Four long intervals with three easy minutes between.",
-        "sit_30_240": "Four sprints with long rests. Very hard, warm up well first.",
-        "blocks_30_15": "Short effort, shorter rest. You set rounds and blocks yourself.",
-        "sprints_30m": "Tap after each sprint, then the rest starts.",
+        "four_by_four": "Four long intervals with three easy minutes between. These times appear in studies.",
+        "sit_30_240": "Four sprints with long rests. Very hard, warm up well first. These times appear in studies.",
+        "blocks_30_15": "Short effort, shorter rest. 30/15 and three minutes between blocks appear in studies. Rounds and blocks are our starting values.",
+        "sprints_30m": "Tap after each sprint, then the rest starts. The maximum time per sprint is our starting value.",
         "for_time": "The clock counts up until every round is tapped.",
         "ladder": "One exercise, the reps go up and back down.",
         "box_bursts": "Five seconds of fast punches on the bag, fifteen seconds easy.",
         "kick_bursts": "Six seconds of kicks, ten seconds rest. The study started with three blocks.",
-        "rules": "Bout time from the rules ({{name}}).",
         "own": "Neutral default. Set rounds, bout time and rest to match your rule book.",
-        "practice": "Common practice format, not taken from a study."
+        "run_station": "Alternate a run and one station, one tap per section. The walk between counts towards the next section. Our own version, not comparable to a race.",
+        "boxing_olympic": "Bout time from the rules ({{name}}) for Elite and U19. U17 boxes 2 minutes.",
+        "start": "Our starting value, not taken from a study. You can change everything.",
+        "timer": "A timer with our starting values, not a training recommendation. You can change everything.",
+        "boxing": "Twelve rounds of three minutes with one minute of rest between.",
+        "mma": "Three rounds of five minutes with one minute of rest between.",
+        "grappling": "Five rounds of six minutes with one minute of rest between.",
+        "tabata": "Eight rounds of 20 seconds of work and 10 seconds of rest. The 1996 training study used seven to eight very hard rounds on a bike.",
+        "kickboxing": "Bout time from the rules ({{name}}) for the ring. On the mat, shorter times apply depending on age and tournament."
       },
-      "source": "Source: {{name}} · not yet reviewed by an expert",
       "cap": "At most (sec)",
       "blocks": "Blocks",
       "roundsPerBlock": "Rounds per block",
@@ -5007,7 +5074,9 @@
       "note": {
         "steps": "Sequence {{steps}}",
         "stepsEach": "Sequence {{steps}} per side",
-        "time": "Time {{time}}"
+        "time": "Time {{time}}",
+        "run": "Run {{times}}",
+        "station": "Station {{times}}"
       },
       "fight": {
         "title": "Side, partner, actions",
@@ -5027,7 +5096,11 @@
         "less": "One action fewer",
         "total": "Actions: {{n}}",
         "count": "Count valid actions"
-      }
+      },
+      "tapRun": "Run done",
+      "runMetres": "Run distance per round (m)",
+      "openWork": "Work ends with a tap (sprint)",
+      "sprintMetres": "Distance per sprint (m)"
     },
     "punch": {
       "enable": "Count punches (microphone, preview)",
@@ -5125,6 +5198,28 @@
     },
     "say": {
       "restOver": "Rest is over"
+    },
+    "report": {
+      "done": "Your complaint and feedback entries are saved with it; the session counts as done in the plan.",
+      "noted": "Your complaint and feedback entries have been added to the session slot that was already done.",
+      "ask": "Your complaint and feedback entries are kept on this device. They are only saved to the plan once you add your effort. A ticked complaint already blocks load increases.",
+      "gone": "The planned session no longer exists. Your complaint and feedback entries are kept on this device only; a ticked complaint blocks load increases here for 14 days.",
+      "noSets": "Ended without ticked sets; the diary shows {{min}} min.",
+      "askTitle": "Effort missing: {{title}} on {{day}}",
+      "askBody": "You entered a complaint or feedback for this session. With your effort rating they are saved to the plan.",
+      "later": "Later"
+    },
+    "unitSave": {
+      "reportNoted": "You entered a complaint or feedback. This session slot is already done in the plan; so that they are not lost, they are added there. This needs your effort rating.",
+      "reportGone": "The planned session no longer exists. Your complaint and feedback entries are not lost, but are kept on this device only; a ticked complaint blocks load increases here for 14 days.",
+      "buttonReport": "Save entries and finish",
+      "report": "You entered a complaint or feedback. So that it is not lost, the session is saved as on completion and counts as done in the plan. This needs your effort rating.",
+      "button": "Save sets and finish",
+      "why": "You can save it here. The sets go to the training log, and the planned session stays open in the plan.",
+      "done": "Saved: {{title}}",
+      "body": "Ended and saved to the training log with {{min}} min, in the diary as “RPE not recorded”. Add the effort in the training log so the session counts towards your load.",
+      "bodyRated": "Ended and saved to the training log with {{min}} min, including your effort.",
+      "note": "Saved and ended by you."
     }
   },
   "search": {
@@ -5147,7 +5242,8 @@
       "test": "Tests",
       "sport": "Sports",
       "plan": "Plans",
-      "exercise": "Exercises"
+      "exercise": "Exercises",
+      "clock": "Timers"
     },
     "focus": {
       "endurance": "Endurance",
@@ -5229,7 +5325,7 @@
     "pause": "Pause",
     "resume": "Resume",
     "stop": "Stop timer",
-    "toClock": "Round timer: rounds, Tabata, EMOM, AMRAP, intervals"
+    "toClock": "Round timer: rounds, every minute, count rounds, intervals"
   },
   "feedback": {
     "hint": {
@@ -6414,6 +6510,7 @@
         "wrongView": "wrong view",
         "romOutlier": "range of motion differs strongly from the others",
         "tempoOutlier": "duration differs strongly from the others",
+        "ambiguous": "not clear which attempts count – please record again",
         "extra": "more than {{max}} reps, not needed"
       },
       "doneTitle": "Reference recorded: {{name}}",
@@ -6591,7 +6688,8 @@
       "age": "age",
       "sex": "sex",
       "level": "performance level",
-      "discipline": "sport"
+      "discipline": "sport",
+      "tester": "tester"
     },
     "title": "Your development",
     "count_one": "{{count}} comparable measurement.",
@@ -6906,6 +7004,7 @@
     "noSportHint": "KYDON then suggests exactly the tests measured for your discipline."
   },
   "historyHome": {
+    "rateRenamed": "The series starts again: for this screen the app now reports {{now}} Hz instead of {{before}} Hz. Earlier measurements are kept but not compared with the new ones.",
     "eyebrow": "History",
     "title": "Development",
     "intro": "Every test over time — absolute and, where meaningful, in percent.",
@@ -7017,7 +7116,7 @@
     "startHint": "Creates a session with these tests. Each test is started individually; progress is kept.",
     "duration": "Estimated duration: {{minutes}} min",
     "notFound": "This battery does not exist.",
-    "doneWithin": "A result from the last {{days}} days counts as measured (KYDON default).",
+    "doneWithin": "A result counts as measured until the retest is due: after your own interval, otherwise after {{days}} days (KYDON default).",
     "summary": "After completion the app creates a summarised evaluation."
   },
   "calendar": {
@@ -7200,6 +7299,110 @@
       "palRule": "KYDON rule, not scientifically reviewed: The five levels are a rough grouping. With a lot of training your needs can be considerably higher."
     }
   },
+  "method": {
+    "class": {
+      "proven": "Scientifically supported",
+      "studied": "Scientifically studied",
+      "practice": "Practice-based training method",
+      "configurable": "Freely configurable",
+      "experimental": "Experimental / not expert-reviewed"
+    },
+    "criterion": {
+      "proven": "A review or several controlled studies support the effect for a named group, compared with training without the method and with no contradicting findings. The format here matches what was studied.",
+      "studied": "This format appears in at least one study we read. That says nothing about whether it works.",
+      "practice": "A method from sport or a rule book, or our own compilation; in that case the origin reads “our starting value”. This does not say that it works.",
+      "configurable": "A neutral tool with starting values. The app prescribes no method, you set everything yourself.",
+      "experimental": "A template based on a study, not reviewed by experts. The operator therefore holds it back until it has been reviewed."
+    },
+    "origin": {
+      "study": "from the source",
+      "partly": "partly from the source, the rest is our starting value",
+      "rules": "from the rule book",
+      "start": "our starting value",
+      "none": "no numbers given",
+      "planned": "from your session"
+    },
+    "originLabel": "Where the numbers come from: {{origin}}",
+    "source": "Source: {{name}}",
+    "background": "Background only: {{name}}",
+    "noSource": "No source on file.",
+    "unreviewed": "Not yet reviewed by an expert.",
+    "forTemplate": "The classification applies to the template, not to values you change.",
+    "allClasses": "All five classes",
+    "pair": {
+      "superset": {
+        "name": "Superset",
+        "about": "Two exercises in alternation, the rest comes after the pair."
+      },
+      "contrast": {
+        "name": "Contrast",
+        "about": "First a heavy, then a fast exercise, in alternation. You choose load and rest."
+      }
+    },
+    "measure": "Measurement method",
+    "builtIn": {
+      "ring_support": {
+        "name": "Ring support",
+        "note": "An exercise with no set dose. The source tested only a mixed programme, not this exercise."
+      },
+      "adductor_levers": {
+        "name": "Adductors, lever steps",
+        "note": "Three steps from a short to a long lever, in our own wording. The steps used in the studies are not adopted."
+      },
+      "hurdle_legs": {
+        "name": "Lead leg and trail leg",
+        "note": "Two exercises with no set dose."
+      },
+      "arabesque": {
+        "name": "Active arabesque",
+        "note": "An exercise with no set dose. No study on training with it is on file."
+      },
+      "double_progression": {
+        "name": "Double progression",
+        "note": "Reps up to the top of the range first, then more load. No source has tested the rule itself."
+      },
+      "isometric": {
+        "name": "Isometric holds",
+        "note": "A review of 26 studies. Hold time and sets here are not taken from it."
+      },
+      "running_strength": {
+        "name": "Running with strength",
+        "note": "The effect depends on heavy load or combinations; the weekly plan does not prescribe that."
+      },
+      "concurrent": {
+        "name": "Strength and endurance",
+        "note": "43 studies on how well the two go together, not on this weekly plan."
+      },
+      "taper": {
+        "name": "Taper",
+        "note": "Studied in endurance athletes, not in combat sports. No volume figure is stored."
+      },
+      "session_load": {
+        "name": "Duration × effort",
+        "note": "A way to measure load, not a form of training."
+      },
+      "warmup": {
+        "name": "Dynamic warm-up",
+        "note": "Dynamic stretching gave about 1.3 % more immediate performance, with no clear effect once further exercises followed. This sequence has not been studied."
+      },
+      "anti_rotation": {
+        "name": "Anti-rotation core",
+        "note": "The source covers core training in general; the Pallof press does not appear in it."
+      },
+      "nordic": {
+        "name": "Nordic curl",
+        "note": "The studies examined programmes that include this exercise. Our dose is our own starting value."
+      },
+      "split_sessions": {
+        "name": "Separating sessions",
+        "note": "A way of arranging your own plan, without a source."
+      },
+      "ankle_squat": {
+        "name": "Deep squat, knee to wall",
+        "note": "The source covers stretching in general, not these two exercises."
+      }
+    }
+  },
   "sides": {
     "title": "Left and right",
     "left": "Turn on the left leg",
@@ -7213,6 +7416,21 @@
     "open_past": "Difference {{difference}}. Whether that is more than day-to-day form is open: there were too few comparable measurements before it.",
     "reversed": "On average in your earlier measurements it was the other side."
   },
+  "planOff": {
+    "title": "Saved plan",
+    "locked": "Your plan is saved but not switched on in this version.",
+    "kept": "It stays unchanged, with all its sessions.",
+    "pauseWhy": "To create your own plan here, pause this one first. You can resume it at any time.",
+    "build": "Build your own plan",
+    "noPlan": "There is no plan yet. You can create your own.",
+    "noneRunning": "No plan is running right now. You find your saved plans in the block view.",
+    "assignLocked": "Assigning plans is not switched on in this version.",
+    "programLocked": "This programme is not switched on in this version.",
+    "programsHidden": "More programmes are not switched on in this version: their expert review is still pending.",
+    "emptyBody": "Build your own plan or train freely.",
+    "why": "This block aims at: {{intents}}. The sessions were created by hand.",
+    "overrideNote": "You decide. Every change to the plan stays visible with its reason."
+  },
   "formulaText": {
     "one_rm_kg": {
       "reference": "Epley (1985); validity limit: Reynolds, Gordon & Robergs (2006), J Strength Cond Res 20(3):584–592",
@@ -7220,7 +7438,7 @@
       "note": "Scatter grows with the number of repetitions. Reynolds et al. (2006): at most ten repetitions for linear equations. The test input allows at most ten; in the training log, sets of more than ten repetitions plus RIR do not count as a best value. The limit of ten has only been shown for chest press and leg press; the app applies it to other exercises too."
     },
     "fight_endurance_score": {
-      "formula": "Mean of two partial values (0–100): lowest SJFT or SWFT index and smallest drop across repeated actions",
+      "formula": "Mean of two partial values (0–100): lowest index of the most recently measured test (SJFT or SWFT) and smallest drop across repeated actions",
       "note": "To be replaced by a validated measure of combat-specific fatigue resistance. The SJFT index alone is supported; combining it with the drop across repetitions is not."
     },
     "fatigue_index_percent": {
@@ -7264,7 +7482,7 @@
     },
     "run_race_riegel": {
       "formula": "t2 = t1 · (d2 / d1)^k; k: men 1.07732, women 1.08283, men from 40 1.05352, no sex given 1.06",
-      "note": "Exponent per group from Riegel’s table; women from 40 have no group of their own (value for women), without a sex given the common approximation 1.06. Both ends come from the same run: the most recent race of the last 150 days, otherwise the strongest run. The 150 days are a choice made by this app. Together with the VDOT time this gives a range; there is no chance in percent. For the marathon, in recreational runners often at least 10 minutes too fast (Vickers & Vertosick 2016).",
+      "note": "Exponent per group from Riegel’s table; women from 40 have no group of their own (value for women), without a sex given the common approximation 1.06. Both ends come from the same run: the most recent race of the last 150 days, otherwise the strongest run. The 150 days are a choice made by this app. Together with the VDOT time this gives a range; there is no chance in percent. For the marathon, in recreational runners often at least 10 minutes too fast (Vickers & Vertosick 2016). The calculation uses the total time of the run, or moving time if it is missing.",
       "reference": "Riegel (1981), Athletic Records and Human Endurance, American Scientist 69(3), Table 1 (reproduced in Drake 2022, bioRxiv 10.1101/2022.08.31.506028)"
     },
     "run_form_banister": {
@@ -7462,7 +7680,7 @@
     },
     "run_vdot": {
       "formula": "VO2 = −4.60 + 0.182258·v + 0.000104·v² (v in m/min); fraction = 0.8 + 0.1894393·e^(−0.012778·t) + 0.2989558·e^(−0.1932605·t); VDOT = VO2 / fraction",
-      "note": "Current VDOT: best run of 3 km or more in the last 150 days, using moving time. Trail runs are excluded. The value applies to the level of the run it comes from. Choices of this app: from 3 km, 150 days, training runs included. A training run tends to give a value that is too low, moving time without pauses one that is too high. KYDON treats values above 90 as measurement errors and ignores them (its own limit). Shown is the VDOT of the latest race in the last 150 days, without a race that of the strongest run.",
+      "note": "Current VDOT: best run of 3 km or more in the last 150 days, using total time, or moving time if it is missing. Trail runs are excluded. The value applies to the level of the run it comes from. Choices of this app: from 3 km, 150 days, training runs included. A training run or pauses within the total time tend to give a value that is too low, moving time one that is too high. KYDON treats values above 90 as measurement errors and ignores them (its own limit). Shown is the VDOT of the latest race in the last 150 days, without a race that of the strongest run.",
       "reference": "Daniels & Gilbert (1979), Oxygen Power; Daniels (2014), Daniels' Running Formula; equations reproduced in: Drake, Finke & Ferguson (2022), bioRxiv, doi:10.1101/2022.08.31.506028"
     }
   },
@@ -7472,13 +7690,17 @@
       "title": "When to test again",
       "from": "From {{date}}.",
       "due": "Due since {{date}}.",
-      "own": "{{days}} days after your last measurement, your own interval.",
-      "none": "No interval is backed by evidence for this test. Decide yourself when to measure again.",
+      "own_one": "Your interval: every {{count}} day.",
+      "own_other": "Your interval: every {{count}} days.",
+      "preset_one": "KYDON default: every {{count}} day – not scientifically established, can be changed.",
+      "preset_other": "KYDON default: every {{count}} days – not scientifically established, can be changed.",
+      "off": "The reminder is turned off.",
       "change": "Set interval"
     },
     "training": {
       "title": "Train on your own",
       "hint": "Not a training recommendation: KYDON derives neither exercises nor load from a test result. Here you find content on what this test measures; you choose and set it up yourself.",
+      "none": "KYDON has no training content for what this test measures.",
       "search": "View {{focus}}"
     },
     "reliability": {
@@ -7513,11 +7735,30 @@
     "criticalSpeedRuns": "Only 1.5 miles, 2 miles, 5 km and Cooper count here. The critical speed test and the 3-minute test show their own value with the test."
   },
   "caveat": {
+    "noTransitions": "No transition time: the total contains only runs and stations.",
     "noDistance": "Distance not stated. Compared only with results where it is also missing; the distances may have been different.",
     "vo2maxIft": "VO2max here is an estimate from data on players around 16 years old. Already at 19.5 years it was on average about 4 ml/kg/min too high; it has not been tested for other age groups.",
     "pmax": "Pmax comes from extending a straight line. If the jump heights with and without added load are close together, it is strongly overestimated: choose loads that clearly lower the height.",
     "ruffierOrder": "The heart rate after exercise is below the resting heart rate. Please check your entries.",
     "dropHeight": "The jump height is calculated from the flight time; the height you entered does not count.",
     "boscoFlight": "The mean flight time per jump is unrealistically long. Please check the flight time and the number of jumps."
+  },
+  "variants": {
+    "lineRule": {
+      "3": "Both feet over the line, indoors"
+    }
+  },
+  "quality": {
+    "partialReps": "There cannot be more than 2 extra repetitions: the third completes the round. No comparison.",
+    "roundGap": "A round is missing from the sequence. Add it; until then there is no comparison.",
+    "powerOrder": "The power values contradict each other: minimum ≤ mean ≤ peak. No comparison.",
+    "jumpMean": "Over 1.2 m per jump on average: check the jump count and the total height.",
+    "climbOverDistance": "More elevation than distance is not possible. Check both entries; no comparison.",
+    "rsiNoHeight": "Flight time or jump height is missing. Without one of them there is no reactive strength index.",
+    "repsFirst30": "More repetitions in the first 30 s than in total. Check both numbers.",
+    "fvPair": "Added load and jump height belong together. With only one of them this jump does not count."
+  },
+  "metrics": {
+    "peakForceWeakerN": "Force of the weaker side"
   }
 }

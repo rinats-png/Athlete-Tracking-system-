@@ -15,10 +15,13 @@ import { isMetricShown } from '@/domain/retiredMetrics'
 import { resultsForAssessment, coveredDimensions, missingDimensions } from '@/domain/assessment'
 import { baselineComparisons, confidenceScore, testTrend } from '@/domain/analytics'
 import { buildInsights } from '@/domain/insights'
+import { adviceMode } from '@/lib/adviceMode'
 import { assessQuality } from '@/domain/dataQuality'
 import { radarProfile } from '@/lib/scoring'
 import { ageAt } from '@/domain/age'
-import { isModelPercentile, percentileShort, selectForResult } from '@/domain/referenceSelection'
+import { isModelled } from '@/domain/referenceClass'
+import { isModelPercentile, selectForResult } from '@/domain/referenceSelection'
+import { rankShort } from '@/domain/rankDisplay'
 import { getTest } from '@/data/testCatalog'
 import type { JudgedComparison } from '@/domain/change'
 import { formatDate, formatNumber } from '@/lib/format'
@@ -58,7 +61,7 @@ import { OutdatedMark } from '@/features/shared/OutdatedMark'
  * Lücken, die Belegstärke jeder Aussage und die Herkunft der Referenzwerte.
  */
 /** Gründe, die erklären, warum eine Zeile keinen oder keinen vergleichbaren Wert hat. */
-const WHY_NO_VALUE = new Set(['quality.noScore', 'quality.storedUnderOldRule', 'quality.unverifiable', 'quality.brickTotal', 'quality.missingCondition'])
+const WHY_NO_VALUE = new Set(['quality.noScore', 'quality.storedUnderOldRule', 'quality.unverifiable', 'quality.brickTotal', 'quality.missingCondition', 'quality.rsiNoHeight'])
 
 export function ReportScreen() {
   const { id } = useParams()
@@ -82,7 +85,7 @@ export function ReportScreen() {
     data.profile,
   ])
   const insights = useMemo(
-    () => buildInsights(axes, data.results, data.assessments, data.profile),
+    () => buildInsights(axes, data.results, data.assessments, data.profile, new Date(), adviceMode()),
     [axes, data.results, data.assessments, data.profile],
   )
   const openFocuses = useMemo(() => activeFocuses(focuses), [focuses])
@@ -397,10 +400,10 @@ export function ReportScreen() {
                     <OutdatedMark result={result} />
                   </td>
                   <td className="num" data-rule={reference?.ruleId}>
-                    {candidate?.comparison.percentile != null ? percentileShort(candidate.comparison) : candidate?.level ? t(`rating.levels.${candidate.level}`) : '—'}
+                    {candidate?.comparison.percentile != null && rankShort(candidate.comparison) ? rankShort(candidate.comparison) : candidate?.level ? t(`rating.levels.${candidate.level}`) : '—'}
                     <span className="block text-[11px] text-ink-muted" data-testid={`report-group-${result.testSlug}`}>
                       {reference ? pick(reference.comparison.entry.cohortLabel, locale) : t('report.selfOnly')}
-                      {reference && !candidate && ` · ${t('report.anchorOnly')}`}
+                      {reference && !candidate && ` · ${t(isModelled(reference.comparison.entry) ? 'report.modelledOnly' : 'report.anchorOnly')}`}
                       {candidate && isModelPercentile(candidate.comparison) && ` · ${t('result.modelPercentile')}`}
                     </span>
                     <RuleStatusNote result={result} context={ratingContextOf(data.profile)} />

@@ -1,4 +1,5 @@
 import { getTest } from '@/data/testCatalog'
+import { daysSince, resultDay, shiftDay } from '@/domain/diary'
 import { DEFAULT_RETEST_DAYS } from '@/domain/nextTest'
 import type { StoredResult } from '@/lib/store/localStore'
 
@@ -35,7 +36,16 @@ export function intervalFor(slug: string, settings: ReminderSettings): number {
   return settings.reminderIntervalDays[slug] ?? DEFAULT_RETEST_DAYS
 }
 
-/** Alle gemessenen Tests mit ihrem Fälligkeitstermin, überfällige zuerst. */
+/** Ist die Wiederholung fällig? Dieselbe Antwort für Erinnerung, Testkarte und Testbatterie. */
+export function retestDue(result: Pick<StoredResult, 'testSlug' | 'performedAt'>, settings: ReminderSettings, asOf: Date = new Date()): boolean {
+  return daysSince(result.performedAt, asOf) >= intervalFor(result.testSlug, settings)
+}
+
+/**
+ * Alle gemessenen Tests mit ihrem Fälligkeitstermin, überfällige zuerst.
+ * Gezählt werden Kalendertage ab dem Ortstag der Messung, nicht Tage zu 24
+ * Stunden: sonst kippt der Termin über eine Zeitumstellung.
+ */
 export function dueTests(
   results: StoredResult[],
   settings: ReminderSettings,
@@ -50,13 +60,13 @@ export function dueTests(
   return [...latest.values()]
     .map((result) => {
       const intervalDays = intervalFor(result.testSlug, settings)
-      const due = new Date(new Date(result.performedAt).getTime() + intervalDays * DAY)
+      const dueOn = shiftDay(resultDay(result.performedAt), intervalDays)
       return {
         slug: result.testSlug,
         lastPerformedAt: result.performedAt,
         intervalDays,
-        dueOn: due.toISOString().slice(0, 10),
-        overdueDays: Math.floor((asOf.getTime() - due.getTime()) / DAY),
+        dueOn,
+        overdueDays: daysSince(result.performedAt, asOf) - intervalDays,
       }
     })
     .sort((a, b) => b.overdueDays - a.overdueDays)

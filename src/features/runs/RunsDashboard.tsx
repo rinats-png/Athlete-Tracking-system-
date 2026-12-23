@@ -5,6 +5,7 @@ import { localDay } from '@/domain/diary'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
+import { adviceMode } from '@/lib/adviceMode'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { computeRunMetrics, raceOutlook, shiftDay, weekStart, zoneBounds, type RaceKey, type RunMetrics } from '@/domain/runMetrics'
@@ -13,7 +14,7 @@ import { forecastWindow, msToKmh, type Place, type RaceWeather } from '@/domain/
 import { findPlaces, METEO_ATTRIBUTION, raceDayWeather, raceWeatherEnabled } from '@/lib/openMeteo'
 import { ageFromBirthDate, formatDate, formatNumber } from '@/lib/format'
 import { riegelExponent, riegelGroup } from '@/domain/riegel'
-import { easyPaceVisible, planMode } from '@/domain/planMode'
+import { easyPaceVisible } from '@/domain/planMode'
 import type { StoredActivity } from '@/lib/store/localStore'
 import type { AppLocale } from '@/i18n/locales'
 
@@ -197,7 +198,7 @@ function FormPanel({ m }: { m: RunMetrics }) {
       </div>
       <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">
         {m.now > m.today && <span data-testid="form-as-of">{t('runs.dash.form.asOf', { date: formatDate(`${m.today}T12:00:00Z`, locale) })} </span>}
-        {t('runs.dash.form.note')} {m.estimatedLoadCount > 0 && t('runs.dash.form.estimated', { n: m.estimatedLoadCount })}
+        {t('runs.dash.form.note')} {m.noHrCount > 0 && t('runs.dash.form.estimated', { n: m.noHrCount })}{m.estimatedLoadCount > m.noHrCount && <span data-testid="form-estimated-rest"> {t('runs.dash.form.estimatedRest', { n: m.estimatedLoadCount - m.noHrCount })}</span>}
       </p>
     </Panel>
   )
@@ -373,7 +374,12 @@ function PredictionPanel({ m }: { m: RunMetrics }) {
             <b className="readout text-[20px] font-light">{clock(x.low)}{x.low !== x.high ? `–${clock(x.high)}` : ''}</b>
           </div>
         ))}
-        {m.easyPace && easyPaceVisible(planMode(import.meta.env?.VITE_TRAINING_PLAN)) && <p className="mt-1 text-[12px] text-ink-secondary">{t('runs.dash.pred.easy', { fast: pace(m.easyPace.fast) })}</p>}
+        {(p.baseTime.totalS == null || (p.baseTime.movingS != null && p.baseTime.movingS !== p.baseTime.totalS)) && (
+          <p className="mt-1 text-[12px] text-ink-secondary" data-testid="pred-time">
+            {p.baseTime.totalS == null ? t('runs.dash.pred.timeMoving') : t('runs.dash.pred.timeTotal', { total: clock(p.baseTime.totalS), moving: clock(p.baseTime.movingS!) })}
+          </p>
+        )}
+        {m.easyPace && easyPaceVisible(adviceMode()) && <p className="mt-1 text-[12px] text-ink-secondary" data-testid="pred-easy">{t('runs.dash.pred.easy', { fast: pace(m.easyPace.fast) })}</p>}
       </div>
       <div className="border-t border-line px-4 py-3">
         <Label>{t('runs.dash.pred.target')}</Label>
@@ -688,9 +694,15 @@ function RecordsPanel({ m }: { m: RunMetrics }) {
   const r = m.records
   const d = (day: string) => formatDate(`${day}T12:00:00Z`, locale)
   const items: [string, string, string][] = []
-  if (r.best5k) items.push(['5 km', clock(r.best5k.s), d(r.best5k.day)])
-  if (r.best10k) items.push(['10 km', clock(r.best10k.s), d(r.best10k.day)])
-  if (r.bestHalf) items.push([t('runs.dash.pred.half'), clock(r.bestHalf.s), d(r.bestHalf.day)])
+  // Unter dem Tag steht, worauf die Zeit beruht, wenn Bewegungs- und Gesamtzeit auseinandergehen oder eine fehlt.
+  const best = (label: string, x: typeof r.best5k) => {
+    if (!x) return
+    const basis = x.movingOnly ? t('runs.dash.rec.movingOnly') : x.movingS != null ? t('runs.dash.rec.movingAlso', { time: clock(x.movingS) }) : null
+    items.push([label, clock(x.s), basis ? `${d(x.day)} · ${basis}` : d(x.day)])
+  }
+  best('5 km', r.best5k)
+  best('10 km', r.best10k)
+  best(t('runs.dash.pred.half'), r.bestHalf)
   if (r.longestRunKm) items.push([t('runs.dash.rec.longest'), `${formatNumber(r.longestRunKm.km, locale, 1)} km`, d(r.longestRunKm.day)])
   if (r.biggestWeek) items.push([t('runs.dash.rec.week'), `${formatNumber(r.biggestWeek.km, locale, 0)} km`, d(r.biggestWeek.start)])
   if (r.mostElevation) items.push([t('runs.dash.rec.elev'), `${formatNumber(r.mostElevation.m, locale, 0)} m`, d(r.mostElevation.day)])
@@ -742,7 +754,7 @@ function DataPanel({ m }: { m: RunMetrics }) {
     [t('runs.dash.data.maxHr'), m.maxHr != null ? `${m.maxHr} bpm` : t('runs.dash.data.none')],
     [t('runs.dash.data.restHr'), `${m.restHr} bpm${m.restHrAssumed ? ` · ${t('runs.dash.data.assumed')}` : ''}`],
     [t('runs.dash.data.thr'), m.threshold ? `${m.threshold.hr} bpm · ${formatDate(`${m.threshold.day}T12:00:00Z`, locale)}, ${formatNumber(m.threshold.km, locale, 1)} km` : t('runs.dash.data.none')],
-    [t('runs.dash.data.noHr'), formatNumber(m.estimatedLoadCount, locale, 0)],
+    [t('runs.dash.data.noHr'), formatNumber(m.noHrCount, locale, 0)],
   ]
   return (
     <Panel className="mb-4" data-testid="runs-data">

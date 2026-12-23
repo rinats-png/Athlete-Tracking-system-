@@ -3,15 +3,17 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { toAppLocale } from '@/i18n/locales'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
-import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { newId } from '@/lib/store/localStore'
 import { planMode } from '@/domain/planMode'
+import { lockedPlan } from '@/domain/selfMadePlan'
+import { PlanLockedPage } from '@/features/plan/PlanLockedPage'
 import { familyOfDiscipline } from '@/domain/trainingPlan'
-import { INTENTS, type Phase } from '@/domain/trainingTypes'
+import { INTENTS, type Intent, type Phase } from '@/domain/trainingTypes'
 import { addExercise, addOwnSession, copyWeek, createOwnBlock, deleteOwnSession, duplicateSession, removeExercise, setRotation, type EditResult, type ExerciseResult } from '@/domain/trainingBlock'
 import { supersetGroups, toggleSupersetWithPrevious, type SupersetResult } from '@/domain/superset'
+import { PairMethodNotes } from '@/features/plan/PairMethodNotes'
 import { blockText, sessionName, sessionSource } from '@/features/plan/planText'
 import { searchLibrary } from '@/domain/exerciseLibrary'
 import { exerciseThumbUrl, pictureProps } from '@/data/exerciseImages'
@@ -19,6 +21,8 @@ import type { ImportReport } from '@/domain/planFile'
 import { PlanExportButton, PlanImportButton, SaveTemplateButton } from '@/features/plan/PlanFileTools'
 import { cn } from '@/lib/utils'
 import { localDay } from '@/domain/diary'
+import { weekPlanMethods } from '@/domain/builtInMethods'
+import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
 import { SafetyNote, SafetyTags } from '@/features/library/SafetyNote'
 import { safetyIdOfBlock } from '@/domain/exerciseCaution'
 
@@ -67,6 +71,7 @@ function Exercises({ block, session, onResult }: { block: import('@/lib/store/lo
           </span>
         </div>
       ))}
+      {groups.size > 0 && <PairMethodNotes testId={`own-pair-notes-${session.id}`} className="mb-3" />}
       <label className="block text-[13px]">
         <span className="label-tag">{t('own.ex.search')}</span>
         <input value={picked ? picked.name : query} onChange={(e) => { setPicked(null); setQuery(e.target.value) }} data-testid={`own-ex-search-${session.id}`} className={field} />
@@ -123,7 +128,9 @@ export function OwnPlanScreen() {
   const [message, setMessage] = useState<string | null>(null)
   const [imported, setImported] = useState<ImportReport | null>(null)
 
-  if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
+  const mode = planMode(import.meta.env?.VITE_TRAINING_PLAN)
+  const locked = lockedPlan(block, mode)
+  if (locked) return <PlanLockedPage title={t('own.title')} block={locked} onPause={() => saveTrainingBlock({ ...locked, status: 'paused' })} />
 
   const apply = (r: EditResult | ExerciseResult | SupersetResult) => {
     if (!r.ok) return setMessage(t(`own.err.${r.error}`))
@@ -227,6 +234,8 @@ export function OwnPlanScreen() {
             ))}
           </ul>
         )}
+        {/* Einordnung einmal unter der Liste, nicht je Einheit (Nr. 31, 34, 46). */}
+        <BuiltInMethodNotes ids={weekPlanMethods(sorted.map((s) => s.primaryIntent as Intent))} testId="own-method" className="border-t border-line px-4 py-3 empty:hidden" />
       </Panel>
 
       <Panel className="mb-4" data-testid="own-copyweek">
@@ -242,7 +251,7 @@ export function OwnPlanScreen() {
       <div className="flex flex-wrap items-center gap-4">
         <Link to="/plan/kalender" className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">{t('cal.link')}</Link>
         <PlanExportButton block={block} />
-        <SaveTemplateButton block={block} />
+        {mode !== 'off' && <SaveTemplateButton block={block} />}
       </div>
     </div>
   )

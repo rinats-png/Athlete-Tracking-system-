@@ -1,13 +1,15 @@
 import { athleteNames } from '@/domain/athleteName'
 import { getTest } from '@/data/testCatalog'
 import { radarProfile } from '@/lib/scoring'
-import { axisIdsFor } from '@/lib/scoring'
+import { axisIdsFor, touchesAxis } from '@/lib/scoring'
 import { axisById } from '@/data/profileAxes'
 import type { RadarAxis } from '@/types/domain'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
+import { hasRatioScale } from '@/domain/change'
 import { leadingMethod, methodKey } from '@/domain/groupStats'
 import { distanceNotStated, incomparableReason } from '@/domain/protocolMatch'
 import { comparableByProtocol, isOutdatedProtocol } from '@/domain/protocolRevision'
+import { nothingExcluded, unusableReason, type Excluded } from '@/domain/resultCoverage'
 
 /**
  * Athleten nebeneinander (§37, §38).
@@ -37,8 +39,12 @@ export interface CompareEntry {
   performedAt: string
   /** Rang innerhalb der Ausgewählten, 1 ist der beste. Gleiche Werte teilen den Rang. */
   rank: number
-  /** Anteil am besten Wert der Gruppe, 0–100. Kein Perzentil und keine Norm. */
-  shareOfBest: number
+  /**
+   * Anteil am besten Wert der Gruppe, 0–100. Kein Perzentil und keine Norm.
+   * Für die ganze Gruppe null ohne echten Nullpunkt (Stufe, Index, Punkte …)
+   * oder wenn ein Wert nicht positiv ist: dort hiesse «50 %» nichts.
+   */
+  shareOfBest: number | null
 }
 
 export interface TestComparison {
@@ -63,7 +69,8 @@ export interface TestComparison {
 export interface AxisComparison {
   axisId: string
   /** Ein Eintrag je Ausgewähltem; `score` ist null, wo nicht gemessen wurde. */
-  scores: { athleteId: string; name: string; score: number | null; measured: boolean }[]
+  /** `unused`: gemessen, aber keine Messung dieser Achse fliesst ein. */
+  scores: { athleteId: string; name: string; score: number | null; measured: boolean; unused: boolean }[]
   /** Wie viele der Ausgewählten auf dieser Achse etwas haben. */
   covered: number
   /** Wie viele gemessen haben, auch ohne Zahl. */
@@ -137,6 +144,8 @@ export function compareOnTest(slug: string, athletes: StoredAthlete[], like?: St
   const values = raw.map((r) => r.result.score as number)
   const best = higher ? Math.max(...values) : Math.min(...values)
 
+  const share = hasRatioScale(slug) && values.every((v) => v > 0)
+
   const sorted = [...raw].sort((a, b) => {
     const av = a.result.score as number
     const bv = b.result.score as number
@@ -156,7 +165,7 @@ export function compareOnTest(slug: string, athletes: StoredAthlete[], like?: St
       value,
       performedAt: r.result.performedAt,
       rank,
-      shareOfBest: best === 0 ? 0 : Math.round((higher ? value / best : best / value) * 100),
+      shareOfBest: share ? Math.round((higher ? value / best : best / value) * 100) : null,
     }
   })
   // Geteilte Ränge nachtragen: -1 übernimmt den Rang des Vorgängers.
@@ -179,6 +188,29 @@ export function compareOnTest(slug: string, athletes: StoredAthlete[], like?: St
   if (spreadDays > COMPARABLE_WINDOW_DAYS) gaps.push('age_spread')
 
   return { slug, covered: raw.length, otherMethod: all.length - raw.length, selected: athletes.length, entries, gaps, spreadDays }
+}
+
+/**
+ * Wer im Rang eines Tests fehlt, und warum (Grund seiner jüngsten Messung).
+ * `older`: im Rang steht eine ältere Messung, weil die jüngste nicht zählt.
+ */
+export function coverageOnTest(slug: string, athletes: StoredAthlete[]): { excluded: Excluded; older: number } {
+  const comparison = compareOnTest(slug, athletes)
+  const used = new Map(comparison?.entries.map((e) => [e.athleteId, e.performedAt]))
+  const excluded = nothingExcluded()
+  let older = 0
+  for (const athlete of athletes) {
+    const latest = athlete.results.filter((r) => r.testSlug === slug).sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
+    if (!latest) continue
+    const reason = unusableReason(latest)
+    const since = used.get(athlete.id)
+    if (since != null) {
+      if (latest.performedAt > since && (reason != null || isOutdatedProtocol(latest))) older++
+      continue
+    }
+    excluded[reason ?? (isOutdatedProtocol(latest) ? 'outdated' : 'method')]++
+  }
+  return { excluded, older }
 }
 
 /**
@@ -205,6 +237,7 @@ export function compareOnAxes(
         name: names.get(athlete.id) ?? '',
         score: axis?.hasData ? axis.score : null,
         measured: axis?.hasData === true,
+        unused: axis?.hasData !== true && athlete.results.some((r) => unusableReason(r) != null && touchesAxis(r.testSlug, axisId)),
       }
     })
     return {

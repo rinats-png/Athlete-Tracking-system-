@@ -1,3 +1,4 @@
+import { resultDay } from '@/domain/diary'
 import type { StoredTestDay, StoredResult, StoredAthlete } from '@/lib/store/localStore'
 import { getTest } from '@/data/testCatalog'
 import type { RunPlan, Station, Slot, Skips, StationState, StationProgress, Attendance } from './testDay'
@@ -88,7 +89,7 @@ export function stationForGroup(plan: RunPlan, group: number, round: number): St
 }
 
 const measuredOn = (results: StoredResult[], slug: string, day: string) =>
-  results.some((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day)
+  results.some((r) => r.testSlug === slug && resultDay(r.performedAt) === day)
 
 /** Ein Messwert des Tages geht vor: wer doch gemessen wurde, ist nicht ausgelassen. */
 export function stationState(day: Skips & Pick<StoredTestDay, 'plannedOn'>, athlete: Pick<StoredAthlete, 'id' | 'results'>, slug: string): StationState {

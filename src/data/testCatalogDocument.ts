@@ -1,3 +1,4 @@
+import { climbTooSteep, GRAPPLING_MAX_PARTIAL } from '@/domain/entryHints'
 import type { TestBlueprint, TestField } from './testCatalog'
 import { fatigueIndexPercent, hrDriftPercent, pacePer500m, pacePerKm, sjftIndex } from '@/lib/metrics'
 import { strikeTest } from './testProtocols'
@@ -149,7 +150,7 @@ export const DOCUMENT_COMBAT_TESTS: TestBlueprint[] = [
     fields: [
       { key: 'rounds', type: 'integer', unit: 'Runden', required: true, min: 0, max: 40 },
       // Drei Elemente je Runde: mit dem dritten ist die Runde voll.
-      { key: 'partialReps', type: 'integer', unit: 'Wdh.', required: false, min: 0, max: 2 },
+      { key: 'partialReps', type: 'integer', unit: 'Wdh.', required: false, min: 0, max: GRAPPLING_MAX_PARTIAL },
       ...HR_AFTER,
       RPE,
     ],
@@ -157,14 +158,15 @@ export const DOCUMENT_COMBAT_TESTS: TestBlueprint[] = [
     requiresBodyWeight: false,
     derivedMetrics: ['total_reps'],
     derive: (values, _ctx, put) => {
-      put('total_reps', (values.rounds ?? 0) * 3 + (values.partialReps ?? 0))
+      const partial = values.partialReps ?? 0
+      if (partial <= GRAPPLING_MAX_PARTIAL) put('total_reps', (values.rounds ?? 0) * 3 + partial)
     },
     sortOrder: 605,
     name: { de: 'Grappling-Zirkel 5 Minuten', en: 'Five-minute grappling circuit' },
     shortName: { de: 'Grappling 5′', en: 'Grappling 5′' },
     summary: {
-      de: 'Fester Zirkel aus Wurf, Positionswechsel und Aufstehen, fünf Minuten am Stück. Standardisiert das, was das Dokument als «kombinierte Zirkel» beschreibt.',
-      en: 'A fixed circuit of throw, position change and stand-up, five minutes straight. Standardises what the document calls "combined circuits".',
+      de: 'Fester Zirkel aus Wurf, Positionswechsel und Aufstehen, fünf Minuten am Stück.',
+      en: 'A fixed circuit of throw, position change and stand-up, five minutes straight.',
     },
     instructions: {
       de: 'Eine Runde: ein Wurf oder Takedown, ein vollständiger Positionswechsel am Boden, einmal Aufstehen. So viele vollständige Runden wie möglich in fünf Minuten. Partner, Wurf und Position über die Termine gleich halten — der Zirkel ist nur gegen sich selbst vergleichbar, nicht gegen andere Athleten.',
@@ -261,8 +263,8 @@ export const DOCUMENT_COMBAT_TESTS: TestBlueprint[] = [
     name: { de: 'Seilspringen 3 Minuten', en: 'Rope skipping, three minutes' },
     shortName: { de: 'Seilspringen', en: 'Skipping' },
     summary: {
-      de: 'Fussgelenkssteifigkeit und Rhythmus über eine volle Runde. Im Boxen Teil des Aufwärmens und deshalb ohne Zusatzaufwand messbar.',
-      en: 'Ankle stiffness and rhythm over a full round. In boxing it is part of the warm-up, so it is measurable without extra effort.',
+      de: 'Seilsprünge über eine volle Runde; gezählt werden die Sprünge. Im Boxen Teil des Aufwärmens und deshalb ohne Zusatzaufwand messbar.',
+      en: 'Rope skipping over a full round; the jumps are counted. In boxing it is part of the warm-up, so it is measurable without extra effort.',
     },
     instructions: {
       de: 'Drei Minuten Seilspringen, einfache Durchschläge, maximale Zahl. Unterbrechungen zählen und eintragen.',
@@ -385,6 +387,7 @@ export const DOCUMENT_RUNNING_TESTS: TestBlueprint[] = [
     derive: (values, _ctx, put) => {
       // Steigleistung in Höhenmetern je Stunde — die Grösse, in der am Berg
       // gerechnet wird. Die reine Zeit sagt ohne die Höhenmeter nichts.
+      if (climbTooSteep(values.elevationGainM, values.distanceM)) return
       if (values.elevationGainM != null && values.durationSeconds != null && values.durationSeconds > 0) {
         put('vertical_speed_m_per_h', (values.elevationGainM / values.durationSeconds) * 3600)
       }
@@ -420,7 +423,7 @@ export const DOCUMENT_RUNNING_TESTS: TestBlueprint[] = [
     requiresBodyWeight: false,
     derivedMetrics: ['grade_percent'],
     derive: (values, _ctx, put) => {
-      if (values.elevationLossM != null && values.distanceM != null && values.distanceM > 0) {
+      if (values.elevationLossM != null && values.distanceM != null && values.distanceM > 0 && !climbTooSteep(values.elevationLossM, values.distanceM)) {
         put('grade_percent', (values.elevationLossM / values.distanceM) * 100)
       }
     },

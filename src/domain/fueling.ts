@@ -148,6 +148,8 @@ export interface SessionFueling {
   day: string
   durationMin: number
   carbsPerHour: number | null
+  /** Wie `carbsPerHour`; unter der Spanne nie auf deren Grenze gerundet. */
+  perHourShown: number | null
   band: IntraBand
   basis: IntraBasis | null
   /** Liegt die Zufuhr unter der unteren Grenze der Spanne? null ohne Angabe oder ohne Spanne. */
@@ -164,8 +166,12 @@ export interface SessionFueling {
 export function sessionFueling(s: StoredDiarySession, day: string): SessionFueling {
   const hours = s.durationMin / 60
   const band = intraSessionBand(s.durationMin)
-  const carbsPerHour = s.carbsG != null && hours > 0 ? Math.round(s.carbsG / hours) : null
-  const belowBand = carbsPerHour == null || band.kind !== 'range' ? null : carbsPerHour < band.lo
+  // Verglichen wird die ungerundete Zufuhr. Würde das Runden sie für die Anzeige auf die Grenze heben, steht eine Nachkommastelle da.
+  const rate = s.carbsG != null && hours > 0 ? s.carbsG / hours : null
+  const lifted = rate != null && band.kind === 'range' && rate < band.lo && Math.round(rate) >= band.lo
+  const carbsPerHour = rate == null ? null : Math.round(rate)
+  const perHourShown = lifted ? Math.floor(rate! * 10) / 10 : carbsPerHour
+  const belowBand = rate == null || band.kind !== 'range' ? null : rate < band.lo
   let sweatRateLph: number | null = null
   let massLossPct: number | null = null
   if (s.massBeforeKg != null && s.massAfterKg != null && s.massBeforeKg > 0 && hours > 0) {
@@ -175,7 +181,7 @@ export function sessionFueling(s: StoredDiarySession, day: string): SessionFueli
     // Ohne Trinkmenge wäre die Rate geraten: fehlend ist nicht null.
     if (s.fluidMl != null) sweatRateLph = Math.round(((lossKg + s.fluidMl / 1000) / hours) * 100) / 100
   }
-  return { sessionId: s.id, day, durationMin: s.durationMin, carbsPerHour, band, basis: intraBasis(s.durationMin, band), belowBand, sweatRateLph, massLossPct, giScore: s.giScore ?? null, energyFeel: s.energyFeel ?? null }
+  return { sessionId: s.id, day, durationMin: s.durationMin, carbsPerHour, perHourShown, band, basis: intraBasis(s.durationMin, band), belowBand, sweatRateLph, massLossPct, giScore: s.giScore ?? null, energyFeel: s.energyFeel ?? null }
 }
 
 /** Alle Einheiten mit irgendeiner Verpflegungsangabe in den letzten `days` Tagen, jüngste zuerst. */
@@ -243,7 +249,7 @@ const fuelingBelowPlan: InsightRule = {
     const below = recentFueling(ctx.diary, ctx.today, 14).filter((f) => f.belowBand === true)
     if (below.length < 2) return []
     const hit: RuleHit = {
-      values: { count: below.length, perHour: below[0].carbsPerHour ?? 0 },
+      values: { count: below.length, perHour: below[0].perHourShown ?? 0 },
       evidence: below.slice(0, 4).map((f) => ({ kind: 'diary' as const, id: f.sessionId, key: 'carbs_per_hour', value: f.carbsPerHour ?? 0, day: f.day })),
       whyNow: 'sessions_below_band',
       confidence: below.length >= 3 ? 0.8 : 0.6,

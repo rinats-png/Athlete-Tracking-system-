@@ -1,4 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
+import { planMode } from '@/domain/planMode'
+import { openPlan } from '@/domain/selfMadePlan'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
@@ -12,6 +14,7 @@ import { formatNumber, formatSigned } from '@/lib/format'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { cn } from '@/lib/utils'
 import { KydonCurve } from '@/components/kydon/KydonFormen'
+import { daysToRetest } from '@/domain/trainingBlock'
 import { localDay } from '@/domain/diary'
 
 /**
@@ -47,10 +50,8 @@ export function WorkoutSummaryScreen() {
   const s = (location.state as SummaryState | null) ?? null
   if (!s) return <EmptyState title={t('workout.summary.title')} body={t('workout.summary.lost')} action={<Link to="/plan" className="inline-flex min-h-11 items-center text-accent-text underline">{t('workout.summary.toTraining')}</Link>} />
 
-  const block = trainingBlocks.find((b) => b.status === 'active') ?? null
-  const today = localDay()
-  const retestDay = block ? new Date(Date.parse(`${block.startDay}T00:00:00Z`) + block.weeks * 7 * 86_400_000).toISOString().slice(0, 10) : null
-  const retestIn = retestDay ? Math.round((Date.parse(`${retestDay}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000) : null
+  const block = openPlan(trainingBlocks.find((b) => b.status === 'active') ?? null, planMode(import.meta.env?.VITE_TRAINING_PLAN))
+  const retestIn = block ? daysToRetest(block, localDay()) : null
   const tiles: { label: string; value: string; testId: string }[] = [
     { label: t('workout.summary.duration'), value: formatClock(s.durationMin * 60), testId: 'summary-duration' },
     ...(s.summary && s.summary.sets > 0 ? [{ label: t('workout.summary.sets'), value: String(s.summary.sets), testId: 'summary-sets' }] : []),
