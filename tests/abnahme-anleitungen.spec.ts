@@ -23,6 +23,12 @@ const SAMPLE = [
   'taaa_test', 'reaction_simple_tap', 'cindy_20min_amrap',
 ]
 
+/** Hat eine Variante einen eigenen Ablauf, steht der Hinweis dazu offen vor der Kurzanleitung. */
+function variantRule(slug: string, lang: string): string {
+  const dict = readDict(lang)
+  return getTest(slug)!.fields.some((f) => f.choices?.some((c) => dict.variantSteps?.[f.key]?.[c])) ? dict.procedure.variantFirst : ''
+}
+
 type Pair = { de: string; en: string }
 
 /** Alle Textpaare, die vor einem Test gezeigt werden (Katalog und Vorschrift). */
@@ -240,7 +246,7 @@ test('Detail- und Durchführungsseite: sieben Angaben bei 18 Tests verschiedener
         expect((await value.innerText()).trim().length, `${path} ${field}`).toBeGreaterThan(2)
       }
       await expect(page.getByTestId('preparation').locator('[data-field="instructions"] dd'), path)
-        .toHaveText(getTest(slug)!.instructions.de)
+        .toHaveText(variantRule(slug, 'de') + getTest(slug)!.instructions.de)
     }
   }
 })
@@ -305,7 +311,7 @@ for (const lang of ALL) {
       const expected = lang === 'de' ? getTest(slug)!.instructions.de
         : lang === 'en' ? getTest(slug)!.instructions.en
         : content(lang)[getTest(slug)!.instructions.en]
-      await expect(page.getByTestId('preparation').locator('[data-field="instructions"] dd')).toHaveText(expected)
+      await expect(page.getByTestId('preparation').locator('[data-field="instructions"] dd')).toHaveText(variantRule(slug, lang) + expected)
       const text = await page.locator('main').innerText()
       expect(text, slug).not.toMatch(/\b(prep|procedure|testInfo)\.[a-zA-Z]+/)
       if (lang !== 'de')

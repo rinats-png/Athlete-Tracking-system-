@@ -1004,6 +1004,7 @@
     "willImport": "{{count}} verdier importeres.",
     "willSkip": "{{count}} rader utelates — vanligvis mangler datoen, eller raden inneholder ikke noe tall.",
     "outside": "Ikke overført fordi verdien ligger utenfor testens grenser, eller datoen ligger i fremtiden: {{count}}",
+    "unclear": "Ikke overført: {{count}}. Målet for {{tests}} er definert på nytt, og filen sier ikke hvilket som menes. Legg inn disse verdiene for hånd.",
     "needDate": "Uten datokolonne kan ingenting importeres: en måling uten tidspunkt har ingen historikk.",
     "day": "Dato",
     "value": "Verdi",

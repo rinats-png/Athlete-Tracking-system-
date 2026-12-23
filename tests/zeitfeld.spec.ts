@@ -237,6 +237,8 @@ test('S-12 Gruppentest: 100 getippte Sekunden bleiben 100 s', async ({ page }) =
   await press(page, '100')
   await row.getByLabel(/Last|Gewicht/).focus()
   await press(page, '102')
+  // Die Strecke ist Pflicht (Betreiberentscheidung 23); das Beispielteam hat noch keine zum Vorbelegen.
+  await row.getByLabel(/Distanz|Strecke/).fill('20')
   expect(await fields({ min: row.getByPlaceholder('min'), sek: row.getByPlaceholder('sek') })).toEqual(['1', '40'])
   await page.getByRole('button', { name: /speichern/i }).last().click()
   await expect.poll(() => page.evaluate((k) => {

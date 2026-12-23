@@ -1004,6 +1004,7 @@
     "willImport": "{{count}} värden importeras.",
     "willSkip": "{{count}} rader utelämnas — oftast saknas datum eller så innehåller raden inget tal.",
     "outside": "Överförs inte eftersom värdet ligger utanför testets gränser eller datumet ligger i framtiden: {{count}}",
+    "unclear": "Inte importerade: {{count}}. Måttet för {{tests}} har definierats om och filen anger inte vilket som avses. Skriv in de här värdena för hand.",
     "needDate": "Utan datumkolumn kan inget importeras: en mätning utan tidpunkt har ingen historik.",
     "day": "Datum",
     "value": "Värde",
