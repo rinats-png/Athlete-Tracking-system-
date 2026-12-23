@@ -1,0 +1,20 @@
+diff --git a/src/lib/scoring.ts b/src/lib/scoring.ts
+index 96ad4cce..7dc91161 100644
+--- a/src/lib/scoring.ts
++++ b/src/lib/scoring.ts
+@@ -209,7 +209,15 @@ export function radarProfile(
+     byAxis.set(m.axisId, entry)
+   }
+ 
++  // NUR PRÜFBAU DER ABNAHME: untergeschobene Achsenwerte, damit Bildschirme mit Einstufung sichtbar werden.
++  const roh = mode === 'population' && typeof localStorage !== 'undefined' ? localStorage.getItem('abnahme.achsen') : null
++  const vorgabe = (roh ? JSON.parse(roh) : {}) as Record<string, [number, string, number]>
+   return axisIds.map((axisId) => {
++    const v = vorgabe[axisId]
++    if (v) {
++      const am = asOf.toISOString()
++      return { axisId, dimension: (axisById(axisId)?.source.kind === 'dimension' ? axisId : null) as PerformanceDimension | null, score: v[0], testCount: 1, measurementCount: v[2], latestPerformedAt: am, hasData: true, basis: { key: v[1], cohort: 'athlete' as const, label: { de: v[1], en: v[1] }, evidence: 'published' as const }, scoredAt: am, otherBasisTests: 0 }
++    }
+     const axis = axisById(axisId)
+     const dimension = (axis?.source.kind === 'dimension'
+       ? axis.source.dimension
