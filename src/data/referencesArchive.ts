@@ -89,6 +89,12 @@ const NACH_GROESSE: ArchivedReference[] = (
   ] as const
 ).flatMap(([from, entries]) => entries.map((entry) => ({ from, until: GRUPPENGROESSE, entry })))
 
+/** Seither ohne Fremdvergleich, weil der Ablauf der Quelle abweicht (`BINDUNG`: 'gesperrt'). */
+const ABLAUF: ArchivedReference[] = [
+  ...frueherAngebunden(['plank_kanada', 'bank10rm_studenten'], 'orientierung'),
+  ...frueherAngebunden(['sprung105_freizeit', 'carry_feuerwehr'], 'mittelwert'),
+].map((entry) => ({ from: '2026-12-22T23:30', until: '2026-12-23T07:45', entry }))
+
 /**
  * Frühere Fassungen von Referenzregeln, damit eine gespeicherte Einordnung mit
  * dem Stand nachrechenbar bleibt, nach dem sie entstanden ist.
@@ -106,6 +112,7 @@ const NACH_GROESSE: ArchivedReference[] = (
  */
 export const ARCHIVED_REFERENCES: ArchivedReference[] = [
   ...NACH_GROESSE,
+  ...ABLAUF,
   ...DODDS_FRUEHER.map(ohneHaltung),
   ...DODDS_FRUEHER.map((entry): ArchivedReference => ({ from: GRIFFKRAFT_HALTUNG, until: GRIFFKRAFT_BIS, entry })),
   ...frueherAngebunden(['international_bevoelkerung']).flatMap(tomkinson),

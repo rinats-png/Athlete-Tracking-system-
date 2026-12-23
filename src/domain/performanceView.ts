@@ -1,4 +1,5 @@
 import { disciplineById, coreSlugs } from '@/data/sportProfiles'
+import { unratedAxesBlocking } from '@/domain/performanceScore'
 import { confidenceScore, RECENCY_FULL_DAYS } from '@/domain/analytics'
 import { changeReport, type ChangeReport } from '@/domain/change'
 import type { QualityPerson } from '@/domain/dataQuality'
@@ -147,6 +148,10 @@ export interface AthleteToday {
   changes: RecentChange[]
   /** Größte messbare Lücke im vorhandenen Profil — nur wenn eine Achse offen ist. */
   gap: RequirementRow | null
+  /** Gemessene Achsen ohne Einstufung, solange keine Achse eingestuft ist: der Grund für leere Karten. */
+  unrated: number
+  /** Mindestens eine Achse ist eingestuft. Ohne sie ist «keine Lücke» keine Aussage. */
+  anyRated: boolean
   /** Höchstes Perzentil INNERHALB der Gruppe, gegen die die meisten Achsen stehen; ohne zweite Achse dort kein Vergleich. */
   strongest: (RequirementRow & { basis: AxisBasis | null }) | null
   nextTest: NextTestSuggestion | null
@@ -195,6 +200,8 @@ export function athleteToday(athlete: Pick<StoredAthlete, 'profile' | 'results' 
     nextTest: suggestions[0] ?? null,
     event,
     workoutToday: athlete.workouts.find((w) => w.day === today) ?? null,
+    unrated: unratedAxesBlocking(axes, 1),
+    anyRated: axes.some((a) => a.score != null),
     dimensions: dimensionRows(axes, [...gapAll.ranked, ...gapAll.unmeasured, ...gapAll.unweighted], asOf, radarProfile(scored, 'personal_best', asOf, profile.disciplineId)),
   }
 }

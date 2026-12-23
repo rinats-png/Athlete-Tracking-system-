@@ -193,11 +193,11 @@ export function ResultScreen() {
               {reclassified === 'withdrawn' && <strong className="block font-semibold">{t('rating.ruleWithdrawn')}</strong>}
               {t(`result.${reclassified}`, { version: formatDate(result.reference?.referenceVersion, locale), current: formatDate(REFERENCE_VERSION, locale) })}
               {former && ` ${t('result.formerGroup', { group: pick(former.comparison.entry.cohortLabel, locale) })}`}
-              {former?.level && (
+              {former && (former.level || former.comparison.band) && (
                 <span className="block" data-testid="former-rating">
                   {t('result.formerRating', {
                     rating: [
-                      t(`rating.levels.${former.level}`),
+                      ...(former.level ? [t(`rating.levels.${former.level}`)] : []),
                       former.comparison.percentile != null ? percentileShort(former.comparison) : pick(former.comparison.band?.label, locale),
                     ].join(' · '),
                   })}
@@ -251,19 +251,19 @@ export function ResultScreen() {
         <Panel className="lg:col-span-2">
           <Disclosure title={t('rating.title')} aside={<RatingWord level={rating.level} />} open={!rating.level}>
             <div className="px-4 pb-4">
-              <RatingScale level={rating.level} />
+              {rating.basis !== 'band' && <RatingScale level={rating.level} />}
               <p className="mt-3 text-[12px] leading-relaxed text-ink-secondary">
-                {rating.level && primary
-                  ? primary.percentile != null
-                    ? t('rating.basisPercentile', {
-                        percentile: `${isModelPercentile(primary) ? '≈' : ''}${percentileLabel(primary.percentile, locale)}`,
-                        group: pick(primary.entry.cohortLabel, locale),
-                      })
-                    : t('rating.basisBand', { band: pick(primary.band?.label, locale) ?? '', group: pick(primary.entry.cohortLabel, locale) })
-                  : `${t('rating.none')} ${t(gapKey(result.testSlug, rating.gap))}`}
+                {rating.level && primary?.percentile != null
+                  ? t('rating.basisPercentile', {
+                      percentile: `${isModelPercentile(primary) ? '≈' : ''}${percentileLabel(primary.percentile, locale)}`,
+                      group: pick(primary.entry.cohortLabel, locale),
+                    })
+                  : rating.basis === 'band' && primary
+                    ? `${t('rating.basisBand', { band: pick(primary.band?.label, locale) ?? '', group: pick(primary.entry.cohortLabel, locale) })}. ${t('rating.gap.source_band')}`
+                    : `${t('rating.none')} ${t(gapKey(result.testSlug, rating.gap))}`}
                 {rating.level && primary && isModelPercentile(primary) && ` ${t('result.modelPercentile')}.`}
               </p>
-              <p className="mt-2 text-[11px] leading-relaxed text-ink-muted">{t('rating.caveat')}</p>
+              {rating.basis !== 'band' && <p className="mt-2 text-[11px] leading-relaxed text-ink-muted">{t('rating.caveat')}</p>}
             </div>
           </Disclosure>
           {/* Auch ohne passende Gruppe (etwa ohne Alter) bleibt die Kennzahl erklärt. */}
@@ -634,7 +634,7 @@ function AgeNote({ result }: { result: StoredResult & { asStored?: AsStored } })
   const locale = useLocale()
   const stored = result.asStored
   if (!stored) return null
-  const changed = Object.keys({ ...stored.metrics, ...result.metrics }).filter((key) => stored.metrics[key] !== result.metrics[key])
+  const changed = Object.keys({ ...stored.metrics, ...result.metrics }).filter((key) => isMetricShown(key) && stored.metrics[key] !== result.metrics[key])
   return changed.map((key) => (
     <p key={key} className="mt-3 text-[12px] leading-relaxed text-ink-secondary" data-testid="age-recalculated">
       {t(`result.${stored.metrics[key] == null ? 'ageAdded' : result.metrics[key] == null ? 'ageNoEstimate' : 'ageRecalculated'}`, {

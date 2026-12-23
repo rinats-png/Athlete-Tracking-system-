@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openDemo, openGuest } from './helpers'
+import { openDemo, openGuest, resetState } from './helpers'
 
 /**
  * Die Startseite darf beim Start nicht auf etwas warten, das erst NACH dem
@@ -26,8 +26,8 @@ for (const [locale, start] of [['de', openGuest], ['fr', openGuest], ['de', open
 }
 
 for (const [was, locale, coach, erwartet] of [
-  ['Trainer', 'de', true, ['CoachToday', 'de.extra']],
-  ['Französisch', 'fr', false, ['en', 'fr', 'testProcedureLibrary']],
+  ['Trainer', 'de', true, ['CoachToday']],
+  ['Französisch', 'fr', false, ['fr', 'testProcedureLibrary']],
   ['Englisch', 'en', false, ['en']],
 ] as const) {
   test(`${was}: was die Startseite braucht, wird angefragt, bevor das Startpaket da ist`, async ({ page }) => {
@@ -68,3 +68,74 @@ for (const [was, antwort] of [
     expect(angefragt).toBe(true)
   })
 }
+
+test('Französisch: der englische Rückfall wird nur geholt, wenn die eigene Sprache nicht ankommt', async ({ page }) => {
+  await openGuest(page)
+  await page.evaluate(() => localStorage.setItem('kydon.locale', 'fr'))
+  const geholt: string[] = []
+  page.on('request', (r) => { const n = r.url().split('/').pop()!; if (/^en[.-].*\.js$/.test(n)) geholt.push(n) })
+  await page.goto('/verlauf', { waitUntil: 'networkidle' })
+  await expect(page.locator('main h1').first()).toBeVisible()
+  expect(geholt).toEqual([])
+  // Jetzt fehlt das französische Wörterbuch: Englisch springt ein.
+  await page.route(/\/assets\/fr-[^/]*\.js$/, (route) => route.abort())
+  await page.goto('/', { waitUntil: 'networkidle' })
+  expect(geholt.length).toBeGreaterThan(0)
+})
+
+test('Demo: der Beispielsatz kommt nachgeladen und übersteht einen Neustart', async ({ page }) => {
+  await openDemo(page)
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await expect(page.locator('main h1').first()).toBeVisible()
+  await expect(page.getByText('Ersten Test wählen')).toHaveCount(0)
+})
+
+test('Trainer: «Heute» steht ohne den Zusatzteil, ohne Schlüsselnamen', async ({ page }) => {
+  await openGuest(page)
+  await page.evaluate(() => {
+    const d = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    d.role = 'coach'
+    localStorage.setItem('kydon.data.v1', JSON.stringify(d))
+  })
+  await page.route(/\/assets\/de\.extra-[^/]*\.js$/, () => {})
+  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  await expect(page.locator('main h1').first()).toBeVisible({ timeout: 10_000 })
+  const roh = await page.evaluate(() => document.body.innerText.match(/\b[a-z][a-zA-Z]+(\.[a-zA-Z_0-9]+)+/g) ?? [])
+  expect(roh).toEqual([])
+})
+
+// Folgebesuch: die Teile liegen im Vorrat. Ein Platzhalter mit Aufdecken danach kostet rund 0,3 s.
+test('Trainer: «Heute» erscheint ohne Lade-Platzhalter davor', async ({ page }) => {
+  await openGuest(page)
+  await page.evaluate(() => {
+    const d = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    d.role = 'coach'
+    localStorage.setItem('kydon.data.v1', JSON.stringify(d))
+  })
+  await page.addInitScript(() => {
+    new MutationObserver(() => {
+      if (document.querySelector('main [aria-busy="true"]')) (window as unknown as { platzhalter: boolean }).platzhalter = true
+    }).observe(document, { subtree: true, childList: true, attributes: true })
+  })
+  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  await expect(page.locator('main h1').first()).toBeVisible()
+  expect(await page.evaluate(() => (window as unknown as { platzhalter?: boolean }).platzhalter ?? false)).toBe(false)
+})
+
+test('Demo getippt, dann doch eigener Bestand: der späte Beispielsatz ändert den Modus nicht', async ({ page }) => {
+  await resetState(page)
+  let frei = () => {}
+  const tor = new Promise<void>((r) => (frei = r))
+  await page.route(/\/assets\/demoSeed-[^/]*\.js$/, async (route) => {
+    await tor
+    await route.continue()
+  })
+  await page.getByRole('button', { name: /Demo ansehen/ }).click()
+  await page.getByRole('button', { name: /Eigenen Bestand anlegen/ }).click()
+  await expect(page.getByRole('button', { name: /Demo ansehen/ })).toHaveCount(0)
+  const geladen = page.waitForResponse(/demoSeed/)
+  frei()
+  await geladen
+  await page.waitForTimeout(500)
+  expect(await page.evaluate(() => localStorage.getItem('kydon.mode'))).toBe('own')
+})

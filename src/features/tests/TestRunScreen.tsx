@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
+import { isMetricShown } from '@/domain/retiredMetrics'
 import { isEstimatedMax } from '@/domain/protocolMatch'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -456,12 +457,12 @@ export function TestRunScreen() {
               </p>
             )}
 
-            {Object.keys(preview).length > 0 && (
+            {test.derivedMetrics.some((key) => isMetricShown(key) && preview[key] != null) && (
               <div className="border-t border-line pt-3">
                 <span className="label-tag">{t('tests.derived')}</span>
                 <ul className="mt-2 space-y-1">
                   {test.derivedMetrics
-                    .filter((key) => preview[key] != null)
+                    .filter((key) => isMetricShown(key) && preview[key] != null)
                     .map((key) => (
                       <li key={key} className="flex justify-between gap-3 text-[13px]">
                         <span className="text-ink-secondary">

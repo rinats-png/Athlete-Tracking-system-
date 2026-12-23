@@ -105,6 +105,18 @@ Python-Standardbibliothek. Zurückgehaltene Datensätze (Rechte offen) überspri
 Rückkehrcode 0 = unverändert. Rückkehrcode 1 = Unterschied oder Fehler: Ausgabe in den KI-Nachtrag, **nichts übernehmen**. Beim
 Kraftdreikampf ist «neuer Stand» jeden Monat zu erwarten; neue Werte brauchen wieder zwei Rechnungen und eine unabhängige Prüfung.
 
+## 3c. Quellenbestand auf Rückzüge und Berichtigungen prüfen
+
+    python3 -I scripts/referenzdb/rueckzuege.py
+
+Prüft jede Quelle mit PMID, PMCID oder DOI aus App und Unterlagen bei PubMed und Crossref, bei Übersichtsarbeiten auch die
+zitierten Arbeiten. Rund 15 Minuten, deshalb im Hintergrund; nur Python-Standardbibliothek. Schreibt ohne `--schreiben` nichts
+und ändert nie Werte der App. Der Lauf aus Schritt 3 sieht die Literaturlisten nicht; beide Prüfungen ergänzen sich.
+
+Rückkehrcode 0 = kein neuer Vermerk. 1 = neuer Vermerk: in den KI-Nachtrag, mit der Stelle der App, die davon abhängt.
+2 = unvollständig geprüft: wiederholen, nie als «ohne Befund» melden. Steht in der Ausgabe «UNVOLLSTÄNDIG», gilt das auch bei 1. Neue Vermerke nach unabhängiger Zweitprüfung in
+[RUECKZUEGE.md](../docs/forschung/RUECKZUEGE.md) beurteilen, erst dann `--schreiben`.
+
 ## 4. KI-Warteschlange mit unabhängiger Zweitlesung
 
 ```bash
