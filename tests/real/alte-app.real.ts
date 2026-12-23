@@ -72,6 +72,13 @@ async function fehlendes(g: Geraet, zurueck: boolean) {
   g.netz = false
 }
 
+/** Der Hinweis auf die beendete Freigabe, ohne seinen Knopf. */
+async function beendet(g: Geraet): Promise<string> {
+  const feld = g.page.getByTestId('share-ended-lab').locator('p').first()
+  await feld.waitFor({ timeout: 10_000 }).catch(() => {})
+  return (await feld.count()) ? (await feld.innerText()).trim() : ''
+}
+
 for (const zurueck of [true, false])
   test(`A1 in der alten App einen Befund gelöscht und abgeglichen, dann aktualisiert: er wird zurückgehalten, dann «${zurueck ? 'Wiederherstellen' : 'Endgültig löschen'}»`, async ({ browser }) => {
     const { trainer, t } = await trainerMitSchluessel(browser, 'a1-tr')
@@ -89,7 +96,7 @@ for (const zurueck of [true, false])
     await fehlendes(eins, zurueck)
     await schichtAbgleichen(eins, phrase)
     const ende = { ...(await lage(eins, k, phrase)), trainer: await trainerSieht(t) }
-    const hinweis = await eins.page.getByTestId('share-ended-lab').count()
+    const hinweis = await beendet(eins)
     // Ein frisches Gerät mit der neuen App bekommt, was das Konto wirklich trägt, ohne Frage.
     const drei = await neu(browser, 'neues Gerät')
     await neueApp(drei)
@@ -105,7 +112,7 @@ for (const zurueck of [true, false])
     const soll = zurueck ? [48, 52] : [52]
     expect.soft(ende).toMatchObject({ geraet: soll, erlaubt: true, einwilligungGefragt: 0, fehltGefragt: 0, server: soll })
     // Zu einer Freigabe aus der alten App ist nicht vermerkt, was darin steht: sie lässt sich nicht kürzen und endet ganz.
-    if (!zurueck) expect.soft([ende.trainer, hinweis], 'auch beim Trainer weg, und die App sagt es').toEqual([[], 1])
+    if (!zurueck) expect.soft([ende.trainer, hinweis], 'auch beim Trainer weg, und die App sagt es').toEqual([[], expect.stringContaining('Laborwerte an a1-tr')])
     expect.soft(frisch).toEqual({ geraet: soll, erlaubt: true, einwilligungGefragt: 0, fehltGefragt: 0, laborwerte: 1 })
   })
 
@@ -120,6 +127,7 @@ test('A2 in der alten App mit nachgehender Uhr widerrufen, dann aktualisiert: de
   expect(ende).toEqual({ geraet: [], erlaubt: false, einwilligungGefragt: 0, fehltGefragt: 0, laborwerte: 0, server: [] })
 })
 
+const HINWEIS = 'Laborwerte an a3-tr: Die App hat diese Freigabe zurückgezogen, weil unklar ist, ob die Einwilligung dahinter noch gilt. Du kannst neu freigeben.'
 for (const gilt of [true, false])
   test(`A3 in der alten App widerrufen, während ein neues Gerät freigegeben hat, dann aktualisiert: zurückgehalten, dann «${gilt ? 'Ja, sie gilt' : 'Nein, löschen'}»`, async ({ browser }) => {
     const { trainer, t } = await trainerMitSchluessel(browser, 'a3-tr')
@@ -137,7 +145,17 @@ for (const gilt of [true, false])
     zwei.netz = true
     await gesundheit(zwei)
     await zwei.page.waitForTimeout(8_000)
-    const wartend = { freigaben: freigaben(k), trainer: await trainerSieht(t), hinweis: (await zwei.page.getByTestId('health-share').allInnerTexts()).join().slice(0, 600) }
+    const wartend = { freigaben: freigaben(k), trainer: await trainerSieht(t), hinweis: await beendet(zwei), nachLaden: '', ohneNetz: '' }
+    await zwei.page.reload({ waitUntil: 'domcontentloaded' })
+    // Den Namen holt die App erst vom Server; ohne ihn steht «Trainerkonto ohne Namen» da.
+    await expect(zwei.page.getByTestId('share-ended-lab')).toContainText('a3-tr', { timeout: 10_000 }).catch(() => {})
+    wartend.nachLaden = await beendet(zwei)
+    zwei.netz = false
+    await zwei.page.reload({ waitUntil: 'domcontentloaded' })
+    await zwei.page.waitForTimeout(8_000)
+    wartend.ohneNetz = await beendet(zwei)
+    zwei.netz = true
+    await gesundheit(zwei)
     await antworten(zwei, gilt)
     await ruhe(zwei)
     const nachAntwort = freigaben(k)
@@ -145,7 +163,7 @@ for (const gilt of [true, false])
     const antwort = await lage(zwei, k, phrase)
     // «Ja» sagt nur etwas über die Einwilligung; nach den Einträgen fragt die App danach.
     if (gilt) await fehlendes(zwei, true)
-    const ende = { ...(await lage(zwei, k, phrase)), trainer: await trainerSieht(t), freigaben: freigaben(k) }
+    const ende = { ...(await lage(zwei, k, phrase)), trainer: await trainerSieht(t), freigaben: freigaben(k), hinweis: await beendet(zwei) }
     await schichtAbgleichen(eins, phrase)
     const anderes = await lage(eins, k, phrase)
     festhalten(`a3-${gilt ? 'ja' : 'nein'}`, { vorher, gehalten, wartend, nachAntwort, antwort, ende, anderes })
@@ -153,7 +171,8 @@ for (const gilt of [true, false])
     expect.soft(gehalten, 'zurückgehalten').toMatchObject({ geraet: [], erlaubt: false, einwilligungGefragt: 1, fehltGefragt: 0, laborwerte: 0, server: [48, 52] })
     expect.soft(gehalten.trainer.filter((n) => !vorher.trainer.includes(n)), 'der Trainer liest nichts Neues').toEqual([])
     expect.soft([wartend.freigaben, wartend.trainer], 'solange die Frage offen ist, endet die Freigabe').toEqual([0, []])
-    expect.soft(wartend.hinweis, 'und die App sagt es').toContain('Die App hat diese Freigabe zurückgezogen')
+    expect.soft([wartend.hinweis, wartend.nachLaden], 'die App sagt vor der Antwort, auch nach dem Neuladen, was endet, bei wem und was zu tun ist').toEqual([HINWEIS, HINWEIS])
+    expect.soft(ende.hinweis, 'auch nach der Antwort steht es noch da').toBe(HINWEIS)
     if (gilt) {
       expect.soft(antwort).toMatchObject({ geraet: [], erlaubt: true, einwilligungGefragt: 0, fehltGefragt: 1, server: [48, 52] })
       expect.soft(ende).toMatchObject({ geraet: [48, 52], erlaubt: true, einwilligungGefragt: 0, fehltGefragt: 0, server: [48, 52] })

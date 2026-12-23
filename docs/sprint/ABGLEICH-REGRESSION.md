@@ -245,8 +245,8 @@ E5 und Z4 waren rot, weil eine gewollte Änderung die alte Erwartung ersetzt hat
 
 ### Stand `3e8bc32d`: A1 und A3 mit der wirklichen alten App
 
-Alte App `fcb5f5c8` (Schema 42), dann dasselbe Gerät mit der neuen, am echten Stack, je ein Lauf
-(`tests/real/alte-app.real.ts`). Alle vier Antworten tun, was sie sagen.
+Alte App `fcb5f5c8` (Schema 42), dann dasselbe Gerät mit der neuen, am echten Stack
+(`tests/real/alte-app.real.ts`; mehrere Läufe mit gleichem Ergebnis). Alle vier Antworten tun, was sie sagen.
 
 | Fall | zurückgehalten, solange niemand antwortet | nach der Antwort |
 |---|---|---|
@@ -264,6 +264,16 @@ Alte App `fcb5f5c8` (Schema 42), dann dasselbe Gerät mit der neuen, am echten S
 - **A3:** Vor dem Aktualisieren las er 48 und 52. Mit dem ersten Abgleich der neuen App endet die Freigabe, noch
   ehe jemand antwortet, und die App sagt es. Sie bleibt auch nach «Ja, sie gilt» beendet: neu freigeben muss der
   Mensch.
+
+Beides ist so gewollt (Koordination, 23.12.2026). Der Wortlaut der Hinweise, am Bildschirm geprüft:
+
+- A3, vor der Antwort, nach dem Neuladen und nach der Antwort: «Laborwerte an (Name): Die App hat diese Freigabe
+  zurückgezogen, weil unklar ist, ob die Einwilligung dahinter noch gilt. Du kannst neu freigeben.»
+- A1: «Laborwerte an (Name): Du hast einen Eintrag gelöscht. Die App konnte ihn nicht einzeln aus der Abschrift
+  nehmen und hat darum die ganze Freigabe zurückgezogen. Du kannst neu freigeben.»
+
+Zwei kleine Lücken: Direkt nach dem Neuladen steht kurz «Trainerkonto ohne Namen», bis der Name vom Server da ist.
+Und nach einem Neuladen **ohne Netz** war der Hinweis nicht zu sehen (2 von 2); mit Netz steht er wieder da.
 
 A2 (nachgehende Uhr) braucht weiter keine Frage: der Widerruf gilt sofort überall.
 
