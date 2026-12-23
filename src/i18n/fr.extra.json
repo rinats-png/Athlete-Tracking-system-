@@ -4333,8 +4333,8 @@
       "body": "Ce plan est retenu jusqu’à ce qu’un·e spécialiste l’ait vérifié.",
       "running": "Tu peux garder le plan que tu as commencé. Il ne peut pas être relancé tant qu’un·e spécialiste ne l’a pas vérifié.",
       "why": {
-        "peaking": "La dernière séance lourde a lieu 14 jours avant la compétition. Cet écart n’a pas été vérifié.",
-        "hyroxDeload": "Les semaines de décharge 4 et 8 contiennent plus de charge que le plan ne le promet."
+        "peaking": "Version 2.0 (y compris les plans commencés) : la dernière séance lourde a lieu 14 jours avant la compétition. La version 2.1 ajoute des singles lourds 7 à 9 jours avant et n’a pas encore été vérifiée par un spécialiste.",
+        "hyroxDeload": "Version 2.0 (y compris les plans commencés) : les semaines 4 et 8 allègent moins que promis. La version 2.1 les réduit, mais n’a pas encore été vérifiée par un spécialiste."
       }
     },
     "link": "Bibliothèque de programmes",

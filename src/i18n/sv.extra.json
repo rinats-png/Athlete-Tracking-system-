@@ -4333,8 +4333,8 @@
       "body": "Den här planen hålls tillbaka tills en fackperson har granskat den.",
       "running": "Du kan behålla planen du har påbörjat. Den kan inte startas på nytt förrän en fackperson har granskat den.",
       "why": {
-        "peaking": "Det sista tunga passet ligger 14 dagar före tävlingen. Om det avståndet passar är inte granskat.",
-        "hyroxDeload": "Avlastningsveckorna 4 och 8 innehåller mer belastning än planen lovar."
+        "peaking": "Version 2.0 (även påbörjade planer): det sista tunga passet ligger 14 dagar före tävlingen. Version 2.1 lägger till tunga singlar 7 till 9 dagar före och är ännu inte fackmässigt granskad.",
+        "hyroxDeload": "Version 2.0 (även påbörjade planer): vecka 4 och 8 avlastar mindre än utlovat. Version 2.1 sänker dem men är ännu inte fackmässigt granskad."
       }
     },
     "link": "Programbibliotek",

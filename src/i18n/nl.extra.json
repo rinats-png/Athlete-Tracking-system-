@@ -4333,8 +4333,8 @@
       "body": "Dit plan wordt achtergehouden tot een deskundige het heeft beoordeeld.",
       "running": "Je kunt het plan houden waarmee je bent begonnen. Opnieuw starten kan pas als een deskundige het heeft beoordeeld.",
       "why": {
-        "peaking": "De laatste zware training is 14 dagen voor de wedstrijd. Of die tussentijd klopt, is niet beoordeeld.",
-        "hyroxDeload": "De ontlastingsweken 4 en 8 bevatten meer belasting dan het plan belooft."
+        "peaking": "Versie 2.0 (ook begonnen plannen): de laatste zware training ligt 14 dagen voor de wedstrijd. Versie 2.1 voegt zware singles toe 7 tot 9 dagen ervoor en is nog niet vakkundig gecontroleerd.",
+        "hyroxDeload": "Versie 2.0 (ook begonnen plannen): de weken 4 en 8 ontlasten minder dan beloofd. Versie 2.1 verlaagt ze, maar is nog niet vakkundig gecontroleerd."
       }
     },
     "link": "Programmabibliotheek",

@@ -127,7 +127,6 @@
 "1e5d6fl": "Hybrid styrke (H2)",
 "1k2e6r6": "Thruster — HYROX-overgang squat→press; teknik har forrang, træner anbefales",
 "1oac91r": "30 m tungt",
-"hs6us1": "Ergometer-tærskel + core (TS22 polariseret)",
 "nod3bt": "3 × 6 min ved tærskel, pause 2 min",
 "265zk7": "Konkurrencesimulering (H1 metcon)",
 "8wx0kz": "2 runder: 1 km løb + 20 wall balls + 15 m sled push + 1000 m romaskine + 20 m farmers walk",
@@ -144,7 +143,6 @@
 "czop3m": "8 × 1000 m, pause 90 s",
 "8d20p": "Mål-konkurrencetempo, RPE 8–9",
 "8bhxoh": "4 runder: 1 km løb + 20 wall balls + 15 m sled push + 1000 m romaskine + 20 m farmers walk",
-"1x1y0xt": "Taper: aktivering (TS25 priming)",
 "lp3wwn": "20 min roligt + 4 × 200 m raskt",
 "4ttu77": "GA1 + strides",
 "1co9hxu": "Test: halv HYROX",
@@ -165,7 +163,6 @@
 "49wxbs": "Bænkpres (TS8)",
 "6i8vwb": "Konkurrencepauser på brystet fra uge 5",
 "pj46ly": "Dødløft (TS8)",
-"1qzn8ot": "Ingen afprel fra gulvet; sidste tunge pas i uge 6 (K6-logik)",
 "1ikmgem": "Meget let — ryggens modstandskraft",
 "o1kcnn": "Svage punkter (TS19)",
 "1om8h7p": "Rolig gåtur",
@@ -277,5 +274,11 @@
 "dkevoq": "Underkrop volumen + power (TS3/TS9)",
 "1vav89n": "Underkrop volumen (TS3/TS8)",
 "12pngy2": "Underkrop tungt + power (TS3/TS9)",
-"bdjhng": "TS9 eksplosiv styrke: før styrkeudholdenhedsdelene, fuld restitution"
+"bdjhng": "TS9 eksplosiv styrke: før styrkeudholdenhedsdelene, fuld restitution",
+"fsjj5z": "Ergometer ved tærskel + core",
+"1z5jh2": "4 × 700 m, pause 400 m jog",
+"1tbg7g6": "2 × 1800 m, pause 2 min",
+"1kqlfra": "Nedtrapning: aktivering",
+"7mtqy9": "Intet tilbagespring fra gulvet; sidste tunge pas i uge 7 (K6-logik)",
+"x1ptm5": "2 × 5 min, pause 2 min"
 }

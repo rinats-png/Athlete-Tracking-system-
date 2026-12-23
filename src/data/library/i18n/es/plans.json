@@ -127,7 +127,6 @@
 "1e5d6fl": "Fuerza híbrida (H2)",
 "1k2e6r6": "Thruster — transición HYROX sentadilla→press; prioridad a la técnica, entrenador recomendado",
 "1oac91r": "30 m pesado",
-"hs6us1": "Umbral en ergómetro + core (TS22 polarizado)",
 "nod3bt": "3 × 6 min en umbral, pausa 2 min",
 "265zk7": "Simulación de competición (H1 metcon)",
 "8wx0kz": "2 vueltas: 1 km de carrera + 20 wall balls + 15 m de sled push + 1000 m de remoergómetro + 20 m de farmers walk",
@@ -144,7 +143,6 @@
 "czop3m": "8 × 1000 m, pausa 90 s",
 "8d20p": "Ritmo objetivo de competición, RPE 8–9",
 "8bhxoh": "4 vueltas: 1 km de carrera + 20 wall balls + 15 m de sled push + 1000 m de remoergómetro + 20 m de farmers walk",
-"1x1y0xt": "Taper: activación (TS25 priming)",
 "lp3wwn": "20 min suave + 4 × 200 m vivos",
 "4ttu77": "GA1 + strides",
 "1co9hxu": "Test: medio HYROX",
@@ -165,7 +163,6 @@
 "49wxbs": "Press de banca (TS8)",
 "6i8vwb": "Pausas de competición sobre el pecho a partir de la semana 5",
 "pj46ly": "Peso muerto (TS8)",
-"1qzn8ot": "Sin rebotar en el suelo; última sesión pesada en la semana 6 (lógica K6)",
 "1ikmgem": "Muy ligero — resistencia de la espalda",
 "o1kcnn": "Puntos débiles (TS19)",
 "1om8h7p": "Paseo tranquilo",
@@ -277,5 +274,11 @@
 "dkevoq": "Tren inferior volumen + potencia (TS3/TS9)",
 "1vav89n": "Tren inferior volumen (TS3/TS8)",
 "12pngy2": "Tren inferior pesado + potencia (TS3/TS9)",
-"bdjhng": "TS9 potencia: antes de las partes de fuerza-resistencia, recuperación completa"
+"bdjhng": "TS9 potencia: antes de las partes de fuerza-resistencia, recuperación completa",
+"fsjj5z": "Ergómetro al umbral + core",
+"1z5jh2": "4 × 700 m, pausa 400 m trote",
+"1tbg7g6": "2 × 1800 m, pausa 2 min",
+"1kqlfra": "Puesta a punto: activación",
+"7mtqy9": "Sin rebote en el suelo; última sesión pesada en la semana 7 (lógica K6)",
+"x1ptm5": "2 × 5 min, pausa 2 min"
 }

@@ -91,7 +91,7 @@ test.describe('Programmbibliothek', () => {
       expect(a.autonomyTooLoose, p.plan_id).toBe(false)
       expect(a.violations, `${p.plan_id}: ${JSON.stringify(a.violations.slice(0, 3))}`).toEqual([])
     }
-    expect(positions).toBe(2089)
+    expect(positions).toBe(2088)
   })
 
   test('R10.2 Übungskennungen in Beschreibungen: Kurz- und Vollform lösen auf, falscher Bereich nicht', async () => {
@@ -150,7 +150,6 @@ test.describe('Programmbibliothek', () => {
     // liegen mit ihrem Umfang (Sätze) außerhalb des Bandes ihrer Regel. Ändert der Seed sich,
     // schlägt dieser Fall an und die Liste wird neu bewertet — sie wird nicht stillschweigend gepflegt.
     expect(found).toEqual({
-      PLN_HYROX_PERF_12W: ['W4=0.94', 'W8=0.94', 'W12=0.84'],
       PLN_PL_PEAK_8W: ['W8=0.29'],
     })
   })

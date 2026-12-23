@@ -4333,8 +4333,8 @@
       "body": "Este plan está retenido hasta que un especialista lo haya revisado.",
       "running": "Puedes conservar el plan que ya empezaste. No se puede volver a iniciar hasta que un especialista lo haya revisado.",
       "why": {
-        "peaking": "La última sesión pesada es 14 días antes de la competición. No se ha revisado si ese intervalo es adecuado.",
-        "hyroxDeload": "Las semanas de descarga 4 y 8 contienen más carga de la que promete el plan."
+        "peaking": "Versión 2.0 (también planes ya empezados): la última sesión pesada está 14 días antes de la competición. La versión 2.1 añade singles pesados de 7 a 9 días antes y aún no ha sido revisada por un especialista.",
+        "hyroxDeload": "Versión 2.0 (también planes ya empezados): las semanas 4 y 8 descargan menos de lo prometido. La versión 2.1 las reduce, pero aún no ha sido revisada por un especialista."
       }
     },
     "link": "Biblioteca de programas",

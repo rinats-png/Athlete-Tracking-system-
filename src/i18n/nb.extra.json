@@ -4333,8 +4333,8 @@
       "body": "Denne planen holdes tilbake til en fagperson har vurdert den.",
       "running": "Du kan beholde planen du har begynt på. Den kan ikke startes på nytt før en fagperson har vurdert den.",
       "why": {
-        "peaking": "Den siste tunge økten er 14 dager før konkurransen. Om denne avstanden passer, er ikke vurdert.",
-        "hyroxDeload": "Avlastningsukene 4 og 8 inneholder mer belastning enn planen lover."
+        "peaking": "Versjon 2.0 (også påbegynte planer): siste tunge økt ligger 14 dager før konkurransen. Versjon 2.1 legger til tunge singler 7 til 9 dager før og er ikke faglig kontrollert ennå.",
+        "hyroxDeload": "Versjon 2.0 (også påbegynte planer): uke 4 og 8 avlaster mindre enn lovet. Versjon 2.1 senker dem, men er ikke faglig kontrollert ennå."
       }
     },
     "link": "Programbibliotek",

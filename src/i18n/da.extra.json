@@ -4333,8 +4333,8 @@
       "body": "Denne plan er tilbageholdt, indtil en fagperson har gennemgået den.",
       "running": "Du kan beholde den plan, du er begyndt på. Den kan ikke startes på ny, før en fagperson har gennemgået den.",
       "why": {
-        "peaking": "Den sidste tunge træning ligger 14 dage før konkurrencen. Om den afstand passer, er ikke gennemgået.",
-        "hyroxDeload": "Aflastningsugerne 4 og 8 indeholder mere belastning, end planen lover."
+        "peaking": "Version 2.0 (også påbegyndte planer): det sidste tunge pas ligger 14 dage før konkurrencen. Version 2.1 tilføjer tunge enkelte 7 til 9 dage før og er endnu ikke fagligt kontrolleret.",
+        "hyroxDeload": "Version 2.0 (også påbegyndte planer): uge 4 og 8 aflaster mindre end lovet. Version 2.1 sænker dem, men er endnu ikke fagligt kontrolleret."
       }
     },
     "link": "Programbibliotek",

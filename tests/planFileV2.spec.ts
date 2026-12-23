@@ -95,7 +95,7 @@ test.describe('Plandatei Fassung 2: alle Bibliothekspläne hin und zurück', () 
 
       count(parts(back.block))
     }
-    expect(counted).toEqual({ conditioning: 306, timeOrDistance: 196, rest: 1783, rpe: 1746 })
+    expect(counted).toEqual({ conditioning: 305, timeOrDistance: 196, rest: 1783, rpe: 1746 })
   })
 
   test('Empfänger mit anderer Sprache: Zahlen gleich, Texte aus seiner Bibliothek', () => {

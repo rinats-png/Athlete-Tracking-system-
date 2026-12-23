@@ -4333,8 +4333,8 @@
       "body": "This plan is withheld until an expert has reviewed it.",
       "running": "You can keep the plan you have started. It cannot be started again until an expert has reviewed it.",
       "why": {
-        "peaking": "The last heavy session is 14 days before the competition. Whether this gap is right has not been reviewed.",
-        "hyroxDeload": "The deload weeks 4 and 8 contain more load than the plan promises."
+        "peaking": "Version 2.0 (including started plans): the last heavy session is 14 days before the competition. Version 2.1 adds heavy singles 7 to 9 days before and has not been checked by a professional.",
+        "hyroxDeload": "Version 2.0 (including started plans): weeks 4 and 8 deload less than promised. Version 2.1 lowers them but has not been checked by a professional."
       }
     },
     "link": "Programme library",

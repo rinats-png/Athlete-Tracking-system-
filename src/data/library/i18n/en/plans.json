@@ -127,7 +127,6 @@
 "1e5d6fl": "Hybrid strength (H2)",
 "1k2e6r6": "Thruster — HYROX transition squat→press; technique priority, coach recommended",
 "1oac91r": "30 m heavy",
-"hs6us1": "Ergometer threshold + core (TS22 polarised)",
 "nod3bt": "3 × 6 min at threshold, rest 2 min",
 "265zk7": "Race simulation (H1 metcon)",
 "8wx0kz": "2 rounds: 1 km run + 20 wall balls + 15 m sled push + 1000 m row erg + 20 m farmers walk",
@@ -144,7 +143,6 @@
 "czop3m": "8 × 1000 m, rest 90 s",
 "8d20p": "Target race pace, RPE 8–9",
 "8bhxoh": "4 rounds: 1 km run + 20 wall balls + 15 m sled push + 1000 m row erg + 20 m farmers walk",
-"1x1y0xt": "Taper: activation (TS25 priming)",
 "lp3wwn": "20 min easy + 4 × 200 m quick",
 "4ttu77": "GA1 + strides",
 "1co9hxu": "Test: half HYROX",
@@ -165,7 +163,6 @@
 "49wxbs": "Bench press (TS8)",
 "6i8vwb": "Competition pauses on the chest from week 5",
 "pj46ly": "Deadlift (TS8)",
-"1qzn8ot": "No bouncing off the floor; last heavy session in week 6 (K6 logic)",
 "1ikmgem": "Very light — back resilience",
 "o1kcnn": "Weak points (TS19)",
 "1om8h7p": "Easy walk",
@@ -277,5 +274,11 @@
 "dkevoq": "Lower volume + power (TS3/TS9)",
 "1vav89n": "Lower volume (TS3/TS8)",
 "12pngy2": "Lower heavy + power (TS3/TS9)",
-"bdjhng": "TS9 power: before the strength-endurance parts, full recovery"
+"bdjhng": "TS9 power: before the strength-endurance parts, full recovery",
+"fsjj5z": "Ergometer threshold + core",
+"1z5jh2": "4 × 700 m, rest 400 m jog",
+"1tbg7g6": "2 × 1800 m, rest 2 min",
+"1kqlfra": "Taper: activation",
+"7mtqy9": "No bouncing off the floor; last heavy session in week 7 (K6 logic)",
+"x1ptm5": "2 × 5 min, rest 2 min"
 }

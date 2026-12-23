@@ -127,7 +127,6 @@
 "1e5d6fl": "Force hybride (H2)",
 "1k2e6r6": "Thruster — transition HYROX squat→développé ; priorité à la technique, coach recommandé",
 "1oac91r": "30 m lourd",
-"hs6us1": "Seuil sur ergomètre + gainage (TS22 polarisé)",
 "nod3bt": "3 × 6 min au seuil, récup 2 min",
 "265zk7": "Simulation de compétition (H1 metcon)",
 "8wx0kz": "2 tours : 1 km de course + 20 wall balls + 15 m de sled push + 1000 m de rameur + 20 m de farmers walk",
@@ -144,7 +143,6 @@
 "czop3m": "8 × 1000 m, récup 90 s",
 "8d20p": "Allure de course visée, RPE 8–9",
 "8bhxoh": "4 tours : 1 km de course + 20 wall balls + 15 m de sled push + 1000 m de rameur + 20 m de farmers walk",
-"1x1y0xt": "Affûtage : activation (TS25 priming)",
 "lp3wwn": "20 min facile + 4 × 200 m vif",
 "4ttu77": "GA1 + strides",
 "1co9hxu": "Test : demi-HYROX",
@@ -165,7 +163,6 @@
 "49wxbs": "Développé couché (TS8)",
 "6i8vwb": "Pauses de compétition sur la poitrine à partir de la semaine 5",
 "pj46ly": "Soulevé de terre (TS8)",
-"1qzn8ot": "Pas de rebond au sol ; dernière séance lourde en semaine 6 (logique K6)",
 "1ikmgem": "Très léger — résistance du dos",
 "o1kcnn": "Points faibles (TS19)",
 "1om8h7p": "Promenade tranquille",
@@ -277,5 +274,11 @@
 "dkevoq": "Bas du corps volume + puissance (TS3/TS9)",
 "1vav89n": "Bas du corps volume (TS3/TS8)",
 "12pngy2": "Bas du corps lourd + puissance (TS3/TS9)",
-"bdjhng": "TS9 puissance : avant les parties de force-endurance, récupération complète"
+"bdjhng": "TS9 puissance : avant les parties de force-endurance, récupération complète",
+"fsjj5z": "Ergomètre au seuil + gainage",
+"1z5jh2": "4 × 700 m, récup 400 m trot",
+"1tbg7g6": "2 × 1800 m, récup 2 min",
+"1kqlfra": "Affûtage : activation",
+"7mtqy9": "Pas de rebond au sol ; dernière séance lourde en semaine 7 (logique K6)",
+"x1ptm5": "2 × 5 min, récup 2 min"
 }

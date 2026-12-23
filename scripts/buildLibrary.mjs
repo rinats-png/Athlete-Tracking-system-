@@ -62,16 +62,44 @@ for (const c of corrections) {
  * (Regel 11), nie eine Korrekturliste.
  */
 const seedCorrections = JSON.parse(readFileSync(join(src, 'kydon_program_seed_korrekturen.json'), 'utf8')).corrections
+/**
+ * Korrekturen an Einheiten eines Plans (PLN-2): eine Stelle (`week`, `day`,
+ * `item` oder `field`) mit erwartetem altem Wert, oder ein Textaustausch in
+ * allen Einheiten (`replace`), der mindestens einmal treffen muss.
+ */
+function correctWeekly(plan, c) {
+  if (c.replace != null) {
+    const text = JSON.stringify(plan.weekly)
+    const part = JSON.stringify(c.replace).slice(1, -1)
+    if (!text.includes(part)) throw new Error(`Seed-Korrektur ${c.nr}: «${c.replace}» nicht gefunden`)
+    plan.weekly = JSON.parse(text.split(part).join(JSON.stringify(c.with).slice(1, -1)))
+    return
+  }
+  const session = plan.weekly.find((w) => w.week === c.week)?.sessions.find((s) => s.day === c.day)
+  const [target, key] = c.item != null ? [session?.items, c.item] : [session, c.field]
+  if (!target || JSON.stringify(target[key]) !== JSON.stringify(c.from)) throw new Error(`Seed-Korrektur ${c.nr} ${c.plan_id} W${c.week} ${c.day}: alter Wert passt nicht`)
+  // `to: null` streicht eine Position.
+  if (c.item != null && c.to === null) target.splice(key, 1)
+  else target[key] = c.to
+}
+const PLAN_FIELDS = ['conflict_guard_notes', 'blocks', 'methods', 'evidence', 'method_rule_ids', 'version']
+
 for (const c of seedCorrections) {
+  if (c.plan_id != null && (c.week != null || c.replace != null)) {
+    const plan = seed.plans.find((x) => x.plan_id === c.plan_id)
+    if (!plan) throw new Error(`Seed-Korrektur ${c.nr}: Plan ${c.plan_id} fehlt`)
+    correctWeekly(plan, c)
+    continue
+  }
   // Ziel: eine Methodenregel (`rule_id`) oder ein Test des Katalogs (`test_id`,
   // R12.15 M1) oder ein Plan (`plan_id`). Für Tests sind nur die
-  // Messfehlerangaben änderbar, für Pläne nur die Hinweise zu Konflikten.
+  // Messfehlerangaben änderbar, für Pläne die Felder in `PLAN_FIELDS`.
   const isTest = c.test_id != null
   const isPlan = c.plan_id != null
   const r = isPlan ? seed.plans.find((x) => x.plan_id === c.plan_id) : isTest ? seed.test_catalog.find((x) => x.test_id === c.test_id) : seed.method_rules.find((x) => x.rule_id === c.rule_id)
   const id = c.plan_id ?? c.test_id ?? c.rule_id
   if (!r) throw new Error(`Seed-Korrektur ${c.nr}: ${isPlan ? 'Plan' : isTest ? 'Test' : 'Regel'} ${id} fehlt`)
-  const allowed = isPlan ? c.field === 'conflict_guard_notes' : isTest ? ['typical_error', 'measurement_error_note'].includes(c.field) : !['rule_id', 'method_id', 'review_status'].includes(c.field)
+  const allowed = isPlan ? PLAN_FIELDS.includes(c.field) : isTest ? ['typical_error', 'measurement_error_note'].includes(c.field) : !['rule_id', 'method_id', 'review_status'].includes(c.field)
   if (!allowed || !(c.field in r)) throw new Error(`Seed-Korrektur ${c.nr}: Feld ${c.field} unzulässig`)
   if (JSON.stringify(r[c.field]) !== JSON.stringify(c.from)) throw new Error(`Seed-Korrektur ${c.nr} ${id}.${c.field}: alter Wert passt nicht`)
   r[c.field] = c.to

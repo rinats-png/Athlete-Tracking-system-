@@ -4333,8 +4333,8 @@
       "body": "Dieser Plan ist zurückgehalten, bis eine Fachperson ihn geprüft hat.",
       "running": "Du kannst deinen begonnenen Plan behalten. Neu starten lässt er sich nicht, bis eine Fachperson ihn geprüft hat.",
       "why": {
-        "peaking": "Die letzte schwere Einheit liegt 14 Tage vor dem Wettkampf. Ob dieser Abstand passt, ist nicht geprüft.",
-        "hyroxDeload": "Die Entlastungswochen 4 und 8 enthalten mehr Belastung, als der Plan verspricht."
+        "peaking": "Fassung 2.0 (auch begonnene Pläne): letzte schwere Einheit 14 Tage vor dem Wettkampf. Fassung 2.1 ergänzt schwere Singles 7 bis 9 Tage davor und ist noch nicht fachlich geprüft.",
+        "hyroxDeload": "Fassung 2.0 (auch begonnene Pläne): Die Entlastungswochen 4 und 8 entlasten weniger als versprochen. Fassung 2.1 senkt sie, ist aber noch nicht fachlich geprüft."
       }
     },
     "link": "Programmbibliothek",
