@@ -17,7 +17,7 @@
 
 // @ts-expect-error — Deno-Modulauflösung; diese Datei läuft nicht im Browser-Bau.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-import { allowedOrigins, corsFor, priceEnvName, productOf, stripePost } from '../_shared/stripe.ts'
+import { allowedOrigins, checkoutConflict, corsFor, customerFields, founderCouponFields, priceEnvName, productOf, RUNNING_STATUSES, stripePost } from '../_shared/stripe.ts'
 
 // @ts-expect-error — Deno steht nur zur Laufzeit der Edge Function bereit.
 const env = (key: string): string => Deno.env.get(key) ?? ''
@@ -56,6 +56,35 @@ Deno.serve(async (req: Request) => {
   const choice = productOf(body.plan, body.interval)
   if (!choice) return json(req, { error: 'bad_request' }, 400)
 
+  // Kein zweites Abo (M-06). Gelesen mit dem Token des Aufrufers — RLS
+  // zeigt nur die eigenen Zeilen. Dieselbe Stufe läuft schon: 409
+  // already_owned (Doppelklick, zweites Gerät). Ein Abo derselben Familie
+  // läuft schon: 409 use_change_plan — der Weg ist change-plan, anteilig
+  // statt doppelt. Kann der Bestand nicht gelesen werden, keine Kasse: ein
+  // Doppelabo ist teurer als ein zweiter Versuch.
+  const { data: owned, error: ownedError } = await asCaller
+    .from('entitlements')
+    .select('product, status, stripe_subscription_id')
+    .eq('user_id', userId)
+    .in('status', [...RUNNING_STATUSES])
+  if (ownedError) {
+    console.error('create-checkout: Bestand', ownedError.message)
+    return json(req, { error: 'read_failed' }, 500)
+  }
+  const conflict = checkoutConflict(owned ?? [], choice)
+  if (conflict) return json(req, { error: conflict }, 409)
+
+  // Bekannter Stripe-Kunde aus einem früheren Kauf, auch einem beendeten
+  // (M-13). Schlägt das Lesen fehl, zahlt ein neuer Kunde — wie bisher, kein
+  // Grund, den Kauf abzulehnen.
+  const { data: customers } = await asCaller
+    .from('entitlements')
+    .select('stripe_customer_id')
+    .eq('user_id', userId)
+    .not('stripe_customer_id', 'is', null)
+    .order('granted_at', { ascending: false })
+    .limit(5)
+
   const price = env(priceEnvName(choice.product, choice.interval))
   // Ein Produkt ohne hinterlegten Preis ist nicht kaufbar — 404, nicht 500:
   // der Server ist nicht kaputt, das Angebot gibt es (noch) nicht.
@@ -81,7 +110,7 @@ Deno.serve(async (req: Request) => {
     'automatic_tax[enabled]': env('STRIPE_AUTOMATIC_TAX') === 'on' ? 'true' : 'false',
     locale: 'auto',
   }
-  if (email) fields.customer_email = email
+  Object.assign(fields, customerFields((customers ?? []).map((r: { stripe_customer_id?: unknown }) => r.stripe_customer_id), email))
   if (choice.interval !== 'once') {
     fields['subscription_data[metadata][user_id]'] = userId
     fields['subscription_data[metadata][product]'] = choice.product
@@ -92,8 +121,7 @@ Deno.serve(async (req: Request) => {
   // er aufgebraucht, lehnt Stripe die Kasse ab — dann ein zweiter Versuch
   // ohne ihn, statt dem Trainer eine Fehlermeldung für ein abgelaufenes
   // Angebot zu zeigen.
-  const founder = env('STRIPE_COUPON_FOUNDER')
-  const withFounder = founder && choice.product.startsWith('coach_') ? { ...fields, 'discounts[0][coupon]': founder } : null
+  const withFounder = founderCouponFields(fields, choice.product, env('STRIPE_COUPON_FOUNDER'))
 
   let res = await stripePost('checkout/sessions', secretKey, withFounder ?? fields)
   if (withFounder && !res.ok) res = await stripePost('checkout/sessions', secretKey, fields)

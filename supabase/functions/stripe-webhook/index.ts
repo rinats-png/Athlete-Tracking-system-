@@ -10,26 +10,28 @@
  * Signatur ist ihre Anmeldung. Deshalb steht sie in einer eigenen Datei
  * und teilt keinen Codepfad mit den Funktionen, die ein Token verlangen.
  *
- * Wer kauft, steht in den Metadaten der Kasse (user_id, product) — gesetzt
- * von create-checkout, nicht vom Browser. Eine Kasse, die jemand ausserhalb
- * dieses Wegs anlegt, trägt sie nicht und wird hier ignoriert.
+ * Wer kauft, steht in den Metadaten der Kasse bzw. des Abos (user_id,
+ * product) — gesetzt von create-checkout, nicht vom Browser. Eine Kasse, die
+ * jemand ausserhalb dieses Wegs anlegt, trägt sie nicht und wird hier
+ * ignoriert.
+ *
+ * ABOS WERDEN FRISCH GELESEN (M-07). Was ein Ereignis bedeutet, entscheidet
+ * `planWebhook()`; bei jedem Abo-Ereignis holt die Funktion das Abo selbst
+ * bei Stripe und schreibt dessen Stand. Stripe garantiert keine Reihenfolge:
+ * ein verspätetes älteres `updated` überschreibt so keinen neueren Stand,
+ * und ein spätes `checkout.session.completed` setzt ein inzwischen
+ * gekündigtes Abo nicht wieder auf «aktiv». Der Status kommt aus dem Abo,
+ * nicht aus der Kasse — eine noch unbezahlte Lastschrift schaltet nichts frei.
  */
 
 // @ts-expect-error — Deno-Modulauflösung.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-import { intervalOf, isProduct, periodOf, statusOf, verifyStripeSignature } from '../_shared/stripe.ts'
+import { mayTakeOverRow, planWebhook, stripeGet, subscriptionState, verifyStripeSignature, type WebhookEvent } from '../_shared/stripe.ts'
 
 // @ts-expect-error — Deno-Laufzeit.
 const env = (key: string): string => Deno.env.get(key) ?? ''
 
 const reply = (body: unknown, status: number) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
-
-interface StripeEvent {
-  type: string
-  data: { object: Record<string, unknown> }
-}
-
-const iso = (seconds: unknown): string | null => (typeof seconds === 'number' ? new Date(seconds * 1000).toISOString() : null)
 
 // @ts-expect-error — Deno-Laufzeit.
 Deno.serve(async (req: Request) => {
@@ -46,32 +48,34 @@ Deno.serve(async (req: Request) => {
   const raw = await req.text()
   if (!(await verifyStripeSignature(raw, req.headers.get('Stripe-Signature'), secret))) return reply({ error: 'bad_signature' }, 400)
 
-  let event: StripeEvent
+  let event: WebhookEvent
   try {
-    event = JSON.parse(raw) as StripeEvent
+    event = JSON.parse(raw) as WebhookEvent
   } catch {
     return reply({ error: 'bad_request' }, 400)
   }
 
-  const admin = createClient(url, serviceKey, { auth: { persistSession: false } })
-  const obj = event.data?.object ?? {}
-  const meta = (obj.metadata ?? {}) as Record<string, unknown>
+  const plan = planWebhook(event)
+  // Alles andere wird bestätigt und nicht verarbeitet — Stripe soll es
+  // nicht wiederholen. Dazu gehören eine noch unbezahlte Kasse (die
+  // Freischaltung kommt mit async_payment_succeeded) und eine
+  // fehlgeschlagene verzögerte Zahlung (nie freischalten).
+  if (plan.kind === 'ignore') return reply({ ok: true, ignored: plan.reason }, 200)
 
-  if (event.type === 'checkout.session.completed') {
-    if (obj.payment_status !== 'paid' && obj.mode !== 'subscription') return reply({ ok: true, ignored: 'unpaid' }, 200)
-    const userId = typeof meta.user_id === 'string' ? meta.user_id : null
-    const product = meta.product
-    if (!userId || !isProduct(product)) return reply({ ok: true, ignored: 'no_metadata' }, 200)
+  const admin = createClient(url, serviceKey, { auth: { persistSession: false } })
+
+  // --- Einmalkauf (Termin), bezahlt ----------------------------------------------
+  if (plan.kind === 'once') {
     const row = {
-      user_id: userId,
-      product,
+      user_id: plan.userId,
+      product: plan.product,
       status: 'active',
       source: 'stripe',
-      stripe_customer_id: typeof obj.customer === 'string' ? obj.customer : null,
-      stripe_subscription_id: typeof obj.subscription === 'string' ? obj.subscription : null,
-      // Der Einmalkauf ist unbefristet; beim Abo setzt das Abo-Ereignis das Ende.
+      stripe_customer_id: plan.customer,
+      stripe_subscription_id: null,
+      // Der Einmalkauf ist unbefristet (Laufzeit von Termin: M-03, offen).
       current_period_end: null,
-      billing_interval: meta.interval === 'monthly' || meta.interval === 'yearly' || meta.interval === 'once' ? meta.interval : null,
+      billing_interval: plan.interval,
     }
     const { error } = await admin.from('entitlements').upsert(row, { onConflict: 'user_id,product' })
     if (error) {
@@ -81,67 +85,67 @@ Deno.serve(async (req: Request) => {
     return reply({ ok: true }, 200)
   }
 
-  if (event.type === 'customer.subscription.updated' || event.type === 'customer.subscription.deleted') {
-    const subscriptionId = typeof obj.id === 'string' ? obj.id : null
-    if (!subscriptionId) return reply({ ok: true, ignored: 'no_id' }, 200)
-    const status = event.type === 'customer.subscription.deleted' ? 'canceled' : statusOf(obj.status)
-    const period = periodOf(obj)
-    const firstItem = (obj.items as { data?: { price?: { recurring?: { interval?: unknown } } }[] } | undefined)?.data?.[0]
-    const patch: Record<string, unknown> = {
-      status,
-      current_period_end: iso(period.end),
-      current_period_start: iso(period.start),
-      started_at: iso(obj.start_date),
-      stripe_price_id: priceOf(obj),
-    }
-    const interval = intervalOf(firstItem?.price?.recurring?.interval)
-    if (interval) patch.billing_interval = interval
+  // --- Abo: frisch lesen, dann schreiben -------------------------------------------
+  const secretKey = env('STRIPE_SECRET_KEY')
+  if (!secretKey) {
+    console.error('stripe-webhook: STRIPE_SECRET_KEY fehlt')
+    return reply({ error: 'server_misconfigured' }, 500)
+  }
+  const fresh = await stripeGet(`subscriptions/${encodeURIComponent(plan.subscriptionId)}`, secretKey)
+  if (fresh.status === 404) return reply({ ok: true, ignored: 'unknown_subscription' }, 200)
+  // Stripe nicht erreichbar: 500, damit Stripe das Ereignis wiederholt —
+  // lieber später den richtigen Stand als jetzt den aus dem Ereignis.
+  if (!fresh.ok) {
+    console.error('stripe-webhook: Abo lesen', fresh.status)
+    return reply({ error: 'stripe_unavailable' }, 500)
+  }
+  const state = subscriptionState(fresh.body, plan.deleted)
+  const userId = state.userId ?? plan.userId
+  const product = state.product ?? plan.product
+  const customer = state.customer ?? plan.customer
+  const patch: Record<string, unknown> = { ...state.patch }
 
-    // Stufenwechsel: Die Stufe steht in den Metadaten des Abos — gesetzt von
-    // change-plan (Hochstufung) oder von der zweiten Phase eines Abo-Plans
-    // (Herabstufung zur Verlängerung). Ist sie eine andere als die
-    // eingetragene, zieht die Zeile mit; eine vorgemerkte Herabstufung, die
-    // jetzt gilt, ist damit erledigt.
-    if (isProduct(meta.product) && typeof meta.user_id === 'string') {
-      const { data: existing } = await admin.from('entitlements').select('id, product').eq('stripe_subscription_id', subscriptionId).maybeSingle()
-      if (existing && existing.product !== meta.product) {
-        await admin.from('entitlements').delete().eq('user_id', meta.user_id).eq('product', meta.product).neq('id', existing.id)
-        patch.product = meta.product
-        patch.scheduled_product = null
-        patch.scheduled_at = null
-      }
+  // Stufenwechsel: Die Stufe steht in den Metadaten des Abos — gesetzt von
+  // change-plan (Hochstufung) oder von der zweiten Phase eines Abo-Plans
+  // (Herabstufung zur Verlängerung). Ist sie eine andere als die
+  // eingetragene, zieht die Zeile mit; eine vorgemerkte Herabstufung, die
+  // jetzt gilt, ist damit erledigt.
+  if (product && userId) {
+    const { data: existing } = await admin.from('entitlements').select('id, product').eq('stripe_subscription_id', plan.subscriptionId).maybeSingle()
+    if (existing && existing.product !== product) {
+      await admin.from('entitlements').delete().eq('user_id', userId).eq('product', product).neq('id', existing.id)
+      patch.product = product
+      patch.scheduled_product = null
+      patch.scheduled_at = null
     }
-    // Zuerst über die Abo-Kennung; ein Abo, das der Webhook vor der Kasse
-    // sieht (Reihenfolge ist bei Stripe nicht garantiert), über die Metadaten.
-    const { data: updated, error } = await admin.from('entitlements').update(patch).eq('stripe_subscription_id', subscriptionId).select('id')
-    if (error) {
-      console.error('stripe-webhook: update', error.message)
+  }
+  // Zuerst über die Abo-Kennung; ein Abo, das der Webhook noch nicht kennt
+  // (erstes Ereignis nach der Kasse), über die Metadaten.
+  const { data: updated, error } = await admin.from('entitlements').update(patch).eq('stripe_subscription_id', plan.subscriptionId).select('id')
+  if (error) {
+    console.error('stripe-webhook: update', error.message)
+    return reply({ error: 'write_failed' }, 500)
+  }
+  // Ein beendetes Abo, zu dem es keine Zeile gibt, schaltet nichts frei —
+  // nichts anzulegen. Der häufigste Fall: das Konto wurde gelöscht
+  // (delete-account beendet das Abo und löscht danach den Nutzer). Ein
+  // Upsert scheiterte dann am Fremdschlüssel, die Antwort wäre 500 und
+  // Stripe wiederholte das Ereignis tagelang (R11.13).
+  if ((updated?.length ?? 0) === 0 && plan.deleted) return reply({ ok: true, ignored: 'no_row' }, 200)
+  if ((updated?.length ?? 0) === 0 && userId && product) {
+    const { data: occupant } = await admin.from('entitlements').select('status, stripe_subscription_id').eq('user_id', userId).eq('product', product).maybeSingle()
+    if (!mayTakeOverRow(occupant, plan.subscriptionId)) return reply({ ok: true, ignored: 'superseded' }, 200)
+    const { error: upsertError } = await admin.from('entitlements').upsert(
+      { user_id: userId, product, source: 'stripe', stripe_subscription_id: plan.subscriptionId, stripe_customer_id: customer, ...patch },
+      { onConflict: 'user_id,product' },
+    )
+    // Fremdschlüssel verletzt: den Nutzer gibt es nicht mehr (Konto
+    // gelöscht). Kein Grund für Wiederholungen.
+    if (upsertError?.code === '23503') return reply({ ok: true, ignored: 'unknown_user' }, 200)
+    if (upsertError) {
+      console.error('stripe-webhook: upsert', upsertError.message)
       return reply({ error: 'write_failed' }, 500)
     }
-    if ((updated?.length ?? 0) === 0) {
-      const userId = typeof meta.user_id === 'string' ? meta.user_id : null
-      const product = meta.product
-      if (userId && isProduct(product)) {
-        const { error: upsertError } = await admin.from('entitlements').upsert(
-          { user_id: userId, product, source: 'stripe', stripe_subscription_id: subscriptionId, stripe_customer_id: typeof obj.customer === 'string' ? obj.customer : null, ...patch },
-          { onConflict: 'user_id,product' },
-        )
-        if (upsertError) {
-          console.error('stripe-webhook: upsert', upsertError.message)
-          return reply({ error: 'write_failed' }, 500)
-        }
-      }
-    }
-    return reply({ ok: true }, 200)
   }
-
-  // Alles andere wird bestätigt und nicht verarbeitet — Stripe soll es
-  // nicht wiederholen.
-  return reply({ ok: true, ignored: event.type }, 200)
+  return reply({ ok: true }, 200)
 })
-
-function priceOf(subscription: Record<string, unknown>): string | null {
-  const items = (subscription.items as { data?: { price?: { id?: unknown } }[] } | undefined)?.data
-  const id = items?.[0]?.price?.id
-  return typeof id === 'string' ? id : null
-}
