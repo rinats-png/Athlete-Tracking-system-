@@ -195,6 +195,8 @@ test.describe('Derselbe Tag auf zwei Geräten', () => {
     await syncRun(a)
     expect((await athlete(a)).diary[0]).toMatchObject({ weightKg: 81, sleepHours: 7.5, stress: 3 })
     expect(JSON.stringify(server.live('diary')[0].payload)).not.toMatch(SCHLAF)
+    const dort = server.live('diary')[0].payload as Record<string, unknown>
+    for (const feld of ['sleepHours', 'sleepQuality', 'energy', 'stress', 'soreness']) expect(dort[feld] ?? null, feld).toBeNull()
   })
 
   test('G5 zwei Ergänzungen am selben Tageseintrag: beide bleiben, ohne Frage', async ({ browser }) => {

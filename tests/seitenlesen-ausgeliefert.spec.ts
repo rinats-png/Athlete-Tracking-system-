@@ -275,3 +275,19 @@ test('ausgeliefert, dann aktualisiert: drüben geleert, hier nie gesehen und unb
   expect(neu.conflicts.map((c) => [c.id, c.fields])).toEqual([['d-1', ['weightKg']]])
   expect((server.series.find((r) => r.entry_id === 'd-1')!.payload as { weightKg: number | null }).weightKg, 'dort bleibt es geleert').toBe(null)
 })
+
+/** Zur Kenntnis, kein Fehler der neuen App: Die alte sendet das Löschen nie und vermerkt es nicht. */
+test('ausgeliefert, dort gelöscht, dann aktualisiert: der Eintrag ist wieder da, denn nichts belegt, dass er gelöscht wurde', async () => {
+  const server = new KernServer()
+  server.consentOf(USER, true)
+  const alt = new AltesGeraet(server)
+  alt.edit(dazu(bestand(0, 3)))
+  await alt.sync()
+  alt.edit((a) => ({ workouts: a.workouts.filter((w) => w.id !== 't-1') }))
+  for (let i = 0; i < 2; i++) await alt.sync()
+  expect(alt.ich.workouts.map((w) => w.id)).toEqual(['t-0', 't-2'])
+  expect(imKonto(server, 't-1'), 'im Konto steht er noch').toEqual(['Training 1'])
+  const neu = await alt.aktualisiert()
+  await neu.sync()
+  expect(neu.athlete('athlete-1')!.workouts.map((w) => w.id).sort()).toEqual(['t-0', 't-1', 't-2'])
+})
