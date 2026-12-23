@@ -54,7 +54,7 @@ Prüfstand `aac2f64`, Prüfbau mit `scripts/cloud/bau.sh`, Chromium. KI-Prüfung
 |---|---|---|
 | A01 | **abnahmefähig** (A01-1 bis A01-4 behoben; Firefox und WebKit grün, Lauf 51246609105) | Reihenfolge bei «Freistil», ß/ss, Verwechslungen, Tastatur, ohne Netz und Kaltstart in 8 Sprachen halten; `abnahme-sportsuche` |
 | A02 | **abnahmefähig** (Einschränkung: Zeitzonen nur gerechnet; A02-1 behoben; Firefox und WebKit grün, Lauf 51246609105) | Altersregel selbst hält: eigene Rechnung gleich `ageAt` über drei Zeitzonen, 29. Februar, Zukunftsdatum, Bereichsenden, Nachtrag und Korrektur; Rohbestand unverändert; `abnahme-messalter`. Zeitzonen im Browser nicht geprüft |
-| A03 | **nicht abnahmefähig** (A03-1 bis A03-5 behoben; Firefox und WebKit grün, Lauf 51246609105; Nachweis fehlt: die Oberflächen am Zeilenende) | Bestwert, Verlauf und Jahresrückblick trennen in 7 Verfahrenspaaren richtig; `abnahme-messverfahren`. Mit gemischten Verfahren nicht in der Oberfläche geprüft: Kiosk, Testtag-, Gruppen- und Wochenbericht |
+| A03 | **abnahmefähig** (A03-1 bis A03-5 behoben; Oberflächen nachgeholt, siehe Stand 23.12., 11:30 UTC) | Bestwert, Verlauf und Jahresrückblick trennen in 7 Verfahrenspaaren richtig; `abnahme-messverfahren`. Kiosk, Testtag-, Gruppen- und Wochenbericht: `abnahme-verfahren-trainer` |
 | A04 | **abnahmefähig** (A04-1 bis A04-3 und A04-5 behoben; Firefox und WebKit grün, Lauf 51246609105, ein Fall in WebKit erst im zweiten Versuch) | Ohne Messung keine Schwäche, kein Gesamtwert über gemischte Gruppen; `abnahme-richtung` |
 | A05 | **abnahmefähig** (A05-1 bis A05-4 behoben; Firefox und WebKit grün, Lauf 51246609105) | A05-1 und A05-4 auf `38b479b1` ohne Mangelmarke grün: Griffkraft nach Dodds nur im genannten Lebensjahr, Abweichung sperrt jeden Vergleich, mit Gegenprobe ohne Abweichung; `abnahme-referenzauswahl` |
 | A06 | **abnahmefähig** (Einschränkung) | 18 absichtliche Fehler in getrenntem Arbeitsbaum: `check:engine` allein findet 12, zusammen mit `check:refbase` und den übrigen Referenzfällen 17. Unerkannt: Vergleich «nur zur Orientierung» trägt eine Stufe (`candidateOf`), auch in 45 Oberflächenfällen. Für die Abnahme müssen die drei Läufe zusammen laufen, `check:engine` allein genügt nicht |
@@ -716,7 +716,7 @@ Geprüft wurde an einem Prüfbau, der Achsenwerte unterschiebt (`tests/abnahme-h
 |---|---|
 | Keine Vorauswahl bei mehreren offenen Achsen, `/plan/pruefung` und `/plan/neu` | erfüllt; Wahl wirkt und lässt sich zurücknehmen |
 | Knöpfe bei 320 px, Tastatur, Zustand und Gruppenname für Bildschirmleser | erfüllt; 44 px hoch, Enter und Leertaste, sichtbarer Fokus |
-| 8 Sprachen, hell und dunkel, ohne Netz | erfüllt in Chromium |
+| 8 Sprachen, hell und dunkel, ohne Netz | erfüllt in Chromium, Firefox (Lauf 51314528656) und WebKit (51316318572; Neuladen ohne Netz 51318949092, 5 von 5) |
 | Feste Reihenfolge, keine Rangziffer, keine «Hebel»-Zahl | erfüllt in Karte, Analyse, Leistungsprofil, «Heute» und Heatmap; **nicht** in den Wertkarten der Übersicht (PR-2) |
 | «Niedrigster Stand» nur innerhalb einer Gruppe | erfüllt, mit Nennung der Gruppe; ohne zwei Achsen je Gruppe keine Aussage |
 
@@ -735,3 +735,21 @@ Hinweis ohne Nummer: «Muster im Team» auf der Trainer-Startseite nennt bei meh
 
 **Urteil: P9 noch nicht abnahmefähig** (PR-1 bis PR-3). Der Zweig ist gegen `cloud/integration` `20643c6a` nicht konfliktfrei (20 Quelldateien,
 16 Sprachdateien); der zusammengeführte Stand muss danach erneut geprüft werden. Die übrigen Kriterien von A20 (P1 bis P8, P10) sind noch nicht beurteilt.
+
+## Stand 23.12., 11:30 UTC: A03 abnahmefähig, Berichtigung zu WebKit
+
+**A03 Messverfahren getrennt: abnahmefähig.** Der letzte fehlende Nachweis liegt vor: Kiosk, Testtag-, Gruppen- und Wochenbericht mit Lichtschranke,
+Handzeit und «ohne Angabe» gemischt. Fälle: `tests/abnahme-verfahren-trainer.spec.ts` auf `cloud/s-abnahme-verfahren`, Basis Integration `20643c6a`.
+
+- Median und Spanne kommen nur aus dem führenden Verfahren, der Bericht nennt die Zahl der nicht eingerechneten Werte; gedrehte Datenreihenfolge ändert nichts.
+- Eine Handzeit von 3,9 s nach 4,6 s mit Lichtschranke gilt im Wochenbericht nicht als Veränderung, dieselbe Zeit mit Lichtschranke schon.
+- 8 Sprachen, 320 px, hell und dunkel, ohne Netz. Chromium, Firefox und WebKit je 17 von 17 wie erwartet (Lauf 51316318572).
+- Gegenproben: Verfahren aus dem Schlüssel genommen, dann werden alle Vergleichsfälle rot.
+
+| Nr. | Schwere | Mangel (gehört zur Trainerübersicht, nicht zu A03) | Nachstellen |
+|---|---|---|---|
+| TG-1 | gering | «Verlauf fällt über mehrere Tests» steht auch, wenn nur ein einziger Test fällt (`overallTrend` in `coach.ts`) | Person mit fünf Messungen nur eines Tests, die letzte klar schlechter; Startseite des Trainers |
+
+**Berichtigung:** Zu `cloud/b-bewertung` hatte ich WebKit «vollständig» gemeldet. Der Teil «Neuladen ohne Netz» war dort im Prüffall ausgenommen und lief nicht.
+Er ist jetzt ohne Ausnahme nachgeholt: WebKit und Firefox je 5 von 5 (Lauf 51318949092). Am Urteil ändert sich nichts. Voraussetzung ist, dass die erste
+Einrichtung des Service Workers nicht durch Neuladen unterbrochen wird; dieser bekannte Fall in WebKit bleibt offen (siehe 07:25 UTC), ebenso die Prüfung am iPhone.
