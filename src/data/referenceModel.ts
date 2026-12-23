@@ -310,8 +310,9 @@ export interface WithdrawnReference {
  *                     T14:00 und T15:00 waren Zwischenstände auf einem Arbeitszweig und wurden nie ausgeliefert.
  *   2026-12-23T16:00  Griffkraft mit 5 Jahren nur noch mit Median; Hinweis beim Wingate-Test berichtigt.
  *   2026-12-23T16:30  Kein Fremdvergleich mehr, wo die Quelle eine Altersgrenze nicht nennt (docs/forschung/EINBAU.md).
+ *   2026-12-23T17:00  Belegte Bereiche zählen in der Reihenfolge so viel wie ein Abstand zur Mitte (Cooper-Test: Finnland 2011 zuerst).
  */
-export const REFERENCE_VERSION = '2026-12-23T16:30'
+export const REFERENCE_VERSION = '2026-12-23T17:00'
 
 /** Die Standardreihe, wenn ein Eintrag keine eigene nennt. */
 export const P_ANCHORS = [10, 25, 50, 75, 90, 99] as const

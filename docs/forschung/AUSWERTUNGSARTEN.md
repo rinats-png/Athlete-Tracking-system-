@@ -1,6 +1,6 @@
 # Auswertungsarten je Test
 
-Erzeugt mit `npm run status:auswertungen -- --stand`. Nicht von Hand ändern. Referenzstand 2026-12-23T16:30. Bedeutung und Regeln: `docs/BEWERTUNGSARCHITEKTUR.md`.
+Erzeugt mit `npm run status:auswertungen -- --stand`. Nicht von Hand ändern. Referenzstand 2026-12-23T17:00. Bedeutung und Regeln: `docs/BEWERTUNGSARCHITEKTUR.md`.
 
 - **ja**: Die App kann die Auswertung heute für mindestens eine passende Person zeigen. Es heisst nicht, dass jede Person sie bekommt.
 - **bedingt**: Quelle oder Nutzen vorhanden, eine benannte Bedingung ist offen. Bei Entwicklung und Ziel heisst es: nur aussagekräftig, wenn die Bedingung bei jeder Messung gleich ist.

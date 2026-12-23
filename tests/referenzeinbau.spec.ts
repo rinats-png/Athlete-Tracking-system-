@@ -679,6 +679,9 @@ test('Cooper-Test: Mittel aus Korea, Median und gezählte Anteile aus Finnland, 
   expect(ids(24, 'male')).toEqual(['cooper-finnland-male', 'cooper-korea-male'])
   expect(ids(40, 'female')).toEqual(['cooper-korea-female'])
   expect(ids(60, 'male')).toEqual([])
+  // Gezeigt wird der erste: die grössere Gruppe mit der engeren Altersspanne, sobald sie das Alter enthält.
+  const erster = (alter: number) => selectReferences('cooper_12min', { distanceM: 2500 }, person(null, null, alter)).all[0]?.ruleId
+  expect([18, 21, 22].map(erster)).toEqual(['cooper-finnland-2011-male', 'cooper-finnland-2011-male', 'cooper-finnland-male'])
 })
 
 /** Bereich, wie er am Ergebnis steht, und ob daneben ein Viertel oder ein errechneter Rang steht. */
