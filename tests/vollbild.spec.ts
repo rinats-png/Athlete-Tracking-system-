@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import { openDemo } from './helpers'
+import { openDemo, uhr20zu10 } from './helpers'
 
 /**
  * Vollbild-Workout (docs/vollbild-workout.md, Entscheidung 27.10.2026:
@@ -46,7 +46,7 @@ test.describe('Vollbild-Workout', () => {
     await upright(page)
     await openDemo(page)
     await page.goto('/plan/uhr', { waitUntil: 'domcontentloaded' })
-    await page.getByTestId('clock-preset-tabata').click()
+    await uhr20zu10(page)
     await page.getByTestId('clock-start').click()
     await page.getByTestId('clock-skip').click()
     await expect(page.getByTestId('clock-run')).toHaveAttribute('data-phase', /work|warn/)
@@ -72,6 +72,7 @@ test.describe('Vollbild-Workout', () => {
     await expect(page.getByTestId('finish-measured-rounds')).toBeVisible()
     await expect(page.getByTestId('finish-rounds')).toHaveValue('0')
     await page.getByTestId('finish-plus-rounds').click()
+    // Die Vorlage «Tabata» fragt Wiederholungen je Runde ab.
     await page.getByTestId('finish-repsPerRound').fill('12')
     await page.getByTestId('finish-note').fill('Burpees')
     if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/vollbild-ergebnis.png` })

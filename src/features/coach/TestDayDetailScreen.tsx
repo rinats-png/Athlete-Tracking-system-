@@ -16,7 +16,7 @@ import { ScrollRegion } from '@/components/ui/ScrollRegion'
 import { RosterFilter, ShowMore } from './RosterFilter'
 import { useRosterFilter } from './useRosterFilter'
 import { StationResults } from './StationResults'
-import { kioskSupported } from '@/domain/kiosk'
+import { kioskSupported, doneOnDay } from '@/domain/kiosk'
 import { heatSensitive, needsEffortConfirmation } from '@/features/tests/preparation'
 import { procedureFor } from '@/data/testProcedure'
 import { formatDate } from '@/lib/format'
@@ -219,7 +219,7 @@ export function TestDayDetailScreen() {
               const attendance = attendanceOf(day, athlete.id)
               const on = attendance === 'present'
               // Wer an diesem Tag schon einen Wert hat, war da.
-              const measured = athlete.results.some((r) => day.testSlugs.includes(r.testSlug) && r.performedAt.slice(0, 10) === day.plannedOn)
+              const measured = day.testSlugs.some((slug) => doneOnDay([athlete], slug, day.plannedOn).size > 0)
               return (
                 <div key={athlete.id} className={`flex max-w-full items-stretch border ${on ? 'border-[var(--line-strong)]' : 'border-line text-ink-secondary'}`}>
                   <label className="flex min-h-11 min-w-0 cursor-pointer items-center gap-2 px-3 text-[13px]">

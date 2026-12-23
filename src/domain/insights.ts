@@ -5,9 +5,10 @@ import { assessQuality } from '@/domain/dataQuality'
 import { confidenceScore, testTrend } from '@/domain/analytics'
 import { axesByBasis } from '@/domain/comparisonBasis'
 import type { PerformanceDimension, RadarAxis } from '@/types/domain'
+import { suggestsFromFeedback, type PlanMode } from '@/domain/planMode'
 import { emphasisConfidence, emphasisFor, type Emphasis } from '@/domain/emphasis'
 import type { StoredAssessment, StoredResult } from '@/lib/store/localStore'
-import { localDay } from '@/domain/diary'
+import { localDay, resultDay } from '@/domain/diary'
 
 /**
  * Ableitungen aus dem Profil.
@@ -172,6 +173,8 @@ export function recommendations(
   results: StoredResult[],
   profile: { sex: string | null; birthDate: string | null },
   asOf: Date = new Date(),
+  /** Der Schwerpunkt ist eine ungeprüfte Trainingsempfehlung: nur in der Vorschau (Regel 11). */
+  mode: PlanMode = 'off',
 ): Recommendation[] {
   const out: Recommendation[] = []
   const scored = results.filter((r) => r.score != null)
@@ -282,7 +285,7 @@ export function recommendations(
       dimension: limiter.dimension,
       // Nur hier: der Schwerpunkt gehört zur inhaltlichen Beobachtung, nicht
       // zu den Hinweisen auf die Datenlage.
-      emphasis: limiter.dimension ? emphasisFor(limiter.dimension) : null,
+      emphasis: suggestsFromFeedback(mode) && limiter.dimension ? emphasisFor(limiter.dimension) : null,
       emphasisConfidence: emphasisConfidence(limiter.evidence),
     })
   }
@@ -368,7 +371,7 @@ export function nextAssessment(
     .filter((r) => r.score != null)
     .sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
 
-  const anchor = lastCompleted?.performedOn ?? lastResult?.performedAt?.slice(0, 10) ?? null
+  const anchor = lastCompleted?.performedOn ?? (lastResult ? resultDay(lastResult.performedAt) : null)
   const basis: NextAssessmentSuggestion['basis'] = lastCompleted
     ? 'last_assessment'
     : lastResult
@@ -400,11 +403,12 @@ export function buildInsights(
   assessments: StoredAssessment[],
   profile: { sex: string | null; birthDate: string | null },
   asOf: Date = new Date(),
+  mode: PlanMode = 'off',
 ): InsightReport {
   return {
     limiters: limiters(axes, results),
     strengths: strengths(axes, results),
-    recommendations: recommendations(axes, results, profile, asOf),
+    recommendations: recommendations(axes, results, profile, asOf, mode),
     next: nextAssessment(assessments, results, asOf),
     confidence: confidenceScore(results, asOf, profile),
   }

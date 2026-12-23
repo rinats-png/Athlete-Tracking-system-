@@ -6,7 +6,7 @@ import { isVariantOf, plannedDose, resolveByName, setFieldsFor, substituteOption
 import { targetRepsOf } from '../src/domain/progression'
 
 /**
- * R11.2 — fachliche Prüfung des Übungskatalogs (128 Übungen) als
+ * R11.2 — fachliche Prüfung des Übungskatalogs (128 Übungen, seither 4 eigene dazu) als
  * automatische Prüffälle: was bei der Durchsicht von Hand aufgefallen ist,
  * soll beim nächsten Import nicht unbemerkt zurückkommen. Befund und
  * Begründungen: docs/r11/uebungskatalog-pruefung.md; Korrekturen:
@@ -24,7 +24,7 @@ const textsOf = (cat: string) => read<Record<string, ExerciseText>>(`exerciseTex
 const LANGS = ['en', 'fr', 'es', 'nl', 'da', 'sv', 'nb'] as const
 
 test.describe('Übungskatalog: Konsistenz', () => {
-  test('Kennung: Präfix = Kategorie, laufende Nummer 001–128 in Reihenfolge', () => {
+  test('Kennung: Präfix = Kategorie, laufende Nummer 001–132 in Reihenfolge', () => {
     exercises.forEach((e, i) => {
       const m = e.id.match(/^EX_([A-Z_]+?)_(\d{3})_/)
       expect(m, e.id).not.toBeNull()

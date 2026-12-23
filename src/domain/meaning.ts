@@ -1,6 +1,6 @@
+import { incomparableReason } from '@/domain/protocolMatch'
 import { judgedChange } from '@/domain/performanceAssessment'
 import { getTest } from '@/data/testCatalog'
-import { directionOf } from '@/data/metricDirection'
 import { procedureFor } from '@/data/testProcedure'
 import { disciplineById } from '@/data/sportProfiles'
 import { MIN_POINTS_FOR_VERDICT } from '@/domain/change'
@@ -8,7 +8,9 @@ import { referencesForTest } from '@/domain/testModel'
 import { nextTests } from '@/domain/nextTest'
 import type { NextTestInput, NextTestSuggestion } from '@/domain/nextTest'
 import type { Rating } from '@/domain/rating'
-import { isModelPercentile, referenceStampStatus, type RatingContext } from '@/domain/referenceSelection'
+import { shownRank } from '@/domain/rankDisplay'
+import type { RatingContext } from '@/domain/referenceSelection'
+import { referenceStampStatus } from '@/domain/referenceHistory'
 import { formatDuration } from '@/lib/format'
 import { formatChange, formatLimit } from '@/lib/resultView'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -60,16 +62,6 @@ export interface MeaningInput {
   nextInput: NextTestInput
   /** Person, für die der veröffentlichte Messfehler passen muss. */
   context?: RatingContext
-}
-
-/**
- * Der Anteil unterhalb, als ganze Menschen.
- *
- * «62 von 100» statt «Perzentil 62»: dieselbe Tatsache, aber sie lässt sich
- * jemandem am Spielfeldrand vorlesen.
- */
-function ofHundred(percentile: number): number {
-  return Math.round(Math.min(99, Math.max(1, percentile)))
 }
 
 const isSwimTest = (slug: string) => slug.startsWith('swim_') || slug === 'tethered_swim_30s'
@@ -145,20 +137,12 @@ export function meaningLines(input: MeaningInput): MeaningLine[] {
 
   // --- 1. Gegenüber anderen ------------------------------------------------
   const primary = rating.comparison
-  if (primary?.percentile != null) {
-    // Bei Zeiten liegen die Schwächeren ÜBER dem eigenen Wert.
-    const lower =
-      (primary.entry.direction ?? directionOf(result.testSlug, rating.metricKey ?? primary.entry.metricKey)) === 'lower_is_better'
-    const model = isModelPercentile(primary)
+  const range = primary?.percentile != null ? shownRank(primary).range : null
+  if (primary && range) {
+    // Schwächer heisst hier: bei Zeiten langsamer. Die Marken der Quelle zählen schon in Richtung der Leistung.
     lines.push({
-      // Aus Mittelwert und Streuung gerechnet: als Schätzung kenntlich (≈).
-      key: `${model ? 'percentileModel' : 'percentile'}${lower ? 'Lower' : ''}`,
-      params: {
-        // Wie viele schwächer, wie viele besser liegen.
-        [lower ? 'above' : 'below']: ofHundred(primary.percentile),
-        [lower ? 'below' : 'above']: 100 - ofHundred(primary.percentile),
-        group: pick(primary.entry.cohortLabel, locale),
-      },
+      key: range.to == null ? 'rankAbove' : range.from == null ? 'rankBelow' : 'rankBetween',
+      params: { from: range.from ?? 0, to: range.to ?? 0, group: pick(primary.entry.cohortLabel, locale) },
     })
   } else if (primary?.band) {
     lines.push({
@@ -176,7 +160,8 @@ export function meaningLines(input: MeaningInput): MeaningLine[] {
   // --- 2. Gegenüber der eigenen Vorgeschichte ------------------------------
   const change = judgedChange(results, result, input.context)
   if (change.verdict === 'first') {
-    lines.push({ key: change.otherProtocol > 0 ? 'changeFirstProtocol' : 'changeFirst' })
+    // Mit nichts vergleichbar: kein «Ausgangspunkt». Der Grund steht unter «Deine Entwicklung» und bei der Datenqualität.
+    if (!incomparableReason(result)) lines.push({ key: change.otherProtocol > 0 ? 'changeFirstProtocol' : 'changeFirst' })
   } else if (change.verdict === 'unknown_error') {
     lines.push(change.points < MIN_POINTS_FOR_VERDICT ? { key: 'changeUnknown', params: { points: change.points } } : { key: 'changeNoBasis' })
   } else {

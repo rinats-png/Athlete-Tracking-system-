@@ -5,9 +5,11 @@ import { TEST_CATALOG } from '../src/data/testCatalog'
 import { REFERENCES } from '../src/data/references'
 import type { ReferenceEntry } from '../src/data/referenceModel'
 import { COMPARISON_LIMITS, comparisonKindsOf, comparisonLimitKey, evaluateResult, evaluationGapKey, kindOfEntry, rankInterval, UNDEFINED_MEASURE, type ComparisonEvaluation, type EvaluationOptions } from '../src/domain/evaluation'
+import { PROTOCOL_DEVIATIONS, protocolDeviationKey } from '../src/domain/protocolDeviation'
 import { shownRank } from '../src/domain/rankDisplay'
 import type { RatingContext } from '../src/domain/referenceSelection'
 import type { StoredResult } from '../src/lib/store/localStore'
+import { openGuest } from './helpers'
 import { withReference } from './referenceFixture'
 
 /**
@@ -22,6 +24,12 @@ const CMJ = 'countermovement_jump'
 /** Ein Test ohne jeden Eintrag im Bestand, damit nur der erfundene zählt. */
 const LEER = 'sprint_30m'
 const LEER_KEY = 'durationSeconds'
+
+/** Ohne Pflichteingaben liesse sich nichts vergleichen. */
+const pflicht = (slug: string): Record<string, number> => ({
+  ...Object.fromEntries((TEST_CATALOG.find((t) => t.slug === slug)?.fields ?? []).filter((f) => f.required).map((f) => [f.key, f.min ?? 1])),
+  ...(slug === 'brick_bike_run' ? { durationSeconds: 3600, runDistanceM: 5000 } : {}),
+})
 
 const ergebnis = (slug: string, score: number | null, i = 0, over: Partial<StoredResult> = {}) =>
   ({
@@ -49,7 +57,7 @@ test.describe('Fremdvergleich: jede Gruppe gehört zu genau einer Art', () => {
   test('geprüfte Verteilung bei passendem Protokoll ist eine Norm, mit Stufe', () => {
     const e = mit({})
     const n = erste(e.norm)
-    expect(n.place).toMatchObject({ percentile: null, percentileInterval: null, range: { from: 50, to: 75 } })
+    expect(n.place).toMatchObject({ range: { from: 50, to: 75 } })
     expect(n.level).toBe('good')
     expect(n.limits).toEqual([])
     expect(e.empirical).toEqual({ kind: 'empirical', available: false, reason: 'no_dataset' })
@@ -59,7 +67,7 @@ test.describe('Fremdvergleich: jede Gruppe gehört zu genau einer Art', () => {
   test('Wettkampffeld ist ein empirischer Vergleich, nie eine Norm und nie mit Stufe', () => {
     const e = mit({ orientationOnly: true, fieldRanking: true })
     const f = erste(e.empirical)
-    expect(f).toMatchObject({ level: null, place: { quarter: 3 }, limits: ['competition_field'] })
+    expect(f).toMatchObject({ level: null, place: { quarters: [3] }, limits: ['competition_field'] })
     expect(e.norm).toMatchObject({ available: false, reason: 'field_only' })
   })
 
@@ -78,7 +86,7 @@ test.describe('Fremdvergleich: jede Gruppe gehört zu genau einer Art', () => {
   test('abweichendes Protokoll: Orientierung zwischen zwei Marken, ohne Stufe', () => {
     const e = mit({ orientationOnly: true })
     const o = erste(e.orientation)
-    expect(o.place).toMatchObject({ percentile: null, range: { from: 50, to: 75 } })
+    expect(o.place).toMatchObject({ range: { from: 50, to: 75 } })
     expect(o).toMatchObject({ level: null, limits: ['protocol_differs'] })
     expect(e.norm).toMatchObject({ available: false, reason: 'orientation_only' })
   })
@@ -86,7 +94,7 @@ test.describe('Fremdvergleich: jede Gruppe gehört zu genau einer Art', () => {
   test('Mittel mit Streuung ergibt keinen Rang', () => {
     for (const method of ['mean', 'mean_sd'] as const) {
       const o = erste(mit({ method, values: undefined, percentileAnchors: undefined, mean: 5, sd: 0.2 }).orientation)
-      expect(o.place).toMatchObject({ percentile: null, percentileInterval: null, center: { kind: 'mean', value: 5 } })
+      expect(o.place).toMatchObject({ center: { kind: 'mean', value: 5 } })
       expect(o.level).toBeNull()
       expect(o.limits).toContain('center_only')
     }
@@ -97,16 +105,15 @@ test.describe('Fremdvergleich: jede Gruppe gehört zu genau einer Art', () => {
     expect(mit({ source: quelle(null) }).norm).toMatchObject({ available: false })
     expect(erste(mit({ source: quelle(30) }).norm)).toMatchObject({ limits: ['small_sample'], place: { percentFromCenter: null } })
     expect(erste(mit({ source: quelle(50) }).norm).place.percentFromCenter).toBeCloseTo(((4.6 - 4.5) / 4.6) * 100, 6)
-    expect(erste(mit({ source: quelle(120) }).norm)).toMatchObject({ place: { percentile: null, range: { from: 50, to: 75 } }, level: null, limits: ['coarse_rank'] })
-    expect(erste(mit({ source: quelle(200) }, 4.3).norm)).toMatchObject({ place: { percentile: null, range: { from: 75, to: 90 } }, limits: [] })
-    // Genau auf einer Marke steht die Marke der Quelle, mit ihrem Bereich.
+    expect(erste(mit({ source: quelle(120) }).norm)).toMatchObject({ place: { range: { from: 50, to: 75 } }, level: null, limits: ['coarse_rank'] })
+    expect(erste(mit({ source: quelle(200) }, 4.3).norm)).toMatchObject({ place: { range: { from: 75, to: 90 } }, limits: [] })
+    // Auf einer Marke lässt sich nicht sagen, auf welcher Seite der Wert liegt: beide Seiten.
     const marke = erste(mit({ source: quelle(200) }, 4.6).norm).place
-    expect(marke).toMatchObject({ percentile: 50, range: null })
-    expect(marke.percentileInterval![0]).toBeLessThan(50)
+    expect(marke.range).toEqual({ from: 25, to: 75 })
   })
 
   test('ausserhalb der belegten Reihe: Bereich, kein Rang', () => {
-    expect(erste(mit({}, 3.9).norm)).toMatchObject({ place: { percentile: null, range: { from: 95, to: null } }, level: null, limits: ['outside_range'] })
+    expect(erste(mit({}, 3.6).norm)).toMatchObject({ place: { range: { from: 95, to: null } }, level: null, limits: ['outside_range'] })
   })
 
   test('die Art hängt an der Quelle, nie an der Zahl der Personen', () => {
@@ -173,25 +180,14 @@ test.describe('Gründe, wenn ein Vergleich fehlt', () => {
 })
 
 test.describe('Rangunsicherheit', () => {
-  test('beide Fassungen des Rangs: nur Marken, oder gerechnet mit Bereich', () => {
-    const rang = (n: number, zeit: number, over: Partial<ReferenceEntry> = {}) => {
-      const e = mit({ orientationOnly: true, source: quelle(n), ...over }, zeit)
-      const { comparison } = erste(e.orientation)
-      return [shownRank(comparison, 'marks'), shownRank(comparison, 'computed')] as const
-    }
-    const [marken, gerechnet] = rang(400, 4.5)
-    expect(marken).toEqual({ percentile: null, interval: null, range: { from: 50, to: 75 } })
-    expect(gerechnet.percentile).toBeCloseTo(62.5, 5)
-    expect(gerechnet.interval).toEqual(rankInterval(gerechnet.percentile!, 400))
-    expect(gerechnet.range).toBeNull()
-    // Wo die Quelle oder die Grösse keinen Rang trägt, sagen beide dasselbe.
-    for (const [n, zeit] of [[400, 4.6], [400, 3.9], [150, 4.5], [60, 4.5], [40, 4.5]] as const) {
-      const [a, b] = rang(n, zeit)
-      expect(a, `${n} ${zeit}`).toEqual(b)
-      if (n < 200) expect(b.percentile, `${n}`).toBeNull()
-    }
-    const [, mittel] = rang(400, 4.5, { method: 'mean', values: undefined, percentileAnchors: undefined, mean: 4.6, sd: 0.2 })
-    expect(mittel).toEqual({ percentile: null, interval: null, range: null })
+  test('nur belegte Marken und Bereiche, nie ein gerechneter Rang', () => {
+    const rang = (n: number, zeit: number, over: Partial<ReferenceEntry> = {}) =>
+      shownRank(erste(mit({ orientationOnly: true, source: quelle(n), ...over }, zeit).orientation).comparison)
+    expect(rang(400, 4.5).range).toEqual({ from: 50, to: 75 })
+    expect(rang(400, 4.6).range).toEqual({ from: 25, to: 75 })
+    expect(rang(400, 3.6).range).toEqual({ from: 95, to: null })
+    for (const n of [60, 40]) expect(rang(n, 4.5).range, `${n}`).toBeNull()
+    expect(rang(400, 4.5, { method: 'mean', values: undefined, percentileAnchors: undefined, mean: 4.6, sd: 0.2 })).toEqual({ range: null, quarters: [] })
   })
 
   test('Wilson-Intervall gegen von Hand gerechnete Werte', () => {
@@ -304,8 +300,8 @@ test.describe('Bestand', () => {
   })
 
   test('jeder Test: Entwicklung und Ziel lassen sich rechnen, ohne Absturz und ohne Stufe ausserhalb der Norm', () => {
-    for (const { slug } of TEST_CATALOG.filter((t) => !UNDEFINED_MEASURE.has(t.slug))) {
-      const rs = reihe(slug, [10, 11, 10.5, 10.8, 12])
+    for (const { slug } of TEST_CATALOG.filter((t) => !UNDEFINED_MEASURE.has(t.slug) && t.slug !== 'fv_profile_jump')) { // Sprungprofil: nie verglichen.
+      const rs = reihe(slug, [10, 11, 10.5, 10.8, 12], () => ({ values: pflicht(slug) }))
       const e = werte(rs, { goal: 13 })
       expect(e.development, slug).toMatchObject({ available: true, strength: 'judged' })
       expect(e.goal, slug).toMatchObject({ available: true })
@@ -325,16 +321,42 @@ test.describe('Bestand', () => {
       const keys = [
         ...COMPARISON_LIMITS.map((l) => comparisonLimitKey(l)!),
         ...(['no_norm', 'no_dataset', 'first', 'no_goal', 'undefined_measure', 'no_reference', 'license_pending'] as const).map((g) => evaluationGapKey(LEER, g)),
-        'evaluation.rank', 'evaluation.rankNote',
+        ...Object.keys(PROTOCOL_DEVIATIONS).map((slug) => `evaluation.deviation.${slug}`),
       ]
       for (const k of keys) expect(typeof text(k), `${lang}: ${k}`).toBe('string')
-      for (const v of ['{{rank}}', '{{from}}', '{{to}}']) expect(text('evaluation.rank'), lang).toContain(v)
     }
     expect(comparisonLimitKey('within_noise')).toBeNull()
+  })
+
+  test('abweichender Ablauf: Hinweis an jedem Eintrag der fünf Tests, an keinem anderen, und nicht für eine andere Quelle', () => {
+    for (const slug of Object.keys(PROTOCOL_DEVIATIONS)) expect(REFERENCES.some((e) => e.testSlug === slug), slug).toBe(true)
+    for (const e of REFERENCES) expect(protocolDeviationKey(e), e.id).toBe(e.testSlug in PROTOCOL_DEVIATIONS ? `evaluation.deviation.${e.testSlug}` : null)
+    expect(protocolDeviationKey({ testSlug: 'pull_up_max_reps', source: quelle(500) })).toBeNull()
   })
 
   test('die Übersicht je Test passt zum Code (npm run status:auswertungen -- --stand)', () => {
     const aus = execFileSync('node', ['scripts/auswertungsarten.mjs', '--pruefen'], { encoding: 'utf8' })
     expect(aus).toContain(`Tests: ${TEST_CATALOG.length}`)
   })
+})
+
+test('Oberfläche: der abweichende Ablauf steht sichtbar am Vergleich, auch auf Dänisch', async ({ page }) => {
+  await openGuest(page)
+  await page.evaluate(() => {
+    const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    Object.assign(store.athletes[0].profile, { sex: 'male', birthDate: '2007-01-01' })
+    localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+  })
+  await page.setViewportSize({ width: 320, height: 720 })
+  await page.goto('/tests/pull_up_max_reps')
+  await page.getByTestId('variant-pullGrip').selectOption('1')
+  await page.locator('main input[inputmode="decimal"], main input[inputmode="numeric"], main input[type="number"]').first().fill('9')
+  await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
+  await page.waitForURL('**/ergebnis/**')
+  const hinweis = page.getByTestId('protocol-deviation').filter({ visible: true }).first()
+  await expect(hinweis).toContainText('an einem Balken gezogen')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  await page.evaluate(() => localStorage.setItem('kydon.locale', 'da'))
+  await page.reload()
+  await expect(hinweis).toContainText('ikke i en stang')
 })

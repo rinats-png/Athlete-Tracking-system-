@@ -264,6 +264,9 @@ Gemeinsamer Code: `_shared/stripe.ts` (ohne SDK, rein und prüfbar),
 - **CI** (`.github/workflows/security-gate.yml`) bei jedem Push, jedem PR und
   wöchentlich: `npm ci` → `tsc` → Sprachprüfung → Richtlinien → `npm audit` →
   Bau → Geheimnissuche → Playwright (desktop, phone). CI liefert nicht aus.
+  Die Browserfälle laufen gegen den Prüfbau aus `scripts/cloud/bau.sh`
+  (Platzhalter-Server, Vorschauschalter); nur die Fälle für den Bau ohne
+  Trainingsbereich laufen zusätzlich gegen den Bau mit Vorgabeschaltern.
 
 ## 13. Auslieferung
 
@@ -326,6 +329,7 @@ ein zweiter gebaut.
 | Veränderung gegen Messfehler | `src/domain/change.ts`; Literaturwerte je Verfahren und Gruppe `src/data/measurementError.ts` |
 | Welche der fünf Auswertungen ein Ergebnis trägt (Norm, empirisch, Orientierung, Entwicklung, Ziel) | `src/domain/evaluation.ts` → `evaluateResult()`; Regeln in [BEWERTUNGSARCHITEKTUR.md](BEWERTUNGSARCHITEKTUR.md) |
 | Wie genau ein Platz in einer Gruppe dasteht (nur Marken oder gerechneter Rang mit Bereich) | `src/domain/rankDisplay.ts` → `shownRank()`; `BenchmarkRow.tsx` folgt nach der Entscheidung des Betreibers |
+| Hinweiszeile, wenn der Ablauf einer Quelle von der App abweicht | `src/domain/protocolDeviation.ts` → `protocolDeviationKey()`; Anzeige `DeviationNote` in `BenchmarkRow.tsx` |
 | Persönliche Entwicklung: Stufen, Aussagen, Vergleiche | `src/domain/performanceAssessment.ts` |
 | Abgeleitete Kennzahlen | `src/lib/metrics/*` |
 | Texte der Oberfläche | `src/i18n/<lang>.json` / `.extra.json` |

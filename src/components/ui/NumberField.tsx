@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { cn } from '@/lib/utils'
 import type { ValidationIssue } from '@/domain/validation'
 import { DecimalInput } from './DecimalInput'
+import { FieldHints } from './FieldHints'
 
 /**
  * Zahleneingabe für Messwerte.
@@ -40,6 +41,7 @@ export function NumberField({
   const { t } = useTranslation()
   const errorId = `${id}-error`
   const errors = issues.filter((issue) => issue.severity === 'error')
+  const hints = issues.filter((issue) => issue.severity === 'warning')
 
   return (
     <div className={className}>
@@ -61,7 +63,7 @@ export function NumberField({
           step={step}
           required={required}
           aria-invalid={errors.length > 0 || undefined}
-          aria-describedby={errors.length > 0 ? errorId : undefined}
+          aria-describedby={[errors.length > 0 && errorId, hints.length > 0 && `${id}-hint`].filter(Boolean).join(' ') || undefined}
           onValue={onChange}
           className={cn(
             'readout h-11 w-full bg-transparent px-3 text-[16px] outline-none',
@@ -83,6 +85,7 @@ export function NumberField({
           </p>
         )
       )}
+      <FieldHints id={`${id}-hint`} hints={hints} />
     </div>
   )
 }

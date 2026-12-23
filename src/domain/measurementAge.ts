@@ -6,34 +6,20 @@
  * IFT) nicht mehr. Hier entsteht dafür eine SICHT: der Bestand bleibt, wie er
  * ist, und `asStored` hält fest, was gespeichert ist.
  */
-import { getTest } from '@/data/testCatalog'
 import type { StoredResult } from '@/lib/store/localStore'
 import { ageAt } from './age'
+import { derivedAt, underCurrentRules, type Formerly, type RuleSource } from './storedRules'
 
 export interface AsStored {
   ageYears: number | null
   metrics: Record<string, number>
 }
 
-type Source = Pick<StoredResult, 'testSlug' | 'performedAt' | 'values' | 'metrics' | 'ageYears' | 'sex'> & { bodyWeightKg?: number | null }
+type Source = RuleSource & Pick<StoredResult, 'performedAt'>
 
-/** Die Kennzahlen, die der Test selbst rechnet, bei einem gegebenen Alter — gerundet wie beim Speichern. */
-function derivedAt(result: Source, ageYears: number | null): Record<string, number> {
-  const test = getTest(result.testSlug)
-  const out: Record<string, number> = {}
-  test?.derive?.(
-    result.values,
-    { ageYears, bodyWeightKg: result.bodyWeightKg ?? null, sex: result.sex },
-    (key, value) => {
-      if (value != null && Number.isFinite(value)) out[key] = Math.round(value * 1000) / 1000
-    },
-    test,
-  )
-  return out
-}
-
-/** Ohne Geburtsdatum (oder ohne Abweichung) dasselbe Objekt. */
-export function atMeasurementAge<T extends Source>(result: T, birthDate: string | null): T & { asStored?: AsStored } {
+/** Heutige Rechenregeln, dann Alter am Messdatum. Ohne Abweichung dasselbe Objekt. */
+export function atMeasurementAge<T extends Source>(stored: T, birthDate: string | null): T & { asStored?: AsStored; formerly?: Formerly } {
+  const result = underCurrentRules(stored)
   const age = birthDate ? ageAt(birthDate, result.performedAt) : null
   if (age == null || age === result.ageYears) return result
   const before = derivedAt(result, result.ageYears)

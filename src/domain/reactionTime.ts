@@ -156,7 +156,7 @@ export function planStimuli(mode: ReactionMode, seed: number): PlannedStimulus[]
 
 /**
  * Bildwiederholrate aus gemessenen Bildabständen (ms), auf eine übliche Rate
- * gerundet, wenn sie innerhalb von 5 % liegt — sonst ganzzahlig. So trägt
+ * gerundet (die nächstliegende), wenn sie innerhalb von 5 % liegt — sonst ganzzahlig. So trägt
  * dasselbe Gerät an zwei Tagen dieselbe Angabe.
  */
 export function refreshHz(frameIntervalsMs: number[]): number | null {
@@ -164,8 +164,8 @@ export function refreshHz(frameIntervalsMs: number[]): number | null {
   if (xs.length < 5) return null
   const hz = 1000 / median(xs)
   const common = [30, 48, 50, 60, 72, 75, 90, 100, 120, 144, 165, 240]
-  const near = common.find((c) => Math.abs(hz - c) / c <= 0.05)
-  return near ?? Math.round(hz)
+  const near = common.reduce((a, b) => (Math.abs(hz - b) / b < Math.abs(hz - a) / a ? b : a))
+  return Math.abs(hz - near) / near <= 0.05 ? near : Math.round(hz)
 }
 
 export interface DeviceInfo {
@@ -197,4 +197,20 @@ const norm = (s: string | null | undefined) => (s ?? '').trim().toLowerCase().re
 /** Dasselbe Gerät? Nur dann sind zwei Reaktionszeiten vergleichbar. Leere Angaben sind nie gleich. */
 export function sameDevice(a: string | null | undefined, b: string | null | undefined): boolean {
   return norm(a) !== '' && norm(a) === norm(b)
+}
+
+/** Früher gemeldete Rate bei Bildschirmen, die in Wahrheit 50 oder 75 Hz haben (M-C78). */
+const RENAMED_HZ: Record<number, number> = { 50: 48, 75: 72 }
+
+/**
+ * Beginnt die Reihe neu, nur weil die Bildrate jetzt richtig benannt ist? Ja, wenn eine
+ * andere Messung bis auf 48 statt 50 (72 statt 75) Hz dieselbe Geräteangabe trägt.
+ * Umgedeutet wird nichts: 48 und 72 Hz gibt es auch wirklich.
+ */
+export function rateRenamed(device: string | null | undefined, others: readonly (string | null | undefined)[]): { now: number; before: number } | null {
+  const now = Number(/ · (\d+) Hz · /.exec(device ?? '')?.[1])
+  const before = RENAMED_HZ[now]
+  if (!before) return null
+  const old = device!.replace(` · ${now} Hz · `, ` · ${before} Hz · `)
+  return others.some((o) => sameDevice(o, old)) ? { now, before } : null
 }

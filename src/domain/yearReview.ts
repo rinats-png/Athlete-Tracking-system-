@@ -1,6 +1,6 @@
 import type { RatingContext } from '@/domain/referenceSelection'
 import { judgedBetween } from '@/domain/performanceAssessment'
-import { protocolKey } from '@/domain/protocolMatch'
+import { incomparableReason, protocolKey } from '@/domain/protocolMatch'
 import { getTest } from '@/data/testCatalog'
 import { comparableResults } from '@/domain/change'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -92,7 +92,9 @@ export function yearReview(
     // Messung des Jahres nur auf dem Gerät, auf dem auch der Messfehler
     // geschätzt wird (change.ts) — ein Gerätewechsel ist keine Entwicklung.
     // Dasselbe gilt für das Protokoll: massgeblich ist die letzte Messung des Jahres.
-    const latest = all.reduce((a, b) => (b.performedAt > a.performedAt ? b : a))
+    const usable = all.filter((r) => incomparableReason(r) == null)
+    if (usable.length < 2) continue
+    const latest = usable.reduce((a, b) => (b.performedAt > a.performedAt ? b : a))
     const list = comparableResults(all, testSlug, undefined, latest)
     if (list.length < 2) continue
     const sorted = [...list].sort((a, b) => a.performedAt.localeCompare(b.performedAt))

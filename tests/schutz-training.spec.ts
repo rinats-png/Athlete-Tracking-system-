@@ -3,7 +3,7 @@ import { PLAN_TEMPLATES } from '../src/data/planTemplates'
 import { TRAINING_RULES } from '../src/data/trainingRules'
 import { fitTemplate, type FitInput } from '../src/domain/planFit'
 import { eligibleRules, needsSupervisionNote } from '../src/domain/trainingRules'
-import { openDemo, PLAN_ON, PLAN_OFF_REASON, PLAN_LIVE, readDict } from './helpers'
+import { openDemo, PLAN_ON, PLAN_OFF_REASON, PLAN_LIVE, readDict, SKIP_ADVICE } from './helpers'
 
 /**
  * Lebensalter und Trainingsregeln (docs/forschung/schwellen/vorschlaege.md, L13).
@@ -74,11 +74,12 @@ test.describe('Bildschirm', () => {
       await page.getByTestId('tpl-fit-link').click()
       await expect(page.getByTestId('fit-sessions')).toContainText('Maximalkraft')
       // Maximalkraft steht zweimal je Woche: jede Einheit trägt den Hinweis.
-      const einheiten = await page.locator('[data-testid^="fit-session-"]').filter({ hasText: 'Maximalkraft ab 80' }).count()
+      const einheiten = await page.locator('[data-testid^="fit-session-"]').filter({ hasText: 'Maximalkraft' }).count()
       await expect(page.getByTestId('supervision-max_strength_80')).toHaveCount(n * einheiten)
       await page.getByTestId('fit-adopt').click()
       await expect(page.locator('[data-testid^="why-open-"]').first()).toBeVisible()
-      await expect(page.getByTestId('supervision-max_strength_80').first()).toBeVisible({ visible: n === 1 })
+      // Ohne Regel trägt der Block keine Last vor, also auch keinen Hinweis dazu.
+      await expect(page.getByTestId('supervision-max_strength_80').first()).toBeVisible({ visible: n === 1 && !SKIP_ADVICE })
     })
   }
 })
