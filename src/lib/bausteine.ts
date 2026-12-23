@@ -87,7 +87,8 @@ async function frisch(adresse: string, signal: AbortSignal): Promise<Response> {
 /**
  * Reisst ein einzelner Abruf ab, folgt gleich ein zweiter: sonst stünde die App bis zum
  * nächsten Anlass (`nachladen.ts`) in der Ausweichsprache oder mit der Fehleransicht da.
- * Nicht nach Stillstand oder falschem Inhalt, dort wurde schon gewartet oder neu geholt.
+ * Nicht nach Stillstand oder falschem Inhalt, dort wurde schon gewartet oder neu geholt,
+ * und nicht ohne Netz.
  */
 async function skript(adresse: string, nochmal = true): Promise<void> {
   // Das Startpaket läuft schon.
@@ -112,7 +113,7 @@ async function skript(adresse: string, nochmal = true): Promise<void> {
     while (leser && !(await leser.read()).done)
     return
   } catch {
-    if (!nochmal || falsch || halt.signal.aborted) throw fehler(adresse)
+    if (!nochmal || falsch || halt.signal.aborted || navigator.onLine === false) throw fehler(adresse)
   } finally {
     clearTimeout(uhr)
   }

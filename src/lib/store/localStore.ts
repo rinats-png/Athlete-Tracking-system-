@@ -1,5 +1,6 @@
 import { heldEntries, type HeldEntries } from '@/domain/healthConsent'
 import { OFF_NOTICE } from '@/lib/offNotice'
+import { holdReserve } from '@/lib/supabase/session'
 import { keepInQuarantine } from './quarantine'
 import { mergeLegacySettings, readLegacySettings, removeLegacySettings } from './legacySettings'
 import {
@@ -242,6 +243,7 @@ export function saveData(data: StoredData): boolean {
   if (writeLocked) return false
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...data, version: CURRENT_SCHEMA_VERSION }))
+    holdReserve()
     return true
   } catch {
     // Quota überschritten oder Speicher gesperrt. Der Aufrufer meldet das;

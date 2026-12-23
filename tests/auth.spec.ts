@@ -2,7 +2,8 @@ import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { plansForRole, planBelongsToRole } from '../src/features/auth/account'
 import { COACH_TIERS, TERMIN_PASS_IM_VERKAUF, verkaufsPlaene } from '../src/data/pricing'
-import { openColdStart, stubAuth } from './helpers'
+import { emptyData } from '../src/lib/store/schema'
+import { openColdStart, openGuest, stubAuth } from './helpers'
 
 /**
  * Warten, bis die Punkte den Umriss erreicht haben und der Inhalt steht.
@@ -285,6 +286,9 @@ test.describe('Anmelden bei vollem Gerätespeicher', () => {
   const anmelden = async (page: Page, behalten: boolean) => {
     await stubAuth(page)
     await openColdStart(page)
+    // Voll wird ein Gerät durch seinen Bestand; ohne einen hält die App auch keinen Platz frei.
+    await page.evaluate((d) => localStorage.setItem('kydon.data.v1', d), JSON.stringify(emptyData()))
+    await page.reload({ waitUntil: 'domcontentloaded' })
     await expect(page.locator('[data-state="formed"]')).toBeVisible({ timeout: 8000 })
     await page.evaluate(fuellen, behalten)
     await page.getByLabel('E-Mail').fill('pruef@baseline.test')
@@ -304,5 +308,15 @@ test.describe('Anmelden bei vollem Gerätespeicher', () => {
     await anmelden(page, false)
     await expect(page.getByRole('alert')).toContainText('Der Speicher dieser App ist voll', { timeout: 10_000 })
     await expect(page.getByRole('button', { name: 'Anmelden' })).toBeEnabled()
+  })
+
+  test('der Platz wird erst freigehalten, wenn ein Bestand auf dem Gerät liegt', async ({ page }) => {
+    const platz = () => page.evaluate(() => localStorage.getItem('kydon.reserve')?.length ?? 0)
+    await openColdStart(page)
+    await expect(page.locator('[data-state="formed"]')).toBeVisible({ timeout: 8000 })
+    expect(await platz()).toBe(0)
+    await openGuest(page)
+    await expect.poll(() => page.evaluate(() => localStorage.getItem('kydon.data.v1') != null)).toBe(true)
+    await expect.poll(platz).toBeGreaterThan(0)
   })
 })

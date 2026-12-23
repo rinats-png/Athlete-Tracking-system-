@@ -23,15 +23,18 @@ test('Teilpaket fehlt mit Netz: einmal neu laden, dann Fehleransicht statt Entwi
     anfragen++
     return route.abort()
   })
+  let geladen = 0
+  page.on('request', (r) => { if (r.isNavigationRequest() && r.frame() === page.mainFrame()) geladen++ })
   await page.goto('/tests', { waitUntil: 'domcontentloaded' })
   const fehler = page.getByTestId('route-error')
   await expect(fehler).toBeVisible()
   await expect(fehler).toContainText('Ein Teil der App konnte nicht geladen werden')
   await expect(page.getByText('Unexpected Application Error')).toHaveCount(0)
-  // Genau ein selbsttätiges Neuladen: erster Versuch + ein Neuladen = 2
-  // Anfragen; die Sperre in der Sitzung verhindert eine Schleife.
+  // Genau ein selbsttätiges Neuladen; die Sperre in der Sitzung verhindert eine Schleife.
+  // Je Seite zwei Anfragen: Nach einem Netzfehler holt `bausteine.ts` die Datei einmal nach.
   await page.waitForTimeout(1500)
-  expect(anfragen).toBe(2)
+  expect(geladen).toBe(2)
+  expect(anfragen).toBe(4)
   // Die Hülle bleibt stehen: die Fehleransicht sitzt unter Kopf und Navigation.
   await expect(page.getByRole('navigation').first()).toBeVisible()
   // Der Weg zurück funktioniert.

@@ -14,10 +14,21 @@ const LOST_EVENT = 'kydon:session-lost'
 /**
  * Platz, den der Bestand nicht bekommt. Ist der Gerätespeicher bis aufs letzte
  * Zeichen voll, liess sich die Anmeldung nicht mehr ablegen, und ohne sie kommt
- * niemand an seine Daten. Gehalten wird er ab dem Start und ab dem Abmelden.
+ * niemand an seine Daten. Gehalten wird er ab dem Start, ab dem Abmelden und ab
+ * dem ersten Speichern, aber nur, solange ein Bestand auf dem Gerät liegt: Ein
+ * geleertes Gerät bleibt leer, und ohne Bestand füllt es niemand.
  */
 const RESERVE_KEY = 'kydon.reserve'
+function hasStore(): boolean {
+  try {
+    // `STORAGE_KEY` aus localStore.ts, das seinerseits diese Datei einbindet.
+    return localStorage.getItem('kydon.data.v1') != null
+  } catch {
+    return false
+  }
+}
 export function holdReserve(): void {
+  if (!hasStore()) return
   for (const size of [12_000, 6_000]) {
     try {
       if ((localStorage.getItem(RESERVE_KEY)?.length ?? 0) >= size) return
