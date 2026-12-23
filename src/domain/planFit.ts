@@ -28,6 +28,12 @@ export interface FitInput {
   equipment: Equipment[]
   hrMaxPlausible: boolean
   mode: PlanMode
+  /**
+   * Gelten die Regeln der Plätze? `false`: keine Dosis und keine Auswahl nach Alter oder
+   * Trainingsalter; der Platz wird eine eigene Einheit ohne Zahlen, die der Mensch füllt.
+   * Fehlt = ja.
+   */
+  useRules?: boolean
   /** Frühester Start; der Block beginnt am Montag danach. */
   startDay: string
   /** Wettkampftermin: der Block endet davor. */
@@ -91,8 +97,9 @@ export function fitTemplate(input: FitInput): FitResult {
       skip('equipment')
       continue
     }
-    const rule = slot.ruleId ? TRAINING_RULES.find((r) => r.id === slot.ruleId) : null
-    if (slot.ruleId) {
+    const ruleId = input.useRules === false ? null : slot.ruleId
+    const rule = ruleId ? TRAINING_RULES.find((r) => r.id === ruleId) : null
+    if (ruleId) {
       const usable = rule && eligibleRules({ family: template.family, phase: template.phase, intent: slot.intent, mode: input.mode, trainingAgeYears: input.trainingAgeYears, ageYears: input.ageYears }, TRAINING_RULES).some((r) => r.id === rule.id)
       if (!rule || !usable) {
         skip('rule_unavailable')
@@ -141,7 +148,7 @@ export function fitTemplate(input: FitInput): FitResult {
         day,
         weekFrom: slot.weekFrom,
         weekTo: slot.weekTo == null ? null : weekTo,
-        kind: rule ? 'rule' : 'open',
+        kind: rule ? 'rule' : slot.ruleId ? 'own' : 'open',
         title: '',
         note: '',
         ruleId: rule?.id ?? null,

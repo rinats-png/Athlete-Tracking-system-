@@ -1,8 +1,9 @@
 import { expect, test, type Page } from '@playwright/test'
 import { setFormat, SET_FORMATS } from '../src/data/setFormats'
-import { applyFormat, carryFormat, clearFormat, copyRow, currentFormat, repTotal, shareOf, type FormatRow } from '../src/domain/setFormats'
+import { applyFormat, carryFormat, clearFormat, copyRow, currentFormat, formatShortfall, repTotal, shareOf, type FormatRow } from '../src/domain/setFormats'
 import { customSession, removePick, type FreePick } from '../src/domain/freeSession'
-import { rowsWithFields } from '../src/domain/setLog'
+import { MAX_SETS_PER_EXERCISE, MAX_SETS_PER_SESSION, maxRowsFor, rowsWithFields } from '../src/domain/setLog'
+import { storedDataSchema } from '../src/lib/store/schema'
 import { supersetGroups } from '../src/domain/superset'
 import { openGuest } from './helpers'
 
@@ -63,6 +64,23 @@ test.describe('Fachlogik', () => {
     expect([shareOf(2, 0.8), shareOf(3, 0.8), shareOf(50, 0.8)]).toEqual([2, 2.5, 40])
   })
 
+  test('Reduktionssätze ohne Vorschlag (Anteil 0): leichtere Stufen leer, Eingetragenes bleibt', () => {
+    const own = steps('drop_sets').map((s) => (s.share != null ? { ...s, share: 0 } : s))
+    let rows = applyFormat(open(3, 100), 'drop_sets', own)
+    expect(rows.map((r) => [r.values.weightKg, r.kind])).toEqual([[100, undefined], [null, 'drop'], [null, 'drop']])
+    // Der erste Satz gibt seine Last nicht weiter nach unten.
+    rows = doSet(rows, 0, { reps: 8, weightKg: 110 })
+    expect(rows.map((r) => r.values.weightKg)).toEqual([110, null, null])
+    // Lösen: leere Stufen sind wieder gewöhnliche Sätze mit voller Last, eine getippte Last bleibt.
+    const typed = rows.map((r, k) => (k === 2 ? { ...r, edited: true, values: { ...r.values, weightKg: 55 } } : r))
+    expect(clearFormat(typed).map((r) => r.values.weightKg)).toEqual([110, 110, 55])
+    // Von Hand eingetragene Lasten offener Sätze überstehen das Anwenden der Form.
+    const before = open(3, 100).map((r, k) => (k === 1 ? { ...r, edited: true, values: { ...r.values, weightKg: 70 } } : r))
+    expect(applyFormat(before, 'drop_sets', own).map((r) => r.values.weightKg)).toEqual([100, 70, null])
+    // Kopieren behält die leere Stufe als leichtere Stufe.
+    expect(copyRow(rows[1])).toMatchObject({ share: 0, kind: 'drop', values: { weightKg: null } })
+  })
+
   test('Erledigt ohne Wiederholungen wird gezeigt; Aufwärmen zählt nicht', () => {
     const rows: FormatRow[] = [{ done: true, kind: 'warmup', values: { reps: 10 } }, { done: true, values: { reps: null } }, { done: false, values: { reps: 10 } }]
     expect(repTotal(rows, 10)).toEqual({ done: 0, plan: 20, open: 1 })
@@ -70,7 +88,8 @@ test.describe('Fachlogik', () => {
 
   test('Jede Satzform: Quelle, ungeprüft, höchstens 20 Sätze', () => {
     for (const f of SET_FORMATS) {
-      expect(f.source.url, f.id).toMatch(/^https:\/\/pubmed/)
+      expect(f.sources.length, f.id).toBeGreaterThan(0)
+      for (const q of f.sources) expect(q.url, f.id).toMatch(/^https:\/\/(pubmed|doi\.org)/)
       expect(f.status).toBe('unreviewed')
       expect(f.steps.length).toBeLessThanOrEqual(20)
     }
@@ -125,6 +144,32 @@ test.describe('Gegenprüfung', () => {
     expect(kg(clearFormat(more))).toEqual([120, 120, 120])
   })
 
+  test('Alles erledigt: die Form lässt sich lösen, Zahlen und Satzart bleiben', () => {
+    const rows = applyFormat(open(3, 100), 'drop_sets', steps('drop_sets')).map((r) => ({ ...r, done: true }))
+    const off = clearFormat(rows)
+    expect(currentFormat(rows)).toBe('drop_sets')
+    expect(currentFormat(off)).toBeUndefined()
+    expect(kg(off)).toEqual(kg(rows))
+    expect(off.map((r) => [r.done, r.kind])).toEqual(rows.map((r) => [r.done, r.kind]))
+  })
+
+  test('Gelöst und wieder gewählt: Erledigtes zählt weiter an; fertig gelöst bleibt die Summe', () => {
+    let rows = applyFormat(open(3, 60), 'gvt_10x10', steps('gvt_10x10'))
+    for (let i = 0; i < 4; i++) rows = doSet(rows, i, { reps: 10 })
+    const off = clearFormat(rows)
+    expect(currentFormat(off)).toBeUndefined()
+    expect(applyFormat(off, 'gvt_10x10', steps('gvt_10x10'))).toHaveLength(10)
+    const all = clearFormat(rows.map((r) => ({ ...r, done: true, values: { ...r.values, reps: 10 } })))
+    expect(currentFormat(all)).toBeUndefined()
+    expect(repTotal(all, 8)).toEqual({ done: 100, plan: 100, open: 0 })
+  })
+
+  test('Gelöst, Rest ohne Form erledigt: die Form taucht nicht wieder auf', () => {
+    const off = clearFormat(doSet(applyFormat(open(3, 60), 'gvt_10x10', steps('gvt_10x10')), 0, { reps: 10 }))
+    expect(currentFormat(off)).toBeUndefined()
+    expect(currentFormat(off.map((r) => ({ ...r, done: true })))).toBeUndefined()
+  })
+
   test('Laufende Form noch einmal angetippt: Geändertes bleibt', () => {
     const rows = applyFormat(open(3, 100), 'gvt_10x10', steps('gvt_10x10'))
     rows[4] = { ...rows[4], edited: true, values: { weightKg: 110, reps: 8 } }
@@ -158,6 +203,102 @@ test.describe('Gegenprüfung', () => {
   })
 })
 
+test.describe('Satzgrenze: nie still kürzen', () => {
+  const done = (n: number): FormatRow[] => open(n, 50, 10).map((r) => ({ ...r, done: true }))
+
+  test('Passt die Form nicht vollständig, wird nichts angewendet und die Zahlen dazu stehen fest', () => {
+    const rows = [...done(12), ...open(1, 50, 10)]
+    expect(applyFormat(rows, 'gvt_10x10', steps('gvt_10x10'))).toBe(rows)
+    expect(formatShortfall(rows, 'gvt_10x10', steps('gvt_10x10'))).toEqual({ need: 10, free: 8 })
+    // Aufwärmsätze brauchen ihren Platz mit.
+    const warm = [...Array.from({ length: 11 }, (): FormatRow => ({ done: false, kind: 'warmup', values: { reps: 8 } })), ...open(3, 60)]
+    expect(applyFormat(warm, 'gvt_10x10', steps('gvt_10x10'))).toBe(warm)
+    expect(formatShortfall(warm, 'gvt_10x10', steps('gvt_10x10'))).toEqual({ need: 10, free: 9 })
+  })
+
+  test('Genau bis zur Grenze passt die Form ganz', () => {
+    const rows = applyFormat(done(10), 'gvt_10x10', steps('gvt_10x10'))
+    expect(rows).toHaveLength(MAX_SETS_PER_EXERCISE)
+    expect(formatShortfall(done(10), 'gvt_10x10', steps('gvt_10x10'))).toBeNull()
+    // Die laufende Form noch einmal angetippt: kein Hinweis.
+    expect(formatShortfall(rows, 'gvt_10x10', steps('gvt_10x10'))).toBeNull()
+  })
+
+  test('Grenze je Training: andere Übungen belegen Plätze', () => {
+    const others = Object.fromEntries(Array.from({ length: 8 }, (_, i) => [i + 1, open(19)]))
+    expect(maxRowsFor({ 0: open(3), ...others }, 0)).toBe(MAX_SETS_PER_SESSION - 152)
+    expect(maxRowsFor({ 0: open(3) }, 0)).toBe(MAX_SETS_PER_EXERCISE)
+    expect(applyFormat(open(3, 60), 'gvt_10x10', steps('gvt_10x10'), 8)).toEqual(open(3, 60))
+    expect(formatShortfall(open(3, 60), 'gvt_10x10', steps('gvt_10x10'), 8)).toEqual({ need: 10, free: 8 })
+  })
+
+  test('Gespeichert: 20 Sätze bleiben ganz, der Bestand nimmt genau die gemeinsame Grenze', () => {
+    const sets = (n: number) => Array.from({ length: n }, (_, i) => ({ part: 0, exerciseId: null, name: 'A', set: i + 1, reps: 10 }))
+    const completion = (n: number) => ({ sessionId: 's', day: '2026-01-02', durationMin: 30, rpe: 5, sets: sets(n) })
+    const shape = storedDataSchema.shape.athletes.element.shape.trainingBlocks
+    const block = (n: number) => shape.safeParse([{ id: 'b', name: 'B', completions: [completion(n)] }])
+    expect(block(MAX_SETS_PER_EXERCISE).error?.issues.filter((x) => x.path.includes('sets')) ?? []).toEqual([])
+    expect(block(MAX_SETS_PER_EXERCISE + 1).error?.issues.some((x) => x.path.includes('set'))).toBe(true)
+  })
+})
+
+test.describe('Gegenlesen: gelöste und fertige Satzformen', () => {
+  const form = (id: string) => applyFormat(open(3, 100, 5), id, steps(id))
+
+  test('Gelöst und offene Sätze gelöscht: die Form kommt nicht zurück, auch nicht durch eine Kopie', () => {
+    const released = clearFormat(doSet(doSet(form('volume_5x10'), 0, { reps: 10 }), 1, { reps: 10 }))
+    const done = released.filter((r) => r.done)
+    expect(currentFormat(done)).toBeUndefined()
+    const copy = copyRow(done[1])
+    expect(copy).toMatchObject({ done: false, values: done[1].values })
+    expect(copy.fmt ?? copy.goal ?? copy.restS).toBeUndefined()
+    expect(currentFormat([...done, copy])).toBeUndefined()
+    // Dieselbe Form noch einmal: sie geht dort weiter und gilt wieder als gewählt, auch ohne offene Sätze.
+    const again = applyFormat(released, 'volume_5x10', steps('volume_5x10'))
+    expect(again.filter((r) => !r.done)).toHaveLength(3)
+    expect(currentFormat(again.filter((r) => r.done))).toBe('volume_5x10')
+  })
+
+  test('Form ganz fertig, ein Satz ergänzt und abgehakt: die Form bleibt stehen', () => {
+    let rows: FormatRow[] = form('cluster').map((r) => ({ ...r, done: true }))
+    rows = [...rows, { done: false, values: { ...rows.at(-1)!.values } }]
+    expect(currentFormat(rows)).toBe('cluster')
+    expect(currentFormat(doSet(rows, rows.length - 1, { reps: 2 }))).toBe('cluster')
+  })
+})
+
+test('«Satz hinzufügen» in einem Aufwärmteil: nach einem von Hand gestellten Arbeitssatz kommt ein Arbeitssatz', async ({ page }) => {
+  await openGuest(page)
+  await page.goto('/plan/frei/neu')
+  await page.getByTestId('free-search').fill('goblet')
+  await page.getByTestId('free-add-EX_KB_082_GOBLET_SQUAT').click()
+  await page.getByTestId('free-build-start').click()
+  await page.getByTestId('setlog-stage-close').click()
+  // Den Teil zum Aufwärmteil machen. Der Knopf «Aufwärmen dazu» steht nur in der Vorschau (Regel 11),
+  // ein gespeicherter Zwischenstand mit Aufwärmteil gilt aber in jedem Bau.
+  await page.getByTestId('setlog-0-0-reps').fill('8')
+  await page.waitForFunction(() => !!JSON.parse(localStorage.getItem('kydon.workout.active.v1') ?? '{}').data?.logger?.rows)
+  // Erst weg vom Training, damit es den geänderten Stand nicht überschreibt.
+  await page.goto('/plan')
+  await page.evaluate(() => {
+    const w = JSON.parse(localStorage.getItem('kydon.workout.active.v1')!)
+    w.data.warmParts = [0]
+    w.data.logger.rows[0] = [{ ...w.data.logger.rows[0][0], kind: 'warmup' }]
+    localStorage.setItem('kydon.workout.active.v1', JSON.stringify(w))
+  })
+  await page.goto('/plan/frei')
+  const last = () => page.evaluate(() => (JSON.parse(localStorage.getItem('kydon.workout.active.v1')!).data.logger.rows[0] as { kind?: string }[]).map((r) => r.kind ?? 'work'))
+  // Nach einem Aufwärmsatz kommt ein Aufwärmsatz.
+  await page.getByTestId('setlog-add-0').click()
+  await expect.poll(last).toEqual(['warmup', 'warmup'])
+  for (const n of [0, 1]) {
+    await page.getByTestId(`setlog-menu-0-${n}`).click()
+    await page.getByTestId(`setlog-kind-0-${n}-work`).click()
+  }
+  await page.getByTestId('setlog-add-0').click()
+  await expect.poll(last).toEqual(['work', 'work', 'work'])
+})
+
 test('Offene Ziele bleiben offen, wenn die Übungsdatenbank nachlädt', () => {
   const rows = applyFormat(open(3, 100, 8), 'rest_pause', steps('rest_pause'))
   expect(rowsWithFields(rows, open(3, null, 8)).map((r) => r.values.reps)).toEqual([null, null, null])
@@ -184,13 +325,71 @@ test.describe('Im freien Training', () => {
     await page.getByTestId('setlog-stage-close').click()
   }
 
+  test('Grenze: zu lange Form wird nicht angewendet, «Satz hinzufügen» sagt warum', async ({ page }) => {
+    await start(page, ['goblet|EX_KB_082_GOBLET_SQUAT'])
+    const sets = page.locator('[data-testid^="setlog-tick-0-"]')
+    for (let i = 3; i < 12; i++) await page.getByTestId('setlog-add-0').click()
+    await expect(sets).toHaveCount(12)
+    for (let i = 0; i < 12; i++) {
+      await page.getByTestId(`setlog-0-${i}-reps`).fill('5')
+      await page.getByTestId(`setlog-tick-0-${i}`).click()
+    }
+    await page.getByTestId('setfmt-open-0').click()
+    await page.getByTestId('setfmt-0-gvt_10x10').click()
+    await expect(sets).toHaveCount(12)
+    await expect(page.getByTestId('setfmt-toolong-0')).toContainText('10 × 10')
+    await expect(page.getByTestId('setfmt-toolong-0')).toContainText('Nötige Sätze: 10, noch frei: 8.')
+    await page.getByTestId('setfmt-0-volume_5x10').click()
+    await expect(sets).toHaveCount(17)
+    await expect(page.getByTestId('setfmt-toolong-0')).toHaveCount(0)
+    for (let i = 17; i < 20; i++) await page.getByTestId('setlog-add-0').click()
+    await expect(sets).toHaveCount(20)
+    await expect(page.getByTestId('setlog-add-0')).toBeDisabled()
+    await expect(page.getByTestId('setlog-max-0')).toContainText('Höchstens 20 Sätze je Übung.')
+    // Löschen, neu anlegen, Rückgängig: kein 21. Satz, der beim Speichern wegfiele.
+    await page.getByTestId('setlog-menu-0-19').click()
+    await page.getByTestId('setlog-delete-0-19').click()
+    await page.getByTestId('setlog-add-0').click()
+    await expect(page.getByTestId('setlog-undo-0').getByRole('button')).toBeDisabled()
+    await expect(sets).toHaveCount(20)
+    // Laufender Zwischenstand mit genau 20 Sätzen: nach dem Neuladen vollständig.
+    await page.reload()
+    await expect(sets).toHaveCount(20)
+    await expect(page.getByTestId('setlog-max-0')).toBeVisible()
+  })
+
+  test('Grenze je Training: 180 geplante Sätze bleiben stehen, der 161. wird nicht abgehakt', async ({ page }) => {
+    // 180 Sätze anlegen und 160 einzeln abhaken: rund 0,1 s je Klick.
+    test.setTimeout(90_000)
+    await openGuest(page)
+    await page.goto('/plan/frei/neu')
+    for (let i = 0; i < 9; i++) {
+      await page.getByTestId('free-search').fill(`Gerät ${i}`)
+      await page.getByTestId('free-add-own').click()
+      await page.getByTestId(`free-reps-${i}`).fill('5')
+      const more = page.getByTestId('free-picks').getByRole('listitem').nth(i).getByRole('group').getByRole('button').nth(1)
+      while (await more.isEnabled()) await more.click()
+      await expect(page.getByTestId(`free-sets-max-${i}`)).toContainText('Höchstens 20 Sätze je Übung.')
+    }
+    await page.getByTestId('free-build-start').click()
+    await page.getByTestId('setlog-stage-close').click()
+    await expect(page.locator('[data-testid^="setlog-tick-"]')).toHaveCount(180)
+    await expect(page.getByTestId('setlog-max-session')).toContainText('Höchstens 160 Sätze je Training.')
+    for (let i = 0; i < 160; i++) await page.getByTestId(`setlog-tick-${Math.floor(i / 20)}-${i % 20}`).click()
+    await page.getByTestId('setlog-tick-8-0').click()
+    await expect(page.getByTestId('setlog-tick-8-0')).toHaveAttribute('aria-pressed', 'false')
+    await expect(page.getByTestId('setlog-count')).toContainText('160')
+  })
+
   test('10 × 10: Sätze, Ziel, Summe ohne Urteil, Rückweg', async ({ page }) => {
     await start(page, ['goblet|EX_KB_082_GOBLET_SQUAT'])
     await page.getByTestId('setfmt-open-0').click()
     await page.getByTestId('setfmt-0-gvt_10x10').click()
     await expect(page.locator('[data-testid^="setlog-tick-0-"]')).toHaveCount(10)
-    await expect(page.getByTestId('setfmt-about-0')).toContainText('unser Startwert')
-    await expect(page.getByTestId('setfmt-source-0')).toContainText('ungeprüft')
+    await expect(page.getByTestId('setfmt-about-0')).toContainText('Alles ist änderbar.')
+    await page.getByTestId('setfmt-class-0-toggle').click()
+    await expect(page.getByTestId('setfmt-class-0')).toContainText('Fachlich noch nicht freigegeben')
+    await expect(page.getByTestId('setfmt-class-0-source')).toHaveCount(2)
     await page.getByTestId('setlog-0-0-weightKg').fill('24')
     await page.getByTestId('setlog-tick-0-0').click()
     await expect(page.getByTestId('setlog-0-9-weightKg')).toHaveValue('24')
@@ -241,6 +440,7 @@ test.describe('Im freien Training', () => {
     await expect(page.getByTestId('setlog-superset-1')).toBeVisible()
     await expect(page.getByTestId('setfmt-open-0')).toHaveCount(0)
     const first = await page.getByTestId('setlog-focus-name').textContent()
+    await page.getByTestId('setlog-focus-reps').fill('5')
     await page.getByTestId('setlog-done-set').click()
     await expect(page.getByTestId('setlog-focus-name')).not.toHaveText(first!)
   })

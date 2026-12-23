@@ -2,6 +2,7 @@ import { useEffect, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { ValidationIssue } from '@/domain/validation'
 import { DecimalInput } from './DecimalInput'
+import { FieldHints } from './FieldHints'
 
 /**
  * Zeiteingabe in Minuten und Sekunden.
@@ -30,6 +31,7 @@ export function DurationField({
   const id = useId()
   const { t } = useTranslation()
   const errors = issues.filter((issue) => issue.severity === 'error')
+  const hints = issues.filter((issue) => issue.severity === 'warning')
   const [minutes, setMinutes] = useState('')
 
   // Von aussen gesetzte Werte (z. B. Zurücksetzen) in die Felder spiegeln.
@@ -56,6 +58,7 @@ export function DurationField({
           type="number"
           inputMode="numeric"
           placeholder="min"
+          aria-describedby={hints.length > 0 ? `${id}-hint` : undefined}
           value={minutes}
           min={0}
           readOnly={readOnly}
@@ -80,6 +83,7 @@ export function DurationField({
         </p>
       )}
       {note && <p className="mt-1 text-[11px] text-ink-muted">{note}</p>}
+      <FieldHints id={`${id}-hint`} hints={hints} />
     </div>
   )
 }

@@ -1,10 +1,14 @@
 import { crossIssues, valueIssues, type ValidationIssue } from '@/domain/validation'
 import type { TestDefinition } from '@/data/testCatalog'
 
-/** Pflichtfelder, wenn der Leitwert errechnet wird; sonst `null` (Leitwert direkt). */
+/**
+ * Pflichtfelder, wenn der Leitwert errechnet wird oder ohne weitere Angaben
+ * nichts bedeutet (Last, Strecke, Radzeit …); sonst `null` (Leitwert direkt).
+ * Ohne diese Angaben gälten zwei verschiedene Lasten als dieselbe Messung.
+ */
 export function rawFieldsOf(test: TestDefinition) {
-  if (test.fields.some((f) => f.key === test.primaryMetric)) return null
-  return test.fields.filter((f) => f.required || EITHER[test.slug]?.includes(f.key))
+  const needed = test.fields.filter((f) => f.type !== 'choice' && (f.required || EITHER[test.slug]?.includes(f.key)))
+  return needed.length === 1 && needed[0].key === test.primaryMetric ? null : needed
 }
 
 /** Wahlfelder, von denen eines gebraucht wird, weil sonst kein Leitwert entsteht. */
@@ -21,6 +25,6 @@ export function rawIssues(test: TestDefinition, fields: TestDefinition['fields']
       values[i] != null ? valueIssues(test, f.key, values[i])
         : f.required || (none && f.key === either[0]) ? [{ field: f.key, severity: 'error' as const, messageKey: 'validation.required' }] : [],
     ),
-    ...crossIssues(got),
+    ...crossIssues(got, test.slug),
   ]
 }

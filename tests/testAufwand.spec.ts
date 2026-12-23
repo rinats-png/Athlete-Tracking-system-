@@ -8,12 +8,18 @@ import type { StoredResult } from '../src/lib/store/localStore'
 
 const SCHONEND = ['submax_efficiency_bike', 'hr_drift_test', 'vt1_talk_test', 'opener_simulation', 'downhill_run_test', 'lactate_step_test']
 
+/** Pflichtvorgaben; ohne sie wäre das Ergebnis aus einem anderen Grund unvollständig. */
+const VORGABEN: Record<string, Record<string, number>> = {
+  submax_efficiency_bike: { targetPowerW: 150 },
+  downhill_run_test: { distanceM: 2000, elevationLossM: 150 },
+}
+
 const result = (testSlug: string, values: Record<string, number>): StoredResult =>
   ({
     id: 'r1',
     testSlug,
     performedAt: '2026-05-01T09:00:00.000Z',
-    values,
+    values: { ...VORGABEN[testSlug], ...values },
     metrics: {},
     score: 100,
     bodyWeightKg: 82,

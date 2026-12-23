@@ -5,6 +5,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { useLocale } from '@/features/shared/useLocale'
 import { formatDate } from '@/lib/format'
 import type { StoredTrainingBlock } from '@/lib/store/localStore'
+import { uniqueCompletions } from '@/domain/trainingBlock'
 
 /**
  * Mehrere laufende Pläne: der Mensch wählt, welcher weiterläuft; die anderen
@@ -32,7 +33,7 @@ export function PlanChoice() {
           <li key={b.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line py-2 first:border-t-0">
             <div className="min-w-0 flex-1">
               <p className="font-medium break-words">{name(b)}</p>
-              <p className="text-[12px] text-ink-secondary">{t('planChoice.line', { date: formatDate(`${b.startDay}T12:00:00Z`, locale), weeks: b.weeks, done: b.completions.length })}</p>
+              <p className="text-[12px] text-ink-secondary">{t('planChoice.line', { date: formatDate(`${b.startDay}T12:00:00Z`, locale), weeks: b.weeks, done: uniqueCompletions(b).length })}</p>
             </div>
             <Button type="button" size="sm" variant="outline" aria-label={`${t('planChoice.continue')}: ${name(b)}`} data-testid={`plan-continue-${b.id}`} onClick={() => continueTrainingBlock(b.id)}>
               {t('planChoice.continue')}

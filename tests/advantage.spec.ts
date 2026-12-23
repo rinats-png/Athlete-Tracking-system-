@@ -80,6 +80,7 @@ test.describe('Anforderungslücke und Wettkampf auf der Übersicht', () => {
     // Judo hat seit dem Rückzug unbelegter Referenzen kein Perzentil mehr: keine Rangfolge, sondern der Grund.
     await expect(lever.getByText(/Gemessene Achsen ohne Einstufung: \d+/)).toBeVisible()
     await expect(lever.getByText(/Hebel \d+/)).toHaveCount(0)
+    await expect(lever.getByText(/acht Wochen|wo die Zeit hingehört/)).toHaveCount(0)
     // Die App sagt WO, nicht WAS.
     await expect(lever.getByText(/Was daraus folgt, entscheidest du/)).toBeVisible()
 
@@ -114,6 +115,7 @@ test.describe('Anforderungslücke und Wettkampf auf der Übersicht', () => {
     await page.goto('/analyse', { waitUntil: 'domcontentloaded' })
     const lever = page.getByTestId('lever-panel')
     await expect(lever.getByText(/die des Profils, keine Rangfolge/)).toBeVisible()
+    await expect(lever.getByText(/acht Wochen|wo die Zeit hingehört/)).toHaveCount(0)
   })
 
   test('ohne Wettkampf führt die Fläche ins Profil, und ein Datum dort macht den Rahmen', async ({ page }) => {

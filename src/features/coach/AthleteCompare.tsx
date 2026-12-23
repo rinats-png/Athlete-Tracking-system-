@@ -1,5 +1,6 @@
 import { PersonName } from './PersonName'
 import { useAthleteNames } from './useAthleteNames'
+import { isUnratedAxis } from '@/lib/scoring'
 import { teamRoster } from '@/domain/athleteName'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -143,7 +144,7 @@ export function AthleteCompare() {
                       {axis.scores.map((s) => (
                         <td key={s.athleteId} className="px-3 py-2">
                           {s.score == null ? (
-                            <span className="text-[12px] text-ink-muted">{t('compare.notMeasured')}</span>
+                            <span className="text-[12px] text-ink-muted">{t(!s.measured ? 'compare.notMeasured' : isUnratedAxis(axis.axisId) ? 'rating.none' : 'compare.noValue')}</span>
                           ) : (
                             <span className="readout">{s.score}</span>
                           )}

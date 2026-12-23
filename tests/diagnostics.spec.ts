@@ -108,33 +108,33 @@ test.describe('Diagnostik', () => {
 })
 
 test.describe('Ergebnis', () => {
-  test('nach dem Speichern steht die Auswertung: Wert, Referenz, Einordnung, Benchmark', async ({ page }) => {
+  test('mit passender Gruppe stehen Wert, Referenz, Einordnung und Benchmark', async ({ page }) => {
     await openGuest(page)
-    // Profil für eine Referenz: männlich, 28, Judo.
+    // Profil und Messung für eine Referenz: männlich, 28, Sprung auf der Kontaktmatte.
     await page.evaluate(() => {
       const store = JSON.parse(localStorage.getItem('kydon.data.v1') ?? '{}')
-      Object.assign(store.athletes[0].profile, { sex: 'male', birthDate: '1998-01-01', disciplineId: 'judo', sportCategoryId: 'combat' })
+      Object.assign(store.athletes[0].profile, { sex: 'male', birthDate: '1998-01-01' })
+      const at = '2026-12-01T09:00:00.000Z'
+      store.athletes[0].results = [{ id: 'sprung', testSlug: 'countermovement_jump', performedAt: at, createdAt: at, values: { jumpHeightCm: 35 }, metrics: { jumpHeightCm: 35 }, score: 35, bodyWeightKg: 80, ageYears: 28, sex: 'male', assessmentId: null, photo: null, notes: '', attempts: [], attemptSelection: null, protocol: { version: null, method: 'contact_mat', tester: '', deviation: '', abortReason: '', invalidAttempts: [] }, context: { surface: '', temperatureC: null, timeOfDay: null, equipment: '', trainingStatus: '' } }]
       localStorage.setItem('kydon.data.v1', JSON.stringify(store))
     })
-    await page.goto('/tests/sprint_10m', { waitUntil: 'domcontentloaded' })
-    await page.getByLabel(/^Zeit/).first().fill('1.9')
-    await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
-    await expect(page).toHaveURL(/\/ergebnis\//)
-    await expect(page.getByText('Dein Wert')).toBeVisible()
+    await page.goto('/ergebnis/sprung', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByRole('heading', { name: 'Dein Wert' })).toBeVisible()
     await expect(page.getByText('Referenzvergleich')).toBeVisible()
     await expect(page.getByText('Deine Einordnung')).toBeVisible()
     await expect(page.getByText('Benchmarking')).toBeVisible()
   })
 
-  test('ohne passende Referenz steht «Keine zuverlässige Bewertung möglich»', async ({ page }) => {
+  test('ohne jede Vergleichsgruppe steht der Grund, aber weder Skala noch leeres Benchmarking', async ({ page }) => {
     await openGuest(page)
     await page.goto('/tests/plank_hold', { waitUntil: 'domcontentloaded' })
     await page.getByPlaceholder('min').first().fill('1')
     await page.getByPlaceholder('sek').first().fill('30')
     await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
     await expect(page).toHaveURL(/\/ergebnis\//)
-    await expect(page.getByText('Keine zuverlässige Bewertung möglich.')).toBeVisible()
-    await expect(page.getByText('Keine belastbare Gesellschaftsreferenz verfügbar.')).toBeVisible()
+    await expect(page.getByTestId('result-comparison')).toContainText('keine belastbare Referenz')
+    await expect(page.getByText('Deine Einordnung')).toHaveCount(0)
+    await expect(page.getByText('Benchmarking')).toHaveCount(0)
   })
 })
 

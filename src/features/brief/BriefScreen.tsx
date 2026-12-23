@@ -20,10 +20,10 @@ import { phraseEnabled } from '@/lib/supabase/phrase'
 export function BriefScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, diary, workouts, role } = useAppData()
+  const { data, diary, workouts, activities, role } = useAppData()
   const brief = useMemo(
-    () => mondayBrief({ athlete: { profile: data.profile, results: data.results, workouts, diary }, reminders: reminderSettingsOf(data.profile) }),
-    [data.profile, data.results, workouts, diary],
+    () => mondayBrief({ athlete: { profile: data.profile, results: data.results, workouts, diary, activities }, reminders: reminderSettingsOf(data.profile) }),
+    [data.profile, data.results, workouts, diary, activities],
   )
   const name = (slug: unknown) => pick(getTest(String(slug))?.name, locale) ?? String(slug)
   const d = (day: string) => formatDate(`${day}T12:00:00Z`, locale)

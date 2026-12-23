@@ -225,7 +225,7 @@ export function ResultViews({
       {retest}
       {/* Der Vergleich mit sich selbst und der Umschalter «Vergleichen mit»: in jeder Ansicht da. */}
       <Panel className="p-[18px]">
-        <DevelopmentBlock results={results} result={result} chart={false} />
+        <DevelopmentBlock results={results} result={result} chart={false} retest={false} hideReference={!primary} />
         <div className="mt-3 -mb-3 border-t border-line">
           <Disclosure title={t('result.howCompared')} value={<span className="font-semibold text-accent-text">{t('result.details')}</span>}>
             <p className="text-[13px] leading-relaxed text-ink-secondary">{t('protocol.methodHint')}</p>

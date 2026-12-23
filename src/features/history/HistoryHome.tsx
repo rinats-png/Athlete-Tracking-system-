@@ -14,6 +14,7 @@ import { DeepChart } from '@/components/charts/DeepChart'
 import { scatterLine } from '@/features/shared/scatterLine'
 import { scatterOf } from '@/domain/scatter'
 import { ExcludedNote } from '@/features/shared/ExcludedNote'
+import { WithoutValueList } from '@/features/shared/WithoutValueList'
 import { useLocale } from '@/features/shared/useLocale'
 import { PlanRetest } from './PlanRetest'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -78,12 +79,22 @@ export function HistoryHome() {
     const cutoff = days == null ? 0 : Date.now() - days * 86_400_000
     return comparableResults(data.results, activeSlug, device).filter((r) => new Date(r.performedAt).getTime() >= cutoff)
   }, [data.results, activeSlug, range, device])
-  const points = useMemo(() => shown.map((r) => ({ performedAt: r.performedAt, value: r.score as number, testSlug: r.testSlug, protocol: r.protocol })), [shown])
+  const points = useMemo(() => shown.map((r) => ({ performedAt: r.performedAt, value: r.score as number, testSlug: r.testSlug, protocol: r.protocol, values: r.values })), [shown])
   // Andere Geräte nennt schon der Gerätehinweis; hier zählt nur, was am selben Gerät anders gemessen ist.
   const onDevice = device ? data.results.filter((r) => sameDevice(r.context?.equipment, device)) : data.results
   const comparable = activeSlug ? comparableResults(data.results, activeSlug, device) : []
 
   if (measured.length === 0) {
+    // Ergebnisse ohne Wert sind trotzdem da: zeigen statt «Noch kein Verlauf».
+    if (data.results.length > 0)
+      return (
+        <>
+          <ScreenHeader eyebrow={t('historyHome.eyebrow')} title={t('historyHome.title')} intro={t('historyHome.intro')} />
+          <Panel>
+            <WithoutValueList results={data.results} profile={data.profile} />
+          </Panel>
+        </>
+      )
     return <EmptyState title={t('historyHome.emptyTitle')} body={t('historyHome.emptyBody')} />
   }
 
@@ -213,6 +224,12 @@ export function HistoryHome() {
           </Panel>
         )}
       </div>
+
+      {data.results.some((r) => r.score == null) && (
+        <Panel className="mt-4">
+          <WithoutValueList results={data.results} profile={data.profile} />
+        </Panel>
+      )}
 
       {/* Die jüngste Messung im Einzelnen: jeder Vergleich, umschaltbar. Die Kurve steht schon darüber. */}
       {comparable.length > 0 && (

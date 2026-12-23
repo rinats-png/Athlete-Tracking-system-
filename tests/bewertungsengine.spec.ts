@@ -11,11 +11,8 @@ import { getTest, TEST_CATALOG } from '../src/data/testCatalog'
 import { lookupPercentile } from '../src/domain/benchmark'
 import { revisedVersionOf } from '../src/domain/protocolRevision'
 import { rateResult } from '../src/domain/rating'
-import {
-  formerRatingOf, metricKeysFor, RATING_LEVELS, RATING_THRESHOLDS, ratingFromPercentile, referenceStampOf,
-  referenceStampStatus, ruleById, selectForResult, selectReferences,
-  type RatingContext, type RatingGap, type Selection, type SubjectContext,
-} from '../src/domain/referenceSelection'
+import { metricKeysFor, RATING_LEVELS, RATING_THRESHOLDS, ratingFromPercentile, referenceStampOf, selectForResult, selectReferences, type RatingContext, type RatingGap, type Selection, type SubjectContext } from '../src/domain/referenceSelection'
+import { formerRatingOf, referenceStampStatus, ruleById } from '../src/domain/referenceHistory'
 import { targetForNextLevel } from '../src/domain/targetValue'
 import { describeTest } from '../src/domain/testModel'
 import type { StoredResult } from '../src/lib/store/localStore'

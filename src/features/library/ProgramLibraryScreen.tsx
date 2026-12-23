@@ -58,6 +58,7 @@ export function ProgramLibraryScreen() {
     }))
     return [...lib, ...tpl].sort((a, b) => (a.fit && b.fit ? FIT_ORDER[a.fit] - FIT_ORDER[b.fit] : 0))
   }, [index, discipline, t])
+  const hidden = index?.plans.some((p) => !libraryPlanUsable(p, index.methodRules, planMode(import.meta.env?.VITE_TRAINING_PLAN)))
   const goals = useMemo(() => [...new Set(items.map((i) => i.goal))], [items])
 
   if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
@@ -76,6 +77,7 @@ export function ProgramLibraryScreen() {
         {goals.map((g) => <button key={g} type="button" aria-pressed={goal === g} onClick={() => setGoal(goal === g ? null : g)} className={chip(goal === g)} data-testid={`prog-goal-${g}`}>{t(`prog.goals.${g}`)}</button>)}
       </div>
       <p className="mb-2 text-[12px] text-ink-muted" data-testid="prog-count">{t('prog.count', { n: shown.length })}</p>
+      {hidden && <p className="mb-3 text-[13px] text-ink-secondary" data-testid="prog-hidden">{t('planOff.programsHidden')}</p>}
       <ul className="divide-y divide-line border-y border-line">
         {shown.map((i) => (
           <li key={i.key}>

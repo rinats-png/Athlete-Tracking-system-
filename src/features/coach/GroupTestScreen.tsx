@@ -509,6 +509,7 @@ export function GroupTestScreen() {
                   value={t('group.ofTotal', { measured: stats.measured, total: stats.total })}
                 />
                 {stats.otherMethod > 0 && <Row label={t(slug === 'combat_rounds' ? 'group.otherRounds' : 'group.otherMethod')} value={String(stats.otherMethod)} />}
+                {stats.noDistance && <p className="text-[11px] text-ink-muted" data-testid="group-no-distance">{t('caveat.noDistance')}</p>}
                 {skipped.size > 0 && <Row label={t('testDay.skippedState')} value={String(skipped.size)} />}
               </dl>
               <p className="mt-3 text-[12px] leading-relaxed text-ink-muted">{t('group.caveat')}</p>
@@ -652,7 +653,7 @@ const EntryRow = memo(function EntryRow({
         <div className="group/row mt-1 grid grid-cols-[repeat(auto-fit,minmax(min(100%,7rem),1fr))] gap-2">
           {fields.map((field, i) => {
             const shared = {
-              label: t(`fields.${field.key}`),
+              label: t(`fields.${field.labelKey ?? field.key}`),
               value: values[i],
               onChange: (next: number | null) => onChange(`${id}|${field.key}`, next),
               issues: issues.filter((x) => x.field === field.key),

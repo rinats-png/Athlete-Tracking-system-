@@ -79,7 +79,7 @@ test.describe('Planaustausch: Bildschirm', () => {
     await page.goto('/plan/eigen', { waitUntil: 'domcontentloaded' })
     await page.getByTestId('plan-import-input').setInputFiles({ name: 'p.json', mimeType: 'application/json', buffer: Buffer.from(file([s({ day: 1, ruleId: 'max_strength_80' }), s({ day: 2, title: 'Lauf', intent: 'AEROBIC_BASE' }), s({ day: 2 })])) })
     // Im Betrieb (`on`) ist die Regel ungeprüft: die Einheit wird eigene Einheit und gezählt.
-    await expect(page.getByTestId('plan-import-report')).toContainText(PLAN_LIVE ? '0 Einheiten aus Regeln, 2 eigene Einheiten, davon 1 mit unbekannter oder nicht zulässiger Regel' : '1 Einheiten aus Regeln')
+    await expect(page.getByTestId('plan-import-report')).toContainText(PLAN_LIVE ? '0 Einheiten aus Regeln, 0 aus der Bibliothek, 2 eigene Einheiten, davon 1 mit unbekannter oder nicht zulässiger Regel' : '1 Einheiten aus Regeln')
     await expect(page.getByTestId('plan-import-report')).toContainText('1 übersprungen')
     await expect(page.getByTestId('own-plan')).toBeVisible()
     const [download] = await Promise.all([page.waitForEvent('download'), page.getByTestId('plan-export').click()])

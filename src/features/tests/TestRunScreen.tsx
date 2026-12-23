@@ -556,7 +556,7 @@ function TestRun() {
               field.type === 'duration' ? (
                 <DurationField
                   key={field.key}
-                  label={t(`fields.${field.key}`)}
+                  label={t(`fields.${field.labelKey ?? field.key}`)}
                   // Aus Versuchen berechnet: angezeigt wird, was gespeichert wird.
                   value={aggregated?.[field.key] ?? values[field.key] ?? null}
                   readOnly={aggregated?.[field.key] != null}
@@ -568,7 +568,7 @@ function TestRun() {
               ) : (
                 <NumberField
                   key={field.key}
-                  label={t(`fields.${field.key}`)}
+                  label={t(`fields.${field.labelKey ?? field.key}`)}
                   unit={field.unit}
                   value={aggregated?.[field.key] ?? values[field.key] ?? null}
                   readOnly={aggregated?.[field.key] != null}

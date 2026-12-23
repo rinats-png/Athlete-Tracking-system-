@@ -6,7 +6,7 @@
  *   node scripts/buildLibrary.mjs
  *
  * Ausgabe in `src/data/library/`:
- *   exerciseRegistry.json  — 128 Übungen (Liste: Muster, Gerät, Komplexität …)
+ *   exerciseRegistry.json  — 132 Übungen (128 geliefert, 4 eigene) (Liste: Muster, Gerät, Komplexität …)
  *   exerciseTexts/<KAT>.json — Ausführung in Schritten, Muskeln, Transfer,
  *                            Quellen aus dem Fließtext als Liste
  *   programIndex.json      — Regeln, Vorlagen, Intents, Tests, Planköpfe
@@ -23,7 +23,11 @@ const root = new URL('..', import.meta.url).pathname
 const src = join(root, 'content/library')
 const out = join(root, 'src/data/library')
 
-const registry = JSON.parse(readFileSync(join(src, 'kydon_exercise_registry_128_v1_1.json'), 'utf8'))
+const registry = [
+  ...JSON.parse(readFileSync(join(src, 'kydon_exercise_registry_128_v1_1.json'), 'utf8')),
+  // Eigene Übungen, die in der Lieferung fehlen; die Rohquelle bleibt unverändert.
+  ...JSON.parse(readFileSync(join(src, 'kydon_exercise_registry_ergaenzungen.json'), 'utf8')).exercises,
+]
 const seed = JSON.parse(readFileSync(join(src, 'kydon_program_seed_v4_1.json'), 'utf8'))
 
 /**

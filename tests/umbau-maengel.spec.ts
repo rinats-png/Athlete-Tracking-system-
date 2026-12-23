@@ -179,7 +179,7 @@ test('M3: ohne Stufe steht der wahre Grund, «keine Vergleichsgruppe» nur, wenn
   expect(linesOf(grip, { ...none, gap: 'comparison_locked' })[0].fullKey).toBe('rating.gap.comparison_locked')
   // Für Griffkraft sind Gruppen hinterlegt: passt keine, heisst es nicht «es gibt keine».
   expect(gapKey('grip_strength', 'no_reference')).toBe('prep.selfNoMatch')
-  expect(linesOf(result('rope_climb', { reps: 4, ropeHeightM: 5 }), { ...none, gap: 'no_reference' })[0]).toEqual({ key: 'noReference' })
+  expect(linesOf(result('rope_climb', { reps: 4, heightM: 5 }), { ...none, gap: 'no_reference' })[0]).toEqual({ key: 'noReference' })
 })
 
 test('M4: bei Zeiten liegen die Schwächeren über dem eigenen Wert, in 8 Sprachen', () => {

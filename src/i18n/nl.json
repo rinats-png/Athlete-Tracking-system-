@@ -244,7 +244,9 @@
     "attempts_one": "{{count}} meting",
     "attempts_other": "{{count}} metingen",
     "showAll": "Alle {{count}} tonen",
-    "showFewer": "Minder tonen"
+    "showFewer": "Minder tonen",
+    "dropped_one": "{{count}} meting heeft volgens de huidige regel geen waarde. Ze staat met reden onder «Mijn waarden».",
+    "dropped_other": "{{count}} metingen hebben volgens de huidige regel geen waarde. Ze staan met reden onder «Mijn waarden»."
   },
   "fields": {
     "distanceM": "Afstand",
@@ -429,7 +431,8 @@
     "dragFactor": "Drag factor (te zien op het toestel)",
     "split20S": "Tijd op 20 m",
     "split40S": "Tijd op 40 m",
-    "flyingRunUp": "Aanloop"
+    "flyingRunUp": "Aanloop",
+    "brickTotalSeconds": "Totale tijd (fiets en loop)"
   },
   "metrics": {
     "vo2max_ml_kg_min": "VO2max",
@@ -609,7 +612,18 @@
     "submaximal": "KYDON-regel, niet wetenschappelijk getoetst: Bij een RPE onder 8 is de test misschien niet tot het maximum uitgevoerd.",
     "estimatedFromManyReps": "1RM geschat uit veel herhalingen — grotere spreiding",
     "csImplausible": "Deze lopen geven geen plausibele waarde: minstens één was waarschijnlijk niet maximaal (KYDON-regel, niet wetenschappelijk getoetst).",
-    "runOutside": "Een loop korter dan 2 of langer dan 15 minuten telt niet; zonder drie geldige lopen is er geen schattingsfout."
+    "runOutside": "Een loop korter dan 2 of langer dan 15 minuten telt niet; zonder drie geldige lopen is er geen schattingsfout.",
+    "cssOrder": "De 400 m-tijd is minder dan tweemaal de 200 m-tijd. Dan was een van beide afstanden niet maximaal en is er geen drempeltempo.",
+    "storedUnderOldRule": "Berekend volgens een eerdere regel: getoond wordt wat de huidige regel oplevert. Je invoer blijft ongewijzigd.",
+    "cssSpread": "De 400 m is erg langzaam in verhouding tot de 200 m. Dan was die waarschijnlijk niet maximaal en is er geen drempeltempo (KYDON-regel, niet wetenschappelijk getoetst).",
+    "missingCondition": "Er ontbreekt een testvoorwaarde, bijvoorbeeld gewicht, afstand, badlengte of fietstijd. Zonder die voorwaarde is dit resultaat met geen enkel ander te vergelijken. Je kunt die toevoegen onder ‘Waarde corrigeren’.",
+    "brickTotal": "Hier telt de totale tijd van fietsen en lopen. Na aftrek van de fietstijd blijft er geen mogelijke looptijd over, daarom is er geen looptempo en geen vergelijking. Controleer de tijden.",
+    "unverifiable": "Er ontbreekt een verplichte opgave, dus de waarde kan niet worden nagerekend. Ze blijft zichtbaar maar telt in geen vergelijking.",
+    "droppedValues": "Vervallen: {{list}}.",
+    "fvOrder": "Met meer last moet de spronghoogte dalen, in totaal met meer dan 0,5 cm. Zo is er geen profiel. Controleer lasten en spronghoogten.",
+    "fvUncertain": "Uit twee of drie lasten is het profiel maar een ruwe schatting: al 1 cm bij één spronghoogte kan de waarde sterk veranderen. Voor deze werkwijze is geen meetfout bekend. Daarom toont KYDON de waarde, maar vergelijkt die niet.",
+    "fvNarrow": "Het extra gewicht is kleiner dan de instructie voorstelt. Hoe dichter de gewichten bij elkaar liggen, hoe onzekerder het profiel.",
+    "hrRise": "De hartslag na de pauze is hoger dan aan het einde van de inspanning. Zijn de twee waarden verwisseld?"
   },
   "charts": {
     "unavailable": "De grafiek kon niet worden geladen. De waarden zijn volledig beschikbaar in de tabelweergave.",
@@ -780,7 +794,8 @@
       "field_only": "Er wordt alleen vergeleken met mensen die aan wedstrijden hebben meegedaan, niet met iedereen die traint. Daarom staat hier de vergelijking met het wedstrijdveld, maar geen niveau.",
       "sample_unproven": "Voor deze meting zijn er vergelijkingswaarden, maar de groep is te klein of de bron toont niet aan hoeveel verschillende personen erin zitten. Daarom vergelijkt KYDON hier alleen met je eigen waarden.",
       "data_doubt": "Er zijn vergelijkingswaarden voor deze test, maar er bestaat twijfel over de oorspronkelijke gegevens van de bron die niet kon worden weggenomen. Daarom vergelijkt KYDON hier alleen met je eigen waarden.",
-      "source_band": "De bron gebruikt eigen banden. KYDON zet die niet om in een niveau."
+      "source_band": "De bron gebruikt eigen banden. KYDON zet die niet om in een niveau.",
+      "missing_condition": "Er ontbreekt een voorwaarde van deze test, bijvoorbeeld gewicht of badlengte. Daarom is er geen beoordeling."
     },
     "basisPercentile": "uit percentiel {{percentile}} ten opzichte van {{group}}",
     "basisBand": "uit de band \"{{band}}\" van de bron, ten opzichte van {{group}}",
@@ -1391,8 +1406,8 @@
       "energy": "Gem. energie 7 d",
       "weight": "Gem. gewicht 7 d",
       "load": "Belasting 7 d",
-      "vs28": "Gem. 28 d: {{value}}",
-      "noBase": "nog geen basis van 28 dagen",
+      "vs28": "Gem. van de 4 weken ervoor: {{value}}",
+      "noBase": "geen vergelijking: in de 4 weken ervoor ontbreken gegevens",
       "completeness": "{{pct}} % van de laatste 14 dagen vastgelegd"
     },
     "signals": {
@@ -1666,7 +1681,8 @@
     "methodHint": "De meetmethode verandert de waarde. Alleen wat op dezelfde manier is gemeten, wordt vergeleken; zonder opgave alleen met metingen zonder opgave.",
     "methodChanged": "Vorige keer anders gemeten ({{method}}). Deze waarde wordt niet met de eerdere vergeleken.",
     "methodUnknown": "Meetmethode niet opgegeven. Er wordt alleen vergeleken met metingen waarbij die ook ontbreekt; een verschil kan ook door de methode komen.",
-    "methodPreset": "Meetmethode niet bevestigd: ‘{{method}}’ was destijds vooraf ingevuld. Het resultaat geldt daarom als zonder opgave; je kunt de methode aanvullen bij het corrigeren van de waarde."
+    "methodPreset": "Meetmethode niet bevestigd: ‘{{method}}’ was destijds vooraf ingevuld. Het resultaat geldt daarom als zonder opgave; je kunt de methode aanvullen bij het corrigeren van de waarde.",
+    "notComparableShort": "Onder voorbehoud, geen vergelijking"
   },
   "push": {
     "title": "Pushmeldingen",
@@ -2303,11 +2319,12 @@
       "title": "Eerst bekijken"
     },
     "reason": {
-      "declining": "Verloop daalt over meerdere tests",
       "no_assessment": "Nog geen meting",
       "overdue": "Meting achterstallig",
       "overdueDays": "Meting {{days}} dagen achterstallig",
-      "thin_data": "Gegevens nog dun"
+      "thin_data": "Gegevens nog dun",
+      "declining_one": "Verloop daalt: {{test}}",
+      "declining_other": "Verloop daalt bij {{count}} tests"
     },
     "status": {
       "athletes_one": "{{count}} atleet",

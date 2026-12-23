@@ -4,7 +4,6 @@ import { CalendarRange, ChartNoAxesColumnIncreasing, ClipboardList, Ellipsis, Ho
 import { navPick, primeNavSound } from '@/lib/navSound'
 import { cn } from '@/lib/utils'
 import { useVisualViewportInset } from '@/lib/useVisualViewportInset'
-import { planEnabled } from '@/domain/planMode'
 
 /**
  * Primäre Navigation auf Touch-Geräten.
@@ -56,7 +55,7 @@ export const NAV_ITEMS = [
     path: '/performance',
     alsoMatches: ['/verlauf', '/analyse', '/bericht', '/community', '/hinweise', '/einseiter'],
   },
-  // Entwickeln: Training-Hub, Block, Player, Berechnung. Nur mit Trainingsbereich.
+  // Entwickeln: Training-Hub, Block, Player, Berechnung. Auch ohne Plan-Schalter: eigene Pläne und freies Training bleiben offen.
   { key: 'athletePlan', icon: TrendingUp, path: '/plan', alsoMatches: ['/training'] },
   {
     key: 'athleteMore',
@@ -67,7 +66,7 @@ export const NAV_ITEMS = [
 ] as const
 
 /**
- * Die Bereiche des Trainers (Produktdoktrin §6): Heute, Athleten, (Plan), Test,
+ * Die Bereiche des Trainers (Produktdoktrin §6): Heute, Athleten, Plan, Test,
  * Team, Mehr. Der Trainer arbeitet in Fragen, nicht in Themen: wer braucht
  * Aufmerksamkeit (Heute, Athleten), was wird gemessen (Test), wie steht die
  * Gruppe da (Team). Alles andere liegt unter Mehr.
@@ -75,7 +74,7 @@ export const NAV_ITEMS = [
 export const COACH_NAV_ITEMS = [
   { key: 'coachToday', icon: House, path: '/', alsoMatches: [] },
   { key: 'coachAthletes', icon: Users, path: '/trainer', alsoMatches: ['/cockpit'] },
-  // Plan (Trainingsbereich Etappe 11): Block, Kalender, Vorlagen, Zuweisen. Nur mit Trainingsbereich.
+  // Plan (Trainingsbereich Etappe 11): Block, Kalender, Vorlagen, Zuweisen (ohne Plan-Schalter nur Block und Kalender eigener Pläne).
   { key: 'coachPlan', icon: CalendarRange, path: '/plan', alsoMatches: ['/training'] },
   {
     key: 'coachTest',
@@ -98,14 +97,8 @@ export type NavKey = AthleteNavKey | CoachNavKey | DockKey
 export type NavItem = { key: NavKey; icon: typeof House; path: string; alsoMatches: readonly string[] }
 export type NavRole = 'solo' | 'coach'
 
-/** Trainer ohne Trainingsbereich: die fünf Bereiche der Doktrin, Test in der Mitte. */
-const COACH_WITHOUT_PLAN = ['coachToday', 'coachAthletes', 'coachTest', 'coachTeam', 'coachMore']
-
 export function navItemsFor(role: NavRole): readonly NavItem[] {
-  if (role === 'coach') return planEnabled() ? COACH_NAV_ITEMS : COACH_WITHOUT_PLAN.map((key) => COACH_NAV_ITEMS.find((i) => i.key === key)!)
-  if (planEnabled()) return NAV_ITEMS
-  // Ohne Trainingsbereich gäbe es hinter «Entwickeln» nichts zu entwickeln.
-  return NAV_ITEMS.filter((i) => i.key !== 'athletePlan')
+  return role === 'coach' ? COACH_NAV_ITEMS : NAV_ITEMS
 }
 
 export function pathForNavKey(key: NavKey): string {
@@ -131,8 +124,7 @@ export function navKeyForPath(pathname: string, role: NavRole = 'solo', items: r
 /**
  * DAS DOCK (Marke 17B): nur die Bereiche, mit sichtbaren Namen. Athlet:
  * Übersicht, Messen, Leistungsprofil, Entwickeln; das Profil sitzt in der
- * Kopfzeile (`headerProfileFor`) und führt zu «Mehr». Ohne Trainingsbereich
- * steht das Profil an vierter Stelle. Trainer: Heute, Athleten, Test, Team,
+ * Kopfzeile (`headerProfileFor`) und führt zu «Mehr». Trainer: Heute, Athleten, Test, Team,
  * Profil. Die Schnellaktionen (`ActionOrb`) liegen in der Kopfzeile. Das
  * Profil trägt die frühere «Mehr»-Zuordnung, damit die aktive Markierung auf
  * diesen Seiten stimmt.
@@ -150,7 +142,7 @@ export function dockItemsFor(role: NavRole): readonly NavItem[] {
   const main = navItemsFor(role)
   const pick = (key: NavKey) => main.find((i) => i.key === key)!
   if (role === 'coach') return [pick('coachToday'), pick('coachAthletes'), pick('coachTest'), pick('coachTeam'), profileItem(main)]
-  return [pick('athleteToday'), pick('athleteTest'), pick('athletePerformance'), planEnabled() ? pick('athletePlan') : profileItem(main)]
+  return [pick('athleteToday'), pick('athleteTest'), pick('athletePerformance'), pick('athletePlan')]
 }
 
 /** Der Profil-Eintrag der Kopfzeile; unter lg nur sichtbar, wenn er nicht schon in der Leiste steht. */

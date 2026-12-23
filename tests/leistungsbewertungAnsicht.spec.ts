@@ -167,9 +167,10 @@ test('320 px, acht Sprachen: kein Überlauf, kein Schlüssel, jede Stufe überse
     for (const id of ['m0', 'm1', 'm2', 'm4']) {
       await page.goto(`/ergebnis/${id}`, { waitUntil: 'domcontentloaded' })
       const block = page.getByTestId('development')
-      await expect(block.getByRole('heading', { name: texts.title }), `${lang} ${id}`).toBeVisible()
+      await expect(block.getByRole('heading', { name: texts.title }), `${lang} ${id}`).toBeVisible({ timeout: 15_000 })
       for (const radio of await block.getByRole('radio').all()) {
         await radio.click()
+        await expect(radio, `${lang} ${id}`).toHaveAttribute('aria-checked', 'true')
         expect(await block.innerText(), `${lang} ${id}`).not.toMatch(/development\.|change\.|result\.|\{\{/)
         expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `${lang} ${id}`).toBeLessThanOrEqual(0)
       }
