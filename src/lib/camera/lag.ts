@@ -140,6 +140,13 @@ export interface LagSeries {
 
 /** Suchbereich der Verschiebung (s) und Schritt; Fenster um Absprung und Landung (s). */
 export const SHIFT_SEARCH = { from: -0.1, to: 0.2, step: 0.0005, before: 0.15, after: 0.2 } as const
+/**
+ * Kleinste Verstärkung, bei der eine Verschiebung als gemessen gilt. In der Glättungsprobe
+ * (`tests/poseLag.spec.ts`, 60 Anpassungen) liegt sie zwischen 0,93 und 1,14. Liegt die wahre
+ * Verschiebung ausserhalb des Suchbereichs, passt die Anpassung nur Rauschen an: höchstens 0,11 bei
+ * 0,2 % und 0,28 bei 0,5 % der Bildhöhe (nachgerechnet, je 80 Fälle). 0,5 liegt dazwischen.
+ */
+export const MIN_GAIN = 0.5
 
 type Pt = { t: number; y: number }
 
@@ -184,8 +191,8 @@ function bestShift(pts: readonly Pt[], truth: (t: number) => number): { d: numbe
 
 /**
  * Verschiebung, Verstärkung und Rest in einem Zeitfenster; ein Durchgang ohne grobe Ausreißer.
- * `null` auch dann, wenn das beste δ am Rand des Suchbereichs liegt oder kein Ausschlag da ist
- * (Verstärkung 0): Dann ist die wahre Verschiebung unbekannt, nicht gleich dem Rand.
+ * `null` auch dann, wenn das beste δ am Rand des Suchbereichs liegt oder der Ausschlag
+ * fehlt oder viel zu klein ist (`MIN_GAIN`): Dann ist die wahre Verschiebung unbekannt, nicht gleich dem Rand.
  */
 export function fitShift(real: readonly number[], y: readonly (number | null)[], truth: (t: number) => number, from: number, to: number, peak: number): ShiftFit | null {
   let pts: Pt[] = []
@@ -203,7 +210,7 @@ export function fitShift(real: readonly number[], y: readonly (number | null)[],
     fit = bestShift(pts, truth) ?? fit
   }
   const margin = SHIFT_SEARCH.step / 2
-  if (fit.d < SHIFT_SEARCH.from + margin || fit.d > SHIFT_SEARCH.to - margin || fit.a < 0.0005) return null
+  if (fit.d < SHIFT_SEARCH.from + margin || fit.d > SHIFT_SEARCH.to - margin || fit.a < MIN_GAIN) return null
   return {
     shiftMs: Math.round(fit.d * 10000) / 10,
     gain: Math.round(fit.a * 1000) / 1000,

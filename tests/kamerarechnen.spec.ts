@@ -93,3 +93,25 @@ test('K-5 Verzögerung ausserhalb des Suchbereichs ist kein Wert', () => {
   const f = probeFrames(PROBE_SCENARIOS[0])
   expect(analyzeLag({ real: f.real, scale: 0.2, video: f.real.map(() => 0.6), image: f.real.map(() => 0.6) }).video.takeoff).toBeNull()
 })
+
+test('K-5 mit Rauschen: ausserhalb des Suchbereichs bleibt es ohne Wert, innerhalb kommt er', () => {
+  let seed = 7
+  const u = () => (seed = (seed * 48271) % 2147483647) / 2147483647
+  const gauss = () => Math.sqrt(-2 * Math.log(u())) * Math.cos(2 * Math.PI * u())
+  // Streuung 0,2 % der Bildhöhe; fünf Aufnahmearten, je Absprung und Landung.
+  const fits = (ms: number) =>
+    PROBE_SCENARIOS.flatMap((s) => {
+      const f = probeFrames(s)
+      return Array.from({ length: 4 }, () => {
+        const y = f.real.map((t) => 0.6 - 0.2 * jumpHeightM(t - ms / 1000) + 0.002 * gauss())
+        const v = analyzeLag({ real: f.real, scale: 0.2, video: y, image: y }).video
+        return [v.takeoff, v.landing]
+      }).flat()
+    })
+  for (const ms of [250, 400]) expect(fits(ms).filter((x) => x != null), `${ms} ms`).toEqual([])
+  for (const ms of [-60, 0, 80, 150]) {
+    const got = fits(ms)
+    expect(got.filter((x) => x == null), `${ms} ms`).toEqual([])
+    for (const x of got) expect(Math.abs(x!.shiftMs - ms), `${ms} ms`).toBeLessThan(20)
+  }
+})
