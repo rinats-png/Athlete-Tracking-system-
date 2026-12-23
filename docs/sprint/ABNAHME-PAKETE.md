@@ -640,3 +640,34 @@ Fälle: `cloud/s-abnahme-entwicklung` `9ca18ee7`, `tests/abnahme-ziel-abgleich.s
 ### A19, Browserlauf 51284552491
 
 Eigene Zielfälle auf `9f9d0898`, je zweimal: Firefox 48 von 48; WebKit 47 von 48 im ersten Anlauf, einer (8 Sprachen am Bildschirm) erst im zweiten: Im Prüffall unterbrach ein Seitenaufruf den nächsten, keine falsche Anzeige. Damit ist die Anzeige in drei Browsern belegt. Offen vor der Abnahmefähigkeit: der nicht freigegebene Messfehlerwert im Zweig und D10 (AB-1, AB-2).
+
+## Stand 23.12., 09:45 UTC: `cloud/b-entwicklung` übernehmbar, AB-1 nur halb behoben (AB-3)
+
+### `cloud/b-entwicklung` `06c13ec5`: Ja zur Übernahme, mit zwei Handgriffen
+
+| Frage der Koordination | Ergebnis | Beleg |
+|---|---|---|
+| Kein nicht freigegebener Messfehlerwert | erfüllt | Weder in `src` noch im fertigen Bau; im Bestand stehen nur Burpee-Test und 30-15 IFT. Drei Sprünge auf Reichhöhe: kein Urteil und keine Studie auf Ergebnis, Analyse, Verlauf und Bericht. Derselbe Fall ist auf dem alten Bau mit dem Wert rot. Der CSV-Export hat keine Spalte für Messfehler oder Urteil. Der Name der Studie steht nur noch im Forschungsverzeichnis unter `docs/` |
+| Ein Vergleich, ein Urteil | erfüllt | Mit einem Prüfwert sagen Ergebnis, Verlauf, Analyse, Hinweise, Rückgang, Heute, Jahr, Woche, Trainernachweis und Fragen in beide Richtungen dasselbe; bei anderem Geschlecht, Alter oder anderer Sportart urteilt keine Stelle. Ohne Prüfwert ist das Urteil an allen 161 Tests unverändert. Fünf Gegenproben rot. Am Bildschirm nennen Ergebnis und Bericht zum selben Urteil die Grenze (MF-4 behoben) |
+| «erreicht» fehlt mit Grund | erfüllt | 8 Sprachen bei 320 px, acht verschiedene Sätze, kein Überlauf |
+
+Browserlauf 51294982633: Firefox 49 von 49, WebKit 49 von 49, im ersten Anlauf.
+
+**Zusammenführung mit der Integration `e3c0a8e0`, örtlich geprüft:** Dort sind 333 und 183 Fälle grün, zwei waren rot und sind nach Handgriff 2 grün. Der vollständige Bestand lief nicht.
+
+1. Konflikt in `src/features/analysis/AnalysisScreen.tsx`: die Zeilen `unmeasured` und `balanceUnrated` der Integration behalten, `comparisons` und `regression` in der Fassung mit `ratingContextOf(data.profile)`.
+2. Danach `npm run status:auswertungen -- --stand`: Die Integration blendet Vergleiche aus (unter anderem Farmer's Carry), die Übersicht führt sie sonst noch.
+
+**A19:** An der Oberfläche kein offener Mangel mehr. Offen bleibt D10, der Abgleich der Ziele: Er ist erst auf `cloud/kandidat-abgleich` behoben und nur mit nachgestelltem Server geprüft. MF-1 und MF-2 wirken ohne den Wert nicht, sperren aber jede Wiederaufnahme.
+
+### AB-3, schwer: geleerte Auswahl- und Datumsfelder halten das andere Gerät weiter an
+
+Geprüft auf `cloud/kandidat-abgleich` `181b2814`. AB-2 ist behoben. AB-1 ist für Ziele, Testabstände und die Altersgrenze des Trainers behoben, sonst nicht.
+
+**Nachstellen:** Zwei Geräte, Leistungsniveau gesetzt. Auf B im Profil leeren, B abgleichen, A abgleichen. A behält den alten Wert, bekommt neue Messungen von B nicht, und eigene neue Messungen gehen nicht mehr nach oben.
+
+**Umfang:** Über die Bedienung belegt bei Leistungsniveau, dominanter Seite und Geburtsdatum. Gerechnet ebenso bei Geschlecht, Reife, Ziel und Einrichtungszeitpunkt. Nachname, Sportart-Gruppe und Disziplin werden `''` statt `null`, der Athlet bleibt lesbar. Alle übrigen leerbaren Felder von Profil und Athlet sind richtig.
+
+**Ursache:** `emptyLike` in `src/domain/syncRecords.ts` gibt für jeden Text `''` zurück, bevor der Leerwert des Bestands gefragt wird.
+
+Fälle: `cloud/s-abnahme-abgleich` `c422416c`, `tests/abnahme-leeren.spec.ts`. Kein Nachweis für die echte Datenbank.
