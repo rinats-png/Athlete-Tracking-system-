@@ -948,3 +948,45 @@ Vorhandene Fälle der betroffenen Dateien: grün, soweit gelaufen; zwei Läufe e
 
 **Nicht geprüft:** Team, Gesundheitsangaben, Dateiablage mit echten Dateien, Safari und Firefox, der gehostete Dienst, `ai_consents` auf dem Server
 (bleibt nach dem Entwurf stehen), weitere Ablagen des Browsers nach L1.
+
+## U1 nachgeprüft an `e850eea8` (Behebung `9f021e4f`): Ja, mit einem Rest
+
+Die ursprüngliche Nachstellung und die 34 Fälle aus `neue-kennung`, `fremdpruefung-umbenennung` und `sync-eingabe` sind grün. Eigene Gegenbeispiele: `tests/fremdpruefung-kennung.spec.ts`, 6 Fälle, 3 grün.
+Kein eingegebener Wert ging verloren oder geriet zu jemand anderem.
+
+| Nr. | Schwere | Befund | Nachstellen |
+|---|---|---|---|
+| U1a | mittel | **Testtag anlegen:** Kommt die neue Kennung, während das Formular offen ist, steht Ada dort als abgewählt, wird beim Speichern aber trotzdem aufgenommen. Hakt der Trainer sie wieder an, steht sie doppelt im Testtag («Teilnehmer: 3» statt 2), auch nach dem Neuladen. `TestDayScreen` hält die alten Kennungen in `picked`; `withIds` übersetzt erst beim Speichern und entfernt keine Doppelten | G1, G1b |
+| U1b | leicht | Athletenvergleich: Ada fällt aus der Auswahl, es geht nichts verloren | G5 |
+
+**Hält:** halb eingegebene Einheit im Tagebuch, gleichzeitig geänderter Name aus einem zweiten Fenster, geöffneter Testtag.
+**Nicht geprüft:** Entwürfe der Trainernachrichten (`CoachToday`), Gesundheitseinträge und Freigaben während des Wechsels, Teambestand
+im Browser, echter Stapel.
+
+## Kasse an `02971b1f`: Nein
+
+Echter lokaler Stapel (Datenbank, Anmeldung, Funktionen aus `02971b1f`) mit nachgestelltem Zahlungsanbieter:
+`scripts/fremdpruefung/kasse-echt.mjs`. Dazu `tests/fremdpruefung-kasse.spec.ts` gegen die Nachbildung. Beide kommen zum selben
+Ergebnis. Die 45 vorhandenen Fälle (`konto-abo-server`) sind grün. `90ed4b3d` enthält dieselbe Kasse und denselben Webhook.
+
+| Nr. | Schwere | Befund | Nachstellen |
+|---|---|---|---|
+| K2 | hoch | **M2 nur halb behoben:** Endet das eingetragene Abo und hängt das zweite, bezahlte an einem anderen Kunden desselben Kontos, bleibt die Zeile «canceled». Der Mensch zahlt ohne Zugang, bis der Anbieter wieder etwas zum zweiten Abo meldet. Doppelte Abos aus der Zeit vor «ein Kunde je Konto» sehen so aus, denn vor der ersten eingetragenen Zahlung legte jede Kasse einen eigenen Kunden an. Der Webhook sucht nur beim Kunden des beendeten Abos | K2 |
+| K1 | mittel | Dasselbe, wenn das eingetragene Abo auf `unpaid` oder `paused` fällt: Der Zugang läuft ab, obwohl das zweite bezahlt ist. Die Übergabe greift nur bei `canceled` und `incomplete_expired`. Das nächste Ereignis des zweiten Abos stellt es richtig | K1 |
+| K4 | mittel | **Sackgasse bei `unpaid`:** Kasse für dieselbe Stufe «already_owned», für eine andere «use_change_plan», der Wechsel sagt «no_subscription». «Abo verwalten» zeigt `AccountPanel` bei abgelaufener Zeile nicht, obwohl der Server das Portal öffnen würde. Neu seit `b37aa7f2`. Tritt nur auf, wenn der Anbieter Abos nach gescheiterten Zahlungen auf `unpaid` stellt statt sie zu beenden; diese Einstellung kenne ich nicht | K4, K4b |
+| K5 | leicht | Ist der bekannte Kunde beim Anbieter gelöscht, scheitert jeder weitere Kauf mit 502. Nach dem Quelltext schon vor diesem Paket so | K5 |
+| K3 | leicht | Geht die Zeile über, bleibt die vorgemerkte Herabstufung des beendeten Abos stehen | K3 |
+
+**Hält, am Stapel:** M1 (alte Kasse nicht schliessbar: keine neue). M2 beim selben Kunden. M3 (Lastschrift läuft: gesperrt,
+gescheitert: frei). Vier gleichzeitige Aufrufe: genau eine Kasse offen. Konto löschen bei 429: nichts gelöscht, Abo läuft, der zweite
+Versuch genügt. Nach dem Löschen bezahlt: Abo endet.
+
+**Zu wissen:** Bei vier gleichzeitigen Aufrufen bekamen in einem Lauf alle vier eine Adresse, drei davon führten auf eine schon
+geschlossene Kasse. Doppelt zahlen kann damit niemand.
+
+**Nicht geprüft:** der echte Anbieter, auch sein Testmodus (Suchverzug, Zustände, Wiederholungen), die Kasse im Browser, Trainerstufen
+mit Gutschein, Streitfälle und Erstattungen von Abos.
+
+## V5/V8: noch nicht nachprüfbar
+
+`cloud/b-nachladen-klein` steht am 23.12. weiter auf `b27c19ad`; eine Behebung liegt dort nicht vor.

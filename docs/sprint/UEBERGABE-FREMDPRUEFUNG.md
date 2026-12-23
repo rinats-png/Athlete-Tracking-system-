@@ -3,14 +3,17 @@
 **Ziel:** Fehler finden, nicht bestätigen. Keine Behebung; Push nur auf `cloud/abnahme-abgleich`. Bericht: `FREMDPRUEFUNG-P0.md`.
 
 **Urteile:** Stufe 1 `b22ddac0` Ja (auch gegen laufenden Abgleich). `ce0cedd7` Ja, `cef1adaa` Ja mit leichten Resten.
-`bd1799c1` noch nicht (D1, D2). `b27c19ad` noch nicht (V5, V8). Zusammenbau `20892101`: nichts verloren, U1 offen.
+`bd1799c1` noch nicht (D1, D2). `b27c19ad` noch nicht (V5, V8). Zusammenbau `20892101`: nichts verloren.
 
 **Offen, der Reihe nach:**
 1. Prüfcommit des Abgleichs gegen `9cc0f38e`, sobald genannt: M5, M6, M9, R1, Y2–Y9. Schwerpunkt Fehlaussperrung (Zurückrollen, zweites
    Fenster, geräumter Speicher). Zuerst müssen alle zwölf eingebauten Fehler (`tests/gegenproben`) auffallen, dann zählen die Saaten.
    Dazu drei eigene, geheime Fehler einbauen; die bisherigen liegen absichtlich nicht im Repository.
 2. `cloud/b-loeschschutz-app` `90ed4b3d`: Nein (L1, L1b; L2, L3 leicht). Behebung mit `tests/fremdpruefung-loeschen-echt.spec.ts` nachprüfen.
-3. Behebung von V5/V8 und U1 nachprüfen. Kasse `02971b1f` ungeprüft.
+3. V5/V8: Behebung fehlt noch (`cloud/b-nachladen-klein` auf `b27c19ad`).
+4. U1 an `e850eea8`: Ja, Rest U1a (Testtag anlegen). Nachprüfen mit `tests/fremdpruefung-kennung.spec.ts`.
+5. Kasse `02971b1f`: Nein (K2, K1, K4; K3, K5 leicht). Nachprüfen mit `tests/fremdpruefung-kasse.spec.ts` und
+   `scripts/fremdpruefung/kasse-echt.mjs`.
 
 **Nachstellen:** `tests/fremdpruefung-*.spec.ts`, Aufruf im Kopf jeder Datei. Echter Stapel: `scripts/cloud/zahlung/aufbau.sh` auf
 `ccae8b3d`; Wettlauf: `scripts/fremdpruefung/loeschen-rennen.mjs`.
