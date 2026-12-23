@@ -80,8 +80,9 @@ for (const why of ['Stufe', 'Alter'] as const) {
     const file = page.waitForEvent('download')
     await page.getByTestId('health-entries').getByRole('button', { name: /exportieren|Export/ }).click()
     const text = await readFile((await (await file).path())!, 'utf8')
-    expect(text).toContain('"l2"')
-    expect(text).not.toContain('"l1"')
+    // Die Kennung des Gelöschten steht noch in der Löschmarke, sein Wert nirgends.
+    expect((JSON.parse(text) as { data: StoredData }).data.athletes[0].health.labs.map((l) => l.id)).toEqual(['l2'])
+    expect(text).not.toContain('"value": 11')
     for (const id of ['lab-panel', 'symptom-panel', 'cycle-panel', 'selfimage-panel', 'meds-panel', 'photo-panel', 'lab-form']) await expect(page.getByTestId(id)).toHaveCount(0)
     await expect(page.getByRole('button', { name: 'Einwilligen' })).toHaveCount(0)
   })
@@ -113,7 +114,7 @@ test('ohne Stufe geht Gelöschtes auch aus der Zweitschrift, und ganz löschen l
   await expect(key.getByRole('status')).toBeVisible({ timeout: 20_000 })
   const alive = () => server.health.filter((r) => !r.deleted_at).length
   const before = alive()
-  expect(before).toBe(7)
+  expect(before, 'sieben Einträge und die Einwilligungen').toBe(8)
   await page.evaluate((v) => localStorage.setItem('kydon.billing.v1', v), BILLING(false)['kydon.billing.v1'])
   await page.reload({ waitUntil: 'domcontentloaded' })
   await expect(page.getByTestId('gate-health')).toBeVisible({ timeout: 20_000 })
