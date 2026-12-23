@@ -209,6 +209,110 @@ test.describe('Oberfläche', () => {
   })
 })
 
+/** Laufende eigene Einheit von heute (Krafttag, daneben Radtag), Haken «Beschwerden» noch nicht gespeichert. */
+const heute = async (page: Page) => {
+  await openGuest(page)
+  await erwachsen(page)
+  await consent(page)
+  const own = ownPlan()
+  const s0 = { ...own.sessions[0], day: new Date().getDay() || 7 }
+  await page.evaluate((b) => {
+    const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    s.athletes.find((x: { id: string }) => x.id === s.activeAthleteId).trainingBlocks = [b]
+    localStorage.setItem('kydon.data.v1', JSON.stringify(s))
+  }, { ...own, sessions: [s0, { ...s0, id: 's2', title: 'Radtag' }] })
+  await page.goto(`/plan/heute?s=s1&d=${day(0)}`)
+  await expect(page.getByTestId('player-pain')).toBeVisible()
+}
+const haken = (page: Page) => page.evaluate((k) => {
+  const w = JSON.parse(localStorage.getItem(k) ?? 'null')
+  const d = (w?.parent ?? w)?.data
+  return d?.finish?.pain === true || Object.values((d?.units ?? {}) as Record<string, { finish: { pain: boolean } }>).some((u) => u.finish.pain)
+}, ACTIVE)
+
+/** Hier die laufende Einheit, im zweiten Tab die bestätigte, startbereite Uhr. */
+async function zweiterTab(page: Page, id: string) {
+  await heute(page)
+  const other = await page.context().newPage()
+  await open(other, id, `&back=${encodeURIComponent(`/plan/heute?s=s1&d=${day(0)}`)}`)
+  await uhrBestaetigen(other)
+  await expect(other.getByTestId('clock-start')).toBeEnabled()
+  return other
+}
+
+test.describe('Angekreuzt, aber noch nicht gespeichert', () => {
+  for (const id of GUARDED) {
+    test(`${id}: der Haken der laufenden Einheit sperrt den Start; Haken weg, Sperre weg, gespeichert wird nichts`, async ({ page }) => {
+      await heute(page)
+      await page.getByTestId('player-pain').check()
+      await expect.poll(() => haken(page)).toBe(true)
+      await page.getByTestId('player-start-clock').click()
+      await page.getByTestId('clock-more').click()
+      await page.getByTestId(`clock-preset-${id}`).click()
+      await expect(block(page)).toContainText('Gesperrt')
+      await expect(page.getByTestId('clock-start')).toBeDisabled()
+      // Auch ohne den Weg über die Einheit und über `go=1`.
+      await open(page, id, '&go=1')
+      await expect(block(page)).toContainText('Gesperrt')
+      await expect(page.getByTestId('clock-run')).toHaveCount(0)
+      expect(await page.evaluate(() => localStorage.getItem('kydon.workout.reports.v1'))).toBeNull()
+      // Die Einheit selbst bleibt bedienbar.
+      await page.goto(`/plan/heute?s=s1&d=${day(0)}`)
+      await page.getByTestId('player-rpe-5').click()
+      await expect(page.getByTestId('player-done')).toBeEnabled()
+      await page.getByTestId('player-pain').uncheck()
+      await expect.poll(() => haken(page)).toBe(false)
+      await open(page, id)
+      await expect(block(page)).toContainText('Bestätige zuerst')
+    })
+
+    test(`${id}: eine offene Meldung aus einem zweiten Tab sperrt die schon bestätigte Uhr`, async ({ page }) => {
+      const other = await zweiterTab(page, id)
+      await reported(page, 1, true)
+      await expect(block(other)).toContainText('Gesperrt')
+      await expect(other.getByTestId('clock-start')).toBeDisabled()
+    })
+
+    test(`${id}: der Haken aus einem zweiten Tab sperrt die schon bestätigte Uhr`, async ({ page }) => {
+      const other = await zweiterTab(page, id)
+      await page.getByTestId('player-pain').check()
+      await expect(block(other)).toContainText('Gesperrt')
+      await expect(other.getByTestId('clock-start')).toBeDisabled()
+      await page.getByTestId('player-pain').uncheck()
+      await expect(other.getByTestId('clock-start')).toBeEnabled()
+    })
+  }
+
+  test('auch der Haken einer verlassenen Einheit sperrt; zurückgenommen sperrt er nicht mehr', async ({ page }) => {
+    await heute(page)
+    const pick = (name: string) => page.getByRole('group').getByRole('button', { name }).click()
+    await page.getByTestId('player-pain').check()
+    await pick('Radtag')
+    await expect(page.getByTestId('player-pain')).not.toBeChecked()
+    await open(page, 'steady_60_60')
+    await expect(block(page)).toContainText('Gesperrt')
+    // Zurück und abwählen: der alte Entwurf in `units` darf nicht weiter sperren.
+    await page.goto(`/plan/heute?s=s2&d=${day(0)}`)
+    await pick('Krafttag')
+    await page.getByTestId('player-pain').uncheck()
+    await page.waitForTimeout(300)
+    await open(page, 'steady_60_60')
+    await expect(block(page)).toContainText('Bestätige zuerst')
+  })
+
+  test('der Haken einer anderen Person sperrt nicht', async ({ page }) => {
+    await heute(page)
+    await page.getByTestId('player-pain').check()
+    await expect.poll(() => haken(page)).toBe(true)
+    await page.evaluate((k) => {
+      const w = JSON.parse(localStorage.getItem(k)!)
+      localStorage.setItem(k, JSON.stringify({ ...w, athleteId: 'jemand-anderes', athleteCreatedAt: '2020-01-01T00:00:00.000Z' }))
+    }, ACTIVE)
+    await open(page, 'steady_60_60')
+    await expect(block(page)).toContainText('Bestätige zuerst')
+  })
+})
+
 test('niedriges Querformat: Abbruchzeichen in der Pause ganz lesbar, die Zeit bleibt im Bild, in der Arbeit steht nur die Zahl', async ({ page }) => {
   test.setTimeout(180_000)
   await openGuest(page)

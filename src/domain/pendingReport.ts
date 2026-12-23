@@ -61,6 +61,23 @@ export const lockingReports = (reports: PendingReport[], today: string): Pending
 /** Einheiten, die nur angesehen wurden und bei denen Beschwerden angekreuzt sind (nicht die gezeigte). */
 export const viewedPain = (units: Iterable<[string, { finish: { pain: boolean } }]>, shown: string): string[] => [...units].filter(([key, u]) => key !== shown && u.finish.pain).map(([key]) => key)
 
+type UnitDraft = { finish: { pain: boolean; minutes?: number | null; feedback?: number | null } }
+
+/** Angekreuzte Beschwerden verlassener Einheiten (`data.units`). `path`: die gezeigte Einheit, ihr alter Entwurf zählt nicht. */
+export function leftPain(data: unknown, path: string): [string, UnitDraft['finish']][] {
+  const units = Object.entries((data as { units?: Record<string, UnitDraft> } | null)?.units ?? {}).filter(([, u]) => u?.finish)
+  const query = new URLSearchParams(path.split('?')[1] ?? '')
+  const rest = units.filter(([key]) => key !== query.get('s'))
+  return viewedPain(rest, `${query.get('s')}|${query.get('d')}`).map((key) => [key, new Map(rest).get(key)!.finish])
+}
+
+/** Ist in dieser Einheit gerade «Beschwerden» angekreuzt, aber noch nicht gespeichert? Auch in der darunter ruhenden. */
+export function draftPain(w: ActiveWorkout | null): boolean {
+  if (!w) return false
+  const shown = (w.data as { finish?: { pain?: unknown } } | null)?.finish?.pain === true
+  return (w.kind === 'plan' && (shown || leftPain(w.data, w.path).length > 0)) || draftPain(w.parent ?? null)
+}
+
 /** Beschwerden auf ausdrücklichen Wunsch festhalten, ohne sie einer Einheit zuzuordnen: sie sperren, sonst nichts. */
 export function looseReport(id: string, athlete: Person, owner: string | null, day: string): PendingReport {
   return { id, athleteId: athlete.id, athleteCreatedAt: athlete.createdAt, owner, sessionId: '', blockId: null, slot: day, day, title: '', pain: true, feedback: null, minutes: 0, sets: [], swaps: [], workoutId: null, ask: false }

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react'
-import { pauseWorkout, personAbsent, resumeWorkout, startWorkout, touchWorkout, validPlannedMin, workoutElapsedS, type ActiveWorkout, type WorkoutKind } from '@/domain/activeWorkout'
+import { continuedBy, pauseWorkout, resumeWorkout, startWorkout, touchWorkout, validPlannedMin, workoutElapsedS, type ActiveWorkout, type WorkoutKind } from '@/domain/activeWorkout'
 import { readActiveWorkout, useActiveWorkout, writeActiveWorkout } from '@/lib/activeWorkout'
 import { useWakeLock } from '@/lib/useWakeLock'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -27,8 +27,7 @@ export function useWorkoutSession(input: { kind: WorkoutKind; title: string; pat
   const { path, unit, parentPath } = input
   // Trainer: derselbe Plan bei zwei Athleten hat dieselbe Adresse — die Einheit gehört nur einem.
   const { activeAthleteId: athleteId, athletes } = useAppData()
-  // Eine Kennung, die es nicht mehr gibt (Abgleich), sperrt die Einheit nicht aus.
-  const sameAthlete = useCallback((w: ActiveWorkout) => !personAbsent(w, athletes) && (w.athleteId == null || w.athleteId === athleteId || !athletes.some((a) => a.id === w.athleteId)), [athleteId, athletes])
+  const sameAthlete = useCallback((w: ActiveWorkout) => continuedBy(w, athleteId, athletes), [athleteId, athletes])
   const athleteCreatedAt = athletes.find((a) => a.id === athleteId)?.createdAt
   const owns = useCallback((w: ActiveWorkout) => {
     if (path == null || w.path !== path || !sameAthlete(w)) return false

@@ -140,6 +140,9 @@ export const samePerson = (x: Owned, a: Person): boolean => x.athleteId === a.id
 /** Die Person des Eintrags liegt gerade nicht vor (anderer Bestand): nichts von ihm geht an jemand anderen. */
 export const personAbsent = (x: Owned, athletes: Person[]): boolean => !!x.athleteCreatedAt && !athletes.some((a) => samePerson(x, a))
 
+/** Setzt der gewählte Athlet diese Einheit fort? Ohne Kennung oder mit einer, die es nicht mehr gibt (Abgleich): ja. */
+export const continuedBy = (w: Owned, athleteId: string | null | undefined, athletes: Person[]): boolean => !personAbsent(w, athletes) && (w.athleteId == null || w.athleteId === athleteId || !athletes.some((a) => a.id === w.athleteId))
+
 export const validPlannedMin = (v: unknown): v is number => num(v) && v >= 1 && v <= MAX_PLANNED_MIN
 
 export function startWorkout(input: { kind: WorkoutKind; title: string; path: string; now: number; data?: unknown; plannedMin?: number | null; athleteId?: string; athleteCreatedAt?: string }): ActiveWorkout {
