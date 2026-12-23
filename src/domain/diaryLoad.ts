@@ -1,11 +1,23 @@
 import type { StoredDiaryEntry } from '@/lib/store/localStore'
-import { window, dayLoad, loadDiary, closedEnd, fullLoadMean, rollingMean, shiftDay } from './diary'
+import { window, dayLoad, documentedDays, isRpeMissing, loadDiary, closedEnd, fullLoadMean, rollingMean, shiftDay } from './diary'
 
 /** Teil von `diary.ts`, den der Start nicht braucht. Von dort weitergereicht. */
 
 /** Summe der Tageslasten über die letzten `days` Tage. */
 export function loadSum(entries: StoredDiaryEntry[], endDay: string, days = 7): number {
   return window(entries, endDay, days).reduce((sum, { entry }) => sum + (entry ? dayLoad(entry) : 0), 0)
+}
+
+/**
+ * Lastsumme eines Fensters mit dem, was ihr fehlt. `load` ist null, wenn nichts
+ * Bewertetes eine 0 trüge: kein belegter Tag, oder nur Einheiten ohne RPE neben
+ * Nullen. `unrated` zählt die Einheiten, die nicht in der Summe stehen.
+ */
+export function windowLoad(entries: StoredDiaryEntry[], endDay: string, days = 7, busy?: ReadonlySet<string>): { load: number | null; unrated: number; known: number } {
+  const unrated = window(entries, endDay, days).reduce((n, { entry }) => n + (entry?.sessions.filter(isRpeMissing).length ?? 0), 0)
+  const known = documentedDays(entries, endDay, days, busy)
+  const sum = loadSum(entries, endDay, days)
+  return { load: sum === 0 && (unrated > 0 || known === 0) ? null : sum, unrated, known }
 }
 
 /** Alle belegten Ruhetage: ausdrücklich erklärt und ohne Training (`loadDiary`). */

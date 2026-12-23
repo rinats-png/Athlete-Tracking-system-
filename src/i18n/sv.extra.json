@@ -3272,7 +3272,7 @@
       "title": "Belastning",
       "compare": "Den här veckan {{week}} AU, i snitt {{mean}} AU de fyra veckorna före.",
       "partial": "Delsumma: {{days}} av 7 dagar dokumenterade.",
-      "unknown": "Veckans belastning är okänd: ingen dag med pass eller vilodag.",
+      "unknown": "Veckans belastning är okänd: ingen helt dokumenterad dag.",
       "noBaseline": "Den här veckan {{week}} AU. Det saknas uppgifter i dagboken för en jämförelse.",
       "note": "Passbelastning enligt Foster, en beskrivning utan korridor."
     },
@@ -7734,6 +7734,30 @@
   },
   "competition": {
     "houseRule": "KYDON-regel, inte vetenskapligt granskad: Testdatumen 12, 6 och 2 veckor före tävlingen är ett förslag."
+  },
+  "loadState": {
+    "zeroLabel": "Utan belastning",
+    "zeroHint": "Passet ägde rum och hade ingen belastning (0 AU). Inte samma sak som «ansträngning inte registrerad».",
+    "zero": "Belastning noll angiven",
+    "unrated_one": "{{count}} pass utan registrerad ansträngning är inte medräknat.",
+    "unrated_other": "{{count}} pass utan registrerad ansträngning är inte medräknade.",
+    "planUnknown": "Belastning: okänd, ditt mål är {{target}} AU."
+  },
+  "restBulk": {
+    "title": "Bekräfta flera vilodagar",
+    "intro": "Välj en period och kryssa för varje dag du inte tränade. Inget är förvalt.",
+    "from": "Från",
+    "to": "Till",
+    "list": "Dagar i perioden",
+    "invalid": "Början måste ligga före slutet, båda före i dag.",
+    "tooLong": "Högst {{max}} dagar åt gången.",
+    "trained": "Träning eller aktivitet – kan inte väljas",
+    "already": "Redan införd som vilodag",
+    "confirm_one": "Bekräfta {{count}} dag som vilodag",
+    "confirm_other": "Bekräfta {{count}} dagar som vilodagar",
+    "done_one": "{{count}} vilodag införd.",
+    "done_other": "{{count}} vilodagar införda.",
+    "undo": "Ångra"
   },
   "sportModule": {
     "criticalSpeedRuns": "Här räknas bara 1,5 mile, 2 miles, 5 km och Cooper. Critical speed-testet och 3-minuterstestet visar sitt eget värde vid testet."

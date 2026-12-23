@@ -58,7 +58,7 @@ export function BriefScreen() {
           <PanelHeader title={t('brief.load.title')} />
           <div className="px-4 pb-4 text-[14px]">
             {/* Ohne belegten Tag keine Zahl; unter sieben belegten Tagen als Teilsumme gekennzeichnet. */}
-            {Number(load.params.days) === 0 && Number(load.params.week) === 0 ? (
+            {Number(load.params.week) < 0 ? (
               <p>{t('brief.load.unknown')}</p>
             ) : (
               <p>
@@ -66,6 +66,7 @@ export function BriefScreen() {
                 {load.params.days != null && ` ${t('brief.load.partial', { days: Number(load.params.days) })}`}
               </p>
             )}
+            {load.params.unrated != null && <p className="mt-1" data-testid="load-unrated">{t('loadState.unrated', { count: Number(load.params.unrated) })}</p>}
             <p className="mt-1 text-ink-secondary">{t('brief.checkins', { count: Number(checkins.params.days) })}</p>
             <p className="mt-2 text-[11px] text-ink-muted">{t('brief.load.note')}</p>
           </div>
@@ -79,7 +80,7 @@ export function BriefScreen() {
                 <p>{t('brief.plan.sessions', { actual: Number(plan.params.sessions), target: Number(plan.params.sessionsTarget) })}</p>
               )}
               {plan && Number(plan.params.loadTarget) >= 0 && (
-                <p>{t('brief.plan.load', { actual: num(plan.params.load, 0), target: num(plan.params.loadTarget, 0) })}</p>
+                <p>{Number(plan.params.load) < 0 ? t('loadState.planUnknown', { target: num(plan.params.loadTarget, 0) }) : t('brief.plan.load', { actual: num(plan.params.load, 0), target: num(plan.params.loadTarget, 0) })}</p>
               )}
               {plan && <p className="pt-1 text-[11px] text-ink-muted">{t('brief.plan.note')}</p>}
             </div>

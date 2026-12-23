@@ -44,7 +44,9 @@ test.describe('Wochenziel gegen Ist (Etappe 7b)', () => {
   const diary = [entry('2026-10-05', 60, 5), entry('2026-10-03', 30, 6), entry('2026-09-28', 45, 4)]
 
   test('Ist je Sieben-Tage-Fenster, Differenz Ist minus Ziel, ohne Wertung', () => {
-    const w = weeksAgainstTarget(diary, { sessions: 3, loadAU: 500 }, asOf, 2)
+    // Die Differenz gilt nur für ein ganz belegtes Fenster: die übrigen Tage sind bestätigte Ruhetage.
+    const ruhe = ['2026-09-29', '2026-09-30', '2026-10-01', '2026-10-02', '2026-10-04'].map((day) => ({ day, restDay: true, sessions: [] }) as never)
+    const w = weeksAgainstTarget([...diary, ...ruhe], { sessions: 3, loadAU: 500 }, asOf, 2)
     // Fenster 1: 29.09.–05.10. = 60×5 + 30×6 = 480 AU, 2 Einheiten.
     expect(w[0]).toMatchObject({ from: '2026-09-29', to: '2026-10-05', sessions: 2, loadAU: 480, sessionsDelta: -1, loadDelta: -20 })
     // Fenster 2: 22.–28.09. = 45×4 = 180 AU, 1 Einheit.

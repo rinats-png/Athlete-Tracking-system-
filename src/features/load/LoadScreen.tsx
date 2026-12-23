@@ -66,6 +66,9 @@ export function LoadScreen() {
   )
 }
 
+/** Keine Summe: kein Eintrag, oder nur Einheiten ohne RPE neben Nullen. */
+const noSum = (w: LoadSummary['weeks'][number]) => w.daysWithEntry === 0 || (w.load === 0 && w.unrated > 0)
+
 function LoadPanels({ summary, gaps, rest }: { summary: LoadSummary; gaps: ReturnType<typeof loadGaps>; rest: string[] }) {
   const { t } = useTranslation()
   const locale = useLocale()
@@ -85,12 +88,13 @@ function LoadPanels({ summary, gaps, rest }: { summary: LoadSummary; gaps: Retur
             {n(summary.load7)} <span className="text-[14px] font-normal text-ink-secondary">AU</span>
           </p>
           <MetricMeta metric={summary.load7} className="mt-2" />
+          {summary.unrated.d7 > 0 && <p className="mt-1 text-[12.5px] text-ink-secondary" data-testid="load-unrated">{t('loadState.unrated', { count: summary.unrated.d7 })}</p>}
         </div>
         <ul className="divide-y divide-line border-t border-line px-5">
           {([
-            ['28', summary.load28],
-            ['90', summary.load90],
-          ] as const).map(([days, metric]) => (
+            ['28', summary.load28, summary.unrated.d28],
+            ['90', summary.load90, summary.unrated.d90],
+          ] as const).map(([days, metric, unrated]) => (
             <li key={days} className="py-3">
               <p className="flex items-baseline justify-between gap-3">
                 <span className="text-[14px] text-ink-secondary">{t('load.sums.days', { days })}</span>
@@ -99,6 +103,7 @@ function LoadPanels({ summary, gaps, rest }: { summary: LoadSummary; gaps: Retur
                 </span>
               </p>
               <MetricMeta metric={metric} className="mt-1" />
+              {unrated > 0 && <p className="mt-1 text-[12px] text-ink-secondary">{t('loadState.unrated', { count: unrated })}</p>}
             </li>
           ))}
         </ul>
@@ -119,15 +124,15 @@ function LoadPanels({ summary, gaps, rest }: { summary: LoadSummary; gaps: Retur
         <div className="px-4 pb-2 pt-4">
           <div className="flex h-32 items-end gap-1" role="img" aria-label={t('load.weeks.aria')}>
             {summary.weeks.map((w, i) => (
-              <div key={w.end} className="flex h-full flex-1 flex-col justify-end" title={`${formatDate(w.end, locale)} · ${formatNumber(w.load, locale, 0)} AU`}>
+              <div key={w.end} className="flex h-full flex-1 flex-col justify-end" title={`${formatDate(w.end, locale)} · ${noSum(w) ? '—' : `${formatNumber(w.load, locale, 0)} AU`}`}>
                 <div
                   data-week={w.end}
                   className={cn(
                     'w-full rounded-t-[3px]',
-                    w.daysWithEntry === 0 ? 'h-px bg-line' : i === summary.weeks.length - 1 ? 'bg-[var(--k-green)]' : 'bg-ink-muted/50',
-                    w.daysWithEntry > 0 && w.daysWithEntry < 3 && 'opacity-50',
+                    noSum(w) ? 'h-px bg-line' : i === summary.weeks.length - 1 ? 'bg-[var(--k-green)]' : 'bg-ink-muted/50',
+                    !noSum(w) && w.known < 3 && 'opacity-50',
                   )}
-                  style={w.daysWithEntry === 0 ? undefined : { height: `${Math.max(2, (w.load / max) * 100)}%` }}
+                  style={noSum(w) ? undefined : { height: `${Math.max(2, (w.load / max) * 100)}%` }}
                 />
               </div>
             ))}

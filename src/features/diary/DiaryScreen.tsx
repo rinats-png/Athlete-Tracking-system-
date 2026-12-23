@@ -29,8 +29,7 @@ import {
   completeness,
   dayLoad,
   entryOn,
-  loadSum,
-  documentedDays,
+  isRpeMissing,
   rollingMean,
   sessionLoad,
   toDay,
@@ -42,6 +41,8 @@ import { DiaryStrip } from './DiaryStrip'
 import { ReadinessContextPanel } from '@/features/readiness/ReadinessContextPanel'
 import { sessionFueling } from '@/domain/fueling'
 import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
+import { RestDayBulk } from './RestDayBulk'
+import { windowLoad } from '@/domain/diaryLoad'
 import { RestDayControl } from '@/features/shared/RestDayControl'
 import { useToday } from '@/features/shared/useToday'
 
@@ -79,7 +80,10 @@ export function DiaryScreen() {
   const { diary, activities, workouts, saveDiaryEntry, diaryFields, setDiaryFields, role } = useAppData()
   const billing = useBilling()
   const today = useToday()
-  const [day, setDay] = useState(today)
+  // Ohne gewählten Tag folgt das Tagebuch dem heutigen, auch über Mitternacht.
+  const [picked, setPicked] = useState<string | null>(null)
+  const day = picked ?? today
+  const setDay = (next: string) => setPicked(next === today ? null : next)
   const entry = useMemo(() => entryOn(diary, day), [diary, day])
   const enabled = (field: DiaryOptionalField) => diaryFields.includes(field)
 
@@ -88,6 +92,18 @@ export function DiaryScreen() {
   const [kind, setKind] = useState<StoredDiarySession['kind']>('strength')
   const [durationMin, setDurationMin] = useState(60)
   const [rpe, setRpe] = useState<number | null>(null)
+  // «Belastung null» ist eine eigene Angabe, kein Wert der Skala.
+  const [zero, setZero] = useState(false)
+  // Solange eine Einheit eingegeben wird, bleibt ihr Tag stehen.
+  const openForm = () => {
+    setPicked(day)
+    setAdding(true)
+  }
+  const closeForm = () => {
+    setDay(day)
+    setAdding(false)
+    setZero(false)
+  }
   // Verpflegung der Einheit — freiwillig, nur mit dem Merkmal Ernährung.
   const [fuelOpen, setFuelOpen] = useState(false)
   const [fuel, setFuel] = useState<Pick<StoredDiarySession, 'carbsG' | 'fluidMl' | 'giScore' | 'massBeforeKg' | 'massAfterKg' | 'energyFeel'>>({})
@@ -121,10 +137,10 @@ export function DiaryScreen() {
   }
 
   const addSession = () => {
-    if (rpe == null) return
-    const session: StoredDiarySession = { id: newId(), kind, durationMin, rpe, note: '', ...(canFuel ? fuel : {}) }
+    if (rpe == null && !zero) return
+    const session: StoredDiarySession = { id: newId(), kind, durationMin, rpe: zero ? null : rpe, ...(zero ? { loadZero: true as const } : {}), note: '', ...(canFuel ? fuel : {}) }
     patch({ sessions: [...(entry?.sessions ?? []), session] })
-    setAdding(false)
+    closeForm()
     setRpe(null)
     setFuel({})
     setFuelOpen(false)
@@ -138,14 +154,13 @@ export function DiaryScreen() {
   // Kennzahlen: beschreibend, nie bewertend.
   const weight7 = rollingMean(diary, 'weightKg', today, 7)
   const sleep7 = rollingMean(diary, 'sleepHours', today, 7)
-  const load7 = loadSum(diary, today, 7)
   const trend = weightTrend(diary, today)
   const busy = busyDays(activities, workouts)
   const ratio = acuteChronic(diary, today, busy)
   const gaps = loadGaps(diary, today, busy)
   const restedDays = restDays(diary, today, busy)
   const rest = restedDays.length
-  const knownDays = documentedDays(diary, today, 7, busy)
+  const { load: load7, known: knownDays, unrated } = windowLoad(diary, today, 7, busy)
   const full = completeness(diary, today, 14)
 
   return (
@@ -285,7 +300,7 @@ export function DiaryScreen() {
         <div className="border-t border-line px-4 py-3">
           <div className="flex items-center justify-between gap-3">
             <span className="label-tag">{t('diary.sessions.title')}</span>
-            {(entry?.sessions.length ?? 0) > 0 && (
+            {(entry?.sessions.length ?? 0) > 0 && (dayLoad(entry!) > 0 || !entry!.sessions.some(isRpeMissing)) && (
               <span className="readout text-[13px] text-ink-secondary">
                 {t('diary.sessions.dayLoad', { load: formatNumber(dayLoad(entry!), locale, 0) })}
               </span>
@@ -303,7 +318,9 @@ export function DiaryScreen() {
                 >
                   <span>
                     {t(`diary.sessions.kinds.${s.kind}`)} · {s.durationMin} min ·{' '}
-                    {s.rpe == null ? <span data-testid="session-rpe-missing">{t('diary.sessions.rpeNotRecorded')}</span> : `RPE ${s.rpe}`}
+                    {s.loadZero ? (
+                      <span data-testid="session-load-zero">{t('loadState.zero')}</span>
+                    ) : s.rpe == null ? <span data-testid="session-rpe-missing">{t('diary.sessions.rpeNotRecorded')}</span> : `RPE ${s.rpe}`}
                     {s.rpe != null && <span className="readout ml-2 text-ink-muted">{sessionLoad(s)} AU</span>}
                     {s.carbsG != null && (
                       <span className="readout ml-2 text-ink-muted" data-testid="session-carbs">
@@ -348,14 +365,26 @@ export function DiaryScreen() {
               />
               <TapScale
                 label={t('diary.sessions.rpe')}
-                value={rpe}
-                onChange={setRpe}
+                value={zero ? null : rpe}
+                onChange={(v) => {
+                  setZero(false)
+                  setRpe(v)
+                }}
                 max={10}
                 lowLabel={t('diary.scale.easy')}
                 highLabel={t('diary.scale.maximal')}
               />
+              <label className="flex min-h-11 items-start gap-2 text-[13px] sm:col-span-2">
+                <input type="checkbox" className="mt-0.5 size-5 shrink-0" checked={zero} onChange={(e) => setZero(e.target.checked)} data-testid="session-zero" />
+                <span>
+                  {t('loadState.zeroLabel')}
+                  <span className="block text-[12px] text-ink-secondary">{t('loadState.zeroHint')}</span>
+                </span>
+              </label>
               <p className="text-[12px] text-ink-secondary sm:col-span-2">
-                {rpe == null
+                {zero
+                  ? t('diary.sessions.loadPreview', { load: 0 })
+                  : rpe == null
                   ? t('diary.sessions.rpeHint')
                   : t('diary.sessions.loadPreview', { load: durationMin * rpe })}
               </p>
@@ -401,17 +430,17 @@ export function DiaryScreen() {
                 </div>
               )}
               <div className="flex gap-2 sm:col-span-2">
-                <Button variant="primary" size="sm" disabled={rpe == null} onClick={addSession}>
+                <Button variant="primary" size="sm" disabled={rpe == null && !zero} onClick={addSession}>
                   <Plus size={14} aria-hidden />
                   {t('diary.sessions.add')}
                 </Button>
-                <Button variant="ghost" size="sm" onClick={() => setAdding(false)}>
+                <Button variant="ghost" size="sm" onClick={closeForm}>
                   {t('actions.cancel')}
                 </Button>
               </div>
             </div>
           ) : (
-            <Button variant="outline" size="sm" className="mt-2" onClick={() => setAdding(true)} disabled={(entry?.sessions.length ?? 0) >= 6}>
+            <Button variant="outline" size="sm" className="mt-2" onClick={openForm} disabled={(entry?.sessions.length ?? 0) >= 6}>
               <Plus size={14} aria-hidden />
               {t('diary.sessions.new')}
             </Button>
@@ -451,6 +480,8 @@ export function DiaryScreen() {
           </div>
         </div>
       </Panel>
+
+      <RestDayBulk />
 
       {/* --- Tageskontext: heute gegen die eigene Bandbreite ---------- */}
       <ReadinessContextPanel className="mb-4" hideRestDays />
@@ -497,9 +528,10 @@ export function DiaryScreen() {
           <StatTile
             label={t('diary.stats.load7')}
             // Ohne einen belegten Tag unbekannt, nicht 0; unter sieben Tagen ausdrücklich eine Teilsumme.
-            value={knownDays === 0 && load7 === 0 ? '—' : formatNumber(load7, locale, 0)}
+            value={load7 == null ? '—' : formatNumber(load7, locale, 0)}
             unit="AU"
             meta={
+              (unrated > 0 ? `${t('loadState.unrated', { count: unrated })} ` : '') +
               (knownDays < 7 ? `${t('load.daysKnown', { known: knownDays })} · ` : '') +
               (ratio == null
                 ? gaps.days > 0 ? t('load.gapsShort', gaps) : t('diary.stats.ratioNeeds')

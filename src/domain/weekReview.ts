@@ -2,7 +2,8 @@ import type { RatingContext } from '@/domain/referenceSelection'
 import { judgedChange } from '@/domain/performanceAssessment'
 import { checkinsOf } from '@/domain/checkin'
 import { type ChangeReport } from '@/domain/change'
-import { busyDays, documentedDays, fullLoadMean, knownDayLoad, loadDiary, loadSum, localDay, window as diaryWindow, resultDay } from '@/domain/diary'
+import { busyDays, documentedDays, fullLoadMean, knownDayLoad, loadDiary, localDay, window as diaryWindow, resultDay } from '@/domain/diary'
+import { windowLoad } from '@/domain/diaryLoad'
 import { overdueTests, type DueTest, type ReminderSettings } from '@/domain/reminders'
 import type { StoredDiaryEntry, StoredResult } from '@/lib/store/localStore'
 
@@ -17,7 +18,7 @@ export interface WeekReview {
   /** Erster und letzter Tag des Fensters (sieben Tage bis heute). */
   from: string
   to: string
-  load: { week: number; previousWeeklyMean: number | null }
+  load: { /** Null: nichts Bewertetes belegt. */ week: number | null; unrated: number; previousWeeklyMean: number | null }
   /** Vollständig belegte Tage der sieben; unter sieben ist `load.week` eine Teilsumme. */
   loadDays: number
   checkinDays: number
@@ -46,7 +47,7 @@ export function weekReview(
 ): WeekReview {
   const to = dayOf(asOf)
   const from = shift(to, -6)
-  const week = loadSum(input.diary, to, 7)
+  const { load: week, unrated } = windowLoad(input.diary, to, 7, busyDays(input.activities, input.workouts))
   // Mittel nur, wenn die vier Wochen davor ganz bekannt sind und in diesem Fenster
   // höchstens der noch offene heutige Tag fehlt — ein fehlender Tag ist nicht 0.
   const trusted = loadDiary(input.diary, busyDays(input.activities, input.workouts))
@@ -63,7 +64,7 @@ export function weekReview(
   return {
     from,
     to,
-    load: { week, previousWeeklyMean },
+    load: { week, previousWeeklyMean, unrated },
     loadDays: documentedDays(input.diary, to, 7, busyDays(input.activities, input.workouts)),
     checkinDays: new Set(checkinsOf(input.diary).filter((c) => c.day >= from && c.day <= to).map((c) => c.day)).size,
     results: inWindow.length,

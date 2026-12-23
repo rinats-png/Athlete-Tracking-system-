@@ -3272,7 +3272,7 @@
       "title": "Belastning",
       "compare": "Denne uken {{week}} AU, i snitt {{mean}} AU de fire ukene før.",
       "partial": "Delsum: {{days}} av 7 dager dokumentert.",
-      "unknown": "Ukens belastning er ukjent: ingen dag med økt eller hviledag.",
+      "unknown": "Ukens belastning er ukjent: ingen fullt dokumentert dag.",
       "noBaseline": "Denne uken {{week}} AU. Det mangler opplysninger i dagboken til en sammenligning.",
       "note": "Øktbelastning etter Foster, en beskrivelse uten korridor."
     },
@@ -7734,6 +7734,30 @@
   },
   "competition": {
     "houseRule": "KYDON-regel, ikke vitenskapelig vurdert: Testdatoene 12, 6 og 2 uker før konkurransen er et forslag."
+  },
+  "loadState": {
+    "zeroLabel": "Uten belastning",
+    "zeroHint": "Økten fant sted og hadde ingen belastning (0 AU). Ikke det samme som «anstrengelse ikke registrert».",
+    "zero": "Belastning null oppgitt",
+    "unrated_one": "{{count}} økt uten registrert anstrengelse er ikke regnet med.",
+    "unrated_other": "{{count}} økter uten registrert anstrengelse er ikke regnet med.",
+    "planUnknown": "Belastning: ukjent, målet ditt er {{target}} AU."
+  },
+  "restBulk": {
+    "title": "Bekreft flere hviledager",
+    "intro": "Velg en periode og kryss av hver dag du ikke trente. Ingenting er valgt på forhånd.",
+    "from": "Fra",
+    "to": "Til",
+    "list": "Dager i perioden",
+    "invalid": "Starten må være før slutten, begge før i dag.",
+    "tooLong": "Høyst {{max}} dager om gangen.",
+    "trained": "Trening eller aktivitet – kan ikke velges",
+    "already": "Allerede ført som hviledag",
+    "confirm_one": "Bekreft {{count}} dag som hviledag",
+    "confirm_other": "Bekreft {{count}} dager som hviledager",
+    "done_one": "{{count}} hviledag ført.",
+    "done_other": "{{count}} hviledager ført.",
+    "undo": "Angre"
   },
   "sportModule": {
     "criticalSpeedRuns": "Her teller bare 1,5 mile, 2 miles, 5 km og Cooper. Critical speed-testen og 3-minutterstesten viser sin egen verdi ved testen."

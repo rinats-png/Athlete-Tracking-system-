@@ -3272,7 +3272,7 @@
       "title": "Load",
       "compare": "This week {{week}} AU, on average {{mean}} AU in the four weeks before.",
       "partial": "Partial total: {{days}} of 7 days documented.",
-      "unknown": "This week’s load is unknown: no day with a session or rest day.",
+      "unknown": "This week’s load is unknown: no fully documented day.",
       "noBaseline": "This week {{week}} AU. Diary data is missing for a comparison.",
       "note": "Session load after Foster, a description without a corridor."
     },
@@ -7734,6 +7734,30 @@
   },
   "competition": {
     "houseRule": "KYDON rule, not scientifically reviewed: The test dates 12, 6 and 2 weeks before the competition are a suggestion."
+  },
+  "loadState": {
+    "zeroLabel": "No load",
+    "zeroHint": "The session took place and had no load (0 AU). Not the same as “effort not recorded”.",
+    "zero": "Zero load stated",
+    "unrated_one": "{{count}} session without recorded effort is not included.",
+    "unrated_other": "{{count}} sessions without recorded effort are not included.",
+    "planUnknown": "Load: unknown, your goal is {{target}} AU."
+  },
+  "restBulk": {
+    "title": "Confirm several rest days",
+    "intro": "Choose a period and tick each day on which you did not train. Nothing is preselected.",
+    "from": "From",
+    "to": "To",
+    "list": "Days in the period",
+    "invalid": "The start must be before the end, both before today.",
+    "tooLong": "At most {{max}} days at once.",
+    "trained": "Training or activity – cannot be chosen",
+    "already": "Already entered as a rest day",
+    "confirm_one": "Confirm {{count}} day as rest day",
+    "confirm_other": "Confirm {{count}} days as rest days",
+    "done_one": "{{count}} rest day entered.",
+    "done_other": "{{count}} rest days entered.",
+    "undo": "Undo"
   },
   "sportModule": {
     "criticalSpeedRuns": "Only 1.5 miles, 2 miles, 5 km and Cooper count here. The critical speed test and the 3-minute test show their own value with the test."

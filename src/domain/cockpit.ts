@@ -1,5 +1,6 @@
 import { comparableResults, detectionLimit, ownScatter } from '@/domain/change'
-import { acuteChronic, completeness, dayLoad, loadGaps, restDays, localDay, rollingMean, toDay, fullLoadMean, loadDiary, weightTrend, window as diaryWindow, resultDay, documentedDays, knownDayLoad, busyDays } from '@/domain/diary'
+import { acuteChronic, completeness, loadGaps, restDays, localDay, rollingMean, toDay, fullLoadMean, loadDiary, weightTrend, resultDay, knownDayLoad, busyDays } from '@/domain/diary'
+import { windowLoad } from '@/domain/diaryLoad'
 import { bestE1rmInWorkout } from '@/domain/training'
 import type { StoredDecision, StoredDiaryEntry, StoredResult, StoredWorkout } from '@/lib/store/localStore'
 
@@ -155,7 +156,7 @@ export function cockpitOverview(diary: StoredDiaryEntry[], today = localDay(), b
     recent: rollingMean(diary, field, today, RECENT_DAYS),
     base: rollingMean(diary, field, today, BASELINE_DAYS),
   })
-  const load7 = diaryWindow(diary, today, RECENT_DAYS).reduce((s, w) => s + (w.entry ? dayLoad(w.entry) : 0), 0)
+  const recent = windowLoad(diary, today, RECENT_DAYS, busy)
   // Mittel nur aus ganz bekannten Tagen: ein fehlender Tag ist nicht 0.
   const trusted = loadDiary(diary, busy)
   // Wie Belastung, Rückblick und Bereitschaft: nur die Wochen vor der laufenden.
@@ -164,7 +165,7 @@ export function cockpitOverview(diary: StoredDiaryEntry[], today = localDay(), b
     sleep: pair('sleepHours'),
     energy: pair('energy'),
     weight: pair('weightKg'),
-    load: { recent: load7, recentDays: documentedDays(diary, today, RECENT_DAYS, busy), baseWeekly: mean == null ? null : mean * 7 },
+    load: { recent: recent.load, unrated: recent.unrated, recentDays: recent.known, baseWeekly: mean == null ? null : mean * 7 },
     ratio: acuteChronic(diary, today, busy),
     loadGaps: loadGaps(diary, today, busy),
     restDays: restDays(diary, today, busy).length,

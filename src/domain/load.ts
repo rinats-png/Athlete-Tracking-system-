@@ -1,5 +1,5 @@
 import type { StoredDiaryEntry } from '@/lib/store/localStore'
-import { closedEnd, dayLoad, knownDayLoad, loadDiary, localDay, toDay, weekLoad } from '@/domain/diary'
+import { closedEnd, dayLoad, isRpeMissing, knownDayLoad, loadDiary, localDay, toDay, weekLoad } from '@/domain/diary'
 import { monotonyFrom } from '@/domain/monotony'
 import { buildMetric, type DerivedMetric } from '@/domain/metricContract'
 
@@ -35,6 +35,10 @@ export interface WeekLoad {
   load: number
   /** An wie vielen Tagen der Woche es einen Eintrag gab. */
   daysWithEntry: number
+  /** Vollständig belegte Tage (Einheit mit Last oder Ruhetag). */
+  known: number
+  /** Einheiten ohne RPE: nicht in `load`. */
+  unrated: number
 }
 
 export interface LoadSummary {
@@ -42,6 +46,8 @@ export interface LoadSummary {
   load7: DerivedMetric<number>
   load28: DerivedMetric<number>
   load90: DerivedMetric<number>
+  /** Einheiten ohne RPE in den 7, 28 und 90 Tagen; sie fehlen in den Summen. */
+  unrated: { d7: number; d28: number; d90: number }
   /** Zwölf Wochen, älteste zuerst. Die letzte endet heute. */
   weeks: WeekLoad[]
   /** Diese Woche gegen die Woche davor, in Prozent. */
@@ -60,17 +66,18 @@ export interface LoadSummary {
   strain: DerivedMetric<number>
 }
 
-function sumWindow(byDay: Map<string, StoredDiaryEntry>, end: string, days: number): { load: number; daysWithEntry: number } {
-  let load = 0
-  let daysWithEntry = 0
+function sumWindow(byDay: Map<string, StoredDiaryEntry>, end: string, days: number): Omit<WeekLoad, 'end'> {
+  const out = { load: 0, daysWithEntry: 0, known: 0, unrated: 0 }
   for (let i = 0; i < days; i++) {
     const e = byDay.get(shift(end, -i))
     if (e) {
-      daysWithEntry++
-      load += dayLoad(e)
+      out.daysWithEntry++
+      if (knownDayLoad(e) != null) out.known++
+      out.unrated += e.sessions.filter(isRpeMissing).length
+      out.load += dayLoad(e)
     }
   }
-  return { load, daysWithEntry }
+  return out
 }
 
 export function loadSummary(diary: StoredDiaryEntry[], today: string = localDay(), busy?: ReadonlySet<string>): LoadSummary {
@@ -83,7 +90,9 @@ export function loadSummary(diary: StoredDiaryEntry[], today: string = localDay(
     const w = sumWindow(trustedByDay, today, days)
     return buildMetric(
       { key: `load_${days}d`, algorithm: LOAD_ALGORITHM, algorithmVersion: LOAD_VERSION, unit: 'AU', minSample: min, targetSample: Math.ceil(days * 0.8) },
-      { value: w.load, sampleSize: w.daysWithEntry, period: period(days), completeness: w.daysWithEntry / days, warnings: ['self_report'] },
+      // Fehlende RPE ist nicht 0: die Datenmenge zählt nur vollständig belegte Tage,
+      // und eine 0, neben der unbewertete Einheiten stehen, ist keine Summe.
+      { value: w.load === 0 && w.unrated > 0 ? null : w.load, sampleSize: w.known, period: period(days), completeness: w.known / days, warnings: ['self_report'] },
     )
   }
 
@@ -155,6 +164,7 @@ export function loadSummary(diary: StoredDiaryEntry[], today: string = localDay(
     load7: sum(7, 3),
     load28: sum(28, 10),
     load90: sum(90, 30),
+    unrated: { d7: sumWindow(trustedByDay, today, 7).unrated, d28: sumWindow(trustedByDay, today, 28).unrated, d90: sumWindow(trustedByDay, today, 90).unrated },
     weeks,
     weeklyChangePct,
     // Ungerundet, damit die Schwelle nicht an der Rundung kippt; gerundet wird bei der Anzeige.

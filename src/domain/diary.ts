@@ -29,12 +29,13 @@ import type { StoredDiaryEntry, StoredDiarySession } from '@/lib/store/localStor
  * Anzeige nennt solche Einheiten ausdrücklich (`isRpeMissing`).
  */
 export function sessionLoad(session: Pick<StoredDiarySession, 'durationMin' | 'rpe'>): number {
+  // Ohne RPE steht hier 0: «Belastung null angegeben» (loadZero) oder nicht zählbar (isRpeMissing).
   return session.rpe == null ? 0 : session.durationMin * session.rpe
 }
 
-/** Ob die Anstrengung dieser Einheit nicht erfasst ist (dann keine Last). */
-export function isRpeMissing(session: Pick<StoredDiarySession, 'rpe'>): boolean {
-  return session.rpe == null
+/** Ob die Anstrengung dieser Einheit nicht erfasst ist (dann keine Last). «Belastung null» ist erfasst. */
+export function isRpeMissing(session: Pick<StoredDiarySession, 'rpe' | 'loadZero'>): boolean {
+  return session.rpe == null && session.loadZero !== true
 }
 
 /** Last eines Tages: Summe aller Einheiten. Ohne Einheit: 0 — das ist eine echte Null. */
