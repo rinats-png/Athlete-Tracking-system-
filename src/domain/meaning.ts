@@ -1,8 +1,9 @@
+import { judgedChange } from '@/domain/performanceAssessment'
 import { getTest } from '@/data/testCatalog'
 import { directionOf } from '@/data/metricDirection'
 import { procedureFor } from '@/data/testProcedure'
 import { disciplineById } from '@/data/sportProfiles'
-import { changeReport, MIN_POINTS_FOR_VERDICT } from '@/domain/change'
+import { MIN_POINTS_FOR_VERDICT } from '@/domain/change'
 import { referencesForTest } from '@/domain/testModel'
 import { nextTests } from '@/domain/nextTest'
 import type { NextTestInput, NextTestSuggestion } from '@/domain/nextTest'
@@ -57,6 +58,8 @@ export interface MeaningInput {
   results: StoredResult[]
   locale: AppLocale
   nextInput: NextTestInput
+  /** Person, für die der veröffentlichte Messfehler passen muss. */
+  context?: RatingContext
 }
 
 /**
@@ -171,7 +174,7 @@ export function meaningLines(input: MeaningInput): MeaningLine[] {
   }
 
   // --- 2. Gegenüber der eigenen Vorgeschichte ------------------------------
-  const change = changeReport(results, result)
+  const change = judgedChange(results, result, input.context)
   if (change.verdict === 'first') {
     lines.push({ key: change.otherProtocol > 0 ? 'changeFirstProtocol' : 'changeFirst' })
   } else if (change.verdict === 'unknown_error') {

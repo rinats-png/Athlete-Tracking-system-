@@ -108,7 +108,9 @@ test.describe('Zielwerte', () => {
     await page.goto('/ergebnis/r1', { waitUntil: 'domcontentloaded' })
 
     await page.getByRole('button', { name: 'Ziel setzen' }).click()
-    await page.getByLabel(/Zielwert/).fill('120')
+    // Ein Zeittest: Eingabe in Minuten und Sekunden.
+    await page.getByPlaceholder('min').fill('2')
+    await page.getByPlaceholder('sek').fill('0')
     await page.getByRole('button', { name: 'Speichern' }).click()
 
     await expect(page.getByText(/noch 30/)).toBeVisible()

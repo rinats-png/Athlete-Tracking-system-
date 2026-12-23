@@ -1,5 +1,6 @@
 import { MIN_AXES_FOR_SCORE, unratedAxesBlocking } from '@/domain/performanceScore'
 import { OutdatedNote } from '@/features/shared/OutdatedNote'
+import { JudgedLimit } from '@/features/shared/JudgedLimit'
 import { useMemo } from 'react'
 import { MethodLine } from '@/features/shared/MethodMark'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
@@ -82,7 +83,7 @@ export function ReportScreen() {
   )
   const openFocuses = useMemo(() => activeFocuses(focuses), [focuses])
   const confidence = useMemo(() => confidenceScore(data.results, new Date(), data.profile), [data.results, data.profile])
-  const comparisons = useMemo(() => baselineComparisons(data.results), [data.results])
+  const comparisons = useMemo(() => baselineComparisons(data.results, ratingContextOf(data.profile)), [data.results, data.profile])
 
   const covered = coveredDimensions(results)
   const missing = missingDimensions(results)
@@ -443,6 +444,7 @@ export function ReportScreen() {
                       <span className="block text-[11px] text-ink-muted">
                         {verdictNote(row.judged)} ({t('analysis.overDays', { count: row.daysBetween })})
                       </span>
+                      <JudgedLimit result={row.current} judged={row.judged} />
                     </td>
                     <td>
                       {trend.label === 'insufficient'
@@ -626,7 +628,7 @@ export function ReportScreen() {
             </thead>
             <tbody>
               {openFocuses.map((focus) => {
-                const outcome = focusOutcome(focus, data.results)
+                const outcome = focusOutcome(focus, data.results, ratingContextOf(data.profile))
                 const change = outcome.change
                 const measured =
                   !focus.dimension

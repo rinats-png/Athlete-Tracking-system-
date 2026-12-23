@@ -807,7 +807,7 @@
     "why": "¿Por qué?",
     "reasons": {
       "never_measured": "Este test aún falta en el perfil.",
-      "overdue": "La última medición es más antigua que el intervalo fijado.",
+      "overdue": "La última medición es más antigua que el intervalo: tu ajuste o, si no, el valor predeterminado de KYDON.",
       "feeds_weak_axis": "El test alimenta el eje con mayor necesidad de información.",
       "questionable_last": "El último resultado está con reservas.",
       "reference": "Existe una referencia para ti — el valor se puede valorar.",
@@ -1788,6 +1788,7 @@
       "retest": {
         "chip": "Toca repetir",
         "sub": "Última medición el {{date}} · intervalo de {{days}} días",
+        "subDefault": "Última medición el {{date}} · intervalo de {{days}} días (valor predeterminado de KYDON)",
         "go": "Repetir la medición"
       },
       "state": {

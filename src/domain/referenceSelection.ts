@@ -88,6 +88,9 @@ export interface SubjectContext {
   values?: Record<string, number>
 }
 
+/** Ein Athletendatensatz ohne Profil (Altbestand, Einfuhr) ist eine Person ohne Angaben, kein Abbruch. */
+const NO_PROFILE = { sex: null, birthDate: null, disciplineId: null, additionalDisciplineIds: [] as string[] }
+
 /** Alles, was eine Einordnung über die Person wissen muss — Hauptsportart zuerst. */
 export function ratingContextOf(profile: {
   sex: Sex | null
@@ -97,7 +100,7 @@ export function ratingContextOf(profile: {
   performanceLevel?: PerformanceLevel | null
   position?: string
   weightClass?: string
-}): RatingContext {
+} = NO_PROFILE): RatingContext {
   return {
     sex: profile.sex,
     birthDate: profile.birthDate,
@@ -193,7 +196,7 @@ const WITHHELD_GAP: Record<WithheldReference['reason'], RatingGap> = {
  * widersprechen, als Grund. Behebbares zuerst: eine fehlende Angabe lässt sich
  * nachtragen.
  */
-const REQUIREMENT_GAPS: [ExclusionReason, RatingGap][] = [
+export const REQUIREMENT_GAPS: [ExclusionReason, RatingGap][] = [
   ['level_unknown', 'no_level'],
   ['position_unknown', 'no_position'],
   ['weight_class_unknown', 'no_weight_class'],
