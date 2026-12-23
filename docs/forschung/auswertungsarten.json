@@ -54,11 +54,13 @@
     "fencing_endurance_test": "Für die App-Fassung ohne Stufen passt keine Quelle. Werte deutscher Kaderfechter (Ulmer Fassung) stehen nicht unter freier Lizenz, die polnische Fassung nennt den Signaltakt nicht. Neu prüfen, sobald die App ein Stufenprotokoll festlegt",
     "jjapt": "Grösste veröffentlichte Gruppe 25 Personen, gezeigt wird erst ab 30; dazu anderes Protokoll (5 × 1 min)",
     "special_wrestling_fitness_test": "Grösste veröffentlichte Gruppe 26 Personen, gezeigt wird erst ab 30; alle mit Puppe gemessen",
-    "ift_30_15": "Gelesene freie Quellen nennen keine zeigbaren Werte. Die Metaanalyse zum Frauenfussball (10.1007/s40279-025-02251-0) nennt für diesen Test keine Personenzahl und enthält drei zurückgezogene Studien, deshalb nur Fundstelle (zweitlesung/entscheide.md)"
+    "ift_30_15": "Gelesene freie Quellen nennen keine zeigbaren Werte. Die Metaanalyse zum Frauenfussball (10.1007/s40279-025-02251-0) nennt für diesen Test keine Personenzahl und enthält drei zurückgezogene Studien, deshalb nur Fundstelle (zweitlesung/entscheide.md)",
+    "single_leg_hop": "Nur 22 Frauen und 20 Männer, gezeigt wird erst ab 30; die Quelle wertet das Mittel statt der Bestweite",
+    "fv_profile_jump": "Die Quelle bildet das Profil aus fünf bis acht Zusatzlasten, die App nutzt höchstens zwei",
+    "repeated_sprint_ability": "Keine freien Vergleichswerte für 6 × 30 m mit 20 s Pause gefunden"
   },
   "orientierung_bedarf": {
     "Variante oder Angabe in der App festlegen": [
-      "illinois_agility",
       "sprint_10m",
       "sprint_20m",
       "sprint_30m",
@@ -70,8 +72,6 @@
       "ckcuest",
       "isometric_mid_thigh_pull",
       "shuttle_4x10m",
-      "single_leg_hop",
-      "fv_profile_jump",
       "taaa_test"
     ],
     "Auskunft: Die Quelle lässt eine nötige Angabe offen": [
@@ -100,7 +100,7 @@
       "run_5min_mas",
       "trunk_peak_torque",
       "bosco_jump_60s",
-      "repeated_sprint_ability"
+      "illinois_agility"
     ],
     "Rohdaten prüfen": [
       "run_1000m"

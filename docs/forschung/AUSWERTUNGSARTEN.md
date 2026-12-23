@@ -21,7 +21,7 @@ Ein Test kann mehrere Arten tragen; die Spalten ergeben zusammen nicht 161.
 |---|---|---|---|---|
 | Norm | 0 | 15 | 141 | 5 |
 | Empirisch | 3 | 10 | 143 | 5 |
-| Orientierung | 24 | 38 | 94 | 5 |
+| Orientierung | 24 | 35 | 97 | 5 |
 | Entwicklung | 88 | 72 | 0 | 1 |
 | Ziel | 88 | 72 | 0 | 1 |
 
@@ -31,10 +31,10 @@ Keine sinnvolle Auswertung: **1** von 161 Tests (`taaa_test`). Heute nur Entwick
 
 | Nötig | Anzahl | Tests |
 |---|---|---|
-| Variante oder Angabe in der App festlegen | 15 | `illinois_agility`, `sprint_10m`, `sprint_20m`, `sprint_30m`, `hand_release_push_up`, `sprint_drag_carry`, `run_2_mile`, `deadlift_3rm_aft`, `side_plank_endurance`, `ckcuest`, `isometric_mid_thigh_pull`, `shuttle_4x10m`, `single_leg_hop`, `fv_profile_jump`, `taaa_test` |
+| Variante oder Angabe in der App festlegen | 12 | `sprint_10m`, `sprint_20m`, `sprint_30m`, `hand_release_push_up`, `sprint_drag_carry`, `run_2_mile`, `deadlift_3rm_aft`, `side_plank_endurance`, `ckcuest`, `isometric_mid_thigh_pull`, `shuttle_4x10m`, `taaa_test` |
 | Auskunft: Die Quelle lässt eine nötige Angabe offen | 8 | `shuttle_5_10_5`, `beep_test_20m`, `fran`, `grace`, `yo_yo_ir1`, `special_judo_fitness_test`, `trunk_extension_endurance`, `mcgill_flexor_endurance` |
 | Nutzungsrechte klären | 7 | `overhead_press_1rm`, `gi_grip_hang`, `judogi_chin_up_hold`, `row_500m`, `row_30s_power`, `dips_max_reps`, `flying_sprint_20m` |
-| Volltext beschaffen und lesen | 7 | `row_1000m`, `critical_speed_run`, `run_3min_all_out`, `run_5min_mas`, `trunk_peak_torque`, `bosco_jump_60s`, `repeated_sprint_ability` |
+| Volltext beschaffen und lesen | 7 | `row_1000m`, `critical_speed_run`, `run_3min_all_out`, `run_5min_mas`, `trunk_peak_torque`, `bosco_jump_60s`, `illinois_agility` |
 | Rohdaten prüfen | 1 | `run_1000m` |
 
 ## Übersicht
@@ -152,12 +152,12 @@ Keine sinnvolle Auswertung: **1** von 161 Tests (`taaa_test`). Heute nur Entwick
 | Sprint-Triathlon (Gesamtzeit) (`triathlon_sprint_time`) | nein | nein | nein | bedingt | bedingt |
 | Olympische Distanz (Gesamtzeit) (`triathlon_olympic_time`) | nein | nein | nein | bedingt | bedingt |
 | Ganzkörper-Isometrik-Kraft (`whole_body_isometric_force`) | unzulässig | unzulässig | unzulässig | bedingt | bedingt |
-| Einbeinsprung auf Weite (`single_leg_hop`) | nein | nein | bedingt | ja | ja |
+| Einbeinsprung auf Weite (`single_leg_hop`) | nein | nein | nein | ja | ja |
 | 500 m Ergometer auf Zeit (`row_500m`) | nein | nein | bedingt | ja | ja |
 | 30-s-Anaerobe Leistung (Ruderergometer) (`row_30s_power`) | nein | nein | bedingt | ja | ja |
 | 1000-m-Lauf (`run_1000m`) | nein | nein | bedingt | ja | ja |
 | Yo-Yo Intermittent Recovery Test, Stufe 1 (`yo_yo_ir1`) | nein | nein | bedingt | ja | ja |
-| Repeated Sprint Ability (6 × 30 m) (`repeated_sprint_ability`) | nein | nein | bedingt | bedingt | bedingt |
+| Repeated Sprint Ability (6 × 30 m) (`repeated_sprint_ability`) | nein | nein | nein | bedingt | bedingt |
 | Sprunghöhe mit Anlauf (`approach_vertical_jump`) | nein | bedingt | nein | bedingt | bedingt |
 | Liegestütz-Berührungstest (CKCUEST) (`ckcuest`) | nein | nein | bedingt | ja | ja |
 | Modifizierter Liegestütztest (`modified_push_up_test`) | nein | nein | ja | ja | ja |
@@ -193,7 +193,7 @@ Keine sinnvolle Auswertung: **1** von 161 Tests (`taaa_test`). Heute nur Entwick
 | Körperrudern (maximal) (`inverted_row_max_reps`) | nein | nein | ja | ja | ja |
 | Copenhagen-Adduktorenhalten (`copenhagen_adductor_hold`) | nein | nein | nein | ja | ja |
 | Einbeinige Hamstring-Brücke (`single_leg_hamstring_bridge`) | nein | nein | nein | ja | ja |
-| Kraft-Geschwindigkeits-Profil (Squat Jump) (`fv_profile_jump`) | nein | nein | bedingt | bedingt | bedingt |
+| Kraft-Geschwindigkeits-Profil (Squat Jump) (`fv_profile_jump`) | nein | nein | nein | bedingt | bedingt |
 | Sandbag Lunges 100 m (`sandbag_lunges_100m`) | nein | nein | nein | bedingt | bedingt |
 | 3-Minuten-Burpee-Test (`burpee_test_3min`) | nein | nein | nein | ja | ja |
 | Sprawl-Test (60 s) (`sprawl_test_60s`) | nein | nein | nein | ja | ja |
@@ -320,12 +320,12 @@ Entwicklung und Ziel haben dieselbe Bedingung und stehen deshalb in einer Spalte
 | `triathlon_sprint_time` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Quelle misst etwas anderes: Für Altersklassen/Freizeit keine frei nutzbare Verteilung gefunden; die gelesene CC-BY-Arbeit betrifft nur Profis. Eigenvergleich beibehalten (Kurs, Distanz, Windschattenregel) [10.3389/fphys.2021.654552] | bedingt: Strecke, Höhenprofil und Wetter wechseln von Rennen zu Rennen |
 | `triathlon_olympic_time` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Quelle misst etwas anderes: Gelesen/gefunden nur Elite-Auswertungen (CC BY); keine frei nutzbaren Altersklassen-Werte. Eigenvergleich beibehalten [10.3389/fphys.2021.654552] | bedingt: Strecke, Höhenprofil und Wetter wechseln von Rennen zu Rennen |
 | `whole_body_isometric_force` | unzulässig: Kein Vergleich mit anderen möglich, solange der Test so offen ist: Position, Gelenkwinkel und Gerät sind nicht festgelegt | unzulässig: Kein Vergleich mit anderen möglich, solange der Test so offen ist: Position, Gelenkwinkel und Gerät sind nicht festgelegt | unzulässig: Kein Vergleich mit anderen möglich, solange der Test so offen ist: Position, Gelenkwinkel und Gerät sind nicht festgelegt | bedingt: Der Test legt weder Position noch Gelenkwinkel noch Gerät fest. Nur mit demselben Gerät |
-| `single_leg_hop` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | bedingt: Das Zusatzmaterial von Leister 2018 beschreibt das Protokoll vollständig: mindestens 3 Probeversuche, 3 gültige Maximalversuche je Bein, Armschwung frei, Messung Zehe bis Ferse, Mittel der gültigen Versuche [10.1007/s11332-017-0410-5] | ja: Gleiche Anleitung genügt |
+| `single_leg_hop` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Nur 22 Frauen und 20 Männer, gezeigt wird erst ab 30; die Quelle wertet das Mittel statt der Bestweite [10.1007/s11332-017-0410-5] | ja: Gleiche Anleitung genügt |
 | `row_500m` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | bedingt: Passend: 500-m-Werte für 196 inaktive Studentinnen (Polen), aber CC BY-NC-ND – nur Fundstelle. Für Männer eine nicht gelesene Schwesterarbeit (NC-ND) [10.5604/20831862.1133936] | ja: Gleiche Anleitung genügt |
 | `row_30s_power` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | bedingt: Zwei relevante Quellen für männliche Ruderer: n=38 (Lizenz widersprüchlich) und n=297 Nachwuchs 12–18 J. (nur Abstract, Bezahlschranke) [10.2478/hukin-2014-0041] | ja: Gleiche Anleitung genügt |
 | `run_1000m` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | bedingt: Rohzeiten nicht einsehbar; in zwei verwandten Dateien desselben Tests sind die Sekunden beschädigt. Gesperrt, bis die Rohzeiten geprüft sind [10.1038/s41598-023-31190-x] | ja: Gleiche Anleitung genügt |
 | `yo_yo_ir1` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | bedingt: Übersicht geprüft; Studien stehen mehrfach in einer Gruppe, Personen je Studie fehlen, deshalb kein Vergleich [10.3389/fphys.2018.00870] | ja: Gleiche Anleitung genügt |
-| `repeated_sprint_ability` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | bedingt: Für 6×30 m gerade mit 20 s Pause (App) fand sich keine freie Norm. Der im Männerfussball häufigste Test ist 6×40 m mit Wende (20+20) und 20 s passiver Pause; ein CC-BY-Review listet dafür Mittel ± SD aus acht Elitestudien. [10.1007/s40279-025-02188-4] | bedingt: Nur mit demselben Gerät |
+| `repeated_sprint_ability` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Keine freien Vergleichswerte für 6 × 30 m mit 20 s Pause gefunden [10.1007/s40279-025-02188-4] | bedingt: Nur mit demselben Gerät |
 | `approach_vertical_jump` | nein: Keine geprüfte Norm im Bestand | bedingt: Perzentile aus dem NBA Draft Combine (n = 1048); die Nutzungsbedingungen der Datenquelle sind enger als die Lizenz des Artikels [10.47206/ijsc.v6i1.496] | nein: Nur Wettkampfdaten, siehe empirischer Vergleich [10.47206/ijsc.v6i1.496] | bedingt: Nur mit demselben Gerät |
 | `ckcuest` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | bedingt: Teixeira u. a. (CC BY 4.0, vierfach belegt) passt nahe: 92 statt 91,4 cm, 15 s, ein Übungs- und drei Wertungsversuche, 30 s Pause, Mittelwert, Frauen mit gebeugten Beinen [10.1590/s1980-657420220009921] | ja: Gleiche Anleitung genügt |
 | `modified_push_up_test` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | ja: Abstand zum Mittelpunkt der Gruppe, 32 bis 96 Personen je Gruppe [10.1186/s13102-016-0059-4] | ja: Gleiche Anleitung genügt |
@@ -361,7 +361,7 @@ Entwicklung und Ziel haben dieselbe Bedingung und stehen deshalb in einer Spalte
 | `inverted_row_max_reps` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | ja: Abstand zum Mittelpunkt der Gruppe, 231 bis 370 Personen je Gruppe [National Center for Health Statistics (2013), NCHS Data Brief 139, https://www.cdc.gov/nchs/data/databriefs/db139.pdf, gemeinfrei] | ja: Gleiche Anleitung genügt |
 | `copenhagen_adductor_hold` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Quelle misst etwas anderes: Nur eine Haltezeit-Studie an Profi-Balletttänzern gefunden (CC BY), aber andere Ausführung (beide Füße klemmen den Stepper) und Deckel bei 46 s. [10.1186/s13102-026-01836-0] | ja: Gleiche Anleitung genügt |
 | `single_leg_hamstring_bridge` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Quelle misst etwas anderes: Freie Mittelwerte griechischer Fußballer liegen vor, wurden aber am Ende einer langen Testreihe erhoben, teils nach anderen Ausdauertests bis zur Erschöpfung. Das ist kein ehrlicher Vergleich für einen frischen Einzeltest. [10.3390/sports13090295] | ja: Gleiche Anleitung genügt |
-| `fv_profile_jump` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | bedingt: Jiménez-Reyes 2018 (CC BY, 553 Sportler) nutzt genau Samozino-Methode, SJ 90°/2 s und den Abdruckweg der App, aber 5–8 Zusatzlasten statt 1–2. Mit einem Mehrlast-Modus werden F0, v0 und Pmax nach Sportart/Niveau als Orientierung verfügbar, meist mit n < 30. Das heutige 2–3-Punkte-Profil passt nicht [10.7717/peerj.5937] | bedingt: Nur mit demselben Gerät |
+| `fv_profile_jump` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Die Quelle bildet das Profil aus fünf bis acht Zusatzlasten, die App nutzt höchstens zwei [10.7717/peerj.5937] | bedingt: Nur mit demselben Gerät |
 | `sandbag_lunges_100m` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Quelle misst etwas anderes: Nur HYROX-Rennzeiten (vorermüdet, divisionsabhängige Last). Kein frischer 100-m-Test mit Normen gefunden [10.3389/fphys.2025.1519240] | bedingt: Nur bei gleicher Vorgabe (Gewicht) |
 | `burpee_test_3min` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Gefundene freie Quelle nennt nur Reliabilität oder Gültigkeit, keine Vergleichswerte | ja: Gleiche Anleitung genügt |
 | `sprawl_test_60s` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Quelle misst etwas anderes: Keine Werte für 60 s Sprawls gefunden. Nächste Quelle: 15-s-Beinabwehrtest ohne Partner (LD15, Bai u. a. 2024, CC BY, 28 Elite-Ringerinnen), gleiche Bewegung, aber ein Viertel der Dauer [10.5114/jhk/187855] | ja: Gleiche Anleitung genügt |
