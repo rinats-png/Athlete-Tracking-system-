@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next'
 import { RatingWord } from './RatingScale'
 import { useLocale } from './useLocale'
 import { ratingFromBand, ratingFromPercentile } from '@/domain/rating'
-import { protocolDeviationKey } from '@/domain/protocolDeviation'
 import { isModelPercentile } from '@/domain/referenceSelection'
 import { formatNumber, formatSigned } from '@/lib/format'
 import { formatReferenceValue } from '@/lib/resultView'
@@ -11,6 +10,7 @@ import type { ReferenceComparison } from '@/data/references'
 import { readByAi } from '@/data/referencesBase'
 import type { AppLocale } from '@/i18n/locales'
 import { pick } from '@/i18n/pick'
+import { protocolDeviationKey } from '@/domain/protocolDeviation'
 
 /** Perzentile über 99 werden nicht als «100» gezeigt: das Perzentil ist geklemmt, nicht gemessen. */
 export function percentileLabel(percentile: number, locale: AppLocale): string {
