@@ -2406,7 +2406,7 @@
     },
     "error": {
       "unreadable": "La vidéo n'a pas pu être lue.",
-      "model": "La détection n'a pas pu être chargée.",
+      "model": "La détection a échoué. Réessaie.",
       "no_person": "Aucune personne détectée dans la vidéo.",
       "too_few_frames": "Trop peu d'images avec une personne détectée.",
       "no_motion": "Aucun mouvement de course détecté.",
@@ -6081,7 +6081,7 @@
       "model": "Chargement du modèle de pose …",
       "reading": "Image par image : {{percent}} %"
     },
-    "modelError": "Le modèle de pose n’a pas pu être chargé. Tu peux placer l’impulsion et l’atterrissage à la main ci-dessous.",
+    "modelError": "La détection automatique a échoué. Tu peux placer l’impulsion et l’atterrissage à la main ci-dessous.",
     "settingsTitle": "Test et facteur de ralenti",
     "settingsNote": "Une modification recalcule à partir des mêmes images ; tes corrections recommencent alors à zéro.",
     "calib": {

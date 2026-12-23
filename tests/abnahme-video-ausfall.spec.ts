@@ -61,7 +61,6 @@ async function sprung(page: Page, datei: Buffer) {
 for (const [name, bild] of [['im Flug', Math.round((AB + AUF) / 2)], ['kurz nach der Landung', AUF + 4]] as const)
   test(`Sprung, Erkennung fällt ${name} aus: kein halber Sprung, von Hand weiter, zweites Video wieder erkannt`, async ({ page }) => {
     test.skip(process.env.VITE_TRAINING_PLAN !== 'preview', 'Bereich nur im Vorschaubau sichtbar (VITE_TRAINING_PLAN=preview)')
-    test.fail(true, 'Mangel VA-2: behoben auf cloud/umbau-videostart 3920dc94, noch nicht in cloud/integration')
     test.setTimeout(240_000)
     const datei = video()
     await vorbereiten(page, bild)
@@ -101,7 +100,6 @@ for (const [name, bild] of [['im Flug', Math.round((AB + AUF) / 2)], ['kurz nach
   })
 
 test('Laufanalyse: nach einem Ausfall lädt der zweite Versuch die Erkennung neu', async ({ page }) => {
-  test.fail(true, 'Mangel VA-2: behoben auf cloud/umbau-videostart 3920dc94, noch nicht in cloud/integration')
   test.setTimeout(180_000)
   const datei = video()
   await vorbereiten(page, 10)

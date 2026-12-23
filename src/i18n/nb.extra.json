@@ -2406,7 +2406,7 @@
     },
     "error": {
       "unreadable": "Videoen kunne ikke leses.",
-      "model": "Gjenkjenningen kunne ikke lastes.",
+      "model": "Gjenkjenningen mislyktes. Prøv igjen.",
       "no_person": "Ingen person ble gjenkjent i videoen.",
       "too_few_frames": "For få bilder med en gjenkjent person.",
       "no_motion": "Ingen løpebevegelse gjenkjent.",
@@ -6081,7 +6081,7 @@
       "model": "Laster posemodell …",
       "reading": "Bilde for bilde: {{percent}} %"
     },
-    "modelError": "Posemodellen kunne ikke lastes. Du kan sette sats og landing manuelt nedenfor.",
+    "modelError": "Den automatiske gjenkjenningen mislyktes. Du kan sette sats og landing manuelt nedenfor.",
     "settingsTitle": "Test og sakte film-faktor",
     "settingsNote": "En endring regner på nytt ut fra de samme bildene; rettelsene dine starter da på nytt.",
     "calib": {

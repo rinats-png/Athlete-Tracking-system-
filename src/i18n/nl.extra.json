@@ -2406,7 +2406,7 @@
     },
     "error": {
       "unreadable": "De video kon niet worden gelezen.",
-      "model": "De herkenning kon niet worden geladen.",
+      "model": "De herkenning is mislukt. Probeer het nog eens.",
       "no_person": "Geen persoon herkend in de video.",
       "too_few_frames": "Te weinig beelden met een herkende persoon.",
       "no_motion": "Geen loopbeweging herkend.",
@@ -6081,7 +6081,7 @@
       "model": "Posemodel wordt geladen …",
       "reading": "Beeld voor beeld: {{percent}} %"
     },
-    "modelError": "Het posemodel kon niet worden geladen. Afzet en landing kun je hieronder met de hand zetten.",
+    "modelError": "De automatische herkenning is mislukt. Afzet en landing kun je hieronder met de hand zetten.",
     "settingsTitle": "Test en slow-motionfactor",
     "settingsNote": "Een wijziging rekent opnieuw met dezelfde beelden; je correcties beginnen dan opnieuw.",
     "calib": {
