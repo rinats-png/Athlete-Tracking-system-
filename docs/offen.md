@@ -25,7 +25,7 @@ Stand: 23. Dezember 2026
 | Gegenprüfung `cloud/b-referenzen-2-teil1` (cfd6e5bc): alle fünf Punkte behoben, Ja zur Übernahme: [Bericht](forschung/gegenpruefung-referenzen-2.md) | Koordination |
 | Testvorbereitung: Schutzhinweis bei drei körperlichen Tests ergänzen, danach Nachprüfung am neuen Zweig `cloud/b-testvorbereitung-2`: [Bericht](forschung/gegenpruefung-testvorbereitung.md) | Sitzung Wissenschaft 2 |
 | `cloud/b-quellenwortlaut` e4a69b77: Übersetzungen übernehmbar, sechs kleine Wortänderungen: [Bericht](forschung/gegenpruefung-quellenwortlaut-sprachen.md) | Sitzung Wissenschaft 2 |
-| Gegenprüfung `cloud/b-zufall` (f777d6a2): Rechnungen stimmen. Vor der Übernahme «Braucht Aufmerksamkeit» und das Wort «Bestätigt» klären; klein: 505-Seitenvergleich ohne Geräteangabe, Satz auf der Startseite: [Bericht](forschung/gegenpruefung-zufall.md) | Sitzung Bewertung A |
+| Gegenprüfung `cloud/b-zufall` (0b993952): Regel und Rechnung in Ordnung. Vor der Übernahme den Satz «stützt den Unterschied nicht» ändern: [Bericht](forschung/gegenpruefung-zufall.md) | Sitzung Bewertung A |
 | Gi-Griff und Judogi-Klimmzüge: Rechte an 10.12659/AOB.883023 klären | Betreiber (Rechteanfrage) |
 
 ## Stand 23.12., 07:00 — Nachtlauf ([Bericht](sprint/berichte/2026-12-23_0700.md))

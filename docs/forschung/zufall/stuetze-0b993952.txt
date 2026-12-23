@@ -1,0 +1,30 @@
+Erste Meldung = Urteil an der ersten Messung nach den davor. Bei echter Veränderung zählen nur Meldungen in die richtige Richtung.
+4 davor, nichts verändert  Meldungen   2212 (3.7 %) | gestützt 21.2 % | nicht gestützt, aber selbst gleiches Urteil 0.0 % | vor der nächsten nicht «offen» 0
+4 davor, Ausreisser 4 SD   Meldungen  10795 (54.0 %) | gestützt 3.4 % | nicht gestützt, aber selbst gleiches Urteil 0.0 % | vor der nächsten nicht «offen» 0
+4 davor, bleibend 1 SD     Meldungen   1446 (7.2 %) | gestützt 38.7 % | nicht gestützt, aber selbst gleiches Urteil 0.0 % | vor der nächsten nicht «offen» 0
+4 davor, bleibend 2 SD     Meldungen   3630 (18.1 %) | gestützt 54.7 % | nicht gestützt, aber selbst gleiches Urteil 0.0 % | vor der nächsten nicht «offen» 0
+4 davor, bleibend 3 SD     Meldungen   6991 (35.0 %) | gestützt 69.2 % | nicht gestützt, aber selbst gleiches Urteil 0.0 % | vor der nächsten nicht «offen» 0
+8 davor, nichts verändert  Meldungen   2736 (4.6 %) | gestützt 12.0 % | nicht gestützt, aber selbst gleiches Urteil 0.0 % | vor der nächsten nicht «offen» 0
+8 davor, Ausreisser 4 SD   Meldungen  16155 (80.8 %) | gestützt 2.8 % | nicht gestützt, aber selbst gleiches Urteil 0.0 % | vor der nächsten nicht «offen» 0
+8 davor, bleibend 1 SD     Meldungen   2212 (11.1 %) | gestützt 29.2 % | nicht gestützt, aber selbst gleiches Urteil 0.0 % | vor der nächsten nicht «offen» 0
+8 davor, bleibend 2 SD     Meldungen   5984 (29.9 %) | gestützt 52.8 % | nicht gestützt, aber selbst gleiches Urteil 0.0 % | vor der nächsten nicht «offen» 0
+8 davor, bleibend 3 SD     Meldungen  11571 (57.9 %) | gestützt 72.6 % | nicht gestützt, aber selbst gleiches Urteil 0.0 % | vor der nächsten nicht «offen» 0
+Spätestens bei der 2. / 6. neuen Messung, 8 davor, nur nach oben: erste Meldung | gestützt
+0 SD: 4.7 % / 13.4 % | 0.2 % / 1.3 %
+0.5 SD: 9.4 % / 19.8 % | 1.2 % / 2.8 %
+1 SD: 16.5 % / 27.1 % | 2.8 % / 6.0 %
+2 SD: 39.5 % / 48.7 % | 15.7 % / 21.5 %
+
+Ohne Code der App:
+4 davor, nichts verändert  Meldungen   3.9 % | gestützt  20.3 %
+4 davor, Ausreisser 4 SD   Meldungen  54.8 % | gestützt   3.5 %
+4 davor, bleibend 1 SD     Meldungen   7.4 % | gestützt  37.8 %
+4 davor, bleibend 2 SD     Meldungen  18.8 % | gestützt  55.4 %
+4 davor, bleibend 3 SD     Meldungen  36.1 % | gestützt  70.0 %
+8 davor, nichts verändert  Meldungen   4.5 % | gestützt  12.2 %
+8 davor, Ausreisser 4 SD   Meldungen  81.0 % | gestützt   2.8 %
+8 davor, bleibend 1 SD     Meldungen  10.6 % | gestützt  29.8 %
+8 davor, bleibend 2 SD     Meldungen  30.2 % | gestützt  51.5 %
+8 davor, bleibend 3 SD     Meldungen  58.0 % | gestützt  72.2 %
+bleibend 2 SD: Meldungen 3493, davon «nicht gestützt» 59 %; davon mit Trendwort «besser» daneben 42 %; Reihen mit mindestens einem solchen Fall bis zur 6. Messung 14 %
+bleibend 3 SD: Meldungen 5592, davon «nicht gestützt» 42 %; davon mit Trendwort «besser» daneben 59 %; Reihen mit mindestens einem solchen Fall bis zur 6. Messung 23 %

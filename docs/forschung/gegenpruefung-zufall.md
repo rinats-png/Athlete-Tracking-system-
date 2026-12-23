@@ -122,3 +122,40 @@ Skript `scripts/forschung/zufall-erkennung.mjs`, Ausgabe `zufall/erkennung-f777d
 - **Übrige Rechnungen:** unverändert gegenüber f777d6a2.
 - **Klein, Text davor:** «Noch nicht bestätigt. Erst die nächste Messung … zeigt, ob der Unterschied bleibt.» Das verspricht noch die Bestätigung, die es danach nicht mehr gibt.
 - **Klein, Bericht der Sitzung:** «Cockpit bei grober Skala 7 bis 12 % Falschmeldungen» ist überholt. Seit es bei gleichen Werten davor kein Urteil gibt, sind es höchstens 0,2 %.
+
+# Urteil am Stand 0b993952
+
+23.12.2026, KI-Prüfung, Unterschied zu c7d8b159. **Regel und Rechnung sind in Ordnung. Vor der Übernahme ist ein Satz zu ändern** (Befund 1).
+
+## Die drei Fragen
+
+1. **Regel zulässig: ja.** Die nächste Messung wird für sich allein gegen denselben Vergleichswert und dieselbe Grenze geprüft wie die erste. Das erfüllt Regel 7. Ihre Einordnung widerspricht dem Satz an der ersten Messung nie: In keinem Lauf hiess die nächste Messung selbst «besser», während die erste als nicht gestützt galt.
+2. **Erklärung im Verlauf: stimmt**, in acht Sprachen vorhanden, zugeklappt. Nachgerechnet 75 bis 76 % bei der sechsten neuen Messung, 28 bis 29 % bei einer statt zwei Abweichungen, 5 % ohne Veränderung.
+3. **Anteile: bestätigt**, zweimal gerechnet: mit dem Code der App und aus der Beschreibung neu geschrieben, ohne ihn.
+
+| Lage (4 / 8 Messungen davor) | Bericht der Sitzung | mit der App | ohne Code der App |
+|---|---|---|---|
+| nichts verändert | 20 / 14 % | 21 / 12 % | 20 / 12 % |
+| Ausreisser, 4 Schwankungsbreiten | 4 / 3 % | 3 / 3 % | 4 / 3 % |
+| bleibend 2 | 54 / 52 % | 55 / 53 % | 55 / 52 % |
+| bleibend 3 | 69 / 73 % | 69 / 73 % | 70 / 72 % |
+
+Auch die Tabelle «spätestens bei der 2. und 6. Messung» stimmt auf höchstens 2 Prozentpunkte.
+
+## Befunde
+
+1. **Vor der Übernahme: «stützt den Unterschied nicht» sagt zu viel.** Bei einer echten, bleibenden Veränderung um zwei Schwankungsbreiten erscheint der Satz in 59 % der Meldungen, oft neben dem Trendwort «besser» (42 % dieser Fälle). Beispiel am Bildschirm: acht Messungen um 2500 m, dann 2600, 2610, 2590 m. Es steht «Richtung der Messreihe: besser» und darunter «Diese Messung stützt den Unterschied nicht». Der Zusatz «Eine kleine Veränderung kann es trotzdem geben» verharmlost: Es kann auch eine grosse sein. Vorschlag:
+   - am Ergebnis: «Die nächste Messung liegt für sich allein nicht ausserhalb deiner üblichen Schwankung. Ob sich etwas verändert hat, bleibt offen.»
+   - an der nächsten Messung: «Die Messung davor lag ausserhalb deiner üblichen Schwankung, diese für sich allein nicht. Ob sich etwas verändert hat, bleibt offen.»
+2. **Klein:** Der Satz bei «gestützt» beschreibt noch die alte Regel («deutlich auf derselben Seite, und zusammen …»). Falsch ist er nicht. Genauer: «Auch die nächste Messung liegt für sich allein ausserhalb deiner üblichen Schwankung, in derselben Richtung.»
+3. **Klein, Bericht und Kommentar:** 12 statt 14 % bei acht Messungen davor. Unter «noch offen» steht weiter «7 bis 12 %» beim Cockpit; das ist überholt (höchstens 0,2 %).
+
+## Übrige Punkte aus c7d8b159
+
+- Cockpit ohne Schwankung davor: kein Urteil. Richtig.
+- Tempoverlust der Hantel: Das Band nutzt den Faktor für den Vergleich mit dem besten Wert. Richtig.
+- Trendlinie: kommt aus derselben Rechnung wie das Trendwort.
+
+## Prüfläufe
+
+Typprüfung ohne Fehler, sieben Sprachdateien stimmig, 271 Prüffälle aus neun Dateien bestanden, acht Beispielreihen am Bildschirm. Keine Baudateien im Zweig. Nicht geprüft: die ganze Suite.
