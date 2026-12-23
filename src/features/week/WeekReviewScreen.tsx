@@ -77,6 +77,7 @@ export function WeekReviewScreen() {
               <>
                 <p className="mt-2 text-[19px] leading-tight font-semibold text-ink hyphens-auto [overflow-wrap:anywhere]">{name(win.slug)}</p>
                 <p className="mt-1 text-[13.5px] leading-snug text-ink-secondary">{formatChange(win.slug, win.report, locale)} {comparedToText(t, win.report)} · {t('week.win.beyond', { limit: formatLimit(win.slug, win.report, locale) })}</p>
+                <p className="mt-1 text-[12px] leading-snug text-ink-secondary" data-testid="week-counts">{t('change.counts', { ...review.counts })}</p>
                 <InfoNote text={t('week.win.note')} />
               </>
             ) : (

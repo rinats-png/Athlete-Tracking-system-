@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { methodChoicesFor, protocolVersionFor } from '@/data/protocolV1'
+import { methodChoicesFor, protocolVersionFor } from '@/data/protocolTexts'
 import type { ProtocolSpec } from '@/data/protocolV1'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'

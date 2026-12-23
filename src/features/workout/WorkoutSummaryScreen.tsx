@@ -13,6 +13,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { formatNumber, formatSigned } from '@/lib/format'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { cn } from '@/lib/utils'
+import { daysToRetest } from '@/domain/trainingBlock'
 import { localDay } from '@/domain/diary'
 
 /**
@@ -29,6 +30,8 @@ export interface SummaryState {
   title: string
   kind: 'strength' | 'run' | 'clock'
   durationMin: number
+  /** Gemessene Sekunden ohne Pausen; `durationMin` ist für das Tagebuch auf ganze Minuten gerundet. */
+  movingS?: number
   rpe: number
   hr: { avg: number; max: number } | null
   summary: SessionSummary | null
@@ -49,14 +52,12 @@ export function WorkoutSummaryScreen() {
   if (!s) return <EmptyState title={t('workout.summary.title')} body={t('workout.summary.lost')} action={<Link to="/plan" className="k-action inline-flex min-h-12 items-center px-6 text-[15px] font-semibold">{t('workout.summary.toTraining')}</Link>} />
 
   const block = openPlan(trainingBlocks.find((b) => b.status === 'active') ?? null, planMode(import.meta.env?.VITE_TRAINING_PLAN))
-  const today = localDay()
-  const retestDay = block ? new Date(Date.parse(`${block.startDay}T00:00:00Z`) + block.weeks * 7 * 86_400_000).toISOString().slice(0, 10) : null
-  const retestIn = retestDay ? Math.round((Date.parse(`${retestDay}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000) : null
+  const retestIn = block ? daysToRetest(block, localDay()) : null
   const tiles: { label: string; value: string; testId: string }[] = [
-    { label: t('workout.summary.duration'), value: formatClock(s.durationMin * 60), testId: 'summary-duration' },
+    { label: t('workout.summary.duration'), value: formatClock(s.movingS ?? s.durationMin * 60), testId: 'summary-duration' },
     ...(s.summary && s.summary.sets > 0 ? [{ label: t('workout.summary.sets'), value: String(s.summary.sets), testId: 'summary-sets' }] : []),
     ...(s.distanceM != null ? [{ label: t('workout.summary.distance'), value: `${formatNumber(s.distanceM / 1000, locale, 2)} km`, testId: 'summary-distance' }] : []),
-    ...(s.distanceM != null ? [{ label: t('workout.summary.pace'), value: `${formatPace(paceSPerKm(s.distanceM, s.durationMin * 60))} /km`, testId: 'summary-pace' }] : []),
+    ...(s.distanceM != null && s.movingS != null ? [{ label: t('workout.summary.pace'), value: `${formatPace(paceSPerKm(s.distanceM, s.movingS))} /km`, testId: 'summary-pace' }] : []),
     ...(s.rounds != null ? [{ label: t('workout.summary.rounds'), value: String(s.rounds), testId: 'summary-rounds' }] : []),
     ...(s.reps != null ? [{ label: t('workout.summary.reps'), value: String(s.reps), testId: 'summary-reps' }] : []),
     ...(s.hr ? [{ label: t('workout.summary.hr'), value: `${s.hr.avg}/${s.hr.max}`, testId: 'summary-hr' }] : []),

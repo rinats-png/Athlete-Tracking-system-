@@ -12,7 +12,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { isKnownAdult } from '@/domain/minor'
 import { ageAt } from '@/domain/age'
 import { entryOn, localDay, rollingMean, toDay } from '@/domain/diary'
-import { bmrMifflin, dayMacros, itemMacros, mealMacros, microCoverage, observedTdee, observedTdeeMetric, PAL_LEVELS, tdeeFromBmr, type Pal } from '@/domain/nutrition'
+import { bmrMifflin, dayMacros, itemMacros, mealMacros, meanIntake, microCoverage, OBSERVED_WINDOW_DAYS, observedTdee, observedTdeeMetric, PAL_LEVELS, tdeeFromBmr, type Pal } from '@/domain/nutrition'
 import { newId } from '@/lib/store/localStore'
 import type { StoredMeal, StoredMealItem } from '@/lib/store/localStore'
 import { ageFromBirthDate, formatDate, formatNumber } from '@/lib/format'
@@ -60,14 +60,7 @@ export function NutritionScreen() {
   const adult = isKnownAdult(data.profile.birthDate, today)
   const observed = useMemo(() => observedTdee(meals, diary, today), [meals, diary, today])
   const observedMetric = useMemo(() => observedTdeeMetric(meals, diary, today), [meals, diary, today])
-  const intake28 = useMemo(() => {
-    const days: number[] = []
-    for (let i = 0; i < 28; i++) {
-      const k = dayMacros(meals, shift(today, -i)).kcal
-      if (k > 0) days.push(k)
-    }
-    return days.length ? { mean: days.reduce((a, b) => a + b, 0) / days.length, n: days.length } : null
-  }, [meals, today])
+  const intake28 = useMemo(() => meanIntake(meals, today, OBSERVED_WINDOW_DAYS), [meals, today])
 
   const addItem = (slot: StoredMeal['slot'], item: StoredMealItem) => {
     const existing = dayMeals.find((m) => m.slot === slot)
@@ -230,7 +223,7 @@ export function NutritionScreen() {
                 meta={observed ? t('nutrition.reference.observedMeta', { days: observed.days, delta: formatNumber(observed.weightDelta, locale, 1) }) : t('nutrition.reference.observedNeeds', { days: 14 })}
               />
               <StatTile label={t('nutrition.reference.tdee')} value={tdee != null ? formatNumber(tdee, locale, 0) : '—'} unit={tdee != null ? 'kcal' : undefined} meta={bmr != null ? t('nutrition.reference.tdeeMeta', { bmr: formatNumber(bmr, locale, 0), pal: nutrition.pal }) : t('nutrition.reference.missing')} />
-              <StatTile label={t('nutrition.reference.intake')} value={intake28 ? formatNumber(intake28.mean, locale, 0) : '—'} unit={intake28 ? 'kcal' : undefined} meta={intake28 ? t('nutrition.reference.intakeMeta', { n: intake28.n }) : t('nutrition.day.empty')} />
+              <StatTile label={t('nutrition.reference.intake')} value={intake28.mean != null ? formatNumber(intake28.mean, locale, 0) : '—'} unit={intake28.mean != null ? 'kcal' : undefined} meta={intake28.mean != null ? t('nutrition.reference.intakeMeta', { n: intake28.days }) : t('nutrition.day.empty')} />
             </div>
             <div className="border-t border-line px-4 py-3">
               <SegmentedControl
@@ -249,7 +242,7 @@ export function NutritionScreen() {
           </>
         ) : (
           <>
-            <StatTile label={t('nutrition.reference.intake')} value={intake28 ? formatNumber(intake28.mean, locale, 0) : '—'} unit={intake28 ? 'kcal' : undefined} meta={intake28 ? t('nutrition.reference.intakeMeta', { n: intake28.n }) : t('nutrition.day.empty')} />
+            <StatTile label={t('nutrition.reference.intake')} value={intake28.mean != null ? formatNumber(intake28.mean, locale, 0) : '—'} unit={intake28.mean != null ? 'kcal' : undefined} meta={intake28.mean != null ? t('nutrition.reference.intakeMeta', { n: intake28.days }) : t('nutrition.day.empty')} />
             <div className="border-t border-line px-4 py-3 text-[13px] leading-snug text-ink-secondary" data-testid="nutrition-reference-minor">
               <p>{t('nutrition.reference.minor')}</p>
               {ageAt(data.profile.birthDate, today) == null && (

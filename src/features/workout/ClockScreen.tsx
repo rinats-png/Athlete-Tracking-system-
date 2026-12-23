@@ -243,7 +243,7 @@ export function ClockScreen() {
       navigate(home, { state: { fromWorkout: { durationMin, rpe, distanceM: result?.distanceM ?? null, rounds, reps, note } } })
       return
     }
-    const s: SummaryState = { title: run.workout.title, kind: 'clock', durationMin, rpe, hr: null, summary: null, distanceM: result?.distanceM ?? null, rounds, reps, back: '/plan' }
+    const s: SummaryState = { title: run.workout.title, kind: 'clock', durationMin, movingS: Math.round(trainedS), rpe, hr: null, summary: null, distanceM: result?.distanceM ?? null, rounds, reps, back: '/plan' }
     navigate('/plan/fertig', { state: s, replace: true })
   }
 

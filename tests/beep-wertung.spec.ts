@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { PROTOCOL_V1 } from '../src/data/protocolV1'
+import { PROTOCOL_V1 } from '../src/data/protocolTexts'
 import { TEST_PROCEDURES } from '../src/data/testProcedure'
 
 /** Eine Wertung an beiden Stellen: die Stufe, nicht die einzelne 20-m-Strecke. */

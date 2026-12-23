@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Globe, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
+import { DecimalInput } from '@/components/ui/DecimalInput'
 import { useLocale } from '@/features/shared/useLocale'
 import { searchCoreFoods, type CoreFood } from '@/data/foods'
 import { foodSource } from '@/data/foodSources'
@@ -28,7 +29,8 @@ export function FoodSearch({ onAdd }: { onAdd: (item: StoredMealItem) => void })
   const { t } = useTranslation()
   const locale = useLocale()
   const [query, setQuery] = useState('')
-  const [grams, setGrams] = useState(100)
+  const [entered, setGrams] = useState<number | null>(100)
+  const grams = Math.max(0, entered ?? 0)
   const [picked, setPicked] = useState<{ kind: 'core'; food: CoreFood } | { kind: 'off'; food: OffFood } | null>(null)
   const [online, setOnline] = useState<{ state: 'idle' } | { state: 'loading' } | { state: 'done'; foods: OffFood[] } | { state: 'failed'; reason: 'offline' | 'error' }>({ state: 'idle' })
   const abort = useRef<AbortController | null>(null)
@@ -148,14 +150,12 @@ export function FoodSearch({ onAdd }: { onAdd: (item: StoredMealItem) => void })
                 {g} g
               </button>
             ))}
-            <input
-              type="number"
-              inputMode="decimal"
+            <DecimalInput
               min={1}
               max={5000}
               aria-label={t('nutrition.search.grams')}
-              value={grams}
-              onChange={(e) => setGrams(Math.max(0, Number(e.target.value) || 0))}
+              value={entered}
+              onValue={(v) => setGrams(v)}
               className="readout min-h-11 w-24 border border-line bg-surface px-2 text-[16px]"
             />
           </div>

@@ -147,7 +147,7 @@ export function ResultViews({
                     locale={locale}
                     label={t('development.chart', { test: pick(test.name, locale) })}
                     height={190}
-                    showFit={a.stage === 'established'}
+                    line={a.stage === 'established' ? a.trend?.line?.map((p) => ({ ...p, value: p.value * scale.factor })) : null}
                     errorPercent={scatter.percent}
                     errorAbsolute={scatter.absolute == null ? null : scatter.absolute * scale.factor}
                   />

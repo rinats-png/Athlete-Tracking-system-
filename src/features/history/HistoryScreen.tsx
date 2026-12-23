@@ -1,3 +1,4 @@
+import { testTrend } from '@/domain/analytics'
 import { comparableResults } from '@/domain/change'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -56,6 +57,7 @@ export function HistoryScreen() {
     // Eine Kurve verbindet nur Messungen unter demselben Protokoll.
     return comparableResults(data.results, activeSlug).map((r) => ({ performedAt: r.performedAt, value: r.score as number }))
   }, [data.results, activeSlug])
+  const line = useMemo(() => (activeSlug ? testTrend(data.results, activeSlug).line : null), [data.results, activeSlug])
 
   if (data.results.length === 0) {
     return <EmptyState title={t('history.emptyTitle')} body={t('history.emptyBody')} />
@@ -116,7 +118,7 @@ export function HistoryScreen() {
               {/* Datenfarbe (Reihe 1) statt Aktionsfarbe. */}
               <div style={{ ['--accent' as string]: 'var(--series-1)' }}>
                 <TrendChart
-              showFit
+                  line={line}
                   points={points}
                   unit={activeTest.primaryUnit}
                   locale={locale}

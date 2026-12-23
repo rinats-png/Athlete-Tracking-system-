@@ -1,3 +1,4 @@
+import { testTrend } from '@/domain/analytics'
 import { ratingContextOf } from '@/domain/referenceSelection'
 import { judgedBetween, judgedChange } from '@/domain/performanceAssessment'
 import { useMemo, useState } from 'react'
@@ -80,6 +81,7 @@ export function HistoryHome() {
     return comparableResults(data.results, activeSlug, device).filter((r) => new Date(r.performedAt).getTime() >= cutoff)
   }, [data.results, activeSlug, range, device])
   const points = useMemo(() => shown.map((r) => ({ performedAt: r.performedAt, value: r.score as number, testSlug: r.testSlug, protocol: r.protocol, values: r.values })), [shown])
+  const line = useMemo(() => (activeSlug ? testTrend(shown, activeSlug).line : null), [shown, activeSlug])
   // Andere Geräte nennt schon der Gerätehinweis; hier zählt nur, was am selben Gerät anders gemessen ist.
   const onDevice = device ? data.results.filter((r) => sameDevice(r.context?.equipment, device)) : data.results
   const comparable = activeSlug ? comparableResults(data.results, activeSlug, device) : []
@@ -168,7 +170,7 @@ export function HistoryHome() {
                 )}
               </div>
               {last && <OutdatedMark result={last} className="mt-1 text-[var(--k-deep-soft)]" />}
-              {test && <DeepChart points={points.map((p) => ({ ...p, value: p.value * scale.factor }))} unit={scale.unit} locale={locale} label={pick(test.name, locale)} height={200} showFit errorPercent={scatter.percent} errorAbsolute={scatter.absolute == null ? null : scatter.absolute * scale.factor} />}
+              {test && <DeepChart points={points.map((p) => ({ ...p, value: p.value * scale.factor }))} unit={scale.unit} locale={locale} label={pick(test.name, locale)} height={200} line={line?.map((p) => ({ ...p, value: p.value * scale.factor }))} errorPercent={scatter.percent} errorAbsolute={scatter.absolute == null ? null : scatter.absolute * scale.factor} />}
               <p className="mt-2 text-[12px] leading-snug text-[var(--k-deep-soft)]">
                 {test && !(scale.unit === 's' && points.some((p) => p.value >= 60)) && scale.unit && `${scale.unit} · `}
                 {test && `${t(`testDetail.${test.direction}`)} · `}

@@ -1,3 +1,4 @@
+import { testTrend } from '@/domain/analytics'
 import { comparableResults } from '@/domain/change'
 import { useMemo, useState } from 'react'
 import { ScrollRegion } from '@/components/ui/ScrollRegion'
@@ -198,7 +199,7 @@ export function TestDetailScreen() {
               <div className="px-2 py-3">
                 {/* Datenfarbe (Reihe 1) statt Aktionsfarbe. */}
                 <div style={{ ['--accent' as string]: 'var(--series-1)' }}>
-                  <TrendChart points={points} unit={test.primaryUnit} locale={locale} label={pick(test.name, locale)} showFit />
+                  <TrendChart points={points} unit={test.primaryUnit} locale={locale} label={pick(test.name, locale)} line={testTrend(data.results, test.slug).line} />
                 </div>
                 <ExcludedNote results={history} comparable={comparable} className="px-2 pt-2 text-[12px] text-ink-muted" />
               </div>

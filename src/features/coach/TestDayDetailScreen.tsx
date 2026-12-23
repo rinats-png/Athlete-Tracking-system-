@@ -11,6 +11,7 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { RowThumb } from '@/components/ui/Row'
 import { testThumbImage } from '@/data/testImages'
 import { Button } from '@/components/ui/Button'
+import { DecimalInput } from '@/components/ui/DecimalInput'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
@@ -515,17 +516,16 @@ export function TestDayDetailScreen() {
           </label>
           <label className="text-[13px]">
             <span className="label-tag">{t('testDay.temperature')}</span>
-            <input
-              type="number"
+            <DecimalInput
               min={-30}
               max={55}
-              value={day.conditions.temperatureC ?? ''}
-              onChange={(e) =>
+              value={day.conditions.temperatureC}
+              onValue={(temperatureC) =>
                 saveTestDay({
                   ...day,
                   conditions: {
                     ...day.conditions,
-                    temperatureC: e.target.value === '' ? null : Number(e.target.value),
+                    temperatureC,
                   },
                 })
               }

@@ -607,12 +607,18 @@ test('D-19 Übersicht, Wirkungsbericht, Fenster um die Entscheidung', () => {
     near(rep.before!.mean, avg(before))
     near(rep.after!.mean, avg(after))
     near(rep.changePercent, ((avg(after) - avg(before)) / Math.abs(avg(before))) * 100)
-    near(rep.typicalErrorPercent, r2((s / avg(before)) * 100), 1e-9)
+    // Die grössere aus Folgedifferenzen und Standardabweichung.
+    const plain = Math.sqrt(sum(before.map((x) => (x - avg(before)) ** 2)) / (before.length - 1))
+    near(rep.typicalErrorPercent, r2((Math.max(s, plain) / avg(before)) * 100), 1e-9)
     // Urteil: ausserhalb der Grenzfälle dicht an der Schwelle eindeutig
     const t = tQ((2 * (before.length - 1) ** 2) / (3 * before.length - 4))
-    const limit = t * s * Math.SQRT2
+    const limit = Math.max(t * s, tQ(before.length - 1) * plain) * Math.SQRT2
+    // von Neumann: Folgedifferenzen auffällig klein gegen die Varianz, einseitig 95 %.
+    const n = before.length
+    const linked = (2 * s ** 2) / plain ** 2 < 2 - 3.29 * Math.sqrt((n - 2) / (n ** 2 - 1))
     const d = Math.abs(avg(after) - avg(before))
-    if (Math.abs(d - limit) > 0.02 * limit) expect(rep.verdict).toBe(d <= limit ? 'within_noise' : avg(after) > avg(before) ? 'above_noise_up' : 'above_noise_down')
+    if (linked) expect(rep.verdict).toBe('observed')
+    else if (Math.abs(d - limit) > 0.02 * limit) expect(rep.verdict).toBe(d <= limit ? 'within_noise' : avg(after) > avg(before) ? 'above_noise_up' : 'above_noise_down')
   }
   expect(effectReport([1, 2, 3], [1, 2]).verdict).toBe('insufficient')
   expect(effectReport([1, 2, 3, 4], [1]).verdict).toBe('insufficient')

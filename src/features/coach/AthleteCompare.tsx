@@ -205,6 +205,7 @@ function TestBlock({ comparison, coverage, locale }: { comparison: TestCompariso
   const test = getTest(comparison.slug)
   const nameOf = useAthleteNames()
   if (!test) return null
+  const share = comparison.entries.some((e) => e.shareOfBest != null)
 
   return (
     <Panel>
@@ -222,7 +223,7 @@ function TestBlock({ comparison, coverage, locale }: { comparison: TestCompariso
         <table className="w-full border-collapse text-[13px]">
           <thead>
             <tr className="border-b border-line text-left">
-              {(['athlete', 'value', 'shareOfBest'] as const).map((col) => (
+              {(['athlete', 'value', ...(share ? (['shareOfBest'] as const) : [])] as const).map((col) => (
                 <th key={col} className="label-tag px-3 py-2 font-semibold">
                   {t(col === 'athlete' ? 'coachDash.name' : `compare.${col}`)}
                 </th>
@@ -245,14 +246,14 @@ function TestBlock({ comparison, coverage, locale }: { comparison: TestCompariso
                     </span>
                     <span className="block text-[12px] text-ink-secondary">{formatDate(entry.performedAt, locale)}</span>
                   </td>
-                  <td className="px-3 py-2">
+                  {share && <td className="px-3 py-2">
                     <span
                       className="coverage-bar mr-2 align-middle"
                       style={{ '--coverage': `${entry.shareOfBest}%` } as React.CSSProperties}
                       aria-hidden
                     />
                     <span className="readout text-[12px]">{entry.shareOfBest}</span>
-                  </td>
+                  </td>}
                 </tr>
               )
             })}

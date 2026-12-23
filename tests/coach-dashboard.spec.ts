@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { openGuest } from "./helpers";
-import { athleteRows, coachSummary, overallTrend, THIN_DATA_CONFIDENCE } from "../src/domain/coach";
+import { athleteRows, coachSummary, trendCounts, THIN_DATA_CONFIDENCE } from "../src/domain/coach";
 import { emptyData } from "../src/lib/store/schema";
 import type { StoredAthlete, StoredResult } from "../src/lib/store/localStore";
 
@@ -82,11 +82,11 @@ test.describe("Athletenzeilen", () => {
       ],
       asOf,
     );
-    expect(row.trend).toBe("declining");
+    expect(row.trend).toMatchObject({ improving: 0, declining: 1 });
     expect(row.attention).toContain("declining");
   });
 
-  test("der Gesamttrend ist ein Mehrheitsentscheid, kein Mittelwert", () => {
+  test("statt einer Gesamtrichtung steht da, wie viele Tests besser oder schlechter sind", () => {
     const data = {
       ...emptyData().athletes[0],
       results: [
@@ -111,31 +111,31 @@ test.describe("Athletenzeilen", () => {
       ],
     };
     expect(
-      overallTrend({
+      trendCounts({
         branding: emptyData().branding,
         profile: data.profile,
         biometrics: [],
         assessments: [],
         results: data.results,
       }),
-    ).toBe("improving");
+    ).toEqual({ improving: 2, declining: 1, judged: 3, open: 0 });
   });
 
-  test("ohne bekannten Messfehler gibt es keinen Gesamttrend, sondern «unklar»", () => {
+  test("ohne bekannten Messfehler zählt ein Test nicht als beurteilt", () => {
     const results = [
       result("back_squat_1rm", "2026-01-01", 150, { id: "u1" }),
       result("back_squat_1rm", "2026-02-01", 160, { id: "u2" }),
       result("back_squat_1rm", "2026-03-01", 170, { id: "u3" }),
     ];
     expect(
-      overallTrend({
+      trendCounts({
         branding: emptyData().branding,
         profile: emptyData().athletes[0].profile,
         biometrics: [],
         assessments: [],
         results,
       }),
-    ).toBe("unclear");
+    ).toEqual({ improving: 0, declining: 0, judged: 0, open: 1 });
   });
 
   test("eine dünne Datenlage wird als solche markiert", () => {

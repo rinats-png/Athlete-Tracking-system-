@@ -7,27 +7,8 @@ import { Button } from '@/components/ui/Button'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import {
-  ATHLETE_PLANS,
-  COACH_TIERS,
-  verkaufsPlaene,
-  FREE_CORE,
-  INSTITUTION_PROFILES,
-  athletesMeasuredInWindow,
-  buildEnquiryText,
-  coachTierFor,
-  extraFeatures,
-  perAthleteYearEur,
-  yearlyCostOfMonthly,
-  yearlyCostOfMonthlyCoach,
-  ENQUIRY_EMAIL,
-  FOUNDER_OFFER,
-  founderOfferVisible,
-  type AthletePlan,
-  type CoachTier,
-  type InstitutionTrack,
-  type PlanFeature,
-} from '@/data/pricing'
+import { ATHLETE_PLANS, COACH_TIERS, verkaufsPlaene, FREE_CORE, type AthletePlan, type CoachTier, type InstitutionTrack, type PlanFeature } from '@/data/pricing'
+import { INSTITUTION_PROFILES, athletesMeasuredInWindow, buildEnquiryText, coachTierFor, extraFeatures, perAthleteYearEur, yearlyCostOfMonthly, yearlyCostOfMonthlyCoach, ENQUIRY_EMAIL, FOUNDER_OFFER, founderOfferVisible } from '@/data/pricingOffers'
 import { formatNumber } from '@/lib/format'
 import { pick } from '@/i18n/pick'
 import { useBilling } from '@/features/billing/BillingProvider'

@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { referencedChoices, type SubjectContext } from '@/domain/referenceSelection'
-import { askedVariantFields, statedVariants, variantChange, variantFieldsOf } from '@/domain/testVariants'
+import { variantFieldsOf } from '@/domain/testVariants'
+import { askedVariantFields, statedVariants, variantChange } from '@/domain/testVariantEntry'
 import { VARIANT_NOT_SEPARATING } from '@/data/testVariants'
 import type { StoredResult } from '@/lib/store/localStore'
 

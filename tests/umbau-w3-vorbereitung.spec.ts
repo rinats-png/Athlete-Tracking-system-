@@ -3,6 +3,7 @@ import { TEST_CATALOG } from '../src/data/testCatalog'
 import { procedureFor } from '../src/data/testProcedure'
 import { REFERENCES } from '../src/data/references'
 import { matchingReferences, needsEffortConfirmation } from '../src/features/tests/preparation'
+import { suitabilityOf, timeNeeded } from '../src/domain/testPreparation'
 import { openGuest, openDetails } from './helpers'
 
 /**
@@ -34,7 +35,7 @@ test.describe('Fachregeln', () => {
 })
 
 test.describe('Vorschaltblock', () => {
-  test('jeder Test mit vollständiger Vorschrift zeigt sieben Angaben', async ({ page }) => {
+  test('jeder Test mit vollständiger Vorschrift zeigt alle Angaben, die er hergibt', async ({ page }) => {
     test.setTimeout(180_000)
     await openGuest(page)
     await page.goto('/tests/cooper_12min/details', { waitUntil: 'domcontentloaded' })
@@ -49,16 +50,27 @@ test.describe('Vorschaltblock', () => {
       }
       await expect(page.getByTestId('safety-notice')).toBeVisible()
       for (const field of FIELDS) {
+        // Dauer nur, wo die Anleitung sie hergibt (A08-4).
+        if (field === 'duration' && !timeNeeded(item.slug) && !procedureFor(item).procedure.timeSpec) {
+          await expect(page.locator('[data-testid="preparation"] [data-field="duration"]'), item.slug).toHaveCount(0)
+          continue
+        }
+        // Eignung nur, wo sie für diesen Test etwas Eigenes sagt (A08-12).
+        if (field === 'suitability' && !suitabilityOf(item)) {
+          await expect(page.locator('[data-testid="preparation"] [data-field="suitability"]'), item.slug).toHaveCount(0)
+          continue
+        }
         await expect(page.locator(`[data-testid="preparation"] [data-field="${field}"] dd`), `${item.slug}/${field}`).not.toBeEmpty()
       }
     }
   })
 
-  test('was nicht hinterlegt ist, wird so benannt', async ({ page }) => {
+  test('was die Anleitung nicht hergibt, fehlt, statt als Lücke dazustehen', async ({ page }) => {
     await openGuest(page)
-    await page.goto('/tests/run_5k/details', { waitUntil: 'domcontentloaded' })
-    await expect(page.locator('[data-field="duration"] dd')).toHaveText('nicht hinterlegt')
-    await expect(page.locator('[data-field="suitability"] dd')).toContainText('nicht hinterlegt')
+    await page.goto('/tests/peak_power_5s/details', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('preparation')).toBeVisible()
+    await expect(page.locator('[data-field="duration"]')).toHaveCount(0)
+    await expect(page.getByTestId('preparation')).not.toContainText('nicht hinterlegt')
   })
 })
 

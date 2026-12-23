@@ -2,7 +2,7 @@ import { consentStatus } from '@/domain/consent'
 import { useBilling } from '@/features/billing/BillingProvider'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import type { StoredAthlete, StoredTestDay } from '@/lib/store/localStore'
-import { variantValues } from '@/domain/testVariants'
+import { variantValues } from '@/domain/testVariantEntry'
 import type { TestDefinition } from '@/data/testCatalog'
 
 /**

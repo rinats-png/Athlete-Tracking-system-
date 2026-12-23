@@ -18,12 +18,14 @@ import { formatResultValue } from '@/lib/resultView'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { pick } from '@/i18n/pick'
 import { localDay } from '@/domain/diary'
+import { retestDue } from '@/domain/reminders'
+import { reminderSettingsOf } from '@/features/shared/profileContext'
 
 /**
  * Eine Testbatterie (Konzept §10) als Checkliste.
  *
- * «Gemessen» heisst: ein Ergebnis aus den letzten 42 Tagen. Ein Wert von
- * vor einem Jahr ist kein Abschluss dieser Batterie — er ist ein alter
+ * «Gemessen» heisst: die Wiederholung ist noch nicht fällig, nach demselben
+ * Abstand wie Testkarte und Erinnerung. Ein Wert von vor einem Jahr ist kein Abschluss dieser Batterie — er ist ein alter
  * Wert. «Batterie starten» legt einen Termin an, in dem jeder Test einzeln
  * gestartet wird; der Zwischenstand bleibt über Tage erhalten.
  */
@@ -52,10 +54,10 @@ export function BatteryScreen() {
     )
   }
 
-  const cutoff = Date.now() - DEFAULT_RETEST_DAYS * 86_400_000
+  const reminders = reminderSettingsOf(data.profile)
   const rows = battery.testSlugs.map((testSlug) => {
     const latest = data.results.find((r) => r.testSlug === testSlug && r.score != null) ?? null
-    const done = latest != null && new Date(latest.performedAt).getTime() >= cutoff
+    const done = latest != null && !retestDue(latest, reminders)
     return { testSlug, latest, done }
   })
   const doneCount = rows.filter((r) => r.done).length

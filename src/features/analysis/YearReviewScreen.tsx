@@ -180,6 +180,15 @@ export function YearReviewScreen() {
                 })}
               </p>
             )}
+            {review.changes.some((c) => c.proven !== null) && (
+              <p className="mt-2 text-[13px] text-ink-secondary" data-testid="year-counts">
+                {t('change.counts', {
+                  better: review.changes.filter((c) => c.proven && c.up).length,
+                  worse: review.changes.filter((c) => c.proven && !c.up).length,
+                  count: review.changes.filter((c) => c.proven !== null).length,
+                })}
+              </p>
+            )}
             {review.changes.some((c) => c.proven === false) && (
               <p className="mt-2 text-[13px] text-ink-muted">
                 {t('year.withinNoise', {

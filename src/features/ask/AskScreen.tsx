@@ -46,6 +46,7 @@ export function AskScreen() {
     if (typeof p.slug === 'string') p.name = name(p.slug)
     let key = `ask.fact.${f.key}`
     if (f.key === 'verdict' || f.key === 'changed') key = `ask.fact.${f.key}_${String(p.verdict)}`
+    if (f.key === 'changedOf') return t('change.counts', p)
     if (f.key === 'level') return t('ask.fact.level', { level: t(`performance.level.${String(p.level)}`) })
     if (f.key === 'component') p.name = t(`ask.comp.${String(p.name)}`)
     return t(key, p)

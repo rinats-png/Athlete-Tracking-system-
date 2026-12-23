@@ -1,18 +1,11 @@
-import { ratingContextOf } from '@/domain/rating'
-import { judgedBetween } from '@/domain/performanceAssessment'
-import { protocolKey } from '@/domain/protocolMatch'
 import { getTest } from '@/data/testCatalog'
-import { lookupPercentile } from '@/domain/benchmark'
-import type { RatingContext } from '@/domain/referenceSelection'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import { assessQuality, type QualityPerson } from '@/domain/dataQuality'
 import { coveredDimensions } from '@/domain/assessment'
-import { comparableDevice, comparableResults, daysBetween, hasRatioScale, MIN_POINTS_FOR_VERDICT, readingStep, type JudgedComparison } from '@/domain/change'
-import { localDay } from '@/domain/diary'
-import { studentT975 } from '@/domain/studentT'
-import { sameDevice } from '@/domain/reactionTime'
-import type { PerformanceDimension } from '@/types/domain'
-import type { StoredAssessment, AthleteData, StoredResult } from '@/lib/store/localStore'
+import { comparableDevice, comparableResults, dailyResults, hasRatioScale, MIN_POINTS_FOR_VERDICT, readingStep, underSameConditions, type JudgedComparison } from '@/domain/change'
+import { studentT975, studentTTwoSided } from '@/domain/studentT'
+import type { PerformanceDimension, TrendPoint } from '@/types/domain'
+import type { StoredResult } from '@/lib/store/localStore'
 
 /**
  * Auswertung über die Zeit.
@@ -61,7 +54,15 @@ export interface Trend {
   typicalErrorPercent: number | null
   /** Ab dieser Veränderung über den Zeitraum gilt sie als nachweisbar. */
   detectablePercent: number | null
+  /**
+   * Wie wahrscheinlich eine so steile Gerade ohne jede Veränderung ist (zweiseitig);
+   * null ohne Urteil. Für Übersichten über viele Tests: dort muss die Schwelle
+   * mit der Zahl der Tests strenger werden.
+   */
+  chance: number | null
   points: number
+  /** Die Ausgleichsgerade an den Messungen, aus denen sie gerechnet ist: die eine Linie für Diagramm und Urteil. */
+  line: TrendPoint[] | null
   spanDays: number
   firstPerformedAt: string | null
   lastPerformedAt: string | null
@@ -84,7 +85,9 @@ const emptyTrend = (points: number): Trend => ({
   changeOverSpanPercent: null,
   typicalErrorPercent: null,
   detectablePercent: null,
+  chance: null,
   points,
+  line: null,
   spanDays: 0,
   firstPerformedAt: null,
   lastPerformedAt: null,
@@ -111,7 +114,11 @@ export function testTrend(results: StoredResult[], testSlug: string): Trend {
   const test = getTest(testSlug)
   // Gerätegebundene Tests: nur die Messungen auf einem Gerät (change.ts).
   const device = comparableDevice(results, testSlug)
-  const series = comparableResults(results, testSlug, device)
+  // Je Tag eine Messung: dreimal am selben Tag gemessen ist nicht dreimal belegt.
+  const all = dailyResults(comparableResults(results, testSlug, device))
+  // Reicht die Reihe unter den Bedingungen der jüngsten Messung für ein Urteil, gilt sie allein.
+  const same = underSameConditions(all, all.at(-1))
+  const series = same.length >= MIN_POINTS_FOR_VERDICT ? same : all
 
   if (!test || series.length < MIN_TREND_POINTS) return { ...emptyTrend(series.length), device }
 
@@ -143,9 +150,8 @@ export function testTrend(results: StoredResult[], testSlug: string): Trend {
   const percentPer30Days = relative ? Math.round(((directed * 30) / spanDays) * 100) / 100 : null
   const changeOverSpanPercent = relative ? Math.round(directed * 10) / 10 : null
 
-  // Fünf Messungen an verschiedenen Tagen, bei stark geräteabhängigen Tests ohne Gerätewechsel.
-  const equipment = new Set(series.map((r) => (r.context?.equipment ?? '').trim().toLowerCase()).filter(Boolean))
-  const judgeable = new Set(series.map((r) => localDay(new Date(r.performedAt)))).size >= MIN_POINTS_FOR_VERDICT && !(test.deviceBound === 'high' && equipment.size > 1)
+  // Fünf Messungen an verschiedenen Tagen, ohne Wechsel des Geräts oder der Zahl der Versuche.
+  const judgeable = same.length >= MIN_POINTS_FOR_VERDICT
   const residual = judgeable ? Math.sqrt(values.reduce((sum, y, i) => sum + (y - meanY - slopePerDay * (days[i] - meanX)) ** 2, 0) / (n - 2)) : null
   const detectable = residual == null ? null : Math.max((studentT975(n - 2) * residual * spanDays) / Math.sqrt(sxx), readingStep(testSlug) ?? 0)
   const label: TrendLabel =
@@ -160,7 +166,9 @@ export function testTrend(results: StoredResult[], testSlug: string): Trend {
     changeOverSpanPercent,
     typicalErrorPercent: residual == null || !relative ? null : Math.round(percent(residual) * 100) / 100,
     detectablePercent: detectable == null || !relative ? null : Math.round(percent(detectable) * 10) / 10,
+    chance: residual == null ? null : change === 0 ? 1 : residual === 0 ? 0 : studentTTwoSided((slopePerDay * Math.sqrt(sxx)) / residual, n - 2),
     points: n,
+    line: series.map((r, i) => ({ performedAt: r.performedAt, value: meanY + slopePerDay * (days[i] - meanX) })),
     spanDays: Math.round(spanDays),
     firstPerformedAt: series[0].performedAt,
     lastPerformedAt: series[series.length - 1].performedAt,
@@ -197,47 +205,6 @@ export interface BaselineComparison {
   device: string | null
 }
 
-/**
- * Erste gegen letzte Messung je Test.
- *
- * Das ist die Frage, die ein Athlet nach einem Jahr stellt: bin ich besser
- * geworden? Nicht der Trend, sondern der Abstand zwischen Ausgangspunkt und
- * heute — und ausdrücklich mit dem Zeitraum daneben, denn 4 % in acht Wochen
- * und 4 % in zwei Jahren sind nicht dieselbe Aussage.
- */
-export function baselineComparisons(results: StoredResult[], context?: RatingContext): BaselineComparison[] {
-  const bySlug = new Map<string, StoredResult[]>()
-  for (const result of results) {
-    if (result.score == null) continue
-    const list = bySlug.get(result.testSlug) ?? []
-    list.push(result)
-    bySlug.set(result.testSlug, list)
-  }
-
-  const out: BaselineComparison[] = []
-  for (const [testSlug] of bySlug) {
-    const test = getTest(testSlug)
-    if (!test) continue
-    // Gerätegebundene Tests: erste und letzte Messung auf demselben Gerät.
-    const device = comparableDevice(results, testSlug)
-    const sorted = comparableResults(results, testSlug, device)
-    if (sorted.length < 2) continue
-    const baseline = sorted[0]
-    const current = sorted[sorted.length - 1]
-    const judged = judgedBetween(results, current, [baseline], context)
-    out.push({
-      testSlug,
-      baseline,
-      current,
-      changePercent: judged.changePercent,
-      judged,
-      daysBetween: daysBetween(baseline.performedAt, current.performedAt),
-      device,
-    })
-  }
-  return out.sort((a, b) => (b.changePercent ?? 0) - (a.changePercent ?? 0))
-}
-
 // --- Terminvergleich ---------------------------------------------------------
 
 export interface AssessmentComparisonRow {
@@ -253,63 +220,6 @@ export interface AssessmentComparisonRow {
   otherProtocol: boolean
   /** Urteil und Schwelle (change.ts); null, wenn nicht verglichen wird. */
   judged: JudgedComparison | null
-}
-
-/**
- * Zwei Termine nebeneinander.
- *
- * Tests, die nur in einem der beiden Termine vorkommen, werden nicht
- * weggelassen, sondern als solche gekennzeichnet. Ein Vergleich, der still
- * die Schnittmenge bildet, lässt einen Termin besser aussehen, als er war.
- */
-export function compareAssessments(
-  data: AthleteData,
-  beforeId: string,
-  afterId: string,
-): AssessmentComparisonRow[] {
-  const before = data.results.filter((r) => r.assessmentId === beforeId)
-  const after = data.results.filter((r) => r.assessmentId === afterId)
-  const slugs = [...new Set([...before, ...after].map((r) => r.testSlug))]
-
-  return slugs
-    .map((testSlug): AssessmentComparisonRow => {
-      const test = getTest(testSlug)
-      const b = before.find((r) => r.testSlug === testSlug) ?? null
-      const a = after.find((r) => r.testSlug === testSlug) ?? null
-
-      // Gerätegebunden (Reaktionszeit am Bildschirm): zwei Geräte sind zwei Messungen, kein Verlauf.
-      const critical = test?.deviceBound === 'critical'
-      const devB = (b?.context?.equipment ?? '').trim()
-      const devA = (a?.context?.equipment ?? '').trim()
-      const otherDevice = critical && b != null && a != null && (devA !== '' || devB !== '') && !sameDevice(devB, devA)
-
-      const otherProtocol = !otherDevice && b != null && a != null && protocolKey(a) !== protocolKey(b)
-
-      const judged = test && !otherDevice && !otherProtocol && b?.score != null && a?.score != null ? judgedBetween(data.results, a, [b], data.profile && ratingContextOf(data.profile)) : null
-
-      return {
-        testSlug,
-        before: b,
-        after: a,
-        changePercent: judged?.changePercent ?? null,
-        onlyIn: b && !a ? 'before' : a && !b ? 'after' : null,
-        otherDevice,
-        otherProtocol,
-        judged,
-      }
-    })
-    .sort((x, y) => (y.changePercent ?? -Infinity) - (x.changePercent ?? -Infinity))
-}
-
-/** Die beiden jüngsten abgeschlossenen Termine — der übliche Vergleich. */
-export function latestComparablePair(
-  assessments: StoredAssessment[],
-): [StoredAssessment, StoredAssessment] | null {
-  const completed = assessments
-    .filter((a) => a.status === 'completed')
-    .sort((a, b) => b.performedOn.localeCompare(a.performedOn))
-  if (completed.length < 2) return null
-  return [completed[1], completed[0]]
 }
 
 // --- Belastbarkeit des Profils ----------------------------------------------
@@ -405,15 +315,5 @@ export function confidenceScore(
   return { score, components }
 }
 
-// --- Perzentilverlauf --------------------------------------------------------
-
-/**
- * Perzentil eines Ergebnisses gegen die Referenztabelle, sofern vorhanden.
- *
- * Nur noch eine Weiterleitung: die Auflösung liegt in `benchmark.ts`, weil
- * die frühere Fassung hier stur unter der primären Kennzahl suchte und beim
- * Cooper-Test deshalb nie etwas fand.
- */
-export function resultPercentile(result: StoredResult, context?: RatingContext): number | null {
-  return lookupPercentile(result, context)
-}
+// Erst mit den Bildschirmen gebraucht, steht darum ausserhalb des Startpakets: `analyticsCompare.ts`.
+export { baselineComparisons, compareAssessments, latestComparablePair, resultPercentile } from './analyticsCompare'

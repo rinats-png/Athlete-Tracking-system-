@@ -180,3 +180,35 @@ test('320 px, acht Sprachen: kein Überlauf, kein Schlüssel, jede Stufe überse
     }
   }
 })
+
+test('nächste Messung nicht über der Grenze: Satz mit Verweis auf die Richtung, die daneben steht; acht Sprachen', async ({ page }) => {
+  test.setTimeout(120_000)
+  await page.setViewportSize({ width: 320, height: 720 })
+  // Bleibende Verbesserung; allein liegt die Messung nach der ersten Meldung aber nicht über der Grenze.
+  const all = series('cooper_12min', [2500, 2520, 2480, 2500, 2510, 2490, 2505, 2495, 2600, 2540, 2600, 2610, 2590])
+  const at = async (id: string) => {
+    await page.goto(`/ergebnis/${id}`, { waitUntil: 'domcontentloaded' })
+    return page.getByTestId('development')
+  }
+  await open(page, all, {}, 'm8')
+  for (const lang of APP_LOCALES) {
+    await page.evaluate((l) => localStorage.setItem('kydon.locale', l), lang)
+    const texts = JSON.parse(readFileSync(`src/i18n/${lang}.extra.json`, 'utf-8')).development
+    const more = texts.confirmation.seeDirection
+    const first = await at('m8')
+    await expect(first.getByTestId('development-confirmation')).toHaveText(`${texts.confirmation.not_confirmed} ${more}`)
+    await expect(first.getByTestId('development-tendency')).toBeVisible()
+    const next = await at('m9')
+    await expect(next.getByTestId('development-note-confirmation')).toHaveText(`${texts.previousConfirmation.not_confirmed} ${more}`)
+    await expect(next.getByTestId('development-tendency')).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), lang).toBeLessThanOrEqual(320)
+  }
+})
+
+test('nächste Messung weit in der Gegenrichtung: «nicht in derselben Richtung», neben dem Urteil «schlechter»', async ({ page }) => {
+  const block = await open(page, series('cooper_12min', [2500, 2520, 2480, 2500, 2600, 2300]))
+  await expect(block.getByTestId('development-comparison')).toHaveAttribute('data-verdict', 'worse')
+  await expect(block.getByTestId('development-note-confirmation')).toContainText('nicht in derselben Richtung')
+  await page.goto('/ergebnis/m4', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByTestId('development-confirmation')).toContainText('nicht in derselben Richtung ausserhalb')
+})
