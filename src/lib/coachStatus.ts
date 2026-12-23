@@ -1,5 +1,6 @@
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase/client'
 import { outgoing } from '@/lib/supabase/outgoing'
+import { storedUser } from '@/lib/supabase/session'
 import { COACH_RANK, type CoachTierId } from '@/data/pricing'
 
 /**
@@ -118,12 +119,14 @@ export function clearCoachStatus(): void {
 /** Frisch vom Server. null = nichts zu holen (kein Projekt, kein Netz, nicht angemeldet). */
 export async function fetchCoachStatus(): Promise<CoachStatus | null> {
   if (!isSupabaseConfigured()) return null
+  const user = storedUser()?.id
   const supabase = await getSupabase()
   if (!supabase) return null
   const { data: auth } = await supabase.auth.getUser()
   if (!auth.user) return null
   const { data, error } = await supabase.rpc('my_coach_status')
-  if (error) return null
+  // Inzwischen abgemeldet oder ein anderes Konto: es erbte sonst diesen Stand.
+  if (error || storedUser()?.id !== user) return null
   const checkedAt = new Date().toISOString()
   const status = parseCoachStatus(data, checkedAt)
   if (status) {

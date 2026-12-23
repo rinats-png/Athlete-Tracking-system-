@@ -200,6 +200,9 @@ export async function signOut(): Promise<void> {
   leaveSession()
   const supabase = await getSupabase()
   await supabase?.auth.signOut()
+  // Solange das lief, galt die Sitzung noch: Eine Antwort von vorher hat vielleicht wieder etwas abgelegt.
+  clearBillingState()
+  clearCoachStatus()
 }
 
 /**
