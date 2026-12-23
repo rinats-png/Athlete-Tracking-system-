@@ -1,13 +1,22 @@
 -- ENTWURF zu docs/sync/KORREKTURVORSCHLAG.md, Teil B. Nicht eingespielt, keine Migration.
--- Setzt 20261222100000 und 20261222150000 voraus. Zweimal ausführbar.
--- Setzt voraus, dass 20261222100000 die Schutzzeile schon enthält (entwurf-schutzzeile.patch). Dann ist egal, ob diese
--- Datei vor oder nach den sechs läuft und wie oft (EINSPIELREIHENFOLGE.md). Ohne den Patch fehlt der Schutz vor Verklemmungen.
+-- Setzt die sechs vom 22.12. voraus und bricht sonst mit einer Meldung ab. Danach dürfen diese Datei und die sechs
+-- (in ihrer Nummernfolge) beliebig oft wieder laufen. Die sechs bleiben unverändert.
 --
 -- B1  delete_person: Löschen einer Person samt Prüfung ihrer Trainings- und Gesundheitszeilen
 -- B2  späte Gesundheits- und Trainingszeilen leben nach der Löschung einer Person nicht wieder auf
 -- B3  Löschschutz: nach der Kontolöschung schreibt kein Gerät mehr zurück
 --
 -- SPERREN, immer in dieser Folge: Dokument · Kontosperre (geteilt) · Zähler · Gesundheitszeilen.
+
+do $$
+begin
+  if to_regclass('public.sync_revisions') is null or to_regprocedure('public.health_person_tombstone()') is null
+     or not exists (select 1 from information_schema.columns
+                     where table_schema = 'public' and table_name = 'accounts' and column_name = 'self_testing') then
+    raise exception 'Zuerst die sechs Migrationen 20261222100000 bis 20261222150000 einspielen';
+  end if;
+end;
+$$;
 
 -- B1 --------------------------------------------------------------------------
 -- p_seen:   Lesestand, auf dem die Löschung beruht.
@@ -114,13 +123,23 @@ create trigger z_after_person before insert or update on public.athlete_series
 
 -- B3 --------------------------------------------------------------------------
 create table if not exists public.account_deletions (
-  user_id    uuid primary key references auth.users (id) on delete cascade,
-  started_at timestamptz not null default now()
+  user_id         uuid primary key references auth.users (id) on delete cascade,
+  started_at      timestamptz not null default now(),
+  -- Seit wann der Serverstand dieses Kontos leer ist. Bleibt nach «Konto weiter nutzen» stehen: Ein Gerät, das die
+  -- Löschung verpasst hat, hielte das leere Konto sonst für «dort gelöscht» und leerte sich selbst.
+  data_deleted_at timestamptz,
+  -- «Konto weiter nutzen»: ab hier schreibt das Konto wieder. null = gesperrt.
+  resumed_at      timestamptz
 );
 comment on table public.account_deletions is
-  'Konten, deren Daten gelöscht sind, deren Anmeldung aber noch besteht. Zugriff nur über Funktionen.';
+  'Begonnene Kontolöschungen. Gesperrt, solange resumed_at leer ist. Zugriff nur über Funktionen.';
 alter table public.account_deletions enable row level security;  -- ohne Regel: niemand liest oder schreibt direkt
 revoke all on table public.account_deletions from public, anon, authenticated;
+
+-- Konten, die schon vor dieser Migration halb gelöscht waren (Vermerk am Anmeldekonto). Beim zweiten Lauf ohne Wirkung.
+insert into public.account_deletions (user_id, data_deleted_at)
+select u.id, now() from auth.users u where u.raw_app_meta_data ->> 'data_deleted' = 'true'
+on conflict (user_id) do nothing;
 
 -- ZWEI SCHRITTE, zwei Transaktionen: `begin_account_deletion` setzt nur den Vermerk und wartet dabei,
 -- bis laufende Schreiber fertig sind. Danach löscht `delete_account_data` (unverändert), und niemand
@@ -132,7 +151,7 @@ language plpgsql security definer set search_path = ''
 as $$
 begin
   perform pg_advisory_xact_lock_shared(hashtextextended('kydon-loeschung:' || p_owner::text, 0));
-  if exists (select 1 from public.account_deletions a where a.user_id = p_owner) then
+  if exists (select 1 from public.account_deletions a where a.user_id = p_owner and a.resumed_at is null) then
     raise exception 'Dieses Konto wird gelöscht' using errcode = '42501';
   end if;
 end;
@@ -150,8 +169,13 @@ end;
 $$;
 revoke execute on function public.refuse_deleted_account() from public, anon, authenticated;
 
--- `lock_sync_revision` (20261222100000) ruft `refuse_if_deleted`, sobald es sie gibt: push_series und delete_person
--- sperren den Zähler vor den Zeilen, die Kontolöschung umgekehrt. Hier wird die Funktion darum NICHT neu angelegt.
+-- `push_series` und `delete_person` sperren den Zähler vor den Zeilen, die Kontolöschung umgekehrt. Darum muss die
+-- Kontosperre VOR dem Zähler kommen. `lock_sync_revision` fügt dort immer zuerst ein, und vor dem Einfügen ist noch
+-- nichts gesperrt. Als Auslöser an der Tabelle übersteht das auch einen erneuten Lauf von 20261222100000.
+-- Ohne angemeldeten Nutzer (Migrationen) gilt er nicht: Sonst bräche deren Nachtrag an einem gesperrten Konto ab.
+drop trigger if exists a_refuse_deleted on public.sync_revisions;
+create trigger a_refuse_deleted before insert on public.sync_revisions for each row
+  when (auth.uid() is not null) execute function public.refuse_deleted_account('owner_id');
 
 -- «a_» im Namen: Auslöser laufen in der Reihenfolge ihrer Namen, dieser muss vor dem Zähler kommen.
 drop trigger if exists a_refuse_deleted on public.athlete_documents;
@@ -173,25 +197,96 @@ as $$
 begin
   if p_user_id is null then raise exception 'kein Konto angegeben' using errcode = '22004'; end if;
   perform pg_advisory_xact_lock(hashtextextended('kydon-loeschung:' || p_user_id::text, 0));
-  insert into public.account_deletions (user_id) values (p_user_id) on conflict (user_id) do nothing;
+  insert into public.account_deletions as a (user_id) values (p_user_id)
+  on conflict (user_id) do update set started_at = now(), resumed_at = null where a.resumed_at is not null;
 end;
 $$;
 revoke execute on function public.begin_account_deletion(uuid) from public, anon, authenticated;
 grant execute on function public.begin_account_deletion(uuid) to service_role;
 
+-- In derselben Transaktion wie das Löschen, ohne `delete_account_data` anzufassen: Mit der Konto- oder Profilzeile sind
+-- die Daten weg. Kam «Konto weiter nutzen» dazwischen, gilt die Löschung, und es wird noch einmal gefragt.
+create or replace function public.note_data_deleted()
+returns trigger
+language plpgsql security definer set search_path = ''
+as $$
+begin
+  update public.account_deletions a set data_deleted_at = clock_timestamp(), resumed_at = null where a.user_id = old.id;
+  -- Eine geltende Einwilligung fällt mit den Daten: Wer das Konto weiter nutzt, wird neu gefragt. Ein Widerruf bleibt,
+  -- andere Geräte räumen erst, wenn sie ihn sehen. Nur bei einer begonnenen Löschung.
+  if found then
+    delete from public.sensitive_consents c where c.user_id = old.id and c.withdrawn_at is null;
+  end if;
+  return null;
+end;
+$$;
+revoke execute on function public.note_data_deleted() from public, anon, authenticated;
+drop trigger if exists accounts_data_deleted on public.accounts;
+create trigger accounts_data_deleted after delete on public.accounts for each row execute function public.note_data_deleted();
+drop trigger if exists profiles_data_deleted on public.profiles;
+create trigger profiles_data_deleted after delete on public.profiles for each row execute function public.note_data_deleted();
+
+-- Die Zeilen eines Kontos, aus den Angaben der Registrierung. EIN Ort für Registrierung und «Konto weiter nutzen».
+-- Inhalt wie `handle_new_user` in 20261222120000; läuft jene Datei erneut, gilt wieder ihre gleichlautende Fassung.
+create or replace function public.ensure_account_rows(p_user_id uuid, p_meta jsonb)
+returns void
+language plpgsql security definer set search_path = ''
+as $$
+declare
+  v_name  text := left(coalesce(p_meta ->> 'display_name', ''), 120);
+  v_coach boolean := coalesce(p_meta ->> 'role', '') = 'coach';
+begin
+  insert into public.accounts (id, display_name, role, plan_id, self_testing)
+  values (p_user_id, v_name, case when v_coach then 'coach' else 'athlete' end, nullif(p_meta ->> 'plan_id', ''),
+          v_coach and coalesce(p_meta ->> 'self_testing', '') = 'true')
+  on conflict (id) do nothing;
+  insert into public.profiles (id, display_name, is_coach) values (p_user_id, v_name, v_coach) on conflict (id) do nothing;
+  insert into public.athletes (user_id, created_by, first_name) values (p_user_id, p_user_id, v_name) on conflict (user_id) do nothing;
+end;
+$$;
+revoke execute on function public.ensure_account_rows(uuid, jsonb) from public, anon, authenticated;
+
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql security definer set search_path = ''
+as $$
+begin
+  perform public.ensure_account_rows(new.id, new.raw_user_meta_data);
+  return new;
+end;
+$$;
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
+
+-- Für die App. `my_account_deletion`: gesperrt? `my_data_deleted_at`: seit wann ist der Serverstand leer (auch noch nach
+-- «Konto weiter nutzen»)? Gibt es diese Funktionen, zählt `app_metadata.data_deleted` nicht mehr.
 create or replace function public.my_account_deletion() returns boolean
 language sql stable security definer set search_path = ''
-as $$ select exists (select 1 from public.account_deletions a where a.user_id = (select auth.uid())) $$;
+as $$ select exists (select 1 from public.account_deletions a where a.user_id = (select auth.uid()) and a.resumed_at is null) $$;
+create or replace function public.my_data_deleted_at() returns timestamptz
+language sql stable security definer set search_path = ''
+as $$ select a.data_deleted_at from public.account_deletions a where a.user_id = (select auth.uid()) $$;
+
+-- Nur auf ausdrückliche Handlung. Stellt keine Einwilligung und keine Daten wieder her.
 create or replace function public.resume_account() returns void
-language sql volatile security definer set search_path = ''
-as $$ delete from public.account_deletions a where a.user_id = (select auth.uid()) $$;
-revoke execute on function public.my_account_deletion(), public.resume_account() from public, anon;
-grant execute on function public.my_account_deletion(), public.resume_account() to authenticated;
+language plpgsql volatile security definer set search_path = ''
+as $$
+declare v_id uuid := auth.uid();
+begin
+  -- Zuerst die Vermerkzeile: Läuft das Löschen gerade, wartet dieser Aufruf sein Ende ab.
+  update public.account_deletions a set resumed_at = now() where a.user_id = v_id and a.resumed_at is null;
+  if not found then return; end if;
+  perform public.ensure_account_rows(u.id, u.raw_user_meta_data) from auth.users u where u.id = v_id;
+end;
+$$;
+revoke execute on function public.my_account_deletion(), public.my_data_deleted_at(), public.resume_account() from public, anon;
+grant execute on function public.my_account_deletion(), public.my_data_deleted_at(), public.resume_account() to authenticated;
 
 -- RÜCKWEG (Nutzdaten nicht betroffen; vorher eine App ausliefern, die delete_person nicht mehr ruft):
 --   drop trigger a_refuse_deleted on public.athlete_documents;   -- ebenso athlete_series, health_entries,
---                                                                -- shared_checkins, plan_assignments
---   (lock_sync_revision bleibt: Ohne refuse_if_deleted ruft es nichts.)
+--                                                                -- shared_checkins, plan_assignments, sync_revisions
+--   drop trigger accounts_data_deleted on public.accounts;  drop trigger profiles_data_deleted on public.profiles;
+--   20261222120000 noch einmal ausführen (setzt handle_new_user zurück), dann:
+--   drop function public.ensure_account_rows(uuid, jsonb), public.note_data_deleted(), public.my_data_deleted_at();
 --   drop function public.begin_account_deletion(uuid), public.my_account_deletion(), public.resume_account(),
 --                 public.refuse_deleted_account(), public.refuse_if_deleted(uuid);
 --   drop table public.account_deletions;

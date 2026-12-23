@@ -13,7 +13,7 @@ Stand 23.12.2026. **Nichts eingespielt.** B ist ein Entwurf ohne Freigabe: [entw
 | 4 | `…130000_consent_cleared` | – | erst mit der neuen App |
 | 5 | `…140000_health_entries_touch_insert` | – | ja, kleine Absicherung |
 | 6 | `…150000_health_person_tombstone` | – | **ja** |
-| 7 | **B**, eine neue Datei mit späterer Nummer | **1 und 6** | B2 und B3 ja; B1 erst mit der neuen App |
+| 7 | **B**, eine neue Datei mit späterer Nummer | **1, 3 und 6**, verlangt sie beim Start | B2 und B3 ja; B1 erst mit der neuen App |
 
 **Danach die App, zuletzt `delete-account`** mit dem neuen Aufruf. Zurück in umgekehrter Folge; B muss vor Nummer 1 weg.
 
@@ -26,37 +26,24 @@ darf es nicht geben: Sie haben verschiedene Parameter, Postgres behielte beide.
 
 ### Gemessen (lokales Postgres 16, 46 ausgelieferte Migrationen)
 
+Die sechs bleiben unverändert; der frühere Patch für `…100000` ist hinfällig und entfernt. B schützt den Zähler jetzt selbst, mit einem Auslöser an `sync_revisions`, den kein erneuter Lauf der sechs wegnimmt.
+
 | Prüfung | Ergebnis |
 |---|---|
-| Jede der sechs einzeln auf dem ausgelieferten Stand | läuft durch |
-| Die sechs, dann B | läuft durch, das ist der Sollstand |
-| **B vor den sechs** | läuft **ohne Fehlermeldung** durch, Ergebnis ist aber falsch |
-| **Die sechs nach B noch einmal** | ebenso falsch, ohne Fehlermeldung |
+| Die sechs, dann B, auch zweimal | läuft durch, gleiches Schema |
+| Die sechs, B, dann die sechs noch einmal | läuft durch. Unterschied nur im Text von `handle_new_user`, gleiche Wirkung |
+| **B vor den sechs** oder nach nur einem Teil | **bricht mit klarer Meldung ab**, ändert nichts |
+| Rückweg | genau das Schema ohne B |
 
-**Der Fehler in beiden Fällen:** `…100000` legt `lock_sync_revision` neu an und entfernt dabei die Zeile, mit der B die Kontolöschung vor Verklemmungen schützt. Unter Last, acht Verbindungen auf einem Konto, 15 s:
+Unter Last, acht Verbindungen auf einem Konto, 15 s. Die Last ist weit über dem Alltag:
 
-| | Kontolöschungen gelungen | gescheitert | Verklemmungen im Protokoll |
+| | Kontolöschungen gelungen | gescheitert | Verklemmungen |
 |---|---|---|---|
-| mit der Zeile | 121 | 0 | 0 |
-| ohne die Zeile | 25 | **26** | 106 |
+| die sechs, dann B | 107 | 0 | 0 |
+| danach die sechs noch einmal | 108 | 0 | 0 |
+| zum Vergleich ohne den Auslöser am Zähler | 40 | **27** | 86 |
 
-Daten blieben in keinem gelungenen Lauf zurück. Die Last ist weit über dem Alltag.
-
-### Behebung: Die Schutzzeile gehört in `…100000`
-
-[entwurf-schutzzeile.patch](entwurf-schutzzeile.patch) ergänzt dort vier Zeilen: `lock_sync_revision` ruft den Löschschutz auf, **sobald es ihn gibt**. B legt die Funktion nicht mehr selbst an. Damit entsteht sie nur noch an einer Stelle.
-Die Datei ändert der Bearbeiter, nicht diese Prüfung. Noch ist keine der sechs eingespielt; danach ginge das nur mit einer weiteren Migration.
-
-| Gemessen mit Patch, 46 Migrationen als Grundlage | Ergebnis |
-|---|---|
-| B an jeder Stelle vor und zwischen den sechs, die sechs in ihrer Nummernfolge | immer dasselbe Schema wie der Sollstand |
-| Sechs, B, sechs, und B, sechs, B, sechs | ebenso |
-| 40 zufällige Reihenfolgen, alles zweimal | keine Fehlermeldung, die Schutzzeile ist immer da |
-| Last wie oben, 15 s, Sollreihenfolge | 114 Kontolöschungen, **0 gescheitert**, 0 Verklemmungen |
-| Last, B zuerst und die sechs zuletzt noch einmal | 112, **0 gescheitert**, 0 Verklemmungen |
-| Zum Vergleich ohne Patch, B vor den sechs | 32 gelungen, **32 gescheitert** |
-| `…100000` mit Patch, aber ohne B | läuft, wie bisher |
-| Fälle zu Personenlöschung, späten Zeilen und Wettläufen | gleiches Ergebnis wie mit der alten Fassung von B |
+Daten blieben in keinem Lauf zurück.
 
 **Zweiter Fund, unabhängig von B:** `…110000` und `…120000` legen beide `handle_new_user` an. Läuft `…110000` zuletzt, geht `self_testing` bei neuen Konten still verloren (18 der 40 Zufallsreihenfolgen). In der Nummernfolge passiert das nicht,
 auch nicht beim Wiederholen. Regel deshalb: **die sechs immer in ihrer Nummernfolge**, nie `…110000` einzeln nachholen.
@@ -64,8 +51,8 @@ auch nicht beim Wiederholen. Regel deshalb: **die sechs immer in ihrer Nummernfo
 Nachsehen, nur lesend, muss zweimal `true` ergeben:
 
 ```sql
-select position('refuse_if_deleted' in prosrc) > 0 from pg_proc where oid = 'public.lock_sync_revision(uuid)'::regprocedure;
-select position('self_testing' in prosrc) > 0 from pg_proc where oid = 'public.handle_new_user()'::regprocedure;
+select exists (select 1 from pg_trigger where tgname = 'a_refuse_deleted' and tgrelid = 'public.sync_revisions'::regclass);
+select position('self_testing' in prosrc) > 0 or position('ensure_account_rows' in prosrc) > 0 from pg_proc where oid = 'public.handle_new_user()'::regprocedure;
 ```
 
 ## 2. Der zusätzliche Aufruf in `delete-account`
@@ -91,23 +78,47 @@ if (markError && markError.code !== 'PGRST202') {
 | `auth_delete_failed` | Daten weg, Konto nimmt nichts an. Erneut löschen genügt |
 | Gelingt alles | Der Vermerk verschwindet mit dem Konto |
 
-**App:** `my_account_deletion()` beim Start mit Netz und nach unklarer Antwort. Bei `true` ruht der Abgleich und es gibt zwei Wege: «Erneut löschen» und «Konto weiter nutzen» (`resume_account()`, nur auf
-ausdrücklichen Tipp). Fehlt die Funktion, gilt «kein Vermerk». Die Behandlung von `PGRST202` ist aus der Beschreibung von PostgREST übernommen, nicht gemessen.
+### Was die App liest
+
+| Aufruf | Antwort | Was die App tut |
+|---|---|---|
+| `my_account_deletion()` | `true`: gesperrt | Abgleich ruht. Zwei Wege: «Erneut löschen», «Konto weiter nutzen» |
+| `my_data_deleted_at()` | Zeitpunkt oder `null`: seit wann der Serverstand leer ist. **Bleibt nach «Konto weiter nutzen» stehen** | Mit dem auf diesem Gerät gemerkten Wert vergleichen (Gleichheit, keine Uhr). Ist er neu: **vor** dem Abgleich den gemeinsamen Stand vergessen (`forgetSharedState`), dann merken |
+| `resume_account()` | – | nur auf ausdrücklichen Tipp |
+
+- **`app_metadata.data_deleted` nicht mehr lesen**, sobald es die Funktionen gibt; nur bei `PGRST202` wie bisher. Damit spielen alte Tokens keine Rolle, und `auth.users` muss niemand ändern. Ob das beim gehosteten Dienst erlaubt wäre, ist so
+  gegenstandslos und nicht geprüft. Konten, die schon vorher so vermerkt sind, übernimmt B beim Einspielen.
+- **Warum der Zeitpunkt stehen bleibt** (gemessen mit der neuen App am Nachbau): Ein zweites Gerät, das Löschung und Fortsetzen verpasst hat, hält das leere Konto für «dort gelöscht» und **leert sich still und vollständig**. Vergisst es vorher den
+  gemeinsamen Stand, kommen alle Daten wieder ins Konto. Der Abgleich muss dafür nicht ausgehen.
+- Den Zeitpunkt setzt die Datenbank selbst, in derselben Transaktion wie das Löschen.
+
+### «Konto weiter nutzen» nach dem Löschen der Daten
+
+| Gemessen | Ergebnis |
+|---|---|
+| Zeilen in `accounts`, `profiles`, `athletes` | werden angelegt wie bei der Registrierung, über dieselbe Hilfsfunktion |
+| Rolle | die der **Registrierung**, nicht eine später geänderte; lässt sich danach speichern |
+| Gesundheitszeilen | der Server nimmt sie wieder an |
+| Einwilligung (`sensitive_consents`) | überstand das Löschen bisher; mit B fällt sie mit den Daten, und die App fragt neu. Ein Widerruf bleibt stehen |
+| Löschen läuft noch, dann «weiter nutzen» | wartet das Ende ab, alle Zeilen da |
+| «Weiter nutzen» zuerst, Löschen wird danach fertig | das Löschen gilt, das Konto ist wieder gesperrt und fragt noch einmal |
+
+Offen: Die Einwilligung für KI (`ai_consents`) übersteht das Löschen weiterhin.
 
 ## 3. Ausgelieferte App gegen den neuen Server
 
 | Server | Stand |
 |---|---|
 | mit den sechs | **gemessen** von `cloud/s-supabase` am echten Stapel: gleiches Endergebnis wie ohne (ALT1, ALT2) |
-| mit den sechs **und B** | **noch nicht mit der App gemessen.** Nur ihre Anfragen als SQL nachgestellt. Angefragt bei der Sitzung Supabase |
+| mit den sechs **und B** | **gemessen** von `cloud/s-supabase` am echten Stapel (`7a2dc01c`, `tests/real/loeschschutz.real.ts`), aber mit der **früheren** Fassung von B. Die jetzige muss dort noch einmal laufen |
 
-Was dort herauskommen muss:
+Ergebnis dieser Messung, übernommen und nicht selbst wiederholt:
 
-1. ALT1 und ALT2 mit B: gleiches Endergebnis wie ohne B.
-2. Neue App löscht eine Person, die alte hat für sie ungesendetes Training und einen Befund: Beides wird zum Löschvermerk, andere Personen im selben Paket kommen an.
-3. `begin_account_deletion`, dann gleicht die alte App ab: Der Abgleich scheitert, auf dem Gerät bleibt alles, im Konto entsteht nichts.
-4. `resume_account`: Die alte App gleicht wieder ab, alles kommt an.
-5. `delete-account` mit und ohne B, und mit Abbruch zwischen den beiden Aufrufen.
+1. Alltag der alten App (messen, korrigieren, löschen, Labor, Person): gleiches Ergebnis wie ohne B.
+2. Ungesendetes zu einer gelöschten Person wird zum Löschvermerk, andere Personen im selben Paket kommen an. Die verschlüsselten Inhalte der vermerkten Gesundheitszeilen bleiben, bis ein neues Gerät abgleicht.
+3. Konto mit Vermerk: jeder Schreibversuch 403, das Gerät behält alles.
+4. «Weiter nutzen» nach blossem Vermerk: alles kommt an. Nach dem Löschen der Daten war es rot; das behebt die jetzige Fassung (oben, nur am lokalen Postgres).
+5. Kontolöschung mit und ohne B grün, `PGRST202` bestätigt. **Offen:** ob erneutes Löschen nach einem Abbruch genügt.
 
 ## 4. Was niemand geprüft hat
 
@@ -122,14 +133,11 @@ Was dort herauskommen muss:
 - Alte und neue App durcheinander im selben Konto; nur Einzelfälle.
 - Zwei Menschen im selben Bestand (Inhaber und Teamtrainer) mit gleichzeitigen Änderungen; nur Einzelfälle.
 - Zwei Reiter eines Geräts, die gleichzeitig tippen und abgleichen; nur Einzelfälle.
-- Mehr als drei Geräte.
 
 **Keinen Prüffall gefunden** (Suche nach Stichworten in den Prüffällen, kein Beweis des Fehlens)
 - Abgleich in WebKit und Firefox. Alles zum Abgleich lief in Chromium, das iPhone also ungeprüft.
 - Der Browser räumt nur einen Teil des Speichers, etwa die Daten, nicht aber den gemeinsamen Stand.
-- Reise über Zeitzonen: Welcher Tag gilt, wenn zwei Geräte verschiedene Kalendertage haben.
-- Ein Gerät, das Monate aus war, trifft auf endgültig Entferntes und hat eigene ungesendete Änderungen am selben Eintrag.
-- Lesen in mehreren Seiten zu 500, während ein anderes Gerät schreibt, mit sehr grossem Bestand.
+Inzwischen geprüft: Monate aus, Zeitzonen, Lesen in Seiten ([RANDLAGEN.md](RANDLAGEN.md)).
 
 **Nur am nachgebauten oder lokalen Server**
 - Der gehostete Dienst: Zeitgrenzen, Verbindungsabbrüche, Wiederholungen durch Zwischenstellen, Schreiben während einer Sicherung.

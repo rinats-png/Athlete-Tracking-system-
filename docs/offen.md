@@ -17,9 +17,9 @@ Ergebnis: gezielte Korrektur, kein Neubau. [Prüfung](sync/ARCHITEKTURPRUEFUNG.m
 | Bewusst Zurückgestelltes wird nach einer verlorenen Antwort still überschrieben (`tests/inhaltsbeleg.spec.ts`). Auf `4af5f4c2` behoben, der Fall ist dort grün | Fremdprüfung |
 | **Datenverlust bei der Aktualisierung:** Hat die ausgelieferte App eine fremde Änderung verpasst, überschreibt die neue sie im Konto still mit dem alten Wert. [Befund](sync/BEFUND-SEITENLESEN.md), Entwurf mit zwei Zeilen liegt bei | Entwicklung, **vor der Auslieferung** |
 | Lesen in Seiten über 500 Einträge: behoben auf `cloud/p0-nachtrag` (`f3713e50`), gelesen und in Ordnung | Fremdprüfung |
-| Schutzzeile in `20261222100000` aufnehmen (`sync/entwurf-schutzzeile.patch`), solange nichts eingespielt ist: Dann ist die Stelle von B egal | Entwicklung |
 | Bildschirm «Löschung unterbrochen: erneut löschen oder Konto weiter nutzen» fehlt. Voraussetzung für den neuen Aufruf in `delete-account`, nicht für B | Entwicklung |
-| Migration B: [Reihenfolge](sync/EINSPIELREIHENFOLGE.md). Noch offen: ausgelieferte App gegen den Server mit B messen | Sitzung Supabase; Betreiber gibt frei |
+| Migration B: [Reihenfolge und Aufrufe](sync/EINSPIELREIHENFOLGE.md). Neu: legt nach «Konto weiter nutzen» fehlende Zeilen an, die sechs bleiben unverändert. Diese Fassung am echten Stapel nachmessen | Sitzung Supabase; Betreiber gibt frei |
+| Zweites Gerät leert sich nach halber Löschung und «Konto weiter nutzen» still: `my_data_deleted_at()` lesen und den gemeinsamen Stand vergessen, [Aufrufe](sync/EINSPIELREIHENFOLGE.md) | Zahlung/Konto |
 | Tagesregel (`cloud/p0-tagesregel`): in der jetzigen Form nicht freigeben, eine Bedingung fehlt und braucht den Server. [Befund](sync/BEFUND-TAGESREGEL.md) | Entwicklung; ob ohne sie ausgeliefert wird: Betreiber |
 | Seite schliesst zwischen Daten und gemeinsamem Stand: Geleertes kommt zurück. [Entwurf](sync/ENTWURF-ABBRUCH.md) liegt bei und ist gemessen, noch nicht eingebaut | Entwicklung |
 | Vier weitere rote Saaten klären: 9100009, 9100098, 9100345, 9100453 (treten mit dem Entwurf zum Abbruch auf, vermutlich derselbe Tag auf mehreren Geräten) | Entwicklung |
