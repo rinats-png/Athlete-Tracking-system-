@@ -28,7 +28,7 @@ import { ScoreSummary } from '@/features/shared/ScoreSummary'
 import { PerformanceOrb } from '@/components/signature/PerformanceOrb'
 import { ValueCard } from '@/components/signature/ValueCard'
 import { NextTestCard } from '@/components/signature/NextTestCard'
-import { MIN_AXES_FOR_SCORE, performanceScore, unratedAxesBlocking } from '@/domain/performanceScore'
+import { performanceScore, unratedAxesBlocking } from '@/domain/performanceScore'
 import { requirementGap } from '@/domain/requirementGap'
 import { LeverPanel } from './LeverPanel'
 import { BetweenTestsPanel } from './BetweenTestsPanel'
@@ -101,7 +101,7 @@ export function OverviewScreen() {
           .sort((a, b) => (b.score ?? 0) - (a.score ?? 0))
           .slice(0, 2)
           .map((a) => ({ axisId: a.axisId, score: a.score as number }))
-  const unrated = unratedAxesBlocking(axes, MIN_AXES_FOR_SCORE)
+  const unrated = unratedAxesBlocking(axes, 1)
   const score = useMemo(() => performanceScore(axes), [axes])
   const gap = useMemo(() => requirementGap(axes, profile.disciplineId), [axes, profile.disciplineId])
   /**

@@ -177,7 +177,7 @@ export function PerformanceScreen() {
                 {groupOf(gapBasis) && <p className="text-[12px] text-ink-muted">{groupOf(gapBasis)}</p>}
               </>
             ) : (
-              <p className="text-[13px] text-ink-secondary">{unrated > 0 ? t('overview.unrated', { count: unrated }) : t('performance.cards.gapNone')}</p>
+              <p className="text-[13px] text-ink-secondary">{today.anyRated ? t('performance.cards.gapNone') : unrated > 0 ? t('overview.unrated', { count: unrated }) : t('performance.cards.none')}</p>
             )}
           </Card>
           <Card title={t('performance.cards.change')} testId="perf-change">

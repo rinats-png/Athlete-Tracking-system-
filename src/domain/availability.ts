@@ -1,4 +1,4 @@
-import { unratedAxesBlocking } from './performanceScore'
+import { unratedAxesBlocking } from '@/domain/performanceScore'
 import { athleteNames, teamRoster } from '@/domain/athleteName'
 import { readinessScore } from '@/domain/readiness'
 import { radarProfile } from '@/lib/scoring'

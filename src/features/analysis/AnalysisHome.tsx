@@ -11,7 +11,7 @@ import { RadarProfile } from '@/components/charts/RadarProfile'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { RatingWord } from '@/features/shared/RatingScale'
 import { ScoreSummary } from '@/features/shared/ScoreSummary'
-import { MIN_AXES_FOR_SCORE, performanceScore, unratedAxesBlocking } from '@/domain/performanceScore'
+import { performanceScore, unratedAxesBlocking } from '@/domain/performanceScore'
 import { BenchmarkRow } from '@/features/shared/BenchmarkRow'
 import { useLocale } from '@/features/shared/useLocale'
 import { ratingContextOf, disciplineIdsOf } from '@/features/shared/profileContext'
@@ -90,7 +90,7 @@ export function AnalysisHome() {
     )
   }
 
-  const unrated = unratedAxesBlocking(axes, MIN_AXES_FOR_SCORE)
+  const unrated = unratedAxesBlocking(axes, 1)
   const potential = weak[0] ?? axes.find((a) => !a.hasData) ?? null
   const shownStrengths =
     strong.length > 0

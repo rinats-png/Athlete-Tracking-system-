@@ -789,7 +789,7 @@
     "axisNoRatingShort": "ingen referens",
     "axisUnmeasured": "inte mätt ännu",
     "strengths": "Dina styrkor",
-    "unrated": "Mätta axlar utan nivå: {{count}}. Ingen jämförelsegrupp passar dem tillräckligt väl, därför står det inget här ännu.",
+    "unrated": "Mätta axlar utan nivå: {{count}}. De tillgängliga jämförelsevärdena räcker inte till; varje resultat anger skälet.",
     "noStrengths": "Styrkor kräver minst tre mätta axlar.",
     "potential": "Största potential",
     "potentialBody": "Diagnostiken hittills visar störst utrymme för förbättring här.",
@@ -1134,7 +1134,7 @@
     "evidence_one": "från {{count}} mätning",
     "evidence_other": "från {{count}} mätningar",
     "noDiscipline": "Utan vald disciplin finns inget krav att läsa profilen mot. Välj en i din profil.",
-    "unrated": "Mätta, men utan en jämförelsegrupp som passar tillräckligt väl för en nivå:",
+    "unrated": "Mätta, men utan nivå:",
     "tooFew": "Så snart en axel i din disciplin är täckt visar detta var tiden hör hemma.",
     "unmeasured": "Inte mätt ännu — den största okända, inget fynd:",
     "pending": "KYDON har ännu inget mätvärde för detta:",
@@ -1734,6 +1734,7 @@
       "title": "Största mätbara lucka",
       "body": "I den nuvarande profilen ligger den här axeln på percentil {{score}}, vid högt krav i disciplinen. En mätbar lucka är ingen orsak till tävlingsprestationen.",
       "none": "I den nuvarande profilen ligger ingen axel med högt krav under referensens mitt.",
+      "unknown": "Kan inte fastställas ännu.",
       "open": "Till prestationsprofilen"
     },
     "session": {

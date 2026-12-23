@@ -789,7 +789,7 @@
     "axisNoRatingShort": "no reference",
     "axisUnmeasured": "not measured yet",
     "strengths": "Your strengths",
-    "unrated": "Measured axes without a level: {{count}}. No comparison group matches them closely enough, so there is nothing here yet.",
+    "unrated": "Measured axes without a level: {{count}}. The available comparison values are not sufficient for one; each result states the reason.",
     "noStrengths": "Strengths need at least three measured axes.",
     "potential": "Biggest potential",
     "potentialBody": "The diagnostics so far show the largest room for improvement here.",
@@ -1134,7 +1134,7 @@
     "evidence_one": "from {{count}} measurement",
     "evidence_other": "from {{count}} measurements",
     "noDiscipline": "Without a chosen discipline there is no requirement to read the profile against. Choose one in your profile.",
-    "unrated": "Measured, but without a comparison group that matches closely enough for a level:",
+    "unrated": "Measured, but without a level:",
     "tooFew": "As soon as one axis of your discipline is covered, this shows where the time belongs.",
     "unmeasured": "Not measured yet — the biggest unknown, not a finding:",
     "pending": "KYDON has no measure for this yet:",
@@ -1734,6 +1734,7 @@
       "title": "Largest measurable gap",
       "body": "In your current profile this axis is at percentile {{score}}, with a high requirement for the discipline. A measurable gap is not a cause of competition performance.",
       "none": "In your current profile no axis with a high requirement is below the reference midpoint.",
+      "unknown": "Cannot be determined yet.",
       "open": "To the performance profile"
     },
     "session": {

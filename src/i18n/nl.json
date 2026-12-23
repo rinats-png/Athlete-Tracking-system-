@@ -789,7 +789,7 @@
     "axisNoRatingShort": "geen referentie",
     "axisUnmeasured": "nog niet gemeten",
     "strengths": "Je sterke punten",
-    "unrated": "Gemeten assen zonder niveau: {{count}}. Geen vergelijkingsgroep past er precies genoeg bij, daarom staat hier nog niets.",
+    "unrated": "Gemeten assen zonder niveau: {{count}}. De beschikbare vergelijkingswaarden zijn daarvoor niet voldoende; elk resultaat noemt de reden.",
     "noStrengths": "Sterke punten vereisen minstens drie gemeten assen.",
     "potential": "Grootste potentieel",
     "potentialBody": "De diagnostiek tot nu toe toont hier de meeste ruimte voor verbetering.",
@@ -1134,7 +1134,7 @@
     "evidence_one": "uit {{count}} meting",
     "evidence_other": "uit {{count}} metingen",
     "noDiscipline": "Zonder gekozen discipline is er geen eis om het profiel tegen af te lezen. Kies er een in je profiel.",
-    "unrated": "Gemeten, maar zonder vergelijkingsgroep die precies genoeg past voor een niveau:",
+    "unrated": "Gemeten, maar zonder niveau:",
     "tooFew": "Zodra één as van je discipline is gedekt, toont dit waar de tijd thuishoort.",
     "unmeasured": "Nog niet gemeten — de grootste onbekende, geen bevinding:",
     "pending": "Hiervoor heeft KYDON nog geen meetwaarde:",
@@ -1734,6 +1734,7 @@
       "title": "Grootste meetbare kloof",
       "body": "In het huidige profiel ligt deze as op percentiel {{score}}, bij een hoge eis van de discipline. Een meetbare kloof is geen oorzaak van de wedstrijdprestatie.",
       "none": "In het huidige profiel ligt geen as met een hoge eis onder het midden van de referentie.",
+      "unknown": "Nog niet te bepalen.",
       "open": "Naar het prestatieprofiel"
     },
     "session": {

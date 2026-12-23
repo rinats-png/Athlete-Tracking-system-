@@ -789,7 +789,7 @@
     "axisNoRatingShort": "sans référence",
     "axisUnmeasured": "pas encore mesuré",
     "strengths": "Tes points forts",
-    "unrated": "Axes mesurés sans niveau : {{count}}. Aucun groupe de comparaison ne leur correspond assez précisément, c'est pourquoi rien ne s'affiche encore ici.",
+    "unrated": "Axes mesurés sans niveau : {{count}}. Les valeurs de comparaison disponibles ne suffisent pas ; chaque résultat en indique la raison.",
     "noStrengths": "Les points forts demandent au moins trois axes mesurés.",
     "potential": "Plus grand potentiel",
     "potentialBody": "Le diagnostic réalisé montre ici la plus grande marge de progression.",
@@ -1134,7 +1134,7 @@
     "evidence_one": "d'après {{count}} mesure",
     "evidence_other": "d'après {{count}} mesures",
     "noDiscipline": "Sans discipline choisie, il n'y a pas d'exigence pour lire le profil. Choisis-en une dans ton profil.",
-    "unrated": "Mesurés, mais sans groupe de comparaison assez proche pour donner un niveau :",
+    "unrated": "Mesurés, mais sans niveau :",
     "tooFew": "Dès qu'un axe de ta discipline est couvert, ceci montre où le temps est le mieux placé.",
     "unmeasured": "Pas encore mesuré — la plus grande inconnue, pas un constat :",
     "pending": "KYDON n'a pas encore de mesure pour cela :",
@@ -1734,6 +1734,7 @@
       "title": "Plus grand écart mesurable",
       "body": "Dans le profil actuel, cet axe est au centile {{score}}, avec une exigence élevée de la discipline. Un écart mesurable n'est pas la cause de la performance en compétition.",
       "none": "Dans le profil actuel, aucun axe à exigence élevée n'est sous le milieu de la référence.",
+      "unknown": "Pas encore déterminable.",
       "open": "Vers le profil de performance"
     },
     "session": {

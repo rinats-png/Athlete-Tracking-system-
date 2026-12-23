@@ -789,7 +789,7 @@
     "axisNoRatingShort": "sin referencia",
     "axisUnmeasured": "aún sin medir",
     "strengths": "Tus puntos fuertes",
-    "unrated": "Ejes medidos sin nivel: {{count}}. Ningún grupo de comparación coincide lo suficiente con ellos, por eso aquí todavía no aparece nada.",
+    "unrated": "Ejes medidos sin nivel: {{count}}. Los valores de comparación disponibles no bastan; cada resultado indica el motivo.",
     "noStrengths": "Los puntos fuertes necesitan al menos tres ejes medidos.",
     "potential": "Mayor potencial",
     "potentialBody": "El diagnóstico hasta ahora muestra aquí el mayor margen de mejora.",
@@ -1134,7 +1134,7 @@
     "evidence_one": "de {{count}} medición",
     "evidence_other": "de {{count}} mediciones",
     "noDiscipline": "Sin disciplina elegida no hay exigencia contra la que leer el perfil. Elige una en tu perfil.",
-    "unrated": "Medidos, pero sin un grupo de comparación que coincida lo suficiente para dar un nivel:",
+    "unrated": "Medidos, pero sin nivel:",
     "tooFew": "En cuanto un eje de tu disciplina esté cubierto, aquí se muestra dónde va el tiempo.",
     "unmeasured": "Aún sin medir — la mayor incógnita, no un hallazgo:",
     "pending": "KYDON todavía no tiene una medición para esto:",
@@ -1734,6 +1734,7 @@
       "title": "Mayor brecha medible",
       "body": "En el perfil actual este eje está en el percentil {{score}}, con una exigencia alta de la disciplina. Una brecha medible no es la causa del rendimiento en competición.",
       "none": "En el perfil actual ningún eje de exigencia alta está por debajo de la mitad de la referencia.",
+      "unknown": "Aún no determinable.",
       "open": "Al perfil de rendimiento"
     },
     "session": {

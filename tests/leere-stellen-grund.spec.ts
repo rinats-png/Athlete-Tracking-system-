@@ -41,11 +41,13 @@ async function open(page: Page, path: string, over: (a: StoredAthlete) => void =
   data.athletes[0].results = results()
   over(data.athletes[0])
   if (trainer) {
-    const second = emptyAthlete('athlete-2')
-    Object.assign(second, { name: 'Zwei', isSelf: false })
-    Object.assign(second.profile, PROFILE)
-    second.results = results().map((r) => ({ ...r, id: `z${r.id}` }))
-    data.athletes.push(second)
+    for (const n of [2, 3]) {
+      const other = emptyAthlete(`athlete-${n}`)
+      Object.assign(other, { name: `Person ${n}`, isSelf: false })
+      Object.assign(other.profile, PROFILE)
+      other.results = results().map((r) => ({ ...r, id: `p${n}-${r.id}` }))
+      data.athletes.push(other)
+    }
     data.role = 'coach'
   }
   await page.evaluate((store) => {
@@ -64,6 +66,11 @@ test('Rechnung: gemessene Achsen ohne Einstufung zählen nur, solange zu wenige 
   const rated = axes.map((a, i) => (i < 3 ? { ...a, hasData: true, score: 50 } : a))
   expect(unratedAxesBlocking(rated, 3)).toBe(0)
   expect(unratedAxesBlocking(axes.map((a) => ({ ...a, hasData: false })), 3)).toBe(0)
+  // Teilweise eingestuft: Die übrigen gemessenen Achsen sind der Grund.
+  const some = (n: number) => axes.map((a, i) => ({ ...a, hasData: i < 3, score: i < n ? 50 : null }))
+  expect([0, 1, 2, 3].map((n) => unratedAxesBlocking(some(n), 3))).toEqual([3, 2, 1, 0])
+  // Zu wenig gemessen: Auch eingestuft reichte es nicht, der Grund liegt woanders.
+  expect(unratedAxesBlocking(axes.map((a, i) => ({ ...a, hasData: i < 2, score: null })), 3)).toBe(0)
 })
 
 test('Übersicht: Stärken und Anforderungslücke nennen den Grund', async ({ page }) => {
@@ -107,7 +114,38 @@ test('Trainer: Neuzugang ohne Einstufung nennt den Grund', async ({ page }) => {
   await expect(page.getByTestId('newcomer-row').first()).toContainText(REASON)
 })
 
-test('ohne Messungen bleibt der bisherige Hinweis auf fehlende Tests', async ({ page }) => {
-  await open(page, '/performance', (a) => { a.results = [] })
+test('Trainer: Heatmap und Startseite melden nicht «kein Muster», wenn niemand eingestuft ist', async ({ page }) => {
+  await open(page, '/trainer/heatmap', undefined, true)
+  await expect(page.locator('main')).toContainText(REASON)
+  await expect(page.locator('main')).not.toContainText('Kein Muster')
+  await page.goto('/')
+  await expect(page.getByTestId('today-pattern')).toContainText(REASON)
+  await expect(page.getByTestId('today-pattern')).not.toContainText('Kein Muster')
+})
+
+test('nur eine Achse gemessen: der Hinweis auf zu wenige Achsen bleibt', async ({ page }) => {
+  await open(page, '/analyse', (a) => { a.results = a.results.filter((r) => r.testSlug === 'gi_grip_hang') })
+  await expect(page.getByTestId('insights-findings')).toContainText(/\S{4,}/)
+  await expect(page.getByTestId('insights-findings')).not.toContainText(REASON)
+  await page.goto('/bericht')
+  await expect(page.locator('.report-table').first()).toBeVisible()
+  await expect(page.getByTestId('report-unrated')).toHaveCount(0)
+})
+
+test('nur alte Messungen: keine Entwarnung ohne eingestufte Achse', async ({ page }) => {
+  const old = (a: StoredAthlete) => { a.results = a.results.map((r) => ({ ...r, performedAt: new Date(Date.now() - 700 * 86_400_000).toISOString() })) }
+  await open(page, '/performance', old)
+  await expect(page.getByTestId('perf-gap')).toContainText('Noch nicht ermittelbar')
+  await page.goto('/')
+  const gap = page.getByTestId('today-gap')
+  await gap.locator('summary, button').first().click()
+  await expect(gap).toContainText('Noch nicht ermittelbar')
+  await expect(gap).not.toContainText(WRONG)
+})
+
+test('ohne Messungen steht der bisherige Hinweis, nicht der neue Grund', async ({ page }) => {
+  await open(page, '/analyse', (a) => { a.results = [] })
+  await expect(page.locator('main')).toContainText(/\S{4,}/)
+  await expect(page.locator('main')).toContainText(/mess|Test/i)
   await expect(page.locator('main')).not.toContainText(REASON)
 })

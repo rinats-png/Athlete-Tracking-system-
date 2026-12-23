@@ -62,6 +62,7 @@ export function AnalysisDeepDive() {
     () => buildInsights(axes, data.results, data.assessments, data.profile),
     [axes, data.results, data.assessments, data.profile],
   )
+  const balanceUnrated = unratedAxesBlocking(axes, 2)
   const comparisons = useMemo(() => baselineComparisons(data.results), [data.results])
   const regression = useMemo(() => largestRegression(data.results), [data.results])
 
@@ -91,7 +92,7 @@ export function AnalysisDeepDive() {
           <PanelHeader title={t('analysis.balance')} note={t('analysis.balanceHint')} />
           <div className="px-4 py-4">
             {balance.balance == null ? (
-              <p className="text-[13px] text-ink-secondary">{unratedAxesBlocking(axes, 2) > 0 ? t('overview.unrated', { count: unratedAxesBlocking(axes, 2) }) : t('analysis.balanceTooFew')}</p>
+              <p className="text-[13px] text-ink-secondary" data-testid="balance-empty">{balanceUnrated > 0 ? t('overview.unrated', { count: balanceUnrated }) : t('analysis.balanceTooFew')}</p>
             ) : (
               <>
                 <div className="flex items-baseline gap-2">
