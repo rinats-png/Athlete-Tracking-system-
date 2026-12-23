@@ -112,6 +112,22 @@ export function formatDifference(slug: string, difference: number, locale: AppLo
   return `${sign}${shown.value}${shown.unit ? `\u00a0${shown.unit}` : ''}`
 }
 
+/**
+ * Zielwert oder Rest zum Ziel: in der Einheit des Ziels und so genau wie
+ * eingegeben, damit «2810,5» nicht als «2.811» und ein kleiner Rest nicht als
+ * «0» dasteht. `goal` legt fest, ob eine Weite in Metern oder Zentimetern steht.
+ */
+export function formatGoalValue(slug: string, value: number, goal: number, locale: AppLocale): string {
+  const unit = getTest(slug)?.primaryUnit ?? ''
+  if (unit === 's') return formatDifference(slug, value, locale, { near: goal, signed: false })
+  const cm = unit === 'm' && Math.abs(goal) < 10
+  const x = Math.abs(cm ? value * 100 : value)
+  let digits = unit === 'kg' ? 1 : 0
+  while (digits < 2 && Math.abs(Number(x.toFixed(digits)) - x) > 1e-7) digits++
+  const shownUnit = cm ? 'cm' : unit
+  return `${formatNumber(x, locale, digits)}${shownUnit ? `\u00a0${shownUnit}` : ''}`
+}
+
 /** Was ein Vergleich aus `domain/change.ts` an Zahlen trägt. */
 export interface ChangeNumbers {
   changePercent: number | null

@@ -65,8 +65,8 @@ export function AnalysisDeepDive() {
   // Achsen, für die KYDON keinen Messwert hat, sind keine versäumte Messung.
   const unmeasured = balance.unmeasured.filter((id) => !isPendingAxis(id))
   const balanceUnrated = unratedAxesBlocking(axes, 2)
-  const comparisons = useMemo(() => baselineComparisons(data.results), [data.results])
-  const regression = useMemo(() => largestRegression(data.results), [data.results])
+  const comparisons = useMemo(() => baselineComparisons(data.results, ratingContextOf(data.profile)), [data.results, data.profile])
+  const regression = useMemo(() => largestRegression(data.results, ratingContextOf(data.profile)), [data.results, data.profile])
 
   const completed = useMemo(
     () =>
@@ -224,7 +224,7 @@ export function AnalysisDeepDive() {
                         <TrendBadge trend={trend} />
                         <FlagList
                           slug={row.testSlug}
-                          flags={flagsFor(row.current, data.results, data.profile)}
+                          flags={flagsFor(row.current, data.results, data.profile, ratingContextOf(data.profile))}
                           className="mt-1"
                         />
                       </td>

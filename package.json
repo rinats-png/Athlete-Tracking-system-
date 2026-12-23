@@ -10,6 +10,7 @@
     "check:refquellen": "node scripts/buildReferenceBaseForschung.mjs --pruefen && node scripts/buildOpenpowerlifting.mjs --pruefen",
     "check:monatslauf": "cd wissenschaft/lauf && python3 -m unittest discover -s tests",
     "status:referenzen": "node scripts/referenzstatus.mjs",
+    "status:auswertungen": "node scripts/auswertungsarten.mjs",
     "check:engine": "KYDON_NO_SERVER=1 playwright test tests/bewertungsengine.spec.ts --project=phone",
     "build": "npm run check:refbase && tsc -b && vite build",
     "preview": "vite preview",

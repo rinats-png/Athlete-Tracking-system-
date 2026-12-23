@@ -816,7 +816,7 @@
     "why": "Why?",
     "reasons": {
       "never_measured": "This test is still missing from the profile.",
-      "overdue": "The last measurement is older than the set interval.",
+      "overdue": "The last measurement is older than the interval: your setting, otherwise the KYDON default.",
       "feeds_weak_axis": "The test feeds the axis with the largest open information need.",
       "questionable_last": "The last result stands with reservations.",
       "reference": "There is a reference for you — the value can be rated.",
@@ -1793,6 +1793,7 @@
       "retest": {
         "chip": "Retest due",
         "sub": "Last measured on {{date}} · interval {{days}} days",
+        "subDefault": "Last measured on {{date}} · interval {{days}} days (KYDON default)",
         "go": "Measure again"
       },
       "state": {

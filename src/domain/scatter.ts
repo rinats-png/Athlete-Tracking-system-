@@ -1,4 +1,6 @@
-import { changeReport, earlierComparable, onePerDay, ownScatter, readingStep, type ErrorBasis } from '@/domain/change'
+import { earlierComparable, onePerDay, ownScatter, readingStep, type ErrorBasis } from '@/domain/change'
+import { judgedChange } from '@/domain/performanceAssessment'
+import type { RatingContext } from '@/domain/referenceSelection'
 import type { StoredResult } from '@/lib/store/localStore'
 
 /** Die Messschwankung zu einem Ergebnis, so wie das Urteil sie benutzt. */
@@ -12,10 +14,10 @@ export interface Scatter {
   step: number | null
 }
 
-export function scatterOf(results: StoredResult[], result: StoredResult | null, sem: number | null = null): Scatter {
+export function scatterOf(results: StoredResult[], result: StoredResult | null, context: RatingContext): Scatter {
   const none: Scatter = { basis: null, percent: null, absolute: null, step: null }
   if (!result || result.score == null) return none
-  const report = changeReport(results, result, { sem })
+  const report = judgedChange(results, result, context)
   if (report.basis !== 'own') return { ...none, basis: report.basis }
   const own = { ...none, basis: report.basis }
   if (report.typicalErrorPercent != null && report.typicalErrorPercent >= 0.05) return { ...own, percent: report.typicalErrorPercent }

@@ -184,6 +184,13 @@ export interface ReferenceEntry {
    */
   fieldRanking?: boolean
   /**
+   * Die Quelle erhebt selbst den Anspruch einer Norm für genau diese Gruppe und dieses
+   * Protokoll, und das ist fachlich geprüft. Viele Personen allein genügen nicht: ohne
+   * dieses Kennzeichen ist eine Verteilung ein empirischer Vergleich ohne Stufe
+   * (`src/domain/evaluation.ts`). Zurzeit trägt es kein Eintrag.
+   */
+  normative?: boolean
+  /**
    * Belegte Untergrenze der Personenzahl, wo `source.n` fehlt oder etwas
    * anderes zählt als Personen. Sie entscheidet, was gezeigt werden darf
    * (`domain/groupSize.ts`); die Begründung steht in `referencesBase.ts`.

@@ -1,0 +1,82 @@
+import { useMemo } from 'react'
+import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { ArrowRight } from 'lucide-react'
+import { Panel } from '@/components/ui/Panel'
+import { Button } from '@/components/ui/Button'
+import { useLocale } from '@/features/shared/useLocale'
+import { ratingContextOf, reminderSettingsOf } from '@/features/shared/profileContext'
+import { useAppData } from '@/lib/store/AppDataProvider'
+import { assessPerformance } from '@/domain/performanceAssessment'
+import { retestFor, trainingFociOf } from '@/domain/outlook'
+import { planEnabled } from '@/domain/planMode'
+import { formatDate } from '@/lib/format'
+import type { StoredResult } from '@/lib/store/localStore'
+
+/**
+ * Wie es weitergeht: wann wieder messen, wo man selbst nach Training suchen
+ * kann und worauf sich eine Aussage zur Veränderung stützt. Keine
+ * Trainingsempfehlung (`domain/outlook.ts`).
+ */
+export function OutlookPanel({ result }: { result: StoredResult }) {
+  const { t } = useTranslation()
+  const locale = useLocale()
+  const { data, coachMaxAge } = useAppData()
+  const retest = retestFor(data.results, result, reminderSettingsOf(data.profile))
+  const a = useMemo(
+    () => (result.score == null ? null : assessPerformance(data.results, result, { context: ratingContextOf(data.profile), maxAge: coachMaxAge })),
+    [data.results, data.profile, result, coachMaxAge],
+  )
+  const foci = planEnabled() ? trainingFociOf(result.testSlug) : []
+  if (!a) return null
+
+  const { basis, missing } = a.reliable
+  const reliability =
+    basis === 'own' ? t('outlook.reliability.own', { count: a.count - 1 })
+    : basis === 'published' ? t('outlook.reliability.published')
+    : missing > 0 ? t('outlook.reliability.missing', { count: missing })
+    : t('outlook.reliability.none')
+
+  return (
+    <div className="space-y-3" data-testid="outlook">
+      {/* Erneut messen (Vorschau 17B): die dritte Karte, gleich nach Wert und Vergleich. */}
+      <section className="rounded-[var(--radius-card)] bg-[var(--k-tone-ok)] p-[18px] text-[var(--k-tone-ok-ink)]" data-testid="outlook-retest">
+        <div className="flex flex-wrap items-center justify-between gap-x-3">
+          <h2 className="text-[17px] font-bold">{t('result.retestTitle')}</h2>
+          <Link to={`/verlauf/erinnerungen?test=${result.testSlug}`} className="-my-2 inline-flex min-h-11 items-center gap-1 text-[14px] font-semibold text-accent-text">
+            {t('result.planRetest')}
+            <ArrowRight size={15} aria-hidden />
+          </Link>
+        </div>
+        {retest ? (
+          <p className="mt-1 text-[13px] leading-relaxed">
+            <span className="font-semibold">{t(retest.due ? 'outlook.retest.due' : 'outlook.retest.from', { date: formatDate(`${retest.dueDay}T12:00:00`, locale) })}</span>{' '}
+            {t('outlook.retest.own', { days: retest.intervalDays })}
+          </p>
+        ) : (
+          <p className="mt-1 text-[13px] leading-relaxed">{t('outlook.retest.none')}</p>
+        )}
+        <p className="mt-1 text-[13px] leading-relaxed">{t('result.retestBody')}</p>
+      </section>
+      <Panel className="divide-y divide-line px-[18px] text-[13px] leading-relaxed">
+        <section className="py-3.5" data-testid="outlook-reliability">
+          <h2 className="text-[15px] font-semibold">{t('outlook.reliability.title')}</h2>
+          <p className="mt-1 text-ink-secondary">{reliability}</p>
+        </section>
+        {foci.length > 0 && (
+          <section className="py-3.5" data-testid="outlook-training">
+            <h2 className="text-[15px] font-semibold">{t('outlook.training.title')}</h2>
+            <p className="mt-1 text-ink-secondary">{t('outlook.training.hint')}</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {foci.map((f) => (
+                <Button key={f} asChild variant="outline" size="sm">
+                  <Link to={`/suche?ziel=${f}`} data-testid={`outlook-focus-${f}`}>{t('outlook.training.search', { focus: t(`search.focus.${f}`) })}</Link>
+                </Button>
+              ))}
+            </div>
+          </section>
+        )}
+      </Panel>
+    </div>
+  )
+}

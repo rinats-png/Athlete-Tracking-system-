@@ -33,6 +33,7 @@ import { formatDate, formatNumber, formatSigned } from '@/lib/format'
 import { formatReferenceValue, formatResultValue } from '@/lib/resultView'
 import { preparePhoto, type PhotoError } from '@/lib/photo'
 import { EditResultPanel } from './EditResultPanel'
+import { OutlookPanel } from './OutlookPanel'
 import type { ReferenceComparison } from '@/data/references'
 import { readByAi } from '@/data/referencesBase'
 import { REFERENCE_VERSION } from '@/data/referenceModel'
@@ -115,19 +116,7 @@ export function ResultScreen() {
       <ScreenHeader eyebrow={`${t('nav.short.athletePerformance')} / ${t(`categories.${test.category}`)} · ${t('result.measuredOn', { date: formatDate(result.performedAt, locale) })}`} title={pick(test.name, locale)} />
 
       <ResultViews
-        // Erneut messen (Vorschau 17B): die dritte Karte, gleich nach Wert und Vergleich.
-        retest={
-        <div className="rounded-[var(--radius-card)] bg-[var(--k-tone-ok)] p-[18px] text-[var(--k-tone-ok-ink)]">
-          <div className="flex flex-wrap items-center justify-between gap-x-3">
-            <h2 className="text-[17px] font-bold">{t('result.retestTitle')}</h2>
-            <Link to={`/verlauf/erinnerungen?test=${test.slug}`} className="-my-2 inline-flex min-h-11 items-center gap-1 text-[14px] font-semibold text-accent-text">
-              {t('result.planRetest')}
-              <ArrowRight size={15} aria-hidden />
-            </Link>
-          </div>
-          <p className="mt-1 text-[13px] leading-relaxed">{t('result.retestBody')}</p>
-        </div>
-        }
+        retest={<OutlookPanel result={result} />}
         result={result}
         results={data.results}
         rating={rating}
@@ -223,7 +212,7 @@ export function ResultScreen() {
             {!isOutdatedProtocol(result) && <ProtocolLine result={result} documented={protocolSpecFor(result.testSlug) != null} />}
             <ContextLine context={result.context} />
           </div>
-          <GoalBlock testSlug={result.testSlug} />
+          <GoalBlock key={result.testSlug} result={result} />
           <PhotoBlock
             photo={result.photo}
             onChange={(dataUrl) => setResultPhoto(result.id, dataUrl)}

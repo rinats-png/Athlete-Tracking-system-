@@ -1,3 +1,4 @@
+import { ratingContextOf } from '@/domain/referenceSelection'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -20,7 +21,7 @@ import type { StoredResult } from '@/lib/store/localStore'
  * sieht, die er nicht einordnen kann, liest keine Tabelle mehr. Der Satz
  * muss vor der Tabelle kommen, nicht als ihre Fussnote.
  */
-export function MeaningPanel({ result, rating, sem = null }: { result: StoredResult; rating: Rating; /** Literaturwert wie unter «Deine Entwicklung». */ sem?: number | null }) {
+export function MeaningPanel({ result, rating }: { result: StoredResult; rating: Rating }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const { data } = useAppData()
@@ -33,8 +34,8 @@ export function MeaningPanel({ result, rating, sem = null }: { result: StoredRes
         rating,
         results: data.results,
         locale,
-        sem,
         units: profile.unitSystem,
+        context: ratingContextOf(profile),
         nextInput: {
           disciplineId: profile.disciplineId,
           additionalDisciplineIds: profile.additionalDisciplineIds,
@@ -45,7 +46,7 @@ export function MeaningPanel({ result, rating, sem = null }: { result: StoredRes
           results: data.results,
         },
       }),
-    [result, rating, data.results, locale, profile, sem],
+    [result, rating, data.results, locale, profile],
   )
 
   if (lines.length === 0) return null

@@ -1,3 +1,5 @@
+import { ratingContextOf } from '@/domain/referenceSelection'
+import { judgedBetween, judgedChange } from '@/domain/performanceAssessment'
 import { useMemo, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -17,7 +19,7 @@ import { PlanRetest } from './PlanRetest'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
 import { journey } from '@/domain/journey'
-import { changeReport, comparableDevice, comparableResults, judgeAgainst } from '@/domain/change'
+import { comparableDevice, comparableResults } from '@/domain/change'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
 import { DirectionNote } from '@/features/shared/DirectionNote'
 import { sameDevice } from '@/domain/reactionTime'
@@ -89,11 +91,11 @@ export function HistoryHome() {
   const last = points[points.length - 1] ?? null
   const latestShown = shown[shown.length - 1] ?? null
   // Erste gegen letzte Messung im Zeitraum, geurteilt nach der einen Regel aus change.ts.
-  // Nur die eigene Schwankung: ein Literaturwert gilt allein am einzelnen Ergebnis.
-  const judged = shown.length >= 2 ? judgeAgainst(data.results, latestShown!, [shown[0]]) : null
+  const context = ratingContextOf(data.profile)
+  const judged = shown.length >= 2 ? judgedBetween(data.results, latestShown!, [shown[0]], context) : null
   // Schwankung: dieselbe Quelle wie das Urteil über die jüngste Messung.
-  const latestVerdict = latestShown ? changeReport(data.results, latestShown).verdict : null
-  const scatter = scatterOf(data.results, latestShown)
+  const latestVerdict = latestShown ? judgedChange(data.results, latestShown, context).verdict : null
+  const scatter = scatterOf(data.results, latestShown, context)
   // Die Achse steht in derselben Einheit wie der Wert darüber (Zollsystem).
   const scale = test ? chartScale(test.primaryUnit, data.profile.unitSystem, last?.value ?? 0, isFineDistance(test.slug)) : { factor: 1, unit: '' }
   // Farbe nur, wenn auch die belastbare Einordnung der jüngsten Messung ein Urteil hat.

@@ -1,3 +1,4 @@
+import { goalVariantUnclear } from '@/domain/testGoal'
 import { getTest } from '@/data/testCatalog'
 import { MIN_TREND_POINTS } from '@/domain/analytics'
 import { comparableResults, MIN_POINTS_FOR_ERROR, readingStep } from '@/domain/change'
@@ -256,7 +257,12 @@ export function projectableTests(
 ): FormProjection[] {
   const slugs = [...new Set(results.filter((r) => r.score != null).map((r) => r.testSlug))]
   return slugs
-    .map((slug) => projectForm(results, slug, targetDay, goals[slug], asOf))
+    .map((slug) => {
+      // Ein Ziel je Test sagt bei mehreren Messvarianten nicht, für welche es gilt.
+      const own = results.filter((r) => r.testSlug === slug && r.score != null)
+      const unclear = own.some((r) => goalVariantUnclear(own, r))
+      return projectForm(results, slug, targetDay, unclear ? null : goals[slug], asOf)
+    })
     .filter((p) => p.verdict === 'projected')
     .sort(
       (a, b) =>

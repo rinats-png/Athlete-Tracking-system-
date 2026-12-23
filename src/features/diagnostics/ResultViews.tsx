@@ -7,6 +7,7 @@ import { Disclosure } from '@/components/ui/Row'
 import { ChangePill } from '@/components/charts/ChangePill'
 import { DeepChart } from '@/components/charts/DeepChart'
 import { scatterLine } from '@/features/shared/scatterLine'
+import { ratingContextOf } from '@/domain/referenceSelection'
 import { scatterOf } from '@/domain/scatter'
 import { standingText } from '@/features/shared/BenchmarkRow'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
@@ -60,7 +61,8 @@ export function ResultViews({
 }) {
   const { t } = useTranslation()
   const locale = useLocale()
-  const units = useAppData().data.profile.unitSystem
+  const profile = useAppData().data.profile
+  const units = profile.unitSystem
   const test = getTest(result.testSlug)!
   const primary = rating.comparison
   const all = [...(primary ? [primary] : []), ...rating.alternatives]
@@ -75,7 +77,7 @@ export function ResultViews({
 
   // Ein älteres Ergebnis zeigt nur, was bis dahin gemessen war.
   const past = a.series
-  const scatter = scatterOf(results, result, a.reliable.literature?.sem ?? null)
+  const scatter = scatterOf(results, result, ratingContextOf(profile))
   const root = useRef<HTMLDivElement>(null)
   const openReference = () => {
     setView(primaryView!)
@@ -233,7 +235,7 @@ export function ResultViews({
           </Disclosure>
         </div>
       </Panel>
-      <MeaningPanel result={result} rating={rating} sem={a.reliable.literature?.sem ?? null} />
+      <MeaningPanel result={result} rating={rating} />
     </div>
   )
 }

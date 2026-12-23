@@ -1,4 +1,25 @@
 {
+  "evaluation": {
+    "gap": {
+      "no_norm": "No hay ninguna norma verificada para este test.",
+      "no_dataset": "No hay ningún conjunto de datos adecuado para este test.",
+      "first": "Es tu primera medición comparable. La evolución se verá a partir de la siguiente.",
+      "no_goal": "No has fijado ningún objetivo para este test.",
+      "undefined_measure": "Este test no define qué cuenta su valor, por lo que dos resultados no se pueden comparar con seguridad."
+    },
+    "limit": {
+      "protocol_differs": "El protocolo o el grupo de la fuente difiere de tu medición.",
+      "small_sample": "Grupo pequeño, de solo 30 a 49 personas. Su centro sirve únicamente de orientación, sin distancia ni rango.",
+      "center_only": "Para este grupo solo está respaldada la distancia al centro, no un rango.",
+      "coarse_rank": "Con este tamaño de grupo solo está respaldado el cuarto, no un rango exacto.",
+      "outside_range": "Tu valor está fuera de los valores documentados. No hay un rango exacto documentado.",
+      "competition_field": "La comparación es solo con personas que han participado en competiciones.",
+      "low_source_quality": "La fuente es fiable solo de forma limitada para una comparación.",
+      "machine_read": "Los valores se leyeron de la fuente de forma automática y ninguna persona los ha comprobado todavía."
+    },
+    "rank": "Rango de aproximadamente {{rank}} sobre 100, posible entre {{from}} y {{to}}",
+    "rankNote": "El intervalo solo tiene en cuenta el número de personas del grupo, no la variación de tu medición."
+  },
   "observation": {
     "title": "Observaciones",
     "intro": "Cifras que no son rendimiento: recuperación, entorno, sensores, cuerpo, cribado. Se registran y se muestran en el tiempo — pero nunca se valoran ni entran en el perfil de rendimiento.",
@@ -920,7 +941,7 @@
     },
     "nextDate": "Próxima sesión",
     "nextFixed": "Fijada por ti. Anula la sugerencia de la app dondequiera que se muestre la próxima sesión.",
-    "nextSuggested": "La sugerencia de la app según el intervalo habitual. En cuanto elijas una fecha, vale tu elección.",
+    "nextSuggested": "Sugerencia de la app según el valor predeterminado de KYDON. En cuanto elijas una fecha, vale tu elección.",
     "suggested": "Sugerida",
     "fromDocument": "de la lista de fuentes",
     "addedForDiscipline": "añadido",
@@ -1187,13 +1208,13 @@
     "overdueEmpty": "Nada pendiente.",
     "overdueLine": "{{test}} lleva {{weeks}} semanas sin testarse.",
     "intervals": "Intervalos de repetición",
-    "intervalsHint": "Intervalo en días por test. Sin valor aplica el predeterminado de {{days}} días.",
+    "intervalsHint": "Intervalo en días por test. Sin indicación, se aplica el valor predeterminado de KYDON de {{days}} días.",
     "interval": "Intervalo",
     "suggest": "Sugerencia según tu historial: {{days}} días",
     "apply": "Aplicar",
     "noSuggestion": "Una sugerencia aparece a partir de tres mediciones.",
     "dueOn": "pendiente el {{date}}",
-    "default": "Predeterminado",
+    "default": "valor predeterminado de KYDON",
     "calendar": "Descargar archivo de calendario",
     "calendarHint": "Un evento de día completo por cada retest pendiente, con aviso tres días antes. Funciona en cualquier calendario y sin conexión: es la vía fiable.",
     "calendarEmpty": "Aún no hay retest pendiente. En cuanto un test deba repetirse, el archivo estará listo aquí.",
@@ -1826,6 +1847,7 @@
       "quality_flags_recent": "{{count}} de {{total}} mediciones de los últimos 60 días llevan una salvedad.",
       "pr_beyond_noise": "La nueva mejor marca está fuera de tu variación de medición.",
       "pr_within_noise": "La nueva mejor marca aún está dentro de tu variación de medición.",
+      "pr_noise_unknown": "Aún no se sabe si la nueva mejor marca supera la variación de medición.",
       "two_declines_beyond_noise": "Las dos mediciones más recientes están más por debajo de tu nivel anterior de lo que explica tu variación de medición.",
       "week_above_own_level": "Esta semana está un {{pct}} % por encima de tu semana habitual.",
       "load_and_markers": "Semana alta y a la vez {{markers}} marcadores de recuperación fuera de tu rango.",
@@ -6634,12 +6656,24 @@
     "action": "También pueden faltar las pausas y los objetivos de esfuerzo. La causa fue un error anterior al guardar. No se ha borrado nada. Vuelve a crear el plan desde la biblioteca."
   },
   "development": {
+    "literatureMissing": "Para este test existe un error de medición publicado. Aquí todavía no se aplica porque faltan estos datos: {{list}}. En cuanto haya suficientes mediciones tuyas, cuenta tu propia variación.",
+    "literatureGap": {
+      "method": "método de medición",
+      "variant": "ejecución",
+      "attempts": "número de intentos válidos, cuenta el mejor",
+      "equipment": "aparato",
+      "age": "edad",
+      "sex": "sexo",
+      "level": "nivel",
+      "discipline": "deporte"
+    },
     "title": "Tu evolución",
     "count_one": "{{count}} medición comparable.",
     "count_other": "{{count}} mediciones comparables.",
     "otherProtocol": "No contadas porque se midieron de otra forma: {{count}}.",
     "first": "Este es tu valor inicial: {{value}} el {{date}}. Con él comparas todo lo que midas después en las mismas condiciones.",
-    "retest": "Sugerencia: vuelve a medir después de unos {{days}} días. Mismo método, mismo aparato, hora parecida.",
+    "retest": "Vuelve a medir más adelante: mismo método, mismo aparato, hora parecida.",
+    "retestOwn": "Tu intervalo: {{days}} días. Entonces vuelve a medir: mismo método, mismo aparato, hora parecida.",
     "compareWith": "Comparar con",
     "option": {
       "previous": "Última medición",
@@ -6891,7 +6925,7 @@
     "overdue": "vencida",
     "nextBasis": {
       "last_assessment": "{{days}} días después de tu última evaluación completada. El intervalo es un valor por defecto de esta app, no una prescripción de la literatura.",
-      "last_result": "{{days}} días después de tu última medición — aún no hay ninguna evaluación completada.",
+      "last_result": "{{days}} días después de tu última medición — aún no hay ninguna evaluación completada. El intervalo es el valor predeterminado de KYDON.",
       "none": "Aún no hay base para una sugerencia.",
       "planned": "Fijada por ti."
     },
@@ -6910,7 +6944,6 @@
   "dashboard": {
     "greeting": "Perfil de rendimiento",
     "lastAssessment": "Última evaluación",
-    "nextDue": "Próxima evaluación prevista",
     "testsLogged": "Tests registrados",
     "strongest": "Eje más fuerte",
     "weakest": "Mayor brecha",
@@ -6927,7 +6960,6 @@
     "demoNotice": "Datos de demostración — aún sin sesión conectada.",
     "testCount_one": "{{count}} test",
     "testCount_other": "{{count}} tests",
-    "retestHint": "Intervalo recomendado: 4 meses",
     "keyData": "Datos clave",
     "strongestIs": "Eje más fuerte: {{dimension}}",
     "anonymousAthlete": "Atleta",
@@ -7059,7 +7091,7 @@
     "startHint": "Crea una sesión con estos tests. Cada test se inicia por separado; el progreso se conserva.",
     "duration": "Duración estimada: {{minutes}} min",
     "notFound": "Esta batería no existe.",
-    "doneWithin": "Un resultado de los últimos {{days}} días cuenta como medido.",
+    "doneWithin": "Un resultado de los últimos {{days}} días cuenta como medido (valor predeterminado de KYDON).",
     "summary": "Al completarla, la app crea una valoración resumida."
   },
   "calendar": {
@@ -7305,6 +7337,46 @@
     "critical_speed_m_s": {
       "formula": "Pendiente de la recta distancia = CS · tiempo + D′ sobre al menos dos carreras máximas de 2–15 min cada una, la más reciente por distancia, como máximo 90 días antes de la carrera más reciente; en el test de 3 minutos: velocidad media de los últimos 30 s",
       "note": "Validez: error de estimación frente a la cinta 0,14 m/s (Galbraith 2014), no un error de medición entre días de test. CS está de media en torno a un 8 % por encima del MLSS (Nixon et al. 2021) y no es lo mismo. Las carreras de menos de 2 min o de más de 15 min no cuentan, ni tampoco las reconocidas como no máximas. Con dos carreras es una aproximación; el error de estimación no está calculado. Si el resultado está por debajo del 70 % del ritmo de la carrera más larga, no hay valor (límite fijado por KYDON, provisional). D′ es la ordenada en el origen de la misma recta. Repetibilidad según Galbraith: CV 0,4 % (10 corredores)."
+    }
+  },
+  "outlook": {
+    "title": "Cómo seguir",
+    "retest": {
+      "title": "Cuándo repetir el test",
+      "from": "A partir del {{date}}.",
+      "due": "Pendiente desde el {{date}}.",
+      "own": "{{days}} días después de tu última medición, tu propio intervalo.",
+      "none": "No hay un intervalo demostrado para este test. Decide tú cuándo volver a medir.",
+      "change": "Fijar intervalo"
+    },
+    "training": {
+      "title": "Entrenar por tu cuenta",
+      "hint": "No es una recomendación de entrenamiento: KYDON no deduce ejercicios ni carga de un resultado de test. Aquí encuentras contenidos sobre lo que mide este test; tú eliges y ajustas.",
+      "search": "Ver {{focus}}"
+    },
+    "reliability": {
+      "title": "Qué seguridad tiene",
+      "own": "Si algo ha cambiado se juzga según tu propia variación, calculada con {{count}} mediciones anteriores.",
+      "published": "Si algo ha cambiado se juzga según un error de medición publicado, no según tu propia variación.",
+      "missing": "Un solo valor es una instantánea. Mediciones comparables que faltan para juzgar un cambio: {{count}}.",
+      "none": "Todavía no hay base para juzgar un cambio."
+    },
+    "goal": {
+      "time": "Tiempo objetivo",
+      "remaining": "faltan {{amount}}",
+      "one": "Tu valor de partida. El avance hacia el objetivo se verá con la próxima medición.",
+      "close": "La distancia al objetivo es menor que tu variación: una repetición podría salir de otra forma.",
+      "variant": "Has hecho este test de formas distintas, por ejemplo con otra carga, distancia o método de medición. Tu objetivo vale para el test en su conjunto, así que KYDON no lo da por logrado.",
+      "almost": "por muy poco no alcanzado",
+      "other_one": "{{count}} medición de este test registrada de otra forma no cuenta aquí.",
+      "other_other": "{{count}} mediciones de este test registradas de otra forma no cuentan aquí.",
+      "metAtStart": "Tu primera medición ya cumplía este objetivo.",
+      "since": {
+        "better": "La mejora desde tu primera medición supera tu variación.",
+        "worse": "Desde tu primera medición el valor ha empeorado más que tu variación.",
+        "within_noise": "El cambio desde tu primera medición sigue dentro de la variación.",
+        "unknown_error": "Todavía no se puede saber si el cambio desde tu primera medición supera la variación."
+      }
     }
   },
   "competition": {
