@@ -6,6 +6,7 @@ import type { StoredResult } from '@/lib/store/localStore'
 import { incomparableReason } from '@/domain/protocolMatch'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 import { procedureKeys, roundCount, sameProtocol, statedMethod } from '@/domain/protocolMatch'
+import { comparedVariant } from '@/domain/testVariants'
 
 /**
  * Der selbst gesetzte Zielwert eines Tests.
@@ -129,7 +130,7 @@ export function goalVariantUnclear(results: StoredResult[], result: StoredResult
     (r) => r.testSlug === result.testSlug && r.score != null && (r.id === result.id || (!r.protocol?.abortReason?.trim() && !r.protocol?.deviation?.trim())),
   )
   const differ = (read: (r: StoredResult) => unknown) => new Set(all.map(read).filter((v) => v != null)).size > 1
-  return differ(statedMethod) || differ(roundCount) || procedureKeys(result.testSlug).some((key) => differ((r) => r.values[key]))
+  return differ(statedMethod) || differ(roundCount) || procedureKeys(result.testSlug).some((key) => differ((r) => comparedVariant(r.values, key)))
 }
 
 /** Messungen dieses Tests, die nicht wie `result` erfasst sind und deshalb für sein Ziel nicht zählen. */

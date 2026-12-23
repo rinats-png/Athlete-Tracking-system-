@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { openGuest } from './helpers'
-import { askedVariantFields } from '../src/domain/testVariants'
+import { askedVariantFields, variantKeyOf } from '../src/domain/testVariants'
 import { expect, test } from '@playwright/test'
 import { getTest } from '../src/data/testCatalog'
 import { eurReadout, eurMethodMissing } from '../src/domain/combinedMetrics'
@@ -105,4 +105,49 @@ test('T5 am Bildschirm: die Auswahl steht leer da, in der gewählten Sprache', a
   await page.locator('#ergebnis-erfassen input').nth(1).waitFor()
   await page.getByLabel('Zugzahl').fill('40')
   await expect(page.getByTestId('variant-strokeUnit')).toHaveValue('')
+})
+
+test('Keine Rohschlüssel auf Ergebnis und Verlauf bei alten Messungen ohne die neuen Angaben', async ({ page }) => {
+  await openGuest(page)
+  const alt = (id: string, testSlug: string, values: Record<string, number>, metrics: Record<string, number>) => ({
+    id,
+    testSlug,
+    values,
+    metrics,
+    score: Object.values(metrics)[0],
+    performedAt: '2026-01-05T10:00:00.000Z',
+    createdAt: '2026-01-05T10:00:00.000Z',
+    note: '',
+    photo: null,
+  })
+  const results = [
+    alt('kraft', 'strength_10rm', { squat10RmKg: 100, press10RmKg: 60 }, { total10RmKg: 160 }),
+    alt('tragen', 'farmers_carry', { durationSeconds: 40, loadKg: 40, distanceM: 40 }, { durationSeconds: 40 }),
+    alt('ruecken', 'swim_100m_backstroke', { durationSeconds: 80, poolLengthM: 25, strokeCount: 40 }, { durationSeconds: 80, strokes_per_100m: 40 }),
+  ]
+  await page.evaluate((list) => {
+    const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    store.athletes[0].results = list
+    localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+  }, results)
+  const bereiche = [...new Set(['de', 'de.extra'].flatMap((f) => Object.keys(JSON.parse(readFileSync(`src/i18n/${f}.json`, 'utf8')))))]
+  const roh = new RegExp(`(?<![\\w./-])(${bereiche.join('|')})\\.[a-zA-Z][\\w.]*`, 'g')
+  for (const r of results) {
+    for (const path of [`/ergebnis/${r.id}`, `/verlauf/test/${r.testSlug}`, '/verlauf', '/verlauf/werte']) {
+      await page.goto(path, { waitUntil: 'domcontentloaded' })
+      await page.locator('h1').first().waitFor()
+      await page.waitForTimeout(400)
+      expect((await page.locator('body').innerText()).match(roh) ?? [], `${r.testSlug} ${path}`).toEqual([])
+    }
+  }
+})
+
+test('Tragetest nach fester Vorschrift: eine zusätzliche Angabe zur Zählweise trennt nichts; «Je Hand» in allen Sprachen', () => {
+  const tragen = (values: Record<string, number>) => res('farmers_carry', { durationSeconds: 40, carryForm: 1, ...values })
+  expect(sameProtocol(tragen({ loadBasis: 1 }), tragen({}))).toBe(true)
+  expect(sameProtocol(tragen({ loadBasis: 1 }), tragen({ loadBasis: 2 }))).toBe(true)
+  expect(variantKeyOf(tragen({ loadBasis: 1 }))).toBe(variantKeyOf(tragen({})))
+  const einzahl = { de: 'Je Hand', en: 'Per hand', da: 'Pr. hånd', es: 'Por mano', fr: 'Par main', nb: 'Per hånd', nl: 'Per hand', sv: 'Per hand' }
+  for (const [lang, text] of Object.entries(einzahl)) expect(JSON.parse(readFileSync(`src/i18n/${lang}.extra.json`, 'utf8')).variants.loadBasis['1'], lang).toBe(text)
+  expect(formulaFor('run_taper_projection')!.note).toContain('KYDON-Regel: Gerechnet wird bis zum Vortag')
 })

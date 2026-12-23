@@ -1,5 +1,6 @@
 import { unverifiable } from '@/domain/storedRules'
 import { brickPace, impossibleEntry } from '@/domain/entryHints'
+import { comparedVariant } from '@/domain/testVariants'
 import { entryConflict } from '@/domain/variantCheck'
 import { sameDevice } from '@/domain/reactionTime'
 import { PRESET_METHODS, PROTOCOL_VERSION } from '@/data/protocolV1'
@@ -183,7 +184,7 @@ export function protocolKey(result: StoredResult): string {
     hasTransitions(result),
     // Unbekannte Vorgabe oder unmögliche Zeit: nur sich selbst gleich.
     incomparableReason(result) ? result.id : null,
-    ...variantKeys(result.testSlug).map((key) => result.values[key] ?? null),
+    ...variantKeys(result.testSlug).map((key) => comparedVariant(result.values, key)),
   ])
 }
 

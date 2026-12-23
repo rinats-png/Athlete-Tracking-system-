@@ -269,7 +269,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'published',
     formula: 'Ab 14 Tagen vor dem Rennen Last 55 % der mittleren Tageslast der letzten 28 Tage, Formmodell wie run_form_banister',
     reference: 'Bosquet et al. (2007), Effects of tapering on performance: a meta-analysis, Med Sci Sports Exerc 39(8):1358–1365',
-    note: 'Bosquet: zwei Wochen, Umfang um 41–60 % gesenkt, Intensität gehalten. Die Absenkung in einem Schritt statt exponentiell ist eine Vereinfachung dieser App; die Zahl ist eine Modellprojektion, keine Vorgabe. Wird zurzeit auf keinem Bildschirm angezeigt. Gerechnet wird bis zum Vortag; die Last am Renntag zählt nicht.',
+    note: 'Bosquet: zwei Wochen, Umfang um 41–60 % gesenkt, Intensität gehalten. Die Absenkung in einem Schritt statt exponentiell ist eine Vereinfachung dieser App; die Zahl ist eine Modellprojektion, keine Vorgabe. Wird zurzeit auf keinem Bildschirm angezeigt. KYDON-Regel: Gerechnet wird bis zum Vortag; die Last am Renntag zählt nicht.',
   },
   {
     metricKey: 'lactate_threshold_4mmol',

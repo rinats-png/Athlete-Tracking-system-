@@ -1,7 +1,7 @@
 {
   "variants": {
     "loadBasis": {
-      "1": "Eén hand",
+      "1": "Per hand",
       "2": "Beide handen samen"
     },
     "strokeUnit": {
@@ -4950,7 +4950,6 @@
       "flip": "Camera wisselen",
       "stats": "{{fps}} herkenningen/s · {{ms}} ms",
       "quality": {
-    "exerciseUnknown": "Squat- of drukoefening niet opgegeven of ‘anders’: de som wordt nergens mee vergeleken.",
         "title": "Beeld",
         "hint": "Let op",
         "over": "Te licht – niet tegen het licht in filmen",
@@ -7571,7 +7570,7 @@
     },
     "run_taper_projection": {
       "formula": "Vanaf 14 dagen voor de wedstrijd belasting 55 % van de gemiddelde dagbelasting van de laatste 28 dagen, vormmodel zoals run_form_banister",
-      "note": "Bosquet: twee weken, omvang met 41–60 % verlaagd, intensiteit behouden. De verlaging in één stap in plaats van exponentieel is een vereenvoudiging van deze app; het getal is een modelprojectie, geen voorschrift. Wordt momenteel op geen enkel scherm getoond. Er wordt gerekend tot en met de dag ervoor; de belasting op de wedstrijddag telt niet mee.",
+      "note": "Bosquet: twee weken, omvang met 41–60 % verlaagd, intensiteit behouden. De verlaging in één stap in plaats van exponentieel is een vereenvoudiging van deze app; het getal is een modelprojectie, geen voorschrift. Wordt momenteel op geen enkel scherm getoond. KYDON-regel: Er wordt gerekend tot en met de dag ervoor; de belasting op de wedstrijddag telt niet mee.",
       "reference": "Bosquet et al. (2007), Effects of tapering on performance: a meta-analysis, Med Sci Sports Exerc 39(8):1358–1365"
     },
     "lactate_threshold_4mmol": {
@@ -7770,6 +7769,7 @@
     "boscoFlight": "De gemiddelde vluchttijd per sprong is onrealistisch lang. Controleer de vluchttijd en het aantal sprongen."
   },
   "quality": {
+    "exerciseUnknown": "Squat- of drukoefening niet opgegeven of ‘anders’: de som wordt nergens mee vergeleken.",
     "partialReps": "Meer dan 2 losse herhalingen kan niet: de derde maakt de ronde vol. Geen vergelijking.",
     "roundGap": "Er ontbreekt een ronde in de reeks. Vul die aan; tot dan wordt er niet vergeleken.",
     "powerOrder": "De vermogens spreken elkaar tegen: laagste ≤ gemiddelde ≤ piek. Geen vergelijking.",

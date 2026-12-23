@@ -1,7 +1,7 @@
 {
   "variants": {
     "loadBasis": {
-      "1": "Eine Hand",
+      "1": "Je Hand",
       "2": "Beide Hände zusammen"
     },
     "strokeUnit": {
@@ -4950,7 +4950,6 @@
       "flip": "Kamera wechseln",
       "stats": "{{fps}} Erkennungen/s · {{ms}} ms",
       "quality": {
-    "exerciseUnknown": "Kniebeuge- oder Drückübung nicht angegeben oder «andere»: Die Summe wird mit nichts verglichen.",
         "title": "Aufnahme",
         "hint": "Hinweis",
         "over": "Zu hell – nicht ins Licht filmen",
@@ -7571,7 +7570,7 @@
     },
     "run_taper_projection": {
       "formula": "Ab 14 Tagen vor dem Rennen Last 55 % der mittleren Tageslast der letzten 28 Tage, Formmodell wie run_form_banister",
-      "note": "Bosquet: zwei Wochen, Umfang um 41–60 % gesenkt, Intensität gehalten. Die Absenkung in einem Schritt statt exponentiell ist eine Vereinfachung dieser App; die Zahl ist eine Modellprojektion, keine Vorgabe. Wird zurzeit auf keinem Bildschirm angezeigt. Gerechnet wird bis zum Vortag; die Last am Renntag zählt nicht.",
+      "note": "Bosquet: zwei Wochen, Umfang um 41–60 % gesenkt, Intensität gehalten. Die Absenkung in einem Schritt statt exponentiell ist eine Vereinfachung dieser App; die Zahl ist eine Modellprojektion, keine Vorgabe. Wird zurzeit auf keinem Bildschirm angezeigt. KYDON-Regel: Gerechnet wird bis zum Vortag; die Last am Renntag zählt nicht.",
       "reference": "Bosquet et al. (2007), Effects of tapering on performance: a meta-analysis, Med Sci Sports Exerc 39(8):1358–1365"
     },
     "lactate_threshold_4mmol": {
@@ -7770,6 +7769,7 @@
     "boscoFlight": "Die mittlere Flugzeit je Sprung ist unrealistisch lang. Bitte Flugzeit und Zahl der Sprünge prüfen."
   },
   "quality": {
+    "exerciseUnknown": "Kniebeuge- oder Drückübung nicht angegeben oder «andere»: Die Summe wird mit nichts verglichen.",
     "partialReps": "Mehr als 2 Restwiederholungen gibt es nicht: die dritte schliesst die Runde. Ohne Vergleich.",
     "roundGap": "In der Rundenfolge fehlt eine Runde. Trage sie nach; bis dahin wird nicht verglichen.",
     "powerOrder": "Die Leistungen widersprechen sich: Tief ≤ Mittel ≤ Spitze. Ohne Vergleich.",

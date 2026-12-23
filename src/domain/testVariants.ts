@@ -55,9 +55,16 @@ export function parseVariants(testSlug: string, text: string): Record<string, nu
   )
 }
 
+/**
+ * Die Angabe, wie sie im Vergleich zählt: wo die Frage nichts beschreibt (Zählweise bei der festen
+ * Vorschrift des Tragetests), gilt ein trotzdem gespeicherter Wert als nicht vorhanden.
+ */
+export const comparedVariant = (values: Record<string, number | null | undefined>, key: string): number | null =>
+  VARIANT_ASKED_WHEN[key]?.(values) === false ? null : (values[key] ?? null)
+
 /** Gleicher Text = gleiche Variante; unbekannt ist nur sich selbst gleich. */
 export const variantKeyOf = (result: Measured): string =>
-  variantFieldsOf(result.testSlug).filter(({ key }) => !VARIANT_NOT_SEPARATING.has(key)).map(({ key }) => result.values?.[key] ?? '').join('/')
+  variantFieldsOf(result.testSlug).filter(({ key }) => !VARIANT_NOT_SEPARATING.has(key)).map(({ key }) => comparedVariant(result.values ?? {}, key) ?? '').join('/')
 
 /** Die Varianten dieses Tests aus einer Wertemenge, für Stationen mit einer Wahl für alle. */
 export const variantValues = (testSlug: string, values: Record<string, number | null>): Record<string, number> =>

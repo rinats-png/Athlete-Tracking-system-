@@ -1,7 +1,7 @@
 {
   "variants": {
     "loadBasis": {
-      "1": "Une main",
+      "1": "Par main",
       "2": "Les deux mains ensemble"
     },
     "strokeUnit": {
@@ -4950,7 +4950,6 @@
       "flip": "Changer de caméra",
       "stats": "{{fps}} détections/s · {{ms}} ms",
       "quality": {
-    "exerciseUnknown": "Squat ou exercice de développé non indiqué ou « autre » : la somme n’est comparée à rien.",
         "title": "Image",
         "hint": "Remarque",
         "over": "Trop clair – ne filme pas face à la lumière",
@@ -7571,7 +7570,7 @@
     },
     "run_taper_projection": {
       "formula": "À partir de 14 jours avant la course, charge de 55 % de la charge quotidienne moyenne des 28 derniers jours, modèle de forme comme run_form_banister",
-      "note": "Bosquet : deux semaines, volume réduit de 41–60 %, intensité maintenue. La réduction en une seule étape au lieu d’une réduction exponentielle est une simplification de cette application ; le chiffre est une projection du modèle, pas une consigne. N’est actuellement affiché sur aucun écran. Le calcul va jusqu’à la veille ; la charge du jour de la course ne compte pas.",
+      "note": "Bosquet : deux semaines, volume réduit de 41–60 %, intensité maintenue. La réduction en une seule étape au lieu d’une réduction exponentielle est une simplification de cette application ; le chiffre est une projection du modèle, pas une consigne. N’est actuellement affiché sur aucun écran. Règle KYDON : Le calcul va jusqu’à la veille ; la charge du jour de la course ne compte pas.",
       "reference": "Bosquet et al. (2007), Effects of tapering on performance: a meta-analysis, Med Sci Sports Exerc 39(8):1358–1365"
     },
     "lactate_threshold_4mmol": {
@@ -7770,6 +7769,7 @@
     "boscoFlight": "Le temps de vol moyen par saut est d’une longueur irréaliste. Vérifie le temps de vol et le nombre de sauts."
   },
   "quality": {
+    "exerciseUnknown": "Squat ou exercice de développé non indiqué ou « autre » : la somme n’est comparée à rien.",
     "partialReps": "Il ne peut pas rester plus de 2 répétitions : la troisième complète le tour. Aucune comparaison.",
     "roundGap": "Un round manque dans la suite. Ajoute-le ; d’ici là, aucune comparaison.",
     "powerOrder": "Les puissances se contredisent : minimale ≤ moyenne ≤ maximale. Aucune comparaison.",

@@ -1,7 +1,7 @@
 {
   "variants": {
     "loadBasis": {
-      "1": "Én hånd",
+      "1": "Per hånd",
       "2": "Begge hender til sammen"
     },
     "strokeUnit": {
@@ -4950,7 +4950,6 @@
       "flip": "Bytt kamera",
       "stats": "{{fps}} gjenkjenninger/s · {{ms}} ms",
       "quality": {
-    "exerciseUnknown": "Knebøy- eller pressøvelse ikke oppgitt eller «annen»: summen sammenlignes ikke med noe.",
         "title": "Bilde",
         "hint": "Merk",
         "over": "For lyst – ikke film mot lyset",
@@ -7571,7 +7570,7 @@
     },
     "run_taper_projection": {
       "formula": "Fra 14 dager før løpet belastning 55 % av gjennomsnittlig dagsbelastning de siste 28 dagene, formmodell som run_form_banister",
-      "note": "Bosquet: to uker, volum redusert med 41–60 %, intensiteten holdt. Å redusere i ett trinn i stedet for eksponentielt er en forenkling i denne appen; tallet er en modellprojeksjon, ikke en føring. Vises for tiden ikke på noen skjerm. Det regnes til og med dagen før; belastningen på konkurransedagen teller ikke.",
+      "note": "Bosquet: to uker, volum redusert med 41–60 %, intensiteten holdt. Å redusere i ett trinn i stedet for eksponentielt er en forenkling i denne appen; tallet er en modellprojeksjon, ikke en føring. Vises for tiden ikke på noen skjerm. KYDON-regel: Det regnes til og med dagen før; belastningen på konkurransedagen teller ikke.",
       "reference": "Bosquet et al. (2007), Effects of tapering on performance: a meta-analysis, Med Sci Sports Exerc 39(8):1358–1365"
     },
     "lactate_threshold_4mmol": {
@@ -7770,6 +7769,7 @@
     "boscoFlight": "Gjennomsnittlig flytid per hopp er urealistisk lang. Sjekk flytiden og antall hopp."
   },
   "quality": {
+    "exerciseUnknown": "Knebøy- eller pressøvelse ikke oppgitt eller «annen»: summen sammenlignes ikke med noe.",
     "partialReps": "Det kan ikke være mer enn 2 ekstra repetisjoner: den tredje fullfører runden. Ingen sammenligning.",
     "roundGap": "Det mangler en runde i rekkefølgen. Legg den til; inntil da sammenlignes det ikke.",
     "powerOrder": "Effektverdiene motsier hverandre: laveste ≤ snitt ≤ topp. Ingen sammenligning.",

@@ -1,7 +1,7 @@
 {
   "variants": {
     "loadBasis": {
-      "1": "One hand",
+      "1": "Per hand",
       "2": "Both hands together"
     },
     "strokeUnit": {
@@ -4950,7 +4950,6 @@
       "flip": "Switch camera",
       "stats": "{{fps}} detections/s · {{ms}} ms",
       "quality": {
-    "exerciseUnknown": "Squat or press exercise not stated or “other”: the total is not compared with anything.",
         "title": "Picture",
         "hint": "Note",
         "over": "Too bright – don’t film into the light",
@@ -7571,7 +7570,7 @@
     },
     "run_taper_projection": {
       "formula": "From 14 days before the race, load 55 % of the mean daily load of the last 28 days, form model as run_form_banister",
-      "note": "Bosquet: two weeks, volume reduced by 41–60 %, intensity maintained. Reducing in one step instead of exponentially is a simplification made by this app; the number is a model projection, not a prescription. Currently not shown on any screen. The calculation runs to the day before; the load on race day does not count.",
+      "note": "Bosquet: two weeks, volume reduced by 41–60 %, intensity maintained. Reducing in one step instead of exponentially is a simplification made by this app; the number is a model projection, not a prescription. Currently not shown on any screen. KYDON rule: The calculation runs to the day before; the load on race day does not count.",
       "reference": "Bosquet et al. (2007), Effects of tapering on performance: a meta-analysis, Med Sci Sports Exerc 39(8):1358–1365"
     },
     "lactate_threshold_4mmol": {
@@ -7770,6 +7769,7 @@
     "boscoFlight": "The mean flight time per jump is unrealistically long. Please check the flight time and the number of jumps."
   },
   "quality": {
+    "exerciseUnknown": "Squat or press exercise not stated or “other”: the total is not compared with anything.",
     "partialReps": "There cannot be more than 2 extra repetitions: the third completes the round. No comparison.",
     "roundGap": "A round is missing from the sequence. Add it; until then there is no comparison.",
     "powerOrder": "The power values contradict each other: minimum ≤ mean ≤ peak. No comparison.",
