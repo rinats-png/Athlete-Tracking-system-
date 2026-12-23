@@ -9,7 +9,7 @@ Stand: 23. Dezember 2026
 
 ## Stand 23.12. — Ruhetag mit einem Fingertipp (Zweig `cloud/b-ruhetag`)
 
-Gebaut (Betreiberentscheidung Nr. 5, Kriterien A23): Ruhetag in Übersicht und Tagebuch setzen und zurücknehmen, auch für frühere Tage; Training am selben Tag hebt ihn sichtbar auf; der Wochenbericht trennt Training, Ruhetag und «nichts dokumentiert». Feld `restDay`, Schema 55. **Nicht abgenommen.**
+Gebaut (Betreiberentscheidung Nr. 5, Kriterien A23): Ruhetag in Übersicht und Tagebuch setzen und zurücknehmen, auch für frühere Tage; Training am selben Tag hebt ihn sichtbar auf; der Wochenbericht trennt Training, Ruhetag und «nichts dokumentiert». Feld `restDay`, Schema 55. Unabhängige Gegenprüfung, zweite Runde: **ja für die Übernahme des Zweigs** (kein echter Server, keine Vollsuite; keine Abnahme der Synchronisation).
 
 Befund zu alten Einträgen: Ein Tagebucheintrag ohne Einheit zählte bisher als Ruhetag (`loadDiary` in `src/domain/diary.ts`, ebenso `dailyFuelNeed` in `src/domain/fueling.ts`). Das Tagebuch hat dabei nie nach «kein Training» gefragt (`src/features/diary/DiaryScreen.tsx`: nur «Einheit hinzufügen»). Solche Einträge gelten deshalb jetzt als **fehlende Angabe**, nicht als Null. Folge: Bei vorhandenen Beständen fehlen Belastungsverhältnis, Monotonie, Strain und Wochenvergleich, bis die Ruhetage angetippt sind. `origin/main` kannte die alte Regel nicht (dort zählt jede Summe ohne Lückenprüfung), sie lag nur auf den Cloud-Zweigen.
 
@@ -21,6 +21,14 @@ Befund zu alten Einträgen: Ein Tagebucheintrag ohne Einheit zählte bisher als 
 | Schema 54 (Rolle «Beides») beim Zusammenführen: Stufe 53→54 davorsetzen und die Ruhetag-Stufe auf 54→55 ändern, sonst läuft nur eine von beiden | Koordination |
 | **Vor Auslieferung klären:** Die ausgelieferte Fassung (Schema 42) kennt den Ruhetag nicht. Laut Gegenprüfung schreibt sie ohne Schemaprüfung an den Server und löscht dabei Einträge, die nur den Ruhetag tragen; er ist dann auch auf neueren Geräten weg. Die frühere Zeile («ein neueres Gerät behält es») galt nur für das Zusammenführen auf dem neueren Gerät | Betreiber, Entscheidung Nr. 3 |
 | Importierte Aktivitäten liegen nur auf dem Gerät, das sie eingelesen hat. Auf anderen Geräten und beim Trainer bleibt der Ruhetag dieses Tages deshalb stehen | zur Kenntnis |
+
+Nach der Gegenprüfung offen, kann warten:
+
+1. `/belastung`: Einheiten ohne RPE stehen als «0 AU» mit «Datenmenge: hoch» (`sumWindow` in `src/domain/load.ts`; bestand schon vorher).
+2. `brief.load.unknown` sagt «kein Tag mit Einheit oder Ruhetag», auch wenn Einheiten ohne RPE da sind; besser «kein vollständig belegter Tag».
+3. Tagebuch über Mitternacht: Der gewählte Tag bleibt der alte, der zweite Tipp schreibt sichtbar auf «Gestern».
+4. Energie-Tipp in der Übersichtskarte wird direkt nach Mitternacht ohne Hinweis verworfen.
+5. Französisch: «UA» und «AU» gemischt.
 
 ## Stand 22.12., abends — Mehrere Konten an einem Gerät (Zweig `cloud/p0-gesamt`)
 
