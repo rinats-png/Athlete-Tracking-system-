@@ -64,6 +64,8 @@ A1 und A2 sind dort auf eigenem Weg erledigt; `entwurf-geraet.patch` gilt nur f�
 | **A6** Gesendetes offen und dort wieder der alte Stand: fragen | `inhaltsbeleg`, alle 12 Fälle | gering. Nach einer verlorenen Antwort gibt es manchmal eine Frage mehr |
 | **A7** Abbruch zwischen Daten und gemeinsamem Stand erkennen | 8000428, wohl auch 8000326 und 8000854 | klein, [Entwurf](ENTWURF-ABBRUCH.md) gemessen |
 
+**Überholt:** Der Bearbeiter hat A5 und A6 auf `4af5f4c2` selbst gelöst, an einer Stelle besser als dieser Entwurf ([Urteil](RANDLAGEN.md)). Nicht mehr verwenden.
+
 A5 und A6: [entwurf-inhaltsbeleg.patch](entwurf-inhaltsbeleg.patch) gegen `ac5393c4`, 19 Zeilen dazu, 10 weg.
 
 **Warnung zu A7:** Der naheliegende Weg, das Geholte vor dem Speichern zu vermerken, ist gefährlich. In meiner ersten Fassung wurden damit
