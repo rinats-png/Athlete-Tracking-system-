@@ -2,7 +2,7 @@
 
 Stand 23.12.2026, gelesen gegen `cloud/basis-6` (b0422423). Gelesen von einer KI-Sitzung, **keine fachliche Freigabe**. Alle sechs Regeln bleiben `DRAFT_UNREVIEWED`. Geändert wurde nichts, das Dokument schlägt nur vor.
 
-Teil 1 bis 4 entstanden, **bevor** `cloud/s-volltexte` geöffnet wurde. Der Vergleich steht in Teil 5 und kam in einem eigenen Commit dazu.
+Teil 1 bis 4 entstanden, **bevor** `cloud/s-volltexte` geöffnet wurde (Commit 41c6b2d7). Der Vergleich in Teil 5 kam danach dazu. Was sich dabei an Teil 1 bis 4 geändert hat, steht in Teil 6.
 
 ## 1 Ergebnis
 
@@ -15,11 +15,12 @@ Teil 1 bis 4 entstanden, **bevor** `cloud/s-volltexte` geöffnet wurde. Der Verg
 | MR_TS19 Hypertrophie | Grgic misst Kraft, nicht Muskelmasse | direkt | Grgic nicht als Beleg führen; «direkt» hängt allein an Schoenfeld 2017 |
 | MR_TS22 Polarisiert 80/20 | Kein Vorteil bei Zeitfahren, Zeit bis zur Erschöpfung und Schwelle; kleiner Vorteil bei VO₂max | verwandt | verwandt behalten, in vier Laufplänen und Allround nicht «direkt» |
 
-Drei Punkte wiegen am meisten:
+Vier Punkte wiegen am meisten:
 
 1. **MR_K6 steht im Powerlifting-Plan auf «direkt»**, die Quelle hat aber keine Kraftsportler untersucht.
 2. **Der Lastbereich von MR_TS8 und MR_K2 ist mit Ralston nicht belegt.** Die Studien dort lagen bei 73,5 bis 85 % 1RM, im Mittel 78,2 %. Die zweite Quelle (Rhea 2003, nur Kurzfassung gelesen) nennt für Trainierte 80 %, für Untrainierte 60 %.
-3. **Mehrere Pläne halten die Regel nicht ein, die sie nennen** (Teil 4).
+3. **MR_TS19 erscheint in allen 16 Plänen als «direkt»**, auch in reinen Laufplänen, obwohl eine der zwei Quellen Muskelaufbau nicht untersucht hat.
+4. **Mehrere Pläne halten die Regel nicht ein, die sie nennen** (Teil 4).
 
 ## 2 Was gelesen wurde
 
@@ -64,7 +65,7 @@ Abbildungen und Zusatzdateien wurden nicht gelesen. MR_L7 nennt dieselben zwei Q
 
 **Unsere Aussage:** TS8: 85–95 % 1RM, 1–5 Wiederholungen, 1–6 Sätze, 180–420 s Pause, 2–3-mal je Woche, 6–12 Wochen. K2: 85–92 %, 3–5 Sätze, 180–300 s Pause, 6 h Abstand zu hartem Sparring.
 
-**Untersucht:** 9 Studien, 223 Männer, im Mittel 23,4 Jahre, 4 Studien mit Trainierten, 5 mit Untrainierten. Verglichen wurden **wöchentliche Sätze je Übung**, nicht Lasten. Last 73,5 bis 85 % 1RM (Mittel 78,2), im Mittel 8,8 Wiederholungen, 6 bis 26 Wochen laut Tabelle, 2 bis 4 Einheiten je Woche. Keine Frauen, keine Kampfsportler.
+**Untersucht:** 9 Studien, 223 Männer, im Mittel 23,4 Jahre, 4 Studien mit Trainierten, 5 mit Untrainierten. Verglichen wurden **wöchentliche Sätze je Übung**, nicht Lasten. Last je Studie im Mittel 73,5 bis 85 % 1RM (Gesamtmittel 78,2; eine Studie reichte von 63 bis 93 %), im Mittel 8,8 Wiederholungen (dieselbe Studie 3 bis 18), 6 bis 26 Wochen laut Tabelle, 2 bis 4 Einheiten je Woche. Keine Frauen, keine Kampfsportler.
 
 **Trägt:** Mehr Wochensätze bringen etwas mehr Kraft (Unterschied 0,18; 0,06 bis 0,30). Bei Mehrgelenkübungen 0,18 (0,01 bis 0,34). Häufigkeit und Dauer liegen im untersuchten Rahmen.
 
@@ -105,13 +106,15 @@ Abbildungen und Zusatzdateien wurden nicht gelesen. MR_L7 nennt dieselben zwei Q
 - Kein Vorteil bei Zeitfahren (−0,01), Zeit bis zur Erschöpfung (0,30; −0,20 bis 0,79) und Leistung an der Schwelle (0,04).
 - Der Vorteil zeigt sich nur unter 12 Wochen und nur bei hoch Trainierten. Beides lässt sich laut Arbeit nicht trennen. Ab 12 Wochen 0,04, bei Trainierten 0,08.
 - Gegen keine einzelne andere Verteilung (Schwelle, Pyramide, HIIT) ist ein Vorteil gesichert.
-- 14 Studien nennen die Verteilung der polarisierten Gruppe. In 5 lag der niedrige Anteil klar zwischen 80 und 90 %, in 3 am Rand, in 6 ausserhalb (68 bis 93 %). Stöggl & Sperlich, unsere zweite Quelle, kam auf 68 / 6 / 26 %. Das ist nicht 80/20.
+- 14 Studien nennen die Verteilung der polarisierten Gruppe. In 5 lag der niedrige Anteil bei 80 bis 90 %, in 3 am Rand, in 6 ausserhalb (68 bis 93 %). Stöggl & Sperlich, unsere zweite Quelle, kam auf 68 / 6 / 26 %. Das ist nicht 80/20.
 
 **Kennzeichen:** «verwandt» ist richtig. «Direkt» ist es in keinem Plan, am wenigsten bei Einsteigern.
 
 ## 4 Kennzeichen und Einhaltung je Plan
 
 Die Planseite zeigt das Kennzeichen der **Regel** (`evidence_default`, `ProgramDetailScreen.tsx:199`). Das Kennzeichen am **Plan** (`plans[].evidence`) steht nur in den Daten. Beide widersprechen sich hier in acht Fällen: TS22 in fünf Plänen, K2 in zwei, TS19 in einem.
+
+Welche Regeln die Seite zeigt, bestimmt `method_rule_ids`. Bei fünf der sechs Regeln sind das dieselben Pläne wie in `methods`. **MR_TS19 steht dagegen in allen 16 Plänen**, aber nur vier davon führen sie in `methods` und tragen ein Kennzeichen. Die übrigen zwölf fasst die letzte Tabellenzeile zusammen.
 
 | Plan | Regel | Plan | Regel zeigt | Vorschlag | Befund am Plan |
 |---|---|---|---|---|---|
@@ -122,7 +125,7 @@ Die Planseite zeigt das Kennzeichen der **Regel** (`evidence_default`, `ProgramD
 | 10 km Threshold | TS22 | **direkt** | verwandt | nicht nennen | Schwelle statt hoher Intensität: Woche 1, 2, 5 ohne hohen Anteil. Das ist die Verteilung, mit der die Quelle vergleicht |
 | Fitness Allround | TS22 | **direkt** | verwandt | übertragen | Eine reine Ausdauereinheit je Woche; die Quelle verlangte mindestens drei |
 | 5 km Speed | L7 | direkt | direkt | direkt | Umfang etwa −35 %, dann −67 %; über beide Wochen rund −50 %. Letzter Reiz Dienstag vor Samstag sind 4 Tage, der Text sagt 72 h |
-| 10 km Threshold | L7 | direkt | direkt | direkt | Regeltext «−40 %» liegt unter der eigenen Grenze von 41 %, gebaut sind etwa −47 % und −66 % |
+| 10 km Threshold | L7 | direkt | direkt | direkt | Regeltext «−40 %» liegt unter der eigenen Grenze von 41 %, gebaut sind etwa −47 % und −65 % gegen das Mittel der Wochen 5 bis 7 |
 | Powerlifting Peaking | K6 | **direkt** | **direkt** | übertragen | Siehe unten |
 | Powerlifting Peaking | TS8 | **direkt** | **direkt** | verwandt | Drei von acht Wochen ab 85 % |
 | Kraft Ober-/Unterkörper | TS8 | **direkt** | **direkt** | verwandt | Nie über 80 %, also nie im Bereich der Regel. Die versprochenen +2,5 % in Block 2 stehen nicht in den Einheiten |
@@ -132,6 +135,7 @@ Die Planseite zeigt das Kennzeichen der **Regel** (`evidence_default`, `ProgramD
 | Hypertrophie Ganzkörper | TS19 | direkt | direkt | offen bis Schoenfeld gelesen | Grgic trägt es nicht |
 | Hypertrophie Push/Pull/Legs | TS19 | direkt | direkt | offen bis Schoenfeld gelesen | wie oben |
 | Powerlifting Off-Season | TS19 | verwandt | **direkt** | verwandt | Der Plan ist vorsichtiger als die Anzeige |
+| Zwölf weitere: HYROX (2), Laufen (4), Fitness Allround, Powerlifting Peaking, Kraft Basis, Kraft Ober-/Unterkörper, Kampfsport (2) | TS19 | keines | **direkt** | verwandt, in Laufplänen eher nicht nennen | Muskelaufbau ist dort nicht das Ziel |
 
 **Powerlifting Peaking im Einzelnen:** Die letzten schweren Versuche (etwa 92 %) liegen am Samstag der Woche 6, der Wettkampf am Samstag der Woche 8. Das sind **14 Tage**, die Regel verlangt 7–10. In Woche 7 sinkt die Last auf 65–70 %, obwohl die Regel «Intensität halten» sagt und die Blockbeschreibung 72,5–75 % nennt. Ob 14 Tage im Kraftsport schlechter sind, sagt die gelesene Quelle nicht. Der Plan widerspricht aber seiner eigenen Regel.
 
@@ -140,6 +144,36 @@ Die Planseite zeigt das Kennzeichen der **Regel** (`evidence_default`, `ProgramD
 **Vorschläge zur Entscheidung (Daten, daher hier nicht geändert):**
 1. K6 und K2 auf «übertragen» (`EXTRAPOLATED` gibt es in der Anzeige schon), TS8 auf «verwandt».
 2. Kennzeichen am Plan streichen oder an die Regel angleichen, damit es nur eine Angabe gibt.
-3. `fulltext_checked: true` bei Grgic prüfen. Der Volltext passt nicht zur Aussage der Regel.
+3. Grgic nicht als Beleg für Muskelaufbau führen, und MR_TS19 aus Plänen nehmen, deren Ziel er nicht ist.
 4. RPE 3–6 beim Tapern sowie 7–10 Tage, 72–96 h, 6 h Sparringabstand und Pausenlängen als eigene Festlegung kennzeichnen oder belegen.
 5. Peaking-Plan, 5-km-Speed-Plan und Ober-/Unterkörper-Plan mit ihren Regeln in Einklang bringen.
+
+## 5 Vergleich mit der ersten Lesung
+
+Verglichen mit `docs/forschung/quellenprobe/VOLLTEXTE.md` auf `cloud/s-volltexte` (1cfa7adf).
+
+**Übereinstimmend:** alle gemeinsam genannten Effektwerte und Personenzahlen, und das Urteil zu jeder der sechs Regeln. Beide Lesungen kommen getrennt darauf, dass Wang den Kraftdreikampf nicht trägt, Ralston den Lastbereich nicht trägt, Grgic nur Kraft misst und TS22 in fünf Plänen falsch auf «direkt» steht.
+
+**Abweichungen:**
+
+| Punkt | Erste Lesung | Diese Lesung | Bewertung |
+|---|---|---|---|
+| Kennzeichen MR_K6 | verwandt | übertragen | **Zu entscheiden.** Andere Sportart und andere Zielgrösse sprechen für «übertragen». Beides ist besser als «direkt» |
+| Kennzeichen MR_K2 | bleibt verwandt («nennt die Übertragung schon») | übertragen | **Zu entscheiden**, gleicher Grund. In zwei Plänen steht «direkt», das nennt die erste Lesung nicht |
+| Letzte schwere Einheit im Peaking-Plan | «nicht belegt» | zusätzlich: Der Plan setzt sie 14 Tage vorher, die Regel sagt 7–10 | Ergänzung, am Plan nachgezählt |
+| Last der Taperwoche | 72,5–75 % 1RM | 65–70 % 1RM | Beides steht im Plan: 72,5–75 % in der Blockbeschreibung, 65–70 % in den Einheiten. Fehler im Plan |
+| Spitzenlast vor dem Taper | bis 90 % | bis etwa 92 % (Opener) | Die Opener am Samstag der Woche 6 zählen dazu |
+| Intensität im Lauf-Taper | 85–95 % VO₂max oder 82–95 % HFmax | 95–100 % Renntempo oder 85–95 % VO₂max | Kein Widerspruch: Mittelstrecke und Langstrecke. Für unsere 5- und 10-km-Pläne gilt die Angabe der ersten Lesung |
+| Lasten und Wiederholungen bei Ralston | nennt die Studie mit 63–93 % und 3–18 Wiederholungen | fehlte | Erste Lesung genauer, hier übernommen |
+| Stöggl & Sperlich 2014 | Volltext gelesen | nur Kurzfassung und Angaben bei Silva Oliveira | Erste Lesung weiter. Die Verteilung 68 / 6 / 26 % stimmt überein. Eine unabhängige Zweitlesung fehlt |
+| Reichweite MR_TS19 | 14 Pläne (aus dem Prüfdokument) | 16 Pläne nach `method_rule_ids` | Wohl andere Zählweise, nicht geklärt |
+| Einhaltung in den Plänen | nur Taperwoche | alle Pläne der sechs Regeln | Ergänzung, siehe Teil 4 |
+
+Der erste Vorschlag dort, die gelesenen Angaben erst nach dieser Gegenprüfung auf «gelesen» zu setzen, bleibt sinnvoll: aber nur zusammen mit den geänderten Kennzeichen und Hinweisen.
+
+## 6 Berichtigungen an Teil 1 bis 4 nach dem Vergleich
+
+- **MR_TS19 in 16 statt 4 Plänen.** Eigener Fehler der ersten Fassung: Sie wertete nur `methods` aus. Beim Nachprüfen gefunden, nicht durch den Vergleich.
+- Spannweite von Last und Wiederholungen bei Ralston ergänzt (durch den Vergleich, an der Quelle bestätigt).
+- Bei der ersten Fassung war ein Teil der Ergebnistabelle von Ralston noch ungelesen. Nachgeholt, kein Urteil ändert sich.
+- Taper im 10-km-Plan −65 statt −66 %, Bezug genannt. «Klar» bei den Verteilungen gestrichen. Vorschlag 3 neu gefasst.
