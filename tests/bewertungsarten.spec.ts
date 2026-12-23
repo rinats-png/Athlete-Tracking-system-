@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process'
 import { expect, test } from '@playwright/test'
 import { TEST_CATALOG } from '../src/data/testCatalog'
 import { REFERENCES } from '../src/data/references'
@@ -217,5 +218,10 @@ test.describe('Bestand', () => {
       }
       expect(comparisonKindsOf(slug).length).toBeLessThanOrEqual(3)
     }
+  })
+
+  test('die Übersicht je Test passt zum Code (npm run status:auswertungen -- --stand)', () => {
+    const aus = execFileSync('node', ['scripts/auswertungsarten.mjs', '--pruefen'], { encoding: 'utf8' })
+    expect(aus).toContain(`Tests: ${TEST_CATALOG.length}`)
   })
 })
