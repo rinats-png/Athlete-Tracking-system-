@@ -1403,7 +1403,27 @@ zweites Mal einspielen.
 
 S1a (Körperwert, Person gelöscht) ist weiter rot, wie gemeldet.
 
-**Mitgelieferte Abgleichfälle:** 705 ausgewählt, beim Schreiben dieses Berichts 157 gelaufen, alle grün; der Rest läuft noch.
+**Mitgelieferte Abgleichfälle:** 705 von 705 grün (ohne die Zufallsdateien, die oben einzeln stehen). TD und TB-a findet keiner davon.
 
 **Nicht geprüft:** TD und TB-a auf echtem Stapel, Teambestand dort überhaupt, Sicherung und Import mit den Listen, Tiefe 3 mit gemischten Antworten, Safari und Firefox,
 eine gezielte Gegenprobe der mitgelieferten Fälle mit eingebauten Fehlern.
+
+## SRV-1, App-Teil, Prüfung an `b1f53bfb`: Ja mit Rest
+
+Fälle: `tests/fremdpruefung-srv1-app.spec.ts` (SA1 bis SA6), nachgebauter Server.
+
+**409 «retry»: hält.** Am Server (`cloud/srv-1-server`, `3a553ead`) kommt die Antwort nur beim Wiederbeleben und Umhängen eines Gesundheitseintrags; beide Schreibwege der
+App, die wiederbeleben, wiederholen. Andere 409 werden nicht wiederholt, die Zahl der Versuche ist begrenzt. Widerruft jemand, während gewartet wird, lebt nach dem Lauf
+nur noch die Zeile mit dem Widerruf (SA1).
+
+**Hinweis nach Neuladen: hält** für den gemeldeten Fall, auch nach eigenem Widerruf der Einwilligung (SA5, SA6).
+
+| Nr. | Schwere | Mangel | Nachstellen |
+|---|---|---|---|
+| SV-a | leicht bis mittel, neu | Falscher Hinweis: Der Entzug der App kam nie an, danach zieht der Mensch die Freigabe an einem anderen Gerät zurück, oder hier, und nur die Antwort fehlt. Die App sagt trotzdem, sie habe sie zurückgezogen. Eine fehlende Zeile beweist nicht, wer es war. Vor `6516addf` kam hier kein Hinweis. Weg ist die Freigabe in beiden Fällen | SA2, SA3 |
+| SV-b | leicht bis mittel, schon vorher da | Gibt ein anderes Gerät zwischen Lesen und Beenden neu frei, löscht die Anfrage richtig nichts, die App meldet die Freigabe aber als beendet, obwohl sie läuft. `settled` prüft nur auf Fehler, nicht auf getroffene Zeilen. Auch an `a1a482ff` rot | SA4 |
+
+Ansatz: bei SV-b die gelöschten Zeilen zurückgeben lassen; bei SV-a den Hinweis neutral fassen («ist beendet»), wenn die Antwort fehlte.
+
+**Mitgeliefert:** Gesundheit und Freigaben 190 von 190 grün, mit gebauter App. **Nicht geprüft:** echter Server (die 3 von 3 und 8 von 8 im Bericht des Bauenden sind nicht
+wiederholt), das Zusammenführen mit `b-freigaben-seiten`, Safari und Firefox.

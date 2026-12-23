@@ -17,6 +17,7 @@
 | Rückfrage ohne Besitzer | `5d990683` | Nein | BR-a schwer, BR-b mittel, BR-c leicht (`fremdpruefung-besitzer` F1, F3, F7) |
 | Kontolöschung KL-1 | `4fb61e28` | Ja mit Rest | KL-g und KL-h (`scripts/fremdpruefung/kl1-echt.mjs` E16, E15), KL-j wackelnder Prüffall |
 | Gesundheit | `8defd0a9` | Nein | H1 (`fremdpruefung-gesundheit-*`) |
+| SRV-1, App-Teil | `b1f53bfb` | Ja mit Rest | SV-a (`fremdpruefung-srv1-app` SA2, SA3), SV-b alt (SA4) |
 | Kennung | `e850eea8` | Ja mit Rest | U1a, U1b (`fremdpruefung-kennung`) |
 
 **Noch offen:** neuer Stand für P0-B2. SRV-1 prüft die Supabase-Sitzung, nicht doppeln.
