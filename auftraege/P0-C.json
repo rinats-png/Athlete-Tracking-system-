@@ -11,7 +11,8 @@
   "src/lib/store/parkedStore.ts",
   "src/lib/store/place.ts",
   "src/lib/store/unowned.ts",
-  "src/lib/supabase/syncState.ts"
+  "src/lib/supabase/syncState.ts",
+  "src/App.tsx"
  ],
  "haengtAb": [
   "P0-S1"
