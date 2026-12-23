@@ -389,7 +389,8 @@ function developmentOf(results: StoredResult[], result: StoredResult, assessment
 
 function goalOf(results: StoredResult[], result: StoredResult, goal: number | undefined, assessment: PerformanceAssessment, context: RatingContext): ResultEvaluation['goal'] {
   if (isUndefinedMeasure(result)) return { kind: 'goal', available: false, reason: 'undefined_measure' }
-  if (result.score == null) return { kind: 'goal', available: false, reason: 'no_value' }
+  // Eine abgebrochene Messung hat keinen Wert, an dem sich ein Ziel messen liesse.
+  if (result.score == null || result.protocol?.abortReason?.trim()) return { kind: 'goal', available: false, reason: 'no_value' }
   const earlier = earlierComparable(results, result)
   // Stand der Messung: spätere zählen nicht mit.
   const progress = goalProgress([...earlier, result], result.testSlug, goal, context)

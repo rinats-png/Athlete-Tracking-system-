@@ -82,7 +82,8 @@ export function goalProgress(
   const test = getTest(testSlug)
   if (!test || !validGoal(goal)) return null
 
-  const series = comparableResults(results, testSlug).filter((r) => incomparableReason(r) == null)
+  // Abgebrochene Messungen zählen weder als Start noch als Stand.
+  const series = comparableResults(results.filter((r) => !r.protocol?.abortReason?.trim()), testSlug).filter((r) => incomparableReason(r) == null)
   if (series.length === 0) return null
 
   const first = series[0]

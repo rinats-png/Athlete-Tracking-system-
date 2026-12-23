@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test'
+import { evaluateResult } from '../src/domain/evaluation'
+import { ratingContextOf } from '../src/domain/referenceSelection'
 import { goalLooksReversed, goalProgress } from '../src/domain/testGoal'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { openGuest } from './helpers'
@@ -138,4 +140,13 @@ test('die Testseite zeigt das Ziel neben der Entwicklung und lässt es setzen', 
   await page.reload()
   await expect(page.getByTestId('goal-state')).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1)
+})
+
+test('eine abgebrochene Messung erfüllt kein Ziel und ist kein Startwert', () => {
+  const [gueltig, abgebrochen] = series('grip_strength', [40, 60])
+  const abbruch = { ...abgebrochen, protocol: { ...abgebrochen.protocol!, abortReason: 'Schmerz' } }
+  const progress = goalProgress([gueltig, abbruch], 'grip_strength', 50)!
+  expect([progress.current, progress.reached, progress.metAtStart]).toEqual([40, false, false])
+  expect(goalProgress([abbruch], 'grip_strength', 50)).toBeNull()
+  expect(evaluateResult([gueltig, abbruch], abbruch, { context: ratingContextOf({ sex: 'male', birthDate: '1996-01-01' } as never), goal: 50 }).goal.available).toBe(false)
 })
