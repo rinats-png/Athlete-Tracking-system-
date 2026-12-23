@@ -8,7 +8,7 @@ import { entryHints } from '../src/domain/entryHints'
 import { samozinoJumpProfile } from '../src/domain/fieldPhysiology'
 import { atMeasurementAge } from '../src/domain/measurementAge'
 import { missingConditions } from '../src/domain/protocolMatch'
-import { validateTestInput } from '../src/domain/validation'
+import { validateTestInput } from '../src/domain/inputValidation'
 import type { StoredResult } from '../src/lib/store/localStore'
 
 /**

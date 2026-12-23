@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { TEST_CATALOG, getTest } from '../src/data/testCatalog'
-import { hasErrors, validateTestInput } from '../src/domain/validation'
+import { hasErrors } from '../src/domain/validation'
+import { validateTestInput } from '../src/domain/inputValidation'
 
 /*
  * Mangel A08-2: eine übliche Messung darf an keiner Eingabegrenze scheitern.

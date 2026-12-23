@@ -101,7 +101,7 @@ export const EXERCISE_ALIASES: Record<string, string[]> = {
  */
 let registryAliases: Record<string, string[]> | null = null
 export function aliasesOfRegistryExercise(id: string): string[] {
-  // Erst beim ersten Aufruf gebaut: `data/exercises.ts` liest diese Datei ebenfalls (Suche im Trainingslog).
+  // Erst beim ersten Aufruf gebaut.
   registryAliases ??= Object.fromEntries(
     Object.entries(LEGACY_TO_REGISTRY).map(([legacy, rid]) => [rid, [EXERCISES.find((e) => e.key === legacy)?.name.en ?? '', ...(EXERCISE_ALIASES[legacy] ?? [])].filter(Boolean)]),
   )

@@ -1,4 +1,4 @@
-import { CS_MIN_SHARE_OF_LONGEST, jumpProfileLine, jumpProfilePoints, samozinoJumpProfile } from '@/domain/fieldPhysiology'
+import { CS_MIN_SHARE_OF_LONGEST, jumpHeightFromFlightTime, jumpProfileLine, jumpProfilePoints, samozinoJumpProfile } from '@/domain/fieldPhysiology'
 
 /**
  * Widersprüche innerhalb einer Messung, bei denen die Rechnung keinen oder nur
@@ -37,6 +37,38 @@ export function swimCssIssue(t400: number, t200: number): 'quality.cssOrder' | '
   return 200 / (t400 - t200) < CS_MIN_SHARE_OF_LONGEST * (400 / t400) - 1e-9 ? 'quality.cssSpread' : null
 }
 
+/** Ab dieser mittleren Flugzeit je Sprung (rund 1,2 m Höhe) stimmt die Eingabe einer Serie nicht. Festlegung von KYDON. */
+export const SERIES_MAX_FLIGHT_S = 1
+
+/** Höhenunterschied grösser als die Strecke gibt es auf keinem Weg. */
+export const climbTooSteep = (elevationM: number | null | undefined, distanceM: number | null | undefined): boolean =>
+  elevationM != null && distanceM != null && elevationM > distanceM
+
+/** Drei Elemente je Runde: mit dem dritten ist die Runde voll, mehr als zwei bleiben nie übrig. */
+export const GRAPPLING_MAX_PARTIAL = 2
+
+/**
+ * Widersprüche, die den Hauptwert oder seine Vorgaben unmöglich machen. Einmal
+ * bestimmt: als Hinweis an der Eingabe und als Grund gegen jeden Vergleich
+ * (`protocolMatch.ts`).
+ */
+export function impossibleEntry(testSlug: string, values: Values): { field: string; messageKey: 'quality.roundGap' | 'quality.powerOrder' | 'quality.climbOverDistance' | 'quality.partialReps' } | null {
+  if (testSlug === 'combat_rounds') {
+    const given = [1, 2, 3, 4, 5].map((n) => values[`round${n}Actions`] != null)
+    const gap = given.findIndex((is, i) => !is && given.indexOf(true, i + 1) > i)
+    if (gap >= 0) return { field: `round${gap + 1}Actions`, messageKey: 'quality.roundGap' }
+  }
+  if (testSlug === 'wingate_30s') {
+    const { peakPowerW: peak, avgPowerW: avg, minPowerW: min } = values
+    if (peak != null && avg != null && avg > peak) return { field: 'avgPowerW', messageKey: 'quality.powerOrder' }
+    if (min != null && ((avg != null && min > avg) || (peak != null && min > peak))) return { field: 'minPowerW', messageKey: 'quality.powerOrder' }
+  }
+  if (testSlug === 'grappling_circuit_5min' && (values.partialReps ?? 0) > GRAPPLING_MAX_PARTIAL) return { field: 'partialReps', messageKey: 'quality.partialReps' }
+  const climbKey = testSlug === 'uphill_run_test' ? 'elevationGainM' : testSlug === 'downhill_run_test' ? 'elevationLossM' : null
+  if (climbKey && climbTooSteep(values[climbKey], values.distanceM)) return { field: climbKey, messageKey: 'quality.climbOverDistance' }
+  return null
+}
+
 /** Kleinste Zusatzlast, die die Anleitung des Sprungprofils vorschlägt, als Anteil der Körpermasse. Keine Gültigkeitsgrenze. */
 const FV_SUGGESTED_LOAD_SHARE = 0.25
 
@@ -54,7 +86,25 @@ export function entryHints(testSlug: string, values: Values | undefined, bodyWei
     hints.push({ field: 'durationSeconds', messageKey: 'quality.brickTotal' })
   }
 
+  const impossible = impossibleEntry(testSlug, values)
+  if (impossible) hints.push(impossible)
+
+  const { jumpCount, totalHeightCm, contactTimeMs, flightTimeMs, reboundHeightCm, reps, repsFirst30 } = values
+  // Dieselbe Grenze wie bei der Flugzeit je Sprung, als Höhe.
+  if (testSlug === 'repeated_jump_15s' && jumpCount != null && jumpCount > 0 && totalHeightCm != null && totalHeightCm / jumpCount > jumpHeightFromFlightTime(SERIES_MAX_FLIGHT_S)!) {
+    hints.push({ field: 'totalHeightCm', messageKey: 'quality.jumpMean' })
+  }
+  if (testSlug === 'drop_jump_rsi' && contactTimeMs != null && flightTimeMs == null && reboundHeightCm == null) {
+    hints.push({ field: 'flightTimeMs', messageKey: 'quality.rsiNoHeight' })
+  }
+  if (reps != null && repsFirst30 != null && repsFirst30 > reps) hints.push({ field: 'repsFirst30', messageKey: 'quality.repsFirst30' })
+
   if (testSlug === 'fv_profile_jump') {
+    // Eine halbe Angabe geht nicht in das Profil ein.
+    for (const n of [1, 2]) {
+      const [load, height] = [values[`load${n}Kg`], values[`sjHeight${n}Cm`]]
+      if ((load == null) !== (height == null)) hints.push({ field: load == null ? `load${n}Kg` : `sjHeight${n}Cm`, messageKey: 'quality.fvPair' })
+    }
     const loads = [[0, 'sjHeight0Cm'], [values.load1Kg, 'sjHeight1Cm'], [values.load2Kg, 'sjHeight2Cm']] as const
     const points = loads.flatMap(([addedKg, key]) => (addedKg == null || values[key] == null ? [] : [{ addedKg, jumpHeightCm: values[key] as number }]))
     const heaviest = Math.max(...points.map((p) => p.addedKg))

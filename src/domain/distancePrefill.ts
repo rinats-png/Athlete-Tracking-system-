@@ -1,6 +1,6 @@
 import type { StoredResult } from '@/lib/store/localStore'
 import { CONDITION_FIELDS } from './protocolMatch'
-import { variantKeyOf } from './testVariants'
+import { variantKeyOf } from './testVariantEntry'
 
 /**
  * Die Strecke der jüngsten Messung derselben Variante als Vorbelegung, nur bei

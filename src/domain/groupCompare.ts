@@ -5,6 +5,7 @@ import { axisIdsFor, touchesAxis } from '@/lib/scoring'
 import { axisById } from '@/data/profileAxes'
 import type { RadarAxis } from '@/types/domain'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
+import { hasRatioScale } from '@/domain/change'
 import { leadingMethod, methodKey } from '@/domain/groupStats'
 import { incomparableReason } from '@/domain/protocolMatch'
 import { comparableByProtocol, isOutdatedProtocol } from '@/domain/protocolRevision'
@@ -38,8 +39,12 @@ export interface CompareEntry {
   performedAt: string
   /** Rang innerhalb der Ausgewählten, 1 ist der beste. Gleiche Werte teilen den Rang. */
   rank: number
-  /** Anteil am besten Wert der Gruppe, 0–100. Kein Perzentil und keine Norm. */
-  shareOfBest: number
+  /**
+   * Anteil am besten Wert der Gruppe, 0–100. Kein Perzentil und keine Norm.
+   * Für die ganze Gruppe null ohne echten Nullpunkt (Stufe, Index, Punkte …)
+   * oder wenn ein Wert nicht positiv ist: dort hiesse «50 %» nichts.
+   */
+  shareOfBest: number | null
 }
 
 export interface TestComparison {
@@ -139,6 +144,8 @@ export function compareOnTest(slug: string, athletes: StoredAthlete[], like?: St
   const values = raw.map((r) => r.result.score as number)
   const best = higher ? Math.max(...values) : Math.min(...values)
 
+  const share = hasRatioScale(slug) && values.every((v) => v > 0)
+
   const sorted = [...raw].sort((a, b) => {
     const av = a.result.score as number
     const bv = b.result.score as number
@@ -158,7 +165,7 @@ export function compareOnTest(slug: string, athletes: StoredAthlete[], like?: St
       value,
       performedAt: r.result.performedAt,
       rank,
-      shareOfBest: best === 0 ? 0 : Math.round((higher ? value / best : best / value) * 100),
+      shareOfBest: share ? Math.round((higher ? value / best : best / value) * 100) : null,
     }
   })
   // Geteilte Ränge nachtragen: -1 übernimmt den Rang des Vorgängers.

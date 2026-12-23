@@ -1,5 +1,5 @@
 import { assessQuality } from '@/domain/dataQuality'
-import { localDay } from '@/domain/diary'
+import { resultDay } from '@/domain/diary'
 import type { StoredResult } from '@/lib/store/localStore'
 import { statedMethod } from '@/domain/protocolMatch'
 import { eccentricUtilizationRatio, speedReserve } from './fieldPhysiology'
@@ -82,7 +82,7 @@ export interface EurReadout {
 export function eurReadout(results: StoredResult[]): EurReadout | null {
   const cmj = latest(results, 'countermovement_jump')
   const sj = latest(results, 'squat_jump')
-  if (!cmj || !sj || localDay(new Date(cmj.performedAt)) !== localDay(new Date(sj.performedAt))) return null
+  if (!cmj || !sj || resultDay(cmj.performedAt) !== resultDay(sj.performedAt)) return null
   if (statedMethod(cmj) !== statedMethod(sj)) return null
   const cmjCm = metricOf(cmj, 'jumpHeightCm')
   const sjCm = metricOf(sj, 'jumpHeightCm')

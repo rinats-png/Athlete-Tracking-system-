@@ -1,7 +1,7 @@
 import type { RatingContext } from '@/domain/referenceSelection'
 import { judgedChange } from '@/domain/performanceAssessment'
 import { getTest } from '@/data/testCatalog'
-import { directedPercent, type ChangeReport } from '@/domain/change'
+import { deviceStated, directedPercent, type ChangeReport } from '@/domain/change'
 import { sameProtocol } from '@/domain/protocolMatch'
 import { assessQuality, isOutlier, type QualityPerson } from '@/domain/dataQuality'
 import { isPersonalBest } from '@/lib/scoring'
@@ -118,7 +118,11 @@ export function flagsFor(result: StoredResult, history: StoredResult[], person?:
 const numbers = (percent: number | null, difference: number): Record<string, number> => ({ difference, ...(percent != null && { changePercent: Math.round(percent * 10) / 10 }) })
 
 /**
- * Die grösste Verschlechterung im Bestand (§71).
+ * Die grösste Verschlechterung der jüngsten Messungen (§71): je Test die
+ * letzte gegen den Zeitraum davor. Über die ganze Geschichte aller Tests
+ * gesucht, fände sich auch ohne Veränderung fast immer eine
+ * (docs/sprint/ENTWICKLUNG-PRUEFUNG.md). Darum steht dabei, wie viele Tests
+ * verglichen wurden.
  *
  * Regression wird genauso prominent behandelt wie Fortschritt — der Auftrag
  * verlangt das ausdrücklich, und eine App, die nur Verbesserungen zeigt,
@@ -127,21 +131,32 @@ const numbers = (percent: number | null, difference: number): Record<string, num
 export interface RegressionNotice {
   result: StoredResult
   report: ChangeReport
+  /** Tests, deren jüngste Messung sich beurteilen liess. */
+  compared: number
 }
 
 export function largestRegression(results: StoredResult[], context?: RatingContext): RegressionNotice | null {
-  let worst: RegressionNotice | null = null
+  let worst: Omit<RegressionNotice, 'compared'> | null = null
+  let compared = 0
   // Über Tests hinweg lässt sich nur Prozent vergleichen; ein Test ohne Prozentangabe steht zurück.
-  const size = (n: RegressionNotice) => n.report.changePercent ?? 0
+  const size = (n: Pick<RegressionNotice, 'report'>) => n.report.changePercent ?? 0
 
-  for (const result of results) {
-    if (result.score == null || !getTest(result.testSlug)) continue
+  const latest = new Map<string, StoredResult>()
+  for (const r of results) {
+    if (r.score == null || !getTest(r.testSlug)) continue
+    const known = latest.get(r.testSlug)
+    if (!known || r.performedAt >= known.performedAt) latest.set(r.testSlug, r)
+  }
+
+  for (const result of latest.values()) {
+    if (!deviceStated(result)) continue
     // Nur was über der eigenen Schwankung liegt, ist eine Verschlechterung
     // (Regel 7, `change.ts`) — eine Tagesschwankung gehört nicht hierher.
     const report = judgedChange(results, result, context)
+    if (report.verdict !== 'unknown_error' && report.verdict !== 'first') compared++
     if (report.verdict !== 'worse') continue
-    if (!worst || size({ result, report }) < size(worst)) worst = { result, report }
+    if (!worst || size({ report }) < size(worst)) worst = { result, report }
   }
 
-  return worst
+  return worst && { ...worst, compared }
 }

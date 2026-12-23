@@ -10,7 +10,7 @@ import { rateResult, type RatingContext } from '@/domain/rating'
 import { formatDate } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
-import { intervalFor, type ReminderSettings } from '@/domain/reminders'
+import { retestDue, type ReminderSettings } from '@/domain/reminders'
 import type { StoredResult } from '@/lib/store/localStore'
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
@@ -55,14 +55,11 @@ export function TestCard({
     .sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
   const rating = latest ? rateResult(latest, context) : null
   const quality = latest ? assessQuality(latest, context) : null
-  const daysSince = latest
-    ? Math.floor((asOf.getTime() - new Date(latest.performedAt).getTime()) / 86_400_000)
-    : null
   const status: TestStatus = !latest
     ? 'open'
     : quality && quality.status !== 'valid'
       ? 'questionable'
-      : daysSince != null && daysSince >= intervalFor(slug, reminders)
+      : retestDue(latest, reminders, asOf)
         ? 'overdue'
         : 'measured'
 

@@ -8,7 +8,7 @@ import type { PerformanceDimension, RadarAxis } from '@/types/domain'
 import { suggestsFromFeedback, type PlanMode } from '@/domain/planMode'
 import { emphasisConfidence, emphasisFor, type Emphasis } from '@/domain/emphasis'
 import type { StoredAssessment, StoredResult } from '@/lib/store/localStore'
-import { localDay } from '@/domain/diary'
+import { daysSince, localDay, resultDay, shiftDay } from '@/domain/diary'
 
 /**
  * Ableitungen aus dem Profil.
@@ -218,9 +218,7 @@ export function recommendations(
     }
   }
   for (const [testSlug, result] of latestPerTest) {
-    const ageDays = Math.round(
-      (asOf.getTime() - new Date(result.performedAt).getTime()) / 86_400_000,
-    )
+    const ageDays = daysSince(result.performedAt, asOf)
     if (ageDays < RETEST_AFTER_DAYS) continue
     out.push({
       kind: 'retest_stale',
@@ -371,7 +369,7 @@ export function nextAssessment(
     .filter((r) => r.score != null)
     .sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
 
-  const anchor = lastCompleted?.performedOn ?? lastResult?.performedAt?.slice(0, 10) ?? null
+  const anchor = lastCompleted?.performedOn ?? (lastResult ? resultDay(lastResult.performedAt) : null)
   const basis: NextAssessmentSuggestion['basis'] = lastCompleted
     ? 'last_assessment'
     : lastResult
@@ -380,9 +378,7 @@ export function nextAssessment(
 
   if (!anchor) return { date: null, intervalDays, basis: 'none', overdue: false }
 
-  const date = new Date(`${anchor}T12:00:00.000Z`)
-  date.setUTCDate(date.getUTCDate() + intervalDays)
-  const iso = date.toISOString().slice(0, 10)
+  const iso = shiftDay(anchor, intervalDays)
 
   return { date: iso, intervalDays, basis, overdue: iso < today }
 }

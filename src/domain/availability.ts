@@ -5,7 +5,7 @@ import { radarProfile } from '@/lib/scoring'
 import { limiters } from '@/domain/insights'
 import { requirementGap } from '@/domain/requirementGap'
 import type { StoredAthlete } from '@/lib/store/localStore'
-import { localDay } from '@/domain/diary'
+import { localDay, resultDay } from '@/domain/diary'
 import { ratingContextOf } from '@/domain/referenceSelection'
 
 /**
@@ -120,7 +120,7 @@ export function availabilitySignals(athletes: StoredAthlete[]): AvailabilitySign
 
 /**
  * «Heute» als Ortstag des Geräts (R11.5). Der Tag der ersten Messung kommt
- * aus `performedAt` — dort Mittag Ortszeit, sein UTC-Datum ist der Ortstag.
+ * ebenso als Ortstag aus `performedAt` (`resultDay`).
  */
 function toDayString(at: Date): string {
   return localDay(at)
@@ -150,7 +150,7 @@ export function newcomerSignals(athletes: StoredAthlete[], asOf: Date = new Date
     // solange man zur falschen Zeit hinschaut.
     //
     // Gemeint war immer der Kalendertag: heute gemessen heisst 0 Tage.
-    const daysSinceFirst = daysBetween(firstAt.slice(0, 10), toDayString(asOf))
+    const daysSinceFirst = daysBetween(resultDay(firstAt), toDayString(asOf))
     if (daysSinceFirst < 0 || daysSinceFirst > NEWCOMER_DAYS) continue
 
     const disciplineId = athlete.profile.disciplineId
@@ -160,7 +160,7 @@ export function newcomerSignals(athletes: StoredAthlete[], asOf: Date = new Date
     out.push({
       athleteId: athlete.id,
       name: names.get(athlete.id) ?? '',
-      firstOn: firstAt.slice(0, 10),
+      firstOn: resultDay(firstAt),
       daysSinceFirst,
       results: scored.length,
       axesCovered: axes.filter((a) => a.score != null).length,

@@ -1,7 +1,7 @@
 import { stripGuards } from '@/lib/export/csv'
-import { parseVariants } from '@/domain/testVariants'
+import { parseVariants } from '@/domain/testVariantEntry'
 import { resultValueAllowed } from '@/domain/derivedLimits'
-import { isPastDay } from '@/domain/validation'
+import { isPastDay } from '@/domain/inputValidation'
 import { TEST_CATALOG, getTest } from '@/data/testCatalog'
 import { MEASUREMENT_METHODS } from '@/data/protocolV1'
 

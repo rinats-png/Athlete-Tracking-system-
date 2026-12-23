@@ -21,7 +21,7 @@
  * Abhängigkeit zu React, Netz oder Speicher; Zeitpunkte werden übergeben.
  */
 import { studentT975, studentT975At } from '@/domain/studentT'
-import { detectionLimit, judgeSeries, ownScatter } from '@/domain/change'
+import { detectionLimit, judgeSeries, lastPerDay, ownScatter } from '@/domain/change'
 import { MERGE_ROOM, keepWithin } from '@/domain/listLimit'
 import { MIN_OBSERVATION_QUALITY } from '@/domain/feedback/quality'
 import type { PastSet } from '@/domain/feedback/history'
@@ -538,21 +538,23 @@ export interface MotionTrend extends MotionChange {
 
 /**
  * Verlauf einer Kennzahl je Regel (über vergleichbare Sätze): jüngster Satz
- * gegen den davor, eingeordnet gegen die Streuung der früheren Sätze
- * (`judgeSeries`). Unter fünf Werten «Messfehler unbekannt». Mit Filter: gleiche Last, Zeitraum.
+ * gegen den letzten eines früheren Tages, eingeordnet gegen die Streuung von
+ * Tag zu Tag (`judgeSeries`). Je Tag zählt der letzte Satz: Sätze eines Tages
+ * liegen näher beieinander, als Tage es tun. Unter fünf Tagen «Messfehler unbekannt». Mit Filter: gleiche Last, Zeitraum.
  */
 export function motionTrend(points: MotionPoint[], key: string, metric: MotionMetric, filter: MotionSeriesFilter = {}): MotionTrend {
   const xs = select(points, key, metric, filter)
   const values = xs.map((x) => ({ at: x.point.motion.at, day: x.point.day, value: x.m.value }))
   const last = xs.at(-1)
-  const prev = xs.at(-2)
-  const judged = judgeSeries(values.map((v) => v.value))
+  const daily = lastPerDay(values, (v) => v.day)
+  const prev = daily.at(-2)
+  const judged = judgeSeries(daily.map((v) => v.value))
   return {
     key,
     metric,
     n: xs.length,
     latest: last ? { at: last.point.motion.at, day: last.point.day, value: last.m.value, band: last.m.band == null ? null : r2(last.m.band), reps: last.m.n } : null,
-    previous: prev ? { at: prev.point.motion.at, day: prev.point.day, value: prev.m.value } : null,
+    previous: prev ?? null,
     values,
     changePct: judged.changePercent,
     typicalErrorPct: judged.typicalErrorPercent,
@@ -586,9 +588,10 @@ export interface PhaseComparison extends MotionChange {
  * `detectionLimit` — mit nA = nB = 1 ist es genau der Einzelvergleich.
  */
 export function comparePhases(points: MotionPoint[], key: string, metric: MotionMetric, a: { from: string; to: string }, b: { from: string; to: string }, filter: Omit<MotionSeriesFilter, 'from' | 'to'> = {}): PhaseComparison {
-  const all = select(points, key, metric, filter)
-  const inA = select(points, key, metric, { ...filter, ...a })
-  const inB = select(points, key, metric, { ...filter, ...b })
+  const daily = (f: MotionSeriesFilter) => lastPerDay(select(points, key, metric, f), (x) => x.point.day)
+  const all = daily(filter)
+  const inA = daily({ ...filter, ...a })
+  const inB = daily({ ...filter, ...b })
   const meanA = inA.length ? meanOf(inA.map((x) => x.m.value)) : null
   const meanB = inB.length ? meanOf(inB.map((x) => x.m.value)) : null
   const later = a.from > b.from ? a : b

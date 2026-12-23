@@ -31,17 +31,19 @@
     "deviation": {
       "pull_up_max_reps": "Anden udførelse: i kilden blev der trukket op i en bjælke, ikke i en stang.",
       "vertical_jump_reach": "Udførelsen er ikke fuldt kendt: kilden oplyser ikke antal forsøg, opgørelse eller armsving.",
-      "judogi_chin_up_reps": "Anden udførelse: kilden tæller ved størst bøjning i albuen, appen først når hagen er over grebshøjden.",
       "shuttle_5x5m": "Udførelsen er ikke fuldt kendt: kilden oplyser hverken tidtagning eller start.",
-      "seated_med_ball_throw": "Anden udførelse: kilden bruger det bedste af to forsøg, appen det bedste af tre. Den oplyser hverken benstilling eller målepunkt."
+      "seated_med_ball_throw": "Udførelsen er ikke fuldt kendt: kilden oplyser hverken benstilling eller målepunkt."
     },
-    "rank": "Rang cirka {{rank}} af 100, muligt er {{from}} til {{to}}",
-    "rankNote": "Intervallet tager kun højde for antallet af personer i gruppen, ikke for variationen i din måling."
+    "class": {
+      "modelled": "Modelleret reference: kilden har beregnet værdierne med en statistisk model og ikke talt dem direkte blandt de målte personer. De er ikke en norm.",
+      "simulated": "Modelleret reference: kilden har simuleret enkeltværdier ud fra andre studiers gennemsnit og spredning og beregnet en model på dem. De er ikke en norm."
+    },
+    "attempts": "Andet antal forsøg: {{source}} i kilden, {{app}} i appen. Flere forsøg forbedrer i gennemsnit den bedste værdi en smule."
   },
   "observation": {
     "title": "Observationer",
     "intro": "Tal, der ikke er præstation: restitution, omgivelser, sensorer, krop, screening. De registreres og vises over tid — men vurderes aldrig og indgår aldrig i præstationsprofilen.",
-    "why": "Der findes ingen holdbar norm for nogen af disse værdier. At lægge en skala fra “svag” til “elite” på dem ville være opfundet — og her kunne det få helbredsmæssige konsekvenser.",
+    "why": "KYDON har ingen norm og ingen karakter for disse værdier. Hvor der findes egnede studier, vises en gruppeværdi til orientering.",
     "noMedical": "KYDON fortolker ikke disse værdier. Hvad en laboratorieværdi betyder, er en læges afgørelse, ikke en sportsapps.",
     "add": "Registrer værdi",
     "value": "Værdi",
@@ -150,6 +152,13 @@
       "dxa_fat_mass_percent": "Kropsfedtandel fra en DXA-scanning. Bland ikke DXA og BIA: sammenlign kun værdier fra samme metode og apparat; notér hydrering og tidspunkt i noten.",
       "bia_fat_mass_percent": "Kropsfedtandel fra en bioimpedansmåling. Kun sammenlignelig med samme apparat, tidspunkt på dagen og tilsvarende hydrering; bland ikke med DXA.",
       "rmr_kcal_day": "Den energi, kroppen bruger i hvile, målt ved indirekte kalorimetri, i kcal pr. dag. Kun sammenlignelig med samme udstyr, fastetid og tidspunkt på dagen; ikke et præstationsmål."
+    },
+    "orientation": {
+      "title": "Til orientering: værdier fra studier",
+      "median": "Median {{median}} af {{max}} point, {{n}} personer",
+      "note": "Kun en observation af disse grupper: ingen norm, ingen karakter, ingen grænseværdi og intet udsagn om skader.",
+      "source": "Kilde: {{source}}",
+      "fms_hockey": "Professionelle ishockeyspillere i Polen, mænd på 18 til 38 år. Før opvarmning, smerte giver 0 point."
     }
   },
   "procedure": {
@@ -342,7 +351,6 @@
   "meaning": {
     "title": "Hvad betyder dette?",
     "hint": "Beregnet ud fra dine målinger og, hvor den findes, den nævnte sammenligningsgruppe. Intet af det er en medicinsk udtalelse.",
-    "percentile": "Af 100 værdier fra gruppen “{{group}}” ville omkring {{below}} ligge under din værdi og {{above}} over den.",
     "band": "Kilden placerer denne værdi i båndet “{{band}}”, i forhold til {{group}}. Det giver ingen percentil.",
     "noReference": "Der findes ingen publiceret sammenligningsgruppe for denne test. Værdien siger noget om dig sammenlignet med dig selv — og appen påstår ikke mere her.",
     "changeFirst": "Endnu ingen tidligere måling: fra den anden ser du forskellen, fra den femte også, om den er mere end din sædvanlige variation.",
@@ -361,19 +369,19 @@
       "median": "Gruppemedian: {{median}}",
       "alone": "Ingen anden på listen har målt denne test endnu. Fra to målinger vises en sammenligning her."
     },
-    "percentileModel": "Skøn ud fra gennemsnit og spredning: ud af 100 værdier i gruppen »{{group}}« ville cirka ≈{{below}} ligge under din værdi og ≈{{above}} over.",
     "limitSwim": "For at næste måling kan sammenlignes: samme bassin, svømmeart, starttype, tidtagning og tidspunkt på dagen.",
     "changeFirstProtocol": "Endnu ingen tidligere måling under samme betingelser. Målinger med en anden metode, protokol eller belastning viser ikke en ændring hos dig, men en anden måling.",
-    "percentileLower": "Af 100 værdier fra gruppen “{{group}}” ville omkring {{above}} ligge over din værdi og {{below}} under den. Her er den lavere værdi den bedste.",
-    "percentileModelLower": "Skøn ud fra gennemsnit og spredning: ud af 100 værdier i gruppen »{{group}}« ville cirka ≈{{above}} ligge over din værdi og ≈{{below}} under. Her er den lavere værdi den bedste.",
-    "changeNoBasis": "Denne gang kan man ikke sige, om forskellen er mere end din sædvanlige variation. Årsagen står under »Din udvikling«."
+    "changeNoBasis": "Denne gang kan man ikke sige, om forskellen er mere end din sædvanlige variation. Årsagen står under »Din udvikling«.",
+    "rankBetween": "I gruppen “{{group}}” klarer mellem {{from}} og {{to}} ud af 100 personer sig dårligere end dig.",
+    "rankAbove": "I gruppen “{{group}}” klarer mindst {{from}} ud af 100 personer sig dårligere end dig. Kilden er ikke mere præcis.",
+    "rankBelow": "I gruppen “{{group}}” klarer højst {{to}} ud af 100 personer sig dårligere end dig. Kilden er ikke mere præcis."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Gennemsnitshastighed over distancen. I korte sprints fra stående start indeholder den også accelerationsfasen.",
     "fatigue_index_percent": "Faldet i præstation gennem indsatsen, i procent. Det beskriver forløbet inden for denne ene test, ikke udtrætbarhed generelt.",
     "ftp_watt": "Den effekt, der kan holdes over længere tid, estimeret fra et 20-minutters afsnit. Den afhænger af den anvendte effektmåler.",
     "grip_asymmetry_percent": "Forskellen mellem de to hænder, i procent. En sideforskel er en observation, ikke en diagnose.",
-    "grip_relative": "Gribestyrke pr. kilogram kropsvægt. Kun sammenlignelig med samme apparat og samme armposition.",
+    "grip_relative": "Højre hånds gribestyrke pr. kilogram kropsvægt. Kun sammenlignelig med samme apparat og samme armposition.",
     "hr_drift_percent": "Hvor meget pulsen stiger ved konstant pace. Varme, væskebalance og dagsform forskyder værdien uafhængigt af udholdenhed.",
     "one_rm_kg": "Den belastning, der kan flyttes én gang. Estimeret fra flere gentagelser er den en beregnet værdi, ikke en løftet vægt.",
     "relative_strength_bw": "Belastning i forhold til kropsvægt. Den stiger også, når kun kropsvægten falder — derfor står den ved siden af den absolutte belastning, ikke i stedet for.",
@@ -537,12 +545,27 @@
     "forRounds_one": "for {{count}} runde",
     "forRounds_other": "for {{count}} runder"
   },
+  "cockpit": {
+    "effect": {
+      "observed": "før gns. {{before}}, efter gns. {{after}} ({{pct}} % forskel). Disse værdier hænger sammen fra dag til dag. Det er en iagttagelse, ikke bevis for en virkning.",
+      "no_scatter": "før altid {{before}}, efter gns. {{after}} ({{pct}} % forskel). Alle værdier før var ens, så din normale variation kan ikke beregnes. Om det er en virkning, er uvist."
+    }
+  },
+  "change": {
+    "counts": "Vurderede tests – bedre: {{better}} af {{count}}, dårligere: {{worse}} af {{count}}."
+  },
   "coachDash": {
     "intro": "Én række pr. atlet, sorteret efter hvem der kræver opmærksomhed. Listen skal sætte arbejdet, ikke alfabetet.",
     "athletes": "Atleter",
     "thisMonth": "Testrunder denne måned",
     "needsAttention": "Kræver opmærksomhed",
-    "improving": "I fremgang",
+    "testsImproving": "Tests forbedret",
+    "trendBetter_one": "{{n}} af {{count}} test bedre",
+    "trendBetter_other": "{{n}} af {{count}} tests bedre",
+    "trendWorse_one": "{{n}} af {{count}} test dårligere",
+    "trendWorse_other": "{{n}} af {{count}} tests dårligere",
+    "trendNone_one": "Ingen klar ændring ({{count}} test)",
+    "trendNone_other": "Ingen klar ændring ({{count}} tests)",
     "roster": "Atleter",
     "sortedBy": "Den, der kræver opmærksomhed, kommer først.",
     "filterAttention": "Kun markerede",
@@ -558,7 +581,7 @@
       "thin_data": "Tynde data",
       "no_assessment": "Ingen måling endnu"
     },
-    "method": "Tendensen er en flertalsafgørelse på tværs af de tests, hvor en overhovedet kan beregnes — bevidst ikke et gennemsnit af hældninger, fordi procent pr. 30 dage ikke meningsfuldt kan midles på tværs af forskellige tests. “Kræver opmærksomhed” er ikke en bedømmelse af personen, men en henvisning til en af de nævnte årsager. En test tæller kun, hvis ændringen er større end den egen målefejl.",
+    "method": "Kolonnen viser, i hvor mange tests præstationen har ændret sig mere end det sædvanlige udsving. KYDON angiver ingen samlet retning: Med mange tests giver tilfældet alene enkelte ændringer. “Kræver opmærksomhed” er ikke en bedømmelse af personen, men en henvisning til en af de nævnte årsager.",
     "soloTitle": "Trænertilstand er slået fra",
     "soloBody": "Dette område viser flere trænede atleter side om side. I solotilstand ville det være en tabel med præcis én række — det siger oversigten bedre.",
     "switchMode": "Skift tilstand",
@@ -935,7 +958,7 @@
     "date": "Dato",
     "method": "Om metoden",
     "methodConfidence": "Konfidens består i lige dele af aksedækning, aktualitet, datakvalitet og dybde. Den er uvægtet, fordi en vægtning ikke kunne begrundes.",
-    "methodNorms": "Hver percentil gælder den sammenligningsgruppe, der er nævnt ved værdien. Percentiler markeret med ≈ er estimeret ud fra kildens gennemsnit og spredning. Percentiler fra forskellige grupper lægges ikke sammen.",
+    "methodNorms": "Hver percentil gælder den sammenligningsgruppe, der er nævnt ved værdien. Percentiler fra forskellige grupper lægges ikke sammen.",
     "methodDerived": "Afledte værdier: 1RM efter Epley, VO2max efter Cooper ud fra løbedistance. Begge er estimationsformler; deres spredning vokser med henholdsvis antal gentagelser og ujævnt terræn.",
     "branding": "Tilpas rapport",
     "brandingHint": "Navn og logo til udskrevne rapporter.",
@@ -961,6 +984,7 @@
     "comparison": "Sammenligning",
     "selfOnly": "ingen sammenligningsgruppe, kun egne værdier",
     "anchorOnly": "referenceværdi uden niveau",
+    "modelledOnly": "modelleret reference uden niveau",
     "notMeasured": "Ikke målt: {{names}}. En manglende test vurderes ikke."
   },
   "analysis": {
@@ -1075,7 +1099,6 @@
     "derived": "Afledte metrikker",
     "note": "Note",
     "dataQuality": "Datakvalitet",
-    "percentileTop": "Percentil >99",
     "photoAdd": "Fotografér eller vælg dokumentation",
     "photoWorking": "Formindsker billede …",
     "photoRemove": "Fjern dokumentation",
@@ -1121,7 +1144,13 @@
       "3": "Anden fjerdedel oppefra inden for konkurrencefeltet",
       "4": "Øverste fjerdedel inden for konkurrencefeltet"
     },
-    "readByAi": "Værdierne er læst eller beregnet to gange fra kilden af en AI, endnu ikke kontrolleret af en fagperson."
+    "readByAi": "Værdierne er læst eller beregnet to gange fra kilden af en AI, endnu ikke kontrolleret af en fagperson.",
+    "modelledRange": "{{range}} · modelleret reference",
+    "quarterEdge": {
+      "1": "Mellem den nederste fjerdedel og den anden fjerdedel nedefra. Med {{persons}} personer kan det ikke siges mere præcist.",
+      "2": "Mellem de to midterste fjerdedele. Med {{persons}} personer kan det ikke siges mere præcist.",
+      "3": "Mellem den anden fjerdedel oppefra og den øverste fjerdedel. Med {{persons}} personer kan det ikke siges mere præcist."
+    }
   },
   "reminders": {
     "eyebrow": "Historik",
@@ -2760,6 +2789,7 @@
       "tooOld": "Det seneste importerede løb er over et år gammelt; analysen dækker kun de seneste 365 dage.",
       "sourceNote": "Alle værdier beregnes ud fra dine importerede pas på denne enhed.",
       "form": {
+        "estimatedRest": "Uden din egen hvilepuls i profilen er belastningen for {{n}} træninger med puls et skøn (antaget: 50).",
         "title": "Formkurve",
         "sub": "Kondition og træthed ud fra din belastning",
         "words": {
@@ -2813,6 +2843,8 @@
         "ringsAltNoGoal": "Uger med mindst tre løbeture: {{hits}} af {{weeks}}"
       },
       "pred": {
+        "timeTotal": "Beregnet med den samlede tid {{total}}; bevægelsestiden var {{moving}}.",
+        "timeMoving": "Dette løb mangler samlet tid: beregnet med bevægelsestiden.",
         "title": "Løbsprognose",
         "sub": "Fra dit seneste løb i konkurrence inden for 150 dage, ellers dit stærkeste løb: VDOT {{vdot}} ({{km}} km den {{date}})",
         "half": "Halvmaraton",
@@ -2853,6 +2885,8 @@
         "alt": "Ture efter ugedag"
       },
       "rec": {
+        "movingOnly": "bevægelsestid",
+        "movingAlso": "i bevægelse {{time}}",
         "title": "Rekorder",
         "longest": "Længste tur",
         "week": "Største uge",
@@ -3188,7 +3222,7 @@
       "development": "Hvordan har denne test udviklet sig?",
       "changed": "Hvad har påviseligt ændret sig?",
       "overdue": "Hvad er forfaldent?",
-      "whyUnchanged": "Hvorfor regnes denne test som uændret?",
+      "whyUnchanged": "Hvorfor kan der ikke påvises en ændring i denne test?",
       "missing": "Hvad mangler endnu?",
       "methods": "Er mine målinger sammenlignelige?",
       "confidence": "Hvor pålidelige er data?"
@@ -3212,7 +3246,7 @@
       "errorUnknown": "Målefejlen er ukendt ({{points}} målepunkter), en ændring kan endnu ikke vurderes.",
       "change": "Beregnet ændring: {{amount}} {{unit}}.",
       "withinNoise": "Ændringen på {{amount}} {{unit}} ligger under grænsen på {{limit}} {{unit}}. Grænsen er anslået ud fra dine egne målinger før ({{points}} målepunkter med denne).",
-      "notUnchanged": "Denne test regnes ikke som uændret: {{amount}} {{unit}} ændring.",
+      "notUnchanged": "Der kan påvises en ændring i denne test: {{amount}} {{unit}}.",
       "noDiscipline": "Der er ikke valgt nogen disciplin, derfor findes der ingen liste over manglende tests.",
       "coverage": "{{measured}} af {{total}} tests i disciplinen er målt.",
       "missingTest": "Mangler: {{name}}",
@@ -6420,10 +6454,10 @@
     "notMeasured": "ikke målt",
     "unnamed": "Øvelse uden navn",
     "change": {
-      "higher": "højere end det forrige sammenlignelige sæt: +{{pct}} % (påviselig fra {{min}} %)",
-      "lower": "lavere end det forrige sammenlignelige sæt: −{{pct}} % (påviselig fra {{min}} %)",
-      "within_noise": "som det forrige sammenlignelige sæt – inden for målefejlen (påviselig fra {{min}} %)",
-      "unknown_error": "En ændring kan først vurderes fra fem sammenlignelige sæt"
+      "higher": "højere end på den forrige måledag: +{{pct}} % (påviselig fra {{min}} %)",
+      "lower": "lavere end på den forrige måledag: −{{pct}} % (påviselig fra {{min}} %)",
+      "within_noise": "ingen påviselig forskel fra den forrige måledag (påviselig fra {{min}} %)",
+      "unknown_error": "En ændring kan først vurderes fra fem dage med sammenlignelige sæt"
     }
   },
   "calib": {
@@ -6490,6 +6524,7 @@
         "wrongView": "forkert visning",
         "romOutlier": "bevægeudslaget afviger meget fra de andre",
         "tempoOutlier": "varigheden afviger meget fra de andre",
+        "ambiguous": "uklart hvilke forsøg der gælder – optag igen",
         "extra": "mere end {{max}} gentagelser, ikke nødvendigt"
       },
       "doneTitle": "Reference optaget: {{name}}",
@@ -6658,6 +6693,21 @@
     "action": "Pauser og anstrengelsesmål kan også mangle. Årsagen var en tidligere fejl ved lagring. Intet er slettet. Opret planen igen fra biblioteket."
   },
   "development": {
+    "confirmation": {
+      "pending": "Indtil videre viser kun denne ene måling det. Den næste på en anden dag viser, om den støtter forskellen.",
+      "confirmed": "Også den næste måling ligger i sig selv uden for dit sædvanlige udsving, i samme retning. Det peger på en ændring, men beviser den ikke.",
+      "not_confirmed": "Den næste måling ligger ikke i sig selv uden for dit sædvanlige udsving i samme retning.",
+      "seeDirection": "Hele måleseriens retning siger mere."
+    },
+    "detection": {
+      "title": "Hvad opdager udviklingen, og hvad ikke?",
+      "body": "Hvis din værdi ændrer sig varigt med det dobbelte af din typiske afvigelse fra dag til dag, viser udviklingen det efter seks målinger mere i omkring tre ud af fire tilfælde. Det forudsætter otte målinger før ændringen. Mindre ændringer bliver ofte ikke opdaget."
+    },
+    "previousConfirmation": {
+      "confirmed": "Målingen før lå uden for dit sædvanlige udsving. Denne måling ligger også tydeligt på samme side. Det peger på en ændring, men beviser den ikke.",
+      "not_confirmed": "Målingen før lå uden for dit sædvanlige udsving, denne gør det ikke i sig selv i samme retning."
+    },
+    "deviceMissing": "Udstyr ikke angivet. Et skift af udstyr ville her ligne en ændring. Angiv udstyret ved de næste målinger.",
     "literatureMissing": "Der findes en offentliggjort målefejl for denne test. Den gælder endnu ikke her, fordi disse oplysninger mangler: {{list}}. Når der er nok af dine egne målinger, tæller din egen variation.",
     "literatureGap": {
       "method": "målemetode",
@@ -6667,7 +6717,8 @@
       "age": "alder",
       "sex": "køn",
       "level": "niveau",
-      "discipline": "sportsgren"
+      "discipline": "sportsgren",
+      "tester": "testleder"
     },
     "title": "Din udvikling",
     "count_one": "{{count}} sammenlignelig måling.",
@@ -6727,7 +6778,8 @@
       "too_few_one": "Om det er mere end dagsform, er åbent. Efter {{count}} måling mere kan det anslås.",
       "too_few_other": "Om det er mere end dagsform, er åbent. Efter {{count}} målinger mere kan det anslås.",
       "same_day": "Flere målinger er fra samme dag. De viser ikke, hvor meget dine værdier svinger fra dag til dag.",
-      "equipment": "Udstyret er et andet end før. Forskellen kan skyldes udstyret.",
+      "equipment": "Udstyret er et andet end før eller kun angivet ved den ene måling. Forskellen kan skyldes udstyret.",
+      "attempts": "Antallet af forsøg er et andet end før. Flere forsøg giver ofte en bedre bedste værdi, også uden fremgang.",
       "no_scatter": "Indtil nu har værdien altid været den samme. Det viser ikke, hvor meget dine værdier svinger."
     },
     "bestNote": "Kun afstanden, ingen vurdering: ved siden af en rekord ser selv en normal måling svagere ud.",
@@ -6982,6 +7034,7 @@
     "noSportHint": "KYDON foreslår derefter præcis de tests, der måles for din disciplin."
   },
   "historyHome": {
+    "rateRenamed": "Serien begynder forfra: for denne skærm angiver appen nu {{now}} Hz i stedet for {{before}} Hz. Tidligere målinger gemmes, men sammenlignes ikke med de nye.",
     "eyebrow": "Historik",
     "title": "Udvikling",
     "intro": "Hver test over tid — absolut og, hvor det giver mening, i procent.",
@@ -6995,7 +7048,7 @@
     "development": "Udvikling",
     "improved": "Forbedret",
     "declined": "Forringet",
-    "stable": "Stabil",
+    "stable": "Ingen klar ændring",
     "insufficient": "For få målinger endnu",
     "first": "Første",
     "latest": "Seneste",
@@ -7058,7 +7111,9 @@
     "efficiency_gain": "{{change}} mere ydelse ved {{rpeDelta}} point lavere oplevet anstrengelse",
     "threshold": "En ændring nævnes først, når den er større end din egen sædvanlige variation i testen. Det kræver mindst fem sammenlignelige målinger. Denne tærskel er appens eget valg.",
     "regressionTitle": "Største tilbagegang",
-    "regressionNeutral": "En tilbagegang nævnes her på samme måde som en fremgang. Den kan have mange årsager — dagsform, sygdom, en træningsblok med et andet fokus."
+    "regressionNeutral": "En tilbagegang nævnes her på samme måde som en fremgang. Den kan have mange årsager — dagsform, sygdom, en træningsblok med et andet fokus.",
+    "regressionCompared_one": "Sammenlignet: den seneste måling fra {{count}} test.",
+    "regressionCompared_other": "Sammenlignet: den seneste måling fra hver af {{count}} tests."
   },
   "analysisHome": {
     "eyebrow": "Analyse",
@@ -7093,7 +7148,7 @@
     "startHint": "Opretter en session med disse tests. Hver test startes enkeltvis; fremskridt bevares.",
     "duration": "Anslået varighed: {{minutes}} min",
     "notFound": "Dette batteri findes ikke.",
-    "doneWithin": "Et resultat fra de seneste {{days}} dage regnes som målt (KYDONs standardværdi).",
+    "doneWithin": "Et resultat regnes som målt, indtil det er tid til at måle igen: efter dit eget interval, ellers efter {{days}} dage (KYDONs standardværdi).",
     "summary": "Efter gennemførelse opretter appen en samlet evaluering."
   },
   "calendar": {
@@ -7185,7 +7240,7 @@
       "missionA": "Diagnostik for enhver",
       "missionB": "ambition",
       "systemNote": "Målesystemer til moderne atleter.",
-      "missionBody": "Vi omsætter rå målinger til klare profiler — fra testprotokol over præstationsprofil til langsigtet udvikling. Vi påstår ikke, hvad der ikke kan vises: uden en dokumenteret reference er der ingen percentil, og under din egen typiske målefejl er der ingen ændring."
+      "missionBody": "Vi omsætter rå målinger til klare profiler — fra testprotokol over præstationsprofil til langsigtet udvikling. Vi påstår ikke, hvad der ikke kan vises: uden en dokumenteret reference er der ingen percentil, og under din egen typiske målefejl kan ingen ændring påvises."
     },
     "legalTerms": "Brugsbetingelser",
     "legalPrivacy": "Privatlivspolitik",
@@ -7415,7 +7470,7 @@
       "note": "Spredningen vokser med antallet af gentagelser. Reynolds et al. (2006): højst ti gentagelser for lineære ligninger. Testindtastningen tillader højst ti; i træningsloggen tæller sæt over ti gentagelser plus RIR ikke som bedste værdi. Grænsen på ti er kun vist for brystpres og benpres; appen anvender den også på andre øvelser."
     },
     "fight_endurance_score": {
-      "formula": "Gennemsnit af to delværdier (0–100): laveste SJFT- eller SWFT-indeks og mindste fald over gentagne aktioner",
+      "formula": "Gennemsnit af to delværdier (0–100): laveste indeks fra den senest målte test (SJFT eller SWFT) og mindste fald over gentagne aktioner",
       "note": "Skal erstattes af et valideret mål for kampnær træthedsmodstand. SJFT-indekset alene er belagt; dets sammenregning med faldet over gentagelser er det ikke."
     },
     "fatigue_index_percent": {
@@ -7459,7 +7514,7 @@
     },
     "run_race_riegel": {
       "formula": "t2 = t1 · (d2 / d1)^k; k: mænd 1,07732, kvinder 1,08283, mænd fra 40 år 1,05352, uden angivelse af køn 1,06",
-      "note": "Eksponent pr. gruppe fra Riegels tabel; kvinder fra 40 år har ingen egen gruppe (kvindernes værdi), uden angivelse af køn den gængse tilnærmelse 1,06. Begge ender kommer fra det samme løb: det seneste konkurrenceløb inden for 150 dage, ellers det stærkeste løb. De 150 dage er fastsat af denne app. Sammen med VDOT-tiden giver det et interval; en chance i procent findes ikke. Ved maraton hos motionsløbere ofte mindst 10 minutter for hurtigt (Vickers & Vertosick 2016).",
+      "note": "Eksponent pr. gruppe fra Riegels tabel; kvinder fra 40 år har ingen egen gruppe (kvindernes værdi), uden angivelse af køn den gængse tilnærmelse 1,06. Begge ender kommer fra det samme løb: det seneste konkurrenceløb inden for 150 dage, ellers det stærkeste løb. De 150 dage er fastsat af denne app. Sammen med VDOT-tiden giver det et interval; en chance i procent findes ikke. Ved maraton hos motionsløbere ofte mindst 10 minutter for hurtigt (Vickers & Vertosick 2016). Der regnes med løbets samlede tid; mangler den, med bevægelsestiden.",
       "reference": "Riegel (1981), Athletic Records and Human Endurance, American Scientist 69(3), tabel 1 (gengivet hos Drake 2022, bioRxiv 10.1101/2022.08.31.506028)"
     },
     "run_form_banister": {
@@ -7657,27 +7712,27 @@
     },
     "run_vdot": {
       "formula": "VO2 = −4,60 + 0,182258·v + 0,000104·v² (v i m/min); andel = 0,8 + 0,1894393·e^(−0,012778·t) + 0,2989558·e^(−0,1932605·t); VDOT = VO2 / andel",
-      "note": "Aktuel VDOT: bedste løb på mindst 3 km inden for de sidste 150 dage, med bevægelsestid. Trailløb er udeladt. Værdien gælder for niveauet i det løb, den bygger på. Appens fastsættelser: fra 3 km, 150 dage, også træningsløb. Et træningsløb giver snarere en for lav værdi, bevægelsestid uden pauser snarere en for høj. KYDON regner værdier over 90 som målefejl og tæller dem ikke med (egen grænse). Der vises VDOT fra det seneste konkurrenceløb inden for 150 dage, uden konkurrence fra det stærkeste løb.",
+      "note": "Aktuel VDOT: bedste løb på mindst 3 km inden for de sidste 150 dage, med den samlede tid; mangler den, med bevægelsestiden. Trailløb er udeladt. Værdien gælder for niveauet i det løb, den bygger på. Appens fastsættelser: fra 3 km, 150 dage, også træningsløb. Et træningsløb eller pauser i den samlede tid giver snarere en for lav værdi, bevægelsestiden snarere en for høj. KYDON regner værdier over 90 som målefejl og tæller dem ikke med (egen grænse). Der vises VDOT fra det seneste konkurrenceløb inden for 150 dage, uden konkurrence fra det stærkeste løb.",
       "reference": "Daniels & Gilbert (1979), Oxygen Power; Daniels (2014), Daniels' Running Formula; ligningerne gengivet i: Drake, Finke & Ferguson (2022), bioRxiv, doi:10.1101/2022.08.31.506028"
     }
   },
   "outlook": {
     "title": "Sådan går det videre",
     "retest": {
-        "title": "Hvornår du skal teste igen",
-        "from": "Fra {{date}}.",
-        "due": "Forfalden siden {{date}}.",
-        "own_one": "Dit interval: hver {{count}}. dag.",
-        "own_other": "Dit interval: hver {{count}}. dag.",
-        "preset_one": "KYDON-standard: hver {{count}}. dag – ikke videnskabeligt belagt, kan ændres.",
-        "preset_other": "KYDON-standard: hver {{count}}. dag – ikke videnskabeligt belagt, kan ændres.",
-        "off": "Påmindelsen er slået fra.",
-        "change": "Vælg interval"
-      },
+      "title": "Hvornår du skal teste igen",
+      "from": "Fra {{date}}.",
+      "due": "Forfalden siden {{date}}.",
+      "own_one": "Dit interval: hver {{count}}. dag.",
+      "own_other": "Dit interval: hver {{count}}. dag.",
+      "preset_one": "KYDON-standard: hver {{count}}. dag – ikke videnskabeligt belagt, kan ændres.",
+      "preset_other": "KYDON-standard: hver {{count}}. dag – ikke videnskabeligt belagt, kan ændres.",
+      "off": "Påmindelsen er slået fra.",
+      "change": "Vælg interval"
+    },
     "training": {
       "title": "Træn på egen hånd",
       "hint": "Ingen træningsanbefaling: KYDON udleder hverken øvelser eller belastning af et testresultat. Her finder du indhold om det, testen måler; du vælger og indstiller selv.",
-        "none": "KYDON har intet træningsindhold til det, denne test måler.",
+      "none": "KYDON har intet træningsindhold til det, denne test måler.",
       "search": "Se {{focus}}"
     },
     "reliability": {
@@ -7712,10 +7767,29 @@
     "criticalSpeedRuns": "Her tæller kun 1,5 mile, 2 miles, 5 km og Cooper. Critical speed-testen og 3-minutters-testen viser deres egen værdi ved testen."
   },
   "caveat": {
+    "noTransitions": "Uden skiftetid: Den samlede tid indeholder kun løb og stationer.",
     "vo2maxIft": "VO2max er her et skøn ud fra data fra spillere på omkring 16 år. Allerede ved 19,5 år lå det i gennemsnit omkring 4 ml/kg/min for højt; for andre aldersgrupper er det ikke afprøvet.",
     "pmax": "Pmax kommer fra forlængelsen af en ret linje. Ligger springhøjderne med og uden ekstra belastning tæt på hinanden, overvurderes den kraftigt: Vælg belastninger, der sænker højden tydeligt.",
     "ruffierOrder": "Pulsen efter belastningen ligger under hvilepulsen. Tjek venligst indtastningerne.",
     "dropHeight": "Springhøjden er beregnet ud fra flyvetiden; den indtastede højde tæller ikke.",
     "boscoFlight": "Den gennemsnitlige flyvetid pr. spring er urealistisk lang. Tjek venligst flyvetid og antal spring."
+  },
+  "variants": {
+    "lineRule": {
+      "3": "Begge fødder over linjen, indendørs"
+    }
+  },
+  "quality": {
+    "partialReps": "Der kan ikke være mere end 2 ekstra gentagelser: den tredje afslutter runden. Ingen sammenligning.",
+    "roundGap": "Der mangler en runde i rækkefølgen. Tilføj den; indtil da sammenlignes der ikke.",
+    "powerOrder": "Effektværdierne modsiger hinanden: laveste ≤ gennemsnit ≤ top. Ingen sammenligning.",
+    "jumpMean": "I gennemsnit over 1,2 m pr. spring: Tjek antal spring og samlet højde.",
+    "climbOverDistance": "Flere højdemeter end distance er ikke muligt. Tjek begge angivelser; ingen sammenligning.",
+    "rsiNoHeight": "Flyvetid eller springhøjde mangler. Uden en af dem er der intet reaktivstyrkeindeks.",
+    "repsFirst30": "Flere gentagelser i de første 30 s end i alt. Tjek begge tal.",
+    "fvPair": "Ekstra belastning og springhøjde hører sammen. Med kun den ene tæller dette spring ikke."
+  },
+  "metrics": {
+    "peakForceWeakerN": "Kraft på den svageste side"
   }
 }

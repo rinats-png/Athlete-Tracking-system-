@@ -20,14 +20,14 @@ import { coverageByDimension, lookupCandidate, lookupPercentile } from '../src/d
 import { goalLooksReversed, goalProgress } from '../src/domain/testGoal'
 import { nextLevel, targetForNextLevel } from '../src/domain/targetValue'
 import { compareToEntry, compareToReferences, roundTo, REFERENCES, withheldFor, WITHHELD_REFERENCES, type ReferenceEntry } from '../src/data/references'
-import { percentileShort, ratingFromPercentile, selectForResult, selectReferences, exclusionOf, referencedChoices, type SubjectContext } from '../src/domain/referenceSelection'
+import { ratingFromPercentile, selectForResult, selectReferences, exclusionOf, referencedChoices, type SubjectContext } from '../src/domain/referenceSelection'
 import { atMeasurementAge } from '../src/domain/measurementAge'
 import { ageAt } from '../src/domain/age'
 import { ageClass } from '../src/domain/ageClass'
 import { clampMaxAge, resolveMaxAge } from '../src/domain/testMaxAge'
 import { taperProjection, type DailySeries } from '../src/domain/runMetrics'
 import { directionOf } from '../src/data/metricDirection'
-import { protocolSpecFor } from '../src/data/protocolV1'
+import { protocolSpecFor } from '../src/data/protocolTexts'
 import { cohortKeyOf } from '../src/domain/communityCohort'
 import { TEST_CATALOG } from '../src/data/testCatalog'
 import { disciplineById, DISCIPLINES } from '../src/data/sportProfiles'
@@ -185,7 +185,7 @@ function res(testSlug: string, score: number | null, day: number, extra: Partial
 }
 /** Literaturwerte, als erfasste die App Verfahren und Ausführung; die Bedingungen selbst prüft messfehler-verfahren.spec.ts. */
 const CAPTURED_ERRORS = PUBLISHED_ERRORS.map((e) => ({ ...e, procedure: { ...e.procedure, variant: {} } }))
-const measuredBy = (method: string) => ({ protocol: { version: null, method, tester: '', deviation: '', abortReason: '', invalidAttempts: [] } }) as unknown as Partial<StoredResult>
+const measuredBy = (method: string) => ({ protocol: { version: null, method, tester: 'Prüferin A', deviation: '', abortReason: '', invalidAttempts: [] } }) as unknown as Partial<StoredResult>
 const ctxEq = (equipment: string) => ({ context: { surface: '', temperatureC: null, timeOfDay: null, equipment, trainingStatus: '' } }) as Partial<StoredResult>
 const lowerIsBetter = (slug: string) => TEST_CATALOG.find((x) => x.slug === slug)!.direction === 'lower_is_better'
 /** Reihe mit Raster des Tests. */
@@ -1347,9 +1347,10 @@ test.describe('Referenzen', () => {
       expect(directionOf(e.testSlug, e.metricKey), e.id).toBe(want)
       if (e.direction) expect(e.direction, e.id).toBe(want)
     }
-    // Seit dem 23.12.2026 ohne Vergleich, weil Quelle und Anleitung nicht zusammenpassen: genau diese vier.
+    // Seit dem 23.12.2026 ohne Vergleich, weil Quelle und Anleitung nicht zusammenpassen: genau diese fünf
+    // (Klimmzug am Judogi: Die Quelle zählt anders, als die App anleitet).
     const used = new Set(REFERENCES.map((e) => `${e.testSlug}|${e.metricKey}`))
-    expect(Object.keys(OWN_DIRECTION).filter((k) => !used.has(k)).sort()).toEqual(['farmers_carry|durationSeconds', 'multiple_jump_test|rsi', 'plank_hold|durationSeconds', 'strength_10rm|press10RmKg'])
+    expect(Object.keys(OWN_DIRECTION).filter((k) => !used.has(k)).sort()).toEqual(['farmers_carry|durationSeconds', 'judogi_chin_up_reps|reps', 'multiple_jump_test|rsi', 'plank_hold|durationSeconds', 'strength_10rm|press10RmKg'])
   })
 
   test('A-60 Perzentil aus Stützstellen, alle Einträge', () => {
@@ -1465,8 +1466,6 @@ test.describe('Referenzen', () => {
     expect(ratingFromPercentile(NaN)).toBeNull()
     // Schwellen = ganze Standardabweichungen
     for (const [z, p] of [[-1, 15.9], [1, 84.1], [2, 97.7]] as const) close(phi(z) * 100, p, 0.05)
-    expect(percentileShort({ percentile: 81.5, entry: syn({}) } as never)).toBe('≈P82')
-    expect(percentileShort({ percentile: 81.4, entry: syn({ method: 'percentiles' }) } as never)).toBe('P81')
   })
 
   /** Eine Person, auf die der Eintrag passt. */
@@ -1843,13 +1842,21 @@ test.describe('Vergleichsliste der Bewertung', () => {
       const avgLimit = myLimit(earlier, 4, 0.01)!
       const avgDiff = v[5] - avg(earlier.slice(-4))
       if (!nearLimit(avgDiff, avgLimit)) expect([same.reliable.comparedTo, same.reliable.verdict]).toEqual(['average', myVerdict(avgDiff, avgLimit, true)])
-      // fremdes Gerät nur im Mittel: Urteil gegen die letzte Messung
+      // fremdes Gerät weiter hinten: vier Messungen auf dem eigenen genügen, sie allein bilden Mittel und Streuung
       const older = run(['a', 'b', 'a', 'a', 'a', 'a'])
-      const one = myLimit(earlier, 1, 0.01)!
-      if (!nearLimit(v[5] - v[4], one)) {
+      const own = [v[0], v[2], v[3], v[4]]
+      const ownLimit = myLimit(own, 4, 0.01)!
+      if (!nearLimit(v[5] - avg(own), ownLimit)) {
         fallback++
-        expect([older.reliable.comparedTo, older.reliable.verdict]).toEqual(['previous', myVerdict(v[5] - v[4], one, true)])
+        expect([older.reliable.comparedTo, older.reliable.verdict]).toEqual(['average', myVerdict(v[5] - avg(own), ownLimit, true)])
       }
+      // zu wenige auf dem eigenen Gerät: Urteil gegen die letzte Messung, Streuung aus allen
+      const few = run(['a', 'b', 'b', 'a', 'a', 'a'])
+      const one = myLimit(earlier, 1, 0.01)!
+      if (!nearLimit(v[5] - v[4], one)) expect([few.reliable.comparedTo, few.reliable.verdict]).toEqual(['previous', myVerdict(v[5] - v[4], one, true)])
+      // Gerät nur bei einer Seite angegeben: kein «gleiches Gerät»
+      expect(run(['', '', '', '', '', 'a']).reliable.reason).toBe('equipment')
+      expect(run(['', '', '', '', '', '']).reliable.reason).toBeNull()
     }
     expect(fallback).toBeGreaterThan(200)
   })
@@ -1885,7 +1892,7 @@ test.describe('Vergleichsliste der Bewertung', () => {
       const base = k >= 4 ? avg(earlier.slice(-4)) : earlier[k - 1]
       const count = k >= 4 ? 4 : 1
       const published = k >= 4 ? false : k >= 2
-      const limit = k >= 4 ? myLimit(earlier, 4, step) : published ? Math.max(1.96 * (ift ? 0.35 : 2.8) * Math.sqrt(1 + 1 / count), step) : null
+      const limit = k >= 4 ? myLimit(earlier, 4, step) : published ? Math.max(2.093 * (ift ? 0.35 : 2.8) * Math.sqrt(1 + 1 / count), step) : null
       const diff = v[k] - base
       if (limit != null && k >= 4 && nearLimit(diff, limit)) continue
       expect(a.reliable.verdict, `k=${k} ${v}`).toBe(limit == null ? null : myVerdict(diff, limit, false))
