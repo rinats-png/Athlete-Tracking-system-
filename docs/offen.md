@@ -23,6 +23,8 @@ Stand: 23. Dezember 2026
 | Erste Messung ohne Aussage bei 139 von 161 Tests: Ziel und zweiten Termin anbieten (an die Sitzung Profil gegeben, 23.12.) | Sitzung Profil |
 | Vergleiche mit abweichendem Ablauf. **Entschieden 23.12. (Koordination):** Er bleibt nur, wenn die App alle Bedingungen der Quelle abfragt. `pull_up_max_reps` bleibt gekennzeichnete Orientierung ohne Viertel, `judogi_chin_up_reps` wird zurückgehalten, `shuttle_5x5m` nur mit bestätigter Halle. Übersicht dazu auf `cloud/b-auswertungsarten` | Sitzung Referenzen |
 | Gegenprüfung `cloud/b-referenzen-2-teil1` (cfd6e5bc): alle fünf Punkte behoben, Ja zur Übernahme: [Bericht](forschung/gegenpruefung-referenzen-2.md) | Koordination |
+| `cloud/b-texte-pflicht` bcc6760f: falscher Grund beim Sprungprofil, wenn die Gerade nicht fällt; danach auf die aktuelle Basis bringen: [Bericht](forschung/gegenpruefung-pflichttexte.md) | Sitzung Korrekturen |
+| `cloud/b-referenzen-3` fc4fae67 übernehmbar; Vorschlag: Speichern ohne Änderung soll den alten Referenzstand behalten: [Bericht](forschung/gegenpruefung-referenzen-2.md) | Sitzung Referenzen |
 | Testvorbereitung, klein: «Ohne Aufwärmen» lässt sich als Aufforderung lesen; besser «Aufwärmen nicht eingerechnet»: [Bericht](forschung/gegenpruefung-testvorbereitung.md) | Sitzung Wissenschaft 2 |
 | Gi-Griff und Judogi-Klimmzüge: Rechte an 10.12659/AOB.883023 klären | Betreiber (Rechteanfrage) |
 

@@ -211,3 +211,16 @@ Die gedruckte Teilnehmerzahl «Hundred and ninety five» in der Zusammenfassung 
 - Typprüfung ohne Fehler; 184 Prüffälle aus vier Dateien bestanden, auch A-67 mit der Ausnahme für den Cooper-Test.
 
 Nicht geprüft: die ganze Prüfsuite und die sechs übrigen Sprachen am Bildschirm.
+
+# Stand fc4fae67: gespeicherter Referenzstand
+
+23.12.2026, KI-Prüfung, nur der Zuwachs seit bf6c0582. **Ja, übernehmbar.**
+
+- Gestempelt wird der Vergleich, der am Bildschirm steht, auch bei Orientierung und Gruppenmittel.
+- Fünf Fälle auf Deutsch und Englisch angesehen (kein Stand, heutiger, früherer, andere Regel, zurückgezogene Regel): Ergebnis, Bericht, Einseiter und Analyse sagen dasselbe. Übersetzungen der drei neuen Texte: Sinn stimmt.
+- Merge mit `cloud/basis-9`: nachgestellt. Von Hand gelöst sind nur Importzeilen in zwei Dateien, richtig.
+- 92 Prüffälle aus drei Dateien bestanden, Typprüfung und Sprachdateien ohne Befund. Die ganze Suite lief nicht.
+
+**Frage: Reicht «Einordnung nach Referenzstand vom …» nach einer Bearbeitung?** Ja, damit niemand glaubt, der alte Stand gelte noch. Aber: Schon «Speichern» ohne jede Änderung ersetzt den alten Nachweis, und «Damals verglichen mit …» verschwindet dauerhaft. Vorschlag, kein Hindernis: Den alten Nachweis behalten, wenn Wert, Tag, Variante und Methode gleich bleiben.
+
+**Klein:** Für Stände vor dem 22.12.2026 fehlt ein Archiv. `referenceAt` liefert dann die heutige Fassung, und am Ergebnis steht sie als «Damalige Einordnung». Das ist geraten. Vorschlag: vor `REFERENCES_CHECKED_SINCE` keine damalige Einordnung nennen. Auf `main` speichert die App noch keinen Referenzstand, betroffen sind also höchstens Testbestände.
