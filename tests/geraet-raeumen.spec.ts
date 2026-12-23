@@ -58,6 +58,7 @@ const lies = (page: Page) =>
 const of = (text: string, marks = ['QBESTAND', '4817', 'QANDERE', 'QSCHLUESSEL']) => marks.filter((m) => text.includes(m))
 const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' }
 async function answer(page: Page, status: number, error: string) {
+  page.on('requestfailed', (r) => { if (r.url().includes('delete-account')) console.log('GESCHEITERT', r.method(), r.failure()?.errorText) })
   await page.context().unroute('**/functions/v1/delete-account')
   await page.context().route('**/functions/v1/delete-account', (r) => r.fulfill({ status, contentType: 'application/json', headers: cors, body: status === 200 ? '{"ok":true}' : JSON.stringify({ error }) }))
 }
@@ -166,6 +167,7 @@ test.describe('K2 «Konto löschen» ohne klare Antwort', () => {
       await answer(page, status, error)
       await remove(page)
       await expect(page.getByRole('alertdialog').getByRole('alert')).toBeVisible()
+      console.log('MELDUNG', error, await page.getByRole('alertdialog').getByRole('alert').innerText())
       await expect(offer(page), error).toHaveCount(0)
       await profile(page)
       await expect(offer(page), error).toHaveCount(0)
