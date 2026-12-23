@@ -38,7 +38,8 @@ das Neuladen. Nach dem ersten Besuch liefert der Service Worker beides vom Gerä
 | Freigabe zurückziehen (`useShareRetraction`) | Netz zurück, App wieder vorn |
 | Abgleich (`useAutoSync`), Verbindung zum Konto (`client.ts`) | Wiederholung mit wachsendem Abstand, Netz zurück |
 | Widerrufenes aus den Kopien nehmen (`withdrawnCopies`) | `nachladen()` |
-| Abgewiesenes aufheben (`quarantine`), fremde Zweitschrift weglegen (`unsent`) | `nachladen()` |
+| Abgewiesenes aufheben (`quarantine`) | steckt im Startpaket, kann nicht ausbleiben |
+| Fremde Zweitschrift weglegen (`unsent`) | `nachladen()`; «Alle Daten löschen» verwirft auch, was noch wartet |
 | Eingabe vor fremdem Bestand sichern (`foreignKeep`) | Hinweis «nicht gesichert» sofort; geladen wird im Hintergrund weiter |
 | Neuer eigener Bestand (`beginOwnStore`) | Hinweis; der Knopf versucht es erneut, verworfen wird nichts |
 | Einwilligung (`sensitiveConsent`) | Im Profil fest enthalten; bei der Registrierung geht das Absenden nicht durch, der nächste Druck versucht es erneut |
