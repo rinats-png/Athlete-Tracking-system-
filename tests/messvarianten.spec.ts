@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { REFERENCES } from '../src/data/references'
 import { getTest, TEST_CATALOG } from '../src/data/testCatalog'
@@ -18,6 +17,7 @@ import { isPersonalBest } from '../src/lib/scoring'
 import type { StoredAthlete, StoredResult } from '../src/lib/store/localStore'
 import { emptyData, parseStoredData } from '../src/lib/store/schema'
 import de from '../src/i18n/de.json' with { type: 'json' }
+import extra from '../src/i18n/de.extra.json' with { type: 'json' }
 import { mitStufe } from './referenceFixture'
 import { openGuest } from './helpers'
 
@@ -44,6 +44,11 @@ const WECHSEL: [string, string, Record<string, number>, Record<string, number>][
   ['weighted_pull_up_1rm', 'addedLoadKg', { pullGrip: 1 }, { pullGrip: 3 }],
   ['modified_push_up_test', 'reps', { pushUpForm: 1 }, { pushUpForm: 3 }],
   ['plank_hold', 'durationSeconds', { stopRule: 1 }, { stopRule: 2 }],
+  ['plank_hold', 'durationSeconds', { stopRule: 2 }, { stopRule: 4 }],
+  ['plank_hold', 'durationSeconds', { stopRule: 3 }, { stopRule: 4 }],
+  ['strength_10rm', 'total10RmKg', { pressExercise: 1 }, { pressExercise: 3 }],
+  ['strength_10rm', 'total10RmKg', { pressExercise: 3 }, { pressExercise: 4 }],
+  ['multiple_jump_test', 'meanJumpHeightCm', { jumpForm: 2 }, { jumpForm: 3 }],
   ['wingate_30s', 'avgPowerW', { brakeLoad: 75 }, { brakeLoad: 90 }],
   ['swim_50m', 'durationSeconds', { raceTime: 1, poolLengthM: 25 }, { raceTime: 2, poolLengthM: 25 }],
   ['swim_100m', 'durationSeconds', { raceTime: 1, poolLengthM: 25 }, { raceTime: 1, poolLengthM: 50 }],
@@ -66,6 +71,8 @@ const WECHSEL: [string, string, Record<string, number>, Record<string, number>][
   ['fv_profile_ergometer', 'pmaxW', { fvForm: 1 }, { fvForm: 2 }],
   ['lactate_step_test', 'thresholdSpeed', { lactateForm: 1 }, { lactateForm: 2 }],
   ['flying_sprint_20m', 'durationSeconds', { flyingRunUp: 1 }, { flyingRunUp: 2 }],
+  ['run_1_5_mile', 'durationSeconds', { runDistance: 1 }, { runDistance: 2 }],
+  ['shuttle_5_10_5', 'durationSeconds', { startForm: 1 }, { startForm: 2 }],
 ]
 
 /** Pflichtangaben, ohne die ein Ergebnis als unbekannt gilt und gar nicht verglichen wird. */
@@ -88,13 +95,14 @@ test.describe('Fachlogik', () => {
         expect(hasErrors(valueIssues(t, f.key, c))).toBe(false)
       }
       expect(hasErrors(valueIssues(t, f.key, 9))).toBe(true)
-      expect(Object.keys(de.fields)).toContain(f.key)
+      expect([...Object.keys(de.fields), ...Object.keys(extra.fields)]).toContain(f.key)
     }
     // Neuere Varianten stehen im nachgeladenen Zusatzwörterbuch; doppelt steht keine da.
-    const extra = JSON.parse(readFileSync('src/i18n/de.extra.json', 'utf8'))
     const namen = (d: unknown, key: string) => Object.keys((d as Record<string, object | undefined>)[key] ?? {})
     for (const [key, codes] of Object.entries(VARIANT_CODES))
       expect([...namen(de.variants, key), ...namen(extra.variants, key)].sort(), key).toEqual(Object.keys(codes).sort())
+    // Was nur im Zusatzwörterbuch steht, legt einen ganzen Ablauf fest: Er steht unter der Auswahl.
+    for (const key of ['stopRule', 'pressExercise', 'jumpForm', 'lineRule']) expect(namen(extra.variantSteps, key), key).toEqual(namen(extra.variants, key))
   })
 
   for (const [slug, metric, a, b] of WECHSEL) {

@@ -1,15 +1,4 @@
 {
-  "exclusion": {
-    "used_one": "From {{count}} value",
-    "used_other": "From {{count}} values",
-    "noValue": "{{count}} without a valid value",
-    "incomparable": "{{count}} not comparable (missing or unverifiable detail)",
-    "outdated": "{{count}} under an earlier instruction",
-    "method": "{{count}} measured differently",
-    "older": "{{count}} time(s) an older measurement counts, the latest is left out",
-    "unused": "Measured, not included",
-    "title": "Not included"
-  },
   "evaluation": {
     "gap": {
       "no_norm": "There is no verified norm for this test.",
@@ -32,13 +21,25 @@
       "pull_up_max_reps": "Different procedure: in the source, people pulled up on a beam, not a bar.",
       "vertical_jump_reach": "Procedure not fully known: the source does not state the number of attempts, the scoring or the arm swing.",
       "shuttle_5x5m": "Procedure not fully known: the source does not state how time was taken or how the run started.",
-      "seated_med_ball_throw": "Procedure not fully known: the source states neither the leg position nor the measuring point."
+      "seated_med_ball_throw": "Procedure not fully known: the source states neither the leg position nor the measuring point.",
+      "cooper_12min": "Procedure not fully known: the source says little about the procedure and place of the run.",
+      "standing_broad_jump": "Procedure not fully known: the source does not state the measuring point of the landing.",
+      "shuttle_5_10_5": "Procedure not fully known: the source does not state the height, position or trigger of the light gate.",
+      "row_2000m_time": "Procedure not fully known: the source does not state the damper setting or the number of attempts.",
+      "row_2000m_power": "Procedure not fully known: the source does not state the damper setting or prior fatigue.",
+      "wingate_30s": "Procedure not fully known: the source does not state the start or the riding position.",
+      "inverted_row_max_reps": "Procedure not fully known: the source does not state the pace or the stopping rule.",
+      "bench_press_1rm": "Procedure not fully known: the source does not state whether the bar had to touch the chest and the arms had to be straight.",
+      "taaa_test": "Procedure not fully known: the source does not state whether a kick at the final signal counts.",
+      "squat_jump": "Procedure not fully known: The source does not state whether the best or the average attempt counts."
     },
     "class": {
       "modelled": "Modelled reference: the source calculated these values with a statistical model and did not count them directly from the people measured. They are not a norm.",
       "simulated": "Modelled reference: the source simulated individual values from the means and spreads of other studies and fitted a model to them. They are not a norm."
     },
-    "attempts": "Different number of attempts: {{source}} in the source, {{app}} in the app. On average, more attempts slightly improve the best value."
+    "attempts": "Different number of attempts: {{source}} in the source, {{app}} in the app. On average, more attempts slightly improve the best value.",
+    "deviationAssumed": "KYDON assumes that the procedure otherwise matches that of the app.",
+    "levelAssigned": "Performance level: the source does not use the levels of the app. KYDON assigned its group to “{{levels}}”."
   },
   "observation": {
     "title": "Observations",
@@ -181,7 +182,8 @@
     "scoringNote": "The app classifies a result only where a sourced reference is stored.",
     "figure": "Sketch",
     "imageAlt": "Illustration for the test: {{name}}",
-    "houseRule": "KYDON rule, not scientifically reviewed: KYDON sets warm-up, warm-up sets, rests and retest intervals."
+    "houseRule": "KYDON rule, not scientifically reviewed: KYDON sets warm-up, warm-up sets, rests and retest intervals.",
+    "variantRule": "If you choose a variant with its own procedure when entering the result, that procedure applies instead of these instructions."
   },
   "compare": {
     "title": "Athlete comparison",
@@ -1128,6 +1130,8 @@
     "withdrawn": "The reference rule used back then (reference state {{version}}) is no longer in use. What you see here follows today's state ({{current}}). Your measured value is unchanged.",
     "formerGroup": "Compared back then with: {{group}}.",
     "formerRating": "Rating back then: {{rating}}.",
+    "stampMissing": "No earlier reference state is saved for this measurement. The comparison follows the current state ({{current}}).",
+    "stampState": "Classified by the reference state of {{version}}.",
     "targetLineClose": "For “{{level}}” this reference requires {{value}}. The gap to your value is smaller than the displayed precision.",
     "ageRecalculated": "{{metric}}: recalculated with the age on the measurement date ({{age}} years). The stored value is {{value}}.",
     "ageAdded": "{{metric}}: calculated with the age on the measurement date ({{age}} years). No value existed when it was saved.",
@@ -2790,7 +2794,6 @@
       "tooOld": "The last imported run is over a year old; the analysis covers only the last 365 days.",
       "sourceNote": "All values are calculated from your imported sessions on this device.",
       "form": {
-        "estimatedRest": "Without your own resting heart rate in the profile, the load of {{n}} sessions with heart rate is an estimate (assumed: 50).",
         "title": "Form curve",
         "sub": "Fitness and fatigue from your load",
         "words": {
@@ -2816,7 +2819,8 @@
         "gapDiary_one": "Of these, {{count}} with training only in the diary: its load is missing here. It counts once the session is imported as an activity.",
         "gapDiary_other": "Of these, {{count}} with training only in the diary: its load is missing here. It counts once the session is imported as an activity.",
         "note": "Form = fitness minus fatigue (Banister, 42 and 7 days). Load is duration times heart-rate fraction squared. KYDON rule, not scientifically tested: KYDON chose the limits of these words itself. “Fresh” only means less load than before and is not a clearance.",
-        "estimated": "For {{n}} sessions without heart rate the load is estimated."
+        "estimated": "For {{n}} sessions without heart rate the load is estimated.",
+        "estimatedRest": "Without your own resting heart rate in the profile, the load of {{n}} sessions with heart rate is an estimate (assumed: 50)."
       },
       "year": {
         "title": "Your year",
@@ -2844,8 +2848,6 @@
         "ringsAltNoGoal": "Weeks with at least three runs: {{hits}} of {{weeks}}"
       },
       "pred": {
-        "timeTotal": "Calculated with the total time {{total}}; moving time was {{moving}}.",
-        "timeMoving": "This run has no total time: calculated with moving time.",
         "title": "Race forecast",
         "sub": "From your latest race in the last 150 days, otherwise your strongest run: VDOT {{vdot}} ({{km}} km on {{date}})",
         "half": "Half marathon",
@@ -2858,7 +2860,9 @@
           "safe": "Conservative"
         },
         "outlookText": "Your goal {{target}} compared with the range {{low}} to {{high}}.",
-        "note": "The times are a range, not a promise. They assume flat courses, good days and fitting training; heat, terrain and daily form shift them. For the marathon, the estimate is often at least 10 minutes too fast for recreational runners (Vickers & Vertosick 2016). Both ends of the range come from the same run (distance and date above): one via VDOT, one via Riegel."
+        "note": "The times are a range, not a promise. They assume flat courses, good days and fitting training; heat, terrain and daily form shift them. For the marathon, the estimate is often at least 10 minutes too fast for recreational runners (Vickers & Vertosick 2016). Both ends of the range come from the same run (distance and date above): one via VDOT, one via Riegel.",
+        "timeTotal": "Calculated with the total time {{total}}; moving time was {{moving}}.",
+        "timeMoving": "This run has no total time: calculated with moving time."
       },
       "pace": {
         "title": "Pace at the same heart rate",
@@ -2886,14 +2890,14 @@
         "alt": "Runs by weekday"
       },
       "rec": {
-        "movingOnly": "moving time",
-        "movingAlso": "moving {{time}}",
         "title": "Records",
         "longest": "Longest run",
         "week": "Biggest week",
         "elev": "Most elevation",
         "early": "Earliest start",
-        "month": "Biggest month"
+        "month": "Biggest month",
+        "movingOnly": "moving time",
+        "movingAlso": "moving {{time}}"
       },
       "shoes": {
         "title": "Shoes",
@@ -6525,8 +6529,8 @@
         "wrongView": "wrong view",
         "romOutlier": "range of motion differs strongly from the others",
         "tempoOutlier": "duration differs strongly from the others",
-        "ambiguous": "not clear which attempts count – please record again",
-        "extra": "more than {{max}} reps, not needed"
+        "extra": "more than {{max}} reps, not needed",
+        "ambiguous": "not clear which attempts count – please record again"
       },
       "doneTitle": "Reference recorded: {{name}}",
       "failed": "Too few usable reps ({{ok}}, at least {{min}} needed). Repeat the recording or save only the starting position.",
@@ -7034,7 +7038,6 @@
     "noSportHint": "KYDON then suggests exactly the tests measured for your discipline."
   },
   "historyHome": {
-    "rateRenamed": "The series starts again: for this screen the app now reports {{now}} Hz instead of {{before}} Hz. Earlier measurements are kept but not compared with the new ones.",
     "eyebrow": "History",
     "title": "Development",
     "intro": "Every test over time — absolute and, where meaningful, in percent.",
@@ -7071,7 +7074,8 @@
     "errorUnknown": "Your usual variation is known from five measurements on. Until then this says neither better nor worse.",
     "deviceOnly": "Only measurements on this device: {{device}}. Other devices measure differently and are not compared.",
     "otherProtocol": "Not in the curve because measured differently (method, execution, protocol or load): {{count}}. Only measurements taken under the same conditions are compared.",
-    "noBasis": "Whether this is more than variation cannot be said here."
+    "noBasis": "Whether this is more than variation cannot be said here.",
+    "rateRenamed": "The series starts again: for this screen the app now reports {{now}} Hz instead of {{before}} Hz. Earlier measurements are kept but not compared with the new ones."
   },
   "radar": {
     "title": "Performance profile",
@@ -7767,18 +7771,87 @@
     "criticalSpeedRuns": "Only 1.5 miles, 2 miles, 5 km and Cooper count here. The critical speed test and the 3-minute test show their own value with the test."
   },
   "caveat": {
-    "noTransitions": "No transition time: the total contains only runs and stations.",
     "noDistance": "Distance not stated. Compared only with results where it is also missing; the distances may have been different.",
     "vo2maxIft": "VO2max here is an estimate from data on players around 16 years old. Already at 19.5 years it was on average about 4 ml/kg/min too high; it has not been tested for other age groups.",
     "pmax": "Pmax comes from extending a straight line. If the jump heights with and without added load are close together, it is strongly overestimated: choose loads that clearly lower the height.",
     "ruffierOrder": "The heart rate after exercise is below the resting heart rate. Please check your entries.",
     "dropHeight": "The jump height is calculated from the flight time; the height you entered does not count.",
-    "boscoFlight": "The mean flight time per jump is unrealistically long. Please check the flight time and the number of jumps."
+    "boscoFlight": "The mean flight time per jump is unrealistically long. Please check the flight time and the number of jumps.",
+    "noTransitions": "No transition time: the total contains only runs and stations."
   },
   "variants": {
     "lineRule": {
       "3": "Both feet over the line, indoors"
+    },
+    "stopRule": {
+      "3": "With band, one warning",
+      "4": "Every form fault counts, one correction"
+    },
+    "pressExercise": {
+      "3": "Bench press, set build-up",
+      "4": "Seated front press, set build-up"
+    },
+    "jumpForm": {
+      "3": "5 best jumps, best of 3 rounds"
+    },
+    "runDistance": {
+      "1": "1.5 miles (2414 m)",
+      "2": "2.4 km (2400 m)"
+    },
+    "startForm": {
+      "1": "Other execution",
+      "2": "Three-point start, 30 s rest"
     }
+  },
+  "variantSteps": {
+    "stopRule": {
+      "3": "First three 20 s planks, mobility work, ten hip raises. Stretch the band 3 cm below the iliac crests. Elbows at 90°, palms flat, feet together. Time starts when the knees leave the floor. First contact with the band: warning. Second: end.",
+      "4": "Elbows under the shoulders, hands and feet together, eyes on the hands. Faults: hips too high or too low, head out of line, shoulders not over the elbows, knees bent. Correct at the first fault while the clock runs. Ends at the second fault, after 10 s without correction, or on giving up."
+    },
+    "pressExercise": {
+      "3": "Warm up for 5 to 10 min. Start with a load you can surely lift 5 to 8 times. Rest about 3 min, then add weight, 5 to 8 sets in all. The heaviest load for 10 clean repetitions counts, not to failure. Any help makes the attempt invalid. Only with a spotter or safety bars.",
+      "4": "Backrest at 75°, bar in front of the face down to just below the chin. Warm up for 5 to 10 min. Start with a load you can surely lift 5 to 8 times. Rest about 3 min, then add weight, 5 to 8 sets in all. The heaviest load for 10 clean repetitions counts, not to failure. Any help makes the attempt invalid. Only with a spotter or safety bars."
+    },
+    "jumpForm": {
+      "3": "Warm up for 15 min, then three maximal single jumps, 4 min rest and one easy practice round. Then three rounds with 90 s rest: one jump to start, which does not count, then ten jumps without a pause, hands on hips, knees and hips stiff. Per round, the mean of the five jumps with the highest index; the best round counts. High load: only when rested and free of complaints."
+    },
+    "lineRule": {
+      "3": "Indoors over 5 m, five lengths. Both feet fully over each line. The comparison uses the faster of two runs."
+    },
+    "runDistance": {
+      "2": "Six full laps in the inside lane of a 400 m track, as fast as possible. Time from the start to the end of the sixth lap."
+    },
+    "startForm": {
+      "2": "Indoors, markers 4.57 m apart. Three-point start, on command run to the right first. Touch every line with the hand. Time with a light gate. Three attempts with 30 s rest, the fastest counts."
+    }
+  },
+  "fields": {
+    "taaaKicks1": "Kicks in interval 1",
+    "taaaKicks2": "Kicks in interval 2",
+    "taaaKicks3": "Kicks in interval 3",
+    "taaaKicks4": "Kicks in interval 4",
+    "taaaKicks5": "Kicks in interval 5",
+    "taaaKicks6": "Kicks in interval 6",
+    "runDistance": "Distance run",
+    "startForm": "Start and rest"
+  },
+  "metrics": {
+    "taaa_kicks_mean": "Kicks per interval, mean",
+    "taaa_kicks_max": "Kicks, best interval",
+    "taaa_kicks_min": "Kicks, weakest interval",
+    "taaa_fatigue_percent": "Fatigue index (%)",
+    "peakForceWeakerN": "Force of the weaker side"
+  },
+  "exclusion": {
+    "used_one": "From {{count}} value",
+    "used_other": "From {{count}} values",
+    "noValue": "{{count}} without a valid value",
+    "incomparable": "{{count}} not comparable (missing or unverifiable detail)",
+    "outdated": "{{count}} under an earlier instruction",
+    "method": "{{count}} measured differently",
+    "older": "{{count}} time(s) an older measurement counts, the latest is left out",
+    "unused": "Measured, not included",
+    "title": "Not included"
   },
   "quality": {
     "partialReps": "There cannot be more than 2 extra repetitions: the third completes the round. No comparison.",
@@ -7789,8 +7862,5 @@
     "rsiNoHeight": "Flight time or jump height is missing. Without one of them there is no reactive strength index.",
     "repsFirst30": "More repetitions in the first 30 s than in total. Check both numbers.",
     "fvPair": "Added load and jump height belong together. With only one of them this jump does not count."
-  },
-  "metrics": {
-    "peakForceWeakerN": "Force of the weaker side"
   }
 }

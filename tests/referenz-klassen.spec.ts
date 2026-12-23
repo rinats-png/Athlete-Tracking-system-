@@ -114,12 +114,12 @@ test('04: Pratt ist Orientierung mit belegtem Bereich, ohne Viertelwort: Die Que
 })
 
 test('05: modellierte Werte sind eine eigene Art, nie Norm, nie empirisch, nie mit Viertel', () => {
-  const gruppen = ['gb_bevoelkerung', 'international_bevoelkerung', 'vo2_fahrrad', 'bronco_super_rugby']
+  const gruppen = ['gb_bevoelkerung', 'international_bevoelkerung', 'vo2_fahrrad', 'plank_formfehler']
   for (const g of gruppen) for (const e of von(g)) {
     expect(kindOfEntry(e), e.id).toBe('modelled')
     // Auch ein Kennzeichen «Norm» der Quelle ändert daran nichts.
     expect(kindOfEntry({ ...e, normative: true, orientationOnly: false, quality: 'A' }), e.id).toBe('modelled')
-    const text = standingText(compareToEntry(e, e.values![3] * 1.01, richtung(e)), t, 'de')
+    const text = standingText(compareToEntry(e, (e.values?.[3] ?? e.median!) * 1.01, richtung(e)), t, 'de')
     if (shownOf(e)!.persons >= 50) expect(text, e.id).toContain('modellierte Referenz')
   }
   const sichtbar = new Set(REFERENCES.filter((e) => isModelled(e)).map((e) => gruppeVon.get(e.id!)))

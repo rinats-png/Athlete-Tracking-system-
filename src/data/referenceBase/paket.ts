@@ -36,7 +36,7 @@ export function entpackt({ gruppen, leisten, zeilen }: Paket): ReferenzEintrag[]
     ...LEER,
     ...gruppen[g],
     id,
-    alter: { art, min, max },
+    alter: { art, min, max, annahme: (gruppen[g] as { altersannahme?: string }).altersannahme ?? null },
     geschlecht,
     n,
     statistik: Array.isArray(s)

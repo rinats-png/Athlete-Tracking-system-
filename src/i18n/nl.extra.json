@@ -1,15 +1,4 @@
 {
-  "exclusion": {
-    "used_one": "Uit {{count}} waarde",
-    "used_other": "Uit {{count}} waarden",
-    "noValue": "{{count}} zonder geldige waarde",
-    "incomparable": "{{count}} niet vergelijkbaar (gegeven ontbreekt of is niet te controleren)",
-    "outdated": "{{count}} volgens een eerdere instructie",
-    "method": "{{count}} anders gemeten",
-    "older": "{{count}} keer telt een oudere meting; de nieuwste telt niet mee",
-    "unused": "Gemeten, telt niet mee",
-    "title": "Niet meegeteld"
-  },
   "evaluation": {
     "gap": {
       "no_norm": "Voor deze test is er geen gecontroleerde norm.",
@@ -32,13 +21,25 @@
       "pull_up_max_reps": "Andere uitvoering: in de bron werd aan een balk opgetrokken, niet aan een stang.",
       "vertical_jump_reach": "Uitvoering niet volledig bekend: de bron vermeldt geen aantal pogingen, beoordeling of armzwaai.",
       "shuttle_5x5m": "Uitvoering niet volledig bekend: de bron vermeldt geen tijdmeting en geen startwijze.",
-      "seated_med_ball_throw": "Uitvoering niet volledig bekend: de bron vermeldt geen beenhouding en geen meetpunt."
+      "seated_med_ball_throw": "Uitvoering niet volledig bekend: de bron vermeldt geen beenhouding en geen meetpunt.",
+      "cooper_12min": "Uitvoering niet volledig bekend: de bron beschrijft verloop en plaats van de loop nauwelijks.",
+      "standing_broad_jump": "Uitvoering niet volledig bekend: de bron vermeldt het meetpunt van de landing niet.",
+      "shuttle_5_10_5": "Uitvoering niet volledig bekend: de bron vermeldt geen hoogte, plaats of activering van de lichtpoort.",
+      "row_2000m_time": "Uitvoering niet volledig bekend: de bron vermeldt geen damperstand en geen aantal pogingen.",
+      "row_2000m_power": "Uitvoering niet volledig bekend: de bron vermeldt geen damperstand en geen eerdere vermoeidheid.",
+      "wingate_30s": "Uitvoering niet volledig bekend: de bron vermeldt geen startwijze en geen zithouding.",
+      "inverted_row_max_reps": "Uitvoering niet volledig bekend: de bron vermeldt geen tempo en geen stopregel.",
+      "bench_press_1rm": "Uitvoering niet volledig bekend: de bron vermeldt niet of de stang de borst moest raken en de armen gestrekt moesten zijn.",
+      "taaa_test": "Uitvoering niet volledig bekend: de bron vermeldt niet of een trap bij het eindsignaal telt.",
+      "squat_jump": "Uitvoering niet volledig bekend: De bron noemt niet of de beste of de gemiddelde poging telt."
     },
     "class": {
       "modelled": "Gemodelleerde referentie: de bron heeft deze waarden met een statistisch model berekend en niet rechtstreeks geteld bij de gemeten personen. Het is geen norm.",
       "simulated": "Gemodelleerde referentie: de bron heeft individuele waarden gesimuleerd uit gemiddelden en spreidingen van andere studies en daarop een model berekend. Het is geen norm."
     },
-    "attempts": "Ander aantal pogingen: {{source}} in de bron, {{app}} in de app. Meer pogingen verbeteren de beste waarde gemiddeld licht."
+    "attempts": "Ander aantal pogingen: {{source}} in de bron, {{app}} in de app. Meer pogingen verbeteren de beste waarde gemiddeld licht.",
+    "deviationAssumed": "KYDON neemt aan dat de uitvoering verder gelijk is aan die van de app.",
+    "levelAssigned": "Niveau: de bron gebruikt de niveaus van de app niet. KYDON heeft de groep ingedeeld bij ‘{{levels}}’."
   },
   "observation": {
     "title": "Observaties",
@@ -181,7 +182,8 @@
     "scoringNote": "De app plaatst een resultaat alleen in context waar een onderbouwde referentie is opgeslagen.",
     "figure": "Schets",
     "imageAlt": "Illustratie bij de test: {{name}}",
-    "houseRule": "KYDON-regel, niet wetenschappelijk getoetst: Warming-up, opwarmsets, pauzes en herhalingsintervallen legt KYDON vast."
+    "houseRule": "KYDON-regel, niet wetenschappelijk getoetst: Warming-up, opwarmsets, pauzes en herhalingsintervallen legt KYDON vast.",
+    "variantRule": "Kies je bij het invoeren een variant met een eigen verloop, dan geldt dat verloop in plaats van deze handleiding."
   },
   "compare": {
     "title": "Atletenvergelijking",
@@ -1128,6 +1130,8 @@
     "withdrawn": "De referentieregel van toen (referentiestand {{version}}) wordt niet meer gebruikt. Wat hier staat, volgt de huidige stand ({{current}}). Je meetwaarde is ongewijzigd.",
     "formerGroup": "Toen vergeleken met: {{group}}.",
     "formerRating": "Beoordeling van toen: {{rating}}.",
+    "stampMissing": "Bij deze meting is geen eerdere referentiestand opgeslagen. De vergelijking volgt de huidige stand ({{current}}).",
+    "stampState": "Beoordeling volgens de referentiestand van {{version}}.",
     "targetLineClose": "Voor “{{level}}” vereist deze referentie {{value}}. Het verschil met jouw waarde is kleiner dan de weergegeven nauwkeurigheid.",
     "ageRecalculated": "{{metric}}: opnieuw berekend met de leeftijd op de meetdatum ({{age}} jaar). Opgeslagen is {{value}}.",
     "ageAdded": "{{metric}}: berekend met de leeftijd op de meetdatum ({{age}} jaar). Bij het opslaan was er geen waarde.",
@@ -2790,7 +2794,6 @@
       "tooOld": "De laatst geïmporteerde loop is meer dan een jaar oud; de analyse omvat alleen de laatste 365 dagen.",
       "sourceNote": "Alle waarden worden berekend uit je geïmporteerde sessies op dit apparaat.",
       "form": {
-        "estimatedRest": "Zonder je eigen rusthartslag in het profiel is de belasting van {{n}} trainingen met hartslag geschat (aangenomen: 50).",
         "title": "Vormcurve",
         "sub": "Fitheid en vermoeidheid uit je belasting",
         "words": {
@@ -2816,7 +2819,8 @@
         "gapDiary_one": "Daarvan {{count}} met training alleen in het dagboek: de belasting ontbreekt hier. Die telt zodra de training als activiteit is geïmporteerd.",
         "gapDiary_other": "Daarvan {{count}} met training alleen in het dagboek: de belasting ontbreekt hier. Die telt zodra de training als activiteit is geïmporteerd.",
         "note": "Vorm = fitheid min vermoeidheid (Banister, 42 en 7 dagen). Belasting is duur maal hartslagfractie in het kwadraat. KYDON-regel, niet wetenschappelijk getoetst: KYDON heeft de grenzen van de woorden zelf gekozen. “Fris” betekent alleen minder belasting dan ervoor en is geen vrijgave.",
-        "estimated": "Bij {{n}} sessies zonder hartslag is de belasting geschat."
+        "estimated": "Bij {{n}} sessies zonder hartslag is de belasting geschat.",
+        "estimatedRest": "Zonder je eigen rusthartslag in het profiel is de belasting van {{n}} trainingen met hartslag geschat (aangenomen: 50)."
       },
       "year": {
         "title": "Jouw jaar",
@@ -2844,8 +2848,6 @@
         "ringsAltNoGoal": "Weken met minstens drie loopjes: {{hits}} van {{weeks}}"
       },
       "pred": {
-        "timeTotal": "Berekend met de totale tijd {{total}}; de bewegingstijd was {{moving}}.",
-        "timeMoving": "Deze loop heeft geen totale tijd: berekend met de bewegingstijd.",
         "title": "Wedstrijdprognose",
         "sub": "Uit je laatste wedstrijd van de afgelopen 150 dagen, anders je sterkste loop: VDOT {{vdot}} ({{km}} km op {{date}})",
         "half": "Halve marathon",
@@ -2858,7 +2860,9 @@
           "safe": "Behoudend"
         },
         "outlookText": "Je doel {{target}} ten opzichte van de marge {{low}} tot {{high}}.",
-        "note": "De tijden zijn een marge, geen belofte. Ze gaan uit van een vlak parcours, een goede dag en passende training; hitte, terrein en dagvorm verschuiven ze. Op de marathon is de schatting bij recreatieve lopers vaak minstens 10 minuten te snel (Vickers & Vertosick 2016). Beide uiteinden van de bandbreedte komen uit dezelfde loop (afstand en datum hierboven): het ene volgens VDOT, het andere volgens Riegel."
+        "note": "De tijden zijn een marge, geen belofte. Ze gaan uit van een vlak parcours, een goede dag en passende training; hitte, terrein en dagvorm verschuiven ze. Op de marathon is de schatting bij recreatieve lopers vaak minstens 10 minuten te snel (Vickers & Vertosick 2016). Beide uiteinden van de bandbreedte komen uit dezelfde loop (afstand en datum hierboven): het ene volgens VDOT, het andere volgens Riegel.",
+        "timeTotal": "Berekend met de totale tijd {{total}}; de bewegingstijd was {{moving}}.",
+        "timeMoving": "Deze loop heeft geen totale tijd: berekend met de bewegingstijd."
       },
       "pace": {
         "title": "Tempo bij gelijke hartslag",
@@ -2886,14 +2890,14 @@
         "alt": "Loopjes per weekdag"
       },
       "rec": {
-        "movingOnly": "bewegingstijd",
-        "movingAlso": "in beweging {{time}}",
         "title": "Records",
         "longest": "Langste loop",
         "week": "Grootste week",
         "elev": "Meeste hoogtemeters",
         "early": "Vroegste start",
-        "month": "Grootste maand"
+        "month": "Grootste maand",
+        "movingOnly": "bewegingstijd",
+        "movingAlso": "in beweging {{time}}"
       },
       "shoes": {
         "title": "Schoenen",
@@ -6525,8 +6529,8 @@
         "wrongView": "verkeerd aanzicht",
         "romOutlier": "bewegingsuitslag wijkt sterk af van de andere",
         "tempoOutlier": "duur wijkt sterk af van de andere",
-        "ambiguous": "niet duidelijk welke pogingen gelden – neem opnieuw op",
-        "extra": "meer dan {{max}} herhalingen, niet nodig"
+        "extra": "meer dan {{max}} herhalingen, niet nodig",
+        "ambiguous": "niet duidelijk welke pogingen gelden – neem opnieuw op"
       },
       "doneTitle": "Referentie opgenomen: {{name}}",
       "failed": "Te weinig bruikbare herhalingen ({{ok}}, minstens {{min}} nodig). Herhaal de opname of sla alleen de beginhouding op.",
@@ -7034,7 +7038,6 @@
     "noSportHint": "KYDON stelt dan precies de tests voor die voor jouw discipline gemeten worden."
   },
   "historyHome": {
-    "rateRenamed": "De reeks begint opnieuw: voor dit scherm meldt de app nu {{now}} Hz in plaats van {{before}} Hz. Eerdere metingen blijven bewaard, maar worden niet met de nieuwe vergeleken.",
     "eyebrow": "Historie",
     "title": "Ontwikkeling",
     "intro": "Elke test in de tijd — absoluut en, waar zinvol, in procenten.",
@@ -7071,7 +7074,8 @@
     "errorUnknown": "Je gebruikelijke variatie is vanaf vijf metingen bekend. Tot dan staat hier geen beter of slechter.",
     "deviceOnly": "Alleen metingen op dit apparaat: {{device}}. Andere apparaten meten anders en worden niet vergeleken.",
     "otherProtocol": "Niet in de curve omdat anders is gemeten (methode, uitvoering, protocol of last): {{count}}. Alleen metingen onder dezelfde omstandigheden worden vergeleken.",
-    "noBasis": "Of dit meer is dan variatie, is hier niet te zeggen."
+    "noBasis": "Of dit meer is dan variatie, is hier niet te zeggen.",
+    "rateRenamed": "De reeks begint opnieuw: voor dit scherm meldt de app nu {{now}} Hz in plaats van {{before}} Hz. Eerdere metingen blijven bewaard, maar worden niet met de nieuwe vergeleken."
   },
   "radar": {
     "title": "Prestatieprofiel",
@@ -7767,18 +7771,87 @@
     "criticalSpeedRuns": "Hier tellen alleen 1,5 mijl, 2 mijl, 5 km en Cooper. De Critical speed-test en de 3-minutentest tonen hun eigen waarde bij de test."
   },
   "caveat": {
-    "noTransitions": "Zonder wisseltijd: de totaaltijd bevat alleen loopstukken en stations.",
     "noDistance": "Afstand niet opgegeven. Er wordt alleen vergeleken met resultaten waarbij die ook ontbreekt; de afstanden kunnen verschillend zijn geweest.",
     "vo2maxIft": "VO2max is hier een schatting uit gegevens van spelers van rond de 16 jaar. Al bij 19,5 jaar lag die gemiddeld ongeveer 4 ml/kg/min te hoog; voor andere leeftijdsgroepen is die niet getoetst.",
     "pmax": "Pmax komt uit de verlenging van een rechte lijn. Liggen de spronghoogtes met en zonder extra last dicht bij elkaar, dan wordt ze sterk overschat: kies lasten die de hoogte duidelijk verlagen.",
     "ruffierOrder": "De hartslag na de belasting ligt onder de rusthartslag. Controleer je invoer.",
     "dropHeight": "De spronghoogte is berekend uit de vluchttijd; de ingevoerde hoogte telt niet.",
-    "boscoFlight": "De gemiddelde vluchttijd per sprong is onrealistisch lang. Controleer de vluchttijd en het aantal sprongen."
+    "boscoFlight": "De gemiddelde vluchttijd per sprong is onrealistisch lang. Controleer de vluchttijd en het aantal sprongen.",
+    "noTransitions": "Zonder wisseltijd: de totaaltijd bevat alleen loopstukken en stations."
   },
   "variants": {
     "lineRule": {
       "3": "Beide voeten over de lijn, in de zaal"
+    },
+    "stopRule": {
+      "3": "Met band, één waarschuwing",
+      "4": "Elke houdingsfout telt, één correctie"
+    },
+    "pressExercise": {
+      "3": "Bankdrukken, vaste opbouw",
+      "4": "Zittend drukken voor het hoofd, vaste opbouw"
+    },
+    "jumpForm": {
+      "3": "5 beste sprongen, beste van 3 rondes"
+    },
+    "runDistance": {
+      "1": "1,5 mijl (2414 m)",
+      "2": "2,4 km (2400 m)"
+    },
+    "startForm": {
+      "1": "Andere uitvoering",
+      "2": "Driepuntsstart, 30 s pauze"
     }
+  },
+  "variantSteps": {
+    "stopRule": {
+      "3": "Vooraf drie keer 20 s plank, mobiliteit, tien heupheffingen. Span de band 3 cm onder de bekkenkammen. Ellebogen 90°, handpalmen plat, voeten samen. De tijd loopt zodra de knieën loskomen. Eerste contact met de band: waarschuwing. Tweede: einde.",
+      "4": "Ellebogen onder de schouders, handen en voeten samen, blik op de handen. Fouten: heup te hoog of te laag, hoofd uit lijn, schouders niet boven de ellebogen, knieën gebogen. Bij de eerste fout corrigeren, de tijd loopt door. Einde bij de tweede fout, na 10 s zonder correctie of bij opgeven."
+    },
+    "pressExercise": {
+      "3": "Warm 5 tot 10 min op. Begin met een gewicht dat zeker 5 tot 8 keer lukt. Rust ongeveer 3 min, dan zwaarder, in totaal 5 tot 8 sets. Het zwaarste gewicht voor 10 nette herhalingen telt, niet tot falen. Hulp maakt de poging ongeldig. Alleen met helper of veiligheidssteunen.",
+      "4": "Rugleuning op 75°, stang voor het gezicht tot net onder de kin. Warm 5 tot 10 min op. Begin met een gewicht dat zeker 5 tot 8 keer lukt. Rust ongeveer 3 min, dan zwaarder, in totaal 5 tot 8 sets. Het zwaarste gewicht voor 10 nette herhalingen telt, niet tot falen. Hulp maakt de poging ongeldig. Alleen met helper of veiligheidssteunen."
+    },
+    "jumpForm": {
+      "3": "15 min warming-up, dan drie maximale losse sprongen, 4 min rust en één rustige proefronde. Daarna drie rondes met 90 s rust: één startsprong die niet telt, dan tien sprongen zonder pauze, handen op de heupen, knieën en heupen stijf. Per ronde het gemiddelde van de vijf sprongen met de hoogste index; de beste ronde telt. Hoge belasting: alleen uitgerust en klachtenvrij."
+    },
+    "lineRule": {
+      "3": "In de zaal over 5 m, vijf banen. Beide voeten helemaal over elke lijn. Vergeleken wordt met de snelste van twee lopen."
+    },
+    "runDistance": {
+      "2": "Zes volledige ronden in de binnenbaan van een 400 m-baan, zo snel mogelijk. Tijd van de start tot het einde van de zesde ronde."
+    },
+    "startForm": {
+      "2": "In de zaal, markeringen 4,57 m uit elkaar. Driepuntsstart, op commando eerst naar rechts. Raak elke lijn met de hand aan. Tijd met een lichtpoort. Drie pogingen met 30 s pauze, de snelste telt."
+    }
+  },
+  "fields": {
+    "taaaKicks1": "Trappen in interval 1",
+    "taaaKicks2": "Trappen in interval 2",
+    "taaaKicks3": "Trappen in interval 3",
+    "taaaKicks4": "Trappen in interval 4",
+    "taaaKicks5": "Trappen in interval 5",
+    "taaaKicks6": "Trappen in interval 6",
+    "runDistance": "Gelopen afstand",
+    "startForm": "Start en pauzes"
+  },
+  "metrics": {
+    "taaa_kicks_mean": "Trappen per interval, gemiddelde",
+    "taaa_kicks_max": "Trappen, beste interval",
+    "taaa_kicks_min": "Trappen, zwakste interval",
+    "taaa_fatigue_percent": "Vermoeidheidsindex (%)",
+    "peakForceWeakerN": "Kracht van de zwakste zijde"
+  },
+  "exclusion": {
+    "used_one": "Uit {{count}} waarde",
+    "used_other": "Uit {{count}} waarden",
+    "noValue": "{{count}} zonder geldige waarde",
+    "incomparable": "{{count}} niet vergelijkbaar (gegeven ontbreekt of is niet te controleren)",
+    "outdated": "{{count}} volgens een eerdere instructie",
+    "method": "{{count}} anders gemeten",
+    "older": "{{count}} keer telt een oudere meting; de nieuwste telt niet mee",
+    "unused": "Gemeten, telt niet mee",
+    "title": "Niet meegeteld"
   },
   "quality": {
     "partialReps": "Meer dan 2 losse herhalingen kan niet: de derde maakt de ronde vol. Geen vergelijking.",
@@ -7789,8 +7862,5 @@
     "rsiNoHeight": "Vluchttijd of spronghoogte ontbreekt. Zonder een van beide is er geen reactieve-krachtindex.",
     "repsFirst30": "Meer herhalingen in de eerste 30 s dan in totaal. Controleer beide getallen.",
     "fvPair": "Extra gewicht en spronghoogte horen bij elkaar. Met maar één van beide telt deze sprong niet."
-  },
-  "metrics": {
-    "peakForceWeakerN": "Kracht van de zwakste zijde"
   }
 }

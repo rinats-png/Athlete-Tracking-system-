@@ -179,7 +179,8 @@ test('Ergebnisansicht: Grund und Eigenvergleich stehen da, die alte Einordnung n
   await expect(page.getByTestId('self-comparison')).toContainText('+200 m')
   await expect(page.getByTestId('self-comparison')).toContainText('2.500 m')
   await expect(page.getByTestId('reclassified')).toBeVisible()
-  await expect(page.getByText(/frühere Vergleichswert für diesen Test ist zurückgezogen/).first()).toBeVisible()
+  // Der Cooper-Test hat wieder Vergleichsgruppen, aber keine mit 28 Jahren: Der Grund ist das Alter, die Rücknahme steht am alten Stempel.
+  await expect(page.getByTestId('reclassified')).toContainText('zurückgezogen')
   await expect(page.getByTestId('result-comparison')).not.toContainText(/Perzentil|Cooper-Originalnormen/)
   const gespeichert = await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes[0].results.map((r: { reference: unknown }) => r.reference))
   expect(gespeichert).toEqual(data.athletes[0].results.map((r) => r.reference))

@@ -18,6 +18,7 @@ import { formatResultValue } from '@/lib/resultView'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { lookupCandidate } from '@/domain/benchmark'
 import { isModelPercentile, ratingContextOf } from '@/domain/referenceSelection'
+import { RuleStatusNote } from '@/features/shared/RuleStatusNote'
 import { rankShort } from '@/domain/rankDisplay'
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
@@ -138,6 +139,7 @@ export function AssessmentSummaryScreen() {
                             {isModelPercentile(candidate.comparison) && ` · ${t('result.modelPercentile')}`}
                           </span>
                         )}
+                        {candidate && <RuleStatusNote result={result} context={ratingContextOf(data.profile)} />}
                       </td>
                       <td className="px-4 py-2.5">
                         <span

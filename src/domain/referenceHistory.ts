@@ -1,6 +1,6 @@
 import { compareToEntry, REFERENCES, WITHHELD_REFERENCES } from '@/data/references'
 import { directionOf } from '@/data/metricDirection'
-import { ruleIdOf, type ReferenceEntry } from '@/data/referenceModel'
+import { REFERENCE_VERSION, ruleIdOf, type ReferenceEntry } from '@/data/referenceModel'
 import { referenceAt } from '@/data/referencesArchive'
 import { candidateOf, referenceStampOf, type Candidate, type RatingContext } from '@/domain/referenceSelection'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -40,11 +40,24 @@ export function formerRatingOf(result: StoredResult): Candidate | null {
   return comparison.shown ? candidateOf(comparison, entry.metricKey, direction, []) : null
 }
 
+/** Ab diesem Stand belegt der Fingerabdruck je Stand, dass jede geänderte Fassung im Archiv steht (`staende.generated.ts`). */
+export const REFERENCES_CHECKED_SINCE = '2026-12-22T12:00'
+
+/**
+ * Gilt die Regel heute in derselben Fassung wie zum Stand `version`? Der
+ * Referenzstand steigt mit jeder Änderung irgendeiner Regel; gemeldet wird nur
+ * eine an der eigenen. Lässt es sich nicht belegen, gilt sie als geändert.
+ */
+function sameRuleAt(ruleId: string, version: string): boolean {
+  if (version < REFERENCES_CHECKED_SINCE || version > REFERENCE_VERSION) return false
+  return referenceAt(ruleId, version, REFERENCES) === ruleById(ruleId)
+}
+
 /**
  * Wie die gespeicherte Einordnung zur heutigen steht.
  *
- *   current       dieselbe Regel, derselbe Referenzstand
- *   recalculated  heute gilt eine andere Regel oder ein anderer Stand
+ *   current       dieselbe Regel in derselben Fassung
+ *   recalculated  heute gilt eine andere Regel oder eine andere Fassung
  *   withdrawn     die gespeicherte Regel gibt es nicht mehr («Regel zurückgezogen»)
  *   null          kein Nachweis gespeichert (ältere Ergebnisse)
  *
@@ -55,8 +68,8 @@ export type ReferenceStampStatus = 'current' | 'recalculated' | 'withdrawn' | nu
 
 export function referenceStampStatus(result: StoredResult, context: RatingContext): ReferenceStampStatus {
   const stamp = result.reference
-  if (!stamp || typeof stamp.ruleId !== 'string') return null
+  if (!stamp || typeof stamp.ruleId !== 'string' || typeof stamp.referenceVersion !== 'string') return null
   if (!BY_RULE_ID.has(stamp.ruleId)) return 'withdrawn'
   const now = referenceStampOf(result, context)
-  return now && now.ruleId === stamp.ruleId && now.referenceVersion === stamp.referenceVersion ? 'current' : 'recalculated'
+  return now && now.ruleId === stamp.ruleId && sameRuleAt(stamp.ruleId, stamp.referenceVersion) ? 'current' : 'recalculated'
 }
