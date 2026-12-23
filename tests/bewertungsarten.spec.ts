@@ -1,9 +1,10 @@
 import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { TEST_CATALOG } from '../src/data/testCatalog'
 import { REFERENCES } from '../src/data/references'
 import type { ReferenceEntry } from '../src/data/referenceModel'
-import { comparisonKindsOf, evaluateResult, kindOfEntry, rankInterval, UNDEFINED_MEASURE, type ComparisonEvaluation, type EvaluationOptions } from '../src/domain/evaluation'
+import { COMPARISON_LIMITS, comparisonKindsOf, comparisonLimitKey, evaluateResult, evaluationGapKey, kindOfEntry, rankInterval, UNDEFINED_MEASURE, type ComparisonEvaluation, type EvaluationOptions } from '../src/domain/evaluation'
 import type { RatingContext } from '../src/domain/referenceSelection'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { withReference } from './referenceFixture'
@@ -231,6 +232,22 @@ test.describe('Bestand', () => {
       }
       expect(comparisonKindsOf(slug).length).toBeLessThanOrEqual(3)
     }
+  })
+
+  test('Gründe und Einschränkungen des Fremdvergleichs haben Texte in allen 8 Sprachen', () => {
+    for (const lang of ['de', 'en', 'fr', 'es', 'sv', 'da', 'nb', 'nl']) {
+      const lesen = (datei: string) => JSON.parse(readFileSync(`src/i18n/${datei}.json`, 'utf8'))
+      const [kern, extra] = [lesen(lang), lesen(`${lang}.extra`)]
+      const text = (key: string) => key.split('.').reduce<unknown>((o, k) => (o as Record<string, unknown> | undefined)?.[k], key.startsWith('evaluation.') ? extra : kern)
+      const keys = [
+        ...COMPARISON_LIMITS.map((l) => comparisonLimitKey(l)!),
+        ...(['no_norm', 'no_dataset', 'first', 'no_goal', 'undefined_measure', 'no_reference', 'license_pending'] as const).map((g) => evaluationGapKey(LEER, g)),
+        'evaluation.rank', 'evaluation.rankNote',
+      ]
+      for (const k of keys) expect(typeof text(k), `${lang}: ${k}`).toBe('string')
+      for (const v of ['{{rank}}', '{{from}}', '{{to}}']) expect(text('evaluation.rank'), lang).toContain(v)
+    }
+    expect(comparisonLimitKey('within_noise')).toBeNull()
   })
 
   test('die Übersicht je Test passt zum Code (npm run status:auswertungen -- --stand)', () => {

@@ -1,4 +1,25 @@
 {
+  "evaluation": {
+    "gap": {
+      "no_norm": "Für diesen Test gibt es keine geprüfte Norm.",
+      "no_dataset": "Für diesen Test gibt es keinen geeigneten Datensatz.",
+      "first": "Das ist deine erste vergleichbare Messung. Eine Entwicklung zeigt sich ab der nächsten.",
+      "no_goal": "Du hast für diesen Test kein Ziel gesetzt.",
+      "undefined_measure": "Dieser Test legt nicht fest, was der Wert zählt. Zwei Ergebnisse lassen sich deshalb nicht sicher vergleichen."
+    },
+    "limit": {
+      "protocol_differs": "Protokoll oder Gruppe der Quelle weichen von deiner Messung ab.",
+      "small_sample": "Kleine Gruppe mit nur 30 bis 49 Personen.",
+      "center_only": "Die Quelle erlaubt nur den Abstand zur Mitte der Gruppe, keinen Rang.",
+      "coarse_rank": "Bei dieser Gruppengrösse ist nur das Viertel belegt, kein genauer Rang.",
+      "outside_range": "Dein Wert liegt ausserhalb der belegten Werte. Ein genauer Rang ist nicht belegt.",
+      "competition_field": "Verglichen wird nur mit Personen, die bei Wettkämpfen angetreten sind.",
+      "low_source_quality": "Die Quelle ist für einen Vergleich nur eingeschränkt belastbar.",
+      "machine_read": "Die Werte wurden maschinell aus der Quelle gelesen und noch nicht von einem Menschen geprüft."
+    },
+    "rank": "Rang etwa {{rank}} von 100, möglich sind {{from}} bis {{to}}",
+    "rankNote": "Der Bereich berücksichtigt nur die Zahl der Personen in der Gruppe, nicht die Schwankung deiner Messung."
+  },
   "observation": {
     "title": "Beobachtungswerte",
     "intro": "Zahlen, die keine Leistung sind: Erholung, Umgebung, Sensorik, Körper, Screening. Sie werden erfasst und im Verlauf gezeigt — aber nie bewertet und nie im Leistungsprofil verrechnet.",

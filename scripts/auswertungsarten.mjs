@@ -31,7 +31,7 @@ const [{ TEST_CATALOG }, { WITHHELD_REFERENCES }, { selectReferences }, { REFERE
 const fehler = []
 const slugs = new Set(TEST_CATALOG.map((t) => t.slug))
 for (const [liste, eintraege] of Object.entries(fachlich)) {
-  if (typeof eintraege === 'string') continue
+  if (typeof eintraege === 'string' || liste === 'orientierung_bedarf') continue
   for (const slug of Object.keys(eintraege)) if (!slugs.has(slug)) fehler.push(`auswertungsarten.json, ${liste}: ${slug} ist kein Test im Katalog`)
 }
 if ([...UNDEFINED_MEASURE].sort().join() !== Object.keys(fachlich.eigenvergleich_nein).sort().join()) fehler.push('eigenvergleich_nein und UNDEFINED_MEASURE (src/domain/evaluation.ts) sind verschieden')
@@ -86,6 +86,7 @@ function zeile(test) {
   // Wettkampfdaten allein sind keine Orientierung: sie gehören zum empirischen Vergleich.
   const offen = ['variante_moeglich', 'nicht_ausreichend_geprueft', 'nutzung_ungeklaert'].includes(z?.status) && z.quelle && !fachlich.empirisch_moeglich[slug]
   const c = orientierung.length ? ja(`${orientierung.some((e) => shownOf(e).percentiles.length) ? 'Rang ohne Stufe' : 'Abstand zum Mittelpunkt der Gruppe'}, ${personen(orientierung)}`, quellen(orientierung))
+    : fachlich.orientierung_nein[slug] ? nein(fachlich.orientierung_nein[slug], z?.quelle)
     : offen ? bedingt(z.grund, z.quelle)
     : nein(z?.status === 'keine_quelle' ? z.grund : fachlich.empirisch_moeglich[slug] ? 'Nur Wettkampfdaten, siehe empirischer Vergleich' : `Quelle misst etwas anderes: ${z?.grund}`, z?.status === 'keine_quelle' ? null : z?.quelle)
 
@@ -109,6 +110,13 @@ const zahl = (art, urteil) => zeilen.filter((z) => z[art].urteil === urteil).len
 // Ohne belastbaren Eigenvergleich und ohne heutigen Fremdvergleich sagt das Ergebnis dem Nutzer nichts.
 const ohne = zeilen.filter((z) => z.d.urteil === 'unzulässig' && z.e.urteil === 'unzulässig' && ['a', 'b', 'c'].every((k) => z[k].urteil !== 'ja'))
 const nurEigen = zeilen.filter((z) => z.d.urteil !== 'unzulässig' && ['a', 'b', 'c'].every((k) => z[k].urteil !== 'ja'))
+
+// Jede bedingte Orientierung sagt, was fehlt; die Liste muss genau dazu passen.
+const bedarf = Object.values(fachlich.orientierung_bedarf).flat()
+const bedingtC = zeilen.filter((z) => z.c.urteil === 'bedingt').map((z) => z.slug)
+if ([...bedarf].sort().join() !== [...bedingtC].sort().join()) {
+  fehler.push(`orientierung_bedarf passt nicht: ohne Bedarf ${bedingtC.filter((s) => !bedarf.includes(s)).join(', ') || '–'}; überzählig ${bedarf.filter((s) => !bedingtC.includes(s)).join(', ') || '–'}`)
+}
 
 const feld = (text) => (text ?? '–').replace(/\|/g, '/').replace(/\s*\n\s*/g, ' ')
 const md = `# Auswertungsarten je Test
@@ -135,6 +143,12 @@ Ein Test kann mehrere Arten tragen; die Spalten ergeben zusammen nicht 161.
 ${Object.entries(ARTEN).map(([k, name]) => `| ${name} | ${zahl(k, 'ja')} | ${zahl(k, 'bedingt')} | ${zahl(k, 'nein')} | ${zahl(k, 'unzulässig')} |`).join('\n')}
 
 Keine sinnvolle Auswertung: **${ohne.length}** von ${zeilen.length} Tests${ohne.length ? ` (${ohne.map((z) => `\`${z.slug}\``).join(', ')})` : ''}. Heute nur Entwicklung und Ziel, kein Fremdvergleich: ${nurEigen.length}.
+
+## Was für die bedingten Orientierungen fehlt
+
+| Nötig | Anzahl | Tests |
+|---|---|---|
+${Object.entries(fachlich.orientierung_bedarf).map(([was, tests]) => `| ${was} | ${tests.length} | ${tests.map((s) => `\`${s}\``).join(', ')} |`).join('\n')}
 
 ## Übersicht
 

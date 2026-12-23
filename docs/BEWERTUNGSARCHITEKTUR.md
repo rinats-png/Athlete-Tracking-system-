@@ -26,7 +26,7 @@ Grundlage: [Betreiberentscheidungen 23.12., Abschnitt 2](masterauftraege/08-BETR
 1. **Nie verrechnen.** Jede Auswertung hat einen `basisKey`. Nur bei gleichem Schlüssel dürfen Werte in ein Diagramm oder einen Mittelwert.
 2. **Kein Ersatz.** Fehlt eine Art, steht der Grund da (`reason`). Eine andere rückt nicht nach.
 3. **Norm nur mit Anspruch.** Eine Norm braucht das Kennzeichen `normative`, ein passendes Protokoll und Güte A oder B. Viele Personen allein genügen nicht.
-4. **Kein Rang aus Mittelwert und Streuung.**
+4. **Kein Rang aus Mittelwert und Streuung.** Bei B und C darf der Platz in der benannten Gruppe stehen (Viertel, Rang mit Bereich, Abstand zur Mitte), so fein, wie Entscheidung 06 es für die Grösse zulässt, immer mit Gruppe, Personenzahl und Quelle. Nie Note, Stufe, Punktzahl, Ampelfarbe oder eine Folge daraus (Klärung der Abnahme zu Kriterium B4, 23.12.).
 5. **Entwicklung nur gegen den Messfehler** (`src/domain/change.ts`). Vorher heisst es «beobachtet» oder «vorläufig».
 6. **Ziel mit Sicherheit.** `certainty` sagt, ob der Abstand grösser ist als die Schwankung einer Messung.
 7. **Güte der Messung und Güte der Quelle bleiben zwei Angaben.**
@@ -40,7 +40,7 @@ Aus dem Skript. Ein Test kann mehrere Arten tragen, die Zeilen ergeben zusammen 
 |---|---|---|---|---|
 | Norm | 0 | 15 | 141 | 5 |
 | Empirisch | 3 | 10 | 143 | 5 |
-| Orientierung | 26 | 47 | 83 | 5 |
+| Orientierung | 26 | 40 | 90 | 5 |
 | Entwicklung | 88 | 72 | 0 | 1 |
 | Ziel | 88 | 72 | 0 | 1 |
 
@@ -48,7 +48,10 @@ Ohne sinnvolle Auswertung ist **1** Test (`taaa_test`). Für 134 Tests gibt es h
 
 - **ja** heisst: für mindestens eine passende Person heute möglich, mit einer passenden Messung nachgerechnet.
 - **bedingt** bei Norm, Empirisch und Orientierung: Quelle vorhanden, noch nicht eingebaut oder mit offener Bedingung. Bei Entwicklung und Ziel: möglich, wenn Gerät, Vorgabe oder Aufbau gleich bleiben.
-- Die 47 «bedingt» der Orientierung stützen sich auf den Stand in `teststatus.json`. Sie sind nicht einzeln neu geprüft; bei einigen sagt das Register selbst, dass bisher keine Normwerte gefunden wurden.
+- Die ursprünglich 47 bedingten Orientierungen sind einzeln gegen den Bestand geprüft (Register, `BEDARF-98.md`, Verzeichnis der Datensätze; Originalarbeiten nicht neu gelesen).
+  Sieben sind jetzt «nein», weil es keine passenden Werte oder zu wenige Personen gibt oder dagegen entschieden ist: `cooper_12min`, `threshold_run_30min`, `ksat_karate`, `taikt_kick_test`,
+  `marathon_finish_time`, `hr_recovery_60s`, `fencing_endurance_test`. Bei den übrigen 40 nennt die Übersicht, was fehlt: Festlegung in der App 18, Auskunft 8, Rechte 7, Volltext 6, Rohdaten 1.
+  Die Gegenprüfung durch die Sitzung Referenzen steht aus.
 
 ## Warum zurzeit keine Gruppe eine Einstufung ergibt
 
@@ -83,11 +86,11 @@ Der Vorschlag B für diese 23 Gruppen ist also strittig und braucht eine fachlic
 
 | Punkt | Wartet auf |
 |---|---|
-| Darf eine Orientierung einen Rang zeigen? Abnahmekriterium B4 schliesst Rang und Perzentil aus, die App zeigt sie dort heute, und die Abnahme hat es in einer Nachricht erlaubt | Klärung durch die Abnahme und die Koordination |
+| 40 bedingte und 7 gestrichene Orientierungen gegenprüfen | Sitzung Referenzen |
 | Sollen die 54 Studiengruppen das Viertel in Worten nennen? | Betreiber |
 | Tomkinson als Norm: simulierte Daten zulässig? Zweite Hand und Gerät verlangen? | Betreiber, fachliche Prüfung |
 | 23 Gruppen von C nach B | Betreiber, fachliche Prüfung |
 | `taaa_test` auf Tritte je Intervall umstellen (Schemaänderung) | Betreiber |
-| Texte in acht Sprachen für neue Gründe und Einschränkungen (`EvaluationGap`, `EvaluationLimit`) | mit den Bildschirmen in B und C |
+| Texte des Fremdvergleichs (`evaluationGapKey`, `comparisonLimitKey`, `evaluation.rank`) liegen in acht Sprachen bereit und müssen angezeigt werden | Bereich C |
 | Vorhandene Anzeigen rechnen Stufen noch ohne das Kennzeichen `normative`. Heute ohne Wirkung, weil kein Eintrag eine Stufe trägt; vor der ersten Norm anzugleichen | Bereich A mit Referenzen |
 | Von den acht Fragen nach einem Test beantwortet die Schnittstelle Entwicklung, Vergleich, Ziel und Verlässlichkeit. Training und Zeitpunkt des nächsten Tests gehören nicht hinein | Zuordnung durch die Koordination |

@@ -1,4 +1,25 @@
 {
+  "evaluation": {
+    "gap": {
+      "no_norm": "Det finnes ingen kontrollert norm for denne testen.",
+      "no_dataset": "Det finnes ikke noe egnet datasett for denne testen.",
+      "first": "Dette er din første sammenlignbare måling. Utviklingen vises fra og med neste.",
+      "no_goal": "Du har ikke satt et mål for denne testen.",
+      "undefined_measure": "Testen fastsetter ikke hva verdien teller. To resultater kan derfor ikke sammenlignes sikkert."
+    },
+    "limit": {
+      "protocol_differs": "Protokollen eller gruppen i kilden avviker fra målingen din.",
+      "small_sample": "Liten gruppe med bare 30 til 49 personer.",
+      "center_only": "Kilden tillater bare avstanden til midten av gruppen, ikke en rang.",
+      "coarse_rank": "Ved denne gruppestørrelsen er bare fjerdedelen dokumentert, ikke en nøyaktig rang.",
+      "outside_range": "Verdien din ligger utenfor de dokumenterte verdiene. En nøyaktig rang er ikke dokumentert.",
+      "competition_field": "Det sammenlignes bare med personer som har deltatt i konkurranser.",
+      "low_source_quality": "Kilden er bare begrenset pålitelig for en sammenligning.",
+      "machine_read": "Verdiene er lest maskinelt fra kilden og er ennå ikke kontrollert av et menneske."
+    },
+    "rank": "Rang omtrent {{rank}} av 100, mulig er {{from}} til {{to}}",
+    "rankNote": "Intervallet tar bare hensyn til antall personer i gruppen, ikke til variasjonen i målingen din."
+  },
   "observation": {
     "title": "Observasjoner",
     "intro": "Tall som ikke er prestasjon: restitusjon, miljø, sensorer, kropp, screening. De registreres og vises over tid — men vurderes aldri og telles aldri inn i prestasjonsprofilen.",

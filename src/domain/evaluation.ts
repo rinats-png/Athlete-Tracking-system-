@@ -11,6 +11,7 @@ import { assessPerformance, type PerformanceAssessment } from '@/domain/performa
 import {
   exclusionOf, metricKeysFor, REQUIREMENT_GAPS, selectForResult, subjectOf,
   type Candidate, type RatingContext, type RatingGap, type RatingLevel, type Selection } from '@/domain/referenceSelection'
+import { gapKey } from '@/domain/meaning'
 import type { MaxAgeSettings } from '@/domain/testMaxAge'
 import { goalProgress, type GoalProgress } from '@/domain/testGoal'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -53,14 +54,30 @@ export type EvaluationGap =
   /** Der Test legt nicht fest, was der Wert zählt ({@link UNDEFINED_MEASURE}). */
   | 'undefined_measure'
 
+export const COMPARISON_LIMITS = [
+  'protocol_differs', 'small_sample', 'center_only', 'coarse_rank', 'outside_range',
+  'competition_field', 'low_source_quality', 'machine_read',
+] as const
+
 /** Was die Aussage einschränkt. Einzelne Tatsachen, absichtlich keine gemeinsame Zahl. */
 export type EvaluationLimit =
-  // Fremdvergleich
-  | 'protocol_differs' | 'small_sample' | 'center_only' | 'coarse_rank' | 'outside_range'
-  | 'competition_field' | 'low_source_quality' | 'machine_read'
+  | (typeof COMPARISON_LIMITS)[number]
   // Entwicklung und Ziel
   | 'too_few' | 'same_day' | 'equipment' | 'no_scatter' | 'provisional_trend' | 'within_noise'
   | 'long_gap' | 'conditions_changed' | 'outlier' | 'literature_error'
+
+const OWN_GAP_TEXTS = ['no_norm', 'no_dataset', 'first', 'no_goal', 'undefined_measure'] as const
+
+/** Textschlüssel zu einem Grund (`<lang>.extra.json`, sonst die vorhandenen Texte aus {@link gapKey}). */
+export const evaluationGapKey = (testSlug: string, gap: EvaluationGap): string =>
+  (OWN_GAP_TEXTS as readonly string[]).includes(gap) ? `evaluation.gap.${gap}` : gapKey(testSlug, gap as RatingGap)
+
+/**
+ * Textschlüssel zu einer Einschränkung des Fremdvergleichs; null bei Entwicklung
+ * und Ziel, deren Sätze schreiben die Anzeigen dieser Bereiche selbst.
+ */
+export const comparisonLimitKey = (limit: EvaluationLimit): string | null =>
+  (COMPARISON_LIMITS as readonly string[]).includes(limit) ? `evaluation.limit.${limit}` : null
 
 export interface EvaluationGroup {
   label: { de: string; en: string }

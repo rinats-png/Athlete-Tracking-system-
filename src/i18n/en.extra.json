@@ -1,4 +1,25 @@
 {
+  "evaluation": {
+    "gap": {
+      "no_norm": "There is no verified norm for this test.",
+      "no_dataset": "There is no suitable dataset for this test.",
+      "first": "This is your first comparable measurement. Your development will show from the next one.",
+      "no_goal": "You have not set a goal for this test.",
+      "undefined_measure": "This test does not define what its value counts, so two results cannot be compared reliably."
+    },
+    "limit": {
+      "protocol_differs": "The protocol or group in the source differs from your measurement.",
+      "small_sample": "Small group of only 30 to 49 people.",
+      "center_only": "The source only supports the distance to the middle of the group, not a rank.",
+      "coarse_rank": "At this group size only the quarter is supported, not an exact rank.",
+      "outside_range": "Your value lies outside the documented values. An exact rank is not documented.",
+      "competition_field": "You are compared only with people who took part in competitions.",
+      "low_source_quality": "The source is only of limited reliability for a comparison.",
+      "machine_read": "The values were read from the source by machine and have not yet been checked by a person."
+    },
+    "rank": "Rank about {{rank}} of 100, possible range {{from}} to {{to}}",
+    "rankNote": "The range reflects only the number of people in the group, not the variation of your own measurement."
+  },
   "observation": {
     "title": "Observations",
     "intro": "Numbers that are not performance: recovery, environment, sensors, body, screening. They are recorded and shown over time — but never rated and never counted into the performance profile.",
