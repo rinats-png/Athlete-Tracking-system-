@@ -11,26 +11,36 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { formatDate, formatDuration } from '@/lib/format'
 import { localDay } from '@/domain/diary'
 import { pick } from '@/i18n/pick'
-import { heatSensitive, matchingReferences, needsEffortConfirmation, possibleReferences, profileWouldHelp, withheldGap } from './preparation'
+import type { AppLocale } from '@/i18n/locales'
+import { matchingReferences, possibleReferences, profileWouldHelp, withheldGap } from './preparation'
+
+/** Die Kurzbeschreibung, falls sie nicht ohnehin als «Zweck» dasteht. */
+export function ownSummary(test: TestDefinition, locale: AppLocale): string | undefined {
+  const goal = procedureFor(test).procedure.goal
+  const summary = pick(test.summary, locale)
+  return goal && pick(goal, locale) !== summary ? summary : undefined
+}
 
 /**
- * Was man vor dem Test wissen muss — sieben Angaben, immer alle sieben.
+ * Was man vor dem Test wissen muss. Sechs der sieben Angaben stehen hier, die
+ * siebte (Abbruch) im Hinweiskasten.
  *
  * Alles stammt aus Katalog, Vorschrift und Referenztabelle. Wo nichts steht,
  * steht «nicht hinterlegt»: eine Lücke ist eine Auskunft, ein ausgefüllter
  * Platzhalter wäre eine Erfindung. Die Eignung ist heute bei keinem Test
  * hinterlegt.
  */
-export function PreparationPanel({ test, measuredOn, inRun = false }: {
+export function PreparationPanel({ test, measuredOn, part }: {
   test: TestDefinition
   measuredOn?: string
-  /** Durchführung: «abort» steht offen im Hinweiskasten, die Kennung trägt die ganze Spalte. */
-  inRun?: boolean
+  /** `short` steht immer offen, `more` in der Aufklappkarte. Die Abbruchhinweise
+   *  trägt der Hinweiskasten (`SafetyNotice field`) — nichts steht doppelt. */
+  part: 'short' | 'more'
 }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const { data } = useAppData()
-  const { procedure, source } = procedureFor(test)
+  const { procedure } = procedureFor(test)
   const references = describeTest(test.slug)?.references ?? []
   const person = ratingContextOf(data.profile)
   const day = measuredOn ?? localDay()
@@ -55,12 +65,11 @@ export function PreparationPanel({ test, measuredOn, inRun = false }: {
       ? formatDuration(test.protocol.durationSeconds)
       : pick(procedure.timeSpec, locale)
   // Ein Aufbau, der Material nennt, ersetzt die Kurzangabe des Katalogs:
-  // beides untereinander stand doppelt da. Die Kurzangabe steht über der
-  // Karte unter «Du brauchst».
+  // beides untereinander stand doppelt da.
   const material = [pick(procedure.setup, locale) || pick(test.equipment, locale)].filter(Boolean)
 
-  return (
-    <div data-testid={inRun ? undefined : 'preparation'}>
+  if (part === 'short') {
+    return (
       <dl className="divide-y divide-line">
         <Field name="purpose">{purpose}</Field>
         <Field name="material">
@@ -71,22 +80,15 @@ export function PreparationPanel({ test, measuredOn, inRun = false }: {
           ))}
         </Field>
         <Field name="duration">{duration}</Field>
+        <Field name="suitability">{t('prep.notStored')}</Field>
+      </dl>
+    )
+  }
+
+  return (
+    <div>
+      <dl className="divide-y divide-line">
         <Field name="instructions">{pick(test.instructions, locale)}</Field>
-        <Field name="suitability">
-          <span className="block">{t('prep.notStored')}</span>
-          <span className="block text-[12px] text-ink-muted">{t('prep.suitabilityNote')}</span>
-        </Field>
-        {!inRun && (
-          <Field name="abort" tag={source === 'generic' ? t('procedure.genericTag') : undefined}>
-            {procedure.abort.map((item) => (
-              <span key={item.de} className="block">
-                {pick(item, locale)}
-              </span>
-            ))}
-            {needsEffortConfirmation(test) && <span className="mt-1 block font-semibold text-warning">{t('prep.warningSigns')}</span>}
-            {heatSensitive(test) && <span className="mt-1 block text-warning">{t('prep.heat')}</span>}
-          </Field>
-        )}
         <Field name="context">
           <span className="block">
             {groups

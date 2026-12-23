@@ -201,14 +201,6 @@ async function start(page: Page, locale = 'de', theme = 'dark') {
 
 async function open(page: Page, path: string) {
   await page.goto(path, { waitUntil: 'domcontentloaded' })
-  await unfold(page)
-}
-
-/** Die Angaben liegen in der Aufklappkarte: mit einem echten Tipp öffnen. */
-async function unfold(page: Page) {
-  const guide = page.getByTestId('test-guide')
-  await guide.waitFor({ timeout: 10_000 })
-  if ((await guide.getAttribute('open')) == null) await guide.locator('> summary').click()
   await page.getByTestId('preparation').waitFor({ timeout: 10_000 })
 }
 
@@ -351,7 +343,7 @@ test('ohne Netz: Vorbereitung bleibt nach dem Neuladen lesbar', async ({ page, c
   await open(page, '/tests/special_wrestling_fitness_test/details')
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined))
   await page.reload()
-  await unfold(page)
+  await page.getByTestId('preparation').waitFor()
   await netz(context, false)
   await page.reload()
   await expect(page.getByTestId('preparation').locator('[data-field="instructions"] dd'))

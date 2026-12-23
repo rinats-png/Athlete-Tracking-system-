@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { useLocale } from '@/features/shared/useLocale'
@@ -23,18 +24,28 @@ import { heatSensitive, needsEffortConfirmation } from './preparation'
  * Hinweis wie ein geprüftes Protokoll.
  */
 export function ProcedurePanel({ test, bare = false }: { test: TestDefinition; bare?: boolean }) {
+  // `bare`: in der Aufklappkarte. Die ausführliche Vorschrift bleibt darin noch
+  // einmal zugeklappt — vor der ersten Messung steht die Karte offen, und Zweck,
+  // Aufbau und Abbruch stehen schon darüber.
   const { t } = useTranslation()
   const { source } = procedureFor(test)
-  // `bare`: Inhalt einer aufklappbaren Karte, ohne eigene Fläche darin.
-  const Frame = bare ? 'div' : Panel
+  const Frame = bare ? 'details' : Panel
+  const header = (
+    <PanelHeader
+      title={t('procedure.title')}
+      subtitle={t('procedure.intro')}
+      action={source === 'generic' ? <span className="label-tag">{t('procedure.genericTag')}</span> : undefined}
+    />
+  )
 
   return (
-    <Frame>
-      <PanelHeader
-        title={t('procedure.title')}
-        subtitle={t('procedure.intro')}
-        action={source === 'generic' ? <span className="label-tag">{t('procedure.genericTag')}</span> : undefined}
-      />
+    <Frame className={bare ? 'group/procedure' : undefined}>
+      {bare ? (
+        <summary className="flex min-h-11 cursor-pointer list-none items-start justify-between gap-2 pr-[18px] [&::-webkit-details-marker]:hidden">
+          <span className="min-w-0 flex-1">{header}</span>
+          <ChevronDown size={18} aria-hidden className="mt-4 shrink-0 text-accent-text transition-transform group-open/procedure:rotate-180" />
+        </summary>
+      ) : header}
       {source === 'generic' && (
         <p className="border-b border-line px-4 py-2 text-[12px] text-ink-muted">{t('procedure.genericHint')}</p>
       )}
