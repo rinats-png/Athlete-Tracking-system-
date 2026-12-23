@@ -1,3 +1,5 @@
+import { getTest } from '@/data/testCatalog'
+import { pick } from '@/i18n/pick'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
@@ -100,7 +102,7 @@ export function CoachDashboard({ locale }: { locale: AppLocale }) {
                 <th scope="col" className="px-4 py-2 font-medium">{t('coachDash.name')}</th>
                 <th scope="col" className="px-4 py-2 font-medium">{t('dashboard.overall')}</th>
                 <th scope="col" className="px-4 py-2 font-medium">{t('analysis.trend')}</th>
-                <th scope="col" className="px-4 py-2 font-medium">{t('dashboard.primaryLimiter')}</th>
+                <th scope="col" className="px-4 py-2 font-medium">{t('staerken.moeglichkeiten')}</th>
                 <th scope="col" className="px-4 py-2 font-medium">{t('coachDash.lastAssessment')}</th>
                 <th scope="col" className="px-4 py-2 font-medium">{t('focus.title')}</th>
                 <th scope="col" className="px-4 py-2 font-medium">{t('coachDash.attention')}</th>
@@ -195,7 +197,7 @@ function Row({
         </span>
       </td>
       <td className="px-4 py-2.5">
-        {row.primaryLimiter ? t(`dimensions.${row.primaryLimiter}`) : '—'}
+        {row.moeglichkeiten.map((slug) => pick(getTest(slug)?.name, locale)).join(', ') || '—'}
       </td>
       <td className="px-4 py-2.5 tabular-nums">
         {row.lastAssessmentOn ? formatDate(row.lastAssessmentOn, locale) : '—'}

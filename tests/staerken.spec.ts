@@ -1,0 +1,69 @@
+import { expect, test } from '@playwright/test'
+import { openGuest } from './helpers'
+import { etikettAusVergleich, staerkenProfil } from '../src/domain/staerken'
+import type { StoredAthlete, StoredResult } from '../src/lib/store/localStore'
+
+/** docs/sprint/STAERKEN.md: vier Grundlagen, nie verrechnet; Etikett aus der Gruppe nur bei geprüfter Norm. */
+
+const asOf = new Date('2026-05-01T12:00:00Z')
+const r = (testSlug: string, day: string, score: number): StoredResult =>
+  ({
+    id: `${testSlug}-${day}`, testSlug, performedAt: `${day}T12:00:00.000Z`, createdAt: `${day}T12:00:00.000Z`, values: {}, metrics: {}, score,
+    bodyWeightKg: 80, ageYears: 30, sex: 'male', assessmentId: null, attempts: [], attemptSelection: null,
+    context: { surface: '', temperatureC: null, timeOfDay: null, equipment: '', trainingStatus: '' },
+  }) as unknown as StoredResult
+const profile = (extra: Record<string, unknown> = {}) =>
+  ({ sex: 'male', birthDate: '1996-01-01', disciplineId: null, testGoals: {}, ...extra }) as unknown as StoredAthlete['profile']
+
+test('Vergleich: nur eine geprüfte Norm gibt ein Etikett', () => {
+  const place = (from: number | null, to: number | null) => ({ range: { from, to }, quarters: [], band: null, center: null, percentFromCenter: null, nearCenter: false, percentOfAnchor: null })
+  expect(etikettAusVergleich({ kind: 'norm', place: place(75, null) })).toBe('staerke')
+  expect(etikettAusVergleich({ kind: 'norm', place: place(null, 25) })).toBe('moeglichkeit')
+  expect(etikettAusVergleich({ kind: 'norm', place: place(50, 75) })).toBeNull()
+  for (const kind of ['empirical', 'orientation', 'modelled'] as const) {
+    expect(etikettAusVergleich({ kind, place: place(90, null) }), kind).toBeNull()
+    expect(etikettAusVergleich({ kind, place: place(null, 10) }), kind).toBeNull()
+  }
+})
+
+test('Ziel und Entwicklung tragen ihre Grundlage, derselbe Test darf zweimal stehen', () => {
+  const results = [r('back_squat_1rm', '2026-01-10', 150), r('back_squat_1rm', '2026-02-10', 151), r('back_squat_1rm', '2026-03-10', 149), r('back_squat_1rm', '2026-03-24', 150), r('back_squat_1rm', '2026-04-20', 120), r('pull_up_max_reps', '2026-04-20', 14)]
+  const p = staerkenProfil({ profile: profile({ testGoals: { back_squat_1rm: 115, pull_up_max_reps: 18 } }), results }, asOf)
+  expect(p.staerken.map((a) => [a.grundlage, a.grundlage !== 'anforderung' && a.testSlug])).toEqual([['ziel', 'back_squat_1rm']])
+  expect(p.moeglichkeiten.map((a) => [a.grundlage, a.grundlage !== 'anforderung' && a.testSlug])).toEqual([['entwicklung', 'back_squat_1rm'], ['ziel', 'pull_up_max_reps']])
+  expect(p.naechsterSchritt).toBeNull()
+  // Heute ist kein Eintrag eine Norm: aus keiner Gruppe folgt ein Etikett.
+  for (const a of p.lagen) expect(a.grundlage).toBe('vergleich')
+  expect([...p.staerken, ...p.moeglichkeiten].filter((a) => a.grundlage === 'vergleich')).toEqual([])
+})
+
+test('Fehlende oder zu alte Messung ist keine Schwäche', () => {
+  const leer = staerkenProfil({ profile: profile({ disciplineId: 'judo' }), results: [] }, asOf)
+  expect(leer.moeglichkeiten).toEqual([])
+  expect(leer.offen.length).toBeGreaterThan(0)
+  expect(leer.naechsterSchritt).toBe('messen')
+  const alt = staerkenProfil({ profile: profile({ disciplineId: 'judo', testGoals: { back_squat_1rm: 200 } }), results: [r('back_squat_1rm', '2023-01-10', 100)] }, asOf)
+  expect([...alt.staerken, ...alt.moeglichkeiten]).toEqual([])
+  expect(alt.offen.some((a) => a.grundlage === 'anforderung' && a.grund === 'veraltet')).toBe(true)
+  expect(staerkenProfil({ profile: profile(), results: [r('plank_hold', '2026-04-20', 90)] }, asOf).naechsterSchritt).toBe('wiederholen')
+})
+
+test('Übersicht und Analyse zeigen Befund und Grundlage, bei 320 px ohne Querrollen', async ({ page }) => {
+  await openGuest(page)
+  await page.evaluate(() => {
+    const data = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    const at = new Date().toISOString()
+    data.athletes[0].results = [{ id: 's1', testSlug: 'plank_hold', performedAt: at, createdAt: at, values: { durationSeconds: 90 }, metrics: {}, score: 90 }]
+    data.athletes[0].profile.testGoals = { plank_hold: 120 }
+    localStorage.setItem('kydon.data.v1', JSON.stringify(data))
+  })
+  await page.setViewportSize({ width: 320, height: 693 })
+  for (const path of ['/uebersicht', '/analyse']) {
+    await page.goto(path, { waitUntil: 'domcontentloaded' })
+    const zeile = page.getByTestId('aussage-ziel-moeglichkeit').first()
+    await expect(zeile).toContainText('Dein eigenes Ziel')
+    await expect(zeile).toContainText('bis zum Ziel')
+    await expect(page.locator('main')).not.toContainText(/staerken\.|Punkte (über|unter) deinen/)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), path).toBeLessThanOrEqual(0)
+  }
+})

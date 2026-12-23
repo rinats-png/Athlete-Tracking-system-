@@ -615,7 +615,6 @@
       "newcomersIntro": "Nach einem Termin eingeordnet — nicht nach sechs Monaten Hinschauen.",
       "newcomer": "seit {{days}} Tagen · {{results}} Messungen · {{covered}} von {{total}} Achsen belegt",
       "lever": "Grösster Hebel gegenüber der Anforderung: {{axis}}",
-      "limiter": "Fällt gegenüber den übrigen Achsen ab: {{axis}}",
       "noNewcomers": "Zurzeit kein Neuzugang — niemand mit erster Messung in den letzten {{days}} Tagen."
     },
     "dpa": {
@@ -1784,7 +1783,7 @@
       "axis_unmeasured": "Zu dieser Achse gibt es noch keine Messung.",
       "test_old": "Die letzte Messung ist {{days}} Tage alt.",
       "single_measurement": "Die Achse steht auf einer einzigen Messung.",
-      "axis_below_rest": "Die Achse liegt {{gap}} Punkte unter dem Mittel deiner übrigen Achsen.",
+      "axis_below_rest": "Grundlage: $t(staerken.grundlage.{{grundlage}}).",
       "quality_flags_recent": "{{count}} von {{total}} Messungen der letzten 60 Tage tragen einen Vorbehalt.",
       "pr_beyond_noise": "Die neue Bestleistung liegt ausserhalb deiner Messschwankung.",
       "pr_within_noise": "Die neue Bestleistung liegt noch innerhalb deiner Messschwankung.",
@@ -1828,8 +1827,8 @@
         "body": "{{count}} von {{total}} jüngeren Messungen sind nicht voll gültig, etwa weil ein Maximaltest vielleicht nicht ausbelastet war. Die Werte bleiben, sie wiegen nur weniger."
       },
       "benchmark_gap": {
-        "title": "{{subject}} liegt unter deinen übrigen Achsen",
-        "body": "Abstand {{gap}} Punkte, gestützt auf {{measurements}} Messungen. Ein Befund über das Profil, kein Trainingsplan."
+        "title": "{{subject}}: Entwicklungsmöglichkeit",
+        "body": "Grundlage: $t(staerken.grundlage.{{grundlage}}). Ein Befund aus deinen Messungen, kein Trainingsplan."
       },
       "performance_pr": {
         "title": "Neue Bestleistung: {{subject}}",
@@ -6933,12 +6932,6 @@
     }
   },
   "insights": {
-    "findings": "Auffälligkeiten",
-    "findingsHint": "Achsen, die deutlich über oder unter deinen übrigen liegen.",
-    "noFindings": "Keine Achse liegt deutlich über oder unter den anderen. Für diese Aussage braucht es mindestens drei Achsen mit Messwerten — bei zweien ist die eine immer die schwächere.",
-    "findingsMethod": "Verglichen wird jede Achse gegen das Mittel der übrigen, nicht gegen das Gesamtmittel: sonst zieht eine schwache Achse ihren eigenen Bezugswert mit nach unten. KYDON-Regel, nicht wissenschaftlich geprüft: Eine Achse wird ab 10 Punkten Abstand zu den übrigen genannt. Ungemessene Achsen erscheinen nicht — fehlende Messung ist keine schwache Leistung.",
-    "limiterGap": "liegt {{gap}} Punkte unter deinen übrigen Achsen",
-    "strengthGap": "liegt {{gap}} Punkte über deinen übrigen Achsen",
     "basedOn_one": "{{count}} Messung",
     "basedOn_other": "{{count}} Messungen",
     "evidence": {
@@ -6962,7 +6955,7 @@
       "retest_stale": "Die letzte Messung liegt {{days}} Tage zurück. Sie beschreibt nicht mehr zwingend deinen heutigen Stand.",
       "deepen_axis": "{{dimension}} beruht auf einer einzigen Messung. Ein zweiter Wert zeigt, ob der erste die Regel oder der Ausreisser war.",
       "improve_data_quality": "{{count}} von {{total}} Messungen sind nur mit Vorbehalt lesbar — meist fehlt Körpergewicht oder der Test war vielleicht nicht ausbelastet.",
-      "address_limiter": "{{dimension}} liegt {{gap}} Punkte unter deinen übrigen Achsen, auf Basis von {{measurements}} Messungen. KYDON misst und ordnet ein; welche Schlüsse du fürs Training ziehst, entscheidest du oder dein Trainer."
+      "address_limiter": "{{test}}: Entwicklungsmöglichkeit. Grundlage: $t(staerken.grundlage.{{grundlage}}). KYDON misst und ordnet ein; welche Schlüsse du fürs Training ziehst, entscheidest du oder dein Trainer."
     }
   },
   "dashboard": {
@@ -6992,8 +6985,6 @@
     "completeProfile": "Profil vervollständigen",
     "overall": "Gesamtleistung",
     "overallNote": "Belastbarkeit {{confidence}} %",
-    "primaryLimiter": "Primärer Limiter",
-    "noLimiter": "Keine Achse fällt deutlich ab",
     "biggestChange": "Grösste Veränderung",
     "assessmentStatus": "Laufende Diagnostik",
     "plannedAhead": "vorgeschlagen",
@@ -7760,5 +7751,36 @@
   },
   "metrics": {
     "peakForceWeakerN": "Kraft der schwächeren Seite"
+  },
+  "staerken": {
+    "grundlage": {
+      "entwicklung": "Entwicklung gegen deine früheren Messungen",
+      "ziel": "Dein eigenes Ziel",
+      "vergleich": "Vergleich mit einer Gruppe",
+      "anforderung": "Anforderung der Disziplin (Festlegung von KYDON)"
+    },
+    "gestiegen": "Gestiegen, mehr als der Messfehler.",
+    "gesunken": "Gesunken, mehr als der Messfehler.",
+    "zielErreicht": "Ziel {{goal}} erreicht (zuletzt {{current}}).",
+    "zielOffen": "Noch {{rest}} bis zum Ziel {{goal}}.",
+    "knapp": "Knapp: innerhalb der Messschwankung.",
+    "inGruppe": "{{lage}} · {{group}} (n = {{n}})",
+    "nicht_gemessen": "Noch nicht beurteilbar: nicht gemessen.",
+    "veraltet": "Noch nicht beurteilbar: die Messung ist zu alt.",
+    "leer": "Noch lässt sich keine Stärke und keine Entwicklungsmöglichkeit belegen.",
+    "schritt": {
+      "messen": "Miss zuerst einen Test.",
+      "wiederholen": "Wiederhole einen Test: Erst dann zeigt sich eine Veränderung.",
+      "ziel": "Setze bei einem Test ein Ziel."
+    },
+    "keine": "Hier gibt es zurzeit nichts Belegtes.",
+    "weitere": "Noch {{count}} weitere in der Analyse",
+    "moeglichkeiten": "Entwicklungsmöglichkeiten",
+    "fortschritte": "Fortschritte",
+    "lagen": "Lage in Vergleichsgruppen",
+    "offen": "Noch nicht beurteilbar",
+    "methode": "Jede Aussage nennt ihre Grundlage. Die Grundlagen werden nicht verrechnet und nicht gegeneinander gereiht. Aus der Lage in einer Gruppe folgt nur bei einer geprüften Norm eine Stärke oder Entwicklungsmöglichkeit.",
+    "titel": "Stärken und Entwicklungsmöglichkeiten",
+    "trainer": "Entwicklungsmöglichkeit: {{tests}}"
   }
 }

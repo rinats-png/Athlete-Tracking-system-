@@ -15,6 +15,7 @@ import { isMetricShown } from '@/domain/retiredMetrics'
 import { resultsForAssessment, coveredDimensions, missingDimensions } from '@/domain/assessment'
 import { baselineComparisons, confidenceScore, testTrend } from '@/domain/analytics'
 import { buildInsights } from '@/domain/insights'
+import { StaerkenAlle, useStaerken } from '@/features/shared/StaerkenListe'
 import { adviceMode } from '@/lib/adviceMode'
 import { assessQuality } from '@/domain/dataQuality'
 import { radarProfile } from '@/lib/scoring'
@@ -85,9 +86,10 @@ export function ReportScreen() {
     data.profile,
   ])
   const insights = useMemo(
-    () => buildInsights(axes, data.results, data.assessments, data.profile, new Date(), adviceMode()),
+    () => buildInsights(data.results, data.assessments, data.profile, new Date(), adviceMode()),
     [axes, data.results, data.assessments, data.profile],
   )
+  const profil = useStaerken()
   const openFocuses = useMemo(() => activeFocuses(focuses), [focuses])
   const confidence = useMemo(() => confidenceScore(data.results, new Date(), data.profile), [data.results, data.profile])
   const comparisons = useMemo(() => baselineComparisons(data.results, ratingContextOf(data.profile)), [data.results, data.profile])
@@ -473,39 +475,10 @@ export function ReportScreen() {
         </Section>
       )}
 
-      {showInsights && insights.limiters.length === 0 && insights.strengths.length === 0 && unrated > 0 && (
-        <Section no={++sectionNo} title={t('insights.findings')}>
-          <p className="text-[13px] text-ink-secondary" data-testid="report-unrated">{t('overview.unrated', { count: unrated })}</p>
-        </Section>
-      )}
-
-      {showInsights && (insights.limiters.length > 0 || insights.strengths.length > 0) && (
-        <Section no={++sectionNo} title={t('insights.findings')}>
-          <ul className="space-y-1.5 text-[13px]">
-            {insights.limiters.map((finding) => (
-              <li key={`l-${finding.dimension}`}>
-                <strong className="font-semibold">{t(`dimensions.${finding.dimension}`)}</strong>{' '}
-                {t('insights.limiterGap', { gap: Math.abs(finding.gapToMean) })} —{' '}
-                <span className="text-ink-secondary">
-                  {t('insights.basedOn', { count: finding.measurements })}
-                  {finding.evidence === 'weak' && `, ${t('insights.evidence.weak')}`}
-                </span>
-              </li>
-            ))}
-            {insights.strengths.map((finding) => (
-              <li key={`s-${finding.dimension}`}>
-                <strong className="font-semibold">{t(`dimensions.${finding.dimension}`)}</strong>{' '}
-                {t('insights.strengthGap', { gap: Math.abs(finding.gapToMean) })} —{' '}
-                <span className="text-ink-secondary">
-                  {t('insights.basedOn', { count: finding.measurements })}
-                  {finding.evidence === 'weak' && `, ${t('insights.evidence.weak')}`}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-2 text-[11px] leading-relaxed text-ink-muted">
-            {t('insights.findingsMethod')}
-          </p>
+      {showInsights && (
+        <Section no={++sectionNo} title={t('staerken.titel')}>
+          <StaerkenAlle profil={profil} />
+          {profil.naechsterSchritt && unrated > 0 && <p className="text-[13px] text-ink-secondary" data-testid="report-unrated">{t('overview.unrated', { count: unrated })}</p>}
         </Section>
       )}
 

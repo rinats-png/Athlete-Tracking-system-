@@ -615,7 +615,6 @@
       "newcomersIntro": "Geplaatst na één sessie — niet na zes maanden kijken.",
       "newcomer": "sinds {{days}} dagen · {{results}} metingen · {{covered}} van {{total}} assen gedekt",
       "lever": "Grootste hefboom tegenover de eis: {{axis}}",
-      "limiter": "Blijft achter bij de andere assen: {{axis}}",
       "noNewcomers": "Momenteel geen nieuwkomer — niemand met een eerste meting in de laatste {{days}} dagen."
     },
     "dpa": {
@@ -1784,7 +1783,7 @@
       "axis_unmeasured": "Voor deze as is er nog geen meting.",
       "test_old": "De laatste meting is {{days}} dagen oud.",
       "single_measurement": "De as rust op één enkele meting.",
-      "axis_below_rest": "De as ligt {{gap}} punten onder het gemiddelde van je andere assen.",
+      "axis_below_rest": "Basis: $t(staerken.grundlage.{{grundlage}}).",
       "quality_flags_recent": "{{count}} van {{total}} metingen uit de laatste 60 dagen hebben een voorbehoud.",
       "pr_beyond_noise": "Het nieuwe persoonlijk record ligt buiten je meetvariatie.",
       "pr_within_noise": "Het nieuwe persoonlijk record ligt nog binnen je meetvariatie.",
@@ -1828,8 +1827,8 @@
         "body": "{{count}} van {{total}} recente metingen zijn niet volledig geldig, bijvoorbeeld omdat een maximaaltest misschien niet tot uitputting ging. De waarden blijven staan, ze wegen alleen minder zwaar."
       },
       "benchmark_gap": {
-        "title": "{{subject}} ligt onder je andere assen",
-        "body": "Afstand {{gap}} punten, op basis van {{measurements}} metingen. Een bevinding over het profiel, geen trainingsschema."
+        "title": "{{subject}}: ontwikkelpunt",
+        "body": "Basis: $t(staerken.grundlage.{{grundlage}}). Een bevinding uit je metingen, geen trainingsplan."
       },
       "performance_pr": {
         "title": "Nieuw persoonlijk record: {{subject}}",
@@ -6933,12 +6932,6 @@
     }
   },
   "insights": {
-    "findings": "Opvallende assen",
-    "findingsHint": "Assen die duidelijk boven of onder je andere liggen.",
-    "noFindings": "Geen as ligt duidelijk boven of onder de andere. Deze uitspraak vereist minstens drie assen met meetwaarden — bij twee is er altijd één de zwakkere.",
-    "findingsMethod": "Elke as wordt vergeleken met het gemiddelde van de andere, niet met het totaalgemiddelde: anders trekt een zwakke as zijn eigen referentie omlaag. KYDON-regel, niet wetenschappelijk getoetst: Een as wordt genoemd vanaf een verschil van 10 punten met de andere. Ongemeten assen verschijnen niet — een ontbrekende meting is geen zwakke prestatie.",
-    "limiterGap": "ligt {{gap}} punten onder je andere assen",
-    "strengthGap": "ligt {{gap}} punten boven je andere assen",
     "basedOn_one": "{{count}} meting",
     "basedOn_other": "{{count}} metingen",
     "evidence": {
@@ -6962,7 +6955,7 @@
       "retest_stale": "De laatste meting is {{days}} dagen oud. Ze beschrijft niet noodzakelijk meer waar je vandaag staat.",
       "deepen_axis": "{{dimension}} berust op één meting. Een tweede waarde laat zien of de eerste de regel was of de uitschieter.",
       "improve_data_quality": "{{count}} van {{total}} metingen zijn alleen met voorbehoud te lezen — meestal ontbreekt het lichaamsgewicht of is de test misschien niet tot het maximum uitgevoerd.",
-      "address_limiter": "{{dimension}} ligt {{gap}} punten onder je andere assen, op basis van {{measurements}} metingen. KYDON meet en plaatst in context; wat je daaruit voor je training concludeert, is aan jou of je trainer."
+      "address_limiter": "{{test}}: ontwikkelpunt. Basis: $t(staerken.grundlage.{{grundlage}}). KYDON meet en plaatst; welke conclusies je voor de training trekt, bepaal jij of je trainer."
     }
   },
   "dashboard": {
@@ -6992,8 +6985,6 @@
     "completeProfile": "Profiel aanvullen",
     "overall": "Totaalprestatie",
     "overallNote": "Betrouwbaarheid {{confidence}} %",
-    "primaryLimiter": "Belangrijkste beperking",
-    "noLimiter": "Geen as blijft duidelijk achter",
     "biggestChange": "Grootste verandering",
     "assessmentStatus": "Lopende testsessie",
     "plannedAhead": "voorgesteld",
@@ -7760,5 +7751,36 @@
   },
   "metrics": {
     "peakForceWeakerN": "Kracht van de zwakste zijde"
+  },
+  "staerken": {
+    "grundlage": {
+      "entwicklung": "Ontwikkeling ten opzichte van je eerdere metingen",
+      "ziel": "Je eigen doel",
+      "vergleich": "Vergelijking met een groep",
+      "anforderung": "Eis van de discipline (vastgesteld door KYDON)"
+    },
+    "gestiegen": "Gestegen, meer dan de meetfout.",
+    "gesunken": "Gedaald, meer dan de meetfout.",
+    "zielErreicht": "Doel {{goal}} bereikt (laatst {{current}}).",
+    "zielOffen": "Nog {{rest}} tot het doel {{goal}}.",
+    "knapp": "Krap: binnen de meetvariatie.",
+    "inGruppe": "{{lage}} · {{group}} (n = {{n}})",
+    "nicht_gemessen": "Nog niet te beoordelen: niet gemeten.",
+    "veraltet": "Nog niet te beoordelen: de meting is te oud.",
+    "leer": "Er is nog geen sterk punt of ontwikkelpunt aan te tonen.",
+    "schritt": {
+      "messen": "Meet eerst een test.",
+      "wiederholen": "Herhaal een test: pas dan zie je een verandering.",
+      "ziel": "Stel bij een test een doel in."
+    },
+    "keine": "Hier is nu niets onderbouwd.",
+    "weitere": "Nog {{count}} in de analyse",
+    "moeglichkeiten": "Ontwikkelpunten",
+    "fortschritte": "Vooruitgang",
+    "lagen": "Positie in vergelijkingsgroepen",
+    "offen": "Nog niet te beoordelen",
+    "methode": "Elke uitspraak noemt haar basis. De bases worden niet gecombineerd en niet tegen elkaar gerangschikt. Een positie in een groep wordt alleen bij een gecontroleerde norm een sterk punt of ontwikkelpunt.",
+    "titel": "Sterke punten en ontwikkelpunten",
+    "trainer": "Ontwikkelpunt: {{tests}}"
   }
 }

@@ -1,8 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
+import type { StoredResult } from '../src/lib/store/localStore'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { painRecently, shownReview, reviewFeedback } from '../src/domain/adaptation'
 import { recommendations } from '../src/domain/insights'
-import type { RadarAxis } from '../src/types/domain'
 import { withoutLoadSuggestions, type FormatRow } from '../src/domain/setFormats'
 import { addOwnSession, createOwnBlock } from '../src/domain/trainingBlock'
 import type { StoredTrainingBlock } from '../src/lib/store/localStore'
@@ -353,13 +353,13 @@ test.describe('Gemeldete Beschwerden verschwinden nicht', () => {
 })
 
 test('E2: Schwerpunkt nur in der Vorschau, die Diagnose in jedem Bau', () => {
-  // Nachgebaut: drei Achsen derselben Vergleichsgrundlage, eine weit darunter.
-  const axis = (dimension: string, score: number) => ({ dimension, score, testCount: 1, latestPerformedAt: '2026-04-01T09:00:00.000Z', hasData: true }) as RadarAxis
-  const run = (mode: 'off' | 'live' | 'preview') => recommendations([axis('max_strength', 40), axis('power', 76), axis('endurance', 78)], [], { sex: 'male', birthDate: '1992-01-01' }, new Date('2026-05-01T12:00:00.000Z'), mode).find((r) => r.kind === 'address_limiter')!
+  // Ein offenes eigenes Ziel ergibt die Entwicklungsmöglichkeit.
+  const squat = { id: 'e2', testSlug: 'back_squat_1rm', performedAt: '2026-04-01T09:00:00.000Z', createdAt: '2026-04-01T09:00:00.000Z', values: {}, metrics: {}, score: 100 } as unknown as StoredResult
+  const run = (mode: 'off' | 'live' | 'preview') => recommendations([squat], { sex: 'male', birthDate: '1992-01-01', testGoals: { back_squat_1rm: 140 } }, new Date('2026-05-01T12:00:00.000Z'), mode).find((r) => r.kind === 'address_limiter')!
   for (const mode of ['off', 'live', 'preview'] as const) {
     const r = run(mode)
     expect(r.dimension, mode).toBe('max_strength')
-    expect(r.values.gap, mode).toBeGreaterThan(0)
+    expect(r.values.grundlage, mode).toBe('ziel')
     if (mode === 'preview') expect(r.emphasis?.focusKeys).toContain('emphasis.focus.progressiveOverload')
     else expect(r.emphasis, mode).toBeNull()
   }

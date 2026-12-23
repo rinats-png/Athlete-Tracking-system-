@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { CalendarClock, ChevronRight, TrendingDown, TrendingUp } from 'lucide-react'
+import { CalendarClock, ChevronRight } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { getTest } from '@/data/testCatalog'
 import { formatDate } from '@/lib/format'
 import { cn } from '@/lib/utils'
-import type { AxisFinding, InsightReport, Recommendation } from '@/domain/insights'
+import type { InsightReport, Recommendation } from '@/domain/insights'
+import { StaerkenAlle, useStaerken } from '@/features/shared/StaerkenListe'
 import type { AppLocale } from '@/types/domain'
 import { pick } from '@/i18n/pick'
 
@@ -27,29 +28,15 @@ export function InsightsPanel({
   locale: AppLocale
 }) {
   const { t } = useTranslation()
+  const profil = useStaerken()
 
   return (
     <div className="grid gap-4 md:grid-cols-2">
       <Panel data-testid="insights-findings">
-        <PanelHeader title={t('insights.findings')} note={t('insights.findingsHint')} />
-        <div className="px-4 py-4">
-          {report.limiters.length === 0 && report.strengths.length === 0 ? (
-            <p className="text-[13px] leading-relaxed text-ink-secondary">
-              {unrated > 0 ? t('overview.unrated', { count: unrated }) : t('insights.noFindings')}
-            </p>
-          ) : (
-            <ul className="space-y-3">
-              {report.limiters.map((finding) => (
-                <FindingRow key={`l-${finding.dimension}`} finding={finding} kind="limiter" />
-              ))}
-              {report.strengths.map((finding) => (
-                <FindingRow key={`s-${finding.dimension}`} finding={finding} kind="strength" />
-              ))}
-            </ul>
-          )}
-          <p className="mt-4 border-t border-line pt-3 text-[12px] leading-relaxed text-ink-muted">
-            {t('insights.findingsMethod')}
-          </p>
+        <PanelHeader title={t('staerken.titel')} />
+        <div>
+          <StaerkenAlle profil={profil} />
+          {profil.naechsterSchritt && unrated > 0 && <p className="px-4 pb-3 text-[13px] text-ink-secondary">{t('overview.unrated', { count: unrated })}</p>}
         </div>
       </Panel>
 
@@ -103,34 +90,6 @@ export function InsightsPanel({
         </Panel>
       </div>
     </div>
-  )
-}
-
-function FindingRow({ finding, kind }: { finding: AxisFinding; kind: 'limiter' | 'strength' }) {
-  const { t } = useTranslation()
-  const Icon = kind === 'limiter' ? TrendingDown : TrendingUp
-
-  return (
-    <li className="flex gap-2.5">
-      <Icon
-        size={16}
-        aria-hidden
-        className={cn('mt-0.5 shrink-0', kind === 'limiter' ? 'text-warning' : 'text-accent-text')}
-      />
-      <div className="min-w-0">
-        <p className="text-[14px]">
-          {t(`dimensions.${finding.dimension}`)}{' '}
-          <span className="text-ink-secondary">
-            {t(`insights.${kind}Gap`, { gap: Math.abs(finding.gapToMean) })}
-          </span>
-        </p>
-        {/* Die Datenmenge steht direkt an der Aussage, nicht in einer Fussnote. */}
-        <p className="mt-0.5 text-[12px] text-ink-muted">
-          {t('insights.basedOn', { count: finding.measurements })}
-          {finding.evidence === 'weak' && ` · ${t('insights.evidence.weak')}`}
-        </p>
-      </div>
-    </li>
   )
 }
 

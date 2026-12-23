@@ -4,9 +4,8 @@ import { activeFocuses } from '@/domain/trainingFocus'
 import { radarProfile } from '@/lib/scoring'
 import { performanceScore } from '@/domain/performanceScore'
 import { confidenceScore, testTrend } from '@/domain/analytics'
-import { limiters } from '@/domain/insights'
+import { moeglichkeitTests } from '@/domain/staerken'
 import { nextAssessment } from '@/domain/insights'
-import type { PerformanceDimension } from '@/types/domain'
 import type { AthleteData, StoredAthlete } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
 import { ratingContextOf } from '@/domain/referenceSelection'
@@ -36,7 +35,8 @@ export interface AthleteRow {
   trend: 'improving' | 'stable' | 'declining' | 'unclear' | 'insufficient'
   /** Tests, deren Verlauf ausserhalb des Messfehlers fällt. */
   declining: string[]
-  primaryLimiter: PerformanceDimension | null
+  /** Tests mit belegter Entwicklungsmöglichkeit (`staerken.ts`), ohne Rangfolge. */
+  moeglichkeiten: string[]
   lastAssessmentOn: string | null
   nextAssessmentOn: string | null
   resultCount: number
@@ -122,7 +122,7 @@ export function athleteRows(
       const axes = radarProfile(data.results, 'population', asOf, data.profile.disciplineId, ratingContextOf(data.profile))
       const confidence = confidenceScore(data.results, asOf, data.profile).score
       const trend = overallTrend(data)
-      const limiter = limiters(axes, data.results)[0] ?? null
+      const moeglichkeiten = moeglichkeitTests(athlete, asOf)
 
       const completed = data.assessments
         .filter((a) => a.status === 'completed')
@@ -150,7 +150,7 @@ export function athleteRows(
         confidence,
         trend,
         declining: decliningTests(data),
-        primaryLimiter: limiter?.dimension ?? null,
+        moeglichkeiten,
         lastAssessmentOn: completed[0]?.performedOn ?? null,
         nextAssessmentOn: next.date,
         resultCount: data.results.length,

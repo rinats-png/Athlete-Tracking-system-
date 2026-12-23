@@ -60,7 +60,7 @@ export function AnalysisDeepDive() {
   const balance = useMemo(() => performanceBalance(axes), [axes])
   const coverage = useMemo(() => coverageByDimension(data.results), [data.results])
   const insights = useMemo(
-    () => buildInsights(axes, data.results, data.assessments, data.profile, new Date(), adviceMode()),
+    () => buildInsights(data.results, data.assessments, data.profile, new Date(), adviceMode()),
     [axes, data.results, data.assessments, data.profile],
   )
   // Achsen, für die KYDON keinen Messwert hat, sind keine versäumte Messung.

@@ -11,7 +11,7 @@ test.describe('Analyse', () => {
     await page.goto('/analyse', { waitUntil: 'domcontentloaded' })
     await expect(page.getByRole('heading', { level: 1, name: /Wo bin ich stark/ })).toBeVisible()
     await expect(page.getByText('Deine Stärken')).toBeVisible()
-    await expect(page.getByText('Grösstes Potenzial')).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Entwicklungsmöglichkeiten' }).first()).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Empfehlung', exact: true })).toBeVisible()
     await expect(page.getByText('Begründung')).toBeVisible()
     // Ein Profil je Sportart: Hauptsportart und die weitere aus dem Demobestand.

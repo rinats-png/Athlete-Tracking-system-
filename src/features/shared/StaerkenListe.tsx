@@ -1,0 +1,116 @@
+import { useMemo } from 'react'
+import type { TFunction } from 'i18next'
+import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { getTest } from '@/data/testCatalog'
+import { axisLabel } from '@/data/profileAxes'
+import { centerLine, DeviationNote, standingText } from '@/features/shared/BenchmarkRow'
+import { useLocale } from '@/features/shared/useLocale'
+import { staerkenProfil, type Aussage, type StaerkenProfil } from '@/domain/staerken'
+import { useAppData } from '@/lib/store/AppDataProvider'
+import { formatDate } from '@/lib/format'
+import { formatGoalValue } from '@/lib/resultView'
+import { pick } from '@/i18n/pick'
+
+export function useStaerken(): StaerkenProfil {
+  const { data, coachMaxAge } = useAppData()
+  return useMemo(() => staerkenProfil(data, new Date(), coachMaxAge), [data, coachMaxAge])
+}
+
+/** Eine Zeile je Aussage: Test oder Fähigkeit, Befund und immer die Grundlage. */
+export function AussageZeile({ aussage }: { aussage: Aussage }) {
+  const { t } = useTranslation()
+  const locale = useLocale()
+  const slug = aussage.grundlage === 'anforderung' ? null : aussage.testSlug
+  const name = aussage.grundlage === 'anforderung' ? axisLabel(aussage.axisId, t, locale) : (pick(getTest(aussage.testSlug)?.name, locale) ?? aussage.testSlug)
+  return (
+    <li className="px-4 py-2.5 print:px-0" data-testid={`aussage-${aussage.grundlage}-${aussage.art}`}>
+      <p className="text-[15px] font-medium [overflow-wrap:anywhere]">
+        {slug ? <Link to={`/tests/${slug}/details`} className="underline-offset-2 hover:underline">{name}</Link> : name}
+      </p>
+      <p className="text-[13px] text-ink-secondary">{befund(aussage, t, locale)}</p>
+      {aussage.grundlage === 'vergleich' && (
+        <>
+          <p className="text-[12px] text-ink-muted">{centerLine(aussage.vergleich.comparison, t, locale)}</p>
+          <DeviationNote entry={aussage.vergleich.comparison.entry} />
+        </>
+      )}
+      <p className="text-[12px] text-ink-muted">
+        {t(`staerken.grundlage.${aussage.grundlage}`)}
+        {aussage.grundlage !== 'anforderung' && ` · ${formatDate(aussage.performedAt, locale)}`}
+      </p>
+      {aussage.grundlage === 'anforderung' && aussage.testSlugs.length > 0 && (
+        <p className="mt-1 flex flex-wrap gap-x-3 text-[13px]">
+          {aussage.testSlugs.map((s) => (
+            <Link key={s} to={`/tests/${s}`} className="inline-flex min-h-11 items-center underline underline-offset-2 print:hidden">
+              {pick(getTest(s)?.name, locale)}
+            </Link>
+          ))}
+        </p>
+      )}
+    </li>
+  )
+}
+
+function befund(a: Aussage, t: TFunction, locale: ReturnType<typeof useLocale>): string {
+  if (a.grundlage === 'entwicklung') return t(a.art === 'fortschritt' ? 'staerken.gestiegen' : 'staerken.gesunken')
+  if (a.grundlage === 'anforderung') return t(`staerken.${a.grund}`)
+  if (a.grundlage === 'ziel') {
+    const { goal, remaining, reached, current } = a.progress
+    const value = (v: number) => formatGoalValue(a.testSlug, v, goal, locale)
+    const text = reached ? t('staerken.zielErreicht', { goal: value(goal), current: value(current) }) : t('staerken.zielOffen', { rest: formatGoalValue(a.testSlug, remaining, remaining, locale), goal: value(goal) })
+    return a.knapp ? `${text} ${t('staerken.knapp')}` : text
+  }
+  return t('staerken.inGruppe', { lage: standingText(a.vergleich.comparison, t, locale), group: pick(a.vergleich.group.label, locale), n: a.vergleich.group.persons })
+}
+
+export function AussagenListe({ aussagen, leer, limit }: { aussagen: Aussage[]; leer?: string; limit?: number }) {
+  const { t } = useTranslation()
+  const shown = limit ? aussagen.slice(0, limit) : aussagen
+  if (!shown.length) return leer ? <p className="px-4 py-3 text-[13px] leading-relaxed text-ink-secondary print:px-0">{leer}</p> : null
+  return (
+    <>
+      <ul className="divide-y divide-line">
+        {shown.map((a, i) => (
+          <AussageZeile key={`${a.grundlage}-${a.art}-${a.grundlage === 'anforderung' ? a.axisId : a.testSlug}-${i}`} aussage={a} />
+        ))}
+      </ul>
+      {aussagen.length > shown.length && (
+        <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">
+          <Link to="/analyse" className="underline underline-offset-2">{t('staerken.weitere', { count: aussagen.length - shown.length })}</Link>
+        </p>
+      )}
+    </>
+  )
+}
+
+/** Der ehrliche Leertext mit dem nächsten Schritt. */
+export function leerText(profil: StaerkenProfil, t: TFunction): string {
+  return profil.naechsterSchritt ? `${t('staerken.leer')} ${t(`staerken.schritt.${profil.naechsterSchritt}`)}` : t('staerken.keine')
+}
+
+/** Alle Gruppen untereinander, jede mit Überschrift; leere entfallen. */
+export function StaerkenAlle({ profil }: { profil: StaerkenProfil }) {
+  const { t } = useTranslation()
+  const groups = [
+    ['overview.strengths', profil.staerken],
+    ['staerken.moeglichkeiten', profil.moeglichkeiten],
+    ['staerken.fortschritte', profil.fortschritte],
+    ['staerken.lagen', profil.lagen],
+    ['staerken.offen', profil.offen],
+  ] as const
+  return (
+    <div data-testid="staerken-alle">
+      {profil.naechsterSchritt && <p className="px-4 py-3 text-[13px] leading-relaxed text-ink-secondary print:px-0">{leerText(profil, t)}</p>}
+      {groups.map(([key, aussagen]) =>
+        aussagen.length ? (
+          <section key={key}>
+            <h3 className="label-tag px-4 pt-3 print:px-0">{t(key)}</h3>
+            <AussagenListe aussagen={aussagen} />
+          </section>
+        ) : null,
+      )}
+      <p className="border-t border-line px-4 py-3 text-[12px] leading-relaxed text-ink-muted print:px-0">{t('staerken.methode')}</p>
+    </div>
+  )
+}
