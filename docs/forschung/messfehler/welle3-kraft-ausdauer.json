@@ -1,0 +1,3738 @@
+{
+ "stand": "2026-12-23",
+ "art": "KI-Lesung. Nichts ist freigegeben, kein Eintrag trägt ein Urteil.",
+ "regel": "Ergänzt messfehler.json, ersetzt es nicht. eintraege enthält nur neue Einträge.",
+ "abstand_bedeutung": "abstand.wert: veröffentlichte fachliche Empfehlung zum Abstand bis zur Wiederholung. studienabstand: Abstand der Sitzungen in Reliabilitätsstudien, ausdrücklich keine Empfehlung.",
+ "tests": [
+  {
+   "slug": "burpee_broad_jump_80m",
+   "gruppe": "M02",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Erneut keine passende Wiederholungsstudie gefunden.",
+   "gesucht": "Europe PMC (Titel/Abstract und Volltext), OpenAlex; «burpee broad jump», HYROX",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung zum Wiederholungsabstand gefunden (Europe PMC, OpenAlex, Consensus/WebSearch). "
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "sprint_drag_carry",
+   "gruppe": "M03",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Erneut keine passende Wiederholungsstudie gefunden.",
+   "gesucht": "Europe PMC (Titel/Abstract und Volltext), OpenAlex; «Army Combat Fitness Test»/«Army Fitness Test»/ACFT + reliability; WebSearch Army-Vorschrift",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "quelle": null,
+    "doi": null,
+    "url": [
+     "https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN43586-ARMY_DIR_2025-06-000-WEB-1.pdf",
+     "https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN46456-ARMY_DIR_2026-07-000-WEB-1.pdf"
+    ],
+    "population": null,
+    "begruendung": "keine fachliche Empfehlung: Nur eine Dienstvorschrift der US Army regelt, wie oft der ganze Fitnesstest zählt (Army Directive 2025-06 vom 17.04.2025, geändert durch 2026-07 vom 17.04.2026; Originale gelesen). Zwei bestandene Wertungstests je Kalenderjahr, mindestens 4 Monate dazwischen; Kampfverwendungen je Jahr ein AFT und ein Combat Field Test, ebenfalls mindestens 4 Monate dazwischen. Verwaltungsregel ohne Erholungs- oder Messbegründung, nicht für den Einzeltest. https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN43586-ARMY_DIR_2025-06-000-WEB-1.pdf ; https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN46456-ARMY_DIR_2026-07-000-WEB-1.pdf",
+    "gelesen": "Direktiven 2025-06 und 2026-07 im Original",
+    "lizenz": "gemeinfrei (Werk der US-Bundesregierung, 17 U.S.C. §105)"
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "sled_push",
+   "gruppe": "M03",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Erneut keine passende Wiederholungsstudie gefunden.",
+   "gesucht": "Europe PMC (Titel/Abstract und Volltext), OpenAlex; Consensus: prowler, sled pushing + typical error/repeatability; load-velocity-Studien (nicht Zeit über feste Strecke)",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung zum Wiederholungsabstand gefunden (Europe PMC, OpenAlex, Consensus/WebSearch). Erholungsstudien betreffen Trainingsreize, nicht den Test (10.5114/biolsport.2025.139082 misst nur 24 h nach leichtem Priming)."
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "sled_drag",
+   "gruppe": "M03",
+   "status_bisher": "keine_quelle",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Eine freie Wiederholung (106 kg, 20 m, Vorwärtszug am Schultergurt, ≥7 Tage, n=14): ICC 0,67; CV und ICC passen nicht zusammen. Nur Beleg, nicht auf freie Last/Strecke übertragbar.",
+   "gesucht": "Europe PMC (Titel/Abstract und Volltext), OpenAlex; Consensus: sled pull/towing + intraclass/typical error; Einsatz-Testbatterien",
+   "eintraege": [
+    {
+     "id": "sled_drag__sax2021_swat_106kg_20m",
+     "status": "protokoll_abweichend",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Sax van der Weyden M, Black CD, Larson DJ, Rollberg B, Campbell JA. Development of a Fitness Test Battery for Special Weapons and Tactics (SWAT) Operators-A Pilot Study. Int J Environ Res Public Health 2021;18:7992",
+      "doi": "10.3390/ijerph18157992",
+      "version": "Endfassung",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenzvermerk im PMC-Volltext PMC8345806",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "kein Rückzug/keine Korrektur in Crossref (updated-by leer) bzw. OpenAlex gefunden"
+     },
+     "design": {
+      "population": "Teilzeit-SWAT-Beamte, USA",
+      "n": 14,
+      "geschlecht": "m",
+      "alter": "35,68 ± 5,82 J.",
+      "niveau": "Einsatzkräfte",
+      "sitzungen": 3,
+      "abstand": "mindestens 7 Tage",
+      "eingewoehnung": "keine eigene; die Autoren empfehlen Gewöhnungsversuche",
+      "verfahren": "Schlitten 106 kg, 20 m, zwei Gurte über Arme/Schultern, vorwärts mit Blick zum Ziel, ebener Beton, Zeitnehmer (Gerät nicht genannt)",
+      "auswertung": "Versuchszahl je Sitzung nicht genannt",
+      "fundstelle": "Methods 2.2, 2.3; Table 1, 3"
+     },
+     "werte": [
+      {
+       "kennzahl": "Zeit Schlittenziehen 20 m",
+       "einheit": "s",
+       "gruppe": "Männer",
+       "mittel_1": 9.4,
+       "sd_1": 2.6,
+       "mittel_2": null,
+       "sd_2": null,
+       "icc": 0.668,
+       "icc_ki": "0,258–0,878",
+       "icc_typ": "ICC(2,1), absolute Übereinstimmung, Einzelmessung",
+       "sem": null,
+       "te": null,
+       "cv_prozent": 10.84,
+       "mdc": null,
+       "mdc_niveau": "",
+       "swc": null,
+       "loa": "",
+       "ki95_fehler": "",
+       "definition": "CV über alle drei Termine, passend zum ICC; Termine 1-2 9,48 %, 2-3 5,42 %. Rechenweg des CV nicht erklärt. Mittel/SD = Gesamtwert aus Table 1",
+       "fundstelle": "Results, Text und Table 1/3"
+      }
+     ],
+     "nachrechnung": "SEM = 2,6·√(1−0,668) = 1,50 s (16 %); MDC95 = 4,2 s. Der gedruckte CV liegt mit 5,42 bis 10,84 % darunter (Definition unbekannt). Nicht als Schwelle verwendbar.",
+     "quellenfehler": [
+      "ANOVA: kein Unterschied zwischen den Versuchen; Bland-Altman-Absatz nennt für den Sled Drag eine von null verschiedene mittlere Differenz.",
+      "CV-Rechenweg nicht beschrieben.",
+      "Diskussion: «alle ICC über 0,7»; für den Schlittenzug sind 0,668 gedruckt"
+     ],
+     "systematischer_unterschied": "ANOVA nicht signifikant; BA-Text widersprüchlich",
+     "abweichung_app": [
+      "App legt Last und Strecke nicht fest",
+      "Zugart in der App frei (rückwärts oder Gurt)"
+     ],
+     "auflagen": [
+      "nur bei 106 kg, 20 m, Vorwärtszug am Schultergurt, Beton",
+      "Männer",
+      "nur Beleg, keine Schwelle ableiten"
+     ],
+     "traegt_urteil": false,
+     "lesestand": "zwei",
+     "grund": "Einzige gefundene freie Wiederholung eines Schlittenzugs auf Zeit an verschiedenen Tagen.",
+     "app_wert": null,
+     "geltung": null,
+     "pruefnotiz": ""
+    }
+   ],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung zum Wiederholungsabstand gefunden (Europe PMC, OpenAlex, Consensus/WebSearch). Nur Erholung nach einer Trainingseinheit 5×2×20 m (West 2014, 10.1519/jsc.0b013e3182948110, nur Abstract): nicht der Test."
+   },
+   "studienabstand": "mindestens 7 Tage (Sax van der Weyden 2021)"
+  },
+  {
+   "slug": "stair_climb",
+   "gruppe": "M03",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Keine neue Quelle; Plat 2010 (nur Abstract, fester Feuerwehrtest) steht schon im Bestand.",
+   "gesucht": "Europe PMC (Titel/Abstract und Volltext), OpenAlex; Consensus: stair ascent + load carriage/weighted vest/firefighter; keine passende neue Quelle",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung zum Wiederholungsabstand gefunden (Europe PMC, OpenAlex, Consensus/WebSearch). "
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "crawl_30m",
+   "gruppe": "M04",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Erneut keine passende Wiederholungsstudie gefunden.",
+   "gesucht": "Europe PMC (Titel/Abstract und Volltext), OpenAlex; Consensus: bear/low/leopard crawl, crawling test",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung zum Wiederholungsabstand gefunden (Europe PMC, OpenAlex, Consensus/WebSearch). "
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "casualty_drag_20m",
+   "gruppe": "M04",
+   "status_bisher": "keine_quelle",
+   "status": "quelle_ungeprueft",
+   "kurzbefund": "Zwei Wiederholungsstudien nur als Abstract (Pihlainen 2026, Foulis 2017); keine Werte.",
+   "gesucht": "Europe PMC (Titel/Abstract und Volltext), OpenAlex; Consensus: casualty/victim/dummy/manikin/body drag, casualty evacuation; DTIC (403)",
+   "eintraege": [
+    {
+     "id": "casualty_drag_20m__pihlainen2026_cee",
+     "status": "quelle_ungeprueft",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Pihlainen K, Mussalo J, Saari A, Vänttinen T et al. Reliability and physical performance predictors of a military casualty emergency evacuation test. Ergonomics 2026",
+      "doi": "10.1080/00140139.2026.2630002",
+      "version": "Endfassung",
+      "lizenz": "keine freie Lizenz belegt",
+      "lizenz_beleg": "Crossref/OpenAlex: kein freier Volltext, keine CC-Lizenz belegt",
+      "gelesen": "nur Abstract",
+      "rueckzug_korrektur": "kein Rückzug/keine Korrektur in Crossref (updated-by leer) bzw. OpenAlex gefunden"
+     },
+     "design": {
+      "population": "Reservisten (Finnland laut Autorenkreis, nicht im Abstract)",
+      "n": 48,
+      "geschlecht": "m",
+      "alter": "",
+      "niveau": "",
+      "sitzungen": 2,
+      "abstand": "",
+      "eingewoehnung": "",
+      "verfahren": "",
+      "auswertung": "",
+      "fundstelle": ""
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": "",
+     "abweichung_app": [
+      "Protokoll unbekannt; verwandter Test derselben Gruppe (10.1093/milmed/usae414) zieht 28 m kriechend plus 20 m aufrecht"
+     ],
+     "auflagen": [],
+     "traegt_urteil": false,
+     "lesestand": "Erstlesung",
+     "grund": "Neue Wiederholungsstudie zu einem Rettungszug-Test; Protokoll im Abstract nicht beschrieben. Kein Wert übernommen.",
+     "app_wert": null,
+     "geltung": null,
+     "pruefnotiz": ""
+    },
+    {
+     "id": "casualty_drag_20m__foulis2017",
+     "status": "quelle_ungeprueft",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Foulis SA, Redmond JE, Frykman PN, Warr BJ et al. U.S. Army Physical Demands Study: Reliability of Simulations of Physically Demanding Tasks Performed by Combat Arms Soldiers. J Strength Cond Res 2017;31:3245",
+      "doi": "10.1519/jsc.0000000000001894",
+      "version": "Endfassung",
+      "lizenz": "keine freie Lizenz belegt",
+      "lizenz_beleg": "Crossref/OpenAlex: kein freier Volltext, keine CC-Lizenz belegt",
+      "gelesen": "nur Abstract",
+      "rueckzug_korrektur": "kein Rückzug/keine Korrektur in Crossref (updated-by leer) bzw. OpenAlex gefunden"
+     },
+     "design": {
+      "population": "US-Soldaten, drei Kohorten zu rund 50",
+      "n": null,
+      "geschlecht": "",
+      "alter": "",
+      "niveau": "",
+      "sitzungen": 4,
+      "abstand": "4 Durchgänge in 2 Wochen",
+      "eingewoehnung": "",
+      "verfahren": "",
+      "auswertung": "",
+      "fundstelle": ""
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": "",
+     "abweichung_app": [
+      "Strecke und Puppenmasse aus dem Abstract nicht ersichtlich"
+     ],
+     "auflagen": [],
+     "traegt_urteil": false,
+     "lesestand": "Erstlesung",
+     "grund": "Enthält einen Casualty Drag; laut Abstract ohne Lerneffekt. DTIC-Berichte der Studienreihe (z. B. AD1007832) verweigerten den Abruf (403), nicht gelesen.",
+     "app_wert": null,
+     "geltung": null,
+     "pruefnotiz": ""
+    }
+   ],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung zum Wiederholungsabstand gefunden (Europe PMC, OpenAlex, Consensus/WebSearch). "
+   },
+   "studienabstand": "4 Durchgänge in 2 Wochen (Foulis 2017, Abstract)"
+  },
+  {
+   "slug": "obstacle_course_sim",
+   "gruppe": "M04",
+   "status_bisher": "keine_quelle",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Zwei freie Parcours-Wiederholungen (CRA SEM 6,4 s; Feuerwehr SEM 40 s); andere Bahnen, für die eigene Bahn nicht verwendbar.",
+   "gesucht": "Europe PMC (Titel/Abstract und Volltext), OpenAlex; obstacle course, firefighting simulation, combat readiness + test-retest",
+   "eintraege": [
+    {
+     "id": "obstacle_course_sim__moore2022_cra",
+     "status": "protokoll_abweichend",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Moore DC, Tayler MA, Moore SC. The Short-Term Reliability of the Conceptualised 'Combat Readiness Assessment'. Int J Environ Res Public Health 2022;19:6486",
+      "doi": "10.3390/ijerph19116486",
+      "version": "Endfassung",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenzvermerk im PMC-Volltext (Europe PMC XML) und Crossref",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "kein Rückzug/keine Korrektur in Crossref (updated-by leer) bzw. OpenAlex gefunden"
+     },
+     "design": {
+      "population": "Rekruten British Army (REME), Phase 2",
+      "n": 21,
+      "geschlecht": "m",
+      "alter": "19,7 ± 2,5 J.",
+      "niveau": "Rekruten",
+      "sitzungen": 3,
+      "abstand": "mindestens 3 Tage, drei Läufe in 10 Tagen",
+      "eingewoehnung": "Lauf 1 als Gewöhnung",
+      "verfahren": "400 m mit 11-kg-Rucksack, Kanistertragen 90 m, 50-kg-Puppe 20 m ziehen, Agility, Sprint; Feldstiefel, 4-kg-Gewehr",
+      "auswertung": "ein Durchgang je Tag, Handstoppung auf ganze Sekunden",
+      "fundstelle": "Methods 2, 2.2, 2.3; Table 2"
+     },
+     "werte": [
+      {
+       "kennzahl": "Gesamtzeit, Läufe 2–3 (nach Gewöhnung)",
+       "einheit": "s",
+       "gruppe": "Männer",
+       "mittel_1": 206.3,
+       "sd_1": 20.73,
+       "mittel_2": null,
+       "sd_2": null,
+       "icc": 0.88,
+       "icc_ki": "0,64–0,95",
+       "icc_typ": "ICC(2,1)",
+       "sem": 6.4,
+       "te": null,
+       "cv_prozent": null,
+       "mdc": null,
+       "mdc_niveau": "",
+       "swc": null,
+       "loa": "",
+       "ki95_fehler": "",
+       "definition": "SEM = √MSE; CV siehe quellenfehler. Mittel/SD über beide Läufe",
+       "fundstelle": "Table 2; Abstract"
+      },
+      {
+       "kennzahl": "Gesamtzeit, Läufe 1–3",
+       "einheit": "s",
+       "gruppe": "Männer",
+       "mittel_1": 210.9,
+       "sd_1": 21.03,
+       "mittel_2": null,
+       "sd_2": null,
+       "icc": 0.75,
+       "icc_ki": "0,32–0,91",
+       "icc_typ": "ICC(2,1)",
+       "sem": 7.1,
+       "te": null,
+       "cv_prozent": null,
+       "mdc": null,
+       "mdc_niveau": "",
+       "swc": null,
+       "loa": "",
+       "ki95_fehler": "",
+       "definition": "einschliesslich Gewöhnungslauf",
+       "fundstelle": "Table 2; Abstract"
+      }
+     ],
+     "nachrechnung": "SEM aus SD und ICC: 20,73·√0,12 = 7,2 s (gedruckt 6,4, gleiche Grössenordnung). MDC95 = 2,77·6,4 = 17,7 s (8,6 %).",
+     "quellenfehler": [
+      "Der gedruckte «CV» (10,05 % für Läufe 2-3, 9,97 % für Läufe 1-3) ist SD/Mittel zwischen Personen, kein Messfehler; deshalb nicht im Feld cv_prozent."
+     ],
+     "systematischer_unterschied": "Zeiten sinken noch von Lauf 2 zu 3 (Lerneffekt nicht abgeschlossen, Autoren)",
+     "abweichung_app": [
+      "Anderer, fest vorgegebener Parcours; App: eigene Bahn"
+     ],
+     "auflagen": [
+      "nicht auf eigene Bahnen übertragbar",
+      "nur Grössenordnung, keine Schwelle"
+     ],
+     "traegt_urteil": false,
+     "lesestand": "zwei",
+     "grund": "Freie Wiederholung eines Einsatzparcours mit Zahlen; nur Grössenordnung.",
+     "app_wert": null,
+     "geltung": null,
+     "pruefnotiz": ""
+    },
+    {
+     "id": "obstacle_course_sim__plat2010_ffst",
+     "status": "protokoll_abweichend",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Plat MJ, Frings-Dresen MHW, Sluiter JK. Clinimetric quality of the fire fighting simulation test as part of the Dutch fire fighters Workers' Health Surveillance. BMC Health Serv Res 2010;10:32",
+      "doi": "10.1186/1472-6963-10-32",
+      "version": "Endfassung",
+      "lizenz": "CC BY 2.0",
+      "lizenz_beleg": "Lizenzvermerk im PMC-Volltext (Europe PMC XML) und Crossref",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "kein Rückzug/keine Korrektur in Crossref (updated-by leer) bzw. OpenAlex gefunden"
+     },
+     "design": {
+      "population": "Feuerwehrleute Niederlande (16 Berufs-, 3 freiwillige)",
+      "n": 19,
+      "geschlecht": "m",
+      "alter": "35 ± 9 J. (21-52)",
+      "niveau": "Einsatzkräfte",
+      "sitzungen": 3,
+      "abstand": "5–10 Tage (Test 1–2) und 20–28 Tage (Test 2–3)",
+      "eingewoehnung": "Video vorab; keine Probedurchführung",
+      "verfahren": "12 Feuerwehraufgaben mit 21 kg Schutzausrüstung und Atemschutz, u. a. 80-kg-Puppe ziehen",
+      "auswertung": "ein Durchgang je Termin, Gesamtzeit",
+      "fundstelle": "Methods; Table 1–3; Figure 3–4"
+     },
+     "werte": [
+      {
+       "kennzahl": "Gesamtzeit, 3-Wochen-Abstand (Test 2–3)",
+       "einheit": "s",
+       "gruppe": "Männer",
+       "mittel_1": 754,
+       "sd_1": 95,
+       "mittel_2": 756,
+       "sd_2": 79,
+       "icc": 0.79,
+       "icc_ki": "0,53–0,91",
+       "icc_typ": "ICC(2,1)",
+       "sem": 40,
+       "te": null,
+       "cv_prozent": null,
+       "mdc": null,
+       "mdc_niveau": "",
+       "swc": null,
+       "loa": "−114 bis 112 s",
+       "ki95_fehler": "",
+       "definition": "SEM = √(Varianz Messzeitpunkte + Fehlervarianz)",
+       "fundstelle": "Table 2, 3; Figure 4"
+      },
+      {
+       "kennzahl": "Gesamtzeit, 1-Wochen-Abstand (Test 1–2)",
+       "einheit": "s",
+       "gruppe": "Männer",
+       "mittel_1": 828,
+       "sd_1": 89,
+       "mittel_2": 754,
+       "sd_2": 95,
+       "icc": 0.56,
+       "icc_ki": "−0,43 bis 0,83",
+       "icc_typ": "ICC(2,1)",
+       "sem": 70,
+       "te": null,
+       "cv_prozent": null,
+       "mdc": null,
+       "mdc_niveau": "",
+       "swc": null,
+       "loa": "−61 bis 207 s",
+       "ki95_fehler": "",
+       "definition": "enthält den Lerneffekt",
+       "fundstelle": "Table 2, 3; Figure 3"
+      }
+     ],
+     "nachrechnung": "3 Wochen: LoA-Halbbreite 113 s/1,96/√2 = 40,8 s: passt zu SEM 40. MDC95 = 2,77·40 = 111 s (15 %). 1 Woche: Halbbreite 134/1,96/√2 = 48 s; die gedruckten 70 s enthalten zusätzlich die Verschiebung um 74 s.",
+     "quellenfehler": [
+      "Zwei von 21 ausgeschlossen: einmal fehlende Zeit, einmal Ausreisser."
+     ],
+     "systematischer_unterschied": "Test 1→2 im Mittel 74 s schneller",
+     "abweichung_app": [
+      "Fester Feuerwehrparcours mit Atemschutz; App: eigene Bahn"
+     ],
+     "auflagen": [
+      "Autoren: einen Probedurchgang vorschalten",
+      "nur Grössenordnung, keine Schwelle"
+     ],
+     "traegt_urteil": false,
+     "lesestand": "zwei",
+     "grund": "Zweite freie Parcours-Wiederholung; zeigt grossen Lerneffekt beim ersten Mal.",
+     "app_wert": null,
+     "geltung": null,
+     "pruefnotiz": ""
+    },
+    {
+     "id": "obstacle_course_sim__pandorf2003",
+     "status": "quelle_ungeprueft",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Pandorf CE, Nindl BC, Montain SJ, Castellani JW et al. Reliability assessment of two militarily relevant occupational physical performance tests. Can J Appl Physiol 2003;28:27",
+      "doi": "10.1139/h03-003",
+      "version": "Endfassung",
+      "lizenz": "keine freie Lizenz belegt",
+      "lizenz_beleg": "Crossref/OpenAlex: kein freier Volltext, keine CC-Lizenz belegt",
+      "gelesen": "nur Abstract",
+      "rueckzug_korrektur": "kein Rückzug/keine Korrektur in Crossref (updated-by leer) bzw. OpenAlex gefunden"
+     },
+     "design": {
+      "population": "Soldaten",
+      "n": 10,
+      "geschlecht": "m",
+      "alter": "",
+      "niveau": "",
+      "sitzungen": 4,
+      "abstand": "",
+      "eingewoehnung": "",
+      "verfahren": "Hallen-Hindernisbahn mit 6 Stationen",
+      "auswertung": "",
+      "fundstelle": ""
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": "",
+     "abweichung_app": [
+      "andere Bahn"
+     ],
+     "auflagen": [],
+     "traegt_urteil": false,
+     "lesestand": "Erstlesung",
+     "grund": "Berichtet Lerneffekt über mehrere Sitzungen; kein Wert übernommen.",
+     "app_wert": null,
+     "geltung": null,
+     "pruefnotiz": ""
+    }
+   ],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung zum Wiederholungsabstand gefunden (Europe PMC, OpenAlex, Consensus/WebSearch). "
+   },
+   "studienabstand": "mindestens 3 Tage (Moore 2022); 5–10 bzw. 20–28 Tage (Plat 2010)"
+  },
+  {
+   "slug": "back_squat_1rm",
+   "gruppe": "M05",
+   "status_bisher": "passt_mit_auflage",
+   "status": "passt_mit_auflage",
+   "kurzbefund": "Engel 2019 trägt (TE 3,6 kg, Schwelle rund 10 kg), nur für direkt gemessenes 1RM mit Hüftfalte unter Knieoberkante bei krafterfahrenen jungen Erwachsenen. Keiner 2025 und Chiwaridzo 2021 (männlicher Nachwuchs, nur parallele Tiefe) tragen nicht. Die frühere Ablehnung des 1RM (Median über gemischte Übungen und Gruppen, Grgic 2020) ist für die Kniebeuge in genau dieser Gruppe entkräftet, für andere Gruppen, das nach Epley geschätzte 1RM und die übrigen 1RM-Tests nicht.",
+   "gesucht": "nur Abstand gesucht (Messfehler im Bestand)",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "verweis": true,
+    "quelle": "Australian Institute of Sport, National Protocols for the Assessment of Strength and Power, Version 3 (2025), Abschnitt 2.3, ausport.gov.au",
+    "doi": "",
+    "population": "Leistungssport",
+    "begruendung": "Nur Verweis: Die Quelle nennt einen Mindestzeitraum, um Veränderungen bei Kraft und Schnellkraft zu beurteilen. Empfehlung einer Institution ohne Studienbeleg, keine Fälligkeit. Zahl und Wortlaut wegen der Lizenz nicht übernommen.",
+    "gelesen": "Abschnitt mehrfach im Original gelesen",
+    "lizenz": "CC BY-NC-ND 4.0 laut Copyright-Seite des Anbieters"
+   },
+   "studienabstand": "engel2019: mind. 72 h (je Bedingung 2 Tage, innerhalb 2 Wochen); keiner2025: 7 Tage; chiwaridzo2021: 7 Tage"
+  },
+  {
+   "slug": "bench_press_1rm",
+   "gruppe": "M05",
+   "status_bisher": "protokoll_abweichend",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Kein tragender Wert. Nascimento 2017 fällt wegen ungeklärter Lizenz auf nur_verweis. Es bleiben zwei freie Studien: Mitter 2022 (Ablage auf Sicherheitsstiften, kein Brustkontakt) und Chiwaridzo 2021 (männlicher U19-Nachwuchs, Brustkontakt ohne Abfedern, aber keine Pause auf der Brust). Chiwaridzo ist der Kandidat, falls die App eine Variante ohne Pause führt.",
+   "gesucht": "nur Abstand gesucht (Messfehler im Bestand)",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "verweis": true,
+    "quelle": "Australian Institute of Sport, National Protocols for the Assessment of Strength and Power, Version 3 (2025), Abschnitt 2.3, ausport.gov.au",
+    "doi": "",
+    "population": "Leistungssport",
+    "begruendung": "Nur Verweis: Die Quelle nennt einen Mindestzeitraum, um Veränderungen bei Kraft und Schnellkraft zu beurteilen. Empfehlung einer Institution ohne Studienbeleg, keine Fälligkeit. Zahl und Wortlaut wegen der Lizenz nicht übernommen.",
+    "gelesen": "Abschnitt mehrfach im Original gelesen",
+    "lizenz": "CC BY-NC-ND 4.0 laut Copyright-Seite des Anbieters"
+   },
+   "studienabstand": "nascimento2017: 48-72 h; mitter2022: 1 Woche; chiwaridzo2021: 7 Tage"
+  },
+  {
+   "slug": "deadlift_1rm",
+   "gruppe": "M05",
+   "status_bisher": "nur_verweis",
+   "status": "nur_verweis",
+   "kurzbefund": "Passende Studie (konventionell, 3-7 Tage, trainiert) hat widersprüchliche Lizenz; keine Zahlen.",
+   "gesucht": "nur Abstand gesucht (Messfehler im Bestand)",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "verweis": true,
+    "quelle": "Australian Institute of Sport, National Protocols for the Assessment of Strength and Power, Version 3 (2025), Abschnitt 2.3, ausport.gov.au",
+    "doi": "",
+    "population": "Leistungssport",
+    "begruendung": "Nur Verweis: Die Quelle nennt einen Mindestzeitraum, um Veränderungen bei Kraft und Schnellkraft zu beurteilen. Empfehlung einer Institution ohne Studienbeleg, keine Fälligkeit. Zahl und Wortlaut wegen der Lizenz nicht übernommen.",
+    "gelesen": "Abschnitt mehrfach im Original gelesen",
+    "lizenz": "CC BY-NC-ND 4.0 laut Copyright-Seite des Anbieters"
+   },
+   "studienabstand": "li2026: 3-7 Tage"
+  },
+  {
+   "slug": "overhead_press_1rm",
+   "gruppe": "M05",
+   "status_bisher": "nur_verweis",
+   "status": "nur_verweis",
+   "kurzbefund": "Nur eine Studie an der Maschine ohne freie Lizenz gefunden; für Langhantel im Stand nichts.",
+   "gesucht": "nur Abstand gesucht (Messfehler im Bestand)",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Europe PMC, OpenAlex und Websuche nach Empfehlungen zu Wiederholungsabstand/Testhäufigkeit bzw. Erholung nach dem Test; für 1RM/nRM-Tests nur Trainingsblogs ohne belastbare Quelle; NSCA-Lehrbuch nicht gelesen (Bezahlquelle)."
+   },
+   "studienabstand": "seo2012: 1 Woche"
+  },
+  {
+   "slug": "clean_1rm",
+   "gruppe": "M05",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Für das volle Umsetzen keine Wiederholungsfehler gefunden; Studien betreffen Power Clean bei Jugendlichen (anderer Test).",
+   "gesucht": "Europe PMC, OpenAlex, Referenzliste Grgic 2020 (10.1186/s40798-020-00260-z): «power clean», «squat clean», «clean 1RM» + reliability/typical error. Nur Power Clean gefunden (Comfort & McMahon 2015, 10.1519/JSC.0000000000000815, unerfahrene Erwachsene, Abstract; Faigenbaum im Bestand): anderer Test.",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Europe PMC, OpenAlex und Websuche nach Empfehlungen zu Wiederholungsabstand/Testhäufigkeit bzw. Erholung nach dem Test; für diesen Test nichts gefunden."
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "clean_and_jerk_1rm",
+   "gruppe": "M05",
+   "status_bisher": "keine_quelle",
+   "status": "nur_verweis",
+   "kurzbefund": "Zwei Quellen zum Stossen: Wochen-Wiederholung bei Jugendlichen (CC BY-NC) und Wettkampfvariabilität der Elite (nur Abstract). Keine Zahlen.",
+   "gesucht": "Europe PMC, OpenAlex: «clean and jerk» + reliability, within-athlete variability, weightlifters 1RM test-retest",
+   "eintraege": [
+    {
+     "id": "clean_and_jerk_1rm__chen2026",
+     "status": "nur_verweis",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Chen Z et al. 2026, Kinesiology 58(1):53-61: Evaluating lifting velocity for predicting one-repetition maximum in the clean and jerk",
+      "doi": "10.26582/k.58.1.6",
+      "version": "Endfassung",
+      "lizenz": "CC BY-NC 4.0",
+      "lizenz_beleg": "Lizenzsatz im PDF (hrcak.srce.hr/348125)",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine gefunden (Crossref: kein update-to/updated-by)"
+     },
+     "design": {
+      "population": "jugendliche Wettkampf-Gewichtheber",
+      "n": 14,
+      "geschlecht": "m",
+      "alter": "15,9 ± 0,9",
+      "niveau": "5,1 Jahre Gewichtheben",
+      "sitzungen": 2,
+      "abstand": "1 Woche",
+      "eingewoehnung": "nicht eigens; Übung Teil des täglichen Trainings",
+      "verfahren": "Umsetzen und Stossen nach IWF-Regeln, Stossart frei; vorab Stufen 50-90 % mit Geschwindigkeitsmessung, dann bis 1RM",
+      "auswertung": "schwerste gültige Last; ICC(3,1), CV = SEM/Mittelwert",
+      "fundstelle": "Methods; Tab. 1, letzte Zeile"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": "",
+     "abweichung_app": [
+      "Jugendliche",
+      "Steigerung in ein Stufenprotokoll eingebettet"
+     ],
+     "auflagen": [],
+     "lesestand": "Erstlesung",
+     "traegt_urteil": false,
+     "grund": "NC-Lizenz: Zahlen nicht übernehmbar.",
+     "app_wert": null,
+     "geltung": {
+      "geschlecht": "m",
+      "alter": "15,9 ± 0,9",
+      "niveau": "5,1 Jahre Gewichtheben",
+      "verfahren": "Umsetzen und Stossen nach IWF-Regeln, Stossart frei; vorab Stufen 50-90 % mit Geschwindigkeitsmessung, dann bis 1RM",
+      "auswertung": "schwerste gültige Last; ICC(3,1), CV = SEM/Mittelwert",
+      "eingewoehnung": "nicht eigens; Übung Teil des täglichen Trainings",
+      "abstand": "1 Woche"
+     },
+     "pruefnotiz": "Wahrscheinlich dieselbe Stichprobe wie die Reiss-Studie (Mao 2026); nicht als unabhängig zählen."
+    },
+    {
+     "id": "clean_and_jerk_1rm__mcguigan2004",
+     "status": "quelle_ungeprueft",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "McGuigan MR, Kane MK 2004, J Strength Cond Res 18(3):650-653: Reliability of performance of elite Olympic weightlifters",
+      "doi": "10.1519/12312.1",
+      "version": "Endfassung",
+      "lizenz": "ungeklärt",
+      "lizenz_beleg": "Europe PMC ohne Lizenz, kein freier Volltext",
+      "gelesen": "nur Abstract",
+      "rueckzug_korrektur": "keine gefunden (Crossref: kein update-to/updated-by)"
+     },
+     "design": {
+      "population": "Elite-Gewichtheber, internationale Wettkämpfe 1999-2000 (offizielle IWF-Ergebnisse)",
+      "n": null,
+      "geschlecht": "m und w",
+      "alter": null,
+      "niveau": "Elite",
+      "sitzungen": "mehrere Wettkämpfe über 18 Monate",
+      "abstand": "Wettkämpfe über 18 Monate, kein fester Abstand",
+      "eingewoehnung": "Wettkampfathleten",
+      "verfahren": "Wettkampfleistung nach IWF-Regeln",
+      "auswertung": "Variationskoeffizient innerhalb der Person aus log-transformierten Lasten",
+      "fundstelle": "Abstract"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": "",
+     "abweichung_app": [
+      "Wettkampfvariabilität statt Test-Wiederholung im Training",
+      "nur Elite"
+     ],
+     "auflagen": [],
+     "lesestand": "Erstlesung",
+     "traegt_urteil": false,
+     "grund": "Nur Kurzfassung gelesen; Zahlen nicht übernommen.",
+     "app_wert": null,
+     "geltung": {
+      "geschlecht": "m und w",
+      "alter": null,
+      "niveau": "Elite",
+      "verfahren": "Wettkampfleistung nach IWF-Regeln",
+      "auswertung": "Variationskoeffizient innerhalb der Person aus log-transformierten Lasten",
+      "eingewoehnung": "Wettkampfathleten",
+      "abstand": "Wettkämpfe über 18 Monate, kein fester Abstand"
+     },
+     "pruefnotiz": "Volltext prüfen (Fundstelle: Abstract nennt CV für Reissen, Stossen und Zweikampf)."
+    }
+   ],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Europe PMC, OpenAlex und Websuche nach Empfehlungen zu Wiederholungsabstand/Testhäufigkeit bzw. Erholung nach dem Test; für diesen Test nichts gefunden."
+   },
+   "studienabstand": "chen2026: 1 Woche; mcguigan2004: Wettkämpfe über 18 Monate, kein fester Abstand"
+  },
+  {
+   "slug": "snatch_1rm",
+   "gruppe": "M05",
+   "status_bisher": "keine_quelle",
+   "status": "nur_verweis",
+   "kurzbefund": "Zwei Quellen zum Reissen: Wochen-Wiederholung bei Jugendlichen (Lizenz widersprüchlich) und Wettkampfvariabilität der Elite (nur Abstract). Keine Zahlen.",
+   "gesucht": "Europe PMC, OpenAlex: snatch + reliability, within-athlete variability, weightlifters 1RM test-retest",
+   "eintraege": [
+    {
+     "id": "snatch_1rm__mao2026",
+     "status": "nur_verweis",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Mao Y et al. 2026, J Sports Sci Med 25:130: Evaluating Velocity-Based Approaches for Predicting One-Repetition Maximum in the Snatch",
+      "doi": "10.52082/jssm.2026.130",
+      "version": "Endfassung",
+      "lizenz": "ungeklärt",
+      "lizenz_beleg": "PMC12912666 nur «© Journal of Sports Science and Medicine»; Crossref CC BY 4.0: Widerspruch",
+      "gelesen": "voll (jssm.org)",
+      "rueckzug_korrektur": "keine gefunden (Crossref: kein update-to/updated-by)"
+     },
+     "design": {
+      "population": "jugendliche Wettkampf-Gewichtheber",
+      "n": 14,
+      "geschlecht": "m",
+      "alter": "15,9 ± 0,9",
+      "niveau": "5,1 Jahre Gewichtheben",
+      "sitzungen": 2,
+      "abstand": "1 Woche",
+      "eingewoehnung": "nicht eigens; Übung Teil des täglichen Trainings",
+      "verfahren": "Reissen nach IWF-Regeln, Langhantel; vorab Stufen 50/70/80/90 % mit Geschwindigkeitsmessung, dann bis 1RM (max. 5 Versuche)",
+      "auswertung": "schwerste gültige Last; ICC(3,1) und CV",
+      "fundstelle": "Methods; Results, Tab. 1"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": "",
+     "abweichung_app": [
+      "Jugendliche",
+      "Steigerung in ein Stufenprotokoll mit Geschwindigkeitsmessung eingebettet"
+     ],
+     "auflagen": [],
+     "lesestand": "zwei",
+     "traegt_urteil": false,
+     "grund": "Lizenz widersprüchlich; Zahlen nicht übernommen. 1RM-Wiederholbarkeit steht in Results/Tab. 1.",
+     "app_wert": null,
+     "geltung": {
+      "geschlecht": "m",
+      "alter": "15,9 ± 0,9",
+      "niveau": "5,1 Jahre Gewichtheben",
+      "verfahren": "Reissen nach IWF-Regeln, Langhantel; vorab Stufen 50/70/80/90 % mit Geschwindigkeitsmessung, dann bis 1RM (max. 5 Versuche)",
+      "auswertung": "schwerste gültige Last; ICC(3,1) und CV",
+      "eingewoehnung": "nicht eigens; Übung Teil des täglichen Trainings",
+      "abstand": "1 Woche"
+     },
+     "pruefnotiz": ""
+    },
+    {
+     "id": "snatch_1rm__mcguigan2004",
+     "status": "quelle_ungeprueft",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "McGuigan MR, Kane MK 2004, J Strength Cond Res 18(3):650-653: Reliability of performance of elite Olympic weightlifters",
+      "doi": "10.1519/12312.1",
+      "version": "Endfassung",
+      "lizenz": "ungeklärt",
+      "lizenz_beleg": "Europe PMC ohne Lizenz, kein freier Volltext",
+      "gelesen": "nur Abstract",
+      "rueckzug_korrektur": "keine gefunden (Crossref: kein update-to/updated-by)"
+     },
+     "design": {
+      "population": "Elite-Gewichtheber, internationale Wettkämpfe 1999-2000 (offizielle IWF-Ergebnisse)",
+      "n": null,
+      "geschlecht": "m und w",
+      "alter": null,
+      "niveau": "Elite",
+      "sitzungen": "mehrere Wettkämpfe über 18 Monate",
+      "abstand": "Wettkämpfe über 18 Monate, kein fester Abstand",
+      "eingewoehnung": "Wettkampfathleten",
+      "verfahren": "Wettkampfleistung nach IWF-Regeln",
+      "auswertung": "Variationskoeffizient innerhalb der Person aus log-transformierten Lasten",
+      "fundstelle": "Abstract"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": "",
+     "abweichung_app": [
+      "Wettkampfvariabilität statt Test-Wiederholung im Training",
+      "nur Elite"
+     ],
+     "auflagen": [],
+     "lesestand": "Erstlesung",
+     "traegt_urteil": false,
+     "grund": "Nur Kurzfassung gelesen; Zahlen nicht übernommen.",
+     "app_wert": null,
+     "geltung": {
+      "geschlecht": "m und w",
+      "alter": null,
+      "niveau": "Elite",
+      "verfahren": "Wettkampfleistung nach IWF-Regeln",
+      "auswertung": "Variationskoeffizient innerhalb der Person aus log-transformierten Lasten",
+      "eingewoehnung": "Wettkampfathleten",
+      "abstand": "Wettkämpfe über 18 Monate, kein fester Abstand"
+     },
+     "pruefnotiz": "Volltext prüfen (Fundstelle: Abstract nennt CV für Reissen, Stossen und Zweikampf)."
+    }
+   ],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Europe PMC, OpenAlex und Websuche nach Empfehlungen zu Wiederholungsabstand/Testhäufigkeit bzw. Erholung nach dem Test; für diesen Test nichts gefunden."
+   },
+   "studienabstand": "mao2026: 1 Woche; mcguigan2004: Wettkämpfe über 18 Monate, kein fester Abstand"
+  },
+  {
+   "slug": "strength_3rm",
+   "gruppe": "M05",
+   "status_bisher": "protokoll_abweichend",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Nur ein Wert für das Kreuzheben-3RM allein; für die Summe aus drei Übungen kein Wert, nicht zusammensetzen.",
+   "gesucht": "nur Abstand gesucht (Messfehler im Bestand)",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "verweis": true,
+    "quelle": "Australian Institute of Sport, National Protocols for the Assessment of Strength and Power, Version 3 (2025), Abschnitt 2.3, ausport.gov.au",
+    "doi": "",
+    "population": "Leistungssport",
+    "begruendung": "Nur Verweis: Die Quelle nennt einen Mindestzeitraum, um Veränderungen bei Kraft und Schnellkraft zu beurteilen. Empfehlung einer Institution ohne Studienbeleg, keine Fälligkeit. Zahl und Wortlaut wegen der Lizenz nicht übernommen. Das Dokument nennt 1RM, 3RM und 6RM als zulässige Maximaltests.",
+    "gelesen": "Abschnitt mehrfach im Original gelesen",
+    "lizenz": "CC BY-NC-ND 4.0 laut Copyright-Seite des Anbieters"
+   },
+   "studienabstand": "guppy2023: 48 h zwischen T1, T2 und T3"
+  },
+  {
+   "slug": "strength_5rm",
+   "gruppe": "M05",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Kein 5RM-Test-Retest mit freien Übungen in passender Gruppe und freier Lizenz.",
+   "gesucht": "Europe PMC, PubMed, OpenAlex, Referenzliste Grgic 2020: «5RM»/«five repetition maximum»/«six repetition maximum» + squat/bench press/deadlift + reliability/reproducibility/typical error. Nur Kettlebell-Swing (10.7717/peerj.14370) und Rear-Foot-Elevated Split Squat (10.1519/JSC.0000000000003378): andere Übungen.",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Europe PMC, OpenAlex und Websuche nach Empfehlungen zu Wiederholungsabstand/Testhäufigkeit bzw. Erholung nach dem Test; für 1RM/nRM-Tests nur Trainingsblogs ohne belastbare Quelle; NSCA-Lehrbuch nicht gelesen (Bezahlquelle)."
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "strength_10rm",
+   "gruppe": "M05",
+   "status_bisher": "keine_quelle",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Werte nur für Beinpresse und Bankdrücken bei untrainierten Frauen nach Brustkrebs; MDC der Quelle falsch. Nicht auf die Summe der App übertragbar.",
+   "gesucht": "Europe PMC, OpenAlex: «10RM»/«ten repetition maximum» + squat/bench press + test-retest/SEM/limits of agreement. Auch 10.1589/jpts.36.598 gefunden (CC BY-NC-ND, Bein- und Brustpresse, untrainiert, nur Abstract).",
+   "eintraege": [
+    {
+     "id": "strength_10rm__santos2019",
+     "status": "protokoll_abweichend",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Santos WDN et al. 2019, Front Oncol 9:918: Reliability and Agreement of the 10-Repetition Maximum Test in Breast Cancer Survivors",
+      "doi": "10.3389/fonc.2019.00918",
+      "version": "Endfassung",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "PMC6775190 Lizenzvermerk und Crossref",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine gefunden (Crossref: kein update-to/updated-by)"
+     },
+     "design": {
+      "population": "Brustkrebs-Überlebende nach Therapie, untrainiert",
+      "n": 31,
+      "geschlecht": "w",
+      "alter": "54,9 ± 5,7",
+      "niveau": "seit 6 Monaten kein regelmässiges Training",
+      "sitzungen": 2,
+      "abstand": "3-4 Tage (an anderer Stelle 2-4 Tage)",
+      "eingewoehnung": "an Tag 1 Gewöhnung an beide Übungen",
+      "verfahren": "10RM Beinpresse 45° und Langhantel-Bankdrücken, 3-5 Versuche, 3 min Pause",
+      "auswertung": "höchste Last für 10 Wiederholungen",
+      "fundstelle": "Methods; Tab. 2"
+     },
+     "werte": [
+      {
+       "kennzahl": "SEM, MDC, CV",
+       "einheit": "kg, %",
+       "gruppe": "Beinpresse 45° (Frauen)",
+       "mittel_1": 74.84,
+       "sd_1": 28.5,
+       "mittel_2": 80.97,
+       "sd_2": 29.7,
+       "icc": 0.98,
+       "icc_ki": "0,96-0,99",
+       "icc_typ": "two-way mixed, Konsistenz, mean of k",
+       "sem": 4.11,
+       "te": null,
+       "cv_prozent": 5.87,
+       "mdc": null,
+       "mdc_niveau": "",
+       "swc": null,
+       "loa": "nur relativ: -11 bis 28 %",
+       "ki95_fehler": "",
+       "definition": "SEM aus SD und ICC; CV = SD/Mittelwert",
+       "fundstelle": "Tab. 2; Results (LoA)"
+      },
+      {
+       "kennzahl": "SEM, MDC, CV",
+       "einheit": "kg, %",
+       "gruppe": "Bankdrücken (Frauen)",
+       "mittel_1": 15.03,
+       "sd_1": 3.79,
+       "mittel_2": 16.55,
+       "sd_2": 3.7,
+       "icc": 0.94,
+       "icc_ki": "0,87-0,97",
+       "icc_typ": "two-way mixed, Konsistenz, mean of k",
+       "sem": 0.96,
+       "te": null,
+       "cv_prozent": 7.27,
+       "mdc": null,
+       "mdc_niveau": "",
+       "swc": null,
+       "loa": "nur relativ: -13 bis 34 %",
+       "ki95_fehler": "",
+       "definition": "SEM aus SD und ICC; CV = SD/Mittelwert",
+       "fundstelle": "Tab. 2; Results (LoA)"
+      }
+     ],
+     "nachrechnung": "Gedruckter MDC (Beinpresse 5,62 kg, Bank 2,72 kg) = 1,96·√(2·SEM), also falsch. Mit gedrucktem SEM wäre MDC95 = 1,96·√2·SEM = 11,39 bzw. 2,66 kg. Weil der ICC für das Mittel aus k Messungen gilt, ist schon der SEM für eine Einzelmessung zu klein: umgerechnet (k=2, eigene Rechnung) ICC etwa 0,96/0,89, SEM etwa 5,8/1,3 kg, MDC95 etwa 16/3,5 kg.",
+     "quellenfehler": [
+      "MDC falsch berechnet (Wurzel über SEM); Beinpresse um etwa die Hälfte zu klein",
+      "SEM-Formel im Text als «geteilt durch» Wurzel beschrieben",
+      "Abstand 2-4 bzw. 3-4 Tage uneinheitlich",
+      "SEM aus einem ICC für gemittelte Messungen berechnet (Einzelmessung unterschätzt); Konsistenz-ICC blendet den Anstieg zum Retest aus"
+     ],
+     "systematischer_unterschied": "ja: Retest höher (Beinpresse +6,1 kg, Bank +1,5 kg)",
+     "abweichung_app": [
+      "Beinpresse statt Kniebeuge",
+      "App wertet die Summe aus Kniebeuge- und Drückvariante",
+      "klinische, untrainierte Gruppe"
+     ],
+     "auflagen": [
+      "MDC und SEM der Quelle nicht als Schwelle verwenden"
+     ],
+     "lesestand": "zwei",
+     "traegt_urteil": false,
+     "grund": "Anderes Protokoll und andere Population.",
+     "app_wert": null,
+     "geltung": {
+      "geschlecht": "w",
+      "alter": "54,9 ± 5,7",
+      "niveau": "seit 6 Monaten kein regelmässiges Training",
+      "verfahren": "10RM Beinpresse 45° und Langhantel-Bankdrücken, 3-5 Versuche, 3 min Pause",
+      "auswertung": "höchste Last für 10 Wiederholungen",
+      "eingewoehnung": "an Tag 1 Gewöhnung an beide Übungen",
+      "abstand": "3-4 Tage (an anderer Stelle 2-4 Tage)"
+     },
+     "pruefnotiz": ""
+    },
+    {
+     "id": "strength_10rm__monteiro2019",
+     "status": "nur_verweis",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Monteiro ER, Vingren JL, Corrêa Neto VG, Neves EB, Steele J, Novaes JS. Effects of Different Between Test Rest Intervals in Reproducibility of the 10-Repetition Maximum Load Test: A Pilot Study with Recreationally Resistance Trained Men. Int J Exerc Sci 2019;12(4):932",
+      "doi": "10.70252/rypo6126",
+      "version": "Endfassung",
+      "lizenz": "CC BY-ND laut OpenAlex; keine CC-BY-Angabe",
+      "lizenz_beleg": "OpenAlex; Europe PMC/Crossref ohne Lizenz",
+      "gelesen": "nur Abstract",
+      "rueckzug_korrektur": "keine gefunden (Crossref: kein update-to/updated-by)"
+     },
+     "design": {
+      "population": "krafttrainierte Männer",
+      "n": 12,
+      "geschlecht": "m",
+      "alter": "26,6 ± 4,5",
+      "niveau": "freizeitmässig krafttrainiert",
+      "sitzungen": null,
+      "abstand": "24, 36, 48, 72, 96 h",
+      "eingewoehnung": "nicht gelesen",
+      "verfahren": "10RM Kniebeuge und Bankdrücken an der Smith-Maschine, Beinpresse 45°",
+      "auswertung": "Pre/Post-Vergleich und ICC",
+      "fundstelle": "Abstract"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": "",
+     "abweichung_app": [
+      "Smith-Maschine",
+      "App wertet Summe"
+     ],
+     "auflagen": [],
+     "lesestand": "zwei",
+     "traegt_urteil": false,
+     "grund": "Lizenz erlaubt keine Übernahme; nur ICC, kein SEM im Abstract.",
+     "app_wert": null,
+     "geltung": {
+      "geschlecht": "m",
+      "alter": "26,6 ± 4,5",
+      "niveau": "freizeitmässig krafttrainiert",
+      "verfahren": "10RM Kniebeuge und Bankdrücken an der Smith-Maschine, Beinpresse 45°",
+      "auswertung": "Pre/Post-Vergleich und ICC",
+      "eingewoehnung": "nicht gelesen",
+      "abstand": "24, 36, 48, 72, 96 h"
+     },
+     "pruefnotiz": ""
+    }
+   ],
+   "abstand": {
+    "wert": null,
+    "begruendung": "Nur Verweis: Monteiro 2019 (Pilotstudie, 12 krafttrainierte Männer, Smith-Maschine und Beinpresse) empfiehlt im Abstract einen Abstand zwischen zwei 10RM-Tests. Nur Abstract gelesen, keine freie Lizenz, deshalb keine Zahl. NSCA-Lehrbuch nicht gelesen (Bezahlquelle).",
+    "doi": "10.70252/rypo6126"
+   },
+   "studienabstand": "santos2019: 3-4 Tage (an anderer Stelle 2-4 Tage); monteiro2019: fünf verschiedene Abstände von einem bis vier Tagen verglichen"
+  },
+  {
+   "slug": "isometric_mid_thigh_pull",
+   "gruppe": "M05",
+   "status_bisher": "protokoll_abweichend",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Kein tragender Wert. Godhe 2025 (frei lizenziert) widerspricht sich bei Fehler, Bias und Grenzen und nutzt ein tragbares Kettensystem; das passt weder zum offenen App-Protokoll noch zur Variante mit fixierter Stange. Guppy 2018 bleibt wegen widersprüchlicher Lizenzangaben ein Verweis.",
+   "gesucht": "nur Abstand gesucht (Messfehler im Bestand)",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "verweis": true,
+    "quelle": "Australian Institute of Sport, National Protocols for the Assessment of Strength and Power, Version 3 (2025), Abschnitt 2.3, ausport.gov.au",
+    "doi": "",
+    "population": "Leistungssport",
+    "begruendung": "Nur Verweis: Die Quelle nennt einen Mindestzeitraum, um Veränderungen bei Kraft und Schnellkraft zu beurteilen. Empfehlung einer Institution ohne Studienbeleg, keine Fälligkeit. Zahl und Wortlaut wegen der Lizenz nicht übernommen.",
+    "gelesen": "Abschnitt mehrfach im Original gelesen",
+    "lizenz": "CC BY-NC-ND 4.0 laut Copyright-Seite des Anbieters"
+   },
+   "studienabstand": "godhe2025: 24 h; guppy2018: 7 Tage"
+  },
+  {
+   "slug": "weighted_pull_up_1rm",
+   "gruppe": "M05",
+   "status_bisher": "keine_quelle",
+   "status": "quelle_ungeprueft",
+   "kurzbefund": "Eine passende Studie (Klimmzug-1RM, 7 Tage) nur als Kurzfassung lesbar.",
+   "gesucht": "Europe PMC, PubMed, OpenAlex, Websuche, Repositorium ECU: weighted pull-up/chin-up 1RM + reliability; Coyne 2015",
+   "eintraege": [
+    {
+     "id": "weighted_pull_up_1rm__coyne2015",
+     "status": "quelle_ungeprueft",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Coyne JOC et al. 2015, J Aust Strength Cond 23(4):21-27: Reliability of pull up and dip maximal strength tests",
+      "doi": "",
+      "version": "Endfassung",
+      "lizenz": "ungeklärt",
+      "lizenz_beleg": "ro.ecu.edu.au/ecuworkspost2013/2422 ohne Lizenzangabe",
+      "gelesen": "nur Abstract",
+      "rueckzug_korrektur": "nicht prüfbar (keine DOI)"
+     },
+     "design": {
+      "population": "Männer unterschiedlichen Wettkampfniveaus",
+      "n": 15,
+      "geschlecht": "m",
+      "alter": null,
+      "niveau": "gemischt",
+      "sitzungen": 2,
+      "abstand": "7 Tage",
+      "eingewoehnung": null,
+      "verfahren": "1RM Klimmzug und Dip",
+      "auswertung": "laut Abstract ICC und kleinste lohnende Änderung; TE/SEM dort nicht genannt",
+      "fundstelle": "Abstract (Repositorium)"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": "",
+     "abweichung_app": [
+      "Griff und Auswertung nicht bekannt"
+     ],
+     "auflagen": [],
+     "lesestand": "Erstlesung",
+     "traegt_urteil": false,
+     "grund": "Nur Kurzfassung; Zahlen nicht übernommen.",
+     "app_wert": null,
+     "geltung": {
+      "geschlecht": "m",
+      "alter": null,
+      "niveau": "gemischt",
+      "verfahren": "1RM Klimmzug und Dip",
+      "auswertung": "laut Abstract ICC und kleinste lohnende Änderung; TE/SEM dort nicht genannt",
+      "eingewoehnung": null,
+      "abstand": "7 Tage"
+     },
+     "pruefnotiz": ""
+    }
+   ],
+   "abstand": {
+    "wert": null,
+    "verweis": true,
+    "quelle": "Australian Institute of Sport, National Protocols for the Assessment of Strength and Power, Version 3 (2025), Abschnitt 2.3, ausport.gov.au",
+    "doi": "",
+    "population": "Leistungssport",
+    "begruendung": "Nur Verweis: Die Quelle nennt einen Mindestzeitraum, um Veränderungen bei Kraft und Schnellkraft zu beurteilen. Empfehlung einer Institution ohne Studienbeleg, keine Fälligkeit. Zahl und Wortlaut wegen der Lizenz nicht übernommen. Das Dokument beschreibt den «Chin Up» mit Zusatzlast; die Griffart ist vor Verwendung mit dem App-Test abzugleichen.",
+    "gelesen": "Abschnitt mehrfach im Original gelesen",
+    "lizenz": "CC BY-NC-ND 4.0 laut Copyright-Seite des Anbieters"
+   },
+   "studienabstand": "coyne2015: 7 Tage"
+  },
+  {
+   "slug": "deadlift_3rm_aft",
+   "gruppe": "M05",
+   "status_bisher": "protokoll_abweichend",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Nur 3RM mit gerader Stange gefunden, nicht Hex-Bar/AFT: keine Schwelle.",
+   "gesucht": "nur Abstand gesucht (Messfehler im Bestand)",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "quelle": null,
+    "doi": null,
+    "population": null,
+    "begruendung": "keine fachliche Empfehlung: Nur eine Dienstvorschrift der US Army regelt, wie oft der ganze Fitnesstest zählt (Army Directive 2025-06 vom 17.04.2025, geändert durch 2026-07 vom 17.04.2026; Originale gelesen). Zwei bestandene Wertungstests je Kalenderjahr, mindestens 4 Monate dazwischen; Kampfverwendungen je Jahr ein AFT und ein Combat Field Test, ebenfalls mindestens 4 Monate dazwischen. Verwaltungsregel ohne Erholungs- oder Messbegründung, nicht für den Einzeltest. https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN43586-ARMY_DIR_2025-06-000-WEB-1.pdf ; https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN46456-ARMY_DIR_2026-07-000-WEB-1.pdf",
+    "gelesen": "Direktiven 2025-06 und 2026-07 im Original",
+    "lizenz": "gemeinfrei (Werk der US-Bundesregierung, 17 U.S.C. §105)"
+   },
+   "studienabstand": "guppy2023: 48 h zwischen T1, T2 und T3"
+  },
+  {
+   "slug": "opener_simulation",
+   "gruppe": "M05",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Zählwert gültiger Versuche (0-3); kein Messfehler in der Literatur.",
+   "gesucht": "keine sinnvolle Test-Retest-Grösse; Powerlifting attempt success reliability nicht belegt",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Europe PMC, OpenAlex und Websuche nach Empfehlungen zu Wiederholungsabstand/Testhäufigkeit bzw. Erholung nach dem Test; für diesen Test nichts gefunden."
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "grip_strength",
+   "gruppe": "M06",
+   "status_bisher": "nur_variante",
+   "status": "nur_variante",
+   "kurzbefund": "Kein tragender Wert. Am nächsten bleibt Mathews 2026 für die Variante «sitzend, Maximum beider Hände», gemessen mit einem anderen Gerätetyp. Neu ist Venegas-Carro 2022: sitzend mit gestrecktem Arm, passt weder zur App noch zu einer Variante. Für stehend mit 90°-Ellbogen gibt es keinen freien Wert.",
+   "gesucht": "nur Abstand gesucht (Messfehler im Bestand)",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Europe PMC, OpenAlex und Websuche nach Empfehlungen zu Wiederholungsabstand/Testhäufigkeit bzw. Erholung nach dem Test; kein Intervall für Handkraft gefunden."
+   },
+   "studienabstand": "mathews2026: ca. 7 Tage, gleiche Tageszeit; gerodimos2012: Folgetag, gleiche Uhrzeit; petersen2015: 7 Tage; venegascarro2022: 1 Woche (S1–S2); S2–S3 8 Wochen"
+  },
+  {
+   "slug": "pull_up_max_reps",
+   "gruppe": "M06",
+   "status_bisher": "nur_variante",
+   "status": "nur_variante",
+   "kurzbefund": "Messfehler nicht neu gesucht (Bestandsstatus «nur_variante»); nur Testabstand geprüft.",
+   "gesucht": "Testabstand: retest interval / recovery — Websuche, Europe PMC",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine testspezifische Empfehlung zum Wiederholungsabstand und keine Erholungsstudie nach diesem Test gefunden (Websuche nach NSCA/ACSM-Empfehlungen für Kraftausdauer-Feldtests: nur Blogs und Anbieterseiten, nicht gewertet; Europe PMC: «recovery after/time course of recovery» zu Klimmzug, Liegestütz, Plank, Rope climb, Carry, Copenhagen ohne Treffer zum Test). Lehrbücher nicht gelesen."
+   },
+   "studienabstand": "7 Tage, derselbe Prüfer, für frühere Ergebnisse verblindet (larsson2015)"
+  },
+  {
+   "slug": "modified_push_up_test",
+   "gruppe": "M06",
+   "status_bisher": "protokoll_abweichend",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Messfehler nicht neu gesucht (Bestandsstatus «protokoll_abweichend»); nur Testabstand geprüft.",
+   "gesucht": "Testabstand: retest interval / recovery — Websuche, Europe PMC",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine testspezifische Empfehlung zum Wiederholungsabstand und keine Erholungsstudie nach diesem Test gefunden (Websuche nach NSCA/ACSM-Empfehlungen für Kraftausdauer-Feldtests: nur Blogs und Anbieterseiten, nicht gewertet; Europe PMC: «recovery after/time course of recovery» zu Klimmzug, Liegestütz, Plank, Rope climb, Carry, Copenhagen ohne Treffer zum Test). Lehrbücher nicht gelesen."
+   },
+   "studienabstand": "7 Tage, gleicher Prüfer (espin2022)"
+  },
+  {
+   "slug": "hand_release_push_up",
+   "gruppe": "M06",
+   "status_bisher": "nur_verweis",
+   "status": "nur_verweis",
+   "kurzbefund": "Messfehler nicht neu gesucht (Bestandsstatus «nur_verweis»); nur Testabstand geprüft.",
+   "gesucht": "Testabstand: retest interval / recovery — Websuche, Europe PMC",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine fachliche Empfehlung: Nur eine Dienstvorschrift der US Army regelt, wie oft der ganze Fitnesstest zählt (Army Directive 2025-06 vom 17.04.2025, geändert durch 2026-07 vom 17.04.2026; Originale gelesen). Zwei bestandene Wertungstests je Kalenderjahr, mindestens 4 Monate dazwischen; Kampfverwendungen je Jahr ein AFT und ein Combat Field Test, ebenfalls mindestens 4 Monate dazwischen. Verwaltungsregel ohne Erholungs- oder Messbegründung, nicht für den Einzeltest. https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN43586-ARMY_DIR_2025-06-000-WEB-1.pdf ; https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN46456-ARMY_DIR_2026-07-000-WEB-1.pdf"
+   },
+   "studienabstand": "3–7 Tage (riemann2023)"
+  },
+  {
+   "slug": "chin_up_max_reps",
+   "gruppe": "M06",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Auch im zweiten Suchweg keine Test-Retest-Studie zu maximalen Wiederholungen im Untergriff.",
+   "gesucht": "chinup, supinated/underhand pull-up, chin-up repetitions test-retest, repetitions to failure between-day, CC-BY-Filter — Europe PMC, PubMed, OpenAlex, Websuche",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine testspezifische Empfehlung zum Wiederholungsabstand und keine Erholungsstudie nach diesem Test gefunden (Websuche nach NSCA/ACSM-Empfehlungen für Kraftausdauer-Feldtests: nur Blogs und Anbieterseiten, nicht gewertet; Europe PMC: «recovery after/time course of recovery» zu Klimmzug, Liegestütz, Plank, Rope climb, Carry, Copenhagen ohne Treffer zum Test). Lehrbücher nicht gelesen."
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "dips_max_reps",
+   "gruppe": "M06",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Keine Messfehlerangabe für maximale Dips-Wiederholungen gefunden.",
+   "gesucht": "bar dips / parallel bar dips reliability repetitions, calisthenics, pull-ups and dips test-retest — Europe PMC, OpenAlex, Consensus",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine testspezifische Empfehlung zum Wiederholungsabstand und keine Erholungsstudie nach diesem Test gefunden (Websuche nach NSCA/ACSM-Empfehlungen für Kraftausdauer-Feldtests: nur Blogs und Anbieterseiten, nicht gewertet; Europe PMC: «recovery after/time course of recovery» zu Klimmzug, Liegestütz, Plank, Rope climb, Carry, Copenhagen ohne Treffer zum Test). Lehrbücher nicht gelesen."
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "inverted_row_max_reps",
+   "gruppe": "M06",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Keine Studie zu maximalen Wiederholungen beim Körperrudern; zum modifizierten Klimmzug (Variante 2) nur ältere bzw. zeitbegrenzte Arbeiten ohne freien Volltext.",
+   "gesucht": "modified pull-up, bodyweight/Australian/horizontal pull-up, single leg modified pull-up reliability — Europe PMC, OpenAlex, Websuche",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine testspezifische Empfehlung zum Wiederholungsabstand und keine Erholungsstudie nach diesem Test gefunden (Websuche nach NSCA/ACSM-Empfehlungen für Kraftausdauer-Feldtests: nur Blogs und Anbieterseiten, nicht gewertet; Europe PMC: «recovery after/time course of recovery» zu Klimmzug, Liegestütz, Plank, Rope climb, Carry, Copenhagen ohne Treffer zum Test). Lehrbücher nicht gelesen."
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "grip_hang_time",
+   "gruppe": "M06",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Kein Test-Retest-Fehler für die Hängezeit an der Stange gefunden; Kletterstudien messen Fingerleisten (anderer Test).",
+   "gesucht": "dead-hang, bar hang, finger hang, hanging time, climbing systematic review, Zitate aus Übersichtsarbeiten (Langer 2023; Mini-Review 2022) — Europe PMC, PubMed, OpenAlex, Websuche, Consensus",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine testspezifische Empfehlung zum Wiederholungsabstand und keine Erholungsstudie nach diesem Test gefunden (Websuche nach NSCA/ACSM-Empfehlungen für Kraftausdauer-Feldtests: nur Blogs und Anbieterseiten, nicht gewertet; Europe PMC: «recovery after/time course of recovery» zu Klimmzug, Liegestütz, Plank, Rope climb, Carry, Copenhagen ohne Treffer zum Test). Lehrbücher nicht gelesen."
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "rope_climb",
+   "gruppe": "M06",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Weiterhin nichts zu «Aufstiege in 5 min»; vorhandene Arbeit misst einen einzelnen Aufstieg innerhalb einer Sitzung.",
+   "gesucht": "rope climbing test reliability combat athletes/soldiers, tactical/obstacle course — Europe PMC, OpenAlex",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine testspezifische Empfehlung zum Wiederholungsabstand und keine Erholungsstudie nach diesem Test gefunden (Websuche nach NSCA/ACSM-Empfehlungen für Kraftausdauer-Feldtests: nur Blogs und Anbieterseiten, nicht gewertet; Europe PMC: «recovery after/time course of recovery» zu Klimmzug, Liegestütz, Plank, Rope climb, Carry, Copenhagen ohne Treffer zum Test). Lehrbücher nicht gelesen."
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "farmers_carry",
+   "gruppe": "M06",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Keine Wiederholungsmessung zur Tragezeit gefunden.",
+   "gesucht": "farmer's carry/walk, loaded carry, strongman reliability, timed carry typical error — Europe PMC, OpenAlex, Websuche",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine testspezifische Empfehlung zum Wiederholungsabstand und keine Erholungsstudie nach diesem Test gefunden (Websuche nach NSCA/ACSM-Empfehlungen für Kraftausdauer-Feldtests: nur Blogs und Anbieterseiten, nicht gewertet; Europe PMC: «recovery after/time course of recovery» zu Klimmzug, Liegestütz, Plank, Rope climb, Carry, Copenhagen ohne Treffer zum Test). Lehrbücher nicht gelesen."
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "whole_body_isometric_force",
+   "gruppe": "M06",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Gerät, Position und Winkel sind in der App offen; kein Wert eines bestimmten Aufbaus (z. B. IMTP) übertragbar.",
+   "gesucht": "nicht eigens gesucht: ohne festgelegtes Verfahren ist kein Literaturwert zuordenbar",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Europe PMC, OpenAlex und Websuche nach Empfehlungen zu Wiederholungsabstand/Testhäufigkeit bzw. Erholung nach dem Test; ohne festgelegtes Verfahren nichts zuordenbar."
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "plank_hold",
+   "gruppe": "M07",
+   "status_bisher": "nur_variante",
+   "status": "nur_variante",
+   "kurzbefund": "Messfehler nicht neu gesucht (Bestandsstatus «nur_variante»); nur Testabstand geprüft.",
+   "gesucht": "Testabstand: retest interval / recovery — Websuche, Europe PMC",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine fachliche Empfehlung: Nur eine Dienstvorschrift der US Army regelt, wie oft der ganze Fitnesstest zählt (Army Directive 2025-06 vom 17.04.2025, geändert durch 2026-07 vom 17.04.2026; Originale gelesen). Zwei bestandene Wertungstests je Kalenderjahr, mindestens 4 Monate dazwischen; Kampfverwendungen je Jahr ein AFT und ein Combat Field Test, ebenfalls mindestens 4 Monate dazwischen. Verwaltungsregel ohne Erholungs- oder Messbegründung, nicht für den Einzeltest. https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN43586-ARMY_DIR_2025-06-000-WEB-1.pdf ; https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN46456-ARMY_DIR_2026-07-000-WEB-1.pdf"
+   },
+   "studienabstand": "1 Woche (rodriguezperea2025)"
+  },
+  {
+   "slug": "side_plank_endurance",
+   "gruppe": "M07",
+   "status_bisher": "nur_variante",
+   "status": "nur_variante",
+   "kurzbefund": "Messfehler nicht neu gesucht (Bestandsstatus «nur_variante»); nur Testabstand geprüft.",
+   "gesucht": "Testabstand: retest interval / recovery — Websuche, Europe PMC",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine testspezifische Empfehlung zum Wiederholungsabstand und keine Erholungsstudie nach diesem Test gefunden (Websuche nach NSCA/ACSM-Empfehlungen für Kraftausdauer-Feldtests: nur Blogs und Anbieterseiten, nicht gewertet; Europe PMC: «recovery after/time course of recovery» zu Klimmzug, Liegestütz, Plank, Rope climb, Carry, Copenhagen ohne Treffer zum Test). Lehrbücher nicht gelesen."
+   },
+   "studienabstand": "1 Woche (juanrecio2022); 1 Woche (Sitzung 1 und 2) (juanrecio2025)"
+  },
+  {
+   "slug": "trunk_extension_endurance",
+   "gruppe": "M07",
+   "status_bisher": "passt_mit_auflage",
+   "status": "passt_mit_auflage",
+   "kurzbefund": "Messfehler nicht neu gesucht (Bestandsstatus «passt_mit_auflage»); nur Testabstand geprüft.",
+   "gesucht": "Testabstand: retest interval / recovery — Websuche, Europe PMC",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine testspezifische Empfehlung zum Wiederholungsabstand und keine Erholungsstudie nach diesem Test gefunden (Websuche nach NSCA/ACSM-Empfehlungen für Kraftausdauer-Feldtests: nur Blogs und Anbieterseiten, nicht gewertet; Europe PMC: «recovery after/time course of recovery» zu Klimmzug, Liegestütz, Plank, Rope climb, Carry, Copenhagen ohne Treffer zum Test). Lehrbücher nicht gelesen."
+   },
+   "studienabstand": "1 Woche (juanrecio2025)"
+  },
+  {
+   "slug": "mcgill_flexor_endurance",
+   "gruppe": "M07",
+   "status_bisher": "quelle_ungeprueft",
+   "status": "nur_verweis",
+   "kurzbefund": "Neu: eine im Volltext gelesene Studie mit dem App-Protokoll und gedrucktem SEM/MDC (de Oliveira 2018), aber ohne freie Lizenz und mit widersprüchlichem «typical error». Evans 2007 und Dekkers 2025 weiterhin ohne freien Volltext (OpenAlex: closed).",
+   "gesucht": "trunk flexor endurance 60° test-retest SEM/MDC, CC-BY-Filter, McGill reliability — Europe PMC, PubMed, OpenAlex, Websuche",
+   "eintraege": [
+    {
+     "id": "mcgill_flexor_endurance__oliveira2018",
+     "status": "nur_verweis",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "de Oliveira IO, Pilz B, Santos RLG u. a. Reference values and reliability for lumbopelvic strength and endurance in asymptomatic subjects. Braz J Phys Ther 2018;22:33–41",
+      "doi": "10.1016/j.bjpt.2017.09.008",
+      "version": "Endfassung",
+      "lizenz": "keine offene Lizenz (PMC5816085: «All rights reserved»; Crossref nur Elsevier-TDM-Nutzerlizenz)",
+      "lizenz_beleg": "PMC-Lizenzvermerk, Crossref, OpenAlex",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "kein Rückzug/keine Korrektur in Crossref/OpenAlex gefunden"
+     },
+     "design": {
+      "population": "beschwerdefreie Erwachsene 18–65 J., Universität und Umgebung, Brasilien (Teilstichprobe Reliabilität)",
+      "n": 33,
+      "geschlecht": "gemischt (15 m, 18 w)",
+      "alter": "18–65 J. (Einschluss)",
+      "niveau": "aktiv und inaktiv",
+      "sitzungen": 2,
+      "abstand": "3–7 Tage, gleicher Untersucher",
+      "eingewoehnung": "nicht berichtet",
+      "verfahren": "Rumpfbeugetest nach McGill: Rückenkeil 60°, Knie und Hüfte gebeugt, Arme vor der Brust gekreuzt, Zehen unter Gurten; Start durch Wegziehen des Keils um 10 cm; Ende, wenn die Position nicht gehalten wird",
+      "auswertung": "Haltezeit in s; Rumpftests in fester Reihenfolge nach anderen Halte- und Krafttests",
+      "fundstelle": "Methods (Reliability, Endurance testing, Statistical analysis); Table 2"
+     },
+     "werte": [],
+     "nachrechnung": "Gedruckter MDC95 passt rechnerisch zum gedruckten SEM (1,96·√2·SEM).",
+     "quellenfehler": [
+      "Der gedruckte «typical error» (TEM) des Rumpfbeugers ist ein Mehrfaches des SEM und mit dem gedruckten ICC nicht vereinbar (gilt auch für den Rumpfstrecker)."
+     ],
+     "systematischer_unterschied": "",
+     "abweichung_app": [
+      "Vor dem Beugetest liefen weitere Kraft- und Haltetests in derselben Sitzung"
+     ],
+     "auflagen": [
+      "Keine Zahlen übernehmen"
+     ],
+     "lesestand": "Erstlesung",
+     "traegt_urteil": false,
+     "grund": "Protokoll stimmt mit der App-Anleitung überein, SEM und MDC sind gedruckt; ohne freie Lizenz keine Zahlen.",
+     "app_wert": null,
+     "geltung": {
+      "geschlecht": "gemischt",
+      "alter": "18–65 J.",
+      "niveau": "beschwerdefrei, aktiv und inaktiv",
+      "verfahren": "McGill, 60°-Keil",
+      "auswertung": "ein Haltewert in s (Zahl der Versuche nicht berichtet)",
+      "eingewoehnung": "nicht bekannt",
+      "abstand": "3–7 Tage"
+     },
+     "pruefnotiz": "Volltext in PMC gelesen. Vor einer Nutzung: Widerspruch TEM gegen SEM klären."
+    },
+    {
+     "id": "mcgill_flexor_endurance__waldhelm2012",
+     "status": "nur_verweis",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Waldhelm A, Li L. Endurance tests are the most reliable core stability related measurements. J Sport Health Sci 2012;1:121–128",
+      "doi": "10.1016/j.jshs.2012.07.007",
+      "version": "Endfassung",
+      "lizenz": "CC BY-NC-ND 4.0",
+      "lizenz_beleg": "Crossref und OpenAlex",
+      "gelesen": "abstract",
+      "rueckzug_korrektur": "kein Eintrag in Crossref/OpenAlex"
+     },
+     "design": {
+      "population": "junge Männer im Studienalter ohne Verletzung im letzten Jahr",
+      "n": 15,
+      "geschlecht": "m",
+      "alter": "Studienalter",
+      "niveau": "nicht Leistungssport angegeben",
+      "sitzungen": 2,
+      "abstand": "1 Woche",
+      "eingewoehnung": "nicht bekannt",
+      "verfahren": "Rumpfbeugetest (Einzelheiten nur im Volltext, nicht gelesen)",
+      "auswertung": "nicht bekannt",
+      "fundstelle": "Abstract"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": "",
+     "abweichung_app": [],
+     "auflagen": [
+      "Keine Zahlen übernehmen"
+     ],
+     "lesestand": "Erstlesung",
+     "traegt_urteil": false,
+     "grund": "Nicht-kommerzielle Lizenz ohne Bearbeitung; nur Verweis.",
+     "app_wert": null,
+     "geltung": {
+      "geschlecht": "m",
+      "alter": "nicht bekannt",
+      "niveau": "nicht bekannt",
+      "verfahren": "nicht bekannt",
+      "auswertung": "nicht bekannt",
+      "eingewoehnung": "nicht bekannt",
+      "abstand": "1 Woche"
+     },
+     "pruefnotiz": "Nur Kurzfassung gelesen; Protokollgleichheit nicht geprüft."
+    }
+   ],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine testspezifische Empfehlung zum Wiederholungsabstand und keine Erholungsstudie nach diesem Test gefunden (Websuche nach NSCA/ACSM-Empfehlungen für Kraftausdauer-Feldtests: nur Blogs und Anbieterseiten, nicht gewertet; Europe PMC: «recovery after/time course of recovery» zu Klimmzug, Liegestütz, Plank, Rope climb, Carry, Copenhagen ohne Treffer zum Test). Lehrbücher nicht gelesen."
+   },
+   "studienabstand": "3–7 Tage (de Oliveira 2018); 1 Woche (Waldhelm 2012)"
+  },
+  {
+   "slug": "trunk_peak_torque",
+   "gruppe": "M07",
+   "status_bisher": "protokoll_abweichend",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Freie Werte nur isometrisch im Sitzen (Biodex, Freizeitsportlerinnen); die App meint isokinetisch mit wählbarer Winkelgeschwindigkeit.",
+   "gesucht": "nur Abstand gesucht (Messfehler im Bestand)",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Europe PMC, OpenAlex und Websuche nach Empfehlungen zu Wiederholungsabstand/Testhäufigkeit bzw. Erholung nach dem Test; nichts zum Rumpfdrehmoment gefunden."
+   },
+   "studienabstand": "jhk2024: 1 Woche"
+  },
+  {
+   "slug": "wall_sit_hold",
+   "gruppe": "M07",
+   "status_bisher": "keine_quelle",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Chiwaridzo 2021 (CC BY) misst den einbeinigen Wandsitz, die App den beidbeinigen: nicht übertragbar. Zu Jugendlichen nur eine Kurzfassung (Lubans 2011).",
+   "gesucht": "wall sit / wall squat hold test-retest, core muscular endurance tests reliability, single-leg wall squat — Europe PMC, PubMed, OpenAlex, Websuche",
+   "eintraege": [
+    {
+     "id": "wall_sit_hold__chiwaridzo2021",
+     "status": "protokoll_abweichend",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Chiwaridzo M et al. 2021, S Afr J Sports Med 33(1): Absolute and relative reliability of SCRuM test battery components assembled for schoolboy rugby players",
+      "doi": "10.17159/2078-516x/2021/v33i1a12220",
+      "version": "Endfassung",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenzsatz im PMC-Volltext PMC10883676; Crossref-Lizenzfeld by/4.0; PMC-Open-Data-Metadaten license_code CC BY",
+      "gelesen": "voll (Haupttext und beide Zusatzdateien)",
+      "rueckzug_korrektur": "keine gefunden (PMC is_retracted false, Crossref updates-Abfrage 0, Europe PMC ohne commentCorrection, OpenAlex is_retracted false; Verlagsseite ohne Hinweis)"
+     },
+     "design": {
+      "population": "U19-Schulrugbyspieler, Liga Super Eight, Harare (Simbabwe), während der Wettkampfsaison; 41 von 59 Eingeladenen mit vollständigen Daten",
+      "n": 41,
+      "geschlecht": "m",
+      "alter": "17,5 ± 0,9 (15,6–18,9)",
+      "niveau": "leistungsorientierter Schulsport, Median 5 Jahre Rugby",
+      "sitzungen": 2,
+      "abstand": "7 Tage, gleiche Uhrzeit",
+      "eingewoehnung": "2 Eingewöhnungssitzungen",
+      "verfahren": "EINBEINIG: Stand etwa schulterbreit, Rücken an glatter senkrechter Wand, hinabgleiten bis Knie und Hüfte 90°; Zeit ab Abheben des nicht dominanten Fusses; Ende, wenn die Position nicht mehr gehalten werden kann und der Fuss wieder aufsetzt (dominantes Bein getestet). Armhaltung, Zahl der Versuche, Winkelkontrolle und Schuhwerk nicht beschrieben",
+      "auswertung": "Haltezeit in s; Versuchszahl nicht genannt",
+      "fundstelle": "Zusatzdatei 2 Nr. 11 (S. 6); Zusatzdatei 1; Tab. 2 und 3"
+     },
+     "werte": [
+      {
+       "kennzahl": "Haltezeit",
+       "einheit": "s",
+       "gruppe": "m U19",
+       "mittel_1": 146.1,
+       "sd_1": 9.7,
+       "mittel_2": 147.9,
+       "sd_2": 8.3,
+       "icc": 0.88,
+       "icc_ki": "0,76–0,94",
+       "icc_typ": "2,1 (absolute Übereinstimmung, Einzelmessung)",
+       "sem": 2.9,
+       "te": null,
+       "cv_prozent": 1.98,
+       "mdc": 8.05,
+       "mdc_niveau": "95",
+       "swc": null,
+       "loa": "",
+       "ki95_fehler": "SEM 1,87–3,98",
+       "definition": "SEM = SD der Differenzen/√2 (entspricht TE); CV = SEM/Gesamtmittel; SDC95 = 1,96·√2·SEM",
+       "fundstelle": "Tab. 2 und 3; Definitionen in Statistical analysis"
+      }
+     ],
+     "nachrechnung": "4,1/√2 = 2,90; 1,96·√2·2,90 = 8,04 (gedruckt 8,05); 2,90/147,0 = 1,97 % (gedruckt 1,98); ICC(2,1) aus SD, SD_diff und Mitteldifferenz 0,88. Rechnerisch stimmig.",
+     "quellenfehler": [
+      "Gedruckte KI von SEM und SDC passen nicht zueinander (SDC-KI müsste das 2,77-Fache des SEM-KI sein): 1,87–3,98 ergäbe 5,2–11,0, gedruckt 6,78–9,34",
+      "Haupttext nennt den Test «Wall Sit Leg Strength» ohne Hinweis auf die einbeinige Ausführung; diese steht nur in Zusatzdatei 2",
+      "Mittlere Haltezeit 146 s einbeinig bei einer Streuung von nur 8 bis 10 s ist auffallend lang und gleichförmig; in der Arbeit nicht erörtert"
+     ],
+     "systematischer_unterschied": "ja: zweite Messung länger (Differenz Test − Retest −1,9 s, p = 0,01, ES −0,2; Tab. 2)",
+     "abweichung_app": [
+      "einbeinig (dominantes Bein); App: beidbeinig",
+      "Armhaltung nicht beschrieben; App: vor der Brust gekreuzt",
+      "Abbruch erst mit Aufsetzen des zweiten Fusses; App: Abbruch oder deutlich nachgebender Winkel",
+      "Versuchszahl nicht genannt",
+      "am selben Tag nach 1RM Bankdrücken"
+     ],
+     "auflagen": [
+      "Nicht für den beidbeinigen Wandsitz verwenden"
+     ],
+     "lesestand": "zwei",
+     "traegt_urteil": false,
+     "grund": "Anderer Test: einbeiniger statt beidbeiniger Wandsitz. Der Messfehler ist nicht übertragbar.",
+     "app_wert": null,
+     "geltung": {
+      "geschlecht": "nur männlich",
+      "alter": "17,5 ± 0,9 (15,6–18,9)",
+      "niveau": "leistungsorientierter Schulsport, Median 5 Jahre Rugby",
+      "verfahren": "EINBEINIG: Stand etwa schulterbreit, Rücken an glatter senkrechter Wand, hinabgleiten bis Knie und Hüfte 90°; Zeit ab Abheben des nicht dominanten Fusses; Ende, wenn die Position nicht mehr gehalten werden kann und der Fuss wieder aufsetzt (dominantes Bein getestet). Armhaltung, Zahl der Versuche, Winkelkontrolle und Schuhwerk nicht beschrieben",
+      "auswertung": "Haltezeit in s; Versuchszahl nicht genannt",
+      "eingewoehnung": "2 Eingewöhnungssitzungen",
+      "abstand": "7 Tage, gleiche Uhrzeit"
+     },
+     "pruefnotiz": "Auffällig: Haltezeit um 146 s bei einbeiniger Ausführung und eine sehr kleine Streuung zwischen den Spielern (SD etwa 6 % des Mittels). Die Quelle erklärt das nicht; ob wirklich einbeinig gehalten wurde, lässt sich aus ihr nicht prüfen."
+    },
+    {
+     "id": "wall_sit_hold__lubans2011",
+     "status": "quelle_ungeprueft",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Lubans DR, Morgan P, Callister R u. a. Test-retest reliability of a battery of field-based health-related fitness measures for adolescents. J Sports Sci 2011;29:685–693",
+      "doi": "10.1080/02640414.2010.551215",
+      "version": "Endfassung",
+      "lizenz": "nicht offen",
+      "lizenz_beleg": "OpenAlex (closed), keine Lizenz in Crossref",
+      "gelesen": "abstract",
+      "rueckzug_korrektur": "kein Eintrag in Crossref/OpenAlex"
+     },
+     "design": {
+      "population": "Jugendliche, Mittel 14,8 J.",
+      "n": 68,
+      "geschlecht": "gemischt",
+      "alter": "ca. 15 J.",
+      "niveau": "Schüler",
+      "sitzungen": 2,
+      "abstand": "1 Woche",
+      "eingewoehnung": "nicht berichtet (Kurzfassung empfiehlt ausgiebige Eingewöhnung)",
+      "verfahren": "«wall squat test» auf Zeit; Winkel, Armhaltung, Abbruchregel nicht bekannt",
+      "auswertung": "nicht bekannt",
+      "fundstelle": "Abstract"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": "",
+     "abweichung_app": [],
+     "auflagen": [
+      "Keine Zahlen übernehmen"
+     ],
+     "lesestand": "Erstlesung",
+     "traegt_urteil": false,
+     "grund": "Nur Kurzfassung; Jugendliche; Protokoll nicht prüfbar. Die Kurzfassung bewertet den Fehler der Krafttests als hoch.",
+     "app_wert": null,
+     "geltung": {
+      "geschlecht": "gemischt",
+      "alter": "ca. 15 J.",
+      "niveau": "Schüler",
+      "verfahren": "nicht bekannt",
+      "auswertung": "nicht bekannt",
+      "eingewoehnung": "nicht bekannt",
+      "abstand": "1 Woche"
+     },
+     "pruefnotiz": "Kein freier Volltext gefunden."
+    }
+   ],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine testspezifische Empfehlung zum Wiederholungsabstand und keine Erholungsstudie nach diesem Test gefunden (Websuche nach NSCA/ACSM-Empfehlungen für Kraftausdauer-Feldtests: nur Blogs und Anbieterseiten, nicht gewertet; Europe PMC: «recovery after/time course of recovery» zu Klimmzug, Liegestütz, Plank, Rope climb, Carry, Copenhagen ohne Treffer zum Test). Lehrbücher nicht gelesen."
+   },
+   "studienabstand": "1 Woche (Lubans 2011, Jugendliche)"
+  },
+  {
+   "slug": "single_leg_hamstring_bridge",
+   "gruppe": "M07",
+   "status_bisher": "protokoll_abweichend",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Messfehler nicht neu gesucht (Bestandsstatus «protokoll_abweichend»); nur Testabstand geprüft.",
+   "gesucht": "Testabstand: retest interval / recovery — Websuche, Europe PMC",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine testspezifische Empfehlung zum Wiederholungsabstand und keine Erholungsstudie nach diesem Test gefunden (Websuche nach NSCA/ACSM-Empfehlungen für Kraftausdauer-Feldtests: nur Blogs und Anbieterseiten, nicht gewertet; Europe PMC: «recovery after/time course of recovery» zu Klimmzug, Liegestütz, Plank, Rope climb, Carry, Copenhagen ohne Treffer zum Test). Lehrbücher nicht gelesen."
+   },
+   "studienabstand": "1 Woche (pori2021)"
+  },
+  {
+   "slug": "copenhagen_adductor_hold",
+   "gruppe": "M07",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Keine Messfehlerstudie zur Haltezeit bis Abbruch.",
+   "gesucht": "Copenhagen hold/holding time, adductor endurance, Bunkie test reliability (Copenhagen plank) — Europe PMC, OpenAlex, Websuche, Consensus",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine testspezifische Empfehlung zum Wiederholungsabstand und keine Erholungsstudie nach diesem Test gefunden (Websuche nach NSCA/ACSM-Empfehlungen für Kraftausdauer-Feldtests: nur Blogs und Anbieterseiten, nicht gewertet; Europe PMC: «recovery after/time course of recovery» zu Klimmzug, Liegestütz, Plank, Rope climb, Carry, Copenhagen ohne Treffer zum Test). Lehrbücher nicht gelesen."
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "eccentric_adductor_strength",
+   "gruppe": "M07",
+   "status_bisher": "protokoll_abweichend",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Freie Studie zum exzentrischen Seitlage-Bruchtest (K-Force, Nm/kg, Männer), aber App legt Position/Gerät nicht fest, rechnet in N, und die Fehlertabelle ist in sich widersprüchlich.",
+   "gesucht": "nur Abstand gesucht (Messfehler im Bestand)",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Europe PMC, OpenAlex und Websuche nach Empfehlungen zu Wiederholungsabstand/Testhäufigkeit bzw. Erholung nach dem Test; nur Studien mit wöchentlichem Monitoring für den beidseitigen Adduktoren-Squeeze (z. B. 10.1016/j.jsams.2023.02.003, Abstract: möglicher Frühindikator bei Jugendfussballern): anderer Test, keine Empfehlung für diesen."
+   },
+   "studienabstand": "pippas2024: 1 Woche"
+  },
+  {
+   "slug": "isometric_adduction_single_leg",
+   "gruppe": "M07",
+   "status_bisher": "protokoll_abweichend",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Freie Werte für einbeinige Adduktion mit MuscleBoard, sitzend mit 45° Hüftbeugung, Nm/kg; App legt Position und Gerät nicht fest und rechnet in N.",
+   "gesucht": "nur Abstand gesucht (Messfehler im Bestand)",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Europe PMC, OpenAlex und Websuche nach Empfehlungen zu Wiederholungsabstand/Testhäufigkeit bzw. Erholung nach dem Test; nur Studien mit wöchentlichem Monitoring für den beidseitigen Adduktoren-Squeeze (z. B. 10.1016/j.jsams.2023.02.003, Abstract: möglicher Frühindikator bei Jugendfussballern): anderer Test, keine Empfehlung für diesen."
+   },
+   "studienabstand": "marusic2021: 1 Woche (Sitzung 1 gegen 3)"
+  },
+  {
+   "slug": "pistol_squat_test",
+   "gruppe": "M07",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Keine Messfehlerstudie für maximale einbeinige Box-Kniebeugen.",
+   "gesucht": "one-leg rise test, single-leg sit-to-stand, single-leg squat to box repetitions to failure — Europe PMC, OpenAlex, Consensus",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine testspezifische Empfehlung zum Wiederholungsabstand und keine Erholungsstudie nach diesem Test gefunden (Websuche nach NSCA/ACSM-Empfehlungen für Kraftausdauer-Feldtests: nur Blogs und Anbieterseiten, nicht gewertet; Europe PMC: «recovery after/time course of recovery» zu Klimmzug, Liegestütz, Plank, Rope climb, Carry, Copenhagen ohne Treffer zum Test). Lehrbücher nicht gelesen."
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "cooper_12min",
+   "gruppe": "M08",
+   "status_bisher": "quelle_ungeprueft",
+   "status": "nur_verweis",
+   "kurzbefund": "Zwei Studienarbeiten aus DiVA gelesen (n=14 Erwachsene, n=12 Jugendliche, widersprüchliches Bild), ohne freie Lizenz: nur Verweis. Alvero-Cruz (CC BY-NC-ND, 400-m-Bahn) nicht im Volltext gelesen (Abruf 403/503).",
+   "gesucht": "Europe PMC, OpenAlex, Websuche: Cooper/12-minute run test-retest; DiVA-Volltexte; redalyc/Junta-PDF (403/503). Abstand: Websuche, Europe PMC, Consensus (Elicit ohne Zugang).",
+   "eintraege": [
+    {
+     "id": "cooper_12min__anstren2015",
+     "status": "nur_verweis",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Anstrén LJ 2015, The Reliability of Cooper's Test in Subjects Between 28-60 Years of Age, Bachelorarbeit, Halmstad University, urn:nbn:se:hh:diva-28413",
+      "doi": "",
+      "version": "Studienarbeit (nicht begutachtet)",
+      "lizenz": "keine freie Lizenz",
+      "lizenz_beleg": "Volltext-PDF im Repositorium DiVA ohne Lizenzvermerk; OpenAlex «other-oa»; keine CC-Lizenz",
+      "gelesen": "volltext",
+      "rueckzug_korrektur": "OpenAlex ohne Rückzugsvermerk"
+     },
+     "design": {
+      "population": "gesunde Erwachsene",
+      "n": 14,
+      "geschlecht": "gemischt",
+      "alter": "28–60",
+      "niveau": "Freizeit (1 bis über 4 h Sport je Woche)",
+      "sitzungen": 2,
+      "abstand": "mindestens 7 Tage, gleiche Tageszeit",
+      "eingewoehnung": "kein Probelauf beschrieben; Aufwärmen und Einweisung vor jedem Test",
+      "verfahren": "12-min-Lauf hin und her auf 280 m vermessenem flachem Asphalt, Gruppen von 2–6",
+      "auswertung": "ICC (two-way mixed, Einzelmass) der geschätzten VO2max; Distanz-Mittelwerte und SD",
+      "fundstelle": "Methods «Test procedure»; Results Tab. 4"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": "",
+     "abweichung_app": [
+      "Pendelstrecke 280 m statt durchgehender Rundstrecke"
+     ],
+     "auflagen": [
+      "Nur Verweis, keine Zahlen",
+      "Studienarbeit ohne Begutachtung"
+     ],
+     "lesestand": "zwei",
+     "traegt_urteil": false,
+     "grund": "Keine freie Lizenz; Studienarbeit.",
+     "app_wert": null,
+     "geltung": {
+      "geschlecht": "gemischt",
+      "alter": "28–60",
+      "niveau": "Freizeit (1 bis über 4 h Sport je Woche)",
+      "verfahren": "12-min-Lauf hin und her auf 280 m vermessenem flachem Asphalt, Gruppen von 2–6",
+      "auswertung": "ICC (two-way mixed, Einzelmass) der geschätzten VO2max; Distanz-Mittelwerte und SD",
+      "eingewoehnung": "kein Probelauf beschrieben; Aufwärmen und Einweisung vor jedem Test",
+      "abstand": "mindestens 7 Tage, gleiche Tageszeit"
+     },
+     "pruefnotiz": "PDF gelesen: hh.diva-portal.org/smash/get/diva2:817355/FULLTEXT01.pdf"
+    },
+    {
+     "id": "cooper_12min__diva2016",
+     "status": "nur_verweis",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Sundquist P 2016, A Test-Retest Reliability Study of Cooper's Test In Adolescents Aged 16-19 Years, Bachelorarbeit, Halmstad University, urn:nbn:se:hh:diva-31033",
+      "doi": "",
+      "version": "Studienarbeit (nicht begutachtet)",
+      "lizenz": "keine freie Lizenz",
+      "lizenz_beleg": "Volltext-PDF im Repositorium DiVA ohne Lizenzvermerk; OpenAlex «other-oa»; keine CC-Lizenz",
+      "gelesen": "volltext",
+      "rueckzug_korrektur": "OpenAlex ohne Rückzugsvermerk"
+     },
+     "design": {
+      "population": "Jugendliche eines Sportgymnasiums",
+      "n": 12,
+      "geschlecht": null,
+      "alter": "16–19",
+      "niveau": "Sportgymnasium",
+      "sitzungen": 2,
+      "abstand": "1 Woche",
+      "eingewoehnung": "kein Probelauf beschrieben; ein Teil der Gruppe kannte den Test",
+      "verfahren": "12-min-Lauf zwischen den kurzen Seiten eines Kunstrasenfelds (66 m)",
+      "auswertung": "ICC (two-way mixed, Einzelmass, absolute Übereinstimmung)",
+      "fundstelle": "Abstract, Methods, Results"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": "",
+     "abweichung_app": [
+      "66-m-Pendellauf statt flacher Rundstrecke"
+     ],
+     "auflagen": [
+      "Nur Verweis, keine Zahlen",
+      "Studienarbeit ohne Begutachtung"
+     ],
+     "lesestand": "zwei",
+     "traegt_urteil": false,
+     "grund": "Keine freie Lizenz, stark abweichendes Protokoll.",
+     "app_wert": null,
+     "geltung": {
+      "geschlecht": null,
+      "alter": "16–19",
+      "niveau": "Sportgymnasium",
+      "verfahren": "12-min-Lauf zwischen den kurzen Seiten eines Kunstrasenfelds (66 m)",
+      "auswertung": "ICC (two-way mixed, Einzelmass, absolute Übereinstimmung)",
+      "eingewoehnung": "kein Probelauf beschrieben; ein Teil der Gruppe kannte den Test",
+      "abstand": "1 Woche"
+     },
+     "pruefnotiz": "Geschlechterverteilung im Text nicht angegeben. Mehr als die Hälfte der angemeldeten Jugendlichen fiel aus."
+    }
+   ],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Gesucht in Websuche, Europe PMC (Volltextmuster «every N weeks/months») und Consensus; keine Empfehlung für diesen Test gefunden. Studienintervalle zählen nicht."
+   },
+   "studienabstand": "48 h (Alvero-Cruz 2016, nur Suchauszug); mindestens 7 Tage (Anstrén 2015); 1 Woche (Sundquist 2016)"
+  },
+  {
+   "slug": "yo_yo_ir1",
+   "gruppe": "M08",
+   "status_bisher": "protokoll_abweichend",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Messfehler nicht neu gesucht; kein Abstand belegt.",
+   "gesucht": "Abstand: Websuche, Europe PMC, Consensus (Elicit ohne Zugang).",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Gesucht in Websuche, Europe PMC (Volltextmuster «every N weeks/months») und Consensus; keine Empfehlung für diesen Test gefunden."
+   },
+   "studienabstand": "7 Tage (Chiwaridzo 2021)"
+  },
+  {
+   "slug": "beep_test_20m",
+   "gruppe": "M08",
+   "status_bisher": "passt_mit_auflage",
+   "status": "passt_mit_auflage",
+   "kurzbefund": "Messfehler nicht neu gesucht; kein Abstand belegt.",
+   "gesucht": "Abstand: Websuche, Europe PMC, Consensus (Elicit ohne Zugang).",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Gesucht in Websuche, Europe PMC (Volltextmuster «every N weeks/months») und Consensus; keine Empfehlung für diesen Test gefunden."
+   },
+   "studienabstand": "1 Woche, an anderer Stelle 3 Tage (Ramírez-Vélez 2015)"
+  },
+  {
+   "slug": "ift_30_15",
+   "gruppe": "M08",
+   "status_bisher": "passt_mit_auflage",
+   "status": "passt_mit_auflage",
+   "kurzbefund": "Messfehler nicht neu gesucht; keine Wiederholungsempfehlung gefunden.",
+   "gesucht": "Abstand: Websuche, Europe PMC, Consensus (Elicit ohne Zugang).",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Gesucht in Websuche, Europe PMC (Volltextmuster «every N weeks/months») und Consensus; keine Empfehlung für diesen Test gefunden."
+   },
+   "studienabstand": "mindestens 72 h bis 7 Tage (Cheng 2025, Čović 2016, Paravlic 2022, Jimenez-Iglesias 2024)"
+  },
+  {
+   "slug": "bronco_shuttle_1200m",
+   "gruppe": "M08",
+   "status_bisher": "quelle_ungeprueft",
+   "status": "quelle_ungeprueft",
+   "kurzbefund": "Unverändert: Deuchrass 2019 weiterhin ohne freie Lizenz (Kurzfassung nennt einen TE, nicht übernommen); Hamlin 2019 ist der Kongressabstract derselben Arbeitsgruppe. Keine weitere Wiederholungsstudie gefunden.",
+   "gesucht": "Europe PMC, OpenAlex, Consensus: Bronco / 1.2 km shuttle run reliability typical error. Abstand: Websuche, Europe PMC, Consensus (Elicit ohne Zugang).",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Gesucht in Websuche, Europe PMC (Volltextmuster «every N weeks/months») und Consensus; keine Empfehlung für diesen Test gefunden."
+   },
+   "studienabstand": "3 Termine innert 4 Wochen, davon ein Yo-Yo IR1 und zwei Bronco (Deuchrass 2019, Abstract)"
+  },
+  {
+   "slug": "run_1_5_mile",
+   "gruppe": "M08",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Unverändert keine Quelle.",
+   "gesucht": "1.5 mile/2.4 km run reliability/repeatability/typical error (Europe PMC, OpenAlex, Consensus, Websuche). Abstand: Websuche, Europe PMC, Consensus (Elicit ohne Zugang).",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Gesucht in Websuche, Europe PMC (Volltextmuster «every N weeks/months») und Consensus; keine Empfehlung für diesen Test gefunden."
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "run_2_mile",
+   "gruppe": "M08",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Unverändert keine Quelle.",
+   "gesucht": "2 mile/two-mile/3.2 km run test-retest, soldiers, Army Combat Fitness Test reliability (Europe PMC, OpenAlex, Consensus). Abstand: Websuche, Europe PMC, Consensus (Elicit ohne Zugang).",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Gesucht in Websuche, Europe PMC (Volltextmuster «every N weeks/months») und Consensus; keine Empfehlung für diesen Test gefunden."
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "run_1000m",
+   "gruppe": "M08",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Unverändert keine Quelle.",
+   "gesucht": "1000 m/1 km run reliability, time trial (Europe PMC, OpenAlex, Consensus). Abstand: Websuche, Europe PMC, Consensus (Elicit ohne Zugang).",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Gesucht in Websuche, Europe PMC (Volltextmuster «every N weeks/months») und Consensus; keine Empfehlung für diesen Test gefunden."
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "run_5min_mas",
+   "gruppe": "M08",
+   "status_bisher": "quelle_ungeprueft",
+   "status": "quelle_ungeprueft",
+   "kurzbefund": "Unverändert: Dabonneville 2003 laut OpenAlex geschlossen, keine freie Fassung.",
+   "gesucht": "5-min running field test reliability (Europe PMC, OpenAlex). Abstand: Websuche, Europe PMC, Consensus (Elicit ohne Zugang).",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Gesucht in Websuche, Europe PMC (Volltextmuster «every N weeks/months») und Consensus; keine Empfehlung für diesen Test gefunden."
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "run_3min_all_out",
+   "gruppe": "M08",
+   "status_bisher": "quelle_ungeprueft",
+   "status": "quelle_ungeprueft",
+   "kurzbefund": "Unverändert: Busso 2024 laut OpenAlex geschlossen.",
+   "gesucht": "3-min all-out running reliability (Europe PMC, OpenAlex, Websuche). Abstand: Websuche, Europe PMC, Consensus (Elicit ohne Zugang).",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Gesucht in Websuche, Europe PMC (Volltextmuster «every N weeks/months») und Consensus; keine Empfehlung für diesen Test gefunden."
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "critical_speed_run",
+   "gruppe": "M08",
+   "status_bisher": "protokoll_abweichend",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Messfehler nicht neu gesucht.",
+   "gesucht": "Abstand: Websuche, Europe PMC, Consensus (Elicit ohne Zugang).",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: BASES-Kapitel (Hanley & Shaw 2022) sagt nur, dass Läufe mit mehr als 4 Wochen Abstand nicht im selben Modell verrechnet werden sollen – kein Testintervall. Übersicht Lipková 2025 (10.3389/fspor.2025.1520914, CC BY) nach «weeks/retest» durchsucht, nichts."
+   },
+   "studienabstand": "48 h (Nimmerichter 2015)"
+  },
+  {
+   "slug": "loaded_march",
+   "gruppe": "M08",
+   "status_bisher": "quelle_ungeprueft",
+   "status": "quelle_ungeprueft",
+   "kurzbefund": "Spiering 2012 weiter ohne freien Volltext; drei weitere Märsche nur als Abstract. Keine Werte.",
+   "gesucht": "Europe PMC (Titel/Abstract und Volltext), OpenAlex; load carriage/ruck march/forced march + time trial reliability",
+   "eintraege": [
+    {
+     "id": "loaded_march__faghy2014",
+     "status": "quelle_ungeprueft",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Faghy MA, Brown PI. Preloaded Time Trial to Assess Load Carriage Performance. J Strength Cond Res 2014;28:3354",
+      "doi": "10.1519/jsc.0000000000000555",
+      "version": "Endfassung",
+      "lizenz": "keine freie Lizenz belegt",
+      "lizenz_beleg": "Crossref/OpenAlex: kein freier Volltext, keine CC-Lizenz belegt",
+      "gelesen": "nur Abstract",
+      "rueckzug_korrektur": "kein Rückzug/keine Korrektur in Crossref (updated-by leer) bzw. OpenAlex gefunden"
+     },
+     "design": {
+      "population": "gesunde Männer",
+      "n": 8,
+      "geschlecht": "m",
+      "alter": "",
+      "niveau": "",
+      "sitzungen": 2,
+      "abstand": "1 Woche",
+      "eingewoehnung": "vollständige Gewöhnung",
+      "verfahren": "60 min Gehen 6,5 km/h mit 25 kg, 15 min Pause, 2,4-km-Zeitlauf",
+      "auswertung": "",
+      "fundstelle": ""
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": "",
+     "abweichung_app": [
+      "App: Strecke und Last frei, ohne Vorbelastung"
+     ],
+     "auflagen": [],
+     "traegt_urteil": false,
+     "lesestand": "Erstlesung",
+     "grund": "Wiederholung eines Zeitlaufs mit 25 kg nach Vorbelastung; keine Zahlen übernommen.",
+     "app_wert": null,
+     "geltung": null,
+     "pruefnotiz": ""
+    },
+    {
+     "id": "loaded_march__foulis2017",
+     "status": "quelle_ungeprueft",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Foulis SA et al. U.S. Army Physical Demands Study: Reliability of Simulations … J Strength Cond Res 2017;31:3245",
+      "doi": "10.1519/jsc.0000000000001894",
+      "version": "Endfassung",
+      "lizenz": "keine freie Lizenz belegt",
+      "lizenz_beleg": "Crossref/OpenAlex: kein freier Volltext, keine CC-Lizenz belegt",
+      "gelesen": "nur Abstract",
+      "rueckzug_korrektur": "kein Rückzug/keine Korrektur in Crossref (updated-by leer) bzw. OpenAlex gefunden"
+     },
+     "design": {
+      "population": "US-Soldaten",
+      "n": null,
+      "geschlecht": "",
+      "alter": "",
+      "niveau": "",
+      "sitzungen": 4,
+      "abstand": "4 Durchgänge in 2 Wochen",
+      "eingewoehnung": "",
+      "verfahren": "4-Meilen-Fussmarsch",
+      "auswertung": "",
+      "fundstelle": ""
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": "",
+     "abweichung_app": [
+      "App: Strecke und Last frei"
+     ],
+     "auflagen": [],
+     "traegt_urteil": false,
+     "lesestand": "Erstlesung",
+     "grund": "Kein Wert übernommen.",
+     "app_wert": null,
+     "geltung": null,
+     "pruefnotiz": ""
+    },
+    {
+     "id": "loaded_march__reilly2018_force_combat",
+     "status": "quelle_ungeprueft",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Reilly TJ, Walsh E, Stockbrugger B. Reliability of FORCE COMBAT: A Canadian army fitness objective. J Sci Med Sport 2018;22:591",
+      "doi": "10.1016/j.jsams.2018.11.013",
+      "version": "Endfassung",
+      "lizenz": "keine freie Lizenz belegt",
+      "lizenz_beleg": "Crossref/OpenAlex: kein freier Volltext, keine CC-Lizenz belegt",
+      "gelesen": "nur Abstract",
+      "rueckzug_korrektur": "kein Rückzug/keine Korrektur in Crossref (updated-by leer) bzw. OpenAlex gefunden"
+     },
+     "design": {
+      "population": "Kanadisches Heer",
+      "n": 33,
+      "geschlecht": "",
+      "alter": "",
+      "niveau": "",
+      "sitzungen": 4,
+      "abstand": "",
+      "eingewoehnung": "",
+      "verfahren": "5-km-Marsch mit 35 kg plus Parcours mit 25 kg",
+      "auswertung": "",
+      "fundstelle": ""
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": "",
+     "abweichung_app": [
+      "kombinierter Test, nicht Marsch allein"
+     ],
+     "auflagen": [],
+     "traegt_urteil": false,
+     "lesestand": "Erstlesung",
+     "grund": "Kombinierter Test aus Marsch und Parcours; Fehlerangabe nicht übernommen.",
+     "app_wert": null,
+     "geltung": null,
+     "pruefnotiz": ""
+    }
+   ],
+   "abstand": {
+    "wert": null,
+    "quelle": null,
+    "doi": null,
+    "population": null,
+    "begruendung": "keine Quelle für einen Testabstand. Nur Erholungsstudie: Blacker 2010 (10.1186/1550-2783-7-2, CC BY 2.0), 10 Männer, 2 h Laufband mit 25 kg bei 6,5 km/h. Kniekraft je nach Messung und Getränk nach 48 bis 72 h wieder beim Ausgangswert. Kein Leistungstest, Marschzeit nicht wiederholt.",
+    "gelesen": null,
+    "lizenz": null
+   },
+   "studienabstand": "1 Woche (Faghy 2014); 4 Durchgänge in 2 Wochen (Foulis 2017); 4 Termine in 8 Wochen (Spiering 2012)"
+  },
+  {
+   "slug": "vo2max_ergospirometry",
+   "gruppe": "M09",
+   "status_bisher": "passt_mit_auflage",
+   "status": "passt_mit_auflage",
+   "kurzbefund": "Messfehler nicht neu gesucht; kein Abstand für VO2max selbst.",
+   "gesucht": "Abstand: Websuche, Europe PMC, Consensus (Elicit ohne Zugang).",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Das BASES-Kapitel (Hanley & Shaw 2022) nennt einen Zeitraum ausdrücklich nur für die submaximale Phase (Laktat, Laufökonomie), nicht für die VO2max-Rampe. Zweites BASES-Manuskript (UEL-Repositorium) nicht abrufbar (403/Weiterleitung), nicht gelesen."
+   },
+   "studienabstand": "mindestens 3 Tage (McGawley 2017); 7,1 ± 1,6 Tage (Malinen 2026)"
+  },
+  {
+   "slug": "lactate_step_test",
+   "gruppe": "M09",
+   "status_bisher": "protokoll_abweichend",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Messfehler nicht neu gesucht; Abstand nur als Verweis: Kann-Empfehlung im BASES-Leitfaden (Hanley & Shaw 2022), ohne Studienbeleg.",
+   "gesucht": "Abstand: Websuche, Europe PMC, Consensus (Elicit ohne Zugang).",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "verweis": true,
+    "quelle": "Hanley B, Shaw A (2022), Middle- and long-distance running, in: Sport and Exercise Physiology Testing Guidelines Vol. I (BASES), Routledge; Manuskript frei lesbar",
+    "doi": "10.4324/9781003045281",
+    "population": "Mittel- und Langstreckenläufer",
+    "begruendung": "Nur Verweis: Die Quelle nennt einen Zeitraum, nach dem die submaximale Stufenphase wiederholt werden kann. Kann-Empfehlung der Autoren ohne Studienbeleg, nur Laufen, kein Mindestabstand. Zahl und Wortlaut mangels offener Lizenz nicht übernommen.",
+    "gelesen": "Manuskript in zwei Lesungen, Verlagsfassung nicht gelesen",
+    "lizenz": "keine offene Lizenz"
+   },
+   "studienabstand": "48 h (Cerezuela-Espejo 2018)"
+  },
+  {
+   "slug": "threshold_run_30min",
+   "gruppe": "M09",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Weiterhin keine Wiederholungsmessung; Abstand nur als Trainerempfehlung.",
+   "gesucht": "30-min time trial running reliability (Europe PMC). Abstand: Websuche, Europe PMC, Consensus (Elicit ohne Zugang).",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: nur ein Trainerblog ohne Studienbeleg gefunden, nicht übernommen."
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "run_5k",
+   "gruppe": "M09",
+   "status_bisher": "nur_verweis",
+   "status": "nur_verweis",
+   "kurzbefund": "Messfehler nicht neu gesucht.",
+   "gesucht": "Abstand: Websuche, Europe PMC, Consensus (Elicit ohne Zugang).",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Gesucht in Websuche, Europe PMC (Volltextmuster «every N weeks/months») und Consensus; keine Empfehlung für diesen Test gefunden."
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "run_10k",
+   "gruppe": "M09",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Unverändert keine Quelle für Strasse/Bahn; nur die schon geführte UCT-Doktorarbeit (Laufband, ohne Lizenz, nicht gelesen). 10-km-Zirkadianstudie (10.1080/07420528.2025.2459668, CC BY-NC, nur Abstract) misst Tageszeiten, keine Wiederholbarkeit.",
+   "gesucht": "10 km time trial running typical error/test-retest (Europe PMC, OpenAlex). Abstand: Websuche, Europe PMC, Consensus (Elicit ohne Zugang).",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Gesucht in Websuche, Europe PMC (Volltextmuster «every N weeks/months») und Consensus; keine Empfehlung für diesen Test gefunden."
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "hr_recovery_60s",
+   "gruppe": "M09",
+   "status_bisher": "protokoll_abweichend",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Messfehler nicht neu gesucht.",
+   "gesucht": "Abstand: Websuche, Europe PMC, Consensus (Elicit ohne Zugang).",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Gesucht in Websuche, Europe PMC (Volltextmuster «every N weeks/months») und Consensus; keine Empfehlung für diesen Test gefunden."
+   },
+   "studienabstand": "mindestens 72 h (Lamberts 2023); 7 Tage"
+  },
+  {
+   "slug": "hr_drift_test",
+   "gruppe": "M09",
+   "status_bisher": "protokoll_abweichend",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Messfehler nicht neu gesucht; Abstand nur als unsichere Anbieterangabe.",
+   "gesucht": "Abstand: Websuche, Europe PMC, Consensus (Elicit ohne Zugang).",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: nur eine Anbieterseite ohne Studienbeleg gefunden, nicht übernommen."
+   },
+   "studienabstand": "7,1 ± 1,6 Tage (Malinen 2026)"
+  },
+  {
+   "slug": "vt1_talk_test",
+   "gruppe": "M09",
+   "status_bisher": "quelle_ungeprueft",
+   "status": "nur_verweis",
+   "kurzbefund": "Ballweg 2013 jetzt frei lesbar (PMC), aber ohne freie Lizenz und auf dem Rad: nur Verweis.",
+   "gesucht": "Talk test Ballweg (Europe PMC, PMC). Abstand: Websuche, Europe PMC, Consensus (Elicit ohne Zugang).",
+   "eintraege": [
+    {
+     "id": "vt1_talk_test__ballweg2013",
+     "status": "nur_verweis",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Ballweg J u. a. Reliability of the talk test as a surrogate of ventilatory and respiratory compensation thresholds. J Sports Sci Med 2013;12(3):610-611 (Leserbrief), PMC3772610",
+      "doi": "",
+      "version": "Endfassung",
+      "lizenz": "keine freie Lizenz (© Journal of Sports Science and Medicine)",
+      "lizenz_beleg": "Lizenzangabe im PMC-Datensatz: nur Copyright-Vermerk, keine CC-Lizenz",
+      "gelesen": "volltext",
+      "rueckzug_korrektur": "nicht geprüft"
+     },
+     "design": {
+      "population": "gesunde Freiwillige",
+      "n": 24,
+      "geschlecht": "gemischt",
+      "alter": "",
+      "niveau": "",
+      "sitzungen": 4,
+      "abstand": "",
+      "eingewoehnung": "",
+      "verfahren": "Radergometer, 25 W + 25 W je 2 min bis zur Ermüdung; 4 Tests in Zufallsfolge (2 mit Gasanalyse, 2 Talk-Tests)",
+      "auswertung": "ANOVA mit Messwiederholung und ICC der Leistung (Watt) an den Talk-Test-Stufen; kein SEM, CV oder MDC",
+      "fundstelle": "PMC3772610"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": "",
+     "abweichung_app": [
+      "Rad und Watt statt Lauftempo"
+     ],
+     "auflagen": [
+      "Nur Verweis, keine Zahlen"
+     ],
+     "lesestand": "zwei",
+     "traegt_urteil": false,
+     "grund": "Lizenz nicht frei, anderes Verfahren.",
+     "app_wert": null,
+     "geltung": {
+      "geschlecht": "gemischt",
+      "alter": "",
+      "niveau": "",
+      "verfahren": "Radergometer, 25 W + 25 W je 2 min bis zur Ermüdung; 4 Tests in Zufallsfolge (2 mit Gasanalyse, 2 Talk-Tests)",
+      "auswertung": "ANOVA mit Messwiederholung und ICC der Leistung (Watt) an den Talk-Test-Stufen; kein SEM, CV oder MDC",
+      "eingewoehnung": "",
+      "abstand": ""
+     },
+     "pruefnotiz": "Ergänzt ballweg2013: jetzt frei lesbar; Abstand der Sitzungen nicht berichtet."
+    }
+   ],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Gesucht in Websuche, Europe PMC (Volltextmuster «every N weeks/months») und Consensus; keine Empfehlung für diesen Test gefunden."
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "ruffier_dickson_test",
+   "gruppe": "M09",
+   "status_bisher": "protokoll_abweichend",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Messfehler nicht neu gesucht.",
+   "gesucht": "Abstand: Websuche, Europe PMC, Consensus (Elicit ohne Zugang).",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Gesucht in Websuche, Europe PMC (Volltextmuster «every N weeks/months») und Consensus; keine Empfehlung für diesen Test gefunden."
+   },
+   "studienabstand": "mindestens 1 Woche (Sartor 2016)"
+  },
+  {
+   "slug": "uphill_run_test",
+   "gruppe": "M09",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Keine passende Quelle. Nahe: Easthope 2014 (10.1016/j.jsams.2013.03.009; 15,6-km-Trail, nicht frei, nur Abstract) und ein submaximaler Bergauf-Laufbandtest (10.23736/S0022-4707.25.17316-7, anderes Verfahren, nur Suchauszug).",
+   "gesucht": "uphill/trail/vertical kilometer running reliability, typical error (Europe PMC, OpenAlex, Websuche). Abstand: Websuche, Europe PMC, Consensus (Elicit ohne Zugang).",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Gesucht in Websuche, Europe PMC (Volltextmuster «every N weeks/months») und Consensus; keine Empfehlung für diesen Test gefunden."
+   },
+   "studienabstand": "7 Tage, gemischte Trailstrecke 15,6 km (Easthope 2014, Abstract)"
+  },
+  {
+   "slug": "downhill_run_test",
+   "gruppe": "M09",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Unverändert keine Quelle.",
+   "gesucht": "downhill running typical error/test-retest reliability (Europe PMC). Abstand: Websuche, Europe PMC, Consensus (Elicit ohne Zugang).",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Gesucht in Websuche, Europe PMC (Volltextmuster «every N weeks/months») und Consensus; keine Empfehlung für diesen Test gefunden."
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "marathon_finish_time",
+   "gruppe": "M09",
+   "status_bisher": "keine_quelle",
+   "status": "quelle_ungeprueft",
+   "kurzbefund": "Eine Arbeit zur Rennen-zu-Rennen-Streuung (Hopkins & Hewson 2001), nur Kurzfassung, nicht frei: keine Zahlen.",
+   "gesucht": "marathon performance variability race-to-race / within-athlete CV (Europe PMC, OpenAlex, Websuche). Abstand: Websuche, Europe PMC, Consensus (Elicit ohne Zugang).",
+   "eintraege": [
+    {
+     "id": "marathon_finish_time__hopkins2001",
+     "status": "quelle_ungeprueft",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Hopkins WG, Hewson DJ. Variability of competitive performance of distance runners. Med Sci Sports Exerc 2001;33(9):1588-1592",
+      "doi": "10.1097/00005768-200109000-00023",
+      "version": "Endfassung",
+      "lizenz": "keine freie Lizenz belegt",
+      "lizenz_beleg": "Europe PMC, OpenAlex und Crossref ohne Lizenz",
+      "gelesen": "abstract",
+      "rueckzug_korrektur": "Crossref und Europe PMC ohne Korrektur- oder Rückzugsvermerk"
+     },
+     "design": {
+      "population": "Läuferinnen und Läufer bei Querfeldein-, Strassenläufen, Halbmarathon, Marathon",
+      "n": null,
+      "geschlecht": "gemischt",
+      "alter": "",
+      "niveau": "",
+      "sitzungen": 2,
+      "abstand": "Marathon: 2 Rennen innert 22 Wochen",
+      "eingewoehnung": "",
+      "verfahren": "offizielle Wettkampfzeiten",
+      "auswertung": "intraindividueller CV aus log-transformierten Zeiten",
+      "fundstelle": "Abstract"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": "",
+     "abweichung_app": [
+      "Wettkampfzeiten aus Rennen, Strecke und Wetter nicht standardisiert"
+     ],
+     "auflagen": [
+      "Nur Verweis, keine Zahlen"
+     ],
+     "lesestand": "zwei",
+     "traegt_urteil": false,
+     "grund": "Nur Kurzfassung, keine freie Lizenz.",
+     "app_wert": null,
+     "geltung": {
+      "geschlecht": "gemischt",
+      "alter": "",
+      "niveau": "",
+      "verfahren": "offizielle Wettkampfzeiten",
+      "auswertung": "intraindividueller CV aus log-transformierten Zeiten",
+      "eingewoehnung": "",
+      "abstand": "Marathon: 2 Rennen innert 22 Wochen"
+     },
+     "pruefnotiz": "Einzige gefundene Angabe zur Rennen-zu-Rennen-Streuung; n je Marathon-Gruppe im Abstract nicht genannt."
+    }
+   ],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Wettkampfzeit; in Websuche und Europe PMC keine Empfehlung zum Abstand zwischen Marathons als Test gefunden."
+   },
+   "studienabstand": "2 Rennen innert 22 Wochen (Hopkins & Hewson 2001, Abstract)"
+  },
+  {
+   "slug": "triathlon_olympic_time",
+   "gruppe": "M09",
+   "status_bisher": "keine_quelle",
+   "status": "nur_verweis",
+   "kurzbefund": "Nur Wettkampfschwankung (Paton & Hopkins 2005, ohne freie Lizenz); keine Testwiederholung.",
+   "gesucht": "Europe PMC, Consensus, Websuche: triathlon race-to-race variability / reliability olympic",
+   "eintraege": [
+    {
+     "id": "triathlon_olympic_time__paton2005",
+     "status": "nur_verweis",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Paton CD, Hopkins WG (2005). Competitive performance of elite Olympic-distance triathletes: reliability and smallest worthwhile enhancement. Sportscience 9, 1-5 (sportsci.org/jour/05/wghtri.htm)",
+      "doi": "",
+      "version": "Endfassung",
+      "lizenz": "keine freie Lizenz erkennbar (Copyright-Vermerk ©2005 auf der Seite)",
+      "lizenz_beleg": "Seite gelesen; kein CC-Vermerk; kein DOI",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "nicht prüfbar (kein DOI)"
+     },
+     "design": {
+      "population": "internationale Eliteathleten, offizielle Wettkampfzeiten",
+      "n": null,
+      "geschlecht": null,
+      "alter": "",
+      "niveau": "Elite",
+      "sitzungen": null,
+      "abstand": "Wettkämpfe über 19 Monate",
+      "eingewoehnung": "",
+      "verfahren": "olympische Distanz, ohne Windschattenfreigabe",
+      "auswertung": "Schwankung von Rennen zu Rennen (CV)",
+      "fundstelle": "Summary, Methods"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": "",
+     "abweichung_app": [
+      "Wettkampfschwankung, keine Testwiederholung",
+      "Strecke, Wetter und Feld wechseln je Rennen",
+      "ohne Windschattenfahren; heutige Elite-Rennen erlauben es meist"
+     ],
+     "auflagen": [
+      "Lizenz: keine Zahlen übernehmen"
+     ],
+     "lesestand": "Erstlesung",
+     "traegt_urteil": false,
+     "grund": "Keine freie Lizenz und anderes Design.",
+     "app_wert": null,
+     "geltung": {
+      "geschlecht": "nicht angegeben",
+      "alter": "nicht angegeben",
+      "niveau": "Elite",
+      "verfahren": "olympische Distanz, ohne Windschattenfreigabe",
+      "auswertung": "Schwankung von Rennen zu Rennen (CV)",
+      "eingewoehnung": "nicht angegeben",
+      "abstand": "Wettkämpfe über 19 Monate"
+     },
+     "pruefnotiz": ""
+    }
+   ],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Keine Empfehlung für eine Testwiederholung; nur Studien zur Erholung im Rennen oder kurz danach. Gesucht (Europe PMC Freitext, Websuche, ggf. Consensus) nach Leitlinie, Fachgesellschaft, Lehrbuch oder Erholungsstudie; Lehrbücher nicht frei zugänglich und nicht gelesen."
+   },
+   "studienabstand": "Paton CD: Wettkämpfe über 19 Monate"
+  },
+  {
+   "slug": "triathlon_sprint_time",
+   "gruppe": "M09",
+   "status_bisher": "keine_quelle",
+   "status": "nur_verweis",
+   "kurzbefund": "Laborsimulation mit 7 Männern (Taylor 2012), Lizenz strittig; keine Feldwiederholung.",
+   "gesucht": "Consensus, OpenAlex, Europe PMC: simulated sprint triathlon reliability",
+   "eintraege": [
+    {
+     "id": "triathlon_sprint_time__taylor2012",
+     "status": "nur_verweis",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Taylor D, Smith MF, Vleck VE (2012). Reliability of performance and associated physiological responses during simulated sprint-distance triathlon. J Sci Cycling 1(1), 21-29 (jsc-journal.com/index.php/JSC/article/download/7/32)",
+      "doi": "",
+      "version": "Endfassung",
+      "lizenz": "widersprüchlich: PDF nennt CC BY 3.0, OpenAlex führt CC BY-NC",
+      "lizenz_beleg": "PDF-Fusszeile gegen OpenAlex; vorsichtshalber nur Verweis",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "nicht geprüft (kein DOI gefunden)"
+     },
+     "design": {
+      "population": "trainierte männliche Triathleten (kein Elite-Niveau)",
+      "n": null,
+      "geschlecht": "m",
+      "alter": "nicht übernommen (Lizenz)",
+      "niveau": "Freizeit/Altersklasse",
+      "sitzungen": 3,
+      "abstand": "mindestens 72 h, alle drei innerhalb 28 Tagen",
+      "eingewoehnung": "Gewöhnung vorab",
+      "verfahren": "Labor: 750 m Becken, 500 kJ Ergometer statt 20 km, 5 km Laufband",
+      "auswertung": "CV, ICC, Ratio-LoA der Gesamt- und Teilzeiten",
+      "fundstelle": "Abstract, Methods"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": "",
+     "abweichung_app": [
+      "Simulation im Labor mit fester Arbeit statt Strecke",
+      "App: offizielle oder selbst gestoppte Gesamtzeit im Freien"
+     ],
+     "auflagen": [
+      "Lizenz klären, bevor Zahlen übernommen werden"
+     ],
+     "lesestand": "Erstlesung",
+     "traegt_urteil": false,
+     "grund": "Lizenz strittig, n unter 15, anderes Protokoll.",
+     "app_wert": null,
+     "geltung": {
+      "geschlecht": "m",
+      "alter": "nicht übernommen (Lizenz)",
+      "niveau": "Freizeit/Altersklasse",
+      "verfahren": "Labor: 750 m Becken, 500 kJ Ergometer statt 20 km, 5 km Laufband",
+      "auswertung": "CV, ICC, Ratio-LoA der Gesamt- und Teilzeiten",
+      "eingewoehnung": "Gewöhnung vorab",
+      "abstand": "mindestens 72 h, alle drei innerhalb 28 Tagen"
+     },
+     "pruefnotiz": "Lizenz am Verlag nachprüfen; das PDF selbst nennt CC BY 3.0."
+    }
+   ],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Keine Empfehlung für eine Testwiederholung. Gesucht (Europe PMC Freitext, Websuche, ggf. Consensus) nach Leitlinie, Fachgesellschaft, Lehrbuch oder Erholungsstudie; Lehrbücher nicht frei zugänglich und nicht gelesen."
+   },
+   "studienabstand": "Taylor D: mindestens 72 h, alle drei innerhalb 28 Tagen"
+  },
+  {
+   "slug": "brick_bike_run",
+   "gruppe": "M09",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Keine Wiederholung der Laufzeit nach fester Radbelastung gefunden. Verwandt, aber andere Kennzahl: Vleck 2012 (Lauf-Rad-Lauf, physiologische Werte, CC BY-NC-ND, nur Abstract), Keller 2026 (10.1123/ijspp.2025-0240, nur Abstract).",
+   "gesucht": "cycle-run / bike-run / brick + reliability (Europe PMC, Consensus)",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung gefunden. Gesucht (Europe PMC Freitext, Websuche, ggf. Consensus) nach Leitlinie, Fachgesellschaft, Lehrbuch oder Erholungsstudie; Lehrbücher nicht frei zugänglich und nicht gelesen."
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "wingate_30s",
+   "gruppe": "M10",
+   "status_bisher": "protokoll_abweichend",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Nur Abstand geprüft.",
+   "gesucht": "nur Testabstand (Status verlangt keine neue Messfehlersuche)",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung gefunden. Gesucht (Europe PMC Freitext, Websuche, ggf. Consensus) nach Leitlinie, Fachgesellschaft, Lehrbuch oder Erholungsstudie; Lehrbücher nicht frei zugänglich und nicht gelesen."
+   },
+   "studienabstand": "Attia A et al: getrennte Tage, gleiche Tageszeit (Intervall nicht genannt); Ozkaya O et al: Folgetag"
+  },
+  {
+   "slug": "ftp_20min",
+   "gruppe": "M10",
+   "status_bisher": "nur_verweis",
+   "status": "nur_verweis",
+   "kurzbefund": "Nur Abstand geprüft.",
+   "gesucht": "nur Testabstand (Status verlangt keine neue Messfehlersuche)",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Gefunden nur Ratgeber von Trainingsanbietern (z. B. 4-6 Wochen), keine Leitlinie oder Studie; nicht übernommen. Gesucht (Europe PMC Freitext, Websuche, ggf. Consensus) nach Leitlinie, Fachgesellschaft, Lehrbuch oder Erholungsstudie; Lehrbücher nicht frei zugänglich und nicht gelesen."
+   },
+   "studienabstand": "Gough L et al: 3–7 Tage; Borszcz FK et al: 7 Tage"
+  },
+  {
+   "slug": "ramp_test_bike",
+   "gruppe": "M10",
+   "status_bisher": "protokoll_abweichend",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Nur Abstand geprüft.",
+   "gesucht": "nur Testabstand (Status verlangt keine neue Messfehlersuche)",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung gefunden. Gesucht (Europe PMC Freitext, Websuche, ggf. Consensus) nach Leitlinie, Fachgesellschaft, Lehrbuch oder Erholungsstudie; Lehrbücher nicht frei zugänglich und nicht gelesen."
+   },
+   "studienabstand": "Pallarés JG et al: 2–5 Tage; Costa VP et al: 7 Tage"
+  },
+  {
+   "slug": "critical_power_test",
+   "gruppe": "M10",
+   "status_bisher": "passt_mit_auflage",
+   "status": "passt_mit_auflage",
+   "kurzbefund": "Nur Abstand geprüft.",
+   "gesucht": "nur Testabstand (Status verlangt keine neue Messfehlersuche)",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung gefunden. Gesucht (Europe PMC Freitext, Websuche, ggf. Consensus) nach Leitlinie, Fachgesellschaft, Lehrbuch oder Erholungsstudie; Lehrbücher nicht frei zugänglich und nicht gelesen."
+   },
+   "studienabstand": "Triska C: mindestens 72 h; meist alles innerhalb von 12–13 Tagen"
+  },
+  {
+   "slug": "peak_power_5s",
+   "gruppe": "M10",
+   "status_bisher": "nur_variante",
+   "status": "nur_variante",
+   "kurzbefund": "Nur Abstand geprüft.",
+   "gesucht": "nur Testabstand (Status verlangt keine neue Messfehlersuche)",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung gefunden. Gesucht (Europe PMC Freitext, Websuche, ggf. Consensus) nach Leitlinie, Fachgesellschaft, Lehrbuch oder Erholungsstudie; Lehrbücher nicht frei zugänglich und nicht gelesen."
+   },
+   "studienabstand": "Falk Neto JH et al: mindestens 48 h"
+  },
+  {
+   "slug": "row_2000m",
+   "gruppe": "M10",
+   "status_bisher": "quelle_ungeprueft",
+   "status": "quelle_ungeprueft",
+   "kurzbefund": "Schabort 1999 und Soper 2004 laut OpenAlex weiter ohne freien Volltext.",
+   "gesucht": "Europe PMC OA, Consensus: rowing ergometer reliability",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Weder Concept2- noch Verbandsangabe gefunden; die Erholungsstudien über 24 h geben keine Wiederholungsempfehlung. Gesucht (Europe PMC Freitext, Websuche, ggf. Consensus) nach Leitlinie, Fachgesellschaft, Lehrbuch oder Erholungsstudie; Lehrbücher nicht frei zugänglich und nicht gelesen."
+   },
+   "studienabstand": "Schabort EJ et al: 3 Tage"
+  },
+  {
+   "slug": "row_500m",
+   "gruppe": "M10",
+   "status_bisher": "quelle_ungeprueft",
+   "status": "quelle_ungeprueft",
+   "kurzbefund": "Soper 2004 weiter ohne freien Volltext; keine neue freie Quelle.",
+   "gesucht": "Europe PMC OA, Consensus: 500 m rowing reliability",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung gefunden. Gesucht (Europe PMC Freitext, Websuche, ggf. Consensus) nach Leitlinie, Fachgesellschaft, Lehrbuch oder Erholungsstudie; Lehrbücher nicht frei zugänglich und nicht gelesen."
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "row_1000m",
+   "gruppe": "M10",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Weiter keine Quelle für 1000 m.",
+   "gesucht": "Europe PMC (rowing + 1000 m + reliability/typical error; Freitext OA), Consensus: rowing ergometer 1000 m time trial test-retest",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung gefunden. Gesucht (Europe PMC Freitext, Websuche, ggf. Consensus) nach Leitlinie, Fachgesellschaft, Lehrbuch oder Erholungsstudie; Lehrbücher nicht frei zugänglich und nicht gelesen."
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "row_30s_power",
+   "gruppe": "M10",
+   "status_bisher": "quelle_ungeprueft",
+   "status": "quelle_ungeprueft",
+   "kurzbefund": "Mikulić 2010 weiter ohne freien Volltext; keine andere gefunden.",
+   "gesucht": "Europe PMC: rowing 30 s / Wingate / all-out ergometer reliability",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung gefunden. Gesucht (Europe PMC Freitext, Websuche, ggf. Consensus) nach Leitlinie, Fachgesellschaft, Lehrbuch oder Erholungsstudie; Lehrbücher nicht frei zugänglich und nicht gelesen."
+   },
+   "studienabstand": "Mikulić P et al: 5–7 Tage"
+  },
+  {
+   "slug": "repeated_sprint_bike",
+   "gruppe": "M10",
+   "status_bisher": "quelle_ungeprueft",
+   "status": "quelle_ungeprueft",
+   "kurzbefund": "McGawley 2006 und Watt 2002 weiter ohne freien Volltext; keine freie Quelle mit passendem Protokoll.",
+   "gesucht": "Europe PMC, Consensus: repeated/intermittent sprint cycling reliability",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung gefunden. Gesucht (Europe PMC Freitext, Websuche, ggf. Consensus) nach Leitlinie, Fachgesellschaft, Lehrbuch oder Erholungsstudie; Lehrbücher nicht frei zugänglich und nicht gelesen."
+   },
+   "studienabstand": "McGawley K: getrennte Tage; Watt KKO et al: 3–6 Tage"
+  },
+  {
+   "slug": "fv_profile_ergometer",
+   "gruppe": "M10",
+   "status_bisher": "passt_mit_auflage",
+   "status": "passt_mit_auflage",
+   "kurzbefund": "Nur Abstand geprüft.",
+   "gesucht": "nur Testabstand (Status verlangt keine neue Messfehlersuche)",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung gefunden. Gesucht (Europe PMC Freitext, Websuche, ggf. Consensus) nach Leitlinie, Fachgesellschaft, Lehrbuch oder Erholungsstudie; Lehrbücher nicht frei zugänglich und nicht gelesen."
+   },
+   "studienabstand": "Coelho-E-Silva MJ et al: 1 Woche"
+  },
+  {
+   "slug": "submax_efficiency_bike",
+   "gruppe": "M10",
+   "status_bisher": "keine_quelle",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Keine Quelle für W/Schlag bei fester Leistung. Nur Herzfrequenz: Metaanalyse Mannschaftssport (Shushan 2023, CC BY) und Zinner 2023 (nur Verweis).",
+   "gesucht": "Consensus: submaximal cycling heart rate fixed power day-to-day; Europe PMC: LSCT, fixed workload, SMFT",
+   "eintraege": [
+    {
+     "id": "submax_efficiency_bike__shushan2023",
+     "status": "protokoll_abweichend",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Shushan T, Lovell R, Buchheit M, Scott TJ, Barrett S, Norris D, McLaren SJ (2023). Submaximal fitness test in team sports: a systematic review and meta-analysis of exercise heart rate measurement properties. Sports Med Open 9",
+      "doi": "10.1186/s40798-023-00564-w",
+      "version": "Endfassung",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenztext in PMC10039193; Crossref CC BY 4.0",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Meldung in Crossref/OpenAlex"
+     },
+     "design": {
+      "population": "Mannschaftssportler (gepoolt aus 29 Stichproben)",
+      "n": 522,
+      "geschlecht": null,
+      "alter": "gemischt, Jugend und Erwachsene",
+      "niveau": "Elite, Sub-Elite und gemischt",
+      "sitzungen": null,
+      "abstand": "je nach Studie",
+      "eingewoehnung": "je nach Studie",
+      "verfahren": "submaximale Fitnesstests mit Belastungsherzfrequenz (Laufen und Spielformen; kein Radtest in der Zuverlässigkeitstabelle)",
+      "auswertung": "gepoolter TE, ICC, Mittelwertdifferenz",
+      "fundstelle": "Methods; Results"
+     },
+     "werte": [
+      {
+       "kennzahl": "Belastungsherzfrequenz (HRex)",
+       "einheit": "Prozentpunkte HFmax",
+       "gruppe": "Metaanalyse Mannschaftssport",
+       "mittel_1": null,
+       "sd_1": null,
+       "mittel_2": null,
+       "sd_2": null,
+       "icc": 0.88,
+       "icc_ki": "0,84-0,91",
+       "icc_typ": "",
+       "sem": null,
+       "te": 1.6,
+       "cv_prozent": null,
+       "mdc": null,
+       "mdc_niveau": "",
+       "swc": null,
+       "loa": "",
+       "ki95_fehler": "1,4-1,9",
+       "definition": "TE in %-Punkten; mittlere Differenz 0,5 (0,1-0,9)",
+       "fundstelle": "Abstract und Results (gepoolte Schätzer)"
+      }
+     ],
+     "nachrechnung": "1,96·√2·1,6 = 4,4 Prozentpunkte, wie im Text (±4,4).",
+     "quellenfehler": [],
+     "systematischer_unterschied": "kleine mittlere Differenz 0,5 %-Punkte",
+     "abweichung_app": [
+      "App: Watt je Herzschlag auf dem Rad bei fester Leistung",
+      "Quelle: Herzfrequenz in %HFmax, überwiegend Lauf-/Feldtests",
+      "Metaanalyse, kein einzelnes Protokoll"
+     ],
+     "auflagen": [
+      "nur als Orientierung für die Herzfrequenz"
+     ],
+     "lesestand": "zwei",
+     "traegt_urteil": false,
+     "grund": "Andere Sportart, Kennzahl und Einheit.",
+     "app_wert": null,
+     "geltung": {
+      "geschlecht": "nicht angegeben",
+      "alter": "gemischt, Jugend und Erwachsene",
+      "niveau": "Elite, Sub-Elite und gemischt",
+      "verfahren": "wie design.verfahren",
+      "auswertung": "gepoolter TE, ICC, Mittelwertdifferenz",
+      "eingewoehnung": "je nach Studie",
+      "abstand": "je nach Studie"
+     },
+     "pruefnotiz": ""
+    },
+    {
+     "id": "submax_efficiency_bike__zinner2023",
+     "status": "nur_verweis",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Zinner C, Gerspitzer A, Düking P, Boone J, Schiffer T, Holmberg HC, Sperlich B (2023). The magnitude and time-course of physiological responses to 9 weeks of incremental ramp testing. Scand J Med Sci Sports",
+      "doi": "10.1111/sms.14347",
+      "version": "Endfassung",
+      "lizenz": "CC BY-NC-ND 4.0",
+      "lizenz_beleg": "Crossref und OpenAlex",
+      "gelesen": "abstract",
+      "rueckzug_korrektur": "keine Meldung in Crossref/OpenAlex"
+     },
+     "design": {
+      "population": "Erwachsene, mässig trainiert",
+      "n": null,
+      "geschlecht": null,
+      "alter": "",
+      "niveau": "",
+      "sitzungen": null,
+      "abstand": "mehrere Rampentests je Woche",
+      "eingewoehnung": "",
+      "verfahren": "5 min konstante Last vor einem Rampentest",
+      "auswertung": "mittlere Schwankung von Tag zu Tag der submaximalen HF",
+      "fundstelle": "Abstract"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": "",
+     "abweichung_app": [
+      "Konstantlast 5 statt 10 min",
+      "Intensität und Gerät aus dem Abstract nicht prüfbar",
+      "Kennzahl HF, nicht W/Schlag"
+     ],
+     "auflagen": [
+      "Lizenz: keine Zahlen übernehmen"
+     ],
+     "lesestand": "Erstlesung",
+     "traegt_urteil": false,
+     "grund": "Lizenz erlaubt keine Übernahme; nur Abstract gelesen.",
+     "app_wert": null,
+     "geltung": {
+      "geschlecht": "nicht angegeben",
+      "alter": "nicht angegeben",
+      "niveau": "nicht angegeben",
+      "verfahren": "5 min konstante Last vor einem Rampentest",
+      "auswertung": "mittlere Schwankung von Tag zu Tag der submaximalen HF",
+      "eingewoehnung": "nicht angegeben",
+      "abstand": "mehrere Rampentests je Woche"
+     },
+     "pruefnotiz": ""
+    }
+   ],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Shushan 2023 nennt leichte Wiederholbarkeit, aber keinen Abstand. Gesucht (Europe PMC Freitext, Websuche, ggf. Consensus) nach Leitlinie, Fachgesellschaft, Lehrbuch oder Erholungsstudie; Lehrbücher nicht frei zugänglich und nicht gelesen."
+   },
+   "studienabstand": "Shushan T: je nach Studie; Zinner C: mehrere Rampentests je Woche"
+  },
+  {
+   "slug": "assault_bike_10min_cal",
+   "gruppe": "M10",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Weiter keine Quelle; Ponce-García 2021 (CC BY) prüft nur 30 s und keine Wiederholung.",
+   "gesucht": "Europe PMC: air bike / assault bike / fan bike / Airdyne + reliability; PubMed",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung gefunden. Gesucht (Europe PMC Freitext, Websuche, ggf. Consensus) nach Leitlinie, Fachgesellschaft, Lehrbuch oder Erholungsstudie; Lehrbücher nicht frei zugänglich und nicht gelesen."
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "ski_erg_1000m",
+   "gruppe": "M10",
+   "status_bisher": "passt_mit_auflage",
+   "status": "passt_mit_auflage",
+   "kurzbefund": "Nur Abstand geprüft.",
+   "gesucht": "nur Testabstand (Status verlangt keine neue Messfehlersuche)",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung gefunden. Gesucht (Europe PMC Freitext, Websuche, ggf. Consensus) nach Leitlinie, Fachgesellschaft, Lehrbuch oder Erholungsstudie; Lehrbücher nicht frei zugänglich und nicht gelesen."
+   },
+   "studienabstand": "O'Brien BJ: 24 h (Folgetage)"
+  },
+  {
+   "slug": "rope_skipping_3min",
+   "gruppe": "M10",
+   "status_bisher": "keine_quelle",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Chow 2023 (CC BY): 3 min nach maximalem 30-s-Test, 23 junge Erwachsene, SEM 32,9 Sprünge, MDC95 91 (Kampfrichter). Protokoll weicht ab: Vorbelastung, Atemgasgerät nur an Tag 2, Video-Zählung.",
+   "gesucht": "Consensus: jump rope skipping endurance test test-retest SEM; Europe PMC",
+   "eintraege": [
+    {
+     "id": "rope_skipping_3min__chow2023",
+     "status": "protokoll_abweichend",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Chow GCC, Sun F, Kam KWK, Kong YH, Zhang B (2023). Short vs. long bouts of all-out rope skipping: effects on metabolic and perceptual responses. Appl Sci 13(12), 7072",
+      "doi": "10.3390/app13127072",
+      "version": "Endfassung",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenzvermerk im Verlags-PDF; Crossref und OpenAlex CC BY 4.0",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Meldung in Crossref/OpenAlex"
+     },
+     "design": {
+      "population": "junge gesunde Erwachsene mit Seilspringerfahrung",
+      "n": 23,
+      "geschlecht": "gemischt (13 m, 10 w)",
+      "alter": "23,2 ± 2,6 J.",
+      "niveau": "gewohnt im beidbeinigen Springen (5,1 ± 6,0 J. Erfahrung)",
+      "sitzungen": 2,
+      "abstand": "mindestens 48 h",
+      "eingewoehnung": "mit der Technik vertraut; 15 min Aufwärmen, Probesprünge erlaubt",
+      "verfahren": "3 min maximal, beidbeinige Sprünge, fester glatter Boden; jeweils nach einem maximalen 30-s-Test und 5 min passiver Pause; Atemgasmessung (tragbares Gerät) und Brustgurt nur an Tag 2; Zählung per Video durch IJRU-Kampfrichter (daneben Zählseil)",
+      "auswertung": "ein Versuch je Tag, gültige Sprünge",
+      "fundstelle": "2.2-2.4; 3.3"
+     },
+     "werte": [
+      {
+       "kennzahl": "Sprünge in 3 min, Kampfrichter",
+       "einheit": "Sprünge",
+       "gruppe": "alle, n=23",
+       "mittel_1": null,
+       "sd_1": null,
+       "mittel_2": null,
+       "sd_2": null,
+       "icc": 0.94,
+       "icc_ki": "0,86-0,97",
+       "icc_typ": "ICC3,1, absolute Übereinstimmung",
+       "sem": 32.94,
+       "te": null,
+       "cv_prozent": null,
+       "mdc": 91.31,
+       "mdc_niveau": "95",
+       "swc": null,
+       "loa": "",
+       "ki95_fehler": "",
+       "definition": "SEM; MDC = 1,96·√2·SEM",
+       "fundstelle": "3.3 Between-Day Test-Retest Reliability"
+      },
+      {
+       "kennzahl": "Sprünge in 3 min, Zählseil",
+       "einheit": "Sprünge",
+       "gruppe": "alle, n=23",
+       "mittel_1": null,
+       "sd_1": null,
+       "mittel_2": null,
+       "sd_2": null,
+       "icc": 0.95,
+       "icc_ki": "0,88-0,98",
+       "icc_typ": "ICC3,1",
+       "sem": 27.87,
+       "te": null,
+       "cv_prozent": null,
+       "mdc": 77.26,
+       "mdc_niveau": "95",
+       "swc": null,
+       "loa": "",
+       "ki95_fehler": "",
+       "definition": "elektronischer Zähler; überschätzt gegenüber Kampfrichter",
+       "fundstelle": "3.3"
+      }
+     ],
+     "nachrechnung": "1,96·√2·32,94 = 91,3 und 1,96·√2·27,87 = 77,3 stimmen. Mit der gedruckten SD 141,02 (Mittel 445,0; Tab. 2, eine Sitzung) ergäbe SD·√(1−ICC) 34,5: passt ungefähr. SEM/Mittel rund 7,4 %.",
+     "quellenfehler": [
+      "Mittelwerte und SD je Testtag nicht berichtet",
+      "Abstract nennt nur die ICC des Zählseils (0,89-0,95)",
+      "CV nur als gemeinsame Spanne über beide Tests (Kampfrichter 4,72-7,52 %)",
+      "Ungleiche Messbedingungen der beiden Tage werden nicht diskutiert; ein systematischer Unterschied zwischen den Tagen wird nicht berichtet"
+     ],
+     "systematischer_unterschied": "nicht berichtet",
+     "abweichung_app": [
+      "Quelle: 3 min nach maximalem 30-s-Test und 5 min Pause; App: Einzeltest",
+      "Quelle: Atemgasgerät nur am zweiten Tag, Bedingungen der beiden Tage ungleich",
+      "Quelle: Zählung per Video durch Kampfrichter; App: eigene Zählung ohne Vorgabe",
+      "Quelle: beidbeinige Sprünge; App: «einfache Durchschläge», Schrittart nicht festgelegt",
+      "Quelle: nur Erwachsene ab 18 J."
+     ],
+     "auflagen": [
+      "beidbeinige einfache Durchschläge",
+      "gleiche Vorbelastung an beiden Terminen",
+      "mit dem Seilspringen vertraute junge Erwachsene",
+      "Zählart (von Hand, Video, Zählseil) gleich halten"
+     ],
+     "lesestand": "zwei",
+     "traegt_urteil": false,
+     "grund": "SEM und MDC über zwei Tage vorhanden, aber andere Vorbelastung, ungleiche Tagesbedingungen und andere Zählung als in der App.",
+     "app_wert": null,
+     "geltung": {
+      "geschlecht": "gemischt (13 m, 10 w)",
+      "alter": "23,2 ± 2,6 J.",
+      "niveau": "gewohnt im beidbeinigen Springen (5,1 ± 6,0 J. Erfahrung)",
+      "verfahren": "wie design.verfahren",
+      "auswertung": "ein Versuch je Tag, gültige Sprünge",
+      "eingewoehnung": "mit der Technik vertraut; 15 min Aufwärmen, Probesprünge erlaubt",
+      "abstand": "mindestens 48 h"
+     },
+     "pruefnotiz": ""
+    }
+   ],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung gefunden. Gesucht (Europe PMC Freitext, Websuche, ggf. Consensus) nach Leitlinie, Fachgesellschaft, Lehrbuch oder Erholungsstudie; Lehrbücher nicht frei zugänglich und nicht gelesen."
+   },
+   "studienabstand": "Chow GCC: mindestens 48 h"
+  },
+  {
+   "slug": "swim_100m",
+   "gruppe": "M12",
+   "status_bisher": "keine_quelle",
+   "status": "quelle_ungeprueft",
+   "kurzbefund": "Nur Kurzfassungen: Wettkampfschwankung (Stewart & Hopkins 2000) und Trainingstest ohne genannte Strecke (Alberty 2006).",
+   "gesucht": "Consensus: swimming training time trial reliability; Europe PMC: performance variability; Referenzliste Alshdokhi 2020",
+   "eintraege": [
+    {
+     "id": "swim_100m__stewart2000",
+     "status": "quelle_ungeprueft",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Stewart AM, Hopkins WG (2000). Consistency of swimming performance within and between competitions. Med Sci Sports Exerc 32(5), 997-1001",
+      "doi": "10.1097/00005768-200005000-00018",
+      "version": "Endfassung",
+      "lizenz": "Verlag (keine freie Lizenz)",
+      "lizenz_beleg": "OpenAlex: closed",
+      "gelesen": "abstract",
+      "rueckzug_korrektur": "OpenAlex: nicht zurückgezogen; Crossref nicht abrufbar (429)"
+     },
+     "design": {
+      "population": "Schwimmer an zwei nationalen Meisterschaften (Junioren und offen), alle Lagen, 50-1500 m",
+      "n": null,
+      "geschlecht": "gemischt",
+      "alter": "",
+      "niveau": "nationales Niveau",
+      "sitzungen": 2,
+      "abstand": "20 Tage",
+      "eingewoehnung": "",
+      "verfahren": "offizielle Wettkampfzeiten",
+      "auswertung": "typische Schwankung zwischen Wettkämpfen, über Lagen und Distanzen gemeinsam",
+      "fundstelle": "Abstract"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": "",
+     "abweichung_app": [
+      "Wettkampf statt Testzeit im Training",
+      "Abstract nennt keinen Wert für die einzelne Strecke und Lage",
+      "App erfasst Startart, Bahnlänge und Zeitnahme nur teilweise"
+     ],
+     "auflagen": [
+      "Volltext nicht gelesen; keine Zahlen übernehmen"
+     ],
+     "lesestand": "Erstlesung",
+     "traegt_urteil": false,
+     "grund": "Nur Abstract; anderes Design.",
+     "app_wert": null,
+     "geltung": {
+      "geschlecht": "gemischt",
+      "alter": "nicht angegeben",
+      "niveau": "nationales Niveau",
+      "verfahren": "offizielle Wettkampfzeiten",
+      "auswertung": "typische Schwankung zwischen Wettkämpfen, über Lagen und Distanzen gemeinsam",
+      "eingewoehnung": "nicht angegeben",
+      "abstand": "20 Tage"
+     },
+     "pruefnotiz": ""
+    },
+    {
+     "id": "swim_100m__alberty2006",
+     "status": "quelle_ungeprueft",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Alberty M et al. (2006). Reproducibility of performance in three types of training test in swimming. Int J Sports Med",
+      "doi": "10.1055/s-2005-865814",
+      "version": "Endfassung",
+      "lizenz": "Verlag (keine freie Lizenz)",
+      "lizenz_beleg": "OpenAlex: closed; Crossref ohne Lizenz",
+      "gelesen": "abstract",
+      "rueckzug_korrektur": "keine Meldung in Crossref/OpenAlex"
+     },
+     "design": {
+      "population": "trainierte Schwimmer",
+      "n": 16,
+      "geschlecht": null,
+      "alter": "",
+      "niveau": "trainiert",
+      "sitzungen": 2,
+      "abstand": "",
+      "eingewoehnung": "",
+      "verfahren": "Trainingstests: feste Strecke, feste Zeit, feste Geschwindigkeit",
+      "auswertung": "mittlerer individueller CV",
+      "fundstelle": "Abstract"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": "",
+     "abweichung_app": [
+      "Strecke des Konstantstreckentests im Abstract nicht genannt",
+      "CV als Mittel individueller CV, kein TE"
+     ],
+     "auflagen": [
+      "Volltext nicht gelesen; keine Zahlen übernehmen",
+      "erst Strecke im Volltext prüfen"
+     ],
+     "lesestand": "Erstlesung",
+     "traegt_urteil": false,
+     "grund": "Nur Abstract; Strecke unbekannt.",
+     "app_wert": null,
+     "geltung": {
+      "geschlecht": "nicht angegeben",
+      "alter": "nicht angegeben",
+      "niveau": "trainiert",
+      "verfahren": "Trainingstests: feste Strecke, feste Zeit, feste Geschwindigkeit",
+      "auswertung": "mittlerer individueller CV",
+      "eingewoehnung": "nicht angegeben",
+      "abstand": "nicht angegeben"
+     },
+     "pruefnotiz": ""
+    }
+   ],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung gefunden. Gesucht (Europe PMC Freitext, Websuche, ggf. Consensus) nach Leitlinie, Fachgesellschaft, Lehrbuch oder Erholungsstudie; Lehrbücher nicht frei zugänglich und nicht gelesen."
+   },
+   "studienabstand": "Stewart AM: 20 Tage"
+  },
+  {
+   "slug": "swim_50m",
+   "gruppe": "M12",
+   "status_bisher": "passt_mit_auflage",
+   "status": "passt_mit_auflage",
+   "kurzbefund": "Nur Abstand geprüft.",
+   "gesucht": "nur Testabstand (Status verlangt keine neue Messfehlersuche)",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung gefunden. Gesucht (Europe PMC Freitext, Websuche, ggf. Consensus) nach Leitlinie, Fachgesellschaft, Lehrbuch oder Erholungsstudie; Lehrbücher nicht frei zugänglich und nicht gelesen."
+   },
+   "studienabstand": "Olstad BH: 1-5 Tage, gleiche Tageszeit"
+  },
+  {
+   "slug": "swim_400m",
+   "gruppe": "M12",
+   "status_bisher": "passt_mit_auflage",
+   "status": "passt_mit_auflage",
+   "kurzbefund": "Nur Abstand geprüft.",
+   "gesucht": "nur Testabstand (Status verlangt keine neue Messfehlersuche)",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung gefunden. Gesucht (Europe PMC Freitext, Websuche, ggf. Consensus) nach Leitlinie, Fachgesellschaft, Lehrbuch oder Erholungsstudie; Lehrbücher nicht frei zugänglich und nicht gelesen."
+   },
+   "studienabstand": "Scott BE: mindestens 48 h, drei Wochen, Zufallsreihenfolge"
+  },
+  {
+   "slug": "swim_100m_backstroke",
+   "gruppe": "M12",
+   "status_bisher": "keine_quelle",
+   "status": "quelle_ungeprueft",
+   "kurzbefund": "Nur Wettkampfschwankung über alle Lagen gemeinsam (Stewart & Hopkins 2000, Abstract); Pyne 2004 (10.1080/02640410310001655822) ebenso. Alshdokhi 2020 (CC BY, gelesen) berichtet Jahresfortschritt, keinen Messfehler.",
+   "gesucht": "Europe PMC: swim + stroke + variability/reliability; PubMed; Consensus",
+   "eintraege": [
+    {
+     "id": "swim_100m_backstroke__stewart2000",
+     "status": "quelle_ungeprueft",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Stewart AM, Hopkins WG (2000). Consistency of swimming performance within and between competitions. Med Sci Sports Exerc 32(5), 997-1001",
+      "doi": "10.1097/00005768-200005000-00018",
+      "version": "Endfassung",
+      "lizenz": "Verlag (keine freie Lizenz)",
+      "lizenz_beleg": "OpenAlex: closed",
+      "gelesen": "abstract",
+      "rueckzug_korrektur": "OpenAlex: nicht zurückgezogen; Crossref nicht abrufbar (429)"
+     },
+     "design": {
+      "population": "Schwimmer an zwei nationalen Meisterschaften (Junioren und offen), alle Lagen, 50-1500 m",
+      "n": null,
+      "geschlecht": "gemischt",
+      "alter": "",
+      "niveau": "nationales Niveau",
+      "sitzungen": 2,
+      "abstand": "20 Tage",
+      "eingewoehnung": "",
+      "verfahren": "offizielle Wettkampfzeiten",
+      "auswertung": "typische Schwankung zwischen Wettkämpfen, über Lagen und Distanzen gemeinsam",
+      "fundstelle": "Abstract"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": "",
+     "abweichung_app": [
+      "Wettkampf statt Testzeit im Training",
+      "Abstract nennt keinen Wert für die einzelne Strecke und Lage",
+      "App erfasst Startart, Bahnlänge und Zeitnahme nur teilweise"
+     ],
+     "auflagen": [
+      "Volltext nicht gelesen; keine Zahlen übernehmen"
+     ],
+     "lesestand": "Erstlesung",
+     "traegt_urteil": false,
+     "grund": "Nur Abstract; anderes Design.",
+     "app_wert": null,
+     "geltung": {
+      "geschlecht": "gemischt",
+      "alter": "nicht angegeben",
+      "niveau": "nationales Niveau",
+      "verfahren": "offizielle Wettkampfzeiten",
+      "auswertung": "typische Schwankung zwischen Wettkämpfen, über Lagen und Distanzen gemeinsam",
+      "eingewoehnung": "nicht angegeben",
+      "abstand": "20 Tage"
+     },
+     "pruefnotiz": ""
+    }
+   ],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung gefunden. Gesucht (Europe PMC Freitext, Websuche, ggf. Consensus) nach Leitlinie, Fachgesellschaft, Lehrbuch oder Erholungsstudie; Lehrbücher nicht frei zugänglich und nicht gelesen."
+   },
+   "studienabstand": "Stewart AM: 20 Tage"
+  },
+  {
+   "slug": "swim_100m_breaststroke",
+   "gruppe": "M12",
+   "status_bisher": "keine_quelle",
+   "status": "quelle_ungeprueft",
+   "kurzbefund": "Nur Wettkampfschwankung über alle Lagen gemeinsam (Stewart & Hopkins 2000, Abstract); Pyne 2004 (10.1080/02640410310001655822) ebenso.",
+   "gesucht": "Europe PMC: swim + stroke + variability/reliability; PubMed; Consensus",
+   "eintraege": [
+    {
+     "id": "swim_100m_breaststroke__stewart2000",
+     "status": "quelle_ungeprueft",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Stewart AM, Hopkins WG (2000). Consistency of swimming performance within and between competitions. Med Sci Sports Exerc 32(5), 997-1001",
+      "doi": "10.1097/00005768-200005000-00018",
+      "version": "Endfassung",
+      "lizenz": "Verlag (keine freie Lizenz)",
+      "lizenz_beleg": "OpenAlex: closed",
+      "gelesen": "abstract",
+      "rueckzug_korrektur": "OpenAlex: nicht zurückgezogen; Crossref nicht abrufbar (429)"
+     },
+     "design": {
+      "population": "Schwimmer an zwei nationalen Meisterschaften (Junioren und offen), alle Lagen, 50-1500 m",
+      "n": null,
+      "geschlecht": "gemischt",
+      "alter": "",
+      "niveau": "nationales Niveau",
+      "sitzungen": 2,
+      "abstand": "20 Tage",
+      "eingewoehnung": "",
+      "verfahren": "offizielle Wettkampfzeiten",
+      "auswertung": "typische Schwankung zwischen Wettkämpfen, über Lagen und Distanzen gemeinsam",
+      "fundstelle": "Abstract"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": "",
+     "abweichung_app": [
+      "Wettkampf statt Testzeit im Training",
+      "Abstract nennt keinen Wert für die einzelne Strecke und Lage",
+      "App erfasst Startart, Bahnlänge und Zeitnahme nur teilweise"
+     ],
+     "auflagen": [
+      "Volltext nicht gelesen; keine Zahlen übernehmen"
+     ],
+     "lesestand": "Erstlesung",
+     "traegt_urteil": false,
+     "grund": "Nur Abstract; anderes Design.",
+     "app_wert": null,
+     "geltung": {
+      "geschlecht": "gemischt",
+      "alter": "nicht angegeben",
+      "niveau": "nationales Niveau",
+      "verfahren": "offizielle Wettkampfzeiten",
+      "auswertung": "typische Schwankung zwischen Wettkämpfen, über Lagen und Distanzen gemeinsam",
+      "eingewoehnung": "nicht angegeben",
+      "abstand": "20 Tage"
+     },
+     "pruefnotiz": ""
+    }
+   ],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung gefunden. Gesucht (Europe PMC Freitext, Websuche, ggf. Consensus) nach Leitlinie, Fachgesellschaft, Lehrbuch oder Erholungsstudie; Lehrbücher nicht frei zugänglich und nicht gelesen."
+   },
+   "studienabstand": "Stewart AM: 20 Tage"
+  },
+  {
+   "slug": "swim_100m_butterfly",
+   "gruppe": "M12",
+   "status_bisher": "keine_quelle",
+   "status": "quelle_ungeprueft",
+   "kurzbefund": "Nur Wettkampfschwankung über alle Lagen gemeinsam (Stewart & Hopkins 2000, Abstract); Pyne 2004 (10.1080/02640410310001655822) ebenso.",
+   "gesucht": "Europe PMC: swim + stroke + variability/reliability; PubMed; Consensus",
+   "eintraege": [
+    {
+     "id": "swim_100m_butterfly__stewart2000",
+     "status": "quelle_ungeprueft",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Stewart AM, Hopkins WG (2000). Consistency of swimming performance within and between competitions. Med Sci Sports Exerc 32(5), 997-1001",
+      "doi": "10.1097/00005768-200005000-00018",
+      "version": "Endfassung",
+      "lizenz": "Verlag (keine freie Lizenz)",
+      "lizenz_beleg": "OpenAlex: closed",
+      "gelesen": "abstract",
+      "rueckzug_korrektur": "OpenAlex: nicht zurückgezogen; Crossref nicht abrufbar (429)"
+     },
+     "design": {
+      "population": "Schwimmer an zwei nationalen Meisterschaften (Junioren und offen), alle Lagen, 50-1500 m",
+      "n": null,
+      "geschlecht": "gemischt",
+      "alter": "",
+      "niveau": "nationales Niveau",
+      "sitzungen": 2,
+      "abstand": "20 Tage",
+      "eingewoehnung": "",
+      "verfahren": "offizielle Wettkampfzeiten",
+      "auswertung": "typische Schwankung zwischen Wettkämpfen, über Lagen und Distanzen gemeinsam",
+      "fundstelle": "Abstract"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": "",
+     "abweichung_app": [
+      "Wettkampf statt Testzeit im Training",
+      "Abstract nennt keinen Wert für die einzelne Strecke und Lage",
+      "App erfasst Startart, Bahnlänge und Zeitnahme nur teilweise"
+     ],
+     "auflagen": [
+      "Volltext nicht gelesen; keine Zahlen übernehmen"
+     ],
+     "lesestand": "Erstlesung",
+     "traegt_urteil": false,
+     "grund": "Nur Abstract; anderes Design.",
+     "app_wert": null,
+     "geltung": {
+      "geschlecht": "gemischt",
+      "alter": "nicht angegeben",
+      "niveau": "nationales Niveau",
+      "verfahren": "offizielle Wettkampfzeiten",
+      "auswertung": "typische Schwankung zwischen Wettkämpfen, über Lagen und Distanzen gemeinsam",
+      "eingewoehnung": "nicht angegeben",
+      "abstand": "20 Tage"
+     },
+     "pruefnotiz": ""
+    }
+   ],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung gefunden. Gesucht (Europe PMC Freitext, Websuche, ggf. Consensus) nach Leitlinie, Fachgesellschaft, Lehrbuch oder Erholungsstudie; Lehrbücher nicht frei zugänglich und nicht gelesen."
+   },
+   "studienabstand": "Stewart AM: 20 Tage"
+  },
+  {
+   "slug": "swim_css_test",
+   "gruppe": "M12",
+   "status_bisher": "nur_variante",
+   "status": "nur_variante",
+   "kurzbefund": "Nur Abstand geprüft.",
+   "gesucht": "nur Testabstand (Status verlangt keine neue Messfehlersuche)",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Nur Trainerblogs/Herstellerseiten ohne Beleg. Gesucht (Europe PMC Freitext, Websuche, ggf. Consensus) nach Leitlinie, Fachgesellschaft, Lehrbuch oder Erholungsstudie; Lehrbücher nicht frei zugänglich und nicht gelesen."
+   },
+   "studienabstand": "Scott BE: mindestens 48 h, drei Wochen, Zufallsreihenfolge"
+  },
+  {
+   "slug": "tethered_swim_30s",
+   "gruppe": "M12",
+   "status_bisher": "nur_verweis",
+   "status": "nur_verweis",
+   "kurzbefund": "Nur Abstand geprüft.",
+   "gesucht": "nur Testabstand (Status verlangt keine neue Messfehlersuche)",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung gefunden. Gesucht (Europe PMC Freitext, Websuche, ggf. Consensus) nach Leitlinie, Fachgesellschaft, Lehrbuch oder Erholungsstudie; Lehrbücher nicht frei zugänglich und nicht gelesen."
+   },
+   "studienabstand": "Amaro N: 24 h"
+  },
+  {
+   "slug": "swim_incremental",
+   "gruppe": "M12",
+   "status_bisher": "keine_quelle",
+   "status": "protokoll_abweichend",
+   "kurzbefund": "Passendste Quelle (JSAMS 2026, Schwellengeschwindigkeit) nur als Abstract gelesen (Mining-Vorbehalt); Monteiro 2022 (CC BY) liefert nur Zugfrequenz/-länge.",
+   "gesucht": "Europe PMC: swimming incremental/step test/lactate threshold + reliability/repeatability",
+   "eintraege": [
+    {
+     "id": "swim_incremental__jsams2026",
+     "status": "quelle_ungeprueft",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Reliability of novel diagnostic protocols for metabolic performance determinants in swimming. J Sci Med Sport (2026)",
+      "doi": "10.1016/j.jsams.2026.03.021",
+      "version": "Endfassung",
+      "lizenz": "CC BY 4.0 laut Crossref/OpenAlex",
+      "lizenz_beleg": "Crossref und OpenAlex; Verlag setzt Text-und-Data-Mining-Vorbehalt (tdm-reservation=1), daher Volltext nicht abgerufen",
+      "gelesen": "abstract",
+      "rueckzug_korrektur": "keine Meldung in Crossref/OpenAlex"
+     },
+     "design": {
+      "population": "Schwimmer und Triathleten beider Geschlechter",
+      "n": 24,
+      "geschlecht": "gemischt",
+      "alter": "",
+      "niveau": "",
+      "sitzungen": 3,
+      "abstand": "drei Tage innerhalb von 3 Wochen",
+      "eingewoehnung": "Einfluss der Gewöhnung geprüft",
+      "verfahren": "Stufentest mit 3-min-Stufen und Laktat",
+      "auswertung": "ICC2,1, TE, TE/SWC für Schwellengeschwindigkeiten",
+      "fundstelle": "Abstract"
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": "",
+     "abweichung_app": [
+      "Stufen nach Zeit; App: Stufen über 100 oder 200 m",
+      "Schwellenbestimmung mit Laktat"
+     ],
+     "auflagen": [
+      "Volltext nicht gelesen; keine Zahlen übernehmen",
+      "Volltext von einem Menschen am Verlag lesen lassen (frei zugänglich)"
+     ],
+     "lesestand": "Erstlesung",
+     "traegt_urteil": false,
+     "grund": "Passendste Quelle, Volltext nicht gelesen.",
+     "app_wert": null,
+     "geltung": {
+      "geschlecht": "gemischt",
+      "alter": "nicht angegeben",
+      "niveau": "nicht angegeben",
+      "verfahren": "Stufentest mit 3-min-Stufen und Laktat",
+      "auswertung": "ICC2,1, TE, TE/SWC für Schwellengeschwindigkeiten",
+      "eingewoehnung": "Einfluss der Gewöhnung geprüft",
+      "abstand": "drei Tage innerhalb von 3 Wochen"
+     },
+     "pruefnotiz": ""
+    },
+    {
+     "id": "swim_incremental__monteiro2022",
+     "status": "protokoll_abweichend",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Monteiro AS, Carvalho DD, Elói A, Silva F, Vilas-Boas JP, Buzzachera CF, Fernandes RJ (2022). Repeatability of ventilatory, metabolic and biomechanical responses to an intermittent incremental swimming protocol. Physiol Meas 43, 075009",
+      "doi": "10.1088/1361-6579/ac7c51",
+      "version": "Endfassung",
+      "lizenz": "CC BY 4.0",
+      "lizenz_beleg": "Lizenzvermerk im Verlags-PDF; Crossref CC BY 4.0",
+      "gelesen": "voll",
+      "rueckzug_korrektur": "keine Meldung in Crossref/OpenAlex"
+     },
+     "design": {
+      "population": "trainierte Schwimmerinnen und Schwimmer",
+      "n": 40,
+      "geschlecht": "gemischt (28 m, 12 w)",
+      "alter": "zwei Gruppen: 32,0 ± 14,2 (m) und 17,4 ± 2,1 J. (w)",
+      "niveau": "trainiert, mindestens 3 Einheiten je Woche",
+      "sitzungen": 2,
+      "abstand": "48-72 h, gleiche Tageszeit",
+      "eingewoehnung": "nicht angegeben",
+      "verfahren": "7 × 200 m Kraul, +0,05 m/s je Stufe, 30 s Pause, Lichtschrittmacher, 25-m-Becken, mit Atemgasmessung (Schnorchel)",
+      "auswertung": "CV und ICC je Stufe",
+      "fundstelle": "2.2-2.4; Tab. 2"
+     },
+     "werte": [
+      {
+       "kennzahl": "Zugfrequenz je Stufe",
+       "einheit": "/min",
+       "gruppe": "n=40, 7 Stufen",
+       "mittel_1": null,
+       "sd_1": null,
+       "mittel_2": null,
+       "sd_2": null,
+       "icc": "0,90-1,00",
+       "icc_ki": "",
+       "icc_typ": "Sammelspanne aller als «excellent» eingestuften Variablen, Typ nicht genannt",
+       "sem": null,
+       "te": null,
+       "cv_prozent": "1,95-2,88",
+       "mdc": null,
+       "mdc_niveau": "",
+       "swc": null,
+       "loa": "",
+       "ki95_fehler": "",
+       "definition": "CV je Stufe als typischer Fehler; ICC-Spanne für alle Stufen laut Text",
+       "fundstelle": "Tab. 2"
+      },
+      {
+       "kennzahl": "Zuglänge je Stufe",
+       "einheit": "m",
+       "gruppe": "n=40, 7 Stufen",
+       "mittel_1": null,
+       "sd_1": null,
+       "mittel_2": null,
+       "sd_2": null,
+       "icc": "0,90-1,00",
+       "icc_ki": "",
+       "icc_typ": "Sammelspanne aller als «excellent» eingestuften Variablen, Typ nicht genannt",
+       "sem": null,
+       "te": null,
+       "cv_prozent": "1,91-2,88",
+       "mdc": null,
+       "mdc_niveau": "",
+       "swc": null,
+       "loa": "",
+       "ki95_fehler": "",
+       "definition": "CV je Stufe als typischer Fehler",
+       "fundstelle": "Tab. 2"
+      }
+     ],
+     "nachrechnung": "Nicht nachrechenbar (keine Differenz-SD).",
+     "quellenfehler": [
+      "Geschlechter mit sehr verschiedenem Alter",
+      "Zuglänge in Tab. 1 mit Einheit m/min gedruckt (gemeint m)"
+     ],
+     "systematischer_unterschied": "Laktat an Tag 2 in Stufe 1-6 niedriger; Tempo in Stufe 7 (Maximum) an Tag 2 etwas höher; Zugfrequenz und -länge ohne Unterschied",
+     "abweichung_app": [
+      "keine Schwellenpace (Hauptkennzahl der App) berichtet",
+      "Geschwindigkeit vorgegeben, ihr CV sagt nichts über die Leistung",
+      "Atemschnorchel"
+     ],
+     "auflagen": [
+      "höchstens für die freiwilligen Felder Zugfrequenz und Zuglänge bei vorgegebenem Tempo"
+     ],
+     "lesestand": "zwei",
+     "traegt_urteil": false,
+     "grund": "Misst nicht die Hauptkennzahl.",
+     "app_wert": null,
+     "geltung": {
+      "geschlecht": "gemischt (28 m, 12 w)",
+      "alter": "zwei Gruppen: 32,0 ± 14,2 (m) und 17,4 ± 2,1 J. (w)",
+      "niveau": "trainiert, mindestens 3 Einheiten je Woche",
+      "verfahren": "7 × 200 m Kraul, +0,05 m/s je Stufe, 30 s Pause, Lichtschrittmacher, 25-m-Becken, mit Atemgasmessung (Schnorchel)",
+      "auswertung": "CV und ICC je Stufe",
+      "eingewoehnung": "nicht angegeben",
+      "abstand": "48-72 h, gleiche Tageszeit"
+     },
+     "pruefnotiz": ""
+    }
+   ],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: Längsschnittliche Beobachtung (Anderson et al. 2006, 7×200 m, mehrere Tests je Saison; nur Suchtreffer) beschreibt Praxis, empfiehlt nichts. Gesucht (Europe PMC Freitext, Websuche, ggf. Consensus) nach Leitlinie, Fachgesellschaft, Lehrbuch oder Erholungsstudie; Lehrbücher nicht frei zugänglich und nicht gelesen."
+   },
+   "studienabstand": "Reliability of novel diagnostic protocols for metabolic performance determinants in swimming: drei Tage innerhalb von 3 Wochen; Monteiro AS: 48-72 h, gleiche Tageszeit"
+  },
+  {
+   "slug": "burpee_test_3min",
+   "gruppe": "M12",
+   "status_bisher": "passt_mit_auflage",
+   "status": "passt_mit_auflage",
+   "kurzbefund": "Bestand unverändert (Messfehler nicht neu gesucht); kein Abstand gefunden.",
+   "gesucht": "nur Abstand: burpee + recovery/muscle damage",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung zum Wiederholungsabstand gefunden (Europe PMC, OpenAlex, Consensus/WebSearch). "
+   },
+   "studienabstand": "3–7 Tage (Tai 2022, Bestand)"
+  },
+  {
+   "slug": "fran",
+   "gruppe": "M12",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Erneut keine passende Wiederholungsstudie gefunden.",
+   "gesucht": "Europe PMC (Titel/Abstract und Volltext), OpenAlex; Consensus: CrossFit benchmark reliability; Fran + recovery",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung zum Wiederholungsabstand gefunden (Europe PMC, OpenAlex, Consensus/WebSearch). Verwandt, nur Verweis: Rios 2024 (10.1123/ijspp.2023-0201, nur Abstract) zur Erholung nach Fran. CrossFit «Ask a Coach» (23.04.2025) nennt ausdrücklich keine einzig richtige Häufigkeit."
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "grace",
+   "gruppe": "M12",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Erneut keine passende Wiederholungsstudie gefunden.",
+   "gesucht": "Europe PMC (Titel/Abstract und Volltext), OpenAlex; Consensus: CrossFit benchmark reliability; Grace",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung zum Wiederholungsabstand gefunden (Europe PMC, OpenAlex, Consensus/WebSearch). CrossFit «Ask a Coach» (23.04.2025): keine einzig richtige Häufigkeit."
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "cindy_20min_amrap",
+   "gruppe": "M12",
+   "status_bisher": "keine_quelle",
+   "status": "quelle_ungeprueft",
+   "kurzbefund": "Eine Dissertation mit Cindy-Wiederholung gefunden, Volltext nicht abrufbar; keine Werte.",
+   "gesucht": "Europe PMC (Titel/Abstract und Volltext), OpenAlex; Consensus: CrossFit benchmark reliability; Cindy + recovery",
+   "eintraege": [
+    {
+     "id": "cindy_20min_amrap__guedesdasilva2023_usp",
+     "status": "quelle_ungeprueft",
+     "variante_id": null,
+     "quelle": {
+      "zitat": "Guedes da Silva A. Efeitos da suplementação de beta-alanina e bicarbonato de sódio no desempenho do CrossFit®. Dissertation, Universidade de São Paulo 2023",
+      "doi": "10.11606/d.5.2023.tde-21022024-145838",
+      "version": "Endfassung",
+      "lizenz": "Lizenz nicht geprüft (teses.usp.br nicht erreichbar)",
+      "lizenz_beleg": "keiner; Seite nicht abrufbar",
+      "gelesen": "nur Abstract",
+      "rueckzug_korrektur": "kein Rückzug/keine Korrektur in Crossref (updated-by leer) bzw. OpenAlex gefunden"
+     },
+     "design": {
+      "population": "trainierte Männer",
+      "n": 12,
+      "geschlecht": "m",
+      "alter": "18–45 J.",
+      "niveau": "",
+      "sitzungen": 3,
+      "abstand": "im Abstract nicht genannt",
+      "eingewoehnung": "Sitzung 1",
+      "verfahren": "Cindy (Benchmark)",
+      "auswertung": "",
+      "fundstelle": ""
+     },
+     "werte": [],
+     "nachrechnung": "",
+     "quellenfehler": [],
+     "systematischer_unterschied": "",
+     "abweichung_app": [],
+     "auflagen": [],
+     "traegt_urteil": false,
+     "lesestand": "Erstlesung",
+     "grund": "Erstmals gefundene Wiederholung von Cindy. PDF am 23.12.2026 nicht abrufbar (Verbindungsabbruch/503); der gesehene Abstract-Teil nennt Korrelationen. Später erneut versuchen.",
+     "app_wert": null,
+     "geltung": null,
+     "pruefnotiz": ""
+    }
+   ],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung zum Wiederholungsabstand gefunden (Europe PMC, OpenAlex, Consensus/WebSearch). Gomes 2020 (10.1371/journal.pone.0243276, CC BY): CK 24 h nach Cindy noch erhöht; Ende der Erholung nicht gemessen."
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "murph",
+   "gruppe": "M12",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Erneut keine passende Wiederholungsstudie gefunden.",
+   "gesucht": "Europe PMC (Titel/Abstract und Volltext), OpenAlex; Consensus: CrossFit benchmark reliability; Murph + recovery",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung zum Wiederholungsabstand gefunden (Europe PMC, OpenAlex, Consensus/WebSearch). Pereira 2025 (10.1371/journal.pone.0329892, CC BY): Muskelschmerz 48 h nach Murph noch nicht abgeklungen; Ende nicht gemessen (Recovery-Intervention, keine Kontrollgruppe)."
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "bear_complex",
+   "gruppe": "M12",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Erneut keine passende Wiederholungsstudie gefunden.",
+   "gesucht": "Europe PMC (Titel/Abstract und Volltext), OpenAlex; functional fitness + test-retest; «Bear Complex»",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung zum Wiederholungsabstand gefunden (Europe PMC, OpenAlex, Consensus/WebSearch). "
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "wall_balls_75",
+   "gruppe": "M12",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Erneut keine passende Wiederholungsstudie gefunden.",
+   "gesucht": "Europe PMC (Titel/Abstract und Volltext), OpenAlex; wall ball/wallball + reliability; Karen + recovery",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "quelle": null,
+    "doi": null,
+    "population": null,
+    "begruendung": "keine Quelle für einen Testabstand. Nur Erholungsstudie nach anderer Belastung: Sousa Neto 2022 (10.3389/fphys.2022.899652, CC BY 4.0), 8 trainierte Männer, 150 statt 75 Wall Balls (9 kg, 3 m). CK nach 24 h erhöht, nach 48 h nicht mehr verschieden. Test nicht wiederholt; Autoren raten von Verallgemeinerung ab.",
+    "gelesen": null,
+    "lizenz": null
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "hyrox_simulation",
+   "gruppe": "M12",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Erneut keine passende Wiederholungsstudie gefunden.",
+   "gesucht": "Europe PMC (Titel/Abstract und Volltext), OpenAlex; HYROX + test-retest/recovery",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung zum Wiederholungsabstand gefunden (Europe PMC, OpenAlex, Consensus/WebSearch). Keine Erholungsstudie zum HYROX-Format; hyrox.com nicht abgerufen."
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "hyrox_half_sim",
+   "gruppe": "M12",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Erneut keine passende Wiederholungsstudie gefunden.",
+   "gesucht": "Europe PMC (Titel/Abstract und Volltext), OpenAlex; HYROX + test-retest",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung zum Wiederholungsabstand gefunden (Europe PMC, OpenAlex, Consensus/WebSearch). "
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "gpp_circuit",
+   "gruppe": "M12",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Erneut keine passende Wiederholungsstudie gefunden.",
+   "gesucht": "nur Abstand (App-eigen)",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: App-eigener Zirkel."
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "sandbag_lunges_100m",
+   "gruppe": "M12",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Erneut keine passende Wiederholungsstudie gefunden.",
+   "gesucht": "Europe PMC (Titel/Abstract und Volltext), OpenAlex; walking lunge/sandbag lunge + reliability; lunges + muscle damage",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine veröffentlichte Empfehlung zum Wiederholungsabstand gefunden (Europe PMC, OpenAlex, Consensus/WebSearch). "
+   },
+   "studienabstand": null
+  },
+  {
+   "slug": "lunge_time",
+   "gruppe": "M12",
+   "status_bisher": "keine_quelle",
+   "status": "keine_quelle",
+   "kurzbefund": "Keine Zuverlässigkeit über Tage zur Ausfallzeit gefunden.",
+   "gesucht": "fencing lunge time between-day reliability, response time fencers, Volltexte neuer Fechtstudien — Europe PMC, OpenAlex, Consensus",
+   "eintraege": [],
+   "abstand": {
+    "wert": null,
+    "begruendung": "keine Quelle: keine testspezifische Empfehlung zum Wiederholungsabstand und keine Erholungsstudie nach diesem Test gefunden (Websuche nach NSCA/ACSM-Empfehlungen für Kraftausdauer-Feldtests: nur Blogs und Anbieterseiten, nicht gewertet; Europe PMC: «recovery after/time course of recovery» zu Klimmzug, Liegestütz, Plank, Rope climb, Carry, Copenhagen ohne Treffer zum Test). Lehrbücher nicht gelesen."
+   },
+   "studienabstand": null
+  }
+ ]
+}
