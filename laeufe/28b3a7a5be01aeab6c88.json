@@ -10,6 +10,11 @@
  "node": "v22.24.0",
  "playwright": "1.62.1",
  "neuWeil": "unabhaengige Nachpruefung WIS-3",
- "status": "läuft",
- "am": "2026-12-23T18:12Z"
+ "status": "abgebrochen",
+ "am": "2026-12-23T18:27Z",
+ "rc": 124,
+ "summe": "1 interrupted, 2 did not run, 45 passed",
+ "rot": [
+  "tests/sync-konflikte.spec.ts:451:3"
+ ]
 }
