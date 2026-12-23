@@ -2298,7 +2298,8 @@
       "title": "Zuerst ansehen"
     },
     "reason": {
-      "declining": "Verlauf fällt über mehrere Tests",
+      "declining_one": "Verlauf fällt: {{test}}",
+      "declining_other": "Verlauf fällt in {{count}} Tests",
       "no_assessment": "Noch keine Messung",
       "overdue": "Messung überfällig",
       "overdueDays": "Messung seit {{days}} Tagen überfällig",

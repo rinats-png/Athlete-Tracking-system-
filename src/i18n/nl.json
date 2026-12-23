@@ -2298,7 +2298,8 @@
       "title": "Eerst bekijken"
     },
     "reason": {
-      "declining": "Verloop daalt over meerdere tests",
+      "declining_one": "Verloop daalt: {{test}}",
+      "declining_other": "Verloop daalt bij {{count}} tests",
       "no_assessment": "Nog geen meting",
       "overdue": "Meting achterstallig",
       "overdueDays": "Meting {{days}} dagen achterstallig",

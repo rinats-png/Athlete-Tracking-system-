@@ -2298,7 +2298,8 @@
       "title": "Se først"
     },
     "reason": {
-      "declining": "Utvikling faller over flere tester",
+      "declining_one": "Utvikling faller: {{test}}",
+      "declining_other": "Utvikling faller i {{count}} tester",
       "no_assessment": "Ingen måling ennå",
       "overdue": "Måling forfalt",
       "overdueDays": "Måling forfalt for {{days}} dager siden",
