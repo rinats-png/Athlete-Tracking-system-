@@ -2810,6 +2810,8 @@
         "ramp": "Ændring 7 dage",
         "asOf": "Status: seneste pas {{date}}. Der regnes ikke videre derefter.",
         "tooShort": "Formen vises efter 28 dages forløb (KYDONs egen grænse).",
+        "early": "foreløbig",
+        "earlyNote": "Foreløbig: forløbet begynder med en skønnet startværdi, som stadig virker ind. Det er dag {{day}}; fra dag {{end}} forsvinder denne note (KYDONs egen grænse).",
         "gap_one": "{{count}} dag ud af de seneste 35 er uafklaret: derfor er der ingen formværdi, ingen stigning og intet belastningsforhold (ensformighed kræver de seneste 7 dage). Hviledage indfører du i dagbogen.",
         "gap_other": "{{count}} dage ud af de seneste 35 er uafklarede: derfor er der ingen formværdi, ingen stigning og intet belastningsforhold (ensformighed kræver de seneste 7 dage). Hviledage indfører du i dagbogen.",
         "gapLink": "Til dagbogen",

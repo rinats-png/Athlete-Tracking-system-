@@ -2810,6 +2810,8 @@
         "ramp": "7-day change",
         "asOf": "As of your last session on {{date}}. Nothing is calculated beyond that.",
         "tooShort": "Form appears after 28 days of history (KYDON’s own limit).",
+        "early": "provisional",
+        "earlyNote": "Provisional: your history begins with an estimated starting value that still has an effect. This is day {{day}}; from day {{end}} this note disappears (KYDON’s own limit).",
         "gap_one": "{{count}} day of the last 35 is unaccounted for, so there is no form value, no increase and no load ratio (monotony needs the last 7 days). You enter rest days in the diary.",
         "gap_other": "{{count}} days of the last 35 are unaccounted for, so there is no form value, no increase and no load ratio (monotony needs the last 7 days). You enter rest days in the diary.",
         "gapLink": "To the diary",

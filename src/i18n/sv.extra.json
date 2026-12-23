@@ -2810,6 +2810,8 @@
         "ramp": "Ändring 7 dagar",
         "asOf": "Läge vid senaste passet {{date}}. Inget räknas längre fram.",
         "tooShort": "Formen visas efter 28 dagars historik (KYDONs egen gräns).",
+        "early": "preliminär",
+        "earlyNote": "Preliminärt: historiken börjar med ett uppskattat startvärde som fortfarande påverkar. Det är dag {{day}}; från dag {{end}} försvinner den här noten (KYDONs egen gräns).",
         "gap_one": "{{count}} dag av de senaste 35 är oklar: därför finns inget formvärde, ingen ökning och ingen belastningskvot (enformighet kräver de senaste 7 dagarna). Vilodagar för du in i dagboken.",
         "gap_other": "{{count}} dagar av de senaste 35 är oklara: därför finns inget formvärde, ingen ökning och ingen belastningskvot (enformighet kräver de senaste 7 dagarna). Vilodagar för du in i dagboken.",
         "gapLink": "Till dagboken",

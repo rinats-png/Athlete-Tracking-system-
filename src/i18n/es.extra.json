@@ -2810,6 +2810,8 @@
         "ramp": "Cambio 7 días",
         "asOf": "Situación en tu última sesión, {{date}}. No se calcula más allá.",
         "tooShort": "La forma aparece tras 28 días de historial (límite propio de KYDON).",
+        "early": "provisional",
+        "earlyNote": "Provisional: el historial empieza con un valor inicial estimado que todavía influye. Es el día {{day}}; a partir del día {{end}} desaparece esta nota (límite propio de KYDON).",
         "gap_one": "{{count}} día de los últimos 35 está sin aclarar: por eso no hay valor de forma, ni aumento, ni relación de carga (la monotonía necesita los últimos 7 días). Los días de descanso los anotas en el diario.",
         "gap_other": "{{count}} días de los últimos 35 están sin aclarar: por eso no hay valor de forma, ni aumento, ni relación de carga (la monotonía necesita los últimos 7 días). Los días de descanso los anotas en el diario.",
         "gapLink": "Ir al diario",
