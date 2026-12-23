@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test'
 import { openGuest } from './helpers'
+import { evaluateResult } from '../src/domain/evaluation'
 import { recommendations } from '../src/domain/insights'
+import { ratingContextOf } from '../src/domain/referenceSelection'
 import { etikettAusVergleich, moeglichkeitTests, staerkenProfil } from '../src/domain/staerken'
 import type { StoredAthlete, StoredResult } from '../src/lib/store/localStore'
 
@@ -92,4 +94,14 @@ test('Trainerliste, Höchstalter und Abbruch', () => {
   const p = staerkenProfil({ profile: profile({ testGoals: { back_squat_1rm: 140 } }), results: [r('back_squat_1rm', '2026-04-01', 145), abbruch] }, asOf)
   expect([...p.staerken, ...p.moeglichkeiten]).toEqual([])
   expect(p.verlauf.map((a) => a.art)).toEqual(['nicht_vergleichbar'])
+})
+
+test('evaluation: eine abgebrochene Messung zählt nicht zum Ziel', () => {
+  const basis = r('back_squat_1rm', '2026-04-25', 150)
+  const goalOf = (abortReason: string) => {
+    const x = { ...basis, protocol: { abortReason } } as unknown as StoredResult
+    return evaluateResult([x], x, { context: ratingContextOf(profile()), goal: 140 }).goal
+  }
+  expect(goalOf('').available).toBe(true)
+  expect(goalOf('Schmerz')).toMatchObject({ available: false, reason: 'no_value' })
 })
