@@ -5,7 +5,6 @@ import { compareToEntry, REFERENCES, WITHHELD_REFERENCES } from '../src/data/ref
 import { getTest, TEST_CATALOG } from '../src/data/testCatalog'
 import { testImageUrl } from '../src/data/testImages'
 import { LIBRARY_PROCEDURES } from '../src/data/testProcedureLibrary'
-import { confidenceScore } from '../src/domain/analytics'
 import { changeReport } from '../src/domain/change'
 import { assessQuality } from '../src/domain/dataQuality'
 import { kioskResult } from '../src/domain/kiosk'
@@ -366,9 +365,7 @@ test('P0: ein nachgetragenes Geburtsdatum schliesst die Alterslücke der Datenqu
   expect(assessQuality(r).reasons).toContain('quality.noBenchmarkContext')
   expect(assessQuality(r, { ...person, birthDate: null }).reasons).toContain('quality.noBenchmarkContext')
   expect(assessQuality(r, person)).toEqual({ status: 'valid', reasons: [] })
-  const asOf = new Date('2026-05-02T12:00:00Z')
-  const share = (p?: typeof person) => confidenceScore([r], asOf, p).components.find((c) => c.key === 'quality')!.value
-  expect([share(), share(person)]).toEqual([0, 1])
+  expect([assessQuality(r).status, assessQuality(r, person).status]).toEqual(['incomplete', 'valid'])
   await seed(page, [r])
   await open(page, r)
   await expect(page.locator('main')).not.toContainText('Alter fehlt')

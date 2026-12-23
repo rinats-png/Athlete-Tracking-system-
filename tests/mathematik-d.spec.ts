@@ -9,7 +9,7 @@ import { cockpitOverview, cockpitSignals, decisionEffect, effectReport, metricSe
 import { mondayBrief } from '../src/domain/mondayBrief'
 import { daysTo, hasTarget, weeksAgainstTarget } from '../src/domain/weeklyPlan'
 import { availabilitySignals, newcomerSignals } from '../src/domain/availability'
-import { assessmentCoverage, dataConfidence, dimensionRows, recentChanges } from '../src/domain/performanceView'
+import { assessmentCoverage, basisSummary, dimensionRows, recentChanges } from '../src/domain/performanceView'
 import { meaningLines, paceFigure } from '../src/domain/meaning'
 import { limiters, nextAssessment, recommendations, strengths, testsForDimension } from '../src/domain/insights'
 import { dueTests, overdueTests, planRetest, suggestedIntervalDays } from '../src/domain/reminders'
@@ -757,12 +757,13 @@ test('D-23 Abdeckung, Dimensionszeilen, jüngste Veränderungen, Stufen', () => 
     asOf,
   )
   expect(rows.map((x) => [x.status, x.ageDays, x.open])).toEqual([['referenced', 10, true], ['noReference', 0, false], ['unmeasured', null, false]])
-  expect(dataConfidence([], asOf)).toEqual({ level: 'INSUFFICIENT', score: 0 })
-  expect(dataConfidence([result('standing_broad_jump', TODAY, null)], asOf).level).toBe('INSUFFICIENT')
+  const nobody = { sex: null, birthDate: null, disciplineIds: [] }
+  expect(basisSummary(null, [], nobody, asOf).measured).toBe(0)
+  expect(basisSummary(null, [result('standing_broad_jump', TODAY, null)], nobody, asOf).measured).toBe(0)
   for (const n of [1, 2, 6]) {
     const res = Array.from({ length: n }, (_, i) => result(['standing_broad_jump', 'sprint_10m', 'run_5k', 'plank_hold', 'grip_strength', 'cooper_12min'][i], add(TODAY, -i * 3)))
-    const c = dataConfidence(res, asOf, profile() as never)
-    expect(c.level).toBe(c.score >= 70 ? 'HIGH' : c.score >= 40 ? 'MODERATE' : 'LOW')
+    const b = basisSummary(null, res, nobody, asOf)
+    expect([b.measured, b.counts.noRepeat]).toEqual([n, n])
   }
   expect(assessmentCoverage(null, [], asOf)).toBeNull()
   const probe = assessmentCoverage('powerlifting', [], asOf)!

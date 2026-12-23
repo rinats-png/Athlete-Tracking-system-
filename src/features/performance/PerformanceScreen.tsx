@@ -2,7 +2,6 @@ import { levelText } from '@/features/shared/levelText'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { ShieldCheck } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { InfoNote } from '@/components/ui/InfoNote'
 import { Row as UiRow, RowGroup } from '@/components/ui/Row'
@@ -11,14 +10,13 @@ import { Schwerpunkte } from '@/features/profil/Schwerpunkte'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { LatestTrend } from './LatestTrend'
 import { useLocale } from '@/features/shared/useLocale'
-import { confidenceTone } from '@/features/today/AthleteToday'
+import { basisLine } from '@/features/shared/basisLine'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { athleteToday } from '@/domain/performanceView'
 import { axisLabel, isPendingAxis } from '@/data/profileAxes'
 import { getTest } from '@/data/testCatalog'
 import { disciplineById } from '@/data/sportProfiles'
 import { pick } from '@/i18n/pick'
-import { cn } from '@/lib/utils'
 import type { AxisBasis } from '@/types/domain'
 import { formatNumber } from '@/lib/format'
 
@@ -33,9 +31,9 @@ import { formatNumber } from '@/lib/format'
 export function PerformanceScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, workouts } = useAppData()
+  const { data, coachMaxAge, workouts } = useAppData()
   const { profile, results } = data
-  const today = useMemo(() => athleteToday({ profile, results, workouts }), [profile, results, workouts])
+  const today = useMemo(() => athleteToday({ profile, results, workouts }, new Date(), coachMaxAge), [profile, results, workouts, coachMaxAge])
   const groupOf = (basis: AxisBasis | null) => (basis ? pick(basis.label, locale) : null)
   const gapBasis = today.dimensions.find((d) => d.axisId === today.gap?.axisId)?.basis ?? null
   const discipline = disciplineById(profile.disciplineId)
@@ -59,14 +57,8 @@ export function PerformanceScreen() {
         <Panel float data-testid="perf-basis">
           <PanelHeader
             title={t('performance.basis.title')}
-            className="flex-wrap"
-            action={
-              <span className={cn('inline-flex items-center gap-1.5 rounded-pill bg-accent-quiet px-3 py-1 text-[12px] font-medium', confidenceTone(today.confidence.level))} data-testid="perf-confidence">
-                <ShieldCheck size={14} aria-hidden />
-                {t('performance.confidence', { level: t(`performance.level.${today.confidence.level}`) })}
-              </span>
-            }
           />
+          <p className="px-4 pb-2 text-[13px]" data-testid="perf-confidence">{t('performance.confidence', { line: basisLine(t, today.basis) })}</p>
           <dl className="px-4 pb-3 text-[14px]">
             {today.coverage && (
               <Row label={t('performance.basis.coverage')} value={t('athleteToday.coverage', { measured: today.coverage.measured, total: today.coverage.total })} testId="perf-coverage" />

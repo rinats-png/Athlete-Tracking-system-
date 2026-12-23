@@ -633,9 +633,11 @@
   },
   "coverage": {
     "title": "Testdekking",
-    "overall": "{{percent}} % over alle assen",
     "axisLabel": "Testdekking {{axis}}",
-    "explain": "De referentie is het aantal tests in de catalogus dat elke as voedt. Een totaalwaarde van 82 bij 40 % dekking is een andere uitspraak dan dezelfde waarde bij 100 % — ze berust op minder."
+    "explain": "De referentie is het aantal tests in de catalogus dat elke as voedt.",
+    "core": "{{measured}} van {{total}} kerntests van de sport gemeten in de laatste {{months}} maanden",
+    "tests_one": "{{count}} test gemeten",
+    "tests_other": "{{count}} tests gemeten"
   },
   "benchmark": {
     "band": "Prestatieband",
@@ -1837,13 +1839,7 @@
     }
   },
   "performance": {
-    "confidence": "Betrouwbaarheid van de gegevens: {{level}}",
-    "level": {
-      "HIGH": "hoog",
-      "MODERATE": "gemiddeld",
-      "LOW": "laag",
-      "INSUFFICIENT": "onvoldoende"
-    },
+    "confidence": "Databasis: {{line}}",
     "linksTitle": "Meer"
   },
   "checkin": {
@@ -2324,12 +2320,11 @@
       "title": "Eerst bekijken"
     },
     "reason": {
+      "declining_one": "Verloop daalt: {{test}}",
+      "declining_other": "Verloop daalt bij {{count}} tests",
       "no_assessment": "Nog geen meting",
       "overdue": "Meting achterstallig",
-      "overdueDays": "Meting {{days}} dagen achterstallig",
-      "thin_data": "Gegevens nog dun",
-      "declining_one": "Verloop daalt: {{test}}",
-      "declining_other": "Verloop daalt bij {{count}} tests"
+      "overdueDays": "Meting {{days}} dagen achterstallig"
     },
     "status": {
       "athletes_one": "{{count}} atleet",

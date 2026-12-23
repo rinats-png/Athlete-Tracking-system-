@@ -100,7 +100,7 @@ test.describe('Kein Gesamtwert (E05) und Datenlage (E11)', () => {
     await profilAngaben(page, 'Männlich', '1995-03-02')
     const nav = page.getByRole('navigation', { name: 'Hauptnavigation' })
     await nav.getByRole('button', { name: 'Leistung' }).click()
-    await expect(page.getByText('Datenlage: unzureichend')).toBeVisible()
+    await expect(page.getByTestId('perf-confidence')).toContainText(/Datenlage: (0 von \d+ Kerntests in den letzten 18 Monaten|0 Tests) gemessen/)
     await expect(page.getByText('0 von 6 Dimensionen')).toBeVisible()
 
     // Messen in drei verschiedenen Dimensionen.
@@ -109,7 +109,7 @@ test.describe('Kein Gesamtwert (E05) und Datenlage (E11)', () => {
     await messen(page, 'sprint_30m', [4.3])
 
     await nav.getByRole('button', { name: 'Leistung' }).click()
-    await expect(page.getByText('Datenlage: unzureichend')).toHaveCount(0)
+    await expect(page.getByTestId('perf-confidence')).not.toContainText(/Datenlage: 0 /)
 
     // Übersicht: kein Gesamtwert, und nichts verspricht ihn für weitere Messungen.
     await page.getByRole('link', { name: 'Ausführliche Übersicht' }).click()

@@ -10,6 +10,7 @@ import { HoldButton, LAND_BIG, LAND_HIDE, LockLayer, Segments, STAGE_BTN, STAGE_
 import { KydonArc } from '@/components/kydon/KydonFormen'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { findOpenOccurrence, openOccurrencesOn, planDayFor, shownBlock, type Occurrence } from '@/domain/trainingBlock'
+import { WithheldPlanNote } from '@/features/plan/WithheldPlanNote'
 import { lockedPlan, openPlan } from '@/domain/selfMadePlan'
 import { PlanLockedPage } from '@/features/plan/PlanLockedPage'
 import { NoPlanOff } from '@/features/plan/NoPlanOff'
@@ -515,6 +516,7 @@ function SessionPlayer() {
         <ReviewMark state={review} testId="player-unreviewed" />
         <InfoNote text={t('player.intro')} />
       </div>
+      <WithheldPlanNote planId={block.libraryPlanId} className="mb-4" />
       {run.conflict && <WorkoutConflict other={run.conflict} onReplace={() => run.replace()} onSaved={() => run.replace()} />}
       {open.length > 1 && (
         <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={t('player.pick')}>

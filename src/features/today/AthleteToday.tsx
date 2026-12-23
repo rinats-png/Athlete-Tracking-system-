@@ -16,7 +16,8 @@ import { DirectionNote } from '@/features/shared/DirectionNote'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { OverviewScreen } from '@/features/overview/OverviewScreen'
 import { CheckInPanel } from './CheckInPanel'
-import { athleteToday, type ConfidenceLevel } from '@/domain/performanceView'
+import { athleteToday } from '@/domain/performanceView'
+import { basisGaps } from '@/features/shared/basisLine'
 import { axisLabel } from '@/data/profileAxes'
 import { disciplineById } from '@/data/sportProfiles'
 import { getTest } from '@/data/testCatalog'
@@ -129,15 +130,12 @@ function MeasureCard({ titleAs }: { titleAs?: 'h2' | 'p' }) {
   )
 }
 
-export function confidenceTone(level: ConfidenceLevel): string {
-  return level === 'HIGH' ? 'text-accent-text' : level === 'MODERATE' ? 'text-ink' : 'text-ink-secondary'
-}
 
 function TodayWithData() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, workouts, trainingBlocks } = useAppData()
-  const today = useMemo(() => athleteToday({ profile: data.profile, results: data.results, workouts }), [data.profile, data.results, workouts])
+  const { data, coachMaxAge, workouts, trainingBlocks } = useAppData()
+  const today = useMemo(() => athleteToday({ profile: data.profile, results: data.results, workouts }, new Date(), coachMaxAge), [data.profile, data.results, workouts, coachMaxAge])
   const discipline = disciplineById(data.profile.disciplineId)
   const hour = new Date().getHours()
   const greeting = hour < 11 ? 'morning' : hour < 18 ? 'day' : 'evening'
@@ -229,7 +227,7 @@ function TodayWithData() {
         )}
 
         <div className="panel min-w-0 divide-y divide-line px-4">
-          <Row testId="today-confidence" to="/performance" lead={<RowThumb><Gauge aria-hidden /></RowThumb>} title={t('athleteToday.confidenceLabel')} value={<span className={cn('font-semibold', confidenceTone(today.confidence.level))}>{t(`performance.level.${today.confidence.level}`)}</span>} />
+          <Row testId="today-confidence" to="/performance" lead={<RowThumb><Gauge aria-hidden /></RowThumb>} title={t('athleteToday.confidenceLabel')} sub={basisGaps(t, today.basis.counts) || undefined} value={today.basis.sport ? t('athleteToday.coverage', { measured: today.basis.measured, total: today.basis.total }) : t('basis.tests', { count: today.basis.measured })} />
           <Row testId="today-event" to="/profil" lead={<RowThumb><Flag aria-hidden /></RowThumb>} title={eventLabel} value={today.event ? t('athleteToday.event.daysShort', { count: today.event.daysLeft }) : undefined} />
           <Row testId="today-minutes" to="/training" lead={<RowThumb><Clock aria-hidden /></RowThumb>} title={t('athleteToday.hero.activeMinutes')} value={minutes != null ? `${minutes}` : '–'} />
         </div>

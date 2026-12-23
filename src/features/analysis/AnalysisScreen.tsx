@@ -3,8 +3,10 @@ import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ArrowDown, ArrowRight, ArrowUp, Minus } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
-import { ConfidencePanel } from './ConfidencePanel'
+import { BasisPanel } from './BasisPanel'
+import { basisSummary } from '@/domain/performanceView'
 import { CoveragePanel } from './CoveragePanel'
+import { coverageLine } from '@/features/shared/coverageLine'
 import { MIN_AXES_FOR_FINDINGS, unratedAxesBlocking } from '@/domain/performanceScore'
 import { InsightsPanel } from './InsightsPanel'
 import { FlagList } from './FlagList'
@@ -12,7 +14,6 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import {
   baselineComparisons,
   compareAssessments,
-  confidenceScore,
   latestComparablePair,
   testTrend,
   type Trend,
@@ -51,9 +52,9 @@ import { ratingContextOf } from '@/domain/referenceSelection'
 export function AnalysisDeepDive() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data } = useAppData()
+  const { data, coachMaxAge } = useAppData()
 
-  const confidence = useMemo(() => confidenceScore(data.results, new Date(), data.profile), [data.results, data.profile])
+  const basis = useMemo(() => basisSummary(data.profile.disciplineId, data.results, ratingContextOf(data.profile), new Date(), coachMaxAge), [data.results, data.profile, coachMaxAge])
   const axes = useMemo(() => radarProfile(data.results, 'population', new Date(), data.profile.disciplineId, ratingContextOf(data.profile)), [
     data.results,
     data.profile,
@@ -92,8 +93,8 @@ export function AnalysisDeepDive() {
   return (
     <>
       <div className="grid gap-4 md:grid-cols-2 hyphens-auto [overflow-wrap:anywhere] [&>*]:min-w-0">
-        <ConfidencePanel confidence={confidence} />
-        <CoveragePanel coverage={coverage} />
+        <BasisPanel basis={basis} />
+        <CoveragePanel coverage={coverage} headline={coverageLine(t, data.profile.disciplineId, data.results)} />
       </div>
       {unmeasured.length > 0 && (
         <p className="mt-3 text-[13px] leading-relaxed text-ink-secondary" data-testid="axes-unmeasured">

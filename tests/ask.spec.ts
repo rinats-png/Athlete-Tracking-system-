@@ -48,7 +48,7 @@ test.describe('Fragen an KYDON: Fachlogik', () => {
     expect(answer('changed', input, asOf).facts.map((f) => f.key)).toEqual(['noneProven'])
     expect(answer('overdue', input, asOf).facts.map((f) => f.key)).toEqual(['remindersOff'])
     expect(answer('methods', input, asOf).facts.map((f) => f.key)).toEqual(['noRepeats'])
-    expect(answer('confidence', input, asOf).facts[0]).toEqual({ key: 'level', params: { level: 'INSUFFICIENT', score: 0 } })
+    expect(answer('confidence', input, asOf).facts[0]).toMatchObject({ key: 'basis', params: { measured: 0 } })
     expect(answer('whyUnchanged', { ...input, testSlug: 'grip_strength' }, asOf).empty).toBe(true)
   })
 

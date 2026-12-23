@@ -4,12 +4,11 @@ import type { ValidatedReadiness } from '@/lib/store/schema'
 import { cn } from '@/lib/utils'
 
 /**
- * Selbsteinschätzung als Komponenten, die Zusammenfassung darunter
- * (Master-Spezifikation D5).
+ * Selbsteinschätzung als Komponenten (Master-Spezifikation D5).
  *
  * Jede Angabe steht einzeln mit Rohwert und Lage auf ihrer eigenen Skala.
- * Die 0–100-Zahl folgt klein und sagt, woraus sie besteht — «72 % aus 6
- * Angaben, gleich gewichtet» —, damit niemand sie für eine Messung hält.
+ * Eine Zusammenfassung als Zahl gibt es nicht (Doktrin §9), nur die Anzahl
+ * der beantworteten Fragen.
  */
 export function ReadinessBreakdown({
   readiness,
@@ -59,12 +58,7 @@ export function ReadinessBreakdown({
           {t(ageYears != null && ageYears < 18 ? 'readiness.sleepRuleMinor' : 'readiness.sleepRule')}
         </p>
       )}
-      {score.score != null && (
-        <p className="mt-1.5 text-[12px] text-ink-muted">
-          {t('readiness.summary')}: <span className="readout tabular-nums text-ink-secondary">{score.score} %</span>{' '}
-          · {t('readiness.summaryBasis', { count: score.answered })}
-        </p>
-      )}
+      <p className="mt-1.5 text-[12px] text-ink-muted">{t('readiness.basis', { answered: score.answered, total: score.total })}</p>
     </div>
   )
 }

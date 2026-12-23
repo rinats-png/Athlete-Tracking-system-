@@ -219,7 +219,7 @@ test.describe('Zuweisung: Trainer', () => {
     const dir = new URL('../src/data/library/', import.meta.url)
     const read = <T,>(f: string) => JSON.parse(readFileSync(new URL(f, dir), 'utf8')) as T
     const index = read<ProgramIndex>('programIndex.json')
-    const plan = index.plans.find((p) => p.plan_id === 'PLN_HYROX_PERF_12W')!
+    const plan = index.plans.find((p) => p.plan_id === 'PLN_HYROX_BASE_8W')!
     const block = materializePlan(plan, read<PlanWeek[]>(`plans/${plan.plan_id}.json`), index, read<LibraryExercise[]>('exerciseRegistry.json'), { id: 'x', startDay: '2026-10-05', now: '2026-10-05T08:00:00.000Z', disciplineId: null })
     const vorgaben = (b: StoredTrainingBlock) => b.sessions.map((s) => ({ day: s.day, week: s.weekFrom, kind: s.kind, title: s.title, note: s.note, ruleId: s.ruleId, minutes: s.plannedDurationMin, blocks: s.blocks }))
     const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1') as string).athletes[0].trainingBlocks as StoredTrainingBlock[])
@@ -261,6 +261,36 @@ test.describe('Zuweisung: Trainer', () => {
     expect(back).toMatchObject({ assignmentId: AID, libraryPlanId: plan.plan_id, libraryVersion: plan.version })
     expect(vorgaben(back)).toEqual(vorgaben(block))
     expect(back.sessions.map((s) => s.id)).toEqual(block.sessions.map((_, i) => `11111111-${i}`))
+  })
+
+  test('Zurückgehaltener Plan: weder zuweisen noch annehmen, das Angebot bleibt stehen', async ({ page }) => {
+    const dir = new URL('../src/data/library/', import.meta.url)
+    const read = <T,>(f: string) => JSON.parse(readFileSync(new URL(f, dir), 'utf8')) as T
+    const index = read<ProgramIndex>('programIndex.json')
+    const plan = index.plans.find((p) => p.plan_id === 'PLN_PL_PEAK_8W')!
+    const block = materializePlan(plan, read<PlanWeek[]>(`plans/${plan.plan_id}.json`), index, read<LibraryExercise[]>('exerciseRegistry.json'), { id: 'x', startDay: '2026-10-05', now: '2026-10-05T08:00:00.000Z', disciplineId: null })
+    const handlers: { links: unknown[]; offers: unknown[] } = { links: [{ athlete_id: 'ath-1', athletes: { first_name: 'Liam', last_name: 'K', user_id: 'u1' } }], offers: [offerRow({ payload: JSON.parse(exportPlan(block)) })] }
+    const calls = await signedIn(page, handlers)
+    await openDemo(page)
+    await page.evaluate((b) => {
+      const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+      d.athletes[0].trainingBlocks = [b]
+      localStorage.setItem('kydon.data.v1', JSON.stringify(d))
+    }, block as unknown)
+    await page.goto('/plan/zuweisen', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId('assign-athlete-ath-1').click()
+    await page.getByTestId('assign-consent').check()
+    await expect(page.getByTestId('assign-withheld')).toContainText('14 Tage')
+    await expect(page.getByTestId('assign-send')).toBeDisabled()
+
+    await noBlock(page)
+    await page.goto('/plan', { waitUntil: 'domcontentloaded' })
+    await page.getByTestId(`offer-open-${AID}`).click()
+    await page.getByTestId(`offer-accept-${AID}`).click()
+    await expect(page.getByRole('main')).toContainText('Dieser Plan ist zurückgehalten, bis eine Fachperson ihn geprüft hat.')
+    await expect(page.getByTestId(`offer-${AID}`)).toBeVisible()
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1') as string).athletes[0].trainingBlocks)).toEqual([])
+    expect(calls.filter((c) => c.url.includes('/rpc/offer_plan_assignment'))).toEqual([])
   })
 
   test('Zuweisungen mit Status und offenen Freigaben; Fortschritt nur, wenn «erledigt» freigegeben ist', async ({ page }) => {

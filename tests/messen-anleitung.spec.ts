@@ -76,7 +76,9 @@ for (const [width, scale] of [[320, 100], [320, 200]]) {
       await page.addStyleTag({ content: `html { font-size: ${scale}% }` })
       // Nur der Inhalt: die Kopfzeile der App läuft bei 200 % auf jeder Seite über.
       const over = await page.evaluate(() =>
-        [...document.querySelectorAll('main *')].filter((n) => n.getBoundingClientRect().right > innerWidth + 1).map((n) => n.outerHTML.slice(0, 100)))
+        // Nicht mitgezählt: Inhalt zugeklappter Aufklapper und das Innere eines Rollbereichs (er rollt selbst).
+        [...document.querySelectorAll('main *')].filter((n) => !n.matches('details:not([open]) > :not(summary), details:not([open]) > :not(summary) *, .scroll-hint *'))
+          .filter((n) => n.getBoundingClientRect().right > innerWidth + 1).map((n) => n.outerHTML.slice(0, 100)))
       expect(over, path).toEqual([])
     }
   })

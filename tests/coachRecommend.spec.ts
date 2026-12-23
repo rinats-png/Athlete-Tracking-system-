@@ -16,7 +16,7 @@ const index = JSON.parse(readFileSync(new URL('../src/data/library/programIndex.
 const ASOF = new Date('2026-10-27T00:00:00Z')
 const daysAgo = (n: number) => new Date(ASOF.getTime() - n * 86_400_000).toISOString()
 const result = (slug: string, age: number): StoredResult => ({ id: `${slug}-${age}`, testSlug: slug, performedAt: daysAgo(age), score: 10, values: {}, metrics: {} }) as unknown as StoredResult
-const gate = (open: boolean): GateResult => ({ rows: [], requiredTotal: 2, requiredOk: open ? 2 : 1, missing: [], overall: 'MODERATE', level: open ? 'PRESCRIBE' : 'ANALYZE', open })
+const gate = (open: boolean): GateResult => ({ rows: [], requiredTotal: 2, requiredOk: open ? 2 : 1, missing: [], level: open ? 'PRESCRIBE' : 'ANALYZE', open })
 const row = (dimension: RequirementRow['dimension'], open = true, measurements = 2): RequirementRow => ({ axisId: String(dimension), dimension, requirement: 0.9, score: 40, open, measurements, measured: true, evidence: 'weak' })
 const gap = (rows: RequirementRow[]): RequirementGap => ({ disciplineId: 'hyrox', ranked: rows, unmeasured: [], unweighted: [], openCount: rows.length })
 
@@ -87,6 +87,9 @@ test.describe('KYDON-Coach: Fachlogik', () => {
     expect(coachRecommendation(base({ results: [...fresh.slice(1), result(coreSlugs(hyrox)[0], 200)] })).status).toBe('tests_missing')
   })
 
+  // Der echte Plan ist zurückgehalten; die Auswahlregel prüft eine Kopie unter anderer Kennung.
+  const withSpecific = index.plans.map((p) => (p.plan_id === 'PLN_HYROX_PERF_12W' ? { ...p, plan_id: 'ZZ_HYROX_PERF' } : p))
+
   test('HYROX ohne Wettkampf: Grundlagenplan der Sportart, mit Begründung und Prüfstatus', () => {
     const r = coachRecommendation(base())
     expect(r.status).toBe('ready')
@@ -101,15 +104,15 @@ test.describe('KYDON-Coach: Fachlogik', () => {
 
   test('Wettkampf in 10 Wochen: Plan der spezifischen Phase; zu lange Pläne werden zurückgestellt', () => {
     const comp = new Date(ASOF.getTime() + 70 * 86_400_000).toISOString().slice(0, 10)
-    const r = coachRecommendation(base({ competitionDay: comp }))
-    expect(r.best!.plan.plan_id).toBe('PLN_HYROX_PERF_12W')
+    const r = coachRecommendation(base({ competitionDay: comp, plans: withSpecific }))
+    expect(r.best!.plan.plan_id).toBe('ZZ_HYROX_PERF')
     expect(r.best!.warnings.map((w) => w.code)).toContain('too_long')
     expect(r.best!.reasons.map((w) => w.code)).toContain('phase_event')
   })
 
   test('Zeit und Trainingsalter: weniger Einheiten und Einsteiger zählen; was nicht passt, steht als Hinweis', () => {
-    const r = coachRecommendation(base({ sessionsPerWeek: 3, trainingAgeYears: 0.5 }))
-    const perf = [r.best!, ...r.alternatives].find((x) => x.plan.plan_id === 'PLN_HYROX_PERF_12W')
+    const r = coachRecommendation(base({ sessionsPerWeek: 3, trainingAgeYears: 0.5, plans: withSpecific }))
+    const perf = [r.best!, ...r.alternatives].find((x) => x.plan.plan_id === 'ZZ_HYROX_PERF')
     if (perf) expect(perf.warnings.map((w) => w.code)).toEqual(expect.arrayContaining(['time_over', 'level_high']))
     expect(r.best!.warnings.map((w) => w.code)).not.toContain('level_high')
   })

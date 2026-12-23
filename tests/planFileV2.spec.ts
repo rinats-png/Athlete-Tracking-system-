@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { withheldReason } from '../src/domain/withheldPlans'
 import { readFileSync } from 'node:fs'
 import { TRAINING_RULES } from '../src/data/trainingRules'
 import { applyAdjustment, applySubstitution, proposeAdjustment } from '../src/domain/adaptation'
@@ -64,6 +65,22 @@ test.describe('Plandatei Fassung 2: alle Bibliothekspläne hin und zurück', () 
       expect(file.length, p.plan_id).toBeLessThanOrEqual(MAX_CONTENT_CHARS)
       expect(new TextEncoder().encode(JSON.stringify(JSON.parse(file), null, 1)).length, p.plan_id).toBeLessThan(PLAN_FILE_MAX_BYTES)
 
+      const count = (list: StoredTrainingBlock['sessions'][number]['blocks']) => {
+        for (const part of list) {
+          if (part.type === 'library_conditioning') counted.conditioning++
+          if (part.type !== 'library_exercise') continue
+          if (part.restS != null) counted.rest++
+          if (part.rpe != null) counted.rpe++
+          if (part.reps != null && /\d\s*(min|s|sek|sec|m|km)\b/i.test(part.reps)) counted.timeOrDistance++
+        }
+      }
+      // Zurückgehaltene Pläne kommen nicht mehr an (tests/plaeneZurueckgehalten.spec.ts); die Datei trägt sie weiter verlustfrei.
+      if (withheldReason(p.plan_id)) {
+        expect(importPlan(file, ctx({ library: libOf(p.plan_id) })), p.plan_id).toEqual({ ok: false, error: 'withheld' })
+        count(parts(sender))
+        continue
+      }
+
       const back = ok(importPlan(file, ctx({ library: libOf(p.plan_id) })))
       expect(back.report, p.plan_id).toMatchObject({ fromLibrary: sender.sessions.length, skipped: 0, unknownRules: 0 })
       expect(targets(back.block), p.plan_id).toEqual(targets(sender))
@@ -76,13 +93,7 @@ test.describe('Plandatei Fassung 2: alle Bibliothekspläne hin und zurück', () 
       expect(targets(assigned.block), p.plan_id).toEqual(targets(sender))
       expect(assigned.block.sessions.map((s) => s.id)).toEqual(sender.sessions.map((_, i) => `11111111-${i}`))
 
-      for (const part of parts(back.block)) {
-        if (part.type === 'library_conditioning') counted.conditioning++
-        if (part.type !== 'library_exercise') continue
-        if (part.restS != null) counted.rest++
-        if (part.rpe != null) counted.rpe++
-        if (part.reps != null && /\d\s*(min|s|sek|sec|m|km)\b/i.test(part.reps)) counted.timeOrDistance++
-      }
+      count(parts(back.block))
     }
     expect(counted).toEqual({ conditioning: 306, timeOrDistance: 196, rest: 1783, rpe: 1746 })
   })

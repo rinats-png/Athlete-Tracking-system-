@@ -1,10 +1,7 @@
 import { getTest } from '@/data/testCatalog'
-import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
-import { assessQuality, type QualityPerson } from '@/domain/dataQuality'
-import { coveredDimensions } from '@/domain/assessment'
 import { comparableDevice, comparableResults, dailyResults, hasRatioScale, MIN_POINTS_FOR_VERDICT, readingStep, underSameConditions, type JudgedComparison } from '@/domain/change'
 import { studentT975, studentTTwoSided } from '@/domain/studentT'
-import type { PerformanceDimension, TrendPoint } from '@/types/domain'
+import type { TrendPoint } from '@/types/domain'
 import type { StoredResult } from '@/lib/store/localStore'
 
 /**
@@ -222,98 +219,10 @@ export interface AssessmentComparisonRow {
   judged: JudgedComparison | null
 }
 
-// --- Belastbarkeit des Profils ----------------------------------------------
-
-export interface ConfidenceComponent {
-  key: 'coverage' | 'recency' | 'quality' | 'depth'
-  /** 0–1. */
-  value: number
-  /** Menschenlesbarer Beleg, z. B. „4 von 6 Achsen“. */
-  detail: Record<string, number>
-}
-
-export interface ConfidenceScore {
-  /** 0–100. Nur die Summe der offengelegten Komponenten, kein Geheimrezept. */
-  score: number
-  components: ConfidenceComponent[]
-}
-
 /** Ab wann eine Messung als veraltet gilt (Monate). */
 export const RECENCY_FULL_DAYS = 90
 export const RECENCY_ZERO_DAYS = 540
 
-/**
- * Wie belastbar ist das Profil?
- *
- * Vier offengelegte Komponenten zu gleichen Teilen. Bewusst kein gewichtetes
- * Modell: eine Gewichtung, die niemand begründen kann, ist eine erfundene
- * Genauigkeit. Wer den Wert nicht nachrechnen kann, soll ihm nicht glauben
- * müssen — deshalb liefert die Funktion die Bestandteile mit.
- */
-export function confidenceScore(
-  results: StoredResult[],
-  asOf: Date = new Date(),
-  person?: QualityPerson,
-): ConfidenceScore {
-  const scored = results.filter((r) => r.score != null)
-
-  // 1. Abdeckung: wie viele der sechs Achsen sind überhaupt belegt?
-  const covered = coveredDimensions(scored).length
-  const coverage = covered / PERFORMANCE_DIMENSIONS.length
-
-  // 2. Aktualität: wie alt ist die jüngste Messung?
-  const latest = scored.reduce<string | null>(
-    (acc, r) => (acc == null || r.performedAt > acc ? r.performedAt : acc),
-    null,
-  )
-  const ageDays =
-    latest == null
-      ? Infinity
-      : Math.max(0, (asOf.getTime() - new Date(latest).getTime()) / 86_400_000)
-  const recency =
-    ageDays <= RECENCY_FULL_DAYS
-      ? 1
-      : ageDays >= RECENCY_ZERO_DAYS
-        ? 0
-        : 1 - (ageDays - RECENCY_FULL_DAYS) / (RECENCY_ZERO_DAYS - RECENCY_FULL_DAYS)
-
-  // 3. Qualität: Anteil der Messungen ohne Vorbehalt.
-  const valid = scored.filter((r) => assessQuality(r, person).status === 'valid').length
-  const quality = scored.length === 0 ? 0 : valid / scored.length
-
-  // 4. Tiefe: gibt es je Achse mehr als eine Messung? Ein einzelner Wert je
-  //    Achse ist ein Schnappschuss, kein Profil.
-  const perDimension = new Map<PerformanceDimension, number>()
-  for (const result of scored) {
-    const test = getTest(result.testSlug)
-    if (!test) continue
-    for (const dimension of Object.keys(test.dimensionMetrics) as PerformanceDimension[]) {
-      perDimension.set(dimension, (perDimension.get(dimension) ?? 0) + 1)
-    }
-  }
-  const deepEnough = [...perDimension.values()].filter((count) => count >= 2).length
-  const depth = covered === 0 ? 0 : deepEnough / PERFORMANCE_DIMENSIONS.length
-
-  const components: ConfidenceComponent[] = [
-    { key: 'coverage', value: coverage, detail: { covered, total: PERFORMANCE_DIMENSIONS.length } },
-    {
-      key: 'recency',
-      value: recency,
-      detail: { days: Number.isFinite(ageDays) ? Math.round(ageDays) : -1 },
-    },
-    { key: 'quality', value: quality, detail: { valid, total: scored.length } },
-    {
-      key: 'depth',
-      value: depth,
-      detail: { deepEnough, total: PERFORMANCE_DIMENSIONS.length },
-    },
-  ]
-
-  const score = Math.round(
-    (components.reduce((sum, c) => sum + c.value, 0) / components.length) * 100,
-  )
-  return { score, components }
-}
 
 // Erst mit den Bildschirmen gebraucht, steht darum ausserhalb des Startpakets: `analyticsCompare.ts`.
 export { baselineComparisons, compareAssessments, latestComparablePair, resultPercentile } from './analyticsCompare'

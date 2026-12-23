@@ -84,7 +84,7 @@ test('Entscheidungsverlauf: Punkt am Messtag', () => {
 test('CMJ und SJ desselben Ortstags zählen zusammen', () => {
   const early = new Date(`${DAY}T09:00:00`).toISOString()
   const late = new Date(`${DAY}T15:00:00`).toISOString()
-  const r = (slug: string, performedAt: string, cm: number) => res(slug, { performedAt, metrics: { jumpHeightCm: cm } })
+  const r = (slug: string, performedAt: string, cm: number) => res(slug, { performedAt, metrics: { jumpHeightCm: cm }, protocol: { version: null, method: 'force_plate', tester: '', deviation: '', abortReason: '', invalidAttempts: [] } })
   expect(eurReadout([r('countermovement_jump', early, 40), r('squat_jump', late, 36)])).not.toBeNull()
 })
 

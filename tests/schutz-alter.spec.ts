@@ -128,8 +128,10 @@ test('Ernährung, Erwachsene: beobachteter Umsatz aus denselben Daten', async ({
 test('Programmseite, Erwachsene: der Verpflegungssatz bleibt', async ({ page }) => {
   test.skip(!PLAN_ON || PLAN_LIVE, 'ungeprüfte Bibliothekspläne sind im Betrieb gesperrt')
   await asAthlete(page, `${year - 30}-01-01`)
-  await page.goto('/plan/programme/PLN_HYROX_PERF_12W', { waitUntil: 'domcontentloaded' })
-  await expect(page.locator('main')).toContainText('Koffein nur individuell erprobt')
+  // Der einzige Plan mit Stoffnamen ist zurückgehalten: die Regel gilt weiter, die Seite zeigt ein anderer Plan.
+  expect(showsFuelNote('PLN_HYROX_PERF_12W', `${year - 30}-01-01`, TODAY)).toBe(true)
+  await page.goto('/plan/programme/PLN_HYROX_BASE_8W', { waitUntil: 'domcontentloaded' })
+  await expect(page.locator('main')).toContainText(index.plans.find((p) => p.plan_id === 'PLN_HYROX_BASE_8W')!.fuel_note)
 })
 
 test('Programmseite Kampfsport: der schützende Satz zur Gewichtsklasse bleibt auch unter 18', async ({ page }) => {

@@ -1,4 +1,5 @@
 import { PersonName } from './PersonName'
+import { basisLine, thinKey } from '@/features/shared/basisLine'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
@@ -36,14 +37,14 @@ const PAGE = 50
  */
 export function CoachDashboard({ locale }: { locale: AppLocale }) {
   const { t } = useTranslation()
-  const { athletes, activeAthleteId, switchAthlete } = useAppData()
+  const { athletes, coachMaxAge, activeAthleteId, switchAthlete } = useAppData()
   const navigate = useNavigate()
   const [onlyAttention, setOnlyAttention] = useState(false)
 
   const [limit, setLimit] = useState(PAGE)
 
   const rows = useMemo(() => {
-    const all = athleteRows(athletes)
+    const all = athleteRows(athletes, new Date(), coachMaxAge)
     return [...all].sort((a, b) => {
       if (b.attention.length !== a.attention.length) return b.attention.length - a.attention.length
       return a.name.localeCompare(b.name)
@@ -170,6 +171,7 @@ function Row({
         <span className="block text-[12px] text-ink-muted">
           {t('coachDash.results', { count: row.resultCount })}
         </span>
+        <span className="block text-[12px] text-ink-muted">{basisLine(t, row.basis)}</span>
       </th>
       <td className="px-4 py-2.5">
         {/* Richtung über Symbol UND Text — nie über Farbe allein. */}
@@ -219,7 +221,7 @@ function Row({
             {row.attention.map((reason) => (
               <li key={reason} className="flex items-start gap-1.5 text-[12px] text-warning">
                 <TriangleAlert size={12} className="mt-0.5 shrink-0" aria-hidden />
-                {t(`coachDash.reason.${reason}`)}
+                {reason === 'thin_data' && row.basis.thinGap ? t(thinKey(row.basis.thinGap, row.basis.sport)) : t(`coachDash.reason.${reason}`)}
               </li>
             ))}
           </ul>

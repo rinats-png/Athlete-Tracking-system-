@@ -14,7 +14,7 @@ import { metricLabelKey } from '@/domain/metricLabel'
 import { CRITICAL_SPEED_SOURCE, criticalSpeed, criticalSpeedIssue, moduleReadout, type MetricReadout } from '@/domain/sportModule'
 import { getTest } from '@/data/testCatalog'
 import type { SportCategoryId } from '@/data/sportProfiles'
-import { eurReadout, speedReserveReadout } from '@/domain/combinedMetrics'
+import { eurMethodMissing, eurReadout, speedReserveReadout } from '@/domain/combinedMetrics'
 import { csIntensityDomains } from '@/domain/fieldPhysiology'
 import { formulaFor } from '@/domain/formulaRegistry'
 
@@ -54,6 +54,7 @@ export function SportModuleScreen() {
   const csIssue = category === 'running' || category === 'triathlon' ? criticalSpeedIssue(data.results) : null
   const reserve = useMemo(() => speedReserveReadout(data.results), [data.results])
   const eur = useMemo(() => eurReadout(data.results), [data.results])
+  const eurNoMethod = useMemo(() => eurMethodMissing(data.results), [data.results])
   const domains = cs ? csIntensityDomains(cs.speed) : null
 
   if (!readout) {
@@ -152,7 +153,7 @@ export function SportModuleScreen() {
         </Panel>
       )}
 
-      {(reserve || eur) && (
+      {(reserve || eur || eurNoMethod) && (
         <Panel className="mt-4" data-testid="combined-metrics">
           <PanelHeader title={t('sportModule.combined')} note={t('sportModule.combinedSub')} />
           <ul className="divide-y divide-line px-4 text-[13px] leading-relaxed">
@@ -178,6 +179,9 @@ export function SportModuleScreen() {
                   {t('formulaText.speed_reserve_ratio.formula')} — {formulaFor('speed_reserve_ratio')?.reference}
                 </p>
               </li>
+            )}
+            {eurNoMethod && (
+              <li className="py-3 text-ink-secondary" data-testid="eur-no-method">{t('sportModule.eurNoMethod')}</li>
             )}
             {eur && (
               <li className="py-3" data-testid="eur">

@@ -74,7 +74,7 @@ export const PROGRAM_TESTS: TestBlueprint[] = [
     slug: 'strength_10rm',
     primaryMetric: 'total10RmKg',
     primaryUnit: 'kg',
-    fields: [kg('squat10RmKg'), kg('press10RmKg'), variantField('pressExercise')],
+    fields: [kg('squat10RmKg'), kg('press10RmKg'), variantField('squatExercise'), variantField('pressExercise')],
     protocol: { mode: 'attempts', attempts: 3 },
     requiresBodyWeight: false,
     derivedMetrics: ['total10RmKg'],

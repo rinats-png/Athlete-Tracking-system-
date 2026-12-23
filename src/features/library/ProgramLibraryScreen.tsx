@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { ChevronRight } from 'lucide-react'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
+import { withheldReason } from '@/domain/withheldPlans'
 import { planMode } from '@/domain/planMode'
 import { FIT_ORDER, GOAL_OF_FAMILY, libraryPlanUsable, planFit, type PlanFit } from '@/domain/library'
 import { PLAN_TEMPLATES } from '@/data/planTemplates'
@@ -58,7 +59,8 @@ export function ProgramLibraryScreen() {
     }))
     return [...lib, ...tpl].sort((a, b) => (a.fit && b.fit ? FIT_ORDER[a.fit] - FIT_ORDER[b.fit] : 0))
   }, [index, discipline, t])
-  const hidden = index?.plans.some((p) => !libraryPlanUsable(p, index.methodRules, planMode(import.meta.env?.VITE_TRAINING_PLAN)))
+  const hidden = index?.plans.some((p) => !withheldReason(p.plan_id) && !libraryPlanUsable(p, index.methodRules, planMode(import.meta.env?.VITE_TRAINING_PLAN)))
+  const withheld = (index?.plans ?? []).flatMap((p) => { const why = withheldReason(p.plan_id); return why ? [{ id: p.plan_id, title: p.title, why }] : [] })
   const goals = useMemo(() => [...new Set(items.map((i) => i.goal))], [items])
 
   if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
@@ -93,6 +95,19 @@ export function ProgramLibraryScreen() {
           </li>
         ))}
       </ul>
+      {withheld.length > 0 && (
+        <section className="mt-5" data-testid="prog-withheld">
+          <h2 className="text-[16px] font-semibold">{t('prog.withheld.title')}</h2>
+          <ul className="mt-2 divide-y divide-line border-y border-line">
+            {withheld.map((p) => (
+              <li key={p.id} className="py-3" data-testid={`prog-withheld-${p.id}`}>
+                <p className="text-[14px] font-semibold">{p.title}</p>
+                <p className="mt-0.5 text-[13px] text-ink-secondary">{t('prog.withheld.body')} {t(`prog.withheld.why.${p.why}`)}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <p className="mt-4">
         <Link to="/plan/vorlagen" data-testid="prog-own-templates" className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">{t('prog.ownTemplates')}</Link>
       </p>

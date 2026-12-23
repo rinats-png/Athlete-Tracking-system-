@@ -633,9 +633,11 @@
   },
   "coverage": {
     "title": "Testtäckning",
-    "overall": "{{percent}} % över alla axlar",
     "axisLabel": "Testtäckning {{axis}}",
-    "explain": "Referensen är antalet tester i katalogen som matar varje axel. Ett totalvärde på 82 vid 40 % täckning är en annan utsaga än samma värde vid 100 % — det vilar på mindre."
+    "explain": "Referensen är antalet tester i katalogen som matar varje axel.",
+    "core": "{{measured}} av {{total}} kärntester för sporten mätta de senaste {{months}} månaderna",
+    "tests_one": "{{count}} test mätt",
+    "tests_other": "{{count}} tester mätta"
   },
   "benchmark": {
     "band": "Prestationsband",
@@ -1837,13 +1839,7 @@
     }
   },
   "performance": {
-    "confidence": "Datatillförlitlighet: {{level}}",
-    "level": {
-      "HIGH": "hög",
-      "MODERATE": "medel",
-      "LOW": "låg",
-      "INSUFFICIENT": "otillräcklig"
-    },
+    "confidence": "Dataunderlag: {{line}}",
     "linksTitle": "Mer"
   },
   "checkin": {
@@ -2324,12 +2320,11 @@
       "title": "Titta först"
     },
     "reason": {
+      "declining_one": "Utveckling sjunker: {{test}}",
+      "declining_other": "Utveckling sjunker i {{count}} tester",
       "no_assessment": "Ingen mätning ännu",
       "overdue": "Mätning försenad",
-      "overdueDays": "Mätning försenad i {{days}} dagar",
-      "thin_data": "Data fortfarande tunna",
-      "declining_one": "Utveckling sjunker: {{test}}",
-      "declining_other": "Utveckling sjunker i {{count}} tester"
+      "overdueDays": "Mätning försenad i {{days}} dagar"
     },
     "status": {
       "athletes_one": "{{count}} atlet",
