@@ -39,7 +39,23 @@ Viertel erscheinen nur bei Pratt und im Wettkampffeld, nie bei modellierten Wert
 | ohne Geschlecht und Alter | kein Vergleich | richtig |
 
 FMS: Mit 17 Jahren, als Mann mit 45 und ohne passendes Geschlecht erscheint nichts. Eine Frau von 60 Jahren sieht die Werte der Studentinnen (Punkt 1).
-Nicht am Bildschirm gesehen: Wettkampffeld, Traineransicht, andere Sprachen.
+
+### Nachtrag: Wettkampffeld, Traineransicht, Englisch und Französisch
+
+Vier weitere Personen, jede auf Deutsch, Englisch und Französisch, Ansicht am Telefon.
+
+| Fall | Erscheint | Urteil |
+|---|---|---|
+| Wettkampffeld, Kniebeuge, Mann, 25 Jahre, 83 kg: 215 und 260 kg | «Zweites Viertel von oben», Perzentil 50 bis 75; «Oberstes Viertel», über 95; nie eine Stufe | richtig, passt zur Auswertungsdatei (195, 217,5 und 250 kg) |
+| Kreuzheben ausserhalb des Wettkampfs | kein Vergleich mit dem Wettkampffeld | richtig |
+| Griffkraft stehend, 60 kg und 31,5 kg | Viertel mit Hinweis «empirisch» und auf die Versuchszahl | richtig |
+| Griffkraft sitzend, VO₂max auf dem Fahrrad | als modelliert gekennzeichnet, ohne Viertel | richtig |
+| Klimmzüge mit 72 Jahren | kein Vergleich | richtig |
+| FMS, Frau, 22 Jahre | beide Beobachtungsgruppen, ohne Note | richtig |
+| Trainerbereich: Übersicht, Team, Vergleich, Wochenbericht, Gruppenbericht, Heatmap, Nachweis | keine Perzentile, Viertel oder Stufen aus Referenzen, nur Anteile an der eigenen Bestleistung | richtig |
+
+Englisch und Französisch sagen in den geänderten Texten dasselbe wie Deutsch. Kein Text läuft über den Rand.
+Nicht gesehen: Testtag, Gruppentest und Kiosk mit gespeicherten Ergebnissen, die übrigen fünf Sprachen, grosse Bildschirme.
 
 ## Befunde
 
@@ -51,6 +67,7 @@ Nicht am Bildschirm gesehen: Wettkampffeld, Traineransicht, andere Sprachen.
 
 Kleiner:
 
+- Heatmap, Bericht und Übersicht schreiben «ohne Referenz», auch wenn am Ergebnis ein Vergleich steht (Wettkampffeld, modellierte Werte). Richtig wäre «ohne Einstufung», wie es der Hinweis darüber schon sagt.
 - `PerformanceScreen.tsx:43` kann noch einen einzelnen Rang schreiben. Heute erreicht ihn kein Eintrag, Entscheid 02 schliesst ihn aber aus.
 - Bei Tomkinson sagt die App «statistisches Modell», nicht, dass die Einzelwerte simuliert sind.
 - `QUARTILPRUEFUNG.md` und `quartilpruefung.json` sind verlinkt, liegen aber nicht auf dem Zweig.
@@ -59,4 +76,4 @@ Kleiner:
 ## Prüfläufe
 
 Typprüfung und Bau ohne Fehler, sieben Sprachdateien stimmig. Betroffene Prüffälle: 733 bestanden, 5 übersprungen, 4 fehlgeschlagen.
-Dieselben vier scheitern auch ohne diesen Zweig (drei in `intro.spec.ts`, einer in `umbau-w3-diagnostikpfad.spec.ts`). Die Ursache habe ich nicht untersucht.
+Die vier (drei in `intro.spec.ts`, einer in `umbau-w3-diagnostikpfad.spec.ts`) lagen an meinem Bau ohne die Schalter und die Platzhalter-Adresse des Prüfbaus. Mit `scripts/cloud/bau.sh` gebaut laufen beide Dateien ohne Fehlschlag: 16 bestanden, 4 übersprungen.
