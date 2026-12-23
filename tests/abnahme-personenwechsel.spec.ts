@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { openGuest } from './helpers'
 import { ACTIVE_OBSERVATIONS } from '../src/data/observations'
@@ -167,7 +168,7 @@ test('Rolle «Beides»: Eingabe im Trainerbereich steht nicht im eigenen Bereich
 })
 
 /** Alle Bildschirme mit eigener Eingabe oder Messung einer Person; der Trainerbereich führt mehrere zugleich. */
-const EINE_PERSON = ['/tests/grip_strength', '/tests/cooper_12min', '/tagebuch', '/ernaehrung', '/fuel', '/gesundheit', '/peakweek', '/cockpit', '/beobachtung', '/training', '/training/laufanalyse', '/hrv-messung', '/plan/eigen', '/plan/uhr', '/plan/lauf', '/plan/kamera', '/plan/hantelweg', '/plan/sprung', '/plan/frei/neu', '/plan/entwicklung', '/analyse/laeufe', '/verlauf/erinnerungen', '/profil']
+const EINE_PERSON = ['/tests/grip_strength', '/tests/cooper_12min', '/tagebuch', '/ernaehrung', '/fuel', '/gesundheit', '/peakweek', '/cockpit', '/beobachtung', '/training', '/training/laufanalyse', '/hrv-messung', '/plan/eigen', '/plan/uhr', '/plan/lauf', '/plan/kamera', '/plan/hantelweg', '/plan/sprung', '/plan/frei/neu', '/plan/entwicklung', '/analyse/laeufe', '/verlauf/erinnerungen']
 
 for (const pfad of EINE_PERSON) {
   test(`${pfad}: beim Personenwechsel beginnt der Bildschirm neu`, async ({ page }) => {
@@ -189,6 +190,34 @@ for (const pfad of EINE_PERSON) {
     expect(new URL(page.url()).pathname).toBe(pfad)
   })
 }
+
+test('/profil: Felder der Person beginnen neu, Athletenliste und Geräteeinstellungen bleiben', async ({ page }) => {
+  await zwei(page)
+  await geh(page, '/profil')
+  await expect(page.getByTestId('competition-settings')).toBeVisible()
+  const titel = ['profile.person', 'profile.bodyWeight', 'profile.competition.title', 'profile.weeklyTarget.title', 'profile.context']
+  const dateien = ['de', 'de.extra'].map((d) => JSON.parse(readFileSync(`src/i18n/${d}.json`, 'utf8')))
+  const texte = titel.flatMap((k) => dateien.map((d) => k.split('.').reduce((o: Any, s) => o?.[s], d))).filter((x) => typeof x === 'string')
+  expect(texte.length).toBeGreaterThanOrEqual(5)
+  const lies = (merken: boolean) =>
+    page.evaluate(
+      ([namen, setzen]) => {
+        const felder = [...document.querySelectorAll('main h2, main h3')].filter((h) => (namen as string[]).includes(h.textContent!.trim())).flatMap((h) => {
+          let k: Element = h
+          while (k.parentElement && !k.querySelector('input, select, textarea')) k = k.parentElement
+          return [...k.querySelectorAll('input, select, textarea')]
+        })
+        if (setzen) felder.forEach((e) => ((e as Any).__vorher = true))
+        return [felder.length, felder.filter((e) => (e as Any).__vorher).length]
+      },
+      [texte, merken] as const,
+    )
+  const [n] = await lies(true)
+  expect(n).toBeGreaterThan(12)
+  await wechsle(page)
+  await expect.poll(async () => (await lies(false))[1]).toBe(0)
+  expect((await lies(false))[0]).toBeGreaterThan(12)
+})
 
 test('Laufende Uhr: nach dem Wechsel gehört sie weiter der ersten Person und erscheint nicht bei der zweiten', async ({ page }) => {
   await zwei(page)
@@ -226,7 +255,6 @@ test('CSV-Import: gelesene Datei geht nach dem Wechsel an die Person, die als Zi
 })
 
 test('Profil: Auswahl in der Athletenliste lässt Zeile und Suche stehen', async ({ page }) => {
-  test.fail(true, 'Mangel PW-4: Auswahl in der Athletenliste löscht den Suchtext, die Zeile springt weg')
   await zwei(page)
   await page.evaluate(() => {
     const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)

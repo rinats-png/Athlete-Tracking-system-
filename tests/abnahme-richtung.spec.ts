@@ -15,7 +15,7 @@ import { openGuest } from './helpers'
 const SHOTS = '/tmp/claude-0/s/479909395648/scratchpad/bilder/A04'
 
 /* Eigenes fachliches Urteil je Leitwert: alle Zeiten und Zeit-Indizes «kleiner», der Rest «grösser». */
-const KLEINER = /^(durationSeconds|total_time_s|meanSprintTimeS|thresholdPaceS100|css_pace_s_100m|hr_drift_percent|sjft_index|swft_index|dickson_index|rtMedianMs)$/
+const KLEINER = /^(durationSeconds|slowerSideTimeS|total_time_s|meanSprintTimeS|thresholdPaceS100|css_pace_s_100m|hr_drift_percent|sjft_index|swft_index|dickson_index|rtMedianMs)$/
 /* Haltezeiten: länger ist besser, obwohl die Einheit Sekunden sind. */
 const HALTEN = /(hang|hold|plank|endurance|ksat|wall_sit)/
 

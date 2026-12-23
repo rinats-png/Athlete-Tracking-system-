@@ -187,7 +187,16 @@ Eigene Fälle: `tests/abnahme-personenwechsel.spec.ts`, `tests/abnahme-rir.spec.
 | Zweiter Lauf am selben Tag | in Ordnung | andere Uhrzeit, gleiche Dauer, nur Datum: keiner ersetzt den anderen |
 | 53 Textstreichungen | Stichprobe in Ordnung | Maschinell alle geänderten Texte (46 der Oberfläche, 78 Inhalte): vorhanden in 8 Sprachen, gleiche Zahlen, gleiche Platzhalter. Gelesen: 13 Inhalte in 8 Sprachen, die meisten Oberflächentexte in 5 Sprachen (ohne da, nb, sv) |
 
-Firefox und WebKit fehlen weiterhin für alle Zeilen mit Oberfläche. Der Lauf 51169434950 steht noch in der Warteschlange.
+Firefox und WebKit fehlen weiterhin für alle Zeilen mit Oberfläche. Der Lauf 51169434950 ist in Abschnitt 4 ausgewertet.
+
+### Gegenprüfung vor der Übernahme: Ladezeit und Übungstexte (23.12., nachts, nur Chromium)
+
+| Zweig | Übernehmbar | Beleg und Befund |
+|---|---|---|
+| `cloud/s-training-ladezeit` `45e990c4`, mit Integration `6f391d64` zusammengeführt | **ja** | Eigene Fälle `tests/abnahme-ladezeit.spec.ts`: Start und `/diagnostik` ohne Zusatzwörterbuch in 8 Sprachen (leerer Bestand) und Demo in de/sv ohne Schlüsselnamen; langsames Netz und ohne Netz als Athlet und Trainer; Sprachwechsel bei langsamem Netz. Scheitert das Vorladen einmal, stimmt es jetzt; auf der alten Basis stand «look.info». Wörterbücher in 8 Sprachen inhaltsgleich zu vorher. Mit `startKette`, `loading`, `whatsNew` 47 grün, 1 rot (LZ-1). Navigation, Heute und Diagnostik (66 Fälle) grün, geprüft auf `a3c9ce72`. Ladezeiten selbst nicht nachgemessen |
+| `cloud/s-beschwerden` `66059dc3` | **ja** | Alle 100 geänderten Textfelder alt und neu in 8 Sprachen gelesen: Sinn erhalten, Übersetzungen vollständig und übereinstimmend. Abbruchzeichen und Schmerz-Hinweise stehen. Entfallen sind der Winkel 90–40° bei Kniebeschwerden (Beinstrecker) und «ohne Knie-Rotationsstress» (Pigeon); die Hinweise zu Knie und Knieschmerz an beiden Übungen bleiben. Neubau der Bibliothek ohne Abweichung. `keineMedizin` 11 grün, mit alten Daten 11 rot. Befund KM-1 |
+
+PW-4 ist mit `f2751737` **behoben**; `abnahme-personenwechsel` auf dem zusammengeführten Bau grün.
 
 ### Schutzregeln auf `bffee9b0` (cloud/s-schutz-2, noch nicht in cloud/integration)
 
@@ -317,7 +326,9 @@ Von den früher 21 Fällen sind drei inzwischen grün, zwei halb da, **16 fehlen
 | PW-1 | schwer | **Behoben** (`990fa669`). Nach dem Personenwechsel in der Kopfzeile bleibt die angefangene Eingabe stehen; «Speichern» legt sie bei der anderen Person ab. Nachgestellt: Testergebnis (5RM), Tagebucheinheit, Beobachtungswert, Trainingseinheit, Entscheidung im Cockpit. Eingaben bleiben auch in «Eigener Plan» und Laufanalyse stehen, Speichern dort nicht geprüft; HRV-Messung, Hantelweg und Sprunganalyse nur im Code gesehen: kein Schlüssel je Person | Trainer, zwei Personen, Test öffnen, Werte tippen, Person wechseln, «Ergebnis speichern» |
 | PW-2 | mittel | **Behoben** (`990fa669`). Offene Rückfrage zum Widerruf der Gesundheitseinwilligung bleibt beim Wechsel offen und gilt dann für die andere Person | Gesundheit, Labor «Widerrufen», Person wechseln |
 | PW-3 | mittel | **Behoben** (`990fa669`). Fotoformular verliert Notiz und Bildauswahl bei jeder Änderung im Gesundheitsbestand (Muster TE-2; Komponente liegt in `PhotoPanel`) | Foto öffnen, Notiz tippen, Zyklustag antippen |
-| PW-4 | gering | «Auswählen» in der Athletenliste leert das Suchfeld, die Liste zeigt wieder alle | Profil, 42 Athleten, «Testperson 3» suchen, Testperson 37 wählen |
+| PW-4 | gering | **Behoben** (`f2751737`). «Auswählen» in der Athletenliste leert das Suchfeld, die Liste zeigt wieder alle | Profil, 42 Athleten, «Testperson 3» suchen, Testperson 37 wählen |
+| LZ-1 | gering | Antwortet `vorab.js` nicht, startet die App nicht: Das Skript hält das Lesen der Seite an (`theme-init.js` ebenso, schon vorher). Vorschlag `async` | `cloud/s-training-ladezeit` `45e990c4`, Anfrage an `/vorab.js` unbeantwortet lassen |
+| KM-1 | gering | Landungstraining war «Pflicht-Grundlage» vor Depth Jumps, jetzt «Grundlage»; das war eine Trainingsvoraussetzung, keine Medizinaussage | `cloud/s-beschwerden`, `EX_PLYO_065`, Feld Transfer |
 | A14-16 | gering | Zehnerskalen (Peak Week gemessen; Körperbild, Libido und RPE nutzen dasselbe Element): Tasten 18,6 px breit bei 22,6 px Abstand statt 24 px (WCAG 2.5.8) | Peak Week, Tag eintragen, 320 px |
 | A17-1 | gering | Der Befund «Tempo bei gleichem Puls hat sich bewegt» trägt ab 10 Läufen «Belegt durch deine Daten»; 10 s/km und 10 Läufe sind eigene Setzungen. `schwellen.md:554` schlägt «Hinweis» vor, in `vorschlaege.md` fehlt der Punkt | `runFinding.ts:85`, 10 Läufe im selben Pulsband, 10 s/km schneller |
 | A11-2 | gering | Trennt ein Programm am Semikolon, wird aus `Text;=1+1` eine Formelzelle; nicht in Excel geprüft | Notiz im Export |
@@ -349,9 +360,22 @@ Von den früher 21 Fällen sind drei inzwischen grün, zwei halb da, **16 fehlen
 | K-025-1 | mittel | Einbeinsprung nimmt je Seite einen Wert; Mittel und Bestwert aus drei Versuchen sind nicht zu trennen | `/tests/single_leg_hop` |
 | K-015-1 | gering | Kurztext setzt den Mittelwert über 20 m mit der Höchstgeschwindigkeit gleich | `/tests/flying_sprint_20m` |
 
-## 4. Firefox und WebKit: extern blockiert
+## 4. Firefox und WebKit
 
-Unter `/opt/pw-browsers` liegt nur Chromium (samt ffmpeg). `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1` ist gesetzt, die Umgebung untersagt `playwright install` und
-fremde Playwright-Fassungen, die Paketquellen bieten kein Firefox an. Playwright 1.62.1 braucht firefox r1538 und webkit r2336.
-Kleinster Weg: Der Betreiber nimmt diese beiden Builds samt Systembibliotheken in das Abbild oder Einrichtungsskript der Umgebung auf.
-Bis dahin fehlt O6 bei **jedem** Oberflächenpaket; keines kann «abnahmefähig» werden, auch ohne Mangel. Eine Emulation in Chromium ersetzt das nicht.
+Örtlich nicht möglich: Unter `/opt/pw-browsers` liegt nur Chromium, `playwright install` ist untersagt. Darum der Lauf 51169434950 bei GitHub
+auf `9e3ceb23`, 22.12.: 764 Ausführungen (382 Fälle je Browser), 722 wie erwartet, 42 rot. Bekannte Mängel zählen als «wie erwartet».
+
+| Gruppe | Firefox | WebKit | Einordnung |
+|---|---|---|---|
+| Fälle «ohne Netz» | 11 | 12 | **Prüfweg oder Umgebung, kein Beleg gegen die App.** Fast alle brechen schon beim Seitenaufruf ab (`NS_ERROR_OFFLINE`, «WebKit encountered an internal error»), einer beim Warten; vermutlich greift die Netzsperre dort vor dem Service Worker. Der Betrieb ohne Netz ist in beiden Browsern **nicht nachgewiesen** |
+| Gedrosselte CPU (CDP) | 1 | 1 | Prüffall, geht nur in Chromium |
+| Aufruf abgebrochen (`NS_BINDING_ABORTED`, `NS_ERROR_FAILURE`, unterbrochene Navigation) | 6 | 1 | wahrscheinlich Prüffall: ruft die nächste Seite auf, während die App noch wechselt |
+| Namen unterscheidbar (Gruppentest) | 1 | 1 | wahrscheinlich Prüffall: zählt die Zeilen, ohne auf die Liste zu warten (4 bzw. 0 von 12) |
+| Tastatur: `/suche` und Ablauf bis zum Bericht | 3 | – | **ungeklärt**: Tab erreicht auf `/suche` sechs Elemente nicht, im Ablauf den Verweis auf `/tests` nicht |
+| Uhr nach dem Neuladen | 2 | – | **ungeklärt**: Die angefangene Einheit erscheint nach dem Neuladen nicht (`abnahme-training.spec.ts:803`). Möglicher Datenverlust, zuerst klären |
+| Widerruf K-046 | – | 2 | **ungeklärt**: Der zweite Abgleich wird nicht fertig; ob die App oder der nachgebildete Server schuld ist, zeigt das Protokoll nicht |
+| Gegenprobe Kontrast | – | 1 | **ungeklärt**: Die Messung erkennt blasse Schrift dort nicht, Kontrastwerte aus WebKit zählen daher nicht |
+
+**Ohne Fehler in beiden Browsern:** CSV, Formvorhersage, Uhr (`abnahme-k-uhr`), Laufimport, Referenzauswahl, Sinclair, Versuche. Für diese Fälle ist O6 auf dem Stand
+`9e3ceb23` belegt, für alle anderen Pakete noch nicht. Neuere Fälle (Personenwechsel, RIR, Ladezeit) waren nicht im Lauf.
+Der Lauf hat keine Bilder oder Aufzeichnungen abgelegt. Zur Klärung braucht es einen zweiten Lauf nur mit den acht ungeklärten Fällen und `error-context.md` als Anhang.

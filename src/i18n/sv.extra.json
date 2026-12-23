@@ -998,7 +998,7 @@
     },
     "balance": "Balans",
     "balanceHint": "Gap mellan starkaste och svagaste mätta axel.",
-    "balanceTooFew": "Det kräver minst två belagda axlar.",
+    "balanceTooFew": "Det kräver minst två axlar med mätvärden.",
     "strongest": "Starkaste axel",
     "weakest": "Svagaste axel",
     "spread": "Gap",
@@ -2545,7 +2545,7 @@
       "apply": "Analysera igen",
       "captureWhy": "Behövs bara om videon spelas upp i slow motion och filen inte anger inspelningsfrekvensen. Alla tider räknas då om till realtid.",
       "effective": "Effektiv bildfrekvens",
-      "effectiveSub": "lästa bilder per sekund realtid, luckor inräknade; medianavstånd: {{nominal}} bilder/s",
+      "effectiveSub": "lästa bilder per sekund realtid, luckor inräknade; bildavståndet utan luckor motsvarar {{nominal}} bilder/s",
       "missing": "Saknade bilder",
       "missingSub": "{{missing}} bilder i {{gaps}} luckor; utan igenkänd person: {{noPerson}}",
       "intervals": "Variation i bildavstånd",
@@ -7376,5 +7376,18 @@
       "observedRule": "KYDON-regel, inte vetenskapligt granskad: Grov uppskattning med 7700 kcal per kg viktförändring. Vatten, lite kroppsfett eller saknade måltider kan förskjuta den kraftigt.",
       "palRule": "KYDON-regel, inte vetenskapligt granskad: De fem nivåerna är en grov indelning. Vid mycket träning kan ditt behov vara klart högre."
     }
+  },
+  "sides": {
+    "title": "Vänster och höger",
+    "left": "Vändning på vänster ben",
+    "right": "Vändning på höger ben",
+    "left_slower": "I den här mätningen var du {{difference}} långsammare på vänster. Det är mer än din vanliga variation (belagt först över {{limit}}).",
+    "right_slower": "I den här mätningen var du {{difference}} långsammare på höger. Det är mer än din vanliga variation (belagt först över {{limit}}).",
+    "within_noise": "Skillnad {{difference}}, inom din vanliga variation (belagt först över {{limit}}). Det är inte belagt att ena sidan är långsammare.",
+    "open_one": "Skillnad {{difference}}. Om det är mer än dagsformen är öppet. Efter {{count}} mätning till en annan dag går det att uppskatta.",
+    "open_other": "Skillnad {{difference}}. Om det är mer än dagsformen är öppet. Efter {{count}} mätningar till på olika dagar går det att uppskatta.",
+    "note": "Jämförs bara med dina egna mätningar. Testet säger inte varifrån en skillnad kommer.",
+    "open_past": "Skillnad {{difference}}. Om det är mer än dagsformen är öppet: det fanns för få jämförbara mätningar före den.",
+    "reversed": "I genomsnitt var det den andra sidan i dina tidigare mätningar."
   }
 }
