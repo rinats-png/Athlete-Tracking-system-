@@ -10,7 +10,13 @@ insert into public.team_members (team_id, user_id, role) values
   ('b0000000-0000-4000-8000-000000000001', 'a0000000-0000-4000-8000-000000000001', 'owner'),
   ('b0000000-0000-4000-8000-000000000001', 'a0000000-0000-4000-8000-000000000002', 'coach');
 insert into public.athlete_documents (owner_id, athlete_id, schema_version, document)
-  values ('a0000000-0000-4000-8000-000000000001', 'p1', 1, '{}');
+  values ('a0000000-0000-4000-8000-000000000001', 'p1', 1, '{"name":"Pia"}'),
+         ('a0000000-0000-4000-8000-000000000001', 'athlete-1', 1, '{"isSelf":true}');
+insert into public.athlete_series (owner_id, athlete_id, kind, entry_id, day, payload)
+  values ('a0000000-0000-4000-8000-000000000001', 'p1', 'diary', 'e1', current_date, '{"v":1}');
+insert into public.health_entries (owner_id, athlete_id, entry_id, payload)
+  values ('a0000000-0000-4000-8000-000000000001', 'p1', 'h1', 'v1.a.b');
+insert into public.team_invites (team_id, token_hash) values ('b0000000-0000-4000-8000-000000000001', 'offen');
 
 create function pg_temp.als(n int) returns void language sql as $$
   select set_config('request.jwt.claims', json_build_object('sub', 'a0000000-0000-4000-8000-00000000000' || n, 'role', 'authenticated')::text, true);
@@ -44,6 +50,11 @@ select pg_temp.als(2);
 select public.accept_team_transfer();
 reset role;
 select 'Inhaber neu: ' || (owner_id = 'a0000000-0000-4000-8000-000000000002') from public.teams where id = 'b0000000-0000-4000-8000-000000000001';
-select 'Bestand beim neuen: ' || count(*) from public.athlete_documents where owner_id = 'a0000000-0000-4000-8000-000000000002';
+select 'beim neuen: ' || string_agg(athlete_id, ',') from public.athlete_documents where owner_id = 'a0000000-0000-4000-8000-000000000002';
+select 'Zeilen beim neuen: ' || count(*) from public.athlete_series where owner_id = 'a0000000-0000-4000-8000-000000000002' and deleted_at is null;
+select 'beim alten: ' || athlete_id || ' geloescht=' || (deleted_at is not null) || ' inhalt=' || document::text
+  from public.athlete_documents where owner_id = 'a0000000-0000-4000-8000-000000000001' order by athlete_id;
+select 'Gesundheit beim alten: ' || count(*) from public.health_entries where owner_id = 'a0000000-0000-4000-8000-000000000001';
+select 'offene Einladungen: ' || count(*) from public.team_invites where accepted_at is null;
 select 'Rollen: ' || string_agg(role, ',' order by user_id) from public.team_members where team_id = 'b0000000-0000-4000-8000-000000000001';
 rollback;

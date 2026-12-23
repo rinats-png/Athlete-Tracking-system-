@@ -1,7 +1,7 @@
 -- ENTWURF, NICHT EINSPIELEN. Liegt absichtlich nicht unter supabase/migrations.
 -- Eigentum eines Teams übertragen: der Inhaber bietet an, ein Mitglied nimmt an.
 --
--- OFFEN, vor einer Freigabe zu entscheiden (docs/entwuerfe/team-uebertragung.md):
+-- OFFEN: gesundheitsnahe Felder IN den Dokumenten und Zeilen werden noch mitkopiert. Vor einer Freigabe (docs/entwuerfe/team-uebertragung.md):
 -- eigener Athlet des alten Inhabers, Abgleich der Geräte, Pläne und Verknüpfungen,
 -- Einwilligung der Athleten. Gesundheitsdaten und -freigaben wandern NIE mit.
 
@@ -52,23 +52,37 @@ begin
   if not exists (select 1 from public.team_members where team_id = v_team and user_id = v_new) then
     raise exception 'not_a_member' using errcode = 'P0001';
   end if;
-  -- Der neue Inhaber braucht selbst eine Stufe mit Team, sonst verlören alle den Zugriff.
-  if public.coach_seats(public.coach_product_of(v_new)) < 2 then
+  -- Der neue Inhaber braucht selbst eine Stufe mit Team und genug Plätzen für alle, die bleiben.
+  if public.coach_seats(public.coach_product_of(v_new)) < 2
+     or public.coach_seats(public.coach_product_of(v_new)) < (select count(*) from public.team_members where team_id = v_team) then
     raise exception 'plan_without_team' using errcode = 'P0001';
   end if;
   -- Beide Bestände sperren, in fester Reihenfolge.
   insert into public.sync_revisions (owner_id) values (v_old), (v_new) on conflict (owner_id) do nothing;
   perform 1 from public.sync_revisions where owner_id in (v_old, v_new) order by owner_id for update;
-  -- Nichts überschreiben: gleiche Kennungen auf beiden Seiten brechen ab.
-  if exists (select 1 from public.athlete_documents a join public.athlete_documents b using (athlete_id)
-             where a.owner_id = v_old and b.owner_id = v_new)
-     or exists (select 1 from public.athlete_series a join public.athlete_series b using (athlete_id)
-             where a.owner_id = v_old and b.owner_id = v_new) then
+  -- Alles ausser dem eigenen Athleten des bisherigen Inhabers (`isSelf`). Gelöschte bleiben, wo sie sind.
+  create temporary table wandert on commit drop as
+    select athlete_id from public.athlete_documents
+     where owner_id = v_old and deleted_at is null and coalesce(document ->> 'isSelf', 'false') <> 'true';
+  -- Nichts überschreiben: gleiche Kennungen beim neuen Inhaber brechen ab.
+  if exists (select 1 from public.athlete_documents b join wandert w using (athlete_id) where b.owner_id = v_new)
+     or exists (select 1 from public.athlete_series b join wandert w using (athlete_id) where b.owner_id = v_new) then
     raise exception 'athlete_id_conflict' using errcode = 'P0001';
   end if;
 
-  update public.athlete_documents set owner_id = v_new where owner_id = v_old;
-  update public.athlete_series set owner_id = v_new where owner_id = v_old;
+  -- Kopieren und beim Alten einen Grabstein setzen (leert den Inhalt). Ein bloss umgehängter Besitzer liesse ein
+  -- altes Gerät den Athleten beim bisherigen Inhaber neu anlegen. `health_entries` wird nicht angefasst.
+  insert into public.athlete_documents
+    select (jsonb_populate_record(d, jsonb_build_object('owner_id', v_new))).*
+      from public.athlete_documents d join wandert w using (athlete_id) where d.owner_id = v_old;
+  insert into public.athlete_series
+    select (jsonb_populate_record(r, jsonb_build_object('owner_id', v_new))).*
+      from public.athlete_series r join wandert w using (athlete_id) where r.owner_id = v_old;
+  update public.athlete_documents d set deleted_at = now(), device_id = 'transfer'
+    from wandert w where d.owner_id = v_old and d.athlete_id = w.athlete_id;
+  drop table wandert;
+  -- Offene Einladungen stammen vom bisherigen Inhaber und verfallen.
+  delete from public.team_invites where team_id = v_team and accepted_at is null;
   update public.teams set owner_id = v_new where id = v_team;
   update public.team_members set role = case when user_id = v_new then 'owner' else 'coach' end
    where team_id = v_team and user_id in (v_old, v_new);
