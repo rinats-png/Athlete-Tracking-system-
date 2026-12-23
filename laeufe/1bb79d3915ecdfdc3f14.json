@@ -1,0 +1,12 @@
+{
+ "schluessel": "1bb79d3915ecdfdc3f14",
+ "commit": "3bcdbe7e",
+ "baum": "5e4984b07e972ddc",
+ "projekt": "phone",
+ "tests": "tests/abnahme-trainer-formeln.spec.ts tests/coachToday.spec.ts tests/kunstzahlen.spec.ts tests/mathematik-f.spec.ts tests/mondayBrief.spec.ts tests/trainerGruppe.spec.ts tests/mathematik-a.spec.ts tests/coachSignals.spec.ts tests/inhalteDemo.spec.ts tests/coach-dashboard.spec.ts tests/r12-ablauf-messen-auswerten.spec.ts",
+ "umwelt": [],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "status": "läuft",
+ "am": "2026-12-23T17:22Z"
+}
