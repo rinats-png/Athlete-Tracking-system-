@@ -3,15 +3,16 @@
 Erst nach deiner Freigabe. Ein Befehl, eine Funktion: `delete-account`. Keine App, keine Migration, ohne
 bestehende Abos kein Geheimnis.
 
-**Stand: `514f25d9`** (`cloud/b-funktionen-einspielen`). Unabhängig geprüft mit Ja für diese Stufe
-(`docs/sprint/GEGENPRUEFUNG-FUNKTIONEN.md` auf `cloud/s-supabase`, `ab8d3b38`), lokal mit nachgestelltem
-Stripe. Am gehosteten Projekt sind die Befehle **nicht ausprobiert** (geschrieben gegen die Hilfe der CLI 3.8.0).
+**Stand: `b22ddac0`** (`cloud/b-funktionen-einspielen`). Unabhängig geprüft mit Ja ist der Vorgänger `514f25d9`
+(`cloud/s-supabase`, `ab8d3b38`). Neu seither, **noch nicht gegengeprüft**: Das Anmeldekonto wird bis zu dreimal
+gelöscht, und «schon weg» zählt als erledigt. Lokal mit der Datenbank von `main` gefahren; am gehosteten Projekt
+sind die Befehle **nicht ausprobiert** (geschrieben gegen die Hilfe der CLI 3.8.0).
 
 ## 1. Vorbereiten
 
 ```bash
 git fetch origin cloud/b-funktionen-einspielen
-git worktree add ../kydon-einspielen 514f25d9
+git worktree add ../kydon-einspielen b22ddac0
 cd ../kydon-einspielen
 npx supabase@3.8.0 login
 npx supabase@3.8.0 link --project-ref <PROJEKT-REF>
@@ -106,7 +107,7 @@ Gelöschte Konten und beendete Abos bleiben so.
 | 401 | Sitzung abgelaufen, neu anmelden | ja |
 | `billing_cancel_failed` | Löschen fehlgeschlagen, nichts entfernt | ja |
 | `delete_failed` | dieselbe | ja; war schon ein Abo beendet, bleibt es beendet |
-| `auth_delete_failed` | dieselbe | **nein**, die Daten sind weg |
+| `auth_delete_failed` (jetzt erst nach drei Versuchen) | dieselbe; die App kann die Daten danach wieder hochladen | **nein**: gleich noch einmal löschen |
 | gelöscht, aber die Antwort geht verloren | dieselbe; beim zweiten Anlauf «Sitzung abgelaufen» | **nein**, das Konto ist weg |
 
 Die beiden falschen Aussagen gibt es schon heute; behoben werden sie erst mit einer neuen App.

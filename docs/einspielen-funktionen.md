@@ -8,8 +8,8 @@ keine Migration.
 
 | Stufe | Was | Stand | Wann |
 |---|---|---|---|
-| 1 | nur `delete-account` | `514f25d9` (`cloud/b-funktionen-einspielen`) | sofort möglich |
-| 2 | die vier Zahlungsfunktionen und `delete-account` erneut, danach `VITE_BILLING=on` | `e30f779d` (`cloud/b-konto-abo`) | erst, wenn der Abgleich samt seinen Migrationen und seiner App eingespielt ist |
+| 1 | nur `delete-account` | `b22ddac0` (`cloud/b-funktionen-einspielen`) | sofort möglich |
+| 2 | die vier Zahlungsfunktionen und `delete-account` erneut, danach `VITE_BILLING=on` | `16fd8d45` (`cloud/b-konto-abo`) | erst, wenn der Abgleich samt seinen Migrationen und seiner App eingespielt ist |
 
 `push` bleibt unberührt, `phrase` in Stufe 1 ebenfalls (siehe unten).
 
@@ -20,15 +20,15 @@ Steht vollständig in [einspielen-konto-loeschen.md](einspielen-konto-loeschen.m
 ## Stufe 2: Bezahlen
 
 **Noch nicht freigegeben:** Laut Gegenprüfung (`cloud/s-supabase`, `eeb9b123`; `e30f779d` geprüft) erst nach einem
-Durchlauf mit Stripe im Testmodus.
+Durchlauf mit Stripe im Testmodus. Die Änderungen in `16fd8d45` (Anmeldekonto, Meldungen) sind noch nicht geprüft.
 
 Voraussetzungen: Die Migrationen und die App des Abgleichs sind eingespielt (deren Anleitung), Stripe ist
 eingerichtet. Die Funktionen selbst brauchen keine neue Migration. Ist der Stand des Abgleichs bis dahin weiter
-als `df2e758e`, zuerst `git diff e30f779d <neuer Stand> -- supabase/functions` ansehen.
+als `df2e758e`, zuerst `git diff 16fd8d45 <neuer Stand> -- supabase/functions` ansehen.
 
 ```bash
 git fetch origin cloud/b-konto-abo
-git worktree add ../kydon-stufe2 e30f779d && cd ../kydon-stufe2
+git worktree add ../kydon-stufe2 16fd8d45 && cd ../kydon-stufe2
 npx supabase@3.8.0 link --project-ref <PROJEKT-REF>
 ```
 

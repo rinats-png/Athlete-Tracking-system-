@@ -126,3 +126,32 @@ Alle drei werden erst wichtig, wenn bezahlt werden kann; entscheiden vor `VITE_B
 | Zahlungsausfall (3) | Nachfrist: `past_due` behält die Stufe, mit Hinweis und Weg ins Kundenportal. In Stripe einstellen, dass nach den Wiederholungen gekündigt wird | Einige Wochen Nutzung ohne Zahlung möglich. Braucht eine Änderung an der Stufenregel und Texte in 8 Sprachen |
 | Löschen beendet das Abo sofort, ohne Erstattung (4) | So lassen und vor dem Löschen klar sagen; anteilig erstattet der Betreiber nur auf Anfrage, von Hand. Die AGB dazu rechtlich prüfen lassen | Ein Satz in 8 Sprachen. Ohne ihn sind Beschwerden und Rückbuchungen wahrscheinlicher |
 | Teaminhaber löscht (5) | Nicht sperren, aber in der Rückfrage sagen, dass das Team endet und wie viele Mitglieder den Teambestand verlieren | Kleine Änderung in der Oberfläche und Texte in 8 Sprachen, keine Migration |
+
+## Kontolöschung: jeder Ausgang (`cloud/b-konto-abo` `16fd8d45`)
+
+Regel: nie «erledigt», solange etwas übrig ist; nie «fehlgeschlagen», wenn alles gelöscht ist; Wiederholen ist gefahrlos.
+
+| Lage | Antwort | Anzeige der neuen App | Geprüft |
+|---|---|---|---|
+| alles gelöscht | 200 | Gerät geräumt | Browser, Stapel |
+| Fenster geht vor dem Räumen zu | 200 | der nächste Start räumt | Browser |
+| offline, nichts gesendet | – | Keine Verbindung | Browser |
+| Antwort verloren oder nach 60 s nicht da | – | unklar; das Gerät lässt sich auf Wunsch räumen | Browser |
+| danach neuer Versuch, Konto ist weg | 401 | erkannt, Gerät geräumt | Browser (nachgestellt), Anmeldedienst am Stapel |
+| zweites Fenster | 200/200 oder 200/401 | kein Fehler; das zweite schreibt nichts zurück | Stapel, Browser |
+| Anmeldekonto bleibt (dreimal versucht) | `auth_delete_failed` | «Nur zum Teil gelöscht», Abgleich aus | Stapel (Sperre in der Datenbank), Browser |
+| danach ein Nein des Dienstes | `delete_failed` u. a. | bleibt «Nur zum Teil gelöscht» | Browser |
+| Abo nicht sicher beendet | `billing_cancel_failed` | Konto besteht, Abo genannt | Browser, Ersatzdienste |
+| Fachdaten scheitern (eine Transaktion) | `delete_failed` | «Dein Konto besteht noch» | Browser |
+
+Gemessen vorher: Nach `auth_delete_failed` lud der automatische Abgleich die gelöschten Daten wieder hoch. Die
+ausgelieferte App tut das weiterhin, bis eine neue App eingespielt ist.
+
+**Was bleibt:**
+
+- Fällt beides zusammen (halb gelöscht **und** Antwort verloren), kennt das Gerät den halben Stand nicht; der
+  Abgleich läuft weiter, bis der nächste Versuch gelingt.
+- Andere Geräte desselben Kontos können nach einer halben Löschung wieder hochladen. Eine Sperre auf dem Server
+  bräuchte eine Migration.
+- Ist die Sitzung abgelaufen und das Konto weg, zeigt die App die Anmeldung; das Angebot zum Räumen steht nur im Profil.
+- Ein beendetes Abo bleibt beendet, auch wenn das Löschen danach scheitert.
