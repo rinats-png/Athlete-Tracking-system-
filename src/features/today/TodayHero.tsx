@@ -32,7 +32,7 @@ export function MeasureHero({ chip, title, sub, to, go, image, testId, goTestId,
 }) {
   return (
     <div data-testid={testId} className="measure-hero flex min-h-[220px] flex-col items-start justify-between gap-4 p-5 sm:p-6">
-      {image && <img src={image} alt="" decoding="async" className="measure-hero__img" />}
+      {image && <img src={image} alt="" decoding="async" className="measure-hero__img k-testbild" />}
       <div className="max-w-[32ch] md:max-w-[30rem]">
         <p className="eyebrow">{chip}</p>
         <Title className="mt-2 text-[clamp(24px,7.4vw,32px)] leading-[1.12] font-bold tracking-[-0.02em] [overflow-wrap:anywhere] hyphens-auto">{title}</Title>

@@ -346,3 +346,8 @@ export function pictureProps(src: string, px: number): { src: string; srcSet?: s
     'data-cutout': '',
   }
 }
+
+/** Testbild auf schwarzem Grund (`public/testbilder`); wird in der Oberfläche in Grün gestimmt (`.k-testbild`). */
+export function isTestImageUrl(src: string | null | undefined): boolean {
+  return !!src && src.includes('/testbilder/')
+}

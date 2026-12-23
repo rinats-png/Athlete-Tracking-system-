@@ -159,6 +159,8 @@
   --k-shade: rgb(30 55 40 / 0.16);
   --k-veil: rgb(244 244 239 / 0.66);
   --k-photo-base: radial-gradient(75% 95% at 96% 0%, rgb(184 246 148 / 0.16), transparent 62%), linear-gradient(135deg, #173228, #0D1F19 55%, #12261E);
+  --k-sport-hero: linear-gradient(118deg, #FEFEFD 30%, #E9F1EA 68%, #D3E4D8);
+  --k-sport-blend: multiply;
   --k-veil-top: rgb(244 244 239 / 0.38);
   --k-solid: #FDFDFB;
   --k-cover: rgb(253 254 251 / 0.94);
@@ -305,6 +307,8 @@
     --k-shade: rgb(0 0 0 / 0.55);
     --k-veil: rgb(12 19 15 / 0.58);
     --k-photo-base: radial-gradient(75% 95% at 96% 0%, rgb(184 246 148 / 0.12), transparent 62%), linear-gradient(135deg, #173228, #0D1F19 55%, #12261E);
+    --k-sport-hero: linear-gradient(118deg, #17211B 30%, #1A3428 75%, #24503D);
+    --k-sport-blend: screen;
     --k-veil-top: rgb(12 19 15 / 0.42);
     --k-solid: #1A251E;
     --k-cover: rgb(20 29 23 / 0.93);
@@ -408,6 +412,8 @@
   --k-shade: rgb(0 0 0 / 0.55);
     --k-veil: rgb(12 19 15 / 0.58);
     --k-photo-base: radial-gradient(75% 95% at 96% 0%, rgb(184 246 148 / 0.12), transparent 62%), linear-gradient(135deg, #173228, #0D1F19 55%, #12261E);
+    --k-sport-hero: linear-gradient(118deg, #17211B 30%, #1A3428 75%, #24503D);
+    --k-sport-blend: screen;
     --k-veil-top: rgb(12 19 15 / 0.42);
   --k-solid: #1A251E;
   --k-cover: rgb(20 29 23 / 0.93);
@@ -613,7 +619,7 @@ main { overflow-wrap: break-word; }
   overflow: hidden;
   isolation: isolate;
   color: #fff;
-  background: var(--k-photo-base);
+  background: var(--k-testbild-base);
   border-radius: var(--radius-hero);
   box-shadow: var(--elev-2);
 }
@@ -632,10 +638,36 @@ main { overflow-wrap: break-word; }
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(100deg, rgb(7 18 13 / 0.88) 18%, rgb(7 18 13 / 0.62) 55%, rgb(7 18 13 / 0.18));
+  background: linear-gradient(100deg, rgb(15 48 37 / 0.92) 22%, rgb(15 48 37 / 0.6) 55%, rgb(15 48 37 / 0));
   pointer-events: none;
 }
 @media (forced-colors: active) { .measure-hero { border: 1px solid CanvasText; } .measure-hero__img, .measure-hero::before { display: none; } }
+
+/* Testbilder sind auf Schwarz angelegt. Negativ multipliziert auf Tannengrün
+   wird aus dem Schwarz die Farbe der Wertkarte, das Motiv bleibt hell. */
+:root { --k-testbild-base: radial-gradient(90% 120% at 82% 20%, #2F6B52, transparent 70%), linear-gradient(135deg, #1B4A3A, #123528); }
+.k-testbild { mix-blend-mode: screen; filter: contrast(1.08) brightness(1.18); }
+.k-testbild-grund { background: var(--k-testbild-base); isolation: isolate; overflow: hidden; }
+.photo-card:has(> .k-testbild) { background: var(--k-testbild-base); }
+.photo-card:has(> .k-testbild)::before { background: linear-gradient(20deg, rgb(15 48 37 / 0.92) 10%, rgb(15 48 37 / 0.45) 55%, rgb(15 48 37 / 0)); }
+@media (forced-colors: active) { .k-testbild { mix-blend-mode: normal; filter: none; } }
+
+/* Helle Hauptkarte mit Sportmotiv (components/ui/SportHero.tsx). */
+.sport-hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+  min-height: 340px; padding: 22px;
+  border-radius: var(--radius-hero); box-shadow: var(--elev-2);
+  background: var(--k-sport-hero);
+}
+.sport-hero__img {
+  position: absolute; z-index: -1; pointer-events: none;
+  top: 0; right: -9%; height: 100%; width: 74%; object-fit: cover; object-position: 50% 30%;
+  mix-blend-mode: var(--k-sport-blend);
+  -webkit-mask-image: linear-gradient(90deg, transparent 12%, #000 66%); mask-image: linear-gradient(90deg, transparent 12%, #000 66%);
+}
+@media (min-width: 640px) { .sport-hero { min-height: 380px; padding: 34px; } .sport-hero__img { width: 48%; right: 0; } }
+@media (forced-colors: active) { .sport-hero { border: 1px solid CanvasText; } .sport-hero__img { display: none; } }
 
 /* Perzentil-Band (Vorschau 17B «Dein Vergleich»): Verlauf hell → Markengrün,
    der Wert als Ring darauf; die Zahl steht immer als Text daneben. */
