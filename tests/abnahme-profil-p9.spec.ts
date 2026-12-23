@@ -155,18 +155,17 @@ for (const locale of APP_LOCALES) {
 }
 
 test('Ohne Netz bleibt die Wahl bedienbar', async ({ page, context }) => {
+  // Zuerst den Service Worker fertig einrichten lassen: Wird die Seite mitten darin neu geladen, bleibt er in WebKit
+  // stehen (docs/sprint/ABNAHME-PAKETE.md, Lauf 51268170927). `resetState` lädt sofort neu.
+  await page.goto('/')
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => true))
   await lade(page, DREI)
   await page.goto('/plan/pruefung')
   await expect(knoepfe(page)).toHaveCount(3)
-  // Der WebKit-Bau hier meldet keinen bereiten Service Worker: dort nur ohne Netz weiterbedienen, NICHT neu laden. Das Neuladen bleibt in WebKit ohne Nachweis.
-  const neuLaden = test.info().project.name !== 'webkit'
-  if (neuLaden) {
-    await page.evaluate(() => navigator.serviceWorker.ready)
-    await page.reload()
-    await expect(knoepfe(page)).toHaveCount(3)
-  }
+  await page.reload()
+  await expect(knoepfe(page)).toHaveCount(3)
   await netz(context, false)
-  if (neuLaden) await page.reload()
+  await page.reload()
   await knoepfe(page).nth(1).click()
   await expect(page.getByTestId('coach-reasons').first()).toContainText('Kraftausdauer')
   await netz(context, true)
