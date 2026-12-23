@@ -1134,7 +1134,7 @@
     "evidence_other": "uit {{count}} metingen",
     "noDiscipline": "Zonder gekozen discipline is er geen eis om het profiel tegen af te lezen. Kies er een in je profiel.",
     "tooFew": "Zodra één as van je discipline is gedekt, toont dit waar de tijd thuishoort.",
-    "unmeasured": "Nog niet gemeten — de grootste onbekende, geen bevinding:",
+    "unmeasured": "Nog niet gemeten — de grootste onbekende, geen bevinding:", "unrated": "Gemeten, maar zonder referentie:",
     "pending": "Hiervoor heeft KYDON nog geen meetwaarde:",
     "unweighted": "Metrische assen zonder eisniveau, dus niet gerangschikt:",
     "where": "De app zegt waar de tijd thuishoort. Wat je daar doet, is jouw beslissing — met je trainer.",
@@ -1382,8 +1382,8 @@
       "energy": "Gem. energie 7 d",
       "weight": "Gem. gewicht 7 d",
       "load": "Belasting 7 d",
-      "vs28": "Gem. 28 d: {{value}}",
-      "noBase": "nog geen basis van 28 dagen",
+      "vs28": "Gem. van de 4 weken ervoor: {{value}}",
+      "noBase": "geen vergelijking: in de 4 weken ervoor ontbreken gegevens",
       "completeness": "{{pct}} % van de laatste 14 dagen vastgelegd"
     },
     "signals": {

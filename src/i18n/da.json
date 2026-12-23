@@ -1134,7 +1134,7 @@
     "evidence_other": "fra {{count}} målinger",
     "noDiscipline": "Uden en valgt disciplin er der intet krav at læse profilen mod. Vælg en i din profil.",
     "tooFew": "Så snart én akse i din disciplin er dækket, viser dette, hvor tiden hører hjemme.",
-    "unmeasured": "Ikke målt endnu — det største ubekendte, ikke et fund:",
+    "unmeasured": "Ikke målt endnu — det største ubekendte, ikke et fund:", "unrated": "Målt, men uden reference:",
     "pending": "KYDON har endnu ingen måleværdi for dette:",
     "unweighted": "Metriske akser uden kravniveau, derfor ikke rangeret:",
     "where": "Appen siger, hvor tiden hører hjemme. Hvad du gør der, er din beslutning — sammen med din træner.",
@@ -1382,8 +1382,8 @@
       "energy": "Gns. energi 7 d",
       "weight": "Gns. vægt 7 d",
       "load": "Belastning 7 d",
-      "vs28": "Gns. 28 d: {{value}}",
-      "noBase": "endnu ingen 28-dages basis",
+      "vs28": "Gns. af de 4 uger før: {{value}}",
+      "noBase": "ingen sammenligning: der mangler oplysninger i de 4 uger før",
       "completeness": "{{pct}} % af de sidste 14 dage registreret"
     },
     "signals": {

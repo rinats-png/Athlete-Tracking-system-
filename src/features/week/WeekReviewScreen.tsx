@@ -25,10 +25,10 @@ import { pick } from '@/i18n/pick'
 export function WeekReviewScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { data, diary } = useAppData()
+  const { data, diary, activities, workouts } = useAppData()
   const review = useMemo(
-    () => weekReview({ diary, results: data.results, reminders: reminderSettingsOf(data.profile) }),
-    [diary, data.results, data.profile],
+    () => weekReview({ diary, results: data.results, reminders: reminderSettingsOf(data.profile), activities, workouts }),
+    [diary, data.results, data.profile, activities, workouts],
   )
   const d = (day: string) => formatDate(`${day}T12:00:00Z`, locale)
   const name = (slug: string) => pick(getTest(slug)?.name, locale) ?? slug

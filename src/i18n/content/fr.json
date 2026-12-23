@@ -85,7 +85,7 @@
   "Durability": "Endurance longue",
   "Bike threshold": "Seuil vélo",
   "Swim technique": "Technique de nage",
-  "Stroke length relative to speed. Separates two swimmers with equal endurance.": "Amplitude de nage rapportée à la vitesse. Sépare deux nageurs d'endurance égale.",
+  "Stroke length times speed (stroke index). Separates two swimmers with equal endurance.": "Amplitude multipliée par la vitesse (stroke index). Sépare deux nageurs d'endurance égale.",
   "Load carriage": "Port de charge",
   "Climbing": "Montée",
   "Excellent": "Excellent",

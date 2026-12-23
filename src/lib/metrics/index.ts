@@ -5,8 +5,8 @@ export * from './endurance'
  * Spitzenleistung aus der Sprunghöhe nach Sayers.
  *
  * Sayers et al. (1999), Medicine & Science in Sports & Exercise 31(4):572–577,
- * «Cross-validation of three jump power equations». Die dort für den
- * Countermovement Jump ermittelte Gleichung:
+ * «Cross-validation of three jump power equations». Die dort aus
+ * Squat-Jump-Daten ermittelte Gleichung:
  *
  *   Peak Power (W) = 60,7 × Sprunghöhe (cm) + 45,3 × Körpermasse (kg) − 2055
  *

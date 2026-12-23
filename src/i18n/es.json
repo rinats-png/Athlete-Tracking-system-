@@ -1134,7 +1134,7 @@
     "evidence_other": "de {{count}} mediciones",
     "noDiscipline": "Sin disciplina elegida no hay exigencia contra la que leer el perfil. Elige una en tu perfil.",
     "tooFew": "En cuanto un eje de tu disciplina esté cubierto, aquí se muestra dónde va el tiempo.",
-    "unmeasured": "Aún sin medir — la mayor incógnita, no un hallazgo:",
+    "unmeasured": "Aún sin medir — la mayor incógnita, no un hallazgo:", "unrated": "Medido, pero sin referencia:",
     "pending": "KYDON todavía no tiene una medición para esto:",
     "unweighted": "Ejes métricos sin nivel de exigencia, por eso sin clasificar:",
     "where": "La app dice dónde va el tiempo. Qué hacer ahí es decisión tuya — con tu entrenador.",
@@ -1382,8 +1382,8 @@
       "energy": "Energía media 7 d",
       "weight": "Peso medio 7 d",
       "load": "Carga 7 d",
-      "vs28": "Media 28 d: {{value}}",
-      "noBase": "aún sin base de 28 días",
+      "vs28": "Media de las 4 semanas anteriores: {{value}}",
+      "noBase": "sin comparación: faltan datos en las 4 semanas anteriores",
       "completeness": "{{pct}} % de los últimos 14 días registrados"
     },
     "signals": {

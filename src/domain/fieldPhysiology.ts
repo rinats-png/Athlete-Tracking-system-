@@ -260,7 +260,7 @@ export function stairPowerWatts(bodyMassKg: number, heightM: number, seconds: nu
  * F(v): F0 = Achsenabschnitt, v0 = −F0/Sfv, Pmax = F0·v0/4 — in N/kg und
  * W/kg relativ zur Körpermasse.
  *
- * Der Messfehler ist gross (Sfv CV 14–30 %, Lindberg 2021); die Werte sind
+ * Steigung und v0 streuen stark (Sfv CV 14–30 %), Pmax mit fünf Lasten um 4–6 % (Lindberg 2021); die Werte sind
  * für den Verlauf eines Athleten gedacht, nicht als Diagnose.
  */
 export interface FvProfile {
@@ -309,7 +309,7 @@ export function samozinoJumpProfile(
  *
  * Nur die Indizes: Klassengrenzen sind in der Primärliteratur nicht
  * auffindbar, und der Zusammenhang mit der Ausdauerleistungsfähigkeit ist
- * schwach (r = −0,40, Sartor et al. 2016).
+ * schwach (r = −0,40 für den Dickson-Index, Sartor et al. 2016).
  */
 export function ruffierIndices(p0: number, p1: number, p2: number): { ruffier: number; dickson: number } | null {
   if (!finite(p0, p1, p2) || p0 <= 0 || p1 <= 0 || p2 <= 0) return null

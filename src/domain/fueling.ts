@@ -73,7 +73,8 @@ export interface DailyFuelNeed {
   level: LoadLevel
   weightKg: number
   carbsG: [number, number]
-  proteinG: [number, number]
+  /** Null unter 18: die Spanne stammt aus Daten Erwachsener. */
+  proteinG: [number, number] | null
   /** Tage mit Tagebucheintrag in den letzten sieben. */
   daysWithEntry: number
 }
@@ -83,14 +84,15 @@ export interface DailyFuelNeed {
  * Gewicht oder ohne einen einzigen Tagebucheintrag in sieben Tagen — ohne
  * Eintrag ist die Belastung unbekannt, nicht null.
  */
-export function dailyFuelNeed(diary: StoredDiaryEntry[], today: string, weightKg: number | null): DailyFuelNeed | null {
+export function dailyFuelNeed(diary: StoredDiaryEntry[], today: string, weightKg: number | null, minor = false, openDay: string = today): DailyFuelNeed | null {
   if (weightKg == null || weightKg <= 0) return null
   const byDay = new Map(diary.map((e) => [e.day, e]))
   let minutes = 0
   let days = 0
   for (let i = 0; i < 7; i++) {
     const e = byDay.get(shift(today, -i))
-    if (!e) continue
+    // Der laufende Tag ohne Einheit ist noch kein Ruhetag.
+    if (!e || (i === 0 && today === openDay && e.sessions.length === 0)) continue
     days++
     minutes += e.sessions.reduce((a, s) => a + s.durationMin, 0)
   }
@@ -104,7 +106,7 @@ export function dailyFuelNeed(diary: StoredDiaryEntry[], today: string, weightKg
     level,
     weightKg,
     carbsG: [Math.round(cLo * weightKg), Math.round(cHi * weightKg)],
-    proteinG: [Math.round(PROTEIN_BAND[0] * weightKg), Math.round(PROTEIN_BAND[1] * weightKg)],
+    proteinG: minor ? null : [Math.round(PROTEIN_BAND[0] * weightKg), Math.round(PROTEIN_BAND[1] * weightKg)],
     daysWithEntry: days,
   }
 }

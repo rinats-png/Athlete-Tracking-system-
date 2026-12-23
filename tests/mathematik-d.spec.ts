@@ -598,7 +598,7 @@ test('D-19 Übersicht, Wirkungsbericht, Fenster um die Entscheidung', () => {
   const load = (e: unknown) => sum((e as { sessions: { durationMin: number; rpe: number }[] }).sessions.map((s) => s.durationMin * s.rpe))
   const o = cockpitOverview(diary, TODAY)
   near(o.load.recent, sum(diary.slice(0, 7).map(load)), 1e-9)
-  near(o.load.baseWeekly, sum(diary.slice(0, 28).map(load)) / 4, 1e-9)
+  near(o.load.baseWeekly, sum(diary.slice(7, 35).map(load)) / 4, 1e-9)
   for (let n = 0; n < 200; n++) {
     const before = Array.from({ length: int(r, 4, 12) }, () => int(r, 50, 150))
     const after = Array.from({ length: int(r, 2, 8) }, () => int(r, 50, 150))

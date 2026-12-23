@@ -85,7 +85,7 @@
   "Durability": "Hållbarhet",
   "Bike threshold": "Cykeltröskel",
   "Swim technique": "Simteknik",
-  "Stroke length relative to speed. Separates two swimmers with equal endurance.": "Simtagslängd i förhållande till hastighet. Skiljer två simmare med lika uthållighet.",
+  "Stroke length times speed (stroke index). Separates two swimmers with equal endurance.": "Simtagslängd gånger hastighet (stroke index). Skiljer två simmare med lika uthållighet.",
   "Load carriage": "Bärande under last",
   "Climbing": "Klättring",
   "Excellent": "Utmärkt",

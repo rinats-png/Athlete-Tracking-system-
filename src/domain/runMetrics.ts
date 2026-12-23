@@ -1,3 +1,4 @@
+import { isImplausible } from '@/domain/activityImport'
 import { monotonyFrom } from '@/domain/monotony'
 import { RIEGEL_EXPONENTS } from '@/data/paceRules'
 import type { StoredActivity } from '@/lib/store/localStore'
@@ -33,7 +34,7 @@ export const RUN_METRICS_VERSION = '1.0.0'
 const DAY = 86_400_000
 const dayMs = (d: string) => Date.parse(`${d}T00:00:00Z`)
 export const shiftDay = (d: string, n: number): string => new Date(dayMs(d) + n * DAY).toISOString().slice(0, 10)
-const diffDays = (a: string, b: string) => Math.round((dayMs(a) - dayMs(b)) / DAY)
+export const diffDays = (a: string, b: string) => Math.round((dayMs(a) - dayMs(b)) / DAY)
 /** Montag = 0 … Sonntag = 6. */
 export const weekdayOf = (d: string): number => (new Date(dayMs(d)).getUTCDay() + 6) % 7
 export const weekStart = (d: string): string => shiftDay(d, -weekdayOf(d))
@@ -93,9 +94,21 @@ export function paceAtVo2Fraction(vdot: number, fraction: number): number {
 export const RACE_DISTANCES = { '5k': 5000, '10k': 10000, half: 21097.5, marathon: 42195 } as const
 export type RaceKey = keyof typeof RACE_DISTANCES
 
+/** Festlegung der App: Weltspitze liegt bei rund 87; darüber ist es ein Messfehler. */
+export const VDOT_MAX = 90
+
+/** Lauf, den KYDON als Messfehler behandelt: schneller als 10 m/s oder VDOT über der eigenen Grenze. */
+export function isUnrealisticRun(a: StoredActivity): boolean {
+  const s = seconds(a)
+  if (!isRun(a)) return false
+  return isImplausible(a) || (a.distanceM != null && a.distanceM >= 3000 && !!s && vdotOf(a.distanceM, s / 60) > VDOT_MAX)
+}
+
 const activityVdot = (a: StoredActivity): number | null => {
   const s = seconds(a)
-  return isRun(a) && a.distanceM != null && a.distanceM >= 3000 && s ? vdotOf(a.distanceM, s / 60) : null
+  // Unmögliche Läufe (Messfehler) wie beim Import aussortieren.
+  const v = isRun(a) && !isImplausible(a) && a.distanceM != null && a.distanceM >= 3000 && s ? vdotOf(a.distanceM, s / 60) : null
+  return v != null && v <= VDOT_MAX ? v : null
 }
 
 export interface VdotEvidence {
@@ -181,10 +194,12 @@ export interface Threshold {
 }
 
 /** Schwellenpuls: Durchschnittspuls des stärksten Laufs (höchster VDOT) zwischen 9,5 und 21,5 km; unter 15 km mal 0,98. */
-export function thresholdHr(acts: StoredActivity[]): Threshold | null {
+export function thresholdHr(acts: StoredActivity[], now: string | null = todayOf(acts)): Threshold | null {
   let best: { a: StoredActivity; v: number } | null = null
   for (const a of acts) {
     if (!isRun(a) || a.avgHr == null || a.distanceM == null || a.distanceM < 9500 || a.distanceM > 21500) continue
+    // Festlegung der App: ältere Läufe beschreiben die heutige Schwelle nicht mehr.
+    if (now != null && diffDays(now, a.day) >= 365) continue
     const v = activityVdot(a)
     if (v != null && (best == null || v > best.v)) best = { a, v }
   }
@@ -229,6 +244,8 @@ export interface DailySeries {
   fatigue: number[]
   form: number[]
 }
+
+const FORM_MIN_DAYS = 28
 
 /** Tageslast, Fitness (42 Tage), Ermüdung (7 Tage). Start: Mittel der ersten 28 Tage. */
 export function dailySeries(acts: StoredActivity[], p: LoadParams, today: string): DailySeries | null {
@@ -495,8 +512,8 @@ export function intensity(acts: StoredActivity[], today: string, thr: number | n
   const within = (a: StoredActivity, days: number) => diffDays(today, a.day) >= 0 && diffDays(today, a.day) < days
   const bounds = thr ? zoneBounds(thr) : null
   const zm: [number, number, number, number, number] = [0, 0, 0, 0, 0]
-  const runs12m = acts.filter((a) => isRunOrTrail(a) && within(a, 365))
-  if (bounds) for (const a of runs12m) if (a.avgHr != null && seconds(a)) zm[zoneOf(a.avgHr, bounds) - 1] += seconds(a)! / 60
+  const runs12w = acts.filter((a) => isRunOrTrail(a) && within(a, 84))
+  if (bounds) for (const a of runs12w) if (a.avgHr != null && seconds(a)) zm[zoneOf(a.avgHr, bounds) - 1] += seconds(a)! / 60
   const total = zm.reduce((x, y) => x + y, 0)
   const races = new Set(raceActivities(acts, today).map((a) => a.id))
   const easy = acts.filter(
@@ -567,19 +584,20 @@ function bestOver(acts: StoredActivity[], lo: number, hi: number, norm: number):
 }
 
 export function records(acts: StoredActivity[], today: string): Records {
-  const w = weeklyVolume(acts, today)
+  const valid = acts.filter((a) => !isUnrealisticRun(a))
+  const w = weeklyVolume(valid, today)
   const wk = w.reduce<WeekRow | null>((b, r) => (b == null || r.km > b.km ? r : b), null)
-  const runs = acts.filter(isRunOrTrail)
+  const runs = valid.filter(isRunOrTrail)
   const longest = runs.reduce<StoredActivity | null>((b, a) => (b == null || km(a) > km(b) ? a : b), null)
-  const elev = acts.reduce<StoredActivity | null>((b, a) => (a.elevM != null && (b == null || a.elevM > (b.elevM ?? 0)) ? a : b), null)
-  const early = acts.reduce<StoredActivity | null>((b, a) => (b == null || a.hour < b.hour ? a : b), null)
+  const elev = valid.reduce<StoredActivity | null>((b, a) => (a.elevM != null && (b == null || a.elevM > (b.elevM ?? 0)) ? a : b), null)
+  const early = valid.reduce<StoredActivity | null>((b, a) => (b == null || a.hour < b.hour ? a : b), null)
   const months = new Map<string, number>()
   for (const a of runs) months.set(a.day.slice(0, 7), (months.get(a.day.slice(0, 7)) ?? 0) + km(a))
   const bm = [...months.entries()].sort((a, b) => b[1] - a[1])[0]
   return {
-    best5k: bestOver(acts, 4950, 5300, 5000),
-    best10k: bestOver(acts, 9900, 10500, 10000),
-    bestHalf: bestOver(acts, 21000, 21500, 21097.5),
+    best5k: bestOver(runs, 4950, 5300, 5000),
+    best10k: bestOver(runs, 9900, 10500, 10000),
+    bestHalf: bestOver(runs, 21000, 21500, 21097.5),
     longestRunKm: longest && km(longest) > 0 ? { km: Math.round(km(longest) * 10) / 10, day: longest.day } : null,
     biggestWeek: wk && wk.km > 0 ? { km: Math.round(wk.km * 10) / 10, start: wk.start } : null,
     mostElevation: elev && elev.elevM ? { m: Math.round(elev.elevM), day: elev.day, sport: elev.sport } : null,
@@ -638,6 +656,12 @@ export function shoes(acts: StoredActivity[], today: string): ShoeRow[] {
 
 export interface RunMetrics {
   today: string
+  now: string
+  /** Ungeklärte Tage in den letzten 35, bei kürzerem Verlauf seit der ersten Aktivität. Über 0: keine Form, keine Zunahme. */
+  loadGap: number
+  /** Davon Tage mit Training nur im Tagebuch. */
+  loadGapDiary: number
+  unrealisticRuns: number
   restHr: number
   restHrAssumed: boolean
   maxHr: number | null
@@ -665,17 +689,39 @@ export interface RunMetrics {
 
 /** `restHr` fehlt: 50 und als «angenommen» gekennzeichnet. */
 /** `riegelExponent`: Exponent der Gruppe (`riegel.ts`); fehlt er, die Näherung 1,06. */
-export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: number | null; riegelExponent?: number } = {}): RunMetrics | null {
+export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: number | null; riegelExponent?: number; now?: string; /** Tagebuchtage mit Einheit. Ohne Aktivität fehlt ihre Last hier: ungeklärt. */ trainedDays?: ReadonlySet<string>; restDays?: ReadonlySet<string> } = {}): RunMetrics | null {
   const today = todayOf(acts)
   if (!today) return null
+  // `today` ist der Tag der letzten Einheit (bis dahin reichen die Daten),
+  // `now` der wirkliche Tag: Alter und Verfall zählen ab ihm.
+  const now = opts.now != null && opts.now > today ? opts.now : today
   const restHr = opts.restHr ?? 50
-  const thr = thresholdHr(acts)
+  const thr = thresholdHr(acts, now)
   const series = dailySeries(acts, { restHr, thresholdHr: thr?.hr ?? null }, today)
-  const pred = predictions(acts, today, opts.riegelExponent)
+  const pred = predictions(acts, now, opts.riegelExponent)
   const marathon = pred?.list.find((p) => p.key === 'marathon')
   const marathonPace = marathon ? marathon.vdotTime / 42.195 : null
+  // Ein Tag ist bekannt, wenn er eine Aktivität trägt oder im Tagebuch als Ruhetag steht; höchstens heute ist offen.
+  // Heute gilt wie im Tagebuch: ohne Einheit und ohne Aktivität noch offen.
+  const active = new Set<string>([...acts.map((a) => a.day), ...(opts.trainedDays ?? [])])
+  const logged = new Set<string>(acts.map((a) => a.day))
+  const known = new Set<string>([...logged, ...[...(opts.restDays ?? [])].filter((d) => !opts.trainedDays?.has(d))])
+  const end = active.has(now) ? now : shiftDay(now, -1)
+  const unknown = (n: number) => Array.from({ length: n }, (_, i) => shiftDay(end, -i)).filter((d) => !known.has(d)).length
+  const loads = series && dailySeries(acts, { restHr, thresholdHr: thr?.hr ?? null }, end)
+  const span = loads ? Array.from({ length: Math.min(35, loads.days.length) }, (_, i) => shiftDay(end, -i)) : []
+  const loadGap = span.filter((d) => !known.has(d)).length
+  const first = acts.reduce((m, a) => (a.day < m ? a.day : m), acts[0].day)
+  // Umfang: nur mit Einträgen in allen vier Vergleichswochen; unmögliche Läufe zählen nicht.
+  const valid = weeklyVolume(acts.filter((a) => !isUnrealisticRun(a)), now)
+  const before = valid.filter((w) => w.closed).slice(-5, -1)
+  const comparable = before.length === 4 && first <= before[0].start && before.every((w) => w.runs > 0)
+  const recent = valid.filter((w) => w.closed).slice(-4)
+  const goalKnown = recent.length === 4 && first <= recent[0].start && recent.every((w) => w.runs > 0)
+
   return {
     today,
+    now,
     restHr,
     restHrAssumed: opts.restHr == null,
     maxHr: maxHeartRate(acts),
@@ -683,23 +729,28 @@ export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: numbe
     zones: thr ? zoneBounds(thr.hr) : null,
     series,
     estimatedLoadCount: acts.filter((a) => activityLoad(a, { restHr, thresholdHr: thr?.hr ?? null }).estimated).length,
-    form: series
+    // Unter 28 Tagen Verlauf ist der Startwert die Last selbst: keine Form (eigene Grenze).
+    form: series && series.days.length >= FORM_MIN_DAYS && loadGap === 0
       ? { value: series.form[series.form.length - 1], word: formWord(series.form[series.form.length - 1]), fitness: series.fitness[series.fitness.length - 1], fatigue: series.fatigue[series.fatigue.length - 1] }
       : null,
-    ramp: series ? ramp(series) : null,
-    acuteChronic: series ? acuteChronic(series) : null,
-    monotony: series ? monotony(series) : null,
-    weeks: weeklyVolume(acts, today),
-    jump: volumeJump(weeklyVolume(acts, today)),
-    weeklyGoal: derivedWeeklyGoal(weeklyVolume(acts, today)),
-    consistency: consistency(acts, today),
+    // Ein ungeklärter Tag als Ruhe gerechnet verschiebt Form und Zunahme; dann lieber kein Wert.
+    ramp: loads && loads.days.length >= FORM_MIN_DAYS && loadGap === 0 ? ramp(loads) : null,
+    acuteChronic: loads && unknown(35) === 0 ? acuteChronic(loads) : null,
+    loadGap,
+    loadGapDiary: span.filter((d) => !logged.has(d) && opts.trainedDays?.has(d)).length,
+    monotony: loads && unknown(7) === 0 ? monotony(loads) : null,
+    weeks: weeklyVolume(acts, now),
+    jump: comparable ? volumeJump(valid) : null,
+    weeklyGoal: goalKnown ? derivedWeeklyGoal(valid) : null,
+    consistency: consistency(acts, now),
     predictions: pred,
     easyPace: pred ? { fast: Math.round(paceAtVo2Fraction(pred.vdot.vdot, 0.7)), slow: Math.round(paceAtVo2Fraction(pred.vdot.vdot, 0.62)) } : null,
-    paceAtHr: paceAtSameHr(acts, today),
-    intensity: intensity(acts, today, thr?.hr ?? null, marathonPace),
-    habit: habit(acts, today),
-    records: records(acts, today),
-    totals: totals12m(acts, today),
-    shoes: shoes(acts, today).filter((s) => diffDays(today, s.last) < 90),
+    paceAtHr: paceAtSameHr(acts, now),
+    intensity: intensity(acts, now, thr?.hr ?? null, marathonPace),
+    habit: habit(acts, now),
+    records: records(acts, now),
+    unrealisticRuns: acts.filter(isUnrealisticRun).length,
+    totals: totals12m(acts, now),
+    shoes: shoes(acts, now).filter((s) => diffDays(today, s.last) < 90),
   }
 }

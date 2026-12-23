@@ -1,0 +1,16 @@
+import type { StoredResult } from '@/lib/store/localStore'
+
+/** Ab dieser mittleren Flugzeit je Sprung (rund 1,2 m Höhe) stimmt die Eingabe nicht. Festlegung von KYDON. */
+const BOSCO_MAX_FLIGHT_S = 1
+
+/** Vorbehalte zu einem gespeicherten Ergebnis als Textschlüssel; sie ändern weder Wert noch Status. */
+export function resultCaveats(result: StoredResult): string[] {
+  const v = result.values
+  const out: string[] = []
+  if (result.metrics.vo2max_ift_ml_kg_min != null) out.push('caveat.vo2maxIft')
+  if (result.metrics.pmax_w_per_kg_fv != null) out.push('caveat.pmax')
+  if (result.testSlug === 'ruffier_dickson_test' && v.hrEnd < v.hrRest) out.push('caveat.ruffierOrder')
+  if (result.testSlug === 'drop_jump_rsi' && v.flightTimeMs != null && v.reboundHeightCm != null) out.push('caveat.dropHeight')
+  if (result.testSlug === 'bosco_jump_60s' && v.jumpCount > 0 && v.totalFlightTimeS / v.jumpCount >= BOSCO_MAX_FLIGHT_S) out.push('caveat.boscoFlight')
+  return out
+}

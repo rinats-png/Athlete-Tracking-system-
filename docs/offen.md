@@ -13,6 +13,7 @@ Stand: 23. Dezember 2026
 
 | Offen | Wartet auf |
 |---|---|
+| Lauf: dieselbe Einheit aus zwei Quellen (App und Uhr, zwei Portale) wird nicht erkannt und zählt doppelt (Registerprüfung K3) | Koordination |
 | Wechsel der App-Fassung im offenen Fenster: behoben auf `cloud/umbau-fassungswechsel`, muss vor der ersten Auslieferung hinein | Fremdprüfung |
 | Kaltstart: Athlet rund 3,0 s, Englisch 3,1 s, Trainer 4,1 s, Französisch 4,0 s (Ziel 3,2 s); nur rund 12 KiB Luft im Startpaket | Sitzung Training |
 | Firefox und WebKit (GitHub, `cloud/browserlauf`): Die rund 90 roten Abgleichsfälle in WebKit lagen am Prüfwerkzeug: Anfragen einer Seite unter dem Service Worker gehen dort an der Nachbildung des Servers vorbei. Ohne ihn grün, bis auf bekannte Mängel. **Offen:** In 3 von 15 Versuchen richtet sich der Service Worker in WebKit (Linux) nicht zu Ende ein; die App läuft dann, aber nicht ohne Netz. Ob Safari das auch tut, zeigt nur ein echtes iPhone | Betreiber (Gerät), Koordination |
@@ -34,7 +35,7 @@ Stand: 23. Dezember 2026
 | Drei Hinweise bei Beschwerden: Warnung behalten oder als Rat streichen? (`lib.caution.*` «bei Kniebeschwerden …», `lib.methodNote.running`, `runs.finding.volume_jump`) | Betreiber |
 | Feld «Ruhetag» mit einem Tipp? (Abschnitt unten; braucht eine Migration) | Betreiber |
 | Hängt die kleine Startdatei `theme-init.js`, startet die App nicht. Abhilfe wäre, sie mit Prüfsumme in die Seite zu schreiben; das ändert die Sicherheitskopfzeile (`public/_headers`) | Betreiber |
-| Vier Punktwerte ohne Quelle (Griff, Laufökonomie, Radschwelle, Schwimmtechnik): behalten oder ausblenden? | Betreiber |
+| Zwei Punktwerte ohne Quelle (Griff, Laufökonomie; derzeit auf keinem Bildschirm) behalten oder streichen? Radschwelle und Schwimmtechnik sind ausgeblendet (Regel 6), gespeicherte Zahlen bleiben. | Betreiber |
 | Alte App (fcb5f5c8): Dort gelöschte Befunde kehren nach dem Aktualisieren zurück (A1), ebenso nach einem Widerruf (A3) | P0, vor der Auslieferung |
 ## Zur Kenntnis des Betreibers: Lastvergleiche nur bei vollständigen Angaben
 
@@ -54,6 +55,8 @@ Offen: ob ein eigenes Feld gebaut wird (braucht eine Migration).
 - Nachweis je Nummer: [korrektur-zehn.md](forschung/formeln/korrektur-zehn.md). Unabhängig nachgeprüft und freigegeben (sechs Runden). Es fehlen die fachliche Freigabe durch einen Menschen und eine muttersprachliche Prüfung.
 - Tagebuch: kein Eintrag gilt als unbekannt. Es fehlt eine ausdrückliche Angabe «Ruhetag» in der Oberfläche.
 - Registertexte der zehn in 8 Sprachen; das übrige Register folgt (`cloud/s-korrektur-register`, in Gegenprüfung).
+- Auf demselben Zweig: Wochenrückblick, Montagsbrief, Wochenbericht und «Ø 28 Tage»
+  im Cockpit vergleichen nur noch bei vollständigen Angaben; Proteinspanne nicht unter 18.
 
 ## Stand 22.12. — Trainingslog «mehr als 5 in Reserve»
 

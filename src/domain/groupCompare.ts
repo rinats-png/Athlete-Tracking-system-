@@ -62,9 +62,11 @@ export interface TestComparison {
 export interface AxisComparison {
   axisId: string
   /** Ein Eintrag je Ausgewähltem; `score` ist null, wo nicht gemessen wurde. */
-  scores: { athleteId: string; name: string; score: number | null }[]
+  scores: { athleteId: string; name: string; score: number | null; measured: boolean }[]
   /** Wie viele der Ausgewählten auf dieser Achse etwas haben. */
   covered: number
+  /** Wie viele gemessen haben, auch ohne Zahl. */
+  measured: number
   selected: number
 }
 
@@ -196,12 +198,14 @@ export function compareOnAxes(
         athleteId: athlete.id,
         name: names.get(athlete.id) ?? '',
         score: axis?.hasData ? axis.score : null,
+        measured: axis?.hasData === true,
       }
     })
     return {
       axisId,
       scores,
       covered: scores.filter((s) => s.score != null).length,
+      measured: scores.filter((s) => s.measured).length,
       selected: athletes.length,
     }
   })
@@ -211,6 +215,7 @@ export interface GroupAxisStat {
   axisId: string
   label: { de: string; en: string } | null
   covered: number
+  measured: number
   selected: number
   /** Median über die belegten Achsen. Null, wenn keine belegt ist. */
   median: number | null
@@ -245,6 +250,7 @@ export function groupAxisStats(
       axisId: axis.axisId,
       label: axisById(axis.axisId)?.name ?? null,
       covered: axis.covered,
+      measured: axis.measured,
       selected: axis.selected,
       median,
       min: values[0] ?? null,

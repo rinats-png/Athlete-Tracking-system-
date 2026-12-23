@@ -15,6 +15,7 @@ const row = (dimension: PerformanceDimension, open: boolean, measurements: numbe
   leverage: 50,
   open,
   measurements,
+  measured: true,
   evidence: measurements >= 3 ? 'strong' : measurements === 2 ? 'moderate' : 'weak',
 })
 
