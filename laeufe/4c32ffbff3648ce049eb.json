@@ -1,0 +1,14 @@
+{
+ "schluessel": "4c32ffbff3648ce049eb",
+ "commit": "64d28f28",
+ "baum": "ee11faa38c6dc65f",
+ "projekt": "phone",
+ "tests": "tests/loading.spec.ts",
+ "umwelt": [
+  "VITE_TRAINING_PLAN"
+ ],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "status": "läuft",
+ "am": "2026-12-23T18:07Z"
+}
