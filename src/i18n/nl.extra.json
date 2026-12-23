@@ -1780,6 +1780,7 @@
       "pr_beyond_noise": "Het nieuwe persoonlijk record ligt buiten je meetvariatie.",
       "pr_within_noise": "Het nieuwe persoonlijk record ligt nog binnen je meetvariatie.",
       "two_declines_beyond_noise": "De twee meest recente metingen liggen verder onder je eerdere niveau dan je meetvariatie verklaart.",
+      "week_above_own_level_atLeast": "Deze week ligt minstens {{pct}} % boven je gebruikelijke week.",
       "week_above_own_level": "Deze week ligt {{pct}} % boven je gebruikelijke week.",
       "load_and_markers": "Zware week en tegelijk {{markers}} herstelmarkers buiten je bandbreedte.",
       "several_days_below": "{{days}} van de laatste {{of}} dagen met een waarde onder je eigen bandbreedte.",
@@ -1830,10 +1831,12 @@
       },
       "load_spike_review": {
         "title": "Belasting duidelijk boven je niveau",
+        "body_atLeast": "Deze week minstens {{load}} AU, gebruikelijk is ongeveer {{typical}} AU. Beschrijvend, geen uitspraak over risico.",
         "body": "Deze week {{load}} AU, gebruikelijk is ongeveer {{typical}} AU. Beschrijvend, geen uitspraak over risico."
       },
       "load_plus_recovery": {
         "title": "Zware week, herstel opvallend",
+        "body_atLeast": "Belasting minstens {{pct}} % boven gebruikelijk en {{markers}} herstelmarkers buiten je bandbreedte. Een reden voor een gesprek, geen diagnose.",
         "body": "Belasting {{pct}} % boven gebruikelijk en {{markers}} herstelmarkers buiten je bandbreedte. Een aanleiding voor een gesprek, geen diagnose."
       },
       "sleep_deviation": {
@@ -1961,7 +1964,7 @@
   "load": {
     "gaps": "In {{weeks}} van de laatste 4 weken ontbreken gegevens ({{days}} dagen, laatst {{list}}). Een rustdag is een invoer zonder training met minstens één gegeven; je kunt hem later in het dagboek toevoegen. Dagen vóór je eerste training en dagen met training of activiteit zonder invoer van een training gelden als onbekend.",
     "gapsShort": "Gegevens ontbreken in {{weeks}} van 4 weken",
-    "spikeUnchecked": "De hint over een zware week wordt daarom ook niet gecontroleerd.",
+    "spikeUnchecked": "Een zware week is daarom niet uit te sluiten.",
     "restDays": "Als rustdag geteld (laatste 4 weken): {{list}}",
     "restCount": "Meegerekende rustdagen: {{n}}",
     "limits": "Beperkingen",
@@ -1992,6 +1995,7 @@
       "change": "T.o.v. vorige week",
       "monotony": "Monotonie",
       "strain": "Strain",
+      "spikeAtLeast": "Deze week ligt minstens {{pct}} % boven je gebruikelijke week (alleen ingevoerde dagen) — meer dan de {{threshold}} % waarbij KYDON erop wijst. Een reden om te kijken, geen uitspraak over risico.",
       "spike": "Deze week ligt {{pct}} % boven je gebruikelijke week — meer dan de {{threshold}} % vanaf waar KYDON erop wijst. Een aanleiding om te kijken, geen uitspraak over risico.",
       "vsTypical": "T.o.v. je gebruikelijke week: {{pct}} %.",
       "method": "Monotonie = gemiddelde van de dagbelastingen / de spreiding (alleen als alle zeven dagen bekend zijn; onder 5 % spreiding geen waarde, KYDON-regel); strain = weekbelasting × monotonie. De drempel van 30 % is door KYDON vastgesteld, geen grens uit de literatuur."
@@ -7416,7 +7420,7 @@
       "note": "De berekening zelf is gebruikelijk in de sprintliteratuur, maar eerste tegenover laatste set is slecht herhaalbaar (Glaister et al. 2004, bij sprints); wat als opvallende terugval geldt, is hier vastgesteld en vraagt referentiewaarden per sport."
     },
     "load_spike": {
-      "formula": "Weekbelasting (sRPE, 7 dagen) meer dan 30 % boven de gemiddelde weekbelasting van de weken ervoor (laatste vier, minstens twee daarvan). Alleen weken waarin alle zeven dagen bekend zijn, worden vergeleken (een rustdag is een invoer zonder training; geen invoer en trainingen zonder RPE zijn onbekend). Is de huidige dag nog open, dan eindigt de week gisteren",
+      "formula": "Weekbelasting (sRPE, 7 dagen) meer dan 30 % boven de gemiddelde weekbelasting van de weken ervoor (laatste vier, minstens twee daarvan). Alleen weken waarin alle zeven dagen bekend zijn, worden vergeleken (een rustdag is een invoer zonder training; geen invoer en trainingen zonder RPE zijn onbekend). Is de huidige dag nog open, dan eindigt de week gisteren. Ontbreken er gegevens in de huidige week maar zijn alle vier de weken ervoor volledig, dan wordt het alleen gemeld als de ingevoerde trainingen op zich al meer dan 30 % hoger liggen («minstens»)",
       "note": "De sessiebelasting zelf is gepubliceerd (Foster 1998/2001). De drempel van 30 % is een vaststelling van deze app voor de hint «bekijk je belasting», geen grens voor blessurerisico — zo’n grens is niet aangetoond."
     },
     "durability_retention_pct": {

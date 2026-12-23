@@ -42,3 +42,17 @@ for (const [seite, ort] of [['/belastung', 'main'], ['/tagebuch', 'main'], ['/co
     await expect(page.locator(ort)).toContainText(/4 (der letzten|von) 4 Wochen fehlen Angaben/)
   })
 }
+
+test('Sprung trotz Lücke: «Belastung» sagt «mindestens» und gibt keine Entwarnung', async ({ page }) => {
+  await openGuest(page)
+  await page.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    const stand = '2026-10-01T10:00:00.000Z'
+    const tag = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString().slice(0, 10)
+    s.athletes[0].diary = Array.from({ length: 37 }, (_, n) => ({ id: `d${n}`, createdAt: stand, updatedAt: stand, day: tag(n), sessions: n % 7 > 4 ? [] : [{ id: `s${n}`, durationMin: 60, rpe: n < 7 ? 10 : 5 }], weightKg: null, sleepHours: 7, energy: null, stress: null, soreness: null, sleepQuality: null, steps: null, adherence: null, note: '' })).filter((_, n) => n !== 1)
+    localStorage.setItem('kydon.data.v1', JSON.stringify(s))
+  })
+  await page.goto('/belastung')
+  await expect(page.getByTestId('load-spike')).toContainText('mindestens 60 %')
+  await expect(page.getByTestId('load-needs-full-weeks')).not.toContainText('ausschliessen')
+})

@@ -1780,6 +1780,7 @@
       "pr_beyond_noise": "Le nouveau record personnel se situe au-delà de ta variation de mesure.",
       "pr_within_noise": "Le nouveau record personnel se situe encore dans ta variation de mesure.",
       "two_declines_beyond_noise": "Les deux mesures les plus récentes sont plus en dessous de ton niveau antérieur que ta variation de mesure ne l'explique.",
+      "week_above_own_level_atLeast": "Cette semaine dépasse d’au moins {{pct}} % ta semaine habituelle.",
       "week_above_own_level": "Cette semaine est {{pct}} % au-dessus de ta semaine habituelle.",
       "load_and_markers": "Semaine chargée et, en même temps, {{markers}} marqueurs de récupération hors de ta plage habituelle.",
       "several_days_below": "{{days}} des {{of}} derniers jours avec une valeur sous ta propre plage habituelle.",
@@ -1830,10 +1831,12 @@
       },
       "load_spike_review": {
         "title": "Charge nettement au-dessus de ton niveau",
+        "body_atLeast": "Cette semaine au moins {{load}} AU, l’habituel est d’environ {{typical}} AU. Descriptif, aucun jugement sur le risque.",
         "body": "Cette semaine {{load}} AU, habituellement environ {{typical}} AU. Descriptif, aucune affirmation sur un risque."
       },
       "load_plus_recovery": {
         "title": "Semaine chargée, récupération notable",
+        "body_atLeast": "Charge au moins {{pct}} % au-dessus de l’habituel et {{markers}} marqueurs de récupération hors de ta plage. Une raison d’en parler, pas un diagnostic.",
         "body": "Charge {{pct}} % au-dessus de l'habitude et {{markers}} marqueurs de récupération hors de ta plage habituelle. Une occasion d'en parler, pas un diagnostic."
       },
       "sleep_deviation": {
@@ -1961,7 +1964,7 @@
   "load": {
     "gaps": "Des données manquent dans {{weeks}} des 4 dernières semaines (jours : {{days}}, dernièrement {{list}}). Un jour de repos est une saisie sans séance avec au moins une donnée ; tu peux l’ajouter après coup dans le journal. Les jours avant ta première séance et les jours avec entraînement ou activité sans séance comptent comme inconnus.",
     "gapsShort": "Données manquantes : {{weeks}} semaines sur 4",
-    "spikeUnchecked": "Le conseil sur une semaine chargée n’est donc pas vérifié non plus.",
+    "spikeUnchecked": "Une semaine chargée ne peut donc pas être exclue.",
     "restDays": "Comptés comme jours de repos (4 dernières semaines) : {{list}}",
     "restCount": "Jours de repos inclus : {{n}}",
     "limits": "Limites",
@@ -1992,6 +1995,7 @@
       "change": "Vs semaine précédente",
       "monotony": "Monotonie",
       "strain": "Strain",
+      "spikeAtLeast": "Cette semaine dépasse d’au moins {{pct}} % ta semaine habituelle (jours saisis uniquement) — plus que les {{threshold}} % à partir desquels KYDON le signale. Une raison de regarder, pas un jugement sur le risque.",
       "spike": "Cette semaine est {{pct}} % au-dessus de ta semaine habituelle — plus que les {{threshold}} % à partir desquels KYDON le signale. Une occasion de regarder, aucune affirmation sur un risque.",
       "vsTypical": "Par rapport à ta semaine habituelle : {{pct}} %.",
       "method": "Monotonie = moyenne des charges quotidiennes / leur dispersion (seulement si les sept jours sont connus ; sous 5 % de dispersion, aucune valeur, règle KYDON) ; strain = charge hebdomadaire × monotonie. Le seuil de 30 % est fixé par KYDON, ce n’est pas une limite issue de la littérature."
@@ -7416,7 +7420,7 @@
       "note": "Le calcul lui-même est courant dans la littérature sur le sprint, mais première contre dernière série se répète mal (Glaister et al. 2004, sur des sprints) ; ce qui compte comme une baisse marquante est fixé ici et demande des valeurs de référence par sport."
     },
     "load_spike": {
-      "formula": "Charge hebdomadaire (sRPE, 7 jours) supérieure de plus de 30 % à la charge hebdomadaire moyenne des semaines précédentes (les quatre dernières, au moins deux d’entre elles). Seules les semaines dont les sept jours sont connus sont comparées (un jour de repos est une saisie sans séance ; l’absence de saisie et les séances sans RPE sont inconnues). Si le jour en cours est encore ouvert, la semaine se termine hier",
+      "formula": "Charge hebdomadaire (sRPE, 7 jours) supérieure de plus de 30 % à la charge hebdomadaire moyenne des semaines précédentes (les quatre dernières, au moins deux d’entre elles). Seules les semaines dont les sept jours sont connus sont comparées (un jour de repos est une saisie sans séance ; l’absence de saisie et les séances sans RPE sont inconnues). Si le jour en cours est encore ouvert, la semaine se termine hier. S’il manque des données dans la semaine en cours alors que les quatre semaines précédentes sont complètes, le signalement n’a lieu que si les séances saisies dépassent à elles seules de plus de 30 % («au moins»)",
       "note": "La charge de séance elle-même est publiée (Foster 1998/2001). Le seuil de 30 % est fixé par cette application pour le conseil «regarder la charge» ; ce n’est pas une limite de risque de blessure, et aucune n’est établie."
     },
     "durability_retention_pct": {

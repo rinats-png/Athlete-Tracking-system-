@@ -12,8 +12,10 @@ Stand: 22. Dezember 2026
 Verhaltensänderung: Lastsprung, Belastungsverhältnis, Monotonie, Strain und die
 Wochenlast in der Bereitschaft erscheinen nur noch, wenn jeder Tag des
 Zeitraums bekannt ist (ein Ruhetag ist ein Eintrag ohne Einheit). Wer nur
-Trainingstage einträgt, sieht diese Werte und den Hinweis auf eine hohe Woche
-nicht mehr; an ihrer Stelle steht, was fehlt. Eine eigene Ein-Tipp-Eingabe
+Trainingstage einträgt, sieht diese Werte nicht mehr; an ihrer Stelle steht,
+was fehlt. Der Hinweis auf eine hohe Woche kommt bei Lücken in der laufenden
+Woche nur, wenn er sicher ist («mindestens») und alle vier Vorwochen
+vollständig sind. Eine eigene Ein-Tipp-Eingabe
 «Ruhetag» gibt es im Tagebuch nicht (ein Check-in ohne Einheit nach der
 ersten Einheit zählt als Ruhetag, ausser an Tagen mit Training oder Aktivität).
 Offen: ob ein eigenes Feld gebaut wird (braucht eine Migration).

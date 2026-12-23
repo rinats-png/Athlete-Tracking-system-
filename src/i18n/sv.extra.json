@@ -1780,6 +1780,7 @@
       "pr_beyond_noise": "Det nya personbästat ligger utanför din mätspridning.",
       "pr_within_noise": "Det nya personbästat ligger fortfarande inom din mätspridning.",
       "two_declines_beyond_noise": "De två senaste mätningarna ligger längre under din tidigare nivå än din mätspridning förklarar.",
+      "week_above_own_level_atLeast": "Den här veckan ligger minst {{pct}} % över din vanliga vecka.",
       "week_above_own_level": "Den här veckan ligger {{pct}} % över din vanliga vecka.",
       "load_and_markers": "Hög vecka och samtidigt {{markers}} återhämtningsmarkörer utanför ditt vanliga spann.",
       "several_days_below": "{{days}} av de senaste {{of}} dagarna med värde under ditt eget spann.",
@@ -1830,10 +1831,12 @@
       },
       "load_spike_review": {
         "title": "Belastning tydligt över din nivå",
+        "body_atLeast": "Den här veckan minst {{load}} AU, vanligt är omkring {{typical}} AU. Beskrivande, inget påstående om risk.",
         "body": "Den här veckan {{load}} AU, vanligt är ungefär {{typical}} AU. Beskrivande, ingen utsaga om risk."
       },
       "load_plus_recovery": {
         "title": "Hög vecka, avvikande återhämtning",
+        "body_atLeast": "Belastningen minst {{pct}} % över det vanliga och {{markers}} återhämtningsmarkörer utanför ditt intervall. Ett skäl till ett samtal, ingen diagnos.",
         "body": "Belastning {{pct}} % över det vanliga och {{markers}} återhämtningsmarkörer utanför ditt vanliga spann. En anledning till ett samtal, ingen diagnos."
       },
       "sleep_deviation": {
@@ -1961,7 +1964,7 @@
   "load": {
     "gaps": "Uppgifter saknas i {{weeks}} av de senaste 4 veckorna ({{days}} dagar, senast {{list}}). En vilodag är en post utan pass med minst en uppgift; du kan lägga till den i efterhand i dagboken. Dagar före ditt första pass och dagar med träning eller aktivitet utan pass räknas som okända.",
     "gapsShort": "Uppgifter saknas i {{weeks}} av 4 veckor",
-    "spikeUnchecked": "Tipset om en hög belastningsvecka kontrolleras därför inte heller.",
+    "spikeUnchecked": "En hög vecka kan därför inte uteslutas.",
     "restDays": "Räknade som vilodagar (senaste 4 veckorna): {{list}}",
     "restCount": "Medräknade vilodagar: {{n}}",
     "limits": "Begränsningar",
@@ -1992,6 +1995,7 @@
       "change": "Mot föregående vecka",
       "monotony": "Monotoni",
       "strain": "Strain",
+      "spikeAtLeast": "Den här veckan ligger minst {{pct}} % över din vanliga vecka (bara registrerade dagar) — mer än de {{threshold}} % då KYDON påpekar det. Ett skäl att titta närmare, inget påstående om risk.",
       "spike": "Den här veckan ligger {{pct}} % över din vanliga vecka — mer än de {{threshold}} % från vilka KYDON flaggar. En anledning att titta närmare, ingen utsaga om risk.",
       "vsTypical": "Mot din vanliga vecka: {{pct}} %.",
       "method": "Monotoni = medelvärdet av dagsbelastningarna / spridningen (bara när alla sju dagar är kända; under 5 % spridning inget värde, KYDON-regel); strain = veckobelastning × monotoni. Tröskeln 30 % är fastställd av KYDON, inte en gräns ur litteraturen."
@@ -7416,7 +7420,7 @@
       "note": "Själva beräkningen är vanlig i sprintlitteraturen, men första mot sista setet går dåligt att upprepa (Glaister et al. 2004, på sprint); vad som räknas som ett påtagligt fall är fastställt här och kräver referensvärden per idrott."
     },
     "load_spike": {
-      "formula": "Veckobelastning (sRPE, 7 dagar) mer än 30 % över den genomsnittliga veckobelastningen under veckorna före (de senaste fyra, minst två av dem). Bara veckor där alla sju dagar är kända jämförs (en vilodag är en post utan pass; ingen post och pass utan RPE är okända). Är den aktuella dagen fortfarande öppen slutar veckan i går",
+      "formula": "Veckobelastning (sRPE, 7 dagar) mer än 30 % över den genomsnittliga veckobelastningen under veckorna före (de senaste fyra, minst två av dem). Bara veckor där alla sju dagar är kända jämförs (en vilodag är en post utan pass; ingen post och pass utan RPE är okända). Är den aktuella dagen fortfarande öppen slutar veckan i går. Saknas uppgifter i den aktuella veckan men alla fyra föregående veckor är fullständiga, meddelas det bara när de registrerade passen ensamma redan ligger mer än 30 % över («minst»)",
       "note": "Själva passbelastningen är publicerad (Foster 1998/2001). Tröskeln 30 % är appens egen fastställelse för tipset «se över belastningen», inte en gräns för skaderisk — en sådan är inte belagd."
     },
     "durability_retention_pct": {

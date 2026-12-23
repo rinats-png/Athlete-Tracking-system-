@@ -34,6 +34,13 @@ ohne Einheit an einem früheren Tag zählt weiter als Ruhetag, auch wenn eine vo
 Hand zu erfassende Einheit nur vergessen wurde. Ein eigenes Feld «Ruhetag»
 bräuchte eine Migration (Entscheidung des Betreibers offen).
 
+## Sprung trotz Lücken (Entscheidung der Koordination)
+
+Fehlen in der laufenden Woche Angaben und sind alle vier Vorwochen
+vollständig, wird der Sprung gemeldet, wenn die eingetragenen Einheiten allein
+schon mehr als 30 % darüber liegen, mit «mindestens … %» (abgerundet). Darunter
+gibt es weder Meldung noch Entwarnung. Schwelle und Quelle unverändert.
+
 ## Offen aus den Gegenprüfungen
 
 - M4: Die zehn Registertexte liegen in acht Sprachen vor (maschinell übersetzt, nicht muttersprachlich geprüft).

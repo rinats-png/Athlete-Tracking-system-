@@ -337,7 +337,7 @@ const performanceRegression: InsightRule = {
 
 const loadSpikeReview: InsightRule = {
   id: 'load_spike_review',
-  version: '1.0.0',
+  version: '1.1.0',
   category: 'load',
   severity: 'review',
   cooldownDays: 7,
@@ -348,11 +348,13 @@ const loadSpikeReview: InsightRule = {
     if (!spike.spike) return []
     const week = summary.weeks[summary.weeks.length - 1]
     // Dieselbe Grundlage wie der Prozentwert.
-    const load = summary.week ?? week.load
+    const load = summary.week ?? summary.knownWeek
+    // i18next wählt damit die «mindestens»-Fassung der Texte.
+    const bound: Record<string, string> = spike.atLeast ? { context: 'atLeast' } : {}
     return [
       {
         subject: week.end,
-        values: { load, typical: Math.round(summary.typicalWeek ?? 0), pct: spike.pct ?? 0 },
+        values: { load, typical: Math.round(summary.typicalWeek ?? 0), pct: spike.pct ?? 0, ...bound },
         evidence: [{ kind: 'metric', key: 'load_7d', value: load, day: ctx.today }],
         whyNow: 'week_above_own_level',
         confidence: 1,
@@ -369,7 +371,7 @@ const loadSpikeReview: InsightRule = {
  */
 const loadPlusRecovery: InsightRule = {
   id: 'load_plus_recovery',
-  version: '1.0.0',
+  version: '1.1.0',
   category: 'load',
   severity: 'review',
   cooldownDays: 7,
@@ -382,7 +384,7 @@ const loadPlusRecovery: InsightRule = {
     return [
       {
         subject: ctx.today.slice(0, 7),
-        values: { pct: spike.pct ?? 0, markers: context.markers },
+        values: { pct: spike.pct ?? 0, markers: context.markers, ...(spike.atLeast ? { context: 'atLeast' } : {}) },
         evidence: context.components.filter((c) => c.marker).map((c) => ({ kind: 'metric' as const, key: c.key, value: c.current ?? undefined, day: c.currentDay ?? undefined })),
         whyNow: 'load_and_markers',
         confidence: Math.min(1, context.assessed / 5),

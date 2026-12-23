@@ -1780,6 +1780,7 @@
       "pr_beyond_noise": "Den nye bestenoteringen ligger utenfor målevariasjonen din.",
       "pr_within_noise": "Den nye bestenoteringen ligger fortsatt innenfor målevariasjonen din.",
       "two_declines_beyond_noise": "De to siste målingene ligger lenger under ditt tidligere nivå enn målevariasjonen din forklarer.",
+      "week_above_own_level_atLeast": "Denne uken ligger minst {{pct}} % over din vanlige uke.",
       "week_above_own_level": "Denne uken ligger {{pct}} % over din vanlige uke.",
       "load_and_markers": "Høy uke og samtidig {{markers}} restitusjonsmarkører utenfor variasjonsbredden din.",
       "several_days_below": "{{days}} av de siste {{of}} dagene med verdi under din egen variasjonsbredde.",
@@ -1830,10 +1831,12 @@
       },
       "load_spike_review": {
         "title": "Belastning tydelig over ditt nivå",
+        "body_atLeast": "Denne uken minst {{load}} AU, vanlig er omtrent {{typical}} AU. Beskrivende, ingen påstand om risiko.",
         "body": "Denne uken {{load}} AU, vanlig er rundt {{typical}} AU. Beskrivende, ingen uttalelse om risiko."
       },
       "load_plus_recovery": {
         "title": "Høy uke, påfallende restitusjon",
+        "body_atLeast": "Belastning minst {{pct}} % over det vanlige og {{markers}} restitusjonsmarkører utenfor ditt område. En grunn til en samtale, ikke en diagnose.",
         "body": "Belastning {{pct}} % over det vanlige og {{markers}} restitusjonsmarkører utenfor variasjonsbredden din. En anledning til en samtale, ingen diagnose."
       },
       "sleep_deviation": {
@@ -1961,7 +1964,7 @@
   "load": {
     "gaps": "Det mangler opplysninger i {{weeks}} av de siste 4 ukene ({{days}} dager, sist {{list}}). En hviledag er en oppføring uten økt med minst én opplysning; du kan legge den til senere i dagboken. Dager før din første økt og dager med trening eller aktivitet uten økt regnes som ukjente.",
     "gapsShort": "Opplysninger mangler i {{weeks}} av 4 uker",
-    "spikeUnchecked": "Hintet om en høy belastningsuke blir derfor heller ikke kontrollert.",
+    "spikeUnchecked": "En høy uke kan derfor ikke utelukkes.",
     "restDays": "Regnet som hviledager (siste 4 uker): {{list}}",
     "restCount": "Medregnede hviledager: {{n}}",
     "limits": "Begrensninger",
@@ -1992,6 +1995,7 @@
       "change": "Mot forrige uke",
       "monotony": "Monotoni",
       "strain": "Strain",
+      "spikeAtLeast": "Denne uken ligger minst {{pct}} % over din vanlige uke (bare registrerte dager) — mer enn de {{threshold}} % der KYDON gjør oppmerksom på det. En grunn til å se nærmere, ikke en påstand om risiko.",
       "spike": "Denne uken ligger {{pct}} % over din vanlige uke — mer enn de {{threshold}} % der KYDON gir en merknad. En anledning til å se nærmere, ingen uttalelse om risiko.",
       "vsTypical": "Mot din vanlige uke: {{pct}} %.",
       "method": "Monotoni = gjennomsnitt av dagsbelastningene / spredningen (bare når alle sju dager er kjent; under 5 % spredning ingen verdi, KYDON-regel); strain = ukesbelastning × monotoni. Terskelen på 30 % er satt av KYDON, ikke en grense fra litteraturen."
@@ -7416,7 +7420,7 @@
       "note": "Selve beregningen er vanlig i sprintlitteraturen, men første mot siste sett lar seg dårlig gjenta (Glaister et al. 2004, på sprint); hva som regnes som et påfallende fall, er satt her og krever referanseverdier per idrett."
     },
     "load_spike": {
-      "formula": "Ukesbelastning (sRPE, 7 dager) mer enn 30 % over gjennomsnittlig ukesbelastning i ukene før (de siste fire, minst to av dem). Bare uker der alle sju dager er kjent, sammenlignes (en hviledag er en oppføring uten økt; ingen oppføring og økter uten RPE er ukjente). Er dagen i dag fortsatt åpen, slutter uken i går",
+      "formula": "Ukesbelastning (sRPE, 7 dager) mer enn 30 % over gjennomsnittlig ukesbelastning i ukene før (de siste fire, minst to av dem). Bare uker der alle sju dager er kjent, sammenlignes (en hviledag er en oppføring uten økt; ingen oppføring og økter uten RPE er ukjente). Er dagen i dag fortsatt åpen, slutter uken i går. Mangler det opplysninger i inneværende uke, men alle de fire foregående ukene er fullstendige, varsles det bare når de registrerte øktene alene allerede ligger mer enn 30 % over («minst»)",
       "note": "Selve øktbelastningen er publisert (Foster 1998/2001). Terskelen på 30 % er satt av denne appen for hintet «se på belastningen», ikke en grense for skaderisiko — en slik grense er ikke påvist."
     },
     "durability_retention_pct": {

@@ -1780,6 +1780,7 @@
       "pr_beyond_noise": "Die neue Bestleistung liegt ausserhalb deiner Messschwankung.",
       "pr_within_noise": "Die neue Bestleistung liegt noch innerhalb deiner Messschwankung.",
       "two_declines_beyond_noise": "Die beiden jüngsten Messungen liegen weiter unter deinem früheren Niveau, als deine Messschwankung erklärt.",
+      "week_above_own_level_atLeast": "Diese Woche liegt mindestens {{pct}} % über deiner üblichen Woche.",
       "week_above_own_level": "Diese Woche liegt {{pct}} % über deiner üblichen Woche.",
       "load_and_markers": "Hohe Woche und zugleich {{markers}} Erholungsmarker ausserhalb deiner Bandbreite.",
       "several_days_below": "{{days}} der letzten {{of}} Tage mit Wert unter deiner eigenen Bandbreite.",
@@ -1830,10 +1831,12 @@
       },
       "load_spike_review": {
         "title": "Belastung deutlich über deinem Niveau",
+        "body_atLeast": "Diese Woche mindestens {{load}} AU, üblich sind etwa {{typical}} AU. Beschreibend, keine Aussage über Risiko.",
         "body": "Diese Woche {{load}} AU, üblich sind etwa {{typical}} AU. Beschreibend, keine Aussage über Risiko."
       },
       "load_plus_recovery": {
         "title": "Hohe Woche, Erholung auffällig",
+        "body_atLeast": "Belastung mindestens {{pct}} % über üblich und {{markers}} Erholungsmarker ausserhalb deiner Bandbreite. Ein Anlass für ein Gespräch, keine Diagnose.",
         "body": "Belastung {{pct}} % über üblich und {{markers}} Erholungsmarker ausserhalb deiner Bandbreite. Ein Anlass für ein Gespräch, keine Diagnose."
       },
       "sleep_deviation": {
@@ -1961,7 +1964,7 @@
   "load": {
     "gaps": "In {{weeks}} der letzten 4 Wochen fehlen Angaben ({{days}} Tage, zuletzt {{list}}). Ein Ruhetag ist ein Eintrag ohne Einheit mit mindestens einer Angabe; du kannst ihn im Tagebuch nachtragen. Tage vor deiner ersten Einheit und Tage mit Training oder Aktivität ohne Einheit gelten als unbekannt.",
     "gapsShort": "In {{weeks}} von 4 Wochen fehlen Angaben",
-    "spikeUnchecked": "Auch der Hinweis auf eine hohe Belastungswoche wird deshalb nicht geprüft.",
+    "spikeUnchecked": "Ob die Woche hoch war, lässt sich deshalb nicht ausschliessen.",
     "restDays": "Als Ruhetag gezählt (letzte 4 Wochen): {{list}}",
     "restCount": "Ruhetage eingerechnet: {{n}}",
     "limits": "Einschränkungen",
@@ -1992,6 +1995,7 @@
       "change": "Zur Vorwoche",
       "monotony": "Monotonie",
       "strain": "Strain",
+      "spikeAtLeast": "Diese Woche liegt mindestens {{pct}} % über deiner üblichen Woche (nur die eingetragenen Tage gezählt) — mehr als die {{threshold}} %, ab denen KYDON darauf hinweist. Ein Anlass hinzuschauen, keine Aussage über Risiko.",
       "spike": "Diese Woche liegt {{pct}} % über deiner üblichen Woche — mehr als die {{threshold}} %, ab denen KYDON darauf hinweist. Ein Anlass hinzuschauen, keine Aussage über Risiko.",
       "vsTypical": "Gegen deine übliche Woche: {{pct}} %.",
       "method": "Monotonie = Mittel der Tageslasten / deren Streuung (nur wenn alle sieben Tage bekannt sind; unter 5 % Streuung kein Wert, Regel von KYDON); Strain = Wochenlast × Monotonie. Die Hinweisschwelle von 30 % ist eine Festlegung von KYDON, kein Grenzwert aus der Literatur."
@@ -7416,7 +7420,7 @@
       "note": "Die Rechnung selbst ist in der Sprintliteratur üblich, erster gegen letzten Satz aber schlecht wiederholbar (Glaister et al. 2004, an Sprints); was als auffälliger Abfall gilt, ist hier gesetzt und braucht Referenzwerte je Sportart."
     },
     "load_spike": {
-      "formula": "Wochenlast (sRPE, 7 Tage) mehr als 30 % über der mittleren Wochenlast der Vorwochen (letzte vier, mindestens zwei davon). Verglichen werden nur Wochen, in denen alle sieben Tage bekannt sind (ein Ruhetag ist ein Eintrag ohne Einheit; kein Eintrag und Einheiten ohne RPE sind unbekannt). Ist der laufende Tag noch offen, endet die Woche gestern",
+      "formula": "Wochenlast (sRPE, 7 Tage) mehr als 30 % über der mittleren Wochenlast der Vorwochen (letzte vier, mindestens zwei davon). Verglichen werden nur Wochen, in denen alle sieben Tage bekannt sind (ein Ruhetag ist ein Eintrag ohne Einheit; kein Eintrag und Einheiten ohne RPE sind unbekannt). Ist der laufende Tag noch offen, endet die Woche gestern. Fehlen in der laufenden Woche Angaben, sind aber alle vier Vorwochen vollständig, wird nur gemeldet, wenn die eingetragenen Einheiten allein schon mehr als 30 % darüber liegen («mindestens»)",
       "note": "Die Session-Last selbst ist publiziert (Foster 1998/2001). Die Schwelle von 30 % ist eine Festlegung dieser App für den Hinweis «Belastung ansehen», kein Grenzwert für Verletzungsrisiko — ein solcher ist nicht belegt."
     },
     "durability_retention_pct": {

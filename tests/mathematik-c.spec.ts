@@ -328,7 +328,7 @@ test.describe('Belastung', () => {
     // nur eine gültige Vorwoche: keine typische Woche
     const s1 = build(5000, [1000])
     expect(s1.typicalWeek).toBeNull()
-    expect(loadSpike(s1)).toEqual({ spike: false, pct: null })
+    expect(loadSpike(s1)).toEqual({ spike: false, pct: null, atLeast: false })
   })
 
   test('C-03 Mangel: Schwelle wird gegen die gerundete typische Woche geprüft', () => {

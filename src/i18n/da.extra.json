@@ -1780,6 +1780,7 @@
       "pr_beyond_noise": "Den nye personlige rekord ligger uden for din målespredning.",
       "pr_within_noise": "Den nye personlige rekord ligger stadig inden for din målespredning.",
       "two_declines_beyond_noise": "De to seneste målinger ligger længere under dit tidligere niveau, end din målespredning forklarer.",
+      "week_above_own_level_atLeast": "Denne uge ligger mindst {{pct}} % over din sædvanlige uge.",
       "week_above_own_level": "Denne uge ligger {{pct}} % over din sædvanlige uge.",
       "load_and_markers": "Høj uge og samtidig {{markers}} restitutionsmarkører uden for din variationsbredde.",
       "several_days_below": "{{days}} af de sidste {{of}} dage med en værdi under din egen variationsbredde.",
@@ -1830,10 +1831,12 @@
       },
       "load_spike_review": {
         "title": "Belastning markant over dit niveau",
+        "body_atLeast": "Denne uge mindst {{load}} AU, sædvanligt er omkring {{typical}} AU. Beskrivende, intet udsagn om risiko.",
         "body": "Denne uge {{load}} AU, det sædvanlige er omkring {{typical}} AU. Beskrivende, intet udsagn om risiko."
       },
       "load_plus_recovery": {
         "title": "Høj uge, påfaldende restitution",
+        "body_atLeast": "Belastning mindst {{pct}} % over det sædvanlige og {{markers}} restitutionsmarkører uden for dit område. En anledning til en samtale, ikke en diagnose.",
         "body": "Belastning {{pct}} % over det sædvanlige og {{markers}} restitutionsmarkører uden for din variationsbredde. En anledning til en samtale, ikke en diagnose."
       },
       "sleep_deviation": {
@@ -1961,7 +1964,7 @@
   "load": {
     "gaps": "Der mangler oplysninger i {{weeks}} af de sidste 4 uger ({{days}} dage, senest {{list}}). En hviledag er en registrering uden træningspas med mindst én oplysning; du kan tilføje den senere i dagbogen. Dage før dit første pas og dage med træning eller aktivitet uden pas regnes som ukendte.",
     "gapsShort": "Oplysninger mangler i {{weeks}} af 4 uger",
-    "spikeUnchecked": "Rådet om en høj belastningsuge kontrolleres derfor heller ikke.",
+    "spikeUnchecked": "En høj uge kan derfor ikke udelukkes.",
     "restDays": "Regnet som hviledage (sidste 4 uger): {{list}}",
     "restCount": "Medregnede hviledage: {{n}}",
     "limits": "Begrænsninger",
@@ -1992,6 +1995,7 @@
       "change": "Mod ugen før",
       "monotony": "Monotoni",
       "strain": "Strain",
+      "spikeAtLeast": "Denne uge ligger mindst {{pct}} % over din sædvanlige uge (kun registrerede dage) — mere end de {{threshold}} %, hvorfra KYDON gør opmærksom på det. En anledning til at kigge, ikke et udsagn om risiko.",
       "spike": "Denne uge ligger {{pct}} % over din sædvanlige uge — mere end de {{threshold}} %, hvorfra KYDON gør opmærksom på det. En anledning til at se efter, intet udsagn om risiko.",
       "vsTypical": "Mod din sædvanlige uge: {{pct}} %.",
       "method": "Monotoni = gennemsnit af dagsbelastningerne / deres spredning (kun når alle syv dage er kendt; under 5 % spredning ingen værdi, KYDON-regel); strain = ugebelastning × monotoni. Rådets tærskel på 30 % er fastsat af KYDON, ikke en grænse fra litteraturen."
@@ -7416,7 +7420,7 @@
       "note": "Selve beregningen er almindelig i sprintlitteraturen, men første mod sidste sæt kan dårligt gentages (Glaister et al. 2004, på sprint); hvad der tæller som et påfaldende fald, er fastsat her og kræver referenceværdier pr. idrætsgren."
     },
     "load_spike": {
-      "formula": "Ugebelastning (sRPE, 7 dage) mere end 30 % over den gennemsnitlige ugebelastning i de foregående uger (de sidste fire, mindst to af dem). Kun uger, hvor alle syv dage er kendt, sammenlignes (en hviledag er en registrering uden træningspas; ingen registrering og pas uden RPE er ukendte). Er den aktuelle dag stadig åben, slutter ugen i går",
+      "formula": "Ugebelastning (sRPE, 7 dage) mere end 30 % over den gennemsnitlige ugebelastning i de foregående uger (de sidste fire, mindst to af dem). Kun uger, hvor alle syv dage er kendt, sammenlignes (en hviledag er en registrering uden træningspas; ingen registrering og pas uden RPE er ukendte). Er den aktuelle dag stadig åben, slutter ugen i går. Mangler der oplysninger i den aktuelle uge, men er alle fire foregående uger fuldstændige, gives der kun besked, når de registrerede pas alene allerede ligger mere end 30 % over («mindst»)",
       "note": "Selve pasbelastningen er publiceret (Foster 1998/2001). Tærsklen på 30 % er appens egen fastsættelse for rådet «se på belastningen», ikke en grænse for skadesrisiko — en sådan er ikke påvist."
     },
     "durability_retention_pct": {

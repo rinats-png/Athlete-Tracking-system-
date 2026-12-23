@@ -171,7 +171,7 @@ function LoadPanels({ summary, gaps, rest }: { summary: LoadSummary; gaps: Retur
         </details>
         <div className="border-t border-line px-4 py-3 text-[12px] leading-relaxed text-ink-secondary">
           {spike.spike ? (
-            <p data-testid="load-spike">{t('load.detail.spike', { pct: spike.pct, threshold: LOAD_SPIKE_PCT })}</p>
+            <p data-testid="load-spike">{t(spike.atLeast ? 'load.detail.spikeAtLeast' : 'load.detail.spike', { pct: spike.pct, threshold: LOAD_SPIKE_PCT })}</p>
           ) : spike.pct != null ? (
             <p>{t('load.detail.vsTypical', { pct: `${spike.pct > 0 ? '+' : ''}${spike.pct}` })}</p>
           ) : null}

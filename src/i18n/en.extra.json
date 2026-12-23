@@ -1780,6 +1780,7 @@
       "pr_beyond_noise": "The new personal best lies outside your measurement variation.",
       "pr_within_noise": "The new personal best still lies within your measurement variation.",
       "two_declines_beyond_noise": "The two most recent measurements are further below your earlier level than your measurement variation explains.",
+      "week_above_own_level_atLeast": "This week is at least {{pct}} % above your usual week.",
       "week_above_own_level": "This week is {{pct}} % above your typical week.",
       "load_and_markers": "High week and at the same time {{markers}} recovery markers outside your usual range.",
       "several_days_below": "{{days}} of the last {{of}} days with a value below your own usual range.",
@@ -1830,10 +1831,12 @@
       },
       "load_spike_review": {
         "title": "Load well above your level",
+        "body_atLeast": "This week at least {{load}} AU; typical is about {{typical}} AU. Descriptive, no statement about risk.",
         "body": "This week {{load}} AU; typical is about {{typical}} AU. Descriptive, no statement about risk."
       },
       "load_plus_recovery": {
         "title": "High week, recovery notable",
+        "body_atLeast": "Load at least {{pct}} % above typical and {{markers}} recovery markers outside your usual range. A reason for a conversation, not a diagnosis.",
         "body": "Load {{pct}} % above typical and {{markers}} recovery markers outside your usual range. A reason for a conversation, not a diagnosis."
       },
       "sleep_deviation": {
@@ -1961,7 +1964,7 @@
   "load": {
     "gaps": "Data is missing in {{weeks}} of the last 4 weeks ({{days}} days, most recently {{list}}). A rest day is an entry without a session with at least one value; you can add it later in the diary. Days before your first session and days with training or activity but no session count as unknown.",
     "gapsShort": "Data missing in {{weeks}} of 4 weeks",
-    "spikeUnchecked": "The hint about a high load week is therefore not checked either.",
+    "spikeUnchecked": "So a high week cannot be ruled out.",
     "restDays": "Counted as rest days (last 4 weeks): {{list}}",
     "restCount": "Rest days included: {{n}}",
     "limits": "Limitations",
@@ -1992,6 +1995,7 @@
       "change": "Vs previous week",
       "monotony": "Monotony",
       "strain": "Strain",
+      "spikeAtLeast": "This week is at least {{pct}} % above your usual week (recorded days only) — more than the {{threshold}} % from which KYDON points it out. A reason to take a look, not a statement about risk.",
       "spike": "This week is {{pct}} % above your typical week — more than the {{threshold}} % from which KYDON flags it. A reason to take a look, no statement about risk.",
       "vsTypical": "Against your typical week: {{pct}} %.",
       "method": "Monotony = mean of daily loads / their scatter (only when all seven days are known; below 5 % scatter no value, KYDON rule); strain = weekly load × monotony. The hint threshold of 30 % is set by KYDON, not a limit from the literature."
@@ -7416,7 +7420,7 @@
       "note": "The calculation itself is common in the sprint literature, but first against last set repeats poorly (Glaister et al. 2004, on sprints); what counts as a notable drop is set here and needs reference values per sport."
     },
     "load_spike": {
-      "formula": "Weekly load (sRPE, 7 days) more than 30 % above the mean weekly load of the preceding weeks (last four, at least two of them). Only weeks in which all seven days are known are compared (a rest day is an entry without a session; no entry and sessions without RPE are unknown). If the current day is still open, the week ends yesterday",
+      "formula": "Weekly load (sRPE, 7 days) more than 30 % above the mean weekly load of the preceding weeks (last four, at least two of them). Only weeks in which all seven days are known are compared (a rest day is an entry without a session; no entry and sessions without RPE are unknown). If the current day is still open, the week ends yesterday. If data is missing in the current week but all four preceding weeks are complete, it is only reported when the recorded sessions alone are already more than 30 % above («at least»)",
       "note": "Session load itself is published (Foster 1998/2001). The threshold of 30 % is set by this app for the «check your load» hint; it is not a limit for injury risk, and no such limit is established."
     },
     "durability_retention_pct": {

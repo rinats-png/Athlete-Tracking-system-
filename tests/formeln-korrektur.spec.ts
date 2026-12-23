@@ -108,7 +108,7 @@ test('N1: fehlende Tage werden weder als 0 noch als Durchschnitt gerechnet', () 
   const luecke = fuenf(34, [33, 34])
   const s = loadSummary(luecke, DAY(34))
   expect(acuteChronic(luecke, DAY(34))).toBeNull()
-  expect(loadSpike(s)).toEqual({ spike: false, pct: null })
+  expect(loadSpike(s)).toEqual({ spike: false, pct: null, atLeast: false })
   expect(s.weeklyChangePct.value).toBeNull()
   expect(s.monotony.value).toBeNull()
   expect(s.strain.value).toBeNull()
@@ -234,4 +234,32 @@ test('N4: die als Ruhetag gezählten Tage lassen sich benennen', () => {
   expect(tage).toContain(vorTagen(5))
   expect(tage).not.toContain(vorTagen(4))
   expect(restDays(tagebuch, HEUTE, new Set([vorTagen(5)]))).not.toContain(vorTagen(5))
+})
+
+// --- Sprung trotz Lücken -----------------------------------------------------
+
+/** Vier Vorwochen zu 1500, die laufende mit `rpe` je Einheit; `fehlt` sind Tage zurück ohne Eintrag. */
+const sprung = (rpe: number, fehlt: number[]) =>
+  loadSpike(
+    loadSummary(
+      Array.from({ length: 37 }, (_, i) => (i < 7 && woche(i).sessions.length ? ({ ...woche(i), sessions: [{ durationMin: 60, rpe }] } as unknown as StoredDiaryEntry) : woche(i))).filter(
+        (_, i) => !fehlt.includes(i),
+      ),
+      HEUTE,
+    ),
+  )
+
+test('Sprung: Lücke nur in der laufenden Woche, bekannte Tage reichen allein', () => {
+  // Vier bekannte Einheiten zu 600 = 2400 gegen 1500: mindestens 60 %.
+  expect(sprung(10, [1])).toEqual({ spike: true, pct: 60, atLeast: true })
+  // Vier zu 360 = 1440: kein Urteil, weder Sprung noch Entwarnung.
+  expect(sprung(6, [1])).toEqual({ spike: false, pct: null, atLeast: false })
+})
+
+test('Sprung: Lücke im Vergleichszeitraum allein ändert die Rechnung der vollen Woche nicht', () => {
+  expect(sprung(10, [10])).toEqual({ spike: true, pct: 100, atLeast: false })
+})
+
+test('Sprung: Lücke in beiden Zeiträumen meldet nichts', () => {
+  expect(sprung(10, [1, 10])).toEqual({ spike: false, pct: null, atLeast: false })
 })

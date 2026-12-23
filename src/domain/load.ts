@@ -50,6 +50,10 @@ export interface LoadSummary {
   week: number | null
   /** Mittlere Wochenlast der ganz bekannten unter den vier Wochen davor. */
   typicalWeek: number | null
+  /** Summe der eingetragenen Einheiten der laufenden Woche: Untergrenze der Wochenlast (Last ist nie negativ). */
+  knownWeek: number
+  /** Alle vier Vorwochen sind vollständig bekannt. */
+  beforeComplete: boolean
   /** Foster: Mittel der Tageslasten / Standardabweichung, über die laufende Woche. */
   monotony: DerivedMetric<number>
   /** Foster: Wochenlast × Monotonie. */
@@ -148,6 +152,8 @@ export function loadSummary(diary: StoredDiaryEntry[], today: string = localDay(
     // Ungerundet, damit die Schwelle nicht an der Rundung kippt; gerundet wird bei der Anzeige.
     week,
     typicalWeek,
+    knownWeek: sumWindow(byDay, end, 7).load,
+    beforeComplete: previousFour.length === 4,
     monotony,
     strain,
   }
@@ -160,8 +166,16 @@ export function loadSummary(diary: StoredDiaryEntry[], today: string = localDay(
  */
 export const LOAD_SPIKE_PCT = 30
 
-export function loadSpike(summary: LoadSummary): { spike: boolean; pct: number | null } {
-  if (summary.typicalWeek == null || summary.typicalWeek <= 0 || summary.week == null) return { spike: false, pct: null }
-  const pct = ((summary.week - summary.typicalWeek) / summary.typicalWeek) * 100
-  return { spike: pct > LOAD_SPIKE_PCT, pct: Math.round(pct) }
+export function loadSpike(summary: LoadSummary): { spike: boolean; pct: number | null; atLeast: boolean } {
+  const none = { spike: false, pct: null, atLeast: false }
+  const typical = summary.typicalWeek
+  if (typical == null || typical <= 0) return none
+  if (summary.week != null) {
+    const pct = ((summary.week - typical) / typical) * 100
+    return { spike: pct > LOAD_SPIKE_PCT, pct: Math.round(pct), atLeast: false }
+  }
+  // Lücken in der laufenden Woche: sicher ist der Sprung nur, wenn die eingetragenen
+  // Tage allein schon darüber liegen und der Bezug vollständig ist. Nie eine Entwarnung.
+  const pct = ((summary.knownWeek - typical) / typical) * 100
+  return summary.beforeComplete && pct > LOAD_SPIKE_PCT ? { spike: true, pct: Math.floor(pct), atLeast: true } : none
 }

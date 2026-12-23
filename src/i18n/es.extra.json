@@ -1780,6 +1780,7 @@
       "pr_beyond_noise": "La nueva mejor marca está fuera de tu variación de medición.",
       "pr_within_noise": "La nueva mejor marca aún está dentro de tu variación de medición.",
       "two_declines_beyond_noise": "Las dos mediciones más recientes están más por debajo de tu nivel anterior de lo que explica tu variación de medición.",
+      "week_above_own_level_atLeast": "Esta semana está al menos un {{pct}} % por encima de tu semana habitual.",
       "week_above_own_level": "Esta semana está un {{pct}} % por encima de tu semana habitual.",
       "load_and_markers": "Semana alta y a la vez {{markers}} marcadores de recuperación fuera de tu rango.",
       "several_days_below": "{{days}} de los últimos {{of}} días con un valor por debajo de tu propio rango.",
@@ -1830,10 +1831,12 @@
       },
       "load_spike_review": {
         "title": "Carga claramente por encima de tu nivel",
+        "body_atLeast": "Esta semana al menos {{load}} AU; lo habitual son unas {{typical}} AU. Descriptivo, sin afirmación sobre el riesgo.",
         "body": "Esta semana {{load}} AU; lo habitual son unas {{typical}} AU. Descriptivo, sin afirmación sobre el riesgo."
       },
       "load_plus_recovery": {
         "title": "Semana alta, recuperación llamativa",
+        "body_atLeast": "Carga al menos un {{pct}} % sobre lo habitual y {{markers}} marcadores de recuperación fuera de tu intervalo. Un motivo para conversar, no un diagnóstico.",
         "body": "Carga un {{pct}} % por encima de lo habitual y {{markers}} marcadores de recuperación fuera de tu rango. Un motivo para una conversación, no un diagnóstico."
       },
       "sleep_deviation": {
@@ -1961,7 +1964,7 @@
   "load": {
     "gaps": "Faltan datos en {{weeks}} de las últimas 4 semanas (días: {{days}}, los más recientes {{list}}). Un día de descanso es un registro sin sesión con al menos un dato; puedes añadirlo después en el diario. Los días anteriores a tu primera sesión y los días con entrenamiento o actividad sin sesión cuentan como desconocidos.",
     "gapsShort": "Faltan datos en {{weeks}} de 4 semanas",
-    "spikeUnchecked": "Por eso tampoco se comprueba el aviso de una semana de carga alta.",
+    "spikeUnchecked": "Por eso no se puede descartar una semana alta.",
     "restDays": "Contados como descanso (últimas 4 semanas): {{list}}",
     "restCount": "Días de descanso incluidos: {{n}}",
     "limits": "Limitaciones",
@@ -1992,6 +1995,7 @@
       "change": "Frente a la semana anterior",
       "monotony": "Monotonía",
       "strain": "Strain",
+      "spikeAtLeast": "Esta semana está al menos un {{pct}} % por encima de tu semana habitual (solo días registrados), más del {{threshold}} % a partir del cual KYDON lo señala. Un motivo para mirar, no una afirmación sobre el riesgo.",
       "spike": "Esta semana está un {{pct}} % por encima de tu semana habitual — más que el {{threshold}} % a partir del cual KYDON lo señala. Un motivo para mirar, sin afirmación sobre el riesgo.",
       "vsTypical": "Frente a tu semana habitual: {{pct}} %.",
       "method": "Monotonía = media de las cargas diarias / su dispersión (solo si se conocen los siete días; por debajo del 5 % de dispersión no hay valor, regla de KYDON); strain = carga semanal × monotonía. El umbral del 30 % lo fija KYDON, no es un límite de la literatura."
@@ -7416,7 +7420,7 @@
       "note": "El cálculo en sí es habitual en la literatura de sprint, pero primera frente a última serie se repite mal (Glaister et al. 2004, en sprints); qué caída se considera llamativa se fija aquí y necesita valores de referencia por deporte."
     },
     "load_spike": {
-      "formula": "Carga semanal (sRPE, 7 días) más de un 30 % por encima de la carga semanal media de las semanas anteriores (las últimas cuatro, al menos dos de ellas). Solo se comparan semanas en las que se conocen los siete días (un día de descanso es un registro sin sesión; la falta de registro y las sesiones sin RPE son desconocidas). Si el día actual sigue abierto, la semana termina ayer",
+      "formula": "Carga semanal (sRPE, 7 días) más de un 30 % por encima de la carga semanal media de las semanas anteriores (las últimas cuatro, al menos dos de ellas). Solo se comparan semanas en las que se conocen los siete días (un día de descanso es un registro sin sesión; la falta de registro y las sesiones sin RPE son desconocidas). Si el día actual sigue abierto, la semana termina ayer. Si faltan datos en la semana actual pero las cuatro semanas anteriores están completas, solo se avisa cuando las sesiones registradas por sí solas ya superan en más de un 30 % («al menos»)",
       "note": "La carga de la sesión en sí está publicada (Foster 1998/2001). El umbral del 30 % lo fija esta aplicación para el aviso «revisar la carga»; no es un límite de riesgo de lesión, y no hay ninguno demostrado."
     },
     "durability_retention_pct": {
