@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openDemo, PLAN_ON, PLAN_OFF_REASON } from './helpers'
+import { openDemo, PLAN_ON, PLAN_OFF_REASON, SKIP_ADVICE, ADVICE_OFF_REASON } from './helpers'
 import { planBlock, type PlanInput } from '../src/domain/trainingPlan'
 import { adoptBlock, blockEndDay, blockReport, blockWeek, mondayOnOrAfter, openSessionsOn, overrideSession, weekChecks, weekdayOf } from '../src/domain/trainingBlock'
 import { CURRENT_SCHEMA_VERSION, emptyData, parseStoredData } from '../src/lib/store/schema'
@@ -156,6 +156,7 @@ test.describe('Block: Bildschirme', () => {
 
   test('Block zu Ende: nächste Phase vorgeschlagen, Plan öffnet damit; abgeschlossen bleibt zur Ansicht', async ({ page }) => {
     test.skip(!PLAN_ON, PLAN_OFF_REASON)
+    test.skip(SKIP_ADVICE, ADVICE_OFF_REASON)
     await prepare(page)
     await page.evaluate((list) => {
       const data = JSON.parse(localStorage.getItem('kydon.data.v1') as string)

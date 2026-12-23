@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { openDemo, openGuest, PLAN_LIVE, PLAN_ON, PLAN_OFF_REASON } from './helpers'
+import { openDemo, openGuest, PLAN_LIVE, PLAN_ON, PLAN_OFF_REASON, SKIP_ADVICE, ADVICE_OFF_REASON, ADVICE_ON } from './helpers'
 import { bestand, messen } from './r12-ablauf-helfer'
 import { doddsMitStufe } from './referenceFixture'
 import { occurrences } from '../src/domain/trainingBlock'
@@ -138,7 +138,7 @@ test.describe('Zwölf Wochen über die Oberfläche', () => {
     // Woche 13: Block zu Ende. Bericht, Nachmessung, Abschliessen.
     await clockTo(page, day(13, 1))
     await page.goto('/plan/block', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByTestId('block-next')).toBeVisible()
+    await expect(page.getByTestId('block-next')).toHaveCount(ADVICE_ON ? 1 : 0)
     await expect(page.getByTestId('block-report')).toContainText(`${done} von 24`)
     await page.goto('/plan/heute', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('session-player')).toHaveCount(0)
@@ -197,7 +197,7 @@ test.describe('Zwölf Wochen über die Oberfläche', () => {
 
     await clockTo(page, day(9, 1))
     await page.goto('/plan/block', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByTestId('block-next')).toBeVisible()
+    await expect(page.getByTestId('block-next')).toHaveCount(ADVICE_ON ? 1 : 0)
     await uebernehmen('PLN_HYP_GK_8W')
     for (const k of Object.keys(soll)) delete soll[Number(k)]
     // Der neue Block beginnt am Montag der Woche 9 oder danach.
@@ -521,6 +521,7 @@ test.describe('Berechneter Plan über zwölf Wochen', () => {
   }
 
   test('Prüftor, Plan, Einheiten bis Blockende, Folgeblock, Wochenbericht des Trainers', async ({ page }) => {
+    test.skip(SKIP_ADVICE, ADVICE_OFF_REASON)
     await page.clock.install({ time: new Date(`${START}T07:00:00+01:00`) })
     // Im Bestand dient die Griffkraft nur der Orientierung; für den Ablauf trägt sie eine Stufe.
     const geprueft = await doddsMitStufe(page)

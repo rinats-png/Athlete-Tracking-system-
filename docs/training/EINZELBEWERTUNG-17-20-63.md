@@ -1,6 +1,6 @@
 # Einzelbewertung der Methoden 17, 20 und 63
 
-Stand 23. Dezember 2026. Auftrag: Betreiberentscheidung 08, Nr. 10. **Entwurf einer KI, keine fachliche Freigabe.** Solange der Betreiber nicht entscheidet, bleiben alle drei Vorlagen hinter dem Vorschauschalter.
+Stand 23. Dezember 2026. Auftrag: Betreiberentscheidung 08, Nr. 10. **Entwurf einer KI, keine fachliche Freigabe.** **Achtung:** Alle drei hängen am Vorschauschalter, und die Auslieferung setzt ihn auf `preview` (`netlify.toml`). Mit dieser Einstellung wären sie nach einer Auslieferung für alle wählbar, auch Nr. 63. Zurückgehalten sind sie nur in einem Bau ohne Vorschau.
 
 Quellen über PubMed gelesen am 23. Dezember 2026: Mao 2022 und Ouergui 2020 im Volltext, Thurlow 2024 nur als Zusammenfassung, Thurlow 2023 am selben Tag erneut als Zusammenfassung (Volltext in der [Quellenprüfung](QUELLENPRUEFUNG-METHODEN.md)).
 
@@ -12,7 +12,7 @@ Quellen über PubMed gelesen am 23. Dezember 2026: Mao 2022 und Ouergui 2020 im 
 | 20 | 6 × 30 m, 20 s Pause | freigeben als einstellbare Uhr, mit Hinweis | experimentell | untersucht |
 | 63 | 3 × 10 × 6 s Tritte, 10 s Pause | als Vorlage zurückhalten, bis eine Fachperson geprüft hat | experimentell | bleibt experimentell |
 
-Zu bedenken: Die freie Intervalluhr ist in jedem Bau offen. Dieselben Zeiten lassen sich dort schon heute von Hand einstellen, auch die von Nr. 63. Der Schalter hält also nur die benannte Vorlage mit Studienbezug zurück, nicht die Belastung.
+Zu bedenken: Die freie Intervalluhr ist in jedem Bau offen. Dieselben Zeiten lassen sich dort schon heute von Hand einstellen, auch die von Nr. 63. Der Schalter betrifft also nur die benannte Vorlage mit Studienbezug, nicht die Belastung.
 
 ## Nr. 17: 10 × 60 s hart mit 60 s locker (`steady_60_60`)
 
@@ -45,6 +45,10 @@ Zu bedenken: Die freie Intervalluhr ist in jedem Bau offen. Dieselben Zeiten las
 - **Manuell einstellbar:** technisch ja. Als benannte Vorlage empfohlen: noch nicht.
 - **Vorgeschlagener Hinweis, falls doch freigegeben:** «Eine Studie mit 36 Jugendlichen, angeleitet und zusätzlich zum Training. Für Erwachsene nicht untersucht. Nur mit sicherer Tritttechnik, unter 18 nur mit Trainer.»
 - **Begründung:** schmalste Grundlage, und die Zielgruppe der Studie ist zugleich die schutzbedürftigste. Eine Fachperson mit Taekwondo-Erfahrung sollte Blockzahl und Aufsicht beurteilen.
+
+## Was für das Zurückhalten von Nr. 63 zu tun wäre
+
+`methodSelectable` in Uhr, Satzformen und Suche nach `adviceMode()` statt nach `planMode` fragen. Dann sind experimentelle Vorlagen auch in der Auslieferung aus. Kleine Änderung, berührt Dateien der Sitzung Wissenschaft 1; nicht umgesetzt.
 
 ## Was für eine Freigabe zu tun wäre
 

@@ -10,6 +10,7 @@ import { InfoNote } from '@/components/ui/InfoNote'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
+import { adviceMode } from '@/lib/adviceMode'
 import { planMode } from '@/domain/planMode'
 import { absoluteVisible } from '@/domain/barPath'
 import { JUMP_VALIDATION } from '@/data/jumpValidation'
@@ -129,7 +130,7 @@ export function PlanHubScreen() {
                     {t('planHub.empty.ready')}
                   </Link>
                   <Link to="/plan/waehlen" data-testid="hub-choose" className="inline-flex min-h-11 items-center rounded-pill border border-glass-border bg-glass-strong px-4 text-[14px] font-semibold text-ink shadow-[inset_0_1px_0_var(--glass-edge)]">
-                    {t('planHub.empty.otherWays')}
+                    {t(adviceMode() === 'off' ? 'planWay.title' : 'planHub.empty.otherWays')}
                   </Link>
                 </>
               )}

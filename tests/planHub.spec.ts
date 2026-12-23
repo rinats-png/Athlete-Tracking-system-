@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openDemo, profileEntry, PLAN_ON, PLAN_OFF_REASON, PLAN_LIVE } from './helpers'
+import { openDemo, profileEntry, PLAN_ON, PLAN_OFF_REASON, PLAN_LIVE, ADVICE_ON } from './helpers'
 import { navItemsFor, navKeyForPath, NAV_ITEMS } from '../src/features/dashboard/BottomNav'
 
 /** Neuer Trainingsbereich, Etappe 1: Navigation mit sechs Tabs, Hub, Weg zum Plan. */
@@ -53,11 +53,16 @@ test.describe('Bildschirm', () => {
     await page.goto('/plan', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('hub-empty')).toBeVisible()
     await expect(page.getByTestId('hub-ready')).toHaveAttribute('href', '/plan/programme')
+    await expect(page.getByTestId('hub-choose')).toHaveText(ADVICE_ON ? /berechnet/ : /^Plan wählen$/)
     await page.getByTestId('hub-choose').click()
     await expect(page.getByTestId('plan-way')).toBeVisible()
     await expect(page.getByTestId('way-library')).toHaveAttribute('href', '/plan/programme')
     await expect(page.getByTestId('way-template')).toHaveCount(0)
     await expect(page.getByTestId('way-own')).toHaveAttribute('href', '/plan/eigen')
+    if (!ADVICE_ON) {
+      await expect(page.getByTestId('way-computed')).toHaveCount(0)
+      return
+    }
     await page.getByTestId('way-computed').click()
     await expect(page).toHaveURL(/\/plan\/pruefung/)
     if (PLAN_LIVE) {

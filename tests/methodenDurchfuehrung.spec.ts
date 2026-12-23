@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { openGuest } from './helpers'
+import { openGuest, ADVICE_ON } from './helpers'
 
 /**
  * Uhr- und Satzformate aus dem Paket Trainingsmethoden, je Methode einmal von
@@ -109,8 +109,8 @@ for (const [name, format, logged] of SETS) {
     await expect(page.locator('[data-testid^="setlog-tick-0-"]')).toHaveCount(logged.length)
     await page.getByTestId('setlog-0-0-weightKg').fill(String(logged[0][0]))
     for (const i of logged.keys()) {
-      // Ohne Vorschau schlägt die App keine leichtere Last vor: der Athlet trägt sie ein.
-      if (!PREVIEW && format === 'drop_sets' && i > 0) await page.getByTestId(`setlog-0-${i}-weightKg`).fill(String(logged[i][0]))
+      // Ohne den Schalter für Empfehlungen schlägt die App keine leichtere Last vor: der Athlet trägt sie ein.
+      if (!ADVICE_ON && format === 'drop_sets' && i > 0) await page.getByTestId(`setlog-0-${i}-weightKg`).fill(String(logged[i][0]))
       await page.getByTestId(`setlog-0-${i}-reps`).fill('5')
       await page.getByTestId(`setlog-tick-0-${i}`).click()
     }

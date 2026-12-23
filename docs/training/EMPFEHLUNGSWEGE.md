@@ -1,7 +1,7 @@
 # Wege zu automatischen Trainingsempfehlungen
 
 Stand 23. Dezember 2026, Zweig `cloud/b-methoden-regeln`. Grundlage: Betreiberentscheidung 08, Nr. 10: «Die 37 ungeprüften Trainingsregeln dürfen keine automatischen individuellen Trainingsempfehlungen erzeugen.»
-Umgesetzt und geprüft durch dieselbe Sitzung; **eine unbeteiligte Gegenprüfung steht aus, nichts davon ist abgenommen.**
+Umgesetzt und geprüft durch dieselbe Sitzung. Eine getrennte Gegenprüfung am Code (nur lesend, 23. Dezember) fand keinen weiteren Weg, der die 37 Regeln auf eine Person rechnet; ihre übrigen Befunde sind eingearbeitet. **Nichts davon ist abgenommen.**
 
 ## Lösung
 
@@ -14,7 +14,7 @@ Die Auslieferung setzt `VITE_TRAINING_PLAN=preview` (`netlify.toml`). Dieser Sch
 | `on` | beliebig | an | nur aus fachlich geprüften Regeln; derzeit gibt es keine |
 | `off` oder fehlt | beliebig | gesperrt | aus |
 
-- Aus ist die Vorgabe: Wird der Schalter vergessen, erscheint nichts. Ein Prüffall liest `netlify.toml` und wird rot, sobald der Schalter dort auftaucht.
+- Aus ist die Vorgabe: Wird der Schalter vergessen, erscheint nichts. Ein Prüffall liest `netlify.toml` und wird rot, sobald der Schalter dort ausserhalb eines Kommentars steht. Eine Einstellung in der Oberfläche von Netlify sieht er nicht; dort ist vor einer Auslieferung von Hand nachzusehen.
 - `scripts/cloud/bau.sh` baut für Prüfungen mit `preview`; wie die Auslieferung baut `VITE_PLAN_ADVICE=off scripts/cloud/bau.sh <ausgabe>`.
 - Regel im Code: `adviceModeOf` (`src/domain/planMode.ts`), gelesen in `src/lib/adviceMode.ts`. Kein neues Schema, keine Änderung an gespeicherten Daten.
 
@@ -38,7 +38,7 @@ Absichtlich **nicht** abgeschaltet: der Hinweis «Technik vor Last» unter 18 Ja
 | Weg | Warum |
 |---|---|
 | Gespeicherte Pläne öffnen, durchführen, verschieben, abschliessen | Entscheid: Bestand bleibt bedienbar |
-| Bibliotheksplan ansehen, übernehmen, einer Person zuweisen | Der Mensch wählt; der Plan ist fest und wird nicht auf die Person gerechnet. Die Kennzeichnung «ungeprüft» bleibt |
+| Bibliotheksplan ansehen, übernehmen, einer Person zuweisen | Der Mensch wählt; der Plan ist fest und wird nicht auf die Person gerechnet. Die Kennzeichnung «ungeprüft» bleibt. Die Liste zeigt Pläne der eigenen Sportart zuerst und nennt «Passt zu …»; das ist eine Zuordnung des Katalogs, keine Rechnung aus Messwerten |
 | Eigener Wunsch «leichter» oder «schwerer» | Der Mensch gibt Richtung und Grösse vor; die Regeln begrenzen nur |
 | Uhrformate, Satzformen, freies Training | Werkzeuge ohne Vorschlag an die Person |
 | Heute-Seite, Kalender, Erinnerungen, Verpflegung zum Training | Zeigen nur den gespeicherten Plan. Die Demo enthält keinen Trainingsblock |
@@ -49,6 +49,16 @@ Absichtlich **nicht** abgeschaltet: der Hinweis «Technik vor Last» unter 18 Ja
 2. **Entlastungswochen in Bibliotheksplänen** stammen aus den 37 Regeln. Sie stehen fest im Plan und hängen nicht von der Person ab.
 3. **Prüfstand der 37:** 4 Regeln an der Quelle geprüft (TS11, TS22, TS23, TS27), 30 offen, 3 zurückgestellt; siehe [Prüfbericht](../training-engine-pruefung.md). «An der Quelle geprüft» ist keine fachliche Freigabe.
 
+## Weitere persönliche Aussagen, nicht aus den 37 Regeln
+
+Die Gegenprüfung fand drei Stellen, die unabhängig vom Trainingsbereich etwas Persönliches zum Training sagen. Sie sind **unverändert sichtbar**; ob der Entscheid sie mit meint, ist offen.
+
+| Stelle | Was die App zeigt | Empfehlung |
+|---|---|---|
+| Laufauswertung, Rennprognose (`RunsDashboard.tsx`, `runMetrics.ts`) | «Lockeres Tempo» als Spanne, gerechnet aus dem stärksten Lauf | hinter den Schalter: Das Zieltempo aus einem Test ist aus demselben Grund aus |
+| «Anforderungslücke» (`LeverPanel.tsx`, Übersicht und Auswertung) | Rangfolge mit «Wo acht Wochen am meisten bringen»; die Anforderung ist eine Voreinstellung der App | Rangfolge als Vergleich behalten, den Satz zur Trainingswirkung streichen |
+| Wochenziel in Kilometern (`runMetrics.ts`) | Mittel der letzten vier Wochen, «abgeleitet, nicht vorgegeben» | als «Mittel der letzten vier Wochen» benennen, nicht als Ziel |
+
 ## Nachweis
 
-`tests/empfehlungenAus.spec.ts` und ein Fall in `tests/doppelteProgression.spec.ts`, je im Bau wie die Auslieferung und im Prüfbau. Drei Bildschirmfälle waren vor der Änderung rot.
+`tests/empfehlungenAus.spec.ts` und ein Fall in `tests/doppelteProgression.spec.ts`, je im Bau wie die Auslieferung und im Prüfbau. Der übliche Prüfbau überspringt die Auslieferungsfälle; sie brauchen einen eigenen Lauf mit `VITE_PLAN_ADVICE=off`. In den GitHub-Läufen gibt es ihn noch nicht. Drei Bildschirmfälle waren vor der Änderung rot.

@@ -1,7 +1,7 @@
 import { ageAt } from '@/domain/age'
 import { SupervisionNote } from '@/features/plan/SupervisionNote'
 import { useMemo, useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
@@ -77,6 +77,7 @@ export function PlanPreviewScreen() {
     [family, phase, profile.trainingAgeYears, profile.birthDate, profile.maxHr, available, hard, gap, mode],
   )
 
+  if (mode === 'off' && trainingPlanMode() !== 'off') return <Navigate to="/plan/waehlen" replace />
   if (mode === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
   const discipline = disciplineById(profile.disciplineId)
   if (!family || !plan) return <EmptyState title={t('plan.title')} body={discipline ? t('plan.unsupported') : t('plan.noDiscipline')} />

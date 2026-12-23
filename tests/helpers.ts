@@ -366,6 +366,11 @@ export async function querBlickDannHochkant(page: Page, querAusgeblendet: string
  */
 export const PLAN_ON = ['preview', 'on'].includes(process.env.VITE_TRAINING_PLAN ?? '')
 export const PLAN_LIVE = process.env.VITE_TRAINING_PLAN === 'on'
+/** Schlägt dieser Bau Training vor? In der Vorschau nur mit `VITE_PLAN_ADVICE=preview` (docs/training/EMPFEHLUNGSWEGE.md). */
+export const ADVICE_ON = PLAN_LIVE || (PLAN_ON && process.env.VITE_PLAN_ADVICE === 'preview')
+/** Fälle zu Empfehlungen überspringen: Bereich an, Empfehlungen aus. Bei ausgeschaltetem Bereich prüfen sie weiter die Sperre. */
+export const SKIP_ADVICE = PLAN_ON && !ADVICE_ON
+export const ADVICE_OFF_REASON = 'Automatische Empfehlungen in diesem Bau aus'
 export const PLAN_OFF_REASON = 'Trainingsbereich in diesem Bau aus'
 
 /** Uhr mit 8 × 20 s Arbeit und 10 s Pause stellen: die Vorlage «Tabata», in jedem Bau da. */

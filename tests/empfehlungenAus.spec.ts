@@ -50,7 +50,8 @@ test('Schalter: Vorschau allein empfiehlt nichts, auch wenn die Variable fehlt',
 
 test('die Auslieferung schaltet automatische Empfehlungen nicht ein', () => {
   const toml = readFileSync(new URL('../netlify.toml', import.meta.url), 'utf8')
-  expect(toml).not.toMatch(/^\s*VITE_PLAN_ADVICE\s*=\s*"preview"/m)
+  // Jede Nennung ausserhalb eines Kommentars, gleich in welcher Schreibweise.
+  expect(toml.replace(/^\s*#.*$/gm, '')).not.toContain('VITE_PLAN_ADVICE')
 })
 
 test.describe('Bau wie die Auslieferung: Vorschau ohne automatische Empfehlungen', () => {
@@ -58,16 +59,14 @@ test.describe('Bau wie die Auslieferung: Vorschau ohne automatische Empfehlungen
 
   test('kein berechneter Plan und keine Planempfehlung', async ({ page }) => {
     await openDemo(page)
-    await go(page, '/plan/pruefung')
-    await expect(page.getByTestId('plan-alternatives')).toBeVisible()
-    for (const id of ['coach-rec', 'gate-compute', 'gate-preview']) await expect(page.getByTestId(id)).toHaveCount(0)
-    await expect(page.getByTestId('plan-alternatives')).not.toContainText('größte belegte Lücke')
-    await go(page, '/plan/neu')
-    await expect(page.locator('main')).toContainText('nicht eingeschaltet')
-    await expect(page.getByTestId('plan-sessions')).toHaveCount(0)
-    await go(page, '/plan/waehlen')
-    await expect(page.getByTestId('way-library')).toBeVisible()
-    await expect(page.getByTestId('way-computed')).toHaveCount(0)
+    // Alte Verweise und Lesezeichen landen bei der Wahl des Weges, nicht in einer Sackgasse.
+    for (const path of ['/plan/pruefung', '/plan/neu?phase=SPECIFIC', '/plan/waehlen']) {
+      await go(page, path)
+      await expect(page).toHaveURL(/\/plan\/waehlen$/)
+      await expect(page.getByTestId('way-library')).toHaveAttribute('href', '/plan/programme')
+      await expect(page.getByTestId('way-own')).toHaveAttribute('href', '/plan/eigen')
+      for (const id of ['way-computed', 'coach-rec', 'gate-compute', 'gate-preview', 'plan-preview']) await expect(page.getByTestId(id)).toHaveCount(0)
+    }
   })
 
   test('gespeicherter Bibliotheksplan bleibt offen, ohne Vorschlag aus Rückmeldungen', async ({ page }) => {

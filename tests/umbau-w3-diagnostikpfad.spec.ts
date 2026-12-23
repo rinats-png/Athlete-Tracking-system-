@@ -1,6 +1,6 @@
 import { expect, firefox, test, webkit, type Page } from '@playwright/test'
 import { existsSync, readFileSync } from 'node:fs'
-import { openColdStart, openDemo, openGuest, readDict, stubAuth } from './helpers'
+import { openColdStart, openDemo, openGuest, readDict, stubAuth, SKIP_ADVICE, ADVICE_OFF_REASON } from './helpers'
 import { coachRecommendation, type CoachInput } from '../src/domain/coachRecommend'
 import { planFit } from '../src/domain/library'
 import { formatDate } from '../src/lib/format'
@@ -163,6 +163,7 @@ test.describe('Abnahme 2: keine Kampfsportvorlage für Kraftdreikampf', () => {
   })
 
   test('Planseite: Alternativen mit Begründung, kein Kampfsportplan', async ({ page }) => {
+    test.skip(SKIP_ADVICE, ADVICE_OFF_REASON)
     await seed(page, 'powerlifting', coreSlugs(powerlifting).map((testSlug) => ({ testSlug, ago: 5, score: 150, metrics: { one_rm_kg: 150 } })))
     await page.goto('/plan/pruefung', { waitUntil: 'domcontentloaded' })
     const box = page.getByTestId('plan-alternatives')
@@ -178,6 +179,7 @@ test.describe('Abnahme 2: keine Kampfsportvorlage für Kraftdreikampf', () => {
 
   test('Sportart ohne Plan: «kein passender Plan» statt Ersatzprogramm', async ({ page }) => {
     test.skip(MODE === 'off', 'ohne Planschalter gibt es keine Planaussage')
+    test.skip(SKIP_ADVICE, ADVICE_OFF_REASON)
     await seed(page, 'marathon', [])
     await page.goto('/plan/pruefung', { waitUntil: 'domcontentloaded' })
     await expect(page.getByText(/noch keinen passenden berechneten Plan/)).toBeVisible()
