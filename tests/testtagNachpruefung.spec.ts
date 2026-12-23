@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { draftRaw } from './entwurf'
 import { emptyAthlete } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredData, StoredTestDay } from '../src/lib/store/localStore'
 import { messung, openStore, trainerDemo } from './trainerDemo'
@@ -179,7 +180,7 @@ test('6 voller Speicher: nichts wird «gespeichert» genannt, der Entwurf bleibt
         return original.call(this, k, v)
       }
     })
-  const draft = () => page.evaluate((d) => sessionStorage.getItem(`kydon.draft.group.grip_strength|${d}|d1`), TODAY)
+  const draft = () => draftRaw(page, `grip_strength|${TODAY}|d1`)
   await full()
   await page.getByTestId('station-entry-save').click()
   await expect(page.getByTestId('storage-blocked')).toBeVisible()

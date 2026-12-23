@@ -1,4 +1,5 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test'
+import { backupMarked, draftRaw } from './entwurf'
 import type { StoredData, StoredTestDay } from '../src/lib/store/localStore'
 import { openStore, trainerDemo } from './trainerDemo'
 
@@ -48,7 +49,7 @@ const full = (page: Page) => page.evaluate(() => sessionStorage.setItem('test.vo
 const free = (page: Page) => page.evaluate(() => sessionStorage.removeItem('test.voll'))
 /** Die Zweitschrift läuft nebenher; die Marke steht erst, wenn sie den Stand hat. */
 const backedUp = async (page: Page) => {
-  await page.waitForFunction(() => !!localStorage.getItem('kydon.data.backupNewer'))
+  await backupMarked(page)
   await page.waitForTimeout(500)
 }
 
@@ -177,7 +178,7 @@ test('S2 ein Entwurf des anderen Testtags wandert nicht mit', async ({ page }) =
     sessionStorage.setItem(`kydon.draft.group.sprint_30m|${d}|d2#meta`, '{"method":"contact_mat","variant":{}}')
   }, TODAY)
   await go(page, `/trainer/gruppentest?test=sprint_30m&tag=${TODAY}&testtag=d1`)
-  const draft = (id: string) => page.evaluate((key) => JSON.parse(sessionStorage.getItem(key) ?? '{}') as Record<string, number>, `kydon.draft.group.sprint_30m|${TODAY}|${id}`)
+  const draft = (id: string) => draftRaw(page, `sprint_30m|${TODAY}|${id}`).then((raw) => JSON.parse(raw ?? '{}') as Record<string, number>)
   const select = (id: string) => page.getByTestId('testday-select').selectOption(id)
   const method = page.getByTestId('method-field').locator('select')
   await method.selectOption('light_gate')
@@ -224,7 +225,7 @@ test.describe('Testtag löschen', () => {
     yes(page)
     await remove(page)
     await expect.poll(() => days(page)).toBe(0)
-    expect(await page.evaluate(() => Object.keys(sessionStorage).filter((k) => k.startsWith('kydon.draft.group.grip_strength') && !k.endsWith('#meta')))).toEqual([])
+    expect(await page.evaluate(() => Object.keys(sessionStorage).filter((k) => k.startsWith('kydon.draft.group.') && k.includes('grip_strength') && !k.endsWith('#meta')))).toEqual([])
   })
 
   test('nach gescheitertem Speichern kommt der Wert nicht nachträglich in den Bestand', async ({ page }) => {

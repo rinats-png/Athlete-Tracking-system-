@@ -104,7 +104,7 @@ test.describe('Oberflächen', () => {
     await page.getByLabel(/^Stufe|^Level/).first().fill('8')
     const then = vo2maxFromBeepTest(8, 14)!
     expect(formatNumber(then, 'de', 2)).not.toBe(formatNumber(vo2maxFromBeepTest(8, 15)!, 'de', 2))
-    await expect(page.getByText(formatNumber(then, 'de', 2), { exact: true })).toBeVisible()
+    await expect(page.getByText(`${formatNumber(then, 'de', 2)} ml/kg/min`, { exact: true })).toBeVisible()
     await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
     await expect(page).toHaveURL(/\/ergebnis\//)
     const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1') ?? '{}').athletes[0].results[0])

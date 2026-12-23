@@ -185,7 +185,6 @@ export function RunScreen() {
   const booked = useRef(false)
   const save = (rpe: number, extra?: { result: WorkoutResult; note: string }) => {
     if (booked.current || !run.workout || !data) return
-    booked.current = true
     const now = Date.now()
     const durationMin = measuredMinutes(run.workout, now)
     const moving = Math.round(workoutElapsedS(run.workout, now))
@@ -200,6 +199,8 @@ export function RunScreen() {
     if (distanceM != null) {
       importActivities([{ id: `kydon-run-${run.workout.startedAt}`, source: 'other', startedAt, day, hour: new Date(run.workout.startedAt).getHours(), sport: 'run', name: run.workout.title, distanceM, movingS: moving, elapsedS: Math.round((now - run.workout.startedAt) / 1000), avgHr: hr?.avg ?? null, maxHr: hr?.max ?? null, elevM: null, gear: null, calories: null, cadence: null }])
     }
+    // Erst jetzt ist gebucht: ein abgewiesener Eintrag darf wiederholt werden.
+    booked.current = true
     run.clear()
     if (back) {
       navigate(back, { state: { fromWorkout: { durationMin, rpe, distanceM, rounds: result?.rounds ?? null, reps: result ? totalReps(result) : null, note: extra?.note.trim(), hr } } })

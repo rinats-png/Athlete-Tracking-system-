@@ -54,7 +54,7 @@ export function KioskScreen() {
   const { t, i18n } = useTranslation()
   const locale = useLocale()
   const navigate = useNavigate()
-  const { role, athletes, testDays, recordKioskResult, saveTestDay, storageBlocked, unsavedResults, unsavedOf, discardUnsaved, gone } = useAppData()
+  const { role, athletes, testDays, recordKioskResult, saveTestDay, storageBlocked, unsavedResults, unsavedOf, discardUnsaved, gone, refusedGone } = useAppData()
   const confirmDraftLoss = useDraftGuard()
   const billing = useBilling()
   const [params] = useSearchParams()
@@ -120,7 +120,11 @@ export function KioskScreen() {
   const stray = gone.people.find((p) => p.id === selected && !order.includes(p.id))
   // Aus dem Testtag genommen: die Karte bleibt, solange etwas offen ist.
   const open = !!selected && (fields.some((f) => f.text.trim() !== '') || unsavedOf(selected, slug, day).length > 0)
-  const selectedAthlete = listed ?? stray ?? (open ? (athletes.find((a) => a.id === selected) ?? null) : null)
+  const [refusedInput, setRefusedInput] = useState('')
+  // Einmal so gezeigt, bleibt sie bis zu einer Wahl — auch mit geleertem Feld.
+  const [kept, setKept] = useState<string | null>(null)
+  if (selected && !listed && !stray && open && kept !== selected) setKept(selected)
+  const selectedAthlete = listed ?? stray ?? (open || (!!selected && kept === selected) ? (athletes.find((a) => a.id === selected) ?? null) : null)
   const existing = selectedAthlete
     ? savedOnly([selectedAthlete], unsavedResults)[0]
         .results.filter((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day)
@@ -149,7 +153,9 @@ export function KioskScreen() {
     if (selectedAthlete) discardUnsaved(selectedAthlete.id, slug, day)
   }
   const confirmDiscard = () => {
-    const open = !!selectedAthlete && (started || unsavedOf(selectedAthlete.id, slug, day).length > 0)
+    // Abgewiesen und als Sicherung abgelegt, seither unverändert: da geht nichts verloren.
+    const secured = !!stray && refusedGone === 'kept' && refusedInput === JSON.stringify(fields)
+    const open = !secured && !!selectedAthlete && (started || unsavedOf(selectedAthlete.id, slug, day).length > 0)
     if (open && !window.confirm(t('kiosk.discard'))) return false
     discard()
     dirty.current = false
@@ -196,7 +202,7 @@ export function KioskScreen() {
     const performedAt = new Date(`${day}T12:00:00`).toISOString()
     const measured = { ...preview, values: { ...preview.values, ...variantValues(slug, variant) } }
     const ok = recordKioskResult(selectedAthlete.id, slug, performedAt, measured, dayPlan?.conditions, method)
-    if (!ok) return
+    if (!ok) return setRefusedInput(JSON.stringify(fields))
     // Der angefangene Wert aus Testtag oder Gruppentest ist damit überholt.
     writeDraftEntry(draftKeyFor(slug, day, dayPlan?.id), selectedAthlete.id, null)
     const value = Object.values(preview.values)[0]
@@ -397,7 +403,7 @@ export function KioskScreen() {
             <section data-testid="kiosk-entry" aria-label={nameOf(selectedAthlete.id)}>
               <p className="font-display text-[34px] leading-tight font-semibold [overflow-wrap:anywhere]" data-testid="kiosk-athlete-name"><PersonName name={nameOf(selectedAthlete.id)} /></p>
               {!listed && !stray && (
-                <p role="status" className="mt-1 text-[14px] font-semibold" data-testid="kiosk-stray">{t(dayPlan ? 'group.notInDay' : 'group.notInTeam')}</p>
+                <p role="status" className="mt-1 text-[14px] font-semibold" data-testid="kiosk-stray">{t(selectedAthlete.archived ? 'coach.archived' : dayPlan ? 'group.notInDay' : 'group.notInTeam')}</p>
               )}
               {methodChoicesFor(slug).length > 0 && (
                 <p className="mt-1 text-[14px] text-ink-secondary" data-testid="kiosk-method">

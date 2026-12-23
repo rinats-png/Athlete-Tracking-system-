@@ -26,6 +26,7 @@ export function StationEntryCard({
   athleteId,
   name,
   stationLabel,
+  note,
   test,
   locked,
   onGrant,
@@ -46,6 +47,8 @@ export function StationEntryCard({
   athleteId: string
   name: string
   stationLabel: string
+  /** Die Person steht nicht mehr in diesem Testtag; die Karte bleibt für den offenen Wert. */
+  note?: string
   test: TestDefinition
   /** Gesperrt (Einwilligung oder Stufe): statt der Taste der Grund und der Weg. */
   locked: ConsentStatus | null
@@ -100,6 +103,7 @@ export function StationEntryCard({
       <p className="eyebrow max-[359px]:sr-only">{t('testDay.entry')}</p>
       <p className="mt-2 max-[359px]:mt-0 text-[28px] leading-tight font-bold tracking-[-0.02em] [overflow-wrap:anywhere] hyphens-auto" data-testid="station-entry-name"><PersonName name={name} /></p>
       <p className="mt-2 max-[359px]:mt-0 text-[14px] text-[color:var(--k-deep-soft)]">{stationLabel}</p>
+      {note && <p role="status" className="mt-2 text-[14px] font-semibold text-[#FFD9A0]" data-testid="station-entry-stray">{note}</p>}
 
       {!locked && methodChoicesFor(test.slug).length > 0 && (
         <Fold summary={method ? `${t('protocol.method')}: ${t(`protocol.methods.${method}`)}` : null}>

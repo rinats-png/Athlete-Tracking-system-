@@ -1,4 +1,5 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test'
+import { draftRaw } from './entwurf'
 import type { StoredData, StoredTestDay } from '../src/lib/store/localStore'
 import { openStore, trainerDemo } from './trainerDemo'
 
@@ -43,7 +44,7 @@ const at = (slug: string, testDayId?: string, tag = TODAY) => `/trainer/gruppent
 const select = (page: Page, id: string) => page.getByTestId('testday-select').selectOption(id)
 const methodOf = (page: Page) => page.getByTestId('method-field').locator('select')
 const session = (page: Page, key: string) =>
-  page.evaluate((k) => JSON.parse(sessionStorage.getItem(`kydon.draft.group.${k}`) ?? '{}') as Record<string, unknown>, key)
+  draftRaw(page, key).then((raw) => JSON.parse(raw ?? '{}') as Record<string, unknown>)
 const rows = (page: Page, id = 'kader-tim') => page.getByTestId(`group-row-${id}`).locator('input')
 const EARLIER = '2026-03-01'
 

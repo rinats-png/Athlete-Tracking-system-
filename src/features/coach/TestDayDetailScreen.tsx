@@ -27,6 +27,7 @@ import { useStationSave } from './useStationSave'
 import { useDraftMeta } from './useDraftMeta'
 import { draftKeyFor, readDraft, writeDraftEntry } from './groupDraft'
 import { OpenElsewhere } from './OpenElsewhere'
+import { LostDrafts } from './LostDrafts'
 import { hasUnsaved, savedOnly } from './savedOnly'
 import { MaxTestWarning } from '@/features/tests/MaxTestWarning'
 import { SyncParams } from './SyncParams'
@@ -115,6 +116,8 @@ export function TestDayDetailScreen() {
   const [saved, setSaved] = useState('')
   /** Zählt «hierher übernehmen»: die Karte liest ihren Entwurf nur beim Aufbau. */
   const [taken, setTaken] = useState(0)
+  /** Aus dem Testtag genommen, während ihr Wert offen war: sie bleibt in der Karte. */
+  const [kept, setKept] = useState('')
   /** Zählt Erledigtes und das Verlassen des Wertfelds: beides prüft und zeichnet neu. */
   const [checks, redraw] = useState(0)
   const navigate = useNavigate()
@@ -162,6 +165,7 @@ export function TestDayDetailScreen() {
       <>
         <BackLink />
         <EmptyState title={t('testDay.title')} body={t('testDay.notFound')} />
+        {role === 'coach' && !day && <LostDrafts testDayId={id} />}
       </>
     )
   }
@@ -182,7 +186,12 @@ export function TestDayDetailScreen() {
   const drafted = (id: string) => readDraft(draftKey)[id] != null
   const openPeople = current ? present.filter((a) => stateAt(a) === 'open' || (stateAt(a) === 'measured' && (drafted(a.id) || (a.id === chosenPerson && shownOpen === `${current.slug}|${a.id}`)))) : []
   // Ohne Wahl die erste offene Person, die gemessen werden darf; Gesperrte nur, wenn sonst niemand offen ist.
-  const person = openPeople.find((a) => a.id === chosenPerson) ?? openPeople.find((a) => !stationSave.blocked(a)) ?? openPeople[0] ?? null
+  // Im anderen Fenster herausgenommen (oder abwesend gemeldet), während der Wert offen ist:
+  // nicht zur nächsten Person springen.
+  const removed = current && chosenPerson && !day.athleteIds.includes(chosenPerson) ? athletes.find((a) => a.id === chosenPerson) : undefined
+  const held = !!removed && (kept === removed.id || drafted(removed.id))
+  if (held && removed && kept !== removed.id) setKept(removed.id)
+  const person = (held ? removed : undefined) ?? openPeople.find((a) => a.id === chosenPerson) ?? openPeople.find((a) => !stationSave.blocked(a)) ?? openPeople[0] ?? null
   // Festhalten, wer offen in der Karte steht (zwei Fenster: nicht unter den Fingern wegspringen).
   if (person && current && (stateAt(person) === 'open' || drafted(person.id))) {
     if (person.id !== chosenPerson) setPerson(person.id)
@@ -303,7 +312,8 @@ export function TestDayDetailScreen() {
                   failed={hasUnsaved(person, current.slug, day.plannedOn, unsavedResults)}
                   existing={existing}
                   groupHref={rawFieldsOf(test) ? `/trainer/gruppentest?test=${current.slug}&tag=${day.plannedOn}&testtag=${day.id}` : undefined}
-                  onAbsent={savedOnly([person], unsavedResults)[0].results.some((r) => day.testSlugs.includes(r.testSlug) && r.performedAt.slice(0, 10) === day.plannedOn) ? undefined : () => {
+                  note={day.athleteIds.includes(person.id) ? undefined : t('group.notInDay')}
+                  onAbsent={!day.athleteIds.includes(person.id) || savedOnly([person], unsavedResults)[0].results.some((r) => day.testSlugs.includes(r.testSlug) && r.performedAt.slice(0, 10) === day.plannedOn) ? undefined : () => {
                     if (Date.now() < holdUntil || !confirmDraftLoss(day.plannedOn, day.testSlugs, person.id, day.id)) return
                     setPerson(nextAfter(person.id))
                     setHoldUntil(Date.now() + HOLD_MS)

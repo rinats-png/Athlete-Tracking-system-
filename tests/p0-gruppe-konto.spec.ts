@@ -67,19 +67,37 @@ test('der Entwurf hängt an Konto und Testtag; nichts wandert dazwischen', async
   await expect(tim(page)).toHaveValue('40')
 })
 
-for (const [name, rest] of [['mit Testtag', `grip_strength|${TODAY}|d1`], ['ohne Testtag', `grip_strength|${TODAY}`]] as const)
-  test(`ein alter Entwurf ohne Konto (${name}) wird genau einmal übernommen`, async ({ page }) => {
-    await open(page, '/trainer')
-    const first = await account(page)
-    await page.evaluate((k) => sessionStorage.setItem(k, '{"kader-tim":40}'), slot(rest))
-    await go(page, group('d1'))
-    await expect(tim(page)).toHaveValue('40')
-    expect(await session(page, slot(rest))).toBeNull()
-    expect(await session(page, slot(`${first}|grip_strength|${TODAY}|d1`))).toBe('{"kader-tim":40}')
-    await signIn(page, 'anderes-konto')
-    await go(page, group('d1'))
-    await expect(tim(page)).toHaveValue('')
-  })
+test('ein alter Entwurf ohne Konto (mit Testtag) wird genau einmal übernommen', async ({ page }) => {
+  await open(page, '/trainer')
+  const first = await account(page)
+  const rest = `grip_strength|${TODAY}|d1`
+  await page.evaluate((k) => sessionStorage.setItem(k, '{"kader-tim":40}'), slot(rest))
+  await go(page, group('d1'))
+  await expect(tim(page)).toHaveValue('40')
+  expect(await session(page, slot(rest))).toBeNull()
+  expect(await session(page, slot(`${first}|${rest}`))).toBe('{"kader-tim":40}')
+  await signIn(page, 'anderes-konto')
+  await go(page, group('d1'))
+  await expect(tim(page)).toHaveValue('')
+})
+
+// Platz-Regel: ein Entwurf wechselt seinen Platz nie von selbst, auch nicht beim Übernehmen ins Konto.
+test('ein alter Entwurf ohne Konto und ohne Testtag bleibt «ohne Testtag» und geht nur auf Tastendruck mit', async ({ page }) => {
+  await open(page, '/trainer')
+  const first = await account(page)
+  const rest = `grip_strength|${TODAY}`
+  await page.evaluate((k) => sessionStorage.setItem(k, '{"kader-tim":40}'), slot(rest))
+  await go(page, group('d1'))
+  await expect(tim(page)).toHaveValue('')
+  page.on('dialog', (d) => void d.accept())
+  await page.getByTestId('group-take-here').click()
+  await expect(tim(page)).toHaveValue('40')
+  expect(await session(page, slot(rest))).toBeNull()
+  expect(await session(page, slot(`${first}|${rest}|d1`))).toBe('{"kader-tim":40}')
+  await signIn(page, 'anderes-konto')
+  await go(page, group('d1'))
+  await expect(tim(page)).toHaveValue('')
+})
 
 test('Kiosk: das Messverfahren gehört zum Konto', async ({ page }) => {
   const url = `/trainer/kiosk?test=sprint_30m&tag=${TODAY}&testtag=d1`
@@ -97,7 +115,7 @@ test('auf einem anderen Gerät gelöscht: die Zeile und ihr Wert bleiben beim Te
   await open(page)
   await tim(page).fill('40')
   await deleteElsewhere(page, 'kader-tim')
-  await expect(page.getByTestId('gone-person')).toBeVisible()
+  // Tim ist nicht die gewählte Person des Fensters: kein Hinweis darüber, aber die Zeile bleibt.
   await expect(tim(page)).toHaveValue('40')
   await select(page, 'd2')
   await expect(tim(page)).toHaveCount(0)
@@ -115,7 +133,8 @@ test('fremdes Konto in einem anderen Fenster: nichts geschrieben, als Sicherung 
   await tim(page).fill('40')
   await signIn(page, 'anderes-konto')
   await page.evaluate(() => window.dispatchEvent(new Event('focus')))
-  await save(page).dispatchEvent('click')
+  // Der Inhalt ist verdeckt: die Taste dahinter trifft nur ein direktes Ereignis.
+  await page.locator('[data-testid="group-save-card"] button').last().dispatchEvent('click')
   await expect.poll(() => copies(page)).toBe(1)
   expect(await stored(page)).toEqual([])
   await expect(page.getByTestId('group-save-failed')).toHaveCount(0)
@@ -126,7 +145,7 @@ test('Kiosk: Verwerfen nimmt die abgelegte Sicherung nicht weg', async ({ page }
   await page.getByTestId('kiosk-athlete-kader-tim').click()
   await page.getByTestId('kiosk-input-1').fill('40')
   await deleteElsewhere(page, 'kader-tim')
-  await expect(page.getByTestId('gone-person')).toBeVisible()
+  await expect(page.getByTestId('kiosk-input-1')).toHaveValue('40')
   await page.getByTestId('kiosk-save').click()
   await expect.poll(() => copies(page)).toBe(1)
   page.on('dialog', (d) => void d.accept())

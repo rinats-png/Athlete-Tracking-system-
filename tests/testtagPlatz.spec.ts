@@ -39,7 +39,9 @@ const drafts = (page: Page) =>
       .filter((k) => k.startsWith('kydon.draft.group.') && !k.endsWith('#meta'))
       .map((k) => {
         const meta = JSON.parse(sessionStorage.getItem(`${k}#meta`) ?? '{}') as { method?: string | null }
-        return `${k.slice('kydon.draft.group.'.length)} ${sessionStorage.getItem(k)} ${meta.method ?? '-'}`
+        const rest = k.slice('kydon.draft.group.'.length)
+        // Ohne das Konto davor.
+        return `${/^[^|]*\|\d{4}-/.test(rest) ? rest : rest.slice(rest.indexOf('|') + 1)} ${sessionStorage.getItem(k)} ${meta.method ?? '-'}`
       })
       .sort(),
   )
@@ -100,7 +102,7 @@ for (const source of ['d1', 'd2', 'ohne'] as const)
       } else if (trigger === 'Person entfernt') {
         await atSource()
         await expect(mira(page)).toHaveValue('44')
-        await expect(page.getByTestId('group-stray')).toHaveText(source === 'ohne' ? 'Nicht mehr im Team' : 'Nicht mehr in diesem Testtag')
+        await expect(page.getByTestId('group-stray')).toHaveText(source === 'ohne' ? 'archiviert' : 'Nicht mehr in diesem Testtag')
       } else if (source !== 'ohne' && trigger !== 'Datum') {
         await expect(lost(page)).toContainText('Mira Kaya')
         await expect(lost(page)).toContainText('44')
@@ -176,7 +178,8 @@ test('Entwurf ohne Kennung zählt als «ohne Testtag»; gelöschter Testtag heis
   await go(page, at('d2'))
   await expect(mira(page)).toHaveValue('')
   await expect(note(page)).toContainText('«Ohne Testtag»')
-  await page.evaluate((base) => sessionStorage.removeItem(`kydon.draft.group.${base}`), BASE)
+  // Weg ist er erst, wenn er auch im Konto fehlt (dorthin wird er beim Lesen übernommen).
+  await page.evaluate((base) => Object.keys(sessionStorage).filter((k) => k.endsWith(base)).forEach((k) => sessionStorage.removeItem(k)), BASE)
   await go(page, at('d2'))
   await expect(note(page)).toContainText('gelöschter Testtag')
 })
@@ -206,6 +209,7 @@ test('Testtag-Seite: offene Eingabe ohne Testtag steht an der Station, mit dense
   await expect(card.getByRole('status')).toContainText('«Ohne Testtag»')
   // «Dorthin»: an den eigenen Platz, nichts wandert.
   await card.getByRole('button', { name: 'Zu «Ohne Testtag»' }).click()
+  await expect(page.getByTestId('group-save-card')).toBeVisible()
   await expect(mira(page)).toHaveValue('44')
   await go(page, '/trainer/testtag/d1')
   expect(await drafts(page)).toEqual([`${BASE} {"kader-mira":44} force_plate`])
@@ -224,4 +228,92 @@ test('Testtag-Seite: offene Eingabe ohne Testtag steht an der Station, mit dense
   await expect(row.getByRole('spinbutton')).toHaveValue('44')
   await page.getByTestId('station-entry-save').click()
   await expect.poll(() => results(page)).toEqual(['kader-mira:44:force_plate:Halle'])
+})
+
+const archive = (data: StoredData) => ({ ...data, athletes: data.athletes.map((a) => (a.id === 'kader-mira' ? { ...a, archived: true } : a)) })
+const entry = (page: Page) => page.getByTestId('station-entry')
+/** Die Karte auf der Testtagseite auf Mira stellen. */
+async function enterMira(page: Page) {
+  await go(page, `/trainer/testtag/d1?station=${SLUG}&person=kader-mira`)
+  await expect(entry(page).getByTestId('station-entry-name')).toContainText('Mira')
+}
+
+for (const how of ['herausgenommen', 'abwesend'] as const)
+  test(`Testtag-Seite: Person beim Tippen im zweiten Fenster ${how}: die Karte bleibt`, async ({ page }) => {
+    await openStore(page, store())
+    await enterMira(page)
+    await entry(page).getByRole('spinbutton').fill('44')
+    await elsewhere(page, patch('d1', { athleteIds: ['kader-tim', 'kader-ole'], absentIds: how === 'abwesend' ? ['kader-mira'] : [] }))
+    await expect(page.getByTestId('station-entry-stray')).toHaveText('Nicht mehr in diesem Testtag')
+    await expect(entry(page).getByTestId('station-entry-name')).toContainText('Mira')
+    await expect(entry(page).getByRole('spinbutton')).toHaveValue('44')
+    await expect(page.getByTestId('station-entry-absent')).toHaveCount(0)
+    // Geleert bleibt die Karte stehen, bis jemand wählt.
+    await entry(page).getByRole('spinbutton').fill('')
+    await expect(entry(page).getByTestId('station-entry-name')).toContainText('Mira')
+    await entry(page).getByRole('spinbutton').fill('44')
+    await page.getByTestId('station-entry-save').click()
+    await expect.poll(() => results(page)).toEqual(['kader-mira:44:null:Halle'])
+    await expect(page.getByTestId('station-entry-stray')).toHaveCount(0)
+  })
+
+test('gelöschter Testtag: die Testtag-Seite nennt die offenen Werte und führt zum Gruppentest', async ({ page }) => {
+  await openStore(page, store())
+  await enterMira(page)
+  await entry(page).getByRole('spinbutton').fill('44')
+  await elsewhere(page, days((all) => all.filter((d) => d.id !== 'd1')))
+  const open = page.getByTestId('testday-drafts')
+  await expect(open).toContainText('Mira Kaya')
+  await expect(open).toContainText('44')
+  await open.getByRole('link', { name: /Gruppentest/ }).click()
+  await expect(lost(page)).toContainText('Mira Kaya')
+  await expect(lost(page)).toContainText('44')
+  expect(await drafts(page)).toEqual([`${BASE}|d1 {"kader-mira":44} -`])
+})
+
+test('Kiosk: Feld leeren bei herausgenommener Person lässt die Karte stehen', async ({ page }) => {
+  await openStore(page, store())
+  await go(page, `/trainer/kiosk?test=${SLUG}&tag=${TODAY}&testtag=d1`)
+  await page.getByTestId('kiosk-athlete-kader-mira').click()
+  await page.getByTestId('kiosk-input-1').fill('44')
+  await elsewhere(page, patch('d1', { athleteIds: ['kader-tim', 'kader-ole'] }))
+  await expect(page.getByTestId('kiosk-stray')).toBeVisible()
+  await page.getByTestId('kiosk-input-1').fill('')
+  await expect(page.getByTestId('kiosk-athlete-name')).toContainText('Mira')
+  await page.getByTestId('kiosk-back').click()
+  await expect(page.getByTestId('kiosk-athlete-name')).toHaveCount(0)
+})
+
+test('Archivierte heissen «archiviert», nicht «nicht mehr im Testtag»', async ({ page }) => {
+  await openStore(page, store())
+  await go(page, at('d1'))
+  await mira(page).fill('44')
+  await elsewhere(page, archive)
+  await expect(page.getByTestId('group-stray')).toHaveText('archiviert')
+  await go(page, `/trainer/kiosk?test=${SLUG}&tag=${TODAY}&testtag=d2`)
+  await elsewhere(page, (data) => ({ ...data, athletes: data.athletes.map((a) => ({ ...a, archived: false })) }))
+  await page.getByTestId('kiosk-athlete-kader-mira').click()
+  await page.getByTestId('kiosk-input-1').fill('44')
+  await elsewhere(page, archive)
+  await expect(page.getByTestId('kiosk-stray')).toHaveText('archiviert')
+})
+
+const withoutMira = (data: StoredData) => ({ ...data, athletes: data.athletes.filter((a) => a.id !== 'kader-mira'), testDays: (data.testDays ?? []).map((d) => ({ ...d, athleteIds: d.athleteIds.filter((id) => id !== 'kader-mira') })) })
+
+test('ganz gelöschte Person: die Gruppentestzeile behält den Wert', async ({ page }) => {
+  await openStore(page, store())
+  await go(page, at('d1'))
+  await mira(page).fill('44')
+  await elsewhere(page, withoutMira)
+  await expect(mira(page)).toHaveValue('44')
+})
+
+test('ganz gelöschte Person: die Kiosk-Karte behält den Wert', async ({ page }) => {
+  await openStore(page, store())
+  await go(page, `/trainer/kiosk?test=${SLUG}&tag=${TODAY}&testtag=d2`)
+  await page.getByTestId('kiosk-athlete-kader-mira').click()
+  await page.getByTestId('kiosk-input-1').fill('44')
+  await elsewhere(page, withoutMira)
+  await expect(page.getByTestId('kiosk-athlete-name')).toContainText('Mira')
+  await expect(page.getByTestId('kiosk-input-1')).toHaveValue('44')
 })

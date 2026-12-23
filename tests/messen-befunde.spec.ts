@@ -42,16 +42,16 @@ test.describe('Abbruchhinweise und Eignung stehen offen da', () => {
     test(`Anleitung öffnet per Tipp und per Tastatur: ${path}`, async ({ page }) => {
       await open(page, path)
       const summary = page.getByTestId('test-guide').locator('> summary')
-      // Ein Feld aus der Karte: in der Durchführung trägt die Spalte die Kennung.
-      const body = page.locator('[data-testid="preparation"] [data-field="purpose"]')
-      await expect(body).toBeHidden()
-      await summary.click()
+      // Ein Feld aus der Karte. Ohne Messung steht sie offen (messen-anleitung).
+      const body = page.locator('[data-testid="preparation"] [data-field="instructions"]')
       await expect(body).toBeVisible()
       await summary.click()
       await expect(body).toBeHidden()
+      await summary.click()
+      await expect(body).toBeVisible()
       await summary.focus()
       await page.keyboard.press('Enter')
-      await expect(body).toBeVisible()
+      await expect(body).toBeHidden()
     })
   }
 })

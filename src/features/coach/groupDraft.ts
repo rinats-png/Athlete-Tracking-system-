@@ -74,19 +74,33 @@ export function readMeta(key: string): DraftMeta {
   }
 }
 
-/** Alle Schlüssel dieser Station in diesem Konto, unter denen Werte liegen (jedes Datum, jeder Testtag). */
-export function draftKeys(slug: string): string[] {
+/** Alle Schlüssel dieses Kontos, unter denen Werte liegen (jede Station, jedes Datum, jeder Testtag). */
+function ownKeys(): string[] {
   try {
     const own = `${PREFIX}${tabAccount() ?? ''}|`
     const keys = Object.keys(sessionStorage)
       .filter((k) => k.startsWith(PREFIX) && !k.endsWith('#meta'))
       // Entwürfe ohne Konto (Fassung davor) zählen mit; gelesen werden sie ins Konto übernommen.
       .map((k) => (k.startsWith(own) ? k.slice(own.length) : k.slice(PREFIX.length)))
-      .filter((k) => k.startsWith(`${slug}|`))
+      .filter((k) => /^[^|]*\|\d{4}-/.test(k))
     return [...new Set(keys)].sort()
   } catch {
     return []
   }
+}
+
+export function draftKeys(slug: string): string[] {
+  return ownKeys().filter((k) => k.startsWith(`${slug}|`))
+}
+
+/** Alle Entwürfe dieses Kontos unter diesem Testtag, je Station und Datum. */
+export function draftsOfDay(testDayId: string): { key: string; slug: string; day: string }[] {
+  return ownKeys()
+    .filter((k) => k.endsWith(`|${testDayId}`))
+    .map((key) => {
+      const [slug, day] = key.split('|')
+      return { key, slug, day }
+    })
 }
 
 export function writeMeta(key: string, meta: DraftMeta): void {

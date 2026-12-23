@@ -191,7 +191,7 @@ export function GroupTestScreen() {
   )
   const [from] = useState(() => params.get('testtag'))
 
-  const openText = useOpenText(slug)
+  const openText = useOpenText()
 
   if (role !== 'coach') {
     return (
@@ -243,7 +243,7 @@ export function GroupTestScreen() {
   }
 
   // Der Testtag ist weg: was offen ist, je Person.
-  const openRows = lost ? openText(entries) : []
+  const openRows = lost ? openText(slug, entries) : []
   const plainKey = draftKeyFor(slug, day)
   // Ohne Testtag übernehmen nur in einen freien Platz: nichts überschreiben, kein anderes Gerät.
   const plainMeta = lost ? readMeta(plainKey) : null
@@ -444,7 +444,7 @@ export function GroupTestScreen() {
                     value={entries[athlete.id] ?? null}
                     raw={rawFields ? JSON.stringify(rawFields.map((f) => entries[`${athlete.id}|${f.key}`] ?? null)) : undefined}
                     skipped={skipped.has(athlete.id)}
-                    note={inTeam.has(athlete.id) || gone.people.some((p) => p.id === athlete.id) ? null : t(dayPlan ? 'group.notInDay' : 'group.notInTeam')}
+                    note={inTeam.has(athlete.id) || gone.people.some((p) => p.id === athlete.id) ? null : t(athlete.archived ? 'coach.archived' : dayPlan ? 'group.notInDay' : 'group.notInTeam')}
                     locked={locked.has(athlete.id) ? consentStatus(athlete) : null}
                     measured={measuredValue.get(athlete.id) ?? null}
                     onChange={setEntry}

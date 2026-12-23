@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { draftRaw } from './entwurf'
 import type { StoredData, StoredTestDay } from '../src/lib/store/localStore'
 import { openStore, trainerDemo } from './trainerDemo'
 
@@ -34,7 +35,7 @@ const results = (page: Page) =>
     return data.athletes.flatMap((a) => a.results.filter((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === today).map((r) => `${a.id}:${Object.values(r.values)[0]}:${r.protocol?.method}`)).sort()
   }, [SLUG, TODAY])
 const session = (page: Page, key: string) =>
-  page.evaluate((k) => JSON.parse(sessionStorage.getItem(`kydon.draft.group.${k}`) ?? '{}') as Record<string, unknown>, key)
+  draftRaw(page, key).then((raw) => JSON.parse(raw ?? '{}') as Record<string, unknown>)
 
 /** Ein zweites Fenster ändert die Testtage. */
 async function elsewhere(page: Page, change: 'delete' | 'move' | 'station') {

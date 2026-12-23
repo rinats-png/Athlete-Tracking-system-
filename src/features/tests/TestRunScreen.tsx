@@ -16,7 +16,7 @@ import { VariantFields } from '@/features/shared/VariantFields'
 import { MethodField } from '@/features/shared/MethodField'
 import { methodChoicesFor, protocolSpecFor, protocolVersionFor } from '@/data/protocolV1'
 import { ProcedurePanel, SafetyNotice } from './ProcedurePanel'
-import { PreparationPanel } from './PreparationPanel'
+import { ownSummary, PreparationPanel } from './PreparationPanel'
 import { needsEffortConfirmation } from './preparation'
 import { aggregateAttempts, attemptContextFor, defaultSelectionFor } from '@/domain/assessment'
 import { hasStageLevel } from '@/domain/testModel'
@@ -57,11 +57,11 @@ import { localDay } from '@/domain/diary'
  */
 export function TestRunScreen() {
   const { slug = '' } = useParams()
-  const { activeAthleteId } = useAppData()
   const [searchParams] = useSearchParams()
-  // Anderer Test, andere Person, anderer Termin: neuer Bildschirm. Sonst
-  // blieben Werte stehen und gingen an den Falschen.
-  return <TestRun key={`${activeAthleteId}|${slug}|${searchParams.get('diagnostik') ?? ''}`} />
+  // Anderer Test, anderer Termin: neuer Bildschirm. Den Personenwechsel
+  // entscheidet die AppShell (routes/screenKey): weicht nur der leere
+  // Platzhalter der angekommenen Person, bleibt die Eingabe stehen.
+  return <TestRun key={`${slug}|${searchParams.get('diagnostik') ?? ''}`} />
 }
 
 function TestRun() {
@@ -396,7 +396,7 @@ function TestRun() {
         </p>
       )}
 
-      <ScreenHeader eyebrow={t(`dimensions.${test.dimension}`)} title={pick(test.name, locale) ?? test.slug} intro={pick(test.summary, locale)} />
+      <ScreenHeader eyebrow={t(`dimensions.${test.dimension}`)} title={pick(test.name, locale) ?? test.slug} intro={ownSummary(test, locale)} />
 
       {/* Das Testbild als ruhige Fläche; Material und Ablauf stehen darunter. */}
       {image && image !== NEUTRAL_IMAGE && (
@@ -407,20 +407,27 @@ function TestRun() {
 
       <div className="grid items-start gap-3 lg:grid-cols-5 [&>*]:min-w-0">
         <div className="space-y-3 lg:col-span-3" data-testid="preparation">
-          <Fold title={t('testDetail.guide')} hint={t('testDetail.guideHint')} open={t('testDetail.guideOpen')} testId="test-guide">
-            <PreparationPanel test={test} measuredOn={performedOn || undefined} inRun />
+          <Panel>
+            <PreparationPanel test={test} part="short" />
+          </Panel>
+
+          {/* Vor der ersten Messung offen: wer den Test nicht kennt, soll nichts suchen. */}
+          <Fold
+            key={slug}
+            title={t('testDetail.guide')}
+            hint={t('testDetail.guideHint')}
+            open={t('testDetail.guideOpen')}
+            defaultOpen={!data.results.some((r) => r.testSlug === slug)}
+            testId="test-guide"
+          >
+            <PreparationPanel test={test} measuredOn={performedOn || undefined} part="more" />
             <div className="border-t border-line">
               <ProcedurePanel test={test} bare />
             </div>
           </Fold>
 
           <Panel>
-            <dl className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 px-[18px] py-4 text-[14px]">
-              <dt className="font-semibold">{t('testDetail.need')}</dt>
-              <dd className="min-w-0 flex-1 basis-40 text-right [overflow-wrap:anywhere] max-[359px]:text-left">{pick(test.equipment, locale)}</dd>
-            </dl>
-
-          <p className="border-t border-line px-[18px] py-3 text-[13px] text-ink-secondary">
+          <p className="px-[18px] py-3 text-[13px] text-ink-secondary">
             <span className="font-semibold">{t('prep.measuredQuestion')}</span>{' '}
             <a href="#ergebnis-erfassen" className="inline-flex min-h-11 items-center underline underline-offset-2"
               onClick={(e) => {

@@ -204,7 +204,6 @@ export function ClockScreen() {
   const booked = useRef(false)
   const save = (rpe: number, extra?: { result: WorkoutResult; note: string }) => {
     if (booked.current || !run.workout || !active) return
-    booked.current = true
     const durationMin = Math.min(600, Math.max(1, Math.round(trainedS / 60)))
     const result = extra?.result ?? null
     const rounds = result?.rounds ?? clockRoundsDone(active, state, taps, log)
@@ -212,6 +211,8 @@ export function ClockScreen() {
     const note = [autoNote, extra?.note.trim()].filter(Boolean).join(' · ')
     // Aus dem Player: die Einheit trägt dort die Last — hier kein zweiter Tagebucheintrag.
     if (!back && !logFreeSession({ day: localDay(), title: run.workout.title, durationMin, rpe, kind: 'endurance', result: result ? resultFields(result) : { rounds }, note })) return
+    // Erst jetzt ist gebucht: ein abgewiesener Eintrag darf wiederholt werden.
+    booked.current = true
     run.clear()
     if (back) {
       navigate(back, { state: { fromWorkout: { durationMin, rpe, distanceM: result?.distanceM ?? null, rounds, reps, note } } })

@@ -14,12 +14,12 @@ import { NO_DAY } from './useStationDay'
 type Entries = Record<string, number | null>
 
 /** Offene Werte als Text, je Person eine Zeile (auch für eine anderswo gelöschte Person). */
-export function useOpenText(slug: string) {
+export function useOpenText() {
   const { t } = useTranslation()
   const locale = useLocale()
   const { athletes, gone } = useAppData()
   const nameOf = useAthleteNames()
-  return (values: Entries) => {
+  return (slug: string, values: Entries) => {
     const test = getTest(slug)
     if (!test) return []
     return [...athletes, ...gone.people.filter((p) => !athletes.some((a) => a.id === p.id))].flatMap((a) => {
@@ -74,7 +74,7 @@ export function OpenElsewhere({
   const locale = useLocale()
   const { athletes, testDays, gone, discardUnsaved } = useAppData()
   const deviceText = useDeviceText()
-  const openText = useOpenText(slug)
+  const openText = useOpenText()
   const date = (value: string) => formatDate(`${value}T12:00:00Z`, locale)
 
   const elsewhere = (slug ? draftKeys(slug) : [])
@@ -104,7 +104,7 @@ export function OpenElsewhere({
     if (!source || !onTaken) return
     const moving = Object.fromEntries(movable)
     const ask = t('group.takeHereAsk', {
-      values: openText(moving).map((row) => `${row.name} ${row.text}`).join('; '),
+      values: openText(slug, moving).map((row) => `${row.name} ${row.text}`).join('; '),
       device: deviceText(slug, source.meta) || t('protocol.methodUnstated'),
       surface: dayPlan?.conditions.surface || t('group.surfaceUnstated'),
       interpolation: { escapeValue: false },
