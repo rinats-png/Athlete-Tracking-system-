@@ -2990,7 +2990,8 @@
       "no_time": "no timestamps, so the duration cannot be determined",
       "out_of_range": "implausible start time (before 2000 or in the future)",
       "unsafe_xml": "contains declarations that are not read for security reasons"
-    }
+    },
+    "notTaken": "Not imported. The notice on this page says what happened to it."
   },
   "coachToday": {
     "eyebrow": "Team overview",

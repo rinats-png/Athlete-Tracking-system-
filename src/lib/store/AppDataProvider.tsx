@@ -169,7 +169,7 @@ export interface AppDataValue {
    * unter dem laufenden Ablauf weg.
    */
   addAthlete: (name: string, options?: { activate?: boolean }) => string
-  addAthletes: (names: string[], disciplineId?: string | null) => number
+  addAthletes: (names: string[], disciplineId?: string | null) => number | null
   renameAthlete: (id: string, name: string) => void
   /**
    * Beobachtungswerte des aktiven Athleten. Sie tragen KEINEN Score und
@@ -224,9 +224,9 @@ export interface AppDataValue {
   /** Freies Training (ohne Termin im Plan): Einheit ins Tagebuch, Sätze ins Trainingslog. Hakt keinen Termin ab. */
   logFreeSession: (input: { day: string; title: string; durationMin: number; rpe: number; kind: 'strength' | 'endurance'; sets?: SetLogEntry[]; result?: { rounds?: number; reps?: number; distanceM?: number }; note?: string }) => boolean
   /** Aktivitäten aus einem Import übernehmen; gleiche Kennung bleibt, dieselbe Einheit mit anders gelesenen Zahlen wird ersetzt. Gibt die Zahl neuer zurück. */
-  importActivities: (list: StoredActivity[]) => number
+  importActivities: (list: StoredActivity[]) => number | null
   /** Einheiten aus Strong/Hevy übernehmen; schon vorhandene (gleiche Kennung) bleiben unberührt. Gibt die Zahl der neuen zurück. */
-  importWorkouts: (list: Omit<StoredWorkout, 'createdAt' | 'updatedAt'>[]) => number
+  importWorkouts: (list: Omit<StoredWorkout, 'createdAt' | 'updatedAt'>[]) => number | null
   /** Alle importierten Aktivitäten des aktiven Athleten löschen. */
   clearActivities: () => void
   activities: StoredActivity[]
@@ -1129,7 +1129,7 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
         if (names.length === 0) return 0
         const source = everyone()
         commitStore({ ...source, athletes: [...source.athletes, ...names.map((name) => coachedAthlete(name, disciplineId))] })
-        return names.length
+        return foreignNow() == null ? names.length : null
       },
       renameAthlete: (id, name) =>
         commitStore({
@@ -1225,7 +1225,7 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
             a.id === who ? { ...a, activities: [...a.activities.filter((x) => !again.has(x.id)), ...fresh].sort((x, y) => x.startedAt.localeCompare(y.startedAt)) } : a,
           ),
         })
-        return fresh.length
+        return accepts(who) ? fresh.length : null
       },
       importWorkouts: (list) => {
         const current = aimed()
@@ -1236,7 +1236,7 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
         const fresh: StoredWorkout[] = list.filter((w) => !have.has(w.id)).map((w) => ({ ...w, diarySessionId: null, createdAt: now, updatedAt: now }))
         if (fresh.length === 0) return 0
         commitStore({ ...current, athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, workouts: [...a.workouts, ...fresh] } : a)) })
-        return fresh.length
+        return accepts(current.activeAthleteId) ? fresh.length : null
       },
       clearActivities: () => {
         const current = aimed()

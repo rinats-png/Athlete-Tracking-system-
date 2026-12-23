@@ -2990,7 +2990,8 @@
       "no_time": "zonder tijdstempels; de duur valt niet te bepalen",
       "out_of_range": "onwaarschijnlijke starttijd (voor 2000 of in de toekomst)",
       "unsafe_xml": "bevat declaraties die om veiligheidsredenen niet worden gelezen"
-    }
+    },
+    "notTaken": "Niet overgenomen. De melding op deze pagina zegt wat ermee is gebeurd."
   },
   "coachToday": {
     "eyebrow": "Teamoverzicht",

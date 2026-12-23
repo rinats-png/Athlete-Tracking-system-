@@ -2990,7 +2990,8 @@
       "no_time": "uden tidsstempler, varigheden kan ikke bestemmes",
       "out_of_range": "usandsynligt starttidspunkt (før 2000 eller i fremtiden)",
       "unsafe_xml": "indeholder erklæringer, der af sikkerhedshensyn ikke læses"
-    }
+    },
+    "notTaken": "Ikke importeret. Beskeden på denne side siger, hvad der skete med det."
   },
   "coachToday": {
     "eyebrow": "Holdoversigt",

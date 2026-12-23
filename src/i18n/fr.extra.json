@@ -2990,7 +2990,8 @@
       "no_time": "sans horodatage, la durée ne peut pas être déterminée",
       "out_of_range": "heure de début peu plausible (avant 2000 ou dans le futur)",
       "unsafe_xml": "contient des déclarations non lues pour des raisons de sécurité"
-    }
+    },
+    "notTaken": "Non repris. L’avis sur cette page indique ce qu’il en est advenu."
   },
   "coachToday": {
     "eyebrow": "Vue de l'équipe",

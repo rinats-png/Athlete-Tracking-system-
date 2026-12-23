@@ -2990,7 +2990,8 @@
       "no_time": "sin marcas de tiempo; no se puede determinar la duración",
       "out_of_range": "hora de inicio inverosímil (antes de 2000 o en el futuro)",
       "unsafe_xml": "contiene declaraciones que no se leen por motivos de seguridad"
-    }
+    },
+    "notTaken": "No importado. El aviso de esta página indica qué ha pasado con los datos."
   },
   "coachToday": {
     "eyebrow": "Resumen del equipo",

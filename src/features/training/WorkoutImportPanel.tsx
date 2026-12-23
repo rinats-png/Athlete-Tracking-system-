@@ -23,10 +23,11 @@ export function WorkoutImportPanel() {
   const { importWorkouts } = useAppData()
   const [report, setReport] = useState<WorkoutImportReport | null>(null)
   const [error, setError] = useState(false)
-  const [added, setAdded] = useState<number | null>(null)
+  /** Wie viele neu sind. `null`: der Bestand hat sie nicht angenommen. */
+  const [added, setAdded] = useState<number | null | undefined>()
 
   const read = (file: File) => {
-    setAdded(null)
+    setAdded(undefined)
     if (importFileTooBig(file.size)) {
       setReport(null)
       setError(true)
@@ -121,9 +122,9 @@ export function WorkoutImportPanel() {
           </div>
         </div>
       )}
-      {added != null && (
+      {added !== undefined && (
         <p className="border-t border-line px-4 py-3 text-[13px]" role="status" data-testid="workout-import-added">
-          {added > 0 ? t('training.import.added', { count: added }) : t('training.import.addedNone')}
+          {added == null ? t('runs.notTaken') : added > 0 ? t('training.import.added', { count: added }) : t('training.import.addedNone')}
         </p>
       )}
     </Panel>

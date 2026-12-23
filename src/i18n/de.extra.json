@@ -2990,7 +2990,8 @@
       "no_time": "ohne Zeitangaben, die Dauer lässt sich nicht bestimmen",
       "out_of_range": "Startzeit unplausibel (vor 2000 oder in der Zukunft)",
       "unsafe_xml": "enthält Deklarationen, die aus Sicherheitsgründen nicht gelesen werden"
-    }
+    },
+    "notTaken": "Nicht übernommen. Der Hinweis auf dieser Seite sagt, was damit geschehen ist."
   },
   "coachToday": {
     "eyebrow": "Team-Übersicht",

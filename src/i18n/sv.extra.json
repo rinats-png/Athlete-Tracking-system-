@@ -2990,7 +2990,8 @@
       "no_time": "utan tidsstämplar, längden går inte att bestämma",
       "out_of_range": "orimlig starttid (före 2000 eller i framtiden)",
       "unsafe_xml": "innehåller deklarationer som av säkerhetsskäl inte läses"
-    }
+    },
+    "notTaken": "Inte importerat. Meddelandet på den här sidan säger vad som hände med det."
   },
   "coachToday": {
     "eyebrow": "Lagöversikt",
