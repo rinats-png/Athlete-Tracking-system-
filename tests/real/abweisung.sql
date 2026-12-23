@@ -1,0 +1,16 @@
+-- Nur Prüfstand, KEINE Migration: Abweisung alter App-Fassungen (siehe tests/real/abweisung.real.ts).
+create schema if not exists probe;
+grant usage on schema probe to anon, authenticated, service_role;
+create or replace function probe.fassung() returns void language plpgsql set search_path = '' as $$
+declare
+  h jsonb := coalesce(nullif(current_setting('request.headers', true), ''), '{}')::jsonb;
+  p text := coalesce(current_setting('request.path', true), '');
+  m text := coalesce(current_setting('request.method', true), '');
+  modus text := coalesce(h ->> 'x-probe-modus', 'tabellen');
+begin
+  if h ->> 'x-kydon-schema' ~ '^[0-9]{1,4}$' and (h ->> 'x-kydon-schema')::int >= 53 then return; end if;
+  if (modus = 'alles')
+     or (p ~ '^/(athlete_documents|athlete_series|health_entries)$' and (modus = 'tabellen' or (modus = 'schreiben' and m not in ('GET','HEAD'))))
+  then raise sqlstate 'PT426' using message = 'App-Fassung zu alt'; end if;
+end $$;
+grant execute on function probe.fassung() to anon, authenticated, service_role;

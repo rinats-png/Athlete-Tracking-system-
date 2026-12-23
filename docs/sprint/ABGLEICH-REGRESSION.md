@@ -225,6 +225,76 @@ Grenze des Aufbaus: ein zweites Gerät mit der alten Fassung übernimmt den Kont
 erste Person dort dieselbe Kennung trägt. Der Prüfstand überträgt ihm deshalb Bestand und Merkstand des
 ersten Geräts. Bei A1 und A2 ist nur ein Gerät beteiligt, dort gilt die Einschränkung nicht.
 
+### Stand `bea652ef`: Gesundheit und Konten
+
+Je ein Lauf am echten Stack. Gelöschte Personen mit Migration `20261222150000` 10 von 10. Gesundheit und Konten
+ohne Migration 76 grün, 3 rot: W4 (bekannt offen) sowie E5 und Z4, beide wegen überholter Prüffälle und danach
+2 von 2 grün. E5: die App fragt die Zyklusphase nur noch mit Zyklus-Einwilligung ab, der Fall erteilt sie jetzt.
+Z4: der Hinweis nennt die verschwundene Person auch nach dem Neuladen beim Namen; die Einheit lag in beiden
+Fassungen richtig in der Sicherung. Typprüfung und `npm run security` ohne Fehler. Regression und Abmelden
+laufen noch.
+
+## Alte App-Fassungen: welche Geräte übrig bleiben, und ob der Server sie abweisen kann
+
+Prüfung und Vorschlag, **nichts gebaut**; die Entscheidung liegt beim Betreiber. Anlass: E6, E8 und S7 oben.
+Alte Fassung ist `fcb5f5c8` (Schema 42).
+
+**Vorab:** Die alte App gleicht nie von selbst ab. Messwerte und Gesundheitsangaben gehen nur auf den Knopf
+«Jetzt abgleichen» hinaus. Ein altes Gerät, das nur offen liegt, schadet dem Konto also nicht.
+
+### Welche alten Geräte bleiben
+
+| Gerät | Was geschieht |
+|---|---|
+| nie wieder online | kein Abgleich. Was dort ungesendet liegt, bleibt dort, auch ein Widerruf: eine Freigabe an den Trainer läuft weiter, bis sie auf einem anderen Gerät endet |
+| wird online geöffnet | startet noch mit der alten Fassung aus dem Zwischenspeicher, fragt sofort nach der neuen und wird mit `cloud/umbau-fassungswechsel` im offenen Fenster abgelöst. Bis die neue geladen ist, lässt sich in der alten noch abgleichen |
+| offline geöffnet, Netz kommt später | fragt beim Wiederkommen des Netzes, beim Zurückholen in den Vordergrund und stündlich |
+| online, aber die neue Fassung lässt sich nicht laden (Speicher voll, App-Adresse gesperrt, Ladung bricht ab) | **bleibt alt und kann abgleichen, beliebig lange** |
+| noch ältere Fassungen, ohne eigene Nachfrage nach Neuem (vor dem 07.10.2026) | hängen an der unregelmässigen Prüfung des Browsers |
+
+Aus dem Code gelesen; die Ablösung selbst prüft `tests/fassungswechsel.spec.ts` auf dem genannten Zweig.
+Ungeprüft: iPhone, installierte App, Firefox.
+
+### Kann der Server alte Fassungen abweisen, ohne dass sie Daten verlieren?
+
+**Ja, aber nur, wenn genau das Richtige abgewiesen wird.** Gemessen mit einer zweiten Schnittstelle am
+lokalen Stack, die Anfragen ohne Fassungsangabe mit 426 beantwortet (`tests/real/abweisung.real.ts`,
+`abweisung.sql`). V1 bis V3 je 2 Läufe, V4 1 Lauf:
+
+| Fall | Abgewiesen wird | Ergebnis |
+|---|---|---|
+| V1 neuer Befund, neue Messung | Lesen und Schreiben der drei Abgleichtabellen | beides bleibt auf dem Gerät, der Merkstand rückt nicht vor; nach dem Aktualisieren kommt alles an |
+| V3 Widerruf in der Lage von E6 | Lesen und Schreiben | der Widerruf bleibt bestehen und gilt nach dem Aktualisieren auch auf dem Server. **Das behebt den Verlust aus E6 und A3 in dieser Lage** |
+| V3 dieselbe Lage | **nur Schreiben** | **der Widerruf geht verloren**: die alte App hat die fremde Einwilligung schon übernommen, ehe sie abgewiesen wird |
+| V4 Teamtrainer mit ungesendeter Messung | nur die drei Tabellen | die Messung bleibt |
+| V4 dasselbe | **alles, auch `my_pool_owner`** | **die Messung ist weg**: ohne Antwort hält sich die alte App für aus dem Team ausgeschieden und leert das Gerät |
+| V2 Befund gelöscht | Lesen und Schreiben | die alte App meldet nicht mehr «fertig», nach dem Aktualisieren kommt der Befund aber zurück (A1). Die Korrektur zu A1 braucht es trotzdem |
+
+Grenzen:
+
+- **Der Mensch erfährt den Grund nicht.** Im Gesundheitsprofil steht «Das hat nicht geklappt. Versuch es noch
+  einmal.», beim Abgleich der Messwerte steht gar nichts. An den alten Texten lässt sich nichts mehr ändern.
+- Bis zum Aktualisieren hat das Gerät keine Sicherung im Konto.
+- S7 bleibt: eine einzelne Löschung kommt auch nach dem Aktualisieren nicht von selbst an (V2). E8 mit
+  Abweisung ist nicht gemessen.
+
+### Vorschlag
+
+1. **Die erste neue Fassung schickt mit jeder Anfrage ihre Schemanummer mit** (eigene Kopfzeile). Das ist die
+   einzige Angabe, an der der Server alte Fassungen sicher erkennt; in `health_entries` steht keine Fassung.
+   Fehlt sie bei der ersten Auslieferung, ist die Abweisung erst eine Fassung später möglich. Der Schritt ist
+   klein, ändert für sich allein nichts und hält die Entscheidung offen.
+2. **Die neue App versteht die Abweisung** und sagt «Bitte aktualisieren», damit es beim nächsten Mal nicht
+   wieder stumm endet.
+3. **Der Server weist erst später ab**, wenn die meisten Geräte abgelöst sind: eine Prüfung vor jeder Anfrage
+   (`pgrst.db_pre_request`), Lesen **und** Schreiben, nur `athlete_documents`, `athlete_series` und
+   `health_entries`. Nie `my_pool_owner`, Anmeldung, Konto löschen oder Freigabe zurückziehen.
+4. Der Zeitpunkt ist eine Betreiberentscheidung. Wie viele Geräte noch alt sind, ist hier nicht bekannt.
+
+Vor einer Umsetzung zu prüfen: ob der gehostete Dienst diese Einstellung und die eigene Kopfzeile zulässt
+(lokal ja), und die Edge Functions, die mit eigenem Schlüssel zugreifen. Die Kopfzeile ist kein Schutz gegen
+Missbrauch; die Zugriffsrechte bleiben allein bei den RLS-Regeln.
+
 ## Stand vor den Korrekturen
 
 Aufruf (Umgebung siehe `ABGLEICH-REAL.md`):

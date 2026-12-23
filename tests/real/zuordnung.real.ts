@@ -143,11 +143,11 @@ test('Z4 laufende Einheit für Bea, ein anderes Gerät löscht Bea, dann Neulade
   await page.getByTestId('clock-start').click()
   await page.getByTestId('clock-skip').click()
   await beaVerschwindet(lage)
-  // Beas Name ging mit ihrem Bestand; nach dem Neuladen kennt die App nur noch ihre Kennung.
+  // Auch nach dem Neuladen weiss die App noch, wer verschwunden ist, und nennt sie.
   await page.reload({ waitUntil: 'domcontentloaded' })
   await page.getByTestId('clock-pause').click()
   await page.getByTestId('clock-finish').click()
   await page.getByTestId('finish-rpe-8').click()
   await page.getByTestId('finish-save').click()
-  await pruefen('z4', lage, { tagebuch: [{ gewicht: null, einheiten: [8] }] }, 'Für wen diese Eingabe war, ist nicht mehr zu erkennen')
+  await pruefen('z4', lage, { tagebuch: [{ gewicht: null, einheiten: [8] }] }, '«Bea» ist nicht mehr in deinem Bestand')
 })

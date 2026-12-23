@@ -128,6 +128,8 @@ test('E5 die Zyklusphase am Befund geht mit der Laborfreigabe nicht an den Train
   const { k, eins } = await einGeraet(browser, 'e5')
   await verknuepfen(trainer, k)
   await gesundheit(eins)
+  // Nach der Phase fragt die App nur mit der Einwilligung für den Zyklus.
+  await eins.page.getByTestId('consent-cycle').getByRole('button', { name: 'Einwilligen' }).click()
   const feld = eins.page.getByTestId('lab-panel')
   await feld.getByRole('button', { name: 'Befund eintragen' }).click()
   await feld.getByLabel('Abnahmetag').fill('2026-07-02')
