@@ -1,0 +1,20 @@
+{
+ "art": "bau",
+ "prio": 2,
+ "schreibt": [
+  "src/data/trainingRules.ts",
+  "src/data/library/"
+ ],
+ "haengtAb": [],
+ "status": "in Arbeit",
+ "id": "BEL-1",
+ "titel": "Belegzuordnung der Trainingsregeln und Übungsnamen",
+ "wer": "Wissenschaft 2",
+ "fehler": "belegzuordnung",
+ "abnahme": "Zweitlesung, Urteil Wissenschaft 1",
+ "stufe": "B",
+ "ausgang": "0567e080",
+ "angelegt": "2026-12-23T16:55Z",
+ "seit": "2026-12-23T16:55Z",
+ "aktiv": "2026-12-23T16:55Z"
+}
