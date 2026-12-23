@@ -229,8 +229,16 @@ test.describe('23 Kontobindung, eigenes Gegenbeispiel', () => {
     await expect.poll(() => pains(page)).toBe(1)
     expect((await read(page, REPORTS)).every((r: Any) => r.owner === OTHER)).toBe(true)
     expect(await read(page, waits)).toEqual([a])
+    // Zurück bei A, noch vor dem Bestand von B: gefragt wird nach der eigenen Meldung (die Pläne heissen hier gleich).
+    // Eine Antwort schreibt nichts in den Bestand von B, und die Meldung bleibt.
     await signIn(page)
-    await expect(page.getByTestId('report-ask')).toHaveCount(0)
+    await expect(page.getByTestId('report-ask')).toBeVisible()
+    const storeOfB = await read(page, STORE)
+    await page.getByTestId('report-rpe-3').click()
+    await page.waitForTimeout(500)
+    await expect(page.getByTestId('report-ask')).toBeVisible()
+    expect(await read(page, STORE)).toEqual(storeOfB)
+    expect(await read(page, waits)).toEqual([a])
     const back = await own()
     expect((await read(page, REPORTS)).map((r: Any) => [r.id, r.owner, r.pain])).toEqual([[a.id, a.owner, true]])
     expect(back, 'die erste Person jedes Bestands heisst gleich').toBe(a.athleteId)
