@@ -1121,9 +1121,13 @@
   "taaa_test": {
    "angabe": {
     "test": 120,
-    "pause": 50
+    "pause": 50,
+      "extra": [
+        "warmup"
+      ]
    },
    "fundstellen": [
+      "Aufwärmen, dann einige Probetritte",
     "6 × 20 s Arbeit; 10 s Pause."
    ]
   },

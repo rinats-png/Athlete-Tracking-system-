@@ -183,7 +183,8 @@
     "figure": "Skisse",
     "imageAlt": "Illustrasjon til testen: {{name}}",
     "houseRule": "KYDON-regel, ikke vitenskapelig vurdert: Oppvarming, oppvarmingssett, pauser og intervaller før ny test fastsetter KYDON.",
-    "variantRule": "Velger du en variant med eget opplegg når du fører inn resultatet, gjelder det opplegget i stedet for denne veiledningen."
+    "variantRule": "Velger du en variant med eget opplegg når du fører inn resultatet, gjelder det opplegget i stedet for denne veiledningen.",
+    "variantFirst": "Noen varianter av denne testen har sitt eget opplegg. Velg varianten din før du måler: Da gjelder opplegget for den i stedet for denne korte veiledningen."
   },
   "compare": {
     "title": "Utøversammenligning",

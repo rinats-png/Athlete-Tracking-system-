@@ -122,7 +122,7 @@ Erzeugt aus `testvorbereitung.json`; dieselben Angaben stehen in `src/data/testP
 | Rumpfstrecker-Ausdauer (`trunk_extension_endurance`) | so lange, wie du die Position hältst | «Maximale Haltezeit.» |
 | VO₂max (Spiroergometrie) (`vo2max_ergospirometry`) | Stufen bis zu deinem Abbruch | «Belastung bis Ausbelastung steigern.» |
 | Karate Specific Aerobic Test (KSAT) (`ksat_karate`) | Stufen bis zu deinem Abbruch | «Belastungsstufen gemäß festem KSAT-Audio» · «Bis Ausbelastung.» |
-| TAAA-Test (Taekwondo) (`taaa_test`) | etwa 3 min | «6 × 20 s Arbeit; 10 s Pause.» |
+| TAAA-Test (Taekwondo) (`taaa_test`) | etwa 3 min + Aufwärmen | «6 × 20 s Arbeit; 10 s Pause.» «Aufwärmen, dann einige Probetritte» |
 | Fencing Endurance Test (FET) (`fencing_endurance_test`) | Stufen bis zu deinem Abbruch | «Geschwindigkeit/Stufe steigt» · «Bis Ausbelastung.» |
 | Marathon-Zielzeit (`marathon_finish_time`) | deine Zeit über die Strecke | «42,195 km.» |
 | Critical-Power-Test (`critical_power_test`) | etwa 22 min + Erholung dazwischen | «z.B. 3, 7 und 12 min maximal; ausreichende Erholung.» |

@@ -183,7 +183,8 @@
     "figure": "Skitse",
     "imageAlt": "Illustration til testen: {{name}}",
     "houseRule": "KYDON-regel, ikke videnskabeligt efterprøvet: Opvarmning, opvarmningssæt, pauser og intervaller før gentagelse fastlægger KYDON.",
-    "variantRule": "Vælger du ved indtastning en variant med eget forløb, gælder det forløb i stedet for denne vejledning."
+    "variantRule": "Vælger du ved indtastning en variant med eget forløb, gælder det forløb i stedet for denne vejledning.",
+    "variantFirst": "Nogle varianter af denne test har deres eget forløb. Vælg din variant, før du måler: Så gælder dens forløb i stedet for denne korte vejledning."
   },
   "compare": {
     "title": "Atletsammenligning",

@@ -845,3 +845,19 @@ test('Wingate, Erwachsene: 22 bis 39 Jahre stehen in der Quelle, der Vergleich i
   for (const a of [21, 40]) expect(bei(a).all, String(a)).toEqual([])
   expect(bei(30, null).all).toEqual([])
 })
+
+test('N1: Der Vorrangsatz der Variante steht offen vor der Kurzanleitung, auch auf der Durchführungsseite', async ({ page }) => {
+  const { openGuest } = await import('./helpers')
+  await openGuest(page)
+  for (const slug of ['shuttle_5x5m', 'multiple_jump_test', 'plank_hold', 'run_1_5_mile', 'shuttle_5_10_5', 'strength_10rm']) for (const pfad of [`/tests/${slug}`, `/tests/${slug}/details`]) {
+    await page.goto(pfad, { waitUntil: 'domcontentloaded' })
+    const satz = page.getByTestId('preparation-variant-rule')
+    await expect(satz, pfad).toBeVisible()
+    await expect(satz, pfad).toContainText('vor dem Messen')
+    const feld = (await page.locator('[data-field=instructions] dd').innerText()).trim()
+    expect(feld.startsWith((await satz.innerText()).trim()), pfad).toBe(true)
+  }
+  await page.goto('/tests/cooper_12min', { waitUntil: 'domcontentloaded' })
+  await expect(page.locator('[data-field=instructions]')).toBeVisible()
+  await expect(page.getByTestId('preparation-variant-rule')).toHaveCount(0)
+})

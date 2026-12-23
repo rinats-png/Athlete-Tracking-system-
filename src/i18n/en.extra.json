@@ -183,7 +183,8 @@
     "figure": "Sketch",
     "imageAlt": "Illustration for the test: {{name}}",
     "houseRule": "KYDON rule, not scientifically reviewed: KYDON sets warm-up, warm-up sets, rests and retest intervals.",
-    "variantRule": "If you choose a variant with its own procedure when entering the result, that procedure applies instead of these instructions."
+    "variantRule": "If you choose a variant with its own procedure when entering the result, that procedure applies instead of these instructions.",
+    "variantFirst": "Some variants of this test have their own procedure. Choose your variant before you measure: its procedure then applies instead of these short instructions."
   },
   "compare": {
     "title": "Athlete comparison",

@@ -183,7 +183,8 @@
     "figure": "Esquema",
     "imageAlt": "Ilustración de la prueba: {{name}}",
     "houseRule": "Regla de KYDON, sin revisión científica: El calentamiento, las series de aproximación, las pausas y los intervalos entre repeticiones los fija KYDON.",
-    "variantRule": "Si al registrar eliges una variante con procedimiento propio, ese procedimiento sustituye a estas instrucciones."
+    "variantRule": "Si al registrar eliges una variante con procedimiento propio, ese procedimiento sustituye a estas instrucciones.",
+    "variantFirst": "Algunas variantes de esta prueba tienen su propio procedimiento. Elige tu variante antes de medir: su procedimiento sustituye entonces a estas instrucciones breves."
   },
   "compare": {
     "title": "Comparación de atletas",

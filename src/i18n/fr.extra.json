@@ -183,7 +183,8 @@
     "figure": "Schéma",
     "imageAlt": "Illustration du test : {{name}}",
     "houseRule": "Règle KYDON, non vérifiée scientifiquement : L’échauffement, les séries d’échauffement, les pauses et les délais avant répétition sont fixés par KYDON.",
-    "variantRule": "Si tu choisis à la saisie une variante avec son propre déroulement, celui-ci remplace ces instructions."
+    "variantRule": "Si tu choisis à la saisie une variante avec son propre déroulement, celui-ci remplace ces instructions.",
+    "variantFirst": "Certaines variantes de ce test ont leur propre déroulement. Choisis ta variante avant de mesurer : son déroulement remplace alors ces instructions courtes."
   },
   "compare": {
     "title": "Comparaison d'athlètes",

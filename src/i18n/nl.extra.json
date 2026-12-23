@@ -183,7 +183,8 @@
     "figure": "Schets",
     "imageAlt": "Illustratie bij de test: {{name}}",
     "houseRule": "KYDON-regel, niet wetenschappelijk getoetst: Warming-up, opwarmsets, pauzes en herhalingsintervallen legt KYDON vast.",
-    "variantRule": "Kies je bij het invoeren een variant met een eigen verloop, dan geldt dat verloop in plaats van deze handleiding."
+    "variantRule": "Kies je bij het invoeren een variant met een eigen verloop, dan geldt dat verloop in plaats van deze handleiding.",
+    "variantFirst": "Sommige varianten van deze test hebben een eigen verloop. Kies je variant voordat je meet: dan geldt dat verloop in plaats van deze korte handleiding."
   },
   "compare": {
     "title": "Atletenvergelijking",

@@ -183,7 +183,8 @@
     "figure": "Skizze",
     "imageAlt": "Illustration zum Test: {{name}}",
     "houseRule": "KYDON-Regel, nicht wissenschaftlich geprüft: Aufwärmen, Aufwärmsätze, Pausen und Wiederholungsabstände legt KYDON fest.",
-    "variantRule": "Wählst du beim Eintragen eine Variante mit eigenem Ablauf, gilt deren Ablauf statt dieser Anleitung."
+    "variantRule": "Wählst du beim Eintragen eine Variante mit eigenem Ablauf, gilt deren Ablauf statt dieser Anleitung.",
+    "variantFirst": "Einige Varianten dieses Tests haben einen eigenen Ablauf. Wähle deine Variante vor dem Messen: Ihr Ablauf gilt dann statt dieser Kurzanleitung."
   },
   "compare": {
     "title": "Athletenvergleich",

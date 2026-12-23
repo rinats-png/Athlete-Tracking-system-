@@ -183,7 +183,8 @@
     "figure": "Skiss",
     "imageAlt": "Illustration till testet: {{name}}",
     "houseRule": "KYDON-regel, inte vetenskapligt granskad: Uppvärmning, uppvärmningsset, vila och intervall före omtest bestämmer KYDON.",
-    "variantRule": "Väljer du vid inmatningen en variant med eget upplägg gäller det upplägget i stället för den här anvisningen."
+    "variantRule": "Väljer du vid inmatningen en variant med eget upplägg gäller det upplägget i stället för den här anvisningen.",
+    "variantFirst": "Vissa varianter av det här testet har ett eget upplägg. Välj din variant innan du mäter: då gäller dess upplägg i stället för den här korta anvisningen."
   },
   "compare": {
     "title": "Atletjämförelse",
