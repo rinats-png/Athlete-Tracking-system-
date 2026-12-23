@@ -3218,7 +3218,7 @@
       "missingTest": "Fehlt: {{name}}",
       "stale": "{{count}} Messungen sind veraltet.",
       "dimsUnmeasured": "{{count}} Dimensionen sind noch nicht gemessen.",
-      "dimsNoReference": "{{count}} Dimensionen haben keine Vergleichswerte.",
+      "dimsNoReference": "{{count}} Dimensionen sind gemessen, aber ohne Einstufung.",
       "nothingMissing": "Es fehlt nichts.",
       "noRepeats": "Es gibt noch keinen Test mit Wiederholung.",
       "methodsDiffer": "{{name}}: {{n}} verschiedene Messbedingungen, der Vergleich ist eingeschränkt.",

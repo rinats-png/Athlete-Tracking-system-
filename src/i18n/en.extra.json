@@ -3218,7 +3218,7 @@
       "missingTest": "Missing: {{name}}",
       "stale": "{{count}} measurements are out of date.",
       "dimsUnmeasured": "{{count}} dimensions are not measured yet.",
-      "dimsNoReference": "{{count}} dimensions have no reference values.",
+      "dimsNoReference": "{{count}} dimensions are measured but not rated.",
       "nothingMissing": "Nothing is missing.",
       "noRepeats": "No test has a repeat yet.",
       "methodsDiffer": "{{name}}: {{n}} different measurement conditions, the comparison is limited.",

@@ -3218,7 +3218,7 @@
       "missingTest": "Saknas: {{name}}",
       "stale": "{{count}} mätningar är föråldrade.",
       "dimsUnmeasured": "{{count}} dimensioner är ännu inte mätta.",
-      "dimsNoReference": "{{count}} dimensioner saknar referensvärden.",
+      "dimsNoReference": "{{count}} dimensioner är mätta, men utan bedömning.",
       "nothingMissing": "Inget saknas.",
       "noRepeats": "Inget test har ännu någon upprepning.",
       "methodsDiffer": "{{name}}: {{n}} olika mätförhållanden, jämförelsen är begränsad.",

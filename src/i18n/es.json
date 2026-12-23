@@ -615,6 +615,7 @@
     "unverifiable": "Falta un dato obligatorio, así que el valor no puede comprobarse. Sigue visible, pero no entra en ninguna comparación.",
     "droppedValues": "Ya no se calcula: {{list}}.",
     "fvUnstable": "Medio paso de lectura en las alturas cambiaría mucho Pmax. Así no hay perfil; las alturas siguen guardadas.",
+    "fvNoLine": "Con estos saltos no resulta un perfil fuerza-velocidad. Comprueba las cargas y las alturas.",
     "fvOrder": "Con más carga, la altura del salto debe bajar. Así no hay perfil. Revisa las cargas y las alturas.",
     "fvUncertain": "Con dos o tres cargas, el perfil es solo una estimación aproximada: 1 cm en una altura de salto ya puede cambiar mucho el valor. No se conoce un error de medida para este procedimiento. Por eso KYDON muestra el valor, pero no lo compara.",
     "fvNarrow": "La carga añadida es menor que la propuesta en las instrucciones. Cuanto más próximas están las cargas, más incierto es el perfil.",

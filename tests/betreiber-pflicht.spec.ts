@@ -103,10 +103,15 @@ test('23: im Gruppentest steht die letzte Strecke, sobald die Zeile begonnen ist
 test('28: Sprungprofil, bei dem ein halber Ableseschritt Pmax um mehr als 5,8 % verschiebt, ergibt keinen Wert', () => {
   const values = (load: number, heavy: number) => ({ pushOffCm: 35, sjHeight0Cm: 35, load1Kg: load, sjHeight1Cm: heavy })
   const at = (load: number, heavy: number) => samozinoJumpProfile(75, 0.35, [{ addedKg: 0, jumpHeightCm: 35 }, { addedKg: load, jumpHeightCm: heavy }])
+  const keys = (load: number, heavy: number) => entryHints('fv_profile_jump', values(load, heavy), 75).map((h) => h.messageKey)
   for (const [load, heavy] of [[40, 33.5], [20, 23]]) {
     expect(at(load, heavy), `${load} kg ${heavy} cm`).toBeNull()
-    expect(entryHints('fv_profile_jump', values(load, heavy), 75).map((h) => h.messageKey)).toContain('quality.fvUnstable')
+    expect(keys(load, heavy)).toContain('quality.fvUnstable')
   }
+  // Steigt die Gerade, ist nicht die Ablesung der Grund (80 kg, 40 cm ohne Last, 24 cm mit 20 kg).
+  const rising = entryHints('fv_profile_jump', { pushOffCm: 35, sjHeight0Cm: 40, load1Kg: 20, sjHeight1Cm: 24 }, 80).map((h) => h.messageKey)
+  expect(rising).toContain('quality.fvNoLine')
+  expect(rising).not.toContain('quality.fvUnstable')
   expect(at(40, 24)!.pmaxWPerKg).toBeCloseTo(27.6, 1)
   expect(entryHints('fv_profile_jump', values(40, 24), 75).map((h) => h.messageKey)).not.toContain('quality.fvUnstable')
   const old = stored('fv_profile_jump', { pushOffCm: 35, sjHeight0Cm: 35, load1Kg: 40, sjHeight1Cm: 34 }, { pmax_w_per_kg_fv: 226.8, f0_n_per_kg: 30, v0_m_s: 30 }, 226.8)

@@ -3218,7 +3218,7 @@
       "missingTest": "Mangler: {{name}}",
       "stale": "{{count}} målinger er utdaterte.",
       "dimsUnmeasured": "{{count}} dimensjoner er ikke målt ennå.",
-      "dimsNoReference": "{{count}} dimensjoner mangler referanseverdier.",
+      "dimsNoReference": "{{count}} dimensjoner er målt, men uten vurdering.",
       "nothingMissing": "Ingenting mangler.",
       "noRepeats": "Ingen test har gjentakelse ennå.",
       "methodsDiffer": "{{name}}: {{n}} ulike målebetingelser, sammenligningen er begrenset.",

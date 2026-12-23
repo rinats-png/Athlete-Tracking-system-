@@ -615,6 +615,7 @@
     "unverifiable": "En påkrevd opplysning mangler, så verdien kan ikke etterprøves. Den er fortsatt synlig, men teller ikke i noen sammenligning.",
     "droppedValues": "Bortfalt: {{list}}.",
     "fvUnstable": "Et halvt avlesningstrinn på hopphøydene ville endret Pmax mye. Slik blir det ingen profil; hopphøydene er fortsatt lagret.",
+    "fvNoLine": "Disse hoppene gir ingen kraft-hastighetsprofil. Sjekk belastninger og hopphøyder.",
     "fvOrder": "Med mer belastning må hopphøyden synke. Slik blir det ingen profil. Sjekk belastninger og hopphøyder.",
     "fvUncertain": "Ut fra to eller tre belastninger er profilen bare et grovt anslag: Allerede 1 cm på én hopphøyde kan endre verdien mye. Det er ikke kjent noen målefeil for denne fremgangsmåten. Derfor viser KYDON verdien, men sammenligner den ikke.",
     "fvNarrow": "Den ekstra vekten er mindre enn foreslått i veiledningen. Jo nærmere vektene ligger hverandre, desto mer usikker er profilen.",

@@ -3218,7 +3218,7 @@
       "missingTest": "Falta: {{name}}",
       "stale": "{{count}} mediciones están desactualizadas.",
       "dimsUnmeasured": "{{count}} dimensiones todavía no están medidas.",
-      "dimsNoReference": "{{count}} dimensiones no tienen valores de referencia.",
+      "dimsNoReference": "{{count}} dimensiones están medidas, pero sin valoración.",
       "nothingMissing": "No falta nada.",
       "noRepeats": "Ninguna prueba tiene aún repeticiones.",
       "methodsDiffer": "{{name}}: {{n}} condiciones de medición distintas, la comparación es limitada.",

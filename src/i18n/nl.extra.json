@@ -3218,7 +3218,7 @@
       "missingTest": "Ontbreekt: {{name}}",
       "stale": "{{count}} metingen zijn verouderd.",
       "dimsUnmeasured": "{{count}} dimensies zijn nog niet gemeten.",
-      "dimsNoReference": "{{count}} dimensies hebben geen referentiewaarden.",
+      "dimsNoReference": "{{count}} dimensies zijn gemeten, maar zonder beoordeling.",
       "nothingMissing": "Er ontbreekt niets.",
       "noRepeats": "Nog geen test heeft een herhaling.",
       "methodsDiffer": "{{name}}: {{n}} verschillende meetomstandigheden, de vergelijking is beperkt.",

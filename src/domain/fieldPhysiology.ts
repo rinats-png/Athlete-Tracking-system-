@@ -311,7 +311,8 @@ export function samozinoJumpProfile(
   return nominal
 }
 
-function jumpProfileLine(
+/** Die Gerade selbst, ohne die Frage, ob die Ablesung sie trägt. */
+export function jumpProfileLine(
   bodyMassKg: number,
   pushOffM: number,
   points: { addedKg: number; jumpHeightCm: number }[],

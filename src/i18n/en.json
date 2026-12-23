@@ -615,6 +615,7 @@
     "unverifiable": "A required entry is missing, so the value cannot be checked. It stays visible but counts in no comparison.",
     "droppedValues": "Dropped: {{list}}.",
     "fvUnstable": "Half a reading step on the jump heights would change Pmax a lot. This gives no profile; the jump heights stay saved.",
+    "fvNoLine": "These jumps do not give a force–velocity profile. Check the loads and jump heights.",
     "fvOrder": "With more load, jump height must drop. This gives no profile. Check loads and jump heights.",
     "fvUncertain": "From two or three loads the profile is only a rough estimate: just 1 cm in one jump height can change the value a lot. No measurement error is known for this procedure. That is why KYDON shows the value but does not compare it.",
     "fvNarrow": "The added load is smaller than the instructions suggest. The closer the loads are to each other, the less certain the profile.",

@@ -1,4 +1,4 @@
-import { CS_MIN_SHARE_OF_LONGEST, jumpProfilePoints, samozinoJumpProfile } from '@/domain/fieldPhysiology'
+import { CS_MIN_SHARE_OF_LONGEST, jumpProfileLine, jumpProfilePoints, samozinoJumpProfile } from '@/domain/fieldPhysiology'
 
 /**
  * Widersprüche innerhalb einer Messung, bei denen die Rechnung keinen oder nur
@@ -62,7 +62,7 @@ export function entryHints(testSlug: string, values: Values | undefined, bodyWei
       hints.push({ field: values.sjHeight2Cm != null && values.load2Kg != null ? 'sjHeight2Cm' : 'sjHeight1Cm', messageKey: 'quality.fvOrder' })
     } else if (points.length >= 2 && bodyWeightKg) {
       if (values.pushOffCm && !samozinoJumpProfile(bodyWeightKg, values.pushOffCm / 100, points)) {
-        hints.push({ field: values.load2Kg != null ? 'sjHeight2Cm' : 'sjHeight1Cm', messageKey: 'quality.fvUnstable' })
+        hints.push({ field: values.load2Kg != null ? 'sjHeight2Cm' : 'sjHeight1Cm', messageKey: jumpProfileLine(bodyWeightKg, values.pushOffCm / 100, points) ? 'quality.fvUnstable' : 'quality.fvNoLine' })
       }
       if (Math.round((heaviest / bodyWeightKg) * 100) < FV_SUGGESTED_LOAD_SHARE * 100) {
         hints.push({ field: values.load2Kg != null ? 'load2Kg' : 'load1Kg', messageKey: 'quality.fvNarrow' })
