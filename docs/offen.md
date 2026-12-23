@@ -57,7 +57,7 @@ Schnittstelle der fünf Auswertungsarten, Übersicht je Test und Statistik der G
 | Bezahlen erst einschalten, wenn die Funktionen des Abgleichs eingespielt sind. Mit den heutigen (`main`), lokal belegt: Kontolöschung beendet ein Abo nicht; ein verspätetes Ereignis setzt ein gekündigtes Abo wieder auf aktiv; Doppelabo möglich; bei Lastschrift aktiv vor der Zahlung, verzögert bezahlter Einmalkauf nie frei; Webhooks nach Kontolöschung antworten mit 500. Auf `cloud/p0-gesamt` laut Prüfung behoben | Gegenprüfung, dann Betreiber |
 | `kydon.app` zeigt keine App (23.12., nur lesend gemessen): HTTPS bricht mit einem Fehler des Servers ab, HTTP liefert eine leere Standardseite des Domain-Anbieters. Erreichbar ist nur `baseline-diagnostics.netlify.app`. Betroffen, falls so eingestellt: Links in Anmelde- und Passwort-Mails (Supabase, Site URL), «Zur App», Impressum und Datenschutz auf der Landingpage (Vorgabe `VITE_APP_URL`). Einrichten nach `docs/auslieferung.md`, «Eigene Domain», oder die Site URL vorerst auf die Netlify-Adresse stellen | Betreiber |
 | Fünf Push-Migrationen rufen fest die Produktionsadresse auf, auch von jedem Test- oder Zweitprojekt aus. Lokal abschalten: `select cron.unschedule(jobid) from cron.job where command like '%http_post%';`. Adresse später aus den Migrationen lösen | Sitzung Supabase |
-| Externes Paket «Formelvergleich V2»: lag dem Auftrag vom 23.12. nicht lesbar bei | Betreiber |
+| Externer Formelabgleich ausgewertet: elf neue Fehler (N1–N11) und sieben Texte (T1–T7), [EXTERNER-ABGLEICH.md](sprint/EXTERNER-ABGLEICH.md). Nicht abgenommen | Behebung: `cloud/b-formelfehler`; danach Gegenprüfung |
 | Freigabe an den Trainer bei unklarer Einwilligung: **entschieden 23.12.**, erneute ausdrückliche Zustimmung | mit dem Abgleich |
 | Netzdiagramm, Leistungsprofil, Schwächenanalyse: **entschieden 23.12.**, bleiben und werden weiterentwickelt; fünf getrennte Auswertungsarten für 161 Tests | `cloud/b-bewertung`, `cloud/b-entwicklung`, `cloud/b-profil` |
 | Athletenvergleich und Gruppenbericht schreiben «nicht gemessen», wenn nur die zweite Messung fehlt (`AthleteCompare.tsx`, `GroupReportScreen.tsx`). Bestand schon vor dem Referenzpaket; beide Dateien überarbeitet das Design | `cloud/b-profil` oder Referenzen |
@@ -845,9 +845,9 @@ Nachgerechnet und behoben auf `cloud/b-formelabgleich`: [sprint/FORMELBEFUNDE-NE
 | Offen | Wartet auf |
 |---|---|
 | Gegenprüfung der zweiten Berichtigung (Sprungprofil, Ziel, Tragetest) und Endurteil; dazu die Zuordnung Register zu Rechenweg | Wissenschaft 1 |
-| Sprungprofil: Wert nur mit Vorbehalt, ohne Vergleich, Bestleistung, Ziel und Rang. Soll es dabei bleiben, eine Plausibilitätsgrenze geben oder der Test ruhen? | Betreiber, Quelle zur Messgenauigkeit |
-| Abgleich mit dem externen Paket (Spalte in der Matrix ist leer) | Paket |
-| Alte Ergebnisse mit falschem Lauftempo (Koppeltest) oder «0 %» bei 0/0: beim Lesen neu ableiten, Bestand bleibt (gebaut auf `cloud/s-korrektur-3`, gegengeprüft) | Sitzung Korrekturen, Bestätigung Betreiber |
-| Alte Gruppenergebnisse ohne Last, Bahnlänge oder Radzeit gelten vorläufig als unbekannt: sichtbar und nachtragbar, aber kein Vergleich, Urteil oder Rang | Bestätigung Betreiber |
-| Strecke bei Tragetest, Schlitten, Treppe und Marsch ist freiwillig; ohne Angabe wird nur untereinander verglichen, mit Hinweis. Zum Pflichtfeld machen? | Betreiber |
+| Sprungprofil: **entschieden 23.12.**, bleibt mit Vorbehalt, ohne Vergleich, Bestleistung und Ziel. Gebaut | Gegenprüfung |
+| Summe der 10RM speichert die gewählten Übungen nicht (Schlüssel 94); CMJ/SJ rechnet auch, wenn bei beiden Sprüngen die Messmethode fehlt (49) | Koordination: 94 bräuchte ein neues Feld |
+| Alte Ergebnisse mit falschem Lauftempo (Koppeltest) oder «0 %» bei 0/0: beim Lesen neu ableiten, Bestand bleibt (gebaut auf `cloud/s-korrektur-3`, gegengeprüft) | **entschieden 23.12.**; Gegenprüfung |
+| Alte Gruppenergebnisse ohne Last, Bahnlänge oder Radzeit gelten als unbekannt: sichtbar und nachtragbar, aber kein Vergleich, Urteil oder Rang | **entschieden 23.12.**; Gegenprüfung |
+| Strecke bei Tragetest, Schlitten, Treppe und Marsch: **entschieden 23.12.**, bei neuen Messungen Pflicht; alte ohne Strecke bis zur Ergänzung ohne regulären Vergleich. Auf diesem Zweig noch freiwillig | Umsetzung, Koordination |
 | Schranke 0,7 bei der Schwimmschwelle und Lasthinweis beim Sprungprofil sind Festlegungen von KYDON | Fachprüfung |

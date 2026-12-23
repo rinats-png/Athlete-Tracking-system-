@@ -7,7 +7,7 @@
  * Register, Rechenwege und Katalogschlüssel liest das Skript aus den Dateien.
  * Der Stand «abweichend» wird aus den Prüffällen dieses Zweigs neu bestimmt (`standVon`).
  * Von Hand gesetzt ist nur WEGE (welcher Rechenweg zu welchem Registereintrag
- * gehört) und, sobald der externe Abgleich gemacht ist, EXTERN. Beides wird
+ * gehört) und docs/sprint/EXTERNER-ABGLEICH.csv (eigenes Urteil je externem Schlüssel). Beides wird
  * gegen den gelesenen Bestand geprüft: fehlende oder unbekannte Einträge brechen ab.
  */
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -81,9 +81,6 @@ const HEUTE = {
   'B-36': { name: 'Sportmodul: Regression über alle passenden Läufe (CS, D′)' },
 }
 
-/** Externe Schlüssel je Rechenweg. Leer, bis der Abgleich gemacht ist. */
-const EXTERN = {}
-
 const root = new URL('../../', import.meta.url)
 const read = (p) => readFileSync(new URL(p, root), 'utf8')
 const fail = (m) => {
@@ -129,6 +126,14 @@ const vite = await createServer({
 })
 const { TEST_CATALOG } = await vite.ssrLoadModule('/src/data/testCatalog.ts')
 await vite.close()
+/** Eigenes Urteil je externem Schlüssel. Steht kein Rechenweg da, gelten die des gleichnamigen Registereintrags. */
+const ENTSCHEIDUNGEN = ['bestätigt', 'bereits behoben', 'nur einseitig beobachtet', 'methodisch strittig', 'offen']
+const extern = read('docs/sprint/EXTERNER-ABGLEICH.csv').trim().split('\n').slice(1).map((l) => {
+  const [nr, key, wege, betrifft, befund, gleich, gefunden, entscheidung, mangel, commit] = l.slice(1, -1).split('";"').map((x) => x.replace(/""/g, '"'))
+  return { nr, key, wege: wege ? wege.split(' ') : (WEGE[key] ?? []), betrifft, befund, gleich, gefunden, entscheidung, mangel, commit }
+})
+if (extern.length !== 100 || new Set(extern.map((e) => e.key)).size !== 100) fail('EXTERNER-ABGLEICH.csv: 100 verschiedene Schlüssel erwartet')
+
 const metrics = new Map()
 for (const test of TEST_CATALOG) for (const key of new Set([test.primaryMetric, ...test.derivedMetrics])) metrics.set(key, [...(metrics.get(key) ?? []), test.slug])
 
@@ -140,12 +145,21 @@ for (const [k, list] of Object.entries(WEGE)) {
   if (!keys.has(k)) fail(`WEGE nennt einen unbekannten Registereintrag: ${k}`)
   for (const nr of list) if (!nrs.has(nr)) fail(`WEGE nennt einen unbekannten Rechenweg: ${nr}`)
 }
-for (const nr of Object.keys(EXTERN)) if (!nrs.has(nr)) fail(`EXTERN nennt einen unbekannten Rechenweg: ${nr}`)
+for (const [i, e] of extern.entries()) {
+  if (e.nr !== String(i).padStart(2, '0') || !ENTSCHEIDUNGEN.includes(e.entscheidung) || !e.commit) fail(`Externer Schlüssel unvollständig: ${e.nr} ${e.key}`)
+  if (e.wege.length === 0) fail(`Externer Schlüssel ohne Rechenweg: ${e.key}`)
+  for (const nr of e.wege) if (!nrs.has(nr)) fail(`Externer Schlüssel ${e.key} nennt einen unbekannten Rechenweg: ${nr}`)
+  if (!keys.has(e.key) && !metrics.has(e.key)) fail(`Externer Schlüssel weder im Register noch im Katalog: ${e.key}`)
+}
 
 const byPath = (nr) => registry.filter((r) => WEGE[r.key].includes(nr)).map((r) => r.key)
 const linked = paths.filter((p) => byPath(p.nr).length > 0).length
 const code = (xs) => xs.map((x) => `\`${x}\``).join(', ')
-const ext = (nr) => (EXTERN[nr] ?? []).join(', ')
+const ext = (nr) => extern.filter((e) => e.wege.includes(nr)).map((e) => e.nr).join(', ')
+const extKey = (key) => extern.filter((e) => e.key === key).map((e) => e.nr).join(', ')
+const extPaths = paths.filter((p) => ext(p.nr)).length
+const ohneExtern = registry.filter((r) => !extKey(r.key)).map((r) => r.key)
+const anzahl = (f) => extern.filter(f).length
 const catalogOnly = [...metrics].filter(([k]) => !keys.has(k)).sort(([a], [b]) => a.localeCompare(b))
 
 const md = `# Zuordnungsmatrix
@@ -158,9 +172,11 @@ Erzeugt mit \`node scripts/cloud/zuordnungsmatrix.mjs\`. Nicht von Hand ändern.
 |---|---|---|---|
 | Formelregister | ${registry.length} | Kennzahlen, für die das Register Formel und Beleg führt | \`src/domain/formulaRegistry.ts\` |
 | Rechenwege | ${paths.length} | Stellen im Code, an denen gerechnet, geschwellt oder gerundet wird | \`docs/sprint/MATHEMATIK-PRUEFUNG.md\` |
-| Externe Kennzahlenschlüssel | 100 (laut Auftrag) | noch nicht gelesen; Spalte leer | externes Paket, nicht im Repository |
+| Externe Kennzahlenschlüssel | ${extern.length} | Schlüssel, die eine externe Prüfung beurteilt hat; hier steht nur unser eigenes Urteil | \`docs/sprint/EXTERNER-ABGLEICH.csv\` |
 
 Der Auftrag nennt 52 Registereinträge; das ist der Stand von \`cloud/integration\`. Mit \`cloud/s-korrektur-register\` kommt \`swft_index\` dazu, mit diesem Zweig \`css_pace_s_100m\`.
+Von den ${extern.length} externen Schlüsseln heissen ${anzahl((e) => keys.has(e.key))} wie ein Registereintrag, ${anzahl((e) => !keys.has(e.key))} gibt es nur im Testkatalog. Keinen externen Schlüssel haben im Register ${code(ohneExtern)} und ${paths.length - extPaths} der Rechenwege; für sie sagt der Abgleich nichts.
+Die Nummern 00 bis 99 sind Prüfnummern des Abgleichs, keine Kennungen von KYDON.
 Ein Registereintrag kann mehrere Rechenwege haben, ein Rechenweg mehrere Registereinträge oder keinen.
 ${linked} der ${paths.length} Rechenwege gehören zu mindestens einem Registereintrag, ${paths.length - linked} zu keinem (Regeln der App, Anzeige, Zeit- und Bildrechnung, Hilfsrechnungen).
 Die Zuordnung Register zu Rechenweg ist von Hand gesetzt (\`WEGE\` im Skript) und in Stichproben gegengeprüft (155 von ${paths.length} Wegen); die dort gefundenen Fehler sind berichtigt, die übrigen Zeilen sind ungeprüft. Alles Übrige liest das Skript.
@@ -171,13 +187,13 @@ Die Dateistellen stammen aus der Mathematikprüfung und gelten für deren Prüfs
 
 | Kennzahl | Beleglage | Rechenwege | Tests im Katalog | Externer Schlüssel |
 |---|---|---|---|---|
-${registry.map((r) => `| \`${r.key}\` | ${r.source === 'published' ? 'publiziert' : 'vorläufig'} | ${WEGE[r.key].join(', ')} | ${code([...(metrics.get(r.key) ?? [])]) || '–'} | |`).join('\n')}
+${registry.map((r) => `| \`${r.key}\` | ${r.source === 'published' ? 'publiziert' : 'vorläufig'} | ${WEGE[r.key].join(', ')} | ${code([...(metrics.get(r.key) ?? [])]) || '–'} | ${extKey(r.key) || '–'} |`).join('\n')}
 
 ## B. Vom Rechenweg aus
 
 | Nr. | Rechenweg | Datei | Stand auf diesem Zweig | Registereintrag | Externer Schlüssel |
 |---|---|---|---|---|---|
-${paths.map((p) => `| ${p.nr} | ${p.name} | ${p.file} | ${p.stand} | ${code(byPath(p.nr)) || '–'} | ${ext(p.nr)} |`).join('\n')}
+${paths.map((p) => `| ${p.nr} | ${p.name} | ${p.file} | ${p.stand} | ${code(byPath(p.nr)) || '–'} | ${ext(p.nr) || '–'} |`).join('\n')}
 
 ## C. Kennzahlen im Testkatalog ohne Registereintrag
 
@@ -185,7 +201,16 @@ Hilfsliste für den Abgleich, keine vierte Zählung der Formeln: ${catalogOnly.l
 
 | Schlüssel | Tests | Externer Schlüssel |
 |---|---|---|
-${catalogOnly.map(([k, t]) => `| \`${k}\` | ${code([...t])} | |`).join('\n')}
+${catalogOnly.map(([k, t]) => `| \`${k}\` | ${code([...t])} | ${extKey(k) || '–'} |`).join('\n')}
+
+## D. Die 100 externen Schlüssel
+
+Verglichen auf \`eb14f416\` (Stand der externen Prüfung) und \`a3197399\`. Begründung und Abläufe: [EXTERNER-ABGLEICH.md](EXTERNER-ABGLEICH.md).
+${ENTSCHEIDUNGEN.map((x) => `${anzahl((e) => e.entscheidung === x)} ${x}`).join(', ')}. «Bestätigt» heisst: unsere Prüfung kommt zum selben Ergebnis, auch wenn es keinen Mangel gibt. Bei ${anzahl((e) => e.mangel === 'ja')} Schlüsseln bleibt am 23.12. noch etwas zu tun.
+
+| Nr. | Schlüssel | Rechenwege | Betrifft | Unser Befund | Gleich? | Gefunden | Entscheidung | Heute noch Mangel |
+|---|---|---|---|---|---|---|---|---|
+${extern.map((e) => `| ${e.nr} | \`${e.key}\` | ${e.wege.join(', ')} | ${e.betrifft} | ${e.befund} | ${e.gleich} | ${e.gefunden} | ${e.entscheidung} | ${e.mangel} |`).join('\n')}
 `
 const q = (s) => `"${String(s).replace(/`/g, '').replace(/"/g, '""')}"`
 const csv = [
