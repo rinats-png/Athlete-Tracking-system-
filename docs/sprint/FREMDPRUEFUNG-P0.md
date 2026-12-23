@@ -960,7 +960,7 @@ Fälle: `tests/fremdpruefung-zweitschrift.spec.ts`.
 | Z1 | leicht | Auf einem anderen Gerät gelöscht, dessen Uhr vor dem Anlegen des Eintrags steht: Beim Zusammenführen kommt eine Messung zurück, und zwar auf allen Geräten. Mit richtiger Uhr nicht, bei Einheiten auch mit falscher nicht | Z1 «geht nach», mit einer Uhr von 2020 |
 
 **Hält:** Ohne Z3a 20 000 Zufallsabfolgen mit neuem und altem Reiter ohne Fund (Tage, Einheiten, Löschungen), geprüft an der reinen Regel. Dass
-eine Löschung ohne Marke zurückkommt, steht im Zweig als bekannte Grenze. Prüffälle des Zweigs: 138 grün, 3 übersprungen, 0 rot.
+eine Löschung ohne Marke zurückkommt, steht im Zweig als bekannte Grenze. Prüffälle des Zweigs: 138 grün, 0 rot; die drei dort übersprungenen (ausgelieferte Fassung, nächste Bestandsfassung) nachgeholt, alle grün.
 
 ## Nachladen an `60ebbc06`: V5 und V8 behoben, Nein wegen V9
 
