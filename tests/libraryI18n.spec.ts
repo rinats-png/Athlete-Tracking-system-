@@ -139,6 +139,7 @@ test.describe('Bibliothek in acht Sprachen: Bildschirm', () => {
   })
 
   test('Plandetail auf Englisch: Titel, Einheiten, Regeln englisch', async ({ page }) => {
+    test.skip(process.env.VITE_TRAINING_PLAN !== 'preview', 'Bibliothekspläne sind ungeprüft und nur in der Vorschau offen (Regel 11)')
     await openEnglish(page)
     const plan = index.plans.find((p) => p.plan_id === 'PLN_RUN5K_BASE_8W')!
     const w1 = weeksOf(plan.plan_id)[0]
