@@ -68,6 +68,20 @@ test.describe("Markierungen", () => {
     expect(kinds).not.toContain("significant_improvement");
   });
 
+  test("neue Bestleistung: «vorher» ist die beste frühere Messung, nicht die letzte", () => {
+    const best = (slug: string, scores: number[]) => {
+      const history = series(slug, scores);
+      return flagsFor(history[scores.length - 1], history).find((f) => f.kind === "personal_best");
+    };
+    // 5 km: 21:40, 21:30, 21:45, 21:35, dann 19:10. Gegen 21:30: 140 s von 1290 s.
+    const run = best("run_5k", [1300, 1290, 1305, 1295, 1150]);
+    expect(run?.values).toMatchObject({ previous: 1290, difference: -140, changePercent: 10.9 });
+    const squat = best("back_squat_1rm", [150, 160, 155, 168]);
+    expect(squat?.values).toMatchObject({ previous: 160, difference: 8, changePercent: 5 });
+    // Eingestellt ist nicht verbessert.
+    expect(best("back_squat_1rm", [150, 160, 155, 160])).toBeUndefined();
+  });
+
   test("eine deutliche Verbesserung wird mit ihrem Beleg genannt", () => {
     // Stabile Reihe (± 1 kg), dann +15 kg: weit über der eigenen Streuung.
     const history = series("back_squat_1rm", [150, 151, 150, 151, 150, 165]);
