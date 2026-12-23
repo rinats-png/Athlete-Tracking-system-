@@ -21,7 +21,8 @@
   "src/i18n/sv.extra.json",
   "src/i18n/da.extra.json",
   "src/i18n/nb.extra.json",
-  "src/i18n/nl.extra.json"
+  "src/i18n/nl.extra.json",
+  "tests/besitzer-rueckfrage.spec.ts"
  ],
  "haengtAb": [
   "P0-S1"
