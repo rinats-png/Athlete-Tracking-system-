@@ -86,10 +86,10 @@ const present = (list: Person[], a: Person) => list.some((x) => x.id === a.id &&
 
 /**
  * Wen beim Zurückspielen eine Person aus der Sicherung ersetzt hat (steht im
- * Wiederherstellungspunkt). `own`: die neue ist die eigene; `reports`: was
- * dabei mit wegzog.
+ * Wiederherstellungspunkt). `own`: die neue ist die eigene; `reports` und
+ * `units` (Startzeit laufender Einheiten): was dabei mit wegzog.
  */
-export type Replaced = { from: Person; to: Person; own: boolean; reports: string[] }
+export type Replaced = { from: Person; to: Person; own: boolean; reports: string[]; units?: number[] }
 
 /**
  * Ersetzt wird nur eine leere oder dieselbe Person. Ihre Nachfolgerin ist die
@@ -98,11 +98,13 @@ export type Replaced = { from: Person; to: Person; own: boolean; reports: string
  */
 export function replacedBy(before: Person[], after: { athletes: (Person & { isSelf?: boolean })[]; activeAthleteId: string }): Replaced[] {
   const own = after.athletes.find((a) => a.isSelf) ?? after.athletes.find((a) => a.id === after.activeAthleteId)
+  const running = readActiveWorkout()
   return before.filter((a) => !present(after.athletes, a)).flatMap((a) => {
     const to = after.athletes.find((x) => x.id === a.id) ?? own
     if (!to) return []
     const reports = readPendingReports().filter((r) => samePerson(r, a)).map((r) => r.id)
-    return [{ from: { id: a.id, createdAt: a.createdAt }, to: { id: to.id, createdAt: to.createdAt }, own: to.id === a.id || to.isSelf === true, reports }]
+    const units = [running, running?.parent].flatMap((w) => (w && samePerson(w, a) ? [w.startedAt] : []))
+    return [{ from: { id: a.id, createdAt: a.createdAt }, to: { id: to.id, createdAt: to.createdAt }, own: to.id === a.id || to.isSelf === true, reports, units }]
   })
 }
 
@@ -120,7 +122,7 @@ export function followUndo(replaced: Replaced[], after: Person[]): void {
   const back = replaced.filter((p) => present(after, p.from) && !present(after, p.to))
   relocate(
     (r) => back.find((p) => samePerson(r, p.to) && (p.own || p.reports.includes(r.id)))?.from,
-    (w) => back.find((p) => p.own && samePerson(w, p.to))?.from,
+    (w) => back.find((p) => samePerson(w, p.to) && (p.own || p.units?.includes(w.startedAt)))?.from,
   )
 }
 
