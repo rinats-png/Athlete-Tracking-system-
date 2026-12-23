@@ -5,6 +5,7 @@ import { testTrend, type Tendency, type Trend } from '@/domain/analytics'
 import {
   changeReport, comparisonWindow, COMPARISON_WINDOW, earlierComparable, judgeAgainst, MIN_POINTS_FOR_VERDICT, readingStep,
   type ChangeJudgement, type ComparisonBase, type ErrorBasis, type NoVerdictReason } from '@/domain/change'
+import { procedureKeys, statedMethod } from '@/domain/protocolMatch'
 import { selectForResult, subjectOf, type Candidate, type RatingContext, type RatingGap, type RatingLevel } from '@/domain/referenceSelection'
 import { EMPTY_MAX_AGE, resolveMaxAge, type MaxAgeSettings } from '@/domain/testMaxAge'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -109,13 +110,30 @@ export interface AssessmentOptions {
 
 const NO_PERSON: RatingContext = { sex: null, birthDate: null, disciplineIds: [] }
 
-/** Der Literaturwert, der zu Test, Person und Eingewöhnung passt; fehlt eine Angabe, keiner. */
-export function publishedErrorFor(result: StoredResult, context: RatingContext, earlier: number, entries: PublishedError[] = PUBLISHED_ERRORS): PublishedError | null {
+/** Wurde ausdrücklich so gemessen wie in der Quelle? Was am Ergebnis fehlt, gilt als unbekannt und passt nicht. */
+function measuredLikeSource(r: StoredResult, { method, variant, bestOf }: PublishedError['procedure']): boolean {
+  if (statedMethod(r) !== method || variant == null) return false
+  if ((r.protocol?.deviation ?? '').trim() || (r.protocol?.abortReason ?? '').trim()) return false
+  // Eine Angabe, die der Test führt und die Quelle nicht nennt, ist ebenfalls unbekannt.
+  if (![...new Set([...Object.keys(variant), ...procedureKeys(r.testSlug)])].every((key) => variant[key] != null && r.values[key] === variant[key])) return false
+  const invalid = new Set((r.protocol?.invalidAttempts ?? []).map((a) => a.index))
+  const valid = r.attempts.filter((_, i) => !invalid.has(i)).length
+  return bestOf > 1 ? r.attemptSelection === 'best' && valid >= bestOf : r.attemptSelection == null || valid === 1
+}
+
+/**
+ * Der veröffentlichte Messfehler, der zu dieser Messung passt, oder keiner.
+ * Messverfahren, Variante und Gruppe müssen bekannt sein und der Quelle
+ * entsprechen, das Verfahren auch bei den früheren Messungen, mit denen
+ * verglichen wird.
+ */
+export function publishedErrorFor(result: StoredResult, context: RatingContext, earlier: StoredResult[], entries: PublishedError[] = PUBLISHED_ERRORS): PublishedError | null {
   const person = subjectOf(result, context)
   const level = context.mainSport?.performanceLevel ?? null
   return (
-    entries.find(({ testSlug, review, minEarlier, group }) => {
-      if (testSlug !== result.testSlug || review === 'einfach_gelesen' || earlier < minEarlier) return false
+    entries.find(({ testSlug, review, minEarlier, group, procedure }) => {
+      if (testSlug !== result.testSlug || review === 'einfach_gelesen' || earlier.length < minEarlier) return false
+      if (![result, ...earlier].every((r) => measuredLikeSource(r, procedure))) return false
       if (person.ageYears == null || person.ageYears < group.ageMin || person.ageYears > group.ageMax) return false
       if (group.sex && person.sex !== group.sex) return false
       if (group.levels && (!level || !group.levels.includes(level))) return false
@@ -169,7 +187,7 @@ export function assessPerformance(results: StoredResult[], result: StoredResult,
   const score = result.score as number
   const earlier = result.score == null ? [] : earlierComparable(results, result)
   const count = earlier.length + 1
-  const literature = publishedErrorFor(result, context, earlier.length, options.published)
+  const literature = publishedErrorFor(result, context, earlier, options.published)
   const judge = { sem: literature?.sem ?? null }
   const report = changeReport(results, result, judge)
   const previous = report.previous
