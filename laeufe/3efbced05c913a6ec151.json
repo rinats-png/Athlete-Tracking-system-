@@ -1,0 +1,15 @@
+{
+ "schluessel": "3efbced05c913a6ec151",
+ "commit": "9a782573",
+ "baum": "148c60b9a1fe11dd",
+ "projekt": "phone",
+ "tests": "tests/pruefung-beschwerden-31-32.spec.ts tests/schutz-beschwerden.spec.ts tests/beschwerdenLoeschen.spec.ts tests/beschwerdenKonto.spec.ts tests/schutz-schmerz.spec.ts",
+ "umwelt": [
+  "VITE_PLAN_ADVICE"
+ ],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "neuWeil": "unabhaengige Nachpruefung WIS-3",
+ "status": "läuft",
+ "am": "2026-12-23T18:12Z"
+}
