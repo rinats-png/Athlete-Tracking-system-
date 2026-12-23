@@ -152,6 +152,7 @@
     }
   },
   "tests": {
+    "fromLast": "Filled in from the last measurement.",
     "title": "Test catalog",
     "intro": "Standardised tests with the protocol built in. After each run, 1RM, VO2max, relative strength and pace are computed automatically.",
     "filter": "Category",
@@ -613,7 +614,8 @@
     "brickTotal": "This is the total time of bike and run. After subtracting the bike time, no possible run time remains, so there is no running pace and no comparison. Check the times.",
     "unverifiable": "A required entry is missing, so the value cannot be checked. It stays visible but counts in no comparison.",
     "droppedValues": "Dropped: {{list}}.",
-    "fvOrder": "With more load, jump height must drop, by more than 1 cm overall. This gives no profile. Check loads and jump heights.",
+    "fvUnstable": "Half a reading step on the jump heights would change Pmax a lot. This gives no profile; the jump heights stay saved.",
+    "fvOrder": "With more load, jump height must drop. This gives no profile. Check loads and jump heights.",
     "fvUncertain": "From two or three loads the profile is only a rough estimate: just 1 cm in one jump height can change the value a lot. No measurement error is known for this procedure. That is why KYDON shows the value but does not compare it.",
     "fvNarrow": "The added load is smaller than the instructions suggest. The closer the loads are to each other, the less certain the profile.",
     "hrRise": "Heart rate after the rest is higher than at the end of the effort. Are the two values swapped?",
@@ -779,7 +781,7 @@
       "above_range": "Your performance is above the highest documented value of the group. The source gives no finer rank, so there is no level.",
       "below_range": "Your performance is below the lowest documented value of the group. The source gives no finer rank, so there is no level.",
       "range_only": "Only a range is documented for this value, not an exact rank. That is why there is no level.",
-      "missing_condition": "A condition of this test is missing, such as load or pool length. That is why there is no rating.",
+      "missing_condition": "A condition of this test is missing, such as load, distance or pool length. That is why there is no rating.",
       "implausible_value": "A stored value lies outside what this test can measure. It is not rated — please check the entry.",
       "age_open": "It is unclear which age class of the source applies at your age. Until that is settled there is no comparison. The value stays comparable with yourself.",
       "protocol_deviation": "A deviation from the protocol or an early stop is noted for this measurement. The comparison values apply only to the complete procedure.",

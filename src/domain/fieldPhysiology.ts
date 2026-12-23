@@ -272,23 +272,46 @@ export interface FvProfile {
 
 /**
  * Die Punkte des Profils, nach Last geordnet, je Last der beste Sprung. Null,
- * wenn weniger als zwei Lasten bleiben, ein Sprung mit mehr Last gleich hoch
- * oder höher war (nicht maximal oder verlesen) oder sich erster und letzter
- * Sprung um höchstens zwei Ableseschritte unterscheiden: je ein Schritt daneben
- * an beiden Höhen, und die Gerade liegt flach — v0 und Pmax wachsen dann ohne
- * Grenze (Betreiberentscheidung 28: mathematisch instabil, nicht deuten).
+ * wenn weniger als zwei Lasten bleiben oder ein Sprung mit mehr Last gleich
+ * hoch oder höher war (nicht maximal oder verlesen). Ob die Gerade trägt, prüft
+ * {@link samozinoJumpProfile} (Betreiberentscheidung 28).
  */
 export const JUMP_HEIGHT_STEP_CM = 0.5
 export function jumpProfilePoints<T extends { addedKg: number; jumpHeightCm: number }>(points: T[]): T[] | null {
   const best = new Map<number, T>()
   for (const p of points) if (p.jumpHeightCm > (best.get(p.addedKg)?.jumpHeightCm ?? 0)) best.set(p.addedKg, p)
   const sorted = [...best.values()].sort((a, b) => a.addedKg - b.addedKg)
-  return sorted.length >= 2 && sorted.every((p, i) => i === 0 || p.jumpHeightCm < sorted[i - 1].jumpHeightCm) && sorted[0].jumpHeightCm - sorted[sorted.length - 1].jumpHeightCm > 2 * JUMP_HEIGHT_STEP_CM
+  return sorted.length >= 2 && sorted.every((p, i) => i === 0 || p.jumpHeightCm < sorted[i - 1].jumpHeightCm)
     ? sorted
     : null
 }
 
+/**
+ * Zulässige Abweichung von Pmax, wenn jede Sprunghöhe um einen halben
+ * Ableseschritt danebenliegt. KYDON-Festlegung: 5,8 % ist der höhere der beiden
+ * veröffentlichten Variationskoeffizienten für Pmax im Squat Jump mit Flugzeit
+ * (Lindberg 2021, Tabelle 3) — ein CV ist keine Ablesegrenze.
+ */
+export const JUMP_PMAX_TOLERANCE = 0.058
+
 export function samozinoJumpProfile(
+  bodyMassKg: number,
+  pushOffM: number,
+  points: { addedKg: number; jumpHeightCm: number }[],
+): FvProfile | null {
+  const nominal = jumpProfileLine(bodyMassKg, pushOffM, points)
+  const used = nominal && jumpProfilePoints(points.filter((p) => finite(p.addedKg, p.jumpHeightCm) && p.addedKg >= 0 && p.jumpHeightCm > 0))
+  if (!nominal || !used) return null
+  // Jede Höhe um einen halben Ableseschritt nach oben und unten, alle Kombinationen.
+  const half = JUMP_HEIGHT_STEP_CM / 2
+  for (let mask = 0; mask < 1 << used.length; mask++) {
+    const moved = jumpProfileLine(bodyMassKg, pushOffM, used.map((p, i) => ({ addedKg: p.addedKg, jumpHeightCm: p.jumpHeightCm + (mask & (1 << i) ? half : -half) })))
+    if (!moved || Math.abs(moved.pmaxWPerKg / nominal.pmaxWPerKg - 1) > JUMP_PMAX_TOLERANCE) return null
+  }
+  return nominal
+}
+
+function jumpProfileLine(
   bodyMassKg: number,
   pushOffM: number,
   points: { addedKg: number; jumpHeightCm: number }[],

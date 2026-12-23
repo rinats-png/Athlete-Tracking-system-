@@ -3,6 +3,8 @@ import { expect, test, type Page } from '@playwright/test'
 import { openDemo } from './helpers'
 import { getTest } from '../src/data/testCatalog'
 import { comparableResults } from '../src/domain/change'
+import { lastDistance } from '../src/domain/distancePrefill'
+import { entryHints } from '../src/domain/entryHints'
 import { samozinoJumpProfile } from '../src/domain/fieldPhysiology'
 import { atMeasurementAge } from '../src/domain/measurementAge'
 import { missingConditions } from '../src/domain/protocolMatch'
@@ -98,10 +100,15 @@ test('23: im Gruppentest steht die letzte Strecke, sobald die Zeile begonnen ist
   await expect(row.getByLabel(/Distanz|Strecke/)).toHaveValue('25')
 })
 
-test('28: Sprungprofil, das je ein Ableseschritt unmöglich macht, ergibt keinen Wert', () => {
-  const at = (heavy: number) => samozinoJumpProfile(80, 0.35, [{ addedKg: 0, jumpHeightCm: 35 }, { addedKg: 40, jumpHeightCm: heavy }])
-  expect(at(34)).toBeNull()
-  expect(at(33.5)).not.toBeNull()
+test('28: Sprungprofil, bei dem ein halber Ableseschritt Pmax um mehr als 5,8 % verschiebt, ergibt keinen Wert', () => {
+  const values = (load: number, heavy: number) => ({ pushOffCm: 35, sjHeight0Cm: 35, load1Kg: load, sjHeight1Cm: heavy })
+  const at = (load: number, heavy: number) => samozinoJumpProfile(75, 0.35, [{ addedKg: 0, jumpHeightCm: 35 }, { addedKg: load, jumpHeightCm: heavy }])
+  for (const [load, heavy] of [[40, 33.5], [20, 23]]) {
+    expect(at(load, heavy), `${load} kg ${heavy} cm`).toBeNull()
+    expect(entryHints('fv_profile_jump', values(load, heavy), 75).map((h) => h.messageKey)).toContain('quality.fvUnstable')
+  }
+  expect(at(40, 24)!.pmaxWPerKg).toBeCloseTo(27.6, 1)
+  expect(entryHints('fv_profile_jump', values(40, 24), 75).map((h) => h.messageKey)).not.toContain('quality.fvUnstable')
   const old = stored('fv_profile_jump', { pushOffCm: 35, sjHeight0Cm: 35, load1Kg: 40, sjHeight1Cm: 34 }, { pmax_w_per_kg_fv: 226.8, f0_n_per_kg: 30, v0_m_s: 30 }, 226.8)
   const view = atMeasurementAge(old, null)
   expect([view.score, view.metrics.pmax_w_per_kg_fv, view.metrics.v0_m_s]).toEqual([null, undefined, undefined])
@@ -122,6 +129,29 @@ test('20: altes Lauftempo aus unmöglicher Gesamtzeit steht weder im Bericht noc
   expect((await saved(page, 'alt-koppel')).metrics.avg_pace_s_per_km).toBe(20)
 })
 
+test('23: vorbelegt wird nur die Strecke derselben Variante', () => {
+  const carry = (values: Record<string, number>, day: string) => stored('farmers_carry', values, {}, values.durationSeconds, day, day)
+  const list = [carry({ carryForm: 2, loadKg: 60, distanceM: 40, durationSeconds: 30 }, '2026-01-10'), carry({ carryForm: 1, loadKg: 36, distanceM: 91, durationSeconds: 28 }, '2026-02-10')]
+  expect(lastDistance(list, 'farmers_carry', { carryForm: 2 })).toBe(40)
+  expect(lastDistance(list, 'farmers_carry', {})).toBeNull()
+})
+
+test('23: die vorbelegte Strecke ist als solche gekennzeichnet; die eigene Eingabe nicht', async ({ page }) => {
+  await seed(page, [stored('sled_push', { durationSeconds: 18, loadKg: 100, distanceM: 25 }, { durationSeconds: 18 }, 18, 'mit-strecke', '2026-02-01')])
+  await page.goto('/tests/sled_push', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByTestId('distance-prefilled')).toBeVisible()
+  await page.getByLabel(/Distanz|Strecke/).fill('30')
+  await expect(page.getByTestId('distance-prefilled')).toHaveCount(0)
+})
+
+test('P-7: bei der festen Vorschrift trägt die Distanz keinen Pflichtstern', async ({ page }) => {
+  await openDemo(page)
+  await page.goto('/tests/farmers_carry', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByLabel(/Distanz \*/)).toBeVisible()
+  await page.getByTestId('variant-fields').locator('select').first().selectOption('1')
+  await expect(page.getByLabel(/Distanz \*/)).toHaveCount(0)
+})
+
 test('29: Preistext nennt Stärken und Entwicklungsmöglichkeiten, in allen Sprachen', () => {
   expect(find(json('de'), 'requirementGap')).toContain('Erkenne deine Stärken und Entwicklungsmöglichkeiten.')
   for (const lang of LANGS) expect(find(json(lang), 'requirementGap').join(' '), lang).not.toMatch(/Achse|axis|akse|axel|\beje\b|\baxe\b|\bas\b/i)
@@ -133,4 +163,5 @@ test('33: der Haftungssatz spricht nicht mehr von Platzhaltern', () => {
     expect(text, lang).not.toMatch(/Platzhalter|placeholder|pladsholder|plassholder|platshållar|marcador|provisional|provisoire|voorlopig|foreløbig|foreløpig|preliminär/i)
   }
   expect(json('de.extra').assessments.disclaimer).toContain('veröffentlichten Quellen')
+  expect(json('de.extra').assessments.disclaimer).toContain('keine physiologische Grenze')
 })

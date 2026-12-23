@@ -867,7 +867,7 @@
     "summaryGaps": "Nicht gemessen: {{axes}}. Diese Achsen fehlen im Profil dieses Termins.",
     "stillOpen": "Noch offen: {{tests}}",
     "partOf": "Teil der Diagnostik „{{title}}“",
-    "disclaimer": "KYDON ist keine medizinische Diagnostik. Die Werte beschreiben sportliche Leistung und sind weder eine Diagnose noch eine Therapieempfehlung. Die Referenzwerte stammen aus veröffentlichten Quellen oder Datenbeständen. Sie gelten nur für die dort untersuchte Gruppe und Testdurchführung und sind eine Vergleichsgrundlage, kein Grenzwert. Ohne passende Quelle gibt es keinen Normvergleich.",
+    "disclaimer": "KYDON ist keine medizinische Diagnostik. Die Werte beschreiben sportliche Leistung und sind weder eine Diagnose noch eine Therapieempfehlung. Die Referenzwerte stammen aus veröffentlichten Quellen oder Datenbeständen. Sie gelten nur für die dort untersuchte Gruppe und Testdurchführung und sind eine Vergleichsgrundlage, keine physiologische Grenze. Ohne passende Quelle gibt es keinen Normvergleich.",
     "status": {
       "planned": "Geplant",
       "in_progress": "Laufend",

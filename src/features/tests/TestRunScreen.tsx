@@ -131,7 +131,8 @@ export function TestRunScreen() {
   }, [attempts, selection, attemptContext, invalid])
 
   // Die Strecke der letzten Messung steht vorbelegt da; wer sie leert, behält sie leer.
-  const prefill = 'distanceM' in values || variantFixesConditions({ testSlug: slug, values: values as Record<string, number> }) ? null : lastDistance(data.results, slug)
+  const fixedDistance = variantFixesConditions({ testSlug: slug, values: values as Record<string, number> })
+  const prefill = 'distanceM' in values || fixedDistance ? null : lastDistance(data.results, slug, values)
 
   const rawValues = useMemo(() => {
     const manual = Object.fromEntries(
@@ -405,8 +406,8 @@ export function TestRunScreen() {
                   issues={issuesFor(issues, field.key)}
                 />
               ) : (
+                <div key={field.key}>
                 <NumberField
-                  key={field.key}
                   label={t(`fields.${field.labelKey ?? field.key}`)}
                   unit={field.unit}
                   value={values[field.key] ?? (field.key === 'distanceM' ? prefill : null)}
@@ -414,9 +415,12 @@ export function TestRunScreen() {
                   min={field.min}
                   max={field.max}
                   step={field.step ?? (field.type === 'integer' ? 1 : 0.1)}
-                  required={field.required}
+                  // Die feste Vorschrift nennt die Strecke schon.
+                  required={field.required && !(fixedDistance && field.key === 'distanceM')}
                   issues={issuesFor(issues, field.key)}
                 />
+                  {field.key === 'distanceM' && prefill != null && <p className="mt-1 text-[12px] text-ink-muted" data-testid="distance-prefilled">{t('tests.fromLast')}</p>}
+                </div>
               ),
             )}
 

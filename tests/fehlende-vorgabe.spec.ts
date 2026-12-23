@@ -150,9 +150,9 @@ test('Bildschirm: ein Ergebnis ohne Last heisst nicht Ausgangswert', async ({ pa
 
 test('Sprungprofil: Wert mit Vorbehalt, aber ohne Veränderung, Bestleistung, Ziel, Rang und Urteil', () => {
   const profile = (sjHeight1Cm: number, day: string) => stored('fv_profile_jump', { pushOffCm: 35, sjHeight0Cm: 35, load1Kg: 40, sjHeight1Cm }, day)
-  const series = [25, 25.5, 24.5, 25, 33.5].map((cm, i) => profile(cm, `2026-0${i + 1}-10`))
+  const series = [25, 25.5, 24.5, 25, 28].map((cm, i) => profile(cm, `2026-0${i + 1}-10`))
   const last = series[4]
-  expect(last.score).toBeGreaterThan(140)
+  expect(last.score).toBeGreaterThan(35)
   expect(assessQuality(last)).toMatchObject({ status: 'questionable' })
   expect(changeReport(series, last)).toMatchObject({ verdict: 'first', changePercent: null, previous: null })
   expect(isPersonalBest(series, last)).toBe(false)
@@ -187,7 +187,7 @@ test('Tragetest nach fester Vorschrift: Last und Strecke dürfen fehlen oder das
 
 test('Bildschirm: Sprungprofil zeigt keine Bestleistung und erreicht kein Ziel', async ({ page }) => {
   const profile = (sjHeight1Cm: number, day: string, id: string) => ({ ...stored('fv_profile_jump', { pushOffCm: 35, sjHeight0Cm: 35, load1Kg: 40, sjHeight1Cm }, day), id })
-  await seed(page, [profile(25, '2026-01-10', 'fv-alt'), profile(33.5, '2026-02-10', 'fv-neu')])
+  await seed(page, [profile(25, '2026-01-10', 'fv-alt'), profile(28, '2026-02-10', 'fv-neu')])
   await page.goto('/ergebnis/fv-neu', { waitUntil: 'domcontentloaded' })
   await expect(page.getByTestId('development-not-comparable')).toContainText('vergleicht ihn aber nicht')
   await expect(page.getByText(/Bestleistung|704/)).toHaveCount(0)
@@ -204,7 +204,7 @@ test('Bildschirm: der Vorbehalt steht auf jeder Seite, die den Wert zeigt', asyn
     athlete.results = list
     athlete.assessments = [{ id: 't1', title: 'Mai', performedOn: '2026-05-02', status: 'completed', plannedTestSlugs: ['fv_profile_jump'], createdAt: '2026-05-01T09:00:00.000Z', completedAt: '2026-05-02T09:00:00.000Z' }]
     localStorage.setItem('kydon.data.v1', JSON.stringify(store))
-  }, [profile(33.5, '2026-05-02'), profile(25, '2026-05-01')])
+  }, [profile(28, '2026-05-02'), profile(25, '2026-05-01')])
   const paths = ['/', '/uebersicht', '/performance', '/verlauf', '/verlauf/werte', '/diagnostik/t1', '/diagnostik/t1/abschluss', '/tests/fv_profile_jump/details', '/analyse', '/bericht']
   for (const path of paths) {
     await page.goto(path, { waitUntil: 'domcontentloaded' })
@@ -214,7 +214,7 @@ test('Bildschirm: der Vorbehalt steht auf jeder Seite, die den Wert zeigt', asyn
     const text = await main.innerText()
     // Leistung und Analyse zeigen den Wert gar nicht erst.
     const shown = !['/performance', '/analyse'].includes(path)
-    expect.soft(/151,9/.test(text), `${path}: Wert sichtbar`).toBe(shown)
+    expect.soft(/36,1/.test(text), `${path}: Wert sichtbar`).toBe(shown)
     expect.soft(text.includes('Mit Vorbehalt, kein Vergleich'), `${path}: Vorbehalt`).toBe(shown)
     expect.soft(text, path).not.toContain('704')
   }

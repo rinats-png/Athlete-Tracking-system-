@@ -135,10 +135,11 @@ export function GroupTestScreen() {
   // Errechneter Leitwert (1RM, W/kg, Index …): erfasst werden die Rohwerte wie im Einzeltest.
   const rawFields = test ? rawFieldsOf(test, variant) : null
   // Die Strecke der letzten Messung steht vorbelegt da, sobald die Zeile begonnen ist: vorher begänne sie jede Zeile.
+  const lastFor = (id: string) => lastDistance(active.find((a) => a.id === id)?.results ?? [], slug, variant)
   const cells = (id: string): (number | null)[] => {
     const typed = (rawFields ?? []).map((f) => entries[`${id}|${f.key}`] ?? null)
     if (!rawFields || typed.every((v) => v == null) || `${id}|distanceM` in entries) return typed
-    const last = lastDistance(active.find((a) => a.id === id)?.results ?? [], slug)
+    const last = lastFor(id)
     return rawFields.map((f, i) => (f.key === 'distanceM' ? last : typed[i]))
   }
   const entryOf = (id: string): Record<string, number> | null => {
@@ -302,6 +303,7 @@ export function GroupTestScreen() {
                 value={entries[athlete.id] ?? null}
                 raw={rawFields ? JSON.stringify(cells(athlete.id)) : undefined}
                 variant={variant}
+                prefilled={rawFields?.some((f) => f.key === 'distanceM') === true && !(`${athlete.id}|distanceM` in entries) && lastFor(athlete.id) != null}
                 skipped={skipped.has(athlete.id)}
                 locked={locked.has(athlete.id) ? consentStatus(athlete) : null}
                 onChange={setEntry}
@@ -383,6 +385,7 @@ const EntryRow = memo(function EntryRow({
   value,
   raw,
   variant,
+  prefilled,
   skipped,
   locked,
   onChange,
@@ -394,6 +397,8 @@ const EntryRow = memo(function EntryRow({
   /** Rohwerte dieser Person als JSON-Liste (Text, damit `memo` greift). */
   raw?: string
   variant: Record<string, number | null>
+  /** Die Strecke stammt aus der letzten Messung, nicht aus dieser Eingabe. */
+  prefilled?: boolean
   skipped: boolean
   /** Gesperrt (Einwilligung oder Stufe): statt des Felds der Grund und der Weg. */
   locked: ConsentStatus | null
@@ -454,7 +459,10 @@ const EntryRow = memo(function EntryRow({
             return field.type === 'duration' ? (
               <DurationField key={field.key} {...shared} />
             ) : (
-              <NumberField key={field.key} {...shared} unit={field.unit} step={field.step ?? (field.type === 'integer' ? 1 : 0.1)} />
+              <div key={field.key}>
+                <NumberField {...shared} unit={field.unit} step={field.step ?? (field.type === 'integer' ? 1 : 0.1)} />
+                {prefilled && field.key === 'distanceM' && values[i] != null && <p className="mt-1 text-[12px] text-ink-muted">{t('tests.fromLast')}</p>}
+              </div>
             )
           })}
         </div>

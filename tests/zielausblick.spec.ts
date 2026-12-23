@@ -20,7 +20,8 @@ function mk(slug: string, score: number | null, i: number, values: Record<string
     photo: null, createdAt: at,
   } as StoredResult
 }
-const series = (slug: string, values: number[]) => values.map((v, i) => mk(slug, v, i))
+// Der Tragetest braucht Last und Strecke, um vergleichbar zu sein.
+const series = (slug: string, values: number[]) => values.map((v, i) => mk(slug, v, i, slug === 'farmers_carry' ? { loadKg: 24, distanceM: 40 } : {}))
 
 test.describe('Zielerreichung: Randfälle', () => {
   test('100 % steht nur da, wenn das Ziel erreicht ist', () => {

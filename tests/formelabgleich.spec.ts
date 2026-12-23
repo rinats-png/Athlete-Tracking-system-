@@ -99,12 +99,12 @@ test.describe('E-3 Kraft-Geschwindigkeits-Profil', () => {
     expect(derive('fv_profile_jump', jump({ load2Kg: 40, sjHeight2Cm: 18 })).pmax_w_per_kg_fv).toBeCloseTo(derive('fv_profile_jump', jump({})).pmax_w_per_kg_fv, 9)
   })
 
-  test('5 kg Zusatzlast: Hinweis und «mit Vorbehalt» statt stillem Wert', () => {
+  test('5 kg Zusatzlast: beide Hinweise und kein Wert statt eines stillen Werts', () => {
     const values = jump({ load1Kg: 5, sjHeight1Cm: 33.5 })
-    expect(hints('fv_profile_jump', values)).toEqual(['warning:load1Kg:quality.fvNarrow'])
+    expect(hints('fv_profile_jump', values)).toEqual(['warning:sjHeight1Cm:quality.fvUnstable', 'warning:load1Kg:quality.fvNarrow'])
     const quality = assessQuality(stored('fv_profile_jump', values, '2026-10-01'))
-    expect(quality.status).toBe('questionable')
     expect(quality.reasons).toContain('quality.fvNarrow')
+    expect(quality.reasons).toContain('quality.fvUnstable')
     expect(hints('fv_profile_jump', jump({ load1Kg: 20, sjHeight1Cm: 28 })), '25 % wie in der Anleitung').toEqual([])
   })
 })
@@ -277,8 +277,9 @@ test('Sprungprofil: kleiner Höhenunterschied ist nie belastbar, innerhalb des A
   expect(at(values(20, 34.5))).toBeUndefined()
   // Seit Betreiberentscheidung 28: auch zwei Ableseschritte (1 cm) ergeben keinen Wert.
   expect(at(values(40, 34))).toBeUndefined()
-  expect(at(values(40, 33.5))).toBeCloseTo(151.9, 0)
-  for (const v of [values(40, 33.5), values(40, 25)]) {
+  expect(at(values(40, 33.5))).toBeUndefined()
+  expect(at(values(40, 28))).toBeCloseTo(36.1, 0)
+  for (const v of [values(40, 28), values(40, 25)]) {
     const quality = assessQuality({ testSlug: 'fv_profile_jump', values: v, metrics: {}, score: at(v), bodyWeightKg: 80, ageYears: 30, sex: 'male', performedAt: '2026-01-10T10:00:00.000Z' } as never)
     expect(quality.status).toBe('questionable')
     expect(quality.reasons).toContain('quality.fvUncertain')

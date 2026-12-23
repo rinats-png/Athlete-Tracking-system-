@@ -897,3 +897,8 @@ Nachgerechnet und behoben auf `cloud/b-formelabgleich`: [sprint/FORMELBEFUNDE-NE
 | Strecke bei Tragetest, Schlitten, Treppe und Marsch ist freiwillig; ohne Angabe wird nur untereinander verglichen, mit Hinweis. Zum Pflichtfeld machen? | Betreiber |
 | Ziele: Dieser Zweig lässt unbrauchbare Messungen nicht zählen, `cloud/b-entwicklung` sperrt «erreicht» bei verschiedenen Ausführungen. Beide Regeln gelten zusammen und treffen sich in `testGoal.ts` | Zusammenführung |
 | Schranke 0,7 bei der Schwimmschwelle und Lasthinweis beim Sprungprofil sind Festlegungen von KYDON | Fachprüfung |
+
+## Stand 23.12. — Gegenprüfung Pflichtstrecke und Texte (`cloud/b-texte-pflicht`)
+
+Behoben: Vorbelegung der Strecke nur aus derselben Variante und als solche gekennzeichnet (P-1, P-3); Sprungprofil ohne Wert, wenn ein halber Ableseschritt Pmax um mehr als 5,8 % verschiebt, KYDON-Festlegung nach Lindberg 2021 (P-4, ersetzt die 1-cm-Grenze oben); Haftungssatz, fehlende Vorgabe und Pflichtstern (P-5, P-7).
+Offen: P-2 (Grund «Strecke fehlt» in Gruppen) bei Entwicklung B; P-6 bleibt wie beschrieben: der CSV-Import nimmt an, ohne Strecke zählt es nicht im Vergleich; Einseiter aus P-7 mit R3-2 bei Entwicklung B. Neue Texte ohne muttersprachliche Prüfung.
