@@ -6690,9 +6690,9 @@
   },
   "development": {
     "confirmation": {
-      "pending": "Not confirmed yet. Only the next measurement on another day will show whether the difference lasts.",
+      "pending": "So far only this one measurement shows it. The next one on another day will show whether it supports the difference.",
       "confirmed": "The next measurement is also clearly on the same side, and together the difference is larger than your usual variation. This points to a change but does not prove it.",
-      "not_confirmed": "The next measurement does not support the difference. There may still be a small change."
+      "not_confirmed": "The next measurement does not confirm the difference. Whether anything has changed is still open."
     },
     "detection": {
       "title": "What does the trend detect, and what not?",
@@ -6700,7 +6700,7 @@
     },
     "previousConfirmation": {
       "confirmed": "The previous measurement was outside your usual variation. This one is also clearly on the same side. This points to a change but does not prove it.",
-      "not_confirmed": "The previous measurement was outside your usual variation. This one does not support the difference."
+      "not_confirmed": "The previous measurement was outside your usual variation. This one does not confirm the difference. Whether anything has changed is still open."
     },
     "deviceMissing": "Device not stated. A change of device would look like a change in performance here. Please state the device in future measurements.",
     "literatureMissing": "A published measurement error exists for this test. It does not apply here yet because these details are missing: {{list}}. Once there are enough measurements of your own, your own variation counts.",

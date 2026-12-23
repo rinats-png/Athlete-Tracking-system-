@@ -6690,9 +6690,9 @@
   },
   "development": {
     "confirmation": {
-      "pending": "Ännu inte bekräftat. Först nästa mätning en annan dag visar om skillnaden består.",
+      "pending": "Hittills visar bara den här mätningen det. Nästa mätning en annan dag visar om den stöder skillnaden.",
       "confirmed": "Även nästa mätning ligger tydligt på samma sida, och tillsammans är skillnaden större än din vanliga variation. Det talar för en förändring men bevisar den inte.",
-      "not_confirmed": "Nästa mätning stöder inte skillnaden. Det kan ändå finnas en liten förändring."
+      "not_confirmed": "Nästa mätning bekräftar inte skillnaden. Om något har förändrats är fortfarande öppet."
     },
     "detection": {
       "title": "Vad upptäcker utvecklingen, och vad inte?",
@@ -6700,7 +6700,7 @@
     },
     "previousConfirmation": {
       "confirmed": "Mätningen före låg utanför din vanliga variation. Den här mätningen ligger också tydligt på samma sida. Det talar för en förändring men bevisar den inte.",
-      "not_confirmed": "Mätningen före låg utanför din vanliga variation. Den här mätningen stöder inte skillnaden."
+      "not_confirmed": "Mätningen före låg utanför din vanliga variation. Den här mätningen bekräftar inte skillnaden. Om något har förändrats är fortfarande öppet."
     },
     "deviceMissing": "Utrustning inte angiven. Ett byte av utrustning skulle här se ut som en förändring. Ange utrustningen vid kommande mätningar.",
     "literatureMissing": "Det finns ett publicerat mätfel för det här testet. Det gäller ännu inte här eftersom följande uppgifter saknas: {{list}}. När det finns tillräckligt många egna mätningar räknas din egen variation.",

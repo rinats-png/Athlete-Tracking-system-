@@ -36,11 +36,11 @@ Annahmen: das Trendwort im Verlauf, nicht das Urteil am einzelnen Ergebnis; acht
 
 ## Bestätigung durch die nächste Messung
 
-- Die erste Meldung bleibt und heisst «noch nicht bestätigt».
+- Die erste Meldung bleibt; dabei steht, dass bisher nur diese eine Messung das zeigt.
 - Gestützt ist sie, wenn auch die nächste Messung für sich allein in derselben Richtung über der **ganzen** Grenze der ersten Meldung liegt, gegen dieselben vier davor. Entscheid der Koordination vom 23.12.: Regel 7 lässt Aussagen über eine Veränderung nur gegen den Messfehler zu; eine übersehene echte Veränderung ist der kleinere Fehler. Vorher galten das Mittel beider und die halbe Grenze.
 - Das Wort «Bestätigt» steht nicht mehr da. Auch von Meldungen aus reinem Zufall erfüllen 14 bis 20 % die Regel; der Text sagt deshalb, wo die nächste Messung liegt, und dass das für eine Veränderung spricht, sie aber nicht beweist.
 - Genommen wird die nächste Messung an einem anderen Tag unter gleichen Bedingungen, wie sie kommt. Eine spätere auszusuchen geht nicht.
-- Sonst heisst es «Die nächste Messung stützt den Unterschied nicht», nicht «schlechter».
+- Sonst heisst es «Die nächste Messung bestätigt den Unterschied nicht. Ob sich etwas verändert hat, ist noch offen.», nicht «schlechter».
 
 Anteil der ersten Meldungen, die danach als gestützt gelten (4 / 8 Messungen davor). Die letzte Spalte ist mit der gebauten Regel neu gerechnet: 60 000 Läufe ohne Veränderung, sonst 12 000. Die beiden anderen stammen aus 12 000 Läufen.
 
@@ -51,7 +51,7 @@ Anteil der ersten Meldungen, die danach als gestützt gelten (4 / 8 Messungen da
 | bleibend 2 Schwankungsbreiten | 91 / 91 % | 84 / 84 % | 54 / 52 % |
 | bleibend 3 Schwankungsbreiten | 97 / 98 % | 95 / 95 % | 69 / 73 % |
 
-Der Preis: Bei einer bleibenden Veränderung um 2 Schwankungsbreiten heisst es rund jedes zweite Mal «stützt den Unterschied nicht».
+Der Preis: Bei einer bleibenden Veränderung um 2 Schwankungsbreiten heisst es rund jedes zweite Mal «bestätigt den Unterschied nicht».
 
 Gerechnet mit acht Messungen vor einer bleibenden Veränderung, 10 000 Läufe je Zeile (`scripts/bestaetigungSim.ts`). Anteil, der spätestens bei der 2. und 6. Messung danach erkannt ist:
 
@@ -93,7 +93,7 @@ Der Seitenvergleich beim 505 urteilt ebenfalls nicht mehr, wenn das Gerät nur b
 
 ## Aus der Gegenprüfung noch offen (klein)
 
-- Die Wirkung einer Entscheidung im Cockpit kennt den Ableseschritt nicht: bei sehr grober Skala 7 bis 12 % Falschmeldungen.
+- Die Wirkung einer Entscheidung im Cockpit kennt den Ableseschritt nicht. Seit gleiche Werte davor kein Urteil mehr ergeben, sind es laut Referenzdatenbank 2 höchstens 0,2 % Falschmeldungen (Streuung 0,3 und 0,6 Schritte, 4 bis 20 Messungen davor); vorher 7 bis 12 %.
 - Im Jahresrückblick steht «keine Veränderung über deiner üblichen Schwankung» auch dann, wenn darunter ein Rückgang genannt wird.
 
 ## Grenzen
