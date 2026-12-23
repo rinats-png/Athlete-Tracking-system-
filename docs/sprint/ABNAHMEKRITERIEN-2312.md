@@ -142,6 +142,24 @@ Schwerer Mangel K-043-1. Ein nachgebildeter Server genügt nicht für die Abnahm
 | R7 | Der Schutz sitzt in der Fachlogik, nicht nur im Bildschirm | reine Funktion direkt aufrufen |
 | R8 | Eine Regel gilt erst als geprüft, wenn Quelle, Evidenz, Name der Rolle und Datum der Fachprüfung stehen. Eine KI-Prüfung genügt nicht | Register durchgehen |
 
+## A25 Messfehler nur beim passenden Verfahren (`cloud/b-messfehler-verfahren`)
+
+Festgelegt am 23.12., 06:48 UTC, bevor ein Stand vorlag. Ausgangslage in der Integration `d6e28212`: Nur zwei Tests tragen einen veröffentlichten Messfehler, `burpee_test_3min` (2,8 Wiederholungen) und `ift_30_15` (0,35 km/h). Geprüft werden Alter, Geschlecht, Niveau, Sportart und Zahl der früheren Messungen, aber weder Verfahren noch Variante, obwohl der Kommentar dort «nur beim selben Verfahren» verlangt.
+
+| Nr. | Kriterium | Nachweis |
+|---|---|---|
+| M1 | Ein veröffentlichter Messfehler gilt nur, wenn Verfahren, Variante, Gerät und Gruppe zur Quelle passen. Weicht eine Angabe ab, gilt er nicht | je Merkmal genau eine Abweichung |
+| M2 | Fehlt eine Angabe, gilt er nicht, und die App nennt die fehlende Angabe. Sie wird nie still angenommen, auch nicht aus einer früheren Messung oder der Vorgabe des Tests | jede Angabe einzeln leer |
+| M3 | Beide Seiten des Vergleichs müssen passen: die beurteilte Messung **und** jede Messung, gegen die geurteilt wird | alte Messung mit anderem oder ohne Verfahren, neue mit passendem |
+| M4 | Die eigene Schwankung geht ab der 5. Messung weiter vor; dieses Urteil ändert sich durch das Paket für keinen Test | alle 161 Tests, Zufallsreihen, Bestand vorher gegen nachher |
+| M5 | **Liste der Tests, die ihr Urteil verlieren:** vollständig, selbst nachgerechnet, je Test mit Grund und dem Weg, wie das Urteil zurückkommt. Kein Test verliert es ohne Grund, keiner behält es zu Unrecht | gleicher Bestand durch die Fachlogik vorher und nachher, Unterschied je Test, Verfahren und Zahl der Messungen |
+| M6 | Verliert ein Ergebnis sein Urteil, steht dort weder «gleich geblieben» noch «besser» oder «schlechter», sondern dass es sich noch nicht sicher sagen lässt, mit Grund | Ergebnis, Verlauf, Bericht, Analyse, Gruppe, Trainersicht, Fragen an KYDON |
+| M7 | Gespeicherte Messungen bleiben unverändert; nichts wird nachträglich mit einem Verfahren versehen | Speicher vor und nach dem Öffnen |
+| M8 | Jeder Eintrag nennt Quelle, Gruppe, Stichprobe, Abstand der Wiederholung und Prüfstatus; jeder Zahlenwert stimmt mit der Quelle überein. Einträge mit nur einer Lesung tragen kein Urteil | Quelle öffnen, Werte vergleichen |
+| M9 | Neue Einträge nur mit freier Lizenz und eigener Freigabe; die 9 Kandidaten für 7 Tests aus `docs/forschung/messfehler/` sind nicht ohne Weiteres freigeschaltet | Register durchgehen |
+| M10 | Standardfehler, kleinste nachweisbare Veränderung und Variationskoeffizient sind nicht verwechselt; Einheit und Bezug (eine Messung oder Unterschied zweier) stimmen | eigene Rechnung je Eintrag |
+| M11 | Texte in 8 Sprachen, 320 px, hell und dunkel, ohne Netz; Bildschirmleser erfährt den Grund | eigene Fälle; Firefox und WebKit |
+
 ## Geklärt und offen
 
 Nachtrag 23.12., 06:11 UTC, nach Rückmeldung der Koordination und vor jeder Prüfung:
