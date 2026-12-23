@@ -45,7 +45,7 @@ async function open(page: Page, path: string, over: (a: StoredAthlete) => void =
       const other = emptyAthlete(`athlete-${n}`)
       Object.assign(other, { name: `Person ${n}`, isSelf: false })
       Object.assign(other.profile, PROFILE)
-      other.results = results().map((r) => ({ ...r, id: `p${n}-${r.id}` }))
+      other.results = data.athletes[0].results.map((r) => ({ ...r, id: `p${n}-${r.id}` }))
       data.athletes.push(other)
     }
     data.role = 'coach'
@@ -122,6 +122,20 @@ test('Trainer: Heatmap und Startseite melden nicht «kein Muster», wenn niemand
   await expect(page.getByTestId('today-pattern')).toContainText(REASON)
   await expect(page.getByTestId('today-pattern')).not.toContainText('Kein Muster')
 })
+
+for (const [name, over] of [
+  ['nur alte Messungen', (a: StoredAthlete) => { a.results = a.results.map((r) => ({ ...r, performedAt: new Date(Date.now() - 700 * 86_400_000).toISOString() })) }],
+  ['keine Messungen', (a: StoredAthlete) => { a.results = [] }],
+] as const) {
+  test(`Trainer, ${name}: ohne aktuelle Einstufung steht nicht «kein Muster»`, async ({ page }) => {
+    await open(page, '/trainer/heatmap', over, true)
+    await expect(page.getByTestId('heatmap-group').first()).toContainText('Noch nicht ermittelbar')
+    await expect(page.locator('main')).not.toContainText('Kein Muster')
+    await page.goto('/')
+    await expect(page.getByTestId('today-pattern')).toContainText('Noch nicht ermittelbar')
+    await expect(page.getByTestId('today-pattern')).not.toContainText('Kein Muster')
+  })
+}
 
 test('nur eine Achse gemessen: der Hinweis auf zu wenige Achsen bleibt', async ({ page }) => {
   await open(page, '/analyse', (a) => { a.results = a.results.filter((r) => r.testSlug === 'gi_grip_hang') })

@@ -10,7 +10,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { axisLabel } from '@/data/profileAxes'
 import { disciplineById } from '@/data/sportProfiles'
-import { unratedColumns, groupHeatmap, PATTERN_MIN_ATHLETES, type HeatmapGroup } from '@/domain/groupHeatmap'
+import { patternKnown, unratedColumns, groupHeatmap, PATTERN_MIN_ATHLETES, type HeatmapGroup } from '@/domain/groupHeatmap'
 import { OPEN_AXIS_MAX_SCORE, OPEN_AXIS_MIN_REQUIREMENT } from '@/domain/requirementGap'
 import { formatNumber } from '@/lib/format'
 import { cn } from '@/lib/utils'
@@ -82,7 +82,11 @@ function GroupBlock({ group }: { group: HeatmapGroup }) {
         </Panel>
       ) : (
         <p className="mb-3 text-[13px] leading-relaxed text-ink-secondary">
-          {unratedColumns(group) > 0 ? t('overview.unrated', { count: unratedColumns(group) }) : t('coachDash.heatmap.noPattern', { min: PATTERN_MIN_ATHLETES })}
+          {patternKnown(group)
+            ? t('coachDash.heatmap.noPattern', { min: PATTERN_MIN_ATHLETES })
+            : unratedColumns(group) > 0
+              ? t('overview.unrated', { count: unratedColumns(group) })
+              : t('performance.cards.none')}
         </p>
       )}
 
