@@ -1,0 +1,12 @@
+{
+ "schluessel": "35ea9c8ac9ce742a7bd2",
+ "commit": "3d3ff24c",
+ "baum": "1979546d98c530ad",
+ "projekt": "phone",
+ "tests": "tests/pruefung-beschwerden-31-32.spec.ts tests/schutz-beschwerden.spec.ts",
+ "umwelt": [],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "status": "läuft",
+ "am": "2026-12-23T18:00Z"
+}
