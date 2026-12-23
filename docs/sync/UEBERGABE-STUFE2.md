@@ -29,6 +29,7 @@ Aufträge: P0-D (Punkte 1 und 2), P0-F (Punkt 3). Punkt 1 und 3 berühren `sync.
 - **Mittel:** `AbortSignal` an `request`. Es bricht nur das Warten ab, nicht einen Lauf, der die Sperre schon hat.
 - **Lage:** Eine eingefrorene Seite (Zurück-Speicher des Browsers) hält die Sperre. Gelesen, nicht am Gerät belegt. Die Frist muss länger sein als ein langer erster Lauf in einem zweiten Fenster, sonst meldet sie Fehlalarm.
 - **Roter Fall:** `tests/sync-sperre.spec.ts` (`test.fail`). Er stellt die Uhr mit `page.clock`: Die Frist muss über `setTimeout` laufen, `AbortSignal.timeout` sähe er nicht. Er erwartet den Hinweis unter `data-testid="sync-held"`.
+- **Dieselbe Stelle ändert schon:** `cloud/b-loeschschutz-app` (`9f93a9ad`, `90ed4b3d`, etwa 18 Zeilen in `sync.ts`): `syncOnce` prüft in der Sperre `syncEnabled` und `heedServerDeletion`; `withSyncLock(run, waitMs)`. Roter Fall dazu: `tests/loeschen-haengt.spec.ts` auf `cloud/b-laufmarke` (`38b6ce46`). Zuerst zusammenführen, dann hier weiterbauen. Achtung: Dort läuft `run` nach Ablauf der Frist **ohne** Sperre. Fürs Löschen des Kontos ist das gewollt, für den Abgleich ausgeschlossen; die Frist braucht also zwei Ausgänge.
 - **Kein** Vermerk «läuft» im Speicher: Er bliebe nach einem Absturz stehen. `halfway` in `kydon.sync.v1` ist keine Sperre.
 
 ## 3. Der Wächter muss alle zwölf Gegenproben finden
