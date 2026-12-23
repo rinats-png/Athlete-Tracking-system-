@@ -1,0 +1,112 @@
+# Einspielen: nur «Konto löschen» (Stufe 1, nur Betreiber)
+
+Erst nach deiner Freigabe. Ein Befehl, eine Funktion: `delete-account`. Keine App, keine Migration, ohne
+bestehende Abos kein Geheimnis.
+
+**Stand: `514f25d9`** (`cloud/b-funktionen-einspielen`). Unabhängig geprüft mit Ja für diese Stufe
+(`docs/sprint/GEGENPRUEFUNG-FUNKTIONEN.md` auf `cloud/s-supabase`, `ab8d3b38`), lokal mit nachgestelltem
+Stripe. Am gehosteten Projekt sind die Befehle **nicht ausprobiert** (geschrieben gegen die Hilfe der CLI 3.8.0).
+
+## 1. Vorbereiten
+
+```bash
+git fetch origin cloud/b-funktionen-einspielen
+git worktree add ../kydon-einspielen 514f25d9
+cd ../kydon-einspielen
+npx supabase@3.8.0 login
+npx supabase@3.8.0 link --project-ref <PROJEKT-REF>
+npx supabase@3.8.0 functions list      # gibt es delete-account schon? «Verify JWT» an oder aus? notieren
+```
+
+## 2. Sicherung (nur wenn `delete-account` in der Liste steht)
+
+```bash
+mkdir ../kydon-vorher && cd ../kydon-vorher
+npx supabase@3.8.0 init
+npx supabase@3.8.0 link --project-ref <PROJEKT-REF>
+npx supabase@3.8.0 functions download delete-account
+ls -R supabase/functions               # index.ts muss da sein
+cd ../kydon-einspielen
+```
+
+Steht sie in der Liste, aber die Sicherung gelingt nicht: nicht weitermachen.
+
+## 3. Zwei lesende Abfragen (SQL-Editor)
+
+```sql
+select to_regprocedure('public.delete_account_data(uuid)') as loeschfunktion;   -- darf nicht leer sein
+select status, count(*) from public.entitlements where stripe_subscription_id is not null group by status;
+```
+
+Liefert die zweite nichts, gibt es keine Abos. Sonst muss vorher `STRIPE_SECRET_KEY` als Secret gesetzt sein
+(`npx supabase@3.8.0 secrets list` zeigt nur Namen). War Stripe je eingerichtet, auch dort nachsehen.
+
+Was diese Fassung mit Abos tut:
+
+| Lage | Ergebnis |
+|---|---|
+| Kein Abo | löscht |
+| Abo `active`, `trialing`, `past_due` | beendet es sofort, ohne anteilige Erstattung, dann löschen |
+| dasselbe, `STRIPE_SECRET_KEY` fehlt | bricht ab, nichts gelöscht |
+| Abo `unpaid`, `paused`, `incomplete` | **löscht, das Abo bleibt bei Stripe**: von Hand beenden |
+
+## 4. Ein Befehl
+
+```bash
+npx supabase@3.8.0 functions deploy delete-account
+```
+
+War «Verify JWT» vorher aus, `--no-verify-jwt` anhängen (die Funktion prüft das Token selbst).
+
+## 5. Zwei Prüfungen, ohne ein Konto zu löschen
+
+**Massgeblich ist die Voranfrage mit `curl`:**
+
+```bash
+B=https://<PROJEKT-REF>.supabase.co/functions/v1
+O=https://baseline-diagnostics.netlify.app
+curl -si -X OPTIONS $B/delete-account -H "Origin: $O" -H 'Access-Control-Request-Method: POST' | grep -iE '^HTTP|access-control-allow'
+curl -s -w ' %{http_code}\n' -X POST $B/delete-account -H "Origin: $O"
+```
+
+Erwartet: erst 200 mit `authorization, x-client-info, apikey, content-type` und dem Ursprung der App, dann 401.
+
+Zusätzlich im Browser auf der App, **abgemeldet**, in der Konsole:
+
+```js
+await fetch('https://<PROJEKT-REF>.supabase.co/functions/v1/delete-account',
+  { method: 'POST', headers: { apikey: 'x', 'x-client-info': 'pruefung' } }).then(r => r.status)
+```
+
+401 heisst: Der Browser lässt die Anfrage durch. «TypeError: Failed to fetch» kann bei eingeschaltetem
+«Verify JWT» auch von der vorgeschalteten Schnittstelle kommen und trotzdem in Ordnung sein, wenn die
+Voranfrage oben stimmt. Kein echtes Konto zum Probelöschen benutzen.
+
+## 6. Zurück
+
+Gab es die Funktion vorher:
+
+```bash
+cd ../kydon-vorher && npx supabase@3.8.0 functions deploy delete-account
+```
+
+Gab es sie nicht:
+
+```bash
+npx supabase@3.8.0 functions delete delete-account
+```
+
+Gelöschte Konten und beendete Abos bleiben so.
+
+## Was die heute ausgelieferte App dazu anzeigt
+
+| Lage | Anzeige | Stimmt sie? |
+|---|---|---|
+| gelöscht | Konto gelöscht | ja |
+| 401 | Sitzung abgelaufen, neu anmelden | ja |
+| `billing_cancel_failed` | Löschen fehlgeschlagen, nichts entfernt | ja |
+| `delete_failed` | dieselbe | ja; war schon ein Abo beendet, bleibt es beendet |
+| `auth_delete_failed` | dieselbe | **nein**, die Daten sind weg |
+| gelöscht, aber die Antwort geht verloren | dieselbe; beim zweiten Anlauf «Sitzung abgelaufen» | **nein**, das Konto ist weg |
+
+Die beiden falschen Aussagen gibt es schon heute; behoben werden sie erst mit einer neuen App.
