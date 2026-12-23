@@ -1,0 +1,12 @@
+{
+ "schluessel": "e51a0453d0468ecf2b3c",
+ "commit": "e3d32da3",
+ "baum": "ab3dceca0a759b4b",
+ "projekt": "phone",
+ "tests": "tests/zz-gegen.spec.ts",
+ "umwelt": [],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "status": "läuft",
+ "am": "2026-12-23T18:14Z"
+}
