@@ -29,7 +29,7 @@ Eine unbeteiligte Prüfung hat die Zahlen an den Originalen nachgerechnet; die S
 ## Kein Wert
 
 - **Kampfsport, 22 Tests:** kein tragender Messfehler. Bester Kandidat für `gi_grip_hang` und die Judogi-Klimmzüge: 10.12659/AOB.883023 (n = 20, 24 h), Lizenz ungeklärt.
-- **Handballstudie 10.1016/j.jsams.2024.11.008:** Squat Jump und Counter Movement Jump wären fachlich mit Auflage brauchbar. Verzeichnisse nennen CC BY 4.0, das PDF «All rights are reserved»: nur Verweis, bis ein Mensch die Lizenzzeile auf der Verlagsseite angesehen hat.
+- **Handballstudie 10.1016/j.jsams.2024.11.008:** Squat Jump und Counter Movement Jump wären fachlich mit Auflage brauchbar. Verzeichnisse nennen CC BY 4.0, das PDF «All rights are reserved»: nur Verweis, bis ein Mensch die Lizenzzeile auf der Verlagsseite angesehen hat. Näheres: [HANDBALL-HOUTKAMP.md](../HANDBALL-HOUTKAMP.md).
 - **Sprint 10 und 20 m:** Start oder Auslösung der Zeit nicht beschrieben. **T-Test, Illinois, 5-10-5, 30 m, Medizinballstoss, Standweitsprung:** nichts Tragendes.
 - **Y-Balance der Beine:** Die einzige passende Studie ([10.3390/sports9070100](https://doi.org/10.3390/sports9070100)) widerspricht sich rechnerisch; je nach Rechenweg 2,21 bis 2,53 Prozentpunkte. In der Schlussprüfung abgelehnt.
 - **Übrige Beobachtungswerte** (FMS, Oberkörper-Y-Balance, SEBT, Storchenstand, Flamingo, Stabilitätsindex, Gelenksinn, Schulterverhältnis, Schulterblatt): nichts Tragendes.

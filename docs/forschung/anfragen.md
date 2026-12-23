@@ -22,7 +22,7 @@ Vor dem Versand zu entscheiden:
 | Ohne Anfrage gedeckt | SJFT männliche Junioren und Senioren (Meta-Analyse 2019, CC BY, [10.3390/sports7080194](https://doi.org/10.3390/sports7080194)) |
 | Andere Quellen | SJFT Frauen: [10.1519/jsc.0000000000000561](https://doi.org/10.1519/jsc.0000000000000561) (nicht gelesen, keine freie Lizenz). Judogi-Klimmzug: [10.1007/s11332-016-0331-8](https://doi.org/10.1007/s11332-016-0331-8) (nicht gelesen, nur Verlags-TDM) |
 
-Vor dem Versand: Kontaktweg der Redaktion und der korrespondierenden Person auf der Verlagsseite nachsehen.
+Kontaktweg der Redaktion: [Kontaktseite der Zeitschrift](https://e-jer.org/about/contact.php). Die korrespondierende Person steht auf der Artikelseite.
 
 ---
 
@@ -79,8 +79,8 @@ Yours faithfully,
 |---|---|
 | Veröffentlichung | Mayo Clin Proc 2015;90(11):1515–1523, [10.1016/j.mayocp.2015.07.026](https://doi.org/10.1016/j.mayocp.2015.07.026), PMID 26455884, PMC4919021 (Autorenmanuskript) |
 | Lizenz | keine Creative-Commons-Lizenz; Crossref nennt nur die TDM-Lizenz des Verlags |
-| Rechteinhaber | vermutlich Mayo Foundation for Medical Education and Research (Verlag: Elsevier) – **vor dem Versand auf der Verlagsseite prüfen** (das gelesene Autorenmanuskript enthält keinen Rechtevermerk) |
-| Empfänger | Genehmigungsweg «Permissions» auf der Artikelseite (Copyright Clearance Center/RightsLink) oder die Redaktion |
+| Rechteinhaber | Mayo Foundation for Medical Education and Research, verlegt von Elsevier; «All rights reserved» laut PubMed-Eintrag |
+| Empfänger | Genehmigungsweg «Permissions» auf der Artikelseite (Copyright Clearance Center/RightsLink); Anleitung: [Elsevier, Permissions](https://www.elsevier.com/about/policies-and-standards/copyright/permissions) |
 | Benötigt | Tab. 3, **nur die FRIEND-Werte** (Perzentile je Altersdekade und Geschlecht). Die Tabelle enthält daneben Werte der Cooper Clinic aus einer anderen Arbeit, für die eigene Rechte gelten |
 | Alternative ohne Anfrage | Loe et al. 2013, PLOS ONE, CC BY 4.0, [10.1371/journal.pone.0064319](https://doi.org/10.1371/journal.pone.0064319) (Norwegen; siehe [Dossier C01](dossiers/C01-ausdauer.md), dort F1) |
 | Hinweis | Es gibt eine neuere FRIEND-Fassung (2022, PMID 34809986, CC BY-NC-ND). Vor dem Versand entscheiden, ob die Anfrage diese statt oder neben 2015 betreffen soll |

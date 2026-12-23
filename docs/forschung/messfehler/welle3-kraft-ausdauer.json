@@ -2446,7 +2446,7 @@
    "gruppe": "M09",
    "status_bisher": "keine_quelle",
    "status": "nur_verweis",
-   "kurzbefund": "Laborsimulation mit 7 Männern (Taylor 2012), Lizenz strittig; keine Feldwiederholung.",
+   "kurzbefund": "Laborsimulation mit 7 Männern (Taylor 2012), Lizenz geklärt (CC BY 3.0); keine Feldwiederholung.",
    "gesucht": "Consensus, OpenAlex, Europe PMC: simulated sprint triathlon reliability",
    "eintraege": [
     {
@@ -2457,8 +2457,8 @@
       "zitat": "Taylor D, Smith MF, Vleck VE (2012). Reliability of performance and associated physiological responses during simulated sprint-distance triathlon. J Sci Cycling 1(1), 21-29 (jsc-journal.com/index.php/JSC/article/download/7/32)",
       "doi": "",
       "version": "Endfassung",
-      "lizenz": "widersprüchlich: PDF nennt CC BY 3.0, OpenAlex führt CC BY-NC",
-      "lizenz_beleg": "PDF-Fusszeile gegen OpenAlex; vorsichtshalber nur Verweis",
+      "lizenz": "CC BY 3.0 (Artikelseite, PDF und Richtlinien der Zeitschrift, 23.12.2026)",
+      "lizenz_beleg": "Artikelseite, PDF und Richtlinien der Zeitschrift nennen CC BY 3.0; nur OpenAlex führt CC BY-NC",
       "gelesen": "voll",
       "rueckzug_korrektur": "nicht geprüft (kein DOI gefunden)"
      },
@@ -2488,7 +2488,7 @@
      ],
      "lesestand": "Erstlesung",
      "traegt_urteil": false,
-     "grund": "Lizenz strittig, n unter 15, anderes Protokoll.",
+     "grund": "n unter 15, anderes Protokoll. Die Lizenz (CC BY 3.0) steht nicht mehr im Weg.",
      "app_wert": null,
      "geltung": {
       "geschlecht": "m",

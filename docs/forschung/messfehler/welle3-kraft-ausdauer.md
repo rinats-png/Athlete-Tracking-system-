@@ -34,7 +34,7 @@ Folge: Die App darf keinen Abstand als wissenschaftlich belegt ausgeben. Stellen
 
 - 10.1016/j.jsams.2026.03.021 (Schwimmen, Schwellengeschwindigkeit) wirkt nach der Kurzfassung passend. Der Verlag behält sich die maschinelle Auswertung vor; ein Mensch müsste den Text lesen.
 - 10.1016/j.bjpt.2017.09.008 (Rumpfbeuger-Halten) beschreibt das App-Protokoll, hat aber keine offene Lizenz.
-- Taylor 2012 (Triathlon): Die Lizenzangaben widersprechen sich, deshalb keine Zahlen.
+- Taylor 2012 (Triathlon): Lizenz am 23.12.2026 geklärt (CC BY 3.0). Trotzdem keine Zahlen: nur 7 Männer, Labor statt Feld.
 - `taaa_test` hat weiterhin keine Rechenregel.
 
 ## Tests mit neuen Einträgen
@@ -55,7 +55,7 @@ Folge: Die App darf keinen Abstand als wissenschaftlich belegt ausgeben. Stellen
 | `vt1_talk_test` | quelle_ungeprueft | nur_verweis | Ballweg 2013 jetzt frei lesbar (PMC), aber ohne freie Lizenz und auf dem Rad: nur Verweis. |
 | `marathon_finish_time` | keine_quelle | quelle_ungeprueft | Eine Arbeit zur Rennen-zu-Rennen-Streuung (Hopkins & Hewson 2001), nur Kurzfassung, nicht frei: keine Zahlen. |
 | `triathlon_olympic_time` | keine_quelle | nur_verweis | Nur Wettkampfschwankung (Paton & Hopkins 2005, ohne freie Lizenz); keine Testwiederholung. |
-| `triathlon_sprint_time` | keine_quelle | nur_verweis | Laborsimulation mit 7 Männern (Taylor 2012), Lizenz strittig; keine Feldwiederholung. |
+| `triathlon_sprint_time` | keine_quelle | nur_verweis | Laborsimulation mit 7 Männern (Taylor 2012), Lizenz geklärt (CC BY 3.0); keine Feldwiederholung. |
 | `submax_efficiency_bike` | keine_quelle | protokoll_abweichend | Keine Quelle für W/Schlag bei fester Leistung. Nur Herzfrequenz: Metaanalyse Mannschaftssport (Shushan 2023, CC BY) und Zinner 2023 (nur Verweis). |
 | `rope_skipping_3min` | keine_quelle | protokoll_abweichend | Chow 2023 (CC BY): 3 min nach maximalem 30-s-Test, 23 junge Erwachsene, SEM 32,9 Sprünge, MDC95 91 (Kampfrichter). Protokoll weicht ab: Vorbelastung, Atemgasgerät nur an Tag 2, Video-Zählung. |
 | `swim_100m` | keine_quelle | quelle_ungeprueft | Nur Kurzfassungen: Wettkampfschwankung (Stewart & Hopkins 2000) und Trainingstest ohne genannte Strecke (Alberty 2006). |
@@ -94,7 +94,7 @@ Folge: Die App darf keinen Abstand als wissenschaftlich belegt ausgeben. Stellen
 | `vt1_talk_test` | Ballweg J u. a. Reliability of the talk test as a surrogate of ventilatory and respiratory compensation thresholds. J Sports Sci Med 2013;12(3):610-611 (Leserbrief), PMC3772610  | volltext | keine freie Lizenz (© Journal of Sports Science and Medicine) | zwei | nur_verweis |
 | `marathon_finish_time` | Hopkins WG, Hewson DJ. Variability of competitive performance of distance runners. Med Sci Sports Exerc 2001;33(9):1588-1592 · 10.1097/00005768-200109000-00023 | abstract | keine freie Lizenz belegt | zwei | quelle_ungeprueft |
 | `triathlon_olympic_time` | Paton CD, Hopkins WG (2005). Competitive performance of elite Olympic-distance triathletes: reliability and smallest worthwhile enhancement. Sportscience 9, 1-5 (sportsci.org/jour/05/wghtri.htm)  | voll | keine freie Lizenz erkennbar (Copyright-Vermerk ©2005 auf der Seite) | Erstlesung | nur_verweis |
-| `triathlon_sprint_time` | Taylor D, Smith MF, Vleck VE (2012). Reliability of performance and associated physiological responses during simulated sprint-distance triathlon. J Sci Cycling 1(1), 21-29 (jsc-journal.com/index.php/JSC/article/download/7/32)  | voll | widersprüchlich: PDF nennt CC BY 3.0, OpenAlex führt CC BY-NC | Erstlesung | nur_verweis |
+| `triathlon_sprint_time` | Taylor D, Smith MF, Vleck VE (2012). Reliability of performance and associated physiological responses during simulated sprint-distance triathlon. J Sci Cycling 1(1), 21-29 (jsc-journal.com/index.php/JSC/article/download/7/32)  | voll | CC BY 3.0 (Artikelseite, PDF und Richtlinien der Zeitschrift, 23.12.2026) | Erstlesung | nur_verweis |
 | `submax_efficiency_bike` | Shushan T, Lovell R, Buchheit M, Scott TJ, Barrett S, Norris D, McLaren SJ (2023). Submaximal fitness test in team sports: a systematic review and meta-analysis of exercise heart rate measurement properties. Sports Med Open 9 · 10.1186/s40798-023-00564-w | voll | CC BY 4.0 | zwei | protokoll_abweichend |
 | `submax_efficiency_bike` | Zinner C, Gerspitzer A, Düking P, Boone J, Schiffer T, Holmberg HC, Sperlich B (2023). The magnitude and time-course of physiological responses to 9 weeks of incremental ramp testing. Scand J Med Sci Sports · 10.1111/sms.14347 | abstract | CC BY-NC-ND 4.0 | Erstlesung | nur_verweis |
 | `rope_skipping_3min` | Chow GCC, Sun F, Kam KWK, Kong YH, Zhang B (2023). Short vs. long bouts of all-out rope skipping: effects on metabolic and perceptual responses. Appl Sci 13(12), 7072 · 10.3390/app13127072 | voll | CC BY 4.0 | zwei | protokoll_abweichend |
