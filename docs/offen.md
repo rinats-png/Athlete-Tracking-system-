@@ -381,6 +381,8 @@ Umgesetzt nach [entscheidungen/LEISTUNGSBEWERTUNG.md](entscheidungen/LEISTUNGSBE
 |---|---|
 | Neue Regel im Prüfbogen U1 freigeben | fachliche Abnahme |
 | Die zwei Literaturwerte für den Messfehler (Burpees 3 min, 30-15 IFT) ergeben seit 23.12. kein Urteil mehr: Ein veröffentlichter Messfehler gilt nur bei bekanntem und passendem Messverfahren, bekannter Variante und Gruppe, und die App erfasst bei beiden Tests weder Verfahren noch Ausführung (Zweig `cloud/b-messfehler-verfahren`). Angaben erfassen oder Werte entfernen? | Koordination; Regel: Gegenprüfung |
+| Neuer Literaturwert Vertikalsprung (Reichhöhe), männlich, 16 bis 18 Jahre, Rugby: nur maschinell geprüft, nicht menschlich fachgeprüft | Gegenprüfung, dann fachliche Abnahme |
+| Messfehler für Sit-and-Reach, Schulter, Sprunggelenk und Countermovement Jump: nicht übernommen, Felder fehlen ([Liste](forschung/messfehler/EINBAU-MESSFEHLER.md)) | Schemaänderung nach Fassung 55 |
 | Vergleich mit Anforderungen einer Organisation: Der Schalter erscheint erst, wenn welche hinterlegt sind; heute gibt es keine | Betreiber (Festlegung «keine Dienststandards») |
 | Countermovement Jump: Literaturwert gilt für das Mittel der Versuche, die App nimmt den besten. 400 m Schwimmen: Bahnlänge wird nicht erfasst. Beide ohne Literaturgrenze | Entscheid zur Erfassung |
 | Ableseschritt je Test ist der Eingabeschritt, keine geprüfte Ablesegenauigkeit | Nachlesen an der Quelle |

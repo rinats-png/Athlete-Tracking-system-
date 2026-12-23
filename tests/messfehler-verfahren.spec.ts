@@ -13,7 +13,7 @@ import type { StoredResult } from '../src/lib/store/localStore'
  */
 
 const entry = (over: Partial<PublishedError> = {}): PublishedError => ({
-  id: 'erfunden', testSlug: 'vertical_jump_reach', sem: 1, review: 'zweitgelesen', sample: 40, minEarlier: 2,
+  id: 'erfunden', testSlug: 'vertical_jump_reach', sem: 1, review: 'zweitgelesen', expertReviewed: false, sample: 40, minEarlier: 2,
   procedure: { method: 'reach_height', variant: { takeOff: 1 }, bestOf: 2 },
   group: { sex: 'male', ageMin: 16, ageMax: 18, levels: ['advanced'], disciplineIds: ['rugby'] },
   source: { title: 'Erfundener Eintrag für die Prüfung', doi: '10.0/0', license: 'CC BY 4.0' },
@@ -91,6 +91,19 @@ test.describe('Gruppe', () => {
     ['Niveau unbekannt', { mainSport: undefined }], ['Niveau abweichend', { mainSport: { performanceLevel: 'recreational' } as RatingContext['mainSport'] }],
   ]
   for (const [name, over] of cases) test(`${name}: kein Urteil`, () => expect(judge({}, { context: player(over) })).toMatchObject(none))
+})
+
+test('Reichhöhe im Bestand: gilt für die Gruppe der Quelle, sonst für niemanden', () => {
+  const at = (all: Over = {}, context = player()) => judge(all, { context, published: PUBLISHED_ERRORS })
+  // 1,96 · √2 · 0,97 = 2,69 cm; 45 auf 50 cm liegt darüber.
+  expect(at()).toMatchObject({ verdict: 'better', literature: { id: 'reach_chiwaridzo_2021', sample: 41 } })
+  expect(at().detectable!).toBeCloseTo(2.69, 2)
+  expect(at({ method: 'contact_mat' }), 'Matte').toMatchObject(none)
+  expect(at({ values: { takeOff: 2 } }), 'Anlaufschritt').toMatchObject(none)
+  expect(at({}, player({ sex: 'female' })), 'Frau').toMatchObject(none)
+  expect(at({}, player({ birthDate: '2011-06-01' })), '14 Jahre').toMatchObject(none)
+  expect(at({}, player({ birthDate: '2000-06-01' })), '25 Jahre').toMatchObject(none)
+  expect(at({}, player({ disciplineIds: ['football'] })), 'Fussball').toMatchObject(none)
 })
 
 test('Bestand: jeder Eintrag kann greifen oder ist ausdrücklich als nicht erfassbar geführt', () => {

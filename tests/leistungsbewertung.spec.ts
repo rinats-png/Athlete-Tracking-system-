@@ -261,13 +261,14 @@ test.describe('Belastbar nur mit Grundlage', () => {
       expect(e.source.doi, e.id).toMatch(/^10\./)
       expect(e.source.license, e.id).toBe('CC BY 4.0')
       expect(e.sample, e.id).toBeGreaterThan(0)
+      expect(e.expertReviewed, e.id).toBe(false)
       for (const lang of ['de', 'en', 'fr', 'es', 'sv', 'da', 'nb', 'nl']) {
         const texts = JSON.parse(readFileSync(`src/i18n/${lang}.extra.json`, 'utf8')) as { development: { literature: Record<string, string> } }
         expect(texts.development.literature[e.id], `${lang} ${e.id}`).toContain(String(e.sample))
       }
     }
     // Geprüft und weggelassen: anderes Verfahren bzw. fehlende Bahnlänge.
-    expect(PUBLISHED_ERRORS.map((e) => e.testSlug).sort()).toEqual(['burpee_test_3min', 'ift_30_15'])
+    expect(PUBLISHED_ERRORS.map((e) => e.testSlug).sort()).toEqual(['burpee_test_3min', 'ift_30_15', 'vertical_jump_reach'])
   })
 
   test('die Rechnung von Hand: 100, 101, 100, 101, dann 106', () => {
