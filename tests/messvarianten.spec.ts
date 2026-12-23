@@ -81,7 +81,7 @@ const PFLICHT: Record<string, Record<string, number>> = {
   swim_100m_breaststroke: { poolLengthM: 25 },
   swim_100m_butterfly: { poolLengthM: 25 },
   farmers_carry: { loadKg: 60 },
-  strength_10rm: { pressExercise: 1 },
+  strength_10rm: { squatExercise: 1, pressExercise: 1 },
 }
 
 test.describe('Fachlogik', () => {

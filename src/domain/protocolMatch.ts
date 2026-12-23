@@ -150,7 +150,7 @@ export function incomparableReason(result: Pick<StoredResult, 'testSlug' | 'valu
   if (result.testSlug === 'fv_profile_jump') return 'quality.fvUncertain'
   // Summe zweier gewählter Übungen: ohne beide Angaben oder mit «andere» ist unbekannt, was addiert wurde.
   const { squatExercise, pressExercise } = result.values ?? {}
-  if (result.testSlug === 'strength_10rm' && (![1, 2, 3].includes(squatExercise) || pressExercise !== 1)) return 'quality.exerciseUnknown'
+  if (result.testSlug === 'strength_10rm' && (![1, 2, 3].includes(squatExercise) || ![1, 3, 4].includes(pressExercise))) return 'quality.exerciseUnknown'
   return impossibleEntry(result.testSlug, result.values ?? {})?.messageKey ?? null
 }
 

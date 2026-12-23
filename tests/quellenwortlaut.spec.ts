@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { fuelRuleFor } from '../src/domain/fuel'
 import { heldRules, libraryPlanUsable, materializePlan } from '../src/domain/library'
 import type { ExerciseText, LibraryExercise, MethodRule, PlanWeek, ProgramIndex } from '../src/domain/libraryTypes'
+import { withheldReason } from '../src/domain/withheldPlans'
 import { exportPlan, importPlan } from '../src/domain/planFile'
 import { specificityFor } from '../src/domain/trainingRules'
 import { TRAINING_RULES } from '../src/data/trainingRules'
@@ -18,35 +19,36 @@ const read = <T,>(f: string) => JSON.parse(readFileSync(new URL(f, dir), 'utf8')
 const index = read<ProgramIndex>('programIndex.json')
 const exercises = read<LibraryExercise[]>('exerciseRegistry.json')
 const rule = (id: string) => index.methodRules.find((r) => r.rule_id === id) as MethodRule
-const PEAK = 'PLN_PL_PEAK_8W'
-const plan = index.plans.find((p) => p.plan_id === PEAK)!
+// Nicht der Peaking-Plan: der ist zurückgehalten (`withheldPlans.ts`) und fehlt ohnehin.
+const OFFSEASON = 'PLN_PL_OFFSEASON_10W'
+const plan = index.plans.find((p) => p.plan_id === OFFSEASON)!
 const NOW = '2026-12-23T10:00:00.000Z'
 
 /** Sperrtechnik an einem gesetzten Eintrag; ausgeliefert ist die Liste leer. */
 const held: ProgramIndex = {
   ...index,
-  methodRules: index.methodRules.map((r) => (r.rule_id === 'MR_TS2' ? { ...r, review_hold: { since: '2026-12-23', reason: 'Prüffall' } } : r)),
+  methodRules: index.methodRules.map((r) => (r.rule_id === 'MR_TS19' ? { ...r, review_hold: { since: '2026-12-23', reason: 'Prüffall' } } : r)),
 }
 
 test.describe('Zurückgehaltene Regeln', () => {
-  test('ausgeliefert ist keine Regel zurückgehalten; der Peaking-Plan steht in der Vorschau, ungeprüft', () => {
+  test('ausgeliefert ist keine Regel zurückgehalten; der Offseason-Plan steht in der Vorschau, ungeprüft', () => {
     expect(index.methodRules.filter((r) => r.review_hold)).toEqual([])
     expect(libraryPlanUsable(plan, index.methodRules, 'preview')).toBe(true)
     expect(libraryPlanUsable(plan, index.methodRules, 'live')).toBe(false)
-    expect(rule('MR_TS2').review_status).toBe('DRAFT_UNREVIEWED')
+    expect(rule('MR_TS19').review_status).toBe('DRAFT_UNREVIEWED')
   })
 
   test('mit Eintrag fehlt jeder Plan mit der Regel in jedem Bau, alle anderen bleiben', () => {
-    expect(heldRules(plan, held.methodRules)).toEqual(['MR_TS2'])
+    expect(heldRules(plan, held.methodRules)).toEqual(['MR_TS19'])
     for (const p of index.plans) {
-      const uses = p.method_rule_ids.includes('MR_TS2')
-      expect(libraryPlanUsable(p, held.methodRules, 'preview'), p.plan_id).toBe(!uses)
+      const uses = p.method_rule_ids.includes('MR_TS19')
+      expect(libraryPlanUsable(p, held.methodRules, 'preview'), p.plan_id).toBe(!uses && !withheldReason(p.plan_id))
       if (uses) expect(libraryPlanUsable(p, held.methodRules.map((r) => ({ ...r, review_status: 'REVIEWED' as const })), 'live'), p.plan_id).toBe(false)
     }
   })
 
   test('mit Eintrag auch über Datei, Vorlage oder Zuweisung nicht neu zu übernehmen, ohne schon', () => {
-    const weeks = read<PlanWeek[]>(`plans/${PEAK}.json`)
+    const weeks = read<PlanWeek[]>(`plans/${OFFSEASON}.json`)
     const file = exportPlan(materializePlan(plan, weeks, index, exercises, { id: 'b', startDay: '2026-12-21', now: NOW, disciplineId: null }))
     const take = (ix: ProgramIndex) => importPlan(file, { newId: () => 'x', now: NOW, startDay: '2026-12-21', disciplineId: null, family: null, trainingAgeYears: null, mode: 'preview', library: { plan, weeks, index: ix, exercises } })
     expect(take(held)).toEqual({ ok: false, error: 'unreviewed' })
@@ -58,14 +60,14 @@ test.describe('Zurückgehaltene Regeln', () => {
     expect(src).toContain('heldRules(plan, input.rules).length')
   })
 
-  test('Bildschirm: der Peaking-Plan nennt «verwandt», Reichweite der Quelle und KYDON-Festlegung', async ({ page }) => {
+  test('Bildschirm: der Offseason-Plan nennt «verwandt», Reichweite der Quelle und KYDON-Festlegung', async ({ page }) => {
     test.skip(!PLAN_ON, PLAN_OFF_REASON)
     test.skip(PLAN_LIVE, 'Ungeprüfte Programme stehen nur in der Vorschau')
     await openDemo(page)
-    await page.goto(`/plan/programme/${PEAK}`, { waitUntil: 'domcontentloaded' })
-    const box = page.getByTestId('prog-rule-MR_TS2')
+    await page.goto(`/plan/programme/${OFFSEASON}`, { waitUntil: 'domcontentloaded' })
+    const box = page.getByTestId('prog-rule-MR_TS21')
     await expect(box).toBeAttached()
-    await expect(box).toContainText('vor allem für Blockfolgen mit mehreren Zielen')
+    await expect(box).toContainText('Die Last nach Anstrengungsgefühl')
     await expect(box).toContainText('Volltext nicht geprüft')
     await expect(box).toContainText('hat KYDON festgelegt')
     await expect(box).toContainText('verwandt', { ignoreCase: true })
