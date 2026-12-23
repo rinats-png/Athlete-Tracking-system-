@@ -344,7 +344,7 @@ test.describe('Bauprüfung der Referenzstände', () => {
     pruefeStaende({ version: REFERENCE_VERSION, aktiv: REFERENCES, staende: REFERENZSTAENDE, archiv: ARCHIVED_REFERENCES, zurueckgezogen: WITHDRAWN_REFERENCES, ...over }).join('\n')
   const NEU = '2099-01-01'
   /** Eine Regel ohne frühere Fassung im Archiv. */
-  const STANDREGEL = 'bjj-sprung-male'
+  const STANDREGEL = REFERENCES.find((e) => ruleIdOf(e) === e.id && !ARCHIVED_REFERENCES.some((a) => a.entry.id === e.id))!.id!
   const alt = REFERENCES.find((e) => e.id === STANDREGEL)!
   const geaendert = REFERENCES.map((e) => (e === alt ? { ...e, ageMax: 11 } : e))
   const entfernt = REFERENCES.filter((e) => e !== alt)
