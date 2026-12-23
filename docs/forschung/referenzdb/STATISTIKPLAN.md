@@ -328,3 +328,14 @@ Stufen nach Nachtrag 11. Bis zur unabhängigen Prüfung wird nichts übergeben.
   - Der Artikel zeigt, dass der Index die Ausdauer schlecht einteilt. Der Vergleich darf nicht als Fitnessurteil dargestellt werden.
 - **Keine dieser Gruppen** taugt als Vergleich für Kampfsportler oder Leistungssportler. Das steht in jeder Gruppe.
 - **Nach der Prüfung (Ergebnisse bekannt):** Nachtrag 7 hatte die Laufquelle als nicht passend ausgeschlossen; Nachtrag 14 hob das ohne Begründung auf. Der Ausschluss gilt wieder. Keine Regel wurde geändert. Ergebnis und Vorschlag zur Rundungsregel: [PRUEFUNG.md](PRUEFUNG.md) §8.
+
+**15, 23.12.2026, vor der Rechnung.** Illinois-Test, `fussballerinnen-pmc13836736` (10.7717/peerj.21974). Bekannt waren: die gedruckten Werte der Quelle (96 Personen, Mittel 18,01 s, Standardabweichung 0,71 s,
+Alter 14,25 ± 0,66 Jahre), die Spaltennamen und dass jede Spalte 96 Einträge hat. Nicht bekannt: Median, Spanne, Verteilung.
+
+- Spalte `Illinois test`, Tabellenblatt der Rohdatei, eine Zeile je Spielerin. Nur dieser Test; alle anderen Spalten bleiben ungenutzt, ausser `Years` für die Altersspanne und `Player` zum Zählen doppelter Kennungen.
+- **Eine Gruppe**, keine Aufteilung nach Alter: weiblich, U15. Doppelte Kennungen und vollständig gleiche Zeilen (ohne Kennung) zählen einmal. Plausibel: 10 bis 40 s wie in der App. Schritt 0,01 s.
+- Ausgegeben wird bei 50 bis 119 Personen nur der Median mit 95-%-Intervall (§4, Nachtrag 11). Kein Wert bei halber Intervallbreite über 15 % des Medians (Nachtrag 12).
+- **Altersgrenze 13 bis 15 Jahre:** Mittel ± 2 Standardabweichungen (12,93 bis 15,57), auf ganze Jahre nach innen. Das ist eine Festlegung von KYDON. Weicht die Spalte `Years` davon ab, wird das im Bericht genannt, die Grenze aber nicht erweitert.
+- Prüfrechnung: Mittel und Standardabweichung gegen die gedruckten Werte. Weicht das gerundete Mittel um mehr als 0,01 s oder die Streuung um mehr als 0,01 s ab, wird die Gruppe zurückgestellt.
+- `variante`: Der Artikel nennt Lichtschranke und Start auf ein Signal, aber nicht, wodurch die Zeit beginnt (Signal oder Durchgang). Ein unklarer Ablauf gilt nie als `direkt` (§9).
+- Beschriftung: «U15-Fussballerinnen, Bosnien und Herzegowina». Kein Rang, keine Stufe, kein «besser» oder «schlechter» gegen die Gruppe.
