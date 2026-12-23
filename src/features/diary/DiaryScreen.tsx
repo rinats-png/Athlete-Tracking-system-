@@ -390,7 +390,7 @@ export function DiaryScreen() {
                   )}
                 </div>
               )}
-              <div className="flex gap-2 sm:col-span-2">
+              <div className="flex flex-wrap gap-2 sm:col-span-2">
                 <Button variant="primary" size="sm" disabled={rpe == null} onClick={addSession}>
                   <Plus size={14} aria-hidden />
                   {t('diary.sessions.add')}

@@ -146,8 +146,8 @@ export function RemindersScreen() {
           ) : (
             <ul className="divide-y divide-line">
               {overdue.map((d) => (
-                <li key={d.slug} className="flex items-center justify-between gap-3 px-4 py-2.5">
-                  <span className="text-[13px]">
+                <li key={d.slug} className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5">
+                  <span className="min-w-0 text-[13px]">
                     {t('reminders.overdueLine', {
                       test: pick(getTest(d.slug)?.name, locale) ?? d.slug,
                       weeks: Math.floor((d.overdueDays + d.intervalDays) / 7),

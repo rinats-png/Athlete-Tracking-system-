@@ -403,7 +403,7 @@ function FuelPlanPanel({ day, weightKg }: { day: string; weightKg: number | null
     <Panel className="mb-4" data-testid="fuel-plan">
       <PanelHeader title={t('fueling.plan.title')} subtitle={t('fueling.plan.why')} />
       <div className="grid gap-3 px-4 py-3 sm:grid-cols-2">
-        <div role="group" aria-label={t('fueling.plan.kind')} className="flex gap-2 sm:col-span-2">
+        <div role="group" aria-label={t('fueling.plan.kind')} className="flex flex-wrap gap-2 sm:col-span-2">
           {(['training', 'race'] as const).map((k) => (
             <Button key={k} variant={kind === k ? 'primary' : 'outline'} size="sm" aria-pressed={kind === k} onClick={() => setKind(k)}>
               {t(`fueling.plan.kinds.${k}`)}

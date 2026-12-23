@@ -92,7 +92,7 @@ export function PlanPreviewScreen() {
         <div className="space-y-4 px-4 pb-4">
           <label className="block text-[13px]">
             <span className="label-tag">{t('plan.phase.label')}</span>
-            <select data-testid="plan-phase" value={phase} onChange={(e) => setPhase(e.target.value as Phase)} className="mt-1.5 block min-h-11 rounded-md border border-line bg-surface px-3 text-[16px]">
+            <select data-testid="plan-phase" value={phase} onChange={(e) => setPhase(e.target.value as Phase)} className="mt-1.5 block min-h-11 max-w-full rounded-md border border-line bg-surface px-3 text-[16px]">
               {PHASES.map((p) => (
                 <option key={p} value={p}>
                   {t(`plan.phase.${p}`)}
