@@ -144,8 +144,9 @@ Regel: nie «erledigt», solange etwas übrig ist; nie «fehlgeschlagen», wenn 
 | Abo nicht sicher beendet | `billing_cancel_failed` | Konto besteht, Abo genannt | Browser, Ersatzdienste |
 | Fachdaten scheitern (eine Transaktion) | `delete_failed` | «Dein Konto besteht noch» | Browser |
 
-Gemessen vorher: Nach `auth_delete_failed` lud der automatische Abgleich die gelöschten Daten wieder hoch. Die
-ausgelieferte App tut das weiterhin, bis eine neue App eingespielt ist.
+Gemessen vorher, an der Oberfläche des Arbeitsstands: Nach `auth_delete_failed` lud der automatische Abgleich die
+gelöschten Daten wieder hoch. Die **ausgelieferte** App lädt nicht von selbst hoch, sondern nur auf Knopfdruck
+(Fremdprüfung, B6); dort gelangen die Daten erst damit wieder auf den Server.
 
 **Was bleibt:**
 

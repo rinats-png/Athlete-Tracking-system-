@@ -32,12 +32,26 @@ cd ../kydon-einspielen
 
 Steht sie in der Liste, aber die Sicherung gelingt nicht: nicht weitermachen.
 
-## 3. Zwei lesende Abfragen (SQL-Editor)
+## 3. Drei lesende Abfragen (SQL-Editor)
 
 ```sql
 select to_regprocedure('public.delete_account_data(uuid)') as loeschfunktion;   -- darf nicht leer sein
 select status, count(*) from public.entitlements where stripe_subscription_id is not null group by status;
 ```
+
+Dritte Abfrage: **Gibt es Teams mit Mitgliedern?**
+
+```sql
+select to_regclass('public.team_members') as teamtabelle;   -- leer: keine Teams möglich, weiter
+select t.id as team, count(*) as mitglieder
+  from public.teams t join public.team_members m on m.team_id = t.id and m.user_id <> t.owner_id
+ group by t.id;                                              -- nur ausführen, wenn die Tabelle da ist
+```
+
+**Liefert die Abfrage eine Zeile: nicht einspielen, sondern melden.** Löscht ein Teaminhaber mit dieser Fassung
+sein Konto, geschieht das ohne Hinweis, und beim nächsten Abgleich ist der Teambestand auch auf den Geräten der
+Mitglieder weg. Heute verhindert das nur, dass die Anfrage aus dem Browser gar nicht durchgeht. Die Abfrage zeigt
+den Stand beim Einspielen; ein später gegründetes Team ist davon nicht erfasst.
 
 Liefert die zweite nichts, gibt es keine Abos. Sonst muss vorher `STRIPE_SECRET_KEY` als Secret gesetzt sein
 (`npx supabase@3.8.0 secrets list` zeigt nur Namen). War Stripe je eingerichtet, auch dort nachsehen.
@@ -85,11 +99,16 @@ Voranfrage oben stimmt. Kein echtes Konto zum Probelöschen benutzen.
 
 ## 6. Zurück
 
+**Der Rückweg sperrt das Löschen wieder ganz:** Danach kann wie heute niemand sein Konto in der App löschen.
+
 Gab es die Funktion vorher:
 
 ```bash
 cd ../kydon-vorher && npx supabase@3.8.0 functions deploy delete-account
 ```
+
+War «Verify JWT» vorher aus, auch hier `--no-verify-jwt` anhängen. Läuft auf deinem Rechner kein Docker, zusätzlich
+`--use-api` anhängen (gilt ebenso für den Befehl in Schritt 4).
 
 Gab es sie nicht:
 
@@ -107,7 +126,7 @@ Gelöschte Konten und beendete Abos bleiben so.
 | 401 | Sitzung abgelaufen, neu anmelden | ja |
 | `billing_cancel_failed` | Löschen fehlgeschlagen, nichts entfernt | ja |
 | `delete_failed` | dieselbe | ja; war schon ein Abo beendet, bleibt es beendet |
-| `auth_delete_failed` (jetzt erst nach drei Versuchen) | dieselbe; die App kann die Daten danach wieder hochladen | **nein**: gleich noch einmal löschen |
+| `auth_delete_failed` (jetzt erst nach drei Versuchen) | dieselbe; wird danach von Hand hochgeladen, liegen die Daten wieder auf dem Server | **nein**: gleich noch einmal löschen |
 | gelöscht, aber die Antwort geht verloren | dieselbe; beim zweiten Anlauf «Sitzung abgelaufen» | **nein**, das Konto ist weg |
 
 Die beiden falschen Aussagen gibt es schon heute; behoben werden sie erst mit einer neuen App.
