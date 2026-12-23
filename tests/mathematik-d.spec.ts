@@ -671,8 +671,12 @@ const result = (slug: string, day: string, score: number | null = 100, o: Record
   ({ id: `${slug}-${day}`, testSlug: slug, performedAt: `${day}T12:00:00.000Z`, createdAt: `${day}T12:00:00.000Z`, values: {}, metrics: {}, score, protocol: null, context: null, note: '', attempts: [], ...o }) as never
 const profile = (o: Record<string, unknown> = {}) => ({ sex: 'male', birthDate: '1995-01-01', weeklyTarget: { sessions: null, loadAU: null }, reminderIntervalDays: {}, remindersEnabled: true, disciplineId: null, additionalDisciplineIds: [], goalKey: null, competition: null, ...o })
 
+/** Ortszeit statt UTC: D-20, D-25 und D-26 zählen Kalendertage, der Tag muss in jeder Zeitzone derselbe sein. */
+const mittags = (day: string) => new Date(`${day}T12:00:00`).toISOString()
+const amOrtstag = (slug: string, day: string) => result(slug, day, 100, { performedAt: mittags(day), createdAt: mittags(day) })
+
 test('D-20 Montagsbericht: Wettkampf-Countdown, nächste Messung, leerer Befund', () => {
-  const asOf = new Date('2026-04-15T12:00:00Z')
+  const asOf = new Date('2026-04-15T12:00:00')
   for (const days of [0, 1, 40, 200]) {
     const b = mondayBrief({ athlete: { profile: profile({ competition: { name: 'W', on: add(TODAY, days) } }), results: [], workouts: [], diary: [] } as never, reminders: { remindersEnabled: true, reminderIntervalDays: {} } }, asOf)
     const all = JSON.stringify(b)
@@ -680,7 +684,7 @@ test('D-20 Montagsbericht: Wettkampf-Countdown, nächste Messung, leerer Befund'
   }
   const past = mondayBrief({ athlete: { profile: profile({ competition: { name: 'W', on: add(TODAY, -1) } }), results: [], workouts: [], diary: [] } as never, reminders: { remindersEnabled: true, reminderIntervalDays: {} } }, asOf)
   expect(JSON.stringify(past)).not.toContain('countdown')
-  const due = mondayBrief({ athlete: { profile: profile(), results: [result('standing_broad_jump', add(TODAY, -50))], workouts: [], diary: [] } as never, reminders: { remindersEnabled: true, reminderIntervalDays: {} } }, asOf)
+  const due = mondayBrief({ athlete: { profile: profile(), results: [amOrtstag('standing_broad_jump', add(TODAY, -50))], workouts: [], diary: [] } as never, reminders: { remindersEnabled: true, reminderIntervalDays: {} } }, asOf)
   // 50 Tage seit der Messung, Intervall 42 Tage: 8 Tage überfällig
   expect(JSON.stringify(due)).toMatch(/nextOverdue.*?"days":8\b/)
   const none = mondayBrief({ athlete: { profile: profile(), results: [], workouts: [], diary: [] } as never, reminders: { remindersEnabled: true, reminderIntervalDays: {} } }, asOf)
@@ -807,7 +811,7 @@ test('D-24 Tempo und Perzentil von 100', () => {
 
 test('D-25 Begrenzer, Stärken, nächster Termin, Empfehlungen', () => {
   const r = rng(125)
-  const asOf = new Date('2026-04-15T12:00:00Z')
+  const asOf = new Date('2026-04-15T12:00:00')
   for (let n = 0; n < 200; n++) {
     const axes = Array.from({ length: int(r, 2, 8) }, (_, i) => ({ axisId: `x${i}`, dimension: null, score: int(r, 0, 1000) / 10, testCount: int(r, 1, 4) }))
     const own = axes.map((a) => ({ id: a.axisId, gap: r1(a.score - (sum(axes.map((b) => b.score)) - a.score) / (axes.length - 1)), m: a.testCount }))
@@ -828,9 +832,9 @@ test('D-25 Begrenzer, Stärken, nächster Termin, Empfehlungen', () => {
     expect([a.date, a.overdue, a.basis]).toEqual([add(day, interval), add(day, interval) < TODAY, 'last_assessment'])
   }
   expect(nextAssessment([], [], asOf).basis).toBe('none')
-  expect(nextAssessment([], [result('plank_hold', '2026-01-15')], asOf)).toMatchObject({ date: add('2026-01-15', 90), basis: 'last_result', overdue: false })
-  expect(nextAssessment([], [result('plank_hold', '2026-01-14')], asOf).overdue).toBe(true)
-  const rec = recommendations([], [result('standing_broad_jump', add(TODAY, -120)), result('sprint_10m', add(TODAY, -119))], { sex: null, birthDate: null }, asOf)
+  expect(nextAssessment([], [amOrtstag('plank_hold', '2026-01-15')], asOf)).toMatchObject({ date: add('2026-01-15', 90), basis: 'last_result', overdue: false })
+  expect(nextAssessment([], [amOrtstag('plank_hold', '2026-01-14')], asOf).overdue).toBe(true)
+  const rec = recommendations([], [amOrtstag('standing_broad_jump', add(TODAY, -120)), amOrtstag('sprint_10m', add(TODAY, -119))], { sex: null, birthDate: null }, asOf)
   expect(rec[0].kind).toBe('add_profile_data')
   expect(rec.filter((x) => x.kind === 'retest_stale').map((x) => x.values.days)).toEqual([120])
   expect(rec.map((x) => x.priority)).toEqual([...rec.map((x) => x.priority)].sort((a, b) => a - b))
@@ -846,19 +850,19 @@ test('D-26 Erinnerungen: Fälligkeit, Überfälligkeit, Intervallvorschlag', () 
   for (let n = 0; n < 200; n++) {
     const last = add('2025-01-01', int(r, 0, 400))
     const interval = int(r, 1, 730)
-    const res = [result('plank_hold', add(last, -20)), result('plank_hold', last)]
+    const res = [amOrtstag('plank_hold', add(last, -20)), amOrtstag('plank_hold', last)]
     const now = add(last, int(r, 0, 800))
-    const d = dueTests(res, { remindersEnabled: true, reminderIntervalDays: { plank_hold: interval } }, new Date(`${now}T12:00:00Z`))
+    const d = dueTests(res, { remindersEnabled: true, reminderIntervalDays: { plank_hold: interval } }, new Date(`${now}T12:00:00`))
     expect(d).toHaveLength(1)
     expect([d[0].dueOn, d[0].overdueDays]).toEqual([add(last, interval), jdn(now) - jdn(last) - interval])
-    expect(overdueTests(res, { remindersEnabled: true, reminderIntervalDays: { plank_hold: interval } }, new Date(`${now}T12:00:00Z`)).length).toBe(jdn(now) - jdn(last) >= interval ? 1 : 0)
-    expect(overdueTests(res, { ...settings, remindersEnabled: false }, new Date(`${now}T12:00:00Z`))).toEqual([])
+    expect(overdueTests(res, { remindersEnabled: true, reminderIntervalDays: { plank_hold: interval } }, new Date(`${now}T12:00:00`)).length).toBe(jdn(now) - jdn(last) >= interval ? 1 : 0)
+    expect(overdueTests(res, { ...settings, remindersEnabled: false }, new Date(`${now}T12:00:00`))).toEqual([])
   }
   for (let n = 0; n < 200; n++) {
     let day = '2024-01-01'
     const days = [day]
     for (let i = 0; i < int(r, 0, 8); i++) days.push((day = add(day, int(r, 1, 400))))
-    const res = days.map((d) => result('plank_hold', d))
+    const res = days.map((d) => amOrtstag('plank_hold', d))
     const gaps = days.slice(1).map((d, i) => jdn(d) - jdn(days[i]))
     const own = days.length < 3 ? null : Math.round(Math.min(180, Math.max(14, med(gaps))))
     expect(suggestedIntervalDays(res, 'plank_hold')).toBe(own)
