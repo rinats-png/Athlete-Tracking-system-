@@ -793,6 +793,7 @@
     "scaleLabel": "Vurderingsskala",
     "ruleWithdrawn": "Regelen er trukket tilbake",
     "ruleRecalculated": "Vurderingen er beregnet på nytt",
+    "stateMissing": "Ingen tidligere referansestand lagret",
     "orientationRange": "{{range}} · bare til orientering"
   },
   "overview": {

@@ -793,6 +793,7 @@
     "scaleLabel": "Échelle de classement",
     "ruleWithdrawn": "Règle retirée",
     "ruleRecalculated": "Évaluation recalculée",
+    "stateMissing": "Aucun état antérieur des références enregistré",
     "orientationRange": "{{range}} · orientation seulement"
   },
   "overview": {

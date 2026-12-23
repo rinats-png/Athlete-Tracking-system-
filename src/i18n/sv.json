@@ -793,6 +793,7 @@
     "scaleLabel": "Klassningsskala",
     "ruleWithdrawn": "Regeln har dragits tillbaka",
     "ruleRecalculated": "Bedömningen har räknats om",
+    "stateMissing": "Inget tidigare referensläge sparat",
     "orientationRange": "{{range}} · endast orientering"
   },
   "overview": {

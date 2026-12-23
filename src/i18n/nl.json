@@ -793,6 +793,7 @@
     "scaleLabel": "Classificatieschaal",
     "ruleWithdrawn": "Regel ingetrokken",
     "ruleRecalculated": "Beoordeling opnieuw berekend",
+    "stateMissing": "Geen eerdere referentiestand opgeslagen",
     "orientationRange": "{{range}} · alleen ter oriëntatie"
   },
   "overview": {

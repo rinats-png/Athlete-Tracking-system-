@@ -1116,6 +1116,7 @@
     "formerGroup": "Damals verglichen mit: {{group}}.",
     "formerRating": "Damalige Einordnung: {{rating}}.",
     "stampMissing": "Zu dieser Messung ist kein früherer Referenzstand gespeichert. Der Vergleich folgt dem heutigen Stand ({{current}}).",
+    "stampState": "Einordnung nach Referenzstand vom {{version}}.",
     "targetLineClose": "Für «{{level}}» verlangt diese Referenz {{value}}. Der Abstand zu deinem Wert ist kleiner als die angezeigte Genauigkeit.",
     "ageRecalculated": "{{metric}}: mit dem Alter am Messdatum ({{age}} Jahre) neu berechnet. Gespeichert ist {{value}}.",
     "ageAdded": "{{metric}}: mit dem Alter am Messdatum ({{age}} Jahre) berechnet. Beim Speichern gab es keinen Wert.",

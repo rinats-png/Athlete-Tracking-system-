@@ -793,6 +793,7 @@
     "scaleLabel": "Escala de valoración",
     "ruleWithdrawn": "Regla retirada",
     "ruleRecalculated": "Valoración recalculada",
+    "stateMissing": "Sin estado de referencias anterior guardado",
     "orientationRange": "{{range}} · solo orientación"
   },
   "overview": {

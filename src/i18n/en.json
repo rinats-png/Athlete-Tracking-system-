@@ -793,6 +793,7 @@
     "scaleLabel": "Rating scale",
     "ruleWithdrawn": "Rule withdrawn",
     "ruleRecalculated": "Rating recalculated",
+    "stateMissing": "No earlier reference state saved",
     "orientationRange": "{{range}} · orientation only"
   },
   "overview": {

@@ -1116,6 +1116,7 @@
     "formerGroup": "Dengang sammenlignet med: {{group}}.",
     "formerRating": "Vurderingen dengang: {{rating}}.",
     "stampMissing": "Der er ikke gemt en tidligere referencestand for denne måling. Sammenligningen følger den nuværende stand ({{current}}).",
+    "stampState": "Vurdering efter referencestanden fra {{version}}.",
     "targetLineClose": "For “{{level}}” kræver denne reference {{value}}. Afstanden til din værdi er mindre end den viste nøjagtighed.",
     "ageRecalculated": "{{metric}}: genberegnet med alderen på måledatoen ({{age}} år). Den gemte værdi er {{value}}.",
     "ageAdded": "{{metric}}: beregnet med alderen på måledatoen ({{age}} år). Der fandtes ingen værdi, da det blev gemt.",

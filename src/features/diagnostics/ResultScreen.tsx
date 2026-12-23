@@ -224,6 +224,12 @@ export function ResultScreen() {
             </p>
           )}
           {/* Ohne gespeicherten Nachweis wird nichts nachgetragen, sondern gesagt, dass er fehlt. */}
+          {/* Auch nach einer Bearbeitung lesbar: Sie ordnet nach dem dann geltenden Stand ein. */}
+          {primary && result.reference && !reclassified && (
+            <p className="mx-4 mt-3 text-[12px] leading-relaxed text-ink-muted" data-testid="reference-state">
+              {t('result.stampState', { version: formatDate(result.reference.referenceVersion, locale) })}
+            </p>
+          )}
           {primary && !result.reference && (
             <p className="mx-4 mt-3 text-[12px] leading-relaxed text-ink-muted" data-testid="reference-state-missing">
               {t('result.stampMissing', { current: formatDate(REFERENCE_VERSION, locale) })}

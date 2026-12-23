@@ -1116,6 +1116,7 @@
     "formerGroup": "Toen vergeleken met: {{group}}.",
     "formerRating": "Beoordeling van toen: {{rating}}.",
     "stampMissing": "Bij deze meting is geen eerdere referentiestand opgeslagen. De vergelijking volgt de huidige stand ({{current}}).",
+    "stampState": "Beoordeling volgens de referentiestand van {{version}}.",
     "targetLineClose": "Voor “{{level}}” vereist deze referentie {{value}}. Het verschil met jouw waarde is kleiner dan de weergegeven nauwkeurigheid.",
     "ageRecalculated": "{{metric}}: opnieuw berekend met de leeftijd op de meetdatum ({{age}} jaar). Opgeslagen is {{value}}.",
     "ageAdded": "{{metric}}: berekend met de leeftijd op de meetdatum ({{age}} jaar). Bij het opslaan was er geen waarde.",

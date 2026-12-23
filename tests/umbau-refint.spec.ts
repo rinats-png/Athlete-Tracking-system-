@@ -442,11 +442,45 @@ test('RS-1: am Ergebnis steht, wenn kein früherer Referenzstand gespeichert ist
   await page.goto('/ergebnis/heute', { waitUntil: 'domcontentloaded' })
   await expect(page.getByTestId('result-standing').first()).toBeVisible()
   await expect(fehlt).toHaveCount(0)
+  // Auch ein bearbeitetes altes Ergebnis trägt den heutigen Stand: Welcher gilt, steht immer da.
+  await expect(page.getByTestId('reference-state')).toContainText('Einordnung nach Referenzstand vom 23. Dez')
   await expect(page.getByTestId('reclassified')).toHaveCount(0)
   await page.goto('/ergebnis/damals', { waitUntil: 'domcontentloaded' })
   await expect(page.getByTestId('reclassified')).toContainText('Damals verglichen mit')
   await expect(page.getByTestId('former-rating')).toContainText(/P\d+/)
+  await expect(page.getByTestId('reference-state')).toHaveCount(0)
   // Ansehen trägt nichts nach.
   const danach = await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes[0].results)
   expect(danach.find((r: { id: string }) => r.id === 'ohne').reference ?? null).toBeNull()
+})
+
+test('RS-1: Bericht, Einseiter und Analyse sagen es ebenfalls, wenn der Referenzstand fehlt; Bearbeiten nennt danach den heutigen', async ({ page }) => {
+  const { resetState } = await import('./helpers')
+  const ohne = result('grip_strength', {}, {
+    id: 'ohne', score: 50, ageYears: 46, values: { gripKg: 50, posture: 1 }, context: { surface: '', temperatureC: null, timeOfDay: null, equipment: '', trainingStatus: '' }, photo: null,
+    protocol: { version: revisedVersionOf('grip_strength'), method: null, tester: '', deviation: '', abortReason: '', invalidAttempts: [] },
+  } as Partial<StoredResult>)
+  // Ohne Vergleich gibt es auch keinen fehlenden Nachweis zu melden.
+  const klettern = { ...ohne, id: 'seil', testSlug: 'rope_climb', values: { reps: 4, heightM: 5 }, score: 4 }
+  const data = emptyData()
+  Object.assign(data.athletes[0].profile, { onboardingCompletedAt: '2026-01-01T00:00:00.000Z', sex: 'male', birthDate: '1980-01-01' })
+  data.athletes[0].results = [ohne, klettern] as never
+  await resetState(page)
+  await page.evaluate((store) => {
+    localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+    localStorage.setItem('kydon.mode', 'guest')
+    localStorage.setItem('kydon.locale', 'de')
+  }, data)
+  const satz = 'Kein früherer Referenzstand gespeichert'
+  for (const pfad of ['/bericht', '/einseiter', '/analyse']) {
+    await page.goto(pfad, { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('rule-status-grip_strength').first(), pfad).toHaveText(satz)
+    await expect(page.getByTestId('rule-status-rope_climb'), pfad).toHaveCount(0)
+  }
+  await page.goto('/ergebnis/ohne', { waitUntil: 'domcontentloaded' })
+  await page.getByRole('button', { name: 'Wert korrigieren' }).click()
+  await page.getByLabel(/^Griffkraft/).first().fill('51')
+  await page.getByRole('button', { name: 'Korrektur speichern' }).click()
+  await expect(page.getByTestId('reference-state')).toContainText('Einordnung nach Referenzstand vom')
+  await expect(page.getByTestId('reference-state-missing')).toHaveCount(0)
 })

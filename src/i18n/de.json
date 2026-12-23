@@ -793,6 +793,7 @@
     "scaleLabel": "Einordnungsskala",
     "ruleWithdrawn": "Regel zurückgezogen",
     "ruleRecalculated": "Einordnung neu berechnet",
+    "stateMissing": "Kein früherer Referenzstand gespeichert",
     "orientationRange": "{{range}} · nur Orientierung"
   },
   "overview": {
