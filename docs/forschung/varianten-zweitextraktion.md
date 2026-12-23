@@ -1,14 +1,14 @@
 # Zweite Extraktion: die vier entfallenen Fremdvergleiche
 
 Stand 23.12.2026, Betreiberentscheid 25. Unabhängige Lesung an den Originalen, **ohne** den Zweig `cloud/s-varianten` zu öffnen und ohne Absprache mit der Sitzung Wissenschaft 2. KI-gelesen, nicht menschlich geprüft, nichts eingebaut.
-«Nicht genannt» heisst: Im gelesenen Text steht es nicht. Alle vier Quellen sind CC BY 4.0; Zahlen dürfen mit Quellenangabe übernommen werden.
+«Nicht genannt» heisst: Im gelesenen Text steht es nicht. Die vier Studien und die zweite Arbeit zum Farmers Carry sind CC BY 4.0; Zahlen dürfen mit Quellenangabe übernommen werden.
 
 | Test | Warum entfallen | Belegte Variante möglich? | Art der Werte |
 |---|---|---|---|
 | `plank_hold` | Quelle zählt jeden Formfehler, die App nur das Absinken der Hüfte | **Ja**, neue Abbruchregel, nur 8 bis 12 Jahre | modelliert (GAMLSS); Mittel und SD empirisch |
 | `strength_10rm` | Quelle legt den Suchweg fest, die App nicht | **Ja, mit Auflage**: nur Bankdrücken, nur Männer 18 bis 25 | empirische Perzentile |
 | `multiple_jump_test` | Quelle wertet den besten von drei Sätzen, die App einen | **Ja**, als eigener 10/5-Ablauf; mehr Unterschiede als bisher vermerkt | nur Mittel und SD |
-| `farmers_carry` | Quelle misst ihn als letzten von acht Tests | **Nein** für den Einzeltest | nur Mittel und SD |
+| `farmers_carry` | Quelle misst ihn als letzten von acht Tests | **Nein** für den Einzeltest | Mittel und SD; gemessene Rangbänder, Geschlechter gemischt |
 
 ## 1. Unterarmstütz
 
@@ -20,7 +20,7 @@ Stand 23.12.2026, Betreiberentscheid 25. Unabhängige Lesung an den Originalen, 
 | Tiefe, Tempo | entfällt, statisch |
 | Korrektur | eine durch das Personal erlaubt |
 | Abbruch | willentliche Ermüdung (etwa Knie am Boden) **oder zweiter** Formfehler |
-| Welche Formfehler | nicht aufgezählt; der Text verweist auf ein eigenes Protokoll, das hier nicht gelesen wurde |
+| Welche Formfehler | im Artikel nicht aufgezählt; er verweist auf das Handbuch der Testbatterie, siehe unten |
 | Versuche, Zählweise | einer; Zeit auf 0,1 s |
 | Gerät | nicht genannt |
 | Population | 8 bis 12 Jahre, elf Orte in Kanada, 2014 bis 2017, Gelegenheitsstichprobe |
@@ -45,7 +45,22 @@ Zeit in Sekunden. n, Mittel und SD sind gemessen, die Perzentile **modelliert**:
 - Für die Jungen nennt die Tabelle eine Normalverteilung, die gedruckten Perzentile sind aber deutlich schief.
 
 **Variante:** «Jeder Formfehler zählt, eine Korrektur, Ende beim zweiten oder bei Aufgabe.» Die vorhandene Angabe «eine Korrektur erlaubt» reicht nicht, denn sie bezieht sich auf das Absinken der Hüfte. Nur als modellierte Orientierung, nicht über 12 Jahre.
-**Vor dem Einbau klären:** Liste der Formfehler im CAPL-Handbuch und dessen Nutzungsbedingungen.
+**Formfehler laut Handbuch.** Der Artikel verweist für alle Tests auf das Handbuch der Testbatterie CAPL. Gelesen wurde die [zweite Ausgabe von 2017](https://activehealthykids.org/wp-content/uploads/2022/04/capl-2-manual-en.pdf), S. 62–65:
+
+| Punkt | Regel |
+|---|---|
+| Stellung | Ellbogen unter den Schultern, Hände zusammen am Boden, Füsse zusammen, Zehen aufgestellt, Blick auf die Hände, Körper gerade |
+| Zählt als Formfehler | Hüfte zu hoch **oder** zu tief, Kopf aus der Linie, Schultern vor oder hinter den Ellbogen, gebeugte Knie |
+| Korrektur | eine Warnung; die Uhr läuft weiter |
+| Ende | beim zweiten Formfehler oder wenn die Stellung nicht innerhalb von 10 Sekunden wieder stimmt; keine Höchstdauer |
+| Vorher | Probe von höchstens 30 Sekunden, dann Pause von mindestens der vierfachen Dauer |
+| Gerät | Matte, Stoppuhr; Eintrag auf 0,1 s, laut Geräteliste genügt eine Anzeige in ganzen Sekunden |
+
+- Die Zeichnungen zeigen auch «Füsse auseinander» und «Hemd nicht eingesteckt» als falsche Form. In der Abbruchregel stehen beide nicht.
+- Die Messungen stammen von 2014 bis 2017 und stützen sich auf die **erste** Ausgabe von 2013. Sie wurde nicht gelesen; dass die Regel gleich lautet, ist wahrscheinlich, aber nicht belegt.
+- Das Handbuch trägt «Copyright 2017» ohne freie Lizenz. Die Regel darf mit eigenen Worten beschrieben und zitiert werden; Wortlaut, Bilder und Punktetabellen nicht übernehmen.
+- Vorgängerarbeit: Boyer u. a. 2013, [10.1123/pes.25.3.407](https://doi.org/10.1123/pes.25.3.407), nur die Kurzfassung frei. Übereinstimmung zwischen Prüfern ICC 0,62 (0,50–0,75), derselbe Prüfer 0,83 (0,73–0,90), Wiederholung 0,63 (0,46–0,75). Wer prüft, macht hier also viel aus.
+- Die App lässt die Füsse hüftbreit stehen, das Handbuch verlangt sie zusammen. Auch das gehört in die Variante.
 
 ## 2. 10RM
 
@@ -157,13 +172,42 @@ Die gedruckte Wiederholbarkeit (Index: ICC 0,87, Schwankung 9,8 %) gilt **innerh
 | Frauen | 31 | 32,67 ± 3,13 |
 | alle | 305 | 28,90 ± 4,15 |
 
-Mit 274 und 31 Personen ergäbe sich als Gesamtmittel 28,89. Das gedruckte 28,90 passt, falls alle 31 Frauen einen Wert haben, nur zu 260 bis 272 Männern. Einige Werte fehlen also wohl; die genaue Zahl steht nicht im Text.
+**Zweite Arbeit zur selben Messreihe:** Lockie u. a. 2022, [10.3390/su14116548](https://doi.org/10.3390/su14116548), CC BY 4.0, Abschnitt 2.10 und Tabelle 9 (im PDF gelesen). Wieder 274 Männer und 31 Frauen, sechs Klassen, 2020, gleiche Reihenfolge. Sie nennt gemessene Rangbänder, **Männer und Frauen gemeinsam**:
+
+| Rang | Zeit (s) | Männer | Frauen |
+|---|---|---|---|
+| 92–100 | 21,0–24,0 | 33 | 0 |
+| 80–87 | 24,5–25,2 | 22 | 0 |
+| 75–79 | 25,3–26,0 | 32 | 0 |
+| 65–68 | 26,2–27,0 | 25 | 0 |
+| 50–58 | 27,5–28,6 | 23 | 2 |
+| 43–49 | 28,7–30,0 | 26 | 6 |
+| 33–37 | 30,1–31,0 | 20 | 6 |
+| 20–27 | 31,2–33,0 | 24 | 4 |
+| 12–17 | 33,2–35,0 | 15 | 6 |
+| 0–9 | 35,1–49,0 | 18 | 7 |
+
+- Einen Wert haben hier 238 Männer und 31 Frauen, zusammen 269. Die Zahl 269 meint also alle, nicht die Männer.
+- Mit 238 und 31 ergibt sich aus den Mitteln je Geschlecht ein Gesamtmittel von 28,95 statt der gedruckten 28,90. Der Unterschied bleibt ungeklärt.
+- Eine dritte Arbeit ([10.5114/jhk/161545](https://doi.org/10.5114/jhk/161545), CC BY) nennt für 262 Männer und 30 Frauen derselben Testreihe 28,41 ± 3,86 und 32,74 ± 3,16 Sekunden. Wahrscheinlich sind es weitgehend dieselben Personen; nicht zusammenzählen.
 
 **Variante:** Für den Einzeltest nein. Ein frischer Lauf ist ein anderer Test, und wie stark die Vorbelastung bremst, ist nicht belegt. Belegt wäre nur die ganze Testreihe mit allen acht Tests in dieser Folge. Ein blosses Feld «am Ende einer Testreihe» genügt nicht.
-Eine Quelle, die denselben Lauf einzeln misst, wurde in dieser Aufgabe nicht gesucht.
+Die Rangbänder ändern daran nichts: gleiche Vorbelastung, Geschlechter gemischt.
+
+**Suche nach einem einzeln gemessenen Lauf (23.12.2026): nichts Brauchbares gefunden.** Drei Websuchen und drei Abfragen bei Europe PMC (nur freie Volltexte), Begriffe rund um «farmer's carry», «farmer's walk», «loaded carry», dazu Kugelhantel, Kanister, Wiederholbarkeit und Normwerte. Näher geprüft:
+
+| Quelle | Warum nicht |
+|---|---|
+| [10.3390/sports6040166](https://doi.org/10.3390/sports6040166) | nach Suchauszug einarmig, Ergebnis ist die Last, nicht die Zeit |
+| [10.3390/s26185700](https://doi.org/10.3390/s26185700) | 100 m mit Last bei Feuerwehrschülern: Last nicht genannt, Ergebnis nur als Punktzahl |
+| [10.3390/jfmk8040152](https://doi.org/10.3390/jfmk8040152) | Teil eines Parcours |
+| [10.1515/hukin-2015-0016](https://doi.org/10.1515/hukin-2015-0016) | misst Muskelaktivität |
+| Zeitschriften- und Händlerseiten | Richtzeiten ohne Quelle |
+
+Das schliesst eine Quelle hinter einer Bezahlschranke nicht aus.
 
 ## Für den Vergleich der beiden Fassungen
 
 - **Neu gegenüber der bisherigen Projektnotiz:** beim Mehrfachsprung Startsprung und Auswahl nach Index; beim Unterarmstütz modellierte statt gemessener Perzentile; beim 10RM kein Satz bis zum Versagen, wechselnde Reihenfolge und zwei Tabellen; beim Farmers Carry Zeit ab erster Bewegung.
-- **Offen:** Liste der Formfehler (CAPL), Startlast beim 10RM, Ausführung des Bankdrückens nach NSCA, Zahl der Männer mit Wert beim Farmers Carry.
+- **Offen:** erste Ausgabe des CAPL-Handbuchs von 2013, Startlast beim 10RM, Ausführung des Bankdrückens nach NSCA, Abweichung im Gesamtmittel beim Farmers Carry.
 - **Bestehende Messungen** nie einer neuen Variante zuordnen: Aus alten Einträgen lässt sich der Ablauf nicht erschliessen.
