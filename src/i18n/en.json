@@ -2049,7 +2049,10 @@
     "unnamed": "Unnamed"
   },
   "coachDash": {
-    "title": "Coach area"
+    "title": "Coach area",
+    "emptyBody": "Tap “Add athlete” in the coach area. A name is enough.",
+    "emptyTitle": "No athletes yet",
+    "name": "Name"
   },
   "lib": {
     "minutes": "{{n}} min",
@@ -2207,5 +2210,130 @@
       "tournament": "Tournament-day planner for combat sports: food and fluid between bouts."
     },
     "title": "New in KYDON:"
+  },
+  "aiConsent": {
+    "accept": "Consent and phrase",
+    "age": "I am at least 16 years old.",
+    "decline": "Not now",
+    "failed": "Your consent could not be saved. This needs a connection and an account. Nothing was sent.",
+    "grantButton": "Give consent …",
+    "more": "More in the privacy policy",
+    "point": {
+      "label": "Texts from the language model are labelled as such. The model only rephrases: it evaluates nothing, makes no diagnosis and takes no training decision.",
+      "notSent": "What is not sent: your name, your email address, notes, diary and other free text, data from the health layer and identifiers of your account.",
+      "voluntary": "Voluntary: without consent KYDON works in full – answers then appear as fixed texts. The legal basis is your consent (Art. 6(1)(a) GDPR).",
+      "what": "What is sent: only the facts of this answer – fixed keywords and numbers, such as “change +3.2 %, threshold 2.8 %”. The language model phrases a text from them. KYDON checks every number in it and otherwise shows the fixed answer.",
+      "who": "Recipient: Anthropic (language model Claude) as processor. Processing may take place in the United States; the transfer relies on standard contractual clauses. The provider does not use the data to train its models. KYDON stores neither facts nor text – only how often you used the feature this month, and this consent."
+    },
+    "settingTitle": "Texts from the language model",
+    "state": {
+      "granted": "Consent given. On tap, facts are sent to Anthropic to be phrased.",
+      "unset": "No consent. Nothing is sent.",
+      "withdrawn": "Withdrawn. Nothing is sent any more."
+    },
+    "title": "Consent: have texts phrased by a language model",
+    "withdraw": "You can withdraw your consent at any time in your profile under “Data”, with effect for the future.",
+    "withdrawButton": "Withdraw consent",
+    "withdrawnLocal": "On this device the withdrawal applies at once. The server receives it as soon as there is a connection."
+  },
+  "coachToday": {
+    "actions": {
+      "report": "Group report",
+      "review": "Review athletes",
+      "testDay": "Plan test day",
+      "title": "Quick access"
+    },
+    "checkins": {
+      "count": "{{done}} of {{total}} athletes",
+      "dev": {
+        "energy": "Energy lower than in the 28 days before",
+        "soreness": "Soreness higher than in the 28 days before",
+        "stress": "Stress higher than in the 28 days before"
+      },
+      "none": "No check-ins this week yet.",
+      "noneFlagged": "Nobody deviates from their own baseline.",
+      "note": "Describes only the deviation from the athlete's own baseline (last 3 days against the 28 days before). Self-assessment, not a measurement, no cause.",
+      "title": "Check-ins this week",
+      "values": "Avg {{recent}} instead of {{baseline}}"
+    },
+    "copilot": {
+      "copied": "Copied",
+      "copy": "Copy",
+      "draft": {
+        "declining": "Hi {{name}}, I see a declining trend in your latest measurements. Let's look at the data together.",
+        "no_assessment": "Hi {{name}}, there is no measurement of you yet. When would a first session suit you?",
+        "overdue": "Hi {{name}}, your next measurement has been due for {{days}} days. Does an appointment this week suit you?",
+        "thin_data": "Hi {{name}}, a reliable assessment still needs more measurements. Shall we plan a session?"
+      },
+      "draftsTitle": "Message drafts",
+      "noName": "Athlete",
+      "none": "No drafts needed.",
+      "priority_one": "Look at {{count}} athlete first.",
+      "priority_other": "Look at {{count}} athletes first.",
+      "status": "{{current}} current, {{review}} to review, {{overdue}} overdue, out of {{total}} athletes.",
+      "sub": "KYDON writes drafts, you send them yourself.",
+      "testDay": "Next test day: {{title}} on {{on}} with {{athletes}} athletes.",
+      "title": "Summary and drafts"
+    },
+    "eyebrow": "Team overview",
+    "matrix": {
+      "noData": "no data",
+      "open": "Open heatmap",
+      "sub": "Percentile per axis, darker means higher",
+      "title": "Team heatmap"
+    },
+    "pattern": {
+      "body": "For {{open}} of {{covered}} athletes, “{{axis}}” is below the discipline's requirement. That is an observation about the group, not a cause.",
+      "none": "No pattern: no axis where at least 4 athletes and half of those rated are below the requirement.",
+      "title": "Pattern in the team"
+    },
+    "priority": {
+      "all": "All athletes",
+      "flagged_one": "{{count}} flagged",
+      "flagged_other": "{{count}} flagged",
+      "none": "Nobody needs a data review this week.",
+      "title": "Look at first"
+    },
+    "reason": {
+      "declining": "Trend falling across several tests",
+      "no_assessment": "No measurement yet",
+      "overdue": "Measurement overdue",
+      "overdueDays": "Measurement overdue for {{days}} days",
+      "thin_data": "Data still thin"
+    },
+    "status": {
+      "athletes_one": "{{count}} athlete",
+      "athletes_other": "{{count}} athletes",
+      "current": "Up to date",
+      "note": "The three groups only describe the data: when someone was last measured and whether a trend or the data basis should be reviewed. They are not a judgement of a person.",
+      "overdue": "Overdue",
+      "review": "To review",
+      "title": "Team status"
+    },
+    "testDay": {
+      "body": "{{athletes}} athletes · {{stations}} stations",
+      "none": "No test day planned.",
+      "open": "Open test day",
+      "title": "Next test day"
+    },
+    "title": "Today",
+    "week": "Week {{from}} to {{to}}"
+  },
+  "phrase": {
+    "button": "Phrase as text",
+    "note": "Phrased by a language model. All numbers come from the facts and were checked.",
+    "reason": {
+      "disabled": "Rephrasing is not switched on.",
+      "failed": "That did not work. The fixed answer stays.",
+      "limit_reached": "The 30 rephrasings of this month are used up. The fixed answer stays.",
+      "no_consent": "Without your consent nothing is sent to the language model. The fixed answer stays.",
+      "not_entitled": "Rephrasing is part of Pro. The fixed answer stays.",
+      "rejected": "The text failed the number check and is not shown. The fixed answer stays.",
+      "unavailable": "This needs an account and a connection. The fixed answer stays."
+    },
+    "usage": "{{used}} of {{limit}} calls this month."
+  },
+  "testDay": {
+    "plural": "Test days"
   }
 }

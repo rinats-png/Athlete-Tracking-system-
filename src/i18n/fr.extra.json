@@ -179,7 +179,6 @@
     "presentOf": "{{present}} sur {{total}} participent",
     "tooMany": "{{max}} participants au maximum par journée de tests.",
     "title": "Journée de tests",
-    "plural": "Journées de tests",
     "intro": "Une session, plusieurs athlètes, plusieurs stations. L'app répartit les groupes et dit qui est où, et quand.",
     "new": "Créer une journée de tests",
     "none": "Aucune journée de tests planifiée.",
@@ -574,7 +573,6 @@
     "sortedBy": "Qui demande de l'attention vient en premier.",
     "filterAttention": "Signalés seulement",
     "noneFlagged": "Personne n'est signalé pour l'instant.",
-    "name": "Nom",
     "lastAssessment": "Dernier bilan",
     "attention": "Signal",
     "results_one": "{{count}} mesure",
@@ -587,8 +585,6 @@
       "no_assessment": "Pas encore de mesure"
     },
     "method": "La tendance est une décision majoritaire sur les tests pour lesquels on peut en calculer une — volontairement pas une moyenne de pentes, car des pourcents par 30 jours ne se moyennent pas de façon sensée entre tests différents. « Demande de l'attention » n'est pas un jugement sur la personne mais un renvoi à l'une des raisons indiquées. Un test ne compte que si son changement dépasse la propre erreur de mesure.",
-    "emptyTitle": "Pas encore d'athlètes",
-    "emptyBody": "Touche « Ajouter un athlète » dans l’espace entraîneur. Un nom suffit.",
     "soloTitle": "Le mode entraîneur est désactivé",
     "soloBody": "Cet espace montre plusieurs athlètes entraînés côte à côte. En mode solo, ce serait un tableau avec exactement une ligne — le tableau de bord le dit mieux.",
     "switchMode": "Changer de mode",
@@ -2503,7 +2499,7 @@
     },
     "error": {
       "unreadable": "La vidéo n'a pas pu être lue.",
-      "model": "La détection n'a pas pu être chargée.",
+      "model": "La détection a échoué. Réessaie.",
       "no_person": "Aucune personne détectée dans la vidéo.",
       "too_few_frames": "Trop peu d'images avec une personne détectée.",
       "no_motion": "Aucun mouvement de course détecté.",
@@ -2809,7 +2805,7 @@
         "evidenced": "Appuyé par tes données",
         "hint": "Un indice, pas un diagnostic"
       },
-      "findingNote": "Un constat décrit ce qui ressort le plus de tes données. Il ne remplace ni l'entraînement ni un avis médical. Règle KYDON, non vérifiée scientifiquement : KYDON ne signale un bond de volume qu’à partir de 30 km par semaine et plus de 30 % d’augmentation. En dessous, aucune alerte. Il faut aussi deux semaines complètes de données ; la comparaison porte sur la moyenne des quatre semaines précédentes au plus.",
+      "findingNote": "Un constat décrit ce qui ressort le plus de tes données. Il ne remplace ni l'entraînement ni un avis médical. Règle KYDON, non vérifiée scientifiquement : KYDON ne signale un bond de volume qu’à partir de 30 km par semaine et plus de 30 % d’augmentation. En dessous, aucune alerte. Il faut aussi deux semaines complètes de données. La comparaison porte sur la moyenne des semaines comptées parmi les quatre précédentes (courses enregistrées ou repos renseigné) ; la semaine juste avant doit compter.",
       "period": "Période",
       "sourceNote": "Toutes les valeurs sont calculées à partir de tes séances importées, sur cet appareil.",
       "form": {
@@ -2950,7 +2946,7 @@
       "volume_jump": {
         "lead": "Ton volume a",
         "accent": "bondi",
-        "text": "La dernière semaine dépassait de {{pct}} pour cent la moyenne précédente : {{km}} km. Règle KYDON, non vérifiée scientifiquement : Après un tel bond, surveille de plus près tes douleurs."
+        "text": "La dernière semaine dépassait de {{pct}} pour cent la moyenne précédente : {{km}} km. Semaines comparées avec courses enregistrées ou repos renseigné : {{weeks}}. Règle KYDON, non vérifiée scientifiquement : Après un tel bond, surveille de plus près tes douleurs."
       },
       "hard_too_hard": {
         "lead": "Les séances dures sont",
@@ -3029,89 +3025,6 @@
       "no_time": "sans horodatage, la durée ne peut pas être déterminée",
       "out_of_range": "heure de début peu plausible (avant 2000 ou dans le futur)",
       "unsafe_xml": "contient des déclarations non lues pour des raisons de sécurité"
-    }
-  },
-  "coachToday": {
-    "eyebrow": "Vue de l'équipe",
-    "title": "Aujourd'hui",
-    "week": "Semaine du {{from}} au {{to}}",
-    "status": {
-      "title": "État de l'équipe",
-      "athletes_one": "{{count}} athlète",
-      "athletes_other": "{{count}} athlètes",
-      "current": "À jour",
-      "review": "À examiner",
-      "overdue": "En retard",
-      "note": "Les trois groupes décrivent seulement les données : quand la dernière mesure date et si un historique ou la base de données est à examiner. Ce n'est pas un jugement sur une personne."
-    },
-    "priority": {
-      "title": "À voir en premier",
-      "flagged_one": "{{count}} signalé",
-      "flagged_other": "{{count}} signalés",
-      "all": "Tous les athlètes",
-      "none": "Personne n'a besoin d'un examen des données cette semaine."
-    },
-    "reason": {
-      "declining": "Évolution en baisse sur plusieurs tests",
-      "overdue": "Mesure en retard",
-      "overdueDays": "Mesure en retard depuis {{days}} jours",
-      "thin_data": "Données encore minces",
-      "no_assessment": "Pas encore de mesure"
-    },
-    "matrix": {
-      "title": "Heatmap de l'équipe",
-      "sub": "Centile par axe, plus foncé signifie plus élevé",
-      "open": "Ouvrir la heatmap",
-      "noData": "pas de données"
-    },
-    "testDay": {
-      "title": "Prochaine journée de tests",
-      "body": "{{athletes}} athlètes · {{stations}} stations",
-      "open": "Ouvrir la journée de tests",
-      "none": "Aucune journée de tests prévue."
-    },
-    "pattern": {
-      "title": "Schéma dans l'équipe",
-      "body": "Pour {{open}} athlètes sur {{covered}}, « {{axis}} » est sous l'exigence de la discipline. C'est une observation sur le groupe, pas une cause.",
-      "none": "Aucun schéma : aucun axe où au moins 4 athlètes et la moitié des athlètes classés sont sous l'exigence."
-    },
-    "actions": {
-      "title": "Accès rapide",
-      "testDay": "Planifier la journée de tests",
-      "review": "Examiner les athlètes",
-      "report": "Rapport de groupe"
-    },
-    "checkins": {
-      "title": "Check-ins cette semaine",
-      "count": "{{done}} athlètes sur {{total}}",
-      "none": "Pas encore de check-in cette semaine.",
-      "noneFlagged": "Personne ne s'écarte de sa propre base.",
-      "dev": {
-        "soreness": "Courbatures plus élevées que les 28 jours précédents",
-        "stress": "Stress plus élevé que les 28 jours précédents",
-        "energy": "Énergie plus basse que les 28 jours précédents"
-      },
-      "values": "Moy. {{recent}} au lieu de {{baseline}}",
-      "note": "Décrit seulement l'écart par rapport à la propre base de l'athlète (3 derniers jours contre les 28 jours précédents). Auto-évaluation, pas une mesure, pas une cause."
-    },
-    "copilot": {
-      "title": "Résumé et brouillons",
-      "sub": "KYDON écrit des brouillons, vous les envoyez vous-même.",
-      "status": "{{current}} à jour, {{review}} à examiner, {{overdue}} en retard, sur {{total}} athlètes.",
-      "priority_one": "Regarder d'abord {{count}} athlète.",
-      "priority_other": "Regarder d'abord {{count}} athlètes.",
-      "testDay": "Prochaine journée de tests : {{title}} le {{on}} avec {{athletes}} athlètes.",
-      "draftsTitle": "Brouillons de messages",
-      "copy": "Copier",
-      "copied": "Copié",
-      "none": "Aucun brouillon nécessaire.",
-      "noName": "Athlète",
-      "draft": {
-        "overdue": "Bonjour {{name}}, ta prochaine mesure est en retard de {{days}} jours. Un rendez-vous cette semaine te convient-il ?",
-        "declining": "Bonjour {{name}}, je vois une évolution à la baisse dans tes dernières mesures. Regardons les données ensemble.",
-        "thin_data": "Bonjour {{name}}, il manque encore des mesures pour une évaluation fiable. On planifie une séance ?",
-        "no_assessment": "Bonjour {{name}}, il n'y a pas encore de mesure de toi. Quand pourrions-nous faire une première séance ?"
-      }
     }
   },
   "more": {
@@ -3399,20 +3312,6 @@
       "sessions": "Séances : {{actual}} sur {{target}} prévues.",
       "load": "Charge : {{actual}} UA pour un objectif de {{target}} UA.",
       "note": "Tu as fixé l'objectif toi-même. KYDON compare seulement et ne juge pas."
-    }
-  },
-  "phrase": {
-    "button": "Formuler en texte",
-    "note": "Formulé par un modèle de langage. Tous les chiffres viennent des faits et ont été vérifiés.",
-    "usage": "{{used}} appels sur {{limit}} ce mois-ci.",
-    "reason": {
-      "disabled": "La reformulation n'est pas activée.",
-      "unavailable": "Cela demande un compte et une connexion. La réponse fixe reste.",
-      "not_entitled": "La reformulation fait partie de Pro. La réponse fixe reste.",
-      "limit_reached": "Les 30 reformulations de ce mois sont épuisées. La réponse fixe reste.",
-      "rejected": "Le texte n'a pas passé la vérification des chiffres et n'est pas affiché. La réponse fixe reste.",
-      "failed": "Cela n'a pas fonctionné. La réponse fixe reste.",
-      "no_consent": "Sans ton consentement, rien n’est envoyé au modèle de langage. La réponse fixe reste."
     }
   },
   "weeklyReport": {
@@ -4727,31 +4626,6 @@
     "restDefault": "Repos : par défaut",
     "restN": "{{s}} s de repos",
     "pair": "Alterner avec l’exercice précédent"
-  },
-  "aiConsent": {
-    "title": "Consentement : faire formuler des textes par un modèle de langage",
-    "point": {
-      "what": "Ce qui est envoyé : uniquement les faits de cette réponse – des mots-clés fixes et des chiffres, par exemple « variation +3,2 %, seuil 2,8 % ». Le modèle de langage en rédige un texte. KYDON vérifie chaque chiffre et, sinon, affiche la réponse fixe.",
-      "notSent": "Ce qui n’est pas envoyé : ton nom, ton adresse e-mail, tes notes, ton journal et autres textes libres, les données de la couche santé et les identifiants de ton compte.",
-      "who": "Destinataire : Anthropic (modèle de langage Claude) en tant que sous-traitant. Le traitement peut avoir lieu aux États-Unis ; le transfert repose sur des clauses contractuelles types. Le fournisseur n’utilise pas les données pour entraîner ses modèles. KYDON ne conserve ni faits ni texte – seulement le nombre d’utilisations dans le mois et ce consentement.",
-      "label": "Les textes du modèle de langage sont signalés comme tels. Le modèle ne fait que reformuler : il n’évalue rien, ne pose aucun diagnostic et ne prend aucune décision d’entraînement.",
-      "voluntary": "Facultatif : sans consentement, KYDON fonctionne entièrement – les réponses s’affichent alors sous forme de textes fixes. La base juridique est ton consentement (art. 6, par. 1, point a) du RGPD)."
-    },
-    "withdraw": "Tu peux retirer ton consentement à tout moment dans ton profil, sous « Données », avec effet pour l’avenir.",
-    "more": "Plus dans la politique de confidentialité",
-    "age": "J’ai au moins 16 ans.",
-    "accept": "Consentir et formuler",
-    "decline": "Pas maintenant",
-    "failed": "Le consentement n’a pas pu être enregistré. Il faut une connexion et un compte. Rien n’a été envoyé.",
-    "settingTitle": "Textes du modèle de langage",
-    "state": {
-      "granted": "Consentement donné. Sur demande, des faits sont envoyés à Anthropic pour être formulés.",
-      "withdrawn": "Retiré. Plus rien n’est envoyé.",
-      "unset": "Pas de consentement. Rien n’est envoyé."
-    },
-    "withdrawButton": "Retirer le consentement",
-    "grantButton": "Donner mon consentement …",
-    "withdrawnLocal": "Sur cet appareil, le retrait s’applique immédiatement. Le serveur le recevra dès qu’une connexion sera disponible."
   },
   "storage": {
     "newerTitle": "Version plus récente de KYDON détectée",
@@ -6302,7 +6176,7 @@
       "model": "Chargement du modèle de pose …",
       "reading": "Image par image : {{percent}} %"
     },
-    "modelError": "Le modèle de pose n’a pas pu être chargé. Tu peux placer l’impulsion et l’atterrissage à la main ci-dessous.",
+    "modelError": "La détection automatique a échoué. Tu peux placer l’impulsion et l’atterrissage à la main ci-dessous.",
     "settingsTitle": "Test et facteur de ralenti",
     "settingsNote": "Une modification recalcule à partir des mêmes images ; tes corrections recommencent alors à zéro.",
     "calib": {
