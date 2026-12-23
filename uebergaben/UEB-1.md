@@ -11,7 +11,7 @@ Unabhängiges Gegenlesen fremder Zweige: jede neue oder geänderte Zahl gegen da
 | b-zufall 0f076ee2 | Ja, eingemischt |
 | b-testvorbereitung-2 6ca21889 | Ja |
 | b-quellenwortlaut beb33a74 | Ja. Sprachen gelesen; Volltext-Kennzeichen und Evidenzstufen der Pläne nicht an den Quellen geprüft |
-| b-referenzen-3 a58bb14d | Ja |
+| b-referenzen-3 1c1c590e | Ja |
 | b-uebungsnamen 4c2c8dc3 | Ja, alle sieben Änderungen im Text gefunden |
 | b-texte-pflicht bcc6760f | Nein; neu geliefert als 8aa01fb2, NOCH NICHT gelesen |
 
