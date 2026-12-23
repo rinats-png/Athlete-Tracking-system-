@@ -1,84 +1,72 @@
-# Übergabe P0-A2: Tagesregel einbauen
+# Übergabe P0-A2: Tagesregel eingebaut, vier Befunde offen
 
-Stand: 23. Dezember 2026. Für die nächste Sitzung, die als einzige am Abgleichkern schreibt (`src/domain/sync*.ts`, `src/lib/supabase/sync.ts`). **Keine Abnahme.** Alles hier ist nur gegen den nachgestellten Server und ein lokales Postgres geprüft.
+Stand: 23. Dezember 2026. Für die nächste Sitzung, die als einzige am Abgleichkern schreibt (`src/domain/sync*.ts`, `src/domain/trackDays.ts`, `src/lib/supabase/sync.ts`). **Keine Abnahme.** Alles hier ist gegen den nachgestellten Server geprüft, die Migration zusätzlich gegen ein lokales Postgres und den lokalen Stapel.
 
 | Zweig | Inhalt | Zustand |
 |---|---|---|
-| `cloud/p0-a2` | Restfall behoben, Tagesregel gerechnet, Migration geschrieben | geprüft, siehe unten; wartet auf die Fremdprüfung |
-| `cloud/p0-a2-einbau` | darüber der angefangene Einbau | Typprüfung sauber, **sonst ungeprüft und an nichts angeschlossen; nicht ausliefern** |
+| `cloud/p0-a2` (`34e9f059`) | Migration ohne den Fund TR1 | Nachprüfung durch die Fremdprüfung steht aus |
+| `cloud/p0-a2-einbau` | darüber die Tagesregel in der App, Schema 54 | eingebaut und geprüft, siehe unten; Fremdprüfung steht aus; **nicht ausliefern** |
 
-## Was erledigt ist
+## Erledigt: Auftrag 1, Tagesregel
 
-1. **Restfall der Fremdprüfung** (71 gegen 72, Antwort verloren, «hier»): behoben in `src/domain/syncSeries.ts` (`e0bb0b35`). Suche der Fremdprüfung mit `KYDON_TIEFE=3`: 5394 Abfolgen, «Gewicht und Gewicht» 0 rot, vorher 4.
-2. **Tagesregel** T1 bis T5: Regeln `src/domain/syncDay.ts`, Rechnung, Auslöser und Migration. Ergebnis und Vorgaben: [TAGESREGEL.md](TAGESREGEL.md).
+- **TR1 behoben** (`cloud/p0-a2`): fünf Prüffälle an Postgres, TR1 bis TR3 am lokalen Stapel grün. Regeln: [TAGESREGEL.md](TAGESREGEL.md).
+- **Eingebaut:** Eingaben (`trackDays.ts`, in `commitStore`), Vergleich, Fragen, Antworten, Zählen (`syncDays.ts`), Senden und Räumen (`sync.ts`). Der Tagebuchweg in `syncSeries.ts` ist entfernt. Die Listen reisen nie im Dokument (`tests/sync-tage.spec.ts`).
+- **Dabei gefunden und behoben:** Nach einem Widerruf schickte das Gerät einer Trainerin den geräumten Schlaf aus seinen Listen wieder ins Konto (`wasCleared`, `sync-bestand` Nr. 4). Ein altes Dokument mit Tagebuch bekam beim Aufteilen zufällige Tageskennungen (`sync-besitz`).
+
+### Was geprüft ist
 
 | Prüfung | Ergebnis |
 |---|---|
-| Kernlauf aller Abgleichfälle mit der Behebung | 1487 bestanden, 33 min; darin bekannte Reste als erwartet rot (`test.fail`) |
-| Modell, Tiefe 6, je 6000 Zufallsläufe | 21 bestanden, kein Fund, alle fünf Gegenproben schlagen an |
-| Vergleich mit Postgres | 8 bestanden, 6809 Schreibvorgänge gleich |
-| `npm run security` | bestanden; 4 mässige Hinweise aus `npm audit`, schon vorher da |
+| Suche der Fremdprüfung bis drei Handlungen, mit sofortigem Abgleich nach jeder Antwort | 6408 Abfolgen, 0 rot; davon am gemeinsamen Tag 1515 (davor 91 rot von 903, «setzt zurück») |
+| Alle 72 Prüfdateien des Abgleichs | 1423 von 1431 grün. Die acht roten waren Prüffälle mit alter Erwartung oder an `trackDays` vorbei; nachgeführt, ihre fünf Dateien danach 122 von 122 grün. Kein zweiter Gesamtlauf |
+| Zufallsläufe auf diesem Code, Startwerte 920000 bis 921999 | 2000 Durchgänge: sechs Meldungen, **keine im Tagebuch**. Drei Körperwerte, eine Entscheidung, zwei am Profil (Fehlalarm, unten) |
+| Neue App am lokalen Stapel, TR1 bis TR3 | 3 von 3 grün |
+| `npm run lint`, `npm run security` | sauber; 4 mässige Hinweise von npm |
 
-## Was offen ist
+### Was sich im Verhalten ändert
 
-- **Stiller Verlust weiterhin möglich:** War ein Tag schon gemeinsam bekannt, setzt ein Gerät in 91 von 903 Abfolgen einen Wert still zurück ([RESTE-STUFE1.md](RESTE-STUFE1.md)). Das behebt erst die eingebaute Tagesregel. Massstab: Die Suche der Fremdprüfung muss dort 0 zeigen.
-- Der Einbau. Die Rechnung belegt die Regeln, nicht die App.
-- Fremdprüfung: Die reinen Regeln tragen. **Die Migration `20261223100000_series_day_lists.sql` fiel durch (TR1).** Seither behoben; einspielen erst nach der Nachprüfung. Das Ergebnis zu `e0bb0b35` steht noch aus.
-- Nach der Behebung gilt: Die Migration kommt vor der App-Fassung, die sie braucht, und nur nach Freigabe des Betreibers.
-- Körperwerte (`biometrics`) sind ein eigener, späterer Schritt.
+- Ein gelöschter oder ganz geleerter Tag bleibt im Konto als **leere Zeile** stehen, nicht als gelöschte. Zählen in Prüffällen: `server.days()`.
+- Bei einem strittigen Wert steht die Frage auf **beiden** Geräten. Im Klartext der Zeile steht einer der Werte, in `felder` stehen alle.
+- Wer antwortet, ohne danach abzugleichen, erzeugt einen neuen Eintrag, den das andere Gerät noch nicht kennt. Die App gleicht nach jeder Antwort sofort ab (`SyncPanel.resolve`). Prüffälle müssen das auch tun.
+- Prüfhilfen, die den Bestand direkt schreiben, müssen durch `trackDays` gehen (`changeHere` tut es).
 
-## Befunde der Fremdprüfung, vorgeschlagene Reihenfolge
+### Kleine offene Punkte daran
 
-Quelle: `docs/sprint/FREMDPRUEFUNG-P0.md` auf `cloud/abnahme-abgleich`. Hier nur gelesen, nichts davon behoben. Die ersten drei sind von der Tagesregel unabhängig, verlieren heute Daten und sollten vor dem Einbau kommen.
+- `sync-zufall`, Startwerte 910626 und 911499: Person gelöscht und zurückgeholt; eine vorher von Hand gelöschte Einheit bleibt einen Lauf lang auf einem Gerät stehen, obwohl es «abgeglichen» meldet. Der nächste Lauf gleicht es aus. Betrifft Trainings.
+- Startwert 911563: Wird ein Tag gelöscht, während der Lauf gerade danach fragt, steht die Frage bis zum nächsten Lauf leer da.
+- Startwerte 900169, 8000717, 920377, 920492, 920960: ein **Körperwert** (`biometrics`) geht still verloren oder ein geleerter steht wieder da. 920492 und 920960 sind auch vor dem Einbau (`60b13f3a`) rot. **920377 war davor grün**; ob der Einbau es auslöst oder nur der Zufall anders verläuft, ist nicht untersucht: zuerst ansehen. Die Tagesregel deckt Körperwerte nicht ab; das ist ein eigener Schritt.
+- Startwert 921104, auch vor dem Einbau rot: Bei einer strittigen **Entscheidung** gilt nach einer Antwort die Fassung von Gerät 0; die neuere von Gerät 1 (D108), die es laut Prüfer nicht gesehen hatte, ist weg. Nicht untersucht.
+- Startwert 920856 ist ein Fehlalarm des Prüfers (nachverfolgt; 921629 zeigt dasselbe Muster, nicht einzeln nachverfolgt): Wer eine gelöschte Person behält, gilt dort als Urheber aller ihrer Angaben.
+- Trägt eine Trainerin nach einem Widerruf neu etwas ein, bleibt es im Konto. Ob das so sein soll, entscheidet der Betreiber.
 
-| Nr. | Befund | Ansatz der Fremdprüfung (nicht erprobt) |
+## Offen: Auftrag 2 bis 5, nichts davon begonnen
+
+Quelle: `docs/sprint/FREMDPRUEFUNG-P0.md` auf `cloud/abnahme-abgleich`. Die ersten drei verlieren heute Daten. Jeden Fall erst rot nachstellen.
+
+| Nr. | Befund | Wo ansetzen (nicht erprobt) |
 |---|---|---|
-| 1. L1c | An `a1a482ff`: Wird das Konto während eines Laufs halb gelöscht, leert sich das zweite Gerät still. `heedServerDeletion` fragt, `round()` merkt sich den Stand erst später. Fälle E8, E11 | Ausgangsstand aus derselben Antwort nehmen und an den Lauf weitergeben |
-| 2. S1a | Person anderswo gelöscht, während zu ihrem Körperwert eine Frage offen ist: alles still weg. Auch auf `cloud/p0-a2` rot. Fall `fremdpruefung-person-frage`, Startwert 23 | `untouched` in `sync.ts`: Ein Feld mit offener Frage zählt als geändert |
-| 3. H1, H1b | An `8defd0a9`: Gesundheitseintrag gesendet, Antwort verloren, hier geändert, dort gelöscht: Wert überall weg, ohne Sicherung. Startwerte 700016, 700019 | keiner genannt |
-| 4. TR1 | Auslöser hebt das Räumen nach einem Widerruf auf. **Behoben, Nachprüfung steht aus** ([TAGESREGEL.md](TAGESREGEL.md)) | siehe unten |
-| 5. | Echter Stapel, `e850eea8`, ein Lauf: `tag-abbruch` «Abbruch nach dem Ankommen, erst geantwortet, local»: Die Antwort bleibt ohne Wirkung, die Frage steht wieder da, kein Verlust | Wiederholung abwarten |
-| 6. | Echter Stapel, `a1a482ff`: «inzwischen aus dem Team entfernt» (20b, 21), Knopf im Profil nicht gefunden | klären, ob App oder Prüffall |
+| 2. S1a | Person anderswo gelöscht, während zu ihrem Körperwert eine Frage offen ist: alles still weg. `fremdpruefung-person-frage`, Startwert 23 | `goneThere` in `sync.ts`: `changedInDocument` zählt Felder mit offener Frage (`OPEN`) vermutlich nicht als geändert |
+| 3. H1, H1b | Zweig `cloud/p0-gesundheit`: Gesundheitseintrag gesendet, Antwort verloren, hier geändert, dort gelöscht: Wert weg, ohne Sicherung. `fremdpruefung-gesundheit-zugleich` «H1 lost», Startwerte 700016, 700019 | dazu H2 (`KYDON_GLEICH=1`) und H3 |
+| 4. L1c | Stand `cloud/b-laufmarke-p0` (`a1a482ff`): Konto während eines Laufs halb gelöscht, Gerät 2 leert sich ohne Kopie. `fremdpruefung-loeschen-echt`, E8 und E11 | Ausgangsstand aus derselben Antwort wie `heedServerDeletion` nehmen und an den Lauf weitergeben |
+| 5. | Echter Stapel: «aus dem Team entfernt» (20b, 21), Knopf im Profil nicht gefunden (`docs/sprint/ABGLEICH-REAL.md`, `cloud/s-supabase`) | klären, ob App oder Prüffall |
+| dazu | Echter Stapel, ein Lauf: `tag-abbruch` «Abbruch nach dem Ankommen, erst geantwortet, local»: Antwort ohne Wirkung | mit dem Einbau wiederholen |
 
-**Zu TR1.** Bei Widerruf behält der Auslöser jedes gesundheitsnahe Feld der Vorfassung (`if v_withdrawn`, Klartext ebenso); `dayTrigger` tut dasselbe, darum fiel es im Vergleich nicht auf. Einfach alles fallen zu lassen wäre auch falsch: Nach dem Räumen gilt `hold`, und die heutige App schickt dann fremde Angaben unverändert mit zurück, die jemand mit gültiger Einwilligung eintrug (`sensitiveRule`). Zu prüfender Vorschlag: Bei Widerruf bleibt ein solches Feld nur, wenn die schreibende App es mitschickt UND es in der Vorfassung mit demselben Wert stand. Räumen schickt nichts, also fällt es; Zurückbringen in eine geräumte Zeile scheitert, weil es dort fehlt. Offen dabei: eine alte App, die eine fremde Angabe nie geholt hat, und der Teambestand; Letzteres ist eine Entscheidung des Betreibers. Der Prüffall muss mit einer **gefüllten** Zeile beginnen.
+Danach: der Einbau am echten Stapel mit zwei Geräten, und das Zusammenführen mit `cloud/b-kontosicht` (Textkonflikte in `sync.ts` und `AppDataProvider.tsx`).
 
-**Zu `cloud/b-kontosicht`** (`db18f33a`, `e0158244`; nur gelesen, nichts laufen lassen): kein Widerspruch zur Tagesregel gefunden. Beim Zusammenführen mit `cloud/p0-a2` gibt es Textkonflikte in `sync.ts` und `AppDataProvider.tsx`.
+## Einspielen
 
-## Was auf `cloud/p0-a2-einbau` steht
+Die Migration `20261223100000_series_day_lists.sql` kommt **vor** der App-Fassung, die sie braucht, erst nach der Nachprüfung und nur nach Freigabe des Betreibers.
 
-- `schema.ts`: Version 54, Feld `tage` je Athlet (Tag → Listen), Migration 53 → 54. `null` heisst: noch nicht mit dem Konto verglichen, es entstehen noch keine Listen. (Der Ruhetag war für Version 55 vorgesehen.)
-- `syncDays.ts`: Entwurf von `trackDays` (Eingaben eintragen), `reconcileDays` (Tag für Tag vergleichen), `answerDay` (Frage beantworten), `unsentDays`, `sentDays`. **Kein Aufrufer, kein Prüffall.** Als Vorschlag lesen, nicht als geprüft. Vorlage war `vergleicht` in `tests/tagesregel-modell.spec.ts`; es lohnt sich, das Modell zuerst gegen `reconcileDays` laufen zu lassen.
-- `syncDay.ts`: `lift` nimmt die bekannten Kennungen auch je Feld; `listsHash` merkt sich Ergebnisse je Objekt (Listen deshalb nie an Ort und Stelle ändern). Danach Modell (Tiefe 6, je 600 Zufallsläufe) und Postgres-Vergleich erneut: 29 bestanden.
-- `SeriesPush.hidden`, `SeriesPush.into`, `Conflict.day`, `Conflict.seen`: angelegt, noch von niemandem ausgewertet.
-- **Bekannte Lücke:** `stripSeries` nimmt `tage` noch nicht heraus. Das Feld reiste also mit gesundheitsnahen Angaben im Dokument ins Konto. Das ist der erste Schritt.
+## Vorsicht am lokalen Stapel
 
-## Schritte des Einbaus
-
-1. **Nichts entweichen lassen.** `stripSeries` (`src/lib/supabase/series.ts`) nimmt `tage` heraus. `diaryWithoutSensitive`/`athleteWithoutSensitive` (`sensitiveData.ts`), `withPrivateDiary`, `privateDiary`, `adoptRemote`, `keepHidden` (`documentMerge.ts`), `withoutPrivate` (`foreignStore.ts`) kürzen oder führen die Listen mit. Sicherung und Zurückspielen (`restore.ts`, `restoreApply.ts`) sowie `unsent.ts` verwerfen `tage` für Personen aus einer Datei.
-2. **Eingaben.** `commitStore` in `AppDataProvider.tsx` ruft neben `markDeletions` auch `trackDays`, nur ohne `plain`. `saveDiaryEntry(day, patch, seen?)`: nötig in `CheckInPanel.tsx`, das seine Werte beim Öffnen übernimmt und erst am Ende speichert (T1). `DiaryTodayCard.tsx` und `DiaryScreen.tsx` speichern sofort.
-3. **Prüfserver.** `tests/syncServer.ts`: `pushSeries` sowie POST und PATCH auf `athlete_series` wenden `dayTrigger` an, die Revision vorher vergeben, beim `upsert` zweimal; Widerruf aus `this.consent`.
-4. **Vergleichen.** Den Tagebuchweg in `reconcileSeries` ersetzen; Einheiten, Entscheidungen und Mahlzeiten bleiben. `withSeries` in `sync.ts` gibt `tage` mit zurück. `readRows` liest die Listen aus der rohen Zeile (`listsOfRow`), denn die Schemaprüfung streicht `felder` und `alt`.
-5. **Senden.** `attempted` muss gespeichert sein, bevor die Anfrage hinausgeht: Der Lauf speichert also auch, wenn sonst nichts zu speichern wäre (`base.sent`, `announceSyncBase`, `target.write`, `writeSyncBase`). Weitere Zeilen eines Tages erst nach der Bestätigung löschen. Rückt ein Schreibversuch wegen einer neueren Revision zurück, neu lesen.
-6. **Einwilligung.** `withHidden` gibt bei `hold` fremde gesundheitsnahe Listen unverändert mit zurück; `sweep` räumt sie nach einem Widerruf auch aus den Listen der Zeilen.
-7. **Fragen.** Aus `disputed`; `decideConflict` antwortet mit den beim Fragen gesehenen Kennungen. Achtung: `dayFields` führt `giScore` und `energyFeel` als eigene Felder `g:` und `f:`, `fieldsOf('diary')` die Einheit als Ganzes. Anzeige: `ConflictList.tsx`, `describeRecord`.
-8. **Zählen.** `countPending` und `unsentKeys` über die Listen. Ein geleerter Tag bleibt als Zeile stehen und zählt nicht als erfasst.
-9. **Prüfen**, dann `RESTE-STUFE1.md`, `TAGESREGEL.md`, `architecture.md` und `offen.md` nachführen. Trägt der Entwurf etwas nicht: anhalten und melden.
-
-## Woran man leicht scheitert
-
-- Abgelöst wird nur nach Kennung, nie nach dem Wert.
-- Ob eine Zeile lebt, steht getrennt von ihrem Inhalt.
-- Der `upsert` der alten App durchläuft den Auslöser zweimal; dafür gibt es `alt`. Die neue App schreibt `alt` nie.
-- Ein eben aktualisiertes Gerät legt für alte Tage vor dem ersten Vergleich keine Listen an.
-- Vor einem Wechsel des Bestands zuerst abgleichen.
+Die Migrationen legen Zeitplan-Aufgaben an, die **die Produktionsadresse** aufrufen. Beim ersten Start lief `push-training` einmal los (23.12., 19:43 UTC). Der Aufruf scheiterte an der Verschlüsselung, laut Protokoll ohne Antwort des Servers. `scripts/cloud/stapel.sh` benutzen und nach dem Start prüfen, dass `cron.job` keine aktive Aufgabe mit fremder Adresse enthält.
 
 ## Befehle
 
 ```bash
-npm run lint
-KYDON_NO_SERVER=1 npx playwright test tests/tagesregel-modell.spec.ts tests/tagesregel-postgres.spec.ts --project=phone --trace off
-bash scripts/cloud/bau.sh     # Bau für die Prüffälle mit Oberfläche; kein playwright install
-npm run security
+npm run lint && npm run security
+KYDON_NO_SERVER=1 npx playwright test tests/sync-zufall.spec.ts --project=phone --trace off   # KYDON_LAEUFE, KYDON_SAAT
+bash scripts/cloud/bau.sh <Ordner>          # dann KYDON_DIST=<Ordner> für Fälle mit Oberfläche
 ```
 
-`KYDON_TIEFE` und `KYDON_ZUFALL` stellen den Umfang ein. Die Suche der Fremdprüfung liegt auf `cloud/abnahme-abgleich` (`tests/fremdpruefung-tag-zugleich.spec.ts`) und gehört nicht in diesen Zweig. Der ganze Kernlauf dauert an einem Stück gut 30 Minuten; in Teilen gleichzeitig laufen lassen.
+Die Suche der Fremdprüfung (`fremdpruefung-tag-zugleich.spec.ts`) liegt auf `cloud/abnahme-abgleich` und gehört nicht in diesen Zweig. Ihre Hilfsfunktion antwortet auf beiden Geräten, ohne dazwischen abzugleichen. Für diesen Stand braucht sie nach `g.decide(c, 'mine')` ein `await g.sync()`; das muss die Fremdprüfung selbst beurteilen.

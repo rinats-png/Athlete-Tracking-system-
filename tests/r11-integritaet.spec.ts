@@ -1,3 +1,4 @@
+import { trackDays } from '../src/domain/trackDays'
 import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import type { LibraryExercise, PlanWeek, ProgramIndex } from '../src/domain/libraryTypes'
@@ -587,12 +588,12 @@ test.describe('Abgleich mit Störungen (gestubbter Server)', () => {
     expect(server.series.length).toBe(3)
 
     // 3. Serverfehler beim Schreiben der Zeitreihen, dann Wiederholung.
-    await page.evaluate((key) => {
-      const d = JSON.parse(localStorage.getItem(key) as string)
-      d.athletes[0].diary[0].weightKg = 79
-      d.athletes[0].diary[0].updatedAt = new Date(Date.now() + 60_000).toISOString()
-      localStorage.setItem(key, JSON.stringify(d))
-    }, DATA)
+    // Durch `trackDays`, wie jede Eingabe in der App: So steht die Änderung auch in den Listen des Tages.
+    const before = JSON.parse((await page.evaluate((key) => localStorage.getItem(key), DATA)) as string)
+    const edited = structuredClone(before)
+    edited.athletes[0].diary[0].weightKg = 79
+    edited.athletes[0].diary[0].updatedAt = new Date(Date.now() + 60_000).toISOString()
+    await page.evaluate(([key, d]) => localStorage.setItem(key, d), [DATA, JSON.stringify(trackDays(before, edited, () => crypto.randomUUID()))] as const)
     await page.reload({ waitUntil: 'domcontentloaded' })
     server.faults.push({ match: (_m, url) => url.includes('push_series'), status: 500 })
     await page.getByRole('button', { name: 'Jetzt abgleichen' }).click()

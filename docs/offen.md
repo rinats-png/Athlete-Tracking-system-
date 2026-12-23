@@ -7,15 +7,16 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 23. Dezember 2026
 
-## Stand 23.12., abends — Restfall der Fremdprüfung und Tagesregel (Zweig `cloud/p0-a2`)
+## Stand 23.12., nachts — Tagesregel eingebaut (Zweig `cloud/p0-a2-einbau`)
 
-Nur gegen den nachgestellten Server und ein lokales Postgres geprüft: **keine Abnahme**.
+Nur gegen den nachgestellten Server, ein lokales Postgres und den lokalen Stapel geprüft: **keine Abnahme**. Übergabe mit allen Zahlen: [sync/UEBERGABE-P0-A2.md](sync/UEBERGABE-P0-A2.md).
 
-- Behoben, wartet auf die Fremdprüfung: Zwei Geräte tragen am selben Tag verschiedene Gewichte ein, bei einem bleibt die Antwort des Servers aus, auf dem anderen wählt jemand «hier». Danach stand der Tag still leer. Suche der Fremdprüfung mit Tiefe 3: 5394 Abfolgen, davon 0 mit diesem Fehler.
-- **Offen, stiller Verlust möglich:** War der Tag schon gemeinsam bekannt, setzt ein Gerät in 91 von 903 Abfolgen einen Wert still zurück ([sync/RESTE-STUFE1.md](sync/RESTE-STUFE1.md)). Das löst erst die Tagesregel.
-- Tagesregel (je Feld: was gilt, was abgelöst ist) **durchgerechnet, noch nicht in die App eingebaut**: [sync/TAGESREGEL.md](sync/TAGESREGEL.md). Die Migration `20261223100000_series_day_lists.sql` ist geschrieben und nur lokal gelaufen. Der Fund TR1 der Fremdprüfung (nach einem Widerruf setzte der Auslöser Schlaf, Stress und Befinden wieder ein) ist behoben, die Nachprüfung durch die Fremdprüfung steht aus. **Bis dahin nicht einspielen**; danach vor der App-Fassung, die sie braucht, und nur nach Freigabe.
-- **Offen, hoch, von der Fremdprüfung belegt, für die Nachfolge:** L1c (halbe Kontolöschung leert das zweite Gerät still), S1a (Person anderswo gelöscht: Körperwert mit offener Frage still weg), H1 (Gesundheitseintrag nach verlorener Antwort still weg). Reihenfolge und Quellen: [sync/UEBERGABE-P0-A2.md](sync/UEBERGABE-P0-A2.md).
-- Einbau in die App: angefangen auf `cloud/p0-a2-einbau`, an nichts angeschlossen und ungeprüft; **nicht ausliefern**. Die Sitzung ist übergeben, eine Nachfolge führt weiter: [sync/UEBERGABE-P0-A2.md](sync/UEBERGABE-P0-A2.md).
+- **Wartet auf die Fremdprüfung:** die Tagesregel in der App (Schema 54) und die Migration `20261223100000_series_day_lists.sql` samt Behebung von TR1. **Bis dahin nichts ausliefern und nichts einspielen.** Danach die Migration vor der App, nur nach Freigabe des Betreibers.
+- Behoben: Ein Gerät setzte in 91 von 903 Abfolgen einen Tagebuchwert still zurück ([sync/RESTE-STUFE1.md](sync/RESTE-STUFE1.md)).
+- **Offen, hoch, heute möglicher Verlust, noch nicht begonnen:** S1a (Person anderswo gelöscht: Körperwert mit offener Frage still weg), H1 (Gesundheitseintrag nach verlorener Antwort still weg), L1c (halbe Kontolöschung leert das zweite Gerät still).
+- **Offen:** Ein Körperwert kann bei Störungen still verloren gehen (auch schon vor dem Einbau); Körperwerte brauchen die Tagesregel als eigenen Schritt.
+- Offen: «Aus dem Team entfernt» am echten Stapel rot (20b, 21); klären, ob App oder Prüffall.
+- **Entscheidung des Betreibers:** Trägt eine Trainerin nach einem Widerruf neu Schlaf oder Befinden ein, bleibt es im Konto. Soll das so sein?
 
 ## Stand 23.12., mittags — Widerruf und offene Rückfragen im Abgleich (Zweig `cloud/p0-nachtrag`)
 

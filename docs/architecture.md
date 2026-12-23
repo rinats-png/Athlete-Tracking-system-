@@ -17,7 +17,7 @@ die Regeln. Wer eine davon brechen müsste, hält an und fragt (Abschnitt 21).
 │  features/*  ──►  domain/* (reine Logik)  ◄──  data/* (Kataloge)  │
 │       │                                                           │
 │       ▼                                                           │
-│  lib/store  ── localStorage `kydon.data.v1` (zod, Schema v53)     │
+│  lib/store  ── localStorage `kydon.data.v1` (zod, Schema v54)     │
 │       │                                                           │
 │  lib/supabase/sync ──────────────┐   Service Worker (Workbox)     │
 └──────────────────────────────────┼────────────────────────────────┘
@@ -153,8 +153,13 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   letzter gemeinsamer (Fingerabdruck), hiesiger, fremder. Eine Seite geändert →
   sie gilt. Beide verschieden, oder gelöscht gegen geändert → Konflikt: jede
   Seite behält ihre Fassung, das Profil stellt sie gegenüber (meine / andere /
-  beide), alles Übrige gleicht weiter ab. Tagebuchtag, Körperwert, Profil und
+  beide), alles Übrige gleicht weiter ab. Körperwert, Profil und
   Stammangaben werden Feld für Feld verglichen.
+- **Ein Tag im Tagebuch** folgt der Tagesregel (`domain/syncDay.ts`, `trackDays.ts`,
+  `syncDays.ts`; [sync/TAGESREGEL.md](sync/TAGESREGEL.md)): Je Feld stehen in der Zeile
+  unter `felder`, was gilt und was abgelöst ist. Zusammenführen heisst vereinigen; gelten
+  verschiedene Werte, wird auf allen Geräten gefragt. Ein geleerter Tag bleibt als leere
+  Zeile stehen. Die Listen reisen nie im Dokument.
 - **Zwei laufende Pläne** bleiben beide; der Nutzer wählt, der andere pausiert.
 - **Löschungen** stehen als Marken im Bestand (`deletions`, zentral gesetzt von
   `markDeletions`). Was ohne Marke fehlt, gilt nicht als gelöscht.

@@ -182,9 +182,10 @@ test.describe('Derselbe Tag auf zwei Geräten', () => {
       await syncRun(b)
       for (const p of [a, b]) {
         expect((await syncState(p)).conflicts).toEqual([])
-        expect((await athlete(p)).diary.map((d) => [d.id, d.weightKg])).toEqual([['aB', keep === 'local' ? 81 : 80]])
+        expect((await athlete(p)).diary.map((d) => [d.id, d.weightKg])).toEqual([['zA', keep === 'local' ? 81 : 80]])
       }
-      expect(server.live('diary').map((r) => r.entry_id)).toEqual(['aB'])
+      // Es bleibt die Zeile, die im Konto schon stand.
+      expect(server.live('diary').map((r) => r.entry_id)).toEqual(['zA'])
     })
 
   test('G4 ohne Einwilligung: Schlaf bleibt auf A, das Gewicht von B kommt dazu', async ({ browser }) => {

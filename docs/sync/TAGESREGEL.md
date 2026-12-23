@@ -1,6 +1,6 @@
-# Die Tagesregel: durchgerechnet
+# Die Tagesregel
 
-Stand: 23. Dezember 2026, Zweig `cloud/p0-a2`. **Entwurf mit Rechnung, noch nicht im Abgleich eingebaut, keine Abnahme.** Grundlage sind die Regeln T1 bis T5 der Architekturprüfung (`cloud/s-architektur`).
+Stand: 23. Dezember 2026, Zweig `cloud/p0-a2-einbau`. **Durchgerechnet und in den Abgleich eingebaut, aber nicht abgenommen.** Grundlage sind die Regeln T1 bis T5 der Architekturprüfung (`cloud/s-architektur`).
 
 **Noch nicht einspielen:** Der Fund TR1 der Fremdprüfung (Widerruf) ist behoben, siehe unten, aber noch nicht von ihr nachgeprüft. Die reinen Regeln tragen nach der Fremdprüfung.
 
@@ -11,6 +11,7 @@ Einen Tag im Tagebuch gibt es genau einmal, aber mehrere Geräte legen ihn an un
 | Was | Wo |
 |---|---|
 | Regeln, rein | `src/domain/syncDay.ts` |
+| Eingaben und Vergleich in der App | `src/domain/trackDays.ts`, `src/domain/syncDays.ts` |
 | Auslöser für Apps ohne Listen | `supabase/migrations/20261223100000_series_day_lists.sql` |
 | Sein Gegenstück für Prüfungen | `tests/tagesAusloeser.ts` |
 | Rechnung | `tests/tagesregel-modell.spec.ts` |
@@ -42,9 +43,11 @@ Der Auslöser setzte nach einem Widerruf Schlaf und Stress aus der vorigen Fassu
 - **Eigener Bestand:** Es bleibt nur, was die App unverändert mit zurückgibt. Was sie weglässt, geht im Klartext und in den Listen.
 - **Nur noch in den Listen:** Das sieht eine App ohne Listen nicht. Ein zweiter Auslöser an `sensitive_consents` nimmt es heraus, sobald das Räumen als erledigt vermerkt ist.
 
-Belegt: fünf Prüffälle an Postgres (der erste vorher rot), Vergleich mit gewürfelten Widerrufen, und TR1 bis TR3 der Fremdprüfung am echten lokalen Stapel, alle grün. Grenze: Die ausgelieferte App schreibt ohne Bedingung und ohne die Angaben anderer zu kennen. Nach einem Widerruf im eigenen Bestand nimmt sie auch heraus, was ein Trainer dort mit Einwilligung eintrug; dessen Gerät hat es noch und schickt es mit der neuen App wieder.
+Belegt: fünf Prüffälle an Postgres (der erste vorher rot), Vergleich mit gewürfelten Widerrufen, und TR1 bis TR3 der Fremdprüfung am echten lokalen Stapel, alle grün. Grenze: Die ausgelieferte App schreibt ohne Bedingung und ohne die Angaben anderer zu kennen. Nach einem Widerruf im eigenen Bestand nimmt sie auch heraus, was ein Trainer dort mit Einwilligung eintrug; dessen Gerät hat es noch, schickt es aber nicht von selbst wieder. Es nimmt das Geräumte auch bei sich heraus (`wasCleared` in `syncDays.ts`); nur was danach neu eingetragen wurde, geht hoch.
 
 ## Vorgaben für den Einbau
+
+So umgesetzt in `src/domain/trackDays.ts` (Eingaben), `src/domain/syncDays.ts` (Vergleich, Fragen, Antworten) und `src/lib/supabase/sync.ts` (Senden, Räumen). Prüffälle: `tests/sync-tage.spec.ts`, `tests/sync-bestand.spec.ts`, `tests/sync-zufall.spec.ts`.
 
 - Der Vermerk «zu senden versucht» (`attempted`) wird dauerhaft gespeichert, **bevor** die Anfrage hinausgeht.
 - Geschrieben wird in die lebende Zeile mit der kleinsten Kennung, gegen die gelesene Revision. Die übrigen Zeilen des Tages werden erst nach der Bestätigung und nur dann gelöscht, wenn ALLE Felder in der bleibenden stehen.
