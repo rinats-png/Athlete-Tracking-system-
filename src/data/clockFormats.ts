@@ -12,8 +12,10 @@ import type { ClockGuard } from '@/domain/clockGuard'
  *
  * Jedes Format trägt seine Methodenklasse, die Herkunft der Zahlen, alle
  * Quellen und den Prüfstatus (docs/training/METHODENKLASSEN.md). SICHTBAR ist
- * alles in jedem Bau; nur die Klasse «experimentell» gibt es neu allein in der
- * Vorschau (`methodSelectable`). Eine schon laufende Uhr läuft überall weiter.
+ * alles in jedem Bau. Die Klasse «experimentell» gibt es neu allein in der
+ * Vorschau, ausser die Vorlage trägt `released` (`methodSelectable`); solche mit
+ * `guard` starten erst nach der Sperrprüfung. Eine schon laufende Uhr läuft
+ * überall weiter.
  * Eine fachliche Freigabe durch einen Menschen steht aus. Zahlen aus Quellen
  * mit nicht-kommerzieller, ND- oder ungeklärter Lizenz sind keine Vorgabe; sie
  * stehen nur als Fundstelle.

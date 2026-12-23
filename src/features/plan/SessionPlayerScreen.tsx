@@ -55,7 +55,8 @@ import { looseReport, realDraft, viewedPain } from '@/domain/pendingReport'
 import { keepLeftPain } from '@/features/workout/keepLeftPain'
 import { newId } from '@/lib/store/localStore'
 import { deviceAccount } from '@/lib/deviceAccount'
-import { readPendingReports, writePendingReports } from '@/lib/pendingReports'
+import { onPendingReportsChange, ownPendingReports, readPendingReports, writePendingReports } from '@/lib/pendingReports'
+import { hasPainTick, painTickId, setPainTick } from '@/features/plan/painTick'
 
 /**
  * Session Player: führt durch die Einheit des Tages. Läuft ohne Netz. Für
@@ -223,7 +224,24 @@ function SessionPlayer() {
   const priorHr = session?.id === restored.current.session ? restored.current.hr : null
   const hr = mergeHr(priorHr, liveHr)
   const [feedback, setFeedback] = useState<number | null>(() => restoreFinish.current?.feedback ?? null)
-  const [pain, setPain] = useState(() => restoreFinish.current?.pain ?? false)
+  // Der Haken «Beschwerden» kommt aus dem Gerät, nicht aus diesem Bildschirm (`painTick.ts`).
+  const [reports, setReports] = useState(ownPendingReports)
+  useEffect(() => onPendingReportsChange(() => setReports(ownPendingReports())), [])
+  const tickAthlete = athletes.find((a) => a.id === activeAthleteId)
+  const tickOf = (unit: string) => (tickAthlete && block ? painTickId(`${block.id}|${unit}`, tickAthlete) : null)
+  const tickId = occurrence ? tickOf(unitKey(occurrence)) : null
+  const pain = tickId != null && hasPainTick(reports, tickId)
+  const tick = (unit: string, on: boolean) => {
+    const id = tickOf(unit)
+    if (id && tickAthlete) setPainTick(id, tickAthlete, on)
+  }
+  // Ein Zwischenstand von vorher trägt den Haken nur in sich: einmal ablegen, vor dem ersten Schreiben unten.
+  useEffect(() => {
+    if (!occurrence) return
+    if (finishDraftOf(saved?.finish)?.pain) tick(unitKey(occurrence), true)
+    for (const [key, u] of units.current) if (u.finish.pain) tick(key, true)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   // Vollbild der Intervalle (Ansatz A): öffnet beim Start, ✕ führt zurück in die Einheit.
   const [stage, setStage] = useState(false)
   const [locked, setLocked] = useState(false)
@@ -378,7 +396,6 @@ function SessionPlayer() {
     setRpe(finish.rpe)
     setMinutes(finish.minutes)
     setFeedback(finish.feedback)
-    setPain(finish.pain)
     setLog({ sets: [], swaps: [] })
     setOpenSets(null)
     setOverrides(null)
@@ -403,6 +420,7 @@ function SessionPlayer() {
     for (const key of unbegun) {
       const u = units.current.get(key)
       if (u) units.current.set(key, { ...u, finish: { ...u.finish, pain: false } })
+      tick(key, false)
     }
     run.mergeData({ units: Object.fromEntries(units.current) })
     setPainKept(true)
@@ -517,6 +535,9 @@ function SessionPlayer() {
     const athlete = athletes.find((a) => a.id === activeAthleteId)
     if (athlete && path) keepLeftPain({ units: Object.fromEntries(units.current) }, path, athlete, heldUnit?.user ?? deviceAccount(), today, t)
     run.clear()
+    // Die Angabe steht jetzt an der Erledigung oder als eigene Meldung.
+    tick(unitKey(occurrence), false)
+    for (const [key, u] of units.current) if (u.finish.pain) tick(key, false)
     const state: SummaryState = { title: sessionName(session, t), kind: 'strength', durationMin, rpe, hr: pulse ? { avg: pulse.avg, max: pulse.max } : null, summary, distanceM: null, rounds: null, back: '/plan/block' }
     navigate('/plan/fertig', { state })
   }
@@ -730,7 +751,7 @@ function SessionPlayer() {
             </div>
           </div>
           <label className="flex min-h-11 items-center gap-3 text-[14px]">
-            <input type="checkbox" checked={pain} onChange={(e) => setPain(e.target.checked)} data-testid="player-pain" className="size-5" />
+            <input type="checkbox" checked={pain} onChange={(e) => tick(unitKey(occurrence), e.target.checked)} data-testid="player-pain" className="size-5" />
             {t('adapt.pain')}
           </label>
           <button type="button" data-testid="player-done" disabled={rpe == null} onClick={done} className="k-action min-h-11 px-6 text-[13px] font-semibold disabled:opacity-45">

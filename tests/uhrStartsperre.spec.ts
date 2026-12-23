@@ -255,7 +255,8 @@ test.describe('Angekreuzt, aber noch nicht gespeichert', () => {
       await open(page, id, '&go=1')
       await expect(block(page)).toContainText('Gesperrt')
       await expect(page.getByTestId('clock-run')).toHaveCount(0)
-      expect(await page.evaluate(() => localStorage.getItem('kydon.workout.reports.v1'))).toBeNull()
+      // Gemerkt ohne Nachfrage: keine offene Meldung.
+      expect(await page.evaluate(() => (JSON.parse(localStorage.getItem('kydon.workout.reports.v1') ?? '[]') as { ask: boolean }[]).map((r) => r.ask))).toEqual([false])
       // Die Einheit selbst bleibt bedienbar.
       await page.goto(`/plan/heute?s=s1&d=${day(0)}`)
       await page.getByTestId('player-rpe-5').click()
@@ -304,12 +305,21 @@ test.describe('Angekreuzt, aber noch nicht gespeichert', () => {
     await heute(page)
     await page.getByTestId('player-pain').check()
     await expect.poll(() => haken(page)).toBe(true)
-    await page.evaluate((k) => {
-      const w = JSON.parse(localStorage.getItem(k)!)
-      localStorage.setItem(k, JSON.stringify({ ...w, athleteId: 'jemand-anderes', athleteCreatedAt: '2020-01-01T00:00:00.000Z' }))
-    }, ACTIVE)
+    await page.evaluate((k) => localStorage.removeItem(k), ACTIVE)
+    await wechsle(page, 'a-zwei')
     await open(page, 'steady_60_60')
     await expect(block(page)).toContainText('Bestätige zuerst')
+  })
+
+  test('ein Zwischenstand von vorher trägt den Haken: beim Öffnen der Einheit wird er abgelegt', async ({ page }) => {
+    await heute(page)
+    await page.getByTestId('player-pain').check()
+    await expect.poll(() => haken(page)).toBe(true)
+    await page.evaluate(() => localStorage.removeItem('kydon.workout.reports.v1'))
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('player-pain')).toBeChecked()
+    await open(page, 'steady_60_60')
+    await expect(block(page)).toContainText('Gesperrt')
   })
 })
 
@@ -392,6 +402,20 @@ test.describe('Haken, während eine andere Uhr läuft', () => {
       await expect(page.getByTestId('clock-start')).toBeDisabled()
     })
   }
+
+  test('der Haken eines anderen Kontos auf diesem Gerät sperrt nicht und erscheint nicht', async ({ page }) => {
+    await heute(page)
+    await page.getByTestId('player-pain').check()
+    await page.evaluate((k) => {
+      localStorage.removeItem(k)
+      const r = JSON.parse(localStorage.getItem('kydon.workout.reports.v1')!)
+      localStorage.setItem('kydon.workout.reports.v1', JSON.stringify(r.map((x: object) => ({ ...x, owner: 'fremdes-konto' }))))
+    }, ACTIVE)
+    await open(page, 'steady_60_60')
+    await expect(block(page)).toContainText('Bestätige zuerst')
+    await einheit(page)
+    await expect(page.getByTestId('player-pain')).not.toBeChecked()
+  })
 
   test('gespeichert trägt die Erledigung die Angabe, der Haken liegt nicht doppelt im Gerät', async ({ page }) => {
     await heute(page)
