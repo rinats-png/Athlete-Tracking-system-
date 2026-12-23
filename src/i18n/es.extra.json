@@ -7495,7 +7495,7 @@
     },
     "sweat_rate_l_per_h": {
       "formula": "(masa corporal antes − después + cantidad bebida) / horas",
-      "note": "No se restan la orina ni el agua respirada. La fuente aconseja no perder más del 2 % de la masa corporal en agua durante el ejercicio, para que el rendimiento no se resienta.",
+      "note": "No se restan la orina ni el agua exhalada. La fuente aconseja no perder más del 2 % de la masa corporal en agua durante el ejercicio, para que el rendimiento no se resienta.",
       "reference": "Sawka et al. (2007), ACSM Position Stand: Exercise and Fluid Replacement"
     },
     "hrv_rmssd_ms": {
