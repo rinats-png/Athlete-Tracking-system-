@@ -8,7 +8,7 @@
   "tests/uhrStartsperre.spec.ts"
  ],
  "haengtAb": [],
- "status": "in Arbeit",
+ "status": "Übergabe",
  "id": "MET-1",
  "titel": "Methoden 17/20: Schmerz-Haken je Athlet sofort ablegen, Startsperre liest nur diese Stelle",
  "fehler": "sperre-17-20-haken",
@@ -17,6 +17,6 @@
  "wer": "Methoden",
  "angelegt": "2026-12-23T17:46Z",
  "seit": "2026-12-23T17:50Z",
- "aktiv": "2026-12-23T17:50Z",
+ "aktiv": "2026-12-23T17:51Z",
  "uebergaben": 1
 }
