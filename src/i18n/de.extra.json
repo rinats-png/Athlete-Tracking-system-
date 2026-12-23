@@ -7275,7 +7275,9 @@
       "not_configured": "Für diese Ausgabe ist kein Dienst hinterlegt; auf einem Server gibt es nichts zu löschen.",
       "offline": "Keine Verbindung. Bitte später erneut versuchen.",
       "unauthorized": "Die Sitzung ist abgelaufen. Bitte neu anmelden und erneut versuchen.",
-      "failed": "Das Löschen ist fehlgeschlagen. Es wurde nichts entfernt."
+      "failed": "Das Löschen ist fehlgeschlagen. Dein Konto besteht noch. Bitte erneut versuchen.",
+      "billing": "Ein Abo liess sich nicht sicher beenden, deshalb wurde nicht gelöscht. Dein Konto besteht noch. Versuche es später erneut.",
+      "partial": "Nur zum Teil gelöscht: Deine Daten auf dem Server sind entfernt, dein Anmeldekonto besteht noch. Bitte lösche noch einmal. Der Abgleich ist auf diesem Gerät ausgeschaltet."
     },
     "signedInAs": "Angemeldet als {{name}}",
     "planChosen": "Gewählte Stufe: {{plan}}",

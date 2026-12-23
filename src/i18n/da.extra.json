@@ -7275,7 +7275,9 @@
       "not_configured": "Der er ingen tjeneste sat op til denne version; der er intet at slette på en server.",
       "offline": "Ingen forbindelse. Prøv igen senere.",
       "unauthorized": "Sessionen er udløbet. Log ind igen, og prøv på ny.",
-      "failed": "Sletningen mislykkedes. Intet blev fjernet."
+      "failed": "Sletningen mislykkedes. Din konto findes stadig. Prøv igen.",
+      "billing": "Et abonnement kunne ikke afsluttes sikkert, så der blev ikke slettet noget. Din konto findes stadig. Prøv igen senere.",
+      "partial": "Kun delvist slettet: dine data på serveren er fjernet, men din loginkonto findes stadig. Slet en gang til. Synkroniseringen er slået fra på denne enhed."
     },
     "signedInAs": "Logget ind som {{name}}",
     "planChosen": "Valgt pakke: {{plan}}",

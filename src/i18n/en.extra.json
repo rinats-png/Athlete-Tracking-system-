@@ -7275,7 +7275,9 @@
       "not_configured": "No service is configured for this build; there is nothing on a server to delete.",
       "offline": "No connection. Please try again later.",
       "unauthorized": "The session has expired. Please sign in again and retry.",
-      "failed": "Deletion failed. Nothing was removed."
+      "failed": "Deletion failed. Your account still exists. Please try again.",
+      "billing": "A subscription could not be ended reliably, so nothing was deleted yet. Your account still exists. Please try again later.",
+      "partial": "Only partly deleted: your data on the server has been removed, your sign-in account still exists. Please delete once more. Sync is switched off on this device."
     },
     "signedInAs": "Signed in as {{name}}",
     "planChosen": "Chosen tier: {{plan}}",

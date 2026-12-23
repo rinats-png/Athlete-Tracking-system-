@@ -4,7 +4,7 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { clearAccount, isBoth, plansForRole, readAccount } from './account'
 import { currentUser, deleteAccount, signOut } from '@/lib/supabase/auth'
-import { unclearDeletion } from '@/lib/supabase/deletionNote'
+import { readDeletion, unclearDeletion } from '@/lib/supabase/deletionNote'
 import { othersHere, wipeAccount, wipeDevice } from '@/lib/store/wipeDevice'
 import { storedUser } from '@/lib/supabase/session'
 import { useBilling } from '@/features/billing/BillingProvider'
@@ -47,6 +47,8 @@ export function AccountPanel() {
     if (unclearDeletion()) void currentUser().then(() => setUnclear(unclearDeletion()))
   }, [])
   const unclearHere = unclear != null && (storedUser()?.id ?? unclear) === unclear ? unclear : null
+  const half = readDeletion()
+  const partialHere = half?.partial === true && (storedUser()?.id ?? half.user) === half.user
   if (!account) return null
 
   // Die tatsächliche Stufe kommt aus den Freischaltungen, nicht aus der
@@ -147,6 +149,11 @@ export function AccountPanel() {
             {t('auth.deleteAccount')}
           </Button>
           {unclearHere && !askDelete && <DeletionUnclear user={unclearHere} />}
+          {partialHere && !askDelete && (
+            <p role="status" className="mt-3 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed" data-testid="delete-partial">
+              {t('auth.deleteFailed.partial')}
+            </p>
+          )}
         </div>
 
         {askDelete && (

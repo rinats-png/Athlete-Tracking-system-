@@ -1,6 +1,7 @@
 import { CLIENT_INFO, getSupabase, isSupabaseConfigured, supabaseConfig } from './client'
 import { meansSignedOut } from './authError'
-import { accountExists, accountSeen, noteDeletion, unclearDeletion } from './deletionNote'
+import { accountExists, accountSeen, noteDeleted, noteDeletion, notePartial, readDeletion } from './deletionNote'
+import { setSyncEnabled } from './syncPreference'
 import { mayLeave } from './outgoing'
 import { leaveSession, storedToken, storedUser } from './session'
 import { noteFailure, noteSuccess, remainingDelayMs } from './throttle'
@@ -280,10 +281,14 @@ export async function requestPasswordReset(email: string): Promise<PasswordReset
  * dessen Konto noch existiert — und ohne den Export, den er vielleicht noch
  * gebraucht hätte.
  */
-/** `unclear`: die Anfrage ging hinaus, aber niemand weiss, ob es das Konto noch gibt. */
+/**
+ * `unclear`: die Anfrage ging hinaus, aber niemand weiss, ob es das Konto noch gibt.
+ * `partial`: die Daten sind gelöscht, das Anmeldekonto besteht noch.
+ * `billing`: ein Abo liess sich nicht sicher beenden, deshalb wurde nicht gelöscht.
+ */
 export type DeleteAccountOutcome =
   | { ok: true }
-  | { ok: false; reason: 'not_configured' | 'offline' | 'unauthorized' | 'failed' | 'unclear' }
+  | { ok: false; reason: 'not_configured' | 'offline' | 'unauthorized' | 'failed' | 'billing' | 'partial' | 'unclear' }
 /** Antworten, nach denen es das Konto sicher noch gibt (`delete-account`). */
 const NOT_DELETED = new Set(['delete_failed', 'billing_cancel_failed', 'server_misconfigured'])
 
@@ -295,12 +300,18 @@ export async function deleteAccount(): Promise<DeleteAccountOutcome> {
   if (!supabase || navigator.onLine === false) return { ok: false, reason: 'offline' }
 
   const user = storedUser()?.id
-  const before = unclearDeletion()
+  const before = readDeletion()
+  const earlier = before != null && before.user === user
+  const done = (): DeleteAccountOutcome => {
+    if (user) noteDeleted(user)
+    return { ok: true }
+  }
   // Vor der Anfrage: geht das Fenster zu, bevor die Antwort da ist, weiss es sonst niemand mehr.
   if (user) noteDeletion(user)
   try {
-    const { data, error } = await supabase.functions.invoke('delete-account', { method: 'POST' })
-    if (!error && (data as { ok?: boolean } | null)?.ok === true) return { ok: true }
+    // Ohne Grenze bliebe der Knopf bei einer hängenden Antwort für immer gesperrt.
+    const { data, error } = await supabase.functions.invoke('delete-account', { method: 'POST', timeout: 60_000 })
+    if (!error && (data as { ok?: boolean } | null)?.ok === true) return done()
     // Reisst die Verbindung ab, WIRFT `functions.invoke` nicht, sondern gibt einen `FunctionsFetchError`
     // zurück (R12.1a, K05). Ob die Anfrage noch ankam, ist damit nicht gesagt: der Vermerk bleibt,
     // und die Meldung sagt genau das — nicht «keine Verbindung» und nie «nichts entfernt».
@@ -309,18 +320,25 @@ export async function deleteAccount(): Promise<DeleteAccountOutcome> {
     // Ein 401 heisst: die Sitzung trägt nicht mehr. Dieser Versuch hat nichts gelöscht, ein früherer vielleicht schon.
     if (answer.status === 401) {
       // Nach einem unklaren Versuch: kennt der Anmeldedienst das Konto nicht mehr, hat jener gelöscht.
-      if (user && before === user) {
+      if (earlier) {
         const { data: now, error: gone } = await supabase.auth.getUser()
-        if (gone?.code === 'user_not_found') return { ok: true }
+        if (gone?.code === 'user_not_found') return done()
         if (!now?.user) return { ok: false, reason: 'unclear' }
       }
-      if (user && before !== user) accountExists(user)
+      if (!earlier) accountExists(user)
       return { ok: false, reason: 'unauthorized' }
     }
     const said = ((await answer.json().catch(() => null)) as { error?: string } | null)?.error
+    // Was schon feststeht, nimmt ein späteres Nein nicht zurück: die Daten bleiben gelöscht.
+    if (said === 'auth_delete_failed' || (earlier && before.partial && (NOT_DELETED.has(said ?? '') || answer.status < 500))) {
+      if (user) notePartial(user)
+      // Sonst lädt der automatische Abgleich das eben Gelöschte wieder hoch.
+      setSyncEnabled(false)
+      return { ok: false, reason: 'partial' }
+    }
     if (!NOT_DELETED.has(said ?? '') && answer.status >= 500) return { ok: false, reason: 'unclear' }
     accountExists(user)
-    return { ok: false, reason: 'failed' }
+    return { ok: false, reason: said === 'billing_cancel_failed' ? 'billing' : 'failed' }
   } catch {
     return { ok: false, reason: user ? 'unclear' : 'offline' }
   }

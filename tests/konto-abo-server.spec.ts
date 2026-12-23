@@ -35,7 +35,7 @@ async function load(name: string, params: string[]) {
 }
 
 /** Eine Function mit Bestand beim Anbieter und in der Datenbank. */
-async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userGone = false, deletedHere = undefined as boolean | undefined, down = '', offline = false, markFails = false, key = 'sk' }) {
+async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userGone = false, deletedHere = undefined as boolean | undefined, down = '', offline = false, markFails = false, key = 'sk', authErrors = 0, authGone = false }) {
   const stripe = new Map(subs.map((s) => [s.id, { ...s }]))
   const calls: string[] = []
   const logged: Record<string, unknown>[] = []
@@ -78,7 +78,13 @@ async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userG
       if (fn === 'delete_account_data') state.deleted = true
       return { data: {}, error: null }
     },
-    auth: { getUser: async () => ({ data: { user: { id: 'u1' } }, error: null }), admin: { deleteUser: async () => ({ error: null }) } },
+    auth: {
+      getUser: async () => ({ data: { user: { id: 'u1' } }, error: null }),
+      admin: {
+        deleteUser: async () => ({ error: authGone || authErrors-- > 0 ? { message: 'auth' } : null }),
+        getUserById: async () => (authGone ? { data: { user: null }, error: { code: 'user_not_found' } } : { data: { user: { id: 'u1' } }, error: null }),
+      },
+    },
   })
   const env: Record<string, string> = { SUPABASE_URL: 'http://db', SUPABASE_SERVICE_ROLE_KEY: 's', SUPABASE_ANON_KEY: 'a', STRIPE_WEBHOOK_SECRET: 'wh', STRIPE_SECRET_KEY: key, STRIPE_PRICE_ATHLETE_PLUS_YEARLY: 'price_unser' }
   let serve: ((req: Request) => Promise<Response>) | null = null
@@ -204,6 +210,25 @@ test.describe('Fremdes im selben Stripe-Konto', () => {
     expect(f.status()).toEqual({ sub_fremd: 'active', sub_alt: 'canceled', sub_neu: 'canceled' })
     expect(f.logged.map((l) => l.p_event)).toEqual(['account_deleted'])
     expect(JSON.stringify(f.logged), 'nur der Fingerabdruck').not.toContain('"u1"')
+  })
+})
+
+test.describe('Anmeldekonto löschen', () => {
+  test('ein einzelner Fehler des Anmeldedienstes wird wiederholt', async () => {
+    const f = await run('delete-account', { authErrors: 1 })
+    expect((await remove(f.serve)).status).toBe(200)
+  })
+
+  test('gibt es den Eintrag schon nicht mehr (zweites Fenster), ist es erledigt und kein Fehler', async () => {
+    const f = await run('delete-account', { authGone: true })
+    expect((await remove(f.serve)).status).toBe(200)
+  })
+
+  test('bleibt er bestehen, heisst es nicht «erledigt», und ein zweiter Anlauf gelingt', async () => {
+    const f = await run('delete-account', { authErrors: 3 })
+    const first = await remove(f.serve)
+    expect([first.status, (await first.json()).error]).toEqual([500, 'auth_delete_failed'])
+    expect((await remove(f.serve)).status).toBe(200)
   })
 })
 

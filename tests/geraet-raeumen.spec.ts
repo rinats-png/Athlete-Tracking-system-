@@ -188,10 +188,10 @@ test.describe('K2 «Konto löschen» ohne klare Antwort', () => {
 
   test('unklar, dann ein klares Nein: das Konto besteht, das Angebot geht', async ({ browser }) => {
     const { page } = await open(browser, TRAINER)
-    await answer(page, 500, 'auth_delete_failed')
+    await answer(page, 500, 'irgendein_fehler')
     await remove(page)
     await expect(offer(page)).toBeVisible()
-    await expect(page.getByText('Es wurde nichts entfernt')).toHaveCount(0)
+    await expect(page.getByText('Dein Konto besteht noch')).toHaveCount(0)
     await answer(page, 401, 'unauthorized')
     await page.getByTestId('delete-account-confirm').click()
     await expect(page.getByRole('alertdialog').getByRole('alert')).toBeVisible()

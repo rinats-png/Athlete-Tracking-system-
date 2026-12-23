@@ -7275,7 +7275,9 @@
       "not_configured": "Voor deze versie is geen dienst ingesteld; er is niets op een server te verwijderen.",
       "offline": "Geen verbinding. Probeer het later opnieuw.",
       "unauthorized": "De sessie is verlopen. Meld u opnieuw aan en probeer het nogmaals.",
-      "failed": "Verwijderen is mislukt. Er is niets verwijderd."
+      "failed": "Verwijderen is mislukt. Je account bestaat nog. Probeer het opnieuw.",
+      "billing": "Een abonnement kon niet betrouwbaar worden beëindigd, daarom is er niets verwijderd. Je account bestaat nog. Probeer het later opnieuw.",
+      "partial": "Slechts gedeeltelijk verwijderd: je gegevens op de server zijn gewist, je aanmeldaccount bestaat nog. Verwijder nog een keer. Synchroniseren staat op dit apparaat uit."
     },
     "signedInAs": "Aangemeld als {{name}}",
     "planChosen": "Gekozen niveau: {{plan}}",

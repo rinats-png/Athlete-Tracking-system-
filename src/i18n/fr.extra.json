@@ -7275,7 +7275,9 @@
       "not_configured": "Aucun service n’est configuré pour cette version ; il n’y a rien à supprimer sur un serveur.",
       "offline": "Pas de connexion. Veuillez réessayer plus tard.",
       "unauthorized": "La session a expiré. Reconnectez-vous puis réessayez.",
-      "failed": "La suppression a échoué. Rien n'a été supprimé."
+      "failed": "La suppression a échoué. Ton compte existe toujours. Réessaie.",
+      "billing": "Un abonnement n’a pas pu être résilié de façon sûre, rien n’a donc été supprimé. Ton compte existe toujours. Réessaie plus tard.",
+      "partial": "Suppression partielle : tes données sur le serveur sont effacées, mais ton compte de connexion existe encore. Supprime à nouveau. La synchronisation est désactivée sur cet appareil."
     },
     "signedInAs": "Connecté en tant que {{name}}",
     "planChosen": "Offre choisie : {{plan}}",
