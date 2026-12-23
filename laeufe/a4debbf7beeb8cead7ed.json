@@ -1,0 +1,14 @@
+{
+ "schluessel": "a4debbf7beeb8cead7ed",
+ "commit": "64d28f28",
+ "baum": "ee11faa38c6dc65f",
+ "projekt": "phone",
+ "tests": "tests/abgleich-randlagen.spec.ts tests/ausgehend.spec.ts tests/fremdpruefung-nachfrage.spec.ts tests/fremdpruefung-person.spec.ts tests/fremdpruefung-zufall.spec.ts tests/fremdpruefung-zusage.spec.ts tests/gesundheit-person.spec.ts tests/inhaltsbeleg.spec.ts tests/person-kenntnis.spec.ts tests/sync-adressen.spec.ts tests/sync-einwilligung.spec.ts tests/sync-fangnetz.spec.ts tests/sync-gesundheit.spec.ts tests/sync-merge.spec.ts tests/sync-rueckkehr.spec.ts tests/sync-tagesfrage.spec.ts tests/sync-verschraenkt.spec.ts tests/sync-zufall.spec.ts tests/widerruf-festgehalten.spec.ts tests/widerruf-tag.spec.ts tests/seitenlesen-ausgeliefert.spec.ts tests/abbruch-stand.spec.ts tests/bekannte-reste.spec.ts tests/datenregeln.spec.ts",
+ "umwelt": [
+  "KYDON_NO_SERVER"
+ ],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "status": "läuft",
+ "am": "2026-12-23T17:07Z"
+}
