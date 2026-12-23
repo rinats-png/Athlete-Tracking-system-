@@ -14,6 +14,9 @@ import path from 'node:path'
  * jeden Service Worker, und ein so beobachteter Worker gibt seinen Platz in etwa jedem
  * dritten Lauf nicht her. Gemessen an demselben Bau: beobachtet 5 von 14, unbeobachtet 0 von 18.
  *
+ * Fremde Adressen löst dieser Browser nicht auf: Ein alter Bau trägt die echte Serveradresse,
+ * und Prüfläufe dürfen sie nie erreichen (Vorfall vom 23.12.2026).
+ *
  *   KYDON_DIST=<geprüfter Bau>   sonst übersprungen
  *   KYDON_ALT=<Bau der ausgelieferten Fassung>   nur für die Ablösung
  */
@@ -51,7 +54,7 @@ test.beforeEach(async () => {
   await new Promise<void>((ok) => server.listen(0, 'localhost', ok))
   url = `http://localhost:${(server.address() as AddressInfo).port}`
   profil = mkdtempSync(path.join(tmpdir(), 'kydon-fassung-'))
-  chrome = spawn(CHROME, ['--headless=new', '--no-sandbox', '--no-proxy-server', '--no-first-run', '--remote-debugging-port=0', `--user-data-dir=${profil}`, 'about:blank'], { stdio: 'ignore', detached: true })
+  chrome = spawn(CHROME, ['--headless=new', '--no-sandbox', '--no-proxy-server', '--no-first-run', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1', '--remote-debugging-port=0', `--user-data-dir=${profil}`, 'about:blank'], { stdio: 'ignore', detached: true })
   const datei = path.join(profil, 'DevToolsActivePort')
   await expect.poll(() => existsSync(datei) && readFileSync(datei, 'utf8').includes('\n'), { timeout: 20_000 }).toBe(true)
   steuerung = `http://127.0.0.1:${readFileSync(datei, 'utf8').split('\n')[0]}`
