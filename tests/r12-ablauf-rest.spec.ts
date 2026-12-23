@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { openGuest, profileEntry } from './helpers'
+import { openGuest, profileEntry, SKIP_ADVICE, ADVICE_OFF_REASON } from './helpers'
 import { bestand, messen, profilAngaben, profilOeffnen, tagebuchEintrag, ueberMehr } from './r12-ablauf-helfer'
 
 /**
@@ -140,6 +140,7 @@ test.describe('Energiebedarf und Mahlzeiten (N03)', () => {
 
 test.describe('Höchstalter der Coach-Empfehlung (C18)', () => {
   test('über Training → Plan wählen → berechnen: Standard und Wert je Test einstellen, Grenze, zurücksetzen, nach Neuladen erhalten', async ({ page }) => {
+    test.skip(SKIP_ADVICE, ADVICE_OFF_REASON)
     await openGuest(page)
     await sportWaehlen(page, 'Judo')
     await ueberMehr(page, /Training/)
