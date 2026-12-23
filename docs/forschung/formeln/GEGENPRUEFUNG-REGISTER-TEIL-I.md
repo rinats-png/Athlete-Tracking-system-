@@ -181,7 +181,7 @@ Quellen zu acute_chronic_ratio und load_monotony: Impellizzeri et al. 2020 ([10.
 Foster 1998 ([10.1097/00005768-199807000-00023](https://doi.org/10.1097/00005768-199807000-00023), Abstract) tragen die Aussagen. Von Lolli et al. 2019
 ([10.1136/bjsports-2017-098110](https://doi.org/10.1136/bjsports-2017-098110)) lag nur der Titel vor; er deckt den Satz zur Scheinkorrelation.
 Zu Hopkins 2000 ([10.2165/00007256-200030010-00001](https://doi.org/10.2165/00007256-200030010-00001)): Abstract und die Seite des Autors gelesen.
-Die Angaben zu Fachartikeln stammen aus PubMed oder direkt vom Verlag.
+Die Angaben zu Fachartikeln stammen aus PubMed oder aus dem frei zugänglichen Volltext.
 
 ## 6. Sprachen
 
@@ -191,7 +191,7 @@ Die inhaltlichen Mängel I2, I5, I8 und I11 stehen deshalb in allen 8 Sprachen g
 ## 7. Prüfläufe
 
 Bau von 461f18dc, ein Arbeiter, 320 px. Eigene Bildschirmläufe: Laufseite, Tagebuch, Cockpit, Belastung, Ergebnis, Bericht, Profil, Sportmodul, Training in
-8 Sprachen (zusätzliche Lauffälle nur deutsch); in den 99 mitgeschriebenen Aufnahmen kein seitliches Überlaufen. 460 Prüffälle aus den passenden Dateien bestanden,
+8 Sprachen (zusätzliche Lauffälle nur deutsch); in den 131 mitgeschriebenen Aufnahmen kein seitliches Überlaufen. 460 Prüffälle aus den passenden Dateien bestanden,
 `npm run lint` und `checkLocale` für 7 Sprachen ohne Fehler. Die Prüffälle fangen I1 bis I4 nicht.
 
 ## 8. Nicht geprüft
