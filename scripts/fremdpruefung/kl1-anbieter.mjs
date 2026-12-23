@@ -20,10 +20,16 @@ http.createServer((req, res) => {
     if (p === '/v1/checkout/sessions' && req.method === 'POST') {
       const id = `cs_${Object.keys(z.sessions).length + 1}`, metadata = {}
       for (const [k, v] of Object.entries(f)) { const m = k.match(/^metadata\[(\w+)\]$/); if (m) metadata[m[1]] = v }
-      z.sessions[id] = { id, status: 'open', mode: f.mode, customer: f.customer ?? null, customer_email: f.customer_email ?? null, metadata, price: f['line_items[0][price]'] }
+      z.sessions[id] = { id, status: 'open', mode: f.mode, customer: f.customer ?? null, customer_email: f.customer_email ?? null, created: Math.floor(Date.now() / 1000), subscription: null, metadata, price: f['line_items[0][price]'] }
       return send(res, 200, { id, url: `https://kasse.example/${id}` })
     }
-    if (p === '/v1/checkout/sessions') return send(res, 200, { data: Object.values(z.sessions).filter((s) => (!c || s.customer === c) && (!u.searchParams.get('status') || s.status === u.searchParams.get('status'))) })
+    if (p === '/v1/checkout/sessions') {
+      // Wie das Original: neueste zuerst, höchstens `limit` je Seite, weiter mit `starting_after`, Zeitraum über `created[gte]`.
+      const seit = Number(u.searchParams.get('created[gte]') ?? 0), st = u.searchParams.get('status'), nach = u.searchParams.get('starting_after')
+      const alle = Object.values(z.sessions).filter((s) => (!c || s.customer === c) && (!st || s.status === st) && (s.created ?? Infinity) >= seit).reverse()
+      const ab = nach ? alle.findIndex((s) => s.id === nach) + 1 : 0, n = Number(u.searchParams.get('limit') ?? 10)
+      return send(res, 200, { data: alle.slice(ab, ab + n), has_more: alle.length > ab + n })
+    }
     let m = p.match(/^\/v1\/checkout\/sessions\/([^/]+)\/expire$/)
     if (m) { const s = z.sessions[m[1]]; if (!s) return send(res, 404, {}); if (s.status !== 'open') return send(res, 400, { error: {} }); s.status = 'expired'; return send(res, 200, s) }
     if (p === '/v1/subscriptions') return send(res, 200, { data: Object.values(z.subs).filter((s) => s.customer === c) })

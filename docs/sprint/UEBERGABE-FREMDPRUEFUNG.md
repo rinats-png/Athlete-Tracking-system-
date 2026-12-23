@@ -13,14 +13,15 @@
 | Kasse | `97fee6d5` | K6 behoben | echter Anbieter ungeprüft (`scripts/fremdpruefung/kasse-echt.mjs`) |
 | Löschschutz | `a1a482ff` | Nein | L1c (`fremdpruefung-loeschen-echt`) |
 | P0-B2 | `a1a482ff` | Nein | L1c auch ohne Migration B (`OHNE_B=1`, E8 und E11) |
-| Kontolöschung KL-1 | `104d9664` | Nein | KL-a und KL-b (`scripts/fremdpruefung/kl1-echt.mjs` E8, E9, E14), KL-c (`fremdpruefung-kl1-browser`, B4) |
+| Kontolöschung KL-1 | `4fb61e28` | Ja mit Rest | KL-g und KL-h (`scripts/fremdpruefung/kl1-echt.mjs` E16, E15), KL-j wackelnder Prüffall |
 | Gesundheit | `8defd0a9` | Nein | H1 (`fremdpruefung-gesundheit-*`) |
 | Kennung | `e850eea8` | Ja mit Rest | U1a, U1b (`fremdpruefung-kennung`) |
 
 **Noch offen:** neuer Stand für P0-B2. SRV-1 prüft die Supabase-Sitzung, nicht doppeln.
 
-**KL-1 nachstellen:** `aufbau.sh` auf `ccae8b3d` mit Stand `104d9664`; dessen `anbieter.mjs` beenden und `kl1-anbieter.mjs` starten (kennt
-Kundensuche und Kassen). Leere Zeilen aus `zugang.env` entfernen.
+**KL-1 nachstellen:** `aufbau.sh` auf `ccae8b3d` mit Stand `4fb61e28`; dessen `anbieter.mjs` beenden und `kl1-anbieter.mjs` starten (kennt
+Kundensuche und Kassen). Leere Zeilen aus `zugang.env` entfernen. Vor den
+Browserfällen den Nachbau zurücksetzen (`/_set` mit `reset`), sonst sperren Reste aus E17 jede Löschung.
 
 **Eingebaute Fehler:** A, F und J bemerkt niemand. Vor einem Ja zu Stufe 1 müssen alle zwölf auffallen; danach drei neue eigene
 einbauen. Eigene Fehler nie ins Repository schreiben.

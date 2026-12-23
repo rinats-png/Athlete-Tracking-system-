@@ -114,3 +114,25 @@ test('B5 Schreiben des Abgleichs hängt, während im selben Fenster gelöscht wi
   spreng(a.user.id, true)
   try { await loesche(p); await expect(p.getByRole('alertdialog').getByRole('alert')).toBeVisible({ timeout: 20_000 }); frei(); await p.waitForTimeout(4000); console.log('B5 nach der Löschung am Server:', zeilen(a.user.id)); expect(zeilen(a.user.id)).toBe('0 Dokumente, 0 Reihen, 1 Konto') } finally { spreng(a.user.id, false); frei(); await c.close() }
 })
+
+test('B6 zweites Fenster tippt ununterbrochen, während das erste löscht', async ({ browser }) => {
+  const a = await login(adresse(), true), c = await browser.newContext(); await netz(c)
+  const p = await geraet(c, a); await abgleich(p); await hoch(a.user.id)
+  const q = await c.newPage(); await q.goto('/profil', { waitUntil: 'domcontentloaded' }); const feld = q.getByLabel('Vorname').first(); await feld.waitFor()
+  await q.evaluate(() => { let i = 0; const f = [...document.querySelectorAll('input')].find((x) => x.labels?.[0]?.textContent?.includes('Vorname'))!; const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!; setInterval(() => { f.focus(); set.call(f, 'Zurueck' + i++); f.dispatchEvent(new Event('input', { bubbles: true })); f.blur() }, 5) })
+  await q.waitForTimeout(500); await loesche(p); await p.waitForURL('**/'); await p.waitForTimeout(2500)
+  const rest = await p.evaluate(async () => ({ schluessel: Object.keys(localStorage).filter((k) => /^kydon\.(data|auth|mode)/.test(k)), zurueck: localStorage.getItem('kydon.data.v1')?.includes('Zurueck') ?? false }))
+  console.log('B6', JSON.stringify(rest), '| zweites Fenster', q.url()); await c.close(); expect(rest.zurueck).toBe(false)
+})
+
+test('B7 «Alles zurücksetzen» im ersten Fenster: das zweite beginnt neu und holt nichts aus der Zweitschrift', async ({ browser }) => {
+  const c = await browser.newContext(); await netz(c); const p = await c.newPage(); await openDemo(p)
+  // Eigener Bestand statt Demo, damit die Zweitschrift mitläuft.
+  await p.evaluate(() => localStorage.setItem('kydon.mode', 'guest')); await p.goto('/profil', { waitUntil: 'domcontentloaded' })
+  const name = p.getByLabel('Vorname').first(); await name.fill('Altbestand'); await name.press('Tab'); await p.waitForTimeout(1000)
+  const q = await c.newPage(); await q.goto('/profil', { waitUntil: 'domcontentloaded' }); await q.getByLabel('Vorname').first().waitFor()
+  await p.getByRole('button', { name: 'Alle Daten löschen' }).click()
+  await p.getByRole('button', { name: 'Ja, löschen' }).click()
+  await q.waitForTimeout(3000); const text = await p.evaluate(() => localStorage.getItem('kydon.data.v1') ?? '')
+  console.log('B7 zweites Fenster', q.url(), '| Altbestand im Speicher:', text.includes('Altbestand'), '| Länge', text.length); await c.close(); expect(text.includes('Altbestand')).toBe(false)
+})

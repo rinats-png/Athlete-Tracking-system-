@@ -1291,3 +1291,31 @@ CSP-Verstoss mehr, bleibt aber rot, weil er die Anfragen an den Platzhalter selb
 
 **Nicht geprüft:** Safari und Firefox; ob der Auslieferungsdienst die Frist auf ein 404 legt.
 
+## Kontolöschung KL-1 an `4fb61e28`: Ja mit Rest
+
+Gleicher Aufbau wie bei `104d9664`, Stapel mit Funktionen und Migrationen aus `4fb61e28`, Netz nach aussen gesperrt. Der Nachbau des
+Anbieters kennt jetzt Seiten, `starting_after` und `created[gte]`.
+
+| Früherer Mangel | Ergebnis |
+|---|---|
+| KL-a offene Kasse | behoben: Kasse aus dem `create-checkout` dieses Stands ist danach `expired` (E8, E14) |
+| KL-b eben bezahlt | behoben, auch bei Zahlung zwischen Kassenliste und Schliessen (E9, E18) |
+| KL-c zweites Fenster | behoben: beginnt neu, nichts kommt zurück (B4); auch bei «Alle Daten löschen» nichts aus der Zweitschrift (B7) |
+| KL-e Vermerk trotz spätem Nein | behoben (E6) |
+| KL-d hängendes Schreiben, KL-f neue Einladung | unverändert, jetzt dokumentiert (B5, E7) |
+
+| Nr. | Schwere | Rest | Nachstellen |
+|---|---|---|---|
+| KL-g | mittel, selten | Zwei Abos derselben Stufe: `create-checkout` legt je Kauf einen neuen Kunden an, die Zeile kennt nur das neuere. Ist das ältere länger als vier Tage her, findet die Löschung es nicht, es läuft weiter. Die App sperrt den zweiten Kauf nur, solange sie die Stufe als aktiv kennt; der Server prüft es nicht | E16 |
+| KL-h | leicht | Eine Kasse, die ein zweites Fenster anlegt, nachdem die offenen Kassen gelesen sind, bleibt zahlbar. Der Webhook dieses Stands beendet ein daraus entstehendes Abo nicht. Fenster künstlich auf 2 s gedehnt | E15 |
+| KL-i | leicht, theoretisch | Schreibt das zweite Fenster im selben Augenblick (alle 5 ms erzwungen), liegt der Bestand wieder da. Von Hand kaum zu treffen | B6 |
+| KL-j | leicht, nur Prüffall | `loeschen-app` «Antwort verloren, Konto weg» wackelt (4 von 12 rot unter Last): liest mitten im gewollten Seitenwechsel. Das Produkt verhält sich richtig | `--repeat-each=12 --workers=5` |
+
+KL-g und KL-h fehlen in den bekannten Grenzen von `docs/kl-1-loeschen.md`; der Satz «laufende Abos und offene Kassen enden vorher» gilt dort nicht.
+Kein Rückschritt, `main` spricht beim Löschen nicht mit dem Anbieter.
+
+**Hält weiter:** E1 bis E5, E10 bis E13 und B1 bis B3 wie zuvor; Fehler beim Lesen der Kassen löscht nichts (E19); 150 und 1999 fremde Kassen je Art werden
+durchblättert und nicht angerührt, bei 2001 wird nichts gelöscht (E17). Mitgeliefert: 27 Löschfälle grün bis auf KL-j, 47 Abgleichs- und weitere Fälle grün,
+Typprüfung ohne Befund.
+
+**Nicht geprüft:** echter Anbieter (auch die neue Kassensuche), Safari und Firefox, zweites Gerät mit alter App, gehosteter Dienst.

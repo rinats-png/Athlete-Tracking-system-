@@ -74,7 +74,7 @@ const faelle = {
     const k = await konto(); const r = await fetch(`${API}/functions/v1/create-checkout`, { method: 'POST', headers: kopf(k), body: JSON.stringify({ plan: 'pro', interval: 'yearly' }) }); zeig('Kasse', r.status)
     zeig(await loesche(k)); zeig('Kasse nach der Löschung:', Object.values((await stand()).sessions)); zeig('Aufrufe:', (await stand()).log) }],
   E9: ['eben bezahltes Abo, dessen Meldung noch nicht verarbeitet ist (Kunde vom Anbieter angelegt, ohne Kennzeichnung)', async () => {
-    const k = await konto(); await stelle({ customers: { cus_9: { id: 'cus_9', email: k.email, metadata: {} } }, subs: abo(k, 'sub_9', 'cus_9') }); zeig(await loesche(k)); zeig('Abo nach der Löschung:', (await stand()).subs.sub_9.status) }],
+    const k = await konto(); await stelle({ customers: { cus_9: { id: 'cus_9', email: k.email, metadata: {} } }, subs: abo(k, 'sub_9', 'cus_9'), sessions: { cs_9: { id: 'cs_9', status: 'complete', customer: 'cus_9', subscription: 'sub_9', created: Math.floor(Date.now() / 1000) - 60, metadata: { user_id: k.id } } } }); zeig(await loesche(k)); zeig('Abo nach der Löschung:', (await stand()).subs.sub_9.status) }],
   E10: ['Anbieter antwortet mit Fehler: nichts darf gelöscht sein', async () => {
     for (const [n, f] of [['Suche 401', { 'GET /v1/customers/search': 401 }], ['Beenden 500', { 'DELETE /v1/subscriptions': 500 }], ['Beenden 429', { 'DELETE /v1/subscriptions': 429 }]]) { await stelle({ reset: true }); const k = await konto(); await voll(k); zeile(k); await stelle({ subs: abo(k), fail: f }); const v = reste(k.id); const l = await loesche(k); zeig(n, l, '| unverändert:', v === reste(k.id), '| Abo', (await stand()).subs.sub_1.status) } }],
   E11: ['zwei Abos, das zweite lässt sich nicht beenden', async () => {
@@ -91,9 +91,28 @@ const faelle = {
 }
 faelle.E14 = ['die offene Kasse wird nach der Löschung bezahlt: was macht der Webhook DIESES Stands?', async () => {
     const k = await konto(); await fetch(`${API}/functions/v1/create-checkout`, { method: 'POST', headers: kopf(k), body: JSON.stringify({ plan: 'pro', interval: 'yearly' }) }); zeig('Löschung', (await loesche(k)).s)
-    const s = (await stand()).sessions.cs_1; zeig('Kasse', s.status); await stelle({ subs: abo(k, 'sub_neu', 'cus_neu') })
+    const s = (await stand()).sessions.cs_1; zeig('Kasse', s.status); if (s.status !== 'open') return zeig('nicht mehr zahlbar, Webhook entfällt'); await stelle({ subs: abo(k, 'sub_neu', 'cus_neu') })
     const melde = async (type, object) => { const roh = JSON.stringify({ id: 'evt', type, data: { object } }), t = Math.floor(Date.now() / 1000); const r = await fetch(`${API}/functions/v1/stripe-webhook`, { method: 'POST', headers: { 'Stripe-Signature': `t=${t},v1=${createHmac('sha256', 'whsec_nachgestellt').update(`${t}.${roh}`).digest('hex')}` }, body: roh }); return `${r.status} ${await r.text()}` }
     zeig('checkout.session.completed:', await melde('checkout.session.completed', { ...s, status: 'complete', payment_status: 'paid', customer: 'cus_neu', subscription: 'sub_neu' }))
     zeig('subscription.updated:', await melde('customer.subscription.updated', (await stand()).subs.sub_neu)); zeig('Abo läuft weiter:', (await stand()).subs.sub_neu.status) }]
+const kasse = (k) => fetch(`${API}/functions/v1/create-checkout`, { method: 'POST', headers: kopf(k), body: JSON.stringify({ plan: 'pro', interval: 'yearly' }) })
+const fertig = (k, id, sub, alt = 0) => ({ [id]: { id, status: 'complete', customer: `cus_${id}`, subscription: sub, created: Math.floor(Date.now() / 1000) - alt, metadata: { user_id: k.id } } })
+const fremde = (n, status) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`x_${status}_${i}`, { id: `x_${status}_${i}`, status, customer: null, created: Math.floor(Date.now() / 1000), metadata: { user_id: 'fremd' } }]))
+faelle.E15 = ['neue Kasse aus dem zweiten Fenster, während die Löschung schon beim Anbieter wartet', async () => {
+    for (const [wo, n] of [['Käufe lesen', 'GET /v1/subscriptions'], ['Abo beenden', 'DELETE /v1/subscriptions']]) {
+      await stelle({ reset: true }); const k = await konto(); zeile(k); await stelle({ subs: abo(k), delay: { [n]: 2000 } })
+      const l = loesche(k); await warte(1300); zeig(wo, '| Kasse', (await kasse(k)).status, '| Löschung', (await l).s); zeig('Kasse danach:', Object.values((await stand()).sessions).map((s) => s.status)) } }]
+faelle.E16 = ['zweites Abo derselben Stufe beim zweiten Kunden, älter als vier Tage; die Zeile kennt nur das neuere', async () => {
+    const k = await konto(); zeile(k, 'sub_neu', 'cus_neu')
+    await stelle({ subs: { ...abo(k, 'sub_alt', 'cus_alt'), ...abo(k, 'sub_neu', 'cus_neu') }, sessions: { ...fertig(k, 'cs_alt', 'sub_alt', 30 * 86400), ...fertig(k, 'cs_neu', 'sub_neu', 20 * 86400) } })
+    zeig((await loesche(k)).s); const s = (await stand()).subs; zeig('altes Abo:', s.sub_alt.status, '| neues:', s.sub_neu.status) }]
+faelle.E17 = ['viele fremde Kassen: Seiten und Obergrenze', async () => {
+    for (const n of [150, 1999, 2001]) { await stelle({ reset: true }); const k = await konto(); await voll(k); await kasse(k); const eigene = (await stand()).sessions.cs_1; await stelle({ reset: true }); await stelle({ sessions: { cs_1: eigene, ...fertig(k, 'cs_2', 'sub_9'), ...fremde(n, 'open'), ...fremde(n, 'complete') }, subs: abo(k, 'sub_9', 'cus_cs_2') })
+      const v = reste(k.id), t = Date.now(), l = await loesche(k), z = await stand(); zeig(n, l.s, l.b?.error ?? 'ok', `${Date.now() - t} ms`, '| Kasse', z.sessions.cs_1.status, '| Abo', z.subs.sub_9.status, '| fremde geschlossen', Object.values(z.sessions).filter((s) => s.metadata.user_id === 'fremd' && s.status === 'expired').length, l.s === 200 ? '' : `| unverändert ${v === reste(k.id)}`) } }]
+faelle.E18 = ['bezahlt, während die Löschung läuft: zwischen Kassenliste und Schliessen', async () => {
+    const k = await konto(); await kasse(k); await stelle({ delay: { 'POST /v1/checkout/sessions/cs_1/expire': 2000 } }); const l = loesche(k); await warte(1500); const s = (await stand()).sessions.cs_1
+    await stelle({ sessions: { cs_1: { ...s, status: 'complete', customer: 'cus_x', subscription: 'sub_x' } }, subs: abo(k, 'sub_x', 'cus_x') }); zeig((await l).s, '| Abo', (await stand()).subs.sub_x.status, '| Aufrufe', (await stand()).log) }]
+faelle.E19 = ['Kassen- oder Kaufliste nicht lesbar: nichts darf gelöscht sein', async () => {
+    const k = await konto(); await voll(k); await stelle({ sessions: fertig(k, 'cs_1', 'sub_1'), subs: abo(k), fail: { 'GET /v1/checkout/sessions': 429 } }); const v = reste(k.id); zeig(await loesche(k), '| unverändert', v === reste(k.id), '| Abo', (await stand()).subs.sub_1.status) }]
 const wahl = process.argv.slice(2)
 for (const [n, [titel, f]] of Object.entries(faelle)) { if (wahl.length && !wahl.includes(n)) continue; console.log(`\n## ${n} ${titel}`); await stelle({ reset: true }); try { await f() } catch (e) { zeig('FEHLER', String(e?.stderr ?? e?.message ?? e).slice(0, 600)) } finally { sql('set client_min_messages=warning; drop trigger if exists zz_nein on auth.users; drop trigger if exists zz_schlaf on athlete_documents') } }
