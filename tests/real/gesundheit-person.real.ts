@@ -4,7 +4,7 @@ import { hasConsent } from '../../src/domain/health'
 import { abgleichen, abmelden, anmelden, bestand, konflikte, ungesendet, type Geraet } from './geraet'
 import { ausgelaufen, bestandSetzen, haltestelle } from './handgriffe'
 import { antworten, befund, frist, gesundheit, neu, offen, schichtAbgleichen, schluesselAnlegen, serverLabor, zeigt } from './schicht'
-import { APP, dokumente, festhalten, konto, sql, type Konto } from './stack'
+import { APP, ausfuehren, dokumente, festhalten, konto, sql, type Konto } from './stack'
 
 /**
  * Eine ganze Person wird gelöscht: was von ihren Gesundheitszeilen auf dem Server
@@ -335,6 +335,79 @@ test('P9 Gerät 2 mit altem Stand kommt erst nach über 90 Tagen wieder; Gerät 
   expect.soft(danach.server, 'danach').toEqual([])
   expect(danach.darf.includes(true)).toBe(false)
 })
+
+/**
+ * Aufbewahrung Stufe 1 (docs/sprint/AUFBEWAHRUNG-90-TAGE.md), ein ENTWURF: 40 Tage nach dem Löschen räumt der Server die
+ * noch nicht geleerten Gesundheitszeilen der Person, und mit ihnen die Zeile, die den Widerruf trägt. Der Vermerk am
+ * Dokument bleibt. `heute`: dieselben 40 Tage mit der Regel, die gilt (90 Tage), zum Vergleich.
+ */
+function vierzigTage(k: Konto, regel: 'entwurf' | 'heute') {
+  ausfuehren(`update public.health_entries set deleted_at = now() - interval '40 days' where owner_id = '${k.id}' and deleted_at is not null;
+    update public.athlete_documents set deleted_at = now() - interval '40 days' where owner_id = '${k.id}' and deleted_at is not null`)
+  if (regel === 'entwurf')
+    ausfuehren(`with reste as (
+        select h.owner_id, h.athlete_id from public.health_entries h
+         where h.deleted_at is not null group by h.owner_id, h.athlete_id
+        having count(*) > 1 and max(h.deleted_at) < now() - interval '30 days'
+      )
+      delete from public.health_entries h using reste r, public.athlete_documents d
+       where h.owner_id = r.owner_id and h.athlete_id = r.athlete_id and h.deleted_at is not null
+         and d.owner_id = h.owner_id and d.athlete_id = h.athlete_id and d.deleted_at < now() - interval '30 days' and h.owner_id = '${k.id}'`)
+  ausfuehren('select public.purge_expired()')
+}
+
+for (const regel of ['heute', 'entwurf'] as const)
+  for (const wer of ['das löschende Gerät', 'ein neues Gerät'] as const)
+    test(`P11 widerrufen, von einem Gerät ohne Phrase gelöscht, nach 40 Tagen (Regel: ${regel}) aus alter Sicherung zurückgeholt auf: ${wer}. Widerrufenes bleibt weg`, async ({ browser }, info) => {
+      const nr = `p11-${regel}-${wer === 'ein neues Gerät' ? 'neu' : 'zwei'}`
+      const { k, g, phrase, ids } = await adaUndBea(browser, nr)
+      const zwei = await neu(browser, 'Gerät 2')
+      await anmelden(zwei, k)
+      await abgleichen(zwei)
+      g.netz = false
+      await befund(g, 61, '2026-11-02')
+      const pfad = info.outputPath('sicherung.json')
+      await sichern(g, pfad)
+      await widerrufen(g)
+      await schichtAbgleichen(g, phrase)
+      await personLoeschen(zwei, 'Bea')
+      await abgleichen(zwei)
+      const zeilenBea = () => sql<{ weg: boolean }>(`select deleted_at is not null as weg from public.health_entries where owner_id = '${k.id}' and athlete_id = '${ids.Bea}'`)
+      const vorDerFrist = zeilenBea().length
+      vierzigTage(k, regel)
+      const nachDerRegel = { zeilen: zeilenBea().length, vermerk: dokumente(k.id).some((d) => d.athlete_id === ids.Bea && d.deleted_at != null) }
+      const x = wer === 'ein neues Gerät' ? await neu(browser, 'neues Gerät') : zwei
+      if (x !== zwei) {
+        await anmelden(x, k)
+        await abgleichen(x)
+      }
+      await zurueckholen(x, pfad)
+      await wechseln(x, 'Bea')
+      const allein: unknown[] = []
+      for (let i = 0; i < 2; i++) {
+        await abgleichen(x)
+        await schichtAbgleichen(x, phrase)
+        allein.push({ server: await beasWerte(k, phrase), darf: await darf(x), anzeige: await zeigt(x) })
+      }
+      const drittes = await neu(browser, 'drittes Gerät')
+      await anmelden(drittes, k)
+      await abgleichen(drittes)
+      await schichtAbgleichen(drittes, phrase)
+      const beimDritten = (await labore(drittes)).Bea ?? []
+      // Jetzt meldet sich das Gerät, das widerrufen hat.
+      for (const y of [g, x, g, x]) {
+        await abgleichen(y)
+        await schichtAbgleichen(y, phrase)
+      }
+      const ende = { server: await beasWerte(k, phrase), darf: [await darf(x), await darf(g)], x: (await labore(x)).Bea ?? [], g: (await labore(g)).Bea ?? [], anzeige: await zeigt(x) }
+      festhalten(nr, { vorDerFrist, nachDerRegel, allein, beimDritten, ende })
+      expect(vorDerFrist, 'Ausgangslage: der Server trägt noch mehrere Zeilen').toBeGreaterThan(1)
+      expect(nachDerRegel, 'Ausgangslage nach der Regel').toEqual({ zeilen: regel === 'entwurf' ? 0 : vorDerFrist, vermerk: true })
+      for (const l of allein) expect.soft(l, 'ohne das widerrufende Gerät').toMatchObject({ server: [], darf: false, anzeige: { laborwerte: 0 } })
+      expect.soft(beimDritten, 'auf einem dritten Gerät').toEqual([])
+      expect(ende, 'mit dem widerrufenden Gerät').toMatchObject({ server: [], x: [], g: [], anzeige: { frage: 0, laborwerte: 0 } })
+      expect(ende.darf.includes(true), 'die widerrufene Einwilligung gilt wieder').toBe(false)
+    })
 
 test.describe('alte App-Fassung daneben', () => {
   test.skip(process.env.REAL_FASSUNGEN !== '1', 'REAL_FASSUNGEN=1 fehlt: es braucht die Weiche (`weiche.mjs`) zwischen altem und neuem Bau')

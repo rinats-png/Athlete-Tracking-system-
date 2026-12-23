@@ -92,7 +92,7 @@ Schnittstelle der fünf Auswertungsarten, Übersicht je Test und Statistik der G
 | Person gelöscht, während auf einem anderen Gerät ein Laborbefund für sie dazukam, den dieses Gerät nicht kennt: Der Befund verschwindet überall ohne Frage, auch wenn er schon lange auf dem Server stand (P10, 505c37fa, `tests/real/gesundheit-person.real.ts`) | Sitzung Abgleich (App-Stufe) |
 | «Konto löschen» und Zahlungsfunktionen: Gegenprüfung sagt Ja für Stufe 1, noch nicht für alle fünf ([Befund](sprint/GEGENPRUEFUNG-FUNKTIONEN.md)) | Betreiber (Freigabe Stufe 1), Bereich G (Stripe im Testmodus) |
 | Alte Fassungen abweisen: [Konzept](sprint/KONZEPT-ALTE-FASSUNGEN.md), Schwelle für den Beginn | Betreiber, nach der Auslieferung |
-| Aufbewahrung der Löschvermerke: [Konzept](sprint/AUFBEWAHRUNG-90-TAGE.md) fertig zur Freigabe (Stufe 1: 30 Tage für nicht geräumte Gesundheitszeilen gelöschter Personen; Stufe 2 später). Vor dem Einspielen den Fall «Person nach 30 Tagen aus alter Sicherung zurückgeholt» prüfen | Betreiber, Rechtsprüfung |
+| Aufbewahrung der Löschvermerke: [Konzept](sprint/AUFBEWAHRUNG-90-TAGE.md) fertig zur Freigabe (Stufe 1: 30 Tage für nicht geräumte Gesundheitszeilen gelöschter Personen; Stufe 2 später). Der Fall «Person nach 40 Tagen aus alter Sicherung zurückgeholt» ist gemessen: Widerrufenes bleibt weg, die App fragt einmal (P11) | Betreiber, Rechtsprüfung |
 | Migrationen rufen fest die Produktionsadresse auf (fünf Zeitpläne): in jedem Zweitprojekt abschalten, später aus der Einstellung lesen | Entwicklung |
 
 ## Zur Kenntnis des Betreibers: Lastvergleiche nur bei vollständigen Angaben

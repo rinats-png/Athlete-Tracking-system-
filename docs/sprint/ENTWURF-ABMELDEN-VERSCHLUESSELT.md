@@ -113,9 +113,18 @@ es nur ausdrücklich.
 
 ## Geprüft und nicht geprüft
 
-Kern in Chromium, ohne die App: 5 Mio. Zeichen (Grenze des `localStorage`) verschlüsseln 15 ms, ablegen 23 ms, öffnen 20 ms; vierfach gedrosselt 85, 50 und 90 ms.
-Der abgelegte Schlüssel lässt sich nach dem Neuladen benutzen, aber nicht ausführen. Anderes Konto, anderer Schlüssel und ein verändertes Byte: Öffnen schlägt jeweils fehl.
-**Nicht geprüft:** Safari und Firefox, Speicherplatz (Siegel und Klartext liegen kurz doppelt), mehrere Reiter, privater Modus ohne IndexedDB.
+Kern ohne die App (`tests/kern/siegel.kern.ts`), 5 Mio. Zeichen, die Grenze des `localStorage`:
+
+| Browser | verschlüsseln | ablegen | öffnen |
+|---|---|---|---|
+| Chromium | 15–20 ms | 23–34 ms | 18–27 ms |
+| Chromium, vierfach gedrosselt | 85 ms | 50 ms | 90 ms |
+| Firefox | 15–19 ms | 56–60 ms | 40–45 ms |
+| WebKit | 23–24 ms | 23–130 ms | 18 ms |
+
+In allen drei, im flüchtigen und im dauerhaften Profil: Der abgelegte Schlüssel lässt sich nach dem Neuladen benutzen, aber nicht ausführen. Anderes Konto, anderer
+Schlüssel und ein verändertes Byte: Öffnen schlägt jeweils fehl. Firefox und WebKit liefen in den Actions (Zweig `cloud/s-supabase-kernlauf`), je einmal.
+**Nicht geprüft:** Safari auf einem echten iPhone (WebKit unter Linux ist nicht dasselbe), Speicherplatz (Siegel und Klartext liegen kurz doppelt), mehrere Reiter.
 
 ## Kleinste taugliche Lösung
 

@@ -61,9 +61,12 @@ delete from public.health_entries h using reste r, public.athlete_documents d
 - **Lokal geprüft** in einer zurückgerollten Transaktion: Nicht geräumte Person nach 40 Tagen geht, nach 20 bleibt sie; die einzelne
   Zeile einer geräumten Person bleibt; einzelne Vermerke einer lebenden Person bleiben.
 - **Preis:** Bei einer nicht geräumten Person geht mit dem Inhalt auch die Zeile, welche Einwilligungen widerrufen waren; heute geschieht
-  das nach 90 Tagen. Der Vermerk am Dokument bleibt 90 Tage und hält die Person gelöscht. Holt jemand sie zwischen Tag 30 und 90 ausdrücklich
-  aus einer alten Sicherung zurück, auf einem Gerät, das den Widerruf nie kannte, kann Widerrufenes wieder erscheinen. Dieser Fall ist nicht gemessen und
-  gehört **vor dem Einspielen** geprüft, weil der Betreiber verlangt, dass Widerrufenes nie zurückkommt.
+  das nach 90 Tagen. Der Vermerk am Dokument bleibt 90 Tage und hält die Person gelöscht.
+- **Tag 30 bis 90 gemessen** (P11, 23.12.2026, echter Stapel, Stand 1295f6b8): Einwilligung auf Gerät 1 widerrufen, Person auf einem Gerät ohne
+  Phrase gelöscht, nach 40 Tagen aus einer Sicherung von vor dem Widerruf zurückgeholt, einmal auf dem löschenden, einmal auf einem neuen Gerät.
+  **Widerrufenes kam in keinem der vier Fälle zurück**, weder in der Anzeige noch auf dem Server noch auf einem dritten Gerät. Der Unterschied: Mit der heutigen Regel
+  kennt die App den Widerruf noch und fragt nicht. Mit Stufe 1 hält sie die Einträge zurück und fragt einmal, ob die Einwilligung gilt; wer dort «Ja» antwortet,
+  willigt neu ein. Meldet sich das widerrufende Gerät, verschwindet auch die Frage. Je Fall einmal gelaufen.
 - **Rückweg:** `purge_expired()` ohne den Zusatz. Bereits Entferntes kommt nicht zurück.
 - **RLS:** unverändert; die Funktion darf nur der Server ausführen.
 
