@@ -1,3 +1,4 @@
+import { unvaluedAxis } from '@/domain/uncounted'
 import { teamRoster } from '@/domain/athleteName'
 import { isUnratedAxis } from '@/lib/scoring'
 import { useMemo } from 'react'
@@ -129,7 +130,7 @@ export function GroupReportScreen() {
                       </td>
                       <td className="readout px-3 py-2">
                         {axis.median == null ? (
-                          <span className="text-[12px] text-ink-muted">{t(axis.measured === 0 ? 'compare.group.noData' : isUnratedAxis(axis.axisId) ? 'rating.none' : 'compare.noValue')}</span>
+                          <span className="text-[12px] text-ink-muted">{t(axis.measured === 0 && !group.members.some((m) => unvaluedAxis(m.results, axis.axisId)) ? 'compare.group.noData' : isUnratedAxis(axis.axisId) ? 'rating.none' : 'compare.noValue')}</span>
                         ) : (
                           num(axis.median)
                         )}

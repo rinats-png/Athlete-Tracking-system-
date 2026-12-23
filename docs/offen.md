@@ -45,6 +45,7 @@ Alle 426 Gruppen ab 120 Personen am Original geprüft, nicht abgenommen, kein Pr
 | Klimmzüge Männer: gedruckte Quartile 3 und 10 (Aandstad, Tab. 1) fehlen im Bestand | Referenzen |
 | Wingate: Startart steht im Hinweis am Vergleich, aber nicht in der Anleitung; Bremsart und Stufenablauf des Laktattests werden nicht abgefragt | Referenzen |
 
+
 ## Stand 23.12. — Entwicklung und Ziele (`cloud/b-entwicklung`)
 
 Nach jedem Ergebnis: Ziel (Zeiten in Minuten und Sekunden, Stand in der Messvariante, getrennt davon die Aussage gegen die Schwankung), Wiederholungstermin, Verweise auf selbst einstellbares Training (keine Empfehlung) und worauf ein Urteil sich stützt. Nutzt `domain/evaluation.ts` aus `cloud/b-bewertung`. Nicht abgenommen.
@@ -985,3 +986,13 @@ Gemessen auf Integration `b56366f4` + `cloud/s-formelpaket` `e75a69f4`: Einstieg
 |---|---|
 | Zusammenführung mit dem Abgleich-Zweig: Konflikte in `activeWorkout.ts`, `analytics.ts`, `performanceAssessment.ts`, `reactionTime.ts`, `billing.ts`, `coachStatus.ts` — dessen Änderung an einer verschobenen Funktion gehört in die neue Datei. Dessen Auslagerungen (`motionRecord`, `trainingBlock`, `activityImport` u. a.) sind hier absichtlich nicht nachgebaut und kommen dazu | Koordination |
 | Weitere Reserve ohne Umbau: `KydonFormen` (Design-Zweig), `adaptation`/`setLog` (Methoden-Zweig), `resultView` | nach diesen Paketen |
+
+
+## Stand 23.12. — Gegenprüfung Korrektur 3, kleine Punkte (R3-4 bis R3-7)
+
+Behoben auf `cloud/b-k3-rest`: Zeitraumfilter im Verlauf zeigt nicht vergleichbare Messungen statt «keine Messung»; ein Ergebnis ohne Wert deckt keine Fähigkeit ab; Testseite, «Heute» und Analyse sagen nicht mehr «noch keine Messung»; «Deine Entwicklung» zählt Messungen ohne vergleichbaren Wert getrennt; Prüffall B3 schützt jetzt.
+R3-1 und R3-2 liegen bei Entwicklung B, der Ruhetag-Teil aus R3-3 bei Training (Nr. 30).
+
+## Stand 23.12. — Abnahme-Rest K3-1 (`cloud/b-k3-basis`)
+
+Behoben: Eine gespeicherte Messung ohne verwertbaren Wert lässt die Achse nicht mehr als «nicht gemessen» erscheinen (Übersicht, Analyse, Bericht, Hinweise, Leistung, Einseiter, Schwerpunkte, Gruppenbericht, Diagnostik-Auswertung): «gemessen, ohne Wert», 8 Sprachen. Neue Texte ohne muttersprachliche Prüfung. Offen: unabhängige Abnahme.

@@ -812,7 +812,7 @@
     "noStrengths": "Für Stärken braucht es mindestens drei Achsen mit Messwerten.",
     "potential": "Grösstes Potenzial",
     "potentialBody": "Die bisherige Diagnostik zeigt hier das grösste Verbesserungspotenzial.",
-    "potentialUnmeasured": "Hier fehlt noch jede Messung — die grösste Lücke im Profil.",
+    "potentialUnmeasured": "Hier fehlt noch jede Messung mit Wert — die grösste Lücke im Profil.",
     "openAnalysis": "Analyse öffnen",
     "nextTest": "Nächster empfohlener Test",
     "lastResult": "Letztes Ergebnis",
@@ -838,7 +838,8 @@
     "startTests": "Zum Start empfohlen",
     "otherSports": "Weitere Sportarten",
     "overdue_one": "{{count}} Test fällig",
-    "overdue_other": "{{count}} Tests fällig"
+    "overdue_other": "{{count}} Tests fällig",
+    "potentialUnvalued": "Gemessen, aber ohne Wert. Den Grund zeigt der Verlauf."
   },
   "diag": {
     "eyebrow": "Diagnostik",
@@ -1816,7 +1817,7 @@
       "first": {
         "chip": "Diagnostik",
         "title": "Ersten Test wählen",
-        "sub": "Nach der ersten Messung steht hier dein Stand.",
+        "sub": "Nach der ersten Messung mit Wert steht hier dein Stand.",
         "go": "Test wählen"
       }
     },

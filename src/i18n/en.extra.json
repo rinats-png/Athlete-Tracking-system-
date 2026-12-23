@@ -1058,7 +1058,8 @@
       "better": "so far rather better",
       "worse": "so far rather worse",
       "mixed": "no clear picture yet"
-    }
+    },
+    "unvaluedNote": "Not included in the balance because there is no value: {{axes}}."
   },
   "result": {
     "outdatedNote": "Earlier circuit values for the fatigue index were calculated differently and are not counted.",
@@ -1818,7 +1819,8 @@
       "sessions_below_band": "At least two sessions with an entry were below the lower limit.",
       "gi_repeated": "At least two sessions with symptoms of 2 or 3 out of 3.",
       "two_weeks_below_band": "Two weeks in a row below the band.",
-      "two_weeks_above_band": "Two weeks in a row above the band."
+      "two_weeks_above_band": "Two weeks in a row above the band.",
+      "axis_unmeasured_unvalued": "This axis has a measurement, but no usable value."
     },
     "rule": {
       "version": "Rule {{rule}}, version {{version}}",
@@ -1828,7 +1830,9 @@
       },
       "measure_missing_axis": {
         "title": "{{subject}} not measured yet",
-        "body": "Without a measurement this axis stays empty in the profile. Missing does not mean weak."
+        "body": "Without a measurement this axis stays empty in the profile. Missing does not mean weak.",
+        "title_unvalued": "{{subject}}: measured, but no value",
+        "body_unvalued": "No value is calculated or compared from the stored measurement. The history shows why."
       },
       "stale_test": {
         "title": "Repeat {{subject}}",
@@ -3120,7 +3124,8 @@
       "age_one": "Test {{count}} day ago",
       "age_other": "Test {{count}} days ago",
       "open": "below the reference midpoint with a high requirement",
-      "personal": "{{percent}} % of your personal best"
+      "personal": "{{percent}} % of your personal best",
+      "unvalued": "measured, no value"
     },
     "status": {
       "noReference": "not rated",
@@ -6765,6 +6770,7 @@
     "title": "Your development",
     "count_one": "{{count}} comparable measurement.",
     "count_other": "{{count}} comparable measurements.",
+    "uncounted": "Not counted for lack of a comparable value: {{count}}.",
     "otherProtocol": "Not counted because measured differently: {{count}}.",
     "first": "This is your starting value: {{value}} on {{date}}. You compare everything you measure later under the same conditions with it.",
     "retest": "Measure again later: same method, same device, similar time of day.",
@@ -7034,7 +7040,8 @@
       "retest_stale": "The last measurement is {{days}} days old. It no longer necessarily describes where you stand today.",
       "deepen_axis": "{{dimension}} rests on a single measurement. A second value shows whether the first was the rule or the outlier.",
       "improve_data_quality": "{{count}} of {{total}} measurements read only with caveats — usually body weight is missing or the test was possibly not taken to maximum.",
-      "address_limiter": "{{dimension}} sits {{gap}} points below your other axes, based on {{measurements}} measurements. KYDON measures and contextualises; what you conclude for your training is up to you or your coach."
+      "address_limiter": "{{dimension}} sits {{gap}} points below your other axes, based on {{measurements}} measurements. KYDON measures and contextualises; what you conclude for your training is up to you or your coach.",
+      "measure_missing_axis_unvalued": "{{dimension}}: measured, but no value. The history shows why."
     }
   },
   "dashboard": {

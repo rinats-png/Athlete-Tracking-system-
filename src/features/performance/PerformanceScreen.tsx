@@ -134,7 +134,9 @@ export function PerformanceScreen() {
                   <div className="mt-3 h-[9px] rounded-pill" aria-hidden style={{ background: 'repeating-linear-gradient(135deg, var(--line) 0 2px, transparent 2px 6px)' }} />
                 )}
                 <p className="mt-1 text-[12px] text-ink-muted">
-                  {d.status === 'unmeasured'
+                  {d.status === 'unvalued'
+                    ? t('performance.dimensions.unvalued')
+                    : d.status === 'unmeasured'
                     ? t(isPendingAxis(d.axisId) ? 'performance.dimensions.pending' : 'performance.dimensions.unmeasured')
                     : [
                         d.status === 'noReference' ? t('performance.dimensions.noReference') : (groupOf(d.basis) ?? t('performance.dimensions.reference')),

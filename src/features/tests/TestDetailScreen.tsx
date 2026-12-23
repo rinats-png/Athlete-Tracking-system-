@@ -1,4 +1,5 @@
 import { testTrend } from '@/domain/analytics'
+import { WithoutValueList } from '@/features/shared/WithoutValueList'
 import { comparableResults } from '@/domain/change'
 import { useMemo } from 'react'
 import { ScrollRegion } from '@/components/ui/ScrollRegion'
@@ -221,7 +222,9 @@ export function TestDetailScreen() {
         <div className="space-y-4 lg:col-span-2">
           <Panel>
             <PanelHeader title={t('testInfo.standing')} action={rating && <RatingWord level={rating.level} />} />
-            {latest == null ? (
+            {latest == null && data.results.some((r) => r.testSlug === slug && r.score == null) ? (
+              <WithoutValueList results={data.results.filter((r) => r.testSlug === slug)} profile={data.profile} />
+            ) : latest == null ? (
               <p className="px-4 py-4 text-[13px] text-ink-secondary">{t('testDetail.noResults')}</p>
             ) : (
               <div className="px-4 py-4">

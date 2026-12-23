@@ -812,7 +812,7 @@
     "noStrengths": "Styrker kræver mindst tre målte akser.",
     "potential": "Største potentiale",
     "potentialBody": "Diagnostikken indtil nu viser det største forbedringsrum her.",
-    "potentialUnmeasured": "Ingen måling her endnu — det største gab i profilen.",
+    "potentialUnmeasured": "Her mangler der endnu enhver måling med en værdi — det største hul i profilen.",
     "openAnalysis": "Åbn analyse",
     "nextTest": "Næste anbefalede test",
     "lastResult": "Seneste resultat",
@@ -838,7 +838,8 @@
     "startTests": "Anbefalet at starte med",
     "otherSports": "Yderligere sportsgrene",
     "overdue_one": "{{count}} test forfalden",
-    "overdue_other": "{{count}} tests forfaldne"
+    "overdue_other": "{{count}} tests forfaldne",
+    "potentialUnvalued": "Målt, men uden værdi. Historikken viser hvorfor."
   },
   "diag": {
     "eyebrow": "Diagnostik",
@@ -1816,7 +1817,7 @@
       "first": {
         "chip": "Diagnostik",
         "title": "Vælg din første test",
-        "sub": "Efter den første måling ser du din status her.",
+        "sub": "Efter den første måling med en værdi ser du din status her.",
         "go": "Vælg test"
       }
     },

@@ -1058,7 +1058,8 @@
       "better": "foreløpig heller bedre",
       "worse": "foreløpig heller dårligere",
       "mixed": "ikke noe klart bilde ennå"
-    }
+    },
+    "unvaluedNote": "Ikke regnet med i balansen fordi det mangler verdi: {{axes}}."
   },
   "result": {
     "outdatedNote": "Tidligere sirkelverdier for utmattelsesindeksen er beregnet annerledes og telles ikke med.",
@@ -1818,7 +1819,8 @@
       "sessions_below_band": "Minst to økter med opplysning lå under den nedre grensen.",
       "gi_repeated": "Minst to økter med plager 2 eller 3 av 3.",
       "two_weeks_below_band": "To uker på rad under båndet.",
-      "two_weeks_above_band": "To uker på rad over båndet."
+      "two_weeks_above_band": "To uker på rad over båndet.",
+      "axis_unmeasured_unvalued": "Denne aksen har en måling, men ingen brukbar verdi."
     },
     "rule": {
       "version": "Regel {{rule}}, versjon {{version}}",
@@ -1828,7 +1830,9 @@
       },
       "measure_missing_axis": {
         "title": "{{subject}} er ikke målt ennå",
-        "body": "Uten måling forblir denne aksen tom i profilen. Manglende betyr ikke svak."
+        "body": "Uten måling forblir denne aksen tom i profilen. Manglende betyr ikke svak.",
+        "title_unvalued": "{{subject}}: målt, men uten verdi",
+        "body_unvalued": "Ingen verdi beregnes eller sammenlignes fra den lagrede målingen. Historikken viser hvorfor."
       },
       "stale_test": {
         "title": "{{subject}} på nytt",
@@ -3120,7 +3124,8 @@
       "age_one": "Test for {{count}} dag siden",
       "age_other": "Test for {{count}} dager siden",
       "open": "under referansens midtpunkt ved høyt krav",
-      "personal": "{{percent}} % av din personlige rekord"
+      "personal": "{{percent}} % av din personlige rekord",
+      "unvalued": "målt, uten verdi"
     },
     "status": {
       "noReference": "uten vurdering",
@@ -6765,6 +6770,7 @@
     "title": "Din utvikling",
     "count_one": "{{count}} sammenlignbar måling.",
     "count_other": "{{count}} sammenlignbare målinger.",
+    "uncounted": "Ikke talt med fordi det mangler en sammenlignbar verdi: {{count}}.",
     "otherProtocol": "Ikke talt med, fordi de er målt på en annen måte: {{count}}.",
     "first": "Dette er startverdien din: {{value}} den {{date}}. Med den sammenligner du alt du måler senere under de samme forholdene.",
     "retest": "Mål igjen senere: samme metode, samme utstyr, omtrent samme tid på dagen.",
@@ -7034,7 +7040,8 @@
       "retest_stale": "Siste måling er {{days}} dager gammel. Den beskriver ikke nødvendigvis lenger hvor du står i dag.",
       "deepen_axis": "{{dimension}} bygger på én enkelt måling. En andre verdi viser om den første var regelen eller unntaket.",
       "improve_data_quality": "{{count}} av {{total}} målinger leses bare med forbehold — vanligvis mangler kroppsvekt, eller testen ble kanskje ikke tatt til maksimum.",
-      "address_limiter": "{{dimension}} ligger {{gap}} poeng under dine andre akser, basert på {{measurements}} målinger. KYDON måler og setter i kontekst; hva du slutter av det for treningen, er opp til deg eller treneren din."
+      "address_limiter": "{{dimension}} ligger {{gap}} poeng under dine andre akser, basert på {{measurements}} målinger. KYDON måler og setter i kontekst; hva du slutter av det for treningen, er opp til deg eller treneren din.",
+      "measure_missing_axis_unvalued": "{{dimension}}: målt, men uten verdi. Historikken viser hvorfor."
     }
   },
   "dashboard": {

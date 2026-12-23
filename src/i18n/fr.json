@@ -812,7 +812,7 @@
     "noStrengths": "Les points forts demandent au moins trois axes mesurés.",
     "potential": "Plus grand potentiel",
     "potentialBody": "Le diagnostic réalisé montre ici la plus grande marge de progression.",
-    "potentialUnmeasured": "Pas encore de mesure ici — le plus grand vide du profil.",
+    "potentialUnmeasured": "Ici, aucune mesure avec une valeur pour l’instant — la plus grande lacune du profil.",
     "openAnalysis": "Ouvrir l'analyse",
     "nextTest": "Prochain test recommandé",
     "lastResult": "Dernier résultat",
@@ -838,7 +838,8 @@
     "startTests": "Recommandé pour commencer",
     "otherSports": "Autres sports",
     "overdue_one": "{{count}} test dû",
-    "overdue_other": "{{count}} tests dus"
+    "overdue_other": "{{count}} tests dus",
+    "potentialUnvalued": "Mesuré, mais sans valeur. L’historique en donne la raison."
   },
   "diag": {
     "eyebrow": "Diagnostic",
@@ -1816,7 +1817,7 @@
       "first": {
         "chip": "Diagnostic",
         "title": "Choisir le premier test",
-        "sub": "Après la première mesure, ton niveau s’affiche ici.",
+        "sub": "Après la première mesure avec une valeur, ton état apparaît ici.",
         "go": "Choisir un test"
       }
     },

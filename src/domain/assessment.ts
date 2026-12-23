@@ -64,7 +64,8 @@ export function coveredDimensions(results: StoredResult[]): PerformanceDimension
   const covered = new Set<PerformanceDimension>()
   for (const result of results) {
     const test = getTest(result.testSlug)
-    if (!test) continue
+    // Ein Ergebnis ohne Wert deckt nichts ab.
+    if (!test || result.score == null) continue
     for (const dimension of Object.keys(test.dimensionMetrics)) {
       covered.add(dimension as PerformanceDimension)
     }

@@ -812,7 +812,7 @@
     "noStrengths": "Strengths need at least three measured axes.",
     "potential": "Biggest potential",
     "potentialBody": "The diagnostics so far show the largest room for improvement here.",
-    "potentialUnmeasured": "No measurement here yet — the biggest gap in the profile.",
+    "potentialUnmeasured": "No measurement with a value here yet — the biggest gap in the profile.",
     "openAnalysis": "Open analysis",
     "nextTest": "Next recommended test",
     "lastResult": "Last result",
@@ -838,7 +838,8 @@
     "startTests": "Recommended to start",
     "otherSports": "Further sports",
     "overdue_one": "{{count}} test due",
-    "overdue_other": "{{count}} tests due"
+    "overdue_other": "{{count}} tests due",
+    "potentialUnvalued": "Measured, but without a value. The history shows why."
   },
   "diag": {
     "eyebrow": "Diagnostics",
@@ -1816,7 +1817,7 @@
       "first": {
         "chip": "Diagnostics",
         "title": "Choose your first test",
-        "sub": "After your first measurement, your status appears here.",
+        "sub": "After your first measurement with a value, your status appears here.",
         "go": "Choose a test"
       }
     },

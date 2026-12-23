@@ -812,7 +812,7 @@
     "noStrengths": "Sterke punten vereisen minstens drie gemeten assen.",
     "potential": "Grootste potentieel",
     "potentialBody": "De diagnostiek tot nu toe toont hier de meeste ruimte voor verbetering.",
-    "potentialUnmeasured": "Hier nog geen meting — de grootste leemte in het profiel.",
+    "potentialUnmeasured": "Hier ontbreekt nog elke meting met een waarde — het grootste gat in het profiel.",
     "openAnalysis": "Analyse openen",
     "nextTest": "Volgende aanbevolen test",
     "lastResult": "Laatste resultaat",
@@ -838,7 +838,8 @@
     "startTests": "Aanbevolen om te beginnen",
     "otherSports": "Verdere sporten",
     "overdue_one": "{{count}} test verschuldigd",
-    "overdue_other": "{{count}} tests verschuldigd"
+    "overdue_other": "{{count}} tests verschuldigd",
+    "potentialUnvalued": "Gemeten, maar zonder waarde. De geschiedenis toont waarom."
   },
   "diag": {
     "eyebrow": "Diagnostiek",
@@ -1816,7 +1817,7 @@
       "first": {
         "chip": "Diagnostiek",
         "title": "Kies je eerste test",
-        "sub": "Na de eerste meting zie je hier je stand.",
+        "sub": "Na de eerste meting met een waarde zie je hier je stand.",
         "go": "Test kiezen"
       }
     },

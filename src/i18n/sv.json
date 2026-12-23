@@ -812,7 +812,7 @@
     "noStrengths": "Styrkor kräver minst tre mätta axlar.",
     "potential": "Största potential",
     "potentialBody": "Diagnostiken hittills visar störst utrymme för förbättring här.",
-    "potentialUnmeasured": "Ingen mätning här ännu — det största gapet i profilen.",
+    "potentialUnmeasured": "Här saknas ännu alla mätningar med ett värde — den största luckan i profilen.",
     "openAnalysis": "Öppna analys",
     "nextTest": "Nästa rekommenderade test",
     "lastResult": "Senaste resultat",
@@ -838,7 +838,8 @@
     "startTests": "Rekommenderad start",
     "otherSports": "Fler idrotter",
     "overdue_one": "{{count}} test aktuellt",
-    "overdue_other": "{{count}} tester aktuella"
+    "overdue_other": "{{count}} tester aktuella",
+    "potentialUnvalued": "Mätt, men utan värde. Historiken visar varför."
   },
   "diag": {
     "eyebrow": "Diagnostik",
@@ -1816,7 +1817,7 @@
       "first": {
         "chip": "Diagnostik",
         "title": "Välj ditt första test",
-        "sub": "Efter den första mätningen ser du ditt läge här.",
+        "sub": "Efter den första mätningen med ett värde ser du ditt läge här.",
         "go": "Välj test"
       }
     },

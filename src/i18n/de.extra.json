@@ -1058,7 +1058,8 @@
       "better": "vorläufig eher besser",
       "worse": "vorläufig eher schlechter",
       "mixed": "noch kein klares Bild"
-    }
+    },
+    "unvaluedNote": "Nicht in die Ausgewogenheit eingerechnet, weil ohne Wert: {{axes}}."
   },
   "result": {
     "outdatedNote": "Frühere Zirkelwerte zum Ermüdungsindex wurden anders gerechnet und zählen nicht mit.",
@@ -1818,7 +1819,8 @@
       "sessions_below_band": "Mindestens zwei Einheiten mit Angabe lagen unter der unteren Grenze.",
       "gi_repeated": "Mindestens zwei Einheiten mit Beschwerden 2 oder 3 von 3.",
       "two_weeks_below_band": "Zwei Wochen in Folge unter dem Band.",
-      "two_weeks_above_band": "Zwei Wochen in Folge über dem Band."
+      "two_weeks_above_band": "Zwei Wochen in Folge über dem Band.",
+      "axis_unmeasured_unvalued": "Zu dieser Achse ist gemessen, aber ohne verwertbaren Wert."
     },
     "rule": {
       "version": "Regel {{rule}}, Fassung {{version}}",
@@ -1828,7 +1830,9 @@
       },
       "measure_missing_axis": {
         "title": "{{subject}} ist noch nicht gemessen",
-        "body": "Ohne Messung bleibt diese Achse im Profil leer. Fehlend heisst nicht schwach."
+        "body": "Ohne Messung bleibt diese Achse im Profil leer. Fehlend heisst nicht schwach.",
+        "title_unvalued": "{{subject}}: gemessen, aber ohne Wert",
+        "body_unvalued": "Aus der gespeicherten Messung wird kein Wert berechnet oder verglichen. Den Grund zeigt der Verlauf."
       },
       "stale_test": {
         "title": "{{subject}} wiederholen",
@@ -3120,7 +3124,8 @@
       "age_one": "Test vor {{count}} Tag",
       "age_other": "Test vor {{count}} Tagen",
       "open": "unter der Referenzmitte bei hoher Anforderung",
-      "personal": "{{percent}} % deiner Bestleistung"
+      "personal": "{{percent}} % deiner Bestleistung",
+      "unvalued": "gemessen, ohne Wert"
     },
     "status": {
       "noReference": "ohne Einstufung",
@@ -6765,6 +6770,7 @@
     "title": "Deine Entwicklung",
     "count_one": "{{count}} vergleichbare Messung.",
     "count_other": "{{count}} vergleichbare Messungen.",
+    "uncounted": "Ohne vergleichbaren Wert, deshalb nicht mitgezählt: {{count}}.",
     "otherProtocol": "Nicht mitgezählt, weil anders gemessen: {{count}}.",
     "first": "Das ist dein Ausgangswert: {{value}} am {{date}}. Damit vergleichst du alles, was du später unter denselben Bedingungen misst.",
     "retest": "Miss später noch einmal: gleiches Verfahren, gleiches Gerät, ähnliche Tageszeit.",
@@ -7034,7 +7040,8 @@
       "retest_stale": "Die letzte Messung liegt {{days}} Tage zurück. Sie beschreibt nicht mehr zwingend deinen heutigen Stand.",
       "deepen_axis": "{{dimension}} beruht auf einer einzigen Messung. Ein zweiter Wert zeigt, ob der erste die Regel oder der Ausreisser war.",
       "improve_data_quality": "{{count}} von {{total}} Messungen sind nur mit Vorbehalt lesbar — meist fehlt Körpergewicht oder der Test war vielleicht nicht ausbelastet.",
-      "address_limiter": "{{dimension}} liegt {{gap}} Punkte unter deinen übrigen Achsen, auf Basis von {{measurements}} Messungen. KYDON misst und ordnet ein; welche Schlüsse du fürs Training ziehst, entscheidest du oder dein Trainer."
+      "address_limiter": "{{dimension}} liegt {{gap}} Punkte unter deinen übrigen Achsen, auf Basis von {{measurements}} Messungen. KYDON misst und ordnet ein; welche Schlüsse du fürs Training ziehst, entscheidest du oder dein Trainer.",
+      "measure_missing_axis_unvalued": "{{dimension}}: gemessen, aber ohne Wert. Den Grund zeigt der Verlauf."
     }
   },
   "dashboard": {
