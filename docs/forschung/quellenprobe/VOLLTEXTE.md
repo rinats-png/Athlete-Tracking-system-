@@ -32,7 +32,7 @@ Von den sieben gelesenen Angaben trägt die Quelle **keine** vollständig: fünf
 Die Regel steht nur im Plan `PLN_PL_PEAK_8W` (Powerlifting Peaking) und ist dort als «direkt» gekennzeichnet.
 
 - **Einschluss:** Methods, Eligibility criteria: nur Ausdauersportler, Zielgrösse Zeitfahren, Zeit bis zur Erschöpfung, VO2max und Bewegungsökonomie. Maximalkraft kommt nicht vor.
-- **Eigene Dosis im Plan:** Die Taperwoche geht von bis zu 90 % auf 72,5–75 % 1RM zurück. Das ist nicht «Intensität halten», wie es die Regel vorgibt.
+- **Eigene Dosis im Plan:** Die Taperwoche senkt die Last, obwohl die Regel «Intensität halten» vorgibt. Werte unten unter «Widerspruch in den eigenen Plänen».
 - **Letzte schwere Einheit 7–10 Tage vorher:** nicht belegt.
 - Bosquet 2007, die zweite Quelle, untersuchte laut Wang (Introduction) Schwimmer, Radfahrer und Läufer, also ebenfalls keinen Kraftsport.
 
@@ -59,7 +59,7 @@ Die Regel steht nur im Plan `PLN_PL_PEAK_8W` (Powerlifting Peaking) und ist dort
 | 80–90 % locker, 10–20 % hart | Introduction: 75–80 % locker, 15–20 % hart, unter 10 % dazwischen | überlappt, deckt sich nicht |
 | Orientierung, keine Pflicht | Conclusions | trägt |
 
-Dazu ein Widerspruch bei uns: Die Regel ist «verwandt» und begründet das ausdrücklich, fünf Pläne führen `TS22` in ihrem Feld `evidence` aber weiter als `DIRECT`, darunter die Einsteigerpläne `PLN_RUN5K_BASE_8W` und `PLN_RUN10K_BASE_10W`.
+**Berichtigt am 23.12.2026:** Hier stand, fünf Pläne führten `TS22` als `DIRECT`. Das gilt nur für `cloud/basis-12`. Auf `cloud/b-quellenwortlaut` (75b16432) übernehmen alle Pläne die Stufe schon aus der Regel, also «verwandt».
 
 ### MR_TS8 (Maximalkraft) und MR_K2 (Maximalkraft Kampfsport) · Ralston 2017 · trägt teilweise
 
@@ -106,7 +106,37 @@ Die ersten drei kann ein Mensch im Browser lesen, sofern die Verzeichnisse recht
 
 1. **`MR_K6`: «direkt» → «verwandt»** und Hinweis: «Der Taper ist an Ausdauersportlern untersucht (Wang 2023). Auf den Kraftdreikampf ist er übertragen; Umfang, Dauer und Lasten hat KYDON festgelegt.» Heute sagt der Bildschirm im Powerlifting-Plan mehr, als die Quelle trägt.
 2. **`MR_TS19`: Grgic 2018 als Beleg für Hypertrophie streichen** oder mit dem Zusatz «nur Kraft» führen; Häufigkeit als KYDON-Festlegung nennen.
-3. **`MR_TS22`: Hinweis ergänzen:** «Polarisiertes Training verbesserte die VO2peak in einer Metaanalyse etwas stärker, vor allem in weniger als 12 Wochen und bei hoch Trainierten; bei Zeitfahren und Schwelle zeigte sich kein Unterschied (Silva Oliveira 2024). Die Anteile hat KYDON festgelegt.» Kennzeichen in den fünf Plänen an die Regel angleichen.
+3. **`MR_TS22`: Hinweis ergänzen:** «Polarisiertes Training verbesserte die VO2peak in einer Metaanalyse etwas stärker, vor allem in weniger als 12 Wochen und bei hoch Trainierten; bei Zeitfahren und Schwelle zeigte sich kein Unterschied (Silva Oliveira 2024). Die Anteile hat KYDON festgelegt.» Die Kennzeichen in den Plänen sind auf `cloud/b-quellenwortlaut` schon angeglichen.
 4. **`MR_TS8`: «direkt» prüfen:** Der Lastbereich ist durch Ralston nicht gedeckt und liegt über den Bestwerten in der Kurzfassung von Rhea 2003 (80 % bei Trainierten).
 5. **`MR_L7`: RPE 3–6** auf die lockeren Einheiten beziehen oder streichen. Das berührt eine Vorgabe und braucht darum eine Fachentscheidung.
 6. **Kennzeichen:** Erst nach unabhängiger Gegenprüfung die sieben gelesenen Angaben auf «gelesen» setzen, und zwar zusammen mit 1–3. Sonst fiele der Hinweis «Volltext nicht geprüft» weg, während die Aussage noch zu weit geht.
+
+## Widerspruch in den eigenen Plänen: Taper im Kraftdreikampf
+
+Entscheidung bei Wissenschaft 1; hier nur der Befund. Plan `PLN_PL_PEAK_8W`, Regel `MR_K6`: Umfang −41 bis −60 %, Intensität halten, Häufigkeit halten, RPE 3–6, letzte schwere Einheit 7–10 Tage vor dem Wettkampf.
+
+| Woche | Kniebeuge | Bankdrücken | Kreuzheben | Sätze gesamt |
+|---|---|---|---|---|
+| 4 | 4 × 3, 85 % | 4 × 3, 85 % | 3 × 3, 85 % | 31 |
+| 5 | 4 × 2, 87,5 % | 4 × 2, 87,5 % | 3 × 2, 85 % | 26 |
+| 6 | 2 × 1, 90 %; Sa 1 × 1, etwa 92 % | 2 × 1, 90 %; Sa 1 × 1, etwa 92 % | 1 × 1, 87,5 % | 13 |
+| **7 (Taper)** | Mo und Sa je 1 × 1, **65–70 %**, RPE 6 | Di und Sa je 1 × 1, **65–70 %**, RPE 6 | Do 1 × 2, **65–70 %**, RPE 6 | 11 |
+| 8 (Wettkampf Sa) | Do 2 × 2, 60 %, RPE 5 | Do 2 × 2, 60 %, RPE 5 | keine | 8 |
+
+1. **Last:** von 87,5–92 % in Woche 6 auf 65–70 % in Woche 7. Die Regel sagt «halten».
+2. **Regel in sich:** «Intensität halten» und RPE höchstens 6 schliessen sich bei schweren Lasten aus. Die Wochen 4–6 stehen auf RPE 8.
+3. **Text gegen Werte:** Der Blockkopf nennt für Woche 7 «72,5–75 %», in den Einheiten stehen 65–70 %.
+4. **Abstand:** Die letzten schweren Einheiten liegen am Samstag der Woche 6 (Kniebeuge, Bankdrücken) und am Donnerstag der Woche 6 (Kreuzheben). Bis zum Wettkampf am Samstag der Woche 8 sind das 14 und 16 Tage, nicht 7–10. Die Notiz «7–10 Tage» steht in Woche 6 und 7 an der Samstagseinheit.
+5. **Umfang:** Woche 7 hat gegenüber Woche 6 noch 2 weniger Sätze (13 auf 11); der grosse Schritt liegt schon in Woche 6.
+
+Nebenbefund zu `MR_L7`: Auch `PLN_RUN5K_PERF_8W` senkt im Taper das Intervalltempo, von 8 × 800 m im 3-km-Tempo (Woche 6) auf 4 × 800 m im 5-km-Tempo (Woche 7), und lässt den Schwellenlauf weg.
+
+## Handprüfung für den Betreiber
+
+Drei Arbeiten melden Verzeichnisse als kostenlos beim Verlag, aber ohne offene Lizenz. Sie werden nicht automatisiert geladen. Wer sie im Browser liest, klärt sieben Angaben.
+
+| Titel | DOI | Worauf achten |
+|---|---|---|
+| Bosquet u. a. 2007, «Effects of Tapering on Performance: A Meta-Analysis» | [10.1249/mss.0b013e31806010e0](https://doi.org/10.1249/mss.0b013e31806010e0) | Ist Kraftsport eingeschlossen? Abstand der letzten harten Einheit genannt? |
+| Helgerud u. a. 2007, «Aerobic High-Intensity Intervals Improve VO2max More Than Moderate Training» | [10.1249/mss.0b013e3180304570](https://doi.org/10.1249/mss.0b013e3180304570) | Pausen aktiv? Ausfälle je Gruppe? Vergleich zwischen 4 × 4 und 15/15? |
+| Rhea u. a. 2003, «A Meta-analysis to Determine the Dose Response for Strength Development» | [10.1249/01.MSS.0000053727.63505.D4](https://doi.org/10.1249/01.MSS.0000053727.63505.D4) | Effekte bei 85 % und mehr? Anzahl Studien dort? |
