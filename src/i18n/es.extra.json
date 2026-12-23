@@ -5376,7 +5376,8 @@
       "test": "Tests",
       "sport": "Deportes",
       "plan": "Planes",
-      "exercise": "Ejercicios"
+      "exercise": "Ejercicios",
+      "clock": "Temporizadores"
     },
     "focus": {
       "endurance": "Resistencia",

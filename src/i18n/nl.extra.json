@@ -5376,7 +5376,8 @@
       "test": "Tests",
       "sport": "Sporten",
       "plan": "Plannen",
-      "exercise": "Oefeningen"
+      "exercise": "Oefeningen",
+      "clock": "Timers"
     },
     "focus": {
       "endurance": "Uithoudingsvermogen",

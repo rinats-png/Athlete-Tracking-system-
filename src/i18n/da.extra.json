@@ -5376,7 +5376,8 @@
       "test": "Tests",
       "sport": "Sportsgrene",
       "plan": "Planer",
-      "exercise": "Øvelser"
+      "exercise": "Øvelser",
+      "clock": "Timere"
     },
     "focus": {
       "endurance": "Udholdenhed",

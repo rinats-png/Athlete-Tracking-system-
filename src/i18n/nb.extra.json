@@ -5376,7 +5376,8 @@
       "test": "Tester",
       "sport": "Idretter",
       "plan": "Planer",
-      "exercise": "Øvelser"
+      "exercise": "Øvelser",
+      "clock": "Tidtakere"
     },
     "focus": {
       "endurance": "Utholdenhet",

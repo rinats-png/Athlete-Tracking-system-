@@ -13,6 +13,8 @@ const chip = (on: boolean) => cn('min-h-11 rounded-pill border px-4 text-[14px]'
 const selectable = (f: { klass: Parameters<typeof methodSelectable>[0] }) => methodSelectable(f.klass, planMode(import.meta.env?.VITE_TRAINING_PLAN))
 /** Obere Reihe: neutrale Zeitgeber und die benannten Voreinstellungen. */
 export const clockPresetIds = (): string[] => [...Object.keys(CLOCK_TIMERS), ...NAMED_PRESETS.filter(selectable).map((f) => f.id)]
+/** Alles, was dieser Bau an der Uhr neu zur Wahl stellt. */
+export const selectableClockIds = (): string[] => [...clockPresetIds(), ...CLOCK_FORMATS.filter(selectable).map((f) => f.id)]
 const GROUPS: ClockFormatGroup[] = ['intervals', 'circuit', 'combat']
 
 /**

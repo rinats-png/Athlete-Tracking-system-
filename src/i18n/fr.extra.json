@@ -5376,7 +5376,8 @@
       "test": "Tests",
       "sport": "Sports",
       "plan": "Plans",
-      "exercise": "Exercices"
+      "exercise": "Exercices",
+      "clock": "Minuteurs"
     },
     "focus": {
       "endurance": "Endurance",
