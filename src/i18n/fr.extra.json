@@ -2050,8 +2050,9 @@
       "noWeight": "Sans masse corporelle, pas de fourchette — le poids se saisit dans le journal.",
       "noDiary": "Sans entrée de journal au cours des sept derniers jours, la charge est inconnue.",
       "eaten": "Mangé aujourd'hui : {{value}} g",
-      "adults": "La fourchette de protéines vaut pour les adultes.",
-      "source": "Fourchettes par kg de masse corporelle selon Thomas, Erdman & Burke (2016, prise de position de l'ACSM) et Burke et al. (2011) ; protéines : Morton et al. (2018) : glucides 3–5 / 5–7 / 6–10 / 8–12 g/kg selon le niveau, protéines 1,6–2,2 g/kg. Le niveau déduit des minutes d'entraînement est une convention de KYDON. Un repère, pas un objectif — ce que tu manges, c'est toi qui le décides."
+      "adults": "La fourchette de protéines vaut pour les adultes ; la date de naissance manque.",
+      "source": "Fourchettes par kg de masse corporelle selon Thomas, Erdman & Burke (2016, prise de position de l'ACSM) et Burke et al. (2011) ; protéines : Morton et al. (2018) : glucides 3–5 / 5–7 / 6–10 / 8–12 g/kg selon le niveau, protéines 1,6–2,2 g/kg. Le niveau déduit des minutes d'entraînement est une convention de KYDON. Un repère, pas un objectif — ce que tu manges, c'est toi qui le décides.",
+      "sourceYouth": "Fourchettes par kg de masse corporelle selon Thomas, Erdman & Burke (2016, prise de position de l'ACSM) et Burke et al. (2011) : glucides 3–5 / 5–7 / 6–10 / 8–12 g/kg selon le niveau. Le niveau déduit des minutes d'entraînement est une convention de KYDON. Un repère, pas un objectif — ce que tu manges, c'est toi qui le décides."
     },
     "band": {
       "none": "moins de 45 min : aucun apport nécessaire",
@@ -7291,7 +7292,7 @@
     },
     "run_vdot": {
       "formula": "VO2 = −4,60 + 0,182258·v + 0,000104·v² (v en m/min) ; fraction = 0,8 + 0,1894393·e^(−0,012778·t) + 0,2989558·e^(−0,1932605·t) ; VDOT = VO2 / fraction",
-      "note": "VDOT actuel : meilleure course d’au moins 3 km des 150 derniers jours, en temps en mouvement. Le trail est exclu. La valeur vaut pour le niveau de la course d’origine. Choix de cette application : à partir de 3 km, 150 jours, courses d’entraînement comprises. Une course d’entraînement donne plutôt une valeur trop basse, le temps en mouvement sans pauses plutôt une valeur trop haute.",
+      "note": "VDOT actuel : meilleure course d’au moins 3 km des 150 derniers jours, en temps en mouvement. Le trail est exclu. La valeur vaut pour le niveau de la course d’origine. Choix de cette application : à partir de 3 km, 150 jours, courses d’entraînement comprises. Une course d’entraînement donne plutôt une valeur trop basse, le temps en mouvement sans pauses plutôt une valeur trop haute. KYDON considère les valeurs au-dessus de 90 comme des erreurs de mesure et les ignore (limite propre).",
       "reference": "Daniels & Gilbert (1979), Oxygen Power; Daniels (2014), Daniels' Running Formula; équations reprises dans: Drake, Finke & Ferguson (2022), bioRxiv, doi:10.1101/2022.08.31.506028"
     },
     "one_rm_kg": {

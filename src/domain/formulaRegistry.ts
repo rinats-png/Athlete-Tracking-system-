@@ -150,7 +150,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'published',
     formula: 'VO2 = −4,60 + 0,182258·v + 0,000104·v² (v in m/min); Anteil = 0,8 + 0,1894393·e^(−0,012778·t) + 0,2989558·e^(−0,1932605·t); VDOT = VO2 / Anteil',
     reference: 'Daniels & Gilbert (1979), Oxygen Power; Daniels (2014), Daniels\' Running Formula; Wiedergabe der Gleichungen: Drake, Finke & Ferguson (2022), bioRxiv, doi:10.1101/2022.08.31.506028',
-    note: 'Aktueller VDOT: bester Lauf ab 3 km in den letzten 150 Tagen, mit Bewegungszeit. Trail ist ausgeschlossen. Der Wert gilt für das Niveau des Beleglaufs. Festlegungen dieser App: ab 3 km, 150 Tage, auch Trainingsläufe. Ein Trainingslauf ergibt eher einen zu niedrigen Wert, Bewegungszeit ohne Pausen eher einen zu hohen.',
+    note: 'Aktueller VDOT: bester Lauf ab 3 km in den letzten 150 Tagen, mit Bewegungszeit. Trail ist ausgeschlossen. Der Wert gilt für das Niveau des Beleglaufs. Festlegungen dieser App: ab 3 km, 150 Tage, auch Trainingsläufe. Ein Trainingslauf ergibt eher einen zu niedrigen Wert, Bewegungszeit ohne Pausen eher einen zu hohen. Werte über 90 gelten in KYDON als Messfehler und zählen nicht (eigene Grenze).',
   },
   {
     metricKey: 'run_race_riegel',

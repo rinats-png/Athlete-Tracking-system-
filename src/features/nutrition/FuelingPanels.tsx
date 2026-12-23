@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react'
-import { isMinor } from '@/domain/minor'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { KydonCurve } from '@/components/kydon/KydonFormen'
@@ -74,7 +73,8 @@ function FuelNeedPanel({ day, weightKg, totals }: { day: string; weightKg: numbe
   const { t } = useTranslation()
   const locale = useLocale()
   const { data, diary } = useAppData()
-  const minor = isMinor(data.profile.birthDate, localDay())
+  // Ohne Geburtsdatum die vorsichtige Fassung (domain/minor.ts).
+  const minor = !isKnownAdult(data.profile.birthDate, localDay())
   const need = useMemo(() => dailyFuelNeed(diary, day, weightKg, minor), [diary, day, weightKg, minor])
 
   return (
@@ -109,10 +109,10 @@ function FuelNeedPanel({ day, weightKg, totals }: { day: string; weightKg: numbe
           )}
         </div>
       )}
-      {need?.proteinG && !data.profile.birthDate && (
+      {!data.profile.birthDate && (
         <p className="px-4 pb-2 text-[12px] text-ink-secondary" data-testid="fuel-adults">{t('fueling.need.adults')}</p>
       )}
-      <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">{t('fueling.need.source')}</p>
+      <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">{t(minor ? 'fueling.need.sourceYouth' : 'fueling.need.source')}</p>
     </Panel>
   )
 }
@@ -260,7 +260,8 @@ function FuelRulePanel({ weightKg }: { weightKg: number | null }) {
   const { data } = useAppData()
   const discipline = disciplineById(data.profile.disciplineId)
   const match = fuelRuleFor(data.profile.disciplineId)
-  const minor = isMinor(data.profile.birthDate, localDay())
+  // Ohne Geburtsdatum die vorsichtige Fassung (domain/minor.ts).
+  const minor = !isKnownAdult(data.profile.birthDate, localDay())
   const need = match ? sportDailyNeed(match.rule, weightKg, minor) : null
 
   if (!discipline || !match) {
@@ -294,13 +295,13 @@ function FuelRulePanel({ weightKg }: { weightKg: number | null }) {
             </p>
             {need && <p className="readout text-[14px] text-ink-secondary">{formatNumber(need.carbsG[0], locale, 0)}–{formatNumber(need.carbsG[1], locale, 0)} g</p>}
           </div>
+          {!data.profile.birthDate && <p className="text-[12px] text-ink-secondary">{t('fueling.need.adults')}</p>}
           {!minor && (
           <div>
             <p className="flex items-center gap-2 text-[13px] text-ink-secondary"><span aria-hidden className="size-2.5 rounded-full bg-[var(--k-green)]" />{t('nutrition.macros.protein')}</p>
             <p className="readout mt-1 text-[24px] leading-tight font-semibold text-ink">
               1,6–2,2 <span className="text-[13px] font-normal text-ink-secondary">g/kg</span>
             </p>
-            {!data.profile.birthDate && <p className="text-[12px] text-ink-secondary">{t('fueling.need.adults')}</p>}
             {need?.proteinG && <p className="readout text-[14px] text-ink-secondary">{formatNumber(need.proteinG[0], locale, 0)}–{formatNumber(need.proteinG[1], locale, 0)} g</p>}
           </div>
           )}
@@ -487,7 +488,7 @@ function FuelPlanPanel({ day, weightKg }: { day: string; weightKg: number | null
             ) : (
               <p className="text-[12px] text-ink-secondary">{t('fueling.plan.noRapid')}</p>
             )}
-            {after.proteinPerMealG != null && (
+            {adult && after.proteinPerMealG != null && (
               <p className="readout">
                 ≈ {after.proteinPerMealG} g
                 <span className="block font-body text-[11px] text-ink-muted">{t('fueling.plan.proteinMeal')}</span>

@@ -2050,8 +2050,9 @@
       "noWeight": "Ohne Körpermasse keine Spanne — trag im Tagebuch dein Gewicht ein.",
       "noDiary": "Ohne Tagebucheintrag in den letzten sieben Tagen ist die Belastung unbekannt.",
       "eaten": "Heute gegessen: {{value}} g",
-      "adults": "Die Proteinspanne gilt für Erwachsene.",
-      "source": "Spannen je kg Körpermasse nach Thomas, Erdman & Burke (2016, ACSM-Positionspapier) und Burke et al. (2011); Protein: Morton et al. (2018): Kohlenhydrate 3–5 / 5–7 / 6–10 / 8–12 g/kg nach Stufe, Protein 1,6–2,2 g/kg. Die Stufe aus den Trainingsminuten ist eine Festlegung von KYDON. Ein Massstab, kein Ziel — was du isst, entscheidest du."
+      "adults": "Die Proteinspanne gilt für Erwachsene; dafür fehlt das Geburtsdatum.",
+      "source": "Spannen je kg Körpermasse nach Thomas, Erdman & Burke (2016, ACSM-Positionspapier) und Burke et al. (2011); Protein: Morton et al. (2018): Kohlenhydrate 3–5 / 5–7 / 6–10 / 8–12 g/kg nach Stufe, Protein 1,6–2,2 g/kg. Die Stufe aus den Trainingsminuten ist eine Festlegung von KYDON. Ein Massstab, kein Ziel — was du isst, entscheidest du.",
+      "sourceYouth": "Spannen je kg Körpermasse nach Thomas, Erdman & Burke (2016, ACSM-Positionspapier) und Burke et al. (2011): Kohlenhydrate 3–5 / 5–7 / 6–10 / 8–12 g/kg nach Stufe. Die Stufe aus den Trainingsminuten ist eine Festlegung von KYDON. Ein Massstab, kein Ziel — was du isst, entscheidest du."
     },
     "band": {
       "none": "unter 45 min: keine Zufuhr nötig",
@@ -7291,7 +7292,7 @@
     },
     "run_vdot": {
       "formula": "VO2 = −4,60 + 0,182258·v + 0,000104·v² (v in m/min); Anteil = 0,8 + 0,1894393·e^(−0,012778·t) + 0,2989558·e^(−0,1932605·t); VDOT = VO2 / Anteil",
-      "note": "Aktueller VDOT: bester Lauf ab 3 km in den letzten 150 Tagen, mit Bewegungszeit. Trail ist ausgeschlossen. Der Wert gilt für das Niveau des Beleglaufs. Festlegungen dieser App: ab 3 km, 150 Tage, auch Trainingsläufe. Ein Trainingslauf ergibt eher einen zu niedrigen Wert, Bewegungszeit ohne Pausen eher einen zu hohen.",
+      "note": "Aktueller VDOT: bester Lauf ab 3 km in den letzten 150 Tagen, mit Bewegungszeit. Trail ist ausgeschlossen. Der Wert gilt für das Niveau des Beleglaufs. Festlegungen dieser App: ab 3 km, 150 Tage, auch Trainingsläufe. Ein Trainingslauf ergibt eher einen zu niedrigen Wert, Bewegungszeit ohne Pausen eher einen zu hohen. Werte über 90 gelten in KYDON als Messfehler und zählen nicht (eigene Grenze).",
       "reference": "Daniels & Gilbert (1979), Oxygen Power; Daniels (2014), Daniels' Running Formula; Wiedergabe der Gleichungen: Drake, Finke & Ferguson (2022), bioRxiv, doi:10.1101/2022.08.31.506028"
     },
     "one_rm_kg": {

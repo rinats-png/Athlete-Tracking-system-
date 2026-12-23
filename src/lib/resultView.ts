@@ -1,4 +1,5 @@
 import { getTest } from '@/data/testCatalog'
+import { isApproachWatt } from '@/domain/metricContract'
 import { changeReport, readingStep } from '@/domain/change'
 import { isPersonalBest } from '@/lib/scoring'
 import { formatAmount, formatMeasurement, formatNumber, formatSigned, type UnitSystem } from '@/lib/format'
@@ -32,7 +33,7 @@ export function toSummaries(results: StoredResult[], locale: AppLocale): TestSum
       // Die aussagekräftigste abgeleitete Metrik als Zusatz unter dem Namen.
       const derived: TestSummary['derived'] = {}
       for (const key of test.derivedMetrics.filter(isMetricShown)) {
-        const value = result.metrics[key]
+        const value = isApproachWatt(result, key) ? null : result.metrics[key]
         if (value != null) derived[key] = { value, unit: METRIC_UNITS[key] ?? null }
       }
 

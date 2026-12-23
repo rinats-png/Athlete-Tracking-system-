@@ -52,7 +52,7 @@ export function carryRetiredMetrics(
     previous.bodyWeightKg === next.bodyWeightKg &&
     previous.sex === next.sex
   if (!same) return next.metrics
-  const kept = Object.entries(previous.metrics).filter(([key]) => !isMetricShown(key))
+  const kept = Object.entries(previous.metrics).filter(([key]) => !isMetricShown(key) && !UNSOURCED_SCORES.includes(key))
   // Neu Gerechnetes geht vor: nur mitnehmen, was nicht mehr gerechnet wird.
   return { ...Object.fromEntries(kept), ...next.metrics }
 }

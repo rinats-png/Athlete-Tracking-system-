@@ -2050,8 +2050,9 @@
       "noWeight": "Sin masa corporal no hay rango — el peso se registra en el diario.",
       "noDiary": "Sin entradas en el diario en los últimos siete días, la carga es desconocida.",
       "eaten": "Comido hoy: {{value}} g",
-      "adults": "El margen de proteína vale para adultos.",
-      "source": "Rangos por kg de masa corporal según Thomas, Erdman & Burke (2016, documento de posición del ACSM) y Burke et al. (2011); proteína: Morton et al. (2018): hidratos de carbono 3–5 / 5–7 / 6–10 / 8–12 g/kg según el nivel, proteína 1,6–2,2 g/kg. El nivel a partir de los minutos de entrenamiento es una convención de KYDON. Una referencia, no un objetivo — lo que comes lo decides tú."
+      "adults": "El margen de proteína vale para adultos; falta la fecha de nacimiento.",
+      "source": "Rangos por kg de masa corporal según Thomas, Erdman & Burke (2016, documento de posición del ACSM) y Burke et al. (2011); proteína: Morton et al. (2018): hidratos de carbono 3–5 / 5–7 / 6–10 / 8–12 g/kg según el nivel, proteína 1,6–2,2 g/kg. El nivel a partir de los minutos de entrenamiento es una convención de KYDON. Una referencia, no un objetivo — lo que comes lo decides tú.",
+      "sourceYouth": "Rangos por kg de masa corporal según Thomas, Erdman & Burke (2016, documento de posición del ACSM) y Burke et al. (2011): hidratos de carbono 3–5 / 5–7 / 6–10 / 8–12 g/kg según el nivel. El nivel a partir de los minutos de entrenamiento es una convención de KYDON. Una referencia, no un objetivo — lo que comes lo decides tú."
     },
     "band": {
       "none": "menos de 45 min: no hace falta ingesta",
@@ -7291,7 +7292,7 @@
     },
     "run_vdot": {
       "formula": "VO2 = −4,60 + 0,182258·v + 0,000104·v² (v en m/min); fracción = 0,8 + 0,1894393·e^(−0,012778·t) + 0,2989558·e^(−0,1932605·t); VDOT = VO2 / fracción",
-      "note": "VDOT actual: la mejor carrera de al menos 3 km de los últimos 150 días, con tiempo en movimiento. El trail queda excluido. El valor vale para el nivel de la carrera de la que procede. Decisiones de esta aplicación: desde 3 km, 150 días, también entrenamientos. Una carrera de entrenamiento tiende a dar un valor demasiado bajo; el tiempo en movimiento sin pausas, uno demasiado alto.",
+      "note": "VDOT actual: la mejor carrera de al menos 3 km de los últimos 150 días, con tiempo en movimiento. El trail queda excluido. El valor vale para el nivel de la carrera de la que procede. Decisiones de esta aplicación: desde 3 km, 150 días, también entrenamientos. Una carrera de entrenamiento tiende a dar un valor demasiado bajo; el tiempo en movimiento sin pausas, uno demasiado alto. KYDON considera errores de medición los valores por encima de 90 y no los cuenta (límite propio).",
       "reference": "Daniels & Gilbert (1979), Oxygen Power; Daniels (2014), Daniels' Running Formula; ecuaciones reproducidas en: Drake, Finke & Ferguson (2022), bioRxiv, doi:10.1101/2022.08.31.506028"
     },
     "one_rm_kg": {

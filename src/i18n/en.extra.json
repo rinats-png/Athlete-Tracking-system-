@@ -2050,8 +2050,9 @@
       "noWeight": "No range without body mass — enter your weight in the diary.",
       "noDiary": "Without a diary entry in the last seven days, the load is unknown.",
       "eaten": "Eaten today: {{value}} g",
-      "adults": "The protein range applies to adults.",
-      "source": "Ranges per kg body mass after Thomas, Erdman & Burke (2016, ACSM position stand) and Burke et al. (2011); protein: Morton et al. (2018): carbohydrate 3–5 / 5–7 / 6–10 / 8–12 g/kg by level, protein 1.6–2.2 g/kg. The level from training minutes is a KYDON setting. A yardstick, not a target — what you eat is your decision."
+      "adults": "The protein range applies to adults; the date of birth is missing.",
+      "source": "Ranges per kg body mass after Thomas, Erdman & Burke (2016, ACSM position stand) and Burke et al. (2011); protein: Morton et al. (2018): carbohydrate 3–5 / 5–7 / 6–10 / 8–12 g/kg by level, protein 1.6–2.2 g/kg. The level from training minutes is a KYDON setting. A yardstick, not a target — what you eat is your decision.",
+      "sourceYouth": "Ranges per kg body mass after Thomas, Erdman & Burke (2016, ACSM position stand) and Burke et al. (2011): carbohydrate 3–5 / 5–7 / 6–10 / 8–12 g/kg by level. The level from training minutes is a KYDON setting. A yardstick, not a target — what you eat is your decision."
     },
     "band": {
       "none": "under 45 min: no intake needed",
@@ -7291,7 +7292,7 @@
     },
     "run_vdot": {
       "formula": "VO2 = −4.60 + 0.182258·v + 0.000104·v² (v in m/min); fraction = 0.8 + 0.1894393·e^(−0.012778·t) + 0.2989558·e^(−0.1932605·t); VDOT = VO2 / fraction",
-      "note": "Current VDOT: best run of 3 km or more in the last 150 days, using moving time. Trail runs are excluded. The value applies to the level of the run it comes from. Choices of this app: from 3 km, 150 days, training runs included. A training run tends to give a value that is too low, moving time without pauses one that is too high.",
+      "note": "Current VDOT: best run of 3 km or more in the last 150 days, using moving time. Trail runs are excluded. The value applies to the level of the run it comes from. Choices of this app: from 3 km, 150 days, training runs included. A training run tends to give a value that is too low, moving time without pauses one that is too high. KYDON treats values above 90 as measurement errors and ignores them (its own limit).",
       "reference": "Daniels & Gilbert (1979), Oxygen Power; Daniels (2014), Daniels' Running Formula; equations reproduced in: Drake, Finke & Ferguson (2022), bioRxiv, doi:10.1101/2022.08.31.506028"
     },
     "one_rm_kg": {
