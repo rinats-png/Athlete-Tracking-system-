@@ -9,7 +9,7 @@ keine Migration.
 | Stufe | Was | Stand | Wann |
 |---|---|---|---|
 | 1 | nur `delete-account` | `514f25d9` (`cloud/b-funktionen-einspielen`) | sofort möglich |
-| 2 | die vier Zahlungsfunktionen und `delete-account` erneut, danach `VITE_BILLING=on` | `2ac710b0` (`cloud/b-konto-abo`) | erst, wenn der Abgleich samt seinen Migrationen und seiner App eingespielt ist |
+| 2 | die vier Zahlungsfunktionen und `delete-account` erneut, danach `VITE_BILLING=on` | `e30f779d` (`cloud/b-konto-abo`) | erst, wenn der Abgleich samt seinen Migrationen und seiner App eingespielt ist |
 
 `push` bleibt unberührt, `phrase` in Stufe 1 ebenfalls (siehe unten).
 
@@ -19,15 +19,16 @@ Steht vollständig in [einspielen-konto-loeschen.md](einspielen-konto-loeschen.m
 
 ## Stufe 2: Bezahlen
 
-**Noch nicht freigegeben:** Laut Gegenprüfung fehlt ein Durchlauf im Stripe-Testmodus.
+**Noch nicht freigegeben:** Laut Gegenprüfung fehlt ein Durchlauf im Stripe-Testmodus. Unabhängig geprüft ist `2ac710b0`;
+die letzte Änderung an `delete-account` in `e30f779d` (Löschvermerk) ist es noch nicht.
 
 Voraussetzungen: Die Migrationen und die App des Abgleichs sind eingespielt (deren Anleitung), Stripe ist
 eingerichtet. Die Funktionen selbst brauchen keine neue Migration. Ist der Stand des Abgleichs bis dahin weiter
-als `df2e758e`, zuerst `git diff 2ac710b0 <neuer Stand> -- supabase/functions` ansehen.
+als `df2e758e`, zuerst `git diff e30f779d <neuer Stand> -- supabase/functions` ansehen.
 
 ```bash
 git fetch origin cloud/b-konto-abo
-git worktree add ../kydon-stufe2 2ac710b0 && cd ../kydon-stufe2
+git worktree add ../kydon-stufe2 e30f779d && cd ../kydon-stufe2
 npx supabase@3.8.0 link --project-ref <PROJEKT-REF>
 ```
 
@@ -44,6 +45,9 @@ einen Preis aus `STRIPE_PRICE_…` trägt, und im Webhook nur für ein hier gel�
 festgehalten (`select occurred_at, detail from public.security_events where event = 'billing_without_account';`).
 Konten, die schon mit der Fassung aus Stufe 1 gelöscht wurden, haben keinen Löschvermerk; ihre Fälle stehen dort
 mit `proven: false` und sind von Hand zu prüfen.
+
+**Lässt sich der Löschvermerk nicht schreiben**, löscht `delete-account` bei gesetztem `STRIPE_SECRET_KEY` nichts
+(`delete_failed`, neuer Versuch).
 
 **Ist Stripe beim Löschen nicht erreichbar**, antwortet `delete-account` mit `billing_cancel_failed`: Die App sagt
 «Löschen fehlgeschlagen, nichts entfernt», ein neuer Versuch genügt. Bricht es zwischen zwei Abos ab, bleibt das
