@@ -253,7 +253,11 @@ test.describe('Persönliche Entwicklung', () => {
   test('spätere Messungen ändern eine alte Auswertung nicht', () => {
     const rs = reihe(LEER, [4.5, 4.52, 4.49, 4.51, 4.2, 3.9])
     const alt = rs.slice(0, 5)
-    expect(werte(rs, { goal: 4 }, rs[4])).toEqual(werte(alt, { goal: 4 }))
+    // Einzige Ausnahme: ob die nächste Messung den Unterschied stützt. Urteil, Grenze und Zahlen bleiben.
+    const staende: unknown[] = []
+    const ohneStand = (e: unknown) => JSON.parse(JSON.stringify(e, (k, v) => (k === 'confirmation' ? void staende.push(v) : v)))
+    expect(ohneStand(werte(rs, { goal: 4 }, rs[4]))).toEqual(ohneStand(werte(alt, { goal: 4 })))
+    expect([...new Set(staende)]).toEqual(['confirmed', 'pending'])
   })
 })
 

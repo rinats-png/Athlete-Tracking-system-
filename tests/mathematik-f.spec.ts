@@ -295,7 +295,8 @@ test.describe('C-72 Hantelweg', () => {
     const [a, , c] = res.reps
     near(res.velocityLoss!.percent, 100 * (1 - c.meanVelocity / a.meanVelocity), 1e-9)
     const rel = (r: Any) => Math.hypot(0.5 / 60 / r.concentricS, (Math.SQRT2 * 0.5) / (r.travelM * 400))
-    near(res.velocityLoss!.bandPct, (100 * 1.96 * Math.hypot(rel(a), rel(c)) * c.meanVelocity) / a.meanVelocity, 1e-6)
+    // Gegen die schnellste von dreien: 2,2121 statt 1,96 (einseitiger Dunnett-Vergleich, in Python nachgerechnet).
+    near(res.velocityLoss!.bandPct, (100 * 2.2121 * Math.hypot(rel(a), rel(c)) * c.meanVelocity) / a.meanVelocity, 1e-4)
   })
 
   test('C-72 Schrägsicht wird zurückgerechnet, unter 15 cm keine Wiederholung, Hinweise', () => {
