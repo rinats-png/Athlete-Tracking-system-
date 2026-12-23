@@ -249,8 +249,9 @@ export function metricKeysFor(test: TestDefinition): string[] {
  * Ein Median sagt mehr als ein Bezugswert, beide tragen keine Stufe. Ein
  * Eintrag nur zur Orientierung trägt ebenfalls keine — sein Perzentil steht
  * in `orientationPercentile`, nicht in `percentile`.
+ *
+ * `ratable`: Führt der Vergleich? Perzentil oder Band der Quelle, nicht nur Orientierung.
  */
-/** Führt der Vergleich? Perzentil oder Band der Quelle, nicht nur Orientierung. */
 export const ratable = (c: ReferenceComparison) => !c.entry.orientationOnly && (c.percentile != null || c.band != null)
 
 /** Athletenkohorte der eigenen Sportart vor Bevölkerung, dann Datenqualität, dann Methode. */

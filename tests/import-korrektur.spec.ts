@@ -41,6 +41,7 @@ test.describe('Tabellenimport: dieselben Grenzen wie das Formular', () => {
 
   test('jeder Test: am Rand seiner Eingabefelder nimmt der Import an, was das Formular speichert', () => {
     let checked = 0
+    const refused: string[] = []
     for (const t of TEST_CATALOG) {
       const fields = t.fields.filter((f) => f.type !== 'choice')
       for (let n = 0; n < 400; n++) {
@@ -55,10 +56,28 @@ test.describe('Tabellenimport: dieselben Grenzen wie das Formular', () => {
         const score = primaryValue(t, entry.values, deriveMetrics(t, entry.values, { bodyWeightKg: [20, 80, 400][n % 3], ageYears: 30, sex: 'male' }))
         if (score == null) continue
         checked++
-        expect(limits.resultValueAllowed(t, score), `${t.slug}: ${score} aus ${JSON.stringify(values)}`).toBe(true)
+        if (!limits.resultValueAllowed(t, score)) refused.push(`${t.slug}: ${score} aus ${JSON.stringify(values)}`)
       }
     }
+    expect(refused).toEqual([])
     expect(checked).toBeGreaterThan(5000)
+  })
+
+  test('grösste Werte im Inneren der Eingabespannen', () => {
+    for (const [slug, values] of [
+      ['bosco_jump_60s', { jumpCount: 50, totalFlightTimeS: 50 }],
+      ['run_3min_all_out', { distanceM: 2000, distanceAt150sM: 1667 }],
+      ['critical_speed_run', { run1DistanceM: 3100, run1Seconds: 120, run2DistanceM: 6000, run2Seconds: 240 }],
+    ] as const) {
+      const t = getTest(slug)!
+      const entry = checkEntry(t, values, { equipment: 'x' })
+      expect(validation.hasErrors(entry.issues), slug).toBe(false)
+      const score = primaryValue(t, entry.values, deriveMetrics(t, entry.values, { bodyWeightKg: 80, ageYears: 30, sex: 'male' }))
+      expect(score, slug).not.toBeNull()
+      expect(limits.resultValueAllowed(t, score!), `${slug}: ${score}`).toBe(true)
+    }
+    // km/h in der Spalte statt m/s.
+    expect(limits.resultValueAllowed(getTest('run_3min_all_out')!, 14)).toBe(false)
   })
 
   test('berechnete Kennzahlen: Unsinn wird abgelehnt', () => {

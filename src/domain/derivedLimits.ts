@@ -10,7 +10,8 @@ import { hasErrors, valueIssues } from '@/domain/validation'
  * `tests/import-korrektur.spec.ts`.
  *
  * Beim Kraft-Geschwindigkeits-Profil (Sprung) ergeben fast gleiche Lasten
- * beliebig grosse Werte; seine Obergrenze fängt nur groben Unsinn ab.
+ * beliebig grosse Werte. Seine Obergrenze fängt nur groben Unsinn ab und ist
+ * als einzige enger als das Formular, das dabei über 500 000 W/kg ausgeben kann.
  */
 export const DERIVED_LIMITS: Record<string, [min: number, max: number]> = {
   back_squat_1rm: [20, 534],
@@ -41,12 +42,12 @@ export const DERIVED_LIMITS: Record<string, [min: number, max: number]> = {
   strength_10rm: [20, 1000],
   hr_recovery_60s: [0, 200],
   critical_speed_run: [0.001, 60],
-  run_3min_all_out: [0.001, 60],
+  run_3min_all_out: [0.001, 11.2],
   run_5min_mas: [6, 30],
   ruffier_dickson_test: [-25, 53],
   margaria_kalamen_stair: [30, 39300],
   drop_jump_rsi: [0.04, 15.4],
-  bosco_jump_60s: [0.5, 142],
+  bosco_jump_60s: [0.5, 145],
   pistol_squat_test: [0, 100],
   copenhagen_adductor_hold: [0, 300],
   single_leg_hamstring_bridge: [0, 150],
