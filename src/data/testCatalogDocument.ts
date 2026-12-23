@@ -1,3 +1,4 @@
+import { climbTooSteep, GRAPPLING_MAX_PARTIAL } from '@/domain/entryHints'
 import type { TestBlueprint, TestField } from './testCatalog'
 import { fatigueIndexPercent, hrDriftPercent, pacePer500m, pacePerKm, sjftIndex } from '@/lib/metrics'
 import { strikeTest } from './testProtocols'
@@ -148,7 +149,8 @@ export const DOCUMENT_COMBAT_TESTS: TestBlueprint[] = [
     primaryUnit: 'Runden',
     fields: [
       { key: 'rounds', type: 'integer', unit: 'Runden', required: true, min: 0, max: 40 },
-      { key: 'partialReps', type: 'integer', unit: 'Wdh.', required: false, min: 0, max: 30 },
+      // Drei Elemente je Runde: mit dem dritten ist die Runde voll.
+      { key: 'partialReps', type: 'integer', unit: 'Wdh.', required: false, min: 0, max: GRAPPLING_MAX_PARTIAL },
       ...HR_AFTER,
       RPE,
     ],
@@ -156,7 +158,8 @@ export const DOCUMENT_COMBAT_TESTS: TestBlueprint[] = [
     requiresBodyWeight: false,
     derivedMetrics: ['total_reps'],
     derive: (values, _ctx, put) => {
-      put('total_reps', (values.rounds ?? 0) * 3 + (values.partialReps ?? 0))
+      const partial = values.partialReps ?? 0
+      if (partial <= GRAPPLING_MAX_PARTIAL) put('total_reps', (values.rounds ?? 0) * 3 + partial)
     },
     sortOrder: 605,
     name: { de: 'Grappling-Zirkel 5 Minuten', en: 'Five-minute grappling circuit' },
@@ -384,6 +387,7 @@ export const DOCUMENT_RUNNING_TESTS: TestBlueprint[] = [
     derive: (values, _ctx, put) => {
       // Steigleistung in Höhenmetern je Stunde — die Grösse, in der am Berg
       // gerechnet wird. Die reine Zeit sagt ohne die Höhenmeter nichts.
+      if (climbTooSteep(values.elevationGainM, values.distanceM)) return
       if (values.elevationGainM != null && values.durationSeconds != null && values.durationSeconds > 0) {
         put('vertical_speed_m_per_h', (values.elevationGainM / values.durationSeconds) * 3600)
       }
@@ -419,7 +423,7 @@ export const DOCUMENT_RUNNING_TESTS: TestBlueprint[] = [
     requiresBodyWeight: false,
     derivedMetrics: ['grade_percent'],
     derive: (values, _ctx, put) => {
-      if (values.elevationLossM != null && values.distanceM != null && values.distanceM > 0) {
+      if (values.elevationLossM != null && values.distanceM != null && values.distanceM > 0 && !climbTooSteep(values.elevationLossM, values.distanceM)) {
         put('grade_percent', (values.elevationLossM / values.distanceM) * 100)
       }
     },

@@ -74,7 +74,7 @@ function FuelNeedPanel({ day, weightKg, totals }: { day: string; weightKg: numbe
   const locale = useLocale()
   const { data, diary } = useAppData()
   const adult = isKnownAdult(data.profile.birthDate, localDay())
-  const need = useMemo(() => dailyFuelNeed(diary, day, weightKg, !adult), [diary, day, weightKg, adult])
+  const need = useMemo(() => dailyFuelNeed(diary, day, weightKg, !adult, localDay()), [diary, day, weightKg, adult])
 
   return (
     <Panel className="mb-4" data-testid="fuel-need">
@@ -157,7 +157,7 @@ function SessionFuelingPanel({ day }: { day: string }) {
                 <span>
                   {formatDate(`${f.day}T12:00:00Z`, locale)} · {f.durationMin} min
                 </span>
-                {f.carbsPerHour != null && <span className="readout tabular-nums">{t('fueling.sessions.perHour', { value: formatNumber(f.carbsPerHour, locale, 0) })}</span>}
+                {f.carbsPerHour != null && <span className="readout tabular-nums">{t('fueling.sessions.perHour', { value: formatNumber(f.perHourShown, locale, Number.isInteger(f.perHourShown) ? 0 : 1) })}</span>}
               </div>
               <p className={cn('mt-0.5 text-[11px]', f.belowBand ? 'text-warning' : 'text-ink-muted')}>
                 {bandText(t, f.band)}
@@ -515,7 +515,7 @@ function FuelPlanPanel({ day, weightKg }: { day: string; weightKg: number | null
             ) : (
               <p className="text-[12px] text-ink-secondary">{t('fueling.plan.noRapid')}</p>
             )}
-            {after.proteinPerMealG != null && (
+            {adult && after.proteinPerMealG != null && (
               <p className="readout">
                 ≈ {after.proteinPerMealG} g
                 <span className="block font-body text-[11px] text-ink-muted">{t('fueling.plan.proteinMeal')}</span>

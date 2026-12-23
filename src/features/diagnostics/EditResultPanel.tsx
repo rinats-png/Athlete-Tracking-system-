@@ -1,3 +1,4 @@
+import { moveToDay, resultDay } from '@/domain/diary'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Pencil } from 'lucide-react'
@@ -6,6 +7,7 @@ import { Button } from '@/components/ui/Button'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
 import { hasErrors, issuesFor } from '@/domain/validation'
+import { FieldHints } from '@/components/ui/FieldHints'
 import { checkEntry, enteredValues } from '@/domain/flyingSplits'
 import { PRESET_METHODS, PROTOCOL_VERSION, methodChoicesFor, protocolSpecFor } from '@/data/protocolV1'
 import { isEstimatedMax, statedMethod } from '@/domain/protocolMatch'
@@ -41,7 +43,7 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
   const [values, setValues] = useState<Record<string, string>>(() =>
     Object.fromEntries(Object.entries(enteredValues(result.values)).map(([k, v]) => [k, String(v)])),
   )
-  const [day, setDay] = useState(() => result.performedAt.slice(0, 10))
+  const [day, setDay] = useState(() => resultDay(result.performedAt))
 
   // Wer noch weiss, wie gemessen wurde, kann es nachtragen; die App rät nicht.
   const [method, setMethod] = useState(() => statedMethod(result))
@@ -81,7 +83,7 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
   // Dieselben Grenzen wie beim Erfassen. Die Geräteangabe steht nicht in
   // diesem Formular und darf eine Korrektur nicht sperren.
   const entry = checkEntry(test, parsed, { performedOn: day, stored: result.values })
-  const issues = entry.issues.filter((i) => i.severity === 'error' && i.field !== 'equipment')
+  const issues = entry.issues.filter((i) => i.field !== 'equipment')
   const blocked = unreadable || hasErrors(issues)
 
   const submit = (event: React.FormEvent) => {
@@ -92,7 +94,6 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
      * der TAG, und zwei Messungen am selben Tag sollen ihre Reihenfolge
      * behalten.
      */
-    const time = result.performedAt.slice(10)
     // Mit der ausdrücklichen Angabe endet die stille Vorgabe von Protokoll v1.0.
     const stated = PRESET_METHODS[result.testSlug]?.since
     // Die Wiederholungen wurden auf eine berichtigt: die Schätzung von vorher gilt nicht mehr.
@@ -105,7 +106,7 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
     // Was eine neuere App-Fassung festgehalten hat und diese nicht kennt, bleibt stehen.
     const known = new Set(test.fields.map((f) => f.key))
     const unknown = Object.fromEntries(Object.entries(result.values).filter(([key]) => !known.has(key)))
-    editResult(result.id, { values: { ...unknown, ...entry.values }, performedAt: `${day}${time}`, protocol })
+    editResult(result.id, { values: { ...unknown, ...entry.values }, performedAt: moveToDay(result.performedAt, day), protocol })
     setSaved(true)
     setOpen(false)
   }
@@ -122,7 +123,7 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
         {test.fields.filter((f) => f.type !== 'choice').map((field) => (
           <label key={field.key} className="block">
             <span className="label-tag">
-              {t(`fields.${field.key}`)}
+              {t(`fields.${field.labelKey ?? field.key}`)}
               {field.unit ? ` (${field.unit})` : ''}
             </span>
             <input
@@ -130,9 +131,10 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
               inputMode="decimal"
               value={values[field.key] ?? ''}
               onChange={(e) => setValues((v) => ({ ...v, [field.key]: e.target.value }))}
-              aria-invalid={issuesFor(issues, field.key).length > 0 || undefined}
+              aria-invalid={hasErrors(issuesFor(issues, field.key)) || undefined}
             />
-            {issuesFor(issues, field.key).map((issue) => (
+            <FieldHints id={`edit-${field.key}-hint`} hints={issuesFor(issues, field.key).filter((i) => i.severity === 'warning')} />
+            {issuesFor(issues, field.key).filter((i) => i.severity === 'error').map((issue) => (
               <span key={issue.messageKey} role="alert" className="mt-1 block text-[11px] text-critical">
                 {t(issue.messageKey, issue.values)}
               </span>

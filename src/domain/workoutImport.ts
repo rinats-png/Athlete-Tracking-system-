@@ -143,7 +143,8 @@ const headerIndex = (headers: string[]) => {
 }
 
 /** RPE 5–10 → 10 − RPE. Darunter mehr als 5 in Reserve: die 6 steht dafür und wird beim Übernehmen zu `rirOver5`. */
-const rirFromRpe = (rpe: number | null): number | null => (rpe == null || rpe < 1 || rpe > 10 ? null : rpe < 5 ? 6 : Math.round(10 - rpe))
+// 9,5 heisst «keine weitere Wiederholung, aber mehr Last wäre gegangen»: Reserve 0, nicht gerundet 1.
+const rirFromRpe = (rpe: number | null): number | null => (rpe == null || rpe < 1 || rpe > 10 ? null : rpe < 5 ? 6 : rpe === 9.5 ? 0 : Math.round(10 - rpe))
 
 /** Strong oder Hevy an der Kopfzeile erkennen. */
 export function detectWorkoutSource(headers: string[]): WorkoutSource | null {

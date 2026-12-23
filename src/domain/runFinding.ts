@@ -41,7 +41,7 @@ export function findFinding(m: RunMetrics): Finding {
       numbers: [
         { key: 'jumpPct', value: m.jump.pct, unit: '%' },
         { key: 'weekKm', value: Math.round(m.jump.km), unit: 'km' },
-        { key: 'ramp', value: Math.round((m.ramp ?? 0) * 10) / 10 },
+        ...(m.ramp != null ? [{ key: 'ramp', value: Math.round(m.ramp * 10) / 10 || 0 }] : []),
       ],
       params: { pct: m.jump.pct, km: Math.round(m.jump.km), weeks: m.jump.weeks },
       basis: 'hint',
@@ -120,7 +120,7 @@ export function findInsights(m: RunMetrics): Insight[] {
   const out: Insight[] = []
   if (m.predictions) {
     const v = Math.round(m.predictions.vdot.vdot * 10) / 10
-    const age = daysBetween(m.today, m.predictions.vdot.day)
+    const age = daysBetween(m.now, m.predictions.vdot.day)
     out.push({ key: 'progress', value: { type: 'number', n: v, digits: 1 }, unit: 'vdot', params: { vdot: v, days: age }, basis: age <= 90 ? 'evidenced' : 'hint' })
   }
   if (m.acuteChronic != null) {

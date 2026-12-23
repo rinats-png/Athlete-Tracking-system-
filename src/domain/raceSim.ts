@@ -1,8 +1,8 @@
 import { HYROX_STATIONS, type HyroxStation } from '@/data/testCatalogRaceSim'
-import { comparableResults, detectionLimit, ownScatter } from '@/domain/change'
+import { detectionLimit, ownScatter } from '@/domain/change'
 import { assessQuality } from '@/domain/dataQuality'
-import { localDay } from '@/domain/diary'
-import { durabilityPoints, durabilitySeries, DURABILITY_MIN_BASELINE, type DurabilitySource } from '@/domain/durability'
+import { localDay, resultDay } from '@/domain/diary'
+import { comparableSims, durabilityPoints, durabilitySeries, DURABILITY_MIN_BASELINE, type DurabilitySource } from '@/domain/durability'
 import type { InsightRule, RuleHit } from '@/domain/insightEngine'
 import type { StoredResult } from '@/lib/store/localStore'
 
@@ -92,7 +92,7 @@ function hyroxValues(r: StoredResult): { runs: number[]; stations: number[]; rox
 
 /** Die jüngste vollständige Simulation, gegen die vergleichbaren davor (gleiche Vorgaben, nicht fraglich). */
 export function hyroxBreakdown(results: StoredResult[]): HyroxBreakdown | null {
-  const sims = comparableResults(results, 'hyrox_simulation')
+  const sims = comparableSims(results)
     .map((r) => ({ r, v: hyroxValues(r) }))
     .filter((x): x is { r: StoredResult; v: NonNullable<ReturnType<typeof hyroxValues>> } => x.v != null)
   const last = sims.at(-1)
@@ -139,7 +139,7 @@ export function hyroxBreakdown(results: StoredResult[]): HyroxBreakdown | null {
 
   return {
     resultId: last.r.id,
-    day: last.r.performedAt.slice(0, 10),
+    day: resultDay(last.r.performedAt),
     runs,
     stations: rows,
     roxzone,
@@ -150,7 +150,7 @@ export function hyroxBreakdown(results: StoredResult[]): HyroxBreakdown | null {
     largestShare,
     ownLimiter: slower[0]?.station ?? null,
     priorSims: reference.length,
-    confirmation: second ? { resultId: second.r.id, day: second.r.performedAt.slice(0, 10), stations: second.v.stations } : null,
+    confirmation: second ? { resultId: second.r.id, day: resultDay(second.r.performedAt), stations: second.v.stations } : null,
   }
 }
 
@@ -175,7 +175,7 @@ export function combatBreakdown(results: StoredResult[]): CombatBreakdown | null
   if (rounds.length < 3) return null
   return {
     resultId: last.id,
-    day: last.performedAt.slice(0, 10),
+    day: resultDay(last.performedAt),
     rounds,
     roundSeconds: num(v.roundSeconds),
     decayPct: rounds[0] > 0 ? round1(((rounds[0] - rounds[rounds.length - 1]) / rounds[0]) * 100) : null,

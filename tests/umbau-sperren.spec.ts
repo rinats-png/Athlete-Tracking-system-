@@ -4,12 +4,13 @@ import { pruefeZurueckgezogen } from '../src/data/referenceBase/check'
 import { REFERENZBASIS } from '../src/data/referenceBase/index'
 import { REFERENCES } from '../src/data/references'
 import { WITHDRAWN_REFERENCES } from '../src/data/referencesWithdrawn'
-import { getTest } from '../src/data/testCatalog'
+import { getTest, TEST_CATALOG } from '../src/data/testCatalog'
 import { LIBRARY_PROCEDURES } from '../src/data/testProcedureLibrary'
 import { changeReport, hasRatioScale } from '../src/domain/change'
 import { personalBests } from '../src/domain/historyQuery'
 import { rateResult } from '../src/domain/rating'
-import { metricKeysFor, referenceStampStatus, ruleById, ruleIdOf, selectReferences, type RatingContext } from '../src/domain/referenceSelection'
+import { metricKeysFor, ruleIdOf, selectReferences, type RatingContext } from '../src/domain/referenceSelection'
+import { referenceStampStatus, ruleById } from '../src/domain/referenceHistory'
 import { isPersonalBest } from '../src/lib/scoring'
 import { emptyData } from '../src/lib/store/schema'
 import type { StoredResult } from '../src/lib/store/localStore'
@@ -25,6 +26,12 @@ import type { StoredResult } from '../src/lib/store/localStore'
 const LANGS = ['de', 'en', 'fr', 'es', 'sv', 'da', 'nb', 'nl']
 const GAP = { protocol: 'comparison_locked', license: 'license_pending', review: 'reference_withdrawn' } as const
 const SLUGS = [...new Set(WITHDRAWN_REFERENCES.flatMap((w) => w.testSlugs))]
+
+/** Ohne Pflichteingaben liesse sich nichts vergleichen. */
+const pflicht = (slug: string): Record<string, number> => ({
+  ...Object.fromEntries((TEST_CATALOG.find((t) => t.slug === slug)?.fields ?? []).filter((f) => f.required).map((f) => [f.key, f.min ?? 1])),
+  ...(slug === 'brick_bike_run' ? { durationSeconds: 3600, runDistanceM: 5000 } : {}),
+})
 
 const result = (testSlug: string, over: Partial<StoredResult> = {}): StoredResult =>
   ({
@@ -105,7 +112,7 @@ test.describe('Vergleich mit sich selbst', () => {
       const higher = getTest(slug)!.direction === 'higher_is_better'
       // Streuung um 1 %, dann eine deutliche Verbesserung in der Richtung des Tests.
       const scores = [100, 101, 100, 101, 100, higher ? 120 : 80]
-      const series = scores.map((score, i) => result(slug, { id: `r${i}`, score, performedAt: `2026-0${i + 1}-01T09:00:00.000Z` }))
+      const series = scores.map((score, i) => result(slug, { id: `r${i}`, score, values: pflicht(slug), performedAt: `2026-0${i + 1}-01T09:00:00.000Z` }))
       const last = series[series.length - 1]
       const report = changeReport(series, last)
       expect(report.previous?.id).toBe('r4')

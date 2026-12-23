@@ -1,3 +1,4 @@
+import { swimCssIssue } from '@/domain/entryHints'
 import type { TestBlueprint } from './testCatalog'
 
 /**
@@ -57,8 +58,9 @@ export const EXTENDED_TESTS: TestBlueprint[] = [
       const pace = (t400 - t200) / 2
       // Eine 400er-Zeit unter dem Doppelten der 200er-Zeit ist physikalisch
       // möglich (Wende, Start), aber dann misst der Test nichts: die
-      // Rechnung setzt voraus, dass die längere Strecke langsamer war.
-      if (pace <= 0) return
+      // Rechnung setzt voraus, dass die längere Strecke langsamer war. Ist sie
+      // sehr viel langsamer, war sie nicht maximal.
+      if (pace <= 0 || swimCssIssue(t400, t200)) return
       put('css_pace_s_100m', pace)
       put('css_speed_m_s', 100 / pace)
     },

@@ -61,3 +61,7 @@ tools/motion-validation/**/*.part
 
 # Python-Zwischendateien
 scripts/**/__pycache__/
+
+# Prüfbaue aus scripts/cloud/bau.sh
+dist_v*/
+dist_v*.env

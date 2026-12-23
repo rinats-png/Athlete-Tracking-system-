@@ -1,4 +1,6 @@
-import { outdatedMetric } from '@/domain/metricContract'
+import { droppedKeys } from '@/domain/storedRules'
+import { resultCaveats } from '@/domain/resultCaveats'
+import { isApproachWatt, outdatedMetric } from '@/domain/metricContract'
 import { useMemo, useState } from 'react'
 import { isMetricShown } from '@/domain/retiredMetrics'
 import { statedMethod } from '@/domain/protocolMatch'
@@ -13,7 +15,7 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { KydonCurve } from '@/components/kydon/KydonFormen'
 import { RatingScale, RatingWord } from '@/features/shared/RatingScale'
 import { isModelPercentile } from '@/domain/referenceSelection'
-import { BenchmarkRow, centerLine, centerText, DeviationNote, percentileLabel, personsText, standingText } from '@/features/shared/BenchmarkRow'
+import { BenchmarkRow, centerLine, centerText, DeviationNote, personsText, standingText } from '@/features/shared/BenchmarkRow'
 import { GoalBlock } from '@/features/shared/GoalBlock'
 import { ReferenceSpectrum, type SpectrumMark } from '@/components/signature/ReferenceSpectrum'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
@@ -26,17 +28,20 @@ import { SideBlock } from '@/features/diagnostics/SideBlock'
 import { GroupStandingPanel, MeaningPanel } from './MeaningPanel'
 import { gapKey, nextStep, paceFigure, reclassification } from '@/domain/meaning'
 import { MetricMeaning, ShareLine, TargetPanel } from './TargetAndShare'
+import { metricLabelKey } from '@/domain/metricLabel'
 import { assessQuality } from '@/domain/dataQuality'
 import { formulaFor } from '@/domain/formulaRegistry'
-import { formatDate, formatDuration, formatNumber, formatSigned } from '@/lib/format'
-import { formatReferenceValue, formatResultValue } from '@/lib/resultView'
+import { formatDate, formatNumber, formatSigned } from '@/lib/format'
+import { formatReferenceValue, formatDerived, formatResultValue } from '@/lib/resultView'
 import { preparePhoto, type PhotoError } from '@/lib/photo'
 import { EditResultPanel } from './EditResultPanel'
 import { OutlookPanel } from './OutlookPanel'
 import type { ReferenceComparison } from '@/data/references'
 import { readByAi } from '@/data/referencesBase'
 import { REFERENCE_VERSION } from '@/data/referenceModel'
-import { formerRatingOf, percentileShort, ruleIdOf } from '@/domain/referenceSelection'
+import { rankShort } from '@/domain/rankDisplay'
+import { ruleIdOf } from '@/domain/referenceSelection'
+import { formerRatingOf } from '@/domain/referenceHistory'
 import { pick } from '@/i18n/pick'
 import { isVariantKey } from '@/domain/testVariants'
 import { methodChoicesFor, protocolSpecFor } from '@/data/protocolV1'
@@ -121,13 +126,15 @@ export function ResultScreen() {
             <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[60%]"><KydonCurve type="exercise" /></div>
             {/* Der Messwert ist der Held der Oberfläche — vor Überschrift,
                 Symbol und Fläche. Deshalb diese Grösse. */}
-            <p className="readout text-[64px] leading-[0.95] font-semibold tracking-[-0.02em] tabular-nums sm:text-[72px]">
+            {/* Lange Werte («29,5 W/kg») liefen bei 320 px über den Rand. */}
+            <p className={`readout leading-[0.95] font-semibold tracking-[-0.02em] tabular-nums sm:text-[72px] ${formatResultValue(result, locale).length > 8 ? 'text-[48px]' : 'text-[64px]'}`}>
               {formatResultValue(result, locale)}
             </p>
             {/* Was gemessen wurde: derselbe Satz wie auf der Testseite. */}
             <MetricMeaning
               description={pick(test.summary, locale) ?? ''}
-              metricKey={rating.metricKey ?? test.derivedMetrics.find((key) => isMetricShown(key) && result.metrics[key] != null) ?? test.primaryMetric}
+              // Die Erklärung der Sauerstoffaufnahme spricht von einer Schätzung: nicht, wo sie selbst gemessen ist.
+              metricKey={test.fields.some((f) => f.key === 'vo2max_ml_kg_min') ? null : (rating.metricKey ?? test.derivedMetrics.find((key) => isMetricShown(key) && !isApproachWatt(result, key) && result.metrics[key] != null) ?? test.primaryMetric)}
             />
             {pace && (
               <p className="mt-2 text-[16px] font-medium" data-testid="result-pace">
@@ -136,37 +143,40 @@ export function ResultScreen() {
             )}
             {rating.metricKey && rating.metricKey !== test.primaryMetric && value(rating.metricKey) != null && (
               <p className="mt-2 text-[13px] text-ink-secondary">
-                {t(`metrics.${rating.metricKey}`)}: <span className="readout">{formatNumber(value(rating.metricKey)!, locale, 1)}</span>
+                {t(metricLabelKey(result.testSlug, rating.metricKey))}: <span className="readout">{formatDerived(rating.metricKey, value(rating.metricKey)!, locale)}</span>
               </p>
             )}
             {quality && quality.reasons.length > 0 && (
               <p className="mt-2 text-[12px] text-warning">
                 {t('result.dataQuality')}: {t(`quality.status.${quality.status}`)} — {quality.reasons.map((r) => t(r)).join(' ')}
+                {droppedKeys(result).length > 0 && ` ${t('quality.droppedValues', { list: droppedKeys(result).map((k) => t(metricLabelKey(result.testSlug, k))).join(', ') })}`}
               </p>
             )}
-            {test.derivedMetrics.some((key) => isMetricShown(key) && result.metrics[key] != null) && (
+            {test.derivedMetrics.some((key) => isMetricShown(key) && !isApproachWatt(result, key) && result.metrics[key] != null) && (
               <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 border-t border-line pt-3 text-[12px]">
                 {test.derivedMetrics
-                  .filter((key) => isMetricShown(key) && result.metrics[key] != null)
+                  .filter((key) => isMetricShown(key) && !isApproachWatt(result, key) && result.metrics[key] != null)
                   .map((key) => (
                     <div key={key} className="contents">
                       <dt className="text-ink-muted">
-                        {t(`metrics.${key}`)}
+                        {t(metricLabelKey(result.testSlug, key))}
                         {outdatedMetric(result, key) && <span className="ml-1 text-[10px] text-warning">{t('result.outdatedMetric')}</span>}
                         {formulaFor(key)?.source === 'provisional' && (
                           <span className="ml-1 text-[10px]">{t('tests.provisional')}</span>
                         )}
                       </dt>
                       <dd className="readout text-right">
-                        {/* Ein Tempo liest man als Minuten und Sekunden, nicht als «285,00». */}
-                        {key.startsWith('avg_pace_s_')
-                          ? formatDuration(result.metrics[key])
-                          : formatNumber(result.metrics[key], locale, 2)}
+                        {formatDerived(key, result.metrics[key], locale)}
                       </dd>
                     </div>
                   ))}
               </dl>
             )}
+            {resultCaveats(result).map((key) => (
+              <p key={key} className="mt-2 text-[12px] leading-relaxed text-ink-muted" data-testid="result-caveat">
+                {t(key)}
+              </p>
+            ))}
             <SideBlock results={data.results} result={result} />
             <AgeNote result={result} />
             {result.notes && <p className="mt-3 text-[12px] text-ink-secondary">{t('result.note')}: {result.notes}</p>}
@@ -206,7 +216,7 @@ export function ResultScreen() {
                   {t('result.formerRating', {
                     rating: [
                       ...(former.level ? [t(`rating.levels.${former.level}`)] : []),
-                      former.comparison.percentile != null ? percentileShort(former.comparison) : pick(former.comparison.band?.label, locale),
+                      former.comparison.percentile != null ? rankShort(former.comparison) : pick(former.comparison.band?.label, locale),
                     ].join(' · '),
                   })}
                 </span>
@@ -228,7 +238,7 @@ export function ResultScreen() {
               // «34,2 ± 2,8» und niemand wüsste, was womit verglichen wird.
               valueLabel={
                 rating.metricKey && rating.metricKey !== test.primaryMetric && value(rating.metricKey) != null
-                  ? `${formatReferenceValue({ testSlug: result.testSlug, metricKey: rating.metricKey }, value(rating.metricKey)!, locale)} (${t(`metrics.${rating.metricKey}`)})`
+                  ? `${formatReferenceValue({ testSlug: result.testSlug, metricKey: rating.metricKey }, value(rating.metricKey)!, locale)} (${t(metricLabelKey(result.testSlug, rating.metricKey))})`
                   : formatResultValue(result, locale)
               }
             />
@@ -268,7 +278,7 @@ export function ResultScreen() {
               <p className="mt-3 text-[12px] leading-relaxed text-ink-secondary">
                 {rating.level && primary?.percentile != null
                   ? t('rating.basisPercentile', {
-                      percentile: `${isModelPercentile(primary) ? '≈' : ''}${percentileLabel(primary.percentile, locale)}`,
+                      percentile: rankShort(primary) ?? '—',
                       group: pick(primary.entry.cohortLabel, locale),
                     })
                   : rating.basis === 'band' && primary
@@ -365,7 +375,7 @@ function Disclosure({
 function RawData({ result }: { result: StoredResult }) {
   const { t } = useTranslation()
   const locale = useLocale()
-  const unitOf = (key: string) => getTest(result.testSlug)?.fields.find((f) => f.key === key)?.unit
+  const fieldOf = (key: string) => getTest(result.testSlug)?.fields.find((f) => f.key === key)
   return (
     <details data-testid="result-raw">
       <summary className="flex min-h-11 cursor-pointer items-center gap-2 text-[13px] text-ink-secondary">
@@ -374,12 +384,12 @@ function RawData({ result }: { result: StoredResult }) {
       <dl className="max-w-sm space-y-1 text-[13px]">
         {Object.entries(result.values).map(([key, raw]) => (
           <div key={key} className="flex justify-between gap-3">
-            <dt className="text-ink-muted">{t(`fields.${key}`)}</dt>
+            <dt className="text-ink-muted">{t(`fields.${fieldOf(key)?.labelKey ?? key}`)}</dt>
             <dd className="readout text-right">
               {isVariantKey(result.testSlug, key)
                 ? t(`variants.${key}.${raw}`)
                 : new Intl.NumberFormat(locale, { maximumFractionDigits: 3 }).format(raw)}
-              {unitOf(key) ? `\u00a0${unitOf(key)}` : ''}
+              {fieldOf(key)?.unit ? `\u00a0${fieldOf(key)?.unit}` : ''}
             </dd>
           </div>
         ))}
@@ -646,7 +656,7 @@ function AgeNote({ result }: { result: StoredResult & { asStored?: AsStored } })
   return changed.map((key) => (
     <p key={key} className="mt-3 text-[12px] leading-relaxed text-ink-secondary" data-testid="age-recalculated">
       {t(`result.${stored.metrics[key] == null ? 'ageAdded' : result.metrics[key] == null ? 'ageNoEstimate' : 'ageRecalculated'}`, {
-        metric: t(`metrics.${key}`),
+        metric: t(metricLabelKey(result.testSlug, key)),
         age: result.ageYears,
         value: stored.metrics[key] == null ? '' : formatNumber(stored.metrics[key], locale, 2),
       })}
