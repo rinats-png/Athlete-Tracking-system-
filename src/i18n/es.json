@@ -2364,5 +2364,15 @@
   },
   "testDay": {
     "plural": "Jornadas de test"
+  },
+  "basis": {
+    "tests_one": "{{count}} prueba medida.",
+    "tests_other": "{{count}} pruebas medidas.",
+    "unusable": "{{n}} no utilizables",
+    "otherProcedure": "{{n}} con otro procedimiento",
+    "noRepeat": "{{n}} sin repetición",
+    "stale": "{{n}} demasiado antiguas",
+    "noScatter": "{{n}} con variación desconocida",
+    "noGroup": "{{n}} sin grupo de comparación adecuado"
   }
 }

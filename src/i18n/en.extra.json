@@ -7931,14 +7931,6 @@
   "basis": {
     "title": "Data basis",
     "core": "{{measured}} of {{total}} core tests measured in the last {{months}} months.",
-    "tests_one": "{{count}} test measured.",
-    "tests_other": "{{count}} tests measured.",
-    "unusable": "{{n}} not usable",
-    "otherProcedure": "{{n}} with a different procedure",
-    "noRepeat": "{{n}} without a repeat",
-    "stale": "{{n}} too old",
-    "noScatter": "{{n}} with unknown variation",
-    "noGroup": "{{n}} without a matching comparison group",
     "rules": "The limits (two different days, the newer measurement at most 120 days old, adjustable per test) are KYDON rules without a scientific source."
   },
   "exclusion": {

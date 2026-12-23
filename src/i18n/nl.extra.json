@@ -7931,14 +7931,6 @@
   "basis": {
     "title": "Databasis",
     "core": "{{measured}} van {{total}} kerntests gemeten in de laatste {{months}} maanden.",
-    "tests_one": "{{count}} test gemeten.",
-    "tests_other": "{{count}} tests gemeten.",
-    "unusable": "{{n}} niet bruikbaar",
-    "otherProcedure": "{{n}} met een andere werkwijze",
-    "noRepeat": "{{n}} zonder herhaling",
-    "stale": "{{n}} te oud",
-    "noScatter": "{{n}} met onbekende schommeling",
-    "noGroup": "{{n}} zonder passende vergelijkingsgroep",
     "rules": "De grenzen (twee verschillende dagen, de recentste meting hoogstens 120 dagen oud, per test aanpasbaar) zijn KYDON-regels zonder wetenschappelijke bron."
   },
   "exclusion": {

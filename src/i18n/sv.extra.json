@@ -7931,14 +7931,6 @@
   "basis": {
     "title": "Dataunderlag",
     "core": "{{measured}} av {{total}} kärntester mätta de senaste {{months}} månaderna.",
-    "tests_one": "{{count}} test mätt.",
-    "tests_other": "{{count}} tester mätta.",
-    "unusable": "{{n}} kan inte användas",
-    "otherProcedure": "{{n}} med annat tillvägagångssätt",
-    "noRepeat": "{{n}} utan upprepning",
-    "stale": "{{n}} för gamla",
-    "noScatter": "{{n}} med okänd variation",
-    "noGroup": "{{n}} utan passande jämförelsegrupp",
     "rules": "Gränserna (två olika dagar, senaste mätningen högst 120 dagar gammal, justerbar per test) är KYDON-regler utan vetenskaplig källa."
   },
   "exclusion": {

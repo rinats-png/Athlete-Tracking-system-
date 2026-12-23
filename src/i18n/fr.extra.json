@@ -7931,14 +7931,6 @@
   "basis": {
     "title": "Base de données",
     "core": "{{measured}} tests principaux sur {{total}} mesurés ces {{months}} derniers mois.",
-    "tests_one": "{{count}} test mesuré.",
-    "tests_other": "{{count}} tests mesurés.",
-    "unusable": "{{n}} inexploitables",
-    "otherProcedure": "{{n}} avec un autre protocole",
-    "noRepeat": "{{n}} sans répétition",
-    "stale": "{{n}} trop anciens",
-    "noScatter": "{{n}} à variation inconnue",
-    "noGroup": "{{n}} sans groupe de comparaison adapté",
     "rules": "Les limites (deux jours différents, mesure la plus récente de 120 jours au plus, réglable par test) sont des règles KYDON sans source scientifique."
   },
   "exclusion": {
