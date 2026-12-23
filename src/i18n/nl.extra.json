@@ -1385,6 +1385,7 @@
       "unit": "kcal/kg FFM",
       "basis": "Gem. inname uit {{days}} dagen met maaltijden",
       "missing": "Inname, vetvrije massa of het trainingsverbruik ontbreekt.",
+      "tooFew": "Te weinig invoer: {{days}} van {{window}} dagen met maaltijden, nodig zijn er {{min}}. Vandaag telt nog niet mee.",
       "ffm": "Vetvrije massa",
       "ffmFrom": "Uit gewicht en vetpercentagemeting",
       "ffmMissing": "Zonder vetpercentagemeting niet bekend",

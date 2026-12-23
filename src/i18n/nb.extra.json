@@ -1385,6 +1385,7 @@
       "unit": "kcal/kg FFM",
       "basis": "Gj.sn. inntak fra {{days}} dager med måltider",
       "missing": "Det mangler inntak, fettfri masse eller treningsforbruk.",
+      "tooFew": "For få oppføringer: {{days}} av {{window}} dager med måltider, det trengs {{min}}. Dagen i dag teller ikke ennå.",
       "ffm": "Fettfri masse",
       "ffmFrom": "Fra vekt og kroppsfettmåling",
       "ffmMissing": "Ukjent uten kroppsfettmåling",

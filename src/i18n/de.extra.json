@@ -1385,6 +1385,7 @@
       "unit": "kcal/kg FFM",
       "basis": "Ø Zufuhr aus {{days}} Tagen mit Mahlzeiten",
       "missing": "Es fehlt Zufuhr, fettfreie Masse oder der Trainingsumsatz.",
+      "tooFew": "Zu wenig Einträge: {{days}} von {{window}} Tagen mit Mahlzeiten, nötig sind {{min}}. Der heutige Tag zählt noch nicht.",
       "ffm": "Fettfreie Masse",
       "ffmFrom": "Aus Gewicht und Körperfettmessung",
       "ffmMissing": "Ohne Körperfettmessung nicht bekannt",
