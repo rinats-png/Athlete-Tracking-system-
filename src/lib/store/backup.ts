@@ -499,6 +499,24 @@ export function dropSnapshot(key: string): Promise<boolean> {
   }, false)
 }
 
+/** Alle Ablagen neben der laufenden Zweitschrift durchgehen; geschrieben wird, was `change` anders zurückgibt. */
+export function changeSnapshots(change: (value: unknown) => unknown): Promise<boolean> {
+  return points('readwrite', (store, done) => {
+    const keys = store.getAllKeys()
+    keys.onsuccess = () => {
+      for (const key of keys.result) {
+        if (key === KEY) continue
+        const value = store.get(key)
+        value.onsuccess = () => {
+          const next = change(value.result)
+          if (next !== value.result) store.put(next, key)
+        }
+      }
+      done(true)
+    }
+  }, false)
+}
+
 /** Die laufende Zweitschrift entfernen — nur, wenn es noch die mit diesem Zeitpunkt ist. */
 export function dropBackup(savedAt: string): Promise<boolean> {
   return points('readwrite', (store, done) => {

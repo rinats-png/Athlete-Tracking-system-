@@ -74,7 +74,7 @@ import { crossIssues, hasErrors, valueIssues } from '@/domain/validation'
 import { AUDIT_LIMIT, emptyAthlete, type DiaryOptionalField } from './schema'
 import { isRepeatSave } from '@/domain/kiosk'
 import { isEmptyEntry } from '@/domain/diary'
-import { changeHealth, withoutHeld } from '@/domain/healthConsent'
+import { changeHealth, withdrawalsOf, withoutHeld } from '@/domain/healthConsent'
 import { keepMemory } from '@/lib/supabase/healthMemory'
 import { noteHealthChange } from '@/lib/supabase/retractionQueue'
 import { cleanBounds, type OwnBounds } from '@/domain/ownAdaptation'
@@ -770,6 +770,11 @@ export function AppDataProvider({ mode, areaPerWindow = () => false, children }:
     follow()
     return onSyncStateChange(follow)
   }, [mode, stored, rejected, latest, foreignNow])
+  // Was widerrufen ist, geht auch aus den Kopien auf dem Gerät: beim Start und nach jedem weiteren Widerruf.
+  const withdrawn = useMemo(() => stored.athletes.flatMap((a) => withdrawalsOf(a.health).map((w) => `${a.id}/${w}`)).join(), [stored])
+  useEffect(() => {
+    if (mode !== 'demo' && withdrawn) void import('./withdrawnCopies').then((m) => m.clearWithdrawn(storeRef.current))
+  }, [mode, withdrawn])
   // Das frühere Konto ist wieder da: jetzt gilt, was inzwischen geschrieben wurde.
   useEffect(() => {
     if (foreign !== 'window') latest()

@@ -331,6 +331,14 @@ function only(health: StoredHealth, wanted: (s: Standing) => boolean): StoredHea
 }
 /** Die Gesundheitsschicht ohne das, was widerrufen ist. */
 export const withoutWithdrawn = (health: StoredHealth): StoredHealth => only(health, (s) => s !== 'ended')
+/** Alles, was je widerrufen wurde. Leer: niemand hat etwas widerrufen. */
+export const withdrawalsOf = (health: StoredHealth): string[] => health.consents.flatMap((c) => listsOf(c).withdrawals.map((w) => `${c.category}/${w.at}`))
+/** Eine Kopie von früher, gemessen an dem, was inzwischen widerrufen ist. Dasselbe Objekt, wenn nichts wegfällt. */
+export function withoutWithdrawnSince(copy: StoredHealth, now: StoredHealth): StoredHealth {
+  const known = { ...copy, consents: mergeConsents(copy.consents, now.consents) }
+  const left = withoutWithdrawn(known)
+  return left === known ? copy : left
+}
 /** Was gezeigt, gerechnet, gesendet und freigegeben werden darf. */
 export const withoutHeld = (health: StoredHealth): StoredHealth => only(health, (s) => s === 'valid')
 
