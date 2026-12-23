@@ -91,7 +91,7 @@ export function OnePagerScreen() {
 
       <article className="report-sheet onepager-sheet mx-auto max-w-[820px] rounded-[var(--radius-card)] border border-line bg-surface p-4 sm:p-6 print:rounded-none print:border-0 print:p-0">
         {/* --- Kopf ------------------------------------------------------ */}
-        <header className="border-b border-line pb-3">
+        <header className="border-b border-line pb-3 print:pb-1">
           <p className="text-[12px] font-medium text-ink-muted">
             KYDON · {t('onePager.title')}
           </p>
@@ -104,7 +104,7 @@ export function OnePagerScreen() {
         </header>
 
         {/* --- Kurz gefasst ---------------------------------------------- */}
-        <p className="mt-3 text-[13px] leading-relaxed">
+        <p className="mt-3 text-[13px] leading-relaxed print:mt-1 print:leading-tight">
           <span className="label-tag mr-2">{t('onePager.summary')}</span>
           {t('onePager.summaryLine', {
             measured: covered,
@@ -116,10 +116,10 @@ export function OnePagerScreen() {
         </p>
 
         {/* --- Profil ----------------------------------------------------- */}
-        <section className="mt-4">
+        <section className="mt-4 print:mt-2">
           <h2 className="label-tag">{t('onePager.profile')}</h2>
           <div tabIndex={0} className="overflow-x-auto print:overflow-visible">
-          <table role="table" className="report-stack report-table mt-1 w-full border-collapse text-[12px] [&_th]:hyphens-auto [&_th]:[overflow-wrap:anywhere]">
+          <table role="table" className="report-stack report-table mt-1 w-full border-collapse text-[12px] print:leading-tight print:[&_td]:!py-0.5 [&_th]:hyphens-auto [&_th]:[overflow-wrap:anywhere]">
             <thead role="rowgroup">
               <tr role="row" className="border-b border-line text-left">
                 <th role="columnheader" className="py-1 pr-2 font-semibold">{t('onePager.axis')}</th>
@@ -152,15 +152,15 @@ export function OnePagerScreen() {
         </section>
 
         {/* --- Messwerte -------------------------------------------------- */}
-        <section className="mt-4">
+        <section className="mt-4 print:mt-2">
           <h2 className="label-tag">{t('onePager.measured')}</h2>
           <div tabIndex={0} className="overflow-x-auto print:overflow-visible">
-          <table role="table" className="report-stack report-table mt-1 w-full border-collapse text-[12px] [&_th]:hyphens-auto [&_th]:[overflow-wrap:anywhere]">
+          <table role="table" className="report-stack report-table mt-1 w-full border-collapse text-[12px] print:leading-tight print:[&_td]:!py-0.5 [&_th]:hyphens-auto [&_th]:[overflow-wrap:anywhere]">
             <thead role="rowgroup">
               <tr role="row" className="border-b border-line text-left">
                 <th role="columnheader" className="py-1 pr-2 font-semibold sm:w-[22%]">{t('onePager.measured')}</th>
                 <th role="columnheader" className="py-1 pr-2 font-semibold sm:w-[12%]">{t('onePager.value')}</th>
-                <th role="columnheader" className="py-1 pr-2 font-semibold sm:w-[40%]">{t('onePager.rating')}</th>
+                <th role="columnheader" className="py-1 pr-2 font-semibold sm:w-[28%]">{t('onePager.rating')}</th>
                 <th role="columnheader" className="py-1 !text-right font-semibold">{t('onePager.change')}</th>
               </tr>
             </thead>
@@ -198,7 +198,7 @@ export function OnePagerScreen() {
         </section>
 
         {/* --- Was das hier nicht ist ------------------------------------- */}
-        <footer className="mt-4 border-t border-line pt-2">
+        <footer className="mt-4 border-t border-line pt-2 print:mt-2 print:pt-1 print:leading-tight print:[&_p]:leading-tight">
           <p className="text-[10px] leading-relaxed text-ink-muted">{t('onePager.disclaimer')}</p>
           <p className="mt-1 text-[10px] text-ink-muted">
             {t('onePager.generated', { date: formatDate(new Date().toISOString(), locale) })}
