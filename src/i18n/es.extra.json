@@ -1115,7 +1115,8 @@
       "mixed": "aún sin una imagen clara"
     },
     "changeFirstLatest": "Última y primera",
-    "trendAll": "Tendencia, todas las mediciones"
+    "trendAll": "Tendencia, todas las mediciones",
+    "ownCalculation": "Cálculo de KYDON"
   },
   "result": {
     "modelPercentile": "Estimación por modelo a partir de media y desviación estándar",
@@ -3210,7 +3211,7 @@
       "change": "Mayor cambio",
       "next": "Próximo test recomendado",
       "none": "Aún no determinable.",
-      "gapNote": "Percentil {{score}} en el perfil actual",
+      "gapNote": "«{{level}}» en el perfil actual",
       "gapNone": "Ningún eje de exigencia alta por debajo de la mitad de la referencia.",
       "changeNone": "Aún sin cambio demostrado."
     },

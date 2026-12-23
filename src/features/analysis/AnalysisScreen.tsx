@@ -1,3 +1,4 @@
+import { levelText } from '@/features/shared/levelText'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ArrowDown, ArrowRight, ArrowUp, Minus } from 'lucide-react'
@@ -108,13 +109,14 @@ export function AnalysisDeepDive() {
                   </span>
                   <span className="text-[13px] text-ink-muted">/ 100</span>
                 </div>
+                <p className="mt-1 text-[12px] text-ink-muted">{t('analysis.ownCalculation')}</p>
                 <dl className="mt-4 space-y-2 text-[13px]">
                   <div className="flex justify-between gap-2">
                     <dt className="text-ink-secondary">{t('analysis.strongest')}</dt>
                     <dd className="text-right">
                       {axisLabel(balance.strongest!.axisId, t, locale)}{' '}
-                      <span className="readout tabular-nums">
-                        {Math.round(balance.strongest!.score)}
+                      <span className="font-semibold">
+                        {levelText(balance.strongest!.score, t)}
                       </span>
                     </dd>
                   </div>
@@ -122,8 +124,8 @@ export function AnalysisDeepDive() {
                     <dt className="text-ink-secondary">{t('analysis.weakest')}</dt>
                     <dd className="text-right">
                       {axisLabel(balance.weakest!.axisId, t, locale)}{' '}
-                      <span className="readout tabular-nums">
-                        {Math.round(balance.weakest!.score)}
+                      <span className="font-semibold">
+                        {levelText(balance.weakest!.score, t)}
                       </span>
                     </dd>
                   </div>

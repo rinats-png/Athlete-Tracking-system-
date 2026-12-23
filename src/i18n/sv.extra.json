@@ -1115,7 +1115,8 @@
       "mixed": "ingen tydlig bild ännu"
     },
     "changeFirstLatest": "Senaste mot första",
-    "trendAll": "Trend, alla mätningar"
+    "trendAll": "Trend, alla mätningar",
+    "ownCalculation": "Beräkning från KYDON"
   },
   "result": {
     "modelPercentile": "Modellskattning utifrån medelvärde och spridning",
@@ -3210,7 +3211,7 @@
       "change": "Största förändring",
       "next": "Rekommenderat nästa test",
       "none": "Kan inte fastställas ännu.",
-      "gapNote": "Percentil {{score}} i den nuvarande profilen",
+      "gapNote": "”{{level}}” i den nuvarande profilen",
       "gapNone": "Ingen axel med högt krav under referensens mitt.",
       "changeNone": "Ingen belagd förändring ännu."
     },

@@ -973,7 +973,7 @@
     "coverage": "d'après {{rated}} axes sur {{total}} avec référence sourcée",
     "tooFew": "Une synthèse demande encore {{count}} axes de plus avec référence sourcée. À partir d'un ou deux axes, ce ne serait pas une synthèse, juste ces axes sous un autre nom.",
     "measuredWithoutReference": "Tu as mesuré {{count}} axes de plus, mais ils n'ont pas de référence sourcée. Ils n'entrent pas dans le chiffre — comptés à zéro, ils te feraient paraître plus faible que mesuré.",
-    "caveat": "La moyenne des percentiles de tes axes par rapport au même groupe de comparaison. Ni un score de forme, ni un jugement sur ta personne, et non comparable entre sports.",
+    "caveat": "Calcul de KYDON. La moyenne des percentiles de tes axes par rapport au même groupe de comparaison. Ni un score de forme, ni un jugement sur ta personne, et non comparable entre sports.",
     "provisional": "provisoire",
     "otherBasis": "Axes situés par rapport à d'autres groupes : {{count}} (bases de comparaison au total : {{groups}}). Des percentiles de groupes différents ne sont pas réunis en un seul chiffre."
   },
@@ -1754,7 +1754,7 @@
     },
     "gap": {
       "title": "Ouvert face à l’exigence",
-      "body": "Dans le profil actuel, cet axe est au centile {{score}}, avec une exigence élevée de la discipline. Un écart mesurable n'est pas la cause de la performance en compétition.",
+      "body": "Dans le profil actuel, cet axe est classé « {{level}} », avec une exigence élevée de la discipline. Un écart mesurable n'est pas la cause de la performance en compétition.",
       "none": "Dans le profil actuel, aucun axe à exigence élevée n'est sous le milieu de la référence.",
       "open": "Vers le profil de performance",
       "unknown": "Pas encore déterminable."
@@ -2085,8 +2085,7 @@
   "look": {
     "info": "En savoir plus",
     "today": {
-      "missed": "manquée · la rattraper ?",
-      "percentile": "Percentile {{score}}"
+      "missed": "manquée · la rattraper ?"
     }
   },
   "own": {
@@ -2302,7 +2301,7 @@
     "matrix": {
       "noData": "pas de données",
       "open": "Ouvrir la heatmap",
-      "sub": "Centile par axe, plus foncé signifie plus élevé",
+      "sub": "Niveau par axe, plus foncé signifie plus élevé",
       "title": "Heatmap de l'équipe"
     },
     "pattern": {

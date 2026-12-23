@@ -103,11 +103,20 @@ test.describe('Anforderungslücke und Wettkampf auf der Übersicht', () => {
     const lever = page.getByTestId('lever-panel')
     const zeile = lever.locator('[data-testid^="lever-row-"]').first()
     await expect(zeile).toContainText(/Anforderung.*von 1.*Festlegung von KYDON, ohne Studienquelle/s)
-    await expect(zeile).toContainText(/Dein Stand.*P\d+.*aus 1 Messung/s)
+    await expect(zeile).toContainText(/Dein Stand.*(Schwach|Durchschnitt|Gut|Sehr gut|Elite).*aus 1 Messung/s)
+    // Entscheid 02: nie ein einzelner Rang.
+    await expect(lever).not.toContainText(/\bP\d+|Perzentil \d/)
     await expect(zeile).toContainText('2026')
     await expect(lever).not.toContainText(/am meisten|grösste Hebel/i)
     await expect(lever).not.toContainText(/Hebel|\[0\d\]/)
     await expect(lever.getByText(/Was daraus folgt, entscheidest du/)).toBeVisible()
+    // Dieselbe Regel auf jeder Ansicht, die den Stand der Achse nennt.
+    for (const path of ['/', '/performance', '/analyse']) {
+      await page.goto(path, { waitUntil: 'domcontentloaded' })
+      const main = page.getByRole('main')
+      await expect(main.getByText(/Schwach|Durchschnitt|Sehr gut|Elite/).first(), path).toBeVisible()
+      expect(await main.innerText(), path).not.toMatch(/Perzentil \d|\bP\d{1,2}\b/)
+    }
   })
 
   test('die Analyse zeigt die ganze Rangfolge samt Rechenweg', async ({ page }) => {

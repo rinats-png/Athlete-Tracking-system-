@@ -973,7 +973,7 @@
     "coverage": "aus {{rated}} von {{total}} Achsen mit belegter Referenz",
     "tooFew": "Für eine Zusammenfassung fehlen noch {{count}} Achsen mit belegter Referenz. Aus ein oder zwei Achsen wäre es keine Zusammenfassung, sondern diese Achsen unter anderem Namen.",
     "measuredWithoutReference": "{{count}} weitere Achsen hast du gemessen, für sie gibt es aber keine belegte Referenz. Sie gehen nicht in die Zahl ein — als Null gezählt würden sie dich schlechter aussehen lassen, als du gemessen wurdest.",
-    "caveat": "Das Mittel der Perzentile deiner Achsen gegen dieselbe Vergleichsgruppe. Kein Fitnesswert, keine Bewertung deiner Person, und zwischen Sportarten nicht vergleichbar.",
+    "caveat": "Berechnung von KYDON. Das Mittel der Perzentile deiner Achsen gegen dieselbe Vergleichsgruppe. Kein Fitnesswert, keine Bewertung deiner Person, und zwischen Sportarten nicht vergleichbar.",
     "provisional": "vorläufig",
     "otherBasis": "Eingeordnete Achsen gegen andere Vergleichsgruppen: {{count}} (Vergleichsgrundlagen insgesamt: {{groups}}). Perzentile verschiedener Gruppen werden nicht zu einer Zahl verrechnet."
   },
@@ -1754,7 +1754,7 @@
     },
     "gap": {
       "title": "Offen zur Anforderung",
-      "body": "Im vorhandenen Profil liegt diese Achse beim Perzentil {{score}}, bei hoher Anforderung der Disziplin. Eine messbare Lücke ist keine Ursache für die Wettkampfleistung.",
+      "body": "Im vorhandenen Profil ist diese Achse als «{{level}}» eingestuft, bei hoher Anforderung der Disziplin. Eine messbare Lücke ist keine Ursache für die Wettkampfleistung.",
       "none": "Im vorhandenen Profil liegt keine Achse mit hoher Anforderung unter der Referenzmitte.",
       "open": "Zum Leistungsprofil",
       "unknown": "Noch nicht ermittelbar."
@@ -2085,8 +2085,7 @@
   "look": {
     "info": "Mehr dazu",
     "today": {
-      "missed": "verpasst · nachholen?",
-      "percentile": "Perzentil {{score}}"
+      "missed": "verpasst · nachholen?"
     }
   },
   "own": {
@@ -2302,7 +2301,7 @@
     "matrix": {
       "noData": "keine Daten",
       "open": "Zur Heatmap",
-      "sub": "Perzentil je Achse, dunkler heißt höher",
+      "sub": "Stufe je Achse, dunkler heißt höher",
       "title": "Team-Heatmap"
     },
     "pattern": {

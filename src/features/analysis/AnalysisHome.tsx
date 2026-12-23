@@ -1,3 +1,4 @@
+import { levelText } from '@/features/shared/levelText'
 import { AxisFocusText, axisFocusTitle } from '@/features/overview/AxisFocusText'
 import { axisFocus, shownStrengths as strengthsToShow } from '@/domain/insights'
 import { OutdatedNote } from '@/features/shared/OutdatedNote'
@@ -30,7 +31,6 @@ import { requirementGap } from '@/domain/requirementGap'
 import { LeverPanel } from '@/features/overview/LeverPanel'
 import { nextTests } from '@/domain/nextTest'
 import { rateResult, ratingFromPercentile } from '@/domain/rating'
-import { formatNumber } from '@/lib/format'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { pick } from '@/i18n/pick'
 
@@ -227,8 +227,8 @@ function SportProfilePanel({ sportId, name }: { sportId: string; name: string })
         {axes.map((axis) => (
           <li key={axis.axisId} className="flex items-baseline justify-between gap-2 border-b border-line py-1">
             <span className="min-w-0 hyphens-auto [overflow-wrap:anywhere]">{axisLabel(axis.axisId, t, locale)}</span>
-            <span className="readout shrink-0" title={axis.hasData && axis.score == null ? t('overview.axisNoRating') : undefined}>
-              {axis.score != null ? `${formatNumber(axis.score, locale, 0)} / 100` : axis.hasData ? t('overview.axisNoRatingShort') : '—'}
+            <span className="shrink-0" title={axis.hasData && axis.score == null ? t('overview.axisNoRating') : undefined}>
+              {axis.score != null ? levelText(axis.score, t) : axis.hasData ? t('overview.axisNoRatingShort') : '—'}
             </span>
           </li>
         ))}

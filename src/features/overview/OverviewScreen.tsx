@@ -1,3 +1,4 @@
+import { levelText } from '@/features/shared/levelText'
 import { AxisFocusText, axisFocusTitle } from '@/features/overview/AxisFocusText'
 import { axisFocus, shownStrengths as strengthsToShow } from '@/domain/insights'
 import { lazy, Suspense, useMemo } from 'react'
@@ -23,7 +24,7 @@ import { nextTests } from '@/domain/nextTest'
 import { overdueTests } from '@/domain/reminders'
 import { ratingFromPercentile } from '@/domain/rating'
 import { buildDiagnosticProfile } from '@/domain/diagnosticProfile'
-import { formatDate, formatNumber } from '@/lib/format'
+import { formatDate } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { cn } from '@/lib/utils'
@@ -231,7 +232,8 @@ export function OverviewScreen({ lead }: { /** Hauptkarte direkt unter dem Seite
                 className="rise w-full"
                 style={{ ['--rise-delay' as string]: `${150 + i * 90}ms` }}
                 label={axisLabel(axis.axisId, t, locale)}
-                value={formatNumber(axis.score, locale, 0)}
+                value={levelText(axis.score, t)}
+                word
               />
             </li>
           ))}

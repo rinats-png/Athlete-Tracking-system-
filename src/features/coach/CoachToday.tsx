@@ -1,3 +1,4 @@
+import { levelText } from '@/features/shared/levelText'
 import { PersonName } from './PersonName'
 import { athleteNames, teamRoster } from '@/domain/athleteName'
 import { useEffect, useMemo, useState } from 'react'
@@ -178,7 +179,7 @@ export function CoachToday() {
                           <td key={axis} className="px-0.5">
                             <span
                               role="img"
-                              aria-label={score == null ? t('coachToday.matrix.noData') : `${axisLabel(axis, t, locale)}: ${Math.round(score)}`}
+                              aria-label={score == null ? t('coachToday.matrix.noData') : `${axisLabel(axis, t, locale)}: ${levelText(score, t)}`}
                               className="block h-7 rounded-[4px]"
                               style={{
                                 background:

@@ -973,7 +973,7 @@
     "coverage": "fra {{rated}} av {{total}} akser med kildebelagt referanse",
     "tooFew": "Et sammendrag trenger fortsatt {{count}} akser til med kildebelagt referanse. Fra én eller to akser ville det ikke vært et sammendrag, bare de aksene under et annet navn.",
     "measuredWithoutReference": "Du har målt {{count}} akser til, men det finnes ingen kildebelagt referanse for dem. De inngår ikke i tallet — talt som null ville de fått deg til å se svakere ut enn du ble målt.",
-    "caveat": "Gjennomsnittet av persentilene for aksene dine mot den samme sammenligningsgruppen. Ikke et formtall, ikke en vurdering av deg som person og ikke sammenlignbart mellom idretter.",
+    "caveat": "Beregning fra KYDON. Gjennomsnittet av persentilene for aksene dine mot den samme sammenligningsgruppen. Ikke et formtall, ikke en vurdering av deg som person og ikke sammenlignbart mellom idretter.",
     "provisional": "foreløpig",
     "otherBasis": "Akser vurdert mot andre sammenligningsgrupper: {{count}} (sammenligningsgrunnlag totalt: {{groups}}). Persentiler fra ulike grupper slås ikke sammen til ett tall."
   },
@@ -1754,7 +1754,7 @@
     },
     "gap": {
       "title": "Åpent mot kravet",
-      "body": "I den nåværende profilen ligger denne aksen på persentil {{score}}, ved høyt krav i disiplinen. Et målbart gap er ingen årsak til konkurranseprestasjonen.",
+      "body": "I den nåværende profilen er denne aksen vurdert som «{{level}}», ved høyt krav i disiplinen. Et målbart gap er ingen årsak til konkurranseprestasjonen.",
       "none": "I den nåværende profilen ligger ingen akse med høyt krav under referansens midtpunkt.",
       "open": "Til prestasjonsprofilen",
       "unknown": "Kan ikke fastslås ennå."
@@ -2085,8 +2085,7 @@
   "look": {
     "info": "Mer info",
     "today": {
-      "missed": "gått glipp av · ta igjen?",
-      "percentile": "Persentil {{score}}"
+      "missed": "gått glipp av · ta igjen?"
     }
   },
   "own": {
@@ -2302,7 +2301,7 @@
     "matrix": {
       "noData": "ingen data",
       "open": "Åpne varmekartet",
-      "sub": "Persentil per akse, mørkere betyr høyere",
+      "sub": "Nivå per akse, mørkere betyr høyere",
       "title": "Lagets varmekart"
     },
     "pattern": {

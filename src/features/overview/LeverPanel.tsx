@@ -1,3 +1,4 @@
+import { levelText } from '@/features/shared/levelText'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { GateNotice } from '@/features/billing/Gate'
@@ -77,7 +78,7 @@ export function LeverPanel({
         <p className="border-t border-line px-4 py-2.5 text-[13px] leading-snug text-ink-muted">
           {t('lever.unweighted')}{' '}
           {gap.unweighted
-            .map((r) => `${axisLabel(r.axisId, t, locale)} P${formatNumber(r.score, locale, 0)}`)
+            .map((r) => `${axisLabel(r.axisId, t, locale)} (${levelText(r.score, t)})`)
             .join(', ')}
         </p>
       )}
@@ -125,7 +126,7 @@ function LeverRow({ row }: { row: RequirementRow }) {
         </div>
         <div className="min-w-0">
           <dt className="text-ink-muted">{t('lever.yours')}</dt>
-          <dd className="readout text-[14px] tabular-nums">P{Math.round(row.score ?? 0)}</dd>
+          <dd className="text-[14px] font-semibold">{levelText(row.score, t)}</dd>
           <dd className="text-ink-muted [overflow-wrap:anywhere]">
             {pick(row.basis?.label, locale)}
             {row.basis?.evidence === 'model' && ` · ${t('result.modelPercentile')}`}

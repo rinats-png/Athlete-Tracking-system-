@@ -1115,7 +1115,8 @@
       "mixed": "no clear picture yet"
     },
     "changeFirstLatest": "Latest vs first",
-    "trendAll": "Trend, all results"
+    "trendAll": "Trend, all results",
+    "ownCalculation": "Calculated by KYDON"
   },
   "result": {
     "modelPercentile": "Model estimate from mean and standard deviation",
@@ -3210,7 +3211,7 @@
       "change": "Biggest change",
       "next": "Recommended next test",
       "none": "Cannot be determined yet.",
-      "gapNote": "Percentile {{score}} in the current profile",
+      "gapNote": "“{{level}}” in the current profile",
       "gapNone": "No axis with a high requirement below the reference midpoint.",
       "changeNone": "No proven change yet."
     },

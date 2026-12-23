@@ -1,3 +1,4 @@
+import { levelText } from '@/features/shared/levelText'
 import { lazy, Suspense, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -289,9 +290,9 @@ function TodayWithData() {
             testId="today-gap"
             lead={<RowThumb><TrendingUp aria-hidden /></RowThumb>}
             title={today.gap ? axisLabel(today.gap.axisId, t, locale) : t('athleteToday.gap.title')}
-            sub={today.gap ? `${t('athleteToday.gap.title')} · ${t('look.today.percentile', { score: Math.round(today.gap.score ?? 0) })}` : undefined}
+            sub={today.gap ? `${t('athleteToday.gap.title')} · ${levelText(today.gap.score, t)}` : undefined}
           >
-            <p className="max-w-[60ch] text-[14px] leading-relaxed text-ink-secondary">{today.gap ? t('athleteToday.gap.body', { score: Math.round(today.gap.score ?? 0) }) : today.openGaps.length > 1 ? t('athleteToday.gap.several', { axes: today.openGaps.map((g) => axisLabel(g.axisId, t, locale)).join(', ') }) : t(today.anyRated ? 'athleteToday.gap.none' : today.unrated > 0 ? 'overview.unrated' : 'athleteToday.gap.unknown', { count: today.unrated })}</p>
+            <p className="max-w-[60ch] text-[14px] leading-relaxed text-ink-secondary">{today.gap ? t('athleteToday.gap.body', { level: levelText(today.gap.score, t) }) : today.openGaps.length > 1 ? t('athleteToday.gap.several', { axes: today.openGaps.map((g) => axisLabel(g.axisId, t, locale)).join(', ') }) : t(today.anyRated ? 'athleteToday.gap.none' : today.unrated > 0 ? 'overview.unrated' : 'athleteToday.gap.unknown', { count: today.unrated })}</p>
             <Link to="/performance" className="mt-2 inline-flex min-h-11 items-center rounded-pill bg-surface-raised px-4 text-[14px] font-semibold">{t('athleteToday.gap.open')}</Link>
           </Disclosure>
         </RowGroup>

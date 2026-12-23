@@ -973,7 +973,7 @@
     "coverage": "from {{rated}} of {{total}} axes with a sourced reference",
     "tooFew": "A summary still needs {{count}} more axes with a sourced reference. From one or two axes it would not be a summary, just those axes under another name.",
     "measuredWithoutReference": "You measured {{count}} further axes, but there is no sourced reference for them. They do not enter the number — counted as zero they would make you look worse than you were measured.",
-    "caveat": "The mean of the percentiles of your axes against the same comparison group. Not a fitness score, not a judgement of you, and not comparable between sports.",
+    "caveat": "Calculated by KYDON. The mean of the percentiles of your axes against the same comparison group. Not a fitness score, not a judgement of you, and not comparable between sports.",
     "provisional": "provisional",
     "otherBasis": "Axes rated against other comparison groups: {{count}} (comparison bases in total: {{groups}}). Percentiles from different groups are not combined into one number."
   },
@@ -1754,7 +1754,7 @@
     },
     "gap": {
       "title": "Open against the demand",
-      "body": "In your current profile this axis is at percentile {{score}}, with a high requirement for the discipline. A measurable gap is not a cause of competition performance.",
+      "body": "In your current profile this axis is rated “{{level}}”, with a high requirement for the discipline. A measurable gap is not a cause of competition performance.",
       "none": "In your current profile no axis with a high requirement is below the reference midpoint.",
       "open": "To the performance profile",
       "unknown": "Cannot be determined yet."
@@ -2085,8 +2085,7 @@
   "look": {
     "info": "More info",
     "today": {
-      "missed": "missed · make it up?",
-      "percentile": "Percentile {{score}}"
+      "missed": "missed · make it up?"
     }
   },
   "own": {
@@ -2302,7 +2301,7 @@
     "matrix": {
       "noData": "no data",
       "open": "Open heatmap",
-      "sub": "Percentile per axis, darker means higher",
+      "sub": "Level per axis, darker means higher",
       "title": "Team heatmap"
     },
     "pattern": {

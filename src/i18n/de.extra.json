@@ -1115,7 +1115,8 @@
       "mixed": "noch kein klares Bild"
     },
     "changeFirstLatest": "Letzte gegen erste",
-    "trendAll": "Verlauf aller Messungen"
+    "trendAll": "Verlauf aller Messungen",
+    "ownCalculation": "Berechnung von KYDON"
   },
   "result": {
     "modelPercentile": "Modellschätzung aus Mittelwert und Streuung",
@@ -3210,7 +3211,7 @@
       "change": "Größte Veränderung",
       "next": "Empfohlener nächster Test",
       "none": "Noch nicht ermittelbar.",
-      "gapNote": "Perzentil {{score}} im vorhandenen Profil",
+      "gapNote": "«{{level}}» im vorhandenen Profil",
       "gapNone": "Keine Achse mit hoher Anforderung unter der Referenzmitte.",
       "changeNone": "Noch keine belegte Veränderung."
     },

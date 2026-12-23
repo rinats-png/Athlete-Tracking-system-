@@ -1115,7 +1115,8 @@
       "mixed": "nog geen duidelijk beeld"
     },
     "changeFirstLatest": "Laatste t.o.v. eerste",
-    "trendAll": "Verloop, alle metingen"
+    "trendAll": "Verloop, alle metingen",
+    "ownCalculation": "Berekening van KYDON"
   },
   "result": {
     "modelPercentile": "Modelschatting op basis van gemiddelde en spreiding",
@@ -3210,7 +3211,7 @@
       "change": "Grootste verandering",
       "next": "Aanbevolen volgende test",
       "none": "Nog niet te bepalen.",
-      "gapNote": "Percentiel {{score}} in het huidige profiel",
+      "gapNote": "‘{{level}}’ in het huidige profiel",
       "gapNone": "Geen as met een hoge eis onder het midden van de referentie.",
       "changeNone": "Nog geen bewezen verandering."
     },

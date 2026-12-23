@@ -1,3 +1,4 @@
+import { levelText } from '@/features/shared/levelText'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
@@ -19,7 +20,6 @@ import { disciplineById } from '@/data/sportProfiles'
 import { pick } from '@/i18n/pick'
 import { cn } from '@/lib/utils'
 import type { AxisBasis } from '@/types/domain'
-import { ratingFromPercentile } from '@/domain/referenceSelection'
 import { formatNumber } from '@/lib/format'
 
 /**
@@ -36,8 +36,6 @@ export function PerformanceScreen() {
   const { data, workouts } = useAppData()
   const { profile, results } = data
   const today = useMemo(() => athleteToday({ profile, results, workouts }), [profile, results, workouts])
-  // Nie ein einzelner Rang (Entscheid 02): nur die Stufe, die aus ihm folgt.
-  const levelText = (score: number | null) => (score == null ? '–' : t(`rating.levels.${ratingFromPercentile(score)}`))
   const groupOf = (basis: AxisBasis | null) => (basis ? pick(basis.label, locale) : null)
   const gapBasis = today.dimensions.find((d) => d.axisId === today.gap?.axisId)?.basis ?? null
   const discipline = disciplineById(profile.disciplineId)
@@ -97,7 +95,7 @@ export function PerformanceScreen() {
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                   <span className="min-w-0 text-[15px] font-medium hyphens-auto [overflow-wrap:anywhere]">{axisLabel(d.axisId, t, locale)}</span>
                   {d.status === 'referenced' ? (
-                    <span className="readout text-[18px]">{levelText(d.score)}</span>
+                    <span className="readout text-[18px]">{levelText(d.score, t)}</span>
                   ) : (
                     <span className="rounded-pill bg-surface-sunken px-2.5 py-0.5 text-[12px] text-ink-secondary">
                       {t(`performance.status.${d.status}`)}
@@ -129,7 +127,7 @@ export function PerformanceScreen() {
             {best ? (
               <>
                 <p className="font-display text-[22px] leading-tight font-semibold">{axisLabel(best.axisId, t, locale)}</p>
-                <p className="text-[12px] text-ink-secondary">{[levelText(best.score), groupOf(best.basis)].filter(Boolean).join(' · ')}</p>
+                <p className="text-[12px] text-ink-secondary">{[levelText(best.score, t), groupOf(best.basis)].filter(Boolean).join(' · ')}</p>
               </>
             ) : (
               <p className="text-[13px] text-ink-secondary">{unrated > 0 ? t('overview.unrated', { count: unrated }) : t('performance.cards.none')}</p>
@@ -139,7 +137,7 @@ export function PerformanceScreen() {
             {today.gap ? (
               <>
                 <p className="font-display text-[22px] leading-tight font-semibold">{axisLabel(today.gap.axisId, t, locale)}</p>
-                <p className="text-[12px] text-ink-secondary">{t('performance.cards.gapNote', { score: Math.round(today.gap.score ?? 0) })}</p>
+                <p className="text-[12px] text-ink-secondary">{t('performance.cards.gapNote', { level: levelText(today.gap.score, t) })}</p>
                 {groupOf(gapBasis) && <p className="text-[12px] text-ink-muted">{groupOf(gapBasis)}</p>}
               </>
             ) : (

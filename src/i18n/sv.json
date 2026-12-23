@@ -973,7 +973,7 @@
     "coverage": "från {{rated}} av {{total}} axlar med källbelagd referens",
     "tooFew": "En sammanfattning kräver ännu {{count}} axlar till med källbelagd referens. Från en eller två axlar vore det ingen sammanfattning, bara de axlarna under ett annat namn.",
     "measuredWithoutReference": "Du har mätt {{count}} axlar till, men det finns ingen källbelagd referens för dem. De ingår inte i siffran — räknade som noll skulle de få dig att se sämre ut än du mättes.",
-    "caveat": "Medelvärdet av percentilerna för dina axlar mot samma jämförelsegrupp. Inget konditionsvärde, ingen bedömning av dig som person och inte jämförbart mellan idrotter.",
+    "caveat": "Beräkning från KYDON. Medelvärdet av percentilerna för dina axlar mot samma jämförelsegrupp. Inget konditionsvärde, ingen bedömning av dig som person och inte jämförbart mellan idrotter.",
     "provisional": "preliminär",
     "otherBasis": "Axlar som jämförs med andra grupper: {{count}} (jämförelsegrunder totalt: {{groups}}). Percentiler från olika grupper slås inte ihop till ett tal."
   },
@@ -1754,7 +1754,7 @@
     },
     "gap": {
       "title": "Öppet mot kravet",
-      "body": "I den nuvarande profilen ligger den här axeln på percentil {{score}}, vid högt krav i disciplinen. En mätbar lucka är ingen orsak till tävlingsprestationen.",
+      "body": "I den nuvarande profilen är den här axeln bedömd som ”{{level}}”, vid högt krav i disciplinen. En mätbar lucka är ingen orsak till tävlingsprestationen.",
       "none": "I den nuvarande profilen ligger ingen axel med högt krav under referensens mitt.",
       "open": "Till prestationsprofilen",
       "unknown": "Kan inte fastställas ännu."
@@ -2085,8 +2085,7 @@
   "look": {
     "info": "Mer info",
     "today": {
-      "missed": "missad · ta igen?",
-      "percentile": "Percentil {{score}}"
+      "missed": "missad · ta igen?"
     }
   },
   "own": {
@@ -2302,7 +2301,7 @@
     "matrix": {
       "noData": "inga data",
       "open": "Öppna värmekartan",
-      "sub": "Percentil per axel, mörkare betyder högre",
+      "sub": "Nivå per axel, mörkare betyder högre",
       "title": "Lagets värmekarta"
     },
     "pattern": {

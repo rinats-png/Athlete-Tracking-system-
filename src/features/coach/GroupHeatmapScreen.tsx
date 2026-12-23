@@ -1,3 +1,4 @@
+import { levelText } from '@/features/shared/levelText'
 import { PersonName } from './PersonName'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
@@ -131,12 +132,12 @@ function GroupBlock({ group }: { group: HeatmapGroup }) {
                         ) : (
                           <span
                             className={cn(
-                              'readout inline-flex min-w-9 items-center justify-center gap-1 rounded-[var(--radius-sm)] px-1.5 py-0.5 tabular-nums',
+                              'inline-flex min-w-9 items-center justify-center gap-1 rounded-[var(--radius-sm)] px-1.5 py-0.5 text-[12px]',
                               c.open ? 'bg-warning/15 text-warning' : 'bg-accent-quiet text-ink',
                             )}
                             data-open={c.open ? 'true' : 'false'}
                           >
-                            {Math.round(c.score)}
+                            {levelText(c.score, t)}
                             {c.open && <span aria-label={t('coachDash.heatmap.open')}>▲</span>}
                           </span>
                         )}

@@ -19,6 +19,7 @@ import { cn } from '@/lib/utils'
 export function ValueCard({
   label,
   value,
+  word = false,
   unit,
   delta,
   deltaTone = 'neutral',
@@ -28,6 +29,8 @@ export function ValueCard({
 }: {
   label: string
   value: string
+  /** Der Wert ist ein Wort (eine Stufe), keine Zahl: kleiner, damit es ganz bleibt. */
+  word?: boolean
   unit?: string | null
   delta?: string | null
   deltaTone?: 'up' | 'down' | 'neutral'
@@ -39,7 +42,7 @@ export function ValueCard({
   const body = (
     <>
       <span className="label-tag block leading-tight hyphens-auto [overflow-wrap:anywhere]">{label}</span>
-      <span className="readout mt-0.5 block text-[28px] leading-none font-semibold tabular-nums">
+      <span className={cn('block font-semibold', word ? 'mt-1 text-[17px] leading-tight' : 'readout mt-0.5 text-[28px] leading-none tabular-nums')}>
         {value}
         {unit && <span className="ml-1 text-[13px] font-medium text-ink-muted">{unit}</span>}
       </span>

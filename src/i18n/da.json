@@ -973,7 +973,7 @@
     "coverage": "fra {{rated}} af {{total}} akser med kildebelagt reference",
     "tooFew": "En sammenfatning kræver stadig {{count}} akser mere med kildebelagt reference. Fra én eller to akser ville det ikke være en sammenfatning, blot de akser under et andet navn.",
     "measuredWithoutReference": "Du har målt {{count}} yderligere akser, men der findes ingen kildebelagt reference for dem. De indgår ikke i tallet — talt som nul ville de få dig til at se svagere ud, end du blev målt.",
-    "caveat": "Gennemsnittet af percentilerne for dine akser mod den samme sammenligningsgruppe. Ikke et fitnesstal, ikke en vurdering af dig som person og ikke sammenligneligt mellem sportsgrene.",
+    "caveat": "Beregning fra KYDON. Gennemsnittet af percentilerne for dine akser mod den samme sammenligningsgruppe. Ikke et fitnesstal, ikke en vurdering af dig som person og ikke sammenligneligt mellem sportsgrene.",
     "provisional": "foreløbig",
     "otherBasis": "Akser vurderet mod andre sammenligningsgrupper: {{count}} (sammenligningsgrundlag i alt: {{groups}}). Percentiler fra forskellige grupper lægges ikke sammen til ét tal."
   },
@@ -1754,7 +1754,7 @@
     },
     "gap": {
       "title": "Åben mod kravet",
-      "body": "I den nuværende profil ligger denne akse på percentil {{score}}, ved højt krav i disciplinen. Et målbart hul er ingen årsag til konkurrenceresultatet.",
+      "body": "I den nuværende profil er denne akse vurderet som »{{level}}«, ved højt krav i disciplinen. Et målbart hul er ingen årsag til konkurrenceresultatet.",
       "none": "I den nuværende profil ligger ingen akse med højt krav under referencens midte.",
       "open": "Til præstationsprofilen",
       "unknown": "Kan ikke fastslås endnu."
@@ -2085,8 +2085,7 @@
   "look": {
     "info": "Mere info",
     "today": {
-      "missed": "misset · indhente?",
-      "percentile": "Percentil {{score}}"
+      "missed": "misset · indhente?"
     }
   },
   "own": {
@@ -2302,7 +2301,7 @@
     "matrix": {
       "noData": "ingen data",
       "open": "Åbn varmekortet",
-      "sub": "Percentil pr. akse, mørkere betyder højere",
+      "sub": "Niveau pr. akse, mørkere betyder højere",
       "title": "Holdets varmekort"
     },
     "pattern": {
