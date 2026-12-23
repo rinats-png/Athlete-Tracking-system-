@@ -11,7 +11,7 @@ Stand: 23. Dezember 2026
 
 - Behoben, wartet auf die Fremdprüfung: Kam ein nachgeladener Teil einmal nicht an, blieb er in Chrome 151, Firefox und WebKit bis zum Neuladen gesperrt, auch mit Netz: kein Abgleich, eine widerrufene Freigabe blieb beim Trainer stehen. Messung, Behebung und Liste aller Stellen: [nachladen.md](nachladen.md).
 - Behoben beim Nachprüfen: Nach dem Abmelden konnte eine verspätete Antwort die Bezahlstufe wieder ablegen, das nächste Konto am Gerät erbte sie. Eine fremde Zweitschrift konnte verloren gehen, wenn das neue Konto begann, bevor sie weggelegt war. Ein Baustein, der beim Verlassen der Seite abbricht, lädt nicht mehr neu. Durchsicht aller späten Schreibstellen in [nachladen.md](nachladen.md).
-- Behoben: Kam das Zusatzwörterbuch nicht an, zeigten Bildschirme Schlüsselnamen statt Text. Jetzt steht eine Ausweichsprache da, bis die eigene nachkommt, oder der Hinweis mit «Neu laden». Auf «Heute» des Trainers fehlte beim langsamen Start ein Satz; er steht jetzt im Hauptwörterbuch.
+- Behoben: Kam das Zusatzwörterbuch nicht an, zeigten Bildschirme Schlüsselnamen statt Text. Jetzt steht eine Ausweichsprache da, bis die eigene nachkommt, oder der Hinweis mit «Neu laden».
 - Offen: echtes iPhone; der Augenblick zwischen Holen und Laden in WebKit; Teile von Übersicht und «Heute» ohne eigenen Auffang.
 
 ## Stand 23.12., vormittags — Voller Gerätespeicher (Zweig `cloud/kandidat-abgleich`)
@@ -99,6 +99,8 @@ Behoben aus `docs/sprint/GEGENPRUEFUNG-ABGLEICH.md`: Nr. 3, 4, 7, 8, 9, 11 und d
 | Alte Fassungen am Server abweisen? Jede Anfrage trägt ab jetzt die Schemanummer (`X-Client-Info`). Abgewiesen wird nichts; Vorschlag und Grenzen in `ABGLEICH-REGRESSION.md` auf `cloud/s-supabase` | Betreiber |
 | Widerruf eines Trainers, der im Team arbeitet: sein eigenes Konto wird erst geräumt, wenn das Gerät wieder mit dem eigenen Bestand arbeitet. Reicht das (mit Hinweis im Profil), oder soll der Server sofort räumen? | Betreiber |
 | Beispielathleten und quittierte Gesundheitshinweise, die früher schon ins Konto gelangt sind, werden nicht von selbst entfernt (Hinweise: nur durch Widerruf) | Betreiber |
+
+**Betreiberfragen vom 23.12.:** alle 33 entschieden, Stand je Frage in [sprint/BETREIBERFRAGEN-33.md](sprint/BETREIBERFRAGEN-33.md). Nicht erneut vorlegen.
 
 ## Stand 23.12. — Entwicklung und Ziele (`cloud/b-entwicklung`)
 

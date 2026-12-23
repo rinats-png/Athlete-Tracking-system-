@@ -33,6 +33,8 @@ const rejected = (kind: string, id: string, raw: unknown) => ({ kind, id, reason
 
 /** Je ein Stand vor der Wiederherstellung und eine Sicherung, eine davon für ein anderes Konto, dazu abgewiesene Rohwerte. */
 async function putCopies(page: Page) {
+  // Erst wenn die App ihre Datenbank angelegt hat: sonst legte dieses Öffnen eine leere an (gesehen in WebKit).
+  await expect.poll(() => page.evaluate(async () => (await indexedDB.databases()).some((d) => d.name === 'kydon')), { timeout: 15_000 }).toBe(true)
   await page.evaluate(async ({ older, quarantine, copies, at }) => {
     const db = await new Promise<IDBDatabase>((done) => { const o = indexedDB.open('kydon'); o.onsuccess = () => done(o.result) })
     await new Promise<void>((done) => {

@@ -1822,10 +1822,7 @@
       "LOW": "low",
       "INSUFFICIENT": "insufficient"
     },
-    "linksTitle": "More",
-    "cards": {
-      "none": "Cannot be determined yet."
-    }
+    "linksTitle": "More"
   },
   "checkin": {
     "eyebrow": "Today",
@@ -2297,7 +2294,8 @@
     "pattern": {
       "body": "For {{open}} of {{covered}} athletes, “{{axis}}” is below the discipline's requirement. That is an observation about the group, not a cause.",
       "none": "No pattern: no axis where at least 4 athletes and half of those rated are below the requirement.",
-      "title": "Pattern in the team"
+      "title": "Pattern in the team",
+      "unknown": "Cannot be determined yet."
     },
     "priority": {
       "all": "All athletes",

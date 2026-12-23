@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { catalogKeyOf } from '../src/domain/catalogKey'
-import { openGuest } from './helpers'
+import { openGuest, querBlickDannHochkant } from './helpers'
 
 /**
  * Methoden, die nur TEILWEISE vorhanden sind (docs/training/METHODENSTAND.md).
@@ -98,6 +98,8 @@ test('Nr. 30 kleine Spielformen: Blöcke mit der Uhr, Spielerzahl als Notiz (feh
   await page.goto('/plan/uhr')
   await page.getByTestId('clock-preset-tabata').click()
   await page.getByTestId('clock-start').click()
+  await expect(page.getByTestId('clock-run')).toBeVisible()
+  await querBlickDannHochkant(page, ['clock-pause'])
   await page.getByTestId('clock-pause').click()
   await page.getByTestId('clock-finish').click()
   await page.getByTestId('finish-rounds').fill('4')
