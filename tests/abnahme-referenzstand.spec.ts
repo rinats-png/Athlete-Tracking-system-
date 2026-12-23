@@ -132,6 +132,8 @@ async function kniebeuge(page: Page): Promise<string> {
   for (const feld of ['liftEvent', 'liftGear', 'dopingTested']) await page.getByTestId(`variant-${feld}`).selectOption('1')
   await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
   await page.waitForURL('**/ergebnis/**')
+  // Erst weiter, wenn die Ergebnisseite steht: sonst bricht der Browser den nächsten Seitenwechsel ab.
+  await page.getByTestId('result-actions').waitFor()
   return page.url().split('/').pop()!
 }
 const oeffne = async (page: Page, pfad: string) => { await page.goto(pfad, { waitUntil: 'domcontentloaded' }); await expect(page.locator('main h1').first()).toBeVisible() }
