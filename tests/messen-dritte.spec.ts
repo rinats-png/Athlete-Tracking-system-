@@ -201,6 +201,10 @@ for (const [slug, text] of [
     await open(page, `/tests/${slug}`)
     for (const path of ['', '/details']) {
       await page.goto(`/tests/${slug}${path}`, { waitUntil: 'domcontentloaded' })
+      // Im Hinweiskasten oder in der offenen Anleitung; zugeklappt zählt nicht.
+      await expect(page.locator('[data-testid^="safety-"], [data-field="instructions"]').filter({ hasText: text, visible: true }).first()).toBeVisible()
+      const guide = page.getByTestId('test-guide')
+      await guide.locator('> summary').click()
       await expect(page.locator('[data-testid^="safety-"]').filter({ hasText: text, visible: true }).first()).toBeVisible()
     }
   })

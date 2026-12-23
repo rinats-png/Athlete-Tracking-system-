@@ -1,5 +1,5 @@
 import { comparableResults } from '@/domain/change'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { ScrollRegion } from '@/components/ui/ScrollRegion'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -57,6 +57,7 @@ export function TestDetailScreen() {
     [data.results, slug],
   )
 
+  const [guide, setGuide] = useState<{ slug: string; open: boolean } | null>(null)
   if (!model) {
     return (
       <Panel className="p-6">
@@ -93,6 +94,8 @@ export function TestDetailScreen() {
   const image = testImageUrl(test.slug)
 
   const urgent = needsEffortConfirmation(test) || heatSensitive(test)
+  // Ohne Messung steht die Anleitung offen; danach zählt, was getippt wurde.
+  const inGuide = guide?.slug === test.slug ? guide.open : latest == null
 
   return (
     <>
@@ -106,14 +109,7 @@ export function TestDetailScreen() {
 
       {/* Breit: links der Weg zum Start, rechts Stand und Belege. */}
       <div className="grid items-start gap-4 lg:grid-cols-2 [&>*]:min-w-0">
-        <div className="space-y-3" data-testid="preparation">
-          {image && image !== NEUTRAL_IMAGE && (
-            <div className="photo-card photo-card--plain aspect-[350/66] w-full sm:aspect-[350/110] lg:aspect-[350/173]" data-testid="test-detail-hero">
-              {/* Schmaler Ausschnitt: die Köpfe liegen im oberen Drittel der Aufnahmen. */}
-              <CoverImage src={image} className="photo-card__img object-[50%_22%]" lazy={false} />
-            </div>
-          )}
-
+        <div className="flex flex-col gap-3" data-testid="preparation">
           <Panel className="p-4" data-testid="test-measured">
             <p className="eyebrow">{t('testDetail.measuredHead')}</p>
             <h2 className="mt-1.5 text-[21px] leading-[1.25] font-bold tracking-[-0.025em] hyphens-auto [overflow-wrap:anywhere]">{measured}</h2>
@@ -121,7 +117,7 @@ export function TestDetailScreen() {
           </Panel>
 
           {/* Die Hinweise vor der Taste: bei Belastung das Dringende, sonst alles. */}
-          <SafetyNotice test={test} part={urgent ? 'urgent' : undefined} field={!urgent} />
+          <SafetyNotice test={test} part={urgent ? 'urgent' : undefined} field={!urgent} inGuide={inGuide} />
 
           <div className="text-center">
             <Button asChild variant="primary" size="lg" className="min-h-[52px] w-full">
@@ -135,8 +131,16 @@ export function TestDetailScreen() {
             </Link>
           </div>
 
+          {/* Schmal nach der Starttaste und fast im Bildformat (sonst schnitte ein
+              flacher Streifen die Köpfe an), breit als Kopfbild der Spalte. */}
+          {image && image !== NEUTRAL_IMAGE && (
+            <div className="photo-card photo-card--plain aspect-[350/200] w-full lg:order-first lg:aspect-[350/173]" data-testid="test-detail-hero">
+              <CoverImage src={image} className="photo-card__img" lazy={false} />
+            </div>
+          )}
+
           <Panel data-testid="test-need">
-            <PreparationPanel test={test} part="short" />
+            <PreparationPanel test={test} part="short" inGuide={inGuide} />
             {/* Steht die Anleitung offen, nennt sie den Vergleich selbst. */}
             {latest != null && (
               <dl className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 border-t border-line px-4 py-2.5 text-[13px]">
@@ -146,7 +150,7 @@ export function TestDetailScreen() {
             )}
           </Panel>
 
-          {urgent && <SafetyNotice test={test} part="rest" field />}
+          {urgent && <SafetyNotice test={test} part="rest" field inGuide={inGuide} />}
 
           <Fold
             title={t('testDetail.guide')}
@@ -154,6 +158,7 @@ export function TestDetailScreen() {
             open={t('testDetail.guideOpen')}
             key={test.slug}
             defaultOpen={latest == null}
+            onToggle={(open) => setGuide({ slug: test.slug, open })}
             testId="test-guide"
           >
             <PreparationPanel test={test} part="more" />

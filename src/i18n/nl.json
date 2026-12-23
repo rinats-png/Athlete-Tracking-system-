@@ -685,9 +685,9 @@
     "need": "Je hebt nodig",
     "compareRow": "Vergelijking",
     "ownMeasurements": "Je eerdere metingen",
-    "guide": "Uitleg en geschiktheid",
+    "guide": "Uitleg",
     "guideOpen": "Openen",
-    "guideHint": "Lees voor de start de uitleg en de stopcriteria.",
+    "guideHint": "Uitleg, vergelijking en uitvoering.",
     "prepareStart": "Start voorbereiden"
   },
   "emphasis": {

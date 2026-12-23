@@ -6632,6 +6632,8 @@
     }
   },
   "prep": {
+    "spotter": "Med passare (se material).",
+    "inInstructions": "Se instruktionen.",
     "title": "Före testet",
     "purpose": "Syfte",
     "material": "Material",

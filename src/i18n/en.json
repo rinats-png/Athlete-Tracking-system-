@@ -685,9 +685,9 @@
     "need": "You need",
     "compareRow": "Comparison",
     "ownMeasurements": "Your earlier measurements",
-    "guide": "Instructions & suitability",
+    "guide": "Instructions",
     "guideOpen": "Open",
-    "guideHint": "Read the instructions and stop criteria before you start.",
+    "guideHint": "Instructions, comparison and procedure.",
     "prepareStart": "Prepare to start"
   },
   "emphasis": {

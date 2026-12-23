@@ -1,3 +1,4 @@
+import { flushSync } from 'react-dom'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { metricLabelKey } from '@/domain/metricLabel'
 import { isMetricShown } from '@/domain/retiredMetrics'
@@ -61,12 +62,17 @@ export function TestRunScreen() {
   const { slug = '' } = useParams()
   const { activeAthleteId } = useAppData()
   const [searchParams] = useSearchParams()
+  // Nach dem Wechsel weg ein neues Formular: Lädt der nächste Bildschirm noch,
+  // behält React diesen unsichtbar samt «Gespeichert», und «Zurück» holte ihn
+  // gesperrt wieder hervor.
+  const [round, setRound] = useState(0)
   // Anderer Test, andere Person, anderer Termin: neuer Bildschirm. Sonst
   // blieben Werte stehen und gingen an den Falschen.
-  return <TestRun key={`${activeAthleteId}|${slug}|${searchParams.get('diagnostik') ?? ''}`} />
+  const key = `${activeAthleteId}|${slug}|${searchParams.get('diagnostik') ?? ''}|${round}`
+  return <TestRun key={key} onLeave={() => setRound((r) => r + 1)} />
 }
 
-function TestRun() {
+function TestRun({ onLeave }: { onLeave: () => void }) {
   const { slug = '' } = useParams()
   const { t } = useTranslation()
   const locale = useLocale()
@@ -130,6 +136,7 @@ function TestRun() {
   /** Jemand hat den Hinweis aufs fehlende Gerät angetippt. */
   const [showDevice, setShowDevice] = useState(0)
   const [askDiscard, setAskDiscard] = useState(false)
+  const [guideOpen, setGuideOpen] = useState(() => !data.results.some((r) => r.testSlug === slug))
   /** Bestätigung vor einem Maximaltest: je Test und Person, nie gespeichert. */
   const [confirmedFor, setConfirmedFor] = useState<string | null>(null)
   const protocolSpec = protocolSpecFor(slug)
@@ -172,8 +179,14 @@ function TestRun() {
     const mine = entry({ values, attempts })
     clearRunDrafts(draftKey, (other, d) =>
       other !== '' && other !== saved.assessmentId && open.has(other) && entry(d) !== mine)
-    // Kurz die Bestätigung zeigen, dann weiter.
-    const timer = window.setTimeout(() => navigate(saved.to), 700)
+    // Kurz die Bestätigung zeigen, dann weiter — ausser die Adresse ist schon
+    // eine andere (dann selbst weggegangen).
+    const here = window.location.pathname
+    const timer = window.setTimeout(() => {
+      const stayed = window.location.pathname === here
+      flushSync(onLeave)
+      if (stayed) navigate(saved.to)
+    }, 700)
     return () => window.clearTimeout(timer)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [saved, storageBlocked])
@@ -410,7 +423,7 @@ function TestRun() {
       <div className="grid items-start gap-3 lg:grid-cols-5 [&>*]:min-w-0">
         <div className="space-y-3 lg:col-span-3" data-testid="preparation">
           <Panel>
-            <PreparationPanel test={test} part="short" />
+            <PreparationPanel test={test} part="short" inGuide={guideOpen} />
           </Panel>
 
           {/* Vor der ersten Messung offen: wer den Test nicht kennt, soll nichts suchen. */}
@@ -419,7 +432,8 @@ function TestRun() {
             title={t('testDetail.guide')}
             hint={t('testDetail.guideHint')}
             open={t('testDetail.guideOpen')}
-            defaultOpen={!data.results.some((r) => r.testSlug === slug)}
+            defaultOpen={guideOpen}
+            onToggle={setGuideOpen}
             testId="test-guide"
           >
             <PreparationPanel test={test} measuredOn={performedOn || undefined} part="more" />
@@ -445,7 +459,7 @@ function TestRun() {
 
           {/* Direkt über dem Haken bzw. über Start und Eingabe. */}
           <div className="border-t border-line p-3">
-            <SafetyNotice test={test} field />
+            <SafetyNotice test={test} field inGuide={guideOpen} />
           </div>
 
           {gated && (

@@ -685,9 +685,9 @@
     "need": "Il te faut",
     "compareRow": "Comparaison",
     "ownMeasurements": "Tes mesures précédentes",
-    "guide": "Consignes et aptitude",
+    "guide": "Consignes",
     "guideOpen": "Ouvrir",
-    "guideHint": "Lis les consignes et les critères d’arrêt avant de commencer.",
+    "guideHint": "Consignes, comparaison et déroulement.",
     "prepareStart": "Préparer le départ"
   },
   "emphasis": {

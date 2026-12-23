@@ -6632,6 +6632,8 @@
     }
   },
   "prep": {
+    "spotter": "Mit Spotter (siehe Material).",
+    "inInstructions": "Siehe Anleitung.",
     "title": "Vor dem Test",
     "purpose": "Zweck",
     "material": "Material",
