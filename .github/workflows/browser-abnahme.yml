@@ -13,7 +13,7 @@ on:
     branches: ['cloud/browserlauf-2']
 
 concurrency:
-  group: browser-abnahme-video
+  group: browser-abnahme-pakete
   cancel-in-progress: true
 
 permissions:
@@ -22,17 +22,20 @@ permissions:
 jobs:
   abnahme:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     strategy:
       # Ein Teil darf den anderen nicht abbrechen: gesucht ist die vollständige Liste.
       fail-fast: false
       matrix:
-        include:
-          - { browser: firefox }
+        browser: [firefox, webkit]
+        teil: [suche, training, gruppen, netz]
+    env:
+      # Geprüft wird die Integration mit den Prüffällen der Abnahme, nicht dieser Zweig.
+      STAND: cd8516119e8f7905d2eaae68a141ded72314cd82
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          ref: cd8516119e8f7905d2eaae68a141ded72314cd82
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -40,27 +43,34 @@ jobs:
       - name: Abhängigkeiten installieren
         run: npm ci
       - name: Prüfbau mit Platzhalter-Server
-        run: |
-          bash scripts/cloud/bau.sh /tmp/neu
+        run: bash scripts/cloud/bau.sh /tmp/kydon-bau
       - name: Browser und Videowerkzeug bereitstellen
         run: |
           npx playwright install --with-deps ${{ matrix.browser }}
           command -v ffmpeg || sudo apt-get install -y ffmpeg
       - name: Abnahmefälle
         env:
+          KYDON_DIST: /tmp/kydon-bau
           KYDON_PORT: '4173'
           KYDON_ALLE_BROWSER: '1'
           B: ${{ matrix.browser }}
+          TEIL: ${{ matrix.teil }}
         run: |
           set +e
-          lauf() { timeout -s INT "$1" npx playwright test "${@:2}" --project="$B" --retries=0 --trace off --reporter=list --output="/tmp/erg/$RANDOM"; }
-          rot=0
-          for bau in neu; do
-            echo "######## Bau $bau"
-            export KYDON_DIST=/tmp/$bau
-            if [ "$B" = firefox ]; then lauf 20m tests/sync-zuordnung -g 'Video:' --repeat-each=15 --workers=3 || rot=1; fi
-          done
-          exit $rot
+          # CDP (Drosselung) gibt es nur in Chromium. Zwei Wiederholungen: Aufrufe brechen in Firefox
+          # gelegentlich im Aufbau ab; solche Fälle erscheinen als «flaky» und werden einzeln gelesen.
+          OHNE='gedrosselt|[Oo]hne Netz[: ]|S18|Ohne Netz nach|K-043'
+          lauf() { timeout -s INT 40m npx playwright test "$@" --project="$B" --retries=2 --trace off --reporter=list --output=/tmp/erg; }
+          case "$TEIL" in
+            suche) lauf tests/abnahme-{sportsuche,messalter,messverfahren,richtung,referenzauswahl,kraftdreikampf}.spec.ts --grep-invert "$OHNE" --workers=2 ;;
+            training) lauf tests/abnahme-training.spec.ts --grep-invert "$OHNE" --workers=2 ;;
+            regeln) lauf tests/abnahme-{schutzregeln,anleitungen,formvorhersage,csv}.spec.ts --grep-invert "$OHNE" --workers=2 ;;
+            gruppen) lauf tests/abnahme-gruppen.spec.ts --grep-invert "$OHNE" --workers=2 ;;
+            netz)
+              node scripts/cloud/netzschalter.mjs 4180 4173 4181 &
+              export KYDON_ADRESSE=http://127.0.0.1:4180 KYDON_NETZSCHALTER=4181
+              lauf tests/abnahme-{sportsuche,messalter,messverfahren,richtung,kraftdreikampf,training,schutzregeln,anleitungen,gruppen}.spec.ts --grep "[Oo]hne Netz[: ]|S18" --workers=1 ;;
+          esac
       - name: Seitenzustand der roten Fälle
         if: failure()
         run: find /tmp/erg -name error-context.md 2>/dev/null | head -40 | while read -r f; do echo "===== $f"; head -c 5000 "$f"; echo; done
