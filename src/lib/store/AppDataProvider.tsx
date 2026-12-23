@@ -211,6 +211,8 @@ export interface AppDataValue {
   /** Diesen Plan fortsetzen; ein anderer laufender pausiert (`continueBlock`). */
   continueTrainingBlock: (id: string) => void
   /** Eine geplante Einheit als erledigt eintragen: Block und Tagebuch (Last) in einem Schritt. */
+  /** Angaben zu Beschwerden an einen Block hängen, ohne Tagebuch und Training (`domain/pendingReport.ts`). */
+  addPlanReport: (athleteId: string, blockId: string, completion: StoredPlanCompletion) => void
   completePlannedSession: (input: { blockId: string; sessionId: string; day: string; durationMin: number; rpe: number; kind: 'strength' | 'endurance'; hr?: { avg: number; max: number } | null; feedback?: number | null; pain?: boolean; planDay?: string | null; sets?: SetLogEntry[]; swaps?: StoredPlanCompletion['swaps']; title?: string; substitutions?: { from: string; fromName: string; to: string; toName: string }[]; result?: { rounds?: number | null; reps?: number | null; distanceM?: number | null } | null; note?: string; athleteId?: string }) => void
   /** Freies Training (ohne Termin im Plan): Einheit ins Tagebuch, Sätze ins Trainingslog. Hakt keinen Termin ab. */
   logFreeSession: (input: { day: string; title: string; durationMin: number; rpe: number; kind: 'strength' | 'endurance'; sets?: SetLogEntry[]; result?: { rounds?: number; reps?: number; distanceM?: number }; note?: string }) => void
@@ -1113,6 +1115,13 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         const current = latest()
         const now = new Date().toISOString()
         commitStore({ ...current, athletes: current.athletes.map((a) => (a.id === current.activeAthleteId ? { ...a, trainingBlocks: continueBlock(a.trainingBlocks, id, now) } : a)) })
+      },
+      addPlanReport: (athleteId, blockId, completion) => {
+        const current = latest()
+        const now = new Date().toISOString()
+        const owner = current.athletes.some((a) => a.id === athleteId) ? athleteId : current.activeAthleteId
+        const entry = { ...completion, sets: (completion.sets as SetLogEntry[]).slice(0, MAX_SETS_PER_SESSION).map(withoutMotion) }
+        commitStore({ ...current, athletes: current.athletes.map((a) => (a.id === owner ? { ...a, trainingBlocks: a.trainingBlocks.map((b) => (b.id === blockId ? { ...b, completions: [...b.completions, entry], updatedAt: now } : b)) } : a)) })
       },
       completePlannedSession: ({ blockId, sessionId, day, durationMin, rpe, kind, hr, feedback, pain, planDay, sets, swaps, title, substitutions, result, note, athleteId }) => {
         const current = latest()

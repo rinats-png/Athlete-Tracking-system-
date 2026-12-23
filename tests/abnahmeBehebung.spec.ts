@@ -1,6 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { painRecently, shownReview, reviewFeedback } from '../src/domain/adaptation'
+import { recommendations } from '../src/domain/insights'
+import type { RadarAxis } from '../src/types/domain'
 import { withoutLoadSuggestions, type FormatRow } from '../src/domain/setFormats'
 import { addOwnSession, createOwnBlock } from '../src/domain/trainingBlock'
 import type { StoredTrainingBlock } from '../src/lib/store/localStore'
@@ -291,4 +293,73 @@ test('L7: Der Knopf zur Klasse nennt Screenreadern die Methode', async ({ page }
   await openGuest(page)
   await page.goto('/plan/uebungen/EX_BW_042_NORDIC_HAMSTRING_CURL')
   await expect(page.getByTestId('ex-method-nordic-toggle')).toHaveAccessibleName(/^Nordic.*: Wissenschaftlich untersucht$/)
+})
+
+test.describe('Gemeldete Beschwerden verschwinden nicht', () => {
+  const REPORTS = 'kydon.workout.reports.v1'
+  const old = (finish: Record<string, unknown>, extra: Record<string, unknown> = {}) => {
+    const u = runningUnit({ finish, ...extra })
+    return { ...u, startedAt: u.startedAt - 4 * 3_600_000, lastActiveAt: u.lastActiveAt - 4 * 3_600_000 }
+  }
+
+  test('Drei Stunden ohne Anstrengung: Sätze gesichert, Angaben behalten und sperren; beim nächsten Öffnen gefragt', async ({ page }) => {
+    await seed(page, [block(false)], old({ rpe: null, minutes: null, feedback: 4, pain: true }))
+    await page.goto('/')
+    await expect(page.getByTestId('forgotten-report')).toContainText('auf diesem Gerät gemerkt')
+    await expect(page.getByTestId('report-ask')).toBeVisible()
+    let a = await athlete(page)
+    expect(a.workouts).toHaveLength(1)
+    expect(a.trainingBlocks[0].completions).toHaveLength(0)
+    expect((await read(page, REPORTS)).map((r: Any) => [r.pain, r.feedback, r.ask])).toEqual([[true, 4, true]])
+    // Nichts ist blockiert: «Später», und beim nächsten Öffnen wieder.
+    await page.getByTestId('report-later').click()
+    await expect(page.getByTestId('report-ask')).toHaveCount(0)
+    await page.goto('/plan/block')
+    await page.getByTestId('own-adjust-10').click()
+    await expect(page.getByTestId('own-adjust-blocked')).toBeVisible()
+    await page.getByTestId('report-rpe-7').click()
+    await expect(page.getByTestId('report-ask')).toHaveCount(0)
+    await expect.poll(() => read(page, REPORTS)).toBeNull()
+    a = await athlete(page)
+    expect(a.trainingBlocks[0].completions).toEqual([expect.objectContaining({ pain: true, feedback: 4, rpe: 7 })])
+    expect(a.trainingBlocks[0].completions[0].sets).toHaveLength(2)
+    expect(a.workouts).toHaveLength(1)
+    expect(a.diary.flatMap((d: Any) => d.sessions)).toEqual([expect.objectContaining({ rpe: 7 })])
+  })
+
+  test('Planeinheit gelöscht: die Sperre gilt auch für einen neuen Plan', async ({ page }) => {
+    await seed(page, [], old({ rpe: null, minutes: null, feedback: null, pain: true }))
+    await page.goto('/')
+    await expect(page.getByTestId('forgotten-report')).toContainText('nur auf diesem Gerät')
+    await expect(page.getByTestId('report-ask')).toHaveCount(0)
+    const s = await read(page, STORE)
+    s.athletes.find((a: Any) => a.id === s.activeAthleteId).trainingBlocks = [{ ...block(false), id: 'b-neu', sessions: block(false).sessions.map((x) => ({ ...x, id: 's-neu' })) }]
+    await put(page, STORE, s)
+    await page.goto('/plan/block')
+    await page.getByTestId('own-adjust-10').click()
+    await expect(page.getByTestId('own-adjust-blocked')).toBeVisible()
+  })
+
+  test('Ohne abgehakten Satz im Konflikt: sichern, Angaben bleiben', async ({ page }) => {
+    await seed(page, [block(false)], runningUnit({ sets: [], finish: { rpe: null, minutes: null, feedback: null, pain: true } }))
+    await page.goto('/plan/uhr')
+    await expect(page.getByTestId('unit-save')).toHaveText('Angaben sichern und beenden')
+    await page.getByTestId('unit-save').click()
+    await page.getByTestId('unit-save-rpe-5').click()
+    await expect.poll(async () => (await athlete(page)).trainingBlocks[0].completions.map((c: Any) => c.pain)).toEqual([true])
+    await expect(page.getByTestId('forgotten-notice')).toContainText('ohne abgehakte Sätze')
+  })
+})
+
+test('E2: Schwerpunkt nur in der Vorschau, die Diagnose in jedem Bau', () => {
+  // Nachgebaut: drei Achsen derselben Vergleichsgrundlage, eine weit darunter.
+  const axis = (dimension: string, score: number) => ({ dimension, score, testCount: 1, latestPerformedAt: '2026-04-01T09:00:00.000Z', hasData: true }) as RadarAxis
+  const run = (mode: 'off' | 'live' | 'preview') => recommendations([axis('max_strength', 40), axis('power', 76), axis('endurance', 78)], [], { sex: 'male', birthDate: '1992-01-01' }, new Date('2026-05-01T12:00:00.000Z'), mode).find((r) => r.kind === 'address_limiter')!
+  for (const mode of ['off', 'live', 'preview'] as const) {
+    const r = run(mode)
+    expect(r.dimension, mode).toBe('max_strength')
+    expect(r.values.gap, mode).toBeGreaterThan(0)
+    if (mode === 'preview') expect(r.emphasis?.focusKeys).toContain('emphasis.focus.progressiveOverload')
+    else expect(r.emphasis, mode).toBeNull()
+  }
 })

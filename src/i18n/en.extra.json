@@ -5222,7 +5222,20 @@
     "say": {
       "restOver": "Rest is over"
     },
+    "report": {
+      "done": "Your complaint and feedback entries are saved with it; the session counts as done in the plan.",
+      "noted": "Your complaint and feedback entries have been added to the session slot that was already done.",
+      "ask": "Your complaint and feedback entries are kept on this device. They are only saved to the plan once you add your effort. A ticked complaint already blocks load increases.",
+      "gone": "The planned session no longer exists. Your complaint and feedback entries are kept on this device only; a ticked complaint blocks load increases here for 14 days.",
+      "noSets": "Ended without ticked sets; the diary shows {{min}} min.",
+      "askTitle": "Effort missing: {{title}} on {{day}}",
+      "askBody": "You entered a complaint or feedback for this session. With your effort rating they are saved to the plan.",
+      "later": "Later"
+    },
     "unitSave": {
+      "reportNoted": "You entered a complaint or feedback. This session slot is already done in the plan; so that they are not lost, they are added there. This needs your effort rating.",
+      "reportGone": "The planned session no longer exists. Your complaint and feedback entries are not lost, but are kept on this device only; a ticked complaint blocks load increases here for 14 days.",
+      "buttonReport": "Save entries and finish",
       "report": "You entered a complaint or feedback. So that it is not lost, the session is saved as on completion and counts as done in the plan. This needs your effort rating.",
       "button": "Save sets and finish",
       "why": "You can save it here. The sets go to the training log, and the planned session stays open in the plan.",

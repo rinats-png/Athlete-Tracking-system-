@@ -3,7 +3,132 @@
 Stand 23. Dezember 2026. Fachteil A geprüft an 8e611887, Verhalten (Teil B) zuerst an 214cf952. Beides nachgeprüft an 024df0fc (`cloud/s-methoden-klassen`); die Urteile unten gelten für diesen Stand. Am Produktcode wurde nichts geändert.
 Das ist eine Gegenprüfung durch eine KI. **Sie ist keine fachliche Freigabe: Die gibt nur ein Mensch.**
 
-## Gesamturteil je Bau
+## Zweite Prüfung
+
+Stand 23. Dezember 2026, geprüft an 9722019a (`cloud/s-methoden-klassen`), mit eigenen Bauten `off`, `on` und `preview`. Am Produktcode wurde nichts geändert. Die Abschnitte weiter unten beschreiben die erste Prüfung an 024df0fc.
+**Auch das ist keine fachliche Freigabe: Die gibt nur ein Mensch.** Alle Einträge stehen weiter auf «ungeprüft».
+
+### Urteil je Bau
+
+| Bau | Urteil | Was fehlt |
+|---|---|---|
+| `off` | **nicht freigabereif** | N1 und N2: Gemeldete Beschwerden gehen verloren, danach ist eine Steigerung wieder erlaubt. |
+| `on` | **nicht freigabereif** | N1 und N2. Dazu ein Entscheid des Betreibers zu den ungeprüften Planvorlagen (E1). |
+| `preview` | **nicht freigabereif, als interne Vorschau brauchbar** | N1 wiegt hier am schwersten: Die App schlägt danach selbst «+10 %» vor. |
+
+Sonst hat kein Lauf ein Hindernis gezeigt. Für jede Veröffentlichung fehlen zusätzlich die Punkte unter «Nicht geprüft».
+
+### Neue Mängel
+
+| Nr. | Schwere | Bau | Befund | Beleg |
+|---|---|---|---|---|
+| N1 | mittel, **Hindernis** | alle | Nach drei Stunden ohne Eingabe sichert die App die Einheit ohne angekreuzte Beschwerden, ohne Rückmeldung und ohne schon gewählte Anstrengung. Die Meldung sagt nichts davon. Danach nimmt der eigene Plan «+10 %» an, statt zu sperren. In der Vorschau schlägt die App die Steigerung selbst vor. Gegenprobe: Dieselbe Angabe als Erledigung gespeichert sperrt. | `src/features/workout/useForgottenWorkout.ts:26` (Aufruf ohne `book`); Gruppe 18 |
+| N2 | mittel, **Hindernis** | alle, am Bildschirm in off geprüft | «Sätze sichern und beenden» verliert Beschwerden, wenn die Planeinheit gelöscht oder ihr Termin schon erledigt ist. Der Text daneben verspricht das Gegenteil («Damit sie nicht verloren gehen»). Die Sätze sind gesichert. | `src/features/workout/bookUnit.ts:25`, `:28`; Gruppe 17 |
+| N3 | leicht | off | Bei Beschwerden stehen auf dem Hinweis zwei Sätze, die sich widersprechen: «bleibt im Plan offen» und «gilt im Plan als erledigt». | `SessionPlayerScreen.tsx:123`, `SaveUnitButton.tsx` |
+| N4 | leicht | alle, in off geprüft | Eine Einheit mit Beschwerden, aber ohne abgehakten Satz hat im Konflikt nur «Weiter» und «Verwerfen». «Verwerfen» löscht auch die Beschwerden. | `WorkoutConflict.tsx:23` |
+| N5 | leicht, kein Hindernis | alle, in off geprüft | Beschwerden einer anderen, zuvor angesehenen Einheit (`data.units`) werden nicht gespeichert. | Gruppe 17 |
+
+**Einstufung der zwei bekannten Lücken**
+
+- **Automatisches Sichern: ja, ein Hindernis.** Der Athlet hat Beschwerden angekreuzt, und die zugesagte Sperre greift trotzdem nicht. Die Lücke bestand schon in der ersten Prüfung (024df0fc) und wurde dort nicht gemeldet. Kleinste Lösung: Beschwerden und Rückmeldung auch hier mitnehmen; fehlt die Anstrengung, die Beschwerden trotzdem festhalten und in der Meldung nennen.
+- **Andere Einheit (`data.units`): kein Hindernis.** Wechseln geht nur, solange kein Satz abgehakt ist. Verloren geht ein nie abgeschicktes Formular, auch beim normalen Abschluss. Eine Steigerung bleibt danach möglich, aber wie bei jedem nicht abgeschickten Formular. Ein Hinweis beim Wechsel genügt.
+
+### 1. Frühere Mängel
+
+| Nr. | Stand | Eigene Gegenprobe |
+|---|---|---|
+| M1 | behoben | Gruppe 12 und 17; Kette Vorschau → off → Vorschau ergibt genau einen Eintrag. Reste: N2 bis N4. |
+| M2 | behoben | Neue Last im ersten Satz füllt in off und on nichts mehr nach, auch mit Bestand aus der Vorschau. |
+| M3 | behoben | Fünfzehn Einträge sind gekennzeichnet, siehe Punkt 3. |
+| M5 | behoben | Nach schweren Rückmeldungen schlägt nur noch die Vorschau etwas vor. |
+| L1 | behoben | Der Text sagt jetzt, dass der Betreiber die Vorlagen zurückhält. |
+| L2 | behoben | «Auf Zeit» ist konfigurierbar, wie EMOM und AMRAP. |
+| L3 | behoben | Das Dokument sagt, dass «untersucht» die Form meint, nicht unsere Zahlen. |
+| L4 | behoben | Das Kriterium nennt eigene Zusammenstellungen. |
+| L5 | behoben | Alle acht genannten Stellen sind neutral. «Stärkt» steht noch in EX_STR_BAR_006 und EX_STR_BAR_010; das war nicht gemeldet. |
+| L6 | behoben | Beide Adressen sagen «nicht eingeschaltet». |
+| L7 | behoben | Der Knopf nennt Methode und Klasse. |
+| L8 | behoben | Der Satz duzt. |
+| L9 | behoben | Nr. 13 und Nr. 36 sind Messverfahren ohne Klasse. |
+| L10 | **offen** | Die drei genannten Übungen weichen weiter ab. In einem Textvergleich steht bei 47 von 99 Zeilen der Anfang der Spalte «neu» nicht wörtlich im heutigen Text. Ein Teil davon sind nur gekürzte Zitate. Eine Zeile zum Stand der Spalte genügt. |
+
+### 2. «Sätze sichern und beenden»
+
+| Fall | Ergebnis |
+|---|---|
+| Acht Kombinationen aus Schmerz, Rückmeldung und Anstrengung, je doppelt getippt | bestanden: ein Eintrag, nichts erfunden |
+| Neuladen mitten in der Frage nach der Anstrengung | bestanden |
+| Offline, mit Beschwerden | bestanden |
+| Trainer mit anderem gewählten Athleten | bestanden: alles landet bei der Person der Einheit |
+| Planeinheit gelöscht, Termin schon erledigt | Sätze bestanden, Beschwerden verloren (N2) |
+| Gewechselte Einheit im selben Zwischenstand | nur die laufende wird gesichert (N5) |
+| Uhr aus der Einheit | bestanden: Das Sichern wird nicht angeboten, solange die Uhr läuft; danach sind Uhr, Sätze und Beschwerden gespeichert |
+| Lauf aus der Einheit | nur im Code gelesen, derselbe Weg wie die Uhr |
+| Regel 8 | nicht verletzt: Der Knopf fragt keine Berechtigung ab (im Code gelesen). Die Bauten laufen ohne Bezahlung, eine echte Abosperre war nicht prüfbar. |
+
+### 3. Fünfzehn eingebaute Methoden
+
+Urteil: **bestanden in allen drei Bauten**, soweit der Bau die Stelle zeigt. Klasse, Herkunft und Quellenlink stehen wie im Dokument.
+
+- Nr. 2 und die Aufwärmfolge gibt es nur in der Vorschau, Planvorlagen nicht in off.
+- Alle 15 DOI-Adressen leiten zum Verlag weiter, PubMed antwortet. Die Verlagsseiten selbst wurden nicht geöffnet.
+- [Kozin 2021](https://pubmed.ncbi.nlm.nih.gov/34846050/) (Nr. 71), in PubMed als Abstract erneut gelesen: ein Mischprogramm bei 84 Kletternden. Die App nennt es richtig nur als Hintergrund. Einen DOI führt PubMed dazu nicht.
+- [Harøy 2019](https://doi.org/10.1136/bjsports-2017-098937) und [Polglass 2019](https://doi.org/10.1136/bmjsem-2019-000570) (Nr. 80) stehen in PubMed; inhaltlich gelesen in der ersten Prüfung.
+- Kein Kurztext nennt Verletzungen. Nr. 80 und Nr. 36 sind in allen acht Sprachen sinngleich, die übrigen in Stichproben.
+
+### 4. `/plan/neu` mit Kraft und Ausdauer
+
+- **Mit geänderten Vergleichswerten bestanden.** Nachgebaut: HYROX, 62 Jahre, je zwei schwache Messungen. In der Vorschau entstehen eine Einheit VO₂max und zwei Einheiten Maximalkraft, darunter die Hinweise zu Nr. 31 und Nr. 34 mit Klasse und Quelle. In on entsteht keine Einheit, in off ist der Bildschirm gesperrt.
+- **Mit dem ausgelieferten Bestand ist der Hinweis nicht erreichbar.** Keine der 589 Referenzen ergibt eine Einordnung als Perzentil: 509 dienen nur der Orientierung, 80 sind Mittelwerte. Ohne Perzentil gibt es keine offene Lücke und keine Einheit, auch nicht in der Vorschau. Für den Fall mussten vier Stellen im geladenen Bau verändert werden.
+- «Bedienbar» bleibt für Nr. 31 und 34 richtig: Eigener Plan, Kalender und Vorlagen zeigen den Hinweis.
+
+### 5. Automatische Belastungsempfehlungen ausserhalb der Vorschau
+
+Gesucht in Fachlogik, Bildschirmen und allen deutschen Texten. **Heute erscheint keine**, die auf ungeprüften Regeln beruht. Zwei Stellen braucht der Betreiber zu entscheiden:
+
+- **E1, Planvorlagen in `on`:** Ungeprüfte Vorlagen sind wählbar. Sie geben Wochenstruktur und Tage vor, die Dosis bleibt offen. Der Kommentar im Code sagt, sie erschienen nur hinter dem Vorschauschalter (`PlanTemplatesScreen.tsx:30`); das stimmt nicht.
+- **E2, «Schwerpunkt» in Analyse und Bericht:** Er nennt zur schwächsten Achse etwa «Schwere Grundübungen · Technik · Progressive Belastungssteigerung» und hängt an keinem Schalter (`src/domain/emphasis.ts`, `src/domain/insights.ts:285`). Heute erscheint er nicht, weil er drei Achsen mit Perzentil braucht. Mit der ersten Referenz, die eine Stufe tragen darf, kann er in jedem Bau auftauchen. Vorschlag: hinter den Vorschauschalter, oder «Progressive Belastungssteigerung» streichen.
+
+| Stelle | Einordnung |
+|---|---|
+| Hinweis zur Laststeigerung, Vorschlag aus Rückmeldungen, berechneter Plan, Zielpace, Trainervorschlag, Aufwärmfolge, Last der Reduktionssätze, Bibliotheksprogramme | Auftrag 07, nur in der Vorschau |
+| Planvorlagen, Schwerpunkt | Auftrag 07, Entscheid offen (E1, E2) |
+| Eigener Wunsch ±10 bis ±30 % | vom Athleten ausgelöst. In on rechnet er bei Bibliotheksplänen mit Grenzen aus ungeprüften Regeln. |
+| Bereitschaft, Belastungsverlauf, Hinweise auf Sprünge, Laufbefunde | Diagnostik: beschreibt, was war, als KYDON-Regel gekennzeichnet |
+| Fuel | Verpflegung, keine Trainingslast |
+| Kalender, Erinnerungen, Startkarte | nur Planinhalt und letzte Werte |
+
+### 6. METHODENSTAND und Summen
+
+- METHODENSTAND.md: 46 bedienbar, 16 teilweise, dazu 10, 8 und 4, zusammen 84. Stimmt.
+- METHODENKLASSEN.md: 20 untersucht, 15 Praxis, 12 konfigurierbar, 3 experimentell, zusammen 50. Stimmt.
+- ABGLEICH-METHODEN.md: 10 vorhanden, 44 teilweise, 30 fehlten. Stimmt.
+- Nr. 13, 71, 82 und 83 sind in allen drei Bauten bis zum gespeicherten Eintrag bedient, bei 82 beide Beine. Nr. 71, 82 und 83 stehen auch nach dem Neuladen im Verlauf. Nr. 13 läuft über den Test 505 je Bein bis zum Seitenvergleich. «Bedienbar» stimmt.
+
+### 7. Altbestände, Navigation, Offline
+
+Bestanden in allen drei Bauten: Schemastand 48 bis 51, alte laufende Uhr, direkte Adressen, alle Uhrwahlen und Satzformen aus der Vorschau fortgesetzt, gespeicherte Pläne, Uhr und freies Training ohne Netz.
+
+### Läufe
+
+Dreizehn Prüfdateien, ein Arbeiter, Projekt `phone`:
+
+| Bau | bestanden | übersprungen | unerwartet |
+|---|---|---|---|
+| preview | 177 | 52 | 0 |
+| off | 212 | 17 | 0 |
+| on | 172 | 57 | 0 |
+
+«Bestanden» schliesst erwartete Fehlschläge ein, die N1 bis N4 belegen (`test.fail`): off sieben, on drei, preview vier. Sind die Mängel behoben, melden sich diese Fälle, und die Markierung muss weg. Übersprungen ist, was nur zu einem anderen Bau gehört.
+
+### In der zweiten Prüfung nicht geprüft
+
+- Echtes Konto, Abgleich mit dem Server, echte Geräte, iOS, echter Screenreader.
+- Trainerzuweisung über den Server mit einer über den Knopf gesicherten Einheit.
+- Weitere Übungstexte der Vereinigung und muttersprachliche Prüfung.
+- Die übrigen Prüffälle des Projekts; es liefen nur die dreizehn Dateien zum Thema.
+
+## Erste Prüfung: Gesamturteil je Bau
 
 | Bau | Urteil | Grund |
 |---|---|---|

@@ -66,7 +66,7 @@ export const NAV_ITEMS = [
 ] as const
 
 /**
- * Die Bereiche des Trainers (Produktdoktrin §6): Heute, Athleten, (Plan), Test,
+ * Die Bereiche des Trainers (Produktdoktrin §6): Heute, Athleten, Plan, Test,
  * Team, Mehr. Der Trainer arbeitet in Fragen, nicht in Themen: wer braucht
  * Aufmerksamkeit (Heute, Athleten), was wird gemessen (Test), wie steht die
  * Gruppe da (Team). Alles andere liegt unter Mehr.

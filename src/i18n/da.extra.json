@@ -5222,7 +5222,20 @@
     "say": {
       "restOver": "Pausen er slut"
     },
+    "report": {
+      "done": "Dine oplysninger om gener og tilbagemelding er gemt med; passet tæller som gennemført i planen.",
+      "noted": "Dine oplysninger om gener og tilbagemelding er føjet til det allerede gennemførte pas.",
+      "ask": "Dine oplysninger om gener og tilbagemelding er gemt på denne enhed. I planen gemmes de først med anstrengelsen. En afkrydset gene spærrer allerede for øgninger.",
+      "gone": "Det planlagte pas findes ikke længere. Dine oplysninger gemmes kun på denne enhed; en afkrydset gene spærrer for øgninger her i 14 dage.",
+      "noSets": "Afsluttet uden afkrydsede sæt; dagbogen viser {{min}} min.",
+      "askTitle": "Anstrengelse mangler: {{title}} den {{day}}",
+      "askBody": "Du har angivet gener eller tilbagemelding for dette pas. Med anstrengelsen gemmes de i planen.",
+      "later": "Senere"
+    },
     "unitSave": {
+      "reportNoted": "Du har angivet gener eller tilbagemelding. Passet er allerede gennemført i planen; for at det ikke skal gå tabt, føjes det til der. Det kræver din anstrengelse.",
+      "reportGone": "Det planlagte pas findes ikke længere. Dine oplysninger går ikke tabt, men gemmes kun på denne enhed; en afkrydset gene spærrer for øgninger her i 14 dage.",
+      "buttonReport": "Gem oplysningerne og afslut",
       "report": "Du har angivet gener eller tilbagemelding. For at det ikke skal gå tabt, gemmes passet som ved afslutning og tæller som gennemført i planen. Det kræver din anstrengelse.",
       "button": "Gem sæt og afslut",
       "why": "Du kan gemme den her. Sættene kommer i træningsloggen, og det planlagte pas står fortsat åbent i planen.",

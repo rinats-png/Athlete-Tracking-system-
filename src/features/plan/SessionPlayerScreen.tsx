@@ -49,6 +49,7 @@ import { CoverImage } from '@/components/ui/CoverImage'
 import { cyclicDefaults, paceOffers, runDefaults, sessionHasLoad, sheetParts, sheetProgression, startHref, targetKey } from '@/features/plan/startFlow'
 import { localDay } from '@/domain/diary'
 import { isMinor } from '@/domain/minor'
+import { useLockBlocks } from '@/features/plan/useLockBlocks'
 
 /**
  * Session Player: führt durch die Einheit des Tages. Läuft ohne Netz. Für
@@ -120,8 +121,7 @@ function UnfinishedUnit({ unit }: { unit: ActiveWorkout }) {
     <Panel className="mb-4" data-testid="unit-unfinished">
       <div className="space-y-2 px-4 py-4">
         <p className="text-[14px] font-semibold break-words">{t('workout.conflict.title', { title: owner.title })}</p>
-        <p className="text-[13px] text-ink-secondary">{t('workout.unitSave.why')}</p>
-        <SaveUnitButton unit={unit} />
+        <SaveUnitButton unit={unit} why={t('workout.unitSave.why')} />
       </div>
     </Panel>
   )
@@ -137,6 +137,8 @@ function SessionPlayer() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const { data, trainingBlocks, completePlannedSession, workouts } = useAppData()
+  // Für die Sperren: samt noch nicht gespeicherter Beschwerden.
+  const lockBlocks = useLockBlocks()
   const locale = useLocale()
   const activeBlock = trainingBlocks.find((b) => b.status === 'active') ?? null
   const today = localDay()
@@ -560,7 +562,7 @@ function SessionPlayer() {
             exercises={exercises}
             planSubs={planSubs}
             minor={minor}
-            blocks={trainingBlocks}
+            blocks={lockBlocks}
             workouts={workouts}
             initial={initial}
             overrides={overrides}
@@ -643,7 +645,7 @@ function SessionPlayer() {
             title={sessionName(session, t)}
             kind={plan.kind}
             parts={parts}
-            progression={parts ? sheetProgression(session, parts, { byId, blocks: trainingBlocks, workouts, today, minor }) : undefined}
+            progression={parts ? sheetProgression(session, parts, { byId, blocks: lockBlocks, workouts, today, minor }) : undefined}
             run={isRun ? runDefaults(sug) : undefined}
             paceOffers={isRun ? paceOffers(sug, data.results, locale, today, data.profile) : undefined}
             cyclic={plan.kind === 'cyclic' ? (cyclicDefaults(session, plan) ?? undefined) : undefined}

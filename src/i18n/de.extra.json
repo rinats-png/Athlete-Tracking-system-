@@ -5222,7 +5222,20 @@
     "say": {
       "restOver": "Pause vorbei"
     },
+    "report": {
+      "done": "Deine Angaben zu Beschwerden und Rückmeldung sind mitgespeichert; die Einheit gilt im Plan als erledigt.",
+      "noted": "Deine Angaben zu Beschwerden und Rückmeldung sind beim schon erledigten Termin ergänzt.",
+      "ask": "Deine Angaben zu Beschwerden und Rückmeldung sind auf diesem Gerät gemerkt. Im Plan werden sie erst mit der Anstrengung gespeichert. Angekreuzte Beschwerden sperren schon jetzt Steigerungen.",
+      "gone": "Die geplante Einheit gibt es nicht mehr. Deine Angaben zu Beschwerden und Rückmeldung bleiben nur auf diesem Gerät gemerkt; angekreuzte Beschwerden sperren hier 14 Tage lang Steigerungen.",
+      "noSets": "Beendet ohne abgehakte Sätze; im Tagebuch stehen {{min}} min.",
+      "askTitle": "Anstrengung fehlt: {{title}} vom {{day}}",
+      "askBody": "Du hast zu dieser Einheit Beschwerden oder eine Rückmeldung eingetragen. Mit der Anstrengung werden sie im Plan gespeichert.",
+      "later": "Später"
+    },
     "unitSave": {
+      "reportNoted": "Du hast Beschwerden oder eine Rückmeldung eingetragen. Der Termin ist im Plan schon erledigt; damit sie nicht verloren gehen, werden sie dort ergänzt. Dafür braucht es die Anstrengung.",
+      "reportGone": "Die geplante Einheit gibt es nicht mehr. Deine Angaben zu Beschwerden und Rückmeldung gehen nicht verloren, bleiben aber nur auf diesem Gerät gemerkt; angekreuzte Beschwerden sperren hier 14 Tage lang Steigerungen.",
+      "buttonReport": "Angaben sichern und beenden",
       "report": "Du hast Beschwerden oder eine Rückmeldung eingetragen. Damit sie nicht verloren gehen, wird die Einheit wie beim Abschluss gespeichert und gilt im Plan als erledigt. Dafür braucht es die Anstrengung.",
       "button": "Sätze sichern und beenden",
       "why": "Du kannst sie hier sichern. Die Sätze kommen ins Trainingslog, die geplante Einheit bleibt im Plan offen.",

@@ -5222,7 +5222,20 @@
     "say": {
       "restOver": "Pauze voorbij"
     },
+    "report": {
+      "done": "Je klachten en terugkoppeling zijn mee opgeslagen; de training telt in het plan als gedaan.",
+      "noted": "Je klachten en terugkoppeling zijn toegevoegd aan de al afgeronde training.",
+      "ask": "Je klachten en terugkoppeling zijn op dit apparaat bewaard. In het plan worden ze pas met je inspanning opgeslagen. Een aangevinkte klacht blokkeert nu al verhogingen.",
+      "gone": "De geplande training bestaat niet meer. Je gegevens blijven alleen op dit apparaat bewaard; een aangevinkte klacht blokkeert hier 14 dagen verhogingen.",
+      "noSets": "Beëindigd zonder afgevinkte sets; in het dagboek staan {{min}} min.",
+      "askTitle": "Inspanning ontbreekt: {{title}} van {{day}}",
+      "askBody": "Je hebt bij deze training klachten of een terugkoppeling ingevuld. Met je inspanning worden ze in het plan opgeslagen.",
+      "later": "Later"
+    },
     "unitSave": {
+      "reportNoted": "Je hebt klachten of een terugkoppeling ingevuld. Deze training is in het plan al gedaan; om ze niet te verliezen worden ze daar toegevoegd. Daarvoor is je inspanning nodig.",
+      "reportGone": "De geplande training bestaat niet meer. Je gegevens gaan niet verloren, maar blijven alleen op dit apparaat; een aangevinkte klacht blokkeert hier 14 dagen verhogingen.",
+      "buttonReport": "Gegevens opslaan en beëindigen",
       "report": "Je hebt klachten of een terugkoppeling ingevuld. Om die niet te verliezen wordt de training opgeslagen zoals bij het afronden en telt ze in het plan als gedaan. Daarvoor is je inspanning nodig.",
       "button": "Sets opslaan en beëindigen",
       "why": "Je kunt haar hier opslaan. De sets gaan naar het trainingslogboek, de geplande training blijft open in het plan.",

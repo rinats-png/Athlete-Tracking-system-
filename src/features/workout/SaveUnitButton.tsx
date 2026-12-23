@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { ActiveWorkout } from '@/domain/activeWorkout'
-import { reportedFinish } from '@/domain/forgottenWorkout'
+import { reportedFinish, setsOf } from '@/domain/forgottenWorkout'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { bookUnit } from './bookUnit'
+import { unitPlan } from './bookUnit'
 import { saveForgotten } from './saveForgotten'
 
 /**
@@ -12,20 +12,25 @@ import { saveForgotten } from './saveForgotten'
  * «Verwerfen» bliebe, etwa bei einem Plan, den dieser Bau nicht öffnet.
  *
  * Sind Beschwerden oder eine Rückmeldung eingetragen, braucht es wie beim
- * Abschluss eine Anstrengung: fehlt sie, wird zuerst gefragt.
+ * Abschluss eine Anstrengung: fehlt sie, wird zuerst gefragt. `why` steht nur
+ * ohne solche Angaben: mit ihnen gilt ein anderer Satz.
  */
-export function SaveUnitButton({ unit, onSaved }: { unit: ActiveWorkout; onSaved?: () => void }) {
+export function SaveUnitButton({ unit, onSaved, why }: { unit: ActiveWorkout; onSaved?: () => void; why?: string }) {
   const { t } = useTranslation()
   const app = useAppData()
   const busy = useRef(false)
   const [ask, setAsk] = useState(false)
   const report = unit.kind === 'plan' && reportedFinish(unit.data) != null
+  const target = report ? unitPlan(app, unit) : null
+  // Ohne Planeinheit braucht es keine Anstrengung: die Angaben bleiben auf dem Gerät.
+  const needsRpe = target != null && target.block != null
+  const reportKey = !target?.block ? 'reportGone' : target.recorded ? 'reportNoted' : 'report'
   const rated = typeof (unit.data as { finish?: { rpe?: unknown } } | null)?.finish?.rpe === 'number'
   const save = (rpe?: number) => {
     if (busy.current) return
-    if (report && !rated && rpe == null) return setAsk(true)
+    if (needsRpe && !rated && rpe == null) return setAsk(true)
     busy.current = true
-    void saveForgotten(unit, app.saveWorkout, { manual: true, rpe, book: (u, entry) => bookUnit(app, u, entry, t('workout.unitSave.note')) })
+    void saveForgotten(unit, app.saveWorkout, { manual: true, rpe, app })
       .then(onSaved)
       .finally(() => {
         busy.current = false
@@ -33,7 +38,8 @@ export function SaveUnitButton({ unit, onSaved }: { unit: ActiveWorkout; onSaved
   }
   return (
     <div className="space-y-2">
-      {report && <p data-testid="unit-save-report" className="text-[13px] text-ink-secondary">{t('workout.unitSave.report')}</p>}
+      {!report && why && <p className="text-[13px] text-ink-secondary">{why}</p>}
+      {report && <p data-testid="unit-save-report" className="text-[13px] text-ink-secondary">{t(`workout.unitSave.${reportKey}`)}</p>}
       {ask && (
         <div role="radiogroup" aria-label={t('player.rpe')}>
           <span className="label-tag">{t('player.rpe')}</span>
@@ -47,7 +53,7 @@ export function SaveUnitButton({ unit, onSaved }: { unit: ActiveWorkout; onSaved
         </div>
       )}
       <button type="button" data-testid="unit-save" onClick={() => save()} className="k-action inline-flex min-h-11 items-center px-4 text-[13px] font-semibold">
-        {t('workout.unitSave.button')}
+        {t(setsOf(unit.data).length ? 'workout.unitSave.button' : 'workout.unitSave.buttonReport')}
       </button>
     </div>
   )

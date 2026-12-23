@@ -5222,7 +5222,20 @@
     "say": {
       "restOver": "Vilan är slut"
     },
+    "report": {
+      "done": "Dina uppgifter om besvär och återkoppling har sparats med; passet räknas som genomfört i planen.",
+      "noted": "Dina uppgifter om besvär och återkoppling har lagts till på det redan genomförda passet.",
+      "ask": "Dina uppgifter om besvär och återkoppling finns kvar på den här enheten. I planen sparas de först med ansträngningen. Ett ikryssat besvär spärrar redan ökningar.",
+      "gone": "Det planerade passet finns inte längre. Dina uppgifter finns bara kvar på den här enheten; ett ikryssat besvär spärrar ökningar här i 14 dagar.",
+      "noSets": "Avslutat utan avbockade set; dagboken visar {{min}} min.",
+      "askTitle": "Ansträngning saknas: {{title}} den {{day}}",
+      "askBody": "Du har angett besvär eller återkoppling för det här passet. Med ansträngningen sparas de i planen.",
+      "later": "Senare"
+    },
     "unitSave": {
+      "reportNoted": "Du har angett besvär eller återkoppling. Passet är redan genomfört i planen; för att inget ska gå förlorat läggs de till där. Då behövs ansträngningen.",
+      "reportGone": "Det planerade passet finns inte längre. Dina uppgifter går inte förlorade men finns bara på den här enheten; ett ikryssat besvär spärrar ökningar här i 14 dagar.",
+      "buttonReport": "Spara uppgifterna och avsluta",
       "report": "Du har angett besvär eller återkoppling. För att inget ska gå förlorat sparas passet som vid avslut och räknas som genomfört i planen. Då behövs ansträngningen.",
       "button": "Spara set och avsluta",
       "why": "Du kan spara det här. Seten hamnar i träningsloggen och det planerade passet förblir öppet i planen.",

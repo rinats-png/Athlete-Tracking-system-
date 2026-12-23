@@ -1,5 +1,7 @@
 # Aussagen zu Beschwerden und Verletzungen: Fundliste
 
+Die Spalte «neu» gibt den Wortlaut beim Änderungsschritt dieser Tabelle wieder, nicht den heutigen Stand nach der Vereinigung der Übungstexte; massgeblich ist `src/data/library/exerciseTexts/`.
+
 Stand 22.12.2026. Massstab: Produktdoktrin («Keine Medizin»: keine Diagnose, keine Behandlung, keine Rückkehr-Freigabe,
 keine Verletzungsvorhersage). KI-Durchsicht nach Suchwörtern, danach Satz für Satz gelesen; keine fachliche Freigabe.
 

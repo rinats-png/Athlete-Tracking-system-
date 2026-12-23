@@ -26,6 +26,8 @@ import { openDemo, openGuest, PLAN_ON } from './helpers'
  * Zwischenstand im selben Bau aus denselben Daten.
  */
 const PREVIEW = process.env.VITE_TRAINING_PLAN === 'preview'
+/** Automatische, auf die Person bezogene Vorschläge: in der Vorschau nur mit eigenem Schalter. */
+const ADVICE = PREVIEW && process.env.VITE_PLAN_ADVICE !== 'off'
 const STAND = process.env.ABNAHME_STAND
 const ACTIVE = 'kydon.workout.active.v1'
 const STORE = 'kydon.data.v1'
@@ -895,4 +897,350 @@ test.describe('16 Suche und Formatadresse', () => {
     await expect(page.getByTestId('clock-run')).toBeVisible()
     expect((await active(page)).data.preset).toBe('tabata')
   })
+})
+
+/**
+ * Zweite Prüfung (nach den Behebungen). Die Mängel N1 bis N4 lagen als
+ * `test.fail` vor und sind behoben; die Fälle prüfen jetzt den Soll-Zustand.
+ */
+const ON = process.env.VITE_TRAINING_PLAN === 'on'
+type Finish = { rpe: number | null; minutes: number | null; feedback: number | null; pain: boolean }
+const NOTHING: Finish = { rpe: null, minutes: null, feedback: null, pain: false }
+const store = (page: Page): Promise<Any> => page.evaluate((k) => JSON.parse(localStorage.getItem(k)!), STORE)
+const withFinish = (finish: Partial<Finish>, extra: Any = {}, ago = 60_000) => {
+  const u = runningUnit(Date.now() - ago)
+  return { ...u, ...extra, data: { ...u.data, finish: { ...NOTHING, ...finish }, ...(extra.data ?? {}) } }
+}
+const allowPainNotes = (page: Page) => page.evaluate(() => localStorage.setItem('kydon.sensitive.consent.v1', JSON.stringify({ state: 'granted', kind: 'self', pending: false, ageConfirmed: true, email: null, at: '2026-10-13T09:00:00.000Z', version: '2026-10-13' })))
+/** Bestand mit Plan und laufender Einheit, danach die Adresse der Einheit. */
+async function held(page: Page, unit: Any, blocks: Any[] = [planToday(true)], path = unitPath) {
+  await openGuest(page)
+  await allowPainNotes(page)
+  await putBlocks(page, blocks)
+  await put(page, ACTIVE, unit)
+  await page.goto(path)
+}
+const painSaved = async (page: Page) => (await allBlocks(page)).some((b: Any) => b.completions.some((c: Any) => c.pain))
+
+test.describe('17 «Sätze sichern und beenden», Bau off', () => {
+  test.skip(PLAN_ON, 'nur Bau off')
+
+  for (const pain of [false, true]) for (const feedback of [null, 5]) for (const rpe of [null, 8]) {
+    test(`Schmerz ${pain}, Rückmeldung ${feedback}, Anstrengung ${rpe}: zweimal getippt, einmal gesichert, nichts erfunden`, async ({ page }) => {
+      await held(page, withFinish({ pain, feedback, rpe }))
+      await page.getByTestId('unit-save').dblclick()
+      const report = pain || feedback != null
+      if (report && rpe == null) {
+        expect((await active(page)).data.sets).toHaveLength(2)
+        await page.getByTestId('unit-save-rpe-3').dblclick()
+      }
+      await expect.poll(() => active(page)).toBeNull()
+      await page.waitForTimeout(300)
+      const a = await athlete(page)
+      expect(a.workouts).toHaveLength(1)
+      expect(a.workouts[0].exercises[0].sets.map((s: Any) => [s.weightKg, s.reps, s.rir])).toEqual([[100, 5, 2], [100, 5, 2]])
+      const diary = a.diary.flatMap((d: Any) => d.sessions)
+      expect(diary).toHaveLength(1)
+      const want = rpe ?? (report ? 3 : null)
+      expect(diary[0].rpe ?? null).toBe(want)
+      const done = a.trainingBlocks[0].completions
+      expect(done).toHaveLength(report ? 1 : 0)
+      if (report) expect(done[0]).toMatchObject({ pain, feedback, rpe: want, sessionId: 's-heute' })
+    })
+  }
+
+  test('Neuladen mitten in der Frage nach der Anstrengung: Sätze und Beschwerden sind noch da', async ({ page }) => {
+    await held(page, withFinish({ pain: true }))
+    await page.getByTestId('unit-save').click()
+    await expect(page.getByTestId('unit-save-rpe-3')).toBeVisible()
+    await page.reload()
+    await expect(page.getByTestId('unit-save-rpe-3')).toHaveCount(0)
+    expect((await active(page)).data).toMatchObject({ finish: { pain: true }, sets: [{}, {}] })
+    await page.getByTestId('unit-save').click()
+    await page.getByTestId('unit-save-rpe-3').click()
+    await expect.poll(() => painSaved(page)).toBe(true)
+    await page.reload()
+    expect((await athlete(page)).workouts).toHaveLength(1)
+  })
+
+  test('Ohne Netz, mit Beschwerden und ohne Anstrengung: nichts geht verloren', async ({ page, context }) => {
+    await openGuest(page)
+    await allowPainNotes(page)
+    await putBlocks(page, [planToday(true)])
+    await page.evaluate(() => navigator.serviceWorker.ready)
+    await page.reload()
+    await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller)), { timeout: 60_000 }).toBe(true)
+    await put(page, ACTIVE, withFinish({ pain: true, feedback: 4 }))
+    await context.setOffline(true)
+    await page.goto(unitPath)
+    await page.getByTestId('unit-save').click()
+    await page.getByTestId('unit-save-rpe-9').click()
+    await expect.poll(() => active(page)).toBeNull()
+    await page.reload()
+    const a = await athlete(page)
+    expect(a.trainingBlocks[0].completions).toEqual([expect.objectContaining({ pain: true, feedback: 4, rpe: 9 })])
+    expect(a.workouts).toHaveLength(1)
+  })
+
+  test('Anderer Athlet gewählt: Sätze und Beschwerden landen bei der Person der Einheit', async ({ page }) => {
+    await openGuest(page)
+    await allowPainNotes(page)
+    const s = await store(page)
+    s.role = 'coach'
+    Object.assign(s.athletes[0], { id: 'erste', name: 'Erste Person', isSelf: false, trainingBlocks: [planToday(true)] })
+    s.athletes.push({ ...structuredClone(s.athletes[0]), id: 'zweite', name: 'Zweite Person', trainingBlocks: [] })
+    s.activeAthleteId = 'zweite'
+    await put(page, STORE, s)
+    await put(page, ACTIVE, withFinish({ pain: true, rpe: 7 }, { athleteId: 'erste' }))
+    await page.goto('/plan/uhr')
+    await expect(page.getByTestId('workout-conflict')).toContainText('Erste Person')
+    await page.getByTestId('unit-save').dblclick()
+    await expect.poll(async () => (await store(page)).athletes.map((a: Any) => [a.id, a.workouts.length, a.trainingBlocks.flatMap((b: Any) => b.completions).map((c: Any) => c.pain)])).toEqual([['erste', 1, [true]], ['zweite', 0, []]])
+  })
+
+  test('Planeinheit gelöscht: die Sätze sind gesichert', async ({ page }) => {
+    await held(page, withFinish({ pain: true, rpe: 7 }), [], '/plan/uhr')
+    await page.getByTestId('unit-save').click()
+    await expect.poll(async () => (await athlete(page)).workouts.length).toBe(1)
+  })
+
+  test('Planeinheit gelöscht: Beschwerden gehen nicht still verloren', async ({ page }) => {
+    await held(page, withFinish({ pain: true, rpe: 7 }), [], '/plan/uhr')
+    await expect(page.getByTestId('unit-save-report')).toContainText('nicht verloren')
+    await page.getByTestId('unit-save').click()
+    await expect.poll(async () => (await athlete(page)).workouts.length).toBe(1)
+    const a = await athlete(page)
+    // Ohne Planeinheit gibt es kein Feld im Bestand: die Meldung bleibt auf dem Gerät (`kydon.workout.reports.v1`).
+    const kept = await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.workout.reports.v1') ?? '[]'))
+    expect(a.workouts.length === 1 && kept.map((r: Any) => r.pain)).toEqual([true])
+    await expect(page.getByTestId('forgotten-report')).toContainText('nur auf diesem Gerät')
+  })
+
+  test('Termin schon erledigt: Beschwerden der zweiten Einheit gehen nicht still verloren', async ({ page }) => {
+    const done = { sessionId: 's-heute', day: isoDay(0), diarySessionId: null, rpe: 7, durationMin: 60, sets: [], feedback: null, pain: false, avgHr: null, maxHr: null, planDay: isoDay(0), swaps: [] }
+    await held(page, withFinish({ pain: true, rpe: 7 }), [{ ...planToday(true), completions: [done] }], '/plan/uhr')
+    await page.getByTestId('unit-save').click()
+    await expect.poll(async () => (await athlete(page)).workouts.length).toBe(1)
+    expect(await painSaved(page)).toBe(true)
+  })
+
+  test('Hinweistext widerspricht sich bei Beschwerden nicht (bleibt offen / gilt als erledigt)', async ({ page }) => {
+    await held(page, withFinish({ pain: true }))
+    const box = page.getByTestId('unit-unfinished')
+    await expect(box).toContainText('gilt im Plan als erledigt')
+    await expect(box).not.toContainText('bleibt im Plan offen')
+  })
+
+  test('Beschwerden ohne abgehakten Satz: auch im Konflikt gibt es einen Weg zum Sichern', async ({ page }) => {
+    await held(page, withFinish({ pain: true, rpe: 7 }, { data: { sets: [] } }), [planToday(true)], '/plan/uhr')
+    await expect(page.getByTestId('workout-conflict')).toBeVisible()
+    await expect(page.getByTestId('unit-save')).toBeVisible({ timeout: 3_000 })
+  })
+
+  test('Uhr aus der Einheit läuft: anderswo kein Sichern, das die Uhr verschluckt; zurück und speichern verliert nichts', async ({ page }) => {
+    await held(page, withFinish({ pain: true, rpe: 7 }), [planToday(true)], `/plan/uhr?back=${encodeURIComponent(unitPath)}`)
+    await page.getByTestId('clock-preset-intervals').click()
+    await page.getByTestId('clock-start').click()
+    await expect(page.getByTestId('clock-run')).toBeVisible()
+    expect((await active(page)).parent.data.sets).toHaveLength(2)
+    await page.goto('/plan/lauf')
+    await expect(page.getByTestId('workout-conflict')).toBeVisible()
+    await expect(page.getByTestId('unit-save')).toHaveCount(0)
+    await page.goto('/plan/uhr')
+    await expect(page.getByTestId('clock-run')).toBeVisible()
+    await page.getByTestId('clock-pause').click()
+    await page.getByTestId('clock-finish').click()
+    await page.getByTestId('finish-rounds').fill('2')
+    await page.getByTestId('finish-rpe-6').click()
+    await page.getByTestId('finish-save').click()
+    await expect.poll(async () => (await sessions(page)).length).toBe(1)
+    expect((await active(page)).data).toMatchObject({ finish: { pain: true }, sets: [{}, {}] })
+    await page.goto(unitPath)
+    await page.getByTestId('unit-save').click()
+    await expect.poll(() => painSaved(page)).toBe(true)
+    expect(await sessions(page)).toHaveLength(2)
+  })
+
+  test('Zuvor angesehene Einheit (data.units) mit Beschwerden: gesichert wird nur die laufende', async ({ page }) => {
+    const other = { logger: null, finish: { ...NOTHING, pain: true } }
+    await held(page, withFinish({ rpe: 7 }, { data: { units: { 's-anders|x': other } } }))
+    await page.getByTestId('unit-save').click()
+    await expect.poll(() => active(page)).toBeNull()
+    test.info().annotations.push({ type: 'Befund', description: `Beschwerden der anderen Einheit gespeichert: ${await painSaved(page)}` })
+    expect((await athlete(page)).workouts).toHaveLength(1)
+  })
+})
+
+test.describe('18 Drei Stunden ohne Eingabe, Beschwerden waren angekreuzt', () => {
+  const done = (n: number) => ({ sessionId: 's-heute', day: isoDay(n), diarySessionId: null, rpe: 5, durationMin: 60, sets: [], feedback: 1, pain: false, avgHr: null, maxHr: null, planDay: isoDay(n), swaps: [] })
+  const own = () => ({ ...planToday(false), startDay: isoDay(-14), completions: [done(-7)] })
+  const auto = async (page: Page) => {
+    await held(page, withFinish({ pain: true, feedback: 1, rpe: 7 }, {}, 4 * 3_600_000), [own()], '/')
+    await expect(page.getByTestId('forgotten-notice')).toBeVisible()
+    expect((await athlete(page)).workouts).toHaveLength(1)
+  }
+
+  test('Beschwerden bleiben erhalten', async ({ page }) => {
+    await auto(page)
+    expect(await painSaved(page)).toBe(true)
+  })
+
+  test('Die Meldung sagt, was mit den Beschwerden geschah', async ({ page }) => {
+    await auto(page)
+    await expect(page.getByTestId('forgotten-notice')).toContainText(/Beschwerden|Schmerz/, { timeout: 3_000 })
+  })
+
+  test('Danach bleibt «+10 %» gesperrt', async ({ page }) => {
+    await auto(page)
+    await page.goto('/plan/block')
+    await page.getByTestId('own-adjust-10').click()
+    const outcome = page.locator('[data-testid="own-adjust-blocked"], [data-testid="own-adjust-preview"]')
+    await outcome.first().waitFor()
+    test.info().annotations.push({ type: 'Befund', description: await outcome.first().innerText() })
+    // Die Sperrmeldung steht in der Vorschau-Box: nach ihr selbst fragen, nicht nach dem ersten Treffer.
+    await expect(page.getByTestId('own-adjust-blocked')).toBeVisible({ timeout: 1_000 })
+  })
+
+  test('Gegenprobe: dieselbe Angabe als Erledigung gespeichert sperrt «+10 %»', async ({ page }) => {
+    await openGuest(page)
+    await allowPainNotes(page)
+    await putBlocks(page, [{ ...own(), completions: [done(-7), { ...done(0), pain: true }] }])
+    await page.goto('/plan/block')
+    await page.getByTestId('own-adjust-10').click()
+    await expect(page.getByTestId('own-adjust-blocked')).toBeVisible()
+  })
+
+  test('Vorschau: nach dem Verlust schlägt die App keine Steigerung vor', async ({ page }) => {
+    test.skip(!PREVIEW, 'Vorschläge gibt es nur in der Vorschau')
+    await openGuest(page)
+    await allowPainNotes(page)
+    await putBlocks(page, [{ ...own(), completions: [done(-7), done(-5)] }])
+    await put(page, ACTIVE, withFinish({ pain: true, rpe: 7 }, {}, 4 * 3_600_000))
+    await page.goto('/')
+    await expect(page.getByTestId('forgotten-notice')).toBeVisible()
+    await page.goto('/plan/block')
+    await expect(page.getByTestId('own-adjust-panel')).toBeVisible()
+    await page.waitForTimeout(1_000)
+    test.info().annotations.push({ type: 'Befund', description: await page.getByTestId('own-adjust-panel').innerText() })
+    await expect(page.getByTestId('own-adjust-suggested')).toHaveCount(0)
+  })
+})
+
+/**
+ * Vier Stellen im ausgelieferten Bestand geändert: zwei Gruppen dürfen eine
+ * Stufe tragen, die VO2-Gruppe gilt als gross genug, und die Griffkraft zählt
+ * mit den Kilogramm auf die Relativkraft. Ohne diese Eingriffe hat keine
+ * HYROX-Person je eine offene Lücke (nächster Fall).
+ */
+async function freeReferences(page: Page) {
+  const hit = [0, 0, 0, 0]
+  await page.route('**/assets/*.js', async (route) => {
+    const got = await route.fetch().then(async (response) => ({ response, body: await response.text() })).catch(() => null)
+    if (!got) return void (await route.abort().catch(() => {}))
+    let body = got.body
+    const swaps: [RegExp, string][] = [
+      [/(international_bevoelkerung:\s*)(["'`])orientierung\2/, '$1$2stufe$2'],
+      [/(vo2_fahrrad:\s*)(["'`])orientierung\2/, '$1$2stufe$2'],
+      [/(vo2_fahrrad:\s*\(?\w+\)?\s*=>\s*)(\w+\.geschlecht)/, '$1!0?500:$2'],
+      [/(relative_strength:\s*)(["'`])grip_relative\2/, '$1$2gripKg$2'],
+    ]
+    swaps.forEach(([from, to], i) => { const next = body.replace(from, to); if (next !== body) hit[i]++; body = next })
+    await route.fulfill({ response: got.response, body })
+  })
+  return () => expect(hit.every((n) => n > 0), `Eingriffe: ${hit}`).toBe(true)
+}
+/** HYROX, 62 Jahre, je zwei Messungen Griffkraft und VO2max weit unter der Mitte. */
+async function hyroxGaps(page: Page) {
+  const s = await store(page)
+  const a = s.athletes.find((x: Any) => x.id === s.activeAthleteId)
+  const base = a.results[0]
+  Object.assign(a.profile, { disciplineId: 'hyrox', sex: 'male', birthDate: '1964-03-01', trainingAgeYears: 9, maxHr: 165 })
+  const mk = (testSlug: string, ago: number, values: Any, method: string | null) => ({ ...base, id: crypto.randomUUID(), testSlug, score: Object.values(values)[0], values, metrics: values, performedAt: new Date(Date.now() - ago * 86_400_000).toISOString(), assessmentId: null, sex: 'male', ageYears: 62, protocol: { ...base.protocol, version: null, method } })
+  a.results = [3, 30].flatMap((n) => [mk('grip_strength', n, { gripKg: 34, posture: 1 }, null), mk('vo2max_ergospirometry', n, { vo2max_ml_kg_min: 29 }, 'cycle_ergometer')])
+  await put(page, STORE, s)
+}
+
+test.describe('19 /plan/neu mit Kraft und Ausdauer zugleich', () => {
+  test('Mit freigegebenen Vergleichen: Einheiten für beides und der Hinweis zu Nr. 31 und 34, nur in der Vorschau', async ({ page }) => {
+    const check = await freeReferences(page)
+    await openDemo(page)
+    await hyroxGaps(page)
+    await page.goto('/plan/neu')
+    if (!PLAN_ON) return void (await expect(page.getByTestId('plan-preview')).toHaveCount(0))
+    await expect(page.getByTestId('plan-preview')).toBeVisible()
+    check()
+    test.info().annotations.push({ type: 'Befund', description: (await page.getByTestId('plan-preview').innerText()).slice(0, 1500) })
+    if (ON) {
+      await expect(page.getByTestId('plan-none')).toBeVisible()
+      await expect(page.locator('[data-testid^="plan-method-"]')).toHaveCount(0)
+      return
+    }
+    for (const id of ['running_strength', 'concurrent']) {
+      await expect(page.getByTestId(`plan-method-${id}`)).toBeVisible()
+      await page.getByTestId(`plan-method-${id}-toggle`).click()
+      await expect(page.getByTestId(`plan-method-${id}`)).toContainText('Wissenschaftlich untersucht')
+      await expect(page.getByTestId(`plan-method-${id}`).getByRole('link').first()).toBeVisible()
+    }
+  })
+
+  test('Mit dem Bestand, wie er ausgeliefert ist: dieselben Messwerte ergeben keine Einheit, also keinen Hinweis', async ({ page }) => {
+    test.skip(!PLAN_ON, 'Bildschirm gesperrt')
+    await openDemo(page)
+    await hyroxGaps(page)
+    await page.goto('/plan/neu')
+    await expect(page.getByTestId('plan-no-gap')).toBeVisible()
+    await expect(page.locator('[data-testid^="plan-session-"]')).toHaveCount(0)
+    await expect(page.locator('[data-testid^="plan-method-"]')).toHaveCount(0)
+  })
+})
+
+test.describe('20 Eingebaute Methoden und Messverfahren', () => {
+  const CLASS = /Wissenschaftlich (untersucht|belegt)|Praxisorientierte Trainingsmethode|Individuell konfigurierbar|Experimentell/
+  test('Nr. 13: Test und Übungen tragen keine Methodenklasse', async ({ page }) => {
+    await openGuest(page)
+    for (const path of ['/tests/agility_505', '/plan/uebungen/EX_SPD_090_5_10_5_SHUTTLE_RUN', '/plan/uebungen/EX_SPD_091_REAKTIVE_AGILITAT']) {
+      await page.goto(path)
+      await expect(page.locator('main')).toContainText(/505|5-10-5|[Rr]eaktiv/)
+      await expect(page.locator('main'), path).not.toContainText(CLASS)
+    }
+  })
+
+  test('Nr. 71, 82 (beide Beine), 83 in einem Training: neu geladen, gespeichert, im Verlauf, nach Neuladen', async ({ page }) => {
+    await openGuest(page)
+    await openFree(page, [['stütz an ringen', 'EX_BW_129_RINGSTUTZ_HALTEN'], ['schwungbein', 'EX_MOB_130_HURDEN_SCHWUNGBEIN'], ['nachziehbein', 'EX_MOB_131_HURDEN_NACHZIEHBEIN'], ['arabesque', 'EX_MOB_132_AKTIVE_ARABESQUE']])
+    await page.getByTestId('free-build-start').click()
+    await page.getByTestId('setlog-stage-close').click()
+    for (const i of [0, 1, 2, 3]) {
+      await page.locator(['reps', 'durationS'].map((f) => `input[data-testid="setlog-${i}-0-${f}"]`).join(', ')).first().fill(String(11 + i))
+      await page.getByTestId(`setlog-tick-${i}-0`).click()
+    }
+    await expect.poll(async () => (await active(page))?.data?.sets?.length).toBe(4)
+    await page.reload()
+    await saveFree(page)
+    await page.goto('/training')
+    await page.reload()
+    const log = (await athlete(page)).workouts
+    expect(log).toHaveLength(1)
+    expect(log[0].exercises.map((x: Any) => x.sets.map((s: Any) => s.reps ?? s.durationS))).toEqual([[11], [12], [13], [14]])
+    expect(log[0].exercises.map((x: Any) => x.customName).join(' ')).toMatch(/Ring.*Schwungbein.*Nachziehbein.*Arabesque/)
+    await expect(page.getByTestId('training-list')).toContainText(log[0].title)
+  })
+})
+
+test('21 Trainingsschwerpunkt je Achse: was Analyse und Bericht von sich aus nennen', async ({ page }) => {
+  const check = await freeReferences(page)
+  await openDemo(page)
+  await hyroxGaps(page)
+  const seen: Record<string, boolean> = {}
+  for (const path of ['/analyse', '/bericht']) {
+    await page.goto(path)
+    await page.waitForTimeout(1_500)
+    const text = await page.locator('main').innerText()
+    seen[path] = /Kraft am eigenen Körpergewicht|Progressive Belastungssteigerung|Aerobe Grundlage/.test(text)
+  }
+  check()
+  test.info().annotations.push({ type: 'Befund', description: JSON.stringify(seen) })
+  // Die Empfehlung zum Schwerpunkt nur in der Vorschau mit Vorschlags-Schalter, die Diagnose in jedem Bau.
+  expect(Object.values(seen)).toEqual(ADVICE ? [true, true] : [false, false])
+  await expect(page.locator('main')).toContainText(/Griffkraft|Kraft|Ausdauer/)
 })

@@ -35,6 +35,7 @@ import { REST_CHOICES, startWithCard } from '@/lib/workoutPrefs'
 import { localDay } from '@/domain/diary'
 import { isMinor } from '@/domain/minor'
 import { MAX_SETS_PER_EXERCISE } from '@/domain/setLog'
+import { useLockBlocks } from '@/features/plan/useLockBlocks'
 
 /**
  * Freies Training: Einheiten ohne Termin im Plan (`domain/freeSession.ts`).
@@ -270,7 +271,9 @@ function FreePlayer() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const location = useLocation()
-  const { data, trainingBlocks, logFreeSession, workouts, activeAthleteId } = useAppData()
+  const { data, logFreeSession, workouts, activeAthleteId } = useAppData()
+  // Für die Sperren: samt noch nicht gespeicherter Beschwerden.
+  const lockBlocks = useLockBlocks()
   const navState = location.state as { session?: StoredPlannedSession; camera?: boolean; warmParts?: number[] } | null
   const fromNav = navState?.session ?? null
   const [resumed] = useState(() => {
@@ -332,7 +335,7 @@ function FreePlayer() {
             exercises={exercises}
             planSubs={{}}
             minor={isMinor(data.profile.birthDate, localDay())}
-            blocks={trainingBlocks}
+            blocks={lockBlocks}
             canKeep={false}
             warmParts={warmParts}
             workouts={workouts}
