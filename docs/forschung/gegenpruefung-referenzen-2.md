@@ -124,3 +124,25 @@ Bildschirm, 19 Fälle deutsch und englisch: Es erscheint nur, was erscheinen dar
 Prüffälle der drei Varianten-Commits: 188 bestanden. Sieben Sprachdateien nach Teil 1 stimmig, auf bfc28ac8 nur en, fr und es geprüft.
 
 Klein: Der Hinweis zur Wiederholung beim Unterarmstütz spricht noch von «zwei verschiedenen Tests», es sind jetzt vier Abbruchregeln. 10RM mit 66 kg zeigt «zwischen Perzentil 50 und 70», obwohl die Tabelle P60 mit 65,8 kg kennt.
+
+# Zusammengeführter Stand cf56cab6
+
+23.12.2026, dieselbe unbeteiligte Sitzung. Enthält Teil 1 (cfd6e5bc) und die Zusatzvarianten (bfc28ac8).
+
+**Ergebnis: Ja zur Übernahme.** Die fünf Punkte gelten auch hier, kein geprüfter Eintrag hat sich beim Zusammenführen verändert. Gegenüber bfc28ac8: 596 auf 599 Einträge, drei neu, 12 geändert.
+
+| Neu oder geändert | Gegen das Original |
+|---|---|
+| Cooper-Test Finnland 2011 | Tab. 3: 2230, 6468, 1790 und 320 Männer, Summe 10 808. Daraus 20,6, 80,5 und 97,0 %: stimmt. Jahrgänge 1990 bis 1992, CC BY |
+| 2,4 km Singapur | Tab. 1: Grenzen 585, 643, 676 und 725 s, 212 631 Männer; Rangrichtung richtig. Sechs Runden, im Mittel 20,7 Jahre, CC BY |
+| 5-10-5, Volleyballerinnen | Tab. 2, ohne Knieschoner: 5,96 ± 0,35 s, 84 Personen, 12 bis 20 Jahre. Dreipunktstart, zuerst rechts, drei Versuche mit 30 s Pause, Lichtschranke: stimmt, CC BY |
+| Griffkraft mit 5 Jahren | nur noch Median 8 kg. Original: 6, 7, 8, 9, 10 bei 730 Beobachtungen der Jungen. Richtig, weil die Stufen nicht feiner sind als die Rundung |
+| Wingate, Hinweis | Die Quelle nennt weder Start noch Sitzhaltung: stimmt |
+
+Bildschirm, 13 Personen deutsch und englisch: 2,4 km nur bei dieser Angabe (nicht bei 1,5 Meilen, ohne Angabe oder bei Frauen), das Tempo rechnet mit 2400 m. 5-10-5 nur mit Lichtschranke, passendem Start und Volleyball. Keine Stufe, kein Viertelwort.
+Typprüfung und sieben Sprachdateien ohne Befund, betroffene Prüfdateien: 324 bestanden. Die ganze Suite lief hier nicht.
+
+Kein Hindernis, aber zu klären:
+
+1. **Cooper-Test 2011 erscheint nie.** Für 18 bis 21 Jahre steht der Eintrag in der Auswahl an zweiter Stelle, der Bildschirm zeigt nur die erste: Jahrgang 1981, 1629 Männer, ohne die Langsamsten. Die Gruppe von 2011 ist neuer, grösser und schliesst die Langsamsten ein. Vorschlag: Reihenfolge tauschen.
+2. **Altersgrenzen als Annahme.** Beim 2,4-km-Lauf ist «18 bis 24» eine Annahme von KYDON. Am Bildschirm steht das nicht, nur das mittlere Alter. Bei FMS führte eine fehlende Altersspanne zum Wegfall. Mehrere ältere Einträge haben ebenfalls gesetzte Grenzen. Vorschlag: eine Regel für alle, mindestens ein Satz am Vergleich.
