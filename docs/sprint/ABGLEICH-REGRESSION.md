@@ -324,8 +324,8 @@ Je ein Lauf, Stand 05:10 UTC.
 | Teil | ohne Migration | mit Migration |
 |---|---|---|
 | Gesundheit und Konten (mit W4) | 79 von 79 | 79 von 79 |
-| Regression, Abmelden, Rechte | 56 von 56 | läuft |
-| Abgleich | 39 von 39 | folgt |
+| Regression, Abmelden, Rechte | 56 von 56 | abgebrochen, neuer Stand |
+| Abgleich | 39 von 39 | nicht gelaufen, neuer Stand |
 | alte App Schema 51 daneben | nicht gelaufen | 10 von 10 |
 | alte App Schema 42 daneben | nicht gelaufen | 5 grün, 3 rot: E6, E8, S7 (wie an `3e8bc32d`); A1 bis A3 siehe oben |
 
@@ -350,6 +350,25 @@ die Functions **nach** einer gültigen Anmeldung tun, ist damit nicht geprüft.
 Die lokale Schnittstelle beantwortet Voranfragen selbst und verdeckt den Fehler. Reicht der gehostete Dienst sie
 an die Functions weiter, scheitern dort heute «Konto löschen», Bezahlen, Abo verwalten, Tarifwechsel und
 Textvorschläge; gemessen ist das nicht.
+
+### Stand `df2e758e`: voller Satz
+
+Schlusslauf am 23.12., 05:00 bis 06:28 UTC, je **ein** Lauf. Alle Migrationen zweimal eingespielt. «Ohne» heisst nur ohne `20261222150000`.
+
+| Teil | ohne Migration | mit Migration |
+|---|---|---|
+| Gesundheit, Konten, Hinweise (mit W4) | 83 von 83 | 82 von 83, siehe Z4 |
+| Regression, Abmelden, Rechte, Kopfzeile | 57 von 57 | 57 von 57 |
+| Abgleich | 39 von 39 | 39 von 39 |
+| Schema 51 neben der neuen App | nicht gelaufen | 10 von 10 |
+| Alte App (Schema 42) neben der neuen | nicht gelaufen | 18 von 21; rot E6, E8, S7 wie bekannt, A1 bis A6 grün |
+
+**Z4 war ein Fehler des Prüffalls, nicht der App.** Er suchte den Hinweis nur im Hauptbereich; seit f0038e51 steht er im
+Vollbild. Berichtigt und verschärft: Z1 bis Z4 danach 4 von 4. Übersprungen sind die Fälle, die einen besonderen Aufbau
+brauchen und getrennt laufen.
+
+Ohne die Spalte aus `20261222130000` läuft die App ebenfalls: Widerrufsfälle 11 von 11, ein Lauf.
+Stripe, die Functions nach gültiger Anmeldung und der gehostete Dienst sind hier nicht geprüft.
 
 ## Alte App-Fassungen: welche Geräte übrig bleiben, und ob der Server sie abweisen kann
 
@@ -399,6 +418,8 @@ Grenzen:
   Abweisung ist nicht gemessen.
 
 ### Vorschlag
+
+Weitergeführt in [KONZEPT-ALTE-FASSUNGEN.md](KONZEPT-ALTE-FASSUNGEN.md); dort gilt der neuere Stand.
 
 1. **Die erste neue Fassung schickt mit jeder Anfrage ihre Schemanummer mit.** Erledigt mit `f8f91e45`:
    «kydon-schema/53» in `X-Client-Info`, kein eigener Kopf. Das ist die einzige Angabe, an der der Server alte Fassungen sicher erkennt; in `health_entries` steht keine Fassung.

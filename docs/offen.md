@@ -46,6 +46,17 @@ Stand: 23. Dezember 2026
 | Hängt die kleine Startdatei `theme-init.js`, startet die App nicht. Abhilfe wäre, sie mit Prüfsumme in die Seite zu schreiben; das ändert die Sicherheitskopfzeile (`public/_headers`) | Betreiber |
 | Vier Punktwerte ohne Quelle (Griff, Laufökonomie, Radschwelle, Schwimmtechnik): behalten oder ausblenden? | Betreiber |
 | Alte App (fcb5f5c8): Dort gelöschte Befunde kehren nach dem Aktualisieren zurück (A1), ebenso nach einem Widerruf (A3) | P0, vor der Auslieferung |
+
+## Stand 23.12.: Datenbank, Aufbewahrung, alte Fassungen
+
+| Offen | Wartet auf |
+|---|---|
+| Migrationen einspielen, nichts ist eingespielt: [Einspielanleitung](sprint/MIGRATIONEN-EINSPIELEN.md). `…140000` und `…150000` fehlen noch in der Sammeldatei | Koordination (Sammeldatei), dann Freigabe des Betreibers |
+| Neue App meldet eine Abweisung wegen alter Fassung als «Verbindung oder Server» (V8). Muss vor der ersten Auslieferung hinein | Koordination |
+| Alte Fassungen abweisen: [Konzept](sprint/KONZEPT-ALTE-FASSUNGEN.md), Schwelle für den Beginn | Betreiber, nach der Auslieferung |
+| 90 Tage Aufbewahrung: [Bewertung](sprint/AUFBEWAHRUNG-90-TAGE.md). Ein gelöschter Laborbefund kommt vom Gerät zurück, das länger weg war (R2); Messungen und Tagebuch nicht | Rechtsprüfung, danach Umbau |
+| Migrationen rufen fest die Produktionsadresse auf (fünf Zeitpläne): in jedem Zweitprojekt abschalten, später aus der Einstellung lesen | Entwicklung |
+
 ## Zur Kenntnis des Betreibers: Lastvergleiche nur bei vollständigen Angaben
 
 Verhaltensänderung: Lastsprung, Belastungsverhältnis, Monotonie, Strain und die

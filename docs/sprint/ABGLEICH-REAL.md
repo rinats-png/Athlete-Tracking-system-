@@ -169,6 +169,10 @@ ankommender Widerruf räumt die Kategorie nicht.
 
 ## Wiederholen
 
+**Nach jedem Neuaufbau zuerst:** Die Migrationen legen fünf Zeitpläne an, die fest die Produktionsadresse der Function `push`
+aufrufen. Abschalten mit `select cron.unschedule(jobid) from cron.job where command like '%http_post%';`. Auf diesem Stack liefen
+sie bis zum 23.12. mit, ohne gültiges Geheimnis. Die noch belegten 56 Versuche scheiterten vor dem Senden; ältere sind nicht mehr nachweisbar.
+
 Skripte: `tests/real/` (eigene Endung `*.real.ts`, laufen im gewöhnlichen Prüflauf nicht mit). Schlüssel nur aus der Umgebung.
 
 1. Lokalen Stack starten (`npx supabase start`), alle Migrationen einspielen.
