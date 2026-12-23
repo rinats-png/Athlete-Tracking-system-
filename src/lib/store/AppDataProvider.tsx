@@ -5,7 +5,7 @@ import { isEstimatedMax } from '@/domain/protocolMatch'
 import { coachTarget, ownProfileOf, type Area } from '@/domain/accountAreas'
 import { isOwnProfile } from '@/domain/athleteName'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { backupNow, clearBackup, clearBackupNewer, clearRestorePoints, dropPendingBackup, dropRestorePoint, isBackupNewer, keepMarkRoom, lastRestorePoint, markBackupNewer, recoverFromBackup, scheduleBackup, writeRestorePoint } from './backup'
+import { backupNow, clearBackup, clearBackupNewer, clearRestorePoints, dropPendingBackup, dropRestorePoint, isBackupNewer, lastRestorePoint, onBackupNewer, recoverFromBackup, scheduleBackup, writeRestorePoint } from './backup'
 import { backupReminder, type BackupReminder } from '@/domain/backupReminder'
 import { buildDemoData, repairDemoTexts } from '@/data/demoSeed'
 import { deriveMetrics, primaryValue } from '@/lib/metrics/derive'
@@ -503,6 +503,8 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
    * den Leerzustand erscheinen und würde das Layout verschieben, sobald er
    * eintrifft; genau darauf gehen Fehlklicks zurück.
    */
+  /** Der Speichertext vor dem Laden: Das schreibt einen älteren Bestand schon um. */
+  const [startRaw] = useState(readRaw)
   const [initial] = useState(() => loadData())
   const [store, setStore] = useState<StoredData>(() =>
     mode === 'demo' ? (countResults(initial.data) === 0 ? buildDemoData() : repairDemoTexts(initial.data)) : initial.data,
@@ -536,6 +538,13 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
     return ok
   }, [])
 
+  const adoptData = useCallback((theirs: StoredData) => {
+    const activeId = storeRef.current.activeAthleteId
+    const data = theirs.athletes.some((a) => a.id === activeId) ? { ...theirs, activeAthleteId: activeId } : theirs
+    storeRef.current = data
+    setStore(data)
+  }, [])
+
   /**
    * Den von einem anderen Tab geschriebenen Stand übernehmen (R11.6). Der
    * aktive Athlet bleibt der dieses Tabs: eine Messung darf nicht bei der
@@ -563,11 +572,8 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
     // Unlesbares nicht übernehmen — und nichts darüberschreiben, was dieser
     // Tab nicht gelesen hat: lieber der eigene, bekannte Stand.
     if (outcome.absent || outcome.unavailable) return
-    const activeId = storeRef.current.activeAthleteId
-    const data = outcome.data.athletes.some((a) => a.id === activeId) ? { ...outcome.data, activeAthleteId: activeId } : outcome.data
-    storeRef.current = data
-    setStore(data)
-  }, [])
+    adoptData(outcome.data)
+  }, [adoptData])
 
   /**
    * Der Stand, auf dem ein Schreibvorgang aufbaut. Das `storage`-Ereignis
@@ -592,14 +598,15 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
     if (initial.unavailable) return
     // Lag ein Eintrag vor, ist er die Wahrheit — auch ein leerer. Sonst
     // überschriebe eine alte Sicherung einen absichtlich geleerten Bestand.
-    // AUSNAHME: die Marke sagt, dass der localStorage zuletzt nicht mehr
-    // speichern konnte (Quote voll) und die Zweitschrift den neueren Stand
-    // trägt (backup.ts, R11.7). Ein Bestand aus einer neueren Fassung bleibt
-    // in jedem Fall unangetastet.
-    const newer = !initial.absent && !initial.locked && isBackupNewer()
-    if (!initial.absent && !newer) return keepMarkRoom()
+    // AUSNAHME: der localStorage konnte zuletzt nicht mehr speichern (Quote
+    // voll), und die Zweitschrift trägt den neueren Stand (backup.ts, R11.7).
+    // Ein Bestand aus einer neueren Fassung bleibt in jedem Fall unangetastet.
+    if (!initial.absent && initial.locked) return
     let abgebrochen = false
-    void recoverFromBackup().then((recovery) => {
+    void (async () => {
+      const newer = !initial.absent && (await isBackupNewer(startRaw))
+      if (abgebrochen || (!initial.absent && !newer)) return
+      const recovery = await recoverFromBackup()
       if (abgebrochen) return
       if (!recovery) {
         if (newer) clearBackupNewer()
@@ -617,11 +624,13 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       // «Wiederhergestellt» heisst: der Gerätespeicher war geräumt. Bei der
       // vollen Quote war er das nicht — dort steht der Speicherhinweis.
       if (!newer) setRecoveredAt(recovery.savedAt)
-      if (persist(recovery.data)) {
-        clearBackupNewer()
-        keepMarkRoom()
-      } else if (!isWriteLocked()) setStorageBlocked(true)
-    })
+      if (persist(recovery.data)) clearBackupNewer()
+      else if (!isWriteLocked()) {
+        setStorageBlocked(true)
+        // Das Laden kann den Text im localStorage umgeschrieben haben: Der Vermerk muss den nennen, der jetzt dasteht.
+        void backupNow(recovery.data)
+      }
+    })()
     return () => {
       abgebrochen = true
     }
@@ -658,8 +667,20 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
     return () => window.removeEventListener('storage', onStorage)
   }, [adoptExternal])
 
-  /** Zählt Schreibvorgänge, damit ein spät fertiger Rückfall keine veraltete Marke setzt. */
-  const writeGen = useRef(0)
+  /** Dasselbe, wenn der andere Tab nur noch in die Zweitschrift schreiben konnte (voller Speicher, backup.ts). */
+  useEffect(() => {
+    if (mode === 'demo') return
+    return onBackupNewer(() => {
+      const before = latest()
+      void (async () => {
+        if (isWriteLocked() || !(await isBackupNewer(readRaw()))) return
+        const recovery = await recoverFromBackup()
+        // Wurde hier in genau diesem Augenblick selbst etwas eingetragen, gilt das: zusammenführen kann das nur der Abgleich.
+        if (recovery && storeRef.current === before) adoptData(recovery.data)
+      })()
+    })
+  }, [mode, latest, adoptData])
+
   const commitStore = useCallback(
     (next: StoredData, options?: { plain: true }): boolean => {
       // Was eine Handlung gelöscht hat, bekommt hier seine Löschmarke. Der
@@ -671,16 +692,13 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       // gespeichert (localStore.ts) — das ist kein voller Speicher, und die
       // Zweitschrift darf ihn ebenso wenig ersetzen.
       if (isWriteLocked()) return false
-      const gen = ++writeGen.current
       if (!persist(next)) {
         setStorageBlocked(true)
         // Der localStorage hält jetzt einen ÄLTEREN Stand. Die Zweitschrift
-        // wird sofort geschrieben und, sobald sie ihn hat, als neuer markiert —
+        // wird sofort geschrieben und trägt den Vermerk, dass sie neuer ist —
         // sonst ginge diese Eingabe beim nächsten Start verloren (backup.ts).
         if (mode !== 'demo') {
-          void backupNow(next).then((ok) => {
-            if (ok && gen === writeGen.current) markBackupNewer()
-          })
+          void backupNow(next)
         }
         return false
       }
@@ -689,7 +707,6 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       // Vergangenheit (R11.6).
       setStorageBlocked(false)
       clearBackupNewer()
-      keepMarkRoom()
       // Die Zweitschrift läuft nebenher: sie darf die Eingabe nicht bremsen,
       // und ihr Scheitern ist kein Fehler der Sitzung. Gedrosselt — Folgen
       // von Änderungen (Tippen in einer Notiz) klonen den Bestand nur einmal

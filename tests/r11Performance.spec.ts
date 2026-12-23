@@ -179,6 +179,22 @@ test.describe('R11.7 Trainingslog mit 1 000 Einheiten', () => {
   })
 })
 
+/** In der Seite: den localStorage auffüllen, bis nichts mehr passt; danach `frei` Zeichen Luft lassen. */
+function auffuellen(frei: number) {
+  let text = localStorage.getItem('r11.filler') ?? ''
+  for (let schritt = 1 << 22; schritt >= 1; schritt = Math.floor(schritt / 2)) {
+    for (;;) {
+      try {
+        localStorage.setItem('r11.filler', text + 'x'.repeat(schritt))
+        text += 'x'.repeat(schritt)
+      } catch {
+        break
+      }
+    }
+  }
+  if (frei) localStorage.setItem('r11.filler', text.slice(frei))
+}
+
 test.describe('R11.7 Zweitschrift und Speichergrenze', () => {
   test('schnelles Tippen: die Zweitschrift bekommt den letzten Stand nachgereicht', async ({ page }) => {
     const { data } = buildPerfData({ workouts: 100 })
@@ -227,8 +243,7 @@ test.describe('R11.7 Zweitschrift und Speichergrenze', () => {
       }
       return lo + 1
     })
-    // Rest bis auf rund 120 Zeichen füllen: die Marke (≈ 45) passt noch, der
-    // Eintrag (≈ 300) nicht.
+    // Rest bis auf rund 120 Zeichen füllen: der Eintrag (≈ 300) passt nicht mehr.
     const filler = quota - 'r11.filler'.length - 120
     await page.evaluate((n) => localStorage.setItem('r11.filler', 'x'.repeat(n)), filler)
     expect(used).toBeGreaterThan(4_000_000)
@@ -237,7 +252,7 @@ test.describe('R11.7 Zweitschrift und Speichergrenze', () => {
     await page.getByLabel('Gewicht', { exact: true }).fill('77.7')
     await page.getByLabel('Gewicht', { exact: true }).blur()
     await expect(page.getByText(/Gerätespeicher ist voll oder nicht verfügbar/)).toBeVisible()
-    await expect.poll(() => page.evaluate(() => localStorage.getItem('kydon.data.backupNewer') != null), { timeout: 10_000 }).toBe(true)
+    await expect.poll(() => readBackupText(page), { timeout: 10_000 }).toContain('77.7')
     expect(await page.evaluate(() => (localStorage.getItem('kydon.data.v1') ?? '').includes('77.7'))).toBe(false)
 
     await page.reload()
@@ -247,28 +262,16 @@ test.describe('R11.7 Zweitschrift und Speichergrenze', () => {
   })
 
   for (const [name, luft] of [['bis aufs letzte Zeichen', 0], ['bis auf 20 Zeichen', 20]] as const)
-    test(`Gerätespeicher ${name} voll: Die Eingabe übersteht zwei Neustarts, und danach steht die Vorsorge wieder`, async ({ page }) => {
+    test(`Gerätespeicher ${name} voll: Die Eingabe übersteht zwei Neustarts, beim ersten und beim zweiten Mal`, async ({ page }) => {
       const { data } = buildPerfData({ workouts: 50 })
       await openWith(page, data)
       await page.goto('/tagebuch')
       await expect(page.getByLabel('Gewicht', { exact: true })).toBeVisible()
       await page.waitForTimeout(500)
-      // In Schritten auffüllen, bis nichts mehr passt; danach die Luft wieder lassen.
-      const voll = () => page.evaluate((frei) => {
-        let text = localStorage.getItem('r11.filler') ?? ''
-        for (let schritt = 1 << 22; schritt >= 1; schritt = Math.floor(schritt / 2)) {
-          for (;;) {
-            try {
-              localStorage.setItem('r11.filler', text + 'x'.repeat(schritt))
-              text += 'x'.repeat(schritt)
-            } catch {
-              break
-            }
-          }
-        }
-        if (frei) localStorage.setItem('r11.filler', text.slice(frei))
-      }, luft)
+      const voll = () => page.evaluate(auffuellen, luft)
       await voll()
+      // Schon vor dem ersten Start der neuen Fassung voll: nichts darf darauf bauen, dass vorher noch Platz war.
+      await page.reload()
 
       await page.getByLabel('Gewicht', { exact: true }).fill('77.75')
       await page.getByLabel('Gewicht', { exact: true }).blur()
@@ -280,11 +283,10 @@ test.describe('R11.7 Zweitschrift und Speichergrenze', () => {
         await expect(page.getByLabel('Gewicht', { exact: true })).toHaveValue('77,75', { timeout: 20_000 })
       }
 
-      // Platz da: Der localStorage nimmt den Stand wieder auf. Beim nächsten Mal muss die Marke ebenso passen.
+      // Platz da: Der localStorage nimmt den Stand wieder auf, und die Zweitschrift gilt nicht mehr als neuer.
       await page.evaluate(() => localStorage.removeItem('r11.filler'))
       await page.reload()
       await expect.poll(() => page.evaluate(() => (localStorage.getItem('kydon.data.v1') ?? '').includes('77.75')), { timeout: 20_000 }).toBe(true)
-      expect(await page.evaluate(() => localStorage.getItem('kydon.data.backupNewer'))).toBe(null)
       await voll()
       await page.getByLabel('Gewicht', { exact: true }).fill('108.25')
       await page.getByLabel('Gewicht', { exact: true }).blur()
@@ -294,19 +296,57 @@ test.describe('R11.7 Zweitschrift und Speichergrenze', () => {
       await expect(page.getByLabel('Gewicht', { exact: true })).toHaveValue('108,25', { timeout: 20_000 })
     })
 
-  test('ohne Marke bleibt der localStorage die Wahrheit, auch wenn eine Zweitschrift existiert', async ({ page }) => {
+  test('Gerätespeicher voll, zwei Fenster: Was im einen eingetragen wird, geht durch eine Eingabe im anderen nicht verloren', async ({ page }) => {
+    const { data } = buildPerfData({ workouts: 50 })
+    await openWith(page, data)
+    await page.goto('/tagebuch')
+    await expect(page.getByLabel('Gewicht', { exact: true })).toBeVisible()
+    const zwei = await page.context().newPage()
+    await zwei.goto('/tagebuch')
+    await expect(zwei.getByLabel('Gewicht', { exact: true })).toBeVisible()
+    await page.waitForTimeout(500)
+    await page.evaluate(auffuellen, 0)
+    await page.getByLabel('Gewicht', { exact: true }).fill('77.75')
+    await page.getByLabel('Gewicht', { exact: true }).blur()
+    await expect(zwei.getByLabel('Gewicht', { exact: true })).toHaveValue('77,75', { timeout: 10_000 })
+    await zwei.getByLabel('Schlaf', { exact: true }).fill('6.35')
+    await zwei.getByLabel('Schlaf', { exact: true }).blur()
+    await expect.poll(() => readBackupText(page), { timeout: 10_000 }).toContain('6.35')
+    await page.reload()
+    await expect(page.getByLabel('Gewicht', { exact: true })).toHaveValue('77,75', { timeout: 20_000 })
+    await expect(page.getByLabel('Schlaf', { exact: true })).toHaveValue('6,35')
+  })
+
+  test('ein Vermerk der bisherigen Fassung im localStorage gilt weiter', async ({ page }) => {
     const { data } = buildPerfData({ workouts: 50 })
     await openWith(page, data)
     await page.goto('/tagebuch')
     await page.getByLabel('Gewicht', { exact: true }).fill('70.1')
     await page.getByLabel('Gewicht', { exact: true }).blur()
     await expect.poll(() => readBackupText(page), { timeout: 10_000 }).toContain('70.1')
-    // Absichtlich zurückgesetzter Wert im localStorage: ohne Marke gilt er.
     await page.evaluate(() => {
       const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
       for (const e of s.athletes[0].diary) if (e.weightKg === 70.1) e.weightKg = 71.2
       localStorage.setItem('kydon.data.v1', JSON.stringify(s))
-      localStorage.removeItem('kydon.data.backupNewer')
+      localStorage.setItem('kydon.data.backupNewer', new Date().toISOString())
+    })
+    await page.reload()
+    await expect(page.getByLabel('Gewicht', { exact: true })).toHaveValue('70,1', { timeout: 20_000 })
+    await expect.poll(() => page.evaluate(() => localStorage.getItem('kydon.data.backupNewer'))).toBe(null)
+  })
+
+  test('ohne Vermerk bleibt der localStorage die Wahrheit, auch wenn eine Zweitschrift existiert', async ({ page }) => {
+    const { data } = buildPerfData({ workouts: 50 })
+    await openWith(page, data)
+    await page.goto('/tagebuch')
+    await page.getByLabel('Gewicht', { exact: true }).fill('70.1')
+    await page.getByLabel('Gewicht', { exact: true }).blur()
+    await expect.poll(() => readBackupText(page), { timeout: 10_000 }).toContain('70.1')
+    // Absichtlich zurückgesetzter Wert im localStorage: ohne Vermerk gilt er.
+    await page.evaluate(() => {
+      const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+      for (const e of s.athletes[0].diary) if (e.weightKg === 70.1) e.weightKg = 71.2
+      localStorage.setItem('kydon.data.v1', JSON.stringify(s))
     })
     await page.reload()
     await expect(page.getByLabel('Gewicht', { exact: true })).toHaveValue('71,2')

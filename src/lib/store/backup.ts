@@ -1,7 +1,8 @@
 import type { HealthKeys } from '@/lib/health/crypto'
 import { parseStoredData, type LoadReport } from './schema'
-import type { StoredData } from './localStore'
+import { readRaw, type StoredData } from './localStore'
 import type { AppliedEntry } from '@/domain/restore'
+import { fingerprint } from '@/domain/fingerprint'
 import { readOwnership, type Ownership } from '@/lib/supabase/syncState'
 
 /**
@@ -120,18 +121,34 @@ export interface BackupRecord {
  * Zweitschrift schreiben. Schlägt sie fehl, ist das kein Fehler der Sitzung:
  * der `localStorage` trägt den Stand weiter. Der Rückgabewert sagt nur, ob es
  * geklappt hat.
+ *
+ * `over`: der Text im `localStorage`, den dieser Stand überholt ({@link OVERTAKEN}).
  */
-export async function writeBackup(data: StoredData): Promise<boolean> {
+export async function writeBackup(data: StoredData, over?: string | null): Promise<boolean> {
   const db = await openDb()
   if (!db) return false
   return new Promise((resolve) => {
     try {
       const tx = db.transaction(STORE, 'readwrite')
       const record: BackupRecord = { savedAt: new Date().toISOString(), data, ownership: readOwnership() }
-      tx.objectStore(STORE).put(record, KEY)
+      const store = tx.objectStore(STORE)
+      let written = true
+      if (over !== undefined) {
+        store.put(record, KEY)
+        store.put(fingerprint(over), OVERTAKEN)
+      } else {
+        const note = store.get(OVERTAKEN)
+        note.onsuccess = () => {
+          // Ein zurückgehaltener Stand, den inzwischen ein anderes Fenster überholt hat: der neuere bleibt.
+          written = note.result === undefined || note.result !== fingerprint(readRaw())
+          if (!written) return
+          store.put(record, KEY)
+          store.delete(OVERTAKEN)
+        }
+      }
       tx.oncomplete = () => {
         db.close()
-        resolve(true)
+        resolve(written)
       }
       tx.onerror = () => {
         db.close()
@@ -200,50 +217,33 @@ export function flushBackup(): Promise<boolean> {
  * Stand entfällt. Für den Fall, dass der `localStorage` ihn nicht mehr
  * aufnimmt (Quote voll) — dann ist die Zweitschrift die einzige Ablage.
  */
-export function backupNow(data: StoredData): Promise<boolean> {
-  hookFlush()
-  pendingBackup = data
-  return flushBackup()
+export async function backupNow(data: StoredData): Promise<boolean> {
+  dropPendingBackup()
+  lastBackupAt = Date.now()
+  const ok = await writeBackup(data, readRaw())
+  if (ok) openChannel()?.postMessage(null)
+  return ok
 }
 
 /**
- * Marke «die Zweitschrift ist neuer als der localStorage».
+ * Ob die Zweitschrift den neueren Stand trägt.
  *
  * DER FEHLER, DEN DAS BEHEBT (R11.7): Ist die Quote des `localStorage` voll,
  * scheitert jedes Speichern; der alte Stand bleibt dort stehen, der neue
  * landet nur in IndexedDB. Beim nächsten Start galt der `localStorage` als
  * Wahrheit, die Zweitschrift wurde übergangen — und mit dem nächsten
  * Speichern überschrieben. Jede Eingabe nach Erreichen der Grenze ging so
- * beim Neustart verloren. Die Marke wird erst gesetzt, wenn die Zweitschrift
- * den neueren Stand sicher hat, und fällt weg, sobald der `localStorage` wieder
- * vollständig schreiben kann.
+ * beim Neustart verloren.
  *
- * War er bis aufs letzte Zeichen voll, passte auch sie nicht mehr hinein, und
- * die Eingabe war nach dem Neustart weg. Deshalb hält `ROOM_KEY` ihren Platz
- * frei, solange sie fehlt: Eintrag und Marke sind genau gleich lang.
+ * Der Vermerk stand zuerst im `localStorage` und passte dort nicht mehr hinein,
+ * wenn der bis aufs letzte Zeichen voll war. Jetzt liegt er neben der
+ * Zweitschrift, in derselben Transaktion, und nennt den Fingerabdruck des
+ * Textes, den sie überholt hat. Er gilt nur, solange genau der noch dasteht:
+ * Gelingt ein späteres Speichern, ist er von selbst hinfällig.
  */
+const OVERTAKEN = 'overtaken'
+/** So stand der Vermerk bis zum 23.12.2026 im `localStorage`. */
 const NEWER_KEY = 'kydon.data.backupNewer'
-const ROOM_KEY = 'kydon.data.room'
-const ROOM = '-'.repeat(NEWER_KEY.length + new Date(0).toISOString().length - ROOM_KEY.length)
-
-/** Den Platz der Marke freihalten. Nur, solange sie nicht selbst dort steht. */
-export function keepMarkRoom(): void {
-  try {
-    if (localStorage.getItem(ROOM_KEY) == null && localStorage.getItem(NEWER_KEY) == null) localStorage.setItem(ROOM_KEY, ROOM)
-  } catch {
-    /* Passt nicht einmal das hinein, bleibt es wie vorher: die Marke wird trotzdem versucht. */
-  }
-}
-
-export function markBackupNewer(): boolean {
-  try {
-    localStorage.removeItem(ROOM_KEY)
-    localStorage.setItem(NEWER_KEY, new Date().toISOString())
-    return true
-  } catch {
-    return false
-  }
-}
 
 export function clearBackupNewer(): void {
   try {
@@ -253,12 +253,30 @@ export function clearBackupNewer(): void {
   }
 }
 
-export function isBackupNewer(): boolean {
+/** `raw`: der Text im `localStorage`, bevor beim Laden etwas daran geändert wurde. */
+export async function isBackupNewer(raw: string | null): Promise<boolean> {
   try {
-    return localStorage.getItem(NEWER_KEY) != null
+    if (localStorage.getItem(NEWER_KEY) != null) return true
   } catch {
     return false
   }
+  const over = await readSnapshot<string>(OVERTAKEN)
+  return over != null && over === fingerprint(raw)
+}
+
+/**
+ * Die anderen Fenster erfahren, dass der neueste Stand nur noch in der
+ * Zweitschrift steht. Am `localStorage` sehen sie es nicht, denn der ändert
+ * sich nicht: Ohne das schriebe das nächste seinen älteren Stand darüber.
+ */
+const CHANNEL = 'kydon.backup'
+let channel: BroadcastChannel | null = null
+const openChannel = () => (channel ??= typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel(CHANNEL))
+
+export function onBackupNewer(take: () => void): () => void {
+  const here = openChannel()
+  here?.addEventListener('message', take)
+  return () => here?.removeEventListener('message', take)
 }
 
 /**
@@ -295,11 +313,6 @@ export async function clearBackup(): Promise<void> {
   // Ein noch ausstehender Stand darf das Löschen nicht überleben.
   dropPendingBackup()
   clearBackupNewer()
-  try {
-    localStorage.removeItem(ROOM_KEY)
-  } catch {
-    /* Ohne Speicher gibt es nichts zu räumen. */
-  }
   const db = await openDb()
   if (!db) return
   try {
