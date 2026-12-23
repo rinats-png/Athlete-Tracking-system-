@@ -4977,12 +4977,12 @@
         "combat": "Kampsport"
       },
       "about": {
-        "steady_60_60": "Alle runder i samme tempo. Målt i ét studie med 12 unge, aktive mænd på cykel, kun den umiddelbare reaktion. Intet belæg for en træningseffekt. Varm op først, og stop ved gener.",
+        "steady_60_60": "Alle runder i samme tempo. Studiet var på cykel.",
         "max_60_60": "Så meget som muligt i hver runde. Ikke det samme som 60/60 jævnt.",
         "four_by_four": "Fire lange intervaller med tre rolige minutter imellem. Disse tider forekommer i studier.",
         "sit_30_240": "Fire sprinter med lange pauser. Meget hårdt, varm godt op først. Disse tider forekommer i studier.",
         "blocks_30_15": "Kort arbejde, kortere pause. 30/15 og tre minutter mellem blokkene forekommer i studier. Runder og blokke er vores startværdi.",
-        "sprints_30m": "Tryk efter hver sprint, så går pausen i gang. Den længste tid pr. sprint er vores startværdi. Undersøgt hos trænede holdsportsudøvere. Varm grundigt op. Mindre trættende: 15 til 25 m og mindst 30 s pause. Stop ved smerte.",
+        "sprints_30m": "Tryk efter hver sprint, så går pausen i gang. Den længste tid pr. sprint er vores startværdi.",
         "for_time": "Uret tæller op, til alle runder er trykket af.",
         "ladder": "Én øvelse, gentagelserne stiger og falder igen.",
         "box_bursts": "Fem sekunders hurtige slag på sækken, femten sekunder roligt.",

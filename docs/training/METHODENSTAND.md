@@ -6,7 +6,7 @@ Stand 22. Dezember 2026. Fachliche Einzelheiten je Methode: [ABGLEICH-METHODEN.m
 
 | Stand | Anzahl |
 |---|---|
-| in der Integration bedienbar (in der Auslieferung neu wählbar: 45, ohne 63) | 46 |
+| in der Integration bedienbar (in der Auslieferung neu wählbar: 43, ohne 17, 20, 63) | 46 |
 | in der Integration nur teilweise | 16 |
 | nur Entwurf | 10 |
 | fehlt, nicht hier geplant | 8 |
@@ -21,7 +21,7 @@ Stand 22. Dezember 2026. Fachliche Einzelheiten je Methode: [ABGLEICH-METHODEN.m
 - 37 ist eine feste Folge aus vier bewegten Übungen vor dem freien Training. Auswahl und Wiederholungen sind unsere Vorgabe; belegt ist nur das kleine, kurze Leistungsplus durch bewegtes Dehnen.
 - 46 zählt als teilweise: «Technik» ist nur der Name der Einheit, einen eigenen Schwerpunkt dafür gibt es im Plan nicht.
 - «Nur teilweise» zählt nicht als eingebaut. `methodenTeilweise` belegt, dass die Übungen heute ausgeführt und festgehalten werden können, und nennt je Methode, was fehlt. Ein grüner Fall macht sie nicht vollständig.
-- Ohne den Vorschauschalter (`VITE_TRAINING_PLAN`) bleiben die Rundenuhr mit vier neutralen Zeitgebern (Runden, Minutentakt, Runden zählen, Intervalle), das freie Training und schon gespeicherte Einheiten benutzbar. **Nachtrag 23.12.2026 (berichtigt):** Benannte Uhrformate und Satzformen sind in jedem Bau wählbar, jeweils mit Methodenklasse, Herkunft der Zahlen, Quellen und Prüfstatus (`ClockFormats.tsx:27`, `src/features/plan/SetFormatPicker.tsx:21`). Nur Nr. 63 ist ohne `VITE_PLAN_ADVICE` nicht wählbar (17 und 20 seit Entscheidung 09, Nr. 13 mit Hinweis frei); eine schon laufende Uhr läuft in jedem Bau weiter. Hinter dem Schalter bleiben die Pläne: Die Plan-Navigation fehlt ohne Schalter (`src/features/dashboard/BottomNav.tsx:106`), die Vorlagenseite zeigt «aus» (`src/features/plan/PlanTemplatesScreen.tsx:55`). Lasthinweise: Vorschläge aus Rückmeldungen, Steigerung wie Entlastung, nur in der Vorschau (`suggestsFromFeedback`, `src/domain/planMode.ts`; `shownReview` in `src/domain/adaptation.ts`); eigene Wünsche, übernommene Anpassungen und die Schmerzsperre bleiben in jedem Bau. Die Übungstexte sind in jedem Bau sichtbar und tragen, wo Ausführung oder Merksätze Zeiten, Strecken oder Wiederholungen nennen, den Hinweis «unsere Vorgabe, keine belegte Dosis».
+- Ohne den Vorschauschalter (`VITE_TRAINING_PLAN`) bleiben die Rundenuhr mit vier neutralen Zeitgebern (Runden, Minutentakt, Runden zählen, Intervalle), das freie Training und schon gespeicherte Einheiten benutzbar. **Nachtrag 23.12.2026 (berichtigt):** Benannte Uhrformate und Satzformen sind in jedem Bau wählbar, jeweils mit Methodenklasse, Herkunft der Zahlen, Quellen und Prüfstatus (`ClockFormats.tsx:27`, `src/features/plan/SetFormatPicker.tsx:21`). Nur 17, 20 und 63 sind ohne `VITE_PLAN_ADVICE` nicht wählbar; eine schon laufende Uhr läuft in jedem Bau weiter. Hinter dem Schalter bleiben die Pläne: Die Plan-Navigation fehlt ohne Schalter (`src/features/dashboard/BottomNav.tsx:106`), die Vorlagenseite zeigt «aus» (`src/features/plan/PlanTemplatesScreen.tsx:55`). Lasthinweise: Vorschläge aus Rückmeldungen, Steigerung wie Entlastung, nur in der Vorschau (`suggestsFromFeedback`, `src/domain/planMode.ts`; `shownReview` in `src/domain/adaptation.ts`); eigene Wünsche, übernommene Anpassungen und die Schmerzsperre bleiben in jedem Bau. Die Übungstexte sind in jedem Bau sichtbar und tragen, wo Ausführung oder Merksätze Zeiten, Strecken oder Wiederholungen nennen, den Hinweis «unsere Vorgabe, keine belegte Dosis».
 - Unabhängige Prüfung der eingebauten Methoden: [PRUEFUNG-METHODEN-2.md](PRUEFUNG-METHODEN-2.md).
 
 | Nr. | Methode | Stand | Bildschirm | Commit | Prüffall |
@@ -117,12 +117,12 @@ Quelle der Einordnung: Felder `klass`, `origin` und `status` im Code. Abweichung
 
 | Nr. | Code-ID | Klasse | Herkunft | Fundstelle (`src/data/`) |
 |---|---|---|---|---|
-| 17 | `steady_60_60` | untersucht | Studie | `clockFormats.ts:47` |
+| 17 | `steady_60_60` | experimentell | Studie | `clockFormats.ts:46` |
 | 18 | `max_60_60` | Praxis | Startwert | `clockFormats.ts:47` |
 | 21 | `four_by_four` | untersucht | Studie | `clockFormats.ts:48` |
 | 19 | `sit_30_240` | untersucht | Studie | `clockFormats.ts:50` |
 | 22 | `blocks_30_15` | untersucht | teils | `clockFormats.ts:52` |
-| 20 | `sprints_30m` | untersucht | teils | `clockFormats.ts:54` |
+| 20 | `sprints_30m` | experimentell | teils | `clockFormats.ts:53` |
 | 27 | `for_time` | konfigurierbar | Startwert | `clockFormats.ts:54` |
 | 29 | `run_station` | Praxis | Startwert | `clockFormats.ts:56` |
 | 28 | `ladder` | Praxis | Startwert | `clockFormats.ts:57` |
@@ -135,7 +135,7 @@ Quelle der Einordnung: Felder `klass`, `origin` und `status` im Code. Abweichung
 | 68 | `muay_thai` | konfigurierbar | Startwert | `clockFormats.ts:65` |
 | 69 | `kickboxing` | Praxis | Regelwerk | `clockFormats.ts:66` |
 | 57 | `box_bursts` | Praxis | Startwert | `clockFormats.ts:67` |
-| 63 | `kick_bursts` | experimentell | Studie | `clockFormats.ts:69` |
+| 63 | `kick_bursts` | experimentell | Studie | `clockFormats.ts:68` |
 | — | `rounds`, `intervals` | konfigurierbar | Startwert | `clockFormats.ts:72`, `:79`–`:84` |
 | 25 | `emom` | konfigurierbar | Startwert | `clockFormats.ts:82` |
 | 26 | `amrap` | konfigurierbar | Startwert | `clockFormats.ts:83` |

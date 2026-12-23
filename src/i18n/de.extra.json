@@ -4977,12 +4977,12 @@
         "combat": "Kampfsport"
       },
       "about": {
-        "steady_60_60": "Alle Runden gleich schnell. In einer Studie mit 12 jungen, aktiven Männern auf dem Rad gemessen, nur die Sofortreaktion. Kein Beleg für eine Trainingswirkung. Vorher aufwärmen, bei Beschwerden abbrechen.",
+        "steady_60_60": "Alle Runden gleich schnell. Der Versuch dazu lief auf dem Rad.",
         "max_60_60": "Jede Runde so viel wie möglich. Nicht dasselbe wie 60/60 gleichmäßig.",
         "four_by_four": "Vier lange Intervalle, dazwischen drei Minuten locker. Diese Zeiten kommen in Studien vor.",
         "sit_30_240": "Vier Sprints mit langer Pause. Sehr anstrengend, vorher gut aufwärmen. Diese Zeiten kommen in Studien vor.",
         "blocks_30_15": "Kurze Belastung, kürzere Pause. 30/15 und drei Minuten Blockpause kommen in Studien vor. Runden und Blöcke sind unser Startwert.",
-        "sprints_30m": "Nach jedem Sprint tippen, dann läuft die Pause. Die Höchstzeit je Sprint ist unser Startwert. Untersucht bei trainierten Teamsportlern. Gründlich aufwärmen. Weniger ermüdend: 15 bis 25 m und mindestens 30 s Pause. Bei Schmerz abbrechen.",
+        "sprints_30m": "Nach jedem Sprint tippen, dann läuft die Pause. Die Höchstzeit je Sprint ist unser Startwert.",
         "for_time": "Die Uhr zählt hoch, bis alle Runden angetippt sind.",
         "ladder": "Eine Übung, die Wiederholungen steigen und fallen.",
         "box_bursts": "Fünf Sekunden schnelle Schläge am Sandsack, fünfzehn Sekunden locker.",

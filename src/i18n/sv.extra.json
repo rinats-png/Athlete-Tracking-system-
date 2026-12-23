@@ -4977,12 +4977,12 @@
         "combat": "Kampsport"
       },
       "about": {
-        "steady_60_60": "Alla rundor i samma tempo. Uppmätt i en studie med 12 unga, aktiva män på cykel, bara den omedelbara reaktionen. Inget belägg för en träningseffekt. Värm upp först och avbryt vid besvär.",
+        "steady_60_60": "Alla rundor i samma tempo. Studien gjordes på cykel.",
         "max_60_60": "Så mycket som möjligt varje runda. Inte samma som 60/60 jämnt.",
         "four_by_four": "Fyra långa intervaller med tre lugna minuter emellan. De här tiderna förekommer i studier.",
         "sit_30_240": "Fyra sprinter med lång vila. Mycket hårt, värm upp väl först. De här tiderna förekommer i studier.",
         "blocks_30_15": "Kort arbete, kortare vila. 30/15 och tre minuter mellan blocken förekommer i studier. Rundor och block är vårt startvärde.",
-        "sprints_30m": "Tryck efter varje sprint, sedan startar vilan. Längsta tiden per sprint är vårt startvärde. Undersökt hos tränade lagidrottare. Värm upp ordentligt. Mindre tröttande: 15 till 25 m och minst 30 s vila. Avbryt vid smärta.",
+        "sprints_30m": "Tryck efter varje sprint, sedan startar vilan. Längsta tiden per sprint är vårt startvärde.",
         "for_time": "Klockan räknar upp tills alla varv är markerade.",
         "ladder": "En övning, repetitionerna ökar och minskar igen.",
         "box_bursts": "Fem sekunder snabba slag på säcken, femton sekunder lugnt.",
