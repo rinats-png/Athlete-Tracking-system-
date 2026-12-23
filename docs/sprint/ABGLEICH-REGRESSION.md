@@ -239,8 +239,9 @@ laufen noch.
 Prüfung und Vorschlag, **nichts gebaut**; die Entscheidung liegt beim Betreiber. Anlass: E6, E8 und S7 oben.
 Alte Fassung ist `fcb5f5c8` (Schema 42).
 
-**Vorab:** Die alte App gleicht nie von selbst ab. Messwerte und Gesundheitsangaben gehen nur auf den Knopf
-«Jetzt abgleichen» hinaus. Ein altes Gerät, das nur offen liegt, schadet dem Konto also nicht.
+**Vorab:** Die alte App gleicht nur auf den Knopf «Jetzt abgleichen» ab, bei Messwerten wie bei
+Gesundheitsangaben. Einzige Ausnahme: nach dem Gründen, Beitreten oder Verlassen eines Teams einmal von selbst
+(nur Messwerte). Ein altes Gerät, das nur offen liegt, schadet dem Konto also nicht.
 
 ### Welche alten Geräte bleiben
 
