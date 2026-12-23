@@ -1,6 +1,6 @@
 # Stichprobe: Rechenwege ohne externen Schlüssel
 
-Teil 1, 23.12.2026. 236 Rechenwege haben keinen Schlüssel im externen Paket. Zuerst geprüft: Wege mit sichtbarem Urteil, Bereich oder Warnung. Gerechnet an `f5facbee`, unabhängig in Python mit eigenem t-Quantil. **Nicht abgenommen.**
+Teil 1 und 2, 23.12.2026. 236 Rechenwege haben keinen Schlüssel im externen Paket. Zuerst geprüft: Wege mit sichtbarem Urteil, Bereich oder Warnung. Teil 1 gerechnet an `f5facbee`, Teil 2 am eigenen Zweig (Stand `ab55f075`), unabhängig in Python mit eigenem t-Quantil. **Nicht abgenommen.**
 
 ## Neue Befunde
 
@@ -19,6 +19,10 @@ Soll sind rund 5 %. Das 95-%-Band der Vorhersage trifft bei fünf Tagen mit je e
 
 **S-2, Wirkung einer Entscheidung bei gleichen Werten davor (mittel; D-19, `cockpit.ts`, `effectReport`).** Sind alle Werte davor gleich, ist die berechnete Schwankung 0 und die Schwelle auch. Jede kleinste Änderung gilt dann als Wirkung. Beispiel Schlaf: davor 7/7/7/7 h, danach 7 und 7,1 h ergibt «+0,7 %, ausserhalb der Schwankung (±0 %)». Bei Stufenwerten wie Energie oder Stress kommen gleiche Werte leicht vor. `change.ts` gibt in diesem Fall kein Urteil. Vorschlag: hier ebenso, oder mindestens ein Eingabeschritt als Schwelle.
 
+**S-3, Vergleich von Kamerasätzen (leicht; D-50 und der Rückblick nach dem Satz, `motionRecord.ts`, `feedback/history.ts`).** Dieselbe Ursache wie S-1: Mehrere Sätze einer Einheit zählen als unabhängige Werte. Simulation ohne echte Veränderung (vier Einheiten mit je drei Sätzen, Streuung zwischen den Einheiten 2, innerhalb 1): Beim ersten Satz der fünften Einheit steht in 18 % der Fälle «höher» oder «niedriger», bei den folgenden Sätzen in 1 %. Soll sind rund 5 %. Die Aussage ist richtungsneutral, deshalb leicht. Vorschlag: gegen je einen Wert pro Einheit vergleichen.
+
+**S-4, «% des besten Werts» im Gruppenvergleich (leicht; A-51, `groupCompare.ts`).** Der Anteil wird auch für Kennzahlen ohne echten Nullpunkt gerechnet. Beispiele: Dickson-Index −1, 2 und 8 ergibt 100, −50 und −12 %; Index 0 und 5 ergibt 0 % für den Besten. Bei Stufen (Beep-Test 6 gegen 12) stehen 50 %, obwohl das kein halbes Ergebnis ist. Die Ränge stimmen. Vorschlag: den Anteil dort weglassen, wo `hasRatioScale` schon heute keine Prozente zulässt.
+
 ## Bestätigt
 
 | Rechenweg | Fälle | Ergebnis |
@@ -33,9 +37,12 @@ Soll sind rund 5 %. Das 95-%-Band der Vorhersage trifft bei fünf Tagen mit je e
 | C-07 Bereitschaftswert | 400 | gleich |
 | C-11 Check-in gegen 28 Tage | 400 | gleich |
 | D-18 Cockpit: Schlaf, Energie, Stress | 400 | gleich |
+| A-45 Zielfortschritt | 7 Beispiele | richtig: 100 → 110 bei Ziel 120 sind 50 %, Rückschritt 0 %, 119,999 noch nicht erreicht, Zielbereich von beiden Seiten |
+| A-51 Rang | 6 Beispiele | richtig, Anteil siehe S-4 |
+| D-48, D-49 Seitenunterschied | 6000 simulierte Sätze | Fehlalarm 4,5 %, Soll 5 % |
 
 Geprüft ist damit, ob die Rechnung ihrer Beschreibung folgt, nicht ob die eigenen Schwellen von KYDON (etwa 15 % beim Schlaf) fachlich richtig sind.
 
 ## Noch offen
 
-Als Nächstes: Zielfortschritt, Gruppenvergleich und Heatmap, Laufbefunde, Gang- und Hantelbänder, Seitenunterschiede, Hinweisregeln.
+Nicht Teil dieser Stichprobe: Heatmap, Laufbefunde, Gang- und Hantelbänder, Hinweisregeln und die übrigen Rechenwege ohne Urteil.
