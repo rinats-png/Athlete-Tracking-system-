@@ -5,8 +5,8 @@ Grundlage: `docs/masterauftraege/12-…`, Abschnitt C. Prüfstand: `cloud/integr
 Prüfsummen von `.claude.json`, `.gitconfig`, `.bashrc`, `.profile` vorher und nachher gleich.
 
 **Grenzen:** gemessen sind Ausgabegrösse (Zeichen; grob 4 je Token) und Laufzeit, je ein Lauf, kein Modelllauf. Eine
-tatsächliche Kontingentersparnis ist damit **nicht** belegt. Die Suchläufe liefen ohne Netz; Installation, erster
-Serena-Start (lädt typescript-language-server von npm), tsc und scip mit Netz bzw. ohne Sperre geprüft, siehe unten.
+tatsächliche Kontingentersparnis ist damit **nicht** belegt. Die Messläufe (auch Indexaufbau, tsc, Playwright, scip,
+Context Mode) liefen ohne Netz; Installation und Serena (lädt beim ersten Start typescript-language-server von npm) mit Netz.
 
 ## Ergebnis
 
@@ -46,5 +46,5 @@ cp -r src tests scripts tsconfig*.json <kopie>/ && cd <kopie> && GRAPHIFY_BACKEN
 
 ## Nicht geprüft
 
-Netzverkehr der Werkzeuge nicht mitgeschnitten (Schutz war die Netzsperre bei den Suchläufen und bei Context Mode; Serena,
-tsc, Playwright und scip liefen ohne Sperre). Abhängigkeitslizenzen der venvs/npm-Pakete nicht einzeln. Edit-Funktionen nicht.
+Netzverkehr nicht mitgeschnitten: Serena lief ohne Netzsperre. Abhängigkeitslizenzen der venvs/npm-Pakete nicht einzeln.
+Editierfunktionen nicht. Die installierten Werkzeuge und Kopien sind nach der Messung gelöscht.
