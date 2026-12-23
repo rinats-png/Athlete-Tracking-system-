@@ -9,6 +9,11 @@
  ],
  "node": "v22.24.0",
  "playwright": "1.62.1",
- "status": "läuft",
- "am": "2026-12-23T17:55Z"
+ "status": "fertig",
+ "am": "2026-12-23T18:02Z",
+ "rc": 1,
+ "summe": "1 failed, 138 passed",
+ "rot": [
+  "tests/security.spec.ts:178:3"
+ ]
 }
