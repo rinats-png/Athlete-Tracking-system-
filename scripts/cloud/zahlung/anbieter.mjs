@@ -18,10 +18,13 @@ http.createServer((req, res) => {
     if (path === '/v1/invoices/create_preview') return send(res, 200, { amount_due: 1234 })
     if (req.method === 'GET' && path === '/v1/subscriptions') { const c = new URL(req.url, 'http://x').searchParams.get('customer'); return send(res, 200, { data: Object.values(subs).filter((s) => s.customer === c), has_more: false }) }
     if (path.startsWith('/v1/payment_intents/')) return send(res, 200, { id: path.split('/')[3] })
+    if (req.method === 'GET' && path === '/v1/subscriptions') { const c = new URL(req.url, 'http://x').searchParams.get('customer'); return send(res, 200, { data: Object.values(subs).filter((s) => s.customer === c), has_more: false }) }
+    if (path.startsWith('/v1/payment_intents/')) return send(res, 200, { id: path.split('/')[3] })
     let m = path.match(/^\/v1\/subscriptions\/([^/]+)$/)
     if (m) {
       const s = subs[m[1]]
       if (!s) return send(res, 404, { error: { code: 'resource_missing' } })
+      if (req.method === 'DELETE' && ['canceled', 'incomplete_expired'].includes(s.status)) return send(res, 400, { error: { code: 'already_ended' } })
       if (req.method === 'DELETE' && ['canceled', 'incomplete_expired'].includes(s.status)) return send(res, 400, { error: { code: 'already_ended' } })
       if (req.method === 'DELETE') s.status = 'canceled'
       if (req.method === 'POST' && fields['items[0][price]']) { s.items.data[0].price.id = fields['items[0][price]']; if (fields['metadata[product]']) s.metadata.product = fields['metadata[product]'] }
