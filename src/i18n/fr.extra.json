@@ -7444,5 +7444,9 @@
     "note": "Comparaison uniquement avec tes propres mesures. Le test ne dit pas d’où vient un écart.",
     "open_past": "Écart de {{difference}}. On ne sait pas si c’est plus que la forme du jour : il y avait trop peu de mesures comparables avant.",
     "reversed": "En moyenne, lors de tes mesures précédentes, c’était l’autre côté."
+  },
+  "push": {
+    "offer": "Le push est désactivé sur cet appareil depuis que tu t’y es déconnecté. Tu peux aussi l’activer plus tard sous « Rappels ».",
+    "offerLater": "Pas maintenant"
   }
 }

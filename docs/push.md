@@ -55,6 +55,16 @@ Das Cron-Geheimnis kommt aus dem Vault bzw. aus den Secrets der Auslieferung, ni
 - Wird das Konto gelöscht, verschwinden alle drei Einträge mit (Fremdschlüssel auf `auth.users`, `on delete cascade`).
 - Antwortet der Push-Dienst mit 404 oder 410, wird das Abonnement gelöscht.
 
+## Geteiltes Gerät
+
+Der Browser kennt nur eine Anmeldung je App, gleich wer angemeldet ist. Deshalb gehört sie dem Konto, das Push eingeschaltet hat (`src/lib/push.ts`):
+
+- Beim Abmelden, beim Leeren des Geräts und beim Löschen des Kontos meldet die App den Browser vom Push ab. Das Abmelden wartet darauf nicht und kann daran nicht scheitern. Antwortet der Browser nicht, steht der Rest in `kydon.push.leaving.v1` und geht beim nächsten Start zu Ende.
+- Die Zeile am Server geht mit derselben Anmeldung, solange sie noch gilt. Ohne Netz steht sie in `kydon.push.left.v1:<Konto>` und geht, sobald sich das Konto wieder anmeldet.
+- Meldet sich dasselbe Konto wieder an, geht Push nicht von selbst an. Die Startseite bietet es einmal an.
+- Sitzt ein anderes Konto am Gerät, ohne dass sich das vorige abgemeldet hat, endet dessen Push beim Start.
+- `kydon.push.v1` trägt Konto und Adresse. Ein Eintrag von früher («on») wird beim ersten Start mit Netz zugeordnet: gehört die Adresse nicht dem angemeldeten Konto, endet er.
+
 ## Schlüssel
 
 - Der VAPID-Schlüssel und das Cron-Geheimnis liegen im Supabase Vault (`push_vapid_public`, `push_vapid_private`, `push_cron_secret`).

@@ -7444,5 +7444,9 @@
     "note": "Solo se compara con tus propias mediciones. La prueba no dice de dónde viene una diferencia.",
     "open_past": "Diferencia de {{difference}}. No se sabe si es más que la forma del día: antes había muy pocas mediciones comparables.",
     "reversed": "En promedio, en tus mediciones anteriores fue el otro lado."
+  },
+  "push": {
+    "offer": "El push está desactivado en este dispositivo desde que cerraste la sesión aquí. También puedes activarlo más tarde en «Recordatorios».",
+    "offerLater": "Ahora no"
   }
 }

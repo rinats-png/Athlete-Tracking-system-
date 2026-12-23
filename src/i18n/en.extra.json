@@ -7444,5 +7444,9 @@
     "note": "Compared only with your own measurements. The test does not say where a difference comes from.",
     "open_past": "Difference {{difference}}. Whether that is more than day-to-day form is open: there were too few comparable measurements before it.",
     "reversed": "On average in your earlier measurements it was the other side."
+  },
+  "push": {
+    "offer": "Push has been off on this device since you signed out here. You can also turn it on later under “Reminders”.",
+    "offerLater": "Not now"
   }
 }

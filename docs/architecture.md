@@ -123,7 +123,9 @@ Abhängigkeitsrichtung: `features → domain, data, lib, components`;
   `kydon.unsent.v1` (Verzeichnis der Sicherungen mit Ungesendetem),
   `kydon.workout.active.v1` (laufende Einheit; mit `:<Konto>` die eines Kontos,
   dessen Bestand gerade nicht hier liegt), `kydon.gone.v1:<Konto>` (wer aus dem
-  Bestand verschwunden ist, §5), `kydon.theme`,
+  Bestand verschwunden ist, §5), `kydon.push.v1` (wer Push hier eingeschaltet
+  hat; mit `kydon.push.leaving.v1` und `kydon.push.left.v1:<Konto>`:
+  `docs/push.md`), `kydon.theme`,
   `kydon.locale`, `kydon.coachStatus.v1` (letzter Zählstand), `kydon.billing.mode`.
   Alte `baseline.*`-Schlüssel werden beim Start umbenannt (`migrateStorage.ts`).
 

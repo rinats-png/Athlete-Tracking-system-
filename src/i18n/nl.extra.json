@@ -7444,5 +7444,9 @@
     "note": "Alleen vergeleken met je eigen metingen. Waar een verschil vandaan komt, zegt de test niet.",
     "open_past": "Verschil {{difference}}. Of dat meer is dan je dagvorm, blijft open: ervoor waren er te weinig vergelijkbare metingen.",
     "reversed": "Gemiddeld was het in je eerdere metingen de andere kant."
+  },
+  "push": {
+    "offer": "Push staat uit op dit apparaat sinds je je hier hebt afgemeld. Je kunt het later ook inschakelen onder „Herinneringen”.",
+    "offerLater": "Niet nu"
   }
 }

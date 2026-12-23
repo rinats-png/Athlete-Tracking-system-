@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { dueTests } from '@/domain/reminders'
 import { reminderSettingsOf } from '@/features/shared/profileContext'
 import { agendaDates } from '@/domain/pushAgenda'
-import { PUSH_CHANGED, pushFlag, syncPushAgenda, syncPushDue } from '@/lib/push'
+import { PUSH_CHANGED, pushFlag, settlePush, syncPushAgenda, syncPushDue } from '@/lib/push'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { localDay } from '@/domain/diary'
 
@@ -24,6 +24,14 @@ export function usePushDueSync(): void {
 
   // Erinnerungstage für Wettkampf (Vortag) und den nächsten geplanten Testtermin.
   const agenda = useMemo(() => agendaDates({ profile: data.profile, assessments: data.assessments }, localDay()), [data.profile, data.assessments])
+
+  // Was vom letzten Abmelden oder von einem anderen Konto noch offen ist.
+  useEffect(() => {
+    const settle = () => void settlePush().catch(() => undefined)
+    settle()
+    window.addEventListener('online', settle)
+    return () => window.removeEventListener('online', settle)
+  }, [])
 
   const [epoch, setEpoch] = useState(0)
   useEffect(() => {

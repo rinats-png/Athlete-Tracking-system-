@@ -11,6 +11,7 @@ import { usePageTracking } from '@/features/shared/usePageTracking'
 import { AnalyticsConsentStrip } from '@/features/shared/AnalyticsConsent'
 import { AdminBar } from '@/features/admin/AdminLink'
 import { usePushDueSync } from '@/features/push/usePushDueSync'
+import { PUSH_CHANGED, pushOffered } from '@/lib/push'
 import { useTrainingReminders } from '@/features/push/useTrainingReminders'
 import { useCalendarFeedRefresh } from '@/features/plan/useCalendarFeedRefresh'
 import { WhatsNewDialog } from '@/features/whatsNew/WhatsNewDialog'
@@ -38,6 +39,9 @@ const ActiveWorkoutBar = lazy(() => Promise.all([import('@/features/workout/Acti
 
 // Vergessene Einheit gesichert (3-h-Regel): nur nachgeladen, wenn es etwas zu melden gibt.
 const ForgottenNotice = lazy(() => Promise.all([import('@/features/workout/ForgottenNotice'), loadExtra()]).then(([m]) => m))
+
+// Push ging mit dem Abmelden aus: beim Wiederkommen anbieten, nicht von selbst einschalten.
+const PushOffer = lazy(() => Promise.all([import('@/features/push/PushOffer'), loadExtra()]).then(([m]) => m))
 
 // Timer für überall: nur nachgeladen, wenn er läuft oder geöffnet wird.
 const QuickTimerPanel = lazy(() => Promise.all([import('@/features/workout/QuickTimerPanel'), loadExtra()]).then(([m]) => m))
@@ -77,6 +81,12 @@ export function AppShell() {
   useForgottenWorkout()
   const [autoSaved, setAutoSaved] = useState(() => readAutoSaved() != null)
   useEffect(() => onAutoSavedChange(() => setAutoSaved(readAutoSaved() != null)), [])
+  const [offerPush, setOfferPush] = useState(pushOffered)
+  useEffect(() => {
+    const look = () => setOfferPush(pushOffered())
+    window.addEventListener(PUSH_CHANGED, look)
+    return () => window.removeEventListener(PUSH_CHANGED, look)
+  }, [])
   const timer = useQuickTimer()
   const [timerOpen, setTimerOpen] = useQuickTimerOpen()
   // Auf dem eigenen Bildschirm der Einheit (und in der Zusammenfassung) braucht es die Leiste nicht.
@@ -148,6 +158,11 @@ export function AppShell() {
         {autoSaved && (
           <Suspense fallback={null}>
             <ForgottenNotice />
+          </Suspense>
+        )}
+        {offerPush && pathname === '/' && (
+          <Suspense fallback={null}>
+            <PushOffer />
           </Suspense>
         )}
         <AreaSwitch show={pathname === '/' || pathname === '/mehr'} />

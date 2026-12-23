@@ -7444,5 +7444,9 @@
     "note": "Verglichen wird nur mit deinen eigenen Messungen. Woher ein Unterschied kommt, sagt der Test nicht.",
     "open_past": "Unterschied {{difference}}. Ob das mehr ist als Tagesform, ist offen: Davor gab es zu wenige vergleichbare Messungen.",
     "reversed": "Im Mittel deiner früheren Messungen war es die andere Seite."
+  },
+  "push": {
+    "offer": "Push ist auf diesem Gerät aus, seit du dich hier abgemeldet hast. Einschalten kannst du es auch später unter «Erinnerungen».",
+    "offerLater": "Nicht jetzt"
   }
 }

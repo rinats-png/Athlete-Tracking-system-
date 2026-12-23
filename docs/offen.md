@@ -24,7 +24,8 @@ Behoben (FP1 bis FP4, FP11 der Fremdprüfung): Meldet sich ein zweites Konto an,
 
 | Was | Wartet auf |
 |---|---|
-| Push am geteilten Gerät: nach dem Abmelden bleibt das Gerät beim ersten Konto angemeldet, dessen Meldungen kommen weiter an, und das zweite Konto kann Push dort nicht einschalten. Beim Abmelden abbestellen? | Betreiber |
+| Push am geteilten Gerät: behoben (`docs/push.md`, «Geteiltes Gerät»). War Push schon vor dieser Fassung eingeschaltet und meldet sich das Konto ab, bevor die neue Fassung einmal mit Netz gelaufen ist, bleibt seine Adresse am Server stehen, bis der Push-Dienst sie als ungültig meldet. Auf dem Gerät kommt trotzdem nichts mehr an | zur Kenntnis |
+| Push am echten Browser nachprüfen: abmelden, zweites Konto einschalten, zurück zum ersten. In den Prüffällen sind Browser und Server nachgebildet | Echtprüfung |
 | «Konto löschen»: Scheitert der Dienst erst beim letzten Schritt (`auth_delete_failed`), sind die Daten schon weg, das Konto besteht aber noch. Die App sagt, dass der Ausgang unklar ist, und bietet den zweiten Versuch und das Räumen des Geräts an. Die Edge Function selbst ist im Teststack nie gelaufen | Echtprüfung |
 
 ## Stand 23.12. — Eine Eingabe gehört ihrer Person (Zweig `cloud/p0-gesamt`)

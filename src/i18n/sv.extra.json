@@ -7444,5 +7444,9 @@
     "note": "Jämförs bara med dina egna mätningar. Testet säger inte varifrån en skillnad kommer.",
     "open_past": "Skillnad {{difference}}. Om det är mer än dagsformen är öppet: det fanns för få jämförbara mätningar före den.",
     "reversed": "I genomsnitt var det den andra sidan i dina tidigare mätningar."
+  },
+  "push": {
+    "offer": "Push är av på den här enheten sedan du loggade ut här. Du kan också slå på det senare under ”Påminnelser”.",
+    "offerLater": "Inte nu"
   }
 }

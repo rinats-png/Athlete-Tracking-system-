@@ -7444,5 +7444,9 @@
     "note": "Det sammenlignes bare med dine egne målinger. Testen sier ikke hvor en forskjell kommer fra.",
     "open_past": "Forskjell {{difference}}. Om det er mer enn dagsformen, er åpent: Det var for få sammenlignbare målinger før den.",
     "reversed": "I snitt var det den andre siden i dine tidligere målinger."
+  },
+  "push": {
+    "offer": "Push har vært av på denne enheten siden du logget ut her. Du kan også slå det på senere under «Påminnelser».",
+    "offerLater": "Ikke nå"
   }
 }

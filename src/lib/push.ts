@@ -1,5 +1,6 @@
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase/client'
 import { outgoing } from '@/lib/supabase/outgoing'
+import { storedUser } from '@/lib/supabase/session'
 
 /**
  * Push-Benachrichtigungen (Web Push).
@@ -14,6 +15,12 @@ import { outgoing } from '@/lib/supabase/outgoing'
  *
  * Auf dem iPhone geht Web Push nur aus der installierten App (Home-Bildschirm),
  * nicht aus Safari heraus.
+ *
+ * PUSH GEHÖRT DEM KONTO, DAS ES EINGESCHALTET HAT. Die Anmeldung beim Browser
+ * gehört dagegen dem Gerät. Blieb sie nach dem Abmelden stehen, erschienen die
+ * Nachrichten des ersten Kontos vor den Augen des zweiten, und das zweite
+ * konnte Push nicht einschalten: am Server gehörte die Adresse schon jemandem.
+ * Darum endet sie mit dem Abmelden ({@link leavePush}).
  */
 
 /** Öffentlicher VAPID-Schlüssel. Öffentlich und darf es sein; der private liegt im Vault. */
@@ -26,7 +33,12 @@ export type PushTopic = (typeof PUSH_TOPICS)[number]
 /** Vorgabe ohne Angabe: Montagsbrief und Hinweis auf Pläne vom Trainer sind Angebote und bleiben aus, bis jemand sie einschaltet. */
 export const DEFAULT_PUSH_TOPICS: readonly PushTopic[] = ['due', 'agenda', 'release', 'activity']
 
+/** Wer Push hier eingeschaltet hat, und die Adresse. Vor Dezember 2026 stand da nur «on». */
 const FLAG_KEY = 'kydon.push.v1'
+/** Steht da, solange der Browser noch abzumelden ist. Übersteht auch das Leeren des Geräts. */
+export const PUSH_LEAVING_KEY = 'kydon.push.leaving.v1'
+/** Je Konto: was am Server noch zu löschen ist, und ob Push wieder anzubieten ist. */
+const LEFT_KEY = 'kydon.push.left.v1:'
 /** Ereignis, sobald Push eingeschaltet wurde — dann wird das Datum gemeldet. */
 export const PUSH_CHANGED = 'kydon-push-changed'
 
@@ -52,26 +64,144 @@ export function pushSupported(): boolean {
   )
 }
 
-function readFlag(): boolean {
+interface Flag {
+  /** Fehlt bei Einträgen von früher. */
+  user?: string
+  endpoint?: string
+}
+interface Left {
+  /** Die Adresse, deren Zeile am Server noch steht. */
+  endpoint?: string
+  offer: boolean
+}
+
+function read<T>(key: string): T | null {
   try {
-    return localStorage.getItem(FLAG_KEY) === 'on'
+    const raw = localStorage.getItem(key)
+    if (raw === 'on') return {} as T
+    const value = JSON.parse(raw ?? 'null') as unknown
+    return value && typeof value === 'object' ? (value as T) : null
   } catch {
-    return false
+    return null
   }
 }
 
-function writeFlag(on: boolean) {
+function write(key: string, value: Flag | Left | true | null): void {
   try {
-    if (on) localStorage.setItem(FLAG_KEY, 'on')
-    else localStorage.removeItem(FLAG_KEY)
+    if (value) localStorage.setItem(key, JSON.stringify(value))
+    else localStorage.removeItem(key)
   } catch {
     /* ohne Speicher gilt Push als aus */
   }
 }
 
-/** Nur die lokale Merkung — schnell, ohne Netz. */
+const readLeft = (user: string) => read<Left>(LEFT_KEY + user)
+const writeLeft = (user: string, left: Left) => write(LEFT_KEY + user, left.endpoint || left.offer ? left : null)
+const isLeaving = (): boolean => {
+  try {
+    return localStorage.getItem(PUSH_LEAVING_KEY) != null
+  } catch {
+    return false
+  }
+}
+const changed = () => window.dispatchEvent(new Event(PUSH_CHANGED))
+
+/** Nur die lokale Merkung — schnell, ohne Netz. Was ein anderes Konto hier eingeschaltet hat, zählt nicht. */
 export function pushFlag(): boolean {
-  return readFlag()
+  const on = read<Flag>(FLAG_KEY)
+  return on != null && (!on.user || on.user === storedUser()?.id)
+}
+
+/** Was der Browser für diese App angemeldet hat. Ohne Erlaubnis nichts, und dann auch nicht fragen (F05). */
+async function subscriptionHere(): Promise<PushSubscription | null> {
+  if (!pushSupported() || Notification.permission !== 'granted') return null
+  const registration = await navigator.serviceWorker.getRegistration()
+  return (await registration?.pushManager.getSubscription()) ?? null
+}
+
+/**
+ * Push auf diesem Gerät verlassen: beim Abmelden, beim Leeren und wenn ein
+ * anderes Konto hier sitzt.
+ *
+ * Kehrt sofort zurück und wirft nie: das Abmelden wartet nicht auf den Browser.
+ * Was nicht mehr fertig wird, steht vermerkt und geht beim nächsten Start zu
+ * Ende. Zurück kommt, was am Server noch steht. `of`: nur, wenn es diesem
+ * Konto gehört.
+ */
+export function leavePush(of?: string): { user: string; endpoint: string } | null {
+  const on = read<Flag>(FLAG_KEY)
+  if (!on || (of && on.user && on.user !== of)) return null
+  const user = on.user ?? storedUser()?.id
+  write(FLAG_KEY, null)
+  write(PUSH_LEAVING_KEY, true)
+  if (user) writeLeft(user, { endpoint: on.endpoint, offer: true })
+  void finishLeaving()
+  return user && on.endpoint ? { user, endpoint: on.endpoint } : null
+}
+
+/** Den Browser abmelden, falls es noch aussteht: gleich nach dem Verlassen und bei jedem Start. */
+export async function finishLeaving(): Promise<void> {
+  if (!isLeaving()) return
+  try {
+    const subscription = await subscriptionHere()
+    // Inzwischen hat es jemand wieder eingeschaltet: dessen Anmeldung bleibt.
+    if (!isLeaving()) return
+    await subscription?.unsubscribe()
+    if (subscription && (await subscriptionHere())) return
+    write(PUSH_LEAVING_KEY, null)
+  } catch {
+    /* Der Vermerk bleibt stehen, der nächste Start versucht es wieder. */
+  }
+}
+
+/** Die Zeile am Server ist weg. */
+export function pushRowGone(user: string, endpoint: string): void {
+  const left = readLeft(user)
+  if (left?.endpoint === endpoint) writeLeft(user, { offer: left.offer })
+}
+
+/**
+ * Nach der Anmeldung in Ordnung bringen, was vom vorigen Mal da ist: Push eines
+ * anderen Kontos beenden, die eigene alte Adresse am Server löschen, und bei
+ * einem Eintrag von früher nachsehen, wem er gehört.
+ */
+export async function settlePush(): Promise<void> {
+  const me = storedUser()?.id
+  const on = read<Flag>(FLAG_KEY)
+  if (me && on?.user && on.user !== me) leavePush()
+  await finishLeaving()
+  if (!me) return
+  const left = readLeft(me)?.endpoint
+  if (left) {
+    const out = await outgoing('account')
+    if (!out.ok || out.userId !== me) return
+    const { error } = await out.send((supabase) => supabase.from('push_subscriptions').delete().eq('endpoint', left))
+    if (!error) pushRowGone(me, left)
+  }
+  if (!on || on.user) return
+  const subscription = await subscriptionHere()
+  const supabase = subscription && (await getSupabase())
+  if (!supabase) return
+  const { data, error } = await supabase.from('push_subscriptions').select('endpoint').eq('endpoint', subscription.endpoint).maybeSingle()
+  // Solange der Server nicht antwortet, bleibt es, wie es war.
+  if (error || storedUser()?.id !== me || !read<Flag>(FLAG_KEY)) return
+  // Fremde Zeilen zeigt der Server nicht: dann hat es ein anderes Konto eingeschaltet.
+  if (!data) leavePush()
+  else write(FLAG_KEY, { user: me, endpoint: subscription.endpoint })
+  changed()
+}
+
+/** Hat das Abmelden Push für dieses Konto ausgeschaltet? Dann bietet die App es wieder an. */
+export function pushOffered(): boolean {
+  const user = storedUser()?.id
+  return user != null && !pushFlag() && readLeft(user)?.offer === true && pushSupported() && Notification.permission !== 'denied'
+}
+
+/** Angebot beantwortet: eingeschaltet oder nicht gewollt. */
+export function dropPushOffer(): void {
+  const user = storedUser()?.id
+  if (user) writeLeft(user, { endpoint: readLeft(user)?.endpoint, offer: false })
+  changed()
 }
 
 async function currentUserId(): Promise<string | null> {
@@ -88,7 +218,7 @@ export async function pushState(): Promise<PushState> {
   if (Notification.permission === 'denied') return 'denied'
   // Ohne lokale Merkung ist Push in jedem Fall aus: dann den Browser gar nicht
   // erst fragen — in WebKit kann schon diese Abfrage die Seite festsetzen (F05).
-  if (!readFlag()) return 'off'
+  if (!pushFlag()) return 'off'
   // Die Abfrage beim Browser kann scheitern (Firefox) oder nie antworten:
   // dann ehrlich «nicht verfügbar», statt ohne Zustand stehen zu bleiben.
   let timer: ReturnType<typeof setTimeout> | undefined
@@ -123,6 +253,11 @@ export async function enablePush(locale: string): Promise<PushState> {
   if (permission !== 'granted') return permission === 'denied' ? 'denied' : 'off'
 
   const registration = await navigator.serviceWorker.ready
+  // Was hier von einem anderen Konto angemeldet ist, lässt sich nicht übernehmen: am Server gehört die Adresse ihm.
+  if (read<Flag>(FLAG_KEY) && read<Flag>(FLAG_KEY)?.user !== userId) leavePush()
+  const before = await registration.pushManager.getSubscription()
+  if (before && !pushFlag()) await before.unsubscribe()
+  write(PUSH_LEAVING_KEY, null)
   const subscription =
     (await registration.pushManager.getSubscription()) ??
     (await registration.pushManager.subscribe({
@@ -141,14 +276,16 @@ export async function enablePush(locale: string): Promise<PushState> {
   }
   const { error } = await out.send((supabase) => supabase.from('push_subscriptions').upsert(row, { onConflict: 'endpoint' }))
   if (error) return 'off'
-  writeFlag(true)
-  window.dispatchEvent(new Event(PUSH_CHANGED))
+  write(FLAG_KEY, { user: userId, endpoint: json.endpoint })
+  // Gibt der Browser dieselbe Adresse noch einmal aus, ist die Zeile wieder richtig.
+  pushRowGone(userId, json.endpoint)
+  dropPushOffer()
   return 'on'
 }
 
 export async function disablePush(): Promise<PushState> {
   const out = await outgoing('account')
-  writeFlag(false)
+  write(FLAG_KEY, null)
   if (!pushSupported()) return 'unsupported'
   const registration = await navigator.serviceWorker.getRegistration()
   const subscription = await registration?.pushManager.getSubscription()
@@ -169,7 +306,7 @@ export async function disablePush(): Promise<PushState> {
  * Gemeldet wird 9 Uhr Ortszeit am Tag der Fälligkeit.
  */
 export async function syncPushDue(dueOn: string | null): Promise<void> {
-  if (!readFlag()) return
+  if (!pushFlag()) return
   const out = await outgoing('store')
   if (!out.ok) return
   const { supabase, userId } = out
@@ -188,7 +325,7 @@ export async function syncPushDue(dueOn: string | null): Promise<void> {
  * Testtermin am Tag, jeweils 9 Uhr Ortszeit. Nur das Datum geht raus.
  */
 export async function syncPushAgenda(kind: 'competition' | 'assessment', notifyOn: string | null): Promise<void> {
-  if (!readFlag()) return
+  if (!pushFlag()) return
   const out = await outgoing('store')
   if (!out.ok) return
   const { supabase, userId } = out
@@ -210,7 +347,7 @@ export async function syncPushAgenda(kind: 'competition' | 'assessment', notifyO
  * mit dem Thema «Termine» (`agenda`).
  */
 export async function syncPushTraining(instants: Date[]): Promise<boolean> {
-  if (!readFlag()) return false
+  if (!pushFlag()) return false
   const out = await outgoing('store')
   if (!out.ok) return false
   const { userId } = out
