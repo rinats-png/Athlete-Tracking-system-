@@ -542,7 +542,7 @@ function simulate(p: Profile): Sim {
 
   function result(id: string, slug: string, day: string, score: number, tz: Tz = B): StoredResult {
     const at = new Date(wallToUtc(day, 12 * 60, tz)).toISOString()
-    return { id, testSlug: slug, performedAt: at, createdAt: at, values: {}, metrics: {}, score, bodyWeightKg: null, ageYears: null, sex: null, assessmentId: null, attempts: [], attemptSelection: null, context: {} as StoredResult['context'], protocol: {} as StoredResult['protocol'], photo: null } as StoredResult
+    return { id, testSlug: slug, performedAt: at, createdAt: at, values: slug === 'strength_10rm' ? { squatExercise: 1, pressExercise: 1 } : {}, metrics: {}, score, bodyWeightKg: null, ageYears: null, sex: null, assessmentId: null, attempts: [], attemptSelection: null, context: {} as StoredResult['context'], protocol: {} as StoredResult['protocol'], photo: null } as StoredResult
   }
 }
 

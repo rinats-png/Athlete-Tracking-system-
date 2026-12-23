@@ -54,6 +54,8 @@ export const VARIANT_CODES = {
   rowForm: { 1: 'hip_height_bar', 2: 'modified_pull_up' },
   /** Die Drückvariante im 10RM-Test; sie gilt für «Drücken 10RM», nicht für die Summe */
   pressExercise: { 1: 'barbell_bench_press', 2: 'other_press' },
+  /** Die Kniebeugevariante im 10RM-Test (Liste fachlich noch nicht durchgesehen) */
+  squatExercise: { 1: 'back_squat', 2: 'front_squat', 3: 'goblet_squat', 4: 'other_squat' },
   /** Tragetest der Feuerwehr (Last, Strecke und Absetzen festgelegt) oder eigene Last und Strecke */
   carryForm: { 1: '2x18_kg_4x22_86_m', 2: 'other_load_or_course' },
   /** Zehn Sprünge: Mittel aller Sprünge oder der fünf besten */

@@ -5,6 +5,7 @@ import { TEST_CATALOG } from '../src/data/testCatalog'
 import { attemptContextFor } from '../src/domain/assessment'
 import { kioskSupported } from '../src/domain/kiosk'
 import de from '../src/i18n/de.json' with { type: 'json' }
+import extra from '../src/i18n/de.extra.json' with { type: 'json' }
 
 /**
  * Die Versuchstabelle schreibt den gewerteten Versuch in EIN Feld. Sie darf
@@ -32,7 +33,7 @@ const WITHOUT_TABLE = [
 /** Pflichtfelder, die für alle Versuche gelten und einmal eingetragen werden. */
 const SAME_FOR_ALL = ['reps', 'ballKg']
 
-const fieldLabels = de.fields as Record<string, string>
+const fieldLabels = { ...extra.fields, ...de.fields } as Record<string, string>
 
 test.describe('Versuchstabelle — Regel', () => {
   test('genau diese Tests im Versuchs-Modus haben keine Tabelle', () => {

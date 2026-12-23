@@ -29,6 +29,8 @@ const LEER_KEY = 'durationSeconds'
 const pflicht = (slug: string): Record<string, number> => ({
   ...Object.fromEntries((TEST_CATALOG.find((t) => t.slug === slug)?.fields ?? []).filter((f) => f.required).map((f) => [f.key, f.min ?? 1])),
   ...(slug === 'brick_bike_run' ? { durationSeconds: 3600, runDistanceM: 5000 } : {}),
+  // Die Summe der 10RM wird nur mit benanntem Übungspaar verglichen.
+  ...(slug === 'strength_10rm' ? { squatExercise: 1, pressExercise: 1 } : {}),
 })
 
 const ergebnis = (slug: string, score: number | null, i = 0, over: Partial<StoredResult> = {}) =>

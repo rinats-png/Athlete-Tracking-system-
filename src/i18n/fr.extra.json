@@ -1,4 +1,8 @@
 {
+  "variants": {"squatExercise": {"1": "Squat arrière (barre)", "2": "Squat avant", "3": "Goblet squat", "4": "Autre squat"}},
+  "fields": {
+    "squatExercise": "Variante de squat"
+  },
   "exclusion": {
     "used_one": "À partir de {{count}} valeur",
     "used_other": "À partir de {{count}} valeurs",
@@ -4926,6 +4930,7 @@
       "flip": "Changer de caméra",
       "stats": "{{fps}} détections/s · {{ms}} ms",
       "quality": {
+    "exerciseUnknown": "Squat ou exercice de développé non indiqué ou « autre » : la somme n’est comparée à rien.",
         "title": "Image",
         "hint": "Remarque",
         "over": "Trop clair – ne filme pas face à la lumière",

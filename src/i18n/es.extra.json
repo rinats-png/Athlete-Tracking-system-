@@ -1,4 +1,8 @@
 {
+  "variants": {"squatExercise": {"1": "Sentadilla trasera (barra)", "2": "Sentadilla frontal", "3": "Sentadilla goblet", "4": "Otra sentadilla"}},
+  "fields": {
+    "squatExercise": "Variante de sentadilla"
+  },
   "exclusion": {
     "used_one": "A partir de {{count}} valor",
     "used_other": "A partir de {{count}} valores",
@@ -4926,6 +4930,7 @@
       "flip": "Cambiar de cámara",
       "stats": "{{fps}} detecciones/s · {{ms}} ms",
       "quality": {
+    "exerciseUnknown": "Sentadilla o ejercicio de empuje sin indicar o «otro»: la suma no se compara con nada.",
         "title": "Imagen",
         "hint": "Aviso",
         "over": "Demasiado claro: no grabes hacia la luz",

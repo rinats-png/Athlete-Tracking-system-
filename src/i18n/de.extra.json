@@ -1,4 +1,8 @@
 {
+  "variants": {"squatExercise": {"1": "Kniebeuge hinten (Langhantel)", "2": "Frontkniebeuge", "3": "Goblet-Kniebeuge", "4": "Andere Kniebeuge"}},
+  "fields": {
+    "squatExercise": "Kniebeugevariante"
+  },
   "exclusion": {
     "used_one": "Aus {{count}} Wert",
     "used_other": "Aus {{count}} Werten",
@@ -4926,6 +4930,7 @@
       "flip": "Kamera wechseln",
       "stats": "{{fps}} Erkennungen/s · {{ms}} ms",
       "quality": {
+    "exerciseUnknown": "Kniebeuge- oder Drückübung nicht angegeben oder «andere»: Die Summe wird mit nichts verglichen.",
         "title": "Aufnahme",
         "hint": "Hinweis",
         "over": "Zu hell – nicht ins Licht filmen",

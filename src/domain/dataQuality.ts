@@ -63,7 +63,7 @@ export function assessQuality(result: StoredResult, person?: QualityPerson): Qua
   const incomparable = incomparableReason(result)
   if (incomparable) {
     if (!reasons.includes(incomparable)) reasons.push(incomparable)
-    status = incomparable === 'quality.missingCondition' || incomparable === 'quality.unverifiable' ? 'incomplete' : 'questionable'
+    status = incomparable === 'quality.missingCondition' || incomparable === 'quality.unverifiable' || incomparable === 'quality.exerciseUnknown' ? 'incomplete' : 'questionable'
   }
 
   // Relativkraft ohne Körpergewicht ist schlicht nicht berechenbar.

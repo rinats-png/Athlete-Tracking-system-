@@ -1,4 +1,8 @@
 {
+  "variants": {"squatExercise": {"1": "Knäböj bak (skivstång)", "2": "Frontböj", "3": "Gobletböj", "4": "Annan knäböj"}},
+  "fields": {
+    "squatExercise": "Knäböjsvariant"
+  },
   "exclusion": {
     "used_one": "Av {{count}} värde",
     "used_other": "Av {{count}} värden",
@@ -4926,6 +4930,7 @@
       "flip": "Byt kamera",
       "stats": "{{fps}} igenkänningar/s · {{ms}} ms",
       "quality": {
+    "exerciseUnknown": "Knäböjs- eller pressövning inte angiven eller «annan»: summan jämförs inte med något.",
         "title": "Bild",
         "hint": "Obs",
         "over": "För ljust – filma inte mot ljuset",
