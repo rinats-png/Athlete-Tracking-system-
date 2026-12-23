@@ -177,7 +177,6 @@
     "presentOf": "{{present}} av {{total}} deltar",
     "tooMany": "Högst {{max}} deltagare per testdag.",
     "title": "Testdag",
-    "plural": "Testdagar",
     "intro": "Ett tillfälle, flera atleter, flera stationer. Appen delar upp grupperna och säger vem som är var, när.",
     "new": "Skapa testdag",
     "none": "Ingen testdag är planerad.",
@@ -508,7 +507,6 @@
     "sortedBy": "Den som behöver uppmärksamhet kommer först.",
     "filterAttention": "Endast flaggade",
     "noneFlagged": "Ingen är flaggad just nu.",
-    "name": "Namn",
     "lastAssessment": "Senaste testtillfälle",
     "attention": "Flagga",
     "results_one": "{{count}} mätning",
@@ -521,8 +519,6 @@
       "no_assessment": "Ingen mätning ännu"
     },
     "method": "Trenden är ett majoritetsbeslut över de tester för vilka en över huvud taget kan beräknas — medvetet inget medelvärde av lutningar, eftersom procent per 30 dagar inte kan medelvärdesbildas meningsfullt över olika tester. ”Behöver uppmärksamhet” är ingen bedömning av personen utan en hänvisning till ett av de angivna skälen. Ett test räknas bara om förändringen är större än det egna mätfelet.",
-    "emptyTitle": "Inga atleter ännu",
-    "emptyBody": "Tryck på ”Lägg till atlet” i tränarområdet. Ett namn räcker.",
     "soloTitle": "Tränarläget är av",
     "soloBody": "Det här området visar flera tränade atleter sida vid sida. I sololäge vore det en tabell med exakt en rad — översikten säger det bättre.",
     "switchMode": "Byt läge",
@@ -2445,7 +2441,7 @@
     },
     "error": {
       "unreadable": "Videon kunde inte läsas.",
-      "model": "Igenkänningen kunde inte laddas.",
+      "model": "Igenkänningen misslyckades. Försök igen.",
       "no_person": "Ingen person upptäcktes i videon.",
       "too_few_frames": "För få bilder med en upptäckt person.",
       "no_motion": "Ingen löprörelse upptäcktes.",
@@ -2974,89 +2970,6 @@
     },
     "notTaken": "Inte importerat. Meddelandet på den här sidan säger vad som hände med det."
   },
-  "coachToday": {
-    "eyebrow": "Lagöversikt",
-    "title": "Idag",
-    "week": "Vecka {{from}} till {{to}}",
-    "status": {
-      "title": "Lagstatus",
-      "athletes_one": "{{count}} atlet",
-      "athletes_other": "{{count}} atleter",
-      "current": "Aktuell",
-      "review": "Att granska",
-      "overdue": "Försenad",
-      "note": "De tre grupperna beskriver bara data: när senaste mätningen gjordes och om en utveckling eller dataunderlaget bör granskas. De är ingen bedömning av en person."
-    },
-    "priority": {
-      "title": "Titta först",
-      "flagged_one": "{{count}} markerad",
-      "flagged_other": "{{count}} markerade",
-      "all": "Alla atleter",
-      "none": "Ingen behöver få data granskad den här veckan."
-    },
-    "reason": {
-      "declining": "Utveckling sjunker över flera tester",
-      "overdue": "Mätning försenad",
-      "overdueDays": "Mätning försenad i {{days}} dagar",
-      "thin_data": "Data fortfarande tunna",
-      "no_assessment": "Ingen mätning ännu"
-    },
-    "matrix": {
-      "title": "Lagets värmekarta",
-      "sub": "Percentil per axel, mörkare betyder högre",
-      "open": "Öppna värmekartan",
-      "noData": "inga data"
-    },
-    "testDay": {
-      "title": "Nästa testdag",
-      "body": "{{athletes}} atleter · {{stations}} stationer",
-      "open": "Öppna testdagen",
-      "none": "Ingen testdag planerad."
-    },
-    "pattern": {
-      "title": "Mönster i laget",
-      "body": "För {{open}} av {{covered}} atleter ligger «{{axis}}» under disciplinens krav. Det är en iakttagelse om gruppen, inte en orsak.",
-      "none": "Inget mönster: ingen axel där minst 4 atleter och hälften av de bedömda ligger under kravet."
-    },
-    "actions": {
-      "title": "Snabbåtkomst",
-      "testDay": "Planera testdag",
-      "review": "Granska atleter",
-      "report": "Grupprapport"
-    },
-    "checkins": {
-      "title": "Incheckningar den här veckan",
-      "count": "{{done}} av {{total}} atleter",
-      "none": "Inga incheckningar den här veckan ännu.",
-      "noneFlagged": "Ingen avviker från sin egen baslinje.",
-      "dev": {
-        "soreness": "Träningsvärk högre än de 28 dagarna före",
-        "stress": "Stress högre än de 28 dagarna före",
-        "energy": "Energi lägre än de 28 dagarna före"
-      },
-      "values": "Snitt {{recent}} i stället för {{baseline}}",
-      "note": "Beskriver bara avvikelsen från atletens egen baslinje (senaste 3 dagarna mot de 28 före). Självskattning, ingen mätning, ingen orsak."
-    },
-    "copilot": {
-      "title": "Sammanfattning och utkast",
-      "sub": "KYDON skriver utkast, du skickar dem själv.",
-      "status": "{{current}} aktuella, {{review}} att granska, {{overdue}} försenade, av {{total}} idrottare.",
-      "priority_one": "Titta först på {{count}} idrottare.",
-      "priority_other": "Titta först på {{count}} idrottare.",
-      "testDay": "Nästa testdag: {{title}} den {{on}} med {{athletes}} idrottare.",
-      "draftsTitle": "Meddelandeutkast",
-      "copy": "Kopiera",
-      "copied": "Kopierat",
-      "none": "Inga utkast behövs.",
-      "noName": "Idrottare",
-      "draft": {
-        "overdue": "Hej {{name}}, din nästa mätning har varit aktuell i {{days}} dagar. Passar en tid den här veckan?",
-        "declining": "Hej {{name}}, jag ser en nedåtgående utveckling i dina senaste mätningar. Låt oss titta på uppgifterna tillsammans.",
-        "thin_data": "Hej {{name}}, för en tillförlitlig bedömning saknas ännu mätningar. Ska vi planera ett pass?",
-        "no_assessment": "Hej {{name}}, det finns ännu ingen mätning av dig. När passar ett första pass?"
-      }
-    }
-  },
   "more": {
     "eyebrow": "Mer",
     "title": "Mer",
@@ -3340,20 +3253,6 @@
       "sessions": "Pass: {{actual}} av {{target}} planerade.",
       "load": "Belastning: {{actual}} AU mot ett mål på {{target}} AU.",
       "note": "Målet sätter du själv. KYDON jämför bara och bedömer inte."
-    }
-  },
-  "phrase": {
-    "button": "Formulera som text",
-    "note": "Formulerat av en språkmodell. Alla siffror kommer från fakta och har kontrollerats.",
-    "usage": "{{used}} av {{limit}} anrop denna månad.",
-    "reason": {
-      "disabled": "Omformulering är inte påslagen.",
-      "unavailable": "Det kräver ett konto och en anslutning. Det fasta svaret finns kvar.",
-      "not_entitled": "Omformulering ingår i Pro. Det fasta svaret finns kvar.",
-      "limit_reached": "Månadens 30 omformuleringar är förbrukade. Det fasta svaret finns kvar.",
-      "rejected": "Texten klarade inte sifferkontrollen och visas inte. Det fasta svaret finns kvar.",
-      "failed": "Det gick inte. Det fasta svaret finns kvar.",
-      "no_consent": "Utan ditt samtycke skickas inget till språkmodellen. Det fasta svaret står kvar."
     }
   },
   "weeklyReport": {
@@ -4668,31 +4567,6 @@
     "restDefault": "Vila: standard",
     "restN": "{{s}} s vila",
     "pair": "Växla med övningen före"
-  },
-  "aiConsent": {
-    "title": "Samtycke: låt en språkmodell formulera texter",
-    "point": {
-      "what": "Vad som skickas: bara fakta i detta svar – fasta nyckelord och siffror, till exempel ”förändring +3,2 %, tröskel 2,8 %”. Språkmodellen formulerar en text av dem. KYDON kontrollerar varje siffra och visar annars det fasta svaret.",
-      "notSent": "Vad som inte skickas: ditt namn, din e-postadress, anteckningar, dagbok och annan fritext, data från hälsoskiktet och identifierare för ditt konto.",
-      "who": "Mottagare: Anthropic (språkmodellen Claude) som personuppgiftsbiträde. Behandlingen kan ske i USA; överföringen grundas på standardavtalsklausuler. Leverantören använder inte uppgifterna för att träna sina modeller. KYDON sparar varken fakta eller text – bara hur ofta du använt funktionen den här månaden, och detta samtycke.",
-      "label": "Texter från språkmodellen är märkta som sådana. Modellen formulerar bara om: den bedömer ingenting, ställer ingen diagnos och fattar inget träningsbeslut.",
-      "voluntary": "Frivilligt: utan samtycke fungerar KYDON fullt ut – svaren visas då som fasta texter. Den rättsliga grunden är ditt samtycke (art. 6.1 a GDPR)."
-    },
-    "withdraw": "Du kan när som helst återkalla ditt samtycke i profilen under ”Data”, med verkan för framtiden.",
-    "more": "Mer i integritetspolicyn",
-    "age": "Jag är minst 16 år.",
-    "accept": "Samtyck och formulera",
-    "decline": "Inte nu",
-    "failed": "Samtycket kunde inte sparas. Det krävs en anslutning och ett konto. Inget skickades.",
-    "settingTitle": "Texter från språkmodellen",
-    "state": {
-      "granted": "Samtycke givet. Vid tryck skickas fakta till Anthropic för att formuleras.",
-      "withdrawn": "Återkallat. Inget skickas längre.",
-      "unset": "Inget samtycke. Inget skickas."
-    },
-    "withdrawButton": "Återkalla samtycke",
-    "grantButton": "Ge samtycke …",
-    "withdrawnLocal": "På den här enheten gäller återkallelsen direkt. Servern får den så snart det finns en anslutning."
   },
   "storage": {
     "newerTitle": "Nyare KYDON-version upptäckt",
@@ -6283,7 +6157,7 @@
       "model": "Laddar posemodell …",
       "reading": "Bild för bild: {{percent}} %"
     },
-    "modelError": "Posemodellen kunde inte laddas. Du kan sätta upphopp och landning för hand nedan.",
+    "modelError": "Den automatiska igenkänningen misslyckades. Du kan sätta upphopp och landning för hand nedan.",
     "settingsTitle": "Test och slowmotion-faktor",
     "settingsNote": "En ändring räknar om från samma bilder; dina korrigeringar börjar då om.",
     "calib": {

@@ -463,7 +463,11 @@ Umgesetzt nach [entscheidungen/LEISTUNGSBEWERTUNG.md](entscheidungen/LEISTUNGSBE
 
 | Was | Wartet auf |
 |---|---|
-| Neue Regel im Prüfbogen U1 und die zwei Literaturwerte für den Messfehler (Burpees 3 min, 30-15 IFT; `src/data/measurementError.ts`) freigeben | fachliche Abnahme |
+| Neue Regel im Prüfbogen U1 freigeben | fachliche Abnahme |
+| Die zwei Literaturwerte für den Messfehler (Burpees 3 min, 30-15 IFT) ergeben seit 23.12. kein Urteil mehr: Ein veröffentlichter Messfehler gilt nur bei bekanntem und passendem Messverfahren, bekannter Variante und Gruppe, und die App erfasst bei beiden Tests weder Verfahren noch Ausführung (Zweig `cloud/b-messfehler-regel`). Beide bleiben wirkungslos im Bestand (Koordination, 23.12.). Vorschlag, welche Angaben ein Tipp erfassen könnte: [EINBAU-MESSFEHLER.md](forschung/messfehler/EINBAU-MESSFEHLER.md) | Entscheid zum Vorschlag; Regel: Abnahme A25 |
+| Fehlt für ein Urteil mit Literaturwert nur eine Angabe, kennt die Fachlogik sie (`reliable.literatureMissing`); angezeigt wird sie noch nicht (Abnahme A25, M2 und M11) | Sitzung Entwicklung |
+| Literaturwert Vertikalsprung (Reichhöhe), 0,97 cm, männlich, 16 bis 18 Jahre, Rugby: vorbereitet auf `cloud/b-messfehler-wert`, nicht menschlich fachgeprüft, nicht eingebaut | Freigabe des Betreibers (Frage am 23.12., 13 Uhr) |
+| Messfehler für Sit-and-Reach, Schulter, Sprunggelenk und Countermovement Jump: nicht übernommen, Felder fehlen ([Liste](forschung/messfehler/EINBAU-MESSFEHLER.md)) | Schemaänderung nach Fassung 55 |
 | Vergleich mit Anforderungen einer Organisation: Der Schalter erscheint erst, wenn welche hinterlegt sind; heute gibt es keine | Betreiber (Festlegung «keine Dienststandards») |
 | Countermovement Jump: Literaturwert gilt für das Mittel der Versuche, die App nimmt den besten. 400 m Schwimmen: Bahnlänge wird nicht erfasst. Beide ohne Literaturgrenze | Entscheid zur Erfassung |
 | Ableseschritt je Test ist der Eingabeschritt, keine geprüfte Ablesegenauigkeit | Nachlesen an der Quelle |
@@ -861,10 +865,20 @@ Trainer «Heute» gleichzeitig mit dem Startpaket an: Englisch 3,65 → 3,23 s, 
 - Französisch (und die übrigen Fremdsprachen): vor dem ersten Bild sind rund 635 KB
   nötig, das sind bei 1,6 Mbit allein 3,2 s. Weg nur über ein kleineres Startpaket oder
   darüber, die Kataloginhalte nach dem ersten Bild nachzutragen (Namen kurz englisch).
-- Trainer: wartet auf das 116-KB-Zusatzwörterbuch. Weg: die rund 90 Schlüssel von «Heute»
-  ins Hauptwörterbuch (6 KiB) und das React-Aufdecken von 0,3 s vermeiden.
-- Startpaket hat rund 12 KiB Luft. Vorschlag: `referenceBase/*.generated.ts` (rund 175 KiB)
-  nachladen, braucht eine asynchrone Bewertung; `demoSeed.ts` (10 KiB) erst im Demo-Modus,
-  braucht einen asynchronen Demo-Start. Beides ist nicht umgesetzt.
-
+- Vorschlag für mehr Luft im Startpaket, nicht umgesetzt: `referenceBase/*.generated.ts`
+  und `staende` (rund 175 KiB) nachladen. Aufwand etwa ein bis zwei Arbeitstage:
+  `references.ts`, `referencesBase.ts`, `referencesArchive.ts` und alle Bewertungsstellen
+  müssen mit «noch nicht geladen» umgehen, ohne eine Bewertung falsch zu zeigen.
+  Erst nach dem Referenzen-Zweig.
+- `theme-init.js` blockiert bei Hänger den Start (Frage zur Sicherheitskopfzeile liegt beim Betreiber).
 - **Umfangssprung (Schutzregel) warnt falsch, seit cc43f39c in der Integration:** Fehlen Wochen, zählt `volumeJump` in `runMetrics.ts` sie als 0; laut Gegenprüfung 42 bis 43 % Fehlwarnungen ohne echten Sprung (`cloud/s-register-pruefung-2`, Teil M). Behebung bei der Sitzung Korrekturen, Übernahme mit dem Formelpaket. Nicht ausgeliefert.
+
+## Folgebesuch mit Service Worker (23.12.)
+
+Gemessen wie in `docs/sprint/REGRESSION-2212.md` (CPU 4x, 150 ms, neue Seite im selben
+Kontext), hier Median aus 7 bis 15: Trainer vor der Aufteilung 750, 27db9475 792,
+jetzt 709 ms. Athlet (Demo) vorher 685 und 746, jetzt 725 und 769 ms; mit eigenem
+Bestand vorher 578 bis 699, jetzt 574 ms. Ursache beim Trainer: Die Teile kommen in
+Millisekunden aus dem Vorrat, der Platzhalter wurde aber erst rund 0,3 s später
+aufgedeckt. «Heute» wird jetzt vor dem ersten Bild geholt. Die Werte der Regression
+für Athleten (643 → 810) liessen sich so nicht nachstellen.

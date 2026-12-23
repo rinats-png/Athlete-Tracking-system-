@@ -177,7 +177,6 @@
     "presentOf": "{{present}} von {{total}} nehmen teil",
     "tooMany": "Höchstens {{max}} Teilnehmende je Testtag.",
     "title": "Testtag",
-    "plural": "Testtage",
     "intro": "Ein Termin, mehrere Athleten, mehrere Stationen. Die App teilt die Gruppen ein und sagt, wer wann wo steht.",
     "new": "Testtag anlegen",
     "none": "Es ist kein Testtag geplant.",
@@ -508,7 +507,6 @@
     "sortedBy": "Wer Aufmerksamkeit braucht, steht oben.",
     "filterAttention": "Nur markierte",
     "noneFlagged": "Zurzeit ist niemand markiert.",
-    "name": "Name",
     "lastAssessment": "Letzte Diagnostik",
     "attention": "Hinweis",
     "results_one": "{{count}} Messung",
@@ -521,8 +519,6 @@
       "no_assessment": "Noch keine Messung"
     },
     "method": "Der Trend ist ein Mehrheitsentscheid über die Tests, für die sich überhaupt einer rechnen lässt — bewusst kein Mittelwert der Steigungen, weil sich Prozent je 30 Tage über verschiedene Tests nicht sinnvoll mitteln lassen. «Braucht Aufmerksamkeit» ist keine Bewertung der Person, sondern ein Hinweis auf einen der genannten Gründe. Ein Test zählt nur, wenn seine Veränderung über dem eigenen Messfehler liegt.",
-    "emptyTitle": "Noch keine Athleten",
-    "emptyBody": "Tippe im Trainerbereich auf «Athlet hinzufügen». Ein Name genügt.",
     "soloTitle": "Trainermodus nicht aktiv",
     "soloBody": "Dieser Bereich zeigt mehrere betreute Athleten nebeneinander. Im Einzelmodus stünde hier eine Tabelle mit genau einer Zeile — das Dashboard sagt dasselbe besser.",
     "switchMode": "Modus umstellen",
@@ -2445,7 +2441,7 @@
     },
     "error": {
       "unreadable": "Das Video ließ sich nicht lesen.",
-      "model": "Die Erkennung ließ sich nicht laden.",
+      "model": "Die Erkennung ist ausgefallen. Versuche es noch einmal.",
       "no_person": "Im Video wurde keine Person erkannt.",
       "too_few_frames": "Zu wenige Bilder mit erkannter Person.",
       "no_motion": "Keine Laufbewegung erkannt.",
@@ -2974,89 +2970,6 @@
     },
     "notTaken": "Nicht übernommen. Der Hinweis auf dieser Seite sagt, was damit geschehen ist."
   },
-  "coachToday": {
-    "eyebrow": "Team-Übersicht",
-    "title": "Heute",
-    "week": "Woche {{from}} bis {{to}}",
-    "status": {
-      "title": "Teamstatus",
-      "athletes_one": "{{count}} Athlet",
-      "athletes_other": "{{count}} Athleten",
-      "current": "Aktuell",
-      "review": "Zu prüfen",
-      "overdue": "Überfällig",
-      "note": "Die drei Gruppen beschreiben nur die Daten: wann zuletzt gemessen wurde und ob ein Verlauf oder die Datenlage zu prüfen ist. Sie sind kein Urteil über eine Person."
-    },
-    "priority": {
-      "title": "Zuerst ansehen",
-      "flagged_one": "{{count}} markiert",
-      "flagged_other": "{{count}} markiert",
-      "all": "Alle Athleten",
-      "none": "Diese Woche braucht niemand eine Prüfung der Daten."
-    },
-    "reason": {
-      "declining": "Verlauf fällt über mehrere Tests",
-      "overdue": "Messung überfällig",
-      "overdueDays": "Messung seit {{days}} Tagen überfällig",
-      "thin_data": "Datenlage noch dünn",
-      "no_assessment": "Noch keine Messung"
-    },
-    "matrix": {
-      "title": "Team-Heatmap",
-      "sub": "Perzentil je Achse, dunkler heißt höher",
-      "open": "Zur Heatmap",
-      "noData": "keine Daten"
-    },
-    "testDay": {
-      "title": "Nächster Testtag",
-      "body": "{{athletes}} Athleten · {{stations}} Stationen",
-      "open": "Testtag öffnen",
-      "none": "Kein Testtag geplant."
-    },
-    "pattern": {
-      "title": "Muster im Team",
-      "body": "Bei {{open}} von {{covered}} Athleten liegt «{{axis}}» unter der Anforderung der Disziplin. Das ist eine Beobachtung über die Gruppe, keine Ursache.",
-      "none": "Kein Muster: keine Achse, auf der mindestens 4 Athleten und die Hälfte der Eingeordneten unter der Anforderung liegen."
-    },
-    "actions": {
-      "title": "Schnellzugriff",
-      "testDay": "Testtag planen",
-      "review": "Athleten prüfen",
-      "report": "Gruppenbericht"
-    },
-    "checkins": {
-      "title": "Check-ins diese Woche",
-      "count": "{{done}} von {{total}} Athleten",
-      "none": "Noch keine Check-ins diese Woche.",
-      "noneFlagged": "Niemand weicht von der eigenen Baseline ab.",
-      "dev": {
-        "soreness": "Muskelkater höher als in den 28 Tagen davor",
-        "stress": "Stress höher als in den 28 Tagen davor",
-        "energy": "Energie niedriger als in den 28 Tagen davor"
-      },
-      "values": "Ø {{recent}} statt {{baseline}}",
-      "note": "Beschreibt nur die Abweichung von der eigenen Baseline des Athleten (letzte 3 Tage gegen die 28 Tage davor). Selbsteinschätzung, keine Messung, keine Ursache."
-    },
-    "copilot": {
-      "title": "Zusammenfassung und Entwürfe",
-      "sub": "KYDON schreibt Entwürfe, du schickst sie selbst ab.",
-      "status": "{{current}} aktuell, {{review}} zu prüfen, {{overdue}} überfällig, von {{total}} Athleten.",
-      "priority_one": "{{count}} Athlet zuerst ansehen.",
-      "priority_other": "{{count}} Athleten zuerst ansehen.",
-      "testDay": "Nächster Testtag: {{title}} am {{on}} mit {{athletes}} Athleten.",
-      "draftsTitle": "Nachrichtenentwürfe",
-      "copy": "Kopieren",
-      "copied": "Kopiert",
-      "none": "Keine Entwürfe nötig.",
-      "noName": "Athlet",
-      "draft": {
-        "overdue": "Hallo {{name}}, deine nächste Messung ist seit {{days}} Tagen fällig. Passt dir ein Termin diese Woche?",
-        "declining": "Hallo {{name}}, in deinen letzten Messungen sehe ich einen fallenden Verlauf. Lass uns die Daten gemeinsam ansehen.",
-        "thin_data": "Hallo {{name}}, für eine verlässliche Einordnung fehlen noch Messungen. Wollen wir einen Termin planen?",
-        "no_assessment": "Hallo {{name}}, es gibt noch keine Messung von dir. Wann passt ein erster Termin?"
-      }
-    }
-  },
   "more": {
     "eyebrow": "Mehr",
     "title": "Mehr",
@@ -3340,20 +3253,6 @@
       "sessions": "Einheiten: {{actual}} von {{target}} geplanten.",
       "load": "Last: {{actual}} AU bei einem Ziel von {{target}} AU.",
       "note": "Das Ziel hast du selbst festgelegt. KYDON stellt nur gegenüber und bewertet nicht."
-    }
-  },
-  "phrase": {
-    "button": "Als Text formulieren",
-    "note": "Von einem Sprachmodell formuliert. Alle Zahlen stammen aus den Fakten und wurden geprüft.",
-    "usage": "{{used}} von {{limit}} Aufrufen in diesem Monat.",
-    "reason": {
-      "disabled": "Die Umformulierung ist nicht eingeschaltet.",
-      "unavailable": "Dafür braucht es ein Konto und eine Verbindung. Die feste Antwort bleibt.",
-      "not_entitled": "Die Umformulierung gehört zu Pro. Die feste Antwort bleibt.",
-      "limit_reached": "Die 30 Umformulierungen dieses Monats sind aufgebraucht. Die feste Antwort bleibt.",
-      "rejected": "Der Text hat die Zahlenprüfung nicht bestanden und wird nicht gezeigt. Die feste Antwort bleibt.",
-      "failed": "Das hat nicht geklappt. Die feste Antwort bleibt.",
-      "no_consent": "Ohne deine Einwilligung wird nichts an das Sprachmodell gesendet. Die feste Antwort bleibt."
     }
   },
   "weeklyReport": {
@@ -4668,31 +4567,6 @@
     "restDefault": "Pause: Vorgabe",
     "restN": "{{s}} s Pause",
     "pair": "Mit der Übung davor abwechseln"
-  },
-  "aiConsent": {
-    "title": "Einwilligung: Texte von einem Sprachmodell formulieren lassen",
-    "point": {
-      "what": "Was gesendet wird: nur die Fakten dieser Antwort – feste Kennwörter und Zahlen, etwa „Veränderung +3,2 %, Schwelle 2,8 %“. Das Sprachmodell formuliert daraus einen Text. KYDON prüft jede Zahl darin und zeigt sonst die feste Antwort.",
-      "notSent": "Was nicht gesendet wird: dein Name, deine E-Mail-Adresse, Notizen, Tagebuch- und andere Freitexte, Daten der Gesundheitsschicht und Kennungen deines Kontos.",
-      "who": "Empfänger: Anthropic (Sprachmodell Claude) als Auftragsverarbeiter. Die Verarbeitung kann in den USA stattfinden; die Übermittlung stützt sich auf Standardvertragsklauseln. Der Anbieter nutzt die Daten nicht zum Training seiner Modelle. KYDON speichert weder Fakten noch Text – nur, wie oft du die Funktion im Monat genutzt hast, und diese Einwilligung.",
-      "label": "Texte des Sprachmodells sind als solche gekennzeichnet. Das Modell formuliert nur um: Es bewertet nichts, stellt keine Diagnose und trifft keine Trainingsentscheidung.",
-      "voluntary": "Freiwillig: Ohne Einwilligung funktioniert KYDON vollständig – die Antworten erscheinen dann als feste Texte. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO)."
-    },
-    "withdraw": "Du kannst die Einwilligung jederzeit im Profil unter „Daten“ widerrufen, mit Wirkung für die Zukunft.",
-    "more": "Mehr in der Datenschutzerklärung",
-    "age": "Ich bin mindestens 16 Jahre alt.",
-    "accept": "Einwilligen und formulieren",
-    "decline": "Nicht jetzt",
-    "failed": "Die Einwilligung konnte nicht gespeichert werden. Dafür braucht es eine Verbindung und ein Konto. Es wurde nichts gesendet.",
-    "settingTitle": "Texte vom Sprachmodell",
-    "state": {
-      "granted": "Eingewilligt. Auf Tipp werden Fakten zum Formulieren an Anthropic gesendet.",
-      "withdrawn": "Widerrufen. Es wird nichts mehr gesendet.",
-      "unset": "Nicht eingewilligt. Es wird nichts gesendet."
-    },
-    "withdrawButton": "Einwilligung widerrufen",
-    "grantButton": "Einwilligen …",
-    "withdrawnLocal": "Auf diesem Gerät gilt der Widerruf sofort. Der Server bekommt ihn, sobald eine Verbindung besteht."
   },
   "storage": {
     "newerTitle": "Neuere KYDON-Version erkannt",
@@ -6283,7 +6157,7 @@
       "model": "Posenmodell wird geladen …",
       "reading": "Bild für Bild: {{percent}} %"
     },
-    "modelError": "Das Posenmodell ließ sich nicht laden. Absprung und Landung kannst du unten von Hand setzen.",
+    "modelError": "Die automatische Erkennung ist ausgefallen. Absprung und Landung kannst du unten von Hand setzen.",
     "settingsTitle": "Test und Zeitlupenfaktor",
     "settingsNote": "Eine Änderung rechnet aus denselben Bildern neu; deine Korrekturen beginnen dann von vorn.",
     "calib": {
