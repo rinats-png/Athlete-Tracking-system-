@@ -1,7 +1,6 @@
-import { busyDays, documentedRestDays } from '@/domain/diary'
 import { Link } from 'react-router-dom'
 import { useMemo, useRef, useState } from 'react'
-import { localDay } from '@/domain/diary'
+import { localDay, busyDays, documentedRestDays } from '@/domain/diary'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'

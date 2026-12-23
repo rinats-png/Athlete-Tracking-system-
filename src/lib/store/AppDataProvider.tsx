@@ -8,6 +8,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { backupNow, backupOwner, backupOwnerStale, clearBackup, clearBackupNewer, clearRestorePoints, dropPendingBackup, dropRestorePoint, dropSnapshot, isBackupNewer, lastRestorePoint, markBackupNewer, recoverFromBackup, scheduleBackup, writeRestorePoint } from './backup'
 import { backupReminder, type BackupReminder } from '@/domain/backupReminder'
 import { isUntouched } from './placeholder'
+import { demo } from '@/data/demo'
 import { deriveMetrics, primaryValue } from '@/lib/metrics/derive'
 import { exportAthlete, importAthlete } from '@/lib/store/handover'
 import type { HandoverOutcome } from '@/lib/store/handover'
@@ -69,6 +70,7 @@ import { completionResultFields } from '@/domain/workoutResult'
 import { applySubstitution } from '@/domain/adaptation'
 import { catalogKeyOf } from '@/domain/catalogKey'
 import { diarySessionAfterSave } from '@/domain/workoutDiary'
+import { attemptsAfterEdit } from '@/domain/assessment'
 import { crossIssues, hasErrors, valueIssues } from '@/domain/validation'
 import { AUDIT_LIMIT, emptyAthlete, type DiaryOptionalField } from './schema'
 import { isRepeatSave } from '@/domain/kiosk'
@@ -523,12 +525,10 @@ export function writeMode(mode: AppMode | null) {
   }
 }
 
-type Demo = Pick<typeof import('@/data/demoSeed'), 'buildDemoData' | 'repairDemoTexts'>
-/** `demo`: die Beispieldaten gehören zur Demo und müssen vor dem ersten Rendern da sein; der eigene Bestand lädt sie nie. */
-export type AppDataProviderProps = { areaPerWindow?: () => boolean; children: React.ReactNode } & ({ mode: 'own'; demo?: undefined } | { mode: 'demo'; demo: Demo })
+export type AppDataProviderProps = { areaPerWindow?: () => boolean; children: React.ReactNode; mode: AppMode }
 
 /** `areaPerWindow`: Trainer- und Athletenbereich wählt jedes Fenster für sich («Beides»), sonst gilt die Rolle auf dem ganzen Gerät. */
-export function AppDataProvider({ mode, demo, areaPerWindow = () => false, children }: AppDataProviderProps) {
+export function AppDataProvider({ mode, areaPerWindow = () => false, children }: AppDataProviderProps) {
   const ownArea = useRef(areaPerWindow)
   /**
    * Beim ersten Betreten des Demomodus einmalig befüllen — synchron beim
@@ -540,8 +540,10 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
    * Ergebnis —, gehört es jemandem und bleibt.
    */
   const [initial] = useState(() => loadData())
-  const [seeding] = useState(() => mode === 'demo' && isUntouched(initial.data))
-  const [stored, setStore] = useState<StoredData>(() => (!demo ? initial.data : seeding ? demo.buildDemoData() : demo.repairDemoTexts(initial.data)))
+  // Kam der Beispielsatz nicht an (`data/demo.ts`), startet die Demo ohne ihn.
+  const [beispiel] = useState(() => (mode === 'demo' ? demo() : null))
+  const [seeding] = useState(() => beispiel != null && isUntouched(initial.data))
+  const [stored, setStore] = useState<StoredData>(() => (!beispiel ? initial.data : seeding ? beispiel.buildDemoData() : beispiel.repairDemoTexts(initial.data)))
   const [storageBlocked, setStorageBlocked] = useState(initial.unavailable)
   /**
    * Bericht des Ladens. Ein zweiter Tab kann ihn ändern: schreibt dort eine
@@ -1801,6 +1803,7 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
         const metrics = deriveMetrics(test, values, context)
         const next: StoredResult = {
           ...previous,
+          ...attemptsAfterEdit(previous, values),
           performedAt,
           values,
           metrics,

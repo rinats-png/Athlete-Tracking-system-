@@ -1050,11 +1050,14 @@ test.describe('Lauf', () => {
         near(weeks[52 - w].km, km[w], 1e-9)
         expect(weeks[52 - w].runs).toBe(n[w])
       }
-      const prev = avg(km.slice(2, 6))
+      // Vorwochen zählen nur mit eingetragenen Läufen; die direkte muss zählen (Registerprüfung Teil M).
+      const known = km.slice(2, 6).filter((_, i) => n[i + 2] > 0)
+      const prev = n[2] > 0 ? avg(known) : 0
       const j = rm.volumeJump(weeks)
       if (km[1] >= 30 && prev > 0 && km[1] > 1.3 * prev + 1e-9) near(j?.pct, Math.round((km[1] / prev - 1) * 100), 0)
       else expect(j).toBeNull()
-      near(rm.derivedWeeklyGoal(weeks), avg(km.slice(1, 5)), 1e-9)
+      if (n.slice(1, 5).every((x) => x > 0)) near(rm.derivedWeeklyGoal(weeks), avg(km.slice(1, 5)), 1e-9)
+      else expect(rm.derivedWeeklyGoal(weeks)).toBeNull()
       const c = rm.consistency(acts, TODAY)
       expect(c.hitsLastSix).toBe(n.slice(1, 7).filter((x) => x >= 3).length)
       let streak = 0
