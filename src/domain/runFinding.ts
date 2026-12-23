@@ -14,7 +14,7 @@ export interface Finding {
   kind: FindingKind
   /** Drei Belegzahlen als fertige Texte (Schlüssel + Wert). */
   numbers: { key: string; value: number; unit?: string }[]
-  /** Tag des Verlaufs, solange eine der Belegzahlen aus dem Formmodell stammt und dessen Startwert nachwirkt (`form.earlyDay`), sonst null. */
+  /** Tag des Verlaufs, solange eine der Belegzahlen aus dem Formmodell stammt und dessen Startwert nachwirkt (`form.earlyDay`, `rampEarlyDay`), sonst null. */
   earlyDay: number | null
   params: Record<string, number | string>
   basis: 'evidenced' | 'hint'
@@ -27,7 +27,9 @@ export const isFormNumber = (key: string): boolean => FORM_NUMBERS.includes(key)
 /** Ein Befund: die Sache, die am deutlichsten steht — in beide Richtungen. */
 export function findFinding(m: RunMetrics): Finding {
   const f = pickFinding(m)
-  return { ...f, earlyDay: f.numbers.some((n) => isFormNumber(n.key)) ? (m.form?.earlyDay ?? null) : null }
+  // Die Zunahme hat ihren eigenen Tag: Mit belegter Ruhe nach der letzten Einheit gibt es sie schon, wenn die Form noch fehlt.
+  const days = f.numbers.filter((n) => isFormNumber(n.key)).map((n) => (n.key === 'ramp' ? m.rampEarlyDay : (m.form?.earlyDay ?? null)))
+  return { ...f, earlyDay: days.find((d) => d != null) ?? null }
 }
 
 function pickFinding(m: RunMetrics): Omit<Finding, 'earlyDay'> {

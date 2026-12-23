@@ -92,3 +92,50 @@ test('Belastungsbefund: «vorläufig» steht in der Aussage und vor den Zahlen',
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0)
   if (process.env.BILD2) await b.screenshot({ path: process.env.BILD2 })
 })
+
+/** Verlauf aus `sprung`, danach belegte Ruhetage bis gestern: die letzte Einheit liegt `ruhe` Tage vor gestern. */
+const mitRuhe = (tage: number, ruhe: number) => ({
+  list: laeufe(tage).map((l, i) => {
+    const day = tag(i + ruhe + 1)
+    const woche = (new Date(`${tag(0)}T12:00:00Z`).getUTCDay() + 6) % 7
+    const jung = i + ruhe + 1 <= woche + 7
+    return { ...l, day, startedAt: `${day}T08:00:00Z`, distanceM: jung ? 12_000 : 5_000, movingS: jung ? 3600 : 2400, elapsedS: 3600 }
+  }) as StoredActivity[],
+  ruhetage: Array.from({ length: ruhe }, (_, i) => tag(i + 1)),
+})
+
+test('Regel: Belegte Ruhe nach dem letzten Lauf: der Anstieg hat seinen eigenen Tag', () => {
+  for (const [tage, ruhe] of [[26, 2], [27, 1], [27, 2], [82, 2]] as const) {
+    const { list, ruhetage } = mitRuhe(tage, ruhe)
+    const m = computeRunMetrics(list, { now: tag(0), restDays: new Set(ruhetage) })!
+    expect(m.form == null, `${tage}+${ruhe}`).toBe(tage < 28)
+    const f = findFinding(m)
+    expect(f, `${tage}+${ruhe}`).toMatchObject({ kind: 'volume_jump', earlyDay: tage + ruhe })
+    expect(f.numbers.map((n) => n.key)).toContain('ramp')
+  }
+  // Tag 84 der Form, Tag 86 der Zunahme: im Befund steht nur die Zunahme, also kein Vorbehalt mehr.
+  const { list, ruhetage } = mitRuhe(84, 2)
+  const m = computeRunMetrics(list, { now: tag(0), restDays: new Set(ruhetage) })!
+  expect(m.form!.earlyDay).toBe(84)
+  expect(findFinding(m)).toMatchObject({ kind: 'volume_jump', earlyDay: null })
+})
+
+test('27 Tage Verlauf und ein belegter Ruhetag: keine Form, aber der Anstieg steht als vorläufig da', async ({ page }) => {
+  const { list, ruhetage } = mitRuhe(27, 1)
+  await openGuest(page)
+  await page.evaluate(([a, r]) => {
+    const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    s.athletes[0].activities = a
+    // Ein Eintrag ohne Einheit gilt erst als Ruhe, wenn davor eine Einheit im Tagebuch steht: der erste Lauf, ohne Belastungsangabe.
+    const eintrag = (day: string, sessions: unknown[]) => ({ id: `d${day}`, day, sessions, createdAt: `${day}T20:00:00.000Z`, updatedAt: `${day}T20:00:00.000Z` })
+    const erster = (a as { day: string }[]).map((x) => x.day).sort()[0]
+    s.athletes[0].diary = [eintrag(erster, [{ id: 's1', kind: 'endurance', durationMin: 40, rpe: null, rpeNotRecorded: true }]), ...(r as string[]).map((d) => eintrag(d, []))]
+    localStorage.setItem('kydon.data.v1', JSON.stringify(s))
+  }, [list, ruhetage] as const)
+  await page.goto('/analyse/laeufe', { waitUntil: 'domcontentloaded' })
+  const b = page.locator('[data-testid="runs-finding"][data-kind="volume_jump"]')
+  await expect(b.getByText(/Anstieg/)).toBeVisible()
+  await expect(page.getByTestId('form-missing')).toBeVisible()
+  await expect(b.getByTestId('form-early')).toContainText('Tag 28')
+  await expect(b.getByText('· vorläufig')).toHaveCount(1)
+})
