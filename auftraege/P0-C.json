@@ -6,7 +6,8 @@
   "src/lib/store/foreignStore.ts",
   "src/lib/store/foreignKeep.ts",
   "src/lib/store/wipeDevice.ts",
-  "src/lib/store/AppDataProvider.tsx"
+  "src/lib/store/AppDataProvider.tsx",
+  "src/lib/store/backup.ts"
  ],
  "haengtAb": [
   "P0-S1"
@@ -21,7 +22,7 @@
  "wer": "P0-C Nachfolge",
  "uebergaben": 1,
  "seit": "2026-12-23T17:39Z",
- "aktiv": "2026-12-23T18:00Z",
+ "aktiv": "2026-12-23T18:10Z",
  "verdichtungen": 0,
  "ergebnis": "Zwei Reiter: Verlust reproduziert und behoben, neue Faelle gruen; betroffene Faelle laufen auf dem neuen Bau. Rest: neuerer Reiter schon zu (test.fail).",
  "gleich": 0,
