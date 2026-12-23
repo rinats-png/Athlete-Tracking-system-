@@ -348,3 +348,211 @@ Die Angaben zur Lesetiefe von Foster, Haddad, Reynolds, Maunder, Impellizzeri, L
 - Trainersicht und Abgleich zwischen Geräten nur im Code verfolgt, nicht am Bildschirm.
 - Andere Sprachen und Bildschirmgrössen, die ganze Prüfsammlung, übrige Registereinträge.
 - Die im ersten Teil genannten ungelesenen Quellen.
+
+---
+
+# Zweite Nachprüfung
+
+Geprüft: Stand `22803a34` am 22./23.12.2026 (Korrekturen in `31d60a0f`, Übersetzungen in `f0d01a29`). Die Rechenfälle liefen auf `7c66e79e` und `22803a34` mit gleichem Ergebnis. Am Produktcode wurde nichts geändert.
+
+## Gesamturteil
+
+**Noch nicht freigabereif.** Fünf der zehn Nummern (0, 6, 10, 12, 14) sind rechnerisch ohne offenen Mangel. Es hindern:
+
+1. **N3 (neu gefunden, Nr. 34):** Das Erholungsband rechnet einen offenen Tag nach einem Check-in als Ruhetag und zeigt «darunter».
+2. **N4 (Nr. 11, 29, 30, 34):** Ein vergessenes Training wird bei einem Check-in ohne Einheit still zum Ruhetag, mit deutlich falschen Zahlen.
+3. **N5 (Nr. 11, 29):** Die Seite «Belastung» nennt die alten Regeln und bei fast gleicher Last einen falschen Grund. Die 5-%-Regel steht nirgends am Bildschirm.
+4. **M4, Rest (Nr. 0):** Im Bericht bleibt in jeder Sprache das deutsche Wort «Gültigkeitsgrenze:» stehen.
+5. **N6 (Nr. 37):** Der angezeigte Text nennt die Regel «je Strecke der jüngste Lauf, 90 Tage» nicht mehr.
+
+3 bis 5 sind Textkorrekturen, 1 ist eine Zeile Rechnung mit Prüffall.
+
+## Urteil je Mangel
+
+| Mangel | Urteil | Nachweis |
+|---|---|---|
+| N1 fehlende Ruhetage | **behoben** für Verhältnis, Sprung, Vorwoche, Monotonie und Strain; **Rest im Band**, siehe N3 | heute offen: 1,00 und 0 %; zwei Ruhetage fehlen: kein Wert statt 1,30 und +40 % |
+| N2 alte Läufe | **behoben** | mit altem Cooper 2800 oder 2600 und alter 1,5-Meilen-Zeit immer 3,256 m/s; 656 m |
+| S1, S3, M8, M10 | **behoben** | alte Fälle unverändert richtig |
+| S2 alte Zirkelwerte | **behoben** | Hinweis in Sportmodul, Auswertung, Leistungsprofil und Bericht in de, en, fr, es gesehen |
+| M5 Monotonie | **Rechnung behoben**, Erklärung fehlt (N5) | 6 × 300 und 301: kein Wert statt 857,73 |
+| M6 Lastsprung, M7 Band | **behoben** bis auf N3 und N4 | Wochen mit Lücke oder ohne RPE zählen nicht |
+| M9 ausgeschlossene Läufe | **behoben** | Grund auch ohne Wert, im Sportmodul und im Critical-Speed-Test |
+| M4 Übersetzungen, zehn Nummern | **teilweise** | Formel und Hinweis übersetzt; Rest siehe unten |
+| Rohe Schlüssel, Testnamen | **behoben** | keine mehr in den vier Sprachen |
+
+## Randfälle
+
+Fünfmal 300 je Woche, 42 Tage. Wahr sind 1,00, 0 % und Monotonie 1,58.
+
+| Fall | Verhältnis | Sprung | Monotonie | Band, 7 Tage |
+|---|---|---|---|---|
+| alles eingetragen | 1,00 | 0 % | 1,58 | 1500, im Band |
+| heute kein Eintrag | 1,00 | 0 % | 1,58 | kein aktueller Wert |
+| heute nur Schlaf oder Gewicht, Training folgt | 1,00 | 0 % | 1,58 | **1200, darunter** |
+| gestern kein Eintrag | – | – | – | kein aktueller Wert |
+| heute und gestern kein Eintrag | – | – | – | kein aktueller Wert |
+| gestern nur Check-in, war Training | **0,84** | **−20 %** | **1,15** | **1200, darunter** |
+| Tag mit zwei Einheiten, eine ohne RPE, laufende Woche | – | – | – | kein aktueller Wert |
+| dasselbe vor 30 Tagen | 1,00 | 0 % | 1,58 | im Band |
+| Lücke vor 27 Tagen | – | 0 % | 1,58 | im Band |
+
+- **Wochenwechsel:** alle sieben Lagen des Wochenmusters abends geprüft: immer 1,00, 0 % und im Band.
+- **Zeitumstellung** (Europe/Zurich, 25./26.10. und 29.3. um 00:30 und 23:30, dazu Neujahr 00:10): 42 verschiedene Tage, immer 1,00.
+
+## N3 (mittel, freigabehindernd): das Band kennt den offenen Tag nicht
+
+`src/domain/readinessContext.ts`, `loadComponent`, ruft `weekLoad(diary, today)` auf, nicht `closedEnd`. Nach dem Check-in am Morgen zählt heute als 0.
+
+- An **fünf von sieben Morgen** (jedem Trainingstag im Beispiel) steht «Belastung 7 Tage, üblich 1.500 AU, 1.200 AU, darunter». Auf derselben Seite steht «Belastungsverhältnis 1,00». Am Bildschirm bestätigt.
+- Ohne Check-in fehlt der Wert bis zur ersten Einheit ganz.
+- `korrektur-zehn.md` («Hat der laufende Tag keine Einheit, gilt er als offen und das Fenster endet gestern») trifft für Nr. 34 nicht zu. Der Registertext schweigt dazu und sagt auch nicht, dass nur ganz bekannte Wochen zählen.
+- Der Prüffall zu N1 verlangt nur «nicht darüber» und lässt den Fehler durch.
+- Die Meldung zählt nicht als auffällige Angabe (`concern: 'none'`), daher mittel statt schwer.
+
+Lösung: Fensterende und Bezugswochen vom `closedEnd` aus rechnen; Prüffall «heute nur Check-in → im Band».
+
+## N4 (mittel, freigabehindernd): vergessenes Training wird zum Ruhetag
+
+**Kann das passieren?** Ja. Wer trainiert, aber nur Schlaf, Gewicht oder Check-in einträgt, bekommt ab dem Folgetag eine Last von 0 für diesen Tag.
+
+| Fall (wahr 1,00 / 0 %) | Verhältnis | Sprung | Monotonie | Strain (wahr 2370) |
+|---|---|---|---|---|
+| 1 von 5 Trainings diese Woche vergessen | 0,84 | −20 % | 1,15 | 1380 |
+| 2 vergessen | 0,67 | −40 % | 0,87 | 783 |
+| 3 vergessen | 0,47 | −60 % | 0,63 | 378 |
+| je Vorwoche 1 vergessen, diese Woche vollständig | 1,18 | +25 % | 1,58 | 2370 |
+| je Vorwoche 2 vergessen, diese Woche vollständig | **1,43** | **+67 %, Hinweis** | 1,58 | 2370 |
+| vorher nur Schlaf eingetragen, Trainings seit 21 Tagen | 1,33 | **+100 %, Hinweis** | 1,58 | 2370 |
+| dasselbe seit 14 Tagen | 2,00 | **+300 %, Hinweis** | 1,58 | 2370 |
+| dasselbe seit 7 Tagen | **4,00** | – | 1,58 | 2370 |
+
+Die letzten drei Zeilen treffen jeden, der zuerst nur Schlaf oder Gewicht führt und später Trainings erfasst, bei gleichbleibendem Training. Das ist derselbe Scheinanstieg wie S1.
+
+**Erfährt er es?** Nein. Bei einem falschen Wert steht «aus 7 Werten · Datenmenge: hoch». Der Satz zum Ruhetag erscheint nur, wenn ein Wert fehlt.
+
+**Weiss die App es besser?** Teilweise. Importierte Aktivitäten (`importActivities`) und importierte Trainings (`importWorkouts`) legen keine Tagebuch-Einheit an. Hat der Tag einen Check-in, zählt er als Ruhetag, obwohl die App das Training kennt (aus dem Code, nicht am Bildschirm geprüft).
+
+**Hindert es die Freigabe?** So, wie es ist, ja: Die Zahl ist falsch und sieht gut belegt aus. Als offengelegte Annahme wäre es vertretbar.
+
+**Kleinste saubere Lösung ohne Schemaänderung:**
+
+1. Tage vor der ersten Einheit im Tagebuch sind unbekannt. Das beseitigt 4,00, 2,00 und 1,33.
+2. Ein Tag ohne Einheit, für den es eine Aktivität oder ein Training gibt, ist unbekannt.
+3. Neben jedem Wert steht die Annahme, etwa: «6 Tage ohne Einheit zählen als Ruhetage: 3.12., 5.12. … War es ein Training? Einheit nachtragen.» In acht Sprachen, auf «Belastung» und am Verhältnis im Tagebuch.
+
+Punkt 3 macht den Rest sichtbar, beseitigt ihn aber nicht. Eindeutig wird es nur mit einem ausdrücklichen Feld «Ruhetag». Das braucht eine Migration und eine eigene Entscheidung. Eine Einheit mit 0 Minuten lässt das Schema nicht zu; ein Kennwort im Notizfeld rate ich nicht an.
+
+## Wie oft entsteht noch ein Wert?
+
+Simulation mit 400 zufälligen Tagebüchern je Zeile, 70 Tage, fünf Trainingstage je Woche, Last 200–400. Die Quoten sind angenommen, keine Nutzungsdaten.
+
+| Eingetragene Tage | Verhältnis | Sprung | Zur Vorwoche | Monotonie | Band |
+|---|---|---|---|---|---|
+| alle | 100 % | 100 % | 100 % | 100 % | 100 % |
+| Training alle, Ruhetage 95 % | 65 % | 92 % | 83 % | 93 % | 91 % |
+| 98 % | 59 % | 91 % | 79 % | 93 % | 92 % |
+| 95 % | 21 % | 62 % | 45 % | 69 % | 64 % |
+| 90 % | 5 % | 30 % | 20 % | 52 % | 38 % |
+| 80 % | 0 % | 4 % | 5 % | 26 % | 8 % |
+| nur Trainingstage | 0 % | 0 % | 0 % | 0 % | 0 % |
+
+- Das Verhältnis sehen praktisch nur Nutzer, die täglich eintragen. Eine Lücke sperrt es 28 Tage lang, ausser der Tag wird nachgetragen. Fachlich ist das richtig, das Verhältnis ist ohnehin umstritten.
+- Wer Ruhetage nicht einträgt, sieht keine der fünf Zahlen. Das ist ehrlich, hebt aber die Bedeutung des Hinweises.
+
+**Ist der Hinweis verständlich?** Nur halb. «Ein Ruhetag ist ein Eintrag ohne Einheit» sagt, was es ist, nicht wie es geht:
+
+- Eine Taste «Ruhetag» gibt es nicht. Ein Eintrag entsteht erst mit mindestens einer Angabe (`isEmptyEntry` verwirft leere). Das steht nirgends.
+- Es fehlt, **welcher** Tag fehlt und dass Nachtragen möglich ist.
+
+Vorschlag: «Es fehlen: 12.12., 13.12. Für einen Ruhetag genügt eine Angabe, zum Beispiel Schlaf. Nachtragen ist möglich.»
+
+## Monotonie: die 5-%-Grenze
+
+| Woche | Streuung | Monotonie | Strain |
+|---|---|---|---|
+| 6 × 300, 343 | 4,91 % | kein Wert | kein Wert |
+| 6 × 300, 344 | 5,03 % | 19,89 | 42 644 |
+| 6 × 300, 360 | 6,80 % | 14,70 | 31 752 |
+| 60 min, fünfmal RPE 6, zweimal RPE 7 | 7,2 % | 13,91 | 36 722 |
+| 420 und 315 im Wechsel | 13,9 % | 7,22 | 18 953 |
+
+- **Wirkung:** Die Grenze kappt die Monotonie bei 20. Eine Last von 344 statt 343 am siebten Tag lässt den Wert von nichts auf 19,89 springen. Die Grenze verhindert Unsinn, aber keine auffällig grossen Werte. Als vorläufige Setzung vertretbar.
+- **Kennzeichnung:** im Code und Registertext richtig («KYDON-Regel, nicht wissenschaftlich geprüft»).
+- **N5, Verständlichkeit:** Der Registertext zu Nr. 29 und 30 erscheint an **keiner** Stelle der App: Das Profil zeigt nur vorläufige Einträge, der Bericht nur Kennzahlen aus Testergebnissen.
+  Bei voll erfasster, fast gleicher Woche steht stattdessen «eine nötige Angabe fehlt» und «Vergleiche brauchen vollständig erfasste Wochen». Beides ist dort falsch.
+- Auf derselben Seite stehen in allen acht Sprachen noch die alten Regeln: Monotonie «ab 5 erfassten Tagen» (`load.detail.method`) und «mindestens zwei der vier Vorwochen mit je drei Einträgen» (`load.weeks.noTypical`). Richtig sind sieben Tage und vollständige Wochen.
+
+Lösung: beide Sätze berichtigen und einen eigenen Hinweis setzen, etwa «Alle Tage fast gleich: keine Monotonie (KYDON-Regel, nicht wissenschaftlich geprüft)».
+
+## M4: Registertexte in acht Sprachen
+
+**Anzeigestellen**
+
+| Feld | Profil | Bericht | Sportmodul | Auswertung |
+|---|---|---|---|---|
+| Name | übersetzt | übersetzt | übersetzt | übersetzt |
+| Formel | übersetzt | übersetzt | übersetzt (Nr. 37) | nicht angezeigt |
+| Einschränkung | übersetzt, nur vorläufige Einträge | nicht angezeigt | nicht angezeigt | nicht angezeigt |
+| Quelle | nicht angezeigt | **Nr. 0: «Gültigkeitsgrenze:» deutsch** | nur Namen und Jahre | nicht angezeigt |
+| Prüfstand | Überschrift übersetzt | übersetzt | bei Nr. 37 nicht angezeigt | «vorläufig» übersetzt |
+
+- Die Einschränkungen zu **Nr. 0, 29, 30 und 37** sind übersetzt, werden aber nirgends angezeigt. Bei Nr. 37 betrifft das die 70-%-Grenze als Setzung von KYDON; sie erscheint nur, wenn kein Wert entsteht.
+- «Kritik:» (Nr. 30) steht weiter deutsch im Register, erscheint aber nirgends.
+- **Rückfall:** Profil und Bericht fallen bei fehlendem Schlüssel auf Deutsch zurück. Bei den zehn tritt das nicht auf. Die übrigen Einträge derselben Liste im Profil (Griffkraft, Laufökonomie, Lauflast und weitere) stehen in jeder Sprache deutsch zwischen den übersetzten. Das liegt ausserhalb der zehn, fällt aber sofort auf.
+- **N6:** `CRITICAL_SPEED_FORMULA` mit «je Strecke der jüngste» ist entfernt. Der neue Text nennt weder diese Regel noch das Fenster von 90 Tagen.
+
+**Sinn.** Englisch und Französisch ganz gelesen, die übrigen fünf ebenfalls durchgesehen. Verneinungen, Vorbehalte, Einheiten, Spannen und Dezimalzeichen stimmen (Englisch mit Punkt, sonst mit Komma). Leichte Punkte:
+
+- Nr. 37, alle Sprachen, auch Deutsch: «Näherung ohne Schätzfehler» liest sich wie «fehlerfrei». Gemeint ist, dass sich aus zwei Läufen kein Schätzfehler angeben lässt.
+- Schwedisch, Nr. 30 und 37: «Lopp» heisst eher Wettkampf; gemeint sind Läufe («löpningar», «löppass»).
+- Französisch, Nr. 0: «développé à la presse» ist unüblich für die Brustpresse.
+- Niederländisch, Dänisch, Norwegisch, Schwedisch, Nr. 37: «Schnittpunkt derselben Linie» ohne die Achse.
+
+Eine muttersprachliche Prüfung ersetzt das nicht.
+
+**Text gegen Rechnung.** Nr. 0, 6, 10, 11, 12, 14, 29 und 30 entsprechen dem Code. Bei Nr. 34 fehlt die Bedingung der ganz bekannten Wochen, bei Nr. 37 die Auswahl der Läufe (N3, N6). Bei Nr. 29 fehlt, dass bei offenem Tag die Woche gestern endet.
+
+**Hält der Prüffall?** In einer Kopie ausprobiert:
+
+| Eingriff | Prüffall M4 | checkLocale |
+|---|---|---|
+| ein Feld fehlt (fr) | schlägt fehl | schlägt an |
+| ein Eintrag fehlt (sv) | schlägt fehl | schlägt an |
+| ganzer Block fehlt (da) | schlägt fehl | schlägt an |
+| deutscher Text eingesetzt (nl) | schlägt fehl | bemerkt nichts |
+| deutscher Text geändert | schlägt fehl | – |
+| «it is not a limit» → «it is a limit» (en) | **besteht** | bemerkt nichts |
+| «below 70 %» → «above 70 %» (en) | **besteht** | bemerkt nichts |
+| «g per kg» → «g per lb» (en) | **besteht** | bemerkt nichts |
+| «5–12» → «12–5» (es) | **besteht** | bemerkt nichts |
+| «1,4826» → «1.4826» (fr) | **besteht** | bemerkt nichts |
+
+Fehlendes fällt auf, Sinnfehler nicht. Kein Freigabehindernis; Einheiten, Reihenfolge der Zahlen und Dezimalzeichen liessen sich leicht mitprüfen.
+
+**Startgrösse:** Hauptpaket 1375 KB bei einer Grenze von 1500 KB (vorher 1388 KB). `loading.spec.ts` besteht.
+
+## Bildschirm, 320 px Breite
+
+Deutsch, Englisch, Französisch und Spanisch, je Sprache Auswertung, Sportmodul, Bericht, Leistungsprofil, Analyse, Belastung, Tagebuch und Profil. Kein seitliches Überlaufen der Seite, alle neuen Hinweise lesbar und umbrochen.
+Der Hinweis steht mit warnender Farbe neben dem alten Wert 13,33.
+Nebenbefund, nicht aus dieser Korrektur: Der grosse Messwert «113 Wdh.» ist in der Auswertung rechts abgeschnitten, und die Einheit «Wdh.» bleibt in jeder Sprache deutsch.
+
+## Neue Fehler durch `31d60a0f`
+
+- Neu entstanden sind die veralteten Sätze und der falsche Grund auf «Belastung» (N5): Die Rechnung wurde geändert, der Text nicht.
+- N3 bestand schon vorher, wurde aber als behoben beschrieben. N4 war als offen gemeldet.
+- N6 stammt aus `f0d01a29`.
+- Weitere Rechenfehler habe ich nicht gefunden.
+
+## Prüfläufe
+
+- `7c66e79e`: 407 Prüffälle bestanden. `22803a34`: 449 bestanden, einschliesslich Startgrösse. Keiner fehlgeschlagen (`phone`); als bekannt markierte Mängel sind enthalten.
+- Beide Prüfbauten vollständig, `npm run lint` und `checkLocale` für sieben Sprachen ohne Befund.
+
+## Ungeprüft
+
+- Die ganze Prüfsammlung, Trainersicht und Abgleich zwischen Geräten.
+- 320 px in den vier übrigen Sprachen.
+- Import von Aktivitäten und Trainings am Bildschirm (N4).
+- 70 % und 5 % bleiben ohne Quelle; die im ersten Teil genannten Quellen bleiben ungelesen.
