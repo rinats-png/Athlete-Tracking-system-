@@ -169,4 +169,19 @@ export function buildMetric<T = number>(
 // 18 fest, ohne Alter kein Wert), Cooper unter 505 m kein Wert, Sinclair nur
 // für Tests, die ihn ausweisen.
 // 2026.12.2: Sinclair wird nicht mehr berechnet (retiredMetrics.ts).
-export const DERIVE_VERSION = '2026.12.2'
+
+// 2026.12.3: Ermüdungszirkel 4 × 30 s erster gegen letzten Satz (vorher bester
+// gegen schwächsten); ältere Ergebnisse behalten ihre gespeicherte Zahl.
+export const DERIVE_VERSION = '2026.12.3'
+
+/** Kennzahlen, deren Formel sich geändert hat: die gespeicherte Zahl zählt erst ab dieser Fassung. */
+const REDEFINED: [testSlug: string, metric: string, since: string][] = [['fatigue_circuit_4x30s', 'fatigue_index_percent', '2026.12.3']]
+
+/**
+ * Nach der alten Formel gespeichert: die Zahl bleibt am Ergebnis stehen, wird
+ * aber nie mit einer neuen verrechnet oder an ihrer Stelle gezeigt.
+ */
+export function outdatedMetric(result: { testSlug: string; deriveVersion?: string | null }, metric: string): boolean {
+  const since = REDEFINED.find(([slug, key]) => slug === result.testSlug && key === metric)?.[2]
+  return !!since && (result.deriveVersion ?? '').localeCompare(since, 'en', { numeric: true }) < 0
+}

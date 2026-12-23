@@ -83,7 +83,7 @@ Technikfehler mit Schmerz oder Überlastung, Hinweise wie «langsam steigern».
 | `EX_PLYO_060_SEITLICHE_BOUNDS` | Transfer | die entscheidende Kraftkomponente von Schneidbewegungen und deren VKB-/Sprunggelenk-Protektion | eine Kraftkomponente von Schneidbewegungen |
 | `EX_PLYO_065_DROP_LANDING_LANDUNGSTRAININ` | Fähigkeiten | Bewegungsqualität (Motor Control), Verletzungsprävention (VKB, Sprunggelenk) | Bewegungsqualität (Motor Control) |
 | `EX_PLYO_065_DROP_LANDING_LANDUNGSTRAININ` | Sportarten | Skisport, Reha/Return-to-Sport, Kampfsport | Skisport, Kampfsport |
-| `EX_PLYO_065_DROP_LANDING_LANDUNGSTRAININ` | Transfer | ganzer Absatz: Verletzungsprävention, Risikozahlen oder Return-to-Sport | Gezieltes Landungstraining („stick the landing“) mit Feedback übt, Landungen und Abbremsungen gedämpft und mit stabiler Beinachse aufzunehmen. Es ist die Grundlage, bevor hochintensive Plyometrie (Depth Jumps) folgt. |
+| `EX_PLYO_065_DROP_LANDING_LANDUNGSTRAININ` | Transfer | ganzer Absatz: Verletzungsprävention, Risikozahlen oder Return-to-Sport | Gezieltes Landungstraining („stick the landing“) mit Feedback übt, Landungen und Abbremsungen gedämpft und mit stabiler Beinachse aufzunehmen. Es ist die Pflicht-Grundlage, bevor hochintensive Plyometrie (Depth Jumps) folgt. |
 | `EX_SPD_087_MAXIMAL_SPRINTS` | Fähigkeiten | Hamstring-Robustheit (hochspezifisch) | Hamstring-Kraft bei hoher Geschwindigkeit |
 | `EX_SPD_088_BERGSPRINTS` | Fähigkeiten | Sprint-spezifische Kraft (reduzierter Verletzungs-Impact) | Sprint-spezifische Kraft |
 | `EX_SPD_088_BERGSPRINTS` | Transfer | bei gleichzeitig reduzierter Aufprallbelastung und eingeschränkter Beinüberstreckung (Hamstring-schonend) – das macht sie zur sichersten Sprintkraft-Form für läuferisch orientierte Ausdauerathleten | bei gleichzeitig reduzierter Aufprallbelastung und eingeschränkter Beinüberstreckung |
@@ -145,6 +145,12 @@ Technikfehler mit Schmerz oder Überlastung, Hinweise wie «langsam steigern».
 **Programmregeln (2):** MR_K5 «Modalitätsneutral zur Gelenkentlastung» → «Modalitätsneutral»; MR_H4
 «GPP-Gesundheitsgrundgerüst» → «GPP-Grundgerüst».
 
+**Planhinweis (1):** PLN_COMBAT_STRIKING_COND_8W, «Bei Hand-/Handgelenksbeschwerden: Bankdrücken → Kurzhantel-Neutralgriff.» gestrichen
+(wurde nirgends angezeigt).
+
+**Unverändert geblieben:** Landungstraining (`EX_PLYO_065`) ist weiterhin die «Pflicht-Grundlage» vor Depth Jumps. Das ist eine
+Trainingsvoraussetzung, keine Gesundheitsaussage.
+
 ## Bewusst stehen gelassen
 
 - **Abbruchhinweise** im Testkatalog («Bei Schmerz, Schwindel oder Übelkeit abbrechen») und in der Vorbereitung.
@@ -160,7 +166,6 @@ Technikfehler mit Schmerz oder Überlastung, Hinweise wie «langsam steigern».
 | `lib.caution.*` (Übungsdetail) | «Knie: bei Kniebeschwerden Tiefe und Last prüfen oder eine Variante wählen.» und vier ähnliche | Warnung oder Rat bei Beschwerden? Streichen nähme einen Schutzhinweis weg, deshalb nicht geändert. |
 | `lib.methodNote.running` | «Bei Anfängern gab es mit angeleitetem Hüft- und Rumpftraining weniger Beinverletzungen als mit Dehnen.» | Mit Quelle belegt, aber eine Aussage zur Vorbeugung. Behalten? |
 | `runs.finding.volume_jump.text` | «Achte nach so einem Sprung genauer auf Beschwerden.» | Als KYDON-Regel gekennzeichnet. Behalten? |
-| `programIndex.json`, `plans[15].conflict_guard_notes` | «Bei Hand-/Handgelenksbeschwerden: Bankdrücken → Kurzhantel-Neutralgriff.» | Rat bei Beschwerden; wird nirgends angezeigt. Im Programm-Seed streichen? |
 
 ## Fachlich zu prüfen (keine Medizinfrage)
 
