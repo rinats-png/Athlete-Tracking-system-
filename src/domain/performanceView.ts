@@ -148,12 +148,13 @@ export interface AthleteToday {
   confidence: { level: ConfidenceLevel; score: number }
   coverage: Coverage | null
   changes: RecentChange[]
-  /** Erste offene Achse in Profilreihenfolge, keine Rangfolge. */
+  /** Die einzige offene Achse; bei mehreren wird keine vorgewählt (`openGaps`). */
   gap: RequirementRow | null
   /** Gemessene Achsen ohne Einstufung, solange keine Achse eingestuft ist: der Grund für leere Karten. */
   unrated: number
   /** Mindestens eine Achse ist eingestuft. Ohne sie ist «keine Lücke» keine Aussage. */
   anyRated: boolean
+  openGaps: RequirementRow[]
   /** Höchstes Perzentil INNERHALB der Gruppe, gegen die die meisten Achsen stehen; ohne zweite Achse dort kein Vergleich. */
   strongest: (RequirementRow & { basis: AxisBasis | null }) | null
   nextTest: NextTestSuggestion | null
@@ -172,7 +173,8 @@ export function athleteToday(athlete: Pick<StoredAthlete, 'profile' | 'results' 
   const scored = results.filter((r) => r.score != null)
   const axes = radarProfile(scored, 'population', asOf, profile.disciplineId, ratingContextOf(profile))
   const gapAll = requirementGap(axes, profile.disciplineId)
-  const gap = gapAll.ranked.find((r) => r.open) ?? null
+  const openGaps = gapAll.ranked.filter((r) => r.open)
+  const gap = openGaps.length === 1 ? openGaps[0] : null
   const group = axesByBasis(axes.filter((a) => gapAll.ranked.some((r) => r.axisId === a.axisId)))[0] ?? []
   const top = group.length >= 2 ? [...group].sort((a, b) => b.score - a.score)[0] : null
   const topRow = top ? gapAll.ranked.find((r) => r.axisId === top.axisId) : null
@@ -198,6 +200,7 @@ export function athleteToday(athlete: Pick<StoredAthlete, 'profile' | 'results' 
     coverage: assessmentCoverage(profile.disciplineId, results, asOf),
     changes: recentChanges(results, 3, ratingContextOf(profile)),
     gap,
+    openGaps,
     strongest,
     nextTest: suggestions[0] ?? null,
     event,

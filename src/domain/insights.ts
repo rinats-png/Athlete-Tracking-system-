@@ -1,3 +1,4 @@
+import { isPendingAxis } from '@/data/profileAxes'
 import { getTest, TEST_CATALOG } from '@/data/testCatalog'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import { coveredDimensions } from '@/domain/assessment'
@@ -87,6 +88,30 @@ export function strengths(axes: RadarAxis[], results: StoredResult[]): AxisFindi
   return axisFindings(axes, results)
     .filter((f) => f.gapToMean >= AXIS_GAP_THRESHOLD)
     .sort((a, b) => b.gapToMean - a.gapToMean)
+}
+
+/**
+ * «Niedrigster Stand» und «höchste Stände» gibt es nur innerhalb einer
+ * Vergleichsgruppe: genommen wird die grösste, mit mindestens zwei Achsen.
+ */
+export function comparableAxes(axes: RadarAxis[]): (RadarAxis & { score: number })[] {
+  const group = axesByBasis(axes)[0] ?? []
+  return group.length >= 2 ? [...group].sort((a, b) => b.score - a.score) : []
+}
+
+export type AxisFocus = { kind: 'lowest'; axis: RadarAxis } | { kind: 'unmeasured'; axisIds: string[] } | null
+
+/** Was die Karte über dem Profil nennt: auffällig niedrig, sonst ungemessen, sonst der niedrigste Stand der Gruppe. */
+export function axisFocus(axes: RadarAxis[], results: StoredResult[]): AxisFocus {
+  const group = comparableAxes(axes)
+  const weak = limiters(axes, results)[0]
+  const byId = weak ? axes.find((a) => a.axisId === weak.axisId) : null
+  if (byId) return { kind: 'lowest', axis: byId }
+  // Achsen, für die KYDON keinen Messwert hat, sind keine versäumte Messung.
+  const unmeasured = axes.filter((a) => !a.hasData && !isPendingAxis(a.axisId)).map((a) => a.axisId)
+  if (unmeasured.length > 0) return { kind: 'unmeasured', axisIds: unmeasured }
+  const lowest = group.at(-1)
+  return lowest ? { kind: 'lowest', axis: lowest } : null
 }
 
 function axisFindings(axes: RadarAxis[], results: StoredResult[]): AxisFinding[] {

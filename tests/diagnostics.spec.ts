@@ -22,7 +22,7 @@ test.describe('Übersicht', () => {
     await page.goto('/uebersicht', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('overview-profile')).toBeVisible()
     await expect(page.getByText('Deine Stärken')).toBeVisible()
-    await expect(page.getByText('Grösstes Potenzial')).toBeVisible()
+    await expect(page.getByText(/^(Niedrigster Stand|Noch nicht gemessen)$/)).toBeVisible()
     await expect(page.getByText('Nächster sinnvoller Test')).toBeVisible()
     await expect(page.getByText('Letzte Ergebnisse')).toBeVisible()
   })

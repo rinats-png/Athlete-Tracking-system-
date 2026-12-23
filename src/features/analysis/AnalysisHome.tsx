@@ -1,3 +1,5 @@
+import { AxisFocusText, axisFocusTitle } from '@/features/overview/AxisFocusText'
+import { axisFocus, comparableAxes, strengths } from '@/domain/insights'
 import { OutdatedNote } from '@/features/shared/OutdatedNote'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -19,9 +21,8 @@ import { AnalysisTabs } from '@/features/runs/AnalysisTabs'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { disciplineById } from '@/data/sportProfiles'
 import { getTest } from '@/data/testCatalog'
-import { isPendingAxis, axisLabel } from '@/data/profileAxes'
+import { axisLabel } from '@/data/profileAxes'
 import { radarProfile } from '@/lib/scoring'
-import { limiters, strengths } from '@/domain/insights'
 import { requirementGap } from '@/domain/requirementGap'
 
 
@@ -33,7 +34,7 @@ import { EmptyState } from '@/components/ui/EmptyState'
 import { pick } from '@/i18n/pick'
 
 /**
- * Die Analyse (Konzept §19–§20): Stärken, Potenzial, die Empfehlung mit
+ * Die Analyse (Konzept §19–§20): Stärken, niedrigster Stand, die Empfehlung mit
  * Begründung, das Performance-Profil je Sportart und das Benchmarking.
  * Darunter die vertiefte Auswertung des bisherigen Analysebereichs —
  * Belastbarkeit, Ausgewogenheit, Terminvergleich —, die weiter gilt.
@@ -48,7 +49,6 @@ export function AnalysisHome() {
 
   const axes = useMemo(() => radarProfile(data.results, 'population', new Date(), profile.disciplineId, ratingContextOf(profile)), [data.results, profile])
   const strong = useMemo(() => strengths(axes, data.results), [axes, data.results])
-  const weak = useMemo(() => limiters(axes, data.results), [axes, data.results])
   const gap = useMemo(() => requirementGap(axes, profile.disciplineId), [axes, profile.disciplineId])
   const suggestion = useMemo(
     () =>
@@ -90,30 +90,18 @@ export function AnalysisHome() {
   }
 
   const unrated = unratedAxesBlocking(axes, 1)
-  const potential = weak[0] ?? axes.find((a) => !a.hasData && !isPendingAxis(a.axisId)) ?? null
-  const shownStrengths =
-    strong.length > 0
-      ? strong.slice(0, 3)
-      : [...axes].filter((a) => a.score != null).sort((a, b) => (b.score ?? 0) - (a.score ?? 0)).slice(0, 2).map((a) => ({ axisId: a.axisId, score: a.score as number }))
+  const focus = axisFocus(axes, data.results)
+  const shownStrengths = strong.length > 0 ? strong.slice(0, 3) : comparableAxes(axes).slice(0, 2)
 
   return (
     <>
       <ScreenHeader eyebrow={t('analysisHome.eyebrow')} title={t('analysisHome.title')} intro={t('analysisHome.intro')} />
       <AnalysisTabs active="profile" />
 
-      {/* Ein Blickfang: das grösste Potenzial. Darunter Stärken und Empfehlung. */}
+      {/* Ein Blickfang: der niedrigste Stand. Darunter Stärken und Empfehlung. */}
       <section className="panel mb-3 p-[18px]" data-testid="analysis-potential">
-        <h2 className="eyebrow">{t('overview.potential')}</h2>
-        {potential ? (
-          <div>
-            <p className="mt-1.5 text-[27px] leading-[1.15] font-semibold tracking-[-0.02em] text-ink hyphens-auto [overflow-wrap:anywhere]">{axisLabel(potential.axisId, t, locale)}</p>
-            <p className="mt-1.5 max-w-[34ch] text-[14px] leading-snug text-ink-secondary">
-              {'hasData' in potential && !potential.hasData ? t('overview.potentialUnmeasured') : t('overview.potentialBody')}
-            </p>
-          </div>
-        ) : (
-          <p className="relative mt-1.5 text-[14px] text-ink-secondary">{unrated > 0 ? t('overview.unrated', { count: unrated }) : t('insights.noFindings')}</p>
-        )}
+        <h2 className="eyebrow">{t(axisFocusTitle(focus))}</h2>
+        <AxisFocusText focus={focus} unrated={unrated} size="mt-1.5 text-[27px] leading-[1.15] tracking-[-0.02em] text-ink" />
       </section>
 
       <div className="grid gap-3 md:grid-cols-2 md:items-start md:gap-4">

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { openDemo } from './helpers'
-import { coachRecommendation, largestGap, maxAgeFor, requiredTests, type CoachInput } from '../src/domain/coachRecommend'
+import { coachRecommendation, focusDimension, maxAgeFor, requiredTests, type CoachInput } from '../src/domain/coachRecommend'
 import { DEFAULT_TEST_MAX_AGE_DAYS, MAX_REQUIRED_TESTS } from '../src/data/coachSettings'
 import { GATE_MAX_AGE_DAYS, type GateResult } from '../src/domain/planGate'
 import { coreSlugs, DISCIPLINES, disciplineById } from '../src/data/sportProfiles'
@@ -131,9 +131,13 @@ test.describe('KYDON-Coach: Fachlogik', () => {
     expect(r.best!.reviewed).toBe(true)
   })
 
-  test('belegte Lücke: die erste offene und gemessene Achse; Geräteabgleich nur mit Angabe', () => {
-    expect(largestGap(gap([row('power', false), row('endurance', true, 0), row('max_strength')]))).toBe('max_strength')
-    expect(largestGap(gap([]))).toBeNull()
+  test('Schwerpunkt nur bei genau einer offenen Achse (P9); Geräteabgleich nur mit Angabe', () => {
+    expect(focusDimension(gap([row('power', false), row('endurance', true, 0), row('max_strength')]))).toBe('max_strength')
+    expect(focusDimension(gap([]))).toBeNull()
+    const zwei = gap([row('power'), row('max_strength')])
+    expect(focusDimension(zwei)).toBeNull()
+    expect(focusDimension(zwei, 'max_strength')).toBe('max_strength')
+    expect(focusDimension(zwei, 'endurance')).toBeNull()
     const weeks = { PLN_HYROX_BASE_8W: JSON.parse(readFileSync(new URL('../src/data/library/plans/PLN_HYROX_BASE_8W.json', import.meta.url), 'utf8')) }
     const exercises = JSON.parse(readFileSync(new URL('../src/data/library/exerciseRegistry.json', import.meta.url), 'utf8'))
     const none = coachRecommendation(base({ gear: ['eq_none_here'], planWeeks: weeks, exercises }))

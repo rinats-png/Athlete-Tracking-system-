@@ -3470,6 +3470,10 @@
       "vo2_4x4": {
         "limit3": "KYDON-regel, niet wetenschappelijk getoetst: slechts één training per week en pas na een jaar training. De bewijsgraad geldt voor het programma van de studie, niet voor deze lagere frequentie."
       }
+    },
+    "focus": {
+      "title": "Kies een focus",
+      "hint": "Meerdere assen zijn open. KYDON kiest er geen, dat doe jij."
     }
   },
   "block": {
@@ -7408,5 +7412,14 @@
   },
   "tests": {
     "fromAttempts": "Berekend uit de pogingen."
+  },
+  "athleteToday": {
+    "gap": {
+      "several": "Open: {{axes}}. Jij kiest de focus."
+    }
+  },
+  "overview": {
+    "unmeasuredTitle": "Nog niet gemeten",
+    "potentialNone": "Hiervoor zijn minstens twee assen met dezelfde vergelijkingsgroep nodig."
   }
 }

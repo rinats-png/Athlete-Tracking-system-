@@ -3470,6 +3470,10 @@
       "vo2_4x4": {
         "limit3": "Regla de KYDON, sin revisión científica: solo una sesión por semana y a partir de un año de entrenamiento. El nivel de evidencia vale para el programa del estudio, no para esta frecuencia menor."
       }
+    },
+    "focus": {
+      "title": "Elige una prioridad",
+      "hint": "Hay varios ejes abiertos. KYDON no elige ninguno, decides tú."
     }
   },
   "block": {
@@ -7408,5 +7412,14 @@
   },
   "tests": {
     "fromAttempts": "Calculado a partir de los intentos."
+  },
+  "athleteToday": {
+    "gap": {
+      "several": "Abiertos: {{axes}}. La prioridad la eliges tú."
+    }
+  },
+  "overview": {
+    "unmeasuredTitle": "Aún sin medir",
+    "potentialNone": "Se necesitan al menos dos ejes con el mismo grupo de comparación."
   }
 }

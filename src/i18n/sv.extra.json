@@ -3470,6 +3470,10 @@
       "vo2_4x4": {
         "limit3": "KYDON-regel, inte vetenskapligt granskad: bara ett pass per vecka och först efter ett års träning. Evidensgraden gäller studiens program, inte denna lägre frekvens."
       }
+    },
+    "focus": {
+      "title": "Välj fokus",
+      "hint": "Flera axlar är öppna. KYDON väljer ingen av dem, det gör du."
     }
   },
   "block": {
@@ -7408,5 +7412,14 @@
   },
   "tests": {
     "fromAttempts": "Beräknat från försöken."
+  },
+  "athleteToday": {
+    "gap": {
+      "several": "Öppna: {{axes}}. Du väljer fokus."
+    }
+  },
+  "overview": {
+    "unmeasuredTitle": "Inte mätt ännu",
+    "potentialNone": "Det krävs minst två axlar med samma jämförelsegrupp."
   }
 }

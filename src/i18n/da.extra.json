@@ -3470,6 +3470,10 @@
       "vo2_4x4": {
         "limit3": "KYDON-regel, ikke videnskabeligt efterprøvet: kun ét pas om ugen og først efter et års træning. Evidensgraden gælder studiets program, ikke denne lavere hyppighed."
       }
+    },
+    "focus": {
+      "title": "Vælg fokus",
+      "hint": "Flere akser er åbne. KYDON vælger ingen af dem, det gør du."
     }
   },
   "block": {
@@ -7408,5 +7412,14 @@
   },
   "tests": {
     "fromAttempts": "Beregnet ud fra forsøgene."
+  },
+  "athleteToday": {
+    "gap": {
+      "several": "Åbne: {{axes}}. Du vælger fokus."
+    }
+  },
+  "overview": {
+    "unmeasuredTitle": "Ikke målt endnu",
+    "potentialNone": "Det kræver mindst to akser med samme sammenligningsgruppe."
   }
 }
