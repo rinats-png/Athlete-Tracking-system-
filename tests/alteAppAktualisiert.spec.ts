@@ -129,6 +129,22 @@ test('A1 «Wiederherstellen»: es kommt zurück, und keine Frage mehr', async ()
   expect([labs(g), fehlt(g)]).toEqual([['bleibt'], []])
 })
 
+for (const antwort of ['nichts gesagt', '«Wiederherstellen» schon gesagt, noch nicht abgeglichen'] as const) {
+  test(`A1 auf einem anderen Gerät widerrufen, während die Frage steht, ${antwort}: es kommt nicht zurück, und niemand fragt`, async () => {
+    const { server, alt } = await geloescht()
+    const b = await neu(server)
+    await ok(b)
+    const g = await alt.aktualisiert()
+    await ok(g)
+    await gehalten(server, g, ['weg'], ['bleibt'])
+    if (antwort !== 'nichts gesagt') g.k.beantworteFehlende('athlete-1', true)
+    change(b, (h) => withdrawConsent(h, 'lab', now()))
+    for (const d of [b, g, b, g]) await ok(d)
+    for (const id of ['weg', 'bleibt']) expect(await aufServer(server, key, id), id).toBe(false)
+    for (const d of [g, b]) expect([labs(d), fehlt(d), state(d)]).toEqual([[], [], 'withdrawn'])
+  })
+}
+
 test('A1 bricht der erste Lauf ab, wo auch immer: danach wird immer noch gefragt', async () => {
   const { alt, server } = await geloescht()
   const g = await alt.aktualisiert()

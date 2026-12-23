@@ -1,4 +1,5 @@
 import type { StoredAthlete } from '@/lib/store/localStore'
+import { emptyAthlete, parseAthlete } from '@/lib/store/schema'
 import {
   DELETIONS_KEEP,
   DOC_AREAS,
@@ -101,16 +102,28 @@ function settle(area: FieldArea, key: string, mine: unknown, theirs: unknown): u
   return undefined
 }
 
+/** Ein Tagebuchtag oder Körperwert, an dem nichts steht. Gegen eine Löschung steht dann nichts: gefragt wird nicht. */
+const isEmptyDay = (area: RecordArea, value: Entry): boolean => (area === 'diary' || area === 'biometrics') && fieldsOf(area, value).size === 0
+
+/** Ob der Bestand einen Datensatz dieses Bereichs annimmt (`schema.ts`). */
+export function isReadable(area: FieldArea, value: Entry): boolean {
+  const blank = emptyAthlete()
+  return parseAthlete(area === 'profile' ? { ...blank, profile: value } : area === 'athlete' ? { ...blank, ...onlyFields(value) } : { ...blank, [area]: [value] }) !== null
+}
+
 function mergeFields(area: FieldArea, mine: Entry, theirs: Entry, base: Record<string, string> | undefined): Verdict {
   const m = fieldsOf(area, mine)
   const t = fieldsOf(area, theirs)
   const local = new Map<string, unknown>()
   const server = new Map<string, unknown>()
   const open: string[] = []
+  /** Was von selbst entschieden wurde, obwohl die Seiten verschieden sind. */
+  const taken = new Map<string, unknown>()
+  const put = (into: Map<string, unknown>, key: string, v: unknown) => void (v === undefined ? into.delete(key) : into.set(key, v))
   const both = (key: string, v: unknown) => {
-    if (v === undefined) return
-    local.set(key, v)
-    server.set(key, v)
+    if (hashOf(m.get(key)) !== hashOf(t.get(key))) taken.set(key, v)
+    put(local, key, v)
+    put(server, key, v)
   }
   for (const key of new Set([...m.keys(), ...t.keys()])) {
     const mv = m.get(key)
@@ -137,8 +150,34 @@ function mergeFields(area: FieldArea, mine: Entry, theirs: Entry, base: Record<s
   const id = String(mine.id) < String(theirs.id) ? mine.id : theirs.id
   const build = (fields: Map<string, unknown>, like: Entry) => {
     const value = valueOf(area, fields, like)
+    // Geleert heisst: so, wie es die Seite führt, die geleert hat. Geraten wird der Leerwert nicht.
+    for (const [key, v] of taken) {
+      const emptied = m.has(key) ? theirs : mine
+      if (v === undefined && !fields.has(key) && key in emptied) value[key] = emptied[key]
+    }
     if (area !== 'biometrics') return value
     return { ...value, id }
+  }
+  /*
+   * Fangnetz: Beide Seiten waren lesbar, das Zusammengeführte muss es auch
+   * sein — sonst stünde der Abgleich dieses Athleten auf jedem Gerät still.
+   * Ist es das nicht, behält jede Seite das betroffene Feld, wie es bei ihr
+   * steht, und ein Mensch entscheidet. Alles Übrige geht durch.
+   */
+  const fits = () => isReadable(area, build(local, mine)) && isReadable(area, build(server, theirs))
+  if (taken.size > 0 && !fits()) {
+    const apart = (key: string) => {
+      put(local, key, m.get(key))
+      put(server, key, t.get(key))
+    }
+    for (const key of taken.keys()) apart(key)
+    for (const [key, v] of taken) {
+      put(local, key, v)
+      put(server, key, v)
+      if (fits()) continue
+      apart(key)
+      open.push(key)
+    }
   }
   return { local: build(local, mine), server: build(server, theirs), conflict: open.length > 0 ? { fields: open, theirs, mineGone: false } : null }
 }
@@ -166,13 +205,13 @@ export function decide(
   if (mine) {
     const goneThere = (tm?.gone === true && (mm == null || mm.gone || tm.n > mm.n)) || (trustAbsence && base !== undefined)
     if (!goneThere) return { local: mine, server: mine, conflict: null }
-    if (isShared(area, mine, base)) return { local: undefined, server: undefined, conflict: null }
+    if (isShared(area, mine, base) || isEmptyDay(area, mine)) return { local: undefined, server: undefined, conflict: null }
     return { local: mine, server: undefined, conflict: { fields: [], theirs: null, mineGone: false } }
   }
   if (theirs) {
     const goneHere = mm?.gone === true && mm.n > (tm?.n ?? 0)
     if (!goneHere) return { local: theirs, server: theirs, conflict: null }
-    if (isShared(area, theirs, base)) return { local: undefined, server: undefined, conflict: null }
+    if (isShared(area, theirs, base) || isEmptyDay(area, theirs)) return { local: undefined, server: undefined, conflict: null }
     return { local: undefined, server: theirs, conflict: { fields: [], theirs, mineGone: true } }
   }
   return { local: undefined, server: undefined, conflict: null }
@@ -408,7 +447,9 @@ export function takeTheirs(c: Conflict, mine: Entry | undefined): Entry | undefi
     if (theirs.has(key)) fields.set(key, theirs.get(key))
     else fields.delete(key)
   }
-  return valueOf(c.area, fields, mine)
+  const value = valueOf(c.area, fields, mine)
+  for (const key of c.fields) if (!theirs.has(key) && key in c.theirs) value[key] = c.theirs[key]
+  return value
 }
 
 /** Der gemeinsame Stand nach der Entscheidung: der Serverstand ist gesehen, strittig ist nichts mehr. */

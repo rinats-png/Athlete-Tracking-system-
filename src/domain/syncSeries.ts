@@ -158,14 +158,19 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
           const v = decide(area, m, was.theirs ?? undefined, shared, mark, was.theirs ? undefined : tombstone(area, id, mark, shared))
           if (v.conflict) {
             conflicts.push({ ...was, fields: v.conflict.fields, theirs: v.conflict.theirs })
-            if (v.server && was.theirs && !isShared(area, v.server, sharedOf(area, was.theirs))) {
+            // Ohne gemeinsamen Stand steht unter dieser Kennung dort noch nichts: der Tag kam beim Zusammenführen
+            // unter die hiesige, und das Schreiben brach ab. Die andere wird gelöscht, also muss es diese geben.
+            const missing = !before && m !== undefined
+            if (v.server && was.theirs && (missing || !isShared(area, v.server, sharedOf(area, was.theirs)))) {
               pushes.push({ area, id, value: v.server, expected: before?.[0] ?? null, shared: sharedOf(area, v.server, v.conflict.fields) })
             }
             continue
           }
           if (v.local) out.set(id, v.local)
           else out.delete(id)
-          if (v.server || before) pushes.push({ area, id, value: v.server ?? null, expected: before?.[0] ?? null, shared: v.server ? sharedOf(area, v.server) : null })
+          // Dort schon gelöscht, und hier steht nichts mehr: es gibt nichts zu schreiben.
+          if (!v.server && !was.theirs) delete nextBase[key]
+          else if (v.server || before) pushes.push({ area, id, value: v.server ?? null, expected: before?.[0] ?? null, shared: v.server ? sharedOf(area, v.server) : null })
           continue
         }
         if (!before) continue

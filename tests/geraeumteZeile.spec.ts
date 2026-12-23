@@ -138,6 +138,20 @@ test('die Einwilligung hier widerrufen, während die Frage steht: es geht mit, u
   for (const id of ['weg', 'bleibt']) expect(await aufServer(server, key, id)).toBe(false)
 })
 
+for (const antwort of ['nichts gesagt', '«Behalten» schon gesagt, noch nicht abgeglichen'] as const) {
+  test(`die Einwilligung auf einem anderen Gerät widerrufen, während die Frage steht, ${antwort}: der Eintrag geht nicht hinaus, und niemand fragt`, async () => {
+    const { server, a, b, c } = await vergessen()
+    if (antwort !== 'nichts gesagt') b.k.beantworteFehlende('athlete-1', true)
+    change(a, (h) => withdrawConsent(h, 'lab', now()))
+    for (const g of [a, b, c, b, a]) {
+      await ok(g)
+      expect(await aufServer(server, key, 'weg')).toBe(false)
+      expect(await aufServer(server, key, 'bleibt')).toBe(false)
+    }
+    for (const g of [a, b, c]) expect([labs(g), fragt(g)]).toEqual([[], []])
+  })
+}
+
 test('eine Peak Week, für die es keine Einwilligung braucht, genauso', async () => {
   const server = new KernServer()
   const [a, b] = [await neu(server), await neu(server)]
