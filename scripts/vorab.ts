@@ -19,7 +19,21 @@ export function vorab(): Plugin {
   return {
     name: 'kydon-vorab',
     apply: 'build',
-    transformIndexHtml: () => [{ tag: 'script', attrs: { src: '/vorab.js', async: true }, injectTo: 'head' }],
+    transformIndexHtml: {
+      order: 'post',
+      handler: (_, ctx) => {
+        // `start.tsx` lädt erst nach der Bestandsprüfung in `main.tsx`; geholt
+        // wird es gleichzeitig mit dem Einstieg, sonst entstünde eine Kette.
+        const start = Object.values(ctx.bundle ?? {}).find((c) => c.type === 'chunk' && c.moduleIds.some((id) => id.endsWith('/src/start.tsx')))
+        // Die Stildatei ebenso: wie vorher steht sie im HTML.
+        const css = start && start.type === 'chunk' ? [...(start.viteMetadata?.importedCss ?? [])] : []
+        return [
+          { tag: 'script', attrs: { src: '/vorab.js', async: true }, injectTo: 'head' },
+          ...css.map((datei) => ({ tag: 'link', attrs: { rel: 'stylesheet', crossorigin: true, href: `/${datei}` }, injectTo: 'head' as const })),
+          ...(start ? [{ tag: 'link', attrs: { rel: 'modulepreload', crossorigin: true, href: `/${start.fileName}` }, injectTo: 'head' as const }] : []),
+        ]
+      },
+    },
     generateBundle(_, bundle) {
       const chunks = Object.values(bundle).filter((c) => c.type === 'chunk')
       const entry = new Set(chunks.filter((c) => c.isEntry).map((c) => c.fileName))

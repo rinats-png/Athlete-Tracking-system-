@@ -56,10 +56,13 @@ function resolveImport(from: string, spec: string): string | null {
   return null
 }
 
-/** Alle Dateien und Pakete, die `src/main.tsx` statisch erreicht — das ist das Startpaket. */
+/**
+ * Alle Dateien und Pakete, die `src/main.tsx` und das gleich danach geladene
+ * `src/start.tsx` statisch erreichen — das ist das Startpaket.
+ */
 function startGraph(): Set<string> {
   const seen = new Set<string>()
-  const queue = [join(SRC, 'main.tsx')]
+  const queue = [join(SRC, 'main.tsx'), join(SRC, 'start.tsx')]
   while (queue.length) {
     const file = queue.pop()!
     if (seen.has(file)) continue
@@ -103,7 +106,7 @@ test.describe('R12.16 Startpaket', () => {
     expect(graph.has('src/routes/RouteError.tsx')).toBe(true)
     expect(graph.size).toBeGreaterThan(80)
     const verboten = [...graph].filter((f) => NICHT_IM_START.some((re) => re.test(f)))
-    expect(verboten, 'statisch aus src/main.tsx erreichbar').toEqual([])
+    expect(verboten, 'statisch aus dem Start erreichbar').toEqual([])
   })
 
   test('die Prüfung erkennt einen statischen Import (Gegenprobe der Regex)', () => {

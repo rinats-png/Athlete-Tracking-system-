@@ -392,11 +392,11 @@ test.describe('Gerätespeicher', () => {
       return text
     }, [DATA, CURRENT_SCHEMA_VERSION + 1] as const)
     await page.reload({ waitUntil: 'domcontentloaded' })
-    await expect(page.getByTestId('newer-version-notice')).toBeVisible()
+    await expect(page.getByTestId('newer-data')).toBeVisible()
+    // Auch der Weg zum Messen endet bei der Meldung.
     await page.goto('/tests/cooper_12min', { waitUntil: 'domcontentloaded' })
-    await page.getByLabel(/^Distanz/).fill('3000')
-    await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
-    await page.waitForTimeout(1200)
+    await expect(page.getByTestId('newer-data')).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Ergebnis speichern' })).toHaveCount(0)
     expect(await page.evaluate((k) => localStorage.getItem(k), DATA)).toBe(raw)
   })
 
