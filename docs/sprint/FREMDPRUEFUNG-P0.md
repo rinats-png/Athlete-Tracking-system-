@@ -1347,3 +1347,30 @@ Zweitschrift): 89 grün, 5 übersprungen, 2 rot. `sync-abmelden:592` nur unter L
 
 **Nicht geprüft:** Z2, Z3a und die sechs gemeldeten roten Fälle, die 5 übersprungenen Fälle (brauchen Bauten der alten Fassung), Güte der mitgelieferten Fälle
 mit eingebauten Fehlern, Safari und Firefox, echter Supabase-Stapel.
+
+## Zweitschrift, Nachprüfung an `0a6da064`: Z1 und Z2 behoben, Z3a nur teilweise, insgesamt Nein
+
+Nur Z1, Z2, Z3a und die im Zweig genannten Grenzen (es sind drei, nicht zwei). BR-a bis BR-c sind dort noch nicht behandelt. Fälle:
+`tests/fremdpruefung-zweitschrift.spec.ts` (unverändert, alle grün) und neu `tests/fremdpruefung-nachloeschung.spec.ts` (Y1 bis Y7).
+
+| Früher | Ergebnis |
+|---|---|
+| Z1 Löschung mit nachgehender Uhr | behoben für Messungen und Personen; für Einheiten, Tage und Mahlzeiten bleibt es als Grenze dokumentiert |
+| Z2 Zweitschrift der vorigen Fassung | behoben: das Gelöschte geht dort heraus, in allen Listenbereichen (Y6) |
+| Z3a spätere Eingabe still weg | behoben für Einträge in allen Listenbereichen (Y3); **nicht** für Name, Notiz und Profil einer gelöschten Person |
+
+| Nr. | Schwere | Mangel | Nachstellen |
+|---|---|---|---|
+| ZN-a | mittel, **still** | In einem Fenster wird eine Person gelöscht, im anderen danach ihre Notiz, ihr Name oder ihr Profil geändert: Die Änderung ist weg, ohne Sicherung und ohne Hinweis, in beide Richtungen. `keptOf` sieht nur die Listen. Im Browser nachgestellt: Notiz nirgends auf dem Gerät, eine Messung im selben Ablauf liegt als Sicherung da | Y1, Y7 |
+| ZN-b | mittel, selten, **still** | Dokumentierte Grenze 2: Person mit einer Uhr vor ihrem Anlegen gelöscht, danach noch für sie gemessen. Die Messung ist ohne Sicherung weg, in beide Richtungen. Derselbe Absatz in `docs/offen.md` sagt am Ende «Bis dahin geht keine Eingabe still verloren»; das stimmt so nicht | Y2, Y2b |
+| ZN-c | leicht | Von zwei Personen löscht jedes Fenster eine andere: Die hier gelöschte kommt zurück, samt einer vorher gelöschten Messung. Die Zeile dazu ist älter als dieser Stand | Y4, Lauf 1161 |
+| ZN-d | leicht | Jede weitere Eingabe für die gelöschte Person ergibt eine eigene Sicherung: drei Messungen, drei Sicherungen | Y7 |
+
+**Zu den Grenzen:** Grenze 1 (Einheit, Tag, Mahlzeit kommen zurück) verliert nichts und ist als Grenze vertretbar. Grenze 2 ist ein stiller Verlust (ZN-b). Grenze 3
+(spätere Eingabe als Sicherung) verhält sich wie beschrieben, mit der Lücke ZN-a.
+
+**Hält:** 2000 Zufallsabfolgen aus Anlegen, Ändern und Löschen von Messungen, Einheiten und Personen in zwei Fenstern, ohne die frühere Ausnahme für Z3a; einziger
+Fund ZN-c. Mitgeliefert: `geloescht-zweitschriften` grün, `zwei-reiter-regel` 9 von 9, Zweitschrift, Fassungswechsel, Räumen und Rückfrage 35 grün, 6 übersprungen.
+
+**Nicht geprüft:** ein echtes Fenster der ausgelieferten Fassung (hier nachgeahmt durch ihr Schreiben), Safari und Firefox, eine Zweitschrift ohne Besitzer neben
+einem Bestand mit derselben Anfangskennung `athlete-1`, echter Supabase-Stapel.
