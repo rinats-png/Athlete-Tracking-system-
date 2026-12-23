@@ -1319,3 +1319,31 @@ durchblättert und nicht angerührt, bei 2001 wird nichts gelöscht (E17). Mitge
 Typprüfung ohne Befund.
 
 **Nicht geprüft:** echter Anbieter (auch die neue Kassensuche), Safari und Firefox, zweites Gerät mit alter App, gehosteter Dienst.
+
+## Rückfrage bei Bestand ohne Besitzer, `cloud/p0-kontowechsel` `5d990683`: Nein
+
+Fälle: `tests/fremdpruefung-besitzer.spec.ts` (F1 bis F8), `scripts/fremdpruefung/abmelden-ohne-netz.mjs`. Nachgestellter Server, nur Chromium.
+
+| Vorgabe | Ergebnis |
+|---|---|
+| Bis zur Antwort nichts zeigen, nichts senden | Ja, wo die Frage steht: 11 Adressen, zweites Fenster, Zurück-Taste, keine Anfrage an den Server (F4) |
+| «Nein» löscht nicht | Ja: unverändert beiseite, auch bei zwei Fenstern, nach Kontolöschung durch B (F5) und bei Abbruch nach 0 bis 60 ms (F6) |
+| Kein Weg an der Frage vorbei | **Nein**: BR-a, BR-b |
+
+| Nr. | Schwere | Mangel | Nachstellen |
+|---|---|---|---|
+| BR-a | **schwer** | A meldet sich in der ausgelieferten Fassung ab, ohne Netz oder bei Serverfehler 503, und der Zugang ist abgelaufen: Die Sitzung bleibt im Gerät, nur das Konto (`kydon.account.v1`) ist weg. Nach der Aktualisierung steht das Anmeldetor da, `noteUnowned` kehrt aber wegen `hasStoredSession()` früh zurück. Meldet sich B an, fragt niemand: B sieht As Bestand, wird Besitzer, und As Daten gehen in Bs Konto. Die dokumentierte Grenze «wer angemeldet bleibt» deckt das nicht, A hat sich abgemeldet | F1; Herkunft des Zustands an `fcb5f5c8` gemessen: abgelaufen → Sitzung bleibt, gültig → Sitzung weg |
+| BR-b | mittel | Hat A im Beispielathleten Name oder Profil ausgefüllt, aber keinen Eintrag gemacht, gilt der Bestand als reine Beispieldaten (`isDemoOnly` sieht nur Listen, Notizen und Protokoll). Keine Frage, B wird Besitzer und sieht As Vornamen im Profil. Gesendet wurde nichts | F3 |
+| BR-c | leicht, theoretisch | Antwortet IndexedDB nie, bleibt nach «Nein» die Seite leer (60 s beobachtet), ohne Hinweis; Neuladen hilft nicht. Nichts wird gezeigt oder verloren. Wirft IndexedDB dagegen einen Fehler, kommt der Hinweis | F7 |
+
+Ansatz für BR-a: beim Start nicht nur die Sitzung, sondern auch das Konto prüfen; ohne Konto steht das Tor, also ist niemand angemeldet.
+
+**Hält weiter:** Nach abgelaufener Sitzung und Anmeldung eines anderen in der neuen Fassung liegt As Bestand auf seinem Platz (F2). Lädt das Programmstück
+der Frage nicht, bleibt der Bestand zu (F7). Bei gegensätzlichen Antworten aus zwei Fenstern bleibt der Bestand erhalten; im Lauf galt «Ja» (F8).
+
+**Mitgeliefert:** `besitzer-rueckfrage` und `raeumen-zweites-fenster` 14 von 14 grün. Nachbardateien (Kontobindung, Abmelden, Löschen, Räumen, Besitz,
+Zweitschrift): 89 grün, 5 übersprungen, 2 rot. `sync-abmelden:592` nur unter Last (allein 2 von 2 grün). `sync-besitz:473` stabil rot, aber nur die Erwartung ist
+überholt: As Bestand liegt unversehrt auf seinem Platz, B sieht und sendet nichts. Sprachprüfung in 8 Sprachen ohne Befund.
+
+**Nicht geprüft:** Z2, Z3a und die sechs gemeldeten roten Fälle, die 5 übersprungenen Fälle (brauchen Bauten der alten Fassung), Güte der mitgelieferten Fälle
+mit eingebauten Fehlern, Safari und Firefox, echter Supabase-Stapel.

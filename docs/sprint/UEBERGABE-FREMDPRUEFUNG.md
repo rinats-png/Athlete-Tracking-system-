@@ -13,6 +13,7 @@
 | Kasse | `97fee6d5` | K6 behoben | echter Anbieter ungeprüft (`scripts/fremdpruefung/kasse-echt.mjs`) |
 | Löschschutz | `a1a482ff` | Nein | L1c (`fremdpruefung-loeschen-echt`) |
 | P0-B2 | `a1a482ff` | Nein | L1c auch ohne Migration B (`OHNE_B=1`, E8 und E11) |
+| Rückfrage ohne Besitzer | `5d990683` | Nein | BR-a schwer, BR-b mittel, BR-c leicht (`fremdpruefung-besitzer` F1, F3, F7) |
 | Kontolöschung KL-1 | `4fb61e28` | Ja mit Rest | KL-g und KL-h (`scripts/fremdpruefung/kl1-echt.mjs` E16, E15), KL-j wackelnder Prüffall |
 | Gesundheit | `8defd0a9` | Nein | H1 (`fremdpruefung-gesundheit-*`) |
 | Kennung | `e850eea8` | Ja mit Rest | U1a, U1b (`fremdpruefung-kennung`) |
