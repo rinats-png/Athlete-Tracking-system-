@@ -1229,3 +1229,45 @@ Drei der zwölf fallen niemandem auf. Das sind Lücken der Prüffälle, kein Nac
 - **F:** Die Behandlung halb gesendeter Läufe entfällt. Ob andere Regeln sie inzwischen abdecken, ist offen.
 
 **Nicht geprüft:** echter Server, echte Geräte, eingefrorenes zweites Fenster, geräumter Browser-Speicher.
+
+## Kontolöschung KL-1 an `104d9664`: Nein
+
+Echter lokaler Stapel (Datenbank, Anmeldung, Dateiablage, `delete-account`, `create-checkout`, `stripe-webhook` und Migrationen aus
+`104d9664`), Docker-Netz nach aussen gesperrt, keine fremde Adresse im Zeitplan. Zahlungsanbieter mit eigenem Nachbau
+(`scripts/fremdpruefung/kl1-anbieter.mjs`). App in Chromium gegen denselben Stapel, zwei Geräte und zwei Fenster.
+
+| Nr. | Schwere | Befund | Nachstellen |
+|---|---|---|---|
+| KL-a | hoch | **Nach dem Löschen kann weiter abgebucht werden.** `docs/kl-1-loeschen.md` sagt «laufende Abos und offene Kassen enden vorher». Gesucht wird nach Kunden mit der Kennzeichnung `app=kydon`; die setzt erst die neue Kasse (`b-kasse`). Das `create-checkout` dieses Stands legt keinen Kunden an. Die offene Kasse bleibt zahlbar. Wird sie bezahlt, antwortet der Webhook dieses Stands zweimal 500 (Konto fehlt), das Abo läuft weiter, ohne Konto und ohne Kundenportal | `kl1-echt.mjs` E8, E14 |
+| KL-b | hoch | Gleiche Ursache: Ein eben bezahltes Abo, dessen Meldung noch nicht verarbeitet ist, wird nicht gefunden und läuft weiter. Der Kommentar «sonst beendet es der Webhook» gilt auf dieser Linie nicht | E9 |
+| KL-c | mittel | Zwei Fenster: Nach dem Räumen genügt eine Eingabe im zweiten, noch offenen Fenster, und der ganze Bestand liegt wieder auf dem Gerät. Zu sehen ist nur die Anmeldung. Das Räumen selbst hat KL-1 nicht geändert | `fremdpruefung-kl1-browser`, B4 |
+| KL-d | mittel, dokumentiert | Hängt ein Schreiben des eigenen Abgleichs, während gelöscht wird, und bleibt das Anmeldekonto stehen, liegt danach wieder ein Dokument am Server. Die Meldung sagt da schon «Deine Daten auf dem Server sind gelöscht». Der zweite Anlauf räumt es | B5 |
+| KL-e | leicht | Beim späten Nein (Beitritt während der Löschung) steht der Vermerk `account_deleted` schon im Protokoll, obwohl das Konto lebt. Der neue Webhook prüft ihn erst, wenn das Konto fehlt; heute also ohne Wirkung | E6 |
+| KL-f | leicht | Lädt der Inhaber im zweiten Fenster zwischen letzter Teamprüfung und Löschen neu ein, verliert das beigetretene Mitglied das Team ohne Meldung. Fenster künstlich auf 3 s gedehnt | E7 |
+
+**Einordnung zu KL-a und KL-b:** kein Rückschritt, denn die Löschung in `main` spricht gar nicht mit dem Anbieter. Falsch ist die Zusage.
+Der Nachbau nimmt an, dass eine offene Kasse mit `customer_email` noch keinen Kunden trägt; am echten Anbieter nicht geprüft.
+**Naheliegend, nicht erprobt:** KL-1 nur zusammen mit neuer Kasse und neuem Webhook ausliefern; vorher angelegte Kassen fänden sich
+damit noch nicht. Sonst die Zusage auf Abos mit eigener Zeile beschränken.
+
+**Hält:** vollständige Löschung ohne Rest ausser dem Sicherheitsprotokoll; halber Abbruch und zweiter Anlauf; verlorene Antwort, während der
+Server weiterarbeitet; zwei Aufrufe im Abstand 0 bis 240 ms; Teaminhaber mit Mitglied (nichts geändert); Fehler 401, 429 und 500 des
+Anbieters (nichts gelöscht); teilweise beendete Abos werden genannt; fremde Kennung im Aufruf wirkungslos; Berichte, Logo und Bild weg, fremdes
+Bild unberührt. Zweites Gerät mit neuer App schreibt nichts und nennt den Grund. Die 23 mitgelieferten Fälle sind grün.
+
+**Nicht geprüft:** echter Anbieter, Safari und Firefox, zweites Gerät mit alter App (dort dokumentierte Grenze), gehosteter Dienst.
+
+## P0-B2 (laufender Abgleich nach Löschung) an `a1a482ff`, Nachtrag: weiter Nein
+
+Kein neuer Stand seit der letzten Prüfung. Nachgeholt ist der dort offene Punkt **L1c ohne Migration B**, also die Lage der Produktion:
+Stapel mit Funktionen und Migrationen aus `a1a482ff`, ohne die Tabelle `account_deletions`.
+
+| Fall | Ergebnis |
+|---|---|
+| E8, 300 ms je Anfrage, halbe Löschung 3,0 s und 3,4 s nach dem Öffnen | rot, 2 von 2: Gerät 2 ist leer |
+| E11, halbe Löschung zwischen Frage und erstem Lesen | rot: Gerät 2 ist leer, kein Hinweis, keine Kopie der Messung |
+| E11, vollständige Löschung im selben Fenster; Kontrolle E1k | grün |
+| Abnahmefall `loeschen-haengt` | 3 von 3 grün |
+
+Der Abnahmefall allein genügt also nicht: Er deckt das Schreiben nach der Löschung ab, nicht das Leeren des zweiten Geräts.
+
