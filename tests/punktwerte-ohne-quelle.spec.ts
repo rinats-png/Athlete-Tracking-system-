@@ -4,6 +4,7 @@ import { carryRetiredMetrics, isMetricShown } from '../src/domain/retiredMetrics
 import { provisionalFormulas } from '../src/domain/formulaRegistry'
 import { deriveMetrics } from '../src/lib/metrics/derive'
 import { isUnratedAxis, radarProfile } from '../src/lib/scoring'
+import { isPendingAxis } from '../src/data/profileAxes'
 import { outdatedMetric } from '../src/domain/metricContract'
 import { currentVdot } from '../src/domain/runMetrics'
 import type { StoredResult } from '../src/lib/store/localStore'
@@ -32,12 +33,13 @@ test('nicht angezeigt, nicht als gerechnet geführt, aber weiter gespeichert', (
   expect(swim('a', '2026-11-01', 2).metrics.swim_technique_score).toBeGreaterThan(0)
 })
 
-test('die Schwimmtechnik-Achse trägt keine Zahl, die Messung bleibt gezählt', () => {
+test('die Schwimmtechnik-Achse trägt keine Zahl und gilt als offen', () => {
   const axis = radarProfile([swim('a', '2026-11-01', 2), swim('b', '2026-12-01', 1.8)], 'personal_best', new Date('2026-12-20'), 'freestyle')
     .find((a) => a.axisId === 'swim_technique')!
   expect(axis.score).toBeNull()
-  expect(axis.hasData).toBe(true)
-  expect(axis.testCount).toBeGreaterThan(0)
+  // Die Achse hat keine belegte Kennzahl mehr und gilt als offen, nicht als gemessen.
+  expect(isPendingAxis('swim_technique')).toBe(true)
+  expect(axis.hasData).toBe(false)
 })
 
 test('erneutes Speichern nimmt den neu gerechneten Wert, nicht den alten', () => {
