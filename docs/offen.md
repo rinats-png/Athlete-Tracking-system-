@@ -15,6 +15,7 @@ Netz für Entwicklung und eigene Ziele, drei getrennte Schwerpunktlisten, Gruppe
 |---|---|
 | Spätere Commits von `cloud/s-design-gesamt` nachziehen | Sitzung Design |
 | Zwei Prüffälle zum Literaturwert rot seit dem neuen Messfehler-Stand | Sitzung Entwicklung und Design |
+| Betreibervorgabe 23.12. 13:00 (Profil nie leer ohne Norm) eingebaut (`fc2cf5a5`), Bilder in `docs/design/profil-bezug-bilder/`; Quartile ab 120 Personen noch nicht | Abnahme; Referenzen |
 | P9 umgesetzt: keine Rangziffer, keine «Hebel»-Zahl, feste Profilreihenfolge in Karte, Trainerübersicht, «Heute», Leistungsprofil, Planvorschlag und Empfehlung: Bestätigung | Abnahme |
 | Preistext zur Anforderungslücke («am meisten bringt») verspricht eine Rangfolge, die es nicht mehr gibt | Betreiber |
 | Schwerpunktwahl bei mehreren offenen Achsen (Planvorschlag, Empfehlung): am Bildschirm ungeprüft, weil zurzeit keine zwei Achsen eine Einstufung haben | Abnahme |
