@@ -17,6 +17,8 @@ Netz für Entwicklung und eigene Ziele, drei getrennte Schwerpunktlisten, Gruppe
 |---|---|
 | Zwei Prüffälle zum Literaturwert rot seit dem neuen Messfehler-Stand | Sitzung Entwicklung und Design |
 | Betreibervorgabe 23.12. 13:00 (Profil nie leer ohne Norm) eingebaut (`fc2cf5a5`), Bilder in `docs/design/profil-bezug-bilder/`; Quartile ab 120 Personen noch nicht | Abnahme; Referenzen |
+| Bei «erst eine Messung»: Ziel setzen und zweiten Termin planen (`8242d8e8`), im Designstand `6a978527` enthalten; Gestaltung von `src/features/profil` liegt jetzt bei Design | Abnahme; Design |
+| Am Designstand `6a978527` rot: `design-befunde:92` (Stufenkarte fehlt ohne Vergleichsgruppe) und `design-nachpruefung:171` (Wiederholungskarte steht unter der Entwicklung). Ergebnisbildschirm, Anpassung bei Design | Design |
 | P9 umgesetzt: keine Rangziffer, keine «Hebel»-Zahl, feste Profilreihenfolge in Karte, Trainerübersicht, «Heute», Leistungsprofil, Planvorschlag und Empfehlung: Bestätigung | Abnahme |
 | Preistext zur Anforderungslücke («am meisten bringt») verspricht eine Rangfolge, die es nicht mehr gibt | Betreiber |
 | Schwerpunktwahl bei mehreren offenen Achsen (Planvorschlag, Empfehlung): am Bildschirm ungeprüft, weil zurzeit keine zwei Achsen eine Einstufung haben | Abnahme |
