@@ -1,0 +1,217 @@
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, symlinkSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
+import { expect, test } from '@playwright/test'
+import { build } from 'vite'
+import type { StoredAthlete } from '../src/lib/store/localStore'
+import { AUSGELIEFERT, vorhanden } from './altKern'
+import { stubSession } from './helpers'
+import { Geraet, KernServer, Speicher, person, storeOf } from './syncKern'
+import { USER, workout } from './syncServer'
+
+/**
+ * Was die ausgelieferte Fassung beim Lesen auslässt, und was danach mit der neuen App geschieht. Ihr eigener Quelltext
+ * aus der Versionsgeschichte, gegen eine NACHBILDUNG des Servers, die höchstens 1000 Zeilen je Antwort gibt: keine Abnahme.
+ */
+test.skip(!vorhanden(AUSGELIEFERT), 'die ältere Fassung fehlt in dieser Kopie der Versionsgeschichte')
+test.beforeEach(() => test.setTimeout(170_000))
+
+interface Alt {
+  syncOnce: (store: unknown, onPull: (a: StoredAthlete[]) => void, onSeries: (rows: unknown[]) => number) => Promise<{ ok: boolean; conflicts: string[] }>
+  mergeSeries: (a: StoredAthlete, rows: unknown[]) => { athlete: StoredAthlete; changed: number }
+  emptyData: () => { athletes: StoredAthlete[]; activeAthleteId: string }
+  parseStoredData: (raw: unknown) => { data: { athletes: StoredAthlete[]; activeAthleteId: string } | null }
+}
+const ROOT = path.resolve(import.meta.dirname, '..')
+let code = ''
+test.beforeAll(async () => {
+  test.setTimeout(170_000)
+  if (!vorhanden(AUSGELIEFERT)) return
+  const dir = mkdtempSync(path.join(tmpdir(), 'alt-lesen-'))
+  execFileSync('tar', ['-x', '-C', dir], { input: execFileSync('git', ['archive', AUSGELIEFERT, 'src'], { cwd: ROOT, maxBuffer: 1 << 30 }) })
+  symlinkSync(path.join(ROOT, 'node_modules'), path.join(dir, 'node_modules'))
+  writeFileSync(path.join(dir, 'eingang.ts'), `export { syncOnce } from './src/lib/supabase/sync'
+export { mergeSeries } from './src/lib/supabase/series'
+export { emptyData, parseStoredData } from './src/lib/store/schema'`)
+  const out = await build({
+    root: dir, configFile: false, envFile: false, logLevel: 'error', publicDir: false,
+    resolve: { alias: { '@': path.join(dir, 'src') } },
+    define: { 'import.meta.env.VITE_SUPABASE_URL': '"https://kydon-pruefung-platzhalter.supabase.co"', 'import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY': '"platzhalter"', 'process.env.NODE_ENV': '"production"' },
+    build: { write: false, minify: false, target: 'es2022', lib: { entry: path.join(dir, 'eingang.ts'), formats: ['iife'], name: 'KERN' }, rollupOptions: { output: { inlineDynamicImports: true } } },
+  })
+  const first = (Array.isArray(out) ? out[0] : out) as { output: { type: string; code?: string }[] }
+  code = first.output.find((o) => o.type === 'chunk')!.code!.replaceAll('globalThis.localStorage', 'localStorage')
+})
+
+/** Ein Gerät mit der ausgelieferten Fassung. `vor` läuft vor jeder Anfrage: So geschieht dazwischen etwas anderswo. */
+class AltesGeraet {
+  vor: ((method: string, url: string) => Promise<void> | void) | null = null
+  stoer: ((m: string, u: string) => string | undefined) | null = null
+  private readonly speicher = new Speicher()
+  private readonly k: Alt
+  private data: { athletes: StoredAthlete[]; activeAthleteId: string }
+  constructor(private readonly server: KernServer) {
+    this.speicher.setItem('kydon.auth', JSON.stringify(stubSession(undefined, USER)))
+    this.speicher.setItem('kydon.device', `alt-${Math.random()}`)
+    const fenster = Object.assign(new EventTarget(), { localStorage: this.speicher, location: { pathname: '/', origin: 'http://x', href: 'http://x/', hash: '' } })
+    const fetch = async (input: string | { url: string }, init?: RequestInit) => {
+      await this.vor?.((init?.method ?? 'GET').toUpperCase(), typeof input === 'string' ? input : input.url)
+      const was = this.stoer?.((init?.method ?? 'GET').toUpperCase(), typeof input === 'string' ? input : input.url)
+      if (was === 'offline') throw new TypeError('fetch failed')
+      const antwort = await server.request(USER, input, init)
+      if (was === 'lost') throw new TypeError('fetch failed')
+      return antwort
+    }
+    this.k = new Function('window', 'localStorage', 'sessionStorage', 'navigator', 'fetch', 'document', 'setTimeout', `${code}\n;return KERN`)(fenster, this.speicher, new Speicher(), { onLine: true, language: 'de' }, fetch, { visibilityState: 'visible', addEventListener: () => {} }, (f: () => void, ms?: number) => setTimeout(f, Math.min(ms ?? 0, 2))) as Alt
+    this.data = this.k.emptyData()
+  }
+  get ich() {
+    return this.data.athletes.find((a) => a.id === 'athlete-1')!
+  }
+  get personen() {
+    return this.data.athletes.map((a) => a.id)
+  }
+  edit(fn: (a: StoredAthlete) => Partial<StoredAthlete>) {
+    this.put(this.data.athletes.map((a) => (a.id === 'athlete-1' ? { ...a, ...fn(a) } : a)))
+  }
+  private put(athletes: StoredAthlete[]) {
+    const read = this.k.parseStoredData(JSON.parse(JSON.stringify({ ...this.data, athletes }))).data
+    if (!read) throw new Error('Bestand der älteren Fassung nicht lesbar')
+    this.data = read
+  }
+  /** Wie `mergeAthletes` und `mergeSeriesRows` dort. */
+  sync() {
+    return this.k.syncOnce(
+      this.data,
+      (incoming) => {
+        const leer = (a: StoredAthlete) => a.results.length === 0 && a.workouts.length === 0 && a.name === ''
+        this.put([...this.data.athletes.filter((a) => !leer(a)), ...incoming])
+        if (!this.data.athletes.some((a) => a.id === this.data.activeAthleteId)) this.data.activeAthleteId = this.data.athletes[0].id
+      },
+      (rows) => {
+        let n = 0
+        this.put(this.data.athletes.map((a) => { const r = this.k.mergeSeries(a, rows); n += r.changed; return r.athlete }))
+        return n
+      },
+    )
+  }
+  /** Dasselbe Gerät mit der neuen Fassung. */
+  async aktualisiert(): Promise<Geraet> {
+    this.speicher.setItem('kydon.data.v1', JSON.stringify(this.data))
+    const g = await Geraet.neu(this.server, null, USER, { user: USER, speicher: this.speicher, ablage: new Map(), fenster: {} } as unknown as Geraet)
+    g.k.openTabFor(USER)
+    g.k.claimStore(USER)
+    return g
+  }
+}
+
+/** Als hätte eine alte Fassung die Dokumente geschrieben: Neuere fasst sie nicht an. */
+const vonAlterFassung = (s: KernServer) => { for (const d of s.documents) d.schema_version = 42 }
+const viele = (n: number) => Array.from({ length: n }, (_, i) => workout(`w-${String(i).padStart(4, '0')}`, `Training ${i}`))
+const titel = (a: StoredAthlete, id: string) => a.workouts.find((w) => w.id === id)?.title
+const imKonto = (s: KernServer, id: string) => s.series.filter((r) => r.entry_id === id && !r.deleted_at).map((r) => (r.payload as { title: string }).title)
+
+
+import { isEmptyEntry } from '../src/domain/diary'
+const TAG = '2026-12-20'
+let nr = 0
+type P = Record<string, unknown>
+const leer = (day: string) => ({ id: `d-${++nr}`, day, weightKg: null, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [], note: '', createdAt: '', updatedAt: '' })
+const speichern = (a: StoredAthlete, patch: P, alt: boolean) => {
+  for (const t = Date.now(); Date.now() < t + 4; );
+  const now = new Date().toISOString(); for (const t = Date.now(); Date.now() < t + 4; );
+  const ex = a.diary.find((e) => e.day === TAG)
+  const m = { ...(ex ?? { ...leer(TAG), createdAt: now }), ...patch, updatedAt: now } as never
+  const rest = a.diary.filter((e) => (alt ? e.day !== TAG : e !== ex))
+  return { diary: isEmptyEntry(m) ? rest : [...rest, m] }
+}
+const kurz = (a?: StoredAthlete) => (a?.diary ?? []).map((e) => { const x = e as unknown as P; return `{${['weightKg', 'steps', 'energy', 'note'].filter((k) => x[k] != null && x[k] !== '').map((k) => `${k}:${x[k]}`).join(' ')}${(x.sessions as { id: string }[]).map((s) => ` E:${s.id}`).join('')}}` }).join(' + ') || '—'
+interface G { set(p: P): void; hol(): StoredAthlete; sync(): Promise<unknown>; fragen(): unknown[]; antwort(s: string): void }
+const neuG = async (server: KernServer, store?: Parameters<typeof Geraet.neu>[1]): Promise<G> => {
+  const g = await Geraet.neu(server, store ?? null)
+  return { set: (p) => g.edit('athlete-1', (a) => speichern(a, p, false) as never), hol: () => g.athlete('athlete-1')!, sync: () => g.sync(), fragen: () => g.conflicts, antwort: (s) => { for (const c of [...g.conflicts]) (g as never as { answer: (c: unknown, s: string) => void }).answer(c, s) } }
+}
+const altG = (server: KernServer): G => {
+  const g = new AltesGeraet(server); const fr: unknown[] = []
+  return { set: (p) => g.edit((a) => speichern(a, p, true) as never), hol: () => g.ich, sync: async () => { const r = await g.sync(); fr.push(...r.conflicts); return r }, fragen: () => fr, antwort: () => {} }
+}
+
+type Akt = string
+const G3 = Number(process.env.GER ?? 2)
+const AKTE: Akt[] = ['A', 'B', 'C'].slice(0, G3).flatMap((g) => ['W', 'S', 'C', 'y', 'l', 'x', 'h', 'g', ...(process.env.ANTW ? ['y', 'y', 'm', 't'] : [])].map((x) => g + x))
+/** l: Antwort auf das erste Schreiben geht verloren. x: Netz weg nach dem ersten Schreiben. */
+const stoerer = (art: 'l' | 'x' | null) => { let n = 0; return (m: string, url: string) => {
+  if (!art) return undefined
+  const schreibt = m !== 'GET' && /athlete_series|push_series/.test(url)
+  if (art === 'x' && n > 0) return 'offline'
+  if (schreibt) { n++; return art === 'l' && n === 1 ? 'lost' : undefined }
+  return undefined } }
+async function lauf(art: 'NEU' | 'ALT', bekannt: boolean, akte: Akt[]) {
+  nr = 0
+  const server = new KernServer(); server.consentOf(USER, true)
+  type D = { a(): StoredAthlete; set(p: P): void; sync(s: 'l' | 'x' | null): Promise<unknown>; fragen(): number; antwort?(c: string): Promise<string>; zugleich?(verloren: boolean, fn: () => Promise<unknown>): Promise<void> }
+  const g: D[] = []
+  if (art === 'NEU') {
+    for (let i = 0; i < G3; i++) {
+      const d = i === 0 ? await Geraet.neu(server, storeOf(person('athlete-1', 'Ich', { workouts: [workout('w', 'W')] }))) : await Geraet.neu(server)
+      await d.sync()
+      g.push({ a: () => d.athlete('athlete-1')!, set: (p) => d.edit('athlete-1', (a) => speichern(a, p, false) as never), fragen: () => d.conflicts.length, zugleich: async (verloren, fn) => { let schon = false; const schreibt = (m: string, u: string) => m !== 'GET' && /athlete_series|push_series/.test(u); let n = 0
+          d.vor = (async (m: string, u: string) => { if (!schon && schreibt(m, u)) { schon = true; await fn() } }) as never
+          d.plan = ((_n: number, m: string, u: string) => (verloren && schreibt(m, u) && n++ === 0 ? 'lost' : undefined)) as never
+          await d.sync(); d.vor = null as never; d.plan = null as never },
+        antwort: async (c) => { const x = JSON.stringify(d.conflicts) + JSON.stringify(d.athlete('athlete-1')!.diary); for (const q of [...d.conflicts]) await d.decide(q as never, c as never); return x },
+        sync: async (s) => { const f = stoerer(s); d.plan = ((_n: number, m: string, u: string) => f(m, u)) as never; await d.sync(); d.plan = null as never } })
+    }
+  } else {
+    for (let i = 0; i < 2; i++) {
+      const d = new AltesGeraet(server)
+      if (i === 0) d.edit(() => ({ name: 'Ich', workouts: [workout('w', 'W')] }) as never)
+      const r = await d.sync(); if (r.conflicts.length) throw new Error('Konflikt im Aufbau')
+      g.push({ a: () => d.ich, set: (p) => d.edit((a) => speichern(a, p, true) as never), fragen: () => 0, sync: async (s) => { const f = stoerer(s); d.stoer = f; await d.sync(); d.stoer = null } })
+    }
+  }
+  let wert = 60; const alle: { v: number; feld: 'weightKg' | 'steps' }[] = []; const abgeloest = new Set<number>(); const strittig = new Set<number>()
+  const sicht = (d: D) => d.a().diary.find((e) => e.day === TAG) as unknown as P | undefined
+  const setz = (d: D, feld: 'weightKg' | 'steps', leeren: boolean) => { const alt = sicht(d)?.[feld]; if (leeren && alt == null) return false; if (alt != null) abgeloest.add(alt as number); if (leeren) d.set({ [feld]: null }); else { const v = feld === 'steps' ? 5000 + ++wert : ++wert; alle.push({ v, feld }); d.set({ [feld]: v }) } return true }
+  if (bekannt) { setz(g[0], 'weightKg', false); setz(g[0], 'steps', false); for (const d of g) await d.sync(null) }
+  for (const x of akte) { const d = g['ABC'.indexOf(x[0])]; const w = x[1]
+    if (w === 'm' || w === 't') { if (!d.fragen()) continue; const q = await d.antwort!(w === 'm' ? 'mine' : 'theirs'); for (const m of q.matchAll(/"(?:weightKg|steps)":(\d+)/g)) abgeloest.add(Number(m[1])), strittig.add(Number(m[1])); for (const f of ['weightKg', 'steps']) abgeloest.delete(sicht(d)?.[f] as number); continue }
+    if (w === 'W') setz(d, 'weightKg', false); else if (w === 'S') setz(d, 'steps', false); else if (w === 'C') { if (!setz(d, 'weightKg', true)) return null } else if (w === 'h' || w === 'g') { const o = g[('ABC'.indexOf(x[0]) + 1) % g.length]; await d.zugleich!(w === 'g', () => o.sync(null)) } else await d.sync(w === 'y' ? null : (w as 'l' | 'x')) }
+  for (let i = 0; i < 3; i++) for (const d of g) await d.sync(null)
+  let gefragt = ''
+  const wissen = async (d: D, c: string) => { const q = await d.antwort!(c); for (const m of q.matchAll(/"(?:weightKg|steps)":(\d+)/g)) abgeloest.add(Number(m[1])), strittig.add(Number(m[1])); for (const f of ['weightKg', 'steps']) abgeloest.delete(sicht(d)?.[f] as number) }
+  for (let r = 0; r < 6 && g.some((d) => d.fragen()); r++) { const d = g.find((x) => x.fragen())!; gefragt += d.a() && ` ?${'ABC'[g.indexOf(d)]}`; await wissen(d, process.env.WAHL ?? 'mine'); for (let i = 0; i < 2; i++) for (const e of g) await e.sync(null) }
+  if (g.some((d) => d.fragen())) return { was: 'GEFRAGT', bild: '' }
+  const konto = server.series.filter((r) => r.kind === 'diary' && !r.deleted_at).map((r) => r.payload as P)
+  const bild = `A ${kurz(g[0].a())} | B ${kurz(g[1].a())}${g[2] ? ` | C ${kurz(g[2].a())}` : ''} | Konto ${konto.length}`
+  const ueberall = (v: number, f: string) => [...g.flatMap((d) => d.a().diary as unknown as P[]), ...konto].some((e) => e[f] === v)
+  for (const { v, feld } of alle) {
+    if (!abgeloest.has(v) && !ueberall(v, feld)) return { was: gefragt ? 'VERLOREN nach Frage' : 'VERLOREN', bild: `${v} |${gefragt} | ${bild}` }
+    if (abgeloest.has(v) && !strittig.has(v) && g.some((d) => sicht(d)?.[feld] === v)) return { was: 'ZURUECK', bild: `${v} | ${bild}` }
+  }
+  if (new Set(g.map((d) => kurz({ diary: [sicht(d)].filter(Boolean) } as never))).size > 1) return { was: 'UNEINIG', bild }
+  return { was: gefragt ? 'gut nach Frage' : 'gut', bild }
+}
+for (const art of ['NEU', 'ALT'] as const) test(`suche ${art}`, async () => {
+  test.setTimeout(900_000)
+  const ende = Date.now() + Number(process.env.SEK ?? 300) * 1000
+  const zahl: Record<string, number> = {}; const bsp: Record<string, string[]> = {}
+  const tu = async (bekannt: boolean, a: Akt[]) => { let r; try { r = await lauf(art, bekannt, a) } catch (e) { r = { was: 'FEHLER', bild: String(e).slice(0, 150) } } if (!r) return
+    const k = `${bekannt ? 'bekannt' : 'neu'} ${r.was}`; zahl[k] = (zahl[k] ?? 0) + 1; if (!r.was.startsWith('gut') && r.was !== 'GEFRAGT' && (bsp[k] ??= []).length < 400) bsp[k].push(`${a.join(' ')} => ${r.bild}`) }
+  const VON = Number(process.env.VON ?? 0), ANZ = Number(process.env.ANZ ?? 400), ZF = process.env.ZF
+  const liste: [boolean, Akt[]][] = []
+  if (!ZF) for (let n = 1; n <= 3; n++) for (const bekannt of [false, true]) for (let z = 0; z < AKTE.length ** n; z++) {
+    const a = Array.from({ length: n }, (_, i) => AKTE[Math.floor(z / AKTE.length ** i) % AKTE.length]); if (n > 1 && (a[0][0] === 'B' || /^.[ylx]$/.test(a[0]))) continue
+    if (a[0] === 'AC' && !bekannt) continue
+    liste.push([bekannt, a]) }
+  if (process.env.GEZIELT) { liste.length = 0; const T = ['h', 'g', 'l', 'x', 'y'].flatMap((x) => ['A' + x, 'B' + x]); const auf: Akt[][] = [['AW', 'BW'], ['AW', 'BS']]
+    for (let n = 1; n <= 3; n++) for (const v of auf) for (let z = 0; z < T.length ** n; z++) { const t = Array.from({ length: n }, (_, i) => T[Math.floor(z / T.length ** i) % T.length]); if (/[hg]/.test(t.join(''))) liste.push([false, [...v, ...t]]) } }
+  let s = Number(ZF ?? 1) * 7919 + 1; const rnd = (n: number) => { s = (s * 48271) % 2147483647; return s % n }
+  if (ZF) for (let i = 0; i < ANZ; i++) liste.push([rnd(2) === 0, Array.from({ length: Number(process.env.LAENGE ?? 4) + rnd(3) }, () => AKTE[rnd(AKTE.length)])])
+  const t0 = Date.now(); let n = 0
+  for (const [b, a] of ZF ? liste : liste.slice(VON, VON + ANZ)) { if (process.env.LAUT) process.stderr.write(`${b} ${a.join(' ')} ${Date.now() - t0}\n`); await tu(b, a); n++ }
+  const tief = `${ZF ? 'Zufall ' + ZF : 'von ' + VON} n=${n}/${liste.length} ${(Date.now() - t0) / 1000}s ${(process.memoryUsage().rss / 1e9).toFixed(1)}GB`; const vorher = {}; void ende
+  console.log(`L ${art} ${tief}`, JSON.stringify(vorher), 'danach Zufall 5–7:', JSON.stringify(zahl))
+  for (const [k, l] of Object.entries(bsp)) for (const b of l) console.log(`L ${art} ${k}: ${b}`)
+})

@@ -118,6 +118,10 @@ Gemessen: jede Tabelle gefüllt, die auf ein Konto verweist, dann gelöscht und 
 | `teams`, `team_members` | bleiben. Ein eigenes Team mit weiteren Mitgliedern verhindert das Löschen schon vorher (409) | unverändert. Die Mitgliedschaft in einem **fremden** Team bleibt: Sie öffnet dessen Bestand, nicht den eigenen |
 | `push_subscriptions`, `push_prefs`, `entitlements`, Nutzungszähler | bleiben | unverändert: Geräteanmeldung, Einstellung, Abo |
 
+**Während der Sperre** nimmt der Server Einwilligungen und Erinnerungstermine weiter an. Beim Weiternutzen wird deshalb noch einmal geräumt, aber nur, wenn die Daten wirklich gelöscht waren. Wer nur gesperrt war, behält seine Einwilligung.
+
+**Kalender-Abo:** Die alte Adresse antwortet nach dem Löschen noch bis zu 60 Sekunden (Zwischenspeicher der Edge Function), danach 404. **Ohne B** bleibt es lesbar, wenn die Löschung nach den Daten und vor dem Anmeldekonto abbricht (am Code gelesen).
+
 **Keine alte Freigabe des eigenen Bestands lebt wieder auf.** `delete_account_data` selbst bleibt unverändert; Vermerk und Zusatz laufen als Auslöser in derselben Transaktion und nur, wenn vorher `begin_account_deletion` lief.
 
 ## 3. Ausgelieferte App gegen den neuen Server
@@ -125,7 +129,7 @@ Gemessen: jede Tabelle gefüllt, die auf ein Konto verweist, dann gelöscht und 
 | Server | Stand |
 |---|---|
 | mit den sechs | **gemessen** von `cloud/s-supabase` am echten Stapel: gleiches Endergebnis wie ohne (ALT1, ALT2) |
-| mit den sechs **und B** | **gemessen** von `cloud/s-supabase` am echten Stapel. Alltag der alten App mit der früheren Fassung (`7a2dc01c`); Löschen, Weiternutzen, Registrierung und Rückweg mit `3e475c45` (`5d9f5a73`), alles grün. Die Ergänzung danach (`59860090`: KI-Einwilligung, Einladungen, Kalender-Abo) ist dort **noch nicht** gemessen |
+| mit den sechs **und B** | **gemessen** von `cloud/s-supabase` am echten Stapel. Alltag der alten App mit der früheren Fassung (`7a2dc01c`); Löschen, Weiternutzen, Registrierung und Rückweg mit `3e475c45` (`5d9f5a73`), alles grün. Auch `59860090` (KI-Einwilligung, Einladungen, Kalender-Abo) ist dort grün. **Noch nicht** dort gemessen: das zweite Räumen beim Weiternutzen (`clear_old_grants`) |
 
 Ergebnis dieser Messung, übernommen und nicht selbst wiederholt:
 

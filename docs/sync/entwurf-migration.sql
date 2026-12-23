@@ -206,6 +206,30 @@ $$;
 revoke execute on function public.begin_account_deletion(uuid) from public, anon, authenticated;
 grant execute on function public.begin_account_deletion(uuid) to service_role;
 
+-- Nach «Konto weiter nutzen» darf keine alte Zusage und keine alte Freigabe wieder gelten. Läuft beim Löschen und noch
+-- einmal beim Weiternutzen: Was ein offenes Fenster während der Sperre schrieb, zählt auch nicht. Geltende Einwilligungen
+-- fallen, ein Widerruf bleibt: Andere Geräte räumen erst, wenn sie ihn sehen.
+create or replace function public.clear_old_grants(p_user_id uuid)
+returns void
+language plpgsql security definer set search_path = ''
+as $$
+begin
+  delete from public.sensitive_consents c where c.user_id = p_user_id and c.withdrawn_at is null;
+  delete from public.ai_consents c where c.user_id = p_user_id and c.withdrawn_at is null;
+  -- Offene Einladungen ins eigene Team: Wer sie später annimmt, sähe den neuen Bestand.
+  delete from public.team_invites i using public.teams t
+   where t.id = i.team_id and t.owner_id = p_user_id and i.accepted_at is null;
+  -- Kalender-Abo: enthält Angaben aus dem Bestand und ist über seine Adresse ohne Anmeldung lesbar.
+  delete from public.calendar_feeds f where f.user_id = p_user_id;
+  delete from public.health_connections h where h.user_id = p_user_id;
+  -- Termine für Erinnerungen, aus dem Bestand gerechnet. Die Anmeldung der Geräte bleibt.
+  delete from public.push_due d where d.user_id = p_user_id;
+  delete from public.push_agenda d where d.user_id = p_user_id;
+  delete from public.push_training d where d.user_id = p_user_id;
+end;
+$$;
+revoke execute on function public.clear_old_grants(uuid) from public, anon, authenticated;
+
 -- In derselben Transaktion wie das Löschen, ohne `delete_account_data` anzufassen: Mit der Konto- oder Profilzeile sind
 -- die Daten weg. Kam «Konto weiter nutzen» dazwischen, gilt die Löschung, und es wird noch einmal gefragt.
 create or replace function public.note_data_deleted()
@@ -214,22 +238,7 @@ language plpgsql security definer set search_path = ''
 as $$
 begin
   update public.account_deletions a set data_deleted_at = clock_timestamp(), resumed_at = null where a.user_id = old.id;
-  -- Nur bei einer begonnenen Löschung. Nach «Konto weiter nutzen» darf keine alte Zusage und keine alte Freigabe
-  -- wieder gelten. Geltende Einwilligungen fallen, ein Widerruf bleibt: Andere Geräte räumen erst, wenn sie ihn sehen.
-  if found then
-    delete from public.sensitive_consents c where c.user_id = old.id and c.withdrawn_at is null;
-    delete from public.ai_consents c where c.user_id = old.id and c.withdrawn_at is null;
-    -- Offene Einladungen ins eigene Team: Wer sie später annimmt, sähe den neuen Bestand.
-    delete from public.team_invites i using public.teams t
-     where t.id = i.team_id and t.owner_id = old.id and i.accepted_at is null;
-    -- Kalender-Abo: enthält Angaben aus dem Bestand und ist über seine Adresse ohne Anmeldung lesbar.
-    delete from public.calendar_feeds f where f.user_id = old.id;
-    delete from public.health_connections h where h.user_id = old.id;
-    -- Termine für Erinnerungen, aus dem Bestand gerechnet. Die Anmeldung der Geräte bleibt.
-    delete from public.push_due d where d.user_id = old.id;
-    delete from public.push_agenda d where d.user_id = old.id;
-    delete from public.push_training d where d.user_id = old.id;
-  end if;
+  if found then perform public.clear_old_grants(old.id); end if;  -- nur bei einer begonnenen Löschung
   return null;
 end;
 $$;
@@ -283,11 +292,13 @@ as $$ select a.data_deleted_at from public.account_deletions a where a.user_id =
 create or replace function public.resume_account() returns void
 language plpgsql volatile security definer set search_path = ''
 as $$
-declare v_id uuid := auth.uid();
+declare v_id uuid := auth.uid(); v_deleted timestamptz;
 begin
   -- Zuerst die Vermerkzeile: Läuft das Löschen gerade, wartet dieser Aufruf sein Ende ab.
-  update public.account_deletions a set resumed_at = now() where a.user_id = v_id and a.resumed_at is null;
+  update public.account_deletions a set resumed_at = now() where a.user_id = v_id and a.resumed_at is null
+    returning a.data_deleted_at into v_deleted;
   if not found then return; end if;
+  if v_deleted is not null then perform public.clear_old_grants(v_id); end if;  -- sonst sind die Daten noch da
   perform public.ensure_account_rows(u.id, u.raw_user_meta_data) from auth.users u where u.id = v_id;
 end;
 $$;
@@ -299,7 +310,8 @@ grant execute on function public.my_account_deletion(), public.my_data_deleted_a
 --                                                                -- shared_checkins, plan_assignments, sync_revisions, calendar_feeds
 --   drop trigger accounts_data_deleted on public.accounts;  drop trigger profiles_data_deleted on public.profiles;
 --   20261222120000 noch einmal ausführen (setzt handle_new_user zurück), dann:
---   drop function public.ensure_account_rows(uuid, jsonb), public.note_data_deleted(), public.my_data_deleted_at();
+--   drop function public.ensure_account_rows(uuid, jsonb), public.note_data_deleted(), public.clear_old_grants(uuid),
+--                 public.my_data_deleted_at();
 --   drop function public.begin_account_deletion(uuid), public.my_account_deletion(), public.resume_account(),
 --                 public.refuse_deleted_account(), public.refuse_if_deleted(uuid);
 --   drop table public.account_deletions;

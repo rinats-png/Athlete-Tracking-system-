@@ -79,6 +79,28 @@ Gegenprobe: vier absichtlich kaputte Fassungen, der Prüfer findet jede. Zweite 
 - Übrige Kernfälle wie vorher; alte App im Wechsel mit der neuen.
 - Der echte Stapel. Vorher heisst nichts davon abgenommen.
 
+## Nachtrag nach dem Gegenlesen (`bb8f7f95`, T1 bis T5)
+
+Der Kern hält auch im Modell der Fremdprüfung (neun Schritte). Die folgenden Regeln sind **Entwurf, nicht gerechnet**. Der Server darf laut Betreiberauftrag vom 23.12., 19:00, dazugehören.
+
+| Nr. | Regel |
+|---|---|
+| T1 | Regel 3 und 4 gelten so: Abgelöst wird, was beim **Beginn der Eingabe** oder beim Öffnen der Frage sichtbar war. Der Bildschirm merkt sich je Feld die Kennungen und gibt sie beim Speichern mit. Kam inzwischen etwas dazu, bleibt es stehen und wird gefragt |
+| T2 | «Nie gesendet» endet mit dem **Versuch**. Der Vermerk wird vor dem Absenden dauerhaft gespeichert. Danach gehört jede abgelöste Kennung in `over` |
+| T3 | Schreibt die alte App eine Zeile ohne Listen, entsteht je Feld ein Eintrag mit der Kennung **aus Zeile, Feld und Revision**. Alle Geräte leiten dieselbe ab, und bei jedem Schreiben ist es eine neue: Das zweite 80 ist damit nicht «schon abgelöst», es wird gefragt |
+| T4 | Dieser abgeleitete Eintrag kommt **immer** dazu, auch wenn der Wert mit einem geltenden übereinstimmt. Gleiche Werte stellen keine Frage, und wer später ändert, löst beide ab |
+| T5 | «Leer» entsteht nur, wenn **dieselbe Zeile** das Feld vorher hatte. In einer neuen Zeile heisst ein fehlendes Feld «nie eingetragen» |
+
+**Was der Server dazu tun sollte:** ein Auslöser an `athlete_series`. Schreibt jemand ohne Kennzeichen über eine Zeile mit Kennzeichen, übernimmt er die alten Listen und legt die abgeleiteten Einträge selbst an. Er kennt die vorige Fassung sicher, ein Gerät nicht
+immer. Damit ginge auch nicht verloren, was die alte App überschreibt, bevor ein neues Gerät es geholt hat. Er darf nichts zurückbringen, was ein Widerruf entfernt hat. Eigene Migration, die sechs geprüften bleiben unverändert.
+
+**Weiter festzulegen:**
+- Kennzeichen des neuen Formats in jeder Zeile, damit «Listen fehlen» eindeutig «alte App» heisst. Ein Widerruf entfernt die Listen seiner Felder und lässt das Kennzeichen stehen.
+- Ein ganz geleerter Tag bleibt als Zeile stehen, zählt aber in keiner Auswertung als erfasst (`isEmptyEntry`).
+- Trainingseinheiten: Hinzufügen und Entfernen als eigene Handlungen, nicht als ganze Liste.
+- Eine zurückgespielte Sicherung legt neue Einträge an.
+- Der Prüfer darf «abgelöst» nicht vom Verfahren übernehmen, sondern muss es aus dem Sichtbaren selbst herleiten.
+
 ## Offen
 
 Ich habe Regel und Prüfer selbst geschrieben. Bitte beides unabhängig gegenlesen lassen, bevor gebaut wird, besonders die Annahme, dass «was hier angezeigt wurde» das ist, was ein Mensch wissentlich ersetzt.
