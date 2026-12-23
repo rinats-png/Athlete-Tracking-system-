@@ -2,7 +2,7 @@ import { PersonName } from './PersonName'
 import { useAthleteNames } from './useAthleteNames'
 import { useDraftMeta } from './useDraftMeta'
 import { SyncParams } from './SyncParams'
-import { draftKeyFor, writeDraftEntry } from './groupDraft'
+import { draftKeyFor, peekDraft, peekMeta, writeDraftEntry, writeMeta, type DraftMeta } from './groupDraft'
 import { hasUnsaved, savedOnly } from './savedOnly'
 import { toAppLocale } from '@/i18n/locales'
 import { formatResultValue } from '@/lib/resultView'
@@ -22,8 +22,10 @@ import { TEST_CATALOG, getTest } from '@/data/testCatalog'
 import { isDay } from '@/domain/validation'
 import { attemptIssues, bestInputIndex, doneOnDay, kioskResult, kioskSupported, MAX_ATTEMPTS, nextOpen, type AttemptInput } from '@/domain/kiosk'
 import { formatInputNumber, formatNumber, readInputNumber } from '@/lib/format'
-import { stationState, testDayFor, testDaysFor, withSkipped } from '@/domain/testDay'
+import { stationState, withSkipped } from '@/domain/testDay'
 import { TestDaySelect } from './TestDaySelect'
+import { LostDay } from './LostDay'
+import { NO_DAY, useStationDay } from './useStationDay'
 import { RosterFilter } from './RosterFilter'
 import { useRosterFilter } from './useRosterFilter'
 import { matchesRoster } from '@/domain/rosterFilter'
@@ -66,16 +68,15 @@ export function KioskScreen() {
   })
   const [selected, setSelected] = useState<string | null>(null)
   const [fields, setFields] = useState(blank)
-  const [testDayId, setTestDayId] = useState(() => params.get('testtag'))
+  // Solange getippt ist, zieht kein neu auftauchender Testtag die Versuche an sich.
+  const { home, setHome, follow, dayPlan, dayPlans, lost, draftKey } = useStationDay(testDays, slug, day, params.get('testtag'), fields.some((f) => f.text.trim() !== ''))
   /** Einmal je Station gewählt, gilt für alle — auch die Wahl vom Testtag; ohne Wahl unbekannt. */
-  const [{ method, variant }, setMeta] = useDraftMeta(draftKeyFor(slug, day, testDayFor(testDays, day, slug, testDayId)?.id))
+  const [{ method, variant }, setMeta] = useDraftMeta(draftKey, lost)
   const setMethod = (next: string | null) => setMeta({ method: next, variant })
   const [flash, setFlash] = useState<string | null>(null)
   const nameOf = useAthleteNames()
 
   const test = slug ? getTest(slug) : undefined
-  const dayPlans = testDaysFor(testDays, day, slug)
-  const dayPlan = testDayFor(testDays, day, slug, testDayId)
   const roster = useMemo(() => {
     return dayPlan ? dayPlan.athleteIds.flatMap((id) => athletes.find((a) => a.id === id && !a.archived) ?? []) : teamRoster(athletes)
   }, [athletes, dayPlan])
@@ -166,6 +167,19 @@ export function KioskScreen() {
     setFlash(null)
   }
 
+  // Der Testtag ist weg: was getippt ist, bleibt stehen, bis jemand entscheidet.
+  const typed = fields.map((f) => f.text.trim()).filter(Boolean).join(' · ')
+  const plainKey = draftKeyFor(slug, day)
+  const plain = lost ? peekMeta(plainKey) : null
+  const unset = (m: DraftMeta) => m.method == null && Object.values(m.variant).every((v) => v == null)
+  const canKeep = !!plain && ((unset(plain) && Object.keys(peekDraft(plainKey)).length === 0) || (plain.method === method && Object.keys({ ...plain.variant, ...variant }).every((k) => (plain.variant[k] ?? null) === (variant[k] ?? null))))
+  const leaveFor = (id: string | null) => {
+    setFields(blank())
+    setSelected(null)
+    setFlash(null)
+    setHome(id)
+  }
+
   const save = () => {
     if (!test || !selectedAthlete || !preview || unreadable.some(Boolean)) return
     const performedAt = new Date(`${day}T12:00:00`).toISOString()
@@ -218,7 +232,7 @@ export function KioskScreen() {
         </Button>
       </header>
 
-      <SyncParams values={{ test: slug || null, tag: isDay(day) ? day : null, testtag: testDayId }} />
+      <SyncParams values={{ test: slug || null, tag: isDay(day) ? day : null, testtag: home }} />
       {storageBlocked && (
         <p role="alert" data-testid="storage-blocked" className="mb-3 rounded-[14px] bg-critical/10 px-3 py-2 text-[14px]">
           {t('storage.blocked')}
@@ -229,7 +243,10 @@ export function KioskScreen() {
         <div className="space-y-3" data-testid="kiosk-setup">
           <label className="block">
             <span className="label-tag">{t('table.test')}</span>
-            <select className="mt-1 h-14 rounded-[14px] border border-line-strong! bg-surface-raised px-3.5 text-[16px] w-full" value={slug} disabled={!isDay(day)} onChange={(e) => setSlug(e.target.value)} data-testid="kiosk-test">
+            <select className="mt-1 h-14 rounded-[14px] border border-line-strong! bg-surface-raised px-3.5 text-[16px] w-full" value={slug} disabled={!isDay(day)} onChange={(e) => {
+              follow(e.target.value, day)
+              setSlug(e.target.value)
+            }} data-testid="kiosk-test">
               <option value="">{t('group.chooseTest')}</option>
               {TEST_CATALOG.filter((e) => kioskSupported(e.slug)).map((e) => (
                 <option key={e.slug} value={e.slug}>{pick(e.name, locale)}</option>
@@ -238,7 +255,10 @@ export function KioskScreen() {
           </label>
           <label className="block">
             <span className="label-tag">{t('group.day')}</span>
-            <input type="date" className="mt-1 h-14 rounded-[14px] border border-line-strong! bg-surface-raised px-3.5 text-[16px] w-full" value={day} onChange={(e) => setDay(e.target.value)} />
+            <input type="date" className="mt-1 h-14 rounded-[14px] border border-line-strong! bg-surface-raised px-3.5 text-[16px] w-full" value={day} onChange={(e) => {
+              follow(slug, e.target.value)
+              setDay(e.target.value)
+            }} />
             {!isDay(day) && <span role="alert" className="mt-1 block text-[13px] text-critical">{t('validation.date')}</span>}
           </label>
           <p className="text-[12px] text-ink-muted">{t('kiosk.supportedNote')}</p>
@@ -249,7 +269,37 @@ export function KioskScreen() {
         <EmptyState heading="h2" title={t('kiosk.unsupportedTitle')} body={t('kiosk.unsupportedBody')} action={<Button asChild variant="primary" size="md"><Link to={`/trainer/gruppentest?test=${slug}&tag=${day}${dayPlan ? `&testtag=${dayPlan.id}` : ''}`}>{t('group.title')}</Link></Button>} />
       )}
 
-      {test && kioskSupported(slug) && (
+      {test && lost && (
+        <>
+          <LostDay
+            slug={slug}
+            deleted={!testDays.some((d) => d.id === home)}
+            open={typed && selectedAthlete ? [{ id: selectedAthlete.id, name: nameOf(selectedAthlete.id), text: `${typed} ${test.primaryUnit}` }] : []}
+            meta={{ method, variant }}
+            others={dayPlans}
+            onChoose={(id) => confirmDiscard() && leaveFor(id)}
+            keepLabel={t(!typed ? 'group.lostGo' : canKeep ? 'group.lostKeep' : 'group.lostOpen')}
+            onKeep={() => {
+              if (canKeep) {
+                writeMeta(plainKey, { method, variant })
+                setHome(NO_DAY)
+              } else if (confirmDiscard()) leaveFor(NO_DAY)
+            }}
+            onDiscard={typed ? () => {
+              if (!window.confirm(t('kiosk.discard'))) return
+              discard()
+              leaveFor(null)
+            } : undefined}
+          />
+          {Object.keys(peekDraft(draftKey)).length > 0 && (
+            <Button asChild variant="ghost" size="sm" className="mt-3 min-h-11">
+              <Link to={`/trainer/gruppentest?test=${slug}&tag=${day}&testtag=${home}`}>{t('group.title')}</Link>
+            </Button>
+          )}
+        </>
+      )}
+
+      {test && !lost && kioskSupported(slug) && (
         <>
           {/* Das Testbild als Band: erkennbar aus der Distanz, ohne Text. */}
           <div className="relative mb-3 h-28 overflow-hidden rounded-[24px]" aria-hidden data-testid="kiosk-photo">
@@ -268,9 +318,9 @@ export function KioskScreen() {
 
           <MaxTestWarning test={test} />
 
-          {!selectedAthlete && dayPlans.length > 1 && (
+          {!selectedAthlete && (dayPlans.length > 1 || (dayPlans.length === 1 && !dayPlan)) && (
             <div className="mb-3">
-              <TestDaySelect days={dayPlans} value={dayPlan!.id} onChange={setTestDayId} />
+              <TestDaySelect days={dayPlans} value={dayPlan?.id ?? NO_DAY} onChange={setHome} />
             </div>
           )}
 

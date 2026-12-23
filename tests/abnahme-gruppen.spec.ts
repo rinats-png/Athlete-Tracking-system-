@@ -209,12 +209,22 @@ test('Gruppentest 250: jeder Wert bei der richtigen Person, doppeltes Speichern 
 
   // Dieselben Werte gleich noch einmal: kein zweiter Eintrag. Anderer Wert: Neuversuch bleibt erhalten.
   await page.getByRole('button', { name: /Nächste Station/ }).click()
+  // Ein weiterer Wert am selben Tag darf eine ausdrückliche Bestätigung verlangen; ohne sie wird sichtbar nichts gespeichert.
+  const nochmal = async () => {
+    const haken = page.getByTestId('group-again')
+    if (!(await haken.count())) return
+    await expect(haken).not.toBeChecked()
+    await expect(page.getByRole('button', { name: /1.*speichern|speichern.*1/i })).toHaveCount(0)
+    await haken.check()
+  }
   await zeilen.nth(0).fill('20,0')
+  await nochmal()
   await page.getByRole('button', { name: /1.*speichern|speichern.*1/i }).click()
   const nach = (await lies(page)).athletes.find((a) => a.id === personen[0].id)!.results.filter((r) => r.testSlug === 'grip_strength')
   expect(nach.length).toBe(1)
   await page.getByRole('button', { name: /Nächste Station/ }).click()
   await zeilen.nth(0).fill('33')
+  await nochmal()
   await page.getByRole('button', { name: /1.*speichern|speichern.*1/i }).click()
   const neuversuch = (await lies(page)).athletes.find((a) => a.id === personen[0].id)!.results.filter((r) => r.testSlug === 'grip_strength')
   expect(neuversuch.map((r) => r.values.gripKg).sort()).toEqual([20, 33])
@@ -301,7 +311,8 @@ type Flaeche = { wo: string; namen: (page: Page) => Promise<string[]> }
 const texte = (page: Page, sel: string) => page.locator(sel).allInnerTexts()
 
 const FLAECHEN: Flaeche[] = [
-  { wo: 'Gruppentest', namen: async (p) => { await geh(p, '/trainer/gruppentest?test=grip_strength'); return texte(p, 'main ul li > span:first-child') } },
+  // Zeilen ausserhalb des Bildes überspringt der Browser (content-visibility); `innerText` ist dort in Firefox und WebKit leer.
+  { wo: 'Gruppentest', namen: async (p) => { await geh(p, '/trainer/gruppentest?test=grip_strength'); return p.locator('main ul li > span:first-child').allTextContents() } },
   { wo: 'Kiosk', namen: async (p) => { await geh(p, '/trainer/kiosk?test=grip_strength'); return texte(p, '[data-testid="kiosk-list"] button > span:first-child') } },
   { wo: 'Testtag neu', namen: async (p) => { await geh(p, '/trainer/testtag'); await p.getByRole('button', { name: 'Testtag anlegen' }).first().click(); return texte(p, 'main label:has(input[type="checkbox"])') } },
   { wo: 'Testtag Anwesenheit', namen: async (p) => { await geh(p, '/trainer/testtag/tag-1'); return texte(p, 'main label:has(input[type="checkbox"])') } },
@@ -360,7 +371,10 @@ async function abgeschnitten(page: Page, sel: string) {
       .filter((e) => /#[0-9A-Z]+/.test(e.textContent ?? ''))
       .map((e) => {
         const t = e.textContent!
-        const knoten = [...document.createTreeWalker(e, NodeFilter.SHOW_TEXT).currentNode.childNodes].find((n) => n.nodeType === 3 && n.textContent!.includes('#')) ?? e.firstChild!
+        // Die Kennung darf in einem eigenen Element stehen.
+        const lauf = document.createTreeWalker(e, NodeFilter.SHOW_TEXT)
+        let knoten = lauf.nextNode()!
+        while (!knoten.textContent!.includes('#')) knoten = lauf.nextNode()!
         const r = document.createRange()
         const ab = knoten.textContent!.indexOf('#')
         r.setStart(knoten, ab)
@@ -483,7 +497,11 @@ test('CSV-Import mit Vorschau geht an die gewählte von zwei gleichnamigen Perso
   const namen = athleteNames(store.athletes, 'ohne Namen')
   await openStore(page, store)
   await geh(page, '/profil/import')
-  await page.locator('main select').first().selectOption({ label: namen.get(b.id)! })
+  // Die Kennung darf vor oder hinter dem Namen stehen; der Eintrag muss eindeutig sein.
+  const [, name, kennung] = /^(.*) (#[A-Z0-9]+)$/s.exec(namen.get(b.id)!)!
+  const eintrag = (await page.locator('main select').first().locator('option').allTextContents()).filter((o) => o.includes(name) && o.includes(kennung))
+  expect(eintrag).toHaveLength(1)
+  await page.locator('main select').first().selectOption({ label: eintrag[0] })
   await page.setInputFiles('input[type="file"]', { name: 'werte.csv', mimeType: 'text/csv', buffer: Buffer.from('Datum;Griffkraft (Handdynamometer)\n01.05.2026;52,5\n') })
   await expect(page.getByText(/1 Wert/).first()).toBeVisible()
   expect((await lies(page)).athletes.flatMap((a) => a.results).filter((r) => r.values.gripKg === 52.5)).toHaveLength(0)

@@ -64,7 +64,7 @@ function Card({ o, picked, missed, onPick }: { o: Occurrence; picked: boolean; m
       aria-pressed={picked}
       data-testid={`cal-session-${s.id}`}
       data-planned={o.planned}
-      className={cn('w-full rounded-md border px-3 py-2 text-left', picked ? 'border-accent bg-accent-quiet' : 'border-line bg-surface-raised', o.done && 'opacity-70', missed && 'border-dashed border-warning')}
+      className={cn('w-full rounded-md border px-3 py-2 text-left', picked ? 'border-accent bg-accent-quiet' : o.done ? 'border-line bg-surface-sunken' : 'border-line bg-surface-raised', missed && 'border-dashed border-warning')}
     >
       <span className="flex items-center gap-2 font-display text-[14px] font-semibold">
         {o.done && <Check size={14} aria-label={t('cal.done')} />}

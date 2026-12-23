@@ -82,7 +82,7 @@ export function CalendarScreen() {
                 aria-label={`${formatDate(d.date, locale)}: ${d.results.length} ${t('calendar.results')}, ${d.due.length} ${t('calendar.due')}`}
                 className={cn(
                   'flex min-h-12 flex-col items-center justify-start gap-1 border-b border-r border-line py-1 text-[13px]',
-                  !d.inMonth && 'text-ink-muted/60',
+                  !d.inMonth && 'text-ink-muted',
                   d.date === todayKey && 'font-semibold',
                   selectedDay === d.date && 'bg-accent-quiet',
                 )}

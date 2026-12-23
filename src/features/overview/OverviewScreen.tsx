@@ -27,7 +27,6 @@ import { formatResultValue } from '@/lib/resultView'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { cn } from '@/lib/utils'
 import { ScoreSummary } from '@/features/shared/ScoreSummary'
-import { RadarProfile } from '@/components/charts/RadarProfile'
 import { ValueCard } from '@/components/signature/ValueCard'
 import { NextTestCard } from '@/components/signature/NextTestCard'
 import { changeReport } from '@/domain/change'
@@ -42,6 +41,8 @@ import { DiaryTodayCard } from './DiaryTodayCard'
 const InsightsSummary = lazy(() => import('@/features/insights/InsightsSummary').then((m) => ({ default: m.InsightsSummary })))
 const ReadinessContextPanel = lazy(() => import('@/features/readiness/ReadinessContextPanel').then((m) => ({ default: m.ReadinessContextPanel })))
 import { pick } from '@/i18n/pick'
+// Das Netz ist Zeichnung, kein erster Text: es kommt nach, sein Platz bleibt frei.
+const RadarProfile = lazy(() => import('@/components/charts/RadarProfile').then((m) => ({ default: m.RadarProfile })))
 
 const Schwerpunkte = lazy(() => import('@/features/profil/Schwerpunkte').then((m) => ({ default: m.Schwerpunkte })))
 
@@ -228,7 +229,9 @@ export function OverviewScreen({ lead }: { /** Hauptkarte direkt unter dem Seite
        * schraffiert; ohne jede belegte Achse steht Text statt einer Form.
        */}
       <Panel className="rise mb-4" data-testid="overview-profile">
-        <RadarProfile axes={axes} mode="population" locale={locale} />
+        <Suspense fallback={<div aria-hidden className={ratedAxes.length > 0 ? 'min-h-80' : 'min-h-28'} />}>
+          <RadarProfile axes={axes} mode="population" locale={locale} />
+        </Suspense>
         <div className="border-t border-line"><ScoreSummary score={score} axes={axes} /></div>
       </Panel>
       {ratedAxes.length > 0 && (
