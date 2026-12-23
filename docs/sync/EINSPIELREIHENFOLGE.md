@@ -125,7 +125,7 @@ Gemessen: jede Tabelle gefüllt, die auf ein Konto verweist, dann gelöscht und 
 | Server | Stand |
 |---|---|
 | mit den sechs | **gemessen** von `cloud/s-supabase` am echten Stapel: gleiches Endergebnis wie ohne (ALT1, ALT2) |
-| mit den sechs **und B** | **gemessen** von `cloud/s-supabase` am echten Stapel (`7a2dc01c`, `tests/real/loeschschutz.real.ts`), aber mit der **früheren** Fassung von B. Die jetzige muss dort noch einmal laufen |
+| mit den sechs **und B** | **gemessen** von `cloud/s-supabase` am echten Stapel. Alltag der alten App mit der früheren Fassung (`7a2dc01c`); Löschen, Weiternutzen, Registrierung und Rückweg mit `3e475c45` (`5d9f5a73`), alles grün. Die Ergänzung danach (`59860090`: KI-Einwilligung, Einladungen, Kalender-Abo) ist dort **noch nicht** gemessen |
 
 Ergebnis dieser Messung, übernommen und nicht selbst wiederholt:
 

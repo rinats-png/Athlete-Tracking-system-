@@ -31,7 +31,7 @@ Die letzten zwei Zeilen zeigen: Weder die fünfte Bedingung noch der gemeinsame 
 
 | nichts | eine Kennung | versch. Felder | derselbe Wert | versch. Werte |
 |---|---|---|---|---|
-| 6 | ≥ 40 | ≥ 40 | läuft noch | läuft noch |
+| 6 | ≥ 40 | ≥ 40 | 14 | 8 |
 
 Angesehen, nicht einzeln nachgestellt: Sie drehen sich um die Antwort «dort» auf einen gelöschten Tag, an dem inzwischen wieder etwas steht, und um das Zurücksetzen auf einen früheren Wert nach einer verlorenen Antwort des Servers. Die 6 sind
 überflüssige Fragen zu einem leeren Tag, kein Verlust.
@@ -57,12 +57,12 @@ nirgends eingespielt, aber geprüft; ob sie dafür noch einmal aufgeht oder eine
 ## Empfehlung
 
 - **Nicht freigeben, und nicht vier Einzelstellen flicken.** Der Versuch flickt genau so und bricht bei sechs Schritten.
-- Je Feld eine **festgehaltene Entscheidung**: neuer Wert und welche Werte er ersetzt, aufbewahrt, bis sie im Konto steht. Das ersetzt die vier Stellen durch eine Regel. Das ist mein Vorschlag, **nicht gebaut und nicht gemessen**.
+- Je Feld eine **festgehaltene Entscheidung**: neuer Wert und welche Werte er ersetzt, aufbewahrt, bis sie im Konto steht. Das ersetzt die vier Stellen durch eine Regel. Ausgearbeitet und gerechnet: [VORSCHLAG-TAGESENTSCHEIDUNG.md](VORSCHLAG-TAGESENTSCHEIDUNG.md). **Damit entfällt K2 samt der Änderung am Server.**
 - Reihenfolge: K2 am Server entscheiden, K1, dann die festgehaltene Entscheidung, danach fünf und sechs Schritte.
 - Dauert das länger als die übrigen Behebungen: ohne Tagesregel ausliefern und die doppelten Kennungen eines Tages als bekannte Lücke nennen. Welcher Weg, entscheidet der Betreiber.
 
 ## Nicht geprüft
 
-- Der Versuch lief nur in der kleinen Welt: zwei Geräte, ein Tag, zwei Felder. Ob die übrigen Kernfälle damit grün bleiben, läuft noch.
+- Der Versuch lief nur in der kleinen Welt: zwei Geräte, ein Tag, zwei Felder. Die übrigen Kernfälle (ohne die Fälle, die einen Browser brauchen): mit dem Versuch keiner neu rot, fünf neu grün.
 - «Alles oder nichts» ist am nachgebauten Server nachgestellt, nicht in SQL.
 - [versuch-tagesregel.patch](versuch-tagesregel.patch) ist ein Messaufbau mit Schaltern über Umgebungsvariablen, **nicht zum Einbau**.
