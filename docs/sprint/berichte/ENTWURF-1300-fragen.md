@@ -19,3 +19,5 @@
 17. `taaa_test` (heute ohne sinnvolle Auswertung): auf Tritte je Intervall umstellen?
 18. Lizenz Taylor 2012 widersprüchlich angegeben: Auskunft beim Verlag, nur nach Freigabe.
 19. Lizenzzeile der Handballstudie 10.1016/j.jsams.2024.11.008 auf der Verlagsseite ansehen: Ist sie frei, sind Werte für Squat Jump und Counter Movement Jump möglich.
+20. Alte Ergebnisse mit unmöglichem Lauftempo oder «0 %» bei 0/0: beim Anzeigen neu ableiten, sonst «nicht berechenbar»; Gespeichertes bleibt unverändert. Empfehlung und vorläufiger Stand.
+21. Alte Gruppenergebnisse ohne Last oder Strecke (18 Tests): sichtbar, aber ohne Vergleich, bis die Angabe nachgetragen ist. Empfehlung und vorläufiger Stand.
