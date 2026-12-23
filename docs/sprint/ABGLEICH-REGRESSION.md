@@ -272,8 +272,14 @@ Beides ist so gewollt (Koordination, 23.12.2026). Der Wortlaut der Hinweise, am 
 - A1: «Laborwerte an (Name): Du hast einen Eintrag gelöscht. Die App konnte ihn nicht einzeln aus der Abschrift
   nehmen und hat darum die ganze Freigabe zurückgezogen. Du kannst neu freigeben.»
 
-Zwei kleine Lücken: Direkt nach dem Neuladen steht kurz «Trainerkonto ohne Namen», bis der Name vom Server da ist.
-Und nach einem Neuladen **ohne Netz** war der Hinweis nicht zu sehen (2 von 2); mit Netz steht er wieder da.
+Drei Lücken am Hinweis, an `3e8bc32d` je 2 von 2 rot. Die Fälle stehen in `tests/real/freigabe-hinweis.real.ts`
+bereit:
+
+| Fall | Was geschieht | Ursache |
+|---|---|---|
+| H1 ohne Netz neu geladen | der Hinweis fehlt | `SharePanel` zeigt ohne Verbindung zum Konto gar nichts (`ready === 'off'`) |
+| H2 Name noch nicht geladen | es steht «Trainerkonto ohne Namen» da | der Ersatztext gilt auch, solange die Liste der Trainer noch unterwegs ist |
+| H3 Gesundheitsbereich zu, weil das Alter nicht passt | der Hinweis fehlt, solange keine andere Freigabe läuft | `SharePanel revokeOnly` zeigt ohne laufende Freigabe nichts. Nach dem Code trifft das auch zu, wenn die Stufe endete (nicht gemessen) |
 
 A2 (nachgehende Uhr) braucht weiter keine Frage: der Widerruf gilt sofort überall.
 
