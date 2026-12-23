@@ -261,8 +261,8 @@ Die Orientierung zählt jetzt 24 «ja», wie selbst gerechnet. Die Gegenproben m
 
 | Mangel | Schwere | Was | Nachstellen |
 |---|---|---|---|
-| BW-5 | mittel, wirkt erst mit dem Profil | Prozentabstände verschiedener Tests derselben Studiengruppe tragen denselben Schlüssel. 5 % beim Sprint und 5 % beim Sprung sind nicht dieselbe Leistung. Im Bestand 13 von 109 Schlüsseln mit Abstand, darunter Kniebeuge, Bankdrücken und Kreuzheben. Bei Abständen gehört der Test in den Schlüssel | `Schlüssel: Prozentabstände …` |
-| BW-6 | gering | Bei 30 bis 49 Personen heisst der Hinweis «Die Quelle erlaubt nur den Abstand zur Mitte der Gruppe», gezeigt werden darf und wird dort kein Abstand | `Hinweise: Unter 50 Personen …` |
+| BW-5 | **behoben in `9f8f55f3`, nachgeprüft**; war mittel | Prozentabstände verschiedener Tests derselben Studiengruppe tragen denselben Schlüssel. 5 % beim Sprint und 5 % beim Sprung sind nicht dieselbe Leistung. Im Bestand 13 von 109 Schlüsseln mit Abstand, darunter Kniebeuge, Bankdrücken und Kreuzheben. Bei Abständen gehört der Test in den Schlüssel | `Schlüssel: Prozentabstände …` |
+| BW-6 | **behoben in `9f8f55f3`, nachgeprüft**; war gering | Bei 30 bis 49 Personen heisst der Hinweis «Die Quelle erlaubt nur den Abstand zur Mitte der Gruppe», gezeigt werden darf und wird dort kein Abstand | `Hinweise: Unter 50 Personen …` |
 
 Die acht Fragen (B15 bis B22), die Ausblendung der vier Punktwerte (B12) und alle Anzeigen sind auf diesem Stand nicht prüfbar.
 
@@ -552,7 +552,48 @@ Die bauende Sitzung hat den neuen Wert herausgenommen, weil die Freigabe des Bet
 
 | Stand | Ergebnis |
 |---|---|
-| Regel allein, `cloud/b-messfehler-regel` `6e8cc14a` | **Nachweis fehlt: Firefox, WebKit** (Lauf 51275120092). Sonst erfüllt: 67 Fälle in Chromium wie erwartet, 12 übersprungen, weil der Wert fehlt. Selbst nachgerechnet statt abgeleitet: 161 Tests, 4899 Reihen, nur `burpee_test_3min` und `ift_30_15` verlieren ihr Urteil bei der 3. und 4. Messung, **kein Test bekommt eines**. Beide zeigen in 8 Sprachen bei 320 px «Noch offen» mit Grund, Burpees auch ohne Netz; der Speicher bleibt unverändert |
+| Regel allein, `cloud/b-messfehler-regel` `6e8cc14a` | **Abnahmefähig** (Nachtrag 07:55 UTC). Firefox und WebKit mit Lauf 51275120092 nachgeholt, siehe unten. 67 Fälle in Chromium wie erwartet, 12 übersprungen, weil der Wert fehlt. Selbst nachgerechnet statt abgeleitet: 161 Tests, 4899 Reihen, nur `burpee_test_3min` und `ift_30_15` verlieren ihr Urteil bei der 3. und 4. Messung, **kein Test bekommt eines**. Beide zeigen in 8 Sprachen bei 320 px «Noch offen» mit Grund, Burpees auch ohne Netz; der Speicher bleibt unverändert |
 | Neuer Wert, `cloud/b-messfehler-wert` `e39ef2c4` | **Nicht abnahmefähig.** Programm gleich wie `51bb8b28`; MF-1 bis MF-5 offen, Freigabe des Betreibers fehlt |
 
 M2 greift bei der Regel allein nicht: Kein Eintrag im Bestand kann gelten, also gibt es keine Angabe, deren Nachtragen helfen würde. Vor der Übernahme des Werts muss die Anzeige stehen. MF-2 (Prüferwechsel) betrifft die Regel, hat ohne den Wert aber keine Folge.
+
+## Stand 23.12., 07:55 UTC: A25 in allen Browsern, A19 geprüft
+
+### A25, Regel allein: Browserlauf 51275120092
+
+WebKit 34 bestanden, 18 übersprungen (neuer Wert fehlt auf diesem Stand). Firefox 33 bestanden, 18 übersprungen, einer erst im zweiten Anlauf: «ohne Netz: Burpees» lief beim Neuladen in die Zeitgrenze von 30 s, der zweite Anlauf brauchte 23,8 s. Es war die Zeitgrenze, keine falsche Aussage; warum das Neuladen dort so lange dauert, ist nicht geklärt.
+
+### A18: BW-5 und BW-6 nachgeprüft
+
+Beide behoben. 14 von 14 Fällen grün; nimmt man die Behebung zurück, werden genau die zwei zugehörigen rot.
+**Berichtigung:** Mein Fall zu BW-5 trug einen falschen Feldnamen (`heightCm` statt `jumpHeightCm`) und war deshalb bisher aus dem falschen Grund rot. Der Mangel selbst bestand, das zeigt der berichtigte Fall auf der alten Fassung.
+
+### A19 Entwicklung und Ziel (`cloud/b-entwicklung` `afcbef16`)
+
+**Nicht abnahmefähig** (EN-1, EN-2). Dazu fehlen Firefox und WebKit. Eigene Fälle: `cloud/s-abnahme-entwicklung` `303ca824`, `tests/abnahme-ziel.spec.ts`. Mit sechs Dateien des Erbauers zusammen 178 wie erwartet.
+
+| Kriterium | Ergebnis |
+|---|---|
+| D1, D6 | erfüllt für das Ziel: knapp erreicht heisst «Der Abstand zum Ziel ist kleiner als deine Schwankung», jenseits der Grenze nicht mehr, ohne bekannten Messfehler «noch nicht zu sagen» |
+| D2, D5 | erfüllt: alle Tests im Katalog, je 15 Zufallsreihen, Anteil, Rest und «erreicht» selbst gerechnet, beide Richtungen |
+| D3 | Rechnung erfüllt, Folge nicht: EN-1 |
+| D4 | erfüllt: Nachtrag, Löschung, spätere Messungen zählen nicht mit. Gleicher Tag beim Ziel nicht eigens geprüft |
+| D7 | kein Fremdvergleich im Ziel; einen Test für Körpergewicht oder Umsatz habe ich im Katalog nicht gefunden |
+| D8 | «Wie es weitergeht» enthält keine Vorhersage, keine Trainingsempfehlung und ohne eigene Angabe keinen Abstand, in 8 Sprachen |
+| D9 | nicht erfüllt: EN-2, EN-3. Im Bericht steht kein Ziel |
+| D10 | Abgleich und Trennung je Athlet hier **nicht geprüft** |
+| Bedienung | 8 Sprachen bei 320 px, hell und dunkel, axe ohne Fund, ohne Netz nach Neuladen, Zeitziel 1:09,85 bleibt genau |
+
+| Mangel | Schwere | Was | Nachstellen |
+|---|---|---|---|
+| EN-1 | mittel | Eine einzige je anders erfasste Messung desselben Tests nimmt «erreicht» für immer weg, auch ein Vermerk «Wind», ein Abbruch oder ein alter Wert ohne Verfahren. Der Balken läuft bis 99 % und verschwindet beim Erreichen. Auch der Wettkampfausblick lässt das Ziel dann weg | Griffkraft: 40 kg ohne Verfahren, danach fünf Messungen mit Verfahren bis 52 kg, Ziel 50 |
+| EN-2 | mittel, **neu in diesem Zweig** | Rest einer Laufstrecke in Zentimetern: «2.805 m, noch 500 cm». Integration: «noch 5,00 m» | Cooper-Test 2700, 2800, Ziel 2805 |
+| EN-3 | gering, **neu in diesem Zweig** | Ziel und Rest werden gerundet: Ziel 2810,5 m steht als «2.811 m»; bei 49,96 von 50 kg steht «noch 0,0 kg», obwohl nicht erreicht. Integration zeigt zwei Nachkommastellen | Griffkraft 40, 49,96, Ziel 50 |
+
+Ursache von EN-2 und EN-3: `GoalBlock.tsx:47` formatiert mit `formatDifference` und übergibt die Differenz selbst als Bezugswert.
+
+**Geänderte Erwartung A-45/46: richtig.** Erfüllt schon der Ausgangswert das Ziel, gibt es keine Strecke, und 100 % wäre ein Fortschritt, den es nicht gab (D5). Selbst nachgerechnet, nicht aus dem Fall des Erbauers.
+
+**Quer-Rollen bei doppelter Schrift:** bestätigt, 353 px bei 320 und 393 px bei 390. Auf der Integration gleich, also nicht aus diesem Zweig. Ziel- und Ausblickblock ragen nicht heraus.
+
+Sieben Gegenproben. Sechs wurden sofort rot (Prozent trotz erfülltem Ausgangswert, Richtung vergessen, falscher Ausgangspunkt, immer «gesichert», spätere Messungen mitgezählt, BW-5/6 zurückgenommen). «100 % vor dem Ziel» blieb zuerst grün; der Fall ist ergänzt und jetzt rot.
