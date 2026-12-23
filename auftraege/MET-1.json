@@ -21,10 +21,10 @@
  "wer": "Methoden 2",
  "angelegt": "2026-12-23T17:46Z",
  "seit": "2026-12-23T17:53Z",
- "aktiv": "2026-12-23T20:42Z",
+ "aktiv": "2026-12-23T21:13Z",
  "uebergaben": 2,
  "verdichtungen": 1,
- "ergebnis": "Dritte Gegenprüfung behoben (083fdbea): Haken ohne starren Termin, beim Sichern verbraucht. 366 bestanden/57 übersprungen samt G1-G7, Plan an 94/5. Nicht abgenommen.",
+ "ergebnis": "2c5d45fe: released an 17/20 zurückgenommen (Studienprotokoll, nur Vorschau). Vorschau 452/67 übersprungen, Empfehlungen aus 417/102, 0 Fehler. Sperrlogik wie 083fdbea (vierte Gegenprüfung ja).",
  "gleich": 0,
- "commit": "083fdbea"
+ "commit": "2c5d45fe"
 }
