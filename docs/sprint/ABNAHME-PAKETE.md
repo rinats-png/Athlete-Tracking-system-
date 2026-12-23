@@ -894,3 +894,24 @@ Die Erwartung zu Strain in T3 war falsch (764 aus der gerundeten Monotonie); ric
 | RS-2 | gering | Verlauf, Testverlauf und Testdetails zeigen das Viertel ohne den Hinweis, dass die Einordnung von damals nicht mehr gilt | Kniebeuge 180 kg mit dem alten Nachweis, `/verlauf` |
 | VB-1 | gering | «Ohne Aufwärmen: Die Anleitung nennt keins.» lässt sich als Aufforderung lesen; betrifft 27 meist maximale Tests | `/tests/special_judo_fitness_test/details` |
 | RT-3 | gering | «Strain = Wochenlast × Monotonie» ergibt mit den gezeigten Zahlen 764 statt 768; dass ungerundet gerechnet wird, steht nirgends | Woche 300, 0, 480, 0, 200, 0, 0 auf `/belastung` |
+
+## Stand 23.12., 17:35 UTC: Kalendertage, K3-1, Browser für A08, A14 und A20
+
+**D-26, Intervallvorschlag nach Kalendertagen** (`cloud/regression-2212` `0936cf63`, Fall `abnahme-kalendertage` auf `cloud/s-abnahme-kalender` `d362f23a`): in Ordnung.
+Zehn Verläufe je in Berlin, New York, Auckland, Kiritimati und UTC, Messungen um 23:50 und 00:10, über die Umstellungen; Sollwerte von Hand. Mit dem alten Code
+alle fünf Zonen rot. **Prüffälle in Ortszeit** (`1d7f0a25`): keiner schwächer. Mit dem Fehler «UTC-Tag statt Ortstag» finden alte und neue Fassung in UTC dasselbe, in
+Kiritimati werden nur die neuen verlässlich rot. Die vier Dateien komplett in UTC und Berlin, in den anderen Zonen nur die geänderten Fälle.
+
+**K3-1** (`cloud/b-k3-basis` `9c8113bd`): der gemeldete Fall ist behoben, 8 Sprachen vorhanden. Rest K3-1a.
+
+**Browserlauf 51381045259**: Designstand Teile 2 bis 4 und Testvorbereitung in Firefox und WebKit ohne roten Fall (WebKit 2, Firefox 1 übersprungen). Damit sind auch die drei
+offenen Breitenmessungen in WebKit erledigt, und A08, A14 und das Profil (P1 bis P8, P10) haben ihren Browsernachweis. RS-1 in Firefox: 11 grün, 1 rot
+(`abnahme-zwoelf-wochen`, `NS_ERROR_FAILURE` beim Seitenwechsel, Ursache offen); WebKit läuft noch.
+
+**VB-1** ist auf `cloud/basis-12` im Text behoben («Aufwärmen nicht eingerechnet: Die Anleitung nennt keins.», 8 Sprachen gelesen, nicht im Browser).
+
+| Mangel | Schwere | Was | Nachstellen |
+|---|---|---|---|
+| K3-1a | gering | Eine Messung mit Gesamtwert, aber ohne die Kennzahl der Achse gilt auf `/analyse` als «noch nicht gemessen», in Bericht und Hinweisen nicht | Judo, nur Griffkraft 45 kg ohne Körpergewicht; `tests/abnahme-achse-ohne-wert.spec.ts` auf `cloud/s-abnahme-k3-2`. Ob die Eingabe das zulässt, ist nicht geprüft |
+
+Ladezeit und Probelauf: [ABNAHME-G.md](ABNAHME-G.md).

@@ -93,7 +93,9 @@ jobs:
       - name: Platzhalter-Server in der Inhaltsrichtlinie
         # Der Bau zeigt auf einen Server, den es nicht gibt; die Richtlinie nennt den echten. Ohne diese Zeile meldet
         # jede Seite einen Verstoss, der nur vom Prüfbau kommt. Alles andere in der Richtlinie bleibt, wie es ausgeliefert wird.
-        run: sed -i -E 's#[a-z]{20}\.supabase\.co#kydon-pruefung-platzhalter.supabase.co#g' /tmp/neu/_headers /tmp/alt/_headers
+        # Die Prüffälle vergleichen mit public/_headers und nennen den Server beim Namen, darum derselbe Austausch im Auscheckstand.
+        run: |
+          sed -i -E 's#[a-z]{20}(\\?\.supabase)#kydon-pruefung-platzhalter\1#g' /tmp/neu/_headers /tmp/alt/_headers public/_headers tests/auslieferung*.ts
       - name: Lighthouse
         run: |
           mkdir -p /tmp/lh && (cd /tmp/lh && npm init -y >/dev/null && npm i --ignore-scripts lighthouse@13.9.1 >/dev/null)

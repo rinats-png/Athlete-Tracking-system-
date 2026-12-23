@@ -76,7 +76,7 @@ Belege: Quelltext und Prüffälle in diesem Repository, Prüfberichte in [docs/a
 Eine Zeile wird nur mit Belegpfad (Commit, Prüfdatei, Berichtstelle) umgestellt. «Abnahme: ja» braucht die Prüfung durch eine Instanz,
 die den Code nicht selbst geschrieben hat; KI-Prüfungen werden als solche gekennzeichnet, eine menschliche Fachabnahme wird nicht behauptet.
 
-## 7. Stand je Arbeitspaket (23.12.2026, 14:35 UTC)
+## 7. Stand je Arbeitspaket (23.12.2026, 17:35 UTC)
 
 Von der Sitzung «Unabhängige Abnahme», die nichts davon gebaut hat. KI-Prüfung, keine menschliche Abnahme. Einzelbelege: [docs/sprint/ABNAHME-PAKETE.md](docs/sprint/ABNAHME-PAKETE.md).
 **Abgenommen ist kein Paket.** «Commit» ist der Stand, an dem zuletzt geprüft wurde; `3bb37487` ist `cloud/integration`.
@@ -94,13 +94,13 @@ zwölf Wochen Verlauf, zwölf KI-Pilotrollen und der Abschlussbericht. Danach st
 | A05 | Referenzschema und Auswahl | **abnahmefähig** | `3bb37487` | G |
 | A06 | Prüfung der Bewertungsengine | **abnahmefähig** | `3bb37487` | G. Einschränkung: Die drei Läufe müssen zusammen laufen, 1 von 18 Fehlern bleibt unerkannt |
 | A07 | Kraftdreikampf-Referenzen | **abnahmefähig** auf dem Designstand | `6a978527` | Integration des Designstands (in `3bb37487` steht A07-1 noch), G. Firefox und WebKit liegen vor (Lauf 51356329302) |
-| A08 | Testanleitungen | **Mangel behoben, Nachweis fehlt** | `e9ca700a` | A08-4 und A08-12 behoben auf `cloud/b-testvorbereitung-2`, dort VB-1 (gering); Integration; Firefox und WebKit auf diesem Stand; Abgleich mit den Originalquellen; G |
+| A08 | Testanleitungen | **Mangel behoben, Nachweis fehlt** | `e9ca700a` | A08-4 und A08-12 behoben auf `cloud/b-testvorbereitung-2`, VB-1 seit `cloud/basis-12` im Text behoben; Integration; Abgleich mit den Originalquellen; G. Firefox und WebKit liegen vor (Lauf 51381045259) |
 | A09 | Formvorhersage | **abnahmefähig** | `3bb37487` | G |
 | A10 | Trainingsfehler T1 bis T13 | **abnahmefähig** | `3bb37487` | G |
 | A11 | CSV-Formelschutz | **abnahmefähig** | `3bb37487` | G. Einschränkung: nicht in Excel geöffnet |
 | A12 | Speicher der Videoanalyse | **extern blockiert** | `3bb37487` | Messung am echten Telefon; G |
 | A13 | Gruppen bis 250 | **Mangel** | `3bb37487` | A13-2 (Leerzeichen, zerlegtes «ü») und A13-4 (vier Ansichten ohne Suche und Filter) beheben; Firefox und WebKit (Lauf 51356329302); Trainerteam über den Server; G |
-| A14 | Barrierefreiheit aller Seiten | **Mangel** | `6a978527` | A14-1, A14-2, A14-3 (a und b), A14-4, A14-12 beheben; Integration des Designstands (dort behoben: A14-5 bis A14-10, A14-14, A14-16); Firefox und WebKit (Lauf 51356329302); echter Bildschirmleser; G |
+| A14 | Barrierefreiheit aller Seiten | **Mangel** | `6a978527` | A14-1, A14-2, A14-3 (a und b), A14-4, A14-12 beheben; Integration des Designstands (dort behoben: A14-5 bis A14-10, A14-14, A14-16); echter Bildschirmleser; G. Firefox und WebKit liegen vor (Lauf 51381045259) |
 | A15 | Abgestufte Vergleichsgruppen | **Mangel (gering)** | `38820c8e` | VG-1 (Bericht erklärt eine Schätzung, die es nicht mehr gibt) und VG-2 (fünf Vergleichsspalten der CSV-Datei bleiben leer) beheben; Integration; G. Firefox und WebKit liegen vor (Lauf 51348443600) |
 | A16 | Athleteneinladung | **nicht geprüft** | kein Stand | Bau, dann alle Kriterien samt zwei Konten am lokalen Stack; G |
 | A17 | Schutzregeln | **extern blockiert** | `3bb37487` | Fachprüfung durch einen Menschen; G. Technisch alle 19 Kriterien belegt |
