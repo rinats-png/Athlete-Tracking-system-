@@ -7,6 +7,7 @@ Grundlage: [Betreiberentscheidungen 23.12., Abschnitt 2](masterauftraege/08-BETR
 |---|---|
 | `src/domain/evaluation.ts` | Schnittstelle: `evaluateResult()` liefert je Ergebnis alle fünf Auswertungen |
 | [forschung/AUSWERTUNGSARTEN.md](forschung/AUSWERTUNGSARTEN.md) | alle 161 Tests mal fünf Arten mit Grund und Quelle, erzeugt mit `npm run status:auswertungen -- --stand` |
+| `src/domain/rankDisplay.ts` | wie genau ein Platz gezeigt wird; `RANK_RULE` stellt zwischen «nur Marken» und «gerechneter Rang mit Bereich» um |
 | `docs/forschung/auswertungsarten.json` | fachliche Zuordnungen, die der Code nicht hergibt |
 | [forschung/GRUPPENSTATISTIK.md](forschung/GRUPPENSTATISTIK.md) | Unsicherheit je Gruppengrösse |
 | `tests/bewertungsarten.spec.ts` | Prüffälle je Art; einer bricht ab, wenn die Übersicht veraltet ist |
@@ -43,7 +44,7 @@ Aus dem Skript. Ein Test kann mehrere Arten tragen, die Zeilen ergeben zusammen 
 |---|---|---|---|---|
 | Norm | 0 | 15 | 141 | 5 |
 | Empirisch | 3 | 10 | 143 | 5 |
-| Orientierung | 24 | 40 | 92 | 5 |
+| Orientierung | 24 | 38 | 94 | 5 |
 | Entwicklung | 88 | 72 | 0 | 1 |
 | Ziel | 88 | 72 | 0 | 1 |
 
@@ -53,9 +54,9 @@ Ohne sinnvolle Auswertung ist **1** Test (`taaa_test`). Für 134 Tests gibt es h
 - **ja** heisst: für mindestens eine passende Person heute möglich, mit einer passenden Messung nachgerechnet.
 - **bedingt** bei Norm, Empirisch und Orientierung: Quelle vorhanden, noch nicht eingebaut oder mit offener Bedingung. Bei Entwicklung und Ziel: möglich, wenn Gerät, Vorgabe oder Aufbau gleich bleiben.
 - Die ursprünglich 47 bedingten Orientierungen sind einzeln gegen den Bestand geprüft (Register, `BEDARF-98.md`, Verzeichnis der Datensätze; Originalarbeiten nicht neu gelesen).
-  Sieben sind jetzt «nein», weil es keine passenden Werte oder zu wenige Personen gibt oder dagegen entschieden ist: `cooper_12min`, `threshold_run_30min`, `ksat_karate`, `taikt_kick_test`,
-  `marathon_finish_time`, `hr_recovery_60s`, `fencing_endurance_test`. Bei den übrigen 40 nennt die Übersicht, was fehlt: Festlegung in der App 18, Auskunft 8, Rechte 7, Volltext 6, Rohdaten 1.
-  Die Gegenprüfung durch die Sitzung Referenzen steht aus.
+  Neun sind jetzt «nein», weil es keine passenden Werte oder zu wenige Personen gibt oder dagegen entschieden ist: `cooper_12min`, `threshold_run_30min`, `ksat_karate`, `taikt_kick_test`,
+  `marathon_finish_time`, `hr_recovery_60s`, `fencing_endurance_test`, `jjapt`, `special_wrestling_fitness_test`. Bei den übrigen 38 nennt die Übersicht, was fehlt: Festlegung in der App 15, Auskunft 8, Rechte 7, Volltext 7, Rohdaten 1.
+  Die Sitzung Referenzen hat zwölf davon mit ihren Akten abgeglichen (die neun gestrichenen, dazu `repeated_sprint_ability`, `special_judo_fitness_test`, `bosco_jump_60s`), die übrigen 35 nicht. Das ist keine fachliche Freigabe.
 
 ## Warum zurzeit keine Gruppe eine Einstufung ergibt
 
@@ -90,9 +91,9 @@ Der Vorschlag B für diese 23 Gruppen ist also strittig und braucht eine fachlic
 
 | Punkt | Wartet auf |
 |---|---|
-| 40 bedingte und 7 gestrichene Orientierungen gegenprüfen | Sitzung Referenzen |
+| 35 bedingte Orientierungen sind nur vom Erbauer geprüft | Sitzung Referenzen oder fachliche Prüfung |
 | Sollen die 54 Studiengruppen das Viertel in Worten nennen? | Betreiber |
-| Rang zwischen den Marken ab 200 Personen: «P62» oder nur «zwischen P50 und P75»? Die Schnittstelle zeigt bis dahin nur den Bereich, die vorhandene Vergleichszeile (`BenchmarkRow.tsx`) bei Orientierungen noch den Rang | Betreiber, danach Bereich C |
+| Rang zwischen den Marken ab 200 Personen: «P62» oder nur «zwischen P50 und P75»? Die Schnittstelle zeigt bis dahin nur den Bereich, die vorhandene Vergleichszeile (`BenchmarkRow.tsx`) bei Orientierungen noch den Rang | Betreiber; danach stellt Bereich A `RANK_RULE` ein und schliesst `BenchmarkRow.tsx` an |
 | Tomkinson als Norm: simulierte Daten zulässig? Zweite Hand und Gerät verlangen? | Betreiber, fachliche Prüfung |
 | 23 Gruppen von C nach B | Betreiber, fachliche Prüfung |
 | `taaa_test` auf Tritte je Intervall umstellen (Schemaänderung) | Betreiber |

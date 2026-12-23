@@ -5,6 +5,7 @@ import { TEST_CATALOG } from '../src/data/testCatalog'
 import { REFERENCES } from '../src/data/references'
 import type { ReferenceEntry } from '../src/data/referenceModel'
 import { COMPARISON_LIMITS, comparisonKindsOf, comparisonLimitKey, evaluateResult, evaluationGapKey, kindOfEntry, rankInterval, UNDEFINED_MEASURE, type ComparisonEvaluation, type EvaluationOptions } from '../src/domain/evaluation'
+import { shownRank } from '../src/domain/rankDisplay'
 import type { RatingContext } from '../src/domain/referenceSelection'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { withReference } from './referenceFixture'
@@ -159,6 +160,27 @@ test.describe('Gründe, wenn ein Vergleich fehlt', () => {
 })
 
 test.describe('Rangunsicherheit', () => {
+  test('beide Fassungen des Rangs: nur Marken, oder gerechnet mit Bereich', () => {
+    const rang = (n: number, zeit: number, over: Partial<ReferenceEntry> = {}) => {
+      const e = mit({ orientationOnly: true, source: quelle(n), ...over }, zeit)
+      const { comparison } = erste(e.orientation)
+      return [shownRank(comparison, 'marks'), shownRank(comparison, 'computed')] as const
+    }
+    const [marken, gerechnet] = rang(400, 4.5)
+    expect(marken).toEqual({ percentile: null, interval: null, range: { from: 50, to: 75 } })
+    expect(gerechnet.percentile).toBeCloseTo(62.5, 5)
+    expect(gerechnet.interval).toEqual(rankInterval(gerechnet.percentile!, 400))
+    expect(gerechnet.range).toBeNull()
+    // Wo die Quelle oder die Grösse keinen Rang trägt, sagen beide dasselbe.
+    for (const [n, zeit] of [[400, 4.6], [400, 3.9], [150, 4.5], [60, 4.5], [40, 4.5]] as const) {
+      const [a, b] = rang(n, zeit)
+      expect(a, `${n} ${zeit}`).toEqual(b)
+      if (n < 200) expect(b.percentile, `${n}`).toBeNull()
+    }
+    const [, mittel] = rang(400, 4.5, { method: 'mean', values: undefined, percentileAnchors: undefined, mean: 4.6, sd: 0.2 })
+    expect(mittel).toEqual({ percentile: null, interval: null, range: null })
+  })
+
   test('Wilson-Intervall gegen von Hand gerechnete Werte', () => {
     // n = 400, P50: 50 ± 1,96·√(0,25/400 + 3,8416/640000)/(1 + 3,8416/400) = 50 ± 4,876
     const [a, b] = rankInterval(50, 400)

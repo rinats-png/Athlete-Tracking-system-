@@ -50,8 +50,10 @@
     "ksat_karate": "Nur sechs Personen veröffentlicht, gezeigt wird erst ab 30 (BEDARF-98.md, Rang 85)",
     "taikt_kick_test": "Nur 22 Personen veröffentlicht, gezeigt wird erst ab 30 (BEDARF-98.md, Rang 86)",
     "marathon_finish_time": "Entschieden: Wettkampfergebnis, kein Testwert (BEDARF-98.md, Rang 62)",
-    "hr_recovery_60s": "Für die Intervallbelastung der App gibt es keine Referenzwerte (teststatus.json)",
-    "fencing_endurance_test": "Die Quellen beschreiben ein Stufenprotokoll, aber keine verwendbaren Vergleichswerte; die App legt kein Stufenprotokoll fest (teststatus.json)"
+    "hr_recovery_60s": "Für die Intervallbelastung der App gibt es keine Referenzwerte. Freie Mittelwerte nur nach dem Bruce-Laufbandtest, ohne Personenzahl der Teilgruppe",
+    "fencing_endurance_test": "Für die App-Fassung ohne Stufen passt keine Quelle. Werte deutscher Kaderfechter (Ulmer Fassung) stehen nicht unter freier Lizenz, die polnische Fassung nennt den Signaltakt nicht. Neu prüfen, sobald die App ein Stufenprotokoll festlegt",
+    "jjapt": "Grösste veröffentlichte Gruppe 25 Personen, gezeigt wird erst ab 30; dazu anderes Protokoll (5 × 1 min)",
+    "special_wrestling_fitness_test": "Grösste veröffentlichte Gruppe 26 Personen, gezeigt wird erst ab 30; alle mit Puppe gemessen"
   },
   "orientierung_bedarf": {
     "Variante oder Angabe in der App festlegen": [
@@ -69,10 +71,7 @@
       "shuttle_4x10m",
       "single_leg_hop",
       "fv_profile_jump",
-      "taaa_test",
-      "special_wrestling_fitness_test",
-      "jjapt",
-      "repeated_sprint_ability"
+      "taaa_test"
     ],
     "Auskunft: Die Quelle lässt eine nötige Angabe offen": [
       "shuttle_5_10_5",
@@ -99,7 +98,8 @@
       "run_3min_all_out",
       "run_5min_mas",
       "trunk_peak_torque",
-      "bosco_jump_60s"
+      "bosco_jump_60s",
+      "repeated_sprint_ability"
     ],
     "Rohdaten prüfen": [
       "run_1000m"
