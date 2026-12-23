@@ -703,3 +703,35 @@ Alle leerbaren Felder von Profil und Athlet kommen mit dem Leerwert des leeren B
 Örtlich grün: 40 Fälle zum Leeren, 25 der Abnahme zum Abgleich, 87 aus `sync-besitz`, `sync-merge`, `sync-zufall`, `sync-zuordnung`. Ein Fall in `sync-abmelden` (verdrängte Löschmarke) überschritt unter Last 20 s und bestand einzeln dreimal. Der vollständige Bestand zum Abgleich lief nicht. Das Fangnetz ist noch nicht auf dem Zweig. Alles mit nachgestelltem Server, kein Nachweis für die echte Datenbank.
 
 Fälle: `cloud/s-abnahme-abgleich` `947866f2`.
+
+## Stand 23.12., 11:00 UTC: P9 auf `cloud/b-profil` geprüft
+
+Geprüft: `cloud/b-profil` `1303db7e`, Anforderungslücke ohne Rangfolge. Fälle: `tests/abnahme-profil-p9.spec.ts` auf `cloud/s-abnahme-profil`.
+
+**Vorab wichtig:** Über alle 589 hinterlegten Referenzen und alle Sportarten gibt es zurzeit **keinen einzigen** Vergleich mit Einstufung (eigene
+Durchrechnung mit passend gebauten Messungen). Achsen mit Vergleich, die Wahlknöpfe und die Mängel unten sind deshalb heute für niemanden zu sehen.
+Geprüft wurde an einem Prüfbau, der Achsenwerte unterschiebt (`tests/abnahme-hilfen/achsen-einschub.patch`). Das belegt die Anzeige, nicht die Berechnung.
+
+| Punkt | Ergebnis |
+|---|---|
+| Keine Vorauswahl bei mehreren offenen Achsen, `/plan/pruefung` und `/plan/neu` | erfüllt; Wahl wirkt und lässt sich zurücknehmen |
+| Knöpfe bei 320 px, Tastatur, Zustand und Gruppenname für Bildschirmleser | erfüllt; 44 px hoch, Enter und Leertaste, sichtbarer Fokus |
+| 8 Sprachen, hell und dunkel, ohne Netz | erfüllt in Chromium |
+| Feste Reihenfolge, keine Rangziffer, keine «Hebel»-Zahl | erfüllt in Karte, Analyse, Leistungsprofil, «Heute» und Heatmap; **nicht** in den Wertkarten der Übersicht (PR-2) |
+| «Niedrigster Stand» nur innerhalb einer Gruppe | erfüllt, mit Nennung der Gruppe; ohne zwei Achsen je Gruppe keine Aussage |
+
+Gegenproben, jede rot: Sortierung nach Höhe, Vorauswahl der ersten Achse, niedrigster Stand über alle Gruppen. Bestehende Fälle
+(`requirementGap`, `planGate`, `coachRecommend`, `profil-bezug`, `advantage`): 59 grün.
+
+| Nr. | Schwere | Mangel | Nachstellen |
+|---|---|---|---|
+| PR-1 | mittel, neu durch P9 | «Noch ist keine Lücke belegt» steht unter «Andere Wege», obwohl mehrere Achsen offen sind, auch nach der Wahl. `PlanGateScreen` kennt die Wahl aus `CoachRecommendation` nicht | drei offene Achsen, `/plan/pruefung` |
+| PR-2 | mittel, schon vorher da | Die drei Wertkarten der Übersicht reihen Perzentile verschiedener Gruppen nach Höhe und lassen die niedrigen weg (`ratedAxes`) | Werte zweier Gruppen tauschen, `/uebersicht`: Reihenfolge dreht |
+| PR-3 | mittel, schon vorher da | Dieselbe Achse steht unter «Deine Stärken» und als «Niedrigster Stand»; «Grösste Stärke» nennt auch eine offene Achse unter der Referenzmitte (`comparableAxes(…).slice(0, 2)`) | zwei Achsen einer Gruppe mit P30 und P48, `/analyse`, `/performance` |
+| PR-4 | gering | Ohne Wahl nennt der Planvorschlag Tage und Daten als Grund, nicht die fehlende Wahl | `/plan/neu` |
+| PR-5 | gering | Trifft der beste Plan die gewählte Achse nicht, steht das nirgends; still wird nur ein Alternativplan getauscht | HYROX, «Relativkraft» wählen |
+
+Hinweis ohne Nummer: «Muster im Team» auf der Trainer-Startseite nennt bei mehreren gleich starken Mustern nur das erste, ohne die übrigen zu erwähnen.
+
+**Urteil: P9 noch nicht abnahmefähig** (PR-1 bis PR-3). Der Zweig ist gegen `cloud/integration` `20643c6a` nicht konfliktfrei (20 Quelldateien,
+16 Sprachdateien); der zusammengeführte Stand muss danach erneut geprüft werden. Die übrigen Kriterien von A20 (P1 bis P8, P10) sind noch nicht beurteilt.
