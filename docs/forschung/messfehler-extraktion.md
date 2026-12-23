@@ -2,7 +2,7 @@
 
 Stand 23.12.2026, Betreiberentscheid 24. KI-gelesen, nicht menschlich geprüft, nichts eingebaut.
 
-**Ergebnis:** Fünf Lesungen zu vier Tests nennen Gruppe, Methode, Gerät und Prüfer und geben einen Fehler in der Einheit des Tests an. Zwei weitere nennen alle vier Merkmale, aber nur einen Fehler in Prozent. **Keine passt heute ohne Weiteres zur App.** Am nächsten kommen Griffkraft und Counter Movement Jump mit Handy-App.
+**Ergebnis:** Fünf Lesungen zu drei Tests nennen Gruppe, Methode, Gerät und Prüfer und geben einen Fehler in der Einheit des Tests an. Zwei weitere nennen alle vier Merkmale, aber nur einen Fehler in Prozent. **Keine passt heute ohne Weiteres zur App.** Am nächsten kommen Griffkraft und Counter Movement Jump mit Handy-App.
 
 ## So wurde gelesen
 
