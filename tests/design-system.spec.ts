@@ -128,6 +128,8 @@ test.describe('Leistungsprofil auf der Übersicht', () => {
       await page.getByRole('main').getByRole('radio').nth(1).click()
       const netz = page.locator('main svg[role="img"]:has(text.label-tag)').first()
       await expect(netz).toBeVisible()
+      // Die Bildbeschreibung nennt, wie viele Achsen belegt sind — die Form allein wäre für Vorlesehilfen eine Behauptung.
+      await expect(netz).toHaveAttribute('aria-label', /\d+\D+\d+/)
       const fehler = await netz.evaluate((svg) => {
         const v = (svg as SVGSVGElement).viewBox.baseVal
         const l = [...svg.querySelectorAll<SVGTextElement>('text.label-tag')].map((el) => ({ n: el.textContent, b: el.getBBox() }))

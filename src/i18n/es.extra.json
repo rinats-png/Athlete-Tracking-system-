@@ -3473,7 +3473,8 @@
     },
     "focus": {
       "title": "Elige una prioridad",
-      "hint": "Hay varios ejes abiertos. KYDON no elige ninguno, decides tú."
+      "hint": "Hay varios ejes abiertos. KYDON no elige ninguno, decides tú.",
+      "first": "Elige primero una prioridad y entonces se crea la propuesta."
     }
   },
   "block": {
@@ -3967,7 +3968,8 @@
       "block": {
         "name": "Bloque de desarrollo",
         "why": "Un bloque limitado en el tiempo de la biblioteca y después medir de nuevo. Aún no hay ninguna carencia demostrada; comprueba que el plan encaje con tu deporte.",
-        "whyGap": "Un bloque limitado porque hay una brecha demostrada en {{dimension}}. Comprueba que el plan encaje con tu deporte y vuelve a medir."
+        "whyGap": "Un bloque limitado porque hay una brecha demostrada en {{dimension}}. Comprueba que el plan encaje con tu deporte y vuelve a medir.",
+        "whySeveral": "Un bloque limitado y después vuelve a medir. Hay varios ejes abiertos: comprueba que el plan encaje con tu prioridad."
       },
       "external": {
         "name": "Asesoramiento externo",
@@ -5522,7 +5524,8 @@
       "unreviewed_hidden": "Hay planes adecuados, pero sus reglas aún no están revisadas. Aparecerán tras la revisión.",
       "only_advanced": "Los planes adecuados son solo para avanzados. KYDON no te recomienda ninguno."
     },
-    "ruleNote": "Regla de KYDON, sin revisión científica: la selección sigue criterios propios, por ejemplo fase de competición desde 12 semanas antes de la fecha. Con menos de un año de entrenamiento, ningún plan avanzado aparece primero."
+    "ruleNote": "Regla de KYDON, sin revisión científica: la selección sigue criterios propios, por ejemplo fase de competición desde 12 semanas antes de la fecha. Con menos de un año de entrenamiento, ningún plan avanzado aparece primero.",
+    "focusMissed": "Has elegido {{dimension}}. «{{plan}}» no entrena este eje de forma específica."
   },
   "coachMaxAge": {
     "title": "Antigüedad máxima de las mediciones",

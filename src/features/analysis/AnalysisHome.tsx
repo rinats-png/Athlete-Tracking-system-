@@ -1,5 +1,5 @@
 import { AxisFocusText, axisFocusTitle } from '@/features/overview/AxisFocusText'
-import { axisFocus, comparableAxes, strengths } from '@/domain/insights'
+import { axisFocus, shownStrengths as strengthsToShow } from '@/domain/insights'
 import { OutdatedNote } from '@/features/shared/OutdatedNote'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -48,7 +48,6 @@ export function AnalysisHome() {
   const sports = disciplineIdsOf(profile).map((id) => disciplineById(id)).filter((d): d is NonNullable<typeof d> => d != null)
 
   const axes = useMemo(() => radarProfile(data.results, 'population', new Date(), profile.disciplineId, ratingContextOf(profile)), [data.results, profile])
-  const strong = useMemo(() => strengths(axes, data.results), [axes, data.results])
   const gap = useMemo(() => requirementGap(axes, profile.disciplineId), [axes, profile.disciplineId])
   const suggestion = useMemo(
     () =>
@@ -91,7 +90,7 @@ export function AnalysisHome() {
 
   const unrated = unratedAxesBlocking(axes, 1)
   const focus = axisFocus(axes, data.results)
-  const shownStrengths = strong.length > 0 ? strong.slice(0, 3) : comparableAxes(axes).slice(0, 2)
+  const shownStrengths = strengthsToShow(axes, data.results)
 
   return (
     <>

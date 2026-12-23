@@ -1,4 +1,5 @@
 import { isPendingAxis } from '@/data/profileAxes'
+import { OPEN_AXIS_MAX_SCORE } from '@/domain/requirementGap'
 import { getTest, TEST_CATALOG } from '@/data/testCatalog'
 import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import { coveredDimensions } from '@/domain/assessment'
@@ -112,6 +113,18 @@ export function axisFocus(axes: RadarAxis[], results: StoredResult[]): AxisFocus
   if (unmeasured.length > 0) return { kind: 'unmeasured', axisIds: unmeasured }
   const lowest = group.at(-1)
   return lowest ? { kind: 'lowest', axis: lowest } : null
+}
+
+/**
+ * «Deine Stärken»: nur ab der Referenzmitte (eine offene Achse ist keine
+ * Stärke) und nie die Achse, die darüber als niedrigster Stand steht.
+ */
+export function shownStrengths(axes: RadarAxis[], results: StoredResult[]): { axisId: string; score: number }[] {
+  const focus = axisFocus(axes, results)
+  const lowest = focus?.kind === 'lowest' ? focus.axis.axisId : null
+  const fits = (a: { axisId: string; score: number }) => a.score >= OPEN_AXIS_MAX_SCORE && a.axisId !== lowest
+  const marked = strengths(axes, results).filter(fits)
+  return marked.length > 0 ? marked.slice(0, 3) : comparableAxes(axes).filter(fits).slice(0, 2)
 }
 
 function axisFindings(axes: RadarAxis[], results: StoredResult[]): AxisFinding[] {

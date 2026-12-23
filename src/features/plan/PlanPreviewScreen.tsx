@@ -126,7 +126,7 @@ export function PlanPreviewScreen() {
         <PanelHeader title={t('plan.sessions.title')} subtitle={t('plan.budget', { used: plan.highIntensityUsed, max: HIGH_INTENSITY_BUDGET })} />
         {plan.sessions.length === 0 ? (
           <p className="px-4 pb-4 text-[14px] text-ink-secondary" data-testid="plan-none">
-            {t('plan.sessions.none')}
+            {open.length > 1 && chosen.length === 0 ? t('plan.focus.first') : t('plan.sessions.none')}
             {!gap.ranked.some((r) => r.open) && (
               // Ohne belegte Lücke gäbe es sonst keinen Hinweis, woran es liegt.
               <span className="mt-2 block" data-testid="plan-no-gap">

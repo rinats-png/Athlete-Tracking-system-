@@ -164,7 +164,7 @@ export function RadarProfile({
             viewBox={`${-pad} 0 ${VIEW_W + 2 * pad} ${VIEW_H}`}
             className="mx-auto block w-full max-w-[460px]"
             role="img"
-            aria-label={`${t('radar.title')} — ${axisUnit}`}
+            aria-label={`${t('radar.title')} — ${axisUnit}. ${t('radar.coverage', { count: rated, total: axes.length })}`}
           >
             <HatchPattern id={hatch} />
 
