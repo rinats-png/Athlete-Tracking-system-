@@ -334,14 +334,19 @@ test.describe('Wiederanmeldung', () => {
 
 test.describe('Trainer: die laufende Einheit gehört zu einem Athleten', () => {
   test.skip(!PLAN_ON, PLAN_OFF_REASON)
-  test.skip(PLAN_LIVE, 'ungeprüfte Bibliothekspläne sind im Betrieb gesperrt')
 
-  /** Trainerbestand: zwei Athleten mit demselben Bibliotheksplan (gleiche Einheiten-Kennungen). Aktiv ist der erste. */
+  /**
+   * Trainerbestand: zwei Athleten mit demselben Plan (gleiche Einheiten-Kennungen). Aktiv ist der erste.
+   * Im Betrieb sind ungeprüfte Bibliothekspläne gesperrt; dort ist es ein eigener Plan.
+   */
   async function zweiMitDemselbenPlan(page: Page) {
     await page.clock.install({ time: new Date(`${START}T07:00:00+01:00`) })
     await openGuest(page)
-    await page.goto('/plan/programme/PLN_STR_BASE_8W', { waitUntil: 'domcontentloaded' })
-    await page.getByTestId('prog-adopt-button').click()
+    if (PLAN_LIVE) await planMitEinerEinheit(page)
+    else {
+      await page.goto('/plan/programme/PLN_STR_BASE_8W', { waitUntil: 'domcontentloaded' })
+      await page.getByTestId('prog-adopt-button').click()
+    }
     await expect.poll(async () => (await athlete(page)).trainingBlocks.length).toBe(1)
     await page.evaluate(() => {
       const d = JSON.parse(localStorage.getItem('kydon.data.v1')!)
