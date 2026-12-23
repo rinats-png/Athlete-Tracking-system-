@@ -29,6 +29,7 @@ export function fuelRuleFor(disciplineId: string | null): FuelRuleMatch | null {
 export interface SportDailyNeed {
   carbsPerKg: [number, number]
   carbsG: [number, number]
+  /** Null unter 18 (KYDON-Regel, nicht wissenschaftlich geprüft). */
   proteinG: [number, number] | null
 }
 

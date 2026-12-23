@@ -20,10 +20,11 @@ import type { PerformanceDimension } from '@/types/domain'
  *   4. Wo die Regel keine Frequenz nennt, gilt eine Einheit je Woche.
  *   5. Blocklänge: Eingabe, Vorgabe sechs Wochen; sie endet mit einer Messung.
  *   6. Hybrid: Schlüsseleinheiten möglichst nicht an aufeinanderfolgenden Tagen
- *      (Concurrent-Training-Literatur, Abstand zwischen den Reizen bevorzugt);
- *      geht es nicht anders, werden auch benachbarte Tage genutzt.
+ *      (Festlegung von KYDON); geht es nicht anders, werden auch benachbarte
+ *      Tage genutzt.
  */
 
+// Budget 3, Frequenz 1, 6 Wochen, ab 2 Messungen, Nachbartag-Sperre: Festlegungen von KYDON ohne Studienbeleg.
 /** Wie viele harte Einheiten je Woche insgesamt (harte Runden plus Intervall- und Sprinteinheiten). */
 export const HIGH_INTENSITY_BUDGET = 3
 export const DEFAULT_FREQUENCY = 1

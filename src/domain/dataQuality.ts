@@ -4,7 +4,7 @@ import { getTest } from '@/data/testCatalog'
 import { ageAt } from '@/domain/age'
 import { entryHints } from '@/domain/entryHints'
 import { criticalSpeedFromRuns, CS_MAX_SECONDS, CS_MIN_SECONDS } from '@/domain/fieldPhysiology'
-import { lowEffortIsFine } from '@/domain/testEffort'
+import { lowEffortIsFine, SUBMAXIMAL_RPE } from '@/domain/testEffort'
 
 /**
  * Datenqualität je Ergebnis.
@@ -24,9 +24,6 @@ export interface QualityAssessment {
   /** i18n-Schlüssel der Begründungen. */
   reasons: string[]
 }
-
-/** Unterhalb dieses RPE gilt ein Maximaltest als nicht ausbelastet. */
-const SUBMAXIMAL_RPE = 8
 
 /** Hauptwerte, die aus dem Puls am Ende und nach der Pause gerechnet sind. */
 const HR_SCORED = new Set(['hrDropBpm', 'sjft_index', 'swft_index', 'dickson_index'])

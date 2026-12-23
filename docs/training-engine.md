@@ -53,7 +53,7 @@ Pro Regel: stimmt die Quelle mit der Aussage überein, passt die Population, sin
 
 ## Pilot Grappling (Etappe 9c)
 
-**Regeln im Register** (alle `unreviewed`, Quellen ohne Volltextprüfung): `vo2_4x4`, `rst_30m` (3 Sätze × 6 × 30 m, 2×/Woche, 6 Wochen), `max_strength_80` (ab 80 % 1RM, 2 bis 3 Sätze, mindestens 2×/Woche), `power_30_70` (30 bis 70 % 1RM, ohne Sätze und Wiederholungen), `plyo_combat` (2 bis 3×/Woche, 4 bis 12 Wochen). Die Dosierungen stammen aus der Recherche (Kap. 2.2 bis 2.7 und die Ergänzungen v3); bei zwei Stufen (allgemein hoch, Kampfsport mittel) gilt die vorsichtigere.
+**Regeln im Register** (alle `unreviewed`, Quellen ohne Volltextprüfung): `vo2_4x4`, `rst_30m` (3 Sätze × 6 × 30 m, 2×/Woche, 6 Wochen), `max_strength_80` (ab 80 % 1RM, 2 bis 3 Sätze, mindestens 2×/Woche), `power_30_70` (30 bis 70 % 1RM; Sätze und Wiederholungen legt KYDON nicht fest), `plyo_combat` (2 bis 3×/Woche, 4 bis 12 Wochen). Die Dosierungen stammen aus der Recherche (Kap. 2.2 bis 2.7 und die Ergänzungen v3); bei zwei Stufen (allgemein hoch, Kampfsport mittel) gilt die vorsichtigere.
 
 **Planbauer** (`src/domain/trainingPlan.ts`): nimmt die Anforderungslücke der Disziplin (`requirementGap`), nur offene Lücken mit mindestens zwei Messungen, wählt je Lücke die erste passende Regel, verteilt auf freie Tage und schließt mit einer Messung am Blockende. Er benennt, was er nicht plant und warum: zu wenige Messungen, keine Regel, keine Pulsziele ohne bekannte HFmax, kein freier Tag, zu lang, Budget ausgeschöpft, keine offene Lücke.
 
@@ -77,7 +77,7 @@ Pro Regel: stimmt die Quelle mit der Aussage überein, passt die Population, sin
 **Zuordnung:** die Disziplinen `hyrox` und `hybrid` gehören zur Sportfamilie `hybrid`. Die fünf Regeln aus 9c gelten auch hier, mit der Spezifität, die die Recherche nennt: 4 × 4 und wiederholte Sprints nur übertragen (`EXTRAPOLATED`), Kraft und Power allgemein (`GENERAL`). Plyometrie gilt nur für Kampfsport.
 
 **Neu im Planbauer:**
-- Schlüsseleinheiten werden in Hybridplänen auf getrennte Tage gelegt (Concurrent-Training-Literatur: Abstand bevorzugt); sind nur benachbarte Tage frei, werden sie genutzt.
+- Schlüsseleinheiten werden in Hybridplänen auf getrennte Tage gelegt (Festlegung von KYDON); sind nur benachbarte Tage frei, werden sie genutzt.
 - Hinweise zur Studienlage mit Quellen: bei Kraft plus harter Ausdauer der Hinweis zum gleichzeitigen Training (keine feste Reihenfolge belegt, kleiner Nachteil bei der Beinkraft von Männern, keine Geschlechtsregel); bei offener Kraftausdauer der Hinweis, dass für stationsspezifisches Training keine Dosis belegt ist.
 - Neue Quellen im Register (Verfasser aus dem Quellenregister der Recherche, Kap. 68): Huiberts 2024, Held 2026, Llanos-Lagos 2025, Brandt 2025, Villarroel López 2025. Die Quellen aus 9c tragen jetzt ihre Verfasser.
 
@@ -232,6 +232,9 @@ Vorschaubau.
 | Regel | Bedingung | Quelle | Stärke | Status |
 |---|---|---|---|---|
 | `two_for_two` | im letzten Arbeitssatz ≥ 2 Wdh über dem Ziel, in 2 Einheiten nacheinander | NSCA, Haff & Triplett 2016 (Lehrbuch) | LOW (Expertenempfehlung) | ungeprüft |
+
+Aufwärm- und Drop-Sätze zählen nicht als letzter Arbeitssatz. Der Hinweis nennt
+nur, dass die Bedingung erfüllt ist; er fordert nicht zum Steigern auf.
 
 Zwei freie Studien (10.1371/journal.pone.0354725, 10.7717/peerj.21376) haben
 die Regel bei krafterfahrenen jungen Erwachsenen angewandt; ihre Wirkung haben
