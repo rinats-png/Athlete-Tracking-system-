@@ -159,9 +159,10 @@ Regression 50 grün, Nr. 4 «Widerruf des Inhabers» 2 mal rot wie erwartet; 01 
 
 ### Stand `aaad00fd` (Schema 53): Zwischenergebnis
 
-Der volle Satz läuft noch. Fertig ist der erste Teil ohne Migration `20261222150000`, je ein Lauf:
-Gesundheit, Zusage, Freigabe, Abschrift, Kontolöschung 78 grün, 1 rot (W4, bekannt offen); alte App mit
-Schema 51 9 von 9 grün. **G15 ist hier grün**, auf `69ebc18d` und `1a5a718f` war er rot.
+Ohne Migration `20261222150000` ist der volle Satz durch, je ein Lauf: Gesundheit, Zusage, Freigabe,
+Abschrift, Kontolöschung 78 grün, 1 rot (W4, bekannt offen); alte App mit Schema 51 9 von 9; Abmelden,
+Widerruf, Regression, Zugriffsrechte 56 von 56; Abgleich 39 von 39 (die zwei letzten Fälle nach einem
+Neustart der Maschine nachgeholt). Der Durchgang mit Migration läuft noch. **G15 ist hier grün**, auf `69ebc18d` und `1a5a718f` war er rot.
 Typprüfung und `npm run security` ohne Fehler.
 
 Nachtrag zu `1a5a718f` ohne Migration: 58 grün, rot nur G15 und W4; alte App mit Schema 51 7 von 7 grün.
@@ -183,6 +184,18 @@ Kennung mit Absicht 365 Tage (`docs/sicherheit.md`). Ungeprüft: das Beenden ein
 | **A1** | **rot (2 von 2)** | Befund in der alten App gelöscht, dann aktualisiert: **er kommt zurück** |
 | **A3** | **rot (2 von 2)** | in der alten App widerrufen, während ein neues Gerät freigab, dann aktualisiert: **Befunde und Einwilligung kommen zurück**, die Freigabe bleibt |
 | P3, P4 | nicht prüfbar | der Aufbau findet «Athlet hinzufügen» in der alten Fassung nicht |
+
+Was ein Mensch erlebt, der die alte und die neue App nebeneinander nutzt:
+
+- **E6:** Er widerruft in der alten App, dort sind die Laborwerte weg und der Abgleich meldet sich fertig;
+  auf dem neuen Gerät stehen sie weiter, die Einwilligung gilt dort noch, und der Trainer liest weiter mit.
+- **E8:** Geht die Uhr des alten Geräts nach und er widerruft und willigt dort neu ein, erfährt kein anderes
+  Gerät davon: die Freigabe von vor dem Widerruf läuft weiter, obwohl er sie für beendet halten darf.
+- **S7:** Er löscht in der alten App einen einzelnen Befund, dort ist er weg; auf dem neuen Gerät und beim
+  Trainer steht er weiter, ohne Hinweis auf einem der Geräte.
+
+In allen drei Fällen hilft nur, auf dem neuen Gerät selbst zu widerrufen oder zu löschen. Eine Änderung der
+neuen App allein behebt sie nicht, solange die alte Fassung weiterläuft.
 
 Ursache in der alten Fassung, an den entschlüsselten Serverzeilen nachgesehen: ihr Abgleich holt nur, was
 seit dem letzten Lauf neu ist, und sucht nur darin nach Gelöschtem. Eine einzeln gelöschte Zeile findet er
