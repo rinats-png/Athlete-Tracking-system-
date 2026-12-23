@@ -1,0 +1,12 @@
+{
+ "schluessel": "8a3bc9a09131da2f191f",
+ "commit": "c75609bf",
+ "baum": "7aac8166b845de27",
+ "projekt": "phone",
+ "tests": "tests/abnahme-methodenklassen-dritte.spec.ts tests/abnahme-methodenklassen.spec.ts tests/abnahme-p1p2.spec.ts tests/abnahme-training.spec.ts tests/abnahmeBehebung.spec.ts tests/beschwerdenKonto.spec.ts tests/beschwerdenLoeschen.spec.ts tests/calendarSetlog.spec.ts tests/doppeltippEintragen.spec.ts tests/langzeit-ui.spec.ts tests/liveHr.spec.ts tests/methodenBestand.spec.ts tests/offEigenePlaene.spec.ts tests/pruefung-beschwerden-31-32.spec.ts tests/r11-integritaet.spec.ts tests/schutz-beschwerden.spec.ts tests/sessionStart.spec.ts tests/trainingAudit.spec.ts tests/trainingBlock.spec.ts tests/trainingStart.spec.ts tests/umbau-f7.spec.ts",
+ "umwelt": [],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "status": "läuft",
+ "am": "2026-12-23T18:03Z"
+}
