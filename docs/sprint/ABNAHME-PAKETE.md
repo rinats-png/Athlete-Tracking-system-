@@ -241,7 +241,11 @@ ohne Service Worker 20 von 20.
 **VA-2, Prüfung der Korrektur `3920dc94`** (Chromium): Code gelesen. Eigene Fälle `abnahme-video-ausfall` mit einem künstlichen Sprung bekannter Flugzeit: Ausfall im Flug und
 kurz nach der Landung ergibt keinen halben Sprung und nichts zum Speichern, alle Bilder werden gelesen, von Hand geht es weiter. Das zweite Video derselben Sitzung lädt die
 Erkennung neu und findet den Sprung; ein drittes lädt nicht erneut. Die Laufanalyse nennt die Erkennung und klappt beim zweiten Versuch. Alle sechs Fälle neu grün, auf dem Bau davor rot.
-Offen, gering: Unter dem Hinweis der Laufanalyse stehen weiter Tipps zur Aufnahme, obwohl nicht die Aufnahme schuld ist. Gegenmessung in Firefox und WebKit läuft.
+Offen, gering: Unter dem Hinweis der Laufanalyse stehen weiter Tipps zur Aufnahme, obwohl nicht die Aufnahme schuld ist. **Gegenmessung (51258978060):** In Firefox enden 20 von 20 Durchgängen fertig, davon 16 mit Service Worker; davor scheiterten mit Modell 7 von 7. Laufanalyse mit zweitem Versuch und die drei
+Erkennungsfälle sind in Firefox und WebKit grün; zwei Firefox-Fälle brachen beim Neuladen im Prüfaufbau ab (`NS_BINDING_ABORTED`) und waren in anderen Durchgängen grün. Die Fälle «Ausfall mitten im Sprung» liefen
+dort in die Frist von 90 Sekunden (rund 450 Bilder je Video) und laufen mit längerer Frist neu: **in Firefox und WebKit noch ohne Nachweis.**
+
+**Kriterien für die neuen Pakete A18 bis A24** stehen in [ABNAHMEKRITERIEN-2312.md](ABNAHMEKRITERIEN-2312.md), die Anleitung für das echte iPhone in [PRUEFUNG-IPHONE.md](PRUEFUNG-IPHONE.md).
 
 ### Schutzregeln auf `bffee9b0` (cloud/s-schutz-2, noch nicht in cloud/integration)
 
