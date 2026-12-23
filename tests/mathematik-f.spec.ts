@@ -502,7 +502,7 @@ test.describe('D-73 Montagsbericht und Bedeutungszeilen', () => {
     const empty = brief({})
     expect(get(empty, 'form')).toEqual({ level: 'INSUFFICIENT', score: 0 })
     expect(get(empty, 'noFinding')).toEqual({ results: 0 })
-    expect(get(empty, 'loadNoBaseline')).toEqual({ week: 0 })
+    expect(get(empty, 'loadNoBaseline')).toEqual({ week: -1, days: 0 }) // kein belegter Tag: unbekannt, nicht 0
     expect(get(empty, 'plan')).toBeUndefined()
     expect([empty.from, empty.to]).toEqual([add(TODAY, -6), TODAY])
     // 35 Tage: jede Einheit 47 min · RPE 3 = 141; davor im Wechsel 1 und 2 Einheiten
