@@ -14,6 +14,12 @@ Stand: 23. Dezember 2026
 
 | Offen | Wartet auf |
 |---|---|
+| Stiller Verlust: zwei Geräte senden dasselbe Feld gleichzeitig, eine Antwort geht verloren | Sitzung Architektur (Entwurf), dann Fremdprüfung |
+| Löschschutz (neue Fassung) leert in kurzem Zeitfenster ein Gerät ohne Hinweis | Sitzung Zahlung/Konto |
+| Bestätigter Rückgang verschwindet: Zusatzhinweis einführen? | Betreiber (Nr. 5) |
+| Server soll Gesundheitsangaben ohne Einwilligung abweisen? | Betreiber (Nr. 6) |
+| Altersgrenze für alte Messungen im Gruppenrang? | Betreiber (Nr. 7) |
+| Verbrauch: 15 % übrig oder verbraucht? | Betreiber |
 | «Konto löschen», einfache Serverfunktion einspielen | Betreiber (Bericht, Abschnitt I, Nr. 1) |
 | Methoden 17 und 20: genügt eine KI-Prüfung? | Betreiber (Nr. 2) |
 | Rechtstext Trainerpläne, Freigabe (4) nicht vorauswählen | Betreiber (Nr. 3), danach Rechtsprüfung |
