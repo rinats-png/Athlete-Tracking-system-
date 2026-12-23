@@ -1,0 +1,1 @@
+import{R as t}from"./paceRules-B-IqF5TH.js";function m(n,e){return n==="female"?"women":n==="male"?e!=null&&e>=40?"men_over_40":"men":"unknown"}const u=n=>t[n],a=(n,e,r,o)=>Math.round(n*Math.pow(r/e,o));export{u as a,m as b,a as r};

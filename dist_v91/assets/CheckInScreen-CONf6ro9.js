@@ -1,0 +1,1 @@
+import{u as c,k as e,an as r,hu as s}from"./index-CjaVWH8l.js";function i(){const{t:n}=c();return e.jsxs("div",{"data-testid":"checkin-screen",children:[e.jsx(r,{eyebrow:n("checkin.eyebrow"),title:n("checkin.screenTitle"),intro:n("checkin.intro")}),e.jsx("div",{className:"max-w-xl",children:e.jsx(s,{autoOpen:!0})})]})}export{i as CheckInScreen};

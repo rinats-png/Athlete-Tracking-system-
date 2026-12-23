@@ -1,0 +1,1 @@
+import{u as t,k as e,an as i,bi as c}from"./index-CjaVWH8l.js";function x({title:s,block:a,onPause:n,children:o}){const{t:r}=t();return e.jsxs("div",{children:[e.jsx(i,{eyebrow:r("planHub.eyebrow"),title:s}),e.jsx(c,{block:a,onPause:n}),o]})}export{x as P};

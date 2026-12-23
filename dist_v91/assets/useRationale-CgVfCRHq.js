@@ -1,0 +1,1 @@
+import{rationaleFor as e}from"./sportRationale-DoeIcg4V.js";import{u as n,b as s,z as i}from"./index-CjaVWH8l.js";function l(){const{t}=n(),a=s();return r=>{const o=i(e(r),a);return o?`${o} ${t("sport.rationaleNote")}`:""}}export{l as u};

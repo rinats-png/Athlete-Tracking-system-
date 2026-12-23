@@ -108,7 +108,7 @@ const FATIGUE_SOURCES = [
 ]
 
 /**
- * Kampfausdauer aus dem SJFT- oder SWFT-Index und dem Abfall über wiederholte
+ * Kampfausdauer aus dem SJFT- oder SWFT-Index (dem jüngeren) und dem Abfall über wiederholte
  * Aktionen.
  *
  * Der Index allein beschreibt eine einzelne Belastungsform; der Abfall über
@@ -116,27 +116,30 @@ const FATIGUE_SOURCES = [
  * zuletzt bricht.
  */
 export function fightEnduranceScore(results: StoredResult[]): SportScore | null {
-  const sjft = bestMetric(results, 'special_judo_fitness_test', 'sjft_index', 'lower')
-  const swft = bestMetric(results, 'special_wrestling_fitness_test', 'swft_index', 'lower')
-  const index = sjft != null && swft != null ? Math.min(sjft, swft) : (sjft ?? swft)
-  if (index == null) return null
+  // SJFT und SWFT sind zwei verschiedene Tests: es zählt der zuletzt gemessene, nie der günstigere von beiden.
+  const sources = [['special_judo_fitness_test', 'sjft_index'], ['special_wrestling_fitness_test', 'swft_index']] as const
+  const [latest] = sources
+    .flatMap(([slug, metric]) => {
+      const value = bestMetric(results, slug, metric, 'lower')
+      const at = results.filter((r) => r.testSlug === slug && r.metrics?.[metric] != null).map((r) => r.performedAt).sort().at(-1)
+      return value == null || at == null ? [] : [{ slug, value, at }]
+    })
+    .sort((a, b) => b.at.localeCompare(a.at))
+  if (!latest) return null
 
   const drops = FATIGUE_SOURCES.map((slug) =>
     bestMetric(results, slug, 'fatigue_index_percent', 'lower'),
   ).filter((v): v is number => v != null)
   if (drops.length === 0) return null
 
-  const indexSlug = sjft != null && (swft == null || sjft <= swft)
-    ? 'special_judo_fitness_test'
-    : 'special_wrestling_fitness_test'
   const value =
-    (scale(index, SCORE_SCALES.fightIndex.low, SCORE_SCALES.fightIndex.high) +
+    (scale(latest.value, SCORE_SCALES.fightIndex.low, SCORE_SCALES.fightIndex.high) +
       scale(Math.min(...drops), SCORE_SCALES.fatigueDrop.low, SCORE_SCALES.fatigueDrop.high)) /
     2
   return {
     key: 'fight_endurance_score',
     value,
-    basis: [indexSlug, 'fatigue_index_percent'],
+    basis: [latest.slug, 'fatigue_index_percent'],
     provisional: true,
   }
 }

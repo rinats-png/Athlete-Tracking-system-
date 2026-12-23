@@ -1,0 +1,1 @@
+const i=[{id:"fms_hockey",observationKey:"fms_total",sex:"male",ageMin:18,ageMax:38,median:15,n:86,source:"Grabara et al. (2023), Journal of Human Kinetics, CC BY 4.0",doi:"10.5114/jhk/161548"}],t=(n,o,e)=>o==null||e==null?[]:i.filter(a=>a.observationKey===n&&a.sex===o&&e>=a.ageMin&&e<=a.ageMax);export{i as OBSERVATION_REFERENCES,t as orientationFor};

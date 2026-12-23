@@ -382,7 +382,7 @@
     "fatigue_index_percent": "Prestasjonsfallet gjennom draget, i prosent. Det beskriver forløpet i denne ene testen, ikke utmattbarhet generelt.",
     "ftp_watt": "Effekten som kan holdes over lengre tid, estimert fra et 20-minutters drag. Den avhenger av wattmåleren som ble brukt.",
     "grip_asymmetry_percent": "Forskjellen mellom hendene, i prosent. En sideforskjell er en observasjon, ikke en diagnose.",
-    "grip_relative": "Gripestyrke per kilo kroppsvekt. Bare sammenlignbart med samme apparat og samme armstilling.",
+    "grip_relative": "Høyre hånds gripestyrke per kilo kroppsvekt. Bare sammenlignbart med samme apparat og samme armstilling.",
     "hr_drift_percent": "Hvor mye pulsen stiger ved konstant fart. Varme, væskebalanse og dagsform forskyver verdien uavhengig av utholdenhet.",
     "one_rm_kg": "Belastningen som kan flyttes én gang. Estimert fra flere repetisjoner er det en beregnet verdi, ikke en løftet vekt.",
     "relative_strength_bw": "Belastning i forhold til kroppsvekt. Den stiger også når bare kroppsvekten faller — derfor står den ved siden av den absolutte belastningen, ikke i stedet for.",
@@ -2775,6 +2775,7 @@
       "tooOld": "Det siste importerte løpet er over et år gammelt; analysen dekker bare de siste 365 dagene.",
       "sourceNote": "Alle verdier beregnes fra øktene du har importert, på denne enheten.",
       "form": {
+        "estimatedRest": "Uten din egen hvilepuls i profilen er belastningen for {{n}} økter med puls et anslag (antatt: 50).",
         "title": "Formkurve",
         "sub": "Form og tretthet ut fra belastningen din",
         "words": {
@@ -2828,6 +2829,8 @@
         "ringsAltNoGoal": "Uker med minst tre løpeturer: {{hits}} av {{weeks}}"
       },
       "pred": {
+        "timeTotal": "Beregnet med totaltiden {{total}}; bevegelsestiden var {{moving}}.",
+        "timeMoving": "Dette løpet mangler totaltid: beregnet med bevegelsestiden.",
         "title": "Løpsprognose",
         "sub": "Fra ditt siste konkurranseløp de siste 150 dagene, ellers ditt sterkeste løp: VDOT {{vdot}} ({{km}} km {{date}})",
         "half": "Halvmaraton",
@@ -2868,6 +2871,8 @@
         "alt": "Turer etter ukedag"
       },
       "rec": {
+        "movingOnly": "bevegelsestid",
+        "movingAlso": "i bevegelse {{time}}",
         "title": "Rekorder",
         "longest": "Lengste tur",
         "week": "Største uke",
@@ -7433,7 +7438,7 @@
       "note": "Spredningen øker med antall repetisjoner. Reynolds et al. (2006): høyst ti repetisjoner for lineære ligninger. Testinntastingen tillater høyst ti; i treningsloggen teller ikke sett over ti repetisjoner pluss RIR som bestenotering. Grensen på ti er bare vist for brystpress og beinpress; appen bruker den også på andre øvelser."
     },
     "fight_endurance_score": {
-      "formula": "Gjennomsnitt av to delverdier (0–100): laveste SJFT- eller SWFT-indeks og minste fall over gjentatte aksjoner",
+      "formula": "Gjennomsnitt av to delverdier (0–100): laveste indeks fra den sist målte testen (SJFT eller SWFT) og minste fall over gjentatte aksjoner",
       "note": "Skal erstattes av et validert mål for kampnær utmattelsesmotstand. SJFT-indeksen alene er belagt; sammenregningen med fallet over repetisjoner er det ikke."
     },
     "fatigue_index_percent": {
@@ -7477,7 +7482,7 @@
     },
     "run_race_riegel": {
       "formula": "t2 = t1 · (d2 / d1)^k; k: menn 1,07732, kvinner 1,08283, menn fra 40 år 1,05352, uten oppgitt kjønn 1,06",
-      "note": "Eksponent per gruppe fra Riegels tabell; kvinner fra 40 år har ingen egen gruppe (verdien for kvinner), uten oppgitt kjønn den vanlige tilnærmingen 1,06. Begge endene kommer fra det samme løpet: det siste konkurranseløpet de siste 150 dagene, ellers det sterkeste løpet. De 150 dagene er fastsatt av denne appen. Sammen med VDOT-tiden gir det et spenn; noen sjanse i prosent finnes ikke. På maraton hos mosjonsløpere ofte minst 10 minutter for raskt (Vickers & Vertosick 2016).",
+      "note": "Eksponent per gruppe fra Riegels tabell; kvinner fra 40 år har ingen egen gruppe (verdien for kvinner), uten oppgitt kjønn den vanlige tilnærmingen 1,06. Begge endene kommer fra det samme løpet: det siste konkurranseløpet de siste 150 dagene, ellers det sterkeste løpet. De 150 dagene er fastsatt av denne appen. Sammen med VDOT-tiden gir det et spenn; noen sjanse i prosent finnes ikke. På maraton hos mosjonsløpere ofte minst 10 minutter for raskt (Vickers & Vertosick 2016). Det regnes med løpets totaltid; mangler den, med bevegelsestiden.",
       "reference": "Riegel (1981), Athletic Records and Human Endurance, American Scientist 69(3), tabell 1 (gjengitt hos Drake 2022, bioRxiv 10.1101/2022.08.31.506028)"
     },
     "run_form_banister": {
@@ -7675,7 +7680,7 @@
     },
     "run_vdot": {
       "formula": "VO2 = −4,60 + 0,182258·v + 0,000104·v² (v i m/min); andel = 0,8 + 0,1894393·e^(−0,012778·t) + 0,2989558·e^(−0,1932605·t); VDOT = VO2 / andel",
-      "note": "Gjeldende VDOT: beste løp på minst 3 km de siste 150 dagene, med bevegelsestid. Terrengløp (trail) er utelatt. Verdien gjelder nivået i løpet den bygger på. Appens fastsettelser: fra 3 km, 150 dager, også treningsløp. Et treningsløp gir heller en for lav verdi, bevegelsestid uten pauser heller en for høy. KYDON regner verdier over 90 som målefeil og teller dem ikke med (egen grense). Det vises VDOT fra siste konkurranseløp de siste 150 dagene, uten konkurranse fra det sterkeste løpet.",
+      "note": "Gjeldende VDOT: beste løp på minst 3 km de siste 150 dagene, med totaltiden; mangler den, med bevegelsestiden. Terrengløp (trail) er utelatt. Verdien gjelder nivået i løpet den bygger på. Appens fastsettelser: fra 3 km, 150 dager, også treningsløp. Et treningsløp eller pauser i totaltiden gir heller en for lav verdi, bevegelsestiden heller en for høy. KYDON regner verdier over 90 som målefeil og teller dem ikke med (egen grense). Det vises VDOT fra siste konkurranseløp de siste 150 dagene, uten konkurranse fra det sterkeste løpet.",
       "reference": "Daniels & Gilbert (1979), Oxygen Power; Daniels (2014), Daniels' Running Formula; likningene gjengitt i: Drake, Finke & Ferguson (2022), bioRxiv, doi:10.1101/2022.08.31.506028"
     }
   },
@@ -7730,6 +7735,7 @@
     "criticalSpeedRuns": "Her teller bare 1,5 mile, 2 miles, 5 km og Cooper. Critical speed-testen og 3-minutterstesten viser sin egen verdi ved testen."
   },
   "caveat": {
+    "noTransitions": "Uten byttetid: Totaltiden inneholder bare løp og stasjoner.",
     "noDistance": "Distanse ikke oppgitt. Det sammenlignes bare med resultater der den også mangler; distansene kan ha vært ulike.",
     "vo2maxIft": "VO2max er her et anslag fra data om spillere rundt 16 år. Allerede ved 19,5 år lå det i snitt rundt 4 ml/kg/min for høyt; for andre aldersgrupper er det ikke prøvd.",
     "pmax": "Pmax kommer fra forlengelsen av en rett linje. Ligger hopphøydene med og uten tilleggslast nær hverandre, blir den kraftig overvurdert: Velg laster som senker høyden tydelig.",
@@ -7741,5 +7747,18 @@
     "lineRule": {
       "3": "Begge føttene over linjen, innendørs"
     }
+  },
+  "quality": {
+    "partialReps": "Det kan ikke være mer enn 2 ekstra repetisjoner: den tredje fullfører runden. Ingen sammenligning.",
+    "roundGap": "Det mangler en runde i rekkefølgen. Legg den til; inntil da sammenlignes det ikke.",
+    "powerOrder": "Effektverdiene motsier hverandre: laveste ≤ snitt ≤ topp. Ingen sammenligning.",
+    "jumpMean": "I snitt over 1,2 m per hopp: Sjekk antall hopp og samlet høyde.",
+    "climbOverDistance": "Flere høydemeter enn distanse er ikke mulig. Sjekk begge verdiene; ingen sammenligning.",
+    "rsiNoHeight": "Flytid eller hopphøyde mangler. Uten en av dem finnes ingen reaktiv styrkeindeks.",
+    "repsFirst30": "Flere repetisjoner i de første 30 s enn totalt. Sjekk begge tallene.",
+    "fvPair": "Ekstra belastning og hopphøyde hører sammen. Med bare den ene teller ikke dette hoppet."
+  },
+  "metrics": {
+    "peakForceWeakerN": "Kraft på den svakeste siden"
   }
 }

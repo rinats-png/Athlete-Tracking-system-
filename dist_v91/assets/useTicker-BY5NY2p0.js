@@ -1,0 +1,1 @@
+import{h as n}from"./index-CjaVWH8l.js";function u(t,e=250){const[o,r]=n.useState(()=>Date.now());return n.useEffect(()=>{if(!t)return;r(Date.now());const a=setInterval(()=>r(Date.now()),e);return()=>clearInterval(a)},[t,e]),o}export{u};

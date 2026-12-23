@@ -1,0 +1,1 @@
+import{u as o,k as a}from"./index-CjaVWH8l.js";const l=(s,t)=>`${t("file.loss.intro")} ${s.map(e=>t(`file.loss.${e}`)).join(" · ")}`;function r({losses:s,testId:t}){const{t:e}=o();return a.jsx("p",{role:"alert",className:"w-full text-[13px] text-accent-text","data-testid":t,children:l(s,e)})}export{r as P,l};
