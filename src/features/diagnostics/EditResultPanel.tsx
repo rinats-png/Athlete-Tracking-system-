@@ -1,3 +1,4 @@
+import { moveToDay, resultDay } from '@/domain/diary'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Pencil } from 'lucide-react'
@@ -5,10 +6,12 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
-import { hasErrors, issuesFor } from '@/domain/validation'
+import { hasErrors } from '@/domain/validation'
+import { issuesFor } from '@/domain/inputValidation'
 import { FieldHints } from '@/components/ui/FieldHints'
 import { checkEntry, enteredValues } from '@/domain/flyingSplits'
-import { PRESET_METHODS, PROTOCOL_VERSION, methodChoicesFor, protocolSpecFor } from '@/data/protocolV1'
+import { PRESET_METHODS, PROTOCOL_VERSION } from '@/data/protocolV1'
+import { methodChoicesFor, protocolSpecFor } from '@/data/protocolTexts'
 import { isEstimatedMax, statedMethod } from '@/domain/protocolMatch'
 import { VariantFields } from '@/features/shared/VariantFields'
 import { MethodField } from '@/features/shared/MethodField'
@@ -42,7 +45,7 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
   const [values, setValues] = useState<Record<string, string>>(() =>
     Object.fromEntries(Object.entries(enteredValues(result.values)).map(([k, v]) => [k, String(v)])),
   )
-  const [day, setDay] = useState(() => result.performedAt.slice(0, 10))
+  const [day, setDay] = useState(() => resultDay(result.performedAt))
 
   // Wer noch weiss, wie gemessen wurde, kann es nachtragen; die App rät nicht.
   const [method, setMethod] = useState(() => statedMethod(result))
@@ -93,7 +96,6 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
      * der TAG, und zwei Messungen am selben Tag sollen ihre Reihenfolge
      * behalten.
      */
-    const time = result.performedAt.slice(10)
     // Mit der ausdrücklichen Angabe endet die stille Vorgabe von Protokoll v1.0.
     const stated = PRESET_METHODS[result.testSlug]?.since
     // Die Wiederholungen wurden auf eine berichtigt: die Schätzung von vorher gilt nicht mehr.
@@ -106,7 +108,7 @@ export function EditResultPanel({ result }: { result: StoredResult }) {
     // Was eine neuere App-Fassung festgehalten hat und diese nicht kennt, bleibt stehen.
     const known = new Set(test.fields.map((f) => f.key))
     const unknown = Object.fromEntries(Object.entries(result.values).filter(([key]) => !known.has(key)))
-    editResult(result.id, { values: { ...unknown, ...entry.values }, performedAt: `${day}${time}`, protocol })
+    editResult(result.id, { values: { ...unknown, ...entry.values }, performedAt: moveToDay(result.performedAt, day), protocol })
     setSaved(true)
     setOpen(false)
   }

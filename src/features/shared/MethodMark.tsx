@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { methodChoicesFor } from '@/data/protocolV1'
+import { methodChoicesFor } from '@/data/protocolTexts'
 import { isPresetMethod, statedMethod } from '@/domain/protocolMatch'
 import type { StoredResult } from '@/lib/store/localStore'
 

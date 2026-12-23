@@ -19,7 +19,7 @@
  */
 
 import type { ProtocolMode, TestDefinition } from './testCatalog'
-import { protocolSpecFor } from './protocolV1'
+import { protocolSpecFor } from './protocolTexts'
 import { LIBRARY_PROCEDURES, isCompleteProcedure } from './testProcedureLibrary'
 
 import type { Localized } from '@/i18n/pick'

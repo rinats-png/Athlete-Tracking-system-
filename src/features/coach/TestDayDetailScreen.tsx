@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Check, Printer } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
+import { DecimalInput } from '@/components/ui/DecimalInput'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
@@ -16,7 +17,7 @@ import { ScrollRegion } from '@/components/ui/ScrollRegion'
 import { RosterFilter, ShowMore } from './RosterFilter'
 import { useRosterFilter } from './useRosterFilter'
 import { StationResults } from './StationResults'
-import { kioskSupported } from '@/domain/kiosk'
+import { kioskSupported, doneOnDay } from '@/domain/kiosk'
 import { heatSensitive, needsEffortConfirmation } from '@/features/tests/preparation'
 import { procedureFor } from '@/data/testProcedure'
 import { formatDate } from '@/lib/format'
@@ -169,17 +170,16 @@ export function TestDayDetailScreen() {
           </label>
           <label className="text-[13px]">
             <span className="label-tag">{t('testDay.temperature')}</span>
-            <input
-              type="number"
+            <DecimalInput
               min={-30}
               max={55}
-              value={day.conditions.temperatureC ?? ''}
-              onChange={(e) =>
+              value={day.conditions.temperatureC}
+              onValue={(temperatureC) =>
                 saveTestDay({
                   ...day,
                   conditions: {
                     ...day.conditions,
-                    temperatureC: e.target.value === '' ? null : Number(e.target.value),
+                    temperatureC,
                   },
                 })
               }
@@ -219,7 +219,7 @@ export function TestDayDetailScreen() {
               const attendance = attendanceOf(day, athlete.id)
               const on = attendance === 'present'
               // Wer an diesem Tag schon einen Wert hat, war da.
-              const measured = athlete.results.some((r) => day.testSlugs.includes(r.testSlug) && r.performedAt.slice(0, 10) === day.plannedOn)
+              const measured = day.testSlugs.some((slug) => doneOnDay([athlete], slug, day.plannedOn).size > 0)
               return (
                 <div key={athlete.id} className={`flex max-w-full items-stretch border ${on ? 'border-[var(--line-strong)]' : 'border-line text-ink-secondary'}`}>
                   <label className="flex min-h-11 min-w-0 cursor-pointer items-center gap-2 px-3 text-[13px]">

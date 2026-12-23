@@ -1,3 +1,4 @@
+import { resultDay } from '@/domain/diary'
 import type { RatingContext } from '@/domain/referenceSelection'
 import { judgedChange } from '@/domain/performanceAssessment'
 import { type ChangeReport } from '@/domain/change'
@@ -29,6 +30,9 @@ export const mondayOnOrAfter = (day: string): string => {
 export const BLOCK_V41_DEFAULTS: Pick<StoredTrainingBlock, 'libraryPlanId' | 'libraryVersion' | 'planVersion' | 'adjustments' | 'moves'> = { libraryPlanId: null, libraryVersion: null, planVersion: 1, adjustments: [], moves: [] }
 
 export const blockEndDay = (b: Pick<StoredTrainingBlock, 'startDay' | 'weeks'>): string => dayStr(dayNum(b.startDay) + b.weeks * 7 - 1)
+
+/** Tage bis zum letzten Blocktag, dem Tag des Retests; negativ = vorbei. */
+export const daysToRetest = (b: Pick<StoredTrainingBlock, 'startDay' | 'weeks'>, today: string): number => dayNum(blockEndDay(b)) - dayNum(today)
 
 export function adoptBlock(plan: BlockPlan, ctx: { id: string; family: SportFamily; disciplineId: string | null; phase: Phase; startDay: string; now: string }): StoredTrainingBlock {
   return {
@@ -463,7 +467,7 @@ export function blockReport(block: StoredTrainingBlock, results: StoredResult[],
   const finished = block.status === 'closed' || blockWeek(block, today) === 'after'
   const metrics = block.retestMetrics.map<MetricReport>((metric) => {
     const final = results
-      .filter((r) => r.testSlug === metric && r.score != null && dayNum(r.performedAt.slice(0, 10)) >= from && dayNum(r.performedAt.slice(0, 10)) <= to)
+      .filter((r) => r.testSlug === metric && r.score != null && dayNum(resultDay(r.performedAt)) >= from && dayNum(resultDay(r.performedAt)) <= to)
       .sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
     return final ? { metric, status: 'measured', report: judgedChange(results, final, context) } : { metric, status: 'open', report: null }
   })

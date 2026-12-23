@@ -98,3 +98,29 @@ test.describe('Reaktionszeit: Messfehler je Gerät (Bildschirme)', () => {
     await expect(page.getByTestId('analysis-device-reaction_simple_tap')).toContainText(B)
   })
 })
+
+// M-C78: Bildschirme mit 50 oder 75 Hz hiessen vorher 48 oder 72 Hz; die Reihe beginnt dort neu.
+const H = (hz: number) => `Android · Chrome · 412×915 · ${hz} Hz · touch`
+
+test.describe('Reaktionszeit: neu begonnene Reihe nach der Berichtigung der Bildrate', () => {
+  test('erkannt wird nur dasselbe Gerät mit früher 48 statt 50 und 72 statt 75 Hz', async () => {
+    const { rateRenamed } = await import('../src/domain/reactionTime')
+    expect(rateRenamed(H(50), [H(48), H(50)])).toEqual({ now: 50, before: 48 })
+    expect(rateRenamed(H(75), [H(72)])).toEqual({ now: 75, before: 72 })
+    expect(rateRenamed(H(50), [H(50), B, null])).toBeNull()
+    expect(rateRenamed(H(60), [H(48), H(72)])).toBeNull()
+    expect(rateRenamed(H(48), [H(50)])).toBeNull()
+    expect(rateRenamed(null, [H(48)])).toBeNull()
+  })
+
+  test('der Verlauf sagt, warum die Reihe neu beginnt', async ({ page }) => {
+    await openDemo(page)
+    await page.evaluate((results) => {
+      const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+      s.athletes[0].results = results
+      localStorage.setItem('kydon.data.v1', JSON.stringify(s))
+    }, [res('o1', '2026-10-01', 260, H(48)), res('n1', '2026-12-01', 255, H(50))])
+    await page.goto('/verlauf/test/reaction_simple_tap', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('history-rate')).toContainText('jetzt 50 Hz statt 48 Hz')
+  })
+})

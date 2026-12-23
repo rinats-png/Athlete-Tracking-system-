@@ -1,3 +1,4 @@
+import { resultDay } from '@/domain/diary'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -44,7 +45,7 @@ export function MyTemplates() {
                 <label className="text-[12px]">
                   <span className="sr-only">{t('lib.version')}</span>
                   <select value={current} onChange={(e) => setPicked((s) => ({ ...s, [tpl.id]: Number(e.target.value) }))} data-testid={`my-template-version-${tpl.id}`} className="min-h-11 rounded-md border border-line bg-surface px-2 text-[14px]">
-                    {[...tpl.versions].reverse().map((v) => <option key={v.version} value={v.version}>{t('lib.versionLabel', { v: v.version, date: v.savedAt.slice(0, 10) })}</option>)}
+                    {[...tpl.versions].reverse().map((v) => <option key={v.version} value={v.version}>{t('lib.versionLabel', { v: v.version, date: resultDay(v.savedAt) })}</option>)}
                   </select>
                 </label>
                 <button type="button" data-testid={`my-template-use-${tpl.id}`} disabled={hasActive} onClick={() => void use(tpl.id)} className="k-action min-h-11 px-5 text-[13px] font-semibold disabled:opacity-45">{t('lib.use')}</button>

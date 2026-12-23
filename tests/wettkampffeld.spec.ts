@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { shownRank } from '../src/domain/rankDisplay'
 import { readFileSync } from 'node:fs'
 import { OPL_EINTRAEGE, klassengrenzen } from '../src/data/referenceBase/openpowerlifting'
 import { pruefeReferenzbasis } from '../src/data/referenceBase/check'
@@ -8,7 +9,7 @@ import { readByAi } from '../src/data/referencesBase'
 import { shownOf } from '../src/domain/groupSize'
 import { sameProtocol } from '../src/domain/protocolMatch'
 import { selectForResult, selectReferences, type SubjectContext } from '../src/domain/referenceSelection'
-import { askedVariantFields, variantChange } from '../src/domain/testVariants'
+import { askedVariantFields, variantChange } from '../src/domain/testVariantEntry'
 import { emptyData } from '../src/lib/store/schema'
 import type { StoredResult } from '../src/lib/store/localStore'
 import type { PerformanceLevel } from '../src/types/domain'
@@ -122,7 +123,7 @@ test.describe('Auswahl', () => {
     expect(sel.all.map((c) => c.ruleId)).toEqual(['opl-back_squat_1rm_male_dreikampf_geprueft_-83-20'])
     expect([sel.primary, sel.percentile, sel.gap]).toEqual([null, null, 'field_only'])
     expect(sel.all[0].comparison.orientationPercentile).toEqual(expect.any(Number))
-    expect(sel.all[0].comparison.quarter).toBeGreaterThanOrEqual(1)
+    expect(shownRank(sel.all[0].comparison).quarters.length).toBeGreaterThanOrEqual(1)
     expect(sel.all[0].level).toBeNull()
   })
 

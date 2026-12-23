@@ -7,6 +7,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { reminderSettingsOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { planRetest, plannedRetests, dueTests } from '@/domain/reminders'
+import { daysSince } from '@/domain/diary'
 import { formatDate } from '@/lib/format'
 import { getTest } from '@/data/testCatalog'
 import { pick } from '@/i18n/pick'
@@ -26,7 +27,7 @@ export function PlanRetest({ slug, className }: { slug: string; className?: stri
   const state = dueTests(data.results, settings).find((d) => d.slug === slug)
   if (!state) return null
   const planned = plannedRetests(data.results, settings).find((d) => d.slug === slug)
-  const elapsed = Math.floor((Date.now() - new Date(state.lastPerformedAt).getTime()) / 86_400_000)
+  const elapsed = daysSince(state.lastPerformedAt)
   const options = WEEKS.filter((w) => w * 7 > elapsed)
 
   return (

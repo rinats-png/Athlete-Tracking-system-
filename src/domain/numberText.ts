@@ -19,7 +19,14 @@ export function markOf(text: string): DecimalMark | null {
   return mark
 }
 
-const cellText = (raw: string) => raw.replace(/\s/g, '')
+/** Schweizer Schreibweise: Apostroph trennt Tausender in Dreiergruppen, «5'30» gehört nicht dazu. */
+const SWISS = /^[-+]?\d{1,3}(?:['’]\d{3})+(?:[.,]\d+)?$/
+
+/** Zelle ohne Leerraum, mit einfachem Minus und ohne Tausender-Apostrophe. */
+const cellText = (raw: string) => {
+  const text = raw.replace(/\s/g, '').replace(/^−/, '-')
+  return SWISS.test(text) ? text.replace(/['’]/g, '') : text
+}
 
 /**
  * Eine Zahl aus einer Tabellenzelle; `null`, wenn die Zelle keine ist («k. A.», «10:30», «48 kg»).

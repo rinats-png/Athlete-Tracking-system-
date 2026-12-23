@@ -2,7 +2,8 @@ import { expect, test } from '@playwright/test'
 import { openGuest } from './helpers'
 import { emptyData, parseStoredData, CURRENT_SCHEMA_VERSION } from '../src/lib/store/schema'
 import { blockCompare, e1rm, exerciseSummary, setsPerMuscle, workoutVolume } from '../src/domain/training'
-import { EXERCISES, exerciseByKey, searchExercises } from '../src/data/exercises'
+import { EXERCISES, exerciseByKey } from '../src/data/exercises'
+import { searchExercises } from '../src/data/exerciseSearch'
 import type { StoredWorkout } from '../src/lib/store/localStore'
 
 /**
