@@ -787,11 +787,10 @@
       "no_variant": "De vergelijkingswaarden gelden voor één bepaalde uitvoering van de test. Bij deze meting is niet vastgelegd hoe die is uitgevoerd; je kunt dat aanvullen door de waarde te corrigeren.",
       "other_variant": "De vergelijkingswaarden gelden voor een andere uitvoering van de test dan jouw meting. De waarde blijft vergelijkbaar met jezelf."
     },
-    "basisPercentile": "uit percentiel {{percentile}} ten opzichte van {{group}}",
+    "basisPercentile": "uit {{percentile}} ten opzichte van {{group}}",
     "basisBand": "uit de band \"{{band}}\" van de bron, ten opzichte van {{group}}",
     "caveat": "De niveaus liggen op −1, 0, +1 en +2 standaardafwijkingen van een normale verdeling. Ze zijn vastgesteld, niet uit de data afgeleid, en een referentiewaarde is een vergelijkingsbasis, geen fysiologische grens.",
     "scaleLabel": "Classificatieschaal",
-    "orientationPercentile": "Percentiel {{percentile}} · alleen ter oriëntatie",
     "ruleWithdrawn": "Regel ingetrokken",
     "ruleRecalculated": "Beoordeling opnieuw berekend",
     "orientationRange": "{{range}} · alleen ter oriëntatie"

@@ -31,17 +31,19 @@
     "deviation": {
       "pull_up_max_reps": "Procedimiento distinto: en la fuente se hicieron las dominadas en una viga, no en una barra.",
       "vertical_jump_reach": "Procedimiento no del todo conocido: la fuente no indica el número de intentos, la valoración ni el impulso de brazos.",
-      "judogi_chin_up_reps": "Procedimiento distinto: la fuente cuenta con la máxima flexión del codo; la app, solo con la barbilla por encima del agarre.",
       "shuttle_5x5m": "Procedimiento no del todo conocido: la fuente no indica el cronometraje ni la salida.",
-      "seated_med_ball_throw": "Procedimiento distinto: la fuente usa el mejor de dos intentos; la app, el mejor de tres. No indica la posición de las piernas ni el punto de medición."
+      "seated_med_ball_throw": "Procedimiento no del todo conocido: la fuente no indica la posición de las piernas ni el punto de medición."
     },
-    "rank": "Rango de aproximadamente {{rank}} sobre 100, posible entre {{from}} y {{to}}",
-    "rankNote": "El intervalo solo tiene en cuenta el número de personas del grupo, no la variación de tu medición."
+    "class": {
+      "modelled": "Referencia modelada: la fuente calculó estos valores con un modelo estadístico, no los contó directamente en las personas medidas. No son una norma.",
+      "simulated": "Referencia modelada: la fuente simuló valores individuales a partir de las medias y dispersiones de otros estudios y ajustó un modelo a ellos. No son una norma."
+    },
+    "attempts": "Número de intentos distinto: {{source}} en la fuente, {{app}} en la app. De media, más intentos mejoran ligeramente el mejor valor."
   },
   "observation": {
     "title": "Observaciones",
     "intro": "Cifras que no son rendimiento: recuperación, entorno, sensores, cuerpo, cribado. Se registran y se muestran en el tiempo — pero nunca se valoran ni entran en el perfil de rendimiento.",
-    "why": "Para ninguno de estos valores existe una norma sólida. Ponerles una escala de «débil» a «élite» sería inventada — y aquí podría tener consecuencias para la salud.",
+    "why": "KYDON no tiene norma ni nota para estos valores. Cuando hay estudios adecuados, se muestra un valor de grupo como orientación.",
     "noMedical": "KYDON no interpreta estos valores. Lo que significa un valor de laboratorio lo decide un médico, no una app deportiva.",
     "add": "Registrar valor",
     "value": "Valor",
@@ -150,6 +152,13 @@
       "dxa_fat_mass_percent": "Porcentaje de grasa corporal de un escáner DXA. No mezclar DXA y BIA: comparar solo valores del mismo método y equipo; anotar la hidratación y la hora en la nota.",
       "bia_fat_mass_percent": "Porcentaje de grasa corporal de una medición por bioimpedancia. Solo comparable con el mismo equipo, la misma hora del día y una hidratación similar; no mezclar con DXA.",
       "rmr_kcal_day": "La energía que el cuerpo usa en reposo, medida por calorimetría indirecta, en kcal por día. Solo comparable con el mismo dispositivo, tiempo de ayuno y hora del día; no es una medida de rendimiento."
+    },
+    "orientation": {
+      "title": "Como orientación: valores de estudios",
+      "median": "Mediana {{median}} de {{max}} puntos, {{n}} personas",
+      "note": "Solo una observación de estos grupos: ni norma, ni nota, ni valor límite, ni información sobre lesiones.",
+      "source": "Fuente: {{source}}",
+      "fms_hockey": "Jugadores profesionales de hockey sobre hielo en Polonia, hombres de 18 a 38 años. Antes del calentamiento, el dolor puntúa 0."
     }
   },
   "procedure": {
@@ -343,7 +352,6 @@
   "meaning": {
     "title": "¿Qué significa esto?",
     "hint": "Calculado a partir de tus mediciones y, cuando lo hay, del grupo de comparación indicado. Nada de ello es una afirmación médica.",
-    "percentile": "De 100 valores del grupo «{{group}}», aproximadamente {{below}} estarían por debajo de tu valor y {{above}} por encima.",
     "band": "La fuente asigna este valor a la banda «{{band}}», respecto a {{group}}. No da ningún percentil.",
     "noReference": "No hay grupo de comparación publicado para este test. El valor dice algo de ti comparado contigo mismo — y la app no afirma nada más aquí.",
     "changeFirst": "Aún no hay medición anterior: desde la segunda ves la diferencia, desde la quinta también si supera tu variación habitual.",
@@ -362,12 +370,12 @@
       "median": "Mediana del grupo: {{median}}",
       "alone": "Nadie más de la lista ha medido aún este test. A partir de dos mediciones aparece aquí una comparación."
     },
-    "percentileModel": "Estimación a partir de la media y la dispersión: de 100 valores del grupo «{{group}}», unos ≈{{below}} quedarían por debajo de tu valor y ≈{{above}} por encima.",
     "limitSwim": "Para que la próxima medición sea comparable: misma piscina, estilo, tipo de salida, cronometraje y hora del día.",
     "changeFirstProtocol": "Aún no hay una medición anterior en las mismas condiciones. Las mediciones con otro método, protocolo o carga no muestran un cambio en ti, sino una medición distinta.",
-    "percentileLower": "De 100 valores del grupo «{{group}}», aproximadamente {{above}} estarían por encima de tu valor y {{below}} por debajo. Aquí el valor más bajo es el mejor.",
-    "percentileModelLower": "Estimación a partir de la media y la dispersión: de 100 valores del grupo «{{group}}», unos ≈{{above}} quedarían por encima de tu valor y ≈{{below}} por debajo. Aquí el valor más bajo es el mejor.",
-    "changeNoBasis": "Esta vez no se puede decir si la diferencia supera tu variación habitual. El motivo está en «Tu evolución»."
+    "changeNoBasis": "Esta vez no se puede decir si la diferencia supera tu variación habitual. El motivo está en «Tu evolución».",
+    "rankBetween": "En el grupo «{{group}}», entre {{from}} y {{to}} de cada 100 personas rinden menos que tú.",
+    "rankAbove": "En el grupo «{{group}}», al menos {{from}} de cada 100 personas rinden menos que tú. La fuente no precisa más.",
+    "rankBelow": "En el grupo «{{group}}», como máximo {{to}} de cada 100 personas rinden menos que tú. La fuente no precisa más."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Velocidad media sobre la distancia. En sprints cortos con salida parada incluye también la fase de aceleración.",
@@ -879,7 +887,7 @@
     "summaryGaps": "Sin medir: {{axes}}. Estos ejes faltan en el perfil de esta sesión.",
     "stillOpen": "Aún abiertos: {{tests}}",
     "partOf": "Parte de la evaluación «{{title}}»",
-    "disclaimer": "KYDON no es diagnóstico médico. Los valores describen rendimiento deportivo y no son ni un diagnóstico ni una recomendación de tratamiento. Los valores de referencia guardados son marcadores provisionales y aún no se han contrastado con una muestra normativa publicada.",
+    "disclaimer": "KYDON no es diagnóstico médico. Los valores describen rendimiento deportivo y no son ni un diagnóstico ni una recomendación de tratamiento. Los valores de referencia proceden de fuentes o conjuntos de datos publicados. Solo valen para el grupo y el procedimiento de prueba estudiados allí y son una base de comparación, no un límite fisiológico. Cuando no hay una fuente adecuada, no se compara con ninguna norma.",
     "status": {
       "planned": "Planificada",
       "in_progress": "En curso",
@@ -936,7 +944,7 @@
     "date": "Fecha",
     "method": "Sobre el método",
     "methodConfidence": "La confianza se compone a partes iguales de cobertura de ejes, actualidad, calidad de datos y profundidad. No está ponderada porque una ponderación no podría justificarse.",
-    "methodNorms": "Cada percentil se refiere al grupo de comparación indicado junto al valor. Los percentiles marcados con ≈ se estiman a partir de la media y la dispersión de la fuente. Los percentiles de grupos distintos no se combinan.",
+    "methodNorms": "Cada percentil se refiere al grupo de comparación indicado junto al valor. Los percentiles de grupos distintos no se combinan.",
     "methodDerived": "Valores derivados: 1RM según Epley, VO2max según Cooper a partir de la distancia de carrera. Ambas son fórmulas de estimación; su dispersión crece con el número de repeticiones y con el terreno irregular, respectivamente.",
     "branding": "Personalizar informe",
     "brandingHint": "Nombre y logotipo para los informes impresos.",
@@ -962,6 +970,7 @@
     "comparison": "Comparación",
     "selfOnly": "sin grupo de comparación, solo tus propios valores",
     "anchorOnly": "valor de referencia sin nivel",
+    "modelledOnly": "referencia modelada sin nivel",
     "notMeasured": "Sin medir: {{names}}. Un test que falta no se valora."
   },
   "analysis": {
@@ -1076,7 +1085,6 @@
     "derived": "Métricas derivadas",
     "note": "Nota",
     "dataQuality": "Calidad de datos",
-    "percentileTop": "Percentil >99",
     "photoAdd": "Fotografiar o elegir un comprobante",
     "photoWorking": "Reduciendo imagen …",
     "photoRemove": "Quitar comprobante",
@@ -1122,7 +1130,13 @@
       "3": "Segundo cuarto desde arriba dentro del campo de competición",
       "4": "Cuarto superior dentro del campo de competición"
     },
-    "readByAi": "Valores leídos o calculados dos veces a partir de la fuente por una IA, aún sin revisar por un especialista."
+    "readByAi": "Valores leídos o calculados dos veces a partir de la fuente por una IA, aún sin revisar por un especialista.",
+    "modelledRange": "{{range}} · referencia modelada",
+    "quarterEdge": {
+      "1": "Entre el cuarto inferior y el segundo cuarto desde abajo. Con {{persons}} personas no se puede precisar más.",
+      "2": "Entre los dos cuartos centrales. Con {{persons}} personas no se puede precisar más.",
+      "3": "Entre el segundo cuarto desde arriba y el cuarto superior. Con {{persons}} personas no se puede precisar más."
+    }
   },
   "reminders": {
     "eyebrow": "Historial",
@@ -6668,7 +6682,8 @@
       "age": "edad",
       "sex": "sexo",
       "level": "nivel",
-      "discipline": "deporte"
+      "discipline": "deporte",
+      "tester": "evaluador"
     },
     "title": "Tu evolución",
     "count_one": "{{count}} medición comparable.",
@@ -7665,20 +7680,20 @@
   "outlook": {
     "title": "Cómo seguir",
     "retest": {
-        "title": "Cuándo repetir el test",
-        "from": "A partir del {{date}}.",
-        "due": "Pendiente desde el {{date}}.",
-        "own_one": "Tu intervalo: cada {{count}} día.",
-        "own_other": "Tu intervalo: cada {{count}} días.",
-        "preset_one": "Valor de KYDON: cada {{count}} día; sin base científica, se puede cambiar.",
-        "preset_other": "Valor de KYDON: cada {{count}} días; sin base científica, se puede cambiar.",
-        "off": "El recordatorio está desactivado.",
-        "change": "Fijar intervalo"
-      },
+      "title": "Cuándo repetir el test",
+      "from": "A partir del {{date}}.",
+      "due": "Pendiente desde el {{date}}.",
+      "own_one": "Tu intervalo: cada {{count}} día.",
+      "own_other": "Tu intervalo: cada {{count}} días.",
+      "preset_one": "Valor de KYDON: cada {{count}} día; sin base científica, se puede cambiar.",
+      "preset_other": "Valor de KYDON: cada {{count}} días; sin base científica, se puede cambiar.",
+      "off": "El recordatorio está desactivado.",
+      "change": "Fijar intervalo"
+    },
     "training": {
       "title": "Entrenar por tu cuenta",
       "hint": "No es una recomendación de entrenamiento: KYDON no deduce ejercicios ni carga de un resultado de test. Aquí encuentras contenidos sobre lo que mide este test; tú eliges y ajustas.",
-        "none": "KYDON no tiene contenidos de entrenamiento para lo que mide este test.",
+      "none": "KYDON no tiene contenidos de entrenamiento para lo que mide este test.",
       "search": "Ver {{focus}}"
     },
     "reliability": {
@@ -7719,5 +7734,10 @@
     "ruffierOrder": "El pulso tras el esfuerzo está por debajo del pulso en reposo. Revisa los datos introducidos.",
     "dropHeight": "La altura de salto se calcula a partir del tiempo de vuelo; la altura introducida no cuenta.",
     "boscoFlight": "El tiempo de vuelo medio por salto es irrealmente largo. Revisa el tiempo de vuelo y el número de saltos."
+  },
+  "variants": {
+    "lineRule": {
+      "3": "Ambos pies tras la línea, en sala"
+    }
   }
 }

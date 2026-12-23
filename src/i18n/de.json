@@ -787,11 +787,10 @@
       "no_variant": "Die Vergleichswerte gelten für eine bestimmte Ausführung des Tests. An dieser Messung ist nicht festgehalten, wie er ausgeführt wurde; unter «Wert korrigieren» lässt sich das nachtragen.",
       "other_variant": "Die Vergleichswerte gelten für eine andere Ausführung des Tests als deine Messung. Der Wert bleibt vergleichbar mit dir selbst."
     },
-    "basisPercentile": "aus Perzentil {{percentile}} gegenüber {{group}}",
+    "basisPercentile": "aus {{percentile}} gegenüber {{group}}",
     "basisBand": "aus dem Band «{{band}}» der Quelle, gegenüber {{group}}",
     "caveat": "Die Stufen liegen bei −1, 0, +1 und +2 Standardabweichungen einer Normalverteilung. Sie sind gesetzt, nicht aus den Daten abgeleitet, und ein Referenzwert ist eine Vergleichsgrundlage, kein physiologischer Grenzwert.",
     "scaleLabel": "Einordnungsskala",
-    "orientationPercentile": "Perzentil {{percentile}} · nur Orientierung",
     "ruleWithdrawn": "Regel zurückgezogen",
     "ruleRecalculated": "Einordnung neu berechnet",
     "orientationRange": "{{range}} · nur Orientierung"

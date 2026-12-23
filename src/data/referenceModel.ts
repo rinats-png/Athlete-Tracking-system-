@@ -304,8 +304,9 @@ export interface WithdrawnReference {
  *   2026-12-23T07:45  Unterarmstütz, Bankdrücken 10RM, 10/5-Sprungtest und Farmer’s Carry ohne Fremdvergleich: der Ablauf der
  *                     Quelle weicht ab, bis zur Entscheidung des Betreibers. T07:30 war ein Zwischenstand auf
  *                     einem Arbeitszweig und wurde nie ausgeliefert.
+ *   2026-12-23T13:30  Judogi-Klimmzug ohne Fremdvergleich (die Quelle zählt anders); 5 × 5 m nur mit bestätigter Halle.
  */
-export const REFERENCE_VERSION = '2026-12-23T07:45'
+export const REFERENCE_VERSION = '2026-12-23T13:30'
 
 /** Die Standardreihe, wenn ein Eintrag keine eigene nennt. */
 export const P_ANCHORS = [10, 25, 50, 75, 90, 99] as const

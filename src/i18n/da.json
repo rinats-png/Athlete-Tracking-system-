@@ -787,11 +787,10 @@
       "no_variant": "Referenceværdierne gælder for en bestemt udførelse af testen. Ved denne måling er det ikke noteret, hvordan den blev udført; du kan tilføje det ved at rette værdien.",
       "other_variant": "Referenceværdierne gælder for en anden udførelse af testen end din måling. Værdien kan stadig sammenlignes med dig selv."
     },
-    "basisPercentile": "fra percentil {{percentile}} mod {{group}}",
+    "basisPercentile": "fra {{percentile}} mod {{group}}",
     "basisBand": "fra kildens bånd \"{{band}}\", mod {{group}}",
     "caveat": "Niveauerne ligger ved −1, 0, +1 og +2 standardafvigelser i en normalfordeling. De er fastsat, ikke udledt af data, og en referenceværdi er et sammenligningsgrundlag, ikke en fysiologisk grænse.",
     "scaleLabel": "Skala for indplacering",
-    "orientationPercentile": "Percentil {{percentile}} · kun til orientering",
     "ruleWithdrawn": "Reglen er trukket tilbage",
     "ruleRecalculated": "Vurderingen er beregnet igen",
     "orientationRange": "{{range}} · kun til orientering"
