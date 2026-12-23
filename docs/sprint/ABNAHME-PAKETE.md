@@ -391,7 +391,7 @@ auf `9e3ceb23`, 22.12.: 764 Ausführungen (382 Fälle je Browser), 722 wie erwar
 | Namen unterscheidbar (Gruppentest) | 1 | 1 | wahrscheinlich Prüffall: zählt die Zeilen, ohne auf die Liste zu warten (4 bzw. 0 von 12) |
 | Tastatur: `/suche` und Ablauf bis zum Bericht | 3 | – | **Prüffall, richtiggestellt**: Tab verlässt in Firefox am Ende die Seite. Mit nachgestelltem Verhalten in Chromium scheitert der alte Ablauf mit demselben Fehlertext, der neue besteht und wird bei Fokusfalle und unerreichbarem Ziel rot. Neu: Umschalt+Tab ab dem Suchfeld. Bestätigung im echten Firefox steht aus |
 | Uhr nach dem Neuladen | 2 | – | Laut Koordination im zweiten Lauf (51217908758) in beiden Browsern grün; von mir nicht nachgesehen |
-| Widerruf K-046 | – | 2 | **ungeklärt**: Der zweite Abgleich wird nicht fertig; ob die App oder der nachgebildete Server schuld ist, zeigt das Protokoll nicht |
+| Widerruf K-046 | – | 2 | **Prüfweg**: Mit Service Worker erreicht der zweite Abgleich den nachgebildeten Server nicht; ohne ihn beide grün (Lauf 51230783596) |
 | Gegenprobe Kontrast | – | 1 | **ungeklärt**: Die Messung erkennt blasse Schrift dort nicht, Kontrastwerte aus WebKit zählen daher nicht |
 
 **Ohne Fehler in beiden Browsern:** CSV, Formvorhersage, Uhr (`abnahme-k-uhr`), Laufimport, Referenzauswahl, Sinclair, Versuche. Für diese Fälle ist O6 auf dem Stand
@@ -411,4 +411,7 @@ Der Lauf hat keine Bilder oder Aufzeichnungen abgelegt. Zur Klärung braucht es 
 K-043 gilt im Protokoll als erwartet rot (K-043-1) und verhält sich in Chromium gleich: Nichts wird übertragen, das zweite Konto sieht einen Hinweis und weiter die Leistungswerte.
 
 **WebKit:** nach 60 Minuten abgebrochen, ohne Fehlertexte. Bis dahin 345 grün; rot sind fast alle Fälle, die auf einem Gerät mehrmals abgleichen, auch beide zu K-046. Start ohne Server 4 von 5, der fünfte blieb beim Schliessen des Browsers hängen.
-**Kein Nachweis und kein Beleg gegen die App.** Verdacht: Mit aktivem Service Worker gehen Anfragen am nachgebildeten Server vorbei. Das klärt Lauf 51230783596 der Koordination. Der eigene Lauf 51232119364 (`cloud/browserlauf-2`) prüft nur Tastatur, Sprungvideo und die berichtigte Sicherung.
+**Kein Beleg gegen die App, sondern Prüfweg** (Lauf 51230783596 der Koordination, Protokoll nachgesehen): Ab dem zweiten Laden steuert der Service Worker die Seite, und in WebKit gehen deren Anfragen am nachgebildeten Server vorbei. Ein echter Dienst bekommt GET und POST auch dann, und die Sperre des Abgleichs ist nach dem Neuladen frei.
+Ohne Service Worker bis zum Abbruch 76 grün, rot nur K-043 (bekannt); beide Fälle zu K-046 grün. Der übrige Abgleich läuft als 51233119122. **Offen:** ein seltener Stillstand in WebKit beim ersten Einrichten des Service Workers (1 von 5 und 1 von 3).
+WebKit heisst hier: geprüft ohne Service Worker gegen einen nachgebildeten Server, **nicht abgenommen**.
+Der eigene Lauf 51232119364 (`cloud/browserlauf-2`) prüft Tastatur, Sprungvideo und die berichtigte Sicherung.
