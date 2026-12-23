@@ -2,7 +2,8 @@ import { entered, entriesIn, withEntered } from '@/domain/unsent'
 import { printOf, readSyncState } from '@/lib/supabase/syncState'
 import type { StoredData } from './localStore'
 import type { RefusedFor } from './foreignStore'
-import { keepUnsent, readEntering, readUnsent, unsentData, writeEntering, type Entering, type UnsentCopy } from './unsent'
+import { clearedSince, clearingMark } from './backup'
+import { keepUnsent, readEntering, readUnsent, unsentData, unsentSlot, writeEntering, type Entering, type UnsentCopy } from './unsent'
 
 /**
  * Sichern, was mit einem fremden Bestand auf dem Gerät zu tun hat
@@ -26,7 +27,10 @@ const tab = inTab(TAB_KEY) ?? inTab(TAB_KEY, String(Math.random())) ?? ''
 
 type Copy = Entering['copy']
 /** Eine Sicherung je Reiter, sie wächst mit. */
-let kept: { copy: Copy; data: StoredData; saved: boolean } | null = null
+let kept: { copy: Copy; data: StoredData; saved: boolean; mark: number } | null = null
+/** Eingaben, die in der Liste standen. Fehlt eine dort später, hat jemand sie gelöscht, vielleicht in einem anderen Fenster. */
+const listed = new Set<string>()
+const standsIn = (id: string): boolean => readEntering().some((e) => e.id === id)
 /** Wohin die vorige Eingabe gerade unterwegs ist. */
 let underway: Copy | null = null
 
@@ -35,6 +39,7 @@ export function noteEntered(user: string | null, owner: string | null, before: S
   const kind = reason === 'gone' ? 'gone' : 'entered'
   const more = entered(before, after, user === owner)
   if (!more) return null
+  if (kept && clearedSince(kept.mark, unsentSlot(kept.copy.at))) kept = null
   const same = (c: Pick<UnsentCopy, 'at' | 'user' | 'kind'> | null | undefined, at: string) => c?.at === at && c.user === (user ?? '') && c.kind === kind
   // Ist sie inzwischen verworfen, beginnt eine neue.
   const open = (at: string | null) => at != null && (same(underway, at) || (kept?.saved === false && same(kept.copy, at)) || readUnsent(user).some((c) => same(c, at)) || readEntering().some((e) => same(e.copy, at)))
@@ -43,18 +48,23 @@ export function noteEntered(user: string | null, owner: string | null, before: S
   underway = { at, user: user ?? '', owner: printOf(pool ?? user ?? ''), kind }
   const entry: Entering = { id: `${at}/${Math.random()}`, copy: underway, more, tab, since: Date.now() }
   if (user != null) writeEntering([...readEntering(), entry])
+  if (standsIn(entry.id)) listed.add(entry.id)
   return entry
 }
 
 /** Das Festgehaltene in seine Sicherung legen. */
 export async function keepEntered(entry: Entering | null): Promise<'kept' | 'lost' | 'blocked'> {
   if (!entry) return 'blocked'
+  const deleted = () => listed.has(entry.id) && !standsIn(entry.id)
+  if (deleted()) return 'blocked'
   const { copy, more } = entry
   const mine = kept?.copy.at === copy.at ? kept : null
   const earlier = mine?.data ?? (await unsentData(copy.at))
   const data = earlier ? withEntered(earlier, more) : more
+  if (deleted()) return 'blocked'
+  const mark = clearingMark()
   const saved = copy.user !== '' && (await keepUnsent({ ...copy, count: entriesIn(data) }, data))
-  kept = { copy, data, saved: saved || (mine?.saved ?? false) }
+  kept = { copy, data, saved: saved || (mine?.saved ?? false), mark }
   if (underway === copy) underway = null
   if (!saved) return 'lost'
   inTab(OPEN_KEY, copy.at)
@@ -68,7 +78,10 @@ const PATIENCE = 10_000
 /** Beim Start: was beim letzten Mal nicht mehr in seine Sicherung kam. */
 export async function finishEntered(): Promise<void> {
   const due = (e: Entering) => e.tab === tab || Date.now() - e.since > PATIENCE
-  for (const entry of readEntering().filter(due)) await keepEntered(entry)
+  for (const entry of readEntering().filter(due)) {
+    listed.add(entry.id)
+    await keepEntered(entry)
+  }
   if (readEntering().some((e) => e.tab !== tab)) setTimeout(() => void finishEntered(), PATIENCE + 1_000)
 }
 

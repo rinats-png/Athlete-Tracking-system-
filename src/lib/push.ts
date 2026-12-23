@@ -1,7 +1,7 @@
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase/client'
 import { outgoing } from '@/lib/supabase/outgoing'
 import { storedUser } from '@/lib/supabase/session'
-import { FLAG_KEY, PUSH_LEAVING_KEY, changed, leavePush, pushFlag, pushRowGone, pushSupported, read, readLeft, write, writeLeft, type Flag } from '@/lib/pushDevice'
+import { FLAG_KEY, PUSH_LEAVING_KEY, changed, finishLeaving, leavePush, pushFlag, pushRowGone, pushSupported, read, readLeft, write, writeLeft, type Flag } from '@/lib/pushDevice'
 
 export * from '@/lib/pushDevice'
 
@@ -128,6 +128,12 @@ export async function enablePush(locale: string): Promise<PushState> {
   }
   const { error } = await out.send((supabase) => supabase.from('push_subscriptions').upsert(row, { onConflict: 'endpoint' }))
   if (error) return 'off'
+  // Inzwischen abgemeldet: dann endet auch, was der Browser eben angemeldet hat.
+  if (storedUser()?.id !== userId) {
+    write(PUSH_LEAVING_KEY, true)
+    void finishLeaving()
+    return 'signed_out'
+  }
   write(FLAG_KEY, { user: userId, endpoint: json.endpoint })
   // Gibt der Browser dieselbe Adresse noch einmal aus, ist die Zeile wieder richtig.
   pushRowGone(userId, json.endpoint)

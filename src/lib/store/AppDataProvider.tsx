@@ -97,6 +97,7 @@ import { markEntriesGone, mergeHealth, type IncomingHealth } from '@/lib/health/
 import { FOCUS_HARD_LIMIT } from '@/domain/trainingFocus'
 import { withTracking } from './trackedActions'
 import { nachladen } from '@/lib/nachladen'
+import { keepInQuarantine } from './quarantine'
 import { isWindowOutdated } from '@/lib/pwaUpdate'
 import type {
   AttemptSelection,
@@ -1917,7 +1918,7 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
       importAthleteJson: (json) => {
         const outcome = importAthlete(json, latest())
         // Vor einem fremden Bestand nichts dazulegen: die Datei gehört nicht zu ihm.
-        if (outcome.quarantine.length > 0 && !foreignNow()) void nachladen(() => import('./quarantine')).then((m) => m.keepInQuarantine(outcome.quarantine))
+        if (outcome.quarantine.length > 0 && !foreignNow()) keepInQuarantine(outcome.quarantine)
         if (outcome.ok && outcome.data) {
           setGone(NOBODY)
           commitStore(outcome.data)

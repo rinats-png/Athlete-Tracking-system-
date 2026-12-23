@@ -53,6 +53,8 @@ async function clearAll(what: Clearing, local: () => void): Promise<void> {
   local()
   if (!noted) noteClearing(what)
   await finishClearing()
+  // Bis die Seite wirklich geht, kommt vielleicht noch eine Antwort vom Server an und wird abgelegt: beim Gehen noch einmal.
+  window.addEventListener('pagehide', local, { once: true })
 }
 const clearSession = (): void => {
   try {

@@ -84,7 +84,7 @@ export async function grantAiConsent(ageConfirmed: boolean): Promise<boolean> {
         { onConflict: 'user_id' },
       ),
     )
-    if (error) return false
+    if (error || me() !== out.userId) return false
     remember(out.userId, 'granted')
     return true
   } catch {

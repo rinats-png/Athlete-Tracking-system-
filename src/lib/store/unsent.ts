@@ -1,8 +1,9 @@
 import type { StoredData } from './localStore'
 import { STORAGE_PREFIX } from './migrateStorage'
-import { dropBackup, dropSnapshot, readSnapshot, writeSnapshot, type Recovery } from './backup'
+import { clearedSince, clearingMark, dropBackup, dropSnapshot, readSnapshot, writeSnapshot, type Recovery } from './backup'
 import { printOf, readSyncOwner } from '@/lib/supabase/syncState'
-import { nachladen } from '@/lib/nachladen'
+import { LIST_AREAS, listOf } from '@/domain/syncRecords'
+import { isBlankPlaceholder } from './placeholder'
 import { storedUser } from '@/lib/supabase/session'
 
 /**
@@ -69,7 +70,15 @@ function whoIn(data: StoredData): UnsentCopy['who'] {
 
 /** Erst der Inhalt, dann der Eintrag. `false`: nicht gesichert — dann darf der Bestand nicht geräumt werden. */
 export async function keepUnsent(copy: UnsentCopy, data: StoredData): Promise<boolean> {
-  return (await writeSnapshot(unsentSlot(copy.at), data)) && writeList((list) => [...list.filter((c) => c.at !== copy.at), { ...copy, who: whoIn(data) }])
+  const slot = unsentSlot(copy.at)
+  const mark = clearingMark()
+  if (!(await writeSnapshot(slot, data))) return false
+  // Währenddessen geräumt: dann gehört auch das weg, was eben noch hineinkam.
+  if (clearedSince(mark, slot)) {
+    await dropSnapshot(slot)
+    return false
+  }
+  return writeList((list) => [...list.filter((c) => c.at !== copy.at), { ...copy, who: whoIn(data) }])
 }
 
 export const unsentData = (at: string): Promise<StoredData | null> => readSnapshot<StoredData>(unsentSlot(at))
@@ -134,9 +143,10 @@ export function onUnsentChange(listener: () => void): () => void {
 export async function setAside({ data, savedAt, ownership }: Recovery): Promise<void> {
   const user = ownership?.user ?? storedUser()?.id
   if (!user) return
-  const { unsentOnly } = await nachladen(() => import('@/domain/unsent'))
   // Ohne gemeinsamen Stand zählt alles; ein leerer Bestand ist nicht der Rede wert.
-  const count = unsentOnly(data, null)?.count ?? 0
+  // Gezählt wird hier und nicht mit `domain/unsent.ts`: der Baustein liesse auf das Netz warten, und
+  // bis dahin überschriebe der Bestand des neuen Kontos die Zweitschrift.
+  const count = data.testDays.length + data.athletes.reduce((n, a) => (isBlankPlaceholder(a) ? n : n + 1 + LIST_AREAS.reduce((m, area) => m + listOf(a, area).length, 0)), 0)
   const owner = ownership?.user ? printOf(ownership.pool ?? ownership.user) : ''
   if (count === 0 || (await keepUnsent({ at: savedAt, count, user, owner }, data))) await dropBackup(savedAt)
 }

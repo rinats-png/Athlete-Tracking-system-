@@ -1,5 +1,5 @@
 import { isSupabaseConfigured, supabaseConfig } from './client'
-import { outgoing, type Carries, type Outgoing } from './outgoing'
+import { mayLeave, outgoing, type Carries, type Outgoing } from './outgoing'
 import { buildPlanIcs, type PlanIcsEvent } from '@/lib/export/ics'
 import { readFeedLocal, updateFeedLocal, type FeedTitles } from './calendarFeedState'
 
@@ -114,6 +114,11 @@ export const byteLength = (text: string) => new TextEncoder().encode(text).lengt
 
 /* ---------- Netz ---------- */
 
+/** Den Stand des Abos merken, solange dieses Konto noch hier ist: die Adresse ist ein Geheimnis und bleibt nicht nach dem Abmelden zurück. */
+const remember = (userId: string, change: Parameters<typeof updateFeedLocal>[0]): void => {
+  if (mayLeave('account', userId)) updateFeedLocal(change)
+}
+
 export type FeedFailure = 'unavailable' | 'offline' | 'not_signed_in' | 'too_large' | 'missing' | 'failed'
 export type FeedResult<T = void> = { ok: true; value: T } | { ok: false; reason: FeedFailure }
 
@@ -148,7 +153,7 @@ export async function enableFeed(ics: string): Promise<FeedResult<FeedUrls>> {
   const { error } = await r.send((supabase) => supabase.from('calendar_feeds').upsert({ user_id: r.userId, token_hash: tokenHash, ics }, { onConflict: 'user_id' }))
   if (error) return fail('failed')
   const fingerprint = await feedFingerprint(ics)
-  updateFeedLocal((p) => ({ ...p, active: { userId: r.userId, token, fingerprint, uploadedAt: Date.now() } }))
+  remember(r.userId, (p) => ({ ...p, active: { userId: r.userId, token, fingerprint, uploadedAt: Date.now() } }))
   return { ok: true, value: urls }
 }
 
@@ -164,11 +169,11 @@ export async function updateFeed(ics: string): Promise<FeedResult> {
   const { data, error } = await r.send((supabase) => supabase.from('calendar_feeds').update({ ics }).eq('user_id', r.userId).select('user_id'))
   if (error) return fail('failed')
   if (!Array.isArray(data) || data.length === 0) {
-    updateFeedLocal((p) => ({ ...p, active: null }))
+    remember(r.userId, (p) => ({ ...p, active: null }))
     return fail('missing')
   }
   const fingerprint = await feedFingerprint(ics)
-  updateFeedLocal((p) => ({ ...p, active: p.active ? { ...p.active, fingerprint, uploadedAt: Date.now() } : p.active }))
+  remember(r.userId, (p) => ({ ...p, active: p.active ? { ...p.active, fingerprint, uploadedAt: Date.now() } : p.active }))
   return { ok: true, value: undefined }
 }
 
@@ -178,7 +183,7 @@ export async function disableFeed(): Promise<FeedResult> {
   if (!r.ok) return r
   const { error } = await r.send((supabase) => supabase.from('calendar_feeds').delete().eq('user_id', r.userId))
   if (error) return fail('failed')
-  updateFeedLocal((p) => ({ ...p, active: null }))
+  remember(r.userId, (p) => ({ ...p, active: null }))
   return { ok: true, value: undefined }
 }
 
@@ -193,7 +198,7 @@ export async function feedServerStatus(): Promise<FeedResult<{ exists: boolean; 
   const { data, error } = await r.supabase.from('calendar_feeds').select('updated_at, last_fetch_at').eq('user_id', r.userId).maybeSingle()
   if (error) return fail('failed')
   const row = data as { updated_at: string; last_fetch_at: string | null } | null
-  updateFeedLocal((p) => {
+  remember(r.userId, (p) => {
     if (!row) return p.active?.userId === r.userId ? { ...p, active: null } : p
     if (p.active?.userId === r.userId) return p
     return { ...p, active: { userId: r.userId, token: null, fingerprint: null, uploadedAt: 0 } }

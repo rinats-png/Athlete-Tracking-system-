@@ -57,6 +57,7 @@ export async function pushPending(supabase: SupabaseClient, userId: string, emai
   if (!local.pending || storedUser()?.id !== userId) return
   // Während der Antwort neu gewählt: das ist noch nicht oben und geht als Nächstes hinaus.
   const sent = () => {
+    if (storedUser()?.id !== userId) return
     const now = mine()
     if (now.at === local.at && now.state === local.state) writeSensitiveConsent({ ...local, pending: false, email: null }, userId)
   }
@@ -95,7 +96,8 @@ export async function resolveSensitiveConsent(supabase: SupabaseClient, userId: 
 
     // Alle Spalten: eine, die der Server noch nicht kennt, wäre sonst ein Fehler.
     const { data, error } = await supabase.from('sensitive_consents').select('*').eq('user_id', userId).maybeSingle()
-    if (error) return state(null)
+    // Inzwischen abgemeldet oder geräumt: hier bleibt kein Eintrag zu diesem Konto zurück.
+    if (error || storedUser()?.id !== userId) return state(null)
     const row = data as ConsentRow | null
     const valid = row != null && row.version === SENSITIVE_CONSENT_VERSION && row.withdrawn_at == null
     const kind: SensitiveConsentKind = row?.kind === 'coach' ? 'coach' : 'self'

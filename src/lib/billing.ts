@@ -1,5 +1,6 @@
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase/client'
 import { outgoing } from '@/lib/supabase/outgoing'
+import { storedUser } from '@/lib/supabase/session'
 import { billingModeFrom, coachGrantAfterRead, type Entitlement } from '@/domain/entitlement'
 import { TERMIN_PASS_IM_VERKAUF, type AthletePlanId, type CoachTierId, type EntitlementProduct } from '@/data/pricing'
 import { trackEvent } from '@/lib/analytics'
@@ -108,6 +109,7 @@ export function clearBillingState(): void {
  */
 export async function refreshBillingState(): Promise<BillingState | null> {
   if (!isSupabaseConfigured()) return null
+  const user = storedUser()?.id
   const supabase = await getSupabase()
   if (!supabase) return null
   const { data: auth } = await supabase.auth.getUser()
@@ -115,6 +117,8 @@ export async function refreshBillingState(): Promise<BillingState | null> {
   const { data, error } = await supabase.from('entitlements').select('product, status, current_period_end')
   if (error) return null
   const grant = await supabase.rpc('my_coach_plan_grant')
+  // Inzwischen abgemeldet oder ein anderes Konto: es erbte sonst diese Stufe.
+  if (storedUser()?.id !== user) return null
   const state: BillingState = {
     entitlements: (data ?? []).map(parseEntitlement).filter((e): e is Entitlement => e != null),
     // Schlägt nur der Zuschuss-Abruf fehl, bleibt der bisherige Stand (domain/entitlement).

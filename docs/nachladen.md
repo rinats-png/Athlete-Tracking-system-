@@ -31,6 +31,27 @@ deshalb auch Bausteine sperren, die ihn nur mitbenutzen.
 seinem Zwischenspeicher; in WebKit gelang das in der Messung nicht. Dort hilft dann nur
 das Neuladen. Nach dem ersten Besuch liefert der Service Worker beides vom Gerät.
 
+**Verlassen der Seite.** Dabei bricht der Browser laufende Abrufe ab. Die Fehleransicht hielt
+das für einen Fehlschlag und lud neu, mitten in den Weg hinaus (WebKit: 18 von 80 Durchläufen,
+ohne die Behebung 0). Während die Seite verlassen wird, meldet `bausteine.ts` deshalb keinen
+Fehlschlag; bleibt sie nach fünf Sekunden doch stehen, holt es die Dateien neu.
+
+## Späte Arbeit nach Abmelden, Leeren und Löschen
+
+Durchgesehen am 23.12.2026: jede Stelle, die nach dem Warten auf Netz oder IndexedDB schreibt.
+
+| Was noch ankommen kann | Was es verhindert |
+|---|---|
+| Bezahlstufe, Trainerstand | Prüfung des Kontos vor dem Ablegen; `signOut` räumt danach noch einmal, denn bis zur Antwort des Dienstes gilt die Sitzung noch |
+| Laufende Zweitschrift (`writeBackup`), Sicherung (`keepUnsent`), abgewiesene Eingabe (`foreignKeep`) | `clearedSince()` in `backup.ts`, auch wenn ein anderes Fenster geräumt hat |
+| Gesundheitsschlüssel, Kalenderadresse, Push, Einwilligungen (KI, Gesundheitsangaben) | Prüfung des Kontos vor dem Ablegen; Push meldet den Browser wieder ab |
+| Alles andere im selben Fenster, bis die Seite geht | Nach dem Leeren und nach «Konto löschen» wird beim Gehen noch einmal geräumt (`wipeDevice.ts`) |
+| Abgleich, Gesundheitsabgleich | eigene Bindung an Konto und Räumungsstand (`holds`), hier nicht geändert |
+
+Mit eigenem Gegenfall: Bezahlstufe (gleiches und zweites Fenster), fremde Zweitschrift. Die
+übrigen sind am Code gefunden; der Fall zur laufenden Zweitschrift in
+`tests/spaetes-schreiben.spec.ts` war schon ohne die Änderung grün und belegt sie nicht.
+
 ## Stellen mit Folgen für Daten oder Datenschutz
 
 | Stelle | Nächster Versuch |
@@ -38,7 +59,8 @@ das Neuladen. Nach dem ersten Besuch liefert der Service Worker beides vom Gerä
 | Freigabe zurückziehen (`useShareRetraction`) | Netz zurück, App wieder vorn |
 | Abgleich (`useAutoSync`), Verbindung zum Konto (`client.ts`) | Wiederholung mit wachsendem Abstand, Netz zurück |
 | Widerrufenes aus den Kopien nehmen (`withdrawnCopies`) | `nachladen()` |
-| Abgewiesenes aufheben (`quarantine`), fremde Zweitschrift weglegen (`unsent`) | `nachladen()` |
+| Abgewiesenes aufheben (`quarantine`) | steckt im Startpaket, kann nicht ausbleiben |
+| Fremde Zweitschrift weglegen (`unsent`) | braucht keinen Baustein mehr. Wartete sie auf einen, überschrieb der Bestand des neuen Kontos sie inzwischen |
 | Eingabe vor fremdem Bestand sichern (`foreignKeep`) | Hinweis «nicht gesichert» sofort; geladen wird im Hintergrund weiter |
 | Neuer eigener Bestand (`beginOwnStore`) | Hinweis; der Knopf versucht es erneut, verworfen wird nichts |
 | Einwilligung (`sensitiveConsent`) | Im Profil fest enthalten; bei der Registrierung geht das Absenden nicht durch, der nächste Druck versucht es erneut |
