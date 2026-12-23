@@ -1,10 +1,12 @@
 # Bekannte Reste von Stufe 1
 
-Was der Prüfcommit Stufe 1 bewusst nicht löst. Zeile 1 und 2 sind gelöst (siehe unten). Jede andere hat einen Prüffall, bis auf Zeile 9 mit `test.fail`: Er wird rot, sobald die Lage gelöst ist. Alles gegen den nachgebauten Server gemessen, keine Abnahme.
+Was der Prüfcommit Stufe 1 bewusst nicht löst. Zeile 1 und 2 sind hier behoben (siehe unten), bleiben aber in der Liste, bis die Fremdprüfung es bestätigt. Jede andere hat einen Prüffall, bis auf die Zeilen 1, 2, 9 und S1a mit `test.fail`: Er wird rot, sobald die Lage gelöst ist. Alles gegen den nachgebauten Server gemessen, keine Abnahme.
 **Still** heisst: Etwas geht verloren oder kommt zurück, ohne dass jemand gefragt wird.
 
 | Nr. | Lage | Was der Nutzer erlebt | Still? | Prüffall |
 |---|---|---|---|---|
+| 1, 2 | Zwei Geräte legen denselben Tag an, bevor sie voneinander wissen, und eine Antwort geht verloren oder die App wird vorher geschlossen. Dazu die Variante A1a der Fremdprüfung (Antwort «hier»). | Ein Wert ist weg oder der Tag leer. Mit `e0bb0b35` in der Suche nicht mehr gefunden; Nachprüfung steht aus. | **ja**, vor der Behebung | `bekannte-reste`, sechs Fälle ohne Markierung |
+| S1a | Zu einem Körperwert ist eine Frage offen, und die Person wird auf dem anderen Gerät gelöscht. | Person, Frage und Wert sind weg, es heisst «abgeglichen». | **ja** | `fremdpruefung-person-frage` auf `cloud/abnahme-abgleich`: **rot** |
 | 3 | Derselbe Tag auf zwei oder drei Geräten, dazu mehrere Störungen, Änderungen oder Antworten in ungünstiger Reihenfolge. | Je nach Fall: Ein Wert ist weg. Ein geleerter Wert steht wieder da. Ein ganzer Tag fehlt. Es heisst «abgeglichen», obwohl hier ein Eintrag fehlt. Eine Frage hat keinen Inhalt. | **ja** | `sync-zufall`, «bekannter Rest» (sechs Startwerte) |
 | 4 | Derselbe Tag auf zwei Geräten, einer enthält nur Angaben, die unter die Einwilligung fallen, und die Einwilligung wird widerrufen. | Im Konto stehen für den Tag zwei Zeilen. Am Bildschirm fehlt nichts; mit erneuter Einwilligung ist es wieder eine. | nein | `widerruf-tag`, «nur Schlaf» |
 | 5 | Denselben Gesundheitseintrag (zum Beispiel ein Symptom) ändern zwei Geräte. | Die spätere Geräteuhr gewinnt, die andere Fassung ist weg. | **ja** | `datenregeln`, «beide ändern denselben Eintrag» |
@@ -13,7 +15,7 @@ Was der Prüfcommit Stufe 1 bewusst nicht löst. Zeile 1 und 2 sind gelöst (sie
 | 8 | Ein zweites Fenster ist vom Browser eingefroren, während es abgleicht. | Der Abgleich hier wartet ohne Ende und sagt es nicht. Verloren geht nichts. | nein, aber ohne Hinweis | `sync-sperre` |
 | 9 | «Abmelden und Gerät leeren». | Nichts Sichtbares. Im Gerätespeicher bleibt ein Platzhalter aus lauter «x» (`kydon.reserve`), keine Angabe über jemanden. | nein | `security`, «kein einziger Schlüssel»: ohne Markierung **rot**. Gelöst in `3504f6c1` auf `cloud/b-nachladen-klein`, hier nicht ein zweites Mal gebaut |
 
-Dazu ein Rest ohne festen Prüffall, erst mit der Tagesregel lösbar: Beide Geräte kennen 70. Hier ändert jemand auf 71 und setzt vor dem Abgleich bewusst auf 70 zurück, dort trägt jemand 72 ein. Dann gilt 72, **still**: Für den Vergleich mit dem gemeinsamen Stand sieht das Zurücksetzen aus wie «nichts geändert». Gezählt mit `fremdpruefung-tag-zugleich` (Zweig `cloud/abnahme-abgleich`): bis drei Handlungen 91 von 903 Abfolgen am gemeinsamen Tag, alle mit «setzt zurück».
+Dazu ein Rest ohne festen Prüffall (A1b der Fremdprüfung), erst mit der Tagesregel lösbar: Beide Geräte kennen 70. Hier ändert jemand auf 71 und setzt vor dem Abgleich bewusst auf 70 zurück, dort trägt jemand 72 ein. Dann gilt 72, **still**: Für den Vergleich mit dem gemeinsamen Stand sieht das Zurücksetzen aus wie «nichts geändert». Gezählt mit `fremdpruefung-tag-zugleich` (Zweig `cloud/abnahme-abgleich`): bis drei Handlungen 91 von 903 Abfolgen am gemeinsamen Tag, alle mit «setzt zurück».
 
 ## Zwei Sätze zur Aktualisierung der App
 
@@ -25,7 +27,7 @@ Dazu ein Rest ohne festen Prüffall, erst mit der Tagesregel lösbar: Beide Ger�
 Zeile 3 hat dieselbe Wurzel wie die gelösten Zeilen 1 und 2: Jeder Tag bekommt auf jedem Gerät eine eigene Kennung, und zwei Kennungen müssen zusammenfinden. Der Zufallslauf stört viel öfter als ein Mensch. Dort sind von 30 bekannten Startwerten auf `21dcdd1a` 21 rot und 9 grün; in der gezielten Suche mit zwei Geräten, einem Tag und einem Feld waren es 10 von 2731 Abfolgen. Eine Häufigkeit im Alltag folgt daraus nicht. Mit der Behebung zu 1 und 2 sind es noch 18 rote; auf 1200 frischen Startwerten 16 statt 17, keiner neu.
 Rot sind: 8000520, 8000037, 8000087, 8000717, 52098, 52463, 52477, 9000028, 9000054, 9000129, 9000217, 9000255, 9000329, 9000477, 9000695, 9100009, 9100098, 9100345.
 
-## Gelöst: Zeile 1 und 2
+## Behoben, Nachprüfung steht aus: Zeile 1 und 2
 
 Zwei Geräte legten denselben Tag an, bevor sie voneinander wussten, sendeten zugleich, und eine Antwort ging verloren oder die App wurde vorher geschlossen. Danach zeigte die Frage nur einen der zwei Werte oder keinen. Zwei Stellen:
 

@@ -23,9 +23,26 @@ Stand: 23. Dezember 2026. Für die nächste Sitzung, die als einzige am Abgleich
 
 - **Stiller Verlust weiterhin möglich:** War ein Tag schon gemeinsam bekannt, setzt ein Gerät in 91 von 903 Abfolgen einen Wert still zurück ([RESTE-STUFE1.md](RESTE-STUFE1.md)). Das behebt erst die eingebaute Tagesregel. Massstab: Die Suche der Fremdprüfung muss dort 0 zeigen.
 - Der Einbau. Die Rechnung belegt die Regeln, nicht die App.
-- Die Fremdprüfung von `e0bb0b35`, Entwurf und Migration ist erbeten, das Ergebnis steht aus.
-- Die Migration `20261223100000_series_day_lists.sql` ist nur lokal gelaufen. Sie muss vor der App-Fassung eingespielt sein, die sie braucht. Einspielen nur nach Freigabe des Betreibers.
+- Fremdprüfung: Die reinen Regeln tragen. **Die Migration `20261223100000_series_day_lists.sql` fällt durch (TR1) und darf so nicht eingespielt werden.** Das Ergebnis zu `e0bb0b35` steht noch aus.
+- Nach der Behebung gilt: Die Migration kommt vor der App-Fassung, die sie braucht, und nur nach Freigabe des Betreibers.
 - Körperwerte (`biometrics`) sind ein eigener, späterer Schritt.
+
+## Befunde der Fremdprüfung, vorgeschlagene Reihenfolge
+
+Quelle: `docs/sprint/FREMDPRUEFUNG-P0.md` auf `cloud/abnahme-abgleich`. Hier nur gelesen, nichts davon behoben. Die ersten drei sind von der Tagesregel unabhängig, verlieren heute Daten und sollten vor dem Einbau kommen.
+
+| Nr. | Befund | Ansatz der Fremdprüfung (nicht erprobt) |
+|---|---|---|
+| 1. L1c | An `a1a482ff`: Wird das Konto während eines Laufs halb gelöscht, leert sich das zweite Gerät still. `heedServerDeletion` fragt, `round()` merkt sich den Stand erst später. Fälle E8, E11 | Ausgangsstand aus derselben Antwort nehmen und an den Lauf weitergeben |
+| 2. S1a | Person anderswo gelöscht, während zu ihrem Körperwert eine Frage offen ist: alles still weg. Auch auf `cloud/p0-a2` rot. Fall `fremdpruefung-person-frage`, Startwert 23 | `untouched` in `sync.ts`: Ein Feld mit offener Frage zählt als geändert |
+| 3. H1, H1b | An `8defd0a9`: Gesundheitseintrag gesendet, Antwort verloren, hier geändert, dort gelöscht: Wert überall weg, ohne Sicherung. Startwerte 700016, 700019 | keiner genannt |
+| 4. TR1 | Auslöser hebt das Räumen nach einem Widerruf auf. Mit dem Einbau beheben | siehe unten |
+| 5. | Echter Stapel, `e850eea8`, ein Lauf: `tag-abbruch` «Abbruch nach dem Ankommen, erst geantwortet, local»: Die Antwort bleibt ohne Wirkung, die Frage steht wieder da, kein Verlust | Wiederholung abwarten |
+| 6. | Echter Stapel, `a1a482ff`: «inzwischen aus dem Team entfernt» (20b, 21), Knopf im Profil nicht gefunden | klären, ob App oder Prüffall |
+
+**Zu TR1.** Bei Widerruf behält der Auslöser jedes gesundheitsnahe Feld der Vorfassung (`if v_withdrawn`, Klartext ebenso); `dayTrigger` tut dasselbe, darum fiel es im Vergleich nicht auf. Einfach alles fallen zu lassen wäre auch falsch: Nach dem Räumen gilt `hold`, und die heutige App schickt dann fremde Angaben unverändert mit zurück, die jemand mit gültiger Einwilligung eintrug (`sensitiveRule`). Zu prüfender Vorschlag: Bei Widerruf bleibt ein solches Feld nur, wenn die schreibende App es mitschickt UND es in der Vorfassung mit demselben Wert stand. Räumen schickt nichts, also fällt es; Zurückbringen in eine geräumte Zeile scheitert, weil es dort fehlt. Offen dabei: eine alte App, die eine fremde Angabe nie geholt hat, und der Teambestand; Letzteres ist eine Entscheidung des Betreibers. Der Prüffall muss mit einer **gefüllten** Zeile beginnen.
+
+**Zu `cloud/b-kontosicht`** (`db18f33a`, `e0158244`; nur gelesen, nichts laufen lassen): kein Widerspruch zur Tagesregel gefunden. Beim Zusammenführen mit `cloud/p0-a2` gibt es Textkonflikte in `sync.ts` und `AppDataProvider.tsx`.
 
 ## Was auf `cloud/p0-a2-einbau` steht
 
