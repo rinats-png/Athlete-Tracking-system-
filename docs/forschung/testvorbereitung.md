@@ -8,7 +8,7 @@ Erzeugt aus `testvorbereitung.json`; dieselben Angaben stehen in `src/data/testP
 
 - **Dauer** ist die Summe der Zeiten, die die Anleitung nennt. Was sie ohne Zeit verlangt, steht als «+ Aufwärmen», «+ die Versuche selbst» daneben und ist nicht geschätzt. Aufbau zählt nicht.
 - «Mindestens» in der Anleitung zählt mit dem genannten Wert; gilt es dem ganzen Test (`hr_drift_test`), steht «mindestens» auch in der App.
-- Nennt die Anleitung eines maximalen Tests kein Aufwärmen, steht «Ohne Aufwärmen: Die Anleitung nennt keins» dabei. Ergänzt wird keins. «Höchstens sechs Versuche» ergibt «bis zu».
+- Nennt die Anleitung eines maximalen Tests kein Aufwärmen, steht «Aufwärmen nicht eingerechnet: Die Anleitung nennt keins» dabei. Ergänzt wird keins. «Höchstens sechs Versuche» ergibt «bis zu».
 - Die Dauer eines Laufs, eines Haltens oder eines Stufentests hängt von der Person ab. Dafür steht «deine Zeit über die Strecke» und Ähnliches, keine Zahl.
 - Gibt die Anleitung nichts her, fehlt die Zeile. Das betrifft 32 Tests. Bei 4 davon steht stattdessen die Zeitvorgabe der Vorschrift (`whole_body_isometric_force`, `ckcuest`, `isometric_adduction_single_leg`, `isometric_mid_thigh_pull`).
 - `docs/forschung/dauer/` nennt weitergehende Gesamtzeiten, die auf Annahmen beruhen. Sie sind hier bewusst nicht übernommen.

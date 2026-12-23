@@ -6579,7 +6579,7 @@
     "time": {
       "about": "etwa {{time}}",
       "atLeast": "mindestens {{time}}",
-      "noWarmup": "Ohne Aufwärmen: Die Anleitung nennt keins.",
+      "noWarmup": "Aufwärmen nicht eingerechnet: Die Anleitung nennt keins.",
       "upTo": "bis zu {{time}}",
       "part": {
         "warmup": "Aufwärmen {{time}}",

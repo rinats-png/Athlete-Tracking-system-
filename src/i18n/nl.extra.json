@@ -6579,7 +6579,7 @@
     "time": {
       "about": "ongeveer {{time}}",
       "atLeast": "minstens {{time}}",
-      "noWarmup": "Zonder warming-up: de instructies noemen er geen.",
+      "noWarmup": "Warming-up niet meegerekend: de instructies noemen er geen.",
       "upTo": "tot {{time}}",
       "part": {
         "warmup": "warming-up {{time}}",
