@@ -319,15 +319,16 @@ test.describe('die App beendet eine Freigabe, und dabei bricht etwas ab', () => 
     return { server, a, again }
   }
   for (const was of ['lost', 'stopAfter'] as const)
-    test(`angekommen, aber die Antwort fehlt (${was}): die App sagt es nach dem Neuladen trotzdem, und einmal`, async () => {
+    test(`angekommen, aber die Antwort fehlt (${was}): nach dem Neuladen steht da, dass sie nicht mehr läuft, aber nicht, wer es war`, async () => {
       const { server, a, again } = await abgebrochen(was)
       expect(server.shares, 'Ausgangslage: am Server beendet').toEqual([])
       expect(a.k.nebenwege.endedShares(), 'vorher nichts behaupten').toEqual([])
       expect(await look(again)).toBe(true)
-      expect(again.k.nebenwege.endedShares()).toEqual(HINWEIS)
+      expect(again.k.nebenwege.goneShares()).toEqual([{ ...HINWEIS[0], unsure: true }])
+      expect(again.k.nebenwege.endedShares()).toEqual([])
       again.k.nebenwege.dismissEnded('athlete-1', 'lab', TRAINER)
       expect(await look(again)).toBe(true)
-      expect(again.k.nebenwege.endedShares(), 'gesehen ist gesehen').toEqual([])
+      expect(again.k.nebenwege.goneShares(), 'gesehen ist gesehen').toEqual([])
     })
   for (const was of ['offline', 'stop', 500] as const)
     test(`nicht angekommen (${was}): kein Hinweis, solange sie läuft; der nächste Versuch beendet sie und sagt es`, async () => {

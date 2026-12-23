@@ -79,10 +79,10 @@ async function retract(store: () => Store): Promise<boolean> {
   if (!out.ok || out.userId !== userId) return false
   const { data, error } = await out.supabase.from('health_shares').select('coach_id, athlete_id, category, envelope, updated_at').eq('owner_id', userId)
   if (error || !Array.isArray(data)) return false
-  // Beim letzten Mal kam die Antwort nicht mehr an: ist jene Fassung weg, hat die App sie beendet, und das gehört gesagt.
+  // Beim letzten Mal kam die Antwort nicht mehr an: ist jene Fassung weg, gehört das gesagt, aber nicht, wer es war.
   for (const { at, ...share } of endingShares(userId)) {
     const now = (data as ShareHead[]).find((s) => s.coach_id === share.coachId && s.athlete_id === share.athleteId && s.category === share.category)
-    if (!now) noteEnded(userId, share)
+    if (!now) noteEnded(userId, { ...share, unsure: true })
     if (now?.updated_at !== at) forgetEnding(userId, share)
   }
 
@@ -173,10 +173,11 @@ async function retract(store: () => Store): Promise<boolean> {
       if (told) noteEnding(userId, { ...told, at: share.updated_at })
       else forgetEnding(userId, its)
       // Nur diese Abschrift: eine inzwischen neu erteilte ist eine andere.
-      const { error: kept } = await out.send((db) =>
-        db.from('health_shares').delete().eq('owner_id', userId).eq('coach_id', share.coach_id).eq('athlete_id', share.athlete_id).eq('category', share.category).eq('updated_at', share.updated_at),
+      const { data: hit, error } = await out.send((db) =>
+        db.from('health_shares').delete().eq('owner_id', userId).eq('coach_id', share.coach_id).eq('athlete_id', share.athlete_id).eq('category', share.category).eq('updated_at', share.updated_at).select('updated_at'),
       )
-      settled = !kept
+      // Nichts getroffen: neu erteilt oder schon weg. Der nächste Lauf sieht nach, was gilt.
+      settled = !error && hit?.length > 0
       // Erst der Hinweis, dann der Vermerk weg: reisst es dazwischen ab, steht er höchstens noch einmal da.
       if (settled && told) {
         noteEnded(userId, told)

@@ -28,6 +28,8 @@ interface Pair {
 }
 /** `why`: ein gelöschter Eintrag stand darin oder konnte darin stehen. Sonst ist unklar, ob die Einwilligung noch gilt. */
 export type EndedShare = Pair & { coachId: string; why?: 'entry' }
+/** `unsure`: die App wollte sie beenden und bekam keine Antwort. Sie ist weg, aber wer es war, ist nicht bekannt. */
+type Ended = EndedShare & { unsure?: true }
 const same = (a: Pair, b: Pair) => a.athleteId === b.athleteId && a.category === b.category
 
 function readList<T extends Pair>(key: string, userId: string): T[] {
@@ -101,9 +103,11 @@ export const retractionPending = (athleteId: string, category: HealthCategory): 
   readRetractions(storedUser()?.id ?? '').some((p) => same(p, { athleteId, category }) && (isWithdrawal(p) || p.envelopes != null))
 
 /** Welche Freigaben die App beendet hat, ohne dass hier jemand widerrufen hat. */
-export const endedShares = (): EndedShare[] => readList<EndedShare>(ENDED, storedUser()?.id ?? '')
+export const endedShares = (): EndedShare[] => readList<Ended>(ENDED, storedUser()?.id ?? '').filter((e) => !e.unsure)
+/** Welche nicht mehr laufen, ohne dass belegt ist, dass es die App war: vielleicht der Mensch selbst, an einem anderen Gerät. */
+export const goneShares = (): EndedShare[] => readList<Ended>(ENDED, storedUser()?.id ?? '').filter((e) => e.unsure)
 const others = <T extends EndedShare>(list: T[], share: EndedShare): T[] => list.filter((x) => !same(x, share) || x.coachId !== share.coachId)
-export const noteEnded = (userId: string, share: EndedShare): void => writeList(ENDED, userId, [...others(readList<EndedShare>(ENDED, userId), share), share])
+export const noteEnded = (userId: string, share: Ended): void => writeList(ENDED, userId, [...others(readList<EndedShare>(ENDED, userId), share), share])
 /** `at`: welche Fassung der Freigabe gemeint ist. Gezeigt wird davon nichts, bis feststeht, dass sie weg ist. */
 export type EndingShare = EndedShare & { at: string }
 export const endingShares = (userId: string): EndingShare[] => readList<EndingShare>(ENDING, userId)

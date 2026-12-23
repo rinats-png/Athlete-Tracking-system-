@@ -1511,6 +1511,7 @@
       },
       "ended": "{{category}} til {{coach}}: appen har trukket delingen tilbake fordi det er uklart om samtykket bak den fortsatt gjelder.",
       "endedEntry": "{{category}} til {{coach}}: du har slettet en oppføring. Appen kunne ikke fjerne den enkeltvis fra avskriften og har derfor trukket tilbake hele delingen.",
+      "endedUnsure": "{{category}} til {{coach}}: delingen er ikke lenger aktiv.",
       "endedAgain": "Du kan dele på nytt.",
       "endedSeen": "Forstått",
       "elsewhere": "Andre delinger fra denne kontoen",

@@ -93,3 +93,13 @@ for (const why of ['Alter', 'Stufe'] as const) {
     await expect(page.getByTestId('health-share')).toHaveCount(0)
   })
 }
+
+test('H4 nicht belegt, wer sie beendet hat: der Hinweis sagt nur, dass sie nicht mehr läuft', async ({ browser }) => {
+  const page = await open(browser)
+  await page.evaluate(([k, c]) => localStorage.setItem(k, JSON.stringify([{ athleteId: 'athlete-1', category: 'lab', coachId: c, unsure: true }])), [MINE, TRAINER])
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await expect(note(page)).toContainText('Laborwerte an Trainer: Diese Freigabe läuft nicht mehr.')
+  await expect(note(page)).not.toContainText('Die App hat')
+  await note(page).getByRole('button').click()
+  await expect(note(page)).toHaveCount(0)
+})

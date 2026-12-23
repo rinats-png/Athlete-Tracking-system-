@@ -1511,6 +1511,7 @@
       },
       "ended": "{{category}} to {{coach}}: the app withdrew this share because it is unclear whether the consent behind it still applies.",
       "endedEntry": "{{category}} to {{coach}}: you deleted an entry. The app could not remove it from the copy on its own, so it withdrew the whole share.",
+      "endedUnsure": "{{category}} to {{coach}}: this share is no longer active.",
       "endedAgain": "You can share it again.",
       "endedSeen": "Understood",
       "elsewhere": "Other shares from this account",

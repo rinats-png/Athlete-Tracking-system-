@@ -11,9 +11,12 @@ import { sharePayload, staleShares } from '@/lib/health/share'
 import { differs } from '@/lib/health/shareNotes'
 import { keyState } from '@/lib/supabase/healthSync'
 import { ensureEnvelope, myCoaches, ownShares, revokeShare, shareCategory, type CoachRow, type OwnShare } from '@/lib/supabase/healthShare'
-import { dismissEnded, endedShares, withdrawalsOf } from '@/lib/supabase/retractionQueue'
+import { dismissEnded, endedShares, goneShares, withdrawalsOf } from '@/lib/supabase/retractionQueue'
 import { retractShares } from '@/lib/supabase/shareRetraction'
 import { HEALTH_CATEGORIES, type HealthCategory } from '@/lib/store/schema'
+
+/** Was nicht mehr läuft und wovon der Mensch noch nichts weiss. */
+const noLonger = () => [...endedShares().map((e) => ({ ...e, unsure: false })), ...goneShares().map((e) => ({ ...e, unsure: true }))]
 
 /**
  * Freigabe an einen Trainer, je Kategorie.
@@ -53,7 +56,7 @@ export function SharePanel({ revokeOnly = false }: { revokeOnly?: boolean }) {
   const [shares, setShares] = useState<OwnShare[]>([])
   const [busy, setBusy] = useState('')
   const [error, setError] = useState<string | null>(null)
-  const [ended, setEnded] = useState(endedShares)
+  const [ended, setEnded] = useState(noLonger)
 
   const athleteId = activeAthleteId
   const granted = revokeOnly ? [] : HEALTH_CATEGORIES.filter((c) => hasConsent(health, c))
@@ -75,7 +78,7 @@ export function SharePanel({ revokeOnly = false }: { revokeOnly?: boolean }) {
   }
   const refresh = async () => {
     setShares(await ownShares())
-    setEnded(endedShares())
+    setEnded(noLonger())
   }
   const known = useRef(false)
   useEffect(() => {
@@ -146,7 +149,7 @@ export function SharePanel({ revokeOnly = false }: { revokeOnly?: boolean }) {
         {notes.map((e) => (
           <div key={`${e.coachId}:${e.category}`} role="status" className="mt-3 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px]" data-testid={`share-ended-${e.category}`}>
             <p className="max-w-[62ch]">
-              {t(e.why === 'entry' ? 'health.share.endedEntry' : 'health.share.ended', { category: t(`health.categories.${e.category}`), coach: coachName(e.coachId) })}
+              {t(e.unsure ? 'health.share.endedUnsure' : e.why === 'entry' ? 'health.share.endedEntry' : 'health.share.ended', { category: t(`health.categories.${e.category}`), coach: coachName(e.coachId) })}
               {!revokeOnly && ` ${t('health.share.endedAgain')}`}
             </p>
             <Button
@@ -156,7 +159,7 @@ export function SharePanel({ revokeOnly = false }: { revokeOnly?: boolean }) {
               className="mt-2"
               onClick={() => {
                 dismissEnded(e.athleteId, e.category, e.coachId)
-                setEnded(endedShares())
+                setEnded(noLonger())
               }}
             >
               {t('health.share.endedSeen')}

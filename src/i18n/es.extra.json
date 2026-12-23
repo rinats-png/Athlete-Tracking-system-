@@ -1511,6 +1511,7 @@
       },
       "ended": "{{category}} a {{coach}}: la aplicación ha retirado esta copia compartida porque no está claro si el consentimiento correspondiente sigue vigente.",
       "endedEntry": "{{category}} a {{coach}}: has borrado una entrada. La aplicación no pudo quitarla por separado de la copia y por eso ha retirado toda la copia compartida.",
+      "endedUnsure": "{{category}} a {{coach}}: esta copia compartida ya no está activa.",
       "endedAgain": "Puedes volver a compartirla.",
       "endedSeen": "Entendido",
       "elsewhere": "Otras copias compartidas desde esta cuenta",

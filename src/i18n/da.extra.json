@@ -1511,6 +1511,7 @@
       },
       "ended": "{{category}} til {{coach}}: appen har trukket delingen tilbage, fordi det er uklart, om samtykket bag den stadig gælder.",
       "endedEntry": "{{category}} til {{coach}}: du har slettet en post. Appen kunne ikke fjerne den enkeltvis fra afskriften og har derfor trukket hele delingen tilbage.",
+      "endedUnsure": "{{category}} til {{coach}}: delingen er ikke længere aktiv.",
       "endedAgain": "Du kan dele igen.",
       "endedSeen": "Forstået",
       "elsewhere": "Andre delinger fra denne konto",

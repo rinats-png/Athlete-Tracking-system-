@@ -17,6 +17,16 @@ Stand 23.12.2026, Zweig `cloud/srv-1-app`, Ausgang `cloud/b-laufmarke-p0` (`a1a4
 Eine fehlende Zeile beweist dann nichts. Der neue Abgleich der Vermerke muss lauten: `if (!now && !complete) continue`, vor `noteEnded`. Sonst behauptet die App ein Ende, das nicht stattfand.
 Die Konflikte mit `kl-1-loeschen` in `healthSync.ts` und `healthShare.ts` bestehen auch ohne diese Commits.
 
+## Nachtrag: Befunde SV-a und SV-b der Fremdprüfung an `b1f53bfb`
+
+Beide stimmten; SA2, SA3 und SA4 aus `tests/fremdpruefung-srv1-app.spec.ts` waren vorher rot und sind jetzt grün, ohne Änderung an den Fällen.
+
+- **SV-a:** Ohne Antwort weiss die App nicht, wer die Freigabe beendet hat. Der Hinweis sagt dann nur «Diese Freigabe läuft nicht mehr.» (`health.share.endedUnsure`, 8 Sprachen), ohne Urheber und ohne Grund.
+  Zieht der Mensch hier selbst zurück, verfällt der Vermerk schon vor der Anfrage: auch bei verlorener Antwort kein Hinweis.
+- **SV-b:** Beendet ist eine Freigabe erst, wenn der Server die getroffene Zeile zurückgibt. Sonst bleibt der Entzug offen, und der nächste Lauf sieht nach.
+- **Folge für `alte-app.real.ts` (A3):** Geht die Antwort dort verloren, steht nun der neutrale Satz da; der Fall erwartet den genauen Wortlaut mit Grund und wäre in diesem seltenen Fall rot.
+- Geprüft: Browser 452 von 452; echter Server R1 und R2 je 3 von 3, A3 4 von 4, Serverfälle 44 von 44.
+
 ## Prüffall am echten Server
 
 Braucht `schicht.ts` und `handgriffe.ts` aus `cloud/s-supabase`, deshalb hier als Text und nicht unter `tests/real/`.

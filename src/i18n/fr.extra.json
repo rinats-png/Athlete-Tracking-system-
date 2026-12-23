@@ -1511,6 +1511,7 @@
       },
       "ended": "{{category}} à {{coach}} : l’application a retiré ce partage, car on ne sait pas si le consentement correspondant est encore valable.",
       "endedEntry": "{{category}} à {{coach}} : tu as supprimé une entrée. L’application n’a pas pu la retirer seule de la copie et a donc retiré tout le partage.",
+      "endedUnsure": "{{category}} à {{coach}} : ce partage n’est plus actif.",
       "endedAgain": "Tu peux partager à nouveau.",
       "endedSeen": "Compris",
       "elsewhere": "Autres partages de ce compte",

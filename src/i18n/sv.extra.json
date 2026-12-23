@@ -1511,6 +1511,7 @@
       },
       "ended": "{{category}} till {{coach}}: appen har dragit tillbaka delningen eftersom det är oklart om samtycket bakom den fortfarande gäller.",
       "endedEntry": "{{category}} till {{coach}}: du har raderat en post. Appen kunde inte ta bort den enskilt ur avskriften och har därför dragit tillbaka hela delningen.",
+      "endedUnsure": "{{category}} till {{coach}}: delningen är inte längre aktiv.",
       "endedAgain": "Du kan dela på nytt.",
       "endedSeen": "Uppfattat",
       "elsewhere": "Andra delningar från det här kontot",

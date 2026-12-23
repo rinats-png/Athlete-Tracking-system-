@@ -1511,6 +1511,7 @@
       },
       "ended": "{{category}} an {{coach}}: Die App hat diese Freigabe zurückgezogen, weil unklar ist, ob die Einwilligung dahinter noch gilt.",
       "endedEntry": "{{category}} an {{coach}}: Du hast einen Eintrag gelöscht. Die App konnte ihn nicht einzeln aus der Abschrift nehmen und hat darum die ganze Freigabe zurückgezogen.",
+      "endedUnsure": "{{category}} an {{coach}}: Diese Freigabe läuft nicht mehr.",
       "endedAgain": "Du kannst neu freigeben.",
       "endedSeen": "Verstanden",
       "elsewhere": "Weitere Freigaben dieses Kontos",

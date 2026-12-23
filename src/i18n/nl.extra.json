@@ -1511,6 +1511,7 @@
       },
       "ended": "{{category}} aan {{coach}}: de app heeft dit delen ingetrokken, omdat onduidelijk is of de toestemming erachter nog geldt.",
       "endedEntry": "{{category}} aan {{coach}}: je hebt een item verwijderd. De app kon het niet afzonderlijk uit het afschrift halen en heeft daarom het hele delen ingetrokken.",
+      "endedUnsure": "{{category}} aan {{coach}}: dit delen is niet meer actief.",
       "endedAgain": "Je kunt opnieuw delen.",
       "endedSeen": "Begrepen",
       "elsewhere": "Ander gedeeld materiaal van dit account",
