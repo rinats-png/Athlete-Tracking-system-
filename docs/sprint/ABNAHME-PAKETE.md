@@ -346,6 +346,7 @@ Von den früher 21 Fällen sind drei inzwischen grün, zwei halb da, **16 fehlen
 | KM-1 | gering | Laut Bauseite behoben (`61388680`). Landungstraining war «Pflicht-Grundlage» vor Depth Jumps, jetzt «Grundlage»; das war eine Trainingsvoraussetzung, keine Medizinaussage | `cloud/s-beschwerden`, `EX_PLYO_065`, Feld Transfer |
 | TF-1 | gering | Sportmodul zeigt unter der Zahl die Kennung des Tests («fatigue_circuit_4x30s», «special_judo_fitness_test») statt seines Namens, in allen Sprachen; dem Ermüdungsindex fehlt das Prozentzeichen | Judo-Profil mit Zirkel, `/sportmodul`. `SportModuleScreen.tsx`: `tests.<slug>.name` gibt es nicht, `testName` steht in derselben Datei |
 | TF-2 | mittel | Der Wochenbericht vergleicht mit dem Mittel der vier Vorwochen, sobald 21 Tage erfasst sind, und zählt die bis zu 7 fehlenden Tage als 0. Das Mittel kann so bis zu ein Viertel zu tief liegen und eine Steigerung vortäuschen. «Belastung» verweigert denselben Vergleich. Der Bericht ist auch für Eltern und Verband gedacht; `/woche` und der Montagsbrief nutzen dieselbe Rechnung | In jeder Vorwoche einen Tag ohne Eintrag lassen, `/trainer/wochenbericht`: «im Mittel der vier Wochen davor 1.800 AU». `weekReview.ts:42` |
+| PW-5 | mittel | Auf einem neuen Gerät verschwindet eine angefangene Eingabe, sobald der Bestand vom Server eintrifft: Feld leer, kein Hinweis, keine Sicherung. Trifft Trainer und Athleten mit nur einer Person. `AppShell.tsx` setzt den Bildschirm neu auf (`screenKeyFor`), weil sich mit dem Eintreffen die gewählte Person ändert; ohne diesen Schlüssel grün. `abnahme-eingabe-neues-geraet`, Chromium, auf `e630a69b` und `cloud/p0-gesamt` `3e8bc32d` | Neues Gerät anmelden, bei langsamem Netz sofort `/tests/cooper_12min` öffnen, Distanz eintippen, Abgleich abwarten |
 | A14-16 | gering | Zehnerskalen (Peak Week gemessen; Körperbild, Libido und RPE nutzen dasselbe Element): Tasten 18,6 px breit bei 22,6 px Abstand statt 24 px (WCAG 2.5.8) | Peak Week, Tag eintragen, 320 px |
 | A17-1 | gering | Der Befund «Tempo bei gleichem Puls hat sich bewegt» trägt ab 10 Läufen «Belegt durch deine Daten»; 10 s/km und 10 Läufe sind eigene Setzungen. `schwellen.md:554` schlägt «Hinweis» vor, in `vorschlaege.md` fehlt der Punkt | `runFinding.ts:85`, 10 Läufe im selben Pulsband, 10 s/km schneller |
 | A11-2 | gering | Trennt ein Programm am Semikolon, wird aus `Text;=1+1` eine Formelzelle; nicht in Excel geprüft | Notiz im Export |
@@ -396,3 +397,18 @@ auf `9e3ceb23`, 22.12.: 764 Ausführungen (382 Fälle je Browser), 722 wie erwar
 **Ohne Fehler in beiden Browsern:** CSV, Formvorhersage, Uhr (`abnahme-k-uhr`), Laufimport, Referenzauswahl, Sinclair, Versuche. Für diese Fälle ist O6 auf dem Stand
 `9e3ceb23` belegt, für alle anderen Pakete noch nicht. Neuere Fälle (Personenwechsel, RIR, Ladezeit) waren nicht im Lauf.
 Der Lauf hat keine Bilder oder Aufzeichnungen abgelegt. Zur Klärung braucht es einen zweiten Lauf nur mit den acht ungeklärten Fällen und `error-context.md` als Anhang.
+
+### Dritter Lauf (51220559791) auf `437e9274` (Integration `e630a69b` und umgebauter Abgleich)
+
+**Firefox:** 472 grün, 19 rot, 23 übersprungen. Start ohne Server 5 von 5. 16 der roten gehören zu Mängeln, die am P0-Zweig bekannt sind (FP5, FP10, T1, T4, zehnmal T8, W4, W8). Die übrigen:
+
+| Fall | Einordnung |
+|---|---|
+| `sync-konflikte` «Ungesendetes bleibt als eigene Sicherung» | **Prüffall.** Der Server des Inhabers nannte ein anderes Konto als Eigner; der erste Abgleich nimmt ihm den Bestand, die Ladezeit entscheidet. Bei erzwungener Reihenfolge in Chromium alt rot, richtiggestellt grün (`cloud/browserlauf-2`) |
+| `sync-zuordnung` «frisches Gerät, zwei Personen» | **Mangel der App (PW-5)**, auch in Chromium rot, nicht Firefox |
+| `sync-zuordnung` «Video» | **offen**: Firefox zeigt das Standbild der im Test aufgenommenen Datei und bricht das Lesen dann ab. Klärung mit einer echten Videodatei läuft |
+
+K-043 gilt im Protokoll als erwartet rot (K-043-1) und verhält sich in Chromium gleich: Nichts wird übertragen, das zweite Konto sieht einen Hinweis und weiter die Leistungswerte.
+
+**WebKit:** nach 60 Minuten abgebrochen, ohne Fehlertexte. Bis dahin 345 grün; rot sind fast alle Fälle, die auf einem Gerät mehrmals abgleichen, auch beide zu K-046. Start ohne Server 4 von 5, der fünfte blieb beim Schliessen des Browsers hängen.
+**Kein Nachweis und kein Beleg gegen die App.** Verdacht: Mit aktivem Service Worker gehen Anfragen am nachgebildeten Server vorbei. Der eigene Lauf 51231682416 (`cloud/browserlauf-2`) prüft denselben Satz mit und ohne Service Worker.
