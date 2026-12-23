@@ -17,6 +17,13 @@
       "low_source_quality": "Källan är bara begränsat tillförlitlig för en jämförelse.",
       "machine_read": "Värdena har lästs maskinellt ur källan och har ännu inte kontrollerats av en människa."
     },
+    "deviation": {
+      "pull_up_max_reps": "Annat utförande: i källan gjordes chinsen på en balk, inte på en stång.",
+      "vertical_jump_reach": "Utförandet är inte helt känt: källan anger inte antal försök, hur resultatet räknades eller armsving.",
+      "judogi_chin_up_reps": "Annat utförande: källan räknar vid största böjning i armbågen, appen först när hakan är över grepphöjden.",
+      "shuttle_5x5m": "Utförandet är inte helt känt: källan anger varken tidtagning eller start.",
+      "seated_med_ball_throw": "Annat utförande: källan använder det bästa av två försök, appen det bästa av tre. Den anger varken benposition eller mätpunkt."
+    },
     "rank": "Rang ungefär {{rank}} av 100, möjligt är {{from}} till {{to}}",
     "rankNote": "Intervallet tar bara hänsyn till antalet personer i gruppen, inte till variationen i din mätning."
   },

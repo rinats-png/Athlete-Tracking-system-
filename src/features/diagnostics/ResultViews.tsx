@@ -9,7 +9,7 @@ import { DeepChart } from '@/components/charts/DeepChart'
 import { scatterLine } from '@/features/shared/scatterLine'
 import { ratingContextOf } from '@/domain/referenceSelection'
 import { scatterOf } from '@/domain/scatter'
-import { standingText } from '@/features/shared/BenchmarkRow'
+import { DeviationNote, standingText } from '@/features/shared/BenchmarkRow'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
 import { ExcludedNote } from '@/features/shared/ExcludedNote'
 import { useLocale } from '@/features/shared/useLocale'
@@ -155,6 +155,7 @@ export function ResultViews({
                   <span className="block text-[17px] font-bold" data-testid="result-standing">{standingText(primary, t, locale)}</span>
                   {isModelPercentile(primary) && <span className="block text-[12px] text-ink-muted">{t('result.modelPercentile')}</span>}
                   <span className="block text-[13px] text-ink-secondary">{pick(primary.entry.cohortLabel, locale)}</span>
+                  <DeviationNote entry={primary.entry} />
                 </span>
                 <ChevronRight size={18} aria-hidden className="shrink-0 text-ink-muted" />
               </button>
@@ -186,6 +187,7 @@ export function ResultViews({
                   </div>
                 </div>
               )}
+              <DeviationNote entry={compare.entry} />
               {isModelPercentile(compare) && <p className="mt-2 text-[12px] text-ink-muted">{t('result.modelPercentile')}</p>}
               <p className="mt-3 text-[13px] text-ink-secondary">{t(`testDetail.${test.direction}`)}</p>
             </Panel>

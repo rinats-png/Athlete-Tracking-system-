@@ -26,7 +26,7 @@ import { ownSummary, PreparationPanel } from './PreparationPanel'
 import { testImageUrl } from '@/data/testImages'
 import { formatDate, formatNumber } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
-import { centerLabel, centerText, personsText } from '@/features/shared/BenchmarkRow'
+import { centerLabel, centerText, DeviationNote, personsText } from '@/features/shared/BenchmarkRow'
 import { shownOf } from '@/domain/groupSize'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
 import { gapsForTest } from '@/data/references'
@@ -355,6 +355,7 @@ function ReferenceRow({ entry }: { entry: ReferenceEntry }) {
       <td className="readout px-3 py-2">{entry.ageMin}–{entry.ageMax >= 120 ? '' : entry.ageMax}</td>
       <td className="px-3 py-2">
         {values}
+        <DeviationNote entry={entry} />
         {entry.protocolNote && <span className="mt-1 block text-[11px] text-ink-muted">{pick(entry.protocolNote, locale)}</span>}
       </td>
       <td className="px-3 py-2" title={t(`testInfo.qualityHint.${entry.quality}`)}>

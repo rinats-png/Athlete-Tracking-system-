@@ -17,6 +17,13 @@
       "low_source_quality": "Kilden er kun begrænset pålidelig til en sammenligning.",
       "machine_read": "Værdierne er læst maskinelt fra kilden og er endnu ikke kontrolleret af et menneske."
     },
+    "deviation": {
+      "pull_up_max_reps": "Anden udførelse: i kilden blev der trukket op i en bjælke, ikke i en stang.",
+      "vertical_jump_reach": "Udførelsen er ikke fuldt kendt: kilden oplyser ikke antal forsøg, opgørelse eller armsving.",
+      "judogi_chin_up_reps": "Anden udførelse: kilden tæller ved størst bøjning i albuen, appen først når hagen er over grebshøjden.",
+      "shuttle_5x5m": "Udførelsen er ikke fuldt kendt: kilden oplyser hverken tidtagning eller start.",
+      "seated_med_ball_throw": "Anden udførelse: kilden bruger det bedste af to forsøg, appen det bedste af tre. Den oplyser hverken benstilling eller målepunkt."
+    },
     "rank": "Rang cirka {{rank}} af 100, muligt er {{from}} til {{to}}",
     "rankNote": "Intervallet tager kun højde for antallet af personer i gruppen, ikke for variationen i din måling."
   },
