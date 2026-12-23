@@ -225,14 +225,47 @@ Grenze des Aufbaus: ein zweites Gerät mit der alten Fassung übernimmt den Kont
 erste Person dort dieselbe Kennung trägt. Der Prüfstand überträgt ihm deshalb Bestand und Merkstand des
 ersten Geräts. Bei A1 und A2 ist nur ein Gerät beteiligt, dort gilt die Einschränkung nicht.
 
-### Stand `bea652ef`: Gesundheit und Konten
+### Stand `bea652ef`: Gesundheit, Konten, Regression
 
-Je ein Lauf am echten Stack. Gelöschte Personen mit Migration `20261222150000` 10 von 10. Gesundheit und Konten
-ohne Migration 76 grün, 3 rot: W4 (bekannt offen) sowie E5 und Z4, beide wegen überholter Prüffälle und danach
-2 von 2 grün. E5: die App fragt die Zyklusphase nur noch mit Zyklus-Einwilligung ab, der Fall erteilt sie jetzt.
-Z4: der Hinweis nennt die verschwundene Person auch nach dem Neuladen beim Namen; die Einheit lag in beiden
-Fassungen richtig in der Sicherung. Typprüfung und `npm run security` ohne Fehler. Regression und Abmelden
-laufen noch.
+Je ein Lauf am echten Stack.
+
+| Teil | Ergebnis |
+|---|---|
+| gelöschte Personen, mit Migration `20261222150000` | 10 von 10 |
+| Gesundheit und Konten, ohne Migration | 76 grün, 3 rot: W4 (dort bekannt offen), E5, Z4 |
+| Regression und Abmelden, ohne Migration | 49 von 49 |
+
+E5 und Z4 waren rot, weil eine gewollte Änderung die alte Erwartung ersetzt hat. Nachgezogen, danach je 2 von 2:
+
+- **E5:** `253954c2` fragt die Zyklusphase am Laborbefund nur noch mit der Einwilligung für den Zyklus ab. Der Fall
+  erteilt sie jetzt zuerst; geprüft wird weiter, dass die Phase nicht an den Trainer geht.
+- **Z4:** `afc8d4f5` (Z1, Z8) merkt sich über das Neuladen hinweg, wer verschwunden ist. Der Hinweis nennt Bea
+  jetzt beim Namen, statt zu sagen, es sei nicht mehr zu erkennen. Die Einheit lag vorher wie nachher in der
+  Sicherung und nicht bei Ada.
+
+### Stand `3e8bc32d`: A1 und A3 mit der wirklichen alten App
+
+Alte App `fcb5f5c8` (Schema 42), dann dasselbe Gerät mit der neuen, am echten Stack, je ein Lauf
+(`tests/real/alte-app.real.ts`). Alle vier Antworten tun, was sie sagen.
+
+| Fall | zurückgehalten, solange niemand antwortet | nach der Antwort |
+|---|---|---|
+| A1 «Wiederherstellen» | auf dem Gerät nur 52, die Frage steht da, Server unverändert 48 und 52; ein zweiter Abgleich ändert nichts | 48 und 52 auf Gerät, Server und einem frischen Gerät; keine Frage mehr |
+| A1 «Endgültig löschen» | ebenso | nur 52, überall |
+| A3 «Ja, sie gilt», dann «Wiederherstellen» | nichts angezeigt, Einwilligung gilt hier nicht, nur die Frage nach der Einwilligung | nach «Ja» fragt die App nach den Einträgen, dann 48 und 52 auf beiden Geräten |
+| A3 «Nein, löschen» | ebenso | nichts mehr auf beiden Geräten und dem Server, Widerruf gilt überall |
+
+**Was der Trainer liest:**
+
+- **A1:** Vor dem Aktualisieren las er 48 und 52, denn die alte App nimmt Gelöschtes nicht aus der Abschrift.
+  Solange die Frage offen ist, bleibt das so; Neues kommt nicht dazu. «Endgültig löschen» beendet die ganze
+  Freigabe, auch für 52, und die App sagt es: Zu Freigaben der alten App ist nicht vermerkt, was darin steht,
+  also lässt sich die Abschrift nicht kürzen.
+- **A3:** Vor dem Aktualisieren las er 48 und 52. Mit dem ersten Abgleich der neuen App endet die Freigabe, noch
+  ehe jemand antwortet, und die App sagt es. Sie bleibt auch nach «Ja, sie gilt» beendet: neu freigeben muss der
+  Mensch.
+
+A2 (nachgehende Uhr) braucht weiter keine Frage: der Widerruf gilt sofort überall.
 
 ## Alte App-Fassungen: welche Geräte übrig bleiben, und ob der Server sie abweisen kann
 
