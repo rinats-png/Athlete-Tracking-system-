@@ -57,9 +57,9 @@ Ohne sinnvolle Auswertung ist **1** Test (`taaa_test`). Für 143 Tests gibt es E
 - Die ursprünglich 47 bedingten Orientierungen sind einzeln geprüft: **24 sind «nein»**, 23 bleiben bedingt. Neun gestrichene hat der Erbauer am Bestand bestimmt und die Sitzung Referenzen mit ihren Akten abgeglichen.
   39 hat eine weitere Sitzung an den Originalarbeiten gegengelesen (`docs/forschung/orientierung/gegenpruefung.md` auf `cloud/b-recherche`, Stand a64bbf53). Die übrigen acht (sieben gestrichene und `bosco_jump_60s`) sind nur mit den Akten abgeglichen.
 - Neun Tests, die die App heute mit Vergleich zeigt, gelten als bedingt statt «ja», weil die Gegenlesung sie dem Betreiber vorlegt. Regel: «ja» nur, wenn keine Entscheidung zum Ablauf offen ist.
-  `plank_hold`, `strength_10rm`, `multiple_jump_test`: Anleitung angleichen, laut Koordination bis dahin ausgeblendet. `farmers_carry`: Die Gegenlesung empfiehlt Ausblenden.
+  `plank_hold`, `strength_10rm`, `multiple_jump_test`: Anleitung angleichen. `farmers_carry`: Die Gegenlesung empfiehlt Ausblenden. Diese vier sind auf `cloud/b-referenzen-auflagen` bis zur Antwort gesperrt.
   `pull_up_max_reps`, `vertical_jump_reach`, `judogi_chin_up_reps`, `shuttle_5x5m`, `seated_med_ball_throw`: Sie empfiehlt einen sichtbaren Hinweis; bei einem Ja werden sie wieder «ja».
-  Die Einträge stehen noch im Bestand; bis zum Ausblenden zeigt die App dort weiter einen Vergleich.
+  Auf diesem Zweig zeigt die App noch alle neun, nach dem Zusammenführen nur noch diese fünf.
 - Von den 15 «ja» sind 14 gegengelesen. `inverted_row_max_reps` war nicht prüfbar (nur Kurzfassung zugänglich). `t_test_agility`: Die App erfasst nicht, ob die Kegel berührt wurden.
 - Ohne weitere Entscheidung einbauen lässt sich nur `deadlift_3rm_aft` (Frauen 18 bis 29). Alles ist KI-Lesung, keine fachliche Freigabe.
 
