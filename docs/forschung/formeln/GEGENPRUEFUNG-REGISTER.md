@@ -515,3 +515,90 @@ Unveränderte Schlüssel wurden nicht neu an der Quelle geprüft; ihr Urteil sta
 
 - 27 Prüfdateien, 670 Fälle wie erwartet, darunter die als bekannter Mangel geführten. `npm run security` ohne Fehler (vier mittlere Meldungen von npm audit), Sprachprüfung für sieben Sprachen ohne Fehler.
 - Nicht geprüft: eine HRV-Messung mit echtem Gurt, das Löschen eines ganzen Ergebnisses und die Texte durch Muttersprachler. Wie oft G1 bei echten Messungen vorkommt, ist unbekannt.
+
+## Teil H: Nachprüfung F1–F3 und G1–G4, Stand 461f18dc
+
+Eigener Bau, eigene Rechenfälle, Bildschirm bei 320 px mit erfundenen Daten.
+
+**Ergebnis: Der Zweig ist noch nicht freigabereif.** Zwei Hindernisse sind offen: H1 und H2. Paket 3 wurde deshalb nicht begonnen.
+
+### Stand der Hindernisse
+
+| Punkt | Stand | Beleg |
+|---|---|---|
+| F1 Schwimmachse im Trainervergleich | behoben für den Technikwert; dieselbe Falschaussage bei anderen Achsen (H1) | siehe Tabelle unten |
+| F2 verworfener Lauf | behoben | Hinweis in acht Sprachen; 5 km in 9:00 kein Rekord mehr |
+| F3 Analyse | behoben | «Noch nicht gemessen: Schnellkraft», «Gemessen, aber ohne Referenz: Ausdauer, Technikwert Schwimmen», in acht Sprachen |
+| G1 HRV-Anfang | behoben | siehe unten |
+| G2 Bezug auf heute | **teilweise** | Wochen, Zonen, Gewohnheit und Rekorde zählen ab heute; Belastungsverhältnis und Jahresbild nicht (H2) |
+| G3 Registertexte | behoben | siehe unten |
+| G4 Fristen | behoben | 28 Tage im Register und statt der leeren Formkarte, 12 Wochen im Register und auf dem Bildschirm, je als eigene Grenze |
+
+**F1 am Bildschirm, drei Schwimmer:**
+
+| Gemessen | Vergleich, Athlet 1 / Athlet 2 | Gruppenbericht |
+|---|---|---|
+| 0 | nicht gemessen / nicht gemessen | 0 von 3, keine Messung |
+| 1 | keine zuverlässige Bewertung / nicht gemessen | 1 von 3, keine zuverlässige Bewertung |
+| 2 | bei beiden keine zuverlässige Bewertung | 2 von 3, keine zuverlässige Bewertung |
+
+Der Fall «1» wurde in acht Sprachen gesehen, die anderen auf Deutsch.
+
+**G1.** Falsche Schläge in jeder Stellung unter den ersten fünf, danach 105 saubere. Vier Muster: 500, 1500, 1950 ms, gemischt. Angenommene Messungen:
+
+| Falsche Schläge | Fälle je Muster | 1.0.0 | 1.0.1 | 1.0.2 |
+|---|---|---|---|---|
+| 1 | 5 | 4 | 5 | 5 |
+| 2 | 10 | 6 | 7–8 | 10 |
+| 3, gleichartig | 10 | 4 | 3 | 0 |
+| 3, gemischt | 10 | 4 | 5 | 10 |
+
+- Drei gleichartige Fehler unter den ersten fünf bilden selbst den Median; dann fällt die Messung weg. Es entsteht kein falscher Wert. Kein Hindernis.
+- Zufallsreihen mit Atemschwankung, je 100 000. Ohne Startfehler nahm nur 1.0.0 18 Reihen an, nur 1.0.2 7. Bei 20 % Startfehlern waren es 363 gegen 13 354. Gegen 1.0.1 ist das Verhältnis 291 zu 4 768.
+- Wo beide annahmen, wichen ohne Startfehler 53 von rund 84 400 Werten ab, höchstens um 3,2 %.
+- Echte Atemschwankung von ±10 und ±15 % bei 45 bis 50 Schlägen je Minute wird in allen Fassungen ohne Artefakt angenommen. Ab ±20 % verwerfen alle drei Fassungen jede Messung. Das liegt an der 20-%-Regel (`hrv_artifact_rule`), nicht an dieser Änderung, und gehört in deren Prüfung.
+- Sehr kurze Reihen (0 bis 4 Schläge) laufen ohne Fehler. Der Median als erster Bezug steht nicht im Registertext.
+
+**G2, Grenzen.** Wochenwechsel, Jahreswechsel und beide Zeitumstellungen stimmen, geprüft für Zürich und New York: Montag beginnt eine neue Woche mit 0 km, keine Woche fehlt oder steht doppelt.
+
+**G3.** Alle 52 Einträge haben Texte in allen Sprachen. Formel, Notiz und Quelle auf Deutsch gleichen dem Register Zeichen für Zeichen. Zahlen stimmen in allen sieben Übersetzungen maschinell überein. Die 31 neuen Einträge habe ich in allen sieben Sprachen auf Sinn und Einheiten gelesen und keinen Fehler gefunden. Unschön: Dänisch und Norwegisch benutzen «løb/løp» und Schwedisch «lopp» für Lauf und Rennen; bei Riegel ist das Rennen gemeint. Kein Hindernis.
+
+### Hindernisse
+
+**H1. Gemessene Achsen heissen in der Trainersicht weiter «nicht gemessen» (kein einzelner Schlüssel; Rest von F1 und F3).** Der neue Text greift nur bei abgeschalteten Punktwerten. Eine Achse mit einer einzigen Messung hat noch keinen Vergleichswert und gilt deshalb als ungemessen. Beispiel: zwei Schwimmer mit je einem Stufentest. Der Vergleich sagt «Ausdauer: nicht gemessen» bei beiden; darunter stehen auf derselben Seite ihre Zeiten 1:30 mit Datum. Der Gruppenbericht sagt dazu «Ausdauer 0 von 3, keine Messung». In acht Sprachen gleich. `measured` ist schon berechnet. Kleinste Lösung: «nicht gemessen» nur, wenn `measured` falsch ist, sonst ein Text wie «ohne Vergleichswert»; ebenso im Gruppenbericht.
+
+**H2. Belastungsverhältnis und Jahresbild zählen weiter ab der letzten Einheit (Rest von G2; betrifft `acute_chronic_ratio`, nicht Paket 1 oder 2).**
+
+| Tage seit dem letzten Lauf (vorher täglich) | Anzeige «Letzte 7 Tage gegen die 4 Wochen davor» | Ab heute gerechnet |
+|---|---|---|
+| 5 | 0,99 | rund 0,3 |
+| 6 | 0,99 | rund 0,14 |
+| 7 und mehr | Karte fehlt ohne Erklärung | 0 |
+
+In einer normalen Ruhewoche steht also sechs Tage lang der alte Wert als «letzte 7 Tage», danach verschwindet er kommentarlos. Dasselbe gilt für die Zunahme, die dann «–» zeigt, und für die Monotonie. Die Grenze von sieben Tagen steht weder im Register noch auf dem Bildschirm. Kleinste Lösung: Lasten bis heute mit null auffüllen und so rechnen; dann braucht es die Grenze nicht. Sonst den Stand auf die Karte schreiben und die Grenze nennen.
+
+Das Jahresbild zeichnet 52 Wochen bis zur letzten Einheit, die Summe darüber zählt 365 Tage bis heute. Nach 200 Tagen Pause steht «550 km» über einem Bild, das ältere Läufe mitzeichnet (aus dem Code gelesen, Summe am Bildschirm).
+
+### Kein Hindernis
+
+- «Zählt nicht für VDOT, Prognose und Rekorde»: Unter «Rekorde» zählt der verworfene Lauf bei «Stärkste Woche» weiter mit. Mit 5 km in 9:00 und 60 km in 1:23 h steht dort 65 km. Laut Code gilt das auch für Höhenmeter und frühesten Start.
+- Liegt der letzte Lauf mehr als ein Jahr zurück, fehlt die ganze Laufauswertung ohne Hinweis; der Bestand bleibt sichtbar.
+
+### Urteil je Schlüssel, nur Änderungen gegenüber Teil G
+
+| Schlüssel | Rechnung | Text |
+|---|---|---|
+| swim_technique_score | ja (ausgeblendet) | ja |
+| run_form_banister | ja | ja |
+| run_load | ja | ja |
+| run_threshold_hr | ja | ja |
+| run_pace_same_hr | ja | ja |
+| run_intensity_rules | ja | ja |
+| fuel_load_level | ja | ja |
+| hrv_rmssd_ms | ja | ja |
+
+Damit stehen alle 21 Schlüssel aus Paket 1 und 2 auf ja oder «nicht in Gebrauch». Offen sind nur H1 und H2, die an keinem dieser Schlüssel hängen.
+
+### Läufe und Nichtgeprüftes
+
+35 Prüfdateien, 763 Fälle wie erwartet, darunter die als bekannter Mangel geführten. Typprüfung, Sprachprüfung (sieben Sprachen) und `npm run security` ohne Fehler, vier mittlere Meldungen von npm audit. Nicht geprüft: HRV mit echtem Gurt und die Texte durch Muttersprachler. Die 21 schon früher übersetzten Registereinträge wurden hier nur auf Zahlen verglichen.
