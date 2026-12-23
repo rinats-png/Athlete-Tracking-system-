@@ -54,16 +54,18 @@ export function DevelopmentBlock({ results, result, chart = true, className }: {
       {a.stage === 'first' && (
         <div className="mt-2 space-y-1.5 text-[13px] leading-relaxed">
           <p data-testid="development-baseline">{t('development.first', { value: formatResultValue(result, locale), date: formatDate(result.performedAt, locale) })}</p>
-          <p className="text-ink-secondary" data-testid="development-retest">
-            {data.profile.reminderIntervalDays[slug] == null
-              ? t('development.retest')
-              : t('development.retestOwn', { days: data.profile.reminderIntervalDays[slug] })}{' '}
-            <Link to={`/verlauf/erinnerungen?test=${slug}`} className="inline-flex min-h-11 items-center text-accent-text underline underline-offset-2">
-              {t('result.planRetest')}
-            </Link>
-          </p>
         </div>
       )}
+
+      {/* Wann wieder messen gehört zu jeder Messung, nicht nur zur ersten. */}
+      <p className="mt-2 text-[13px] leading-relaxed text-ink-secondary" data-testid="development-retest">
+        {data.profile.reminderIntervalDays[slug] == null
+          ? t('development.retest')
+          : t('development.retestOwn', { days: data.profile.reminderIntervalDays[slug] })}{' '}
+        <Link to={`/verlauf/erinnerungen?test=${slug}`} className="inline-flex min-h-11 items-center text-accent-text underline underline-offset-2">
+          {t('result.planRetest')}
+        </Link>
+      </p>
 
       {offered.length > 1 && (
         <div className="mt-3">
