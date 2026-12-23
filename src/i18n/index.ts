@@ -110,8 +110,9 @@ async function holeExtra(lng: string = i18n.language ?? 'de'): Promise<void> {
     } catch {
       // Wer nur ausgeholfen hat, wird nicht nachgeholt: `spaeter` gilt der gewählten Sprache.
       spaeter(() => holeExtra(lang), lang)
-      // Erst jetzt die Ausweichsprache holen, falls noch keine da ist.
-      if (lang !== 'en' && extraLoaded.size === 0) await holeExtra('en')
+      // Erst jetzt die Ausweichsprache holen, falls noch keine da ist. Deutsch hat keine:
+      // dort steht der Hinweis mit «Neu laden» statt einer halb englischen Seite.
+      if (lang !== 'en' && lang !== 'de' && extraLoaded.size === 0) await holeExtra('en')
     }
   })
 }

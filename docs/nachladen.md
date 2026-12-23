@@ -35,6 +35,10 @@ das Neuladen. Nach dem ersten Besuch liefert der Service Worker beides vom Gerä
 Jahr auf, der Service Worker bis zur nächsten Fassung; «Neu laden» half nicht (Fremdprüfung N5).
 Kommt kein Skript an, holt `bausteine.ts` es an beiden vorbei und legt das richtige zurück.
 
+**Ein einzelner Abriss.** Reisst ein Abruf ab, folgt nach 0,2 s ein zweiter. Vorher stand die App in der
+Ausweichsprache, bis zufällig der Zusatzteil ankam und einen neuen Versuch anstiess; auf langsamen Rechnern
+dauerte das über 5 s (`abnahme-ladezeit.spec.ts`, in Actions zweimal rot).
+
 **Hängende Leitung.** Kommt 30 Sekunden lang kein Byte an, gilt der Versuch als gescheitert (N1).
 Eine langsame Leitung liefert weiter und ist nicht betroffen.
 

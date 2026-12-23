@@ -169,6 +169,41 @@ test.describe('vorab.js', () => {
     await page.goto('/', { waitUntil: 'domcontentloaded' })
     await expect(page.locator('main h1').first()).toHaveText(/Aperçu|Vue|ensemble/)
   })
+  test('ist der erste Abruf der Sprachdatei noch unterwegs, wenn die App sie braucht, und bricht dann ab, kommt die Sprache trotzdem', async ({ page }) => {
+    await openGuest(page)
+    await sprache(page, 'fr')
+    const gesehen = new Set<string>()
+    await page.route(/\/assets\/fr-[^/]*\.js$/, async (r) => {
+      if (gesehen.has(r.request().url())) return r.continue()
+      gesehen.add(r.request().url())
+      await new Promise((f) => setTimeout(f, 1500))
+      await r.abort()
+    })
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await expect(page.locator('main h1').first()).toHaveText(/Aperçu|Vue|ensemble/, { timeout: 10_000 })
+    expect(gesehen.size).toBeGreaterThan(0)
+  })
+  test('reisst auf einem ausgelasteten Gerät das Wörterbuch ab, kommt die Sprache trotzdem gleich', async ({ page }) => {
+    // Dort läuft die App vor `vorab.js`: ihr eigener Abruf ist der erste. Und der Zusatzteil lässt
+    // auf sich warten, dessen Ankunft sonst nebenbei einen neuen Versuch anstösst.
+    await openGuest(page)
+    await page.route(/\/assets\/fr\.extra-[^/]*\.js$/, () => {})
+    await sprache(page, 'fr')
+    await page.route('**/vorab.js', (r) => r.fulfill({ contentType: 'text/javascript', body: '' }))
+    let abgerissen = 0
+    await page.route(/\/assets\/fr-[^/]*\.js$/, async (r) => {
+      const antwort = await r.fetch()
+      if (abgerissen > 0 || !(await antwort.text()).includes('Aperçu')) return r.fulfill({ response: antwort })
+      abgerissen++
+      // Der erste Versuch läuft noch, wenn die Inhalte ankommen: sie stossen ebenfalls keinen neuen an.
+      await new Promise((f) => setTimeout(f, 1500))
+      await r.abort()
+    })
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await expect(page.locator('main h1').first()).toBeVisible({ timeout: 10_000 })
+    await expect(page.locator('main h1').first()).toHaveText(/Aperçu|Vue|ensemble/)
+    expect(abgerissen).toBe(1)
+  })
   test('antwortet vorab.js nicht, startet die App trotzdem', async ({ page }) => {
     await openGuest(page)
     await page.route('**/vorab.js', () => {})

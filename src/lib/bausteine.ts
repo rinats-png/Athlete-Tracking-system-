@@ -84,7 +84,12 @@ async function frisch(adresse: string, signal: AbortSignal): Promise<Response> {
   return antwort
 }
 
-async function skript(adresse: string): Promise<void> {
+/**
+ * Reisst ein einzelner Abruf ab, folgt gleich ein zweiter: sonst stünde die App bis zum
+ * nächsten Anlass (`nachladen.ts`) in der Ausweichsprache oder mit der Fehleransicht da.
+ * Nicht nach Stillstand oder falschem Inhalt, dort wurde schon gewartet oder neu geholt.
+ */
+async function skript(adresse: string, nochmal = true): Promise<void> {
   // Das Startpaket läuft schon.
   if (document.querySelector(`script[src="${adresse}"]`)) return
   // Eine hängende Leitung meldet nie einen Fehler: ohne Grenze gäbe es keinen zweiten Versuch.
@@ -95,19 +100,24 @@ async function skript(adresse: string): Promise<void> {
     uhr = window.setTimeout(() => halt.abort(), STILLE_MS)
   }
   lebt()
+  let falsch = false
   try {
     let antwort = await fetch(adresse, { signal: halt.signal })
     // Fehlt die Datei nach einer Auslieferung, antwortet der Server mit der Startseite.
     if (antwort.ok && !istSkript(antwort)) antwort = await frisch(adresse, halt.signal)
-    if (!antwort.ok || !istSkript(antwort)) throw fehler(adresse)
+    falsch = !antwort.ok || !istSkript(antwort)
+    if (falsch) throw fehler(adresse)
     const leser = antwort.body?.getReader()
     do lebt()
     while (leser && !(await leser.read()).done)
+    return
   } catch {
-    throw fehler(adresse)
+    if (!nochmal || falsch || halt.signal.aborted) throw fehler(adresse)
   } finally {
     clearTimeout(uhr)
   }
+  await warten(AUGENBLICK_MS)
+  return skript(adresse, false)
 }
 
 function stil(adresse: string): Promise<void> {
