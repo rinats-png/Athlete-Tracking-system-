@@ -50,6 +50,7 @@ let horcht: Server | null = null
 let aktiv: FakeServer | null = null
 /** Zwei Geräte eines Falls können zwei Dienste haben: jedes Konto fragt den, an den es zuletzt gehängt wurde. */
 const dienste = new Map<string, FakeServer>()
+let zuletzt = USER
 let diensteVon = ''
 
 export class FakeServer {
@@ -173,6 +174,7 @@ export class FakeServer {
     if (fall !== diensteVon) dienste.clear()
     diensteVon = fall
     dienste.set(user, this)
+    zuletzt = user
     if (horcht) return
     // Die App nimmt nur https an; das Zertifikat gilt nur für diesen Lauf (`ignoreHTTPSErrors`).
     const ort = mkdtempSync(join(tmpdir(), 'kydon-zert-'))
@@ -189,7 +191,8 @@ export class FakeServer {
           fulfill: (r: { status?: number; contentType?: string; body?: string; headers?: Record<string, string> }) => void res.writeHead(r.status ?? 200, { ...kopf, 'content-type': r.contentType ?? 'application/json', ...r.headers }).end(r.body),
           abort: () => void res.destroy(),
         }
-        const konto = /stub-([0-9a-f-]{36})/.exec(req.headers.authorization ?? '')?.[1] ?? USER
+        // Beim Anmelden gibt es noch keinen Ausweis: dann gilt, wie beim Abfangen, das zuletzt angelegte Konto.
+        const konto = /stub-([0-9a-f-]{36})/.exec(req.headers.authorization ?? '')?.[1] ?? zuletzt
         void (dienste.get(konto) ?? aktiv!).handle(route as unknown as Route, konto).catch(() => res.destroy())
       })
     })
