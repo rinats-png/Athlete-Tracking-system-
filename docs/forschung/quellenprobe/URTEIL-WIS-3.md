@@ -66,5 +66,5 @@ Bisher hiess es, für den Kraftdreikampf fehle ein Beleg, und das Senken der Las
 
 ## Noch offen in WIS-3
 
-- B10/B11: `cloud/b-beschwerden` steht noch auf 3d3ff24c; Behebung läuft (BSW-1).
+- B10/B11: am Stand 9a782573 behoben, B15 neu; Bericht `docs/training/NACHPRUEFUNG-B10-B14.md` auf `cloud/s-wis3-beschwerden` (b1126423).
 - Die zwei überarbeiteten Pläne: noch kein Stand gemeldet.
