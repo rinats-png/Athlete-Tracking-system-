@@ -203,7 +203,8 @@ export function formatMeasurement(
           { value: formatNumber(value, locale, Number.isInteger(Math.round(value * 10) / 10) ? 0 : 1), unit: 'cm' }
 
     default:
-      return { value: formatNumber(value, locale, value < 10 ? 2 : 0), unit }
+      // Gemessene Nachkommastellen bleiben, sonst stünde oben «12» und darunter «12,26».
+      return { value: value < 10 ? formatNumber(value, locale, 2) : formatAmount(value, locale), unit }
   }
 }
 

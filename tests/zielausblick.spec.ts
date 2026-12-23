@@ -91,6 +91,19 @@ test.describe('Wie es weitergeht: Fachlogik', () => {
     expect(retestFor(results, results[0], own, new Date('2026-03-01T10:00:00Z'))).toEqual({ intervalDays: 7, own: true, dueDay: '2026-01-12', due: true })
   })
 
+  test('der Termin ist der örtliche Kalendertag, nicht der der Weltzeit', () => {
+    const vorher = process.env.TZ
+    process.env.TZ = 'America/New_York'
+    try {
+      // 1. Juli, 21 Uhr in New York.
+      const r = { ...mk('farmers_carry', 20, 0, { loadKg: 24 }), performedAt: '2026-07-02T01:00:00.000Z' }
+      expect(retestFor([r], r, { remindersEnabled: true, reminderIntervalDays: {} })!.dueDay).toBe('2026-08-12')
+    } finally {
+      if (vorher === undefined) delete process.env.TZ
+      else process.env.TZ = vorher
+    }
+  })
+
   test('ohne Wert kein Termin; Themen nur aus den Fähigkeiten des Tests', () => {
     const none = mk('grip_strength', null, 0)
     expect(retestFor([none], none, settings)).toBeNull()
