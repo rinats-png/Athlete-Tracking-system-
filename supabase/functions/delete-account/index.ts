@@ -167,21 +167,23 @@ Deno.serve(async (req: Request) => {
   const rows = entitlementRows ?? []
   const subscriptions = subscriptionsToCancel(rows)
   const stripeKey = env('STRIPE_SECRET_KEY')
-  if (subscriptions.length > 0 && !stripeKey) {
-    console.error('delete-account: laufendes Abo, aber kein Stripe-Schlüssel')
-    return json(req, { error: 'billing_cancel_failed' }, 500)
+  // Ein dauerhaft falscher Schlüssel verhinderte sonst still jede Löschung (Art. 17 DSGVO): jeder Fall steht für
+  // den Betreiber in `security_events`, nur mit dem Fingerabdruck des Kontos.
+  const blocked = async (step: string, status: number, answer: number) => {
+    console.error(`delete-account: ${step}`, status)
+    const { error } = await admin.rpc('log_security_event', { p_event: 'account_deletion_blocked', p_detail: { account: await accountMark(userId), step, status } })
+    if (error) console.error('delete-account: Vermerk', error.message)
+    return json(req, { error: 'billing_cancel_failed' }, answer)
   }
+  if (subscriptions.length > 0 && !stripeKey) return blocked('kein Stripe-Schlüssel', 0, 500)
   if (stripeKey) {
-    const failed = (what: string, status: number) => {
-      console.error(`delete-account: ${what}`, status)
-      return json(req, { error: 'billing_cancel_failed' }, 502)
-    }
+    const failed = (what: string, status: number) => blocked(what, status, 502)
     // Stand je Abo, wie Stripe ihn kennt. Über den Kunden werden auch Abos
     // gefunden, deren Zeile ein neueres derselben Stufe übernommen hat.
     const known = new Map<string, unknown>()
     // Auch Kunden ohne Zeile: angelegt an der Kasse, Zahlung noch nicht verarbeitet.
     const found = await findCustomers(userId, stripeKey)
-    if (!found) return failed('Kunden suchen', 502)
+    if (typeof found === 'number') return failed('Kunden suchen', found)
     const customers = [...new Set([...found, ...rows.map((r: { stripe_customer_id?: unknown }) => r.stripe_customer_id).filter((c: unknown): c is string => typeof c === 'string' && c !== '')])]
     // Offene Kassen zuerst schliessen: danach kann nichts mehr neu bezahlt werden.
     const open = await listFor('checkout/sessions?status=open', customers, stripeKey)

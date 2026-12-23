@@ -7277,7 +7277,7 @@
       "offline": "Keine Verbindung. Bitte später erneut versuchen.",
       "unauthorized": "Die Sitzung ist abgelaufen. Bitte neu anmelden und erneut versuchen.",
       "failed": "Das Löschen ist fehlgeschlagen. Dein Konto besteht noch. Bitte erneut versuchen.",
-      "billing": "Ein Abo liess sich nicht sicher beenden, deshalb wurde nicht gelöscht. Dein Konto besteht noch. Versuche es später erneut.",
+      "billing": "Beim Zahlungsdienst liess sich nicht sicherstellen, dass kein Abo weiterläuft. Deshalb wurde nichts gelöscht, dein Konto besteht noch. Versuche es später erneut.",
       "partial": "Nur zum Teil gelöscht: Deine Daten auf dem Server sind entfernt, dein Anmeldekonto besteht noch. Bitte lösche noch einmal. Der Abgleich ist auf diesem Gerät ausgeschaltet.",
       "team": "Du leitest ein Team mit weiteren Mitgliedern; so lässt sich dein Konto nicht löschen. Entferne zuerst die Mitglieder oder löse das Team auf. Die Athleten im Teambestand werden mit deinem Konto gelöscht.",
       "uncertain": "Das Löschen ist fehlgeschlagen. Ob ein früherer Versuch schon Daten gelöscht hat, ist nicht bekannt. Bitte erneut versuchen. Der Abgleich ist auf diesem Gerät ausgeschaltet; im Profil lässt er sich wieder einschalten.",

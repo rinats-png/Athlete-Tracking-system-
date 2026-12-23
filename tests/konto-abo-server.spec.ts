@@ -161,6 +161,7 @@ test.describe('Konto löschen beendet jedes Abo, das noch abbuchen kann', () => 
     const f = await run('delete-account', { subs: [sub('sub_1', 'unpaid')], rows: [row('sub_1', 'expired')], down: 'GET' })
     expect((await remove(f.serve)).status).toBe(502)
     expect(f.state.deleted).toBe(false)
+    expect(f.logged, 'der Betreiber sieht den Fall, mit Status').toEqual([{ p_event: 'account_deletion_blocked', p_detail: expect.objectContaining({ status: 500 }) }])
   })
 
   test('ohne Schlüssel: ohne Abo wird gelöscht, mit Abo nicht', async () => {
@@ -302,7 +303,7 @@ test.describe('Stripe gestört beim Löschen', () => {
       const first = await remove(f.serve)
       expect([first.status, await first.json()]).toEqual([502, { error: 'billing_cancel_failed' }])
       expect(f.state.deleted).toBe(false)
-      expect(f.logged).toEqual([])
+      expect(f.logged.map((l) => l.p_event), 'nur der Hinweis an den Betreiber').toEqual(['account_deletion_blocked'])
       f.online()
       expect((await remove(f.serve)).status).toBe(200)
       expect(f.status()).toEqual({ sub_1: 'canceled' })

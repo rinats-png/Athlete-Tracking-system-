@@ -7277,7 +7277,7 @@
       "offline": "No connection. Please try again later.",
       "unauthorized": "The session has expired. Please sign in again and retry.",
       "failed": "Deletion failed. Your account still exists. Please try again.",
-      "billing": "A subscription could not be ended reliably, so nothing was deleted yet. Your account still exists. Please try again later.",
+      "billing": "We could not make sure with the payment service that no subscription keeps running. So nothing was deleted and your account still exists. Please try again later.",
       "partial": "Only partly deleted: your data on the server has been removed, your sign-in account still exists. Please delete once more. Sync is switched off on this device.",
       "team": "You lead a team with other members, so your account cannot be deleted like this. First remove the members or dissolve the team. The athletes in the team’s data are deleted with your account.",
       "uncertain": "Deletion failed. We do not know whether an earlier attempt has already deleted data. Please try again. Sync is switched off on this device; you can switch it on again in your profile.",

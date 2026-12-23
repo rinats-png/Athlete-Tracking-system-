@@ -7277,7 +7277,7 @@
       "offline": "Geen verbinding. Probeer het later opnieuw.",
       "unauthorized": "De sessie is verlopen. Meld u opnieuw aan en probeer het nogmaals.",
       "failed": "Verwijderen is mislukt. Je account bestaat nog. Probeer het opnieuw.",
-      "billing": "Een abonnement kon niet betrouwbaar worden beëindigd, daarom is er niets verwijderd. Je account bestaat nog. Probeer het later opnieuw.",
+      "billing": "Bij de betaaldienst kon niet worden vastgesteld dat er geen abonnement doorloopt. Daarom is er niets gewist en bestaat je account nog. Probeer het later opnieuw.",
       "partial": "Slechts gedeeltelijk verwijderd: je gegevens op de server zijn gewist, je aanmeldaccount bestaat nog. Verwijder nog een keer. Synchroniseren staat op dit apparaat uit.",
       "team": "Je leidt een team met andere leden, dus zo kan je account niet worden verwijderd. Verwijder eerst de leden of hef het team op. De atleten in de teamgegevens worden met je account verwijderd.",
       "uncertain": "Het verwijderen is mislukt. Het is niet bekend of een eerdere poging al gegevens heeft gewist. Probeer het opnieuw. Synchroniseren staat uit op dit apparaat; in je profiel kun je het weer aanzetten.",

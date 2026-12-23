@@ -7277,7 +7277,7 @@
       "offline": "Ingen forbindelse. Prøv igjen senere.",
       "unauthorized": "Økten er utløpt. Logg inn på nytt og prøv igjen.",
       "failed": "Slettingen mislyktes. Kontoen din finnes fortsatt. Prøv igjen.",
-      "billing": "Et abonnement kunne ikke avsluttes sikkert, derfor ble ingenting slettet. Kontoen din finnes fortsatt. Prøv igjen senere.",
+      "billing": "Det lot seg ikke fastslå hos betalingstjenesten at ingen abonnement løper videre. Derfor er ingenting slettet, og kontoen din finnes fortsatt. Prøv igjen senere.",
       "partial": "Bare delvis slettet: dataene dine på serveren er fjernet, men innloggingskontoen finnes fortsatt. Slett en gang til. Synkroniseringen er slått av på denne enheten.",
       "team": "Du leder et lag med andre medlemmer, så kontoen din kan ikke slettes slik. Fjern først medlemmene eller løs opp laget. Utøverne i lagets data slettes sammen med kontoen din.",
       "uncertain": "Slettingen mislyktes. Det er ikke kjent om et tidligere forsøk allerede har slettet data. Prøv igjen. Synkroniseringen er slått av på denne enheten; du kan slå den på igjen i profilen.",

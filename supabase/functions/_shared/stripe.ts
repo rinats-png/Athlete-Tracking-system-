@@ -192,11 +192,11 @@ export function isMissing(res: { status: number; body: Record<string, unknown> }
 
 export type StripeObject = { id: string; status?: unknown; created?: unknown; mode?: unknown; metadata?: { user_id?: unknown; product?: unknown; app?: unknown } }
 
-/** Kunden dieses Kontos bei Stripe. Die Suche hinkt wenige Minuten nach; null = nicht lesbar. */
-export async function findCustomers(userId: string, secretKey: string): Promise<string[] | null> {
+/** Kunden dieses Kontos bei Stripe. Die Suche hinkt wenige Minuten nach; eine Zahl = nicht lesbar, der Status (401: falscher Schlüssel). */
+export async function findCustomers(userId: string, secretKey: string): Promise<string[] | number> {
   const query = `metadata['user_id']:'${userId.replace(/[^A-Za-z0-9-]/g, '')}' AND metadata['app']:'${APP_MARK}'`
   const res = await stripeGet(`customers/search?limit=100&query=${encodeURIComponent(query)}`, secretKey)
-  return res.ok ? ((res.body.data ?? []) as { id: string }[]).map((c) => c.id) : null
+  return res.ok ? ((res.body.data ?? []) as { id: string }[]).map((c) => c.id) : res.status
 }
 
 /**
@@ -207,7 +207,7 @@ export async function findCustomers(userId: string, secretKey: string): Promise<
 export async function customerFor(userId: string, email: string | undefined, known: readonly unknown[], secretKey: string): Promise<{ all: string[] } | null> {
   const ids = known.filter((c): c is string => typeof c === 'string' && c.startsWith('cus_'))
   const found = await findCustomers(userId, secretKey)
-  if (!found) return null
+  if (typeof found === 'number') return null
   const all = [...new Set([...ids, ...found.sort()])]
   if (all.length > 0) return { all }
   const res = await stripePost('customers', secretKey, { 'metadata[user_id]': userId, 'metadata[app]': APP_MARK, ...(email ? { email } : {}) }, { 'Idempotency-Key': `kydon-customer-${await accountMark(`${userId} ${email ?? ''}`)}` })
