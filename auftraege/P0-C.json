@@ -27,7 +27,8 @@
   "tests/konto-loeschen.spec.ts",
   "tests/syncKern.ts",
   "tests/fremdpruefung-p0.spec.ts",
-  "tests/sync-abmelden.spec.ts"
+  "tests/sync-abmelden.spec.ts",
+  "tests/raeumen-zweites-fenster.spec.ts"
  ],
  "haengtAb": [
   "P0-S1"
@@ -42,7 +43,7 @@
  "wer": "P0-C Nachfolge",
  "uebergaben": 1,
  "seit": "2026-12-23T17:39Z",
- "aktiv": "2026-12-23T19:45Z",
+ "aktiv": "2026-12-23T21:01Z",
  "verdichtungen": 1,
  "ergebnis": "Zwei Reiter, neuerer schon zu: eigene Zweitschrift je Bestandsfassung, Start führt zusammen; mit echtem SW-Wechsel aus main gemessen (alt rot, neu grün). Nicht abgenommen, F4 am Stapel offen.",
  "gleich": 0,
