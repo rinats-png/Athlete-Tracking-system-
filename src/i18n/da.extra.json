@@ -5215,6 +5215,7 @@
       "later": "Senere"
     },
     "unitSave": {
+      "unread": "Ikke medtaget, fordi det ikke er et gyldigt tal: {{sets}}.",
       "reportNoted": "Du har angivet gener eller tilbagemelding. Passet er allerede gennemført i planen; for at det ikke skal gå tabt, føjes det til der. Det kræver din anstrengelse.",
       "reportGone": "Det planlagte pas findes ikke længere. Dine oplysninger går ikke tabt, men gemmes kun på denne enhed; en afkrydset gene spærrer for øgninger her i 14 dage.",
       "buttonReport": "Gem oplysningerne og afslut",

@@ -5215,6 +5215,7 @@
       "later": "Más tarde"
     },
     "unitSave": {
+      "unread": "No incluido porque no es un número válido: {{sets}}.",
       "reportNoted": "Has anotado una molestia o una valoración. Esta sesión ya está hecha en el plan; para no perderlas, se añaden allí. Para ello hace falta el esfuerzo percibido.",
       "reportGone": "La sesión prevista ya no existe. Tus datos no se pierden, pero quedan solo en este dispositivo; una molestia marcada bloquea aquí las subidas de carga durante 14 días.",
       "buttonReport": "Guardar los datos y finalizar",

@@ -5215,6 +5215,7 @@
       "later": "Senare"
     },
     "unitSave": {
+      "unread": "Inte medtaget, eftersom det inte är ett giltigt tal: {{sets}}.",
       "reportNoted": "Du har angett besvär eller återkoppling. Passet är redan genomfört i planen; för att inget ska gå förlorat läggs de till där. Då behövs ansträngningen.",
       "reportGone": "Det planerade passet finns inte längre. Dina uppgifter går inte förlorade men finns bara på den här enheten; ett ikryssat besvär spärrar ökningar här i 14 dagar.",
       "buttonReport": "Spara uppgifterna och avsluta",

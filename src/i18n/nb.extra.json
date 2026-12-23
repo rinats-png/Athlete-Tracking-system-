@@ -5215,6 +5215,7 @@
       "later": "Senere"
     },
     "unitSave": {
+      "unread": "Ikke tatt med, fordi det ikke er et gyldig tall: {{sets}}.",
       "reportNoted": "Du har lagt inn plager eller tilbakemelding. Økten er allerede gjennomført i planen; for at det ikke skal gå tapt, legges det til der. Da trengs anstrengelsen.",
       "reportGone": "Den planlagte økten finnes ikke lenger. Opplysningene dine går ikke tapt, men blir bare på denne enheten; en avkrysset plage sperrer økninger her i 14 dager.",
       "buttonReport": "Lagre opplysningene og avslutt",
