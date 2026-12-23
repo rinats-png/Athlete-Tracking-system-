@@ -120,12 +120,24 @@ function freshPace(r: StoredResult): number | null {
   return d == null ? null : d / 5
 }
 
+/**
+ * Vergleichbare HYROX-Simulationen für Läufe und Stationen. Ob die Wechselzeiten
+ * erfasst sind, trennt nur die Gesamtzeit, nicht die einzelnen Abschnitte.
+ */
+export function comparableSims(results: StoredResult[]): StoredResult[] {
+  const byId = new Map(results.map((r) => [r.id, r]))
+  return comparableResults(
+    results.map((r) => (r.testSlug === 'hyrox_simulation' ? { ...r, values: { ...r.values, roxzoneSeconds: 0 } } : r)),
+    'hyrox_simulation',
+  ).map((r) => byId.get(r.id)!)
+}
+
 /** Ein Punkt je gültigem Ergebnis der sechs Quellen, älteste zuerst. */
 export function durabilityPoints(results: StoredResult[]): DurabilityPoint[] {
   // Ein Satz mit niedriger Anstrengung (RPE) ist kein Erhalt unter Ermüdung.
   const sound = results.filter((r) => assessQuality(r).status !== 'questionable')
   // Je Quelle nur, was unter den Vorgaben der jüngsten Messung entstand.
-  const valid = DURABILITY_SOURCES.flatMap((slug) => comparableResults(sound, slug)).sort((a, b) => a.performedAt.localeCompare(b.performedAt))
+  const valid = DURABILITY_SOURCES.flatMap((slug) => (slug === 'hyrox_simulation' ? comparableSims(sound) : comparableResults(sound, slug))).sort((a, b) => a.performedAt.localeCompare(b.performedAt))
   // Die frische Pace nicht nach Vorgaben filtern: eine Notiz am jüngsten Lauf nähme sonst alle früheren mit.
   const fives = sound.filter((r) => r.testSlug === 'run_5k' && !r.protocol?.abortReason).sort((a, b) => a.performedAt.localeCompare(b.performedAt))
   const out: DurabilityPoint[] = []

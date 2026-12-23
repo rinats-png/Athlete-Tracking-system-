@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { openGuest, EXPERIMENTAL_ON, querBlickDannHochkant } from './helpers'
+import { openGuest, querBlickDannHochkant, EXPERIMENTAL_ON } from './helpers'
 
 /**
  * Uhr- und Satzformate aus dem Paket Trainingsmethoden, je Methode einmal von

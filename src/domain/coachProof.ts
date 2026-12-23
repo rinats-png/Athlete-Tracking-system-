@@ -6,6 +6,7 @@ import { getTest } from '@/data/testCatalog'
 import { comparableResults, type NoVerdictReason } from '@/domain/change'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
+import { incomparableReason } from '@/domain/protocolMatch'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 
 /**
@@ -102,7 +103,7 @@ function median(values: number[]): number | null {
 
 function changesFor(results: StoredResult[], from: number, to: number, context?: RatingContext): ProofChange[] {
   const inWindow = comparableByProtocol(results).filter((r) => {
-    if (r.score == null) return false
+    if (r.score == null || incomparableReason(r)) return false
     const t = new Date(r.performedAt).getTime()
     return t >= from && t <= to
   })

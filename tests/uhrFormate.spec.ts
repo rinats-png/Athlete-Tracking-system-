@@ -4,7 +4,7 @@ import { clockPrefill, clockRoundsDone } from '../src/domain/clockResult'
 import { totalReps } from '../src/domain/workoutResult'
 import { clockFormat, CLOCK_FORMATS } from '../src/data/clockFormats'
 import { countAction, EMPTY_FIGHT, fightNote, parseFight, sideInRound } from '../src/domain/fightLog'
-import { openDemo, openGuest, EXPERIMENTAL_ON, querBlickDannHochkant } from './helpers'
+import { openDemo, querBlickDannHochkant, openGuest, EXPERIMENTAL_ON } from './helpers'
 
 /**
  * Trainingsformate der Rundenuhr: K-034 bis K-036, K-038 bis K-040 des

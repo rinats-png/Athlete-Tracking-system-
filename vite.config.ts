@@ -6,6 +6,7 @@ import path from 'node:path'
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { reuseGlIds } from './scripts/mediapipeGl'
 import { referenzpaket } from './scripts/referenzpaket'
+import { zodOhneJsonSchema } from './scripts/zodOhneJsonSchema'
 import { vorab } from './scripts/vorab'
 
 /**
@@ -55,6 +56,7 @@ export default defineConfig({
   plugins: [
     copyMediapipe(),
     referenzpaket(),
+    zodOhneJsonSchema(),
     react(),
     tailwindcss(),
     vorab(),

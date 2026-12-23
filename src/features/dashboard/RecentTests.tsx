@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Star } from 'lucide-react'
 import { formatDate, formatMeasurement, type UnitSystem } from '@/lib/format'
-import { formatChange } from '@/lib/resultView'
+import { formatChange, formatDerived } from '@/lib/resultView'
 import type { AppLocale, TestSummary } from '@/types/domain'
 
 export function RecentTests({
@@ -49,12 +49,12 @@ export function RecentTests({
                   </div>
                   <span className="text-[11px] text-ink-muted">
                     {t(`dimensions.${test.dimension}`)}
-                    {test.outdatedProtocol && ` · ${t('protocol.outdatedShort')}`}
+                    {test.mark && ` · ${t(test.mark)}`}
                     {derived && (
                       <>
                         {' · '}
                         <span className="readout">
-                          {derived[1].value} {derived[1].unit}
+                          {formatDerived(derived[0], derived[1].value, locale)}
                         </span>
                       </>
                     )}

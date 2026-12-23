@@ -10,8 +10,8 @@ import { openGuest } from './helpers'
 /**
  * Unabhängige Prüfung der Betreiberentscheidungen D 31 und D 32 samt P3 bis P5,
  * mit eigenen Fällen (Bericht: docs/training/PRUEFUNG-BESCHWERDEN-31-32.md).
- * Nur nachgebaute lokale Bestände. `test.fail` mit Befundnummer: offener Befund;
- * wird er behoben, meldet der Lauf den Fall, und die Markierung kommt weg.
+ * Nur nachgebaute lokale Bestände. Die Befunde B1 bis B7 sind behoben, ihre
+ * `test.fail`-Markierungen darum entfernt.
  */
 type Any = any // eslint-disable-line @typescript-eslint/no-explicit-any
 const REPORTS = 'kydon.workout.reports.v1'
@@ -109,7 +109,6 @@ test.describe('31: Grenze, Zeitzone, Uhr', () => {
 
   for (const what of ['Sperre', 'Nachfrage'] as const) {
     test(`Uhr einen Monat vor, Hinweis bestätigt, Uhr zurück: die ${what} ist wieder da`, async ({ page }) => {
-      if (what === 'Nachfrage') test.fail(true, 'B6: Eine bestätigte Meldung fragt auch dann nicht mehr, wenn sie nach dem Richtigstellen der Uhr wieder offen ist')
       await page.clock.install({ time: new Date() })
       await seed(page)
       await put(page, REPORTS, [report(day(-2))])
@@ -124,7 +123,6 @@ test.describe('31: Grenze, Zeitzone, Uhr', () => {
   }
 
   test('Uhr einen Monat vor und zurück: eine ohne Einheit festgehaltene Meldung sperrt danach weiter', async ({ page }) => {
-    test.fail(true, 'B5: Beim nächsten Schreiben mit vorgestellter Uhr wird sie endgültig gelöscht')
     await page.clock.install({ time: new Date() })
     await seed(page)
     await put(page, REPORTS, [report(day(-2), { id: 'offen', pain: false, feedback: 4 }), report(day(-2), { id: 'lose', sessionId: '', blockId: null, ask: false })])
@@ -183,7 +181,6 @@ test.describe('32: eine echte Einheit gilt nicht als nur angesehen', () => {
 
   for (const pain of [false, true]) {
     test(`45 Minuten Radfahren im Zeit-Vollbild, beendet, ${pain ? 'nur die Beschwerden angekreuzt' : 'nichts angekreuzt'}, vergessen: die Dauer steht im Trainingslog`, async ({ page }) => {
-      if (pain) test.fail(true, 'B1: Eine gelaufene Einheit ohne Satz, RPE und Dauer gilt als «nur angesehen»; ihre Zeit geht verloren')
       const t0 = Date.parse(`${day(0)}T08:00:00Z`)
       await page.clock.install({ time: new Date(t0) })
       await seed(page)
@@ -208,7 +205,6 @@ test.describe('32: eine echte Einheit gilt nicht als nur angesehen', () => {
   }
 
   test('Krafteinheit, 50 Minuten, Werte eingetragen, aber kein Satz abgehakt, Beschwerden: die Dauer bleibt', async ({ page }) => {
-    test.fail(true, 'B1')
     await seed(page)
     await put(page, ACTIVE, unit(await athlete(page), 50, {}, 's-kraft'))
     await home(page)
@@ -258,7 +254,6 @@ test.describe('32: Meldung geht nicht verloren', () => {
   const pick = (page: Page, name: string) => page.getByRole('group').getByRole('button', { name }).click()
 
   test('Angekreuzt, zur anderen Einheit gewechselt, App vergessen: automatisches Sichern hält die Beschwerden fest', async ({ page }) => {
-    test.fail(true, 'B2: Der Haken der gewechselten Einheit verschwindet beim automatischen Sichern ohne Sperre und ohne Hinweis')
     await page.clock.install({ time: new Date(`${day(0)}T08:00:00Z`) })
     await seed(page)
     await page.goto(`/plan/heute?s=s-kraft&d=${day(0)}`)
@@ -273,7 +268,6 @@ test.describe('32: Meldung geht nicht verloren', () => {
   })
 
   test('Angekreuzt, dann Lauf aus der Einheit gestartet: der Haken steht bei der Rückkehr noch da oder ist gemerkt', async ({ page }) => {
-    test.fail(true, 'B7: «Freier Lauf» aus der Einheit verwirft den Haken still (schon vor diesem Stand)')
     await seed(page)
     await page.goto(`/plan/heute?s=s-rad&d=${day(0)}`)
     await page.getByTestId('player-pain').check()
@@ -288,7 +282,6 @@ test.describe('32: Meldung geht nicht verloren', () => {
   })
 
   test('Einheit mit RPE, Dauer und Beschwerden, dann gewechselt: sie heisst nicht «nur angesehen»', async ({ page }) => {
-    test.fail(true, 'B4: Der Hinweis behauptet «nur angesehen», obwohl Anstrengung und Dauer eingetragen sind')
     await seed(page)
     await page.goto(`/plan/heute?s=s-rad&d=${day(0)}`)
     await page.getByTestId('player-minutes').fill('50')
@@ -381,7 +374,6 @@ test.describe('Sicherung zurückspielen und zurücknehmen', () => {
   })
 
   test('Fremde Datei, eigene Person noch ohne Daten: die Meldung trifft nicht die fremde Person', async ({ page }) => {
-    test.fail(true, 'B3: Die Meldung der eigenen, noch leeren Person wird auf die fremde Person gleicher Kennung umgeschrieben')
     const s = await setup(page, 'leer')
     await restore(page, file(THEIRS, 'Fremde Person', 'anderes-konto')(s))
     await expect.poll(async () => Object.keys(await people(page))).toContain(THEIRS)
