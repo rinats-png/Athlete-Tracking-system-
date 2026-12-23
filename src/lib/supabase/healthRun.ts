@@ -66,23 +66,21 @@ interface HealthState {
   drop?: Record<string, Record<string, string>>
   /** Solange `since` gilt: von wem hier damals Gesundheitsangaben lagen. Wer erst seither kam, dem fehlt nichts. */
   seen?: string[]
-  /** Solange `since` gilt, je Person, was hier lag, als ihr Bestand das Gerät verliess: das fehlt nicht. */
-  had?: Record<string, string[]>
 }
 
-function read(key = STATE_KEY): HealthState {
+function read(): HealthState {
   try {
-    const state = JSON.parse(localStorage.getItem(key) ?? 'null') as (Partial<HealthState> & { at?: unknown }) | null
+    const state = JSON.parse(localStorage.getItem(STATE_KEY) ?? 'null') as (Partial<HealthState> & { at?: unknown }) | null
     if (state?.athletes) return { ...state, athletes: state.athletes }
     return { athletes: {}, ...(typeof state?.at === 'string' ? { since: state.at } : {}) }
   } catch {
     return { athletes: {} }
   }
 }
-function write(state: HealthState | null, key = STATE_KEY): void {
+function write(state: HealthState | null): void {
   try {
-    if (state == null) localStorage.removeItem(key)
-    else localStorage.setItem(key, JSON.stringify(state))
+    if (state == null) localStorage.removeItem(STATE_KEY)
+    else localStorage.setItem(STATE_KEY, JSON.stringify(state))
   } catch {
     /* Ohne Speicher gilt der Stand für diese Sitzung. */
   }
@@ -115,9 +113,8 @@ export function notePeople(athletes: StoredAthlete[]): void {
   if (state.since != null && !state.seen) write({ ...state, seen: peopleIn(athletes) })
 }
 export const seenHere = (athleteId: string): boolean => read().seen?.includes(athleteId) ?? false
-export const leftHere = (athleteId: string): ReadonlySet<string> => new Set(read().had?.[athleteId])
 export function endSeenBefore(): void {
-  const { since, seen: _s, had: _h, ...state } = read()
+  const { since, seen: _s, ...state } = read()
   if (since != null) write(state)
 }
 
@@ -176,40 +173,4 @@ export function onHealthRun(changed: () => void): () => void {
     window.removeEventListener(CHANGED, changed)
     window.removeEventListener('storage', changed)
   }
-}
-
-// --- Wechsel des Bestands ------------------------------------------------------
-
-const both = (a: Record<string, string[]> = {}, b: Record<string, string[]> = {}): Record<string, string[]> =>
-  Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map((id) => [id, [...new Set([...(a[id] ?? []), ...(b[id] ?? [])])]]))
-
-/**
- * Der Bestand von `owner` verlässt das Gerät. Was je Zeile gemerkt ist, galt für
- * ihn: sonst fehlte dem nächsten alles Ältere. Offene Fragen warten auf ihr Konto,
- * ohne den Tag des Eintrags: der gehört nicht auf das Gerät eines anderen.
- */
-export function parkHealthRun(owner: string | null, leaving: StoredAthlete[]): void {
-  if (owner) unparkHealthRun(owner)
-  notePeople(leaving)
-  const { athletes, since, seen, back, drop, had } = read()
-  const held = Object.entries(athletes).flatMap(([id, { rows }]) => {
-    const open = Object.entries(rows).flatMap(([row, { day: _, ...known }]) => (known.held ? [[row, known] as const] : []))
-    return open.length > 0 ? [[id, { meta: null, rows: Object.fromEntries(open) }] as const] : []
-  })
-  const here = Object.fromEntries(leaving.map((a) => [a.id, healthRecords(a).flatMap((record) => (record.kind === 'meta' ? [] : [record.entryId]))]))
-  if (owner && (since != null || held.length > 0)) write({ athletes: Object.fromEntries(held), ...(since != null ? { since, seen, had: both(had, here) } : {}), ...(back ? { back } : {}), ...(drop ? { drop } : {}) }, `${STATE_KEY}:${owner}`)
-  write(null)
-}
-/** Das Konto ist zurück: seine offenen Fragen gelten wieder. */
-export function unparkHealthRun(user: string): void {
-  const key = `${STATE_KEY}:${user}`
-  const parked = read(key)
-  if (parked.since == null && Object.keys(parked.athletes).length === 0) return
-  const now = read()
-  const athletes = { ...now.athletes }
-  for (const [id, { rows }] of Object.entries(parked.athletes)) athletes[id] = { ...(athletes[id] ?? { meta: null }), rows: { ...rows, ...athletes[id]?.rows } }
-  const since = now.since ?? parked.since
-  const seen = parked.seen && [...new Set([...parked.seen, ...(now.seen ?? [])])]
-  write({ ...now, athletes, ...(since != null ? { since, ...(seen ? { seen } : {}), had: both(parked.had, now.had) } : {}), back: both(parked.back, now.back), drop: { ...parked.drop, ...now.drop } })
-  write(null, key)
 }

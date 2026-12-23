@@ -50,6 +50,9 @@ export function readUnsent(user: string | null = storedUser()?.id ?? readSyncOwn
   return user == null ? [] : copiesHere().filter((c) => c.user === user)
 }
 
+export const copiesOfOthers = (user: string | null): UnsentCopy[] => copiesHere().filter((c) => c.user !== user)
+export const slotsOf = (copies: UnsentCopy[]): string[] => copies.map((c) => unsentSlot(c.at))
+
 function writeList(change: (list: UnsentCopy[]) => UnsentCopy[]): boolean {
   try {
     setWithReserve(UNSENT_KEY, JSON.stringify(change(copiesHere())))
@@ -130,12 +133,12 @@ export function onUnsentChange(listener: () => void): () => void {
  * ein fremdes Konto —, aber auch nicht vom nächsten Speichern überschreiben
  * lassen. Sie liegt danach als eigene Sicherung bereit.
  */
-export async function setAside({ data, savedAt, ownership }: Recovery): Promise<void> {
+export async function setAside({ data, savedAt, ownership }: Recovery): Promise<boolean> {
   const user = ownership?.user ?? storedUser()?.id
-  if (!user) return
+  if (!user) return false
   const { unsentOnly } = await import('@/domain/unsent')
   // Ohne gemeinsamen Stand zählt alles; ein leerer Bestand ist nicht der Rede wert.
   const count = unsentOnly(data, null)?.count ?? 0
   const owner = ownership?.user ? printOf(ownership.pool ?? ownership.user) : ''
-  if (count === 0 || (await keepUnsent({ at: savedAt, count, user, owner }, data))) await dropBackup(savedAt)
+  return (count === 0 || (await keepUnsent({ at: savedAt, count, user, owner }, data))) && dropBackup(savedAt)
 }

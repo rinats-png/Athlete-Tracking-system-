@@ -108,8 +108,12 @@ test('vor dem Bestand eines anderen Kontos schreibt der Start nichts', async ({ 
   await aelterSchreibt(context, alt, (p) => p.evaluate((s) => localStorage.setItem('kydon.auth', s), JSON.stringify(stubSession(undefined, TRAINER))))
   await start(page)
   await ruhe(page)
-  expect(await strecken(page)).toEqual([])
-  expect(await page.evaluate(() => localStorage.getItem('kydon.sync.user'))).toBe(USER)
+  // Der Bestand des ersten liegt auf seinem Platz, mit der Messung, die der ältere Reiter nicht kannte (`parkedStore.ts`).
+  expect(await stand(page)).toBeNull()
+  const platz = JSON.parse((await ablagen(page))[`parked:${USER}`])
+  expect(platz.keys['kydon.sync.user']).toBe(USER)
+  expect(zahlen(JSON.parse(platz.keys[KEY]))).toEqual([])
+  expect(JSON.stringify(platz.slots)).toContain('3000')
 })
 
 const AM = '2026-12-01T08:00:00.000Z'

@@ -1862,7 +1862,7 @@
   },
   "syncAttention": {
     "signedOut": "Je aanmelding is verlopen. Meten gaat door op dit apparaat; synchroniseren pas na opnieuw inloggen.",
-    "otherAccount": "De gegevens op dit apparaat horen bij een ander account. Je kunt ze bekijken, maar er niets in opslaan. Ze worden niet gesynchroniseerd.",
+    "otherAccount": "Op dit apparaat staan nog de gegevens van een ander account. Ze konden niet opzij worden gezet, dus er is hier geen plaats voor die van jou. Wat je invoert, blijft als kopie voor jou op dit apparaat staan. Hier wordt niets gesynchroniseerd.",
     "conflict": "Een item is op twee apparaten verschillend gewijzigd. Beide versies zijn bewaard — beslis in je profiel.",
     "signIn": "Opnieuw inloggen",
     "open": "Naar synchronisatie",

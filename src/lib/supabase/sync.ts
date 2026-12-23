@@ -36,7 +36,7 @@ import { deviceId } from './device'
 import { NOTHING, healthAfter, healthSeen, type HealthSeen } from './healthKnown'
 import { clearGonePeople } from './healthPerson'
 import { storedUser } from './session'
-import { claimStore, dropLeftMarks, leaveDeletions, leftMarks, printOf, readEpoch, readSyncOwner, readSyncState, renewEpoch, storeIsForeign, takeBackDeletions, writeSyncState, type LegacyState } from './syncState'
+import { claimStore, dropLeftMarks, foreignHere, leaveDeletions, leftMarks, printOf, readEpoch, readSyncOwner, readSyncState, renewEpoch, storeIsForeign, takeBackDeletions, writeSyncState, type LegacyState } from './syncState'
 
 /**
  * Synchronisierung: der Bestand als Zweitschrift auf dem Server.
@@ -210,7 +210,7 @@ interface Binding {
 }
 
 const holds = ({ me, uid, epoch }: Binding): boolean =>
-  readEpoch() === epoch && readSyncOwner() === me && storedUser()?.id === me && (readSyncState().pool ?? me) === uid
+  readEpoch() === epoch && foreignHere() == null && readSyncOwner() === me && storedUser()?.id === me && (readSyncState().pool ?? me) === uid
 /** Zeitreihen, deren Einträge gesundheitsnahe Angaben tragen können. */
 const HIDING = ['diary', 'decisions'] as const
 const hides = (area: RecordArea): area is (typeof HIDING)[number] => (HIDING as readonly string[]).includes(area)
@@ -1155,6 +1155,8 @@ class Run {
         // Vielleicht fehlt der Platz nur, weil der Vermerk ihn braucht: Er hilft, nötig ist er nicht.
         dropAnnounced()
         if (!put()) {
+          // Abgewiesen, weil hier gerade ein anderes Konto einzieht: das ist kein voller Speicher.
+          this.check()
           this.target.write(stored)
           throw new StorageFull()
         }

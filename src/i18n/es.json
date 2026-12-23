@@ -1862,7 +1862,7 @@
   },
   "syncAttention": {
     "signedOut": "Tu sesión ha caducado. Sigues midiendo en este dispositivo; la sincronización se reanuda al iniciar sesión de nuevo.",
-    "otherAccount": "Los datos de este dispositivo pertenecen a otra cuenta. Puedes verlos, pero no guardar nada en ellos. No se sincronizan.",
+    "otherAccount": "En este dispositivo siguen estando los datos de otra cuenta. No se han podido apartar, así que aquí no hay sitio para los tuyos. Lo que introduzcas se queda en este dispositivo como copia para ti. Aquí no se sincroniza nada.",
     "conflict": "Una entrada se modificó de forma distinta en dos dispositivos. Se conservan ambas versiones: decide en el perfil.",
     "signIn": "Iniciar sesión de nuevo",
     "open": "Ir a la sincronización",

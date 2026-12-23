@@ -3,7 +3,7 @@ import { outgoing, type Outgoing } from './outgoing'
 import { keyStands } from './healthMetaRow'
 import { clearPeople, gonePeople, scopeOf } from './healthPerson'
 import { keyChange, othersKnow, readMemory, remember, rememberKeyChange } from './healthMemory'
-import { changedSinceDrop, endSeenBefore, leftHere, notePeople, readHealthRun, seenBefore, seenHere, unparkHealthRun, wantedBack, writeHealthRun, type KnownRow } from './healthRun'
+import { changedSinceDrop, endSeenBefore, notePeople, readHealthRun, seenBefore, seenHere, wantedBack, writeHealthRun, type KnownRow } from './healthRun'
 import type { HealthCategory } from '@/lib/store/schema'
 import { noteRetraction } from './retractionQueue'
 import { claimStore, foreignHere, readEpoch, renewEpoch } from './syncState'
@@ -131,11 +131,13 @@ async function keepConsents(supabase: SupabaseClient, uid: string): Promise<bool
   if (key && stands == null) return false
   const metaId = key && stands ? await opaqueId(key, 'meta') : null
   if (!key || !metaId) return true
-  for (let n = 0; ; ) {
-    const { data, error: failed } = await supabase.from('health_entries').select('athlete_id, payload').eq('owner_id', uid).eq('entry_id', metaId).order('athlete_id').range(n, n + PAYLOADS - 1)
+  // Jede Seite beginnt hinter der letzten Person: nach Position gelesen fiele eine aus, wenn dazwischen eine Zeile geht.
+  for (let last: string | null = null; ; ) {
+    const query = supabase.from('health_entries').select('athlete_id, payload').eq('owner_id', uid).eq('entry_id', metaId)
+    const { data, error: failed }: { data: { athlete_id: unknown; payload: unknown }[] | null; error: unknown } = await (last == null ? query : query.gt('athlete_id', last)).order('athlete_id').limit(PAYLOADS)
     if (failed || !data) return false
     if (data.length === 0) return true
-    n += data.length
+    last = String(data[data.length - 1].athlete_id)
     for (const row of data) {
       const meta = metaOf(((await decryptJson(key, String(row.payload))) as { d?: unknown } | null)?.d)
       if (meta) remember(String(row.athlete_id), { consents: meta.consents, shares: meta.shares }, uid)
@@ -298,7 +300,6 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
   const holds = () => readEpoch() === epoch && storedUser()?.id === uid
 
   const device = deviceId()
-  unparkHealthRun(uid)
   notePeople(read().athletes)
   const known = readHealthRun()
   const metaId = await opaqueId(key, 'meta')
@@ -542,7 +543,6 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
       if (repeats.has(by)) return 'repeated'
       return String((data as { updatedAt?: unknown } | null)?.updatedAt ?? '') > since ? null : 'perhaps'
     }
-    const left = leftHere(athleteId)
     const missing = new Set<HealthCategory>()
     // Gelöscht dort, und hier danach ausdrücklich zurückgeholt: dann gilt das.
     for (const { entryId, at } of buried) if (!((back.get(entryId) ?? '') > at)) incoming.push({ entryId, deleted: true, data: null })
@@ -554,7 +554,7 @@ async function syncHealth(read: () => StoredData, key: HealthKeys, onMerge: (ath
       // Ohne Stand entscheidet der Zeitpunkt der Zeile; im Zweifel bleibt der Eintrag.
       if (gone && (last[id] ? last[id].mine !== '' : gone > at || was === 'proven' || was === 'repeated')) continue
       // Hier fehlt es, und niemand weiss, warum. Unter einem Widerruf räumt es der Schritt unten.
-      if (!gone && !local.has(entryId) && !wantedAgain.has(id) && (last[id]?.held || (was && !left.has(entryId)))) {
+      if (!gone && !local.has(entryId) && !wantedAgain.has(id) && (last[id]?.held || was)) {
         if (recordStanding(now.health, entryId, data) === 'ended') continue
         // Hat seit der Frage jemand die Zeile geändert, ist auch sie nicht mehr die von damals.
         const sure = last[id]?.held ? last[id].sure && last[id].at === at : was === 'proven'

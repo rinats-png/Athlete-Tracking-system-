@@ -4,14 +4,15 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/Button'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { onUnsentChange, readUnsent } from '@/lib/store/unsent'
+import { signedOut } from '@/lib/supabase/session'
 
 /**
  * Der Bestand hier gehört einem anderen Konto (`lib/store/foreignStore.ts`).
  * Steht über jedem Bildschirm, also schon VOR der Messung, und nennt den einen
- * Weg weiter: eigenen Bestand beginnen. Nach einer abgewiesenen Eingabe sagt er,
- * wo sie liegt.
+ * Weg weiter: den Platz noch einmal freiräumen. Nach einer abgewiesenen Eingabe
+ * sagt er, wo sie liegt.
  *
- * `link` aus: im Einstieg gibt es noch keine Seiten, zu denen etwas führen könnte.
+ * `link` aus: vor dem verdeckten Fenster führt nichts weiter in die App.
  */
 export function ForeignStoreNotice({ link = true }: { link?: boolean }) {
   const { t } = useTranslation()
@@ -44,8 +45,7 @@ export function ForeignStoreNotice({ link = true }: { link?: boolean }) {
       className="mb-4 rounded-[var(--radius-sm)] border border-warning/35 bg-warning/10 px-3 py-2 text-[13px] text-ink-secondary"
     >
       <div data-testid="foreign-store" data-foreign={foreign} className="space-y-2">
-        <p>{t(foreign === 'window' ? 'sync.foreign.window' : 'syncAttention.otherAccount')}</p>
-        {foreign === 'store' && <p>{t('sync.foreign.hidden')}</p>}
+        <p>{t(foreign === 'store' ? 'syncAttention.otherAccount' : signedOut() ? 'sync.foreign.signedOut' : 'sync.foreign.window')}</p>
         {refused && (
           <p ref={said} role="alert" className="font-medium text-ink" data-testid="foreign-refused" data-kept={refused === 'kept' ? 'yes' : 'no'}>
             {t(`sync.foreign.${refused}`)}

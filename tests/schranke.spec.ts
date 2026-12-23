@@ -1,12 +1,13 @@
 import { expect, test, type Browser, type Page } from '@playwright/test'
 import { grantConsent } from '../src/domain/health'
-import { withoutPrivate } from '../src/lib/store/foreignStore'
 import type { StoredData } from '../src/lib/store/localStore'
-import { AT, FakeServer, TRAINER, USER, device, filledStore, syncRun } from './syncServer'
+import { stubSession } from './helpers'
+import { Geraet, KernServer } from './syncKern'
+import { AT, FakeServer, TRAINER, USER, device, filledStore, leaveAnyway, syncRun, versperren } from './syncServer'
 
 /**
- * Vor dem Bestand eines anderen Kontos: Gesundheitsangaben und Gesundheitsnahes
- * sieht nur das Konto, dem er gehört. Der Bestand selbst bleibt vollständig.
+ * Der Bestand eines anderen Kontos, der sich nicht beiseitelegen liess: Zu
+ * sehen bekommt ihn nur das Konto, dem er gehört. Er selbst bleibt vollständig.
  */
 
 test.beforeEach(() => { test.setTimeout(120_000) })
@@ -18,7 +19,8 @@ function sick(): StoredData {
   a.name = 'Ada'
   a.profile = { ...a.profile, birthDate: '1998-04-02', onboardingCompletedAt: AT }
   a.health = { ...grantConsent(a.health, 'lab', AT), labs: [lab] }
-  a.trainingBlocks = [{ completions: [{ pain: true, avgHr: 150, maxHr: 180, rpe: 7 }] }] as unknown as typeof a.trainingBlocks
+  const session = { id: 's1', day: 1, weekFrom: 1, weekTo: 2, kind: 'own', title: 'Einheit', blocks: [], note: '', ruleId: null, ruleVersion: null, primaryIntent: 'AEROBIC_BASE', evidenceStrength: null, evidenceSpecificity: null, plannedDurationMin: 45, highIntensity: false, retestMetric: '', coachModified: false, coachModificationReason: null }
+  a.trainingBlocks = [{ id: 'bf', name: 'Plan', family: 'hybrid', disciplineId: null, phase: 'BUILD', startDay: '2026-12-07', weeks: 2, retestMetrics: [], templateId: null, assignmentId: null, eventDay: null, sessions: [session], completions: [{ sessionId: 's1', day: '2026-12-07', durationMin: 45, rpe: 7, diarySessionId: null, avgHr: 150, maxHr: 180, feedback: null, pain: true, planDay: null, sets: [], swaps: [] }], libraryPlanId: null, libraryVersion: null, planVersion: 1, adjustments: [], moves: [], status: 'active', createdAt: AT, updatedAt: AT }] as unknown as typeof a.trainingBlocks
   return store
 }
 
@@ -27,9 +29,11 @@ async function changeAccount(browser: Browser, store: StoredData) {
   server.pools = { [USER]: USER, [TRAINER]: TRAINER }
   const { page, context } = await device(browser, server, store)
   await syncRun(page)
+  await versperren(page)
   const as = async (user: string) => {
     await page.goto('/profil', { waitUntil: 'domcontentloaded' })
     await page.getByRole('button', { name: 'Abmelden', exact: true }).click()
+    await leaveAnyway(page)
     await expect(page.locator('[data-state="formed"]')).toBeAttached({ timeout: 20_000 })
     await context.unroute('**/*.supabase.co/**')
     await server.attach(context, user)
@@ -55,19 +59,19 @@ test('Laborwerte von A: B sieht sie nicht, A sieht sie nach der Rückkehr wieder
   expect(await labs(page)).toBeGreaterThan(0)
   await as(TRAINER)
   expect(await labs(page)).toBe(0)
-  await expect(page.getByTestId('foreign-store')).toContainText('nur dem Konto, dem er gehört')
+  await expect(page.getByTestId('foreign-store')).toContainText('Bestand eines anderen Kontos')
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('kydon.data.v1')!).athletes[0].health.labs.length), 'der Bestand bleibt').toBe(1)
   await as(USER)
   expect(await labs(page)).toBeGreaterThan(0)
 })
 
-test('auch Schmerz, Puls und Körperbilder gehören dazu', () => {
+test('auch Schmerz, Puls und Körperbilder gehören dazu: gelesen wird davon nichts', async () => {
   const store = sick()
-  const shown = withoutPrivate(store).athletes[0]
-  expect(shown.trainingBlocks[0].completions[0]).toMatchObject({ pain: false, avgHr: null, maxHr: null, rpe: 7 })
-  expect(shown.health.labs).toEqual([])
-  expect(shown.health.consents).toEqual([])
-  expect(shown.peakWeeks).toEqual([])
-  expect(shown.results).toEqual(store.athletes[0].results)
-  expect(store.athletes[0].health.labs.length, 'nichts am Bestand geändert').toBe(1)
+  const g = await Geraet.neu(new KernServer(), store, USER)
+  g.k.openTabFor(USER)
+  g.k.claimStore(USER)
+  expect(g.k.loadData().data.athletes.map((a) => [a.name, a.health.labs.length, a.trainingBlocks.length]), 'Gegenprobe: das eigene Konto liest alles').toEqual([['Ada', 1, 1]])
+  g.speicher.setItem('kydon.auth', JSON.stringify(stubSession(undefined, TRAINER)))
+  expect(JSON.stringify(g.k.loadData())).not.toMatch(/Ada|4817|"pain":true|"avgHr":150/)
+  expect(g.speicher.getItem('kydon.data.v1'), 'nichts am Bestand geändert').toContain('4817')
 })

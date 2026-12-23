@@ -3,6 +3,7 @@ import { OFFLINE_GRACE_DAYS, accessFor, activeProducts, billingModeFrom, type En
 import { subscriptionsToCancel } from '../supabase/functions/_shared/stripe'
 import { recoveryLinkOf } from '../src/lib/supabase/session'
 import { blockFonts, openGuest, stubAuth } from './helpers'
+import { leaveAnyway } from './syncServer'
 
 /**
  * R11.10 / R11.11 — Befunde der Sicherheits- und Bezahlwegprüfung, je einer
@@ -140,6 +141,7 @@ test.describe('Abmelden nimmt die Freischaltungen des Kontos mit (S-04)', () => 
     })
     await page.goto('/profil', { waitUntil: 'domcontentloaded' })
     await page.getByRole('button', { name: 'Abmelden', exact: true }).click()
+    await leaveAnyway(page)
     await expect(page.getByRole('button', { name: 'Passwort vergessen?' })).toBeVisible()
     const left = await page.evaluate(() => [localStorage.getItem('kydon.billing.v1'), localStorage.getItem('kydon.coachStatus.v1')])
     expect(left).toEqual([null, null])

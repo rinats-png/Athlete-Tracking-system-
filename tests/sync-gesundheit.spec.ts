@@ -181,15 +181,10 @@ test('ein Stand von vor dieser Fassung: was schon gelöscht war, wird nachgeholt
 
 // Der Gesundheitsabgleich läuft auf Knopfdruck: zwischen Löschen und Abgleich kann der Bestand das Gerät verlassen haben.
 for (const [weg, verlassen] of [
-  ['ein anderes Konto beginnt am Gerät seinen eigenen Bestand', async (a: Geraet) => {
-    const b = await Geraet.neu(a.server, null, TRAINER, a)
-    b.k.openTabFor(TRAINER)
-    b.beginOwn()
+  ['ein anderes Konto arbeitet am Gerät', async (a: Geraet) => {
+    const b = await a.anmelden(TRAINER)
     expect((await b.sync()).ok).toBe(true)
-    b.beginOwn()
-    const back = await Geraet.neu(a.server, null, USER, a)
-    back.k.openTabFor(USER)
-    return back
+    return b.anmelden(USER)
   }],
   ['sie arbeitet eine Zeit lang in einem Team', async (a: Geraet) => {
     a.server.pools[USER] = TRAINER
@@ -203,7 +198,7 @@ for (const [weg, verlassen] of [
     expect((await a.sync()).ok).toBe(true)
     drop(a, 'l1')
     const again = await verlassen(a)
-    expect(again.athlete('athlete-1')?.health.labs ?? []).toEqual([])
+    expect((again.athlete('athlete-1')?.health.labs ?? []).map((l) => l.id)).not.toContain('l1')
     expect((await again.sync()).ok).toBe(true)
     await ok(again)
     expect(labsOf(again)).toEqual(['l2'])

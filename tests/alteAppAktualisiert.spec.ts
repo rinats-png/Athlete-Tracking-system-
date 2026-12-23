@@ -331,18 +331,36 @@ test('C8 geändert, während der Abgleich schon löscht: der Server vergleicht d
   expect(g.k.gefragt('athlete-1').map((m) => m.sure)).toEqual([false])
 })
 
-test('C8 beantwortet, dann verlässt der Bestand das Gerät und kommt mit dem Konto zurück: es gilt weiter nur die Fassung von damals', async () => {
-  const { server, c, g, stand } = await geaendert(false)
-  g.k.beantworteFehlende('athlete-1', false, [], stand)
-  const vorher = g.data
-  g.beginOwn()
-  g.act(() => vorher)
-  g.k.claimStore(USER)
-  await ok(g)
-  await ok(c)
-  await gehalten(server, g, ['weg'], ['bleibt'])
-  expect(wert(c, 'weg')).toBe(61)
-})
+/** Der Bestand verlässt das Gerät und kommt mit dem Konto zurück; `person`: was der Abgleich der Personen dann bringt. */
+const WECHSEL: Record<string, (g: Geraet, person: () => StoredData, dazwischen?: () => void) => Promise<Geraet>> = {
+  'ein anderes Konto arbeitet am Gerät': async (g, _person, dazwischen) => {
+    const b = await g.anmelden(TRAINER)
+    dazwischen?.()
+    return b.anmelden(USER)
+  },
+  'das Konto arbeitet eine Zeit lang in einem Team': async (g, person, dazwischen) => {
+    g.server.pools[USER] = TRAINER
+    expect((await g.sync()).poolSwitched).toBe(true)
+    dazwischen?.()
+    g.server.pools[USER] = USER
+    expect((await g.sync()).poolSwitched).toBe(true)
+    g.act(person)
+    return g
+  },
+}
+
+for (const [weg, wechsel] of Object.entries(WECHSEL)) {
+  test(`C8 beantwortet, dann ${weg}, und der Bestand kommt zurück: es gilt weiter nur die Fassung von damals`, async () => {
+    const { server, c, g: erst, stand } = await geaendert(false)
+    erst.k.beantworteFehlende('athlete-1', false, [], stand)
+    const vorher = erst.data
+    const g = await wechsel(erst, () => vorher)
+    await ok(g)
+    await ok(c)
+    await gehalten(server, g, ['weg'], ['bleibt'])
+    expect(wert(c, 'weg')).toBe(61)
+  })
+}
 
 test('C2 hier in der neuen App gelöscht, danach von einem Gerät mit nachgehender Uhr geändert: im Zweifel bleibt er', async () => {
   const { server, alt } = await geloescht()
@@ -359,24 +377,22 @@ test('C2 hier in der neuen App gelöscht, danach von einem Gerät mit nachgehend
   expect(labs(g)).toEqual(['bleibt'])
 })
 
-test('C2 der Bestand geht vom Gerät, während die Frage steht: der Tag des Eintrags bleibt nicht liegen und kommt mit dem Konto zurück', async () => {
-  const { server, alt } = await geloescht()
-  const g = await alt.aktualisiert()
-  await ok(g)
-  const abgelegt = () => [...Array(g.speicher.length).keys()].map((i) => g.speicher.key(i)!).filter((k) => k.startsWith('kydon.health.sync.v1')).map((k) => g.speicher.getItem(k)!).join()
-  expect(abgelegt()).toContain('2026-12-01')
-  g.beginOwn()
-  expect(abgelegt()).toContain('lab:weg')
-  expect(abgelegt()).not.toContain('2026-12-01')
-  g.act(() => storeOf(person('athlete-1', 'Ada')))
-  g.k.claimStore(USER)
-  await ok(g)
-  expect(abgelegt()).toContain('2026-12-01')
-  // Belegt bleibt belegt: niemand hat die Zeile inzwischen angefasst.
-  g.k.beantworteFehlende('athlete-1', false)
-  await ok(g)
-  expect(await aufServer(server, key, 'weg')).toBe(false)
-})
+for (const [weg, wechsel] of Object.entries(WECHSEL)) {
+  test(`C2 ${weg}, während die Frage steht: der Tag des Eintrags liegt nicht offen und kommt mit dem Konto zurück`, async () => {
+    const { server, alt } = await geloescht()
+    const erst = await alt.aktualisiert()
+    await ok(erst)
+    const abgelegt = () => [...Array(erst.speicher.length).keys()].map((i) => erst.speicher.key(i)!).filter((k) => k.startsWith('kydon.health.sync.v1')).map((k) => erst.speicher.getItem(k)!).join()
+    expect(abgelegt()).toContain('2026-12-01')
+    const g = await wechsel(erst, () => storeOf(person('athlete-1', 'Ada')), () => expect(abgelegt()).not.toContain('2026-12-01'))
+    await ok(g)
+    expect(abgelegt()).toContain('2026-12-01')
+    // Belegt bleibt belegt: niemand hat die Zeile inzwischen angefasst.
+    g.k.beantworteFehlende('athlete-1', false)
+    await ok(g)
+    expect(await aufServer(server, key, 'weg')).toBe(false)
+  })
+}
 
 for (const anderer of [false, true]) {
   test(`A1 das neue Gerät willigt ein und trägt am gelöschten Eintrag nur die Kennung nach${anderer ? ', ein eigener Befund liegt daneben' : ''}: er kommt nicht still zurück`, async () => {
@@ -462,27 +478,20 @@ test('eine Person, die erst mit dem Aktualisieren auf dieses Gerät kommt: ihr f
   expect(fehlt(g)).toEqual(['lab:weg'])
 })
 
-test('der Bestand verlässt das Gerät vor dem ersten Abgleich und kommt zurück: gefragt wird nur nach dem Gelöschten', async () => {
-  const { server, alt } = await geloescht()
-  const g = await alt.aktualisiert()
-  g.beginOwn()
-  const fremd = await Geraet.neu(server, null, TRAINER, g)
-  fremd.k.openTabFor(TRAINER)
-  fremd.beginOwn()
-  const zurueck = await Geraet.neu(server, null, USER, g)
-  zurueck.k.openTabFor(USER)
-  zurueck.act(() => storeOf(person('athlete-1', 'Ada')))
-  zurueck.k.claimStore(USER)
-  await ok(zurueck)
-  await gehalten(server, zurueck, ['weg'], ['bleibt'])
-  expect(state(zurueck)).toBe('granted')
-  // Ebenso danach: die offene Frage übersteht einen weiteren Wechsel.
-  zurueck.beginOwn()
-  zurueck.act(() => storeOf(person('athlete-1', 'Ada')))
-  zurueck.k.claimStore(USER)
-  await ok(zurueck)
-  await gehalten(server, zurueck, ['weg'], ['bleibt'])
-})
+for (const [weg, wechsel] of Object.entries(WECHSEL)) {
+  test(`vor dem ersten Abgleich: ${weg}, dann kommt der Bestand zurück: gefragt wird nur nach dem Gelöschten`, async () => {
+    const { server, alt } = await geloescht()
+    const ada = () => storeOf(person('athlete-1', 'Ada'))
+    const g = await wechsel(await alt.aktualisiert(), ada)
+    await ok(g)
+    await gehalten(server, g, ['weg'], ['bleibt'])
+    expect(state(g)).toBe('granted')
+    // Ebenso danach: die offene Frage übersteht einen weiteren Wechsel.
+    const wieder = await wechsel(g, ada)
+    await ok(wieder)
+    await gehalten(server, wieder, ['weg'], ['bleibt'])
+  })
+}
 
 // --- A3: Widerruf in der alten App, während das neue Gerät freigab --------------
 

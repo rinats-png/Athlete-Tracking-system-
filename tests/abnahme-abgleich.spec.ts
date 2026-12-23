@@ -1,7 +1,7 @@
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test'
 import type { StoredAthlete, StoredData } from '../src/lib/store/localStore'
 import { SENSITIVE_CONSENT_VERSION } from '../src/lib/sensitiveConsent'
-import { AT, FakeServer, TRAINER, USER, athlete, blankStore, changeHere, device, doc, filledStore, ids, seriesRow, syncRun, syncState, workout, type Row } from './syncServer'
+import { AT, FakeServer, TRAINER, USER, athlete, blankStore, changeHere, device, doc, filledStore, ids, leaveAnyway, seriesRow, syncRun, syncState, workout, type Row, settled } from './syncServer'
 
 /**
  * Gegenfälle der unabhängigen Prüfsitzung zum zusammengeführten Abgleich
@@ -44,7 +44,7 @@ async function secondTab(page: Page, path = '/'): Promise<Page> {
 async function signOutKeeping(page: Page) {
   await page.goto('/profil', { waitUntil: 'domcontentloaded' })
   await page.getByRole('button', { name: 'Abmelden', exact: true }).click()
-  await expect(page.getByLabel('E-Mail')).toBeVisible({ timeout: 20_000 })
+  await leaveAnyway(page)
 }
 
 /** Über die Oberfläche anmelden; wer es ist, sagt der Server. */
@@ -55,6 +55,7 @@ async function signIn(page: Page) {
   await page.getByLabel('Passwort').fill('einLangesPasswort')
   await page.getByRole('button', { name: 'Anmelden' }).click()
   await expect.poll(() => page.evaluate(() => localStorage.getItem('kydon.auth') != null), { timeout: 20_000 }).toBe(true)
+  await settled(page)
   await page.waitForTimeout(500)
 }
 
@@ -171,9 +172,21 @@ test.describe('Falsches Konto', () => {
     gate.release()
     await page.waitForTimeout(6_000)
     await page.goto('/', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByTestId('sync-attention')).toHaveAttribute('data-kind', 'otherAccount', { timeout: 20_000 })
+    // Der Bestand kommt beiseite (K-043), samt dem, was noch nicht gesendet ist.
+    const beiseite = () => page.evaluate((slot) => new Promise<string[]>((ok) => {
+      const open = indexedDB.open('kydon')
+      open.onsuccess = () => {
+        const get = open.result.transaction('snapshots').objectStore('snapshots').get(slot)
+        get.onsuccess = () => {
+          open.result.close()
+          const text = (get.result as { keys: Record<string, string> } | undefined)?.keys['kydon.data.v1']
+          ok(text ? (JSON.parse(text) as StoredData).athletes[0].workouts.map((w) => w.id).sort() : [])
+        }
+      }
+    }), `parked:${USER}`)
+    await expect.poll(beiseite, { timeout: 20_000, message: 'Ungesendetes bleibt liegen' }).toEqual(['neu', 'w1', 'w2'])
     expect(rowsOf(server, TRAINER)).toEqual([])
-    expect(ids((await athlete(page)).workouts), 'Ungesendetes bleibt liegen').toEqual(['neu', 'w1', 'w2'])
+    expect(await page.evaluate(() => localStorage.getItem('kydon.data.v1') ?? ''), 'B hat nichts davon').not.toContain('"neu"')
   })
 
   test('Athlet gelöscht und gleich danach ab- und wieder angemeldet: er kommt nicht still zurück', async ({ browser }) => {
@@ -188,7 +201,7 @@ test.describe('Falsches Konto', () => {
     await page.getByRole('button', { name: 'Endgültig löschen', exact: true }).click()
     await expect.poll(async () => (await storeOf(page)).athletes.map((x) => x.id)).toEqual(['athlete-1'])
     await page.getByRole('button', { name: 'Abmelden', exact: true }).click()
-    await expect(page.getByLabel('E-Mail')).toBeVisible({ timeout: 20_000 })
+    await leaveAnyway(page)
     expect(server.documents.find((d) => d.athlete_id === 'b2')!.deleted_at ?? null, 'der Server weiss noch nichts').toBeNull()
     await signIn(page)
     await settle(page)

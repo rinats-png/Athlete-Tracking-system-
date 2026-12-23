@@ -75,6 +75,8 @@ export function SyncPanel() {
     const update = () => setOnline(navigator.onLine)
     window.addEventListener('online', update)
     window.addEventListener('offline', update)
+    // Was zwischen dem ersten Zeichnen und hier geschah, meldet kein Ereignis mehr.
+    update()
     return () => {
       window.removeEventListener('online', update)
       window.removeEventListener('offline', update)

@@ -385,6 +385,50 @@ export async function changeHere(page: Page, patch: (a: StoredAthlete) => Partia
   }, next)
 }
 
+/** Abmelden über die Oberfläche, auch wenn dabei etwas zurückbleibt. */
+export async function leaveAccount(page: Page) {
+  await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  await page.getByRole('button', { name: 'Abmelden', exact: true }).click()
+  await leaveAnyway(page)
+}
+/** Nach dem Knopf «Abmelden»: die Rückfrage bestätigen, falls eine kommt. */
+export async function leaveAnyway(page: Page) {
+  const go = page.getByTestId('sign-out-go')
+  const gate = page.getByLabel('E-Mail')
+  await expect(go.or(gate).first()).toBeVisible({ timeout: 20_000 })
+  if (await go.isVisible()) await go.click()
+  await expect(gate).toBeVisible({ timeout: 20_000 })
+}
+
+/** Der Platz des angemeldeten Kontos ist eingeräumt. */
+export async function settled(page: Page) {
+  await expect.poll(async () => {
+    const moving = await page.evaluate(() => localStorage.getItem('kydon.moving.v1'))
+    // Solange das Tor noch steht, hat der Wechsel nicht einmal begonnen.
+    return moving == null && (await page.getByLabel('Passwort').count()) === 0 && (await page.getByTestId('settling').count()) === 0
+  }, { timeout: 20_000 }).toBe(true)
+}
+
+/**
+ * Auf diesem Gerät lässt sich kein Bestand beiseitelegen, bis `freimachen` kommt: Der von A liegt B im Weg
+ * (`src/lib/store/place.ts`), wie es ohne Platz in IndexedDB ist.
+ */
+export async function versperren(page: Page) {
+  const lock = () => {
+    const put = IDBObjectStore.prototype.put
+    IDBObjectStore.prototype.put = function (value: unknown, key?: IDBValidKey) {
+      if (localStorage.getItem('versperrt') && String(key).startsWith('parked:')) throw new DOMException('voll', 'QuotaExceededError')
+      return put.call(this, value, key)
+    }
+  }
+  await page.context().addInitScript(lock)
+  // Vor dem ersten Öffnen gehört `versperrt: '1'` zu den Angaben des Geräts (`device`).
+  if (page.url() === 'about:blank') return
+  await page.evaluate(lock)
+  await page.evaluate(() => localStorage.setItem('versperrt', '1'))
+}
+export const freimachen = (page: Page) => page.evaluate(() => localStorage.removeItem('versperrt'))
+
 /** Eine Exportdatei im Profil einlesen: es öffnet sich die Vorschau, geändert ist noch nichts. */
 export async function openRestore(page: Page, data: StoredData, extra: Record<string, unknown> = {}) {
   await page.locator('input[type=file][aria-label]').first().setInputFiles({

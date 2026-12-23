@@ -7,7 +7,7 @@ import type { StoredAthlete, StoredData } from '../src/lib/store/localStore'
 import { stubSession } from './helpers'
 import { schreibaufrufe } from './schreibaufrufe'
 import { Geraet, KernServer } from './syncKern'
-import { AT, FakeServer, TRAINER, USER, device, filledStore, syncRun } from './syncServer'
+import { AT, FakeServer, TRAINER, USER, device, filledStore, leaveAnyway, syncRun, versperren } from './syncServer'
 
 /**
  * Gegenfälle zum Tor für ausgehende Schreibaufrufe und zur Schranke vor
@@ -56,8 +56,11 @@ async function uebergabe(browser: Browser, store: StoredData, extra: Record<stri
   const { page, context } = await device(browser, server, store, extra)
   await syncRun(page)
   await vorher?.(page, server)
+  // Seit K-043 kommt der Bestand von A beim Wechsel beiseite. Hier geht das nicht: er liegt noch da, wie früher immer.
+  await versperren(page)
   await page.goto('/profil', { waitUntil: 'domcontentloaded' })
   await page.getByRole('button', { name: 'Abmelden', exact: true }).click()
+  await leaveAnyway(page)
   await expect(page.locator('[data-state="formed"]')).toBeAttached({ timeout: 20_000 })
   await context.unroute('**/*.supabase.co/**')
   await server.attach(context, TRAINER)
@@ -125,36 +128,42 @@ test('T10 Trainermodus als B: Trainerseiten, Wochenbericht und Suche zeigen nich
     console.log(`A sieht: ${(await funde(first, TRAINERSEITEN)).join(' | ')}`)
   })
   expect(beiA, 'Gegenprobe: A hat einen Check-in').toMatch(/Check-in an 1/)
-  const beiB = await wochenbericht(page)
-  console.log(`B, Wochenbericht: ${beiB.replace(/\n+/g, ' | ')}`)
+  // Für B gibt es hier niemanden, also auch keinen Bericht.
+  await page.goto('/trainer/wochenbericht', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByRole('heading', { name: 'Noch keine Athleten' })).toBeVisible({ timeout: 20_000 })
+  await expect(page.getByTestId('report-body')).toHaveCount(0)
   const gesehen = await funde(page, TRAINERSEITEN)
   console.log(`B sieht: ${gesehen.join(' | ')}`)
-  expect.soft(beiB, 'aus den Check-ins von A').not.toMatch(/Check-in an [1-9]/)
   // Das Suchwort selbst steht im Suchfeld, das ist kein Fund.
   expect(gesehen.filter((f) => !f.startsWith('/suche?q=QKREUZBAND'))).toEqual([])
 })
 
-test('T2 Export als B: keine Gesundheitsangaben von A in der Datei', async ({ browser }) => {
+test('T2 Export als B: nichts von A in der Datei', async ({ browser }) => {
   const { page } = await uebergabe(browser, kranker())
   await page.goto('/profil', { waitUntil: 'domcontentloaded' })
   await expect(page.getByTestId('foreign-store')).toBeVisible({ timeout: 20_000 })
   const datei = page.waitForEvent('download')
   await page.getByRole('button', { name: /export/i }).first().click()
   const text = readFileSync(await (await datei).path(), 'utf-8')
-  expect(text, 'es ist der Bestand von A').toContain('Ada')
+  expect(text, 'gar nichts von A').not.toContain('Ada')
   expect(['4817', MARKEN.symptomnotiz, MARKEN.zyklusnotiz].filter((m) => text.includes(m))).toEqual([])
 })
 
-test('T3 Athletendatei im Trainermodus: B bekommt den Athleten ohne Gesundheitsangaben', async ({ browser }) => {
+test('T3 Athletendatei im Trainermodus: B bekommt den Athleten von A nicht', async ({ browser }) => {
   const store = kranker()
   store.role = 'coach'
   const { page } = await uebergabe(browser, store)
   await page.goto('/profil', { waitUntil: 'domcontentloaded' })
   await expect(page.getByTestId('foreign-store')).toBeVisible({ timeout: 20_000 })
+  await expect(page.getByTestId('delete-account')).toBeVisible()
+  // Als Muster, sonst zählt die Sprachauswahl mit («SvenskaDansk»).
+  await expect(page.getByText(/Ada/)).toHaveCount(0)
+  const ausgeben = page.getByRole('button', { name: 'Athlet ausgeben' })
+  if (!(await ausgeben.count())) return
   const datei = page.waitForEvent('download')
-  await page.getByRole('button', { name: 'Athlet ausgeben' }).first().click()
+  await ausgeben.first().click()
   const text = readFileSync(await (await datei).path(), 'utf-8')
-  expect(text, 'es ist der Athlet von A').toContain('Ada')
+  expect(text, 'gar nichts von A').not.toContain('Ada')
   expect(['"value": 4817', MARKEN.symptomnotiz, MARKEN.zyklusnotiz, '"sleepHours": 3.7', '"pain": true'].filter((m) => text.includes(m))).toEqual([])
 })
 

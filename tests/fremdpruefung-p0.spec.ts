@@ -1,7 +1,7 @@
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test'
 import type { StoredAthlete, StoredData } from '../src/lib/store/localStore'
 import { AI_CONSENT_VERSION } from '../supabase/functions/_shared/phrase'
-import { AT, FakeServer, TRAINER, USER, blankStore, device, filledStore, syncRun, syncState } from './syncServer'
+import { AT, FakeServer, TRAINER, USER, blankStore, device, filledStore, freimachen, leaveAnyway, syncRun, syncState, versperren, settled } from './syncServer'
 
 /**
  * Gegenfälle der Fremdprüfung P0 (Bericht: docs/sprint/FREMDPRUEFUNG-P0.md).
@@ -26,7 +26,7 @@ async function signOut(page: Page, atOnce?: (page: Page) => Promise<void>) {
   await expect(page.getByRole('button', { name: 'Abmelden', exact: true })).toBeVisible({ timeout: 20_000 })
   await atOnce?.(page)
   await page.getByRole('button', { name: 'Abmelden', exact: true }).click()
-  await expect(page.getByLabel('E-Mail')).toBeVisible({ timeout: 20_000 })
+  await leaveAnyway(page)
 }
 
 async function signIn(page: Page) {
@@ -35,6 +35,7 @@ async function signIn(page: Page) {
   await page.getByLabel('Passwort').fill('einLangesPasswort')
   await page.getByRole('button', { name: 'Anmelden' }).click()
   await expect.poll(() => page.evaluate(() => localStorage.getItem('kydon.auth') != null), { timeout: 20_000 }).toBe(true)
+  await settled(page)
   await page.waitForTimeout(500)
 }
 
@@ -55,19 +56,32 @@ async function record(context: BrowserContext, answers: Record<string, (method: 
   return sent
 }
 
-/** A arbeitet, gleicht ab und meldet sich ab; am selben Gerät meldet sich B an. */
+/**
+ * A arbeitet, gleicht ab und meldet sich ab; am selben Gerät meldet sich B an. Der Bestand von A lässt sich dabei
+ * nicht beiseitelegen und liegt B im Weg, sonst wäre er seit K-043 gar nicht mehr da ({@link begin}).
+ */
 async function handOver(browser: Browser, store: StoredData, answers: Record<string, (method: string) => unknown> = {}, between?: (page: Page) => Promise<void>, atOnce?: (page: Page) => Promise<void>) {
   const server = new FakeServer()
   server.pools = { [USER]: USER, [TRAINER]: TRAINER }
   const { page, context } = await device(browser, server, store)
   await syncRun(page)
   await between?.(page)
+  await versperren(page)
   await signOut(page, atOnce)
   await context.unroute('**/*.supabase.co/**')
   await server.attach(context, TRAINER)
   const sent = await record(context, answers)
   await signIn(page)
   return { server, page, context, sent }
+}
+
+/** Jetzt geht es: B macht sich Platz. */
+async function begin(page: Page) {
+  // Erst wenn der Versuch beim Start vergeblich war: sonst wechselt der Bestand von selbst, und es gibt nichts zu drücken.
+  await expect(page.getByTestId('foreign-begin')).toBeVisible({ timeout: 20_000 })
+  await freimachen(page)
+  await page.getByTestId('foreign-begin').click()
+  await expect.poll(async () => JSON.stringify(await storeOf(page).catch(() => 'Ada'))).not.toMatch(/Ada|Bea|MARKE-A/)
 }
 
 async function backToFirst(server: FakeServer, page: Page, context: BrowserContext) {
@@ -99,7 +113,8 @@ test.describe('Fremder Bestand: Nebenwege am Abgleich vorbei', () => {
     // B öffnet den Plankalender; sein Abo besteht schon auf dem Server.
     await page.goto('/plan/kalender', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('foreign-store')).toBeVisible()
-    await expect(page.getByTestId('cal-feed-active')).toBeVisible()
+    // Seit der Bestand von A B nicht mehr gezeigt wird, sieht B hier auch den Plan nicht.
+    await expect(page.locator('main')).toContainText('Es gibt keinen aktiven Block')
     await page.waitForTimeout(19_000)
     expect((await storeOf(page)).athletes[0].trainingBlocks.length, 'A hat einen Plan').toBe(1)
     expect(sent.filter((s) => s.table === 'calendar_feeds').map((s) => `${s.method} ${s.query} ${s.body.includes('BEGIN:VEVENT') ? 'mit Terminen von A' : ''}`)).toEqual([])
@@ -155,26 +170,21 @@ test('FP5 «Eigenen Bestand beginnen»: was A ohne Netz gelöscht hat, kommt fü
   })
   expect(server.documents.find((d) => d.athlete_id === 'b2')!.deleted_at ?? null, 'der Server weiss noch nichts').toBeNull()
   await page.goto('/', { waitUntil: 'domcontentloaded' })
-  await page.getByTestId('foreign-begin').click()
-  await expect.poll(async () => JSON.stringify(await storeOf(page))).not.toMatch(/Ada|Bea/)
-  // B richtet sich ein und gleicht ab; dann kommt A zurück und beginnt wieder seinen eigenen.
+  await begin(page)
+  // B richtet sich ein und gleicht ab; dann kommt A zurück.
   const mine = blankStore()
   mine.athletes[0].name = 'Tomke'
   await page.evaluate((d) => { localStorage.setItem('kydon.data.v1', d); localStorage.setItem('kydon.mode', 'own') }, JSON.stringify(mine))
   await settle(page)
   await backToFirst(server, page, context)
-  await page.goto('/', { waitUntil: 'domcontentloaded' })
-  await page.getByTestId('foreign-begin').click()
-  await expect.poll(async () => JSON.stringify(await storeOf(page))).not.toMatch(/Tomke/)
-  // Die Ersteinrichtung, ohne die in diesem Zustand kein Abgleich läuft, ist hier nicht Gegenstand.
-  await page.evaluate((d) => { localStorage.setItem('kydon.data.v1', d); localStorage.setItem('kydon.mode', 'own') }, JSON.stringify(blankStore()))
-  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  await settle(page)
   await expect.poll(async () => (await storeOf(page))?.athletes.map((x) => x.name) ?? [], { timeout: 25_000 }).toContain('Ada')
   await page.waitForTimeout(1_000)
   expect((await storeOf(page)).athletes.map((x) => x.name), 'der Abgleich hat geholt').toContain('Ada')
   const back = (await storeOf(page)).athletes.some((x) => x.id === 'b2')
   const asked = (await syncState(page)).conflicts.includes('b2')
   expect(back && !asked, 'Bea ist wieder da, ohne Frage').toBe(false)
+  expect(server.documents.find((d) => d.athlete_id === 'b2')!.deleted_at ?? null, 'die Löschung kommt jetzt an').not.toBeNull()
 })
 
 test('FP6 Trainer: der Athlet wird anderswo gelöscht, während seine Messung eingegeben wird — sie landet nicht bei einem anderen', async ({ browser }) => {
@@ -206,22 +216,21 @@ test('FP7 ohne Neuladen nach dem Anmelden: die erste Messung von B liegt für B 
   expect(await page.getByTestId('foreign-store').getAttribute('data-foreign')).toBe('store')
 })
 
-test('FP8 nach «Eigenen Bestand beginnen» steht ausser in der Sicherung nichts von A mehr auf dem Gerät', async ({ browser }) => {
+test('FP8 nach «Eigenen Bestand beginnen» steht ausser auf dem Platz von A nichts mehr von A auf dem Gerät', async ({ browser }) => {
   const store = withPlan()
   store.athletes[0].notes = 'MARKE-A'
-  const { page } = await handOver(browser, store)
-  await page.goto('/', { waitUntil: 'domcontentloaded' })
-  await expect(page.getByTestId('foreign-begin')).toBeVisible({ timeout: 20_000 })
-  // Zweitschriften früherer Fassungen der App: auch sie sind von A.
-  await page.evaluate(async () => {
-    const db = await new Promise<IDBDatabase>((r) => { const o = indexedDB.open('kydon'); o.onsuccess = () => r(o.result) })
-    const tx = db.transaction('snapshots', 'readwrite')
-    for (const key of ['current', 'current:52']) tx.objectStore('snapshots').put({ savedAt: '2026-12-01T08:00:00.000Z', data: { notes: 'MARKE-A' } }, key)
-    await new Promise<void>((r) => { tx.oncomplete = () => r() })
-    db.close()
+  const { page } = await handOver(browser, store, {}, async (page) => {
+    // Zweitschriften früherer Fassungen der App: auch sie sind von A.
+    await page.evaluate(async () => {
+      const db = await new Promise<IDBDatabase>((r) => { const o = indexedDB.open('kydon'); o.onsuccess = () => r(o.result) })
+      const tx = db.transaction('snapshots', 'readwrite')
+      for (const key of ['current', 'current:52']) tx.objectStore('snapshots').put({ savedAt: '2026-12-01T08:00:00.000Z', data: { notes: 'MARKE-A' } }, key)
+      await new Promise<void>((r) => { tx.oncomplete = () => r() })
+      db.close()
+    })
   })
-  await page.getByTestId('foreign-begin').click()
-  await expect.poll(async () => JSON.stringify(await storeOf(page))).not.toMatch(/MARKE-A/)
+  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  await begin(page)
   await page.waitForTimeout(3_000)
   await page.goto('/', { waitUntil: 'domcontentloaded' })
   await page.waitForTimeout(3_000)
@@ -232,12 +241,12 @@ test('FP8 nach «Eigenen Bestand beginnen» steht ausser in der Sicherung nichts
     for (const name of [...db.objectStoreNames]) {
       const os = db.transaction(name).objectStore(name)
       const [keys, values] = await Promise.all([new Promise<IDBValidKey[]>((r) => { const g = os.getAllKeys(); g.onsuccess = () => r(g.result) }), new Promise<unknown[]>((r) => { const g = os.getAll(); g.onsuccess = () => r(g.result) })])
-      keys.forEach((k, i) => { if (JSON.stringify(values[i])?.includes('MARKE-A') && !String(k).startsWith('unsent:')) found.push(`${name}/${String(k)}`) })
+      keys.forEach((k, i) => { if (JSON.stringify(values[i])?.includes('MARKE-A')) found.push(`${name}/${String(k)}`) })
     }
     db.close()
     return found
   })
-  expect(left).toEqual([])
+  expect(left).toEqual([`snapshots/parked:${USER}`])
 })
 
 test('FP9 zwei Reiter: im zweiten wird der Athlet gelöscht, der im ersten gerade misst — sein Wert landet nicht bei einem anderen', async ({ browser }) => {
