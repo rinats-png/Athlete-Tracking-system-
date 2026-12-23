@@ -39,7 +39,7 @@ import { CYCLE_METRICS, stepTiming, type CycleCurveKey, type CycleMetric, type K
 import { mean, std } from './gaitSignals'
 import type { FrontalErrorBand } from './gaitSynthetic'
 import { FRONTAL_SHOULDER_RATIO, type CameraView } from './gaitView'
-import { studentT975 } from './studentT'
+import { studentT975, studentT975At } from './studentT'
 
 export type ProMetric =
   | 'cadence'
@@ -332,14 +332,14 @@ export interface SectionComparison {
   first: { mean: number; n: number }
   second: { mean: number; n: number }
   diff: number
-  /** Schwelle: 1,96 · √(SE₁² + SE₂²), bei Zeiten mindestens ein Bildintervall */
+  /** Schwelle: t · √(SE₁² + SE₂²) (Welch), bei Zeiten mindestens ein Bildintervall */
   threshold: number
   beyondError: boolean
 }
 
 /**
  * Erste gegen zweite Hälfte: Unterschied der Mittel und die statistische
- * Schwelle 1,96 · √(SE₁² + SE₂²) (95 % für die Differenz zweier Mittel aus
+ * Schwelle t · √(SE₁² + SE₂²) nach Welch (95 % für die Differenz zweier Mittel aus
  * der Streuung von Schritt zu Schritt), mindestens 3 Werte je Hälfte.
  * ACHTUNG: Das allein reicht nicht — die Kamera kann während des Videos kippen
  * und wandern; in der künstlichen Prüfung verschob das die Rumpfneigung
@@ -354,7 +354,10 @@ export function compareSections(first: number[], second: number[], floor = 0): O
   const se = (v: number[]) => std(v, 1) / Math.sqrt(v.length)
   const ma = mean(a)
   const mb = mean(b)
-  const threshold = Math.max(1.96 * Math.hypot(se(a), se(b)), floor)
+  const [va, vb] = [se(a) ** 2, se(b) ** 2]
+  // Welch: bei drei Werten je Hälfte ist die Streuung selbst unsicher.
+  const df = va + vb > 0 ? (va + vb) ** 2 / (va ** 2 / (a.length - 1) + vb ** 2 / (b.length - 1)) : a.length + b.length - 2
+  const threshold = Math.max(studentT975At(df) * Math.sqrt(va + vb), floor)
   return { first: { mean: ma, n: a.length }, second: { mean: mb, n: b.length }, diff: mb - ma, threshold, beyondError: Math.abs(mb - ma) > threshold }
 }
 

@@ -20,6 +20,7 @@
  * Format, Größen und Grenzen: docs/r12/bewegungsdaten.md. Rein: keine
  * Abhängigkeit zu React, Netz oder Speicher; Zeitpunkte werden übergeben.
  */
+import { studentT975, studentT975At } from '@/domain/studentT'
 import { detectionLimit, judgeSeries, ownScatter } from '@/domain/change'
 import { MERGE_ROOM, keepWithin } from '@/domain/listLimit'
 import { MIN_OBSERVATION_QUALITY } from '@/domain/feedback/quality'
@@ -229,20 +230,25 @@ export function condenseFeatures(list: RepFeatures[] | null | undefined): Motion
 }
 
 /**
- * Links gegen rechts je Merkmal, das beide Seiten hat. Unsicherheit je Seite:
- * die größere aus gemessener Unsicherheit (Median) und 95-%-Band des Mittels;
- * «beyond» nur, wenn der Unterschied die Summe beider Seiten übersteigt
+ * Links gegen rechts je Merkmal, das beide Seiten hat. «beyond» nur, wenn der
+ * Unterschied das 95-%-Band der Differenz (Welch) und den Messfehler übersteigt
  * (Vertrag `Observation.beyondError`). Kein Urteil, keine Bewertung.
  */
 export function sideDifferences(feat: MotionSetSummaryV1['feat']): MotionSetSummaryV1['lr'] {
   const out: MotionSetSummaryV1['lr'] = []
   const byId = new Map<string, { L?: (typeof feat)[number]; R?: (typeof feat)[number] }>()
   for (const f of feat) if (f.side) byId.set(f.id, { ...byId.get(f.id), [f.side]: f })
-  const unc = (f: (typeof feat)[number]) => Math.max(f.u, f.sd != null && f.n >= 2 ? (1.96 * f.sd) / Math.sqrt(f.n) : 0)
+  const unc = (f: (typeof feat)[number]) => Math.max(f.u, f.sd != null && f.n >= 2 ? (studentT975(f.n - 1) * f.sd) / Math.sqrt(f.n) : 0)
   for (const [id, { L, R }] of byId) {
     if (!L || !R || L.unit !== R.unit) continue
     const d = R.m - L.m
-    const u = unc(L) + unc(R)
+    // Band der Differenz (Welch), nie unter dem Messfehler beider Seiten. Ohne Streuung die Summe.
+    let u = unc(L) + unc(R)
+    if (L.sd != null && R.sd != null && L.n >= 2 && R.n >= 2) {
+      const [a, b] = [L.sd ** 2 / L.n, R.sd ** 2 / R.n]
+      const df = a + b > 0 ? (a + b) ** 2 / (a ** 2 / (L.n - 1) + b ** 2 / (R.n - 1)) : L.n + R.n - 2
+      u = Math.max(studentT975At(df) * Math.sqrt(a + b), L.u + R.u)
+    }
     out.push({ id, unit: L.unit, l: L.m, r: R.m, d: r3(d), u: r3(u), beyond: Math.abs(d) > u })
   }
   return out.slice(0, MOTION_FEATURE_MAX)
@@ -270,9 +276,12 @@ export function fromCounterSummary(summary: CounterSummary, extras: MotionExtras
   if (k >= 3) {
     const first = roms.slice(0, k)
     const last = roms.slice(roms.length - k)
-    const se = Math.sqrt(((sdOf(first) ?? 0) ** 2 + (sdOf(last) ?? 0) ** 2) / k)
+    const [a, b] = [(sdOf(first) ?? 0) ** 2 / k, (sdOf(last) ?? 0) ** 2 / k]
+    const se = Math.sqrt(a + b)
+    // Welch: bei drei je Hälfte ist die Streuung selbst unsicher, 1,96 wäre zu eng.
+    const df = se > 0 ? ((a + b) ** 2 * (k - 1)) / (a ** 2 + b ** 2) : 2 * (k - 1)
     const d = meanOf(last) - meanOf(first)
-    const band = 1.96 * se
+    const band = studentT975At(df) * se
     romCh = { d: r1(d), band: r1(band), beyond: Math.abs(d) > band, k: Math.min(500, k) }
   }
 
@@ -462,7 +471,7 @@ export type MotionMetric = 'rom' | 'duration' | 'velocity' | 'cvDuration' | 'cvR
 
 /** Wert eines Satzes für eine Kennzahl und sein 95-%-Band (Mittel über die Wiederholungen); null = nicht gemessen. */
 export function metricOf(m: MotionSetSummaryV1, metric: MotionMetric): { value: number; band: number | null; n: number } | null {
-  const fromStat = (s: Stat | null, n: number) => (s && fin(s.mean) ? { value: s.mean, band: s.sd != null && n >= 2 ? (1.96 * s.sd) / Math.sqrt(n) : null, n } : null)
+  const fromStat = (s: Stat | null, n: number) => (s && fin(s.mean) ? { value: s.mean, band: s.sd != null && n >= 2 ? (studentT975(n - 1) * s.sd) / Math.sqrt(n) : null, n } : null)
   switch (metric) {
     case 'rom':
       return fromStat(m.rom, m.n)

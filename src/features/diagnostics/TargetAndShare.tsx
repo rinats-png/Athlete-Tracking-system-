@@ -8,7 +8,7 @@ import { targetForNextLevel } from '@/domain/targetValue'
 import { directionOf } from '@/data/metricDirection'
 import { formatDate, formatMeasurement } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
-import { isOutdatedProtocol } from '@/domain/protocolRevision'
+import { resultMark } from '@/domain/resultCaveats'
 import type { Rating } from '@/domain/rating'
 import type { TestDefinition } from '@/data/testCatalog'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -100,7 +100,7 @@ export function ShareLine({
     formatDate(result.performedAt, locale),
     pick(test.name, locale),
     formatResultValue(result, locale),
-    isOutdatedProtocol(result) ? t('protocol.outdatedShort') : null,
+    resultMark(result) ? t(resultMark(result)!) : null,
     rating.level ? t(`rating.levels.${rating.level}`) : null,
   ]
     .filter(Boolean)

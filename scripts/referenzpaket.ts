@@ -3,6 +3,7 @@ import { EINTRAEGE } from '../src/data/referenceBase/entries.generated.ts'
 import { FORSCHUNG_EINTRAEGE } from '../src/data/referenceBase/forschung.generated.ts'
 import { entpackt, type Paket, type Zeile } from '../src/data/referenceBase/paket.ts'
 import type { ReferenzEintrag } from '../src/data/referenceBase/schema.ts'
+import { WITHDRAWN_WITHHELD } from '../src/data/referencesWithdrawn.ts'
 import { frueherAngebunden, referencesFromBase, withheldFromBase } from '../src/data/referencesBase.ts'
 
 /**
@@ -54,6 +55,40 @@ export function verpackt(eintraege: readonly ReferenzEintrag[]): Paket {
 }
 
 /**
+ * Der Paketinhalt als Quelltext: was mehrfach vorkommt (Namensnennung, Verfahren,
+ * Niveaustufen …), steht einmal als Konstante. Gelesen wird dasselbe Objekt.
+ */
+export function alsQuelltext(wert: unknown): { konstanten: string; ausdruck: string } {
+  const anzahl = new Map<string, number>()
+  const zaehlen = (v: unknown) => {
+    if (!v || (typeof v !== 'object' && typeof v !== 'string')) return
+    const k = JSON.stringify(v)
+    anzahl.set(k, (anzahl.get(k) ?? 0) + 1)
+    if (typeof v === 'object' && anzahl.get(k) === 1) Object.values(v).forEach(zaehlen)
+  }
+  zaehlen(wert)
+  const namen = new Map<string, string>()
+  const konstanten: string[] = []
+  const schreiben = (v: unknown): string => {
+    const k = JSON.stringify(v)
+    const bekannt = namen.get(k)
+    if (bekannt) return bekannt
+    const text =
+      Array.isArray(v) ? `[${v.map(schreiben).join(',')}]`
+      : v && typeof v === 'object' ? `{${Object.entries(v).map(([f, x]) => `${JSON.stringify(f)}:${schreiben(x)}`).join(',')}}`
+      : k
+    // Kurzes lohnt nicht: die Konstante selbst kostet rund zehn Zeichen.
+    if (k.length < 24 || (anzahl.get(k) ?? 0) < 2) return text
+    const name = `k${namen.size}`
+    namen.set(k, name)
+    konstanten.push(`const ${name} = ${text}`)
+    return name
+  }
+  const ausdruck = schreiben(wert)
+  return { konstanten: konstanten.join('\n'), ausdruck }
+}
+
+/**
  * Alles, was die App aus der Basis macht: Vergleiche, Sperren, Prüfvermerk und
  * jede Gruppe unter jeder Bindung, wie das Archiv sie braucht — auch Angaben,
  * die heute kein Vergleich nutzt (Rundung der SJFT-Klassen).
@@ -86,15 +121,21 @@ export function referenzpaket() {
     apply: 'build' as const,
     enforce: 'pre' as const,
     transform(code: string, id: string) {
+      // Von den zurückgezogenen Vergleichen liest die App nur, wen die Sperre trifft. Fundstelle, Befund und
+      // alte Regelkennungen sind Pflegeangaben (`check:refbase`) und bleiben beim Bau draussen.
+      if (id.endsWith('/src/data/referencesWithdrawn.ts'))
+        return { code: `export const WITHDRAWN_WITHHELD = JSON.parse(${JSON.stringify(JSON.stringify(WITHDRAWN_WITHHELD))})\n`, map: null }
       const treffer = Object.entries(DATEIEN).find(([datei]) => id.endsWith(`/src/data/referenceBase/${datei}`))
       if (!treffer) return null
       const [name, eintraege] = treffer[1]
       const paket = verpackt(eintraege)
-      sicherGleich(eintraege, entpackt(paket))
+      const { konstanten, ausdruck } = alsQuelltext(paket)
+      // Geprüft wird, was wirklich ausgeliefert wird: der erzeugte Quelltext, ausgewertet.
+      sicherGleich(eintraege, entpackt(new Function(`${konstanten}\nreturn ${ausdruck}`)() as Paket))
       const version = code.match(/^export const \w+_VERSION = '[^']+'$/gm)
       if (version?.length !== 1) throw new Error(`Referenzpaket: ${treffer[0]} nennt nicht genau eine Version`)
       return {
-        code: `import { entpackt } from './paket.ts'\n${version[0]}\nexport const ${name} = entpackt(JSON.parse(${JSON.stringify(JSON.stringify(paket))}))\n`,
+        code: `import { entpackt } from './paket.ts'\n${version[0]}\n${konstanten}\nexport const ${name} = entpackt(${ausdruck})\n`,
         map: null,
       }
     },

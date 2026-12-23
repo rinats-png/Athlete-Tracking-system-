@@ -41,8 +41,8 @@ test.describe('Regel', () => {
 
   test('Nr. 162: keine Proteinspanne ohne belegtes Erwachsenenalter', () => {
     const rule = fuelRuleFor('judo')!.rule
-    expect(dailyFuelNeed([entry('2026-09-26')], '2026-09-26', 60, true)!.proteinG).toBeNull()
-    expect(dailyFuelNeed([entry('2026-09-26')], '2026-09-26', 60)!.proteinG).toEqual([96, 132])
+    expect(dailyFuelNeed([entry('2026-09-26')], '2026-09-26', 60, true, '2026-09-27')!.proteinG).toBeNull()
+    expect(dailyFuelNeed([entry('2026-09-26')], '2026-09-26', 60, false, '2026-09-27')!.proteinG).toEqual([96, 132])
     expect(sportDailyNeed(rule, 60, true)!.proteinG).toBeNull()
     const plan = (minor: boolean) => planFuel({ rule, weightKg: 60, durationMin: 90, kind: 'training', hoursToNext: null, gutTroubleGPerH: null, lossKg: null, minor })
     expect(plan(true).after.proteinPerMealG).toBeNull()
@@ -61,7 +61,8 @@ async function asAthlete(page: Page, birthDate: string) {
   await page.evaluate((born) => {
     const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
     Object.assign(store.athletes[0].profile, { birthDate: born, disciplineId: 'judo' })
-    const d = new Date().toISOString().slice(0, 10)
+    // Gestern: ein Tag von heute ohne Einheit ist noch offen und zählt nicht.
+    const d = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10)
     store.athletes[0].diary = [{ id: 'e', day: d, weightKg: 60, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [], note: '', createdAt: `${d}T08:00:00.000Z`, updatedAt: `${d}T08:00:00.000Z` }]
     localStorage.setItem('kydon.data.v1', JSON.stringify(store))
   }, birthDate)

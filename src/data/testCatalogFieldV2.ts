@@ -68,7 +68,8 @@ const bilateral = (leftKey: string, rightKey: string, metric: string): TestBluep
   if (l == null || r == null) return
   put(metric, Math.min(l, r))
   const high = Math.max(l, r)
-  put('asymmetryPercent', high > 0 ? Math.round((Math.abs(l - r) / high) * 1000) / 10 : 0)
+  // Null gegen null ist keine gemessene Gleichheit: ohne Leistung kein Seitenunterschied.
+  if (high > 0) put('asymmetryPercent', Math.round((Math.abs(l - r) / high) * 1000) / 10)
 }
 
 export const FIELD_V2_TESTS: TestBlueprint[] = [

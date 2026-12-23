@@ -174,6 +174,7 @@
     "axesHint": "Proporción de la mejor marca personal, no de una norma. Dos atletas en 100 están ambos en su propio máximo — no son igual de fuertes.",
     "tests": "Tests compartidos",
     "coverage": "{{covered}} de {{selected}}",
+    "noValue": "Medido, sin valor de comparación",
     "notMeasured": "sin medir",
     "rank": "Puesto",
     "value": "Valor",
@@ -185,6 +186,7 @@
       "surface": "Las mediciones se hicieron en superficies distintas.",
       "equipment": "Se registró equipamiento distinto.",
       "time_of_day": "Las mediciones se hicieron a horas distintas del día.",
+      "no_distance": "Distancia no indicada.",
       "age_spread": "Hay {{days}} días entre la medición más antigua y la más reciente."
     },
     "group": {
@@ -2027,8 +2029,8 @@
     "verdict": {
       "no_history": "aún sin comparación con las mismas condiciones",
       "within_noise": "sin veredicto",
-      "slower": "en las dos últimas simulaciones, más lenta de lo que explica tu dispersión (a partir del {{detectable}} %)",
-      "faster": "en las dos últimas simulaciones, más rápida de lo que explica tu dispersión (a partir del {{detectable}} %)"
+      "slower": "en las dos últimas simulaciones, más lenta de lo que explica tu dispersión (más del {{detectable}} %)",
+      "faster": "en las dos últimas simulaciones, más rápida de lo que explica tu dispersión (más del {{detectable}} %)"
     },
     "hyrox": {
       "title": "Simulación HYROX",
@@ -2328,7 +2330,7 @@
     "noAdapter": "El Bluetooth está desactivado o no existe en este dispositivo.",
     "title": "Medición de VFC",
     "rejected": {
-      "too_many_artifacts": "Demasiados latidos alterados (más del 5 %). Normalmente la banda no está bien colocada o los electrodos están secos — vuelve a medir.",
+      "too_many_artifacts": "Demasiados latidos alterados (más del 5 %). Normalmente la banda no está bien colocada o los electrodos están secos — vuelve a medir. Si tu pulso oscila mucho con la respiración, esta regla también puede ser demasiado estricta; entonces volver a medir no ayuda.",
       "too_short": "Muy pocos latidos aprovechables para sacar conclusiones — vuelve a medir."
     },
     "noContact": "Sin contacto con la piel — recoloca la banda y humedece los electrodos.",
@@ -2743,6 +2745,9 @@
       },
       "findingNote": "Un hallazgo describe lo que más destaca en tus datos. No sustituye ni el entrenamiento ni el consejo médico. Regla de KYDON, sin revisión científica: KYDON solo señala un salto de volumen a partir de 30 km semanales y un aumento de más del 30 %. Por debajo no hay aviso. Además, necesita dos semanas completas de datos. Se compara con el promedio de las semanas contadas entre las cuatro anteriores (carreras registradas o descanso documentado); la inmediatamente anterior debe contar.",
       "period": "Periodo",
+      "unrealistic_one": "{{count}} carrera parece un error de medición y no cuenta para VDOT, pronóstico ni récords.",
+      "unrealistic_other": "{{count}} carreras parecen errores de medición y no cuentan para VDOT, pronóstico ni récords.",
+      "tooOld": "La última carrera importada tiene más de un año; el análisis solo abarca los últimos 365 días.",
       "sourceNote": "Todos los valores se calculan con tus sesiones importadas en este dispositivo.",
       "form": {
         "title": "Curva de forma",
@@ -2760,6 +2765,15 @@
         "fitness": "Fitness",
         "fatigue": "Fatiga",
         "ramp": "Cambio 7 días",
+        "asOf": "Situación en tu última sesión, {{date}}. No se calcula más allá.",
+        "tooShort": "La forma aparece tras 28 días de historial (límite propio de KYDON).",
+        "gap_one": "{{count}} día de los últimos 35 está sin aclarar: por eso no hay valor de forma, ni aumento, ni relación de carga (la monotonía necesita los últimos 7 días). Los días de descanso los anotas en el diario.",
+        "gap_other": "{{count}} días de los últimos 35 están sin aclarar: por eso no hay valor de forma, ni aumento, ni relación de carga (la monotonía necesita los últimos 7 días). Los días de descanso los anotas en el diario.",
+        "gapLink": "Ir al diario",
+        "gapOld": "Días antiguos sin datos todavía influyen: según lo que pasó en ellos, el resultado sería otro. Por eso KYDON no muestra ni cifras ni palabra de forma.",
+        "gapOldFix": "Anotar en el diario los días de descanso pasados ayuda a aclararlo.",
+        "gapDiary_one": "De ellos, {{count}} con entrenamiento solo en el diario: su carga falta aquí. Cuenta cuando la sesión se importa como actividad.",
+        "gapDiary_other": "De ellos, {{count}} con entrenamiento solo en el diario: su carga falta aquí. Cuenta cuando la sesión se importa como actividad.",
         "note": "Forma = fitness menos fatiga (Banister, 42 y 7 días). La carga es la duración por la fracción de frecuencia cardiaca al cuadrado. Regla de KYDON, no comprobada científicamente: KYDON ha elegido los límites de las palabras. «Fresco» solo significa menos carga que antes y no es una autorización.",
         "estimated": "En {{n}} sesiones sin frecuencia cardiaca la carga es una estimación."
       },
@@ -2790,7 +2804,7 @@
       },
       "pred": {
         "title": "Previsión de carrera",
-        "sub": "Desde tu salida más fuerte: VDOT {{vdot}} ({{km}} km el {{date}})",
+        "sub": "De tu última carrera de competición en 150 días o, si no, de tu entrenamiento más fuerte: VDOT {{vdot}} ({{km}} km el {{date}})",
         "half": "Media maratón",
         "marathon": "Maratón",
         "easy": "Regla de KYDON, no comprobada científicamente: suave significa aquí no más rápido que {{fast}} por km. Si no te resulta suave, corre más despacio.",
@@ -2801,7 +2815,7 @@
           "safe": "Conservador"
         },
         "outlookText": "Tu objetivo {{target}} frente al rango {{low}} a {{high}}.",
-        "note": "Los tiempos son un rango, no una promesa. Suponen recorrido llano, buen día y entrenamiento adecuado; calor, terreno y forma del día los desplazan."
+        "note": "Los tiempos son un rango, no una promesa. Suponen recorrido llano, buen día y entrenamiento adecuado; calor, terreno y forma del día los desplazan. En maratón, la estimación suele ser al menos 10 minutos demasiado rápida en corredores aficionados (Vickers & Vertosick 2016). Los dos extremos del margen salen de la misma carrera (distancia y fecha arriba): uno según VDOT, otro según Riegel."
       },
       "pace": {
         "title": "Ritmo con la misma frecuencia cardiaca",
@@ -2809,7 +2823,7 @@
         "text": "Al principio {{first}}, últimamente {{last}} por km — con la misma frecuencia cardiaca.",
         "axis": "min/km",
         "alt": "Ritmo con la misma frecuencia cardiaca en {{n}} salidas",
-        "note": "{{n}} salidas con paradas, cuestas o valores atípicos quedan fuera. Viento, calor y sueño cambian la frecuencia cardiaca; la tendencia es un indicio."
+        "note": "{{n}} carreras no cuentan: sin pulso, menos de 6 o más de 25 km, competiciones, sesiones duras, mucho desnivel o un ritmo muy distinto. KYDON no detecta pausas. El viento, el calor y el sueño cambian el pulso; la evolución es un indicio."
       },
       "int": {
         "title": "Intensidad",
@@ -2820,7 +2834,7 @@
         "easyAbove": "salidas suaves sobre la zona 2",
         "hardAbove": "sesiones duras en el umbral",
         "backToBack": "días duros seguidos",
-        "note": "Las salidas suaves son las que lo parecen por ritmo, duración y nombre. Las zonas son porcentajes de tu frecuencia cardiaca de umbral."
+        "note": "Las salidas suaves son las que lo parecen por ritmo, duración y nombre. Las zonas son porcentajes de tu frecuencia cardiaca de umbral. 12 semanas: límite propio de KYDON."
       },
       "habit": {
         "title": "Costumbre",
@@ -2882,7 +2896,7 @@
       "volume_jump": {
         "lead": "Tu volumen ha",
         "accent": "dado un salto",
-        "text": "La última semana superó en un {{pct}} por ciento la media anterior: {{km}} km. Semanas comparadas con carreras registradas o descanso documentado: {{weeks}}. Regla de KYDON, sin revisión científica: Tras un salto así, presta más atención a las molestias."
+        "text": "La última semana superó en un {{pct}} por ciento la media anterior: {{km}} km. Semanas comparadas con carreras registradas o descanso documentado: {{weeks}}. Regla de KYDON, sin revisión científica: un aviso, no una valoración."
       },
       "hard_too_hard": {
         "lead": "Las sesiones duras están",
@@ -2929,7 +2943,7 @@
     "insight": {
       "progress": {
         "title": "Progreso",
-        "text": "Tu salida más fuerte da un VDOT de {{vdot}}; tiene {{days}} días."
+        "text": "Tu última competición en 150 días o, si no, tu salida más fuerte da VDOT {{vdot}}; tiene {{days}} días."
       },
       "risk": {
         "title": "Relación de carga",
@@ -2938,7 +2952,7 @@
       },
       "race": {
         "title": "Media maratón",
-        "text": "Un rango de {{low}} a {{high}}, calculado desde tu salida más fuerte."
+        "text": "Un intervalo de {{low}} a {{high}}, calculado con la última competición en 150 días o, si no, con la salida más fuerte."
       },
       "consistency": {
         "title": "Constancia",
@@ -3094,7 +3108,7 @@
     "load": {
       "title": "Carga",
       "compare": "Media de las cuatro semanas anteriores: {{mean}} UA por semana.",
-      "noBaseline": "Faltan cuatro semanas de diario para comparar.",
+      "noBaseline": "Para comparar, esta semana y las cuatro anteriores deben estar completas: un registro por día; sin sesión cuenta como descanso.",
       "note": "Carga de sesión según Foster (duración por esfuerzo). Una descripción, no un corredor."
     },
     "activity": {
@@ -3226,7 +3240,7 @@
     "load": {
       "title": "Carga",
       "compare": "Esta semana {{week}} UA, de media {{mean}} UA en las cuatro semanas anteriores.",
-      "noBaseline": "Esta semana {{week}} UA. Faltan cuatro semanas de diario para comparar.",
+      "noBaseline": "Esta semana {{week}} UA. Faltan datos en el diario para comparar.",
       "note": "Carga de sesión según Foster, una descripción sin corredor."
     },
     "checkins_one": "Check-in en {{count}} día.",
@@ -7412,11 +7426,12 @@
     },
     "load_monotony": {
       "formula": "Carga de sesión = duración (min) × RPE de la sesión; monotonía = media de las cargas diarias / desviación típica en 7 días (los siete días, si no, sin valor); strain = carga semanal × monotonía. Un registro sin sesión solo cuenta como descanso a partir de la primera sesión, y nunca en días con entrenamiento o actividad",
-      "note": "El diario necesita los siete días con registro y RPE completo: un día que falta no es un día de descanso, un día de descanso es un registro sin sesión. El análisis de carrera usa la carga basada en el pulso y cuenta los días sin actividad como 0. Regla de KYDON, sin revisión científica: si los días varían menos del 5 % de la media, no hay valor. Desviación típica con n; la fuente no lo fija. Foster no da límites generales, solo reconocibles de forma individual."
+      "note": "El diario necesita los siete días con registro y RPE completo: un día que falta no es un día de descanso, un día de descanso es un registro sin sesión. El análisis de carrera usa la carga basada en el pulso; también ahí un día sin actividad solo es un día de descanso si consta como tal en el diario. Regla de KYDON, sin revisión científica: si los días varían menos del 5 % de la media, no hay valor. Desviación típica con n; la fuente no lo fija. Foster no da límites generales, solo reconocibles de forma individual.",
+      "reference": "Foster (1998), Med Sci Sports Exerc 30(7):1164–1168; Foster et al. (2001), J Strength Cond Res 15(1):109–115"
     },
     "acute_chronic_ratio": {
       "reference": "Crítica: Lolli et al. (2019), Br J Sports Med 53(15):921–922; Impellizzeri et al. (2020), Int J Sports Physiol Perform 15(6):907–913",
-      "formula": "Diario: media de los últimos 7 días / media de los últimos 28 días (acoplado), solo si se conocen los 28 días (un día de descanso es un registro sin sesión; la falta de registro o una sesión sin RPE es desconocida); si el día actual sigue abierto, la ventana termina ayer. Carreras: carga de los últimos 7 días / media semanal de los 28 días anteriores (desacoplado), a partir de 35 días desde la primera carrera. Un registro sin sesión solo cuenta como descanso a partir de la primera sesión, y nunca en días con entrenamiento o actividad",
+      "formula": "Diario: media de los últimos 7 días / media de los últimos 28 días (acoplado), solo si se conocen los 28 días (un día de descanso es un registro sin sesión; la falta de registro o una sesión sin RPE es desconocida); si el día actual sigue abierto, la ventana termina ayer. Carreras: carga de los últimos 7 días / media semanal de los 28 días anteriores (desacoplado), a partir de 35 días incluida la primera actividad, y solo si se conocen los 35 días (una actividad o un día de descanso anotado en el diario; como máximo el día actual está abierto). Un registro sin sesión solo cuenta como descanso a partir de la primera sesión, y nunca en días con entrenamiento o actividad",
       "note": "Solo descriptivo, sin banda y sin semáforo. Impellizzeri et al. (2020): no hay pruebas de que regular el cociente evite lesiones; la forma acoplada genera correlaciones espurias (Lolli 2019). Las dos versiones del producto no son el mismo número."
     },
     "readiness_band": {
@@ -7425,7 +7440,215 @@
     },
     "critical_speed_m_s": {
       "formula": "Pendiente de la recta distancia = CS · tiempo + D′ sobre al menos dos carreras máximas de 2–15 min cada una, la más reciente por distancia, como máximo 90 días antes de la carrera más reciente; en el test de 3 minutos: velocidad media de los últimos 30 s",
-      "note": "Validez: error de estimación frente a la cinta 0,14 m/s (Galbraith 2014), no un error de medición entre días de test. CS está de media en torno a un 8 % por encima del MLSS (Nixon et al. 2021) y no es lo mismo. Las carreras de menos de 2 min o de más de 15 min no cuentan, ni tampoco las reconocidas como no máximas. Con dos carreras es una aproximación; el error de estimación no está calculado. Si el resultado está por debajo del 70 % del ritmo de la carrera más larga, no hay valor (límite fijado por KYDON, provisional). D′ es la ordenada en el origen de la misma recta. Repetibilidad según Galbraith: CV 0,4 % (10 corredores)."
+      "note": "Validez: error de estimación frente a la cinta 0,14 m/s (Galbraith 2014), no un error de medición entre días de test. CS está de media en torno a un 8 % por encima del MLSS (Nixon et al. 2021) y no es lo mismo. Las carreras de menos de 2 min o de más de 15 min no cuentan, ni tampoco las reconocidas como no máximas. Con dos carreras es una aproximación; el error de estimación no está calculado. Si el resultado está por debajo del 70 % del ritmo de la carrera más larga, no hay valor (límite fijado por KYDON, provisional). D′ es la ordenada en el origen de la misma recta. Repetibilidad según Galbraith: CV 0,4 % (10 corredores). En el módulo deportivo solo hay valor si dos tiempos difieren en más de 60 s (decisión propia de KYDON).",
+      "reference": "Monod & Scherrer (1965); Galbraith et al. (2014); Pettitt, Jamnick & Clark (2012)"
+    },
+    "race_station_change": {
+      "formula": "Tiempo de una estación frente a tu propia mediana de simulaciones anteriores (sin las dos más recientes); «más lento»/«más rápido» solo a partir de seis simulaciones comparables en días distintos y solo si las dos más recientes se desvían más que tu propia dispersión y más del 3 %",
+      "note": "El límite inferior del 3 %, el mínimo de seis y la confirmación con dos simulaciones son criterios propios de esta aplicación sin fuente. El 3 % solo se aplica si tu propia dispersión es menor. Debe sustituirse por un error de medición publicado para cada estación."
+    },
+    "run_race_riegel": {
+      "formula": "t2 = t1 · (d2 / d1)^k; k: hombres 1,07732, mujeres 1,08283, hombres a partir de 40 años 1,05352, sin indicar el sexo 1,06",
+      "note": "Exponente por grupo según la tabla de Riegel; las mujeres a partir de 40 años no tienen grupo propio (valor de las mujeres), sin indicar el sexo se usa la aproximación habitual 1,06. Ambos extremos salen de la misma carrera: la competición más reciente de los últimos 150 días y, si no, la mejor carrera. Los 150 días son una decisión de esta aplicación. Junto con el tiempo VDOT resulta un intervalo; no hay ninguna probabilidad en porcentaje. En maratón, en corredores populares a menudo al menos 10 minutos demasiado rápido (Vickers & Vertosick 2016).",
+      "reference": "Riegel (1981), Athletic Records and Human Endurance, American Scientist 69(3), tabla 1 (reproducida en Drake 2022, bioRxiv 10.1101/2022.08.31.506028)"
+    },
+    "run_form_banister": {
+      "formula": "Fitness: media ponderada exponencialmente con factor 1/42; fatiga: con 1/7; forma = condición − fatiga (ambos pesos 1); inicio: media de los primeros 28 días",
+      "note": "El modelo de impulso-respuesta está publicado. Esta versión fija ambos pesos en 1 y las constantes de tiempo en la convención práctica de 42/7 días, en lugar de ajustarlas a los rendimientos de cada atleta: es la forma simplificada de la práctica del entrenamiento, no un modelo determinado individualmente. Hellard et al. (2006) hallaron incluso con modelos ajustados intervalos de confianza muy amplios para los parámetros. Los límites de las palabras que describen la forma (−25, −10, +5, +15) son una decisión de esta aplicación. Solo se muestra a partir de 28 días de historial (límite propio). Si uno de los últimos 35 días está sin aclarar, la aplicación no muestra forma ni aumento. Los 35 días son una decisión propia: con una constante de tiempo de 42 días, un hueco anterior aún pesa en torno a un 43 %. Cálculo de contraste (decisión de esta aplicación): si hay días sin datos, se calcula además con el promedio de los días conocidos; si cambia la clasificación, no se muestran cifras.",
+      "reference": "Banister et al. (1975), A systems model of training for athletic performance; limitaciones: Hellard et al. (2006), J Sports Sci 24(5):509–520"
+    },
+    "run_load": {
+      "formula": "Horas · fracción de pulso² · 100 con fracción de pulso = (pulso medio − pulso en reposo) / (pulso umbral − pulso en reposo); sin pulso horas · factor² · 100 (fuerza 0,55, ciclismo 0,65, senderismo 0,6, carrera 0,75, trail 0,8, otros 0,6)",
+      "note": "Inspirado en la idea del TRIMP (Banister 1991); la fracción de pulso al cuadrado y los factores sin pulso son decisiones de esta aplicación. Se indica cuántas sesiones se han estimado así."
+    },
+    "run_threshold_hr": {
+      "formula": "Pulso medio de la mejor carrera (VDOT más alto) entre 9,5 y 21,5 km; por debajo de 15 km por 0,98; zonas al 85/90/95/100 % de ese valor",
+      "note": "Una estimación a partir de una sola carrera, no un test de umbral de lactato. Las zonas son fracciones de este valor, no una medición individual. Solo carreras de los últimos 365 días (límite propio)."
+    },
+    "run_pace_same_hr": {
+      "formula": "Ritmo mediano por mes de las carreras limpias en la banda de 6 latidos con más carreras; primer contra último trimestre de los doce meses",
+      "note": "Carreras limpias: 6–25 km, como máximo 12 metros de desnivel por km, ritmo como máximo a un 25 % de la mediana, sin competición, sin nombre de calidad. Los límites son decisiones de esta aplicación; no se descuentan el tiempo atmosférico ni la forma del día."
+    },
+    "run_intensity_rules": {
+      "formula": "Carrera suave: carrera de 5–22 km, más lenta que el ritmo de maratón pronosticado, nombre sin palabras de calidad; sesión dura: nombre con intervalos, umbral, tempo o ×; cada sesión cuenta entera en la zona de su pulso medio",
+      "note": "Reglas de esta aplicación basadas en los nombres, no una medición de la intensidad dentro de la sesión. Los intervalos con calentamiento y pausas tienen un pulso medio más bajo que sus tramos rápidos. Se evalúan las últimas 12 semanas (límite propio)."
+    },
+    "fuel_load_level": {
+      "formula": "Minutos medios de entrenamiento por día registrado de los últimos 7 días: menos de 45 ligero, menos de 90 moderado, menos de 240 alto, por encima muy alto",
+      "note": "La fuente describe los niveles por duración e intensidad (alrededor de 1 h/día moderado, 1–3 h/día de moderado a alto, más de 4–5 h/día). Los límites en minutos sin intensidad son una traducción de esta aplicación; una versión con RPE de sesión tendría que sustituirlos."
+    },
+    "intra_carbs_g_per_h": {
+      "formula": "Hidratos de carbono en la sesión / horas; intervalo de 30–60 g/h para 75–150 min, por encima hasta unos 90 g/h (el mínimo de 30 por encima de 150 min lo fija KYDON; la fuente no da ninguno)",
+      "note": "Por debajo de 45 min no hace falta ingesta, de 45–75 min pequeñas cantidades o enjuague bucal. 90 g/h requieren mezclas de glucosa y fructosa y habituación. Estado de revisión: lectura por IA de la versión de Dietitians of Canada de Thomas et al., sin aprobación de expertos.",
+      "reference": "Thomas et al. (2016); Jeukendrup (2014)"
+    },
+    "sweat_rate_l_per_h": {
+      "formula": "(masa corporal antes − después + cantidad bebida) / horas",
+      "note": "No se restan la orina ni el agua respirada. En la fuente, una pérdida de masa superior al 2 % es la marca de un rendimiento de resistencia mermado.",
+      "reference": "Sawka et al. (2007), ACSM Position Stand: Exercise and Fluid Replacement"
+    },
+    "hrv_rmssd_ms": {
+      "formula": "Raíz de la media de las diferencias al cuadrado entre intervalos RR contiguos, tras 30 s de estabilización, al menos 60 s evaluados",
+      "note": "Solo se lee frente a tu propia banda de variación. El momento de la medición, la postura y el aparato desplazan mucho el valor: por eso mide siempre igual.",
+      "reference": "Task Force of the ESC and NASPE (1996); Plews et al. (2013)"
+    },
+    "sinclair_points": {
+      "formula": "1RM estimado del ejercicio individual × 10^(A · (log10(masa corporal / b))²) por debajo de b, si no × 1; A y b 2021–2024, en mujeres b = 153,655 de 2017–2020 (desviación inferior al 0,1 %)",
+      "note": "Desactivada por ahora (retiredMetrics.ts). La fórmula está pensada para el total olímpico de dos movimientos. Aquí se trata de un ejercicio individual estimado; no comparar con puntos Sinclair oficiales. Para 2025–2028 hay tablas nuevas, la aplicación todavía calcula con 2021–2024.",
+      "reference": "Tablas de la Alberta Weightlifting Association y BC Weightlifting (fuentes secundarias; documento de la IWF no consultado)"
+    },
+    "avg_power_w": {
+      "formula": "Remo: vatios = 2,80 / (segundos por metro)³",
+      "note": "Definición del fabricante del ergómetro, vale para ergómetros Concept2. Otros ergómetros calculan de otro modo; los valores de distintos aparatos no son comparables.",
+      "reference": "Concept2, conversión de ritmo a vatios (dato del fabricante)"
+    },
+    "typical_error_percent": {
+      "formula": "s = √(Σ diferencia² / 2(n − 1)) a partir de mediciones anteriores consecutivas, en porcentaje de la media; más que fluctuación solo por encima de t(0,975) · s · √(1 + 1/k) frente a la media de k mediciones anteriores, como mínimo un paso de lectura",
+      "note": "Hopkins determina el error típico a partir de mediciones repetidas sin entrenamiento entre ellas. Aquí procede del historial: un salto aislado lo aumenta, una subida lenta y uniforme apenas. El umbral es una decisión de la aplicación, no de la fuente; el valor t tiene en cuenta lo incierto de la estimación con pocas mediciones. A partir de cuatro mediciones anteriores.",
+      "reference": "Hopkins (2000), Measures of reliability in sports medicine and science, Sports Med 30(1):1–15"
+    },
+    "run_volume_jump": {
+      "formula": "Última semana completa de 30 km o más con más de un 30 % por encima de la media de las semanas contadas entre las cuatro anteriores",
+      "note": "Nielsen et al. (2014), J Orthop Sports Phys Ther 44(10):739–747. Cohorte exploratoria de corredores principiantes: un aumento de más del 30 % se asoció con más lesiones ligadas al volumen (HR 1,59; IC del 95 % 0,96–2,66, no significativo). Una semana anterior cuenta con al menos una carrera registrada o con los siete días documentados, la primera solo si el registro empieza en lunes, y la semana inmediatamente anterior debe contar. Estas reglas de comparación y el límite inferior de 30 km son decisiones de esta aplicación. Un aviso, no un valor de riesgo."
+    },
+    "run_taper_projection": {
+      "formula": "Desde 14 días antes de la carrera, carga del 55 % de la carga diaria media de los últimos 28 días, modelo de forma como run_form_banister",
+      "note": "Bosquet: dos semanas, volumen reducido en un 41–60 %, intensidad mantenida. Reducir en un solo paso en lugar de forma exponencial es una simplificación de esta aplicación; la cifra es una proyección del modelo, no una consigna. Por ahora no se muestra en ninguna pantalla.",
+      "reference": "Bosquet et al. (2007), Effects of tapering on performance: a meta-analysis, Med Sci Sports Exerc 39(8):1358–1365"
+    },
+    "lactate_threshold_4mmol": {
+      "formula": "Interpolación lineal entre los escalones que encierran 4 mmol/l; leída en el orden de los escalones (primera subida por encima de 4 mmol/l)",
+      "note": "Umbral fijo, no individual. El máximo estado estable de lactato está por debajo o por encima de 4 mmol/l según la persona y el deporte. Un método con umbral individual necesita más escalones y un ajuste de curva. Por ahora no se muestra en ninguna pantalla.",
+      "reference": "Heck, Mader, Hess et al. (1985), Justification of the 4-mmol/l lactate threshold, Int J Sports Med 6(3):117–130"
+    },
+    "e1rm_block_compare": {
+      "formula": "Media de los mejores e1RM por día de entrenamiento, 28 días frente a los 28 anteriores; diferencia solo por encima de su propio límite de detección (la mayor de dos dispersiones, como máximo cuatro días computados por bloque), como mínimo una repetición",
+      "note": "Regla de KYDON, no validada científicamente. Las ventanas y el número mínimo de días de entrenamiento (cuatro anteriores, dos recientes) son decisiones de la aplicación. El tope de cuatro días tiene en cuenta que los días contiguos están relacionados. Si los días contiguos están muy relacionados, las falsas alarmas siguen siendo más frecuentes; el tope solo lo atenúa."
+    },
+    "hrv_artifact_rule": {
+      "formula": "Un RR fuera de 300–2000 ms o con más de un 20 % de desviación respecto al intervalo válido anterior (al principio: respecto a la mediana de los cinco primeros latidos) se considera artefacto; con más de un 5 % de artefactos la medición no es evaluable",
+      "note": "Criterios habituales en la práctica de la HRV, pero no una norma. Se deben sustituir por un método de corrección publicado (p. ej. Lipponen & Tarvainen 2019) si la medición va más allá de mediciones cortas por la mañana. El límite rígido del 20 % descarta también mediciones limpias cuando la oscilación con la respiración es fuerte, sobre todo en personas jóvenes y con HRV alta (Karlsson et al. 2012, doi 10.1186/1475-925X-11-2)."
+    },
+    "d_prime_m": {
+      "formula": "Ordenada en el origen de la recta distancia = CS · tiempo + D′; en el test de 3 minutos: distancia por encima de CS",
+      "note": "Poco reproducible (CV 13 %, Galbraith 2014; SEM 27 % en el test de 3 minutos, Busso 2024) y no es una medida de la capacidad anaeróbica (Zagatto & Gobatto 2012). Se muestra solo como valor bruto, sin clasificación. La validez también es débil: campo frente a cinta, 88 m de error de estimación sin relación significativa (Galbraith 2014, 10 corredores); el hallazgo sobre la capacidad anaeróbica procede del tenis de mesa con 9 personas.",
+      "reference": "Monod & Scherrer (1965); Pettitt, Jamnick & Clark (2012); Galbraith et al. (2014); Busso et al. (2024)"
+    },
+    "cs_see_m": {
+      "formula": "Error estándar de la estimación de la regresión lineal de distancia frente a tiempo, a partir de tres carreras",
+      "note": "Con dos carreras no existe: la recta pasa por ambos puntos. El trabajo citado acredita el test de campo con tres carreras, no este indicador.",
+      "reference": "Galbraith et al. (2014)"
+    },
+    "css_pace_s_100m": {
+      "formula": "(tiempo 400 m − tiempo 200 m) / 2, en segundos por 100 m",
+      "note": "Una aproximación a partir de dos tiempos, sin error de estimación. Regla fijada por KYDON sin fuente, provisional: si el resultado queda por debajo del 70 % de la velocidad en 400 m, no hay valor, porque entonces los 400 m probablemente no fueron máximos.",
+      "reference": "Scott et al. (2024), J Hum Kinet, doi:10.5114/jhk/170882"
+    },
+    "mas_kmh": {
+      "formula": "Distancia en 5 min / 300 s · 3,6",
+      "note": "Error de medida al repetir: SEM 0,15–0,34 km/h (Dabonneville 2003). Validez: r = 0,94 frente a la MAS en cinta (Berthon 1997a). A propósito no se estima con ella una VO2max: Berthon y colegas (1997b) no lo consideran suficientemente preciso.",
+      "reference": "Dabonneville et al. (2003); Berthon et al. (1997a, 1997b)"
+    },
+    "vo2max_ift_ml_kg_min": {
+      "formula": "28,3 − 2,15·G − 0,741·edad − 0,0357·masa + 0,0586·edad·V_IFT + 1,03·V_IFT (G = 1 hombres, 2 mujeres)",
+      "note": "Una estimación. Validez frente a la espiroergometría en futbolistas: error estándar 4,9 ml/kg/min, sesgo +4,1 (Cheng 2025); no es un error de medida entre días de prueba. La ecuación procede de jugadores de unos 16 años (Buchheit 2008); ya a los 19,5 años quedaba de media unos 4 ml/kg/min demasiado alta, y no está comprobada para otros grupos de edad. Requiere edad, sexo y peso corporal.",
+      "reference": "Buchheit (2008); comprobación de la validez: Cheng et al. (2025)"
+    },
+    "ruffier_index": {
+      "formula": "(pulso en reposo + pulso tras 30 sentadillas + pulso tras 1 min − 200) / 10",
+      "note": "Solo el índice. En la literatura primaria no se encuentran límites de clases.",
+      "reference": "Ruffier (1950)"
+    },
+    "dickson_index": {
+      "formula": "((pulso tras el esfuerzo − 70) + 2 · (pulso tras 1 min − pulso en reposo)) / 10",
+      "note": "Solo el índice, sin clases (véase Índice de Ruffier). La relación con la VO2max absoluta es débil (r = −0,40, Sartor et al. 2016, 81 personas sanas).",
+      "reference": "Dickson (1950); Sartor et al. (2016)"
+    },
+    "stair_power_w": {
+      "formula": "Masa corporal · 9,81 · altura entre el escalón 3 y el 9 / tiempo",
+      "note": "Rampa y escalera dan valores que difieren en torno al 9 % (Huskey 1989): es una diferencia del tipo de ascenso, no un error de medida. Por eso depende del aparato. La fórmula favorece a los atletas pesados (Nedeljkovic 2007).",
+      "reference": "Margaria, Aghemo & Rovelli (1966); Kalamen (1968); Huskey et al. (1989)"
+    },
+    "rsi_m_s": {
+      "formula": "Altura de salto (m) / tiempo de contacto con el suelo (s); altura a partir del tiempo de vuelo h = g·t²/8 si el sistema de medición lo proporciona",
+      "note": "CV 2–3 % con alturas de caída de 20–50 cm, medido dentro de un mismo día (Markwick 2015); no es un error de medida entre días de prueba; para 30 cm no hay ningún valor acreditado. Los valores de distintas alturas de caída no son comparables.",
+      "reference": "Young (1995); Bosco, Luhtanen & Komi (1983); Markwick et al. (2015)"
+    },
+    "bosco_power_w_per_kg": {
+      "formula": "g² · suma del tiempo de vuelo · duración de la prueba / (4 · saltos · (duración de la prueba − suma del tiempo de vuelo))",
+      "note": "Reproducibilidad r = 0,95; error de medida en W/kg no publicado.",
+      "reference": "Bosco, Luhtanen & Komi (1983)"
+    },
+    "pmax_w_per_kg_fv": {
+      "formula": "Para cada carga F = m·g·(h/hPO + 1), v = √(g·h/2); recta F(v) sobre todas las cargas; Pmax = F0 · v0 / 4",
+      "note": "En Lindberg (2021), con cinco cargas de hasta 80 kg, la Pmax varió un 4,4–5,8 % (método del tiempo de vuelo); para dos cargas no está acreditado. El error es grande en la pendiente (CV 14–30 %) y en v0. Si las alturas de salto están muy próximas, la Pmax se sobrestima mucho. El perfil óptimo y el desequilibrio FV faltan a propósito hasta que se haya comprobado la ecuación original.",
+      "reference": "Samozino et al. (2008, 2014)"
+    },
+    "speed_reserve_ratio": {
+      "formula": "ASR = MSS − MAS; SRR = MSS / MAS (como MSS se usa la velocidad media del sprint lanzado de 20 m, MAS de la carrera de 5 minutos)",
+      "note": "Solo las cifras. Los límites de perfil publicados valen únicamente para mediofondistas masculinos de élite; no permiten deducir tipos de fibra.",
+      "reference": "Sandford et al. (2019, 2021)"
+    },
+    "eccentric_utilization_ratio": {
+      "formula": "Altura de CMJ / altura de squat jump",
+      "note": "Una proporción sin valoración; su fiabilidad se ha estudiado poco (Newbould 2025, 17 mujeres: ICC 0,74, CV 4,4 %). Ambos saltos deberían ser del mismo día y del mismo sistema de medición.",
+      "reference": "McGuigan et al. (2006)"
+    },
+    "cs_intensity_domains": {
+      "formula": "moderado hasta el 82,3 % de CS, pesado hasta CS, por encima muy pesado",
+      "note": "Solo estos dos límites están acreditados. No se han publicado zonas fijas en porcentaje de CS (p. ej. 65/76/87/96/102/112 %).",
+      "reference": "Hunter et al. (2024); Poole et al. (2016)"
+    },
+    "vo2max_ml_kg_min": {
+      "reference": "Cooper (1968), JAMA 203(3):201–204; Léger, Mercier, Gadoury & Lambert (1988), J Sports Sci 6(2):93–101",
+      "formula": "Test de Cooper: (distancia en m − 504,9) / 44,73. Carrera de ida y vuelta de 20 m: 31,025 + 3,238·v − 3,248·A + 0,1536·v·A con v = 8 + 0,5·etapa (km/h) y A = edad, fija en 18 a partir de los 18 años",
+      "note": "Cooper vale para la carrera de 12 minutos en un recorrido llano y medido; el terreno y el viento cambian mucho el resultado, por debajo de 505 m no hay valor. Ida y vuelta: sin edad o con menos de 8 años no hay valor; r = 0,71 (niños) y 0,90 (adultos) frente a la VO2max medida. La ecuación de Cooper procede de datos de 115 hombres de la US Air Force, la parte adulta de la ida y vuelta de los 18–50 años."
+    },
+    "peak_power_w": {
+      "reference": "Sayers et al. (1999)",
+      "formula": "60,7 × altura de salto (cm) + 45,3 × masa corporal (kg) − 2055",
+      "note": "Obtenida con datos de squat jump (SEE 355 W); para la altura, la fuente (jump-and-reach) no describe carrera previa, por eso el salto con carrera no recibe valor; con alturas de CMJ es de media un 2,7 % demasiado alta. Fuera de 15–90 cm no se da valor: ese margen es un límite de plausibilidad de esta aplicación, no de la fuente."
+    },
+    "sjft_index": {
+      "formula": "(frecuencia cardiaca justo tras el esfuerzo + tras 1 min de descanso) / número total de proyecciones",
+      "note": "Cuanto menor, mejor. Solo comparable con el protocolo estándar (15/30/30 s, dos compañeros).",
+      "reference": "Sterkowicz (1995), según Sterkowicz-Przybycień, Fukuda & Franchini (2019), Sports 7(8):194, doi:10.3390/sports7080194"
+    },
+    "swft_index": {
+      "formula": "(frecuencia cardiaca justo tras el esfuerzo + tras 1 min de descanso) / número total de proyecciones (lucha)",
+      "note": "Cuanto menor, mejor. La fuente (Marković et al. 2022) proyecta un muñeco (22, 27 o 32 kg según el peso), KYDON pide un compañero; por eso los valores de la fuente no son comparables.",
+      "reference": "Misma estructura que el SJFT; protocolo: Marković et al. (2022), PMC9465761"
+    },
+    "ftp_watt": {
+      "formula": "95 % de la potencia media durante 20 minutos",
+      "note": "Estimación habitual de la FTP, no un valor de laboratorio. Borszcz et al. (2018): de media casi sin diferencia con el umbral anaeróbico individual, pero límites de acuerdo de unos ±40 a ±60 W; no intercambiables para cada persona. Esto describe la validez, no el error de medida entre días de prueba. El protocolo de KYDON no incluye la parte máxima de 5 minutos del calentamiento de Allen & Coggan.",
+      "reference": "Allen & Coggan — entrenamiento con potenciómetro; comprobación: Borszcz et al. (2018), Int J Sports Med 39(10):737–742"
+    },
+    "grip_score": {
+      "formula": "Media de la fuerza de agarre por peso corporal y del tiempo en suspensión, cada una escalada a 0–100",
+      "note": "Oculto: la escala de 0–100 no tiene fuente. No hay un sustituto publicado; la fuerza de agarre y el tiempo de suspensión se muestran por separado (docs/forschung/punktwerte)."
+    },
+    "run_economy_score": {
+      "formula": "Relación entre el ritmo de competición y el ritmo umbral estimado, escalada a 0–100",
+      "note": "La economía de carrera real es el consumo de oxígeno a velocidad submáxima y requiere espiroergometría. Oculto: esta proporción no la mide y la escala de 0–100 no tiene fuente."
+    },
+    "bike_threshold_score": {
+      "formula": "FTP por peso corporal, escalada a 0–100",
+      "note": "Los W/kg en el umbral están establecidos; la escala de 0–100 es una decisión de esta app sin fuente. Oculto; los vatios y los vatios por kilogramo siguen visibles."
+    },
+    "swim_technique_score": {
+      "formula": "Stroke index (longitud de brazada × velocidad), escalado a 0–100",
+      "note": "Oculto: la escala no tiene fuente y el producto sube solo con el ritmo. No es un rendimiento ni un juicio sobre la técnica."
+    },
+    "fuel_carbs_g_per_kg": {
+      "formula": "Hidratos de carbono al día según el nivel de carga: 3–5 / 5–7 / 6–10 / 8–12 g por kg; proteína 1,6–2,2 g por kg",
+      "note": "Márgenes, no objetivos. Cómo se obtiene el nivel a partir de los minutos de entrenamiento figura como provisional en fuel_load_level. Proteína: decisión propia, aplicada a todos los deportes, sin cifra por debajo de 18 años. El margen de proteína procede de datos de entrenamiento de fuerza (Morton); 2,2 es el extremo superior del intervalo de confianza; Morton et al. citan unos 2,2 g por kg como recomendación prudente para el máximo aumento de masa libre de grasa con entrenamiento de fuerza. Thomas indica 1,2–2,0 g por kg.",
+      "reference": "Thomas, Erdman & Burke (2016), ACSM/AND/DC Joint Position Statement; Burke et al. (2011); Morton et al. (2018) para la proteína"
+    },
+    "run_vdot": {
+      "formula": "VO2 = −4,60 + 0,182258·v + 0,000104·v² (v en m/min); fracción = 0,8 + 0,1894393·e^(−0,012778·t) + 0,2989558·e^(−0,1932605·t); VDOT = VO2 / fracción",
+      "note": "VDOT actual: la mejor carrera de al menos 3 km de los últimos 150 días, con tiempo en movimiento. El trail queda excluido. El valor vale para el nivel de la carrera de la que procede. Decisiones de esta aplicación: desde 3 km, 150 días, también entrenamientos. Una carrera de entrenamiento tiende a dar un valor demasiado bajo; el tiempo en movimiento sin pausas, uno demasiado alto. KYDON considera errores de medición los valores por encima de 90 y no los cuenta (límite propio). Se muestra el VDOT de la última competición en 150 días; sin competición, el de la salida más fuerte.",
+      "reference": "Daniels & Gilbert (1979), Oxygen Power; Daniels (2014), Daniels' Running Formula; ecuaciones reproducidas en: Drake, Finke & Ferguson (2022), bioRxiv, doi:10.1101/2022.08.31.506028"
     }
   },
   "outlook": {
@@ -7474,5 +7697,16 @@
   },
   "competition": {
     "houseRule": "Regla de KYDON, sin revisión científica: Las fechas de test 12, 6 y 2 semanas antes de la competición son una propuesta."
+  },
+  "sportModule": {
+    "criticalSpeedRuns": "Aquí solo cuentan 1,5 millas, 2 millas, 5 km y Cooper. El test de velocidad crítica y el test de 3 minutos muestran su propio valor en el test."
+  },
+  "caveat": {
+    "noDistance": "Distancia no indicada. Solo se compara con resultados en los que también falta; las distancias pueden haber sido distintas.",
+    "vo2maxIft": "Aquí la VO2max es una estimación basada en datos de jugadores de unos 16 años. Ya a los 19,5 años quedaba de media unos 4 ml/kg/min demasiado alta; para otros grupos de edad no está comprobada.",
+    "pmax": "La Pmax sale de prolongar una recta. Si las alturas de salto con y sin carga adicional están muy próximas, se sobrestima mucho: elige cargas que reduzcan claramente la altura.",
+    "ruffierOrder": "El pulso tras el esfuerzo está por debajo del pulso en reposo. Revisa los datos introducidos.",
+    "dropHeight": "La altura de salto se calcula a partir del tiempo de vuelo; la altura introducida no cuenta.",
+    "boscoFlight": "El tiempo de vuelo medio por salto es irrealmente largo. Revisa el tiempo de vuelo y el número de saltos."
   }
 }
