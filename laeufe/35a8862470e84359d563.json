@@ -1,0 +1,14 @@
+{
+ "schluessel": "35a8862470e84359d563",
+ "commit": "64d28f28",
+ "baum": "ee11faa38c6dc65f",
+ "projekt": "phone",
+ "tests": "tests/abnahme-abgleich.spec.ts tests/abnahme-k-faelle.spec.ts tests/abnahme-p0-sync.spec.ts tests/abweisung-alte-fassung.spec.ts tests/anfragekopf.spec.ts tests/geraet-raeumen.spec.ts tests/gesundheitStufe.spec.ts tests/fremdpruefung-entzug.spec.ts tests/fremdpruefung-gemischt.spec.ts tests/fremdpruefung-loeschen.spec.ts tests/fremdpruefung-p0.spec.ts tests/fremdpruefung-tor.spec.ts tests/fremdpruefung-umbau.spec.ts",
+ "umwelt": [
+  "VITE_TRAINING_PLAN"
+ ],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "status": "läuft",
+ "am": "2026-12-23T17:36Z"
+}
