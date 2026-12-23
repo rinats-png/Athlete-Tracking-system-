@@ -417,6 +417,23 @@ test.describe('Haken, während eine andere Uhr läuft', () => {
     await expect(page.getByTestId('player-pain')).not.toBeChecked()
   })
 
+  test('automatisch gesichert: die Meldung steht neben dem Haken und bleibt, wenn er abgewählt wird', async ({ page }) => {
+    await heute(page)
+    await page.getByTestId('player-pain').check()
+    await expect.poll(() => haken(page)).toBe(true)
+    await page.evaluate((k) => {
+      const w = JSON.parse(localStorage.getItem(k)!)
+      const at = Date.now() - 4 * 3_600_000
+      localStorage.setItem(k, JSON.stringify({ ...w, startedAt: at - 20_000, lastActiveAt: at }))
+    }, ACTIVE)
+    await page.goto('/')
+    await expect.poll(() => running(page)).toBeNull()
+    await einheit(page)
+    await page.getByTestId('player-pain').uncheck()
+    await open(page, 'steady_60_60')
+    await expect(block(page)).toContainText('Gesperrt')
+  })
+
   test('gespeichert trägt die Erledigung die Angabe, der Haken liegt nicht doppelt im Gerät', async ({ page }) => {
     await heute(page)
     await neutraleUhr(page)
