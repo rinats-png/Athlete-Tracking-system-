@@ -51,7 +51,7 @@ export function PerformanceScreen() {
     <div data-testid="performance-screen">
       <ScreenHeader eyebrow={pick(discipline?.name, locale) ?? t('performance.eyebrow')} title={t('performance.title')} intro={t('performance.intro')} />
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start">
         <div className="empty:hidden lg:col-span-2">
           <LatestTrend results={results} />
         </div>
