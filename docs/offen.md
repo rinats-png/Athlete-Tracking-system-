@@ -65,7 +65,7 @@ Schnittstelle der fünf Auswertungsarten, Übersicht je Test und Statistik der G
 | A14-5: Ab dem zweiten Besuch beginnt eine Seite nicht oben, sondern an der alten Rollposition. Behoben auf `cloud/s-design-konto` | Übernahme des Designs |
 | Drei Hinweise bei Beschwerden: Warnung behalten oder als Rat streichen? (`lib.caution.*` «bei Kniebeschwerden …», `lib.methodNote.running`, `runs.finding.volume_jump`) | Betreiber |
 | Ruhetag mit einem Tipp: **entschieden 23.12.**, wird gebaut (Schema 55); Ruhetag, fehlender Tag und Belastung null getrennt | `cloud/b-ruhetag` |
-| Ungesendetes beim Abmelden (K-043): **entschieden 23.12.**, geschützt und kontogebunden aufbewahren | `cloud/p0-kontobindung`, nach dem Abgleich |
+| Bestand beim Abmelden (K-043): **entschieden 23.12.**, kontogebunden verschlüsselt. [Entwurf](sprint/ENTWURF-ABMELDEN-VERSCHLUESSELT.md) liegt vor, nichts gebaut; braucht eine Migration | Bau nach dem Abgleich; Betreiber: vier Punkte im Entwurf |
 | Alte App-Fassungen nach der Auslieferung kontrolliert abweisen: **entschieden 23.12.**, [Konzept](sprint/KONZEPT-ALTE-FASSUNGEN.md) liegt vor | Sitzung Supabase |
 | Drei Migrationen mit Rückweg, 90-Tage-Aufbewahrung getrennt bewerten: **entschieden 23.12.** | Sitzung Supabase |
 | Vier Punktwerte ohne Quelle (Griff, Laufökonomie, Radschwelle, Schwimmtechnik): **entschieden 23.12.**, ausgeblendet; Rohwerte bleiben sichtbar, gespeicherte Zahlen im Bestand. Alternativen suchen | `cloud/b-recherche` |
@@ -78,7 +78,7 @@ Schnittstelle der fünf Auswertungsarten, Übersicht je Test und Statistik der G
 
 | Offen | Wartet auf |
 |---|---|
-| Migrationen einspielen, nichts ist eingespielt: [Einspielanleitung](sprint/MIGRATIONEN-EINSPIELEN.md). Vollständige Sammeldatei und lesende Abfrage «was fehlt» auf `cloud/s-supabase-einspielen` | Koordination (Übernahme), dann Freigabe des Betreibers |
+| Sechs Migrationen einspielen, nichts ist eingespielt; ab dem ausgelieferten Stand samt Rückweg lokal geprüft: [Einspielanleitung](sprint/MIGRATIONEN-EINSPIELEN.md), Dateien auf `cloud/s-supabase-einspielen` | Betreiber gibt frei |
 | Hinweis «Jetzt aktualisieren» bei abgewiesener Fassung ist gebaut (`cloud/umbau-fassungswechsel`), am lokalen Stack geprüft (V8). Muss vor der ersten Auslieferung in den gemeinsamen Stand | Koordination |
 | Gelöschte Gesundheitseinträge kommen nach Ablauf der 90 Tage von einem alten Gerät zurück (R2), auch in `kandidat-abgleich` afb7b678. Behebung auf `cloud/p0-nachtrag` d624be7e (die App fragt, statt neu zu senden): am echten lokalen Stapel in beiden Antworten je zweimal grün (E3 in `tests/real/rueckfrage.real.ts`) | Sitzung Abgleich: einbauen; danach voller echter Lauf auf dem letzten Stand |
 | Zwei Geräte legen denselben Tagebuchtag mit verschiedenem Gewicht an, und beim Zusammenführen bricht das Hochladen ab, bevor es ankommt: der Tag verschwindet aus dem Konto und vom anderen Gerät, bei der Antwort «dortige Fassung» auf Dauer. Am echten lokalen Stapel belegt auf `kandidat-abgleich` afb7b678 (`tests/real/tag-abbruch.real.ts`, 3 von 10 Fällen rot) | Sitzung Abgleich: Behebung auf `cloud/p0-nachtrag`, danach dieselben Fälle auf dem letzten Stand |
@@ -89,7 +89,7 @@ Schnittstelle der fünf Auswertungsarten, Übersicht je Test und Statistik der G
 | Person gelöscht, während auf einem anderen Gerät ein Laborbefund für sie dazukam, den dieses Gerät nicht kennt: Der Befund verschwindet überall ohne Frage, auch wenn er schon lange auf dem Server stand (P10, 505c37fa, `tests/real/gesundheit-person.real.ts`) | Sitzung Abgleich (App-Stufe) |
 | «Konto löschen» und Zahlungsfunktionen: Gegenprüfung sagt Ja für Stufe 1, noch nicht für alle fünf ([Befund](sprint/GEGENPRUEFUNG-FUNKTIONEN.md)) | Betreiber (Freigabe Stufe 1), Bereich G (Stripe im Testmodus) |
 | Alte Fassungen abweisen: [Konzept](sprint/KONZEPT-ALTE-FASSUNGEN.md), Schwelle für den Beginn | Betreiber, nach der Auslieferung |
-| 90 Tage Aufbewahrung: [Bewertung](sprint/AUFBEWAHRUNG-90-TAGE.md). Ein gelöschter Laborbefund kommt vom Gerät zurück, das länger weg war (R2); Messungen und Tagebuch nicht | Rechtsprüfung, danach Umbau |
+| Aufbewahrung der Löschvermerke: [Konzept](sprint/AUFBEWAHRUNG-90-TAGE.md) fertig zur Freigabe (Stufe 1: 30 Tage für nicht geräumte Gesundheitszeilen gelöschter Personen; Stufe 2 später). Vor dem Einspielen den Fall «Person nach 30 Tagen aus alter Sicherung zurückgeholt» prüfen | Betreiber, Rechtsprüfung |
 | Migrationen rufen fest die Produktionsadresse auf (fünf Zeitpläne): in jedem Zweitprojekt abschalten, später aus der Einstellung lesen | Entwicklung |
 
 ## Zur Kenntnis des Betreibers: Lastvergleiche nur bei vollständigen Angaben

@@ -1,23 +1,24 @@
-# Einspielanleitung: drei Migrationen vom 22.12.2026
+# Einspielanleitung: sechs Migrationen vom 22.12.2026
 
 Für den Betreiber. **Nichts davon ist eingespielt**; das geschieht nur mit gesonderter Freigabe. Geprüft auf einer
 abgeschotteten lokalen Datenbank (Supabase-Postgres 17, ohne Netz), nicht am gehosteten Dienst.
 
-| Migration | Wirkung | Ohne sie |
-|---|---|---|
-| `20261222130000_consent_cleared` | Der Server merkt sich, für welchen Widerruf schon geräumt ist | Ein zweites Gerät räumt noch einmal und löscht dabei, was ein Trainer inzwischen mit eigener Einwilligung eingetragen hat |
-| `20261222140000_health_entries_touch_insert` | Den Zeitpunkt setzt auch beim Anlegen der Server | Ein Gerät könnte bei eigenen Zeilen einen falschen Zeitpunkt eintragen; die App tut das nicht |
-| `20261222150000_health_person_tombstone` | Mit einer gelöschten Person werden ihre Gesundheitszeilen als gelöscht vermerkt | Fällt das Gerät direkt nach dem Löschen aus und meldet sich keines mehr, bleiben die Zeilen ohne Frist |
+**Ausgangslage, am 23.12.2026 von der Koordination im Katalog des ausgelieferten Systems gelesen:** Diese sechs fehlen, alles davor
+ist da, auch `20261013110000_revoke_truncate_delete`. In dieser Reihenfolge, die Sammeldatei hält sie ein:
 
-## Zuerst wissen: es sind wahrscheinlich sieben, nicht drei
+| | Migration | Wirkung | Ohne sie |
+|---|---|---|---|
+| 1 | `20261222100000_sync_revisions` | Jeder Datensatz bekommt eine Nummer vom Server | Die neue App kann nicht abgleichen |
+| 2 | `20261222110000_new_user_identity` | Neue Konten bekommen Profil und Athletensatz, bestehende werden ergänzt | Neue Konten sind für Trainer-Verknüpfung und Freigaben nicht erreichbar |
+| 3 | `20261222120000_account_both` | Rolle «Beides» am Konto | Die Rolle steht nur auf dem Gerät |
+| 4 | `20261222130000_consent_cleared` | Der Server merkt sich, für welchen Widerruf schon geräumt ist | Ein zweites Gerät räumt noch einmal und löscht dabei, was ein Trainer inzwischen mit eigener Einwilligung eingetragen hat |
+| 5 | `20261222140000_health_entries_touch_insert` | Den Zeitpunkt setzt auch beim Anlegen der Server | Ein Gerät könnte bei eigenen Zeilen einen falschen Zeitpunkt eintragen; die App tut das nicht |
+| 6 | `20261222150000_health_person_tombstone` | Mit einer gelöschten Person werden ihre Gesundheitszeilen als gelöscht vermerkt | Fällt das Gerät direkt nach dem Löschen aus und meldet sich keines mehr, bleiben die Zeilen ohne Frist |
 
-Nach dem Stand im Repository fehlen in Produktion auch `20261013110000`, `20261222100000`, `20261222110000` und
-`20261222120000`. Nachgesehen haben wir dort nicht. Die Abfrage unten zeigt es für die meisten.
-
-- `20261222100000_sync_revisions` ist die einzige, die **dauert**: sie nummeriert jede Zeile in `athlete_documents` und
-  `athlete_series`. Solange steht der Abgleich aller Nutzer; das Messen läuft weiter.
-- Sammeldatei und Abfrage liegen fertig auf `cloud/s-supabase-einspielen`: `offene_migrationen.sql` mit allen sieben samt Wartegrenze und
-  `was_fehlt.sql`. Beide geprüft an drei Ständen (`main`, bis `20261028100000`, danach); die Sammeldatei zweimal hintereinander.
+- Nur Nummer 1 **dauert**: sie nummeriert jede Zeile in `athlete_documents` und `athlete_series`. Solange steht der Abgleich aller
+  Nutzer; das Messen läuft weiter.
+- Alle Dateien liegen auf `cloud/s-supabase-einspielen` unter `supabase/einspielen/`: `offene_migrationen.sql` (die sechs samt Wartegrenze),
+  `was_fehlt.sql` (nur lesend) und `rueckweg.sql`.
 
 ### Wie lange steht der Abgleich?
 
@@ -42,18 +43,30 @@ es braucht eine direkte Datenbankverbindung statt des SQL-Editors (jedes Konto i
 
 1. **Sicherung.** Im Supabase-Dashboard prüfen, dass eine aktuelle Sicherung da ist.
 2. **Nachsehen** (nur lesend): `supabase/einspielen/was_fehlt.sql` im SQL-Editor ausführen.
-   Zeile 0 (Vorbedingung) muss «vorhanden» sein, sonst anhalten. Über 200 000 Zeilen in `athlete_series`: eine ruhige Stunde wählen.
+   Zeilen 0 und 1 sind Vorbedingungen und müssen «vorhanden» sein, sonst anhalten: die Sammeldatei enthält sie nicht. Über 200 000 Zeilen in `athlete_series`: eine ruhige Stunde wählen.
 3. **Einspielen**, im SQL-Editor, **eine** Transaktion: die Sammeldatei, sie enthält die Wartegrenze schon. Kommt `canceling statement due to lock timeout`, ist nichts geändert: kurz warten, noch
    einmal ausführen.
 4. **Noch einmal nachsehen** mit derselben Abfrage: Zeilen 0 bis 7 «vorhanden».
-5. **Danach die App ausliefern.** Die Datenbank kommt zuerst. Zwingend ist das für `20261222100000`. Die drei neuen
+5. **Danach die App ausliefern.** Die Datenbank kommt zuerst. Zwingend ist das für `20261222100000`. Nummer 4 bis 6
    setzt die App nicht voraus: geprüft ohne `…130000` (Widerrufsfälle 11 von 11) und ohne `…150000` (voller Satz), für
    `…140000` nur aus dem Code gelesen.
 
 Werden Migrationen im SQL-Editor eingespielt, fehlen sie im Migrationsverzeichnis von Supabase. Ein späteres `db push`
-führt sie dann erneut aus; das ist folgenlos, alle sieben sind zweimal ausführbar.
+führt sie dann erneut aus; das ist folgenlos, alle sechs sind zweimal ausführbar.
 
 ## Was gemessen ist
+
+**Ab dem ausgelieferten Stand (23.12.2026):** 46 Migrationen, dann Testdaten, dann die Sammeldatei.
+
+| Prüfung | Ergebnis |
+|---|---|
+| `was_fehlt.sql` vorher und nachher | vorher genau die sechs «FEHLT», nachher alle «vorhanden» |
+| `…revoke_truncate_delete` an seiner Stelle oder als letzte eingespielt | gleiches Schema, vor und nach der Sammeldatei |
+| Inhalte und Zeitpunkte aller Zeilen | unverändert; jede Zeile hat eine eigene Nummer |
+| Sammeldatei zweimal | Schema gleich |
+| Rückweg (zweimal), die alte App schreibt, neues Konto, wieder einspielen | läuft durch; Inhalte unverändert; Schema gleich; alle neuen Nummern über dem alten Stand |
+
+**Frühere Messungen mit grossen Mengen** («die drei» sind Nummer 4 bis 6, «alle sieben» schliesst die inzwischen eingespielte ein):
 
 | Prüfung | Ergebnis |
 |---|---|
@@ -75,19 +88,25 @@ führt sie dann erneut aus; das ist folgenlos, alle sieben sind zweimal ausführ
 
 ## Rückweg
 
-`supabase/einspielen/rueckweg_20261222130000_bis_150000.sql`, je Migration ein Block. Alle drei zurückgenommen, gleicht das Schema
-dem vorherigen Zeichen für Zeichen (leerer Bestand).
+**Zuerst: die alte App wieder ausliefern und die Datenbank lassen, wie sie ist.** Die alte App (Schema 42) lief am Stack mit allen
+Migrationen neben der neuen. Rot bleiben dabei nur ihre bekannten Mängel (E6, E8, S7).
+Dokumente, die die neue App schon geschrieben hat, nimmt die alte nicht an: Bei diesen Konten steht dann der Abgleich, die Daten bleiben auf Gerät und Server.
 
-| Migration | Was verloren geht |
-|---|---|
-| `…150000` | nichts. Schon vermerkte Zeilen bleiben vermerkt, ihre Frist läuft weiter |
-| `…140000` | nichts |
-| `…130000` | **die Merkung, für welchen Widerruf geräumt ist.** Danach kann ein zweites Gerät Einträge des Trainers wieder löschen. **Empfehlung: nicht zurücknehmen.** Die Spalte stört auch eine ältere App nicht; der Block ist deshalb auskommentiert |
+Nur wenn eine Migration selbst stört: `supabase/einspielen/rueckweg.sql`, je Migration ein Block, jüngste zuerst, nur so weit wie nötig.
+Danach gleicht das Schema dem ausgelieferten bis auf das, was absichtlich bleibt:
 
-Die App nach dem Einspielen zurückzusetzen geht ohne den Rückweg: die alte App (Schema 42) lief am Stack neben der neuen
-mit allen Migrationen. Rot bleiben dabei nur ihre bekannten Mängel (E6, E8, S7).
+| Zurück von | Was verloren geht | Was absichtlich bleibt |
+|---|---|---|
+| 6 `…150000` | nichts. Schon vermerkte Zeilen bleiben vermerkt, ihre Frist läuft weiter | |
+| 5 `…140000` | nichts | |
+| 4 `…130000` | auskommentiert, **nicht empfohlen**: sonst kann ein zweites Gerät Einträge des Trainers wieder löschen | Spalte `cleared_withdrawal` |
+| 3 `…120000` | Das eigene Profil zählt in der Trainerstufe wieder mit | Spalte `self_testing`, sonst wäre die Wahl «Beides» jedes Kontos weg (auskommentiert) |
+| 2 `…110000` | Neue Konten bekommen wieder kein Profil | Ergänzte Zeilen; an ihnen können Verknüpfungen hängen |
+| 1 `…100000` | Die Nummern an den Zeilen. **Nur, wenn die neue App nicht mehr ausgeliefert ist:** ohne sie gleicht sie nicht ab | Der Zähler `sync_revisions` |
 
-Einen Rückweg für `20261222100000` bis `…120000` enthält diese Anleitung nicht; dafür bleibt die Sicherung.
+**Warum der Zähler bleibt:** Finge er nach einem zweiten Einspielen wieder bei 1 an, hielte ein Gerät fremde Änderungen für schon
+gelesen und überspränge sie. So gehen die Nummern darüber weiter, und jedes Gerät liest einmal alles neu. Das ist an der Datenbank
+geprüft, nicht mit der App.
 
 ## Offen
 
