@@ -283,14 +283,14 @@ test.describe('24 Empfehlungen und Planwege', () => {
     expect(open).toBe(!(PLAN_ON && !PLAN_LIVE))
   })
 
-  test('17, 20, 63: Suche mit eigenen Wörtern und Zahlen führt nur im Prüfbau zur Vorlage', async ({ page }) => {
+  test('63: Suche mit eigenen Wörtern und Zahlen führt nur im Prüfbau zur Vorlage; 17 und 20 sind geöffnet', async ({ page }) => {
     test.setTimeout(120_000)
     await openGuest(page)
     for (const q of ['60/60', '30 m', 'Sprint', 'Kurzsprints', 'Tritt', 'Taekwondo', 'Bandal', '6/10', 'sprints_30m', 'kick_bursts', 'steady_60_60']) {
       await page.goto(`/suche?q=${encodeURIComponent(q)}`)
       await page.waitForTimeout(900)
       const ids = await page.locator('[data-testid^="search-clock-"]').evaluateAll((xs) => xs.map((x) => (x as HTMLElement).dataset.testid!))
-      const hidden = ids.filter((x) => /steady_60_60|sprints_30m|kick_bursts/.test(x))
+      const hidden = ids.filter((x) => /kick_bursts/.test(x))
       if (!EXPERIMENTAL_ON) expect(hidden, q).toEqual([])
     }
     await erwachsen(page)
@@ -300,7 +300,8 @@ test.describe('24 Empfehlungen und Planwege', () => {
       await page.getByTestId('clock-start').click()
       await expect(page.getByTestId('clock-run')).toBeVisible()
       const preset = (await read(page, ACTIVE)).data.preset
-      if (!EXPERIMENTAL_ON) expect(preset, `${key}=${id}`).not.toBe(id)
+      if (id === 'kick_bursts') { if (!EXPERIMENTAL_ON) expect(preset, `${key}=${id}`).not.toBe(id) }
+      else if (key === 'format') expect(preset, `${key}=${id}`).toBe(id)
       await page.evaluate((k) => localStorage.removeItem(k), ACTIVE)
     }
   })

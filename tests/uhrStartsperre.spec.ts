@@ -4,16 +4,15 @@ import { CLOCK_FORMATS, NAMED_PRESETS } from '../src/data/clockFormats'
 import { clockStartBlock, type GuardFacts } from '../src/domain/clockGuard'
 import { methodSelectable } from '../src/domain/methodClass'
 import { addOwnSession, createOwnBlock } from '../src/domain/trainingBlock'
-import { erwachsen, EXPERIMENTAL_ON, openGuest, uhrBestaetigen } from './helpers'
+import { erwachsen, openGuest, uhrBestaetigen } from './helpers'
 
 /**
  * Uhrvorlagen 17 und 20: Hinweis und Startsperre (Betreiberentscheidung 09, Nr. 13;
  * Bedingungen A1 bis D3 und T1 bis T9 in docs/training/SICHERHEITSPRUEFUNG-17-20.md).
  */
 const GUARDED = ['steady_60_60', 'sprints_30m']
-/** Wörtlich die Menge, die der Betreiber geöffnet hat; leer, solange die Sicherheitsprüfung aussteht. */
-const RELEASED: string[] = []
-const OPEN = EXPERIMENTAL_ON || RELEASED.length === GUARDED.length
+/** Wörtlich die Menge, die der Betreiber geöffnet hat. */
+const RELEASED = ['steady_60_60', 'sprints_30m']
 const LANGS = ['de', 'en', 'fr', 'es', 'nl', 'da', 'sv', 'nb']
 const ACTIVE = 'kydon.workout.active.v1'
 const FORMATS = [...NAMED_PRESETS, ...CLOCK_FORMATS]
@@ -87,8 +86,6 @@ test.describe('Fachlogik', () => {
 })
 
 test.describe('Oberfläche', () => {
-  test.skip(!OPEN, 'Vorlagen 17 und 20 sind in diesem Bau nicht wählbar')
-
   for (const id of GUARDED) {
     test(`${id}: Hinweis offen, Start erst nach Antwort und Bestätigung, danach neu`, async ({ page }) => {
       await openGuest(page)

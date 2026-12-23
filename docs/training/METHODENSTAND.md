@@ -6,7 +6,7 @@ Stand 22. Dezember 2026. Fachliche Einzelheiten je Methode: [ABGLEICH-METHODEN.m
 
 | Stand | Anzahl |
 |---|---|
-| in der Integration bedienbar (in der Auslieferung neu wählbar: 43, ohne 17, 20, 63) | 46 |
+| in der Integration bedienbar (in der Auslieferung neu wählbar: 45, ohne 63; 17 und 20 vom Betreiber geöffnet, fachlich ungeprüft) | 46 |
 | in der Integration nur teilweise | 16 |
 | nur Entwurf | 10 |
 | fehlt, nicht hier geplant | 8 |

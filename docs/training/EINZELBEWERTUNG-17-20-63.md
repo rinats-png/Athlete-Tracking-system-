@@ -4,7 +4,7 @@ Stand 23. Dezember 2026. Auftrag: Betreiberentscheidung 08, Nr. 10. **Entwurf ei
 
 Quellen über PubMed gelesen am 23. Dezember 2026: Mao 2022 und Ouergui 2020 im Volltext, Thurlow 2024 nur als Zusammenfassung, Thurlow 2023 am selben Tag erneut als Zusammenfassung (Volltext in der [Quellenprüfung](QUELLENPRUEFUNG-METHODEN.md)).
 
-**Entschieden am 23. Dezember 2026 (Betreiberentscheidung 09, Nr. 13):** 17 und 20 nach der Sicherheitsprüfung mit Hinweis öffnen, 63 zurückhalten. Hinweis und Startsperre sind gebaut (`src/domain/clockGuard.ts`): belegtes Alter ab 18, Beschwerden der letzten 14 Tage, Rückfrage ohne Einwilligung, Bestätigung vor jedem Start. Die Klasse bleibt «experimentell», anders als in der letzten Spalte unten vorgeschlagen. Bis zum Ja der Sicherheitsprüfung bleiben beide zu.
+**Entschieden am 23. Dezember 2026 (Betreiberentscheidung 09, Nr. 13):** 17 und 20 nach der Sicherheitsprüfung mit Hinweis öffnen, 63 zurückhalten. Hinweis und Startsperre sind gebaut (`src/domain/clockGuard.ts`): belegtes Alter ab 18, Beschwerden der letzten 14 Tage, Rückfrage ohne Einwilligung, Bestätigung vor jedem Start. Die Klasse bleibt «experimentell», anders als in der letzten Spalte unten vorgeschlagen. Dieser Zweig öffnet beide (`released`); übernommen wird er erst nach dem Ja der Sicherheitsprüfung.
 
 ## Ergebnis
 
