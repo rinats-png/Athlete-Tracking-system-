@@ -19,7 +19,7 @@ sed -i 's#https://api.stripe.com/v1/#http://host.docker.internal:12111/v1/#g' su
 mkdir -p supabase/functions/_vendor
 echo "export * from '@supabase/supabase-js'" | (cd "$repo" && node_modules/.bin/esbuild --bundle --format=esm --platform=browser --outfile="$werk/projekt/supabase/functions/_vendor/supabase.js" --log-level=warning)
 grep -rl 'https://esm.sh/@supabase/supabase-js@2' supabase/functions | xargs sed -i "s#'https://esm.sh/@supabase/supabase-js@2'#'../_vendor/supabase.js'#"
-{ echo STRIPE_SECRET_KEY=sk_test_nachgestellt; echo STRIPE_WEBHOOK_SECRET=whsec_nachgestellt
+{ [ -n "${OHNE_STRIPE:-}" ] || echo STRIPE_SECRET_KEY=sk_test_nachgestellt; echo STRIPE_WEBHOOK_SECRET=whsec_nachgestellt
   for p in ATHLETE_PLUS ATHLETE_PRO COACH_START COACH_TEAM COACH_PRO; do echo "STRIPE_PRICE_${p}_YEARLY=price_${p,,}_y"; done
   echo STRIPE_PRICE_ATHLETE_TERMIN_ONCE=price_termin; } > supabase/functions/.env
 grep -q '"functions": {"stripe-webhook"' supabase/config.jsonc || sed -i 's#"edge_runtime": {#"functions": {"stripe-webhook":{"verify_jwt":false},"track":{"verify_jwt":false}},\n  "edge_runtime": {#' supabase/config.jsonc
