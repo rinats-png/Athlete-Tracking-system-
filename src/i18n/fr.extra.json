@@ -7561,7 +7561,12 @@
     }
   },
   "lever": {
-    "noReference": "Mesuré, mais sans groupe de comparaison adapté :"
+    "noReference": "Mesuré, mais sans groupe de comparaison adapté :",
+    "whyTop": "En tête parce que l’exigence est élevée et la marge grande, plus que sur les axes suivants.",
+    "requirementOf": "{{value}} sur 1",
+    "requirementSource": "Fixé par KYDON, sans source scientifique",
+    "noneRanked": "Aucun axe de ta discipline n’est situé, il n’y a donc pas d’ordre.",
+    "whyOnly": "Le seul axe de ta discipline qui est situé. Il n’y a pas encore d’ordre."
   },
   "competition": {
     "houseRule": "Règle KYDON, non vérifiée scientifiquement : Les dates de test 12, 6 et 2 semaines avant la compétition sont une proposition."

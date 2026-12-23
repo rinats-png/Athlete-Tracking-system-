@@ -7561,7 +7561,12 @@
     }
   },
   "lever": {
-    "noReference": "Gemeten, maar zonder passende vergelijkingsgroep:"
+    "noReference": "Gemeten, maar zonder passende vergelijkingsgroep:",
+    "whyTop": "Staat bovenaan omdat hier veel gevraagd wordt en er tegelijk veel ruimte naar boven is, meer dan bij de assen eronder.",
+    "requirementOf": "{{value}} van 1",
+    "requirementSource": "Vastgesteld door KYDON, zonder studiebron",
+    "noneRanked": "Geen as van je discipline is ingeschaald, daarom is er geen volgorde.",
+    "whyOnly": "De enige ingeschaalde as van je discipline. Er is nog geen volgorde."
   },
   "competition": {
     "houseRule": "KYDON-regel, niet wetenschappelijk getoetst: De testmomenten 12, 6 en 2 weken voor de wedstrijd zijn een voorstel."

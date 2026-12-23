@@ -7561,7 +7561,12 @@
     }
   },
   "lever": {
-    "noReference": "Målt, men uten passende sammenligningsgruppe:"
+    "noReference": "Målt, men uten passende sammenligningsgruppe:",
+    "whyTop": "Står øverst fordi kravet er høyt og det samtidig er mye rom oppover, mer enn på aksene under.",
+    "requirementOf": "{{value}} av 1",
+    "requirementSource": "Fastsatt av KYDON, uten studiekilde",
+    "noneRanked": "Ingen akse i disiplinen din er plassert, derfor finnes det ingen rekkefølge.",
+    "whyOnly": "Den eneste plasserte aksen i disiplinen din. Det finnes ingen rekkefølge ennå."
   },
   "competition": {
     "houseRule": "KYDON-regel, ikke vitenskapelig vurdert: Testdatoene 12, 6 og 2 uker før konkurransen er et forslag."

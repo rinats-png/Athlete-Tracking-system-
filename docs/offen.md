@@ -15,6 +15,8 @@ Netz für Entwicklung und eigene Ziele, drei getrennte Schwerpunktlisten, Gruppe
 |---|---|
 | Spätere Commits von `cloud/s-design-gesamt` nachziehen | Sitzung Design |
 | Zwei Prüffälle zum Literaturwert rot seit dem neuen Messfehler-Stand | Sitzung Entwicklung und Design |
+| Hebel-Karte ohne Rangziffer und ohne «Hebel»-Zahl (P9) umgebaut: Bestätigung | Abnahme |
+| `design-system` «Demobestand: Netz oder Grund» zählt vor dem nachgeladenen Netz und ist gelegentlich rot | Sitzung Design |
 | «Wieder zu testen» ohne eigenen Abstand: Profil nennt die KYDON-Vorgabe, Ergebnis keinen Termin | Koordination |
 | Trainerliste, Export, Teilbild und Trainingsschwerpunkte zeigen ohne Einstufung weiter nichts | Koordination |
 | Die neuen Texte sind nicht muttersprachlich geprüft | Prüfung |

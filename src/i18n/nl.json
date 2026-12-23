@@ -1129,21 +1129,20 @@
   },
   "lever": {
     "title": "Eisenkloof",
-    "intro": "Waar acht weken het meest opleveren: de eis van je discipline tegenover je gemeten profiel, as voor as.",
+    "intro": "Wat je discipline vraagt, naast je gemeten niveau, as voor as.",
     "requirement": "Eis",
-    "yours": "Jij",
+    "yours": "Jouw niveau",
     "open": "open",
-    "leverValue": "Hefboom {{value}}",
     "evidence_one": "uit {{count}} meting",
     "evidence_other": "uit {{count}} metingen",
     "noDiscipline": "Zonder gekozen discipline is er geen eis om het profiel tegen af te lezen. Kies er een in je profiel.",
-    "tooFew": "Zodra één as van je discipline is gedekt, toont dit waar de tijd thuishoort.",
+    "tooFew": "Zodra een as van je discipline is ingeschaald, staat die hier.",
     "unmeasured": "Nog niet gemeten — de grootste onbekende, geen bevinding:",
     "pending": "Hiervoor heeft KYDON nog geen meetwaarde:",
     "unweighted": "Metrische assen zonder eisniveau, dus niet gerangschikt:",
-    "where": "De app zegt waar de tijd thuishoort. Wat je daar doet, is jouw beslissing — met je trainer.",
-    "all": "Volledige rangschikking",
-    "method": "Hefboom = eisniveau van de discipline (0–1, een standaardwaarde van deze app, geen literatuurwaarde) × ruimte (100 − percentiel). “Open” betekent: eis vanaf {{req}} en percentiel onder {{score}}."
+    "where": "De app toont beide naast elkaar. Wat je traint, beslis jij – met je trainer.",
+    "all": "Alle assen",
+    "method": "Volgorde: eerst de assen die de discipline sterk vraagt en waarop je percentiel laag is. Dit is een sorteerregel van KYDON zonder studiebron. ‘Open’ betekent: eis vanaf {{req}} en percentiel onder {{score}}."
   },
   "competition": {
     "title": "Je wedstrijd",

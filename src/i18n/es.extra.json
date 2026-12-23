@@ -7561,7 +7561,12 @@
     }
   },
   "lever": {
-    "noReference": "Medido, pero sin grupo de comparación adecuado:"
+    "noReference": "Medido, pero sin grupo de comparación adecuado:",
+    "whyTop": "Va primero porque aquí se exige mucho y queda mucho margen, más que en los ejes siguientes.",
+    "requirementOf": "{{value}} de 1",
+    "requirementSource": "Fijado por KYDON, sin fuente científica",
+    "noneRanked": "Ningún eje de tu disciplina tiene una posición, por eso no hay orden.",
+    "whyOnly": "El único eje de tu disciplina con una posición. Todavía no hay orden."
   },
   "competition": {
     "houseRule": "Regla de KYDON, sin revisión científica: Las fechas de test 12, 6 y 2 semanas antes de la competición son una propuesta."

@@ -7561,7 +7561,12 @@
     }
   },
   "lever": {
-    "noReference": "Uppmätt, men utan passande jämförelsegrupp:"
+    "noReference": "Uppmätt, men utan passande jämförelsegrupp:",
+    "whyTop": "Står först eftersom kravet är högt och utrymmet uppåt stort, mer än på axlarna nedanför.",
+    "requirementOf": "{{value}} av 1",
+    "requirementSource": "Fastställt av KYDON, utan studiekälla",
+    "noneRanked": "Ingen axel i din disciplin är placerad, därför finns ingen ordning.",
+    "whyOnly": "Den enda placerade axeln i din disciplin. Någon ordning finns inte än."
   },
   "competition": {
     "houseRule": "KYDON-regel, inte vetenskapligt granskad: Testdatumen 12, 6 och 2 veckor före tävlingen är ett förslag."

@@ -7561,7 +7561,12 @@
     }
   },
   "lever": {
-    "noReference": "Measured, but without a matching comparison group:"
+    "noReference": "Measured, but without a matching comparison group:",
+    "whyTop": "Listed first because demand is high here and there is also much room above, more than on the axes below.",
+    "requirementOf": "{{value}} of 1",
+    "requirementSource": "Set by KYDON, no study source",
+    "noneRanked": "No axis of your discipline has a placement, so there is no order.",
+    "whyOnly": "The only axis of your discipline with a placement. There is no order yet."
   },
   "competition": {
     "houseRule": "KYDON rule, not scientifically reviewed: The test dates 12, 6 and 2 weeks before the competition are a suggestion."
