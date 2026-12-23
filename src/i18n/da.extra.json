@@ -4913,7 +4913,10 @@
     "removalOpen": "Der kan stadig ligge helbredsrelaterede oplysninger i din konto. KYDON fjerner dem ved næste synkronisering og prøver igen, indtil serveren bekræfter det.",
     "removalTeam": "Der kan stadig ligge helbredsrelaterede oplysninger i din egen konto. KYDON fjerner dem, så snart denne enhed igen arbejder med dine egne data i stedet for holdets.",
     "unsentDeleted_one": "{{name}} blev slettet på en anden enhed og fjernet her den {{date}}. Én post fandtes kun på denne enhed. Gem den som fil, hvis du vil beholde den.",
-    "unsentDeleted_other": "{{name}} blev slettet på en anden enhed og fjernet her den {{date}}. {{count}} poster fandtes kun på denne enhed. Gem dem som fil, hvis du vil beholde dem."
+    "unsentDeleted_other": "{{name}} blev slettet på en anden enhed og fjernet her den {{date}}. {{count}} poster fandtes kun på denne enhed. Gem dem som fil, hvis du vil beholde dem.",
+    "unsentFor": "Til: {{names}}",
+    "unsentForMore_one": "Til: {{names}} og én person mere",
+    "unsentForMore_other": "Til: {{names}} og {{count}} personer mere"
   },
   "sensitiveConsent": {
     "title": "Synkronisér helbredsrelaterede oplysninger",

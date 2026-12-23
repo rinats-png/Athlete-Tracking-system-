@@ -4913,7 +4913,10 @@
     "removalOpen": "Your account may still hold health-related data. KYDON removes it with the next sync and keeps trying until the server confirms it.",
     "removalTeam": "Your own account may still hold health-related data. KYDON removes it as soon as this device works with your own data again instead of your team’s.",
     "unsentDeleted_one": "{{name}} was deleted on another device and removed here on {{date}}. One entry existed only on this device. Save it as a file if you want to keep it.",
-    "unsentDeleted_other": "{{name}} was deleted on another device and removed here on {{date}}. {{count}} entries existed only on this device. Save them as a file if you want to keep them."
+    "unsentDeleted_other": "{{name}} was deleted on another device and removed here on {{date}}. {{count}} entries existed only on this device. Save them as a file if you want to keep them.",
+    "unsentFor": "For: {{names}}",
+    "unsentForMore_one": "For: {{names}} and one more person",
+    "unsentForMore_other": "For: {{names}} and {{count}} more people"
   },
   "sensitiveConsent": {
     "title": "Sync health-related details",

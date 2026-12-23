@@ -4913,7 +4913,10 @@
     "removalOpen": "In deinem Konto können noch gesundheitsnahe Angaben liegen. KYDON entfernt sie beim nächsten Abgleich und versucht es weiter, bis der Server es bestätigt.",
     "removalTeam": "In deinem eigenen Konto können noch gesundheitsnahe Angaben liegen. KYDON entfernt sie, sobald dieses Gerät wieder mit deinen eigenen Daten arbeitet statt mit denen deines Teams.",
     "unsentDeleted_one": "{{name}} wurde auf einem anderen Gerät gelöscht und am {{date}} auch hier entfernt. Ein Eintrag stand nur auf diesem Gerät. Speichere ihn als Datei, wenn du ihn behalten willst.",
-    "unsentDeleted_other": "{{name}} wurde auf einem anderen Gerät gelöscht und am {{date}} auch hier entfernt. {{count}} Einträge standen nur auf diesem Gerät. Speichere sie als Datei, wenn du sie behalten willst."
+    "unsentDeleted_other": "{{name}} wurde auf einem anderen Gerät gelöscht und am {{date}} auch hier entfernt. {{count}} Einträge standen nur auf diesem Gerät. Speichere sie als Datei, wenn du sie behalten willst.",
+    "unsentFor": "Für: {{names}}",
+    "unsentForMore_one": "Für: {{names}} und eine weitere Person",
+    "unsentForMore_other": "Für: {{names}} und {{count}} weitere Personen"
   },
   "sensitiveConsent": {
     "title": "Gesundheitsnahe Angaben abgleichen",

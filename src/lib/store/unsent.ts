@@ -27,6 +27,8 @@ export interface UnsentCopy {
    * `gone`: eingetragen für jemanden, der auf einem anderen Gerät schon gelöscht war.
    */
   kind?: 'store' | 'entered' | 'gone'
+  /** Für wen die Einträge sind: die ersten Namen, und wie viele Personen es noch sind. */
+  who?: { names: string[]; more: number }
 }
 
 export const UNSENT_KEY = `${STORAGE_PREFIX}unsent.v1`
@@ -58,9 +60,15 @@ function writeList(change: (list: UnsentCopy[]) => UnsentCopy[]): boolean {
   }
 }
 
+/** Drei Namen genügen zum Wiedererkennen. */
+function whoIn(data: StoredData): UnsentCopy['who'] {
+  const names = data.athletes.map((a) => (a.name || a.profile.firstName || '').trim()).filter(Boolean)
+  return names.length > 0 ? { names: names.slice(0, 3), more: Math.max(0, data.athletes.length - 3) } : undefined
+}
+
 /** Erst der Inhalt, dann der Eintrag. `false`: nicht gesichert — dann darf der Bestand nicht geräumt werden. */
 export async function keepUnsent(copy: UnsentCopy, data: StoredData): Promise<boolean> {
-  return (await writeSnapshot(unsentSlot(copy.at), data)) && writeList((list) => [...list.filter((c) => c.at !== copy.at), copy])
+  return (await writeSnapshot(unsentSlot(copy.at), data)) && writeList((list) => [...list.filter((c) => c.at !== copy.at), { ...copy, who: whoIn(data) }])
 }
 
 export const unsentData = (at: string): Promise<StoredData | null> => readSnapshot<StoredData>(unsentSlot(at))

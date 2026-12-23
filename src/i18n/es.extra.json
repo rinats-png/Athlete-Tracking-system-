@@ -4913,7 +4913,10 @@
     "removalOpen": "En tu cuenta puede haber todavía datos relacionados con la salud. KYDON los elimina en la próxima sincronización y sigue intentándolo hasta que el servidor lo confirme.",
     "removalTeam": "En tu propia cuenta puede haber todavía datos relacionados con la salud. KYDON los elimina en cuanto este dispositivo vuelva a trabajar con tus propios datos y no con los de tu equipo.",
     "unsentDeleted_one": "{{name}} se eliminó en otro dispositivo y se quitó de aquí el {{date}}. Una entrada solo estaba en este dispositivo. Guárdala como archivo si quieres conservarla.",
-    "unsentDeleted_other": "{{name}} se eliminó en otro dispositivo y se quitó de aquí el {{date}}. {{count}} entradas solo estaban en este dispositivo. Guárdalas como archivo si quieres conservarlas."
+    "unsentDeleted_other": "{{name}} se eliminó en otro dispositivo y se quitó de aquí el {{date}}. {{count}} entradas solo estaban en este dispositivo. Guárdalas como archivo si quieres conservarlas.",
+    "unsentFor": "Para: {{names}}",
+    "unsentForMore_one": "Para: {{names}} y una persona más",
+    "unsentForMore_other": "Para: {{names}} y {{count}} personas más"
   },
   "sensitiveConsent": {
     "title": "Sincronizar datos relacionados con la salud",
