@@ -544,7 +544,18 @@
     "typedValue": "Inskrivet: {{value}}",
     "openElsewhere_one": "I ”{{day}}” finns fortfarande {{count}} inmatning som inte har sparats.",
     "openElsewhere_other": "I ”{{day}}” finns fortfarande {{count}} inmatningar som inte har sparats.",
-    "openElsewhereGo": "Gå till ”{{day}}”"
+    "openElsewhereGo": "Gå till ”{{day}}”",
+    "lostDeleted": "Den här testdagen har raderats.",
+    "lostChanged": "Den här testdagen har inte längre den här stationen på det här datumet.",
+    "lostHint": "Fortfarande öppet, inget av detta är sparat:",
+    "lostKeep": "Behåll utan testdag",
+    "lostGo": "Fortsätt utan testdag",
+    "lostOpen": "Öppna utan testdag",
+    "lostDiscard": "Släng inmatningar",
+    "lostDiscardAsk": "Slänga de öppna inmatningarna från den här testdagen?",
+    "withoutDay": "Utan testdag",
+    "openElsewhereMore_one": "Plus {{count}} utkast till.",
+    "openElsewhereMore_other": "Plus {{count}} utkast till."
   },
   "coachDash": {
     "intro": "En rad per atlet, sorterad efter vem som behöver uppmärksamhet. Listan ska styra arbetet, inte alfabetet.",

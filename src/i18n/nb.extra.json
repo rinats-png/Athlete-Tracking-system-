@@ -544,7 +544,18 @@
     "typedValue": "Tastet inn: {{value}}",
     "openElsewhere_one": "I «{{day}}» ligger det fortsatt {{count}} inntasting som ikke er lagret.",
     "openElsewhere_other": "I «{{day}}» ligger det fortsatt {{count}} inntastinger som ikke er lagret.",
-    "openElsewhereGo": "Gå til «{{day}}»"
+    "openElsewhereGo": "Gå til «{{day}}»",
+    "lostDeleted": "Denne testdagen er slettet.",
+    "lostChanged": "Denne testdagen har ikke lenger denne stasjonen på denne datoen.",
+    "lostHint": "Fortsatt åpent, ingenting av dette er lagret:",
+    "lostKeep": "Behold uten testdag",
+    "lostGo": "Fortsett uten testdag",
+    "lostOpen": "Åpne uten testdag",
+    "lostDiscard": "Forkast inntastinger",
+    "lostDiscardAsk": "Forkaste de åpne inntastingene fra denne testdagen?",
+    "withoutDay": "Uten testdag",
+    "openElsewhereMore_one": "Pluss {{count}} utkast til.",
+    "openElsewhereMore_other": "Pluss {{count}} utkast til."
   },
   "coachDash": {
     "intro": "Én rad per utøver, sortert etter hvem som trenger oppmerksomhet. Listen skal styre arbeidet, ikke alfabetet.",

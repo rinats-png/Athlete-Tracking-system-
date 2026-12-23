@@ -544,7 +544,18 @@
     "typedValue": "Indtastet: {{value}}",
     "openElsewhere_one": "I »{{day}}« ligger der stadig {{count}} indtastning, der ikke er gemt.",
     "openElsewhere_other": "I »{{day}}« ligger der stadig {{count}} indtastninger, der ikke er gemt.",
-    "openElsewhereGo": "Gå til »{{day}}«"
+    "openElsewhereGo": "Gå til »{{day}}«",
+    "lostDeleted": "Denne testdag er slettet.",
+    "lostChanged": "Denne testdag har ikke længere denne station på denne dato.",
+    "lostHint": "Stadig åbent, intet af det er gemt:",
+    "lostKeep": "Behold uden testdag",
+    "lostGo": "Fortsæt uden testdag",
+    "lostOpen": "Åbn uden testdag",
+    "lostDiscard": "Kassér indtastninger",
+    "lostDiscardAsk": "Kassér de åbne indtastninger fra denne testdag?",
+    "withoutDay": "Uden testdag",
+    "openElsewhereMore_one": "Plus {{count}} kladde mere.",
+    "openElsewhereMore_other": "Plus {{count}} kladder mere."
   },
   "coachDash": {
     "intro": "Én række pr. atlet, sorteret efter hvem der kræver opmærksomhed. Listen skal sætte arbejdet, ikke alfabetet.",

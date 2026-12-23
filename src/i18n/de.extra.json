@@ -544,7 +544,18 @@
     "typedValue": "Eingetippt: {{value}}",
     "openElsewhere_one": "In «{{day}}» liegt noch {{count}} ungespeicherte Eingabe.",
     "openElsewhere_other": "In «{{day}}» liegen noch {{count}} ungespeicherte Eingaben.",
-    "openElsewhereGo": "Zu «{{day}}»"
+    "openElsewhereGo": "Zu «{{day}}»",
+    "lostDeleted": "Dieser Testtag wurde gelöscht.",
+    "lostChanged": "Dieser Testtag hat diese Station an diesem Datum nicht mehr.",
+    "lostHint": "Noch offen, nichts davon ist gespeichert:",
+    "lostKeep": "Ohne Testtag übernehmen",
+    "lostGo": "Ohne Testtag weitermachen",
+    "lostOpen": "Ohne Testtag öffnen",
+    "lostDiscard": "Eingaben verwerfen",
+    "lostDiscardAsk": "Die offenen Eingaben dieses Testtags verwerfen?",
+    "withoutDay": "Ohne Testtag",
+    "openElsewhereMore_one": "Dazu {{count}} weiterer Entwurf.",
+    "openElsewhereMore_other": "Dazu {{count}} weitere Entwürfe."
   },
   "coachDash": {
     "intro": "Eine Zeile je Athlet, sortiert nach Aufmerksamkeitsbedarf. Die Liste soll die Arbeit vorgeben, nicht das Alphabet.",
