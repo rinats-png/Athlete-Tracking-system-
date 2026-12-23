@@ -753,3 +753,34 @@ Handzeit und «ohne Angabe» gemischt. Fälle: `tests/abnahme-verfahren-trainer.
 **Berichtigung:** Zu `cloud/b-bewertung` hatte ich WebKit «vollständig» gemeldet. Der Teil «Neuladen ohne Netz» war dort im Prüffall ausgenommen und lief nicht.
 Er ist jetzt ohne Ausnahme nachgeholt: WebKit und Firefox je 5 von 5 (Lauf 51318949092). Am Urteil ändert sich nichts. Voraussetzung ist, dass die erste
 Einrichtung des Service Workers nicht durch Neuladen unterbrochen wird; dieser bekannte Fall in WebKit bleibt offen (siehe 07:25 UTC), ebenso die Prüfung am iPhone.
+
+## Stand 23.12., 12:00 UTC: BW-7 bis BW-9 und TG-1 behoben, Handprüfung bringt drei neue Mängel
+
+### `cloud/b-entwicklung` `14fec752`: Ja zur Übernahme, sobald Firefox und WebKit durch sind (Lauf 51325745575)
+
+| Mangel | Ergebnis |
+|---|---|
+| BW-7 (B16) | **behoben.** Bei allen 161 Tests steht ein eigener Satz am Ergebnis, bei erster und fünfter Messung, in 8 Sprachen übersetzt. Ob die Sätze fachlich stimmen, prüft die Wissenschaft; der Katalog nennt dafür keine Quelle |
+| BW-8 (B13) | **behoben.** Der Grund steht genau einmal da, bei erster und fünfter Messung, ohne leere Skala und ohne leere Karte. Fehlen Geschlecht und Alter, sagt die Seite das |
+| BW-9 (B21) | **behoben.** «KYDON-Vorgabe: alle 42 Tage – nicht wissenschaftlich belegt, änderbar». Ein eigener Abstand steht als eigener da, mit demselben Termin wie bei den Erinnerungen |
+
+Mein Fall zu B21 hatte eine Zahl verlangt, obwohl das Kriterium auch «kein belegter Abstand» zulässt. Er ist berichtigt. Gegenproben: fünf eingebaute Fehler, alle zugehörigen Fälle rot.
+Chromium: 40 von 41 grün, der rote Fall ist BW-10. 320 px, hell und dunkel, 44 px.
+
+### Handprüfung: jetzt 20 von 20 Tests
+
+Diese 15 mit realistischen Werten, ganze Ergebnisseite gelesen: Griffkraft, Kniebeuge 1RM, Countermovement Jump, Spiroergometrie, Bronco, Wingate, SJFT, Ruffier-Dickson, 30-15 IFT, Herzfrequenzdrift, Drop Jump, Critical Speed, Einbeinsprung, Einfachreaktion, CSS.
+Die acht Fragen sind überall beantwortet oder mit Grund verneint. Keine Note, keine Diagnose, keine Vorhersage. Drei Mängel, alle älter als dieser Zweig:
+
+| Nr. | Schwere | Mangel | Nachstellen |
+|---|---|---|---|
+| BW-11 | mittel, falsche Aussage | An der Spiroergometrie steht: «Die geschätzte Sauerstoffaufnahme … Aus einem Feldtest … nicht gemessen — ein Laborwert wäre ein anderer.» Es **ist** der Laborwert | Spiroergometrie, 52 ml/kg/min, Ergebnis öffnen |
+| BW-12 | mittel | Abgeleitete Werte stehen ohne Einheit und immer mit zwei Nachkommastellen: «Seitenunterschied Griffkraft 10,20», «Spitzenleistung 3.875,60», «Würfe gesamt 27,00» | Griffkraft 49 und 44 kg |
+| BW-13 | gering | Der grosse Wert ist gröber gerundet als alles darunter: «12 Index», in der Tabelle 12,26, Unterschied −1,22 zu 13,5. Ebenso CSS «98» gegen 97,50 | SJFT 27 Würfe, Puls 181 und 150 |
+| BW-10 | gering | Der Termin der Wiederholung nimmt den Tag aus der Weltzeit und liegt bei Messungen am Abend (Amerika) oder kurz nach Mitternacht (Europa) einen Tag daneben. Im Ergebnis neu durch `14fec752`, bei den Erinnerungen älter | Zeitzone New York, Messung 1. Juli 21 Uhr, Abstand 42 Tage: 13. statt 12. August |
+
+**A18 bleibt nicht abnahmefähig** wegen BW-11 und BW-12. Fälle: `cloud/s-abnahme-bewertung` `1f5fb743`.
+
+### TG-1 behoben, `cloud/b-trainer-verlauf` `1e159829`
+
+Ein fallender Test wird genannt («Verlauf fällt: 30 m Sprint»), zwei werden gezählt. 8 Sprachen, 320 px. Auf dem alten Stand sind alle acht Fälle rot. Firefox und WebKit im selben Lauf 51325745575, Ergebnis steht aus.
