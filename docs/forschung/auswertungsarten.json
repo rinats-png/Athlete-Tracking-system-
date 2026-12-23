@@ -77,13 +77,11 @@
       "strength_10rm",
       "multiple_jump_test"
     ],
-    "Entscheid des Betreibers: Genügt ein Hinweis auf die Abweichung?": [
+    "Bedingung der Quelle in der App abfragen, bis dahin kein Vergleich": [
       "farmers_carry",
       "pull_up_max_reps",
-      "vertical_jump_reach",
       "judogi_chin_up_reps",
-      "shuttle_5x5m",
-      "seated_med_ball_throw"
+      "shuttle_5x5m"
     ],
     "Variante oder Angabe in der App festlegen": [
       "sprint_10m",
@@ -124,16 +122,81 @@
     "strength_10rm": "Die App legt nicht fest, wie man sich an das Gewicht herantastet. Der Betreiber entscheidet über die Anleitung, bis dahin kein Vergleich",
     "multiple_jump_test": "Die Quelle wertet den besten von drei Durchgängen, die App einen. Der Betreiber entscheidet über die Anleitung, bis dahin kein Vergleich",
     "farmers_carry": "In der Quelle der letzte von acht Tests, unter anderem nach einem Lauf bis zum Abbruch. Der Betreiber entscheidet, die Gegenlesung empfiehlt: kein Vergleich",
-    "pull_up_max_reps": "In der Quelle an einem Balken gezogen. Der Betreiber entscheidet, ob ein sichtbarer Hinweis genügt",
-    "vertical_jump_reach": "Die Quelle nennt weder Versuchszahl noch Wertung. Der Betreiber entscheidet, ob ein sichtbarer Hinweis genügt",
-    "judogi_chin_up_reps": "Die Quelle zählt bei grösster Beugung im Ellbogen, die App mit dem Kinn über der Griffhöhe. Der Betreiber entscheidet, ob ein sichtbarer Hinweis genügt",
-    "shuttle_5x5m": "Die Quelle beschreibt die Zeitnahme nicht. Der Betreiber entscheidet, ob ein sichtbarer Hinweis genügt",
-    "seated_med_ball_throw": "Die Quelle beschreibt die Beinhaltung nicht. Der Betreiber entscheidet, ob ein sichtbarer Hinweis genügt",
     "illinois_agility": "237 Männer einer US-Feuerwehr, Stoppuhr ab der ersten Bewegung; die App legt den Zeitstart nicht fest. Nur als eigene Variante und nur für Männer",
     "mcgill_flexor_endurance": "51 Frauen in den Rohdaten; die Füsse waren laut Abbildung frei, in der App sind sie fixiert. Nur als eigene Variante",
     "shuttle_5_10_5": "Nutzbar wären nur 80 Jungen aus dem Eishockey; der Frauenwert gehört zu einer Teilgruppe und bleibt draussen. Den Linienabstand schreibt die Quelle nicht aus"
   },
   "orientierung_vorbehalt": {
-    "inverted_row_max_reps": "Von der Gegenprüfung nicht bestätigt: nur die Kurzfassung war zugänglich"
+    "inverted_row_max_reps": "Von der Gegenprüfung nicht bestätigt: nur die Kurzfassung war zugänglich",
+    "vertical_jump_reach": "Zahl der Versuche, Wertung und Armschwung nennt die Quelle nicht",
+    "seated_med_ball_throw": "In der Quelle zwei Versuche statt drei, am Vergleich gekennzeichnet; Beinstellung und Messpunkt nennt sie nicht"
+  },
+  "quelle_bedingungen": {
+    "vertical_jump_reach": [
+      {
+        "bedingung": "Sprunghöhe als Differenz zur Reichhöhe",
+        "durch": "methods"
+      },
+      {
+        "bedingung": "aus dem Stand",
+        "durch": "values.takeOff"
+      }
+    ],
+    "pull_up_max_reps": [
+      {
+        "bedingung": "Obergriff",
+        "durch": "values.pullGrip"
+      },
+      {
+        "bedingung": "aus gestreckten Armen",
+        "durch": "anleitung"
+      },
+      {
+        "bedingung": "gewölbter Balken statt Stange",
+        "durch": null
+      }
+    ],
+    "judogi_chin_up_reps": [
+      {
+        "bedingung": "Wettkampfniveau",
+        "durch": "performanceLevels"
+      },
+      {
+        "bedingung": "Zählung bei grösster Beugung im Ellbogen, nicht mit dem Kinn über der Griffhöhe",
+        "durch": null
+      }
+    ],
+    "shuttle_5x5m": [
+      {
+        "bedingung": "beide Füsse über die Linie",
+        "durch": "values.lineRule"
+      },
+      {
+        "bedingung": "in der Halle",
+        "durch": null
+      },
+      {
+        "bedingung": "der schnellere von zwei Läufen, in der App drei Versuche",
+        "durch": "hinweis"
+      }
+    ],
+    "seated_med_ball_throw": [
+      {
+        "bedingung": "Ball 2 kg",
+        "durch": "values.ballKg"
+      },
+      {
+        "bedingung": "Auswahlniveau",
+        "durch": "performanceLevels"
+      },
+      {
+        "bedingung": "Rücken an der Wand",
+        "durch": "anleitung"
+      },
+      {
+        "bedingung": "bester von zwei Versuchen, in der App drei",
+        "durch": "hinweis"
+      }
+    ]
   }
 }
