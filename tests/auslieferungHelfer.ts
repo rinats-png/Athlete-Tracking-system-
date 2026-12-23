@@ -109,7 +109,9 @@ export async function oeffne(page: Page, opts: { demo?: boolean } = {}) {
     localStorage.setItem('kydon.data.v1', JSON.stringify(store))
   }, { store: seeded, account: SEEDED_ACCOUNT, session: stubSession() })
   await page.reload({ waitUntil: 'domcontentloaded' })
-  await page.getByRole('button', { name: opts.demo ? /Demo ansehen/ : /Eigenen Bestand anlegen/ }).click()
+  const knopf = page.getByRole('button', { name: opts.demo ? /Demo ansehen/ : /Eigenen Bestand anlegen/ })
+  await knopf.click()
+  await knopf.waitFor({ state: 'detached' })
   await page.getByRole('heading', { level: 1 }).first().waitFor()
 }
 
