@@ -1,0 +1,13 @@
+{
+ "schluessel": "c20cf38f3f13b6c91873",
+ "commit": "6449b0e0",
+ "baum": "9c4cacc34fd8edc3",
+ "projekt": "phone",
+ "tests": "abnahme-methodenklassen-dritte.spec.ts:200",
+ "umwelt": [],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "neuWeil": "Wiederholung",
+ "status": "läuft",
+ "am": "2026-12-23T17:54Z"
+}
