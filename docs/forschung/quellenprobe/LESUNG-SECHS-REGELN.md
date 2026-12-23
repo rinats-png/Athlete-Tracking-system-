@@ -177,3 +177,4 @@ Der erste Vorschlag dort, die gelesenen Angaben erst nach dieser Gegenprüfung a
 - Spannweite von Last und Wiederholungen bei Ralston ergänzt (durch den Vergleich, an der Quelle bestätigt).
 - Bei der ersten Fassung war ein Teil der Ergebnistabelle von Ralston noch ungelesen. Nachgeholt, kein Urteil ändert sich.
 - Taper im 10-km-Plan −65 statt −66 %, Bezug genannt. «Klar» bei den Verteilungen gestrichen. Vorschlag 3 neu gefasst.
+- Ruhiger Anteil im 5-km-Plan inzwischen genau gerechnet, und HYROX Performance führt TS22 an einer Schwelleneinheit. Beides steht im [Vorschlag zu den Plänen](../../training/VORSCHLAG-PLANWIDERSPRUECHE.md); dessen Zahlen gelten.
