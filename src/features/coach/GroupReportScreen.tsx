@@ -114,24 +114,22 @@ export function GroupReportScreen() {
                     <tr key={axis.axisId} className="border-b border-line/60">
                       <td className="px-3 py-2">{axisLabel(axis.axisId, t, locale)}</td>
                       <td className="px-3 py-2">
-                        {isUnratedAxis(axis.axisId) ? '—' : <>
                         <span
                           className="coverage-bar mr-2 align-middle"
                           style={
                             {
-                              '--coverage': `${Math.round((axis.covered / axis.selected) * 100)}%`,
+                              '--coverage': `${Math.round(((isUnratedAxis(axis.axisId) ? axis.measured : axis.covered) / axis.selected) * 100)}%`,
                             } as React.CSSProperties
                           }
                           aria-hidden
                         />
                         <span className="readout text-[12px]">
-                          {t('compare.coverage', { covered: axis.covered, selected: axis.selected })}
+                          {t('compare.coverage', { covered: isUnratedAxis(axis.axisId) ? axis.measured : axis.covered, selected: axis.selected })}
                         </span>
-                        </>}
                       </td>
                       <td className="readout px-3 py-2">
                         {axis.median == null ? (
-                          <span className="text-[12px] text-ink-muted">{t(isUnratedAxis(axis.axisId) ? 'rating.none' : 'compare.group.noData')}</span>
+                          <span className="text-[12px] text-ink-muted">{t(isUnratedAxis(axis.axisId) && axis.measured > 0 ? 'rating.none' : 'compare.group.noData')}</span>
                         ) : (
                           num(axis.median)
                         )}

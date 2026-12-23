@@ -1096,7 +1096,7 @@
     "evidence_other": "aus {{count}} Messungen",
     "noDiscipline": "Ohne gewählte Disziplin gibt es keine Anforderung, gegen die sich das Profil lesen liesse. Wähle sie im Profil.",
     "tooFew": "Sobald eine Achse deiner Disziplin belegt ist, steht hier, wo die Zeit hingehört.",
-    "unmeasured": "Noch nicht gemessen — die grösste Unbekannte, kein Befund:",
+    "unmeasured": "Noch nicht gemessen — die grösste Unbekannte, kein Befund:", "unrated": "Gemessen, aber ohne Referenz:",
     "pending": "Dafür hat KYDON noch keinen Messwert:",
     "unweighted": "Kennzahlachsen ohne Anforderungshöhe, deshalb nicht eingereiht:",
     "where": "Die App sagt, wo die Zeit hingehört. Was dort zu tun ist, entscheidest du — mit deinem Trainer.",

@@ -1,0 +1,59 @@
+import { expect, test } from '@playwright/test'
+import { readFileSync } from 'node:fs'
+import { FORMULA_REGISTRY } from '../src/domain/formulaRegistry'
+import { validBeats } from '../src/domain/hrv'
+import { compareOnAxes } from '../src/domain/groupCompare'
+import { requirementGap } from '../src/domain/requirementGap'
+import { computeRunMetrics } from '../src/domain/runMetrics'
+import type { StoredActivity } from '../src/lib/store/localStore'
+import type { RadarAxis } from '../src/types/domain'
+
+const lauf = (day: string, distanceM: number, movingS: number) =>
+  ({ id: `${day}-${movingS}`, day, hour: 9, sport: 'run', distanceM, movingS, elapsedS: movingS, avgHr: 150, elevM: 0, name: '' }) as unknown as StoredActivity
+const sauber = Array.from({ length: 110 }, (_, i) => (i % 2 ? 1020 : 980))
+
+test('G1: falsche Schläge am Anfang verwerfen nicht die ganze Messung', () => {
+  for (const vorn of [[1000, 500, 500], [1000, 1500, 1480], [1500, 1480], [400], [1500]]) {
+    expect(validBeats([...vorn, ...sauber]).filter(Boolean).length, vorn.join()).toBeGreaterThanOrEqual(110)
+  }
+})
+
+test('G2: Wochen und Zonen zählen ab dem echten Heute', () => {
+  const acts = Array.from({ length: 60 }, (_, i) => lauf(new Date(Date.UTC(2026, 3, 1 + i)).toISOString().slice(0, 10), 10000, 3000))
+  const m = computeRunMetrics(acts, { now: '2026-12-23' })!
+  expect(m.weeks.at(-1)!.km).toBe(0)
+  expect(m.weeks.at(-1)!.start).toBe('2026-12-21')
+  expect(m.intensity.zoneMinutes.reduce((a, b) => a + b, 0)).toBe(0)
+  expect(m.acuteChronic).toBeNull()
+  expect(m.monotony).toBeNull()
+})
+
+test('F2: ein unmöglicher Lauf ist kein Rekord und wird gezählt', () => {
+  const m = computeRunMetrics([lauf('2026-12-01', 5000, 540), lauf('2026-12-02', 5000, 1500)])!
+  expect(m.records.best5k!.s).toBe(1500)
+  expect(m.unrealisticRuns).toBe(1)
+})
+
+test('F3: gemessen ohne Referenz ist nicht ungemessen', () => {
+  const achse = (axisId: string, hasData: boolean): RadarAxis => ({ axisId, dimension: 'endurance', score: null, testCount: hasData ? 1 : 0, latestPerformedAt: null, hasData })
+  const gap = requirementGap([achse('endurance', true)], null)
+  expect(gap.unmeasured.find((r) => r.axisId === 'endurance')?.measured).toBe(true)
+})
+
+test('F1: ohne Schwimmtest ist die Achse nicht gemessen', () => {
+  const person = (id: string) => ({ id, name: id, results: [], profile: { disciplineId: 'freestyle' } }) as never
+  const achse = compareOnAxes([person('a'), person('b')], 'freestyle').find((a) => a.axisId === 'swim_technique')!
+  expect(achse.scores.every((s) => s.measured === false)).toBe(true)
+  expect(achse.measured).toBe(0)
+})
+
+test('G3: jeder Registereintrag hat Texte in allen sieben Sprachen', () => {
+  for (const lang of ['da', 'en', 'es', 'fr', 'nb', 'nl', 'sv']) {
+    const texte = JSON.parse(readFileSync(`src/i18n/${lang}.extra.json`, 'utf8')).formulaText
+    const fehlt = FORMULA_REGISTRY.filter((f) => !texte[f.metricKey]?.formula || !texte[f.metricKey]?.note || (f.reference && !texte[f.metricKey]?.reference))
+    expect(fehlt.map((f) => f.metricKey), lang).toEqual([])
+  }
+  // Deutsch steht doppelt (Register und Wörterbuch): beide müssen übereinstimmen.
+  const de = JSON.parse(readFileSync('src/i18n/de.extra.json', 'utf8')).formulaText
+  for (const f of FORMULA_REGISTRY) expect(de[f.metricKey]?.note ?? f.note, f.metricKey).toBe(f.note)
+})
