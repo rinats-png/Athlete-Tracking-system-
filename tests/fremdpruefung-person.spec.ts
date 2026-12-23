@@ -85,6 +85,7 @@ for (const zuerst of ['die Dokumente', 'die Gesundheitsschicht'] as const) {
     a.removeAthlete('b2')
     await both(a)
     verfall(server)
+    b.lagAus(91)
     const spaet = await b.neuGeladen()
     if (zuerst === 'die Gesundheitsschicht') await health(spaet)
     await docs(spaet)

@@ -117,7 +117,10 @@ for (const weg of [false, true])
     b.edit('u-anna', (x) => ({ workouts: [...x.workouts, workout('neu', 'Ungesendet')] }))
     a.removeAthlete('u-anna')
     await a.sync()
-    if (weg) entfernt(server)
+    if (weg) {
+      entfernt(server)
+      b.lagAus(91)
+    }
     for (const d of [b, a, b]) await d.sync()
     expect(server.documents.filter((d) => d.athlete_id === 'u-anna' && !d.deleted_at), 'im Konto bleibt sie gelöscht').toEqual([])
     const irgendwo = JSON.stringify([...b.ablage.values()]) + JSON.stringify(b.data) + JSON.stringify(b.conflicts)

@@ -257,6 +257,12 @@ export class Geraet {
     return (ref.d = new Geraet(server, user, speicher, ablage, fenster, k, seite, eigen))
   }
 
+  /** Das Gerät lag so lange aus. Der Abgleich liest den Abstand an seinem letzten fertigen Lauf ab. */
+  lagAus(tage: number) {
+    const stand = JSON.parse(this.speicher.getItem('kydon.sync.v1')!)
+    this.speicher.setItem('kydon.sync.v1', JSON.stringify({ ...stand, lastSyncedAt: new Date(Date.now() - tage * 86_400_000).toISOString() }))
+  }
+
   /** Seite neu geladen: derselbe Gerätespeicher, neuer Lauf. */
   neuGeladen(): Promise<Geraet> {
     return Geraet.neu(this.server, null, this.user, this)

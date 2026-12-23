@@ -7,8 +7,6 @@ import { filledStore } from './syncServer'
  * (halbe Löschung). Die Löschung steht der Reihe nach vor jeder Anfrage des Laufs. Das Gerät leert sich nie, und
  * nach «Konto weiter nutzen» bringt es alles zurück.
  */
-const HOUR = 3_600_000
-
 async function paar(ohneB: boolean) {
   const server = new KernServer()
   server.ohneB = ohneB
@@ -77,8 +75,7 @@ test('Gegenprobe: 90 Tage weg, die Person ist dort gelöscht und geräumt: sie g
   server.purgedThrough = server.revision
   server.documents = server.documents.filter((d) => d.athlete_id !== 'p2')
   server.series = server.series.filter((r) => r.athlete_id !== 'p2')
-  const stand = JSON.parse(b.speicher.getItem('kydon.sync.v1')!)
-  b.speicher.setItem('kydon.sync.v1', JSON.stringify({ ...stand, lastSyncedAt: new Date(Date.now() - 91 * 24 * HOUR).toISOString() }))
+  b.lagAus(91)
   await b.sync()
   await b.sync()
   expect(b.athlete('p2')).toBeFalsy()
