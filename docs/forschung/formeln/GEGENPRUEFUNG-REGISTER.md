@@ -423,3 +423,95 @@ Das Sportmodul zeigt den Testnamen statt der Kennung und «%» hinter Prozentwer
 ### Läufe
 
 Typprüfung und Sprachprüfung (sieben Sprachen) ohne Fehler. 21 Prüfdateien, 630 Fälle wie erwartet, darunter die als bekannter Mangel geführten. Das Urteil je Schlüssel steht in Teil G.
+
+## Teil G: Abschluss Paket 1 und 2, Stand 45e5f6ee
+
+Eigener Bau, eigene Rechenfälle, Bildschirm bei 320 px mit erfundenen Daten. Der Diff seit 583fe693 berührt D1 bis D5 nicht; Teil F gilt weiter.
+
+**Ergebnis: Der Zweig ist als Ganzes noch nicht freigabereif.** Offen sind F1, F3 und G1 bis G4.
+
+### Stand E1–E9
+
+| Punkt | Stand | Beleg |
+|---|---|---|
+| E1 Marathon zu schnell | behoben | Hinweis mit Vickers & Vertosick unter der Prognose, in acht Sprachen gesehen |
+| E2 zwei verschiedene Läufe | behoben | derselbe Hinweis nennt beide Quellen der Spanne |
+| E3 Heute | **teilweise** | Alter des Laufs, VDOT-Frist und Formkurve stimmen; andere Karten zählen weiter ab der letzten Einheit (G2) |
+| E4 Form ab dem ersten Lauf | behoben, Frist nicht offengelegt (G4) | 27 Tage Verlauf: keine Form; 28 Tage: Form −7,0. Bei einem einzigen Lauf fehlt die Karte ohne Erklärung. |
+| E5 alter Schwellenpuls | behoben | Lauf von vor fünf Jahren: Schwellenpuls «nicht ableitbar». 364 Tage zählen, 365 nicht. |
+| E6 Zonen | in der Rechnung behoben | 83 Tage zählen, 84 nicht; gezählt ab der letzten Einheit (G2) |
+| E7 Pausen | behoben | Text nennt die echten Ausschlüsse und sagt, dass Pausen nicht erkannt werden |
+| E8 Check-in am Morgen | behoben | Bildschirm: 420–700 g ohne und mit Check-in |
+| E9 falscher erster Schlag | **teilweise** | 400 oder 1500 ms am Anfang: jetzt 40 ms statt verworfen; neuer Fehler in G1 |
+
+**E3 mit 30 Tagen Pause.** Der VDOT-Lauf heisst «30 Tage alt». Zahl und Kurve der Form widersprechen sich nicht: beide enden am 23. November bei 0, der Stand steht darunter, in acht Sprachen gesehen. Die Karte zeigt «Ausgewogen» weiter gross und den Stand nur im Kleingedruckten; das ist kein Hindernis.
+
+**Gegenprobe der Prüffälle.** Gegen die vier Rechendateien von 583fe693 sind E3, E4, E5, E8 und E9 alle rot, auf 45e5f6ee grün.
+
+**Alte HRV-Werte.** Sie bleiben unverändert: keine Migration, sechs Altwerte vor und nach dem Laden gleich. Gekennzeichnet sind sie nicht; ein Eintrag speichert keine Rechenfassung, und die Bandbreite nimmt alte und neue zusammen. Die Zahlen sind vergleichbar: In 69 985 zufälligen Messreihen, die beide Fassungen annahmen, wichen 148 ab, in den vier ausgegebenen Beispielen um höchstens gut 1 %. Kein Hindernis.
+
+**Die drei Fristen.** Keine ist belegt, alle sind Festlegungen der App.
+
+| Frist | Als eigene Setzung gekennzeichnet? |
+|---|---|
+| 365 Tage, Schwellenpuls | ja, im Register und im Profil |
+| 84 Tage, Zonen | nein; der Bildschirm sagt «12 Wochen», das Register nennt keine Frist |
+| 28 Tage, Form | nein; nur im Code-Kommentar |
+
+### Hindernisse
+
+**G1. Rückschritt bei zwei Fehlschlägen nach einem richtigen ersten Schlag (`hrv_rmssd_ms`).** Neu gilt der erste Schlag als falsch, wenn die zwei folgenden einander bestätigen. Sind gerade diese zwei falsch, werden sie zum Bezug und die ganze Messung fällt weg. Beispiel: 1000, 500, 500 ms, danach 110 saubere Schläge; das ist das Muster eines doppelt gezählten Schlags. Die alte Fassung ergab 40 ms bei 1,8 % verworfen, die neue verwirft 98,2 % und meldet «zu kurz». Ebenso bei 1000, 1500, 1480. Zwei falsche Schläge ganz am Anfang (1500, 1480) verwerfen weiterhin alles. Vorschlag: den ersten Bezug aus dem Median der ersten Schläge bilden, etwa der ersten fünf.
+
+**G2. «Diese Woche» und «letzte 12 Wochen» zählen ab der letzten Einheit (`run_intensity_rules`; E3 nicht zu Ende geführt).** Nach 200 Tagen Pause zeigt der Laufbildschirm am 23. Dezember «Diese Woche 86 %», «Letzte 6 Wochen 6/6», «Letzte 7 Tage gegen die 4 Wochen davor: 1,14» und «Verteilung der letzten 12 Wochen» aus Läufen bis zum 6. Juni. Einen Stand nennt nur die Formkarte. Kleinste Lösung: ab dem echten Heute zählen oder den Stand auch dort nennen.
+
+**G3. Registertexte erscheinen deutsch in fremdsprachiger Oberfläche (Regel 10).** Betroffen sind `run_load`, `run_threshold_hr`, `run_pace_same_hr`, `run_intensity_rules` und `fuel_load_level`. Das Profil listet sie unter den vorläufigen Formeln auf; auf Französisch stehen Formel und Notiz auf Deutsch. Der neue Satz zu den 365 Tagen gehört dazu. Bestand schon vor diesem Stand.
+
+**G4. Frist von 28 Tagen nirgends genannt (`run_form_banister`).** Weder Register noch Bildschirm sagen, dass es die Form erst ab 28 Tagen gibt. Ein Satz im Register und ein Hinweis anstelle der fehlenden Karte genügen. Für die 84 Tage fehlt derselbe Satz im Register.
+
+### «Kleineres» aus Teil E
+
+| Punkt | Einstufung |
+|---|---|
+| `sweat_rate_l_per_h`: Richtung des Urinfehlers, Baker als Quelle, Auflösung der Waage | kein Hindernis, Ergänzung empfohlen |
+| `intra_carbs_g_per_h`: Spanne auch für Krafteinheiten | kein Hindernis, Einschränkung im Register empfohlen |
+| `run_race_riegel`: Sprung am 40. Geburtstag | kein Hindernis |
+| `run_load`: Einheit ohne Zeit zählt als Last 0 und nicht als geschätzt | kein Hindernis |
+| fehlende übersetzte Registertexte | **Hindernis** für die fünf im Profil gezeigten Schlüssel (G3); für die übrigen fünf keines, solange sie nirgends erscheinen |
+
+Neu und kein Hindernis: Eine kurze Einheit am Morgen senkt die Tagesspanne weiterhin. Sechs Tage mit 100 Minuten und heute 20 Minuten ergeben 350–490 g statt 420–700 g. Auf Dänisch, Norwegisch und Schwedisch sagt der Hinweis zu Riegel «längster Lauf», gemeint ist das längste Rennen.
+
+### Urteil je Schlüssel
+
+| Paket 1 | Rechnung | Text |
+|---|---|---|
+| vo2max_ml_kg_min | ja | ja |
+| peak_power_w | ja | ja |
+| sjft_index | ja | ja |
+| swft_index | ja | ja |
+| grip_score | nicht in Gebrauch | ja |
+| ftp_watt | ja | ja |
+| bike_threshold_score | ja (ausgeblendet) | ja |
+| run_vdot | ja | ja; Hinweis F2 empfohlen |
+| run_economy_score | nicht in Gebrauch | ja |
+| swim_technique_score | ja (ausgeblendet) | **nein** (F1, F3) |
+| fuel_carbs_g_per_kg | ja | ja |
+
+| Paket 2 | Rechnung | Text |
+|---|---|---|
+| run_race_riegel | ja | ja |
+| run_form_banister | ja | **nein** (G4) |
+| run_load | ja | **nein** (G3) |
+| run_threshold_hr | ja | **nein** (G3) |
+| run_pace_same_hr | ja | **nein** (G3) |
+| run_intensity_rules | **nein** (G2) | **nein** (G2, G3, G4) |
+| fuel_load_level | ja | **nein** (G3) |
+| intra_carbs_g_per_h | ja | ja, mit Ergänzung |
+| sweat_rate_l_per_h | ja | ja, mit Ergänzung |
+| hrv_rmssd_ms | **nein** (G1) | ja |
+
+Unveränderte Schlüssel wurden nicht neu an der Quelle geprüft; ihr Urteil stammt aus den früheren Teilen.
+
+### Läufe und Nichtgeprüftes
+
+- 27 Prüfdateien, 670 Fälle wie erwartet, darunter die als bekannter Mangel geführten. `npm run security` ohne Fehler (vier mittlere Meldungen von npm audit), Sprachprüfung für sieben Sprachen ohne Fehler.
+- Nicht geprüft: eine HRV-Messung mit echtem Gurt, das Löschen eines ganzen Ergebnisses und die Texte durch Muttersprachler. Wie oft G1 bei echten Messungen vorkommt, ist unbekannt.
