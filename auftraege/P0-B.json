@@ -1,0 +1,21 @@
+{
+ "art": "bau",
+ "prio": 1,
+ "schreibt": [
+  "src/lib/supabase/account.ts",
+  "src/features/profile/",
+  "tests/loeschen-sperre.spec.ts"
+ ],
+ "haengtAb": [],
+ "status": "in Arbeit",
+ "id": "P0-B",
+ "titel": "B Löschung und Wiederherstellung: laufender Abgleich schreibt nach Kontolöschung nicht zurück",
+ "wer": "Zahlung/Konto",
+ "fehler": "loeschen-rueckschreiben",
+ "abnahme": "Fall 15 s hängend grün; Fremdprüfung",
+ "stufe": "B",
+ "ausgang": "0567e080",
+ "angelegt": "2026-12-23T16:55Z",
+ "seit": "2026-12-23T16:55Z",
+ "aktiv": "2026-12-23T16:55Z"
+}
