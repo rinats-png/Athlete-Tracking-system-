@@ -157,12 +157,14 @@ export const PROFILE_AXES: Record<string, ProfileAxis> = {
   },
   swim_technique: {
     id: 'swim_technique',
-    name: { de: 'Technikwert Schwimmen', en: 'Swim technique' },
+    name: { de: 'Schwimmtechnik', en: 'Swim technique' },
     meaning: {
       de: 'Zuglänge im Verhältnis zur Geschwindigkeit. Trennt zwei Schwimmer mit gleicher Ausdauer.',
       en: 'Stroke length relative to speed. Separates two swimmers with equal endurance.',
     },
     source: { kind: 'metric', metricKey: 'swim_technique_score', direction: 'higher_is_better' },
+    // Der Punktwert ist ausgeblendet (`retiredMetrics.ts`): Seine Grenzen haben keine Quelle.
+    pending: true,
   },
   load_carriage: {
     id: 'load_carriage',

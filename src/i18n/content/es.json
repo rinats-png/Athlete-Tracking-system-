@@ -427,7 +427,7 @@
   "Incremental swim test": "Test incremental de natación",
   "Swim step test": "Test escalonado de nado",
   "A step test in the water recording stroke rate and length. Swimming performance can only be captured properly in water — no dry-land test replaces it.": "Un test escalonado en el agua que registra frecuencia y longitud de brazada. El rendimiento en natación solo se capta bien en el agua — ningún test en seco lo sustituye.",
-  "Steps of 100 or 200 m each with a fixed increment. Recorded is threshold pace per 100 m; stroke rate and length are optional but are what make the technique measure possible.": "Escalones de 100 o 200 m con incremento fijo. Se registra el ritmo umbral por 100 m; frecuencia y longitud de brazada son opcionales, pero son lo que hace posible la medida técnica.",
+  "Steps of 100 or 200 m each with a fixed increment. Recorded is threshold pace per 100 m; stroke rate and length are optional.": "Escalones de 100 o 200 m con incremento fijo. Se registra el ritmo umbral por 100 m; frecuencia y longitud de brazada son opcionales.",
   "Pool lane, stopwatch, stroke counter": "Calle de piscina, cronómetro, contador de brazadas",
   "Brick test (bike to run)": "Test brick (bici a carrera)",
   "Brick": "Brick",

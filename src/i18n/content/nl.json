@@ -427,7 +427,7 @@
   "Incremental swim test": "Oplopende zwemtest",
   "Swim step test": "Zwem-stappentest",
   "A step test in the water recording stroke rate and length. Swimming performance can only be captured properly in water — no dry-land test replaces it.": "Een stappentest in het water waarbij slagfrequentie en slaglengte worden vastgelegd. Zwemprestatie is alleen goed te meten in het water — geen drooglandtest vervangt dat.",
-  "Steps of 100 or 200 m each with a fixed increment. Recorded is threshold pace per 100 m; stroke rate and length are optional but are what make the technique measure possible.": "Trappen van telkens 100 of 200 m met een vaste toename. Vastgelegd wordt het drempeltempo per 100 m; slagfrequentie en slaglengte zijn optioneel, maar maken de techniekmaat mogelijk.",
+  "Steps of 100 or 200 m each with a fixed increment. Recorded is threshold pace per 100 m; stroke rate and length are optional.": "Trappen van telkens 100 of 200 m met een vaste toename. Vastgelegd wordt het drempeltempo per 100 m; slagfrequentie en slaglengte zijn optioneel.",
   "Pool lane, stopwatch, stroke counter": "Zwembaan, stopwatch, slagenteller",
   "Brick test (bike to run)": "Bricktest (fiets naar loop)",
   "Brick": "Brick",

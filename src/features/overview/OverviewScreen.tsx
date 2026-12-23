@@ -12,7 +12,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { ratingContextOf, reminderSettingsOf } from '@/features/shared/profileContext'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { disciplineById } from '@/data/sportProfiles'
-import { axisLabel, axisById } from '@/data/profileAxes'
+import { isPendingAxis, axisLabel, axisById } from '@/data/profileAxes'
 import { getTest } from '@/data/testCatalog'
 import { radarProfile } from '@/lib/scoring'
 import { limiters, strengths } from '@/domain/insights'
@@ -92,7 +92,7 @@ export function OverviewScreen() {
   // Grösstes Potenzial: eine auffällig schwache Achse, sonst eine leere,
   // sonst die niedrigste. Stärken: die auffälligen, sonst die zwei besten.
   const lowest = [...axes].filter((a) => a.score != null).sort((a, b) => (a.score ?? 0) - (b.score ?? 0))[0] ?? null
-  const potential = weak[0] ?? axes.find((a) => !a.hasData) ?? lowest
+  const potential = weak[0] ?? axes.find((a) => !a.hasData && !isPendingAxis(a.axisId)) ?? lowest
   const shownStrengths =
     strong.length > 0
       ? strong.slice(0, 3)

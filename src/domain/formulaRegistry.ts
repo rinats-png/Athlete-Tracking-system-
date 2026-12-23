@@ -10,6 +10,8 @@
  * Es ist die Buchführung über die eigene Beleglage.
  */
 
+import { isMetricShown } from '@/domain/retiredMetrics'
+
 export type FormulaSource = 'published' | 'provisional'
 
 export interface FormulaEntry {
@@ -400,9 +402,9 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
 
 export const FORMULA_BY_METRIC = new Map(FORMULA_REGISTRY.map((f) => [f.metricKey, f]))
 
-/** Alle Kennzahlen, deren Formel noch durch eine belegte zu ersetzen ist. */
+/** Alle gezeigten Kennzahlen, deren Formel noch durch eine belegte zu ersetzen ist. */
 export function provisionalFormulas(): FormulaEntry[] {
-  return FORMULA_REGISTRY.filter((f) => f.source === 'provisional')
+  return FORMULA_REGISTRY.filter((f) => f.source === 'provisional' && isMetricShown(f.metricKey))
 }
 
 export function formulaFor(metricKey: string): FormulaEntry | undefined {

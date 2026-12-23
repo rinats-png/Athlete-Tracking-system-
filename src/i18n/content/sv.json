@@ -427,7 +427,7 @@
   "Incremental swim test": "Stegvis simtest",
   "Swim step test": "Simstegtest",
   "A step test in the water recording stroke rate and length. Swimming performance can only be captured properly in water — no dry-land test replaces it.": "Ett stegtest i vatten som registrerar simtagsfrekvens och simtagslängd. Simprestation kan bara fångas ordentligt i vatten — inget landtest ersätter det.",
-  "Steps of 100 or 200 m each with a fixed increment. Recorded is threshold pace per 100 m; stroke rate and length are optional but are what make the technique measure possible.": "Steg på 100 eller 200 m vardera med fast ökning. Registrerat är tröskeltempo per 100 m; simtagsfrekvens och simtagslängd är valfria men är det som gör teknikmåttet möjligt.",
+  "Steps of 100 or 200 m each with a fixed increment. Recorded is threshold pace per 100 m; stroke rate and length are optional.": "Steg på 100 eller 200 m vardera med fast ökning. Registrerat är tröskeltempo per 100 m; simtagsfrekvens och simtagslängd är valfria.",
   "Pool lane, stopwatch, stroke counter": "Simbana, stoppur, simtagsräknare",
   "Brick test (bike to run)": "Bricktest (cykel till löpning)",
   "Brick": "Brick",

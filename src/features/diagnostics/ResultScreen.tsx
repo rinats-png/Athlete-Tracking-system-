@@ -634,7 +634,7 @@ function AgeNote({ result }: { result: StoredResult & { asStored?: AsStored } })
   const locale = useLocale()
   const stored = result.asStored
   if (!stored) return null
-  const changed = Object.keys({ ...stored.metrics, ...result.metrics }).filter((key) => stored.metrics[key] !== result.metrics[key])
+  const changed = Object.keys({ ...stored.metrics, ...result.metrics }).filter((key) => isMetricShown(key) && stored.metrics[key] !== result.metrics[key])
   return changed.map((key) => (
     <p key={key} className="mt-3 text-[12px] leading-relaxed text-ink-secondary" data-testid="age-recalculated">
       {t(`result.${stored.metrics[key] == null ? 'ageAdded' : result.metrics[key] == null ? 'ageNoEstimate' : 'ageRecalculated'}`, {

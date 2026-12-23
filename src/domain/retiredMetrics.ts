@@ -8,6 +8,12 @@
  *     die amtlichen Werte sind aus keiner erlaubten Quelle belegbar
  *     (IWF-Dokument nicht eingesehen, sonst nur Zweitquellen).
  *
+ * GRIFF-, LAUFÖKONOMIE-, RADSCHWELLEN- und SCHWIMMTECHNIK-PUNKTE sind
+ * ausgeblendet (Entscheidung des Betreibers vom 23.12.2026, Nr. 7): Ihre Grenzen
+ * auf 0–100 haben keine Quelle (harte Regel 6). Sie erscheinen nirgends und
+ * gehen in keine Achse und keinen Gesamtwert ein. Die Messwerte dahinter
+ * (Zuglänge, Leistung, Haltezeit, Laufzeit) bleiben sichtbar.
+ *
  * Gespeicherte Werte bleiben unverändert im Bestand und im Datenexport. Sie
  * werden nur nicht mehr als Ergebnis, Verlauf, Vergleich oder im Bericht
  * gezeigt.
@@ -17,7 +23,10 @@
  */
 export const SINCLAIR_SHOWN: boolean = false
 
-const RETIRED: ReadonlySet<string> = new Set(SINCLAIR_SHOWN ? [] : ['sinclair_points'])
+/** Punktwerte mit Grenzen ohne Quelle. */
+const UNSOURCED_SCORES = ['grip_score', 'run_economy_score', 'bike_threshold_score', 'swim_technique_score']
+
+const RETIRED: ReadonlySet<string> = new Set([...UNSOURCED_SCORES, ...(SINCLAIR_SHOWN ? [] : ['sinclair_points'])])
 
 /** Darf die Kennzahl berechnet und gezeigt werden? */
 export function isMetricShown(key: string): boolean {
@@ -41,7 +50,8 @@ export function carryRetiredMetrics(
     previous.sex === next.sex
   if (!same) return next.metrics
   const kept = Object.entries(previous.metrics).filter(([key]) => !isMetricShown(key))
-  return { ...next.metrics, ...Object.fromEntries(kept) }
+  // Neu Gerechnetes geht vor: nur mitnehmen, was nicht mehr gerechnet wird.
+  return { ...Object.fromEntries(kept), ...next.metrics }
 }
 
 interface MetricBasis {

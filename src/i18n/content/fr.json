@@ -427,7 +427,7 @@
   "Incremental swim test": "Test de nage incrémental",
   "Swim step test": "Paliers nage",
   "A step test in the water recording stroke rate and length. Swimming performance can only be captured properly in water — no dry-land test replaces it.": "Un test par paliers dans l'eau avec relevé de la fréquence et de l'amplitude de nage. La performance en natation ne se mesure correctement que dans l'eau — aucun test à sec ne le remplace.",
-  "Steps of 100 or 200 m each with a fixed increment. Recorded is threshold pace per 100 m; stroke rate and length are optional but are what make the technique measure possible.": "Paliers de 100 ou 200 m avec incrément fixe. Est saisie l'allure au seuil par 100 m ; fréquence et amplitude sont facultatives mais sont ce qui rend possible la mesure technique.",
+  "Steps of 100 or 200 m each with a fixed increment. Recorded is threshold pace per 100 m; stroke rate and length are optional.": "Paliers de 100 ou 200 m avec incrément fixe. Est saisie l'allure au seuil par 100 m ; fréquence et amplitude sont facultatives.",
   "Pool lane, stopwatch, stroke counter": "Couloir de bassin, chronomètre, compteur de cycles",
   "Brick test (bike to run)": "Test brick (vélo puis course)",
   "Brick": "Brick",

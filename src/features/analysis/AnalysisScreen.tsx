@@ -20,7 +20,7 @@ import { coverageByDimension } from '@/domain/benchmark'
 import { flagsFor, largestRegression } from '@/domain/flags'
 import { buildInsights } from '@/domain/insights'
 import { radarProfile } from '@/lib/scoring'
-import { axisLabel } from '@/data/profileAxes'
+import { axisLabel, isPendingAxis } from '@/data/profileAxes'
 import { getTest } from '@/data/testCatalog'
 import { formatDate, formatNumber } from '@/lib/format'
 import { DirectionNote } from '@/features/shared/DirectionNote'
@@ -61,6 +61,8 @@ export function AnalysisDeepDive() {
     () => buildInsights(axes, data.results, data.assessments, data.profile),
     [axes, data.results, data.assessments, data.profile],
   )
+  // Achsen, für die KYDON keinen Messwert hat, sind keine versäumte Messung.
+  const unmeasured = balance.unmeasured.filter((id) => !isPendingAxis(id))
   const comparisons = useMemo(() => baselineComparisons(data.results), [data.results])
   const regression = useMemo(() => largestRegression(data.results), [data.results])
 
@@ -125,10 +127,10 @@ export function AnalysisDeepDive() {
                 </dl>
               </>
             )}
-            {balance.unmeasured.length > 0 && (
+            {unmeasured.length > 0 && (
               <p className="mt-4 border-t border-line pt-3 text-[12px] leading-relaxed text-ink-muted">
                 {t('analysis.unmeasuredNote', {
-                  axes: balance.unmeasured.map((d) => axisLabel(d, t, locale)).join(', '),
+                  axes: unmeasured.map((d) => axisLabel(d, t, locale)).join(', '),
                 })}
               </p>
             )}

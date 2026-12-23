@@ -20,7 +20,7 @@ import { AnalysisTabs } from '@/features/runs/AnalysisTabs'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { disciplineById } from '@/data/sportProfiles'
 import { getTest } from '@/data/testCatalog'
-import { axisLabel } from '@/data/profileAxes'
+import { isPendingAxis, axisLabel } from '@/data/profileAxes'
 import { radarProfile } from '@/lib/scoring'
 import { limiters, strengths } from '@/domain/insights'
 import { requirementGap } from '@/domain/requirementGap'
@@ -90,7 +90,7 @@ export function AnalysisHome() {
     )
   }
 
-  const potential = weak[0] ?? axes.find((a) => !a.hasData) ?? null
+  const potential = weak[0] ?? axes.find((a) => !a.hasData && !isPendingAxis(a.axisId)) ?? null
   const shownStrengths =
     strong.length > 0
       ? strong.slice(0, 3)

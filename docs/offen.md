@@ -36,11 +36,10 @@ Stand: 23. Dezember 2026
 | Ungesendetes beim Abmelden (K-043): **entschieden 23.12.**, geschützt und kontogebunden aufbewahren | `cloud/p0-kontobindung`, nach dem Abgleich |
 | Alte App-Fassungen nach der Auslieferung kontrolliert abweisen: **entschieden 23.12.**, Konzept in Arbeit | Sitzung Supabase |
 | Drei Migrationen mit Rückweg, 90-Tage-Aufbewahrung getrennt bewerten: **entschieden 23.12.** | Sitzung Supabase |
-| Vier Punktwerte ohne Quelle: **entschieden 23.12.**, ausblenden, Alternativen suchen | `cloud/b-punktwerte`, `cloud/b-recherche` |
+| Vier Punktwerte ohne Quelle (Griff, Laufökonomie, Radschwelle, Schwimmtechnik): **entschieden 23.12.**, ausgeblendet; Rohwerte bleiben sichtbar, gespeicherte Zahlen im Bestand. Alternativen suchen | `cloud/b-recherche` |
 | 37 ungeprüfte Trainingsregeln: **entschieden 23.12.**, keine automatische Empfehlung; Methoden bleiben von Hand einstellbar. Die Auslieferung setzt den Vorschauschalter, er allein hält sie nicht zurück | `cloud/b-methoden-regeln` |
 | Echtes iPhone: App installieren, Flugmodus, neu öffnen | externer Prüffall, Betreiber |
 | Hängt die kleine Startdatei `theme-init.js`, startet die App nicht. Abhilfe wäre, sie mit Prüfsumme in die Seite zu schreiben; das ändert die Sicherheitskopfzeile (`public/_headers`) | Betreiber |
-| Vier Punktwerte ohne Quelle (Griff, Laufökonomie, Radschwelle, Schwimmtechnik): behalten oder ausblenden? | Betreiber |
 | Alte App (fcb5f5c8): Dort gelöschte Befunde kehren nach dem Aktualisieren zurück (A1), ebenso nach einem Widerruf (A3) | P0, vor der Auslieferung |
 ## Zur Kenntnis des Betreibers: Lastvergleiche nur bei vollständigen Angaben
 
