@@ -6,6 +6,7 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Row, RowThumb } from '@/components/ui/Row'
 import { barPathSuits } from '@/domain/barPath'
+import { planMode } from '@/domain/planMode'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { resolveByName, substitutes } from '@/domain/library'
 import { exerciseImageUrl } from '@/data/exerciseImages'
@@ -56,7 +57,7 @@ export function ExerciseDetailScreen() {
       )}
 
       {/* Langhantelübung mit senkrechtem Hantelweg: Messung aus einem Video (E3). */}
-      {barPathSuits(e) && (
+      {planMode(import.meta.env?.VITE_TRAINING_PLAN) !== 'off' && barPathSuits(e) && (
         <Row to={`/plan/hantelweg?ex=${encodeURIComponent(e.id)}`} testId="ex-bar-path" className="mb-4" lead={<RowThumb><Video aria-hidden /></RowThumb>} title={t('barPath.entry')} sub={t('barPath.entrySub')} />
       )}
 

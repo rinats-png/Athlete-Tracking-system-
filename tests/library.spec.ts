@@ -198,15 +198,17 @@ test('Mengenangaben: Einheit entscheidet über die Grenze', async () => {
 })
 
 test.describe('Übungsdatenbank: Bildschirm', () => {
-  test('ohne Schalter: Datenbank und Programme sagen, dass der Trainingsplan nicht eingeschaltet ist', async ({ page }) => {
-    test.skip(PREVIEW, 'nur im Bau ohne Trainingsplan')
+  test('ohne Schalter: die Datenbank ist offen, Programme sagen, dass der Trainingsplan nicht eingeschaltet ist', async ({ page }) => {
+    test.skip(PREVIEW || process.env.VITE_TRAINING_PLAN === 'on', 'nur im Bau ohne Trainingsplan')
     const { openDemo } = await import('./helpers')
     await openDemo(page)
-    for (const [path, id] of [['/plan/uebungen', 'exdb-list'], ['/plan/programme', 'program-library']]) {
-      await page.goto(path, { waitUntil: 'domcontentloaded' })
-      await expect(page.getByText('Der Trainingsplan ist in dieser Fassung nicht eingeschaltet.')).toBeVisible()
-      await expect(page.getByTestId(id)).toHaveCount(0)
-    }
+    const off = page.getByText('Der Trainingsplan ist in dieser Fassung nicht eingeschaltet.')
+    await page.goto('/plan/uebungen', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('exdb-list')).toContainText('128')
+    await expect(off).toHaveCount(0)
+    await page.goto('/plan/programme', { waitUntil: 'domcontentloaded' })
+    await expect(off).toBeVisible()
+    await expect(page.getByTestId('program-library')).toHaveCount(0)
   })
   test('128 Übungen, Filter nach Muster und «allein ausführbar», Detail mit Belastungshinweis, Schritten, Ersatz und ungeprüftem Transfer', async ({ page }) => {
     test.skip(!PREVIEW, OFF)

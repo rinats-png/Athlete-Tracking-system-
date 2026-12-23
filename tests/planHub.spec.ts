@@ -14,9 +14,9 @@ test.describe('Navigation: Fachlogik', () => {
     expect(navKeyForPath('/performance', 'solo', NAV_ITEMS)).toBe('athletePerformance')
     expect(navKeyForPath('/diagnostik', 'solo', NAV_ITEMS)).toBe('athleteTest')
   })
-  test('ohne Bau-Schalter (hier: kein Vite-Umfeld) fehlt «Entwickeln»', () => {
-    expect(navItemsFor('solo').map((i) => i.key)).toEqual(['athleteToday', 'athleteTest', 'athletePerformance', 'athleteMore'])
-    expect(navItemsFor('coach')).toHaveLength(5)
+  test('auch ohne Bau-Schalter (hier: kein Vite-Umfeld) steht «Entwickeln»', () => {
+    expect(navItemsFor('solo').map((i) => i.key)).toEqual(['athleteToday', 'athleteTest', 'athletePerformance', 'athletePlan', 'athleteMore'])
+    expect(navItemsFor('coach')).toHaveLength(6)
   })
 })
 

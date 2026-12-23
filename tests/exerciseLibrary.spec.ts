@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openDemo, PLAN_OFF_REASON, PLAN_ON } from './helpers'
+import { openDemo } from './helpers'
 import { addCustomExercise, MAX_CUSTOM, removeCustomExercise, searchLibrary } from '../src/domain/exerciseLibrary'
 import { EXERCISES } from '../src/data/exercises'
 import { CURRENT_SCHEMA_VERSION, emptyData, parseStoredData } from '../src/lib/store/schema'
@@ -46,7 +46,6 @@ test.describe('Übungsbibliothek: Fachlogik', () => {
 })
 
 test.describe('Übungsbibliothek: Bildschirm', () => {
-  test.skip(!PLAN_ON, PLAN_OFF_REASON)
   test('Katalog mit Bildern, Filter, eigene Übung anlegen; im eigenen Plan in der Übungssuche auffindbar', async ({ page }) => {
     await openDemo(page)
     await page.evaluate(() => {

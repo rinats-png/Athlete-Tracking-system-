@@ -22,6 +22,3 @@ export const statusVisible = (status: 'unreviewed' | 'reviewed', mode: PlanMode)
  * Wünsche des Nutzers hängen nicht daran.
  */
 export const suggestsMoreLoad = (mode: PlanMode): boolean => mode === 'preview'
-
-/** Ist der Trainingsbereich in diesem Bau sichtbar? */
-export const planEnabled = (): boolean => planMode(import.meta.env?.VITE_TRAINING_PLAN) !== 'off'

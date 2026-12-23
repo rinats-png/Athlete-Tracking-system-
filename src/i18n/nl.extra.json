@@ -7470,5 +7470,17 @@
     "note": "Alleen vergeleken met je eigen metingen. Waar een verschil vandaan komt, zegt de test niet.",
     "open_past": "Verschil {{difference}}. Of dat meer is dan je dagvorm, blijft open: ervoor waren er te weinig vergelijkbare metingen.",
     "reversed": "Gemiddeld was het in je eerdere metingen de andere kant."
+  },
+  "planOff": {
+    "title": "Opgeslagen plan",
+    "locked": "Je plan is opgeslagen, maar in deze versie niet ingeschakeld.",
+    "kept": "Het blijft ongewijzigd, met alle trainingen.",
+    "pauseWhy": "Wil je hier een eigen plan maken, pauzeer dit dan eerst. Je kunt het altijd hervatten.",
+    "build": "Eigen plan maken",
+    "noPlan": "Er is nog geen plan. Je kunt er zelf een maken.",
+    "noneRunning": "Er loopt nu geen plan. Je opgeslagen plannen vind je in de blokweergave.",
+    "emptyBody": "Maak je eigen plan of train vrij.",
+    "why": "Dit blok richt zich op: {{intents}}. De trainingen zijn met de hand aangemaakt.",
+    "overrideNote": "Jij beslist. Elke wijziging in het plan blijft met reden zichtbaar."
   }
 }

@@ -7470,5 +7470,17 @@
     "note": "Solo se compara con tus propias mediciones. La prueba no dice de dónde viene una diferencia.",
     "open_past": "Diferencia de {{difference}}. No se sabe si es más que la forma del día: antes había muy pocas mediciones comparables.",
     "reversed": "En promedio, en tus mediciones anteriores fue el otro lado."
+  },
+  "planOff": {
+    "title": "Plan guardado",
+    "locked": "Tu plan está guardado, pero no está activado en esta versión.",
+    "kept": "Se conserva sin cambios, con todas sus sesiones.",
+    "pauseWhy": "Para crear aquí tu propio plan, pausa primero este. Puedes reanudarlo cuando quieras.",
+    "build": "Crear mi plan",
+    "noPlan": "Todavía no hay ningún plan. Puedes crear uno propio.",
+    "noneRunning": "Ahora no hay ningún plan en marcha. Tus planes guardados están en la vista del bloque.",
+    "emptyBody": "Crea tu propio plan o entrena libremente.",
+    "why": "Este bloque busca: {{intents}}. Las sesiones se han creado a mano.",
+    "overrideNote": "Tú decides. Cada cambio del plan queda visible con su motivo."
   }
 }

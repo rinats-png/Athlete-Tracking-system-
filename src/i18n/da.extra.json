@@ -7470,5 +7470,17 @@
     "note": "Der sammenlignes kun med dine egne målinger. Testen siger ikke, hvor en forskel kommer fra.",
     "open_past": "Forskel {{difference}}. Om det er mere end dagsformen, er åbent: Der var for få sammenlignelige målinger før den.",
     "reversed": "I gennemsnit var det den anden side i dine tidligere målinger."
+  },
+  "planOff": {
+    "title": "Gemt plan",
+    "locked": "Din plan er gemt, men ikke slået til i denne version.",
+    "kept": "Den bevares uændret med alle træningspas.",
+    "pauseWhy": "Vil du lave din egen plan her, så sæt denne på pause først. Du kan genoptage den når som helst.",
+    "build": "Lav egen plan",
+    "noPlan": "Der er ingen plan endnu. Du kan lave din egen.",
+    "noneRunning": "Ingen plan kører lige nu. Dine gemte planer findes i blokvisningen.",
+    "emptyBody": "Byg din egen plan eller træn frit.",
+    "why": "Denne blok sigter mod: {{intents}}. Træningspassene er oprettet i hånden.",
+    "overrideNote": "Du bestemmer. Hver ændring i planen vises med begrundelse."
   }
 }

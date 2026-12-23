@@ -7470,5 +7470,17 @@
     "note": "Comparaison uniquement avec tes propres mesures. Le test ne dit pas d’où vient un écart.",
     "open_past": "Écart de {{difference}}. On ne sait pas si c’est plus que la forme du jour : il y avait trop peu de mesures comparables avant.",
     "reversed": "En moyenne, lors de tes mesures précédentes, c’était l’autre côté."
+  },
+  "planOff": {
+    "title": "Plan enregistré",
+    "locked": "Votre plan est enregistré, mais n’est pas activé dans cette version.",
+    "kept": "Il reste inchangé, avec toutes ses séances.",
+    "pauseWhy": "Pour créer ici votre propre plan, mettez d’abord celui-ci en pause. Vous pouvez le reprendre à tout moment.",
+    "build": "Créer mon plan",
+    "noPlan": "Il n’y a pas encore de plan. Vous pouvez en créer un.",
+    "noneRunning": "Aucun plan n’est en cours. Vos plans enregistrés se trouvent dans la vue du bloc.",
+    "emptyBody": "Créez votre propre plan ou entraînez-vous librement.",
+    "why": "Ce bloc vise : {{intents}}. Les séances ont été créées à la main.",
+    "overrideNote": "C’est vous qui décidez. Chaque modification du plan reste visible avec son motif."
   }
 }
