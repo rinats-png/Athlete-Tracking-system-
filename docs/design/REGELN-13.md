@@ -16,6 +16,9 @@ Ergänzt [17B-UMSETZUNG.md](17B-UMSETZUNG.md) (Farben, Schrift, Masse bleiben g�
 10. **Breiten.** 320 bis 1920. Ab 1024 px echte Spalten (Hauptspalte und Seitenspalte), keine gestreckte Telefonansicht. Ziele ab 44 px, Fokus sichtbar, Kontrast AA.
 11. **Startpaket** nicht vergrössern: Neues in `lazy`, Texte nur für den ersten Bildschirm in `<lang>.json`, sonst `<lang>.extra.json`. Alle acht Sprachen.
 12. Prüfkennungen (`data-testid`) und Funktionen bleiben. Ändert sich ein Prüffall, weil der Text bewusst anders ist: Erwartung nachführen, nie abschwächen, im Bericht nennen.
+13. Prüffälle `tests/abnahme-*` ändert der Bauende nie; wird einer rot, melden.
+14. Kein Schwerpunkt und keine Reihenfolge aus Gruppenvergleich oder Achsenabstand (Entscheidung zur Stärken-Analyse). `domain/meaning` nie statisch in eine Startansicht einbinden (zieht alle Testanleitungen mit).
+15. Liegt bei anderen Sitzungen: `lib/store`, `lib/supabase`, `domain/sync*`, SetLogger, Testtag-Rettung, Methodensperre, `StaerkenListe`, `features/analysis`, `features/overview/OverviewScreen` und `LeverPanel`, `domain/{staerken,insights,evaluation,meaning}`.
 
 ## 2. Start
 
