@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
+import { metricLabelKey } from '@/domain/metricLabel'
 import { isMetricShown } from '@/domain/retiredMetrics'
 import { isEstimatedMax, variantFixesConditions } from '@/domain/protocolMatch'
 import { lastDistance } from '@/domain/distancePrefill'
@@ -16,7 +17,7 @@ import { ContextFields } from './ContextFields'
 import { ProtocolFields } from './ProtocolFields'
 import { VariantFields } from '@/features/shared/VariantFields'
 import { MethodField } from '@/features/shared/MethodField'
-import { methodChoicesFor, protocolSpecFor, protocolVersionFor } from '@/data/protocolV1'
+import { methodChoicesFor, protocolSpecFor, protocolVersionFor } from '@/data/protocolTexts'
 import { ProcedureDetails } from './ProcedurePanel'
 import { PreparationPanel } from './PreparationPanel'
 import { needsEffortConfirmation } from './preparation'
@@ -32,7 +33,8 @@ import { formatNumber } from '@/lib/format'
 import { ageAt } from '@/domain/age'
 import { ratingContextOf } from '@/domain/referenceSelection'
 import { formulaFor } from '@/domain/formulaRegistry'
-import { hasErrors, issuesFor } from '@/domain/validation'
+import { hasErrors } from '@/domain/validation'
+import { issuesFor } from '@/domain/inputValidation'
 import { checkEntry, resolveSplits, splitSegment, takesSplits } from '@/domain/flyingSplits'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { AttemptSelection, ProtocolInfo, ValidatedContext } from '@/lib/store/schema'
@@ -131,7 +133,8 @@ export function TestRunScreen() {
   }, [attempts, selection, attemptContext, invalid])
 
   // Die Strecke der letzten Messung steht vorbelegt da; wer sie leert, behält sie leer.
-  const prefill = 'distanceM' in values || variantFixesConditions({ testSlug: slug, values: values as Record<string, number> }) ? null : lastDistance(data.results, slug)
+  const fixedDistance = variantFixesConditions({ testSlug: slug, values: values as Record<string, number> })
+  const prefill = 'distanceM' in values || fixedDistance ? null : lastDistance(data.results, slug, values)
 
   const rawValues = useMemo(() => {
     const manual = Object.fromEntries(
@@ -146,7 +149,7 @@ export function TestRunScreen() {
   const preview = useMemo(() => {
     if (!test) return {}
     return deriveMetrics(test, numericValues, {
-      bodyWeightKg: bodyWeightAt(`${performedOn}T12:00:00.000Z`),
+      bodyWeightKg: bodyWeightAt(performedOn),
       // Alter am Messtag, nicht heute (nachgetragene Ergebnisse).
       ageYears: ageAt(data.profile.birthDate, performedOn),
       sex: data.profile.sex,
@@ -172,7 +175,7 @@ export function TestRunScreen() {
   // Eine Quelle für alle Regeln: dieselbe Funktion prüft auch beim Korrigieren.
   const splitTime = splitSegment(rawValues)
   const { issues } = checkEntry(test, rawValues, {
-    bodyWeightKg: bodyWeightAt(`${performedOn}T12:00:00.000Z`),
+    bodyWeightKg: bodyWeightAt(performedOn),
     performedOn,
     equipment: measurementContext.equipment,
   })
@@ -405,8 +408,8 @@ export function TestRunScreen() {
                   issues={issuesFor(issues, field.key)}
                 />
               ) : (
+                <div key={field.key}>
                 <NumberField
-                  key={field.key}
                   label={t(`fields.${field.labelKey ?? field.key}`)}
                   unit={field.unit}
                   value={values[field.key] ?? (field.key === 'distanceM' ? prefill : null)}
@@ -414,9 +417,12 @@ export function TestRunScreen() {
                   min={field.min}
                   max={field.max}
                   step={field.step ?? (field.type === 'integer' ? 1 : 0.1)}
-                  required={field.required}
+                  // Die feste Vorschrift nennt die Strecke schon.
+                  required={field.required && !(fixedDistance && field.key === 'distanceM')}
                   issues={issuesFor(issues, field.key)}
                 />
+                  {field.key === 'distanceM' && prefill != null && <p className="mt-1 text-[12px] text-ink-muted" data-testid="distance-prefilled">{t('tests.fromLast')}</p>}
+                </div>
               ),
             )}
 
@@ -470,7 +476,7 @@ export function TestRunScreen() {
                     .map((key) => (
                       <li key={key} className="flex justify-between gap-3 text-[13px]">
                         <span className="text-ink-secondary">
-                          {t(`metrics.${key}`)}
+                          {t(metricLabelKey(test.slug, key))}
                           {/* Kennzeichnet Werte, deren Formel diese App
                               festgelegt hat und die noch durch eine belegte
                               zu ersetzen ist (§81). Ohne die Kennzeichnung

@@ -133,12 +133,19 @@ export function DevelopmentBlock({ results, result, chart = true, hideReference 
             locale={locale}
             label={t('development.chart', { test: pick(test.name, locale) })}
             height={170}
-            showFit={a.stage === 'established'}
+            line={a.stage === 'established' ? a.trend.line : null}
           />
         </div>
       )}
 
       <Notes a={a} slug={slug} />
+
+      {a.tendency && (
+        <details className="mt-2 text-[12px] text-ink-secondary" data-testid="development-detection">
+          <summary className="flex min-h-11 cursor-pointer items-center">{t('development.detection.title')}</summary>
+          <p className="pb-1 leading-relaxed">{t('development.detection.body')}</p>
+        </details>
+      )}
 
       {missing.length > 0 && (
         <details className="mt-2 text-[12px] text-ink-secondary" data-testid="development-missing">
@@ -203,6 +210,13 @@ function OwnComparison({ a, option, result }: { a: PerformanceAssessment; option
                 : t('development.limit.own', { limit, count: a.count - 1 })}
             {(verdict === 'better' || verdict === 'worse') && ` ${t('development.noCause')}`}
           </p>
+          {a.confirmation && key === a.reliable.comparedTo && (
+            <p className="mt-1 text-[13px] leading-relaxed text-ink" data-testid="development-confirmation" data-state={a.confirmation}>
+              {t(`development.confirmation.${a.confirmation}`)}
+              {/* Nur wo unten eine Richtung steht. */}
+              {a.confirmation === 'not_confirmed' && a.tendency && a.best && ` ${t('development.confirmation.seeDirection')}`}
+            </p>
+          )}
           {literature && (
             <p className="mt-1 text-[12px] leading-relaxed text-ink-muted" data-testid="development-literature">
               {t(`development.literature.${literature.id}`)}{' '}
@@ -252,6 +266,8 @@ function Notes({ a, slug }: { a: PerformanceAssessment; slug: string }) {
   const label = { surface: 'context.surface', equipment: 'context.equipment', timeOfDay: 'context.timeOfDay', trainingStatus: 'context.trainingStatus', temperatureC: 'context.temperature' } as const
   const notes = [
     (a.stage === 'second' || a.stage === 'early') && { id: 'few', text: t('development.few', { count: a.count }) },
+    a.previousConfirmation != null && { id: 'confirmation', text: [t(`development.previousConfirmation.${a.previousConfirmation}`), a.previousConfirmation === 'not_confirmed' && a.tendency && a.best && t('development.confirmation.seeDirection')].filter(Boolean).join(' ') },
+    a.deviceMissing && { id: 'device', text: t('development.deviceMissing') },
     a.longGapDays != null && { id: 'gap', text: t('development.longGap', { days: a.longGapDays }) },
     a.conditions.length > 0 && {
       id: 'conditions',

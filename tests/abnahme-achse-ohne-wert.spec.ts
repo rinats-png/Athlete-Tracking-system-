@@ -28,7 +28,6 @@ test('Griffkraft mit Körpergewicht: Relativkraft und Griffkraft gelten als geme
 })
 
 test('Griffkraft ohne Körpergewicht: die Analyse nennt sie nicht «nicht gemessen»', async ({ page }) => {
-  test.fail(true, 'Mangel K3-1 Rest: unvaluedAxis prüft nur den Gesamtwert, nicht die Kennzahl der Achse')
   const zeilen = await analyse(page, [griff(null)])
   expect(zeilen).not.toMatch(/Relativkraft|Griffkraft/)
 })

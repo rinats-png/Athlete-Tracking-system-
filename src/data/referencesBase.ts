@@ -126,7 +126,7 @@ export const BINDUNG: Record<string, Bindung> = {
   // Wąsacz et al. 2026: 44 Personen, nur Mittelwert und Streuung.
   bjj_sprung: 'mittelwert',
   bjj_bank: 'mittelwert',
-  bjj_judogi: 'mittelwert',
+  bjj_judogi: 'gesperrt', // vorher 'mittelwert'; die Quelle zählt anders
   // Weakley et al. 2026, Autorenmanuskript: Modellwerte je Position, nie eine Stufe.
   bronco_super_rugby: 'orientierung',
   // Allisse et al. 2025: Mittelwert und Streuung je Lebensjahr; Startstellung und Zeitmessung nicht genannt.

@@ -255,7 +255,7 @@ test.describe('Intensität und Gewohnheit', () => {
 test.describe('Rekorde', () => {
   test('Bestzeit: bis 2 % Überlänge die echte Zeit, darüber aufs Normmass umgerechnet', () => {
     const exact = records([act(TODAY, { km: 10.2, min: 45 })], TODAY)
-    expect(exact.best10k).toEqual({ s: 2700, day: TODAY })
+    expect(exact.best10k).toEqual({ s: 2700, day: TODAY, movingOnly: false, movingS: null })
     const over = records([act(TODAY, { km: 10.4, min: 45 })], TODAY)
     expect(over.best10k!.s).toBe(Math.round((2700 * 10000) / 10400))
     expect(records([act(TODAY, { km: 8, min: 40 })], TODAY).best10k).toBeNull()

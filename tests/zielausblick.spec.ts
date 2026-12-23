@@ -20,7 +20,8 @@ function mk(slug: string, score: number | null, i: number, values: Record<string
     photo: null, createdAt: at,
   } as StoredResult
 }
-const series = (slug: string, values: number[]) => values.map((v, i) => mk(slug, v, i))
+// Der Tragetest braucht Last und Strecke, um vergleichbar zu sein.
+const series = (slug: string, values: number[]) => values.map((v, i) => mk(slug, v, i, slug === 'farmers_carry' ? { loadKg: 24, distanceM: 40 } : {}))
 
 test.describe('Zielerreichung: Randfälle', () => {
   test('100 % steht nur da, wenn das Ziel erreicht ist', () => {
@@ -89,6 +90,19 @@ test.describe('Wie es weitergeht: Fachlogik', () => {
     expect(retestFor(results, results[0], on, new Date(START))).toEqual({ intervalDays: 42, own: false, dueDay: '2026-02-16', due: false })
     const own = { remindersEnabled: true, reminderIntervalDays: { farmers_carry: 7 } }
     expect(retestFor(results, results[0], own, new Date('2026-03-01T10:00:00Z'))).toEqual({ intervalDays: 7, own: true, dueDay: '2026-01-12', due: true })
+  })
+
+  test('der Termin ist der örtliche Kalendertag, nicht der der Weltzeit', () => {
+    const vorher = process.env.TZ
+    process.env.TZ = 'America/New_York'
+    try {
+      // 1. Juli, 21 Uhr in New York.
+      const r = { ...mk('farmers_carry', 20, 0, { loadKg: 24 }), performedAt: '2026-07-02T01:00:00.000Z' }
+      expect(retestFor([r], r, { remindersEnabled: true, reminderIntervalDays: {} })!.dueDay).toBe('2026-08-12')
+    } finally {
+      if (vorher === undefined) delete process.env.TZ
+      else process.env.TZ = vorher
+    }
   })
 
   test('ohne Wert kein Termin; Themen nur aus den Fähigkeiten des Tests', () => {
@@ -177,7 +191,7 @@ test.describe('Zielanzeige: behobene Fehler', () => {
   })
 
   test('ohne jede Vergleichsgruppe: Erklärung da, keine leere Stufenskala, Absage höchstens einmal', async ({ page }) => {
-    await zeige(page, series('farmers_carry', [40, 41]), { farmers_carry: 60 }, 'farmers_carry-1')
+    await zeige(page, [40, 41].map((v, i) => mk('farmers_carry', v, i, { loadKg: 24, distanceM: 40 })), { farmers_carry: 60 }, 'farmers_carry-1')
     await expect(page.getByTestId('result-measures')).toContainText('Was diese Kennzahl ist', { ignoreCase: true })
     await expect(page.getByTestId('development-retest')).toBeVisible()
     const text = await page.locator('main').innerText()

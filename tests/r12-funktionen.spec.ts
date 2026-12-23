@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page, type Route } from '@playwright/test'
 import { blockFonts, openGuest } from './helpers'
-import { FOUNDER_OFFER, founderOfferVisible } from '../src/data/pricing'
+import { FOUNDER_OFFER, founderOfferVisible } from '../src/data/pricingOffers'
 import { founderCouponFields } from '../supabase/functions/_shared/stripe'
 import {
   cohortContribution,

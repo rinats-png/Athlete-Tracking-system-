@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { getTest } from '../src/data/testCatalog'
-import { hasErrors, issuesFor, validateTestInput } from '../src/domain/validation'
+import { hasErrors } from '../src/domain/validation'
+import { issuesFor, validateTestInput } from '../src/domain/inputValidation'
 import { assessQuality, isOutlier } from '../src/domain/dataQuality'
 import type { StoredResult } from '../src/lib/store/localStore'
 

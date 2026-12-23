@@ -11,6 +11,7 @@ import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
 import { formatDate, formatNumber, formatSigned } from '@/lib/format'
 import { useAppData } from '@/lib/store/AppDataProvider'
+import { metricLabelKey } from '@/domain/metricLabel'
 import { CRITICAL_SPEED_SOURCE, criticalSpeed, criticalSpeedIssue, moduleReadout, type MetricReadout } from '@/domain/sportModule'
 import type { SportCategoryId } from '@/data/sportProfiles'
 import { eurReadout, speedReserveReadout } from '@/domain/combinedMetrics'
@@ -213,7 +214,7 @@ export function SportModuleScreen() {
   )
 
   function Figure({ metric }: { metric: MetricReadout }) {
-    const name = t(`metrics.${metric.key}`, { defaultValue: metric.key })
+    const name = t(metricLabelKey(metric.fromTest ?? '', metric.key), { defaultValue: metric.key })
 
     if (metric.latest == null) {
       return (

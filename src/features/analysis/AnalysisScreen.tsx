@@ -166,7 +166,7 @@ export function AnalysisDeepDive() {
             </span>
           </p>
           <p className="mt-1 text-[12px] leading-relaxed text-ink-muted">
-            {t('flags.regressionNeutral')} {t('flags.threshold')}
+            {t('flags.regressionCompared', { count: regression.compared })} {t('flags.regressionNeutral')} {t('flags.threshold')}
           </p>
         </div>
       )}

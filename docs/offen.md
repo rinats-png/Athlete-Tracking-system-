@@ -19,6 +19,33 @@ Stand: 23. Dezember 2026
 
 **Betreiberfragen vom 23.12.:** alle 33 entschieden, Stand je Frage in [sprint/BETREIBERFRAGEN-33.md](sprint/BETREIBERFRAGEN-33.md). Nicht erneut vorlegen.
 
+## Stand 23.12. — Rechenwege S-4, S-5, S-8 und S-11 (`cloud/b-stichprobe`)
+
+Umgesetzt und fachlich gegengeprüft ohne Auflage (Stand 62a28368; Barrierefreiheit dort nicht geprüft), nicht abgenommen: «% des besten Werts» nur mit echtem Nullpunkt und positiven Werten; der Termin der nächsten Messung zählt Kalendertage ab dem Ortstag, überall derselbe Tag. Der Server braucht dafür keine Zeitzone. Testkarte, Wiederholungsplaner, Testbatterie und Testvorschläge rechnen Alter und Fälligkeit mit denselben Funktionen (`daysSince`, `retestDue`); die Tage bis zum Retest kommen überall aus `daysToRetest`.
+
+- [ ] Der Ortstag richtet sich nach der Zeitzone des Geräts beim Lesen. Wer nach der Messung weit reist, kann einen Tag Unterschied sehen; die Zone der Messung ist nicht gespeichert.
+## Persönliche Entwicklung, unabhängige Prüfung (Zweig `cloud/s-quartile`, [Bericht](sprint/ENTWICKLUNG-PRUEFUNG.md))
+
+Das einzelne Urteil hält höchstens 5 % Fehlalarm. Acht Mängel daneben sind mit Prüffällen belegt (`tests/entwicklung-pruefung.spec.ts`), nichts behoben.
+
+| Offen | Wartet auf |
+|---|---|
+| E-1, E-2, E-3, E-5, E-7 (hoch): mehrere Messungen am Tag, Kamerasätze, Wirkung im Cockpit, Gesamtrichtung beim Trainer, Hinweis nach Gerätewechsel | Koordination, Zuweisung |
+| E-4, E-6, E-8: angezeigte Schwankung, Zahl der Versuche, Abstand beim Literaturwert | Koordination, Zuweisung |
+| «Grösste Verschlechterung», «belegt» über viele Tests, «bestätigt» nach zwei Messungen in Folge | Koordination |
+
+## Viertel in Worten, unabhängige Prüfung (Zweig `cloud/s-quartile`, [Bericht](forschung/QUARTILPRUEFUNG.md))
+
+Alle 426 Gruppen ab 120 Personen am Original geprüft, nicht abgenommen, kein Produktcode geändert: 364 zulässig, 4 nur Median, 28 modellierte Referenz, 30 nicht zulässig.
+
+| Offen | Wartet auf |
+|---|---|
+| Abgleich mit der parallel gebauten Einordnung im Code | Koordination |
+| An der Grenze zweier Viertel beide nennen; Bereiche je Gruppe liegen in `quartilpruefung.json` | Koordination, danach Referenzen und Texte in acht Sprachen |
+| Klimmzüge Männer: gedruckte Quartile 3 und 10 (Aandstad, Tab. 1) fehlen im Bestand | Referenzen |
+| Wingate: Startart steht im Hinweis am Vergleich, aber nicht in der Anleitung; Bremsart und Stufenablauf des Laktattests werden nicht abgefragt | Referenzen |
+
+
 ## Stand 23.12. — Entwicklung und Ziele (`cloud/b-entwicklung`)
 
 Nach jedem Ergebnis: Ziel (Zeiten in Minuten und Sekunden, Stand in der Messvariante, getrennt davon die Aussage gegen die Schwankung), Wiederholungstermin, Verweise auf selbst einstellbares Training (keine Empfehlung) und worauf ein Urteil sich stützt. Nutzt `domain/evaluation.ts` aus `cloud/b-bewertung`. Nicht abgenommen.
@@ -31,7 +58,9 @@ Nach jedem Ergebnis: Ziel (Zeiten in Minuten und Sekunden, Stand in der Messvari
 | Bei doppelter Schrift rollt die Ergebnisseite quer (Kopf- und Fussleiste, 320 px: 33 px) | Oberfläche/Marke |
 | Das Änderungsurteil kommt jetzt überall aus `judgedChange`/`judgedBetween` (mit dem veröffentlichten Messfehler, wo er passt). Ausgenommen: Formprognose und Ausdauer-Stabilität, die nur mit eigener Streuung rechnen. Der Messfehler zur Reichhöhe ist nicht freigegeben und nicht im Bestand; die verbleibenden Einträge gelten derzeit nirgends, weil ihr Verfahren nicht vollständig erfasst wird | Messfehler-Sitzung |
 | BW-9: Das Ergebnis nennt den Abstand der Erinnerung (eigener, sonst 42 Tage KYDON-Vorgabe, als nicht belegt benannt). Die 42 Tage selbst bleiben eine Festlegung ohne Quelle | Wissenschaft, später |
-| BW-7: Am Ergebnis steht die Testbeschreibung aus dem Katalog; ihre Deutungen haben keine eigene Quelle je Test (Liste: `docs/forschung/ergebnis-beschreibungen.md`) | Wissenschaft 1 (Stichprobe) |
+| BW-7: Deutungen in den Testbeschreibungen am Ergebnis gestrichen oder umformuliert, von Wissenschaft 1 bestätigt (Deutsch; Englisch und Französisch durchgesehen, übrige Sprachen nicht) | erledigt |
+| Der 10-km-Satz «Nahe an der Schwelle über die volle Distanz» bleibt in der Sportart-Begründung (`src/data/sportRationale.ts`, frühere Entscheidung) | Fachperson |
+| R3-1/R3-2: Testtagbericht, Gruppentest, Athletenvergleich und Einseiter nennen nicht eingeflossene Ergebnisse mit Grund. Wochenbericht, Wirksamkeitsnachweis und Heatmap nicht geprüft | Wissenschaft 1 |
 | Die neuen Texte sind nicht muttersprachlich geprüft | Prüfung |
 
 ## Bewertungsarchitektur (Zweig `cloud/b-bewertung`, [Bericht](BEWERTUNGSARCHITEKTUR.md))
@@ -42,7 +71,8 @@ Schnittstelle der fünf Auswertungsarten, Übersicht je Test und Statistik der G
 |---|---|
 | 47 bedingte Orientierungen einzeln geprüft: 23 bleiben mit benanntem Bedarf, 24 gestrichen; bis auf `bosco_jump_60s` gegengelesen oder abgeglichen, alles KI-Lesung | Fachliche Prüfung |
 | Neun Vergleiche mit offener Frage zum Ablauf. Bis zur Antwort gesperrt: `plank_hold`, `strength_10rm`, `multiple_jump_test` (Anleitung angleichen?), `farmers_carry`. Weiter gezeigt: `pull_up_max_reps`, `vertical_jump_reach`, `judogi_chin_up_reps`, `shuttle_5x5m`, `seated_med_ball_throw`, mit eigener Hinweiszeile (genügt sie?). Sechs gebündelte Fragen in `gegenpruefung.md` auf `cloud/b-recherche` | Betreiber |
-| Sollen 43 Studiengruppen ihr Viertel in Worten nennen? 12 davon (Pratt) als empirischer Vergleich statt Orientierung? | Betreiber |
+| Griffkraft stehend (Pratt): Viertelworte sind nach der Gegenprüfung zurückgenommen, weil die Arbeit nicht sagt, wie ihre Tabelle entstand. Zurück kämen sie nur mit einem Beleg, etwa einer Auskunft der Autoren (Anfrage erst nach Freigabe) | Referenzen |
+| FMS bei Frauen: ohne Vergleichswerte, bis eine Quelle ihre Altersspanne nennt | Referenzen |
 | Griffkraft (Tomkinson) als erste Norm: simulierte Daten zulässig, zweite Hand und Gerät verlangen? | Betreiber, fachliche Prüfung |
 | Rang zwischen den Marken («P62») oder nur der Bereich? `BenchmarkRow.tsx` zeigt heute den Rang. Beide Fassungen liegen bereit (`src/domain/rankDisplay.ts`) | Betreiber |
 | Mängel BW-5 und BW-6 behoben (BW-1 bis BW-4 erledigt) | Nachprüfung Abnahme |
@@ -809,6 +839,7 @@ Integriert in `research/kydon-marktanalyse-m1` (gepusht, Stand 710e765): M1 Pake
 | RTMPose-L: Prüfsumme nicht im Katalog; echter Lauf mit `--mit-gross` bricht ab | Betreiber |
 | Echtgerät (Pixel 10 Pro XL, ThinkPad P15): physische Messung, Checkliste `docs/r13/pixel-messpaket-checkliste.md` | extern, nicht simuliert |
 | Impressum-Betreiberfelder leer; Art.-9-Frage; Dritte im Bild; Modellrechte | Betreiber / Juristen |
+| Montagsbrief-Meldung (`push.ts`, `weekly`): `weekStartUtc` sperrt nur Doppelsendungen und rechnet richtig. Falsch ist der Sendezeitpunkt für Zeitzonen westlich von UTC−7: Cron `0 7 * * 1` meldet z. B. in Anchorage (UTC−9) am **Sonntag** um 22 Uhr «Deine Montagsübersicht». Behebung braucht eine Zeitzone je Gerät (Schema) oder eine spätere Uhrzeit per Migration; nicht gebaut, kein Deployment | Betreiber |
 
 ## Stand 21.12. — Gesundheitsbereich (D02) und Termin-Pass (D04)
 
@@ -883,6 +914,44 @@ Millisekunden aus dem Vorrat, der Platzhalter wurde aber erst rund 0,3 s später
 aufgedeckt. «Heute» wird jetzt vor dem ersten Bild geholt. Die Werte der Regression
 für Athleten (643 → 810) liessen sich so nicht nachstellen.
 
+## Veränderungen gegen den Zufall (Zweig cloud/b-zufall, 23.12.)
+
+E-1 bis E-8, S-1, S-2, S-3, S-6, «Grösste Verschlechterung» und die Bestätigung durch die nächste Messung sind gebaut
+(`docs/sprint/ENTWICKLUNG-BEHEBUNG.md`). Offen:
+- Nachprüfung der zwei Punkte aus der Gegenprüfung (Regel und Worte zur nächsten Messung, Hinweis «Verlauf fallend»).
+- Die nächste Messung stützt eine Veränderung erst über der ganzen Grenze. Auch echte Veränderungen um 2 Schwankungsbreiten verfehlen das rund jedes zweite Mal; dann steht dort nur, dass die nächste Messung für sich allein nicht in derselben Richtung ausserhalb der üblichen Schwankung liegt, dazu der Verweis auf die Richtung der Messreihe.
+- Klein, aus der Gegenprüfung: Jahresrückblick sagt «keine Veränderung» auch über einem genannten Rückgang.
+- Bestätigung auch in Berichten, Trainernachweis und Jahresrückblick nennen.
+- Das Wort «belegt» für die erste, unbestätigte Meldung: Wortwahl noch nicht entschieden.
+- Die App übersieht viele echte Veränderungen (Tabelle im Bericht); ein festes Vergleichsfenster könnte helfen, ist aber nicht gerechnet.
+
+## Mathematikprüfung: die letzten 16 Rechenwege (23.12., Zweig cloud/s-formelrest)
+
+Alle 342 Wege sind jetzt nachgerechnet: 299 stimmen, 43 weichen ab. Von den letzten 16
+stimmen neun, sieben haben eine Abweichung, alle gering und nicht behoben
+([MATHEMATIK-PRUEFUNG.md](sprint/MATHEMATIK-PRUEFUNG.md), «Nachtrag: die letzten 16»).
+
+- **Zu beheben (Koordination verteilt):** M-B53b, M-C78, M-D54, M-D73, M-D75, M-D86, M-D86b, M-D87, M-D87b.
+- **Klären bei M-B53b:** Soll der geprüfte Versuch im Median mitzählen? Kommentar und Code widersprechen sich, je nach Lesart.
+- **Nicht prüfbar ohne Referenzaufnahmen:** wie genau die Bilderkennung an echten Aufnahmen ist (neun Wege).
+- **Nachlesen:** Ablauf des Reaktionstests im Volltext (Deary, Liewald & Nissan 2011).
+
+## Mathematikrest behoben (23.12., Zweig cloud/b-formelrest)
+
+M-B53b, M-C78, M-D54, M-D73, M-D75, M-D86, M-D86b, M-D87, M-D87b behoben, dazu M-C03 (Tag der
+Beobachtung). Tagesangaben aus Zeitpunkten laufen über `resultDay` (`src/domain/diary.ts`),
+Prüffälle in `tests/ortstag.spec.ts`. Nicht abgenommen.
+
+- **M-B53b:** Median der übrigen Versuche; verworfen wird je Durchgang nur der grösste Abweichler,
+  dann neu gerechnet. Gleichstand zweier Lager: «nicht eindeutig, bitte wiederholen».
+- **Offen, andere Sitzung (cloud/b-domainrechnen):** `DurationField` verteilt dreistellige Sekunden
+  schon beim Tippen (600 → 60 s).
+- **M-C78:** Geräte mit 50 oder 75 Hz melden jetzt diese Rate; ältere Messungen tragen 48 oder 72.
+- **Gemeldet, nicht geändert:** Altersklasse der Vergleichsgruppe nimmt das UTC-Jahr
+  (`communityCohort.ts`, nur an Silvester); der Server-Wochenbeginn in
+  `supabase/functions/_shared/push.ts` rechnet in UTC; `compositionChange` (`bodyComposition.ts`)
+  schneidet den UTC-Tag ab, hat aber keinen Aufrufer.
+
 ## Formelabgleich, neun Bereiche (23.12.)
 
 Nachgerechnet und behoben auf `cloud/b-formelabgleich`: [sprint/FORMELBEFUNDE-NEUN-BEREICHE.md](sprint/FORMELBEFUNDE-NEUN-BEREICHE.md), Zuordnung in [sprint/ZUORDNUNGSMATRIX.md](sprint/ZUORDNUNGSMATRIX.md). **Nicht abgenommen.**
@@ -892,11 +961,32 @@ Nachgerechnet und behoben auf `cloud/b-formelabgleich`: [sprint/FORMELBEFUNDE-NE
 | Gegenprüfung der zweiten Berichtigung (Sprungprofil, Ziel, Tragetest) und Endurteil; dazu die Zuordnung Register zu Rechenweg | Wissenschaft 1 |
 | Sprungprofil: Wert nur mit Vorbehalt, ohne Vergleich, Bestleistung, Ziel und Rang. Soll es dabei bleiben, eine Plausibilitätsgrenze geben oder der Test ruhen? | Betreiber, Quelle zur Messgenauigkeit |
 | Abgleich mit dem externen Paket (Spalte in der Matrix ist leer) | Paket |
-| Alte Ergebnisse mit falschem Lauftempo (Koppeltest) oder «0 %» bei 0/0: beim Lesen neu ableiten, Bestand bleibt (gebaut auf `cloud/s-korrektur-3`, gegengeprüft) | Sitzung Korrekturen, Bestätigung Betreiber |
+| Alte Ergebnisse mit falschem Lauftempo (Koppeltest) oder «0 %» bei 0/0: beim Lesen neu ableiten, Bestand bleibt (übernommen, vom Betreiber am 23.12. bestätigt, Nr. 20) | erledigt |
 | Alte Gruppenergebnisse ohne Last, Bahnlänge oder Radzeit gelten vorläufig als unbekannt: sichtbar und nachtragbar, aber kein Vergleich, Urteil oder Rang | Bestätigung Betreiber |
 | Strecke bei Tragetest, Schlitten, Treppe und Marsch ist freiwillig; ohne Angabe wird nur untereinander verglichen, mit Hinweis. Zum Pflichtfeld machen? | Betreiber |
 | Ziele: Dieser Zweig lässt unbrauchbare Messungen nicht zählen, `cloud/b-entwicklung` sperrt «erreicht» bei verschiedenen Ausführungen. Beide Regeln gelten zusammen und treffen sich in `testGoal.ts` | Zusammenführung |
 | Schranke 0,7 bei der Schwimmschwelle und Lasthinweis beim Sprungprofil sind Festlegungen von KYDON | Fachprüfung |
+| Rechnungen ausserhalb von `src/domain`, S-7, S-9, S-10 (gebaut auf `cloud/b-domainrechnen`): Tempo und Dauer nach dem Lauf aus den gemessenen Sekunden; Dezimalzeichen im CSV-Import aus der ganzen Datei, auch Schweizer Schreibweise (1'234.5); weiter offen: eine unlesbare Zelle neben einer lesbaren wird beim Import nicht gemeldet, und der Aktivitätsimport macht aus «k. A.» eine 0; Energieverfügbarkeit nur aus abgeschlossenen Tagen mit mehr als 0 kcal, unter 4 von 7 Tagen «zu wenig Einträge» | Gegenprüfung Sitzung Regression |
+| S-12 Zeitfeld (`cloud/b-domainrechnen`): dreistellige Sekunden werden beim Tippen nicht mehr umgelegt (600 s waren 60 s, 755 s waren 215 s). Früher so gespeicherte Zeiten lassen sich nicht erkennen und bleiben. «1,5» im Minutenfeld sind 1:30 (kam in Chromium als 15 an), Unlesbares wird am Feld gemeldet; ebenso berichtigt: Temperatur am Testtag und Gramm in der Lebensmittelsuche (21,5 wurde 215). Offen: Die übrigen Zahlenfelder erwarten ganze Zahlen und lassen ein Komma weiter still fallen («7,5» wird 75), etwa Minuten im Player, eigene Pläne, Uhr, Testtag | Gegenprüfung durch eine andere Sitzung |
+| Mindestens 4 von 7 belegten Tagen für die Energieverfügbarkeit ist eine Festlegung von KYDON, ohne Quelle | Fachprüfung |
+
+## Stand 23.12. — Gegenprüfung Pflichtstrecke und Texte (`cloud/b-texte-pflicht`)
+
+Behoben: Vorbelegung der Strecke nur aus derselben Variante und als solche gekennzeichnet (P-1, P-3); Sprungprofil ohne Wert, wenn ein halber Ableseschritt Pmax um mehr als 5,8 % verschiebt, KYDON-Festlegung nach Lindberg 2021 (P-4, ersetzt die 1-cm-Grenze oben); Haftungssatz, fehlende Vorgabe und Pflichtstern (P-5, P-7).
+Offen: P-2 (Grund «Strecke fehlt» in Gruppen) bei Entwicklung B; P-6 bleibt wie beschrieben: der CSV-Import nimmt an, ohne Strecke zählt es nicht im Vergleich; Einseiter aus P-7 mit R3-2 bei Entwicklung B. Neue Texte ohne muttersprachliche Prüfung.
+
+## Startpaket: Reserve von 80 KB (Zweig `cloud/b-startpaket`)
+
+Gemessen auf Integration `b56366f4` + `cloud/s-formelpaket` `e75a69f4`: Einstiegspaket 1 536 092 → 1 450 522 B (gz 465 888 → 442 001), Grenze 1 536 000 B unverändert. Nicht unabhängig abgenommen.
+
+- Beim Bau draussen: JSON-Schema-Ausgabe von zod (`scripts/zodOhneJsonSchema.ts`), Fundstelle/Befund/alte Regelkennungen zurückgezogener Vergleiche, doppelte Angaben der Referenzbasis (`scripts/referenzpaket.ts`).
+- Erst mit den Bildschirmen: was der Start nie aufruft, steht in eigenen Dateien neben dem Modul (Kopfzeile «den der Start nicht braucht»). Module mit berechneten Konstanten werden **nicht** von der alten Stelle weitergereicht (`protocolTexts`, `pricingOffers`, `inputValidation`, `testVariantEntry`, `referenceHistory`), sonst kommen sie wieder mit dem Start.
+
+| Was | Wartet auf |
+|---|---|
+| Zusammenführung mit dem Abgleich-Zweig: Konflikte in `activeWorkout.ts`, `analytics.ts`, `performanceAssessment.ts`, `reactionTime.ts`, `billing.ts`, `coachStatus.ts` — dessen Änderung an einer verschobenen Funktion gehört in die neue Datei. Dessen Auslagerungen (`motionRecord`, `trainingBlock`, `activityImport` u. a.) sind hier absichtlich nicht nachgebaut und kommen dazu | Koordination |
+| Weitere Reserve ohne Umbau: `KydonFormen` (Design-Zweig), `adaptation`/`setLog` (Methoden-Zweig), `resultView` | nach diesen Paketen |
+
 
 ## Stand 23.12. — Gegenprüfung Korrektur 3, kleine Punkte (R3-4 bis R3-7)
 
@@ -906,3 +996,13 @@ R3-1 und R3-2 liegen bei Entwicklung B, der Ruhetag-Teil aus R3-3 bei Training (
 ## Stand 23.12. — Abnahme-Rest K3-1 (`cloud/b-k3-basis`)
 
 Behoben: Eine gespeicherte Messung ohne verwertbaren Wert lässt die Achse nicht mehr als «nicht gemessen» erscheinen (Übersicht, Analyse, Bericht, Hinweise, Leistung, Einseiter, Schwerpunkte, Gruppenbericht, Diagnostik-Auswertung): «gemessen, ohne Wert», 8 Sprachen. Neue Texte ohne muttersprachliche Prüfung. Offen: unabhängige Abnahme.
+
+## Sprungprofil: Mindestlast (23.12.2026, für die Fachperson)
+
+Kein Pmax, F0 und v0, wenn die schwerste Zusatzlast unter **50 % der Körpermasse minus 2,5 kg** liegt. KYDON-Festlegung ohne Quelle; sie ersetzt die Sperre nach der Ablesung (5,8 %), die bevorzugt zu niedrige Werte durchliess. Zusätzlich ergibt ein Pmax über 100 W/kg keinen Wert (fast gleiche Höhen trotz Last). Herkunft: keine Studie, keine Quelle; gewählt zwischen den gerechneten Profilen (bis rund 40 W/kg) und den Ausreissern (über 200 W/kg). Bitte mitprüfen.
+
+- Rechnung: `scripts/forschung/sprungprofil-mindestlast.mjs`, Ausgabe `docs/forschung/formeln/sprungprofil-mindestlast.txt`; Einordnung in `gegenpruefung-pflichttexte.md`.
+- Einzelwerte streuen auch darüber stark (im mittleren Profil rund 41 % mehr als 10 % daneben). Kein Vergleich, keine Deutung, keine Bestleistung, kein Ziel.
+- Kein Oberflächentext nennt die Schwelle oder fordert zu einer Last auf. Die Testanleitung nennt weiter «z. B. 25 % und 50 % der Körpermasse».
+- **Frage an die Fachperson:** Sind 50 % (und das Beispiel in der Anleitung) für Jugendliche und Ungeübte vertretbar?
+- Gespeicherte Werte bleiben unverändert.

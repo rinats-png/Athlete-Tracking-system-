@@ -3,8 +3,9 @@ import { directionOf } from '../src/data/metricDirection'
 import { compareToEntry, REFERENCES } from '../src/data/references'
 import { lookupCandidate } from '../src/domain/benchmark'
 import { rateResult } from '../src/domain/rating'
+import { rankShort } from '../src/domain/rankDisplay'
 import {
-  ageAt, percentileShort, referenceStampOf, ruleIdOf, selectForResult, selectReferences, subjectOf,
+  ageAt, referenceStampOf, ruleIdOf, selectForResult, selectReferences, subjectOf,
   type RatingContext, type SubjectContext,
 } from '../src/domain/referenceSelection'
 import { radarProfile } from '../src/lib/scoring'
@@ -99,10 +100,11 @@ test('7: Ergebnis, Radar, Bericht und CSV nennen dieselbe Regel und dasselbe Per
   data.results = [{ ...r, protocol: {} as StoredResult['protocol'], context: {} as StoredResult['context'] }]
   const csv = resultsToCsv({ ...data, branding: emptyData().branding } as Parameters<typeof resultsToCsv>[0], 'de')
   expect(csv).toContain(candidate.ruleId)
-  expect(csv).toContain(String(candidate.comparison.percentile))
+  // Aus Mittel und Streuung wird nirgends ein Rang ausgegeben.
+  expect(csv).not.toContain(String(candidate.comparison.percentile))
   expect(csv).toContain('Prüfgruppe Fechten')
   expect(csv).toContain(',model,')
-  expect(percentileShort(candidate.comparison)).toMatch(/^≈P\d+$/)
+  expect(rankShort(candidate.comparison)).toBeNull()
   })
 })
 

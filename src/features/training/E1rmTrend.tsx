@@ -60,6 +60,7 @@ export function E1rmTrend({ points, height = 40, label }: { points: TrendPoint[]
       <svg width={W} height={H} role="img" aria-label={label} className="block overflow-visible">
         {points.map((p, i) => (
           <g key={p.performedAt}>
+            {/* `e1rmHistory` schreibt den Trainingstag als 12 Uhr UTC: abschneiden, nicht `resultDay()`. */}
             <title>{`${p.performedAt.slice(0, 10)}: ${p.value.toFixed(1)} kg`}</title>
             <line x1={x(i)} x2={x(i)} y1={y(p.value)} y2={H - PAD} stroke="var(--line)" strokeWidth={1} />
             <circle cx={x(i)} cy={y(p.value)} r={3} fill="var(--accent)" />

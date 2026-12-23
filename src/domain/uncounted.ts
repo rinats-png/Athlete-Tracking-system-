@@ -22,8 +22,17 @@ export function uncountedBefore(results: StoredResult[], result: StoredResult): 
 export function unvaluedAxis(results: StoredResult[], axisId: string): boolean {
   const source = axisById(axisId)?.source
   if (!source) return false
-  const mine = results.filter((r) =>
-    source.kind === 'dimension' ? source.dimension in (getTest(r.testSlug)?.dimensionMetrics ?? {}) : source.metricKey in r.metrics,
-  )
-  return mine.length > 0 && !mine.some((r) => r.score != null && incomparableReason(r) == null)
+  // Messungen, die die Achse liefern sollten — auch wenn ihnen die Kennzahl fehlt
+  // (Griffkraft ohne Körpergewicht hat keinen Wert je Kilogramm).
+  const mine = results.filter((r) => {
+    const test = getTest(r.testSlug)
+    if (source.kind === 'dimension') return source.dimension in (test?.dimensionMetrics ?? {})
+    return source.metricKey in r.metrics || (test?.derivedMetrics?.includes(source.metricKey) ?? false) || test?.primaryMetric === source.metricKey
+  })
+  // Wie die Bewertung: es zählt die Kennzahl der Achse, nicht der Gesamtwert.
+  const hasValue = (r: StoredResult) => {
+    const key = source.kind === 'dimension' ? getTest(r.testSlug)!.dimensionMetrics[source.dimension]! : source.metricKey
+    return Number.isFinite({ ...r.values, ...r.metrics }[key]) && incomparableReason(r) == null
+  }
+  return mine.length > 0 && !mine.some(hasValue)
 }

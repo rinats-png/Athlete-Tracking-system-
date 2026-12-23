@@ -1,3 +1,4 @@
+import { testTrend } from '@/domain/analytics'
 import { incomparableReason } from '@/domain/protocolMatch'
 import { ratingContextOf } from '@/domain/referenceSelection'
 import { judgedBetween } from '@/domain/performanceAssessment'
@@ -23,7 +24,7 @@ import { journey } from '@/domain/journey'
 import { comparableDevice, comparableResults } from '@/domain/change'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
 import { DirectionNote } from '@/features/shared/DirectionNote'
-import { sameDevice } from '@/domain/reactionTime'
+import { rateRenamed, sameDevice } from '@/domain/reactionTime'
 import { PerformanceJourney } from '@/components/signature/PerformanceJourney'
 import { formatDate, formatMeasurement } from '@/lib/format'
 import { formatChange, formatDifference, formatLimit } from '@/lib/resultView'
@@ -80,9 +81,11 @@ export function HistoryHome() {
     return comparableResults(data.results, activeSlug, device).filter((r) => new Date(r.performedAt).getTime() >= cutoff)
   }, [data.results, activeSlug, range, device])
   const points = useMemo(() => shown.map((r) => ({ performedAt: r.performedAt, value: r.score as number, testSlug: r.testSlug, protocol: r.protocol, values: r.values })), [shown])
+  const line = useMemo(() => (activeSlug ? testTrend(shown, activeSlug).line : null), [shown, activeSlug])
   // Andere Geräte nennt schon der Gerätehinweis; hier zählt nur, was am selben Gerät anders gemessen ist.
   const onDevice = device ? data.results.filter((r) => sameDevice(r.context?.equipment, device)) : data.results
   const comparable = activeSlug ? comparableResults(data.results, activeSlug, device) : []
+  const rate = device ? rateRenamed(device, data.results.filter((r) => r.testSlug === activeSlug).map((r) => r.context?.equipment)) : null
   // «Keine Messung» nur, wenn im Zeitraum auch keine ohne Wert oder ohne Vergleich liegt.
   const unrankedInRange = data.results.filter(
     (r) => r.testSlug === activeSlug && (r.score == null || incomparableReason(r) != null) && (RANGE_DAYS[range] == null || Date.parse(r.performedAt) >= Date.now() - RANGE_DAYS[range]! * 86_400_000),
@@ -189,7 +192,7 @@ export function HistoryHome() {
             {test && (
               // Die Kurve trägt die Datenfarbe (Reihe 1), nicht die Aktionsfarbe.
               <div className="px-2 py-3" style={{ ['--accent' as string]: 'var(--series-1)' }}>
-                <TrendChart points={points} unit={test.primaryUnit} locale={locale} label={pick(test.name, locale)} height={220} showFit />
+                <TrendChart points={points} unit={test.primaryUnit} locale={locale} label={pick(test.name, locale)} height={220} line={line} />
               </div>
             )}
             <dl className="grid grid-cols-2 gap-x-4 gap-y-2 border-t border-line px-4 py-3 text-[13px] sm:grid-cols-4">
@@ -226,6 +229,11 @@ export function HistoryHome() {
             {device && (
               <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted" data-testid="history-device">
                 {t('historyHome.deviceOnly', { device })}
+              </p>
+            )}
+            {rate && (
+              <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted" data-testid="history-rate">
+                {t('historyHome.rateRenamed', rate)}
               </p>
             )}
           </>

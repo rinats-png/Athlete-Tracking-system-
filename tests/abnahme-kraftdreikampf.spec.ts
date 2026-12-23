@@ -8,18 +8,18 @@ import { netz } from './ohneNetz'
 /**
  * Unabhängige Abnahme A07 (docs/sprint/ABNAHME-PAKETE.md): Kraftdreikampf-Vergleich in der Oberfläche.
  * Seit der Regel der Gruppengrössen (jede Person einmal) gilt OpenPowerlifting statt van den Hoek:
- * Rang und Viertel innerhalb des Wettkampffelds, keine Stufe.
+ * belegter Bereich und Viertel innerhalb des Wettkampffelds, keine Stufe.
  */
 const BILDER = process.env.ABNAHME_BILDER
 const GRUPPE = (JSON.parse(readFileSync(new URL('../docs/forschung/referenzdb/werte/openpowerlifting.json', import.meta.url), 'utf-8')) as { gruppen: Record<string, never>[] }).gruppen
   .find((g: Record<string, any>) => g.test === 'back_squat_1rm' && g.kennzahl === 'last' && g.geschlecht === 'm' && g.alter_von === 30 && g.merkmale.gewichtsklasse === '-83' && g.merkmale.wettkampfart === 'dreikampf' && g.merkmale.doping === 'geprueft')! as Record<string, number>
-/** 180 kg zwischen zwei Stützstellen der Auswertung, geradlinig dazwischen. */
-const RANG = (() => {
+/** Die zwei Marken der Auswertung um 180 kg; ein einzelner Rang steht nirgends (Entscheid 02 vom 23.12.2026). */
+const MARKEN = (() => {
   const p = [5, 10, 25, 50, 75, 90, 95]
   const i = p.findIndex((x) => GRUPPE[`p${x}`] > 180)
-  const [u, o] = [GRUPPE[`p${p[i - 1]}`], GRUPPE[`p${p[i]}`]]
-  return Math.round(p[i - 1] + ((180 - u) / (o - u)) * (p[i] - p[i - 1]))
+  return [p[i - 1], p[i]]
 })()
+const imBereich = new RegExp(`\\b${MARKEN[0]}\\b.*\\b${MARKEN[1]}\\b`)
 const SPEICHERN = /speichern|save|enregistrer|guardar|opslaan|gem\b|gem |spara|lagre/i
 const heber = (gewicht: number | null) => {
   const data = emptyData()
@@ -50,8 +50,8 @@ for (const [i, locale] of (['de', 'en', 'fr', 'es', 'nl', 'da', 'sv', 'nb'] as A
     await page.setViewportSize({ width: 320, height: 720 })
     await messen(page, locale, i % 2 ? 'dark' : 'light', '180', '1')
     const stand = page.getByTestId('result-standing').first()
-    // Klasse bis 83 kg, 30 bis 39 Jahre, geprüft: der Wert aus der Auswertung, unabhängig vom Produktcode gerechnet.
-    await expect(stand).toContainText(String(RANG))
+    // Klasse bis 83 kg, 30 bis 39 Jahre, geprüft: die Marken aus der Auswertung, unabhängig vom Produktcode gelesen.
+    await expect(stand).toContainText(imBereich)
     await page.getByTestId('result-sources').first().locator('summary').click()
     const text = await page.getByTestId('result-sources').first().innerText()
     expect(text).toContain('OpenPowerlifting')
@@ -81,7 +81,7 @@ test('ohne Netz nach dem ersten Laden: messen und einordnen', async ({ page, con
   await wettkampf(page)
   await page.getByRole('button', { name: SPEICHERN }).first().click()
   await page.waitForURL('**/ergebnis/**')
-  await expect(page.getByTestId('result-standing').first()).toContainText(String(RANG))
+  await expect(page.getByTestId('result-standing').first()).toContainText(imBereich)
 })
 
 test('320 px: der grosse Messwert bleibt innerhalb der Karte', async ({ page }) => {

@@ -17,11 +17,13 @@ import { consentStatus, type ConsentStatus } from '@/domain/consent'
 import { useBilling } from '@/features/billing/BillingProvider'
 import { LimitNotice } from '@/features/billing/CoachPlanPanel'
 import { TEST_CATALOG, getTest } from '@/data/testCatalog'
-import { methodChoicesFor } from '@/data/protocolV1'
-import { crossIssues, hasErrors, isDay, valueIssues, type ValidationIssue } from '@/domain/validation'
+import { methodChoicesFor } from '@/data/protocolTexts'
+import { crossIssues, hasErrors, valueIssues, type ValidationIssue } from '@/domain/validation'
+import { isDay } from '@/domain/inputValidation'
 import { DurationField } from '@/components/ui/DurationField'
 import { groupStats, MIN_FOR_SPREAD } from '@/domain/groupStats'
-import { kioskSupported } from '@/domain/kiosk'
+import { ExclusionLines } from '@/features/shared/ExclusionLines'
+import { kioskSupported, doneOnDay } from '@/domain/kiosk'
 import { MaxTestWarning } from '@/features/tests/MaxTestWarning'
 import { formatNumber } from '@/lib/format'
 import type { AppLocale } from '@/i18n/locales'
@@ -32,7 +34,8 @@ import { stationState, testDayFor, testDaysFor } from '@/domain/testDay'
 import { TestDaySelect } from './TestDaySelect'
 import { StationResults } from './StationResults'
 import { VariantFields } from '@/features/shared/VariantFields'
-import { variantFieldsOf, variantValues } from '@/domain/testVariants'
+import { variantFieldsOf } from '@/domain/testVariants'
+import { variantValues } from '@/domain/testVariantEntry'
 import { MethodField } from '@/features/shared/MethodField'
 import { RosterFilter } from './RosterFilter'
 import { useRosterFilter } from './useRosterFilter'
@@ -110,7 +113,7 @@ export function GroupTestScreen() {
   // Ausgelassene (ohne Wert) gehören nicht in den Nenner der Station.
   const skipped = new Set(dayPlan ? active.filter((a) => stationState(dayPlan, a, slug) === 'skipped').map((a) => a.id) : [])
   const stats = written != null && slug ? groupStats(active.filter((a) => !skipped.has(a.id)), slug, day) : null
-  const recorded = slug && active.some((a) => a.results.some((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day))
+  const recorded = slug && doneOnDay(active, slug, day).size > 0
 
   // Ohne Einwilligung oder über der Stufe wird nicht geschrieben. Dann darf es
   // auch kein Feld geben, dessen Wert beim Speichern still verfällt.
@@ -135,10 +138,11 @@ export function GroupTestScreen() {
   // Errechneter Leitwert (1RM, W/kg, Index …): erfasst werden die Rohwerte wie im Einzeltest.
   const rawFields = test ? rawFieldsOf(test, variant) : null
   // Die Strecke der letzten Messung steht vorbelegt da, sobald die Zeile begonnen ist: vorher begänne sie jede Zeile.
+  const lastFor = (id: string) => lastDistance(active.find((a) => a.id === id)?.results ?? [], slug, variant)
   const cells = (id: string): (number | null)[] => {
     const typed = (rawFields ?? []).map((f) => entries[`${id}|${f.key}`] ?? null)
     if (!rawFields || typed.every((v) => v == null) || `${id}|distanceM` in entries) return typed
-    const last = lastDistance(active.find((a) => a.id === id)?.results ?? [], slug)
+    const last = lastFor(id)
     return rawFields.map((f, i) => (f.key === 'distanceM' ? last : typed[i]))
   }
   const entryOf = (id: string): Record<string, number> | null => {
@@ -302,6 +306,7 @@ export function GroupTestScreen() {
                 value={entries[athlete.id] ?? null}
                 raw={rawFields ? JSON.stringify(cells(athlete.id)) : undefined}
                 variant={variant}
+                prefilled={rawFields?.some((f) => f.key === 'distanceM') === true && !(`${athlete.id}|distanceM` in entries) && lastFor(athlete.id) != null}
                 skipped={skipped.has(athlete.id)}
                 locked={locked.has(athlete.id) ? consentStatus(athlete) : null}
                 onChange={setEntry}
@@ -345,6 +350,7 @@ export function GroupTestScreen() {
                 value={t('group.ofTotal', { measured: stats.measured, total: stats.total })}
               />
               {stats.otherMethod > 0 && <Row label={t(slug === 'combat_rounds' ? 'group.otherRounds' : 'group.otherMethod')} value={String(stats.otherMethod)} />}
+              <ExclusionLines excluded={stats.excluded} reasons={['noValue', 'incomparable', 'outdated']} />
               {skipped.size > 0 && <Row label={t('testDay.skippedState')} value={String(skipped.size)} />}
             </dl>
             <p className="mt-3 text-[12px] leading-relaxed text-ink-muted">{t('group.caveat')}</p>
@@ -383,6 +389,7 @@ const EntryRow = memo(function EntryRow({
   value,
   raw,
   variant,
+  prefilled,
   skipped,
   locked,
   onChange,
@@ -394,6 +401,8 @@ const EntryRow = memo(function EntryRow({
   /** Rohwerte dieser Person als JSON-Liste (Text, damit `memo` greift). */
   raw?: string
   variant: Record<string, number | null>
+  /** Die Strecke stammt aus der letzten Messung, nicht aus dieser Eingabe. */
+  prefilled?: boolean
   skipped: boolean
   /** Gesperrt (Einwilligung oder Stufe): statt des Felds der Grund und der Weg. */
   locked: ConsentStatus | null
@@ -454,7 +463,10 @@ const EntryRow = memo(function EntryRow({
             return field.type === 'duration' ? (
               <DurationField key={field.key} {...shared} />
             ) : (
-              <NumberField key={field.key} {...shared} unit={field.unit} step={field.step ?? (field.type === 'integer' ? 1 : 0.1)} />
+              <div key={field.key}>
+                <NumberField {...shared} unit={field.unit} step={field.step ?? (field.type === 'integer' ? 1 : 0.1)} />
+                {prefilled && field.key === 'distanceM' && values[i] != null && <p className="mt-1 text-[12px] text-ink-muted">{t('tests.fromLast')}</p>}
+              </div>
             )
           })}
         </div>

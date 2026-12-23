@@ -18,6 +18,11 @@ export interface WhatsNewRelease {
 
 export const WHATS_NEW: WhatsNewRelease[] = [
   {
+    // Bildrate 50/75 Hz richtig benannt: auf solchen Geräten beginnt die Reaktionsreihe neu.
+    id: '2026-12-23',
+    items: ['reactionRate'],
+  },
+  {
     // Suche über Sportarten, Tests, Einheiten, Pläne, Übungen und Ziele.
     id: '2026-10-25',
     items: ['search'],

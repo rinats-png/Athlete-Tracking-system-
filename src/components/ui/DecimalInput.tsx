@@ -33,7 +33,8 @@ export function DecimalInput({
   ...rest
 }: {
   value: number | null | undefined
-  onValue: (value: number | null) => void
+  /** `invalid`: es steht Text da, der keine eindeutige Zahl ist, auch «+» oder «-» allein (nicht dasselbe wie leer). */
+  onValue: (value: number | null, invalid?: boolean) => void
 } & Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'value' | 'onChange' | 'inputMode'>) {
   const { t, i18n } = useTranslation()
   const locale = toAppLocale(i18n.resolvedLanguage)
@@ -87,7 +88,8 @@ export function DecimalInput({
           const pasted = (e.nativeEvent as InputEvent).inputType === 'insertFromPaste'
           if (!pasted && !/^[-+]?[\d.,\s\u00a0]*$/.test(raw)) return
           setText(raw)
-          onValue(readInputNumber(raw, locale).value)
+          const next = readInputNumber(raw, locale)
+          onValue(next.value, next.value == null && next.state !== 'empty')
         }}
         onKeyDown={(e) => {
           rest.onKeyDown?.(e)

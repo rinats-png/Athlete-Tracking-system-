@@ -1,6 +1,6 @@
 import { getTest } from '@/data/testCatalog'
 import type { StoredResult } from '@/lib/store/localStore'
-import { localDay } from '@/domain/diary'
+import { localDay, resultDay } from '@/domain/diary'
 import { protocolKey } from '@/domain/protocolMatch'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 
@@ -45,7 +45,7 @@ export function journey(
   const nodes: JourneyNode[] = [
     {
       kind: 'start',
-      on: scored[0].performedAt.slice(0, 10),
+      on: resultDay(scored[0].performedAt),
       testSlug: scored[0].testSlug,
       value: scored[0].score,
     },
@@ -65,7 +65,7 @@ export function journey(
       if (better) {
         nodes.push({
           kind: 'personal_best',
-          on: result.performedAt.slice(0, 10),
+          on: resultDay(result.performedAt),
           testSlug: result.testSlug,
           value: score,
         })

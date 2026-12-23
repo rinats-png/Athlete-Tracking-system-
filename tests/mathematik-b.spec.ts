@@ -278,6 +278,7 @@ test.describe('Sprung', () => {
 
   test('B-16 Kraft-Geschwindigkeits-Profil (Samozino)', () => {
     let checked = 0
+    let refused = 0
     for (let i = 0; i < N; i++) {
       const bw = num(50, 120)
       const po = int(25, 50)
@@ -286,20 +287,32 @@ test.describe('Sprung', () => {
       const h0 = num(30, 55)
       const h1 = num(18, h0 - 5)
       const h2 = num(5, h1 - 4)
-      const pts = [[0, h0], [l1, h1], [l2, h2]].map(([add, h]) => ({ v: Math.sqrt(9.81 * (h / 100) / 2), f: (bw + add) * 9.81 * (h / 100 / (po / 100) + 1) }))
       // Normalgleichungen
-      const s = pts.reduce((a, p) => ({ x: a.x + p.v, y: a.y + p.f, xx: a.xx + p.v * p.v, xy: a.xy + p.v * p.f }), { x: 0, y: 0, xx: 0, xy: 0 })
-      const slope = (3 * s.xy - s.x * s.y) / (3 * s.xx - s.x * s.x)
-      const f0 = (s.y - slope * s.x) / 3
-      if (!(slope < 0 && f0 > 0)) continue
-      const v0 = -f0 / slope
+      const fit = (heights: number[]) => {
+        const pts = [0, l1, l2].map((add, k) => ({ v: Math.sqrt(9.81 * (heights[k] / 100) / 2), f: (bw + add) * 9.81 * (heights[k] / 100 / (po / 100) + 1) }))
+        const s = pts.reduce((a, p) => ({ x: a.x + p.v, y: a.y + p.f, xx: a.xx + p.v * p.v, xy: a.xy + p.v * p.f }), { x: 0, y: 0, xx: 0, xy: 0 })
+        const slope = (3 * s.xy - s.x * s.y) / (3 * s.xx - s.x * s.x)
+        const f0 = (s.y - slope * s.x) / 3
+        return { f0, v0: -f0 / slope, pmax: slope < 0 && f0 > 0 ? (f0 * (-f0 / slope)) / 4 : null }
+      }
+      const { f0, v0, pmax } = fit([h0, h1, h2])
+      if (pmax == null) continue
+      // KYDON-Festlegungen: schwerste Zusatzlast mindestens halbe Körpermasse minus 2,5 kg, Pmax höchstens 100 W/kg.
+      const enough = l2 >= bw / 2 - 2.5
       const m = d('fv_profile_jump', { pushOffCm: po, sjHeight0Cm: h0, load1Kg: l1, sjHeight1Cm: h1, load2Kg: l2, sjHeight2Cm: h2 }, { bodyWeightKg: bw })
+      if (!enough || pmax / bw > 100) {
+        expect('pmax_w_per_kg_fv' in m).toBe(false)
+        refused++
+        continue
+      }
       near(m.f0_n_per_kg, f0 / bw)
       near(m.v0_m_s, v0)
       near(m.pmax_w_per_kg_fv, (f0 * v0) / 4 / bw)
       checked++
     }
-    expect(checked).toBeGreaterThan(120)
+    expect(checked + refused).toBeGreaterThan(120)
+    expect(checked).toBeGreaterThan(50)
+    expect(refused).toBeGreaterThan(0)
     // Höhere Last, höherer Sprung: keine fallende Gerade, keine Zahl.
     expect('pmax_w_per_kg_fv' in d('fv_profile_jump', { pushOffCm: 35, sjHeight0Cm: 20, load1Kg: 20, sjHeight1Cm: 40 })).toBe(false)
   })
@@ -426,7 +439,9 @@ test.describe('Ausdauer', () => {
       const [bike, run] = [int(10, 45), int(1000, 21100)]
       const total = 60 * bike + Math.ceil((run / 1000) * int(121, 600))
       near(d('brick_bike_run', { durationSeconds: total, bikeMinutes: bike, runDistanceM: run }).avg_pace_s_per_km, ((total - 60 * bike) * 1000) / run)
-      const [t, dm, gain] = [int(120, 3600), int(200, 8000), int(20, 1500)]
+      // Mehr Höhenmeter als Strecke gibt es auf keinem Weg; dazu rechnet der Test nichts (tests/formelfehler.spec.ts).
+      const [t, dm] = [int(120, 3600), int(200, 8000)]
+      const gain = int(20, Math.min(1500, dm))
       const up = d('uphill_run_test', { durationSeconds: t, distanceM: dm, elevationGainM: gain })
       near(up.vertical_speed_m_per_h, gain / (t / 3600))
       near(up.grade_percent, (100 * gain) / dm)
@@ -695,7 +710,8 @@ test.describe('Kampfsport, Zirkel, Seiten', () => {
       const c = d('cindy_20min_amrap', { rounds: ro, partialReps: pa })
       near(c.total_reps, ro * (5 + 10 + 15) + pa)
       near(c.reps_per_minute, (ro * 30 + pa) / 20)
-      near(d('grappling_circuit_5min', { rounds: ro, partialReps: pa }).total_reps, ro * 3 + pa)
+      // Je Runde drei Elemente: mehr als zwei bleiben nie übrig.
+      near(d('grappling_circuit_5min', { rounds: ro, partialReps: pa % 3 }).total_reps, ro * 3 + (pa % 3))
       const cal = int(20, 400)
       near(d('assault_bike_10min_cal', { calories: cal }).calories_per_minute, cal / 10)
       near(d('rope_skipping_3min', { reps: cal }).reps_per_minute, cal / 3)
@@ -750,8 +766,9 @@ test.describe('Sammelwerte und Hilfsrechnungen', () => {
   test('B-46 Kampfausdauerwert', () => {
     for (let i = 0; i < N; i++) {
       const [a, b, f] = [num(6, 18, 2), num(6, 18, 2), num(0, 50)]
-      const got = fightEnduranceScore([res('special_judo_fitness_test', { sjft_index: a }), res('special_wrestling_fitness_test', { swft_index: b }), res('punch_test_60s', { fatigue_index_percent: f })])
-      near(got?.value, (clamp100(((16 - Math.min(a, b)) / 8) * 100) + clamp100(((40 - f) / 35) * 100)) / 2, 1e-9)
+      // Zwei verschiedene Tests: es zählt der jüngere, nicht der günstigere.
+      const got = fightEnduranceScore([res('special_judo_fitness_test', { sjft_index: a }), res('special_wrestling_fitness_test', { swft_index: b }, { performedAt: '2026-12-02T10:00:00.000Z' }), res('punch_test_60s', { fatigue_index_percent: f })])
+      near(got?.value, (clamp100(((16 - b) / 8) * 100) + clamp100(((40 - f) / 35) * 100)) / 2, 1e-9)
     }
     expect(fightEnduranceScore([res('special_judo_fitness_test', { sjft_index: 12 })])).toBeNull()
   })
@@ -1077,7 +1094,7 @@ test.describe('Formelregister gegen Verlaufsrechnungen', () => {
   const entry = (i: number, durationMin: number, rpe = 1, extra: Record<string, unknown> = {}) =>
     ({ day: day(i), sessions: [{ id: `s${i}`, durationMin, rpe }], ...extra }) as never
   const act = (i: number, over: Record<string, unknown> = {}) =>
-    ({ id: `a${i}`, day: day(i), name: 'Lauf', sport: 'run', distanceM: 10000, movingS: 3600, elapsedS: 3600, avgHr: 140, maxHr: 170, elevM: 0, ...over }) as never
+    ({ id: `a${i}`, day: day(i), name: 'Lauf', sport: 'run', distanceM: 10000, movingS: 3600, elapsedS: over.movingS ?? 3600, avgHr: 140, maxHr: 170, elevM: 0, ...over }) as never
   const mean = (x: number[]) => x.reduce((a, b) => a + b, 0) / x.length
 
   test('B-65 Kohlenhydrate und Protein je Tag, Stufen aus Trainingsminuten', () => {
@@ -1138,7 +1155,7 @@ test.describe('Formelregister gegen Verlaufsrechnungen', () => {
       const m = mean(w)
       const sd = Math.sqrt(mean(w.map((x) => (x - m) ** 2)))
       near(s.monotony.value, m / sd, 0.0051)
-      near(s.strain.value, wochen[4] * (Math.round((m / sd) * 100) / 100), 0.5)
+      near(s.strain.value, wochen[4] * (m / sd), 0.5 + 1e-9)
     }
     expect(text('load_spike')).toContain('mehr als 30 %')
     expect(text('load_monotony')).toContain('Standardabweichung über 7 Tage')

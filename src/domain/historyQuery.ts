@@ -1,3 +1,4 @@
+import { resultDay } from '@/domain/diary'
 import { comparableResults } from '@/domain/change'
 import { incomparableReason, protocolKey } from '@/domain/protocolMatch'
 import { getTest, TEST_CATALOG } from '@/data/testCatalog'
@@ -89,7 +90,7 @@ export function queryHistory(
     if (query.dimension !== 'all' && !(query.dimension in test.dimensionMetrics)) return false
     if (query.assessmentId !== 'all' && result.assessmentId !== query.assessmentId) return false
 
-    const day = result.performedAt.slice(0, 10)
+    const day = resultDay(result.performedAt)
     if (query.from && day < query.from) return false
     if (query.to && day > query.to) return false
 

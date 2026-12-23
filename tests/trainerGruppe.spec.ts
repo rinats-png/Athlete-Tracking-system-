@@ -77,12 +77,12 @@ test.describe('Gruppen-Heatmap mit Kader (C07)', () => {
     geprueft()
   })
 
-  test('ohne geprüfte Referenz steht «ohne Referenz» da, kein Muster und keine Null', async ({ page }) => {
+  test('ohne geprüfte Referenz steht «ohne Einstufung» da, kein Muster und keine Null', async ({ page }) => {
     await openTrainerDemo(page)
     await page.goto('/trainer/heatmap', { waitUntil: 'domcontentloaded' })
     const group = page.getByTestId('heatmap-group')
     const row = (name: string) => group.getByRole('row').filter({ has: page.getByRole('rowheader', { name }) })
-    await expect(row('Jonas Weber').getByText('ohne Referenz').first()).toBeVisible()
+    await expect(row('Jonas Weber').getByText('ohne Einstufung').first()).toBeVisible()
     // Kampfausdauer ist bei niemandem gemessen: Strich, keine Null.
     await expect(row('Ole Brandt').getByRole('cell').last()).toHaveText('—')
     await expect(group.locator('[data-open="true"]')).toHaveCount(0)

@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
-import { MEASUREMENT_METHODS, METHOD_CHOICES, methodChoicesFor, PROTOCOL_V1 } from '../src/data/protocolV1'
+import { MEASUREMENT_METHODS } from '../src/data/protocolV1'
+import { METHOD_CHOICES, methodChoicesFor, PROTOCOL_V1 } from '../src/data/protocolTexts'
 import { getTest } from '../src/data/testCatalog'
 import { changeReport, comparableResults } from '../src/domain/change'
 import { metricSeries } from '../src/domain/cockpit'
