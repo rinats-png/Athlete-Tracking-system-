@@ -6726,6 +6726,8 @@
     },
     "limit": {
       "own": "Only a difference of more than {{limit}} is more than your usual variation, estimated from your {{count}} measurements before.",
+      "short": "Limit: {{limit}} (from {{count}})",
+      "shortNote": "Limit: only a difference larger than this is more than your usual variation. It is estimated from your measurements before; their number is in brackets.",
       "published": "Only a difference of more than {{limit}} is more than the measurement error. Your own variation is not known yet, so this limit comes from a study."
     },
     "literature": {

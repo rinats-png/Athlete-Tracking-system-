@@ -188,7 +188,7 @@ export function OnePagerScreen() {
                       {change.verdict === 'first'
                         ? t('onePager.noChange')
                         : `${formatChange(result.testSlug, change, locale)} ${comparedToText(t, change)} · ${t(`athleteToday.changes.verdict.${change.verdict}`)}`}
-                      {change.verdict !== 'first' && <JudgedLimit result={result} judged={change} />}
+                      {change.verdict !== 'first' && <JudgedLimit result={result} judged={change} short />}
                     </td>
                   </tr>
                 )
@@ -196,6 +196,7 @@ export function OnePagerScreen() {
             </tbody>
           </table>
           </div>
+          {latest.some((r) => judgedChange(data.results, r, context).detectable != null) && <p className="mt-1 text-[12px] text-ink-muted">{t('development.limit.shortNote')}</p>}
         </section>
 
         {/* --- Was das hier nicht ist ------------------------------------- */}

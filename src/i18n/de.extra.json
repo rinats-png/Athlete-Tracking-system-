@@ -6726,6 +6726,8 @@
     },
     "limit": {
       "own": "Erst mehr als {{limit}} Unterschied ist mehr als deine übliche Schwankung, geschätzt aus deinen {{count}} Messungen davor.",
+      "short": "Grenze: {{limit}} (aus {{count}})",
+      "shortNote": "Grenze: Erst mehr Unterschied als dieser Wert ist mehr als deine übliche Schwankung. Sie ist aus deinen Messungen davor geschätzt; ihre Anzahl steht in Klammern.",
       "published": "Erst mehr als {{limit}} Unterschied ist mehr als der Messfehler. Deine eigene Schwankung ist noch nicht bekannt, deshalb stammt diese Grenze aus einer Studie."
     },
     "literature": {

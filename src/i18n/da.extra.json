@@ -6726,6 +6726,8 @@
     },
     "limit": {
       "own": "Først en forskel på mere end {{limit}} er mere end din sædvanlige variation, anslået ud fra dine {{count}} målinger før.",
+      "short": "Grænse: {{limit}} (ud fra {{count}})",
+      "shortNote": "Grænse: først en større forskel end denne værdi er mere end din sædvanlige variation. Den er anslået ud fra dine målinger før; antallet står i parentes.",
       "published": "Først en forskel på mere end {{limit}} er mere end målefejlen. Din egen variation er endnu ikke kendt, så grænsen kommer fra en undersøgelse."
     },
     "literature": {

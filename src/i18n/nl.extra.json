@@ -6726,6 +6726,8 @@
     },
     "limit": {
       "own": "Pas een verschil van meer dan {{limit}} is meer dan je gebruikelijke variatie, geschat uit je {{count}} metingen ervoor.",
+      "short": "Grens: {{limit}} (uit {{count}})",
+      "shortNote": "Grens: pas een groter verschil dan deze waarde is meer dan je gebruikelijke variatie. Ze is geschat uit je metingen ervoor; het aantal staat tussen haakjes.",
       "published": "Pas een verschil van meer dan {{limit}} is meer dan de meetfout. Je eigen variatie is nog niet bekend, daarom komt deze grens uit een studie."
     },
     "literature": {

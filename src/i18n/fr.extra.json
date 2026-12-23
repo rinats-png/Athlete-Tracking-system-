@@ -6726,6 +6726,8 @@
     },
     "limit": {
       "own": "Seul un écart de plus de {{limit}} dépasse ta variation habituelle, estimée à partir de tes {{count}} mesures précédentes.",
+      "short": "Limite : {{limit}} (sur {{count}})",
+      "shortNote": "Limite : seul un écart supérieur à cette valeur dépasse ta variation habituelle. Elle est estimée à partir de tes mesures précédentes ; leur nombre figure entre parenthèses.",
       "published": "Seul un écart de plus de {{limit}} dépasse l'erreur de mesure. Ta propre variation n'est pas encore connue, cette limite vient donc d'une étude."
     },
     "literature": {

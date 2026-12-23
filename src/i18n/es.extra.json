@@ -6726,6 +6726,8 @@
     },
     "limit": {
       "own": "Solo una diferencia de más de {{limit}} supera tu variación habitual, estimada a partir de tus {{count}} mediciones anteriores.",
+      "short": "Límite: {{limit}} (de {{count}})",
+      "shortNote": "Límite: solo una diferencia mayor que este valor supera tu variación habitual. Se estima a partir de tus mediciones anteriores; su número figura entre paréntesis.",
       "published": "Solo una diferencia de más de {{limit}} supera el error de medición. Tu propia variación aún no se conoce, por eso este límite viene de un estudio."
     },
     "literature": {

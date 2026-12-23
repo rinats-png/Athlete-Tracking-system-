@@ -15,6 +15,13 @@ import { cn } from '@/lib/utils'
  */
 const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex]:not([tabindex="-1"])'
 
+/** Die Seite hinter einem Blatt ist nicht bedienbar: auch für Vorlesehilfen, die `aria-modal` nicht beachten. */
+let openSheets = 0
+function lockPage(step: 1 | -1) {
+  openSheets += step
+  document.getElementById('root')?.toggleAttribute('inert', openSheets > 0)
+}
+
 export function Sheet({ open, onClose, title, label, children, testId = 'sheet', className }: {
   open: boolean
   onClose: () => void
@@ -35,6 +42,7 @@ export function Sheet({ open, onClose, title, label, children, testId = 'sheet',
   useEffect(() => {
     if (!open) return
     const before = document.activeElement as HTMLElement | null
+    lockPage(1)
     box.current?.focus()
     const onKey = (e: KeyboardEvent) => {
       const own = box.current
@@ -61,6 +69,7 @@ export function Sheet({ open, onClose, title, label, children, testId = 'sheet',
     window.addEventListener('keydown', onKey)
     return () => {
       window.removeEventListener('keydown', onKey)
+      lockPage(-1)
       before?.focus?.()
     }
   }, [open])
