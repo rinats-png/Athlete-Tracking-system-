@@ -4554,8 +4554,8 @@
         "reverse_pyramid": "Umgekehrte Pyramide"
       },
       "about": {
-        "gvt_10x10": "Zehn Sätze zu zehn mit gleicher Last, 90 s Pause. In zwei kleinen Studien brachten zehn Sätze nicht mehr als fünf.",
-        "volume_5x10": "Fünf Sätze zu zehn mit gleicher Last, 90 s Pause. So trainierte die Vergleichsgruppe in zwei kleinen Studien.",
+        "gvt_10x10": "Zehn Sätze zu zehn, 90 s Pause. In zwei kleinen Studien brachten zehn Sätze nicht mehr als fünf; zehn Sätze gab es dort nur bei einzelnen Übungen.",
+        "volume_5x10": "Fünf Sätze zu zehn, wie in der Vergleichsgruppe zweier kleiner Studien. 90 s Pause sind hier die Vorgabe; eine der Studien nennt 60–90 s.",
         "cluster": "Drei Blöcke zu 3 × 2, im Block 20 s Pause, danach die volle Pause.",
         "rest_pause": "Ein Satz, 20 s Pause, weiter mit derselben Last, noch einmal. Wiederholungen trägst du ein.",
         "drop_sets": "Ein Satz, dann ohne Pause leichter weiter. Die Last ist ein Vorschlag, passe sie an.",
@@ -7592,7 +7592,7 @@
     },
     "sweat_rate_l_per_h": {
       "formula": "(Körpermasse vorher − nachher + Trinkmenge) / Stunden",
-      "note": "Urin und Atemwasser sind nicht abgezogen. Ein Masseverlust über 2 % gilt in der Quelle als Marke für eingeschränkte Ausdauerleistung.",
+      "note": "Urin und Atemwasser sind nicht abgezogen. Die Quelle rät, beim Sport nicht mehr als 2 % der Körpermasse an Wasser zu verlieren, damit die Leistung nicht leidet.",
       "reference": "Sawka et al. (2007), ACSM Position Stand: Exercise and Fluid Replacement"
     },
     "hrv_rmssd_ms": {

@@ -4554,8 +4554,8 @@
         "reverse_pyramid": "Omgekeerde piramide"
       },
       "about": {
-        "gvt_10x10": "Tien sets van tien met hetzelfde gewicht, 90 s rust. In twee kleine studies leverden tien sets niet meer op dan vijf.",
-        "volume_5x10": "Vijf sets van tien met hetzelfde gewicht, 90 s rust. Zo trainde de vergelijkingsgroep in twee kleine studies.",
+        "gvt_10x10": "Tien sets van tien, 90 s rust. In twee kleine studies leverden tien sets niet meer op dan vijf; tien sets waren er daar alleen bij enkele oefeningen.",
+        "volume_5x10": "Vijf sets van tien, zoals in de vergelijkingsgroep van twee kleine studies. 90 s rust is hier de instelling; een van de studies noemt 60–90 s.",
         "cluster": "Drie blokken van 3 × 2, 20 s rust binnen het blok, daarna de volledige rust.",
         "rest_pause": "Eén set, 20 s rust, verder met hetzelfde gewicht, nog een keer. Jij vult de herhalingen in.",
         "drop_sets": "Eén set, dan lichter verder zonder rust. Het gewicht is een voorstel, pas het aan.",
@@ -7592,7 +7592,7 @@
     },
     "sweat_rate_l_per_h": {
       "formula": "(lichaamsmassa vooraf − achteraf + gedronken hoeveelheid) / uren",
-      "note": "Urine en uitgeademd water zijn niet afgetrokken. Een massaverlies boven 2 % geldt in de bron als grens voor verminderde duurprestatie.",
+      "note": "Urine en uitgeademd water zijn niet afgetrokken. De bron raadt aan bij het sporten niet meer dan 2 % van de lichaamsmassa aan water te verliezen, zodat de prestatie niet lijdt.",
       "reference": "Sawka et al. (2007), ACSM Position Stand: Exercise and Fluid Replacement"
     },
     "hrv_rmssd_ms": {

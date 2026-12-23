@@ -4554,8 +4554,8 @@
         "reverse_pyramid": "Pirámide inversa"
       },
       "about": {
-        "gvt_10x10": "Diez series de diez con la misma carga, 90 s de descanso. En dos estudios pequeños, diez series no aportaron más que cinco.",
-        "volume_5x10": "Cinco series de diez con la misma carga, 90 s de descanso. Así entrenó el grupo de comparación en dos estudios pequeños.",
+        "gvt_10x10": "Diez series de diez, 90 s de descanso. En dos estudios pequeños, diez series no aportaron más que cinco; allí solo se hicieron diez series en algunos ejercicios.",
+        "volume_5x10": "Cinco series de diez, como en el grupo de comparación de dos estudios pequeños. Aquí la pauta son 90 s de descanso; uno de los estudios indica 60–90 s.",
         "cluster": "Tres bloques de 3 × 2, 20 s de descanso dentro del bloque y luego el descanso completo.",
         "rest_pause": "Una serie, 20 s de descanso, sigues con la misma carga, y otra vez. Tú anotas las repeticiones.",
         "drop_sets": "Una serie y luego más ligero sin descanso. La carga es una propuesta, ajústala.",
@@ -7592,7 +7592,7 @@
     },
     "sweat_rate_l_per_h": {
       "formula": "(masa corporal antes − después + cantidad bebida) / horas",
-      "note": "No se restan la orina ni el agua respirada. En la fuente, una pérdida de masa superior al 2 % es la marca de un rendimiento de resistencia mermado.",
+      "note": "No se restan la orina ni el agua exhalada. La fuente aconseja no perder más del 2 % de la masa corporal en agua durante el ejercicio, para que el rendimiento no se resienta.",
       "reference": "Sawka et al. (2007), ACSM Position Stand: Exercise and Fluid Replacement"
     },
     "hrv_rmssd_ms": {

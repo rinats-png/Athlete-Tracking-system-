@@ -1,0 +1,154 @@
+import { expect, test } from '@playwright/test'
+import { existsSync, readFileSync } from 'node:fs'
+import { fuelRuleFor } from '../src/domain/fuel'
+import { heldRules, libraryPlanUsable, materializePlan } from '../src/domain/library'
+import type { ExerciseText, LibraryExercise, MethodRule, PlanWeek, ProgramIndex } from '../src/domain/libraryTypes'
+import { exportPlan, importPlan } from '../src/domain/planFile'
+import { specificityFor } from '../src/domain/trainingRules'
+import { TRAINING_RULES } from '../src/data/trainingRules'
+import { PLAN_LIVE, PLAN_OFF_REASON, PLAN_ON, openDemo } from './helpers'
+
+/**
+ * Quellenprobe (docs/training-engine-pruefung.md): Texte und Schilder
+ * sagen nicht mehr als die Quelle. Dazu die Sperrtechnik für Regeln mit
+ * fachlichem Einwand. Dosen bleiben, wie sie waren.
+ */
+const dir = new URL('../src/data/library/', import.meta.url)
+const read = <T,>(f: string) => JSON.parse(readFileSync(new URL(f, dir), 'utf8')) as T
+const index = read<ProgramIndex>('programIndex.json')
+const exercises = read<LibraryExercise[]>('exerciseRegistry.json')
+const rule = (id: string) => index.methodRules.find((r) => r.rule_id === id) as MethodRule
+const PEAK = 'PLN_PL_PEAK_8W'
+const plan = index.plans.find((p) => p.plan_id === PEAK)!
+const NOW = '2026-12-23T10:00:00.000Z'
+
+/** Sperrtechnik an einem gesetzten Eintrag; ausgeliefert ist die Liste leer. */
+const held: ProgramIndex = {
+  ...index,
+  methodRules: index.methodRules.map((r) => (r.rule_id === 'MR_TS2' ? { ...r, review_hold: { since: '2026-12-23', reason: 'Prüffall' } } : r)),
+}
+
+test.describe('Zurückgehaltene Regeln', () => {
+  test('ausgeliefert ist keine Regel zurückgehalten; der Peaking-Plan steht in der Vorschau, ungeprüft', () => {
+    expect(index.methodRules.filter((r) => r.review_hold)).toEqual([])
+    expect(libraryPlanUsable(plan, index.methodRules, 'preview')).toBe(true)
+    expect(libraryPlanUsable(plan, index.methodRules, 'live')).toBe(false)
+    expect(rule('MR_TS2').review_status).toBe('DRAFT_UNREVIEWED')
+  })
+
+  test('mit Eintrag fehlt jeder Plan mit der Regel in jedem Bau, alle anderen bleiben', () => {
+    expect(heldRules(plan, held.methodRules)).toEqual(['MR_TS2'])
+    for (const p of index.plans) {
+      const uses = p.method_rule_ids.includes('MR_TS2')
+      expect(libraryPlanUsable(p, held.methodRules, 'preview'), p.plan_id).toBe(!uses)
+      if (uses) expect(libraryPlanUsable(p, held.methodRules.map((r) => ({ ...r, review_status: 'REVIEWED' as const })), 'live'), p.plan_id).toBe(false)
+    }
+  })
+
+  test('mit Eintrag auch über Datei, Vorlage oder Zuweisung nicht neu zu übernehmen, ohne schon', () => {
+    const weeks = read<PlanWeek[]>(`plans/${PEAK}.json`)
+    const file = exportPlan(materializePlan(plan, weeks, index, exercises, { id: 'b', startDay: '2026-12-21', now: NOW, disciplineId: null }))
+    const take = (ix: ProgramIndex) => importPlan(file, { newId: () => 'x', now: NOW, startDay: '2026-12-21', disciplineId: null, family: null, trainingAgeYears: null, mode: 'preview', library: { plan, weeks, index: ix, exercises } })
+    expect(take(held)).toEqual({ ok: false, error: 'unreviewed' })
+    expect(take(index).ok).toBe(true)
+  })
+
+  test('mit Eintrag lässt die Empfehlung den Plan aus', () => {
+    const src = readFileSync(new URL('../src/domain/coachRecommend.ts', import.meta.url), 'utf8')
+    expect(src).toContain('heldRules(plan, input.rules).length')
+  })
+
+  test('Bildschirm: der Peaking-Plan nennt «verwandt», Reichweite der Quelle und KYDON-Festlegung', async ({ page }) => {
+    test.skip(!PLAN_ON, PLAN_OFF_REASON)
+    test.skip(PLAN_LIVE, 'Ungeprüfte Programme stehen nur in der Vorschau')
+    await openDemo(page)
+    await page.goto(`/plan/programme/${PEAK}`, { waitUntil: 'domcontentloaded' })
+    const box = page.getByTestId('prog-rule-MR_TS2')
+    await expect(box).toBeAttached()
+    await expect(box).toContainText('vor allem für Blockfolgen mit mehreren Zielen')
+    await expect(box).toContainText('Volltext nicht geprüft')
+    await expect(box).toContainText('hat KYDON festgelegt')
+    await expect(box).toContainText('verwandt', { ignoreCase: true })
+    await expect(page.getByTestId('prog-adopt-button')).toHaveCount(1)
+  })
+})
+
+test.describe('Wortlaut nicht über der Quelle', () => {
+  test('Hinweis sichtbar und KYDON-Festlegung benannt', () => {
+    for (const id of ['MR_TS1', 'MR_TS2', 'MR_TS21', 'MR_TS23', 'MR_K5', 'MR_K8']) {
+      expect(rule(id).evidence_note ?? '', id).toContain('KYDON')
+      expect(rule(id).evidence_note, id).not.toMatch(/v4\.1|RELATED|DIRECT/)
+    }
+    for (const id of ['MR_TS2', 'MR_TS21', 'MR_TS23']) {
+      expect(rule(id).evidence_default, id).toBe('RELATED')
+      expect(rule(id).quality_cutoff, id).toContain('KYDON')
+    }
+  })
+
+  test('«Volltext gelesen» steht nur, wo die Quellenprüfung es belegt', () => {
+    const audit = JSON.parse(readFileSync(new URL('../docs/training-engine-pruefung.json', import.meta.url), 'utf8')) as { regeln: { id: string; quellen: { doi: string; fulltext_geprueft: boolean }[] }[] }
+    const proven = new Map(audit.regeln.flatMap((r) => r.quellen.map((q) => [`${r.id} ${q.doi}`, q.fulltext_geprueft] as const)))
+    for (const r of index.methodRules) for (const e of r.evidence_refs ?? []) expect(e.fulltext_checked, `${r.rule_id} ${e.doi}`).toBe(proven.get(`${r.rule_id} ${e.doi}`))
+    expect([...proven].filter(([, read]) => read).map(([k]) => k)).toEqual(['MR_TS21 10.1007/s40279-015-0454-0'])
+  })
+
+  test('Abstand und Lastwahl nur so weit, wie die Studien tragen', () => {
+    expect(rule('MR_K8').evidence_note).toContain('Sauerstoffaufnahme erst mit 24 h')
+    expect(rule('MR_K8').evidence_note).toContain('Held 2026')
+    expect(rule('MR_K8').evidence_note).not.toContain('sonst keinen Unterschied')
+    expect(rule('MR_TS21').evidence_note).toContain('Die Last nach Anstrengungsgefühl')
+    expect(rule('MR_TS1').evidence_note).toContain('bei gleichem Gesamtumfang')
+    for (const r of index.methodRules) expect(r.evidence_note ?? '', r.rule_id).not.toContain('Urheber')
+  })
+
+  test('Pläne nennen je Methode dieselbe Stufe wie die Regel', () => {
+    const level = new Map(index.methodRules.map((r) => [r.method_id, r.evidence_default]))
+    for (const p of index.plans) for (const [m, e] of Object.entries(p.evidence)) expect(e, `${p.plan_id} ${m}`).toBe(level.get(m))
+  })
+
+  test('keine Dosis geändert', () => {
+    expect(rule('MR_TS1')).toMatchObject({ dose_bounds: { intensity_pct_1rm: [55, 85], reps: [3, 10], sets: [2, 6], rest_s: [90, 300], rpe: [5, 9] }, duration_weeks: [8, 16] })
+    expect(rule('MR_TS2')).toMatchObject({ dose_bounds: { block_weeks: [2, 6], foci_per_block: [1, 1] }, duration_weeks: [6, 16] })
+    expect(rule('MR_TS21').dose_bounds).toEqual({ scale: [1, 10], default_cap: [7, 8] })
+    expect(rule('MR_TS23')).toMatchObject({ dose_bounds: { intervals: [4, 4], work_min: [4, 4], intensity_pct_hfmax: [90, 95], rest_min: [3, 3] }, frequency_per_week: [1, 2], duration_weeks: [4, 8] })
+    expect(rule('MR_K5')).toMatchObject({ dose_bounds: { intensity_pct_hfmax: [60, 75], duration_min: [20, 60], rpe: [3, 5] }, frequency_per_week: [2, 3], duration_weeks: [6, 16] })
+    expect(rule('MR_K8')).toMatchObject({ dose_bounds: { separation_hours: [6, 24] }, duration_weeks: [6, 16] })
+    const plyo = TRAINING_RULES.find((r) => r.id === 'plyo_combat')!
+    expect(plyo.prescription).toEqual({ frequencyPerWeek: [2, 3], blockDurationWeeks: [4, 12] })
+    expect(fuelRuleFor('fencing')!.rule.carbsPerKg).toEqual([3, 6])
+    expect(fuelRuleFor('cricket')!.rule.carbsPerKg).toEqual([3, 7])
+  })
+
+  test('Plyometrie im Kampfsport: für keine Disziplin «direkt», Grenzen in jeder Sprache', () => {
+    const plyo = TRAINING_RULES.find((r) => r.id === 'plyo_combat')!
+    for (const d of ['judo', 'wrestling', 'bjj']) expect(specificityFor(plyo, 'combat_grappling', d), d).toBe('RELATED')
+    expect(plyo.evidence.limitations).toHaveLength(5)
+    for (const l of ['de', 'en', 'fr', 'es', 'nl', 'da', 'sv', 'nb']) {
+      const r = JSON.parse(readFileSync(new URL(`../src/i18n/${l}.json`, import.meta.url), 'utf8')).plan.rules.plyo_combat
+      for (let i = 0; i < 5; i++) expect(r[`limit${i}`], `${l} limit${i}`).toBeTruthy()
+      expect(r.limit4, l).toContain('KYDON')
+    }
+  })
+
+  test('Fechten und Cricket: allgemeine Stellungnahme, keine «verwandte Sportart»', () => {
+    for (const d of ['fencing', 'cricket']) expect(fuelRuleFor(d)!.rule.evidence.specificity, d).toBe('general_athlete')
+  })
+
+  test('Übungstexte nennen und verlinken die Arbeit selbst, in jeder Sprache', () => {
+    const cases = [
+      ['SPD', 'EX_SPD_091_REAKTIVE_AGILITAT', 'Zhao et al. 2026, J Sports Sci Med', 'https://doi.org/10.52082/jssm.2026.84', 'Multi-Level-Meta'],
+      ['BW', 'EX_BW_035_KLIMMZUG', 'Robinson et al. 2018, Int J Exerc Sci', 'https://doi.org/10.70252/iwxe4027', 'MTI'],
+    ]
+    for (const [cat, id, label, url, old] of cases) {
+      const x = read<Record<string, ExerciseText>>(`exerciseTexts/${cat}.json`)[id]
+      expect(x.sources).toContainEqual({ label, url })
+      expect(x.transfer).toContain(label)
+      expect(JSON.stringify(x)).not.toContain(old)
+      for (const l of ['en', 'fr', 'es', 'nl', 'da', 'sv', 'nb']) {
+        const t = new URL(`i18n/${l}/texts_${cat}.json`, dir)
+        if (existsSync(t)) expect(readFileSync(t, 'utf8'), l).toContain(label)
+        if (existsSync(t)) expect(readFileSync(t, 'utf8'), l).not.toContain(old)
+      }
+    }
+  })
+})
