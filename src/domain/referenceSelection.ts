@@ -41,11 +41,6 @@ export function isModelPercentile(comparison: ReferenceComparison): boolean {
   return comparison.percentile != null && comparison.entry.method === 'mean_sd'
 }
 
-/** «P82», bei einer Modellschätzung «≈P82». */
-export function percentileShort(comparison: ReferenceComparison): string {
-  return `${isModelPercentile(comparison) ? '≈' : ''}P${Math.round(comparison.percentile!)}`
-}
-
 // --- Person ------------------------------------------------------------------
 
 /**

@@ -13,8 +13,9 @@ import {
   exclusionOf, metricKeysFor, REQUIREMENT_GAPS, selectForResult, subjectOf,
   type Candidate, type RatingContext, type RatingGap, type RatingLevel, type Selection } from '@/domain/referenceSelection'
 import { gapKey } from '@/domain/meaning'
-import { protocolDeviationKey } from '@/domain/protocolDeviation'
+import { attemptsDiffer, protocolDeviationKey } from '@/domain/protocolDeviation'
 import { shownRank } from '@/domain/rankDisplay'
+import { isEmpirical, isModelled } from '@/domain/referenceClass'
 import type { MaxAgeSettings } from '@/domain/testMaxAge'
 import { goalProgress, goalVariantUnclear, type GoalProgress } from '@/domain/testGoal'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -23,11 +24,12 @@ import type { StoredResult } from '@/lib/store/localStore'
  * WELCHE AUSWERTUNGEN EIN ERGEBNIS TRÄGT — der gemeinsame Einstieg aller
  * Bildschirme (docs/BEWERTUNGSARCHITEKTUR.md).
  *
- * Fünf Arten, fünf verschiedene Fragen, fünf verschiedene Bezugsgrössen:
+ * Sechs Arten, sechs verschiedene Fragen, sechs verschiedene Bezugsgrössen:
  *
  *   `norm`         Wo liegt das Ergebnis in einer geprüften Norm?
  *   `empirical`    Wo liegt es in einem geeigneten Datensatz, etwa einem Wettkampffeld?
  *   `orientation`  Wie weit ist es von einem veröffentlichten Wert entfernt?
+ *   `modelled`     Wo liegt es in Werten, die eine Quelle mit einem Modell gerechnet hat? Nie eine Norm.
  *   `development`  Was hat sich gegenüber den eigenen Messungen geändert?
  *   `goal`         Wie weit ist es bis zum selbst gesetzten Ziel?
  *
@@ -44,9 +46,9 @@ import type { StoredResult } from '@/lib/store/localStore'
 
 export { rankInterval } from '@/domain/rankDisplay'
 
-export type EvaluationKind = 'norm' | 'empirical' | 'orientation' | 'development' | 'goal'
-export type ComparisonKind = Extract<EvaluationKind, 'norm' | 'empirical' | 'orientation'>
-export const EVALUATION_KINDS: EvaluationKind[] = ['norm', 'empirical', 'orientation', 'development', 'goal']
+export type EvaluationKind = 'norm' | 'empirical' | 'orientation' | 'modelled' | 'development' | 'goal'
+export type ComparisonKind = Exclude<EvaluationKind, 'development' | 'goal'>
+export const EVALUATION_KINDS: EvaluationKind[] = ['norm', 'empirical', 'orientation', 'modelled', 'development', 'goal']
 
 /** Warum es eine Auswertung nicht gibt. {@link RatingGap} trägt schon eigene Texte (`gapKey`). */
 export type EvaluationGap =
@@ -100,24 +102,16 @@ export interface EvaluationGroup {
   protocolNote: ReferenceEntry['protocolNote'] | null
   /** Textschlüssel der Hinweiszeile zum abweichenden Ablauf. Wo er steht, gehört sie sichtbar neben den Vergleich. */
   deviationKey: string | null
+  /** Andere Zahl an Versuchen als in der App: ebenfalls sichtbar daneben (`evaluation.attempts`). */
+  attempts: { source: string; app: number } | null
 }
 
 /** Wo der Wert in der Gruppe liegt. Leer ist, was Quelle oder Gruppengrösse nicht hergeben. */
 export interface EvaluationPlace {
-  /**
-   * Wann ein Rang und wann nur `range` dasteht, regelt `rankDisplay.ts`.
-   */
-  percentile: number | null
-  /**
-   * 95-%-Bereich dieses Rangs, allein aus der Zahl der Personen
-   * ({@link rankInterval}). Eine Untergrenze der Unsicherheit: Messfehler,
-   * Auswahl der Gruppe und Protokollunterschiede stecken nicht darin.
-   */
-  percentileInterval: [number, number] | null
   /** Bereich zwischen zwei Marken der Quelle, `null` = offenes Ende («zwischen P50 und P75», «über P90»). */
   range: { from: number | null; to: number | null } | null
-  /** Nur im Wettkampffeld. */
-  quarter: Quarter | null
+  /** Im Wettkampffeld und bei abgezählten Quartilen einer passenden Gruppe (`referenceClass.ts`), ab 120 Personen: ein Viertel, an einer Grenze zwei, sonst leer. */
+  quarters: Quarter[]
   band: ReferenceBand | null
   center: GroupCenter | null
   /** Abstand zum Mittelpunkt in Prozent, positiv heisst besser; unter 50 Personen null. */
@@ -212,6 +206,7 @@ export interface ResultEvaluation {
   norm: ComparisonEvaluation<'norm'>[] | Unavailable<'norm'>
   empirical: ComparisonEvaluation<'empirical'>[] | Unavailable<'empirical'>
   orientation: ComparisonEvaluation<'orientation'>[] | Unavailable<'orientation'>
+  modelled: ComparisonEvaluation<'modelled'>[] | Unavailable<'modelled'>
   development: DevelopmentEvaluation | Unavailable<'development'>
   goal: GoalEvaluation | Unavailable<'goal'>
   /** Güte der MESSUNG. Bleibt getrennt von der Güte der Quelle (`group.quality`). */
@@ -235,14 +230,16 @@ export interface EvaluationOptions {
  * bestimmt nur, wie viel davon gezeigt wird (`groupSize.ts`).
  *
  *   norm         von der Quelle als Norm erhoben und so geprüft (`normative`), passendes Protokoll, Güte A oder B
- *   empirical    Wettkampffeld, oder eine Verteilung ohne diesen Anspruch
+ *   empirical    Wettkampffeld, geprüft abgezählte Quartile, oder eine Verteilung ohne diesen Anspruch
+ *   modelled     Werte aus einem Modell oder simulierten Daten, auch wenn die Quelle sie Norm nennt
  *   orientation  alles Übrige: abweichendes Protokoll, nur Mittel, Median oder Bezugswert.
  *                Auch Mittel mit Streuung: daraus wird kein Rang gerechnet.
  */
 export function kindOfEntry(entry: ReferenceEntry): ComparisonKind | null {
   if (!shownOf(entry)) return null
+  if (isModelled(entry)) return 'modelled'
   if (entry.method !== 'percentiles' && entry.method !== 'bands') return 'orientation'
-  if (entry.fieldRanking) return 'empirical'
+  if (entry.fieldRanking || isEmpirical(entry)) return 'empirical'
   if (entry.orientationOnly) return 'orientation'
   return entry.normative && (entry.quality === 'A' || entry.quality === 'B') ? 'norm' : 'empirical'
 }
@@ -258,7 +255,7 @@ export function entriesForTest(testSlug: string): ReferenceEntry[] {
 /** Welche Fremdvergleiche der Bestand für einen Test überhaupt hergibt, unabhängig von der Person. */
 export function comparisonKindsOf(testSlug: string): ComparisonKind[] {
   const found = new Set(entriesForTest(testSlug).map(kindOfEntry))
-  return (['norm', 'empirical', 'orientation'] as const).filter((k) => found.has(k))
+  return (['norm', 'empirical', 'orientation', 'modelled'] as const).filter((k) => found.has(k))
 }
 
 /** Welche Sorte Zahl die Auswertung zeigt. Verschiedene Sorten sind nie vergleichbar. */
@@ -292,7 +289,7 @@ function comparisonKey(kind: ComparisonKind, c: ReferenceComparison, testSlug: s
 function comparisonEvaluation<K extends ComparisonKind>(kind: K, testSlug: string, { comparison: c, ruleId, metricKey, level, reasons }: Candidate): ComparisonEvaluation<K> {
   const { entry } = c
   const shown = c.shown!
-  const { percentile, interval, range } = shownRank(c)
+  const { range, quarters } = shownRank(c)
   const limits: EvaluationLimit[] = []
   if (entry.orientationOnly && !entry.fieldRanking) limits.push('protocol_differs')
   if (entry.fieldRanking) limits.push('competition_field')
@@ -310,13 +307,11 @@ function comparisonEvaluation<K extends ComparisonKind>(kind: K, testSlug: strin
     ownDiscipline: reasons.includes('own_discipline'),
     group: {
       label: entry.cohortLabel, cohort: entry.cohort, persons: shown.persons, tier: shown.tier, sex: entry.sex, ageMin: entry.ageMin, ageMax: entry.ageMax,
-      disciplineIds: entry.disciplineIds ?? [], source: entry.source, quality: entry.quality, protocolNote: entry.protocolNote ?? null, deviationKey: protocolDeviationKey(entry),
+      disciplineIds: entry.disciplineIds ?? [], source: entry.source, quality: entry.quality, protocolNote: entry.protocolNote ?? null, deviationKey: protocolDeviationKey(entry), attempts: attemptsDiffer(entry),
     },
     place: {
-      percentile,
-      percentileInterval: interval,
       range,
-      quarter: c.quarter ?? null,
+      quarters,
       band: c.band,
       center: shown.center,
       percentFromCenter: c.percentFromMedian ?? c.percentFromMean ?? null,
@@ -349,7 +344,7 @@ function comparisonGap(kind: ComparisonKind, result: StoredResult, context: Rati
   if (excluded.has('age_unknown')) return 'no_age'
   if (required.length) return required[0][1]
   if (excluded.size) return 'no_reference'
-  if (kind === 'empirical') return 'no_dataset'
+  if (kind === 'empirical' || kind === 'modelled') return 'no_dataset'
   if (gap && WITHHELD.includes(gap)) return gap
   if (kind === 'norm') return all.length && gap ? gap : 'no_norm'
   return 'no_reference'
@@ -429,7 +424,7 @@ function goalOf(results: StoredResult[], result: StoredResult, goal: number | un
 
 // --- Einstieg -----------------------------------------------------------------
 
-/** Alle fünf Auswertungen zu einem Ergebnis. `result` muss aus `results` stammen. */
+/** Alle sechs Auswertungen zu einem Ergebnis. `result` muss aus `results` stammen. */
 export function evaluateResult(results: StoredResult[], result: StoredResult, { context, goal, maxAge, published }: EvaluationOptions): ResultEvaluation {
   const selection = selectForResult(result, context)
   const assessment = assessPerformance(results, result, { context, maxAge, published })
@@ -441,6 +436,7 @@ export function evaluateResult(results: StoredResult[], result: StoredResult, { 
     norm: compared('norm'),
     empirical: compared('empirical'),
     orientation: compared('orientation'),
+    modelled: compared('modelled'),
     development: developmentOf(results, result, assessment, context),
     goal: goalOf(results, result, goal, assessment, context),
     measurement: assessQuality(result, context),

@@ -22,15 +22,18 @@
       "vertical_jump_reach": "Utførelsen er ikke fullt kjent: kilden oppgir ikke antall forsøk, hvordan resultatet ble regnet eller armsving.",
       "judogi_chin_up_reps": "Annen utførelse: kilden teller ved størst bøyning i albuen, appen først når haken er over grepshøyden.",
       "shuttle_5x5m": "Utførelsen er ikke fullt kjent: kilden oppgir verken tidtaking eller start.",
-      "seated_med_ball_throw": "Annen utførelse: kilden bruker det beste av to forsøk, appen det beste av tre. Den oppgir verken beinstilling eller målepunkt."
+      "seated_med_ball_throw": "Utførelsen er ikke fullt kjent: kilden oppgir verken beinstilling eller målepunkt."
     },
-    "rank": "Rang omtrent {{rank}} av 100, mulig er {{from}} til {{to}}",
-    "rankNote": "Intervallet tar bare hensyn til antall personer i gruppen, ikke til variasjonen i målingen din."
+    "class": {
+      "modelled": "Modellert referanse: kilden har beregnet verdiene med en statistisk modell og ikke talt dem direkte blant de målte personene. De er ikke en norm.",
+      "empirical": "Empirisk sammenligning: fordelingen av personene som faktisk er målt i gruppen. Verken norm eller karakter."
+    },
+    "attempts": "Annet antall forsøk: {{source}} i kilden, {{app}} i appen. Flere forsøk forbedrer i snitt den beste verdien litt."
   },
   "observation": {
     "title": "Observasjoner",
     "intro": "Tall som ikke er prestasjon: restitusjon, miljø, sensorer, kropp, screening. De registreres og vises over tid — men vurderes aldri og telles aldri inn i prestasjonsprofilen.",
-    "why": "Det finnes ingen holdbar norm for noen av disse verdiene. Å legge en skala fra «svak» til «elite» på dem ville vært oppdiktet — og her kunne det fått helsemessige konsekvenser.",
+    "why": "KYDON har verken norm eller karakter for disse verdiene. Der det finnes egnede studier, vises en gruppeverdi til orientering.",
     "noMedical": "KYDON tolker ikke disse verdiene. Hva en laboratorieverdi betyr, er legens sak, ikke en idrettsapps.",
     "add": "Registrer verdi",
     "value": "Verdi",
@@ -139,6 +142,15 @@
       "dxa_fat_mass_percent": "Kroppsfettandel fra en DXA-skanning. Ikke bland DXA og BIA: sammenlign bare verdier fra samme metode og apparat; noter hydrering og tidspunkt i notatet.",
       "bia_fat_mass_percent": "Kroppsfettandel fra en bioimpedansmåling. Bare sammenlignbar med samme apparat, tid på døgnet og lignende hydrering; ikke bland med DXA.",
       "rmr_kcal_day": "Energien kroppen bruker i hvile, målt med indirekte kalorimetri, i kcal per dag. Bare sammenlignbar med samme apparat, fastetid og tid på døgnet; ikke et prestasjonsmål."
+    },
+    "orientation": {
+      "title": "Til orientering: verdier fra studier",
+      "median": "Median {{median}} av {{max}} poeng, {{n}} personer",
+      "note": "Kun en observasjon av disse gruppene: ingen norm, ingen karakter, ingen grenseverdi og ingen utsagn om skader.",
+      "source": "Kilde: {{source}}",
+      "fms_iran": "Kvinnelige deltakere i en nasjonal universitetsolympiade i Iran, i snitt 22 år. Etter 5 minutters oppvarming.",
+      "fms_hockey": "Profesjonelle ishockeyspillere i Polen, menn fra 18 til 38 år. Før oppvarming, smerte gir 0 poeng.",
+      "fms_students": "Kvinnelige idrettsstudenter i Polen, i snitt 22 år. Uten oppvarming; kilden oppgir ikke antall forsøk."
     }
   },
   "procedure": {
@@ -330,7 +342,6 @@
   "meaning": {
     "title": "Hva betyr dette?",
     "hint": "Beregnet fra målingene dine og, der den finnes, den nevnte sammenligningsgruppen. Ingenting av dette er en medisinsk uttalelse.",
-    "percentile": "Av 100 verdier fra gruppen «{{group}}» ville omtrent {{below}} ligget under verdien din og {{above}} over.",
     "band": "Kilden plasserer denne verdien i båndet «{{band}}», relativt til {{group}}. Det gir ingen persentil.",
     "noReference": "Det finnes ingen publisert sammenligningsgruppe for denne testen. Verdien sier noe om deg sammenlignet med deg selv — og appen påstår ikke mer her.",
     "changeFirst": "Ingen tidligere måling ennå: fra den andre ser du forskjellen, fra den femte også om den er mer enn din vanlige variasjon.",
@@ -349,12 +360,12 @@
       "median": "Gruppemedian: {{median}}",
       "alone": "Ingen andre i troppen har målt denne testen ennå. Fra to målinger vises en sammenligning her."
     },
-    "percentileModel": "Anslag fra gjennomsnitt og spredning: av 100 verdier i gruppen «{{group}}» ville omtrent ≈{{below}} ligge under verdien din og ≈{{above}} over.",
     "limitSwim": "For at neste måling skal kunne sammenlignes: samme basseng, svømmeart, starttype, tidtaking og tid på døgnet.",
     "changeFirstProtocol": "Ingen tidligere måling under samme betingelser ennå. Målinger med annen metode, protokoll eller belastning viser ikke en endring hos deg, men en annen måling.",
-    "percentileLower": "Av 100 verdier fra gruppen «{{group}}» ville omtrent {{above}} ligget over verdien din og {{below}} under. Her er den lavere verdien den beste.",
-    "percentileModelLower": "Anslag fra gjennomsnitt og spredning: av 100 verdier i gruppen «{{group}}» ville omtrent ≈{{above}} ligge over verdien din og ≈{{below}} under. Her er den lavere verdien den beste.",
-    "changeNoBasis": "Denne gangen kan det ikke sies om forskjellen er mer enn din vanlige variasjon. Grunnen står under «Din utvikling»."
+    "changeNoBasis": "Denne gangen kan det ikke sies om forskjellen er mer enn din vanlige variasjon. Grunnen står under «Din utvikling».",
+    "rankBetween": "I gruppen «{{group}}» presterer mellom {{from}} og {{to}} av 100 personer svakere enn deg.",
+    "rankAbove": "I gruppen «{{group}}» presterer minst {{from}} av 100 personer svakere enn deg. Kilden er ikke mer presis.",
+    "rankBelow": "I gruppen «{{group}}» presterer høyst {{to}} av 100 personer svakere enn deg. Kilden er ikke mer presis."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Gjennomsnittshastighet over distansen. I korte sprinter fra stående start inneholder den også akselerasjonsfasen.",
@@ -1063,7 +1074,6 @@
     "derived": "Avledede mål",
     "note": "Notat",
     "dataQuality": "Datakvalitet",
-    "percentileTop": "Persentil >99",
     "photoAdd": "Fotografer eller velg dokumentasjon",
     "photoWorking": "Forminsker bilde …",
     "photoRemove": "Fjern dokumentasjon",
@@ -1109,7 +1119,19 @@
       "3": "Andre fjerdedel ovenfra innenfor konkurransefeltet",
       "4": "Øverste fjerdedel innenfor konkurransefeltet"
     },
-    "readByAi": "Verdiene er lest eller beregnet to ganger fra kilden av en KI, ennå ikke kontrollert av en fagperson."
+    "readByAi": "Verdiene er lest eller beregnet to ganger fra kilden av en KI, ennå ikke kontrollert av en fagperson.",
+    "quarter": {
+      "1": "I den nederste fjerdedelen av denne gruppen",
+      "2": "I den andre fjerdedelen nedenfra i denne gruppen",
+      "3": "I den andre fjerdedelen ovenfra i denne gruppen",
+      "4": "I den øverste fjerdedelen av denne gruppen"
+    },
+    "modelledRange": "{{range}} · modellert referanse",
+    "quarterEdge": {
+      "1": "Mellom den nederste fjerdedelen og den andre fjerdedelen nedenfra. Med {{persons}} personer kan det ikke sies mer presist.",
+      "2": "Mellom de to midterste fjerdedelene. Med {{persons}} personer kan det ikke sies mer presist.",
+      "3": "Mellom den andre fjerdedelen ovenfra og den øverste fjerdedelen. Med {{persons}} personer kan det ikke sies mer presist."
+    }
   },
   "reminders": {
     "eyebrow": "Historikk",
@@ -6577,7 +6599,8 @@
       "age": "alder",
       "sex": "kjønn",
       "level": "nivå",
-      "discipline": "idrett"
+      "discipline": "idrett",
+      "tester": "testleder"
     },
     "title": "Din utvikling",
     "count_one": "{{count}} sammenlignbar måling.",

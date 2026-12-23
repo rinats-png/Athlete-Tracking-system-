@@ -772,11 +772,10 @@
       "no_variant": "Les valeurs de référence valent pour une exécution précise du test. Cette mesure n’indique pas comment il a été exécuté ; tu peux le compléter en corrigeant la valeur.",
       "other_variant": "Les valeurs de référence valent pour une autre exécution du test que ta mesure. La valeur reste comparable avec toi-même."
     },
-    "basisPercentile": "d'après le percentile {{percentile}} par rapport à {{group}}",
+    "basisPercentile": "d'après {{percentile}} par rapport à {{group}}",
     "basisBand": "d'après la bande « {{band}} » de la source, par rapport à {{group}}",
     "caveat": "Les niveaux se situent à −1, 0, +1 et +2 écarts-types d'une distribution normale. Ils sont fixés, pas dérivés des données, et une valeur de référence est une base de comparaison, pas une limite physiologique.",
     "scaleLabel": "Échelle de classement",
-    "orientationPercentile": "Percentile {{percentile}} · orientation seulement",
     "ruleWithdrawn": "Règle retirée",
     "ruleRecalculated": "Évaluation recalculée",
     "orientationRange": "{{range}} · orientation seulement"

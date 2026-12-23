@@ -94,6 +94,40 @@ test.describe('Im Bildschirm', () => {
     expect(radarProfile(athlet.results, 'personal_best').every((a) => !a.hasData)).toBe(true)
   })
 
+  test('FMS: Studienwerte nur zur Orientierung, passend zu Geschlecht und Alter, ohne Einordnung', async ({ page }) => {
+    await openGuest(page)
+    const person = (sex: string | null, birthDate: string | null) =>
+      page.evaluate((p) => {
+        const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+        Object.assign(store.athletes[0].profile, p)
+        localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+      }, { sex, birthDate })
+    const block = page.getByTestId('observation-orientation')
+    const oeffnen = async () => {
+      await page.goto('/beobachtung', { waitUntil: 'domcontentloaded' })
+      await page.getByLabel('Beobachtungswerte', { exact: true }).selectOption('fms_total')
+      await expect(page.getByTestId('observation-procedure')).toBeVisible()
+    }
+    await person('female', '2002-01-01')
+    await oeffnen()
+    await expect(block.getByRole('listitem')).toHaveCount(2)
+    await expect(block).toContainText('Median 17 von 21 Punkten, 280 Personen')
+    await expect(block).toContainText('keine Norm, keine Note, kein Grenzwert')
+    await expect(block).not.toContainText('Eishockey')
+    // Der eigene Wert ändert daran nichts: kein Rang, kein «über» oder «unter».
+    const vorher = await block.textContent()
+    await page.getByLabel('Wert', { exact: true }).fill('9')
+    expect(await block.textContent()).toBe(vorher)
+    await person('male', '2000-01-01')
+    await oeffnen()
+    await expect(block).toContainText('Median 15 von 21 Punkten, 86 Personen')
+    for (const [sex, geboren] of [['male', '1970-01-01'], ['female', '2012-01-01'], [null, null]] as const) {
+      await person(sex, geboren)
+      await oeffnen()
+      await expect(block).toHaveCount(0)
+    }
+  })
+
   test('welches Gerät oder welche Fachperson nötig ist, steht dabei', async ({ page }) => {
     await openGuest(page)
     await page.goto('/beobachtung', { waitUntil: 'domcontentloaded' })

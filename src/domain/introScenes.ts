@@ -1,6 +1,5 @@
 import { getTest } from '@/data/testCatalog'
 import { UNIVERSAL_TEST_SLUGS } from '@/domain/diagnosticProfile'
-import { rateResult, type RatingContext } from '@/domain/rating'
 import type { PerformanceDimension } from '@/types/domain'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { AppLocale } from '@/i18n/locales'
@@ -17,10 +16,10 @@ import { pick } from '@/i18n/pick'
  *
  * Deshalb kommt der Inhalt aus dem Bestand:
  *
- *   mit Messungen  → die eigenen letzten Werte, mit ihrem Perzentil als
- *                    Balken, wo eine belegte Referenz vorliegt.
+ *   mit Messungen  → die eigenen letzten Werte, ohne Rang und ohne Balken:
+ *                    ein einzelner Rang ist nicht belegt (`rankDisplay.ts`).
  *   ohne Messungen → die vier universellen Tests als das, was gemessen
- *                    WIRD: Name und Einheit, Balken leer, keine Zahl.
+ *                    WIRD: Name und Einheit, keine Zahl.
  *
  * Damit ist die Sequenz beim zweiten Start das, was die Vorlage erreichen
  * wollte: die eigenen Zahlen ziehen vorbei.
@@ -33,8 +32,6 @@ export interface IntroCallout {
   value: string | null
   /** Einheit, wenn kein Wert vorliegt: «kg», «ml/kg/min». */
   unit: string | null
-  /** Balkenfüllung 0–100 aus dem Perzentil. Null ohne belegte Referenz. */
-  fill: number | null
   /** Körperregion, an der der Callout hängt. */
   dimension: PerformanceDimension
 }
@@ -49,7 +46,6 @@ export const MAX_SCENES = 3
 
 export function introScenes(
   results: StoredResult[],
-  context: RatingContext,
   locale: AppLocale,
   formatValue: (result: StoredResult) => string,
 ): IntroScene[] {
@@ -66,14 +62,10 @@ export function introScenes(
   for (const result of [...latestPerTest.values()].slice(0, MAX_SCENES * 2)) {
     const test = getTest(result.testSlug)
     if (!test) continue
-    const rating = rateResult(result, context)
     callouts.push({
       label: pick(test.shortName, locale),
       value: formatValue(result),
       unit: null,
-      // Nur ein belegtes Perzentil füllt den Balken. Ohne Referenz bleibt er
-      // leer — ein voller Balken ohne Grundlage wäre eine Behauptung.
-      fill: rating.comparison?.percentile ?? null,
       dimension: test.dimension,
     })
   }
@@ -88,7 +80,6 @@ export function introScenes(
         label: pick(test.shortName, locale),
         value: null,
         unit: test.primaryUnit,
-        fill: null,
         dimension: test.dimension,
       })
     }

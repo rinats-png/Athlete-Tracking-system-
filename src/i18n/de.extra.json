@@ -22,15 +22,18 @@
       "vertical_jump_reach": "Ablauf nicht vollständig bekannt: Die Quelle nennt weder Zahl der Versuche noch Wertung und Armschwung.",
       "judogi_chin_up_reps": "Ablauf weicht ab: Die Quelle zählt bei grösster Beugung im Ellbogen, die App erst mit dem Kinn über der Griffhöhe.",
       "shuttle_5x5m": "Ablauf nicht vollständig bekannt: Die Quelle nennt weder Zeitmessung noch Start.",
-      "seated_med_ball_throw": "Ablauf weicht ab: In der Quelle zählt der beste von zwei Versuchen, in der App von drei. Beinstellung und Messpunkt nennt sie nicht."
+      "seated_med_ball_throw": "Ablauf nicht vollständig bekannt: Die Quelle nennt weder Beinstellung noch Messpunkt."
     },
-    "rank": "Rang etwa {{rank}} von 100, möglich sind {{from}} bis {{to}}",
-    "rankNote": "Der Bereich berücksichtigt nur die Zahl der Personen in der Gruppe, nicht die Schwankung deiner Messung."
+    "class": {
+      "modelled": "Modellierte Referenz: Die Quelle hat diese Werte mit einem statistischen Modell berechnet, nicht direkt an den Gemessenen abgezählt. Sie sind keine Norm.",
+      "empirical": "Empirischer Vergleich: Verteilung der tatsächlich gemessenen Personen dieser Gruppe. Keine Norm und keine Note."
+    },
+    "attempts": "Abweichende Versuchszahl: {{source}} Versuche in der Quelle, {{app}} in der App. Mehr Versuche heben den besten Wert im Schnitt leicht an."
   },
   "observation": {
     "title": "Beobachtungswerte",
     "intro": "Zahlen, die keine Leistung sind: Erholung, Umgebung, Sensorik, Körper, Screening. Sie werden erfasst und im Verlauf gezeigt — aber nie bewertet und nie im Leistungsprofil verrechnet.",
-    "why": "Für keinen dieser Werte liegt eine belastbare Norm vor. Eine Stufe von «Schwach» bis «Elite» daraufzusetzen wäre erfunden — und an dieser Stelle mit gesundheitlichen Folgen.",
+    "why": "Für diese Werte gibt es in KYDON keine Norm und keine Note. Wo passende Studien vorliegen, steht ein Gruppenwert zur Orientierung dabei.",
     "noMedical": "KYDON deutet diese Werte nicht. Was ein Laborwert bedeutet, sagt eine Ärztin oder ein Arzt, kein Sportprogramm.",
     "add": "Wert erfassen",
     "value": "Wert",
@@ -139,6 +142,15 @@
       "dxa_fat_mass_percent": "Der Körperfettanteil aus einer DXA-Messung. DXA und BIA nicht mischen: vergleiche nur Werte desselben Verfahrens und Geräts; Hydration und Zeitpunkt gehören in die Notiz.",
       "bia_fat_mass_percent": "Der Körperfettanteil aus einer Bioimpedanz-Messung. Nur mit demselben Gerät, derselben Tageszeit und ähnlicher Hydration vergleichbar; nicht mit DXA mischen.",
       "rmr_kcal_day": "Der Energiebedarf des Körpers in Ruhe, per indirekter Kalorimetrie gemessen, in kcal pro Tag. Nur mit demselben Gerät, derselben Nüchternzeit und Tageszeit vergleichbar; keine Leistungsmessung."
+    },
+    "orientation": {
+      "title": "Zur Orientierung: Werte aus Studien",
+      "median": "Median {{median}} von {{max}} Punkten, {{n}} Personen",
+      "note": "Reine Beobachtung dieser Gruppen: keine Norm, keine Note, kein Grenzwert und keine Aussage über Verletzungen.",
+      "source": "Quelle: {{source}}",
+      "fms_iran": "Teilnehmerinnen einer nationalen Universitäts-Olympiade in Iran, im Mittel 22 Jahre. Nach 5 Minuten Aufwärmen.",
+      "fms_hockey": "Eishockeyprofis in Polen, Männer von 18 bis 38 Jahren. Vor dem Aufwärmen, Schmerz zählt 0 Punkte.",
+      "fms_students": "Sportstudentinnen in Polen, im Mittel 22 Jahre. Ohne Aufwärmen; die Quelle nennt die Zahl der Versuche nicht."
     }
   },
   "procedure": {
@@ -330,7 +342,6 @@
   "meaning": {
     "title": "Was bedeutet das?",
     "hint": "Gerechnet aus deinen Messungen und, wo es eine gibt, aus der genannten Vergleichsgruppe. Nichts davon ist eine medizinische Aussage.",
-    "percentile": "Von 100 Werten der Gruppe «{{group}}» lägen rund {{below}} unter deinem Wert und {{above}} darüber.",
     "band": "Die Quelle ordnet diesen Wert dem Band «{{band}}» zu, bezogen auf {{group}}. Ein Perzentil gibt sie nicht her.",
     "noReference": "Für diesen Test gibt es keine publizierte Vergleichsgruppe. Der Wert sagt etwas über dich im Vergleich zu dir selbst — und mehr behauptet die App hier nicht.",
     "changeFirst": "Noch keine Vormessung: Ab der zweiten Messung siehst du den Unterschied, ab der fünften auch, ob er mehr ist als deine übliche Schwankung.",
@@ -349,12 +360,12 @@
       "median": "Median der Gruppe: {{median}}",
       "alone": "Bisher hat niemand sonst im Kader diesen Test gemessen. Ab zwei Messungen steht hier ein Vergleich."
     },
-    "percentileModel": "Schätzung aus Mittelwert und Streuung: Von 100 Werten der Gruppe «{{group}}» lägen etwa ≈{{below}} unter deinem Wert und ≈{{above}} darüber.",
     "limitSwim": "Damit die nächste Messung vergleichbar ist: Becken, Schwimmstil, Startart, Zeitnahme und Tageszeit gleich halten.",
     "changeFirstProtocol": "Noch keine Vormessung unter denselben Bedingungen. Messungen mit anderer Methode, anderem Protokoll oder anderer Last zeigen keine Veränderung von dir, sondern eine andere Messung.",
-    "percentileLower": "Von 100 Werten der Gruppe «{{group}}» lägen rund {{above}} über deinem Wert und {{below}} darunter. Hier ist der niedrigere Wert der bessere.",
-    "percentileModelLower": "Schätzung aus Mittelwert und Streuung: Von 100 Werten der Gruppe «{{group}}» lägen etwa ≈{{above}} über deinem Wert und ≈{{below}} darunter. Hier ist der niedrigere Wert der bessere.",
-    "changeNoBasis": "Ob der Unterschied mehr ist als deine übliche Schwankung, lässt sich diesmal nicht sagen. Den Grund findest du unter «Deine Entwicklung»."
+    "changeNoBasis": "Ob der Unterschied mehr ist als deine übliche Schwankung, lässt sich diesmal nicht sagen. Den Grund findest du unter «Deine Entwicklung».",
+    "rankBetween": "In der Gruppe «{{group}}» schneiden zwischen {{from}} und {{to}} von 100 Personen schwächer ab als du.",
+    "rankAbove": "In der Gruppe «{{group}}» schneiden mindestens {{from}} von 100 Personen schwächer ab als du. Genauer sagt es die Quelle nicht.",
+    "rankBelow": "In der Gruppe «{{group}}» schneiden höchstens {{to}} von 100 Personen schwächer ab als du. Genauer sagt es die Quelle nicht."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Die mittlere Geschwindigkeit über die Strecke. Bei kurzen Sprints aus dem Stand steckt darin auch die Beschleunigungsphase.",
@@ -1063,7 +1074,6 @@
     "derived": "Abgeleitete Kennzahlen",
     "note": "Notiz",
     "dataQuality": "Datenqualität",
-    "percentileTop": "Perzentil >99",
     "photoAdd": "Beleg fotografieren oder wählen",
     "photoWorking": "Bild wird verkleinert …",
     "photoRemove": "Beleg entfernen",
@@ -1109,7 +1119,19 @@
       "3": "Zweites Viertel von oben innerhalb des Wettkampffelds",
       "4": "Oberstes Viertel innerhalb des Wettkampffelds"
     },
-    "readByAi": "Werte zweimal von einer KI aus der Quelle gelesen oder gerechnet, noch nicht von einer Fachperson geprüft."
+    "readByAi": "Werte zweimal von einer KI aus der Quelle gelesen oder gerechnet, noch nicht von einer Fachperson geprüft.",
+    "quarter": {
+      "1": "Im unteren Viertel dieser Gruppe",
+      "2": "Im zweiten Viertel von unten in dieser Gruppe",
+      "3": "Im zweiten Viertel von oben in dieser Gruppe",
+      "4": "Im oberen Viertel dieser Gruppe"
+    },
+    "modelledRange": "{{range}} · modellierte Referenz",
+    "quarterEdge": {
+      "1": "Zwischen unterstem Viertel und zweitem Viertel von unten. Mit {{persons}} Personen lässt sich das nicht genauer sagen.",
+      "2": "Zwischen den beiden mittleren Vierteln. Mit {{persons}} Personen lässt sich das nicht genauer sagen.",
+      "3": "Zwischen zweitem Viertel von oben und oberstem Viertel. Mit {{persons}} Personen lässt sich das nicht genauer sagen."
+    }
   },
   "reminders": {
     "eyebrow": "Verlauf",
@@ -6577,7 +6599,8 @@
       "age": "Alter",
       "sex": "Geschlecht",
       "level": "Leistungsniveau",
-      "discipline": "Sportart"
+      "discipline": "Sportart",
+      "tester": "Testleiter"
     },
     "title": "Deine Entwicklung",
     "count_one": "{{count}} vergleichbare Messung.",

@@ -29,20 +29,26 @@ const STATUS = {
   keine_quelle: 'keine Quelle gefunden',
 }
 
-const [{ TEST_CATALOG }, { REFERENCES }, { selectReferences }, { REFERENCE_VERSION }] = await ladeModule(['data/testCatalog', 'data/references', 'domain/referenceSelection', 'data/referenceModel'])
+const [{ TEST_CATALOG }, { REFERENCES }, { selectReferences }, { REFERENCE_VERSION }, { isEmpirical, isModelled }, { attemptsDiffer }, { shownRank }] = await ladeModule(['data/testCatalog', 'data/references', 'domain/referenceSelection', 'data/referenceModel', 'domain/referenceClass', 'domain/protocolDeviation', 'domain/rankDisplay'])
 
 const nutzung = new Map()
 for (const e of REFERENCES) {
   for (const { slug } of TEST_CATALOG) {
     if (e.testSlug !== '*' && e.testSlug !== slug) continue
     const wahl = passendeMessung(selectReferences, e, slug)
-    const n = nutzung.get(slug) ?? { stufe: [], angabe: [], tot: [], rang: false }
+    const n = nutzung.get(slug) ?? { stufe: [], angabe: [], tot: [], rang: false, viertel: false, empirisch: false, modelliert: false, versuche: false }
     // Gezählt wird der Eintrag selbst, nicht irgendein Vergleich, der auch passt.
     const treffer = wahl.all.find((c) => c.comparison.entry === e)
     if (!treffer) n.tot.push(e)
     else if (!e.orientationOnly && (treffer.comparison.percentile != null || treffer.comparison.band != null)) n.stufe.push(e)
     else n.angabe.push(e)
     if (treffer && (treffer.comparison.orientationPercentile != null || treffer.comparison.percentileRange != null)) n.rang = true
+    if (treffer) {
+      if (shownRank(treffer.comparison).quarters.length) n.viertel = true
+      if (e.fieldRanking || isEmpirical(e)) n.empirisch = true
+      if (isModelled(e)) n.modelliert = true
+      if (attemptsDiffer(e)) n.versuche = true
+    }
     nutzung.set(slug, n)
   }
 }
@@ -117,6 +123,8 @@ if (process.argv.includes('--pruefen')) {
 }
 for (const [s, text] of Object.entries(STATUS)) console.log(`${String(zahl(s)).padStart(4)}  ${text}`)
 console.log(`${String(zeilen.length).padStart(4)}  Tests; nutzbar: ${mitStufe} mit Stufe, ${orientierung} nur Orientierung, ${nurMittel} nur Gruppenmittel`)
+const mit = (k) => [...nutzung].filter(([, n]) => n[k]).map(([slug]) => slug)
+for (const [k, text] of [['viertel', 'Viertel in Worten'], ['empirisch', 'empirischer Vergleich'], ['modelliert', 'modellierte Referenz'], ['versuche', 'Hinweis auf andere Versuchszahl']]) console.log(`${String(mit(k).length).padStart(4)}  ${text}: ${mit(k).join(', ')}`)
 console.log(`Nutzbar: ${zeilen.filter((z) => z.status === 'nutzbar').map((z) => z.test).join(', ')}`)
 if (fehler.length) {
   console.error(`Teststatus: ${fehler.length} Befund(e)`)

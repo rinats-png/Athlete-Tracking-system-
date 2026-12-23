@@ -22,15 +22,18 @@
       "vertical_jump_reach": "Uitvoering niet volledig bekend: de bron vermeldt geen aantal pogingen, beoordeling of armzwaai.",
       "judogi_chin_up_reps": "Andere uitvoering: de bron telt bij maximale buiging van de elleboog, de app pas met de kin boven greephoogte.",
       "shuttle_5x5m": "Uitvoering niet volledig bekend: de bron vermeldt geen tijdmeting en geen startwijze.",
-      "seated_med_ball_throw": "Andere uitvoering: de bron neemt de beste van twee pogingen, de app de beste van drie. Beenpositie en meetpunt vermeldt ze niet."
+      "seated_med_ball_throw": "Uitvoering niet volledig bekend: de bron vermeldt geen beenhouding en geen meetpunt."
     },
-    "rank": "Rang ongeveer {{rank}} van 100, mogelijk is {{from}} tot {{to}}",
-    "rankNote": "Het bereik houdt alleen rekening met het aantal personen in de groep, niet met de schommeling van je meting."
+    "class": {
+      "modelled": "Gemodelleerde referentie: de bron heeft deze waarden met een statistisch model berekend en niet rechtstreeks geteld bij de gemeten personen. Het is geen norm.",
+      "empirical": "Empirische vergelijking: verdeling van de werkelijk gemeten personen in deze groep. Geen norm en geen cijfer."
+    },
+    "attempts": "Ander aantal pogingen: {{source}} in de bron, {{app}} in de app. Meer pogingen verbeteren de beste waarde gemiddeld licht."
   },
   "observation": {
     "title": "Observaties",
     "intro": "Getallen die geen prestatie zijn: herstel, omgeving, sensoren, lichaam, screening. Ze worden vastgelegd en in de tijd getoond — maar nooit beoordeeld en nooit meegeteld in het prestatieprofiel.",
-    "why": "Voor geen van deze waarden bestaat een deugdelijke norm. Er een schaal van “zwak” tot “elite” op zetten zou verzonnen zijn — en hier zou dat gevolgen voor de gezondheid kunnen hebben.",
+    "why": "KYDON heeft voor deze waarden geen norm en geen cijfer. Waar passende studies bestaan, staat er ter oriëntatie een groepswaarde bij.",
     "noMedical": "KYDON interpreteert deze waarden niet. Wat een laboratoriumwaarde betekent, is aan een arts, niet aan een sportapp.",
     "add": "Waarde vastleggen",
     "value": "Waarde",
@@ -139,6 +142,15 @@
       "dxa_fat_mass_percent": "Aandeel lichaamsvet uit een DXA-scan. Meng DXA en BIA niet: vergelijk alleen waarden van dezelfde methode en hetzelfde apparaat; noteer hydratatie en tijdstip in de opmerking.",
       "bia_fat_mass_percent": "Aandeel lichaamsvet uit een bio-impedantiemeting. Alleen vergelijkbaar met hetzelfde apparaat, hetzelfde tijdstip van de dag en vergelijkbare hydratatie; meng niet met DXA.",
       "rmr_kcal_day": "De energie die het lichaam in rust verbruikt, gemeten met indirecte calorimetrie, in kcal per dag. Alleen vergelijkbaar bij hetzelfde apparaat, dezelfde nuchtere tijd en hetzelfde tijdstip van de dag; geen prestatiemaat."
+    },
+    "orientation": {
+      "title": "Ter oriëntatie: waarden uit studies",
+      "median": "Mediaan {{median}} van {{max}} punten, {{n}} personen",
+      "note": "Alleen een observatie van deze groepen: geen norm, geen cijfer, geen grenswaarde en geen uitspraak over blessures.",
+      "source": "Bron: {{source}}",
+      "fms_iran": "Deelneemsters aan een nationale universiteitsolympiade in Iran, gemiddeld 22 jaar. Na 5 minuten warming-up.",
+      "fms_hockey": "Professionele ijshockeyers in Polen, mannen van 18 tot 38 jaar. Vóór de warming-up, pijn telt als 0 punten.",
+      "fms_students": "Vrouwelijke sportstudenten in Polen, gemiddeld 22 jaar. Zonder warming-up; de bron vermeldt het aantal pogingen niet."
     }
   },
   "procedure": {
@@ -330,7 +342,6 @@
   "meaning": {
     "title": "Wat betekent dit?",
     "hint": "Berekend uit je metingen en, waar die er is, uit de genoemde vergelijkingsgroep. Niets daarvan is een medische uitspraak.",
-    "percentile": "Van 100 waarden uit de groep “{{group}}” zouden er ongeveer {{below}} onder jouw waarde liggen en {{above}} erboven.",
     "band": "De bron deelt deze waarde in bij de band “{{band}}”, ten opzichte van {{group}}. Ze levert geen percentiel op.",
     "noReference": "Voor deze test bestaat geen gepubliceerde vergelijkingsgroep. De waarde zegt iets over jou vergeleken met jezelf — en de app beweert hier niets meer.",
     "changeFirst": "Nog geen eerdere meting: vanaf de tweede zie je het verschil, vanaf de vijfde ook of het meer is dan je gebruikelijke variatie.",
@@ -349,12 +360,12 @@
       "median": "Groepsmediaan: {{median}}",
       "alone": "Niemand anders in de lijst heeft deze test al gemeten. Vanaf twee metingen verschijnt hier een vergelijking."
     },
-    "percentileModel": "Schatting uit gemiddelde en spreiding: van 100 waarden uit de groep ‘{{group}}’ zouden er ongeveer ≈{{below}} onder jouw waarde zitten en ≈{{above}} erboven.",
     "limitSwim": "Om de volgende meting vergelijkbaar te houden: hetzelfde bad, dezelfde slag, startwijze, tijdmeting en tijd van de dag.",
     "changeFirstProtocol": "Nog geen eerdere meting onder dezelfde omstandigheden. Metingen met een andere methode, een ander protocol of een andere last tonen geen verandering bij jou, maar een andere meting.",
-    "percentileLower": "Van 100 waarden uit de groep “{{group}}” zouden er ongeveer {{above}} boven jouw waarde liggen en {{below}} eronder. Hier is de lagere waarde de betere.",
-    "percentileModelLower": "Schatting uit gemiddelde en spreiding: van 100 waarden uit de groep ‘{{group}}’ zouden er ongeveer ≈{{above}} boven jouw waarde zitten en ≈{{below}} eronder. Hier is de lagere waarde de betere.",
-    "changeNoBasis": "Of het verschil meer is dan je gebruikelijke variatie, is deze keer niet te zeggen. De reden staat onder ‘Jouw ontwikkeling’."
+    "changeNoBasis": "Of het verschil meer is dan je gebruikelijke variatie, is deze keer niet te zeggen. De reden staat onder ‘Jouw ontwikkeling’.",
+    "rankBetween": "In de groep “{{group}}” presteren tussen {{from}} en {{to}} van de 100 personen minder dan jij.",
+    "rankAbove": "In de groep “{{group}}” presteren minstens {{from}} van de 100 personen minder dan jij. Preciezer is de bron niet.",
+    "rankBelow": "In de groep “{{group}}” presteren hoogstens {{to}} van de 100 personen minder dan jij. Preciezer is de bron niet."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Gemiddelde snelheid over de afstand. Bij korte sprints uit stand bevat ze ook de versnellingsfase.",
@@ -1063,7 +1074,6 @@
     "derived": "Afgeleide maten",
     "note": "Notitie",
     "dataQuality": "Datakwaliteit",
-    "percentileTop": "Percentiel >99",
     "photoAdd": "Bewijs fotograferen of kiezen",
     "photoWorking": "Afbeelding verkleinen …",
     "photoRemove": "Bewijs verwijderen",
@@ -1109,7 +1119,19 @@
       "3": "Tweede kwart van boven binnen het wedstrijdveld",
       "4": "Bovenste kwart binnen het wedstrijdveld"
     },
-    "readByAi": "Waarden twee keer door een AI uit de bron gelezen of berekend, nog niet door een vakpersoon gecontroleerd."
+    "readByAi": "Waarden twee keer door een AI uit de bron gelezen of berekend, nog niet door een vakpersoon gecontroleerd.",
+    "quarter": {
+      "1": "In het onderste kwart van deze groep",
+      "2": "In het tweede kwart van onderen van deze groep",
+      "3": "In het tweede kwart van boven van deze groep",
+      "4": "In het bovenste kwart van deze groep"
+    },
+    "modelledRange": "{{range}} · gemodelleerde referentie",
+    "quarterEdge": {
+      "1": "Tussen het onderste kwart en het tweede kwart van onderen. Met {{persons}} personen is dit niet nauwkeuriger te zeggen.",
+      "2": "Tussen de twee middelste kwarten. Met {{persons}} personen is dit niet nauwkeuriger te zeggen.",
+      "3": "Tussen het tweede kwart van boven en het bovenste kwart. Met {{persons}} personen is dit niet nauwkeuriger te zeggen."
+    }
   },
   "reminders": {
     "eyebrow": "Historie",
@@ -6577,7 +6599,8 @@
       "age": "leeftijd",
       "sex": "geslacht",
       "level": "niveau",
-      "discipline": "sport"
+      "discipline": "sport",
+      "tester": "testleider"
     },
     "title": "Jouw ontwikkeling",
     "count_one": "{{count}} vergelijkbare meting.",

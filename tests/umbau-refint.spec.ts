@@ -339,7 +339,7 @@ test('die neuen Texte stehen in allen 8 Sprachen', () => {
     for (const gap of ['orientation_only', 'comparison_locked', 'license_pending', 'reference_withdrawn', 'small_sample', 'field_only', 'sample_unproven']) {
       expect(dict.rating.gap[gap]?.length ?? 0, `${lang} ${gap}`).toBeGreaterThan(40)
     }
-    expect(dict.rating.orientationPercentile, lang).toContain('{{percentile}}')
+    expect(dict.rating.orientationRange, lang).toContain('{{range}}')
     expect(dict.rating.ruleWithdrawn?.length ?? 0, lang).toBeGreaterThan(5)
   }
 })

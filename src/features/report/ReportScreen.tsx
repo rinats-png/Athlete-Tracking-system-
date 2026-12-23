@@ -17,7 +17,8 @@ import { buildInsights } from '@/domain/insights'
 import { assessQuality } from '@/domain/dataQuality'
 import { radarProfile } from '@/lib/scoring'
 import { ageAt } from '@/domain/age'
-import { isModelPercentile, percentileShort, selectForResult } from '@/domain/referenceSelection'
+import { isModelPercentile, selectForResult } from '@/domain/referenceSelection'
+import { rankShort } from '@/domain/rankDisplay'
 import { getTest } from '@/data/testCatalog'
 import type { JudgedComparison } from '@/domain/change'
 import { formatDate, formatNumber } from '@/lib/format'
@@ -392,7 +393,7 @@ export function ReportScreen() {
                     {isOutdatedProtocol(result) && <span className="block text-[11px] text-ink-muted">{t('protocol.outdatedShort')}</span>}
                   </td>
                   <td className="num" data-rule={reference?.ruleId}>
-                    {candidate?.comparison.percentile != null ? percentileShort(candidate.comparison) : candidate?.level ? t(`rating.levels.${candidate.level}`) : '—'}
+                    {candidate?.comparison.percentile != null && rankShort(candidate.comparison) ? rankShort(candidate.comparison) : candidate?.level ? t(`rating.levels.${candidate.level}`) : '—'}
                     <span className="block text-[11px] text-ink-muted" data-testid={`report-group-${result.testSlug}`}>
                       {reference ? pick(reference.comparison.entry.cohortLabel, locale) : t('report.selfOnly')}
                       {reference && !candidate && ` · ${t('report.anchorOnly')}`}

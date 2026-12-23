@@ -22,15 +22,18 @@
       "vertical_jump_reach": "Procedure not fully known: the source does not state the number of attempts, the scoring or the arm swing.",
       "judogi_chin_up_reps": "Different procedure: the source counts at maximum elbow flexion, the app only with the chin above grip height.",
       "shuttle_5x5m": "Procedure not fully known: the source does not state how time was taken or how the run started.",
-      "seated_med_ball_throw": "Different procedure: the source uses the best of two attempts, the app the best of three. It does not state leg position or measuring point."
+      "seated_med_ball_throw": "Procedure not fully known: the source states neither the leg position nor the measuring point."
     },
-    "rank": "Rank about {{rank}} of 100, possible range {{from}} to {{to}}",
-    "rankNote": "The range reflects only the number of people in the group, not the variation of your own measurement."
+    "class": {
+      "modelled": "Modelled reference: the source calculated these values with a statistical model and did not count them directly from the people measured. They are not a norm.",
+      "empirical": "Empirical comparison: distribution of the people actually measured in this group. Not a norm and not a grade."
+    },
+    "attempts": "Different number of attempts: {{source}} in the source, {{app}} in the app. On average, more attempts slightly improve the best value."
   },
   "observation": {
     "title": "Observations",
     "intro": "Numbers that are not performance: recovery, environment, sensors, body, screening. They are recorded and shown over time — but never rated and never counted into the performance profile.",
-    "why": "No sound norm exists for any of these values. Putting a “weak” to “elite” scale on them would be invented — and here it could have health consequences.",
+    "why": "KYDON has no norm and no grade for these values. Where suitable studies exist, a group value is shown for orientation.",
     "noMedical": "KYDON does not interpret these values. What a laboratory value means is a doctor’s call, not a sports app’s.",
     "add": "Record value",
     "value": "Value",
@@ -139,6 +142,15 @@
       "dxa_fat_mass_percent": "Body fat share from a DXA scan. Do not mix DXA and BIA: only compare values from the same method and device; note hydration and time in the note.",
       "bia_fat_mass_percent": "Body fat share from a bioimpedance measurement. Only comparable with the same device, time of day and similar hydration; do not mix with DXA.",
       "rmr_kcal_day": "The energy the body uses at rest, measured by indirect calorimetry, in kcal per day. Only comparable with the same device, fasting time and time of day; not a performance measure."
+    },
+    "orientation": {
+      "title": "For orientation: values from studies",
+      "median": "Median {{median}} out of {{max}} points, {{n}} people",
+      "note": "Purely an observation of these groups: no norm, no grade, no cut-off and no statement about injuries.",
+      "source": "Source: {{source}}",
+      "fms_iran": "Female participants in a national university Olympiad in Iran, mean age 22. After 5 minutes of warm-up.",
+      "fms_hockey": "Professional ice hockey players in Poland, men aged 18 to 38. Before warm-up, pain scores 0 points.",
+      "fms_students": "Female sport students in Poland, mean age 22. Without warm-up; the source does not state the number of attempts."
     }
   },
   "procedure": {
@@ -330,7 +342,6 @@
   "meaning": {
     "title": "What does this mean?",
     "hint": "Computed from your measurements and, where there is one, from the named comparison group. None of it is a medical statement.",
-    "percentile": "Of 100 values in the group “{{group}}”, roughly {{below}} would be below your value and {{above}} above it.",
     "band": "The source assigns this value to the band “{{band}}”, relative to {{group}}. It yields no percentile.",
     "noReference": "There is no published comparison group for this test. The value says something about you compared with yourself — and the app claims nothing more here.",
     "changeFirst": "No earlier measurement yet: from the second one you see the difference, from the fifth also whether it is more than your usual variation.",
@@ -349,12 +360,12 @@
       "median": "Group median: {{median}}",
       "alone": "Nobody else in the roster has measured this test yet. From two measurements, a comparison appears here."
     },
-    "percentileModel": "Estimate from mean and spread: out of 100 values in the group “{{group}}”, about ≈{{below}} would be below your value and ≈{{above}} above it.",
     "limitSwim": "To keep the next measurement comparable: same pool, stroke, start type, timing and time of day.",
     "changeFirstProtocol": "No earlier measurement under the same conditions yet. Measurements with a different method, protocol or load do not show a change in you, but a different measurement.",
-    "percentileLower": "Of 100 values in the group “{{group}}”, roughly {{above}} would be above your value and {{below}} below it. Here the lower value is the better one.",
-    "percentileModelLower": "Estimate from mean and spread: out of 100 values in the group “{{group}}”, about ≈{{above}} would be above your value and ≈{{below}} below it. Here the lower value is the better one.",
-    "changeNoBasis": "Whether the difference is more than your usual variation cannot be said this time. You will find the reason under “Your development”."
+    "changeNoBasis": "Whether the difference is more than your usual variation cannot be said this time. You will find the reason under “Your development”.",
+    "rankBetween": "In the group “{{group}}”, between {{from}} and {{to}} out of 100 people perform worse than you.",
+    "rankAbove": "In the group “{{group}}”, at least {{from}} out of 100 people perform worse than you. The source is no more precise.",
+    "rankBelow": "In the group “{{group}}”, at most {{to}} out of 100 people perform worse than you. The source is no more precise."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Mean velocity over the distance. In short sprints from a standing start it also contains the acceleration phase.",
@@ -1063,7 +1074,6 @@
     "derived": "Derived metrics",
     "note": "Note",
     "dataQuality": "Data quality",
-    "percentileTop": "Percentile >99",
     "photoAdd": "Photograph or choose a record",
     "photoWorking": "Shrinking image …",
     "photoRemove": "Remove record",
@@ -1109,7 +1119,19 @@
       "3": "Second quarter from the top within the competition field",
       "4": "Top quarter within the competition field"
     },
-    "readByAi": "Values read or calculated twice from the source by an AI, not yet checked by a specialist."
+    "readByAi": "Values read or calculated twice from the source by an AI, not yet checked by a specialist.",
+    "quarter": {
+      "1": "In the bottom quarter of this group",
+      "2": "In the second quarter from the bottom of this group",
+      "3": "In the second quarter from the top of this group",
+      "4": "In the top quarter of this group"
+    },
+    "modelledRange": "{{range}} · modelled reference",
+    "quarterEdge": {
+      "1": "Between the bottom quarter and the second quarter from the bottom. With {{persons}} people, this cannot be stated more precisely.",
+      "2": "Between the two middle quarters. With {{persons}} people, this cannot be stated more precisely.",
+      "3": "Between the second quarter from the top and the top quarter. With {{persons}} people, this cannot be stated more precisely."
+    }
   },
   "reminders": {
     "eyebrow": "History",
@@ -6577,7 +6599,8 @@
       "age": "age",
       "sex": "sex",
       "level": "performance level",
-      "discipline": "sport"
+      "discipline": "sport",
+      "tester": "tester"
     },
     "title": "Your development",
     "count_one": "{{count}} comparable measurement.",
