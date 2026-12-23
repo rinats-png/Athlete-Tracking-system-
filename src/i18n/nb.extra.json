@@ -6638,7 +6638,8 @@
     "count_other": "{{count}} sammenlignbare målinger.",
     "otherProtocol": "Ikke talt med, fordi de er målt på en annen måte: {{count}}.",
     "first": "Dette er startverdien din: {{value}} den {{date}}. Med den sammenligner du alt du måler senere under de samme forholdene.",
-    "retest": "Forslag: mål igjen etter omtrent {{days}} dager. Samme metode, samme utstyr, omtrent samme tid på dagen.",
+    "retest": "Mål igjen senere: samme metode, samme utstyr, omtrent samme tid på dagen.",
+    "retestOwn": "Ditt intervall: {{days}} dager. Mål da igjen: samme metode, samme utstyr, omtrent samme tid på dagen.",
     "compareWith": "Sammenlign med",
     "option": {
       "previous": "Siste måling",
@@ -7370,8 +7371,8 @@
       "from": "Fra {{date}}.",
       "due": "Forfalt siden {{date}}.",
       "own": "{{days}} dager etter din siste måling, ditt eget intervall.",
-      "preset": "{{days}} dager etter din siste måling. Dette er appens forvalg, ikke et dokumentert intervall.",
-      "change": "Endre intervall"
+      "none": "Det finnes ikke noe dokumentert intervall for denne testen. Bestem selv når du vil måle igjen.",
+      "change": "Velg intervall"
     },
     "training": {
       "title": "Tren på egen hånd",

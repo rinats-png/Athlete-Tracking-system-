@@ -3,6 +3,7 @@ import { goalProgress } from '../src/domain/testGoal'
 import { retestFor, trainingFociOf } from '../src/domain/outlook'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { openGuest } from './helpers'
+import type { Page } from '@playwright/test'
 
 /** Zielerreichung und «Wie es weitergeht»: die Randfälle. */
 
@@ -21,6 +22,10 @@ function mk(slug: string, score: number | null, i: number, values: Record<string
 const series = (slug: string, values: number[]) => values.map((v, i) => mk(slug, v, i))
 
 test.describe('Zielerreichung: Randfälle', () => {
+  test('100 % steht nur da, wenn das Ziel erreicht ist', () => {
+    expect(goalProgress(series('grip_strength', [0, 49.9]), 'grip_strength', 50)).toMatchObject({ reached: false, percent: 99 })
+  })
+
   test('eine einzige Messung: Stand ja, Fortschritt und Urteil nein', () => {
     const p = goalProgress(series('grip_strength', [40]), 'grip_strength', 50)!
     expect(p).toMatchObject({ count: 1, percent: null, sinceStart: null, remaining: 10, reached: false, metAtStart: false })
@@ -76,10 +81,13 @@ test.describe('Zielerreichung: Randfälle', () => {
 test.describe('Wie es weitergeht: Fachlogik', () => {
   const settings = { remindersEnabled: false, reminderIntervalDays: {} as Record<string, number> }
 
-  test('Termin zählt ab der jüngsten Messung derselben Variante, mit eigenem oder Standardabstand', () => {
+  test('Termin zählt ab der jüngsten Messung derselben Variante, nur mit eigenem Abstand', () => {
     const results = [mk('farmers_carry', 20, 0, { loadKg: 24 }), mk('farmers_carry', 90, 1, { loadKg: 40 })]
-    expect(retestFor(results, results[0], settings, new Date(START))).toMatchObject({ dueDay: '2026-02-16', intervalDays: 42, own: false, due: false })
-    expect(retestFor(results, results[0], { ...settings, reminderIntervalDays: { farmers_carry: 7 } }, new Date('2026-03-01T10:00:00Z'))).toMatchObject({ dueDay: '2026-01-12', own: true, due: true })
+    // Ohne eigene Angabe wird kein Abstand genannt: keiner ist belegt.
+    expect(retestFor(results, results[0], settings)).toBeNull()
+    const own = { ...settings, reminderIntervalDays: { farmers_carry: 7 } }
+    expect(retestFor(results, results[0], own, new Date(START))).toEqual({ dueDay: '2026-01-12', intervalDays: 7, due: false })
+    expect(retestFor(results, results[0], own, new Date('2026-03-01T10:00:00Z'))).toMatchObject({ due: true })
   })
 
   test('ohne Wert kein Termin; Themen nur aus den Fähigkeiten des Tests', () => {
@@ -103,7 +111,7 @@ test.describe('Wie es weitergeht: Bildschirm', () => {
     await page.goto('/ergebnis/plank_hold-0', { waitUntil: 'domcontentloaded' })
 
     const outlook = page.getByTestId('outlook')
-    await expect(outlook.getByTestId('outlook-retest')).toContainText('kein belegtes Intervall')
+    await expect(outlook.getByTestId('outlook-retest')).toContainText('kein Abstand belegt')
     await expect(outlook.getByTestId('outlook-reliability')).toContainText('Momentaufnahme')
     await expect(outlook.getByTestId('outlook-training')).toContainText('Keine Trainingsempfehlung')
     await outlook.locator('[data-testid^="outlook-focus-"]').first().click()
@@ -116,5 +124,38 @@ test.describe('Wie es weitergeht: Bildschirm', () => {
     await page.getByRole('button', { name: 'Speichern' }).click()
     await expect(page.getByTestId('goal-state')).toContainText('noch')
     await expect(page.getByTestId('goal-certainty')).toContainText('Ausgangswert')
+  })
+})
+
+/** Drei Fehler der bisherigen Anzeige; jeder Fall war auf dem Stand davor rot. */
+test.describe('Zielanzeige: behobene Fehler', () => {
+  async function zeige(page: Page, results: StoredResult[], goals: Record<string, number>, id: string) {
+    await openGuest(page)
+    await page.evaluate(({ results, goals }) => {
+      const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+      store.athletes[0].results = results
+      store.athletes[0].profile.testGoals = goals
+      localStorage.setItem('kydon.data.v1', JSON.stringify(store))
+    }, { results, goals })
+    await page.goto(`/ergebnis/${id}`, { waitUntil: 'domcontentloaded' })
+    await expect(page.getByRole('button', { name: 'Ziel ändern' })).toBeVisible()
+  }
+
+  test('ein Ziel hinter dem Ausgangswert steht nicht als «erreicht» da', async ({ page }) => {
+    await zeige(page, series('grip_strength', [50]), { grip_strength: 40 }, 'grip_strength-0')
+    await expect(page.getByText('Schon deine erste Messung hat dieses Ziel erfüllt.')).toBeVisible()
+    await expect(page.getByText('erreicht', { exact: true })).toHaveCount(0)
+  })
+
+  test('der Stand gehört zur Variante des angezeigten Ergebnisses', async ({ page }) => {
+    const results = [mk('farmers_carry', 30, 0, { loadKg: 24, distanceM: 20 }), mk('farmers_carry', 80, 1, { loadKg: 40, distanceM: 20 })]
+    await zeige(page, results, { farmers_carry: 25 }, 'farmers_carry-0')
+    await expect(page.getByText(/noch 5(,0)?\s?s/)).toBeVisible()
+  })
+
+  test('lange Zeiten stehen als Minuten und Sekunden', async ({ page }) => {
+    await zeige(page, series('plank_hold', [90]), { plank_hold: 120 }, 'plank_hold-0')
+    await expect(page.getByText(/2:00/)).toBeVisible()
+    await expect(page.getByText(/\b120\s?s\b/)).toHaveCount(0)
   })
 })

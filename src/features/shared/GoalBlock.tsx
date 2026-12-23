@@ -107,7 +107,8 @@ export function GoalBlock({ result }: { result: StoredResult }) {
       </div>
       <p className="mt-1 flex items-baseline gap-2 text-[13px]">
         <span className="readout text-[20px] tabular-nums">{shown(goal)}</span>
-        {progress && (
+        {/* Schon beim Ausgangswert erfüllt ist kein Erfolg: dort steht nur der Satz darunter. */}
+        {progress && !(progress.reached && progress.metAtStart) && (
           <span className="text-ink-muted" data-testid="goal-state">
             {progress.reached ? t('goal.reached') : t('outlook.goal.remaining', { amount: shown(progress.remaining) })}
           </span>
@@ -128,10 +129,10 @@ export function GoalBlock({ result }: { result: StoredResult }) {
       )}
       {progress && (
         <p className="mt-1 text-[12px] leading-relaxed text-ink-secondary" data-testid="goal-certainty">
-          {progress.count < 2
-            ? t('outlook.goal.one')
-            : progress.metAtStart && progress.reached
-              ? t('outlook.goal.metAtStart')
+          {progress.metAtStart && progress.reached
+            ? t('outlook.goal.metAtStart')
+            : progress.count < 2
+              ? t('outlook.goal.one')
               : t(`outlook.goal.since.${progress.sinceStart}`)}
           {evaluation.available && evaluation.certainty === 'within_noise' && ` ${t('outlook.goal.close')}`}
         </p>

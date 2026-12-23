@@ -6638,7 +6638,8 @@
     "count_other": "{{count}} vergelijkbare metingen.",
     "otherProtocol": "Niet meegeteld, omdat anders gemeten: {{count}}.",
     "first": "Dit is je beginwaarde: {{value}} op {{date}}. Daarmee vergelijk je alles wat je later onder dezelfde omstandigheden meet.",
-    "retest": "Voorstel: meet na ongeveer {{days}} dagen opnieuw. Zelfde methode, zelfde apparaat, ongeveer hetzelfde tijdstip.",
+    "retest": "Meet later nog eens: dezelfde methode, hetzelfde apparaat, ongeveer hetzelfde tijdstip.",
+    "retestOwn": "Je interval: {{days}} dagen. Meet dan opnieuw: dezelfde methode, hetzelfde apparaat, ongeveer hetzelfde tijdstip.",
     "compareWith": "Vergelijken met",
     "option": {
       "previous": "Laatste meting",
@@ -7370,8 +7371,8 @@
       "from": "Vanaf {{date}}.",
       "due": "Gepland sinds {{date}}.",
       "own": "{{days}} dagen na je laatste meting, je eigen interval.",
-      "preset": "{{days}} dagen na je laatste meting. Dit is de standaardinstelling van de app, geen onderbouwd interval.",
-      "change": "Interval wijzigen"
+      "none": "Voor deze test is geen interval onderbouwd. Bepaal zelf wanneer je opnieuw meet.",
+      "change": "Interval instellen"
     },
     "training": {
       "title": "Zelf trainen",

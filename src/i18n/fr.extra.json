@@ -6638,7 +6638,8 @@
     "count_other": "{{count}} mesures comparables.",
     "otherProtocol": "Non comptées, car mesurées autrement : {{count}}.",
     "first": "C'est ta valeur de départ : {{value}} le {{date}}. Tu y compares tout ce que tu mesures plus tard dans les mêmes conditions.",
-    "retest": "Suggestion : mesure de nouveau après environ {{days}} jours. Même méthode, même appareil, même moment de la journée.",
+    "retest": "Mesure à nouveau plus tard : même méthode, même appareil, heure comparable.",
+    "retestOwn": "Ton intervalle : {{days}} jours. Mesure alors à nouveau : même méthode, même appareil, heure comparable.",
     "compareWith": "Comparer avec",
     "option": {
       "previous": "Dernière mesure",
@@ -7370,8 +7371,8 @@
       "from": "À partir du {{date}}.",
       "due": "Prévu depuis le {{date}}.",
       "own": "{{days}} jours après ta dernière mesure, ton propre intervalle.",
-      "preset": "{{days}} jours après ta dernière mesure. C’est le réglage par défaut de l’application, pas un intervalle validé.",
-      "change": "Modifier l’intervalle"
+      "none": "Aucun intervalle n’est validé pour ce test. Décide toi-même quand mesurer à nouveau.",
+      "change": "Définir l’intervalle"
     },
     "training": {
       "title": "T’entraîner par toi-même",
