@@ -13,7 +13,7 @@ Unabhängiges Gegenlesen fremder Zweige: jede neue oder geänderte Zahl gegen da
 | b-quellenwortlaut beb33a74 | Ja. Sprachen gelesen; Volltext-Kennzeichen und Evidenzstufen der Pläne nicht an den Quellen geprüft |
 | b-referenzen-3 a58bb14d | Ja |
 | b-uebungsnamen 4c2c8dc3 | Ja, alle sieben Änderungen im Text gefunden |
-| b-texte-pflicht bcc6760f | Nein, wird neu geliefert (SPR-1) |
+| b-texte-pflicht bcc6760f | Nein; neu geliefert als 8aa01fb2, NOCH NICHT gelesen |
 
 ## Dateien und Commits
 
@@ -28,7 +28,7 @@ Alles auf cloud/b-lueckenquellen 00419a93, Ordner docs/forschung/:
 
 ## Offene Fehler
 
-1. b-texte-pflicht: falscher Grund, wenn die Gerade nicht fällt; Text dimsNoReference («keine Vergleichswerte» statt «ohne Einstufung»).
+1. b-texte-pflicht, laut Korrekturen auf 8aa01fb2 behoben, nicht nachgeprüft: falscher Grund, wenn die Gerade nicht fällt; Text dimsNoReference («keine Vergleichswerte» statt «ohne Einstufung»).
 
 ## Schon geprüfte Wege
 
@@ -43,7 +43,7 @@ Alles auf cloud/b-lueckenquellen 00419a93, Ordner docs/forschung/:
 
 ## Nächster Schritt
 
-1. b-texte-pflicht nach Neulieferung: nur Zuwachs lesen, Mindestlast und beide Gründe prüfen, dazu a11y-axe und Reflow vollständig.
+1. b-texte-pflicht 8aa01fb2: Zuwachs ab bcc6760f lesen (enthält basis-12 und K3-1). Mindestlast, beide Gründe, kein Ziel; neu «kein Pmax über 100 W/kg»: Herkunft und Kennzeichnung prüfen. Die Mindestlast stammt von der vorigen Sitzung, bitte unabhängig beurteilen. a11y-axe und Reflow vollständig. Laut Korrekturen 470 betroffene Fälle grün, voller Lauf offen.
 2. b-belegzuordnung 6ccddaa2 (BEL-1), Bitte von Wissenschaft 2: je Sprache sechs Texte in src/data/library/i18n/<lang>/index.json, von mir NICHT gelesen. Hinweise (evidence_note) zu MR_K6, MR_TS19, MR_TS22, MR_K2, MR_TS8, dazu bei MR_K6 der Abstand der letzten schweren Einheit mit «(KYDON-Festlegung)». Deutsch: src/data/library/programIndex.json. Der spanische Satz zu K8 ist drin.
 
 Wartet auf andere:
