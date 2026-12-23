@@ -37,7 +37,8 @@
   "src/lib/store/demoStore.ts",
   "src/domain/goneKey.ts",
   "src/lib/store/placeholder.ts",
-  "tests/sync-besitz.spec.ts"
+  "tests/sync-besitz.spec.ts",
+  "tests/fremdpruefung-besitzer.spec.ts"
  ],
  "haengtAb": [
   "P0-S1"
