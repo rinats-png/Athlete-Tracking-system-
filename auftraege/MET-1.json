@@ -21,10 +21,10 @@
  "wer": "Methoden 2",
  "angelegt": "2026-12-23T17:46Z",
  "seit": "2026-12-23T17:53Z",
- "aktiv": "2026-12-23T18:41Z",
+ "aktiv": "2026-12-23T19:40Z",
  "uebergaben": 2,
- "verdichtungen": 0,
- "ergebnis": "Haken sofort je Athlet abgelegt (painTick.ts, Meldungsablage ohne Nachfrage); 344 bestanden/62 übersprungen, Plan an 84/5. Prüfen: Widerruf mit b-beschwerden (alter Zwischenstand kann Haken neu anlegen); verworfene Einheit behält Haken; Rotation nach Autospeichern evtl. vorangekreuzt; alter Zwischenstand sperrt erst nach Öffnen; draftPain ungenutzt. Urteil Wissenschaft 1 offen.",
+ "verdichtungen": 1,
+ "ergebnis": "Gegenprüfung G1/G2 behoben (bf0a4682): alter Entwurf sperrt wieder und wird vor dem Ersetzen abgelegt. 359 bestanden/57 übersprungen samt G1-G7, Plan an 87/5. Nicht abgenommen. Einordnung 17/20/63: cloud/s-methoden-ebenen 10b2ab38",
  "gleich": 0,
- "commit": "b42870d6"
+ "commit": "bf0a4682"
 }
