@@ -13,6 +13,9 @@ import { AT, FakeServer, TRAINER, USER, athlete, blankStore, changeHere, device,
  * Entscheidungen der App, nicht das Verhalten der echten Datenbank.
  */
 
+/** 7,5 h Schlaf als Wert. Der blosse Text «7.5» steht zufällig auch in Zeitstempeln wie «…:07.552Z». */
+const SCHLAF = /[:[,]"?7\.5\b/
+
 test.beforeEach(() => { test.setTimeout(180_000) })
 
 const OWNER_NAME = 'Teamathlet'
@@ -106,7 +109,7 @@ test.describe('Was ein Gerät nicht senden darf, darf es auch nie löschen', () 
     // Das Gerät des Trainers hat sie nie bekommen.
     const seen = await athlete(trainer)
     expect(seen.profile.restingHr).toBeNull()
-    expect(JSON.stringify(seen.diary)).not.toContain('7.5')
+    expect(JSON.stringify(seen.diary)).not.toMatch(SCHLAF)
     expect(seen.diary.map((e) => e.id), 'ein Tag nur mit Schlaf erscheint nicht als leerer').toEqual(['d1'])
     expect((await syncState(trainer)).conflicts).toEqual([])
   })

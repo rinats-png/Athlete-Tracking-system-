@@ -171,8 +171,12 @@ const eilig = (fn: () => void, ms = 0, ...rest: unknown[]) => setTimeout(fn, ms 
  * das je abgeglichen hat, bis zum Ende des Prüfprozesses im Speicher, je rund 5 MB: nach gut tausend Geräten war er voll.
  */
 const keinTakt = () => 0
-/** So viele Anfragen stellt kein Lauf, der ein Ende findet: vier Durchgänge, und das Nachlesen nach einem Widerruf. */
-const HOECHSTENS = 400
+/**
+ * So viele Anfragen stellt kein Lauf, der ein Ende findet. Fest: vier Durchgänge und das Nachlesen nach einem Widerruf.
+ * Je Person, hier oder im Konto: höchstens ihr Dokument und ihre Zeilen, in jedem der vier Durchgänge. Gemessen ist ein
+ * Durchgang: 250 Personen 506 Anfragen, 1050 Personen 2106.
+ */
+const HOECHSTENS = (personen: number) => 400 + 4 * 2 * personen
 /** Hängt, bis jemand abbricht, wie `fetch` ohne Antwort. */
 const haengt = (signal?: AbortSignal | null) =>
   new Promise<never>((_, reject) => signal?.addEventListener('abort', () => reject(new DOMException('aborted', 'AbortError')), { once: true }))
@@ -224,6 +228,7 @@ export class Geraet {
   n = 0
   /** Die Anfragen des laufenden Abgleichs, und die meisten, die einer je brauchte. */
   anfragen: string[] = []
+  hoechstens = HOECHSTENS(0)
   static meiste = 0
   /** Wartet vor jeder Anfrage: so geschieht dazwischen etwas auf einem anderen Gerät. */
   vor: ((method: string, url: string) => Promise<void> | void) | null = null
@@ -251,7 +256,7 @@ export class Geraet {
       const d = ref.d!
       const url = typeof input === 'string' ? input : input.url
       d.anfragen.push(`${init?.method ?? 'GET'} ${url.replace(/^https?:\/\/[^/]+/, '').slice(0, 160)}`)
-      if (d.anfragen.length > HOECHSTENS) throw new TypeError('fetch failed')
+      if (d.anfragen.length > d.hoechstens) throw new TypeError('fetch failed')
       if (d.vor && !seite.zu) await d.vor(init?.method ?? 'GET', url)
       const what = d.plan?.(d.n++, init?.method ?? 'GET', url)
       if (what === 'offline') throw new TypeError('fetch failed')
@@ -326,8 +331,9 @@ export class Geraet {
   /** Ein Lauf. Findet er kein Ende, hört der Fall hier auf und nennt die letzten Anfragen, statt den Speicher zu füllen. */
   async sync() {
     this.anfragen = []
+    this.hoechstens = HOECHSTENS(new Set([...(this.speicher.getItem('kydon.data.v1') ? this.data.athletes : []).map((a) => a.id), ...this.server.documents.map((d) => d.athlete_id)]).size)
     const report = await this.k.syncOnce(this.target)
-    if (this.anfragen.length > HOECHSTENS) throw new Error(`Der Abgleich kreist: über ${HOECHSTENS} Anfragen in einem Lauf. Zuletzt:\n${this.anfragen.slice(-20).join('\n')}`)
+    if (this.anfragen.length > this.hoechstens) throw new Error(`Der Abgleich kreist: über ${this.hoechstens} Anfragen in einem Lauf. Zuletzt:\n${this.anfragen.slice(-20).join('\n')}`)
     Geraet.meiste = Math.max(Geraet.meiste, this.anfragen.length)
     return report
   }

@@ -1,4 +1,4 @@
-import { expect, test, type Browser, type Page } from '@playwright/test'
+import { expect as base, test, type Browser, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { parseStoredData } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredData, StoredWorkout } from '../src/lib/store/localStore'
@@ -12,7 +12,13 @@ import { AT, FakeServer, athlete, blankStore, changeElsewhere, changeHere, devic
  * Entscheidungen der App, nicht das Verhalten der echten Datenbank.
  */
 
-test.beforeEach(() => { test.setTimeout(150_000) })
+/** Auch eine Entscheidung zieht mehrere Anfragen nacheinander nach sich: unter Last mehr als die üblichen 5 s. */
+const expect = base.configure({ timeout: 30_000 })
+
+test.beforeEach(() => { test.setTimeout(400_000) })
+
+/** 7,5 h Schlaf als Wert. Der blosse Text «7.5» steht zufällig auch in Zeitstempeln wie «…:07.552Z». */
+const SCHLAF = /[:[,]"?7\.5\b/
 
 const T = (min: number) => new Date(Date.now() + min * 60_000).toISOString()
 const day0 = new Date().toLocaleDateString('sv')
@@ -188,7 +194,9 @@ test.describe('Derselbe Tag auf zwei Geräten', () => {
     await syncRun(b)
     await syncRun(a)
     expect((await athlete(a)).diary[0]).toMatchObject({ weightKg: 81, sleepHours: 7.5, stress: 3 })
-    expect(JSON.stringify(server.live('diary')[0].payload)).not.toContain('7.5')
+    expect(JSON.stringify(server.live('diary')[0].payload)).not.toMatch(SCHLAF)
+    const dort = server.live('diary')[0].payload as Record<string, unknown>
+    for (const feld of ['sleepHours', 'sleepQuality', 'energy', 'stress', 'soreness']) expect(dort[feld] ?? null, feld).toBeNull()
   })
 
   test('G5 zwei Ergänzungen am selben Tageseintrag: beide bleiben, ohne Frage', async ({ browser }) => {

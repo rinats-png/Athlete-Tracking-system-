@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { Geraet, KernServer, person, storeOf } from './syncKern'
-import { TRAINER, USER } from './syncServer'
+import { TRAINER, USER, filledStore } from './syncServer'
 
 /**
  * Wessen Einwilligung und wessen Widerruf es ist, wenn mehrere Konten dasselbe
@@ -513,3 +513,126 @@ for (const column of [true, false]) {
     for (let n = 0; n < all; n++) for (const after of [false, true]) await run(n, after)
   })
 }
+
+/**
+ * Die heute ausgelieferte App kennt die Einwilligung nicht und lädt alles hoch. Hat inzwischen
+ * ein neues Gerät widerrufen und das Konto geräumt, stehen ihre Angaben wieder dort, bis auch
+ * dieses Gerät aktualisiert ist: Es räumt dann, was von ihm stammt.
+ */
+test.describe('Ein Gerät kommt mit dem Bestand der ausgelieferten App dazu', () => {
+  const ALT = 'alt-geraet'
+  const tag = (patch: Record<string, unknown> = {}) => ({
+    id: 'd-alt', day: '2026-12-02', sleepHours: 7.5, sleepQuality: null, energy: null, stress: 4, soreness: null, weightKg: 80, steps: null, adherence: null, sessions: [], note: '',
+    createdAt: '2026-12-02T07:00:00.000Z', updatedAt: '2026-12-02T07:00:00.000Z', ...patch,
+  })
+  /** Ihr Schreiben: Zeilen über den Schlüssel, ohne Bedingung; das Dokument als Ganzes. */
+  async function alteAppSchreibt(server: KernServer, geraet = ALT, eintrag = tag()) {
+    const post = (table: string, body: unknown) =>
+      server.request(USER, `https://kydon-pruefung-platzhalter.supabase.co/rest/v1/${table}`, { method: 'POST', headers: { 'content-type': 'application/json', prefer: 'resolution=merge-duplicates,return=representation' }, body: JSON.stringify(body) })
+    expect((await post('athlete_series?on_conflict=owner_id,athlete_id,kind,entry_id', [{ owner_id: USER, athlete_id: 'athlete-1', kind: 'diary', entry_id: eintrag.id, day: eintrag.day, payload: eintrag, device_id: geraet, schema_version: 42, deleted_at: null }])).status).toBe(200)
+    expect((await post('athlete_documents?on_conflict=owner_id,athlete_id', { ...server.documents[0], document: { ...(server.documents[0].document as object), profile: { ...(server.documents[0].document as { profile: object }).profile, restingHr: 51 } }, device_id: geraet, schema_version: 42 })).status).toBe(200)
+  }
+  /** Dieses Gerät mit der neuen App: Bestand, Gerätekennung und Abgleichsstand der alten. */
+  async function aktualisiert(server: KernServer, geraet = ALT, eintrag = tag()) {
+    const p = person('athlete-1', 'Ich', health)
+    const d = await Geraet.neu(server, storeOf({ ...p, profile: { ...p.profile, restingHr: 51 }, diary: [eintrag] } as never))
+    d.speicher.setItem('kydon.device', geraet)
+    const at = String(server.documents[0].updated_at)
+    d.speicher.setItem('kydon.sync.v1', JSON.stringify({ seen: { 'athlete-1': at }, lastSyncedAt: at, seriesSyncedAt: at, seriesPushedAt: at, conflicts: [], pool: USER, deletedEntries: [] }))
+    return d
+  }
+  const obenTag = (server: KernServer, id = 'd-alt') => {
+    const row = server.series.find((r) => r.kind === 'diary' && r.entry_id === id && !r.deleted_at)
+    const { sleepHours, stress, weightKg } = (row?.payload ?? {}) as Record<string, unknown>
+    return { sleepHours: sleepHours ?? null, stress: stress ?? null, weightKg: weightKg ?? null }
+  }
+  /** Ein neues Gerät hat eingewilligt, widerrufen und geräumt. */
+  async function geraeumt() {
+    const server = new KernServer()
+    server.consentOf(USER, true)
+    const b = await Geraet.neu(server, store())
+    expect((await b.sync()).ok).toBe(true)
+    server.consentOf(USER, false)
+    expect((await b.sync()).ok).toBe(true)
+    expect(heartOf(server, USER)).toBeNull()
+    expect(consentOf(server, USER)!.cleared_withdrawal).toBe(consentOf(server, USER)!.withdrawn_at)
+    return { server, b }
+  }
+
+  test('widerrufen und geräumt, danach schreibt die alte App: nach ihrem Aktualisieren steht nichts Gesundheitsnahes mehr im Konto', async () => {
+    const { server, b } = await geraeumt()
+    await alteAppSchreibt(server)
+    await b.sync()
+    expect(obenTag(server), 'bis dahin steht es dort').toEqual({ sleepHours: 7.5, stress: 4, weightKg: 80 })
+    const a = await aktualisiert(server)
+    for (const d of [a, b, a]) expect(await d.sync()).toMatchObject({ ok: true, conflicts: [] })
+    expect(obenTag(server)).toEqual({ sleepHours: null, stress: null, weightKg: 80 })
+    expect(heartOf(server, USER)).toBeNull()
+    expect(a.athlete('athlete-1')!.diary, 'auf dem Gerät bleibt alles').toMatchObject([{ sleepHours: 7.5, stress: 4, weightKg: 80 }])
+    expect(a.athlete('athlete-1')!.profile.restingHr).toBe(51)
+    expect(a.k.removalOpen()).toBeNull()
+  })
+
+  test('dasselbe, und das andere Gerät hat den Tag dazwischen ergänzt: auch dann steht nichts mehr dort', async () => {
+    const { server, b } = await geraeumt()
+    await alteAppSchreibt(server)
+    await b.sync()
+    b.edit('athlete-1', (x) => ({ results: filledStore().athletes[0].results, diary: x.diary.map((e) => ({ ...e, steps: 9000 })) }))
+    await b.sync()
+    expect([obenTag(server).sleepHours, heartOf(server, USER)], 'B nimmt mit, was es nicht senden und nicht löschen darf').toEqual([7.5, 51])
+    const a = await aktualisiert(server)
+    for (const d of [a, b, a]) expect(await d.sync()).toMatchObject({ ok: true, conflicts: [] })
+    expect(obenTag(server)).toEqual({ sleepHours: null, stress: null, weightKg: 80 })
+    expect(heartOf(server, USER)).toBeNull()
+  })
+
+  test('bricht das Räumen ab, bleibt es offen, und der nächste Lauf holt es nach', async () => {
+    const { server } = await geraeumt()
+    await alteAppSchreibt(server)
+    const a = await aktualisiert(server)
+    a.plan = (_n, method, url) => (method === 'POST' && url.includes('push_series') ? 'offline' : undefined)
+    expect((await a.sync()).ok).toBe(false)
+    expect(a.k.removalOpen()).toBe('own')
+    a.plan = null
+    expect((await a.sync()).ok).toBe(true)
+    expect(obenTag(server)).toEqual({ sleepHours: null, stress: null, weightKg: 80 })
+    expect(a.k.removalOpen()).toBeNull()
+  })
+
+  for (const danach of [false, true])
+    test(`Gegenfall: ${danach ? 'nach dem Widerruf wieder eingewilligt' : 'die Einwilligung gilt'}: durch das Aktualisieren verschwindet nichts`, async () => {
+      const server = new KernServer()
+      server.consentOf(USER, true)
+      const b = await Geraet.neu(server, store())
+      await b.sync()
+      if (danach) {
+        server.consentOf(USER, false)
+        await b.sync()
+        server.consentOf(USER, true)
+      }
+      await alteAppSchreibt(server)
+      const a = await aktualisiert(server)
+      for (const d of [a, b, a]) expect(await d.sync()).toMatchObject({ ok: true })
+      expect(obenTag(server)).toEqual({ sleepHours: 7.5, stress: 4, weightKg: 80 })
+      for (const d of [a, b]) expect(d.athlete('athlete-1')!.diary).toMatchObject([{ sleepHours: 7.5, stress: 4, weightKg: 80 }])
+    })
+
+  test('Gegenfall: was ein anderes Gerät nach dem Räumen schrieb, rührt das Aktualisieren nicht an', async () => {
+    const { server } = await geraeumt()
+    await alteAppSchreibt(server, 'jemand-anders', tag({ id: 'd-fremd', day: '2026-12-03', sleepHours: 6 }))
+    await alteAppSchreibt(server)
+    const a = await aktualisiert(server)
+    for (let i = 0; i < 2; i++) await a.sync()
+    expect(obenTag(server, 'd-fremd')).toMatchObject({ sleepHours: 6, stress: 4 })
+    expect(obenTag(server)).toEqual({ sleepHours: null, stress: null, weightKg: 80 })
+  })
+
+  test('ein frisches Gerät nach einem Widerruf: es holt den Bestand und schreibt nichts', async () => {
+    const { server } = await geraeumt()
+    const before = server.writes.length
+    const c = await Geraet.neu(server)
+    expect(await c.sync()).toMatchObject({ ok: true, conflicts: [] })
+    expect(server.writes.slice(before)).toEqual([])
+    expect(c.k.removalOpen()).toBeNull()
+  })
+})
