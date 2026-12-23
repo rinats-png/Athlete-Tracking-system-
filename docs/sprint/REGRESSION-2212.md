@@ -255,3 +255,32 @@ nacheinander gemessen. Werte in ms.
 Die Korrektur bringt den Trainer-Kaltstart um rund 0,9 s nach vorn; in
 e6b2735e ist sie noch nicht wirksam. Der Athletenstart liegt auf 200f0b38 und
 e6b2735e rund 0,15 s über e630a69b.
+
+## Gesamtläufe desktop, tablet und Querformat auf 38b479b1
+
+| Projekt | bestanden | rot | ausgelassen | Bemerkung |
+|---|---|---|---|---|
+| desktop | 5258 | 3 | 63 | rot: Platzhalter-CSP (`r12BandWorker:96`), zwei Lastfälle, einzeln grün |
+| tablet | 5270 | 3 | 51 | rot: Platzhalter-CSP, zwei Lastfälle, einzeln je 3 von 3 grün |
+| phone-split-viewport | 6 | 0 | 1 | |
+| phone-landscape | 5213 | 47 | 51 | Zeitgrenze: 2 unterbrochen, 11 nicht gelaufen (nachgeholt) |
+
+### Die 47 roten Fälle im Querformat
+
+- **Produktfehler, behoben** (`umbau-coach:95` und `:108`): Am quer gehaltenen
+  Telefon traf der zweite Tipp eines Doppeltipps auf «Speichern» den
+  nachrückenden Inhalt. Der Gruppentest sprang zur nächsten Station, der Kiosk
+  öffnete die Person wieder; ein doppelter Datensatz entstand nicht. Nachgemessen
+  mit einfachem und doppeltem Tipp, quer und hochkant. Behoben über `e.detail`
+  in `GroupTestScreen.tsx` und `KioskScreen.tsx`.
+- **Prüffallfehler, behoben:** Uhr, Lauf und Player blenden quer ihre Tasten
+  absichtlich aus (Blickmodus, Entscheidung A18). Neuere Prüffälle drehten das
+  Telefon nicht (`querBlickDannHochkant`). `abnahme-personenwechsel:257` mass
+  die Zeile vor dem Klick, der selbst rollt.
+- **Umgebung oder Last:** `r12BandWorker:96` (Platzhalter-CSP); die übrigen
+  einzeln grün.
+
+Nach der Behebung: betroffene Coach-, Gruppen- und Tastaturfälle auf phone,
+desktop und Querformat je 22 von 22 grün, Uhr-Fälle quer 146 von 147 (einer
+ein Ladezeitfehler, einzeln grün). Geprüft auf dem Stand mit 676b2643
+eingemischt; ein Gesamtlauf darauf steht aus.
