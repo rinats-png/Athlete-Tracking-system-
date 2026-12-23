@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { addOwnSession, createOwnBlock } from '../src/domain/trainingBlock'
+import { emptyData } from '../src/lib/store/schema'
 import { ADVICE_ON, EXPERIMENTAL_ON, openDemo, openGuest, PLAN_LIVE, PLAN_ON, stubSession } from './helpers'
 
 /**
@@ -195,14 +196,30 @@ test.describe('23 Kontobindung, eigenes Gegenbeispiel', () => {
     await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible()
   }
 
+  // Seit dem Abgleich je Konto liegt, was B meldet, neben dem Bestand von A; B arbeitet erst mit eigenem Bestand.
   test('Konto B meldet selbst 25-mal: die Meldung von A wird weder verdrängt noch von B beantwortet', async ({ page }) => {
     await seed(page, [plan()], unit({}, VERGESSEN))
     await page.goto('/')
     await expect(page.getByTestId('report-ask')).toBeVisible()
     const [a] = await read(page, REPORTS)
     await signIn(page, OTHER)
-    await put(page, REPORTS, [a, ...Array.from({ length: 25 }, (_, i) => ({ ...a, id: `b-${i}`, owner: OTHER }))])
-    await put(page, ACTIVE, { ...unit({ feedback: 5 }, VERGESSEN), user: OTHER })
+    await expect(page.getByTestId('report-ask')).toHaveCount(0)
+    expect(await read(page, REPORTS)).toEqual([a])
+    const own = async () => {
+      await page.getByTestId('foreign-begin').first().click()
+      await expect(page.getByTestId('foreign-store')).toHaveCount(0)
+      // Der eigene Bestand ist frisch und steht erst nach der ersten Eingabe im Speicher.
+      const s: Any = emptyData()
+      s.athletes[0].profile.onboardingCompletedAt = new Date().toISOString()
+      s.athletes[0].trainingBlocks = [plan()]
+      await put(page, STORE, s)
+      return s.athletes[0].id as string
+    }
+    const athleteId = await own()
+    const waits = `${REPORTS}:${a.owner}`
+    expect(await read(page, waits)).toEqual([a])
+    await put(page, REPORTS, Array.from({ length: 25 }, (_, i) => ({ ...a, id: `b-${i}`, owner: OTHER, athleteId })))
+    await put(page, ACTIVE, { ...unit({ feedback: 5 }, VERGESSEN), user: OTHER, athleteId })
     await page.goto('/')
     await expect.poll(() => read(page, ACTIVE)).toBeNull()
     // Über 20 je Konto fällt die älteste weg; die offene Frage kann sie noch zeigen und antwortet dann nicht (P4). Neu öffnen.
@@ -210,9 +227,14 @@ test.describe('23 Kontobindung, eigenes Gegenbeispiel', () => {
     await expect(page.getByTestId('report-ask')).toBeVisible()
     await page.getByTestId('report-rpe-2').click()
     await expect.poll(() => pains(page)).toBe(1)
-    const kept = await read(page, REPORTS)
-    expect(kept.filter((r: Any) => r.owner !== OTHER)).toEqual([a])
+    expect((await read(page, REPORTS)).every((r: Any) => r.owner === OTHER)).toBe(true)
+    expect(await read(page, waits)).toEqual([a])
     await signIn(page)
+    await expect(page.getByTestId('report-ask')).toHaveCount(0)
+    const back = await own()
+    expect((await read(page, REPORTS)).map((r: Any) => [r.id, r.owner, r.pain])).toEqual([[a.id, a.owner, true]])
+    expect(back, 'die erste Person jedes Bestands heisst gleich').toBe(a.athleteId)
+    await page.goto('/')
     await expect(page.getByTestId('report-ask')).toBeVisible()
   })
 
