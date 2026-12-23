@@ -220,3 +220,57 @@ Nachgebauter Altbestand mit zehn Ergebnissen (CSS zweimal gültig, einmal unmög
 - Trainer- und Gruppenansichten mit entfallenen Ergebnissen; Einseiter und Druckbild.
 - Der Formelabgleich, die Messfehlerregel, Video und Ladezeit aus der Integration.
 - en, es, nl, da, nb am Bildschirm; Übersetzungen durch Muttersprachler.
+
+---
+
+# Nachtrag: Runde 3, `cloud/s-formelpaket @ e75a69f4` (23.12.2026)
+
+Geprüft wurde nur der Unterschied `e626340d..e75a69f4`. Die Zusammenführung `e626340d` prüft eine andere Sitzung. Kein Produktcode geändert.
+
+**Urteil Übernahme: ja.** Alles Geänderte ist besser als vorher, gerechnet wird nichts anders.
+**Urteil Auslieferung aus Sicht dieser Punkte: nein.** Vorher zu beheben: R3-1 (Testtagbericht), R3-2 (Einseiter) und R3-3 (Rat, der oft nicht hilft).
+
+## Offen, der Reihe nach
+
+- **R3-1 · mittel, Trainer.** Der Testtagbericht verschweigt entfallene Ergebnisse, am Bildschirm und im Druck. Fünf Personen, davon zwei mit entfallenem CSS-Wert und eine ohne 200-m-Zeit: «Erfasst 5 von 5», Median 102,50 aus zwei Werten, dazu «Andere oder fehlende Messmethode, nicht eingerechnet: 1». Zwei Personen fehlen ohne ein Wort, und bei der dritten ist der Grund falsch. Dasselbe im Athletenvergleich: «3 von 5», erklärt wird nur eine. Zwei Folgen dort:
+  - Wer nur ein entfallenes oder nicht nachprüfbares Ergebnis hat, steht bei den Achsen als «nicht gemessen».
+  - Ist die jüngste Messung entfallen, steht im Rang ohne Hinweis die ältere (hier März statt Dezember).
+
+  Ursache: `groupStats` und `compareOnTest` lassen Ergebnisse ohne Wert vor dem Zählen weg. In «Werte ansehen» am Testtag steht bei diesen Personen «—» mit dem Weg zum Ergebnis.
+- **R3-2 · mittel, Einseiter.** Das Blatt ist zum Weitergeben gedacht.
+  - Gibt es nur entfallene Ergebnisse, steht dort «Für diesen Athleten liegen noch keine Messwerte vor».
+  - Neben anderen Tests fehlen sie ohne Hinweis.
+  - Ist die jüngste Messung nicht nachprüfbar, verdrängt sie die gültige ältere (70 statt 96 s/100 m), mit Vermerk, aber mit dem falschen Satz «Erste Messung – eine Veränderung gibt es ab der zweiten».
+- **R3-3 · mittel, neuer Text.** «Ruhetage, die du im Tagebuch nachträgst, helfen, das zu klären» stimmt nur, wenn im Tagebuch schon vor der Lücke eine Einheit steht. Importierte Läufe zählen dafür nicht (`loadDiary`). Gemessen am Bildschirm mit einer Lücke von 45 Tagen, alle nachgetragen:
+
+  | Tagebuch | Form |
+  |---|---|
+  | keine Einheit, nur importierte Läufe | fehlt weiter, der Rat steht weiter da |
+  | erste Einheit vor 10 Tagen | fehlt weiter, der Rat steht weiter da |
+  | erste Einheit vor der Lücke | da |
+
+  Gerade wer seine Läufe nur importiert, trägt also umsonst nach, und das Tagebuch lässt sich nur Tag für Tag zurückblättern. Der Text ist in allen acht Sprachen gleich. Entweder nennt er die Bedingung, oder die erste importierte Einheit zählt als Beginn; Letzteres wäre eine Regeländerung und ist zu entscheiden.
+- **R3-4 · klein.** Zeitraumfilter im Verlauf: «In diesem Zeitraum liegt keine Messung» steht auch dann, wenn dort eine nicht vergleichbare liegt. Beispiel: 70 s/100 m vom 15. Dezember, Filter «1 Monat»; Wert und Grund stehen dann nirgends auf der Seite. Entfallene Ergebnisse stehen direkt unter demselben Satz und widersprechen ihm. Die Liste richtet sich weder nach dem Zeitraum noch nach dem gewählten Test.
+- **R3-5 · klein.** Der Prüffall B3 schützt weiterhin nicht: Ihm fehlen die Pflichtfelder `sjHeight0Cm` und `load1Kg`, deshalb endet die Prüfung vorher. Er bleibt grün, wenn man die Behebung zurücknimmt. Mit `pushOffCm`, `sjHeight0Cm`, `load1Kg`, `sjHeight1Cm` wird er rot.
+- **R3-6 · klein.** Bei nur entfallenen Ergebnissen steht auf der Testseite «Für diesen Test liegt noch keine Messung vor», in der Analyse «Hier fehlt noch jede Messung» und auf «Heute» «Nach der ersten Messung …». Der Bericht nennt «Gemessene Tests 0», aber «Achsen 1/6».
+- **R3-7 · klein.** «Deine Entwicklung» im Verlauf erwähnt Messungen ohne Pflichtangabe nicht mehr («Nicht mitgezählt, weil anders gemessen: 2» bei drei nicht mitgezählten); der Grund steht nur in der Karte darüber.
+- **Nicht aus diesem Unterschied:** `tests/umbau-d5.spec.ts:133` bricht mit einem Fehler ab (`profile` fehlt beim Aufruf von `answer`), auf `e626340d` genauso. Gehört zur Prüfung der Zusammenführung.
+
+R3-1, R3-2, R3-4 und R3-6 sind nicht durch `e75a69f4` entstanden. Sie waren vorher nicht geprüft oder nicht gesehen.
+
+## Zu den Punkten
+
+1. **R2-1 behoben im Verlauf:** allein und neben anderen Tests, mit Grund und Weg zum Ergebnis, de, fr und sv, 320 px, Überlauf 0. Der Bericht nennt jedes entfallene Ergebnis mit Grund, auch in der Druckdarstellung in A4-Breite. Nicht verschwiegen, aber ohne Grund: «Werte ansehen» am Testtag. Verschwiegen: R3-1, R3-2.
+2. **R2-2 behoben:** Fehlende Pflichtangabe, fehlende Radzeit, unmögliche Gesamtzeit und Sprungprofil nennen je ihren eigenen Grund. Abweichende Durchführung («mit Startsprung») heisst weiter «anders gemessen». Im gemischten Bestand stehen alle Gründe nebeneinander, und die Zahl bei «anders gemessen» stimmt. In «Meine Werte» steht der Vermerk «Mit Vorbehalt, kein Vergleich» am Wert und in der Löschliste.
+3. **R2-3:** B5 schützt jetzt (rot ohne die Toleranz). B3 nicht: R3-5.
+4. **R2-4:** Der Link führt ins Tagebuch, der Rat trägt oft nicht: R3-3. **R2-5** nachgeführt. **Lademeldung:** kein Überlauf mehr, auch mit langen Kennungen, kein englischer Rohtext, Art und Kennung bleiben. Grund und Rohdaten stehen in der Quarantänedatei (heruntergeladen und gelesen). Neue Texte braucht es dort nicht.
+5. **Neuer Text `gapOldFix`:** in acht Sprachen gleichbedeutend, sprachlich in Ordnung, inhaltlich R3-3. `checkLocale` ohne Befund für sieben Sprachen, Typprüfung ohne Befund.
+
+**Prüffälle:** Die fünf neuen in `verlauf-ohne-wert.spec.ts` sind gegen `e626340d` alle rot und jetzt grün. Aus 15 weiteren betroffenen Dateien sind 209 Fälle grün und zwei nicht: `umbau-d5:133` (siehe oben) und `umbau-d5:289`, der beim Ende der Laufzeit abbrach und einzeln zweimal grün war. Die fünf neuen Fälle kamen in diesem Lauf nicht mehr dran und liefen danach einzeln: alle grün. In einem weiteren Lauf von `umbau-d5` war `:180` einmal rot und in zwei Wiederholungen grün; die Maschine war stark belegt.
+
+## Nicht geprüft in Runde 3
+
+- Echter Ausdruck und PDF; geprüft ist die Druckdarstellung im Browser.
+- en, es, nl, da und nb am Bildschirm; Übersetzungen durch Muttersprachler.
+- Wochenbericht nur für eine Person ohne entfallenes Ergebnis; Wirksamkeitsnachweis und Heatmap nur mit kleinem Bestand.
+- Volle Prüfsammlung und die Zusammenführung `e626340d`.
