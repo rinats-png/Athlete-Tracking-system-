@@ -36,26 +36,6 @@ export function ratingFromPercentile(percentile: number | null): RatingLevel | n
   return RATING_THRESHOLDS.find((t) => percentile >= t.minPercentile)?.level ?? 'weak'
 }
 
-/**
- * Bandrang → Stufe. Die Bänder einer Quelle sind aufsteigend nach `upTo`
- * sortiert; bei «kleiner ist besser» ist das erste Band das beste, sonst das
- * letzte. Die Richtung ist die der verglichenen KENNZAHL. Der Rang vom besten
- * Band aus wird gleichmässig auf die fünf Stufen verteilt — bei drei Bändern
- * also Elite / Gut / Schwach, bei fünf eins zu eins.
- */
-export function ratingFromBand(comparison: ReferenceComparison): RatingLevel | null {
-  const bands = comparison.entry.bands
-  if (!bands || !comparison.band) return null
-  const index = bands.indexOf(comparison.band)
-  if (index < 0) return null
-  const { entry } = comparison
-  const lower = (entry.direction ?? directionOf(entry.testSlug, entry.metricKey)) === 'lower_is_better'
-  const rankFromBest = lower ? index : bands.length - 1 - index
-  const steps = bands.length - 1
-  if (steps <= 0) return 'good'
-  return RATING_LEVELS[Math.round(((steps - rankFromBest) / steps) * (RATING_LEVELS.length - 1))]
-}
-
 /** Aus Mittelwert und Streuung gerechnet (Normalverteilung angenommen), nicht publiziert. */
 export function isModelPercentile(comparison: ReferenceComparison): boolean {
   return comparison.percentile != null && comparison.entry.method === 'mean_sd'
@@ -171,6 +151,7 @@ export type ExclusionReason =
  *   orientation_only    nur ein Perzentil zur Orientierung (Protokoll oder Gruppe weicht ab)
  *   mean_only           die Quelle erlaubt nur den Abstand zum Gruppenmittel
  *   small_sample        30 bis 49 Personen: nur der Mittelpunkt der Gruppe (groupSize.ts)
+ *   source_band         die Quelle teilt in eigene Bänder ein; die sind keine App-Stufe
  *   field_only          Vergleich nur innerhalb des Wettkampffelds
  *   sample_unproven     die Gruppe ist zu klein oder ihre Personenzahl nicht belegt
  *   above_range, below_range  die Leistung liegt über dem höchsten oder unter
@@ -194,7 +175,7 @@ export type ExclusionReason =
 export type RatingGap =
   | 'no_value' | 'no_sex' | 'no_age' | 'no_reference' | 'anchor_only' | 'median_only' | 'mean_only'
   | 'above_range' | 'below_range' | 'range_only' | 'implausible_value' | 'age_open'
-  | 'orientation_only' | 'small_sample' | 'field_only' | 'sample_unproven' | 'comparison_locked' | 'license_pending' | 'old_protocol' | 'reference_withdrawn' | 'data_doubt'
+  | 'source_band' | 'orientation_only' | 'small_sample' | 'field_only' | 'sample_unproven' | 'comparison_locked' | 'license_pending' | 'old_protocol' | 'reference_withdrawn' | 'data_doubt'
   | 'no_level' | 'no_position' | 'no_weight_class' | 'no_method' | 'other_method' | 'other_group'
   | 'protocol_deviation' | 'other_setting' | 'no_variant' | 'other_variant'
 
@@ -212,7 +193,7 @@ const WITHHELD_GAP: Record<WithheldReference['reason'], RatingGap> = {
  * widersprechen, als Grund. Behebbares zuerst: eine fehlende Angabe lässt sich
  * nachtragen.
  */
-const REQUIREMENT_GAPS: [ExclusionReason, RatingGap][] = [
+export const REQUIREMENT_GAPS: [ExclusionReason, RatingGap][] = [
   ['level_unknown', 'no_level'],
   ['position_unknown', 'no_position'],
   ['weight_class_unknown', 'no_weight_class'],
@@ -249,7 +230,7 @@ export interface Candidate {
 }
 
 export interface Selection {
-  /** Trägt die Stufe: erster bewertbarer Kandidat in der Rangfolge. */
+  /** Erster bewertbarer Kandidat in der Rangfolge. Ein Band der Quelle führt ohne Stufe (`gap: 'source_band'`). */
   primary: Candidate | null
   /** `primary`, wenn er ein Perzentil hat — nie ersatzweise eine nachrangige Gruppe. */
   percentile: Candidate | null
@@ -268,8 +249,10 @@ export function metricKeysFor(test: TestDefinition): string[] {
  * Ein Median sagt mehr als ein Bezugswert, beide tragen keine Stufe. Ein
  * Eintrag nur zur Orientierung trägt ebenfalls keine — sein Perzentil steht
  * in `orientationPercentile`, nicht in `percentile`.
+ *
+ * `ratable`: Führt der Vergleich? Perzentil oder Band der Quelle, nicht nur Orientierung.
  */
-const ratable = (c: ReferenceComparison) => !c.entry.orientationOnly && (c.percentile != null || c.band != null)
+export const ratable = (c: ReferenceComparison) => !c.entry.orientationOnly && (c.percentile != null || c.band != null)
 
 /** Athletenkohorte der eigenen Sportart vor Bevölkerung, dann Datenqualität, dann Methode. */
 function rank(c: ReferenceComparison, disciplineIds: string[]): number {
@@ -410,11 +393,8 @@ function candidateOf(comparison: ReferenceComparison, metricKey: string, directi
     metricKey,
     direction: entry.direction ?? direction,
     comparison,
-    level: !ratable(comparison)
-      ? null
-      : comparison.percentile != null
-        ? ratingFromPercentile(comparison.percentile)
-        : ratingFromBand(comparison),
+    // Bänder einer Quelle sind keine App-Stufen: andere Grenzen. Nur den Bandnamen zeigen.
+    level: ratable(comparison) ? ratingFromPercentile(comparison.percentile) : null,
     reasons,
   }
 }
@@ -488,7 +468,7 @@ export function selectReferences(
     else if (missing) gap = missing[1]
     else if (withheld) gap = WITHHELD_GAP[withheld.reason]
     else gap = 'no_reference'
-  }
+  } else if (primary.level == null) gap = 'source_band'
   return { primary, percentile: primary?.comparison.percentile != null ? primary : null, all, excluded, gap }
 }
 
@@ -514,7 +494,7 @@ function withheldOf(testSlug: string, keys: string[], subject: SubjectContext) {
  * Quelle: vier Standardabweichungen unter dem Mittel der Senioren, beides aus
  * den Klassengrenzen P20 und P80 der Metaanalyse zurückgerechnet
  * ((11,68 + 14,22) / 2 − 4 · 2,54 / 1,683). Die oberste Klasse ist nach unten
- * offen; ohne diese Grenze ergäbe jeder Tippfehler die höchste Stufe.
+ * offen; ohne diese Grenze fiele jeder Tippfehler ins oberste Band.
  */
 export const SJFT_INDEX_MIN = 6.9
 
@@ -524,7 +504,7 @@ export const SJFT_INDEX_MIN = 6.9
  * Abgleich oder ein alter Bestand kommt ungeprüft herein. Für abgeleitete
  * Kennzahlen gibt es keine Feldgrenze — aber null oder weniger ist bei keiner
  * verglichenen Grösse (kg, m, Würfe, Schläge je Wurf) ein Messwert, und bei
- * «kleiner ist besser» ergäbe es die höchste Stufe.
+ * «kleiner ist besser» ergäbe es das oberste Band.
  */
 function isImplausible(result: StoredResult): boolean {
   const test = getTest(result.testSlug)

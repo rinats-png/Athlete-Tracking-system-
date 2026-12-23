@@ -169,7 +169,7 @@ test.describe('Befund: Rangfolge und Einstufung', () => {
       if (name === 'Intervalle') expect(i.hardAtOrAboveThreshold / i.hardSessions12w).toBeGreaterThanOrEqual(0.5)
       else expect(i.easyAboveZ3 / i.easyRuns12w.length).toBeGreaterThanOrEqual(0.5)
       expect(findFinding({ ...m, jump: null }).kind, name).toBe('overload')
-      expect(findFinding({ ...m, jump: { start: m.today, km: 80, pct: 100 } }).kind, name).toBe('overload')
+      expect(findFinding({ ...m, jump: { start: m.today, km: 80, pct: 100, weeks: 4 } }).kind, name).toBe('overload')
     }
   })
 
@@ -191,5 +191,13 @@ test.describe('Befund: Rangfolge und Einstufung', () => {
     expect(de.finding.easy_too_hard.text).not.toContain('Wer locker meint')
     for (const k of ['hard_too_hard', 'volume_jump', 'easy_too_hard', 'overload']) expect(de.finding[k].text, k).toContain('KYDON-Regel')
     expect(de.dash.findingNote).toContain('30 Wochenkilometern')
+    expect(de.dash.findingNote).toContain('zwei abgeschlossene Wochen')
   })
+})
+
+test('der Tempo-Befund bleibt auch ab 10 Läufen ein Hinweis (schwellen.md: ohne Quelle)', () => {
+  const m = computeRunMetrics(steadyBlock())!
+  const f = findFinding({ ...m, jump: null, form: null, intensity: { ...m.intensity, easyRuns12w: [], hardSessions12w: 0 }, paceAtHr: { ...(m.paceAtHr ?? { bandLo: 135, bandHi: 145 }), deltaSPerKm: -20, runsInBand: 12 } as NonNullable<typeof m.paceAtHr> })
+  expect(f.kind).toBe('progress')
+  expect(f.basis).toBe('hint')
 })

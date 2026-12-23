@@ -14,6 +14,7 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { LEGACY_TO_REGISTRY } from '@/data/library/legacyExerciseMap'
 import { ExerciseDatabase } from '@/features/library/ExerciseDatabase'
 import { useLibrary } from '@/features/library/useLibrary'
+import { SafetyNote, SafetyTags } from '@/features/library/SafetyNote'
 
 /**
  * Übungsbibliothek: die kuratierte Übungsdatenbank (128, v1.1) als erster
@@ -93,6 +94,7 @@ export function ExerciseLibraryScreen() {
 
       <Panel data-testid="exlib-list">
         <PanelHeader title={t('exlib.count', { n: entries.length })} />
+        <SafetyNote ids={entries.map((e) => e.key)} className="mx-4 mb-2" />
         {entries.length === 0 ? (
           <p className="px-4 pb-4 text-[14px] text-ink-secondary">{t('exlib.none')}</p>
         ) : (
@@ -103,7 +105,7 @@ export function ExerciseLibraryScreen() {
                 <li key={e.key ?? e.customId} className="flex items-center gap-3 border-t border-line px-4 py-2 first:border-t-0" data-testid={e.customId ? `exlib-custom-${e.customId}` : `exlib-item-${e.key}`}>
                   {img ? <img {...pictureProps(img, 40)} alt="" width={40} height={40} loading="lazy" className="h-10 w-10 shrink-0 rounded object-cover" /> : <span className="h-10 w-10 shrink-0 rounded bg-surface-sunken" aria-hidden />}
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[14px]">{e.name}</span>
+                    <span className="block text-[14px]">{e.name} <SafetyTags id={e.key} /></span>
                     <span className="block text-[11px] text-ink-secondary">{e.muscle ? t(`training.muscles.names.${e.muscle}`) : t('exlib.noMuscle')}{e.customId ? ` · ${t('exlib.own')}` : ''}</span>
                   </span>
                   {e.customId && <button type="button" data-testid={`exlib-remove-${e.customId}`} onClick={() => saveCustomExercises(removeCustomExercise(customExercises, e.customId!))} className="min-h-11 px-3 text-[13px] text-accent-text underline underline-offset-2">{t('own.delete')}</button>}

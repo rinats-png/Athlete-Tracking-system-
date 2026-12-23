@@ -19,15 +19,17 @@ import type { StoredDiaryEntry, StoredMeal, StoredMealItem } from '@/lib/store/l
  *
  *   Grundumsatz     Mifflin-St Jeor 1990: 10·kg + 6,25·cm − 5·Jahre + s
  *                   (s = +5 Männer, −161 Frauen). Schätzfehler etwa ±10 %.
+ *                   Unter 18 Jahren keine Zahl (Festlegung von KYDON).
  *   Gesamtumsatz    Grundumsatz × PAL — der PAL ist eine Selbstauskunft.
- *   Beobachteter    Ø Zufuhr − (Δ Gewicht · 7.700 / Tage), erst ab 14
- *   Umsatz          Datentagen: darunter dominieren Wasser und Glykogen.
+ *   Beobachteter    Ø Zufuhr − (Δ Gewicht · 7.700 / 21 Tage): Fenster 28 Tage,
+ *   Umsatz          Gewicht als 7-Tage-Mittel, erst ab 14 Datentagen; darunter
+ *                   dominieren Wasser und Glykogen.
  *   Energie         KH·4 + Protein·4 + Fett·9
  *   Mikro-          Anteil der Lebensmittel mit hinterlegten Mikronährstoffen
  *   Abdeckung       — eine Aussage über die DATEN, nicht über die Ernährung.
  *
- * Gemessen schlägt geschätzt: wo der beobachtete Umsatz vorliegt, steht er
- * vor dem berechneten.
+ * Auch der beobachtete Umsatz ist eine Schätzung (Selbstauskunft zum Essen,
+ * 7.700 kcal/kg als Faustzahl), keine Messung.
  */
 
 // 7700 kcal/kg: Faustzahl, für Sportler nicht geprüft; Festlegung von KYDON. Beim Abnehmen eher

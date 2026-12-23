@@ -1,8 +1,11 @@
+import { useAppData } from '@/lib/store/AppDataProvider'
+import { ratingContextOf } from '@/domain/referenceSelection'
+import { judgedChange } from '@/domain/performanceAssessment'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowDownRight, ArrowRight, ArrowUpRight, ChevronRight } from 'lucide-react'
-import { changeReport, comparableResults } from '@/domain/change'
+import { comparableResults } from '@/domain/change'
 import { getTest } from '@/data/testCatalog'
 import { formatDate, formatMeasurement, formatNumber } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
@@ -25,6 +28,8 @@ const PAD = 6
 export function LatestTrend({ results }: { results: StoredResult[] }) {
   const { t } = useTranslation()
   const locale = useLocale()
+  const { data } = useAppData()
+  const profile = data.profile
   const view = useMemo(() => {
     const newest = [...results].filter((r) => r.score != null).sort((a, b) => b.performedAt.localeCompare(a.performedAt))
     for (const candidate of newest) {
@@ -33,10 +38,10 @@ export function LatestTrend({ results }: { results: StoredResult[] }) {
       const last = series[series.length - 1]
       const test = getTest(last.testSlug)
       if (!test) continue
-      return { test, last, previous: series[series.length - 2], series: series.slice(-6), report: changeReport(results, last) }
+      return { test, last, previous: series[series.length - 2], series: series.slice(-6), report: judgedChange(results, last, ratingContextOf(profile)) }
     }
     return null
-  }, [results])
+  }, [results, profile])
   if (!view) return null
   const { test, last, previous, series, report } = view
 

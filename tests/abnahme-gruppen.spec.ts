@@ -4,6 +4,7 @@ import { athleteNames } from '../src/domain/athleteName'
 import { emptyAthlete, emptyData, parseStoredData } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredData, StoredTestDay } from '../src/lib/store/localStore'
 import { messung, openStore } from './trainerDemo'
+import { netz } from './ohneNetz'
 
 /**
  * Unabhängige Abnahme A13: Gruppen bis 250 (Auftrag F.6, §12 COACHES).
@@ -300,7 +301,8 @@ type Flaeche = { wo: string; namen: (page: Page) => Promise<string[]> }
 const texte = (page: Page, sel: string) => page.locator(sel).allInnerTexts()
 
 const FLAECHEN: Flaeche[] = [
-  { wo: 'Gruppentest', namen: async (p) => { await geh(p, '/trainer/gruppentest?test=grip_strength'); return texte(p, 'main ul li > span:first-child') } },
+  // Zeilen ausserhalb des Bildes überspringt der Browser (content-visibility); `innerText` ist dort in Firefox und WebKit leer.
+  { wo: 'Gruppentest', namen: async (p) => { await geh(p, '/trainer/gruppentest?test=grip_strength'); return p.locator('main ul li > span:first-child').allTextContents() } },
   { wo: 'Kiosk', namen: async (p) => { await geh(p, '/trainer/kiosk?test=grip_strength'); return texte(p, '[data-testid="kiosk-list"] button > span:first-child') } },
   { wo: 'Testtag neu', namen: async (p) => { await geh(p, '/trainer/testtag'); await p.getByRole('button', { name: 'Testtag anlegen' }).first().click(); return texte(p, 'main label:has(input[type="checkbox"])') } },
   { wo: 'Testtag Anwesenheit', namen: async (p) => { await geh(p, '/trainer/testtag/tag-1'); return texte(p, 'main label:has(input[type="checkbox"])') } },
@@ -325,7 +327,11 @@ test('Gleiche und fast gleiche Namen sind in jeder Liste unterscheidbar', async 
   await openStore(page, basis)
   const befund: Record<string, unknown> = {}
   for (const f of FLAECHEN) {
-    const namen = (await f.namen(page)).map(gelesen).filter((s) => /max/i.test(s))
+    let namen: string[] = []
+    // Die Liste kann beim Lesen noch laden (Firefox, WebKit); fehlen danach Namen, bleibt der Fall rot.
+    await expect
+      .poll(async () => (namen = (await f.namen(page)).map(gelesen).filter((s) => /max/i.test(s))).length, { timeout: 15_000, message: f.wo })
+      .toBeGreaterThanOrEqual(12)
     befund[f.wo] = { zahl: namen.length, doppelt: doppelte(namen), ohneUnterscheidung: doppelte(namen.map((n) => n.toLocaleLowerCase())), namen }
   }
   merke('namen', befund)
@@ -565,7 +571,7 @@ test('Ohne Netz: Gruppentest und Kiosk speichern bei 250 Personen', async ({ pag
   await page.reload()
   await page.waitForFunction(() => !!navigator.serviceWorker.controller)
   await page.waitForTimeout(4000)
-  await context.setOffline(true)
+  await netz(context, false)
   await geh(page, '/trainer/gruppentest?test=grip_strength')
   const inputs = page.locator('main ul li input[inputmode="decimal"]')
   await inputs.nth(249).fill('47')

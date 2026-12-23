@@ -99,6 +99,7 @@ test.describe('Navigation dauerhaft erreichbar', () => {
     await expect(page).toHaveURL(/\/performance$/)
 
     await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect(page.locator('main h1').first()).toBeVisible()
     const current = await page.evaluate(() =>
       [...document.querySelectorAll('[aria-current="page"]')].map((el) =>
         el.textContent?.trim(),

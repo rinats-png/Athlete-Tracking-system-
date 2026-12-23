@@ -12,7 +12,6 @@ import type { ScoringDirection } from '@/types/domain'
 const HIGHER = new Set([
   'totalThrows',
   'load_relative',
-  'strokeLengthM',
   'vo2max_ml_kg_min',
   'vo2max_ift_ml_kg_min',
   'avg_power_w',

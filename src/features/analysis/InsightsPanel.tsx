@@ -18,21 +18,24 @@ import { pick } from '@/i18n/pick'
  */
 export function InsightsPanel({
   report,
+  unrated,
   locale,
 }: {
   report: InsightReport
+  /** Gemessene Achsen ohne Einstufung, die einen Befund verhindern. */
+  unrated: number
   locale: AppLocale
 }) {
   const { t } = useTranslation()
 
   return (
     <div className="grid gap-4 md:grid-cols-2">
-      <Panel>
+      <Panel data-testid="insights-findings">
         <PanelHeader title={t('insights.findings')} note={t('insights.findingsHint')} />
         <div className="px-4 py-4">
           {report.limiters.length === 0 && report.strengths.length === 0 ? (
             <p className="text-[13px] leading-relaxed text-ink-secondary">
-              {t('insights.noFindings')}
+              {unrated > 0 ? t('overview.unrated', { count: unrated }) : t('insights.noFindings')}
             </p>
           ) : (
             <ul className="space-y-3">
@@ -148,7 +151,7 @@ function RecommendationRow({
     : ''
 
   return (
-    <li className="border-t border-line px-4 py-3 first:border-t-0">
+    <li data-testid="recommendation" data-kind={recommendation.kind} className="border-t border-line px-4 py-3 first:border-t-0">
       <p className="text-[14px] leading-snug">
         {t(`insights.recommendation.${recommendation.kind}`, {
           ...recommendation.values,
@@ -157,6 +160,10 @@ function RecommendationRow({
         })}
       </p>
       {recommendation.evidence === 'weak' && <p className="mt-1 text-[12px] text-ink-muted">{t('insights.evidence.weak')}</p>}
+      {/* Nur hier zusätzlich die Zahl: die übrigen Empfehlungen nennen sie schon im Satz oder im Kennsatz. */}
+      {recommendation.kind === 'retest_stale' && typeof recommendation.values.measurements === 'number' && (
+        <p className="mt-1 text-[12px] text-ink-muted">{t('insights.basedOn', { count: recommendation.values.measurements })}</p>
+      )}
       {/* Trainingsschwerpunkt (§30). Ausdrücklich als Performance-Empfehlung
           gekennzeichnet — was daraus für den Trainingsplan folgt, entscheidet
           der Athlet oder sein Trainer. */}

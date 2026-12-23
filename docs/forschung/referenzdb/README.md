@@ -21,6 +21,8 @@ Rohdaten liegen neben dem Repository unter `forschungsdaten/`. Rückkehrcode 0 b
 **Monatliche Recherche:** `laden.py` einmal ausführen. OpenPowerlifting ändert sich laufend und wird als neuer Stand gemeldet; das ist kein Fehler, verlangt aber einen neuen
 Abgleich beider Rechnungen und eine neue Prüfung, bevor Werte übernommen werden. Bei allen anderen Quellen bedeutet eine neue Prüfsumme: anhalten und nachsehen.
 
+Danach `rueckzuege.py` ausführen: Es prüft alle Quellen auf Rückzüge und Berichtigungen und meldet nur neue Vermerke. Beurteilung in [RUECKZUEGE.md](../RUECKZUEGE.md).
+
 ## Stand
 
 <!-- zaehler:anfang -->

@@ -472,6 +472,8 @@
     "run_economy_score": "Laufökonomie (Näherung)",
     "css_speed_m_s": "Kritische Schwimmgeschwindigkeit",
     "css_pace_s_100m": "CSS-Tempo je 100 m",
+    "thresholdPaceS100": "Schwellenpace je 100 m",
+    "strokeLengthM": "Zuglänge",
     "total_time_s": "Gesamtzeit",
     "run_total_s": "Laufzeit gesamt",
     "station_total_s": "Stationszeit gesamt",
@@ -523,7 +525,6 @@
     "race_station_change": "Kleinste Veränderung je Station",
     "press10RmKg": "Drücken 10RM",
     "rsi": "Reaktivkraftindex (RSI)",
-    "reps": "Wiederholungen",
     "durationSeconds": "Zeit",
     "peakForceN": "Spitzenkraft",
     "reboundHeightCm": "Sprunghöhe",
@@ -604,7 +605,7 @@
     "noScore": "Kein auswertbarer Wert",
     "noBodyWeight": "Kein Körpergewicht hinterlegt — Relativkraft nicht berechenbar",
     "noBenchmarkContext": "Geschlecht oder Alter fehlt — kein Perzentilvergleich möglich",
-    "submaximal": "RPE unter 8: nicht ausbelastet",
+    "submaximal": "KYDON-Regel, nicht wissenschaftlich geprüft: Bei RPE unter 8 war der Test vielleicht nicht ausbelastet.",
     "estimatedFromManyReps": "1RM aus vielen Wiederholungen geschätzt — grössere Streuung",
     "runOutside": "Ein Lauf unter 2 oder über 15 Minuten zählt nicht; ohne drei gültige Läufe gibt es keinen Schätzfehler."
   },
@@ -744,6 +745,7 @@
       "no_reference": "Für diesen Test liegt keine belastbare Referenz vor. Der Wert bleibt vergleichbar mit dir selbst.",
       "anchor_only": "Die Quelle nennt nur einen Bezugswert, keine Verteilung — daraus lässt sich ein Abstand zeigen, aber keine Stufe.",
       "median_only": "Die Quelle nennt nur den Median der Gruppe, keine Streuung — daraus lässt sich ein Abstand zeigen, aber keine Stufe.",
+      "source_band": "Die Quelle teilt in eigene Bänder ein. KYDON rechnet sie nicht in eine Stufe um.",
       "orientation_only": "Das Protokoll oder die Gruppe der Quelle passt nicht genau zu deiner Messung. Der Vergleich steht deshalb nur zur Orientierung da, mit Hinweis auf den Unterschied — eine Stufe ergibt sich daraus nicht.",
       "small_sample": "Die Vergleichsgruppe hat nur 30 bis 49 Personen. Zu sehen ist deshalb nur ihr mittlerer Wert als grobe Orientierung; eine Stufe oder ein Rang wäre bei so wenigen Personen nicht verlässlich.",
       "field_only": "Verglichen wird nur mit Personen, die bei Wettkämpfen angetreten sind, nicht mit allen Trainierenden. Deshalb steht hier der Vergleich mit dem Wettkampffeld, aber keine Stufe.",
@@ -789,6 +791,7 @@
     "axisNoRatingShort": "keine Referenz",
     "axisUnmeasured": "noch nicht gemessen",
     "strengths": "Deine Stärken",
+    "unrated": "Gemessene Achsen ohne Einstufung: {{count}}. Die vorhandenen Vergleichswerte reichen dafür nicht aus; den Grund nennt das jeweilige Ergebnis.",
     "noStrengths": "Für Stärken braucht es mindestens drei Achsen mit Messwerten.",
     "potential": "Grösstes Potenzial",
     "potentialBody": "Die bisherige Diagnostik zeigt hier das grösste Verbesserungspotenzial.",
@@ -804,7 +807,7 @@
     "why": "Warum?",
     "reasons": {
       "never_measured": "Dieser Test fehlt im Profil noch ganz.",
-      "overdue": "Die letzte Messung ist älter als der eingestellte Abstand.",
+      "overdue": "Die letzte Messung ist älter als der Abstand: deine Einstellung, sonst die KYDON-Vorgabe.",
       "feeds_weak_axis": "Der Test zahlt auf die Achse mit dem grössten offenen Informationsbedarf ein.",
       "questionable_last": "Das letzte Ergebnis steht mit Vorbehalt da.",
       "reference": "Für dich gibt es eine Referenz — der Wert lässt sich einordnen.",
@@ -982,6 +985,7 @@
     "step3Hint": "Erst danach wird geschrieben.",
     "willImport": "{{count}} Werte werden übernommen.",
     "willSkip": "{{count}} Zeilen bleiben liegen — meist fehlt das Datum oder es steht keine Zahl in der Zeile.",
+    "outside": "Nicht übernommen, weil der Wert ausserhalb der Grenzen des Tests oder das Datum in der Zukunft liegt: {{count}}",
     "needDate": "Ohne eine Datumsspalte lässt sich nichts übernehmen: ein Messwert ohne Zeitpunkt hat keinen Verlauf.",
     "day": "Datum",
     "value": "Wert",
@@ -1132,6 +1136,7 @@
     "evidence_one": "aus {{count}} Messung",
     "evidence_other": "aus {{count}} Messungen",
     "noDiscipline": "Ohne gewählte Disziplin gibt es keine Anforderung, gegen die sich das Profil lesen liesse. Wähle sie im Profil.",
+    "unrated": "Gemessen, aber ohne Einstufung:",
     "tooFew": "Sobald eine Achse deiner Disziplin belegt ist, steht hier, wo die Zeit hingehört.",
     "unmeasured": "Noch nicht gemessen — die grösste Unbekannte, kein Befund:",
     "pending": "Dafür hat KYDON noch keinen Messwert:",
@@ -1458,7 +1463,7 @@
     },
     "thresholds": {
       "title": "Schwellen",
-      "why": "Die Startwerte stammen aus dem Coaching-System v4. Sie sind Parameter, keine Wahrheiten — stell sie so, wie sie für diesen Menschen Sinn ergeben.",
+      "why": "KYDON-Regel, nicht wissenschaftlich geprüft: Alle Startwerte sind gewählt, nicht belegt; stell sie passend zu diesem Menschen ein. Kein Signal heißt nicht, dass alles in Ordnung ist.",
       "sleepDropPct": "Schlaf unter Baseline ab",
       "energyDropPct": "Energie unter Baseline ab",
       "stressRisePct": "Stress über Baseline ab",
@@ -1731,6 +1736,7 @@
       "title": "Größte messbare Lücke",
       "body": "Im vorhandenen Profil liegt diese Achse beim Perzentil {{score}}, bei hoher Anforderung der Disziplin. Eine messbare Lücke ist keine Ursache für die Wettkampfleistung.",
       "none": "Im vorhandenen Profil liegt keine Achse mit hoher Anforderung unter der Referenzmitte.",
+      "unknown": "Noch nicht ermittelbar.",
       "open": "Zum Leistungsprofil"
     },
     "session": {
@@ -1782,6 +1788,7 @@
       "retest": {
         "chip": "Wiederholung fällig",
         "sub": "Zuletzt gemessen am {{date}} · Abstand {{days}} Tage",
+        "subDefault": "Zuletzt gemessen am {{date}} · Abstand {{days}} Tage (KYDON-Vorgabe)",
         "go": "Wiederholung messen"
       },
       "state": {
@@ -2044,7 +2051,10 @@
     "unnamed": "Ohne Namen"
   },
   "coachDash": {
-    "title": "Trainerbereich"
+    "title": "Trainerbereich",
+    "emptyBody": "Tippe im Trainerbereich auf «Athlet hinzufügen». Ein Name genügt.",
+    "emptyTitle": "Noch keine Athleten",
+    "name": "Name"
   },
   "lib": {
     "minutes": "{{n}} min",
@@ -2202,5 +2212,130 @@
       "tournament": "Turniertag-Planer für Kampfsport: Verpflegung und Flüssigkeit zwischen den Kämpfen."
     },
     "title": "Neu bei KYDON:"
+  },
+  "aiConsent": {
+    "accept": "Einwilligen und formulieren",
+    "age": "Ich bin mindestens 16 Jahre alt.",
+    "decline": "Nicht jetzt",
+    "failed": "Die Einwilligung konnte nicht gespeichert werden. Dafür braucht es eine Verbindung und ein Konto. Es wurde nichts gesendet.",
+    "grantButton": "Einwilligen …",
+    "more": "Mehr in der Datenschutzerklärung",
+    "point": {
+      "label": "Texte des Sprachmodells sind als solche gekennzeichnet. Das Modell formuliert nur um: Es bewertet nichts, stellt keine Diagnose und trifft keine Trainingsentscheidung.",
+      "notSent": "Was nicht gesendet wird: dein Name, deine E-Mail-Adresse, Notizen, Tagebuch- und andere Freitexte, Daten der Gesundheitsschicht und Kennungen deines Kontos.",
+      "voluntary": "Freiwillig: Ohne Einwilligung funktioniert KYDON vollständig – die Antworten erscheinen dann als feste Texte. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO).",
+      "what": "Was gesendet wird: nur die Fakten dieser Antwort – feste Kennwörter und Zahlen, etwa „Veränderung +3,2 %, Schwelle 2,8 %“. Das Sprachmodell formuliert daraus einen Text. KYDON prüft jede Zahl darin und zeigt sonst die feste Antwort.",
+      "who": "Empfänger: Anthropic (Sprachmodell Claude) als Auftragsverarbeiter. Die Verarbeitung kann in den USA stattfinden; die Übermittlung stützt sich auf Standardvertragsklauseln. Der Anbieter nutzt die Daten nicht zum Training seiner Modelle. KYDON speichert weder Fakten noch Text – nur, wie oft du die Funktion im Monat genutzt hast, und diese Einwilligung."
+    },
+    "settingTitle": "Texte vom Sprachmodell",
+    "state": {
+      "granted": "Eingewilligt. Auf Tipp werden Fakten zum Formulieren an Anthropic gesendet.",
+      "unset": "Nicht eingewilligt. Es wird nichts gesendet.",
+      "withdrawn": "Widerrufen. Es wird nichts mehr gesendet."
+    },
+    "title": "Einwilligung: Texte von einem Sprachmodell formulieren lassen",
+    "withdraw": "Du kannst die Einwilligung jederzeit im Profil unter „Daten“ widerrufen, mit Wirkung für die Zukunft.",
+    "withdrawButton": "Einwilligung widerrufen",
+    "withdrawnLocal": "Auf diesem Gerät gilt der Widerruf sofort. Der Server bekommt ihn, sobald eine Verbindung besteht."
+  },
+  "coachToday": {
+    "actions": {
+      "report": "Gruppenbericht",
+      "review": "Athleten prüfen",
+      "testDay": "Testtag planen",
+      "title": "Schnellzugriff"
+    },
+    "checkins": {
+      "count": "{{done}} von {{total}} Athleten",
+      "dev": {
+        "energy": "Energie niedriger als in den 28 Tagen davor",
+        "soreness": "Muskelkater höher als in den 28 Tagen davor",
+        "stress": "Stress höher als in den 28 Tagen davor"
+      },
+      "none": "Noch keine Check-ins diese Woche.",
+      "noneFlagged": "Niemand weicht von der eigenen Baseline ab.",
+      "note": "Beschreibt nur die Abweichung von der eigenen Baseline des Athleten (letzte 3 Tage gegen die 28 Tage davor). Selbsteinschätzung, keine Messung, keine Ursache.",
+      "title": "Check-ins diese Woche",
+      "values": "Ø {{recent}} statt {{baseline}}"
+    },
+    "copilot": {
+      "copied": "Kopiert",
+      "copy": "Kopieren",
+      "draft": {
+        "declining": "Hallo {{name}}, in deinen letzten Messungen sehe ich einen fallenden Verlauf. Lass uns die Daten gemeinsam ansehen.",
+        "no_assessment": "Hallo {{name}}, es gibt noch keine Messung von dir. Wann passt ein erster Termin?",
+        "overdue": "Hallo {{name}}, deine nächste Messung ist seit {{days}} Tagen fällig. Passt dir ein Termin diese Woche?",
+        "thin_data": "Hallo {{name}}, für eine verlässliche Einordnung fehlen noch Messungen. Wollen wir einen Termin planen?"
+      },
+      "draftsTitle": "Nachrichtenentwürfe",
+      "noName": "Athlet",
+      "none": "Keine Entwürfe nötig.",
+      "priority_one": "{{count}} Athlet zuerst ansehen.",
+      "priority_other": "{{count}} Athleten zuerst ansehen.",
+      "status": "{{current}} aktuell, {{review}} zu prüfen, {{overdue}} überfällig, von {{total}} Athleten.",
+      "sub": "KYDON schreibt Entwürfe, du schickst sie selbst ab.",
+      "testDay": "Nächster Testtag: {{title}} am {{on}} mit {{athletes}} Athleten.",
+      "title": "Zusammenfassung und Entwürfe"
+    },
+    "eyebrow": "Team-Übersicht",
+    "matrix": {
+      "noData": "keine Daten",
+      "open": "Zur Heatmap",
+      "sub": "Perzentil je Achse, dunkler heißt höher",
+      "title": "Team-Heatmap"
+    },
+    "pattern": {
+      "body": "Bei {{open}} von {{covered}} Athleten liegt «{{axis}}» unter der Anforderung der Disziplin. Das ist eine Beobachtung über die Gruppe, keine Ursache.",
+      "none": "Kein Muster: keine Achse, auf der mindestens 4 Athleten und die Hälfte der Eingeordneten unter der Anforderung liegen.",
+      "title": "Muster im Team"
+    },
+    "priority": {
+      "all": "Alle Athleten",
+      "flagged_one": "{{count}} markiert",
+      "flagged_other": "{{count}} markiert",
+      "none": "Diese Woche braucht niemand eine Prüfung der Daten.",
+      "title": "Zuerst ansehen"
+    },
+    "reason": {
+      "declining": "Verlauf fällt über mehrere Tests",
+      "no_assessment": "Noch keine Messung",
+      "overdue": "Messung überfällig",
+      "overdueDays": "Messung seit {{days}} Tagen überfällig",
+      "thin_data": "Datenlage noch dünn"
+    },
+    "status": {
+      "athletes_one": "{{count}} Athlet",
+      "athletes_other": "{{count}} Athleten",
+      "current": "Aktuell",
+      "note": "Die drei Gruppen beschreiben nur die Daten: wann zuletzt gemessen wurde und ob ein Verlauf oder die Datenlage zu prüfen ist. Sie sind kein Urteil über eine Person.",
+      "overdue": "Überfällig",
+      "review": "Zu prüfen",
+      "title": "Teamstatus"
+    },
+    "testDay": {
+      "body": "{{athletes}} Athleten · {{stations}} Stationen",
+      "none": "Kein Testtag geplant.",
+      "open": "Testtag öffnen",
+      "title": "Nächster Testtag"
+    },
+    "title": "Heute",
+    "week": "Woche {{from}} bis {{to}}"
+  },
+  "phrase": {
+    "button": "Als Text formulieren",
+    "note": "Von einem Sprachmodell formuliert. Alle Zahlen stammen aus den Fakten und wurden geprüft.",
+    "reason": {
+      "disabled": "Die Umformulierung ist nicht eingeschaltet.",
+      "failed": "Das hat nicht geklappt. Die feste Antwort bleibt.",
+      "limit_reached": "Die 30 Umformulierungen dieses Monats sind aufgebraucht. Die feste Antwort bleibt.",
+      "no_consent": "Ohne deine Einwilligung wird nichts an das Sprachmodell gesendet. Die feste Antwort bleibt.",
+      "not_entitled": "Die Umformulierung gehört zu Pro. Die feste Antwort bleibt.",
+      "rejected": "Der Text hat die Zahlenprüfung nicht bestanden und wird nicht gezeigt. Die feste Antwort bleibt.",
+      "unavailable": "Dafür braucht es ein Konto und eine Verbindung. Die feste Antwort bleibt."
+    },
+    "usage": "{{used}} von {{limit}} Aufrufen in diesem Monat."
+  },
+  "testDay": {
+    "plural": "Testtage"
   }
 }
