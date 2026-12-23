@@ -7,12 +7,16 @@
   "tests/gruppenrang.spec.ts"
  ],
  "haengtAb": [],
- "status": "in Arbeit",
+ "status": "fertig",
  "id": "GR-1",
  "titel": "Gruppenrang: Messdatum/Aktualität je Person, Zeiträume, vergleichbare Protokolle, historisch gegen aktuell; R5-1, R5-2",
  "wer": "Gruppenrang-GR1",
  "abnahme": "unabhängige Prüfung",
  "angelegt": "2026-12-23T17:54Z",
  "seit": "2026-12-23T17:54Z",
- "aktiv": "2026-12-23T17:54Z"
+ "aktiv": "2026-12-23T18:00Z",
+ "verdichtungen": 0,
+ "ergebnis": "Gebaut und gepusht auf cloud/gr-1 (Basis cloud/b-entwicklung ca8a27ab). 10 Dateien 129+6 grün, checkLocale, Typprüfung. Geschrieben auch groupCompare.ts, AthleteCompare.tsx, shared/RankPeriod.tsx, extra-Sprachdateien. Offen: unabhängige Prüfung.",
+ "gleich": 0,
+ "commit": "2dfce146"
 }
