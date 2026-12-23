@@ -74,6 +74,8 @@ Mangel, eine allgemeine Floskel auch. Geprüft wird jeder Test maschinell und 20
 | P9 | Kein Gesamtwert über verschiedene Bezugsgrössen, Kategorien ohne Quelle oder eine unbelegte Gewichtung | alle Seiten nach Sammelwerten durchsuchen |
 | P10 | Trainer sehen bei fremden Athleten nur, was freigegeben ist, in derselben Bezugsgrösse wie der Athlet | Freigabe entziehen |
 
+Zu P2 bei Entwicklung und Ziel (Festlegung der Koordination, 23.12., 06:31 UTC): Mehrere Tests teilen ein Netz nur über das Urteil gegen den eigenen Ausgangswert oder den Anteil des eigenen Wegs zum Ziel. Rohwerte und Prozentänderungen verschiedener Tests stehen nie in einem Netz. «Urteil» und «Anteil» sind zwei verschiedene Bezugsgrössen und liegen ebenfalls nie zusammen.
+
 ## A21 Zahlung und Konto (`cloud/b-zahlung-konto`)
 
 Geprüft wird am lokalen Stack und mit nachgestelltem Zahlungsdienst. Keine echte Zahlung, keine Löschung, kein Zugriff auf Produktion durch
@@ -147,5 +149,5 @@ Nachtrag 23.12., 06:11 UTC, nach Rückmeldung der Koordination und vor jeder Pr�
 1. K-043: Gebaut wird zuerst Lesart 1. A22 kann ohne K4b höchstens «abnahmefähig in Lesart 1» heissen. Über Lesart 2 entscheidet der Betreiber.
 2. Ruhetag: T5 ist entsprechend angepasst.
 3. B4, geändert am 23.12., 06:31 UTC, auf Hinweis der Koordination und **nachdem** der erste Stand von `cloud/b-bewertung` vorlag. Die frühere Fassung verbot jeden Rang aus C. Das war meine Auslegung und strenger als Entscheidung 06, die den Platz in der Gruppe nach Grösse freigibt. Note, Stufe, Farbe und Folgen bleiben verboten.
-4. Offen für den Betreiber: Entscheidung 06 nennt ab 200 Personen Marken (P10, Viertel, P90), aber keinen genauen Rang dazwischen. Die App rechnet ihn heute («P62»). Erlaubt oder nur «zwischen P50 und P75»?
+4. Offen für den Betreiber: Entscheidung 06 nennt ab 200 Personen Marken (P10, Viertel, P90), aber keinen genauen Rang dazwischen. Die App rechnet ihn heute («P62»). Erlaubt oder nur «zwischen P50 und P75»? Bis zur Antwort gilt die strenge Lesart: kein errechneter Zwischenrang.
 5. Offen für den Betreiber: Entscheidung 06 erlaubt ab 120 Personen eine «grobe Leistungseinstufung», Entscheidung 08 verlangt «keine künstlichen Noten». Bis zur Antwort prüfe ich die strengere Lesart: keine Stufe ausser bei A.

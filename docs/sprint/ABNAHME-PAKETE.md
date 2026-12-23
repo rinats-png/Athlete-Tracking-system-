@@ -253,6 +253,7 @@ Entwicklung für 160 Tests in beide Richtungen mit Zufallsreihen, Rangbereich ge
 |---|---|---|---|
 | BW-1 | mittel, wirkt erst mit dem Profil | Der Schlüssel der Bezugsgrösse enthält nur Gruppenname, Kohorte und Sportart. Studie, Geschlecht, Alter und Art der Zahl fehlen: «P62» und «6 % über dem Median» tragen denselben Schlüssel, ebenso Männer und Frauen. Im Bestand haben 27 von 67 Schlüsseln mehrere Arten von Zahlen; mehrere Studien unter einem Schlüssel gibt es heute nicht. Verstösst gegen P2 und P5, sobald ein Diagramm sich darauf verlässt | `Schlüssel: Gleicher Schlüssel …` |
 | BW-2 | mittel | Die Art wechselt mit der Personenzahl. Dieselbe Wettkampfquelle ist ab 120 Personen «Datensatz» und darunter «Orientierung»; auch eine Norm würde unter 120 zur Orientierung. Kniebeuge und Kreuzheben zählen nur deshalb als Orientierung: ohne sie 24 statt 26 | `B7: Die Art hängt an der Quelle …` |
+| BW-4 | vorläufig, Betreiber entscheidet | Ab 200 Personen rechnet die App einen Rang zwischen den Marken («P62,5»). Entscheidung 06 nennt nur P10, Viertel und P90, ab 400 P5 und P95 | `B4, strenge Lesart …` |
 | BW-3 | Lücke für `cloud/b-profil` | Bei Entwicklung und Ziel steht der Test im Schlüssel. Nach der Regel «nur gleicher Schlüssel in ein Diagramm» lässt sich damit kein Netzdiagramm über mehrere Tests bauen, das Entscheidung 08 ausdrücklich erlaubt | Schlüssel zweier Tests vergleichen |
 
 Die acht Fragen (B15 bis B22), die Ausblendung der vier Punktwerte (B12) und alle Anzeigen sind auf diesem Stand nicht prüfbar.
