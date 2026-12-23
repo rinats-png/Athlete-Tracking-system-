@@ -1026,3 +1026,38 @@ Vorschlags), den Prüfer vom Verfahren trennen.
 
 **Nicht geprüft:** alte App in allen Reihenfolgen (T3 bis T5 sind einzelne Abläufe), Widerruf, Einheiten, mehrere Fenster eines Geräts,
 echte Funktionen und echter Server.
+
+## P0-A1, `91d69116` auf `e850eea8`: **Nein** zu «Zeile 1 und 2 gelöst»; die Behebung selbst ist ein Fortschritt
+
+Echte Rechenregeln, nachgebauter Server, keine Abnahme. Eigener Suchlauf: `tests/fremdpruefung-tag-zugleich.spec.ts`, alle Abfolgen bis drei
+Schritte aus Abgleich, gleichzeitigem Abgleich, verlorener Antwort, geschlossener App, Ändern, Leeren, Antworten.
+
+**A1a, hoch, still: Eine Variante derselben Lage verliert den Wert weiter.** 8 von 3719 Abfolgen, alle dieselbe Lage, am Stand davor ebenso:
+
+1. A trägt 71 ein, B 72. A sendet, dazwischen gleicht B ganz ab.
+2. B sendet, dazwischen gleicht A ganz ab; die Antwort an B geht verloren. Beide fragen richtig: 71 oder 72.
+3. Auf A antwortet jemand «hier», A gleicht ab: Im Konto steht 71.
+4. B gleicht ab und schreibt **leer** darüber. Danach ist auch A leer. Kein Hinweis; B fragt noch, zeigt aber «leer» statt 71.
+
+*Ursache, belegt:* `reconcileSeries` sucht eine Löschung der zweiten Zeile durch einen Menschen und nimmt seit `91d69116` nur die **eigene**
+Löschung aus. Hier hat A die Zeile beim Zusammenlegen gelöscht. In einer Kopie ohne diese Stelle bleibt 71 stehen und B fragt richtig.
+Abschalten ist keine Behebung: Für echte Löschungen wird die Stelle gebraucht. Am sichersten hilft die Tagesentscheidung.
+
+**A1b, leicht, still, nicht neu:** Stand der Tag vorher auf beiden Geräten mit 70 und setzt ihn jemand bewusst auf 70 zurück, gilt danach der
+Wert des anderen Geräts ohne Frage (91 von 903 Abfolgen, davor dieselben 91), auch ganz ohne Störung. Der Inhalt allein kann das nicht
+unterscheiden. Es gehört in `RESTE-STUFE1.md`.
+
+| Frage | Ergebnis |
+|---|---|
+| Die vier Fälle | vorher 4 rot, jetzt 4 grün; die Prüfungen darin sind unverändert |
+| Markierungen `test.fail` entfernt | gerechtfertigt |
+| Startwert 52357 durch 52463 ersetzt | gerechtfertigt: 52357 ist jetzt grün, 52463 davor und danach rot, gleiche Art |
+| Bekannte Startwerte | 18 statt 21 rot, keiner neu |
+| 600 frische (ab 9300000) | 4 rot, davor dieselben 4, keiner neu |
+
+Von den vier frischen ist 9300215 («gelöschter Athlet zurück») ein Fehlalarm: Die App schliesst mitten in der Löschung, die Person steht danach
+sichtbar noch da. 9300092 gehört zu Zeile 3 der Reste. Die beiden anderen sind nur nach ihrer Meldung zugeordnet.
+
+**Übernehmen?** Ja, als Verbesserung: nichts wird schlechter. Zeile 1 und 2 müssen aber in der Resteliste bleiben, mit A1a als Prüffall.
+
+**Nicht geprüft:** echter Server, drei Geräte im eigenen Suchlauf, mehr als drei Schritte, Browser.
