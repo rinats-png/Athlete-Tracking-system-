@@ -1,5 +1,6 @@
 import { resultDay } from '@/domain/diary'
 import { OFF_NOTICE } from '@/lib/offNotice'
+import { GROUP_DRAFT_PREFIX, TARGETS_KEY } from '@/lib/personKeys'
 import { QUARANTINE_KEY, reviveFromQuarantine } from './reviveQuarantine'
 import { mergeLegacySettings, readLegacySettings, removeLegacySettings } from './legacySettings'
 import {
@@ -266,6 +267,9 @@ export function clearData(): void {
     localStorage.removeItem(STORAGE_KEY)
     // Auch Abgewiesenes: es sind dieselben Messwerte, und die nächste Person heisst wieder «athlete-1».
     localStorage.removeItem(QUARANTINE_KEY)
+    // Zielwerte der letzten Einheiten und angefangene Gruppentests hängen ebenfalls an der Person.
+    localStorage.removeItem(TARGETS_KEY)
+    for (const k of Object.keys(sessionStorage)) if (k.startsWith(GROUP_DRAFT_PREFIX)) sessionStorage.removeItem(k)
   } catch {
     /* Der Speicher war ohnehin nicht verfügbar. */
   }

@@ -81,44 +81,43 @@ export const missingCount = (fields: readonly SetField[], values: Partial<Record
   counts(values) ? [] : fields.filter((f) => f === 'reps' || f === 'durationS' || f === 'distanceM')
 
 /**
- * Eine Zahl in einem Satz ändern. Ungültiges öffnet den Satz wieder. Wird in
- * einem erledigten Satz die Wiederholungszahl gelöscht, ist er offen, bis
- * wieder eine dasteht. In der Liste (`inList`) kommt der Haken dann zurück,
- * denn gesetzt hat ihn der Athlet schon (`lapsed`). In Fokus, Vollbild und
- * Kamera nicht: dort spränge mitten im Tippen der nächste Satz ins Feld.
- *
- * Ebenso nach Ungültigem («90kg», 1500): `ticked` merkt den Haken. Berichtigt
- * steht er in der Liste wieder da; im Fokus bleibt `ticked`, und `countsAsDone`
- * nimmt den Satz mit. `text`: Unlesbares wörtlich, sonst wäre es nach dem Neuladen leer.
+ * Der Haken eines Satzes hat genau zwei Zustände: `done` heisst abgehakt und
+ * zählt, `lapsed` heisst abgehakt, zählt aber gerade nicht (Ungültiges, oder
+ * die Zählangabe fehlt). Nie beides, und `lapsed` nur, solange etwas fehlt.
  */
-export function withValue<R extends { done: boolean; lapsed?: boolean; short?: boolean; ticked?: boolean; text?: Partial<Record<SetField, string>>; edited?: boolean; values: Partial<Record<SetField, number | null>> }>(row: R, fields: readonly SetField[], field: SetField, value: number | null, inList: boolean, raw?: string): R {
-  const { lapsed, short, ticked: held, text: before, ...rest } = row
+type SetRow = { done: boolean; lapsed?: boolean; short?: boolean; text?: Partial<Record<SetField, string>>; edited?: boolean; values: Partial<Record<SetField, number | null>> }
+
+/**
+ * Eine Zahl in einem Satz ändern. Ungültiges oder eine gelöschte Zählangabe
+ * öffnet einen abgehakten Satz; stimmt die Angabe wieder, steht der Haken
+ * wieder da, denn gesetzt hat ihn der Athlet schon. Das gilt überall gleich,
+ * in Liste, Fokus und Vollbild: dass der Fokus dabei nicht mitten im Tippen
+ * weiterspringt, regelt der Player (er hält den bearbeiteten Satz fest).
+ * `raw`: Unlesbares wörtlich, sonst wäre es nach dem Neuladen leer.
+ */
+export function withValue<R extends SetRow>(row: R, fields: readonly SetField[], field: SetField, value: number | null, raw?: string): R {
+  const { lapsed, short, text: before, ...rest } = row
   const values = { ...row.values, [field]: value }
-  const valid = invalidSetFields(values).length === 0
   const open = missingCount(fields, values).length > 0
-  const ticked = row.done || ((lapsed === true || held === true) && inList)
-  const had = row.done || lapsed === true || held === true
+  const valid = !open && invalidSetFields(values).length === 0
+  const ticked = row.done || lapsed === true
   const text = { ...before }
   delete text[field]
-  if (Number.isNaN(value) && raw) text[field] = raw.slice(0, 40)
+  // Kommt kein neuer Text mit, bleibt der alte: Unlesbares darf nie ohne Wortlaut dastehen.
+  if (Number.isNaN(value)) text[field] = (raw ?? before?.[field] ?? '?').slice(0, 40)
   return {
     ...rest,
     edited: true,
     values,
-    done: valid && !open && ticked,
-    ...(valid && open && had ? { lapsed: true } : {}),
-    ...(had && (!valid || (!open && !inList && !row.done)) && (held || !valid) ? { ticked: true } : {}),
+    done: valid && ticked,
+    ...(!valid && ticked ? { lapsed: true } : {}),
     ...(Object.keys(text).length > 0 ? { text } : {}),
     ...(open && short ? { short: true } : {}),
   } as unknown as R
 }
 
-/** Abgehakt, oder abgehakt gewesen und inzwischen berichtigt: der Satz gehört ins Trainingslog. */
-export const countsAsDone = (r: { done: boolean; ticked?: boolean; values: Partial<Record<SetField, number | null>> }): boolean =>
-  r.done || (r.ticked === true && invalidSetFields(r.values).length === 0 && counts(r.values))
-
-/** Abgehakt gewesen, aber mit Ungültigem darin: hält Speichern, Tausch und Satzform auf. */
-export const brokenSet = (r: { done: boolean; ticked?: boolean; values: Partial<Record<SetField, number | null>> }): boolean => !r.done && r.ticked === true && invalidSetFields(r.values).length > 0
+/** Abgehakt, aber mit Ungültigem darin: hält Speichern, Tausch und Satzform auf. */
+export const brokenSet = (r: SetRow): boolean => r.lapsed === true && invalidSetFields(r.values).length > 0
 
 /** JSON kennt kein NaN: Felder mit wörtlich gemerktem Text sind auch nach dem Neuladen ungültig, nicht leer. */
 export const withUnreadable = <R extends { text?: Partial<Record<SetField, string>>; values: Partial<Record<SetField, number | null>> }>(rows: R[]): R[] =>

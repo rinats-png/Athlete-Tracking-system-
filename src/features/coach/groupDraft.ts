@@ -1,3 +1,5 @@
+import { GROUP_DRAFT_PREFIX } from '@/lib/personKeys'
+
 /**
  * Angefangene Werte des Gruppentests, je Station und Tag.
  *
@@ -9,7 +11,7 @@
  */
 type Entries = Record<string, number | null>
 
-const PREFIX = 'kydon.draft.group.'
+const PREFIX = GROUP_DRAFT_PREFIX
 
 export function readDraft(key: string): Entries {
   try {

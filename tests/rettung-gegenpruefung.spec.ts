@@ -298,6 +298,92 @@ test.describe('Unlesbares geht an keiner Maske still verloren', () => {
     expect(await saetze(page)).toEqual([[90, 5]])
   })
 
+  /** Satz 1 mit 80 kg × 5 abhaken, Unlesbares hineinschreiben und in der Fokuskarte berichtigen. */
+  const imFokusBerichtigt = async (page: Page) => {
+    await starte(page)
+    await page.getByTestId('setlog-0-0-weightKg').fill('80')
+    await page.getByTestId('setlog-0-0-reps').fill('5')
+    await page.getByTestId('setlog-tick-0-0').click()
+    await page.getByTestId('setlog-0-0-weightKg').fill('90kg')
+    await page.getByTestId('setlog-focus-weightKg').fill('90')
+    // Der Fokus bleibt beim bearbeiteten Satz, obwohl der Haken schon wieder steht.
+    await expect(page.getByTestId('setlog-focus-weightKg')).toHaveValue('90')
+    await expect(page.getByTestId('setlog-tick-0-0')).toHaveAttribute('aria-pressed', 'true')
+  }
+
+  test('Satzzustand: im Fokus berichtigt, dann Übung getauscht', async ({ page }) => {
+    await imFokusBerichtigt(page)
+    await page.getByTestId('setlog-swap-0').click()
+    await page.locator('[data-testid^="setlog-option-"]').first().click()
+    await expect(page.getByTestId('setlog-was-0-0')).toBeVisible()
+    await speichere(page)
+    await expect(page.getByTestId('workout-summary')).toBeVisible()
+    expect(await saetze(page)).toEqual([[90, 5]])
+  })
+
+  test('Satzzustand: im Fokus berichtigt, dann Satzform gewählt', async ({ page }) => {
+    await imFokusBerichtigt(page)
+    await page.getByTestId('setfmt-open-0').click()
+    await page.getByTestId('setfmt-0-gvt_10x10').click()
+    await speichere(page)
+    await expect(page.getByTestId('workout-summary')).toBeVisible()
+    expect(await saetze(page)).toEqual([[90, 5]])
+  })
+
+  test('Satzzustand: im Fokus Wiederholungen leeren und neu tippen', async ({ page }) => {
+    await imFokusBerichtigt(page)
+    const reps = page.getByTestId('setlog-focus-reps')
+    await reps.fill('')
+    await expect(page.getByTestId('setlog-tick-0-0')).toHaveAttribute('aria-pressed', 'false')
+    await reps.pressSequentially('12')
+    await expect(page.getByTestId('setlog-0-0-reps')).toHaveValue('12')
+    await expect(page.getByTestId('setlog-tick-0-0')).toHaveAttribute('aria-pressed', 'true')
+    // «Satz fertig» hakt nicht aus, sondern geht weiter.
+    await page.getByTestId('setlog-done-set').click()
+    await page.getByTestId('setlog-rest-skip').click()
+    await expect(page.getByTestId('setlog-tick-0-0')).toHaveAttribute('aria-pressed', 'true')
+    await speichere(page)
+    await expect(page.getByTestId('workout-summary')).toBeVisible()
+    expect(await saetze(page)).toEqual([[90, 12]])
+  })
+
+  test('Satzzustand: Plus rät bei «90kg» nicht, weder in der Karte noch im Vollbild; der Text übersteht das Neuladen', async ({ page }) => {
+    await starte(page)
+    await page.getByTestId('setlog-0-0-reps').fill('5')
+    const kg = page.getByTestId('setlog-focus-weightKg')
+    await kg.fill('90kg')
+    await page.getByTestId('setlog-focus-plus-weightKg').click()
+    await expect(kg).toHaveValue('90kg')
+    await expect(kg).toBeFocused()
+    // Das Vollbild zeigt den Text; Plus und «Satz fertig» führen zurück zum Feld.
+    for (const knopf of ['setlog-stage-plus-weightKg', 'setlog-stage-done']) {
+      await page.getByTestId('setlog-stage-open').click()
+      await expect(page.getByTestId('setlog-stage-weightKg')).toContainText('90kg')
+      if (knopf !== 'setlog-stage-done') await page.getByTestId('setlog-stage-weightKg').click()
+      await page.getByTestId(knopf).click()
+      await expect(page.getByTestId('setlog-stage')).toHaveCount(0)
+      await expect(kg).toHaveValue('90kg')
+    }
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await ausVollbild(page)
+    await expect(page.getByTestId('setlog-0-0-weightKg')).toHaveValue('90kg')
+    await page.getByTestId('setlog-tick-0-0').click()
+    await expect(page.getByTestId('setlog-tick-0-0')).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  test('«Alles löschen»: auch Zielwerte der letzten Einheit und Entwürfe des Gruppentests', async ({ page }) => {
+    await openStore(page, bestand(0))
+    await page.goto('/profil')
+    await page.locator('h1').first().waitFor()
+    await page.evaluate(() => {
+      localStorage.setItem('kydon.workout.targets.v1', '{"x":{"reps":5}}')
+      sessionStorage.setItem('kydon.draft.group.station', '{"athlete-1":12}')
+    })
+    await page.getByRole('button', { name: de.profile.reset, exact: true }).click()
+    await page.getByRole('button', { name: de.profile.resetYes, exact: true }).click()
+    await expect.poll(() => page.evaluate(() => [localStorage.getItem('kydon.workout.targets.v1'), sessionStorage.getItem('kydon.draft.group.station')])).toEqual([null, null])
+  })
+
   test('Trainingslog: vergessene Einheit nennt den unlesbaren Satz in der Notiz', async ({ page }) => {
     await starte(page)
     for (const n of [0, 1]) {
