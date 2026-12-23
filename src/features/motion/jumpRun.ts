@@ -27,6 +27,8 @@ export interface JumpRead {
   dropped: number
   /** Nach `JUMP_MAX_FRAMES` Bildern abgebrochen. */
   truncated: boolean
+  /** Das Lesen endete vor dem Ende des Videos. */
+  early: boolean
   width: number
   height: number
 }
@@ -37,7 +39,7 @@ export async function readJump(
   detector: VideoPoseDetector | null,
   opts: { signal?: AbortSignal; onProgress?: (fraction: number) => void } = {},
 ): Promise<JumpRead | null> {
-  const out: JumpRead = { t: [], frames: [], timing: 'frame', dropped: 0, truncated: false, width: h.width, height: h.height }
+  const out: JumpRead = { t: [], frames: [], timing: 'frame', dropped: 0, truncated: false, early: false, width: h.width, height: h.height }
   const stop = new AbortController()
   // Abbruch von außen weiterreichen — und den Horcher danach wieder abmelden: das Signal
   // lebt länger als dieses Lesen und hielte sonst Video und Ergebnis fest (R12.16 V7).
@@ -70,6 +72,7 @@ export async function readJump(
     if (opts.signal?.aborted) return null
     out.timing = read.method === 'seek' ? 'seek' : 'frame'
     out.dropped = read.dropped
+    out.early = read.early
     return out
   } finally {
     opts.signal?.removeEventListener('abort', forward)
