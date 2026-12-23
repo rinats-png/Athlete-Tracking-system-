@@ -3,6 +3,7 @@ import { EINTRAEGE } from '../src/data/referenceBase/entries.generated.ts'
 import { FORSCHUNG_EINTRAEGE } from '../src/data/referenceBase/forschung.generated.ts'
 import { entpackt, type Paket, type Zeile } from '../src/data/referenceBase/paket.ts'
 import type { ReferenzEintrag } from '../src/data/referenceBase/schema.ts'
+import { WITHDRAWN_WITHHELD } from '../src/data/referencesWithdrawn.ts'
 import { frueherAngebunden, referencesFromBase, withheldFromBase } from '../src/data/referencesBase.ts'
 
 /**
@@ -86,6 +87,10 @@ export function referenzpaket() {
     apply: 'build' as const,
     enforce: 'pre' as const,
     transform(code: string, id: string) {
+      // Von den zurückgezogenen Vergleichen liest die App nur, wen die Sperre trifft. Fundstelle, Befund und
+      // alte Regelkennungen sind Pflegeangaben (`check:refbase`) und bleiben beim Bau draussen.
+      if (id.endsWith('/src/data/referencesWithdrawn.ts'))
+        return { code: `export const WITHDRAWN_WITHHELD = JSON.parse(${JSON.stringify(JSON.stringify(WITHDRAWN_WITHHELD))})\n`, map: null }
       const treffer = Object.entries(DATEIEN).find(([datei]) => id.endsWith(`/src/data/referenceBase/${datei}`))
       if (!treffer) return null
       const [name, eintraege] = treffer[1]
