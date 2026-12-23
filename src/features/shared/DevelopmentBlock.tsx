@@ -118,7 +118,7 @@ export function DevelopmentBlock({ results, result, chart = true, hideReference 
             locale={locale}
             label={t('development.chart', { test: pick(test.name, locale) })}
             height={170}
-            showFit={a.stage === 'established'}
+            line={a.stage === 'established' ? a.trend.line : null}
           />
         </div>
       )}

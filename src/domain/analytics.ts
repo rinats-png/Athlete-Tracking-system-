@@ -11,7 +11,7 @@ import { comparableDevice, comparableResults, dailyResults, daysBetween, hasRati
 import { studentT975 } from '@/domain/studentT'
 import { sameDevice } from '@/domain/reactionTime'
 import { axesByBasis } from '@/domain/comparisonBasis'
-import type { AxisBasis, PerformanceDimension } from '@/types/domain'
+import type { AxisBasis, PerformanceDimension, TrendPoint } from '@/types/domain'
 import type { StoredAssessment, AthleteData, StoredResult } from '@/lib/store/localStore'
 
 /**
@@ -62,6 +62,8 @@ export interface Trend {
   /** Ab dieser Veränderung über den Zeitraum gilt sie als nachweisbar. */
   detectablePercent: number | null
   points: number
+  /** Die Ausgleichsgerade an den Messungen, aus denen sie gerechnet ist: die eine Linie für Diagramm und Urteil. */
+  line: TrendPoint[] | null
   spanDays: number
   firstPerformedAt: string | null
   lastPerformedAt: string | null
@@ -85,6 +87,7 @@ const emptyTrend = (points: number): Trend => ({
   typicalErrorPercent: null,
   detectablePercent: null,
   points,
+  line: null,
   spanDays: 0,
   firstPerformedAt: null,
   lastPerformedAt: null,
@@ -164,6 +167,7 @@ export function testTrend(results: StoredResult[], testSlug: string): Trend {
     typicalErrorPercent: residual == null || !relative ? null : Math.round(percent(residual) * 100) / 100,
     detectablePercent: detectable == null || !relative ? null : Math.round(percent(detectable) * 10) / 10,
     points: n,
+    line: series.map((r, i) => ({ performedAt: r.performedAt, value: meanY + slopePerDay * (days[i] - meanX) })),
     spanDays: Math.round(spanDays),
     firstPerformedAt: series[0].performedAt,
     lastPerformedAt: series[series.length - 1].performedAt,

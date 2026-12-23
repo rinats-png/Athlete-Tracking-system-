@@ -527,7 +527,8 @@
   },
   "cockpit": {
     "effect": {
-      "observed": "avant moy {{before}}, après moy {{after}} ({{pct}} % d’écart). Ces valeurs sont liées d’un jour à l’autre. C’est une observation, pas la preuve d’un effet."
+      "observed": "avant moy {{before}}, après moy {{after}} ({{pct}} % d’écart). Ces valeurs sont liées d’un jour à l’autre. C’est une observation, pas la preuve d’un effet.",
+      "no_scatter": "avant toujours {{before}}, après moy {{after}} ({{pct}} % d’écart). Toutes les valeurs d’avant étaient identiques, on ne peut donc pas en déduire ta variation habituelle. Un effet reste à démontrer."
     }
   },
   "change": {

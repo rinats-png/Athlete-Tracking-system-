@@ -527,7 +527,8 @@
   },
   "cockpit": {
     "effect": {
-      "observed": "før snitt {{before}}, etter snitt {{after}} ({{pct}} % forskjell). Disse verdiene henger sammen fra dag til dag. Det er en observasjon, ikke bevis for en effekt."
+      "observed": "før snitt {{before}}, etter snitt {{after}} ({{pct}} % forskjell). Disse verdiene henger sammen fra dag til dag. Det er en observasjon, ikke bevis for en effekt.",
+      "no_scatter": "før alltid {{before}}, etter snitt {{after}} ({{pct}} % forskjell). Alle verdiene før var like, så den vanlige variasjonen din kan ikke beregnes. Om det er en effekt, er uvisst."
     }
   },
   "change": {

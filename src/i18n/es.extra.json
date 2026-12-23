@@ -527,7 +527,8 @@
   },
   "cockpit": {
     "effect": {
-      "observed": "antes media {{before}}, después media {{after}} ({{pct}} % de diferencia). Estos valores dependen de un día a otro. Es una observación, no la prueba de un efecto."
+      "observed": "antes media {{before}}, después media {{after}} ({{pct}} % de diferencia). Estos valores dependen de un día a otro. Es una observación, no la prueba de un efecto.",
+      "no_scatter": "antes siempre {{before}}, después media {{after}} ({{pct}} % de diferencia). Antes todos los valores eran iguales, así que no se puede calcular tu variación habitual. Queda abierto si es un efecto."
     }
   },
   "change": {

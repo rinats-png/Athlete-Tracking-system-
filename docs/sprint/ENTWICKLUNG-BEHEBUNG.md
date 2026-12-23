@@ -47,6 +47,17 @@ Gerechnet mit acht Messungen vor einer bleibenden Veränderung, 20 000 Läufe je
 **Die App übersieht viel.** Selbst eine Veränderung um zwei Schwankungsbreiten meldet sie nach sechs Messungen nur in der Hälfte der Fälle; bei einer Schwankungsbreite in rund einem Viertel. Ein Grund ist, dass die neuen Messungen nach und nach selbst zu den vier Vergleichswerten werden.
 «Keine Veränderung erkennbar» darf deshalb nirgends «keine Veränderung» heissen. Umformuliert: «Stabil» im Verlauf, eine Frage und eine Antwort in «Frag KYDON» und der Satzvergleich der Kamera.
 
+## Nachtrag aus der Stichprobe der Rechenwege
+
+| Befund | Behebung | Ohne echte Veränderung vorher → jetzt |
+|---|---|---|
+| S-1 Trend und Vorhersage zählten jede Messung eines Tages | je Tag eine Messung (E-1); die Linie im Diagramm kommt jetzt aus derselben Rechnung wie das Urteil | Trendwort 5,1 % |
+| S-2 Cockpit: davor immer derselbe Wert, Schwelle 0 | kein Urteil, eigener Satz: «daraus lässt sich keine übliche Schwankung ableiten» | Prüffall |
+| S-3 Kamerasätze einer Einheit zählten einzeln | je Tag ein Wert (E-1) | 3,3 bis 3,7 % |
+| S-6 Tempoverlust der Hantel gegen die schnellste Wiederholung | Band wächst mit der Zahl der Wiederholungen | bei 5 / 8 / 12 Wiederholungen 9 / 13 / 17 → 3,5 / 3,3 / 3,6 % |
+
+Der Faktor bei S-6 (1,96 bei zwei, 2,21 bei drei, 2,44 bei fünf, 2,74 bei zwölf Wiederholungen) entspricht dem einseitigen Dunnett-Vergleich und ist in Python unabhängig nachgerechnet. Er nimmt an, dass alle Wiederholungen gleich genau gemessen sind. Gespeicherte Hanteleinträge behalten ihr altes Band; neue tragen die Fassung 1.2.0.
+
 ## Grenzen
 
 - Die Prozentzahlen gelten für unabhängige, normalverteilte Messungen. Hängen Messungen über Wochen zusammen, meldet das Trendwort weiter zu oft etwas (24 % bei starkem Zusammenhang, 8 Messungen). Wie stark das bei echten Nutzern ist, wissen wir nicht.
@@ -57,6 +68,7 @@ Gerechnet mit acht Messungen vor einer bleibenden Veränderung, 20 000 Läufe je
 ## Prüfung
 
 - `tests/entwicklung-pruefung.spec.ts`: 20 Fälle; die neun früheren Mängelfälle laufen ohne `test.fail`.
-- Angepasst, weil sie die alte Regel beschrieben: `coach-dashboard`, `leistungsbewertung`, `mathematik-a`, `mathematik-d`, `messfehler-verfahren`, `urteil-einheitlich`, `insightEngine`.
-- Browserlauf über 74 betroffene Dateien: 1257 bestanden, 35 übersprungen, 2 rot. Der eine (`insightEngine`) beschrieb die alte Geräteregel und ist angepasst; der andere (`langzeit-ui`) bestand allein wiederholt auf diesem und dem Ausgangsstand, er lief unter Last in die Zeitgrenze.
+- Angepasst, weil sie die alte Regel beschrieben: `coach-dashboard`, `leistungsbewertung`, `mathematik-a`, `mathematik-d`, `messfehler-verfahren`, `urteil-einheitlich`, `insightEngine`, `cockpit`, `mathematik-c`, `storeSchema49`.
+- Browserlauf über 69 betroffene Dateien: 1257 bestanden, 35 übersprungen, 2 rot. Der eine (`insightEngine`) beschrieb die alte Geräteregel und ist angepasst; der andere (`langzeit-ui`) bestand allein wiederholt auf diesem und dem Ausgangsstand, er lief unter Last in die Zeitgrenze.
+- Nachtrag: `tests/zufall-nachtrag*.spec.ts`; zweiter Browserlauf über 41 Dateien: 546 bestanden, 51 übersprungen, 2 rot (einmal alter Wortlaut, angepasst; einmal Zeitgrenze unter Last, allein grün).
 - Nicht gelaufen: der vollständige Gesamtlauf, axe über alle Seiten und die anderen Geräteprofile.

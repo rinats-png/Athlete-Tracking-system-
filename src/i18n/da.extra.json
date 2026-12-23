@@ -527,7 +527,8 @@
   },
   "cockpit": {
     "effect": {
-      "observed": "før gns. {{before}}, efter gns. {{after}} ({{pct}} % forskel). Disse værdier hænger sammen fra dag til dag. Det er en iagttagelse, ikke bevis for en virkning."
+      "observed": "før gns. {{before}}, efter gns. {{after}} ({{pct}} % forskel). Disse værdier hænger sammen fra dag til dag. Det er en iagttagelse, ikke bevis for en virkning.",
+      "no_scatter": "før altid {{before}}, efter gns. {{after}} ({{pct}} % forskel). Alle værdier før var ens, så din normale variation kan ikke beregnes. Om det er en virkning, er uvist."
     }
   },
   "change": {

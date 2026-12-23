@@ -527,7 +527,8 @@
   },
   "cockpit": {
     "effect": {
-      "observed": "ervoor gem. {{before}}, erna gem. {{after}} ({{pct}} % verschil). Deze waarden hangen van dag tot dag samen. Dit is een waarneming, geen bewijs van een effect."
+      "observed": "ervoor gem. {{before}}, erna gem. {{after}} ({{pct}} % verschil). Deze waarden hangen van dag tot dag samen. Dit is een waarneming, geen bewijs van een effect.",
+      "no_scatter": "ervoor altijd {{before}}, erna gem. {{after}} ({{pct}} % verschil). Ervoor was elke waarde gelijk, dus je gebruikelijke schommeling is niet te bepalen. Of het een effect is, blijft open."
     }
   },
   "change": {

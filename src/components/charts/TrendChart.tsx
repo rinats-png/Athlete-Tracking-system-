@@ -47,15 +47,15 @@ export function TrendChart({
   locale,
   label,
   height = 180,
-  showFit = false,
+  line = null,
 }: {
   points: TrendPoint[]
   unit: string
   locale: AppLocale
   label: string
   height?: number
-  /** Ausgleichsgerade einblenden. Erst ab drei Messungen sinnvoll. */
-  showFit?: boolean
+  /** Ausgleichsgerade aus `testTrend`: dieselbe Rechnung wie das Urteil, hier nur gezeichnet. */
+  line?: TrendPoint[] | null
 }) {
   const { t } = useTranslation()
   const hatch = useHatchId()
@@ -80,20 +80,11 @@ export function TrendChart({
       PAD_L + (sorted.length === 1 ? (W - PAD_L - PAD_R) / 2 : (i * (W - PAD_L - PAD_R)) / (sorted.length - 1))
     const y = (v: number) => H - 26 - ((v - lo) / (hi - lo)) * (H - 26 - PAD_T)
 
-    /**
-     * Ausgleichsgerade über die tatsächlichen Messzeitpunkte — nicht über den
-     * Index. Bei ungleichen Abständen läge eine Gerade über den Index falsch.
-     */
-    const fit = (() => {
-      if (!showFit || sorted.length < 3) return null
-      const n = days.length
-      const meanX = days.reduce((a, b) => a + b, 0) / n
-      const meanY = values.reduce((a, b) => a + b, 0) / n
-      const sxx = days.reduce((sum, d) => sum + (d - meanX) ** 2, 0)
-      if (sxx === 0) return null
-      const slope = days.reduce((sum, d, i) => sum + (d - meanX) * (values[i] - meanY), 0) / sxx
-      return days.map((d) => meanY + slope * (d - meanX))
-    })()
+    // Die Achse zählt Messungen, nicht Tage: über ungleiche Abstände knickt die Gerade, darum Punkt für Punkt.
+    const fit = (line ?? []).flatMap((p) => {
+      const i = sorted.findIndex((q) => q.performedAt === p.performedAt)
+      return i < 0 ? [] : [`${x(i)},${y(p.value)}`]
+    })
 
     /** Zeiträume ohne Messung. Der Bezug ist der Median der Abstände. */
     const gaps: { from: number; to: number }[] = []
@@ -106,7 +97,7 @@ export function TrendChart({
     }
 
     return { sorted, values, x, y, lo, hi, fit, gaps }
-  }, [points, showFit, H, W])
+  }, [points, line, H, W])
 
   const formatValue = (value: number) => {
     if (unit !== 's') return formatNumber(value, locale, value < 10 ? 2 : 0)
@@ -205,17 +196,8 @@ export function TrendChart({
           })}
 
         {/* Die Ausgleichsgerade als Lesehilfe. */}
-        {fit && (
-          <line
-            x1={x(0)}
-            y1={y(fit[0])}
-            x2={x(sorted.length - 1)}
-            y2={y(fit[fit.length - 1])}
-            stroke="var(--ink-muted)"
-            strokeWidth={1}
-            strokeDasharray="4 3"
-            opacity={0.8}
-          />
+        {fit.length > 1 && (
+          <polyline data-testid="trend-line" points={fit.join(' ')} fill="none" stroke="var(--ink-muted)" strokeWidth={1} strokeDasharray="4 3" opacity={0.8} />
         )}
 
         {/* Die Messungen selbst. */}

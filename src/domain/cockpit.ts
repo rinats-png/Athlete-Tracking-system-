@@ -177,6 +177,8 @@ export type EffectVerdict =
   | 'within_noise'
   /** Die Tageswerte davor hängen zusammen (etwa das Gewicht): nur die Zahlen, kein Urteil. */
   | 'observed'
+  /** Davor immer derselbe Wert: daraus lässt sich keine Schwankung schätzen, also kein Urteil (S-2). */
+  | 'no_scatter'
   | 'insufficient'
 
 export interface EffectReport {
@@ -224,8 +226,10 @@ export function effectReport(before: number[], after: number[]): EffectReport {
   const plain = plainScatter(before)
   const threshold = Math.max(detectionLimit(consecutive, 1) ?? 0, detectionLimit(plain, 1) ?? 0)
   const scatter = plain.sd > consecutive.sd ? plain : consecutive
-  const typical = (scatter.sd / Math.abs(b.mean)) * 100
   const change = ((a.mean - b.mean) / Math.abs(b.mean)) * 100
+  // Schwankung 0 hiesse Schwelle 0, und jede Kleinigkeit gälte als Wirkung (wie `ownScatter` in change.ts: kein Urteil).
+  if (threshold <= Math.abs(b.mean) * 1e-9) return { verdict: 'no_scatter', before: b, after: a, changePercent: change, typicalErrorPercent: null, detectablePercent: null }
+  const typical = (scatter.sd / Math.abs(b.mean)) * 100
   const verdict: EffectVerdict = dayToDayLinked(before) ? 'observed' : Math.abs(a.mean - b.mean) <= threshold ? 'within_noise' : change > 0 ? 'above_noise_up' : 'above_noise_down'
   return { verdict, before: b, after: a, changePercent: change, typicalErrorPercent: Math.round(typical * 100) / 100, detectablePercent: Math.round((threshold / Math.abs(b.mean)) * 10_000) / 100 }
 }

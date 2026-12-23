@@ -2058,9 +2058,10 @@ test.describe('Bewegung', () => {
     near(got.velocityLoss?.percent, (1 - v[2] / v[0]) * 100, 1e-9)
     near(got.velocityLoss?.percent, (1 - 0.8 / 1.2) * 100, 1.5)
     near(got.reps[1].relativePct, (v[1] / v[0]) * 100, 1e-9)
-    // Band: nur die nicht gemeinsamen Anteile (Zeit und Rauschen) zweier Wiederholungen
+    // Band: nur die nicht gemeinsamen Anteile (Zeit und Rauschen) zweier Wiederholungen. Faktor 2,2121 statt 1,96:
+    // Bezug ist die schnellste von dreien (einseitiger Dunnett-Vergleich mit zwei Gruppen, 97,5 %; eigene Integration).
     const own = (i: number) => Math.hypot(0.5 / fps / got.reps[i].concentricS, (Math.SQRT2 * 0.5) / (got.reps[i].travelM * pxPerM))
-    near(got.velocityLoss?.bandPct, 196 * Math.hypot(own(0), own(2)) * (v[2] / v[0]), 1e-9)
+    near(got.velocityLoss?.bandPct, 221.21 * Math.hypot(own(0), own(2)) * (v[2] / v[0]), 1e-4)
   })
 
   test('C-68 Gang: Winkel aus Punkten', () => {

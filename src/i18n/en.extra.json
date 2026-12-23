@@ -527,7 +527,8 @@
   },
   "cockpit": {
     "effect": {
-      "observed": "before avg {{before}}, after avg {{after}} ({{pct}} % difference). These values are linked from day to day. This is an observation, not proof of an effect."
+      "observed": "before avg {{before}}, after avg {{after}} ({{pct}} % difference). These values are linked from day to day. This is an observation, not proof of an effect.",
+      "no_scatter": "before always {{before}}, after avg {{after}} ({{pct}} % difference). Every value before was the same, so your usual variation cannot be worked out. Whether this is an effect remains open."
     }
   },
   "change": {

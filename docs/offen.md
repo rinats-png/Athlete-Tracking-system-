@@ -892,7 +892,7 @@ für Athleten (643 → 810) liessen sich so nicht nachstellen.
 
 ## Veränderungen gegen den Zufall (Zweig cloud/b-zufall, 23.12.)
 
-E-1 bis E-8, «Grösste Verschlechterung» und die Bestätigung durch die nächste Messung sind gebaut
+E-1 bis E-8, S-1, S-2, S-3, S-6, «Grösste Verschlechterung» und die Bestätigung durch die nächste Messung sind gebaut
 (`docs/sprint/ENTWICKLUNG-BEHEBUNG.md`). Offen:
 - Gegenprüfung durch eine unbeteiligte Sitzung.
 - Bestätigung auch in Berichten, Trainernachweis und Jahresrückblick nennen.

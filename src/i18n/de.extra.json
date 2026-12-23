@@ -527,7 +527,8 @@
   },
   "cockpit": {
     "effect": {
-      "observed": "davor Ø {{before}}, danach Ø {{after}} ({{pct}} % Unterschied). Diese Werte hängen von Tag zu Tag zusammen. Das ist eine Beobachtung, kein Nachweis einer Wirkung."
+      "observed": "davor Ø {{before}}, danach Ø {{after}} ({{pct}} % Unterschied). Diese Werte hängen von Tag zu Tag zusammen. Das ist eine Beobachtung, kein Nachweis einer Wirkung.",
+      "no_scatter": "davor immer {{before}}, danach Ø {{after}} ({{pct}} % Unterschied). Davor war jeder Wert gleich, daraus lässt sich keine übliche Schwankung ableiten. Ob es eine Wirkung ist, bleibt offen."
     }
   },
   "change": {

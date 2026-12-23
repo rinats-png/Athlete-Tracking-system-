@@ -527,7 +527,8 @@
   },
   "cockpit": {
     "effect": {
-      "observed": "före medel {{before}}, efter medel {{after}} ({{pct}} % skillnad). Dessa värden hänger ihop från dag till dag. Det är en iakttagelse, inget bevis för en effekt."
+      "observed": "före medel {{before}}, efter medel {{after}} ({{pct}} % skillnad). Dessa värden hänger ihop från dag till dag. Det är en iakttagelse, inget bevis för en effekt.",
+      "no_scatter": "före alltid {{before}}, efter medel {{after}} ({{pct}} % skillnad). Alla värden före var lika, så din vanliga variation går inte att beräkna. Om det är en effekt är oklart."
     }
   },
   "change": {
