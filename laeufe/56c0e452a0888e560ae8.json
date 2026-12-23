@@ -7,6 +7,11 @@
  "umwelt": [],
  "node": "v22.24.0",
  "playwright": "1.62.1",
- "status": "läuft",
- "am": "2026-12-23T17:50Z"
+ "status": "fertig",
+ "am": "2026-12-23T17:53Z",
+ "rc": 1,
+ "summe": "1 failed, 71 passed",
+ "rot": [
+  "tests/abnahme-methodenklassen-dritte.spec.ts:200:3"
+ ]
 }
