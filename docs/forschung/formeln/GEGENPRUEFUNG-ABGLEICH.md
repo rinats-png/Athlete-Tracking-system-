@@ -148,3 +148,61 @@ Nur die Zufallsteile sagen etwas über die übrigen Wege; ein einzelner Fehler i
 - Probe-Merge: 414 wie erwartet, 4 rot (`richtung-alle`, siehe oben). Der Rest von `umbau-maengel` und `umbau-w3-ergebnis` lief wegen des Zeitlimits getrennt und ist grün.
 - Der ganze Bestand lief nicht, auch nicht in Firefox und WebKit.
 - Typprüfung, `checkLocale` in sieben Sprachen und `zuordnungsmatrix.mjs --pruefen` auf dem Zweig ohne Fehler.
+
+## Nachtrag: Zusammenführung `e626340d` und `b3ce3e2c`
+
+Geprüft: `cloud/s-formelpaket` @ `e626340d` (`05131e5d` + `908c00a0` + Integration `676b2643`), dazu kurz `cloud/basis-formel` @ `b3ce3e2c`.
+
+**Übernahme `e626340d` in die Integration: ja.** Es ist nichts verloren gegangen, und kein Prüffall ist durch die Zusammenführung dauerhaft rot geworden.
+
+**`b3ce3e2c`: ja, kein Verlust gefunden.** Vorher zwei kleine Nacharbeiten: Matrix neu erzeugen, Sollwert in `mathe-nachpruefung.spec.ts` R3 anpassen. Kürzer geprüft als `e626340d`.
+
+**Auslieferung: weiter nein** (Gründe oben).
+
+### `e626340d`, Ergebnis je Punkt
+
+| Punkt | Ja/Nein | Beleg |
+|---|---|---|
+| Dateien «nur Integration» | ja | `formulaRegistry`: alle 54 Einträge Feld für Feld verglichen. `run_vdot`, Gegenrechnung zur Form, `css_pace_s_100m`, `swft_index` und Umfangssprung sind da; die Datei ist also nicht nur Integration. Ersetzt ist nur `swim_technique_score` (Formeltext und Hinweis «Ausgeblendet»). `TestRunScreen`: Pflichtangaben und eigene Feldnamen sind da. In `profileAxes`, `retiredMetrics`, `TrainingFocuses` und `LeverPanel` ersetzt die Integration ältere Fassungen derselben Sache; vier statt zwei Punktwerte sind ausgeblendet |
+| Vier Hinweise zum Merge | ja | `incomparableReason` kennt beide Gründe; `quality.unverifiable` steht einmal und mit `incomplete`; `richtung-alle` hat alle Pflichtfelder; die Matrix ist aktuell |
+| Sprachdateien | ja | Kein Text der Integration verloren oder verändert, in acht Sprachen. Von den beiden Zweigen weichen 9 und 19 Texte ab (de; sonst 8 und 18), alle durch eine neuere Fassung ersetzt. Der Rat, auf Beschwerden zu achten, steht nicht mehr da |
+| Übriger Code | ja | Jede hinzugefügte Zeile der drei Seiten in `src` gesucht; was fehlt, ist durch eine neuere Fassung ersetzt |
+| Umfangssprung, Form bei Lücken, jüngstes Rennen, entfallene Ergebnisse | ja | `runMetrics`, `runFinding` und `storedRules` sind gleich wie in `05131e5d`; die dort gemachte Prüfung gilt weiter |
+| Sprungprofil, Koppeltest, Ziele | ja | Eigene Rechenfälle gleich wie auf `908c00a0`; am Bildschirm bei 320 px keine Veränderung, Bestleistung oder Ziel |
+| Schutz der Integration | ja | 9 660 Zufallsreihen über alle 161 Tests: Urteil, Messfehlerregel, Prozent und Ziel gleich wie auf `676b2643`, ausser bei `fv_profile_jump` und unmöglichem `brick_bike_run`, wie gewollt. Die vier Punktwerte sind ausgeblendet |
+| Geänderte Prüffälle | ja | `bewertungsarten` nimmt nur das Sprungprofil aus und ergänzt Pflichtangaben. `register-nachpruefung` I3 verlangt keinen fehlenden Sprung mehr; die Regel prüft `umfangssprung`. `punktwerte-aus` ist geteilt, alle Aussagen sind noch abgedeckt |
+
+### Die fünf schon roten Fälle
+
+Alle fünf sind auf `676b2643` rot, bestätigt.
+
+| Fall | Ursache | Auf `b3ce3e2c` |
+|---|---|---|
+| `abnahme-ladezeit`, 3 Fälle | **Echter Mangel, niedrig:** Beim Trainer blitzt der Schlüssel `performance.cards.none` auf, weil der Text erst mit dem zweiten Sprachpaket kommt | grün |
+| `r12BandWorker:96` | Prüfbau: Die Platzhalter-Serveradresse steht nicht in der Sicherheitsrichtlinie. Kein Hinweis auf einen App-Fehler | nicht gelaufen |
+| `umbau-d5:133` | Prüffall ohne Profil, `answer` bricht ab | grün |
+
+### `b3ce3e2c`
+
+- `e626340d` ist enthalten. Alle geänderten Texte beider Seiten, auch der Methodenklassen, sind in acht Sprachen da. Im Code fehlen gegenüber beiden Seiten nur Zeilen aus `superset.ts` (gewollt) und eine umgestellte Zeile in `ResultScreen`, deren Bedingungen erhalten sind.
+- **Supersatz:** 20 000 Zufallsfolgen aus Hinzufügen, Löschen, Verbinden und Lösen: 0 falsche Gruppen, wie in `e626340d`. Der Prüffall R3 ist trotzdem rot: Er verlangt die Buchstaben A, B, B; die Fassung der Methoden entfernt den übrig gebliebenen Buchstaben und vergibt danach A, A. Die Gruppe ist richtig, der Sollwert veraltet.
+- **Matrix:** `--pruefen` bricht ab, weil der neue Test `straight_punches_30s` in der Schlüsselliste fehlt. Nur diese Zeile ändert sich.
+- Urteile, Prozent und Ziele der übrigen 161 Tests gleich wie auf `e626340d`; Typprüfung, Sprachen und Bau in Ordnung.
+
+### Weiter offen (kein Hindernis für die Übernahme)
+
+- Mittel: `/fragen` nennt beim Sprungprofil weiter «Unter anderen Bedingungen gemessen» und «braucht eine zweite»; ebenso bei fehlender Pflichteingabe. Die Datei ist in `b3ce3e2c` unverändert.
+- Der falsche Grund im Verlauf war auf `e626340d` am Bildschirm noch da. `e75a69f4` soll ihn beheben; am Bildschirm nicht nachgesehen.
+
+### Läufe
+
+- `e626340d`, 77 Dateien: 1 430 wie erwartet, 6 rot: die fünf oben und `abnahme-trainer-formeln` «axe, dark» (Seite nach 5 s nicht da). Dieser Fall war in drei Wiederholungen grün, auf `676b2643` ebenso; vermutlich Last.
+- `676b2643`, drei Dateien: 34 wie erwartet, die fünf rot.
+- `b3ce3e2c`: 265 wie erwartet, 1 rot (R3).
+- Die Liste der 22 Dateien steht in `GEGENPRUEFUNG-KORREKTUR-3.md` nicht namentlich. Gelaufen sind die dort genannten und die im Zweig geänderten.
+
+### Nicht geprüft
+
+- Volle Prüfsammlung, Firefox und WebKit, Synchronisation, echte Bestände.
+- `b3ce3e2c` am Bildschirm, das kleinere Startpaket, der Ergebnisbildschirm und die Methodenklassen fachlich; die neue Reihenfolge im Supersatz (`nextPart`) nur gelesen.
+- Übersetzungen durch Muttersprachler.
