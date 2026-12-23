@@ -104,6 +104,9 @@ begin
     v_area := case
       when current_setting('request.path', true) ~ '^/(athlete_documents|athlete_series|rpc/push_series|rpc/delete_person)/?$' then 'documents'
       when current_setting('request.path', true) ~ '^/health_entries/?$' then 'health'
+      -- Abschriften für Trainer: nur das Schreiben. Die Liste der eigenen Freigaben muss lesbar bleiben, sonst findet
+      -- die alte App nicht, was sie beenden soll. Zurückgelesen wird daraus nichts, V3 greift hier nicht.
+      when current_setting('request.path', true) ~ '^/health_shares/?$' and current_setting('request.method', true) not in ('GET', 'HEAD') then 'health'
     end;
     if v_area is null or current_setting('request.method', true) = 'DELETE' then return; end if;
     select g.min_schema into v_min from public.app_gates g where g.area = v_area;

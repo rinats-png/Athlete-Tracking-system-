@@ -124,13 +124,10 @@ begin
   get diagnostics v_rows = row_count;
   delete from public.health_shares s where s.owner_id = v_uid and s.athlete_id = p_athlete_id;
   get diagnostics v_shares = row_count;
+  -- Auch ohne offenen Nachweis jedes Mal vermerken: Eine Zusage, die nur den früheren Widerruf kennt, darf diesen nicht aufheben.
   if v_at is null then
-    select max(c.ended_at) into v_at from public.health_layer_consents c
-     where c.owner_id = v_uid and c.athlete_id = p_athlete_id and c.ended_by = 'withdrawn';
-    if v_at is null or v_rows + v_shares > 0 then
-      insert into public.health_layer_consents (owner_id, athlete_id, ended_at, ended_by)
-      values (v_uid, p_athlete_id, clock_timestamp(), 'withdrawn') returning ended_at into v_at;
-    end if;
+    insert into public.health_layer_consents (owner_id, athlete_id, ended_at, ended_by)
+    values (v_uid, p_athlete_id, clock_timestamp(), 'withdrawn') returning ended_at into v_at;
   end if;
   return jsonb_build_object('status', 'ok', 'withdrawn_at', v_at, 'entries', v_rows, 'shares', v_shares);
 end;
@@ -287,19 +284,22 @@ language plpgsql security definer set search_path = ''
 as $$
 declare v_new text[]; v_old text[];
 begin
-  if auth.uid() is null or new.deleted_at is not null or not public.consent_enforced('sensitive') then return new; end if;
+  if auth.uid() is null or not public.consent_enforced('sensitive') then return new; end if;
   if tg_table_name = 'athlete_documents' then
     v_new := array(select public.sensitive_in_document(new.document));
     if cardinality(v_new) = 0 then return new; end if;
     v_old := array(select public.sensitive_in_document(d.document) from public.athlete_documents d
-                    where d.owner_id = new.owner_id and d.athlete_id = new.athlete_id);
+                    where d.owner_id = new.owner_id and d.athlete_id = new.athlete_id
+                      and (d.deleted_at is null or new.deleted_at is not null));
   else
     if new.kind <> 'diary' then return new; end if;
     v_new := array(select public.sensitive_in_diary(new.payload));
     if cardinality(v_new) = 0 then return new; end if;
     v_old := array(select public.sensitive_in_diary(s.payload) from public.athlete_series s
-                    where s.owner_id = new.owner_id and s.athlete_id = new.athlete_id and s.kind = new.kind and s.entry_id = new.entry_id);
+                    where s.owner_id = new.owner_id and s.athlete_id = new.athlete_id and s.kind = new.kind and s.entry_id = new.entry_id
+                      and (s.deleted_at is null or new.deleted_at is not null));
   end if;
+  -- Unverändertes darf mit zurück, auch in einem Löschvermerk. Wer Gelöschtes wiederbelebt, braucht die Zusage für alles.
   if not exists (select unnest(v_new) except select unnest(v_old)) then return new; end if;
   perform 1 from public.sensitive_consents c join public.consent_rules r on r.area = 'sensitive' and c.version = any (r.versions)
    where c.user_id = auth.uid() and c.withdrawn_at is null and c.age_confirmed for share of c;

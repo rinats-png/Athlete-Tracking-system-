@@ -266,8 +266,9 @@ test('H2 Widerruf: sofort, nimmt Zweitschrift und Freigabe mit, zweites Gerät s
   assert.equal((await gesund(k, 'a', 'x')).status, 403)
   const z = (await zusagen(k, 'a')).body
   assert.deepEqual([z.status, z.withdrawn_at], ['withdrawn', w.withdrawn_at])
-  assert.equal((await widerrufen(k, 'a')).body.withdrawn_at, w.withdrawn_at, 'zweimal: derselbe Zeitpunkt')
-  assert.equal((await zusagen(k, 'a', w.withdrawn_at)).body.status, 'ok')
+  const w2 = (await widerrufen(k, 'a')).body
+  assert.ok(w2.withdrawn_at > w.withdrawn_at, 'jeder Widerruf zählt')
+  assert.equal((await zusagen(k, 'a', w2.withdrawn_at)).body.status, 'ok')
   assert.equal(zeilen(k, 'a'), 0, 'eine neue Zusage bringt nichts zurück')
 })
 test('H3 Bestand ohne Nachweis: lesen, löschen und vermerken gehen; Inhalt und Wiederbeleben nicht', async () => {
@@ -361,13 +362,20 @@ for (const t of TAFELN) {
       assert.deepEqual([r.status, r.body.hint], [403, 'consent_withdrawn'])
       assert.equal(psql(`select withdrawn_at = '${w}' from public.${t} where user_id = '${k.id}'`), 't')
     })
-  test(`Z2 ${t}: auch gegen den gelesenen Stand hebt eine ältere Zusage nichts auf, Leeren allein auch nicht`, async () => {
-    const k = await konto()
-    await blind(k, t, zeit(-90))
+  test(`Z2 ${t}: Leeren allein oder dieselbe alte Zusage noch einmal hebt nichts auf`, async () => {
+    const k = await konto(), alt = zeit(-90)
+    await blind(k, t, alt)
     const w = await widerruf(k, t, zeit(0))
-    assert.equal((await gegen(k, t, zeit(-30), w)).status, 403)
+    assert.equal((await gegen(k, t, alt, w)).status, 403)
     assert.equal((await ruf(k, 'PATCH', `/${t}?user_id=eq.${k.id}`, { withdrawn_at: null })).status, 403)
     assert.notEqual(stand(k, t), 'gilt')
+  })
+  test(`Z5 ${t}: nachgehende Uhr: die neue Zusage gegen den gelesenen Stand gilt, mit der Zeit des Servers`, async () => {
+    const k = await konto()
+    await blind(k, t, zeit(-300))
+    const w = await widerruf(k, t, zeit(0))
+    assert.equal((await gegen(k, t, zeit(-120), w)).status, 200)
+    assert.equal(psql(`select withdrawn_at is null and granted_at > now() - interval '1 minute' from public.${t} where user_id = '${k.id}'`), 't')
   })
   test(`Z3 ${t}: was erlaubt bleibt: anlegen, erneuern, widerrufen, bewusst neu zusagen, auch nach einem Widerruf mit vorgehender Uhr`, async () => {
     const k = await konto()
@@ -423,4 +431,49 @@ test('P1 Konto des Trainers gesperrt: der Athlet nimmt jede Planfreigabe zurück
   await rpc(k, 'respond_plan_assignment', { p_id: id, p_accept: true, p_share_done: true, p_share_results: true, p_share_hr: true })
   psql(`select public.begin_account_deletion('${k.id}')`)
   assert.equal((await rpc(k, 'set_plan_assignment_share', { p_id: id, p_done: false, p_results: false, p_hr: false })).body, true)
+})
+
+// --- Aus der Gegenprüfung -------------------------------------------------------------------------------------
+test('C2 Löschvermerk mit neuen gesundheitsnahen Werten: abgewiesen; Wiederbeleben braucht die Zusage; Löschen geht immer', async () => {
+  grenze('documents', 53); psql("select public.set_consent_rule('sensitive', true)")
+  const k = await konto(), weg = new Date().toISOString(), PULS = { profile: { restingHr: 52 } }
+  const reihe = (id, mehr) => ruf(k, 'POST', '/athlete_series?on_conflict=owner_id,athlete_id,kind,entry_id', { owner_id: k.id, athlete_id: 'r', kind: 'diary', entry_id: id, day: '2026-12-01', device_id: 'p', schema_version: 53, ...mehr }, UPSERT)
+  const vermerk = (a, document) => ruf(k, 'POST', '/athlete_documents?on_conflict=owner_id,athlete_id', { owner_id: k.id, athlete_id: a, schema_version: 53, document, deleted_at: weg }, UPSERT)
+  assert.deepEqual([(await vermerk('v', PULS)).status, (await reihe('v', { payload: { sleepHours: 7 }, deleted_at: weg })).status], [403, 403])
+  // Mit Zusage angelegt, dann widerrufen: löschen geht, samt altem Inhalt; wiederbeleben nicht.
+  await zusage(k)
+  await dok(k, 'a', PULS); await reihe('e', { payload: { sleepHours: 7 } })
+  await ruf(k, 'PATCH', `/sensitive_consents?user_id=eq.${k.id}`, { withdrawn_at: weg })
+  for (const t of ['athlete_documents', 'athlete_series']) {
+    const an = (body) => ruf(k, 'PATCH', `/${t}?owner_id=eq.${k.id}&athlete_id=eq.${t === 'athlete_series' ? 'r' : 'a'}`, body)
+    assert.equal((await an({ deleted_at: weg })).body.length, 1, `${t}: löschen`)
+    // Beim Dokument leert ein Auslöser aus 20261011100000 den Inhalt; wiederbeleben lässt sich nur die leere Zeile.
+    if (t === 'athlete_documents') assert.equal(psql(`select document from public.athlete_documents where owner_id = '${k.id}' and athlete_id = 'a'`), '{}')
+    else assert.equal((await an({ deleted_at: null })).status, 403, `${t}: wiederbeleben`)
+    assert.equal((await an(t === 'athlete_series' ? { deleted_at: null, payload: { weightKg: 70 } } : { deleted_at: null, document: { results: [] } })).body.length, 1, `${t}: ohne diese Werte`)
+  }
+})
+test('C3 zweiter Widerruf ohne offenen Nachweis zählt: eine Zusage, die nur den ersten kennt, hebt ihn nicht auf', async () => {
+  psql("update public.consent_rules set versions = '{" + VERSION + "}' where area = 'health'")
+  const k = await konto()
+  const ja = (seen) => rpc(k, 'grant_health_consent', { p_athlete_id: 'a', p_version: VERSION, p_age_confirmed: true, ...(seen ? { p_seen_withdrawal: seen } : {}) })
+  const nein = async () => (await rpc(k, 'withdraw_health_consent', { p_athlete_id: 'a' })).body.withdrawn_at
+  await ja()
+  const eins = await nein(), zwei = await nein()
+  assert.ok(zwei > eins, 'eigener Zeitpunkt')
+  assert.equal((await ja(eins)).body.status, 'withdrawn')
+  assert.equal((await ja(zwei)).body.status, 'ok')
+})
+test('C4 Fassungsgrenze auch für Abschriften: die alte App legt keine mehr an, sieht und beendet ihre eigenen aber weiter', async () => {
+  const k = await konto()
+  const teilen = (app, category) => ruf(k, 'POST', '/health_shares?on_conflict=owner_id,coach_id,athlete_id,category', { owner_id: k.id, coach_id: trainer.id, athlete_id: 'a', category, envelope: 'e'.repeat(120), payload: 'v1.x' }, { ...UPSERT, app })
+  psql("select public.set_app_gate('health', 0)")
+  assert.equal((await teilen(ALT, 'lab')).status, 201)
+  grenze('health', 53)
+  assert.equal((await teilen(ALT, 'lab')).status, 426)
+  assert.equal((await ruf(k, 'PATCH', `/health_shares?owner_id=eq.${k.id}`, { payload: 'v1.y' }, { app: ALT })).status, 426)
+  assert.equal((await ruf(k, 'GET', '/health_shares', undefined, { app: ALT })).body.length, 1)
+  assert.equal((await ruf(k, 'DELETE', `/health_shares?owner_id=eq.${k.id}`, undefined, { app: ALT })).body.length, 1)
+  psql("update public.consent_rules set enforced = false where area = 'health'")
+  assert.equal((await teilen(NEU, 'lab')).status, 201)
 })

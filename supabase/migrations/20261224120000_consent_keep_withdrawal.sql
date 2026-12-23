@@ -7,14 +7,15 @@
 -- WAS DER SERVER JETZT ABWEIST (403, hint `consent_withdrawn`), wenn ein Widerruf steht:
 --   1. Jede Zusage per Upsert, egal welche Zeit sie trägt. Wer so schreibt, hat den Stand nicht gelesen; an der Uhr
 --      allein ist das nicht zu erkennen (Gerät mit vorgehender Uhr).
---   2. Jede Änderung, deren Zusage nicht nach dem Widerruf gegeben ist, auch das Leeren von `withdrawn_at` allein.
---      Verglichen wird mit der früheren von Gerätezeit und Serverzeit des Widerrufs: Eine vorgehende Uhr beim Widerruf
---      soll eine spätere, ehrliche Zusage nicht aussperren.
+--   2. Das Leeren von `withdrawn_at` ohne neue Zusage, auch mit der Zeit der alten.
 -- FREI BLEIBT: anlegen, eine geltende Zusage erneuern, widerrufen, und die neue Zusage gegen den gelesenen Stand
 -- (`consentGrant.ts` auf cloud/b-laufmarke-p0: Ändern mit Bedingung).
 --
--- GRENZEN: Ein Ändern OHNE Bedingung von einem Gerät mit vorgehender Uhr erkennt der Server nicht; keine Fassung der
--- App schreibt so. Geht die Uhr NACH, kann eine ehrliche neue Zusage abgewiesen werden: dann bleibt es beim Widerruf.
+-- NACHGEHENDE UHR: Trägt diese neue Zusage eine Zeit VOR dem Widerruf, gilt sie trotzdem, mit der Zeit des Servers.
+-- Abweisen wäre falsch: Die App hat den Widerruf gelesen, schickte immer dieselbe Zeit und käme nie durch.
+--
+-- GRENZE: Ob eine Änderung eine Bedingung trug, sieht der Server nicht. Ein bedingungsloses Ändern mit neuer Zeit hebt
+-- einen Widerruf also auf; keine Fassung der App schreibt so, und keine künftige darf es.
 --
 -- Wirkt sofort. Die ausgelieferte App kennt beide Tabellen nicht. Zweimal ausführbar, unabhängig von den beiden
 -- Migrationen davor.
@@ -38,9 +39,11 @@ language plpgsql set search_path = ''
 as $$
 begin
   if current_setting('kydon.consent_upsert', true) is not distinct from tg_table_name || ':' || old.user_id::text
-     or new.granted_at is null or new.granted_at <= least(old.withdrawn_at, old.updated_at) then
+     or new.granted_at is not distinct from old.granted_at then
     raise sqlstate 'PT403' using message = 'Der Widerruf gilt weiter', detail = tg_table_name, hint = 'consent_withdrawn';
   end if;
+  -- `updated_at` steht auf Serverzeit: Ein Widerruf mit vorgehender Uhr macht eine ehrliche Zeit nicht ungültig.
+  if new.granted_at <= least(old.withdrawn_at, old.updated_at) then new.granted_at := now(); end if;
   return new;
 end;
 $$;

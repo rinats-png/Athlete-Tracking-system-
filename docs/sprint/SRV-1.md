@@ -26,7 +26,9 @@ Zyklusdaten führt. Zeiten setzt der Server, der Verlauf bleibt stehen. Schreibe
 
 - **Widerruf** gilt sofort, wartet laufende Schreiber ab und entfernt Zweitschrift und Freigaben dieser Person. Er geht immer, auch während einer Kontolöschung.
 - **Offline:** Eine Zusage muss den letzten bekannten Widerruf nennen, sonst antwortet der Server `withdrawn`. Eine alte Zusage hebt so keinen Widerruf auf.
-- **Immer frei:** Lesen, Löschen, als gelöscht vermerken (mit höchstens 4 KB, die App hält darin Widerrufe fest).
+- **Immer frei:** Lesen, Löschen, als gelöscht vermerken. In der verschlüsselten Schicht darf der Vermerk höchstens 4 KB tragen, die App hält darin Widerrufe fest.
+  In Dokument und Tagebuch darf er nichts Gesundheitsnahes **neu** mitbringen, und Wiederbeleben braucht die Zusage für alles darin (Gegenprüfung Nr. 2).
+- **Jeder Widerruf** wird vermerkt, auch ein zweiter ohne offene Zusage. Sonst hebt eine Zusage ohne Netz, die nur den ersten kennt, den zweiten auf (Gegenprüfung Nr. 3).
 - **Abweisung statt Weglassen:** 403, `hint: consent_required`, `details: health` oder `sensitive`.
 
 ## 2. Fassungsgrenze
@@ -36,6 +38,8 @@ Zyklusdaten führt. Zeiten setzt der Server, der Verlauf bleibt stehen. Schreibe
 - **Der Widerspruch zu V3 ist so gelöst:** Auch die frühere Sperre trifft Lesen **und** Schreiben, dafür nur den betroffenen Bereich
   (`health` oder `documents`). Nur Schreiben zu sperren ist nicht vorgesehen.
 - Die Einwilligungsregeln greifen nur, solange die Grenze Geräte fernhält, die sie nicht kennen. Sinkt die Grenze, ruhen sie von selbst.
+- **Abschriften für Trainer (`health_shares`)** gehören zum Bereich `health`: Schreiben 426, Lesen und Beenden bleiben frei. Ohne die Liste fände die alte App
+  nicht, was sie beenden soll (Gegenprüfung Nr. 4).
 - Frei bleiben Anmeldung, `my_pool_owner`, Löschen, Freigabe beenden, Zusagen und Widerrufe, Kontolöschung.
 - Ein Fehler in der Prüfung lässt die Anfrage durch.
 
@@ -50,10 +54,12 @@ Behoben in B selbst seit `990d8d98`; mit dieser Fassung ist P1 grün, auch bei g
 ## 3a. Ein Widerruf bleibt stehen
 
 `sensitive_consents` und `ai_consents` haben je Konto eine Zeile. Ein blindes Überschreiben (Upsert) einer Zusage ohne Netz löschte den Widerruf eines anderen Geräts.
-Steht ein Widerruf, weist der Server jetzt ab (403, `consent_withdrawn`): **jeden Upsert** einer Zusage, gleich welche Uhrzeit sie trägt, und jede Zusage, die nicht
-nach dem Widerruf gegeben ist. Frei bleibt die neue Zusage gegen den gelesenen Stand, wie sie `consentGrant.ts` (auf `cloud/b-laufmarke-p0`) schreibt.
-- **Grenzen:** Ein Ändern ohne Bedingung von einem Gerät mit vorgehender Uhr erkennt der Server nicht; keine App-Fassung schreibt so. Geht die Uhr nach, kann eine
-  ehrliche neue Zusage abgewiesen werden; dann bleibt es beim Widerruf, bis die Person noch einmal zustimmt.
+Steht ein Widerruf, weist der Server jetzt ab (403, `consent_withdrawn`): **jeden Upsert** einer Zusage, gleich welche Uhrzeit sie trägt, und das
+Leeren des Widerrufs ohne neue Zusage. Frei bleibt die neue Zusage gegen den gelesenen Stand, wie sie `consentGrant.ts` (auf `cloud/b-laufmarke-p0`) schreibt.
+- **Nachgehende Uhr:** Trägt die neue Zusage eine Zeit vor dem Widerruf, gilt sie, mit der Zeit des Servers. Die erste Fassung wies sie ab; die App schickte
+  dann immer dieselbe Zeit, zeigte «eingewilligt» und kam nie durch (Gegenprüfung Nr. 1).
+- **Grenze:** Ob eine Änderung gegen den gelesenen Stand ging, sieht der Server nicht. Ein bedingungsloses Ändern mit neuer Zeit hebt einen Widerruf auf. Keine
+  Fassung der App schreibt so. Ganz schliessen liesse sich das nur mit einer eigenen Funktion, der die App den gesehenen Widerruf nennt (wie `grant_health_consent`).
 - **Die App braucht die Korrektur trotzdem:** Ohne sie bleibt der Widerruf zwar stehen und nichts geht hoch, das Gerät zeigt aber weiter «eingewilligt», und eine
   bewusste neue Zusage nach einem Widerruf käme nicht durch.
 - Der ältere Vorschlag `entwuerfe/einwilligung-schutz.sql` ist damit ersetzt.
@@ -66,13 +72,15 @@ Lokaler Stapel, 23.12.2026, frisch gebaut. App-Bauten: alte App (Schema 42, `ori
 |---|---|
 | Beide Migrationen je zweimal, mit und ohne B | ohne Fehler |
 | Rückbau wörtlich aus den Dateien | ohne Fehler; danach bleibt nur `health_layer_consents` stehen (Absicht: Nachweis) |
-| `tests/real/srv1/srv1.test.mjs` mit B `990d8d98` | **33 von 33**, keine Verklemmung im Protokoll |
+| `tests/real/srv1/srv1.test.mjs` mit B `990d8d98` | **38 von 38**, keine Verklemmung im Protokoll |
 | Dasselbe vorab ohne `20261224120000` und mit B `59860090` | 24 grün, **9 rot** wie erwartet: Z1, Z2, Z4 je Tabelle und P1 |
+| Die vier Punkte der Gegenprüfung vor der Behebung | je rot: Z5 (zwei Tabellen), C2, C3, C4; dazu W3 mit zwei Stunden **nachgehender** Uhr an der echten App |
 | Schutz des Widerrufs zusammen mit dem Entwurf «Eingangszeit» (Nr. 6); Rückbau | Z-Fälle 10 von 10; Rückbau ohne Rest |
-| **Korrigierte App** (`cloud/b-laufmarke-p0` `a1a482ff`), alle Regeln wie oben (`einwilligung`, `zusage`) | 14 von 14, 1 übersprungen (W5) |
+| **Korrigierte App** (`cloud/b-laufmarke-p0` `a1a482ff`), alle Regeln wie oben (`einwilligung`, `zusage`, W3 auch mit nachgehender Uhr) | 15 von 15, 1 übersprungen (W5) |
+| Korrigierte App, `abgleich` vollständig | 37 von 39. Rot: 20b und 21 «inzwischen aus dem Team entfernt»: Der Prüffall findet einen Knopf im Profil nicht («Athlet löschen», «Jetzt abgleichen»). **Mit ausgeschalteter Regel und Grenze ebenso rot**, also nicht durch SRV-1; Ursache (App oder älterer Prüffall) nicht untersucht |
 | **Unkorrigierte App** (Schema 53, `cloud/umbau-fassungswechsel`), W1 und W2 | Widerruf bleibt, nichts geht hoch; rot nur noch die Anzeige auf dem Gerät |
 | Gegenprobe ohne `b_consent_lock` | N2 rot, Verklemmung `40P01`: die Sperre ist nötig |
-| Alte App gegen die echte Prüfung (`abweisung`: V1, V3 Lesen und Schreiben, V5, V6), beide Bereiche und nur `health` gesperrt | je 4 von 4 |
+| Alte App gegen die echte Prüfung (`abweisung`: V1, V3 Lesen und Schreiben, V5, V6), beide Bereiche und nur `health` gesperrt | je 4 von 4; mit beiden Bereichen nach der Gegenprüfung wiederholt |
 | Unkorrigierte App, Regel `sensitive` an, Grenze 53, Prüfung vor jeder Anfrage an (`einwilligung`, `abgleich`, `zusage`), gemessen vor `20261224120000` | 45 grün, 8 rot, 1 übersprungen (W5, braucht beide Fassungen) |
 | `npm run lint`, RLS-Prüfung, Geheimnissuche | grün; 5 Hinweise «RLS ohne Policy», beabsichtigt |
 
@@ -81,6 +89,8 @@ Lokaler Stapel, 23.12.2026, frisch gebaut. App-Bauten: alte App (Schema 42, `ori
   Pulswerte **vor** der Zusage an, die Regel weist das richtig mit 403 ab; mit vertauschter Reihenfolge (nur für diesen Lauf) grün.
 - **W1 (2), W2 (2), W4:** **auch mit ausgeschalteter Regel rot**, also nicht durch SRV-1. Dieser App-Stand kennt die Behandlung der überstimmten Zusage nicht. Seither
   auch am Server geschlossen, siehe 3a.
+
+Für diesen Lauf in der Arbeitskopie geändert: Säanfragen mit Fassungskopf, bei 20d die Zusage vor den Werten.
 
 **Kosten:** `check_app_version` rund 0,4 ms je Aufruf. Ein Dokument von 2,5 MB mit 9501 Werten kostet beim Schreiben grob 0,1 bis 0,3 s zusätzlich (Auszug je rund 95 ms, neu und alt).
 
