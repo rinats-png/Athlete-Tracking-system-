@@ -1,5 +1,6 @@
 import { unverifiable } from '@/domain/storedRules'
 import { brickPace } from '@/domain/entryHints'
+import { entryConflict } from '@/domain/variantCheck'
 import { sameDevice } from '@/domain/reactionTime'
 import { PRESET_METHODS, PROTOCOL_VERSION } from '@/data/protocolV1'
 import { getTest } from '@/data/testCatalog'
@@ -108,6 +109,17 @@ export const hasTransitions = ({ testSlug, values }: Pick<StoredResult, 'testSlu
 const variantFixesConditions = ({ testSlug, values }: Pick<StoredResult, 'testSlug' | 'values'>): boolean => testSlug === 'farmers_carry' && values?.carryForm === 1
 
 /**
+ * Die Vorgaben eines Ergebnisses, wie sie im Vergleich zählen. Bei der festen
+ * Vorschrift des Tragetests ist es gleich, ob Last und Strecke zusätzlich
+ * eingetragen sind; passen sie nicht dazu, zählen die eingetragenen Zahlen.
+ */
+export function conditionValues({ testSlug, values }: Pick<StoredResult, 'testSlug' | 'values'>): (number | null)[] {
+  const keys = CONDITION_FIELDS[testSlug] ?? []
+  const fixed = variantFixesConditions({ testSlug, values }) && !entryConflict(testSlug, values)
+  return keys.map((key) => (fixed ? null : (values?.[key] ?? null)))
+}
+
+/**
  * Pflichtvorgaben, die am Ergebnis fehlen: ältere Gruppentests fragten nur den
  * Hauptwert ab. Ohne Last oder Bahnlänge ist unbekannt, was gemessen wurde; ein
  * solches Ergebnis ist mit keinem anderen vergleichbar, auch nicht mit einem
@@ -131,14 +143,18 @@ export function distanceNotStated({ testSlug, values }: Pick<StoredResult, 'test
 
 /**
  * Warum ein Ergebnis mit keinem anderen verglichen wird, als Textschlüssel:
- * eine Pflichtvorgabe fehlt, oder die Gesamtzeit im Koppeltest kann keine sein.
- * Es bleibt sichtbar, ist aber weder Bestleistung noch Ausgangswert.
+ * eine Pflichtvorgabe fehlt, die Gesamtzeit im Koppeltest kann keine sein, oder
+ * es ist ein Sprungprofil: Kein veröffentlichter Messfehler passt zu zwei oder
+ * drei Lasten (docs/forschung/messfehler), und schon 1 cm ändert den Wert stark.
+ * Es bleibt mit Vorbehalt sichtbar, aber ohne Veränderung, Bestleistung, Ziel,
+ * Rang und Urteil. Jede Stelle fragt hier, keine entscheidet selbst.
  */
-export function incomparableReason(result: Pick<StoredResult, 'testSlug' | 'values'>): 'quality.missingCondition' | 'quality.brickTotal' | 'quality.unverifiable' | null {
+export function incomparableReason(result: Pick<StoredResult, 'testSlug' | 'values'>): 'quality.missingCondition' | 'quality.brickTotal' | 'quality.unverifiable' | 'quality.fvUncertain' | null {
   if (missingConditions(result).length > 0) return 'quality.missingCondition'
   if (unverifiable(result)) return 'quality.unverifiable'
   const { durationSeconds, bikeMinutes, runDistanceM } = result.values ?? {}
   if (result.testSlug === 'brick_bike_run' && durationSeconds != null && brickPace(durationSeconds, bikeMinutes, runDistanceM) == null) return 'quality.brickTotal'
+  if (result.testSlug === 'fv_profile_jump') return 'quality.fvUncertain'
   return null
 }
 
@@ -157,7 +173,7 @@ export function protocolKey(result: StoredResult): string {
     text(protocol?.deviation),
     text(protocol?.abortReason),
     selection == null || selection === 'best' ? null : selection,
-    ...(CONDITION_FIELDS[result.testSlug] ?? []).map((key) => result.values[key] ?? null),
+    ...conditionValues(result),
     // Andere Vorgaben sind eine andere Messung (Regel wie in change.ts). Bei Runden zählen auch Pause und Rundenzahl.
     roundCount(result),
     hasTransitions(result),

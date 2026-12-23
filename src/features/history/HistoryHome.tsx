@@ -75,7 +75,7 @@ export function HistoryHome() {
     const cutoff = days == null ? 0 : Date.now() - days * 86_400_000
     return comparableResults(data.results, activeSlug, device).filter((r) => new Date(r.performedAt).getTime() >= cutoff)
   }, [data.results, activeSlug, range, device])
-  const points = useMemo(() => shown.map((r) => ({ performedAt: r.performedAt, value: r.score as number, testSlug: r.testSlug, protocol: r.protocol })), [shown])
+  const points = useMemo(() => shown.map((r) => ({ performedAt: r.performedAt, value: r.score as number, testSlug: r.testSlug, protocol: r.protocol, values: r.values })), [shown])
   // Andere Geräte nennt schon der Gerätehinweis; hier zählt nur, was am selben Gerät anders gemessen ist.
   const onDevice = device ? data.results.filter((r) => sameDevice(r.context?.equipment, device)) : data.results
   const comparable = activeSlug ? comparableResults(data.results, activeSlug, device) : []

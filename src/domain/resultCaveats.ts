@@ -1,4 +1,5 @@
-import { distanceNotStated } from '@/domain/protocolMatch'
+import { distanceNotStated, incomparableReason } from '@/domain/protocolMatch'
+import { isOutdatedProtocol } from '@/domain/protocolRevision'
 import type { StoredResult } from '@/lib/store/localStore'
 
 /** Ab dieser mittleren Flugzeit je Sprung (rund 1,2 m Höhe) stimmt die Eingabe nicht. Festlegung von KYDON. */
@@ -15,4 +16,14 @@ export function resultCaveats(result: StoredResult): string[] {
   if (result.testSlug === 'bosco_jump_60s' && v.jumpCount > 0 && v.totalFlightTimeS / v.jumpCount >= BOSCO_MAX_FLIGHT_S) out.push('caveat.boscoFlight')
   if (distanceNotStated(result)) out.push('caveat.noDistance')
   return out
+}
+
+/**
+ * Kurzvermerk, der überall neben dem Wert steht, wo er gezeigt wird: nach
+ * früherer Anleitung gemessen oder mit nichts vergleichbar (`incomparableReason`).
+ * Der ausführliche Grund steht am Ergebnis.
+ */
+export function resultMark(result: Pick<StoredResult, 'testSlug' | 'protocol' | 'values'>): 'protocol.outdatedShort' | 'protocol.notComparableShort' | null {
+  if (isOutdatedProtocol(result)) return 'protocol.outdatedShort'
+  return incomparableReason(result) ? 'protocol.notComparableShort' : null
 }

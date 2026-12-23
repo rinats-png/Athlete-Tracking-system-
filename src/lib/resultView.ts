@@ -7,7 +7,7 @@ import type { AppLocale, TestSummary } from '@/types/domain'
 import type { StoredResult } from '@/lib/store/localStore'
 import { pick } from '@/i18n/pick'
 import { isMetricShown } from '@/domain/retiredMetrics'
-import { isOutdatedProtocol } from '@/domain/protocolRevision'
+import { resultMark } from '@/domain/resultCaveats'
 
 /** Kurzformen der abgeleiteten Metriken für die Ergebnisliste. */
 export const METRIC_UNITS: Record<string, string> = {
@@ -58,7 +58,7 @@ export function toSummaries(results: StoredResult[], locale: AppLocale): TestSum
         direction: test.direction,
         delta: changeReport(results, result).sincePrevious,
         isPersonalBest: isPersonalBest(results, result),
-        outdatedProtocol: isOutdatedProtocol(result),
+        mark: resultMark(result),
         // Der Index-Signaturtyp liefert `number`, obwohl der Schlüssel fehlen
         // kann — deshalb hier ausdrücklich auf `number | null` festlegen.
         rpe: (result.values.rpe as number | undefined) ?? null,

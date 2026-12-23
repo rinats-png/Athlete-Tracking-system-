@@ -1,6 +1,7 @@
 import { comparableResults } from '@/domain/change'
 import { getTest } from '@/data/testCatalog'
 import type { StoredResult } from '@/lib/store/localStore'
+import { incomparableReason } from '@/domain/protocolMatch'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 
 /**
@@ -33,7 +34,7 @@ export interface GoalProgress {
 
 /**
  * Fortschritt auf das Ziel. `null`, wenn kein Ziel gesetzt ist oder es zu
- * diesem Test noch keine Messung gibt.
+ * diesem Test noch keine vergleichbare Messung gibt.
  */
 export function goalProgress(
   results: StoredResult[],
@@ -43,7 +44,7 @@ export function goalProgress(
   const test = getTest(testSlug)
   if (!test || goal == null || !Number.isFinite(goal)) return null
 
-  const series = comparableResults(results, testSlug)
+  const series = comparableResults(results, testSlug).filter((r) => incomparableReason(r) == null)
   if (series.length === 0) return null
 
   const start = series[0].score as number
@@ -83,7 +84,7 @@ export function goalLooksReversed(
 ): boolean {
   const test = getTest(testSlug)
   const latest = comparableByProtocol(results)
-    .filter((r) => r.testSlug === testSlug && r.score != null)
+    .filter((r) => r.testSlug === testSlug && r.score != null && incomparableReason(r) == null)
     .sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
   if (!test || !latest || latest.score == null) return false
   return test.direction === 'lower_is_better' ? goal > latest.score : goal < latest.score
