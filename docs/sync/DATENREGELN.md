@@ -16,6 +16,10 @@ drei genannten Saaten sind grün, dafür sind dort 13 andere rot (Liste im KORRE
 also verletzt. Sechs Fälle in `DR` bleiben rot. Neu zu prüfen: Niemand schreibt `athlete_documents` per
 `upsert` (Voraussetzung für die Sperrfolge am Server, siehe KORREKTURVORSCHLAG, Teil B).
 
+**Nachtrag `ac5393c4`:** U2 und U5 halten in `DR`. Neu gemessen und verletzt: `tests/inhaltsbeleg.spec.ts` (bewusst Zurückgestelltes
+wird nach einer verlorenen Antwort überschrieben) und `tests/widerruf-tag.spec.ts` (nach einem Widerruf wird der Abgleich nie fertig;
+auf diesem Zweig grün, weil der Stand hier älter ist).
+
 ## Begriffe für die Messung
 
 - **Eingabe:** jede Fassung eines Eintrags, die ein Mensch gespeichert hat.

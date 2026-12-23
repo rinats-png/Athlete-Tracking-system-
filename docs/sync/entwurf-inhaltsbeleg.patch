@@ -1,0 +1,84 @@
+diff --git a/src/domain/syncMerge.ts b/src/domain/syncMerge.ts
+index d9bc325d..e8a1c01a 100644
+--- a/src/domain/syncMerge.ts
++++ b/src/domain/syncMerge.ts
+@@ -114,19 +114,25 @@ export function learned(area: RecordArea, theirs: Entry | undefined, base: Share
+   // Die eigene Löschung ist angekommen: Was hier wieder steht, ist danach zurückgeholt.
+   if (!theirs) return sent === GONE ? GONE : base
+   if (sent === GONE || base === GONE) return base
+-  if (!isFieldArea(area) || typeof sent !== 'object') return isShared(area, theirs, sent) ? sent : base
++  // Etwas anderes gesendet, und dort steht wieder der alte Stand: nie angekommen, oder gesehen und zurückgestellt. Offen.
++  if (!isFieldArea(area) || typeof sent !== 'object') return isShared(area, theirs, sent) ? sent : isShared(area, theirs, base) ? OPEN : base
+   const there = fieldsOf(area, theirs)
+   const out: Record<string, string> = typeof base === 'object' ? { ...base } : {}
+   let changed = false
+   for (const [key, hash] of Object.entries(sent)) {
+-    if (hash === OPEN || out[key] === OPEN || out[key] === hash || !there.has(key) || hashOf(there.get(key)) !== hash) continue
+-    out[key] = hash
++    if (hash === OPEN || out[key] === OPEN || out[key] === hash) continue
++    const now = there.has(key) ? hashOf(there.get(key)) : undefined
++    if (now === hash) out[key] = hash
++    else if (now === out[key]) out[key] = OPEN
++    else continue
+     changed = true
+   }
+   // Hier geleert und gesendet, und dort steht nichts mehr: auch das ist angekommen.
+   for (const key of Object.keys(out)) {
+-    if (key in sent || there.has(key)) continue
+-    delete out[key]
++    if (key in sent || out[key] === OPEN) continue
++    if (!there.has(key)) delete out[key]
++    else if (hashOf(there.get(key)) === out[key]) out[key] = OPEN
++    else continue
+     changed = true
+   }
+   return changed ? out : base
+@@ -148,8 +154,11 @@ export function learnedDocument(remote: StoredAthlete, base: Record<string, Shar
+     for (const [id, entry] of there) look(area, id, entry)
+     // Hier gelöscht und gesendet, und dort steht es nicht mehr: angekommen.
+     for (const key of Object.keys(out)) {
+-      if (!key.startsWith(`${area}/`) || key in sent || there.has(key.slice(area.length + 1))) continue
+-      delete out[key]
++      if (!key.startsWith(`${area}/`) || key in sent || out[key] === OPEN) continue
++      const theirs = there.get(key.slice(area.length + 1))
++      if (!theirs) delete out[key]
++      else if (isShared(area, theirs, out[key])) out[key] = OPEN
++      else continue
+       changed = true
+     }
+   }
+diff --git a/src/domain/syncSeries.ts b/src/domain/syncSeries.ts
+index cf063fbf..497d23e6 100644
+--- a/src/domain/syncSeries.ts
++++ b/src/domain/syncSeries.ts
+@@ -174,7 +174,7 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
+           const [{ id }, ...doubles] = list
+           if (rows.length + asked.length + doubles.length === 0) continue
+           const question = (x: string) => stated.has(`diary/${x}`) || isOpen(base[`diary/${x}`]?.[1])
+-          const unread = (x: string) => read.get(x)?.value != null && (read.get(x)!.revision !== base[`diary/${x}`]?.[0] || options.reread === true)
++          const unread = (x: string) => read.get(x)?.value != null && (read.get(x)!.revision !== base[`diary/${x}`]?.[0])
+           const settled = ({ id: x, value }: { id: string; value: Entry }) => read.get(x)?.value !== null && isShared('diary', value, base[`diary/${x}`]?.[1])
+           if (list.some((e) => question(e.id))) {
+             if (later(rows)) waiting = true
+diff --git a/src/lib/supabase/sync.ts b/src/lib/supabase/sync.ts
+index 755e9810..957473af 100644
+--- a/src/lib/supabase/sync.ts
++++ b/src/lib/supabase/sync.ts
+@@ -797,7 +797,7 @@ class Run {
+           if (row.area !== 'diary' || !row.value || !showsNothing('diary', row.value)) return row
+           const own = mine.get(row.id)
+           // Dort steht nichts Sichtbares mehr: für dieses Gerät ist das eine Löschung.
+-          if (known[key] && own && !showsNothing('diary', own)) return { ...row, value: null }
++          if ((known[key] || base.sent[raw.id]?.series?.[key] !== undefined) && own && !showsNothing('diary', own)) return { ...row, value: null }
+           if (rests(key) && this.rule === 'hold' && row.raw && !showsNothing('diary', row.raw)) resting[key] = [row.revision, OPEN]
+           delete known[key]
+           return []
+@@ -971,7 +971,7 @@ class Run {
+         }
+         // Selbst gesendet, nur die Antwort ging verloren: gemeinsam ist, was davon dort steht.
+         const sent = base.sent[id]?.document
+-        if (sent) items = learnedDocument(remote, items, sent)
++        if (sent && known?.revision !== content.revision) items = learnedDocument(remote, items, sent)
+         if (known?.revision !== content.revision) this.settle(id)
+         const merged = mergeDocuments(mine, remote, items, { trustAbsence: head.schema_version < 51 && items !== undefined })
+         let local = adoptRemote(athlete, merged.local, this.withSensitive)

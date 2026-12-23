@@ -218,4 +218,39 @@ Fingerabdruck und Revision wirklich vergleicht, hielt sie in allen meinen Fälle
 deshalb nicht nötig; die Stellvertreter sind zu ersetzen
 ([KORREKTURVORSCHLAG.md](KORREKTURVORSCHLAG.md)).
 
-**Vorbehalt:** 13 Saaten auf `cb9d3087` sind noch ungeklärt. Bis dahin ist nicht belegt, dass diese Liste der Ursachen vollständig ist.
+**Vorbehalt:** Einige rote Saaten sind noch ungeklärt (siehe Nachtrag). Bis dahin ist nicht belegt, dass diese Liste der Ursachen vollständig ist.
+
+# Nachtrag: die Regel «Beleg ist der Inhalt» (`ac5393c4`)
+
+Der Bearbeiter hat die Stellvertreter durch **eine** Regel ersetzt: Ersetzt oder gelöscht wird nur, was die ersetzende Seite
+nachweislich kannte, und Beleg ist der Inhalt. Die Richtung ist richtig. U2 und U5 sind damit behoben (nachgemessen),
+U1 und U3 bleiben rot.
+
+## Wo der Inhaltsbeleg trägt und wo nicht
+
+| Lage | Trägt er? |
+|---|---|
+| Gleicher Inhalt, andere Herkunft: zwei Geräte tragen dasselbe ein, eines ändert danach | ja, der Inhalt war bekannt |
+| Dort geändert und wieder zurückgestellt, hier geändert, alle Antworten angekommen | ja, ersetzt wird ein bekannter Wert. Dass dort jemand ausdrücklich zurückgestellt hat, erfährt niemand |
+| Löschen hier, dort gelöscht und unverändert zurückgeholt | ja, dieselbe Folge wie bei A2 |
+| **Gesendet, Antwort verloren, dort gesehen und bewusst zurückgestellt** | **nein** |
+
+Im letzten Fall liest A wieder den alten Stand und hält das Gesendete für nie angekommen. Es schreibt ohne Frage darüber. Gemessen in
+`tests/inhaltsbeleg.spec.ts`: 6 von 6 Fällen verloren (Tagebuch und Profil; geändert, neu eingetragen, geleert). Kommt die Antwort an,
+sind alle 6 richtig.
+
+**Folgerung:** Der Inhalt belegt, dass etwas bekannt **war**, nicht dass es seither unberührt ist. Ist Gesendetes offen, die Revision weiter und
+dort steht wieder der alte Stand, ist beides möglich. Dann muss gefragt werden.
+
+## Was die roten Saaten erklärt
+
+| Saat | Ursache | Stand auf `ac5393c4` |
+|---|---|---|
+| 8000427, 8000604 | **Dauerhafte Blockade.** Ein Tag unter zwei Kennungen, danach Widerruf: `unread` in `syncSeries.ts` ist bei `reread` immer wahr, die zweite Zeile wartet endlos. Jeder Lauf auf jedem Gerät endet mit «unknown». Kleiner Fall: `tests/widerruf-tag.spec.ts` | rot |
+| 8000428, sehr wahrscheinlich 8000326 und 8000854 | **U6.** Die Seite schliesst zwischen dem Speichern der Daten und des gemeinsamen Stands. Geholtes gilt danach als hier entstanden, anderswo Geleertes kommt zurück | rot |
+| 8000037 | kein Verlust: Das Gerät hatte den Wert selbst ersetzt, die Prüfung ist zu streng | rot |
+| 8000717 | Person gelöscht, während ihr Wert in einer offenen Frage stand. Vermutlich ebenfalls die Prüfung | rot |
+| 8000152, 8000866, 8000993 | nicht untersucht | grün |
+| 8000087, 8000454, 8000520 | **ungeklärt** | rot |
+
+U6 wiegt also schwerer als oben eingestuft: Es führt zu Verlusten, nicht nur zu falschen Meldungen.

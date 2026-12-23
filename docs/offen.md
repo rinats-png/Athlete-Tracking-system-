@@ -13,8 +13,10 @@ Ergebnis: gezielte Korrektur, kein Neubau. [Prüfung](sync/ARCHITEKTURPRUEFUNG.m
 
 | Offen | Wartet auf |
 |---|---|
-| A1 und A2 übernehmen (Gerätekennung nicht mehr als Beleg, Löschen gegen Rückgängig): erprobt auf `cb9d3087`, Patch liegt bei | Entwicklung |
-| 13 rote Zufallssaaten auf `cb9d3087` (8000037 bis 8000993, Liste im Vorschlag) klären: Tageswerte gehen verloren oder kommen zurück; Ursache unbekannt | Entwicklung |
+| **Abgleich hängt dauerhaft** auf `ac5393c4`: ein Tag unter zwei Kennungen, danach Widerruf der Einwilligung (`tests/widerruf-tag.spec.ts`) | Entwicklung |
+| Bewusst Zurückgestelltes wird nach einer verlorenen Antwort still überschrieben (`tests/inhaltsbeleg.spec.ts`, Entwurf liegt bei) | Entwicklung |
+| Seite schliesst zwischen Daten und gemeinsamem Stand: Geleertes kommt zurück (Saat 8000428) | Entwicklung |
+| Rote Saaten 8000087, 8000454, 8000520 auf `ac5393c4` klären; Ursache unbekannt | Entwicklung |
 | A3: Zwei Geräte ändern denselben Gesundheitseintrag, eine Fassung verschwindet still. Noch nicht erprobt | Entwicklung |
 | Eine gemeinsame Migration (Person unteilbar löschen, späte Zeilen, Löschschutz fürs Konto): ja oder nein? Entwurf an lokaler Datenbank gemessen | Betreiber |
 | Gesundheitseinträge: genügt zuerst eine Sicherung mit Meldung, oder gleich die Gegenüberstellung? | Betreiber |

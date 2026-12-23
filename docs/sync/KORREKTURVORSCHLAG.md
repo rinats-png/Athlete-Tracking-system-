@@ -8,8 +8,8 @@ Stand: 23.12.2026. Grundlage: [ARCHITEKTURPRUEFUNG.md](ARCHITEKTURPRUEFUNG.md) (
 
 **Kein Neubau.** Das Modell (drei Stände, Revision je Bestand, Frage bei Konkurrenz) trägt.
 
-- **A, nur App:** drei Schritte. A1 und A2 sind erprobt, 20 geänderte Zeilen. A3 ist noch nicht erprobt.
-- **Vorher offen:** Auf `cb9d3087` sind 13 von 1000 frischen Zufallssaaten rot, unabhängig von A1 und A2. Diese Reste erklärt mein Vorschlag nicht (siehe «Was an A gemessen ist»).
+- **A, nur App:** kleine Schritte an vorhandenen Stellen. A3 und A7 sind noch nicht erprobt.
+- **Nachtrag `ac5393c4`:** A1 und A2 hat der Bearbeiter inzwischen selbst gelöst. Neu sind A5 bis A7, darunter eine dauerhafte Blockade. Drei rote Saaten sind weiter ungeklärt.
 - **B, eine Migration:** Person unteilbar löschen, späte Zeilen abfangen, Löschschutz fürs Konto. Entworfen und an allen 52 echten Migrationen gemessen.
 - **C, bewusst später:** alte Fassungen abweisen, Dokument-Revision erzwingen. Eine frühere Fassung aufzubewahren, empfehle ich nicht.
 
@@ -52,6 +52,41 @@ Die Gegenüberstellung nach N8 wäre der vollständige Weg und kostet mehr Oberf
 **Nicht empfohlen: Kennung aus dem Datum (U7).** Auf `1295f6b8` machte sie Y6, Y7 und drei Saaten grün. Seit `cb9d3087`
 legt die App mehrere Kennungen selbst zusammen, und im Vergleich über dieselben 1000 Saaten bleibt kein klarer Gewinn: 13 rote Saaten ohne,
 11 mit der festen Kennung, davon 7 neue. Körperwerte haben die Tageskennung schon heute und sind ebenfalls betroffen.
+
+### Nachtrag zum Stand `ac5393c4`
+
+A1 und A2 sind dort auf eigenem Weg erledigt; `entwurf-geraet.patch` gilt nur für `cb9d3087`. Begründung der neuen Schritte: Nachtrag in
+[ARCHITEKTURPRUEFUNG.md](ARCHITEKTURPRUEFUNG.md).
+
+| Schritt | Wird grün | Risiko |
+|---|---|---|
+| **A5** Blockade nach dem Widerruf: Eine schon verglichene Zeile darf bei `reread` nicht für immer als ungelesen gelten | `widerruf-tag`, 8000427, 8000604 | mittel. Im Entwurf ist die Bedingung nur entfernt; ob sie einen Fall schützt, muss der Bearbeiter sagen |
+| **A6** Gesendetes offen und dort wieder der alte Stand: fragen | `inhaltsbeleg`, alle 12 Fälle | gering. Nach einer verlorenen Antwort gibt es manchmal eine Frage mehr |
+| **A7** Abbruch zwischen Daten und gemeinsamem Stand erkennen | 8000428, wohl auch 8000326 und 8000854 | hoch, **nicht gelöst** |
+
+A5 und A6: [entwurf-inhaltsbeleg.patch](entwurf-inhaltsbeleg.patch) gegen `ac5393c4`, 19 Zeilen dazu, 10 weg.
+
+**Warnung zu A7:** Der naheliegende Weg, das Geholte vor dem Speichern zu vermerken, ist gefährlich. In meiner ersten Fassung wurden damit
+56 von 1000 Saaten rot, weil der Vermerk etwas behauptet, das bei einem Abbruch noch nicht im Gerät steht. Eine zweite Fassung, die nur bei gleichem
+Inhalt gilt, behob die drei Saaten, machte aber eine andere rot (9000054). Beides liegt deshalb nicht bei.
+
+**Gemessen, dieselben 1000 frischen Saaten ab 9000001 auf `ac5393c4`** (nachgebauter Server, ohne Bildschirm, keine Abnahme):
+
+| | Rote Saaten |
+|---|---|
+| unverändert | 13: 9000028, 9000042, 9000054, 9000217, 9000255, 9000256, 9000340, 9000477, 9000483, 9000488, 9000642, 9000701, 9000834 |
+| mit A5 und A6 | 8, **keine neu**. Behoben: 9000054, 9000255, 9000340, 9000483, 9000701 |
+
+Dazu 13 Prüfdateien des Abgleichs mit A5 und A6: 270 grün. Fünf weitere halten jetzt und sind nur noch als erwartet rot markiert.
+Die acht übrigen Saaten sind nicht einzeln untersucht; meist kommt Geleertes zurück, was zu A7 passt. Bildschirmfälle liefen mit A5 und A6 nicht.
+
+**Nachgesehen auf `8c392e6a`:** `widerruf-tag` und `inhaltsbeleg` sind weiter rot, der Entwurf passt dort unverändert und macht beide grün. Von den
+acht übrigen Saaten sind dort 9000042 und 9000642 grün. 8000087, 8000427, 8000428, 8000454 und 8000520 sind weiter rot.
+
+**Einwilligung am Server erzwingen:** jetzt nicht nötig. Der Vergleich im Gerät schreibt nur gegen genau den gelesenen Widerruf, und `origin/main`
+schreibt `sensitive_consents` gar nicht. Erst wenn eine App ausgeliefert ist, die ohne diesen Vergleich schreibt, bräuchte es den Zwang.
+
+**Restfenster beim Löschen einer Person:** Am Gerät ist es nicht zu schliessen. Der Vorschlag des Bearbeiters, den Lesestand mitzuschicken, ist B1.
 
 **Alte App neben A:** unverändert. `sent` und die Marken liegen im eigenen Speicher oder werden wie bisher gelesen.
 **Rückweg:** App zurücknehmen; ein älterer Bau übergeht das zusätzliche Feld.
@@ -126,7 +161,7 @@ Bestandsinhabers, wie der vorhandene Auslöser auch. Ein Gerät ohne Phrase kenn
 
 ## Reihenfolge
 
-1. Zuerst die 13 offenen Saaten klären. Dann A1 und A2, dann A3.
+1. Zuerst A5 (Blockade) und A6, dann A7 und die drei ungeklärten Saaten, dann A3.
 2. B nach Freigabe: Migration, dann Edge Function, dann App. Umgekehrt bliebe jede Personenlöschung liegen.
 3. Zufallsläufe, echter lokaler Stack, Fremdprüfung auf dem Endstand. Frühere Läufe zählen nicht mit.
 4. Auslieferung, zählen, C «alte Fassungen».
@@ -154,7 +189,7 @@ Grundlage `cb9d3087` mit dem beiliegenden Entwurf (A1 und A2), nachgebauter Serv
   Rückfrage, weil er das Gesendete wiedererkennt. Ob das Verhalten oder die Erwartung stimmt, muss der Bearbeiter entscheiden. Der dritte ist «zwei laufende Pläne» mit ungültigen Prüfdaten.
 - **Die 13 Saaten:** 8000037, 8000087, 8000152, 8000326, 8000427, 8000428, 8000454, 8000520, 8000604, 8000717, 8000854, 8000866, 8000993. Meist verschwindet
   ein Tageswert oder ein geleertes Feld kommt zurück; 8000520 meldet zu Unrecht «abgeglichen». Einzeln nachstellen: `KYDON_SAAT=8000152 KYDON_LAEUFE=1`.
-  Die Ursache habe ich nicht gefunden. Eine kurze systematische Suche mit zwei Geräten (rund 100 bis 340 Abläufe je Art) fand keinen kleineren Ablauf. Die Prüfung wurde mit `cb9d3087` zugleich strenger;
+  Was davon inzwischen erklärt ist, steht im Nachtrag. Eine kurze systematische Suche mit zwei Geräten (rund 100 bis 340 Abläufe je Art) fand keinen kleineren Ablauf. Die Prüfung wurde mit `cb9d3087` zugleich strenger;
   einzelne Funde können an ihr liegen.
 
 Nicht gelaufen: `sync-abmelden`, `sync-besitz`, `sync-eingabe`, `sync-push`, `sync-zuordnung`, Tablet und Desktop, echter Stack, grosser Bestand, echtes Gerät.
