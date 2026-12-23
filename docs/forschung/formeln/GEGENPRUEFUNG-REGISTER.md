@@ -369,3 +369,57 @@ Drake 2022 gibt auch die VDOT-Gleichungen mit allen Beiwerten wieder. Damit ist 
 
 - Auf `fee3e0d9`: Typprüfung ohne Fehler; 20 Prüfdateien, 625 Fälle wie erwartet, darunter 15 als bekannter Mangel geführte. Auf `9b6823da`: Sprachprüfung für sieben Sprachen ohne Fehler (die Sprachdateien sind seither unverändert).
 - Paket 2 habe ich in der Rechnung und auf dem Laufbildschirm (Deutsch) geprüft. Nicht am Bildschirm: die Hinweise E4, E5, E7 bis E9, die HRV-Messung mit echtem Gurt und die übrigen sieben Sprachen ausser den genannten Sätzen.
+
+## Teil F: Nachprüfung D1–D5, Stand 583fe693
+
+Eigene Rechenfälle, eigener Bau, Bildschirm bei 320 px mit erfundenen Daten. Paket 2 (E1–E9) folgt in Teil G.
+
+### Stand der Hindernisse
+
+| Punkt | Stand | Beleg |
+|---|---|---|
+| D1 alter Wattwert beim Anlaufschritt | behoben | Altbestand 5348,7 W: Ergebnis, Verlauf, Analyse, Bericht, CSV, Sportmodul und Trainerseiten zeigen ihn nicht mehr. Ein Sprung aus dem Stand zeigt seine Watt und die Formel im Bericht weiter. |
+| D2 Proteinspanne ohne belegtes Alter | behoben | siehe unten |
+| D3 unmögliche Läufe im VDOT | in der Rechnung behoben | siehe unten; auf dem Laufbildschirm fehlt ein Hinweis (F2) |
+| D4 alter Punktwert nach Korrektur | behoben | siehe unten |
+| D5 «nicht gemessen» trotz Messung | **teilweise** | Trainervergleich und Gruppenbericht geändert, aber zu weit (F1); Analyse unverändert falsch (F3) |
+
+**D2.** Mit 70 kg und Marathon:
+
+| Alter | Ernährung | Fuel |
+|---|---|---|
+| 17 Jahre; 18 erst morgen | keine Proteinspanne, Quellenzeile ohne Protein | keine Spanne, keine Portion |
+| 18 Jahre seit heute | 112–154 g, Quelle Morton | 1,6–2,2 g/kg und 0,3 g/kg je Mahlzeit |
+| ohne Geburtsdatum | keine Spanne, Satz «Die Proteinspanne gilt für Erwachsene; dafür fehlt das Geburtsdatum.» | derselbe Satz, keine Portion |
+
+Die Spanne verschwindet also nicht kommentarlos; der Satz steht in allen acht Sprachen. Bericht und die sieben Fragen an KYDON nennen in keinem Fall eine Proteinspanne, auch nicht mit 18. Unter 18 steht kein eigener Satz zum Protein. Ein unlesbares Geburtsdatum blendet die Spanne aus, ohne dass der Satz erscheint.
+
+**D3.** `VDOT_MAX = 90` ist im Code und im Register in acht Sprachen als eigene Grenze bezeichnet. 5 km in 12:01 ergeben 89,98 und zählen; 12:00 ergeben 90,13 und zählen nicht. Die nachgerechneten Weltbestzeiten (Zeiten aus dem Gedächtnis, nicht nachgeschlagen) liegen bei 84,3 bis 87,0. Mit einem 5-km-Lauf in 9:00 bleibt der VDOT bei 51,9 und die Marathonprognose bei 3:04. Schwellenpuls und Rennauswahl übergehen den Lauf ebenfalls.
+
+**D4.** Am Bildschirm über «Korrigieren»:
+
+| Änderung | Punktwert |
+|---|---|
+| Zuglänge 2,0 → 1,5 m | 59,3 → 36,1 |
+| Zuglänge gelöscht | entfällt |
+| Zuglänge wieder 2,2 m | 68,5 |
+| 20-Minuten-Leistung 260 → 300 W | 35,3 → 45,8 |
+| Körpergewicht 80 → 70 kg, wieder 260 W | 45,1; 3,529 W/kg |
+
+Ohne Körpergewicht entfallen W/kg und Punktwert (nur gerechnet). Die Punkte bleiben auf dem Ergebnis ausgeblendet. Alte Sinclair-Punkte werden weiter mitgenommen, wie vorgesehen. Das Löschen eines ganzen Ergebnisses wurde nicht geprüft.
+
+### Offen
+
+**F1. Nicht gemessene Schwimmachse heisst «Keine zuverlässige Bewertung» (`swim_technique_score`), Hindernis.** Die Abfrage `isUnratedAxis` fragt nur nach der Achse, nicht nach der Messung. Ein Athlet ganz ohne Schwimmtest bekommt im Trainervergleich denselben Text wie einer mit Test. Im Gruppenbericht steht statt der Deckung ein Strich, obwohl zwei von drei gemessen hatten. In allen acht Sprachen gleich. Andere ungemessene Achsen (Ausdauer, Schnellkraft) heissen weiter «nicht gemessen». Die Heatmap unterscheidet beides richtig («ohne Referenz» und «—»). Kleinste Lösung: den neuen Text nur zeigen, wenn eine Messung vorliegt, und die Deckung weiter zählen.
+
+**F2. Verworfener Lauf ohne Hinweis und als Rekord (`run_vdot`), kein Hindernis für die Rechnung.** Der Nutzer erfährt auf dem Laufbildschirm nicht, dass der Lauf als Messfehler gilt. Ist es sein einziger Lauf, fehlen VDOT und Prognose ohne Grund. Gleichzeitig steht er unter «Rekorde» mit 5 km in 9:00. Der vorhandene Hinweis auf unplausible Läufe greift erst über 10 m/s. Vorschlag: denselben Hinweis auch hier zeigen und den Lauf bei den Rekorden auslassen.
+
+**F3. Analyse nennt gemessene Achsen «noch nicht gemessen» (`swim_technique_score`), Hindernis.** Auf derselben Seite `/analyse` steht «Gemessen, aber ohne Referenz: 2» und darunter «Noch nicht gemessen — die grösste Unbekannte, kein Befund: Ausdauer, Technikwert Schwimmen, Schnellkraft». Ausdauer und Technikwert waren gemessen. In allen acht Sprachen. Das ist derselbe Fehler wie D5, nur an anderer Stelle, und trifft jede Achse ohne Referenz. Er bestand schon vor diesem Stand.
+
+### Neues im Diff seit fee3e0d9
+
+Das Sportmodul zeigt den Testnamen statt der Kennung und «%» hinter Prozentwerten; der Prüffall besteht. Die Differenz zur vorigen Messung daneben trägt laut Code weiter keine Einheit. Sonst nichts Neues ausserhalb von D1–D5.
+
+### Läufe
+
+Typprüfung und Sprachprüfung (sieben Sprachen) ohne Fehler. 21 Prüfdateien, 630 Fälle wie erwartet, darunter die als bekannter Mangel geführten. Das Urteil je Schlüssel steht in Teil G.
