@@ -743,7 +743,7 @@
       "no_reference": "Der findes ingen robust reference for denne test. Værdien forbliver sammenlignelig med dig selv.",
       "anchor_only": "Kilden angiver kun et enkelt ankerpunkt, ingen fordeling — det viser en afstand, ikke et niveau.",
       "median_only": "Kilden angiver kun gruppens median, ingen spredning — det viser en afstand, ikke et niveau.",
-      "source_band": "Kilden bruger sine egne klasser. KYDON omregner dem ikke til et niveau.",
+      "source_band": "Kilden bruger sine egne bånd. KYDON omregner dem ikke til et niveau.",
       "orientation_only": "Kildens protokol eller gruppe passer ikke helt til din måling. Sammenligningen vises derfor kun til orientering, med en bemærkning om forskellen — den giver ikke et niveau.",
       "small_sample": "Sammenligningsgruppen har kun 30 til 49 personer. Derfor vises kun gruppens midterste værdi som grov orientering; et niveau eller en rang ville ikke være pålidelig med så få personer.",
       "field_only": "Der sammenlignes kun med personer, som har deltaget i konkurrencer, ikke med alle, der træner. Derfor står her sammenligningen med konkurrencefeltet, men intet niveau.",

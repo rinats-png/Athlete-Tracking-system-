@@ -743,7 +743,7 @@
       "no_reference": "Voor deze test bestaat geen robuuste referentie. De waarde blijft vergelijkbaar met jezelf.",
       "anchor_only": "De bron noemt slechts één ankerwaarde, geen verdeling — dat toont een afstand, geen niveau.",
       "median_only": "De bron noemt alleen de groepsmediaan, geen spreiding — dat toont een afstand, geen niveau.",
-      "source_band": "De bron gebruikt eigen klassen. KYDON zet die niet om in een niveau.",
+      "source_band": "De bron gebruikt eigen banden. KYDON zet die niet om in een niveau.",
       "orientation_only": "Het protocol of de groep van de bron past niet precies bij je meting. De vergelijking staat er daarom alleen ter oriëntatie, met een opmerking over het verschil — een niveau volgt daar niet uit.",
       "small_sample": "De vergelijkingsgroep telt maar 30 tot 49 personen. Daarom zie je alleen de middelste waarde als grove oriëntatie; een niveau of rang zou met zo weinig personen niet betrouwbaar zijn.",
       "field_only": "Er wordt alleen vergeleken met mensen die aan wedstrijden hebben meegedaan, niet met iedereen die traint. Daarom staat hier de vergelijking met het wedstrijdveld, maar geen niveau.",

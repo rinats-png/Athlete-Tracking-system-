@@ -1421,6 +1421,7 @@ test.describe('Referenzen', () => {
 
   test('A-63/64 Bänder: Rundung auf das Quellraster; ein Band ist keine Stufe', () => {
     // Im Bestand steht keine Klasse mehr (Regel der Gruppengrössen); gerechnet wird mit den archivierten SJFT-Tabellen.
+    // Kommt eine Bandquelle zurück: sechs weitere Bildschirme zeigen den Bandnamen noch nicht (docs/offen.md, «Bänder einer Quelle»).
     expect(REFERENCES.filter((e) => e.method === 'bands')).toEqual([])
     const zurueck = mitSjftKlassen()
     const list = REFERENCES.filter((e) => e.method === 'bands')

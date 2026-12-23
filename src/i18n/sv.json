@@ -743,7 +743,7 @@
       "no_reference": "Det finns ingen robust referens för det här testet. Värdet förblir jämförbart med dig själv.",
       "anchor_only": "Källan anger bara ett enda ankarvärde, ingen fördelning — det visar ett avstånd, inte en nivå.",
       "median_only": "Källan anger bara gruppens median, ingen spridning — det visar ett avstånd, inte en nivå.",
-      "source_band": "Källan använder egna klasser. KYDON räknar inte om dem till en nivå.",
+      "source_band": "Källan använder egna band. KYDON räknar inte om dem till en nivå.",
       "orientation_only": "Källans protokoll eller grupp stämmer inte exakt med din mätning. Jämförelsen visas därför bara som orientering, med en anmärkning om skillnaden — någon nivå ger den inte.",
       "small_sample": "Jämförelsegruppen har bara 30 till 49 personer. Därför visas bara gruppens mittvärde som grov orientering; en nivå eller en rang vore inte tillförlitlig med så få personer.",
       "field_only": "Jämförelsen gäller bara personer som har deltagit i tävlingar, inte alla som tränar. Därför visas jämförelsen med tävlingsfältet, men ingen nivå.",

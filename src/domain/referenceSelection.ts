@@ -230,7 +230,7 @@ export interface Candidate {
 }
 
 export interface Selection {
-  /** Trägt die Stufe: erster bewertbarer Kandidat in der Rangfolge. */
+  /** Erster bewertbarer Kandidat in der Rangfolge. Ein Band der Quelle führt ohne Stufe (`gap: 'source_band'`). */
   primary: Candidate | null
   /** `primary`, wenn er ein Perzentil hat — nie ersatzweise eine nachrangige Gruppe. */
   percentile: Candidate | null
@@ -250,7 +250,8 @@ export function metricKeysFor(test: TestDefinition): string[] {
  * Eintrag nur zur Orientierung trägt ebenfalls keine — sein Perzentil steht
  * in `orientationPercentile`, nicht in `percentile`.
  */
-const ratable = (c: ReferenceComparison) => !c.entry.orientationOnly && (c.percentile != null || c.band != null)
+/** Führt der Vergleich? Perzentil oder Band der Quelle, nicht nur Orientierung. */
+export const ratable = (c: ReferenceComparison) => !c.entry.orientationOnly && (c.percentile != null || c.band != null)
 
 /** Athletenkohorte der eigenen Sportart vor Bevölkerung, dann Datenqualität, dann Methode. */
 function rank(c: ReferenceComparison, disciplineIds: string[]): number {
@@ -492,7 +493,7 @@ function withheldOf(testSlug: string, keys: string[], subject: SubjectContext) {
  * Quelle: vier Standardabweichungen unter dem Mittel der Senioren, beides aus
  * den Klassengrenzen P20 und P80 der Metaanalyse zurückgerechnet
  * ((11,68 + 14,22) / 2 − 4 · 2,54 / 1,683). Die oberste Klasse ist nach unten
- * offen; ohne diese Grenze ergäbe jeder Tippfehler die höchste Stufe.
+ * offen; ohne diese Grenze fiele jeder Tippfehler ins oberste Band.
  */
 export const SJFT_INDEX_MIN = 6.9
 
@@ -502,7 +503,7 @@ export const SJFT_INDEX_MIN = 6.9
  * Abgleich oder ein alter Bestand kommt ungeprüft herein. Für abgeleitete
  * Kennzahlen gibt es keine Feldgrenze — aber null oder weniger ist bei keiner
  * verglichenen Grösse (kg, m, Würfe, Schläge je Wurf) ein Messwert, und bei
- * «kleiner ist besser» ergäbe es die höchste Stufe.
+ * «kleiner ist besser» ergäbe es das oberste Band.
  */
 function isImplausible(result: StoredResult): boolean {
   const test = getTest(result.testSlug)
