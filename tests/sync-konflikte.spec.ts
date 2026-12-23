@@ -1,4 +1,4 @@
-import { expect, test, type Browser, type Page } from '@playwright/test'
+import { expect as base, test, type Browser, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { parseStoredData } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredData, StoredWorkout } from '../src/lib/store/localStore'
@@ -12,7 +12,10 @@ import { AT, FakeServer, athlete, blankStore, changeElsewhere, changeHere, devic
  * Entscheidungen der App, nicht das Verhalten der echten Datenbank.
  */
 
-test.beforeEach(() => { test.setTimeout(150_000) })
+/** Auch eine Entscheidung zieht mehrere Anfragen nacheinander nach sich: unter Last mehr als die üblichen 5 s. */
+const expect = base.configure({ timeout: 30_000 })
+
+test.beforeEach(() => { test.setTimeout(400_000) })
 
 const T = (min: number) => new Date(Date.now() + min * 60_000).toISOString()
 const day0 = new Date().toLocaleDateString('sv')

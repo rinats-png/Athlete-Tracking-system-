@@ -342,12 +342,16 @@ export const athlete = (page: Page): Promise<StoredAthlete> =>
 export const syncState = (page: Page): Promise<{ lastSyncedAt: string | null; conflicts: string[] }> =>
   page.evaluate(() => JSON.parse(localStorage.getItem('kydon.sync.v1') ?? '{"lastSyncedAt":null,"conflicts":[]}'))
 
-/** Seite (neu) laden und warten, bis der automatische Abgleich einmal durch ist. */
+/**
+ * Seite (neu) laden und warten, bis der automatische Abgleich einmal durch ist.
+ * 60 s: Nach 2 s Startpause folgen acht Anfragen nacheinander, unter Last dauert
+ * das über 20 s (docs/sync/konflikte-unter-last.md).
+ */
 export async function syncRun(page: Page, path = '/') {
   const before = page.url() === 'about:blank' ? null : (await syncState(page)).lastSyncedAt
   await page.goto(path, { waitUntil: 'domcontentloaded' })
   // Ein Bestandswechsel leert den Zeitpunkt zwischendurch: das ist noch kein fertiger Lauf.
-  await expect.poll(async () => { const at = (await syncState(page)).lastSyncedAt; return at != null && at !== before }, { timeout: 20_000 }).toBe(true)
+  await expect.poll(async () => { const at = (await syncState(page)).lastSyncedAt; return at != null && at !== before }, { timeout: 60_000 }).toBe(true)
 }
 
 export const doc = (server: FakeServer, id = 'athlete-1') => server.documents.find((d) => d.athlete_id === id)!.document as StoredAthlete
