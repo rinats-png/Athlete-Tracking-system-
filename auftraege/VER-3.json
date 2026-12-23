@@ -3,12 +3,18 @@
  "prio": 2,
  "schreibt": [],
  "haengtAb": [],
- "status": "in Arbeit",
+ "status": "fertig",
  "id": "VER-3",
  "titel": "Statistische Gegenprüfung «Veränderung hält an» (auch Verbesserung), vor dem Bau",
  "wer": "Wissenschaft 2",
  "abnahme": "Urteil",
  "angelegt": "2026-12-23T17:52Z",
  "seit": "2026-12-23T17:52Z",
- "aktiv": "2026-12-23T17:52Z"
+ "aktiv": "2026-12-23T17:57Z",
+ "verdichtungen": 26,
+ "tokenAus": 1074269,
+ "tokenGelesenMio": 287,
+ "ergebnis": "Nein zum Wortlaut des Vorschlags, Ja zur Regel mit Auflagen (lückenlos, kein Urteil gegen den Anfang, nur eigene Streuung, kein Gegenurteil); cloud/s-gestuetzt-pruefung, docs/sprint/GESTUETZTE-VERAENDERUNG-GEGENPRUEFUNG.md",
+ "gleich": 0,
+ "commit": "8ce8da43"
 }
