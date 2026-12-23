@@ -45,6 +45,10 @@ Abgleich (`stripHealth`), mit oder ohne diese Einwilligung.
    sobald sich sein Konto dort wieder anmeldet. Ältere Einträge ohne Konto
    gehören dem Besitzer des Bestands; eine Einwilligung darunter, die der Server
    noch nicht hat, gilt nicht, und das Profil fragt neu.
+   **Eine wartende Zusage löst nur einen Widerruf ab, von dem dieses Gerät wusste,
+   als sie gegeben wurde** (`knew`: der Zeitpunkt, den der Server zu ihm führt).
+   Steht dort ein anderer, gilt der Widerruf, und das Profil sagt es und fragt neu.
+   Geschrieben wird nur gegen den eben gelesenen Stand; keine Geräteuhr entscheidet.
 3. **Jeder Abgleich** (`resolveSensitiveConsent`) schickt eine offene Wahl
    zum Server und fragt dann `sensitive_consents`. Nur bei gültiger
    Einwilligung (aktuelle Fassung, nicht widerrufen) gehen die Felder mit.

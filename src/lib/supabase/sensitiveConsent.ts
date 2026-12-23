@@ -7,6 +7,7 @@ import {
   readSensitiveConsent,
   writeSensitiveConsent,
   type SensitiveConsentKind,
+  type SensitiveConsentRecord,
 } from '@/lib/sensitiveConsent'
 import type { SensitiveConsentAnswer } from '@/domain/sensitiveData'
 
@@ -56,23 +57,44 @@ export async function pushPending(supabase: SupabaseClient, userId: string, emai
   const local = mine()
   if (!local.pending || storedUser()?.id !== userId) return
   // Während der Antwort neu gewählt: das ist noch nicht oben und geht als Nächstes hinaus.
-  const sent = () => {
+  const settle = (next: Partial<SensitiveConsentRecord>) => {
     const now = mine()
-    if (now.at === local.at && now.state === local.state) writeSensitiveConsent({ ...local, pending: false, email: null }, userId)
+    if (now.at !== local.at || now.state !== local.state) return
+    const { knew: _knew, overruled: _overruled, ...rest } = local
+    writeSensitiveConsent({ ...rest, pending: false, email: null, ...next }, userId)
   }
+  const sent = () => settle({})
   if (local.state === 'granted') {
-    const { error } = await supabase.from('sensitive_consents').upsert(
-      {
-        user_id: userId,
-        version: SENSITIVE_CONSENT_VERSION,
-        kind: local.kind,
-        granted_at: local.at ?? new Date().toISOString(),
-        withdrawn_at: null,
-        age_confirmed: true,
-      },
-      { onConflict: 'user_id' },
-    )
-    if (!error) sent()
+    const table = () => supabase.from('sensitive_consents')
+    const choice = { version: SENSITIVE_CONSENT_VERSION, kind: local.kind, granted_at: local.at ?? new Date().toISOString(), withdrawn_at: null, age_confirmed: true }
+    /*
+     * DER FEHLER, DEN DAS BEHEBT: Eine Zusage, die ohne Netz gegeben wurde, schrieb
+     * die Zeile bedingungslos neu. Hatte inzwischen ein anderes Gerät widerrufen,
+     * war der Widerruf weg, und die Angaben gingen wieder hoch.
+     *
+     * Darum gilt sie nur, wo noch nichts steht, wo dort ohnehin eingewilligt ist, oder
+     * gegen den Widerruf, von dem der Mensch beim Zustimmen wusste (`knew`). Verglichen
+     * wird der Zeitpunkt, den der Server zu diesem Widerruf führt, nicht die Uhr des
+     * Geräts. Und geschrieben wird nur gegen genau den gelesenen Stand: ein Widerruf,
+     * der dazwischen ankommt, bleibt stehen.
+     */
+    for (let i = 0; i < 3; i++) {
+      const { data: row, error } = await table().select('withdrawn_at').eq('user_id', userId).maybeSingle()
+      if (error) return
+      const withdrawn = (row as { withdrawn_at: string | null } | null)?.withdrawn_at ?? null
+      if (withdrawn && !(local.knew ?? []).some((at) => Date.parse(at) === Date.parse(withdrawn))) {
+        settle({ state: 'withdrawn', ageConfirmed: false, at: withdrawn, overruled: true })
+        return
+      }
+      const old = table().update(choice).eq('user_id', userId)
+      const wrote = row ? await (withdrawn ? old.eq('withdrawn_at', withdrawn) : old.is('withdrawn_at', null)).select('user_id') : await table().insert({ user_id: userId, ...choice }).select('user_id')
+      // Doppelt: die Zeile entstand eben anderswo. Nichts getroffen: der Stand ist inzwischen ein anderer.
+      if (wrote.error && (wrote.error as { code?: string }).code !== '23505') return
+      if (!wrote.error && (wrote.data?.length ?? 0) > 0) {
+        sent()
+        return
+      }
+    }
     return
   }
   if (local.state === 'withdrawn') {
@@ -106,7 +128,8 @@ export async function resolveSensitiveConsent(supabase: SupabaseClient, userId: 
     if (valid) {
       if (local.state !== 'granted') writeSensitiveConsent({ state: 'granted', kind, pending: false, ageConfirmed: true, email: null, at: local.at }, userId)
     } else if (row?.withdrawn_at) {
-      if (local.state !== 'withdrawn') writeSensitiveConsent({ state: 'withdrawn', kind, pending: false, ageConfirmed: false, email: null, at: row.withdrawn_at }, userId)
+      // Der Zeitpunkt des Servers gilt, auch wenn hier schon widerrufen war: an ihm erkennt eine spätere Zusage, was sie ablöst.
+      if (local.state !== 'withdrawn' || local.at !== row.withdrawn_at) writeSensitiveConsent({ state: 'withdrawn', kind, pending: false, ageConfirmed: false, email: null, at: row.withdrawn_at, ...(local.overruled ? { overruled: true } : {}) }, userId)
     } else if (local.state === 'granted') {
       // Auf dem Server steht keine (gültige) Einwilligung mehr — etwa eine neue Fassung.
       writeSensitiveConsent({ ...local, state: 'unset', pending: false }, userId)

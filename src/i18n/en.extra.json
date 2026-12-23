@@ -4742,6 +4742,7 @@
     "unsentEntered": "Entered on {{date}}, when this device could not save to the records because they belonged to another account. Entries: {{count}}. They exist only here: save them as a file and import them into your own records.",
     "unsentGone": "Entered on {{date}} for a person who was no longer in your records. Entries: {{count}}. They exist only here: save them as a file and import them in your profile if you want to keep them.",
     "removalOpen": "Your account may still hold health-related data. KYDON removes it with the next sync and keeps trying until the server confirms it.",
+    "consentOverruled": "Your consent from this device does not apply: it had since been withdrawn in your account. The data stays on this device. If you want to consent, please do so again here.",
     "removalTeam": "Your own account may still hold health-related data. KYDON removes it as soon as this device works with your own data again instead of your team’s.",
     "unsentDeleted_one": "{{name}} was deleted on another device and removed here on {{date}}. One entry existed only on this device. Save it as a file if you want to keep it.",
     "unsentDeleted_other": "{{name}} was deleted on another device and removed here on {{date}}. {{count}} entries existed only on this device. Save them as a file if you want to keep them.",

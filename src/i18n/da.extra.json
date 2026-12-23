@@ -4742,6 +4742,7 @@
     "unsentEntered": "Indtastet den {{date}}, da enheden ikke kunne gemme noget, fordi dataene hørte til en anden konto. Poster: {{count}}. De findes kun her: Gem dem som fil, og importér dem i dine egne data.",
     "unsentGone": "Indtastet den {{date}} for en person, der ikke længere var i dine data. Poster: {{count}}. De findes kun her: Gem dem som fil, og importér dem i profilen, hvis du vil beholde dem.",
     "removalOpen": "Der kan stadig ligge helbredsrelaterede oplysninger i din konto. KYDON fjerner dem ved næste synkronisering og prøver igen, indtil serveren bekræfter det.",
+    "consentOverruled": "Dit samtykke fra denne enhed gælder ikke: det var i mellemtiden trukket tilbage i din konto. Oplysningerne bliver på denne enhed. Vil du give samtykke, så gør det igen her.",
     "removalTeam": "Der kan stadig ligge helbredsrelaterede oplysninger i din egen konto. KYDON fjerner dem, så snart denne enhed igen arbejder med dine egne data i stedet for holdets.",
     "unsentDeleted_one": "{{name}} blev slettet på en anden enhed og fjernet her den {{date}}. Én post fandtes kun på denne enhed. Gem den som fil, hvis du vil beholde den.",
     "unsentDeleted_other": "{{name}} blev slettet på en anden enhed og fjernet her den {{date}}. {{count}} poster fandtes kun på denne enhed. Gem dem som fil, hvis du vil beholde dem.",

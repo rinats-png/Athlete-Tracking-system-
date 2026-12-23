@@ -4742,6 +4742,7 @@
     "unsentEntered": "Inmatat den {{date}}, när enheten inte kunde spara något eftersom datan hörde till ett annat konto. Poster: {{count}}. De finns bara här: spara dem som fil och importera dem i din egen data.",
     "unsentGone": "Inmatat den {{date}} för en person som inte längre fanns i din data. Poster: {{count}}. De finns bara här: spara dem som fil och importera dem i profilen om du vill behålla dem.",
     "removalOpen": "I ditt konto kan det fortfarande finnas hälsorelaterade uppgifter. KYDON tar bort dem vid nästa synkronisering och försöker igen tills servern bekräftar det.",
+    "consentOverruled": "Ditt samtycke från den här enheten gäller inte: det hade under tiden återkallats i ditt konto. Uppgifterna stannar på den här enheten. Vill du samtycka, gör det här igen.",
     "removalTeam": "I ditt eget konto kan det fortfarande finnas hälsorelaterade uppgifter. KYDON tar bort dem så snart den här enheten arbetar med dina egna data igen i stället för teamets.",
     "unsentDeleted_one": "{{name}} togs bort på en annan enhet och även här den {{date}}. En post fanns bara på den här enheten. Spara den som fil om du vill behålla den.",
     "unsentDeleted_other": "{{name}} togs bort på en annan enhet och även här den {{date}}. {{count}} poster fanns bara på den här enheten. Spara dem som fil om du vill behålla dem.",

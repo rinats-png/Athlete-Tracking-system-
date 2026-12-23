@@ -4742,6 +4742,7 @@
     "unsentEntered": "Am {{date}} eingetragen, als dieses Gerät nichts in den Bestand speichern konnte, weil er zu einem anderen Konto gehörte. Einträge: {{count}}. Sie liegen nur hier: Speichere sie als Datei und importiere sie in deinem Bestand.",
     "unsentGone": "Am {{date}} eingetragen für eine Person, die nicht mehr in deinem Bestand war. Einträge: {{count}}. Sie liegen nur hier: Speichere sie als Datei und importiere sie im Profil, wenn du sie behalten willst.",
     "removalOpen": "In deinem Konto können noch gesundheitsnahe Angaben liegen. KYDON entfernt sie beim nächsten Abgleich und versucht es weiter, bis der Server es bestätigt.",
+    "consentOverruled": "Deine Zustimmung von diesem Gerät gilt nicht: In deinem Konto war inzwischen widerrufen. Die Angaben bleiben auf diesem Gerät. Willst du zustimmen, tu es hier noch einmal.",
     "removalTeam": "In deinem eigenen Konto können noch gesundheitsnahe Angaben liegen. KYDON entfernt sie, sobald dieses Gerät wieder mit deinen eigenen Daten arbeitet statt mit denen deines Teams.",
     "unsentDeleted_one": "{{name}} wurde auf einem anderen Gerät gelöscht und am {{date}} auch hier entfernt. Ein Eintrag stand nur auf diesem Gerät. Speichere ihn als Datei, wenn du ihn behalten willst.",
     "unsentDeleted_other": "{{name}} wurde auf einem anderen Gerät gelöscht und am {{date}} auch hier entfernt. {{count}} Einträge standen nur auf diesem Gerät. Speichere sie als Datei, wenn du sie behalten willst.",

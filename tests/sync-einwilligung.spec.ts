@@ -197,6 +197,172 @@ test.describe('Jede Wahl gehört dem Konto, das sie getroffen hat', () => {
   })
 })
 
+/**
+ * Eine Zusage, die ohne Netz gegeben wurde, wartet auf den Server. Hat inzwischen ein
+ * anderes Gerät widerrufen, schrieb sie dessen Widerruf fort, und die Angaben gingen
+ * wieder hoch. Sie darf nur ablösen, wovon der Mensch wusste, als er zustimmte.
+ */
+test.describe('Eine zurückgestellte Zusage überschreibt keinen Widerruf, von dem sie nichts wusste', () => {
+  const ohneNetz = async (d: Geraet, granted: boolean) => {
+    d.plan = () => 'offline'
+    await d.k.setSensitiveConsent(granted, 'self', granted)
+    d.plan = null
+  }
+  const zweites = async (server: KernServer) => {
+    const b = await Geraet.neu(server)
+    expect((await b.sync()).ok).toBe(true)
+    return b
+  }
+  /** Der Widerruf gilt: im Konto, auf dem Gerät, und oben liegt nichts Gesundheitsnahes. */
+  async function giltWiderruf(server: KernServer, d: Geraet, withdrawn: unknown) {
+    await d.sync()
+    await d.sync()
+    expect(consentOf(server, USER)!.withdrawn_at).toBe(withdrawn)
+    expect(d.k.readSensitiveConsent()).toMatchObject({ state: 'withdrawn', pending: false, overruled: true })
+    expect(heartOf(server, USER)).toBeNull()
+    expect(d.athlete('athlete-1')!.profile.restingHr, 'auf dem Gerät bleibt die Angabe').toBe(51)
+  }
+
+  for (const uhr of ['richtig', 'zwei Stunden voraus', 'zwei Stunden zurück'] as const) {
+    test(`ohne Netz zugestimmt, danach dort widerrufen: der Widerruf gilt (Uhr hier ${uhr})`, async () => {
+      const { server, a } = await first(false)
+      await ohneNetz(a, true)
+      if (uhr !== 'richtig') {
+        const key = [...Array(a.speicher.length).keys()].map((i) => a.speicher.key(i)!).find((k) => k.startsWith('kydon.sensitive.consent.v1'))!
+        const at = new Date(Date.now() + (uhr === 'zwei Stunden voraus' ? 7_200_000 : -7_200_000)).toISOString()
+        a.speicher.setItem(key, JSON.stringify({ ...JSON.parse(a.speicher.getItem(key)!), at }))
+      }
+      server.consentOf(USER, true)
+      server.consentOf(USER, false)
+      await giltWiderruf(server, a, consentOf(server, USER)!.withdrawn_at)
+    })
+  }
+
+  test('hier war schon einmal widerrufen, dort neu zugestimmt und noch einmal widerrufen: der zweite Widerruf war hier unbekannt und gilt', async () => {
+    const { server, a } = await first()
+    await a.k.setSensitiveConsent(false, 'self', false)
+    await a.sync()
+    await ohneNetz(a, true)
+    await new Promise((r) => setTimeout(r, 5))
+    server.consentOf(USER, true)
+    server.consentOf(USER, false)
+    await giltWiderruf(server, a, consentOf(server, USER)!.withdrawn_at)
+  })
+
+  test('der Widerruf kommt genau zwischen Lesen und Schreiben an: er gilt', async () => {
+    const { server, a } = await first(false)
+    server.consentOf(USER, true)
+    await ohneNetz(a, true)
+    let einmal = true
+    a.vor = (method, url) => {
+      if (!einmal || method === 'GET' || !url.includes('sensitive_consents')) return
+      einmal = false
+      server.consentOf(USER, false)
+    }
+    await a.sync()
+    a.vor = null
+    expect(einmal).toBe(false)
+    await giltWiderruf(server, a, consentOf(server, USER)!.withdrawn_at)
+  })
+
+  test('die Zusage kam an, die Antwort ging verloren, dann dort widerrufen: der Widerruf gilt', async () => {
+    const { server, a } = await first(false)
+    await ohneNetz(a, true)
+    a.plan = (_n, method, url) => (method !== 'GET' && url.includes('sensitive_consents') ? 'lost' : undefined)
+    await a.sync()
+    a.plan = null
+    expect(consentOf(server, USER)!.withdrawn_at, 'sie kam an').toBeNull()
+    server.consentOf(USER, false)
+    await giltWiderruf(server, a, consentOf(server, USER)!.withdrawn_at)
+  })
+
+  test('eine Zusage aus der vorigen Fassung, die auf Netz wartet, sagt nicht, was sie wusste: auch sie weicht dem Widerruf', async () => {
+    const { server, a } = await first(false)
+    await ohneNetz(a, true)
+    const key = [...Array(a.speicher.length).keys()].map((i) => a.speicher.key(i)!).find((k) => k.startsWith('kydon.sensitive.consent.v1'))!
+    const alt = JSON.parse(a.speicher.getItem(key)!) as Record<string, unknown>
+    delete alt.knew
+    a.speicher.setItem(key, JSON.stringify(alt))
+    server.consentOf(USER, true)
+    server.consentOf(USER, false)
+    await giltWiderruf(server, a, consentOf(server, USER)!.withdrawn_at)
+  })
+
+  const gilt = async (server: KernServer, d: Geraet) => {
+    expect((await d.sync()).ok).toBe(true)
+    expect(consentOf(server, USER)).toMatchObject({ withdrawn_at: null, age_confirmed: true })
+    expect(d.k.readSensitiveConsent()).toMatchObject({ state: 'granted', pending: false })
+    expect(heartOf(server, USER)).toBe(51)
+  }
+
+  test('Gegenfall: die erste Zusage, ohne Zeile im Konto, gilt', async () => {
+    const { server, a } = await first(false)
+    await ohneNetz(a, true)
+    expect(consentOf(server, USER)).toBeUndefined()
+    await gilt(server, a)
+  })
+
+  for (const wo of ['hier', 'dort'] as const) {
+    test(`Gegenfall: ${wo} widerrufen, das weiss dieses Gerät, und hier ohne Netz neu zugestimmt: die Zusage gilt`, async () => {
+      const { server, a } = await first()
+      if (wo === 'hier') await a.k.setSensitiveConsent(false, 'self', false)
+      else server.consentOf(USER, false)
+      await a.sync()
+      expect(a.k.readSensitiveConsent().state).toBe('withdrawn')
+      await ohneNetz(a, true)
+      await gilt(server, a)
+    })
+  }
+
+  test('Gegenfall: der Widerruf von hier traf auf einen von dort; danach neu zugestimmt: die Zusage gilt', async () => {
+    const { server, a } = await first()
+    await a.sync()
+    await ohneNetz(a, false)
+    server.consentOf(USER, false)
+    await new Promise((r) => setTimeout(r, 5))
+    await a.sync()
+    await ohneNetz(a, true)
+    await gilt(server, a)
+  })
+
+  test('Gegenfall: ohne Netz widerrufen, zugestimmt, widerrufen, zugestimmt, und nichts davon war oben: die letzte Zusage gilt', async () => {
+    const { server, a } = await first()
+    server.consentOf(USER, false)
+    await a.sync()
+    for (const yes of [true, false, true]) {
+      await ohneNetz(a, yes)
+      await new Promise((r) => setTimeout(r, 5))
+    }
+    await gilt(server, a)
+  })
+
+  test('Gegenfall: die Zusage kam an, die Antwort ging verloren: der nächste Lauf wiederholt sie', async () => {
+    const { server, a } = await first()
+    await a.k.setSensitiveConsent(false, 'self', false)
+    await a.sync()
+    await ohneNetz(a, true)
+    a.plan = (_n, method, url) => (method !== 'GET' && url.includes('sensitive_consents') ? 'lost' : undefined)
+    await a.sync()
+    a.plan = null
+    expect(a.k.readSensitiveConsent().pending).toBe(true)
+    await gilt(server, a)
+  })
+
+  test('danach noch einmal zugestimmt: jetzt kennt der Mensch den Widerruf, und die Zusage gilt überall', async () => {
+    const { server, a } = await first(false)
+    await ohneNetz(a, true)
+    server.consentOf(USER, true)
+    server.consentOf(USER, false)
+    await a.sync()
+    expect(a.k.readSensitiveConsent()).toMatchObject({ state: 'withdrawn', overruled: true })
+    await a.k.setSensitiveConsent(true, 'self', true)
+    await gilt(server, a)
+    expect(a.k.readSensitiveConsent()).not.toHaveProperty('overruled', true)
+    const b = await zweites(server)
+    expect(b.athlete('athlete-1')!.profile.restingHr).toBe(51)
+  })
+})
+
 test('trifft der Vermerk «geräumt» nichts, ist der Widerruf nicht erledigt', async () => {
   const { server, a } = await first()
   server.consentOf(USER, false)

@@ -4742,6 +4742,7 @@
     "unsentEntered": "Ingevoerd op {{date}}, toen dit apparaat niets kon opslaan omdat de gegevens bij een ander account hoorden. Items: {{count}}. Ze staan alleen hier: sla ze op als bestand en importeer ze in je eigen gegevens.",
     "unsentGone": "Ingevoerd op {{date}} voor een persoon die niet meer in je gegevens stond. Items: {{count}}. Ze staan alleen hier: sla ze op als bestand en importeer ze in je profiel als je ze wilt bewaren.",
     "removalOpen": "In je account kunnen nog gezondheidsgerelateerde gegevens staan. KYDON verwijdert ze bij de volgende synchronisatie en blijft het proberen tot de server het bevestigt.",
+    "consentOverruled": "Je toestemming vanaf dit apparaat geldt niet: die was intussen in je account ingetrokken. De gegevens blijven op dit apparaat. Wil je toestemming geven, doe dat hier dan opnieuw.",
     "removalTeam": "In je eigen account kunnen nog gezondheidsgerelateerde gegevens staan. KYDON verwijdert ze zodra dit apparaat weer met je eigen gegevens werkt in plaats van die van je team.",
     "unsentDeleted_one": "{{name}} is op een ander apparaat verwijderd en op {{date}} ook hier. Eén item stond alleen op dit apparaat. Sla het op als bestand als je het wilt bewaren.",
     "unsentDeleted_other": "{{name}} is op een ander apparaat verwijderd en op {{date}} ook hier. {{count}} items stonden alleen op dit apparaat. Sla ze op als bestand als je ze wilt bewaren.",

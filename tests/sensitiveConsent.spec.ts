@@ -94,9 +94,14 @@ async function fakeServer(page: Page, consent: { version: string; kind: string; 
     if (url.includes('/rest/v1/rpc/my_pool_owner')) return json(200, USER.id)
     if (table === 'sensitive_consents') {
       if (req.method() === 'GET') return single ? (consent ? json(200, consent) : json(406, { code: 'PGRST116' })) : json(200, consent ? [consent] : [])
-      if (req.method() === 'POST') consent = { withdrawn_at: null, ...req.postDataJSON() }
-      else if (consent) consent = { ...consent, ...req.postDataJSON() }
-      return json(201, [])
+      // Wie der echte Dienst: die Bedingung steht in der Adresse, und die Antwort nennt die getroffenen Zeilen.
+      const old = new URL(url).searchParams.get('withdrawn_at')
+      if (req.method() === 'POST') {
+        if (consent) return json(409, { code: '23505', message: 'duplicate key' })
+        consent = { withdrawn_at: null, ...req.postDataJSON() }
+      } else if (!consent || (old && old !== (consent.withdrawn_at ? `eq.${consent.withdrawn_at}` : 'is.null'))) return json(200, [])
+      else consent = { ...consent, ...req.postDataJSON() }
+      return json(201, [consent])
     }
     if (table === 'athlete_documents') {
       if (req.method() === 'GET') return json(200, [])
@@ -244,6 +249,21 @@ test.describe('Im Profil', () => {
     await expect.poll(() => writes.filter((w) => w.table === 'sensitive_consents' && w.method === 'PATCH').length).toBeGreaterThan(0)
     expect(writes.find((w) => w.table === 'sensitive_consents' && w.method === 'PATCH')!.body).toHaveProperty('withdrawn_at')
   })
+})
+
+test('ohne Netz zugestimmt, inzwischen anderswo widerrufen: das Profil sagt es und fragt neu, erst dann geht die Zusage hoch', async ({ page }) => {
+  const writes = await fakeServer(page, { version: '2026-10-13', kind: 'self', withdrawn_at: '2026-12-01T08:00:00.123456+00:00' })
+  await seed(page, { [`kydon.sensitive.consent.v1:${USER.id}`]: JSON.stringify({ state: 'granted', version: '2026-10-13', kind: 'self', pending: true, ageConfirmed: true, email: null, at: '2026-12-20T10:00:00.000Z' }) })
+  await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  const setting = page.getByTestId('sensitive-setting')
+  await expect(setting.getByTestId('sensitive-overruled')).toBeVisible({ timeout: 20_000 })
+  await expect(setting.getByTestId('sensitive-setting-state')).toHaveAttribute('data-state', 'withdrawn')
+  expect(writes.filter((w) => w.table === 'sensitive_consents')).toEqual([])
+  await setting.getByTestId('sensitive-setting-age').check()
+  await setting.getByTestId('sensitive-grant').click()
+  await expect(setting.getByTestId('sensitive-setting-state')).toHaveAttribute('data-state', 'granted')
+  await expect(setting.getByTestId('sensitive-overruled')).toHaveCount(0)
+  await expect.poll(() => writes.filter((w) => w.table === 'sensitive_consents' && w.method === 'PATCH').map((w) => (w.body as { withdrawn_at: null }).withdrawn_at)).toContain(null)
 })
 
 test.describe('Recht und Nachweis', () => {
