@@ -7858,7 +7858,7 @@
     "fortschritte": "Progresos",
     "lagen": "Posición en grupos de comparación",
     "offen": "Aún no se puede valorar",
-    "methode": "Cada afirmación indica su base. Las bases no se combinan ni se ordenan entre sí. La posición en un grupo solo da un punto fuerte o un área de mejora cuando la norma está verificada.",
+    "methode": "Cada afirmación indica su base. Las bases no se combinan ni se ordenan entre sí. La posición en un grupo solo da un punto fuerte o un área de mejora cuando la norma está verificada. El límite para ello (cuarto superior o inferior) es un criterio de KYDON sin fuente de estudio.",
     "titel": "Puntos fuertes y áreas de mejora",
     "trainer": "Área de mejora: {{tests}}",
     "nochmal": "Vuelve a medir.",

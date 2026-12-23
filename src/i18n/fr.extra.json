@@ -7858,7 +7858,7 @@
     "fortschritte": "Progrès",
     "lagen": "Position dans des groupes de comparaison",
     "offen": "Pas encore évaluable",
-    "methode": "Chaque affirmation indique sa base. Les bases ne sont ni combinées ni classées entre elles. Une position dans un groupe ne devient un point fort ou un axe de progrès que si la norme est vérifiée.",
+    "methode": "Chaque affirmation indique sa base. Les bases ne sont ni combinées ni classées entre elles. Une position dans un groupe ne devient un point fort ou un axe de progrès que si la norme est vérifiée. La limite retenue (quart supérieur ou inférieur) est un choix de KYDON sans source scientifique.",
     "titel": "Points forts et axes de progrès",
     "trainer": "Axe de progrès : {{tests}}",
     "nochmal": "Mesure à nouveau.",

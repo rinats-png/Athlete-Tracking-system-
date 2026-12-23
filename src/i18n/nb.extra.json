@@ -7858,7 +7858,7 @@
     "fortschritte": "Framgang",
     "lagen": "Plassering i sammenligningsgrupper",
     "offen": "Kan ikke vurderes ennå",
-    "methode": "Hver påstand oppgir sitt grunnlag. Grunnlagene blandes ikke og rangeres ikke mot hverandre. En plassering i en gruppe blir bare til en styrke eller et utviklingsområde ved en kontrollert norm.",
+    "methode": "Hver påstand oppgir sitt grunnlag. Grunnlagene blandes ikke og rangeres ikke mot hverandre. En plassering i en gruppe blir bare til en styrke eller et utviklingsområde ved en kontrollert norm. Grensen for dette (øverste eller nederste fjerdedel) er en fastsettelse fra KYDON uten studiekilde.",
     "titel": "Styrker og utviklingsområder",
     "trainer": "Utviklingsområde: {{tests}}",
     "nochmal": "Mål på nytt.",

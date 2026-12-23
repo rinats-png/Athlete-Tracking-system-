@@ -7858,7 +7858,7 @@
     "fortschritte": "Fortschritte",
     "lagen": "Lage in Vergleichsgruppen",
     "offen": "Noch nicht beurteilbar",
-    "methode": "Jede Aussage nennt ihre Grundlage. Die Grundlagen werden nicht verrechnet und nicht gegeneinander gereiht. Aus der Lage in einer Gruppe folgt nur bei einer geprüften Norm eine Stärke oder Entwicklungsmöglichkeit.",
+    "methode": "Jede Aussage nennt ihre Grundlage. Die Grundlagen werden nicht verrechnet und nicht gegeneinander gereiht. Aus der Lage in einer Gruppe folgt nur bei einer geprüften Norm eine Stärke oder Entwicklungsmöglichkeit. Die Grenze dafür (oberes oder unteres Viertel) ist eine Festlegung von KYDON ohne Studienquelle.",
     "titel": "Stärken und Entwicklungsmöglichkeiten",
     "trainer": "Entwicklungsmöglichkeit: {{tests}}",
     "nochmal": "Miss noch einmal.",

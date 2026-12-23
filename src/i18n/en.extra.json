@@ -7858,7 +7858,7 @@
     "fortschritte": "Progress",
     "lagen": "Position in comparison groups",
     "offen": "Cannot be judged yet",
-    "methode": "Every statement names its basis. The bases are neither combined nor ranked against each other. A position in a group only becomes a strength or area to develop when the norm has been verified.",
+    "methode": "Every statement names its basis. The bases are neither combined nor ranked against each other. A position in a group only becomes a strength or area to develop when the norm has been verified. The boundary for this (top or bottom quarter) is a KYDON setting without a study source.",
     "titel": "Strengths and areas to develop",
     "trainer": "Area to develop: {{tests}}",
     "nochmal": "Measure again.",

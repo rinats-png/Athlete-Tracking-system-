@@ -7858,7 +7858,7 @@
     "fortschritte": "Framsteg",
     "lagen": "Placering i jämförelsegrupper",
     "offen": "Kan inte bedömas än",
-    "methode": "Varje påstående anger sin grund. Grunderna slås inte ihop och rangordnas inte mot varandra. En placering i en grupp blir bara en styrka eller ett utvecklingsområde med en granskad norm.",
+    "methode": "Varje påstående anger sin grund. Grunderna slås inte ihop och rangordnas inte mot varandra. En placering i en grupp blir bara en styrka eller ett utvecklingsområde med en granskad norm. Gränsen för detta (översta eller nedersta fjärdedelen) är en inställning från KYDON utan studiekälla.",
     "titel": "Styrkor och utvecklingsområden",
     "trainer": "Utvecklingsområde: {{tests}}",
     "nochmal": "Mät igen.",
