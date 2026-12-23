@@ -172,7 +172,7 @@ export function detectionLimit(scatter: Scatter | null, baseCount: number, step:
 }
 
 /** Ein Rest aus der Kommarechnung (2,11 − 2,10) ist keine Überschreitung. */
-const beyond = (difference: number, limit: number) => Math.abs(difference) > limit * (1 + 1e-9)
+export const beyond = (difference: number, limit: number) => Math.abs(difference) > limit * (1 + 1e-9)
 
 export interface JudgeInput {
   value: number
@@ -363,7 +363,7 @@ export function earlierComparable(results: StoredResult[], result: StoredResult)
  * Versuche an einem Tag schwanken weniger als Messungen an verschiedenen
  * Tagen; die Streuung fiele sonst zu klein aus.
  */
-function onePerDay(earlier: StoredResult[], result: StoredResult): StoredResult[] {
+export function onePerDay(earlier: StoredResult[], result: StoredResult): StoredResult[] {
   const byDay = new Map<string, StoredResult>()
   for (const r of earlier) byDay.set(dayOf(r), r)
   byDay.delete(dayOf(result))

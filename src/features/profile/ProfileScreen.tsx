@@ -100,6 +100,9 @@ export function ProfileScreen() {
   // Eingaben gehören Person und Tag; unberührt zeigen die Felder den Bestand. Ein
   // Körperfettwert gilt nur für den Tag seiner Messung.
   const owner = `${activeAthleteId}|${localDay()}`
+  // Das Profil stellt die Person selbst zur Auswahl: Suche und Liste bleiben stehen
+  // (screenKeyFor), was zur Person gehört, beginnt mit ihr neu.
+  const person = activeAthleteId
   const [weightInput, setWeightInput] = useState<{ owner: string; value: number | null } | null>(null)
   const [fatInput, setFatInput] = useState<{ owner: string; value: number | null } | null>(null)
   const todaysFat = data.biometrics.find((b) => b.measuredOn === localDay())?.bodyFatPercent ?? null
@@ -178,7 +181,7 @@ export function ProfileScreen() {
           nicht auf die Mindestbreite des Datumsfelds wachsen (R7, 200 % Text). */}
       <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
         <div className="space-y-4">
-          <Section id="profil-person">
+          <Section key={`person-${person}`} id="profil-person">
         <Panel>
           <PanelHeader title={t('profile.person')} subtitle={t('profile.personHint')} />
           <div className="space-y-4 px-4 py-4">
@@ -325,7 +328,7 @@ export function ProfileScreen() {
 
           <BodyCompositionPanel locale={locale} />
           </Section>
-          <Section id="profil-sport">
+          <Section key={`sport-${person}`} id="profil-sport">
           <SportsPanel />
 
           <GoalPanel />
@@ -451,7 +454,7 @@ export function ProfileScreen() {
             <div className="space-y-3 px-4 py-4">
               <AnalyticsConsentSetting />
               <AiConsentSetting />
-              <SensitiveConsentSetting />
+              <SensitiveConsentSetting key={person} />
               <p className="flex gap-2 text-[13px] leading-relaxed text-ink-secondary">
                 <ShieldCheck size={16} className="mt-px shrink-0 text-accent-text" aria-hidden />
                 <span>{t('profile.privacy')}</span>
