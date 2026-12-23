@@ -3,6 +3,127 @@
 Stand 23. Dezember 2026. Fachteil A geprüft an 8e611887, Verhalten (Teil B) zuerst an 214cf952. Beides nachgeprüft an 024df0fc (`cloud/s-methoden-klassen`); die Urteile unten gelten für diesen Stand. Am Produktcode wurde nichts geändert.
 Das ist eine Gegenprüfung durch eine KI. **Sie ist keine fachliche Freigabe: Die gibt nur ein Mensch.**
 
+## Dritte Prüfung
+
+Stand 23. Dezember 2026, geprüft an 15d838a9 (`cloud/b-methoden-regeln`; der Zweig steht inzwischen auf eda47cf6, der Unterschied ist nur Dokumentation) und am Nachtrag fc1f7cb1 (`cloud/s-beschwerden-loeschen`). Vier eigene Bauten, ein Arbeiter, Projekt `phone`. Am Produktcode wurde nichts geändert.
+**Auch das ist keine fachliche Freigabe: Die gibt nur ein Mensch.** Der Abgleich wurde nur gegen einen nachgebauten Server geprüft. Das ist kein Abnahmenachweis für die Synchronisation.
+
+### Urteil je Bau
+
+| Bau (`VITE_TRAINING_PLAN` / `VITE_PLAN_ADVICE`) | Übernahme in die Integration | Vor einer Auslieferung offen |
+|---|---|---|
+| `off` / `off` | ja | P3, Verfall, N5 |
+| `on` / `off` | ja | P3, Verfall, N5, dazu E1 (ungeprüfte Planvorlagen wählbar) und die Testlücke T1 |
+| `preview` / `off` (**wie die Auslieferung**) | ja | P3, Verfall, N5, Entscheid zu 17, 20 und 63 |
+| `preview` / `preview` (Prüfbau) | ja, nur intern | wird nicht ausgeliefert |
+
+**Übernahme in die Integration: ja, zusammen mit fc1f7cb1.** Ohne diesen Nachtrag nein, weil P1 und P2 dann offen sind. Das Ja gilt nicht für eine Auslieferung.
+
+### Neue Befunde
+
+| Nr. | Schwere | Befund | Stand |
+|---|---|---|---|
+| P1 | mittel | Gibt der Abgleich einem Athleten eine neue Kennung (`separate` in `sync.ts`), blieb die gemerkte Meldung an der alten. Frage und Sperre verschwanden. | mit fc1f7cb1 behoben |
+| P2 | mittel, Datenschutz | «Alle Daten löschen» und «Athlet löschen» liessen die Gesundheitsangabe in `kydon.workout.reports.v1` stehen. | mit fc1f7cb1 behoben |
+| P3 | mittel, vor der Auslieferung beheben | Tritt jemand einem Team bei und lässt den eigenen Bestand im eigenen Konto, heissen der eigene Athlet und der erste des Teams beide `athlete-1`. Die gemerkte Meldung **sperrt dann den Plan der fremden Person**. Gespeichert wird dort nichts, und die Frage erscheint dort nicht. Bestand schon vor fc1f7cb1. | offen, `test.fail` in `abnahme-p1p2` |
+| P4 | leicht | Ab der 21. Meldung eines Kontos fällt die älteste weg. Zeigt die Frage sie noch, tut ein Tipp auf die Anstrengung nichts, bis die App neu öffnet. Mit 25 künstlich angelegten Meldungen in 8 von 34 Läufen gesehen; verloren ging dabei nichts Weiteres. | offen |
+| P5 | leicht, sehr selten | Zwei Athleten mit gleichem `createdAt`, beide im selben Abgleich umbenannt: Der Nachfolger ist nicht eindeutig, die Meldungen bleiben ohne Person liegen. | offen, `test.fail` in `abnahme-p1p2` |
+| T1 | Testlücke | In `on` prüft kein Fall aus `langzeit-ui`, ob eine laufende Einheit beim richtigen Athleten bleibt. Mit einem selbst erstellten Plan wäre das auch dort möglich. | offen |
+
+### Nachprüfung von fc1f7cb1
+
+| Punkt | Ergebnis |
+|---|---|
+| Umbenennen wegen eines alten Grabsteins | bestanden, auch mit laufender Uhr und ruhender Planeinheit; Frage und Sperre bleiben |
+| Umbenennen beim Teambeitritt mit mitgenommenem Bestand | bestanden für Meldung und laufende Einheit; dieser Weg hatte bisher keinen Fall |
+| Zwei Athleten mit gleichem `createdAt` | einer umbenannt: bestanden; beide umbenannt: P5 |
+| Alles löschen, Athlet löschen | bestanden: eigene Meldungen und laufende Einheit weg, Meldungen anderer Konten bleiben |
+| Meldungen anderer Konten beim Umbenennen | Sie ziehen mit um. Das passt, solange beide Konten denselben Bestand am Gerät nutzen. |
+
+**Was übrig bleibt, hindert die Übernahme nicht, aber die Auslieferung:**
+
+- **Der Abgleich entfernt einen Athleten.** Seine Meldungen bleiben ohne Anzeige liegen. Sofort löschen wäre falsch: Verlässt jemand ein Team und kommt zurück, soll die Sperre wieder greifen.
+- **Unbeantwortete Fragen verfallen nie.** Eine Gesundheitsangabe bleibt so unbegrenzt auf dem Gerät. Nach 14 Tagen sperrt sie nichts mehr. Ein Verfall nach diesem Fenster löst beide Punkte weitgehend; der Betreiber muss ihn entscheiden.
+
+### 1. Frühere Mängel
+
+| Nr. | Stand | Eigene Gegenprobe |
+|---|---|---|
+| N1 | behoben | Nach drei Stunden bleiben Frage und Sperre: nach «Später», Schliessen, Neuladen, ohne Netz und wenn eine Uhr über der Planeinheit lief. Auch wer den Plan direkt öffnet, während gesichert wird, ist gesperrt (20-mal in `on`, je 3-mal in den anderen Bauten). Die Antwort speichert genau einmal. |
+| N2 | behoben | Einheit gelöscht oder Termin erledigt: Meldung bleibt und sperrt auch einen neuen Plan. |
+| N3, N4 | behoben | Gruppe 17 in `off`. |
+| E2 | behoben | «Schwerpunkt» erscheint ohne Empfehlungsschalter nicht. |
+| L10 | behoben | KEINE-MEDIZIN.md sagt jetzt, dass die Spalte «neu» den Wortlaut beim Änderungsschritt zeigt. |
+| N5 | unverändert offen | Haken in einer nur angesehenen Einheit: weder gespeichert noch gemerkt, von Hand und nach drei Stunden. Kein Hindernis. |
+| E1 | unverändert offen | Betrifft nur `on`. |
+
+«Verwerfen und hier starten» löscht Beschwerden auf ausdrücklichen Wunsch. Der Hinweis darüber nennt sie, sobald sie angekreuzt sind.
+Kontobindung: `beschwerdenKonto` besteht in allen Bauten. Eigenes Gegenbeispiel: Konto B legt 25 Meldungen an und beantwortet eine; die Meldung von Konto A bleibt unverändert und erscheint nach der Rückkehr wieder.
+
+### 2. Automatische Empfehlungen
+
+- 28 Adressen (nicht jede führt auf eine eigene Seite), je als Athlet und als Trainer, mit einem Plan voller schwerer Rückmeldungen nach Empfehlungswortlaut durchsucht: in `off`, `on` und `preview/off` **keine Treffer**. Die Suche findet nur Wortlaut, den sie kennt.
+- Im Code fand ich keinen weiteren Weg, der ungeprüfte Regeln auf die Person rechnet.
+- `netlify.toml` nennt `VITE_PLAN_ADVICE` nicht. Fehlt die Variable, ist es aus. `.env.example` und `scripts/pruefbau.sh` setzen sie auf `preview`: Eine Auslieferung aus einer kopierten `.env` hätte die Empfehlungen an.
+- Der Auftrag «Bau wie die Auslieferung» im Security Gate ist noch nie gelaufen.
+- Grenzfall für den Betreiber: Die Übungsdatenbank zeigt in der Auslieferung je Sportart Sätze zu Zusatzprogrammen (Handball, Ringen, Laufen). Sie geben Studien wieder und rechnen nichts auf die Person. In EMPFEHLUNGSWEGE.md fehlen sie.
+
+### 3. Methoden 17, 20 und 63
+
+In `off`, `on` und `preview/off` nicht neu wählbar: weder in der Uhr noch über Suche (elf Suchwörter), direkte Adresse (`?format=`, `?preset=`) oder Bibliothek. Laufende und gespeicherte Trainings gehen weiter, dieselben Zeiten lassen sich von Hand einstellen, Klasse und Quelle bleiben erreichbar.
+
+**Einzelbewertung gegen die Quellen** (über PubMed gelesen: Mao und Ouergui im Volltext, beide Thurlow nur als Zusammenfassung). Alle nachgeprüften Zahlen stimmen, keine Aussage geht wesentlich über die Quelle hinaus. Zu ergänzen:
+
+| Nr. | Quelle | Was fehlt oder zu stark ist |
+|---|---|---|
+| 17 | [Mao 2022](https://doi.org/10.3389/fphys.2022.986920) | Zum Aufwärmen nennt die Studie einmal 5 und einmal rund 10 Minuten; die Bewertung nennt nur 10. Niemand hatte vorher Intervall- oder systematisches Krafttraining gemacht. |
+| 20 | [Thurlow 2023](https://doi.org/10.1007/s40279-023-01853-w), [Thurlow 2024](https://doi.org/10.1007/s40279-023-01959-1) | Die Übersicht von 2023 empfiehlt höchstens 20 s Pause ausdrücklich, um die Belastung zu **erhöhen**. Unsere Vorlage liegt genau dort. Das gehört zum Risiko. |
+| 63 | [Ouergui 2020](https://doi.org/10.3390/ijerph17124506) | Die Vergleichsgruppe hatte schon vor dem Training niedrigere VO₂max-Werte. Das schwächt den Vergleich und fehlt unter «Grenzen». «Für Erwachsene nicht untersucht» gilt für diese Studie, nicht allgemein. |
+
+Die Empfehlungen (17 und 20 ja, 63 nein) bleiben vertretbar. Entscheiden muss der Betreiber.
+
+### 4. Trainingsfreiheit
+
+- German Volume Training, Cluster, Dropsets, Rest-Pause, EMOM, AMRAP, Kampfsporttimer, eigene Intervalle, eigene Pläne und eigene Gewichte sind in allen vier Bauten nutzbar.
+- **Bibliothekspläne in `on`:** Die Sperre ist **nicht neu**; sie bestand schon bei der zweiten Prüfung und folgt der harten Regel 11. Auftrag 08 Nr. 10 verlangt sie nicht, denn ein fester, selbst gewählter Plan ist keine automatische Empfehlung. Für die Auslieferung ist sie ohne Wirkung: Dort stehen 28 Pläne in der Liste; den Knopf zum Übernehmen habe ich an einem geprüft.
+- **Was der Nutzer in `on` sieht:** Unter «Fertige Pläne» stehen 12 Vorlagen statt 28 Einträge, ohne Hinweis auf die fehlenden. Die direkte Adresse sagt «Dieses Programm ist in dieser Fassung nicht eingeschaltet». Widersprüchlich ist, dass ungeprüfte Vorlagen dort wählbar bleiben (E1).
+- **Schutz unter 18:** erhalten. In beiden `preview`-Bauten öffnet die Satzbühne nicht von selbst. In `off` und `on` öffnet sie; das war schon vorher so.
+
+### 5. Geänderte Prüffälle
+
+| Datei | Einordnung |
+|---|---|
+| `coachRecommend`, `r12-ablauf-rest`, `methodenDurchfuehrung`, `methodenKlassen`, `methodenElf`, `steigerungSchalter` | berechtigt: folgen dem neuen Schalter |
+| `schutz-alter`, `schutz-warnung` | berechtigt: drei Fälle in `on` übersprungen, weil die Programmseite dort gesperrt ist; eine Gegenprobe für Erwachsene kam dazu |
+| `schutz-lauf` | neu, ohne Sprung |
+| `langzeit-ui` | Sprünge erklärbar, aber acht in `on` sind zu grob (T1) |
+| `planTorAblauf` | berechtigt: Der Plan entsteht aus der Lücke «Maxkraft», die Erwartung in `on` nennt jetzt dieselbe |
+| `abnahme-methodenklassen` (von mir, von der bauenden Sitzung geändert) | berechtigt: Fehlschläge zu Soll-Fällen, ein Vorschlag strenger geprüft |
+
+### 6. Bestand, Navigation, Offline, Zahlen
+
+Direkte Adressen, gespeicherte Trainings, Offlinebetrieb und Altbestände ab Schema 48 bestehen in allen Bauten.
+Die Summen in METHODENSTAND (84), METHODENKLASSEN (50) und ABGLEICH (84) stimmen. **Zu berichtigen:** METHODENSTAND (Zeilen 5 und 24) und ABGLEICH (Nr. 17, 20, 63) sagen, die drei hingen am Vorschauschalter. Tatsächlich ist es `VITE_PLAN_ADVICE`. Damit sind in der Auslieferung 43 der 46 «bedienbaren» Methoden neu wählbar, nicht 46.
+
+### 7. `leistungsbewertungAnsicht` («nl m4»)
+
+Sechs von sechs Wiederholungen grün, bei hoher Last (48 bis 60 s je Lauf). Den roten Lauf konnte ich nicht nachstellen, seine Ursache ist **nicht nachgewiesen**. Kein Hinweis auf einen Fehler in der App. Möglich ist die Prüfung selbst: Sie misst Text und Breite sofort nach dem Klick, ohne zu warten.
+
+### Läufe
+
+| Bau | Themenlauf an 15d838a9 (23 Dateien) | Nachtrag an fc1f7cb1 |
+|---|---|---|
+| `preview` / `preview` | 339 bestanden, 62 übersprungen | 30 bestanden, 1 rot |
+| `preview` / `off` | 332 bestanden, 69 übersprungen | 31 bestanden |
+| `on` / `off` | 311 bestanden, 90 übersprungen | 30 bestanden, 1 rot |
+| `off` / `off` | 344 bestanden, 57 übersprungen | 31 bestanden |
+
+Beide roten Läufe sind derselbe eigene Fall mit 25 Meldungen und zeigen P4. Danach öffnet der Fall die App vor der Antwort neu und besteht (`on` 20-mal, sonst je 3-mal). «Bestanden» schliesst die mit `test.fail` markierten Fälle P3 und P5 ein.
+
+### In der dritten Prüfung nicht geprüft
+
+Echter Server und echte Konten, echtes iPhone, WebKit, Muttersprachler für die neuen Texte, der volle Themenlauf auf fc1f7cb1 (dort nur die Fälle zu Beschwerden und die eigenen).
+
 ## Zweite Prüfung
 
 Stand 23. Dezember 2026, geprüft an 9722019a (`cloud/s-methoden-klassen`), mit eigenen Bauten `off`, `on` und `preview`. Am Produktcode wurde nichts geändert. Die Abschnitte weiter unten beschreiben die erste Prüfung an 024df0fc.
