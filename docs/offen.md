@@ -18,6 +18,7 @@ Nachgeprüft an `f429ba7b`: Die falsche Zuordnung nach einer Löschung und die l
 | Rund 16 lesende Anfragen mit ungültigem Token an die Produktion durch einen Prüffehler (23.12., 13:59 bis etwa 14:05 UTC); Notiz am Ende von `FREMDPRUEFUNG-P0.md` | Betreiber, zur Kenntnis |
 | Kontolöschung in der neuen App: B1 (L3) an `cef1adaa` behoben und am lokalen Stapel nachgeprüft. Leicht offen: zweimal einschalten nötig, Hinweis «ausgeschaltet» bleibt stehen, Teambeitritt schaltet ohne Warnung ein | Entwicklung |
 | Neuer Abgleich (`f3713e50`, `20892101`): Gibt er der eigenen Person eine neue Kennung, gilt sie im Fenster als gelöscht, und Eingaben gehen bis «Weiter» in eine Sicherung (U1) | Entwicklung |
+| Fassungswechsel (`b27c19ad`): Merkt sich der Browser ein 404 ein Jahr lang, kommt die neue Fassung nicht an und «Neu laden» hilft einem Bildschirm nicht (V5, V8) | Entwicklung |
 | Löschschutz in der App (`bd1799c1`): Bricht das Löschen beim Entfernen der Dateien ab, leert «Konto weiter nutzen» das Gerät (D1); Vermerk sofort nach dem Löschen setzen. Leicht: «Bitte lösche noch einmal» bleibt stehen (D2) | Entwicklung |
 | Vermerk `data_deleted` fällt erst mit Migration B («Konto weiter nutzen», nur auf dem Server); bis dahin auf jedem neuen Gerät Abgleich von Hand einschalten (B3b) | Entwicklung |
 | Abgleich: Y2, Y4, Y5, Y7, Y8, Y9 und fünf unbemerkte Fehlerarten: Nachprüfung am genannten Endstand steht aus. Nachladen: N1, N5 an `ce0cedd7` behoben | Entwicklung |

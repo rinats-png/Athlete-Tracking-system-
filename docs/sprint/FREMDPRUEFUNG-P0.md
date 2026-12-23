@@ -848,6 +848,38 @@ da, die Zahl der Prüffälle geht auf (5796). Typprüfung sauber. Lauf: 71 grün
 Nicht gelaufen: übrige Fälle, echter Stapel. Nur gelesen: Ist die Einheit schon erledigt und nimmt der Bestand danach das
 Training nicht an, bleibt sie liegen und hängt die Beschwerden beim nächsten Versuch ein zweites Mal an (`saveForgotten.ts`).
 
+## Fassungswechsel und leere App (`cloud/b-nachladen-klein` `b27c19ad`): noch nicht
+
+Echter Chromium mit eigenem Server, Platzhalter-Baue; «alt» ist auch ein Bau aus `main` `fcb5f5c8`. Nicht geprüft: iPhone,
+Firefox, installierte App, der echte Auslieferungsdienst.
+
+**V5/V8, mittel, neu durch das 404:** `_headers` gibt allem unter `/assets/` ein Jahr (`immutable`). Gilt das auch für das 404,
+merkt sich der Browser «gibt es nicht». `sw-vorrat.js` und `bausteine.ts` (`frisch`) holen nur bei HTML am Zwischenspeicher
+vorbei, nicht bei 404.
+
+- V5: Fehlt beim Holen eine Datei und ist danach wieder da, kommt die neue Fassung nicht an (4 Versuche mit Neuladen). Die alte
+  läuft weiter, nichts geht verloren. Trägt die Datei auch in der nächsten Fassung denselben Namen, bliebe auch die aus (gelesen).
+- V8: Ohne Service Worker (erster Besuch) bleibt ein Bildschirm bei der Fehleransicht, «Neu laden» hilft nicht (2 von 2). Mit der
+  Startseite statt 404 half es.
+- Gegenprobe ohne die Haltbarkeit: beide grün.
+- Offen ist, ob der Dienst die Frist auf ein 404 legt. Der Prüfserver des Projekts tut es; ein [Forumsbeitrag](https://answers.netlify.com/t/set-headers-depending-on-http-status/4518)
+  sagt es für `/assets/`, die amtliche Beschreibung schweigt. Unabhängig davon behebbar: bei jeder schlechten Antwort einmal
+  mit `cache: 'reload'` holen.
+
+**Fragen:**
+
+- *Leer oder Messungen weg?* Nicht gesehen. Umstieg aus `fcb5f5c8` mit Netzausfall an fünf Zeitpunkten (V7): App da, Bestand und Probewert
+  erhalten. Kein geänderter Weg löscht Gerätedaten.
+- *Heilt ein leeres Gerät?* Ja (V4): aus `fcb5f5c8` nach zweimaligem Neuladen von Hand mit Netz.
+- *Neuladen ohne Netz beim Wechsel (V6):* nachgestellt, 12 Wechsel. In 2 war die Seite höchstens etwa eine Sekunde leer und kam von selbst
+  wieder. Gegenprobe mit der alten `theme-init.js`: 2 von 9 blieben leer, bis man noch einmal lud.
+- *Endlosschleife?* Keine gefunden: ein eigenes Neuladen je Minute, danach nur bei einer Übernahme durch einen neuen Service Worker.
+- *Geänderte Prüffälle:* V2 und `nachladen-vorrat` begründet. `auslieferung.spec.ts` verdeckt V5/V8: Die Zeile zur Haltbarkeit fiel
+  weg statt umgestellt zu werden.
+- *404 bei Adressen, die keine Dateien sind?* Ja, bei allem unter `/assets/`; die App hat dort keinen Bildschirm, andere Adressen
+  liefern weiter die Startseite. Vorhandene Dateien gehen vor.
+- *Speicherreserve:* gelesen, kein Fund. 46 Fälle der betroffenen Dateien grün, 1 übersprungen.
+
 ## Notiz für den Betreiber: Anfragen an die Produktion am 23.12.2026
 
 Ein Fehler dieser Prüfung. Zwei alte Baue mit der echten Serveradresse liefen in einem eigenen Browsergerüst ohne
