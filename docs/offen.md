@@ -123,7 +123,7 @@ Gebaut, nicht unabhängig abgenommen: fehlende Felder des Referenzschemas samt B
 | Zeilen nur mit Mittelwert und Streuung bleiben ohne Vergleich (sonst gerechnetes Perzentil) | Fachentscheidung |
 ## Stand 22.12. — Rolle «Beides» (AP-11)
 
-Gebaut, nicht abgenommen; Migrationen `20261222120000_account_both.sql` und `20261222140000_personal_profile.sql` am lokalen Stack geprüft, produktiv nicht eingespielt. Offene Entscheidungen (Teambestand, Einwilligung, Datenschutzerklärung, Stufen): [sprint/OFFEN-ROLLE.md](sprint/OFFEN-ROLLE.md).
+Gebaut, nicht abgenommen; Migrationen `20261222120000_account_both.sql` und `20261223100000_personal_profile.sql` am lokalen Stack geprüft, produktiv nicht eingespielt. Offene Entscheidungen (Teambestand, Einwilligung, Datenschutzerklärung, Stufen): [sprint/OFFEN-ROLLE.md](sprint/OFFEN-ROLLE.md).
 ## Stand 22.12. — Messverfahren je Ergebnis (Umbau, P1)
 
 Gebaut: Sprung, Sprint/Agilität und gemessene VO₂max fragen nach dem Messverfahren (`METHOD_CHOICES` in `src/data/protocolV1.ts`), ohne Vorgabe; Bestwert, Veränderung, Verlauf, Gruppenmedian und Vergleich trennen danach. Ohne Angabe = unbekannt, nachtragbar unter «Wert korrigieren». Kein Schemawechsel: das Feld `protocol.method` gab es schon. Offen:

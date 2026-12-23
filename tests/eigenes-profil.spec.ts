@@ -91,7 +91,7 @@ test.describe('Dateien von anderen', () => {
 })
 
 test('Migration: persönliche Tabellen kennen den Teamzugriff nicht', () => {
-  const text = readFileSync('supabase/migrations/20261222140000_personal_profile.sql', 'utf8').replace(/--.*$/gm, '')
+  const text = readFileSync('supabase/migrations/20261223100000_personal_profile.sql', 'utf8').replace(/--.*$/gm, '')
   for (const t of ['personal_documents', 'personal_series', 'personal_sync_revisions', 'moved_profiles', 'sensitive_consent_scopes']) {
     expect(text).toMatch(new RegExp(`alter table public\\.${t}\\s+enable row level security`))
   }

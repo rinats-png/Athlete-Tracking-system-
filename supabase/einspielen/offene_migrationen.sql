@@ -11,7 +11,7 @@
 --   20261222110000_new_user_identity.sql
 --   20261222120000_account_both.sql
 --   20261222130000_consent_cleared.sql
---   20261222140000_personal_profile.sql
+--   20261223100000_personal_profile.sql
 --
 -- EINMAL ausführen. Alles läuft in EINER Transaktion: schlägt ein Schritt
 -- fehl, wird nichts übernommen — dann die Fehlermeldung weitergeben, nicht
@@ -580,7 +580,7 @@ alter table public.sensitive_consents
 comment on column public.sensitive_consents.cleared_withdrawal is
   'Der Widerruf (Wert von withdrawn_at), für den die App den eigenen Bestand von gesundheitsnahen Angaben geräumt hat.';
 
--- ########## 20261222140000_personal_profile.sql ##########
+-- ########## 20261223100000_personal_profile.sql ##########
 
 -- =============================================================================
 -- Eigenes Profil getrennt vom Teambestand (22.12.2026)

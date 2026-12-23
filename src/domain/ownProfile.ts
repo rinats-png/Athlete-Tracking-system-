@@ -7,7 +7,7 @@ import { isBlankPlaceholder } from '@/lib/store/placeholder'
  *
  * Seine Kennung beginnt mit `own-`. Daran erkennt es jede Stelle, ohne auf
  * Namen oder Rolle zu sehen; der Server nimmt sie im Teambestand nicht an und
- * im persönlichen Bestand keine andere (20261222140000_personal_profile.sql).
+ * im persönlichen Bestand keine andere (20261223100000_personal_profile.sql).
  */
 
 const OWN_ID = /^own-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/

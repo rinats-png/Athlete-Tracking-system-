@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { anfrage, ausfuehren, dokumente, festhalten, konto, reihen, rpc, sql, zaehler, type Antwort, type Konto } from './stack'
 
 /**
- * Eigenes Profil getrennt vom Teambestand (20261222140000_personal_profile.sql),
+ * Eigenes Profil getrennt vom Teambestand (20261223100000_personal_profile.sql),
  * am echten lokalen Stack über die öffentliche Schnittstelle. Entwurf:
  * docs/sprint/ROLLE-BEIDES-ENTWURF.md.
  */
