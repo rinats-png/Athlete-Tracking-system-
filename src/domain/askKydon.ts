@@ -1,3 +1,4 @@
+import { resultDay } from '@/domain/diary'
 import { ratingContextOf } from '@/domain/rating'
 import { judgedChange } from '@/domain/performanceAssessment'
 import { confidenceScore } from '@/domain/analytics'
@@ -6,10 +7,8 @@ import { overdueTests, type ReminderSettings } from '@/domain/reminders'
 import { athleteToday, dataConfidence, recentChanges, type ConfidenceLevel } from '@/domain/performanceView'
 import { getTest } from '@/data/testCatalog'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
-import { latestComparable, incomparableReason } from '@/domain/protocolMatch'
+import { latestComparable, incomparableReason, protocolKey } from '@/domain/protocolMatch'
 import { comparableByProtocol } from '@/domain/protocolRevision'
-import { statedMethod } from '@/domain/protocolMatch'
-import { variantKeyOf } from '@/domain/testVariants'
 import { isPendingAxis } from '@/data/profileAxes'
 
 /**
@@ -66,7 +65,7 @@ export interface AskInput {
 }
 
 const fact = (key: string, params: Record<string, FactValue> = {}): Fact => ({ key, params })
-const day = (iso: string) => iso.slice(0, 10)
+const day = resultDay
 
 /** Tests, zu denen es mindestens eine bewertete Messung gibt — die Auswahl für Fragen mit Test. */
 export function askableTests(results: StoredResult[]): string[] {
@@ -99,14 +98,17 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
       // Ohne Vergleichbarkeit hilft keine zweite Messung: der Grund steht da.
       const reason = incomparableReason(last)
       if (reason) return base([...facts, fact('notComparable', { value: last.score as number, unit, day: day(last.performedAt), reason })], `/verlauf/test/${slug}`)
-      const unknown = s.filter((r) => incomparableReason(r) != null).length
-      const others = (n: number) => [...(n - unknown > 0 ? [fact('otherProtocol', { n: n - unknown })] : []), ...(unknown > 0 ? [fact('incomparable', { n: unknown })] : [])]
-      if (s.length === 1) return base([...facts, fact('single', { value: last.score as number, unit, day: day(last.performedAt) })], `/verlauf/test/${slug}`)
-      if (same.length === 1) return base([...facts, fact('single', { value: last.score as number, unit, day: day(last.performedAt) }), ...others(s.length - 1)], `/verlauf/test/${slug}`)
+      // «Einzige», «erste», «letzte» nur, wenn keine weitere Messung danebensteht.
+      const partial = same.length < s.length || without > 0
+      const others = otherFacts(s, same.length)
+      if (same.length === 1) {
+        const key = s.length > 1 || without > 0 ? 'singleComparable' : 'single'
+        return base([...facts, fact(key, { value: last.score as number, unit, day: day(last.performedAt) }), ...others], `/verlauf/test/${slug}`)
+      }
       const rep = judgedChange(results, last, ratingContextOf(athlete.profile))
-      facts.push(fact('firstLast', { first: first.score as number, last: last.score as number, unit, firstDay: day(first.performedAt), lastDay: day(last.performedAt) }))
+      facts.push(fact(partial ? 'firstLastComparable' : 'firstLast', { first: first.score as number, last: last.score as number, unit, firstDay: day(first.performedAt), lastDay: day(last.performedAt) }))
       facts.push(...verdictFacts(slug, rep))
-      facts.push(...others(s.length - same.length))
+      facts.push(...others)
       return base(facts, `/verlauf/test/${slug}`)
     }
     case 'changed': {
@@ -130,8 +132,13 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
       const reason = incomparableReason(last)
       if (reason) return base([fact('notComparable', { value: last.score as number, unit: getTest(slug)?.primaryUnit ?? '', day: day(last.performedAt), reason })], `/verlauf/test/${slug}`)
       const rep = judgedChange(results, last, ratingContextOf(athlete.profile))
-      if (rep.verdict === 'first') return base([rep.otherProtocol > 0 ? fact('otherProtocol', { n: rep.otherProtocol }) : fact('first')], `/verlauf/test/${slug}`)
-      if (rep.verdict === 'unknown_error') return base([fact('errorUnknown', { points: rep.points }), fact('change', changeNumbers(slug, rep))], `/verlauf/test/${slug}`)
+      if (rep.verdict === 'first') {
+        // Nur dieselbe Trennung wie bei der Entwicklung: andere Bedingungen oder fehlende Angabe.
+        const same = comparableResults(results, slug, undefined, last).length
+        const others = otherFacts(s, same)
+        return base(others.length ? [fact('singleComparable', { value: last.score as number, unit: getTest(slug)?.primaryUnit ?? '', day: day(last.performedAt) }), ...others] : [fact('first')], `/verlauf/test/${slug}`)
+      }
+      if (rep.verdict === 'unknown_error') return base([...verdictFacts(slug, rep, true), fact('change', changeNumbers(slug, rep))], `/verlauf/test/${slug}`)
       if (rep.verdict === 'within_noise') {
         return base(
           [
@@ -158,19 +165,26 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
       return base(nothing ? [facts[0], fact('nothingMissing')] : facts, '/performance', false)
     }
     case 'methods': {
-      const differing: Fact[] = []
+      const notes: Fact[] = []
       let checked = 0
+      let differing = 0
       for (const slugOf of askableTests(results)) {
         const s = series(results, slugOf)
         if (s.length < 2) continue
         checked++
-        const combos = new Set(s.map((r) => [statedMethod(r) ?? '', variantKeyOf(r).replaceAll('/', '') && variantKeyOf(r), r.context.surface, r.context.equipment].join('|')))
-        const known = [...combos].filter((c) => c.replace(/\|/g, '') !== '')
-        if (known.length > 1) differing.push(fact('methodsDiffer', { slug: slugOf, n: known.length }))
+        // Dieselbe Regel wie beim Vergleich selbst; dazu Gerät und Untergrund, soweit erfasst.
+        const usable = s.filter((r) => incomparableReason(r) == null)
+        const protocols = new Set(usable.map(protocolKey)).size
+        const places = new Set(usable.map((r) => [r.context.surface, r.context.equipment].join('|')).filter((c) => c !== '|')).size
+        const n = Math.max(protocols, places)
+        if (n > 1) notes.push(fact('methodsDiffer', { slug: slugOf, n }))
+        const rest = s.filter((r) => incomparableReason(r) != null)
+        if (rest.length > 0) notes.push(fact('methodsIncomplete', { slug: slugOf, n: rest.length, reason: incomparableReason(rest.at(-1)!)! }))
+        if (n > 1 || rest.length > 0) differing++
       }
       if (checked === 0) return base([fact('noRepeats')], '/verlauf', true)
-      if (differing.length === 0) return base([fact('allComparable', { count: checked })], '/verlauf')
-      return base(differing, '/verlauf')
+      if (differing === 0) return base([fact('allComparable', { count: checked })], '/verlauf')
+      return base(notes, '/verlauf')
     }
     case 'confidence': {
       const conf = dataConfidence(results, asOf, athlete.profile)
@@ -192,11 +206,22 @@ export function changeNumbers(slug: string, report: ChangeReport): { amount: num
   return { amount: r2(report.difference), limit: r2(report.detectable), unit: getTest(slug)?.primaryUnit ?? '' }
 }
 
-function verdictFacts(slug: string, report: ChangeReport): Fact[] {
+/** Messungen der Reihe, die nicht mitverglichen sind, getrennt nach dem Grund. */
+function otherFacts(series: StoredResult[], compared: number): Fact[] {
+  const unknown = series.filter((r) => incomparableReason(r) != null).length
+  const other = series.length - compared - unknown
+  return [...(other > 0 ? [fact('otherProtocol', { n: other })] : []), ...(unknown > 0 ? [fact('incomparable', { n: unknown })] : [])]
+}
+
+function verdictFacts(slug: string, report: ChangeReport, long = false): Fact[] {
   const { verdict } = report
   const numbers = changeNumbers(slug, report)
   if (verdict === 'better' || verdict === 'worse') return [fact('verdict', { verdict, ...numbers })]
   if (verdict === 'within_noise') return [fact('verdictNoise', numbers)]
-  if (verdict === 'unknown_error') return [fact('verdictUnknown', { amount: numbers.amount, unit: numbers.unit })]
+  if (verdict === 'unknown_error') {
+    // Anderes Gerät oder alles an einem Tag: nicht die Schwankung ist der Grund.
+    if (report.reason === 'equipment' || report.reason === 'same_day') return [fact(`noVerdict_${report.reason}`)]
+    return [long ? fact('errorUnknown', { points: report.points }) : fact('verdictUnknown', { amount: numbers.amount, unit: numbers.unit })]
+  }
   return []
 }

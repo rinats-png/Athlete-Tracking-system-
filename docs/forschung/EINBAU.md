@@ -408,3 +408,11 @@ auf dem Ergometer, 10RM, Marathon u. a.) stehen je Test in [TESTSTATUS.md](TESTS
 - Mehrere Sportarten in einer Gruppe: nur als Orientierung und mit verlangtem Niveau, sonst schlägt `tests/references.spec.ts` an.
 - `tests/umbau-sperren.spec.ts` und `tests/bewertungsengine.spec.ts` erfassen neue Einträge selbst; nicht abschwächen.
 - Kiosk und Gruppenaufnahme speichern keine Protokollfassung. Vergleiche, die eine Fassung verlangen, erscheinen dort nicht.
+
+## Mängel der Gegenprüfung, 23.12.2026 (`docs/forschung/gegenpruefung-referenzen-2.md` auf `cloud/b-lueckenquellen`)
+
+- **Judogi-Klimmzug:** zurückgehalten. Die Quelle zählt bei grösster Ellbogenbeugung, die App mit dem Kinn über der Griffhöhe.
+- **5 × 5 m:** Vergleich nur mit der neuen Variante «beide Füsse über die Linie, in der Halle». Messungen ohne diese Angabe bekommen keinen Vergleich.
+- **Griffkraft stehend (Pratt):** ohne Viertelwort, wieder Orientierung mit belegtem Bereich. Der Methodenteil nennt das LMS-Modell für die Kurven und sagt nicht, wie Tabelle 2 entstand.
+- **FMS:** Vergleichswerte für Frauen entfernt, beide Quellen nennen keine Altersspanne.
+- **Tomkinson:** Am Vergleich steht jetzt, dass die Einzelwerte simuliert sind.

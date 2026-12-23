@@ -9,6 +9,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { answer, askableTests, QUESTIONS, type Fact, type QuestionKey } from '@/domain/askKydon'
 import { getTest } from '@/data/testCatalog'
 import { pick } from '@/i18n/pick'
+import { formatAmount, formatDate } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { PhraseButton } from '@/components/PhraseButton'
 
@@ -34,13 +35,23 @@ export function AskScreen() {
   const name = (s: string) => pick(getTest(s)?.name, locale) ?? s
 
   const text = (f: Fact): string => {
-    const p: Record<string, unknown> = { ...f.params }
+    // Zahlen und Tage in der Schreibweise der Sprache; die Fakten selbst bleiben roh.
+    const p: Record<string, unknown> = Object.fromEntries(
+      Object.entries(f.params).map(([k, v]) => [
+        k,
+        typeof v === 'number' && ['value', 'first', 'last', 'amount', 'limit'].includes(k)
+          ? formatAmount(v, locale)
+          : typeof v === 'string' && ['day', 'firstDay', 'lastDay', 'last'].includes(k)
+            ? formatDate(v, locale)
+            : v,
+      ]),
+    )
     if (typeof p.slug === 'string') p.name = name(p.slug)
     let key = `ask.fact.${f.key}`
     if (f.key === 'verdict' || f.key === 'changed') key = `ask.fact.${f.key}_${String(p.verdict)}`
     if (f.key === 'level') return t('ask.fact.level', { level: t(`performance.level.${String(p.level)}`) })
     if (f.key === 'component') p.name = t(`ask.comp.${String(p.name)}`)
-    if (f.key === 'notComparable') p.reason = t(String(p.reason))
+    if (f.key === 'notComparable' || f.key === 'methodsIncomplete') p.reason = t(String(p.reason))
     return t(key, p)
   }
 
@@ -67,9 +78,9 @@ export function AskScreen() {
           {tests.length === 0 ? (
             <p className="text-[13px] text-ink-secondary">{t('ask.noTests')}</p>
           ) : (
-            <label className="flex flex-wrap items-center gap-2 text-[13px]">
+            <label className="flex min-w-0 flex-wrap items-center gap-2 text-[13px]">
               <span className="text-ink-secondary">{t('ask.chooseTest')}</span>
-              <select data-testid="ask-test" value={testSlug ?? ''} onChange={(e) => setSlug(e.target.value)} className="min-h-11 rounded-md border border-line bg-surface px-3">
+              <select data-testid="ask-test" value={testSlug ?? ''} onChange={(e) => setSlug(e.target.value)} className="min-h-11 min-w-0 max-w-full rounded-md border border-line bg-surface px-3">
                 {tests.map((s) => (
                   <option key={s} value={s}>
                     {name(s)}
