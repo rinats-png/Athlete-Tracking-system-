@@ -62,3 +62,15 @@ Die eigenen Fälle liefen auch auf `3d3ff24c`: B10 dort rot, Einheit aus B15 dor
 
 Echter Abgleich (nur nachgebauter Server), echte Geräte, andere Browser, volle Prüfreihe, Bau mit Empfehlungen, `npm run security`,
 eigene Fälle im Bau ohne Vorschau, muttersprachliche Durchsicht.
+
+---
+
+# Nachprüfung B15: `59dd37a1`
+
+- **B15 behoben: ja.** Der Punkt merkt die Startzeit mitgezogener Einheiten; genau diese kehren zurück. Der Fall E5 war vorher rot und ist ohne `test.fail` grün.
+- **Gegenfälle (neu):** Eine Einheit, die X erst nach dem Einspielen begonnen hat, bleibt bei X (E7). Eine ruhende Einheit darunter kehrt mit zurück (E8).
+- **Übernahme: ja, technisch.** Keine fachliche Freigabe und keine Abnahme.
+- **Auslieferung: nein.** Es fehlen der Nachweis mit echtem Abgleich und die Durchsicht durch Menschen; B16 ist beim Betreiber.
+- **Läufe** (`phone`, Vorschaubau, `VITE_PLAN_ADVICE=off`): `pruefung-beschwerden-b10-b14`, `beschwerdenLoeschen`, `beschwerdenKonto`, `schutz-beschwerden` 40 bestanden;
+  `pruefung-beschwerden-31-32` 50 bestanden; «Eine Sicherung zurückspielen» aus `sync-konflikte` 5 bestanden. Typprüfung ohne Befund.
+  Die übrigen Sync-Dateien und der Bau ohne Vorschau liefen nur auf `9a782573`; die Änderung betrifft allein das Zurückspielen und Zurücknehmen.

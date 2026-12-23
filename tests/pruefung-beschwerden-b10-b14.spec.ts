@@ -114,3 +114,21 @@ test('E5 Laufende Einheit der leeren eigenen Person mit Satz, Sicherung ohne eig
   const end = (await read(page, ACT))?.athleteId
   expect(end).toBe('athlete-1')
 })
+const laufend = (id: string, at: string, vor: number, extra: Any = {}): Any => { const t = Date.now() - 6e4; return { v: 1, kind: 'plan', title: 'Radtag', path: `/plan/heute?s=s-rad&d=${day(0)}`, startedAt: t - vor, lastActiveAt: t, pausedAt: null, pausedMs: 0, restEnd: null, athleteId: id, athleteCreatedAt: at, data: { sets: [{ part: 0, exerciseId: null, name: 'Kreuzheben', set: 1, reps: 5, weightKg: 100, rir: 2 }] }, ...extra } }
+test('E7 Einheit, die X erst nach dem Einspielen begonnen hat, bleibt beim Zurücknehmen bei X', async ({ page }) => {
+  const s = await start(page)
+  await put(page, ACT, laufend('athlete-1', OWN, 9e5))
+  await restore(page, s, [person('athlete-x', 'X')])
+  await put(page, ACT, laufend('athlete-x', AT, 3e5))
+  await undo(page)
+  expect((await read(page, ACT))?.athleteId).toBe('athlete-x')
+})
+test('E8 Ruht unter der laufenden Einheit eine zweite, kehren beide zurück', async ({ page }) => {
+  const s = await start(page)
+  await put(page, ACT, laufend('athlete-1', OWN, 3e5, { parent: laufend('athlete-1', OWN, 9e5) }))
+  await restore(page, s, [person('athlete-x', 'X')])
+  const who = async () => { const w = await read(page, ACT); return [w?.athleteId, w?.parent?.athleteId] }
+  expect(await who()).toEqual(['athlete-x', 'athlete-x'])
+  await undo(page)
+  expect(await who()).toEqual(['athlete-1', 'athlete-1'])
+})
