@@ -99,8 +99,11 @@ test('drei Fenster: erst wenn auch das letzte Bea nicht mehr zeigt, wird ihre Ei
   expect((await active(page))?.athleteId, 'das erste Fenster zeigt sie noch').toBe('bea')
   expect(await copies(page)).toEqual([])
   await page.close()
-  for (const other of others) await other.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
-  await expect.poll(() => active(others[0]), { timeout: 15_000 }).toBeNull()
+  // Ein geschlossenes Fenster gibt seine Sperre erst einen Augenblick später frei; ohne Anstoss sieht die App einmal je Minute nach.
+  await expect.poll(async () => {
+    for (const other of others) await other.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
+    return active(others[0])
+  }, { timeout: 15_000 }).toBeNull()
   await others[0].waitForTimeout(2_000)
   expect(await copies(others[0])).toEqual([['Bea']])
 })
