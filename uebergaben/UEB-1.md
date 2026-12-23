@@ -43,7 +43,7 @@ Alles auf cloud/b-lueckenquellen 00419a93, Ordner docs/forschung/:
 
 ## Nächster Schritt
 
-1. b-texte-pflicht 8aa01fb2: Zuwachs ab bcc6760f lesen (enthält basis-12 und K3-1). Mindestlast, beide Gründe, kein Ziel; neu «kein Pmax über 100 W/kg»: Herkunft und Kennzeichnung prüfen. Die Mindestlast stammt von der vorigen Sitzung, bitte unabhängig beurteilen. a11y-axe und Reflow vollständig. Laut Korrekturen 470 betroffene Fälle grün, voller Lauf offen.
+1. b-texte-pflicht 8aa01fb2: Zuwachs ab bcc6760f lesen (enthält basis-12 und K3-1). Mindestlast, beide Gründe, kein Ziel; neu «kein Pmax über 100 W/kg»: keine Studie, KYDON-Festlegung laut Kommentar in fieldPhysiology.ts (Stand a38753af, seit 8aa01fb2 nur Kommentar und Doku); Wahl beurteilen. Die Mindestlast stammt von der vorigen Sitzung, bitte unabhängig beurteilen. a11y-axe und Reflow vollständig. Laut Korrekturen 470 betroffene Fälle grün, voller Lauf offen.
 2. b-belegzuordnung 6ccddaa2 (BEL-1), Bitte von Wissenschaft 2: je Sprache sechs Texte in src/data/library/i18n/<lang>/index.json, von mir NICHT gelesen. Hinweise (evidence_note) zu MR_K6, MR_TS19, MR_TS22, MR_K2, MR_TS8, dazu bei MR_K6 der Abstand der letzten schweren Einheit mit «(KYDON-Festlegung)». Deutsch: src/data/library/programIndex.json. Der spanische Satz zu K8 ist drin.
 
 Wartet auf andere:
