@@ -851,4 +851,6 @@ Nachgerechnet und behoben auf `cloud/b-formelabgleich`: [sprint/FORMELBEFUNDE-NE
 | Alte Gruppenergebnisse ohne Last, Bahnlänge oder Radzeit gelten als unbekannt: sichtbar und nachtragbar, aber kein Vergleich, Urteil oder Rang | **entschieden 23.12.**; Gegenprüfung |
 | Strecke bei Tragetest, Schlitten, Treppe und Marsch: **entschieden 23.12.**, bei neuen Messungen Pflicht; gebaut auf `cloud/b-texte-pflicht` | Gegenprüfung (Wissenschaft 1) |
 | Gegenprüfung von `cloud/b-formelrest`: [neun Punkte ja, zwei nein](sprint/GEGENPRUEFUNG-FORMELREST.md) (Ausreisser bei Referenzwiederholungen, Gewicht in der Vorschau ab UTC+12) | Behebung durch den Bauenden |
+| Gegenprüfung von `cloud/b-formelfehler` (N1 bis N11): [zwei Reste](sprint/GEGENPRUEFUNG-FORMELFEHLER.md), Altwerte bei Höhenmetern und «Spitzenkraft» in der Eingabe | Behebung durch Schutzregeln |
+| Stichprobe der Rechenwege, Teil 1: [zwei neue Befunde](sprint/STICHPROBE-RECHENWEGE.md), Trend bei mehreren Messungen am selben Tag und Wirkung einer Entscheidung bei gleichen Werten davor | Zuteilung durch die Koordination |
 | Schranke 0,7 bei der Schwimmschwelle und Lasthinweis beim Sprungprofil sind Festlegungen von KYDON | Fachprüfung |
