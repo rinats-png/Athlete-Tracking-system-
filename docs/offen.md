@@ -5,9 +5,9 @@ Wird am Ende jeder Antwort in einer Zeile pro Punkt wiederholt und hier
 nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 `docs/entscheidungen.md`.
 
-Stand: 22. Dezember 2026
+Stand: 23. Dezember 2026
 
-## Stand 23.12., 05:30 — Nachtlauf
+## Stand 23.12., 07:00 — Nachtlauf ([Bericht](sprint/berichte/2026-12-23_0700.md))
 
 Übernommen nach Gegenlesen durch Unbeteiligte: Kaltstart ohne Warten auf das Zusatzwörterbuch, Übungstexte ohne medizinisch klingende Aussagen (Fundliste `docs/sprint/KEINE-MEDIZIN.md`), Kontrast im Einstieg, Sperre gegen den zweiten Tipp auf «Eintragen», zehn korrigierte Formeln (sechs unabhängige Prüfrunden, `docs/forschung/formeln/GEGENPRUEFUNG-1.md`). Dazu das Referenzpaket (e6b2735e): 26 statt 9 Tests mit Fremdvergleich (17 Median oder Mittelwert, 9 Orientierung), keiner mit Einstufung. Nichts davon ist abgenommen.
 
@@ -17,10 +17,15 @@ Stand: 22. Dezember 2026
 | Kaltstart: Athlet rund 3,0 s, Englisch 3,1 s, Trainer 4,1 s, Französisch 4,0 s (Ziel 3,2 s); nur rund 12 KiB Luft im Startpaket | Sitzung Training |
 | Firefox und WebKit (GitHub, `cloud/browserlauf`): Die rund 90 roten Abgleichsfälle in WebKit lagen am Prüfwerkzeug: Anfragen einer Seite unter dem Service Worker gehen dort an der Nachbildung des Servers vorbei. Ohne ihn grün, bis auf bekannte Mängel. **Offen:** In 3 von 15 Versuchen richtet sich der Service Worker in WebKit (Linux) nicht zu Ende ein; die App läuft dann, aber nicht ohne Netz. Ob Safari das auch tut, zeigt nur ein echtes iPhone | Betreiber (Gerät), Koordination |
 | **Voller Gerätespeicher:** Eingaben waren nach dem Neustart weg, auch schon in der ausgelieferten App (bis aufs letzte Zeichen voll, oder zwei offene Fenster). Behoben auf `cloud/umbau-speicherrand` | zweite Gegenprüfung (Sitzung Design) |
-| **VA-1, Videoauswertung (Vorschau):** konnte nach wenigen Bildern aufhören und als fertig gelten. Behoben auf `cloud/umbau-videostart` | Sitzung Abnahme |
+| **Videoauswertung (VA-1, VA-2, Vorschau):** hörte nach wenigen Bildern auf; bei Ausfall der Erkennung galt das Video als unlesbar. Behoben, in Chromium unabhängig bestätigt, in `cloud/kandidat-2312` | volle Suite auf dem Kandidaten |
+| **C2, Abgleich:** Geht die Uhr eines Geräts nach, trifft «Endgültig löschen» auch neue Befunde. Vor der Auslieferung zu beheben, `cloud/p0-uhrzeit` | P0, in Arbeit |
+| Startpaket: Abgleich und Integration zusammen 1556 KB, Grenze 1500 KB. Auslagern, Grenze bleibt | P0, in Arbeit |
+| Ohne Einstufungen schlägt der berechnete Plan (`/plan/neu`, Vorschau) keine Einheit vor; der Grund steht da. Gehört zur Frage nach dem Netzdiagramm | Betreiber (Produkt) |
+| M-C14, Laufprognose: Angezeigt wird der stärkste Lauf, eine Grenze der Spanne stammt aus dem längsten Rennen (bis 365 Tage alt). Welcher Lauf zählt? | Quelle und Empfehlung, Sitzung Wissenschaft 1 |
+| 16 weitere Rechenabweichungen behoben auf `cloud/s-korrektur-mathe` | Gegenprüfung |
 | Ein Gewicht oder Schlafwert, der auf einem neuen Gerät getippt wird, geht verloren, wenn im selben Augenblick der Bestand aus dem Konto eintrifft (B3) | P0, in Arbeit |
 | Laufende Einheiten gelöschter Personen endeten zu früh oder ohne Hinweis (B1, B2, B12): behoben auf `cloud/p0-gesamt` | Fremdprüfung |
-| Fünf Serverfunktionen (`delete-account`, `create-checkout`, `billing-portal`, `change-plan`, `phrase`) erlauben zwei Kopfzeilen nicht, die der Browser mitschickt (nur gelesen, nicht gemessen). Wirkt erst, wenn die Funktionen neu eingespielt sind | P0, danach Betreiber (Einspielen) |
+| Fünf Serverfunktionen (`delete-account`, `create-checkout`, `billing-portal`, `change-plan`, `phrase`) erlauben zwei Kopfzeilen nicht, die der Browser mitschickt. Lokal gemessen (echte Edge-Runtime, kein gehosteter Dienst): der Browser bricht bei allen fünf ab, ehe die Funktion läuft; `main` trägt dieselbe Zeile. Draussen könnten damit Konto löschen, Bezahlen, Abo verwalten, Tarifwechsel und Textvorschläge schon heute scheitern, das ist nicht gemessen. Korrektur auf `cloud/p0-gesamt` (99eca100), wirkt erst nach dem Einspielen der Funktionen | P0, danach Betreiber (Einspielen) |
 | Freigabe an den Trainer: Bei unklarer Einwilligung endet sie mit dem ersten Abgleich, schon vor der Antwort, und muss erneuert werden. «Endgültig löschen» beendet jede Freigabe aus der alten App. Einverstanden? | Betreiber |
 | Ohne Einstufungen bleiben Netzdiagramm und Rangfolge der Lücken leer. So lassen? | Betreiber (Produkt) |
 | Referenzen, technische Reste: CSV-Import ohne Grenzprüfung; ein alter Versuch bleibt nach einer Korrektur «bester»; Schlüssel `reps` doppelt in 8 Sprachdateien | Sitzung Referenzen |
