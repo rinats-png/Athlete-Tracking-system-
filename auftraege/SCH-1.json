@@ -15,5 +15,11 @@
  "ausgang": "0567e080",
  "angelegt": "2026-12-23T17:00Z",
  "seit": "2026-12-23T17:00Z",
- "aktiv": "2026-12-23T17:00Z"
+ "aktiv": "2026-12-23T17:00Z",
+ "verdichtungen": 4,
+ "tokenAus": 262662,
+ "tokenGelesenMio": 123,
+ "ergebnis": "kandidat-abgleich-2 a14aa9d9: Zusammenführung, Widerrufsdialog und drei Fremdprüfpunkte gepusht; Grosslauf (d9d4e53d) fertig, rot nur aus dem Abgleich (sync-adressen, T9, Umbenennung, security:178). Wartet auf P0-S1.",
+ "gleich": 0,
+ "commit": "a14aa9d9"
 }
