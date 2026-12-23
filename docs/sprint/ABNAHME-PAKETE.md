@@ -494,3 +494,9 @@ Die beiden roten Tastaturfälle in Firefox brachen im Aufbau ab (`page.reload: N
 - **VA-2, Ausfall mitten im Sprung** (Lauf 51261938312, Stand `3920dc94`): Firefox 2 von 2 grün. WebKit 1 von 2. Der zweite scheiterte an meiner Zählung (258 statt 257 Rufe). Der Fall zählt jetzt die Rufe nach dem Ausfall und läuft neu.
 - **Offline-Einrichtung in WebKit** (Lauf 51262389494, erster von zwei Läufern): App 7 von 20 stehen geblieben, App mit winzigem Service Worker 1 von 20, leere Seite 0 von 40. Neuladen, Schliessen und Öffnen sowie Abmelden des Service Workers halfen in keinem der 8 Fälle.
   Es liegt also nicht allein an der Menge der gespeicherten Dateien. Verdacht: Der Prüfaufbau lädt die Seite mitten in der Einrichtung neu. Ob die App auch ohne dieses Neuladen stehen bleibt, misst Lauf 51268170886. Bis dahin offen, ob ein Mensch betroffen ist.
+
+**Nach der Übernahme der Design-Zweige selbst nachprüfen** (Angaben der Sitzung Design, 06:47 UTC, noch nicht bestätigt):
+
+- A14-14 soll auf `cloud/s-design-messen` behoben sein, A14-5, A14-6 und A14-7 auf `cloud/s-design-konto`. Die Marken bleiben, bis die Fälle auf der Integration grün sind.
+- S8: Die Abbruchzeichen lagen dort zugeklappt. Sie müssen ohne Antippen sichtbar sein; der Fall bleibt unverändert.
+- Der grosse Messwert stösst bei 320 px auf `cloud/s-design-konto` an den Kartenrand. Zu prüfen ist die neue Ergebnisseite aus `cloud/b-profil`, mit dem längsten Wert und in 8 Sprachen.
