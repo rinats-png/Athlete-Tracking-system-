@@ -227,7 +227,7 @@ export function OverviewScreen({ lead }: { /** Hauptkarte direkt unter dem Seite
        */}
       <Panel className="rise mb-4" data-testid="overview-profile">
         <RadarProfile axes={axes} mode="population" locale={locale} />
-        {ratedAxes.length > 0 && <div className="border-t border-line"><ScoreSummary score={score} axes={axes} /></div>}
+        <div className="border-t border-line"><ScoreSummary score={score} axes={axes} /></div>
       </Panel>
       {ratedAxes.length > 0 && (
         <ul className="mb-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,7rem),1fr))] gap-2 sm:gap-3">

@@ -31,7 +31,7 @@ export function ThemeToggle() {
             onClick={() => setPreference(value)}
             className={cn(
               // 44 px Kantenlänge: die kleinste zuverlässig treffbare Fläche.
-              'flex h-11 w-11 items-center justify-center rounded-pill transition-colors',
+              'flex h-[44px] w-[44px] items-center justify-center rounded-pill transition-colors',
               selected ? 'bg-[var(--segment-on)] text-[var(--segment-on-ink)] shadow-[var(--elev-1)]' : 'text-ink-secondary hover:text-ink',
             )}
           >
