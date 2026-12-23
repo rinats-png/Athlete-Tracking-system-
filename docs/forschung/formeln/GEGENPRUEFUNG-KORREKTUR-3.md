@@ -274,3 +274,52 @@ R3-1, R3-2, R3-4 und R3-6 sind nicht durch `e75a69f4` entstanden. Sie waren vorh
 - en, es, nl, da und nb am Bildschirm; Übersetzungen durch Muttersprachler.
 - Wochenbericht nur für eine Person ohne entfallenes Ergebnis; Wirksamkeitsnachweis und Heatmap nur mit kleinem Bestand.
 - Volle Prüfsammlung und die Zusammenführung `e626340d`.
+
+# Nachtrag: Runde 4, `cloud/b-entwicklung @ 2dc4e2d3` (23.12.2026)
+
+Geprüft wurde nur die Behebung von R3-1 und R3-2, also was die Zusammenführung `2dc4e2d3` über ihre beiden Eltern hinaus
+ändert. Die Zusammenführung selbst (Übungsgruppen, Ergebnisseite, Texte) ist nicht geprüft. Kein Produktcode geändert.
+
+**Übernahme: ja.** Zählung und Median stimmen, nichts fällt neu heraus. **Auslieferung aus Sicht dieser Punkte: nein**, vorher R4-1 bis R4-3.
+
+## Offen
+
+- **R4-1 · mittel, Athletenvergleich.** Der alte Satz mit dem falschen Grund steht weiter unter dem neuen richtigen. Beispiel Runde 3:
+  «1 nicht vergleichbar (Angabe fehlt oder nicht nachprüfbar)» und darunter «Nicht im Rang, weil mit anderer oder nicht angegebener
+  Messmethode oder Ausführung gemessen: 1», dieselbe Person. Im gemischten Bestand (Schlitten): «2 nicht vergleichbar», «1 anders
+  gemessen» und darunter noch einmal «… Messmethode …: 3». Ursache: `AthleteCompare` zeigt weiter `comparison.otherMethod`, das alle Gründe mitzählt.
+- **R4-2 · mittel, Grund beim Sprungprofil.** «Nicht vergleichbar (Angabe fehlt oder nicht nachprüfbar)» steht auch bei vollständigen
+  Sprungprofilen, im Testtagbericht, Vergleich und Einseiter. Dort fehlt nichts; es gibt nur keinen passenden Messfehler.
+  Aus dem Code gilt dasselbe für den Koppeltest mit unmöglicher Gesamtzeit. `incomparableReason` kennt die Gründe, `Excluded` wirft sie zusammen.
+- **R4-3 · mittel, Einseiter.** «Erste Messung — eine Veränderung gibt es ab der zweiten» steht weiter, wo es nicht stimmt: fünf
+  CSS-Ergebnisse, davon drei gültige (die jüngste mit Startsprung), gezeigt wird 96 s/100 m als «Erste Messung». Missverständlich auch bei
+  einer gültigen älteren neben einer jüngeren ohne 200-m-Zeit: Die zweite Messung gibt es schon. Richtig wäre «erste vergleichbare».
+- **R4-4 · klein, Einseiter.** Nicht vergleichbare Ergebnisse stehen nur als Zahl da, ohne Test und Datum. Dass eine ältere statt der jüngsten
+  Messung gezeigt wird, sagt das Blatt nicht; der Tabelle fehlt das Datum. Das Sprungprofil steht mit Wert in der Tabelle und zugleich
+  unter «Nicht eingeflossen». Entfallene stehen mit Test, Datum und Grund da.
+- **R4-5 · klein, nicht neu.** Fehlt der jüngsten Messung nur eine Angabe (Schlitten ohne Last), fällt die Person ganz aus dem Rang, obwohl eine
+  gültige ältere da ist. Ist die jüngste ganz entfallen, rückt die ältere nach, jetzt mit Hinweis. Im Einseiter rückt sie in beiden Fällen nach.
+  Eine Regel für alle wäre besser. Mit der Pflichtstrecke aus `cloud/b-texte-pflicht` wird der Fall häufiger.
+
+## Erfüllt
+
+- **Testtagbericht**, Bildschirm und Druckdarstellung: Beispiel Runde 3 jetzt «Erfasst 5 von 5», 102,50 «Aus 2 Werten», «2 ohne gültigen Wert»,
+  «1 nicht vergleichbar». Nur entfallene: «—» mit beiden Gründen. Mehrere Gründe zugleich: Summe stimmt.
+- **Vergleich:** Märzwert von Person E steht im Rang mit «1-mal zählt eine ältere Messung, die jüngste fliesst nicht ein». Achsen: «Gemessen,
+  fliesst nicht ein» statt «nicht gemessen». Tests ohne eigenen Rang stehen unter «Nicht eingeflossen».
+- **Einseiter:** nur entfallene Ergebnisse werden genannt; «liegen noch keine Messwerte vor» nur noch bei leerem Bestand; eine nicht
+  nachprüfbare jüngste verdrängt die gültige ältere nicht mehr (100 statt 70 s/100 m).
+- **Gruppentest:** «Werte ansehen» zeigt «—» oder «Mit Vorbehalt, kein Vergleich». Die neue Zeile nach dem Speichern ist nur gelesen.
+- **Nichts fällt neu heraus:** 4000 zufällige Gruppen, 36 000 Auswertungen gegen den Stand ohne Behebung: nie weniger gezählte Werte, 306-mal mehr
+  (ein gültiger Versuch am selben Tag geht jetzt vor), Rang immer gleich, Summe aus gezählten und genannten immer gleich der Zahl der Gemessenen.
+- **Sprachen:** alle acht am Bildschirm bei 320 px, Überlauf 0, kein Rohtext, Sinn gleich. «1 ej jämförbara», «1 ikke sammenlignelige/sammenlignbare»: Mehrzahl bei eins.
+
+## Läufe
+
+- Bau, Typprüfung und Sprachprüfung (sieben Fremdsprachen) ohne Befund.
+- `entfallene-auswertung.spec.ts` ohne die Behebung: alle 3 rot. Zurückgenommen sind die sechs Dateien der Behebung; für die dann fehlende
+  `coverageOnTest` steht eine Attrappe. Mit Behebung alle 3 grün. Kein Fall deckt R4-1, R4-2 oder R4-3 ab.
+- 20 Prüfdateien, ein Arbeiter: 190 wie erwartet, 1 übersprungen, 0 unerwartet rot. Zwei davon sind als bekannte Mängel hinterlegt (A13-2, A13-4)
+- 28 eigene Bildschirmfälle, danach entfernt.
+
+Nicht geprüft: R3-3, Wochenbericht, Heatmap, Wirksamkeitsnachweis (laut Auftrag nicht enthalten), echter Ausdruck, Muttersprachler, ganze Sammlung.
