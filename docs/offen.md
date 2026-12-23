@@ -21,6 +21,7 @@ Ruhetag mit einem Fingertipp (Betreiberentscheidung Nr. 5 und Nr. 30): setzen un
 | Verbundene Trainer sehen keinen Ruhetag; Entwurf in `docs/entwurf-ruhetag-trainerfreigabe.md` | Betreiber |
 | Ausgelieferte Fassung (`fcb5f5c8`, Schema 42) lässt `restDay` und `loadZero` beim Zurückschreiben weg (`tests/ruhetag-altfassung.spec.ts`, hier nicht erneut gelaufen) | Betreiber, Entscheidung Nr. 3 |
 | Importierte Aktivitäten liegen nur auf dem Gerät, das sie eingelesen hat; anderswo bleibt der Ruhetag dieses Tages stehen | zur Kenntnis |
+| Französische Bildschirme zeigen neben «UA» noch «AU», wo die Einheit fest im Code steht (Belastung, Tagebuch, Wochenrückblick, Cockpit, Training, Profil) | Entwicklung |
 
 ## Stand 23.12. — Rechenwege S-4, S-5, S-8 und S-11 (`cloud/b-stichprobe`)
 

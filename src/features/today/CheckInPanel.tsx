@@ -113,7 +113,8 @@ export function CheckInPanel({ className, autoOpen = false }: { className?: stri
                   type="button"
                   role="radio"
                   aria-checked={values[field] === n}
-                  onClick={() => setPicked((cur) => ({ ...cur, [field]: n }))}
+                  // Der Tageswechsel zeigt sich beim Tipp, nicht erst beim nächsten Zeitgeber.
+                  onClick={() => { refreshToday(); setPicked((cur) => ({ ...cur, [field]: n })) }}
                   className={cn('grid size-14 place-items-center rounded-full text-[19px] font-semibold', values[field] === n ? 'bg-accent text-accent-ink' : 'bg-surface-raised')}
                 >
                   {n}
