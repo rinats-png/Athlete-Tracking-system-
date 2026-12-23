@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { unpackAthletes } from '../src/domain/dayPack'
 import type { StoredAthlete } from '../src/lib/store/localStore'
 import { sharedDocument, sharedOf, type Conflict } from '../src/domain/syncMerge'
 import { SERIES_AREAS, entriesOf, fieldsOf, hashOf, type Entry, type RecordArea } from '../src/domain/syncRecords'
@@ -56,7 +57,7 @@ const start = () => storeOf(person('athlete-1', 'Ich', { workouts: [workout('w1'
 /** Alle Angaben des Profils, wie der Abgleich sie vergleicht; ohne Einwilligung ohne die gesundheitsnahen. */
 const profileOf = (a: StoredAthlete, sensitive: boolean) => [...fieldsOf('profile', (sensitive ? a : athleteWithoutSensitive(a)).profile as unknown as Entry)].map(([k, v]) => `${k}=${hashOf(v)}`).sort().join()
 /** Roh, wie es auf dem Gerät oder im Konto liegt: ein unlesbarer Athlet fehlte sonst einfach. */
-const unreadable = (server: KernServer, devices: Geraet[]) => [...server.documents.filter((r) => !r.deleted_at).map((r) => r.document), ...devices.flatMap((d) => (JSON.parse(d.speicher.getItem('kydon.data.v1')!) as { athletes: unknown[] }).athletes)].filter((a) => !parseAthlete(a)).length
+const unreadable = (server: KernServer, devices: Geraet[]) => [...server.documents.filter((r) => !r.deleted_at).map((r) => r.document), ...devices.flatMap((d) => (unpackAthletes((JSON.parse(d.speicher.getItem('kydon.data.v1')!) as { athletes: unknown[] }).athletes) as unknown[]))].filter((a) => !parseAthlete(a)).length
 
 /** Eine Rückfrage zu einem Tag, an dem auf keiner Seite etwas steht, das dieses Gerät gerade abgleicht. */
 function offersNothing(d: Geraet, c: Conflict): boolean {

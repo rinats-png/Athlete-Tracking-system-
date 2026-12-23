@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { unpackAthletes } from '../src/domain/dayPack'
 import { decide, sharedOf, takeTheirs, type Conflict } from '../src/domain/syncMerge'
 import type { Entry } from '../src/domain/syncRecords'
 import type { StoredAthlete } from '../src/lib/store/localStore'
@@ -27,7 +28,7 @@ const result = (id: string): StoredAthlete['results'][number] => ({ ...filledSto
 
 /** Was auf dem Gerät und im Konto liegt, ist jedes für sich lesbar. */
 function readable(server: KernServer, ...devices: Geraet[]) {
-  for (const d of devices) for (const a of (JSON.parse(d.speicher.getItem('kydon.data.v1')!) as { athletes: unknown[] }).athletes) expect(parseAthlete(a), 'auf dem Gerät').not.toBeNull()
+  for (const d of devices) for (const a of (unpackAthletes((JSON.parse(d.speicher.getItem('kydon.data.v1')!) as { athletes: unknown[] }).athletes) as unknown[])) expect(parseAthlete(a), 'auf dem Gerät').not.toBeNull()
   for (const row of server.documents) expect(parseAthlete(row.document), 'im Konto').not.toBeNull()
   for (const row of server.series.filter((r) => r.kind === 'diary' && !r.deleted_at)) expect(parseAthlete({ ...emptyAthlete(), diary: [row.payload] }), 'die Tagebuchzeile').not.toBeNull()
 }
