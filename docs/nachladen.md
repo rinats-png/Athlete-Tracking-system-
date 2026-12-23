@@ -31,6 +31,13 @@ deshalb auch Bausteine sperren, die ihn nur mitbenutzen.
 seinem Zwischenspeicher; in WebKit gelang das in der Messung nicht. Dort hilft dann nur
 das Neuladen. Nach dem ersten Besuch liefert der Service Worker beides vom Gerät.
 
+**Falscher Inhalt.** Fehlt eine Datei, schickt der Server die Startseite. Der Browser hob sie ein
+Jahr auf, der Service Worker bis zur nächsten Fassung; «Neu laden» half nicht (Fremdprüfung N5).
+Kommt kein Skript an, holt `bausteine.ts` es an beiden vorbei und legt das richtige zurück.
+
+**Hängende Leitung.** Kommt 30 Sekunden lang kein Byte an, gilt der Versuch als gescheitert (N1).
+Eine langsame Leitung liefert weiter und ist nicht betroffen.
+
 **Verlassen der Seite.** Dabei bricht der Browser laufende Abrufe ab. Die Fehleransicht hielt
 das für einen Fehlschlag und lud neu, mitten in den Weg hinaus (WebKit: 18 von 80 Durchläufen,
 ohne die Behebung 0). Während die Seite verlassen wird, meldet `bausteine.ts` deshalb keinen
