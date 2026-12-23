@@ -93,6 +93,26 @@ for (const wahl of ['mine', 'theirs'] as const) {
   })
 }
 
+for (const erstes of [0, 1] as const)
+  test(`derselbe Tag zugleich, Antwort «hier», während das andere Gerät keine Antwort bekam (${erstes === 0 ? 'A' : 'B'} zuerst): die Antwort bleibt stehen`, async () => {
+    const lage = await Lage.neu(71, 72)
+    await lage.zugleich(erstes)
+    // B sendet, genau dann gleicht A ganz ab, und B erfährt nicht, dass sein Schreiben ankam.
+    lage.g[1].plan = (_n, _method, url) => (url.includes('push_series') ? 'lost' : undefined)
+    await lage.zugleich(1)
+    lage.g[1].plan = null
+    const [frage] = lage.g[0].conflicts
+    expect(lage.kg(lage.g[0]), 'A sieht seinen Wert').toBe(71)
+    expect((frage.theirs as { weightKg?: number }).weightKg, 'und den anderen in der Frage').toBe(72)
+    await lage.g[0].decide(frage, 'mine')
+    for (let runde = 0; runde < 3; runde++) for (const g of lage.g) await g.sync()
+    expect(lage.konto, 'die Antwort steht im Konto').toEqual([71])
+    expect(lage.kg(lage.g[0]), 'und auf dem Gerät, das geantwortet hat').toBe(71)
+    await lage.bisRuhe('mine')
+    expect(lage.still(71, 72)).toEqual([])
+    expect(lage.konto.filter((kg) => kg != null)).toHaveLength(1)
+  })
+
 test('Gegenprobe: derselbe Tag zugleich, ohne Störung: beide Werte kommen in die Frage', async () => {
   const lage = await Lage.neu(71, 72)
   await lage.zugleich(0)

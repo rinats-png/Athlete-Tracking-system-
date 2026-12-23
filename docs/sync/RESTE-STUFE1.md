@@ -13,6 +13,8 @@ Was der Prüfcommit Stufe 1 bewusst nicht löst. Zeile 1 und 2 sind gelöst (sie
 | 8 | Ein zweites Fenster ist vom Browser eingefroren, während es abgleicht. | Der Abgleich hier wartet ohne Ende und sagt es nicht. Verloren geht nichts. | nein, aber ohne Hinweis | `sync-sperre` |
 | 9 | «Abmelden und Gerät leeren». | Nichts Sichtbares. Im Gerätespeicher bleibt ein Platzhalter aus lauter «x» (`kydon.reserve`), keine Angabe über jemanden. | nein | `security`, «kein einziger Schlüssel»: ohne Markierung **rot**. Gelöst in `3504f6c1` auf `cloud/b-nachladen-klein`, hier nicht ein zweites Mal gebaut |
 
+Dazu ein Rest ohne festen Prüffall, erst mit der Tagesregel lösbar: Beide Geräte kennen 70. Hier ändert jemand auf 71 und setzt vor dem Abgleich bewusst auf 70 zurück, dort trägt jemand 72 ein. Dann gilt 72, **still**: Für den Vergleich mit dem gemeinsamen Stand sieht das Zurücksetzen aus wie «nichts geändert». Gezählt mit `fremdpruefung-tag-zugleich` (Zweig `cloud/abnahme-abgleich`): bis drei Handlungen 91 von 903 Abfolgen am gemeinsamen Tag, alle mit «setzt zurück».
+
 ## Zwei Sätze zur Aktualisierung der App
 
 - Was jemand in der **alten** App gelöscht hat, ist nach dem Aktualisieren wieder da, wenn es im Konto noch steht: Die alte App hat Löschungen nie übertragen. (Fester Fall: `seitenlesen-ausgeliefert`, «in der ausgelieferten App gelöscht».)
@@ -31,3 +33,9 @@ Zwei Geräte legten denselben Tag an, bevor sie voneinander wussten, sendeten zu
 - `reconcileSeries` (`src/domain/syncSeries.ts`): Die eigene, eben gesendete Löschung der zweiten Zeile wurde für die Löschung eines anderen gehalten und erzeugte eine Frage ohne Wert.
 
 Prüffälle: `bekannte-reste`, vier Fälle ohne Markierung. Gegen den nachgebauten Server, keine Abnahme.
+
+## Gelöst: Antwort «hier», während das andere Gerät ohne Antwort blieb (Fremdprüfung)
+
+A trägt 71 ein, B 72. A sendet, B gleicht ab, B sendet noch einmal und erfährt das Ergebnis nicht; A antwortet «hier» (71). Danach nahm B das Gewicht aus der bleibenden Zeile heraus, weil es seinen Wert dort hineingeschrieben hatte und die abgelöste Zeile gelöscht war. Beide Geräte waren leer, ohne Frage. Jetzt nimmt `reconcileSeries` nur heraus, was noch der Wert aus der abgelösten Zeile ist; steht dort etwas anderes, wird gefragt.
+
+Prüffälle: `bekannte-reste`, zwei Fälle «Antwort «hier», während das andere Gerät keine Antwort bekam» (ohne die Behebung rot). Suche der Fremdprüfung bis drei Handlungen, derselbe Tag neu auf zwei Geräten: Gewicht und Gewicht 1624 Abfolgen, vorher 4 rot, jetzt 0; mit verschiedenen Feldern keine rot. Gegen den nachgebauten Server, keine Abnahme.

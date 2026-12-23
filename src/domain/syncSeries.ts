@@ -222,7 +222,11 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
             done.add(old.id)
             incomplete = true
           } else {
-            const without = takeTheirs({ athleteId: own.id, area, id, fields, theirs: { id }, mineGone: false, markN: 0, revision: null }, there.value)!
+            // Herausgenommen wird nur, was wirklich von der abgelösten Zeile stammt. Steht dort inzwischen etwas anderes, hat es
+            // jemand bewusst eingetragen: Es bleibt stehen, und gefragt wird zwischen beiden Werten.
+            const written = fieldsOf('diary', there.value)
+            const carried = fields.filter((k) => written.has(k) && hashOf(written.get(k)) === from[k])
+            const without = carried.length === 0 ? there.value : takeTheirs({ athleteId: own.id, area, id, fields: carried, theirs: { id }, mineGone: false, markN: 0, revision: null }, there.value)!
             const before = learned('diary', there.value, base[`diary/${id}`]?.[1], options.sent?.[`diary/${id}`])
             const v = decide('diary', entry, without, { ...(typeof before === 'object' ? before : (sharedOf('diary', without) as Record<string, string>)), ...Object.fromEntries(fields.map((k) => [k, OPEN])) })
             const open = v.conflict?.fields ?? fields
