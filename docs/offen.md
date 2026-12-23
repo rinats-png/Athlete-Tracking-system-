@@ -8,7 +8,7 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 Stand: 23. Dezember 2026
 
 
-**Belastbarkeit (23.12.):** Mischzahl und Gesamtstufe werden durch benannte Lücken je Test ersetzt, Vorgabe in [sprint/BELASTBARKEIT.md](sprint/BELASTBARKEIT.md). Bau: Training, Prüfung: Bewertung. Offen: Müssen am Plantor beide Messungen aus den letzten 120 Tagen stammen? Empfohlen: ja.
+**Belastbarkeit (23.12.):** Mischzahl und Gesamtstufe werden durch benannte Lücken je Test ersetzt, Vorgabe in [sprint/BELASTBARKEIT.md](sprint/BELASTBARKEIT.md). Bau: Training, Prüfung: Bewertung. Entschieden: Am Plantor muss nur die jüngste Messung höchstens 120 Tage alt sein, das Alter der Wiederholung wird genannt.
 
 **Betreiberfragen vom 23.12.:** alle 33 entschieden, Stand je Frage in [sprint/BETREIBERFRAGEN-33.md](sprint/BETREIBERFRAGEN-33.md). Nicht erneut vorlegen.
 

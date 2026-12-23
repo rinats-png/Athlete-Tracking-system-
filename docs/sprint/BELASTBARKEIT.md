@@ -27,7 +27,7 @@ Geprüft in dieser Reihenfolge; alle zutreffenden werden genannt.
 | nicht verwertbar | `questionable`, oder mit nichts vergleichbar; Grund nennen | `assessQuality`, `incomparableReason` |
 | Verfahren weicht ab | frühere Messungen da, aber keine nach demselben Verfahren | `comparableResults`, `otherProtocolCount` |
 | keine Wiederholung | nur ein Messtag mit verwertbarer, vergleichbarer Messung | `onePerDay` |
-| zu alt | die jüngere oder die ältere der zwei benötigten Messungen liegt über der Grenze; Tage und Grenze nennen | `resolveMaxAge`, am Tor `GATE_MAX_AGE_DAYS` |
+| zu alt | die jüngste Messung liegt über der Grenze; Tage und Grenze nennen. Das Alter der Wiederholung wird immer genannt, zählt aber nicht als Lücke | `resolveMaxAge`, am Tor `GATE_MAX_AGE_DAYS` |
 | Schwankung unbekannt | weder eigene Streuung noch veröffentlichter Messfehler | `missingForError`, `change.ts` |
 | keine passende Gruppe | kein Fremdvergleich möglich | `evaluateResult` |
 
@@ -57,14 +57,14 @@ Die fehlende Gruppe senkt die Stufe nicht: Sie betrifft nur den Fremdvergleich, 
 
 Ohne Quelle, in der App als KYDON-Regel zu kennzeichnen: zwei Messtage, 120 Tage, die Hälfte der Pflichtbereiche, ein Kerntest beim Trainerhinweis, die Zuordnung der Stufen. Nichts davon darf als wissenschaftlich gelten.
 
-## Folge, die zu entscheiden ist
+## Alter der Wiederholung (entschieden)
 
-Das Plantor wird strenger: Zwei Messungen müssen vom selben Test, nach demselben Verfahren, von zwei Tagen und beide aus den letzten 120 Tagen stammen. Wer nur alle fünf Monate testet, bekommt keinen berechneten Plan mehr. Milder wäre: Nur die jüngere Messung muss aktuell sein. Dann zeigt die ältere, dass der Test wiederholt wurde, aber nicht, dass der heutige Wert stimmt. Empfehlung: streng.
+Entscheid der Koordination vom 23.12.: Am Plantor muss nur die jüngste Messung höchstens 120 Tage alt sein, so wie es `docs/training-engine.md` festlegt. Neu ist, dass beide Messungen vom selben Test, nach vergleichbarem Verfahren, von zwei Tagen stammen und verwertbar sein müssen. Eine Altersgrenze auch für die ältere wäre neu und ohne Quelle. Ihr Alter steht deshalb dabei: Sie zeigt, dass der Test wiederholt wurde, nicht, dass der heutige Wert stimmt. Laufende Pläne bleiben unberührt.
 
 ## Prüffälle
 
-1. Die vier Datenlagen oben geben den Plan nicht mehr frei; zwei Messungen desselben Tests an zwei Tagen innerhalb von 120 Tagen geben ihn frei.
+1. In allen 53 Sportarten: Zwei verschiedene Tests je einmal, derselbe Test zweimal in einer Stunde und nur beanstandete Messungen geben den Plan nicht frei. Eine Messung 16 Monate alt und eine von gestern gibt ihn nur frei, wenn es derselbe Test nach vergleichbarem Verfahren ist; das Alter der älteren steht dabei.
 2. Eine frische Messung an einem Test ändert die Angaben zu keinem anderen Test.
-3. Genau 120 Tage zählt noch, 121 nicht mehr.
+3. Jüngste Messung genau 120 Tage alt zählt noch, 121 nicht mehr.
 4. Fehlendes Geburtsdatum sperrt den Plan nicht.
 5. Keine Anzeige enthält noch «/ 100» oder Prozent zur Belastbarkeit; `confidenceScore` und `THIN_DATA_CONFIDENCE` kommen im Code nicht mehr vor.
