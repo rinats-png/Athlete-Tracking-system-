@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test'
 import { abgleichen, aktiver, anmelden, bestand, korrigieren, konflikte, loeschen, messen, tagebuch, ungesendet, werte, type Geraet } from './geraet'
 import { bestandSetzen, fundstellen, nachgleichen, speicher } from './handgriffe'
 import { befund, befunde, befundLoeschen, gesundheit, neu, offen, schichtAbgleichen, schluesselAnlegen, serverLabor } from './schicht'
+import { bEin, bWeg, ENTWURF_B } from './entwurf-b'
 import { APP, festhalten, konto, sql, type Konto, type Zeile } from './stack'
 
 /**
@@ -24,8 +25,12 @@ const psql = (...args: string[]) => void execFileSync('psql', [process.env.REAL_
 const istNeu = () => sql(`select 1 from pg_proc where proname = 'push_series'`).length > 0
 /** `ohne`: der ausgelieferte Stand, auch ohne das, was der Rückweg absichtlich stehen lässt. */
 function server(stand: 'ohne' | 'mit') {
-  if (stand === 'mit') psql('-f', `${DIR}/offene_migrationen.sql`)
-  else {
+  if (stand === 'mit') {
+    psql('-f', `${DIR}/offene_migrationen.sql`)
+    // Mit ENTWURF_B zusätzlich der Entwurf der Architekturprüfung, immer zuletzt.
+    if (ENTWURF_B) bEin()
+  } else {
+    bWeg()
     if (istNeu()) psql('-f', `${DIR}/rueckweg.sql`)
     psql('-c', `drop table if exists public.sync_revisions; alter table public.sensitive_consents drop column if exists cleared_withdrawal; alter table public.accounts drop constraint if exists accounts_self_testing_coach; alter table public.accounts drop column if exists self_testing; notify pgrst, 'reload schema'`)
   }

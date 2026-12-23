@@ -3,6 +3,14 @@
 Für den Betreiber. **Nichts davon ist eingespielt**; das geschieht nur mit gesonderter Freigabe. Geprüft auf einer
 abgeschotteten lokalen Datenbank (Supabase-Postgres 17, ohne Netz), nicht am gehosteten Dienst.
 
+> ## ⛔ Die heutige App nach der neuen NIE wieder ausliefern
+>
+> **Wer das tut, löscht Messungen von Nutzern.** Die heutige App hält den neuen Bestand für leer und beginnt mit der Ersteinrichtung. Was noch nicht abgeglichen war, ist danach
+> endgültig weg, samt Zweitschrift (gemessen, R1).
+>
+> **Entschieden am 23.12.2026: Es geht nur vorwärts.** Fehler in der neuen App beheben und neu ausliefern; die Datenbank bleibt. Für den Notfall entsteht eine Rückfallfassung der heutigen App
+> (`cloud/b-rueckfall`), die einen neueren Bestand erkennt, nichts schreibt und zum Aktualisieren auffordert. **Bis sie steht und R1 damit grün ist, gibt es für die App keinen Rückweg.**
+
 **Ausgangslage, am 23.12.2026 von der Koordination im Katalog des ausgelieferten Systems gelesen:** Diese sechs fehlen, alles davor
 ist da, auch `20261013110000_revoke_truncate_delete`. In dieser Reihenfolge, die Sammeldatei hält sie ein:
 
@@ -51,8 +59,9 @@ es braucht eine direkte Datenbankverbindung statt des SQL-Editors (jedes Konto i
    setzt die App nicht voraus: geprüft ohne `…130000` (Widerrufsfälle 11 von 11) und ohne `…150000` (voller Satz), für
    `…140000` nur aus dem Code gelesen.
 
-Werden Migrationen im SQL-Editor eingespielt, fehlen sie im Migrationsverzeichnis von Supabase. Ein späteres `db push`
-führt sie dann erneut aus; das ist folgenlos, alle sechs sind zweimal ausführbar.
+**Danach im Migrationsverzeichnis von Supabase als erledigt eintragen.** Der SQL-Editor tut das nicht, und ein späteres `db push` führt die sechs dann erneut aus. Allein ist das folgenlos,
+alle sechs sind zweimal ausführbar. **Mit der Migration «Person löschen, Löschschutz» (Entwurf B, `docs/sync/EINSPIELREIHENFOLGE.md` auf `cloud/s-architektur`) nicht mehr:** Nummer 1 nimmt ihr
+ohne Fehlermeldung den Schutz vor Verklemmungen. **Darum kommt B immer zuletzt, und laufen die sechs noch einmal, danach B noch einmal.** Die Kontrollabfrage steht dort.
 
 ## Was gemessen ist
 
@@ -103,7 +112,7 @@ Eine falsche Reihenfolge kostet also nur Zeit, keine Daten. NEU1 bis NEU3 liefen
 
 ## Rückweg
 
-**Die heute ausgelieferte App darf nach der neuen nicht wieder ausgeliefert werden.** Hier stand vorher das Gegenteil; das war falsch.
+**⛔ Die heute ausgelieferte App darf nach der neuen nicht wieder ausgeliefert werden.** Hier stand vorher das Gegenteil; das war falsch.
 Gemessen am 23.12.2026 (R1, alte App `fcb5f5c8`, neue `1295f6b8`): Die alte App hält den Bestand der neuen für leer und zeigt die Ersteinrichtung.
 
 - Nur geöffnet: nichts geht verloren, weder auf dem Gerät noch auf dem Server. Kommt die neue App zurück, ist alles wieder da.
@@ -113,8 +122,7 @@ Gemessen am 23.12.2026 (R1, alte App `fcb5f5c8`, neue `1295f6b8`): Die alte App 
 Statt dessen, in dieser Reihenfolge:
 
 1. **Vorwärts:** den Fehler in der neuen App beheben und sie noch einmal ausliefern. Die Datenbank bleibt.
-2. **Für den Notfall vorher bereithalten:** eine Fassung der alten App, die einen neueren Bestand weder als leer behandelt noch überschreibt, sondern sagt, dass sie auf die neue
-   App wartet. Sie gibt es noch nicht. Ohne sie gibt es für die App selbst keinen sicheren Rückweg.
+2. **Nur im Notfall:** die Rückfallfassung `cloud/b-rueckfall`, nie die heutige. Sie ist noch nicht fertig und nicht geprüft.
 
 Nur wenn eine Migration selbst stört: `supabase/einspielen/rueckweg.sql`, je Migration ein Block, jüngste zuerst, nur so weit wie nötig.
 Danach gleicht das Schema dem ausgelieferten bis auf das, was absichtlich bleibt:

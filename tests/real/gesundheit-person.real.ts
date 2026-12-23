@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { hasConsent } from '../../src/domain/health'
-import { abgleichen, abmelden, anmelden, bestand, konflikte, ungesendet, type Geraet } from './geraet'
+import { abgleichen, abmelden, anmelden, bestand, entscheiden, konflikte, ungesendet, type Geraet } from './geraet'
 import { ausgelaufen, bestandSetzen, haltestelle } from './handgriffe'
 import { antworten, befund, frist, gesundheit, neu, offen, schichtAbgleichen, schluesselAnlegen, serverLabor, zeigt } from './schicht'
 import { APP, ausfuehren, dokumente, festhalten, konto, sql, type Konto } from './stack'
@@ -53,6 +53,8 @@ async function adaUndBea(browser: Parameters<typeof neu>[0], nr: string) {
   await einwilligen(g)
   await befund(g, 70, '2026-04-02')
   await g.page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  // Die alte App übernimmt die Rolle nicht vom Konto; ohne Trainerrolle gibt es keine zweite Person.
+  if (process.env.REAL_FASSUNGEN === '1') await g.page.getByRole('radio', { name: 'Trainer', exact: true }).click()
   await g.page.getByRole('button', { name: 'Athlet hinzufügen' }).first().click()
   await g.page.getByRole('textbox', { name: /^Name von/ }).last().fill('Bea')
   await expect.poll(() => namen(g)).toEqual(['Ada', 'Bea'])
@@ -426,6 +428,9 @@ test.describe('alte App-Fassung daneben', () => {
     await befund(alt, 55, '2026-09-02')
     await personLoeschen(g, 'Bea')
     await abgleichen(g)
+    // Die alte App führte keinen gemeinsamen Stand: gleich nach dem Aktualisieren wird darum gefragt.
+    const gefragt = (await konflikte(g)).length
+    if (gefragt) await entscheiden(g, 'local')
     await expect.poll(() => server(k, ids).Bea, { timeout: 15_000 }).toBe(0)
     await schichtAbgleichen(alt, phrase)
     const wiederDa = server(k, ids).Bea
@@ -441,27 +446,33 @@ test.describe('alte App-Fassung daneben', () => {
     await schichtAbgleichen(alt, phrase)
     await schichtAbgleichen(g, phrase)
     const ende = { server: server(k, ids), neu: await labore(g), alt: await labore(alt), offenBeiAlt: (await konflikte(alt)).length }
-    festhalten('p3', { wiederDa, vonSelbst, nachSchicht, ende })
+    festhalten('p3', { gefragt, wiederDa, vonSelbst, nachSchicht, ende })
     expect.soft(wiederDa, 'Ausgangslage: die alte App schickt sie wieder hinauf').toBeGreaterThan(0)
     expect.soft(vonSelbst, 'nach dem nächsten Start des neuen Geräts').toBe(0)
     expect.soft(ende.neu).toEqual({ Ada: [70] })
     expect(ende.server).toEqual({ Ada: 2, Bea: 0 })
   })
 
-  test('P4 die alte App löscht die Person: mit der Migration sind ihre Zeilen sofort weg, ohne sie räumt das neue Gerät', async ({ browser }) => {
+  test('P4 die alte App löscht die Person: das wirkt nur auf ihrem Gerät, das neue löscht sie danach überall', async ({ browser }) => {
     const { k, g: alt, phrase, ids } = await adaUndBea(browser, 'p4')
     const zwei = await zweites(browser, k, phrase, aktualisieren)
-    const migriert = sql(`select 1 from pg_trigger where tgname = 'athlete_documents_health_tombstone'`).length > 0
+    // Die ausgelieferte App meldet eine gelöschte Person nie an den Server (`sync.ts` dort kennt nur Holen und Schreiben).
     await personLoeschen(alt, 'Bea')
     await abgleichen(alt)
     await alt.page.waitForTimeout(2_000)
-    const gleich = server(k, ids)
+    const gleich = { server: server(k, ids), alt: await labore(alt) }
+    await personLoeschen(zwei, 'Bea')
     await abgleichen(zwei)
+    if ((await konflikte(zwei)).length) await entscheiden(zwei, 'local')
     await zwei.page.waitForTimeout(3_000)
-    const ende = { server: server(k, ids), zwei: await labore(zwei) }
-    festhalten('p4', { migriert, gleich, ende })
-    expect.soft(gleich, 'gleich nach dem Löschen').toEqual({ Ada: 2, Bea: migriert ? 0 : 3 })
-    expect(ende).toEqual({ server: { Ada: 2, Bea: 0 }, zwei: { Ada: [70] } })
+    await abgleichen(alt, { warten: false })
+    await schichtAbgleichen(alt, phrase)
+    await abgleichen(zwei)
+    await schichtAbgleichen(zwei, phrase)
+    const ende = { server: server(k, ids), zwei: await labore(zwei), alt: await labore(alt) }
+    festhalten('p4', { gleich, ende })
+    expect.soft(gleich.server, 'das Löschen in der alten App erreicht den Server nicht').toEqual({ Ada: 2, Bea: 3 })
+    expect(ende).toMatchObject({ server: { Ada: 2, Bea: 0 }, zwei: { Ada: [70] } })
   })
 })
 

@@ -37,6 +37,7 @@ async function ohneNetzZustimmen(g: Geraet) {
   await g.page.getByTestId('sensitive-grant').click()
   await expect(g.page.getByTestId('sensitive-setting-state')).toHaveAttribute('data-state', 'granted', { timeout: 20_000 })
 }
+const aktualisieren = (g: Geraet) => g.context.route(`${APP}/**`, (r) => r.continue({ headers: { ...r.request().headers(), 'x-fassung': 'neu' } }))
 async function zwei(browser: Parameters<typeof neu>[0], nr: string, uhrMs = 0) {
   const k = await konto(nr)
   const a = await neu(browser, 'A', { uhrMs })
@@ -44,6 +45,8 @@ async function zwei(browser: Parameters<typeof neu>[0], nr: string, uhrMs = 0) {
   await messen(a, 3000)
   await abgleichen(a)
   const b = await neu(browser, 'B')
+  // Mit REAL_B_NEU=1 hinter der Weiche: A läuft mit der Fassung davor, B mit der neuen.
+  if (process.env.REAL_B_NEU === '1') await aktualisieren(b)
   await anmelden(b, k)
   await abgleichen(b)
   return { k, a, b }
@@ -150,7 +153,7 @@ test.describe('alte App-Fassung daneben', () => {
   test('W5 auf dem neuen Gerät widerrufen, das alte gleicht weiter ab: der Widerruf bleibt, und nichts Gesundheitsnahes liegt danach auf dem Server', async ({ browser }) => {
     const { k, a, b } = await zwei(browser, 'w5')
     // B bekommt die neue App, A bleibt alt.
-    await b.context.route(`${APP}/**`, (r) => r.continue({ headers: { ...r.request().headers(), 'x-fassung': 'neu' } }))
+    await aktualisieren(b)
     await einwilligen(b)
     await widerrufen(b)
     const widerruf = zusage(k)
@@ -161,7 +164,13 @@ test.describe('alte App-Fassung daneben', () => {
     const nachNeu = { zeile: zusage(k), oben: oben(k), schlafB: await schlaf(b) }
     await abgleichen(a)
     const ende = { zeile: zusage(k), oben: oben(k) }
-    festhalten('w5', { widerruf, nachAlt, nachNeu, ende })
+    // Und wenn auch A aktualisiert ist?
+    await aktualisieren(a)
+    for (const g of [a, b, a]) await nachgleichen(g)
+    const aktualisiert = { zeile: zusage(k), oben: oben(k), schlafA: await schlaf(a) }
+    festhalten('w5', { widerruf, nachAlt, nachNeu, ende, aktualisiert })
+    expect.soft(aktualisiert.oben, 'nach dem Aktualisieren von A').toEqual(NICHTS)
+    expect.soft(aktualisiert.schlafA).toEqual([7.5])
     expect.soft(nachAlt.zeile.withdrawn_at, 'die alte App rührt den Widerruf nicht an').toBe(widerruf.withdrawn_at)
     expect.soft(ende.zeile.withdrawn_at).toBe(widerruf.withdrawn_at)
     expect.soft(nachAlt.oben, 'nach dem Abgleich der alten App').toEqual(NICHTS)

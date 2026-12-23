@@ -1,0 +1,203 @@
+import { expect, test } from '@playwright/test'
+import { abgleichen, anmelden, bestand, entscheiden, konflikte, messen, tagebuch, type Geraet } from './geraet'
+import { bestandSetzen, nachgleichen } from './handgriffe'
+import { befund, einGeraet, gesundheit, neu, offen, schichtAbgleichen, schluesselAnlegen, serverLabor } from './schicht'
+import { bEin, bWeg, ENTWURF_B, hatB } from './entwurf-b'
+import { anfrage, APP, ausfuehren, dokumente, festhalten, konto, reihen, rpc, sql, type Konto } from './stack'
+
+/**
+ * Die ausgelieferte App gegen den Server mit den sechs Migrationen und dem Entwurf B der Architekturprüfung.
+ * Schaltet die Datenbank um: allein laufen lassen, ein Arbeiter. Braucht REAL_FASSUNGEN=1, REAL_ALT_BAUM, die Weiche,
+ * EINSPIEL_DIR und ENTWURF_B; B5 dazu REAL_EDGE=1 mit einer `delete-account`, die `begin_account_deletion` ruft.
+ */
+test.skip(!ENTWURF_B || process.env.REAL_FASSUNGEN !== '1' || !process.env.REAL_ALT_BAUM, 'ENTWURF_B, REAL_FASSUNGEN=1 und REAL_ALT_BAUM fehlen')
+test.describe.configure({ mode: 'default' })
+test.afterEach(async () => {
+  for (const g of offen.splice(0)) await g.context.close()
+})
+test.afterAll(() => {
+  if (ENTWURF_B) bWeg()
+})
+const stelle = (mitB: boolean) => {
+  if (mitB) bEin()
+  else bWeg()
+  expect(hatB()).toBe(mitB)
+}
+const aktualisieren = (g: Geraet) => g.context.route(`${APP}/**`, (r) => r.continue({ headers: { ...r.request().headers(), 'x-fassung': 'neu' } }))
+const gibtEs = (id: string) => sql(`select 1 from auth.users where id = '${id}'`).length > 0
+const zeile = (g: Geraet, name: string) => g.page.getByRole('listitem').filter({ has: g.page.getByRole('textbox', { name: `Name von ${name}`, exact: true }) })
+async function wechseln(g: Geraet, name: string) {
+  const b = await bestand(g)
+  const id = b.athletes.find((x) => x.name === name)!.id
+  if (b.activeAthleteId === id) return
+  await g.page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  await zeile(g, name).getByRole('button', { name: 'Wechseln' }).click()
+  await expect.poll(async () => (await bestand(g)).activeAthleteId).toBe(id)
+}
+const laborJa = async (g: Geraet) => {
+  await gesundheit(g)
+  await g.page.getByTestId('consent-lab').getByRole('button', { name: 'Einwilligen' }).click()
+  await expect(g.page.getByTestId('lab-panel')).toBeVisible({ timeout: 10_000 })
+}
+/** Was im Konto steht, je Person: lebend oder nur noch vermerkt. */
+function oben(k: Konto, ids: Record<string, string>) {
+  const r = reihen(k.id)
+  const h = sql<{ athlete_id: string; weg: boolean; bytes: number }>(`select athlete_id, deleted_at is not null as weg, octet_length(payload) as bytes from public.health_entries where owner_id = '${k.id}'`)
+  return Object.fromEntries(Object.entries(ids).map(([name, id]) => [name, {
+    person: dokumente(k.id).filter((d) => d.athlete_id === id).map((d) => (d.deleted_at ? 'gelöscht' : 'da')),
+    reihen: r.filter((x) => x.athlete_id === id && !x.deleted_at).map((x) => `${x.kind} ${x.payload.weightKg ?? x.payload.title ?? ''}`).sort(),
+    reihenVermerkt: r.filter((x) => x.athlete_id === id && x.deleted_at).map((x) => `${x.kind} ${JSON.stringify(x.payload)}`).sort(),
+    gesund: h.filter((x) => x.athlete_id === id && !x.weg).length,
+    gesundVermerkt: h.filter((x) => x.athlete_id === id && x.weg).map((x) => x.bytes),
+  }]))
+}
+const hier = async (g: Geraet) => Object.fromEntries((await bestand(g)).athletes.map((a) => [a.name || 'ohne Namen', { messungen: a.results.map((r) => Number(r.score)).sort((x, y) => x - y), tagebuch: a.diary.map((d) => d.weightKg).filter((x) => x != null), trainings: a.workouts.map((w) => w.title), labor: a.health.labs.map((l) => l.value).sort((x, y) => x - y) }]))
+/** Die Antworten auf Schreibzugriffe, seit `ab`. */
+const antwortenSeit = (g: Geraet, ab: number) => [...new Set(g.anfragen.slice(ab).map((x) => `${x.was} ${x.status}`).filter((x) => !/^(GET|OPTIONS)/.test(x)))]
+
+for (const mitB of [false, true])
+  test(`B2 die neue App löscht Bea, die alte hat für sie Ungesendetes, ${mitB ? 'mit' : 'ohne'} B: ${mitB ? 'nichts lebt wieder auf' : 'Vergleich'}, Adas Einträge kommen an`, async ({ browser }) => {
+    test.setTimeout(600_000)
+    stelle(mitB)
+    const k = await konto('b2', 'coach')
+    const g = await neu(browser, 'neu')
+    await anmelden(g, k)
+    await bestandSetzen(g, { name: 'Ada', profile: { birthDate: '1990-05-01' } })
+    await laborJa(g)
+    await befund(g, 70, '2026-04-02')
+    await g.page.goto('/profil', { waitUntil: 'domcontentloaded' })
+    await g.page.getByRole('radio', { name: 'Trainer', exact: true }).click()
+    await g.page.getByRole('button', { name: 'Athlet hinzufügen' }).first().click()
+    await g.page.getByRole('textbox', { name: /^Name von/ }).last().fill('Bea')
+    await expect.poll(async () => (await bestand(g)).athletes.length).toBe(2)
+    await wechseln(g, 'Bea')
+    await bestandSetzen(g, { profile: { birthDate: '1992-05-01' } })
+    await laborJa(g)
+    await befund(g, 48, '2026-03-02')
+    const phrase = await schluesselAnlegen(g)
+    await abgleichen(g)
+    await schichtAbgleichen(g, phrase)
+    const ids = Object.fromEntries((await bestand(g)).athletes.map((a) => [a.name, a.id]))
+    const alt = await neu(browser, 'alt')
+    await anmelden(alt, k)
+    await abgleichen(alt)
+    await schichtAbgleichen(alt, phrase)
+    const start = { oben: oben(k, ids), alt: await hier(alt) }
+    // Ohne Netz auf dem alten Gerät: für beide Personen eine Zeitreihe und einen Befund.
+    alt.netz = false
+    await wechseln(alt, 'Ada')
+    await tagebuch(alt, { gewicht: 61 })
+    await befund(alt, 71, '2026-09-02')
+    await wechseln(alt, 'Bea')
+    await tagebuch(alt, { gewicht: 55 })
+    await befund(alt, 49, '2026-09-02')
+    // Das andere Gerät ist inzwischen aktualisiert und löscht Bea.
+    await aktualisieren(g)
+    await g.page.goto('/profil', { waitUntil: 'domcontentloaded' })
+    await zeile(g, 'Bea').getByRole('button', { name: 'Athlet löschen' }).click()
+    await zeile(g, 'Bea').getByRole('button', { name: 'Endgültig löschen', exact: true }).click()
+    await expect.poll(async () => (await bestand(g)).athletes.length).toBe(1)
+    await abgleichen(g)
+    // Vor dem Aktualisieren gab es keinen gemeinsamen Stand: dann fragt die App, statt überall zu löschen.
+    const gefragt = (await konflikte(g)).length
+    if (gefragt) await entscheiden(g, 'local')
+    const geloescht = oben(k, ids)
+    const ab = alt.anfragen.length
+    await schichtAbgleichen(alt, phrase)
+    await abgleichen(alt, { warten: false })
+    await alt.page.waitForTimeout(5_000)
+    const nachAlt = { oben: oben(k, ids), alt: await hier(alt), antworten: antwortenSeit(alt, ab) }
+    await nachgleichen(g)
+    await schichtAbgleichen(g, phrase)
+    await schichtAbgleichen(alt, phrase)
+    const ende = { oben: oben(k, ids), alt: await hier(alt), neu: await hier(g), labor: (await serverLabor(k, phrase)).lebend }
+    festhalten(`b2-${mitB ? 'mit' : 'ohne'}`, { start, gefragt, geloescht, nachAlt, ende })
+    expect(geloescht.Bea, 'Ausgangslage: Bea ist gelöscht').toMatchObject({ person: ['gelöscht'], reihen: [], gesund: 0 })
+    if (mitB) {
+      expect.soft(nachAlt.oben.Bea, 'gleich nach dem Abgleich der alten App').toMatchObject({ reihen: [], gesund: 0 })
+      expect.soft(nachAlt.oben.Bea.reihenVermerkt.every((x) => x.endsWith('{}')), 'ein Vermerk trägt keinen Inhalt').toBe(true)
+      expect.soft(ende.oben.Bea).toMatchObject({ person: ['gelöscht'], reihen: [], gesund: 0 })
+    }
+    expect.soft(nachAlt.oben.Ada.reihen, 'Adas Tagebuch').toEqual(['diary 61'])
+    expect(nachAlt.oben.Ada.gesund, 'Adas neuer Befund').toBe(start.oben.Ada.gesund + 1)
+  })
+
+for (const schonGeraeumt of [false, true])
+  test(`B3 das Konto ist zum Löschen vermerkt${schonGeraeumt ? ' und geräumt' : ''}, die alte App gleicht ab: im Konto entsteht nichts, auf dem Gerät bleibt alles; nach resume_account kommt alles an`, async ({ browser }) => {
+    test.setTimeout(600_000)
+    stelle(true)
+    const { k, eins: g, phrase } = await einGeraet(browser, 'b3')
+    g.netz = false
+    await messen(g, 3100)
+    await tagebuch(g, { gewicht: 71 })
+    await befund(g, 61, '2026-11-02')
+    const fremd = await rpc(k.token, 'begin_account_deletion', { p_user_id: k.id })
+    ausfuehren(`select public.begin_account_deletion('${k.id}')`)
+    if (schonGeraeumt) ausfuehren(`select public.delete_account_data('${k.id}')`)
+    const inhalt = () => ({ dokumente: dokumente(k.id).length, werte: dokumente(k.id).flatMap((d) => (d.document.results ?? []).map((r) => Number(r.score))).sort(), reihen: reihen(k.id).length, gesund: sql(`select 1 from public.health_entries where owner_id = '${k.id}'`).length })
+    const vorher = inhalt()
+    const vermerkt = (await rpc(k.token, 'my_account_deletion')).body
+    let ab = g.anfragen.length
+    await abgleichen(g, { warten: false })
+    await g.page.waitForTimeout(4_000)
+    await schichtAbgleichen(g, phrase).catch(() => undefined)
+    const gesperrt = { oben: inhalt(), hier: await hier(g), antworten: antwortenSeit(g, ab), sagt: (await g.page.locator('main').innerText()).slice(0, 600) }
+    g.netz = false
+    const weiter = await rpc(k.token, 'resume_account')
+    ab = g.anfragen.length
+    for (let i = 0; i < 2; i++) {
+      await abgleichen(g, { warten: false })
+      await g.page.waitForTimeout(3_000)
+      await schichtAbgleichen(g, phrase).catch(() => undefined)
+    }
+    const danach = { oben: inhalt(), hier: await hier(g), antworten: antwortenSeit(g, ab) }
+    festhalten(`b3-${schonGeraeumt ? 'geraeumt' : 'vermerkt'}`, { fremd, vorher, vermerkt, gesperrt, weiter, danach })
+    expect.soft(fremd.status, 'ein Konto kann sich den Vermerk nicht selbst setzen').toBeGreaterThanOrEqual(400)
+    expect.soft(vermerkt).toBe(true)
+    expect.soft(gesperrt.oben, 'im Konto entsteht nichts').toEqual(vorher)
+    expect.soft(Object.values(gesperrt.hier)[0], 'auf dem Gerät bleibt alles').toEqual({ messungen: [3000, 3100], tagebuch: [71], trainings: [], labor: [48, 52, 61] })
+    expect.soft(Object.values(danach.hier)[0], 'auf dem Gerät auch danach').toEqual({ messungen: [3000, 3100], tagebuch: [71], trainings: [], labor: [48, 52, 61] })
+    expect(danach.oben, 'nach resume_account').toMatchObject({ dokumente: 1, werte: [3000, 3100], reihen: 1, gesund: 4 })
+  })
+
+test.describe('B5 delete-account mit dem zusätzlichen Aufruf', () => {
+  test.skip(process.env.REAL_EDGE_B !== '1', 'REAL_EDGE_B=1 fehlt: die geänderte Edge Function muss laufen')
+  const reste = (id: string) => ({ dokumente: dokumente(id).length, reihen: reihen(id).length, gesund: sql(`select 1 from public.health_entries where owner_id = '${id}'`).length })
+  for (const mitB of [true, false])
+    test(`B5 ${mitB ? 'mit' : 'ohne'} B: das Konto ist ganz weg`, async ({ browser }) => {
+      stelle(mitB)
+      const { k } = await einGeraet(browser, `b5${mitB ? 'm' : 'o'}`)
+      const vorher = reste(k.id)
+      const fehlt = await rpc(k.token, 'begin_account_deletion', { p_user_id: k.id })
+      const antwort = await anfrage(k.token, 'POST', '/functions/v1/delete-account')
+      const nachher = { ...reste(k.id), konto: gibtEs(k.id), vermerk: mitB ? sql(`select 1 from public.account_deletions where user_id = '${k.id}'`).length : null }
+      festhalten(`b5-${mitB ? 'mit' : 'ohne'}`, { vorher, fehlt, antwort, nachher })
+      expect(vorher.gesund, 'Ausgangslage').toBeGreaterThan(0)
+      if (!mitB) expect.soft(fehlt.body, 'was PostgREST ohne die Funktion antwortet').toMatchObject({ code: 'PGRST202' })
+      expect(antwort.status).toBe(200)
+      expect(nachher).toEqual({ dokumente: 0, reihen: 0, gesund: 0, konto: false, vermerk: mitB ? 0 : null })
+    })
+
+  test('B5 Abbruch zwischen den beiden Aufrufen: Daten noch da, das Konto nimmt nichts an, erneut löschen genügt', async ({ browser }) => {
+    stelle(true)
+    const { k } = await einGeraet(browser, 'b5a')
+    const vorher = reste(k.id)
+    ausfuehren('alter function public.delete_account_data(uuid) rename to delete_account_data_weg')
+    let abbruch, zwischen
+    try {
+      abbruch = await anfrage(k.token, 'POST', '/functions/v1/delete-account')
+      const schreiben = await anfrage(k.token, 'POST', '/rest/v1/health_entries', { owner_id: k.id, athlete_id: 'x', entry_id: 'neu', kind: 'lab', payload: 'x' })
+      zwischen = { ...reste(k.id), konto: gibtEs(k.id), vermerkt: (await rpc(k.token, 'my_account_deletion')).body, schreiben }
+    } finally {
+      ausfuehren('alter function public.delete_account_data_weg(uuid) rename to delete_account_data')
+    }
+    const nochmal = await anfrage(k.token, 'POST', '/functions/v1/delete-account')
+    const nachher = { ...reste(k.id), konto: gibtEs(k.id) }
+    festhalten('b5-abbruch', { vorher, abbruch, zwischen, nochmal, nachher })
+    expect(abbruch).toEqual({ status: 500, body: { error: 'delete_failed' } })
+    expect.soft(zwischen).toMatchObject({ ...vorher, konto: true, vermerkt: true })
+    expect.soft(zwischen!.schreiben.status, 'das Konto nimmt nichts an').toBe(403)
+    expect(nochmal.status).toBe(200)
+    expect(nachher).toEqual({ dokumente: 0, reihen: 0, gesund: 0, konto: false })
+  })
+})
