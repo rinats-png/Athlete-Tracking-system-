@@ -52,7 +52,7 @@ weiter gefragt. **Folge:** Ein «Rückgängig», das niemand sonst kannte, hält
 - Das Zusammenlegen zweier Kennungen bleibt für Altbestand und alte Fassungen.
 - **Form:** Beim Zusammenlegen bleibt die kleinere Kennung. Die neue sollte darum vor allen zufälligen
   sortieren, etwa `0000-2026-12-05`. Dann endet auch ein Tag der alten App unter der Datumskennung.
-  Erprobt ist `tag-2026-12-05`, nicht diese Form.
+  Beide Formen sind erprobt, das Nebeneinander mit der alten App nicht.
 - Geprüft: Tag löschen und neu eintragen, mit und ohne Netz, und gegen eine gleichzeitige Löschung.
 - **Nicht geprüft:** Ob Zyklus- und Symptomtage der Gesundheitsschicht dasselbe brauchen.
 
@@ -98,6 +98,20 @@ Gesundheitszeilen mit eigener Revision, direkte Schreibrechte auf die drei Tabel
 
 B ist erst sinnvoll, wenn alte Fassungen abgewiesen sind. **Jetzt nicht empfohlen.** Schritt 4 ist
 bereits der Teil von B, den man heute braucht.
+
+## Was gemessen ist
+
+Alles gegen den nachgebauten Server, Chromium in Telefongrösse. **Keine Abnahme.**
+
+| Lauf mit der Probe (Schritte 1 und 2) | Ergebnis |
+|---|---|
+| `datenregeln`: älterer Gerätespeicher (zwei Fälle), Löschen gegen Rückgängig | halten jetzt, vorher rot |
+| `sync-konflikte`, `sync-bestand`, `sync`, `abnahme-p0-sync` gegen den Prüfbau | 86 von 86 grün |
+| Acht weitere Abgleichsdateien ohne Bildschirm | grün bis auf `sync-merge` «zwei laufende Pläne»; der Fall ist auch ohne die Probe rot (Prüfdaten ungültig) |
+| Zufallsläufe ZUFALL_PLATZ |  |
+
+Nicht gelaufen: `sync-abmelden`, `sync-besitz`, `sync-eingabe`, `sync-push`, `sync-zuordnung`,
+Tablet und Desktop, echter Stack, grosser Bestand, echtes Gerät.
 
 ## Alte App-Fassungen
 

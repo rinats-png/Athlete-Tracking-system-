@@ -24,7 +24,7 @@ Jede Eingabe ist nach der Ruhe sichtbar, ausser ein Mensch hat sie selbst ersetz
 - **Messung:** Prüflauf führt Buch über alle Eingaben. Nach der Ruhe: Buch minus sichtbare Fassungen minus begründete Abgänge = leer.
 - **Begründeter Abgang:** Das Gerät, das ersetzt oder löscht, hatte genau diese Fassung vorher im Bestand.
 - **Ausnahmen:** widerrufene Gesundheitsangaben (R2); gleicher Inhalt unter zwei Kennungen zählt als eine Eingabe; Merkstände von Hinweisen.
-- **Heute: nein.** Verletzt durch älteren Gerätespeicher, gleichzeitigen Eintrag bei Personenlöschung, alte App, denselben Tag auf drei Geräten, Löschen gegen Rückgängig und die Gesundheitsschicht (acht markierte Fälle in `DR`).
+- **Heute: nein.** Verletzt durch älteren Gerätespeicher, gleichzeitigen Eintrag bei Personenlöschung, alte App, denselben Tag auf drei Geräten, Löschen gegen Rückgängig und die Gesundheitsschicht (acht markierte Fälle in `DR`), dazu Saat 7000497 in `sync-zufall`.
 
 ### R2. Widerrufenes kommt nicht zurück
 Nach einem Widerruf steht keine Angabe dieser Einwilligung lesbar auf dem Server oder in einer Freigabe, und kein Gerät schreibt sie zurück.
@@ -52,14 +52,14 @@ Dieselbe Eingabe steht nach beliebig vielen Wiederholungen genau einmal da. Je P
 
 - **Messung:** Jede Anfrage einmal verlieren, verspäten, mit 500 beantworten, die Seite danach schliessen. Nach der Ruhe je Kennung eine Zeile, je Tag ein Eintrag. Zählung nach **jedem** Lauf, nicht erst am Ende.
 - **Ausnahmen:** «Beide behalten» als Antwort auf eine Frage.
-- **Heute:** Wiederholung **ja** (`DR`); ein Eintrag je Tag **nein** bei drei Geräten (Y6).
+- **Heute:** Wiederholung **ja** (`DR`); ein Eintrag je Tag **nein** bei drei Geräten (`DR`, Y6).
 
 ### R6. Kein «abgeglichen» bei unvollständiger Übertragung
 Der Lauf meldet nur dann Erfolg, wenn der Unterschied zwischen Gerät und Server leer ist, abgesehen von offenen Fragen. Diese werden genannt.
 
 - **Messung:** Bei jedem Lauf mit `ok`: Bestand des Geräts gegen die Serverzeilen vergleichen. Dasselbe am Bildschirm für den Text «Alles abgeglichen».
 - **Ausnahmen:** bewusst zurückgehaltene Angaben und Gerätedaten (Testtage, Einstellungen).
-- **Heute: ja** (`DR`, vier Fehlerarten an jeder Anfrage).
+- **Heute: nein.** In `DR` eingehalten (vier Fehlerarten an jeder Anfrage). Der Zufallslauf `sync-zufall` verletzt sie auf diesem Stand mit den Saaten 7000439 und 7000749: «abgeglichen», obwohl ein Tagebuchtag verschieden ist.
 
 ### R7. Gelöschtes kommt nicht ungefragt zurück
 Ein gelöschter Eintrag erscheint nur wieder, wenn ein Mensch ihn zurückholt oder jemand ihn anderswo geändert hat; im zweiten Fall wird gefragt.

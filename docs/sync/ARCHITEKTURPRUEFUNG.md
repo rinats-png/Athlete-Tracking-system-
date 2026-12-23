@@ -122,7 +122,7 @@ Hier ist die Bauweise empfindlich, aber im geprüften Ablauf nicht falsch.
 - `push_series`: Bedingung je Zeile, Wiederholung liefert `same`, keine Doppel.
 - Frage statt Überschreiben bei Dokument und Zeitreihe.
 - Jeder Lauf ist an Konto, Bestand und Epoche gebunden.
-- Unlesbares und Neueres bleibt unberührt liegen; ein unvollständiger Lauf meldet sich nicht als abgeglichen.
+- Unlesbares und Neueres bleibt unberührt liegen; ein unvollständiger Lauf meldet sich nicht als abgeglichen (Stufe 2 schränkt das ein: siehe U7, zwei Saaten).
 - Das Einwilligungsgedächtnis wächst nur; ein Widerruf überlebt alte Geräte.
 
 Ausgeführt und eingehalten: fünf Geräte gleichzeitig, Abbruch nach jedem
@@ -150,6 +150,10 @@ nicht, weil es für den Server verschiedene Zeilen sind.
 - Drei Geräte tragen denselben Tag ein, zwei gleichzeitig: Ein Wert steht danach nirgends mehr. *Ausgeführt, verletzt.*
 - Gegenprobe: Derselbe Ablauf mit **einer Kennung aus dem Datum** hält. Auch Y6 (beide Antworten)
   und Y7 der Fremdprüfung werden damit grün, ohne eine Zeile Produktcode. *Ausgeführt.*
+
+- Drei **neue** Funde aus 1000 frischen Zufallsläufen auf `1295f6b8` (Saat ab 7000001) betreffen alle einen
+  Tag unter zwei Kennungen: 7000497 verliert ein Gewicht, 7000439 und 7000749 melden «abgeglichen», obwohl
+  der Tag verschieden ist. Mit der Datumskennung sind alle drei weg. *Ausgeführt.*
 
 U7 gehört nach der Schwere gleich hinter U2: Es trifft den häufigsten Eintrag der App.
 
@@ -195,6 +199,7 @@ In den gelesenen Unterlagen habe ich dazu nichts gefunden:
    Verlust, wenn zwei Geräte denselben Eintrag ändern. Das widerspricht der Entscheidung N8
    (Konkurrierendes zeigen, Server-Revision statt Gerätezeit).
 3. **U5 im Dokument:** Löschen gegen Rückgängig.
+4. **Drei Saaten in `sync-zufall`** (7000439, 7000497, 7000749), siehe U7. Zwei davon widerlegen das Versprechen «abgeglichen».
 
 ## Antwort auf die Frage
 
