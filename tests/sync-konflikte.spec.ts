@@ -508,6 +508,7 @@ test.describe('Der Bestand wechselt (Team verlassen)', () => {
     const row = a.page.getByTestId('sync-unsent')
     await expect(row).toHaveAttribute('data-count', '2')
     const [download] = await Promise.all([a.page.waitForEvent('download'), a.page.getByTestId('sync-unsent-save').click()])
+    if (process.env.KYDON_SPUR) console.log('SPUR489 nach dem Sichern', a.page.url(), 'Zeilen', await row.count())
     const text = readFileSync((await download.path())!, 'utf8')
     const file = JSON.parse(text)
     expect(ids(file.data.athletes[0].results)).toEqual(['r2'])
@@ -529,6 +530,7 @@ test.describe('Der Bestand wechselt (Team verlassen)', () => {
     await expect.poll(async () => ids((await athlete(owner.page)).results)).toEqual(['r1', 'r2'])
     expect(ids((await athlete(owner.page)).workouts)).toEqual(['w1', 'w2', 'w3'])
 
+    if (process.env.KYDON_SPUR) console.log('SPUR489', a.page.url(), JSON.stringify(await a.page.evaluate(() => ({ unsent: localStorage.getItem('kydon.unsent.v1'), schluessel: Object.keys(localStorage).join(), sicht: document.visibilityState, text: document.body.innerText.slice(0, 600) })).catch((e: Error) => e.message)), 'Zeilen', await row.count())
     // Verwerfen erst nach Rückfrage.
     await a.page.getByTestId('sync-unsent-ask').click()
     await a.page.getByTestId('sync-unsent-drop').click()

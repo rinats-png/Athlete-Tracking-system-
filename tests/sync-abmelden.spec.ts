@@ -785,6 +785,16 @@ test.describe('Der Browser hat den Gerätespeicher geräumt', () => {
     const gleich = await zweit()
     await evict(page)
     console.log(`ZWEITSCHRIFT ${test.info().project.name} gleich nach dem Ablegen ${gleich}, nach dem Räumen ${await zweit()}`)
+    if (process.env.KYDON_SPUR) {
+      page.on('framenavigated', (f) => console.log('SPUR geht nach', f.url()))
+      page.on('console', (m) => console.log('SPUR Konsole', m.text().slice(0, 200)))
+      page.on('pageerror', (e) => console.log('SPUR Fehler', e.message.slice(0, 200)))
+      page.on('request', (r) => { if (/rest|auth/.test(r.url())) console.log('SPUR fragt', r.method(), r.url().slice(0, 160)) })
+      const lage = () => page.evaluate(() => ({ sitzung: { ...sessionStorage }, schluessel: Object.keys(localStorage).join(), hoehe: JSON.parse(localStorage.getItem('kydon.data.v1') ?? 'null')?.athletes[0].profile.heightCm })).catch((e: Error) => e.message.slice(0, 80))
+      console.log('SPUR vor dem Start', JSON.stringify(await lage()))
+      await page.goto('/', { waitUntil: 'commit' })
+      for (let i = 0; i < 12; i++) { console.log(`SPUR ${i}`, JSON.stringify(await lage()), await zweit().catch(() => 'lädt')); await page.waitForTimeout(500) }
+    }
     await settle(page)
     const here = height(await athlete(page))
     expect(here === 190 || (await syncState(page)).conflicts.includes('athlete-1'), `hier steht ${here}, ohne Rückfrage`).toBe(true)
