@@ -134,23 +134,96 @@ export function loadSum(entries: StoredDiaryEntry[], endDay: string, days = 7): 
 }
 
 /**
+ * Tageslast, soweit bekannt. Ein Eintrag ohne Einheit ist ein Ruhetag (0).
+ * Kein Eintrag oder eine Einheit ohne RPE heisst unbekannt, nicht 0.
+ */
+export function knownDayLoad(entry: StoredDiaryEntry | null | undefined): number | null {
+  return !entry || entry.sessions.some(isRpeMissing) ? null : dayLoad(entry)
+}
+
+/**
+ * Einträge, aus denen Last gelesen werden darf. Ohne Einheit ist ein Eintrag
+ * nur dann ein Ruhetag, wenn er nach der ersten Einheit liegt (wer erst nur
+ * den Schlaf führte, hat nicht geruht) und an dem Tag weder eine Aktivität
+ * noch ein Training vorliegt (`busy`). Sonst ist der Tag unbekannt.
+ */
+export function loadDiary(entries: StoredDiaryEntry[], busy: ReadonlySet<string> = new Set()): StoredDiaryEntry[] {
+  const first = entries.reduce<string | null>((m, e) => (e.sessions.length > 0 && (m == null || e.day < m) ? e.day : m), null)
+  return entries.filter((e) => e.sessions.length > 0 || (first != null && e.day > first && !busy.has(e.day)))
+}
+
+/** Tage mit importierter Aktivität oder erfasstem Training. */
+export function busyDays(...lists: (readonly { day: string }[] | undefined)[]): Set<string> {
+  return new Set(lists.flatMap((l) => (l ?? []).map((x) => x.day)))
+}
+
+/** Ruhetage der letzten vier Wochen, die in die Lastwerte eingehen. */
+export function restDays(entries: StoredDiaryEntry[], today: string, busy?: ReadonlySet<string>, days = 28): string[] {
+  const trusted = loadDiary(entries, busy)
+  return window(trusted, closedEnd(trusted, today), days).flatMap(({ day, entry }) => (entry && entry.sessions.length === 0 ? [day] : []))
+}
+
+/**
+ * Letzter abgeschlossene Tag: ohne Eintrag oder ohne Einheit ist der laufende
+ * Tag noch offen (ein Check-in am Morgen sagt nichts über den Nachmittag).
+ */
+export function closedEnd(entries: StoredDiaryEntry[], today: string): string {
+  return entries.some((e) => e.day === today && e.sessions.length > 0) ? today : shiftDay(today, -1)
+}
+
+/**
+ * Mittlere Tageslast über `days` Tage bis `endDay`; null, sobald ein Tag
+ * unbekannt ist. Unbekannte Tage sind weder 0 noch der Durchschnitt.
+ */
+export function fullLoadMean(entries: StoredDiaryEntry[], endDay: string, days: number): number | null {
+  let sum = 0
+  for (const { entry } of window(entries, endDay, days)) {
+    const load = knownDayLoad(entry)
+    if (load == null) return null
+    sum += load
+  }
+  return sum / days
+}
+
+/** Wochenlast, nur wenn alle sieben Tage bekannt sind. */
+export function weekLoad(entries: StoredDiaryEntry[], endDay: string): number | null {
+  const mean = fullLoadMean(entries, endDay, 7)
+  return mean == null ? null : mean * 7
+}
+
+/**
+ * Was dem Lastvergleich der letzten vier Wochen fehlt: unbekannte Tage, in
+ * wie vielen der Wochen sie liegen und welche es sind (jüngste zuerst). Damit
+ * an der Stelle eines Werts steht, warum er fehlt.
+ */
+export function loadGaps(entries: StoredDiaryEntry[], today: string, busy?: ReadonlySet<string>): { weeks: number; days: number; missing: string[] } {
+  const trusted = loadDiary(entries, busy)
+  const end = closedEnd(trusted, today)
+  const perWeek = [0, 1, 2, 3].map((k) =>
+    window(trusted, shiftDay(end, -7 * k), 7).flatMap(({ day, entry }) => (knownDayLoad(entry) == null ? [day] : [])),
+  )
+  const missing = perWeek.flat().sort().reverse()
+  return { weeks: perWeek.filter((w) => w.length > 0).length, days: missing.length, missing }
+}
+
+/**
  * Belastungsverhältnis: 7-Tage-Mittel zu 28-Tage-Mittel der Tageslast.
  *
  * Bewusst nur als Zahl, ohne «Korridor». Die Literatur zum acute:chronic
  * workload ratio ist umstritten; als Vorhersage von Verletzungen taugt er
  * nicht. Als Beschreibung — «diese Woche war das 1,4-fache deiner letzten
- * vier» — ist er ehrlich und nützlich. Null, solange keine vier Wochen da
- * sind: ein Quotient aus drei Tagen wäre Zahlenzauber.
+ * vier» — ist er ehrlich und nützlich. Gerechnet wird nur, wenn alle 28 Tage
+ * bis zum letzten abgeschlossenen Tag bekannt sind (`closedEnd`,
+ * `knownDayLoad`): ein Ruhetag ist ein Eintrag ohne Einheit.
  */
 export const CHRONIC_DAYS = 28
 export const ACUTE_DAYS = 7
-export function acuteChronic(entries: StoredDiaryEntry[], endDay: string): number | null {
-  const chronicEntries = window(entries, endDay, CHRONIC_DAYS).filter((w) => w.entry != null)
-  if (chronicEntries.length < CHRONIC_DAYS * 0.5) return null
-  const chronic = loadSum(entries, endDay, CHRONIC_DAYS) / CHRONIC_DAYS
-  if (chronic <= 0) return null
-  const acute = loadSum(entries, endDay, ACUTE_DAYS) / ACUTE_DAYS
-  return acute / chronic
+export function acuteChronic(all: StoredDiaryEntry[], endDay: string, busy?: ReadonlySet<string>): number | null {
+  const entries = loadDiary(all, busy)
+  const end = closedEnd(entries, endDay)
+  const chronic = fullLoadMean(entries, end, CHRONIC_DAYS)
+  if (chronic == null || chronic <= 0) return null
+  return fullLoadMean(entries, end, ACUTE_DAYS)! / chronic
 }
 
 /**

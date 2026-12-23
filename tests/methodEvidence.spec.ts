@@ -74,3 +74,9 @@ test.describe('Am Test sichtbar', () => {
     await expect(page.getByText('Methodenbeleg')).toHaveCount(0)
   })
 })
+
+test('eine Studie steht nur bei Tests, die sie tatsächlich erhebt', () => {
+  // Am Register gelesen: NCT07095153 führt den SJFT nicht, NCT07083258 keinen Ringer-Fitnesstest.
+  expect(evidenceForTest('special_judo_fitness_test').map((e) => e.nct)).not.toContain('NCT07095153')
+  expect(evidenceForTest('special_wrestling_fitness_test').map((e) => e.nct)).not.toContain('NCT07083258')
+})

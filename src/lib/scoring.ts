@@ -1,3 +1,4 @@
+import { outdatedMetric } from '@/domain/metricContract'
 import { getTest, TEST_CATALOG } from '@/data/testCatalog'
 import { directionOf } from '@/data/metricDirection'
 import { basisOf } from '@/domain/comparisonBasis'
@@ -87,7 +88,7 @@ function toMeasurements(results: StoredResult[], axisIds: string[]): Measurement
 
     for (const [dimension, metricKey] of Object.entries(test.dimensionMetrics)) {
       const value = source[metricKey as string]
-      if (value == null || !Number.isFinite(value)) continue
+      if (value == null || !Number.isFinite(value) || outdatedMetric(result, metricKey as string)) continue
       out.push({
         ...common,
         axisId: dimension,
@@ -101,7 +102,7 @@ function toMeasurements(results: StoredResult[], axisIds: string[]): Measurement
     for (const axis of metricAxes) {
       if (axis!.source.kind !== 'metric') continue
       const value = source[axis!.source.metricKey]
-      if (value == null || !Number.isFinite(value)) continue
+      if (value == null || !Number.isFinite(value) || outdatedMetric(result, axis!.source.metricKey)) continue
       out.push({
         ...common,
         axisId: axis!.id,

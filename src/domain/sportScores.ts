@@ -1,3 +1,4 @@
+import { outdatedMetric } from '@/domain/metricContract'
 import type { StoredResult } from '@/lib/store/localStore'
 import { getTest } from '@/data/testCatalog'
 import { disciplineById } from '@/data/sportProfiles'
@@ -50,7 +51,7 @@ function bestMetric(
   direction: 'higher' | 'lower',
 ): number | null {
   const own = comparableByProtocol(results)
-    .filter((r) => r.testSlug === slug && r.metrics?.[metric] != null)
+    .filter((r) => r.testSlug === slug && r.metrics?.[metric] != null && !outdatedMetric(r, metric))
     .sort((a, b) => b.performedAt.localeCompare(a.performedAt))
   const values = own
     .filter((r) => protocolKey(r) === protocolKey(own[0]))

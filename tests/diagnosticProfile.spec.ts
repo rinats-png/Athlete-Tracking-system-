@@ -41,8 +41,11 @@ test.describe('Diagnostikprofil', () => {
     const profile = buildDiagnosticProfile({ disciplineId: 'judo', sex: 'male', birthDate: '1998-01-01', results: [] })
     const sjft = profile.ranked.find((t) => t.slug === 'special_judo_fitness_test')!
     expect(sjft.reasons).toContain('core')
-    expect(sjft.reasons).toContain('reference')
-    expect(profile.recommendedStart.map((t) => t.slug)).toContain('special_judo_fitness_test')
+    // Die Quelle belegt die Zahl der Personen nicht: ohne Vergleich darf er auch nicht mit einem werben.
+    expect(sjft.reasons).not.toContain('reference')
+    const heber = buildDiagnosticProfile({ disciplineId: 'powerlifting', sex: 'male', birthDate: '1998-01-01', results: [] })
+    expect(heber.ranked.find((t) => t.slug === 'back_squat_1rm')!.reasons).toContain('reference')
+    expect(heber.recommendedStart.map((t) => t.slug)).toContain('back_squat_1rm')
   })
 
   test('was schon gemessen ist, steht nicht mehr zum Start', () => {

@@ -302,7 +302,7 @@
   "meaning": {
     "title": "Was bedeutet das?",
     "hint": "Gerechnet aus deinen Messungen und, wo es eine gibt, aus der genannten Vergleichsgruppe. Nichts davon ist eine medizinische Aussage.",
-    "percentile": "Von 100 Personen aus der Gruppe «{{group}}» lägen rund {{below}} unter deinem Wert und {{above}} darüber.",
+    "percentile": "Von 100 Werten der Gruppe «{{group}}» lägen rund {{below}} unter deinem Wert und {{above}} darüber.",
     "band": "Die Quelle ordnet diesen Wert dem Band «{{band}}» zu, bezogen auf {{group}}. Ein Perzentil gibt sie nicht her.",
     "noReference": "Für diesen Test gibt es keine publizierte Vergleichsgruppe. Der Wert sagt etwas über dich im Vergleich zu dir selbst — und mehr behauptet die App hier nicht.",
     "changeFirst": "Noch keine Vormessung: Ab der zweiten Messung siehst du den Unterschied, ab der fünften auch, ob er mehr ist als deine übliche Schwankung.",
@@ -321,15 +321,15 @@
       "median": "Median der Gruppe: {{median}}",
       "alone": "Bisher hat niemand sonst im Kader diesen Test gemessen. Ab zwei Messungen steht hier ein Vergleich."
     },
-    "percentileModel": "Schätzung aus Mittelwert und Streuung: Von 100 Personen aus der Gruppe «{{group}}» lägen etwa ≈{{below}} unter deinem Wert und ≈{{above}} darüber.",
+    "percentileModel": "Schätzung aus Mittelwert und Streuung: Von 100 Werten der Gruppe «{{group}}» lägen etwa ≈{{below}} unter deinem Wert und ≈{{above}} darüber.",
     "limitSwim": "Damit die nächste Messung vergleichbar ist: Becken, Schwimmstil, Startart, Zeitnahme und Tageszeit gleich halten.",
     "changeFirstProtocol": "Noch keine Vormessung unter denselben Bedingungen. Messungen mit anderer Methode, anderem Protokoll oder anderer Last zeigen keine Veränderung von dir, sondern eine andere Messung.",
-    "percentileLower": "Von 100 Personen aus der Gruppe «{{group}}» lägen rund {{above}} über deinem Wert und {{below}} darunter. Hier ist der niedrigere Wert der bessere.",
-    "percentileModelLower": "Schätzung aus Mittelwert und Streuung: Von 100 Personen aus der Gruppe «{{group}}» lägen etwa ≈{{above}} über deinem Wert und ≈{{below}} darunter. Hier ist der niedrigere Wert der bessere.",
+    "percentileLower": "Von 100 Werten der Gruppe «{{group}}» lägen rund {{above}} über deinem Wert und {{below}} darunter. Hier ist der niedrigere Wert der bessere.",
+    "percentileModelLower": "Schätzung aus Mittelwert und Streuung: Von 100 Werten der Gruppe «{{group}}» lägen etwa ≈{{above}} über deinem Wert und ≈{{below}} darunter. Hier ist der niedrigere Wert der bessere.",
     "changeNoBasis": "Ob der Unterschied mehr ist als deine übliche Schwankung, lässt sich diesmal nicht sagen. Den Grund findest du unter «Deine Entwicklung»."
   },
   "metricMeaning": {
-    "avg_velocity_m_s": "Die mittlere Geschwindigkeit über die Strecke. Bei kurzen Sprints steckt darin auch die Beschleunigungsphase.",
+    "avg_velocity_m_s": "Die mittlere Geschwindigkeit über die Strecke. Bei kurzen Sprints aus dem Stand steckt darin auch die Beschleunigungsphase.",
     "fatigue_index_percent": "Der Leistungsabfall über die Belastung, in Prozent. Er beschreibt den Verlauf innerhalb dieses einen Tests, nicht die Ermüdbarkeit allgemein.",
     "ftp_watt": "Die Leistung, die über längere Zeit gehalten werden kann, geschätzt aus einem 20-Minuten-Abschnitt. Sie hängt am verwendeten Messgerät.",
     "grip_asymmetry_percent": "Der Unterschied zwischen beiden Händen in Prozent. Eine Seitendifferenz ist eine Beobachtung, keine Diagnose.",
@@ -347,7 +347,8 @@
     "station_total_s": "Die acht Stationen zusammen, ohne Läufe und Wechsel.",
     "run_decay_percent": "Wie viel langsamer die Läufe 7–8 waren als die Läufe 1–2, in Prozent. Kleiner heisst: das Tempo hält über das Rennen.",
     "total_actions": "Alle Aktionen über die Runden zusammen.",
-    "round_decay_percent": "Wie viel weniger Aktionen die letzte Runde hatte als die erste, in Prozent. Kleiner heisst: bis zum Ende gleichmässig."
+    "round_decay_percent": "Wie viel weniger Aktionen die letzte Runde hatte als die erste, in Prozent. Kleiner heisst: bis zum Ende gleichmässig.",
+    "grip_mean_kg": "Das Mittel aus dem Wert der stärkeren und der schwächeren Hand. Nur berechnet, wenn beide Hände gemessen wurden."
   },
   "pricing": {
     "eyebrow": "Profil",
@@ -400,45 +401,6 @@
     "sameAs": "Wie {{tier}}, mit mehr Athleten und mehr Trainern im Team.",
     "promiseMeasure": "Messen und Auswerten kostet nichts. Bezahlt wird für Einordnung, Vorausschau und die Betreuung mehrerer Athleten — nicht für den Zugang zu den eigenen Werten.",
     "promiseHistory": "Endet eine Stufe, bleibt dein Bestand vollständig. Nichts wird gelöscht, nichts gesperrt, der Export bleibt offen.",
-    "feature": {
-      "card": "Performance Card zum Teilen",
-      "coachProof": "Wirksamkeitsnachweis — belegen, dass die Betreuung wirkt",
-      "csvImport": "Bestehende Tabellen einlesen",
-      "errorBand": "Messfehler und das Urteil, ob eine Veränderung echt ist",
-      "export": "Vollständiger Export, jederzeit und kostenlos",
-      "forecast": "Formprognose auf ein Datum, mit Unsicherheitsband",
-      "groupTest": "Gruppentestmodus für einen ganzen Testtag",
-      "heatmap": "Gruppen-Heatmap",
-      "history": "Eigener Verlauf, unbegrenzt viele Messungen",
-      "measure": "Alle Tests mit Protokoll und Bedingungen",
-      "multiAthlete": "Bis zu drei Athleten in einem Konto",
-      "multiCoach": "Weitere Trainer im Team — gleicher Bestand, eine Zählung",
-      "ownProfile": "Sechs Achsen gegen die eigene Bestleistung",
-      "percentile": "Perzentil, wo eine belegte Referenz vorliegt",
-      "plusForAthletes": "Deine Athleten bekommen Plus, ohne selbst zu zahlen",
-      "reminders": "Wiederholungstermine und Kalenderdatei",
-      "reportPdf": "Druckfertiger Report",
-      "requirementGap": "Welche Achse für deine Disziplin am meisten bringt",
-      "seasonPlan": "Kontrollpunkte bis zum Wettkampf",
-      "sync": "Automatischer Abgleich: Sicherung und alle deine Geräte",
-      "targetStandards": "Zielwerte des konkreten Einstellungstests",
-      "unlimitedReports": "Reports ohne Deckel",
-      "whiteLabel": "Eigenes Logo im Report",
-      "yearReview": "Jahresrückblick",
-      "diaryLight": "Tagebuch light: Gewicht, Schlaf, Energie, Einheiten",
-      "diaryFull": "Volles Tagebuch: Schlafqualität, Stress, Muskelkater, Schritte, Adhärenz, Notiz",
-      "trainingLog": "Trainingslog mit Sätzen, e1RM und Muskelvolumen",
-      "loadMonitoring": "Belastung: Wochenlast, Verhältnis 7:28, Blockvergleich",
-      "nutrition": "Ernährung: Mahlzeiten, Makros, Referenzumsatz, Open Food Facts",
-      "decisionLog": "Decision-Log mit Wirkungsprüfung",
-      "cockpit": "Cockpit mit Signalen und einstellbaren Schwellen",
-      "health": "Gesundheitsschicht: Laborverlauf, Symptome, Zyklus, Medikation (Art. 9)",
-      "peakWeek": "Peak Week als Protokoll",
-      "sportModule": "Die Kennzahlen der eigenen Sportart an einer Stelle",
-      "durability": "Ermüdungsresistenz: frisch gegen ermüdet, aus deinen Tests, im Verlauf",
-      "sportAnalysis": "HYROX- und Kampfsport-Auswertung: Laufabfall, Stationen, Runden",
-      "runAnalysis": "Läufe: Import von Strava oder Garmin, Form, Prognosen"
-    },
     "coachUpgrade": "Wer seine Stufe überschreitet, misst weiter: Es gibt vierzehn Tage Frist, und der Wechsel kostet nur die anteilige Differenz für den Rest des Jahres.",
     "founder": "Gründerpreis: {{percent}} % auf das erste Jahr jeder Trainerstufe — für die ersten {{count}} Trainer.",
     "switchTo": "Zu {{plan}} wechseln"
@@ -536,7 +498,6 @@
     "forRounds_other": "für {{count}} Runden"
   },
   "coachDash": {
-    "title": "Trainerbereich",
     "intro": "Eine Zeile je Athlet, sortiert nach Aufmerksamkeitsbedarf. Die Liste soll die Arbeit vorgeben, nicht das Alphabet.",
     "athletes": "Athleten",
     "thisMonth": "Diagnostiken diesen Monat",
@@ -627,9 +588,6 @@
       "solo": "Ein Bestand für dich allein. Kein Umschalter, keine fremden Daten.",
       "coach": "Mehrere Athleten auf diesem Gerät, umschaltbar über die Kopfzeile. Jeder hat seinen eigenen Bestand, seine eigene Historie und seine eigenen Berichte."
     },
-    "athletes": "Athleten",
-    "addAthlete": "Athlet hinzufügen",
-    "unnamed": "Ohne Namen",
     "nameOf": "Name von {{name}}",
     "active": "Aktiv",
     "select": "Wechseln",
@@ -667,13 +625,6 @@
     },
     "importTarget": "Importieren für",
     "filter": {
-      "search": "Athleten suchen",
-      "sport": "Sportart",
-      "allSports": "Alle Sportarten",
-      "noSport": "Ohne Sportart",
-      "shown": "{{shown}} von {{total}} angezeigt",
-      "none": "Niemand passt zur Suche.",
-      "more": "Weitere {{count}} zeigen",
       "onlyShown": "Nur angezeigte auswählen",
       "removeShown": "Angezeigte abwählen",
       "showNames": "Namen zeigen",
@@ -837,7 +788,6 @@
     "new": "Neue Diagnostik",
     "newTitle": "Neue Diagnostik",
     "newIntro": "Wähle eine Vorlage oder stelle die Tests selbst zusammen. Rechts siehst du, welche Achsen der Termin abdeckt — eine Lücke lässt sich später nicht nachtragen, ohne den Vergleich zu verzerren.",
-    "all": "Alle Termine",
     "count_one": "{{count}} Termin",
     "count_other": "{{count}} Termine",
     "back": "Zur Diagnostik",
@@ -1049,6 +999,8 @@
     }
   },
   "result": {
+    "outdatedNote": "Frühere Zirkelwerte zum Ermüdungsindex wurden anders gerechnet und zählen nicht mit.",
+    "outdatedMetric": "nach früherer Rechnung, nicht vergleichbar",
     "modelPercentile": "Modellschätzung aus Mittelwert und Streuung",
     "eyebrow": "Auswertung",
     "yourValue": "Dein Wert",
@@ -1122,7 +1074,16 @@
     "rangeAbove": "über Perzentil {{percentile}}",
     "rangeBelow": "unter Perzentil {{percentile}}",
     "rangeBetween": "zwischen Perzentil {{from}} und {{to}}",
-    "readByAi": "Werte zweimal von einer KI aus der Quelle gelesen, noch nicht von einer Fachperson geprüft."
+    "nearCenter": "im Bereich der Mitte",
+    "centerRange": "{{value}} (95-%-Bereich {{from}} bis {{to}})",
+    "smallSample": "{{center}} {{value}} · kleine Stichprobe, {{n}} Personen",
+    "fieldQuarter": {
+      "1": "Unterstes Viertel innerhalb des Wettkampffelds",
+      "2": "Zweites Viertel von unten innerhalb des Wettkampffelds",
+      "3": "Zweites Viertel von oben innerhalb des Wettkampffelds",
+      "4": "Oberstes Viertel innerhalb des Wettkampffelds"
+    },
+    "readByAi": "Werte zweimal von einer KI aus der Quelle gelesen oder gerechnet, noch nicht von einer Fachperson geprüft."
   },
   "reminders": {
     "eyebrow": "Verlauf",
@@ -1150,10 +1111,7 @@
     "notifyOn": "Systembenachrichtigung ist erlaubt",
     "notifyDenied": "Systembenachrichtigungen sind für diese Seite abgelehnt. Das lässt sich nur in den Browsereinstellungen ändern.",
     "notifyUnsupported": "Dieser Browser kennt keine Systembenachrichtigungen.",
-    "notifyLimit": "Diese Systemmeldung erscheint nur, während die App geöffnet ist. Für Erinnerungen bei geschlossener App schalte unten Push ein.",
-    "notifyTitle": "Nachmessung fällig",
-    "notifyBody_one": "{{test}} ist zur Nachmessung fällig.",
-    "notifyBody_other": "{{count}} Tests sind zur Nachmessung fällig."
+    "notifyLimit": "Diese Systemmeldung erscheint nur, während die App geöffnet ist. Für Erinnerungen bei geschlossener App schalte unten Push ein."
   },
   "testInfo": {
     "measures": "Was wird gemessen?",
@@ -1187,6 +1145,7 @@
     "anchor": "Bezugswert {{anchor}}",
     "percentiles": "P{{from}}–P{{to}}: {{values}}",
     "n": "n = {{n}}",
+    "nAtLeast": "mindestens {{n}} Personen",
     "nUnknown": "n unbekannt",
     "qualityHint": {
       "A": "A – Normtabelle oder Metaanalyse",
@@ -1808,6 +1767,7 @@
       "pr_beyond_noise": "Die neue Bestleistung liegt ausserhalb deiner Messschwankung.",
       "pr_within_noise": "Die neue Bestleistung liegt noch innerhalb deiner Messschwankung.",
       "two_declines_beyond_noise": "Die beiden jüngsten Messungen liegen weiter unter deinem früheren Niveau, als deine Messschwankung erklärt.",
+      "week_above_own_level_atLeast": "Diese Woche liegt mindestens {{pct}} % über deiner üblichen Woche.",
       "week_above_own_level": "Diese Woche liegt {{pct}} % über deiner üblichen Woche.",
       "load_and_markers": "Hohe Woche und zugleich {{markers}} Erholungsmarker ausserhalb deiner Bandbreite.",
       "several_days_below": "{{days}} der letzten {{of}} Tage mit Wert unter deiner eigenen Bandbreite.",
@@ -1858,11 +1818,13 @@
       },
       "load_spike_review": {
         "title": "Belastung deutlich über deinem Niveau",
-        "body": "Diese Woche {{load}} AU, üblich sind etwa {{typical}} AU. Beschreibend, keine Aussage über Risiko."
+        "body_atLeast": "Diese Woche mindestens {{load}} AU, üblich sind etwa {{typical}} AU. Beschreibend, keine Aussage über Risiko. Gilt, wenn in den Vorwochen keine Einheit fehlt.",
+        "body": "Diese Woche {{load}} AU, üblich sind etwa {{typical}} AU. Beschreibend, keine Aussage über Risiko. Gilt, wenn in den Vorwochen keine Einheit fehlt."
       },
       "load_plus_recovery": {
         "title": "Hohe Woche, Erholung auffällig",
-        "body": "Belastung {{pct}} % über üblich und {{markers}} Erholungsmarker ausserhalb deiner Bandbreite. Ein Anlass für ein Gespräch, keine Diagnose."
+        "body_atLeast": "Belastung mindestens {{pct}} % über üblich und {{markers}} Erholungsmarker ausserhalb deiner Bandbreite. Ein Anlass für ein Gespräch, keine Diagnose. Gilt, wenn in den Vorwochen keine Einheit fehlt.",
+        "body": "Belastung {{pct}} % über üblich und {{markers}} Erholungsmarker ausserhalb deiner Bandbreite. Ein Anlass für ein Gespräch, keine Diagnose. Gilt, wenn in den Vorwochen keine Einheit fehlt."
       },
       "sleep_deviation": {
         "title": "Weniger Schlaf als üblich",
@@ -1987,6 +1949,13 @@
     "disclaimer": "Alle Angaben sind Selbsteinschätzungen an einem Tag, keine Messwerte. Die Bereitschaft ist das ungewichtete Mittel der beantworteten Fragen — eine Gewichtung liesse sich nicht begründen. KYDON leitet daraus keine Trainingsfreigabe und keine gesundheitliche Bewertung ab."
   },
   "load": {
+    "gaps": "In {{weeks}} der letzten 4 Wochen fehlen Angaben (fehlende Tage: {{days}}; zuletzt {{list}}). Ein Ruhetag ist ein Eintrag ohne Einheit mit mindestens einer Angabe; du kannst ihn im Tagebuch nachtragen. Tage vor deiner ersten Einheit und Tage mit Training oder Aktivität ohne Einheit gelten als unbekannt. Gab es an einem Tag Training oder Aktivität, trag die Einheit ein.",
+    "gapsShort": "In {{weeks}} von 4 Wochen fehlen Angaben",
+    "spikeUnchecked": "Eine hohe Woche ist deshalb nicht ausgeschlossen.",
+    "restDays": "Als Ruhetag gezählt (letzte {{weeks}} Wochen): {{list}}",
+    "restCount": "Ruhetage eingerechnet: {{n}}",
+    "limits": "Einschränkungen",
+    "evenLoad": "Die Tage streuen um weniger als 5 % ihres Mittels oder haben keine Last; dann gibt es keine Monotonie (Regel von KYDON).",
     "eyebrow": "Belastung",
     "title": "Trainingslast und Ermüdungsresistenz",
     "intro": "Die Last aus deinem Tagebuch (Dauer × Anstrengung) über Tage und Wochen, darunter, wie viel Leistung dir unter Ermüdung bleibt. Alles gegen dich selbst, nicht gegen andere.",
@@ -2002,7 +1971,7 @@
     "weeks": {
       "title": "Zwölf Wochen",
       "typical": "Übliche Woche (Mittel der vier Wochen davor): {{value}} AU",
-      "noTypical": "Für eine übliche Woche braucht es mindestens zwei der vier Vorwochen mit je drei Einträgen.",
+      "noTypical": "Für eine übliche Woche braucht es mindestens zwei der vier Vorwochen, vollständig erfasst.",
       "aria": "Wochenlast der letzten zwölf Wochen als Balken",
       "thisWeek": "diese Woche",
       "legend": "Blass: Woche mit weniger als drei Einträgen. Strich: Woche ohne Eintrag."
@@ -2013,16 +1982,18 @@
       "change": "Zur Vorwoche",
       "monotony": "Monotonie",
       "strain": "Strain",
+      "spikeCondition": "Gilt, wenn in den Vorwochen keine Einheit fehlt.",
+      "spikeAtLeast": "Diese Woche liegt mindestens {{pct}} % über deiner üblichen Woche (nur die eingetragenen Tage gezählt) — mehr als die {{threshold}} %, ab denen KYDON darauf hinweist. Ein Anlass hinzuschauen, keine Aussage über Risiko.",
       "spike": "Diese Woche liegt {{pct}} % über deiner üblichen Woche — mehr als die {{threshold}} %, ab denen KYDON darauf hinweist. Ein Anlass hinzuschauen, keine Aussage über Risiko.",
       "vsTypical": "Gegen deine übliche Woche: {{pct}} %.",
-      "method": "Monotonie = Mittel der Tageslasten / deren Streuung (ab 5 erfassten Tagen); Strain = Wochenlast × Monotonie. Die Hinweisschwelle von 30 % ist eine Festlegung von KYDON, kein Grenzwert aus der Literatur."
+      "method": "Monotonie = Mittel der Tageslasten / deren Streuung (nur wenn alle sieben Tage bekannt sind; unter 5 % Streuung kein Wert, Regel von KYDON); Strain = Wochenlast × Monotonie. Die Hinweisschwelle von 30 % ist eine Festlegung von KYDON, kein Grenzwert aus der Literatur."
     }
   },
   "durability": {
     "title": "Ermüdungsresistenz",
     "why": "Wie viel deiner frischen Leistung unter Ermüdung bleibt — ermüdet in Prozent von frisch.",
     "empty": "Die Zahl kommt aus Tests, die frisch und ermüdet in sich tragen. Einer davon genügt für den Anfang:",
-    "method": "Ermüdungszirkel: Satz 4 zu Satz 1. Wiederholter Sprint: letzter zu höchstem Sprint. SJFT: Wurfrate der Serie C zu Serie A. Brick: frische 5-km-Pace (höchstens 56 Tage davor) zur Laufpace nach dem Rad. Eine Veränderung gilt erst, wenn die beiden jüngsten Werte weiter vom eigenen früheren Median abweichen als deine Streuung erklärt (mindestens 3 Prozentpunkte — eine Festlegung von KYDON).",
+    "method": "Ermüdungszirkel: Satz 4 zu Satz 1. Wiederholter Sprint: letzter zu höchstem Sprint. SJFT: Wurfrate der Serie C zu Serie A. Brick: frische 5-km-Pace (höchstens 56 Tage davor) zur Laufpace nach dem Rad. Eine Veränderung gilt erst, wenn die beiden jüngsten Werte weiter vom eigenen früheren Median abweichen als deine Streuung erklärt (nie kleiner als ein Zählschritt der Messwerte). Verglichen werden nur Messungen unter gleichen Vorgaben, je Tag eine. Beim Brick zählt nur ein Lauf über genau 5 km, gegen einen nicht abgebrochenen frischen 5-km-Lauf. HYROX: Läufe 1–2 zu Läufen 7–8. Kampfrunden: letzte zu erster Runde.",
     "detail": {
       "reps": "frisch {{fresh}} Wdh., ermüdet {{fatigued}} Wdh.",
       "W": "höchster Sprint {{fresh}} W, letzter {{fatigued}} W",
@@ -2032,8 +2003,8 @@
       "actions": "erste Runde {{fresh}} Aktionen, letzte {{fatigued}}"
     },
     "verdict": {
-      "unknown_one": "{{count}} Messung — für ein Urteil braucht es mindestens sechs.",
-      "unknown_other": "{{count}} Messungen — für ein Urteil braucht es mindestens sechs.",
+      "unknown_one": "{{count}} Messung — für ein Urteil braucht es Messungen an mindestens sechs verschiedenen Tagen.",
+      "unknown_other": "{{count}} Messungen — für ein Urteil braucht es Messungen an mindestens sechs verschiedenen Tagen.",
       "within_noise": "Innerhalb deiner Streuung: früher üblich {{baseline}} %, erkennbar wäre eine Veränderung ab {{detectable}} Prozentpunkten.",
       "improved": "Beide jüngsten Werte liegen mehr als {{detectable}} Prozentpunkte über deinem früheren Median ({{baseline}} %).",
       "worsened": "Beide jüngsten Werte liegen mehr als {{detectable}} Prozentpunkte unter deinem früheren Median ({{baseline}} %)."
@@ -2134,6 +2105,7 @@
       "perHour": "{{value}} g/h",
       "below": "unter der Spanne",
       "sweat": "Schweissrate {{rate}} l/h, Masseverlust {{loss}} %",
+      "massLoss": "Masseverlust {{loss}} %",
       "lossAbove2": "über 2 % der Körpermasse",
       "gi": "Magen-Darm {{score}} von 3",
       "source": "Spannen nach Thomas et al. (2016) und Jeukendrup (2014); 90 g/h setzen Glukose-Fruktose-Gemische und Gewöhnung voraus. Schweissrate und die 2-%-Marke nach Sawka et al. (2007, ACSM). Urin und Atemwasser sind nicht abgezogen.",
@@ -2174,7 +2146,7 @@
         "none_in_race": "Im Rennen selbst meist nicht nötig; vorher zählt mehr.",
         "g30_60": "Im Wettkampf 30–60 g Kohlenhydrate pro Stunde, je nach Dauer und Verträglichkeit.",
         "g30_90": "Im Wettkampf 30–60 g pro Stunde, ab etwa 2,5 Stunden bis etwa 90 g pro Stunde mit mehreren Kohlenhydratarten.",
-        "g60_90": "Im Wettkampf üblicherweise 60–90 g Kohlenhydrate pro Stunde, mit mehreren Kohlenhydratarten und vorher geübt.",
+        "g60_90": "Im Wettkampf bis etwa 90 g Kohlenhydrate pro Stunde, mit mehreren Kohlenhydratarten und vorher geübt.",
         "advanced": "90–120 g pro Stunde nur nach Magen-Darm-Training und nie als Standard; die Evidenz dafür ist deutlich schwächer.",
         "between_bouts": "Während des Kampfes meist nichts; zwischen den Kämpfen kleine, leicht verdauliche Kohlenhydrate und Flüssigkeit, soweit verträglich.",
         "breaks": "In Pausen, Auszeiten und Halbzeit kleine Mengen Kohlenhydrate und Flüssigkeit, soweit verträglich."
@@ -2412,25 +2384,6 @@
       "broadcastNoRr": "Die Uhr sendet nur den Puls, keine Schlagabstände."
     },
     "noAdvice": "Die HRV wird nur gegen deine eigene Bandbreite gelesen. Sie ist kein Befund und keine Trainingsfreigabe."
-  },
-  "whatsNew": {
-    "eyebrow": "Was ist neu",
-    "title": "Neu bei KYDON:",
-    "close": "Verstanden",
-    "items": {
-      "search": "Suche: Die Lupe oben findet Sportarten, Tests, Trainings, Pläne und Übungen, zum Beispiel «Norwegian 4×4», «Cooper» oder «Judo». Oder du wählst, was du trainieren willst: Ausdauer, VO2max, Kraft, Kraftausdauer, Griffkraft und mehr. Ein gefundenes Training startest du direkt.",
-      "sensitive": "Gesundheitsnahe Angaben — Schlaf, Stress, Puls, Körperfett, Beschwerden — gleicht KYDON nur noch mit deiner ausdrücklichen Einwilligung ab. Ohne sie bleiben sie auf dem Gerät. Entscheiden kannst du im Profil unter «Daten».",
-      "account": "Konto und Abgleich: KYDON gleicht jetzt mit deinem Konto von selbst ab. Deine Daten sind auf Servern in der EU gesichert und auf jedem deiner Geräte aktuell. Ausschalten kannst du das im Profil — vorher siehst du, was dann nicht mehr geht.",
-      "design": "Neues Design: Milchglas-Karten mit Ebenen, Mono-Ziffern für Messwerte und ruhigere Übergänge — hell und dunkel.",
-      "tests": "Testbibliothek nach Protokoll 1.0: 126 Tests in 29 Bereichen, jeder mit Ziel, Aufbau, Schritten und Bewertung.",
-      "images": "Fotos der Testaufbauten in den Beschreibungen statt Skizzen.",
-      "fuel": "Neuer Bereich Fuel in der unteren Leiste: die Regel deiner Disziplin (Ausdauer, Kampfsport, Teamsport) mit Quellen und Evidenzabzeichen, Plan für Einheit und Wettkampf, deine Schweißrate und Magen-Darm-Grenze.",
-      "tournament": "Turniertag-Planer für Kampfsport: Verpflegung und Flüssigkeit zwischen den Kämpfen.",
-      "supplements": "Informationsseite zu Nahrungsergänzung mit Evidenz, Quellenlinks und Anti-Doping-Hinweis — ohne Dosierung und ohne Marken.",
-      "energy": "Tagebuch: neues Feld „Energie in der Einheit“ (1–5) neben Verpflegung und Magen-Darm.",
-      "protein": "Proteinspanne jetzt 1,6–2,2 g/kg und Tag (bisher 1,2–2,0).",
-      "pro": "Ernährung und Fuel gehören zu Pro."
-    }
   },
   "fuel": {
     "eyebrow": "Fuel",
@@ -2840,7 +2793,7 @@
         "outlook": {
           "ambitious": "Ehrgeizig",
           "realistic": "Realistisch",
-          "safe": "Sicher"
+          "safe": "Zurückhaltend"
         },
         "outlookText": "Dein Ziel {{target}} liegt gegenüber der Spanne {{low}} bis {{high}}.",
         "note": "Die Zeiten sind eine Spanne, keine Zusage. Sie gelten für flache Strecken, gute Tage und passendes Training; Hitze, Gelände und Tagesform verschieben sie."
@@ -2974,7 +2927,8 @@
       },
       "risk": {
         "title": "Belastungsverhältnis",
-        "text": "Letzte 7 Tage gegen die 4 Wochen davor: {{ac}}. Monotonie {{mono}}. Beschreibend, keine Ampel."
+        "text": "Letzte 7 Tage gegen die 4 Wochen davor: {{ac}}. Monotonie {{mono}}. Beschreibend, keine Ampel.",
+        "textNoMono": "Letzte 7 Tage gegen die 4 Wochen davor: {{ac}}. Beschreibend, keine Ampel."
       },
       "race": {
         "title": "Halbmarathon",
@@ -3452,44 +3406,6 @@
       "line": "{{day}} · {{intent}}",
       "minutes": "ca. {{count}} Min. Arbeit und Pause, ohne Aufwärmen"
     },
-    "intent": {
-      "VO2MAX": "VO₂max",
-      "REPEATED_SPRINT": "Wiederholte Sprints",
-      "MAX_STRENGTH": "Maximalkraft",
-      "POWER": "Power",
-      "PLYOMETRIC": "Plyometrie",
-      "AEROBIC_BASE": "Grundlagenausdauer",
-      "COMPROMISED_RUNNING": "Laufen unter Ermüdung",
-      "HYROX_STATIONS": "Hyrox-Stationen",
-      "GRIP_ENDURANCE": "Griffausdauer",
-      "FIGHT_SIMULATION": "Kampfsimulation",
-      "RACE_REHEARSAL": "Wettkampfprobe",
-      "THRESHOLD": "Schwelle",
-      "REPEATED_HIGH_INTENSITY": "Wiederholte hohe Intensität",
-      "LONG_ENDURANCE": "Lange Ausdauer",
-      "RECOVERY_AEROBIC": "Aktive Erholung",
-      "RELATIVE_STRENGTH": "Relative Kraft",
-      "HYPERTROPHY_SUPPORT": "Muskelaufbau",
-      "STRENGTH_ENDURANCE": "Kraftausdauer",
-      "ISOMETRIC_STRENGTH": "Isometrische Kraft",
-      "ACCELERATION": "Beschleunigung",
-      "MAX_SPEED": "Maximale Geschwindigkeit",
-      "AGILITY_COD": "Agilität und Richtungswechsel",
-      "COMBAT_ROUNDS": "Kampfrunden",
-      "TAPER_MAINTENANCE": "Taper und Erhalt",
-      "GPP": "Allgemeine Grundlage",
-      "METCON": "Metcon",
-      "MOBILITY": "Beweglichkeit",
-      "PRIMING": "Priming",
-      "STRENGTH_VOLUME": "Kraftvolumen"
-    },
-    "block": {
-      "interval": "{{reps}} × {{work}} Min. Arbeit, {{rec}} Min. aktive Pause, {{min}}–{{max}} % der maximalen Herzfrequenz",
-      "sprint": "{{sets}} Sätze × {{reps}} × {{dist}} m, maximal, Pause höchstens {{rec}} s",
-      "strength": "{{sets}} Sätze bei {{min}}–{{max}} % 1RM. Die Übung wählt der Trainer.",
-      "strengthOpen": "{{min}}–{{max}} % 1RM, maximale Bewegungsabsicht. Übung, Sätze und Wiederholungen wählt der Trainer.",
-      "jumps": "Sprungformen und Umfang wählt der Trainer."
-    },
     "evidence": {
       "strength": "Evidenz: {{level}}",
       "specificity": "Spezifität: {{level}}",
@@ -3509,7 +3425,6 @@
       "EXTRAPOLATED": "übertragen"
     },
     "review": {
-      "unreviewed": "Fachlich noch nicht geprüft",
       "reviewed": "Geprüft von {{name}} am {{date}}"
     },
     "limits": "Grenzen der Evidenz",
@@ -3533,38 +3448,6 @@
     },
     "budget": "Hohe Intensität: {{used}} von {{max}} Einheiten pro Woche (harte Runden zählen mit).",
     "note": "Dieser Plan ist ein Vorschlag aus hinterlegten Regeln und kein ärztlicher oder therapeutischer Rat. Der Trainer ändert und entscheidet.",
-    "rules": {
-      "vo2_4x4": {
-        "title": "Intervalle 4 × 4 Minuten",
-        "limit0": "Die Stärke gilt für die Entwicklung der VO₂max, nicht für die Leistung in der Sportart.",
-        "limit1": "Direkte Evidenz für Hybrid und Kampfsport zu genau dieser Form ist niedrig.",
-        "limit2": "Andere Intervallformen können gleichwertig sein; 4 × 4 ist nicht allgemein überlegen."
-      },
-      "rst_30m": {
-        "title": "Wiederholte Sprints, 3 Sätze × 6 × 30 m",
-        "limit0": "Läufe bis 10 Sekunden, Pause bis 60 Sekunden; Alter 14 bis 35 Jahre, 2 bis 12 Wochen.",
-        "limit1": "Mehr Frequenz, Dauer, Volumen oder Distanz brachte keinen belegten Zusatznutzen.",
-        "limit2": "Für Hybrid nur übertragen; für Grappling verwandt (Team- und Kampfsport), nicht direkt untersucht."
-      },
-      "max_strength_80": {
-        "title": "Maximalkraft ab 80 % 1RM",
-        "limit0": "Allgemein ist die Evidenz hoch, im Kampfsport mittel (Frauen unterrepräsentiert). Hier gilt die vorsichtigere Stufe.",
-        "limit1": "Wiederholungen, Übung und Reihenfolge legt die Quelle nicht fest: die Wahl der Übung bleibt beim Trainer.",
-        "limit2": "Periodisierung selbst ist für den Krafteffekt nicht belegt.",
-        "limit3": "Bei Ausdauersportlern (Radsport, Evidenz niedrig) verbesserte schweres Krafttraining Effizienz und Leistung ohne Änderung der VO₂max; in Hybridplänen bleibt Kraft deshalb erhalten."
-      },
-      "power_30_70": {
-        "title": "Power bei 30 bis 70 % 1RM",
-        "limit0": "Maximale konzentrische Bewegungsabsicht. Sätze und Wiederholungen legt KYDON nicht fest; eine Frequenz nennt die Quelle nicht.",
-        "limit1": "Im Kampfsport verbesserte Krafttraining auch spezifische Aktionen; Frauen unterrepräsentiert."
-      },
-      "plyo_combat": {
-        "title": "Plyometrie im Kampfsport",
-        "limit0": "Die Stichproben waren überwiegend männlich und mehrheitlich unter 18 Jahre alt; keine automatische Übertragung auf Frauen, Masters oder Elite.",
-        "limit1": "Kein Effekt auf Körper-, Fett- oder Muskelmasse.",
-        "limit2": "Sprungformen, Kontakte und Aufbau legt die Quelle nicht fest: sie wählt der Trainer."
-      }
-    },
     "hint": {
       "title": "Zur Studienlage",
       "concurrent": "Kraft und harte Ausdauer liegen an getrennten Tagen, soweit der Wochenplan es zulässt. Eine feste Reihenfolge ist nicht belegt. Bei gleichzeitigem Training zeigte sich ein kleiner Nachteil bei der Beinkraft von Männern, nicht von Frauen; daraus folgt hier keine Geschlechtsregel.",
@@ -3577,7 +3460,6 @@
       "toBlock": "Zum aktiven Block",
       "pauses": "Dein laufender Plan wird dabei pausiert. Du findest ihn unter «Pausierte Pläne» und kannst ihn dort fortsetzen."
     },
-    "openSession": "Offene Einheit: Absicht ohne belegte Dosis",
     "supervision": "KYDON-Regel, nicht wissenschaftlich geprüft: Unter 18 nur mit fachkundiger Aufsicht und sauberer Technik trainieren. Keine Maximalversuche allein."
   },
   "block": {
@@ -3615,12 +3497,6 @@
       "title": "Bericht zum Block",
       "count": "{{done}} von {{planned}} geplanten Einheiten abgeschlossen",
       "noMetrics": "Dieser Block hat keine Messung am Ende.",
-      "missing": "Keine Messung am Blockende erfasst.",
-      "open": "Die Messung am Blockende steht noch aus.",
-      "better": "Verbesserung um {{change}}, über der Messschwankung (belegt ab {{limit}}).",
-      "worse": "Verschlechterung um {{change}}, über der Messschwankung (belegt ab {{limit}}).",
-      "noise": "Änderung um {{change}}, innerhalb der Messschwankung (belegt ab {{limit}}). Eine Veränderung ist nicht belegt.",
-      "unknown": "Die Messschwankung ist noch nicht bekannt, die Änderung lässt sich nicht einordnen.",
       "note": "Der Bericht stellt Plan und Messung gegenüber. Er sagt nicht, ob der Plan die Ursache einer Veränderung war."
     },
     "close": "Block abschließen",
@@ -3941,7 +3817,6 @@
     },
     "evNote": "Neben den Einheiten stehen Wettkampf, Testtage, Diagnostiktermine und fällige Nachmessungen.",
     "time": {
-      "at": "{{time}} Uhr",
       "none": "ganztägig",
       "clear": "Ohne Uhrzeit",
       "occurrence": "Uhrzeit dieses Termins",
@@ -3963,10 +3838,7 @@
       "unsupported": "Dieses Gerät kann aus dem Browser nicht benachrichtigen. Nutze den Export in den Gerätekalender mit Alarm.",
       "askPermission": "Benachrichtigungen erlauben",
       "pushLink": "Push einstellen",
-      "icsNote": "«In den Gerätekalender» übernimmt Uhrzeit und Erinnerung. Der Export ist eine Momentaufnahme: nach Änderungen in KYDON erneut exportieren. Änderungen im Gerätekalender kommen nicht zurück in KYDON.",
-      "notifyTitle": "Training heute",
-      "notifyBody": "Heute steht eine Trainingseinheit an.",
-      "notifyBodyAt": "Training um {{time}} Uhr."
+      "icsNote": "«In den Gerätekalender» übernimmt Uhrzeit und Erinnerung. Der Export ist eine Momentaufnahme: nach Änderungen in KYDON erneut exportieren. Änderungen im Gerätekalender kommen nicht zurück in KYDON."
     },
     "sync": {
       "title": "Plan geändert seit dem letzten Export",
@@ -3977,7 +3849,6 @@
     }
   },
   "own": {
-    "tag": "Eigene Einheit",
     "title": "Plan selbst erstellen",
     "intro": "Lege einen leeren Plan an und füge deine Einheiten von Hand hinzu.",
     "note": "Eigene Einheiten sind deine Entscheidung. KYDON belegt sie nicht und prüft sie nicht gegen Studien.",
@@ -4231,7 +4102,6 @@
     "loading": "Bibliothek wird geladen …",
     "notFound": "Nicht gefunden",
     "notFoundBody": "Diesen Eintrag gibt es in der Bibliothek nicht.",
-    "unreviewed": "Fachlich ungeprüft – Testphase. Dosierungen stammen aus Regeln, die noch kein fachlicher Review freigegeben hat. Im Zweifel mit Trainer abstimmen.",
     "filter": {
       "pattern": "Bewegungsmuster",
       "equipment": "Gerät",
@@ -4396,9 +4266,6 @@
       "time_s": "Zeit (s)",
       "work_s_or_reps": "Arbeitszeit oder Wiederholungen"
     },
-    "restS": "Pause {{s}} s",
-    "minutes": "{{n}} min",
-    "sessionTag": "Bibliotheksplan",
     "why": {
       "plan": "Aus dem Bibliotheksplan «{{plan}}», Planversion {{version}}.",
       "rule": "Dosis in den Grenzen der Methodenregel {{rule}}.",
@@ -4699,13 +4566,10 @@
     "filter": "Für {{sport}}"
   },
   "look": {
-    "info": "Mehr dazu",
     "today": {
       "label": "Heute im Plan",
       "go": "Los geht’s",
-      "toPlan": "Zum Plan",
-      "missed": "verpasst · nachholen?",
-      "percentile": "Perzentil {{score}}"
+      "toPlan": "Zum Plan"
     },
     "hub": {
       "catchUp": "nachholen",
@@ -7469,5 +7333,49 @@
   "push": {
     "offer": "Push ist auf diesem Gerät aus, seit du dich hier abgemeldet hast. Einschalten kannst du es auch später unter «Erinnerungen».",
     "offerLater": "Nicht jetzt"
+  },
+  "formulaText": {
+    "one_rm_kg": {
+      "reference": "Epley (1985); Gültigkeitsgrenze: Reynolds, Gordon & Robergs (2006), J Strength Cond Res 20(3):584–592",
+      "formula": "Last × (1 + Wiederholungen / 30); eine Wiederholung ist die Last selbst. Im Trainingslog zählen Wiederholungen plus RIR",
+      "note": "Streuung wächst mit der Wiederholungszahl. Reynolds et al. (2006): für lineare Gleichungen höchstens zehn Wiederholungen. Die Testeingabe erlaubt höchstens zehn; im Trainingslog zählen Sätze über zehn Wiederholungen plus RIR nicht als Bestwert. Die Grenze von zehn ist nur an Brust- und Beinpresse gezeigt, die App wendet sie auch auf andere Übungen an."
+    },
+    "fight_endurance_score": {
+      "formula": "Mittel aus zwei Teilwerten (0–100): kleinster SJFT- oder SWFT-Index und kleinster Abfall über wiederholte Aktionen",
+      "note": "Zu ersetzen durch eine validierte Kennzahl für kampfnahe Ermüdungsresistenz. Der SJFT-Index allein ist belegt, seine Verrechnung mit dem Wiederholungsabfall ist es nicht."
+    },
+    "fatigue_index_percent": {
+      "formula": "Zirkel 4 × 30 s: (erster − letzter Satz) / erster × 100. Sprint- und Leistungstests: (bester − schlechtester oder letzter Wert) / bester × 100. Schlag- und Wiederholungstests: erste 30 s gegen den Rest je 30 s. Bei Steigerung kein Wert",
+      "note": "Die Rechnung selbst ist in der Sprintliteratur üblich, erster gegen letzten Satz aber schlecht wiederholbar (Glaister et al. 2004, an Sprints); was als auffälliger Abfall gilt, ist hier gesetzt und braucht Referenzwerte je Sportart."
+    },
+    "load_spike": {
+      "formula": "Wochenlast (sRPE, 7 Tage) mehr als 30 % über der mittleren Wochenlast der Vorwochen (letzte vier, mindestens zwei davon). Verglichen werden nur Wochen, in denen alle sieben Tage bekannt sind (ein Ruhetag ist ein Eintrag ohne Einheit; kein Eintrag und Einheiten ohne RPE sind unbekannt). Ist der laufende Tag noch offen, endet die Woche gestern. Fehlen in der laufenden Woche Angaben, sind aber alle vier Vorwochen vollständig, wird nur gemeldet, wenn die eingetragenen Einheiten allein schon mehr als 30 % darüber liegen («mindestens»). Ohne Einheit zählt ein Eintrag erst ab der ersten Einheit als Ruhetag und nie an Tagen mit Training oder Aktivität",
+      "note": "Die Session-Last selbst ist publiziert (Foster 1998/2001). Die Schwelle von 30 % ist eine Festlegung dieser App für den Hinweis «Belastung ansehen», kein Grenzwert für Verletzungsrisiko — ein solcher ist nicht belegt."
+    },
+    "durability_retention_pct": {
+      "formula": "ermüdete / frische Leistung × 100 (Satz 4 / Satz 1, letzter / bester Sprint, Wurfrate C / A, frische 5-km-Pace / Brick-Pace, HYROX Läufe 1–2 / 7–8, Kampf letzte / erste Runde)",
+      "note": "Der Quotient ist üblich; welche Veränderung erkennbar ist, kommt aus der eigenen Streuung (dieselbe Schwelle wie beim typischen Messfehler), nie kleiner als ein Ableseschritt der beiden Messwerte. Ein publizierter Messfehler je Test fehlt."
+    },
+    "fuel_sport_carbs_g_per_kg": {
+      "formula": "Kohlenhydrate je Tag nach Disziplin. Ausdauer: Lauf 5–10 km 5–8, Marathon/Ultra 6–10, Rad 5–12, Schwimmen 5–8, Triathlon kurz 5–10, lang 6–12, Rudern 5–8 g je kg. Für Kampfsport, Fechten und Mannschaftssport gelten eigene Spannen in den Regeln",
+      "note": "Arbeitsbereiche der Master-Spezifikation Fuel Management v2.0, aus den Konsensuspapieren auf die Disziplin übertragen, nicht am Primärtext geprüft. Jede Regel trägt ihr Evidenzobjekt; ohne Regel zeigt die App nichts."
+    },
+    "load_monotony": {
+      "formula": "Session-Last = Dauer (min) × Session-RPE; Monotonie = Mittel der Tageslasten / Standardabweichung über 7 Tage (alle sieben Tage, sonst kein Wert); Strain = Wochenlast × Monotonie. Ohne Einheit zählt ein Eintrag erst ab der ersten Einheit als Ruhetag und nie an Tagen mit Training oder Aktivität",
+      "note": "Im Tagebuch braucht es alle sieben Tage mit Eintrag und vollständigem RPE: ein fehlender Tag ist kein Ruhetag, ein Ruhetag ist ein Eintrag ohne Einheit. Die Lauf-Auswertung nutzt die pulsbasierte Last und zählt Tage ohne Aktivität als 0. KYDON-Regel, nicht wissenschaftlich geprüft: streuen die Tage um weniger als 5 % des Mittels, gibt es keinen Wert. Standardabweichung durch n; die Quelle legt das nicht fest. Foster nennt keine allgemeinen Grenzwerte, nur individuell erkennbare."
+    },
+    "acute_chronic_ratio": {
+      "reference": "Kritik: Lolli et al. (2019), Br J Sports Med 53(15):921–922; Impellizzeri et al. (2020), Int J Sports Physiol Perform 15(6):907–913",
+      "formula": "Tagebuch: Mittel der letzten 7 Tage / Mittel der letzten 28 Tage (gekoppelt), nur wenn alle 28 Tage bekannt sind (ein Ruhetag ist ein Eintrag ohne Einheit; kein Eintrag oder eine Einheit ohne RPE ist unbekannt); ist der laufende Tag noch offen, endet das Fenster gestern. Läufe: Last der letzten 7 Tage / Wochenschnitt der 28 Tage davor (entkoppelt), ab 35 Tagen seit dem ersten Lauf. Ohne Einheit zählt ein Eintrag erst ab der ersten Einheit als Ruhetag und nie an Tagen mit Training oder Aktivität",
+      "note": "Nur beschreibend, ohne Korridor und ohne Ampel. Impellizzeri et al. (2020): kein Beleg, dass das Steuern des Quotienten Verletzungen verhindert; die gekoppelte Form erzeugt Scheinkorrelationen (Lolli 2019). Die beiden Fassungen im Produkt sind nicht dieselbe Zahl."
+    },
+    "readiness_band": {
+      "formula": "Jüngster Wert gegen Median und MAD × 1,4826 der letzten 28 Tage; ausserhalb ab |z| > 1; ab sieben Werten, der jüngste höchstens 2 Tage alt; die Streuung hat je Größe eine Untergrenze; Wochenlast gegen die gleitenden Wochensummen der Tage 7 bis 34 zurück. Ohne Einheit zählt ein Eintrag erst ab der ersten Einheit als Ruhetag und nie an Tagen mit Training oder Aktivität. Gezählt werden nur ganz bekannte Wochen; ein noch offener laufender Tag wird ausgelassen",
+      "note": "Der robuste Massstab ist Statistik-Standard, |z| > 1 und die Fensterlänge sind Festlegungen dieser App. Für die HRV empfiehlt die Literatur das logarithmierte RMSSD und ein gleitendes 7-Tage-Mittel statt des Einzelwerts (Plews et al. 2012, 2013); eine Fassung danach läge näher an der Literatur, auch sie wäre nicht validiert."
+    },
+    "critical_speed_m_s": {
+      "formula": "Steigung der Geraden Strecke = CS · Zeit + D′ über mindestens zwei maximale Läufe von je 2–15 min, je Strecke der jüngste, höchstens 90 Tage vor dem jüngsten Lauf; im 3-Minuten-Test: mittlere Geschwindigkeit der letzten 30 s",
+      "note": "Gültigkeit: Schätzfehler gegen das Laufband 0,14 m/s (Galbraith 2014), kein Messfehler zwischen Testtagen. CS liegt im Mittel rund 8 % über dem MLSS (Nixon et al. 2021) und ist nicht dasselbe. Läufe unter 2 min oder über 15 min zählen nicht, ebenso als nicht maximal erkannte. Aus zwei Läufen ist es eine Näherung; der Schätzfehler ist nicht berechnet. Liegt das Ergebnis unter 70 % des Tempos im längsten Lauf, gibt es keinen Wert (Grenze von KYDON gesetzt, vorläufig). D′ ist der Achsenabschnitt derselben Geraden. Wiederholungsstreuung nach Galbraith: CV 0,4 % (10 Läufer)."
+    }
   }
 }

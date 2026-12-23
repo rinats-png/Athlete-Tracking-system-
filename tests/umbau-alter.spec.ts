@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { REFERENCES } from '../src/data/references'
 import { ageAt } from '../src/domain/age'
 import { ratingContextOf, selectForResult } from '../src/domain/referenceSelection'
-import { matchingReferences } from '../src/features/tests/preparation'
+import { matchingReferences, possibleReferences } from '../src/features/tests/preparation'
 import { resultsToCsv } from '../src/lib/export/csv'
 import { formatNumber, ageFromBirthDate } from '../src/lib/format'
 import { vo2maxFromBeepTest } from '../src/lib/metrics/endurance'
@@ -45,13 +45,14 @@ test.describe('Fachregel', () => {
   })
 
   test('Vorschaltblock und Ergebnis passen dieselben Gruppen', () => {
-    const person = { sex: 'male' as const, birthDate: '2006-05-02', disciplineIds: ['judo'] }
+    // Griffkraft sitzend: Mit 25 Jahren beginnt die erste Gruppe, deren Personenzahl belegt ist.
+    const person = { sex: 'male' as const, birthDate: '1996-05-02', disciplineIds: ['judo'] }
     for (const day of ['2026-05-01', '2026-05-02']) {
-      const announced = new Set(matchingReferences(REFERENCES, person, day))
+      const announced = new Set([...matchingReferences(REFERENCES, person, day), ...possibleReferences(REFERENCES, person, day)])
       const result = {
-        id: 'r', testSlug: 'special_judo_fitness_test', performedAt: `${day}T12:00:00.000Z`, values: {},
-        metrics: { sjft_index: 12, totalThrows: 27 }, score: 12,
-        protocol: { version: revisedVersionOf('special_judo_fitness_test') }, ageYears: null, sex: 'male',
+        id: 'r', testSlug: 'grip_strength', performedAt: `${day}T12:00:00.000Z`, values: { gripKg: 45, gripLeftKg: 44, posture: 1 },
+        metrics: { gripKg: 45, grip_mean_kg: 44.5 }, score: 45,
+        protocol: { version: revisedVersionOf('grip_strength') }, ageYears: null, sex: 'male',
       } as unknown as StoredResult
       const selected = selectForResult(result, person).all
       expect(selected.length, day).toBeGreaterThan(0)

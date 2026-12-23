@@ -308,7 +308,7 @@ export function GroupTestScreen() {
           )}
           {variantFieldsOf(slug).length > 0 && (
             <div className="border-b border-line px-4 py-3">
-              <VariantFields slug={slug} values={variant} onChange={(key, v) => setVariant({ ...variant, [key]: v })} />
+              <VariantFields slug={slug} values={variant} onChange={(changed) => setVariant({ ...variant, ...changed })} />
             </div>
           )}
           <RosterFilter filter={filter} className="border-b border-line px-4 py-3" />

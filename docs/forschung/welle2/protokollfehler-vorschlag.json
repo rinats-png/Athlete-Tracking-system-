@@ -1,5 +1,6 @@
 {
  "stand": "2026-12-22",
+ "ueberholt": "Eingebaut, nicht erneut übernehmen. Beim Sprint-Drag-Carry gilt der Text in der App: Der Zusatz, die Füsse nicht zusammenzuführen, steht nur im Artikel zum Vorgängertest, nicht auf army.mil/aft (gelesen am 22.12.2026). Die Umkehrregel ist dort je Teilstrecke verschieden.",
  "zweck": "Bestätigte Protokollfehler aus der Zweitrecherche. Einbau nur durch die Sitzung «Referenzen».",
  "hinweis_schluessel": "Schlüssel in allen sieben Dateien src/i18n/content/*.json ist der englische Text. en.json führt darunter das Paar en/de, die übrigen sechs die Übersetzung. Mit dem englischen Text ändert sich deshalb der Schlüssel in allen sieben Dateien; en.json wird über scripts/exportContent.ts erzeugt, danach checkLocale je Sprache.",
  "uebersetzungen": "Neu verfasst, nicht von Muttersprachlern gegengelesen.",
