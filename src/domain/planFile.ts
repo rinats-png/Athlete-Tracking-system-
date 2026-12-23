@@ -4,7 +4,7 @@ import { TRAINING_RULES } from '@/data/trainingRules'
 import { INTENTS, type Phase } from '@/domain/trainingTypes'
 import { blocksFor, durationOf } from '@/domain/trainingPlan'
 import type { EvidenceRule } from '@/domain/trainingTypes'
-import { INTENT_OF_TEMPLATE, libraryPlanUsable, materializePlan } from '@/domain/library'
+import { heldRules, INTENT_OF_TEMPLATE, libraryPlanUsable, materializePlan } from '@/domain/library'
 import { libraryMatcher, type FileContent, type ImportLibrary } from '@/domain/planLibraryMatch'
 import { eligibleRules, specificityFor, type PlanMode } from '@/domain/trainingRules'
 import { createOwnBlock, mondayOnOrAfter } from '@/domain/trainingBlock'
@@ -400,6 +400,8 @@ function importVersion2(raw: unknown, ctx: ImportContext): ImportResult {
   if (f.sessions.some((s) => s.parts.some((i) => i >= f.parts.length))) return { ok: false, error: 'not_a_plan' }
   const lib = f.library ? (ctx.library ?? null) : null
   if (f.library && lib?.plan.plan_id !== f.library.planId) return { ok: false, error: 'library' }
+  // Zurückgehaltene Regel: auch über Datei, Vorlage oder Zuweisung nicht neu übernehmen.
+  if (lib && heldRules(lib.plan, lib.index.methodRules).length > 0) return { ok: false, error: 'unreviewed' }
   const reference = lib ? materializePlan(lib.plan, lib.weeks, lib.index, lib.exercises, { id: 'ref', startDay: ctx.startDay, now: ctx.now, disciplineId: null }) : null
   const sameVersion = lib != null && lib.plan.version === f.library?.version
   const match = sameVersion && reference ? libraryMatcher(reference.sessions, lib) : null

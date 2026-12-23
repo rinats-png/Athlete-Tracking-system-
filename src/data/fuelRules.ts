@@ -274,7 +274,7 @@ export const FUEL_RULES: FuelRule[] = [
     intra: 'between_bouts',
     carbLoad: null,
     tournament: true,
-    evidence: ev('low', ['thomas2016'], 'extrapolation', 'related_sport'),
+    evidence: ev('low', ['thomas2016'], 'extrapolation', 'general_athlete', '1.0.1'),
   },
   // --- Teamsport (Stufe 4)
   {
@@ -329,6 +329,6 @@ export const FUEL_RULES: FuelRule[] = [
     carbsPerKg: [3, 7],
     intra: 'breaks',
     carbLoad: null,
-    evidence: ev('low', ['thomas2016'], 'extrapolation', 'related_sport'),
+    evidence: ev('low', ['thomas2016'], 'extrapolation', 'general_athlete', '1.0.1'),
   },
 ]

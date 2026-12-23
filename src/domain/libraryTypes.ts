@@ -67,6 +67,8 @@ export interface MethodRule {
   evidence_default: Specificity
   source: string
   review_status: 'DRAFT_UNREVIEWED' | 'REVIEWED'
+  /** Fachlicher Einwand steht aus: kein Bau bietet einen Plan mit dieser Regel neu an. Nicht in der Oberfläche gezeigt. */
+  review_hold?: { since: string; reason: string }
   notes: string
   evidence_refs?: EvidenceRef[]
   /** v4.1: Begründung der Evidenzstufe bzw. der Quelle. */

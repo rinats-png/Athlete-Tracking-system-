@@ -4554,8 +4554,8 @@
         "reverse_pyramid": "Pyramide inversée"
       },
       "about": {
-        "gvt_10x10": "Dix séries de dix à la même charge, 90 s de pause. Dans deux petites études, dix séries n’ont pas apporté plus que cinq.",
-        "volume_5x10": "Cinq séries de dix à la même charge, 90 s de pause. C’est ainsi que s’entraînait le groupe de comparaison de deux petites études.",
+        "gvt_10x10": "Dix séries de dix, 90 s de pause. Dans deux petites études, dix séries n’ont pas apporté plus que cinq ; elles n’y étaient faites que pour certains exercices.",
+        "volume_5x10": "Cinq séries de dix, comme dans le groupe de comparaison de deux petites études. Les 90 s de pause sont ici la consigne ; l’une des études indique 60–90 s.",
         "cluster": "Trois blocs de 3 × 2, 20 s de pause dans le bloc, puis la pause complète.",
         "rest_pause": "Une série, 20 s de pause, on continue à la même charge, encore une fois. Tu saisis les répétitions.",
         "drop_sets": "Une série, puis plus léger sans pause. La charge est une proposition, adapte-la.",
@@ -7592,7 +7592,7 @@
     },
     "sweat_rate_l_per_h": {
       "formula": "(masse corporelle avant − après + quantité bue) / heures",
-      "note": "L’urine et l’eau expirée ne sont pas déduites. Dans la source, une perte de masse supérieure à 2 % est le repère d’une performance d’endurance diminuée.",
+      "note": "L’urine et l’eau expirée ne sont pas déduites. La source conseille de ne pas perdre plus de 2 % de la masse corporelle en eau pendant l’effort, afin que la performance n’en souffre pas.",
       "reference": "Sawka et al. (2007), ACSM Position Stand: Exercise and Fluid Replacement"
     },
     "hrv_rmssd_ms": {
