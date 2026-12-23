@@ -1,4 +1,15 @@
 {
+  "exclusion": {
+    "used_one": "Av {{count}} värde",
+    "used_other": "Av {{count}} värden",
+    "noValue": "{{count}} utan giltigt värde",
+    "incomparable": "{{count}} ej jämförbara (uppgift saknas eller kan inte kontrolleras)",
+    "outdated": "{{count}} enligt en tidigare instruktion",
+    "method": "{{count}} mätta på annat sätt",
+    "older": "{{count}} gång(er) räknas en äldre mätning, den senaste tas inte med",
+    "unused": "Mätt, tas inte med",
+    "title": "Inte medräknade"
+  },
   "evaluation": {
     "gap": {
       "no_norm": "Det finns ingen granskad norm för det här testet.",

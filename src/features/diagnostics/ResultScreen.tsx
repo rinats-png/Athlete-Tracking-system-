@@ -1,5 +1,4 @@
 import { droppedKeys } from '@/domain/storedRules'
-import { METRIC_UNITS } from '@/lib/resultView'
 import { resultCaveats } from '@/domain/resultCaveats'
 import { isApproachWatt, outdatedMetric } from '@/domain/metricContract'
 import { useMemo, useState } from 'react'
@@ -31,8 +30,8 @@ import { gapKey, nextStep, paceFigure, reclassification } from '@/domain/meaning
 import { MetricMeaning, ShareLine, TargetPanel } from './TargetAndShare'
 import { assessQuality } from '@/domain/dataQuality'
 import { formulaFor } from '@/domain/formulaRegistry'
-import { formatDate, formatDuration, formatNumber, formatSigned } from '@/lib/format'
-import { formatReferenceValue, formatResultValue } from '@/lib/resultView'
+import { formatDate, formatNumber, formatSigned } from '@/lib/format'
+import { formatReferenceValue, formatDerived, formatResultValue } from '@/lib/resultView'
 import { preparePhoto, type PhotoError } from '@/lib/photo'
 import { EditResultPanel } from './EditResultPanel'
 import { OutlookPanel } from './OutlookPanel'
@@ -132,7 +131,8 @@ export function ResultScreen() {
             {/* Was gemessen wurde: derselbe Satz wie auf der Testseite. */}
             <MetricMeaning
               description={pick(test.summary, locale) ?? ''}
-              metricKey={rating.metricKey ?? test.derivedMetrics.find((key) => isMetricShown(key) && !isApproachWatt(result, key) && result.metrics[key] != null) ?? test.primaryMetric}
+              // Die Erklärung der Sauerstoffaufnahme spricht von einer Schätzung: nicht, wo sie selbst gemessen ist.
+              metricKey={test.fields.some((f) => f.key === 'vo2max_ml_kg_min') ? null : (rating.metricKey ?? test.derivedMetrics.find((key) => isMetricShown(key) && !isApproachWatt(result, key) && result.metrics[key] != null) ?? test.primaryMetric)}
             />
             {pace && (
               <p className="mt-2 text-[16px] font-medium" data-testid="result-pace">
@@ -141,7 +141,7 @@ export function ResultScreen() {
             )}
             {rating.metricKey && rating.metricKey !== test.primaryMetric && value(rating.metricKey) != null && (
               <p className="mt-2 text-[13px] text-ink-secondary">
-                {t(`metrics.${rating.metricKey}`)}: <span className="readout">{formatNumber(value(rating.metricKey)!, locale, 1)}</span>
+                {t(`metrics.${rating.metricKey}`)}: <span className="readout">{formatDerived(rating.metricKey, value(rating.metricKey)!, locale)}</span>
               </p>
             )}
             {quality && quality.reasons.length > 0 && (
@@ -164,10 +164,7 @@ export function ResultScreen() {
                         )}
                       </dt>
                       <dd className="readout text-right">
-                        {/* Ein Tempo liest man als Minuten und Sekunden, nicht als «285,00». */}
-                        {key.startsWith('avg_pace_s_')
-                          ? formatDuration(result.metrics[key])
-                          : `${formatNumber(result.metrics[key], locale, 2)}${METRIC_UNITS[key] ? `\u00a0${METRIC_UNITS[key]}` : ''}`}
+                        {formatDerived(key, result.metrics[key], locale)}
                       </dd>
                     </div>
                   ))}

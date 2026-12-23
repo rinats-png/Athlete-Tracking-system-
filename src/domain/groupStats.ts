@@ -3,6 +3,7 @@ import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
 import { conditionValues, distanceNotStated, hasTransitions, incomparableReason, roundCount, statedMethod } from '@/domain/protocolMatch'
 import { variantKeyOf } from '@/domain/testVariants'
 import { comparableByProtocol } from '@/domain/protocolRevision'
+import { nothingExcluded, unusableReason, type Excluded } from '@/domain/resultCoverage'
 
 /**
  * Was eine Gruppe an einer Station gemessen hat.
@@ -26,6 +27,8 @@ export interface GroupStats {
   measured: number
   /** Werte mit anderem oder ohne angegebenes Messverfahren — nicht eingerechnet. */
   otherMethod: number
+  /** Alle Athleten, deren Messung an diesem Tag nicht einfliesst, nach Grund. */
+  excluded: Excluded
   /** Rundenzahl, für die Median und Werte gelten (Kampfsport-Runden); sonst null. */
   rounds: number | null
   /** Die eingerechneten Werte nennen keine Strecke; sie kann verschieden gewesen sein. */
@@ -76,10 +79,12 @@ export function groupStats(
   performedOn: string,
 ): GroupStats {
   const test = getTest(testSlug)
+  let noValue = 0
   const hits = athletes.flatMap((athlete) => {
-    const hit = athlete.results.find(
-      (r) => r.testSlug === testSlug && r.score != null && r.performedAt.slice(0, 10) === performedOn,
-    )
+    const onDay = athlete.results.filter((r) => r.testSlug === testSlug && r.performedAt.slice(0, 10) === performedOn)
+    // Ein verwendbarer Versuch geht vor einem, der nicht zählt.
+    const hit = onDay.find((r) => unusableReason(r) == null) ?? onDay.find((r) => r.score != null)
+    if (!hit && onDay.length > 0) noValue++
     return hit ? [hit] : []
   })
   // Am selben Tag nach zwei Anleitungen gemessen (älterer App-Stand): nicht mischen.
@@ -87,10 +92,19 @@ export function groupStats(
   const leading = leadingMethod(sameInstruction)
   const values = leading.map((hit) => hit.score as number)
 
+  const excluded: Excluded = {
+    ...nothingExcluded(),
+    noValue,
+    incomparable: sameInstruction.filter((r) => incomparableReason(r) != null).length,
+    outdated: hits.length - sameInstruction.length,
+  }
+  excluded.method = sameInstruction.length - values.length - excluded.incomparable
+
   const empty: GroupStats = {
     testSlug,
     measured: values.length,
-    otherMethod: sameInstruction.length - values.length,
+    otherMethod: excluded.method,
+    excluded,
     rounds: leading.length > 0 ? roundCount(leading[0]) : null,
     noDistance: leading.length > 0 && distanceNotStated(leading[0]),
     total: athletes.length,

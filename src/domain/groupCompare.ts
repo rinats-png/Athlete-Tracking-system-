@@ -1,13 +1,14 @@
 import { athleteNames } from '@/domain/athleteName'
 import { getTest } from '@/data/testCatalog'
 import { radarProfile } from '@/lib/scoring'
-import { axisIdsFor } from '@/lib/scoring'
+import { axisIdsFor, touchesAxis } from '@/lib/scoring'
 import { axisById } from '@/data/profileAxes'
 import type { RadarAxis } from '@/types/domain'
 import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
 import { leadingMethod, methodKey } from '@/domain/groupStats'
 import { distanceNotStated, incomparableReason } from '@/domain/protocolMatch'
 import { comparableByProtocol, isOutdatedProtocol } from '@/domain/protocolRevision'
+import { nothingExcluded, unusableReason, type Excluded } from '@/domain/resultCoverage'
 
 /**
  * Athleten nebeneinander (§37, §38).
@@ -63,7 +64,8 @@ export interface TestComparison {
 export interface AxisComparison {
   axisId: string
   /** Ein Eintrag je Ausgewähltem; `score` ist null, wo nicht gemessen wurde. */
-  scores: { athleteId: string; name: string; score: number | null; measured: boolean }[]
+  /** `unused`: gemessen, aber keine Messung dieser Achse fliesst ein. */
+  scores: { athleteId: string; name: string; score: number | null; measured: boolean; unused: boolean }[]
   /** Wie viele der Ausgewählten auf dieser Achse etwas haben. */
   covered: number
   /** Wie viele gemessen haben, auch ohne Zahl. */
@@ -182,6 +184,29 @@ export function compareOnTest(slug: string, athletes: StoredAthlete[], like?: St
 }
 
 /**
+ * Wer im Rang eines Tests fehlt, und warum (Grund seiner jüngsten Messung).
+ * `older`: im Rang steht eine ältere Messung, weil die jüngste nicht zählt.
+ */
+export function coverageOnTest(slug: string, athletes: StoredAthlete[]): { excluded: Excluded; older: number } {
+  const comparison = compareOnTest(slug, athletes)
+  const used = new Map(comparison?.entries.map((e) => [e.athleteId, e.performedAt]))
+  const excluded = nothingExcluded()
+  let older = 0
+  for (const athlete of athletes) {
+    const latest = athlete.results.filter((r) => r.testSlug === slug).sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
+    if (!latest) continue
+    const reason = unusableReason(latest)
+    const since = used.get(athlete.id)
+    if (since != null) {
+      if (latest.performedAt > since && (reason != null || isOutdatedProtocol(latest))) older++
+      continue
+    }
+    excluded[reason ?? (isOutdatedProtocol(latest) ? 'outdated' : 'method')]++
+  }
+  return { excluded, older }
+}
+
+/**
  * Die Profilachsen über die Ausgewählten hinweg.
  *
  * Eine fehlende Achse bleibt null und wird nicht als Null gezeichnet: nicht
@@ -205,6 +230,7 @@ export function compareOnAxes(
         name: names.get(athlete.id) ?? '',
         score: axis?.hasData ? axis.score : null,
         measured: axis?.hasData === true,
+        unused: axis?.hasData !== true && athlete.results.some((r) => unusableReason(r) != null && touchesAxis(r.testSlug, axisId)),
       }
     })
     return {
