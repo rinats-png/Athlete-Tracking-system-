@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openDemo, PLAN_ON, PLAN_OFF_REASON, SKIP_ADVICE, ADVICE_OFF_REASON } from './helpers'
+import { openDemo, PLAN_ON, PLAN_OFF_REASON, SKIP_ADVICE, ADVICE_OFF_REASON, querBlickDannHochkant } from './helpers'
 import { planBlock, type PlanInput } from '../src/domain/trainingPlan'
 import { adoptBlock, blockEndDay, blockReport, blockWeek, mondayOnOrAfter, openSessionsOn, overrideSession, weekChecks, weekdayOf } from '../src/domain/trainingBlock'
 import { CURRENT_SCHEMA_VERSION, emptyData, parseStoredData } from '../src/lib/store/schema'
@@ -207,6 +207,7 @@ test.describe('Block: Bildschirme', () => {
     await page.getByTestId('player-toggle').click()
     // Start öffnet die Intervalle im Vollbild (Ansatz A).
     await expect(page.getByTestId('player-stage')).toBeVisible()
+    await querBlickDannHochkant(page, ['player-toggle'])
     await expect.poll(async () => (await page.getByTestId('player-clock').innerText())).not.toBe('4:00')
     await page.getByTestId('player-toggle').click()
     await page.getByTestId('player-stage-close').click()
