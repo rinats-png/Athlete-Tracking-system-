@@ -2771,6 +2771,7 @@
         "gap_other": "{{count}} jours des 35 derniers ne sont pas renseignés : il n’y a donc ni valeur de forme, ni hausse, ni rapport de charge (la monotonie demande les 7 derniers jours). Tu saisis les jours de repos dans le journal.",
         "gapLink": "Vers le journal",
         "gapOld": "Des jours anciens sans indication pèsent encore : selon ce qui s’est passé, le résultat serait différent. KYDON n’affiche donc ni chiffres ni mot de forme.",
+        "gapOldFix": "Ajouter dans le journal les jours de repos passés aide à le clarifier.",
         "gapDiary_one": "Dont {{count}} avec un entraînement seulement dans le journal : sa charge manque ici. Elle compte une fois la séance importée comme activité.",
         "gapDiary_other": "Dont {{count}} avec un entraînement seulement dans le journal : sa charge manque ici. Elle compte une fois la séance importée comme activité.",
         "note": "Forme = fitness moins fatigue (Banister, 42 et 7 jours). La charge est la durée multipliée par la fraction de fréquence cardiaque au carré. Règle KYDON, non vérifiée scientifiquement : KYDON a choisi lui-même les limites des mots. « Frais » signifie seulement moins de charge qu’avant et ne vaut pas autorisation.",

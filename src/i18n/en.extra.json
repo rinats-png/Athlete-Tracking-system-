@@ -2771,6 +2771,7 @@
         "gap_other": "{{count}} days of the last 35 are unaccounted for, so there is no form value, no increase and no load ratio (monotony needs the last 7 days). You enter rest days in the diary.",
         "gapLink": "To the diary",
         "gapOld": "Older days without an entry still have an effect: depending on what happened on them, the result would differ. So KYDON shows neither figures nor a form word.",
+        "gapOldFix": "Entering past rest days in the diary helps to resolve this.",
         "gapDiary_one": "Of these, {{count}} with training only in the diary: its load is missing here. It counts once the session is imported as an activity.",
         "gapDiary_other": "Of these, {{count}} with training only in the diary: its load is missing here. It counts once the session is imported as an activity.",
         "note": "Form = fitness minus fatigue (Banister, 42 and 7 days). Load is duration times heart-rate fraction squared. KYDON rule, not scientifically tested: KYDON chose the limits of these words itself. “Fresh” only means less load than before and is not a clearance.",

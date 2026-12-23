@@ -2771,6 +2771,7 @@
         "gap_other": "{{count}} Tage der letzten 35 sind ungeklärt: deshalb gibt es keinen Formwert, keine Zunahme und kein Belastungsverhältnis (Monotonie braucht die letzten 7 Tage). Ruhetage trägst du im Tagebuch ein.",
         "gapLink": "Zum Tagebuch",
         "gapOld": "Ältere Tage ohne Angabe wirken noch nach: je nachdem, was an ihnen war, fiele das Ergebnis anders aus. Deshalb zeigt KYDON weder Zahlen noch Formwort.",
+        "gapOldFix": "Ruhetage, die du im Tagebuch nachträgst, helfen, das zu klären.",
         "gapDiary_one": "Davon {{count}} mit Training nur im Tagebuch: Diese Last fehlt hier und zählt erst, wenn die Einheit als Aktivität importiert ist.",
         "gapDiary_other": "Davon {{count}} mit Training nur im Tagebuch: Diese Last fehlt hier und zählt erst, wenn die Einheit als Aktivität importiert ist.",
         "note": "Form = Fitness minus Ermüdung (Banister, 42 und 7 Tage). Die Belastung ist Dauer mal Pulsanteil zum Quadrat. KYDON-Regel, nicht wissenschaftlich geprüft: Die Grenzen der Wörter hat KYDON selbst gewählt. «Frisch» heißt nur weniger Belastung als zuvor und ist keine Freigabe.",
