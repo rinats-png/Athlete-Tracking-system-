@@ -338,18 +338,19 @@ test.describe('Gerätespeicher', () => {
     await page.goto('/tests/cooper_12min', { waitUntil: 'domcontentloaded' })
     await page.getByLabel(/^Distanz/).fill('3100')
     await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
-    await page.waitForURL('**/ergebnis/**')
+    // Nicht gesichert heisst: der Bildschirm bleibt stehen und sagt es, statt ein Ergebnis zu zeigen.
+    await expect(page.getByTestId('entry-unsaved')).toBeVisible()
+    expect(page.url()).toContain('/tests/cooper_12min')
     await expect(page.getByTestId('storage-blocked')).toBeVisible()
     // Der zuletzt bestätigte Stand ist unversehrt — kein halber Schreibvorgang.
     const during = await storedAthlete(page)
     expect(during.results.map((r: { values: { distanceM: number } }) => r.values.distanceM)).toEqual([3000])
 
-    // Platz wieder da: der nächste Schreibvorgang (hier: ein Ziel setzen)
-    // nimmt den Wert aus der Sitzung mit, und die Meldung verschwindet.
+    // Platz wieder da: noch einmal speichern sichert genau diesen Wert,
+    // und die Meldung verschwindet.
     await page.evaluate(() => (window as any).__restoreSetItem())
-    await page.getByRole('button', { name: 'Ziel setzen' }).click()
-    await page.getByLabel(/Zielwert/).fill('3300')
-    await page.getByRole('button', { name: 'Speichern', exact: true }).click()
+    await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
+    await page.waitForURL('**/ergebnis/**')
     await expect(page.getByTestId('storage-blocked')).toHaveCount(0)
     const after = await storedAthlete(page)
     expect(after.results.map((r: { values: { distanceM: number } }) => r.values.distanceM).sort()).toEqual([3000, 3100])

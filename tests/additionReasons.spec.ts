@@ -44,7 +44,7 @@ test('die Sätze liegen nicht im Startpaket', () => {
 })
 
 for (const [ort, route] of [['Sportseite', `/sport/${DEMO}`], ['neuer Termin', '/diagnostik/neu']] as const) {
-  // Der erste Satz steht an der Zeile, der Rest hinter dem ⓘ; auf der Sportseite stehen alle Tests erst nach «alle anzeigen».
+  // Der erste Satz steht an der Zeile, der Rest hinter dem ⓘ; alle Tests stehen erst nach «alle anzeigen».
   test(`${ort}: Begründungen in der gewählten Sprache, kein deutscher Satz`, async ({ page }) => {
     expect(saetze.length).toBeGreaterThan(5)
     await openDemo(page)
@@ -53,7 +53,7 @@ for (const [ort, route] of [['Sportseite', `/sport/${DEMO}`], ['neuer Termin', '
       await page.goto(route, { waitUntil: 'domcontentloaded' })
       await expect(page.locator('h1').first()).toBeVisible()
       const mehr = page.locator('main button[aria-expanded="false"]').filter({ hasText: /\d/ })
-      if (route.startsWith('/sport/')) await mehr.last().click()
+      await mehr.last().click()
       for (const r of saetze) {
         const voll = satz(r.en, l)
         const [kopf, rest] = route.startsWith('/sport/') ? [voll, ''] : splitLead(voll)
