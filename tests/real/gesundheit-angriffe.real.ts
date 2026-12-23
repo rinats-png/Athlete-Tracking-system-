@@ -212,7 +212,11 @@ test.describe('alte App-Fassung daneben', () => {
   }
 
   test('G14 Gerät 2 hat die alte App: ein gelöschter Befund kommt durch sie nicht zurück, und ihr eigener geht nicht verloren', async ({ browser }) => {
-    const { k, eins, zwei, phrase } = await zweiGeraete(browser, 'g14', { vorher: aktualisieren })
+    const { k, eins, zwei, phrase } = await zweiGeraete(browser, 'g14')
+    // Beide waren alt und abgeglichen; jetzt wird eines aktualisiert, wie nach einer Auslieferung.
+    await aktualisieren(eins)
+    await eins.page.goto('/', { waitUntil: 'domcontentloaded' })
+    await eins.page.waitForTimeout(1_000)
     await befundLoeschen(eins, 48)
     await schichtAbgleichen(eins, phrase)
     await befund(zwei, 55, '2026-09-02')
@@ -227,7 +231,11 @@ test.describe('alte App-Fassung daneben', () => {
   })
 
   test('G14b Gerät 2 hat die alte App: Widerruf und neue Einwilligung auf Gerät 1 überstehen sie, auch nach dem Aktualisieren', async ({ browser }) => {
-    const { k, eins, zwei, phrase } = await zweiGeraete(browser, 'g14b', { vorher: aktualisieren })
+    const { k, eins, zwei, phrase } = await zweiGeraete(browser, 'g14b')
+    // Beide waren alt und abgeglichen; jetzt wird eines aktualisiert, wie nach einer Auslieferung.
+    await aktualisieren(eins)
+    await eins.page.goto('/', { waitUntil: 'domcontentloaded' })
+    await eins.page.waitForTimeout(1_000)
     await befund(zwei, 55, '2026-09-02')
     await laborWiderrufen(eins)
     await einwilligen(eins)

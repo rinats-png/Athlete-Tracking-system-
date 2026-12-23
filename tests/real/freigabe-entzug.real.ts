@@ -16,7 +16,8 @@ test.afterEach(async () => {
 const einwilligen = async (g: Geraet) => {
   await gesundheit(g)
   await g.page.getByTestId('consent-lab').getByRole('button', { name: 'Einwilligen' }).click()
-  await expect.poll(() => laborErlaubt(g)).toBe(true)
+  // Was die App des Geräts dazu meint, auch wenn es die alte ist.
+  await expect(g.page.getByTestId('lab-panel')).toBeVisible({ timeout: 10_000 })
 }
 const zeile = (g: Geraet) => g.page.getByTestId('share-row-lab')
 const zahl = (k: Konto) => sql(`select 1 from public.health_shares where owner_id = '${k.id}'`).length
@@ -153,7 +154,11 @@ test.describe('alte App-Fassung daneben', () => {
 
   test('E6 die alte App widerruft und lässt die Freigabe stehen: das neue Gerät zieht sie zurück, sobald es abgleicht', async ({ browser }) => {
     const { trainer } = await trainerMitSchluessel(browser, 'e6-tr')
-    const { k, eins, zwei, phrase } = await zweiGeraete(browser, 'e6', { vorher: aktualisieren })
+    const { k, eins, zwei, phrase } = await zweiGeraete(browser, 'e6')
+    // Beide waren alt und abgeglichen; jetzt wird eines aktualisiert, wie nach einer Auslieferung.
+    await aktualisieren(eins)
+    await eins.page.goto('/', { waitUntil: 'domcontentloaded' })
+    await eins.page.waitForTimeout(1_000)
     await verknuepfen(trainer, k)
     await freigeben(eins, k)
     zwei.netz = true
@@ -169,11 +174,15 @@ test.describe('alte App-Fassung daneben', () => {
   test('E7 die alte App ändert nur den Trainingsumsatz, nachdem ein neues Gerät neu eingewilligt hat: nichts geht verloren, nichts geht ungefragt hinaus', async ({ browser }) => {
     // W1 mit einem Gerät, das die neuen Angaben zur Zusage nicht kennt und beim Schreiben weglässt.
     // Danach ist die Zusage unklar: einmal nachfragen, bis dahin weder löschen noch senden.
-    const { k, eins, phrase } = await einGeraet(browser, 'e7', { vorher: aktualisieren })
+    const { k, eins, phrase } = await einGeraet(browser, 'e7')
     const alt = await neu(browser, 'Gerät mit alter App')
     await anmelden(alt, k)
     await abgleichen(alt)
     await schichtAbgleichen(alt, phrase)
+    // Beide waren alt und abgeglichen; jetzt wird eines aktualisiert, wie nach einer Auslieferung.
+    await aktualisieren(eins)
+    await eins.page.goto('/', { waitUntil: 'domcontentloaded' })
+    await eins.page.waitForTimeout(1_000)
     await laborWiderrufen(eins)
     await schichtAbgleichen(eins, phrase)
     await schichtAbgleichen(alt, phrase)

@@ -45,10 +45,9 @@ function server(k: Konto, ids: Record<string, string>) {
 }
 
 /** Ada mit einem Befund (70), Bea mit zweien (48, 52), alles auf dem Server. */
-async function adaUndBea(browser: Parameters<typeof neu>[0], nr: string, vorher?: (g: Geraet) => Promise<void>) {
+async function adaUndBea(browser: Parameters<typeof neu>[0], nr: string) {
   const k = await konto(nr, 'coach')
   const g = await neu(browser, 'Gerät 1')
-  await vorher?.(g)
   await anmelden(g, k)
   await bestandSetzen(g, { name: 'Ada', profile: { birthDate: '1990-05-01' } })
   await einwilligen(g)
@@ -344,8 +343,12 @@ test.describe('alte App-Fassung daneben', () => {
   }
 
   test('P3 die alte App führt die gelöschte Person noch und schickt sie wieder hinauf: das neue Gerät räumt sie wieder weg', async ({ browser }) => {
-    const { k, g, phrase, ids } = await adaUndBea(browser, 'p3', aktualisieren)
+    const { k, g, phrase, ids } = await adaUndBea(browser, 'p3')
     const alt = await zweites(browser, k, phrase)
+    // Beide waren alt und abgeglichen; jetzt wird eines aktualisiert, wie nach einer Auslieferung.
+    await aktualisieren(g)
+    await g.page.goto('/', { waitUntil: 'domcontentloaded' })
+    await g.page.waitForTimeout(1_000)
     await wechseln(alt, 'Bea')
     await befund(alt, 55, '2026-09-02')
     await personLoeschen(g, 'Bea')
@@ -360,7 +363,8 @@ test.describe('alte App-Fassung daneben', () => {
     const vonSelbst = server(k, ids).Bea
     await schichtAbgleichen(g, phrase)
     const nachSchicht = server(k, ids)
-    await abgleichen(alt)
+    // Die alte App nimmt Dokumente der neuen Fassung nicht mehr an; ihr Abgleich darf darum offen bleiben.
+    await abgleichen(alt, { warten: false })
     await schichtAbgleichen(alt, phrase)
     await schichtAbgleichen(g, phrase)
     const ende = { server: server(k, ids), neu: await labore(g), alt: await labore(alt), offenBeiAlt: (await konflikte(alt)).length }

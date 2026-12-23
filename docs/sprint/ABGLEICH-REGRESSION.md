@@ -85,6 +85,35 @@ Teststack wieder entfernt; der erste Lauf von T5, T5c und T3 noch mit ihr):
 47 grün, 5 übersprungen (brauchen die Weiche), rot E3, G15 und W4 wie bekannt. Die Migration `20261222150000` war anfangs eingespielt und wurde
 während der Regression entfernt.
 
+**Stand `69ebc18d` («Kennung je Zusage»), voller Satz, je 1 Lauf ohne und mit `20261222150000`, jeder von Anfang an:**
+Bruchfälle und Regression mit RLS 56, 01 bis 22 39, in beiden Läufen alle grün. Die Rechte vor und nach dem zweimaligen Einspielen sind gleich.
+Gesundheit, Kontowechsel, Zuordnung und Kontolöschung: 63 grün, 8 rot, in beiden Läufen dieselben:
+
+- G15 und W4: bekannte offene Fehler, Korrektur kommt später.
+- W1 und W2 (fünf Fälle): kein Fehler der App. Der Prüffall erwartete, dass die neue Zusage ohne Rückfrage gilt. Nach der
+  neuen Regel ist sie unklar, wenn das Gerät vom Widerruf nichts wusste. Der Prüffall verlangt jetzt: Der Befund wartet auf
+  dem Gerät, wird nicht angezeigt und nicht gesendet, und nach dem «Ja» gelten Zusage und Befund, auch bei verlorener Antwort.
+  Angepasst 6 von 6 grün (1 Lauf, mit der Migration).
+
+Fälle mit alter App (E6, E7, E8, G14, G14b, P3, P4): im vollen Satz 7 von 7 rot, aber wegen des Aufbaus. Das Gerät bekam den Bestand der
+neuen Fassung, und die alte App nahm ihn nicht an. Der Prüffall aktualisiert jetzt eines von zwei alten Geräten, wie bei einer
+Auslieferung. Danach 7 von 7 grün, je 1 Lauf ohne und mit der Migration. Als alte App dient ein Zwischenstand mit Schema 51, nicht die heute ausgelieferte Fassung.
+
+**Stand `1a5a718f` (Abschrift beim Trainer kürzen), `tests/real/abschrift.real.ts`, ohne die Migration (erster Lauf von S1 bis S5 mit ihr):**
+Der Trainer liest an der Schnittstelle und entschlüsselt mit seinem Schlüssel. S1 bis S5 und S6, S7 (alte App) je 2 Läufe grün.
+
+| Fall | Ergebnis |
+|---|---|
+| S1 Löschung mit Netz | der Befund ist weg, ein neuer und ein geänderter gehen nicht mit hinaus, auch nicht unterwegs; das Datum bleibt |
+| S2 Löschung ohne Netz | wird beim nächsten Start mit Netz nachgeholt |
+| S3, S4 Löschung auf Gerät 2 | wirkt sofort; kommt Gerät 2 nicht an die Freigabe, kürzt Gerät 1 |
+| S5 anderes Konto auf dem Gerät | dessen Freigabe bleibt, die eigene wird später gekürzt |
+| S6 Freigabe stammt von der alten App | nicht kürzbar, die Freigabe endet, die App sagt es |
+| S7 Löschung in der alten App | das neue Gerät kürzt beim Abgleich |
+
+Gegenprobe am Vorgänger `69ebc18d`: S1, S2 und S3 rot, der gelöschte Befund bleibt lesbar.
+Typprüfung und `npm run security` ohne Fehler.
+
 **Stand `92a348e4`, voller Satz:** Bruchfälle 46, Regression mit RLS 66, 01 bis 22 78, alle grün (je 2 Läufe). Gesundheit 1 Lauf: 20 grün, 2 übersprungen,
 rot G9, G15, W1, W2 (Anfrage 5), W4 und W7 wie erwartet.
 

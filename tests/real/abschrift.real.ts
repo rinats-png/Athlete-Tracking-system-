@@ -221,7 +221,11 @@ test.describe('alte App-Fassung daneben', () => {
 
   test('S7 Freigabe von der neuen App, gelöscht wird in der alten: das neue Gerät nimmt den Befund aus der Abschrift', async ({ browser }) => {
     const { trainer, liest } = await leser(browser, 's7-tr')
-    const { k, eins, zwei, phrase } = await zweiGeraete(browser, 's7', { vorher: aktualisieren })
+    const { k, eins, zwei, phrase } = await zweiGeraete(browser, 's7')
+    // Beide waren alt und abgeglichen; jetzt wird eines aktualisiert, wie nach einer Auslieferung.
+    await aktualisieren(eins)
+    await eins.page.goto('/', { waitUntil: 'domcontentloaded' })
+    await eins.page.waitForTimeout(1_000)
     await verknuepfen(trainer, k)
     await freigeben(eins)
     zwei.netz = true

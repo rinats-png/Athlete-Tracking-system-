@@ -2,8 +2,8 @@ import { expect, test } from '@playwright/test'
 import { decryptJson, deriveKey } from '../../src/lib/health/crypto'
 import { abgleichen, anmelden, type Geraet } from './geraet'
 import { haltestelle } from './handgriffe'
-import { befund, befunde, gesundheit, laborErlaubt, laborWiderrufen, lebende, neu, neuesGeraet, offen, schichtAbgleichen, schichtAnstossen, schreibt, trainerMitSchluessel, verknuepfen, zeilen, zweiGeraete, einGeraet } from './schicht'
-import { API, festhalten, sql } from './stack'
+import { antworten, befund, befunde, gesundheit, laborErlaubt, laborWiderrufen, lebende, neu, neuesGeraet, offen, schichtAbgleichen, schichtAnstossen, schreibt, serverLabor, trainerMitSchluessel, verknuepfen, zeigt, zeilen, zweiGeraete, einGeraet } from './schicht'
+import { API, festhalten, sql, type Konto } from './stack'
 
 /**
  * Die Funde W1, W2, W4 und W7 der Fremdprüfung (docs/sprint/FREMDPRUEFUNG-P0.md)
@@ -20,6 +20,17 @@ const einwilligen = async (g: Geraet) => {
   await expect.poll(() => laborErlaubt(g)).toBe(true)
 }
 
+/**
+ * Gerät 3 wusste beim Einwilligen nichts vom Widerruf: die Zusage ist unklar. Der
+ * Befund wartet auf dem Gerät, bis der Mensch «Ja» sagt, und stand bis dahin nie auf dem Server.
+ */
+async function bejahen(drei: Geraet, k: Konto, phrase: string) {
+  const gehalten = { befunde: await befunde(drei), anzeige: await zeigt(drei), server: (await serverLabor(k, phrase)).lebend }
+  await antworten(drei, true)
+  return gehalten
+}
+const GEHALTEN = { befunde: [61], anzeige: { frage: 1, laborwerte: 0 }, server: [] }
+
 /** Gerät 1 hat widerrufen und abgeglichen; Gerät 3 ist neu, willigt danach ein und trägt 61 ein, noch ohne Abgleich der Schicht. */
 async function neueZusage(browser: Parameters<typeof neu>[0], nr: string) {
   const { k, eins, phrase } = await einGeraet(browser, nr)
@@ -34,22 +45,25 @@ async function neueZusage(browser: Parameters<typeof neu>[0], nr: string) {
   return { k, eins, drei, phrase }
 }
 
-test('W1 neue Zusage auf einem neuen Gerät, dann ändert Gerät 1 nur den Trainingsumsatz: Zusage und Befund bleiben', async ({ browser }) => {
+test('W1 neue Zusage auf einem neuen Gerät, dann ändert Gerät 1 nur den Trainingsumsatz: nichts geht verloren, und nach dem «Ja» gilt beides', async ({ browser }) => {
   const { k, eins, drei, phrase } = await neueZusage(browser, 'w1')
   await gesundheit(eins)
   await eins.page.getByLabel('Geschätzter Trainingsumsatz je Tag').fill('500')
   await schichtAbgleichen(eins, phrase)
   await schichtAbgleichen(drei, phrase)
+  const gehalten = await bejahen(drei, k, phrase)
+  await schichtAbgleichen(drei, phrase)
   const nach = { erlaubt: await laborErlaubt(drei), befunde: await befunde(drei) }
   await schichtAbgleichen(eins, phrase)
   const server = await neuesGeraet(browser, k, phrase)
-  festhalten('w1', { nach, eins: await befunde(eins), server, zeilen: zeilen(k) })
+  festhalten('w1', { gehalten, nach, eins: await befunde(eins), server, zeilen: zeilen(k) })
+  expect.soft(gehalten).toEqual(GEHALTEN)
   expect.soft(nach, 'auf dem Gerät der neuen Zusage').toEqual({ erlaubt: true, befunde: [61] })
   expect(server, 'was der Server trägt').toEqual({ erlaubt: true, befunde: [61] })
 })
 
 for (const n of [4, 5, 6, 7, 8]) {
-  test(`W2 neue Zusage auf einem neuen Gerät, die Antwort auf Anfrage ${n} des Laufs geht verloren: Zusage und Befund bleiben`, async ({ browser }) => {
+  test(`W2 neue Zusage auf einem neuen Gerät, die Antwort auf Anfrage ${n} des Laufs nach dem «Ja» geht verloren: Zusage und Befund bleiben`, async ({ browser }) => {
     const { k, drei, phrase } = await neueZusage(browser, `w2-${n}`)
     let i = 0
     let scharf = false
@@ -63,12 +77,11 @@ for (const n of [4, 5, 6, 7, 8]) {
       await route.fetch()
       return route.abort('connectionreset')
     })
-    // Entsperren zählt nicht mit: erst der Lauf selbst.
+    await schichtAbgleichen(drei, phrase)
+    const gehalten = await bejahen(drei, k, phrase)
     drei.netz = true
     await gesundheit(drei)
     const feld = drei.page.getByTestId('health-key')
-    await feld.getByLabel('Phrase').fill(phrase)
-    await feld.getByRole('button', { name: 'Entsperren' }).click()
     const knopf = feld.getByRole('button', { name: 'Jetzt abgleichen' })
     await expect(knopf).toBeEnabled({ timeout: 20_000 })
     scharf = true
@@ -77,7 +90,8 @@ for (const n of [4, 5, 6, 7, 8]) {
     scharf = false
     await schichtAbgleichen(drei, phrase)
     const nach = { erlaubt: await laborErlaubt(drei), befunde: await befunde(drei) }
-    festhalten(`w2-${n}`, { verloren, anfragen: i, nach, zeilen: zeilen(k) })
+    festhalten(`w2-${n}`, { verloren, anfragen: i, gehalten, nach, server: (await serverLabor(k, phrase)).lebend, zeilen: zeilen(k) })
+    expect.soft(gehalten).toEqual(GEHALTEN)
     expect(nach, `verloren: ${verloren || 'nichts, der Lauf war kürzer'}`).toEqual({ erlaubt: true, befunde: [61] })
   })
 }

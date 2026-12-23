@@ -81,7 +81,8 @@ export async function geraet(browser: Browser, name: string, options: { uhrMs?: 
   })
   g.page = await context.newPage()
   // Ein eingerichtetes, leeres Gerät ohne Konto; angemeldet wird über die Oberfläche.
-  const store = emptyData()
+  // Mit einer alten App daneben beginnt jedes Gerät mit einem Bestand, den auch sie kennt; die neue hebt ihn an.
+  const store = { ...emptyData(), ...(process.env.REAL_FASSUNGEN === '1' ? { version: Number(process.env.REAL_BESTAND_ALT ?? 51) } : {}) }
   store.athletes[0].profile.onboardingCompletedAt = new Date(Date.now() + (options.uhrMs ?? 0)).toISOString()
   await g.page.goto('/icon-192.png')
   await g.page.evaluate(({ store, uhr }) => {
