@@ -4,6 +4,7 @@ import { createServer, type Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import path from 'node:path'
 import { openDemo } from './helpers'
+import { device, FakeServer, filledStore, syncRun } from './syncServer'
 import type { LibraryExercise, PlanWeek, ProgramIndex } from '../src/domain/libraryTypes'
 import { materializePlan } from '../src/domain/library'
 import { occurrences } from '../src/domain/trainingBlock'
@@ -162,7 +163,22 @@ test('Einrichten des Service Workers: jeder Schritt mit Frist', async ({ browser
   const beginn = Date.now()
   const frist = <T,>(was: Promise<T>, ms: number) => Promise.race([was.then((v) => ({ v }), (e: Error) => ({ fehler: e.message.split('\n')[0] })), new Promise<{ steht: true }>((r) => setTimeout(() => r({ steht: true }), ms))])
   const sage = (schritt: string, was: unknown) => console.log(`[${name}] ${test.info().repeatEachIndex} ${((Date.now() - beginn) / 1000).toFixed(1)} s ${schritt}: ${JSON.stringify(was)}`)
-  const ctx = await browser.newContext({ serviceWorkers: 'allow', baseURL: test.info().project.use.baseURL, viewport: { width: 390, height: 844 } })
+  const laufend = new Map<number, string>()
+  let nr = 0
+  const dienst = createServer((req, res) => {
+    const id = ++nr
+    laufend.set(id, `${id} ${req.url} ${req.headers['sec-fetch-dest'] ?? '-'} ${req.headers['cache-control'] ?? '-'}`)
+    res.on('close', () => laufend.delete(id))
+    const pfad = decodeURIComponent(new URL(req.url!, 'http://x').pathname)
+    const datei = path.join(DIST, pfad)
+    const da = existsSync(datei) && statSync(datei).isFile()
+    if (!da && path.extname(pfad)) return void res.writeHead(404).end()
+    const ziel = da ? datei : path.join(DIST, 'index.html')
+    res.writeHead(200, { 'content-type': ART[path.extname(ziel)] ?? 'application/octet-stream', 'cache-control': 'no-cache' })
+    createReadStream(ziel).pipe(res)
+  })
+  await new Promise<void>((ok) => dienst.listen(0, '127.0.0.1', ok))
+  const ctx = await browser.newContext({ serviceWorkers: 'allow', baseURL: `http://127.0.0.1:${(dienst.address() as AddressInfo).port}`, viewport: { width: 390, height: 844 } })
   const page = await ctx.newPage()
   const offen = new Set<string>()
   page.on('request', (r) => offen.add(r.url()))
@@ -175,6 +191,7 @@ test('Einrichten des Service Workers: jeder Schritt mit Frist', async ({ browser
   await openDemo(page)
   const bereit = await frist(page.evaluate(() => navigator.serviceWorker.ready.then(() => true)), 40_000)
   sage('bereit', bereit)
+  sage('Dienst', { angenommen: nr, unfertig: [...laufend.values()].slice(0, 8) })
   sage('Zustand', await frist(zustand(), 10_000))
   const neu = await frist(page.reload({ waitUntil: 'domcontentloaded', timeout: 30_000 }).then(() => true), 35_000)
   sage('neu geladen', neu)
@@ -182,5 +199,41 @@ test('Einrichten des Service Workers: jeder Schritt mit Frist', async ({ browser
   if (offen.size) sage('offene Anfragen', [...offen].slice(0, 10))
   const zu = await frist(ctx.close().then(() => true), 20_000)
   sage('geschlossen', zu)
+  dienst.closeAllConnections()
+  dienst.close()
   expect([bereit, neu]).toEqual([{ v: true }, { v: true }])
+})
+
+/**
+ * Zweimal starb der ganze Läufer in WebKit, beide Male in Fällen, die das Profil öffnen. Hier nur das:
+ * wie viele Anfragen, Meldungen und Umbauten der Seite je Sekunde, mit und ohne Service Worker.
+ */
+test('Profil offen: Die Seite kommt zur Ruhe', async ({ browser }) => {
+  test.setTimeout(90_000)
+  const name = test.info().project.name
+  const { context, page } = await device(browser, new FakeServer(), filledStore())
+  let anfragen = 0
+  const meldungen = new Map<string, number>()
+  page.on('request', () => { anfragen += 1 })
+  page.on('console', (m) => meldungen.set(m.text().slice(0, 160), (meldungen.get(m.text().slice(0, 160)) ?? 0) + 1))
+  page.on('pageerror', (e) => meldungen.set(`Fehler ${e.message.slice(0, 160)}`, (meldungen.get(`Fehler ${e.message.slice(0, 160)}`) ?? 0) + 1))
+  await context.addInitScript(() => {
+    const z = ((window as unknown as { z: Record<string, number> }).z = { umbau: 0, setItem: 0, fetch: 0, idb: 0 })
+    new MutationObserver((l) => { z.umbau += l.length }).observe(document, { subtree: true, childList: true, attributes: true, characterData: true })
+    const { setItem } = Storage.prototype
+    Storage.prototype.setItem = function (k: string, v: string) { z.setItem++; setItem.call(this, k, v) }
+    const f = window.fetch
+    window.fetch = (...a) => { z.fetch++; return f(...a) }
+    const o = IDBFactory.prototype.open
+    IDBFactory.prototype.open = function (...a: [string, number?]) { z.idb++; return o.apply(this, a) }
+  })
+  await syncRun(page)
+  await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  for (let i = 0; i < 12; i += 1) {
+    await page.waitForTimeout(1_000)
+    const z = await Promise.race([page.evaluate(() => (window as unknown as { z: Record<string, number> }).z), new Promise((r) => setTimeout(() => r('antwortet nicht'), 5_000))])
+    console.log(`[${name}] Profil ${i + 1} s: ${JSON.stringify(z)}, Anfragen ${anfragen}`)
+  }
+  console.log(`[${name}] Meldungen: ${JSON.stringify([...meldungen].slice(0, 12))}`)
+  await context.close()
 })

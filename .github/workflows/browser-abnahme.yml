@@ -23,7 +23,7 @@ permissions:
 jobs:
   abnahme:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 25
     strategy:
       # Ein Teil darf den anderen nicht abbrechen: gesucht ist die vollständige Liste.
       fail-fast: false
@@ -48,16 +48,22 @@ jobs:
           KYDON_DIST: /tmp/kydon-bau
           KYDON_PORT: '4173'
           KYDON_ALLE_BROWSER: '1'
-        # Fünfter Lauf (P0 aaad00fd): In WebKit laufen Anfragen einer gesteuerten Seite an `route` vorbei
-        # zum echten Dienst (Lauf 51230783596). Der Abgleich gegen den nachgestellten Server ist dort
-        # deshalb nur ohne Service Worker aussagekräftig. Teil 1 sucht zusätzlich den seltenen Stillstand
-        # beim ersten Einrichten des Service Workers.
+        # Sechster Lauf: Warum der Läufer stirbt (Teile 1 und 2) und warum sich der Service Worker nicht
+        # immer einrichtet (Teil 3); dazu die roten Abmeldefälle mit Fehlertext (Teil 4). Der Wächter
+        # beendet den Lauf, bevor der Speicher ausgeht: sonst ist auch das Protokoll weg.
         run: |
           set +e
-          a=0
-          if [ '${{ matrix.teil }}' = 1 ]; then npx playwright test tests/browserklaerung -g 'Einrichten' --project=${{ matrix.browser }} --retries=0 --repeat-each=15 --workers=1 --trace off --reporter=list --output=/tmp/erg-a; a=$?; fi
-          KYDON_OHNE_SW=1 npx playwright test tests/abnahme-k-faelle tests/abnahme-abgleich tests/abnahme-p0-sync tests/fremdpruefung- tests/sync- tests/gesundheit tests/konto-loeschen --project=${{ matrix.browser }} --shard=${{ matrix.teil }}/4 --retries=0 --workers=2 --trace off --reporter=list --output=/tmp/erg-b; b=$?
-          exit $((a + b))
+          waechter() { while sleep 5; do frei=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo); echo "Speicher frei ${frei} MB; $(ps -eo rss,comm --sort=-rss | awk 'NR>1&&NR<5{printf "%s %d MB, ",$2,$1/1024}')"; if [ "$frei" -lt 2500 ]; then echo 'WÄCHTER: Speicher geht aus, Abbruch'; pkill -9 -f WebKit; pkill -INT -f 'playwright test'; fi; done; }
+          waechter & w=$!
+          pw() { npx playwright test "$@" --project=${{ matrix.browser }} --retries=0 --workers=1 --trace off --reporter=list --output=/tmp/erg-a; }
+          case '${{ matrix.teil }}' in
+            1) KYDON_OHNE_SW=1 timeout 300 npx playwright test tests/browserklaerung -g 'Profil offen' --project=webkit --retries=0 --workers=1 --trace off --reporter=list --output=/tmp/erg-a; a=$?; pw tests/browserklaerung -g 'Profil offen'; a=$((a + $?));;
+            2) KYDON_OHNE_SW=1 pw tests/abnahme-p0-sync -g 'G10|G11'; a=$?;;
+            3) pw tests/browserklaerung -g 'Einrichten' --repeat-each=15; a=$?;;
+            4) KYDON_OHNE_SW=1 pw tests/sync-abmelden -g 'weiter im Team|inzwischen entfernt|nichts wird übernommen'; a=$?;;
+          esac
+          kill $w
+          exit $a
       - name: Seitenzustand der roten Fälle
         if: failure()
-        run: find /tmp/erg-a /tmp/erg-b -name error-context.md 2>/dev/null | while read -r f; do echo "===== $f"; head -c 12000 "$f"; echo; done
+        run: find /tmp/erg-a -name error-context.md 2>/dev/null | while read -r f; do echo "===== $f"; head -c 12000 "$f"; echo; done
