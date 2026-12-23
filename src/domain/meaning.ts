@@ -3,7 +3,7 @@ import { judgedChange } from '@/domain/performanceAssessment'
 import { getTest } from '@/data/testCatalog'
 import { procedureFor } from '@/data/testProcedure'
 import { disciplineById } from '@/data/sportProfiles'
-import { MIN_POINTS_FOR_VERDICT } from '@/domain/change'
+import { heldKey, MIN_POINTS_FOR_VERDICT } from '@/domain/change'
 import { referencesForTest } from '@/domain/testModel'
 import { nextTests } from '@/domain/nextTest'
 import type { NextTestInput, NextTestSuggestion } from '@/domain/nextTest'
@@ -11,7 +11,7 @@ import type { Rating } from '@/domain/rating'
 import { shownRank } from '@/domain/rankDisplay'
 import type { RatingContext } from '@/domain/referenceSelection'
 import { referenceStampStatus } from '@/domain/referenceHistory'
-import { formatDuration } from '@/lib/format'
+import { formatDate, formatDuration } from '@/lib/format'
 import { formatChange, formatLimit } from '@/lib/resultView'
 import type { StoredResult } from '@/lib/store/localStore'
 import type { AppLocale } from '@/i18n/locales'
@@ -166,13 +166,14 @@ export function meaningLines(input: MeaningInput): MeaningLine[] {
     lines.push(change.points < MIN_POINTS_FOR_VERDICT ? { key: 'changeUnknown', params: { points: change.points } } : { key: 'changeNoBasis' })
   } else {
     lines.push({
-      key: change.verdict === 'within_noise' ? 'changeNoise' : change.verdict === 'better' ? 'changeBetter' : 'changeWorse',
+      key: change.verdict === 'within_noise' ? (change.held ? 'changeNoiseHeld' : 'changeNoise') : change.verdict === 'better' ? 'changeBetter' : 'changeWorse',
       params: {
         change: formatChange(result.testSlug, change, locale, { signed: false }),
         // Dieselbe Grenze wie unter «Deine Entwicklung».
         limit: formatLimit(result.testSlug, change, locale),
       },
     })
+    if (change.held) lines.push({ key: 'held', fullKey: heldKey(result.testSlug, change.held), params: { from: formatDate(change.held.since, locale), to: formatDate(change.held.until, locale), n: change.held.base.count } })
   }
 
   // --- 3. Was der Wert nicht sagt -----------------------------------------

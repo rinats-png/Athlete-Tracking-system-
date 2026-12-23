@@ -14,7 +14,7 @@ import { eligibleRules } from '../src/domain/trainingRules'
 import { TRAINING_RULES } from '../src/data/trainingRules'
 import { MAX_SETS_PER_EXERCISE, MAX_SETS_PER_SESSION } from '../src/domain/setLog'
 import { CURRENT_SCHEMA_VERSION } from '../src/lib/store/schema'
-import { ADVICE_OFF_REASON, EXPERIMENTAL_ON, openDemo, openGuest, PLAN_ON, SKIP_ADVICE } from './helpers'
+import { ADVICE_OFF_REASON, EXPERIMENTAL_ON, openDemo, openGuest, PLAN_ON, SKIP_ADVICE, uhrBestaetigen, erwachsen } from './helpers'
 
 /**
  * Unabhängige Gegenprüfung der Methodenklassen
@@ -251,12 +251,14 @@ test.describe('4 Gespeichertes', () => {
   async function clockState(page: Page, id: string): Promise<Any> {
     const file = STAND ? `${STAND}/uhr-${id}.json` : ''
     if (!ADVICE && file && existsSync(file)) return JSON.parse(readFileSync(file, 'utf8'))
+    await erwachsen(page)
     await page.goto('/plan/uhr')
     if (ADVICE) {
       await page.getByTestId('clock-more').click()
       await page.getByTestId(`clock-preset-${id}`).click()
       if (id === 'ladder') await page.getByTestId('clock-sides-total').click()
     }
+    await uhrBestaetigen(page)
     await page.getByTestId('clock-start').click()
     await expect(page.getByTestId('clock-run')).toBeVisible()
     const w = await active(page)
@@ -861,6 +863,7 @@ test.describe('16 Suche und Formatadresse', () => {
   test('Jedes Uhrformat: Suche und ?format= zeigen genau, was der Bau zur Wahl stellt', async ({ page }) => {
     test.setTimeout(240_000)
     await openGuest(page)
+    await erwachsen(page)
     const names = JSON.parse(readFileSync('src/i18n/de.extra.json', 'utf8')) as Any
     for (const { id } of CLOCKS) {
       const visible = ADVICE || !HIDDEN.includes(id)
@@ -872,6 +875,7 @@ test.describe('16 Suche und Formatadresse', () => {
       await page.goto(`/plan/uhr?format=${id}`)
       // Die Leiter fragt erst, wie die Seiten zählen.
       if (id === 'ladder') await page.getByTestId('clock-sides-total').click()
+      await uhrBestaetigen(page)
       await expect(page.getByTestId('clock-start'), id).toBeEnabled()
       if (visible) await expect(page.getByTestId('clock-class-toggle'), id).toBeVisible()
       else {
@@ -1165,6 +1169,14 @@ async function hyroxGaps(page: Page, vo2 = 29) {
   await put(page, STORE, s)
 }
 
+/** Im Betrieb (`on`) führt ein gesperrtes Bewertungstor auch über die Adresse zurück zur Prüfung (training-engine.md, Etappe 6). */
+async function gateLocked(page: Page) {
+  await expect(page).toHaveURL(/\/plan\/pruefung$/)
+  await expect(page.getByTestId('gate-closed')).toBeVisible()
+  await expect(page.getByTestId('gate-compute')).toHaveCount(0)
+  await expect(page.locator('[data-testid^="plan-session-"], [data-testid^="plan-method-"]')).toHaveCount(0)
+}
+
 test.describe('19 /plan/neu mit Kraft und Ausdauer zugleich', () => {
   test('Mit freigegebenen Vergleichen: Einheiten für beides und der Hinweis zu Nr. 31 und 34, nur in der Vorschau', async ({ page }) => {
     test.skip(SKIP_ADVICE, ADVICE_OFF_REASON)
@@ -1173,14 +1185,10 @@ test.describe('19 /plan/neu mit Kraft und Ausdauer zugleich', () => {
     await hyroxGaps(page)
     await page.goto('/plan/neu')
     if (!PLAN_ON) return void (await expect(page.getByTestId('plan-preview')).toHaveCount(0))
+    if (ON) return void (await gateLocked(page))
     await expect(page.getByTestId('plan-preview')).toBeVisible()
     check()
     test.info().annotations.push({ type: 'Befund', description: (await page.getByTestId('plan-preview').innerText()).slice(0, 1500) })
-    if (ON) {
-      await expect(page.getByTestId('plan-none')).toBeVisible()
-      await expect(page.locator('[data-testid^="plan-method-"]')).toHaveCount(0)
-      return
-    }
     for (const id of ['running_strength', 'concurrent']) {
       await expect(page.getByTestId(`plan-method-${id}`)).toBeVisible()
       await page.getByTestId(`plan-method-${id}-toggle`).click()
@@ -1195,6 +1203,7 @@ test.describe('19 /plan/neu mit Kraft und Ausdauer zugleich', () => {
     await openDemo(page)
     await hyroxGaps(page)
     await page.goto('/plan/neu')
+    if (ON) return void (await gateLocked(page))
     await expect(page.getByTestId('plan-no-gap')).toBeVisible()
     await expect(page.locator('[data-testid^="plan-session-"]')).toHaveCount(0)
     await expect(page.locator('[data-testid^="plan-method-"]')).toHaveCount(0)

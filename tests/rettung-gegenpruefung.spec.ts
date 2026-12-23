@@ -371,6 +371,61 @@ test.describe('Unlesbares geht an keiner Maske still verloren', () => {
     await expect(page.getByTestId('setlog-tick-0-0')).toHaveAttribute('aria-pressed', 'false')
   })
 
+  test('Satzzustand: Wiederholungen geleert, dann Tausch oder Satzform: das Gewicht bleibt, der Satz will erst ergänzt sein', async ({ page }) => {
+    await starte(page)
+    const reps = page.getByTestId('setlog-0-0-reps')
+    await page.getByTestId('setlog-0-0-weightKg').fill('85')
+    await reps.fill('5')
+    await page.getByTestId('setlog-tick-0-0').click()
+    await reps.fill('')
+    await page.getByTestId('setlog-swap-0').click()
+    await page.locator('[data-testid^="setlog-option-"]').first().click()
+    await expect(reps).toBeFocused()
+    await expect(page.getByTestId('setlog-swapped-0')).toHaveCount(0)
+    await page.getByTestId('setfmt-open-0').click()
+    await page.getByTestId('setfmt-0-gvt_10x10').click()
+    await expect(reps).toBeFocused()
+    await expect(page.getByTestId('setlog-missing-0-0')).toBeVisible()
+    await expect(page.getByTestId('setlog-0-0-weightKg')).toHaveValue('85')
+  })
+
+  test('Satzzustand: aus 1500 kg macht kein Plus, Minus oder Pfeil still 1000', async ({ page }) => {
+    await starte(page)
+    await page.getByTestId('setlog-0-0-weightKg').fill('80')
+    await page.getByTestId('setlog-0-0-reps').fill('5')
+    await page.getByTestId('setlog-tick-0-0').click()
+    const kg = page.getByTestId('setlog-focus-weightKg')
+    await page.getByTestId('setlog-0-0-weightKg').fill('1500')
+    for (const k of ['plus', 'minus']) {
+      await page.getByTestId(`setlog-focus-${k}-weightKg`).click()
+      await expect(kg).toBeFocused()
+      await expect(kg).toHaveValue('1500')
+    }
+    await kg.press('ArrowUp')
+    await expect(kg).toHaveValue('1500')
+    await page.getByTestId('setlog-stage-open').click()
+    await page.getByTestId('setlog-stage-weightKg').click()
+    await page.getByTestId('setlog-stage-plus-weightKg').click()
+    await expect(page.getByTestId('setlog-stage')).toHaveCount(0)
+    await expect(kg).toHaveValue('1500')
+    await expect(page.getByTestId('setlog-tick-0-0')).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  test('Satzzustand: Satz löschen, im Fokus tippen, Rückgängig: der Fokus bleibt bei einem offenen Satz', async ({ page }) => {
+    await starte(page)
+    for (const [n, kg] of [[0, '80'], [1, '85']] as const) {
+      await page.getByTestId(`setlog-0-${n}-weightKg`).fill(kg)
+      await page.getByTestId(`setlog-0-${n}-reps`).fill('5')
+      await page.getByTestId(`setlog-tick-0-${n}`).click()
+    }
+    await page.getByTestId('setlog-menu-0-0').click()
+    await page.getByTestId('setlog-delete-0-0').click()
+    await page.getByTestId('setlog-focus-weightKg').fill('77')
+    await page.getByTestId('setlog-undo-0').getByRole('button').click()
+    await expect(page.getByTestId('setlog-0-2-weightKg')).toHaveValue('77')
+    await expect(page.getByTestId('setlog-focus-weightKg')).toHaveValue('77')
+  })
+
   test('«Alles löschen»: auch Zielwerte der letzten Einheit und Entwürfe des Gruppentests', async ({ page }) => {
     await openStore(page, bestand(0))
     await page.goto('/profil')

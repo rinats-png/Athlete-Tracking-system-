@@ -1,6 +1,7 @@
 import { resultDay } from '@/domain/diary'
 import { ratingContextOf } from '@/domain/rating'
-import { judgedChange } from '@/domain/performanceAssessment'
+import { judgedChange, type JudgedChange } from '@/domain/performanceAssessment'
+import { heldFact } from '@/domain/changeSituation'
 import { comparableResults, type ChangeReport } from '@/domain/change'
 import { overdueTests, type ReminderSettings } from '@/domain/reminders'
 import { changeCounts, athleteToday, basisFacts, basisSummary, recentChanges } from '@/domain/performanceView'
@@ -98,16 +99,17 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
       if (same.length === 1) return base([...facts, fact('single', { value: last.score as number, unit, day: day(last.performedAt) }), fact('otherProtocol', { n: s.length - 1 })], `/verlauf/test/${slug}`)
       const rep = judgedChange(results, last, ratingContextOf(athlete.profile))
       facts.push(fact('firstLast', { first: first.score as number, last: last.score as number, unit, firstDay: day(first.performedAt), lastDay: day(last.performedAt) }))
-      facts.push(...verdictFacts(slug, rep))
+      facts.push(...verdictFacts(slug, rep), ...heldFacts(slug, rep))
       if (s.length > same.length) facts.push(fact('otherProtocol', { n: s.length - same.length }))
       return base(facts, `/verlauf/test/${slug}`)
     }
     case 'changed': {
       const all = recentChanges(results, Infinity, ratingContextOf(athlete.profile))
       const proven = all.filter((c) => c.report.verdict === 'better' || c.report.verdict === 'worse').slice(0, 10)
-      if (proven.length === 0) return base([fact('noneProven')], '/verlauf', true)
+      const held = all.flatMap((c) => heldFacts(c.slug, c.report)).slice(0, 10)
+      if (proven.length === 0) return held.length > 0 ? base(held, '/verlauf') : base([fact('noneProven')], '/verlauf', true)
       return base(
-        [fact('changedOf', changeCounts(all)), ...proven.map((c) => fact('changed', { slug: c.slug, verdict: c.report.verdict, ...changeNumbers(c.slug, c.report) }))],
+        [fact('changedOf', changeCounts(all)), ...proven.map((c) => fact('changed', { slug: c.slug, verdict: c.report.verdict, ...changeNumbers(c.slug, c.report) })), ...held],
         '/verlauf',
       )
     }
@@ -128,6 +130,7 @@ export function answer(question: QuestionKey, input: AskInput, asOf: Date = new 
         return base(
           [
             fact('withinNoise', { points: rep.points, ...changeNumbers(slug, rep) }),
+            ...heldFacts(slug, rep),
           ],
           `/verlauf/test/${slug}`,
         )
@@ -181,6 +184,8 @@ export function changeNumbers(slug: string, report: ChangeReport): { amount: num
   const r2 = (n: number | null) => Math.round(Math.abs(n ?? 0) * 100) / 100
   return { amount: r2(report.difference), limit: r2(report.detectable), unit: getTest(slug)?.primaryUnit ?? '' }
 }
+
+const heldFacts = (slug: string, { held }: JudgedChange): Fact[] => (held ? [heldFact(slug, held)] : [])
 
 function verdictFacts(slug: string, report: ChangeReport): Fact[] {
   const { verdict } = report

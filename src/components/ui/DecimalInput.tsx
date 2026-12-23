@@ -102,8 +102,8 @@ export function DecimalInput({
           if (e.defaultPrevented || rest.readOnly || rest.disabled) return
           if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return
           e.preventDefault()
-          // Bei ungültigem Text nicht raten: erst korrigieren.
-          if (invalid) return
+          // Bei ungültigem Text nicht raten, einen Wert ausserhalb der Grenzen nicht still kappen: erst korrigieren.
+          if (invalid || outOfRange) return
           commit(stepInputNumber(read.value ?? current, e.key === 'ArrowUp' ? 1 : -1, step, min, max))
         }}
         onBlur={(e) => {

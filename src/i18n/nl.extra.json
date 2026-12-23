@@ -377,7 +377,8 @@
     "changeNoBasis": "Of het verschil meer is dan je gebruikelijke variatie, is deze keer niet te zeggen. De reden staat onder ‘Jouw ontwikkeling’.",
     "rankBetween": "In de groep “{{group}}” presteren tussen {{from}} en {{to}} van de 100 personen minder dan jij.",
     "rankAbove": "In de groep “{{group}}” presteren minstens {{from}} van de 100 personen minder dan jij. Preciezer is de bron niet.",
-    "rankBelow": "In de groep “{{group}}” presteren hoogstens {{to}} van de 100 personen minder dan jij. Preciezer is de bron niet."
+    "rankBelow": "In de groep “{{group}}” presteren hoogstens {{to}} van de 100 personen minder dan jij. Preciezer is de bron niet.",
+    "changeNoiseHeld": "{{change}} verschil met je metingen ervoor. Pas meer dan {{limit}} zou meer zijn dan je gebruikelijke variatie."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Gemiddelde snelheid over de afstand. Bij korte sprints uit stand bevat ze ook de versnellingsfase.",
@@ -561,7 +562,14 @@
     "incomparable": "Geen vergelijking mogelijk – tests: {{count}}, bijvoorbeeld omdat het de eerste meting is of de omstandigheden anders waren.",
     "noResult": "Deze week geen meting met resultaat.",
     "repeat": "De test op een andere dag herhalen helpt om te zien of de daling blijft: één daling kan ook toeval zijn.",
-    "declined": "{{name}}: {{amount}} {{unit}} slechter, boven de meetfout (aangetoond vanaf {{limit}} {{unit}})."
+    "declined": "{{name}}: {{amount}} {{unit}} slechter, boven de meetfout (aangetoond vanaf {{limit}} {{unit}}).",
+    "held": {
+      "above": "Van {{from}} tot en met {{to}} lag elke vergelijkbare meting (per dag de laatste) duidelijk boven het gemiddelde van de {{n}} metingen vóór {{from}}.",
+      "below": "Van {{from}} tot en met {{to}} lag elke vergelijkbare meting (per dag de laatste) duidelijk onder het gemiddelde van de {{n}} metingen vóór {{from}}.",
+      "aboveLower": "Van {{from}} tot en met {{to}} lag elke vergelijkbare meting (per dag de laatste) duidelijk boven het gemiddelde van de {{n}} metingen vóór {{from}}. Bij deze test is lager beter.",
+      "belowLower": "Van {{from}} tot en met {{to}} lag elke vergelijkbare meting (per dag de laatste) duidelijk onder het gemiddelde van de {{n}} metingen vóór {{from}}. Bij deze test is lager beter."
+    },
+    "otherWithin": "Overige beoordeelde tests: geen verandering groter dan de meetfout ({{count}})."
   },
   "coachDash": {
     "intro": "Eén rij per atleet, gesorteerd op wie aandacht nodig heeft. De lijst moet het werk bepalen, niet het alfabet.",
@@ -2810,6 +2818,8 @@
         "ramp": "Verschil 7 dagen",
         "asOf": "Stand bij je laatste training op {{date}}. Daarna wordt niet verder gerekend.",
         "tooShort": "De vorm verschijnt na 28 dagen geschiedenis (eigen grens van KYDON).",
+        "early": "voorlopig",
+        "earlyNote": "Voorlopig: het verloop begint met een geschatte startwaarde die nog doorwerkt. Dit is dag {{day}}; vanaf dag {{end}} verdwijnt deze opmerking (eigen grens van KYDON).",
         "gap_one": "{{count}} dag van de laatste 35 is onbekend: daarom is er geen vormwaarde, geen toename en geen belastingsverhouding (eentonigheid heeft de laatste 7 dagen nodig). Rustdagen voer je in het dagboek in.",
         "gap_other": "{{count}} dagen van de laatste 35 zijn onbekend: daarom is er geen vormwaarde, geen toename en geen belastingsverhouding (eentonigheid heeft de laatste 7 dagen nodig). Rustdagen voer je in het dagboek in.",
         "gapLink": "Naar het dagboek",
@@ -3469,13 +3479,14 @@
       "title": "Blokrapport",
       "count": "{{done}} van {{planned}} geplande trainingen afgerond",
       "noMetrics": "Dit blok heeft geen meting aan het einde.",
-      "note": "Het rapport zet plan en meting naast elkaar. Het zegt niet of het plan een verandering veroorzaakte."
+      "note": "Het rapport zet plan en meting naast elkaar. Het zegt niet of het plan een verandering veroorzaakte.",
+      "noiseHeld": "Verandering van {{change}}, binnen de meetfout (aangetoond vanaf {{limit}})."
     },
     "close": "Blok afsluiten",
     "next": {
       "title": "Volgend blok",
       "phase": "«{{phase}}» wordt voorgesteld als fase van het volgende blok. Je kunt dit wijzigen.",
-      "unproven": "Bij deze tests is geen verbetering boven de meetfout aangetoond: {{tests}}.",
+      "unproven": "Bij deze tests is in dit blok geen verbetering boven de meetfout aangetoond: {{tests}}.",
       "missing": "Deze metingen aan het einde van het blok ontbreken nog: {{tests}}.",
       "note": "Welke hiaten open zijn, volgt bij het plannen uit de nieuwe metingen. Het rapport stelt geen trainingsinhoud voor.",
       "button": "Volgend blok plannen"
@@ -3512,7 +3523,10 @@
     "startNote": "Daarna kom je hier terug; de training wordt hier geregistreerd, één keer.",
     "goNext": "Verder: volgend blok",
     "goOn": "Verder op volledig scherm",
-    "switchLocked": "Sets afgevinkt of duur gemeten: rond deze training eerst af of haal de vinkjes weg om te wisselen."
+    "switchLocked": "Sets afgevinkt of duur gemeten: rond deze training eerst af of haal de vinkjes weg om te wisselen.",
+    "viewedPain": "Bij ‘{{title}}’ zijn klachten aangevinkt en die training is nog niet opgeslagen. KYDON neemt ze niet over in de getoonde training.",
+    "viewedPainKeep": "Klachten toch vastleggen",
+    "viewedPainKept": "Vastgelegd zonder training, alleen op dit apparaat. Verhogingen zijn hier 14 dagen geblokkeerd."
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -4820,7 +4834,8 @@
       "title": "Loopt al: {{title}}",
       "body": "Ga daar verder — of gooi het weg en begin hier opnieuw.",
       "continue": "Daar verdergaan",
-      "replace": "Weggooien en hier starten"
+      "replace": "Weggooien en hier starten",
+      "absent": "Ze hoort bij iemand die hier nu niet beschikbaar is. ‘Weggooien en hier starten’ wist de sets en gegevens van die persoon, ook aangevinkte klachten."
     },
     "focus": {
       "exercise": "Oefening {{n}} van {{of}}",
@@ -5048,12 +5063,12 @@
         "combat": "Vechtsport"
       },
       "about": {
-        "steady_60_60": "Elke ronde even snel. Het onderzoek was op de fiets.",
+        "steady_60_60": "Experimenteel, niet door deskundigen beoordeeld. Onderzocht bij 12 gezonde, actieve mannen van 18 tot 28 jaar, op de fiets en onder toezicht. Voor anderen is het niet onderzocht. Alleen op de fiets of ergometer. Fiets je eerst zo’n 10 minuten rustig in. Fiets hard, maar zo dat je alle rondes gelijk volhoudt, en in de rust heel licht door. Nieuw voor je? Begin met minder rondes.",
         "max_60_60": "Elke ronde zo veel mogelijk. Niet hetzelfde als 60/60 gelijkmatig.",
         "four_by_four": "Vier lange intervallen, met drie rustige minuten ertussen. Deze tijden komen in studies voor.",
         "sit_30_240": "Vier sprints met lange rust. Erg zwaar, eerst goed opwarmen. Deze tijden komen in studies voor.",
         "blocks_30_15": "Korte inspanning, kortere rust. 30/15 en drie minuten tussen de blokken komen in studies voor. Rondes en blokken zijn onze startwaarde.",
-        "sprints_30m": "Tik na elke sprint, dan loopt de rust. De maximale tijd per sprint is onze startwaarde.",
+        "sprints_30m": "Experimenteel, niet door deskundigen beoordeeld. Bijna alleen onderzocht bij getrainde teamsporters. Voor ongetrainden is het niet onderzocht. Alleen als je al sprints traint. Warm eerst grondig op, met meerdere lopen die sneller worden. Vlakke, stroeve ondergrond en na de finish meer dan 10 meter om uit te lopen. Start afwisselend van beide kanten. Leg de telefoon weg of laat iemand anders tikken: tik na elke sprint, dan loopt de rust. Je kunt die verlengen. De maximale tijd per sprint is onze startwaarde.",
         "for_time": "De klok telt op tot alle rondes zijn aangetikt.",
         "ladder": "Eén oefening, de herhalingen lopen op en weer af.",
         "box_bursts": "Vijf seconden snelle stoten op de zak, vijftien seconden rustig.",
@@ -5130,7 +5145,23 @@
       "tapRun": "Loop klaar",
       "runMetres": "Loopafstand per ronde (m)",
       "openWork": "Arbeid eindigt met een tik (sprint)",
-      "sprintMetres": "Afstand per sprint (m)"
+      "sprintMetres": "Afstand per sprint (m)",
+      "guard": {
+        "alsoPain": "Stop ook direct bij duizeligheid of pijn.",
+        "notToday": "Niet bij koorts, een infectie of klachten. Bij een hartaandoening, zwangerschap of een medisch sportverbod eerst met een arts overleggen. Alles hier geldt voor de persoon die traint; KYDON controleert alleen het gekozen profiel.",
+        "ask": "Had je de afgelopen 14 dagen klachten? Zonder je toestemming voor gezondheidsgegevens weet KYDON dat niet. Je antwoord wordt niet opgeslagen.",
+        "confirm": {
+          "steady": "Ik ben opgewarmd en heb geen klachten.",
+          "sprint": "Ik ben opgewarmd, heb geen klachten en train regelmatig sprints."
+        },
+        "block": {
+          "birthDate": "Dit sjabloon start alleen als je profiel een leeftijd vanaf 18 jaar laat zien. Vul je geboortedatum in. KYDON-regel, niet wetenschappelijk getoetst.",
+          "minor": "Dit sjabloon is er pas vanaf 18 jaar. KYDON-regel, niet wetenschappelijk getoetst.",
+          "pain": "Geblokkeerd: er waren klachten in de afgelopen 14 dagen. KYDON-regel, niet wetenschappelijk getoetst. Ook daarna zegt KYDON niet of je weer belastbaar bent.",
+          "ask": "Beantwoord eerst de vraag.",
+          "confirm": "Bevestig eerst, dan kun je starten."
+        }
+      }
     },
     "punch": {
       "enable": "Stoten tellen (microfoon, preview)",
@@ -5237,7 +5268,14 @@
       "noSets": "Beëindigd zonder afgevinkte sets; in het dagboek staan {{min}} min.",
       "askTitle": "Inspanning ontbreekt: {{title}} van {{day}}",
       "askBody": "Je hebt bij deze training klachten of een terugkoppeling ingevuld. Met je inspanning worden ze in het plan opgeslagen.",
-      "later": "Later"
+      "later": "Later",
+      "unansweredTitle": "Niet beantwoord: {{title}} van {{day}}",
+      "unansweredPain": "Je had klachten aangevinkt. De blokkade op verhogingen gold 14 dagen vanaf die dag en is voorbij. Houden de klachten aan, laat er dan een arts naar kijken.",
+      "unansweredNoPain": "Er waren geen klachten aangevinkt. Dat betekent niet dat er geen waren.",
+      "unansweredBody": "De inspanning ontbreekt al meer dan 14 dagen; KYDON vraagt er niet meer naar. Je gegevens staan niet in het plan en de training telt niet als klachtenvrij.",
+      "understood": "Begrepen",
+      "loose": "Er waren klachten aangevinkt, maar er is geen opgeslagen training: KYDON koppelt ze aan geen enkele training. Ze zijn op dit apparaat vastgelegd; verhogingen zijn hier 14 dagen geblokkeerd.",
+      "looseTitle": "Geopende training beëindigd: {{title}}"
     },
     "unitSave": {
       "unread": "Niet overgenomen, omdat het geen geldig getal is: {{sets}}.",
@@ -7403,7 +7441,7 @@
       "studied": "Deze vorm komt voor in minstens één studie die we hebben gelezen. Dat zegt niets over de vraag of ze werkt.",
       "practice": "Een methode uit de sport of een reglement, of een eigen samenstelling; dan staat bij de herkomst ‘onze startwaarde’. Daarmee is niet gezegd dat ze werkt.",
       "configurable": "Een neutraal hulpmiddel met startwaarden. De app schrijft geen methode voor, je stelt alles zelf in.",
-      "experimental": "Een sjabloon op basis van een studie, niet door deskundigen beoordeeld. Daarom houdt de aanbieder het tot de beoordeling achter."
+      "experimental": "Een sjabloon op basis van een studie, niet door deskundigen beoordeeld. De aanbieder beslist per sjabloon of je het zelf kunt kiezen."
     },
     "origin": {
       "study": "uit de bron",
@@ -7955,5 +7993,8 @@
     "repsFirst30": "Meer herhalingen in de eerste 30 s dan in totaal. Controleer beide getallen.",
     "fvPair": "Extra gewicht en spronghoogte horen bij elkaar. Met maar één van beide telt deze sprong niet.",
     "aborted": "De poging is afgebroken."
+  },
+  "year": {
+    "noGainHeld": "Vergeleken met de eerste meting van het jaar laat geen beoordeelde test een verandering zien die groter is dan je gebruikelijke variatie."
   }
 }

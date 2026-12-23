@@ -377,7 +377,8 @@
     "changeNoBasis": "Cette fois, on ne peut pas dire si l'écart dépasse ta variation habituelle. Tu trouveras la raison sous « Ton évolution ».",
     "rankBetween": "Dans le groupe « {{group}} », entre {{from}} et {{to}} personnes sur 100 font moins bien que toi.",
     "rankAbove": "Dans le groupe « {{group}} », au moins {{from}} personnes sur 100 font moins bien que toi. La source n’est pas plus précise.",
-    "rankBelow": "Dans le groupe « {{group}} », au plus {{to}} personnes sur 100 font moins bien que toi. La source n’est pas plus précise."
+    "rankBelow": "Dans le groupe « {{group}} », au plus {{to}} personnes sur 100 font moins bien que toi. La source n’est pas plus précise.",
+    "changeNoiseHeld": "{{change}} d'écart avec tes mesures précédentes. Seul plus de {{limit}} dépasserait ta variation habituelle."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Vitesse moyenne sur la distance. Sur les sprints courts départ arrêté, elle contient aussi la phase d'accélération.",
@@ -561,7 +562,14 @@
     "incomparable": "Aucune comparaison possible – tests : {{count}}, par exemple parce que c'est la première mesure ou que les conditions étaient différentes.",
     "noResult": "Aucune mesure avec résultat cette semaine.",
     "repeat": "Répéter le test un autre jour aide à savoir s'il persiste : un recul isolé peut aussi être dû au hasard.",
-    "declined": "{{name}} : {{amount}} {{unit}} moins bien, au-delà de l'erreur de mesure (prouvé à partir de {{limit}} {{unit}})."
+    "declined": "{{name}} : {{amount}} {{unit}} moins bien, au-delà de l'erreur de mesure (prouvé à partir de {{limit}} {{unit}}).",
+    "held": {
+      "above": "Du {{from}} au {{to}}, chaque mesure comparable (la dernière de chaque jour) était nettement au-dessus de la moyenne des {{n}} mesures avant le {{from}}.",
+      "below": "Du {{from}} au {{to}}, chaque mesure comparable (la dernière de chaque jour) était nettement en dessous de la moyenne des {{n}} mesures avant le {{from}}.",
+      "aboveLower": "Du {{from}} au {{to}}, chaque mesure comparable (la dernière de chaque jour) était nettement au-dessus de la moyenne des {{n}} mesures avant le {{from}}. Pour ce test, une valeur plus basse est meilleure.",
+      "belowLower": "Du {{from}} au {{to}}, chaque mesure comparable (la dernière de chaque jour) était nettement en dessous de la moyenne des {{n}} mesures avant le {{from}}. Pour ce test, une valeur plus basse est meilleure."
+    },
+    "otherWithin": "Autres tests évalués : aucun changement au-delà de l'erreur de mesure ({{count}})."
   },
   "coachDash": {
     "intro": "Une ligne par athlète, triée par qui demande de l'attention. C'est la liste qui doit organiser le travail, pas l'alphabet.",
@@ -2810,6 +2818,8 @@
         "ramp": "Variation 7 jours",
         "asOf": "État à ta dernière séance, le {{date}}. Rien n’est calculé au-delà.",
         "tooShort": "La forme apparaît après 28 jours d’historique (limite propre à KYDON).",
+        "early": "provisoire",
+        "earlyNote": "Provisoire : l’historique commence par une valeur de départ estimée qui pèse encore. C’est le jour {{day}} ; dès le jour {{end}}, cette note disparaît (limite propre à KYDON).",
         "gap_one": "{{count}} jour des 35 derniers n’est pas renseigné : il n’y a donc ni valeur de forme, ni hausse, ni rapport de charge (la monotonie demande les 7 derniers jours). Tu saisis les jours de repos dans le journal.",
         "gap_other": "{{count}} jours des 35 derniers ne sont pas renseignés : il n’y a donc ni valeur de forme, ni hausse, ni rapport de charge (la monotonie demande les 7 derniers jours). Tu saisis les jours de repos dans le journal.",
         "gapLink": "Vers le journal",
@@ -3469,13 +3479,14 @@
       "title": "Rapport du bloc",
       "count": "{{done}} séances sur {{planned}} prévues terminées",
       "noMetrics": "Ce bloc n'a pas de mesure à la fin.",
-      "note": "Le rapport met plan et mesure côte à côte. Il ne dit pas si le plan a causé un changement."
+      "note": "Le rapport met plan et mesure côte à côte. Il ne dit pas si le plan a causé un changement.",
+      "noiseHeld": "Variation de {{change}}, dans l'erreur de mesure (prouvée à partir de {{limit}})."
     },
     "close": "Clore le bloc",
     "next": {
       "title": "Bloc suivant",
       "phase": "« {{phase}} » est proposée comme phase du prochain bloc. Tu peux la changer.",
-      "unproven": "Pour ces tests, aucune amélioration au-delà de l'erreur de mesure n'est prouvée : {{tests}}.",
+      "unproven": "Pour ces tests, aucune amélioration au-delà de l'erreur de mesure n'est prouvée dans ce bloc : {{tests}}.",
       "missing": "Ces mesures de fin de bloc manquent encore : {{tests}}.",
       "note": "Les lacunes ouvertes ressortent des nouvelles mesures lors de la planification. Le rapport ne propose pas de contenu d'entraînement.",
       "button": "Planifier le bloc suivant"
@@ -3512,7 +3523,10 @@
     "startNote": "Ensuite tu reviens ici ; la séance est enregistrée ici, une seule fois.",
     "goNext": "Suite : bloc suivant",
     "goOn": "Continuer en plein écran",
-    "switchLocked": "Des séries sont cochées ou la durée est mesurée : pour changer, terminez d’abord cette séance ou décochez les séries."
+    "switchLocked": "Des séries sont cochées ou la durée est mesurée : pour changer, terminez d’abord cette séance ou décochez les séries.",
+    "viewedPain": "Une gêne est cochée pour « {{title}} », et cette séance n’est pas encore enregistrée. KYDON ne la reporte pas sur la séance affichée.",
+    "viewedPainKeep": "Noter quand même la gêne",
+    "viewedPainKept": "Notée sans séance, sur cet appareil uniquement. Les augmentations sont bloquées ici pendant 14 jours."
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -4820,7 +4834,8 @@
       "title": "Déjà en cours : {{title}}",
       "body": "Continue là-bas — ou abandonne-le et recommence ici.",
       "continue": "Continuer là-bas",
-      "replace": "Abandonner et démarrer ici"
+      "replace": "Abandonner et démarrer ici",
+      "absent": "Elle appartient à une personne absente ici pour le moment. « Abandonner et démarrer ici » supprime ses séries et ses indications, y compris une gêne cochée."
     },
     "focus": {
       "exercise": "Exercice {{n}} sur {{of}}",
@@ -5048,12 +5063,12 @@
         "combat": "Sports de combat"
       },
       "about": {
-        "steady_60_60": "Tous les intervalles à la même allure. L’étude s’est faite à vélo.",
+        "steady_60_60": "Expérimental, non vérifié par des experts. Étudié chez 12 hommes actifs et en bonne santé, de 18 à 28 ans, à vélo et sous surveillance. Rien n’a été étudié pour les autres. Uniquement à vélo ou sur ergomètre. Pédale d’abord tranquillement environ 10 minutes. Pédale fort, mais de façon à tenir tous les intervalles à la même allure, et continue très doucement pendant la pause. Tu débutes ? Commence avec moins d’intervalles.",
         "max_60_60": "Le plus possible à chaque intervalle. Différent du 60/60 régulier.",
         "four_by_four": "Quatre longs intervalles, trois minutes faciles entre eux. Ces durées figurent dans des études.",
         "sit_30_240": "Quatre sprints avec longues pauses. Très dur, bien s’échauffer avant. Ces durées figurent dans des études.",
         "blocks_30_15": "Effort court, pause plus courte. 30/15 et trois minutes entre les blocs figurent dans des études. Les rounds et les blocs sont nos valeurs de départ.",
-        "sprints_30m": "Touche après chaque sprint, puis la pause démarre. La durée maximale par sprint est notre valeur de départ.",
+        "sprints_30m": "Expérimental, non vérifié par des experts. Étudié presque uniquement chez des sportifs entraînés de sports collectifs. Rien n’a été étudié pour les personnes non entraînées. Seulement si tu t’entraînes déjà au sprint. Échauffe-toi d’abord à fond, avec plusieurs courses de plus en plus rapides. Sol plat et adhérent, avec plus de 10 mètres pour ralentir après l’arrivée. Pars en alternance de chaque côté. Pose le téléphone ou laisse quelqu’un toucher l’écran : touche après chaque sprint, puis la pause démarre. Tu peux la prolonger. La durée maximale par sprint est notre valeur de départ.",
         "for_time": "Le chrono tourne jusqu’à ce que tous les tours soient cochés.",
         "ladder": "Un exercice, les répétitions montent puis redescendent.",
         "box_bursts": "Cinq secondes de frappes rapides au sac, quinze secondes tranquilles.",
@@ -5130,7 +5145,23 @@
       "tapRun": "Course terminée",
       "runMetres": "Distance de course par tour (m)",
       "openWork": "L’effort se termine par une touche (sprint)",
-      "sprintMetres": "Distance par sprint (m)"
+      "sprintMetres": "Distance par sprint (m)",
+      "guard": {
+        "alsoPain": "Arrête aussi immédiatement en cas de vertiges ou de douleur.",
+        "notToday": "Pas en cas de fièvre, d’infection ou de symptômes. En cas de maladie cardiaque, de grossesse ou d’interdiction médicale de sport, demande d’abord un avis médical. Tout cela vaut pour la personne qui s’entraîne ; KYDON ne vérifie que le profil choisi.",
+        "ask": "As-tu eu des douleurs ou des symptômes ces 14 derniers jours ? Sans ton consentement aux données de santé, KYDON ne le sait pas. Ta réponse n’est pas enregistrée.",
+        "confirm": {
+          "steady": "Je me suis échauffé·e et je n’ai ni douleur ni symptôme.",
+          "sprint": "Je me suis échauffé·e, je n’ai ni douleur ni symptôme et je m’entraîne régulièrement au sprint."
+        },
+        "block": {
+          "birthDate": "Ce modèle ne démarre que si ton profil indique un âge d’au moins 18 ans. Indique ta date de naissance. Règle KYDON, non vérifiée scientifiquement.",
+          "minor": "Ce modèle n’est disponible qu’à partir de 18 ans. Règle KYDON, non vérifiée scientifiquement.",
+          "pain": "Bloqué : il y a eu des douleurs ou des symptômes ces 14 derniers jours. Règle KYDON, non vérifiée scientifiquement. Même après, KYDON ne dit pas si tu peux reprendre l’effort.",
+          "ask": "Réponds d’abord à la question.",
+          "confirm": "Confirme d’abord, puis tu peux démarrer."
+        }
+      }
     },
     "punch": {
       "enable": "Compter les coups (micro, aperçu)",
@@ -5237,7 +5268,14 @@
       "noSets": "Terminée sans série cochée ; le journal indique {{min}} min.",
       "askTitle": "Effort manquant : {{title}} du {{day}}",
       "askBody": "Tu as saisi une gêne ou un retour pour cette séance. Avec l’effort ressenti, ils sont enregistrés dans le plan.",
-      "later": "Plus tard"
+      "later": "Plus tard",
+      "unansweredTitle": "Sans réponse : {{title}} du {{day}}",
+      "unansweredPain": "Tu avais coché une gêne. Le blocage des augmentations a duré 14 jours à partir de ce jour et est terminé. Si la gêne persiste, consulte un médecin.",
+      "unansweredNoPain": "Aucune gêne n’était cochée. Cela ne veut pas dire qu’il n’y en avait pas.",
+      "unansweredBody": "L’effort manque depuis plus de 14 jours ; KYDON ne le demandera plus. Tes indications ne sont pas enregistrées dans le plan, et la séance ne compte pas comme sans gêne.",
+      "understood": "Compris",
+      "loose": "Une gêne était cochée, mais il n’y a pas de séance enregistrée : KYDON ne l’attribue à aucune séance. Elle est notée sur cet appareil ; les augmentations sont bloquées ici pendant 14 jours.",
+      "looseTitle": "Séance consultée terminée : {{title}}"
     },
     "unitSave": {
       "unread": "Non repris, car la saisie n’est pas un nombre valable : {{sets}}.",
@@ -7403,7 +7441,7 @@
       "studied": "Cette forme figure dans au moins une étude que nous avons lue. Cela ne dit pas si elle est efficace.",
       "practice": "Une méthode issue du sport ou d’un règlement, ou notre propre composition ; l’origine indique alors « notre valeur de départ ». Cela ne dit pas qu’elle est efficace.",
       "configurable": "Un outil neutre avec des valeurs de départ. L’application n’impose aucune méthode, tu règles tout toi-même.",
-      "experimental": "Un modèle tiré d’une étude, non vérifié par des experts. L’exploitant le retient donc jusqu’à sa vérification."
+      "experimental": "Un modèle tiré d’une étude, non vérifié par des experts. L’exploitant décide pour chacun si tu peux le choisir toi-même."
     },
     "origin": {
       "study": "issus de la source",
@@ -7955,5 +7993,8 @@
     "repsFirst30": "Plus de répétitions dans les 30 premières secondes qu’au total. Vérifie les deux nombres.",
     "fvPair": "Charge ajoutée et hauteur de saut vont ensemble. Avec une seule des deux, ce saut ne compte pas.",
     "aborted": "L’essai a été interrompu."
+  },
+  "year": {
+    "noGainHeld": "Par rapport à la première mesure de l'année, aucun test évalué ne montre un changement au-delà de ta variation habituelle."
   }
 }
