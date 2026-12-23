@@ -1,0 +1,12 @@
+{
+ "schluessel": "2cfa5bd645ad743e5f2a",
+ "commit": "e4c1ee70",
+ "baum": "f4900b2a453fcf1a",
+ "projekt": "phone",
+ "tests": "tests/abnahme-achse-ohne-wert.spec.ts tests/abnahme-entfallen.spec.ts tests/athleteToday.spec.ts tests/coachSignals.spec.ts tests/compare.spec.ts tests/entfallene-auswertung.spec.ts tests/formeln-korrektur.spec.ts tests/group-test.spec.ts tests/mathematik-d.spec.ts tests/pixelAblauf.spec.ts tests/pixelStartskript.spec.ts tests/pricing.spec.ts tests/r13Dashboard.spec.ts tests/register-nachpruefung.spec.ts tests/skeletonVergleich.spec.ts tests/sport-module.spec.ts tests/targetValue.spec.ts tests/umbau-w3-diagnostikpfad.spec.ts",
+ "umwelt": [],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "status": "läuft",
+ "am": "2026-12-23T17:32Z"
+}
