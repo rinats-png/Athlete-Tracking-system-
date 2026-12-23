@@ -123,15 +123,20 @@ export interface ReadinessPart {
   lean: ReadinessLean
 }
 
-export function readinessParts(readiness: ValidatedReadiness | null): ReadinessPart[] {
+export function readinessParts(readiness: ValidatedReadiness | null, ageYears: number | null = null): ReadinessPart[] {
   if (!readiness) return []
   const parts: ReadinessPart[] = []
   const lean = (n: number): ReadinessLean => (n >= 2 / 3 ? 'favourable' : n < 1 / 3 ? 'unfavourable' : 'middle')
   if (readiness.sleepMinutes != null && Number.isFinite(readiness.sleepMinutes)) {
     const n = Math.min(1, readiness.sleepMinutes / SLEEP_TARGET_MINUTES)
     // Schlaf: die Drittel wären 2:40 und 5:20 — zu grob. Unter sechs Stunden
-    // gilt als kurz (75 % des Ziels), ab sieben Stunden als ausreichend.
-    const sleepLean: ReadinessLean = n >= 7 / 8 ? 'favourable' : n < 6 / 8 ? 'unfavourable' : 'middle'
+    // gilt als kurz, ab sieben Stunden als ausreichend (KYDON-Festlegung, ebenso das Ziel 8 h).
+    // Unter 18: 9 h (bis 12 J.) und 8 h (13–17 J.) nach Wheaton u. a. 2018, MMWR 67(3),
+    // doi 10.15585/mmwr.mm6703a1 (gemeinfrei). Dort für den üblichen Schlaf an Schultagen; die
+    // Anwendung auf EINE Nacht ist eine KYDON-Regel. Ohne Geburtsdatum die Erwachsenenregel.
+    const minutes = readiness.sleepMinutes
+    const [short, enough] = ageYears != null && ageYears < 13 ? [540, 540] : ageYears != null && ageYears < 18 ? [480, 480] : [360, 420]
+    const sleepLean: ReadinessLean = minutes >= enough ? 'favourable' : minutes < short ? 'unfavourable' : 'middle'
     parts.push({ key: 'sleepMinutes', value: readiness.sleepMinutes, normalised: n, lean: sleepLean })
   }
   for (const key of SCALES) {

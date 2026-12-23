@@ -10,6 +10,8 @@ export interface HealthTable {
   payloads: (athleteId: string, ids: string[]) => Promise<{ id: string; payload: string }[] | null>
   /** Zeile als gelöscht vermerken und ihren Inhalt ersetzen. */
   bury: (athleteId: string, id: string, payload: string) => Promise<boolean>
+  /** Die Löschung galt einer anderen Fassung dieser Zeile (`supabase/healthRun.ts`). Ein Widerruf trifft jede. */
+  spared?: (id: string) => boolean
 }
 
 const PAGE = 20
@@ -41,8 +43,11 @@ export async function purgeWithdrawn(athlete: StoredAthlete, key: HealthKeys, ta
     buried += 1
     return true
   }
-  const marked = new Map<string | null, string>()
-  if (gone.length > 0) for (const entryId of deleted.keys()) marked.set(await opaqueId(key, entryId), entryId)
+  const marked = new Map<string, string>()
+  if (gone.length > 0) for (const entryId of deleted.keys()) {
+    const id = await opaqueId(key, entryId)
+    if (id && !table.spared?.(id)) marked.set(id, entryId)
+  }
   for (const id of gone) if (marked.has(id) && !(await bury(id, marked.get(id)!))) return null
   // Was sonst noch da ist, kann von einem anderen Gerät stammen: erst öffnen, dann entscheiden.
   const unknown = withdrawn ? gone.filter((id) => !marked.has(id)) : []

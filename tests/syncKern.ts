@@ -37,9 +37,9 @@ const ohneIndexedDb: Plugin = {
          export const dropBackup = async () => true
          export const backupNow = async () => true
          export const scheduleBackup = () => {}
-         export const markBackupNewer = () => {}
          export const clearBackupNewer = () => {}
-         export const isBackupNewer = () => false
+         export const isBackupNewer = async () => false
+         export const onBackupNewer = () => () => {}
          export const getHealthKey = async () => window.__schluessel ?? null
          export const putHealthKey = async () => true
          export const recoverFromBackup = async () => null`,

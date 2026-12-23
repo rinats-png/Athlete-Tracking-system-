@@ -103,6 +103,24 @@ export function isSupabaseConfigured(): boolean {
   return supabaseConfig() != null
 }
 
+/**
+ * Status, mit dem der Server eine zu alte App-Fassung abweist (426, «Upgrade Required»).
+ * Heute schickt ihn niemand. Die App muss ihn vor der ersten Auslieferung kennen:
+ * einer Fassung, die schon auf den Geräten ist, lässt er sich nicht mehr beibringen.
+ * Gezählt an der einen Stelle, durch die jede Anfrage geht.
+ */
+const TOO_OLD = 426
+let refusals = 0
+
+/** Wie oft der Server diese Fassung seit dem Laden der Seite abgewiesen hat. */
+export const versionRefusals = () => refusals
+
+const watchedFetch: typeof fetch = async (input, init) => {
+  const answer = await fetch(input, init)
+  if (answer.status === TOO_OLD) refusals += 1
+  return answer
+}
+
 let client: SupabaseClient | null = null
 let pending: Promise<SupabaseClient | null> | null = null
 
@@ -122,7 +140,7 @@ export function getSupabase(): Promise<SupabaseClient | null> {
   pending = import('@supabase/supabase-js')
     .then(({ createClient }) => {
       client = createClient(config.url, config.publishableKey, {
-        global: { headers: CLIENT_INFO },
+        global: { headers: CLIENT_INFO, fetch: watchedFetch },
         auth: {
           persistSession: true,
           autoRefreshToken: true,

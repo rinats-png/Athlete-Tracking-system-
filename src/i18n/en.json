@@ -606,7 +606,7 @@
     "noScore": "No usable value",
     "noBodyWeight": "No body weight on file — relative strength cannot be computed",
     "noBenchmarkContext": "Sex or age missing — no percentile comparison possible",
-    "submaximal": "RPE below 8: not taken to maximum",
+    "submaximal": "KYDON rule, not scientifically reviewed: With an RPE below 8, the test was possibly not taken to maximum.",
     "estimatedFromManyReps": "1RM estimated from many repetitions — wider spread",
     "runOutside": "A run shorter than 2 or longer than 15 minutes does not count; without three valid runs there is no estimation error."
   },
@@ -1460,7 +1460,7 @@
     },
     "thresholds": {
       "title": "Thresholds",
-      "why": "Starting values come from the coaching system v4. They are parameters, not truths — set them the way they make sense for this person.",
+      "why": "KYDON rule, not scientifically reviewed: All starting values were chosen, not proven; set them to suit this person. No signal does not mean that everything is fine.",
       "sleepDropPct": "Sleep below baseline from",
       "energyDropPct": "Energy below baseline from",
       "stressRisePct": "Stress above baseline from",
@@ -1864,6 +1864,9 @@
     "plans": "Two training plans are running at once. Both are kept — choose which one continues.",
     "openPlans": "Open plans",
     "unsent": "This device holds a saved copy with entries that are not being synced.",
+    "updateRequired": "This version of KYDON is too old to sync. Your entries stay on this device and reach your account after the update. First save anything you are entering right now.",
+    "update": "Update now",
+    "updating": "Updating …",
     "storageFull": "There is too little storage on this device to sync. Nothing is lost here, but new entries do not reach your account. Back up your data in your profile and free up space.",
     "unsentDeleted": "An athlete was deleted on another device. Data that existed only here is saved on this device."
   },

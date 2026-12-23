@@ -149,6 +149,8 @@ export function catchUpOccurrences(block: StoredTrainingBlock, today: string): O
   return dayNum(today) > dayNum(blockEndDay(block)) + MOVE_GRACE_DAYS ? [] : missedOccurrences(block, today)
 }
 
+// Tagesfenster (Nachholen 14, Vorschau 14, Nachbartag 1, Wettkampf 2, voll ab 2,
+// Bericht +14): Festlegungen von KYDON ohne Studienbeleg.
 /** Wie weit ein Termin nach Blockende noch liegen darf: zwei Wochen zum Nachholen. */
 export const MOVE_GRACE_DAYS = 14
 

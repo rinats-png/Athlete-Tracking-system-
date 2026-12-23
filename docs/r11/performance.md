@@ -233,12 +233,13 @@ bis kurz unter die Quote, Füllschlüssel, dann ein Gewicht im Tagebuch.
 
 **Behebung** (cad575e):
 
-- Scheitert `saveData`, wird die Zweitschrift *sofort* geschrieben (`backupNow`). Danach wird die Marke `kydon.data.backupNewer` gesetzt.
-- Beim Start gewinnt die Zweitschrift, wenn diese Marke steht, auch wenn localStorage vorhanden ist.
-- Gelingt ein späteres Schreiben, wird die Marke gelöscht.
-- Eine Schreibzähler-Generation verhindert, dass ein verspätetes IndexedDB-Ergebnis die Marke nach einem erfolgreichen Schreiben wieder setzt.
-- Ohne Marke bleibt localStorage die Wahrheit (eigener Prüffall).
+- Scheitert `saveData`, wird die Zweitschrift *sofort* geschrieben (`backupNow`). In derselben Transaktion steht daneben der Vermerk, welchen Text im localStorage sie überholt hat (Fingerabdruck).
+- Beim Start gewinnt die Zweitschrift, wenn genau dieser Text noch im localStorage steht.
+- Gelingt ein späteres Schreiben, passt der Fingerabdruck nicht mehr, und der Vermerk ist hinfällig. Nimmt man eine Eingabe zurück, passt er zufällig wieder; darum trägt der Vermerk eine Kennung, und ein Stand löscht ihn nur, wenn sein Fenster ihn beim Entstehen kannte. Die Uhr entscheidet nichts.
+- Andere offene Fenster übernehmen den Stand über einen `BroadcastChannel`; am localStorage sähen sie nichts.
+- Ohne Vermerk bleibt localStorage die Wahrheit (eigener Prüffall).
 - Bestände über der Quote zeigen nach der Wiederherstellung den Hinweis.
+- Nachtrag 23.12.2026: Bis dahin stand der Vermerk als `kydon.data.backupNewer` im localStorage selbst. War der bis aufs letzte Zeichen voll, passte er nicht hinein, und die Eingabe war nach dem Neustart weg; ein zweites Fenster überschrieb sie. Ein alter Vermerk wird noch gelesen.
 
 Die App stürzt an der Grenze nicht ab. Bestände über der Quote laufen
 vollständig aus IndexedDB, auch mit 10 000 Einheiten. Jede Eingabe löst

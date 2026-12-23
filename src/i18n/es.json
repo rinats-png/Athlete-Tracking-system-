@@ -606,7 +606,7 @@
     "noScore": "Sin valor utilizable",
     "noBodyWeight": "Sin peso corporal registrado — la fuerza relativa no se puede calcular",
     "noBenchmarkContext": "Falta sexo o edad — no es posible la comparación por percentil",
-    "submaximal": "RPE inferior a 8: no llevado al máximo",
+    "submaximal": "Regla de KYDON, sin revisión científica: Con un RPE inferior a 8, quizá el test no se llevó al máximo.",
     "estimatedFromManyReps": "1RM estimado a partir de muchas repeticiones — mayor dispersión",
     "runOutside": "Una carrera de menos de 2 o más de 15 minutos no cuenta; sin tres carreras válidas no hay error de estimación."
   },
@@ -1460,7 +1460,7 @@
     },
     "thresholds": {
       "title": "Umbrales",
-      "why": "Los valores iniciales vienen del sistema de coaching v4. Son parámetros, no verdades: ajústalos como tengan sentido para esta persona.",
+      "why": "Regla de KYDON, sin revisión científica: Todos los valores iniciales son elegidos, no demostrados; ajústalos a esta persona. Que no haya señal no significa que todo vaya bien.",
       "sleepDropPct": "Sueño bajo la base a partir de",
       "energyDropPct": "Energía bajo la base a partir de",
       "stressRisePct": "Estrés sobre la base a partir de",
@@ -1864,6 +1864,9 @@
     "plans": "Hay dos planes de entrenamiento en curso a la vez. Se conservan ambos: elige cuál continúa.",
     "openPlans": "Ir a los planes",
     "unsent": "Este dispositivo guarda una copia con entradas que no se sincronizan.",
+    "updateRequired": "Esta versión de KYDON es demasiado antigua para sincronizar. Tus entradas se quedan en este dispositivo y llegarán a tu cuenta después de actualizar. Guarda antes lo que estés introduciendo.",
+    "update": "Actualizar ahora",
+    "updating": "Actualizando …",
     "storageFull": "No hay suficiente memoria en este dispositivo para sincronizar. Aquí no se pierde nada, pero lo nuevo no llega a tu cuenta. Guarda una copia de tus datos en el perfil y libera espacio.",
     "unsentDeleted": "Se eliminó un atleta en otro dispositivo. Los datos que solo estaban aquí están guardados en este dispositivo."
   },

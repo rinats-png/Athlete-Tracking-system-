@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/Button'
 import { useExtraReady } from '@/features/shared/useExtraReady'
+import { localDay } from '@/domain/diary'
+import { showsNewsItem } from '@/domain/minor'
+import { useAppData } from '@/lib/store/AppDataProvider'
 import { isFirstStart, markWhatsNewSeen, pendingReleases } from './whatsNewState'
 
 /**
@@ -19,6 +22,7 @@ import { isFirstStart, markWhatsNewSeen, pendingReleases } from './whatsNewState
 export function WhatsNewDialog() {
   const { t } = useTranslation()
   const ready = useExtraReady()
+  const { data } = useAppData()
   // Einmal beim Start gelesen, nicht bei jedem Rendern: nach dem Schliessen
   // soll das Fenster nicht neu aufgehen, weil sich die Marke geändert hat.
   const [releases] = useState(() => pendingReleases())
@@ -42,7 +46,7 @@ export function WhatsNewDialog() {
 
   if (!open || releases.length === 0 || !ready) return null
 
-  const items = releases.flatMap((r) => r.items)
+  const items = releases.flatMap((r) => r.items).filter((key) => showsNewsItem(key, data.profile.birthDate, localDay()))
   const close = () => {
     markWhatsNewSeen()
     setOpen(false)

@@ -606,7 +606,7 @@
     "noScore": "Aucune valeur exploitable",
     "noBodyWeight": "Pas de poids de corps enregistré — force relative non calculable",
     "noBenchmarkContext": "Sexe ou âge manquant — aucune comparaison par percentile possible",
-    "submaximal": "RPE inférieur à 8 : effort non maximal",
+    "submaximal": "Règle KYDON, non vérifiée scientifiquement : Avec un RPE inférieur à 8, le test n’a peut-être pas été mené au maximum.",
     "estimatedFromManyReps": "1RM estimé à partir de nombreuses répétitions — dispersion plus large",
     "runOutside": "Une course de moins de 2 ou de plus de 15 minutes ne compte pas ; sans trois courses valides, il n’y a pas d’erreur d’estimation."
   },
@@ -1460,7 +1460,7 @@
     },
     "thresholds": {
       "title": "Seuils",
-      "why": "Les valeurs de départ viennent du système de coaching v4. Ce sont des paramètres, pas des vérités — réglez-les comme ils ont du sens pour cette personne.",
+      "why": "Règle KYDON, non vérifiée scientifiquement : Toutes les valeurs de départ sont choisies, non démontrées ; règle-les selon cette personne. L’absence de signal ne veut pas dire que tout va bien.",
       "sleepDropPct": "Sommeil sous la base à partir de",
       "energyDropPct": "Énergie sous la base à partir de",
       "stressRisePct": "Stress au-dessus de la base à partir de",
@@ -1864,6 +1864,9 @@
     "plans": "Deux plans d’entraînement sont en cours en même temps. Les deux sont conservés — choisis celui qui continue.",
     "openPlans": "Voir les plans",
     "unsent": "Cet appareil contient une copie avec des entrées qui ne sont pas synchronisées.",
+    "updateRequired": "Cette version de KYDON est trop ancienne pour la synchronisation. Tes entrées restent sur cet appareil et rejoindront ton compte après la mise à jour. Enregistre d’abord ce que tu es en train de saisir.",
+    "update": "Mettre à jour",
+    "updating": "Mise à jour …",
     "storageFull": "Il n’y a pas assez de mémoire sur cet appareil pour synchroniser. Rien n’est perdu ici, mais les nouvelles entrées n’arrivent pas dans ton compte. Sauvegarde tes données dans le profil et libère de l’espace.",
     "unsentDeleted": "Un athlète a été supprimé sur un autre appareil. Les données qui n’existaient qu’ici sont enregistrées sur cet appareil."
   },

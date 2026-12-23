@@ -606,7 +606,7 @@
     "noScore": "Geen bruikbare waarde",
     "noBodyWeight": "Geen lichaamsgewicht bekend — relatieve kracht kan niet worden berekend",
     "noBenchmarkContext": "Geslacht of leeftijd ontbreekt — geen percentielvergelijking mogelijk",
-    "submaximal": "RPE onder 8: niet tot het maximum uitgevoerd",
+    "submaximal": "KYDON-regel, niet wetenschappelijk getoetst: Bij een RPE onder 8 is de test misschien niet tot het maximum uitgevoerd.",
     "estimatedFromManyReps": "1RM geschat uit veel herhalingen — grotere spreiding",
     "runOutside": "Een loop korter dan 2 of langer dan 15 minuten telt niet; zonder drie geldige lopen is er geen schattingsfout."
   },
@@ -1460,7 +1460,7 @@
     },
     "thresholds": {
       "title": "Drempels",
-      "why": "De startwaarden komen uit het coachingsysteem v4. Het zijn parameters, geen waarheden — stel ze in zoals ze voor deze persoon zinvol zijn.",
+      "why": "KYDON-regel, niet wetenschappelijk getoetst: Alle startwaarden zijn gekozen, niet aangetoond; stel ze in zoals ze bij deze persoon passen. Geen signaal betekent niet dat alles in orde is.",
       "sleepDropPct": "Slaap onder basis vanaf",
       "energyDropPct": "Energie onder basis vanaf",
       "stressRisePct": "Stress boven basis vanaf",
@@ -1864,6 +1864,9 @@
     "plans": "Er lopen twee trainingsplannen tegelijk. Beide zijn bewaard — kies welk plan doorloopt.",
     "openPlans": "Naar de plannen",
     "unsent": "Op dit apparaat staat een kopie met items die niet worden gesynchroniseerd.",
+    "updateRequired": "Deze versie van KYDON is te oud om te synchroniseren. Je items blijven op dit apparaat en gaan na het bijwerken naar je account. Sla eerst op wat je nu invoert.",
+    "update": "Nu bijwerken",
+    "updating": "Wordt bijgewerkt …",
     "storageFull": "Er is te weinig opslagruimte op dit apparaat om te synchroniseren. Hier gaat niets verloren, maar nieuwe items komen niet in je account. Maak in je profiel een back-up van je gegevens en maak ruimte vrij.",
     "unsentDeleted": "Een atleet is op een ander apparaat verwijderd. Gegevens die alleen hier stonden, zijn op dit apparaat bewaard."
   },

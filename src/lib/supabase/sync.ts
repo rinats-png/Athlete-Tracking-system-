@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { getSupabase } from './client'
+import { getSupabase, versionRefusals } from './client'
 import { CURRENT_SCHEMA_VERSION, emptyAthlete } from '@/lib/store/schema'
 import { readAthlete } from '@/lib/store/readAthlete'
 import { isWriteLocked, newId, type StoredAthlete, type StoredData } from '@/lib/store/localStore'
@@ -119,8 +119,11 @@ export interface SyncReport {
    *
    * `storage_full`: der gemeinsame Stand oder das Geholte passt nicht in den
    * Gerätespeicher. Der hiesige Bestand bleibt, wie er war.
+   *
+   * `update_required`: der Server nimmt von dieser App-Fassung nichts mehr an.
+   * Hier bleibt alles vorgemerkt und geht nach dem Aktualisieren hinaus.
    */
-  reason: null | 'offline' | 'not_signed_in' | 'newer_version' | 'other_account' | 'unreadable' | 'storage_full' | 'unknown'
+  reason: null | 'update_required' | 'offline' | 'not_signed_in' | 'newer_version' | 'other_account' | 'unreadable' | 'storage_full' | 'unknown'
   /** Der Bestand hat gewechselt (Team beigetreten oder verlassen). */
   poolSwitched?: boolean
 }
@@ -215,10 +218,13 @@ const fail = (reason: SyncReport['reason']): SyncReport => ({ ok: false, pushed:
  */
 export async function syncOnce(target: SyncTarget): Promise<SyncReport> {
   return withSyncLock(async () => {
+    const before = versionRefusals()
     const report = await syncUnlocked(target)
     // Wen das Konto nicht mehr hat, von dem bleiben auch keine Gesundheitszeilen. Misslingt es, dann beim nächsten Mal.
     if (report.reason == null) await clearGonePeople(target.read).catch(() => false)
-    return report
+    // Eine Abweisung sieht an ihrer Stelle aus wie ein Serverfehler oder eine abgelaufene Anmeldung.
+    const hidden = report.reason == null || report.reason === 'unknown' || report.reason === 'offline' || report.reason === 'not_signed_in'
+    return hidden && versionRefusals() > before ? { ...report, ok: false, reason: 'update_required' } : report
   })
 }
 

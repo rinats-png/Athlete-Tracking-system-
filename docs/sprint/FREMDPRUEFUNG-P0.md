@@ -1,5 +1,7 @@
 # Fremdprüfung P0: Abgleich und Kontotrennung
 
+> **Nachgeprüft an `cloud/p0-uhrzeit` @ `edd8001b` und `cloud/kandidat-abgleich` @ `9cc0f38e`:** C8 behoben. Drei neue Funde: M5 (mittel, stiller Datenverlust bei vollem Speicher und neuer Fassung), M9 (mittel, keine Anmeldung bei ganz vollem Speicher), R1 (leicht). Abschnitt ganz am Ende.
+
 > **Nachgeprüft an `cloud/p0-uhrzeit` @ `e41335f4` und `cloud/umbau-fassungswechsel` @ `e4fdc1ad`:** C2, H2 und H3 behoben. Ein neuer Fund: C8, mittel. Abschnitt ganz am Ende.
 >
 > **Nachgeprüft an `df2e758e` (Integration eingemischt):** Die vierzehn Funde bleiben behoben, die Gegenproben zu `fb314108` halten. Rot ist nur C2. Abschnitt ganz am Ende.
@@ -673,3 +675,31 @@ Alle Dateien `tests/fremdpruefung-*` ausser `ueberholt` und den drei Bauten, daz
 **V3, unser Prüffall war untauglich:** In fünf Läufen dreimal rot, auch nach 75 Sekunden. Unbeobachtet übernimmt die weitere Fassung zwölfmal von zwölf beim ersten Bildschirmwechsel. Den Fall deckt `tests/fassungswechsel.spec.ts`; unserer ist gestrichen. V5 verlangte, dass die neue Fassung wartet; das gilt seit der Sofortübernahme nicht mehr, der Fall ist angepasst.
 
 **Nicht geprüft:** der volle Satz auf `e4fdc1ad`, echter Server, Zeilenschutz, Migrationen, iPhone, Safari, Firefox, installierte App; der Sonderfall in `mergeHealth` nicht eigens.
+
+## Nachgeprüft an `edd8001b`, `b264f7dd` und `9cc0f38e`
+
+**`cloud/p0-uhrzeit` @ `edd8001b`:** C8 behoben. Dazu C1 bis C7, Z1 bis Z13, `alteAppAktualisiert`, `-nachfrage`, `-zusage`, `-gemischt` und `schutz-schmerz` grün. Eigene Gegenbeispiele, alle gehalten (`tests/fremdpruefung-aktualisiert.spec.ts`):
+
+- C9: Hier gelöscht, anderswo inzwischen geändert: Die Löschmarke löscht die neue Fassung über keinen Weg.
+- C10: Nach der zweiten Frage wiederhergestellt und dann gewöhnlich gelöscht: überall weg, keine neue Frage.
+- C11: Zwei Geräte beantworten dieselbe Frage verschieden, ein drittes ändert dazwischen: Die neue Fassung bleibt, in beiden Reihenfolgen. Hat das andere Gerät wiederhergestellt, fragt das erste nicht noch einmal; das ist richtig so.
+- C12: «Endgültig löschen» bricht an einer der ersten sieben Anfragen ab: Die neue Fassung geht nie verloren.
+- FP4: 13-mal grün, davon fünfmal unter starker Rechenlast. Der Ausfall beim Bearbeiter («Abmelden» nicht in 20 s) liess sich nicht erzeugen, die Ursache ist offen.
+
+**Restlücke, leicht:** Mehrere Laborwerte derselben Abnahme sehen in der Frage gleich aus. Wer die Voreinstellung ändert, muss raten und kann den falschen Wert auf allen Geräten löschen. Vorschlag: Inhalt je Zeile auf Tippen zeigen.
+
+**Für die Echtprüfung:** «Endgültig löschen» vergleicht `updated_at` auf Gleichheit. Die echte Datenbank speichert Mikrosekunden, der nachgestellte Server Millisekunden.
+
+**`cloud/kandidat-abgleich` @ `9cc0f38e`, voller Gerätespeicher (`tests/fremdpruefung-vollspeicher.spec.ts`):** Kontowechsel (M1, M2, M4), zweites Fenster unter anderem Konto (M3, M7) und Neustart mit Neuem von einem anderen Gerät (M8) halten, je zweimal grün.
+
+**M5, mittel, dreimal gleich: Die Eingabe der neuen Fassung geht still verloren.** Der Speicher ist voll, das Fenster mit der neuen Fassung trägt ein. Das steht nur in der Zweitschrift; der localStorage bleibt auf der alten Fassung, das alte Fenster erfährt nichts. Seine nächste Eingabe überschreibt die Zweitschrift. Fundstelle: `writeBackup` und `onBackupNewer` (`src/lib/store/backup.ts`, `AppDataProvider.tsx`). Auf `e4fdc1ad` geht sie genauso verloren. Den Schaden richtet die alte Fassung an, darum muss die Behebung in die erste ausgelieferte. Vorschlag: Ist die vorhandene Zweitschrift aus einer neueren Fassung, nicht schreiben und das Fenster als überholt sperren. M6 (altes Fenster neu geladen) hat dieselbe Ursache, dreimal rot. M5 und M6 brauchen einen zweiten Bau (`KYDON_NAECHSTE`), sonst werden sie übersprungen.
+
+**M9, mittel, dreimal rot: Bei ganz vollem Speicher gelingt die Anmeldung nicht.** Der Knopf stand nach acht Sekunden noch auf «Einen Moment …», ohne Grund. Auf `e4fdc1ad` ebenso (einmal gemessen). In M3 trat es in zwei von vier Läufen von selbst auf. Der Bestand bleibt erhalten, aber ohne Anmeldung kommt niemand an die App.
+
+**R1, leicht, dreimal rot auf `b264f7dd`, einmal auf `9cc0f38e` (`tests/fremdpruefung-abweisung.spec.ts`):** Weist der Server eine alte Fassung auch beim Erneuern der Anmeldung mit 426 ab, wird der Mensch abgemeldet und liest «Deine Anmeldung ist abgelaufen» statt «Jetzt aktualisieren». Mit 503 bleibt er angemeldet. Vorschlag: unter `/auth/` nie mit 426 abweisen, oder die App reicht sie dort als 503 weiter.
+
+**Drei echte Bauten:** auf `b264f7dd` 31 Fälle grün, auf `9cc0f38e` 23 (H1 bis H4, L1 bis L7, V, `fassungswechsel`). Nachbarn auf `9cc0f38e`: 64 grün, rot nur R1.
+
+**Votum:** Übernahme in `cloud/integration` ja, wenn der Gesamtlauf auf genau diesem Stand grün ist; M5 vor der ersten Auslieferung beheben. Das ist keine Abnahme.
+
+**Nicht geprüft:** Gesamtlauf auf `9cc0f38e`, echter Server, Zeilenschutz, Migrationen, iPhone, Safari und Firefox (andere Speichergrenzen), installierte App.

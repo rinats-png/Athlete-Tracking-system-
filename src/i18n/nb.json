@@ -606,7 +606,7 @@
     "noScore": "Ingen brukbar verdi",
     "noBodyWeight": "Ingen kroppsvekt registrert — relativ styrke kan ikke beregnes",
     "noBenchmarkContext": "Kjønn eller alder mangler — ingen persentilsammenligning mulig",
-    "submaximal": "RPE under 8: ikke tatt til maksimum",
+    "submaximal": "KYDON-regel, ikke vitenskapelig vurdert: Ved RPE under 8 ble testen kanskje ikke tatt til maksimum.",
     "estimatedFromManyReps": "1RM estimert fra mange repetisjoner — større spredning",
     "runOutside": "Et løp under 2 eller over 15 minutter teller ikke; uten tre gyldige løp finnes det ingen estimeringsfeil."
   },
@@ -1460,7 +1460,7 @@
     },
     "thresholds": {
       "title": "Terskler",
-      "why": "Startverdiene kommer fra treningssystemet v4. De er parametere, ikke sannheter — sett dem slik de gir mening for denne personen.",
+      "why": "KYDON-regel, ikke vitenskapelig vurdert: Alle startverdier er valgt, ikke dokumentert; still dem inn så de passer denne personen. Ingen signal betyr ikke at alt er i orden.",
       "sleepDropPct": "Søvn under basis fra",
       "energyDropPct": "Energi under basis fra",
       "stressRisePct": "Stress over basis fra",
@@ -1864,6 +1864,9 @@
     "plans": "To treningsplaner pågår samtidig. Begge er beholdt — velg hvilken som fortsetter.",
     "openPlans": "Til planene",
     "unsent": "På denne enheten ligger en lagret kopi med oppføringer som ikke synkroniseres.",
+    "updateRequired": "Denne versjonen av KYDON er for gammel til å synkronisere. Oppføringene dine blir på denne enheten og kommer til kontoen etter oppdateringen. Lagre først det du holder på å skrive inn.",
+    "update": "Oppdater nå",
+    "updating": "Oppdaterer …",
     "storageFull": "Det er for lite minne på denne enheten til å synkronisere. Ingenting går tapt her, men nye oppføringer når ikke kontoen. Sikkerhetskopier dataene dine i profilen, og frigjør plass.",
     "unsentDeleted": "En utøver ble slettet på en annen enhet. Data som bare fantes her, er lagret på denne enheten."
   },

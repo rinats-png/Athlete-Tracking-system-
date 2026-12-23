@@ -165,6 +165,103 @@ test('C5 alle Uhren richtig: ein drittes Gerät erfasst ohne Netz etwas, bevor d
   expect(gefragt).toEqual(['lab:weg'])
 })
 
+// --- C8: «Endgültig löschen» gilt der gesehenen Fassung -----------------------------
+
+const wert = (g: Geraet, id: string) => health(g).labs.find((l) => l.id === id)?.value ?? null
+const setze = (g: Geraet, id: string, value: number) => change(g, (h) => ({ ...h, labs: h.labs.map((l) => (l.id === id ? { ...l, value, updatedAt: now() } : l)) }))
+/** Auch der gewöhnliche Abgleich: er trägt Löschmarken weiter. */
+const alles = async (...geraete: Geraet[]) => {
+  for (let i = 0; i < 3; i++) for (const g of geraete) { await g.sync(); await ok(g) }
+}
+
+test('C9 hier gelöscht, inzwischen anderswo geändert: die Löschmarke wandert über keinen Weg weiter und löscht die neue Fassung nirgends', async () => {
+  const { server, alt } = await geloescht()
+  const c = await neu(server)
+  await alles(c)
+  const g = await alt.aktualisiert()
+  await ok(g)
+  const stand = g.k.gefragt('athlete-1')
+  await pause()
+  setze(c, 'weg', 61)
+  await ok(c)
+  g.k.beantworteFehlende('athlete-1', false, [], stand)
+  const d = await neu(server)
+  await alles(g, c, d)
+  console.log(`C9 c ${wert(c, 'weg')}, d ${wert(d, 'weg')}, Server ${await aufServer(server, key, 'weg')}, g ${labs(g)} fragt ${fehlt(g)}`)
+  expect([wert(c, 'weg'), wert(d, 'weg'), await aufServer(server, key, 'weg'), fehlt(g)]).toEqual([61, 61, true, ['lab:weg']])
+})
+
+test('C10 nach der zweiten Frage wiederhergestellt und dann gewöhnlich gelöscht: er ist überall weg und wird nicht mehr erfragt', async () => {
+  const { server, alt } = await geloescht()
+  const c = await neu(server)
+  await ok(c)
+  const g = await alt.aktualisiert()
+  await ok(g)
+  const stand = g.k.gefragt('athlete-1')
+  await pause()
+  setze(c, 'weg', 61)
+  await ok(c)
+  g.k.beantworteFehlende('athlete-1', false, [], stand)
+  await ok(g)
+  g.k.beantworteFehlende('athlete-1', true)
+  await ok(g)
+  expect(wert(g, 'weg')).toBe(61)
+  await pause()
+  change(g, (h) => ({ ...h, labs: h.labs.filter((l) => l.id !== 'weg') }))
+  await alles(g, c)
+  expect([labs(g), labs(c), await aufServer(server, key, 'weg'), fehlt(g)]).toEqual([['bleibt'], ['bleibt'], false, []])
+})
+
+for (const zuerst of ['löschen', 'wiederherstellen'] as const) {
+  test(`C11 zwei Geräte beantworten dieselbe Frage, dazwischen ändert ein drittes den Eintrag; zuerst kommt «${zuerst}» an: die neue Fassung bleibt`, async () => {
+    const { server, alt } = await geloescht()
+    const alt2 = await AltGeraet.neu(server)
+    await altOk(alt2)
+    await pause()
+    altDrop(alt2, 'weg')
+    await altOk(alt2)
+    const c = await neu(server)
+    await ok(c)
+    const x = await alt.aktualisiert()
+    const y = await alt2.aktualisiert()
+    await ok(x)
+    await ok(y)
+    const [sx, sy] = [x.k.gefragt('athlete-1'), y.k.gefragt('athlete-1')]
+    await pause()
+    setze(c, 'weg', 61)
+    await ok(c)
+    x.k.beantworteFehlende('athlete-1', false, [], sx)
+    y.k.beantworteFehlende('athlete-1', true, [], sy)
+    await (zuerst === 'löschen' ? alles(x, y, c) : alles(y, x, c))
+    console.log(`C11 zuerst ${zuerst}: x ${labs(x)} fragt ${fehlt(x)}, y ${wert(y, 'weg')}, c ${wert(c, 'weg')}, Server ${await aufServer(server, key, 'weg')}`)
+    expect([wert(y, 'weg'), wert(c, 'weg'), await aufServer(server, key, 'weg')]).toEqual([61, 61, true])
+    // Hat das andere Gerät ihn ausdrücklich wiederhergestellt, muss dieses nicht noch einmal fragen; still verschwinden darf er nicht.
+    expect(wert(x, 'weg') === 61 || fehlt(x).includes('lab:weg')).toBe(true)
+  })
+}
+
+test('C12 geändert, während «Endgültig löschen» an jeder Anfrage abbricht: die neue Fassung geht nie verloren', async () => {
+  for (const was of ['lost', 'offline', 500] as const) for (let n = 0; n < 7; n++) {
+    const { server, alt } = await geloescht()
+    const c = await neu(server)
+    await ok(c)
+    const g = await alt.aktualisiert()
+    await ok(g)
+    const stand = g.k.gefragt('athlete-1')
+    await pause()
+    setze(c, 'weg', 61)
+    await ok(c)
+    g.k.beantworteFehlende('athlete-1', false, [], stand)
+    g.n = 0
+    g.plan = (i) => (i === n ? was : undefined)
+    await g.syncHealth(key)
+    g.plan = null
+    const danach = await g.neuGeladen()
+    await alles(danach, c)
+    expect([wert(c, 'weg'), await aufServer(server, key, 'weg'), fehlt(danach)], `${was}, Anfrage ${n + 1}`).toEqual([61, true, ['lab:weg']])
+  }
+})
+
 // --- A3 am Bildschirm: die Person wechselt, während die Frage offen ist ----------
 
 const altWithdraw = (g: AltGeraet, skew = 0) => g.change((h) => g.k.withdrawConsent(h, 'lab', now(skew)), now(skew))

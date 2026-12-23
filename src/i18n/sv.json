@@ -606,7 +606,7 @@
     "noScore": "Inget användbart värde",
     "noBodyWeight": "Ingen kroppsvikt registrerad — relativ styrka kan inte beräknas",
     "noBenchmarkContext": "Kön eller ålder saknas — ingen percentiljämförelse möjlig",
-    "submaximal": "RPE under 8: inte utfört till max",
+    "submaximal": "KYDON-regel, inte vetenskapligt granskad: Vid RPE under 8 utfördes testet kanske inte till max.",
     "estimatedFromManyReps": "1RM skattat från många repetitioner — större spridning",
     "runOutside": "Ett lopp under 2 eller över 15 minuter räknas inte; utan tre giltiga lopp finns inget skattningsfel."
   },
@@ -1460,7 +1460,7 @@
     },
     "thresholds": {
       "title": "Trösklar",
-      "why": "Startvärdena kommer från coachingsystemet v4. De är parametrar, inte sanningar — ställ in dem så de passar den här personen.",
+      "why": "KYDON-regel, inte vetenskapligt granskad: Alla startvärden är valda, inte belagda; ställ in dem så de passar den här personen. Ingen signal betyder inte att allt är bra.",
       "sleepDropPct": "Sömn under bas från",
       "energyDropPct": "Energi under bas från",
       "stressRisePct": "Stress över bas från",
@@ -1864,6 +1864,9 @@
     "plans": "Två träningsplaner pågår samtidigt. Båda finns kvar — välj vilken som ska fortsätta.",
     "openPlans": "Till planerna",
     "unsent": "På den här enheten finns en sparad kopia med poster som inte synkroniseras.",
+    "updateRequired": "Den här versionen av KYDON är för gammal för att synkronisera. Dina poster stannar på den här enheten och når kontot efter uppdateringen. Spara först det du håller på att skriva in.",
+    "update": "Uppdatera nu",
+    "updating": "Uppdaterar …",
     "storageFull": "Det finns för lite minne på den här enheten för att synkronisera. Inget går förlorat här, men nya poster når inte kontot. Säkerhetskopiera dina data i profilen och frigör utrymme.",
     "unsentDeleted": "En idrottare togs bort på en annan enhet. Uppgifter som bara fanns här är sparade på den här enheten."
   },
