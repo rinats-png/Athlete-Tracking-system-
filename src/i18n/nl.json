@@ -152,6 +152,7 @@
     }
   },
   "tests": {
+    "fromLast": "Overgenomen van de vorige meting, controleer even.",
     "title": "Testcatalogus",
     "intro": "Gestandaardiseerde tests met ingebouwd protocol. Na elke uitvoering worden 1RM, VO2max, relatieve kracht en tempo automatisch berekend.",
     "filter": "Categorie",
@@ -613,9 +614,10 @@
     "brickTotal": "Hier telt de totale tijd van fietsen en lopen. Na aftrek van de fietstijd blijft er geen mogelijke looptijd over, daarom is er geen looptempo en geen vergelijking. Controleer de tijden.",
     "unverifiable": "Er ontbreekt een verplichte opgave, dus de waarde kan niet worden nagerekend. Ze blijft zichtbaar maar telt in geen vergelijking.",
     "droppedValues": "Vervallen: {{list}}.",
-    "fvOrder": "Met meer last moet de spronghoogte dalen, in totaal met meer dan 0,5 cm. Zo is er geen profiel. Controleer lasten en spronghoogten.",
-    "fvUncertain": "Uit twee of drie lasten is het profiel maar een ruwe schatting: al 1 cm bij één spronghoogte kan de waarde sterk veranderen. Voor deze werkwijze is geen meetfout bekend. Daarom toont KYDON de waarde, maar vergelijkt die niet.",
-    "fvNarrow": "Het extra gewicht is kleiner dan de instructie voorstelt. Hoe dichter de gewichten bij elkaar liggen, hoe onzekerder het profiel.",
+    "fvNoLine": "Uit deze sprongen volgt geen kracht-snelheidsprofiel. Controleer de lasten en spronghoogten.",
+    "fvOrder": "Met meer last moet de spronghoogte dalen. Zo is er geen profiel. Controleer lasten en spronghoogten.",
+    "fvUncertain": "De meetfout is groot: uit twee of drie lasten is het profiel maar een ruwe schatting. KYDON duidt en vergelijkt het niet.",
+    "fvNarrow": "De extra last van deze meting is niet genoeg voor een profiel. De spronghoogten blijven geldig.",
     "hrRise": "De hartslag na de pauze is hoger dan aan het einde van de inspanning. Zijn de twee waarden verwisseld?",
     "noBodyWeight": "Geen lichaamsgewicht bekend — relatieve kracht kan niet worden berekend",
     "noBenchmarkContext": "Geslacht of leeftijd ontbreekt — geen percentielvergelijking mogelijk",
@@ -779,7 +781,7 @@
       "above_range": "Je prestatie ligt boven de hoogste gedocumenteerde waarde van de groep. Een preciezere rang noemt de bron niet, daarom is er geen niveau.",
       "below_range": "Je prestatie ligt onder de laagste gedocumenteerde waarde van de groep. Een preciezere rang noemt de bron niet, daarom is er geen niveau.",
       "range_only": "Voor deze waarde is alleen een bereik gedocumenteerd, geen exacte rang. Daarom is er geen niveau.",
-      "missing_condition": "Er ontbreekt een voorwaarde van deze test, bijvoorbeeld gewicht of badlengte. Daarom is er geen beoordeling.",
+      "missing_condition": "Er ontbreekt een voorwaarde van deze test, bijvoorbeeld gewicht, afstand of badlengte. Daarom is er geen beoordeling.",
       "implausible_value": "Een opgeslagen waarde ligt buiten wat deze test kan meten. Hij wordt niet ingedeeld — controleer de invoer.",
       "age_open": "Er zijn vergelijkingswaarden, maar de bron vermeldt niet precies voor welke leeftijd ze gelden. Daarom vergelijkt KYDON hier alleen met je eigen waarden.",
       "protocol_deviation": "Bij deze meting is een afwijking van het protocol of een afbreking genoteerd. De vergelijkingswaarden gelden alleen voor de volledige uitvoering.",
@@ -803,14 +805,14 @@
     "profileTitle": "Prestatieprofiel",
     "profileHint": "0–100 per as, uit het percentiel ten opzichte van de passende referentie. De gemeten waarde zelf blijft overal zichtbaar.",
     "axisNoRating": "Geen betrouwbare classificatie mogelijk",
-    "axisNoRatingShort": "geen referentie",
+    "axisNoRatingShort": "zonder beoordeling",
     "axisUnmeasured": "nog niet gemeten",
     "strengths": "Je sterke punten",
     "unrated": "Gemeten assen zonder niveau: {{count}}. De beschikbare vergelijkingswaarden zijn daarvoor niet voldoende; elk resultaat noemt de reden.",
     "noStrengths": "Sterke punten vereisen minstens drie gemeten assen.",
     "potential": "Grootste potentieel",
     "potentialBody": "De diagnostiek tot nu toe toont hier de meeste ruimte voor verbetering.",
-    "potentialUnmeasured": "Hier nog geen meting — de grootste leemte in het profiel.",
+    "potentialUnmeasured": "Hier ontbreekt nog elke meting met een waarde — het grootste gat in het profiel.",
     "openAnalysis": "Analyse openen",
     "nextTest": "Volgende aanbevolen test",
     "lastResult": "Laatste resultaat",
@@ -836,7 +838,8 @@
     "startTests": "Aanbevolen om te beginnen",
     "otherSports": "Verdere sporten",
     "overdue_one": "{{count}} test verschuldigd",
-    "overdue_other": "{{count}} tests verschuldigd"
+    "overdue_other": "{{count}} tests verschuldigd",
+    "potentialUnvalued": "Gemeten, maar zonder waarde. De geschiedenis toont waarom."
   },
   "diag": {
     "eyebrow": "Diagnostiek",
@@ -1821,7 +1824,7 @@
       "first": {
         "chip": "Diagnostiek",
         "title": "Kies je eerste test",
-        "sub": "Na de eerste meting zie je hier je stand.",
+        "sub": "Na de eerste meting met een waarde zie je hier je stand.",
         "go": "Test kiezen"
       }
     },
@@ -2201,7 +2204,7 @@
       "plusForAthletes": "Jouw atleten krijgen Plus zonder zelf te betalen",
       "reminders": "Hermeetdata en agendabestand",
       "reportPdf": "Drukklaar rapport",
-      "requirementGap": "Welke as voor jouw discipline het meest oplevert",
+      "requirementGap": "Herken je sterke punten en ontwikkelkansen.",
       "runAnalysis": "Hardlopen: import uit Strava of Garmin, vorm, voorspellingen",
       "seasonPlan": "Controlepunten tot aan de wedstrijd",
       "sportAnalysis": "HYROX- en vechtsportanalyse: loopverval, stations, rondes",

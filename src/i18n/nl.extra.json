@@ -209,7 +209,6 @@
       "surface": "De metingen zijn op verschillende ondergronden gedaan.",
       "equipment": "Er is verschillend materiaal vastgelegd.",
       "time_of_day": "De metingen zijn op verschillende tijdstippen gedaan.",
-      "no_distance": "Afstand niet opgegeven.",
       "age_spread": "Tussen de oudste en de meest recente meting liggen {{days}} dagen."
     },
     "group": {
@@ -603,7 +602,7 @@
       "pattern": "Patroon van de groep",
       "patternBody": "{{open}} van {{covered}} zitten op “{{axis}}” onder de eis.",
       "noPattern": "Geen patroon: geen as waarop minstens {{min}} atleten en de helft van de geclassificeerden onder de eis zitten.",
-      "noReference": "geen referentie",
+      "noReference": "zonder beoordeling",
       "general": "Geen discipline",
       "athletes_one": "{{count}} atleet",
       "athletes_other": "{{count}} atleten",
@@ -1069,7 +1068,8 @@
       "better": "voorlopig eerder beter",
       "worse": "voorlopig eerder slechter",
       "mixed": "nog geen duidelijk beeld"
-    }
+    },
+    "unvaluedNote": "Niet meegeteld in de balans omdat er geen waarde is: {{axes}}."
   },
   "result": {
     "outdatedNote": "Eerdere circuitwaarden voor de vermoeidheidsindex zijn anders berekend en tellen niet mee.",
@@ -1294,7 +1294,7 @@
       "withdraw": "Intrekken",
       "confirm": "Daarmee worden {{count}} gegevens van deze categorie definitief verwijderd. De export vooraf is je enige kopie.",
       "confirmYes": "Intrekken en verwijderen",
-      "local": "Deze gegevens blijven op je apparaat. Ze bereiken de tweede kopie alleen end-to-end versleuteld met jouw zin — zonder die zin verlaat er niets dit apparaat. Je export bevat ze volledig."
+      "local": "Deze gegevens blijven op je apparaat. Ze bereiken de tweede kopie alleen end-to-end versleuteld met jouw wachtzin — zonder die wachtzin verlaat er niets dit apparaat. Je export bevat ze volledig."
     },
     "categories": {
       "lab": "Laboratoriumwaarden",
@@ -1472,17 +1472,17 @@
       "unavailable": "Zonder ingestelde server is er geen tweede kopie. De gegevens blijven op dit apparaat, en je export is de back-up.",
       "signedOut": "Je moet ingelogd zijn.",
       "none": "Nog geen sleutel. Zonder sleutel blijven de gezondheidsgegevens op dit apparaat.",
-      "noneHint": "De sleutel wordt afgeleid van een zin die alleen jij hebt. Hij wordt op je apparaat berekend en bereikt de server nooit — daar staan alleen een salt en een controlewaarde, beide nutteloos zonder de zin.",
+      "noneHint": "De sleutel wordt afgeleid van een wachtzin die alleen jij hebt. Hij wordt op je apparaat berekend en bereikt de server nooit — daar staan alleen een salt en een controlewaarde, beide nutteloos zonder de wachtzin.",
       "generate": "Zin genereren",
-      "phraseLabel": "Jouw zin",
+      "phraseLabel": "Jouw wachtzin",
       "phraseWarn": "Schrijf hem op en bewaar hem buiten dit apparaat. Hij wordt precies één keer getoond: daarna bestaat hij nergens, ook niet bij ons. Exporteer eerst je gegevens — dat is de kopie die van jou is.",
-      "noted": "Ik heb de zin opgeschreven en veilig bewaard.",
+      "noted": "Ik heb de wachtzin opgeschreven en veilig bewaard.",
       "create": "Sleutel aanmaken",
       "locked": "Op de server staat een versleutelde tweede kopie. Dit apparaat heeft de sleutel niet.",
-      "lockedHint": "Typ de zin die je bij het aanmaken hebt genoteerd. Hoofdletters maken niet uit, streepjes ook niet.",
+      "lockedHint": "Typ de wachtzin die je bij het aanmaken hebt genoteerd. Hoofdletters maken niet uit, streepjes ook niet.",
       "phraseInput": "Zin",
       "unlock": "Ontgrendelen",
-      "wrongPhrase": "Die zin hoort niet bij deze kopie.",
+      "wrongPhrase": "Die wachtzin hoort niet bij deze kopie.",
       "unlocked": "Ontgrendeld. Gezondheidsgegevens worden versleuteld gesynchroniseerd.",
       "unlockedHint": "De server ziet een identificatie, een tijdstempel en een blok versleutelde tekst. Geen categorie, geen datum, geen waarde.",
       "syncNow": "Nu synchroniseren",
@@ -1490,9 +1490,9 @@
       "result": "{{pushed}} geüpload, {{pulled}} overgenomen.",
       "unreadable": "{{count}} rijen onleesbaar",
       "lostHint": "Zin kwijt? Zolang dit apparaat de gegevens heeft, is er niets verloren.",
-      "reset": "Nieuwe zin",
-      "resetConfirm": "Er wordt een nieuwe zin gegenereerd, alles op dit apparaat wordt opnieuw versleuteld en de oude kopie wordt vervangen. Gegevens op andere apparaten die je niet meer kunt ontgrendelen, gaan verloren.",
-      "resetYes": "Nieuwe zin genereren",
+      "reset": "Nieuwe wachtzin",
+      "resetConfirm": "Er wordt een nieuwe wachtzin gegenereerd, alles op dit apparaat wordt opnieuw versleuteld en de oude kopie wordt vervangen. Gegevens op andere apparaten die je niet meer kunt ontgrendelen, gaan verloren.",
+      "resetYes": "Nieuwe wachtzin genereren",
       "drop": "Tweede kopie verwijderen",
       "dropConfirm": "De versleutelde tweede kopie wordt volledig van de server verwijderd, samen met salt en controlewaarde. Je gegevens op dit apparaat blijven onaangeroerd.",
       "dropYes": "Van de server verwijderen",
@@ -1520,7 +1520,7 @@
       "right": "Rechts",
       "alt": "{{pose}}, {{date}}",
       "safety": "De app meet niets en vergelijkt niets. Ze legt twee beelden naast elkaar en zegt er geen woord over — geen vetpercentage, geen voortgang in procenten. Wat je ziet, duid je zelf.",
-      "method": "Om twee foto’s vergelijkbaar te maken: dezelfde afstand, hetzelfde licht, dezelfde pose, hetzelfde tijdstip. Je gezicht hoeft er niet op. Foto’s bereiken de tweede kopie alleen versleuteld; zonder de zin blijven ze op dit apparaat.",
+      "method": "Om twee foto’s vergelijkbaar te maken: dezelfde afstand, hetzelfde licht, dezelfde pose, hetzelfde tijdstip. Je gezicht hoeft er niet op. Foto’s bereiken de tweede kopie alleen versleuteld; zonder de wachtzin blijven ze op dit apparaat.",
       "error": {
         "not_an_image": "Dat is geen afbeeldingsbestand.",
         "unreadable": "De afbeelding kon niet worden gelezen.",
@@ -1532,10 +1532,10 @@
       "subtitle": "Per categorie, één voor één, altijd in te trekken.",
       "intro": "Delen is een afschrift van de stand van vandaag, versleuteld voor precies die trainer. Nieuwe items bereiken hem pas als je het ververst.",
       "checking": "Wordt gecontroleerd …",
-      "locked": "Voer eerst je zin in. Zonder die zin kan de app niets versleutelen dat een ander kan openen.",
+      "locked": "Voer eerst je wachtzin in. Zonder die wachtzin kan de app niets versleutelen dat een ander kan openen.",
       "noCoach": "Geen trainersaccount gekoppeld. Delen gaat alleen naar iemand met wie je gekoppeld bent.",
       "noConsent": "Nog geen categorie toegestaan. Je kunt alleen delen wat in je gegevens staat.",
-      "coachHasNoKey": "Deze trainer heeft nog geen sleutel aangemaakt. Hij moet één keer inloggen met zijn zin.",
+      "coachHasNoKey": "Deze trainer heeft nog geen sleutel aangemaakt. Hij moet één keer inloggen met zijn wachtzin.",
       "unnamedCoach": "Trainersaccount zonder naam",
       "give": "Delen",
       "refresh": "Verversen",
@@ -1558,7 +1558,7 @@
       "title": "Met mij gedeeld",
       "intro": "Wat sporters met je hebben gedeeld uit hun gezondheidslaag.",
       "scope": "Cijfers en items precies zoals de sporter ze noteerde. De app deelt niets in, waarschuwt nergens voor en stelt geen diagnose — dat doet een arts.",
-      "locked": "Voer je zin in. De delingen zijn vergrendeld voor jouw sleutel en blijven zonder die zin dicht.",
+      "locked": "Voer je wachtzin in. De delingen zijn vergrendeld voor jouw sleutel en blijven zonder die wachtzin dicht.",
       "empty": "Nog niets gedeeld.",
       "noEntries": "Deze categorie was leeg bij het delen.",
       "unreadable": "Deze deling hoort bij een eerder sleutelpaar en kan niet meer worden geopend. De sporter moet hem opnieuw geven.",
@@ -1831,7 +1831,8 @@
       "sessions_below_band": "Minstens twee sessies met opgave lagen onder de ondergrens.",
       "gi_repeated": "Minstens twee sessies met klachten 2 of 3 van 3.",
       "two_weeks_below_band": "Twee weken op rij onder de band.",
-      "two_weeks_above_band": "Twee weken op rij boven de band."
+      "two_weeks_above_band": "Twee weken op rij boven de band.",
+      "axis_unmeasured_unvalued": "Voor deze as is gemeten, maar zonder bruikbare waarde."
     },
     "rule": {
       "version": "Regel {{rule}}, versie {{version}}",
@@ -1841,7 +1842,9 @@
       },
       "measure_missing_axis": {
         "title": "{{subject}} is nog niet gemeten",
-        "body": "Zonder meting blijft deze as in het profiel leeg. Ontbrekend betekent niet zwak."
+        "body": "Zonder meting blijft deze as in het profiel leeg. Ontbrekend betekent niet zwak.",
+        "title_unvalued": "{{subject}}: gemeten, maar zonder waarde",
+        "body_unvalued": "Uit de opgeslagen meting wordt geen waarde berekend of vergeleken. De geschiedenis toont waarom."
       },
       "stale_test": {
         "title": "{{subject}} herhalen",
@@ -3133,10 +3136,11 @@
       "age_one": "Test {{count}} dag geleden",
       "age_other": "Test {{count}} dagen geleden",
       "open": "onder het midden van de referentie bij een hoge eis",
-      "personal": "{{percent}} % van je persoonlijk record"
+      "personal": "{{percent}} % van je persoonlijk record",
+      "unvalued": "gemeten, zonder waarde"
     },
     "status": {
-      "noReference": "geen referentie",
+      "noReference": "zonder beoordeling",
       "unmeasured": "geen gegevens"
     },
     "cards": {
@@ -3271,7 +3275,7 @@
       "missingTest": "Ontbreekt: {{name}}",
       "stale": "{{count}} metingen zijn verouderd.",
       "dimsUnmeasured": "{{count}} dimensies zijn nog niet gemeten.",
-      "dimsNoReference": "{{count}} dimensies hebben geen referentiewaarden.",
+      "dimsNoReference": "{{count}} dimensies zijn gemeten, maar zonder beoordeling.",
       "nothingMissing": "Er ontbreekt niets.",
       "noRepeats": "Nog geen test heeft een herhaling.",
       "methodsDiffer": "{{name}}: {{n}} verschillende meetomstandigheden, de vergelijking is beperkt.",
@@ -6785,6 +6789,7 @@
     "title": "Jouw ontwikkeling",
     "count_one": "{{count}} vergelijkbare meting.",
     "count_other": "{{count}} vergelijkbare metingen.",
+    "uncounted": "Niet meegeteld omdat er geen vergelijkbare waarde is: {{count}}.",
     "otherProtocol": "Niet meegeteld, omdat anders gemeten: {{count}}.",
     "first": "Dit is je beginwaarde: {{value}} op {{date}}. Daarmee vergelijk je alles wat je later onder dezelfde omstandigheden meet.",
     "retest": "Meet later nog eens: dezelfde methode, hetzelfde apparaat, ongeveer hetzelfde tijdstip.",
@@ -7054,7 +7059,8 @@
       "retest_stale": "De laatste meting is {{days}} dagen oud. Ze beschrijft niet noodzakelijk meer waar je vandaag staat.",
       "deepen_axis": "{{dimension}} berust op één meting. Een tweede waarde laat zien of de eerste de regel was of de uitschieter.",
       "improve_data_quality": "{{count}} van {{total}} metingen zijn alleen met voorbehoud te lezen — meestal ontbreekt het lichaamsgewicht of is de test misschien niet tot het maximum uitgevoerd.",
-      "address_limiter": "{{dimension}} ligt {{gap}} punten onder je andere assen, op basis van {{measurements}} metingen. KYDON meet en plaatst in context; wat je daaruit voor je training concludeert, is aan jou of je trainer."
+      "address_limiter": "{{dimension}} ligt {{gap}} punten onder je andere assen, op basis van {{measurements}} metingen. KYDON meet en plaatst in context; wat je daaruit voor je training concludeert, is aan jou of je trainer.",
+      "measure_missing_axis_unvalued": "{{dimension}}: gemeten, maar zonder waarde. De geschiedenis toont waarom."
     }
   },
   "dashboard": {
@@ -7158,7 +7164,7 @@
     "otherBasisTests": "Niet in de aswaarde, omdat ze tegenover een andere groep staan – tests: {{count}}.",
     "noneRated": "Nog geen enkele as heeft een referentie, daarom is er geen radardiagram.",
     "noneRatedPersonal": "Nog geen enkele as is twee keer gemeten, daarom is er geen radardiagram.",
-    "measuredUnrated": "Gemeten, maar zonder referentie: {{count}}",
+    "measuredUnrated": "Gemeten, maar zonder beoordeling: {{count}}",
     "measuredOnce": "Pas één keer gemeten: {{count}}",
     "measured": "{{count}} van {{total}} assen gemeten"
   },
@@ -7830,13 +7836,12 @@
     "criticalSpeedRuns": "Hier tellen alleen 1,5 mijl, 2 mijl, 5 km en Cooper. De Critical speed-test en de 3-minutentest tonen hun eigen waarde bij de test."
   },
   "caveat": {
-    "noDistance": "Afstand niet opgegeven. Er wordt alleen vergeleken met resultaten waarbij die ook ontbreekt; de afstanden kunnen verschillend zijn geweest.",
+    "noTransitions": "Zonder wisseltijd: de totaaltijd bevat alleen loopstukken en stations.",
     "vo2maxIft": "VO2max is hier een schatting uit gegevens van spelers van rond de 16 jaar. Al bij 19,5 jaar lag die gemiddeld ongeveer 4 ml/kg/min te hoog; voor andere leeftijdsgroepen is die niet getoetst.",
-    "pmax": "Pmax komt uit de verlenging van een rechte lijn. Liggen de spronghoogtes met en zonder extra last dicht bij elkaar, dan wordt ze sterk overschat: kies lasten die de hoogte duidelijk verlagen.",
+    "pmax": "De meetfout is groot. Pmax is berekend uit een rechte lijn door twee of drie sprongen; KYDON duidt de waarde niet.",
     "ruffierOrder": "De hartslag na de belasting ligt onder de rusthartslag. Controleer je invoer.",
     "dropHeight": "De spronghoogte is berekend uit de vluchttijd; de ingevoerde hoogte telt niet.",
-    "boscoFlight": "De gemiddelde vluchttijd per sprong is onrealistisch lang. Controleer de vluchttijd en het aantal sprongen.",
-    "noTransitions": "Zonder wisseltijd: de totaaltijd bevat alleen loopstukken en stations."
+    "boscoFlight": "De gemiddelde vluchttijd per sprong is onrealistisch lang. Controleer de vluchttijd en het aantal sprongen."
   },
   "variants": {
     "lineRule": {

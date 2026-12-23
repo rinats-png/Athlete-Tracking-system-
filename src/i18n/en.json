@@ -152,6 +152,7 @@
     }
   },
   "tests": {
+    "fromLast": "Taken from the last measurement, please check.",
     "title": "Test catalog",
     "intro": "Standardised tests with the protocol built in. After each run, 1RM, VO2max, relative strength and pace are computed automatically.",
     "filter": "Category",
@@ -613,9 +614,10 @@
     "brickTotal": "This is the total time of bike and run. After subtracting the bike time, no possible run time remains, so there is no running pace and no comparison. Check the times.",
     "unverifiable": "A required entry is missing, so the value cannot be checked. It stays visible but counts in no comparison.",
     "droppedValues": "Dropped: {{list}}.",
-    "fvOrder": "With more load, jump height must drop, by more than 0.5 cm overall. This gives no profile. Check loads and jump heights.",
-    "fvUncertain": "From two or three loads the profile is only a rough estimate: just 1 cm in one jump height can change the value a lot. No measurement error is known for this procedure. That is why KYDON shows the value but does not compare it.",
-    "fvNarrow": "The added load is smaller than the instructions suggest. The closer the loads are to each other, the less certain the profile.",
+    "fvNoLine": "These jumps do not give a force–velocity profile. Check the loads and jump heights.",
+    "fvOrder": "With more load, jump height must drop. This gives no profile. Check loads and jump heights.",
+    "fvUncertain": "The measurement error is large: from two or three loads the profile is only a rough estimate. KYDON does not interpret or compare it.",
+    "fvNarrow": "The added load in this measurement is not enough for a profile. The jump heights remain valid.",
     "hrRise": "Heart rate after the rest is higher than at the end of the effort. Are the two values swapped?",
     "noBodyWeight": "No body weight on file — relative strength cannot be computed",
     "noBenchmarkContext": "Sex or age missing — no percentile comparison possible",
@@ -779,7 +781,7 @@
       "above_range": "Your performance is above the highest documented value of the group. The source gives no finer rank, so there is no level.",
       "below_range": "Your performance is below the lowest documented value of the group. The source gives no finer rank, so there is no level.",
       "range_only": "Only a range is documented for this value, not an exact rank. That is why there is no level.",
-      "missing_condition": "A condition of this test is missing, such as load or pool length. That is why there is no rating.",
+      "missing_condition": "A condition of this test is missing, such as load, distance or pool length. That is why there is no rating.",
       "implausible_value": "A stored value lies outside what this test can measure. It is not rated — please check the entry.",
       "age_open": "There are comparison values, but the source does not state exactly which ages they apply to. KYDON therefore only compares with your own values here.",
       "protocol_deviation": "A deviation from the protocol or an early stop is noted for this measurement. The comparison values apply only to the complete procedure.",
@@ -803,14 +805,14 @@
     "profileTitle": "Performance profile",
     "profileHint": "0–100 per axis, from the percentile against the matching reference. The measured value itself stays visible everywhere.",
     "axisNoRating": "No reliable rating possible",
-    "axisNoRatingShort": "no reference",
+    "axisNoRatingShort": "not rated",
     "axisUnmeasured": "not measured yet",
     "strengths": "Your strengths",
     "unrated": "Measured axes without a level: {{count}}. The available comparison values are not sufficient for one; each result states the reason.",
     "noStrengths": "Strengths need at least three measured axes.",
     "potential": "Biggest potential",
     "potentialBody": "The diagnostics so far show the largest room for improvement here.",
-    "potentialUnmeasured": "No measurement here yet — the biggest gap in the profile.",
+    "potentialUnmeasured": "No measurement with a value here yet — the biggest gap in the profile.",
     "openAnalysis": "Open analysis",
     "nextTest": "Next recommended test",
     "lastResult": "Last result",
@@ -836,7 +838,8 @@
     "startTests": "Recommended to start",
     "otherSports": "Further sports",
     "overdue_one": "{{count}} test due",
-    "overdue_other": "{{count}} tests due"
+    "overdue_other": "{{count}} tests due",
+    "potentialUnvalued": "Measured, but without a value. The history shows why."
   },
   "diag": {
     "eyebrow": "Diagnostics",
@@ -1821,7 +1824,7 @@
       "first": {
         "chip": "Diagnostics",
         "title": "Choose your first test",
-        "sub": "After your first measurement, your status appears here.",
+        "sub": "After your first measurement with a value, your status appears here.",
         "go": "Choose a test"
       }
     },
@@ -2201,7 +2204,7 @@
       "plusForAthletes": "Your athletes get Plus without paying themselves",
       "reminders": "Retest dates and calendar file",
       "reportPdf": "Print-ready report",
-      "requirementGap": "Which axis gives your discipline the most",
+      "requirementGap": "Recognise your strengths and opportunities to develop.",
       "runAnalysis": "Runs: import from Strava or Garmin, form, predictions",
       "seasonPlan": "Checkpoints up to the competition",
       "sportAnalysis": "HYROX and combat sports analysis: run decay, stations, rounds",

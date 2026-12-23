@@ -209,7 +209,6 @@
       "surface": "Las mediciones se hicieron en superficies distintas.",
       "equipment": "Se registró equipamiento distinto.",
       "time_of_day": "Las mediciones se hicieron a horas distintas del día.",
-      "no_distance": "Distancia no indicada.",
       "age_spread": "Hay {{days}} días entre la medición más antigua y la más reciente."
     },
     "group": {
@@ -603,7 +602,7 @@
       "pattern": "Patrón del grupo",
       "patternBody": "{{open}} de {{covered}} están por debajo de la exigencia en «{{axis}}».",
       "noPattern": "Sin patrón: ningún eje en el que al menos {{min}} atletas y la mitad de los valorados estén por debajo de la exigencia.",
-      "noReference": "sin referencia",
+      "noReference": "sin valoración",
       "general": "Sin disciplina",
       "athletes_one": "{{count}} atleta",
       "athletes_other": "{{count}} atletas",
@@ -1069,7 +1068,8 @@
       "better": "por ahora más bien mejor",
       "worse": "por ahora más bien peor",
       "mixed": "aún sin una imagen clara"
-    }
+    },
+    "unvaluedNote": "No se incluye en el equilibrio porque no hay valor: {{axes}}."
   },
   "result": {
     "outdatedNote": "Los valores anteriores del circuito para el índice de fatiga se calcularon de otra forma y no cuentan.",
@@ -1279,7 +1279,7 @@
     "age": {
       "title": "Solo a partir de los dieciocho",
       "subtitle": "La capa de salud se desbloquea a partir de los {{age}}",
-      "tooYoung": "Estos datos son categorías especiales según el art. 9 RGPD. En el caso de menores tendrían que consentir sus tutores legales — una cuestión que esta aplicación prefiere evitar antes que responder a medias. A partir de los {{age}} la sección está abierta. Regla de KYDON, sin revisión científica: KYDON ha fijado el límite de {{age}} años.",
+      "tooYoung": "Estos datos son categorías especiales según el art. 9 RGPD. En el caso de menores tendrían que consentir sus tutores legales — una cuestión que esta aplicación prefiere evitar antes que responder a medias. A partir de los {{age}} años la sección está abierta. Regla de KYDON, sin revisión científica: KYDON ha fijado el límite de {{age}} años.",
       "noBirthDate": "Sin fecha de nacimiento en el perfil la sección permanece cerrada: una edad desconocida no es una edad alcanzada."
     },
     "consent": {
@@ -1831,7 +1831,8 @@
       "sessions_below_band": "Al menos dos sesiones con dato quedaron por debajo del límite inferior.",
       "gi_repeated": "Al menos dos sesiones con molestias de 2 o 3 sobre 3.",
       "two_weeks_below_band": "Dos semanas seguidas por debajo de la banda.",
-      "two_weeks_above_band": "Dos semanas seguidas por encima de la banda."
+      "two_weeks_above_band": "Dos semanas seguidas por encima de la banda.",
+      "axis_unmeasured_unvalued": "Este eje tiene una medición, pero ningún valor utilizable."
     },
     "rule": {
       "version": "Regla {{rule}}, versión {{version}}",
@@ -1841,7 +1842,9 @@
       },
       "measure_missing_axis": {
         "title": "{{subject}} aún no está medido",
-        "body": "Sin medición, este eje queda vacío en el perfil. Que falte no significa que sea débil."
+        "body": "Sin medición, este eje queda vacío en el perfil. Que falte no significa que sea débil.",
+        "title_unvalued": "{{subject}}: medido, pero sin valor",
+        "body_unvalued": "De la medición guardada no se calcula ni se compara ningún valor. El historial muestra el motivo."
       },
       "stale_test": {
         "title": "Repetir {{subject}}",
@@ -3133,10 +3136,11 @@
       "age_one": "Test hace {{count}} día",
       "age_other": "Test hace {{count}} días",
       "open": "por debajo de la mitad de la referencia con exigencia alta",
-      "personal": "{{percent}} % de tu mejor marca"
+      "personal": "{{percent}} % de tu mejor marca",
+      "unvalued": "medido, sin valor"
     },
     "status": {
-      "noReference": "sin referencia",
+      "noReference": "sin valoración",
       "unmeasured": "sin datos"
     },
     "cards": {
@@ -3271,7 +3275,7 @@
       "missingTest": "Falta: {{name}}",
       "stale": "{{count}} mediciones están desactualizadas.",
       "dimsUnmeasured": "{{count}} dimensiones todavía no están medidas.",
-      "dimsNoReference": "{{count}} dimensiones no tienen valores de referencia.",
+      "dimsNoReference": "{{count}} dimensiones están medidas, pero sin valoración.",
       "nothingMissing": "No falta nada.",
       "noRepeats": "Ninguna prueba tiene aún repeticiones.",
       "methodsDiffer": "{{name}}: {{n}} condiciones de medición distintas, la comparación es limitada.",
@@ -6785,6 +6789,7 @@
     "title": "Tu evolución",
     "count_one": "{{count}} medición comparable.",
     "count_other": "{{count}} mediciones comparables.",
+    "uncounted": "No se cuentan por no tener un valor comparable: {{count}}.",
     "otherProtocol": "No contadas porque se midieron de otra forma: {{count}}.",
     "first": "Este es tu valor inicial: {{value}} el {{date}}. Con él comparas todo lo que midas después en las mismas condiciones.",
     "retest": "Vuelve a medir más adelante: mismo método, mismo aparato, hora parecida.",
@@ -7054,7 +7059,8 @@
       "retest_stale": "La última medición tiene {{days}} días. Ya no describe necesariamente dónde estás hoy.",
       "deepen_axis": "{{dimension}} se apoya en una sola medición. Un segundo valor muestra si el primero fue la regla o la excepción.",
       "improve_data_quality": "{{count}} de {{total}} mediciones se leen solo con reservas — normalmente falta el peso corporal o el test quizá no se llevó al máximo.",
-      "address_limiter": "{{dimension}} está {{gap}} puntos por debajo de tus otros ejes, con base en {{measurements}} mediciones. KYDON mide y contextualiza; lo que concluyas para tu entrenamiento depende de ti o de tu entrenador."
+      "address_limiter": "{{dimension}} está {{gap}} puntos por debajo de tus otros ejes, con base en {{measurements}} mediciones. KYDON mide y contextualiza; lo que concluyas para tu entrenamiento depende de ti o de tu entrenador.",
+      "measure_missing_axis_unvalued": "{{dimension}}: medido, pero sin valor. El historial muestra el motivo."
     }
   },
   "dashboard": {
@@ -7158,7 +7164,7 @@
     "otherBasisTests": "No incluidos en el valor del eje por referirse a otro grupo – pruebas: {{count}}.",
     "noneRated": "Todavía ningún eje tiene referencia, por eso no hay diagrama radial.",
     "noneRatedPersonal": "Todavía ningún eje se ha medido dos veces, por eso no hay diagrama radial.",
-    "measuredUnrated": "Medidos, pero sin referencia: {{count}}",
+    "measuredUnrated": "Medidos, pero sin valoración: {{count}}",
     "measuredOnce": "Medidos solo una vez: {{count}}",
     "measured": "{{count}} de {{total}} ejes medidos"
   },
@@ -7830,13 +7836,12 @@
     "criticalSpeedRuns": "Aquí solo cuentan 1,5 millas, 2 millas, 5 km y Cooper. El test de velocidad crítica y el test de 3 minutos muestran su propio valor en el test."
   },
   "caveat": {
-    "noDistance": "Distancia no indicada. Solo se compara con resultados en los que también falta; las distancias pueden haber sido distintas.",
+    "noTransitions": "Sin tiempo de transición: el total solo incluye carreras y estaciones.",
     "vo2maxIft": "Aquí la VO2max es una estimación basada en datos de jugadores de unos 16 años. Ya a los 19,5 años quedaba de media unos 4 ml/kg/min demasiado alta; para otros grupos de edad no está comprobada.",
-    "pmax": "La Pmax sale de prolongar una recta. Si las alturas de salto con y sin carga adicional están muy próximas, se sobrestima mucho: elige cargas que reduzcan claramente la altura.",
+    "pmax": "El error de medida es grande. La Pmax se calcula con una recta a través de dos o tres saltos; KYDON no interpreta el valor.",
     "ruffierOrder": "El pulso tras el esfuerzo está por debajo del pulso en reposo. Revisa los datos introducidos.",
     "dropHeight": "La altura de salto se calcula a partir del tiempo de vuelo; la altura introducida no cuenta.",
-    "boscoFlight": "El tiempo de vuelo medio por salto es irrealmente largo. Revisa el tiempo de vuelo y el número de saltos.",
-    "noTransitions": "Sin tiempo de transición: el total solo incluye carreras y estaciones."
+    "boscoFlight": "El tiempo de vuelo medio por salto es irrealmente largo. Revisa el tiempo de vuelo y el número de saltos."
   },
   "variants": {
     "lineRule": {

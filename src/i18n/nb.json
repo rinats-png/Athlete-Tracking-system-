@@ -152,6 +152,7 @@
     }
   },
   "tests": {
+    "fromLast": "Overført fra forrige måling, sjekk gjerne.",
     "title": "Testkatalog",
     "intro": "Standardiserte tester med innebygd protokoll. Etter hver gjennomføring beregnes 1RM, VO2max, relativ styrke og fart automatisk.",
     "filter": "Kategori",
@@ -613,9 +614,10 @@
     "brickTotal": "Her teller den samlede tiden for sykling og løping. Når sykkeltiden trekkes fra, er det ingen mulig løpetid igjen, derfor er det verken løpetempo eller sammenligning. Sjekk tidene.",
     "unverifiable": "En påkrevd opplysning mangler, så verdien kan ikke etterprøves. Den er fortsatt synlig, men teller ikke i noen sammenligning.",
     "droppedValues": "Bortfalt: {{list}}.",
-    "fvOrder": "Med mer belastning må hopphøyden synke, til sammen med mer enn 0,5 cm. Slik blir det ingen profil. Sjekk belastninger og hopphøyder.",
-    "fvUncertain": "Ut fra to eller tre belastninger er profilen bare et grovt anslag: Allerede 1 cm på én hopphøyde kan endre verdien mye. Det er ikke kjent noen målefeil for denne fremgangsmåten. Derfor viser KYDON verdien, men sammenligner den ikke.",
-    "fvNarrow": "Den ekstra vekten er mindre enn foreslått i veiledningen. Jo nærmere vektene ligger hverandre, desto mer usikker er profilen.",
+    "fvNoLine": "Disse hoppene gir ingen kraft-hastighetsprofil. Sjekk belastninger og hopphøyder.",
+    "fvOrder": "Med mer belastning må hopphøyden synke. Slik blir det ingen profil. Sjekk belastninger og hopphøyder.",
+    "fvUncertain": "Målefeilen er stor: Ut fra to eller tre belastninger er profilen bare et grovt anslag. KYDON tolker og sammenligner den ikke.",
+    "fvNarrow": "Tilleggsbelastningen i denne målingen er ikke nok til en profil. Hopphøydene er fortsatt gyldige.",
     "hrRise": "Pulsen etter pausen er høyere enn ved slutten av belastningen. Er de to verdiene byttet om?",
     "noBodyWeight": "Ingen kroppsvekt registrert — relativ styrke kan ikke beregnes",
     "noBenchmarkContext": "Kjønn eller alder mangler — ingen persentilsammenligning mulig",
@@ -779,7 +781,7 @@
       "above_range": "Prestasjonen din ligger over gruppens høyeste dokumenterte verdi. Kilden oppgir ingen mer presis rang, derfor gis det ikke noe nivå.",
       "below_range": "Prestasjonen din ligger under gruppens laveste dokumenterte verdi. Kilden oppgir ingen mer presis rang, derfor gis det ikke noe nivå.",
       "range_only": "For denne verdien er bare et område dokumentert, ikke en nøyaktig rang. Derfor gis det ikke noe nivå.",
-      "missing_condition": "En betingelse for denne testen mangler, for eksempel belastning eller bassenglengde. Derfor finnes det ingen vurdering.",
+      "missing_condition": "En betingelse for denne testen mangler, for eksempel belastning, distanse eller bassenglengde. Derfor finnes det ingen vurdering.",
       "implausible_value": "En lagret verdi ligger utenfor det denne testen kan måle. Den blir ikke vurdert — kontroller det som er lagt inn.",
       "age_open": "Det finnes sammenligningsverdier, men kilden oppgir ikke nøyaktig hvilken alder de gjelder for. Derfor sammenligner KYDON her bare med dine egne verdier.",
       "protocol_deviation": "Det er notert et avvik fra protokollen eller et avbrudd for denne målingen. Sammenligningsverdiene gjelder bare for fullstendig gjennomføring.",
@@ -803,14 +805,14 @@
     "profileTitle": "Prestasjonsprofil",
     "profileHint": "0–100 per akse, fra persentilen mot den passende referansen. Den målte verdien selv er synlig overalt.",
     "axisNoRating": "Ingen pålitelig vurdering mulig",
-    "axisNoRatingShort": "ingen referanse",
+    "axisNoRatingShort": "uten vurdering",
     "axisUnmeasured": "ikke målt ennå",
     "strengths": "Dine styrker",
     "unrated": "Målte akser uten nivå: {{count}}. De tilgjengelige sammenligningsverdiene er ikke tilstrekkelige; hvert resultat oppgir årsaken.",
     "noStrengths": "Styrker krever minst tre målte akser.",
     "potential": "Største potensial",
     "potentialBody": "Diagnostikken så langt viser størst rom for forbedring her.",
-    "potentialUnmeasured": "Ingen måling her ennå — det største gapet i profilen.",
+    "potentialUnmeasured": "Her mangler det fortsatt enhver måling med en verdi — det største hullet i profilen.",
     "openAnalysis": "Åpne analyse",
     "nextTest": "Neste anbefalte test",
     "lastResult": "Siste resultat",
@@ -836,7 +838,8 @@
     "startTests": "Anbefalt å starte med",
     "otherSports": "Flere idretter",
     "overdue_one": "{{count}} test forfalt",
-    "overdue_other": "{{count}} tester forfalt"
+    "overdue_other": "{{count}} tester forfalt",
+    "potentialUnvalued": "Målt, men uten verdi. Historikken viser hvorfor."
   },
   "diag": {
     "eyebrow": "Diagnostikk",
@@ -1821,7 +1824,7 @@
       "first": {
         "chip": "Diagnostikk",
         "title": "Velg din første test",
-        "sub": "Etter første måling ser du statusen din her.",
+        "sub": "Etter den første målingen med en verdi ser du statusen din her.",
         "go": "Velg test"
       }
     },
@@ -2201,7 +2204,7 @@
       "plusForAthletes": "Utøverne dine får Plus uten å betale selv",
       "reminders": "Retestdatoer og kalenderfil",
       "reportPdf": "Utskriftsklar rapport",
-      "requirementGap": "Hvilken akse som gir din øvelse mest",
+      "requirementGap": "Kjenn dine styrker og utviklingsmuligheter.",
       "runAnalysis": "Løping: import fra Strava eller Garmin, form, prognoser",
       "seasonPlan": "Kontrollpunkter fram til konkurransen",
       "sportAnalysis": "HYROX- og kampsportanalyse: tempofall, stasjoner, runder",

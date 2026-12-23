@@ -209,7 +209,6 @@
       "surface": "Mätningarna gjordes på olika underlag.",
       "equipment": "Olika utrustning registrerades.",
       "time_of_day": "Mätningarna gjordes vid olika tider på dagen.",
-      "no_distance": "Sträcka inte angiven.",
       "age_spread": "Det är {{days}} dagar mellan den äldsta och den senaste mätningen."
     },
     "group": {
@@ -603,7 +602,7 @@
       "pattern": "Gruppens mönster",
       "patternBody": "{{open}} av {{covered}} ligger under kravet på ”{{axis}}”.",
       "noPattern": "Inget mönster: ingen axel där minst {{min}} atleter och hälften av de klassade ligger under kravet.",
-      "noReference": "ingen referens",
+      "noReference": "utan bedömning",
       "general": "Ingen disciplin",
       "athletes_one": "{{count}} atlet",
       "athletes_other": "{{count}} atleter",
@@ -1069,7 +1068,8 @@
       "better": "hittills snarare bättre",
       "worse": "hittills snarare sämre",
       "mixed": "ingen tydlig bild ännu"
-    }
+    },
+    "unvaluedNote": "Räknas inte in i balansen eftersom värde saknas: {{axes}}."
   },
   "result": {
     "outdatedNote": "Tidigare cirkelvärden för trötthetsindexet räknades annorlunda och räknas inte med.",
@@ -1831,7 +1831,8 @@
       "sessions_below_band": "Minst två pass med uppgift låg under den nedre gränsen.",
       "gi_repeated": "Minst två pass med besvär 2 eller 3 av 3.",
       "two_weeks_below_band": "Två veckor i rad under bandet.",
-      "two_weeks_above_band": "Två veckor i rad över bandet."
+      "two_weeks_above_band": "Två veckor i rad över bandet.",
+      "axis_unmeasured_unvalued": "Den här axeln har en mätning, men inget användbart värde."
     },
     "rule": {
       "version": "Regel {{rule}}, version {{version}}",
@@ -1841,7 +1842,9 @@
       },
       "measure_missing_axis": {
         "title": "{{subject}} är inte mätt ännu",
-        "body": "Utan mätning förblir den här axeln tom i profilen. Saknad betyder inte svag."
+        "body": "Utan mätning förblir den här axeln tom i profilen. Saknad betyder inte svag.",
+        "title_unvalued": "{{subject}}: mätt, men utan värde",
+        "body_unvalued": "Inget värde beräknas eller jämförs från den sparade mätningen. Historiken visar varför."
       },
       "stale_test": {
         "title": "Upprepa {{subject}}",
@@ -3133,10 +3136,11 @@
       "age_one": "Test för {{count}} dag sedan",
       "age_other": "Test för {{count}} dagar sedan",
       "open": "under referensens mitt vid högt krav",
-      "personal": "{{percent}} % av ditt personbästa"
+      "personal": "{{percent}} % av ditt personbästa",
+      "unvalued": "mätt, utan värde"
     },
     "status": {
-      "noReference": "ingen referens",
+      "noReference": "utan bedömning",
       "unmeasured": "inga data"
     },
     "cards": {
@@ -3271,7 +3275,7 @@
       "missingTest": "Saknas: {{name}}",
       "stale": "{{count}} mätningar är föråldrade.",
       "dimsUnmeasured": "{{count}} dimensioner är ännu inte mätta.",
-      "dimsNoReference": "{{count}} dimensioner saknar referensvärden.",
+      "dimsNoReference": "{{count}} dimensioner är mätta, men utan bedömning.",
       "nothingMissing": "Inget saknas.",
       "noRepeats": "Inget test har ännu någon upprepning.",
       "methodsDiffer": "{{name}}: {{n}} olika mätförhållanden, jämförelsen är begränsad.",
@@ -6785,6 +6789,7 @@
     "title": "Din utveckling",
     "count_one": "{{count}} jämförbar mätning.",
     "count_other": "{{count}} jämförbara mätningar.",
+    "uncounted": "Inte medräknade eftersom ett jämförbart värde saknas: {{count}}.",
     "otherProtocol": "Inte medräknade eftersom de mättes på annat sätt: {{count}}.",
     "first": "Det här är ditt startvärde: {{value}} den {{date}}. Med det jämför du allt du mäter senare under samma förhållanden.",
     "retest": "Mät igen senare: samma metod, samma utrustning, ungefär samma tid på dagen.",
@@ -7054,7 +7059,8 @@
       "retest_stale": "Senaste mätningen är {{days}} dagar gammal. Den beskriver inte nödvändigtvis var du står i dag.",
       "deepen_axis": "{{dimension}} vilar på en enda mätning. Ett andra värde visar om det första var regel eller undantag.",
       "improve_data_quality": "{{count}} av {{total}} mätningar läses bara med förbehåll — oftast saknas kroppsvikt eller så utfördes testet kanske inte till max.",
-      "address_limiter": "{{dimension}} ligger {{gap}} poäng under dina övriga axlar, baserat på {{measurements}} mätningar. KYDON mäter och sätter i sammanhang; vad du drar för slutsatser för träningen avgör du eller din tränare."
+      "address_limiter": "{{dimension}} ligger {{gap}} poäng under dina övriga axlar, baserat på {{measurements}} mätningar. KYDON mäter och sätter i sammanhang; vad du drar för slutsatser för träningen avgör du eller din tränare.",
+      "measure_missing_axis_unvalued": "{{dimension}}: mätt, men utan värde. Historiken visar varför."
     }
   },
   "dashboard": {
@@ -7158,7 +7164,7 @@
     "otherBasisTests": "Ingår inte i axelvärdet eftersom de jämförs med en annan grupp – tester: {{count}}.",
     "noneRated": "Ingen axel har någon referens ännu, därför visas inget radardiagram.",
     "noneRatedPersonal": "Ingen axel har mätts två gånger ännu, därför visas inget radardiagram.",
-    "measuredUnrated": "Mätta men utan referens: {{count}}",
+    "measuredUnrated": "Mätta men utan bedömning: {{count}}",
     "measuredOnce": "Mätta bara en gång: {{count}}",
     "measured": "{{count}} av {{total}} axlar mätta"
   },
@@ -7830,13 +7836,12 @@
     "criticalSpeedRuns": "Här räknas bara 1,5 mile, 2 miles, 5 km och Cooper. Critical speed-testet och 3-minuterstestet visar sitt eget värde vid testet."
   },
   "caveat": {
-    "noDistance": "Sträcka inte angiven. Jämförs bara med resultat där den också saknas; sträckorna kan ha varit olika.",
+    "noTransitions": "Utan växlingstid: totaltiden innehåller bara löpningar och stationer.",
     "vo2maxIft": "VO2max är här en uppskattning utifrån data från spelare omkring 16 år. Redan vid 19,5 år låg den i genomsnitt omkring 4 ml/kg/min för högt; för andra åldersgrupper är den inte prövad.",
-    "pmax": "Pmax kommer från förlängningen av en rät linje. Ligger hopphöjderna med och utan extra last nära varandra överskattas den kraftigt: välj belastningar som tydligt sänker höjden.",
+    "pmax": "Mätfelet är stort. Pmax beräknas från en rät linje genom två eller tre hopp; KYDON tolkar inte värdet.",
     "ruffierOrder": "Pulsen efter belastningen ligger under vilopulsen. Kontrollera uppgifterna.",
     "dropHeight": "Hopphöjden är beräknad från flygtiden; den inmatade höjden räknas inte.",
-    "boscoFlight": "Den genomsnittliga flygtiden per hopp är orealistiskt lång. Kontrollera flygtiden och antalet hopp.",
-    "noTransitions": "Utan växlingstid: totaltiden innehåller bara löpningar och stationer."
+    "boscoFlight": "Den genomsnittliga flygtiden per hopp är orealistiskt lång. Kontrollera flygtiden och antalet hopp."
   },
   "variants": {
     "lineRule": {

@@ -31,6 +31,7 @@ test('Schlitten schieben: ohne Last wird nicht gespeichert, mit Last steht sie a
   await expect(row.getByTestId(/^group-open-/)).toHaveText(/Pflichtfeld/)
   await expect(save).toBeDisabled()
   await row.getByLabel(/Last|Gewicht/).fill('102')
+  await row.getByLabel(/Distanz|Strecke/).fill('20')
   await expect(save).toBeEnabled()
   await save.click()
   await expect.poll(() => page.evaluate(() => {

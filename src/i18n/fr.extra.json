@@ -209,7 +209,6 @@
       "surface": "Les mesures ont été prises sur des surfaces différentes.",
       "equipment": "Du matériel différent a été noté.",
       "time_of_day": "Les mesures ont été prises à des moments différents de la journée.",
-      "no_distance": "Distance non indiquée.",
       "age_spread": "Il y a {{days}} jours entre la mesure la plus ancienne et la plus récente."
     },
     "group": {
@@ -603,7 +602,7 @@
       "pattern": "Motif du groupe",
       "patternBody": "{{open}} sur {{covered}} se situent sous l'exigence sur « {{axis}} ».",
       "noPattern": "Aucun motif : aucun axe où au moins {{min}} athlètes et la moitié des classés se situent sous l'exigence.",
-      "noReference": "sans référence",
+      "noReference": "sans évaluation",
       "general": "Sans discipline",
       "athletes_one": "{{count}} athlète",
       "athletes_other": "{{count}} athlètes",
@@ -1069,7 +1068,8 @@
       "better": "pour l'instant plutôt mieux",
       "worse": "pour l'instant plutôt moins bien",
       "mixed": "pas encore d'image claire"
-    }
+    },
+    "unvaluedNote": "Non pris en compte dans l’équilibre, faute de valeur : {{axes}}."
   },
   "result": {
     "outdatedNote": "Les anciennes valeurs de circuit pour l’indice de fatigue étaient calculées autrement et ne sont pas prises en compte.",
@@ -1831,7 +1831,8 @@
       "sessions_below_band": "Au moins deux séances renseignées se situaient sous la limite inférieure.",
       "gi_repeated": "Au moins deux séances avec des troubles de 2 ou 3 sur 3.",
       "two_weeks_below_band": "Deux semaines de suite sous la plage.",
-      "two_weeks_above_band": "Deux semaines de suite au-dessus de la plage."
+      "two_weeks_above_band": "Deux semaines de suite au-dessus de la plage.",
+      "axis_unmeasured_unvalued": "Cet axe a une mesure, mais aucune valeur exploitable."
     },
     "rule": {
       "version": "Règle {{rule}}, version {{version}}",
@@ -1841,7 +1842,9 @@
       },
       "measure_missing_axis": {
         "title": "{{subject}} n'est pas encore mesuré",
-        "body": "Sans mesure, cet axe reste vide dans le profil. Manquant ne veut pas dire faible."
+        "body": "Sans mesure, cet axe reste vide dans le profil. Manquant ne veut pas dire faible.",
+        "title_unvalued": "{{subject}} : mesuré, mais sans valeur",
+        "body_unvalued": "Aucune valeur n’est calculée ni comparée à partir de la mesure enregistrée. L’historique en donne la raison."
       },
       "stale_test": {
         "title": "Répéter {{subject}}",
@@ -3133,10 +3136,11 @@
       "age_one": "Test il y a {{count}} jour",
       "age_other": "Test il y a {{count}} jours",
       "open": "sous le milieu de la référence avec une exigence élevée",
-      "personal": "{{percent}} % de ton record personnel"
+      "personal": "{{percent}} % de ton record personnel",
+      "unvalued": "mesuré, sans valeur"
     },
     "status": {
-      "noReference": "pas de référence",
+      "noReference": "sans évaluation",
       "unmeasured": "pas de données"
     },
     "cards": {
@@ -3271,7 +3275,7 @@
       "missingTest": "Manque : {{name}}",
       "stale": "{{count}} mesures sont dépassées.",
       "dimsUnmeasured": "{{count}} dimensions ne sont pas encore mesurées.",
-      "dimsNoReference": "{{count}} dimensions n'ont pas de valeurs de référence.",
+      "dimsNoReference": "{{count}} dimensions sont mesurées, mais sans évaluation.",
       "nothingMissing": "Il ne manque rien.",
       "noRepeats": "Aucun test n'a encore de répétition.",
       "methodsDiffer": "{{name}} : {{n}} conditions de mesure différentes, la comparaison est limitée.",
@@ -6484,7 +6488,7 @@
   "calib": {
     "title": "Calibrer",
     "intro": "Restez immobile quelques secondes : la caméra enregistre votre position de départ et vos proportions dans l’image. Certaines valeurs sont ensuite lues par rapport à votre propre référence – pas par rapport à une valeur idéale.",
-    "optional": "Facultatif. Sans calibrage, la caméra compte et mesure comme avant. Vous pouvez le refaire ou le supprimer à tout moment.",
+    "optional": "Facultatif. Sans calibrage, la caméra compte et mesure comme avant. Tu peux le refaire ou le supprimer à tout moment.",
     "viewLabel": "Comment filmez-vous ?",
     "view": {
       "side": "De côté",
@@ -6545,8 +6549,8 @@
         "wrongView": "mauvaise vue",
         "romOutlier": "amplitude très différente des autres",
         "tempoOutlier": "durée très différente des autres",
-        "extra": "plus de {{max}} répétitions, inutile",
-        "ambiguous": "impossible de savoir quels essais comptent : recommencez"
+        "ambiguous": "impossible de savoir quels essais comptent : recommencez",
+        "extra": "plus de {{max}} répétitions, inutile"
       },
       "doneTitle": "Référence enregistrée : {{name}}",
       "failed": "Trop peu de répétitions utilisables ({{ok}}, au moins {{min}} requises). Recommence l’enregistrement ou enregistre seulement la position de départ.",
@@ -6785,6 +6789,7 @@
     "title": "Ton évolution",
     "count_one": "{{count}} mesure comparable.",
     "count_other": "{{count}} mesures comparables.",
+    "uncounted": "Non comptées faute de valeur comparable : {{count}}.",
     "otherProtocol": "Non comptées, car mesurées autrement : {{count}}.",
     "first": "C'est ta valeur de départ : {{value}} le {{date}}. Tu y compares tout ce que tu mesures plus tard dans les mêmes conditions.",
     "retest": "Mesure à nouveau plus tard : même méthode, même appareil, heure comparable.",
@@ -7054,7 +7059,8 @@
       "retest_stale": "La dernière mesure date de {{days}} jours. Elle ne décrit plus forcément où tu en es aujourd'hui.",
       "deepen_axis": "{{dimension}} repose sur une seule mesure. Une deuxième valeur montre si la première était la règle ou l'exception.",
       "improve_data_quality": "{{count}} mesures sur {{total}} ne se lisent que sous réserve — en général le poids de corps manque ou le test n'a peut-être pas été mené au maximum.",
-      "address_limiter": "{{dimension}} se situe {{gap}} points sous tes autres axes, d'après {{measurements}} mesures. KYDON mesure et situe ; ce que tu en conclus pour ton entraînement t'appartient, à toi ou à ton entraîneur."
+      "address_limiter": "{{dimension}} se situe {{gap}} points sous tes autres axes, d'après {{measurements}} mesures. KYDON mesure et situe ; ce que tu en conclus pour ton entraînement t'appartient, à toi ou à ton entraîneur.",
+      "measure_missing_axis_unvalued": "{{dimension}} : mesuré, mais sans valeur. L’historique en donne la raison."
     }
   },
   "dashboard": {
@@ -7158,7 +7164,7 @@
     "otherBasisTests": "Non inclus dans la valeur de l'axe, car situés par rapport à un autre groupe – tests : {{count}}.",
     "noneRated": "Aucun axe n’a encore de référence : pas de diagramme radar.",
     "noneRatedPersonal": "Aucun axe n’a encore été mesuré deux fois : pas de diagramme radar.",
-    "measuredUnrated": "Mesurés, mais sans référence : {{count}}",
+    "measuredUnrated": "Mesurés, mais sans évaluation : {{count}}",
     "measuredOnce": "Mesurés une seule fois : {{count}}",
     "measured": "{{count}} axes sur {{total}} mesurés"
   },
@@ -7830,13 +7836,12 @@
     "criticalSpeedRuns": "Ici seuls comptent 1,5 mile, 2 miles, 5 km et Cooper. Le test de vitesse critique et le test de 3 minutes affichent leur propre valeur dans le test."
   },
   "caveat": {
-    "noDistance": "Distance non indiquée. La comparaison ne porte que sur des résultats où elle manque aussi ; les distances ont pu être différentes.",
+    "noTransitions": "Sans temps de transition : le total ne contient que les courses et les stations.",
     "vo2maxIft": "La VO2max est ici une estimation à partir de données de joueurs d’environ 16 ans. Dès 19,5 ans, elle était en moyenne trop élevée d’environ 4 ml/kg/min ; elle n’est pas vérifiée pour d’autres tranches d’âge.",
-    "pmax": "La Pmax vient du prolongement d’une droite. Si les hauteurs de saut avec et sans charge additionnelle sont proches, elle est fortement surestimée : choisis des charges qui réduisent nettement la hauteur.",
+    "pmax": "L’erreur de mesure est grande. La Pmax est calculée à partir d’une droite passant par deux ou trois sauts ; KYDON n’interprète pas la valeur.",
     "ruffierOrder": "La fréquence cardiaque après l’effort est inférieure à celle de repos. Vérifie les saisies.",
     "dropHeight": "La hauteur de saut est calculée à partir du temps de vol ; la hauteur saisie ne compte pas.",
-    "boscoFlight": "Le temps de vol moyen par saut est d’une longueur irréaliste. Vérifie le temps de vol et le nombre de sauts.",
-    "noTransitions": "Sans temps de transition : le total ne contient que les courses et les stations."
+    "boscoFlight": "Le temps de vol moyen par saut est d’une longueur irréaliste. Vérifie le temps de vol et le nombre de sauts."
   },
   "variants": {
     "lineRule": {

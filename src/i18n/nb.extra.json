@@ -209,7 +209,6 @@
       "surface": "Målingene ble tatt på ulike underlag.",
       "equipment": "Ulikt utstyr er registrert.",
       "time_of_day": "Målingene ble tatt til ulike tider på dagen.",
-      "no_distance": "Distanse ikke oppgitt.",
       "age_spread": "Det er {{days}} dager mellom eldste og nyeste måling."
     },
     "group": {
@@ -603,7 +602,7 @@
       "pattern": "Gruppens mønster",
       "patternBody": "{{open}} av {{covered}} ligger under kravet på «{{axis}}».",
       "noPattern": "Ikke noe mønster: ingen akse der minst {{min}} utøvere og halvparten av de vurderte ligger under kravet.",
-      "noReference": "ingen referanse",
+      "noReference": "uten vurdering",
       "general": "Ingen disiplin",
       "athletes_one": "{{count}} utøver",
       "athletes_other": "{{count}} utøvere",
@@ -1069,7 +1068,8 @@
       "better": "foreløpig heller bedre",
       "worse": "foreløpig heller dårligere",
       "mixed": "ikke noe klart bilde ennå"
-    }
+    },
+    "unvaluedNote": "Ikke regnet med i balansen fordi det mangler verdi: {{axes}}."
   },
   "result": {
     "outdatedNote": "Tidligere sirkelverdier for utmattelsesindeksen er beregnet annerledes og telles ikke med.",
@@ -1831,7 +1831,8 @@
       "sessions_below_band": "Minst to økter med opplysning lå under den nedre grensen.",
       "gi_repeated": "Minst to økter med plager 2 eller 3 av 3.",
       "two_weeks_below_band": "To uker på rad under båndet.",
-      "two_weeks_above_band": "To uker på rad over båndet."
+      "two_weeks_above_band": "To uker på rad over båndet.",
+      "axis_unmeasured_unvalued": "Denne aksen har en måling, men ingen brukbar verdi."
     },
     "rule": {
       "version": "Regel {{rule}}, versjon {{version}}",
@@ -1841,7 +1842,9 @@
       },
       "measure_missing_axis": {
         "title": "{{subject}} er ikke målt ennå",
-        "body": "Uten måling forblir denne aksen tom i profilen. Manglende betyr ikke svak."
+        "body": "Uten måling forblir denne aksen tom i profilen. Manglende betyr ikke svak.",
+        "title_unvalued": "{{subject}}: målt, men uten verdi",
+        "body_unvalued": "Ingen verdi beregnes eller sammenlignes fra den lagrede målingen. Historikken viser hvorfor."
       },
       "stale_test": {
         "title": "{{subject}} på nytt",
@@ -2046,7 +2049,7 @@
     "title": "Tretthetsresistens",
     "why": "Hvor mye av den uthvilte prestasjonen din som blir igjen under tretthet — sliten i prosent av uthvilt.",
     "empty": "Tallet kommer fra tester som har både uthvilt og sliten i seg. Én av dem er nok til å begynne med:",
-    "method": "Tretthetssirkel: sett 4 mot sett 1. Gjentatt sprint: siste mot høyeste sprint. SJFT: kastrate i serie C mot serie A. Brick: uthvilt 5 km-tempo (høyst 56 dager før) mot løpstempo etter sykkel. En endring gjelder først når de to siste verdiene avviker mer fra din egen tidligere median enn spredningen din forklarer (aldri mindre enn ett telletrinn i måleverdiene). Bare målinger med samme forutsetninger sammenlignes, én per dag. For brick teller bare et løp på nøyaktig 5 km, mot et friskt 5 km-løp som ikke ble avbrutt. HYROX: løp 1–2 mot løp 7–8. Kamprunder: siste mot første runde.",
+    "method": "Tretthetssirkel: sett 4 mot sett 1. Gjentatt sprint: siste mot høyeste sprint. SJFT: kastefrekvens i serie C mot serie A. Brick: uthvilt 5 km-tempo (høyst 56 dager før) mot løpstempo etter sykkel. En endring gjelder først når de to siste verdiene avviker mer fra din egen tidligere median enn spredningen din forklarer (aldri mindre enn ett telletrinn i måleverdiene). Bare målinger med samme forutsetninger sammenlignes, én per dag. For brick teller bare et løp på nøyaktig 5 km, mot et friskt 5 km-løp som ikke ble avbrutt. HYROX: løp 1–2 mot løp 7–8. Kamprunder: siste mot første runde.",
     "detail": {
       "reps": "uthvilt {{fresh}} rep., sliten {{fatigued}} rep.",
       "W": "høyeste sprint {{fresh}} W, siste {{fatigued}} W",
@@ -3133,10 +3136,11 @@
       "age_one": "Test for {{count}} dag siden",
       "age_other": "Test for {{count}} dager siden",
       "open": "under referansens midtpunkt ved høyt krav",
-      "personal": "{{percent}} % av din personlige rekord"
+      "personal": "{{percent}} % av din personlige rekord",
+      "unvalued": "målt, uten verdi"
     },
     "status": {
-      "noReference": "ingen referanse",
+      "noReference": "uten vurdering",
       "unmeasured": "ingen data"
     },
     "cards": {
@@ -3271,7 +3275,7 @@
       "missingTest": "Mangler: {{name}}",
       "stale": "{{count}} målinger er utdaterte.",
       "dimsUnmeasured": "{{count}} dimensjoner er ikke målt ennå.",
-      "dimsNoReference": "{{count}} dimensjoner mangler referanseverdier.",
+      "dimsNoReference": "{{count}} dimensjoner er målt, men uten vurdering.",
       "nothingMissing": "Ingenting mangler.",
       "noRepeats": "Ingen test har gjentakelse ennå.",
       "methodsDiffer": "{{name}}: {{n}} ulike målebetingelser, sammenligningen er begrenset.",
@@ -6785,6 +6789,7 @@
     "title": "Din utvikling",
     "count_one": "{{count}} sammenlignbar måling.",
     "count_other": "{{count}} sammenlignbare målinger.",
+    "uncounted": "Ikke talt med fordi det mangler en sammenlignbar verdi: {{count}}.",
     "otherProtocol": "Ikke talt med, fordi de er målt på en annen måte: {{count}}.",
     "first": "Dette er startverdien din: {{value}} den {{date}}. Med den sammenligner du alt du måler senere under de samme forholdene.",
     "retest": "Mål igjen senere: samme metode, samme utstyr, omtrent samme tid på dagen.",
@@ -7054,7 +7059,8 @@
       "retest_stale": "Siste måling er {{days}} dager gammel. Den beskriver ikke nødvendigvis lenger hvor du står i dag.",
       "deepen_axis": "{{dimension}} bygger på én enkelt måling. En andre verdi viser om den første var regelen eller unntaket.",
       "improve_data_quality": "{{count}} av {{total}} målinger leses bare med forbehold — vanligvis mangler kroppsvekt, eller testen ble kanskje ikke tatt til maksimum.",
-      "address_limiter": "{{dimension}} ligger {{gap}} poeng under dine andre akser, basert på {{measurements}} målinger. KYDON måler og setter i kontekst; hva du slutter av det for treningen, er opp til deg eller treneren din."
+      "address_limiter": "{{dimension}} ligger {{gap}} poeng under dine andre akser, basert på {{measurements}} målinger. KYDON måler og setter i kontekst; hva du slutter av det for treningen, er opp til deg eller treneren din.",
+      "measure_missing_axis_unvalued": "{{dimension}}: målt, men uten verdi. Historikken viser hvorfor."
     }
   },
   "dashboard": {
@@ -7158,7 +7164,7 @@
     "otherBasisTests": "Ikke med i akseverdien fordi de er vurdert mot en annen gruppe – tester: {{count}}.",
     "noneRated": "Ingen akse har en referanse ennå, derfor vises det ikke noe radardiagram.",
     "noneRatedPersonal": "Ingen akse er målt to ganger ennå, derfor vises det ikke noe radardiagram.",
-    "measuredUnrated": "Målt, men uten referanse: {{count}}",
+    "measuredUnrated": "Målt, men uten vurdering: {{count}}",
     "measuredOnce": "Målt bare én gang: {{count}}",
     "measured": "{{count}} av {{total}} akser målt"
   },
@@ -7830,13 +7836,12 @@
     "criticalSpeedRuns": "Her teller bare 1,5 mile, 2 miles, 5 km og Cooper. Critical speed-testen og 3-minutterstesten viser sin egen verdi ved testen."
   },
   "caveat": {
-    "noDistance": "Distanse ikke oppgitt. Det sammenlignes bare med resultater der den også mangler; distansene kan ha vært ulike.",
+    "noTransitions": "Uten byttetid: Totaltiden inneholder bare løp og stasjoner.",
     "vo2maxIft": "VO2max er her et anslag fra data om spillere rundt 16 år. Allerede ved 19,5 år lå det i snitt rundt 4 ml/kg/min for høyt; for andre aldersgrupper er det ikke prøvd.",
-    "pmax": "Pmax kommer fra forlengelsen av en rett linje. Ligger hopphøydene med og uten tilleggslast nær hverandre, blir den kraftig overvurdert: Velg laster som senker høyden tydelig.",
+    "pmax": "Målefeilen er stor. Pmax er beregnet fra en rett linje gjennom to eller tre hopp; KYDON tolker ikke verdien.",
     "ruffierOrder": "Pulsen etter belastningen ligger under hvilepulsen. Sjekk inntastingene.",
     "dropHeight": "Hopphøyden er beregnet fra flytiden; den oppgitte høyden teller ikke.",
-    "boscoFlight": "Gjennomsnittlig flytid per hopp er urealistisk lang. Sjekk flytiden og antall hopp.",
-    "noTransitions": "Uten byttetid: Totaltiden inneholder bare løp og stasjoner."
+    "boscoFlight": "Gjennomsnittlig flytid per hopp er urealistisk lang. Sjekk flytiden og antall hopp."
   },
   "variants": {
     "lineRule": {

@@ -209,7 +209,6 @@
       "surface": "Målingerne blev taget på forskelligt underlag.",
       "equipment": "Der er registreret forskelligt udstyr.",
       "time_of_day": "Målingerne blev taget på forskellige tidspunkter af dagen.",
-      "no_distance": "Distance ikke angivet.",
       "age_spread": "Der er {{days}} dage mellem den ældste og den nyeste måling."
     },
     "group": {
@@ -603,7 +602,7 @@
       "pattern": "Gruppens mønster",
       "patternBody": "{{open}} af {{covered}} ligger under kravet på “{{axis}}”.",
       "noPattern": "Intet mønster: ingen akse, hvor mindst {{min}} atleter og halvdelen af de indplacerede ligger under kravet.",
-      "noReference": "ingen reference",
+      "noReference": "uden vurdering",
       "general": "Ingen disciplin",
       "athletes_one": "{{count}} atlet",
       "athletes_other": "{{count}} atleter",
@@ -1069,7 +1068,8 @@
       "better": "foreløbig snarere bedre",
       "worse": "foreløbig snarere dårligere",
       "mixed": "endnu intet klart billede"
-    }
+    },
+    "unvaluedNote": "Ikke regnet med i balancen, fordi der ikke er en værdi: {{axes}}."
   },
   "result": {
     "outdatedNote": "Tidligere cirkelværdier for træthedsindekset er beregnet anderledes og tæller ikke med.",
@@ -1831,7 +1831,8 @@
       "sessions_below_band": "Mindst to pas med angivelse lå under den nedre grænse.",
       "gi_repeated": "Mindst to pas med gener på 2 eller 3 af 3.",
       "two_weeks_below_band": "To uger i træk under båndet.",
-      "two_weeks_above_band": "To uger i træk over båndet."
+      "two_weeks_above_band": "To uger i træk over båndet.",
+      "axis_unmeasured_unvalued": "Denne akse har en måling, men ingen brugbar værdi."
     },
     "rule": {
       "version": "Regel {{rule}}, version {{version}}",
@@ -1841,7 +1842,9 @@
       },
       "measure_missing_axis": {
         "title": "{{subject}} er endnu ikke målt",
-        "body": "Uden måling forbliver denne akse tom i profilen. Manglende betyder ikke svag."
+        "body": "Uden måling forbliver denne akse tom i profilen. Manglende betyder ikke svag.",
+        "title_unvalued": "{{subject}}: målt, men uden værdi",
+        "body_unvalued": "Der beregnes eller sammenlignes ingen værdi ud fra den gemte måling. Historikken viser hvorfor."
       },
       "stale_test": {
         "title": "{{subject}}: gentest",
@@ -2046,7 +2049,7 @@
     "title": "Træthedsresistens",
     "why": "Hvor meget af din friske præstation der bevares under træthed — træt i procent af frisk.",
     "empty": "Tallet kommer fra tests, der i sig selv rummer både frisk og træt. Én af dem er nok til at begynde med:",
-    "method": "Træthedscirkel: sæt 4 mod sæt 1. Gentagne sprint: sidste mod højeste sprint. SJFT: kastrate i serie C mod serie A. Brick: frisk 5-km-pace (højst 56 dage før) mod løbepace efter cyklen. En ændring gælder først, når de to seneste værdier afviger mere fra egen tidligere median, end din spredning forklarer (aldrig mindre end ét tælletrin i måleværdierne). Kun målinger under samme forudsætninger sammenlignes, én pr. dag. For brick tæller kun et løb på præcis 5 km, mod et frisk 5 km-løb, der ikke blev afbrudt. HYROX: løb 1–2 i forhold til løb 7–8. Kamprunder: sidste i forhold til første runde.",
+    "method": "Træthedscirkel: sæt 4 mod sæt 1. Gentagne sprint: sidste mod højeste sprint. SJFT: kastefrekvens i serie C mod serie A. Brick: frisk 5-km-pace (højst 56 dage før) mod løbepace efter cyklen. En ændring gælder først, når de to seneste værdier afviger mere fra egen tidligere median, end din spredning forklarer (aldrig mindre end ét tælletrin i måleværdierne). Kun målinger under samme forudsætninger sammenlignes, én pr. dag. For brick tæller kun et løb på præcis 5 km, mod et frisk 5 km-løb, der ikke blev afbrudt. HYROX: løb 1–2 i forhold til løb 7–8. Kamprunder: sidste i forhold til første runde.",
     "detail": {
       "reps": "frisk {{fresh}} gent., træt {{fatigued}} gent.",
       "W": "højeste sprint {{fresh}} W, sidste {{fatigued}} W",
@@ -3133,10 +3136,11 @@
       "age_one": "Test for {{count}} dag siden",
       "age_other": "Test for {{count}} dage siden",
       "open": "under referencens midte ved højt krav",
-      "personal": "{{percent}} % af din personlige rekord"
+      "personal": "{{percent}} % af din personlige rekord",
+      "unvalued": "målt, uden værdi"
     },
     "status": {
-      "noReference": "ingen reference",
+      "noReference": "uden vurdering",
       "unmeasured": "ingen data"
     },
     "cards": {
@@ -3271,7 +3275,7 @@
       "missingTest": "Mangler: {{name}}",
       "stale": "{{count}} målinger er forældede.",
       "dimsUnmeasured": "{{count}} dimensioner er endnu ikke målt.",
-      "dimsNoReference": "{{count}} dimensioner mangler referenceværdier.",
+      "dimsNoReference": "{{count}} dimensioner er målt, men uden vurdering.",
       "nothingMissing": "Intet mangler.",
       "noRepeats": "Ingen test har endnu en gentagelse.",
       "methodsDiffer": "{{name}}: {{n}} forskellige målebetingelser, sammenligningen er begrænset.",
@@ -3677,19 +3681,19 @@
       },
       "grappling_taper": {
         "name": "Konkurrence-nedtrapning grappling",
-        "sum": "To uger før konkurrencen: mindre volumen, kampsrunder, én simulering i uge 1. Kun struktur, ingen belagt dosis."
+        "sum": "To uger før konkurrencen: mindre volumen, kamprunder, én simulering i uge 1. Kun struktur, ingen belagt dosis."
       },
       "striking_taper": {
         "name": "Konkurrence-nedtrapning striking",
-        "sum": "To uger før konkurrencen: mindre volumen, kampsrunder, én simulering i uge 1. Kun struktur, ingen belagt dosis."
+        "sum": "To uger før konkurrencen: mindre volumen, kamprunder, én simulering i uge 1. Kun struktur, ingen belagt dosis."
       },
       "grappling_return": {
         "name": "Tilbagevenden efter pause grappling",
-        "sum": "Fire uger tilbage i træningen: først restitution, så basis, styrke og kampsrunder. Kun struktur, ingen belagt dosis. Efter skade eller sygdom: få det først vurderet af en læge."
+        "sum": "Fire uger tilbage i træningen: først restitution, så basis, styrke og kamprunder. Kun struktur, ingen belagt dosis. Efter skade eller sygdom: få det først vurderet af en læge."
       },
       "striking_return": {
         "name": "Tilbagevenden efter pause striking",
-        "sum": "Fire uger tilbage i træningen: først restitution, så basis, styrke og kampsrunder. Kun struktur, ingen belagt dosis. Efter skade eller sygdom: få det først vurderet af en læge."
+        "sum": "Fire uger tilbage i træningen: først restitution, så basis, styrke og kamprunder. Kun struktur, ingen belagt dosis. Efter skade eller sygdom: få det først vurderet af en læge."
       },
       "hybrid_return": {
         "name": "Tilbagevenden efter pause hybrid",
@@ -6785,6 +6789,7 @@
     "title": "Din udvikling",
     "count_one": "{{count}} sammenlignelig måling.",
     "count_other": "{{count}} sammenlignelige målinger.",
+    "uncounted": "Ikke talt med, fordi der mangler en sammenlignelig værdi: {{count}}.",
     "otherProtocol": "Ikke talt med, fordi de er målt anderledes: {{count}}.",
     "first": "Det er din startværdi: {{value}} den {{date}}. Den sammenligner du alt med, som du senere måler under de samme betingelser.",
     "retest": "Mål igen senere: samme metode, samme udstyr, nogenlunde samme tid på dagen.",
@@ -7054,7 +7059,8 @@
       "retest_stale": "Den seneste måling er {{days}} dage gammel. Den beskriver ikke nødvendigvis længere, hvor du står i dag.",
       "deepen_axis": "{{dimension}} hviler på en enkelt måling. En anden værdi viser, om den første var reglen eller undtagelsen.",
       "improve_data_quality": "{{count}} af {{total}} målinger læses kun med forbehold — som regel mangler kropsvægt, eller testen blev måske ikke ført til maksimum.",
-      "address_limiter": "{{dimension}} ligger {{gap}} point under dine øvrige akser, baseret på {{measurements}} målinger. KYDON måler og sætter i kontekst; hvad du udleder til din træning, er op til dig eller din træner."
+      "address_limiter": "{{dimension}} ligger {{gap}} point under dine øvrige akser, baseret på {{measurements}} målinger. KYDON måler og sætter i kontekst; hvad du udleder til din træning, er op til dig eller din træner.",
+      "measure_missing_axis_unvalued": "{{dimension}}: målt, men uden værdi. Historikken viser hvorfor."
     }
   },
   "dashboard": {
@@ -7158,7 +7164,7 @@
     "otherBasisTests": "Indgår ikke i akseværdien, fordi de er vurderet mod en anden gruppe – tests: {{count}}.",
     "noneRated": "Ingen akse har endnu en reference, derfor er der intet radardiagram.",
     "noneRatedPersonal": "Ingen akse er endnu målt to gange, derfor er der intet radardiagram.",
-    "measuredUnrated": "Målt, men uden reference: {{count}}",
+    "measuredUnrated": "Målt, men uden vurdering: {{count}}",
     "measuredOnce": "Kun målt én gang: {{count}}",
     "measured": "{{count}} af {{total}} akser målt"
   },
@@ -7830,13 +7836,12 @@
     "criticalSpeedRuns": "Her tæller kun 1,5 mile, 2 miles, 5 km og Cooper. Critical speed-testen og 3-minutters-testen viser deres egen værdi ved testen."
   },
   "caveat": {
-    "noDistance": "Distance ikke angivet. Der sammenlignes kun med resultater, hvor den også mangler; distancerne kan have været forskellige.",
+    "noTransitions": "Uden skiftetid: Den samlede tid indeholder kun løb og stationer.",
     "vo2maxIft": "VO2max er her et skøn ud fra data fra spillere på omkring 16 år. Allerede ved 19,5 år lå det i gennemsnit omkring 4 ml/kg/min for højt; for andre aldersgrupper er det ikke afprøvet.",
-    "pmax": "Pmax kommer fra forlængelsen af en ret linje. Ligger springhøjderne med og uden ekstra belastning tæt på hinanden, overvurderes den kraftigt: Vælg belastninger, der sænker højden tydeligt.",
+    "pmax": "Målefejlen er stor. Pmax er beregnet ud fra en ret linje gennem to eller tre spring; KYDON tolker ikke værdien.",
     "ruffierOrder": "Pulsen efter belastningen ligger under hvilepulsen. Tjek venligst indtastningerne.",
     "dropHeight": "Springhøjden er beregnet ud fra flyvetiden; den indtastede højde tæller ikke.",
-    "boscoFlight": "Den gennemsnitlige flyvetid pr. spring er urealistisk lang. Tjek venligst flyvetid og antal spring.",
-    "noTransitions": "Uden skiftetid: Den samlede tid indeholder kun løb og stationer."
+    "boscoFlight": "Den gennemsnitlige flyvetid pr. spring er urealistisk lang. Tjek venligst flyvetid og antal spring."
   },
   "variants": {
     "lineRule": {

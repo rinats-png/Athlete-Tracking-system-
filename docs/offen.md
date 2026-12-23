@@ -7,6 +7,15 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 23. Dezember 2026
 
+## Stand 23.12. — Betreiberentscheidungen 20, 21, 23, 28, 29, 33 (`cloud/b-texte-pflicht`)
+
+| Offen | Wer |
+|---|---|
+| Sprungprofil: «instabil» heisst jetzt höchstens 1 cm zwischen leichtestem und schwerstem Sprung (je ein Ableseschritt daneben, und die Gerade liegt flach). Das Kriterium folgt aus dem Ableseschritt, nicht aus einem veröffentlichten Messfehler; alte Werte werden beim Anzeigen nicht mehr gezeigt, gespeichert bleiben sie | Abnahme, Wissenschaft |
+| Alte Ergebnisse der fünf Tests mit Last ohne Strecke zählen bis zum Nachtragen in keinem Vergleich mehr (vorher: untereinander) | zur Kenntnis |
+| Gruppentest: die vorbelegte Strecke erscheint erst, wenn die Zeile begonnen ist | Abnahme |
+| Neuer Haftungssatz und Preistext in den sieben Fremdsprachen ohne muttersprachliche Prüfung | später |
+
 
 **Betreiberfragen vom 23.12.:** alle 33 entschieden, Stand je Frage in [sprint/BETREIBERFRAGEN-33.md](sprint/BETREIBERFRAGEN-33.md). Nicht erneut vorlegen.
 
@@ -58,6 +67,7 @@ Alle 426 Gruppen ab 120 Personen am Original geprüft, nicht abgenommen, kein Pr
 | An der Grenze zweier Viertel beide nennen; Bereiche je Gruppe liegen in `quartilpruefung.json` | Koordination, danach Referenzen und Texte in acht Sprachen |
 | Klimmzüge Männer: gedruckte Quartile 3 und 10 (Aandstad, Tab. 1) fehlen im Bestand | Referenzen |
 | Wingate: Startart steht im Hinweis am Vergleich, aber nicht in der Anleitung; Bremsart und Stufenablauf des Laktattests werden nicht abgefragt | Referenzen |
+
 
 ## Stand 23.12. — Entwicklung und Ziele (`cloud/b-entwicklung`)
 
@@ -1003,6 +1013,11 @@ Nachgerechnet und behoben auf `cloud/b-formelabgleich`: [sprint/FORMELBEFUNDE-NE
 | Mindestens 4 von 7 belegten Tagen für die Energieverfügbarkeit ist eine Festlegung von KYDON, ohne Quelle | Fachprüfung |
 | Rechenwege der Kamera, K-1, K-2, K-3, K-5 (gebaut auf `cloud/b-kamerarechnen-2`): im Mittel höchstens 30 Erkennungen/s, und der Takt selbst senkt sie nicht unter 15 (auf langsamen Geräten können es trotzdem weniger sein, weil die Erkennung Bilder blockiert); lange Verluste nur als Teil der gezählten; 720 nur bei wirklich grösserem Bild; keine Verzögerung am Rand des Suchbereichs. Offen: K-5 mit verrauschten Signalen (Mindestwert der Verstärkung); K-1 am Telefon mit wenig Licht (24 Bilder/s) nachmessen | Sitzung Formelabgleich; Gerät |
 
+## Stand 23.12. — Gegenprüfung Pflichtstrecke und Texte (`cloud/b-texte-pflicht`)
+
+Behoben: Vorbelegung der Strecke nur aus derselben Variante und als solche gekennzeichnet (P-1, P-3); Sprungprofil ohne Wert, wenn ein halber Ableseschritt Pmax um mehr als 5,8 % verschiebt, KYDON-Festlegung nach Lindberg 2021 (P-4, ersetzt die 1-cm-Grenze oben); Haftungssatz, fehlende Vorgabe und Pflichtstern (P-5, P-7).
+Offen: P-2 (Grund «Strecke fehlt» in Gruppen) bei Entwicklung B; P-6 bleibt wie beschrieben: der CSV-Import nimmt an, ohne Strecke zählt es nicht im Vergleich; Einseiter aus P-7 mit R3-2 bei Entwicklung B. Neue Texte ohne muttersprachliche Prüfung.
+
 ## Startpaket: Reserve von 80 KB (Zweig `cloud/b-startpaket`)
 
 Gemessen auf Integration `b56366f4` + `cloud/s-formelpaket` `e75a69f4`: Einstiegspaket 1 536 092 → 1 450 522 B (gz 465 888 → 442 001), Grenze 1 536 000 B unverändert. Nicht unabhängig abgenommen.
@@ -1014,3 +1029,23 @@ Gemessen auf Integration `b56366f4` + `cloud/s-formelpaket` `e75a69f4`: Einstieg
 |---|---|
 | Zusammenführung mit dem Abgleich-Zweig: Konflikte in `activeWorkout.ts`, `analytics.ts`, `performanceAssessment.ts`, `reactionTime.ts`, `billing.ts`, `coachStatus.ts` — dessen Änderung an einer verschobenen Funktion gehört in die neue Datei. Dessen Auslagerungen (`motionRecord`, `trainingBlock`, `activityImport` u. a.) sind hier absichtlich nicht nachgebaut und kommen dazu | Koordination |
 | Weitere Reserve ohne Umbau: `KydonFormen` (Design-Zweig), `adaptation`/`setLog` (Methoden-Zweig), `resultView` | nach diesen Paketen |
+
+
+## Stand 23.12. — Gegenprüfung Korrektur 3, kleine Punkte (R3-4 bis R3-7)
+
+Behoben auf `cloud/b-k3-rest`: Zeitraumfilter im Verlauf zeigt nicht vergleichbare Messungen statt «keine Messung»; ein Ergebnis ohne Wert deckt keine Fähigkeit ab; Testseite, «Heute» und Analyse sagen nicht mehr «noch keine Messung»; «Deine Entwicklung» zählt Messungen ohne vergleichbaren Wert getrennt; Prüffall B3 schützt jetzt.
+R3-1 und R3-2 liegen bei Entwicklung B, der Ruhetag-Teil aus R3-3 bei Training (Nr. 30).
+
+## Stand 23.12. — Abnahme-Rest K3-1 (`cloud/b-k3-basis`)
+
+Behoben: Eine gespeicherte Messung ohne verwertbaren Wert lässt die Achse nicht mehr als «nicht gemessen» erscheinen (Übersicht, Analyse, Bericht, Hinweise, Leistung, Einseiter, Schwerpunkte, Gruppenbericht, Diagnostik-Auswertung): «gemessen, ohne Wert», 8 Sprachen. Neue Texte ohne muttersprachliche Prüfung. Offen: unabhängige Abnahme.
+
+## Sprungprofil: Mindestlast (23.12.2026, für die Fachperson)
+
+Kein Pmax, F0 und v0, wenn die schwerste Zusatzlast unter **50 % der Körpermasse minus 2,5 kg** liegt. KYDON-Festlegung ohne Quelle; sie ersetzt die Sperre nach der Ablesung (5,8 %), die bevorzugt zu niedrige Werte durchliess. Zusätzlich ergibt ein Pmax über 100 W/kg keinen Wert (fast gleiche Höhen trotz Last). Herkunft: keine Studie, keine Quelle; gewählt zwischen den gerechneten Profilen (bis rund 40 W/kg) und den Ausreissern (über 200 W/kg). Bitte mitprüfen.
+
+- Rechnung: `scripts/forschung/sprungprofil-mindestlast.mjs`, Ausgabe `docs/forschung/formeln/sprungprofil-mindestlast.txt`; Einordnung in `gegenpruefung-pflichttexte.md`.
+- Einzelwerte streuen auch darüber stark (im mittleren Profil rund 41 % mehr als 10 % daneben). Kein Vergleich, keine Deutung, keine Bestleistung, kein Ziel.
+- Kein Oberflächentext nennt die Schwelle oder fordert zu einer Last auf. Die Testanleitung nennt weiter «z. B. 25 % und 50 % der Körpermasse».
+- **Frage an die Fachperson:** Sind 50 % (und das Beispiel in der Anleitung) für Jugendliche und Ungeübte vertretbar?
+- Gespeicherte Werte bleiben unverändert.

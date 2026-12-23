@@ -209,7 +209,6 @@
       "surface": "The measurements were taken on different surfaces.",
       "equipment": "Different equipment was recorded.",
       "time_of_day": "The measurements were taken at different times of day.",
-      "no_distance": "Distance not stated.",
       "age_spread": "There are {{days}} days between the oldest and the most recent measurement."
     },
     "group": {
@@ -603,7 +602,7 @@
       "pattern": "Pattern of the group",
       "patternBody": "{{open}} of {{covered}} sit below the requirement on “{{axis}}”.",
       "noPattern": "No pattern: no axis where at least {{min}} athletes and half of those rated sit below the requirement.",
-      "noReference": "no reference",
+      "noReference": "not rated",
       "general": "No discipline",
       "athletes_one": "{{count}} athlete",
       "athletes_other": "{{count}} athletes",
@@ -1069,7 +1068,8 @@
       "better": "so far rather better",
       "worse": "so far rather worse",
       "mixed": "no clear picture yet"
-    }
+    },
+    "unvaluedNote": "Not included in the balance because there is no value: {{axes}}."
   },
   "result": {
     "outdatedNote": "Earlier circuit values for the fatigue index were calculated differently and are not counted.",
@@ -1831,7 +1831,8 @@
       "sessions_below_band": "At least two sessions with an entry were below the lower limit.",
       "gi_repeated": "At least two sessions with symptoms of 2 or 3 out of 3.",
       "two_weeks_below_band": "Two weeks in a row below the band.",
-      "two_weeks_above_band": "Two weeks in a row above the band."
+      "two_weeks_above_band": "Two weeks in a row above the band.",
+      "axis_unmeasured_unvalued": "This axis has a measurement, but no usable value."
     },
     "rule": {
       "version": "Rule {{rule}}, version {{version}}",
@@ -1841,7 +1842,9 @@
       },
       "measure_missing_axis": {
         "title": "{{subject}} not measured yet",
-        "body": "Without a measurement this axis stays empty in the profile. Missing does not mean weak."
+        "body": "Without a measurement this axis stays empty in the profile. Missing does not mean weak.",
+        "title_unvalued": "{{subject}}: measured, but no value",
+        "body_unvalued": "No value is calculated or compared from the stored measurement. The history shows why."
       },
       "stale_test": {
         "title": "Repeat {{subject}}",
@@ -3133,10 +3136,11 @@
       "age_one": "Test {{count}} day ago",
       "age_other": "Test {{count}} days ago",
       "open": "below the reference midpoint with a high requirement",
-      "personal": "{{percent}} % of your personal best"
+      "personal": "{{percent}} % of your personal best",
+      "unvalued": "measured, no value"
     },
     "status": {
-      "noReference": "no reference",
+      "noReference": "not rated",
       "unmeasured": "no data"
     },
     "cards": {
@@ -3271,7 +3275,7 @@
       "missingTest": "Missing: {{name}}",
       "stale": "{{count}} measurements are out of date.",
       "dimsUnmeasured": "{{count}} dimensions are not measured yet.",
-      "dimsNoReference": "{{count}} dimensions have no reference values.",
+      "dimsNoReference": "{{count}} dimensions are measured but not rated.",
       "nothingMissing": "Nothing is missing.",
       "noRepeats": "No test has a repeat yet.",
       "methodsDiffer": "{{name}}: {{n}} different measurement conditions, the comparison is limited.",
@@ -6785,6 +6789,7 @@
     "title": "Your development",
     "count_one": "{{count}} comparable measurement.",
     "count_other": "{{count}} comparable measurements.",
+    "uncounted": "Not counted for lack of a comparable value: {{count}}.",
     "otherProtocol": "Not counted because measured differently: {{count}}.",
     "first": "This is your starting value: {{value}} on {{date}}. You compare everything you measure later under the same conditions with it.",
     "retest": "Measure again later: same method, same device, similar time of day.",
@@ -7054,7 +7059,8 @@
       "retest_stale": "The last measurement is {{days}} days old. It no longer necessarily describes where you stand today.",
       "deepen_axis": "{{dimension}} rests on a single measurement. A second value shows whether the first was the rule or the outlier.",
       "improve_data_quality": "{{count}} of {{total}} measurements read only with caveats — usually body weight is missing or the test was possibly not taken to maximum.",
-      "address_limiter": "{{dimension}} sits {{gap}} points below your other axes, based on {{measurements}} measurements. KYDON measures and contextualises; what you conclude for your training is up to you or your coach."
+      "address_limiter": "{{dimension}} sits {{gap}} points below your other axes, based on {{measurements}} measurements. KYDON measures and contextualises; what you conclude for your training is up to you or your coach.",
+      "measure_missing_axis_unvalued": "{{dimension}}: measured, but no value. The history shows why."
     }
   },
   "dashboard": {
@@ -7158,7 +7164,7 @@
     "otherBasisTests": "Not included in the axis value because rated against another group – tests: {{count}}.",
     "noneRated": "No axis has a reference yet, so there is no radar chart.",
     "noneRatedPersonal": "No axis has been measured twice yet, so there is no radar chart.",
-    "measuredUnrated": "Measured but without a reference: {{count}}",
+    "measuredUnrated": "Measured but not rated: {{count}}",
     "measuredOnce": "Measured only once so far: {{count}}",
     "measured": "{{count}} of {{total}} axes measured"
   },
@@ -7174,7 +7180,7 @@
     "efficiency_gain": "{{change}} more output at {{rpeDelta}} points lower perceived effort",
     "threshold": "A change is only named once it is larger than your own usual variation in this test. That takes at least five comparable measurements. This threshold is a choice made by the app.",
     "regressionTitle": "Largest decline",
-    "regressionNeutral": "A decline is named here just as a improvement is. It can have many causes — daily form, illness, a training block with a different focus.",
+    "regressionNeutral": "A decline is named here just as an improvement is. It can have many causes — daily form, illness, a training block with a different focus.",
     "regressionCompared_one": "Compared: the latest measurement from {{count}} test.",
     "regressionCompared_other": "Compared: the latest measurement from each of {{count}} tests."
   },
@@ -7830,13 +7836,12 @@
     "criticalSpeedRuns": "Only 1.5 miles, 2 miles, 5 km and Cooper count here. The critical speed test and the 3-minute test show their own value with the test."
   },
   "caveat": {
-    "noDistance": "Distance not stated. Compared only with results where it is also missing; the distances may have been different.",
+    "noTransitions": "No transition time: the total contains only runs and stations.",
     "vo2maxIft": "VO2max here is an estimate from data on players around 16 years old. Already at 19.5 years it was on average about 4 ml/kg/min too high; it has not been tested for other age groups.",
-    "pmax": "Pmax comes from extending a straight line. If the jump heights with and without added load are close together, it is strongly overestimated: choose loads that clearly lower the height.",
+    "pmax": "The measurement error is large. Pmax is calculated from a straight line through two or three jumps; KYDON does not interpret the value.",
     "ruffierOrder": "The heart rate after exercise is below the resting heart rate. Please check your entries.",
     "dropHeight": "The jump height is calculated from the flight time; the height you entered does not count.",
-    "boscoFlight": "The mean flight time per jump is unrealistically long. Please check the flight time and the number of jumps.",
-    "noTransitions": "No transition time: the total contains only runs and stations."
+    "boscoFlight": "The mean flight time per jump is unrealistically long. Please check the flight time and the number of jumps."
   },
   "variants": {
     "lineRule": {

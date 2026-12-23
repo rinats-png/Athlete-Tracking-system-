@@ -1,3 +1,4 @@
+import { unvaluedAxis } from '@/domain/uncounted'
 import { MIN_AXES_FOR_SCORE, unratedAxesBlocking } from '@/domain/performanceScore'
 import { OutdatedNote } from '@/features/shared/OutdatedNote'
 import { isApproachWatt } from '@/domain/metricContract'
@@ -296,9 +297,15 @@ export function ReportScreen() {
           />
         </dl>
 
-        {missing.length > 0 && (
+        {missing.some((d) => unvaluedAxis(results, d)) && (
           <p className="mt-3 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed">
-            {t('report.gaps', { axes: missing.map((d) => t(`dimensions.${d}`)).join(', ') })}
+            {t('analysis.unvaluedNote', { axes: missing.filter((d) => unvaluedAxis(results, d)).map((d) => t(`dimensions.${d}`)).join(', ') })}
+          </p>
+        )}
+
+        {missing.some((d) => !unvaluedAxis(results, d)) && (
+          <p className="mt-3 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed">
+            {t('report.gaps', { axes: missing.filter((d) => !unvaluedAxis(results, d)).map((d) => t(`dimensions.${d}`)).join(', ') })}
           </p>
         )}
         {notMeasured.length > 0 && (

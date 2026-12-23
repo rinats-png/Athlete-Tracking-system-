@@ -152,6 +152,7 @@
     }
   },
   "tests": {
+    "fromLast": "Tomado de la última medición, compruébalo.",
     "title": "Catálogo de tests",
     "intro": "Tests estandarizados con el protocolo integrado. Tras cada ejecución se calculan automáticamente 1RM, VO2max, fuerza relativa y ritmo.",
     "filter": "Categoría",
@@ -613,9 +614,10 @@
     "brickTotal": "Aquí cuenta el tiempo total de bici y carrera. Tras restar el tiempo de bici no queda un tiempo de carrera posible, por eso no hay ritmo ni comparación. Revisa los tiempos.",
     "unverifiable": "Falta un dato obligatorio, así que el valor no puede comprobarse. Sigue visible, pero no entra en ninguna comparación.",
     "droppedValues": "Ya no se calcula: {{list}}.",
-    "fvOrder": "Con más carga, la altura del salto debe bajar, en total más de 0,5 cm. Así no hay perfil. Revisa las cargas y las alturas.",
-    "fvUncertain": "Con dos o tres cargas, el perfil es solo una estimación aproximada: 1 cm en una altura de salto ya puede cambiar mucho el valor. No se conoce un error de medida para este procedimiento. Por eso KYDON muestra el valor, pero no lo compara.",
-    "fvNarrow": "La carga añadida es menor que la propuesta en las instrucciones. Cuanto más próximas están las cargas, más incierto es el perfil.",
+    "fvNoLine": "Con estos saltos no resulta un perfil fuerza-velocidad. Comprueba las cargas y las alturas.",
+    "fvOrder": "Con más carga, la altura del salto debe bajar. Así no hay perfil. Revisa las cargas y las alturas.",
+    "fvUncertain": "El error de medida es grande: con dos o tres cargas, el perfil es solo una estimación aproximada. KYDON no lo interpreta ni lo compara.",
+    "fvNarrow": "La carga adicional de esta medición no basta para un perfil. Las alturas de salto siguen siendo válidas.",
     "hrRise": "La frecuencia cardíaca tras la pausa es más alta que al final del esfuerzo. ¿Están intercambiados los dos valores?",
     "noBodyWeight": "Sin peso corporal registrado — la fuerza relativa no se puede calcular",
     "noBenchmarkContext": "Falta sexo o edad — no es posible la comparación por percentil",
@@ -779,7 +781,7 @@
       "above_range": "Tu rendimiento está por encima del valor más alto documentado del grupo. La fuente no indica un rango más preciso, por eso no hay nivel.",
       "below_range": "Tu rendimiento está por debajo del valor más bajo documentado del grupo. La fuente no indica un rango más preciso, por eso no hay nivel.",
       "range_only": "Para este valor solo está documentado un intervalo, no un rango exacto. Por eso no hay nivel.",
-      "missing_condition": "Falta una condición de esta prueba, por ejemplo la carga o la longitud de la piscina. Por eso no hay valoración.",
+      "missing_condition": "Falta una condición de esta prueba, por ejemplo la carga, la distancia o la longitud de la piscina. Por eso no hay valoración.",
       "implausible_value": "Un valor guardado queda fuera de lo que este test puede medir. No se valora — revisa la entrada.",
       "age_open": "Hay valores de comparación, pero la fuente no indica exactamente para qué edades valen. Por eso KYDON aquí solo compara con tus propios valores.",
       "protocol_deviation": "En esta medición consta una desviación del protocolo o una interrupción. Los valores de comparación solo valen para la ejecución completa.",
@@ -803,14 +805,14 @@
     "profileTitle": "Perfil de rendimiento",
     "profileHint": "0–100 por eje, a partir del percentil frente a la referencia correspondiente. El valor medido sigue visible en todas partes.",
     "axisNoRating": "No es posible una valoración fiable",
-    "axisNoRatingShort": "sin referencia",
+    "axisNoRatingShort": "sin valoración",
     "axisUnmeasured": "aún sin medir",
     "strengths": "Tus puntos fuertes",
     "unrated": "Ejes medidos sin nivel: {{count}}. Los valores de comparación disponibles no bastan; cada resultado indica el motivo.",
     "noStrengths": "Los puntos fuertes necesitan al menos tres ejes medidos.",
     "potential": "Mayor potencial",
     "potentialBody": "El diagnóstico hasta ahora muestra aquí el mayor margen de mejora.",
-    "potentialUnmeasured": "Aún sin medición aquí — la mayor brecha del perfil.",
+    "potentialUnmeasured": "Aquí aún no hay ninguna medición con valor: el mayor vacío del perfil.",
     "openAnalysis": "Abrir análisis",
     "nextTest": "Próximo test recomendado",
     "lastResult": "Último resultado",
@@ -836,7 +838,8 @@
     "startTests": "Recomendados para empezar",
     "otherSports": "Otros deportes",
     "overdue_one": "{{count}} test pendiente",
-    "overdue_other": "{{count}} tests pendientes"
+    "overdue_other": "{{count}} tests pendientes",
+    "potentialUnvalued": "Medido, pero sin valor. El historial muestra el motivo."
   },
   "diag": {
     "eyebrow": "Diagnóstico",
@@ -1821,7 +1824,7 @@
       "first": {
         "chip": "Diagnóstico",
         "title": "Elegir el primer test",
-        "sub": "Tras la primera medición verás aquí tu estado.",
+        "sub": "Tras la primera medición con valor, aquí verás tu estado.",
         "go": "Elegir test"
       }
     },
@@ -2201,7 +2204,7 @@
       "plusForAthletes": "Tus atletas obtienen Plus sin pagar ellos",
       "reminders": "Fechas de repetición y archivo de calendario",
       "reportPdf": "Informe listo para imprimir",
-      "requirementGap": "Qué eje aporta más a tu disciplina",
+      "requirementGap": "Reconoce tus fortalezas y oportunidades de mejora.",
       "runAnalysis": "Carreras: importación de Strava o Garmin, forma, previsiones",
       "seasonPlan": "Puntos de control hasta la competición",
       "sportAnalysis": "Análisis de HYROX y deportes de combate: caída en carrera, estaciones, asaltos",

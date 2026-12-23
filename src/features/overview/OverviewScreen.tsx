@@ -1,3 +1,4 @@
+import { unvaluedAxis } from '@/domain/uncounted'
 import { lazy, Suspense, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -259,7 +260,7 @@ export function OverviewScreen() {
                     {axisLabel(potential.axisId, t, locale)}
                   </p>
                   <p className="mt-1.5 text-[13px] text-ink-secondary">
-                    {'hasData' in potential && !potential.hasData ? t('overview.potentialUnmeasured') : t('overview.potentialBody')}
+                    {'hasData' in potential && !potential.hasData ? t(unvaluedAxis(data.results, potential.axisId) ? 'overview.potentialUnvalued' : 'overview.potentialUnmeasured') : t('overview.potentialBody')}
                   </p>
                   {axisById(potential.axisId) && (
                     <p className="mt-1 text-[12px] text-ink-muted">{pick(axisById(potential.axisId)!.meaning, locale)}</p>
