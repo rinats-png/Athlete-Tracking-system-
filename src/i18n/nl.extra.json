@@ -9,8 +9,8 @@
     },
     "limit": {
       "protocol_differs": "Het protocol of de groep van de bron wijkt af van jouw meting.",
-      "small_sample": "Kleine groep van slechts 30 tot 49 personen.",
-      "center_only": "De bron staat alleen de afstand tot het midden van de groep toe, geen rang.",
+      "small_sample": "Kleine groep van slechts 30 tot 49 personen. Het midden dient alleen ter oriëntatie, zonder afstand en zonder rang.",
+      "center_only": "Voor deze groep is alleen de afstand tot het midden onderbouwd, geen rang.",
       "coarse_rank": "Bij deze groepsgrootte is alleen het kwart onderbouwd, geen exacte rang.",
       "outside_range": "Je waarde ligt buiten de gedocumenteerde waarden. Een exacte rang is niet onderbouwd.",
       "competition_field": "Er wordt alleen vergeleken met personen die aan wedstrijden hebben deelgenomen.",

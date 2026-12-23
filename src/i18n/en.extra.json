@@ -9,8 +9,8 @@
     },
     "limit": {
       "protocol_differs": "The protocol or group in the source differs from your measurement.",
-      "small_sample": "Small group of only 30 to 49 people.",
-      "center_only": "The source only supports the distance to the middle of the group, not a rank.",
+      "small_sample": "Small group of only 30 to 49 people. Its middle is for orientation only, with no distance and no rank.",
+      "center_only": "For this group only the distance to the middle is supported, not a rank.",
       "coarse_rank": "At this group size only the quarter is supported, not an exact rank.",
       "outside_range": "Your value lies outside the documented values. An exact rank is not documented.",
       "competition_field": "You are compared only with people who took part in competitions.",

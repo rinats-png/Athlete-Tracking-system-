@@ -9,8 +9,8 @@
     },
     "limit": {
       "protocol_differs": "Protokoll oder Gruppe der Quelle weichen von deiner Messung ab.",
-      "small_sample": "Kleine Gruppe mit nur 30 bis 49 Personen.",
-      "center_only": "Die Quelle erlaubt nur den Abstand zur Mitte der Gruppe, keinen Rang.",
+      "small_sample": "Kleine Gruppe mit nur 30 bis 49 Personen. Ihre Mitte dient nur zur Orientierung, ohne Abstand und ohne Rang.",
+      "center_only": "Für diese Gruppe ist nur der Abstand zur Mitte belegt, kein Rang.",
       "coarse_rank": "Bei dieser Gruppengrösse ist nur das Viertel belegt, kein genauer Rang.",
       "outside_range": "Dein Wert liegt ausserhalb der belegten Werte. Ein genauer Rang ist nicht belegt.",
       "competition_field": "Verglichen wird nur mit Personen, die bei Wettkämpfen angetreten sind.",

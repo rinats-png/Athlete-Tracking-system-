@@ -9,8 +9,8 @@
     },
     "limit": {
       "protocol_differs": "Protokollen eller gruppen i kilden avviker fra målingen din.",
-      "small_sample": "Liten gruppe med bare 30 til 49 personer.",
-      "center_only": "Kilden tillater bare avstanden til midten av gruppen, ikke en rang.",
+      "small_sample": "Liten gruppe med bare 30 til 49 personer. Midten av gruppen er bare til orientering, uten avstand og uten rang.",
+      "center_only": "For denne gruppen er bare avstanden til midten dokumentert, ikke en rang.",
       "coarse_rank": "Ved denne gruppestørrelsen er bare fjerdedelen dokumentert, ikke en nøyaktig rang.",
       "outside_range": "Verdien din ligger utenfor de dokumenterte verdiene. En nøyaktig rang er ikke dokumentert.",
       "competition_field": "Det sammenlignes bare med personer som har deltatt i konkurranser.",

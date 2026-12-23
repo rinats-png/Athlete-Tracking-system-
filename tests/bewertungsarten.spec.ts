@@ -5,6 +5,7 @@ import { TEST_CATALOG } from '../src/data/testCatalog'
 import { REFERENCES } from '../src/data/references'
 import type { ReferenceEntry } from '../src/data/referenceModel'
 import { COMPARISON_LIMITS, comparisonKindsOf, comparisonLimitKey, evaluateResult, evaluationGapKey, kindOfEntry, rankInterval, UNDEFINED_MEASURE, type ComparisonEvaluation, type EvaluationOptions } from '../src/domain/evaluation'
+import { shownRank } from '../src/domain/rankDisplay'
 import type { RatingContext } from '../src/domain/referenceSelection'
 import type { StoredResult } from '../src/lib/store/localStore'
 import { withReference } from './referenceFixture'
@@ -94,7 +95,7 @@ test.describe('Fremdvergleich: jede Gruppe gehört zu genau einer Art', () => {
   test('Gruppengrössen: 29 nichts, 30 Mittelpunkt, 50 Abstand, 120 Viertel, 200 zwischen den Marken', () => {
     expect(mit({ source: quelle(29) }).norm).toMatchObject({ available: false })
     expect(mit({ source: quelle(null) }).norm).toMatchObject({ available: false })
-    expect(erste(mit({ source: quelle(30) }).norm)).toMatchObject({ limits: ['small_sample', 'center_only'], place: { percentFromCenter: null } })
+    expect(erste(mit({ source: quelle(30) }).norm)).toMatchObject({ limits: ['small_sample'], place: { percentFromCenter: null } })
     expect(erste(mit({ source: quelle(50) }).norm).place.percentFromCenter).toBeCloseTo(((4.6 - 4.5) / 4.6) * 100, 6)
     expect(erste(mit({ source: quelle(120) }).norm)).toMatchObject({ place: { percentile: null, range: { from: 50, to: 75 } }, level: null, limits: ['coarse_rank'] })
     expect(erste(mit({ source: quelle(200) }, 4.3).norm)).toMatchObject({ place: { percentile: null, range: { from: 75, to: 90 } }, limits: [] })
@@ -125,6 +126,19 @@ test.describe('Fremdvergleich: jede Gruppe gehört zu genau einer Art', () => {
     // Der reine Median und die Verteilung unter 120 Personen zeigen dieselbe Sorte Zahl: Abstand zum Median.
     expect(alle[6]).toBe(alle[4])
     expect(new Set(alle).size).toBe(alle.length - 1)
+  })
+
+  test('Schlüssel zweier Tests: Platz in derselben Gruppe gemeinsam, Abstand zur Mitte nie', () => {
+    const key = (slug: string, metricKey: string, wert: number, e: Partial<ReferenceEntry>) =>
+      withReference({ ...VERTEILUNG, testSlug: slug, metricKey, orientationOnly: true, ...e } as Eintrag, () => {
+        const liste = werte([ergebnis(slug, wert, 0, { values: { [metricKey]: wert }, metrics: { [metricKey]: wert } })]).orientation
+        if (!Array.isArray(liste)) throw new Error(liste.reason)
+        return liste.find((c) => c.group.source.study === quelle(500).study)!.basisKey
+      })
+    const sprung = [30, 33, 36, 40, 44, 47, 50]
+    const paar = (n: number) => [key(LEER, LEER_KEY, 4.5, { source: quelle(n) }), key(CMJ, 'jumpHeightCm', 42, { source: quelle(n), values: sprung })]
+    for (const n of [150, 500]) { const [a, b] = paar(n); expect(a, `${n}`).toBe(b) }
+    for (const n of [40, 60]) { const [a, b] = paar(n); expect(a, `${n}`).not.toBe(b) }
   })
 
   test('zwei Gruppen verschiedener Art stehen nebeneinander und teilen keinen Schlüssel', () => {
@@ -159,6 +173,27 @@ test.describe('Gründe, wenn ein Vergleich fehlt', () => {
 })
 
 test.describe('Rangunsicherheit', () => {
+  test('beide Fassungen des Rangs: nur Marken, oder gerechnet mit Bereich', () => {
+    const rang = (n: number, zeit: number, over: Partial<ReferenceEntry> = {}) => {
+      const e = mit({ orientationOnly: true, source: quelle(n), ...over }, zeit)
+      const { comparison } = erste(e.orientation)
+      return [shownRank(comparison, 'marks'), shownRank(comparison, 'computed')] as const
+    }
+    const [marken, gerechnet] = rang(400, 4.5)
+    expect(marken).toEqual({ percentile: null, interval: null, range: { from: 50, to: 75 } })
+    expect(gerechnet.percentile).toBeCloseTo(62.5, 5)
+    expect(gerechnet.interval).toEqual(rankInterval(gerechnet.percentile!, 400))
+    expect(gerechnet.range).toBeNull()
+    // Wo die Quelle oder die Grösse keinen Rang trägt, sagen beide dasselbe.
+    for (const [n, zeit] of [[400, 4.6], [400, 3.9], [150, 4.5], [60, 4.5], [40, 4.5]] as const) {
+      const [a, b] = rang(n, zeit)
+      expect(a, `${n} ${zeit}`).toEqual(b)
+      if (n < 200) expect(b.percentile, `${n}`).toBeNull()
+    }
+    const [, mittel] = rang(400, 4.5, { method: 'mean', values: undefined, percentileAnchors: undefined, mean: 4.6, sd: 0.2 })
+    expect(mittel).toEqual({ percentile: null, interval: null, range: null })
+  })
+
   test('Wilson-Intervall gegen von Hand gerechnete Werte', () => {
     // n = 400, P50: 50 ± 1,96·√(0,25/400 + 3,8416/640000)/(1 + 3,8416/400) = 50 ± 4,876
     const [a, b] = rankInterval(50, 400)
