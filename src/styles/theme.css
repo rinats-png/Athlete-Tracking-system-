@@ -1474,3 +1474,10 @@ input[type='checkbox'] {
   min-width: 24px;
   min-height: 24px;
 }
+
+/* Einseiter im Druck: nichts unter 9 pt (12 px). */
+@media print {
+  .onepager-sheet :is(.label-tag, [class~='text-[10px]'], [class~='text-[10px]'] p, [class~='text-[11px]']) {
+    font-size: 12px !important;
+  }
+}

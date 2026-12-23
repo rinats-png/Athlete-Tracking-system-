@@ -59,7 +59,7 @@ export function DataLoadNotice() {
       data-testid="data-load-notice"
       className={
         'mb-4 border-l-2 px-3 py-2 text-[13px] text-ink-secondary ' +
-        (critical ? 'border-critical bg-critical/10' : 'border-accent bg-accent/10')
+        (critical ? 'border-critical bg-critical/10' : 'border-accent bg-accent/10 print:hidden')
       }
     >
       {loadReport.migratedFrom != null && (
