@@ -66,13 +66,14 @@ const seedCorrections = seedFixes.corrections
 for (const c of seedCorrections) {
   // Ziel: eine Methodenregel (`rule_id`) oder ein Test des Katalogs (`test_id`,
   // R12.15 M1) oder ein Plan (`plan_id`). Für Tests sind nur die
-  // Messfehlerangaben änderbar, für Pläne nur die Hinweise zu Konflikten.
+  // Messfehlerangaben änderbar, für Pläne nur die Hinweise zu Konflikten
+  // und die Spezifität je Methode (`evidence`).
   const isTest = c.test_id != null
   const isPlan = c.plan_id != null
   const r = isPlan ? seed.plans.find((x) => x.plan_id === c.plan_id) : isTest ? seed.test_catalog.find((x) => x.test_id === c.test_id) : seed.method_rules.find((x) => x.rule_id === c.rule_id)
   const id = c.plan_id ?? c.test_id ?? c.rule_id
   if (!r) throw new Error(`Seed-Korrektur ${c.nr}: ${isPlan ? 'Plan' : isTest ? 'Test' : 'Regel'} ${id} fehlt`)
-  const allowed = isPlan ? c.field === 'conflict_guard_notes' : isTest ? ['typical_error', 'measurement_error_note'].includes(c.field) : !['rule_id', 'method_id', 'review_status'].includes(c.field)
+  const allowed = isPlan ? ['conflict_guard_notes', 'evidence'].includes(c.field) : isTest ? ['typical_error', 'measurement_error_note'].includes(c.field) : !['rule_id', 'method_id', 'review_status'].includes(c.field)
   // `evidence_note` fehlt in der Rohquelle bei manchen Regeln; dann steht `from: null`.
   if (!(c.field in r) && c.field === 'evidence_note' && !isPlan && !isTest) r.evidence_note = null
   if (!allowed || !(c.field in r)) throw new Error(`Seed-Korrektur ${c.nr}: Feld ${c.field} unzulässig`)
@@ -90,6 +91,18 @@ for (const h of seedFixes.holds) {
   if (!r || !h.since || !h.reason) throw new Error(`Zurückhaltung ${h.rule_id}: Regel, Datum oder Grund fehlt`)
   r.review_hold = { since: h.since, reason: h.reason }
 }
+
+/**
+ * Planziele je Regel (`target_goals`): woran die Quellen gemessen haben. Nur dort
+ * kann ein Plan «direkt» zeigen (`planSpecificity` in src/domain/library.ts).
+ */
+const goals = new Set(seed.plans.map((p) => p.goal))
+for (const t of seedFixes.target_goals) {
+  const r = seed.method_rules.find((x) => x.rule_id === t.rule_id)
+  if (!r || r.target_goals || !t.grund || !t.goals.length || t.goals.some((g) => !goals.has(g))) throw new Error(`Planziele ${t.rule_id}: Regel, Ziel oder Grund ungültig`)
+  r.target_goals = t.goals
+}
+for (const r of seed.method_rules) if (r.evidence_default === 'DIRECT' && !r.target_goals) throw new Error(`${r.rule_id}: «direkt» ohne Planziele`)
 
 /**
  * Spezifität je Methode im Plan: es gilt die schwächere Stufe aus Regel und

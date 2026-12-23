@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { existsSync, readFileSync } from 'node:fs'
 import { fuelRuleFor } from '../src/domain/fuel'
-import { heldRules, libraryPlanUsable, materializePlan } from '../src/domain/library'
+import { heldRules, libraryPlanUsable, materializePlan, planSpecificity } from '../src/domain/library'
 import type { ExerciseText, LibraryExercise, MethodRule, PlanWeek, ProgramIndex } from '../src/domain/libraryTypes'
 import { exportPlan, importPlan } from '../src/domain/planFile'
 import { specificityFor } from '../src/domain/trainingRules'
@@ -91,10 +91,15 @@ test.describe('Wortlaut nicht über der Quelle', () => {
     for (const r of index.methodRules) for (const e of r.evidence_refs ?? []) expect(e.fulltext_checked, `${r.rule_id} ${e.doi}`).toBe(proven.get(`${r.rule_id} ${e.doi}`))
     expect([...proven].filter(([, read]) => read).map(([k]) => k).sort()).toEqual([
       'MR_H2 10.1007/s40279-017-0784-1',
+      'MR_K2 10.1007/s40279-017-0762-7',
       'MR_K3 10.3390/sports11020033',
+      'MR_K6 10.1371/journal.pone.0282838',
       'MR_K8 10.1007/s40279-017-0784-1',
+      'MR_TS19 10.1007/s40279-018-0872-x',
       'MR_TS21 10.1007/s40279-015-0454-0',
       'MR_TS21 10.3389/fphys.2018.00247',
+      'MR_TS22 10.1007/s40279-024-02034-z',
+      'MR_TS8 10.1007/s40279-017-0762-7',
     ])
   })
 
@@ -128,7 +133,11 @@ test.describe('Wortlaut nicht über der Quelle', () => {
   test('Volltextlesung: Kennzeichen und Hinweis passen zu Gruppe und Zielgrösse der Quelle', () => {
     // Wang 2023 untersucht nur Ausdauersportler; die Regel steht nur im Kraftdreikampf-Plan.
     expect(index.plans.filter((p) => p.method_rule_ids.includes('MR_K6')).map((p) => p.plan_id)).toEqual([PEAK])
-    expect(rule('MR_K6').evidence_default).toBe('RELATED')
+    expect(rule('MR_K6').evidence_default).toBe('EXTRAPOLATED')
+    // Ralston 2017: keine Kampfsportler, Lasten im Mittel 78 % 1RM.
+    expect(rule('MR_K2').evidence_default).toBe('EXTRAPOLATED')
+    expect(rule('MR_TS8').evidence_default).toBe('RELATED')
+    for (const id of ['MR_K2', 'MR_TS8']) expect(rule(id).evidence_note, id).toContain('im Mittel bei 78 %')
     expect(rule('MR_K6').evidence_note).toContain('Ausdauersportlern')
     expect(rule('MR_K6').quality_cutoff).toContain('KYDON')
     // Grgic 2018 misst Maximalkraft, nicht Muskelmasse.
@@ -138,10 +147,67 @@ test.describe('Wortlaut nicht über der Quelle', () => {
     expect(rule('MR_TS22').evidence_default).toBe('RELATED')
     expect(rule('MR_TS22').evidence_note).toContain('unter 12 Wochen')
     expect(rule('MR_TS22').notes).not.toContain('gut belegt')
-    for (const id of ['MR_K6', 'MR_TS19', 'MR_TS22']) {
+    for (const id of ['MR_K6', 'MR_K2', 'MR_TS8', 'MR_TS19', 'MR_TS22']) {
       expect(rule(id).evidence_note, id).toContain('KYDON')
       expect(rule(id).evidence_note, id).not.toMatch(/v4\.1|RELATED|DIRECT/)
     }
+  })
+
+  /** Jede Stelle, an der ein Plan «direkt» zeigt, ohne dass Regel und Planziel das hergeben. */
+  const blanketDirect = (ix: ProgramIndex) =>
+    ix.plans.flatMap((p) =>
+      p.method_rule_ids.flatMap((id) => {
+        const r = ix.methodRules.find((x) => x.rule_id === id)!
+        const ok = r.target_goals?.includes(p.goal) && p.methods.includes(r.method_id)
+        return planSpecificity(r, p) === 'DIRECT' && !ok ? [`${p.plan_id} ${id}`] : []
+      }),
+    )
+
+  test('«direkt» kommt aus Regel und Planziel, nie pauschal', () => {
+    expect(blanketDirect(index)).toEqual([])
+    // Jede Regel mit «direkt» nennt die Planziele, an denen ihre Quelle gemessen hat.
+    const goals = new Set(index.plans.map((p) => p.goal))
+    for (const r of index.methodRules) {
+      if (r.evidence_default === 'DIRECT') expect(r.target_goals?.length, r.rule_id).toBeGreaterThan(0)
+      for (const g of r.target_goals ?? []) expect(goals.has(g), `${r.rule_id} ${g}`).toBe(true)
+    }
+    // Gegenprobe: selbst wenn eine Regel auf «direkt» stünde, zeigt es kein fremder Plan.
+    const direct = (more: Partial<MethodRule>) => ({ ...index, methodRules: index.methodRules.map((r) => (r.rule_id === 'MR_TS19' ? { ...r, evidence_default: 'DIRECT' as const, ...more } : r)) })
+    const shown = (ix: ProgramIndex) => ix.plans.filter((p) => p.method_rule_ids.includes('MR_TS19') && planSpecificity(ix.methodRules.find((r) => r.rule_id === 'MR_TS19')!, p) === 'DIRECT').map((p) => p.goal)
+    expect(shown(direct({})).every((g) => g === 'HYPERTROPHY')).toBe(true)
+    expect(shown(direct({ target_goals: undefined }))).toEqual([])
+    // Der Prüfer selbst schlägt an, wenn ein Planziel zu Unrecht eingetragen wäre.
+    const foreign = index.plans.filter((p) => p.method_rule_ids.includes('MR_TS19') && !p.methods.includes('TS19')).map((p) => `${p.plan_id} MR_TS19`)
+    expect(foreign).toHaveLength(12)
+    expect(blanketDirect(direct({ target_goals: [...goals] }))).toEqual(foreign)
+  })
+
+  test('Hypertrophie und Laufgrundlage in Plänen mit anderem Ziel nur «übertragen»; Polarisiert je Plan', () => {
+    const at = (planId: string, id: string) => planSpecificity(rule(id), index.plans.find((p) => p.plan_id === planId)!)
+    for (const p of index.plans.filter((x) => x.method_rule_ids.includes('MR_TS19'))) {
+      expect(at(p.plan_id, 'MR_TS19'), p.plan_id).toBe(p.methods.includes('TS19') ? 'RELATED' : 'EXTRAPOLATED')
+    }
+    for (const id of ['PLN_HYROX_BASE_8W', 'PLN_GENFIT_ALLROUND_12W', PEAK]) expect(at(id, 'MR_L1'), id).toBe('EXTRAPOLATED')
+    expect(at('PLN_RUN5K_BASE_8W', 'MR_L1')).toBe('DIRECT')
+    for (const id of ['PLN_RUN5K_BASE_8W', 'PLN_RUN10K_BASE_10W', 'PLN_GENFIT_ALLROUND_12W']) expect(at(id, 'MR_TS22'), id).toBe('EXTRAPOLATED')
+    for (const id of ['PLN_RUN5K_PERF_8W', 'PLN_RUN10K_THRESHOLD_10W', 'PLN_HYROX_PERF_12W']) expect(at(id, 'MR_TS22'), id).toBe('RELATED')
+  })
+
+  test('übernommene Einheiten tragen dieselbe Stufe wie die Planseite', () => {
+    for (const p of index.plans) {
+      const weeks = read<PlanWeek[]>(`plans/${p.plan_id}.json`)
+      const block = materializePlan(p, weeks, index, exercises, { id: 'b', startDay: '2026-12-21', now: NOW, disciplineId: null })
+      for (const s of block.sessions) if (s.ruleId) expect(s.evidenceSpecificity, `${p.plan_id} ${s.ruleId}`).toBe(planSpecificity(rule(s.ruleId), p))
+    }
+  })
+
+  test('Bildschirm: der 5-km-Plan zeigt Hypertrophie als «übertragen»', async ({ page }) => {
+    test.skip(!PLAN_ON, PLAN_OFF_REASON)
+    test.skip(PLAN_LIVE, 'Ungeprüfte Programme stehen nur in der Vorschau')
+    await openDemo(page)
+    await page.goto('/plan/programme/PLN_RUN5K_BASE_8W', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByTestId('prog-rule-MR_TS19')).toContainText('übertragen', { ignoreCase: true })
+    await expect(page.getByTestId('prog-rule-MR_L1')).toContainText('direkt', { ignoreCase: true })
   })
 
   test('keine Dosis geändert', () => {
@@ -151,6 +217,8 @@ test.describe('Wortlaut nicht über der Quelle', () => {
     expect(rule('MR_TS23')).toMatchObject({ dose_bounds: { intervals: [4, 4], work_min: [4, 4], intensity_pct_hfmax: [90, 95], rest_min: [3, 3] }, frequency_per_week: [1, 2], duration_weeks: [4, 8] })
     expect(rule('MR_K5')).toMatchObject({ dose_bounds: { intensity_pct_hfmax: [60, 75], duration_min: [20, 60], rpe: [3, 5] }, frequency_per_week: [2, 3], duration_weeks: [6, 16] })
     expect(rule('MR_K6')).toMatchObject({ dose_bounds: { volume_reduction_pct: [41, 60], intensity: 'halten', frequency: 'halten', duration_days: [7, 21], rpe: [3, 6] }, duration_weeks: [1, 3] })
+    expect(rule('MR_TS8')).toMatchObject({ dose_bounds: { intensity_pct_1rm: [85, 95], reps: [1, 5], sets: [1, 6], rest_s: [180, 420], rpe: [7, 9] } })
+    expect(rule('MR_K2')).toMatchObject({ dose_bounds: { intensity_pct_1rm: [85, 92], reps: [1, 5], sets: [3, 5], rest_s: [180, 300], rpe: [7, 9] } })
     expect(rule('MR_TS19')).toMatchObject({ dose_bounds: { reps: [6, 30], sets: [1, 6], rpe: [6, 9], hard_sets_per_muscle_week: [10, 20], holds_s: [10, 60] }, frequency_per_week: [2, 6], duration_weeks: [6, 16] })
     expect(rule('MR_TS22')).toMatchObject({ dose_bounds: { low_intensity_share_pct: [80, 90], high_intensity_share_pct: [10, 20] }, duration_weeks: [6, 16] })
     expect(rule('MR_K8')).toMatchObject({ dose_bounds: { separation_hours: [6, 24] }, duration_weeks: [6, 16] })

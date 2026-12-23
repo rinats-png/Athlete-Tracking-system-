@@ -80,7 +80,6 @@
 "jjtgih": "≥90 % FCmáx o all-out",
 "1vpqbmi": "Entrenamiento de fuerza máxima (deportes de combate)",
 "3aqwtf": "Tope de RPE 9; ≥6 h de separación respecto al sparring duro",
-"1fl1r1d": "Dosis de fuerza máxima respaldada en general por metaanálisis (Rhea 2003; Ralston 2017); la integración específica en deportes de combate está transferida → RELATED. Rebajado desde DIRECT en v4.1.",
 "pyjguz": "Potencia / fuerza reactiva",
 "1kp1a6o": "Pausas completas; nunca agotado; corte por calidad",
 "dhudcx": "Pliometría/balística: buena evidencia general, transferida a deportes de combate.",
@@ -386,5 +385,7 @@
 "xirdne": "El taper se ha estudiado en deportistas de resistencia: reducir el volumen un 41–60 %, mantener la intensidad y la frecuencia, durante 21 días como máximo (Wang 2023). En el powerlifting esto es una extrapolación; las cargas y el margen tras la última sesión pesada los ha fijado KYDON.",
 "zvlwbs": "En un metaanálisis, más series por músculo y semana se asociaron con un mayor aumento de masa muscular (Schoenfeld 2017). Grgic 2018 estudió la fuerza máxima, no la masa muscular. El límite superior de series, las repeticiones, la frecuencia y el esfuerzo los ha fijado KYDON.",
 "88kl11": "En un metaanálisis, el entrenamiento polarizado mejoró el consumo máximo de oxígeno algo más que otras distribuciones. La ventaja apareció en estudios de menos de 12 semanas y en deportistas muy entrenados; en contrarreloj y en el umbral no hubo diferencia (Silva Oliveira 2024). Los porcentajes los ha fijado KYDON.",
-"17puhs7": "Última sesión pesada 7–10 días antes de la competición (fijado por KYDON)"
+"17puhs7": "Última sesión pesada 7–10 días antes de la competición (fijado por KYDON)",
+"3dvj7b": "En un metaanálisis, más series por ejercicio y semana dieron algo más de fuerza; solo se estudió a hombres, ningún deportista de combate, y las cargas fueron de media el 78 % de la fuerza máxima (Ralston 2017). En los deportes de combate esto es una extrapolación. El rango de carga, las repeticiones, los descansos y la separación del sparring los ha fijado KYDON.",
+"1un39u3": "En un metaanálisis, más series por ejercicio y semana dieron algo más de fuerza; solo se estudió a hombres, y las cargas fueron de media el 78 % de la fuerza máxima, por debajo del rango de esta regla (Ralston 2017). El rango de carga, las repeticiones y los descansos los ha fijado KYDON."
 }

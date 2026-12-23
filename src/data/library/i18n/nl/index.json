@@ -80,7 +80,6 @@
 "jjtgih": "≥90 % HFmax of all-out",
 "1vpqbmi": "Maximale krachttraining (vechtsport)",
 "3aqwtf": "RPE-plafond 9; ≥6 h afstand tot zware sparring",
-"1fl1r1d": "Dosis voor maximale kracht algemeen meta-analytisch onderbouwd (Rhea 2003; Ralston 2017); de vechtsportspecifieke inbedding is overgenomen → RELATED. In v4.1 verlaagd van DIRECT.",
 "pyjguz": "Explosieve kracht / reactieve kracht",
 "1kp1a6o": "Volledige pauzes; nooit uitgeput; kwaliteitsstop",
 "dhudcx": "Plyometrie/ballistiek: goede algemene evidentie, overgenomen naar vechtsport.",
@@ -386,5 +385,7 @@
 "xirdne": "De taper is onderzocht bij duursporters: volume met 41–60 % verlagen, intensiteit en frequentie handhaven, hoogstens 21 dagen (Wang 2023). Voor powerlifting is dat overgedragen; de belastingen en de tijd na de laatste zware training heeft KYDON vastgelegd.",
 "zvlwbs": "In een meta-analyse gingen meer sets per spier en week samen met meer spiergroei (Schoenfeld 2017). Grgic 2018 onderzocht maximale kracht, niet spiermassa. De bovengrens voor sets, de herhalingen, de frequentie en de inspanning heeft KYDON vastgelegd.",
 "88kl11": "In een meta-analyse verbeterde gepolariseerde training de maximale zuurstofopname iets meer dan andere verdelingen. Het voordeel was te zien in studies korter dan 12 weken en bij zeer goed getrainden; bij tijdritten en op de drempel was er geen verschil (Silva Oliveira 2024). De aandelen heeft KYDON vastgelegd.",
-"17puhs7": "Laatste zware training 7–10 dagen vóór de wedstrijd (vastgelegd door KYDON)"
+"17puhs7": "Laatste zware training 7–10 dagen vóór de wedstrijd (vastgelegd door KYDON)",
+"3dvj7b": "In een meta-analyse gaven meer sets per oefening en week iets meer kracht; alleen mannen zijn onderzocht, geen vechtsporters, en de belasting was gemiddeld 78 % van de maximale kracht (Ralston 2017). Voor vechtsport is dat overgedragen. Belastingsbereik, herhalingen, rust en afstand tot het sparren heeft KYDON vastgelegd.",
+"1un39u3": "In een meta-analyse gaven meer sets per oefening en week iets meer kracht; alleen mannen zijn onderzocht, en de belasting was gemiddeld 78 % van de maximale kracht, dus onder het bereik van deze regel (Ralston 2017). Belastingsbereik, herhalingen en rust heeft KYDON vastgelegd."
 }

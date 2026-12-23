@@ -80,7 +80,6 @@
 "jjtgih": "≥90 % FCmax ou all-out",
 "1vpqbmi": "Entraînement de force maximale (sports de combat)",
 "3aqwtf": "Plafond RPE 9 ; ≥6 h d'écart avec le sparring intense",
-"1fl1r1d": "Dose de force maximale étayée en général par des méta-analyses (Rhea 2003 ; Ralston 2017) ; l'intégration spécifique aux sports de combat est transposée → RELATED. Rétrogradé de DIRECT en v4.1.",
 "pyjguz": "Puissance / force réactive",
 "1kp1a6o": "Récupérations complètes ; jamais épuisé ; arrêt qualité",
 "dhudcx": "Pliométrie/balistique : bonnes preuves générales, transposées aux sports de combat.",
@@ -386,5 +385,7 @@
 "xirdne": "L’affûtage a été étudié chez des sportifs d’endurance : réduire le volume de 41–60 %, maintenir l’intensité et la fréquence, pendant 21 jours au plus (Wang 2023). Pour la force athlétique, c’est une transposition ; les charges et le délai après la dernière séance lourde sont fixés par KYDON.",
 "zvlwbs": "Dans une méta-analyse, davantage de séries par muscle et par semaine allaient de pair avec une plus forte prise de masse musculaire (Schoenfeld 2017). Grgic 2018 a étudié la force maximale, pas la masse musculaire. La limite supérieure des séries, les répétitions, la fréquence et l’effort sont fixés par KYDON.",
 "88kl11": "Dans une méta-analyse, l’entraînement polarisé a amélioré la consommation maximale d’oxygène un peu plus que d’autres répartitions. L’avantage est apparu dans les études de moins de 12 semaines et chez les sportifs très entraînés ; aucune différence en contre-la-montre ni au seuil (Silva Oliveira 2024). Les parts sont fixées par KYDON.",
-"17puhs7": "Dernière séance lourde 7–10 jours avant la compétition (fixé par KYDON)"
+"17puhs7": "Dernière séance lourde 7–10 jours avant la compétition (fixé par KYDON)",
+"3dvj7b": "Dans une méta-analyse, davantage de séries par exercice et par semaine ont apporté un peu plus de force ; seuls des hommes ont été étudiés, aucun sportif de combat, et les charges étaient en moyenne de 78 % de la force maximale (Ralston 2017). Pour les sports de combat, c’est une transposition. La plage de charge, les répétitions, les pauses et l’écart avec le sparring sont fixés par KYDON.",
+"1un39u3": "Dans une méta-analyse, davantage de séries par exercice et par semaine ont apporté un peu plus de force ; seuls des hommes ont été étudiés, et les charges étaient en moyenne de 78 % de la force maximale, donc sous la plage de cette règle (Ralston 2017). La plage de charge, les répétitions et les pauses sont fixées par KYDON."
 }

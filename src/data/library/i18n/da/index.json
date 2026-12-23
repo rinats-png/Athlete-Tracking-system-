@@ -80,7 +80,6 @@
 "jjtgih": "≥90 % af maks. puls eller all-out",
 "1vpqbmi": "Maksimal styrketræning (kampsport)",
 "3aqwtf": "RPE-loft 9; ≥6 h afstand til hård sparring",
-"1fl1r1d": "Dosis for maksimal styrke generelt dokumenteret i metaanalyser (Rhea 2003; Ralston 2017); den kampsportsspecifikke indlejring er overført → RELATED. Nedgraderet fra DIRECT i v4.1.",
 "pyjguz": "Eksplosiv styrke / reaktiv styrke",
 "1kp1a6o": "Fulde pauser; aldrig udmattet; kvalitetsstop",
 "dhudcx": "Plyometri/ballistik: god generel evidens, overført til kampsport.",
@@ -386,5 +385,7 @@
 "xirdne": "Taper er undersøgt hos udholdenhedsudøvere: sænk volumen med 41–60 %, hold intensitet og hyppighed, højst 21 dage (Wang 2023). Til styrkeløft er det overført; belastninger og afstanden fra det sidste tunge pas har KYDON fastlagt.",
 "zvlwbs": "I en metaanalyse hang flere sæt pr. muskel og uge sammen med større muskelvækst (Schoenfeld 2017). Grgic 2018 undersøgte maksimalstyrke, ikke muskelmasse. Øvre grænse for sæt, gentagelser, hyppighed og anstrengelse har KYDON fastlagt.",
 "88kl11": "I en metaanalyse forbedrede polariseret træning den maksimale iltoptagelse lidt mere end andre fordelinger. Fordelen sås i studier under 12 uger og hos meget veltrænede; ved tidskørsler og ved tærsklen var der ingen forskel (Silva Oliveira 2024). Andelene har KYDON fastlagt.",
-"17puhs7": "Sidste tunge pas 7–10 dage før konkurrencen (fastlagt af KYDON)"
+"17puhs7": "Sidste tunge pas 7–10 dage før konkurrencen (fastlagt af KYDON)",
+"3dvj7b": "I en metaanalyse gav flere sæt pr. øvelse og uge lidt mere styrke; kun mænd blev undersøgt, ingen kampsportsudøvere, og belastningen lå i gennemsnit på 78 % af maksimalstyrken (Ralston 2017). Til kampsport er det overført. Belastningsområde, gentagelser, pauser og afstand til sparring har KYDON fastlagt.",
+"1un39u3": "I en metaanalyse gav flere sæt pr. øvelse og uge lidt mere styrke; kun mænd blev undersøgt, og belastningen lå i gennemsnit på 78 % af maksimalstyrken, altså under området i denne regel (Ralston 2017). Belastningsområde, gentagelser og pauser har KYDON fastlagt."
 }

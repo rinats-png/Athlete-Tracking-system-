@@ -6,7 +6,7 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { PhotoCard } from '@/components/ui/PhotoCard'
 import { goalImage } from '@/data/visuals'
-import { libraryPlanUsable, materializePlan, nextMonday, planFit } from '@/domain/library'
+import { libraryPlanUsable, planSpecificity, materializePlan, nextMonday, planFit } from '@/domain/library'
 import { planMode } from '@/domain/planMode'
 import { fuelNoteFor } from '@/domain/minor'
 import type { MethodRule } from '@/domain/libraryTypes'
@@ -196,7 +196,7 @@ export function ProgramDetailScreen() {
                 <p className="text-ink-secondary">{t('prog.cutoff')}: {r.quality_cutoff}</p>
                 {r.evidence_note && <p className="mt-1 text-[12px] text-ink-muted" data-testid={`prog-rule-note-${r.rule_id}`}>{r.evidence_note.trim()}</p>}
                 <p className="mt-1 flex flex-wrap gap-1.5 text-[11px]">
-                  <span className="rounded-pill border border-line px-2 py-0.5">{t('plan.evidence.specificity', { level: t(`plan.specificity.${r.evidence_default}`) })}</span>
+                  <span className="rounded-pill border border-line px-2 py-0.5">{t('plan.evidence.specificity', { level: t(`plan.specificity.${planSpecificity(r, plan)}`) })}</span>
                   <span className="rounded-pill border border-warning px-2 py-0.5 text-warning">{t('plan.review.unreviewed')}</span>
                   {!r.evidence_refs?.length && <span className="rounded-pill border border-line px-2 py-0.5" data-testid={`prog-rule-nosource-${r.rule_id}`}>{t('prog.noSource')}</span>}
                 </p>

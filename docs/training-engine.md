@@ -224,6 +224,8 @@ adaptive Anpassung mit Planversionen, 7 neue Tests, Muay Thai, 800 m und
 1500 m. Regelkette, Entscheidungen und offene Bereiche:
 [trainingsbibliothek.md](trainingsbibliothek.md).
 
+**Spezifität je Plan (23. Dezember 2026):** Dieselbe Regel steht in Plänen mit verschiedenen Zielen. `planSpecificity` in `src/domain/library.ts` bestimmt die angezeigte Stufe aus Regel und Plan: «direkt» nur, wenn das Planziel unter `target_goals` der Regel steht, sonst höchstens «verwandt». Nennt der Plan die Methode nicht selbst, sondern führt sie nur über eine Vorlage mit, ist es «übertragen». Die Planziele stehen unter `target_goals` in `content/library/kydon_program_seed_korrekturen.json`; ohne sie bricht der Bau bei einer Regel mit «direkt» ab. Schon übernommene Blöcke behalten ihre damalige Stufe. Prüffall: `tests/quellenwortlaut.spec.ts`.
+
 **Zurückgehaltene Regeln (23. Dezember 2026):** Gibt es gegen eine Regel einen fachlichen Einwand, steht sie unter `holds` in `content/library/kydon_program_seed_korrekturen.json` mit Datum und Grund. Kein Bau bietet einen Plan mit dieser Regel neu an, auch die Vorschau nicht: weder in Liste, Suche und freiem Training noch über Datei, Vorlage oder Zuweisung. Ein schon laufender Block bleibt bedienbar. Aufheben kann das nur die Fachprüfung. Zurzeit ist keine Regel zurückgehalten: `MR_TS2` (Blockperiodisierung) stand am 23. Dezember kurz auf der Liste; die Gegenprüfung sah den Einwand für Kampf- und Mannschaftssport. Dass er den Kraftdreikampf nicht trifft, ist unsere Auslegung; die Quelle nennt ihn nicht. Prüffall: `tests/quellenwortlaut.spec.ts`.
 
 ## Progressionsregeln (27. Oktober 2026)

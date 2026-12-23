@@ -80,7 +80,6 @@
 "jjtgih": "≥90 % HRmax or all-out",
 "1vpqbmi": "Maximal strength training (combat sports)",
 "3aqwtf": "RPE cap 9; ≥6 h apart from hard sparring",
-"1fl1r1d": "Maximal strength dose supported by meta-analyses in general (Rhea 2003; Ralston 2017); the combat-sport-specific integration is transferred → RELATED. Downgraded from DIRECT in v4.1.",
 "pyjguz": "Power / reactive strength",
 "1kp1a6o": "Full rests; never fatigued; quality stop",
 "dhudcx": "Plyometrics/ballistics: good general evidence, transferred to combat sports.",
@@ -386,5 +385,7 @@
 "xirdne": "The taper was studied in endurance athletes: reduce volume by 41–60 %, maintain intensity and frequency, for at most 21 days (Wang 2023). For powerlifting this is a transfer; loads and the timing of the last heavy session were set by KYDON.",
 "zvlwbs": "In a meta-analysis, more sets per muscle per week went along with more muscle growth (Schoenfeld 2017). Grgic 2018 studied maximal strength, not muscle mass. The upper limit for sets, the repetitions, frequency and effort were set by KYDON.",
 "88kl11": "In a meta-analysis, polarized training improved maximal oxygen uptake slightly more than other distributions. The advantage appeared in studies under 12 weeks and in highly trained athletes; there was no difference in time trials or at the threshold (Silva Oliveira 2024). The shares were set by KYDON.",
-"17puhs7": "Last heavy session 7–10 days before competition (KYDON decision)"
+"17puhs7": "Last heavy session 7–10 days before competition (KYDON decision)",
+"3dvj7b": "In a meta-analysis, more sets per exercise per week brought slightly more strength; only men were studied, no combat athletes, and loads averaged 78 % of maximal strength (Ralston 2017). For combat sports this is a transfer. The load range, repetitions, rest and distance from sparring were set by KYDON.",
+"1un39u3": "In a meta-analysis, more sets per exercise per week brought slightly more strength; only men were studied, and loads averaged 78 % of maximal strength, below the range of this rule (Ralston 2017). The load range, repetitions and rest were set by KYDON."
 }

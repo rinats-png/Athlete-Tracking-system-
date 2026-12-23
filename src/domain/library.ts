@@ -9,6 +9,7 @@ import type {
   PlanWeek,
   ProgramIndex,
   SessionTemplate,
+  Specificity,
 } from '@/domain/libraryTypes'
 import type { StoredPlannedSession, StoredTrainingBlock } from '@/lib/store/localStore'
 import { SEED_TEST_TO_SLUG } from '@/data/library/testMap'
@@ -306,6 +307,23 @@ export function planReviewed(plan: PlanHead, rules: MethodRule[]): boolean {
  */
 export function libraryBlockReviewed(plan: PlanHead, libraryVersion: string | null, rules: MethodRule[]): boolean {
   return libraryVersion === plan.version && planReviewed(plan, rules)
+}
+
+const SPECIFICITY_ORDER: readonly Specificity[] = ['DIRECT', 'RELATED', 'GENERAL', 'EXTRAPOLATED']
+const weaker = (a: Specificity, b: Specificity): Specificity => (SPECIFICITY_ORDER.indexOf(a) >= SPECIFICITY_ORDER.indexOf(b) ? a : b)
+
+/**
+ * Wie nah die Quellen einer Regel an diesem Plan sind. Dieselbe Regel steht in
+ * Plänen mit verschiedenen Zielen; ihre Quelle hat aber nur eine Zielgrösse
+ * untersucht (`target_goals`). «Direkt» gilt darum nur bei passendem Planziel.
+ * Bei anderem Ziel ist es höchstens «verwandt», und «übertragen», wenn der Plan
+ * die Methode nicht einmal selbst nennt, sondern nur über eine Vorlage mitführt.
+ */
+export function planSpecificity(rule: MethodRule, plan: Pick<PlanHead, 'goal' | 'evidence'>): Specificity {
+  const own = plan.evidence[rule.method_id] as Specificity | undefined
+  const level = own ? weaker(own, rule.evidence_default) : rule.evidence_default
+  if (rule.target_goals?.includes(plan.goal)) return level
+  return weaker(level, rule.target_goals && !own ? 'EXTRAPOLATED' : 'RELATED')
 }
 
 /** Regeln des Plans, die wegen eines fachlichen Einwands zurückgehalten sind (`review_hold`). */
@@ -640,7 +658,7 @@ function toPlanned(plan: PlanHead, w: PlanWeek, i: number, s: PlanWeek['sessions
     ruleVersion: plan.version,
     primaryIntent: INTENT_OF_TEMPLATE[s.session_template_id] ?? 'GPP',
     evidenceStrength: null,
-    evidenceSpecificity: rule?.evidence_default ?? null,
+    evidenceSpecificity: rule ? planSpecificity(rule, plan) : null,
     plannedDurationMin: durations.length ? Math.min(600, Math.round(durations.reduce((a, b) => a + b, 0))) : null,
     highIntensity: HIGH_INTENSITY_TEMPLATES.has(s.session_template_id) && !w.reduced,
     blocks: s.items.slice(0, 12).map((it) =>

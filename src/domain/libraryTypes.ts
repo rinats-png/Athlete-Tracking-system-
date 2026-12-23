@@ -71,6 +71,8 @@ export interface MethodRule {
   review_hold?: { since: string; reason: string }
   notes: string
   evidence_refs?: EvidenceRef[]
+  /** Planziele, deren Zielgrösse die Quellen der Regel untersuchen. Nur dort kann ein Plan «direkt» zeigen. */
+  target_goals?: string[]
   /** v4.1: Begründung der Evidenzstufe bzw. der Quelle. */
   evidence_note?: string | null
 }
