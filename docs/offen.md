@@ -10,6 +10,13 @@ Stand: 23. Dezember 2026
 
 **Betreiberfragen vom 23.12.:** alle 33 entschieden, Stand je Frage in [sprint/BETREIBERFRAGEN-33.md](sprint/BETREIBERFRAGEN-33.md). Nicht erneut vorlegen.
 
+## Stand 23.12. — Stärken und Entwicklungsmöglichkeiten (`cloud/b-staerken`, [Vorgabe](sprint/STAERKEN.md))
+
+- Gebaut und gezielt geprüft (nur Chromium); der volle Lauf dieses Zweigs steht aus. Nicht abgenommen.
+- Keine geprüfte Norm im Bestand: aus Gruppen folgt noch nie ein Etikett, nur die Lage in Worten.
+- Die Viertelgrenze bei Norm und die Anforderungsschwelle 0,7 sind Festlegungen ohne Quelle.
+- Wartet auf: Bewertung A (Vorgabe und Bau). `abnahme-trainer-formeln.spec.ts:63` ist schon auf e79ff7ad rot.
+
 ## Stand 23.12. — Rechenwege S-4, S-5, S-8 und S-11 (`cloud/b-stichprobe`)
 
 Umgesetzt und fachlich gegengeprüft ohne Auflage (Stand 62a28368; Barrierefreiheit dort nicht geprüft), nicht abgenommen: «% des besten Werts» nur mit echtem Nullpunkt und positiven Werten; der Termin der nächsten Messung zählt Kalendertage ab dem Ortstag, überall derselbe Tag. Der Server braucht dafür keine Zeitzone. Testkarte, Wiederholungsplaner, Testbatterie und Testvorschläge rechnen Alter und Fälligkeit mit denselben Funktionen (`daysSince`, `retestDue`); die Tage bis zum Retest kommen überall aus `daysToRetest`.
