@@ -243,7 +243,7 @@ export function metricSeries(
       .filter((p): p is { day: string; value: number } => p.value != null)
   }
   // Davor gegen danach nur unter einem Protokoll (Verfahren, Last, Strecke …).
-  return comparableResults(results, metric.key).map((r) => ({ day: r.performedAt.slice(0, 10), value: r.score as number }))
+  return comparableResults(results, metric.key).map((r) => ({ day: localDay(new Date(r.performedAt)), value: r.score as number }))
 }
 
 /** Die Wirkung einer Entscheidung: Fenster davor gegen Fenster danach. */

@@ -50,8 +50,10 @@ export function toggleSupersetWithPrevious(block: StoredTrainingBlock, sessionId
     blocks = s.blocks.map((p, i) => (i === index ? withLetter(p, undefined) : p))
     if (supersetGroups(blocks).get(index - 1) == null) blocks = blocks.map((p, i) => (i === index - 1 ? withLetter(p, undefined) : p))
   } else {
-    const used = new Set(supersetGroups(s.blocks).values())
-    const letter = prevL ?? SUPERSET_LETTERS.find((l) => !used.has(l))
+    // Auch ein übrig gebliebener einzelner Buchstabe ist belegt: sonst zieht die neue Gruppe eine fremde Übung mit.
+    const used = new Set(s.blocks.map(letterOf))
+    const keep = prevL && (supersetGroups(s.blocks).has(index - 1) || s.blocks.every((p, i) => i === index - 1 || i === index || letterOf(p) !== prevL))
+    const letter = keep ? prevL : SUPERSET_LETTERS.find((l) => !used.has(l))
     if (!letter) return { ok: false, error: 'no_letter' }
     // Ein bestehender Supersatz nach unten kommt mit, statt auseinanderzufallen.
     const own = supersetGroups(s.blocks).get(index)

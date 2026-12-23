@@ -1,4 +1,5 @@
 import { studentT975 as tQ } from '../src/domain/studentT'
+import { studentT975At } from '../src/domain/studentT'
 import { parseWorkoutExport } from '../src/domain/workoutImport'
 import { e1rmReliable, exerciseSummary } from '../src/domain/training'
 import { CURRENT_SCHEMA_VERSION, MIGRATIONS, emptyData, parseStoredData, workoutSetSchema } from '../src/lib/store/schema'
@@ -884,10 +885,11 @@ test.describe('Lauf', () => {
     const best = Math.max(vdot(5000, 20), vdot(10000, 2500 / 60))
     near(rm.currentVdot(acts, TODAY)?.vdot, best, 1e-9)
     const p = rm.predictions(acts, TODAY)!
-    const base = acts[4] // längstes «Rennen»
+    const base = acts[4] // jüngstes «Rennen» der 150 Tage
+    const baseVdot = vdot(10000, 2500 / 60)
     expect(p.baseRaceId).toBe(base.id)
     for (const x of p.list) {
-      near(x.vdotTime, timeFor(best, x.distanceM), 1)
+      near(x.vdotTime, timeFor(baseVdot, x.distanceM), 1)
       const rt = Math.round(2500 * (x.distanceM / 10000) ** 1.06)
       near(x.riegelTime, rt, 0)
       near(x.low, Math.min(rt, x.vdotTime), 0)
@@ -905,8 +907,7 @@ test.describe('Lauf', () => {
     expect(rm.predictions([], TODAY)).toBeNull()
   })
 
-  test('C-25 Mangel: Riegel-Ende der Spanne stammt aus einem anderen, bis zu 365 Tage alten Lauf', () => {
-    test.fail(true, 'Mangel M-C14: angezeigt wird nur der «stärkste Lauf», gerechnet wird mit zwei Läufen')
+  test('C-25 Riegel-Ende der Spanne stammt aus demselben Lauf wie das VDOT-Ende', () => {
     const recent = act(add(TODAY, -10), { distanceM: 5000, movingS: 1200 })
     const old = act(add(TODAY, -200), { distanceM: 10000, movingS: 2550 })
     const p = rm.predictions([recent, old], TODAY)!
@@ -2137,7 +2138,8 @@ test.describe('Bewegung', () => {
       const se2 = (v: number[]) => sum(v.map((x) => (x - avg(v)) ** 2)) / (v.length - 1) / v.length
       const got = compareSections(a, b, 2)!
       near(got.diff, avg(b) - avg(a), 1e-9)
-      near(got.threshold, Math.max(2, 1.96 * Math.sqrt(se2(a) + se2(b))), 1e-9)
+      const df = (se2(a) + se2(b)) ** 2 / (se2(a) ** 2 / (a.length - 1) + se2(b) ** 2 / (b.length - 1))
+      near(got.threshold, Math.max(2, studentT975At(df) * Math.sqrt(se2(a) + se2(b))), 1e-9)
     }
     expect(compareSections([1, 2], [1, 2, 3])).toBeNull()
     const prof = (value: number, band: number): Any => ({ metrics: new Proxy({}, { get: (_t, m) => (m === 'cadence' ? { shown: true, value, band, unit: 'spm' } : { shown: false }) }) })

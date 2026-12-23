@@ -49,7 +49,7 @@ export function weekReview(
   const priorMean = weekKnown ? fullLoadMean(trusted, shift(from, -1), 28) : null
   const previousWeeklyMean = priorMean == null ? null : Math.round(priorMean * 70) / 10
 
-  const inWindow = input.results.filter((r) => r.score != null && r.performedAt.slice(0, 10) >= from && r.performedAt.slice(0, 10) <= to)
+  const inWindow = input.results.filter((r) => r.score != null && localDay(new Date(r.performedAt)) >= from && localDay(new Date(r.performedAt)) <= to)
   const wins = inWindow
     .map((r) => ({ slug: r.testSlug, report: changeReport(input.results, r) }))
     .filter((c) => c.report.verdict === 'better')

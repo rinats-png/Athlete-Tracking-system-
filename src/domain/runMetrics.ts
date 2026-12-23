@@ -144,28 +144,32 @@ export function raceActivities(acts: StoredActivity[], today: string): StoredAct
 export interface RacePrediction {
   key: RaceKey
   distanceM: number
-  /** Zeit aus dem aktuellen VDOT, Sekunden. */
+  /** Zeit aus dem VDOT dieses Laufs, Sekunden. */
   vdotTime: number
-  /** Zeit nach Riegel aus dem längsten Rennen, Sekunden; null ohne Rennen. */
+  /** Zeit nach Riegel aus demselben Lauf, Sekunden. */
   riegelTime: number | null
   /** Die Spanne aus beiden. */
   low: number
   high: number
 }
 
+/** Grundlage beider Enden der Spanne: das jüngste Rennen der letzten 150 Tage, sonst der stärkste Lauf. */
 export function predictions(acts: StoredActivity[], today: string, exponent: number = RIEGEL_EXPONENTS.unknown): { vdot: VdotEvidence; list: RacePrediction[]; baseRaceId: string | null } | null {
-  const vdot = currentVdot(acts, today)
-  if (!vdot) return null
-  const races = raceActivities(acts, today)
-  const base = races.reduce<StoredActivity | null>((b, a) => (b == null || (a.distanceM ?? 0) > (b.distanceM ?? 0) ? a : b), null)
+  const best = currentVdot(acts, today)
+  if (!best) return null
+  const race = raceActivities(acts, today)
+    .filter((a) => diffDays(today, a.day) < 150)
+    .reduce<StoredActivity | null>((b, a) => (b == null || a.day > b.day || (a.day === b.day && activityVdot(a)! > activityVdot(b)!) ? a : b), null)
+  const base = race ?? acts.find((a) => a.id === best.activityId)!
+  const vdot: VdotEvidence = { vdot: activityVdot(base)!, activityId: base.id, day: base.day, distanceM: base.distanceM! }
   const list = (Object.keys(RACE_DISTANCES) as RaceKey[]).map((key) => {
     const d = RACE_DISTANCES[key]
     const vt = timeForVdot(vdot.vdot, d)
-    const rt = base && seconds(base) ? riegel(seconds(base)!, base.distanceM!, d, exponent) : null
+    const rt = seconds(base) ? riegel(seconds(base)!, base.distanceM!, d, exponent) : null
     const both = [vt, rt].filter((x): x is number => x != null)
     return { key, distanceM: d, vdotTime: vt, riegelTime: rt, low: Math.min(...both), high: Math.max(...both) }
   })
-  return { vdot, list, baseRaceId: base?.id ?? null }
+  return { vdot, list, baseRaceId: race?.id ?? null }
 }
 
 export type RaceOutlook = 'ambitious' | 'realistic' | 'safe'
