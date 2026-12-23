@@ -14,9 +14,13 @@ Mitgeprüft, weil es zum Verhältnis gehört: load_monotony und die Zunahme («A
 |---|---|---|
 | Voller Massstab: Paket 1, Paket 2, dieses Paket samt load_monotony | 32 | 11 + 10 + 11 |
 | Noch nie geprüft | 12 | cs_see_m, mas_kmh, vo2max_ift_ml_kg_min, ruffier_index, dickson_index, stair_power_w, rsi_m_s, bosco_power_w_per_kg, pmax_w_per_kg_fv, speed_reserve_ratio, eccentric_utilization_ratio, cs_intensity_domains |
-| Nur in Runde 1 geprüft, ohne die 8 Sprachen und am alten Stand | 8 | one_rm_kg, fight_endurance_score, fatigue_index_percent, load_spike, durability_retention_pct, fuel_sport_carbs_g_per_kg, readiness_band, critical_speed_m_s |
+| Voll geprüft in GEGENPRUEFUNG-1.md (sechs Runden, zuletzt an f3a9d2cc, samt 8 Sprachen) | 8 | one_rm_kg, fight_endurance_score, fatigue_index_percent, load_spike, durability_retention_pct, fuel_sport_carbs_g_per_kg, readiness_band, critical_speed_m_s |
 
-Offen sind also **12, mit den alten Prüfungen 20**.
+Offen sind also **12**: 52 − 32 − 8 (load_monotony ist der 52. Schlüssel).
+
+Berichtigung: Hier stand zuerst, die acht Schlüssel seien nur in Runde 1 geprüft, offen seien also 20. Das war falsch. In diesem
+Arbeitsverzeichnis lag nur die erste Fassung von GEGENPRUEFUNG-1.md; die vollständige (ee77283d, «Letzte Prüfung der zehn Nummern»)
+führt sie über sechs Runden bis zur Freigabereife. Nicht erfasst war dort nur die zweite Rechnung in `runMetrics.ts`.
 
 ## 2. Ergebnis
 
