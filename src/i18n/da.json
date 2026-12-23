@@ -1023,10 +1023,6 @@
     "cardProfile": "Profil",
     "noVerdict": "Intet udsagn for {{count}} yderligere tests: det kræver mindst fem sammenlignelige målinger på forskellige dage."
   },
-  "orb": {
-    "alt": "Præstationsprofil som form: værdi {{score}}, fra {{rated}} af {{total}} akser med kildebelagt reference.",
-    "altNoScore": "Præstationsprofil som form. En sammenfatning kræver stadig flere kildebelagte akser."
-  },
   "actionOrb": {
     "open": "Åbn hurtige handlinger",
     "close": "Luk hurtige handlinger",

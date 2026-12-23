@@ -289,7 +289,7 @@ function BillingStatus() {
 
   if (!billing.enabled) {
     return (
-      <p role="status" className="mb-4 rounded-[var(--radius-sm)] border border-warning/35 bg-warning/10 px-3 py-2 text-[13px] leading-relaxed text-ink-secondary">
+      <p role="status" className="mb-4 rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2 text-[13px] leading-relaxed">
         {t('pricing.notYet')}
       </p>
     )
@@ -532,7 +532,7 @@ function EnquiryForm() {
     [track, organisation, athletes, coaches, note, locale],
   )
 
-  const field = 'w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 py-2 text-[16px]'
+  const field = 'min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 py-2 text-[16px]'
 
   return (
     <Panel className="mt-4">
@@ -613,11 +613,11 @@ function EnquiryForm() {
           />
         </label>
 
-        <p className="text-[12px] leading-relaxed text-ink-muted">
+        <p className="text-[13px] leading-snug text-ink-muted">
           {t('pricing.enquiryNoAthleteData')}
         </p>
 
-        <pre className="readout max-h-56 overflow-auto rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 py-2 text-[12px] leading-relaxed whitespace-pre-wrap">
+        <pre className="readout max-h-56 overflow-auto rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 py-2 text-[13px] leading-snug whitespace-pre-wrap">
           {text}
         </pre>
 

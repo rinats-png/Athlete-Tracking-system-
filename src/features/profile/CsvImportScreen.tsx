@@ -132,17 +132,17 @@ export function CsvImportScreen() {
           <PanelHeader title={t('csvImport.step2')} note={t('csvImport.step2Hint')} />
           <ul className="divide-y divide-line">
             {table.headers.map((header, index) => (
-              <li key={`${header}-${index}`} className="flex flex-wrap items-center gap-3 px-4 py-2.5">
-                <span className="min-w-0 flex-1 truncate text-[13px]">
+              <li key={`${header}-${index}`} className="grid gap-2 px-4 py-3 sm:grid-cols-2 sm:items-center">
+                <span className="min-w-0 text-[14px] font-medium [overflow-wrap:anywhere]">
                   {header || t('csvImport.unnamedColumn')}
-                  <span className="block text-[11px] text-ink-muted">
+                  <span className="block text-[13px] font-normal text-ink-secondary">
                     {table.rows[0]?.[index] ?? ''}
                   </span>
                 </span>
-                <label className="flex items-center gap-2">
+                <label className="block min-w-0">
                   <span className="sr-only">{t('csvImport.roleOf', { column: header })}</span>
                   <select
-                    className="min-h-11 rounded-[var(--radius-sm)] border border-line bg-surface-raised px-2 text-[13px]"
+                    className="h-12 w-full min-w-0 rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]"
                     value={
                       roles[index]?.kind === 'test'
                         ? (roles[index] as { slug: string }).slug
@@ -219,7 +219,7 @@ export function CsvImportScreen() {
                   </tbody>
                 </table>
                 {preview.rows.length > 8 && (
-                  <p className="mt-1 text-[11px] text-ink-muted">
+                  <p className="mt-1 text-[12px] text-ink-muted">
                     {t('csvImport.andMore', { count: preview.rows.length - 8 })}
                   </p>
                 )}

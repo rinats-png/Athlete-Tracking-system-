@@ -72,7 +72,7 @@ export function SymptomPanel() {
           )
         })}
         {used.length > 0 && <p className="mt-2 text-[12px] text-ink-muted">{t('health.symptoms.legend', { from: formatDate(days[0], locale), to: formatDate(days[days.length - 1], locale) })}</p>}
-        <p role="note" className="mt-3 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed text-ink-secondary" data-testid="symptom-safety">
+        <p role="note" className="mt-3 rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2 text-[13px] leading-snug" data-testid="symptom-safety">
           {t('health.symptoms.safety')}
         </p>
       </div>
@@ -85,7 +85,7 @@ function SymptomForm({ onDone }: { onDone: () => void }) {
   const { t } = useTranslation()
   const { health, updateHealth } = useAppData()
   const [day, setDay] = useState(localDay)
-  const existing = health.symptoms.find((s) => s.day === day)
+    const existing = health.symptoms.find((s) => s.day === day)
   const [touched, setTouched] = useState<Record<string, number | null>>({})
   const [noteInput, setNote] = useState<string | null>(null)
   const items = Object.fromEntries(
@@ -93,59 +93,59 @@ function SymptomForm({ onDone }: { onDone: () => void }) {
   )
   const note = noteInput ?? existing?.note ?? ''
 
-  const save = () => {
-    const at = new Date().toISOString()
-    const entry: StoredSymptomEntry = {
-      id: existing?.id ?? newId(),
-      day,
-      items: Object.entries(items).map(([key, severity]) => ({ key: key as (typeof SYMPTOM_KEYS)[number], severity })),
-      note: note.trim().slice(0, 400),
-      createdAt: existing?.createdAt ?? at,
-      updatedAt: at,
+    const save = () => {
+      const at = new Date().toISOString()
+      const entry: StoredSymptomEntry = {
+        id: existing?.id ?? newId(),
+        day,
+        items: Object.entries(items).map(([key, severity]) => ({ key: key as (typeof SYMPTOM_KEYS)[number], severity })),
+        note: note.trim().slice(0, 400),
+        createdAt: existing?.createdAt ?? at,
+        updatedAt: at,
+      }
+      updateHealth((h) => ({ ...h, symptoms: [...h.symptoms.filter((s) => s.id !== entry.id), entry] }))
+      onDone()
     }
-    updateHealth((h) => ({ ...h, symptoms: [...h.symptoms.filter((s) => s.id !== entry.id), entry] }))
-    onDone()
-  }
 
-  return (
-    <div className="mb-3 border border-dashed border-line-strong p-3" data-testid="symptom-form">
-      <label className="block text-[13px]">
-        <span className="label-tag">{t('health.day')}</span>
-        <input type="date" value={day} onChange={(e) => setDay(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
-      </label>
-      <p className="mt-3 text-[12px] text-ink-muted">{t('health.symptoms.scale')}</p>
-      <div className="mt-2 space-y-2">
-        {SYMPTOM_KEYS.map((key) => (
-          <div key={key} className="flex flex-wrap items-center gap-2" role="group" aria-label={t(`health.symptomNames.${key}`)}>
-            <span className="min-w-[10rem] text-[13px]">{t(`health.symptomNames.${key}`)}</span>
-            {[0, 1, 2, 3].map((v) => (
-              <button
-                key={v}
-                type="button"
-                aria-pressed={items[key] === v}
+    return (
+      <div className="mb-3 border border-dashed border-line-strong p-3" data-testid="symptom-form">
+        <label className="block text-[13px]">
+          <span className="label-tag">{t('health.day')}</span>
+          <input type="date" value={day} onChange={(e) => setDay(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
+        </label>
+        <p className="mt-3 text-[12px] text-ink-muted">{t('health.symptoms.scale')}</p>
+        <div className="mt-2 space-y-2">
+          {SYMPTOM_KEYS.map((key) => (
+            <div key={key} className="flex flex-wrap items-center gap-2" role="group" aria-label={t(`health.symptomNames.${key}`)}>
+              <span className="min-w-[10rem] text-[13px]">{t(`health.symptomNames.${key}`)}</span>
+              {[0, 1, 2, 3].map((v) => (
+                <button
+                  key={v}
+                  type="button"
+                  aria-pressed={items[key] === v}
                 onClick={() => setTouched((cur) => ({ ...cur, [key]: items[key] === v ? null : v }))}
-                className={cn('readout min-h-11 w-11 rounded-pill border text-[13px]', items[key] === v ? 'border-accent bg-accent text-accent-ink' : 'border-line text-ink-muted')}
-              >
-                {v}
-              </button>
-            ))}
-          </div>
-        ))}
-      </div>
-      <label className="mt-3 block text-[13px]">
-        <span className="label-tag">{t('health.note')}</span>
-        <input value={note} onChange={(e) => setNote(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
-      </label>
-      <div className="mt-3 flex gap-2">
+                  className={cn('readout min-h-11 w-11 rounded-pill border text-[13px]', items[key] === v ? 'border-accent bg-accent text-accent-ink' : 'border-line text-ink-muted')}
+                >
+                  {v}
+                </button>
+              ))}
+            </div>
+          ))}
+        </div>
+        <label className="mt-3 block text-[13px]">
+          <span className="label-tag">{t('health.note')}</span>
+          <input value={note} onChange={(e) => setNote(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
+        </label>
+        <div className="mt-3 flex gap-2">
         <Button type="button" variant="primary" size="sm" onClick={save} disabled={!day}>
-          {t('actions.save')}
-        </Button>
-        <Button type="button" variant="ghost" size="sm" onClick={onDone}>
-          {t('actions.cancel')}
-        </Button>
+            {t('actions.save')}
+          </Button>
+          <Button type="button" variant="ghost" size="sm" onClick={onDone}>
+            {t('actions.cancel')}
+          </Button>
+        </div>
       </div>
-    </div>
-  )
+    )
 }
 
 /**
@@ -186,7 +186,7 @@ export function CyclePanel() {
       <div className="px-4 py-3">
         <label className="block text-[13px]">
           <span className="label-tag">{t('health.day')}</span>
-          <input type="date" value={day} onChange={(e) => setDay(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+          <input type="date" value={day} onChange={(e) => setDay(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
         </label>
         <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={t('health.cycle.phase')}>
           {CYCLE_PHASES.map((p) => (
@@ -202,7 +202,7 @@ export function CyclePanel() {
           ))}
         </div>
         <TapScale className="mt-3" label={t('health.cycle.bleeding')} value={entry?.bleeding ?? null} onChange={(v) => set({ bleeding: v })} min={0} max={3} lowLabel={t('health.cycle.bleedingNone')} highLabel={t('health.cycle.bleedingStrong')} />
-        <p className="mt-3 text-[12px] leading-relaxed text-ink-muted">{t('health.cycle.noForecast')}</p>
+        <p className="mt-3 text-[13px] leading-snug text-ink-muted">{t('health.cycle.noForecast')}</p>
         {recent.length > 0 && (
           <ul className="mt-2 space-y-1 text-[12px] text-ink-secondary">
             {recent.map((c) => (
@@ -249,11 +249,11 @@ export function SelfImagePanel() {
       <div className="px-4 py-3">
         <label className="block text-[13px]">
           <span className="label-tag">{t('health.day')}</span>
-          <input type="date" value={day} onChange={(e) => setDay(e.target.value)} className="mt-1 min-h-11 w-full border border-line bg-surface-sunken px-3 text-[16px]" />
+          <input type="date" value={day} onChange={(e) => setDay(e.target.value)} className="mt-1 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]" />
         </label>
         <TapScale className="mt-3" label={t('health.selfImage.bodyImage')} value={entry?.bodyImage ?? null} onChange={(v) => set({ bodyImage: v })} min={1} max={10} />
         <TapScale className="mt-3" label={t('health.selfImage.libido')} value={entry?.libido ?? null} onChange={(v) => set({ libido: v })} min={1} max={10} />
-        <p className="mt-3 text-[12px] leading-relaxed text-ink-muted">{t('health.selfImage.noJudgement')}</p>
+        <p className="mt-3 text-[13px] leading-snug text-ink-muted">{t('health.selfImage.noJudgement')}</p>
         {recent.length > 0 && (
           <ul className="mt-2 space-y-1 text-[12px] text-ink-secondary">
             {recent.map((s) => (

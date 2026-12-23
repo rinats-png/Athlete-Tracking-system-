@@ -131,7 +131,7 @@ function Dashboard() {
       </div>
 
       {error && (
-        <p role="alert" className="rounded-[var(--radius-sm)] border border-warning/35 bg-warning/10 px-3 py-2 text-[13px]">
+        <p role="alert" className="rounded-[14px] bg-[var(--k-tone-note)] text-[var(--k-tone-note-ink)] px-3 py-2 text-[13px]">
           Laden fehlgeschlagen: {error}
         </p>
       )}
@@ -169,7 +169,7 @@ function Metric({ label, value, hint }: { label: string; value: number | undefin
       <div className="px-4 py-3">
         <p className="label-tag">{label}</p>
         <p className="readout mt-1 text-[28px] leading-none tabular-nums">{value == null ? '—' : nf.format(value)}</p>
-        {hint && <p className="mt-1 text-[11px] text-ink-muted">{hint}</p>}
+        {hint && <p className="mt-1 text-[12px] text-ink-muted">{hint}</p>}
       </div>
     </Panel>
   )
@@ -187,7 +187,7 @@ function Bars({ rows }: { rows: { label: string; value: number; note?: string }[
             <span className="font-mono text-[12px]">{r.label}</span>
             <span className="tabular-nums">
               {nf.format(r.value)}
-              {r.note && <span className="ml-2 text-[11px] text-ink-muted">{r.note}</span>}
+              {r.note && <span className="ml-2 text-[12px] text-ink-muted">{r.note}</span>}
             </span>
           </div>
           <div className="mt-1 h-2 w-full overflow-hidden rounded-pill bg-surface-sunken">
@@ -209,7 +209,7 @@ function RetentionPanel({ retention }: { retention: Retention | null }) {
         ) : (
           <>
             <span className="readout text-[18px]">{pct(returned / eligible)}</span>
-            <span className="ml-2 text-[11px] text-ink-muted">
+            <span className="ml-2 text-[12px] text-ink-muted">
               {nf.format(returned)} von {nf.format(eligible)}
             </span>
           </>
@@ -233,7 +233,7 @@ function RetentionPanel({ retention }: { retention: Retention | null }) {
             {row('Nach mindestens 30 Tagen', retention.returned_30d, retention.eligible_30d)}
           </ul>
         )}
-        <p className="mt-1 pb-2 text-[11px] leading-relaxed text-ink-muted">
+        <p className="mt-1 pb-2 text-[13px] leading-snug text-ink-muted">
           Gezählt wird nur, wer alt genug ist: Eine Person von gestern kann noch nicht nach 7 Tagen wiedergekommen sein.
         </p>
       </div>
@@ -250,7 +250,7 @@ function PagesPanel({ pages }: { pages: PageRow[] }) {
           <p className="text-[13px] text-ink-muted">Noch keine Seitenaufrufe im Zeitraum.</p>
         ) : (
           <table className="w-full text-left text-[13px]">
-            <thead className="text-[11px] text-ink-muted">
+            <thead className="text-[12px] text-ink-muted">
               <tr>
                 <th className="py-1 pr-3 font-normal">Seite</th>
                 <th className="py-1 pr-3 text-right font-normal">Aufrufe</th>
@@ -362,9 +362,9 @@ function FunnelPanel({ range, names }: { range: Range; names: string[] }) {
                   </span>
                   <span className="tabular-nums">
                     <span className="readout text-[16px]">{nf.format(s.people)}</span>
-                    <span className="ml-2 text-[11px] text-ink-muted">{pct(s.ofStart)} vom Start</span>
+                    <span className="ml-2 text-[12px] text-ink-muted">{pct(s.ofStart)} vom Start</span>
                     {s.fromPrevious != null && (
-                      <span className="ml-2 text-[11px] text-ink-muted">
+                      <span className="ml-2 text-[12px] text-ink-muted">
                         · {pct(s.fromPrevious)} vom vorigen, {pct(1 - s.fromPrevious)} Abfall
                       </span>
                     )}
@@ -414,7 +414,7 @@ function LogPanel({ range }: { range: Range }) {
           <p className="text-[13px] text-ink-muted">Noch keine Ereignisse im Zeitraum.</p>
         ) : (
           <table className="w-full text-left text-[12px]">
-            <thead className="text-[11px] text-ink-muted">
+            <thead className="text-[12px] text-ink-muted">
               <tr>
                 <th className="py-1 pr-3 font-normal">Zeit</th>
                 <th className="py-1 pr-3 font-normal">Ereignis</th>

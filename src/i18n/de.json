@@ -1023,10 +1023,6 @@
     "cardProfile": "Profil",
     "noVerdict": "Bei {{count}} weiteren Tests keine Aussage: Dafür braucht es mindestens fünf vergleichbare Messungen an verschiedenen Tagen."
   },
-  "orb": {
-    "alt": "Leistungsprofil als Form: Wert {{score}}, aus {{rated}} von {{total}} Achsen mit belegter Referenz.",
-    "altNoScore": "Leistungsprofil als Form. Für eine Zusammenfassung fehlen noch belegte Achsen."
-  },
   "actionOrb": {
     "open": "Schnellaktionen öffnen",
     "close": "Schnellaktionen schliessen",

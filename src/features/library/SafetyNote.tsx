@@ -13,7 +13,7 @@ export function SafetyNote({ ids, own, testId = 'safety-note', className }: { id
   const found = new Set<SafetyKind>(ids.flatMap((id) => safetyCautions(id, own)))
   if (found.size === 0) return null
   return (
-    <div data-testid={testId} className={cn('border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px]', className)}>
+    <div data-testid={testId} className={cn('rounded-[14px] bg-[var(--k-tone-note)] px-3 py-2 text-[13px] text-[var(--k-tone-note-ink)]', className)}>
       <p className="mb-1 flex items-center gap-2 font-semibold"><ShieldAlert size={16} aria-hidden className="shrink-0 text-warning" />{t('lib.safetyTitle')}</p>
       <ul className="space-y-1 text-ink-secondary">{SAFETY_KINDS.filter((k) => found.has(k)).map((k) => <li key={k} data-caution={k}>{t(`lib.caution.${k}`)}</li>)}</ul>
       <p className="mt-1 text-[12px] text-ink-muted">{t('lib.safetyRule')}</p>
@@ -27,8 +27,8 @@ export function SafetyTags({ id, own, pregnancy = true }: { id: string | null | 
   const kinds = safetyCautions(id, own).filter((k) => pregnancy || k !== 'pregnancy')
   if (!id || kinds.length === 0) return null
   return (
-    <span data-testid={`safety-tags-${id}`} className="inline-flex flex-wrap gap-1.5 text-[11px]">
-      {kinds.map((k) => <span key={k} className="rounded-pill bg-warning/15 px-2 py-0.5 text-warning">{t(`lib.cautionShort.${k}`)}</span>)}
+    <span data-testid={`safety-tags-${id}`} className="inline-flex max-w-full flex-wrap gap-1.5 text-[12px]">
+      {kinds.map((k) => <span key={k} className="max-w-full hyphens-auto rounded-pill bg-[var(--k-tone-note)] px-2 py-0.5 text-[var(--k-tone-note-ink)]">{t(`lib.cautionShort.${k}`)}</span>)}
     </span>
   )
 }

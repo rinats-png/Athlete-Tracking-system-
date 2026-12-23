@@ -91,6 +91,9 @@ export function Timer({ seconds, phases, locked = false }: { seconds: number; ph
   }, [seconds])
 
   const done = remaining <= 0
+  // Ansage für Bildschirmleser: nur an wenigen Marken und am Ende.
+  const whole = Math.ceil(remaining)
+  const mark = [0, 1, 2, 3, 10, 30, 60].find((m) => whole <= m && m < seconds)
   const phase = phases ? phaseAt(phases, seconds - remaining) : null
 
   // Wird die Bestätigung zurückgenommen, hält die Uhr an.
@@ -142,7 +145,8 @@ export function Timer({ seconds, phases, locked = false }: { seconds: number; ph
           />
         </svg>
         <output
-          aria-live="polite"
+          // Nicht jede Sekunde vorlesen; Ansagen macht das Statusfeld darunter.
+          aria-live="off"
           className={
             'readout absolute inset-0 flex items-center justify-center text-[46px] leading-none font-semibold tabular-nums ' +
             (done ? 'text-accent-text' : '')
@@ -151,6 +155,7 @@ export function Timer({ seconds, phases, locked = false }: { seconds: number; ph
           {formatDuration(Math.ceil(remaining))}
         </output>
       </div>
+      <span className="sr-only" role="timer" aria-live="assertive" data-testid="timer-announce">{running || done ? (mark != null ? formatDuration(mark) : '') : ''}</span>
       {phase && (
         <p className="text-[15px] font-semibold" data-testid="timer-phase" data-rest={phase.rest}>
           <span role="status">{phase.rest ? t('tests.phaseRest') : t('tests.phaseSet', { n: phase.set, of: phase.sets })}</span>

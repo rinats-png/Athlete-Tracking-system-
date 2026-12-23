@@ -49,7 +49,7 @@ export function BetweenTestsPanel({
         <p className="mt-0.5 text-[12px] text-ink-muted">
           {latest ? t('between.last', { date: formatDate(latest.observedAt, locale) }) : t('between.none')}
         </p>
-        <p className="mt-2 text-[12px] leading-relaxed text-ink-secondary">{t('between.why')}</p>
+        <p className="mt-2 text-[13px] leading-snug text-ink-secondary">{t('between.why')}</p>
         <Button asChild variant="outline" size="sm" className="mt-3">
           <Link to="/beobachtung">
             {t('between.add')}

@@ -12,7 +12,6 @@ import { TapScale } from '@/components/ui/TapScale'
 import { RangeField } from '@/components/ui/RangeField'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { StatTile } from '@/components/ui/StatTile'
-import { KydonCurve } from '@/components/kydon/KydonFormen'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { AREA_IMAGES } from '@/data/visuals'
 import { useLocale } from '@/features/shared/useLocale'
@@ -155,14 +154,13 @@ export function DiaryScreen() {
 
       {/* --- Der Tag -------------------------------------------------- */}
       <Panel float className="mb-4 overflow-hidden">
-        {/* Datum als feste Orientierung: groß, mit leiser Welle; darunter die Eingaben in ruhigen Gruppen. */}
+        {/* Datum als feste Orientierung: groß; darunter die Eingaben in ruhigen Gruppen. */}
         <div className="relative isolate flex items-center justify-between gap-2 border-b border-line px-2 pt-3 pb-4">
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[70%]"><KydonCurve type="exercise" /></div>
           <Button variant="ghost" size="icon" aria-label={t('diary.prevDay')} onClick={() => setDay(shift(day, -1))}>
             <ChevronLeft size={18} aria-hidden />
           </Button>
           <div className="text-center" data-testid="diary-day">
-            <p className="text-[24px] leading-tight font-semibold text-ink">
+            <p className="text-[21px] leading-tight font-bold tracking-[-0.02em] text-ink">
               {day === today ? t('diary.today') : day === shift(today, -1) ? t('diary.yesterday') : formatDate(`${day}T12:00:00Z`, locale)}
             </p>
             {(day === today || day === shift(today, -1)) && <p className="readout text-[13px] text-ink-secondary">{formatDate(`${day}T12:00:00Z`, locale)}</p>}
@@ -185,7 +183,7 @@ export function DiaryScreen() {
 
         <div className="grid gap-4 px-4 py-4 sm:grid-cols-2">
           {/* Die betonte Frage des Tages: wie ist die Energie? Eigene ruhige Fläche, volle Breite. */}
-          <div className="rounded-[var(--radius-md)] border border-glass-border bg-glass-strong p-4 shadow-[inset_0_1px_0_var(--glass-edge)] sm:col-span-2" data-testid="diary-focus">
+          <div className="sm:col-span-2" data-testid="diary-focus">
             <TapScale
               label={t('diary.fields.energy')}
               value={entry?.energy ?? null}
@@ -271,7 +269,7 @@ export function DiaryScreen() {
                 aria-label={t('diary.fields.note')}
                 value={entry?.note ?? ''}
                 onChange={(e) => patch({ note: e.target.value })}
-                className="mt-1.5 min-h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-3 text-[16px]"
+                className="mt-1.5 min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[16px]"
               />
             </label>
           )}
@@ -309,11 +307,11 @@ export function DiaryScreen() {
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="h-8 w-8"
+                    className="-my-1 size-11 shrink-0"
                     aria-label={`${t('diary.sessions.remove')}: ${t(`diary.sessions.kinds.${s.kind}`)} ${s.durationMin} min`}
                     onClick={() => removeSession(s.id)}
                   >
-                    <Trash2 size={13} aria-hidden />
+                    <Trash2 size={16} aria-hidden />
                   </Button>
                 </li>
               ))}
@@ -321,7 +319,7 @@ export function DiaryScreen() {
           )}
 
           {adding ? (
-            <div className="mt-3 grid gap-4 border border-line bg-surface-sunken p-3 sm:grid-cols-2">
+            <div className="mt-3 grid gap-4 rounded-[18px] bg-surface-sunken p-4 sm:grid-cols-2">
               <SegmentedControl
                 label={t('diary.sessions.kind')}
                 value={kind}
@@ -357,7 +355,7 @@ export function DiaryScreen() {
                     type="button"
                     aria-expanded={fuelOpen}
                     onClick={() => setFuelOpen((o) => !o)}
-                    className="text-[12px] text-accent-text underline-offset-2 hover:underline"
+                    className="inline-flex min-h-11 items-center text-[14px] font-medium text-accent-text underline-offset-2 hover:underline"
                   >
                     {fuelOpen ? t('fueling.form.hide') : t('fueling.form.show')}
                   </button>
@@ -387,12 +385,12 @@ export function DiaryScreen() {
                         highLabel={t('fueling.form.feelHigh')}
                         className="sm:col-span-2"
                       />
-                      <p className="text-[11px] text-ink-muted sm:col-span-2">{t('fueling.form.why')}</p>
+                      <p className="text-[12px] text-ink-muted sm:col-span-2">{t('fueling.form.why')}</p>
                     </div>
                   )}
                 </div>
               )}
-              <div className="flex gap-2 sm:col-span-2">
+              <div className="flex flex-wrap gap-2 sm:col-span-2">
                 <Button variant="primary" size="sm" disabled={rpe == null} onClick={addSession}>
                   <Plus size={14} aria-hidden />
                   {t('diary.sessions.add')}
@@ -467,7 +465,7 @@ export function DiaryScreen() {
       {/* --- Kennzahlen ------------------------------------------------ */}
       <Panel>
         <PanelHeader title={t('diary.stats.title')} note={t('diary.stats.why')} />
-        <div className="grid grid-cols-2 divide-x divide-y divide-line sm:grid-cols-4 sm:divide-y-0">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8em),1fr))] divide-x divide-y divide-line sm:grid-cols-4 sm:divide-y-0">
           <StatTile
             label={t('diary.stats.weight7')}
             value={formatNumber(weight7.mean, locale, 1)}
@@ -498,11 +496,11 @@ export function DiaryScreen() {
           />
         </div>
         {rest > 0 && (
-          <p className="border-t border-line px-4 py-3 text-[12px] leading-relaxed text-ink-secondary" data-testid="load-rest-days">
+          <p className="border-t border-line px-4 py-3 text-[13px] leading-snug text-ink-secondary" data-testid="load-rest-days">
             {t('load.restDays', { weeks: 4, list: restList(restedDays, locale) })}
           </p>
         )}
-        <p className="border-t border-line px-4 py-3 text-[12px] leading-relaxed text-ink-muted">
+        <p className="border-t border-line px-4 py-3 text-[13px] leading-snug text-ink-muted">
           {t('diary.stats.completeness', { pct: Math.round(full * 100) })} · {t('diary.stats.noJudgement')}
         </p>
         <div className="border-t border-line px-4 py-3">

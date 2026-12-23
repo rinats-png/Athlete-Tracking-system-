@@ -109,9 +109,9 @@ export function GaitResult({ ev, report, profile, previous, speedKmh, onSpeed, s
 
       {/* Wie in der gespeicherten Liste: das Verfahren ist nicht gegen eine Referenz geprüft. */}
       <p className="-mb-2 flex flex-wrap gap-1.5">
-        <span className="rounded-pill bg-warning/10 px-2 py-0.5 text-[11px] font-semibold text-warning" data-testid="gait-unvalidated">{t('motionLog.unvalidated')}</span>
+        <span className="rounded-pill bg-[var(--k-tone-note)] px-2 py-0.5 text-[12px] font-semibold text-[var(--k-tone-note-ink)]" data-testid="gait-unvalidated">{t('motionLog.unvalidated')}</span>
         {ev.source === 'synthetic' && (
-          <span className="rounded-pill bg-surface-sunken px-2 py-0.5 text-[11px] font-semibold text-ink-secondary" data-testid="gait-synthetic">{t('gait.demo.badge')}</span>
+          <span className="rounded-pill bg-surface-sunken px-2 py-0.5 text-[12px] font-semibold text-ink-secondary" data-testid="gait-synthetic">{t('gait.demo.badge')}</span>
         )}
       </p>
 
@@ -252,10 +252,10 @@ export function GaitResult({ ev, report, profile, previous, speedKmh, onSpeed, s
             <Disclosure title={t('gait.video.band')} testId="gait-band">
               {Number.isFinite(ev.side.band.noisePx) ? (
                 <>
-                  <p className="text-[13px] leading-relaxed text-ink-secondary">
-                    {t('gait.video.bandText', { runs: ev.side.band.runs, found: ev.side.band.found, expected: ev.side.band.expected, noise: n1(ev.side.band.noisePx), fps: n0(ev.side.band.frameRate) })}
-                  </p>
-                  <p className="mt-2 text-[13px] leading-relaxed text-ink-secondary">{t('gait.video.bandConditions', { missing: n0(100 * (ev.side.band.conditions?.dropShare ?? 0)), uncertain: n0(100 * (ev.side.band.conditions?.lowVisShare ?? 0)) })}</p>
+              <p className="text-[13px] leading-relaxed text-ink-secondary">
+                {t('gait.video.bandText', { runs: ev.side.band.runs, found: ev.side.band.found, expected: ev.side.band.expected, noise: n1(ev.side.band.noisePx), fps: n0(ev.side.band.frameRate) })}
+              </p>
+              <p className="mt-2 text-[13px] leading-relaxed text-ink-secondary">{t('gait.video.bandConditions', { missing: n0(100 * (ev.side.band.conditions?.dropShare ?? 0)), uncertain: n0(100 * (ev.side.band.conditions?.lowVisShare ?? 0)) })}</p>
                 </>
               ) : (
                 <p className="text-[13px] leading-relaxed text-ink-secondary">{t('gait.video.noBand')}</p>

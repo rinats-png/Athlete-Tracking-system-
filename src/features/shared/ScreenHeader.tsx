@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { NEUTRAL_IMAGE, pictureProps } from '@/data/exerciseImages'
 import { useTranslation } from 'react-i18next'
+import { Umbruch } from '@/components/ui/Umbruch'
 import { Info } from 'lucide-react'
 import { Sheet, SheetText } from '@/components/ui/Sheet'
 import { cn } from '@/lib/utils'
@@ -39,11 +40,11 @@ export function ScreenHeader({
   return (
     <header className={cn('mb-5 flex flex-wrap items-center justify-between gap-3', className)} data-testid={image ? 'screen-hero' : undefined}>
       {art}
-      {image && <img {...pictureProps(image, 56)} alt="" decoding="async" className="size-14 shrink-0 rounded-[var(--radius-md)] bg-surface-sunken object-cover shadow-[var(--elev-1)]" data-testid="screen-thumb" />}
-      <div className="min-w-0 flex-1">
+      {image && <img {...pictureProps(image, 56)} alt="" decoding="async" className="size-[56px] shrink-0 rounded-[var(--radius-md)] bg-surface-sunken object-cover shadow-[var(--elev-1)]" data-testid="screen-thumb" />}
+      <div className="min-w-0 flex-[1_1_8rem]">
         <span className="eyebrow block">{eyebrow}</span>
         <div className="flex items-center gap-1">
-          <h1 className="min-w-0 hyphens-auto [overflow-wrap:anywhere] font-display text-[32px] leading-[1.12] font-bold sm:text-[40px]">{title}</h1>
+          <h1 className="min-w-0 hyphens-auto [overflow-wrap:anywhere] font-display text-[32px] leading-[1.12] font-bold sm:text-[40px]"><Umbruch text={title} /></h1>
           {intro && (
             <button
               type="button"
@@ -52,7 +53,7 @@ export function ScreenHeader({
               aria-label={t('look.info')}
               onClick={() => setOpen(true)}
               data-testid="header-info"
-              className={cn('-my-2 inline-flex size-11 shrink-0 items-center justify-center rounded-pill', open ? 'text-accent-text' : 'text-ink-muted')}
+              className={cn('-my-2 inline-flex size-[44px] shrink-0 items-center justify-center rounded-pill', open ? 'text-accent-text' : 'text-ink-muted')}
             >
               <Info size={17} aria-hidden />
             </button>

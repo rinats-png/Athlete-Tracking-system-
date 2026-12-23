@@ -71,7 +71,7 @@ export function BodyCompositionPanel({ locale }: { locale: AppLocale }) {
           }
         />
       </dl>
-      <p className="border-t border-line px-4 py-3 text-[12px] leading-relaxed text-ink-muted">
+      <p className="border-t border-line px-4 py-3 text-[13px] leading-snug text-ink-muted">
         {composition.bmi != null && (
           <>
             {t('profile.bmi')}: {formatNumber(composition.bmi, locale, 1)}.{' '}

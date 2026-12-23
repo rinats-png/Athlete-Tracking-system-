@@ -71,4 +71,22 @@ test.describe("Zeitvorgabe", () => {
     await page.getByRole("button", { name: /Zurücksetzen|Reset/ }).click();
     expect(await page.locator("output").first().innerText()).toBe("12:00");
   });
+
+  test("Bildschirmleser hören nicht jede Sekunde, sondern nur Marken und das Ende", async ({ page }) => {
+    await page.clock.install({ time: new Date("2026-06-01T10:00:00Z") });
+    await openGuest(page);
+    await page.goto("/tests/cooper_12min", { waitUntil: "domcontentloaded" });
+    await confirmEffort(page);
+    await page.getByRole("button", { name: /Start/ }).first().click();
+    const ansage = page.getByTestId("timer-announce");
+    await expect(page.locator("output").first()).toHaveAttribute("aria-live", "off");
+    await page.clock.runFor(5_000);
+    await expect(ansage).toHaveText("");
+    await page.clock.runFor(656_000);
+    await expect(ansage).toHaveText("1:00");
+    await page.clock.runFor(10_000);
+    await expect(ansage).toHaveText("1:00");
+    await page.clock.runFor(60_000);
+    await expect(ansage).toHaveText("0:00");
+  });
 });

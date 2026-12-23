@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { KydonCurve } from '@/components/kydon/KydonFormen'
 import { EvidenceDrawer } from '@/components/ui/EvidenceDrawer'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
@@ -114,7 +113,7 @@ function FuelNeedPanel({ day, weightKg, totals }: { day: string; weightKg: numbe
         </div>
       )}
       {!adult && <AgeProfileLink birthDate={data.profile.birthDate} />}
-      <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">
+      <p className="border-t border-line px-4 py-2 text-[13px] leading-snug text-ink-muted">
         {t('fueling.need.source')}
         {adult && ` ${t('fueling.need.proteinSource')}`}
       </p>
@@ -159,13 +158,13 @@ function SessionFuelingPanel({ day }: { day: string }) {
                 </span>
                 {f.carbsPerHour != null && <span className="readout tabular-nums">{t('fueling.sessions.perHour', { value: formatNumber(f.carbsPerHour, locale, 0) })}</span>}
               </div>
-              <p className={cn('mt-0.5 text-[11px]', f.belowBand ? 'text-warning' : 'text-ink-muted')}>
+              <p className={cn('mt-0.5 text-[12px]', f.belowBand ? 'text-warning' : 'text-ink-muted')}>
                 {bandText(t, f.band)}
                 {f.belowBand && ` · ${t('fueling.sessions.below')}`}
               </p>
-              {f.energyFeel != null && <p className="mt-0.5 text-[11px] text-ink-muted">{t('fueling.sessions.feel', { score: f.energyFeel })}</p>}
+              {f.energyFeel != null && <p className="mt-0.5 text-[12px] text-ink-muted">{t('fueling.sessions.feel', { score: f.energyFeel })}</p>}
               {(f.massLossPct != null || f.giScore != null) && (
-                <p className="mt-0.5 text-[11px] text-ink-muted">
+                <p className="mt-0.5 text-[12px] text-ink-muted">
                   {f.massLossPct != null &&
                     (f.massLossPct < 0 ? (
                       <span className="text-warning">
@@ -189,14 +188,14 @@ function SessionFuelingPanel({ day }: { day: string }) {
         </ul>
       )}
       {gainDay && (
-        <p role="note" className="border-t border-line px-4 py-2 text-[12px] leading-relaxed text-warning" data-testid="fuel-gain-warning">{t('fueling.sessions.gainWarning', { day: formatDate(`${gainDay}T12:00:00Z`, locale) })}</p>
+        <p role="note" className="border-t border-line bg-[var(--k-tone-note)] px-4 py-2.5 text-[13px] leading-snug text-[var(--k-tone-note-ink)]" data-testid="fuel-gain-warning">{t('fueling.sessions.gainWarning', { day: formatDate(`${gainDay}T12:00:00Z`, locale) })}</p>
       )}
       {rows.slice(0, 8).some((f) => f.basis) && (
         <p className="border-t border-line px-4 py-2">
           <BandBasis basis={{ ...rows.find((f) => f.basis)!.basis!, kydonFloor: rows.slice(0, 8).some((f) => f.basis?.kydonFloor) }} />
         </p>
       )}
-      <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">{t('fueling.sessions.source')}</p>
+      <p className="border-t border-line px-4 py-2 text-[13px] leading-snug text-ink-muted">{t('fueling.sessions.source')}</p>
     </Panel>
   )
 }
@@ -262,9 +261,9 @@ function WeightBandPanel({ day }: { day: string }) {
           </Button>
         )}
         {band && band.minPctWeek < -FAST_LOSS_PCT_WEEK && (
-          <p className="text-[12px] leading-relaxed text-warning sm:col-span-2" data-testid="weight-fast-loss">{t('fueling.weight.fastLoss')}</p>
+          <p className="text-[13px] leading-snug text-warning sm:col-span-2" data-testid="weight-fast-loss">{t('fueling.weight.fastLoss')}</p>
         )}
-        <p className="text-[11px] leading-relaxed text-ink-muted sm:col-span-2">{t('fueling.weight.note')}</p>
+        <p className="text-[13px] leading-snug text-ink-muted sm:col-span-2">{t('fueling.weight.note')}</p>
       </div>
     </Panel>
   )
@@ -291,7 +290,7 @@ function FuelRulePanel({ weightKg }: { weightKg: number | null }) {
         <p className="px-4 py-3 text-[13px] text-ink-secondary" data-testid="fuel-rule-none">
           {discipline ? t('fueling.rule.none') : t('fueling.rule.noDisciplineBody')}
         </p>
-        <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">{t('fueling.rule.scope')}</p>
+        <p className="border-t border-line px-4 py-2 text-[13px] leading-snug text-ink-muted">{t('fueling.rule.scope')}</p>
       </Panel>
     )
   }
@@ -304,14 +303,13 @@ function FuelRulePanel({ weightKg }: { weightKg: number | null }) {
   return (
     <Panel className="mb-4 overflow-hidden" data-testid="fuel-rule">
       {/* Blickfang der Seite: die Tagesspanne der Disziplin, Kohlenhydrate betont, Protein daneben (≈ 54 : 46). */}
-      <div className="relative isolate px-5 pt-4 pb-12">
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[46%]"><KydonCurve type="week" /></div>
-        <h2 className="text-[17px] font-semibold text-ink">{t('fueling.rule.title')}</h2>
+      <div className="px-4 pt-4 pb-4">
+        <h2 className="text-[17px] font-bold tracking-[-0.015em] text-ink">{t('fueling.rule.title')}</h2>
         <p className="text-[13.5px] text-ink-secondary">{pick(discipline.name, locale)}</p>
         <div className="mt-3 grid grid-cols-[minmax(0,1.17fr)_minmax(0,1fr)] gap-4">
           <div>
             <p className="flex items-center gap-2 text-[13px] text-ink-secondary"><span aria-hidden className="size-2.5 rounded-full bg-[var(--k-signal-note)]" />{t('nutrition.macros.carbs')}</p>
-            <p className="readout mt-1 text-[24px] leading-tight font-semibold text-ink">
+            <p className="readout mt-1 text-[28px] leading-tight font-bold tracking-[-0.02em] text-ink">
               {formatNumber(rule.carbsPerKg[0], locale, 0)}–{formatNumber(rule.carbsPerKg[1], locale, 0)} <span className="text-[13px] font-normal text-ink-secondary">g/kg</span>
             </p>
             {need && <p className="readout text-[14px] text-ink-secondary">{formatNumber(need.carbsG[0], locale, 0)}–{formatNumber(need.carbsG[1], locale, 0)} g</p>}
@@ -320,7 +318,7 @@ function FuelRulePanel({ weightKg }: { weightKg: number | null }) {
             <p className="flex items-center gap-2 text-[13px] text-ink-secondary"><span aria-hidden className="size-2.5 rounded-full bg-[var(--k-green)]" />{t('nutrition.macros.protein')}</p>
             {adult ? (
               <>
-                <p className="readout mt-1 text-[24px] leading-tight font-semibold text-ink">
+                <p className="readout mt-1 text-[28px] leading-tight font-bold tracking-[-0.02em] text-ink">
                   {rangeText(PROTEIN_BAND, locale, 1)} <span className="text-[13px] font-normal text-ink-secondary">g/kg</span>
                 </p>
                 {need?.proteinG && <p className="readout text-[14px] text-ink-secondary">{rangeText(need.proteinG, locale)} g</p>}
@@ -344,18 +342,18 @@ function FuelRulePanel({ weightKg }: { weightKg: number | null }) {
         <span className="label-tag">{t('fueling.rule.evidence.title')}</span>
         <div className="mt-1.5 flex flex-wrap gap-1.5">
           {badges.map((b) => (
-            <span key={b} className="rounded-pill border border-line px-2.5 py-0.5 text-[11px] text-ink-secondary">
+            <span key={b} className="rounded-pill border border-line px-2.5 py-0.5 text-[12px] text-ink-secondary">
               {b}
             </span>
           ))}
         </div>
-        <ul className="mt-2 space-y-1 text-[11px] leading-relaxed text-ink-muted">
+        <ul className="mt-2 space-y-1 text-[13px] leading-snug text-ink-muted">
           {ev.sourceIds.map((id) => {
             const src = FUEL_SOURCES[id]
             return (
               <li key={id}>
                 {src.url ? (
-                  <a href={src.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-6 items-center underline underline-offset-2 hover:text-ink">
+                  <a href={src.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-2 hover:text-ink">
                     {src.citation}
                   </a>
                 ) : (
@@ -365,7 +363,7 @@ function FuelRulePanel({ weightKg }: { weightKg: number | null }) {
             )
           })}
         </ul>
-        <p className="mt-2 text-[11px] text-ink-muted">{t('fueling.rule.version', { version: ev.ruleVersion, date: ev.reviewed })}</p>
+        <p className="mt-2 text-[12px] text-ink-muted">{t('fueling.rule.version', { version: ev.ruleVersion, date: ev.reviewed })}</p>
         <EvidenceDrawer
           recommendation={`${t('nutrition.macros.carbs')}: ${formatNumber(rule.carbsPerKg[0], locale, 0)}–${formatNumber(rule.carbsPerKg[1], locale, 0)} g/kg`}
           evidence={ev}
@@ -374,13 +372,13 @@ function FuelRulePanel({ weightKg }: { weightKg: number | null }) {
         />
       </div>
       {rule.weightClass && (
-        <div className="border-t border-line bg-accent-quiet px-4 py-3 text-[12px]" data-testid="fuel-weightclass">
+        <div className="border-t border-line bg-[var(--k-tone-note)] px-4 py-3 text-[13px] text-[var(--k-tone-note-ink)]" data-testid="fuel-weightclass">
           <p className="font-medium">{t('fueling.weightClass.title')}</p>
-          <p className="mt-1 text-ink-secondary">{t('fueling.weightClass.body')}</p>
-          <ul className="mt-2 space-y-0.5 text-[11px] text-ink-muted">
+          <p className="mt-1">{t('fueling.weightClass.body')}</p>
+          <ul className="mt-2 space-y-0.5 text-[12px]">
             {['ricci2025', 'reale2017', 'mountjoy2023'].map((id) => (
               <li key={id}>
-                <a href={FUEL_SOURCES[id].url ?? undefined} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-6 items-center underline underline-offset-2 hover:text-ink">
+                <a href={FUEL_SOURCES[id].url ?? undefined} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-2 hover:text-ink">
                   {FUEL_SOURCES[id].citation}
                 </a>
               </li>
@@ -388,7 +386,7 @@ function FuelRulePanel({ weightKg }: { weightKg: number | null }) {
           </ul>
         </div>
       )}
-      <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">{t('fueling.rule.scope')}</p>
+      <p className="border-t border-line px-4 py-2 text-[13px] leading-snug text-ink-muted">{t('fueling.rule.scope')}</p>
     </Panel>
   )
 }
@@ -443,7 +441,7 @@ function FuelPlanPanel({ day, weightKg }: { day: string; weightKg: number | null
     <Panel className="mb-4" data-testid="fuel-plan">
       <PanelHeader title={t('fueling.plan.title')} subtitle={t('fueling.plan.why')} />
       <div className="grid gap-3 px-4 py-3 sm:grid-cols-2">
-        <div role="group" aria-label={t('fueling.plan.kind')} className="flex gap-2 sm:col-span-2">
+        <div role="group" aria-label={t('fueling.plan.kind')} className="flex flex-wrap gap-2 sm:col-span-2">
           {(['training', 'race'] as const).map((k) => (
             <Button key={k} variant={kind === k ? 'primary' : 'outline'} size="sm" aria-pressed={kind === k} onClick={() => setKind(k)}>
               {t(`fueling.plan.kinds.${k}`)}
@@ -477,13 +475,13 @@ function FuelPlanPanel({ day, weightKg }: { day: string; weightKg: number | null
             {before.carbsPerKg && (
               <p className="readout">
                 {rangeText(before.carbsPerKg, locale)} g/kg{before.carbsG && ` · ${rangeText(before.carbsG, locale)} g`}
-                <span className="block font-body text-[11px] text-ink-muted">{t('fueling.plan.preCarbs')}</span>
+                <span className="block font-body text-[12px] text-ink-muted">{t('fueling.plan.preCarbs')}</span>
               </p>
             )}
             {before.fluidMl && (
               <p className="readout">
                 {rangeText(before.fluidMl, locale)} ml
-                <span className="block font-body text-[11px] text-ink-muted">{t('fueling.plan.preFluid')}</span>
+                <span className="block font-body text-[12px] text-ink-muted">{t('fueling.plan.preFluid')}</span>
               </p>
             )}
             {before.load && (
@@ -502,15 +500,15 @@ function FuelPlanPanel({ day, weightKg }: { day: string; weightKg: number | null
                 {t('fueling.plan.gutCap', { value: during.gutCapGPerH })}
               </p>
             )}
-            {during.needsMixAndPractice && <p className="text-[11px] text-ink-muted">{t('fueling.plan.mix')}</p>}
-            <p className="text-[11px] text-ink-muted">{t('fueling.plan.fluidDuring')}</p>
+            {during.needsMixAndPractice && <p className="text-[12px] text-ink-muted">{t('fueling.plan.mix')}</p>}
+            <p className="text-[12px] text-ink-muted">{t('fueling.plan.fluidDuring')}</p>
           </section>
           <section className="space-y-1.5 px-4 py-3 text-[13px]" data-testid="fuel-plan-after">
             <span className="label-tag">{t('fueling.plan.after')}</span>
             {after.rapid ? (
               <p className="readout" data-testid="fuel-plan-rapid">
                 {rangeText(after.rapid.carbsPerKgH, locale, 1)} g/kg/h · {after.rapid.hours} h{after.rapid.carbsG && ` · ${rangeText(after.rapid.carbsG, locale)} g/h`}
-                <span className="block font-body text-[11px] text-ink-muted">{t('fueling.plan.rapid')}</span>
+                <span className="block font-body text-[12px] text-ink-muted">{t('fueling.plan.rapid')}</span>
               </p>
             ) : (
               <p className="text-[12px] text-ink-secondary">{t('fueling.plan.noRapid')}</p>
@@ -518,13 +516,13 @@ function FuelPlanPanel({ day, weightKg }: { day: string; weightKg: number | null
             {after.proteinPerMealG != null && (
               <p className="readout">
                 ≈ {after.proteinPerMealG} g
-                <span className="block font-body text-[11px] text-ink-muted">{t('fueling.plan.proteinMeal')}</span>
+                <span className="block font-body text-[12px] text-ink-muted">{t('fueling.plan.proteinMeal')}</span>
               </p>
             )}
             {after.rehydrateMl && (
               <p className="readout" data-testid="fuel-plan-rehydrate">
                 {rangeText(after.rehydrateMl, locale)} ml
-                <span className="block font-body text-[11px] text-ink-muted">{t('fueling.plan.rehydrate')}</span>
+                <span className="block font-body text-[12px] text-ink-muted">{t('fueling.plan.rehydrate')}</span>
               </p>
             )}
           </section>
@@ -549,8 +547,8 @@ function FuelPlanPanel({ day, weightKg }: { day: string; weightKg: number | null
                   {t('fueling.tournament.total', { g: rangeText(tournament.totalG, locale), gaps: tournament.gaps })}
                 </p>
               )}
-              <p className="text-[11px] text-ink-muted">{t('fueling.tournament.evidence')}</p>
-              <p className="text-[11px] text-ink-muted">{t('fueling.tournament.scope')}</p>
+              <p className="text-[12px] text-ink-muted">{t('fueling.tournament.evidence')}</p>
+              <p className="text-[12px] text-ink-muted">{t('fueling.tournament.scope')}</p>
             </div>
           )}
         </div>
@@ -562,17 +560,17 @@ function FuelPlanPanel({ day, weightKg }: { day: string; weightKg: number | null
               {t(`fueling.context.notes.${n.id}`)}
               <span className="ml-2 inline-flex flex-wrap gap-1 align-middle">
                 {[t(`fueling.rule.evidence.strength.${n.evidence.strength}`), t(`fueling.rule.evidence.type.${n.evidence.type}`)].map((b) => (
-                  <span key={b} className="rounded-pill border border-line px-2 py-0.5 text-[11px] text-ink-muted">
+                  <span key={b} className="rounded-pill border border-line px-2 py-0.5 text-[12px] text-ink-muted">
                     {b}
                   </span>
                 ))}
               </span>
             </li>
           ))}
-          <li className="text-[11px] text-ink-muted">{t('fueling.context.noNumbers')}</li>
+          <li className="text-[12px] text-ink-muted">{t('fueling.context.noNumbers')}</li>
         </ul>
       )}
-      <ul className="space-y-1 border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">
+      <ul className="space-y-1 border-t border-line px-4 py-2 text-[13px] leading-snug text-ink-muted">
         {plan.sourceIds.map((id) => (
           <li key={id}>{FUEL_SOURCES[id].citation}</li>
         ))}
@@ -604,7 +602,7 @@ function FuelProfilePanel({ day }: { day: string }) {
               <p className="readout">
                 {sweat.n === 1 ? `${formatNumber(sweat.median, locale, 2)} l/h` : `${rangeText([sweat.min, sweat.max], locale, 2)} l/h · ${t('fueling.profile.median', { value: formatNumber(sweat.median, locale, 2) })}`}
               </p>
-              <p className="text-[11px] text-ink-muted">{t('fueling.profile.sweatN', { n: sweat.n })}</p>
+              <p className="text-[12px] text-ink-muted">{t('fueling.profile.sweatN', { n: sweat.n })}</p>
             </li>
           )}
           {gut && (
@@ -612,7 +610,7 @@ function FuelProfilePanel({ day }: { day: string }) {
               <span className="label-tag">{t('fueling.profile.gut')}</span>
               {gut.toleratedGPerH != null && <p className="readout">{t('fueling.profile.tolerated', { value: gut.toleratedGPerH })}</p>}
               {gut.troubleGPerH != null && <p className="readout text-warning">{t('fueling.profile.trouble', { value: gut.troubleGPerH })}</p>}
-              <p className="text-[11px] text-ink-muted">{t('fueling.profile.gutN', { n: gut.n })}</p>
+              <p className="text-[12px] text-ink-muted">{t('fueling.profile.gutN', { n: gut.n })}</p>
             </li>
           )}
           {feel && (
@@ -621,12 +619,12 @@ function FuelProfilePanel({ day }: { day: string }) {
               <p className="readout">
                 {t('fueling.profile.feelWithin', { mean: formatNumber(feel.within.mean, locale, 1), n: feel.within.n })} · {t('fueling.profile.feelBelow', { mean: formatNumber(feel.below.mean, locale, 1), n: feel.below.n })}
               </p>
-              <p className="text-[11px] text-ink-muted">{t('fueling.profile.feelNote')}</p>
+              <p className="text-[12px] text-ink-muted">{t('fueling.profile.feelNote')}</p>
             </li>
           )}
         </ul>
       )}
-      <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">{t('fueling.profile.source')}</p>
+      <p className="border-t border-line px-4 py-2 text-[13px] leading-snug text-ink-muted">{t('fueling.profile.source')}</p>
     </Panel>
   )
 }
@@ -643,12 +641,12 @@ function SupplementPanel() {
   return (
     <Panel className="mb-4" data-testid="fuel-supplements">
       <PanelHeader title={t('fueling.supplements.title')} subtitle={adult ? t('fueling.supplements.why') : undefined} />
-      <div className="border-b border-line bg-accent-quiet px-4 py-3 text-[13px]" data-testid="fuel-doping">
+      <div className="border-b border-line bg-[var(--k-tone-note)] px-4 py-3 text-[13px] text-[var(--k-tone-note-ink)]" data-testid="fuel-doping">
         <p className="font-medium">{t('fueling.supplements.dopingTitle')}</p>
-        <p className="mt-1 text-ink-secondary">{t('fueling.supplements.doping')}</p>
+        <p className="mt-1">{t('fueling.supplements.doping')}</p>
         <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[12px]">
           {ANTI_DOPING_LINKS.map((l) => (
-            <a key={l.id} href={l.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-6 items-center underline underline-offset-2 hover:text-ink">
+            <a key={l.id} href={l.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-2 hover:text-ink">
               {t(`fueling.supplements.links.${l.id}`)}
             </a>
           ))}
@@ -668,7 +666,7 @@ function SupplementPanel() {
                   <span className="font-display text-[16px] font-semibold">{t(`fueling.supplements.items.${sup.id}.name`)}</span>
                   <span className="flex flex-wrap gap-1.5">
                     {[t(`fueling.rule.evidence.strength.${sup.strength}`), t(`fueling.rule.evidence.type.${sup.type}`), t('fueling.rule.evidence.verification.not_reverified')].map((b) => (
-                      <span key={b} className="rounded-pill border border-line px-2.5 py-0.5 text-[11px] text-ink-secondary">
+                      <span key={b} className="rounded-pill border border-line px-2.5 py-0.5 text-[12px] text-ink-secondary">
                         {b}
                       </span>
                     ))}
@@ -676,13 +674,13 @@ function SupplementPanel() {
                 </div>
                 <p>{t(`fueling.supplements.items.${sup.id}.what`)}</p>
                 <p className="text-ink-secondary">{t(`fueling.supplements.items.${sup.id}.limits`)}</p>
-                <ul className="space-y-0.5 text-[11px] leading-relaxed text-ink-muted">
+                <ul className="space-y-0.5 text-[13px] leading-snug text-ink-muted">
                   {sup.sourceIds.map((id) => {
                     const src = FUEL_SOURCES[id]
                     return (
                       <li key={id}>
                         {src.url ? (
-                          <a href={src.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-6 items-center underline underline-offset-2 hover:text-ink">
+                          <a href={src.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-2 hover:text-ink">
                             {src.citation}
                           </a>
                         ) : (
@@ -695,7 +693,7 @@ function SupplementPanel() {
               </li>
             ))}
           </ul>
-          <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">{t('fueling.supplements.note')}</p>
+          <p className="border-t border-line px-4 py-2 text-[13px] leading-snug text-ink-muted">{t('fueling.supplements.note')}</p>
         </>
       )}
     </Panel>

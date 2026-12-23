@@ -95,7 +95,7 @@ export function AskScreen() {
             </Link>
           </p>
         )}
-        <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">{t('ask.note')}</p>
+        <p className="border-t border-line px-4 py-2 text-[12px] text-ink-muted">{t('ask.note')}</p>
       </Panel>
     </div>
   )

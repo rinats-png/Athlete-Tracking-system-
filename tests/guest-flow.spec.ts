@@ -24,7 +24,7 @@ test.describe('Gastmodus', () => {
     // 2. Körpergewicht als Zeitreihe
     await page.getByLabel('Körpergewicht', { exact: true }).last().fill('83.2')
     await page.getByRole('button', { name: 'Gewicht speichern' }).click()
-    await expect(page.getByText('83.2 kg')).toBeVisible()
+    await expect(page.getByRole('listitem').filter({ hasText: '83,2 kg' })).toBeVisible()
 
     // 3. Test durchführen
     await page.goto('/tests/back_squat_1rm', { waitUntil: 'domcontentloaded' })
@@ -44,9 +44,8 @@ test.describe('Gastmodus', () => {
     // 5. Und in der Übersicht entsteht ein Profil
     await page.goto('/uebersicht', { waitUntil: 'domcontentloaded' })
     await expect(page.getByText('Testperson')).toBeVisible()
-    // Das Leistungsprofil steht als Orb da — seit dem Umbau auf «Performance
-    // OS» ist die Form die Aussage, nicht mehr eine Balkenliste.
-    await expect(page.getByRole('img', { name: /Leistungsprofil als Form/ })).toBeVisible()
+    // Das Leistungsprofil steht da: als Netz oder, ohne belegte Achse, mit dem Grund.
+    await expect(page.getByTestId('overview-profile')).toBeVisible()
 
     // 6. Daten überleben einen Reload — sie liegen lokal
     await page.reload({ waitUntil: 'domcontentloaded' })

@@ -1023,10 +1023,6 @@
     "cardProfile": "Profil",
     "noVerdict": "Ingen vurdering for {{count}} tester til: det krever minst fem sammenlignbare målinger på ulike dager."
   },
-  "orb": {
-    "alt": "Prestasjonsprofil som form: verdi {{score}}, fra {{rated}} av {{total}} akser med kildebelagt referanse.",
-    "altNoScore": "Prestasjonsprofil som form. Et sammendrag trenger fortsatt flere kildebelagte akser."
-  },
   "actionOrb": {
     "open": "Åpne hurtighandlinger",
     "close": "Lukk hurtighandlinger",

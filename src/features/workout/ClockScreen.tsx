@@ -200,8 +200,11 @@ export function ClockScreen() {
       actions: (n, per) => `${t('workout.clock.fight.total', { n })}${per ? ` (${per})` : ''}`,
     }) || null,
   ].filter((x) => x != null).join(' · ')
+  // Ein zweiter Tipp im selben Moment bucht nicht doppelt.
+  const booked = useRef(false)
   const save = (rpe: number, extra?: { result: WorkoutResult; note: string }) => {
-    if (!run.workout || !active) return
+    if (booked.current || !run.workout || !active) return
+    booked.current = true
     const durationMin = Math.min(600, Math.max(1, Math.round(trainedS / 60)))
     const result = extra?.result ?? null
     const rounds = result?.rounds ?? clockRoundsDone(active, state, taps, log)
@@ -215,7 +218,7 @@ export function ClockScreen() {
       return
     }
     const s: SummaryState = { title: run.workout.title, kind: 'clock', durationMin, rpe, hr: null, summary: null, distanceM: result?.distanceM ?? null, rounds, reps, back: '/plan' }
-    navigate('/plan/fertig', { state: s })
+    navigate('/plan/fertig', { state: s, replace: true })
   }
 
   // Aus «Training starten» (`go=1`): gleich loslegen, die Uhr füllt den Schirm.
@@ -245,7 +248,7 @@ export function ClockScreen() {
           value={spec[k] ?? CLOCK_LIMITS[k].min}
           onChange={(e) => setField(k, Number(e.target.value))}
           data-testid={`clock-${k}`}
-          className="mt-1.5 block min-h-12 w-full rounded-md border border-line bg-surface px-3 text-[18px]"
+          className="mt-1.5 block min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-[12px] text-[18px]"
         />
         {seconds && <span className="mt-1 block text-[12px] text-ink-muted">{formatClock(spec[k] ?? 0)}</span>}
       </label>
@@ -276,7 +279,7 @@ export function ClockScreen() {
           {isTapped(spec.kind) && (
             <label className="col-span-2 block text-[13px]">
               <span className="label-tag">{t(spec.kind === 'ladder' ? 'workout.clock.steps' : 'workout.clock.stations')}</span>
-              <input value={stepsText} inputMode="text" maxLength={80} placeholder="5, 7, 8" onChange={(e) => setStepsText(e.target.value)} data-testid="clock-steps" className="mt-1.5 block min-h-12 w-full rounded-md border border-line bg-surface px-3 text-[18px]" />
+              <input value={stepsText} inputMode="text" maxLength={80} placeholder="5, 7, 8" onChange={(e) => setStepsText(e.target.value)} data-testid="clock-steps" className="mt-1.5 block min-h-12 w-full rounded-[14px] border border-line-strong bg-surface-raised px-3.5 text-[18px]" />
             </label>
           )}
           {spec.kind === 'ladder' && (
@@ -334,7 +337,7 @@ export function ClockScreen() {
   const rewindMs = state?.phase ? Math.min(10_000, Math.max(0, (elapsed - state.phase.startS) * 1000)) : 0
   const headline = `${run.workout.title}${state && !state.done ? ` · ${t('stage.left', { time: formatClock(Math.max(0, state.totalS - state.elapsedS)) })}` : ''}`
   return (
-    <StagePortal>
+    <StagePortal label={run.workout.title}>
     <div data-testid="clock-run" data-phase={state?.done ? 'done' : state?.warn ? 'warn' : state?.phase?.kind} onPointerDown={() => unlockCues()} className={STAGE_SCENE}>
       <StageBackdrop image={clockImage(data?.preset)} phase={paused ? null : phaseOf(state)} />
       {/* Kopf (A5/A6): ✕, Gesamtzeit oben mittig, Sperre. Ton und Stimme stellt man vor dem Start bzw. unter Mehr → Einstellungen. */}
@@ -347,12 +350,12 @@ export function ClockScreen() {
         fraction={state?.phase && !state.done && state.phase.durationS > 0 ? Math.min(1, state.remainingS / state.phase.durationS) : null}
         className={cn('my-auto shrink-0', !state?.done && 'kt-ring-lift')}
         controls={state?.done ? null : <>
-          {!tapping && <button type="button" onClick={() => rewind(rewindMs)} disabled={rewindMs <= 0} aria-label={t('stage.plus10')} data-testid="clock-rewind" className={cn(STAGE_BTN, 'kt-at-start size-14 text-[13px] font-semibold', LAND_HIDE)}><span className="flex flex-col items-center leading-none"><RotateCcw size={15} aria-hidden /><span className="mt-1">+10 s</span></span></button>}
-          <button type="button" onClick={() => (paused ? run.resume() : run.pause())} aria-label={paused ? t('workout.resume') : t('workout.pause')} data-testid="clock-pause" className={cn(STAGE_BTN, 'kt-at-bottom size-[4.5rem]', LAND_HIDE)}>
+          {!tapping && <button type="button" onClick={() => rewind(rewindMs)} disabled={rewindMs <= 0} aria-label={t('stage.plus10')} data-testid="clock-rewind" className={cn(STAGE_BTN, 'kt-at-start min-h-[56px] min-w-[56px] px-[4px] text-[13px] font-semibold', LAND_HIDE)}><span className="flex flex-col items-center leading-none"><RotateCcw size={15} aria-hidden /><span className="mt-1">+10 s</span></span></button>}
+          <button type="button" onClick={() => (paused ? run.resume() : run.pause())} aria-label={paused ? t('workout.resume') : t('workout.pause')} data-testid="clock-pause" className={cn(STAGE_BTN, 'kt-at-bottom size-[72px]', LAND_HIDE)}>
             {paused ? <Play size={30} fill="currentColor" aria-hidden /> : <Pause size={30} fill="currentColor" aria-hidden />}
           </button>
           {/* Angetippte Formen haben eine Arbeitsphase — «Weiter» hiesse beenden; die Ecke bleibt frei (höchstens sechs Bedienelemente). */}
-          {!(tapped && working) && <button type="button" onClick={skip} aria-label={t('workout.clock.skip')} data-testid="clock-skip" className={cn(STAGE_BTN, 'kt-at-end size-14', LAND_HIDE)}><SkipForward size={22} aria-hidden /></button>}
+          {!(tapped && working) && <button type="button" onClick={skip} aria-label={t('workout.clock.skip')} data-testid="clock-skip" className={cn(STAGE_BTN, 'kt-at-end size-[56px]', LAND_HIDE)}><SkipForward size={22} aria-hidden /></button>}
         </>}
       >
         <p className={cn('text-[19px] leading-tight font-semibold', state?.warn ? 'text-[var(--warning)]' : 'text-accent-text')} data-testid="clock-phase">{phaseLabel}</p>

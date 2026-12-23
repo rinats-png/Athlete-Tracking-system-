@@ -93,7 +93,7 @@ export function GuidedProtocol(props: GuidedProtocolProps) {
                   <span className="tabular-nums text-ink-secondary">{s.no}.</span>
                   <span className="min-w-0 flex-1">
                     <span className="block">{t(`deviceCheck.guided.step.${s.id}.title`)}</span>
-                    <span className={`block text-[11.5px] ${VERDICT_TONE[r.verdict]}`}>{r.updatedAt ? t(`deviceCheck.guided.verdict.${r.verdict}`) : t('deviceCheck.guided.open')}</span>
+                    <span className={`block text-[12px] ${VERDICT_TONE[r.verdict]}`}>{r.updatedAt ? t(`deviceCheck.guided.verdict.${r.verdict}`) : t('deviceCheck.guided.open')}</span>
                   </span>
                 </button>
               </li>

@@ -42,7 +42,7 @@ export function InsightCard({
     values.reviewOn = formatDate(`${insight.values.reviewOn}T12:00:00Z`, locale)
   }
   const tone =
-    insight.severity === 'review' ? 'border-l-warning' : insight.severity === 'warning' ? 'border-l-critical' : insight.severity === 'notice' ? 'border-l-accent' : 'border-l-line-strong'
+    insight.severity === 'review' ? 'border-l-warning' : insight.severity === 'warning' ? 'border-l-critical' : 'border-l-transparent'
 
   return (
     <li className={cn('border-l-2 px-4 py-3', tone)} data-testid="insight" data-rule={insight.ruleId}>
@@ -86,7 +86,7 @@ export function InsightCard({
           )}
         </>
       )}
-      <div className="mt-2 flex flex-wrap gap-2">
+      <div className="mt-2 flex flex-wrap items-center gap-x-1 gap-y-2">
         {insight.link && (
           <Button asChild variant="outline" size="sm">
             <Link to={linkTarget(insight)}>
@@ -97,11 +97,11 @@ export function InsightCard({
         )}
         {onAction && insight.state !== 'acknowledged' && (
           <>
-            <Button variant="ghost" size="sm" onClick={() => onAction('acknowledge')}>
+            <Button variant="ghost" size="sm" className="px-2 max-[420px]:[&_svg]:hidden" onClick={() => onAction('acknowledge')}>
               <Check size={13} aria-hidden />
               {t('hints.acknowledge')}
             </Button>
-            <Button variant="ghost" size="sm" onClick={() => onAction('dismiss')}>
+            <Button variant="ghost" size="sm" className="px-2 max-[420px]:[&_svg]:hidden" onClick={() => onAction('dismiss')}>
               <X size={13} aria-hidden />
               {t('hints.dismiss')}
             </Button>
