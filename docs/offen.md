@@ -889,3 +889,12 @@ Bestand vorher 578 bis 699, jetzt 574 ms. Ursache beim Trainer: Die Teile kommen
 Millisekunden aus dem Vorrat, der Platzhalter wurde aber erst rund 0,3 s später
 aufgedeckt. «Heute» wird jetzt vor dem ersten Bild geholt. Die Werte der Regression
 für Athleten (643 → 810) liessen sich so nicht nachstellen.
+
+## Veränderungen gegen den Zufall (Zweig cloud/b-zufall, 23.12.)
+
+E-1 bis E-8, «Grösste Verschlechterung» und die Bestätigung durch die nächste Messung sind gebaut
+(`docs/sprint/ENTWICKLUNG-BEHEBUNG.md`). Offen:
+- Gegenprüfung durch eine unbeteiligte Sitzung.
+- Bestätigung auch in Berichten, Trainernachweis und Jahresrückblick nennen.
+- Das Wort «belegt» für die erste, unbestätigte Meldung: Wortwahl noch nicht entschieden.
+- Die App übersieht viele echte Veränderungen (Tabelle im Bericht); ein festes Vergleichsfenster könnte helfen, ist aber nicht gerechnet.
