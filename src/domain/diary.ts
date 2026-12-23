@@ -102,6 +102,11 @@ export function shiftDay(day: string, deltaDays: number): string {
   return toDay(new Date(Date.parse(`${day}T00:00:00Z`) + deltaDays * 86_400_000))
 }
 
+/** Kalendertage zwischen dem Ortstag eines Zeitpunkts und heute; heute = 0. Die eine Rechnung für das Alter einer Messung. */
+export function daysSince(at: string, asOf: Date = new Date()): number {
+  return Math.round((Date.parse(localDay(asOf)) - Date.parse(resultDay(at))) / 86_400_000)
+}
+
 /** Eintrag eines Tages, oder null. */
 export function entryOn(entries: StoredDiaryEntry[], day: string): StoredDiaryEntry | null {
   return entries.find((e) => e.day === day) ?? null

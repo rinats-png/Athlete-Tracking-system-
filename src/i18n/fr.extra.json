@@ -7116,7 +7116,7 @@
     "startHint": "Crée une session avec ces tests. Chaque test est lancé individuellement ; la progression est conservée.",
     "duration": "Durée estimée : {{minutes}} min",
     "notFound": "Cette batterie n'existe pas.",
-    "doneWithin": "Un résultat des {{days}} derniers jours compte comme mesuré (réglage par défaut de KYDON).",
+    "doneWithin": "Un résultat compte comme mesuré jusqu’à ce que la répétition soit due : selon ton propre intervalle, sinon après {{days}} jours (réglage par défaut de KYDON).",
     "summary": "À la fin, l'app crée une évaluation de synthèse."
   },
   "calendar": {

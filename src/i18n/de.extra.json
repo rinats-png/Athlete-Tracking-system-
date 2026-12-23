@@ -7116,7 +7116,7 @@
     "startHint": "Legt einen Termin mit diesen Tests an. Jeder Test wird einzeln gestartet; der Zwischenstand bleibt erhalten.",
     "duration": "Geschätzte Dauer: {{minutes}} Min.",
     "notFound": "Diese Batterie gibt es nicht.",
-    "doneWithin": "Als gemessen zählt ein Ergebnis aus den letzten {{days}} Tagen (KYDON-Vorgabe).",
+    "doneWithin": "Als gemessen zählt ein Ergebnis, bis die Wiederholung fällig ist: nach deinem eigenen Abstand, sonst nach {{days}} Tagen (KYDON-Vorgabe).",
     "summary": "Nach Abschluss erstellt die App eine zusammengefasste Auswertung."
   },
   "calendar": {

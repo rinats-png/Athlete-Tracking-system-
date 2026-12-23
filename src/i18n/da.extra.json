@@ -7116,7 +7116,7 @@
     "startHint": "Opretter en session med disse tests. Hver test startes enkeltvis; fremskridt bevares.",
     "duration": "Anslået varighed: {{minutes}} min",
     "notFound": "Dette batteri findes ikke.",
-    "doneWithin": "Et resultat fra de seneste {{days}} dage regnes som målt (KYDONs standardværdi).",
+    "doneWithin": "Et resultat regnes som målt, indtil det er tid til at måle igen: efter dit eget interval, ellers efter {{days}} dage (KYDONs standardværdi).",
     "summary": "Efter gennemførelse opretter appen en samlet evaluering."
   },
   "calendar": {
