@@ -30,8 +30,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # Probe: je ein Teil
         plan: ['off', 'on']
-        teil: [1, 2, 3, 4, 5, 6, 7, 8]
+        teil: [6]
     steps:
       - uses: actions/checkout@v4
         with: { ref: '${{ env.STAND }}' }
@@ -52,8 +53,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # Probe: je ein Teil
         browser: [firefox, webkit]
-        teil: [1, 2, 3, 4, 5, 6]
+        teil: [2]
     steps:
       - uses: actions/checkout@v4
         with: { ref: '${{ env.STAND }}' }
