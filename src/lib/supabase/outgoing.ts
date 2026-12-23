@@ -45,6 +45,11 @@ export function mayLeave(carries: Carries, userId = storedUser()?.id): boolean {
   return carries === 'store' ? foreign == null : foreign !== 'window'
 }
 
+/** Schreiben für dieses Konto, unmittelbar vor jeder Anfrage geprüft. Für Wege, die ihr Konto schon kennen; sonst `outgoing`. */
+export function through(carries: Carries, supabase: SupabaseClient, userId: string): Outgoing['send'] {
+  return async (request) => (mayLeave(carries, userId) ? request(supabase) : { data: null, error: new Error('foreign') })
+}
+
 /** Vor dem ersten Warten rufen: geprüft wird, wem gehört, was jetzt da steht. */
 export async function outgoing(carries: Carries): Promise<Outgoing | Closed> {
   if (!mayLeave(carries)) return { ok: false, reason: 'foreign' }
@@ -57,6 +62,6 @@ export async function outgoing(carries: Carries): Promise<Outgoing | Closed> {
     ok: true,
     supabase,
     userId,
-    send: async (request) => (mayLeave(carries, userId) ? request(supabase) : { data: null, error: new Error('foreign') }),
+    send: through(carries, supabase, userId),
   }
 }
