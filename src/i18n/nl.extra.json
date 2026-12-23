@@ -7390,6 +7390,9 @@
       "one": "Je uitgangswaarde. Vooruitgang naar het doel zie je vanaf de volgende meting.",
       "close": "De afstand tot het doel is kleiner dan je variatie: een herhaling kan anders uitvallen.",
       "variant": "Je hebt deze test op verschillende manieren gemeten. Je doel geldt per test, niet per manier, daarom meldt KYDON het hier niet als behaald.",
+      "almost": "net niet behaald",
+      "other_one": "{{count}} anders vastgelegde meting van deze test telt hier niet mee.",
+      "other_other": "{{count}} anders vastgelegde metingen van deze test tellen hier niet mee.",
       "metAtStart": "Je eerste meting voldeed al aan dit doel.",
       "since": {
         "better": "De verbetering sinds je eerste meting is groter dan je variatie.",

@@ -7390,6 +7390,9 @@
       "one": "Din udgangsværdi. Fremskridt mod målet ses ved næste måling.",
       "close": "Afstanden til målet er mindre end din variation: en gentagelse kan falde anderledes ud.",
       "variant": "Du har målt denne test på forskellige måder. Dit mål gælder pr. test, ikke pr. måde, så KYDON melder det ikke som nået her.",
+      "almost": "lige netop ikke nået",
+      "other_one": "{{count}} måling af denne test, der er registreret anderledes, tæller ikke her.",
+      "other_other": "{{count}} målinger af denne test, der er registreret anderledes, tæller ikke her.",
       "metAtStart": "Allerede din første måling opfyldte målet.",
       "since": {
         "better": "Forbedringen siden din første måling er større end din variation.",

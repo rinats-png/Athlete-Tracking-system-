@@ -7390,6 +7390,9 @@
       "one": "Your starting value. Progress towards the goal shows from the next measurement.",
       "close": "The distance to the goal is smaller than your variation: a repeat could turn out differently.",
       "variant": "You have measured this test in different ways. Your goal applies per test, not per way, so KYDON does not report it as reached here.",
+      "almost": "just short",
+      "other_one": "{{count}} measurement of this test recorded differently does not count here.",
+      "other_other": "{{count}} measurements of this test recorded differently do not count here.",
       "metAtStart": "Your first measurement already met this goal.",
       "since": {
         "better": "The improvement since your first measurement is larger than your variation.",

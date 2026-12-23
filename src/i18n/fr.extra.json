@@ -7390,6 +7390,9 @@
       "one": "Ta valeur de départ. La progression vers l’objectif apparaît à la prochaine mesure.",
       "close": "L’écart à l’objectif est inférieur à ta variation : une répétition pourrait donner un autre résultat.",
       "variant": "Tu as mesuré ce test de différentes façons. Ton objectif vaut par test, pas par façon : KYDON ne l'annonce donc pas comme atteint ici.",
+      "almost": "pas tout à fait atteint",
+      "other_one": "{{count}} mesure de ce test saisie autrement ne compte pas ici.",
+      "other_other": "{{count}} mesures de ce test saisies autrement ne comptent pas ici.",
       "metAtStart": "Ta première mesure atteignait déjà cet objectif.",
       "since": {
         "better": "L’amélioration depuis ta première mesure dépasse ta variation.",
