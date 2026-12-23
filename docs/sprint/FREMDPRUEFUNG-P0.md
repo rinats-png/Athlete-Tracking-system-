@@ -824,6 +824,30 @@ Migration B nur nachgestellt, sie liegt noch nicht vor. Prüffälle: `tests/frem
 
 Nicht geprüft: Kasse (`02971b1f`), echte Migration B, Entfernen der Dateien am echten Speicher.
 
+## Stufe 1 (`b22ddac0`) nach D1: Ja bleibt
+
+`b22ddac0` rührt keine Dateien an, und die heutige App entfernt nichts, nur weil es auf dem Server fehlt. Echter lokaler
+Stapel, Datenbank und App aus `origin/main`: Abbruch nach dem Löschen der Daten, zwei Geräte, keines leert sich; das zweite
+Löschen räumt vollständig. Gerätestand danach in die neue App (`20892101`) übernommen: bleibt voll. Bekannte Schwäche der
+heutigen App: Sie sagt dann «Es wurde nichts entfernt», und der nächste Abgleich lädt die Daten wieder hoch.
+
+## Zusammenbau `20892101` (Abgleich `f3713e50` in die Integration `e79ff7ad`)
+
+Beim Mischen ging nichts verloren: `lib/supabase` ist bis auf zwei neue Helfer in `syncState.ts` der Stand des Abgleichs, `auth.ts` und
+`healthSync.ts` hat nur er geändert. Jede fehlende Zeile beider Seiten hat eine Entsprechung, alle Texte in 8 Sprachen sind
+da, die Zahl der Prüffälle geht auf (5796). Typprüfung sauber. Lauf: 71 grün, 11 übersprungen, 3 rot (vorher grün):
+
+- **U1, mittel, besteht schon im Abgleich (`f3713e50`):** Gibt der Abgleich der eigenen Person eine neue Kennung
+  (`separate`: früher gelöschter Athlet gleicher Kennung, oder Team), gilt sie im Fenster als gelöscht («nicht mehr in deinem
+  Bestand»), auch nach Neuladen. Eine Messung geht bis «Weiter» in eine Sicherung statt zur Person. Fall
+  `tests/fremdpruefung-umbenennung.spec.ts`, 2 von 2, Kontrolle grün. Dadurch rot: `beschwerdenLoeschen:56`,
+  `abnahme-p1p2:50`. Naheliegend: `departed` die Umbenennung mitgeben, wie es `followRenamedAthletes` schon erkennt.
+- **`beschwerdenKonto:81`:** Der Fall legt einen Bestand ohne Konto an; ihn übernimmt jetzt das zweite Konto, danach ist er
+  für das erste fremd. Vermutlich ist der Aufbau veraltet; der Bauende soll es bestätigen.
+
+Nicht gelaufen: übrige Fälle, echter Stapel. Nur gelesen: Ist die Einheit schon erledigt und nimmt der Bestand danach das
+Training nicht an, bleibt sie liegen und hängt die Beschwerden beim nächsten Versuch ein zweites Mal an (`saveForgotten.ts`).
+
 ## Notiz für den Betreiber: Anfragen an die Produktion am 23.12.2026
 
 Ein Fehler dieser Prüfung. Zwei alte Baue mit der echten Serveradresse liefen in einem eigenen Browsergerüst ohne
