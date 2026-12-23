@@ -54,6 +54,7 @@ import {
   type PushKind,
   type PushPayload,
 } from '../_shared/push.ts'
+import { after, chunks, pages } from '../_shared/pages.ts'
 
 // @ts-expect-error — Deno steht nur zur Laufzeit der Edge Function bereit.
 const env = (key: string): string => Deno.env.get(key) ?? ''
@@ -93,30 +94,83 @@ function forTopic(subs: Subscription[] | null, topic: PushTopic): Subscription[]
   return (subs ?? []).filter((s) => wantsTopic(s.topics, topic))
 }
 
+/** So viele Sendungen zugleich: nacheinander reichte die Laufzeit der Function nur für einige hundert Geräte. */
+const PARALLEL = 20
+/** So viele Konten je Schritt. Nach jedem ist vermerkt, was gesendet ist: bricht ein Lauf ab, setzt der nächste dort an. */
+const STEP = 100
+
 async function sendAll(db: Db, subs: Subscription[], payloadFor: (s: Subscription) => PushPayload) {
-  let sent = 0
-  let gone = 0
-  let failed = 0
-  for (const sub of subs) {
+  const result = { sent: 0, gone: 0, failed: 0 }
+  const sendOne = async (sub: Subscription) => {
     try {
       await webpush.sendNotification(
         { endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } },
         JSON.stringify(payloadFor(sub)),
         { TTL: 60 * 60 * 24, urgency: 'normal' },
       )
-      sent++
+      result.sent++
       await db.from('push_subscriptions').update({ last_success_at: new Date().toISOString() }).eq('id', sub.id)
     } catch (error) {
       const status = (error as { statusCode?: number }).statusCode
       if (status === 404 || status === 410) {
-        gone++
+        result.gone++
         await db.from('push_subscriptions').delete().eq('id', sub.id)
       } else {
-        failed++
+        result.failed++
       }
     }
   }
-  return { sent, gone, failed }
+  for (const group of chunks(subs, PARALLEL)) await Promise.all(group.map(sendOne))
+  return result
+}
+
+const add = (sum: Record<string, number>, more: Record<string, number>) => {
+  for (const k of Object.keys(more)) sum[k] = (sum[k] ?? 0) + more[k]
+}
+
+/** Alle Geräte dieser Konten. */
+async function devicesOf(db: Db, ids: string[]): Promise<Subscription[]> {
+  const all: Subscription[] = []
+  for await (const page of pages<Subscription>((last) => {
+    const q = db.from('push_subscriptions').select('*').in('user_id', ids)
+    return (last ? q.gt('id', last.id) : q).order('id').limit(1000)
+  })) all.push(...page)
+  return all
+}
+
+/**
+ * Alle Geräte, in Seiten. Begonnen wird an zufälliger Stelle: reicht die Laufzeit einmal nicht für alle, trifft es
+ * nicht jedes Mal dieselben.
+ */
+async function* allDevices(db: Db, topic?: PushTopic): AsyncGenerator<Subscription[]> {
+  const from = crypto.randomUUID()
+  for (const upper of [true, false]) {
+    yield* pages<Subscription>((last) => {
+      let q = db.from('push_subscriptions').select('*')
+      if (topic === 'weekly') q = q.contains('topics', [topic])
+      if (upper || last) q = q.gt('id', last?.id ?? from)
+      if (!upper) q = q.lte('id', from)
+      return q.order('id').limit(STEP)
+    })
+  }
+}
+
+interface DueRow { user_id: string; kind?: string; due_at: string; sent_for: string | null }
+
+/**
+ * Was fällig und noch nicht gemeldet ist, das Älteste zuerst. Gemeldete Zeilen bleiben stehen, bis das Gerät ein neues
+ * Datum schickt; ob eine schon gemeldet ist, sagt erst der Vergleich zweier Spalten, und den kann die Anfrage nicht.
+ */
+async function* dueRows(db: Db, table: 'push_due' | 'push_agenda', now: string): AsyncGenerator<DueRow[]> {
+  const order = table === 'push_due' ? ['due_at', 'user_id'] : ['due_at', 'user_id', 'kind']
+  for await (const page of pages<DueRow>((last) => {
+    let q = db.from(table).select([...order, 'sent_for'].join(', ')).lte('due_at', now)
+    if (last) q = q.or(after(last, order))
+    for (const c of order) q = q.order(c)
+    return q.limit(1000)
+  })) {
+    yield* chunks(page.filter((d) => d.sent_for !== d.due_at), STEP)
+  }
 }
 
 async function log(db: Db, kind: PushKind, sender: string | null, recipients: (string | null)[]) {
@@ -151,7 +205,9 @@ function sameSecret(given: string, expected: string | null | undefined): boolean
 }
 
 // @ts-expect-error — Deno-Laufzeit.
-Deno.serve(async (req: Request) => {
+Deno.serve((req: Request) => handle(req).catch(() => reply(req, 500, { ok: false, reason: 'failed' })))
+
+async function handle(req: Request): Promise<Response> {
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsFor(req) })
   if (req.method !== 'POST') return reply(req, 405)
   const origin = req.headers.get('Origin')
@@ -178,33 +234,27 @@ Deno.serve(async (req: Request) => {
     const secret = req.headers.get('x-cron-secret') ?? ''
     if (!sameSecret(secret, config.cron_secret)) return reply(req, 401)
     const now = new Date().toISOString()
-    const { data: due } = await db.from('push_due').select('user_id, due_at, sent_for').lte('due_at', now).limit(500)
-    const pending = (due ?? []).filter((d: { due_at: string; sent_for: string | null }) => d.sent_for !== d.due_at)
     let users = 0
-    let result = { sent: 0, gone: 0, failed: 0 }
-    if (pending.length > 0) {
-      const ids = pending.map((d: { user_id: string }) => d.user_id)
-      const { data: subs } = await db.from('push_subscriptions').select('*').in('user_id', ids)
-      result = await sendAll(db, forTopic(subs, 'due'), (s) => duePayload(s.locale))
-      for (const d of pending) {
-        await db.from('push_due').update({ sent_for: d.due_at }).eq('user_id', d.user_id)
-      }
+    const result = { sent: 0, gone: 0, failed: 0 }
+    for await (const pending of dueRows(db, 'push_due', now)) {
+      const ids = pending.map((d) => d.user_id)
+      add(result, await sendAll(db, forTopic(await devicesOf(db, ids), 'due'), (s) => duePayload(s.locale)))
+      await Promise.all(pending.map((d) => db.from('push_due').update({ sent_for: d.due_at }).eq('user_id', d.user_id)))
       await log(db, 'due', null, ids)
-      users = ids.length
+      users += ids.length
     }
     // Termine: Wettkampf am Vortag, Testtermin am Tag. Ein Datum je Konto und Art.
     let agendaUsers = 0
-    const { data: agenda } = await db.from('push_agenda').select('user_id, kind, due_at, sent_for').lte('due_at', now).limit(500)
-    const agendaPending = (agenda ?? []).filter((d: { due_at: string; sent_for: string | null }) => d.sent_for !== d.due_at)
-    for (const kind of ['competition', 'assessment'] as const) {
-      const rows = agendaPending.filter((d: { kind: string }) => d.kind === kind)
-      if (rows.length === 0) continue
-      const ids = rows.map((d: { user_id: string }) => d.user_id)
-      const { data: subs } = await db.from('push_subscriptions').select('*').in('user_id', ids)
-      await sendAll(db, forTopic(subs, 'agenda'), (s) => agendaPayload(kind, s.locale))
-      for (const d of rows) await db.from('push_agenda').update({ sent_for: d.due_at }).eq('user_id', d.user_id).eq('kind', kind)
-      await log(db, 'agenda', null, ids)
-      agendaUsers += ids.length
+    for await (const pending of dueRows(db, 'push_agenda', now)) {
+      for (const kind of ['competition', 'assessment'] as const) {
+        const rows = pending.filter((d) => d.kind === kind)
+        if (rows.length === 0) continue
+        const ids = rows.map((d) => d.user_id)
+        await sendAll(db, forTopic(await devicesOf(db, ids), 'agenda'), (s) => agendaPayload(kind, s.locale))
+        await Promise.all(rows.map((d) => db.from('push_agenda').update({ sent_for: d.due_at }).eq('user_id', d.user_id).eq('kind', kind)))
+        await log(db, 'agenda', null, ids)
+        agendaUsers += ids.length
+      }
     }
     return reply(req, 200, { ok: true, users, agendaUsers, ...result })
   }
@@ -212,21 +262,32 @@ Deno.serve(async (req: Request) => {
   // --- Trainingserinnerung: alle zehn Minuten, nur Zeitpunkte ------------------------
   // Fällig ist, was erreicht und höchstens zwei Stunden alt ist; Älteres verfällt ohne
   // Nachricht (eine Erinnerung nach dem Training hilft niemandem). Je Konto und Lauf
-  // eine Nachricht; danach werden alle erreichten Zeitpunkte gelöscht.
+  // eine Nachricht; danach werden die erreichten Zeitpunkte dieses Kontos gelöscht. Was der Lauf
+  // nicht mehr schafft, bleibt stehen und kommt zehn Minuten später.
   if (body.action === 'training') {
     const secret = req.headers.get('x-cron-secret') ?? ''
     if (!sameSecret(secret, config.cron_secret)) return reply(req, 401)
     const now = new Date()
-    const { data: rows } = await db.from('push_training').select('user_id, due_at').lte('due_at', now.toISOString()).limit(2000)
-    const ids = dueTraining(rows ?? [], now)
-    let result = { sent: 0, gone: 0, failed: 0 }
-    if (ids.length > 0) {
-      const { data: subs } = await db.from('push_subscriptions').select('*').in('user_id', ids)
-      result = await sendAll(db, forTopic(subs, 'agenda'), (s) => trainingPayload(s.locale))
-      await log(db, 'agenda', null, ids)
+    const reached = now.toISOString()
+    const result = { sent: 0, gone: 0, failed: 0 }
+    const done = new Set<string>()
+    type Row = { user_id: string; due_at: string }
+    const order = ['due_at', 'user_id']
+    for await (const page of pages<Row>((last) => {
+      let q = db.from('push_training').select('user_id, due_at').lte('due_at', reached)
+      if (last) q = q.or(after(last, order))
+      return q.order('due_at').order('user_id').limit(1000)
+    })) {
+      for (const ids of chunks(dueTraining(page, now).filter((id) => !done.has(id)), STEP)) {
+        add(result, await sendAll(db, forTopic(await devicesOf(db, ids), 'agenda'), (s) => trainingPayload(s.locale)))
+        await db.from('push_training').delete().in('user_id', ids).lte('due_at', reached)
+        await log(db, 'agenda', null, ids)
+        for (const id of ids) done.add(id)
+      }
     }
-    await db.from('push_training').delete().lte('due_at', now.toISOString())
-    return reply(req, 200, { ok: true, users: ids.length, ...result })
+    // Übrig ist nur Verfallenes.
+    await db.from('push_training').delete().lte('due_at', reached)
+    return reply(req, 200, { ok: true, users: done.size, ...result })
   }
 
   // --- Montagsbrief: zeitgesteuert, einmal je Woche und Konto -------------------------
@@ -234,15 +295,23 @@ Deno.serve(async (req: Request) => {
     const secret = req.headers.get('x-cron-secret') ?? ''
     if (!sameSecret(secret, config.cron_secret)) return reply(req, 401)
     const since = weekStartUtc(new Date()).toISOString()
-    const { data: subs } = await db.from('push_subscriptions').select('*').contains('topics', ['weekly'])
-    const wanted: Subscription[] = forTopic(subs, 'weekly')
-    if (wanted.length === 0) return reply(req, 200, { ok: true, users: 0 })
-    const { data: already } = await db.from('push_log').select('recipient').eq('kind', 'weekly').gte('created_at', since).in('recipient', wanted.map((s) => s.user_id))
-    const done = new Set((already ?? []).map((r: { recipient: string }) => r.recipient))
-    const fresh = wanted.filter((s) => !done.has(s.user_id))
-    const result = await sendAll(db, fresh, (s) => weeklyPayload(s.locale))
-    await log(db, 'weekly', null, [...new Set(fresh.map((s) => s.user_id))])
-    return reply(req, 200, { ok: true, users: new Set(fresh.map((s) => s.user_id)).size, ...result })
+    const began = new Date().toISOString()
+    const users = new Set<string>()
+    const result = { sent: 0, gone: 0, failed: 0 }
+    for await (const page of allDevices(db, 'weekly')) {
+      const wanted = forTopic(page, 'weekly')
+      if (wanted.length === 0) continue
+      // Nur frühere Läufe zählen: ein zweites Gerät desselben Kontos kommt vielleicht erst auf der nächsten Seite.
+      const { data: already, error } = await db.from('push_log').select('recipient').eq('kind', 'weekly').gte('created_at', since).lt('created_at', began).in('recipient', [...new Set(wanted.map((s) => s.user_id))])
+      if (error) throw new Error('read_failed')
+      const done = new Set((already ?? []).map((r: { recipient: string }) => r.recipient))
+      const fresh = wanted.filter((s) => !done.has(s.user_id))
+      add(result, await sendAll(db, fresh, (s) => weeklyPayload(s.locale)))
+      const news = [...new Set(fresh.map((s) => s.user_id))].filter((id) => !users.has(id))
+      await log(db, 'weekly', null, news)
+      for (const id of news) users.add(id)
+    }
+    return reply(req, 200, { ok: true, users: users.size, ...result })
   }
 
   // --- Neue App-Fassung ankündigen: Cron-Geheimnis (Deploy) oder Admin ----------------
@@ -267,8 +336,8 @@ Deno.serve(async (req: Request) => {
     // Jede Kennung genau einmal: der Primärschlüssel entscheidet, nicht eine Vorabfrage.
     const { error: dup } = await db.from('push_releases').insert({ release_id: body.releaseId, sender })
     if (dup) return reply(req, 200, { ok: true, skipped: 'already_sent' })
-    const { data: subs } = await db.from('push_subscriptions').select('*').limit(10000)
-    const result = await sendAll(db, forTopic(subs, 'release'), (s) => releasePayload(s.locale))
+    const result = { sent: 0, gone: 0, failed: 0 }
+    for await (const page of allDevices(db)) add(result, await sendAll(db, forTopic(page, 'release'), (s) => releasePayload(s.locale)))
     await log(db, 'release', sender, [null])
     return reply(req, 200, { ok: true, ...result })
   }
@@ -367,9 +436,10 @@ Deno.serve(async (req: Request) => {
     const message = cleanText(body.body, MAX_BODY)
     if (!title || !message) return reply(req, 400, { ok: false, reason: 'text' })
     if ((await countSince(db, user.id, 'broadcast', 24)) >= LIMITS.broadcastPerDay) return reply(req, 429)
-    const { data: subs } = await db.from('push_subscriptions').select('*').limit(10000)
-    const result = await sendAll(db, subs ?? [], () => broadcastPayload(title, message))
+    // Vor dem Senden vermerkt: bricht es unterwegs ab, zählt es trotzdem für die Tagesgrenze.
     await log(db, 'broadcast', user.id, [null])
+    const result = { sent: 0, gone: 0, failed: 0 }
+    for await (const page of allDevices(db)) add(result, await sendAll(db, page, () => broadcastPayload(title, message)))
     return reply(req, 200, { ok: true, ...result })
   }
 
@@ -406,4 +476,4 @@ Deno.serve(async (req: Request) => {
   }
 
   return reply(req, 400, { ok: false, reason: 'action' })
-})
+}
