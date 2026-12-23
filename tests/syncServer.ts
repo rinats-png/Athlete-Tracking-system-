@@ -214,6 +214,8 @@ export class FakeServer {
     const at = this.faults.findIndex((f) => f.match(method, req.url()))
     const fault = at >= 0 ? this.faults.splice(at, 1)[0].status : null
     if (typeof fault === 'number') return json(fault, { message: 'Fehler im Prüflauf' })
+    // Über die echte Verbindung greift die Umleitung der Fälle nicht, sobald der Service Worker steuert.
+    if (ECHT && path.endsWith('/functions/v1/delete-account')) return json(200, { ok: true })
     if (path.endsWith('/auth/v1/token')) return json(200, stubSession(undefined, user))
     if (path.endsWith('/auth/v1/logout')) return route.fulfill({ status: 204 })
     if (path.endsWith('/auth/v1/user')) return json(200, { id: user, email: 'pruef@baseline.test' })
