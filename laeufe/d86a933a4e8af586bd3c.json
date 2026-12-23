@@ -1,0 +1,12 @@
+{
+ "schluessel": "d86a933a4e8af586bd3c",
+ "commit": "b58b20f1",
+ "baum": "aa008fa7137df4d6",
+ "projekt": "phone",
+ "tests": "tests/fremdpruefung-tor.spec.ts tests/ausgehend.spec.ts tests/loeschschutz-app.spec.ts tests/loeschen-zeitpunkt.spec.ts tests/fremdpruefung-loeschschutz.spec.ts",
+ "umwelt": [],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "status": "läuft",
+ "am": "2026-12-23T18:02Z"
+}
