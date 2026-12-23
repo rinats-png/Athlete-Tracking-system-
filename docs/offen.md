@@ -1009,3 +1009,11 @@ Gemessen auf Integration `b56366f4` + `cloud/s-formelpaket` `e75a69f4`: Einstieg
 |---|---|
 | Zusammenführung mit dem Abgleich-Zweig: Konflikte in `activeWorkout.ts`, `analytics.ts`, `performanceAssessment.ts`, `reactionTime.ts`, `billing.ts`, `coachStatus.ts` — dessen Änderung an einer verschobenen Funktion gehört in die neue Datei. Dessen Auslagerungen (`motionRecord`, `trainingBlock`, `activityImport` u. a.) sind hier absichtlich nicht nachgebaut und kommen dazu | Koordination |
 | Weitere Reserve ohne Umbau: `KydonFormen` (Design-Zweig), `adaptation`/`setLog` (Methoden-Zweig), `resultView` | nach diesen Paketen |
+
+## ENT-1: zwei Reiter mit verschiedenen Fassungen (offen, P0-C)
+
+Ohne Service Worker kann ein Reiter mit älterer Fassung nach dem neueren speichern. `adoptExternal`
+(`src/lib/store/AppDataProvider.tsx`) übernimmt diesen älteren Stand wie jeden anderen: Was nur der neuere Reiter kannte,
+etwa eine ungesendete Messung, ist danach weg. Roter Fall: `tests/zwei-fassungen.spec.ts` (als `test.fail` geführt).
+Gedachter Weg: erkennt die neuere Fassung ein **älteres** Schema im `storage`-Ereignis oder beim Sichtbarwerden, führt sie
+ihren Speicherstand mit dem gelesenen zusammen, statt ihn zu ersetzen. Die alte Fassung selbst ist nicht mehr änderbar.
