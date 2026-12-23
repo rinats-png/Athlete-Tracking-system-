@@ -25,7 +25,7 @@ async function team(page: Page, sprache = 'de') {
     const at = '2026-01-01T00:00:00.000Z'
     const p = (n: number) => String(n).padStart(2, '0')
     const tag = (n: number) => { const d = new Date(); d.setHours(12); d.setDate(d.getDate() - n); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}` }
-    const e = (n: number, min: number | null) => ({ id: `d${n}`, createdAt: at, updatedAt: at, day: tag(n), sessions: min == null ? [] : [{ id: `s${n}`, durationMin: min, rpe: 5 }], weightKg: null, sleepHours: 7, energy: null, stress: null, soreness: null, sleepQuality: null, steps: null, adherence: null, note: '' })
+    const e = (n: number, min: number | null) => ({ id: `d${n}`, createdAt: at, updatedAt: at, day: tag(n), sessions: min == null ? [] : [{ id: `s${n}`, durationMin: min, rpe: 5 }], restDay: min == null, weightKg: null, sleepHours: 7, energy: null, stress: null, soreness: null, sleepQuality: null, steps: null, adherence: null, note: '' })
     const r = (id: string, testSlug: string, vor: number, values: Any, metrics: Any, score: number, deriveVersion = '2026.12.3') => ({ id, createdAt: at, testSlug, performedAt: `${tag(vor)}T10:00:00.000Z`, values, metrics, score, deriveVersion, bodyWeightKg: 80, sex: 'male', ageYears: 30, note: '' })
     s.role = 'coach'
     const a = s.athletes[0]
@@ -108,7 +108,6 @@ test('Sportmodul: kritische Geschwindigkeit 3,57 m/s; alter Zirkelwert ohne Zahl
 })
 
 test('Sportmodul: der Test hinter der Zahl trägt seinen Namen, nicht seine Kennung', async ({ page }) => {
-  test.fail(true, 'Mangel TF-1: unter der Zahl steht «fatigue_circuit_4x30s» statt «Ermüdungszirkel 4 × 30 s», in allen Sprachen')
   await team(page)
   await page.goto('/sportmodul')
   await wechsle(page, 'Dora')
@@ -117,7 +116,6 @@ test('Sportmodul: der Test hinter der Zahl trägt seinen Namen, nicht seine Kenn
 })
 
 test('Wochenbericht: kein Vergleich mit lückenhaften Vorwochen, wie auf «Belastung»', async ({ page }) => {
-  test.fail(true, 'Mangel TF-2: Der Bericht vergleicht mit dem Vierwochenmittel ab 21 erfassten Tagen und zählt fehlende Tage als 0')
   await team(page)
   await page.goto('/belastung')
   await wechsle(page, 'Emil')
