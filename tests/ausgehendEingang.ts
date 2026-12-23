@@ -8,6 +8,8 @@ export { ensureEnvelope, revokeShare, shareCategory } from '../src/lib/supabase/
 export { endedShares, noteHealthChange, noteRetraction, retractionPending } from '../src/lib/supabase/retractionQueue'
 export { retractShares } from '../src/lib/supabase/shareRetraction'
 export { createHealthKey, dropHealthOnServer, resetHealthKey } from '../src/lib/supabase/healthSync'
+export { grantAiConsent, withdrawAiConsent } from '../src/lib/aiConsent'
+export { setSensitiveConsent } from '../src/lib/supabase/sensitiveConsent'
 export { acceptDpa } from '../src/lib/supabase/dpa'
 export { deleteAccount } from '../src/lib/supabase/auth'
 export { writeServerRole } from '../src/lib/supabase/accountRole'

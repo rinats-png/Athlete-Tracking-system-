@@ -1051,11 +1051,14 @@ test.describe('Lauf', () => {
         near(weeks[52 - w].km, km[w], 1e-9)
         expect(weeks[52 - w].runs).toBe(n[w])
       }
-      const prev = avg(km.slice(2, 6))
+      // Vorwochen zählen nur mit eingetragenen Läufen; die direkte muss zählen (Registerprüfung Teil M).
+      const known = km.slice(2, 6).filter((_, i) => n[i + 2] > 0)
+      const prev = n[2] > 0 ? avg(known) : 0
       const j = rm.volumeJump(weeks)
       if (km[1] >= 30 && prev > 0 && km[1] > 1.3 * prev + 1e-9) near(j?.pct, Math.round((km[1] / prev - 1) * 100), 0)
       else expect(j).toBeNull()
-      near(rm.derivedWeeklyGoal(weeks), avg(km.slice(1, 5)), 1e-9)
+      if (n.slice(1, 5).every((x) => x > 0)) near(rm.derivedWeeklyGoal(weeks), avg(km.slice(1, 5)), 1e-9)
+      else expect(rm.derivedWeeklyGoal(weeks)).toBeNull()
       const c = rm.consistency(acts, TODAY)
       expect(c.hitsLastSix).toBe(n.slice(1, 7).filter((x) => x >= 3).length)
       let streak = 0
@@ -1791,7 +1794,7 @@ test.describe('Training', () => {
       expect(got.feedbackCount).toBe(rated.length)
       if (rated.length) near(got.mean, avg(rated), 1e-12)
       else expect(got.mean).toBeNull()
-      expect(got.suggestedPct).toBe(rated.length < 2 ? null : avg(rated) <= 2 ? 10 : avg(rated) >= 4 ? -10 : null)
+      expect(got.suggestedPct).toBe(rated.length < 2 ? null : avg(rated) <= 2 ? null : avg(rated) >= 4 ? -10 : null)
     }
     expect(reviewFeedback({ startDay: add(TODAY, -2), completions: [] } as Any, TODAY).reason).toBe('too_early')
     expect(reviewFeedback({ startDay: add(TODAY, -9), completions: [completion(1, 1, true)] } as Any, TODAY).suggestedPct).toBe(-10)

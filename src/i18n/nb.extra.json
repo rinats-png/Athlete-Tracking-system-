@@ -1,4 +1,32 @@
 {
+  "evaluation": {
+    "gap": {
+      "no_norm": "Det finnes ingen kontrollert norm for denne testen.",
+      "no_dataset": "Det finnes ikke noe egnet datasett for denne testen.",
+      "first": "Dette er din første sammenlignbare måling. Utviklingen vises fra og med neste.",
+      "no_goal": "Du har ikke satt et mål for denne testen.",
+      "undefined_measure": "Testen fastsetter ikke hva verdien teller. To resultater kan derfor ikke sammenlignes sikkert."
+    },
+    "limit": {
+      "protocol_differs": "Protokollen eller gruppen i kilden avviker fra målingen din.",
+      "small_sample": "Liten gruppe med bare 30 til 49 personer. Midten av gruppen er bare til orientering, uten avstand og uten rang.",
+      "center_only": "For denne gruppen er bare avstanden til midten dokumentert, ikke en rang.",
+      "coarse_rank": "Ved denne gruppestørrelsen er bare fjerdedelen dokumentert, ikke en nøyaktig rang.",
+      "outside_range": "Verdien din ligger utenfor de dokumenterte verdiene. En nøyaktig rang er ikke dokumentert.",
+      "competition_field": "Det sammenlignes bare med personer som har deltatt i konkurranser.",
+      "low_source_quality": "Kilden er bare begrenset pålitelig for en sammenligning.",
+      "machine_read": "Verdiene er lest maskinelt fra kilden og er ennå ikke kontrollert av et menneske."
+    },
+    "deviation": {
+      "pull_up_max_reps": "Annen utførelse: i kilden ble det trukket opp i en bjelke, ikke i en stang.",
+      "vertical_jump_reach": "Utførelsen er ikke fullt kjent: kilden oppgir ikke antall forsøk, hvordan resultatet ble regnet eller armsving.",
+      "judogi_chin_up_reps": "Annen utførelse: kilden teller ved størst bøyning i albuen, appen først når haken er over grepshøyden.",
+      "shuttle_5x5m": "Utførelsen er ikke fullt kjent: kilden oppgir verken tidtaking eller start.",
+      "seated_med_ball_throw": "Annen utførelse: kilden bruker det beste av to forsøk, appen det beste av tre. Den oppgir verken beinstilling eller målepunkt."
+    },
+    "rank": "Rang omtrent {{rank}} av 100, mulig er {{from}} til {{to}}",
+    "rankNote": "Intervallet tar bare hensyn til antall personer i gruppen, ikke til variasjonen i målingen din."
+  },
   "observation": {
     "title": "Observasjoner",
     "intro": "Tall som ikke er prestasjon: restitusjon, miljø, sensorer, kropp, screening. De registreres og vises over tid — men vurderes aldri og telles aldri inn i prestasjonsprofilen.",
@@ -132,7 +160,8 @@
     "scoring": "Vurdering og evaluering",
     "scoringNote": "Appen plasserer bare et resultat der en dokumentert referanse er lagret.",
     "figure": "Skisse",
-    "imageAlt": "Illustrasjon til testen: {{name}}"
+    "imageAlt": "Illustrasjon til testen: {{name}}",
+    "houseRule": "KYDON-regel, ikke vitenskapelig vurdert: Oppvarming, oppvarmingssett, pauser og intervaller før ny test fastsetter KYDON."
   },
   "compare": {
     "title": "Utøversammenligning",
@@ -176,7 +205,6 @@
     "presentOf": "{{present}} av {{total}} deltar",
     "tooMany": "Høyst {{max}} deltakere per testdag.",
     "title": "Testdag",
-    "plural": "Testdager",
     "intro": "Én økt, flere utøvere, flere stasjoner. Appen deler inn gruppene og sier hvem som er hvor, når.",
     "new": "Opprett testdag",
     "none": "Ingen testdag er planlagt.",
@@ -507,7 +535,6 @@
     "sortedBy": "Den som trenger oppmerksomhet, kommer først.",
     "filterAttention": "Bare flaggede",
     "noneFlagged": "Ingen er flagget akkurat nå.",
-    "name": "Navn",
     "lastAssessment": "Siste testøkt",
     "attention": "Flagg",
     "results_one": "{{count}} måling",
@@ -520,8 +547,6 @@
       "no_assessment": "Ingen måling ennå"
     },
     "method": "Trenden er en flertallsavgjørelse over testene der en i det hele tatt kan beregnes — bevisst ikke et snitt av stigningstall, fordi prosent per 30 dager ikke kan snittes meningsfullt på tvers av ulike tester. «Trenger oppmerksomhet» er ingen dom over personen, men en peker til én av de oppgitte grunnene. En test teller bare hvis endringen er større enn den egne målefeilen.",
-    "emptyTitle": "Ingen utøvere ennå",
-    "emptyBody": "Trykk på «Legg til utøver» i trenerområdet. Et navn er nok.",
     "soloTitle": "Trenermodus er av",
     "soloBody": "Dette området viser flere utøvere side om side. I solomodus ville det vært en tabell med nøyaktig én rad — dashbordet sier det bedre.",
     "switchMode": "Bytt modus",
@@ -855,7 +880,7 @@
     },
     "nextDate": "Neste økt",
     "nextFixed": "Satt av deg. Dette overstyrer appens forslag overalt der neste økt vises.",
-    "nextSuggested": "Appens forslag basert på vanlig intervall. Så snart du velger en dato, gjelder ditt valg.",
+    "nextSuggested": "Appens forslag etter KYDONs standardverdi. Så snart du velger en dato, gjelder ditt valg.",
     "suggested": "Foreslått",
     "fromDocument": "fra kildelisten",
     "addedForDiscipline": "lagt til",
@@ -1097,13 +1122,13 @@
     "overdueEmpty": "Ingenting er forfalt.",
     "overdueLine": "{{test}} er ikke testet på {{weeks}} uker.",
     "intervals": "Retestintervaller",
-    "intervalsHint": "Intervall i dager per test. Uten verdi gjelder standarden på {{days}} dager.",
+    "intervalsHint": "Intervall i dager per test. Uten angivelse gjelder KYDONs standardverdi på {{days}} dager.",
     "interval": "Intervall",
     "suggest": "Forslag fra historikken din: {{days}} dager",
     "apply": "Bruk",
     "noSuggestion": "Et forslag vises fra tre målinger.",
     "dueOn": "forfaller {{date}}",
-    "default": "Standard",
+    "default": "KYDONs standardverdi",
     "calendar": "Last ned kalenderfil",
     "calendarHint": "Én heldagsavtale per forfalt ny måling, med varsel tre dager før. Fungerer i alle kalendere og uten nett — det er den pålitelige veien.",
     "calendarEmpty": "Ingen retest er forfalt ennå. Så snart en test bør gjentas, ligger filen klar her.",
@@ -1199,7 +1224,7 @@
     "age": {
       "title": "Først fra atten år",
       "subtitle": "Helsedelen låses opp fra {{age}} år",
-      "tooYoung": "Disse dataene er særlige kategorier etter art. 9 GDPR. For mindreårige måtte foresatte samtykke — et spørsmål denne appen heller unngår enn besvarer halvveis. Fra {{age}} år er området åpent.",
+      "tooYoung": "Disse dataene er særlige kategorier etter art. 9 GDPR. For mindreårige måtte foresatte samtykke — et spørsmål denne appen heller unngår enn besvarer halvveis. Fra {{age}} år er området åpent. KYDON-regel, ikke vitenskapelig vurdert: KYDON har satt grensen på {{age}} år.",
       "noBirthDate": "Uten fødselsdato i profilen forblir området lukket: en ukjent alder er ingen oppnådd alder."
     },
     "consent": {
@@ -1508,6 +1533,14 @@
       "closed": "Du kan alltid se, eksportere og slette dem.",
       "open": "Se og slett enkeltdager."
     },
+    "lost": {
+      "title_one": "{{count}} oppføring ligger på denne enheten, men ikke lenger i kontoen.",
+      "title_other": "{{count}} oppføringer ligger på denne enheten, men ikke lenger i kontoen.",
+      "why": "Du slettet trolig dette på en annen enhet for mer enn 90 dager siden; så lenge husker kontoen en sletting. Til du svarer, blir alt her og går verken til kontoen eller inn i en deling.",
+      "hint": "«Slett endelig» fjerner avkryssede oppføringer på alle enheter; resten blir og kommer tilbake til kontoen.",
+      "alike": "{{count}} oppføringer ser like ut her og kan bare velges samlet.",
+      "keep": "Behold"
+    },
     "missing": {
       "title_one": "På denne enheten mangler {{count}} oppføring som fortsatt ligger i kontoen.",
       "title_other": "På denne enheten mangler {{count}} oppføringer som fortsatt ligger i kontoen.",
@@ -1517,6 +1550,9 @@
       "each": "Se og velg enkeltvis",
       "hint": "«Slett endelig» sletter de avkryssede oppføringene på alle enheter, resten kommer tilbake.",
       "uploaded": "lastet opp {{date}}",
+      "alike": "{{count}} oppføringer ser like ut her. De er derfor ikke krysset av og kan bare velges samlet. «Vis innhold» skiller dem fra hverandre.",
+      "show": "Vis innhold",
+      "unread": "Innholdet kan ikke leses akkurat nå.",
       "restore": "Gjenopprett",
       "drop": "Slett endelig"
     }
@@ -1708,7 +1744,7 @@
     "doneWhy": "Bekreftede merknader der funnet fortsatt gjelder. Etter hvileperioden vurderes de på nytt.",
     "suppressed_one": "{{count}} skjult merknad hviler akkurat nå.",
     "suppressed_other": "{{count}} skjulte merknader hviler akkurat nå.",
-    "noAdvice": "En merknad er en anledning til å se nærmere, ikke en instruks og ingen diagnose. Om og hva som skal endres, avgjør et menneske.",
+    "noAdvice": "En merknad er en anledning til å se nærmere, ikke en instruks og ingen diagnose. Om og hva som skal endres, avgjør et menneske. KYDON-regel, ikke vitenskapelig prøvd: KYDON har selv valgt hvor mange verdier og dager som skal til før en merknad vises. Ingen merknad er ingen klarering.",
     "summaryTitle_one": "{{count}} merknad",
     "summaryTitle_other": "{{count}} merknader",
     "summaryNew_one": "{{count}} av dem ny",
@@ -1771,6 +1807,7 @@
       "quality_flags_recent": "{{count}} av {{total}} målinger de siste 60 dagene har et forbehold.",
       "pr_beyond_noise": "Den nye bestenoteringen ligger utenfor målevariasjonen din.",
       "pr_within_noise": "Den nye bestenoteringen ligger fortsatt innenfor målevariasjonen din.",
+      "pr_noise_unknown": "Om den nye bestenoteringen ligger utenfor målevariasjonen, vet man ennå ikke.",
       "two_declines_beyond_noise": "De to siste målingene ligger lenger under ditt tidligere nivå enn målevariasjonen din forklarer.",
       "week_above_own_level_atLeast": "Denne uken ligger minst {{pct}} % over din vanlige uke.",
       "week_above_own_level": "Denne uken ligger {{pct}} % over din vanlige uke.",
@@ -1807,7 +1844,7 @@
       },
       "measurement_quality_low": {
         "title": "Målinger med forbehold",
-        "body": "{{count}} av {{total}} nyere målinger er ikke fullt gyldige, for eksempel fordi en maksimaltest ikke ble gjennomført til utmattelse. Verdiene blir stående, de veier bare mindre."
+        "body": "{{count}} av {{total}} nyere målinger er ikke fullt gyldige, for eksempel fordi en maksimaltest kanskje ikke ble gjennomført til utmattelse. Verdiene blir stående, de veier bare mindre."
       },
       "benchmark_gap": {
         "title": "{{subject}} ligger under de andre aksene dine",
@@ -1845,7 +1882,7 @@
       },
       "data_incomplete": {
         "title": "Dagbok med hull",
-        "body": "{{pct}} % av de siste 14 dagene er registrert. Under halvparten kan forløp knapt leses."
+        "body": "KYDON-regel, ikke vitenskapelig vurdert: Under halvparten gjør KYDON oppmerksom på hull i dagboken. {{pct}} % av de siste 14 dagene er registrert."
       },
       "decision_review_due": {
         "title": "Gjennomgå beslutning",
@@ -1873,15 +1910,15 @@
       },
       "fueling_below_plan": {
         "title": "Inntak i lange økter under spennet",
-        "body": "{{count}} økter de siste to ukene lå under det publiserte spennet for varigheten sin (sist {{perHour}} g/h). En anledning til å se på inntaket — ikke et funn."
+        "body": "{{count}} økter de siste to ukene lå under spennet for varigheten sin (over 2,5 timer er den nedre grensen satt av KYDON) (sist {{perHour}} g/h). En anledning til å se på inntaket — ikke et funn. KYDON-regel, ikke vitenskapelig vurdert: KYDON har fastsatt når denne meldingen vises."
       },
       "gi_issue_pattern": {
         "title": "Gjentatte mage-tarm-plager",
-        "body": "{{count}} økter de siste to ukene med tydelige plager. En anledning til å se på inntak og tidspunkt — ved vedvarende plager bør det avklares med lege."
+        "body": "{{count}} økter de siste to ukene med tydelige plager. En anledning til å se på inntak og tidspunkt — ved vedvarende plager bør det avklares med lege. KYDON-regel, ikke vitenskapelig vurdert: KYDON har fastsatt når denne meldingen vises."
       },
       "weight_rate_outside_target": {
         "title": "Vekt to uker utenfor båndet ditt",
-        "body": "Denne uken {{rate}} %, uken før {{previous}} %; båndet ditt ligger på {{min}} til {{max}} % per uke."
+        "body": "Denne uken {{rate}} %, uken før {{previous}} %; båndet ditt ligger på {{min}} til {{max}} % per uke. KYDON-regel, ikke vitenskapelig vurdert: KYDON har fastsatt når denne meldingen vises."
       }
     }
   },
@@ -1951,7 +1988,9 @@
     "noAnswers": "Ingen spørsmål besvart ennå.",
     "save": "Bruk",
     "skip": "Hopp over",
-    "disclaimer": "Alle oppføringer er egenvurderinger på én dag, ikke målinger. Dagsform er det uvektede snittet av de besvarte spørsmålene — en vekting lot seg ikke begrunne. KYDON utleder verken treningsklarering eller helsevurdering av dette."
+    "disclaimer": "Alle oppføringer er egenvurderinger på én dag, ikke målinger. Dagsform er det uvektede snittet av de besvarte spørsmålene — en vekting lot seg ikke begrunne. KYDON utleder verken treningsklarering eller helsevurdering av dette.",
+    "sleepRule": "KYDON-regel, ikke vitenskapelig vurdert: For denne ene natten regnes under 6 t som «ugunstig» og fra 7 t som «gunstig».",
+    "sleepRuleMinor": "KYDON-regel, ikke vitenskapelig vurdert: For denne ene natten regnes under 8 t (til og med 12 år under 9 t) som «ugunstig». Den amerikanske etaten CDC bruker disse timegrensene for vanlig søvn."
   },
   "load": {
     "gaps": "Det mangler opplysninger i {{weeks}} av de siste 4 ukene (manglende dager: {{days}}; sist {{list}}). En hviledag er en oppføring uten økt med minst én opplysning; du kan legge den til senere i dagboken. Dager før din første økt og dager med trening eller aktivitet uten økt regnes som ukjente. Var det trening eller aktivitet en dag, legg inn økten.",
@@ -2096,7 +2135,10 @@
       "noWeight": "Uten kroppsmasse ingen spenn — registrer vekten din i dagboken.",
       "noDiary": "Uten dagbokoppføring de siste sju dagene er belastningen ukjent.",
       "eaten": "Spist i dag: {{value}} g",
-      "source": "Spenn per kg kroppsmasse etter Thomas, Erdman & Burke (2016, ACSM-posisjonspapir) og Burke et al. (2011); protein: Morton et al. (2018): karbohydrater 3–5 / 5–7 / 6–10 / 8–12 g/kg etter nivå, protein 1,6–2,2 g/kg. Nivået ut fra treningsminuttene er en fastsettelse fra KYDON. En målestokk, ikke et mål — hva du spiser, bestemmer du."
+      "source": "Spenn per kg kroppsmasse etter Thomas, Erdman & Burke (2016, ACSM-posisjonspapir) og Burke et al. (2011): karbohydrater 3–5 / 5–7 / 6–10 / 8–12 g/kg etter nivå. Nivået ut fra treningsminuttene er en fastsettelse fra KYDON. En målestokk, ikke et mål — hva du spiser, bestemmer du.",
+      "proteinSource": "Protein: spenn satt av KYDON, med utgangspunkt i Morton et al. (2018, styrketrening). International Society of Sports Nutrition oppgir 1,4–2,0 g/kg for de fleste som trener (Jäger et al. 2017, CC BY 4.0).",
+      "proteinRule": "KYDON-regel, ikke vitenskapelig vurdert: Protein 1,6–2,2 g/kg gjelder her likt for alle idretter. Forskningen bak gjelder styrketrening hos voksne.",
+      "proteinMinor": "KYDON-regel, ikke vitenskapelig vurdert: Under 18 år eller uten fødselsdato i profilen viser KYDON ikke noe proteinspenn. Spør en ernæringsfaglig person."
     },
     "band": {
       "none": "under 45 min: inntak ikke nødvendig",
@@ -2142,8 +2184,8 @@
       "title": "Regel for din gren",
       "noDiscipline": "Ingen gren valgt",
       "noDisciplineBody": "Velg grenen din i profilen, så viser KYDON den passende regelen.",
-      "none": "Det finnes ennå ingen belagt regel for denne grenen. KYDON utleder ingen — inntil videre gjelder spennet etter belastning.",
-      "scope": "En målestokk basert på konsensusdokumenter, ikke et individuelt mål og ikke kostholdsrådgivning. Ved vektklasser, vektnedgang eller tegn på energimangel hører avgjørelsen hjemme hos idrettsmedisin og ernæringsfaglig personell; KYDON regner ikke noe på dette (IOC-konsensus REDs 2023).",
+      "none": "Det finnes ennå ingen regel for denne grenen. KYDON utleder ingen — inntil videre gjelder spennet etter belastning.",
+      "scope": "En grov målestokk, ikke et individuelt mål og ikke kostholdsrådgivning. Ved vektklasser, vektnedgang eller tegn på energimangel hører avgjørelsen hjemme hos idrettsmedisin og ernæringsfaglig personell; KYDON regner ikke noe på dette (IOC-konsensus REDs 2023).",
       "carbsHow": "Innenfor spennet følger dagen belastningen: lette dager nederst, harde dager og dagene før konkurranse øverst.",
       "hyponatremia": "Drikk ikke mer enn nødvendig: vektøkning under en lang økt er et varselsignal, ikke et mål.",
       "version": "Regelversjon {{version}}, gjennomgått {{date}}",
@@ -2151,7 +2193,7 @@
         "none_in_race": "Trengs som regel ikke under selve løpet; det som kommer før veier tyngre.",
         "g30_60": "Under konkurranse 30–60 g karbohydrater per time, avhengig av varighet og toleranse.",
         "g30_90": "Under konkurranse 30–60 g per time, fra cirka 2,5 timer opptil cirka 90 g per time med flere karbohydrattyper.",
-        "g60_90": "Under konkurranse opptil omtrent 90 g karbohydrater per time, med flere karbohydrattyper og øvd på forhånd.",
+        "g60_90": "Under konkurranse først over 2,5 timer opptil omtrent 90 g karbohydrater per time, med flere karbohydrattyper og øvd på forhånd; ved 1 til 2,5 timer 30–60 g.",
         "advanced": "90–120 g per time først etter magetrening og aldri som standard; grunnlaget for det er tydelig svakere.",
         "between_bouts": "Som regel ingenting under kampen; mellom kampene små mengder lettfordøyelige karbohydrater og væske, så langt det tåles.",
         "breaks": "I pauser, time-outer og til pause små mengder karbohydrater og væske, så langt det tåles."
@@ -2187,7 +2229,8 @@
           "secondary_verified": "Kontrollert via sekundærkilde",
           "not_reverified": "Ennå ikke kontrollert mot originalteksten"
         }
-      }
+      },
+      "houseBand": "KYDON-regel, ikke vitenskapelig vurdert: KYDON har satt dette spennet for idretten din. Harde dager kan kreve mer."
     },
     "plan": {
       "title": "Plan for en økt",
@@ -2215,7 +2258,9 @@
       "proteinMeal": "Protein per måltid (0,3 g/kg)",
       "rehydrate": "Erstatning av det målte tapet (125–150 %), over flere timer",
       "note": "Et spenn fra konsensusdokumenter, ikke et mål. Ingen veiledning for vektklasser eller vektnedgang.",
-      "duringBouts": "Under selve kampen som regel ikke noe inntak — se konkurransedagen nedenfor."
+      "duringBouts": "Under selve kampen som regel ikke noe inntak — se konkurransedagen nedenfor.",
+      "basis": "Kilde: Thomas, Erdman & Burke 2016. Kontrollstatus: KI-lesning av versjonen fra Dietitians of Canada, ikke godkjent av en fagperson.",
+      "kydonFloor": "Den nedre grensen på 30 g over 2,5 timer er satt av KYDON; kilden oppgir ingen der."
     },
     "profile": {
       "title": "Dine verdier",
@@ -2227,9 +2272,9 @@
       "gut": "Magegrense",
       "tolerated": "Tålt opptil {{value}} g/t",
       "trouble": "Plager fra {{value}} g/t",
-      "gutN": "Fra {{n}} økter på 45 minutter eller mer med inntak og plageangivelse.",
+      "gutN": "Fra {{n}} økter på 45 minutter eller mer med inntak og plageangivelse. KYDON-regel, ikke vitenskapelig vurdert: Som tålt regnes høyst lette plager (0 eller 1 av 3).",
       "feel": "Energi etter inntak",
-      "feelWithin": "innenfor spennet: {{mean}} av 5 ({{n}} økter)",
+      "feelWithin": "innenfor spennet eller over: {{mean}} av 5 ({{n}} økter)",
       "feelBelow": "under: {{mean}} av 5 ({{n}} økter)",
       "feelNote": "Beskrivende: to grupper med gjennomsnitt, ikke bevis for årsak.",
       "source": "Egenrapportering og målinger fra dagboken din. Svetterate etter Sawka et al. (2007), mageforløp etter Costa et al. (2017)."
@@ -2304,7 +2349,7 @@
         "small": "Kort pause (10–29 minutter): små mengder lettfordøyelige karbohydrater og væske.",
         "snack": "Lengre pause (30 minutter eller mer): en liten matbit med karbohydrater, lite fett og fiber, pluss væske."
       },
-      "evidence": "Mengdene er overført fra utholdenhetsstudier (30–60 g per time, regnet om til pausen) — evidens lav. Kildene om kampsport sier bare «lite og lettfordøyelig».",
+      "evidence": "Mengdene er overført fra utholdenhetsstudier (30–60 g per time, regnet om til pausen) — evidens lav. Kildene om kampsport sier bare «lite og lettfordøyelig». KYDON-regel, ikke vitenskapelig vurdert: KYDON har satt grensene på 10 og 30 minutter.",
       "scope": "Bare mat og væske mellom kampene. Ingenting om veiing, vekt eller tiden etterpå."
     },
     "weightClass": {
@@ -2436,7 +2481,7 @@
     },
     "error": {
       "unreadable": "Videoen kunne ikke leses.",
-      "model": "Gjenkjenningen kunne ikke lastes.",
+      "model": "Gjenkjenningen mislyktes. Prøv igjen.",
       "no_person": "Ingen person ble gjenkjent i videoen.",
       "too_few_frames": "For få bilder med en gjenkjent person.",
       "no_motion": "Ingen løpebevegelse gjenkjent.",
@@ -2742,7 +2787,7 @@
         "evidenced": "Støttet av dataene dine",
         "hint": "Et hint, ingen diagnose"
       },
-      "findingNote": "Et funn beskriver det som skiller seg tydeligst ut i dataene dine. Det erstatter verken trening eller medisinsk råd. KYDON-regel, ikke vitenskapelig vurdert: KYDON melder et hopp i mengden først fra 30 km i uka og mer enn 30 % økning. Under det kommer ingen advarsel.",
+      "findingNote": "Et funn beskriver det som skiller seg tydeligst ut i dataene dine. Det erstatter verken trening eller medisinsk råd. KYDON-regel, ikke vitenskapelig vurdert: KYDON melder et hopp i mengden først fra 30 km i uka og mer enn 30 % økning. Under det kommer ingen advarsel. Det kreves også to fullførte uker med data. Det sammenlignes med snittet av de tellende ukene blant de fire før (registrerte løp eller dokumentert hvile); uken rett før må telle.",
       "period": "Periode",
       "sourceNote": "Alle verdier beregnes fra øktene du har importert, på denne enheten.",
       "form": {
@@ -2761,7 +2806,7 @@
         "fitness": "Kondisjon",
         "fatigue": "Tretthet",
         "ramp": "Endring 7 dager",
-        "note": "Form = kondisjon minus tretthet (Banister, 42 og 7 dager). Belastning er varighet ganger pulsandel i andre.",
+        "note": "Form = kondisjon minus tretthet (Banister, 42 og 7 dager). Belastning er varighet ganger pulsandel i andre. KYDON-regel, ikke vitenskapelig prøvd: KYDON har selv valgt grensene for ordene. «Uthvilt» betyr bare mindre belastning enn før og er ingen klarering.",
         "estimated": "For {{n}} økter uten puls er belastningen anslått."
       },
       "year": {
@@ -2777,23 +2822,24 @@
         "title": "Ukevolum",
         "sub": "Kilometer per uke og uker med minst tre løpeturer",
         "noGoal": "Ukemål kan ikke utledes ennå",
-        "ringsAlt": "Denne uken {{week}} prosent av kilometermålet, {{hits}} av 6 uker med minst tre løpeturer",
+        "ringsAlt": "Denne uken {{week}} prosent av kilometermålet; uker med minst tre løpeturer: {{hits}} av {{weeks}}",
         "ringWeek": "Denne uken",
-        "ringConsistency": "Siste 6 uker med 3+ løpeturer",
+        "ringConsistency": "Siste uker med 3+ løpeturer",
         "derived": "Målet er utledet fra de siste ukene dine, ikke forhåndsinnstilt.",
         "w12": "12 uker",
         "w26": "26 uker",
         "w52": "52 uker",
         "barsAlt": "Ukekilometer, denne uken {{km}} km",
         "goalLine": "Ukemål {{km}} km",
-        "active": "Aktive dager"
+        "active": "Aktive dager",
+        "ringsAltNoGoal": "Uker med minst tre løpeturer: {{hits}} av {{weeks}}"
       },
       "pred": {
         "title": "Løpsprognose",
         "sub": "Fra den sterkeste turen din: VDOT {{vdot}} ({{km}} km den {{date}})",
         "half": "Halvmaraton",
         "marathon": "Maraton",
-        "easy": "Rolig tempo: {{fast}} til {{slow}} per km",
+        "easy": "KYDON-regel, ikke vitenskapelig prøvd: rolig betyr her ikke raskere enn {{fast}} per km. Kjennes det ikke rolig, løp saktere.",
         "target": "Måldistanse",
         "outlook": {
           "ambitious": "Ambisiøst",
@@ -2838,7 +2884,7 @@
       },
       "shoes": {
         "title": "Sko",
-        "sub": "Kilometer per par — streken markerer 700 km"
+        "sub": "Kilometer per par. KYDON-regel, ikke vitenskapelig prøvd: fargemerket fra 600 km."
       },
       "data": {
         "title": "Data og antakelser",
@@ -2848,7 +2894,7 @@
         "noHr": "Økter uten puls",
         "assumed": "antatt",
         "none": "kan ikke utledes",
-        "formula": "Formler: VDOT etter Daniels og Gilbert, løpstider etter Riegel, form etter Banister. Terskelpuls, belastning uten puls og inndeling av turer er egne, foreløpige antakelser."
+        "formula": "Formler: VDOT etter Daniels og Gilbert, løpstider etter Riegel, form etter Banister. Terskelpuls, belastning uten puls og inndeling av turer er egne, foreløpige antakelser. KYDON-regel, ikke vitenskapelig prøvd: uten din egen hvilepuls i profilen regner KYDON med 50 slag. Det endrer belastning og formkurve."
       },
       "weather": {
         "title": "Vær på løpsdagen (valgfritt)",
@@ -2882,7 +2928,7 @@
       "volume_jump": {
         "lead": "Volumet ditt har",
         "accent": "hoppet",
-        "text": "Forrige uke lå {{pct}} prosent over snittet før: {{km}} km. KYDON-regel, ikke vitenskapelig vurdert: Følg ekstra med på plager etter et slikt hopp."
+        "text": "Forrige uke lå {{pct}} prosent over snittet før: {{km}} km. Sammenligningsuker med registrerte løp eller dokumentert hvile: {{weeks}}. KYDON-regel, ikke vitenskapelig vurdert: Følg ekstra med på plager etter et slikt hopp."
       },
       "hard_too_hard": {
         "lead": "Harde økter ligger",
@@ -2902,7 +2948,8 @@
       "steady": {
         "lead": "Akkurat nå",
         "accent": "ingen melding",
-        "text": "I {{hits}} av de siste 6 avsluttede ukene løp du minst tre ganger. Ingen melding er ingen friskmelding."
+        "text": "Avsluttede uker med minst tre løpeturer: {{hits}} av {{weeks}}. Ingen merknad er ingen klarering.",
+        "textNoWeek": "Ingen fullført uke med data ennå. Ingen melding betyr ikke at alt er i orden."
       },
       "num": {
         "easyAboveZ3": "over sone 2",
@@ -2941,7 +2988,7 @@
       },
       "consistency": {
         "title": "Jevnhet",
-        "text": "{{hits}} av 6 uker med minst tre løpeturer."
+        "text": "Uker med minst tre løpeturer: {{hits}} av {{weeks}}."
       },
       "habit": {
         "title": "Andel tidlige turer",
@@ -2949,7 +2996,7 @@
       },
       "gear": {
         "title": "Sko i bruk",
-        "text": "{{name}} har {{km}} km. Fra omtrent 600 til 800 km lønner det seg å sjekke tilstanden."
+        "text": "{{name}} har {{km}} registrerte km. KYDON-regel, ikke vitenskapelig prøvd: fra 600 km er det verdt å se over tilstanden. Tallet alene er ingen grunn til nye sko."
       }
     },
     "fileError": {
@@ -2962,89 +3009,6 @@
       "unsafe_xml": "inneholder deklarasjoner som av sikkerhetshensyn ikke leses"
     },
     "notTaken": "Ikke importert. Meldingen på denne siden sier hva som skjedde med det."
-  },
-  "coachToday": {
-    "eyebrow": "Lagoversikt",
-    "title": "I dag",
-    "week": "Uke {{from}} til {{to}}",
-    "status": {
-      "title": "Lagstatus",
-      "athletes_one": "{{count}} utøver",
-      "athletes_other": "{{count}} utøvere",
-      "current": "Oppdatert",
-      "review": "Bør sjekkes",
-      "overdue": "Forfalt",
-      "note": "De tre gruppene beskriver bare dataene: når siste måling ble gjort og om en utvikling eller datagrunnlaget bør sjekkes. De er ingen vurdering av en person."
-    },
-    "priority": {
-      "title": "Se først",
-      "flagged_one": "{{count}} merket",
-      "flagged_other": "{{count}} merket",
-      "all": "Alle utøvere",
-      "none": "Ingen trenger datagjennomgang denne uken."
-    },
-    "reason": {
-      "declining": "Utvikling faller over flere tester",
-      "overdue": "Måling forfalt",
-      "overdueDays": "Måling forfalt for {{days}} dager siden",
-      "thin_data": "Datagrunnlaget er fortsatt tynt",
-      "no_assessment": "Ingen måling ennå"
-    },
-    "matrix": {
-      "title": "Lagets varmekart",
-      "sub": "Persentil per akse, mørkere betyr høyere",
-      "open": "Åpne varmekartet",
-      "noData": "ingen data"
-    },
-    "testDay": {
-      "title": "Neste testdag",
-      "body": "{{athletes}} utøvere · {{stations}} stasjoner",
-      "open": "Åpne testdagen",
-      "none": "Ingen testdag planlagt."
-    },
-    "pattern": {
-      "title": "Mønster i laget",
-      "body": "For {{open}} av {{covered}} utøvere ligger «{{axis}}» under kravet for disiplinen. Det er en observasjon om gruppen, ikke en årsak.",
-      "none": "Ingen mønster: ingen akse der minst 4 utøvere og halvparten av de vurderte ligger under kravet."
-    },
-    "actions": {
-      "title": "Hurtigtilgang",
-      "testDay": "Planlegg testdag",
-      "review": "Gå gjennom utøvere",
-      "report": "Grupperapport"
-    },
-    "checkins": {
-      "title": "Innsjekker denne uken",
-      "count": "{{done}} av {{total}} utøvere",
-      "none": "Ingen innsjekker denne uken ennå.",
-      "noneFlagged": "Ingen avviker fra sin egen baseline.",
-      "dev": {
-        "soreness": "Muskelsårhet høyere enn de 28 dagene før",
-        "stress": "Stress høyere enn de 28 dagene før",
-        "energy": "Energi lavere enn de 28 dagene før"
-      },
-      "values": "Snitt {{recent}} i stedet for {{baseline}}",
-      "note": "Beskriver bare avviket fra utøverens egen baseline (siste 3 dager mot de 28 før). Selvvurdering, ikke en måling, ingen årsak."
-    },
-    "copilot": {
-      "title": "Oppsummering og utkast",
-      "sub": "KYDON skriver utkast, du sender dem selv.",
-      "status": "{{current}} oppdatert, {{review}} å se på, {{overdue}} forfalt, av {{total}} utøvere.",
-      "priority_one": "Se først på {{count}} utøver.",
-      "priority_other": "Se først på {{count}} utøvere.",
-      "testDay": "Neste testdag: {{title}} den {{on}} med {{athletes}} utøvere.",
-      "draftsTitle": "Meldingsutkast",
-      "copy": "Kopier",
-      "copied": "Kopiert",
-      "none": "Ingen utkast nødvendig.",
-      "noName": "Utøver",
-      "draft": {
-        "overdue": "Hei {{name}}, din neste måling har vært aktuell i {{days}} dager. Passer en time denne uken?",
-        "declining": "Hei {{name}}, jeg ser en fallende utvikling i de siste målingene dine. La oss se på dataene sammen.",
-        "thin_data": "Hei {{name}}, for en pålitelig vurdering mangler det flere målinger. Skal vi planlegge en økt?",
-        "no_assessment": "Hei {{name}}, det finnes ingen måling av deg ennå. Når passer en første økt?"
-      }
-    }
   },
   "more": {
     "eyebrow": "Mer",
@@ -3331,20 +3295,6 @@
       "note": "Målet setter du selv. KYDON sammenligner bare og vurderer ikke."
     }
   },
-  "phrase": {
-    "button": "Formuler som tekst",
-    "note": "Formulert av en språkmodell. Alle tall kommer fra fakta og er kontrollert.",
-    "usage": "{{used}} av {{limit}} kall denne måneden.",
-    "reason": {
-      "disabled": "Omformulering er ikke slått på.",
-      "unavailable": "Det krever en konto og tilkobling. Det faste svaret blir stående.",
-      "not_entitled": "Omformulering hører til Pro. Det faste svaret blir stående.",
-      "limit_reached": "De 30 omformuleringene denne måneden er brukt opp. Det faste svaret blir stående.",
-      "rejected": "Teksten besto ikke tallkontrollen og vises ikke. Det faste svaret blir stående.",
-      "failed": "Det gikk ikke. Det faste svaret blir stående.",
-      "no_consent": "Uten samtykket ditt sendes ingenting til språkmodellen. Det faste svaret blir stående."
-    }
-  },
   "weeklyReport": {
     "eyebrow": "Ukerapport",
     "title": "Ukerapport",
@@ -3451,7 +3401,7 @@
       "text": "På slutten av uke {{week}} måles det på nytt: {{tests}}.",
       "none": "Uten økter finnes det ingen måling ved blokkens slutt."
     },
-    "budget": "Høy intensitet: {{used}} av {{max}} økter per uke (harde runder teller med).",
+    "budget": "KYDON-regel, ikke vitenskapelig vurdert: KYDON planlegger bare opptil {{max}} harde økter per uke. Med dine harde runder blir det {{used}}.",
     "note": "Planen er et forslag fra lagrede regler og ikke medisinsk eller terapeutisk råd. Treneren endrer og bestemmer.",
     "hint": {
       "title": "Om beleggene",
@@ -3465,7 +3415,12 @@
       "toBlock": "Til aktiv blokk",
       "pauses": "Den pågående planen din settes på pause. Du finner den under «Planer på pause» og kan fortsette den der."
     },
-    "supervision": "KYDON-regel, ikke vitenskapelig vurdert: Under 18 år bør du bare trene med kyndig tilsyn og ren teknikk. Ingen maksforsøk alene."
+    "supervision": "KYDON-regel, ikke vitenskapelig vurdert: Under 18 år bør du bare trene med kyndig tilsyn og ren teknikk. Ingen maksforsøk alene.",
+    "rules": {
+      "vo2_4x4": {
+        "limit3": "KYDON-regel, ikke vitenskapelig vurdert: bare én økt per uke og først etter ett års trening. Evidensgraden gjelder studiens program, ikke denne lavere hyppigheten."
+      }
+    }
   },
   "block": {
     "eyebrow": "Blokk",
@@ -3639,7 +3594,7 @@
     "openDose": "Åpen: ingen belagt dose, økten oppgir bare hensikten",
     "unknown": "Denne malen finnes ikke.",
     "structure": "Oppbygging",
-    "structureNote": "Tall står bare der en regel i registeret oppgir dem. Alt annet bestemmer du eller treneren din.",
+    "structureNote": "KYDON-regel, ikke vitenskapelig vurdert: blokklengde, oppstartsuker og hyppighet for åpne økter. Dosen bestemmer du eller treneren din.",
     "fit": {
       "cta": "Tilpass og ta i bruk",
       "title": "Tilpass planen",
@@ -3701,15 +3656,15 @@
       },
       "grappling_return": {
         "name": "Retur etter pause grappling",
-        "sum": "Fire uker tilbake i treningen: først restitusjon, så basis, styrke og kamprunder. Bare struktur, ingen belagt dose."
+        "sum": "Fire uker tilbake i treningen: først restitusjon, så basis, styrke og kamprunder. Bare struktur, ingen belagt dose. Etter skade eller sykdom: avklar med lege først."
       },
       "striking_return": {
         "name": "Retur etter pause striking",
-        "sum": "Fire uker tilbake i treningen: først restitusjon, så basis, styrke og kamprunder. Bare struktur, ingen belagt dose."
+        "sum": "Fire uker tilbake i treningen: først restitusjon, så basis, styrke og kamprunder. Bare struktur, ingen belagt dose. Etter skade eller sykdom: avklar med lege først."
       },
       "hybrid_return": {
         "name": "Retur etter pause hybrid",
-        "sum": "Fire uker tilbake i treningen: først restitusjon, så basis, styrke og kamprunder. Bare struktur, ingen belagt dose."
+        "sum": "Fire uker tilbake i treningen: først restitusjon, så basis og styrke. Bare struktur, ingen belagt dose. Etter skade eller sykdom: avklar med lege først."
       }
     }
   },
@@ -3809,7 +3764,7 @@
     "singleNote": "Gjelder bare denne datoen; de andre ukene er uendret.",
     "warn": {
       "key_adjacent": "Dagen før eller etter er det allerede en hard økt — planlegg to harde dager på rad bevisst.",
-      "event_close": "Nær konkurransen — harde økter rett før koster friskhet.",
+      "event_close": "Nær konkurransen: planlegg denne økten bevisst.",
       "crowded": "Det er allerede to økter denne dagen.",
       "outside_block": "Dagen ligger utenfor blokken; ukesjekk og rapport teller likevel økten."
     },
@@ -3851,7 +3806,8 @@
       "update": "Oppdater kalender",
       "done": "Filen er laget. Åpne den nå så kalenderen tar over avtalene – ved en ny eksport erstatter den eksisterende avtaler i stedet for å doble dem.",
       "cancelled": "Tatt med som avlyst: {{count}}."
-    }
+    },
+    "warnNote": "KYDON-regel, ikke vitenskapelig vurdert: disse merknadene skal gjøre deg oppmerksom. De sperrer ingenting og godkjenner ingenting."
   },
   "own": {
     "title": "Lag din egen plan",
@@ -3975,7 +3931,7 @@
     "intent": "Hensikt: {{intent}}",
     "template": "Fra malen «{{name}}».",
     "rule": "Dosen kommer fra regelen «{{rule}}» (versjon {{version}}). KYDON har ikke endret den.",
-    "day": "Dagen følger planreglene: høyst én økt per dag, ingen høyintensiv økt ved siden av harde runder, høyst tre høyintensive økter per uke. Dette er appens valg, ikke studieverdier.",
+    "day": "KYDON-regel, ikke vitenskapelig vurdert: høyst én økt per dag, ingen hard belastning ved siden av harde runder, høyst tre harde belastninger per uke. Oppgir regelen ingen hyppighet, planlegger KYDON én økt per uke.",
     "own": "Du laget denne økten selv. Den er din avgjørelse og ikke belagt av studier.",
     "open": "Denne økten oppgir bare hensikten. Det finnes ingen belagt dose, derfor står det ingen tall her.",
     "retest": "Måles ved slutten av blokken: {{test}}",
@@ -4221,7 +4177,12 @@
       "high_velocity": "Høy hastighet",
       "high_contact_plyometric": "Mange hoppkontakter",
       "high_technical_complexity": "Teknisk krevende",
-      "avoid_forced_rom": "Ikke tvunget bevegelsesutslag"
+      "avoid_forced_rom": "Ikke tvunget bevegelsesutslag",
+      "head_contact_fall": "Fallfare",
+      "cervical_load": "Nakke",
+      "fall_from_height": "Høyde",
+      "pregnancy": "Graviditet",
+      "partner_contact": "Partner"
     },
     "caution": {
       "knee_load": "Kne: ved kneplager, sjekk dybde og belastning eller velg en variant.",
@@ -4234,7 +4195,12 @@
       "high_velocity": "Høy hastighet: bare uthvilt og med ren teknikk.",
       "high_contact_plyometric": "Mange hoppkontakter: begrens totalen, hold landingene rene.",
       "high_technical_complexity": "Teknisk krevende: teknikk før belastning, helst med trener.",
-      "avoid_forced_rom": "Ikke tvunget utslag: bare så langt det går uten smerte."
+      "avoid_forced_rom": "Ikke tvunget utslag: bare så langt det går uten smerte.",
+      "pregnancy": "Ved graviditet: avklar først med lege eller jordmor øvelser med fall- eller støtfare og øvelser på rygg eller mage.",
+      "partner_contact": "Partner: avtal et stoppsignal på forhånd, og unngå sammenstøt og treff. Etter en hode- eller nakkeskade må du få medisinsk avklaring først.",
+      "head_contact_fall": "Fallfare: du kan miste balansen. Velg et fritt, sklisikkert underlag uten noe hardt i fallretningen.",
+      "cervical_load": "Nakke: nakkevirvlene kan bli belastet. Ikke slå hodet og ikke støtt deg på det; stopp ved smerte, svimmelhet eller prikking. Etter en hode- eller nakkeskade må du få medisinsk avklaring først.",
+      "fall_from_height": "Høyde: du kan falle fra en kasse, stang eller skranke. Sjekk at det står støtt, hold landingsområdet fritt, og ikke gå høyere enn at du kommer deg trygt ned."
     },
     "param": {
       "added_load_optional": "Ekstra vekt (valgfritt)",
@@ -4301,7 +4267,9 @@
       "handball": "Håndball: et skulderprogram i oppvarmingen hjalp elitelag litt; en ny studie blant amatører fant ingen forskjell.",
       "wrestling": "Bryting: hos 20 juniorer ga ekstra kjernetrening bedre bro og kast over hodet. Studien er liten.",
       "running": "Løping: nybegynnere fikk færre beinskader med veiledet hofte- og kjernetrening enn med tøying. Uten veiledning er det uvisst."
-    }
+    },
+    "safetyTitle": "Sikkerhetsmerknad",
+    "safetyRule": "KYDON-regel, ikke vitenskapelig vurdert."
   },
   "fuelPlan": {
     "title": "Planlagt i dag",
@@ -4442,7 +4410,7 @@
       "too_early": "Et forslag ut fra tilbakemeldingene dine kommer tidligst 3 dager etter start.",
       "too_few": "For få tilbakemeldinger ennå ({{n}} av minst 2 de siste 14 dagene).",
       "fits": "Tilbakemeldingene dine ({{n}}) sier: passe. Ikke behov for forslag.",
-      "too_easy": "Tilbakemeldingene dine ({{n}}) sier: nokså lett. Forslag: litt tyngre.",
+      "too_easy": "Tilbakemeldingene dine ({{n}}) sier: nokså lett. Om noe skal endres, bestemmer du eller treneren din.",
       "too_hard": "Tilbakemeldingene dine ({{n}}) sier: nokså tungt. Forslag: litt lettere.",
       "pain": "Du har meldt smerter. Økninger er sperret; forslag: litt lettere. Ved vedvarende plager, kontakt lege.",
       "too_easy_held": "Tilbakemeldingene dine ({{n}}) sier: ganske lett. KYDON foreslår ingen økning her."
@@ -4521,7 +4489,8 @@
     "progression": {
       "title": "Forhåndsvisning · ikke gjennomgått: 2-for-2-regelen oppfylt",
       "why": "De siste {{n}} øktene dine lå du i siste sett minst {{over}} repetisjoner over målet ({{target}}): {{reps}}. Dette er ingen anbefaling: Om og hvor mye du øker, bestemmer du, og bare med ren teknikk.",
-      "source": "2-for-2-regelen, NSCA (Haff & Triplett 2016). Brukt i studier, men effekten er ikke testet. Ennå ikke faglig gjennomgått."
+      "source": "2-for-2-regelen, NSCA (Haff & Triplett 2016). Brukt i studier, men effekten er ikke testet. Ennå ikke faglig gjennomgått.",
+      "short": "Ingen anbefaling: om du øker, bestemmer du, og bare med ren teknikk."
     },
     "superset": "Supersett {{letter}}",
     "gear": "Hva har du her?",
@@ -4638,31 +4607,6 @@
     "restDefault": "Pause: standard",
     "restN": "{{s}} s pause",
     "pair": "Veksle med øvelsen før"
-  },
-  "aiConsent": {
-    "title": "Samtykke: la en språkmodell formulere tekster",
-    "point": {
-      "what": "Hva som sendes: bare faktaene i dette svaret – faste nøkkelord og tall, for eksempel «endring +3,2 %, terskel 2,8 %». Språkmodellen formulerer en tekst av dem. KYDON kontrollerer hvert tall og viser ellers det faste svaret.",
-      "notSent": "Hva som ikke sendes: navnet ditt, e-postadressen din, notater, dagbok og annen fritekst, data fra helselaget og identifikatorer for kontoen din.",
-      "who": "Mottaker: Anthropic (språkmodellen Claude) som databehandler. Behandlingen kan skje i USA; overføringen bygger på standard personvernbestemmelser. Leverandøren bruker ikke dataene til å trene modellene sine. KYDON lagrer verken fakta eller tekst – bare hvor ofte du har brukt funksjonen denne måneden, og dette samtykket.",
-      "label": "Tekster fra språkmodellen er merket som det. Modellen omformulerer bare: den vurderer ingenting, stiller ingen diagnose og tar ingen treningsbeslutning.",
-      "voluntary": "Frivillig: uten samtykke fungerer KYDON fullt ut – svarene vises da som faste tekster. Rettsgrunnlaget er samtykket ditt (art. 6 nr. 1 bokstav a GDPR)."
-    },
-    "withdraw": "Du kan når som helst trekke tilbake samtykket i profilen din under «Data», med virkning for fremtiden.",
-    "more": "Mer i personvernerklæringen",
-    "age": "Jeg er minst 16 år.",
-    "accept": "Gi samtykke og formuler",
-    "decline": "Ikke nå",
-    "failed": "Samtykket kunne ikke lagres. Det krever tilkobling og en konto. Ingenting ble sendt.",
-    "settingTitle": "Tekster fra språkmodellen",
-    "state": {
-      "granted": "Samtykke gitt. Ved trykk sendes fakta til Anthropic for å formuleres.",
-      "withdrawn": "Trukket tilbake. Ingenting sendes lenger.",
-      "unset": "Ikke samtykke. Ingenting sendes."
-    },
-    "withdrawButton": "Trekk tilbake samtykke",
-    "grantButton": "Gi samtykke …",
-    "withdrawnLocal": "På denne enheten gjelder tilbaketrekkingen med en gang. Serveren får den så snart det er tilkobling."
   },
   "storage": {
     "newerTitle": "Nyere KYDON-versjon funnet",
@@ -4798,6 +4742,7 @@
     "unsentEntered": "Skrevet inn {{date}}, da enheten ikke kunne lagre noe fordi dataene tilhørte en annen konto. Oppføringer: {{count}}. De finnes bare her: Lagre dem som fil, og importer dem i dine egne data.",
     "unsentGone": "Skrevet inn {{date}} for en person som ikke lenger var i dataene dine. Oppføringer: {{count}}. De finnes bare her: Lagre dem som fil, og importer dem i profilen hvis du vil beholde dem.",
     "removalOpen": "Det kan fortsatt ligge helserelaterte opplysninger i kontoen din. KYDON fjerner dem ved neste synkronisering og prøver igjen til serveren bekrefter det.",
+    "consentOverruled": "Samtykket ditt fra denne enheten gjelder ikke: det var i mellomtiden trukket tilbake i kontoen din. Opplysningene blir på denne enheten. Vil du samtykke, gjør det på nytt her.",
     "removalTeam": "Det kan fortsatt ligge helserelaterte opplysninger i din egen konto. KYDON fjerner dem så snart denne enheten igjen arbeider med dine egne data i stedet for teamets.",
     "unsentDeleted_one": "{{name}} ble slettet på en annen enhet og fjernet her {{date}}. Én oppføring fantes bare på denne enheten. Lagre den som fil hvis du vil beholde den.",
     "unsentDeleted_other": "{{name}} ble slettet på en annen enhet og fjernet her {{date}}. {{count}} oppføringer fantes bare på denne enheten. Lagre dem som fil hvis du vil beholde dem.",
@@ -5561,8 +5506,10 @@
       "gate_closed": "KYDON anbefaler først en plan når vurderingsporten er bestått.",
       "tests_missing": "En anbefaling krever at hver obligatoriske test har en måling innenfor sin høyeste alder.",
       "no_plan": "Biblioteket har ennå ingen passende plan for idretten din.",
-      "unreviewed_hidden": "Det finnes passende planer, men reglene deres er ennå ikke kontrollert. De vises etter kontrollen."
-    }
+      "unreviewed_hidden": "Det finnes passende planer, men reglene deres er ennå ikke kontrollert. De vises etter kontrollen.",
+      "only_advanced": "Passende planer finnes bare for viderekomne. KYDON anbefaler deg ingen av dem."
+    },
+    "ruleNote": "KYDON-regel, ikke vitenskapelig vurdert: utvalget følger egne valg, for eksempel konkurransefase fra 12 uker før datoen. Med under ett års trening står ingen plan for viderekomne øverst."
   },
   "coachMaxAge": {
     "title": "Høyeste alder for målinger",
@@ -6251,7 +6198,7 @@
       "model": "Laster posemodell …",
       "reading": "Bilde for bilde: {{percent}} %"
     },
-    "modelError": "Posemodellen kunne ikke lastes. Du kan sette sats og landing manuelt nedenfor.",
+    "modelError": "Den automatiske gjenkjenningen mislyktes. Du kan sette sats og landing manuelt nedenfor.",
     "settingsTitle": "Test og sakte film-faktor",
     "settingsNote": "En endring regner på nytt ut fra de samme bildene; rettelsene dine starter da på nytt.",
     "calib": {
@@ -6709,12 +6656,24 @@
     "action": "Pauser og anstrengelsesmål kan også mangle. Årsaken var en tidligere feil ved lagring. Ingenting er slettet. Opprett planen på nytt fra biblioteket."
   },
   "development": {
+    "literatureMissing": "Det finnes en publisert målefeil for denne testen. Den gjelder ikke her ennå, fordi disse opplysningene mangler: {{list}}. Når det finnes nok egne målinger, teller din egen variasjon.",
+    "literatureGap": {
+      "method": "målemetode",
+      "variant": "utførelse",
+      "attempts": "antall gyldige forsøk, det beste teller",
+      "equipment": "utstyr",
+      "age": "alder",
+      "sex": "kjønn",
+      "level": "nivå",
+      "discipline": "idrett"
+    },
     "title": "Din utvikling",
     "count_one": "{{count}} sammenlignbar måling.",
     "count_other": "{{count}} sammenlignbare målinger.",
     "otherProtocol": "Ikke talt med, fordi de er målt på en annen måte: {{count}}.",
     "first": "Dette er startverdien din: {{value}} den {{date}}. Med den sammenligner du alt du måler senere under de samme forholdene.",
-    "retest": "Forslag: mål igjen etter omtrent {{days}} dager. Samme metode, samme utstyr, omtrent samme tid på dagen.",
+    "retest": "Mål igjen senere: samme metode, samme utstyr, omtrent samme tid på dagen.",
+    "retestOwn": "Ditt intervall: {{days}} dager. Mål da igjen: samme metode, samme utstyr, omtrent samme tid på dagen.",
     "compareWith": "Sammenlign med",
     "option": {
       "previous": "Siste måling",
@@ -6966,7 +6925,7 @@
     "overdue": "forfalt",
     "nextBasis": {
       "last_assessment": "{{days}} dager etter din siste fullførte testøkt. Intervallet er en standard i denne appen, ikke en anvisning fra litteraturen.",
-      "last_result": "{{days}} dager etter din siste måling — det finnes ingen fullført testøkt ennå.",
+      "last_result": "{{days}} dager etter din siste måling — det finnes ingen fullført testøkt ennå. Intervallet er KYDONs standardverdi.",
       "none": "Ikke noe grunnlag for et forslag ennå.",
       "planned": "Satt av deg."
     },
@@ -6978,14 +6937,13 @@
       "measure_missing_axis": "{{dimension}} er ikke målt. Så lenge denne aksen mangler, er profilen et fragment.",
       "retest_stale": "Siste måling er {{days}} dager gammel. Den beskriver ikke nødvendigvis lenger hvor du står i dag.",
       "deepen_axis": "{{dimension}} bygger på én enkelt måling. En andre verdi viser om den første var regelen eller unntaket.",
-      "improve_data_quality": "{{count}} av {{total}} målinger leses bare med forbehold — vanligvis mangler kroppsvekt, eller testen ble ikke tatt til maksimum.",
+      "improve_data_quality": "{{count}} av {{total}} målinger leses bare med forbehold — vanligvis mangler kroppsvekt, eller testen ble kanskje ikke tatt til maksimum.",
       "address_limiter": "{{dimension}} ligger {{gap}} poeng under dine andre akser, basert på {{measurements}} målinger. KYDON måler og setter i kontekst; hva du slutter av det for treningen, er opp til deg eller treneren din."
     }
   },
   "dashboard": {
     "greeting": "Prestasjonsprofil",
     "lastAssessment": "Siste testøkt",
-    "nextDue": "Neste testøkt anbefalt",
     "testsLogged": "Registrerte tester",
     "strongest": "Sterkeste akse",
     "weakest": "Største gap",
@@ -7002,7 +6960,6 @@
     "demoNotice": "Demodata — ingen økt tilkoblet ennå.",
     "testCount_one": "{{count}} test",
     "testCount_other": "{{count}} tester",
-    "retestHint": "Anbefalt intervall: 4 måneder",
     "keyData": "Nøkkeltall",
     "strongestIs": "Sterkeste akse: {{dimension}}",
     "anonymousAthlete": "Utøver",
@@ -7093,7 +7050,7 @@
     "significant_improvement": "Framgang utover din vanlige variasjon: {{change}}",
     "significant_regression": "Nedgang utover din vanlige variasjon: {{change}}",
     "insufficient_data": "Første måling av denne testen",
-    "submaximal_effort": "Ikke tatt til maksimum (RPE {{rpe}})",
+    "submaximal_effort": "KYDON-regel, ikke vitenskapelig vurdert: RPE {{rpe}} er under 8, kanskje ikke tatt til maksimum.",
     "missing_context": "Detaljer ufullstendige",
     "outlier": "Uvanlig verdi — kontroller målingen",
     "efficiency_gain": "{{change}} mer ytelse ved {{rpeDelta}} poeng lavere opplevd anstrengelse",
@@ -7134,7 +7091,7 @@
     "startHint": "Oppretter en økt med disse testene. Hver test startes enkeltvis; framdriften beholdes.",
     "duration": "Estimert varighet: {{minutes}} min",
     "notFound": "Dette batteriet finnes ikke.",
-    "doneWithin": "Et resultat fra de siste {{days}} dagene regnes som målt.",
+    "doneWithin": "Et resultat fra de siste {{days}} dagene regnes som målt (KYDONs standardverdi).",
     "summary": "Etter fullføring lager appen en samlet vurdering."
   },
   "calendar": {
@@ -7303,6 +7260,7 @@
       "weak_password": "Passordet er for kort.",
       "needs_confirmation": "Denne e-posten er ikke bekreftet ennå. Lenken ligger i innboksen din.",
       "too_many_attempts": "For mange mislykkede forsøk. Vent et øyeblikk, og prøv igjen.",
+      "storage_full": "Lagringsplassen til appen er full, så innloggingen kan ikke lagres. Dataene dine på denne enheten er der fortsatt. Lukk andre åpne vinduer med appen og prøv igjen. Ikke slett nettstedsdataene: Da forsvinner målingene dine her også.",
       "offline": "Ingen forbindelse. KYDON trenger nett én gang for å logge inn — etterpå kan du også måle uten nett.",
       "not_configured": "Ingen prosjekt er konfigurert for denne enheten.",
       "unknown": "Det gikk ikke. Prøv igjen senere."
@@ -7369,7 +7327,7 @@
       "note": "Forholdstallet er vanlig; hvilken endring som kan oppdages, kommer fra din egen spredning (samme terskel som ved typisk målefeil), aldri mindre enn ett avlesningstrinn for de to målingene. En publisert målefeil per test mangler."
     },
     "fuel_sport_carbs_g_per_kg": {
-      "formula": "Karbohydrat per dag etter disiplin. Utholdenhet: løp 5–10 km 5–8, maraton/ultra 6–10, sykkel 5–12, svømming 5–8, triatlon kort 5–10, lang 6–12, roing 5–8 g per kg. For kampsport, fekting og lagidrett gjelder egne intervaller i reglene",
+      "formula": "Karbohydrat per dag etter disiplin. Utholdenhet: løp 5–10 km 5–8, maraton/ultra 6–10, sykkel 5–12, svømming 5–8, triatlon kort 5–10, lang 6–12, roing 5–8 g per kg. For kampsport, fekting og lagidrett gjelder egne intervaller i reglene (KYDON-regel, ikke vitenskapelig vurdert)",
       "note": "Arbeidsintervaller fra Master-spesifikasjonen Fuel Management v2.0, overført fra konsensusartiklene til disiplinen og ikke kontrollert mot primærteksten. Hver regel har sitt evidensobjekt; uten regel viser appen ingenting."
     },
     "load_monotony": {
@@ -7389,5 +7347,48 @@
       "formula": "Stigningen til linjen distanse = CS · tid + D′ over minst to maksimale løp på 2–15 min hver, den nyeste per distanse, høyst 90 dager før det nyeste løpet; i 3-minutterstesten: gjennomsnittsfarten de siste 30 s",
       "note": "Gyldighet: estimeringsfeil mot tredemøllen 0,14 m/s (Galbraith 2014), ikke en målefeil mellom testdager. CS ligger i snitt rundt 8 % over MLSS (Nixon et al. 2021) og er ikke det samme. Løp under 2 min eller over 15 min teller ikke, og heller ikke løp som vurderes som ikke maksimale. Ut fra to løp er det en tilnærming; estimeringsfeilen er ikke beregnet. Ligger resultatet under 70 % av farten i det lengste løpet, finnes det ingen verdi (grense satt av KYDON, foreløpig). D′ er skjæringspunktet for samme linje. Gjentakbarhet ifølge Galbraith: CV 0,4 % (10 løpere)."
     }
+  },
+  "outlook": {
+    "title": "Slik går du videre",
+    "retest": {
+      "title": "Når du bør teste igjen",
+      "from": "Fra {{date}}.",
+      "due": "Forfalt siden {{date}}.",
+      "own": "{{days}} dager etter din siste måling, ditt eget intervall.",
+      "none": "Det finnes ikke noe dokumentert intervall for denne testen. Bestem selv når du vil måle igjen.",
+      "change": "Velg intervall"
+    },
+    "training": {
+      "title": "Tren på egen hånd",
+      "hint": "Ingen treningsanbefaling: KYDON utleder verken øvelser eller belastning av et testresultat. Her finner du innhold om det testen måler; du velger og stiller inn selv.",
+      "search": "Vis {{focus}}"
+    },
+    "reliability": {
+      "title": "Hvor sikkert er det",
+      "own": "Om noe har endret seg, vurderes mot din egen variasjon fra {{count}} tidligere målinger.",
+      "published": "Om noe har endret seg, vurderes mot en publisert målefeil, ikke din egen variasjon.",
+      "missing": "En enkelt verdi er et øyeblikksbilde. Sammenlignbare målinger som mangler før en endring kan vurderes: {{count}}.",
+      "none": "Det finnes ennå ikke grunnlag for å vurdere en endring."
+    },
+    "goal": {
+      "time": "Måltid",
+      "remaining": "{{amount}} igjen",
+      "one": "Din utgangsverdi. Framgang mot målet vises ved neste måling.",
+      "close": "Avstanden til målet er mindre enn din variasjon: en gjentakelse kan gi et annet utfall.",
+      "variant": "Du har utført denne testen på ulike måter, for eksempel med annen belastning, distanse eller målemetode. Målet gjelder testen som helhet, så KYDON merker det ikke som nådd.",
+      "almost": "så vidt ikke nådd",
+      "other_one": "{{count}} måling av denne testen som er registrert annerledes, teller ikke her.",
+      "other_other": "{{count}} målinger av denne testen som er registrert annerledes, teller ikke her.",
+      "metAtStart": "Allerede din første måling oppfylte målet.",
+      "since": {
+        "better": "Forbedringen siden din første måling er større enn din variasjon.",
+        "worse": "Siden din første måling har verdien blitt dårligere med mer enn din variasjon.",
+        "within_noise": "Endringen siden din første måling ligger fortsatt innenfor variasjonen.",
+        "unknown_error": "Det kan ennå ikke sies om endringen siden din første måling er mer enn variasjon."
+      }
+    }
+  },
+  "competition": {
+    "houseRule": "KYDON-regel, ikke vitenskapelig vurdert: Testdatoene 12, 6 og 2 uker før konkurransen er et forslag."
   }
 }

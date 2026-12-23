@@ -1,4 +1,32 @@
 {
+  "evaluation": {
+    "gap": {
+      "no_norm": "Il n'existe pas de norme vérifiée pour ce test.",
+      "no_dataset": "Il n'existe pas de jeu de données adapté à ce test.",
+      "first": "C'est ta première mesure comparable. L'évolution apparaîtra dès la prochaine.",
+      "no_goal": "Tu n'as pas fixé d'objectif pour ce test.",
+      "undefined_measure": "Ce test ne définit pas ce que compte sa valeur. Deux résultats ne peuvent donc pas être comparés de façon fiable."
+    },
+    "limit": {
+      "protocol_differs": "Le protocole ou le groupe de la source diffère de ta mesure.",
+      "small_sample": "Petit groupe de 30 à 49 personnes seulement. Son milieu sert uniquement de repère, sans écart ni rang.",
+      "center_only": "Pour ce groupe, seul l'écart par rapport au milieu est établi, pas de rang.",
+      "coarse_rank": "Avec cette taille de groupe, seul le quart est établi, pas un rang précis.",
+      "outside_range": "Ta valeur se situe en dehors des valeurs documentées. Aucun rang précis n'est établi.",
+      "competition_field": "La comparaison porte uniquement sur des personnes ayant participé à des compétitions.",
+      "low_source_quality": "La source n'est que partiellement fiable pour une comparaison.",
+      "machine_read": "Les valeurs ont été lues automatiquement dans la source et n'ont pas encore été vérifiées par une personne."
+    },
+    "deviation": {
+      "pull_up_max_reps": "Protocole différent : dans la source, les tractions se faisaient à une poutre, pas à une barre.",
+      "vertical_jump_reach": "Protocole incomplètement connu : la source n’indique ni le nombre d’essais, ni le calcul du résultat, ni l’élan des bras.",
+      "judogi_chin_up_reps": "Protocole différent : la source compte à la flexion maximale du coude, l’app seulement quand le menton dépasse la hauteur de prise.",
+      "shuttle_5x5m": "Protocole incomplètement connu : la source n’indique ni le chronométrage ni le départ.",
+      "seated_med_ball_throw": "Protocole différent : la source retient le meilleur de deux essais, l’app le meilleur de trois. Elle n’indique ni la position des jambes ni le point de mesure."
+    },
+    "rank": "Rang d'environ {{rank}} sur 100, plage possible de {{from}} à {{to}}",
+    "rankNote": "La plage tient compte uniquement du nombre de personnes dans le groupe, pas de la variation de ta mesure."
+  },
   "observation": {
     "title": "Observations",
     "intro": "Des chiffres qui ne sont pas de la performance : récupération, environnement, capteurs, corps, dépistage. Ils sont enregistrés et affichés dans le temps — mais jamais évalués et jamais comptés dans le profil de performance.",
@@ -132,7 +160,8 @@
     "scoring": "Évaluation et interprétation",
     "scoringNote": "L’application ne situe un résultat que là où une référence documentée est enregistrée.",
     "figure": "Schéma",
-    "imageAlt": "Illustration du test : {{name}}"
+    "imageAlt": "Illustration du test : {{name}}",
+    "houseRule": "Règle KYDON, non vérifiée scientifiquement : L’échauffement, les séries d’échauffement, les pauses et les délais avant répétition sont fixés par KYDON."
   },
   "compare": {
     "title": "Comparaison d'athlètes",
@@ -176,7 +205,6 @@
     "presentOf": "{{present}} sur {{total}} participent",
     "tooMany": "{{max}} participants au maximum par journée de tests.",
     "title": "Journée de tests",
-    "plural": "Journées de tests",
     "intro": "Une session, plusieurs athlètes, plusieurs stations. L'app répartit les groupes et dit qui est où, et quand.",
     "new": "Créer une journée de tests",
     "none": "Aucune journée de tests planifiée.",
@@ -507,7 +535,6 @@
     "sortedBy": "Qui demande de l'attention vient en premier.",
     "filterAttention": "Signalés seulement",
     "noneFlagged": "Personne n'est signalé pour l'instant.",
-    "name": "Nom",
     "lastAssessment": "Dernier bilan",
     "attention": "Signal",
     "results_one": "{{count}} mesure",
@@ -520,8 +547,6 @@
       "no_assessment": "Pas encore de mesure"
     },
     "method": "La tendance est une décision majoritaire sur les tests pour lesquels on peut en calculer une — volontairement pas une moyenne de pentes, car des pourcents par 30 jours ne se moyennent pas de façon sensée entre tests différents. « Demande de l'attention » n'est pas un jugement sur la personne mais un renvoi à l'une des raisons indiquées. Un test ne compte que si son changement dépasse la propre erreur de mesure.",
-    "emptyTitle": "Pas encore d'athlètes",
-    "emptyBody": "Touche « Ajouter un athlète » dans l’espace entraîneur. Un nom suffit.",
     "soloTitle": "Le mode entraîneur est désactivé",
     "soloBody": "Cet espace montre plusieurs athlètes entraînés côte à côte. En mode solo, ce serait un tableau avec exactement une ligne — le tableau de bord le dit mieux.",
     "switchMode": "Changer de mode",
@@ -855,7 +880,7 @@
     },
     "nextDate": "Prochaine session",
     "nextFixed": "Fixée par toi. Elle remplace la suggestion de l'app partout où la prochaine session est affichée.",
-    "nextSuggested": "La suggestion de l'app d'après l'intervalle habituel. Dès que tu choisis une date, c'est ton choix qui vaut.",
+    "nextSuggested": "Suggestion de l'app selon le réglage par défaut de KYDON. Dès que tu choisis une date, c'est ton choix qui vaut.",
     "suggested": "Suggéré",
     "fromDocument": "d'après la liste source",
     "addedForDiscipline": "ajouté",
@@ -1097,13 +1122,13 @@
     "overdueEmpty": "Rien n'est dû.",
     "overdueLine": "{{test}} n'a pas été testé depuis {{weeks}} semaines.",
     "intervals": "Intervalles de répétition",
-    "intervalsHint": "Intervalle en jours par test. Sans valeur, le réglage par défaut de {{days}} jours s'applique.",
+    "intervalsHint": "Intervalle en jours par test. Sans indication, le réglage par défaut de KYDON de {{days}} jours s’applique.",
     "interval": "Intervalle",
     "suggest": "Suggestion d'après ton historique : {{days}} jours",
     "apply": "Appliquer",
     "noSuggestion": "Une suggestion apparaît à partir de trois mesures.",
     "dueOn": "dû le {{date}}",
-    "default": "Par défaut",
+    "default": "réglage par défaut de KYDON",
     "calendar": "Télécharger le fichier calendrier",
     "calendarHint": "Un événement sur la journée par re-test dû, avec alerte trois jours avant. Fonctionne dans tout calendrier et hors ligne — c’est la voie fiable.",
     "calendarEmpty": "Aucun retest n'est encore dû. Dès qu'un test devra être répété, le fichier sera prêt ici.",
@@ -1199,7 +1224,7 @@
     "age": {
       "title": "À partir de dix-huit ans",
       "subtitle": "La couche santé s'ouvre à partir de {{age}} ans",
-      "tooYoung": "Ces données relèvent des catégories particulières de l'art. 9 RGPD. Pour les mineurs, les titulaires de l'autorité parentale devraient consentir — une question que cette application préfère éviter plutôt que d'y répondre à moitié. À partir de {{age}} ans, la section est ouverte.",
+      "tooYoung": "Ces données relèvent des catégories particulières de l'art. 9 RGPD. Pour les mineurs, les titulaires de l'autorité parentale devraient consentir — une question que cette application préfère éviter plutôt que d'y répondre à moitié. À partir de {{age}} ans, la section est ouverte. Règle KYDON, non vérifiée scientifiquement : KYDON a fixé la limite de {{age}} ans.",
       "noBirthDate": "Sans date de naissance dans ton profil, la section reste fermée : un âge inconnu n'est pas un âge atteint."
     },
     "consent": {
@@ -1508,6 +1533,14 @@
       "closed": "Tu peux toujours les consulter, les exporter et les supprimer.",
       "open": "Consulter et supprimer des jours isolés."
     },
+    "lost": {
+      "title_one": "{{count}} entrée se trouve sur cet appareil, mais plus dans le compte.",
+      "title_other": "{{count}} entrées se trouvent sur cet appareil, mais plus dans le compte.",
+      "why": "Tu as probablement supprimé cela sur un autre appareil il y a plus de 90 jours ; le compte ne garde pas la trace d'une suppression plus longtemps. Tant que tu n'as pas répondu, tout reste ici et ne va ni dans le compte ni dans un partage.",
+      "hint": "« Supprimer définitivement » efface les entrées cochées sur tous les appareils ; les autres restent et reviennent dans le compte.",
+      "alike": "{{count}} entrées se ressemblent ici et ne peuvent être sélectionnées qu'ensemble.",
+      "keep": "Conserver"
+    },
     "missing": {
       "title_one": "Il manque sur cet appareil {{count}} entrée qui se trouve encore dans ton compte.",
       "title_other": "Il manque sur cet appareil {{count}} entrées qui se trouvent encore dans ton compte.",
@@ -1517,6 +1550,9 @@
       "each": "Voir et choisir une par une",
       "hint": "« Supprimer définitivement » supprime les entrées cochées sur tous les appareils ; les autres reviennent.",
       "uploaded": "envoyée le {{date}}",
+      "alike": "{{count}} entrées se ressemblent ici. Elles ne sont donc pas cochées et ne peuvent être sélectionnées qu'ensemble. « Afficher le contenu » permet de les distinguer.",
+      "show": "Afficher le contenu",
+      "unread": "Le contenu ne peut pas être lu pour le moment.",
       "restore": "Restaurer",
       "drop": "Supprimer définitivement"
     }
@@ -1708,7 +1744,7 @@
     "doneWhy": "Remarques confirmées dont le constat persiste. Après le délai de repos, elles sont réévaluées.",
     "suppressed_one": "{{count}} remarque masquée est en veille.",
     "suppressed_other": "{{count}} remarques masquées sont en veille.",
-    "noAdvice": "Une remarque est une occasion de regarder, pas une consigne ni un diagnostic. Si quelque chose doit changer, et quoi, c'est une personne qui le décide.",
+    "noAdvice": "Une remarque est une occasion de regarder, pas une consigne ni un diagnostic. Si quelque chose doit changer, et quoi, c'est une personne qui le décide. Règle KYDON, non vérifiée scientifiquement : KYDON a choisi lui-même à partir de combien de valeurs et de jours une remarque apparaît. L’absence de remarque n’est pas un feu vert.",
     "summaryTitle_one": "{{count}} remarque",
     "summaryTitle_other": "{{count}} remarques",
     "summaryNew_one": "dont {{count}} nouvelle",
@@ -1771,6 +1807,7 @@
       "quality_flags_recent": "{{count}} des {{total}} mesures des 60 derniers jours portent une réserve.",
       "pr_beyond_noise": "Le nouveau record personnel se situe au-delà de ta variation de mesure.",
       "pr_within_noise": "Le nouveau record personnel se situe encore dans ta variation de mesure.",
+      "pr_noise_unknown": "On ne sait pas encore si le nouveau record dépasse la variation de mesure.",
       "two_declines_beyond_noise": "Les deux mesures les plus récentes sont plus en dessous de ton niveau antérieur que ta variation de mesure ne l'explique.",
       "week_above_own_level_atLeast": "Cette semaine dépasse d’au moins {{pct}} % ta semaine habituelle.",
       "week_above_own_level": "Cette semaine est {{pct}} % au-dessus de ta semaine habituelle.",
@@ -1807,7 +1844,7 @@
       },
       "measurement_quality_low": {
         "title": "Mesures avec réserve",
-        "body": "{{count}} des {{total}} mesures récentes ne sont pas pleinement valides, par exemple parce qu'un test maximal n'a pas été mené à épuisement. Les valeurs restent, elles pèsent simplement moins."
+        "body": "{{count}} des {{total}} mesures récentes ne sont pas pleinement valides, par exemple parce qu'un test maximal n'a peut-être pas été mené à épuisement. Les valeurs restent, elles pèsent simplement moins."
       },
       "benchmark_gap": {
         "title": "{{subject}} se situe sous tes autres axes",
@@ -1845,7 +1882,7 @@
       },
       "data_incomplete": {
         "title": "Journal lacunaire",
-        "body": "{{pct}} % des 14 derniers jours sont renseignés. En dessous de la moitié, les évolutions sont difficiles à lire."
+        "body": "Règle KYDON, non vérifiée scientifiquement : En dessous de la moitié, KYDON signale des lacunes dans le journal. {{pct}} % des 14 derniers jours sont renseignés."
       },
       "decision_review_due": {
         "title": "Réviser la décision",
@@ -1873,15 +1910,15 @@
       },
       "fueling_below_plan": {
         "title": "Apport sous la fourchette lors des longues séances",
-        "body": "{{count}} séances des deux dernières semaines se situaient sous la fourchette publiée pour leur durée (dernièrement {{perHour}} g/h). Une occasion de regarder l'alimentation à l'effort — pas un constat."
+        "body": "{{count}} séances des deux dernières semaines se situaient sous la fourchette prévue pour leur durée (au-delà de 2,5 heures, la limite basse est fixée par KYDON) (dernièrement {{perHour}} g/h). Une occasion de regarder l'alimentation à l'effort — pas un constat. Règle KYDON, non vérifiée scientifiquement : KYDON a fixé à partir de quand cet avis apparaît."
       },
       "gi_issue_pattern": {
         "title": "Troubles digestifs répétés",
-        "body": "{{count}} séances des deux dernières semaines avec des troubles marqués. Une occasion de regarder l'alimentation à l'effort et son moment — en cas de troubles persistants, un avis médical."
+        "body": "{{count}} séances des deux dernières semaines avec des troubles marqués. Une occasion de regarder l'alimentation à l'effort et son moment — en cas de troubles persistants, un avis médical. Règle KYDON, non vérifiée scientifiquement : KYDON a fixé à partir de quand cet avis apparaît."
       },
       "weight_rate_outside_target": {
         "title": "Poids hors de ta plage depuis deux semaines",
-        "body": "Cette semaine {{rate}} %, la précédente {{previous}} % ; ta plage va de {{min}} à {{max}} % par semaine."
+        "body": "Cette semaine {{rate}} %, la précédente {{previous}} % ; ta plage va de {{min}} à {{max}} % par semaine. Règle KYDON, non vérifiée scientifiquement : KYDON a fixé à partir de quand cet avis apparaît."
       }
     }
   },
@@ -1951,7 +1988,9 @@
     "noAnswers": "Aucune question répondue pour l'instant.",
     "save": "Appliquer",
     "skip": "Passer",
-    "disclaimer": "Toutes les entrées sont des auto-évaluations d'un jour donné, pas des mesures. La disponibilité est la moyenne non pondérée des questions répondues — une pondération ne pourrait pas être justifiée. KYDON n'en tire ni feu vert pour l'entraînement ni évaluation de santé."
+    "disclaimer": "Toutes les entrées sont des auto-évaluations d'un jour donné, pas des mesures. La disponibilité est la moyenne non pondérée des questions répondues — une pondération ne pourrait pas être justifiée. KYDON n'en tire ni feu vert pour l'entraînement ni évaluation de santé.",
+    "sleepRule": "Règle KYDON, non vérifiée scientifiquement : Pour cette seule nuit, moins de 6 h compte comme « défavorable », à partir de 7 h comme « favorable ».",
+    "sleepRuleMinor": "Règle KYDON, non vérifiée scientifiquement : Pour cette seule nuit, moins de 8 h (jusqu’à 12 ans, moins de 9 h) compte comme « défavorable ». L’agence américaine CDC utilise ces limites d’heures pour le sommeil habituel."
   },
   "load": {
     "gaps": "Des données manquent dans {{weeks}} des 4 dernières semaines (jours manquants : {{days}} ; dernièrement {{list}}). Un jour de repos est une saisie sans séance avec au moins une donnée ; tu peux l’ajouter après coup dans le journal. Les jours avant ta première séance et les jours avec entraînement ou activité sans séance comptent comme inconnus. S’il y a eu entraînement ou activité un jour, saisis la séance.",
@@ -2096,7 +2135,10 @@
       "noWeight": "Sans masse corporelle, pas de fourchette — le poids se saisit dans le journal.",
       "noDiary": "Sans entrée de journal au cours des sept derniers jours, la charge est inconnue.",
       "eaten": "Mangé aujourd'hui : {{value}} g",
-      "source": "Fourchettes par kg de masse corporelle selon Thomas, Erdman & Burke (2016, prise de position de l'ACSM) et Burke et al. (2011) ; protéines : Morton et al. (2018) : glucides 3–5 / 5–7 / 6–10 / 8–12 g/kg selon le niveau, protéines 1,6–2,2 g/kg. Le niveau déduit des minutes d'entraînement est une convention de KYDON. Un repère, pas un objectif — ce que tu manges, c'est toi qui le décides."
+      "source": "Fourchettes par kg de masse corporelle selon Thomas, Erdman & Burke (2016, prise de position de l'ACSM) et Burke et al. (2011) : glucides 3–5 / 5–7 / 6–10 / 8–12 g/kg selon le niveau. Le niveau déduit des minutes d'entraînement est une convention de KYDON. Un repère, pas un objectif — ce que tu manges, c'est toi qui le décides.",
+      "proteinSource": "Protéines : fourchette fixée par KYDON, d’après Morton et al. (2018, musculation). La Société internationale de nutrition sportive indique 1,4–2,0 g/kg pour la plupart des personnes qui s’entraînent (Jäger et al. 2017, CC BY 4.0).",
+      "proteinRule": "Règle KYDON, non vérifiée scientifiquement : La fourchette de protéines 1,6–2,2 g/kg vaut ici pour tous les sports. La recherche qui la fonde porte sur la musculation chez l’adulte.",
+      "proteinMinor": "Règle KYDON, non vérifiée scientifiquement : Avant 18 ans, ou sans date de naissance dans le profil, KYDON n’affiche pas de fourchette de protéines. Demande à un professionnel de la nutrition."
     },
     "band": {
       "none": "moins de 45 min : aucun apport nécessaire",
@@ -2142,8 +2184,8 @@
       "title": "Règle de ta discipline",
       "noDiscipline": "Aucune discipline choisie",
       "noDisciplineBody": "Choisis ta discipline dans le profil et KYDON affiche la règle correspondante.",
-      "none": "Il n'existe pas encore de règle sourcée pour cette discipline. KYDON n'en déduit aucune — d'ici là, la fourchette selon la charge s'applique.",
-      "scope": "Un repère fondé sur des documents de consensus, pas un objectif individuel ni un conseil nutritionnel. Pour les catégories de poids, la perte de poids ou les signes de déficit énergétique, la décision revient à la médecine du sport et à des professionnels de la nutrition ; KYDON ne calcule rien à ce sujet (consensus IOC REDs 2023).",
+      "none": "Il n'existe pas encore de règle pour cette discipline. KYDON n'en déduit aucune — d'ici là, la fourchette selon la charge s'applique.",
+      "scope": "Un repère grossier, pas un objectif individuel ni un conseil nutritionnel. Pour les catégories de poids, la perte de poids ou les signes de déficit énergétique, la décision revient à la médecine du sport et à des professionnels de la nutrition ; KYDON ne calcule rien à ce sujet (consensus IOC REDs 2023).",
       "carbsHow": "Dans la fourchette, la journée suit la charge : jours faciles en bas, jours durs et veille de compétition en haut.",
       "hyponatremia": "Ne bois pas plus que nécessaire : une prise de masse corporelle pendant une longue séance est un signal d'alerte, pas un objectif.",
       "version": "Règle version {{version}}, révisée le {{date}}",
@@ -2151,7 +2193,7 @@
         "none_in_race": "En général inutile pendant la course elle-même ; ce qui précède compte davantage.",
         "g30_60": "En compétition, 30–60 g de glucides par heure, selon la durée et la tolérance.",
         "g30_90": "En compétition, 30–60 g par heure, à partir d'environ 2,5 heures jusqu'à environ 90 g par heure avec plusieurs types de glucides.",
-        "g60_90": "En compétition, jusqu'à environ 90 g de glucides par heure, avec plusieurs types de glucides et testés à l'avance.",
+        "g60_90": "En compétition, seulement au-delà de 2,5 heures jusqu’à environ 90 g de glucides par heure, avec plusieurs types de glucides et testés à l’avance ; de 1 à 2,5 heures, 30–60 g.",
         "advanced": "90–120 g par heure seulement après un entraînement digestif et jamais par défaut ; les preuves sont nettement plus faibles.",
         "between_bouts": "En général rien pendant le combat ; entre les combats de petites quantités de glucides faciles à digérer et du liquide, selon la tolérance.",
         "breaks": "Pendant les pauses, temps morts et à la mi-temps, de petites quantités de glucides et de liquide, selon la tolérance."
@@ -2187,7 +2229,8 @@
           "secondary_verified": "Vérifié via une source secondaire",
           "not_reverified": "Pas encore vérifié sur le texte source"
         }
-      }
+      },
+      "houseBand": "Règle KYDON, non vérifiée scientifiquement : KYDON a fixé cette fourchette pour ton sport. Les jours difficiles peuvent demander davantage."
     },
     "plan": {
       "title": "Plan pour une séance",
@@ -2215,7 +2258,9 @@
       "proteinMeal": "Protéines par repas (0,3 g/kg)",
       "rehydrate": "Compensation de la perte mesurée (125–150 %), sur plusieurs heures",
       "note": "Une fourchette issue de documents de consensus, pas un objectif. Pas de conseil pour les catégories de poids ou la perte de poids.",
-      "duringBouts": "Pendant le combat lui-même, en général aucun apport — voir la journée de tournoi ci-dessous."
+      "duringBouts": "Pendant le combat lui-même, en général aucun apport — voir la journée de tournoi ci-dessous.",
+      "basis": "Source : Thomas, Erdman & Burke 2016. Statut de vérification : lecture par IA de la version des Dietitians of Canada, sans validation par un spécialiste.",
+      "kydonFloor": "La limite basse de 30 g au-delà de 2,5 heures est fixée par KYDON ; la source n’en donne pas."
     },
     "profile": {
       "title": "Tes valeurs",
@@ -2227,9 +2272,9 @@
       "gut": "Limite digestive",
       "tolerated": "Toléré jusqu'à {{value}} g/h",
       "trouble": "Troubles à partir de {{value}} g/h",
-      "gutN": "À partir de {{n}} séances de 45 minutes ou plus avec apport et évaluation des troubles.",
+      "gutN": "À partir de {{n}} séances de 45 minutes ou plus avec apport et évaluation des troubles. Règle KYDON, non vérifiée scientifiquement : Seuls des troubles légers au plus (0 ou 1 sur 3) comptent comme tolérés.",
       "feel": "Énergie selon l'apport",
-      "feelWithin": "dans la fourchette : {{mean}} sur 5 ({{n}} séances)",
+      "feelWithin": "dans la fourchette ou au-dessus : {{mean}} sur 5 ({{n}} séances)",
       "feelBelow": "en dessous : {{mean}} sur 5 ({{n}} séances)",
       "feelNote": "Descriptif : deux groupes avec une moyenne, pas une preuve de cause.",
       "source": "Déclarations et mesures de ton journal. Taux de sudation selon Sawka et al. (2007), évolution digestive selon Costa et al. (2017)."
@@ -2304,7 +2349,7 @@
         "small": "Pause courte (10–29 minutes) : petits apports de glucides faciles à digérer et du liquide.",
         "snack": "Pause plus longue (30 minutes ou plus) : petite collation avec glucides, peu de graisses et de fibres, et du liquide."
       },
-      "evidence": "Les quantités sont transposées d'études d'endurance (30–60 g par heure, ramenées à la pause) — preuves faibles. Les sources sur les sports de combat disent seulement « petit et facile à digérer ».",
+      "evidence": "Les quantités sont transposées d'études d'endurance (30–60 g par heure, ramenées à la pause) — preuves faibles. Les sources sur les sports de combat disent seulement « petit et facile à digérer ». Règle KYDON, non vérifiée scientifiquement : KYDON a fixé les limites de 10 et 30 minutes.",
       "scope": "Uniquement l'alimentation et le liquide entre les combats. Rien sur la pesée, le poids ou la période qui suit."
     },
     "weightClass": {
@@ -2436,7 +2481,7 @@
     },
     "error": {
       "unreadable": "La vidéo n'a pas pu être lue.",
-      "model": "La détection n'a pas pu être chargée.",
+      "model": "La détection a échoué. Réessaie.",
       "no_person": "Aucune personne détectée dans la vidéo.",
       "too_few_frames": "Trop peu d'images avec une personne détectée.",
       "no_motion": "Aucun mouvement de course détecté.",
@@ -2742,7 +2787,7 @@
         "evidenced": "Appuyé par tes données",
         "hint": "Un indice, pas un diagnostic"
       },
-      "findingNote": "Un constat décrit ce qui ressort le plus de tes données. Il ne remplace ni l'entraînement ni un avis médical. Règle KYDON, non vérifiée scientifiquement : KYDON ne signale un bond de volume qu’à partir de 30 km par semaine et plus de 30 % d’augmentation. En dessous, aucune alerte.",
+      "findingNote": "Un constat décrit ce qui ressort le plus de tes données. Il ne remplace ni l'entraînement ni un avis médical. Règle KYDON, non vérifiée scientifiquement : KYDON ne signale un bond de volume qu’à partir de 30 km par semaine et plus de 30 % d’augmentation. En dessous, aucune alerte. Il faut aussi deux semaines complètes de données. La comparaison porte sur la moyenne des semaines comptées parmi les quatre précédentes (courses enregistrées ou repos renseigné) ; la semaine juste avant doit compter.",
       "period": "Période",
       "sourceNote": "Toutes les valeurs sont calculées à partir de tes séances importées, sur cet appareil.",
       "form": {
@@ -2761,7 +2806,7 @@
         "fitness": "Fitness",
         "fatigue": "Fatigue",
         "ramp": "Variation 7 jours",
-        "note": "Forme = fitness moins fatigue (Banister, 42 et 7 jours). La charge est la durée multipliée par la fraction de fréquence cardiaque au carré.",
+        "note": "Forme = fitness moins fatigue (Banister, 42 et 7 jours). La charge est la durée multipliée par la fraction de fréquence cardiaque au carré. Règle KYDON, non vérifiée scientifiquement : KYDON a choisi lui-même les limites des mots. « Frais » signifie seulement moins de charge qu’avant et ne vaut pas autorisation.",
         "estimated": "Pour {{n}} séances sans fréquence cardiaque, la charge est estimée."
       },
       "year": {
@@ -2777,23 +2822,24 @@
         "title": "Volume hebdomadaire",
         "sub": "Kilomètres par semaine et semaines avec au moins trois courses",
         "noGoal": "Aucun objectif hebdomadaire déductible pour l'instant",
-        "ringsAlt": "Cette semaine {{week}} pour cent de l'objectif de kilomètres, {{hits}} semaines sur 6 avec au moins trois courses",
+        "ringsAlt": "Cette semaine {{week}} pour cent de l’objectif kilométrique; semaines avec au moins trois sorties : {{hits}} sur {{weeks}}",
         "ringWeek": "Cette semaine",
-        "ringConsistency": "6 dernières semaines à 3+ courses",
+        "ringConsistency": "Dernières semaines à 3+ sorties",
         "derived": "L'objectif est déduit de tes dernières semaines, pas imposé.",
         "w12": "12 semaines",
         "w26": "26 semaines",
         "w52": "52 semaines",
         "barsAlt": "Kilomètres par semaine, cette semaine {{km}} km",
         "goalLine": "Objectif hebdomadaire {{km}} km",
-        "active": "Jours actifs"
+        "active": "Jours actifs",
+        "ringsAltNoGoal": "Semaines avec au moins trois sorties : {{hits}} sur {{weeks}}"
       },
       "pred": {
         "title": "Prévision de course",
         "sub": "À partir de ta meilleure sortie : VDOT {{vdot}} ({{km}} km le {{date}})",
         "half": "Semi-marathon",
         "marathon": "Marathon",
-        "easy": "Allure facile : {{fast}} à {{slow}} par km",
+        "easy": "Règle KYDON, non vérifiée scientifiquement : facile signifie ici pas plus vite que {{fast}} par km. Si cela ne te paraît pas facile, cours plus lentement.",
         "target": "Distance visée",
         "outlook": {
           "ambitious": "Ambitieux",
@@ -2838,7 +2884,7 @@
       },
       "shoes": {
         "title": "Chaussures",
-        "sub": "Kilomètres par paire — le trait marque 700 km"
+        "sub": "Kilomètres par paire. Règle KYDON, non vérifiée scientifiquement : mise en couleur à partir de 600 km."
       },
       "data": {
         "title": "Données et hypothèses",
@@ -2848,7 +2894,7 @@
         "noHr": "Séances sans fréquence cardiaque",
         "assumed": "supposée",
         "none": "non déductible",
-        "formula": "Formules : VDOT selon Daniels et Gilbert, temps de course selon Riegel, forme selon Banister. Fréquence cardiaque au seuil, charge sans fréquence cardiaque et classement des sorties sont des hypothèses propres et provisoires."
+        "formula": "Formules : VDOT selon Daniels et Gilbert, temps de course selon Riegel, forme selon Banister. Fréquence cardiaque au seuil, charge sans fréquence cardiaque et classement des sorties sont des hypothèses propres et provisoires. Règle KYDON, non vérifiée scientifiquement : sans ta propre fréquence cardiaque au repos dans le profil, KYDON calcule avec 50 battements. Cela modifie la charge et la courbe de forme."
       },
       "weather": {
         "title": "Météo le jour de la course (facultatif)",
@@ -2882,7 +2928,7 @@
       "volume_jump": {
         "lead": "Ton volume a",
         "accent": "bondi",
-        "text": "La dernière semaine dépassait de {{pct}} pour cent la moyenne précédente : {{km}} km. Règle KYDON, non vérifiée scientifiquement : Après un tel bond, surveille de plus près tes douleurs."
+        "text": "La dernière semaine dépassait de {{pct}} pour cent la moyenne précédente : {{km}} km. Semaines comparées avec courses enregistrées ou repos renseigné : {{weeks}}. Règle KYDON, non vérifiée scientifiquement : Après un tel bond, surveille de plus près tes douleurs."
       },
       "hard_too_hard": {
         "lead": "Les séances dures sont",
@@ -2902,7 +2948,8 @@
       "steady": {
         "lead": "Pour l’instant",
         "accent": "aucun signalement",
-        "text": "Sur {{hits}} des 6 dernières semaines complètes, tu as couru au moins trois fois. L’absence de signalement n’est pas un feu vert."
+        "text": "Semaines complètes avec au moins trois sorties : {{hits}} sur {{weeks}}. L’absence de remarque n’est pas un feu vert.",
+        "textNoWeek": "Pas encore de semaine complète de données. L’absence de signalement n’est pas un feu vert."
       },
       "num": {
         "easyAboveZ3": "au-dessus zone 2",
@@ -2941,7 +2988,7 @@
       },
       "consistency": {
         "title": "Régularité",
-        "text": "{{hits}} semaines sur 6 avec au moins trois courses."
+        "text": "Semaines avec au moins trois sorties : {{hits}} sur {{weeks}}."
       },
       "habit": {
         "title": "Part des sorties matinales",
@@ -2949,7 +2996,7 @@
       },
       "gear": {
         "title": "Chaussure en service",
-        "text": "{{name}} compte {{km}} km. À partir de 600 à 800 km environ, un coup d'œil à son état s'impose."
+        "text": "{{name}} : {{km}} km enregistrés. Règle KYDON, non vérifiée scientifiquement : à partir de 600 km, il vaut la peine de vérifier leur état. Le chiffre seul n’est pas une raison d’acheter de nouvelles chaussures."
       }
     },
     "fileError": {
@@ -2962,89 +3009,6 @@
       "unsafe_xml": "contient des déclarations non lues pour des raisons de sécurité"
     },
     "notTaken": "Non repris. L’avis sur cette page indique ce qu’il en est advenu."
-  },
-  "coachToday": {
-    "eyebrow": "Vue de l'équipe",
-    "title": "Aujourd'hui",
-    "week": "Semaine du {{from}} au {{to}}",
-    "status": {
-      "title": "État de l'équipe",
-      "athletes_one": "{{count}} athlète",
-      "athletes_other": "{{count}} athlètes",
-      "current": "À jour",
-      "review": "À examiner",
-      "overdue": "En retard",
-      "note": "Les trois groupes décrivent seulement les données : quand la dernière mesure date et si un historique ou la base de données est à examiner. Ce n'est pas un jugement sur une personne."
-    },
-    "priority": {
-      "title": "À voir en premier",
-      "flagged_one": "{{count}} signalé",
-      "flagged_other": "{{count}} signalés",
-      "all": "Tous les athlètes",
-      "none": "Personne n'a besoin d'un examen des données cette semaine."
-    },
-    "reason": {
-      "declining": "Évolution en baisse sur plusieurs tests",
-      "overdue": "Mesure en retard",
-      "overdueDays": "Mesure en retard depuis {{days}} jours",
-      "thin_data": "Données encore minces",
-      "no_assessment": "Pas encore de mesure"
-    },
-    "matrix": {
-      "title": "Heatmap de l'équipe",
-      "sub": "Centile par axe, plus foncé signifie plus élevé",
-      "open": "Ouvrir la heatmap",
-      "noData": "pas de données"
-    },
-    "testDay": {
-      "title": "Prochaine journée de tests",
-      "body": "{{athletes}} athlètes · {{stations}} stations",
-      "open": "Ouvrir la journée de tests",
-      "none": "Aucune journée de tests prévue."
-    },
-    "pattern": {
-      "title": "Schéma dans l'équipe",
-      "body": "Pour {{open}} athlètes sur {{covered}}, « {{axis}} » est sous l'exigence de la discipline. C'est une observation sur le groupe, pas une cause.",
-      "none": "Aucun schéma : aucun axe où au moins 4 athlètes et la moitié des athlètes classés sont sous l'exigence."
-    },
-    "actions": {
-      "title": "Accès rapide",
-      "testDay": "Planifier la journée de tests",
-      "review": "Examiner les athlètes",
-      "report": "Rapport de groupe"
-    },
-    "checkins": {
-      "title": "Check-ins cette semaine",
-      "count": "{{done}} athlètes sur {{total}}",
-      "none": "Pas encore de check-in cette semaine.",
-      "noneFlagged": "Personne ne s'écarte de sa propre base.",
-      "dev": {
-        "soreness": "Courbatures plus élevées que les 28 jours précédents",
-        "stress": "Stress plus élevé que les 28 jours précédents",
-        "energy": "Énergie plus basse que les 28 jours précédents"
-      },
-      "values": "Moy. {{recent}} au lieu de {{baseline}}",
-      "note": "Décrit seulement l'écart par rapport à la propre base de l'athlète (3 derniers jours contre les 28 jours précédents). Auto-évaluation, pas une mesure, pas une cause."
-    },
-    "copilot": {
-      "title": "Résumé et brouillons",
-      "sub": "KYDON écrit des brouillons, vous les envoyez vous-même.",
-      "status": "{{current}} à jour, {{review}} à examiner, {{overdue}} en retard, sur {{total}} athlètes.",
-      "priority_one": "Regarder d'abord {{count}} athlète.",
-      "priority_other": "Regarder d'abord {{count}} athlètes.",
-      "testDay": "Prochaine journée de tests : {{title}} le {{on}} avec {{athletes}} athlètes.",
-      "draftsTitle": "Brouillons de messages",
-      "copy": "Copier",
-      "copied": "Copié",
-      "none": "Aucun brouillon nécessaire.",
-      "noName": "Athlète",
-      "draft": {
-        "overdue": "Bonjour {{name}}, ta prochaine mesure est en retard de {{days}} jours. Un rendez-vous cette semaine te convient-il ?",
-        "declining": "Bonjour {{name}}, je vois une évolution à la baisse dans tes dernières mesures. Regardons les données ensemble.",
-        "thin_data": "Bonjour {{name}}, il manque encore des mesures pour une évaluation fiable. On planifie une séance ?",
-        "no_assessment": "Bonjour {{name}}, il n'y a pas encore de mesure de toi. Quand pourrions-nous faire une première séance ?"
-      }
-    }
   },
   "more": {
     "eyebrow": "Plus",
@@ -3331,20 +3295,6 @@
       "note": "Tu as fixé l'objectif toi-même. KYDON compare seulement et ne juge pas."
     }
   },
-  "phrase": {
-    "button": "Formuler en texte",
-    "note": "Formulé par un modèle de langage. Tous les chiffres viennent des faits et ont été vérifiés.",
-    "usage": "{{used}} appels sur {{limit}} ce mois-ci.",
-    "reason": {
-      "disabled": "La reformulation n'est pas activée.",
-      "unavailable": "Cela demande un compte et une connexion. La réponse fixe reste.",
-      "not_entitled": "La reformulation fait partie de Pro. La réponse fixe reste.",
-      "limit_reached": "Les 30 reformulations de ce mois sont épuisées. La réponse fixe reste.",
-      "rejected": "Le texte n'a pas passé la vérification des chiffres et n'est pas affiché. La réponse fixe reste.",
-      "failed": "Cela n'a pas fonctionné. La réponse fixe reste.",
-      "no_consent": "Sans ton consentement, rien n’est envoyé au modèle de langage. La réponse fixe reste."
-    }
-  },
   "weeklyReport": {
     "eyebrow": "Rapport hebdomadaire",
     "title": "Rapport hebdomadaire",
@@ -3451,7 +3401,7 @@
       "text": "À la fin de la semaine {{week}}, on mesure à nouveau : {{tests}}.",
       "none": "Sans séances, il n'y a pas de mesure en fin de bloc."
     },
-    "budget": "Haute intensité : {{used}} séances sur {{max}} par semaine (les rounds durs comptent).",
+    "budget": "Règle KYDON, non vérifiée scientifiquement : KYDON ne planifie que jusqu’à {{max}} séances dures par semaine. Avec tes rounds durs, cela en fait {{used}}.",
     "note": "Ce plan est une proposition issue de règles enregistrées et non un conseil médical ou thérapeutique. L'entraîneur modifie et décide.",
     "hint": {
       "title": "À propos des preuves",
@@ -3465,7 +3415,12 @@
       "toBlock": "Vers le bloc actif",
       "pauses": "Ton plan en cours sera mis en pause. Tu le retrouveras sous « Plans en pause » et pourras le reprendre."
     },
-    "supervision": "Règle KYDON, non vérifiée scientifiquement : Avant 18 ans, entraîne-toi seulement avec un encadrement compétent et une technique propre. Pas d’essai maximal sans personne avec toi."
+    "supervision": "Règle KYDON, non vérifiée scientifiquement : Avant 18 ans, entraîne-toi seulement avec un encadrement compétent et une technique propre. Pas d’essai maximal sans personne avec toi.",
+    "rules": {
+      "vo2_4x4": {
+        "limit3": "Règle KYDON, non vérifiée scientifiquement : une seule séance par semaine et seulement après un an d’entraînement. Le niveau de preuve vaut pour le programme de l’étude, pas pour cette fréquence plus faible."
+      }
+    }
   },
   "block": {
     "eyebrow": "Bloc",
@@ -3639,7 +3594,7 @@
     "openDose": "Ouvert : pas de dose documentée, la séance indique seulement l’intention",
     "unknown": "Ce modèle n’existe pas.",
     "structure": "Structure",
-    "structureNote": "Les chiffres n’apparaissent que là où une règle du registre les donne. Le reste dépend de toi ou de ton entraîneur.",
+    "structureNote": "Règle KYDON, non vérifiée scientifiquement : durée du bloc, semaines d’entrée et fréquence des séances ouvertes. La dose, c’est toi ou ton entraîneur qui la fixez.",
     "fit": {
       "cta": "Adapter et adopter",
       "title": "Adapter le plan",
@@ -3701,15 +3656,15 @@
       },
       "grappling_return": {
         "name": "Reprise après une pause lutte au sol",
-        "sum": "Quatre semaines pour revenir à l’entraînement : d’abord la récupération, puis base, force et rounds de combat. Structure seulement, pas de dose documentée."
+        "sum": "Quatre semaines pour revenir à l’entraînement : d’abord la récupération, puis base, force et rounds de combat. Structure seulement, pas de dose documentée. Après une blessure ou une maladie, demande d’abord un avis médical."
       },
       "striking_return": {
         "name": "Reprise après une pause percussion",
-        "sum": "Quatre semaines pour revenir à l’entraînement : d’abord la récupération, puis base, force et rounds de combat. Structure seulement, pas de dose documentée."
+        "sum": "Quatre semaines pour revenir à l’entraînement : d’abord la récupération, puis base, force et rounds de combat. Structure seulement, pas de dose documentée. Après une blessure ou une maladie, demande d’abord un avis médical."
       },
       "hybrid_return": {
         "name": "Reprise après une pause hybride",
-        "sum": "Quatre semaines pour revenir à l’entraînement : d’abord la récupération, puis base, force et rounds de combat. Structure seulement, pas de dose documentée."
+        "sum": "Quatre semaines pour revenir à l’entraînement : d’abord la récupération, puis base et force. Structure seulement, pas de dose documentée. Après une blessure ou une maladie, demande d’abord un avis médical."
       }
     }
   },
@@ -3809,7 +3764,7 @@
     "singleNote": "Ne concerne que cette date ; les autres semaines restent inchangées.",
     "warn": {
       "key_adjacent": "Une séance dure est déjà prévue la veille ou le lendemain — planifie deux jours durs d’affilée en connaissance de cause.",
-      "event_close": "Proche de la compétition — une séance dure juste avant coûte de la fraîcheur.",
+      "event_close": "Proche de la compétition : planifie cette séance avec soin.",
       "crowded": "Il y a déjà deux séances ce jour-là.",
       "outside_block": "Le jour est hors du bloc ; le contrôle hebdo et le bilan comptent quand même la séance."
     },
@@ -3851,7 +3806,8 @@
       "update": "Mettre à jour le calendrier",
       "done": "Fichier créé. Ouvre-le maintenant pour que ton calendrier reprenne les rendez-vous – lors d’un nouvel export, il remplace les rendez-vous existants au lieu de les dupliquer.",
       "cancelled": "Inclus comme annulés : {{count}}."
-    }
+    },
+    "warnNote": "Règle KYDON, non vérifiée scientifiquement : ces remarques attirent ton attention. Elles ne bloquent rien et n’autorisent rien."
   },
   "own": {
     "title": "Créer ton propre plan",
@@ -3975,7 +3931,7 @@
     "intent": "Intention : {{intent}}",
     "template": "Issue du modèle « {{name}} ».",
     "rule": "La dose vient de la règle « {{rule}} » (version {{version}}). KYDON ne l’a pas modifiée.",
-    "day": "Le jour suit les règles de planification : au plus une séance par jour, pas de séance à haute intensité à côté de rounds durs, au plus trois séances à haute intensité par semaine. Ce sont des choix de l’app, pas des valeurs d’études.",
+    "day": "Règle KYDON, non vérifiée scientifiquement : au plus une séance par jour, aucune séance intense à côté de rounds durs, au plus trois stimuli intenses par semaine. Si la règle n’indique pas de fréquence, KYDON prévoit une séance par semaine.",
     "own": "Tu as créé cette séance toi-même. C’est ta décision, pas étayée par des études.",
     "open": "Cette séance indique seulement l’intention. Il n’existe pas de dose documentée, donc pas de chiffres ici.",
     "retest": "Mesuré à la fin du bloc : {{test}}",
@@ -4221,7 +4177,12 @@
       "high_velocity": "Vitesse élevée",
       "high_contact_plyometric": "Nombreux contacts",
       "high_technical_complexity": "Techniquement exigeant",
-      "avoid_forced_rom": "Pas d’amplitude forcée"
+      "avoid_forced_rom": "Pas d’amplitude forcée",
+      "head_contact_fall": "Risque de chute",
+      "cervical_load": "Nuque",
+      "fall_from_height": "Hauteur",
+      "pregnancy": "Grossesse",
+      "partner_contact": "Partenaire"
     },
     "caution": {
       "knee_load": "Genou : en cas de gêne, vérifier profondeur et charge ou choisir une variante.",
@@ -4234,7 +4195,12 @@
       "high_velocity": "Vitesse élevée : seulement reposé et avec une technique propre.",
       "high_contact_plyometric": "Nombreux contacts : limiter le total, garder des réceptions propres.",
       "high_technical_complexity": "Techniquement exigeant : la technique avant la charge, idéalement avec un entraîneur.",
-      "avoid_forced_rom": "Pas d'amplitude forcée : seulement jusqu'où cela va sans douleur."
+      "avoid_forced_rom": "Pas d'amplitude forcée : seulement jusqu'où cela va sans douleur.",
+      "pregnancy": "En cas de grossesse : demande d’abord l’avis d’un médecin ou d’une sage-femme pour les exercices avec risque de chute ou de choc et ceux sur le dos ou sur le ventre.",
+      "partner_contact": "Partenaire : convenez d’abord d’un signal d’arrêt et évitez les chocs et les coups. Après une blessure à la tête ou au cou, attends d’abord l’accord d’un médecin.",
+      "head_contact_fall": "Risque de chute : tu peux perdre l’équilibre. Choisis une surface dégagée et antidérapante, sans rien de dur dans le sens de la chute.",
+      "cervical_load": "Nuque : les cervicales peuvent recevoir de la charge. Ne heurte pas le sol avec la tête et ne t’appuie pas dessus ; arrête en cas de douleur, de vertige ou de fourmillements. Après une blessure à la tête ou au cou, attends d’abord l’accord d’un médecin.",
+      "fall_from_height": "Hauteur : une chute depuis une box, une barre ou les barres parallèles est possible. Vérifie la stabilité, garde la zone de réception libre et ne monte que si tu peux redescendre en sécurité."
     },
     "param": {
       "added_load_optional": "Charge ajoutée (option)",
@@ -4301,7 +4267,9 @@
       "handball": "Handball : un programme d’épaule à l’échauffement a un peu aidé des équipes d’élite ; une deuxième étude chez des amateurs n’a trouvé aucune différence.",
       "wrestling": "Lutte : chez 20 juniors, un travail du tronc en plus a amélioré le pont et le lancer au-dessus de la tête. L’étude est petite.",
       "running": "Course : chez des débutants, moins de blessures aux jambes avec un travail encadré des hanches et du tronc qu’avec des étirements. Sans encadrement, on ne sait pas."
-    }
+    },
+    "safetyTitle": "Consigne de sécurité",
+    "safetyRule": "Règle KYDON, non vérifiée scientifiquement."
   },
   "fuelPlan": {
     "title": "Prévu aujourd’hui",
@@ -4442,7 +4410,7 @@
       "too_early": "Une proposition basée sur tes retours arrive au plus tôt 3 jours après le début.",
       "too_few": "Pas encore assez de retours ({{n}} sur au moins 2 ces 14 derniers jours).",
       "fits": "Tes retours ({{n}}) disent : adapté. Pas de proposition nécessaire.",
-      "too_easy": "Tes retours ({{n}}) disent : plutôt facile. Proposition : un peu plus dur.",
+      "too_easy": "Tes retours ({{n}}) disent : plutôt facile. C’est toi ou ton entraîneur qui décidez de changer quelque chose.",
       "too_hard": "Tes retours ({{n}}) disent : plutôt dur. Proposition : un peu plus facile.",
       "pain": "Tu as signalé une douleur. Les augmentations sont bloquées ; proposition : un peu plus facile. Si la gêne persiste, consulte un médecin.",
       "too_easy_held": "Tes retours ({{n}}) disent : plutôt facile. KYDON ne propose pas d’augmentation ici."
@@ -4521,7 +4489,8 @@
     "progression": {
       "title": "Aperçu · non vérifié : règle du 2 pour 2 remplie",
       "why": "Lors de tes {{n}} dernières séances, ta dernière série dépassait l’objectif ({{target}}) d’au moins {{over}} répétitions : {{reps}}. Ce n’est pas une recommandation : c’est toi qui décides si tu augmentes et de combien, et seulement avec une technique propre.",
-      "source": "Règle du 2 pour 2, NSCA (Haff & Triplett 2016). Appliquée dans des études, mais son effet n’a pas été testé. Pas encore vérifiée par un expert."
+      "source": "Règle du 2 pour 2, NSCA (Haff & Triplett 2016). Appliquée dans des études, mais son effet n’a pas été testé. Pas encore vérifiée par un expert.",
+      "short": "Ce n’est pas une recommandation : c’est toi qui décides d’augmenter, et seulement avec une technique propre."
     },
     "superset": "Superset {{letter}}",
     "gear": "Qu'as-tu ici ?",
@@ -4638,31 +4607,6 @@
     "restDefault": "Repos : par défaut",
     "restN": "{{s}} s de repos",
     "pair": "Alterner avec l’exercice précédent"
-  },
-  "aiConsent": {
-    "title": "Consentement : faire formuler des textes par un modèle de langage",
-    "point": {
-      "what": "Ce qui est envoyé : uniquement les faits de cette réponse – des mots-clés fixes et des chiffres, par exemple « variation +3,2 %, seuil 2,8 % ». Le modèle de langage en rédige un texte. KYDON vérifie chaque chiffre et, sinon, affiche la réponse fixe.",
-      "notSent": "Ce qui n’est pas envoyé : ton nom, ton adresse e-mail, tes notes, ton journal et autres textes libres, les données de la couche santé et les identifiants de ton compte.",
-      "who": "Destinataire : Anthropic (modèle de langage Claude) en tant que sous-traitant. Le traitement peut avoir lieu aux États-Unis ; le transfert repose sur des clauses contractuelles types. Le fournisseur n’utilise pas les données pour entraîner ses modèles. KYDON ne conserve ni faits ni texte – seulement le nombre d’utilisations dans le mois et ce consentement.",
-      "label": "Les textes du modèle de langage sont signalés comme tels. Le modèle ne fait que reformuler : il n’évalue rien, ne pose aucun diagnostic et ne prend aucune décision d’entraînement.",
-      "voluntary": "Facultatif : sans consentement, KYDON fonctionne entièrement – les réponses s’affichent alors sous forme de textes fixes. La base juridique est ton consentement (art. 6, par. 1, point a) du RGPD)."
-    },
-    "withdraw": "Tu peux retirer ton consentement à tout moment dans ton profil, sous « Données », avec effet pour l’avenir.",
-    "more": "Plus dans la politique de confidentialité",
-    "age": "J’ai au moins 16 ans.",
-    "accept": "Consentir et formuler",
-    "decline": "Pas maintenant",
-    "failed": "Le consentement n’a pas pu être enregistré. Il faut une connexion et un compte. Rien n’a été envoyé.",
-    "settingTitle": "Textes du modèle de langage",
-    "state": {
-      "granted": "Consentement donné. Sur demande, des faits sont envoyés à Anthropic pour être formulés.",
-      "withdrawn": "Retiré. Plus rien n’est envoyé.",
-      "unset": "Pas de consentement. Rien n’est envoyé."
-    },
-    "withdrawButton": "Retirer le consentement",
-    "grantButton": "Donner mon consentement …",
-    "withdrawnLocal": "Sur cet appareil, le retrait s’applique immédiatement. Le serveur le recevra dès qu’une connexion sera disponible."
   },
   "storage": {
     "newerTitle": "Version plus récente de KYDON détectée",
@@ -4798,6 +4742,7 @@
     "unsentEntered": "Saisi le {{date}}, alors que cet appareil ne pouvait rien enregistrer parce que ses données appartenaient à un autre compte. Entrées : {{count}}. Elles n’existent qu’ici : enregistre-les dans un fichier et importe-les dans tes propres données.",
     "unsentGone": "Saisi le {{date}} pour une personne qui ne faisait plus partie de tes données. Entrées : {{count}}. Elles n’existent qu’ici : enregistre-les dans un fichier et importe-les dans ton profil si tu veux les garder.",
     "removalOpen": "Ton compte peut encore contenir des données liées à la santé. KYDON les supprime à la prochaine synchronisation et réessaie jusqu’à ce que le serveur le confirme.",
+    "consentOverruled": "Ton accord donné sur cet appareil ne s’applique pas : il avait entre-temps été retiré dans ton compte. Les données restent sur cet appareil. Si tu veux donner ton accord, fais-le de nouveau ici.",
     "removalTeam": "Ton propre compte peut encore contenir des données liées à la santé. KYDON les supprime dès que cet appareil travaille à nouveau avec tes propres données et non avec celles de ton équipe.",
     "unsentDeleted_one": "{{name}} a été supprimé sur un autre appareil et retiré ici le {{date}}. Une entrée n’existait que sur cet appareil. Enregistre-la dans un fichier si tu veux la garder.",
     "unsentDeleted_other": "{{name}} a été supprimé sur un autre appareil et retiré ici le {{date}}. {{count}} entrées n’existaient que sur cet appareil. Enregistre-les dans un fichier si tu veux les garder.",
@@ -5561,8 +5506,10 @@
       "gate_closed": "KYDON ne recommande un plan qu’après le passage de la porte d’évaluation.",
       "tests_missing": "Pour une recommandation, chaque test obligatoire doit avoir une mesure dans son ancienneté maximale.",
       "no_plan": "La bibliothèque n’a pas encore de plan adapté à ton sport.",
-      "unreviewed_hidden": "Des plans adaptés existent, mais leurs règles ne sont pas encore vérifiées. Ils apparaîtront après vérification."
-    }
+      "unreviewed_hidden": "Des plans adaptés existent, mais leurs règles ne sont pas encore vérifiées. Ils apparaîtront après vérification.",
+      "only_advanced": "Les plans adaptés sont réservés aux avancés. KYDON ne t’en recommande aucun."
+    },
+    "ruleNote": "Règle KYDON, non vérifiée scientifiquement : la sélection suit nos propres choix, par exemple la phase de compétition à partir de 12 semaines avant la date. Avec moins d’un an d’entraînement, aucun plan avancé n’est placé en tête."
   },
   "coachMaxAge": {
     "title": "Ancienneté maximale des mesures",
@@ -6251,7 +6198,7 @@
       "model": "Chargement du modèle de pose …",
       "reading": "Image par image : {{percent}} %"
     },
-    "modelError": "Le modèle de pose n’a pas pu être chargé. Tu peux placer l’impulsion et l’atterrissage à la main ci-dessous.",
+    "modelError": "La détection automatique a échoué. Tu peux placer l’impulsion et l’atterrissage à la main ci-dessous.",
     "settingsTitle": "Test et facteur de ralenti",
     "settingsNote": "Une modification recalcule à partir des mêmes images ; tes corrections recommencent alors à zéro.",
     "calib": {
@@ -6709,12 +6656,24 @@
     "action": "Les récupérations et les consignes d’effort peuvent aussi manquer. La cause est une ancienne erreur d’enregistrement. Rien n’a été supprimé. Recréez le plan depuis la bibliothèque."
   },
   "development": {
+    "literatureMissing": "Une erreur de mesure publiée existe pour ce test. Elle ne s'applique pas encore ici, car ces informations manquent : {{list}}. Dès qu'il y a assez de mesures à toi, c'est ta propre variation qui compte.",
+    "literatureGap": {
+      "method": "méthode de mesure",
+      "variant": "exécution",
+      "attempts": "nombre d’essais valables, le meilleur compte",
+      "equipment": "appareil",
+      "age": "âge",
+      "sex": "sexe",
+      "level": "niveau",
+      "discipline": "sport"
+    },
     "title": "Ton évolution",
     "count_one": "{{count}} mesure comparable.",
     "count_other": "{{count}} mesures comparables.",
     "otherProtocol": "Non comptées, car mesurées autrement : {{count}}.",
     "first": "C'est ta valeur de départ : {{value}} le {{date}}. Tu y compares tout ce que tu mesures plus tard dans les mêmes conditions.",
-    "retest": "Suggestion : mesure de nouveau après environ {{days}} jours. Même méthode, même appareil, même moment de la journée.",
+    "retest": "Mesure à nouveau plus tard : même méthode, même appareil, heure comparable.",
+    "retestOwn": "Ton intervalle : {{days}} jours. Mesure alors à nouveau : même méthode, même appareil, heure comparable.",
     "compareWith": "Comparer avec",
     "option": {
       "previous": "Dernière mesure",
@@ -6966,7 +6925,7 @@
     "overdue": "en retard",
     "nextBasis": {
       "last_assessment": "{{days}} jours après ton dernier bilan terminé. L'intervalle est un réglage par défaut de cette app, pas une prescription de la littérature.",
-      "last_result": "{{days}} jours après ta dernière mesure — il n'y a pas encore de bilan terminé.",
+      "last_result": "{{days}} jours après ta dernière mesure — il n'y a pas encore de bilan terminé. L'intervalle est le réglage par défaut de KYDON.",
       "none": "Pas encore de base pour une suggestion.",
       "planned": "Fixé par toi."
     },
@@ -6978,14 +6937,13 @@
       "measure_missing_axis": "{{dimension}} n'a pas été mesuré. Tant que cet axe manque, le profil est un fragment.",
       "retest_stale": "La dernière mesure date de {{days}} jours. Elle ne décrit plus forcément où tu en es aujourd'hui.",
       "deepen_axis": "{{dimension}} repose sur une seule mesure. Une deuxième valeur montre si la première était la règle ou l'exception.",
-      "improve_data_quality": "{{count}} mesures sur {{total}} ne se lisent que sous réserve — en général le poids de corps manque ou le test n'a pas été mené au maximum.",
+      "improve_data_quality": "{{count}} mesures sur {{total}} ne se lisent que sous réserve — en général le poids de corps manque ou le test n'a peut-être pas été mené au maximum.",
       "address_limiter": "{{dimension}} se situe {{gap}} points sous tes autres axes, d'après {{measurements}} mesures. KYDON mesure et situe ; ce que tu en conclus pour ton entraînement t'appartient, à toi ou à ton entraîneur."
     }
   },
   "dashboard": {
     "greeting": "Profil de performance",
     "lastAssessment": "Dernier bilan",
-    "nextDue": "Prochain bilan prévu",
     "testsLogged": "Tests enregistrés",
     "strongest": "Axe le plus fort",
     "weakest": "Plus grand écart",
@@ -7002,7 +6960,6 @@
     "demoNotice": "Données de démonstration — aucune session connectée.",
     "testCount_one": "{{count}} test",
     "testCount_other": "{{count}} tests",
-    "retestHint": "Intervalle recommandé : 4 mois",
     "keyData": "Données clés",
     "strongestIs": "Axe le plus fort : {{dimension}}",
     "anonymousAthlete": "Athlète",
@@ -7093,7 +7050,7 @@
     "significant_improvement": "Amélioration au-delà de ta variation habituelle : {{change}}",
     "significant_regression": "Recul au-delà de ta variation habituelle : {{change}}",
     "insufficient_data": "Première mesure de ce test",
-    "submaximal_effort": "Effort non maximal (RPE {{rpe}})",
+    "submaximal_effort": "Règle KYDON, non vérifiée scientifiquement : Le RPE {{rpe}} est inférieur à 8 : effort peut-être non maximal.",
     "missing_context": "Détails incomplets",
     "outlier": "Valeur inhabituelle — vérifie la mesure",
     "efficiency_gain": "{{change}} de plus pour un effort perçu inférieur de {{rpeDelta}} points",
@@ -7134,7 +7091,7 @@
     "startHint": "Crée une session avec ces tests. Chaque test est lancé individuellement ; la progression est conservée.",
     "duration": "Durée estimée : {{minutes}} min",
     "notFound": "Cette batterie n'existe pas.",
-    "doneWithin": "Un résultat des {{days}} derniers jours compte comme mesuré.",
+    "doneWithin": "Un résultat des {{days}} derniers jours compte comme mesuré (réglage par défaut de KYDON).",
     "summary": "À la fin, l'app crée une évaluation de synthèse."
   },
   "calendar": {
@@ -7303,6 +7260,7 @@
       "weak_password": "Le mot de passe est trop court.",
       "needs_confirmation": "Cet e-mail n'est pas encore confirmé. Le lien est dans ta boîte de réception.",
       "too_many_attempts": "Trop de tentatives échouées. Patientez un instant, puis réessayez.",
+      "storage_full": "Le stockage de cette app est plein, la connexion ne peut pas être enregistrée. Tes données sur cet appareil sont toujours là. Ferme les autres fenêtres ouvertes de l’app et réessaie. N’efface pas les données du site : tes mesures ici seraient perdues aussi.",
       "offline": "Pas de connexion. KYDON a besoin du réseau une fois pour la connexion — ensuite tu mesures aussi hors ligne.",
       "not_configured": "Aucun projet n'est configuré pour cet appareil.",
       "unknown": "Cela n'a pas fonctionné. Réessaie plus tard."
@@ -7369,7 +7327,7 @@
       "note": "Le quotient est courant ; le changement détectable vient de ta propre dispersion (même seuil que pour l’erreur typique), jamais plus petit qu’un pas de lecture des deux mesures. Une erreur de mesure publiée par test manque."
     },
     "fuel_sport_carbs_g_per_kg": {
-      "formula": "Glucides par jour selon la discipline. Endurance : course 5–10 km 5–8, marathon/ultra 6–10, vélo 5–12, natation 5–8, triathlon court 5–10, long 6–12, aviron 5–8 g par kg. Sports de combat, escrime et sports collectifs ont leurs propres plages dans les règles",
+      "formula": "Glucides par jour selon la discipline. Endurance : course 5–10 km 5–8, marathon/ultra 6–10, vélo 5–12, natation 5–8, triathlon court 5–10, long 6–12, aviron 5–8 g par kg. Sports de combat, escrime et sports collectifs ont leurs propres plages dans les règles (Règle KYDON, non vérifiée scientifiquement)",
       "note": "Plages de travail de la spécification maîtresse Fuel Management v2.0, transposées des textes de consensus à la discipline et non vérifiées sur le texte primaire. Chaque règle porte son objet de preuve ; sans règle, l’application n’affiche rien."
     },
     "load_monotony": {
@@ -7389,5 +7347,48 @@
       "formula": "Pente de la droite distance = CS · temps + D′ sur au moins deux courses maximales de 2–15 min chacune, la plus récente par distance, à 90 jours au plus avant la course la plus récente ; dans le test de 3 minutes : vitesse moyenne des 30 dernières s",
       "note": "Validité : erreur d’estimation par rapport au tapis 0,14 m/s (Galbraith 2014), et non une erreur de mesure entre jours de test. CS se situe en moyenne environ 8 % au-dessus du MLSS (Nixon et al. 2021) et n’est pas la même chose. Les courses de moins de 2 min ou de plus de 15 min ne comptent pas, pas plus que celles reconnues comme non maximales. À partir de deux courses, c’est une approximation ; l’erreur d’estimation n’est pas calculée. Si le résultat est inférieur à 70 % de l’allure de la course la plus longue, il n’y a aucune valeur (limite fixée par KYDON, provisoire). D′ est l’ordonnée à l’origine de la même droite. Répétabilité selon Galbraith : CV 0,4 % (10 coureurs)."
     }
+  },
+  "outlook": {
+    "title": "Et ensuite",
+    "retest": {
+      "title": "Quand retester",
+      "from": "À partir du {{date}}.",
+      "due": "Prévu depuis le {{date}}.",
+      "own": "{{days}} jours après ta dernière mesure, ton propre intervalle.",
+      "none": "Aucun intervalle n’est validé pour ce test. Décide toi-même quand mesurer à nouveau.",
+      "change": "Définir l’intervalle"
+    },
+    "training": {
+      "title": "T’entraîner par toi-même",
+      "hint": "Ce n’est pas une recommandation d’entraînement : KYDON ne déduit ni exercices ni charge d’un résultat de test. Tu trouves ici des contenus sur ce que ce test mesure ; tu choisis et règles toi-même.",
+      "search": "Voir {{focus}}"
+    },
+    "reliability": {
+      "title": "Fiabilité de l’affirmation",
+      "own": "Un changement est jugé par rapport à ta propre variation, tirée de {{count}} mesures antérieures.",
+      "published": "Un changement est jugé par rapport à une erreur de mesure publiée, pas à ta propre variation.",
+      "missing": "Une valeur isolée est un instantané. Mesures comparables manquantes avant de juger un changement : {{count}}.",
+      "none": "Il n’y a pas encore de base pour juger un changement."
+    },
+    "goal": {
+      "time": "Temps visé",
+      "remaining": "encore {{amount}}",
+      "one": "Ta valeur de départ. La progression vers l’objectif apparaît à la prochaine mesure.",
+      "close": "L’écart à l’objectif est inférieur à ta variation : une répétition pourrait donner un autre résultat.",
+      "variant": "Tu as réalisé ce test de différentes manières, par exemple avec une autre charge, distance ou méthode de mesure. Ton objectif vaut pour le test entier : KYDON ne l’indique donc pas comme atteint.",
+      "almost": "pas tout à fait atteint",
+      "other_one": "{{count}} mesure de ce test saisie autrement ne compte pas ici.",
+      "other_other": "{{count}} mesures de ce test saisies autrement ne comptent pas ici.",
+      "metAtStart": "Ta première mesure atteignait déjà cet objectif.",
+      "since": {
+        "better": "L’amélioration depuis ta première mesure dépasse ta variation.",
+        "worse": "Depuis ta première mesure, la valeur s’est dégradée au-delà de ta variation.",
+        "within_noise": "Le changement depuis ta première mesure reste dans la variation.",
+        "unknown_error": "On ne peut pas encore dire si le changement depuis ta première mesure dépasse la variation."
+      }
+    }
+  },
+  "competition": {
+    "houseRule": "Règle KYDON, non vérifiée scientifiquement : Les dates de test 12, 6 et 2 semaines avant la compétition sont une proposition."
   }
 }

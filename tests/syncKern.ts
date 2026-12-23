@@ -31,21 +31,21 @@ const ohneIndexedDb: Plugin = {
   load: (id) =>
     id !== ABLAGE
       ? null
-      : `export const writeSnapshot = async (k, d) => { if (window.__voll) return false; window.__ablage.set(k, structuredClone(d)); return true }
+      : `export const writeSnapshot = async (k, d) => { if (window.__seite?.zu) return new Promise(() => {}); if (window.__voll) return false; window.__ablage.set(k, structuredClone(d)); return true }
          export const readSnapshot = async (k) => window.__ablage.get(k) ?? null
          export const dropSnapshot = async (k) => { window.__ablage.delete(k) }
          export const dropBackup = async () => true
          export const backupNow = async () => true
          export const scheduleBackup = () => {}
-         export const markBackupNewer = () => {}
          export const clearBackupNewer = () => {}
-         export const isBackupNewer = () => false
+         export const isBackupNewer = async () => false
+         export const onBackupNewer = () => () => {}
          export const getHealthKey = async () => window.__schluessel ?? null
          export const putHealthKey = async () => true
          export const recoverFromBackup = async () => null`,
 }
 
-type Fabrik = (fenster: unknown, speicher: Storage, sitzung: Storage, navigator: unknown, fetch: unknown, document: undefined) => Kern
+type Fabrik = (fenster: unknown, speicher: Storage, sitzung: Storage, navigator: unknown, fetch: unknown, document: undefined, setTimeout: unknown, setInterval: unknown) => Kern
 let fabrik: Promise<Fabrik> | null = null
 
 /** Einmal je Prüfprozess bündeln. */
@@ -68,7 +68,7 @@ function kern(): Promise<Fabrik> {
     })
     const first = (Array.isArray(out) ? out[0] : out) as { output: { type: string; code?: string }[] }
     const code = first.output.find((o) => o.type === 'chunk')!.code!
-    return new Function('window', 'localStorage', 'sessionStorage', 'navigator', 'fetch', 'document', `${code}\n;return KERN`) as Fabrik
+    return new Function('window', 'localStorage', 'sessionStorage', 'navigator', 'fetch', 'document', 'setTimeout', 'setInterval', `${code}\n;return KERN`) as Fabrik
   })())
 }
 
@@ -76,6 +76,8 @@ function kern(): Promise<Fabrik> {
 export class Speicher implements Storage {
   private readonly m = new Map<string, string>()
   max = Infinity
+  /** Nur dieser Schlüssel passt nicht mehr hinein. */
+  gesperrt: string | null = null
   get length() {
     return this.m.size
   }
@@ -85,7 +87,7 @@ export class Speicher implements Storage {
   setItem(k: string, v: string) {
     let n = k.length + String(v).length
     for (const [key, value] of this.m) if (key !== k) n += key.length + value.length
-    if (n > this.max) throw Object.assign(new Error('voll'), { name: 'QuotaExceededError' })
+    if (n > this.max || k === this.gesperrt) throw Object.assign(new Error('voll'), { name: 'QuotaExceededError' })
     this.m.set(k, String(v))
   }
   removeItem(k: string) {
@@ -103,8 +105,65 @@ export class Speicher implements Storage {
   }
 }
 
-/** Was mit der n-ten Anfrage eines Geräts geschieht. `stop*`: die Seite wird geschlossen, davor oder danach. */
-export type Fehler = 'offline' | 'lost' | 'stop' | 'stopAfter' | number
+/**
+ * Eine geöffnete Seite. `schritte`: nach so vielen Schreibvorgängen im
+ * Gerätespeicher wird sie geschlossen. Danach schreibt und fragt sie nichts mehr,
+ * auch wenn ihr Lauf im Prüfprozess noch weiterginge.
+ */
+export interface Seite { zu: boolean; schritte: number; beiZu: (() => void) | null }
+
+/** Der Gerätespeicher, wie ihn EINE Seite sieht. */
+function sicht(speicher: Speicher, seite: Seite): Storage {
+  const schreiben = (was: 'setItem' | 'removeItem') => (k: string, v: string) => {
+    if (seite.zu) return
+    speicher[was](k, v)
+    if (--seite.schritte > 0) return
+    seite.zu = true
+    seite.beiZu?.()
+  }
+  return new Proxy(speicher, {
+    get(target, key) {
+      if (key === 'setItem' || key === 'removeItem') return schreiben(key)
+      const value = Reflect.get(target, key, target) as unknown
+      return typeof value === 'function' ? (value as () => unknown).bind(target) : value
+    },
+  })
+}
+
+/**
+ * Was mit der n-ten Anfrage eines Geräts geschieht. `stop*`: die Seite wird geschlossen, davor oder danach.
+ * `stumm`: keine Antwort und kein Fehler; `stummNach`: angekommen, aber die Antwort kommt nie; `stockt`: sie bricht
+ * mitten im Text ab, ohne zu enden. Alle drei hängen, bis die App selbst abbricht.
+ */
+export type Fehler = 'offline' | 'lost' | 'stop' | 'stopAfter' | 'stumm' | 'stummNach' | 'stockt' | number
+
+/** Fristen ab einer halben Minute vergehen hier tausendmal so schnell. */
+const eilig = (fn: () => void, ms = 0, ...rest: unknown[]) => setTimeout(fn, ms >= 30_000 ? ms / 1000 : ms, ...rest)
+/**
+ * Die Anmeldung frischt ihren Schlüssel alle 30 s auf, solange die Seite offen ist. Hier hielte dieser Takt jedes Gerät,
+ * das je abgeglichen hat, bis zum Ende des Prüfprozesses im Speicher, je rund 5 MB: nach gut tausend Geräten war er voll.
+ */
+const keinTakt = () => 0
+/**
+ * So viele Anfragen stellt kein Lauf, der ein Ende findet. Fest: vier Durchgänge und das Nachlesen nach einem Widerruf.
+ * Je Person, hier oder im Konto: höchstens ihr Dokument und ihre Zeilen, in jedem der vier Durchgänge. Gemessen ist ein
+ * Durchgang: 250 Personen 506 Anfragen, 1050 Personen 2106.
+ */
+const HOECHSTENS = (personen: number) => 400 + 4 * 2 * personen
+/** Hängt, bis jemand abbricht, wie `fetch` ohne Antwort. */
+const haengt = (signal?: AbortSignal | null) =>
+  new Promise<never>((_, reject) => signal?.addEventListener('abort', () => reject(new DOMException('aborted', 'AbortError')), { once: true }))
+/** Ein Anfang des Textes kommt, der Rest nie. */
+async function stockt(answer: Response, signal?: AbortSignal | null): Promise<Response> {
+  const text = await answer.text()
+  const body = new ReadableStream({
+    start(c) {
+      c.enqueue(new TextEncoder().encode(text.slice(0, 1)))
+      signal?.addEventListener('abort', () => c.error(new DOMException('aborted', 'AbortError')), { once: true })
+    },
+  })
+  return new Response(body, { status: answer.status, headers: answer.headers })
+}
 
 export class KernServer extends FakeServer {
   constructor() {
@@ -140,6 +199,12 @@ export class Geraet {
   /** Fehler auf Bestellung: bekommt die laufende Nummer der Anfrage. */
   plan: ((n: number, method: string, url: string) => Fehler | undefined) | null = null
   n = 0
+  /** Die Anfragen des laufenden Abgleichs, und die meisten, die einer je brauchte. */
+  anfragen: string[] = []
+  hoechstens = HOECHSTENS(0)
+  static meiste = 0
+  /** Wartet vor jeder Anfrage: so geschieht dazwischen etwas auf einem anderen Gerät. */
+  vor: ((method: string, url: string) => Promise<void> | void) | null = null
   private cache: [string | null, StoredData | null] = [null, null]
 
   private constructor(
@@ -149,29 +214,41 @@ export class Geraet {
     readonly ablage: Map<string, unknown>,
     readonly fenster: EventTarget & { __ablage: Map<string, unknown>; __voll?: boolean; __schluessel?: HealthKeys },
     readonly k: Kern,
+    readonly seite: Seite,
+    private readonly eigen: Storage,
   ) {}
 
   static async neu(server: KernServer, store: StoredData | null = null, user = USER, von?: Geraet): Promise<Geraet> {
     const speicher = von?.speicher ?? new Speicher()
     const ablage = von?.ablage ?? new Map<string, unknown>()
-    const fenster = Object.assign(new EventTarget(), { __ablage: ablage, __schluessel: von?.user === user ? von.fenster.__schluessel : undefined, localStorage: speicher, location: { pathname: '/', origin: 'http://x', href: 'http://x/', hash: '' } })
+    const seite: Seite = { zu: false, schritte: Infinity, beiZu: null }
+    const eigen = sicht(speicher, seite)
+    const fenster = Object.assign(new EventTarget(), { __ablage: ablage, __seite: seite, __schluessel: von?.user === user ? von.fenster.__schluessel : undefined, localStorage: eigen, location: { pathname: '/', origin: 'http://x', href: 'http://x/', hash: '' } })
     const ref: { d?: Geraet } = {}
     const fetch = async (input: string | { url: string }, init?: RequestInit) => {
       const d = ref.d!
       const url = typeof input === 'string' ? input : input.url
+      d.anfragen.push(`${init?.method ?? 'GET'} ${url.replace(/^https?:\/\/[^/]+/, '').slice(0, 160)}`)
+      if (d.anfragen.length > d.hoechstens) throw new TypeError('fetch failed')
+      if (d.vor && !seite.zu) await d.vor(init?.method ?? 'GET', url)
       const what = d.plan?.(d.n++, init?.method ?? 'GET', url)
       if (what === 'offline') throw new TypeError('fetch failed')
-      if (what === 'stop') return new Promise(() => {})
+      if (what === 'stop' || seite.zu) return new Promise(() => {})
+      if (what === 'stumm') return haengt(init?.signal)
       if (typeof what === 'number') return new Response('{"message":"x"}', { status: what, headers: { 'content-type': 'application/json' } })
       const answer = await server.request(user, input, init)
       if (what === 'lost') throw new TypeError('fetch failed')
-      if (what === 'stopAfter') return new Promise(() => {})
+      if (what === 'stummNach') return haengt(init?.signal)
+      if (what === 'stockt') return stockt(answer, init?.signal)
+      if (what === 'stopAfter' || seite.zu) return new Promise(() => {})
       return answer
     }
     speicher.setItem('kydon.auth', JSON.stringify(stubSession(undefined, user)))
-    const k = (await kern())(fenster, speicher, new Speicher(), { onLine: true, language: 'de' }, fetch, undefined)
+    const k = (await kern())(fenster, eigen, new Speicher(), { onLine: true, language: 'de' }, fetch, undefined, eilig, keinTakt)
+    // Wie beim Start der App, vor der ersten Eingabe.
+    if (von) k.settleSyncBase(speicher.getItem('kydon.data.v1'))
     if (!von) speicher.setItem('kydon.data.v1', JSON.stringify(store ?? k.emptyData()))
-    return (ref.d = new Geraet(server, user, speicher, ablage, fenster, k))
+    return (ref.d = new Geraet(server, user, speicher, ablage, fenster, k, seite, eigen))
   }
 
   /** Seite neu geladen: derselbe Gerätespeicher, neuer Lauf. */
@@ -194,7 +271,7 @@ export class Geraet {
   private put(next: StoredData): boolean {
     try {
       const raw = JSON.stringify(next)
-      this.speicher.setItem('kydon.data.v1', raw)
+      this.eigen.setItem('kydon.data.v1', raw)
       this.cache = [raw, next]
       return true
     } catch {
@@ -226,8 +303,14 @@ export class Geraet {
     })
   }
 
-  sync() {
-    return this.k.syncOnce(this.target)
+  /** Ein Lauf. Findet er kein Ende, hört der Fall hier auf und nennt die letzten Anfragen, statt den Speicher zu füllen. */
+  async sync() {
+    this.anfragen = []
+    this.hoechstens = HOECHSTENS(new Set([...(this.speicher.getItem('kydon.data.v1') ? this.data.athletes : []).map((a) => a.id), ...this.server.documents.map((d) => d.athlete_id)]).size)
+    const report = await this.k.syncOnce(this.target)
+    if (this.anfragen.length > this.hoechstens) throw new Error(`Der Abgleich kreist: über ${this.hoechstens} Anfragen in einem Lauf. Zuletzt:\n${this.anfragen.slice(-20).join('\n')}`)
+    Geraet.meiste = Math.max(Geraet.meiste, this.anfragen.length)
+    return report
   }
 
   /** «Eigenen Bestand beginnen» vor dem Bestand eines anderen Kontos, wie `beginOwnStore`. */

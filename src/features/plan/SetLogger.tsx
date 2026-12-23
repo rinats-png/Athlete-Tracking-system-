@@ -1,6 +1,6 @@
 import { PainUnknownNote } from '@/features/plan/PainUnknownNote'
 import { defaultRestS } from '@/lib/workoutPrefs'
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Camera, Check, Copy, Maximize2, Minus, Plus, Repeat2, Trash2, X } from 'lucide-react'
 import { fieldsForDose, plannedDose, setFieldsFor, substituteOptions, type SetField } from '@/domain/library'
@@ -23,6 +23,8 @@ import { BAR_WEIGHTS_KG, plateLine, plateLoad } from '@/domain/plates'
 import { PROGRESSION_RULES } from '@/data/progressionRules'
 import { progressionBlockers, progressionVisible, recentLastSets, suggestsIncrease, targetRepsOf } from '@/domain/progression'
 import { localDay } from '@/domain/diary'
+import { safetyCautions } from '@/domain/exerciseCaution'
+import { SafetyNote, SafetyTags } from '@/features/library/SafetyNote'
 import { planMode } from '@/domain/planMode'
 import { applyFormat, carryFormat, clearFormat, copyRow } from '@/domain/setFormats'
 import { RepTotalLine, SetFormatPicker } from '@/features/plan/SetFormatPicker'
@@ -30,6 +32,7 @@ import { nextPart, restAfter, supersetGroups } from '@/domain/superset'
 import { formatAmount, formatNumber } from '@/lib/format'
 import { useLocale } from '@/features/shared/useLocale'
 import { DecimalInput } from '@/components/ui/DecimalInput'
+import { LoadablePart } from '@/features/shared/LoadablePart'
 
 // Die Kameraerkennung (MediaPipe) wird erst geladen, wenn jemand sie öffnet.
 const CameraCounter = lazy(() => import('@/features/workout/CameraCounter'))
@@ -472,6 +475,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
         of: list.length,
         order: k + 1,
         name: c.name,
+        safety: safetyCautions(c.id).map((k) => t(`lib.cautionShort.${k}`)).join(' · ') || null,
         fields,
         // Nur das Bild DIESER Übung, sonst ein neutrales Sportbild (A7).
         image: exerciseStageImage(c.id ?? (p.type === 'strength' || p.type === 'exercise' ? p.exerciseKey : null)),
@@ -514,6 +518,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
         <span className="text-[12px] text-ink-secondary" data-testid="setlog-count">{t('setlog.count', { n: doneCount })}</span>
       </div>
       <p className="mb-3 text-[12px] text-ink-secondary">{t('setlog.note')}</p>
+      <SafetyNote ids={parts.map(({ p, i }) => current(i, p).id)} className="mb-3" />
       {focus ? (
         <div
           data-testid="setlog-focus"
@@ -627,6 +632,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
         const values = rows[focus.i]?.[focus.n]?.values ?? {}
         return (
           <SetStage
+            safety={focus.safety}
             name={focus.name}
             order={focus.order}
             ofParts={parts.length}
@@ -651,7 +657,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
       })()}
       {restEnd != null && <RestRing leftS={restLeft} totalS={restTotal} next={focus ? `${focus.name} · ${t('workout.focus.set', { n: focus.n + 1, of: focus.of })}${focus.summary ? ` · ${focus.summary}` : ''}` : null} nextImage={focus ? focus.image : null} elapsedS={elapsedS} onAdjust={(d) => setRestEnd((e) => (e == null ? e : Math.max(Date.now() + 1000, e + d * 1000)))} onSkip={() => setRestEnd(null)} />}
       {camera && focus && (
-        <Suspense fallback={null}>
+        <LoadablePart onDismiss={() => setCamera(false)}>
           <CameraCounter
             rule={focus.countable as NonNullable<typeof focus.countable>}
             name={focus.name}
@@ -670,7 +676,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
               tick(focus.i, focus.n, focus.p, true)
             }}
           />
-        </Suspense>
+        </LoadablePart>
       )}
       <ol className="space-y-3">
         {parts.map(({ p, i }) => {
@@ -692,6 +698,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                     {groups.get(i) && <span className="mr-2 rounded-pill bg-accent-quiet px-2 align-middle text-[11px] text-accent-text" data-testid={`setlog-superset-${i}`}>{t('setlog.superset', { letter: groups.get(i) })}</span>}
                     {c.name}
                   </p>
+                  <SafetyTags id={c.id} />
                   <p className="text-[12px] text-ink-secondary">{p.type === 'library_exercise' ? blockText({ ...p, name: c.name }, t).split(': ').slice(1).join(': ') : p.type === 'exercise' ? blockText(p, t) : ''}</p>
                   {sw && <p className="mt-1 text-[12px] text-accent-text" data-testid={`setlog-swapped-${i}`}>{t('setlog.swappedFrom', { name: sw.fromName })}</p>}
                   {last && <p className="mt-1 text-[12px] text-ink-muted" data-testid={`setlog-last-${i}`}>{t('setlog.last', { day: `${last.day.slice(8, 10)}.${last.day.slice(5, 7)}.`, sets: last.sets.map((s) => [s.weightKg != null ? `${kg(s.weightKg)} kg` : '', s.reps != null ? `× ${s.reps}` : '', s.durationS != null ? `${s.durationS} s` : ''].filter(Boolean).join(' ')).join(' · ') })}</p>}
@@ -728,7 +735,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
                         <li key={e.id}>
                           <button type="button" onClick={() => pick(i, p, e)} data-testid={`setlog-option-${e.id}`} className="flex min-h-11 w-full items-center gap-2 rounded px-1 text-left text-[14px] hover:bg-accent-quiet">
                             <ComplexityDot level={e.complexity} />
-                            <span className="flex-1">{e.name}</span>
+                            <span className="min-w-0 flex-1">{e.name} <SafetyTags id={e.id} /></span>
                             {fromPlan && <span className="rounded-pill border border-line px-2 text-[11px] text-ink-secondary">{t('setlog.fromPlan')}</span>}
                           </button>
                         </li>

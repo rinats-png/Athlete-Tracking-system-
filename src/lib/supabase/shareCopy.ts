@@ -7,6 +7,7 @@ import type { HealthCategory } from '@/lib/store/schema'
 import { sha256Hex } from './calendarFeed'
 import { readMemory, remember } from './healthMemory'
 import { readServerMeta, writeServerMeta } from './healthMetaRow'
+import { lostEntries } from './healthRun'
 import type { Outgoing } from './outgoing'
 import { noteRemoval, noteRetraction, removedSince, removedSoFar, retractionCount } from './retractionQueue'
 
@@ -53,7 +54,9 @@ export async function placeCopy(out: Outgoing, health: StoredHealth, copy: Copy,
   // Nur, was gilt: Zurückgehaltenes wartet auf eine Antwort.
   const given = withoutHeld(labelled(health))
   const whole = sharePayload(given, category, takenAt)
-  const content = { ...whole, entries: whole.entries.filter(keep) }
+  // Und nichts, was im Konto vielleicht gelöscht ist (`healthMissing.ts`).
+  const lost = lostEntries(athleteId, category)
+  const content = { ...whole, entries: whole.entries.filter((entry) => keep(entry) && !lost.has((entry as { id: string }).id)) }
   const payload = await sealPayload(shareKey, content)
   if (!envelope || !payload) return 'failed'
 

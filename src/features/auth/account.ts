@@ -1,3 +1,4 @@
+import { setWithReserve } from '@/lib/supabase/session'
 import { COACH_TIERS, verkaufsPlaene, type Localized } from '@/data/pricing'
 
 /**
@@ -152,7 +153,7 @@ export function readAccount(): Account | null {
 
 export function writeAccount(account: Account): void {
   try {
-    localStorage.setItem(KEY, JSON.stringify(account))
+    setWithReserve(KEY, JSON.stringify(account))
   } catch {
     /* Ohne Speicher gilt die Anmeldung für diese Sitzung. */
   }

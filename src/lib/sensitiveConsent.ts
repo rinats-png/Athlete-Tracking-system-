@@ -16,7 +16,7 @@
  *
  * Ohne Supabase-Import: die Registrierung liegt im Startpaket.
  */
-import { storedUser } from '@/lib/supabase/session'
+import { setWithReserve, storedUser } from '@/lib/supabase/session'
 import { CONSENT_KEY, SENSITIVE_MODE_KEY, adoptOldConsent, consentKey, readSyncOwner, readSyncState, storeIsForeign } from '@/lib/supabase/syncState'
 
 /** Fassung des Einwilligungstexts. Eine neue Fassung gilt als «nicht gefragt». */
@@ -34,6 +34,13 @@ export interface SensitiveConsentRecord {
   /** Bei einer Wahl aus der Registrierung: für welches Konto sie gilt. */
   email: string | null
   at: string | null
+  /**
+   * Die Widerrufe, von denen dieses Gerät wusste, als gewählt wurde, wie sie auf dem Server stehen (`withdrawn_at`).
+   * Nur sie löst eine Zusage ab, die erst später dort ankommt; jeder andere gilt. Fehlt es, war keiner bekannt.
+   */
+  knew?: string[]
+  /** Eine Zusage von hier galt nicht: dort war widerrufen, und das wusste hier niemand. Der Mensch erfährt es und wählt neu. */
+  overruled?: boolean
 }
 
 const EVENT = 'kydon:sensitive-consent'
@@ -49,8 +56,8 @@ function parse(raw: string | null): SensitiveConsentRecord {
   if (!raw) return UNSET
   const v = JSON.parse(raw) as Partial<SensitiveConsentRecord> & { version?: string }
   const kind: SensitiveConsentKind = v.kind === 'coach' ? 'coach' : 'self'
-  const base = { kind, pending: v.pending === true, ageConfirmed: v.ageConfirmed === true, email: typeof v.email === 'string' ? v.email : null, at: typeof v.at === 'string' ? v.at : null }
-  if (v.state === 'withdrawn') return { ...base, state: 'withdrawn' }
+  const base = { kind, pending: v.pending === true, ageConfirmed: v.ageConfirmed === true, email: typeof v.email === 'string' ? v.email : null, at: typeof v.at === 'string' ? v.at : null, ...(Array.isArray(v.knew) ? { knew: v.knew.filter((x) => typeof x === 'string') } : {}) }
+  if (v.state === 'withdrawn') return { ...base, state: 'withdrawn', ...(v.overruled === true ? { overruled: true } : {}) }
   // Eine Einwilligung zu einer älteren Fassung gilt nicht mehr.
   if (v.state === 'granted' && v.version === SENSITIVE_CONSENT_VERSION) return { ...base, state: 'granted' }
   return UNSET
@@ -65,7 +72,7 @@ function adoptRegistration({ id, email }: Account): void {
   const raw = localStorage.getItem(CONSENT_KEY)
   const choice = parse(raw)
   if (!raw || !choice.email || !email) return
-  if (choice.email === email.trim().toLowerCase() && localStorage.getItem(consentKey(id)) == null) localStorage.setItem(consentKey(id), raw)
+  if (choice.email === email.trim().toLowerCase() && localStorage.getItem(consentKey(id)) == null) setWithReserve(consentKey(id), raw)
   localStorage.removeItem(CONSENT_KEY)
 }
 
@@ -85,8 +92,9 @@ export function readSensitiveConsent(account: Account | null = storedUser()): Se
 export function writeSensitiveConsent(record: SensitiveConsentRecord, userId: string | null): void {
   const key = userId ? consentKey(userId) : CONSENT_KEY
   try {
-    if (record.state === 'unset') localStorage.removeItem(key)
-    else localStorage.setItem(key, JSON.stringify({ ...record, version: SENSITIVE_CONSENT_VERSION }))
+    // Zuerst weg: Passt der Widerruf nicht mehr hinein, darf die Einwilligung davor nicht stehen bleiben.
+    if (record.state !== 'granted') localStorage.removeItem(key)
+    if (record.state !== 'unset') setWithReserve(key, JSON.stringify({ ...record, version: SENSITIVE_CONSENT_VERSION }))
   } catch {
     /* Ohne Speicher gilt die Wahl nicht — ohne Einwilligung bleibt alles Sensible auf dem Gerät. */
   }
@@ -112,6 +120,9 @@ export function chooseSensitiveConsent(choice: {
 }): SensitiveConsentRecord {
   adoptOldConsent()
   const granted = choice.granted && choice.ageConfirmed
+  // Aus der Registrierung weiss die Wahl von nichts: Wer ein Konto anlegt, sieht nicht, was darin schon steht.
+  const before = choice.email ? UNSET : readSensitiveConsent()
+  const knew = [...(before.pending ? (before.knew ?? []) : []), ...(before.state === 'withdrawn' && before.at ? [before.at] : [])].slice(-20)
   const record: SensitiveConsentRecord = {
     state: granted ? 'granted' : 'withdrawn',
     kind: choice.kind,
@@ -119,6 +130,7 @@ export function chooseSensitiveConsent(choice: {
     ageConfirmed: granted,
     email: choice.email?.trim().toLowerCase() || null,
     at: new Date().toISOString(),
+    ...(knew.length > 0 ? { knew } : {}),
   }
   writeSensitiveConsent(record, record.email ? null : (storedUser()?.id ?? readSyncOwner()))
   return record
@@ -149,7 +161,7 @@ export function readSensitiveMode(): 'with' | 'without' | null {
 export function writeSensitiveMode(mode: 'with' | 'without'): void {
   const before = readSensitiveMode()
   try {
-    localStorage.setItem(SENSITIVE_MODE_KEY, mode)
+    setWithReserve(SENSITIVE_MODE_KEY, mode)
   } catch {
     /* Dann räumt der nächste Abgleich eben noch einmal. */
   }

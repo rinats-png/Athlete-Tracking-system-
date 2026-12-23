@@ -197,11 +197,13 @@ function pruefeAuswahl(
     if (e.orientationOnly) p(percentile == null && c.level == null && c.comparison.band == null, () => `${wo()} ${c.ruleId}: Orientierung trägt eine Einordnung`)
     if (e.method === 'anchor' || e.method === 'median' || e.method === 'mean') p(percentile == null && c.level == null, () => `${wo()} ${c.ruleId}: ${e.method} mit Stufe`)
     if (percentile != null) p(c.level === ratingFromPercentile(percentile), () => `${wo()} ${c.ruleId}: Stufe ${c.level} zu P${percentile}`)
-    else if (!c.comparison.band) p(c.level == null, () => `${wo()} ${c.ruleId}: Stufe ohne Grundlage`)
+    else p(c.level == null, () => `${wo()} ${c.ruleId}: Stufe ohne Perzentil`)
   }
 
-  p((sel.primary == null) === (sel.gap != null), () => `${wo()}: primary ${sel.primary?.ruleId} und Grund ${sel.gap}`)
-  if (sel.primary) p(sel.primary.level != null, () => `${wo()}: führender Vergleich ohne Stufe`)
+  // Ein Band der Quelle führt, trägt aber keine Stufe: dann steht genau dieser Grund da.
+  const nurBand = sel.primary != null && sel.primary.comparison.percentile == null
+  p(nurBand ? sel.gap === 'source_band' : (sel.primary == null) === (sel.gap != null), () => `${wo()}: primary ${sel.primary?.ruleId} und Grund ${sel.gap}`)
+  if (sel.primary) p((sel.primary.level == null) === nurBand, () => `${wo()}: führender Vergleich ohne Stufe`)
   p(sel.percentile == null || (sel.percentile === sel.primary && sel.primary.comparison.percentile != null), () => `${wo()}: Perzentil aus nachrangiger Gruppe`)
   const grund = sel.all[0]?.comparison.entry
   if (grund && !sel.primary) {
@@ -798,8 +800,8 @@ test('unmögliche Werte aus einer Sicherung oder einem Abgleich bekommen keine S
     expect([rateResult(r, kontext).gap, rateResult(r, kontext).level], wo).toEqual(['implausible_value', null])
     expect([lookupPercentile(r, kontext), referenceStampOf(r, kontext)], wo).toEqual([null, null])
   }
-  // Ein möglicher Wert bleibt eingeordnet.
-  expect(rateResult(ergebnis(sjft, { sjft_index: 12 }, { values: { throwsA: 5, throwsB: 10, throwsC: 10, hrEnd: 180, hrAfter1min: 120 } }), judo).level).not.toBeNull()
+  // Ein möglicher Wert bleibt eingeordnet: im Band der Quelle.
+  expect(rateResult(ergebnis(sjft, { sjft_index: 12 }, { values: { throwsA: 5, throwsB: 10, throwsC: 10, hrEnd: 180, hrAfter1min: 120 } }), judo)).toMatchObject({ basis: 'band', gap: 'source_band', comparison: { band: { label: { en: 'Regular' } } } })
   zurueck()
 })
 

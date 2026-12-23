@@ -67,7 +67,8 @@ async function signIn(page: Page) {
   await page.getByLabel('E-Mail').fill('pruef@baseline.test')
   await page.getByLabel('Passwort').fill('einLangesPasswort')
   await page.getByRole('button', { name: 'Anmelden' }).click()
-  await expect.poll(() => page.evaluate(() => localStorage.getItem('kydon.auth') != null), { timeout: 20_000 }).toBe(true)
+  // Erst mit der Kontoangabe ist die Anmeldung fertig; ein Seitenwechsel davor führt zurück zur Anmeldung.
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('kydon.auth') != null && localStorage.getItem('kydon.account.v1') != null), { timeout: 20_000 }).toBe(true)
   await page.waitForTimeout(500)
 }
 
@@ -486,7 +487,7 @@ test.describe('Fremder Bestand: ansehen ja, schreiben nein', () => {
     await settle(page)
     expect((await storeOf(page)).athletes.map((a) => a.id), 'keine Löschung vorgemerkt').toEqual(before.athletes.map((a) => a.id))
     expect(server.documents.filter((d) => d.owner_id === USER && d.deleted_at)).toEqual([])
-    expect(JSON.stringify(rowsOf(server, USER))).not.toMatch(/201|PLN_RUN5K/)
+    expect(JSON.stringify(rowsOf(server, USER))).not.toMatch(/"heightCm":201|PLN_RUN5K/)
   })
 
   test('«Eigenen Bestand beginnen»: A liegt vollständig beiseite, B beginnt leer; kommt A zurück, ist alles da', async ({ browser }) => {

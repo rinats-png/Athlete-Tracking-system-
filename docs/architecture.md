@@ -118,7 +118,8 @@ Abhängigkeitsrichtung: `features → domain, data, lib, components`;
   benanntem Fehler abgelehnt (`newer_version`, `unknown_format`,
   `storage_full`, `invalid_json`).
 - **Weitere Schlüssel:** `kydon.sync.v1` (Sync-Zustand), `kydon.sync.base.v1`
-  (letzter gemeinsamer Stand je Datensatz und offene Konflikte), `kydon.sync.user`
+  (letzter gemeinsamer Stand je Datensatz und offene Konflikte), `kydon.sync.next.v1`
+  (derselbe, vorgemerkt, während ein Abgleich speichert; sonst leer), `kydon.sync.user`
   (welchem Konto der Bestand gehört), `kydon.sync.epoch` (Räumungsstand, §5),
   `kydon.unsent.v1` (Verzeichnis der Sicherungen mit Ungesendetem),
   `kydon.workout.active.v1` (laufende Einheit; mit `:<Konto>` die eines Kontos,
@@ -250,11 +251,26 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   der Server als alt belegt, ist zum Löschen angekreuzt (`sure`): Die Zeile ist
   nicht jünger als der Merkstand oder kam von diesem Gerät. Hat ein anderes Gerät
   sie später hochgeladen, kann der Eintrag neu sein; er ist nicht angekreuzt und
-  wird nur gelöscht, wenn der Mensch ihn einzeln wählt. Die Zeit im Eintrag setzt
+  wird nur gelöscht, wenn der Mensch ihn einzeln wählt. «Endgültig löschen» gilt
+  der Fassung der Zeile, die er dabei sah (`drop` im Merkstand): Ändert ein anderes
+  Gerät sie vor oder nach der Antwort, bleibt sie und wird ohne Kreuz noch einmal
+  erfragt. Den Inhalt einer Zeile holt «Inhalt zeigen» nur zum
+  Anzeigen (`readHealthRows`), er wird nicht abgelegt. Was gleich aussieht,
+  ist nicht angekreuzt und nur zusammen wählbar. Die Zeit im Eintrag setzt
   die Uhr eines Geräts: sie entscheidet höchstens, ob gefragt wird, nie, was
   gelöscht wird. Fehlt eine Kategorie ganz, gilt auch ihre Einwilligung
   auf diesem Gerät nicht, bis jemand antwortet; diese Frage kommt zuerst. Ohne
   Merkstand (frisches Gerät) wird normal geholt.
+- **Nach mehr als 90 Tagen Abwesenheit** (`KnownRow.lost`): Der Server räumt
+  Löschvermerke nach 90 Tagen (`purge_expired`). Ein Gerät, das einen Eintrag
+  führt und dessen Zeile es beim letzten Lauf auf dem Server kannte, legt sie
+  nicht neu an, wenn sie fehlt, sondern fragt (`health-lost`), nichts ist
+  angekreuzt. Bis zur Antwort geht der Eintrag in keine Freigabe. «Endgültig
+  löschen» schreibt den Löschvermerk ohne Inhalt neu, damit das nächste
+  Gerät nicht auch fragt. Fehlen auch die Einwilligungen der Person oder sind sie
+  als gelöscht vermerkt, war sie als Ganzes geräumt und kommt zurück: Dann schreibt
+  das Gerät alles ohne Frage. Was sich ein Gerät nicht gemerkt hat (Fassung bis
+  Schema 42, beiseitegelegter Bestand, neue Phrase), erkennt es nicht.
 - **Kennung je Zusage** (`domain/healthConsent.ts`, dort steht die Regel ganz):
   Ob eine Einwilligung gilt, entscheidet keine Uhr. Jede Zusage hat eine Kennung;
   Einträge und Freigaben tragen die der Zusage, unter der sie entstanden. Ein
@@ -473,6 +489,9 @@ ein zweiter gebaut.
 | Referenzwerte und Quellen | `src/data/referenceModel.ts`, `references*.ts` |
 | Einordnung, Profil, Score | `src/lib/scoring.ts`, `src/domain/performanceScore.ts` |
 | Veränderung gegen Messfehler | `src/domain/change.ts`; Literaturwerte je Verfahren und Gruppe `src/data/measurementError.ts` |
+| Welche der fünf Auswertungen ein Ergebnis trägt (Norm, empirisch, Orientierung, Entwicklung, Ziel) | `src/domain/evaluation.ts` → `evaluateResult()`; Regeln in [BEWERTUNGSARCHITEKTUR.md](BEWERTUNGSARCHITEKTUR.md) |
+| Wie genau ein Platz in einer Gruppe dasteht (nur Marken oder gerechneter Rang mit Bereich) | `src/domain/rankDisplay.ts` → `shownRank()`; `BenchmarkRow.tsx` folgt nach der Entscheidung des Betreibers |
+| Hinweiszeile, wenn der Ablauf einer Quelle von der App abweicht | `src/domain/protocolDeviation.ts` → `protocolDeviationKey()`; Anzeige `DeviationNote` in `BenchmarkRow.tsx` |
 | Persönliche Entwicklung: Stufen, Aussagen, Vergleiche | `src/domain/performanceAssessment.ts` |
 | Abgeleitete Kennzahlen | `src/lib/metrics/*` |
 | Texte der Oberfläche | `src/i18n/<lang>.json` / `.extra.json` |
@@ -560,6 +579,8 @@ useAutoSync (AppShell): Start +2 s, Änderung +12 s, Netz zurück, Rückkehr nac
 SyncPanel „Jetzt abgleichen“ (von Hand, derselbe Weg)
   →  syncOnce()
   →  Besitzermarke kydon.sync.user: fremdes Konto auf dem Gerät? dann nichts schreiben
+  →  jede Anfrage hat eine Frist: 60 s Stille, dann gilt sie als verloren
+     (`fetchWithin`, lib/supabase/client.ts), und der nächste Lauf holt es nach
   →  an Konto, Bestand und Räumungsstand binden; ändert sich davon etwas, endet
      der Lauf vor dem nächsten Vergleichen, Speichern oder Schreiben
   →  sensitive_consents: gesundheitsnahe Angaben nur mit Einwilligung; sonst
@@ -572,9 +593,17 @@ SyncPanel „Jetzt abgleichen“ (von Hand, derselbe Weg)
   →  sync_revisions, Köpfe, geänderte Dokumente, Zeilen über dem Lesestand holen
      (Kennungen in Gruppen: jede Adresse unter 4000 Zeichen)
   →  Drei-Wege-Vergleich und saveData() in einem Zug (SyncTarget.write)
+     Ein Ergebnis, das niemand lesen könnte, wird weder gespeichert noch
+     gesendet: das Feld wird zur Rückfrage, sonst meldet der Lauf unreadable.
+     Eine offene Rückfrage hält die dortige Fassung fest; ohne Einwilligung
+     gilt sie nur ohne ihre gesundheitsnahen Angaben
   →  gemeinsamen Stand speichern (kydon.sync.base.v1); passt er nicht in den
-     Speicher: nichts Halbes, der Lauf endet mit storage_full und einem Hinweis
+     Speicher: nichts Halbes, der Lauf endet mit storage_full und einem Hinweis.
+     Vorgemerkt ist er schon vor saveData(), mit dem Fingerabdruck des Bestands
+     (kydon.sync.next.v1): Schliesst die Seite dazwischen, holt loadData() ihn nach
   →  schreiben: Grabsteine, Dokumente (.eq('revision', erwartet)), push_series
+     device_id trägt neben dem Schreibenden, von wem mitgeführte, hier nicht
+     sichtbare Angaben stammen (Schreiber<Herkunft); danach räumt ein Widerruf
        ↳ jemand war schneller → von vorn, nichts überschrieben
   →  kydon.sync.v1 aktualisiert
 ```

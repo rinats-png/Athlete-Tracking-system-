@@ -1,12 +1,14 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { getSupabase } from './client'
-import { storedUser } from './session'
+import { writeGrant } from './consentGrant'
+import { mayLeave, through } from './outgoing'
 import {
   SENSITIVE_CONSENT_VERSION,
   chooseSensitiveConsent,
   readSensitiveConsent,
   writeSensitiveConsent,
   type SensitiveConsentKind,
+  type SensitiveConsentRecord,
 } from '@/lib/sensitiveConsent'
 import type { SensitiveConsentAnswer } from '@/domain/sensitiveData'
 
@@ -54,34 +56,26 @@ const state = (answer: SensitiveConsentAnswer): ConsentState => ({ answer, withd
 export async function pushPending(supabase: SupabaseClient, userId: string, email: string | null): Promise<void> {
   const mine = () => readSensitiveConsent({ id: userId, email })
   const local = mine()
-  if (!local.pending || storedUser()?.id !== userId) return
+  if (!local.pending || !mayLeave('account', userId)) return
+  const send = through('account', supabase, userId)
   // Während der Antwort neu gewählt: das ist noch nicht oben und geht als Nächstes hinaus.
-  const sent = () => {
+  const settle = (next: Partial<SensitiveConsentRecord>) => {
     const now = mine()
-    if (now.at === local.at && now.state === local.state) writeSensitiveConsent({ ...local, pending: false, email: null }, userId)
+    if (now.at !== local.at || now.state !== local.state) return
+    const { knew: _knew, overruled: _overruled, ...rest } = local
+    writeSensitiveConsent({ ...rest, pending: false, email: null, ...next }, userId)
   }
+  const sent = () => settle({})
   if (local.state === 'granted') {
-    const { error } = await supabase.from('sensitive_consents').upsert(
-      {
-        user_id: userId,
-        version: SENSITIVE_CONSENT_VERSION,
-        kind: local.kind,
-        granted_at: local.at ?? new Date().toISOString(),
-        withdrawn_at: null,
-        age_confirmed: true,
-      },
-      { onConflict: 'user_id' },
-    )
-    if (!error) sent()
+    const grant = { version: SENSITIVE_CONSENT_VERSION, kind: local.kind, granted_at: local.at ?? new Date().toISOString(), age_confirmed: true }
+    const done = await writeGrant(send, 'sensitive_consents', userId, grant, local.knew ?? [])
+    if (done.result === 'granted') sent()
+    if (done.result === 'withdrawn') settle({ state: 'withdrawn', ageConfirmed: false, at: done.at, overruled: true })
     return
   }
   if (local.state === 'withdrawn') {
     // Ohne Zeile gibt es nichts zu widerrufen; das Update trifft dann nichts.
-    const { error } = await supabase
-      .from('sensitive_consents')
-      .update({ withdrawn_at: local.at ?? new Date().toISOString() })
-      .eq('user_id', userId)
-      .is('withdrawn_at', null)
+    const { error } = await send((db) => db.from('sensitive_consents').update({ withdrawn_at: local.at ?? new Date().toISOString() }).eq('user_id', userId).is('withdrawn_at', null))
     if (!error) sent()
   }
 }
@@ -106,7 +100,8 @@ export async function resolveSensitiveConsent(supabase: SupabaseClient, userId: 
     if (valid) {
       if (local.state !== 'granted') writeSensitiveConsent({ state: 'granted', kind, pending: false, ageConfirmed: true, email: null, at: local.at }, userId)
     } else if (row?.withdrawn_at) {
-      if (local.state !== 'withdrawn') writeSensitiveConsent({ state: 'withdrawn', kind, pending: false, ageConfirmed: false, email: null, at: row.withdrawn_at }, userId)
+      // Der Zeitpunkt des Servers gilt, auch wenn hier schon widerrufen war: an ihm erkennt eine spätere Zusage, was sie ablöst.
+      if (local.state !== 'withdrawn' || local.at !== row.withdrawn_at) writeSensitiveConsent({ state: 'withdrawn', kind, pending: false, ageConfirmed: false, email: null, at: row.withdrawn_at, ...(local.overruled ? { overruled: true } : {}) }, userId)
     } else if (local.state === 'granted') {
       // Auf dem Server steht keine (gültige) Einwilligung mehr — etwa eine neue Fassung.
       writeSensitiveConsent({ ...local, state: 'unset', pending: false }, userId)

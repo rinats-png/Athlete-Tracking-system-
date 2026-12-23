@@ -1,4 +1,5 @@
 import type { StoredAthlete } from '@/lib/store/localStore'
+import { emptyAthlete, parseAthlete } from '@/lib/store/schema'
 import {
   DELETIONS_KEEP,
   DOC_AREAS,
@@ -61,6 +62,8 @@ export interface Conflict {
   markN: number
   /** Revision, auf der `theirs` steht (Zeitreihen und ganze Athleten). */
   revision: number | null
+  /** Ganze Athleten: die verschlüsselten Einträge dort, die dieses Gerät nicht kannte, als Fingerabdruck. */
+  health?: string
 }
 
 export const conflictKey = (c: Pick<Conflict, 'athleteId' | 'area' | 'id'>): string => `${c.athleteId}/${c.area}/${c.id}`
@@ -75,10 +78,29 @@ export interface Verdict {
 
 /** Der gemeinsame Stand, wenn beide Seiten `value` tragen — strittige Felder ausgenommen. */
 export function sharedOf(area: RecordArea, value: Entry, open: string[] = []): Shared {
-  if (!isFieldArea(area)) return open.length > 0 ? OPEN : hashOf(value)
+  // Steht der ganze Datensatz in Frage, gilt auch kein einzelnes Feld als gemeinsam: sonst überschriebe, wer hier neu
+  // einträgt, was dort steht, ohne dass jemand gefragt wird.
+  if (!isFieldArea(area) || open.includes(OPEN)) return open.length > 0 ? OPEN : hashOf(value)
   const out: Record<string, string> = {}
   for (const [key, v] of fieldsOf(area, value)) out[key] = hashOf(v)
   for (const key of open) out[key] = OPEN
+  return out
+}
+
+/**
+ * Der gemeinsame Stand, wenn niemand festgehalten hat, was diese Seite von der dortigen Fassung kannte: Gleiches ist
+ * gemeinsam, Verschiedenes offen. `added`: Hier hat seither niemand etwas geändert, also ist, was nur dort steht, dort
+ * dazugekommen. Umgekehrt gilt das nicht: Was nur hier steht, kann dort jemand geleert haben.
+ */
+export function sharedAsFarAsKnown(area: RecordArea, mine: Entry, theirs: Entry, added: boolean): Shared {
+  if (!isFieldArea(area)) return hashOf(mine) === hashOf(theirs) ? hashOf(theirs) : OPEN
+  const here = fieldsOf(area, mine)
+  const there = fieldsOf(area, theirs)
+  const out: Record<string, string> = {}
+  for (const key of new Set([...here.keys(), ...there.keys()])) {
+    if (here.has(key) && there.has(key) && hashOf(here.get(key)) === hashOf(there.get(key))) out[key] = hashOf(there.get(key))
+    else if (here.has(key) || !added) out[key] = OPEN
+  }
   return out
 }
 
@@ -92,6 +114,85 @@ export function isShared(area: RecordArea, value: Entry, base: Shared | undefine
   return keys.length === fields.size && keys.every((k) => fields.has(k) && hashOf(fields.get(k)) === base[k])
 }
 
+/**
+ * DIE EINE REGEL: Ersetzt wird ein Wert nur, wenn belegt ist, dass die Seite, die
+ * ihn ersetzt, ihn kannte. Belegt ist es durch den INHALT: Er steht im gemeinsamen
+ * Stand, oder dieses Gerät hat ihn selbst gesendet (`sent`) und er steht so dort.
+ * Wer die Zeile geschrieben hat, wie hoch ein Zähler steht oder welche Uhr später
+ * geht, belegt nichts: Ein Gerät kann auf einem älteren Stand stehen als sein
+ * eigenes letztes Schreiben. Ohne Beleg wird gefragt.
+ *
+ * Diese Funktion ergänzt den gemeinsamen Stand um das Gesendete, dessen Antwort
+ * ausblieb — auch dann, wenn inzwischen ein anderes Gerät an demselben Eintrag
+ * etwas anderes geändert hat.
+ *
+ * `later`: Dort wurde seit dem gemeinsamen Stand geschrieben. Steht dort nicht das
+ * Gesendete, ist offen, ob es nie ankam oder ob jemand es gesehen und geändert,
+ * geleert oder zurückgestellt hat. Beides sieht gleich aus, also gilt der alte
+ * gemeinsame Stand hier nicht mehr als Beleg: Weicht das Eigene ab, wird gefragt.
+ */
+export function learned(area: RecordArea, theirs: Entry | undefined, base: Shared | undefined, sent: Shared | undefined, later = false): Shared | undefined {
+  if (sent === undefined || base === OPEN) return base
+  // Die eigene Löschung ist angekommen: Was hier wieder steht, ist danach zurückgeholt.
+  if (!theirs) return sent === GONE ? GONE : later ? OPEN : base
+  if (base === GONE) return base
+  if (sent === GONE) return later ? OPEN : base
+  if (!isFieldArea(area) || typeof sent !== 'object') return isShared(area, theirs, sent) ? sent : later ? OPEN : base
+  const there = fieldsOf(area, theirs)
+  const old = typeof base === 'object' ? base : {}
+  const out: Record<string, string> = { ...old }
+  let changed = false
+  if (later) {
+    for (const key of new Set([...Object.keys(old), ...Object.keys(sent)])) {
+      const now = there.has(key) ? hashOf(there.get(key)) : undefined
+      if (sent[key] === OPEN || old[key] === OPEN || sent[key] === old[key] || now === sent[key]) continue
+      out[key] = OPEN
+      changed = true
+    }
+  }
+  for (const [key, hash] of Object.entries(sent)) {
+    if (hash === OPEN || out[key] === OPEN || out[key] === hash || !there.has(key) || hashOf(there.get(key)) !== hash) continue
+    out[key] = hash
+    changed = true
+  }
+  // Hier geleert und gesendet, und dort steht nichts mehr: auch das ist angekommen.
+  for (const key of Object.keys(out)) {
+    if (key in sent || there.has(key)) continue
+    delete out[key]
+    changed = true
+  }
+  return changed ? out : base
+}
+
+/** Dasselbe für ein ganzes Dokument, je Datensatz («Bereich/Kennung»). */
+export function learnedDocument(remote: StoredAthlete, base: Record<string, Shared> | undefined, sent: Record<string, Shared>, later = false): Record<string, Shared> | undefined {
+  const out = { ...base }
+  let changed = false
+  const look = (area: RecordArea, id: string, theirs: Entry) => {
+    const key = `${area}/${id}`
+    const now = learned(area, theirs, base?.[key], sent[key], later)
+    if (now === undefined || now === base?.[key]) return
+    out[key] = now
+    changed = true
+  }
+  for (const area of DOC_AREAS) {
+    const there = entriesOf(remote, area)
+    for (const [id, entry] of there) look(area, id, entry)
+    // Hier gelöscht und gesendet, und dort steht es nicht mehr: angekommen.
+    for (const key of Object.keys(out)) {
+      if (!key.startsWith(`${area}/`) || there.has(key.slice(area.length + 1))) continue
+      if (!(key in sent)) delete out[key]
+      // Hier geändert und gesendet, und dort hat es jemand gelöscht: Ob er das Geänderte vor sich hatte, weiss niemand.
+      else if (later && out[key] !== OPEN && hashOf(out[key]) !== hashOf(sent[key])) out[key] = OPEN
+      else continue
+      changed = true
+    }
+  }
+  look('profile', '', remote.profile as unknown as Entry)
+  look('athlete', '', remote as unknown as Entry)
+  return changed ? out : base
+}
+
 /** Felder, die kein Mensch entscheiden muss: Einrichtungsstand, Schalterlisten. */
 function settle(area: FieldArea, key: string, mine: unknown, theirs: unknown): unknown {
   if (area === 'profile' && key === 'onboardingCompletedAt') return [mine, theirs].filter(Boolean).sort()[0]
@@ -101,16 +202,28 @@ function settle(area: FieldArea, key: string, mine: unknown, theirs: unknown): u
   return undefined
 }
 
+/** Ein Tagebuchtag oder Körperwert, an dem nichts steht. Gegen eine Löschung steht dann nichts: gefragt wird nicht. */
+const isEmptyDay = (area: RecordArea, value: Entry): boolean => (area === 'diary' || area === 'biometrics') && fieldsOf(area, value).size === 0
+
+/** Ob der Bestand einen Datensatz dieses Bereichs annimmt (`schema.ts`). */
+export function isReadable(area: FieldArea, value: Entry): boolean {
+  const blank = emptyAthlete()
+  return parseAthlete(area === 'profile' ? { ...blank, profile: value } : area === 'athlete' ? { ...blank, ...onlyFields(value) } : { ...blank, [area]: [value] }) !== null
+}
+
 function mergeFields(area: FieldArea, mine: Entry, theirs: Entry, base: Record<string, string> | undefined): Verdict {
   const m = fieldsOf(area, mine)
   const t = fieldsOf(area, theirs)
   const local = new Map<string, unknown>()
   const server = new Map<string, unknown>()
   const open: string[] = []
+  /** Was von selbst entschieden wurde, obwohl die Seiten verschieden sind. */
+  const taken = new Map<string, unknown>()
+  const put = (into: Map<string, unknown>, key: string, v: unknown) => void (v === undefined ? into.delete(key) : into.set(key, v))
   const both = (key: string, v: unknown) => {
-    if (v === undefined) return
-    local.set(key, v)
-    server.set(key, v)
+    if (hashOf(m.get(key)) !== hashOf(t.get(key))) taken.set(key, v)
+    put(local, key, v)
+    put(server, key, v)
   }
   for (const key of new Set([...m.keys(), ...t.keys()])) {
     const mv = m.get(key)
@@ -137,8 +250,34 @@ function mergeFields(area: FieldArea, mine: Entry, theirs: Entry, base: Record<s
   const id = String(mine.id) < String(theirs.id) ? mine.id : theirs.id
   const build = (fields: Map<string, unknown>, like: Entry) => {
     const value = valueOf(area, fields, like)
+    // Geleert heisst: so, wie es die Seite führt, die geleert hat. Geraten wird der Leerwert nicht.
+    for (const [key, v] of taken) {
+      const emptied = m.has(key) ? theirs : mine
+      if (v === undefined && !fields.has(key) && key in emptied) value[key] = emptied[key]
+    }
     if (area !== 'biometrics') return value
     return { ...value, id }
+  }
+  /*
+   * Fangnetz: Beide Seiten waren lesbar, das Zusammengeführte muss es auch
+   * sein — sonst stünde der Abgleich dieses Athleten auf jedem Gerät still.
+   * Ist es das nicht, behält jede Seite das betroffene Feld, wie es bei ihr
+   * steht, und ein Mensch entscheidet. Alles Übrige geht durch.
+   */
+  const fits = () => isReadable(area, build(local, mine)) && isReadable(area, build(server, theirs))
+  if (taken.size > 0 && !fits()) {
+    const apart = (key: string) => {
+      put(local, key, m.get(key))
+      put(server, key, t.get(key))
+    }
+    for (const key of taken.keys()) apart(key)
+    for (const [key, v] of taken) {
+      put(local, key, v)
+      put(server, key, v)
+      if (fits()) continue
+      apart(key)
+      open.push(key)
+    }
   }
   return { local: build(local, mine), server: build(server, theirs), conflict: open.length > 0 ? { fields: open, theirs, mineGone: false } : null }
 }
@@ -164,15 +303,18 @@ export function decide(
     return { local: mine, server: theirs, conflict: { fields: [], theirs, mineGone: false } }
   }
   if (mine) {
-    const goneThere = (tm?.gone === true && (mm == null || mm.gone || tm.n > mm.n)) || (trustAbsence && base !== undefined)
+    // Stand der Eintrag schon gemeinsam da, ist die Löschung dort die jüngere Aussage; was die Zähler sagen, zählt
+    // jedes Gerät für sich. Nur ohne gemeinsamen Stand sagen sie, ob er hier nach der Löschung zurückgeholt wurde.
+    // War die Löschung selbst der gemeinsame Stand, steht der Eintrag hier, WEIL ihn danach jemand zurückgeholt hat.
+    const goneThere = (tm?.gone === true && (mm == null || mm.gone || (base !== undefined && base !== GONE) || tm.n > mm.n)) || (trustAbsence && base !== undefined)
     if (!goneThere) return { local: mine, server: mine, conflict: null }
-    if (isShared(area, mine, base)) return { local: undefined, server: undefined, conflict: null }
+    if (isShared(area, mine, base) || isEmptyDay(area, mine)) return { local: undefined, server: undefined, conflict: null }
     return { local: mine, server: undefined, conflict: { fields: [], theirs: null, mineGone: false } }
   }
   if (theirs) {
-    const goneHere = mm?.gone === true && mm.n > (tm?.n ?? 0)
+    const goneHere = mm?.gone === true && (base !== undefined || mm.n > (tm?.n ?? 0))
     if (!goneHere) return { local: theirs, server: theirs, conflict: null }
-    if (isShared(area, theirs, base)) return { local: undefined, server: undefined, conflict: null }
+    if (isShared(area, theirs, base) || isEmptyDay(area, theirs)) return { local: undefined, server: undefined, conflict: null }
     return { local: undefined, server: theirs, conflict: { fields: [], theirs, mineGone: true } }
   }
   return { local: undefined, server: undefined, conflict: null }
@@ -262,6 +404,15 @@ export function mergeDocuments(own: StoredAthlete, remote: StoredAthlete, base: 
     restore(serverMarks, theirMarks.get(key))
   }
 
+  /** Die Marke sagt danach, was entschieden wurde — auch, wenn die mit dem höheren Zähler es anders sagte. */
+  const agree = (key: string, alive: boolean) => {
+    const top = localMarks.get(key)
+    if (!top || top.gone === !alive) return
+    const mark = { ...top, at: [mineMarks.get(key), theirMarks.get(key)].find((m) => m?.gone === !alive)?.at ?? top.at, n: top.n + 1, gone: !alive }
+    localMarks.set(key, mark)
+    serverMarks.set(key, mark)
+  }
+
   for (const area of DOC_AREAS) {
     const m = entriesOf(own, area)
     const t = entriesOf(remote, area)
@@ -274,6 +425,7 @@ export function mergeDocuments(own: StoredAthlete, remote: StoredAthlete, base: 
       const v = decide(area, m.get(id), theirs, base?.[key], mineMarks.get(key), theirMarks.get(key), trustAbsence)
       if (v.local) localOut.set(id, v.local)
       if (v.server) serverOut.set(id, v.server)
+      if (!v.conflict) agree(key, v.local !== undefined)
       if (theirs) nextBase[key] = sharedOf(area, theirs, v.conflict ? (isFieldArea(area) && v.conflict.fields.length > 0 ? v.conflict.fields : [OPEN]) : [])
       else if (v.conflict) nextBase[key] = OPEN
       report(area, id, v)
@@ -408,7 +560,26 @@ export function takeTheirs(c: Conflict, mine: Entry | undefined): Entry | undefi
     if (theirs.has(key)) fields.set(key, theirs.get(key))
     else fields.delete(key)
   }
-  return valueOf(c.area, fields, mine)
+  const value = valueOf(c.area, fields, mine)
+  for (const key of c.fields) if (!theirs.has(key) && key in c.theirs) value[key] = c.theirs[key]
+  return value
+}
+
+/**
+ * Was auf dem Server steht, soweit dieses Gerät es weiss: der gemeinsame Stand,
+ * und wo eine Frage offen ist, die Fassung, nach der gefragt wird.
+ */
+export function standing(area: RecordArea, base: Shared | undefined, theirs: Entry | null): Shared | undefined {
+  if (!theirs || !isOpen(base)) return base
+  const there = sharedOf(area, theirs)
+  if (typeof base !== 'object' || typeof there !== 'object') return there
+  const out = { ...base }
+  for (const key of Object.keys(base)) {
+    if (base[key] !== OPEN) continue
+    if (key in there) out[key] = there[key]
+    else delete out[key]
+  }
+  return out
 }
 
 /** Der gemeinsame Stand nach der Entscheidung: der Serverstand ist gesehen, strittig ist nichts mehr. */

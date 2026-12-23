@@ -2,7 +2,7 @@ import type { StoredData } from './localStore'
 import { STORAGE_PREFIX } from './migrateStorage'
 import { dropBackup, dropSnapshot, readSnapshot, writeSnapshot, type Recovery } from './backup'
 import { printOf, readSyncOwner } from '@/lib/supabase/syncState'
-import { storedUser } from '@/lib/supabase/session'
+import { setWithReserve, storedUser } from '@/lib/supabase/session'
 
 /**
  * Ungesendetes, das auf diesem Gerät gesichert wurde, bevor es dort nicht mehr
@@ -52,7 +52,7 @@ export function readUnsent(user: string | null = storedUser()?.id ?? readSyncOwn
 
 function writeList(change: (list: UnsentCopy[]) => UnsentCopy[]): boolean {
   try {
-    localStorage.setItem(UNSENT_KEY, JSON.stringify(change(copiesHere())))
+    setWithReserve(UNSENT_KEY, JSON.stringify(change(copiesHere())))
     window.dispatchEvent(new Event(EVENT))
     return true
   } catch {

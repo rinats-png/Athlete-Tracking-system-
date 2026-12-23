@@ -52,6 +52,10 @@ const WEGE: Weg[] = [
   ['Phrase anlegen', 'account', (w) => w.createHealthKey('ABCD-EFGH-JKLM-NPQR-STUV-WXYZ')],
   ['Phrase ersetzen: leert den Serverstand', 'store', (w) => w.resetHealthKey('ABCD-EFGH-JKLM-NPQR-STUV-WXYZ')],
   ['Gesundheit vom Server löschen', 'account', (w) => w.dropHealthOnServer()],
+  ['Gesundheitsangaben: einwilligen', 'account', (w) => w.setSensitiveConsent(true, 'self', true)],
+  ['Gesundheitsangaben: widerrufen', 'account', (w) => w.setSensitiveConsent(false, 'self', false)],
+  ['Sprachmodell: einwilligen', 'account', (w) => w.grantAiConsent(true)],
+  ['Sprachmodell: widerrufen', 'account', (w) => w.withdrawAiConsent()],
   ['AV-Vertrag annehmen', 'account', (w) => w.acceptDpa('1')],
   ['Rolle speichern', 'account', (w) => w.writeServerRole('coach', true)],
   ['Team anlegen', 'account', (w) => w.createTeam('Team')],
@@ -227,7 +231,8 @@ test('die geheime Adresse des Abos von A sieht B nicht', async () => {
 const AUSNAHMEN: Record<string, string> = {
   'lib/supabase/sync.ts': 'der Abgleich prüft seine Bindung selbst (`holds`)',
   'lib/supabase/healthSync.ts': 'der verschlüsselte Abgleich prüft seine Bindung selbst (`holds`)',
-  'lib/supabase/sensitiveConsent.ts': 'je Konto geführt; geht nur für das Konto hinaus, für das der Server antwortet (`pushPending`)',
+  'lib/supabase/sensitiveConsent.ts': 'nur der Vermerk «geräumt» (`markCleared`): Teil des Abgleichs, der seine Bindung selbst prüft',
+  'lib/supabase/consentGrant.ts': 'schreibt nur mit dem `send` des Tors, das der Aufrufer mitgibt (geprüft im nächsten Fall)',
   'lib/supabase/accountRole.ts': 'fragt `mayLeave` selbst, wegen der Frist je Anfrage',
   'lib/supabase/auth.ts': 'Konto löschen: fragt `mayLeave` selbst; Abmelden: meldet nur das eigene Gerät vom Push ab',
   'lib/analytics.ts': 'anonyme Zählung, ohne Konto und ohne Inhalte des Bestands',
@@ -256,4 +261,15 @@ test('jeder Schreibaufruf an den Dienst geht durch das Tor oder steht hier mit G
   expect(past).toEqual([])
   expect([...used].sort(), 'jede Ausnahme wird noch gebraucht').toEqual(Object.keys(AUSNAHMEN).sort())
   expect(through).toBeGreaterThan(30)
+})
+
+test('eine Zusage schreibt nur, wer ihr das Tor mitgibt', () => {
+  const root = path.resolve(import.meta.dirname, '../src')
+  const mit: string[] = []
+  for (const file of readdirSync(root, { recursive: true }).map(String).filter((f) => /\.tsx?$/.test(f) && !f.endsWith('consentGrant.ts'))) {
+    const text = readFileSync(path.join(root, file), 'utf-8')
+    for (const m of text.matchAll(/writeGrant\(([^,]*),/g)) mit.push(`${file}: ${m[1]}`)
+    if (/writeGrant\(send,/.test(text)) expect(text, file).toContain("const send = through('account', supabase, userId)")
+  }
+  expect(mit.sort()).toEqual(['lib/aiConsent.ts: out.send', 'lib/supabase/sensitiveConsent.ts: send'])
 })

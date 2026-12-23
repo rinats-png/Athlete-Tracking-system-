@@ -3,14 +3,14 @@ import { Download, Trash2 } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { useLocale } from '@/features/shared/useLocale'
-import { formatDate, formatNumber } from '@/lib/format'
+import { formatDate } from '@/lib/format'
 import { downloadFile } from '@/lib/export/csv'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { LIST_OF, entryCount } from '@/domain/health'
 import { localDay } from '@/domain/diary'
 import { HEALTH_CATEGORIES, type HealthCategory } from '@/lib/store/schema'
 import type { StoredHealth } from '@/lib/store/localStore'
-import { labMarkerByKey } from '@/data/labMarkers'
+import { entryText, type AnyHealthEntry } from './entryText'
 
 /**
  * Was eingetragen ist, Zeile für Zeile, mit Löschen. Keine Kurve, keine
@@ -27,22 +27,8 @@ export function EntriesPanel({ only = HEALTH_CATEGORIES, takeAway = false }: { o
   if (filled.length === 0) return null
 
   /** Kennung, Tag, Text und bei Fotos das Bild. */
-  const rowsOf = (category: HealthCategory): { id: string; day: string; text: string[]; note?: string; image?: string }[] => {
-    switch (category) {
-      case 'lab':
-        return health.labs.map((e) => ({ id: e.id, day: e.day, text: [labMarkerByKey(e.marker) ? t(`health.markers.${e.marker}`) : e.marker, `${formatNumber(e.value, locale, 2)} ${e.unit}`, e.lab], note: e.note }))
-      case 'symptoms':
-        return health.symptoms.map((e) => ({ id: e.id, day: e.day, text: e.items.map((i) => `${t(`health.symptomNames.${i.key}`)} ${i.severity}`), note: e.note }))
-      case 'cycle':
-        return health.cycle.map((e) => ({ id: e.id, day: e.day, text: [t(`health.cyclePhases.${e.phase}`), e.bleeding != null ? t('health.cycle.bleedingShort', { value: e.bleeding }) : ''], note: e.note }))
-      case 'selfImage':
-        return health.selfImage.map((e) => ({ id: e.id, day: e.day, text: [t('health.selfImage.row', { body: e.bodyImage ?? '—', libido: e.libido ?? '—' })], note: e.note }))
-      case 'meds':
-        return health.meds.map((e) => ({ id: e.id, day: e.from, text: [e.name, e.dose, e.to ? `– ${formatDate(e.to, locale)}` : ''], note: e.note }))
-      case 'photos':
-        return health.photos.map((e) => ({ id: e.id, day: e.day, text: [t(`health.poses.${e.pose}`)], note: e.note, image: e.dataUrl }))
-    }
-  }
+  const rowsOf = (category: HealthCategory): { id: string; day: string; text: string[]; note?: string; image?: string }[] =>
+    (health[LIST_OF[category]] as AnyHealthEntry[]).map((e) => ({ id: e.id, day: 'from' in e ? e.from : e.day, text: entryText(category, e, t, locale), note: e.note, image: 'dataUrl' in e ? e.dataUrl : undefined }))
   const drop = (category: HealthCategory, id: string) =>
     updateHealth((h) => ({ ...h, [LIST_OF[category]]: (h[LIST_OF[category]] as { id: string }[]).filter((e) => e.id !== id) }) as StoredHealth)
   const download = () => {

@@ -3,7 +3,7 @@ import type { StoredData, StoredHealth } from '@/lib/store/localStore'
 import type { HealthCategory } from '@/lib/store/schema'
 import { isWithdrawal, type Retraction } from '@/lib/health/shareNotes'
 import { mayLeave } from './outgoing'
-import { storedUser } from './session'
+import { setWithReserve, storedUser } from './session'
 
 /**
  * Was an Freigaben noch zurückzuziehen ist, je Konto auf dem Gerät. Es wartet,
@@ -39,7 +39,7 @@ function readList<T extends Pair>(key: string, userId: string): T[] {
 function writeList(key: string, userId: string, list: Pair[]): void {
   try {
     if (list.length === 0) localStorage.removeItem(`${key}:${userId}`)
-    else localStorage.setItem(`${key}:${userId}`, JSON.stringify(list))
+    else setWithReserve(`${key}:${userId}`, JSON.stringify(list))
   } catch {
     /* Kein Platz: der Vergleich mit dem Bestand holt es nach. */
   }
@@ -63,7 +63,7 @@ function note(athleteId: string, category: HealthCategory, extra: (known: Retrac
 export function noteRetraction(athleteId: string, category: HealthCategory, envelopes: string[] = []): void {
   const userId = note(athleteId, category, (known) => (envelopes.length > 0 ? { envelopes: [...new Set([...(known?.envelopes ?? []), ...envelopes])] } : { withdrawn: true }))
   try {
-    if (userId) localStorage.setItem(`${COUNT}:${userId}`, String(retractionCount(userId) + 1))
+    if (userId) setWithReserve(`${COUNT}:${userId}`, String(retractionCount(userId) + 1))
   } catch {
     /* Dann entscheidet der nächste Vergleich. */
   }

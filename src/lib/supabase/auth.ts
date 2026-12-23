@@ -1,5 +1,5 @@
 import { serverDeletion } from './serverDeletion'
-import { CLIENT_INFO, getSupabase, isSupabaseConfigured, supabaseConfig } from './client'
+import { CLIENT_INFO, getSupabase, isSupabaseConfigured, supabaseConfig, stopRuns } from './client'
 import { meansSignedOut } from './authError'
 import { accountExists, accountSeen, noteDeleted, noteDeletion, notePartial, readDeletion } from './deletionNote'
 import { setSyncEnabled } from './syncPreference'
@@ -50,6 +50,7 @@ export interface AuthOutcome {
     | 'weak_password'
     | 'needs_confirmation'
     | 'too_many_attempts'
+    | 'storage_full'
     | 'unknown'
   /** Nur bei `too_many_attempts`: wie lange noch. */
   retryInMs?: number
@@ -162,7 +163,10 @@ export async function signIn(email: string, password: string): Promise<AuthOutco
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, user: null, reason: 'offline' }
 
-  const { data, error } = await supabase.auth.signInWithPassword({ email, password })
+  // Der Client legt die Sitzung selbst ab und wirft, wenn sie nicht hineinpasst.
+  const answer = await supabase.auth.signInWithPassword({ email, password }).catch(() => null)
+  if (!answer) return { ok: false, user: null, reason: 'storage_full' }
+  const { data, error } = answer
   if (error) {
     const reason = classify(error.message, error.status)
     // Nur ein abgelehntes Passwort zählt. Ein Funkloch ist kein Fehlversuch,
@@ -302,7 +306,7 @@ const NOT_DELETED = new Set(['delete_failed', 'billing_cancel_failed', 'server_m
  */
 export async function deleteAccount(): Promise<DeleteAccountOutcome> {
   const sync = await import('./sync').catch(() => null)
-  return sync ? sync.withSyncLock(deleteUnderLock, 10_000) : { ok: false, reason: 'offline' }
+  return sync ? sync.lockForDeletion(deleteUnderLock, 10_000) : { ok: false, reason: 'offline' }
 }
 
 async function deleteUnderLock(): Promise<DeleteAccountOutcome> {
@@ -328,6 +332,8 @@ async function deleteUnderLock(): Promise<DeleteAccountOutcome> {
   }
   // Vor der Anfrage: geht das Fenster zu, bevor die Antwort da ist, weiss es sonst niemand mehr.
   if (user) noteDeletion(user)
+  // Was von diesem Gerät noch unterwegs ist (ein hängender Lauf), schreibt ab jetzt nichts mehr.
+  stopRuns()
   try {
     // Ohne Grenze bliebe der Knopf bei einer hängenden Antwort für immer gesperrt.
     const { data, error } = await supabase.functions.invoke('delete-account', { method: 'POST', timeout: 60_000 })

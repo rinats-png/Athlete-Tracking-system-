@@ -44,8 +44,8 @@ export function YearReviewScreen() {
 
 
   const review = useMemo(
-    () => yearReview(data.results, data.assessments, year),
-    [data.results, data.assessments, year],
+    () => yearReview(data.results, data.assessments, year, ratingContextOf(data.profile)),
+    [data.results, data.assessments, year, data.profile],
   )
   const axes = useMemo(
     () => radarProfile(data.results, 'population', new Date(`${year}-12-31T23:59:59Z`), data.profile.disciplineId, ratingContextOf(data.profile)),

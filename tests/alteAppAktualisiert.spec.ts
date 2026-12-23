@@ -19,7 +19,7 @@ const H = 3_600_000
 type Health = StoredAthlete['health']
 const now = (skew = 0) => new Date(Date.now() + skew).toISOString()
 const pause = () => new Promise((r) => setTimeout(r, 5))
-const lab = (id: string, at = now()): StoredLabEntry => ({ id, day: '2026-12-01', marker: 'ferritin', value: 48, unit: 'µg/l', refLow: 30, refHigh: 400, lab: 'Labor', time: '07:40', fasting: true, trainingDayBefore: false, cyclePhase: null, infection: false, note: inhalt(id), createdAt: at, updatedAt: at })
+const lab = (id: string, at = now()): StoredLabEntry => ({ id, day: id === 'tags darauf' ? '2026-12-02' : '2026-12-01', marker: id === 'weg2' ? 'tsh' : 'ferritin', value: 48, unit: 'µg/l', refLow: 30, refHigh: 400, lab: 'Labor', time: '07:40', fasting: true, trainingDayBefore: false, cyclePhase: null, infection: false, note: inhalt(id), createdAt: at, updatedAt: at })
 const week = (id: string): StoredPeakWeek => ({ id, name: 'Kantonale', eventDate: '2026-12-12', note: inhalt(id), createdAt: now(), updatedAt: now(), days: [] }) as StoredPeakWeek
 
 const PHRASE = 'K7M2-9XQR-ABCD-EFGH-JKMN-NPQR'
@@ -52,15 +52,15 @@ const neu = async (server: KernServer) => {
 }
 
 /** Ein altes Gerät mit zwei Befunden auf dem Server, von denen es den einen danach löscht und abgleicht. */
-async function geloescht(skew = 0) {
+async function geloescht(skew = 0, auch: string[] = []) {
   const server = new KernServer()
   const alt = await AltGeraet.neu(server)
   altGrant(alt, skew)
-  altAdd(alt, 'weg', skew)
+  for (const id of ['weg', ...auch]) altAdd(alt, id, skew)
   altAdd(alt, 'bleibt', skew)
   await altOk(alt)
   await pause()
-  altDrop(alt, 'weg', skew)
+  for (const id of ['weg', ...auch]) altDrop(alt, id, skew)
   await altOk(alt)
   expect(altLabs(alt)).toEqual(['bleibt'])
   expect(await aufServer(server, key, 'weg'), 'Ausgangslage: der Server hat es noch').toBe(true)
@@ -128,6 +128,22 @@ test('A1 «Wiederherstellen»: es kommt zurück, und keine Frage mehr', async ()
   await ok(g)
   expect([labs(g), fehlt(g)]).toEqual([['bleibt'], []])
 })
+
+for (const antwort of ['nichts gesagt', '«Wiederherstellen» schon gesagt, noch nicht abgeglichen'] as const) {
+  test(`A1 auf einem anderen Gerät widerrufen, während die Frage steht, ${antwort}: es kommt nicht zurück, und niemand fragt`, async () => {
+    const { server, alt } = await geloescht()
+    const b = await neu(server)
+    await ok(b)
+    const g = await alt.aktualisiert()
+    await ok(g)
+    await gehalten(server, g, ['weg'], ['bleibt'])
+    if (antwort !== 'nichts gesagt') g.k.beantworteFehlende('athlete-1', true)
+    change(b, (h) => withdrawConsent(h, 'lab', now()))
+    for (const d of [b, g, b, g]) await ok(d)
+    for (const id of ['weg', 'bleibt']) expect(await aufServer(server, key, id), id).toBe(false)
+    for (const d of [g, b]) expect([labs(d), fehlt(d), state(d)]).toEqual([[], [], 'withdrawn'])
+  })
+}
 
 test('A1 bricht der erste Lauf ab, wo auch immer: danach wird immer noch gefragt', async () => {
   const { alt, server } = await geloescht()
@@ -256,6 +272,78 @@ test('C2 ändert ein anderes Gerät den fehlenden Eintrag, während die Frage st
   expect(health(g).labs.find((l) => l.id === 'weg')?.value).toBe(61)
 })
 
+// --- C8: «Endgültig löschen» trifft nur die Fassung, die der Mensch vor sich hatte --
+
+/** Beide fehlen, und die Frage steht; danach ändert ein anderes Gerät «weg». */
+async function geaendert(schonGelesen: boolean) {
+  const { server, alt } = await geloescht()
+  const c = await neu(server)
+  await ok(c)
+  const g = await alt.aktualisiert()
+  await ok(g)
+  const stand = g.k.gefragt('athlete-1')
+  expect(stand.map((m) => [m.entryId, m.sure])).toEqual([['lab:weg', true]])
+  await pause()
+  change(c, (h) => ({ ...h, labs: h.labs.map((l) => (l.id === 'weg' ? { ...l, value: 61, updatedAt: now() } : l)) }))
+  await ok(c)
+  if (schonGelesen) await ok(g)
+  return { server, c, g, stand }
+}
+const wert = (g: Geraet, id: string) => health(g).labs.find((l) => l.id === id)?.value
+
+for (const schonGelesen of [false, true]) {
+  test(`C8 geändert zwischen Anzeigen und Tippen, ${schonGelesen ? 'der Abgleich hat es eben gelesen, der Bildschirm noch nicht' : 'dieses Gerät weiss davon noch nichts'}: die neue Fassung bleibt und wird noch einmal erfragt`, async () => {
+    const { server, c, g, stand } = await geaendert(schonGelesen)
+    g.k.beantworteFehlende('athlete-1', false, [], stand)
+    for (let i = 0; i < 2; i++) { await ok(g); await ok(c) }
+    await gehalten(server, g, ['weg'], ['bleibt'])
+    expect(g.k.gefragt('athlete-1').map((m) => m.sure), 'ohne Kreuz').toEqual([false])
+    expect(wert(c, 'weg')).toBe(61)
+    // Die zweite Antwort gilt der neuen Fassung.
+    if (schonGelesen) g.k.beantworteFehlende('athlete-1', false)
+    else g.k.beantworteFehlende('athlete-1', false, ['lab:weg'])
+    for (let i = 0; i < 2; i++) { await ok(g); await ok(c) }
+    expect(await aufServer(server, key, 'weg')).toBe(schonGelesen)
+    expect([wert(g, 'weg'), wert(c, 'weg'), fehlt(g)]).toEqual(schonGelesen ? [61, 61, []] : [undefined, undefined, []])
+    if (!schonGelesen) return
+    // Wiederhergestellt ist er ein Eintrag wie jeder andere: eine spätere Änderung kommt an, die alte Löschmarke zählt nicht mehr.
+    await pause()
+    change(c, (h) => ({ ...h, labs: h.labs.map((l) => (l.id === 'weg' ? { ...l, value: 62, updatedAt: now() } : l)) }))
+    for (let i = 0; i < 2; i++) { await ok(c); await ok(g) }
+    expect([wert(g, 'weg'), wert(c, 'weg'), fehlt(g)]).toEqual([62, 62, []])
+  })
+}
+
+test('C8 geändert, während der Abgleich schon löscht: der Server vergleicht die Fassung', async () => {
+  const { server, alt } = await geloescht()
+  const g = await alt.aktualisiert()
+  await ok(g)
+  g.k.beantworteFehlende('athlete-1', false)
+  let geschrieben = 0
+  g.plan = (_, method, url) => {
+    if (method === 'PATCH' && url.includes('health_entries') && geschrieben++ === 0) for (const r of server.health) if (url.includes(String(r.entry_id))) server.stamp(r)
+    return undefined
+  }
+  await ok(g)
+  g.plan = null
+  expect(geschrieben).toBeGreaterThan(0)
+  await gehalten(server, g, ['weg'], ['bleibt'])
+  expect(g.k.gefragt('athlete-1').map((m) => m.sure)).toEqual([false])
+})
+
+test('C8 beantwortet, dann verlässt der Bestand das Gerät und kommt mit dem Konto zurück: es gilt weiter nur die Fassung von damals', async () => {
+  const { server, c, g, stand } = await geaendert(false)
+  g.k.beantworteFehlende('athlete-1', false, [], stand)
+  const vorher = g.data
+  g.beginOwn()
+  g.act(() => vorher)
+  g.k.claimStore(USER)
+  await ok(g)
+  await ok(c)
+  await gehalten(server, g, ['weg'], ['bleibt'])
+  expect(wert(c, 'weg')).toBe(61)
+})
+
 test('C2 hier in der neuen App gelöscht, danach von einem Gerät mit nachgehender Uhr geändert: im Zweifel bleibt er', async () => {
   const { server, alt } = await geloescht()
   const c = await neu(server)
@@ -299,8 +387,11 @@ for (const anderer of [false, true]) {
     await ok(c)
     const alt = await AltGeraet.neu(server)
     await altOk(alt)
+    // Die alte App schickt nur, was jünger ist als die jüngste Zeile, die sie sah; in derselben Millisekunde ginge es unter.
+    await pause()
     altAdd(alt, 'weg')
     await altOk(alt)
+    expect(await aufServer(server, key, 'weg'), 'Ausgangslage: der Server hat es').toBe(true)
     await pause()
     altDrop(alt, 'weg')
     await altOk(alt)
@@ -552,6 +643,122 @@ test.describe('auf dem Bildschirm', () => {
       await expect.poll(() => aufServer(server, key, 'neu'), { timeout: 20_000 }).toBe(!angekreuzt)
     })
   }
+
+  test('C8 beide Kreuze weg, dann ändert ein anderes Gerät einen Eintrag: kein Kreuz kommt wieder, ein gesetztes verschwindet', async ({ browser }) => {
+    const { server, alt } = await geloescht(0, ['tags darauf'])
+    const c = await neu(server)
+    await ok(c)
+    const page = await geoeffnet(browser, server, alt)
+    const frage = page.getByTestId('health-missing')
+    const kreuze = frage.getByRole('checkbox')
+    const loeschen = frage.getByRole('button', { name: 'Endgültig löschen' })
+    await frage.locator('summary').click()
+    await expect(kreuze).toHaveCount(2)
+    for (const i of [0, 1]) { await expect(kreuze.nth(i)).toBeChecked(); await kreuze.nth(i).uncheck() }
+    await expect(loeschen).toBeDisabled()
+    const aendern = async (value: number) => {
+      await pause()
+      change(c, (h) => ({ ...h, labs: h.labs.map((l) => (l.id === 'weg' ? { ...l, value, updatedAt: now() } : l)) }))
+      await ok(c)
+    }
+    await aendern(61)
+    await sync(page)
+    await expect(frage).toContainText('Er kann neu sein und ist darum nicht angekreuzt.')
+    for (const i of [0, 1]) await expect(kreuze.nth(i)).not.toBeChecked()
+    await expect(loeschen).toBeDisabled()
+    // Von Hand angekreuzt, und wieder ändert ihn jemand: das Kreuz galt der Fassung davor.
+    await kreuze.nth(0).check()
+    await aendern(62)
+    await sync(page)
+    await expect(kreuze.nth(0)).not.toBeChecked()
+    await kreuze.nth(1).check()
+    await loeschen.click()
+    await expect(frage).toHaveCount(0)
+    await expect.poll(() => da(page), { timeout: 20_000 }).toEqual(['bleibt', 'weg'])
+    await expect.poll(() => aufServer(server, key, 'tags darauf'), { timeout: 20_000 }).toBe(false)
+    expect(await aufServer(server, key, 'weg')).toBe(true)
+  })
+
+  const kreuzeVon = (page: Page) => page.getByTestId('health-missing').getByRole('checkbox')
+  const zeilenVon = (page: Page) => page.getByTestId('health-missing').getByRole('listitem')
+  const zeigen = (page: Page) => page.getByRole('button', { name: /^Inhalt zeigen: Laborwerte · 01\. Dez\. 2026/ })
+  const GLEICH = '2 Einträge sehen hier gleich aus.'
+  const OHNE = /^Laborwerte · 01\. Dez\. 2026 · hochgeladen am \d\d\. \S+ \d{4}Inhalt zeigen/
+  /** Den Inhalt einzelner Zeilen, den nur «Inhalt zeigen» holt, nicht herausgeben. */
+  const inhaltAnfrage = (url: URL) => url.pathname.endsWith('/health_entries') && url.searchParams.get('select') === 'entry_id,payload,updated_at'
+
+  test('C8 zwei Laborwerte derselben Abnahme: ohne Kreuz und nur zusammen wählbar; «Inhalt zeigen» unterscheidet sie, und nichts davon bleibt auf dem Gerät', async ({ browser }) => {
+    const { server, alt } = await geloescht(0, ['weg2'])
+    const page = await geoeffnet(browser, server, alt)
+    const geholt: string[] = []
+    page.on('request', (r) => { if (inhaltAnfrage(new URL(r.url()))) geholt.push(r.url()) })
+    const frage = page.getByTestId('health-missing')
+    const loeschen = frage.getByRole('button', { name: 'Endgültig löschen' })
+    await expect(frage).toContainText(GLEICH)
+    await expect(loeschen).toBeDisabled()
+    await frage.locator('summary').click()
+    await expect(zeilenVon(page)).toHaveText([OHNE, OHNE])
+    // Eines anzukreuzen kreuzt beide an, und umgekehrt.
+    for (const an of [true, false]) {
+      await kreuzeVon(page).nth(an ? 0 : 1).setChecked(an)
+      for (const i of [0, 1]) await expect(kreuzeVon(page).nth(i)).toBeChecked({ checked: an })
+    }
+    expect(geholt, 'ohne Tippen wird nichts geholt').toEqual([])
+    await zeigen(page).first().click()
+    const [tsh, ferritin] = [zeilenVon(page).filter({ hasText: /07:40 · TSH · 48,00 µg\/l · Labor$/ }), zeilenVon(page).filter({ hasText: /07:40 · Ferritin · 48,00 µg\/l · Labor$/ })]
+    await expect(tsh).toHaveCount(1)
+    await expect(ferritin).toHaveCount(1)
+    await expect(zeigen(page)).toHaveCount(0)
+    await expect(frage).not.toContainText(GLEICH)
+    for (const i of [0, 1]) await expect(kreuzeVon(page).nth(i), 'das Kreuz kommt nicht von selbst').not.toBeChecked()
+    const abgelegt = await page.evaluate(() => Object.entries({ ...localStorage, ...sessionStorage }).filter(([k]) => k !== 'kydon.data.v1').map(([k, v]) => `${k}=${v}`).join('\n'))
+    expect(abgelegt, 'Ausgangslage: gefragt wird aus dem Merkstand').toContain('lab:weg2')
+    // Mit Anführungszeichen: sonst träfe die Uhrzeit auch einen Zeitstempel von eben.
+    for (const wort of ['"tsh', '"ferritin', '"07:40']) expect(abgelegt).not.toContain(wort)
+    await tsh.getByRole('checkbox').check()
+    await loeschen.click()
+    await expect.poll(() => da(page), { timeout: 20_000 }).toEqual(['bleibt', 'weg'])
+    await expect.poll(() => aufServer(server, key, 'weg2'), { timeout: 20_000 }).toBe(false)
+  })
+
+  test('C8 der Inhalt ist nicht zu lesen: gelöscht wird nur zusammen', async ({ browser }) => {
+    const { server, alt } = await geloescht(0, ['weg2'])
+    const page = await geoeffnet(browser, server, alt)
+    await page.route(inhaltAnfrage, (route) => route.abort())
+    await page.getByTestId('health-missing').locator('summary').click()
+    await zeigen(page).first().click()
+    await expect(zeilenVon(page)).toContainText([0, 1].map(() => 'Der Inhalt lässt sich gerade nicht lesen.'), { timeout: 20_000 })
+    await expect(zeigen(page), 'noch einmal versuchen geht').toHaveCount(2)
+    for (const i of [0, 1]) await expect(kreuzeVon(page).nth(i)).not.toBeChecked()
+    await kreuzeVon(page).nth(0).check()
+    await expect(kreuzeVon(page).nth(1)).toBeChecked()
+    await page.getByTestId('health-missing-drop').click()
+    await expect(page.getByTestId('health-missing')).toHaveCount(0)
+    for (const id of ['weg', 'weg2']) await expect.poll(() => aufServer(server, key, id), { timeout: 20_000 }).toBe(false)
+    expect(await da(page)).toEqual(['bleibt'])
+  })
+
+  test('C8 zwei wirklich gleiche Einträge bleiben nur zusammen wählbar; ändert ein anderes Gerät einen, bekommt der andere kein Kreuz', async ({ browser }) => {
+    const { server, alt } = await geloescht(0, ['gleich'])
+    const c = await neu(server)
+    await ok(c)
+    const page = await geoeffnet(browser, server, alt)
+    await page.getByTestId('health-missing').locator('summary').click()
+    await zeigen(page).first().click()
+    await expect(zeilenVon(page)).toHaveText([0, 1].map(() => /07:40 · Ferritin · 48,00 µg\/l · Labor$/))
+    await expect(page.getByTestId('health-missing')).toContainText(GLEICH)
+    for (const i of [0, 1]) await expect(kreuzeVon(page).nth(i)).not.toBeChecked()
+    await pause()
+    change(c, (h) => ({ ...h, labs: h.labs.map((l) => (l.id === 'weg' ? { ...l, value: 61, updatedAt: now() } : l)) }))
+    await ok(c)
+    await sync(page)
+    await expect(page.getByTestId('health-missing')).not.toContainText(GLEICH)
+    for (const i of [0, 1]) await expect(kreuzeVon(page).nth(i)).not.toBeChecked()
+    await expect(page.getByTestId('health-missing-drop')).toBeDisabled()
+    // Den geänderten neu ansehen: gezeigt wird die neue Fassung.
+    await zeigen(page).click()
+    await expect(zeilenVon(page).filter({ hasText: '61,00' })).toHaveCount(1)
+  })
 
   test('A3 zuerst steht nur die Frage nach der Einwilligung da und nennt, was im Konto liegt; «Nein» löscht es', async ({ browser }) => {
     const { server, alt } = await widerrufenAlt()

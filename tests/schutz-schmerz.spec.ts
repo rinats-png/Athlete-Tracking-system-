@@ -17,7 +17,7 @@ const block = (...completions: ReturnType<typeof done>[]) => ({ startDay: '2026-
 test.describe('Regel', () => {
   test('ohne sichtbare Schmerzangaben kein Vorschlag zum Steigern', () => {
     const b = block(done('2026-10-06', 1), done('2026-10-08', 2))
-    expect(reviewFeedback(b, '2026-10-09', true)).toMatchObject({ reason: 'too_easy', suggestedPct: 10 })
+    expect(reviewFeedback(b, '2026-10-09', true)).toMatchObject({ reason: 'too_easy', suggestedPct: null })
     expect(reviewFeedback(b, '2026-10-09', false)).toMatchObject({ reason: 'too_easy_held', suggestedPct: null })
   })
 
@@ -53,8 +53,10 @@ test.describe('Bildschirm', () => {
       Object.assign(data.athletes[0].profile, { disciplineId: 'judo', trainingAgeYears: 6, maxHr: 195 })
       data.athletes[0].trainingBlocks = []
       localStorage.setItem('kydon.data.v1', JSON.stringify(data))
-      if (granted) localStorage.setItem('kydon.sensitive.consent.v1', JSON.stringify({ state: 'granted', kind: 'self', pending: false, ageConfirmed: true, email: null, at: '2026-10-13T09:00:00.000Z', version: '2026-10-13' }))
-      else localStorage.removeItem('kydon.sensitive.consent.v1')
+      // Die Einwilligung gehört dem Konto, das sie gegeben hat (`consentKey`).
+      const key = `kydon.sensitive.consent.v1:${JSON.parse(localStorage.getItem('kydon.auth')!).user.id}`
+      if (granted) localStorage.setItem(key, JSON.stringify({ state: 'granted', kind: 'self', pending: false, ageConfirmed: true, email: null, at: '2026-10-13T09:00:00.000Z', version: '2026-10-13' }))
+      else localStorage.removeItem(key)
     }, consent)
     await page.goto('/plan/vorlagen/grappling_gpp/anpassen', { waitUntil: 'domcontentloaded' })
     await page.getByTestId('fit-adopt').click()
@@ -78,7 +80,7 @@ test.describe('Bildschirm', () => {
     await expect(page.getByTestId('adjust-panel').getByTestId('pain-unknown')).toBeVisible()
   })
 
-  test('im Startblatt steht der Hinweis neben «Zeit für mehr Last?»', async ({ page }) => {
+  test('im Startblatt steht der Hinweis neben dem 2-für-2-Hinweis', async ({ page }) => {
     const { materializePlan } = await import('../src/domain/library')
     const { moveOccurrence, occurrences } = await import('../src/domain/trainingBlock')
     const dir = new URL('../src/data/library/', import.meta.url)
@@ -110,5 +112,8 @@ test.describe('Bildschirm', () => {
     const sheet = page.getByTestId('start-sheet')
     await expect(sheet.locator('[data-testid^="start-sheet-progression"]').first()).toBeVisible()
     await expect(sheet.getByTestId('pain-unknown').first()).toBeVisible()
+    const hint = sheet.locator('[data-testid^="start-sheet-progression"]').first()
+    await expect(hint).toContainText('Keine Empfehlung')
+    await expect(hint).toContainText('sauberer Technik')
   })
 })

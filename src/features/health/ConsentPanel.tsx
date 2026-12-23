@@ -55,7 +55,7 @@ export function ConsentPanel({ withdrawOnly = false }: { withdrawOnly?: boolean 
             const count = entryCount(health, row.category)
             const granted = row.state === 'granted'
             const waiting = unclear.get(row.category)
-            const away = waiting == null ? 0 : missing.filter((m) => m.category === row.category).length
+            const away = waiting == null ? 0 : missing.filter((m) => m.category === row.category && !m.lost).length
             return (
               <li key={row.category} className="py-3" data-testid={`consent-${row.category}`}>
                 <div className="flex flex-wrap items-start justify-between gap-2">

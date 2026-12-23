@@ -1,8 +1,8 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { syncEnabled } from './syncPreference'
 import { heedServerDeletion } from './serverDeletion'
-import { getSupabase } from './client'
-import { CURRENT_SCHEMA_VERSION, emptyAthlete } from '@/lib/store/schema'
+import { asRun, getSupabase, versionRefusals } from './client'
+import { CURRENT_SCHEMA_VERSION, emptyAthlete, parseAthlete } from '@/lib/store/schema'
 import { readAthlete } from '@/lib/store/readAthlete'
 import { isWriteLocked, newId, type StoredAthlete, type StoredData } from '@/lib/store/localStore'
 import { isBlankPlaceholder, isDemoOnly, isFreshSetup } from '@/lib/store/placeholder'
@@ -11,6 +11,7 @@ import { adoptRemote, keepHidden, privateDiary, withPrivateDecision, withPrivate
 import { athleteWithoutSensitive, sensitiveRule, showsNothing, type SensitiveRule } from '@/domain/sensitiveData'
 import {
   DOC_AREAS,
+  LOCAL_AREAS,
   SERIES_AREAS,
   entriesOf,
   listOf,
@@ -21,18 +22,20 @@ import {
   type RecordArea,
   type SeriesArea,
 } from '@/domain/syncRecords'
-import { GONE, OPEN, canKeepBoth, changedInDocument, conflictKey, copyOf, mergeDocuments, settleShared, sharedDocument, sharedOf, takeTheirs, type Choice, type Conflict, type Shared } from '@/domain/syncMerge'
+import { GONE, OPEN, canKeepBoth, changedInDocument, conflictKey, copyOf, isOpen, isShared, learnedDocument, mergeDocuments, settleShared, sharedAsFarAsKnown, sharedDocument, sharedOf, standing, takeTheirs, type Choice, type Conflict, type Shared } from '@/domain/syncMerge'
 import { KIND_OF, markPending, reconcileSeries, type ReadRow, type SeriesBase, type SeriesPush } from '@/domain/syncSeries'
 import { onlyHere, unsentKeys, unsentOnly } from '@/domain/unsent'
-import { nextActive } from '@/domain/goneAthletes'
+import { nextActive, withIds } from '@/domain/goneAthletes'
 import { dropUnsent, keepUnsent, readUnsent, type UnsentCopy } from '@/lib/store/unsent'
 import { carriesSeries, stripSeries } from './series'
 import { meansSignedOut } from './authError'
 import { clearCarryChoice, readCarryChoice } from '@/lib/coachStatus'
 import { markCleared, pushPending, resolveSensitiveConsent, type ConsentState } from './sensitiveConsent'
 import { readSensitiveMode, writeSensitiveMode } from '@/lib/sensitiveConsent'
+import { announceSyncBase, dropAnnounced } from '@/lib/store/nextSyncBase'
 import { emptyBase, readSyncBase, writeSyncBase, type SyncBase } from './syncBase'
 import { deviceId } from './device'
+import { NOTHING, healthAfter, healthSeen, type HealthSeen } from './healthKnown'
 import { clearGonePeople } from './healthPerson'
 import { storedUser } from './session'
 import { claimStore, dropLeftMarks, leaveDeletions, leftMarks, printOf, readEpoch, readSyncOwner, readSyncState, renewEpoch, storeIsForeign, takeBackDeletions, writeSyncState, type LegacyState } from './syncState'
@@ -121,8 +124,11 @@ export interface SyncReport {
    *
    * `storage_full`: der gemeinsame Stand oder das Geholte passt nicht in den
    * Gerätespeicher. Der hiesige Bestand bleibt, wie er war.
+   *
+   * `update_required`: der Server nimmt von dieser App-Fassung nichts mehr an.
+   * Hier bleibt alles vorgemerkt und geht nach dem Aktualisieren hinaus.
    */
-  reason: null | 'offline' | 'not_signed_in' | 'newer_version' | 'other_account' | 'unreadable' | 'storage_full' | 'unknown'
+  reason: null | 'update_required' | 'offline' | 'not_signed_in' | 'newer_version' | 'other_account' | 'unreadable' | 'storage_full' | 'unknown'
   /** Der Bestand hat gewechselt (Team beigetreten oder verlassen). */
   poolSwitched?: boolean
 }
@@ -145,11 +151,16 @@ interface DocumentHead {
   device_id: string
   deleted_at: string | null
 }
+interface DocumentRow extends DocumentHead {
+  document: unknown
+}
 
 interface SeriesRow {
   athlete_id: string
   kind: string
   entry_id: string
+  /** Bleibt auch an einer gelöschten Zeile stehen. */
+  day: string | null
   payload: unknown
   device_id: string
   revision: number
@@ -165,7 +176,10 @@ interface SeriesRow {
  */
 const PAGE = 500
 const HEAD_COLUMNS = 'athlete_id, schema_version, revision, updated_at, device_id, deleted_at'
-const SERIES_COLUMNS = 'athlete_id, kind, entry_id, payload, device_id, revision, schema_version, updated_at, deleted_at'
+const DOCUMENT_COLUMNS = 'athlete_id, document, schema_version, revision, updated_at, device_id, deleted_at'
+/** So lange dauert ein Lauf der ausgelieferten App höchstens. */
+const LEGACY_RUN_MS = 10 * 60_000
+const SERIES_COLUMNS = 'athlete_id, kind, entry_id, day, payload, device_id, revision, schema_version, updated_at, deleted_at'
 /** Schreibpakete: höchstens so viele Zeilen und so viele Zeichen je Anfrage. */
 const PUSH_ROWS = 200
 const PUSH_CHARS = 1_500_000
@@ -201,7 +215,7 @@ const holds = ({ me, uid, epoch }: Binding): boolean =>
   readEpoch() === epoch && readSyncOwner() === me && storedUser()?.id === me && (readSyncState().pool ?? me) === uid
 /** Zeitreihen, deren Einträge gesundheitsnahe Angaben tragen können. */
 const HIDING = ['diary', 'decisions'] as const
-const hides = (area: SeriesArea): area is (typeof HIDING)[number] => (HIDING as readonly string[]).includes(area)
+const hides = (area: RecordArea): area is (typeof HIDING)[number] => (HIDING as readonly string[]).includes(area)
 type Decision = StoredAthlete['decisions'][number]
 
 const AREA_OF = Object.fromEntries(SERIES_AREAS.map((a) => [KIND_OF[a], a])) as Record<string, SeriesArea>
@@ -216,24 +230,36 @@ const fail = (reason: SyncReport['reason']): SyncReport => ({ ok: false, pushed:
  * gemeinsamen Stand im Gerätespeicher.
  */
 export async function syncOnce(target: SyncTarget): Promise<SyncReport> {
-  return withSyncLock(async () => {
+  return withSyncLock(() => asRun(async () => {
     // Wer auf die Sperre gewartet hat, während gelöscht wurde, findet den Abgleich ausgeschaltet vor.
     if (!syncEnabled()) return fail('unknown')
     const client = await getSupabase()
     if (client && !(await heedServerDeletion(client))) return fail('unknown')
+    const before = versionRefusals()
     const report = await syncUnlocked(target)
     // Wen das Konto nicht mehr hat, von dem bleiben auch keine Gesundheitszeilen. Misslingt es, dann beim nächsten Mal.
     if (report.reason == null) await clearGonePeople(target.read).catch(() => false)
-    return report
-  })
+    // Eine Abweisung sieht an ihrer Stelle aus wie ein Serverfehler oder eine abgelaufene Anmeldung.
+    const hidden = report.reason == null || report.reason === 'unknown' || report.reason === 'offline' || report.reason === 'not_signed_in'
+    return hidden && versionRefusals() > before ? { ...report, ok: false, reason: 'update_required' } : report
+  }))
 }
 
 /** Sperre für Abgleich, Entscheidungen und den Beitritt zu einem Team; ohne `navigator.locks` (alte Browser) ungesperrt wie bisher. */
-export function withSyncLock<T>(run: () => Promise<T>, waitMs?: number): Promise<T> {
-  const locks = typeof navigator !== 'undefined' ? (navigator as Navigator & { locks?: LockManager }).locks : undefined
+export function withSyncLock<T>(run: () => Promise<T>): Promise<T> {
+  const locks = lockManager()
   if (!locks?.request) return run()
-  if (waitMs == null) return locks.request('kydon-sync', () => run()) as Promise<T>
-  // Höchstens so lange warten, dann ohne Sperre: ein hängender Lauf darf das Löschen nicht für immer aufhalten.
+  return locks.request('kydon-sync', () => run()) as Promise<T>
+}
+
+/**
+ * NUR FÜRS LÖSCHEN: höchstens so lange auf die Sperre warten, dann ohne sie. Ein hängender Lauf darf das
+ * Löschen nicht für immer aufhalten; er schreibt danach nichts mehr (Laufmarke, `stopRuns`). Ein Abgleich
+ * geht nie ohne Sperre.
+ */
+export function lockForDeletion<T>(run: () => Promise<T>, waitMs: number): Promise<T> {
+  const locks = lockManager()
+  if (!locks?.request) return run()
   let entered = false
   const locked = locks.request('kydon-sync', { signal: AbortSignal.timeout(waitMs) }, () => {
     entered = true
@@ -244,6 +270,8 @@ export function withSyncLock<T>(run: () => Promise<T>, waitMs?: number): Promise
     return run()
   })
 }
+
+const lockManager = (): LockManager | undefined => (typeof navigator !== 'undefined' ? (navigator as Navigator & { locks?: LockManager }).locks : undefined)
 
 async function syncUnlocked(target: SyncTarget, again = true): Promise<SyncReport> {
   // Liegt auf dem Gerät ein Bestand aus einer neueren Fassung, ist der
@@ -314,7 +342,7 @@ async function syncUnlocked(target: SyncTarget, again = true): Promise<SyncRepor
     poolSwitched = true
     // Gleich festhalten: nach einem Abbruch darf der Wechsel nicht ein zweites Mal räumen.
     writeSyncBase(emptyBase(uid))
-    writeSyncState({ lastSyncedAt: null, conflicts: [], pool: uid, deleted: {}, legacy: null })
+    writeSyncState({ lastSyncedAt: null, conflicts: [], pool: uid, deleted: {}, legacy: null, halfway: false })
   } else if (!poolError) {
     // Kein Wechsel: eine Wahl von einem Beitritt, der nicht zustande kam, gilt nicht für den nächsten.
     clearCarryChoice()
@@ -339,10 +367,11 @@ async function runIn(supabase: SupabaseClient, target: SyncTarget, binding: Bind
   // Ab dem ersten Schreibvorgang können dort Angaben von diesem Gerät liegen.
   // Und ein neuer Widerruf ist offen, bis der Server das Räumen bestätigt hat.
   if (rule !== 'hold') writeSensitiveMode('with')
-  // Ein anderes Gerät hat geräumt; hier fehlt höchstens, was dieses danach noch schrieb.
+  // Ein anderes Gerät hat geräumt; hier fehlt höchstens, was dieses danach noch schrieb. Ist nicht vermerkt, ob es das tat,
+  // wird nachgesehen: Mit der App, die noch nicht fragte, lud es alles hoch.
   let left: SyncReport['reason'] = null
   if (consent.cleared && mine && readSensitiveMode() !== 'without') {
-    if (readSensitiveMode() === 'with') left = await removed(new Run(supabase, target, binding, 'strip'), 'mine')
+    left = await removed(new Run(supabase, target, binding, 'strip'), 'mine')
     if (!holds(binding)) return fail('unknown')
     if (!left) writeSensitiveMode('without')
   }
@@ -421,11 +450,13 @@ interface DocumentPush {
   revive: boolean
   items: Record<string, Shared>
   mine: string
+  /** Geht Zurückgehaltenes mit: von welchem Gerät es stammt. */
+  from?: string
 }
 
 interface PushPlan {
   documents: DocumentPush[]
-  tombstones: { id: string; at: string; expected: number }[]
+  tombstones: { id: string; at: string; expected: number; health?: string }[]
   series: Map<string, SeriesPush[]>
   /** Alte Dokumente mit Zeitreihen darin, deren zurückgehaltene Angaben noch in ihre Zeilen müssen. */
   embedded: Map<string, StoredAthlete>
@@ -445,6 +476,8 @@ class Run {
   private readonly base: SyncBase
   /** Es gibt keinen gemeinsamen Stand: noch nie abgeglichen, oder er ging mit einer Räumung verloren. */
   private unsure: boolean
+  /** Was in diesem Durchgang wirklich hinausging: Dokumente («Athlet») und Zeilen («Athlet/Bereich/Kennung»). */
+  private readonly tried = new Set<string>()
   private readonly device = deviceId()
   private pushed = 0
   private pulled = 0
@@ -458,6 +491,8 @@ class Run {
   unsaved = false
   /** Sicherungen anderswo Gelöschter aus diesem Lauf: Athlet → Zeitpunkt. */
   private readonly kept = new Map<string, string>()
+  /** Bis zu dieser Revision ist in diesem Lauf alles gelesen. */
+  private readTo = Infinity
   private readonly withSensitive: boolean
 
   constructor(
@@ -506,6 +541,22 @@ class Run {
     if (!writeSyncBase(this.base)) throw new StorageFull()
   }
 
+  /** Was mit dem Gesendeten geschah, ist bekannt; ohne `key`: mit dem Dokument. */
+  private settle(id: string, key?: string): void {
+    const sent = this.base.sent[id]
+    if (!sent) return
+    if (key === undefined) delete sent.document
+    else if (sent.series) delete sent.series[key]
+    if (!sent.document && Object.keys(sent.series ?? {}).length === 0) delete this.base.sent[id]
+  }
+
+  /** Abgebrochen: Was gar nicht mehr hinausging, kann drüben niemand gesehen haben. Unterwegs ist nur, was gesendet wurde. */
+  private recall(plan: PushPlan): void {
+    for (const d of plan.documents) if (!this.tried.has(d.id)) this.settle(d.id)
+    for (const [id, pushes] of plan.series) for (const p of pushes) if (!this.tried.has(`${id}/${p.area}/${p.id}`)) this.settle(id, `${p.area}/${p.id}`)
+    this.save()
+  }
+
   /** Was dieses Gerät senden und vergleichen darf. */
   private shape(athlete: StoredAthlete): StoredAthlete {
     return this.withSensitive ? athlete : athleteWithoutSensitive(athlete)
@@ -530,15 +581,15 @@ class Run {
 
   // --- Lesen -------------------------------------------------------------------------
 
+  /**
+   * Alle Köpfe, jede Seite ab der letzten Kennung. Nach der Position gezählt fiele einer aus, wenn der Dienst zwischen
+   * zwei Seiten einen alten Grabstein räumt, und seine Person gälte hier als dort endgültig entfernt.
+   */
   private async heads(): Promise<DocumentHead[]> {
     const all: DocumentHead[] = []
     for (;;) {
-      const { data, error } = await this.supabase
-        .from('athlete_documents')
-        .select(HEAD_COLUMNS)
-        .eq('owner_id', this.uid)
-        .order('athlete_id')
-        .range(all.length, all.length + PAGE - 1)
+      const query = this.supabase.from('athlete_documents').select(HEAD_COLUMNS).eq('owner_id', this.uid)
+      const { data, error } = await (all.length > 0 ? query.gt('athlete_id', all[all.length - 1].athlete_id) : query).order('athlete_id').limit(PAGE)
       if (error || !data) throw new Interrupted()
       const rows = data as DocumentHead[]
       all.push(...rows)
@@ -546,23 +597,38 @@ class Run {
     }
   }
 
-  private async documents(ids: string[]): Promise<Map<string, { document: unknown; revision: number }>> {
-    const out = new Map<string, { document: unknown; revision: number }>()
+  /**
+   * Ganze Zeilen, Kopf und Inhalt: zwischen zwei Anfragen schreibt vielleicht ein
+   * anderes Gerät. Wer den Schreiber aus der einen und die Fassung aus der anderen
+   * nimmt, hält dessen Fassung für die eigene und überschreibt sie ohne Frage.
+   */
+  private async documents(ids: string[]): Promise<Map<string, DocumentRow>> {
+    const out = new Map<string, DocumentRow>()
     for (const group of idGroups(ids, 20)) {
       const { data, error } = await this.supabase
         .from('athlete_documents')
-        .select('athlete_id, document, revision')
+        .select(DOCUMENT_COLUMNS)
         .eq('owner_id', this.uid)
         .in('athlete_id', group)
       if (error || !data) throw new Interrupted()
-      for (const row of data as { athlete_id: string; document: unknown; revision: number }[]) out.set(row.athlete_id, row)
+      for (const row of data as DocumentRow[]) out.set(row.athlete_id, row)
     }
     return out
   }
 
-  /** Alle Zeilen über `after`, in der Reihenfolge der Revisionen. */
+  private async healthOf(id: string): Promise<HealthSeen> {
+    const seen = await healthSeen(this.supabase, this.me, id)
+    if (!seen) throw new Interrupted()
+    return seen
+  }
+
+  /**
+   * Alle Zeilen über `after`, in der Reihenfolge der Revisionen, je Eintrag nur die jüngste. Schreibt ein anderes Gerät
+   * zwischen zwei Seiten eine schon gelesene Zeile, kommt sie weiter hinten noch einmal. Blieben beide, gälte die alte,
+   * und der Lesestand stünde schon hinter der neuen: Dieses Gerät erführe nie davon und überschriebe sie ohne Frage.
+   */
   private async rowsAfter(after: number, athleteIds?: string[]): Promise<SeriesRow[]> {
-    const all: SeriesRow[] = []
+    const all = new Map<string, SeriesRow>()
     let from = after
     for (;;) {
       const query = this.supabase.from('athlete_series').select(SERIES_COLUMNS).eq('owner_id', this.uid).gt('revision', from)
@@ -570,10 +636,27 @@ class Run {
       // Eine Antwort ohne Liste ist keine leere Liste: sonst gälte alles als anderswo gelöscht.
       if (error || !data) throw new Interrupted()
       const rows = data as SeriesRow[]
-      all.push(...rows)
-      if (rows.length < PAGE) return all
+      for (const row of rows) {
+        const key = JSON.stringify([row.athlete_id, row.kind, row.entry_id])
+        all.delete(key)
+        all.set(key, row)
+      }
+      if (rows.length < PAGE) return [...all.values()]
       from = rows[rows.length - 1].revision
     }
+  }
+
+  /**
+   * Wer lange fort war, erfährt aus `purged_through`, dass Löschmarken fehlen. Räumt
+   * der Dienst sie genau nach dem ersten Lesen, fehlten sie, ohne dass es jemand merkt.
+   * Jünger als 90 Tage räumt er keine: wer öfter abgleicht, braucht nicht nachzusehen.
+   */
+  private async purgedMeanwhile(before: number): Promise<boolean> {
+    const last = readSyncState().lastSyncedAt
+    if (last == null || Date.now() - Date.parse(last) < 80 * 86_400_000) return false
+    const { data, error } = await this.supabase.from('sync_revisions').select('purged_through').eq('owner_id', this.uid).maybeSingle()
+    if (error) throw new Interrupted()
+    return Number(data?.purged_through ?? 0) !== before
   }
 
   // --- Ein Durchgang -------------------------------------------------------------------
@@ -591,14 +674,16 @@ class Run {
     const full = base.cursor == null || purgedThrough > base.cursor
     const delta = await this.rowsAfter(full ? 0 : base.cursor!)
 
-    const legacy = readSyncState().legacy
+    const { legacy, deleted: waiting } = readSyncState()
     const planned = this.target.read()
     const wanted: string[] = []
     const history: string[] = []
     for (const [id, head] of heads) {
       const known = base.documents[id]
       const own = planned.athletes.find((a) => a.id === id)
-      if (!full && (!known || known.confirmed != null || this.rereads(id))) history.push(id)
+      // Hier gelöscht und noch nicht dort: jede Zeile zählt, nicht nur die neuen. Sonst wäre, wonach der letzte Lauf
+      // fragte, in diesem schon «gesehen», und der Athlet ginge, ohne dass jemand geantwortet hat.
+      if (!full && (!known || known.confirmed != null || id in waiting || this.rereads(id))) history.push(id)
       if (head.deleted_at || head.schema_version > CURRENT_SCHEMA_VERSION) continue
       const open = base.conflicts.some((c) => c.athleteId === id)
       if (!own || !known || known.revision !== head.revision || open || this.rereads(id) || known.mine !== fingerprint(this.documentOf(own))) wanted.push(id)
@@ -613,11 +698,29 @@ class Run {
       if (unsure || typeof pool !== 'string') throw new Interrupted()
       if (pool !== this.uid) throw new PoolChanged()
     }
+    // Was seit den Köpfen verschwunden ist, sagt der nächste Durchgang. Sonst gilt je Athlet EINE Antwort.
+    if (wanted.some((id) => !contents.has(id)) || (await this.purgedMeanwhile(purgedThrough))) return false
+    for (const [id, row] of contents) heads.set(id, row)
+
+    // Mit einer Person gehen auch ihre verschlüsselten Einträge: kennt dieses Gerät sie alle?
+    const health = new Map<string, HealthSeen>()
+    for (const id of new Set([...Object.keys(waiting), ...planned.deletions.filter((m) => m.area === 'person' && m.gone).map((m) => m.id)])) {
+      if (!heads.has(id) || heads.get(id)!.deleted_at || planned.athletes.some((a) => a.id === id)) continue
+      health.set(id, await this.healthOf(id))
+    }
 
     this.check()
-    const plan = this.reconcile({ heads, contents, delta, past, history: new Set(history), full, purgedThrough, revision, legacy })
+    const plan = this.reconcile({ health, heads, contents, delta, past, history: new Set(history), full, purgedThrough, revision, legacy })
     const saved = await this.keepLeaving(plan.leaving)
-    const clean = await this.push(plan)
+    let clean: boolean
+    try {
+      clean = await this.push(plan)
+    } catch (error) {
+      if (error instanceof Interrupted) this.recall(plan)
+      throw error
+    }
+    // Jede Antwort ist da und festgehalten.
+    if (readSyncState().halfway) writeSyncState({ ...readSyncState(), halfway: false })
     return clean && !plan.repeat && !saved
   }
 
@@ -661,8 +764,9 @@ class Run {
    * hier gelesen wird, ist der Stand, auf dem geschrieben wird.
    */
   private reconcile(input: {
+    health: Map<string, HealthSeen>
     heads: Map<string, DocumentHead>
-    contents: Map<string, { document: unknown; revision: number }>
+    contents: Map<string, DocumentRow>
     delta: SeriesRow[]
     past: SeriesRow[]
     history: Set<string>
@@ -690,13 +794,17 @@ class Run {
     const now = new Date().toISOString()
 
     const documents: DocumentPush[] = []
-    const tombstones: { id: string; at: string; expected: number }[] = []
+    const tombstones: PushPlan['tombstones'] = []
     const series = new Map<string, SeriesPush[]>()
     const embedded = new Map<string, StoredAthlete>()
     const leaving: Leaving[] = []
     const conflicts: Conflict[] = []
-    const previous = base.conflicts
+    // Eine offene Frage hält die dortige Fassung fest, wie sie beim Fragen war. Gilt die Einwilligung inzwischen
+    // nicht mehr, darf dieses Gerät ihre gesundheitsnahen Angaben nicht noch einmal ins Konto schreiben.
+    const previous = base.conflicts.map((c) => (c.theirs && hides(c.area) ? { ...c, theirs: this.shapeEntry(c.area, c.theirs) } : c))
     let repeat = false
+    /** Nicht alles Gelesene ist eingearbeitet: das nächste Mal wieder von Anfang an lesen. */
+    let partial = false
     let changed = store !== stored
 
     const rowsOf = (id: string) => {
@@ -712,7 +820,7 @@ class Run {
       let own = raw
       if (legacy && options.first) {
         own = markPending(own, legacy.deletedEntries.filter((e) => e.athlete_id === raw.id).map((e) => ({ area: AREA_OF[e.kind], id: e.entry_id, at: e.at })))
-        known = this.legacySeries(own, rows, read.rows, legacy)
+        known = this.legacySeries(own, rows, read.rows, legacy, state.lastSyncedAt)
       }
       // Dokumente von vor der Trennung tragen Zeitreihen: was sonst nirgends steht, kommt dazu.
       const onlyHidden: SeriesPush[] = []
@@ -733,22 +841,41 @@ class Run {
       }
       let shaped = this.shape(own)
       let compared = read.rows
+      const resting: SeriesBase = {}
       if (!this.withSensitive) {
         // Ein Tag nur mit zurückgehaltenen Angaben ist hier kein Eintrag — auf keiner Seite.
         known = { ...known }
-        shaped = { ...shaped, diary: shaped.diary.filter((e) => known[`diary/${e.id}`] || !showsNothing('diary', e)) }
         const mine = entriesOf(shaped, 'diary')
+        const dropped = new Set(own.deletions.filter((m) => m.gone && m.area === 'diary').map((m) => `diary/${m.id}`))
+        // Hier gelöscht, dort verändert, und davon ist gerade nichts zu sehen: die Frage ruht. Ist wieder alles
+        // zu sehen, steht sie wieder da — still zurückkommen darf der gelöschte Tag nicht.
+        const rests = (key: string) => dropped.has(key) && isOpen(known[key]?.[1])
         compared = read.rows.flatMap((row) => {
+          const key = `${row.area}/${row.id}`
           if (row.area !== 'diary' || !row.value || !showsNothing('diary', row.value)) return row
           const own = mine.get(row.id)
-          // Dort steht nichts Sichtbares mehr: für dieses Gerät ist das eine Löschung.
-          if (known[`diary/${row.id}`] && own && !showsNothing('diary', own)) return { ...row, value: null }
-          delete known[`diary/${row.id}`]
+          // Dort steht nichts Sichtbares mehr: für dieses Gerät ist das eine Löschung. Auch, wenn das Eigene unterwegs war und
+          // seither jemand anders schrieb: Vielleicht kam es an, und jemand hat es bewusst wieder geleert.
+          const sent = base.sent[raw.id]?.series?.[key] !== undefined && !row.own && row.revision > (base.cursor ?? 0)
+          if ((known[key] || sent) && own && !showsNothing('diary', own)) return { ...row, value: null }
+          if (rests(key) && this.rule === 'hold' && row.raw && !showsNothing('diary', row.raw)) resting[key] = [row.revision, OPEN]
+          delete known[key]
           return []
         })
+        const there = new Set(read.rows.map((row) => `${row.area}/${row.id}`))
+        for (const key of Object.keys(known)) {
+          if (!rests(key) || there.has(key) || previous.some((c) => c.athleteId === raw.id && `${c.area}/${c.id}` === key)) continue
+          resting[key] = known[key]
+          delete known[key]
+        }
+        // Gesendet, ohne eine Antwort zu bekommen, ist auch bekannt: Steht danach nichts Sichtbares mehr darin, ist das geleert.
+        const sent = base.sent[raw.id]?.series
+        shaped = { ...shaped, diary: shaped.diary.filter((e) => known[`diary/${e.id}`] || sent?.[`diary/${e.id}`] !== undefined || !showsNothing('diary', e)) }
       }
-      const plan = reconcileSeries(shaped, compared, known, previous, { full, purgedThrough, revive: options.revive, held: read.held, reread: options.reread, unsure: this.unsure })
-      base.series[raw.id] = plan.base
+      const plan = reconcileSeries(shaped, compared, known, previous, { full, purgedThrough, revive: options.revive, held: read.held, reread: options.reread, unsure: this.unsure, halfway: state.halfway, sent: base.sent[raw.id]?.series })
+      // Dort steht eine neuere Fassung, und sie ist verglichen: ob das Gesendete ankam, ist geklärt.
+      for (const row of read.rows) if (row.revision !== known[`${row.area}/${row.id}`]?.[0]) this.settle(raw.id, `${row.area}/${row.id}`)
+      base.series[raw.id] = { ...plan.base, ...resting }
       if (this.rule === 'strip') {
         // Räumen: jede Zeile, an der dort noch etwas Zurückgehaltenes steht — auch, wenn sich sonst nichts geändert hat.
         const planned = new Set(plan.pushes.map((p) => `${p.area}/${p.id}`))
@@ -769,10 +896,8 @@ class Run {
       if (plan.pushes.length > 0) series.set(raw.id, plan.pushes)
       conflicts.push(...plan.conflicts)
       this.seriesPulled += plan.pulled
-      if (plan.incomplete) {
-        base.cursor = null
-        repeat = true
-      }
+      if (plan.incomplete || plan.waiting) partial = true
+      if (plan.incomplete) repeat = true
       if (plan.pulled === 0 && plan.local.deletions === own.deletions) return own
       const merged = adoptRemote(own, plan.local, this.withSensitive)
       return { ...own, diary: merged.diary, workouts: merged.workouts, decisions: merged.decisions, meals: merged.meals, deletions: merged.deletions }
@@ -825,6 +950,9 @@ class Run {
           changed ||= next !== athlete
           continue
         }
+        // Was die löschende Seite noch nicht gelesen hatte, hat dort niemand gesehen: das geht nicht still mit.
+        const by = head ? knownAtDeletion(head.device_id) : null
+        const unseen = by ? Object.values(base.series[id] ?? {}).some(([at, shared]) => shared !== GONE && at > by.revision) || healthAfter(id, by.health) : head?.deleted_at != null && newestEntry(athlete) > head.deleted_at
         // Verglichen mit derselben Regel, nach der der gemeinsame Stand entstand.
         const mine = known?.sensitive ? athlete : athleteWithoutSensitive(athlete)
         const untouched =
@@ -832,7 +960,7 @@ class Run {
             ? changedInDocument(mine, known.items).length === 0 &&
               reconcileSeries({ ...mine, diary: mine.diary.filter((e) => base.series[id]?.[`diary/${e.id}`] || !showsNothing('diary', e)) }, [], base.series[id] ?? {}, [], { full: false, purgedThrough: 0 }).pushes.length === 0
             : legacy?.base[id] !== undefined && legacy.base[id] === this.legacyPrint(athlete) && !this.legacyChanged(athlete, legacy)
-        if (untouched) {
+        if (untouched && !unseen) {
           // Zurückgehaltenes und was das Gerät nie verlässt, stand dort nie: es geht nicht still mit.
           const rest = onlyHere(store, athlete, mine)
           const print = rest ? fingerprint(athlete) : ''
@@ -877,41 +1005,55 @@ class Run {
       const content = contents.get(id)
       let next = athlete
       let embedded: StoredAthlete | null = null
+      /*
+       * Unlesbar: am Dokument nichts anfassen, nichts überschreiben. Das Training
+       * liegt in eigenen Zeilen und gleicht weiter ab — jede Zeile wird nur einmal
+       * geholt, übergangen fehlte sie hier auf Dauer.
+       */
+      const leave = () => {
+        this.unreadable = true
+        conflicts.push(...previous.filter((c) => c.athleteId === id && !(known && (SERIES_AREAS as readonly string[]).includes(c.area))))
+        const rest = known ? withSeries(athlete, { first: false, reread }) : athlete
+        kept.push(rest)
+        changed ||= rest !== athlete
+      }
       if (content) {
         const theirs = readRemote(content.document, head.schema_version)
         if (!theirs) {
-          // Unlesbar: nichts anfassen, nichts überschreiben.
-          this.unreadable = true
-          kept.push(athlete)
-          conflicts.push(...previous.filter((c) => c.athleteId === id))
+          leave()
           continue
         }
         if (carriesSeries(content.document)) embedded = theirs
         const remote = this.shape(theirs)
         const mine = this.shape(athlete)
-        let items = known?.items
-        const mineBefore = previous.some((c) => c.athleteId === id)
+        let items: Record<string, Shared> | undefined = known?.items
         if (!items && legacy) {
           if (legacy.seen[id] === head.updated_at) items = sharedDocument(remote)
           else if (legacy.base[id] !== undefined && legacy.base[id] === this.legacyPrint(athlete)) items = sharedDocument(mine)
-        } else if (items && known!.revision !== content.revision && head.device_id === this.device && !mineBefore) {
-          // Selbst geschrieben, nur die Antwort ging verloren. Mit wechselnder
-          // Regel kennt dieses Gerät die gesundheitsnahen Angaben dort nicht.
-          items = sharedDocument(reread ? athleteWithoutSensitive(remote) : remote)
         }
+        // Selbst gesendet, nur die Antwort ging verloren: gemeinsam ist, was davon dort steht.
+        const sent = base.sent[id]?.document
+        if (sent) items = learnedDocument(remote, items, sent, known !== undefined && known.revision !== content.revision)
+        if (known?.revision !== content.revision) this.settle(id)
         const merged = mergeDocuments(mine, remote, items, { trustAbsence: head.schema_version < 51 && items !== undefined })
-        conflicts.push(...merged.conflicts)
         let local = adoptRemote(athlete, merged.local, this.withSensitive)
         if (this.rule === 'strip') local = adoptRemote(withoutMarked(theirs, athlete), local, false)
         next = { ...local, diary: athlete.diary, workouts: athlete.workouts, decisions: athlete.decisions, meals: athlete.meals, activities: athlete.activities, health: athlete.health, peakWeeks: athlete.peakWeeks }
         if (sameDocument(stripSeries(next), stripSeries(athlete))) next = athlete
-        else this.pulled += 1
         // Beim Zurückhalten geht mit, was dort schon steht; beim Räumen gerade nicht.
         const document = this.rule === 'hold' ? this.toDocument(keepHidden(theirs, merged.server)) : this.documentOf(merged.server)
-        const print = fingerprint(this.documentOf(next))
         const differs = !sameDocument(document, content.document) || head.schema_version < CURRENT_SCHEMA_VERSION
+        // Fangnetz: Was hier entstanden ist und niemand mehr lesen könnte, wird weder gespeichert noch gesendet.
+        if ((next !== athlete && !parseAthlete(stripSeries(next))) || (differs && !parseAthlete(document))) {
+          leave()
+          continue
+        }
+        conflicts.push(...merged.conflicts)
+        if (next !== athlete) this.pulled += 1
+        const print = fingerprint(this.documentOf(next))
         base.documents[id] = { revision: content.revision, items: merged.base, mine: differs ? '' : print, sensitive: this.withSensitive }
-        if (differs) documents.push({ id, document, expected: content.revision, revive: false, items: withOpen(sharedDocument(this.shape(merged.server)), merged.server, merged.conflicts), mine: print })
+        const from = this.rule === 'hold' && !sameDocument(this.toDocument(theirs), this.documentOf(theirs)) ? originOf(content.device_id) : undefined
+        if (differs) documents.push({ id, document, from, expected: content.revision, revive: false, items: withOpen(sharedDocument(this.shape(merged.server)), merged.server, merged.conflicts), mine: print })
       } else {
         // Nichts gelesen, weil sich nichts geändert hatte. Hat sich INZWISCHEN
         // hier etwas geändert, ist es im nächsten Lauf dran.
@@ -937,16 +1079,26 @@ class Run {
         const known = base.documents[id]
         const { rows } = rowsOf(id)
         const upTo = known?.confirmed ?? known?.revision
-        const documentSeen = known ? head.revision <= upTo! || head.device_id === this.device : legacy?.seen[id] === head.updated_at
+        // Wer es dort geschrieben hat, sagt nichts: gekannt ist, was so im gemeinsamen Stand steht oder von hier gesendet wurde.
+        const sent = base.sent[id]
+        const document = contents.get(id)
+        const theirs = document && known && head.revision > upTo! ? readRemote(document.document, head.schema_version) : null
+        const documentSeen = known
+          ? head.revision <= upTo! || (theirs !== null && changedInDocument(this.shape(theirs), (sent?.document && learnedDocument(this.shape(theirs), known.items, sent.document, known.revision !== head.revision)) ?? known.items).length === 0)
+          : legacy?.seen[id] === head.updated_at
+        const read = new Map(this.readRows(id, rows).rows.map((r) => [`${r.area}/${r.id}`, r]))
         const rowsSeen = rows.every((r) => {
           if (known?.confirmed != null) return r.revision <= known.confirmed
-          if (known) return base.series[id]?.[`${AREA_OF[r.kind]}/${r.entry_id}`]?.[0] === r.revision || r.device_id === this.device || r.deleted_at != null
+          const key = `${AREA_OF[r.kind]}/${r.entry_id}`
+          if (known) return base.series[id]?.[key]?.[0] === r.revision || r.deleted_at != null || (read.get(key)?.value != null && isShared(AREA_OF[r.kind], read.get(key)!.value!, sent?.series?.[key]))
           return legacy?.seriesSyncedAt != null && r.updated_at <= legacy.seriesSyncedAt
         })
-        if (documentSeen && rowsSeen) tombstones.push({ id, at: pending[id], expected: head.revision })
+        const health = input.health.get(id) ?? NOTHING
+        const healthKnown = health.unknown === '' || health.unknown === known?.confirmedHealth
+        if (documentSeen && rowsSeen && healthKnown) tombstones.push({ id, at: pending[id], expected: head.revision, health: known?.confirmedHealth })
         else {
           const name = (contents.get(id)?.document as { name?: unknown } | undefined)?.name
-          conflicts.push({ athleteId: id, area: 'person', id, fields: [], theirs: { id, name: typeof name === 'string' ? name : '' }, mineGone: true, markN: 0, revision: Math.max(head.revision, ...rows.map((r) => r.revision)) })
+          conflicts.push({ athleteId: id, area: 'person', id, fields: [], theirs: { id, name: typeof name === 'string' ? name : '' }, mineGone: true, markN: 0, revision: Math.max(head.revision, ...rows.map((r) => r.revision)), health: health.unknown })
         }
         continue
       }
@@ -1007,27 +1159,51 @@ class Run {
     athletes.push(...kept.filter((k) => !store.athletes.some((a) => a.id === k.id)))
     // Ein Bestand ohne Athleten ist nicht darstellbar: dann ein leerer.
     if (athletes.length === 0) athletes = [emptyAthlete()]
-    if (changed || deletions !== stored.deletions || athletes.length !== store.athletes.length) {
+    const stores = changed || deletions !== stored.deletions || athletes.length !== store.athletes.length
+    const sends = documents.length > 0 || tombstones.length > 0 || series.size > 0 || embedded.size > 0
+    if ((stores || sends) && !state.halfway) writeSyncState({ ...readSyncState(), halfway: true })
+    base.conflicts = conflicts
+    for (const id of Object.keys(base.sent)) if (!base.documents[id] && !kept.some((a) => a.id === id)) delete base.sent[id]
+    for (const d of documents) (base.sent[d.id] ??= {}).document = d.items
+    for (const [id, pushes] of series) {
+      const sent = ((base.sent[id] ??= {}).series ??= {})
+      for (const p of pushes) if (!p.value || p.shared != null) sent[`${p.area}/${p.id}`] = p.value ? p.shared! : GONE
+    }
+    this.readTo = input.delta.reduce((max, r) => Math.max(max, r.revision), Math.max(input.revision, base.cursor ?? 0))
+    if (partial) base.cursor = null
+    else if (base.cursor != null || !repeat) base.cursor = this.readTo
+    if (stores) {
       const activeAthleteId = athletes.some((a) => a.id === store.activeAthleteId) ? store.activeAthleteId : nextActive(athletes, store.role)
       // Nicht dauerhaft gespeichert (Speicher voll): dann darf der gemeinsame
       // Stand nicht behaupten, dieses Gerät habe die neuen Einträge.
-      if (!this.target.write({ ...store, athletes, activeAthleteId, deletions })) {
-        this.target.write(stored)
-        throw new StorageFull()
+      announceSyncBase(base, { athletes, deletions })
+      const put = () => this.target.write({ ...store, athletes, activeAthleteId, deletions })
+      if (!put()) {
+        // Vielleicht fehlt der Platz nur, weil der Vermerk ihn braucht: Er hilft, nötig ist er nicht.
+        dropAnnounced()
+        if (!put()) {
+          this.target.write(stored)
+          throw new StorageFull()
+        }
       }
       if (arrived) dropLeftMarks(this.me, athletes.map((a) => a.id))
     }
     const written = this.target.read()
 
-    base.conflicts = conflicts
-    if (base.cursor != null || !repeat) base.cursor = input.delta.reduce((max, r) => Math.max(max, r.revision), Math.max(input.revision, base.cursor ?? 0))
-    if (!writeSyncBase(base)) {
+    let fits = writeSyncBase(base)
+    if (!fits) {
+      dropAnnounced()
+      // Reicht der Platz nur ohne den Vermerk, was unterwegs ist, dann ohne: auch er hilft nur.
+      fits = writeSyncBase(base) || writeSyncBase({ ...base, sent: {} })
+    }
+    if (!fits) {
       // Und umgekehrt: ohne gemeinsamen Stand gälte das Geholte als hier entstanden.
       if (written !== stored) this.target.write(stored)
       throw new StorageFull()
     }
+    if (stores) dropAnnounced()
     this.unsure = false
-    writeSyncState({ ...readSyncState(), pool: this.uid, deleted: { ...adopted, ...stillPending(readSyncState().deleted, state.deleted, pending) }, conflicts: this.counts().conflicts })
+    writeSyncState({ ...readSyncState(), pool: this.uid, deleted: { ...adopted, ...stillPending(readSyncState().deleted, state.deleted, pending) }, conflicts: this.counts().conflicts, halfway: sends })
     return { documents, tombstones, series, embedded, leaving, repeat }
   }
 
@@ -1039,7 +1215,7 @@ class Run {
    * Grabstein eines früher gelöschten —, bekommt der hiesige eine neue Kennung.
    * Sonst flössen die Messwerte zweier Menschen zusammen.
    */
-  private separate(store: StoredData, heads: Map<string, DocumentHead>, contents: Map<string, { document: unknown }>, legacy: LegacyState | null): StoredData {
+  private separate(store: StoredData, heads: Map<string, DocumentHead>, contents: Map<string, DocumentRow>, legacy: LegacyState | null): StoredData {
     const renamed = new Map<string, string>()
     for (const a of store.athletes) {
       const head = heads.get(a.id)
@@ -1054,7 +1230,7 @@ class Run {
       ...store,
       activeAthleteId: of(store.activeAthleteId),
       athletes: store.athletes.map((a) => (renamed.has(a.id) ? { ...a, id: of(a.id) } : a)),
-      testDays: store.testDays.map((d) => ({ ...d, athleteIds: d.athleteIds.map(of), absentIds: d.absentIds.map(of), skipped: d.skipped.map((x) => ({ ...x, athleteId: of(x.athleteId) })) })),
+      testDays: store.testDays.map((d) => withIds(d, of)),
     }
   }
 
@@ -1065,12 +1241,20 @@ class Run {
     const { base, supabase, uid } = this
     let clean = true
     const missed = new Set<string>()
+    this.tried.clear()
 
     for (const t of plan.tombstones) {
+      // Der Grabstein leert auch die Zeilen, und seine Bedingung gilt nur dem Dokument: unmittelbar davor noch einmal
+      // nachsehen, ob inzwischen jemand etwas eingetragen hat. Dann fragt der nächste Durchgang.
+      const health = await this.healthOf(t.id)
+      if ((await this.rowsAfter(this.readTo, [t.id])).some((r) => !r.deleted_at) || (health.unknown !== '' && health.unknown !== t.health)) {
+        clean = false
+        continue
+      }
       this.check()
       const { data, error } = await supabase
         .from('athlete_documents')
-        .update({ deleted_at: t.at, device_id: this.device })
+        .update({ deleted_at: t.at, device_id: deletedBy(this.device, this.readTo, health.upTo) })
         .eq('owner_id', uid)
         .eq('athlete_id', t.id)
         .eq('revision', t.expected)
@@ -1094,7 +1278,8 @@ class Run {
 
     for (const d of plan.documents) {
       this.check()
-      const payload = { owner_id: uid, athlete_id: d.id, schema_version: CURRENT_SCHEMA_VERSION, document: d.document, device_id: this.device, ...(d.revive ? { deleted_at: null } : {}) }
+      this.tried.add(d.id)
+      const payload = { owner_id: uid, athlete_id: d.id, schema_version: CURRENT_SCHEMA_VERSION, document: d.document, device_id: writtenBy(this.device, d.from), ...(d.revive ? { deleted_at: null } : {}) }
       const table = supabase.from('athlete_documents')
       /*
        * Vergleich-und-Setze: die Bedingung «Revision wie gesehen» steht IN der
@@ -1109,6 +1294,7 @@ class Run {
       // Ein Doppelschlüssel heisst: ein anderes Gerät war schneller. Jeder
       // andere Fehler (Netz, Server) ist ein Abbruch.
       if (error && (error as { code?: string }).code !== '23505') throw new Interrupted()
+      this.settle(d.id)
       if (error || !data) {
         clean = false
         missed.add(d.id)
@@ -1121,7 +1307,11 @@ class Run {
 
     for (const [athleteId, pushes] of plan.series) {
       // Ohne Dokument keine Zeilen: ein zweites Gerät holte einen Athleten ohne Profil.
-      if ((missed.has(athleteId) && !base.documents[athleteId]) || plan.embedded.has(athleteId)) continue
+      if (plan.embedded.has(athleteId)) continue
+      if (missed.has(athleteId) && !base.documents[athleteId]) {
+        for (const p of pushes) this.settle(athleteId, `${p.area}/${p.id}`)
+        continue
+      }
       if (!(await this.pushSeries(athleteId, pushes))) clean = false
     }
     return clean
@@ -1135,18 +1325,17 @@ class Run {
    *           er nicht anfassen konnte, weil jemand entscheiden muss. Später
    *           Geschriebenes hat jemand mit gültiger Einwilligung eingetragen.
    *   'mine'  Nachzügler: ein anderes Gerät hat schon geräumt, während dieses
-   *           noch mit Einwilligung schrieb. Nur, was zuletzt DIESES Gerät
-   *           geschrieben hat.
+   *           noch mit Einwilligung schrieb. Nur, was von DIESEM Gerät stammt,
+   *           auch wenn es seither ein anderes mitgenommen hat.
    */
   async sweep(what: 'all' | 'mine'): Promise<boolean> {
-    const upTo = this.base.cursor ?? Infinity
-    const due = (row: { device_id: string | null; revision: number; deleted_at: string | null }) => !row.deleted_at && (what === 'mine' ? row.device_id === this.device : Number(row.revision) <= upTo)
+    const upTo = this.readTo
+    const due = (row: { device_id: string | null; revision: number; deleted_at: string | null }) => !row.deleted_at && (what === 'mine' ? originOf(row.device_id) === this.device : Number(row.revision) <= upTo)
     let clean = true
-    const heads = (await this.heads()).filter(due)
-    const contents = await this.documents(heads.map((h) => h.athlete_id))
-    for (const { athlete_id: id, schema_version: version } of heads) {
-      const content = contents.get(id)
-      const athlete = content && readRemote(content.document, version)
+    const contents = await this.documents((await this.heads()).filter(due).map((h) => h.athlete_id))
+    for (const [id, content] of contents) {
+      if (!due(content)) continue
+      const athlete = readRemote(content.document, content.schema_version)
       if (!athlete) {
         // Unlesbar: ob dort etwas steht, weiss niemand.
         clean = false
@@ -1182,8 +1371,10 @@ class Run {
     const { base, supabase, uid } = this
     let clean = true
     const known = (base.series[athleteId] ??= {})
-    for (const batch of batches(this.rule === 'hold' ? await this.withHidden(athleteId, pushes, embedded) : pushes)) {
+    const out: (SeriesPush & { from?: string })[] = this.rule === 'hold' ? await this.withHidden(athleteId, pushes, embedded) : pushes
+    for (const batch of batches(out)) {
       this.check()
+      for (const p of batch) this.tried.add(`${athleteId}/${p.area}/${p.id}`)
       const { data, error } = await supabase.rpc('push_series', {
         p_owner: uid,
         p_rows: batch.map((p) => ({
@@ -1193,7 +1384,7 @@ class Run {
           deleted: p.value == null,
           ...(p.value ? { day: String(p.area === 'decisions' ? p.value.decidedOn : p.value.day), payload: p.value } : {}),
           expected: p.expected,
-          device_id: this.device,
+          device_id: writtenBy(this.device, p.from),
           schema_version: CURRENT_SCHEMA_VERSION,
         })),
       })
@@ -1201,9 +1392,18 @@ class Run {
       ;(data as { status: string; revision: number | null }[]).forEach((answer, i) => {
         const p = batch[i]
         const key = `${p.area}/${p.id}`
+        this.settle(athleteId, key)
         if (answer.status === 'ok' || answer.status === 'same') {
-          if (p.shared == null || answer.revision == null) delete known[key]
+          // Schon gelöscht, aber nicht in der Fassung, die hier bekannt war: das war jemand anders. Noch einmal lesen und vergleichen.
+          if (!p.value && answer.status === 'same' && answer.revision != null && answer.revision !== p.expected) {
+            clean = false
+            base.cursor = null
+          } else if (p.shared == null || answer.revision == null) delete known[key]
           else known[key] = [Number(answer.revision), p.shared]
+          // Eine offene Frage hält fest, was dort steht. Das ist ab jetzt dies: Verglichen mit der Fassung von vorher, fehlte
+          // darin, was eben dazukam — und mit der Antwort ginge es dort wieder weg, als hätte es jemand geleert.
+          const { theirs } = p
+          if (theirs) base.conflicts = base.conflicts.map((c) => (c.athleteId === athleteId && c.area === p.area && c.id === p.id ? { ...c, theirs, revision: Number(answer.revision) } : c))
           if (answer.status === 'ok') this.seriesPushed += 1
           return
         }
@@ -1226,7 +1426,7 @@ class Run {
    * wird gegen die gelesene Revision — ist sie nicht die erwartete, sagt der
    * Server Nein und der Lauf beginnt von vorn.
    */
-  private async withHidden(athleteId: string, pushes: SeriesPush[], embedded: StoredAthlete | undefined): Promise<SeriesPush[]> {
+  private async withHidden(athleteId: string, pushes: SeriesPush[], embedded: StoredAthlete | undefined): Promise<(SeriesPush & { from?: string })[]> {
     const ids = pushes.filter((p) => hides(p.area)).map((p) => p.id)
     if (ids.length === 0) return pushes
     const there = new Map<string, RawRow>()
@@ -1256,10 +1456,11 @@ class Run {
       if (raw && expected !== row!.revision) return p
       raw ??= embedded && entriesOf(embedded, p.area).get(p.id)
       if (!raw) return p
-      if (p.area === 'decisions') return p.value ? { ...p, value: withPrivateDecision(p.value as unknown as Decision, raw as unknown as Decision) as unknown as Entry } : p
+      const from = row?.raw && canonicalJson(row.raw) !== canonicalJson(row.value) ? row.from : undefined
+      if (p.area === 'decisions') return p.value ? { ...p, from, value: withPrivateDecision(p.value as unknown as Decision, raw as unknown as Decision) as unknown as Entry } : p
       const hidden = raw as unknown as StoredAthlete['diary'][number]
       const value = p.value ? withPrivateDiary(p.value as unknown as typeof hidden, hidden) : row?.raw ? privateDiary(hidden) : null
-      return { ...p, value: value as unknown as Entry | null, expected, shared: p.value && !showsNothing('diary', p.value) ? p.shared : null }
+      return { ...p, from, value: value as unknown as Entry | null, expected, shared: p.value && !showsNothing('diary', p.value) ? p.shared : null }
     })
   }
 
@@ -1274,7 +1475,7 @@ class Run {
       const area = AREA_OF[r.kind]
       if (!area) continue
       const revision = Number(r.revision)
-      if (r.deleted_at) out.push({ area, id: r.entry_id, revision, value: null, own: r.device_id === this.device })
+      if (r.deleted_at) out.push({ area, id: r.entry_id, revision, value: null, ...(r.day ? { day: r.day } : {}), own: writerOf(r.device_id) === this.device })
       else if (r.schema_version > CURRENT_SCHEMA_VERSION) {
         held.add(`${area}/${r.entry_id}`)
         this.newer = true
@@ -1291,7 +1492,7 @@ class Run {
       for (const r of group) {
         const area = AREA_OF[r.kind]
         const value = athlete && entriesOf(athlete, area).get(r.entry_id)
-        if (value) out.push({ area, id: r.entry_id, revision: Number(r.revision), value: this.shapeEntry(area, value), own: r.device_id === this.device, ...(hides(area) && !this.withSensitive ? { raw: value } : {}) })
+        if (value) out.push({ area, id: r.entry_id, revision: Number(r.revision), value: this.shapeEntry(area, value), own: writerOf(r.device_id) === this.device, ...(hides(area) && !this.withSensitive ? { raw: value, from: originOf(r.device_id) } : {}) })
         else {
           held.add(`${area}/${r.entry_id}`)
           this.unreadable = true
@@ -1324,28 +1525,66 @@ class Run {
    * Ein letztes Mal nach der Uhr — nur um zu erkennen, welche Seite seit dem
    * letzten alten Abgleich NICHT geändert hat. Haben beide, entscheidet auch
    * hier ein Mensch.
+   *
+   * Die ausgelieferte Fassung (ohne `seriesPushedAt`) hat nicht hinterlassen, was sie kannte: Ihr Lesestand liegt auch
+   * hinter Zeilen, die ein anderes Gerät mitten in ihren Lauf schrieb und die sie nie geholt hat. Belegt ist dort nur,
+   * was sie selbst zuletzt schrieb. Alles andere, das verschieden ist, wird gefragt.
    */
-  private legacySeries(own: StoredAthlete, raw: SeriesRow[], read: ReadRow[], legacy: LegacyState): SeriesBase {
+  private legacySeries(own: StoredAthlete, raw: SeriesRow[], read: ReadRow[], legacy: LegacyState, lastSyncedAt: string | null): SeriesBase {
     const stamps = new Map(raw.map((r) => [`${AREA_OF[r.kind]}/${r.entry_id}`, r.updated_at]))
     const marked = new Set(legacy.deletedEntries.map((e) => `${AREA_OF[e.kind]}/${e.entry_id}`))
     const out: SeriesBase = {}
     const shaped = this.shape(own)
+    // Beides die Uhr dieses Geräts. Was während des letzten Laufs eingetragen wurde, kann er schon ausgelassen haben.
+    const untouchedSince = lastSyncedAt ? new Date(Date.parse(lastSyncedAt) - LEGACY_RUN_MS).toISOString() : ''
     for (const row of read) {
       const key = `${row.area}/${row.id}`
       const mine = entriesOf(shaped, row.area).get(row.id)
       const hereSame = mine && legacy.seriesPushedAt != null && String(mine.updatedAt ?? '') <= legacy.seriesPushedAt
       const thereSame = legacy.seriesSyncedAt != null && (stamps.get(key) ?? '') <= legacy.seriesSyncedAt
       // Die Revision -1 gibt es nicht: die Zeile gilt damit als neu gelesen.
+      const told = legacy.seriesPushedAt != null || marked.has(key) || row.own
       if (hereSame) out[key] = [-1, sharedOf(row.area, mine)]
-      else if (thereSame && row.value && (mine || marked.has(key))) out[key] = [-1, sharedOf(row.area, row.value)]
+      else if (thereSame && row.value && told && (mine || marked.has(key))) out[key] = [-1, sharedOf(row.area, row.value)]
+      else if (mine && row.value && !told) out[key] = [-1, sharedAsFarAsKnown(row.area, mine, row.value, !thereSame && String(mine.updatedAt ?? '') < untouchedSince)]
     }
     return out
   }
 }
 
+/*
+ * Wer eine Zeile schreibt, ohne ihre gesundheitsnahen Angaben senden zu dürfen, gibt sie unverändert mit zurück. Damit stammen
+ * sie nicht von ihm. Bei der Gerätekennung steht dann auch, von wem (`Schreiber<Herkunft`): Sonst fände dieses Gerät nach einem
+ * Widerruf nicht mehr, was von ihm dort liegt.
+ */
+const writtenBy = (device: string, from?: string): string => (from && from !== device ? `${device}<${from}` : device)
+const writerOf = (by: string | null): string => (by ?? '').split('<')[0]
+const originOf = (by: string | null): string => (by ?? '').split('<').at(-1)!
+
+/*
+ * Ein Grabstein sagt, bis zu welcher Revision die löschende Seite gelesen hatte,
+ * und bis zu welchem Zeitpunkt sie die verschlüsselten Zeilen kannte.
+ * Zwischen ihrem letzten Lesen und dem Grabstein liegt eine Anfrage; trägt ein
+ * anderes Gerät genau dann etwas ein, leert der Server auch das. Jenes Gerät hat
+ * es noch und fragt — wissen kann es das nur von hier. Der Vermerk steht bei der
+ * Gerätekennung, weil der Server das Dokument eines Grabsteins leert.
+ */
+const deletedBy = (device: string, readTo: number, health: string): string => (Number.isFinite(readTo) ? `${device}#${readTo}#${health}` : device)
+/** `null`: eine ältere App hat gelöscht, sie sagt es nicht. */
+function knownAtDeletion(by: string): { revision: number; health: string } | null {
+  const [, revision, health = ''] = by.split('#')
+  return revision ? { revision: Number(revision), health } : null
+}
+/** Wann an diesem Athleten zuletzt etwas eingetragen wurde (Geräteuhr); reicht, wo es nichts Genaueres gibt. */
+function newestEntry(athlete: StoredAthlete): string {
+  return [...SERIES_AREAS, ...LOCAL_AREAS].flatMap((area) => listOf(athlete, area).map((e) => String(e.updatedAt ?? e.createdAt ?? ''))).reduce((a, b) => (a > b ? a : b), '')
+}
+
 /** Eine gelesene Zeile; ohne Einwilligung in {@link HIDING} zusätzlich, wie sie wirklich dort steht. */
 interface RawRow extends ReadRow {
   raw?: Entry
+  /** Von welchem Gerät `raw` stammt. */
+  from?: string
 }
 
 /** Ein Stand vom Server ohne das, was auf diesem Gerät ausdrücklich gelöscht ist. */
@@ -1406,8 +1645,8 @@ function idGroups(ids: string[], most = 100): string[][] {
   return out
 }
 
-function batches(pushes: SeriesPush[]): SeriesPush[][] {
-  const out: SeriesPush[][] = []
+function batches<T extends SeriesPush>(pushes: T[]): T[][] {
+  const out: T[][] = []
   let chars = 0
   for (const p of pushes) {
     const size = p.value ? canonicalJson(p.value).length : 100
@@ -1467,7 +1706,7 @@ export function mineOf(store: StoredData, c: Conflict): Entry | undefined {
  * Netz möglich.
  */
 export async function resolveConflict(target: SyncTarget, conflict: Pick<Conflict, 'athleteId' | 'area' | 'id'>, choice: Choice): Promise<boolean> {
-  return withSyncLock(async () => decideConflict(target, conflict, choice))
+  return withSyncLock(() => asRun(async () => decideConflict(target, conflict, choice)))
 }
 
 function decideConflict(target: SyncTarget, which: Pick<Conflict, 'athleteId' | 'area' | 'id'>, choice: Choice): boolean {
@@ -1488,7 +1727,7 @@ function decideConflict(target: SyncTarget, which: Pick<Conflict, 'athleteId' | 
 
   if (c.area === 'person') {
     if (c.mineGone) {
-      if (choice === 'mine') base.documents[c.id] = { ...base.documents[c.id], revision: c.revision ?? 0, mine: '', items: {}, confirmed: c.revision ?? 0 }
+      if (choice === 'mine') base.documents[c.id] = { ...base.documents[c.id], revision: c.revision ?? 0, mine: '', items: {}, confirmed: c.revision ?? 0, confirmedHealth: c.health }
       else {
         const { [c.id]: _back, ...deleted } = readSyncState().deleted
         writeSyncState({ ...readSyncState(), deleted })
@@ -1521,8 +1760,9 @@ function decideConflict(target: SyncTarget, which: Pick<Conflict, 'athleteId' | 
   if (isSeries) {
     const series = (base.series[c.athleteId] ??= {})
     const known = series[key]
-    const shared = settleShared(c, known?.[1])
-    series[key] = [known?.[0] ?? c.revision ?? 0, shared ?? GONE]
+    // Steht unter dieser Kennung dort nichts, kam die Fassung unter einer anderen (`syncSeries.ts`): geschrieben wird diese erst noch.
+    if (!c.theirs) series[key] = [known?.[0] ?? c.revision ?? 0, GONE]
+    else if (known && known[1] !== GONE) series[key] = [known[0], standing(c.area, known[1], c.theirs)!]
   } else {
     const document = base.documents[c.athleteId]
     if (!document) return false
@@ -1562,5 +1802,7 @@ function decideConflict(target: SyncTarget, which: Pick<Conflict, 'athleteId' | 
     if (!base.documents[c.athleteId]?.sensitive) next = adoptRemote(athlete, next, false)
   } else if (!c.theirs) mark(false)
 
+  // Eine Antwort, nach der niemand den Athleten mehr lesen könnte, gilt nicht: die Frage bleibt stehen.
+  if (next !== athlete && !parseAthlete(next) && parseAthlete(athlete)) return false
   return finish({ ...store, athletes: store.athletes.map((a, i) => (i === index ? next : a)) })
 }

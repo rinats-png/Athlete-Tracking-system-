@@ -1,6 +1,6 @@
 import { getSupabase } from '@/lib/supabase/client'
 import { outgoing } from '@/lib/supabase/outgoing'
-import { storedUser } from '@/lib/supabase/session'
+import { setWithReserve, storedUser } from '@/lib/supabase/session'
 
 /**
  * Push auf diesem Gerät: was beim Start, beim Abmelden und für die Termine nötig
@@ -54,7 +54,7 @@ export function read<T>(key: string): T | null {
 
 export function write(key: string, value: Flag | Left | true | null): void {
   try {
-    if (value) localStorage.setItem(key, JSON.stringify(value))
+    if (value) setWithReserve(key, JSON.stringify(value))
     else localStorage.removeItem(key)
   } catch {
     /* ohne Speicher gilt Push als aus */

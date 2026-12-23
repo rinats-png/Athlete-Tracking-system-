@@ -8,9 +8,10 @@ import { blockWeek } from '@/domain/blockDays'
  * bibliothek §7).
  *
  * Grundsätze, die hier technisch durchgesetzt werden:
- *  - ±10/20/30 % ist ein Wunsch: er wählt, welche eine Stellgröße sich bewegt
- *    (Anstrengung, Sätze, Dauer), nie alle zugleich. Nur die Dauer wird mit
- *    der Prozentzahl gerechnet;
+ *  - ±10/20/30 ist ein WUNSCH: bei Übungen wählt er, welche eine Stellgröße
+ *    sich bewegt (Anstrengung oder Sätze), nie alle zugleich; nur die Dauer
+ *    (Ausdauerteile) wird mit der Prozentzahl gerechnet;
+ *  - KYDON schlägt von selbst nie eine Steigerung vor, nur eine Rücknahme;
  *  - jede neue Dosis bleibt in den Grenzen der Methodenregel der Position —
  *    was die Grenze sprengen würde, bleibt unverändert;
  *  - nur künftige, nicht erledigte Einheiten; Entlastungswochen bleiben;
@@ -30,7 +31,7 @@ export interface FeedbackReview {
   /** Frühester Review: ≥ 3 Tage seit Start und ≥ 2 Rückmeldungen in den letzten 14 Tagen. */
   eligible: boolean
   reason: 'too_early' | 'too_few' | 'fits' | 'too_easy' | 'too_easy_held' | 'too_hard' | 'pain'
-  /** Vorgeschlagene Richtung; `null`, wenn es nichts vorzuschlagen gibt. */
+  /** Vorgeschlagene Rücknahme; `null`, wenn es nichts vorzuschlagen gibt. */
   suggestedPct: IntentPct | null
   feedbackCount: number
   mean: number | null
@@ -49,6 +50,7 @@ export const painRecently = (blocks: StoredTrainingBlock[], today: string): bool
  * Schmerz», und es wird keine Steigerung vorgeschlagen (KYDON-Regel, nicht
  * wissenschaftlich geprüft).
  */
+// Stufen, 3 Tage, 2 Rückmeldungen, 14 Tage, Mittel 2 und 4: Festlegungen von KYDON ohne Studienbeleg.
 export function reviewFeedback(block: StoredTrainingBlock, today: string, painKnown = true, blocks: StoredTrainingBlock[] = [block]): FeedbackReview {
   const recent = block.completions.filter((c) => dayNum(today) - dayNum(c.day) <= 14 && dayNum(c.day) <= dayNum(today))
   const rated = recent.filter((c) => c.feedback != null)
@@ -58,7 +60,8 @@ export function reviewFeedback(block: StoredTrainingBlock, today: string, painKn
   if (recent.some((c) => c.pain) || painRecently(blocks, today)) return { ...base, eligible: true, reason: 'pain', suggestedPct: -10 }
   if (rated.length < 2 || mean == null) return { ...base, eligible: false, reason: 'too_few', suggestedPct: null }
   if (mean <= 2 && !painKnown) return { ...base, eligible: true, reason: 'too_easy_held', suggestedPct: null }
-  if (mean <= 2) return { ...base, eligible: true, reason: 'too_easy', suggestedPct: 10 }
+  // Kein automatischer Vorschlag zu mehr Belastung ohne Quelle (CLAUDE.md, Regel 11).
+  if (mean <= 2) return { ...base, eligible: true, reason: 'too_easy', suggestedPct: null }
   if (mean >= 4) return { ...base, eligible: true, reason: 'too_hard', suggestedPct: -10 }
   return { ...base, eligible: true, reason: 'fits', suggestedPct: null }
 }

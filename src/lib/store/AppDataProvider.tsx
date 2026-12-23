@@ -5,7 +5,7 @@ import { isEstimatedMax } from '@/domain/protocolMatch'
 import { coachTarget, ownProfileOf, type Area } from '@/domain/accountAreas'
 import { isOwnProfile } from '@/domain/athleteName'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { backupNow, backupOwner, backupOwnerStale, clearBackup, clearBackupNewer, clearRestorePoints, dropPendingBackup, dropRestorePoint, dropSnapshot, isBackupNewer, lastRestorePoint, markBackupNewer, recoverFromBackup, scheduleBackup, writeRestorePoint } from './backup'
+import { backupNow, backupOwner, backupOwnerStale, clearBackup, clearBackupNewer, clearRestorePoints, dropPendingBackup, dropRestorePoint, dropSnapshot, isBackupFromNewerVersion, isBackupNewer, lastRestorePoint, onBackupNewer, recoverFromBackup, scheduleBackup, writeRestorePoint } from './backup'
 import { backupReminder, type BackupReminder } from '@/domain/backupReminder'
 import { isUntouched } from './placeholder'
 import { deriveMetrics, primaryValue } from '@/lib/metrics/derive'
@@ -21,6 +21,7 @@ import {
   bodyWeightAt,
   clearData,
   isWriteLocked,
+  lockWrites,
   emptyData,
   exportData,
   loadData,
@@ -69,13 +70,14 @@ import { completionResultFields } from '@/domain/workoutResult'
 import { applySubstitution } from '@/domain/adaptation'
 import { catalogKeyOf } from '@/domain/catalogKey'
 import { diarySessionAfterSave } from '@/domain/workoutDiary'
+import { attemptsAfterEdit } from '@/domain/assessment'
 import { crossIssues, hasErrors, valueIssues } from '@/domain/validation'
 import { AUDIT_LIMIT, emptyAthlete, type DiaryOptionalField } from './schema'
 import { isRepeatSave } from '@/domain/kiosk'
 import { isEmptyEntry } from '@/domain/diary'
 import { changeHealth, withdrawalsOf, withoutHeld } from '@/domain/healthConsent'
 import { keepMemory } from '@/lib/supabase/healthMemory'
-import { noteMissingDropped } from '@/lib/supabase/healthMissing'
+import { noteMissingDropped, type MissingEntry } from '@/lib/supabase/healthMissing'
 import { noteHealthChange } from '@/lib/supabase/retractionQueue'
 import { cleanBounds, type OwnBounds } from '@/domain/ownBounds'
 import { cleanMaxAgeSettings, type MaxAgeSettings } from '@/domain/testMaxAge'
@@ -88,12 +90,13 @@ import { storedUser } from '@/lib/supabase/session'
 import { dropUnsent, forgetUnsent, setAside } from './unsent'
 import { handOverActiveWorkout, readActiveWorkout, workoutPerson, writeActiveWorkout } from '@/lib/activeWorkout'
 import { loadKeep, useForeignStore, withoutPrivate, type Foreign, type Refused } from './foreignStore'
-import { NOBODY, aimedStore, begunFor, decided, departed, handedBack, heirOf, shownStore, splitGone, withPerson, type Gone } from '@/domain/goneAthletes'
+import { NOBODY, aimedStore, begunFor, decided, departed, handedBack, heirOf, ownValues, shownStore, splitGone, withIds, withPerson, type Gone } from '@/domain/goneAthletes'
 import { recallGone, rememberGone } from './goneMemory'
 import type { SyncTarget } from '@/lib/supabase/sync'
 import { markEntriesGone, mergeHealth, type IncomingHealth } from '@/lib/health/sync'
 import { FOCUS_HARD_LIMIT } from '@/domain/trainingFocus'
 import { withTracking } from './trackedActions'
+import { isWindowOutdated } from '@/lib/pwaUpdate'
 import type {
   AttemptSelection,
   LoadReport,
@@ -295,7 +298,7 @@ export interface AppDataValue {
   /** Verschluesselte Datensaetze vom Server einarbeiten (S5). Gibt zurueck, wie viele wirkten. */
   mergeHealthRecords: (athleteId: string, incoming: IncomingHealth[]) => number
   /** Was hier fehlt und im Konto noch liegt, endgültig löschen (`supabase/healthMissing.ts`). */
-  dropMissingEntries: (entryIds: string[]) => void
+  dropMissingEntries: (entries: MissingEntry[]) => void
   /** Einwilligung eines Athleten setzen. */
   setConsent: (id: string, consent: StoredAthlete['consent']) => void
   /** Archiviert statt gelöscht — Messwerte gehen nie verloren. */
@@ -433,6 +436,10 @@ export interface AppDataValue {
   undoRestore: () => Promise<{ undone: number; kept: number } | null>
   /** Meldet, ob der letzte Schreibvorgang gescheitert ist. */
   storageBlocked: boolean
+  /** Ein anderes Fenster hat den Bestand mit einer neueren Fassung angehoben: hier wird nichts mehr gespeichert (OutdatedWindow). */
+  overtaken: boolean
+  /** Dasselbe sofort, auch wenn das Speicherereignis noch aussteht. */
+  isOvertaken: () => boolean
   /** Ob und warum eine Sicherung fällig ist (§32). */
   backupDue: BackupReminder
   /** Der Export ist erfolgt — Grundlage der nächsten Erinnerung. */
@@ -539,6 +546,8 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
    * NUR IN EINEN LEEREN BESTAND. Steht schon etwas da — auch ohne ein einziges
    * Ergebnis —, gehört es jemandem und bleibt.
    */
+  /** Der Speichertext vor dem Laden: Das schreibt einen älteren Bestand schon um. */
+  const [startRaw] = useState(readRaw)
   const [initial] = useState(() => loadData())
   const [seeding] = useState(() => mode === 'demo' && isUntouched(initial.data))
   const [stored, setStore] = useState<StoredData>(() => (!demo ? initial.data : seeding ? demo.buildDemoData() : demo.repairDemoTexts(initial.data)))
@@ -548,6 +557,8 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
    * neuere Fassung, gilt die Sperre auch hier — und die Meldung dazu (R11.6).
    */
   const [loadReport, setLoadReport] = useState(initial.report)
+  const [overtaken, setOvertaken] = useState(false)
+  const overtakenRef = useRef(false)
   /**
    * Der jeweils letzte geschriebene Stand, synchron.
    *
@@ -574,16 +585,21 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
     goneRef.current = next
     setGoneState(next)
   }, [mode])
-  useEffect(() => {
-    if (goneRef.current.people.length > 0) void loadKeep().catch(() => undefined)
-  }, [])
-  /** Der leere Platzhalter ist jemandem gewichen: die laufende Einheit ist ihre, oder es ist noch offen, wem sie gehört. */
+  /**
+   * Die laufende Einheit zieht mit: Ist der leere Platzhalter jemandem gewichen, ist sie ihre, oder es ist noch offen, wem
+   * sie gehört. Und mit der Person, der der Abgleich eine neue Kennung gab.
+   */
   const followPlaceholder = useCallback(() => {
-    const { yielded } = goneRef.current
-    const run = yielded ? readActiveWorkout() : null
-    const next = run && claimedWorkout(run, yielded!.from, yielded!.to)
+    const { yielded, renamed } = goneRef.current
+    const moves: [string, string | null][] = [...(yielded ? [[yielded.from, yielded.to] as [string, string | null]] : []), ...Object.entries(renamed)]
+    const run = moves.length > 0 ? readActiveWorkout() : null
+    const next = run && moves.reduce((w, [from, to]) => claimedWorkout(w, from, to), run)
     if (next !== run) writeActiveWorkout(next)
   }, [])
+  useEffect(() => {
+    if (goneRef.current.people.length > 0) void loadKeep().catch(() => undefined)
+    followPlaceholder()
+  }, [followPlaceholder])
   /** Jemand hat entschieden, für wen es weitergeht. Was noch offen ist, bleibt zuordenbar. */
   const settle = useCallback(() => {
     setRefusedGone(null)
@@ -617,6 +633,20 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
     return ok
   }, [])
 
+  const adoptData = useCallback((stand: StoredData) => {
+    const activeId = goneRef.current.shown ?? storeRef.current.activeAthleteId
+    const theirs = ownArea.current() ? { ...stand, role: storeRef.current.role } : stand
+    const has = (id: string) => theirs.athletes.some((a) => a.id === id)
+    let data = has(activeId) ? { ...theirs, activeAthleteId: activeId } : theirs
+    const next = departed(goneRef.current, storeRef.current, data)
+    // Hat, wen dieser Reiter zeigt, nur eine neue Kennung, zeigt er sie weiter.
+    if (next.renamed[activeId]) data = { ...data, activeAthleteId: next.renamed[activeId] }
+    setGone(next)
+    followPlaceholder()
+    storeRef.current = data
+    setStore(data)
+  }, [setGone, followPlaceholder])
+
   /**
    * Den von einem anderen Tab geschriebenen Stand übernehmen (R11.6). Der
    * aktive Athlet bleibt der dieses Tabs: eine Messung darf nicht bei der
@@ -643,6 +673,8 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
     // Derselbe Weg wie beim Start: Migration, Prüfung, Quarantäne — und
     // die Schreibsperre, falls der andere Tab eine neuere Fassung ist.
     const outcome = loadData()
+    overtakenRef.current = outcome.locked
+    setOvertaken(outcome.locked)
     if (outcome.locked) {
       setLoadReport(outcome.report)
       return
@@ -650,14 +682,19 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
     // Unlesbares nicht übernehmen — und nichts darüberschreiben, was dieser
     // Tab nicht gelesen hat: lieber der eigene, bekannte Stand.
     if (outcome.absent || outcome.unavailable) return
-    const activeId = goneRef.current.shown ?? storeRef.current.activeAthleteId
-    const theirs = ownArea.current() ? { ...outcome.data, role: storeRef.current.role } : outcome.data
-    const data = theirs.athletes.some((a) => a.id === activeId) ? { ...theirs, activeAthleteId: activeId } : theirs
-    setGone(departed(goneRef.current, storeRef.current, data))
-    followPlaceholder()
-    storeRef.current = data
-    setStore(data)
-  }, [setGone, foreignNow, followPlaceholder])
+    adoptData(outcome.data)
+  }, [setGone, foreignNow, adoptData])
+
+  /** Dieselbe Sperre, wenn die neuere Fassung bei vollem Speicher nur noch die Zweitschrift erreicht hat. */
+  const yieldToNewer = useCallback(async (): Promise<boolean> => {
+    if (!(await isBackupFromNewerVersion())) return false
+    lockWrites()
+    dropPendingBackup()
+    overtakenRef.current = true
+    setOvertaken(true)
+    setLoadReport((report) => ({ ...report, fromNewerVersion: true }))
+    return true
+  }, [])
 
   /**
    * Der Stand, auf dem ein Schreibvorgang aufbaut. Das `storage`-Ereignis
@@ -669,6 +706,10 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
     return storeRef.current
   }, [adoptExternal])
 
+  const isOvertaken = useCallback(() => {
+    if (isWindowOutdated()) latest()
+    return overtakenRef.current
+  }, [latest])
   /** Der Stand, auf dem eine Handlung rechnet: auch mit denen, die es im Bestand nicht mehr gibt. */
   const everyone = useCallback(() => {
     const now = latest()
@@ -694,8 +735,9 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
     return begunFor(everyone(), who)
   }, [everyone, begunBy, setGone])
   /** Für wen eine laufende Einheit gespeichert wird: für den, mit dem sie begonnen hat. */
-  const traineeOf = useCallback((id: string | undefined): string => {
-    if (!id) return aimed().activeAthleteId
+  const traineeOf = useCallback((begunWith: string | undefined): string => {
+    if (!begunWith) return aimed().activeAthleteId
+    const id = goneRef.current.renamed[begunWith] ?? begunWith
     // Nach dem Neuladen ist von einer gelöschten Person nur noch die Kennung bekannt.
     if (!aimed().athletes.some((a) => a.id === id)) setGone(withPerson(goneRef.current, id))
     return id
@@ -720,14 +762,16 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
     if (initial.unavailable || (mode === 'demo' && !initial.absent)) return
     // Lag ein Eintrag vor, ist er die Wahrheit — auch ein leerer. Sonst
     // überschriebe eine alte Sicherung einen absichtlich geleerten Bestand.
-    // AUSNAHME: die Marke sagt, dass der localStorage zuletzt nicht mehr
-    // speichern konnte (Quote voll) und die Zweitschrift den neueren Stand
-    // trägt (backup.ts, R11.7). Ein Bestand aus einer neueren Fassung bleibt
-    // in jedem Fall unangetastet.
-    const newer = !initial.absent && !initial.locked && isBackupNewer()
-    if (!initial.absent && !newer) return
+    // AUSNAHME: der localStorage konnte zuletzt nicht mehr speichern (Quote
+    // voll), und die Zweitschrift trägt den neueren Stand (backup.ts, R11.7).
+    // Ein Bestand aus einer neueren Fassung bleibt in jedem Fall unangetastet.
+    if (!initial.absent && initial.locked) return
     let abgebrochen = false
-    recovering.current = recoverFromBackup().then((recovery) => {
+    recovering.current = (async () => {
+      if (!initial.absent && (await yieldToNewer())) return
+      const newer = !initial.absent && (await isBackupNewer(startRaw))
+      if (abgebrochen || (!initial.absent && !newer)) return
+      const recovery = await recoverFromBackup()
       if (abgebrochen) return
       if (!recovery) {
         if (newer) clearBackupNewer()
@@ -756,8 +800,12 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
       // vollen Quote war er das nicht — dort steht der Speicherhinweis.
       if (!newer) setRecoveredAt(recovery.savedAt)
       if (persist(recovery.data)) clearBackupNewer()
-      else if (!isWriteLocked()) setStorageBlocked(true)
-    })
+      else if (!isWriteLocked()) {
+        setStorageBlocked(true)
+        // Das Laden kann den Text im localStorage umgeschrieben haben: Der Vermerk muss den nennen, der jetzt dasteht.
+        void backupNow(recovery.data)
+      }
+    })()
     return () => {
       abgebrochen = true
     }
@@ -778,15 +826,25 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
     claimStore()
     const follow = () => {
       if (foreignNow() === 'window') return
-      // Hat sie den neueren Stand (Quote voll), liess sich hier nicht alles
-      // lesen oder ist der Bestand gerade gelöscht worden, darf dieser hier sie
-      // nicht ersetzen.
-      if (rejected > 0 || readSyncOwner() == null || isWriteLocked() || isBackupNewer() || !backupOwnerStale()) return
+      // Liess sich hier nicht alles lesen oder ist der Bestand gerade gelöscht
+      // worden, darf dieser hier sie nicht ersetzen. Hat sie den neueren Stand
+      // (Quote voll), lässt `backupOwner` sie stehen.
+      if (rejected > 0 || readSyncOwner() == null || isWriteLocked() || !backupOwnerStale()) return
       const now = latest()
       if (!isUntouched(now)) backupOwner(now)
     }
-    follow()
-    return onSyncStateChange(follow)
+    // Erst wenn feststeht, ob beim Start die Zweitschrift einspringt: Vorher überschriebe es sie womöglich.
+    let ended = false
+    let off: (() => void) | undefined
+    void recovering.current.catch(() => undefined).then(() => {
+      if (ended) return
+      follow()
+      off = onSyncStateChange(follow)
+    })
+    return () => {
+      ended = true
+      off?.()
+    }
   }, [mode, stored, rejected, latest, foreignNow])
   // Was widerrufen ist, geht auch aus den Kopien auf dem Gerät: beim Start und nach jedem weiteren Widerruf.
   const withdrawn = useMemo(() => stored.athletes.flatMap((a) => withdrawalsOf(a.health).map((w) => `${a.id}/${w}`)).join(), [stored])
@@ -827,8 +885,21 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
     return () => window.removeEventListener('storage', onStorage)
   }, [adoptExternal])
 
-  /** Zählt Schreibvorgänge, damit ein spät fertiger Rückfall keine veraltete Marke setzt. */
-  const writeGen = useRef(0)
+  /** Dasselbe, wenn der andere Tab nur noch in die Zweitschrift schreiben konnte (voller Speicher, backup.ts). */
+  useEffect(() => {
+    if (mode === 'demo') return
+    return onBackupNewer(() => {
+      const before = latest()
+      void (async () => {
+        if (await yieldToNewer()) return
+        if (foreignNow() === 'window' || isWriteLocked() || !(await isBackupNewer(readRaw()))) return
+        const recovery = await recoverFromBackup()
+        // Wurde hier in genau diesem Augenblick selbst etwas eingetragen, gilt das: zusammenführen kann das nur der Abgleich.
+        if (recovery && storeRef.current === before) adoptData(recovery.data)
+      })()
+    })
+  }, [mode, latest, foreignNow, adoptData, yieldToNewer])
+
   const commitStore = useCallback(
     (wanted: StoredData, options?: { plain: true; bare?: boolean }): boolean => {
       let next = handedBack(wanted)
@@ -873,16 +944,13 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
       // gespeichert (localStore.ts) — das ist kein voller Speicher, und die
       // Zweitschrift darf ihn ebenso wenig ersetzen.
       if (isWriteLocked()) return false
-      const gen = ++writeGen.current
       if (!persist(next)) {
         setStorageBlocked(true)
         // Der localStorage hält jetzt einen ÄLTEREN Stand. Die Zweitschrift
-        // wird sofort geschrieben und, sobald sie ihn hat, als neuer markiert —
+        // wird sofort geschrieben und trägt den Vermerk, dass sie neuer ist —
         // sonst ginge diese Eingabe beim nächsten Start verloren (backup.ts).
         if (mode !== 'demo') {
-          void backupNow(next).then((ok) => {
-            if (ok && gen === writeGen.current) markBackupNewer()
-          })
+          void backupNow(next)
         }
         return false
       }
@@ -1501,12 +1569,12 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
           ),
         })
       },
-      dropMissingEntries: (entryIds) => {
+      dropMissingEntries: (entries) => {
         const current = aimed()
         const before = current.athletes.find((a) => a.id === current.activeAthleteId)
         if (!before) return
-        commitStore({ ...current, athletes: current.athletes.map((a) => (a === before ? markEntriesGone(a, entryIds, new Date().toISOString()) : a)) })
-        if (mode !== 'demo' && accepts(before.id)) noteMissingDropped(before.id, entryIds)
+        if (mode !== 'demo' && accepts(before.id)) noteMissingDropped(before.id, entries)
+        commitStore({ ...current, athletes: current.athletes.map((a) => (a === before ? markEntriesGone(a, entries.map((m) => m.entryId), new Date().toISOString()) : a)) })
       },
       mergeHealthRecords: (athleteId, incoming) => {
         const current = latest()
@@ -1621,10 +1689,11 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
        * zieht der Zustand nicht nach — die Werte überschrieben einander.
        * Deshalb baut diese Aktion den gesamten Bestand in einem Zug.
        */
-      recordForGroup: (testSlug, performedAt, values, conditions, method = null) => {
+      recordForGroup: (testSlug, performedAt, begun, conditions, method = null) => {
         const test = getTest(testSlug)
         if (!test) return 0
         const source = aimed()
+        const values = ownValues(goneRef.current, begun)
         let written = 0
         const saved = new Set<string>()
         const athletes = source.athletes.map((athlete) => {
@@ -1697,9 +1766,10 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
         }
         return written
       },
-      recordKioskResult: (athleteId, testSlug, performedAt, res, conditions, method = null) => {
+      recordKioskResult: (begunWith, testSlug, performedAt, res, conditions, method = null) => {
         const test = getTest(testSlug)
         const source = aimed()
+        const athleteId = goneRef.current.renamed[begunWith] ?? begunWith
         const athlete = source.athletes.find((a) => a.id === athleteId)
         if (!test || !athlete || res.attempts.length === 0) return false
         if (Object.entries(res.values).some(([key, value]) => hasErrors(valueIssues(test, key, value)))) return false
@@ -1801,6 +1871,7 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
         const metrics = deriveMetrics(test, values, context)
         const next: StoredResult = {
           ...previous,
+          ...attemptsAfterEdit(previous, values),
           performedAt,
           values,
           metrics,
@@ -1836,8 +1907,9 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
         })
       },
       testDays: store.testDays,
-      saveTestDay: (day) => {
+      saveTestDay: (wanted) => {
         const current = aimed()
+        const day = withIds(wanted, (id) => goneRef.current.renamed[id] ?? id)
         const exists = current.testDays.some((d) => d.id === day.id)
         commitStore({
           ...current,
@@ -2011,8 +2083,10 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
         return { undone, kept }
       },
       storageBlocked,
+      overtaken,
+      isOvertaken,
     }),
-    [mode, data, stored, open, store, gone, refusedGone, settle, goOn, screenOpened, setGone, everyone, aimed, accepts, traineeOf, athletesView, active.id, active.focuses, shownHealth, initial.report, recordResult, commitAthlete, commitFocuses, commitStore, syncTarget, storageBlocked, loadReport, recoveredAt, foreign, refused, foreignNow, refuse, refusing, latest],
+    [mode, data, stored, open, store, gone, refusedGone, settle, goOn, screenOpened, setGone, everyone, aimed, accepts, traineeOf, athletesView, active.id, active.focuses, shownHealth, initial.report, recordResult, commitAthlete, commitFocuses, commitStore, syncTarget, storageBlocked, overtaken, isOvertaken, loadReport, recoveredAt, foreign, refused, foreignNow, refuse, refusing, latest],
   )
 
   // Die Zählung hängt an den Aktionen, nicht an den Bildschirmen — siehe

@@ -105,7 +105,8 @@ export function dayOf(data: unknown): string {
 }
 
 /** Diese Einträge sind gelöscht, auch wenn sie nicht in diesem Bestand liegen: der nächste Abgleich leert ihre Zeilen. */
-export function markEntriesGone(athlete: StoredAthlete, entryIds: string[], at: string): StoredAthlete {
+export function markEntriesGone(known: StoredAthlete, entryIds: string[], at: string): StoredAthlete {
+  const { athlete } = mergeHealth(known, entryIds.map((entryId) => ({ entryId, deleted: true, data: null })))
   const deletions = [...KIND_OF].reduce((marks, [area, kind]) => remark(marks, area as RecordArea, entryIds.flatMap((id) => (id.startsWith(`${kind}:`) ? [id.slice(kind.length + 1)] : [])), [], at), athlete.deletions)
   return deletions === athlete.deletions ? athlete : { ...athlete, deletions }
 }
