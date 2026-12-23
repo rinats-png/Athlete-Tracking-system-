@@ -92,14 +92,18 @@ for (const h of seedFixes.holds) {
 }
 
 /**
- * Spezifität je Methode im Plan: es gilt die Stufe der Regel. Die Rohquelle
- * nennt sie ein zweites Mal je Plan und wich an gut 30 Stellen davon ab.
+ * Spezifität je Methode im Plan: es gilt die schwächere Stufe aus Regel und
+ * Plan. Die Rohquelle nennt sie ein zweites Mal je Plan und wich an gut 30
+ * Stellen ab; meist war der Plan stärker, an vier Stellen zu Recht schwächer.
  */
+const LEVELS = ['DIRECT', 'RELATED', 'GENERAL', 'EXTRAPOLATED']
+const weaker = (a, b) => (LEVELS.indexOf(a) >= LEVELS.indexOf(b) ? a : b)
 const levelOf = new Map(seed.method_rules.map((r) => [r.method_id, r.evidence_default]))
 for (const p of seed.plans) {
   for (const m of Object.keys(p.evidence)) {
     if (!levelOf.has(m)) throw new Error(`Plan ${p.plan_id}: Methode ${m} ohne Regel`)
-    p.evidence[m] = levelOf.get(m)
+    if (!LEVELS.includes(p.evidence[m])) throw new Error(`Plan ${p.plan_id}: Stufe ${p.evidence[m]} unbekannt`)
+    p.evidence[m] = weaker(p.evidence[m], levelOf.get(m))
   }
 }
 
