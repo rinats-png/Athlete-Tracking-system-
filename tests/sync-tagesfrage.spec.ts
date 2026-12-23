@@ -142,6 +142,26 @@ for (const kennung of ['hier kleiner', 'dort kleiner'] as const) {
   }
 }
 
+for (const kennung of ['hier kleiner', 'dort kleiner'] as const) {
+  test(`${kennung}: was die ruhende Einwilligung verbarg, geht beim Zusammenlegen nicht verloren`, async () => {
+    const [eigen, andere] = kennung === 'hier kleiner' ? ['d1', 'd2'] : ['d2', 'd1']
+    const server = new KernServer()
+    server.consentOf(USER, true)
+    const a = await Geraet.neu(server, storeOf(person('athlete-1', 'Ich', { diary: [tag(eigen, { weightKg: 80, energy: 3 })] }), person('u-anna', 'Anna')))
+    await a.sync()
+    const version = server.consent[0].version
+    server.consent[0].version = 'neuer-wortlaut'
+    const b = await Geraet.neu(server)
+    await b.sync()
+    expect(eintraege(b).map((e) => [e.weightKg, e.energy]), 'der neue Wortlaut ist nicht bestätigt: die Energie bleibt verborgen').toEqual([[80, null]])
+    // Bestätigt, und zugleich legt ein drittes Gerät denselben Tag an: Bs Zeile hat die gleiche Revision, aber mehr Inhalt.
+    server.consent[0].version = version
+    server.series.push({ ...structuredClone(server.series.find((r) => r.entry_id === eigen)!), entry_id: andere, payload: tag(andere, { steps: 9000 }), revision: ++server.revision, device_id: 'drittes' } as never)
+    for (const d of [b, a, b]) await d.sync()
+    for (const d of [a, b]) expect(eintraege(d).map((e) => [e.weightKg, e.energy, e.steps])).toEqual([[80, 3, 9000]])
+  })
+}
+
 for (const { was, liste } of [
   { was: 'ein Tag', liste: 'diary' },
   { was: 'eine Einheit', liste: 'workouts' },

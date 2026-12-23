@@ -443,6 +443,8 @@ class Run {
   private readonly base: SyncBase
   /** Es gibt keinen gemeinsamen Stand: noch nie abgeglichen, oder er ging mit einer Räumung verloren. */
   private unsure: boolean
+  /** Was in diesem Durchgang wirklich hinausging: Dokumente («Athlet») und Zeilen («Athlet/Bereich/Kennung»). */
+  private readonly tried = new Set<string>()
   private readonly device = deviceId()
   private pushed = 0
   private pulled = 0
@@ -513,6 +515,13 @@ class Run {
     if (key === undefined) delete sent.document
     else if (sent.series) delete sent.series[key]
     if (!sent.document && Object.keys(sent.series ?? {}).length === 0) delete this.base.sent[id]
+  }
+
+  /** Abgebrochen: Was gar nicht mehr hinausging, kann drüben niemand gesehen haben. Unterwegs ist nur, was gesendet wurde. */
+  private recall(plan: PushPlan): void {
+    for (const d of plan.documents) if (!this.tried.has(d.id)) this.settle(d.id)
+    for (const [id, pushes] of plan.series) for (const p of pushes) if (!this.tried.has(`${id}/${p.area}/${p.id}`)) this.settle(id, `${p.area}/${p.id}`)
+    this.save()
   }
 
   /** Was dieses Gerät senden und vergleichen darf. */
@@ -662,7 +671,13 @@ class Run {
     this.check()
     const plan = this.reconcile({ health, heads, contents, delta, past, history: new Set(history), full, purgedThrough, revision, legacy })
     const saved = await this.keepLeaving(plan.leaving)
-    const clean = await this.push(plan)
+    let clean: boolean
+    try {
+      clean = await this.push(plan)
+    } catch (error) {
+      if (error instanceof Interrupted) this.recall(plan)
+      throw error
+    }
     // Jede Antwort ist da und festgehalten.
     if (readSyncState().halfway) writeSyncState({ ...readSyncState(), halfway: false })
     return clean && !plan.repeat && !saved
@@ -798,8 +813,10 @@ class Run {
           const key = `${row.area}/${row.id}`
           if (row.area !== 'diary' || !row.value || !showsNothing('diary', row.value)) return row
           const own = mine.get(row.id)
-          // Dort steht nichts Sichtbares mehr: für dieses Gerät ist das eine Löschung.
-          if (known[key] && own && !showsNothing('diary', own)) return { ...row, value: null }
+          // Dort steht nichts Sichtbares mehr: für dieses Gerät ist das eine Löschung. Auch, wenn das Eigene unterwegs war und
+          // seither jemand anders schrieb: Vielleicht kam es an, und jemand hat es bewusst wieder geleert.
+          const sent = base.sent[raw.id]?.series?.[key] !== undefined && !row.own && row.revision > (base.cursor ?? 0)
+          if ((known[key] || sent) && own && !showsNothing('diary', own)) return { ...row, value: null }
           if (rests(key) && this.rule === 'hold' && row.raw && !showsNothing('diary', row.raw)) resting[key] = [row.revision, OPEN]
           delete known[key]
           return []
@@ -1168,6 +1185,7 @@ class Run {
     const { base, supabase, uid } = this
     let clean = true
     const missed = new Set<string>()
+    this.tried.clear()
 
     for (const t of plan.tombstones) {
       // Der Grabstein leert auch die Zeilen, und seine Bedingung gilt nur dem Dokument: unmittelbar davor noch einmal
@@ -1204,6 +1222,7 @@ class Run {
 
     for (const d of plan.documents) {
       this.check()
+      this.tried.add(d.id)
       const payload = { owner_id: uid, athlete_id: d.id, schema_version: CURRENT_SCHEMA_VERSION, document: d.document, device_id: this.device, ...(d.revive ? { deleted_at: null } : {}) }
       const table = supabase.from('athlete_documents')
       /*
@@ -1232,7 +1251,11 @@ class Run {
 
     for (const [athleteId, pushes] of plan.series) {
       // Ohne Dokument keine Zeilen: ein zweites Gerät holte einen Athleten ohne Profil.
-      if ((missed.has(athleteId) && !base.documents[athleteId]) || plan.embedded.has(athleteId)) continue
+      if (plan.embedded.has(athleteId)) continue
+      if (missed.has(athleteId) && !base.documents[athleteId]) {
+        for (const p of pushes) this.settle(athleteId, `${p.area}/${p.id}`)
+        continue
+      }
       if (!(await this.pushSeries(athleteId, pushes))) clean = false
     }
     return clean
@@ -1294,6 +1317,7 @@ class Run {
     const known = (base.series[athleteId] ??= {})
     for (const batch of batches(this.rule === 'hold' ? await this.withHidden(athleteId, pushes, embedded) : pushes)) {
       this.check()
+      for (const p of batch) this.tried.add(`${athleteId}/${p.area}/${p.id}`)
       const { data, error } = await supabase.rpc('push_series', {
         p_owner: uid,
         p_rows: batch.map((p) => ({
