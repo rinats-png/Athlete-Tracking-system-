@@ -5,7 +5,7 @@
   "src/domain/forceVelocity.ts"
  ],
  "haengtAb": [],
- "status": "in Arbeit",
+ "status": "zur Prüfung",
  "id": "SPR-1",
  "titel": "Sprungprofil: Sperre nach Mindestlast, Pflichttexte, K3-1",
  "wer": "Korrekturen",
@@ -15,5 +15,11 @@
  "ausgang": "0567e080",
  "angelegt": "2026-12-23T16:55Z",
  "seit": "2026-12-23T16:55Z",
- "aktiv": "2026-12-23T16:55Z"
+ "aktiv": "2026-12-23T17:09Z",
+ "verdichtungen": 23,
+ "tokenAus": 1217213,
+ "tokenGelesenMio": 396,
+ "ergebnis": "Sprungprofil (halbe Körpermasse -2,5 kg), Gegenprüfungsmängel, K3-1, auf basis-12; 470 betroffene Fälle grün, lint/checkLocale/Bau ok; voller Lauf offen (Integration)",
+ "gleich": 0,
+ "commit": "8aa01fb2"
 }
