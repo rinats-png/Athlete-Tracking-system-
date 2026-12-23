@@ -94,9 +94,19 @@ async function start(browser: Browser, as = USER, extra: Record<string, string> 
   if (before) await context.addInitScript((now) => { if (!localStorage.getItem('pruefung.push')) localStorage.setItem('pruefung.push', JSON.stringify({ now, n: 0 })) }, before)
   return { server, page, context }
 }
-const inBrowser = (page: Page) => page.evaluate(() => (JSON.parse(localStorage.getItem('pruefung.push') ?? '{}') as { now?: string | null }).now ?? null)
+/** Liest im Fenster; lädt es gerade neu (nach dem Leeren und Löschen), dann im neu geladenen. */
+async function lies<T>(page: Page, read: () => T): Promise<T> {
+  try {
+    return await page.evaluate(read)
+  } catch (error) {
+    if (!String(error).includes('Execution context was destroyed')) throw error
+    await page.waitForLoadState('load')
+    return page.evaluate(read)
+  }
+}
+const inBrowser = (page: Page) => lies(page, () => (JSON.parse(localStorage.getItem('pruefung.push') ?? '{}') as { now?: string | null }).now ?? null)
 const setBrowser = (page: Page, patch: Record<string, unknown>) => page.evaluate((p) => localStorage.setItem('pruefung.push', JSON.stringify({ ...JSON.parse(localStorage.getItem('pruefung.push') ?? '{"now":null,"n":0}'), ...p })), patch)
-const marks = (page: Page) => page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('kydon.push')).sort())
+const marks = (page: Page) => lies(page, () => Object.keys(localStorage).filter((k) => k.startsWith('kydon.push')).sort())
 const panel = (page: Page) => page.getByTestId('push-panel')
 const offer = (page: Page) => page.getByTestId('push-offer')
 
@@ -188,7 +198,7 @@ for (const wipe of [false, true]) {
       await page.getByTestId('sign-out-wipe').click()
       await page.getByTestId('sign-out-wipe-confirm').click()
       // Nach dem Leeren beginnt die App ganz vorn.
-      await expect.poll(() => page.evaluate(() => localStorage.getItem('kydon.data.v1')), { timeout: 20_000 }).toBeNull()
+      await expect.poll(() => lies(page, () => localStorage.getItem('kydon.data.v1')), { timeout: 20_000 }).toBeNull()
       await page.waitForURL(/\/$/)
       await page.waitForLoadState('load')
       expect(await marks(page)).toEqual(['kydon.push.leaving.v1'])
