@@ -64,7 +64,7 @@ Prüfstand `aac2f64`, Prüfbau mit `scripts/cloud/bau.sh`, Chromium. KI-Prüfung
 | A10 | **abnahmefähig** (A10-1 bis A10-8 behoben; Firefox und WebKit grün, Läufe 51246609105 und 51249355368, je ein Fall erst im zweiten Versuch) | T1 bis T13 nach den Audit-Schritten behoben; `abnahme-training` |
 | A11 | **abnahmefähig** (A11-1 bis A11-5 behoben; Einschränkung: nicht in Excel geprüft) | Formelschutz hält bei 20 000 Zufallstexten, auch an Semikolon und Tabulator getrennt; negative Zahlen bleiben Zahlen. A11-1 bis A11-4 behoben; `abnahme-csv` |
 | A12 | **nicht prüfbar** (Messung am Telefon fehlt), in Chromium kein Mangel | 20 Laufanalysen je Bau, JS-Objekte: vorher +13,8 ± 0,9 KB je Analyse, nachher +0,5 ± 0,1 KB. Punkte bei 22 von 22 Bildern bitgleich, CPU und GPU. Der gesamte JS-Speicher wächst in beiden Bauten weiter (0,063 und 0,052 MB je Analyse), Ursache nicht geklärt. Im Prüfvideo der Messung wurde keine Person erkannt |
-| A17 | **nicht abnahmefähig** (S14 rot, bis cloud/s-schutz-2 übernommen ist; A17-1 behoben; alle übrigen Fälle in Firefox und WebKit grün, Lauf 51246609105) | Schutzregeln, 19 Kriterien, siehe Abschnitt A17 unten; `abnahme-schutzregeln` |
+| A17 | **Nachweis fehlt nur noch für S18 «ohne Netz»** in Firefox und WebKit auf dem neuen Stand (Lauf 51268170886). S14 ist seit der Übernahme von cloud/s-schutz-2 grün: Chromium 78 von 78, Firefox und WebKit alle übrigen Fälle (Lauf 51263183625). A17-1 behoben. Fachprüfung fehlt weiter | Schutzregeln, 19 Kriterien, siehe Abschnitt A17 unten; `abnahme-schutzregeln` |
 
 ### Nachprüfung auf `61e7ad20` (mit `cloud/integration` `609b11a`)
 
@@ -255,6 +255,14 @@ Entwicklung für 160 Tests in beide Richtungen mit Zufallsreihen, Rangbereich ge
 | BW-2 | mittel | Die Art wechselt mit der Personenzahl. Dieselbe Wettkampfquelle ist ab 120 Personen «Datensatz» und darunter «Orientierung»; auch eine Norm würde unter 120 zur Orientierung. Kniebeuge und Kreuzheben zählen nur deshalb als Orientierung: ohne sie 24 statt 26 | `B7: Die Art hängt an der Quelle …` |
 | BW-4 | vorläufig, Betreiber entscheidet | Ab 200 Personen rechnet die App einen Rang zwischen den Marken («P62,5»). Entscheidung 06 nennt nur P10, Viertel und P90, ab 400 P5 und P95 | `B4, strenge Lesart …` |
 | BW-3 | Lücke für `cloud/b-profil` | Bei Entwicklung und Ziel steht der Test im Schlüssel. Nach der Regel «nur gleicher Schlüssel in ein Diagramm» lässt sich damit kein Netzdiagramm über mehrere Tests bauen, das Entscheidung 08 ausdrücklich erlaubt | Schlüssel zweier Tests vergleichen |
+
+**Nachprüfung auf `7efb15d4`** (Fälle `5d6cb47f`): BW-1, BW-2 und BW-4 sind **behoben**, BW-3 ist mit zwei getrennten Netzgrössen beantwortet (Urteil gegen den Ausgangswert, Anteil des Wegs; nie 100 % ohne erreichtes Ziel).
+Die Orientierung zählt jetzt 24 «ja», wie selbst gerechnet. Die Gegenproben mit drei eingebauten Fehlern wurden rot. Zu BW-4: Die vorhandene Vergleichszeile zeigt bei Orientierungen weiter den gerechneten Rang, bis Bereich C umstellt.
+
+| Mangel | Schwere | Was | Nachstellen |
+|---|---|---|---|
+| BW-5 | mittel, wirkt erst mit dem Profil | Prozentabstände verschiedener Tests derselben Studiengruppe tragen denselben Schlüssel. 5 % beim Sprint und 5 % beim Sprung sind nicht dieselbe Leistung. Im Bestand 13 von 109 Schlüsseln mit Abstand, darunter Kniebeuge, Bankdrücken und Kreuzheben. Bei Abständen gehört der Test in den Schlüssel | `Schlüssel: Prozentabstände …` |
+| BW-6 | gering | Bei 30 bis 49 Personen heisst der Hinweis «Die Quelle erlaubt nur den Abstand zur Mitte der Gruppe», gezeigt werden darf und wird dort kein Abstand | `Hinweise: Unter 50 Personen …` |
 
 Die acht Fragen (B15 bis B22), die Ausblendung der vier Punktwerte (B12) und alle Anzeigen sind auf diesem Stand nicht prüfbar.
 
@@ -478,3 +486,11 @@ WebKit heisst hier: geprüft ohne Service Worker gegen einen nachgebildeten Serv
 | `sync-konflikte` «eigene Sicherung», richtiggestellt | 3 von 3 | 0 von 3, wohl Prüfweg wie oben (Service Worker) |
 
 Die beiden roten Tastaturfälle in Firefox brachen im Aufbau ab (`page.reload: NS_BINDING_ABORTED` in `helpers.ts`), nicht an der Tastatur. Die Tastaturbedienung ist damit in beiden Browsern belegt.
+
+## Stand 23.12., 06:50 UTC: Läufe auf der neuen Integration
+
+- **Chromium:** alle übrigen Abnahmefälle 420 von 420 wie erwartet, dazu 78 von 78 aus Schutz- und Trainingsregeln. Keine Mängelmarke ist überholt.
+- **Firefox und WebKit, Schutz- und Trainingsregeln** (Lauf 51263183625): Rot blieben nur die zwei Fälle «ohne Netz». Ursache ist der Prüfaufbau: Der Lauf hatte den Netzschalter nicht eingeschaltet. Ein weiterer Fall in Firefox brach beim Seitenaufruf ab und war in der Wiederholung grün. Beide Fälle laufen neu.
+- **VA-2, Ausfall mitten im Sprung** (Lauf 51261938312, Stand `3920dc94`): Firefox 2 von 2 grün. WebKit 1 von 2. Der zweite scheiterte an meiner Zählung (258 statt 257 Rufe). Der Fall zählt jetzt die Rufe nach dem Ausfall und läuft neu.
+- **Offline-Einrichtung in WebKit** (Lauf 51262389494, erster von zwei Läufern): App 7 von 20 stehen geblieben, App mit winzigem Service Worker 1 von 20, leere Seite 0 von 40. Neuladen, Schliessen und Öffnen sowie Abmelden des Service Workers halfen in keinem der 8 Fälle.
+  Es liegt also nicht allein an der Menge der gespeicherten Dateien. Verdacht: Der Prüfaufbau lädt die Seite mitten in der Einrichtung neu. Ob die App auch ohne dieses Neuladen stehen bleibt, misst Lauf 51268170886. Bis dahin offen, ob ein Mensch betroffen ist.
