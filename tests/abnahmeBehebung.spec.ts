@@ -6,7 +6,7 @@ import type { RadarAxis } from '../src/types/domain'
 import { withoutLoadSuggestions, type FormatRow } from '../src/domain/setFormats'
 import { addOwnSession, createOwnBlock } from '../src/domain/trainingBlock'
 import type { StoredTrainingBlock } from '../src/lib/store/localStore'
-import { openGuest } from './helpers'
+import { EXPERIMENTAL_ON, openGuest } from './helpers'
 
 /**
  * Behebung der Mängel aus der unabhängigen Abnahme
@@ -259,9 +259,9 @@ test.describe('M5 Keine Vorschläge aus Rückmeldungen ausserhalb der Vorschau',
       await seed(page, [rated(feedback, pain)])
       await page.goto('/plan/block')
       await expect(page.getByTestId('own-adjust-panel')).toBeVisible()
-      await expect(page.getByTestId('own-adjust-suggested')).toHaveCount(PREVIEW ? 1 : 0)
-      if (!PREVIEW) await expect(page.getByTestId('own-adjust-review').filter({ hasText: 'Vorschlag:' })).toHaveCount(0)
-      if (!PREVIEW && !pain) await expect(page.getByTestId('own-adjust-review')).toContainText(feedback === 5 ? 'schlägt hier daraus nichts vor' : 'keine Steigerung')
+      await expect(page.getByTestId('own-adjust-suggested')).toHaveCount(EXPERIMENTAL_ON ? 1 : 0)
+      if (!EXPERIMENTAL_ON) await expect(page.getByTestId('own-adjust-review').filter({ hasText: 'Vorschlag:' })).toHaveCount(0)
+      if (!EXPERIMENTAL_ON && !pain) await expect(page.getByTestId('own-adjust-review')).toContainText(feedback === 5 ? 'schlägt hier daraus nichts vor' : 'keine Steigerung')
       if (pain) await expect(page.getByTestId('own-adjust-review')).toContainText('Steigerungen sind gesperrt')
       await page.getByTestId(pain ? 'own-adjust-10' : 'own-adjust--10').click()
       await expect(page.getByTestId(pain ? 'own-adjust-blocked' : 'own-adjust-preview')).toBeVisible()

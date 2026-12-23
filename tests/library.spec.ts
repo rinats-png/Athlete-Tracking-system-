@@ -438,7 +438,7 @@ test.describe('Adaptive Anpassung', () => {
 
   test('Bildschirm: Rückmeldung im Player, Anpassung im Block mit Vorschau, Übernehmen erzeugt Version 2, Zurücknehmen Version 3', async ({ page }) => {
     test.skip(!PREVIEW, OFF)
-    const { openDemo } = await import('./helpers')
+    const { openDemo, ADVICE_ON } = await import('./helpers')
     const block = await mkBlock('PLN_STR_BASE_8W', '2026-01-05')
     await openDemo(page)
     await page.evaluate((b) => {
@@ -448,7 +448,9 @@ test.describe('Adaptive Anpassung', () => {
     }, block)
     await page.goto('/plan/block', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('adjust-panel')).toBeVisible()
-    await expect(page.getByTestId('adjust-review')).toContainText(/Rückmeldungen/)
+    // Der Satz zu den Rückmeldungen gehört zum automatischen Vorschlag; ohne ihn bleibt der eigene Wunsch.
+    if (ADVICE_ON) await expect(page.getByTestId('adjust-review')).toContainText(/Rückmeldungen/)
+    else await expect(page.getByTestId('adjust-suggested')).toHaveCount(0)
     await page.getByTestId('adjust-10').click()
     await expect(page.getByTestId('adjust-changes')).toBeVisible()
     await page.getByTestId('adjust-accept').click()

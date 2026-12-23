@@ -14,7 +14,7 @@ import { eligibleRules } from '../src/domain/trainingRules'
 import { TRAINING_RULES } from '../src/data/trainingRules'
 import { MAX_SETS_PER_EXERCISE, MAX_SETS_PER_SESSION } from '../src/domain/setLog'
 import { CURRENT_SCHEMA_VERSION } from '../src/lib/store/schema'
-import { openDemo, openGuest, PLAN_ON } from './helpers'
+import { ADVICE_OFF_REASON, EXPERIMENTAL_ON, openDemo, openGuest, PLAN_ON, SKIP_ADVICE } from './helpers'
 
 /**
  * Unabhängige Gegenprüfung der Methodenklassen
@@ -27,7 +27,7 @@ import { openDemo, openGuest, PLAN_ON } from './helpers'
  */
 const PREVIEW = process.env.VITE_TRAINING_PLAN === 'preview'
 /** Automatische, auf die Person bezogene Vorschläge: in der Vorschau nur mit eigenem Schalter. */
-const ADVICE = PREVIEW && process.env.VITE_PLAN_ADVICE !== 'off'
+const ADVICE = EXPERIMENTAL_ON
 const STAND = process.env.ABNAHME_STAND
 const ACTIVE = 'kydon.workout.active.v1'
 const STORE = 'kydon.data.v1'
@@ -80,7 +80,7 @@ test.describe('1 Wählbarkeit', () => {
     await page.getByTestId('clock-more').click()
     const shown = await page.locator('[data-testid^="clock-preset-"]').evaluateAll((xs) => xs.map((x) => (x as HTMLElement).dataset.testid!.slice('clock-preset-'.length)))
     const missing = CLOCKS.map((c) => c.id).filter((id) => !shown.includes(id))
-    expect(missing.sort()).toEqual(PREVIEW ? [] : [...HIDDEN].sort())
+    expect(missing.sort()).toEqual(ADVICE ? [] : [...HIDDEN].sort())
     expect(shown).toHaveLength(CLOCKS.length - missing.length)
   })
 
@@ -169,7 +169,7 @@ test.describe('2 Einordnung erreichbar', () => {
       await page.evaluate((s) => localStorage.setItem('kydon.theme', s), scheme)
       await page.goto('/plan/uhr')
       await page.getByTestId('clock-more').press('Enter')
-      for (const { id, method } of CLOCKS.filter((c) => PREVIEW || !HIDDEN.includes(c.id))) {
+      for (const { id, method } of CLOCKS.filter((c) => ADVICE || !HIDDEN.includes(c.id))) {
         await page.getByTestId(`clock-preset-${id}`).press('Enter')
         // Vom gewählten Knopf aus mit Tab bis zur Einordnung.
         const toggle = page.getByTestId('clock-class-toggle')
@@ -227,7 +227,7 @@ test.describe('3 Direkte Navigation', () => {
       await page.goto(`/plan/uhr?${key}=${id}`)
       await expect(page.getByTestId('clock-setup'), `${key}=${id}`).toBeVisible()
       await expect(page.getByTestId('clock-class')).toBeVisible()
-      if (!PREVIEW && HIDDEN.includes(id)) await expect(page.locator(`[data-testid="clock-preset-${id}"]`)).toHaveCount(0)
+      if (!ADVICE && HIDDEN.includes(id)) await expect(page.locator(`[data-testid="clock-preset-${id}"]`)).toHaveCount(0)
     }
     await page.goto('/plan/uhr?rounds=9999&workS=abc&restS=-5')
     await expect(page.getByTestId('clock-setup')).toBeVisible()
@@ -250,9 +250,9 @@ test.describe('4 Gespeichertes', () => {
   /** Zwischenstand der Uhr: aus dem Vorschaubau, sonst aus denselben Daten nachgebaut. */
   async function clockState(page: Page, id: string): Promise<Any> {
     const file = STAND ? `${STAND}/uhr-${id}.json` : ''
-    if (!PREVIEW && file && existsSync(file)) return JSON.parse(readFileSync(file, 'utf8'))
+    if (!ADVICE && file && existsSync(file)) return JSON.parse(readFileSync(file, 'utf8'))
     await page.goto('/plan/uhr')
-    if (PREVIEW) {
+    if (ADVICE) {
       await page.getByTestId('clock-more').click()
       await page.getByTestId(`clock-preset-${id}`).click()
       if (id === 'ladder') await page.getByTestId('clock-sides-total').click()
@@ -260,8 +260,8 @@ test.describe('4 Gespeichertes', () => {
     await page.getByTestId('clock-start').click()
     await expect(page.getByTestId('clock-run')).toBeVisible()
     const w = await active(page)
-    if (!PREVIEW) Object.assign(w.data, { preset: id, spec: [...NAMED_PRESETS, ...CLOCK_FORMATS].find((f) => f.id === id)?.spec ?? w.data.spec })
-    if (PREVIEW && STAND) {
+    if (!ADVICE) Object.assign(w.data, { preset: id, spec: [...NAMED_PRESETS, ...CLOCK_FORMATS].find((f) => f.id === id)?.spec ?? w.data.spec })
+    if (ADVICE && STAND) {
       mkdirSync(STAND, { recursive: true })
       writeFileSync(file, JSON.stringify(w))
     }
@@ -299,7 +299,7 @@ test.describe('4 Gespeichertes', () => {
       await openGuest(page)
       const file = STAND ? `${STAND}/satz-${f.id}.json` : ''
       let w: Any
-      if (!PREVIEW && file && existsSync(file)) w = JSON.parse(readFileSync(file, 'utf8'))
+      if (!ADVICE && file && existsSync(file)) w = JSON.parse(readFileSync(file, 'utf8'))
       else {
         await startFree(page)
         await page.getByTestId('setlog-0-0-weightKg').fill('40')
@@ -309,7 +309,7 @@ test.describe('4 Gespeichertes', () => {
         await page.getByTestId('setlog-tick-0-0').click()
         await expect.poll(async () => (await active(page))?.data?.logger?.rows?.[0]?.[0]?.done).toBe(true)
         w = await active(page)
-        if (PREVIEW && STAND) {
+        if (ADVICE && STAND) {
           mkdirSync(STAND, { recursive: true })
           writeFileSync(file, JSON.stringify(w))
         }
@@ -431,11 +431,11 @@ test.describe('7 Keine Belastungsempfehlung aus Ungeprüftem ausserhalb der Vors
     await page.getByTestId('setlog-0-0-reps').fill('8')
     await page.getByTestId('setlog-tick-0-0').click()
     const loads = await page.locator('[data-testid^="setlog-0-"][data-testid$="-weightKg"]').evaluateAll((xs) => xs.map((x) => (x as HTMLInputElement).value))
-    if (PREVIEW) expect(Number(loads[1].replace(',', '.'))).toBeLessThan(60)
+    if (ADVICE) expect(Number(loads[1].replace(',', '.'))).toBeLessThan(60)
     else expect(loads).toEqual(['60', '', ''])
     await page.reload()
     await page.getByTestId('setlog-stage-open').click()
-    if (!PREVIEW) await expect(page.getByTestId('setlog-focus-weightKg')).toHaveValue('')
+    if (!ADVICE) await expect(page.getByTestId('setlog-focus-weightKg')).toHaveValue('')
   })
 
   test('Reduktionssätze aus der Vorschau, im anderen Bau fortgesetzt: neue Last des ersten Satzes erzeugt keinen neuen Vorschlag', async ({ page }) => {
@@ -482,7 +482,7 @@ test.describe('7 Keine Belastungsempfehlung aus Ungeprüftem ausserhalb der Vors
       await page.goto(path)
       await page.waitForLoadState('load')
       if (path === '/plan/block' && PLAN_ON) await expect(page.getByTestId('own-adjust-panel')).toBeVisible()
-      await expect(page.getByTestId('own-adjust-suggested'), path).toHaveCount(PREVIEW && path === '/plan/block' ? 1 : 0)
+      await expect(page.getByTestId('own-adjust-suggested'), path).toHaveCount(ADVICE && path === '/plan/block' ? 1 : 0)
     }
     expect((await athlete(page)).trainingBlocks[0].planVersion).toBe(1)
   })
@@ -494,8 +494,8 @@ test.describe('7 Keine Belastungsempfehlung aus Ungeprüftem ausserhalb der Vors
     await page.goto('/plan/block')
     await expect(page.getByTestId('own-adjust-panel')).toBeVisible()
     // Auftrag 07, Abschnitt 2 kennt keine Ausnahme fürs Entlasten: nur die Vorschau schlägt vor (M5).
-    await expect(page.getByTestId('own-adjust-suggested')).toHaveCount(PREVIEW ? 1 : 0)
-    if (PREVIEW) await expect(page.getByTestId('own-adjust-suggested')).not.toContainText(/\+ ?\d/)
+    await expect(page.getByTestId('own-adjust-suggested')).toHaveCount(ADVICE ? 1 : 0)
+    if (ADVICE) await expect(page.getByTestId('own-adjust-suggested')).not.toContainText(/\+ ?\d/)
   })
 
   test('Berechneter Plan: ausserhalb der Vorschau keine einzige Regel, der Bildschirm legt keine Einheit vor', async ({ page }) => {
@@ -506,7 +506,7 @@ test.describe('7 Keine Belastungsempfehlung aus Ungeprüftem ausserhalb der Vors
     await openGuest(page)
     await page.goto('/plan/neu')
     await page.waitForLoadState('load')
-    if (!PREVIEW) await expect(page.getByTestId('plan-adopt')).toHaveCount(0)
+    if (!ADVICE) await expect(page.getByTestId('plan-adopt')).toHaveCount(0)
   })
 
   test('Schlagzählung über das Mikrofon: nur in der Vorschau angeboten', async ({ page }) => {
@@ -599,7 +599,7 @@ test.describe('9 Sprachen', () => {
       }
       await expect(page.locator('html')).toHaveAttribute('lang', new RegExp(`^${lang}`))
       await page.getByTestId('clock-more').click()
-      for (const { id } of CLOCKS.filter((c) => PREVIEW || !HIDDEN.includes(c.id))) {
+      for (const { id } of CLOCKS.filter((c) => ADVICE || !HIDDEN.includes(c.id))) {
         await page.getByTestId(`clock-preset-${id}`).click()
         await page.getByTestId('clock-class-toggle').click()
         await page.getByTestId('clock-class-all').click()
@@ -863,7 +863,7 @@ test.describe('16 Suche und Formatadresse', () => {
     await openGuest(page)
     const names = JSON.parse(readFileSync('src/i18n/de.extra.json', 'utf8')) as Any
     for (const { id } of CLOCKS) {
-      const visible = PREVIEW || !HIDDEN.includes(id)
+      const visible = ADVICE || !HIDDEN.includes(id)
       await page.goto(`/suche?q=${encodeURIComponent(names.workout.clock.preset[id])}`)
       await expect(page.locator('main h1')).toBeVisible()
       // Fehlen lässt sich nur prüfen, wenn die Suche fertig ist.
@@ -1111,7 +1111,7 @@ test.describe('18 Drei Stunden ohne Eingabe, Beschwerden waren angekreuzt', () =
   })
 
   test('Vorschau: nach dem Verlust schlägt die App keine Steigerung vor', async ({ page }) => {
-    test.skip(!PREVIEW, 'Vorschläge gibt es nur in der Vorschau')
+    test.skip(!ADVICE, 'Vorschläge gibt es nur in der Vorschau')
     await openGuest(page)
     await allowPainNotes(page)
     await putBlocks(page, [{ ...own(), completions: [done(-7), done(-5)] }])
@@ -1162,6 +1162,7 @@ async function hyroxGaps(page: Page) {
 
 test.describe('19 /plan/neu mit Kraft und Ausdauer zugleich', () => {
   test('Mit freigegebenen Vergleichen: Einheiten für beides und der Hinweis zu Nr. 31 und 34, nur in der Vorschau', async ({ page }) => {
+    test.skip(SKIP_ADVICE, ADVICE_OFF_REASON)
     const check = await freeReferences(page)
     await openDemo(page)
     await hyroxGaps(page)
@@ -1185,6 +1186,7 @@ test.describe('19 /plan/neu mit Kraft und Ausdauer zugleich', () => {
 
   test('Mit dem Bestand, wie er ausgeliefert ist: dieselben Messwerte ergeben keine Einheit, also keinen Hinweis', async ({ page }) => {
     test.skip(!PLAN_ON, 'Bildschirm gesperrt')
+    test.skip(SKIP_ADVICE, ADVICE_OFF_REASON)
     await openDemo(page)
     await hyroxGaps(page)
     await page.goto('/plan/neu')
