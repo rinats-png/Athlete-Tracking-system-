@@ -7246,13 +7246,16 @@
   "outlook": {
     "title": "What comes next",
     "retest": {
-      "title": "When to test again",
-      "from": "From {{date}}.",
-      "due": "Due since {{date}}.",
-      "own": "{{days}} days after your last measurement, your own interval.",
-      "none": "No interval is backed by evidence for this test. Decide yourself when to measure again.",
-      "change": "Set interval"
-    },
+        "title": "When to test again",
+        "from": "From {{date}}.",
+        "due": "Due since {{date}}.",
+        "own_one": "Your interval: every {{count}} day.",
+        "own_other": "Your interval: every {{count}} days.",
+        "preset_one": "KYDON default: every {{count}} day – not scientifically established, can be changed.",
+        "preset_other": "KYDON default: every {{count}} days – not scientifically established, can be changed.",
+        "off": "The reminder is turned off.",
+        "change": "Set interval"
+      },
     "training": {
       "title": "Train on your own",
       "hint": "Not a training recommendation: KYDON derives neither exercises nor load from a test result. Here you find content on what this test measures; you choose and set it up yourself.",

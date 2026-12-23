@@ -82,13 +82,13 @@ test.describe('Zielerreichung: Randfälle', () => {
 test.describe('Wie es weitergeht: Fachlogik', () => {
   const settings = { remindersEnabled: false, reminderIntervalDays: {} as Record<string, number> }
 
-  test('Termin zählt ab der jüngsten Messung derselben Variante, nur mit eigenem Abstand', () => {
-    const results = [mk('farmers_carry', 20, 0, { loadKg: 24 }), mk('farmers_carry', 90, 1, { loadKg: 40 })]
-    // Ohne eigene Angabe wird kein Abstand genannt: keiner ist belegt.
-    expect(retestFor(results, results[0], settings)).toBeNull()
-    const own = { ...settings, reminderIntervalDays: { farmers_carry: 7 } }
-    expect(retestFor(results, results[0], own, new Date(START))).toEqual({ dueDay: '2026-01-12', intervalDays: 7, due: false })
-    expect(retestFor(results, results[0], own, new Date('2026-03-01T10:00:00Z'))).toMatchObject({ due: true })
+  test('Abstand und Termin sind die der Erinnerung; ausgeschaltet ohne Datum', () => {
+    const results = [mk('farmers_carry', 20, 0, { loadKg: 24 })]
+    expect(retestFor(results, results[0], settings, new Date(START))).toEqual({ intervalDays: 42, own: false, dueDay: null, due: false })
+    const on = { remindersEnabled: true, reminderIntervalDays: {} }
+    expect(retestFor(results, results[0], on, new Date(START))).toEqual({ intervalDays: 42, own: false, dueDay: '2026-02-16', due: false })
+    const own = { remindersEnabled: true, reminderIntervalDays: { farmers_carry: 7 } }
+    expect(retestFor(results, results[0], own, new Date('2026-03-01T10:00:00Z'))).toEqual({ intervalDays: 7, own: true, dueDay: '2026-01-12', due: true })
   })
 
   test('ohne Wert kein Termin; Themen nur aus den Fähigkeiten des Tests', () => {
@@ -112,7 +112,8 @@ test.describe('Wie es weitergeht: Bildschirm', () => {
     await page.goto('/ergebnis/plank_hold-0', { waitUntil: 'domcontentloaded' })
 
     const outlook = page.getByTestId('outlook')
-    await expect(outlook.getByTestId('outlook-retest')).toContainText('kein Abstand belegt')
+    await expect(outlook.getByTestId('outlook-retest')).toContainText('KYDON-Vorgabe: alle 42 Tage – nicht wissenschaftlich belegt')
+    await expect(outlook.getByTestId('outlook-retest')).toContainText('Die Erinnerung ist ausgeschaltet')
     await expect(outlook.getByTestId('outlook-reliability')).toContainText('Momentaufnahme')
     await expect(outlook.getByTestId('outlook-training')).toContainText('Keine Trainingsempfehlung')
     await outlook.locator('[data-testid^="outlook-focus-"]').first().click()

@@ -7246,13 +7246,16 @@
   "outlook": {
     "title": "Wie es weitergeht",
     "retest": {
-      "title": "Wann erneut testen",
-      "from": "Ab {{date}}.",
-      "due": "Fällig seit {{date}}.",
-      "own": "{{days}} Tage nach deiner letzten Messung, dein eigener Abstand.",
-      "none": "Für diesen Test ist kein Abstand belegt. Lege selbst fest, wann du wieder messen willst.",
-      "change": "Abstand festlegen"
-    },
+        "title": "Wann erneut testen",
+        "from": "Ab {{date}}.",
+        "due": "Fällig seit {{date}}.",
+        "own_one": "Dein Abstand: alle {{count}} Tag.",
+        "own_other": "Dein Abstand: alle {{count}} Tage.",
+        "preset_one": "KYDON-Vorgabe: alle {{count}} Tag – nicht wissenschaftlich belegt, änderbar.",
+        "preset_other": "KYDON-Vorgabe: alle {{count}} Tage – nicht wissenschaftlich belegt, änderbar.",
+        "off": "Die Erinnerung ist ausgeschaltet.",
+        "change": "Abstand festlegen"
+      },
     "training": {
       "title": "Selbst trainieren",
       "hint": "Keine Trainingsempfehlung: Aus einem Testergebnis leitet KYDON weder Übungen noch Belastung ab. Hier findest du Inhalte zu dem, was dieser Test misst; auswählen und einstellen kannst du selbst.",
