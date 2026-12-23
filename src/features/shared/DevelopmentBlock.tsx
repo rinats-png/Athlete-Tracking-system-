@@ -136,6 +136,13 @@ export function DevelopmentBlock({ results, result, chart = true, hideReference 
 
       <Notes a={a} slug={slug} />
 
+      {a.tendency && (
+        <details className="mt-2 text-[12px] text-ink-secondary" data-testid="development-detection">
+          <summary className="flex min-h-11 cursor-pointer items-center">{t('development.detection.title')}</summary>
+          <p className="pb-1 leading-relaxed">{t('development.detection.body')}</p>
+        </details>
+      )}
+
       {missing.length > 0 && (
         <details className="mt-2 text-[12px] text-ink-secondary" data-testid="development-missing">
           <summary className="flex min-h-11 cursor-pointer items-center">{t('development.missing', { count: missing.length })}</summary>

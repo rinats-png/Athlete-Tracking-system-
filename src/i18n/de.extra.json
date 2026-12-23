@@ -6694,6 +6694,10 @@
       "confirmed": "Auch die nächste Messung liegt deutlich auf derselben Seite, und zusammen ist der Unterschied grösser als deine übliche Schwankung. Das spricht für eine Veränderung, beweist sie aber nicht.",
       "not_confirmed": "Die nächste Messung stützt den Unterschied nicht. Eine kleine Veränderung kann es trotzdem geben."
     },
+    "detection": {
+      "title": "Was erkennt der Verlauf, was nicht?",
+      "body": "Verändert sich dein Wert auf Dauer um das Doppelte deiner typischen Abweichung von Tag zu Tag, zeigt der Verlauf das nach sechs weiteren Messungen in rund drei von vier Fällen. Vorausgesetzt sind acht Messungen davor. Kleinere Veränderungen bleiben oft unerkannt."
+    },
     "previousConfirmation": {
       "confirmed": "Die Messung davor lag ausserhalb deiner üblichen Schwankung. Diese Messung liegt ebenfalls deutlich auf derselben Seite. Das spricht für eine Veränderung, beweist sie aber nicht.",
       "not_confirmed": "Die Messung davor lag ausserhalb deiner üblichen Schwankung. Diese Messung stützt den Unterschied nicht."

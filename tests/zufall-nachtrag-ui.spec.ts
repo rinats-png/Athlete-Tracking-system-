@@ -23,4 +23,9 @@ test('Verlauf: Linie nur durch die gezählten Messungen', async ({ page }) => {
   expect(pts).toHaveLength(4)
   // Vom ersten zum letzten Punkt steigend (y nach unten), ohne den Ausreisser am Vormittag des zweiten Tages.
   expect(pts.at(-1)![1]).toBeLessThan(pts[0][1])
+  // Was der Verlauf erkennt: zugeklappt, erst auf Wunsch zu lesen.
+  const detection = page.getByTestId('development-detection')
+  await expect(detection.locator('p')).toBeHidden()
+  await detection.locator('summary').click()
+  await expect(detection.locator('p')).toContainText('rund drei von vier')
 })

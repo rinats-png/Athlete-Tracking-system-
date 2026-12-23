@@ -904,6 +904,7 @@ für Athleten (643 → 810) liessen sich so nicht nachstellen.
 E-1 bis E-8, S-1, S-2, S-3, S-6, «Grösste Verschlechterung» und die Bestätigung durch die nächste Messung sind gebaut
 (`docs/sprint/ENTWICKLUNG-BEHEBUNG.md`). Offen:
 - Nachprüfung der zwei Punkte aus der Gegenprüfung (Regel und Worte zur nächsten Messung, Hinweis «Verlauf fallend»).
+- Die nächste Messung stützt eine Veränderung erst über der ganzen Grenze. Auch echte Veränderungen um 2 Schwankungsbreiten verfehlen das jedes zweite Mal; dann steht dort «stützt den Unterschied nicht». Ob ein neutraleres Wort besser passt, ist offen.
 - Klein, aus der Gegenprüfung: Ableseschritt in der Wirkung einer Entscheidung; Jahresrückblick sagt «keine Veränderung» auch über einem genannten Rückgang.
 - Bestätigung auch in Berichten, Trainernachweis und Jahresrückblick nennen.
 - Das Wort «belegt» für die erste, unbestätigte Meldung: Wortwahl noch nicht entschieden.

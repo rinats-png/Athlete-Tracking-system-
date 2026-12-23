@@ -6694,6 +6694,10 @@
       "confirmed": "Även nästa mätning ligger tydligt på samma sida, och tillsammans är skillnaden större än din vanliga variation. Det talar för en förändring men bevisar den inte.",
       "not_confirmed": "Nästa mätning stöder inte skillnaden. Det kan ändå finnas en liten förändring."
     },
+    "detection": {
+      "title": "Vad upptäcker utvecklingen, och vad inte?",
+      "body": "Om ditt värde förändras varaktigt med det dubbla av din typiska avvikelse från dag till dag visar utvecklingen det efter sex mätningar till i ungefär tre av fyra fall. Det förutsätter åtta mätningar före förändringen. Mindre förändringar förblir ofta oupptäckta."
+    },
     "previousConfirmation": {
       "confirmed": "Mätningen före låg utanför din vanliga variation. Den här mätningen ligger också tydligt på samma sida. Det talar för en förändring men bevisar den inte.",
       "not_confirmed": "Mätningen före låg utanför din vanliga variation. Den här mätningen stöder inte skillnaden."

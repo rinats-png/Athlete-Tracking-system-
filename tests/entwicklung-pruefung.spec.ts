@@ -184,7 +184,7 @@ test.describe('Bestätigung durch die nächste Messung', () => {
   /*
    * Von Hand: 2500, 2520, 2480, 2500; Mittel 2500. Folgedifferenzen 20, −40, 20:
    * s = √(2400 / 6) = 20, Freiheitsgrade 2·9/8 = 2,25, t zwischen 3,182 und 4,303.
-   * Einzelne Messung: Grenze t·20·√1,25 = höchstens 96,2; zwei: t·20·√0,75 = 55,1 bis 74,5.
+   * Einzelne Messung: Grenze t·20·√1,25 = 71,1 bis 96,2, die halbe höchstens 48,1.
    */
   const base = [2500, 2520, 2480, 2500].map((v, k) => measured(v, k * 30))
   const first = measured(2600, 120)
@@ -193,8 +193,9 @@ test.describe('Bestätigung durch die nächste Messung', () => {
   test('offen, bestätigt, nicht bestätigt', () => {
     expect(changeReport([...base, first], first).verdict).toBe('better')
     expect(confirmationOf([...base, first], first)).toBe('pending')
-    expect(confirmationOf(after(2580), first), 'Mittel 2590, 90 darüber').toBe('confirmed')
-    expect(confirmationOf(after(2500), first), 'Mittel 2550, 50 darüber').toBe('not_confirmed')
+    expect(confirmationOf(after(2598), first), '98 darüber, über der ganzen Grenze').toBe('confirmed')
+    expect(confirmationOf(after(2560), first), '60 darüber, nur über der halben Grenze').toBe('not_confirmed')
+    expect(confirmationOf(after(2500), first), 'wieder beim alten Wert').toBe('not_confirmed')
     expect(confirmationOf(after(2300), first), 'Gegenrichtung').toBe('not_confirmed')
     expect(confirmationOf(base, base[3]), 'ohne Urteil nichts zu bestätigen').toBeNull()
   })
@@ -208,7 +209,7 @@ test.describe('Bestätigung durch die nächste Messung', () => {
   })
 
   test('die folgende Messung sagt, was aus der davor geworden ist', () => {
-    const yes = after(2580)
+    const yes = after(2598)
     expect(assessPerformance(yes, yes[5]).previousConfirmation).toBe('confirmed')
     const no = after(2500)
     expect(assessPerformance(no, no[5]).previousConfirmation).toBe('not_confirmed')

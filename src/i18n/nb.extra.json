@@ -6694,6 +6694,10 @@
       "confirmed": "Også den neste målingen ligger tydelig på samme side, og til sammen er forskjellen større enn din vanlige variasjon. Det peker mot en endring, men beviser den ikke.",
       "not_confirmed": "Den neste målingen støtter ikke forskjellen. Det kan likevel finnes en liten endring."
     },
+    "detection": {
+      "title": "Hva oppdager utviklingen, og hva ikke?",
+      "body": "Hvis verdien din endrer seg varig med det dobbelte av ditt typiske avvik fra dag til dag, viser utviklingen det etter seks målinger til i omtrent tre av fire tilfeller. Det forutsetter åtte målinger før endringen. Mindre endringer blir ofte ikke oppdaget."
+    },
     "previousConfirmation": {
       "confirmed": "Målingen før lå utenfor din vanlige variasjon. Denne målingen ligger også tydelig på samme side. Det peker mot en endring, men beviser den ikke.",
       "not_confirmed": "Målingen før lå utenfor din vanlige variasjon. Denne målingen støtter ikke forskjellen."

@@ -210,8 +210,6 @@ export interface JudgeInput {
   sem?: number | null
   /** Freiheitsgrade dieses Werts (Stichprobe − 1): auch er ist nur geschätzt. Ohne Angabe 1,96. */
   semDf?: number | null
-  /** Messungen hinter `value`, wenn er ein Mittel ist. */
-  valueCount?: number
 }
 
 /**
@@ -219,9 +217,9 @@ export interface JudgeInput {
  * oder «schlechter» sagt, kommt hierher: Einzelergebnis, erste gegen letzte
  * Messung, Trainernachweis, Jahresrückblick, Berichte, Trainingssätze.
  */
-export function judgeDifference({ value, base, baseCount, scatter, lower, step = null, sem = null, semDf = null, valueCount = 1 }: JudgeInput): { verdict: ChangeJudgement; basis: ErrorBasis | null; detectable: number | null } {
-  const own = detectionLimit(scatter, baseCount, step, valueCount)
-  const published = scatter == null && sem != null && sem > 0 ? Math.max((semDf ? studentT975(semDf) : 1.96) * sem * Math.sqrt(1 / valueCount + 1 / baseCount), step ?? 0) : null
+export function judgeDifference({ value, base, baseCount, scatter, lower, step = null, sem = null, semDf = null }: JudgeInput): { verdict: ChangeJudgement; basis: ErrorBasis | null; detectable: number | null } {
+  const own = detectionLimit(scatter, baseCount, step)
+  const published = scatter == null && sem != null && sem > 0 ? Math.max((semDf ? studentT975(semDf) : 1.96) * sem * Math.sqrt(1 + 1 / baseCount), step ?? 0) : null
   const detectable = own ?? published
   if (detectable == null) return { verdict: 'unknown_error', basis: null, detectable: null }
   const difference = value - base
@@ -539,12 +537,11 @@ export function changeReport(results: StoredResult[], result: StoredResult, opti
 
 /**
  * - `pending`: über der üblichen Schwankung, aber noch keine weitere Messung.
- * - `confirmed`: das Mittel dieser und der nächsten Messung liegt gegen dieselben
- *   Vergleichswerte über der Grenze, und die nächste liegt für sich allein in
- *   derselben Richtung über der halben Grenze der ersten Meldung. Ohne den zweiten
- *   Teil trüge ein einzelner grosser Ausreisser das Mittel allein.
- * - `not_confirmed`: eines von beiden fehlt.
- * Auch von den Meldungen aus reinem Zufall erfüllen das 35 bis 39 %: Die Texte
+ * - `confirmed`: auch die nächste Messung liegt für sich allein in derselben
+ *   Richtung über der ganzen Grenze der ersten Meldung (Regel 7: Aussagen über
+ *   eine Veränderung nur gegen den Messfehler).
+ * - `not_confirmed`: sie tut es nicht.
+ * Auch von den Meldungen aus reinem Zufall erfüllen das 14 bis 20 %: Die Texte
  * beschreiben deshalb, wo die nächste Messung liegt, und behaupten keinen Beweis.
  */
 export type Confirmation = 'pending' | 'confirmed' | 'not_confirmed'
@@ -564,22 +561,9 @@ export function confirmationOf(results: StoredResult[], result: StoredResult, op
     (r) => r.performedAt > result.performedAt && dayOf(r) !== dayOf(result) && conditionConflict(r, result) == null,
   )
   if (!next) return 'pending'
-  const own = report.basis === 'own'
-  if (!own && options.semMaxDays != null && daysBetween(report.base.from, next.performedAt) > options.semMaxDays) return 'pending'
-  const earlier = earlierComparable(results, result)
-  const { verdict } = judgeDifference({
-    value: meanOf([result.score as number, next.score as number]),
-    valueCount: 2,
-    base: report.base.value,
-    baseCount: report.base.count,
-    scatter: own ? ownScatter(onePerDay(basisFor(earlier, result), result).map((r) => r.score as number)) : null,
-    lower: directionOf(result.testSlug) === 'lower_is_better',
-    step: readingStep(result.testSlug),
-    sem: own ? null : options.sem,
-    semDf: options.semDf,
-  })
+  if (report.basis !== 'own' && options.semMaxDays != null && daysBetween(report.base.from, next.performedAt) > options.semMaxDays) return 'pending'
   const alone = ((next.score as number) - report.base.value) * Math.sign(report.difference as number)
-  return verdict === report.verdict && alone > (report.detectable as number) / 2 ? 'confirmed' : 'not_confirmed'
+  return alone > 0 && beyond(alone, report.detectable as number) ? 'confirmed' : 'not_confirmed'
 }
 
 /** Wie viele Messungen noch fehlen, bis ein Urteil möglich ist — damit die App sagt, was sie braucht. */

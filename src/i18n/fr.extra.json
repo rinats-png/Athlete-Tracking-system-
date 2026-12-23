@@ -6694,6 +6694,10 @@
       "confirmed": "La mesure suivante se situe elle aussi nettement du même côté et, ensemble, l’écart dépasse ta variation habituelle. Cela plaide pour un changement, sans le prouver.",
       "not_confirmed": "La mesure suivante n’appuie pas l’écart. Un petit changement reste possible."
     },
+    "detection": {
+      "title": "Que détecte l’évolution, et que manque-t-elle ?",
+      "body": "Si ta valeur change durablement de deux fois ton écart typique d’un jour à l’autre, l’évolution le montre après six mesures supplémentaires dans environ trois cas sur quatre. Cela suppose huit mesures avant le changement. Les changements plus petits passent souvent inaperçus."
+    },
     "previousConfirmation": {
       "confirmed": "La mesure précédente se situait hors de ta variation habituelle. Celle-ci se situe elle aussi nettement du même côté. Cela plaide pour un changement, sans le prouver.",
       "not_confirmed": "La mesure précédente se situait hors de ta variation habituelle. Celle-ci n’appuie pas l’écart."

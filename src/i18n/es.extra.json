@@ -6694,6 +6694,10 @@
       "confirmed": "La siguiente medición también queda claramente del mismo lado y, en conjunto, la diferencia supera tu variación habitual. Esto apunta a un cambio, pero no lo demuestra.",
       "not_confirmed": "La siguiente medición no respalda la diferencia. Aun así puede haber un cambio pequeño."
     },
+    "detection": {
+      "title": "¿Qué detecta la evolución y qué no?",
+      "body": "Si tu valor cambia de forma duradera el doble de tu desviación típica de un día a otro, la evolución lo muestra tras seis mediciones más en unos tres de cada cuatro casos. Se suponen ocho mediciones antes del cambio. Los cambios más pequeños a menudo pasan desapercibidos."
+    },
     "previousConfirmation": {
       "confirmed": "La medición anterior quedó fuera de tu variación habitual. Esta también queda claramente del mismo lado. Esto apunta a un cambio, pero no lo demuestra.",
       "not_confirmed": "La medición anterior quedó fuera de tu variación habitual. Esta no respalda la diferencia."

@@ -35,7 +35,7 @@ const direction = (all: StoredResult[], r: StoredResult, base: StoredResult[]) =
   return verdict === 'better' ? 1 : verdict === 'worse' ? -1 : 0
 }
 /** a: heutige Regel. b: beide gegen die vier vor der ersten. c: jede gegen ihre eigenen vier davor.
- * d: die Regel der App (`confirmationOf`): das Mittel beider über der Grenze und die nächste allein über der halben. */
+ * d: die Regel der App (`confirmationOf`): auch die nächste allein über der ganzen Grenze der ersten Meldung. */
 for (const shift of [0, 0.5, 1, 2]) {
   const seen = { a: Array(AFTER).fill(0), b: Array(AFTER).fill(0), c: Array(AFTER).fill(0), d: Array(AFTER).fill(0) } as Record<string, number[]>
   const wrong = { a: 0, b: 0, d: 0 }

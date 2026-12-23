@@ -6694,6 +6694,10 @@
       "confirmed": "The next measurement is also clearly on the same side, and together the difference is larger than your usual variation. This points to a change but does not prove it.",
       "not_confirmed": "The next measurement does not support the difference. There may still be a small change."
     },
+    "detection": {
+      "title": "What does the trend detect, and what not?",
+      "body": "If your value changes lastingly by twice your typical day-to-day deviation, the trend shows it after six more measurements in about three out of four cases. This assumes eight measurements beforehand. Smaller changes often go undetected."
+    },
     "previousConfirmation": {
       "confirmed": "The previous measurement was outside your usual variation. This one is also clearly on the same side. This points to a change but does not prove it.",
       "not_confirmed": "The previous measurement was outside your usual variation. This one does not support the difference."

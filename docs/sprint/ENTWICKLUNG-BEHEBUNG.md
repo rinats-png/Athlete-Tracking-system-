@@ -28,31 +28,39 @@ Von einer KI erarbeitet. **Nicht abgenommen:** Die Gegenprüfung macht eine Sitz
 
 **Trainingslog:** Zwei Einheiten am selben Tag zählen für die Schwankung als eine.
 
+## Was der Verlauf erkennt (ausklappbare Erklärung)
+
+Unter der Angabe zur Messreihe steht zugeklappt: Eine bleibende Veränderung um das Doppelte der typischen Abweichung zeigt der Verlauf nach sechs weiteren Messungen in rund drei von vier Fällen. Unabhängig zweimal gerechnet: 76 % (Referenzdatenbank 2, 3000 Läufe) und 75 % (hier, 20 000 Läufe).
+
+Annahmen: das Trendwort im Verlauf, nicht das Urteil am einzelnen Ergebnis; acht Messungen vor und sechs nach der Veränderung, eine je Tag, in gleichem Abstand; die Veränderung kommt auf einmal und bleibt; die Messungen sind unabhängig und normalverteilt. «Typische Abweichung» ist die Streuung einer einzelnen Messung derselben Person von Tag zu Tag. Bei einer Abweichung statt zweien sind es 29 %. Ohne Veränderung steht dort zu 5 % ein falsches Trendwort.
+
 ## Bestätigung durch die nächste Messung
 
 - Die erste Meldung bleibt und heisst «noch nicht bestätigt».
-- Gestützt ist sie, wenn das Mittel dieser und der nächsten Messung gegen dieselben vier davor über t · s · √(1/2 + 1/4) liegt **und** die nächste Messung für sich allein in derselben Richtung über der halben Grenze der ersten Meldung liegt. Der zweite Teil kam nach der Gegenprüfung dazu: Vorher trug ein grosser Ausreisser das Mittel allein (2600 m, einmal 2990 m, dann 2606 m).
-- Das Wort «Bestätigt» steht nicht mehr da. Auch von Meldungen aus reinem Zufall erfüllen 35 bis 39 % die Regel; der Text sagt deshalb, wo die nächste Messung liegt, und dass das für eine Veränderung spricht, sie aber nicht beweist.
+- Gestützt ist sie, wenn auch die nächste Messung für sich allein in derselben Richtung über der **ganzen** Grenze der ersten Meldung liegt, gegen dieselben vier davor. Entscheid der Koordination vom 23.12.: Regel 7 lässt Aussagen über eine Veränderung nur gegen den Messfehler zu; eine übersehene echte Veränderung ist der kleinere Fehler. Vorher galten das Mittel beider und die halbe Grenze.
+- Das Wort «Bestätigt» steht nicht mehr da. Auch von Meldungen aus reinem Zufall erfüllen 14 bis 20 % die Regel; der Text sagt deshalb, wo die nächste Messung liegt, und dass das für eine Veränderung spricht, sie aber nicht beweist.
 - Genommen wird die nächste Messung an einem anderen Tag unter gleichen Bedingungen, wie sie kommt. Eine spätere auszusuchen geht nicht.
 - Sonst heisst es «Die nächste Messung stützt den Unterschied nicht», nicht «schlechter».
 
-Anteil der ersten Meldungen, die danach als gestützt gelten (12 000 Läufe je Zeile, 4 / 8 Messungen davor):
+Anteil der ersten Meldungen, die danach als gestützt gelten (4 / 8 Messungen davor). Die letzte Spalte ist mit der gebauten Regel neu gerechnet: 60 000 Läufe ohne Veränderung, sonst 12 000. Die beiden anderen stammen aus 12 000 Läufen.
 
-| Lage | nur das Mittel (vorher) | jetzt | verworfen: ganze Grenze |
+| Lage | nur das Mittel (verworfen) | Mittel und halbe Grenze (verworfen) | jetzt: ganze Grenze |
 |---|---|---|---|
-| nichts verändert | 54 / 49 % | 39 / 35 % | 18 / 13 % |
-| einmaliger Ausreisser, 4 Schwankungsbreiten | 51 / 56 % | 13 / 15 % | 3 / 3 % |
-| bleibend 2 Schwankungsbreiten | 91 / 91 % | 84 / 84 % | 56 / 50 % |
-| bleibend 3 Schwankungsbreiten | 97 / 98 % | 95 / 95 % | 70 / 73 % |
+| nichts verändert | 54 / 49 % | 39 / 35 % | 20 / 14 % |
+| einmaliger Ausreisser, 4 Schwankungsbreiten | 51 / 56 % | 13 / 15 % | 4 / 3 % |
+| bleibend 2 Schwankungsbreiten | 91 / 91 % | 84 / 84 % | 54 / 52 % |
+| bleibend 3 Schwankungsbreiten | 97 / 98 % | 95 / 95 % | 69 / 73 % |
+
+Der Preis: Bei einer bleibenden Veränderung um 2 Schwankungsbreiten heisst es rund jedes zweite Mal «stützt den Unterschied nicht».
 
 Gerechnet mit acht Messungen vor einer bleibenden Veränderung, 10 000 Läufe je Zeile (`scripts/bestaetigungSim.ts`). Anteil, der spätestens bei der 2. und 6. Messung danach erkannt ist:
 
 | Echte Veränderung | erste Meldung | gestützt, wie gebaut | verworfen: zwei Meldungen in Folge |
 |---|---|---|---|
-| keine (Falschmeldung nach oben) | 5 / 13 % | 0,8 / 3,6 % | 0,1 / 0,7 % |
-| 0,5 Schwankungsbreiten | 10 / 20 % | 3 / 7 % | 0,5 / 1,5 % |
-| 1 Schwankungsbreite | 17 / 27 % | 7 / 13 % | 2 / 4 % |
-| 2 Schwankungsbreiten | 41 / 49 % | 26 / 38 % | 9 / 13 % |
+| keine (Falschmeldung nach oben) | 5 / 13 % | 0,3 / 1,2 % | 0,1 / 0,7 % |
+| 0,5 Schwankungsbreiten | 10 / 20 % | 1 / 3 % | 0,5 / 1,5 % |
+| 1 Schwankungsbreite | 17 / 27 % | 3 / 6 % | 2 / 4 % |
+| 2 Schwankungsbreiten | 41 / 49 % | 16 / 21 % | 9 / 13 % |
 
 **Die App übersieht viel.** Selbst eine Veränderung um zwei Schwankungsbreiten meldet sie nach sechs Messungen nur in der Hälfte der Fälle; bei einer Schwankungsbreite in rund einem Viertel. Ein Grund ist, dass die neuen Messungen nach und nach selbst zu den vier Vergleichswerten werden.
 «Keine Veränderung erkennbar» darf deshalb nirgends «keine Veränderung» heissen. Umformuliert: «Stabil» im Verlauf, eine Frage und eine Antwort in «Frag KYDON» und der Satzvergleich der Kamera.

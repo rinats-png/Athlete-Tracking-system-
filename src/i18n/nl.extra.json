@@ -6694,6 +6694,10 @@
       "confirmed": "Ook de volgende meting ligt duidelijk aan dezelfde kant, en samen is het verschil groter dan je gebruikelijke schommeling. Dat wijst op een verandering, maar bewijst die niet.",
       "not_confirmed": "De volgende meting ondersteunt het verschil niet. Een kleine verandering kan er toch zijn."
     },
+    "detection": {
+      "title": "Wat ziet het verloop wel en niet?",
+      "body": "Verandert je waarde blijvend met het dubbele van je typische afwijking van dag tot dag, dan laat het verloop dat na zes extra metingen in ongeveer drie van de vier gevallen zien. Uitgangspunt zijn acht metingen ervoor. Kleinere veranderingen blijven vaak onopgemerkt."
+    },
     "previousConfirmation": {
       "confirmed": "De vorige meting lag buiten je gebruikelijke schommeling. Deze meting ligt ook duidelijk aan dezelfde kant. Dat wijst op een verandering, maar bewijst die niet.",
       "not_confirmed": "De vorige meting lag buiten je gebruikelijke schommeling. Deze meting ondersteunt het verschil niet."
