@@ -14,12 +14,23 @@ export interface Finding {
   kind: FindingKind
   /** Drei Belegzahlen als fertige Texte (Schlüssel + Wert). */
   numbers: { key: string; value: number; unit?: string }[]
+  /** Tag des Verlaufs, solange eine der Belegzahlen aus dem Formmodell stammt und dessen Startwert nachwirkt (`form.earlyDay`), sonst null. */
+  earlyDay: number | null
   params: Record<string, number | string>
   basis: 'evidenced' | 'hint'
 }
 
+/** Belegzahlen aus dem Formmodell: für jeden Befund, der eine davon zeigt, gilt derselbe Vorbehalt. */
+const FORM_NUMBERS: readonly string[] = ['form', 'fitness', 'fatigue', 'ramp']
+export const isFormNumber = (key: string): boolean => FORM_NUMBERS.includes(key)
+
 /** Ein Befund: die Sache, die am deutlichsten steht — in beide Richtungen. */
 export function findFinding(m: RunMetrics): Finding {
+  const f = pickFinding(m)
+  return { ...f, earlyDay: f.numbers.some((n) => isFormNumber(n.key)) ? (m.form?.earlyDay ?? null) : null }
+}
+
+function pickFinding(m: RunMetrics): Omit<Finding, 'earlyDay'> {
   const i = m.intensity
   // Reihenfolge: Schutzhinweise zuerst (overload, volume_jump), damit kein anderer Befund sie verdeckt.
   // basis 'hint': Die Zahlen stammen aus den Daten, die Grenzen (30 %, 30 km, −25) und die Deutung sind KYDON-Regeln.

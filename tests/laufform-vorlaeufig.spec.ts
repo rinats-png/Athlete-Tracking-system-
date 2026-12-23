@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { computeRunMetrics } from '../src/domain/runMetrics'
+import { findFinding } from '../src/domain/runFinding'
 import type { StoredActivity } from '../src/lib/store/localStore'
 import { openGuest } from './helpers'
 
@@ -51,4 +52,43 @@ test('auch der Belastungsbefund, der auf der Form beruht, nennt es; kein Überla
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0)
   }
   if (process.env.BILD) await page.getByTestId('runs-form').screenshot({ path: process.env.BILD })
+})
+
+/** 40 Tage; die jüngste abgeschlossene Woche und danach mit doppelter Strecke, Belastung ohne Überlast. */
+const sprung = (tage: number) => {
+  const wt = (new Date(`${tag(0)}T12:00:00Z`).getUTCDay() + 6) % 7
+  return laeufe(tage).map((l, i) => ({ ...l, distanceM: i < wt + 7 ? 9_000 : 5_000, movingS: i < wt + 7 ? 3000 : 2400, elapsedS: 3600 })) as StoredActivity[]
+}
+
+test('Regel: jede Belegzahl aus dem Formmodell bringt den Vorbehalt mit, andere nicht', () => {
+  const befund = (l: StoredActivity[]) => findFinding(computeRunMetrics(l, { now: tag(0) })!)
+  expect(befund(laeufe(40, 14_400))).toMatchObject({ kind: 'overload', earlyDay: 40 })
+  const v = befund(sprung(40))
+  expect(v).toMatchObject({ kind: 'volume_jump', earlyDay: 40 })
+  expect(v.numbers.map((n) => n.key)).toContain('ramp')
+  expect(befund(sprung(85))).toMatchObject({ kind: 'volume_jump', earlyDay: null })
+  expect(befund(laeufe(40))).toMatchObject({ kind: 'steady', earlyDay: null })
+})
+
+test('Umfangssprung am Tag 40: der Anstieg steht als vorläufig da, die gemessenen Zahlen nicht', async ({ page }) => {
+  await mit(page, sprung(40))
+  const b = page.locator('[data-testid="runs-finding"][data-kind="volume_jump"]')
+  await expect(b.getByTestId('form-early')).toContainText('Tag 40')
+  await expect(b.getByText('· vorläufig')).toHaveCount(1)
+  // Der Umfang ist gemessen: die Aussage selbst trägt keinen Vorbehalt.
+  await expect(b.locator('h2')).not.toContainText('vorläufig')
+  await mit(page, sprung(85))
+  await expect(b).toBeVisible()
+  await expect(b).not.toContainText(/vorläufig/i)
+})
+
+test('Belastungsbefund: «vorläufig» steht in der Aussage und vor den Zahlen', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 })
+  await mit(page, laeufe(40, 14_400))
+  const b = page.locator('[data-testid="runs-finding"][data-kind="overload"]')
+  await expect(b.locator('h2')).toContainText('stark belastet · vorläufig')
+  const y = async (l: ReturnType<Page['locator']>) => (await l.boundingBox())!.y
+  expect(await y(b.getByTestId('form-early'))).toBeLessThan(await y(b.locator('.readout').first()))
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0)
+  if (process.env.BILD2) await b.screenshot({ path: process.env.BILD2 })
 })
