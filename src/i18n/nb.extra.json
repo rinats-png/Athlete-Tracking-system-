@@ -6696,8 +6696,9 @@
   "development": {
     "confirmation": {
       "pending": "Foreløpig viser bare denne ene målingen det. Den neste på en annen dag viser om den støtter forskjellen.",
-      "confirmed": "Også den neste målingen ligger tydelig på samme side, og til sammen er forskjellen større enn din vanlige variasjon. Det peker mot en endring, men beviser den ikke.",
-      "not_confirmed": "Den neste målingen bekrefter ikke forskjellen. Om noe har endret seg, er fortsatt uvisst."
+      "confirmed": "Også den neste målingen ligger i seg selv utenfor din vanlige variasjon, i samme retning. Det peker mot en endring, men beviser den ikke.",
+      "not_confirmed": "Den neste målingen ligger ikke i seg selv utenfor din vanlige variasjon i samme retning.",
+      "seeDirection": "Retningen på hele måleserien sier mer."
     },
     "detection": {
       "title": "Hva oppdager utviklingen, og hva ikke?",
@@ -6705,7 +6706,7 @@
     },
     "previousConfirmation": {
       "confirmed": "Målingen før lå utenfor din vanlige variasjon. Denne målingen ligger også tydelig på samme side. Det peker mot en endring, men beviser den ikke.",
-      "not_confirmed": "Målingen før lå utenfor din vanlige variasjon. Denne målingen bekrefter ikke forskjellen. Om noe har endret seg, er fortsatt uvisst."
+      "not_confirmed": "Målingen før lå utenfor din vanlige variasjon, denne gjør det ikke i seg selv i samme retning."
     },
     "deviceMissing": "Utstyr ikke oppgitt. Et bytte av utstyr ville sett ut som en endring her. Oppgi utstyret ved neste målinger.",
     "literatureMissing": "Det finnes en publisert målefeil for denne testen. Den gjelder ikke her ennå, fordi disse opplysningene mangler: {{list}}. Når det finnes nok egne målinger, teller din egen variasjon.",

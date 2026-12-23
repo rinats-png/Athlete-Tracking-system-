@@ -6696,8 +6696,9 @@
   "development": {
     "confirmation": {
       "pending": "Indtil videre viser kun denne ene måling det. Den næste på en anden dag viser, om den støtter forskellen.",
-      "confirmed": "Også den næste måling ligger tydeligt på samme side, og tilsammen er forskellen større end dit sædvanlige udsving. Det peger på en ændring, men beviser den ikke.",
-      "not_confirmed": "Den næste måling bekræfter ikke forskellen. Om noget har ændret sig, er stadig uvist."
+      "confirmed": "Også den næste måling ligger i sig selv uden for dit sædvanlige udsving, i samme retning. Det peger på en ændring, men beviser den ikke.",
+      "not_confirmed": "Den næste måling ligger ikke i sig selv uden for dit sædvanlige udsving i samme retning.",
+      "seeDirection": "Hele måleseriens retning siger mere."
     },
     "detection": {
       "title": "Hvad opdager udviklingen, og hvad ikke?",
@@ -6705,7 +6706,7 @@
     },
     "previousConfirmation": {
       "confirmed": "Målingen før lå uden for dit sædvanlige udsving. Denne måling ligger også tydeligt på samme side. Det peger på en ændring, men beviser den ikke.",
-      "not_confirmed": "Målingen før lå uden for dit sædvanlige udsving. Denne måling bekræfter ikke forskellen. Om noget har ændret sig, er stadig uvist."
+      "not_confirmed": "Målingen før lå uden for dit sædvanlige udsving, denne gør det ikke i sig selv i samme retning."
     },
     "deviceMissing": "Udstyr ikke angivet. Et skift af udstyr ville her ligne en ændring. Angiv udstyret ved de næste målinger.",
     "literatureMissing": "Der findes en offentliggjort målefejl for denne test. Den gælder endnu ikke her, fordi disse oplysninger mangler: {{list}}. Når der er nok af dine egne målinger, tæller din egen variation.",

@@ -6696,8 +6696,9 @@
   "development": {
     "confirmation": {
       "pending": "Tot nu toe laat alleen deze ene meting dat zien. De volgende op een andere dag laat zien of die het verschil ondersteunt.",
-      "confirmed": "Ook de volgende meting ligt duidelijk aan dezelfde kant, en samen is het verschil groter dan je gebruikelijke schommeling. Dat wijst op een verandering, maar bewijst die niet.",
-      "not_confirmed": "De volgende meting bevestigt het verschil niet. Of er iets veranderd is, blijft nog open."
+      "confirmed": "Ook de volgende meting ligt op zichzelf buiten je gebruikelijke schommeling, in dezelfde richting. Dat wijst op een verandering, maar bewijst die niet.",
+      "not_confirmed": "De volgende meting ligt op zichzelf niet in dezelfde richting buiten je gebruikelijke schommeling.",
+      "seeDirection": "De richting van de hele meetreeks zegt meer."
     },
     "detection": {
       "title": "Wat ziet het verloop wel en niet?",
@@ -6705,7 +6706,7 @@
     },
     "previousConfirmation": {
       "confirmed": "De vorige meting lag buiten je gebruikelijke schommeling. Deze meting ligt ook duidelijk aan dezelfde kant. Dat wijst op een verandering, maar bewijst die niet.",
-      "not_confirmed": "De vorige meting lag buiten je gebruikelijke schommeling. Deze meting bevestigt het verschil niet. Of er iets veranderd is, blijft nog open."
+      "not_confirmed": "De vorige meting lag buiten je gebruikelijke schommeling, deze op zichzelf niet in dezelfde richting."
     },
     "deviceMissing": "Apparaat niet vermeld. Een ander apparaat zou hier op een verandering lijken. Vermeld het apparaat voortaan bij de meting.",
     "literatureMissing": "Voor deze test is een gepubliceerde meetfout bekend. Die geldt hier nog niet, omdat deze gegevens ontbreken: {{list}}. Zodra er genoeg eigen metingen zijn, telt je eigen spreiding.",
