@@ -30,6 +30,7 @@ import { formatClock } from '@/domain/workoutClock'
 import { summarizeSession } from '@/domain/workoutSummary'
 import { catalogKeyOf } from '@/domain/catalogKey'
 import { blockText, sessionName, sessionSource } from '@/features/plan/planText'
+import { focusUnreadable, UNREAD_SET } from '@/lib/focusUnreadable'
 import { cn } from '@/lib/utils'
 import { CoverImage } from '@/components/ui/CoverImage'
 import { REST_CHOICES, startWithCard } from '@/lib/workoutPrefs'
@@ -305,7 +306,8 @@ function FreePlayer() {
   // Ein zweiter Tipp, während die Abschlussansicht noch lädt, bucht sonst doppelt.
   const saved = useRef(false)
   const save = () => {
-    if (saved.current) return
+    // Unlesbares in einem abgehakten Satz («90kg») hält das Speichern auf: der Satz fehlte sonst.
+    if (saved.current || focusUnreadable(UNREAD_SET)) return
     if (rpe == null || durationMin == null || minutesProblem) return
     const today = localDay()
     const summary = summarizeSession(log.sets, workouts, catalogKeyOf)

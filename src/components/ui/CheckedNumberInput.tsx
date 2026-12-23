@@ -14,12 +14,14 @@ import { DecimalInput } from './DecimalInput'
  *
  * `strict` ist für Felder, die beim Tippen sofort speichern: nach aussen geht nur ein Wert, der
  * passt und zwischen `min` und `max` liegt, sonst `null`. Die Grenze wird nach dem Verlassen genannt.
+ * `limits` nennt sie auch ohne `strict`, wo die Maske den Wert selbst aufhält.
  */
 export function CheckedNumberInput({
   value,
   onValue,
   whole = false,
   strict = false,
+  limits = strict,
   report = true,
   unit = '',
   ...rest
@@ -28,6 +30,7 @@ export function CheckedNumberInput({
   onValue: (value: number | null) => void
   whole?: boolean
   strict?: boolean
+  limits?: boolean
   /** `false`, wenn das umgebende Feld schon eine eigene Meldung zeigt. */
   report?: boolean
   /** Einheit in der Meldung zur Grenze. */
@@ -52,9 +55,9 @@ export function CheckedNumberInput({
         ? t('validation.notANumber', { example: formatInputNumber(whole ? 10 : 7.5, toAppLocale(i18n.resolvedLanguage)) })
         : whole && !Number.isInteger(shown)
           ? t('validation.integer')
-          : strict && left && min != null && shown < min
+          : limits && left && min != null && shown < min
             ? t('validation.min', { min, unit }).trim()
-            : strict && left && max != null && shown > max
+            : limits && left && max != null && shown > max
               ? t('validation.max', { max, unit }).trim()
               : null
   const visible = report && problem != null
@@ -65,6 +68,7 @@ export function CheckedNumberInput({
         {...rest}
         whole={whole}
         value={shown == null || Number.isNaN(shown) ? null : shown}
+        data-refused={(strict && shown != null && !fits(shown)) || undefined}
         aria-invalid={problem != null || rest['aria-invalid']}
         aria-describedby={[rest['aria-describedby'], visible && id].filter(Boolean).join(' ') || undefined}
         onValue={(v, invalid) => {
