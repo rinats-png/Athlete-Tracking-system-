@@ -8,6 +8,8 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 Stand: 23. Dezember 2026
 
 
+**Belastbarkeit (23.12.):** Mischzahl und Gesamtstufe werden durch benannte Lücken je Test ersetzt, Vorgabe in [sprint/BELASTBARKEIT.md](sprint/BELASTBARKEIT.md). Bau: Training, Prüfung: Bewertung. Offen: Müssen am Plantor beide Messungen aus den letzten 120 Tagen stammen? Empfohlen: ja.
+
 **Betreiberfragen vom 23.12.:** alle 33 entschieden, Stand je Frage in [sprint/BETREIBERFRAGEN-33.md](sprint/BETREIBERFRAGEN-33.md). Nicht erneut vorlegen.
 
 ## Stand 23.12. — Entwicklung und Ziele (`cloud/b-entwicklung`)
