@@ -7480,7 +7480,7 @@
       },
       "session_load": {
         "name": "Durée × ressenti",
-        "note": "Une méthode de mesure de la charge, pas une forme d’entraînement. Elle ne prédit pas les blessures."
+        "note": "Une méthode de mesure de la charge, pas une forme d’entraînement."
       },
       "warmup": {
         "name": "Échauffement dynamique",
@@ -7492,7 +7492,7 @@
       },
       "nordic": {
         "name": "Nordic curl",
-        "note": "Deux méta-analyses : environ 51 % de blessures en moins avec des programmes incluant l’exercice. Une réanalyse juge cette preuve non concluante."
+        "note": "Les études ont porté sur des programmes incluant cet exercice. Notre dose est une valeur de départ qui nous est propre."
       },
       "split_sessions": {
         "name": "Séparer les séances",

@@ -7480,7 +7480,7 @@
       },
       "session_load": {
         "name": "Duur × zwaarte",
-        "note": "Een manier om belasting te meten, geen trainingsvorm. Het voorspelt geen blessures."
+        "note": "Een manier om belasting te meten, geen trainingsvorm."
       },
       "warmup": {
         "name": "Dynamische warming-up",
@@ -7492,7 +7492,7 @@
       },
       "nordic": {
         "name": "Nordic curl",
-        "note": "Twee meta-analyses: ongeveer 51 % minder blessures met programma’s waarin de oefening zit. Een heranalyse noemt dit bewijs niet overtuigend."
+        "note": "De studies onderzochten programma’s waarin deze oefening zit. Onze dosis is een eigen startwaarde."
       },
       "split_sessions": {
         "name": "Trainingen scheiden",

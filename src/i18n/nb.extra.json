@@ -7480,7 +7480,7 @@
       },
       "session_load": {
         "name": "Varighet × opplevd",
-        "note": "En måte å måle belastning på, ingen treningsform. Den forutsier ikke skader."
+        "note": "En måte å måle belastning på, ingen treningsform."
       },
       "warmup": {
         "name": "Dynamisk oppvarming",
@@ -7492,7 +7492,7 @@
       },
       "nordic": {
         "name": "Nordic curl",
-        "note": "To metaanalyser: rundt 51 % færre skader med programmer som inneholder øvelsen. En ny analyse kaller dette grunnlaget ikke overbevisende."
+        "note": "Studiene undersøkte programmer som inneholder øvelsen. Vår dose er en egen startverdi."
       },
       "split_sessions": {
         "name": "Skille øktene",

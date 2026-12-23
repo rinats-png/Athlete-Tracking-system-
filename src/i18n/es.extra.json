@@ -7480,7 +7480,7 @@
       },
       "session_load": {
         "name": "Duración × esfuerzo",
-        "note": "Una forma de medir la carga, no una forma de entrenar. No predice lesiones."
+        "note": "Una forma de medir la carga, no una forma de entrenar."
       },
       "warmup": {
         "name": "Calentamiento dinámico",
@@ -7492,7 +7492,7 @@
       },
       "nordic": {
         "name": "Nordic curl",
-        "note": "Dos metaanálisis: cerca de un 51 % menos de lesiones con programas que incluyen el ejercicio. Un reanálisis considera que esta prueba no es concluyente."
+        "note": "Los estudios examinaron programas que incluyen este ejercicio. Nuestra dosis es un valor inicial propio."
       },
       "split_sessions": {
         "name": "Separar sesiones",

@@ -7480,7 +7480,7 @@
       },
       "session_load": {
         "name": "Duration × effort",
-        "note": "A way to measure load, not a form of training. It does not predict injury."
+        "note": "A way to measure load, not a form of training."
       },
       "warmup": {
         "name": "Dynamic warm-up",
@@ -7492,7 +7492,7 @@
       },
       "nordic": {
         "name": "Nordic curl",
-        "note": "Two meta-analyses: about 51 % fewer injuries with programmes that include the exercise. A re-analysis calls this evidence inconclusive."
+        "note": "The studies examined programmes that include this exercise. Our dose is our own starting value."
       },
       "split_sessions": {
         "name": "Separating sessions",

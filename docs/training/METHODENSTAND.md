@@ -167,7 +167,9 @@ Nachtrag 23.12.2026: Ihre Klasse, Herkunft und Quellen stehen in `src/data/built
 
 In der Übungsdatenbank steht nur der Aufwärm-Hinweis in jedem Bau: Er gibt wieder, was eine Studie fand. Die Hinweise zu Handball, Ringen und Laufen legen ein Zusatzprogramm nahe und bleiben in der Vorschau.
 
-Offen: `OwnPlanScreen` und `PlanCalendarScreen` (Nr. 31, 34, 46 im eigenen Plan), der Aufwärm-Knopf im freien Training (Nr. 37), der Planentwurf `/plan/neu` (Nr. 31, 34; dort steht bisher nur der Hinweis zur Studienlage). Der Übungstext Nordic Curl (`src/data/library`) nennt rund 51 % ohne den Widerspruch; der steht auf der Übungsseite darüber.
+Offen: `OwnPlanScreen` und `PlanCalendarScreen` (Nr. 31, 34, 46 im eigenen Plan), der Aufwärm-Knopf im freien Training (Nr. 37), der Planentwurf `/plan/neu` (Nr. 31, 34; dort steht bisher nur der Hinweis zur Studienlage).
+
+Keine Medizin: Die Kurztexte in der App nennen weder Verletzungszahlen noch Vorbeugung, auch nicht mit Studie. Nr. 43 sagt nur, dass Programme mit der Übung untersucht wurden; die Quellen stehen als Fundstelle da. Die Übungstexte selbst bereinigt die Integration (`docs/sprint/KEINE-MEDIZIN.md`).
 
 **Abweichungen METHODENKLASSEN.md zum Code:** keine bei den 36 Einträgen (Klasse, Herkunft und Vorschau-Schalter stimmen) und den 11 übrigen (tests/methodenElf.spec.ts). METHODENKLASSEN.md zählt Supersatz und Kontrast neben den 34 übrigen Einträgen: 34 + 2 + 11 = 47.
 

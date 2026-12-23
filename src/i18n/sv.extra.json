@@ -7480,7 +7480,7 @@
       },
       "session_load": {
         "name": "Tid × ansträngning",
-        "note": "Ett sätt att mäta belastning, ingen träningsform. Den förutsäger inga skador."
+        "note": "Ett sätt att mäta belastning, ingen träningsform."
       },
       "warmup": {
         "name": "Dynamisk uppvärmning",
@@ -7492,7 +7492,7 @@
       },
       "nordic": {
         "name": "Nordic curl",
-        "note": "Två metaanalyser: cirka 51 % färre skador med program som innehåller övningen. En omanalys kallar detta underlag inte övertygande."
+        "note": "Studierna undersökte program som innehåller övningen. Vår dos är ett eget startvärde."
       },
       "split_sessions": {
         "name": "Dela upp passen",

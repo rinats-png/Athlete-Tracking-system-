@@ -99,7 +99,7 @@ Gelesen als: **V** = einschlägige Stellen im Volltext, **A** = nur Abstract, **
 
 ### Übrige eingebaute Methoden
 
-Im Code: `src/data/builtInMethods.ts` (Kurztexte `method.builtIn.<id>`, Orte in [METHODENSTAND.md](METHODENSTAND.md)).
+Im Code: `src/data/builtInMethods.ts` (Kurztexte `method.builtIn.<id>`, Orte in [METHODENSTAND.md](METHODENSTAND.md)). Die Spalte «Begründung» ist Arbeitsstand; die App nennt zu keiner Übung Verletzungszahlen oder Vorbeugung.
 
 | Nr. | Klasse | Herkunft | Quelle | Gelesen | Begründung |
 |---|---|---|---|---|---|

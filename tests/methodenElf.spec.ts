@@ -42,6 +42,14 @@ test.describe('Fachlogik', () => {
     }
   })
 
+  test('Keine Medizin: kein Kurztext nennt Verletzungen, Vorbeugung oder eine Risikozahl', () => {
+    for (const lang of ['de', 'en', 'fr', 'es', 'nl', 'sv', 'nb', 'da']) {
+      const all = JSON.parse(readFileSync(new URL(`../src/i18n/${lang}.extra.json`, import.meta.url), 'utf8')) as { method: { builtIn: Record<string, { name: string; note: string }> } }
+      expect(Object.keys(all.method.builtIn)).toHaveLength(11)
+      expect(JSON.stringify(all.method.builtIn), lang).not.toMatch(/51|verletz|vorbeug|präventi|injur|preventi|blessure|lesi[oó]n|skade|skador|forebyg|forebygg|förebygg/i)
+    }
+  })
+
   test('Jede Übung eines Hinweises gibt es; Wochenpläne nennen die passenden Methoden', () => {
     const ids = new Set((JSON.parse(readFileSync(new URL('../src/data/library/exerciseRegistry.json', import.meta.url), 'utf8')) as { id: string }[]).map((e) => e.id))
     for (const m of BUILT_IN_METHODS) for (const e of m.exercises ?? []) expect(ids.has(e), e).toBe(true)
@@ -90,14 +98,12 @@ for (const [id, query, exercise] of EXERCISES) {
   })
 }
 
-test('Nr. 43: rund 51 % nur mit dem Widerspruch, kein Schutzversprechen', async ({ page }) => {
+test('Nr. 43: neutral eingeordnet, keine Zahl zu Verletzungen', async ({ page }) => {
   await openGuest(page)
   await page.goto('/plan/uebungen/EX_BW_042_NORDIC_HAMSTRING_CURL')
-  // Ohne Antippen sichtbar; der Übungstext darunter nennt die Zahl ohne den Widerspruch (src/data/library).
   const box = page.getByTestId('ex-method')
-  await expect(box).toContainText('rund 51 %')
-  await expect(box).toContainText('nicht schlüssig')
-  await expect(box).not.toContainText(/schützt|beugt .* vor/i)
+  await expect(box).toContainText('eigener Startwert')
+  await expect(box).not.toContainText(/51|verletz|vorbeug|schützt/i)
 })
 
 test('Nr. 36: Tagebuch, in jedem Bau', async ({ page }) => {

@@ -7480,7 +7480,7 @@
       },
       "session_load": {
         "name": "Dauer × Empfinden",
-        "note": "Ein Messverfahren für die Belastung, keine Trainingsform. Es sagt keine Verletzung voraus."
+        "note": "Ein Messverfahren für die Belastung, keine Trainingsform."
       },
       "warmup": {
         "name": "Bewegtes Aufwärmen",
@@ -7492,7 +7492,7 @@
       },
       "nordic": {
         "name": "Nordic Curl",
-        "note": "Zwei Metaanalysen: rund 51 % weniger Verletzungen mit Programmen, die die Übung enthalten. Eine Neuauswertung nennt diesen Beleg nicht schlüssig."
+        "note": "Die Studien untersuchten Programme, die diese Übung enthalten. Unsere Dosis ist ein eigener Startwert."
       },
       "split_sessions": {
         "name": "Einheiten trennen",
