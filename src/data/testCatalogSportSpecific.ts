@@ -341,7 +341,7 @@ export const LOADED_TESTS: TestBlueprint[] = [
     'Two equal weights, upright gait, no setting down unless the chosen load and course allow it. Load and distance must match between measurements, otherwise the time is not comparable.',
     'Zwei Kurzhanteln oder Farmers-Griffe, vermessene Strecke',
     'Two dumbbells or farmers handles, measured distance',
-      [['dumbbells'], ['measured_course']], undefined, [variantField('carryForm')],
+      [['dumbbells'], ['measured_course']], undefined, [variantField('carryForm'), variantField('loadBasis')],
   ),
   loadedTask(
     'sled_push', 521, 'Sled Push', 'Sled push', 'Sled Push', 5, 600,

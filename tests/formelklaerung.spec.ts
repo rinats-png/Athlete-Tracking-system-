@@ -1,4 +1,6 @@
 import { readFileSync } from 'node:fs'
+import { openGuest } from './helpers'
+import { askedVariantFields } from '../src/domain/testVariants'
 import { expect, test } from '@playwright/test'
 import { getTest } from '../src/data/testCatalog'
 import { eurReadout, eurMethodMissing } from '../src/domain/combinedMetrics'
@@ -75,4 +77,32 @@ test('Vergleichsgruppe: das Jahr ist das Ortsjahr, nicht das UTC-Jahr', () => {
   if (zone === undefined) delete process.env.TZ
   else process.env.TZ = zone
   expect(got).toMatchObject({ ok: true, record: { year: 2027 } })
+})
+
+test('T5/T6: Zählweise ohne Vorauswahl; ohne Angabe nie mit einer Angabe verglichen', () => {
+  const tragen = (values: Record<string, number>) => res('farmers_carry', { durationSeconds: 40, loadKg: 40, distanceM: 40, ...values })
+  expect(sameProtocol(tragen({ loadBasis: 1 }), tragen({ loadBasis: 1 }))).toBe(true)
+  expect(sameProtocol(tragen({ loadBasis: 1 }), tragen({ loadBasis: 2 }))).toBe(false)
+  expect(sameProtocol(tragen({}), tragen({ loadBasis: 1 }))).toBe(false)
+  // Feste Vorschrift (2 × 18 kg): die Zählweise steht schon fest und wird nicht gefragt.
+  const gefragt = (slug: string, values: Record<string, number>) => askedVariantFields(slug, values).map((f) => f.key)
+  expect(gefragt('farmers_carry', {})).toContain('loadBasis')
+  expect(gefragt('farmers_carry', { carryForm: 1 })).not.toContain('loadBasis')
+  // Zugzahl: nur gefragt, wo gezählt wurde; die Zeit bleibt vergleichbar.
+  expect(gefragt('swim_100m_backstroke', { strokeCount: 40 })).toContain('strokeUnit')
+  expect(gefragt('swim_100m_backstroke', {})).not.toContain('strokeUnit')
+  const ruecken = (values: Record<string, number>) => res('swim_100m_backstroke', { durationSeconds: 80, poolLengthM: 25, strokeCount: 40, ...values })
+  expect(sameProtocol(ruecken({}), ruecken({ strokeUnit: 2 }))).toBe(true)
+})
+
+test('T5 am Bildschirm: die Auswahl steht leer da, in der gewählten Sprache', async ({ page }) => {
+  await openGuest(page)
+  await page.goto('/tests/farmers_carry', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByTestId('variant-loadBasis')).toHaveValue('')
+  await expect(page.getByTestId('variant-fields')).toContainText('Zählweise des Gewichts')
+  await page.goto('/tests/swim_100m_backstroke', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByTestId('variant-strokeUnit')).toHaveCount(0)
+  await page.locator('#ergebnis-erfassen input').nth(1).waitFor()
+  await page.getByLabel('Zugzahl').fill('40')
+  await expect(page.getByTestId('variant-strokeUnit')).toHaveValue('')
 })

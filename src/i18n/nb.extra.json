@@ -1,6 +1,26 @@
 {
-  "variants": {"squatExercise": {"1": "Knebøy bak (vektstang)", "2": "Frontbøy", "3": "Gobletbøy", "4": "Annen knebøy"}},
+  "variants": {
+    "loadBasis": {
+      "1": "Én hånd",
+      "2": "Begge hender til sammen"
+    },
+    "strokeUnit": {
+      "1": "Hvert armtak",
+      "2": "Hel syklus (venstre og høyre)"
+    },
+    "squatExercise": {
+      "1": "Knebøy bak (vektstang)",
+      "2": "Frontbøy",
+      "3": "Gobletbøy",
+      "4": "Annen knebøy"
+    },
+    "lineRule": {
+      "3": "Begge føttene over linjen, innendørs"
+    }
+  },
   "fields": {
+    "loadBasis": "Telling av vekten",
+    "strokeUnit": "Telling av tak",
     "squatExercise": "Knebøyvariant"
   },
   "exclusion": {
@@ -7748,11 +7768,6 @@
     "ruffierOrder": "Pulsen etter belastningen ligger under hvilepulsen. Sjekk inntastingene.",
     "dropHeight": "Hopphøyden er beregnet fra flytiden; den oppgitte høyden teller ikke.",
     "boscoFlight": "Gjennomsnittlig flytid per hopp er urealistisk lang. Sjekk flytiden og antall hopp."
-  },
-  "variants": {
-    "lineRule": {
-      "3": "Begge føttene over linjen, innendørs"
-    }
   },
   "quality": {
     "partialReps": "Det kan ikke være mer enn 2 ekstra repetisjoner: den tredje fullfører runden. Ingen sammenligning.",

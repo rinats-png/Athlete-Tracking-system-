@@ -58,6 +58,10 @@ export const VARIANT_CODES = {
   squatExercise: { 1: 'back_squat', 2: 'front_squat', 3: 'goblet_squat', 4: 'other_squat' },
   /** Tragetest der Feuerwehr (Last, Strecke und Absetzen festgelegt) oder eigene Last und Strecke */
   carryForm: { 1: '2x18_kg_4x22_86_m', 2: 'other_load_or_course' },
+  /** Tragetest: gilt das eingetragene Gewicht je Hand oder für beide zusammen? */
+  loadBasis: { 1: 'per_hand', 2: 'both_hands' },
+  /** Rücken: wurde jeder Armzug gezählt oder der ganze Zyklus (links und rechts)? */
+  strokeUnit: { 1: 'arm_strokes', 2: 'full_cycles' },
   /** Zehn Sprünge: Mittel aller Sprünge oder der fünf besten */
   jumpForm: { 1: 'all_ten', 2: 'best_five' },
   /** Kraft-Geschwindigkeits-Test: Reibungsergometer, 4 × 7 s gegen 2 bis 5 kg, oder anders */
@@ -76,8 +80,15 @@ export const VARIANT_ONLY_WITH: Partial<Record<string, { key: VariantKey; values
   dopingTested: { key: 'liftEvent', values: [1, 2] },
 }
 
-/** Beschreibt nur die Vergleichsgruppe, nicht die Durchführung: trennt weder Verlauf noch Bestwert. */
-export const VARIANT_NOT_SEPARATING: ReadonlySet<string> = new Set<VariantKey>(['dopingTested', 'rugbyPosition'])
+/** Angaben, die je nach den übrigen Eingaben gar nichts beschreiben. */
+export const VARIANT_ASKED_WHEN: Partial<Record<string, (values: Record<string, number | null | undefined>) => boolean>> = {
+  // Die feste Vorschrift nennt die Gewichte schon.
+  loadBasis: (values) => values.carryForm !== 1,
+  strokeUnit: (values) => values.strokeCount != null,
+}
+
+/** Ändert den Hauptwert nicht (Vergleichsgruppe, Zählweise der Züge): trennt weder Verlauf noch Bestwert. */
+export const VARIANT_NOT_SEPARATING: ReadonlySet<string> = new Set<VariantKey>(['dopingTested', 'rugbyPosition', 'strokeUnit'])
 
 /** Das Auswahlfeld einer Variante; `choices` schränkt ein, wo ein Test nicht alle zulässt. */
 export const variantField = (key: VariantKey, choices: readonly number[] = Object.keys(VARIANT_CODES[key]).map(Number)): TestField => ({

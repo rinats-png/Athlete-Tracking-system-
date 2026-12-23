@@ -1,6 +1,26 @@
 {
-  "variants": {"squatExercise": {"1": "Back squat (barbell)", "2": "Front squat", "3": "Goblet squat", "4": "Other squat"}},
+  "variants": {
+    "loadBasis": {
+      "1": "One hand",
+      "2": "Both hands together"
+    },
+    "strokeUnit": {
+      "1": "Each arm stroke",
+      "2": "Full cycle (left and right)"
+    },
+    "squatExercise": {
+      "1": "Back squat (barbell)",
+      "2": "Front squat",
+      "3": "Goblet squat",
+      "4": "Other squat"
+    },
+    "lineRule": {
+      "3": "Both feet over the line, indoors"
+    }
+  },
   "fields": {
+    "loadBasis": "Weight counting",
+    "strokeUnit": "Stroke counting",
     "squatExercise": "Squat variation"
   },
   "exclusion": {
@@ -7748,11 +7768,6 @@
     "ruffierOrder": "The heart rate after exercise is below the resting heart rate. Please check your entries.",
     "dropHeight": "The jump height is calculated from the flight time; the height you entered does not count.",
     "boscoFlight": "The mean flight time per jump is unrealistically long. Please check the flight time and the number of jumps."
-  },
-  "variants": {
-    "lineRule": {
-      "3": "Both feet over the line, indoors"
-    }
   },
   "quality": {
     "partialReps": "There cannot be more than 2 extra repetitions: the third completes the round. No comparison.",

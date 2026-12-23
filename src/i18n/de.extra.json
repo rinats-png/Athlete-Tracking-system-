@@ -1,6 +1,26 @@
 {
-  "variants": {"squatExercise": {"1": "Kniebeuge hinten (Langhantel)", "2": "Frontkniebeuge", "3": "Goblet-Kniebeuge", "4": "Andere Kniebeuge"}},
+  "variants": {
+    "loadBasis": {
+      "1": "Eine Hand",
+      "2": "Beide Hände zusammen"
+    },
+    "strokeUnit": {
+      "1": "Jeder Armzug",
+      "2": "Ganzer Zyklus (links und rechts)"
+    },
+    "squatExercise": {
+      "1": "Kniebeuge hinten (Langhantel)",
+      "2": "Frontkniebeuge",
+      "3": "Goblet-Kniebeuge",
+      "4": "Andere Kniebeuge"
+    },
+    "lineRule": {
+      "3": "Beide Füsse über die Linie, in der Halle"
+    }
+  },
   "fields": {
+    "loadBasis": "Zählweise des Gewichts",
+    "strokeUnit": "Zählweise der Züge",
     "squatExercise": "Kniebeugevariante"
   },
   "exclusion": {
@@ -7748,11 +7768,6 @@
     "ruffierOrder": "Der Puls nach der Belastung liegt unter dem Ruhepuls. Bitte die Eingaben prüfen.",
     "dropHeight": "Die Sprunghöhe ist aus der Flugzeit gerechnet; die eingetragene Höhe zählt nicht.",
     "boscoFlight": "Die mittlere Flugzeit je Sprung ist unrealistisch lang. Bitte Flugzeit und Zahl der Sprünge prüfen."
-  },
-  "variants": {
-    "lineRule": {
-      "3": "Beide Füsse über die Linie, in der Halle"
-    }
   },
   "quality": {
     "partialReps": "Mehr als 2 Restwiederholungen gibt es nicht: die dritte schliesst die Runde. Ohne Vergleich.",

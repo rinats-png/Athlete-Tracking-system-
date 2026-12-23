@@ -1,6 +1,26 @@
 {
-  "variants": {"squatExercise": {"1": "Sentadilla trasera (barra)", "2": "Sentadilla frontal", "3": "Sentadilla goblet", "4": "Otra sentadilla"}},
+  "variants": {
+    "loadBasis": {
+      "1": "Una mano",
+      "2": "Las dos manos juntas"
+    },
+    "strokeUnit": {
+      "1": "Cada brazada",
+      "2": "Ciclo completo (izquierda y derecha)"
+    },
+    "squatExercise": {
+      "1": "Sentadilla trasera (barra)",
+      "2": "Sentadilla frontal",
+      "3": "Sentadilla goblet",
+      "4": "Otra sentadilla"
+    },
+    "lineRule": {
+      "3": "Ambos pies tras la línea, en sala"
+    }
+  },
   "fields": {
+    "loadBasis": "Recuento del peso",
+    "strokeUnit": "Recuento de brazadas",
     "squatExercise": "Variante de sentadilla"
   },
   "exclusion": {
@@ -7748,11 +7768,6 @@
     "ruffierOrder": "El pulso tras el esfuerzo está por debajo del pulso en reposo. Revisa los datos introducidos.",
     "dropHeight": "La altura de salto se calcula a partir del tiempo de vuelo; la altura introducida no cuenta.",
     "boscoFlight": "El tiempo de vuelo medio por salto es irrealmente largo. Revisa el tiempo de vuelo y el número de saltos."
-  },
-  "variants": {
-    "lineRule": {
-      "3": "Ambos pies tras la línea, en sala"
-    }
   },
   "quality": {
     "partialReps": "No puede haber más de 2 repeticiones sueltas: la tercera completa la ronda. Sin comparación.",

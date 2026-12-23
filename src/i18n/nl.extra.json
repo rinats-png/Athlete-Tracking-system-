@@ -1,6 +1,26 @@
 {
-  "variants": {"squatExercise": {"1": "Back squat (halterstang)", "2": "Front squat", "3": "Goblet squat", "4": "Andere squat"}},
+  "variants": {
+    "loadBasis": {
+      "1": "Eén hand",
+      "2": "Beide handen samen"
+    },
+    "strokeUnit": {
+      "1": "Elke armslag",
+      "2": "Hele cyclus (links en rechts)"
+    },
+    "squatExercise": {
+      "1": "Back squat (halterstang)",
+      "2": "Front squat",
+      "3": "Goblet squat",
+      "4": "Andere squat"
+    },
+    "lineRule": {
+      "3": "Beide voeten over de lijn, in de zaal"
+    }
+  },
   "fields": {
+    "loadBasis": "Telling van het gewicht",
+    "strokeUnit": "Telling van de slagen",
     "squatExercise": "Squatvariant"
   },
   "exclusion": {
@@ -7748,11 +7768,6 @@
     "ruffierOrder": "De hartslag na de belasting ligt onder de rusthartslag. Controleer je invoer.",
     "dropHeight": "De spronghoogte is berekend uit de vluchttijd; de ingevoerde hoogte telt niet.",
     "boscoFlight": "De gemiddelde vluchttijd per sprong is onrealistisch lang. Controleer de vluchttijd en het aantal sprongen."
-  },
-  "variants": {
-    "lineRule": {
-      "3": "Beide voeten over de lijn, in de zaal"
-    }
   },
   "quality": {
     "partialReps": "Meer dan 2 losse herhalingen kan niet: de derde maakt de ronde vol. Geen vergelijking.",

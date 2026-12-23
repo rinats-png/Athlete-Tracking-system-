@@ -1,6 +1,26 @@
 {
-  "variants": {"squatExercise": {"1": "Back squat (vægtstang)", "2": "Front squat", "3": "Goblet squat", "4": "Anden squat"}},
+  "variants": {
+    "loadBasis": {
+      "1": "Én hånd",
+      "2": "Begge hænder tilsammen"
+    },
+    "strokeUnit": {
+      "1": "Hvert armtag",
+      "2": "Hel cyklus (venstre og højre)"
+    },
+    "squatExercise": {
+      "1": "Back squat (vægtstang)",
+      "2": "Front squat",
+      "3": "Goblet squat",
+      "4": "Anden squat"
+    },
+    "lineRule": {
+      "3": "Begge fødder over linjen, indendørs"
+    }
+  },
   "fields": {
+    "loadBasis": "Optælling af vægten",
+    "strokeUnit": "Optælling af tag",
     "squatExercise": "Squatvariant"
   },
   "exclusion": {
@@ -7748,11 +7768,6 @@
     "ruffierOrder": "Pulsen efter belastningen ligger under hvilepulsen. Tjek venligst indtastningerne.",
     "dropHeight": "Springhøjden er beregnet ud fra flyvetiden; den indtastede højde tæller ikke.",
     "boscoFlight": "Den gennemsnitlige flyvetid pr. spring er urealistisk lang. Tjek venligst flyvetid og antal spring."
-  },
-  "variants": {
-    "lineRule": {
-      "3": "Begge fødder over linjen, indendørs"
-    }
   },
   "quality": {
     "partialReps": "Der kan ikke være mere end 2 ekstra gentagelser: den tredje afslutter runden. Ingen sammenligning.",

@@ -1,4 +1,4 @@
-import { VARIANT_CODES, VARIANT_NOT_SEPARATING, VARIANT_ONLY_WITH, type VariantKey } from '@/data/testVariants'
+import { VARIANT_ASKED_WHEN, VARIANT_CODES, VARIANT_NOT_SEPARATING, VARIANT_ONLY_WITH, type VariantKey } from '@/data/testVariants'
 import { getTest, type TestField } from '@/data/testCatalog'
 import type { StoredResult } from '@/lib/store/localStore'
 
@@ -17,6 +17,7 @@ export const variantFieldsOf = (testSlug: string): TestField[] =>
 export const askedVariantFields = (testSlug: string, values: Record<string, number | null | undefined>): TestField[] =>
   variantFieldsOf(testSlug).filter(({ key }) => {
     const only = VARIANT_ONLY_WITH[key]
+    if (VARIANT_ASKED_WHEN[key]?.(values) === false) return false
     return !only || only.values.includes(values[only.key] ?? NaN)
   })
 

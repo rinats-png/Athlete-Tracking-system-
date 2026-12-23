@@ -1,6 +1,26 @@
 {
-  "variants": {"squatExercise": {"1": "Squat arrière (barre)", "2": "Squat avant", "3": "Goblet squat", "4": "Autre squat"}},
+  "variants": {
+    "loadBasis": {
+      "1": "Une main",
+      "2": "Les deux mains ensemble"
+    },
+    "strokeUnit": {
+      "1": "Chaque coup de bras",
+      "2": "Cycle complet (gauche et droite)"
+    },
+    "squatExercise": {
+      "1": "Squat arrière (barre)",
+      "2": "Squat avant",
+      "3": "Goblet squat",
+      "4": "Autre squat"
+    },
+    "lineRule": {
+      "3": "Les deux pieds au-delà de la ligne, en salle"
+    }
+  },
   "fields": {
+    "loadBasis": "Comptage du poids",
+    "strokeUnit": "Comptage des mouvements",
     "squatExercise": "Variante de squat"
   },
   "exclusion": {
@@ -7748,11 +7768,6 @@
     "ruffierOrder": "La fréquence cardiaque après l’effort est inférieure à celle de repos. Vérifie les saisies.",
     "dropHeight": "La hauteur de saut est calculée à partir du temps de vol ; la hauteur saisie ne compte pas.",
     "boscoFlight": "Le temps de vol moyen par saut est d’une longueur irréaliste. Vérifie le temps de vol et le nombre de sauts."
-  },
-  "variants": {
-    "lineRule": {
-      "3": "Les deux pieds au-delà de la ligne, en salle"
-    }
   },
   "quality": {
     "partialReps": "Il ne peut pas rester plus de 2 répétitions : la troisième complète le tour. Aucune comparaison.",

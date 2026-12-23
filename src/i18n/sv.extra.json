@@ -1,6 +1,26 @@
 {
-  "variants": {"squatExercise": {"1": "Knäböj bak (skivstång)", "2": "Frontböj", "3": "Gobletböj", "4": "Annan knäböj"}},
+  "variants": {
+    "loadBasis": {
+      "1": "En hand",
+      "2": "Båda händerna tillsammans"
+    },
+    "strokeUnit": {
+      "1": "Varje armtag",
+      "2": "Hel cykel (vänster och höger)"
+    },
+    "squatExercise": {
+      "1": "Knäböj bak (skivstång)",
+      "2": "Frontböj",
+      "3": "Gobletböj",
+      "4": "Annan knäböj"
+    },
+    "lineRule": {
+      "3": "Båda fötterna över linjen, inomhus"
+    }
+  },
   "fields": {
+    "loadBasis": "Räkning av vikten",
+    "strokeUnit": "Räkning av simtag",
     "squatExercise": "Knäböjsvariant"
   },
   "exclusion": {
@@ -7748,11 +7768,6 @@
     "ruffierOrder": "Pulsen efter belastningen ligger under vilopulsen. Kontrollera uppgifterna.",
     "dropHeight": "Hopphöjden är beräknad från flygtiden; den inmatade höjden räknas inte.",
     "boscoFlight": "Den genomsnittliga flygtiden per hopp är orealistiskt lång. Kontrollera flygtiden och antalet hopp."
-  },
-  "variants": {
-    "lineRule": {
-      "3": "Båda fötterna över linjen, inomhus"
-    }
   },
   "quality": {
     "partialReps": "Det kan inte bli mer än 2 extra repetitioner: den tredje fullbordar rundan. Ingen jämförelse.",
