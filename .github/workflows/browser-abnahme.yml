@@ -30,7 +30,8 @@ jobs:
         include:
           - { browser: webkit, teil: verfahren, nr: 1 }
           - { browser: webkit, teil: profil, nr: 1 }
-          - { browser: firefox, teil: verfahren, nr: 1 }
+          - { browser: webkit, teil: bewertung, nr: 1 }
+          - { browser: firefox, teil: bewertung, nr: 1 }
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,7 +49,7 @@ jobs:
             git checkout -q --detach origin/cloud/s-abnahme-profil
             git apply tests/abnahme-hilfen/achsen-einschub.patch
           else
-            git checkout -q --detach origin/cloud/s-abnahme-verfahren
+            git checkout -q --detach origin/cloud/s-abnahme-${{ matrix.teil }}
           fi
           bash scripts/cloud/bau.sh /tmp/neu
       - name: Browser und Videowerkzeug bereitstellen
@@ -65,14 +66,18 @@ jobs:
           lauf() { timeout -s INT "$1" npx playwright test "${@:2}" --project="$B" --retries=1 --trace off --reporter=list --output="/tmp/erg/$RANDOM"; }
           export KYDON_DIST=/tmp/neu
           case "${{ matrix.teil }}" in
+            bewertung)
+              node scripts/cloud/netzschalter.mjs 4180 4173 4181 &
+              export KYDON_ADRESSE=http://127.0.0.1:4180 KYDON_NETZSCHALTER=4181
+              lauf 30m tests/abnahme-bildschirme.spec.ts -g 'ohne Netz' --repeat-each=5 --workers=1 ;;
             profil)
               node scripts/cloud/netzschalter.mjs 4180 4173 4181 &
               export KYDON_ADRESSE=http://127.0.0.1:4180 KYDON_NETZSCHALTER=4181 KYDON_ACHSENBAU=1
-              lauf 30m tests/abnahme-profil-p9.spec.ts --workers=1 ;;
+              lauf 30m tests/abnahme-profil-p9.spec.ts -g 'Ohne Netz' --repeat-each=5 --workers=1 ;;
             verfahren)
               node scripts/cloud/netzschalter.mjs 4180 4173 4181 &
               export KYDON_ADRESSE=http://127.0.0.1:4180 KYDON_NETZSCHALTER=4181
-              lauf 30m tests/abnahme-verfahren-trainer.spec.ts --workers=1 ;;
+              lauf 30m tests/abnahme-verfahren-trainer.spec.ts -g 'Ohne Netz' --repeat-each=5 --workers=1 ;;
           esac
           rot=$?
           exit $rot
