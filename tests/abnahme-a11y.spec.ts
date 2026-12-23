@@ -546,15 +546,41 @@ for (const z of ZOOM) {
 
 // --- Tastatur -----------------------------------------------------------------------
 
+/**
+ * Startpunkt der Tab-Reihenfolge ausdrücklich an den Seitenanfang setzen, wie nach dem Weg
+ * durch die Browserleiste. `blur()` genügt nicht: Der Startpunkt bleibt beim zuletzt
+ * fokussierten Feld (Seiten mit Autofokus), und Firefox geht am Seitenende in seine
+ * Leiste, statt vorn weiterzumachen.
+ */
+async function anSeitenanfang(page: Page) {
+  await page.evaluate(() => {
+    const start = document.createElement('span')
+    start.tabIndex = -1
+    document.body.prepend(start)
+    start.focus({ preventScroll: true })
+    // Entfernt bleibt der Startpunkt an dieser Stelle; der Kopf der Seite kommt als Nächstes.
+    start.remove()
+    window.scrollTo(0, 0)
+  })
+}
+
+/** Ist das Seitenende erreicht? Kein Fokus, oder nach dem fokussierten Element folgt kein Ziel mehr. */
+const amSeitenende = (page: Page) =>
+  page.evaluate(() => {
+    const e = document.activeElement
+    if (!e || e === document.body) return true
+    return ![...document.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([type=hidden]):not([disabled]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex="0"]')]
+      .some((x) => x.tabIndex >= 0 && x.getClientRects().length && x.checkVisibility({ visibilityProperty: true }) && !x.closest('[inert]') && !!(e.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING))
+  })
+
 type Halt = { id: number; text: string; ring: boolean; verdeckt: boolean; y: number }
 
 /** Alle Ziele mit Tab ablaufen; je Halt Fokuszeichen und Verdeckung festhalten. */
 async function tabLauf(page: Page, max = 400) {
   await page.evaluate(() => {
     ;(window as any).__n = 0
-    ;(document.activeElement as HTMLElement | null)?.blur()
-    window.scrollTo(0, 0)
   })
+  await anSeitenanfang(page)
   const halte: Halt[] = []
   const gesehen = new Set<number>()
   let gleich = 0
@@ -844,15 +870,45 @@ test('Nach Seitenwechsel steht der Fokus nicht im Nichts und der Wechsel wird an
 
 // --- Fachlicher Ablauf nur mit Tastatur -----------------------------------------------------
 
-/** Tab (oder Umschalt+Tab), bis das Ziel den Fokus hat. */
+/**
+ * Tab, bis das Ziel den Fokus hat. Verlässt Tab die Seite am Ende, geht es genau einmal vorn
+ * weiter; bleibt der Fokus vorher hängen, ist das eine Falle und der Fall schlägt fehl.
+ */
 async function tabBis(page: Page, ziel: ReturnType<Page['locator']>, max = 200) {
   await ziel.waitFor()
+  let vorn = false
   for (let i = 0; i < max; i++) {
     if (await ziel.evaluate((e) => e === document.activeElement)) return i
+    const vorher = await page.evaluateHandle(() => document.activeElement)
     await page.keyboard.press('Tab')
+    const steht = await vorher.evaluate((e) => e === document.activeElement || document.activeElement === document.body)
+    if (steht && !vorn && (await amSeitenende(page))) {
+      vorn = true
+      await anSeitenanfang(page)
+      await page.keyboard.press('Tab')
+    }
   }
   throw new Error(`per Tab nicht erreichbar: ${ziel}`)
 }
+
+test('Suche: vom automatisch fokussierten Feld führt Umschalt+Tab zu jedem Element davor', async ({ page }) => {
+  await openStore(page, athlet().store)
+  await lade(page, '/suche')
+  await expect(page.getByTestId('search-input')).toBeFocused()
+  const davor = await page.evaluate(() => {
+    const feld = document.activeElement!
+    const z = [...document.querySelectorAll<HTMLElement>('a[href],button:not([disabled])')].filter((x) => x.getClientRects().length && x.checkVisibility({ visibilityProperty: true }) && !!(feld.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_PRECEDING))
+    z.forEach((x, i) => (x.dataset.davor = String(i)))
+    return z.length
+  })
+  expect(davor).toBeGreaterThanOrEqual(5)
+  const erreicht: (string | undefined)[] = []
+  for (let i = 0; i < davor; i++) {
+    await page.keyboard.press('Shift+Tab')
+    erreicht.push(await page.evaluate(() => (document.activeElement as HTMLElement).dataset.davor))
+  }
+  expect(erreicht).toEqual([...Array(davor).keys()].reverse().map(String))
+})
 
 for (const thema of ['light', 'dark'] as const) {
   test(`Ablauf nur mit Tastatur: Test suchen, eintragen, speichern, Bericht öffnen (${thema}, 320 px)`, async ({ page }) => {
