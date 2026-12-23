@@ -5,6 +5,7 @@ import { decryptJson, deriveKey, makeVerifier, newSalt, opaqueId, type HealthKey
 import { HEALTH_CATEGORIES } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredData, StoredLabEntry } from '../src/lib/store/localStore'
 import { Geraet, KernServer, person, storeOf } from './syncKern'
+import { TRAINER, USER } from './syncServer'
 
 /**
  * Einzeln gelöschte Gesundheitseinträge im verschlüsselten Abgleich: weg heisst
@@ -177,6 +178,38 @@ test('ein Stand von vor dieser Fassung: was schon gelöscht war, wird nachgeholt
   await ok(a)
   await gone(server, a, b)
 })
+
+// Der Gesundheitsabgleich läuft auf Knopfdruck: zwischen Löschen und Abgleich kann der Bestand das Gerät verlassen haben.
+for (const [weg, verlassen] of [
+  ['ein anderes Konto beginnt am Gerät seinen eigenen Bestand', async (a: Geraet) => {
+    const b = await Geraet.neu(a.server, null, TRAINER, a)
+    b.k.openTabFor(TRAINER)
+    b.beginOwn()
+    expect((await b.sync()).ok).toBe(true)
+    b.beginOwn()
+    const back = await Geraet.neu(a.server, null, USER, a)
+    back.k.openTabFor(USER)
+    return back
+  }],
+  ['sie arbeitet eine Zeit lang in einem Team', async (a: Geraet) => {
+    a.server.pools[USER] = TRAINER
+    expect((await a.sync()).poolSwitched).toBe(true)
+    a.server.pools[USER] = USER
+    return a
+  }],
+] as [string, (a: Geraet) => Promise<Geraet>][])
+  test(`gelöscht, noch nicht abgeglichen, und ${weg}: der Eintrag kommt nicht zurück und verliert auf dem Server den Inhalt`, async () => {
+    const { server, a, b } = await pair()
+    expect((await a.sync()).ok).toBe(true)
+    drop(a, 'l1')
+    const again = await verlassen(a)
+    expect(again.athlete('athlete-1')?.health.labs ?? []).toEqual([])
+    expect((await again.sync()).ok).toBe(true)
+    await ok(again)
+    expect(labsOf(again)).toEqual(['l2'])
+    await gone(server, again, b)
+    expect(again.speicher.getItem(`kydon.sync.deleted.v1:${USER}`), 'die Vormerkung ist eingelöst').toBeNull()
+  })
 
 test('mehr Zeilen, als der Server auf einmal gibt: nichts fehlt, und gelöscht wird nur das Gelöschte', async () => {
   const many = Array.from({ length: 1050 }, (_, i) => lab(`x${i}`))

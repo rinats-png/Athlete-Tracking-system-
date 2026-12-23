@@ -1,4 +1,6 @@
 import { fingerprint } from '@/domain/fingerprint'
+import { LOCAL_AREAS, type DeletionMark } from '@/domain/syncRecords'
+import type { StoredAthlete } from '@/lib/store/localStore'
 import { storedUser } from './session'
 
 /**
@@ -320,48 +322,77 @@ export function forgetQuarantine(): void {
 }
 
 /**
- * Gelöschte Personen, die im Konto noch stehen, warten auf ihr Konto, wenn sein
- * Bestand dem eines anderen Platz macht (`{ pool, deleted }`).
+ * Was hier gelöscht ist und im Konto vielleicht noch steht, wartet auf sein
+ * Konto, wenn dessen Bestand dieses Gerät verlässt:
+ *
+ *   deleted  Personen, gelöscht im Bestand `pool` ({@link SyncState.deleted});
+ *   marks    je Person die Löschmarken der Angaben, die nicht mit dem Bestand
+ *            abgeglichen werden, vor allem der Gesundheitseinträge. Nur Kennung
+ *            und Zeitpunkt.
  *
  * DER FEHLER, DEN DAS BEHEBT: eine Löschung steht in keiner Sicherung. Kam das
- * erste Konto zurück, holte der Abgleich die Person still wieder. Mit der
- * Vormerkung fragt er nach, denn ohne gemeinsamen Stand weiss er nicht, was dort
- * seither geschah.
+ * Konto zurück, holte der Abgleich das Gelöschte still wieder, und auf dem
+ * Server blieb es stehen.
  */
 const LEFT_KEY = 'kydon.sync.deleted.v1'
-function readLeft(user: string): { pool: string | null; deleted: Record<string, string> } {
+interface Left {
+  pool: string | null
+  deleted: Record<string, string>
+  marks: Record<string, DeletionMark[]>
+}
+const isLocalMark = (m: DeletionMark): boolean => (LOCAL_AREAS as readonly string[]).includes(m.area) && typeof m.id === 'string' && typeof m.at === 'string' && Number.isInteger(m.n) && typeof m.gone === 'boolean'
+function readLeft(user: string): Left {
   try {
     const left = JSON.parse(localStorage.getItem(`${LEFT_KEY}:${user}`) ?? '{}') as Record<string, unknown> | null
-    return { pool: text(left?.pool), deleted: strings(left?.deleted) }
+    const marks = Object.entries((left?.marks ?? {}) as Record<string, DeletionMark[]>).map(([id, list]) => [id, list.filter(isLocalMark)] as const)
+    return { pool: text(left?.pool), deleted: strings(left?.deleted), marks: Object.fromEntries(marks) }
   } catch {
-    return { pool: null, deleted: {} }
+    return { pool: null, deleted: {}, marks: {} }
   }
 }
-function leaveDeletions(owner: string): void {
-  const { pool, deleted } = readSyncState()
-  if (Object.keys(deleted).length === 0) return
-  const left = readLeft(owner)
+function writeLeft(user: string, left: Left): void {
+  const key = `${LEFT_KEY}:${user}`
   try {
-    localStorage.setItem(`${LEFT_KEY}:${owner}`, JSON.stringify({ pool, deleted: { ...(left.pool === pool ? left.deleted : {}), ...deleted } }))
+    if (Object.keys(left.deleted).length + Object.keys(left.marks).length === 0) localStorage.removeItem(key)
+    else localStorage.setItem(key, JSON.stringify(left))
   } catch {
-    /* Kein Platz: dann kommt die Person zurück und lässt sich noch einmal löschen. */
+    /* Kein Platz: dann kommt es zurück und lässt sich noch einmal löschen. */
   }
 }
-/** Der Abgleich gegen `pool` beginnt: was dort noch zu löschen ist, gilt wieder, ausser wer inzwischen zurückgeholt wurde (`here`). */
+/** Der Bestand von `owner` verlässt dieses Gerät, oder es wird geleert. */
+export function leaveDeletions(owner: string, athletes: StoredAthlete[]): void {
+  const state = readSyncState()
+  const left = readLeft(owner)
+  const persons = Object.keys(state.deleted).length === 0 ? left : { pool: state.pool, deleted: { ...(left.pool === state.pool ? left.deleted : {}), ...state.deleted } }
+  const marks = athletes.flatMap((a) => {
+    const own = a.deletions.filter(isLocalMark)
+    return own.length > 0 ? [[a.id, own] as const] : []
+  })
+  writeLeft(owner, { pool: persons.pool, deleted: persons.deleted, marks: { ...left.marks, ...Object.fromEntries(marks) } })
+}
+/** Der Abgleich gegen `pool` beginnt: wer dort noch zu löschen ist, gilt wieder als gelöscht, ausser jemand holte ihn inzwischen zurück (`here`). */
 export function takeBackDeletions(user: string, pool: string, here: string[]): void {
   const left = readLeft(user)
   if ((left.pool ?? user) !== pool || Object.keys(left.deleted).length === 0) return
   const state = readSyncState()
   writeSyncState({ ...state, deleted: { ...Object.fromEntries(Object.entries(left.deleted).filter(([id]) => !here.includes(id))), ...state.deleted } })
-  localStorage.removeItem(`${LEFT_KEY}:${user}`)
+  writeLeft(user, { ...left, deleted: {} })
+}
+/** Die gemerkten Löschmarken einer Person, die eben wieder auf dieses Gerät kommt. */
+export const leftMarks = (user: string, athleteId: string): DeletionMark[] => readLeft(user).marks[athleteId] ?? []
+/** Sie stehen wieder im Bestand. */
+export function dropLeftMarks(user: string, here: string[]): void {
+  const left = readLeft(user)
+  const marks = Object.fromEntries(Object.entries(left.marks).filter(([id]) => !here.includes(id)))
+  if (Object.keys(marks).length < Object.keys(left.marks).length) writeLeft(user, { ...left, marks })
 }
 
 /** Der Bestand eines anderen Kontos ist von diesem Gerät gelöscht: es gehört keinem mehr. */
-export function releaseStore(): void {
+export function releaseStore(athletes: StoredAthlete[]): void {
   adoptOldConsent()
   adoptOldAiConsent()
   const owner = readSyncOwner()
-  if (owner) leaveDeletions(owner)
+  if (owner) leaveDeletions(owner, athletes)
   try {
     // Mit dem Bestand geht, was das Gerät über die Einwilligung seines Kontos wusste; der Server weiss es auch.
     // Nur ein Widerruf, den er noch nicht hat, bleibt: er geht hinaus, sobald sich das Konto wieder anmeldet.

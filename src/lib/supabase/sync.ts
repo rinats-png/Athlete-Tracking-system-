@@ -33,7 +33,7 @@ import { emptyBase, readSyncBase, writeSyncBase, type SyncBase } from './syncBas
 import { deviceId } from './device'
 import { clearGonePeople } from './healthPerson'
 import { storedUser } from './session'
-import { claimStore, printOf, readEpoch, readSyncOwner, readSyncState, renewEpoch, storeIsForeign, takeBackDeletions, writeSyncState, type LegacyState } from './syncState'
+import { claimStore, dropLeftMarks, leaveDeletions, leftMarks, printOf, readEpoch, readSyncOwner, readSyncState, renewEpoch, storeIsForeign, takeBackDeletions, writeSyncState, type LegacyState } from './syncState'
 
 /**
  * Synchronisierung: der Bestand als Zweitschrift auf dem Server.
@@ -388,6 +388,7 @@ async function leavePool(target: SyncTarget, binding: Binding, lastSyncedAt: str
     const at = new Date().toISOString()
     if (unsent && !(await keepUnsent({ at, count: unsent.count, user: me, owner: strayed ? '' : printOf(previous) }, unsent.data))) return false
     if (holds(binding) && target.read() === store) {
+      if (previous === me && !strayed) leaveDeletions(me, store.athletes)
       target.switchPool()
       return true
     }
@@ -956,7 +957,8 @@ class Run {
       // dieses Gerät — ausser beim Räumen: danach stünden sie nirgends mehr.
       const strip = this.rule === 'strip'
       const arriving = strip ? theirs : this.shape(theirs)
-      let athlete: StoredAthlete = { ...arriving, diary: [], workouts: [], decisions: [], meals: [] }
+      // Was hier vor einem Bestandswechsel gelöscht wurde, bleibt es: der Gesundheitsabgleich trägt es nach.
+      let athlete: StoredAthlete = { ...arriving, deletions: [...arriving.deletions, ...leftMarks(this.me, id)], diary: [], workouts: [], decisions: [], meals: [] }
       // Gewicht und Termine aus dem Einstieg gehen mit, wo das Konto nichts hat.
       const setup = yielding.get(id)
       if (setup) {
@@ -997,6 +999,7 @@ class Run {
         this.target.write(stored)
         throw new StorageFull()
       }
+      if (arrived) dropLeftMarks(this.me, athletes.map((a) => a.id))
     }
     const written = this.target.read()
 

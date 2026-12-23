@@ -53,7 +53,7 @@ test.describe('Jede Wahl gehört dem Konto, das sie getroffen hat', () => {
   }
   /** «Alle Daten löschen», wenn der Bestand einem anderen gehört. */
   function clear(d: Geraet) {
-    d.k.releaseStore()
+    d.k.releaseStore([])
     d.speicher.setItem('kydon.data.v1', JSON.stringify(store()))
   }
   const OLD = 'kydon.sensitive.consent.v1'

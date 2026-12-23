@@ -175,7 +175,7 @@ test('KI-Einwilligung: je Konto; der wartende Widerruf von A geht erst hinaus, w
   expect(b.k.aiConsentState(), 'die Wahl von A ist nicht die von B').toBe('unset')
   expect(await b.k.grantAiConsent(true)).toBe(true)
   // B beginnt seinen eigenen Bestand; der Widerruf von A bleibt stehen.
-  b.k.releaseStore()
+  b.k.releaseStore([])
   b.k.claimStore(TRAINER)
   await b.k.retryPendingWithdrawal()
   expect(server.geschrieben.map((r) => [r.method, r.body.includes(TRAINER)])).toEqual([['POST', true]])
@@ -201,7 +201,7 @@ test('KI-Einwilligung aus einer älteren Fassung, ohne Konto: sie gehört dem Be
   expect(b.k.aiConsentState()).toBe('unset')
   await b.k.retryPendingWithdrawal()
   expect(server.geschrieben).toEqual([])
-  b.k.releaseStore()
+  b.k.releaseStore([])
   b.k.claimStore(TRAINER)
   expect(b.k.aiConsentState()).toBe('unset')
   await b.k.retryPendingWithdrawal()

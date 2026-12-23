@@ -230,6 +230,13 @@ export class Geraet {
     return this.k.syncOnce(this.target)
   }
 
+  /** «Eigenen Bestand beginnen» vor dem Bestand eines anderen Kontos, wie `beginOwnStore`. */
+  beginOwn() {
+    const { athletes } = this.data
+    this.k.releaseStore(athletes)
+    this.put(this.k.emptyData())
+  }
+
   /** Der verschlüsselte Abgleich der Gesundheitsschicht, wie ihn das Gesundheitsprofil auslöst. */
   syncHealth(key: HealthKeys) {
     // Wer abgleicht, hat die Phrase eingegeben: der Schlüssel liegt danach auf dem Gerät.

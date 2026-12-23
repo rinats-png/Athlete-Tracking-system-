@@ -124,7 +124,7 @@ test('ohne Netz vorgemerkt: unter einem anderen Konto geschieht nichts, danach w
 test('trägt das Gerät inzwischen einen anderen Bestand, endet die Freigabe, und die App sagt warum', async () => {
   const { server, a } = await shared()
   remove(a, 'l1')
-  a.k.releaseStore()
+  a.k.releaseStore([])
   a.speicher.setItem('kydon.data.v1', JSON.stringify(start()))
   const other = ownTab(await Geraet.neu(server, null, TRAINER, a))
   expect(other.speicher.getItem('kydon.sync.user')).toBe(TRAINER)

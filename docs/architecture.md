@@ -124,8 +124,8 @@ Abhängigkeitsrichtung: `features → domain, data, lib, components`;
   `kydon.workout.active.v1` (laufende Einheit; mit `:<Konto>` die eines Kontos,
   dessen Bestand gerade nicht hier liegt), `kydon.quarantine.v1` (Rohwerte, die
   beim Laden abgewiesen wurden, zum Bestand gehörig wie die laufende Einheit),
-  `kydon.sync.deleted.v1:<Konto>` (gelöschte Personen, die im Konto noch stehen,
-  solange dessen Bestand nicht hier liegt), `kydon.gone.v1:<Konto>` (wer aus dem
+  `kydon.sync.deleted.v1:<Konto>` (gelöschte Personen und Löschmarken der
+  Gesundheitsschicht, solange der Bestand des Kontos nicht hier liegt), `kydon.gone.v1:<Konto>` (wer aus dem
   Bestand verschwunden ist, §5), `kydon.push.v1` (wer Push hier eingeschaltet
   hat; mit `kydon.push.leaving.v1` und `kydon.push.left.v1:<Konto>`:
   `docs/push.md`), `kydon.theme`,
