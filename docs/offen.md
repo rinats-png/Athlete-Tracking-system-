@@ -7,15 +7,24 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 22. Dezember 2026
 
-## Stand 23.12., 03:00 — Nachtlauf
+## Stand 23.12., 05:30 — Nachtlauf
 
-Übernommen nach Gegenlesen durch Unbeteiligte: Kaltstart ohne Warten auf das Zusatzwörterbuch, Übungstexte ohne medizinisch klingende Aussagen (Fundliste `docs/sprint/KEINE-MEDIZIN.md`), Kontrast im Einstieg, Sperre gegen den zweiten Tipp auf «Eintragen», zehn korrigierte Formeln (sechs unabhängige Prüfrunden, `docs/forschung/formeln/GEGENPRUEFUNG-1.md`). Nichts davon ist abgenommen.
+Übernommen nach Gegenlesen durch Unbeteiligte: Kaltstart ohne Warten auf das Zusatzwörterbuch, Übungstexte ohne medizinisch klingende Aussagen (Fundliste `docs/sprint/KEINE-MEDIZIN.md`), Kontrast im Einstieg, Sperre gegen den zweiten Tipp auf «Eintragen», zehn korrigierte Formeln (sechs unabhängige Prüfrunden, `docs/forschung/formeln/GEGENPRUEFUNG-1.md`). Dazu das Referenzpaket (e6b2735e): 26 statt 9 Tests mit Fremdvergleich (17 Median oder Mittelwert, 9 Orientierung), keiner mit Einstufung. Nichts davon ist abgenommen.
 
 | Offen | Wartet auf |
 |---|---|
 | Wechsel der App-Fassung im offenen Fenster: behoben auf `cloud/umbau-fassungswechsel`, muss vor der ersten Auslieferung hinein | Fremdprüfung |
 | Kaltstart: Athlet rund 3,0 s, Englisch 3,1 s, Trainer 4,1 s, Französisch 4,0 s (Ziel 3,2 s); nur rund 12 KiB Luft im Startpaket | Sitzung Training |
-| Firefox und WebKit, zweiter Lauf (51217908758): Die angefangene Einheit übersteht das Neuladen, die App startet ohne Server (Firefox 3 von 3, WebKit 2 von 3, der dritte hing im Prüffall). Offen: Tab-Reihenfolge in Firefox, Abgleich nach einem Widerruf in WebKit | Sitzung Abnahme, P0 |
+| Firefox und WebKit (GitHub, `cloud/browserlauf`): Die rund 90 roten Abgleichsfälle in WebKit lagen am Prüfwerkzeug: Anfragen einer Seite unter dem Service Worker gehen dort an der Nachbildung des Servers vorbei. Ohne ihn grün, bis auf bekannte Mängel. **Offen:** In 3 von 15 Versuchen richtet sich der Service Worker in WebKit (Linux) nicht zu Ende ein; die App läuft dann, aber nicht ohne Netz. Ob Safari das auch tut, zeigt nur ein echtes iPhone | Betreiber (Gerät), Koordination |
+| **Voller Gerätespeicher:** Eingaben waren nach dem Neustart weg, auch schon in der ausgelieferten App (bis aufs letzte Zeichen voll, oder zwei offene Fenster). Behoben auf `cloud/umbau-speicherrand` | zweite Gegenprüfung (Sitzung Design) |
+| **VA-1, Videoauswertung (Vorschau):** konnte nach wenigen Bildern aufhören und als fertig gelten. Behoben auf `cloud/umbau-videostart` | Sitzung Abnahme |
+| Ein Gewicht oder Schlafwert, der auf einem neuen Gerät getippt wird, geht verloren, wenn im selben Augenblick der Bestand aus dem Konto eintrifft (B3) | P0, in Arbeit |
+| Laufende Einheiten gelöschter Personen endeten zu früh oder ohne Hinweis (B1, B2, B12): behoben auf `cloud/p0-gesamt` | Fremdprüfung |
+| Fünf Serverfunktionen (`delete-account`, `create-checkout`, `billing-portal`, `change-plan`, `phrase`) erlauben zwei Kopfzeilen nicht, die der Browser mitschickt (nur gelesen, nicht gemessen). Wirkt erst, wenn die Funktionen neu eingespielt sind | P0, danach Betreiber (Einspielen) |
+| Freigabe an den Trainer: Bei unklarer Einwilligung endet sie mit dem ersten Abgleich, schon vor der Antwort, und muss erneuert werden. «Endgültig löschen» beendet jede Freigabe aus der alten App. Einverstanden? | Betreiber |
+| Ohne Einstufungen bleiben Netzdiagramm und Rangfolge der Lücken leer. So lassen? | Betreiber (Produkt) |
+| Referenzen, technische Reste: CSV-Import ohne Grenzprüfung; ein alter Versuch bleibt nach einer Korrektur «bester»; Schlüssel `reps` doppelt in 8 Sprachdateien | Sitzung Referenzen |
+| A14-5: Ab dem zweiten Besuch beginnt eine Seite nicht oben, sondern an der alten Rollposition | Entwicklung |
 | Drei Hinweise bei Beschwerden: Warnung behalten oder als Rat streichen? (`lib.caution.*` «bei Kniebeschwerden …», `lib.methodNote.running`, `runs.finding.volume_jump`) | Betreiber |
 | Feld «Ruhetag» mit einem Tipp? (Abschnitt unten; braucht eine Migration) | Betreiber |
 | Hängt die kleine Startdatei `theme-init.js`, startet die App nicht. Abhilfe wäre, sie mit Prüfsumme in die Seite zu schreiben; das ändert die Sicherheitskopfzeile (`public/_headers`) | Betreiber |
@@ -73,7 +82,7 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Schwer, am echten Stack gefunden (cloud/p0-abmelden, 2 von 2): Misst Konto B auf einem Gerät mit dem Bestand von Konto A, geht die Messung in den Bestand von A | Entwicklung (läuft) |
 | Messfehler aller 160 Tests geprüft (`docs/forschung/messfehler/`): 9 Werte für 7 Tests könnten ein Urteil vor der 5. Messung tragen, nur mit Auflagen; für 77 Tests keine passende Quelle. Vorher muss die App das Messverfahren beim Messfehler prüfen | Sitzung Korrekturen, dann Einbau |
 | Datensatz Dublin-Stufentests: Archiv nennt CC BY, die Beschreibung nur Forschung und Lehre. Ausgeschlossen; auch die neuere Fassung trägt denselben Widerspruch. Autoren anfragen? | Betreiber |
-| Startpaket 1496 von 1500 KiB | Sitzung Training |
+| Startpaket 1483 von 1500 KiB | Sitzung Training |
 | Monatslauf beobachtet jetzt auch 211 Veröffentlichungen der Zweitrecherche, 12 Datensätze und neue offene Datensätze je Testbereich (60 Prüfungen ohne Netz grün, dazu eine Teilprobe mit Netz). Offen: der Befehl zum Neuladen der Referenzdatenbank in `wissenschaft/CLOUD-LAUF.md` §3b, sobald `scripts/referenzdb/` integriert ist | Koordination, erster fälliger Lauf 03.01.2027 |
 | Korrekturhinweise zu zwei Quellen der Gruppe B: `ramp_test_bike` (falscher Faktor in Gleichung 2, in der App nicht verwendet), `reaction_choice_tap` (Inhalt der Korrektur unbekannt, bis dahin keine Werte) | Sitzung Wissenschaft 2 |
 | Erwachsene bekommen aus der Griffkraft keine Lücke mehr für den berechneten Plan, weil der Vergleich ab 18 nur Orientierung ist (gewollt). Der Hinweis «keine Einheit» nennt den Grund nicht | Sitzung Training |
