@@ -18,7 +18,7 @@ A Normvergleich, B Vergleich mit Datensätzen, C Orientierung an veröffentlicht
 | B1 | Jeder Test des Katalogs (im Auftrag 161) hat für alle fünf Arten einen Eintrag: zulässig oder nicht, technisch möglich oder nicht, mit Grund. Kein Test und keine Art fehlt | Liste gegen den Katalog im Code zählen, nicht gegen die Liste des Erbauers |
 | B2 | «Fachlich zulässig» und «technisch möglich» sind getrennte Angaben. Eine Art erscheint nur, wenn beide zutreffen | je ein Test mit genau einer erfüllten Angabe |
 | B3 | Die Arten sind unabhängig: Fällt eine weg, bleiben die anderen unverändert | jede Art einzeln entziehen, die übrigen vergleichen |
-| B4 | **Aus C entsteht nie eine Note**, Stufe, Punktzahl, Ampelfarbe, ein Rang, Perzentil oder Prozentanteil. Das gilt auch für Netzdiagramm, Bericht, Gruppe, Export, Kalender, Fragen an KYDON, Bildschirmleser und Folgeregeln wie Schwächen oder Trainingsschwerpunkte | ein Test nur mit C; jede Ausgabe durchsuchen |
+| B4 | **Aus C entsteht nie eine Note**, Stufe, Punktzahl oder Ampelfarbe und keine Folge (Schwäche, Schwerpunkt, Empfehlung, gemischter Durchschnitt). Das gilt auch für Netzdiagramm, Bericht, Gruppe, Export, Kalender, Fragen an KYDON und Bildschirmleser. Der Platz in der benannten Gruppe ist erlaubt, höchstens so fein wie Entscheidung 06: unter 30 nichts, 30 bis 49 nur der Mittelpunkt, **50 bis 119 Abstand zum Median und weder Viertel noch Rang**, ab 120 Viertel, ab 200 dazu P10 und P90, ab 400 dazu P5 und P95. Immer mit Gruppe, Personenzahl und Quelle | ein Test nur mit C an jeder Grenze; jede Ausgabe durchsuchen |
 | B5 | Aus D und E entsteht kein Fremdvergleich: «besser als», «durchschnittlich» und Ähnliches fehlen | Texte in 8 Sprachen |
 | B6 | Jede Zahl nennt ihre Art und ihre Bezugsgrösse; A, B und C zusätzlich Quelle, Gruppe und Personenzahl | jede Art auf jeder Seite, die sie zeigt |
 | B7 | A heisst nur, was eine Quelle als Norm für genau diese Gruppe und dieses Protokoll trägt. Ein Datensatz mit vielen Personen ist B, nicht A | Quelle mit 5000 Personen ohne Normanspruch |
@@ -146,3 +146,6 @@ Nachtrag 23.12., 06:11 UTC, nach Rückmeldung der Koordination und vor jeder Pr�
 
 1. K-043: Gebaut wird zuerst Lesart 1. A22 kann ohne K4b höchstens «abnahmefähig in Lesart 1» heissen. Über Lesart 2 entscheidet der Betreiber.
 2. Ruhetag: T5 ist entsprechend angepasst.
+3. B4, geändert am 23.12., 06:31 UTC, auf Hinweis der Koordination und **nachdem** der erste Stand von `cloud/b-bewertung` vorlag. Die frühere Fassung verbot jeden Rang aus C. Das war meine Auslegung und strenger als Entscheidung 06, die den Platz in der Gruppe nach Grösse freigibt. Note, Stufe, Farbe und Folgen bleiben verboten.
+4. Offen für den Betreiber: Entscheidung 06 nennt ab 200 Personen Marken (P10, Viertel, P90), aber keinen genauen Rang dazwischen. Die App rechnet ihn heute («P62»). Erlaubt oder nur «zwischen P50 und P75»?
+5. Offen für den Betreiber: Entscheidung 06 erlaubt ab 120 Personen eine «grobe Leistungseinstufung», Entscheidung 08 verlangt «keine künstlichen Noten». Bis zur Antwort prüfe ich die strengere Lesart: keine Stufe ausser bei A.
