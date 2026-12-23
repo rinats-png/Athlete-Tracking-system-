@@ -132,10 +132,6 @@ function parentOf(raw: unknown): { parent?: ActiveWorkout } {
 /** Geplante Dauer in Minuten, 1..24 h. */
 export const validPlannedMin = (v: unknown): v is number => num(v) && v >= 1 && v <= MAX_PLANNED_MIN
 
-export function startWorkout(input: { kind: WorkoutKind; title: string; path: string; now: number; data?: unknown; plannedMin?: number | null; athleteId?: string }): ActiveWorkout {
-  return { v: 1, kind: input.kind, title: input.title.slice(0, 80), path: input.path, startedAt: input.now, pausedMs: 0, pausedAt: null, restEnd: null, data: input.data ?? null, lastActiveAt: input.now, ...(validPlannedMin(input.plannedMin) ? { plannedMin: input.plannedMin } : {}), ...(input.athleteId ? { athleteId: input.athleteId } : {}) }
-}
-
 /**
  * Die Einheit nach einem Wechsel, den niemand an diesem Gerät wollte: was unter
  * `from` lief, gehört `to`; `null`, wenn noch offen ist, wem. Unverändert, wenn
@@ -151,22 +147,9 @@ export function claimedWorkout(w: ActiveWorkout, from: string, to: string | null
   return unit === w && parent === w.parent ? w : { ...unit, ...(parent ? { parent } : {}) }
 }
 
-/** Aktivität vermerken (nie rückwärts). */
-export function touchWorkout(w: ActiveWorkout, now: number): ActiveWorkout {
-  return { ...w, lastActiveAt: Math.max(w.lastActiveAt ?? w.startedAt, now) }
-}
-
 /** Laufzeit in Sekunden ohne Pausen. */
 export function workoutElapsedS(w: Pick<ActiveWorkout, 'startedAt' | 'pausedMs' | 'pausedAt'>, now: number): number {
   return Math.max(0, ((w.pausedAt ?? now) - w.startedAt - w.pausedMs) / 1000)
-}
-
-export function pauseWorkout(w: ActiveWorkout, now: number): ActiveWorkout {
-  return w.pausedAt != null ? w : { ...w, pausedAt: now }
-}
-
-export function resumeWorkout(w: ActiveWorkout, now: number): ActiveWorkout {
-  return w.pausedAt == null ? w : { ...w, pausedMs: w.pausedMs + Math.max(0, now - w.pausedAt), pausedAt: null }
 }
 
 /** Letzte Aktivität; ältere Zwischenstände ohne Feld: der Start. */
@@ -224,9 +207,6 @@ export function forgottenAssumedPlanned(w: Pick<ActiveWorkout, 'startedAt' | 'pa
   return forgottenElapsedS(w, now) > forgottenElapsedS({ ...w, plannedMin: undefined }, now)
 }
 
-/** Eingetragene Dauer: ganze Minuten von 1 bis 600. Alles andere wird abgelehnt, nie umgedeutet. */
-export const validMinutes = (v: number): boolean => Number.isInteger(v) && v >= 1 && v <= 600
-
 /** Absichten, die im Tagebuch Ausdauer sind. */
 const ENDURANCE_INTENTS: readonly string[] = ['AEROBIC_BASE', 'THRESHOLD', 'VO2MAX', 'REPEATED_SPRINT', 'REPEATED_HIGH_INTENSITY', 'LONG_ENDURANCE', 'RECOVERY_AEROBIC']
 
@@ -247,8 +227,6 @@ export function diaryKindOfSession(s: { kind: string; primaryIntent: string; blo
 
 /** Notiz einer Plan-Einheit im Tagebuch: die Kennung «plan:…», dahinter die eigene Notiz (etwa aus der Rundenuhr). */
 export const planNote = (sessionId: string, note?: string | null): string => `plan:${sessionId}${note?.trim() ? ` · ${note.trim()}` : ''}`.slice(0, 200)
-/** Lesbarer Teil einer Tagebuch-Notiz ohne die Kennung davor; leer, wenn nichts dahinter steht. */
-export const shownNote = (note: string): string => (/^plan:\S/.test(note) ? note.split(' · ').slice(1).join(' · ') : note.replace(/^frei:/, '')).trim()
 const isPlanNote = (note: string, sessionId: string): boolean => note === planNote(sessionId) || note.startsWith(`${planNote(sessionId)} · `)
 
 /**
@@ -271,7 +249,5 @@ export function mislabelledEnduranceIds(athlete: {
   return athlete.diary.flatMap((e) => e.sessions.filter((s) => s.kind === 'strength' && origin.has(s.id) && isPlanNote(s.note, origin.get(s.id) ?? '')).map((s) => s.id))
 }
 
-/** Gemessene Dauer in ganzen Minuten für das Tagebuch (1..600). */
-export function measuredMinutes(w: Pick<ActiveWorkout, 'startedAt' | 'pausedMs' | 'pausedAt'>, now: number): number {
-  return Math.min(600, Math.max(1, Math.round(workoutElapsedS(w, now) / 60)))
-}
+// Erst mit den Bildschirmen gebraucht, steht darum ausserhalb des Startpakets: `activeWorkoutRun.ts`.
+export { startWorkout, touchWorkout, pauseWorkout, resumeWorkout, validMinutes, shownNote, measuredMinutes } from './activeWorkoutRun'

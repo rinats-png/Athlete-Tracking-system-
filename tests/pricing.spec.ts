@@ -1,17 +1,6 @@
 import { expect, test } from '@playwright/test'
-import {
-  ATHLETE_PLANS,
-  COACH_TIERS,
-  FREE_CORE,
-  INSTITUTION_PROFILES,
-  athletePlan,
-  athletesMeasuredInWindow,
-  buildEnquiryText,
-  coachTierFor,
-  extraFeatures,
-  perAthleteYearEur,
-  type PlanFeature,
-} from '../src/data/pricing'
+import { ATHLETE_PLANS, COACH_TIERS, FREE_CORE, athletePlan, type PlanFeature } from '../src/data/pricing'
+import { INSTITUTION_PROFILES, athletesMeasuredInWindow, buildEnquiryText, coachTierFor, extraFeatures, perAthleteYearEur } from '../src/data/pricingOffers'
 import { openGuest } from './helpers'
 
 /**
