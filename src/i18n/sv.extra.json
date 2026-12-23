@@ -2716,7 +2716,7 @@
         "evidenced": "Styrkt av dina data",
         "hint": "En fingervisning, ingen diagnos"
       },
-      "findingNote": "En iakttagelse beskriver vad som syns tydligast i dina data. Den ersätter varken träning eller medicinsk rådgivning. KYDON-regel, inte vetenskapligt granskad: KYDON rapporterar ett volymsprång först från 30 km per vecka och mer än 30 % ökning. Därunder ges ingen varning. Det krävs också två avslutade veckor med data; jämförelsen görs med snittet av högst fyra veckor före.",
+      "findingNote": "En iakttagelse beskriver vad som syns tydligast i dina data. Den ersätter varken träning eller medicinsk rådgivning. KYDON-regel, inte vetenskapligt granskad: KYDON rapporterar ett volymsprång först från 30 km per vecka och mer än 30 % ökning. Därunder ges ingen varning. Det krävs också två avslutade veckor med data. Jämförelsen görs med snittet av de räknade veckorna bland de fyra före (registrerade lopp eller dokumenterad vila); veckan närmast före måste räknas.",
       "period": "Period",
       "sourceNote": "Alla värden räknas ut från dina importerade pass på den här enheten.",
       "form": {
@@ -2857,7 +2857,7 @@
       "volume_jump": {
         "lead": "Din volym har",
         "accent": "hoppat",
-        "text": "Förra veckan låg {{pct}} procent över snittet före: {{km}} km. KYDON-regel, inte vetenskapligt granskad: Var extra uppmärksam på besvär efter ett sådant språng."
+        "text": "Förra veckan låg {{pct}} procent över snittet före: {{km}} km. Jämförelseveckor med registrerade lopp eller dokumenterad vila: {{weeks}}. KYDON-regel, inte vetenskapligt granskad: Var extra uppmärksam på besvär efter ett sådant språng."
       },
       "hard_too_hard": {
         "lead": "Hårda pass ligger",
