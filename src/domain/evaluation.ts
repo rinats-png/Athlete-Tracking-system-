@@ -13,6 +13,7 @@ import {
   exclusionOf, metricKeysFor, REQUIREMENT_GAPS, selectForResult, subjectOf,
   type Candidate, type RatingContext, type RatingGap, type RatingLevel, type Selection } from '@/domain/referenceSelection'
 import { gapKey } from '@/domain/meaning'
+import { protocolDeviationKey } from '@/domain/protocolDeviation'
 import { shownRank } from '@/domain/rankDisplay'
 import type { MaxAgeSettings } from '@/domain/testMaxAge'
 import { goalProgress, goalVariantUnclear, type GoalProgress } from '@/domain/testGoal'
@@ -97,6 +98,8 @@ export interface EvaluationGroup {
   source: ReferenceEntry['source']
   quality: ReferenceQuality
   protocolNote: ReferenceEntry['protocolNote'] | null
+  /** Textschlüssel der Hinweiszeile zum abweichenden Ablauf. Wo er steht, gehört sie sichtbar neben den Vergleich. */
+  deviationKey: string | null
 }
 
 /** Wo der Wert in der Gruppe liegt. Leer ist, was Quelle oder Gruppengrösse nicht hergeben. */
@@ -307,7 +310,7 @@ function comparisonEvaluation<K extends ComparisonKind>(kind: K, testSlug: strin
     ownDiscipline: reasons.includes('own_discipline'),
     group: {
       label: entry.cohortLabel, cohort: entry.cohort, persons: shown.persons, tier: shown.tier, sex: entry.sex, ageMin: entry.ageMin, ageMax: entry.ageMax,
-      disciplineIds: entry.disciplineIds ?? [], source: entry.source, quality: entry.quality, protocolNote: entry.protocolNote ?? null,
+      disciplineIds: entry.disciplineIds ?? [], source: entry.source, quality: entry.quality, protocolNote: entry.protocolNote ?? null, deviationKey: protocolDeviationKey(entry),
     },
     place: {
       percentile,

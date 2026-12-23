@@ -12,7 +12,7 @@ import { Button } from '@/components/ui/Button'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { RatingScale, RatingWord } from '@/features/shared/RatingScale'
 import { isModelPercentile } from '@/domain/referenceSelection'
-import { BenchmarkRow, centerLine, centerText, percentileLabel, personsText } from '@/features/shared/BenchmarkRow'
+import { BenchmarkRow, centerLine, centerText, DeviationNote, percentileLabel, personsText } from '@/features/shared/BenchmarkRow'
 import { GoalBlock } from '@/features/shared/GoalBlock'
 import { ReferenceSpectrum, type SpectrumMark } from '@/components/signature/ReferenceSpectrum'
 import { useLocale } from '@/features/shared/useLocale'
@@ -445,6 +445,7 @@ function ComparisonDetails({
   return (
     <>
     {center && <p className="border-t border-line pt-3 text-[13px] text-ink-secondary" data-testid="result-center">{center}</p>}
+    <DeviationNote entry={entry} />
     <details className="group border-t border-line" data-testid="result-sources">
       <summary className="flex min-h-12 cursor-pointer flex-wrap items-center justify-between gap-x-3 py-2 text-[14px] font-semibold">
         {t('result.sources')}

@@ -17,6 +17,13 @@
       "low_source_quality": "La fuente es fiable solo de forma limitada para una comparación.",
       "machine_read": "Los valores se leyeron de la fuente de forma automática y ninguna persona los ha comprobado todavía."
     },
+    "deviation": {
+      "pull_up_max_reps": "Procedimiento distinto: en la fuente se hicieron las dominadas en una viga, no en una barra.",
+      "vertical_jump_reach": "Procedimiento no del todo conocido: la fuente no indica el número de intentos, la valoración ni el impulso de brazos.",
+      "judogi_chin_up_reps": "Procedimiento distinto: la fuente cuenta con la máxima flexión del codo; la app, solo con la barbilla por encima del agarre.",
+      "shuttle_5x5m": "Procedimiento no del todo conocido: la fuente no indica el cronometraje ni la salida.",
+      "seated_med_ball_throw": "Procedimiento distinto: la fuente usa el mejor de dos intentos; la app, el mejor de tres. No indica la posición de las piernas ni el punto de medición."
+    },
     "rank": "Rango de aproximadamente {{rank}} sobre 100, posible entre {{from}} y {{to}}",
     "rankNote": "El intervalo solo tiene en cuenta el número de personas del grupo, no la variación de tu medición."
   },

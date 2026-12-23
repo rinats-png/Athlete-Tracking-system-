@@ -10,6 +10,7 @@ import type { ReferenceComparison } from '@/data/references'
 import { readByAi } from '@/data/referencesBase'
 import type { AppLocale } from '@/i18n/locales'
 import { pick } from '@/i18n/pick'
+import { protocolDeviationKey } from '@/domain/protocolDeviation'
 
 /** Perzentile über 99 werden nicht als «100» gezeigt: das Perzentil ist geklemmt, nicht gemessen. */
 export function percentileLabel(percentile: number, locale: AppLocale): string {
@@ -88,6 +89,13 @@ export const personsText = (entry: ReferenceComparison['entry'], t: TFunction): 
       ? t('testInfo.n', { n: entry.source.n })
       : t('testInfo.nUnknown')
 
+/** Eine Zeile, welche Einzelheit im Ablauf der Quelle abweicht. Steht sichtbar am Vergleich, nie nur im Aufklappteil. */
+export function DeviationNote({ entry }: { entry: ReferenceComparison['entry'] }) {
+  const { t } = useTranslation()
+  const key = protocolDeviationKey(entry)
+  return key && <span className="mt-1 block text-[12px] text-ink" data-testid="protocol-deviation">{t(key)}</span>
+}
+
 /** Eine Referenzgruppe mit dem eigenen Ergebnis darin (Konzept §17, §18). */
 export function BenchmarkRow({ comparison }: { comparison: ReferenceComparison }) {
   const { t } = useTranslation()
@@ -108,6 +116,7 @@ export function BenchmarkRow({ comparison }: { comparison: ReferenceComparison }
         <span className="label-tag">{t(`result.groups.${entry.cohort}`)}</span>
         <span className="block text-[13px]">{pick(entry.cohortLabel, locale)}</span>
         {center && <span className="block text-[12px] text-ink-secondary">{center}</span>}
+        <DeviationNote entry={entry} />
         <span className="block text-[11px] text-ink-muted">
           {t('result.quality', { quality: entry.quality })} · {entry.source.study} · {personsText(entry, t)}
           {isModelPercentile(comparison) && ` · ${t('result.modelPercentile')}`}

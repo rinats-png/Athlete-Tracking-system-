@@ -45,19 +45,23 @@ Aus dem Skript. Ein Test kann mehrere Arten tragen, die Zeilen ergeben zusammen 
 |---|---|---|---|---|
 | Norm | 0 | 15 | 141 | 5 |
 | Empirisch | 3 | 10 | 143 | 5 |
-| Orientierung | 24 | 38 | 94 | 5 |
+| Orientierung | 15 | 32 | 109 | 5 |
 | Entwicklung | 88 | 72 | 0 | 1 |
 | Ziel | 88 | 72 | 0 | 1 |
 
-Ohne sinnvolle Auswertung ist **1** Test (`taaa_test`). Für 134 Tests gibt es heute Entwicklung und Ziel, aber keinen Fremdvergleich.
+Ohne sinnvolle Auswertung ist **1** Test (`taaa_test`). Für 143 Tests gibt es Entwicklung und Ziel, aber keinen Fremdvergleich.
 
 - Kniebeuge und Kreuzheben zählen nur noch als empirisch: Kleine Wettkampfgruppen (unter 120 Personen) galten vorher als Orientierung (Mangel BW-2 der Abnahme).
 - **ja** heisst: für mindestens eine passende Person heute möglich, mit einer passenden Messung nachgerechnet.
 - **bedingt** bei Norm, Empirisch und Orientierung: Quelle vorhanden, noch nicht eingebaut oder mit offener Bedingung. Bei Entwicklung und Ziel: möglich, wenn Gerät, Vorgabe oder Aufbau gleich bleiben.
-- Die ursprünglich 47 bedingten Orientierungen sind einzeln gegen den Bestand geprüft (Register, `BEDARF-98.md`, Verzeichnis der Datensätze; Originalarbeiten nicht neu gelesen).
-  Neun sind jetzt «nein», weil es keine passenden Werte oder zu wenige Personen gibt oder dagegen entschieden ist: `cooper_12min`, `threshold_run_30min`, `ksat_karate`, `taikt_kick_test`,
-  `marathon_finish_time`, `hr_recovery_60s`, `fencing_endurance_test`, `jjapt`, `special_wrestling_fitness_test`. Bei den übrigen 38 nennt die Übersicht, was fehlt: Festlegung in der App 15, Auskunft 8, Rechte 7, Volltext 7, Rohdaten 1.
-  Die Sitzung Referenzen hat zwölf davon mit ihren Akten abgeglichen (die neun gestrichenen, dazu `repeated_sprint_ability`, `special_judo_fitness_test`, `bosco_jump_60s`), die übrigen 35 nicht. Das ist keine fachliche Freigabe.
+- Die ursprünglich 47 bedingten Orientierungen sind einzeln geprüft: **24 sind «nein»**, 23 bleiben bedingt. Neun gestrichene hat der Erbauer am Bestand bestimmt und die Sitzung Referenzen mit ihren Akten abgeglichen.
+  39 hat eine weitere Sitzung an den Originalarbeiten gegengelesen (`docs/forschung/orientierung/gegenpruefung.md` auf `cloud/b-recherche`, Stand a64bbf53). Die übrigen acht (sieben gestrichene und `bosco_jump_60s`) sind nur mit den Akten abgeglichen.
+- Neun Tests, die die App heute mit Vergleich zeigt, gelten als bedingt statt «ja», weil die Gegenlesung sie dem Betreiber vorlegt. Regel: «ja» nur, wenn keine Entscheidung zum Ablauf offen ist.
+  `plank_hold`, `strength_10rm`, `multiple_jump_test`: Anleitung angleichen. `farmers_carry`: Die Gegenlesung empfiehlt Ausblenden. Diese vier sind auf `cloud/b-referenzen-auflagen` bis zur Antwort gesperrt.
+  `pull_up_max_reps`, `vertical_jump_reach`, `judogi_chin_up_reps`, `shuttle_5x5m`, `seated_med_ball_throw`: Sie empfiehlt einen sichtbaren Hinweis. Er steht jetzt in 8 Sprachen als eigene Zeile an jedem dieser Vergleiche (`src/domain/protocolDeviation.ts`); genügt er dem Betreiber, werden sie wieder «ja».
+  Auf diesem Zweig zeigt die App noch alle neun, nach dem Zusammenführen nur noch diese fünf.
+- Von den 15 «ja» sind 14 gegengelesen. `inverted_row_max_reps` war nicht prüfbar (nur Kurzfassung zugänglich). `t_test_agility`: Die App erfasst nicht, ob die Kegel berührt wurden.
+- Ohne weitere Entscheidung einbauen lässt sich nur `deadlift_3rm_aft` (Frauen 18 bis 29). Alles ist KI-Lesung, keine fachliche Freigabe.
 
 ## Warum zurzeit keine Gruppe eine Einstufung ergibt
 
@@ -76,27 +80,26 @@ Alle acht Studien mit ihren 54 Gruppen geprüft, anhand der Angaben im Bestand (
 | Tomkinson 2025, Griffkraft | 20 | berechtigt | Am nächsten an einer Norm (A): Die Quelle nennt ihre Werte Normen, Haltung und Alter passen. Offen: Perzentile aus simulierten Daten; die App verlangt weder die zweite Hand noch ein hydraulisches Gerät |
 | Dodds 2014, Griffkraft | 6 | berechtigt | bleibt C: gilt nur für genau 5, 10 und 15 Jahre, gemischte Geräte, mit 15 wurde niemand gemessen |
 | Pratt 2021, Griffkraft stehend | 12 | vorsichtig | Kandidat für B: Haltung und Kennzahl passen, zwei statt drei Versuche, keine Zufallsauswahl |
-| Tremblay 2018, Unterarmstütz | 10 | vorsichtig | Kandidat für B: Abbruchregel passt als Vorgabe; keine Zufallsauswahl, Werte der Jungen ungleichmässig |
-| Piper 2021, Bankdrücken 10RM | 1 | vorsichtig | Kandidat für B: Übung passt; Studenten einer Hochschule |
+| Tremblay 2018, Unterarmstütz | 10 | berechtigt | bleibt C: Die Quelle zählt jeden Formfehler, die App nur das Absinken der Hüfte |
+| Piper 2021, Bankdrücken 10RM | 1 | berechtigt | bleibt C: enge Einzelgruppe, Suchweg in der App nicht festgelegt |
 | Aandstad 2021, Klimmzüge | 2 | berechtigt | bleibt C: Balken statt Stange, bei der Musterung mehr Fitte |
 | Nikolaidis 2018, Wingate | 2 | berechtigt | bleibt C: Start und Haltung nennt die Quelle nicht, die App fragt die Bremsart nicht ab |
 | Schwesig 2019, Laktatstufentest | 1 | berechtigt | bleibt C: Stufendauer und Steigerung legt die App nicht fest |
 
-Heute erfüllt also keine Quelle die Bedingungen für A. Für 23 Gruppen wäre B vertretbar; das bringt einen treffenderen Namen, aber weiterhin keine Stufe.
+Heute erfüllt also keine Quelle die Bedingungen für A. Für die 12 Gruppen von Pratt wäre B vertretbar; das bringt einen treffenderen Namen, aber weiterhin keine Stufe.
 
 **Zweite Sicht (Sitzung Referenzen, sie hat die Bindungen eingebaut):** gleiche Zahlen. Auch dort ist Tomkinson der einzige Kandidat für eine Norm, dagegen sprechen die zusammengefassten
-Länder und umgerechneten Werte. Bei Pratt, Tremblay und Piper hält sie «Orientierung» für richtig (Pratt: zwei Versuche; Tremblay: eine Korrektur erlaubt; Piper: enge Einzelgruppe).
-Der Vorschlag B für diese 23 Gruppen ist also strittig und braucht eine fachliche Entscheidung.
+Länder und umgerechneten Werte. Bei Pratt, Tremblay und Piper hält sie «Orientierung» für richtig. Den eigenen Vorschlag B für Tremblay und Piper habe ich nach der Gegenlesung
+der Originale zurückgezogen. Strittig bleibt nur Pratt (zwei statt drei Versuche), 12 Gruppen.
 
 ## Offen
 
 | Punkt | Wartet auf |
 |---|---|
-| 35 bedingte Orientierungen sind nur vom Erbauer geprüft | Sitzung Referenzen oder fachliche Prüfung |
 | Sollen die 54 Studiengruppen das Viertel in Worten nennen? | Betreiber |
 | Rang zwischen den Marken ab 200 Personen: «P62» oder nur «zwischen P50 und P75»? Die Schnittstelle zeigt bis dahin nur den Bereich, die vorhandene Vergleichszeile (`BenchmarkRow.tsx`) bei Orientierungen noch den Rang | Betreiber; danach stellt Bereich A `RANK_RULE` ein und schliesst `BenchmarkRow.tsx` an |
 | Tomkinson als Norm: simulierte Daten zulässig? Zweite Hand und Gerät verlangen? | Betreiber, fachliche Prüfung |
-| 23 Gruppen von C nach B | Betreiber, fachliche Prüfung |
+| 12 Gruppen (Pratt) von C nach B | Betreiber, fachliche Prüfung |
 | `taaa_test` auf Tritte je Intervall umstellen (Schemaänderung) | Betreiber |
 | Texte des Fremdvergleichs (`evaluationGapKey`, `comparisonLimitKey`, `evaluation.rank`) liegen in acht Sprachen bereit und müssen angezeigt werden | Bereich C |
 | Vorhandene Anzeigen rechnen Stufen noch ohne das Kennzeichen `normative`. Heute ohne Wirkung, weil kein Eintrag eine Stufe trägt; vor der ersten Norm anzugleichen | Bereich A mit Referenzen |
