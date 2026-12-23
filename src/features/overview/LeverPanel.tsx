@@ -152,6 +152,11 @@ function LeverRow({ row, rank }: { row: RequirementRow; rank: number }) {
         </span>
         <span>{t('lever.evidence', { count: row.measurements })}</span>
       </p>
+      {row.basis && (
+        <p className="mt-0.5 text-[11px] leading-snug text-ink-muted [overflow-wrap:anywhere]" data-testid="lever-group">
+          {t('lever.group', { group: pick(row.basis.label, locale) })}
+        </p>
+      )}
       {meaning && <p className="mt-1 text-[11px] leading-snug text-ink-muted">{meaning}</p>}
     </li>
   )

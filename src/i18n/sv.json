@@ -1149,6 +1149,7 @@
     "saved": "Sparat."
   },
   "lever": {
+    "group": "Jämförelsegrupp: {{group}}",
     "title": "Kravgap",
     "intro": "Din disciplins krav mot din uppmätta profil, axel för axel.",
     "requirement": "Krav",

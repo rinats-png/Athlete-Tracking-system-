@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { openGuest } from './helpers'
+import { withReference } from './referenceFixture'
 import { evaluateResult } from '../src/domain/evaluation'
 import { recommendations } from '../src/domain/insights'
 import { ratingContextOf } from '../src/domain/referenceSelection'
@@ -117,4 +118,16 @@ test('neueste Messung ohne Wert: keine Empfehlung aus der älteren, nächster Sc
   const p = staerkenProfil({ profile: profile({ testGoals: goals }), results }, asOf)
   expect(p.naechsterSchritt).toBe('wiederholen')
   expect(p.moeglichkeiten).toEqual([])
+})
+
+test('eine Norm allein gibt keinen Trainingsschwerpunkt', () => {
+  // Heute ist kein Eintrag eine Norm: der Fall legt für die Dauer des Aufrufs eine an.
+  const norm = { testSlug: 'sprint_30m', metricKey: 'durationSeconds', method: 'percentiles', values: [5.2, 5, 4.8, 4.6, 4.4, 4.2, 4], percentileAnchors: [5, 10, 25, 50, 75, 90, 95], disciplineIds: undefined, normative: true }
+  withReference(norm as never, () => {
+    const results = [{ ...r('sprint_30m', '2026-04-20', 4.9), values: { durationSeconds: 4.9 } } as StoredResult]
+    const p = staerkenProfil({ profile: profile(), results }, asOf)
+    expect(p.moeglichkeiten.map((a) => a.grundlage)).toEqual(['vergleich'])
+    const rec = recommendations(results, { sex: 'male', birthDate: '1996-01-01' }, asOf, 'live').filter((x) => x.kind === 'address_limiter')
+    expect(rec.map((x) => [x.values.context, x.emphasis])).toEqual([['vergleich', null]])
+  })
 })

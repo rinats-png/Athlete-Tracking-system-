@@ -220,7 +220,7 @@ export function recommendations(
       dimension,
       // Nur hier: der Schwerpunkt gehört zur inhaltlichen Beobachtung, nicht
       // zu den Hinweisen auf die Datenlage.
-      emphasis: aussage.grundlage !== 'entwicklung' && suggestsFromFeedback(mode) && dimension ? emphasisFor(dimension) : null,
+      emphasis: aussage.grundlage === 'ziel' && suggestsFromFeedback(mode) && dimension ? emphasisFor(dimension) : null,
       emphasisConfidence: emphasisConfidence(evidence),
     })
   }

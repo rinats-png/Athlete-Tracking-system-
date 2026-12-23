@@ -1149,6 +1149,7 @@
     "saved": "Guardado."
   },
   "lever": {
+    "group": "Grupo de comparación: {{group}}",
     "title": "Brecha de exigencia",
     "intro": "La exigencia de tu disciplina frente a tu perfil medido, eje por eje.",
     "requirement": "Exigencia",

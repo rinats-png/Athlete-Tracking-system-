@@ -1149,6 +1149,7 @@
     "saved": "Opgeslagen."
   },
   "lever": {
+    "group": "Vergelijkingsgroep: {{group}}",
     "title": "Eisenkloof",
     "intro": "De eis van je discipline tegenover je gemeten profiel, as voor as.",
     "requirement": "Eis",

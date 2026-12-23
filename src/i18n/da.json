@@ -1149,6 +1149,7 @@
     "saved": "Gemt."
   },
   "lever": {
+    "group": "Sammenligningsgruppe: {{group}}",
     "title": "Afstand til kravet",
     "intro": "Din disciplins krav mod din målte profil, akse for akse.",
     "requirement": "Krav",

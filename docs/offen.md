@@ -51,8 +51,7 @@ Stand: 23. Dezember 2026
 
 Nachtrag (zweite Runde): Prüfbefunde 2–6 behoben; nicht abgenommen. Offen:
 - Befund 1 («Veränderung hält an») wartet auf `cloud/b-gestuetzt` in `cloud/integration`.
-- Entscheidung Koordination: `abnahme-methodenklassen.spec.ts:1237` erwartet einen Trainingsschwerpunkt, den die Vorgabe streicht.
-- Schon auf `cloud/integration` rot (nicht aus diesem Zweig): `diagnostics:118`, `profile-context:151`, `import-korrektur` (2), `versuche` (3), `zeitfeld:227`.
+- Gegenprüfung: LeverPanel nennt die Vergleichsgruppe; Norm allein gibt keinen Schwerpunkt mehr (beide behoben, nachzuprüfen).
 
 ## Stand 23.12. — Rechenwege S-4, S-5, S-8 und S-11 (`cloud/b-stichprobe`)
 

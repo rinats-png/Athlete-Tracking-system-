@@ -1149,6 +1149,7 @@
     "saved": "Lagret."
   },
   "lever": {
+    "group": "Sammenligningsgruppe: {{group}}",
     "title": "Kravgap",
     "intro": "Kravet i disiplinen din mot din målte profil, akse for akse.",
     "requirement": "Krav",

@@ -1149,6 +1149,7 @@
     "saved": "Enregistré."
   },
   "lever": {
+    "group": "Groupe de comparaison : {{group}}",
     "title": "Écart à l'exigence",
     "intro": "L'exigence de ta discipline face à ton profil mesuré, axe par axe.",
     "requirement": "Exigence",

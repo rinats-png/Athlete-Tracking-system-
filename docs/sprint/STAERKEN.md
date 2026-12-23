@@ -56,7 +56,9 @@ Nur «noch nicht beurteilbar» für die hoch verlangten Fähigkeiten und «Miss 
 - Ein schon beim Ausgangswert erfülltes Ziel ist keine Stärke (wie in der Zielanzeige am Test).
 - Richtung in Worten der Leistung («besser», «schlechter»), nicht des Zahlenwerts: bei Zeiten ist kleiner besser.
 - Offen: «Veränderung hält an» (Befund 1) wartet auf `heldChange` aus `cloud/b-gestuetzt`.
-- Offen: `abnahme-methodenklassen.spec.ts:1237` erwartet einen Trainingsschwerpunkt aus Vergleich und Achsenabstand; beides entfällt nach dieser Vorgabe.
+- Gewollt (Entscheid Koordination): kein Trainingsschwerpunkt aus Achsenabstand oder Gruppe. Netz, Profil und Schwächenanalyse bleiben.
+- Einen Schwerpunkt gibt nur noch ein selbst gesetztes Ziel, auch eine Norm allein nicht.
+- Die Hebel-Liste nennt je Zeile ihre Vergleichsgruppe.
 
 - Startpaket: `gapKey` und `reclassification` liegen in eigenen Dateien, damit die Auswertung nicht die Testanleitungen hineinzieht (1640 → 1489 KB, Grenze 1500).
 - Drei Prüffälle (`analyseWortlaut`, `streichungen-katalog-p10`, `horizontal-overflow`) zeigen auf die neuen Texte statt auf die gestrichenen.
