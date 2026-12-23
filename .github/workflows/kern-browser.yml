@@ -1,0 +1,31 @@
+# Kernprüfungen ohne die App in Firefox und WebKit (tests/kern). Die Cloud-Umgebung hat nur Chromium.
+#
+# Ausgelöst nur über den Zweig `cloud/s-supabase-kernlauf`, sonst liefe er bei jedem Push mit. Kein Tor.
+name: Kern Firefox und WebKit
+
+on:
+  push:
+    branches: ['cloud/s-supabase-kernlauf']
+
+permissions:
+  contents: read
+
+jobs:
+  kern:
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, browser: firefox }
+          - { os: ubuntu-latest, browser: webkit }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npx playwright test -c tests/kern/playwright.kern.config.ts --project=${{ matrix.browser }} --trace off
