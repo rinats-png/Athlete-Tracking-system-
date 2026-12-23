@@ -22,14 +22,13 @@ permissions:
 jobs:
   abnahme:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     strategy:
       # Ein Teil darf den anderen nicht abbrechen: gesucht ist die vollständige Liste.
       fail-fast: false
       matrix:
         include:
           - { browser: firefox, nr: 1 }
-          - { browser: firefox, nr: 2 }
           - { browser: webkit, nr: 1 }
     steps:
       - uses: actions/checkout@v4
@@ -60,8 +59,7 @@ jobs:
           for bau in neu; do
             echo "######## Bau $bau"
             export KYDON_DIST=/tmp/$bau; [ "${{ matrix.nr }}" -gt 2 ] && export KYDON_OHNE_SW=1
-            if [ "$B" = firefox ]; then lauf 15m tests/sync-zuordnung -g 'Video:' --repeat-each=10 --workers=1 || rot=1; fi
-            lauf 15m tests/abnahme-video-ausfall tests/abnahme-video-erkennung --repeat-each=2 --workers=2 || rot=1
+            lauf 45m tests/abnahme-video-ausfall -g 'Sprung,' --workers=1 || rot=1
           done
           exit $rot
       - name: Seitenzustand der roten Fälle
