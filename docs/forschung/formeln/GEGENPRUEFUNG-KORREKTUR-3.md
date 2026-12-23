@@ -131,3 +131,92 @@ Probe ohne Commit: Konflikte nur in `docs/offen.md` und `src/domain/protocolMatc
 - Übersetzungen durch Muttersprachler; en, es, nl, da, nb nicht am Bildschirm.
 - Import derselben Einheit aus zwei verschiedenen Quellen.
 - Ein Nebenbefund: Mit einem ungültigen Tagebucheintrag im Speicher lief die Seite bei 320 px um 37 px über, mit gültigem nicht. Ursache nicht gesucht.
+
+---
+
+# Nachtrag: Runde 2, Stand `05131e5d` (23.12.2026)
+
+Geprüft wurde der Unterschied zu `303239e7`, einschliesslich der eingemischten Integration (`bd2b5dfc`). Kein Produktcode geändert.
+
+**Urteil Übernahme in die Integration: ja.** K1 bis K4 und die Rechenfehler B2 bis B6 sind behoben, B1 bis auf einen Rest. Kein neues fachliches Hindernis. **Das Urteil gilt für den geprüften Stand `05131e5d` auf Grundlage von `bd2b5dfc`.** Die Integration steht inzwischen auf `676b2643` (140 Dateien weiter). Eine Probe ohne Commit ergibt 35 Dateien mit Konflikten, darunter `formulaRegistry.ts`, `ReportScreen.tsx`, `DevelopmentBlock.tsx`, `TestRunScreen.tsx` und Textdateien in allen acht Sprachen. Das aufgelöste Ergebnis ist neu zu prüfen, mindestens mit den 22 Dateien aus Punkt 6 und mit B1/B2 am Bildschirm.
+**Urteil Auslieferung: nein, noch nicht.** Vorher zu beheben: R2-1, und die Zusammenführung mit der heutigen Integration ist zu prüfen. Offen bleiben ausserdem die Freigaben des Betreibers, die volle Prüfsammlung und die Abnahme nach der Abnahmematrix.
+
+## Offen, der Reihe nach
+
+- **R2-1 · mittel (Rest von B1).** Hat ein Test *nur* entfallene Ergebnisse, verschweigt der Verlauf sie. Ist es das einzige Ergebnis der Person, steht unter `/verlauf` «Noch kein Verlauf. Sobald Ergebnisse da sind …», obwohl eines da ist. Neben anderen Tests steht «In diesem Zeitraum liegt keine Messung». `ExcludedNote` gibt nichts aus, sobald kein vergleichbares Ergebnis übrig ist. Unter «Meine Werte», am Ergebnis, im Bericht und in der CSV ist es mit Grund sichtbar.
+- **R2-2 · klein (B2).** Fehlt eine Pflichteingabe, nennt der Verlauf den falschen Grund: «Nicht in der Kurve, weil anders gemessen (Methode, Ausführung, Protokoll oder Last)». In der Liste «Meine Werte» steht die Zahl ohne jeden Hinweis. Der richtige Grund steht am Ergebnis.
+- **R2-3 · klein.** Zwei neue Prüffälle schützen nichts, sie sind auch gegen `303239e7` grün. B3 benutzt Feldnamen, die es im Test nicht gibt (`height1Cm` statt `sjHeight1Cm`, `pushOffCm` fehlt). B5 prüft sieben 200-m-Zeiten, von denen keine betroffen war; betroffen waren zwischen 60 und 600 s genau 105, 193, 210, 386, 387 und 420. Der Code ist in beiden Fällen richtig.
+- **R2-4 · klein.** Bei unklarer Form nennt der Text den Grund, aber keinen Ausweg: keine Dauer und, anders als beim Hinweis zu den letzten 35 Tagen, kein Weg ins Tagebuch. Dabei hilft Nachtragen deutlich (unten).
+- **R2-5 · klein.** `docs/sprint/MATHEMATIK-PRUEFUNG.md` nennt R1 und R3 bis R6 noch ungeprüft; `docs/offen.md` führt die alten Ergebnisse noch als «in Arbeit».
+- **R2-6 · klein, alt.** Der Überlauf von 37 px, siehe Punkt 7.
+
+## 1. K1 bis K3
+
+| Prüfung | `303239e7` | `05131e5d` |
+|---|---|---|
+| K1: Form fehlt bei 0/1/2/3/4/7 belegten Ruhetagen nach der letzten Einheit (je 1500 Bestände) | 0,2/0,1/38/71/98/99,5 % | 0,2/0,1/0,2/0,1/0,2/0,1 % |
+| K2/K3: mehrdeutige Bestände, die noch Zahl, Zunahme oder Überlastbefund zeigen (2805) | ja, siehe K2 oben | 0 |
+| lückenlose Bestände, die abweichen (6000; Form, Zunahme, Kurve, Umfang, Prognose) | – | 0 |
+| Umfangssprung und Wochenziel gegen eigene Rechnung (20 000) | 0 | 0 |
+
+**Bleibt etwas leer?** Nein. Bei unklarer Form ersetzt ein Feld mit Titel und Grund die Zahlen, die Kurve und die Zeitraumwahl; in de, fr und sv bei 320 px gelesen.
+
+**Die 37 % neu gemessen.** Bestand: 150 Tage nur Läufe (vier je Woche), danach werden auch die Ruhetage eingetragen; je 1000 lockere Bestände und rund 460 mit Überlast.
+
+| Tage mit Ruhetagen | 35 | 49 | 63 | 84 | 112 | 140 | 180 |
+|---|---|---|---|---|---|---|---|
+| Form fehlt | 81 % | 54 % | **35 %** | 20 % | 11 % | 5 % | 1 % |
+| Überlast (Form unter −25) ohne Befund | 12 % | 9 % | 6 % | 2 % | 2 % | 0 % | 0 % |
+
+Sind davor 90 % der Ruhetage eingetragen, fehlt die Form nach 63 Tagen nur in 2 %, bei der Hälfte in 15 % (je 800 Bestände).
+
+**Einstufung: vertretbar, kein Hindernis.** Der Anteil ist gleich geblieben, die Folge ist aber grösser: Vorher fehlte nur das Wort, jetzt fehlen auch Zahl und Kurve. Das ist richtig, weil die Einordnung in diesen Fällen wirklich von unbekannten Tagen abhängt. Der Preis: Wer die Ruhetage neu einträgt, sieht oft über Wochen keine Form, und in 6 % der Überlastfälle fehlt nach 63 Tagen die Warnung. Deshalb R2-4.
+
+## 2. K4
+
+Die drei Prognosetexte und der Registertext `run_vdot` nennen in allen acht Sprachen das jüngste Rennen der letzten 150 Tage, sonst den stärksten Lauf. Riegel und Form sind ebenfalls nachgeführt. `checkLocale` ist für sieben Sprachen ohne Befund.
+
+## 3. B1 bis B6
+
+Nachgebauter Altbestand mit zehn Ergebnissen (CSS zweimal gültig, einmal unmöglich, einmal ohne 200-m-Zeit; Critical Speed mit negativem D′; Cooper 400 m; Ermüdung 100 %; Sprungprofil ohne Gewicht; Koppeltest gültig und unmöglich), in de, fr und sv bei 320 px. Überlauf auf allen Seiten 0.
+
+| Befund | Stand |
+|---|---|
+| B1 still verschwunden | behoben in «Meine Werte» (Liste mit Grund), am Ergebnis («Entfallen: …»), im Bericht und in der CSV (`quality_reasons`, `stored_value`); im Verlauf nur, wenn noch ein vergleichbares Ergebnis da ist: **R2-1** |
+| B2 fehlende Pflichteingabe | behoben: 70 s/100 m bleibt sichtbar, «Unvollständig», nicht in Kurve, Vergleich oder Bestleistung; Grund im Verlauf falsch: **R2-2** |
+| B3 Sprungprofil ohne Gewicht | behoben: 28,2 W/kg bleibt |
+| B4 Cooper unter der Nullstelle | behoben: «Entfallen: VO2max» |
+| B5 CSS bei 3,5-facher Zeit | behoben: keine von 541 ganzen Zeiten mehr gesperrt, 0,1 s darüber weiterhin gesperrt |
+| B6 Ermüdung 100 % aus unmöglicher Eingabe | behoben bei allen fünf Tests; echte 100 % (alle Wiederholungen in den ersten 30 s) bleiben |
+
+**Gespeicherte Ergebnisse:** Jedes ist nach dem Ansehen aller Seiten und nach einem weiteren Speichern Zeichen für Zeichen gleich. Verglichen wurde ab dem ersten Schreiben durch die App, nicht gegen den eingesetzten Rohbestand.
+
+## 4. Lauf ohne Strecke, Register, R7
+
+- Eine Vorwoche mit einem Lauf ohne Strecke zählt nicht mehr; der falsche Sprung von 33 % ist weg.
+- Die Gegenrechnung steht in allen acht Sprachen im Register.
+- Der R7-Verweis hat keinen toten Pfad mehr.
+
+## 5. Nach dem Einmischen
+
+- **Umfangssprung:** Die neuere Fassung ist erhalten: Zählung bis heute, unmögliche Läufe aussortiert. Die Fassung der Integration zählte nur bis zur letzten Einheit. Der Befundtext enthält in keiner der acht Sprachen den Rat, auf Beschwerden zu achten.
+- **Schon Geprüftes:** `runFinding.ts` ist unverändert. In `runMetrics.ts`, `formulaRegistry.ts` und `storedRules.ts` finden sich nur die Änderungen zu K, B und dem Lauf ohne Strecke sowie die CSS-Formel aus dem Formelabgleich. `protocolMatch.ts` ist stark gewachsen; das kommt aus dem Formelabgleich und wurde hier nur gelesen.
+- Kein Textschlüssel der Integration ist verloren.
+- Das Sprungprofil mit 40 kg/34 cm gilt jetzt als «mit Vorbehalt» statt als belastbar.
+
+## 6. Prüffälle
+
+- **Geänderte Sollwerte sind begründet:** `runMetrics` und `umfangssprung` (keine Zahl statt kein Wort) folgen aus K3. Ergänzte Pflichtvorgaben in `durability`, `mathematik-b/c`, `messvarianten` und `testAufwand` folgen aus der Sperre bei fehlender Vorgabe.
+- **Neue Fälle gegen den Code von `303239e7`:** 8 von 11 rot. Grün sind B3 und B5 (R2-3) sowie Critical Speed, das schon vorher richtig war. Zwei Funktionen fehlten dort und wurden für den Lauf durch leere ersetzt; B2 und B4 sind schon deshalb rot.
+- **Gegen `05131e5d`:** 521 Fälle aus 22 Dateien wie erwartet, davon drei als bekannte Abweichung geführt. Typprüfung ohne Befund.
+
+## 7. Überlauf von 37 px
+
+**Alt, nicht aus diesem Zweig.** Gleich in `0732387e`, `303239e7` und `05131e5d`, in de, fr und sv, unter `/heute` und `/analyse/laeufe`. Stelle: `src/features/dashboard/DataLoadNotice.tsx`, Liste der nicht lesbaren Einträge. Sie zeigt die rohe englische Meldung der Datenprüfung («Invalid option: expected one of "strength"|"endurance"|…»), und diese Kette lässt sich nicht umbrechen. Zwei Mängel also: der fehlende Umbruch und ein unübersetzter Text. Mit gültigem Eintrag ist der Überlauf 0.
+
+## Nicht geprüft in Runde 2
+
+- Volle Prüfsammlung, andere Browser, Synchronisation und echte Bestände.
+- Trainer- und Gruppenansichten mit entfallenen Ergebnissen; Einseiter und Druckbild.
+- Der Formelabgleich, die Messfehlerregel, Video und Ladezeit aus der Integration.
+- en, es, nl, da, nb am Bildschirm; Übersetzungen durch Muttersprachler.
