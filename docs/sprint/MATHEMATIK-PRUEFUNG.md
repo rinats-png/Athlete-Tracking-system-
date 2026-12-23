@@ -1,27 +1,30 @@
 # Mathematische Gesamtprüfung
 
 Stand 22.12.2026, Prüfstand `cloud/integration` `2df30430`: alle 326 Prüffälle wie erwartet, Teil D zusätzlich auf `71ced1e3` (Teile A bis D zuerst auf `4f2df7c3` nachgerechnet, Teil E auf `eebf016d`, danach wiederholt; C-35, C-48, C-52, C-76, B-78 und D-18 nach den neuen Schutz- und Schwellenregeln neu hergeleitet). Prüfer: KI-Sitzung «Unabhängige Abnahme»,
-hat nichts davon gebaut. **Keine menschliche Fachprüfung.** Am Produktcode wurde nichts geändert.
+hat nichts davon gebaut.
+Nachtrag 23.12.2026: die 16 zuletzt offenen Wege auf `80a82696` nachgerechnet, Prüfer: KI-Sitzung «Bewertung», hat an diesen 16 nicht mitgebaut. Die übrigen Wege sind dabei nicht erneut gelaufen.
+**Keine menschliche Fachprüfung.** Am Produktcode wurde nichts geändert.
 
 ## Ergebnis
 
-**326 von 342 Rechenwegen unabhängig nachgerechnet: 290 stimmen, 36 weichen ab. 16 sind offen.**
+**Alle 342 Rechenwege unabhängig nachgerechnet: 299 stimmen, 43 weichen ab.** Bei neun Wegen der Bild- und Kameraauswertung gilt das nur für die
+Rechnung: Wie gut die Erkennung echte Aufnahmen trifft, ist ohne Referenzaufnahmen nicht prüfbar (siehe «Nachtrag: die letzten 16»).
 
 | Teil | Bereich | Wege | geprüft | abweichend | offen | Prüffälle |
 |---|---|---|---|---|---|---|
 | A | Bewertung und Statistik | 77 | 71 | 6 | 0 | `tests/mathematik-a.spec.ts` |
-| B | Kennzahlen aus Testeingaben | 100 | 91 | 7 | 2 | `tests/mathematik-b.spec.ts` |
-| C | Belastung, Erholung, Lauf, Ernährung, Training | 80 | 62 | 15 | 3 | `tests/mathematik-c.spec.ts` |
-| D | Import, Uhr, Übersicht, Geometrie | 61 | 46 | 6 | 9 | `tests/mathematik-d.spec.ts` |
-| E | Satzformen, neue Uhrformen, Kampfrunde, Wiedereinstieg | 24 | 20 | 2 | 2 | `tests/mathematik-e.spec.ts` |
-| | **Summe** | **342** | **290** | **36** | **16** | |
+| B | Kennzahlen aus Testeingaben | 100 | 92 | 8 | 0 | `tests/mathematik-b.spec.ts`, `-f` |
+| C | Belastung, Erholung, Lauf, Ernährung, Training | 80 | 64 | 16 | 0 | `tests/mathematik-c.spec.ts`, `-f` |
+| D | Import, Uhr, Übersicht, Geometrie | 61 | 50 | 11 | 0 | `tests/mathematik-d.spec.ts`, `-f`, `-f-oberflaeche` |
+| E | Satzformen, neue Uhrformen, Kampfrunde, Wiedereinstieg | 24 | 22 | 2 | 0 | `tests/mathematik-e.spec.ts`, `-f-oberflaeche` |
+| | **Summe** | **342** | **299** | **43** | **0** | |
 
 **Was das heisst und was nicht:**
 
 - «Geprüft»: Eine eigene Rechnung, neu geschrieben aus der Quelle, dem Lehrbuch oder der dokumentierten Regel, liefert dasselbe wie die App, auch an den genannten Grenzen. Der Sollwert kommt nie aus einer Funktion der App. Ausnahme: Ausgangswerte wie Messfehler (SEM) und Koeffizienten der Näherungen sind teils dem Code entnommen und hier nicht erneut an der Primärquelle gelesen.
 - Bei «Regel der App» ist nur belegt, dass der Code die beschriebene Regel richtig rechnet, nicht dass die Regel fachlich richtig ist. Ob die Formeln der Literatur entsprechen, steht in [formeln.md](../forschung/formeln/formeln.md); dort als Abweichung Geführtes gilt weiter, auch wenn der Weg hier «geprüft» heisst (Beispiel: Laufbelastung Nr. 18).
 - Ein abweichender Grenzfall ist als eigener Weg gezählt, damit er nicht im geprüften Hauptweg verschwindet.
-- Mehrfach erfasste Wege zählen einmal (31 Einträge aus Teil B entfallen, sie stehen in A, C oder D). Bilderkennung ist je Bereich ein offener Eintrag, keine Zahl einzelner Formeln.
+- Mehrfach erfasste Wege zählen einmal (31 Einträge aus Teil B entfallen, sie stehen in A, C oder D). Bilderkennung ist je Bereich ein Eintrag, keine Zahl einzelner Formeln.
 - Wirksamkeit: In jedem Teil wurden Sollwerte absichtlich verfälscht (z. B. n statt n−1, Epley 31 statt 30, 1,96 statt t); die zugehörigen Fälle wurden rot. Verfälscht wurde die Nachrechnung, nicht der Produktcode.
 - Abweichungen stehen als `test.fail(true, 'Mangel M-…')` und werden von selbst rot, sobald sie behoben sind.
 
@@ -77,6 +80,29 @@ Keine offen. **M-D02** (Laufimport mit Dezimalkomma) ist behoben und auf `71ced1
 | M-C09 | Pulszonen über 365 Tage, Text sagt 12 Wochen (bekannt, Nr. 21) | `runMetrics.ts:492` |
 | M-E01 | Übung mit der davor verbinden, obwohl sie schon mit der danach verbunden ist: Die untere fällt ohne Hinweis aus dem Supersatz. In den Unterlagen steht dazu keine Regel; Erwartung ist unsere Auslegung | `superset.ts` `toggleSupersetWithPrevious` |
 | M-D03 | RPE 9,5 aus einem Import wird Reserve 1 statt 0 | `workoutImport.ts:204, 245` |
+
+| M-B53b | Referenzwiederholungen: «Median der übrigen Versuche» enthält den geprüften Versuch selbst. 70°, 90°, 100°: keiner fällt weg, richtig fiele 70° weg (25° Abstand zu 95°, Grenze 23,75°). «Übrige» lässt sich auch als «nach dem Aussortieren noch übrig» lesen; dann ist nur der Kommentar zu klären | `referenceReps.ts:111`, `referenceRecord.ts:29` |
+| M-C78 | Bildwiederholrate: erste passende statt nächste übliche Rate; 50 Hz wird 48, 75 Hz wird 72. Betrifft die Anzeige und die Gerätekennung, nicht die Reaktionszeit | `reactionTime.ts` `refreshHz` |
+| M-D54 | Zwischenwert genau auf dem ersten Bild ist leer (NaN), auf dem letzten Bild steht der Wert | `gaitSignals.ts` `valueAt` |
+| M-D73 | Wochenrückblick und Montagsbericht zählen Messungen nach dem UTC-Tag, das Fenster ist nach dem Ortstag gebildet: New York 20:00 Uhr fehlt heute (App 0, richtig 1) | `weekReview.ts:46` |
+| M-D75 | Unruhe der Rumpfpunkte: oberer mittlerer Wert statt Median bei gerader Zahl (0,020 statt 0,0175); geht in die Wahl des Kameramodells ein | `lib/camera/adaptive.ts` `torsoJitter` |
+| M-D86 | Zeiteingabe zeigt 119,999 s als «1:60» | `DurationField.tsx` |
+| M-D86b | Zeiteingabe: −1 Minute, dann 70 Sekunden ergibt 10 s statt keinen Wert | `DurationField.tsx` `push` |
+| M-D87 | Spannen mit zwei Dezimalkommas: «72,5–77,5 % 1RM» wird 5 bis 5 statt 72,5 bis 77,5. In den mitgelieferten Plänen kommt das nicht vor | `library.ts` `parsePct1rm`, `parseAmount` |
+| M-D87b | «2,5 min» wird im Player 120 s statt 150 s. In den mitgelieferten Plänen kommt das nicht vor | `library.ts` `plannedDose` |
+
+## Nachtrag: die letzten 16
+
+Stand 23.12., Zweig cloud/b-formelrest: M-B53b, M-C78, M-D54, M-D73, M-D75, M-D86, M-D86b, M-D87, M-D87b und M-C03 sind behoben, die Markierungen entfernt (nicht abgenommen).
+
+Prüffälle: `tests/mathematik-f.spec.ts` (54, ohne Browser) und `tests/mathematik-f-oberflaeche.spec.ts` (7, Chromium im Telefonformat, ein Arbeiter).
+Alle 61 wie erwartet, darunter 9 als bekannte Abweichung. Hat ein Weg eine Abweichung, zählt hier der ganze Weg als abweichend; alles andere an ihm stimmt.
+
+- **Wirksamkeit, anders als in den Teilen A bis E:** In einer Kopie wurde der Produktcode an 28 Stellengruppen verfälscht (z. B. 1,96 zu 2,06, 5 % zu 6 %, n−1 zu n); jedes Mal wurde mindestens ein Fall des Wegs rot. Bei den drei Bildschirmwegen wurde je ein Sollwert verfälscht. Ohne Markierung scheitern alle neun Abweichungen an der genannten Zahl, keine an einem Absturz.
+- **Quellen:** Grundlage waren Lehrbuchformeln und die im Code oder in den Unterlagen beschriebene Regel. Einzelne Literaturstellen nennt der Code (Reaktionstest: Deary, Liewald & Nissan 2011; Hantelneigung und Haltepunkt: Hartley & Zisserman, Elliott u. a. 1989; Bewegungsmodelle: Drillis & Contini 1966; Biomechanik: `biomech/sources.ts`). Sie wurden hier **nicht an der Primärquelle gelesen**; beim Reaktionstest verlangt der Code das selbst noch.
+- **Für gewählte Grenzen keine Quelle im Code gefunden,** zum Beispiel 35° Mindestumfang, 60 % Sichtbarkeit, 8 s zwischen Hinweisen, ±25 % und ±50 % bei Referenzwiederholungen. Belegt ist nur, dass der Code diese Regeln rechnet.
+- **Nicht belegt, weil Referenzaufnahmen fehlen:** wie genau die Erkennung an echten Aufnahmen ist. Das gilt für B-17f, C-72, C-73, D-53, D-54, D-55, D-61, D-74 und D-75. Gerechnet wurde mit künstlichen Bewegungen, deren Wahrheit bekannt ist.
+- **Nicht einzeln nachgerechnet:** Suche und Verfolgung der Hantelscheibe im Bild (C-72), Erkennung der Bodenkontakte beim Lauf (C-73), die Grenzwerte jeder einzelnen Übung (D-55).
 
 ## Hinweise ohne Mangelstatus
 
@@ -201,7 +227,7 @@ Keine offen. **M-D02** (Laufimport mit Dezimalkomma) ist behoben und auf `71ced1
 | B-17c | Zeitbasis des Clips (Bildrate) | `domain/jump.ts:283` | 1/Median-Schritt·Zeitlupenfaktor | Regel der App | 240 Bilder/s bei Faktor 1 · seek, <10 Bilder, <100 fps nicht geprüft | geprüft |
 | B-17d | Speichern mit Rundung nach aussen | `domain/jump.ts:1274` | Wert gerundet, Band nach aussen | Regel der App | Höhe auf 2 Stellen, Band umschliesst · Gleitkomma an der Grenze | geprüft |
 | B-17e | Seitendifferenz und Referenzabgleich | `domain/jump.ts:844` | Differenz; Überlappung der Bänder | Regel der App | je Beispiele · NaN | geprüft |
-| B-17f | Standweite aus Bildgeometrie | `domain/jump.ts:1048` | Pixel → cm über Kalibrierung | keine Quelle im Code | nicht gerechnet · – | offen: Bildgeometrie/Skelett, gehört zur Bilderkennung.  |
+| B-17f | Standweite aus Bildgeometrie | `domain/jump.ts:1048` | \|Zehe→Ferse längs Boden\|/Massstab; Band 1,96·√2·σ + Tippfehler | Regel der App; Abbildung über Massstab (Lehrbuch) | beide Richtungen, geneigter Boden, Band auf 1e−6 cm · 0,2 m, 4 m, Massstab 0, Band über 10 %, ohne Kalibrierung | geprüft (nur Rechnung) |
 | B-18a | CMJ/SJ-Verhältnis | `domain/combinedMetrics.ts:79` | CMJ/SJ, gleicher Tag | DOI 10.1519/r-19165.1, 10.3390/ijerph182211754, 10.1519/JSC.0b013e318242a311 | 100 Werte · anderer Tag | geprüft |
 | B-18b | Speed Reserve ASR/SRR | `domain/combinedMetrics.ts:58` | MSS−MAS; MSS/MAS | DOI 10.1123/ijspp.2018-0163, 10.1007/s40279-021-01523-9 | 100 Paare aus 20 m fliegend und 5-min-MAS · >30 Tage auseinander | geprüft |
 | B-19 | VO2max Cooper | `lib/metrics/endurance.ts:20` | (m−504,9)/44,73 | DOI 10.1001/jama.1968.03140030033008, 10.20463/pan.2025.0005, 10.1080/02640418808729800 | 300 Werte · 0, negativ, ≤504,9, NaN, Infinity | geprüft |
@@ -269,7 +295,7 @@ Keine offen. **M-D02** (Laufimport mit Dezimalkomma) ist behoben und auf `71ced1
 | B-51 | Hantelbeladung | `domain/plates.ts:33` | greedy je Seite | keine Quelle im Code | dynamische Programmierung, 3 Stangen bis 500 kg in 0,5-kg-Schritten · Ziel unter Stange | geprüft |
 | B-52 | Referenzwiederholungen: Ausreisser | `domain/referenceReps.ts:89` | Median ±25 % Umfang, ±50 % Dauer, max 5 | Regel der App | 1 konstruierter Satz · mehr als 5 | geprüft |
 | B-53 | Vergleich gegen Referenz (Umfang, Tempo) | `domain/referenceReps.ts:231` | Differenz gegen Summe der Unsicherheiten | Regel der App | 300 Zufallssätze · an der Grenze «within» | geprüft |
-| B-53b | Referenz aufbauen (Mittel und Unsicherheit) | `domain/referenceReps.ts:135` | max(Einzelfehler, halbe Spanne) | Regel der App | nicht gerechnet · – | offen: Braucht Kamera-Rohdaten/Features; nur vorhandene tests/referenceReps.spec.ts.  |
+| B-53b | Referenz aufbauen (Mittel und Unsicherheit) | `domain/referenceReps.ts:135` | max(Einzelfehler, halbe Spanne) | Regel der App | Reihenfolge der Gründe, Mittel, Unsicherheit, Vergleich · genau ±25 % und ±50 %, 2 Versuche, mehr als 5, ohne Rauschen | **abweichend** M-B53b |
 | B-54a | Versuche: bester/schlechtester/Mittel/Median | `domain/assessment.ts:119` | je Richtung | Regel der App | 300 Zufallslisten × 2 Richtungen · nur NaN | geprüft |
 | B-56 | Zeitformat h:mm:ss | `lib/format.ts:23` | erst runden, dann zerlegen | Regel der App | 2000 Zufallswerte, mit/ohne Zehntel · 59,95; 3599,6; negativ; NaN | geprüft |
 | B-57a | Messwertformat: Sekunden und Differenzen | `lib/format.ts:145` | <60 s Hundertstel, sonst m:ss | Regel der App | feste Werte · −75,4 s; 3599,6 s | geprüft |
@@ -354,13 +380,13 @@ Keine offen. **M-D02** (Laufimport mit Dezimalkomma) ist behoben und auf `71ced1
 | C-69 | Gang: periodischer Umfang | `domain/gaitKinematics.ts:179` | Fourier-Ausgleich K=4 mit linearem Anteil | Methode der App | 30 synthetische Signale · zu wenige Punkte | geprüft |
 | C-70 | Gang: Schrittzeiten, Asymmetrie, Streuung | `domain/gaitKinematics.ts:442` | 100·(L−R)/Mittel; SD(n−1); CV | Definition | 50 Schrittfolgen · leer, streuungsfrei | geprüft |
 | C-71 | Gang: Bänder und Vergleiche | `domain/gaitProfile.ts:190` | √(Kette²+(t·SD/√n)²); 1,96·SE; hypot | Regel der App | t selbst integriert, 40 Vergleiche · n=1, fehlende Kette | geprüft |
-| C-72 | Bildverfolgung Hantelscheibe (Kandidaten, Spur, Phasen, Massstab) | `domain/barPath.ts` | — | keine Quelle im Code | keine · — | offen: Bilderkennung: ohne Referenzvideo keine unabhängige Sollgrösse |
-| C-73 | Gang: Bild-/Posenerkennung, Kontakterkennung, Filter | `domain/gaitKinematics.ts, gaitProfile.ts` | — | keine Quelle im Code | keine · — | offen: Bilderkennung bzw. Signalverarbeitung: braucht Referenzaufnahmen mit Goldstandard |
+| C-72 | Bildverfolgung Hantelscheibe (Kandidaten, Spur, Phasen, Massstab) | `domain/barPath.ts` | v = Weg/Dauer; 2 % + 1,96·√(Massstab²+Zeit²+Ort²) | Regel der App (docs/hantelweg-app.md); Ellipse und Fehlerfortpflanzung: Lehrbuch | Kosinusbewegung bekannter Grösse, Schrägsicht, Ellipse aus 40 Punktreihen, Lastvergleich · unter 15 cm, Massstab fehlt, 0 kg, 1000 kg | geprüft (nur Rechnung) |
+| C-73 | Gang: Bild-/Posenerkennung, Kontakterkennung, Filter | `domain/gaitKinematics.ts, gaitProfile.ts` | Winkel, Schwingungsspanne, Schrittzeiten, Band t·s/√n | Lehrbuch (Winkel, t-Verteilung, Schwingungsanpassung); Grenzen: Regel der App | eigene Drehung, bekannte Schwingung mit Drift, eigene Rasteranpassung · Länge 0, zu wenige Punkte, fehlender Schritt | geprüft (nur Rechnung) |
 | C-74 | Gang: Flugzeit, Schrittlänge, Kontaktzeit-/Aufsatzwinkelband, Perspektiv- und Bildratengrenzen | `domain/gaitProfile.ts:190; domain/gait.ts:983` | Flug=60000/Kadenz−Kontakt (Bänder fortgepflanzt, min. 1 Bild); Länge=v/(Kadenz/60); 1/cos33°−1; schräg >0,25 | keine Quelle im Code | gebautes Profil: 120 Zufallssätze; Grenzen 0,25/0,2501, 99,9/100 und 59,9/60 B/s · keine Geschwindigkeit, <3 Kontakte, Kadenz NaN, von vorn | geprüft |
 | C-75 | Hantelbahn: Verlustzeile, schnellste Wiederholung, Lastsatz, gespeicherte Werte, Freigabe, Übungseignung | `domain/barPath.ts:1669` | Zeile aus Verlust/Rauschen; Maximum der mittleren Geschwindigkeit; Rundung 1 bzw. 2 Stellen | Regel der App | 100 Zufallssätze, 42 Freigabekombinationen · kein Verlust, Last 0/1000/NaN, Wiederholung ohne Geschwindigkeit | geprüft |
 | C-76 | Hinweisregeln an ihren Grenzen (Versorgung, Magen, Gewichtsrate, Durability, Wettkampfsimulation, Lastsprung,… | `domain/insightEngine.ts; fueling.ts; durability.ts:255; raceSim.ts` | Schwellen der jeweiligen Regel | Regel der App | über runInsights: je Regel Fall knapp darunter und knapp darüber; Abschaltung und Ruhezeit · 13/14 Tage, genau 3 %, genau −1,0 %/Woche, 30 % Sprung, Funktion gesperrt | geprüft |
 | C-77 | Bester Fortschritt, überfällige Tests, Wochenbericht (Zahlen, Empfängerfilter), Schwerpunkt-Ergebnis | `domain/weekReview.ts:32; weeklyReport.ts; trainingFocus.ts` | Fortschritt = grösste Verbesserung jenseits t·s·√(1+1/4); überfällig ab Tag des Intervalls; Vorwochenmittel Σ28/4 | Regel der App | konstruierte Messreihen mit eigener Schwelle; 35 Tage Tagebuch; 3 Empfänger · 27/28 Tage, Erinnerungen aus, Änderung im Rauschen, ohne Dimension | geprüft |
-| C-78 | Reaktionstest: Reizplan und Gerätevergleich | `domain/reactionTime.ts` | — | keine Quelle im Code | keine · — | offen: Zufallsplan und Textvergleich, keine Sollgleichung |
+| C-78 | Reaktionstest: Reizplan und Gerätevergleich | `domain/reactionTime.ts` | Gültigkeit, Median, Streuung, Reizfolge | Ablauf: doi 10.3758/s13428-010-0024-1 laut Code, nicht nachgelesen; Grenzen: Regel der App | gemischte Durchgänge, 8 Reizfolgen, 12 Bildraten · 99/100 ms, 2000/2001 ms, 50/51 ms, Hälfte gültig, leer | **abweichend** M-C78 |
 | C-74b | Gang: Streuungsanteil im Band von Kontaktzeit und Aufsatzwinkel | `domain/gait.ts:1016` | 1,96·s/√n | Lehrbuch: t-Verteilung mit n−1 Freiheitsgraden (so auch gaitProfile.ts:190) | 4000 simulierte Läufe mit 3 Kontakten · n = 3 | **abweichend** M-C15 |
 
 ### Teil D: Import, Uhr, Übersicht, Geometrie
@@ -419,15 +445,15 @@ Keine offen. **M-D02** (Laufimport mit Dezimalkomma) ist behoben und auf `71ced1
 | D-50 | Verlauf und Phasenvergleich gegen eigene Streuung | `domain/motionRecord.ts:579` | t·s·√(1/a+1/b), s aus aufeinanderfolgenden Differenzen | Regel der App | 120 Reihen · leer | geprüft |
 | D-51 | Speichergrenzen und Zählungen | `domain/motionRecord.ts:366` | 20 ausführlich, 200 Einträge, 3 je Ansicht | Regel der App | 25 Sätze, 201 Einträge, 6 Einmessungen · Budget | geprüft |
 | D-52 | Hantelbahn-/Gangwerte beim Speichern | `domain/motionRecord.ts:775` | runden und klemmen | Regel der App | je 1 Datensatz · ausserhalb der Grenzen | geprüft |
-| D-73 | Montagsbericht: Formstand und Befund; athleteToday; Bedeutungszeilen ausser Perzentil | `domain/mondayBrief.ts` | - | - | nicht gerechnet · - | offen: Setzen auf Kennzahlen anderer Teile auf; hier nicht nachgerechnet. |
-| D-86 | Eingabe Minuten:Sekunden | `components/ui/DurationField.tsx` | - | - | nicht gerechnet · - | offen: Umrechnung steckt in der Komponente (push), nicht als reine Funktion erreichbar. |
-| D-87 | library.ts: materializePlan, auditPlan, Übungsfilter, Satzfelder | `domain/library.ts` | - | - | nicht gerechnet · - | offen: Zuordnung/Filter, in diesem Durchgang nicht nachgerechnet. |
-| D-53 | Wiederholungszählung | `domain/repCounter.ts` | - | - | - | offen: Erkennung aus Bildern: ohne Referenzaufnahmen mit bekanntem Ergebnis gibt es keinen unabhängigen Sollwert |
-| D-54 | Gangsignale (Ereigniserkennung) | `domain/gaitSignals.ts` | - | - | - | offen: Erkennung aus Bildern: ohne Referenzaufnahmen mit bekanntem Ergebnis gibt es keinen unabhängigen Sollwert |
-| D-55 | Bewegungsmodelle | `domain/motionModels/` | - | - | - | offen: Erkennung aus Bildern: ohne Referenzaufnahmen mit bekanntem Ergebnis gibt es keinen unabhängigen Sollwert |
-| D-61 | Ausführungshinweise | `domain/feedback/` | - | - | - | offen: Erkennung aus Bildern: ohne Referenzaufnahmen mit bekanntem Ergebnis gibt es keinen unabhängigen Sollwert |
-| D-74 | Merkmale der Biomechanik | `domain/biomech/compute.ts` | - | - | - | offen: Erkennung aus Bildern: ohne Referenzaufnahmen mit bekanntem Ergebnis gibt es keinen unabhängigen Sollwert |
-| D-75 | Kamera, Bildqualität, Verzögerung | `lib/camera/` | - | - | - | offen: Erkennung aus Bildern: ohne Referenzaufnahmen mit bekanntem Ergebnis gibt es keinen unabhängigen Sollwert |
+| D-73 | Montagsbericht: Formstand und Befund; athleteToday; Bedeutungszeilen ausser Perzentil | `domain/mondayBrief.ts` | Wochenlast, Mittel aus 4 Wochen, grösste Verbesserung | Regel der App | 35 Tage Tagebuch, Zeit und Weite gemischt, Bedeutungszeilen · leer, 20/21 Tage, Zeitzone, Tempo 0/negativ | **abweichend** M-D73 |
+| D-86 | Eingabe Minuten:Sekunden | `components/ui/DurationField.tsx` | 60·min + s | Umrechnung | im Browser gespeichert und gelesen · leer, 0:00, 75 s, 999:59, negativ, 119,999 s | **abweichend** M-D86, M-D86b |
+| D-87 | library.ts: materializePlan, auditPlan, Übungsfilter, Satzfelder | `domain/library.ts` | Filter, Zuordnung, Mengenangaben, Plan gegen Regelkette | Regel der App | eigener kleiner Katalog und Plan · leer, unbekannte Übung, über 600 min, mehr als 12 Blöcke, zwei Dezimalkommas | **abweichend** M-D87, M-D87b |
+| D-53 | Wiederholungszählung | `domain/repCounter.ts` | Umfang, Zeiten, Winkelgeschwindigkeit, Verlust, Tempo | Regel der App; Winkel: Kosinussatz | Kosinuswege bekannter Grösse, 300 Winkel in Ebene und Raum · 34°/35°, Lücke 0,18/0,3 s, leer, 0 | geprüft (nur Rechnung) |
+| D-54 | Gangsignale (Ereigniserkennung) | `domain/gaitSignals.ts` | Polynom, Quantile, Glättung, Lücken, Hauptfrequenz | Lehrbuch (Ausgleichsrechnung, Hampel-Filter, Spektrum); docs/laufanalyse-app.md | Normalgleichungen, exakte Parabel, vier bekannte Frequenzen · leer, zu wenige Punkte, NaN, Rand | **abweichend** M-D54 |
+| D-55 | Bewegungsmodelle | `domain/motionModels/` | Winkel und Längen in Rumpflängen; Urteil nach fester Reihenfolge | Regel der App | Figur bekannter Masse, Ansicht 25°/65°, Urteile von Hand · Wert genau auf der Grenze, 5,0°/5,1° verfehlt, verdeckt, 3 Bilder | geprüft (nur Rechnung) |
+| D-61 | Ausführungshinweise | `domain/feedback/` | Abweichung gegen Summe der Unsicherheiten; Planung der Hinweise | Regel der App | Umfang, Tempo, Seiten, Verlauf, Reihenfolge der Ablehnungsgründe · genau auf der Grenze, 7,9/8 s, dritter Hinweis, leer | geprüft (nur Rechnung) |
+| D-74 | Merkmale der Biomechanik | `domain/biomech/compute.ts` | Gelenkwinkel, Neigung, Tiefe, Wege in Rumpflängen, 1/cos | Lehrbuch (ebene Geometrie) | Figur bekannter Masse von der Seite und von vorn, Vorzeichen links/rechts · ohne Massstab, verdeckter Punkt, unbewegt | geprüft (nur Rechnung) |
+| D-75 | Kamera, Bildqualität, Verzögerung | `lib/camera/` | Verzögerung, Rauschen, Bildqualität, Takt, Akku, Bildraten | Wurfparabel, Quantil Typ 7: Lehrbuch; Grenzen: Regel der App | 50 ms Verschiebung wiedergefunden, eigenes Rauschen, Takt bei 10/50/500 ms · leer, 9 Differenzen, Restfenster | **abweichend** M-D75 |
 
 ### Teil E: Satzformen, neue Uhrformen, Kampfrunde, Wiedereinstieg
 
@@ -455,8 +481,8 @@ Keine offen. **M-D02** (Laufimport mit Dezimalkomma) ist behoben und auf `71ced1
 | E-20 | Nachholen nach Blockende; neuer Block | `domain/trainingBlock.ts:245` | Blockende + 14 Tage | Regel der App | 46 Tage · Tag 27/28 | geprüft |
 | E-21 | Widerruf-Listen, Testtag-Grenze, Satzfelder | `domain/healthLists.ts:17` | 6 Kategorien; 250 Personen; Satzform behält Ziel | Regel der App | feste Fälle · Grenze 250 | geprüft |
 | E-22 | Supersatz nach Lösen der mittleren Übung | `domain/superset.ts:74` | Paar wechselt ab, Pause nach der Runde | docs/trainingsbibliothek.md «Supersatz» | 1 Fall (3 × 3 Sätze) · nicht benachbartes Paar | **abweichend** M-E02 |
-| E-23 | Uhr: trainierte Zeit, Tagebuchminuten, Zeit-Notiz «auf Zeit» | `features/workout/ClockScreen.tsx:110` | - | - | nicht gerechnet · - | offen: Steckt in der Komponente, nicht als reine Funktion erreichbar. |
-| E-24 | Vergessene Einheit bei Trainer mit mehreren Athleten | `features/workout/saveForgotten.ts:17` | - | - | nicht gerechnet · - | offen: Braucht Speicher und Sprachdaten; nur gelesen. |
+| E-23 | Uhr: trainierte Zeit, Tagebuchminuten, Zeit-Notiz «auf Zeit» | `features/workout/ClockScreen.tsx:110` | min(Uhr, Gesamtzeit) − übersprungen | Regel der App | im Browser gestartet, gespeichert, gelesen · 4000 s liegen gelassen, sofort beendet, Vorlauf übersprungen, nicht fertig | geprüft |
+| E-24 | Vergessene Einheit bei Trainer mit mehreren Athleten | `features/workout/saveForgotten.ts:17` | Start bis letzte Aktivität − Pausen, 1 bis 600 min | Regel der App | im Browser: zwei Athleten getrennt, ruhende Plan-Einheit · 54 s ohne Satz, 6 s mit Satz, 800 min | geprüft |
 
 ### Registertexte
 

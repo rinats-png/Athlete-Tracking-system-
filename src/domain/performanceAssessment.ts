@@ -114,7 +114,7 @@ export interface AssessmentOptions {
 const NO_PERSON: RatingContext = { sex: null, birthDate: null, disciplineIds: [] }
 
 /** Was an Messung oder Profil fehlt, damit ein veröffentlichter Messfehler geprüft werden kann. */
-export type LiteratureGap = 'method' | 'variant' | 'attempts' | 'equipment' | 'age' | 'sex' | 'level' | 'discipline'
+export type LiteratureGap = 'method' | 'variant' | 'attempts' | 'equipment' | 'tester' | 'age' | 'sex' | 'level' | 'discipline'
 
 /**
  * Passt der Eintrag zu diesen Messungen? null: etwas weicht ab. Sonst die
@@ -131,6 +131,7 @@ function literatureGaps({ procedure, group }: PublishedError, measured: StoredRe
     return true
   }
   const device = (r: StoredResult) => (r.context?.equipment ?? '').trim() || null
+  const tester = (r: StoredResult) => (r.protocol?.tester ?? '').trim() || null
   const deviceBound = (getTest(measured[0].testSlug)?.deviceBound ?? 'none') !== 'none'
   const level = context.mainSport?.performanceLevel
   const matches = measured.every((r) => {
@@ -145,6 +146,8 @@ function literatureGaps({ procedure, group }: PublishedError, measured: StoredRe
       (bestOf > 1 ? fits('attempts', valid, (v) => r.attemptSelection === 'best' && v >= bestOf) : valid == null || valid === 1) &&
       // Das Gerät steht als freier Text da: verlangt ist, dass es bekannt und überall dasselbe ist.
       (!deviceBound || fits('equipment', device(r), (v) => device(measured[0]) == null || sameDevice(v, device(measured[0])))) &&
+      // Auch wer gemessen hat, muss bekannt und überall dieselbe Person sein (Entscheidung 24 des Betreibers, 23.12.2026).
+      fits('tester', tester(r), (v) => tester(measured[0]) == null || sameDevice(v, tester(measured[0]))) &&
       fits('age', person.ageYears, (v) => v >= group.ageMin && v <= group.ageMax) &&
       (!group.sex || fits('sex', person.sex, (v) => v === group.sex)) &&
       (!group.levels || fits('level', level, (v) => group.levels!.includes(v))) &&
@@ -160,7 +163,7 @@ const eligible = (result: StoredResult, earlier: StoredResult[], entries: Publis
 
 /**
  * Der veröffentlichte Messfehler, der zu dieser Messung passt, oder keiner.
- * Messverfahren, Variante, Gerät und Gruppe müssen bekannt sein und der
+ * Messverfahren, Variante, Gerät, Prüfperson und Gruppe müssen bekannt sein und der
  * Quelle entsprechen, auch bei jeder früheren Messung des Vergleichs.
  */
 export function publishedErrorFor(result: StoredResult, context: RatingContext, earlier: StoredResult[], entries: PublishedError[] = PUBLISHED_ERRORS): PublishedError | null {

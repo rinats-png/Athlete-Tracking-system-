@@ -31,17 +31,19 @@
     "deviation": {
       "pull_up_max_reps": "Different procedure: in the source, people pulled up on a beam, not a bar.",
       "vertical_jump_reach": "Procedure not fully known: the source does not state the number of attempts, the scoring or the arm swing.",
-      "judogi_chin_up_reps": "Different procedure: the source counts at maximum elbow flexion, the app only with the chin above grip height.",
       "shuttle_5x5m": "Procedure not fully known: the source does not state how time was taken or how the run started.",
-      "seated_med_ball_throw": "Different procedure: the source uses the best of two attempts, the app the best of three. It does not state leg position or measuring point."
+      "seated_med_ball_throw": "Procedure not fully known: the source states neither the leg position nor the measuring point."
     },
-    "rank": "Rank about {{rank}} of 100, possible range {{from}} to {{to}}",
-    "rankNote": "The range reflects only the number of people in the group, not the variation of your own measurement."
+    "class": {
+      "modelled": "Modelled reference: the source calculated these values with a statistical model and did not count them directly from the people measured. They are not a norm.",
+      "simulated": "Modelled reference: the source simulated individual values from the means and spreads of other studies and fitted a model to them. They are not a norm."
+    },
+    "attempts": "Different number of attempts: {{source}} in the source, {{app}} in the app. On average, more attempts slightly improve the best value."
   },
   "observation": {
     "title": "Observations",
     "intro": "Numbers that are not performance: recovery, environment, sensors, body, screening. They are recorded and shown over time — but never rated and never counted into the performance profile.",
-    "why": "No sound norm exists for any of these values. Putting a “weak” to “elite” scale on them would be invented — and here it could have health consequences.",
+    "why": "KYDON has no norm and no grade for these values. Where suitable studies exist, a group value is shown for orientation.",
     "noMedical": "KYDON does not interpret these values. What a laboratory value means is a doctor’s call, not a sports app’s.",
     "add": "Record value",
     "value": "Value",
@@ -150,6 +152,13 @@
       "dxa_fat_mass_percent": "Body fat share from a DXA scan. Do not mix DXA and BIA: only compare values from the same method and device; note hydration and time in the note.",
       "bia_fat_mass_percent": "Body fat share from a bioimpedance measurement. Only comparable with the same device, time of day and similar hydration; do not mix with DXA.",
       "rmr_kcal_day": "The energy the body uses at rest, measured by indirect calorimetry, in kcal per day. Only comparable with the same device, fasting time and time of day; not a performance measure."
+    },
+    "orientation": {
+      "title": "For orientation: values from studies",
+      "median": "Median {{median}} out of {{max}} points, {{n}} people",
+      "note": "Purely an observation of these groups: no norm, no grade, no cut-off and no statement about injuries.",
+      "source": "Source: {{source}}",
+      "fms_hockey": "Professional ice hockey players in Poland, men aged 18 to 38. Before warm-up, pain scores 0 points."
     }
   },
   "procedure": {
@@ -343,7 +352,6 @@
   "meaning": {
     "title": "What does this mean?",
     "hint": "Computed from your measurements and, where there is one, from the named comparison group. None of it is a medical statement.",
-    "percentile": "Of 100 values in the group “{{group}}”, roughly {{below}} would be below your value and {{above}} above it.",
     "band": "The source assigns this value to the band “{{band}}”, relative to {{group}}. It yields no percentile.",
     "noReference": "There is no published comparison group for this test. The value says something about you compared with yourself — and the app claims nothing more here.",
     "changeFirst": "No earlier measurement yet: from the second one you see the difference, from the fifth also whether it is more than your usual variation.",
@@ -362,19 +370,19 @@
       "median": "Group median: {{median}}",
       "alone": "Nobody else in the roster has measured this test yet. From two measurements, a comparison appears here."
     },
-    "percentileModel": "Estimate from mean and spread: out of 100 values in the group “{{group}}”, about ≈{{below}} would be below your value and ≈{{above}} above it.",
     "limitSwim": "To keep the next measurement comparable: same pool, stroke, start type, timing and time of day.",
     "changeFirstProtocol": "No earlier measurement under the same conditions yet. Measurements with a different method, protocol or load do not show a change in you, but a different measurement.",
-    "percentileLower": "Of 100 values in the group “{{group}}”, roughly {{above}} would be above your value and {{below}} below it. Here the lower value is the better one.",
-    "percentileModelLower": "Estimate from mean and spread: out of 100 values in the group “{{group}}”, about ≈{{above}} would be above your value and ≈{{below}} below it. Here the lower value is the better one.",
-    "changeNoBasis": "Whether the difference is more than your usual variation cannot be said this time. You will find the reason under “Your development”."
+    "changeNoBasis": "Whether the difference is more than your usual variation cannot be said this time. You will find the reason under “Your development”.",
+    "rankBetween": "In the group “{{group}}”, between {{from}} and {{to}} out of 100 people perform worse than you.",
+    "rankAbove": "In the group “{{group}}”, at least {{from}} out of 100 people perform worse than you. The source is no more precise.",
+    "rankBelow": "In the group “{{group}}”, at most {{to}} out of 100 people perform worse than you. The source is no more precise."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Mean velocity over the distance. In short sprints from a standing start it also contains the acceleration phase.",
     "fatigue_index_percent": "The drop in performance across the effort, in percent. It describes the course within this one test, not fatigability in general.",
     "ftp_watt": "The power sustainable over a longer period, estimated from a 20-minute segment. It depends on the power meter used.",
     "grip_asymmetry_percent": "The difference between both hands, in percent. A side difference is an observation, not a diagnosis.",
-    "grip_relative": "Grip strength per kilogram of body weight. Comparable only with the same device and the same arm position.",
+    "grip_relative": "Right-hand grip strength per kilogram of body weight. Comparable only with the same device and the same arm position.",
     "hr_drift_percent": "How much heart rate rises at constant pace. Heat, hydration and daily form shift the value independently of endurance.",
     "one_rm_kg": "The load that can be moved once. Estimated from several repetitions, it is a computed value, not a lifted weight.",
     "relative_strength_bw": "Load relative to body weight. It also rises when only body weight falls — which is why it stands beside the absolute load, not in its place.",
@@ -879,7 +887,7 @@
     "summaryGaps": "Not measured: {{axes}}. These axes are missing from this session's profile.",
     "stillOpen": "Still open: {{tests}}",
     "partOf": "Part of the assessment “{{title}}”",
-    "disclaimer": "KYDON is not medical diagnostics. The values describe athletic performance and are neither a diagnosis nor a treatment recommendation. The stored reference values are provisional placeholders and have not yet been reconciled against a published normative sample.",
+    "disclaimer": "KYDON is not medical diagnostics. The values describe athletic performance and are neither a diagnosis nor a treatment recommendation. The reference values come from published sources or datasets. They apply only to the group and test procedure studied there and are a basis for comparison, not a physiological limit. Where no suitable source exists, there is no norm comparison.",
     "status": {
       "planned": "Planned",
       "in_progress": "In progress",
@@ -936,7 +944,7 @@
     "date": "Date",
     "method": "On the method",
     "methodConfidence": "Confidence is composed in equal parts of axis coverage, recency, data quality and depth. It is unweighted because a weighting could not be justified.",
-    "methodNorms": "Each percentile refers to the comparison group named next to the value. Percentiles marked ≈ are estimated from the source's mean and spread. Percentiles from different groups are not combined.",
+    "methodNorms": "Each percentile refers to the comparison group named next to the value. Percentiles from different groups are not combined.",
     "methodDerived": "Derived values: 1RM by Epley, VO2max by Cooper from running distance. Both are estimation formulas; their spread grows with the number of repetitions and with uneven terrain respectively.",
     "branding": "Customise report",
     "brandingHint": "Name and logo for printed reports.",
@@ -962,6 +970,7 @@
     "comparison": "Comparison",
     "selfOnly": "no comparison group, only your own values",
     "anchorOnly": "reference point without a level",
+    "modelledOnly": "modelled reference without a level",
     "notMeasured": "Not measured: {{names}}. A missing test is not rated."
   },
   "analysis": {
@@ -1076,7 +1085,6 @@
     "derived": "Derived metrics",
     "note": "Note",
     "dataQuality": "Data quality",
-    "percentileTop": "Percentile >99",
     "photoAdd": "Photograph or choose a record",
     "photoWorking": "Shrinking image …",
     "photoRemove": "Remove record",
@@ -1122,7 +1130,13 @@
       "3": "Second quarter from the top within the competition field",
       "4": "Top quarter within the competition field"
     },
-    "readByAi": "Values read or calculated twice from the source by an AI, not yet checked by a specialist."
+    "readByAi": "Values read or calculated twice from the source by an AI, not yet checked by a specialist.",
+    "modelledRange": "{{range}} · modelled reference",
+    "quarterEdge": {
+      "1": "Between the bottom quarter and the second quarter from the bottom. With {{persons}} people, this cannot be stated more precisely.",
+      "2": "Between the two middle quarters. With {{persons}} people, this cannot be stated more precisely.",
+      "3": "Between the second quarter from the top and the top quarter. With {{persons}} people, this cannot be stated more precisely."
+    }
   },
   "reminders": {
     "eyebrow": "History",
@@ -2761,6 +2775,7 @@
       "tooOld": "The last imported run is over a year old; the analysis covers only the last 365 days.",
       "sourceNote": "All values are calculated from your imported sessions on this device.",
       "form": {
+        "estimatedRest": "Without your own resting heart rate in the profile, the load of {{n}} sessions with heart rate is an estimate (assumed: 50).",
         "title": "Form curve",
         "sub": "Fitness and fatigue from your load",
         "words": {
@@ -2814,6 +2829,8 @@
         "ringsAltNoGoal": "Weeks with at least three runs: {{hits}} of {{weeks}}"
       },
       "pred": {
+        "timeTotal": "Calculated with the total time {{total}}; moving time was {{moving}}.",
+        "timeMoving": "This run has no total time: calculated with moving time.",
         "title": "Race forecast",
         "sub": "From your latest race in the last 150 days, otherwise your strongest run: VDOT {{vdot}} ({{km}} km on {{date}})",
         "half": "Half marathon",
@@ -2854,6 +2871,8 @@
         "alt": "Runs by weekday"
       },
       "rec": {
+        "movingOnly": "moving time",
+        "movingAlso": "moving {{time}}",
         "title": "Records",
         "longest": "Longest run",
         "week": "Biggest week",
@@ -6502,6 +6521,7 @@
         "wrongView": "wrong view",
         "romOutlier": "range of motion differs strongly from the others",
         "tempoOutlier": "duration differs strongly from the others",
+        "ambiguous": "not clear which attempts count – please record again",
         "extra": "more than {{max}} reps, not needed"
       },
       "doneTitle": "Reference recorded: {{name}}",
@@ -6679,7 +6699,8 @@
       "age": "age",
       "sex": "sex",
       "level": "performance level",
-      "discipline": "sport"
+      "discipline": "sport",
+      "tester": "tester"
     },
     "title": "Your development",
     "count_one": "{{count}} comparable measurement.",
@@ -6994,6 +7015,7 @@
     "noSportHint": "KYDON then suggests exactly the tests measured for your discipline."
   },
   "historyHome": {
+    "rateRenamed": "The series starts again: for this screen the app now reports {{now}} Hz instead of {{before}} Hz. Earlier measurements are kept but not compared with the new ones.",
     "eyebrow": "History",
     "title": "Development",
     "intro": "Every test over time — absolute and, where meaningful, in percent.",
@@ -7427,7 +7449,7 @@
       "note": "Scatter grows with the number of repetitions. Reynolds et al. (2006): at most ten repetitions for linear equations. The test input allows at most ten; in the training log, sets of more than ten repetitions plus RIR do not count as a best value. The limit of ten has only been shown for chest press and leg press; the app applies it to other exercises too."
     },
     "fight_endurance_score": {
-      "formula": "Mean of two partial values (0–100): lowest SJFT or SWFT index and smallest drop across repeated actions",
+      "formula": "Mean of two partial values (0–100): lowest index of the most recently measured test (SJFT or SWFT) and smallest drop across repeated actions",
       "note": "To be replaced by a validated measure of combat-specific fatigue resistance. The SJFT index alone is supported; combining it with the drop across repetitions is not."
     },
     "fatigue_index_percent": {
@@ -7471,7 +7493,7 @@
     },
     "run_race_riegel": {
       "formula": "t2 = t1 · (d2 / d1)^k; k: men 1.07732, women 1.08283, men from 40 1.05352, no sex given 1.06",
-      "note": "Exponent per group from Riegel’s table; women from 40 have no group of their own (value for women), without a sex given the common approximation 1.06. Both ends come from the same run: the most recent race of the last 150 days, otherwise the strongest run. The 150 days are a choice made by this app. Together with the VDOT time this gives a range; there is no chance in percent. For the marathon, in recreational runners often at least 10 minutes too fast (Vickers & Vertosick 2016).",
+      "note": "Exponent per group from Riegel’s table; women from 40 have no group of their own (value for women), without a sex given the common approximation 1.06. Both ends come from the same run: the most recent race of the last 150 days, otherwise the strongest run. The 150 days are a choice made by this app. Together with the VDOT time this gives a range; there is no chance in percent. For the marathon, in recreational runners often at least 10 minutes too fast (Vickers & Vertosick 2016). The calculation uses the total time of the run, or moving time if it is missing.",
       "reference": "Riegel (1981), Athletic Records and Human Endurance, American Scientist 69(3), Table 1 (reproduced in Drake 2022, bioRxiv 10.1101/2022.08.31.506028)"
     },
     "run_form_banister": {
@@ -7669,27 +7691,27 @@
     },
     "run_vdot": {
       "formula": "VO2 = −4.60 + 0.182258·v + 0.000104·v² (v in m/min); fraction = 0.8 + 0.1894393·e^(−0.012778·t) + 0.2989558·e^(−0.1932605·t); VDOT = VO2 / fraction",
-      "note": "Current VDOT: best run of 3 km or more in the last 150 days, using moving time. Trail runs are excluded. The value applies to the level of the run it comes from. Choices of this app: from 3 km, 150 days, training runs included. A training run tends to give a value that is too low, moving time without pauses one that is too high. KYDON treats values above 90 as measurement errors and ignores them (its own limit). Shown is the VDOT of the latest race in the last 150 days, without a race that of the strongest run.",
+      "note": "Current VDOT: best run of 3 km or more in the last 150 days, using total time, or moving time if it is missing. Trail runs are excluded. The value applies to the level of the run it comes from. Choices of this app: from 3 km, 150 days, training runs included. A training run or pauses within the total time tend to give a value that is too low, moving time one that is too high. KYDON treats values above 90 as measurement errors and ignores them (its own limit). Shown is the VDOT of the latest race in the last 150 days, without a race that of the strongest run.",
       "reference": "Daniels & Gilbert (1979), Oxygen Power; Daniels (2014), Daniels' Running Formula; equations reproduced in: Drake, Finke & Ferguson (2022), bioRxiv, doi:10.1101/2022.08.31.506028"
     }
   },
   "outlook": {
     "title": "What comes next",
     "retest": {
-        "title": "When to test again",
-        "from": "From {{date}}.",
-        "due": "Due since {{date}}.",
-        "own_one": "Your interval: every {{count}} day.",
-        "own_other": "Your interval: every {{count}} days.",
-        "preset_one": "KYDON default: every {{count}} day – not scientifically established, can be changed.",
-        "preset_other": "KYDON default: every {{count}} days – not scientifically established, can be changed.",
-        "off": "The reminder is turned off.",
-        "change": "Set interval"
-      },
+      "title": "When to test again",
+      "from": "From {{date}}.",
+      "due": "Due since {{date}}.",
+      "own_one": "Your interval: every {{count}} day.",
+      "own_other": "Your interval: every {{count}} days.",
+      "preset_one": "KYDON default: every {{count}} day – not scientifically established, can be changed.",
+      "preset_other": "KYDON default: every {{count}} days – not scientifically established, can be changed.",
+      "off": "The reminder is turned off.",
+      "change": "Set interval"
+    },
     "training": {
       "title": "Train on your own",
       "hint": "Not a training recommendation: KYDON derives neither exercises nor load from a test result. Here you find content on what this test measures; you choose and set it up yourself.",
-        "none": "KYDON has no training content for what this test measures.",
+      "none": "KYDON has no training content for what this test measures.",
       "search": "View {{focus}}"
     },
     "reliability": {
@@ -7724,11 +7746,30 @@
     "criticalSpeedRuns": "Only 1.5 miles, 2 miles, 5 km and Cooper count here. The critical speed test and the 3-minute test show their own value with the test."
   },
   "caveat": {
+    "noTransitions": "No transition time: the total contains only runs and stations.",
     "noDistance": "Distance not stated. Compared only with results where it is also missing; the distances may have been different.",
     "vo2maxIft": "VO2max here is an estimate from data on players around 16 years old. Already at 19.5 years it was on average about 4 ml/kg/min too high; it has not been tested for other age groups.",
     "pmax": "Pmax comes from extending a straight line. If the jump heights with and without added load are close together, it is strongly overestimated: choose loads that clearly lower the height.",
     "ruffierOrder": "The heart rate after exercise is below the resting heart rate. Please check your entries.",
     "dropHeight": "The jump height is calculated from the flight time; the height you entered does not count.",
     "boscoFlight": "The mean flight time per jump is unrealistically long. Please check the flight time and the number of jumps."
+  },
+  "variants": {
+    "lineRule": {
+      "3": "Both feet over the line, indoors"
+    }
+  },
+  "quality": {
+    "partialReps": "There cannot be more than 2 extra repetitions: the third completes the round. No comparison.",
+    "roundGap": "A round is missing from the sequence. Add it; until then there is no comparison.",
+    "powerOrder": "The power values contradict each other: minimum ≤ mean ≤ peak. No comparison.",
+    "jumpMean": "Over 1.2 m per jump on average: check the jump count and the total height.",
+    "climbOverDistance": "More elevation than distance is not possible. Check both entries; no comparison.",
+    "rsiNoHeight": "Flight time or jump height is missing. Without one of them there is no reactive strength index.",
+    "repsFirst30": "More repetitions in the first 30 s than in total. Check both numbers.",
+    "fvPair": "Added load and jump height belong together. With only one of them this jump does not count."
+  },
+  "metrics": {
+    "peakForceWeakerN": "Force of the weaker side"
   }
 }

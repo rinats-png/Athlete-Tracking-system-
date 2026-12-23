@@ -426,7 +426,9 @@ test.describe('Ausdauer', () => {
       const [bike, run] = [int(10, 45), int(1000, 21100)]
       const total = 60 * bike + Math.ceil((run / 1000) * int(121, 600))
       near(d('brick_bike_run', { durationSeconds: total, bikeMinutes: bike, runDistanceM: run }).avg_pace_s_per_km, ((total - 60 * bike) * 1000) / run)
-      const [t, dm, gain] = [int(120, 3600), int(200, 8000), int(20, 1500)]
+      // Mehr Höhenmeter als Strecke gibt es auf keinem Weg; dazu rechnet der Test nichts (tests/formelfehler.spec.ts).
+      const [t, dm] = [int(120, 3600), int(200, 8000)]
+      const gain = int(20, Math.min(1500, dm))
       const up = d('uphill_run_test', { durationSeconds: t, distanceM: dm, elevationGainM: gain })
       near(up.vertical_speed_m_per_h, gain / (t / 3600))
       near(up.grade_percent, (100 * gain) / dm)
@@ -695,7 +697,8 @@ test.describe('Kampfsport, Zirkel, Seiten', () => {
       const c = d('cindy_20min_amrap', { rounds: ro, partialReps: pa })
       near(c.total_reps, ro * (5 + 10 + 15) + pa)
       near(c.reps_per_minute, (ro * 30 + pa) / 20)
-      near(d('grappling_circuit_5min', { rounds: ro, partialReps: pa }).total_reps, ro * 3 + pa)
+      // Je Runde drei Elemente: mehr als zwei bleiben nie übrig.
+      near(d('grappling_circuit_5min', { rounds: ro, partialReps: pa % 3 }).total_reps, ro * 3 + (pa % 3))
       const cal = int(20, 400)
       near(d('assault_bike_10min_cal', { calories: cal }).calories_per_minute, cal / 10)
       near(d('rope_skipping_3min', { reps: cal }).reps_per_minute, cal / 3)
@@ -750,8 +753,9 @@ test.describe('Sammelwerte und Hilfsrechnungen', () => {
   test('B-46 Kampfausdauerwert', () => {
     for (let i = 0; i < N; i++) {
       const [a, b, f] = [num(6, 18, 2), num(6, 18, 2), num(0, 50)]
-      const got = fightEnduranceScore([res('special_judo_fitness_test', { sjft_index: a }), res('special_wrestling_fitness_test', { swft_index: b }), res('punch_test_60s', { fatigue_index_percent: f })])
-      near(got?.value, (clamp100(((16 - Math.min(a, b)) / 8) * 100) + clamp100(((40 - f) / 35) * 100)) / 2, 1e-9)
+      // Zwei verschiedene Tests: es zählt der jüngere, nicht der günstigere.
+      const got = fightEnduranceScore([res('special_judo_fitness_test', { sjft_index: a }), res('special_wrestling_fitness_test', { swft_index: b }, { performedAt: '2026-12-02T10:00:00.000Z' }), res('punch_test_60s', { fatigue_index_percent: f })])
+      near(got?.value, (clamp100(((16 - b) / 8) * 100) + clamp100(((40 - f) / 35) * 100)) / 2, 1e-9)
     }
     expect(fightEnduranceScore([res('special_judo_fitness_test', { sjft_index: 12 })])).toBeNull()
   })
@@ -1077,7 +1081,7 @@ test.describe('Formelregister gegen Verlaufsrechnungen', () => {
   const entry = (i: number, durationMin: number, rpe = 1, extra: Record<string, unknown> = {}) =>
     ({ day: day(i), sessions: [{ id: `s${i}`, durationMin, rpe }], ...extra }) as never
   const act = (i: number, over: Record<string, unknown> = {}) =>
-    ({ id: `a${i}`, day: day(i), name: 'Lauf', sport: 'run', distanceM: 10000, movingS: 3600, elapsedS: 3600, avgHr: 140, maxHr: 170, elevM: 0, ...over }) as never
+    ({ id: `a${i}`, day: day(i), name: 'Lauf', sport: 'run', distanceM: 10000, movingS: 3600, elapsedS: over.movingS ?? 3600, avgHr: 140, maxHr: 170, elevM: 0, ...over }) as never
   const mean = (x: number[]) => x.reduce((a, b) => a + b, 0) / x.length
 
   test('B-65 Kohlenhydrate und Protein je Tag, Stufen aus Trainingsminuten', () => {
@@ -1138,7 +1142,7 @@ test.describe('Formelregister gegen Verlaufsrechnungen', () => {
       const m = mean(w)
       const sd = Math.sqrt(mean(w.map((x) => (x - m) ** 2)))
       near(s.monotony.value, m / sd, 0.0051)
-      near(s.strain.value, wochen[4] * (Math.round((m / sd) * 100) / 100), 0.5)
+      near(s.strain.value, wochen[4] * (m / sd), 0.5 + 1e-9)
     }
     expect(text('load_spike')).toContain('mehr als 30 %')
     expect(text('load_monotony')).toContain('Standardabweichung über 7 Tage')

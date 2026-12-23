@@ -1,3 +1,4 @@
+import { resultDay } from '@/domain/diary'
 import type { RatingContext } from '@/domain/referenceSelection'
 import { judgedChange } from '@/domain/performanceAssessment'
 import { type ChangeReport } from '@/domain/change'
@@ -463,7 +464,7 @@ export function blockReport(block: StoredTrainingBlock, results: StoredResult[],
   const finished = block.status === 'closed' || blockWeek(block, today) === 'after'
   const metrics = block.retestMetrics.map<MetricReport>((metric) => {
     const final = results
-      .filter((r) => r.testSlug === metric && r.score != null && dayNum(r.performedAt.slice(0, 10)) >= from && dayNum(r.performedAt.slice(0, 10)) <= to)
+      .filter((r) => r.testSlug === metric && r.score != null && dayNum(resultDay(r.performedAt)) >= from && dayNum(resultDay(r.performedAt)) <= to)
       .sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
     return final ? { metric, status: 'measured', report: judgedChange(results, final, context) } : { metric, status: 'open', report: null }
   })
