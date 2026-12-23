@@ -199,3 +199,15 @@ Eigene Lesung des Volltexts (PMC6249309). **Die Quelle nennt 22 bis 39 Jahre.**
 
 22 bis 39 ist damit belegt und keine Annahme. Die Gruppe kann wieder erscheinen, als `angabeQuelle` «22–39 years old». Die übrigen Bedingungen bleiben: Männer, Fussball, dritte und vierte Liga, Bremslast 0,075.
 Die gedruckte Teilnehmerzahl «Hundred and ninety five» in der Zusammenfassung ist ein Druckfehler; Text und Tabellen nennen 995, die Altersgruppen ergeben zusammen 995.
+
+## Stand bf6c0582 auf `cloud/b-referenzen-3`
+
+**Ergebnis: übernehmbar.** Verglichen mit e02a9065, 23.12.2026, KI-Lesung.
+
+- 572 → 575 nutzbare Einträge. Neu sind genau drei, kein bestehender Eintrag ist geändert.
+- Squat Jump, 10.7717/peerj.5937, Tabelle 2, CC BY 4.0: Handball Männer, international, n = 31, 0,35 ± 0,04 m; Fussball Männer, halbprofessionell, n = 34, 0,33 ± 0,03 m. Beide stimmen. Die Altersspanne 16–34 gilt in der Quelle für alle Männer zusammen; das steht am Vergleich.
+- Wingate, Erwachsene 22–39: unverändert die schon gelesenen Werte, n = 211.
+- Bildschirm, sieben Beispielpersonen, Deutsch und Englisch: Der Vergleich erscheint mit 25 Jahren im passenden Sport. Er fehlt beim Wingate mit 40 Jahren und im Judo, beim Squat Jump mit 17 und 35 Jahren. Beim Squat Jump steht nur der Mittelwert, keine Stufe.
+- Typprüfung ohne Fehler; 184 Prüffälle aus vier Dateien bestanden, auch A-67 mit der Ausnahme für den Cooper-Test.
+
+Nicht geprüft: die ganze Prüfsuite und die sechs übrigen Sprachen am Bildschirm.
