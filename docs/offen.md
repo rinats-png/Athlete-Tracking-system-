@@ -19,8 +19,10 @@ Stand: 23. Dezember 2026
 | Messfehler des Counter Movement Jump aus dem Australian Football: auf andere Sportarten übertragbar? | Fachperson |
 | Vier entfallene Vergleiche, zweite Extraktion: Variante belegt für Unterarmstütz (8 bis 12 Jahre), 10RM-Bankdrücken und Mehrfachsprung (10/5), nicht für Farmers Carry. Mit der Fassung von Wissenschaft 2 vergleichen: [varianten-zweitextraktion.md](forschung/varianten-zweitextraktion.md) | Koordination |
 | Messfehler für zehn Feldtests, zweite Extraktion: stimmt nach Angabe der Koordination mit der ersten überein. Kein Wert passt heute ohne Weiteres zur App. **Entschieden 23.12.:** «Geschulter Prüfer» genügt nicht; Ein Feld für den Prüfer ist bei der Koordination vorgemerkt. [messfehler-extraktion.md](forschung/messfehler-extraktion.md) | Koordination |
-| Tests ohne Auswertung: 139 von 161 Tests haben keinen Fremdvergleich, die erste Messung bleibt dort ohne gesetztes Ziel leer. Freie Quellen für zwei der zehn verbreitetsten gefunden (1,5 Meilen, 12-Minuten-Lauf), einbauen und dabei klären, ob 2,4 km eine eigene Variante wird: [luecken-162.md](forschung/luecken-162.md) | Koordination, dann Sitzung Referenzen |
-| Fünf Tests zeigen einen Vergleich, obwohl die Übersicht der Auswertungsarten sie als «bedingt» führt (`vertical_jump_reach`, `pull_up_max_reps`, `judogi_chin_up_reps`, `shuttle_5x5m`, `seated_med_ball_throw`): zurückhalten oder Übersicht anpassen? | Koordination |
+| Tests ohne Auswertung: Freie Quellen für 1,5 Meilen und 12-Minuten-Lauf einbauen. **Entschieden 23.12. (Koordination):** 2,4 km wird eine eigene Variante: [luecken-162.md](forschung/luecken-162.md) | Sitzung Referenzen |
+| Erste Messung ohne Aussage bei 139 von 161 Tests: Ziel und zweiten Termin anbieten (an die Sitzung Profil gegeben, 23.12.) | Sitzung Profil |
+| Vergleiche mit abweichendem Ablauf. **Entschieden 23.12. (Koordination):** Er bleibt nur, wenn die App alle Bedingungen der Quelle abfragt. Zurückzuhalten nach heutiger Einstufung: `pull_up_max_reps`, `judogi_chin_up_reps`, `shuttle_5x5m`. Übersicht dazu auf `cloud/b-auswertungsarten` | Sitzung Referenzen |
+| Unabhängige Gegenprüfung von `cloud/b-referenzen-2`, sobald der Zweig gepusht ist | Referenzdatenbank 2 |
 | Gi-Griff und Judogi-Klimmzüge: Rechte an 10.12659/AOB.883023 klären | Betreiber (Rechteanfrage) |
 
 ## Stand 23.12., 07:00 — Nachtlauf ([Bericht](sprint/berichte/2026-12-23_0700.md))

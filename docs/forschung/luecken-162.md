@@ -209,8 +209,10 @@ Europe PMC, 23.12.2026, zwei Runden, Filter auf freien Zugang und Lizenz CC BY o
 
 Ein unbeteiligter Agent hat Singapur, Finnland und die italienischen Rohdaten gelesen, ohne die erste Lesung zu kennen. Alle Klassengrenzen, Gruppengrössen und Summen stimmen überein, ebenso die 4379 verschiedenen Zeilen. Beide Lesungen kommen zum selben Urteil. Die übrigen Quellen wurden nur einmal gelesen. Alle DOI und Lizenzen in dieser Datei wurden gegen Europe PMC geprüft.
 
-## Offen
+## Entschieden (Koordination, 23.12.2026)
 
-- **Einbau der beiden Quellen:** Sitzung Referenzen, nach Freigabe. Vorher klären, ob 2,4 km eine eigene Variante wird.
-- **Fünf Tests mit Vergleich trotz offener Ablauffrage:** zurückhalten oder Übersicht anpassen.
-- **Erste Messung:** Ziel oder Termin für die zweite Messung anbieten (Vorschlag).
+- 2,4 km wird eine eigene Variante.
+- Bei den fünf Tests bleibt der Vergleich nur, wenn die App alle Bedingungen der Quelle abfragt.
+- Ziel und zweiter Termin bei der ersten Messung gehen an die Sitzung Profil.
+
+Offen ist der Einbau der beiden Quellen durch die Sitzung Referenzen.
