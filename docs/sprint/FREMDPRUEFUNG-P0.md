@@ -1,5 +1,7 @@
 # Fremdprüfung P0: Abgleich und Kontotrennung
 
+> **«Eingabe gehört ihrer Person», gemessen an `bea652ef`:** Z1, Z2, Z7, Z8, Z10 und Z13 sind in ihren Prüffällen behoben, damit die letzten beiden schweren Funde. Fünf neue Funde, keiner schwer: Die Suche nach verwaisten Einheiten beendet laufende (B1, B2, B12), dazu zwei leichte Fälle auf dem frischen Gerät (B3, B7). Offen sind 16, dazu L1 und L2 am Zweig für den Fassungswechsel. Weiter nicht abgenommen. Einzelheiten ganz am Ende.
+
 > **Zweig `cloud/umbau-fassungswechsel`, gemessen an `97a2f597`:** V1 und V4 sind dort behoben, die Sofort-Ablösung hält. Zwei neue Funde in Fenstern, in denen nach der Übernahme noch der alte Code läuft (L1 mittel, L2 leicht). L1 vor der ersten Auslieferung beheben. Der Zweig ist nicht übernommen; an `cloud/p0-gesamt` bleiben 17 Funde offen. Weiter nicht abgenommen. Einzelheiten ganz am Ende.
 
 > **«Im Zweifel fragen», gemessen an `aaad00fd`:** U2, U4, U5, M2, S1, S6, K1, K2 und K9 sind in ihren Prüffällen behoben, FP14 und FP15 ebenfalls. Zwei Reste, beide nur bei falsch gehender Uhr neben der älteren App (N1, N10). Zwei bestehende Prüffälle in `abgleich-felder.spec.ts` sind rot. Insgesamt offen: 17, davon zwei schwere (Z2, Z10; für den nächsten Commit angekündigt). Weiter nicht abgenommen. Einzelheiten ganz am Ende.
@@ -559,3 +561,55 @@ Prüffälle: `tests/fremdpruefung-uebernahme.spec.ts` (L), je dreimal, jedes Mal
 **Zur Kenntnis, Zurückrollen (L7):** Wird nach der neuen Fassung die bisherige noch einmal ausgeliefert, zeigt sie den Einstieg, als wäre das Gerät leer. Der Bestand lag im Versuch noch unverändert da. Nach dem Code überschreibt ihn das erste Speichern (`saveData` ohne Sperre); das ist gelesen, nicht gemessen. Nach der ersten Auslieferung also nicht auf die bisherige Fassung zurückgehen, sondern nach vorn beheben.
 
 **Nicht geprüft:** iPhone und Safari, installierte App, Firefox. Safari meldet ein fehlendes Teilpaket womöglich mit anderem Wortlaut, weil der Server dafür `index.html` liefert (`public/_redirects`); dann griffe das Neuladen in `RouteError` nicht. Am echten Gerät prüfen.
+
+## «Eingabe gehört ihrer Person» an `bea652ef`
+
+Prüffälle: `tests/fremdpruefung-einheit.spec.ts` (B1 bis B12), je dreimal, jedes Mal gleich, am nachgestellten Server. `tests/fremdpruefung-zuordnung.spec.ts` und `tests/sync-eingabe.spec.ts` liefen dreimal, 102 von 102 grün.
+
+### Behoben
+
+Z1, Z2, Z7, Z8, Z10 und Z13. Auch die eigenen Gegenbeispiele hielten:
+
+- «Beides» in der Gegenrichtung: Wert im eigenen Bereich, das andere Fenster wechselt zu Bea (B4).
+- Die Rückfrage «Athlet löschen» ist offen, während die Person verschwindet: gelöscht wird niemand anderes (B5).
+- Der Vermerk über Verschwundene geht mit dem Konto (B6).
+- Das Fenster ist verdeckt, während die Uhr läuft (B8).
+- Gewicht im Profil und ein Versuch am Kiosk, während die Person verschwindet (B9, B10).
+
+### Neue Funde
+
+| Fund | Schwere | Was geschieht | Auf `aaad00fd` |
+|---|---|---|---|
+| B1 | mittel | Zwei Fenster: Im ersten läuft Beas Uhr, im zweiten ist Ada gewählt. Bea wird auf einem anderen Gerät gelöscht. Die laufende Einheit wird **mitten im Training beendet**, obwohl das erste Fenster Bea noch zeigt | lief weiter |
+| B2 | mittel | Frisches Trainergerät, die Uhr läuft, dann kommen **zwei** Personen an. Die Einheit wird beendet | lief weiter |
+| B12 | leicht | Der Bestand stammt aus einer neueren Fassung und ist hier nicht lesbar. Beim Öffnen wird die laufende Einheit beendet | lief weiter |
+| B3 | leicht | Frisches Gerät, ein Messwert ist getippt, dann kommen die Personen an: Der Bildschirm beginnt neu, der Wert ist weg. Er landet bei niemand anderem | ebenso |
+| B7 | leicht | Eine Plandatei wird auf dem frischen Gerät noch gelesen. Bea kommt an, der Trainer legt eine neue Person an, dann ist die Datei fertig: Der Plan geht an die neue Person statt an Bea | ebenso |
+
+**Gemeinsame Ursache von B1, B2 und B12:** `useForgottenWorkout` hält eine Einheit für verwaist, wenn dieses Fenster ihre Person nicht kennt. Die Einheit gehört aber dem ganzen Gerät. Unbekannt heisst auch nicht gelöscht: Der leere Platzhalter ist nur mehreren gewichen, oder der Bestand liess sich nicht lesen. Kleinste Lösung: nur bei einer bekannten Löschung beenden, nicht solange ein Fenster die Person zeigt, und nie bei gesperrtem Bestand; sonst liegen lassen.
+
+**Kann eine Einheit ohne Kopie verschwinden? Ja.** Läuft sie unter einer Minute und ist kein Satz erfasst, gibt es keine Kopie und keinen Hinweis (B1, B2 «seit Sekunden»). Läuft sie länger, liegt eine Kopie da; in B2 und B12 trägt sie keinen Namen. Gelesen, nicht gemessen: Die Kopie enthält Dauer und Sätze, aber keine Strecke eines Laufs.
+
+**Zu B7:** `yielded` merkt sich nur, dass der Platzhalter gewichen ist, nicht wem. Eine verspätete Eingabe geht deshalb an die gerade gewählte Person.
+
+**Prüffall von P0 rot:** `tests/sync-zuordnung.spec.ts:359` («frisches Gerät, zwei Personen») scheiterte in drei von drei Läufen, auf `aaad00fd` in zwei von zwei. Ursache ist B3: Der getippte Wert, den er erwartet, ist weg.
+
+**K6** war ein Mangel des Prüffalls: Das Verdeckfenster liegt über dem Knopf. B11 ersetzt ihn: «Konto löschen» ist dort weder zu sehen noch mit der Tastatur zu erreichen.
+
+### Breiter Lauf
+
+Alle Prüfdateien des Stands einmal, in Chromium am Telefonformat, ohne B1 bis B12: **5496 grün, 23 rot, 16 übersprungen**. Kein roter Fall ist neu gegenüber `aaad00fd`, soweit dort nachgelaufen (mit * bezeichnet).
+
+| Rot | Anzahl | Einordnung |
+|---|---|---|
+| FP5, FP10, T1, T4, T8, W4, W8 | 16 | bekannte offene Funde |
+| K6 | 1 | Mangel des Prüffalls, siehe oben |
+| `abgleich-felder` * | 2 | bekannt, Felder einordnen |
+| `sync-zuordnung:359` * | 1 | B3 |
+| `abnahme-a11y:964` * | 1 | der Mangel A14-5 (Rollposition) ist behoben, der Prüffall erwartet ihn noch |
+| `schutz-schmerz:69` * | 1 | der Schmerzhinweis steht trotz gesetzter Einwilligung da; vermutlich setzt der Prüffall sie noch ohne Konto. Nicht geklärt |
+| `umbau-maengel:240` * | 1 | findet keinen Messwert mit knappem Abstand mehr. Nicht geklärt |
+
+Nicht vollständig: `r12Belastung` (Dauerbelastung) brach nach 15 Minuten ab, ohne roten Fall bis dahin. `a11y-axe` kam in der Zeit auf 9 von 24 Fällen, alle grün. Die Fälle für den fertigen Auslieferungsbau (`auslieferung*.spec.ts`) haben eine eigene Einstellung und liefen nicht.
+
+**Nicht geprüft:** echter Server, Zeilenschutz, Migrationen in einer Datenbank, iPhone und Safari, installierte App.

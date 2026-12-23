@@ -13,6 +13,8 @@ Nachgeprüft an `f429ba7b`: Die falsche Zuordnung nach einer Löschung und die l
 
 | Was | Wartet auf |
 |---|---|
+| Mittel: Eine laufende Einheit wird mitten im Training beendet, wenn ein zweites Fenster ihre Person nach einer Löschung nicht mehr kennt oder auf einem frischen Gerät zwei Personen ankommen. Unter einer Minute ohne Satz spurlos (B1, B2) | Entwicklung |
+| Leicht: Ist der Bestand aus einer neueren Fassung, beendet die App die laufende Einheit (B12). Frisches Gerät: Ein getippter Wert ist nach dem ersten Abgleich weg, `tests/sync-zuordnung.spec.ts:359` ist deshalb rot (B3). Ein noch gelesener Plan geht an die zuletzt gewählte Person (B7) | Entwicklung |
 | Mittel: Geht die Uhr eines Geräts mit der älteren App vor, übergeht deren Einwilligung einen späteren Widerruf auf einem neuen Gerät, ohne Nachfrage (N1, Rest von U2) | Entwicklung |
 | Leicht: Geht die Uhr eines neuen Geräts vor und reicht die ältere App seinen Eintrag weiter, fragt ein zweites neues Gerät nach und das erste nicht (N10, Rest von M2) | Entwicklung |
 | `tests/abgleich-felder.spec.ts` ist rot: das neue Feld `rirOver5` einordnen, `strength_plateau` aus der erwarteten Liste nehmen | Entwicklung |
@@ -29,12 +31,10 @@ Nachgeprüft an `f429ba7b`: Die falsche Zuordnung nach einer Löschung und die l
 | Mittel: Die Datei der abgewiesenen Einträge gibt dem zweiten Konto Rohwerte des ersten; «Einschränkungen» und Pulszonen bleiben sichtbar (T4, T1) | Entwicklung |
 | Leicht: Die Suche nach Schreibaufrufen ohne Tor übersieht andere Schreibweisen wie `supabase?.from` (T8) | Entwicklung |
 | Das Freitextfeld «Einschränkungen» wird auch ohne Einwilligung in gesundheitsnahe Angaben abgeglichen. Gehört es auf diese Liste? | Betreiber |
-| Schwer: Bei «Beides» stellt ein Bereichswechsel in einem zweiten Fenster das erste von selbst um; der offene Wert landet im eigenen Profil (Z10) | Entwicklung |
 | Mittel: Schreiben mit altem Schlüssel während «Neue Phrase»; Laborwerte bleiben in der Sicherung vor einer Wiederherstellung (W4, W8) | Entwicklung |
-| Die Zyklusphase am Laborbefund wird ohne Zyklus-Einwilligung erfasst und mit freigegeben. Gehört sie zur Kategorie Zyklus? | Betreiber |
-| Schwer: Nach «Weiter» im Hinweis steht der Wert der gelöschten Person noch im Feld und geht beim Speichern an die nächste (Z2) | Entwicklung |
-| Mittel: Nach dem Neuladen fehlt der Hinweis auf die gelöschte Person, und ihr getippter Wert im Gruppentest ist still weg (Z1, Z8) | Entwicklung |
-| Mittel und leicht: Löschung nach «Eigenen Bestand beginnen», Importmeldung, Name an der Sicherung, unlesbare Kennung ohne Bericht (FP5, FP10, Z7, Z13) | Entwicklung |
+| Die Zyklusphase am Laborbefund fragt die App jetzt nur mit der Einwilligung für den Zyklus ab. So lassen? | Betreiber |
+| Vier Prüffälle nachführen oder klären: `fremdpruefung-loeschen` K6 (ersetzt durch B11), `abnahme-a11y:964` (Mangel ist behoben), `schutz-schmerz:69`, `umbau-maengel:240` | Entwicklung |
+| Mittel und leicht: Löschung nach «Eigenen Bestand beginnen», Importmeldung (FP5, FP10) | Entwicklung |
 
 ## Stand 22.12., abends — Mehrere Konten an einem Gerät (Zweig `cloud/p0-gesamt`)
 
