@@ -7297,5 +7297,40 @@
       "formula": "Slope of the line distance = CS · time + D′ over at least two maximal runs of 2–15 min each, the most recent per distance, at most 90 days before the newest run; in the 3-minute test: mean speed of the last 30 s",
       "note": "Validity: estimation error against the treadmill 0.14 m/s (Galbraith 2014), not a measurement error between test days. On average CS lies about 8 % above MLSS (Nixon et al. 2021) and is not the same. Runs under 2 min or over 15 min do not count, nor do runs recognised as not maximal. From two runs it is an approximation; the estimation error is not calculated. If the result is below 70 % of the pace of the longest run, there is no value (limit set by KYDON, provisional). D′ is the intercept of the same line. Repeatability according to Galbraith: CV 0.4 % (10 runners)."
     }
+  },
+  "outlook": {
+    "title": "What comes next",
+    "retest": {
+      "title": "When to test again",
+      "from": "From {{date}}.",
+      "due": "Due since {{date}}.",
+      "own": "{{days}} days after your last measurement, your own interval.",
+      "preset": "{{days}} days after your last measurement. This is the app’s default, not an evidence-based interval.",
+      "change": "Change interval"
+    },
+    "training": {
+      "title": "Train on your own",
+      "hint": "Not a training recommendation: KYDON derives neither exercises nor load from a test result. Here you find content on what this test measures; you choose and set it up yourself.",
+      "search": "View {{focus}}"
+    },
+    "reliability": {
+      "title": "How certain is this",
+      "own": "Whether something has changed is judged against your own variation from {{count}} earlier measurements.",
+      "published": "Whether something has changed is judged against a published measurement error, not your own variation.",
+      "missing": "A single value is a snapshot. Comparable measurements still needed before a change can be judged: {{count}}.",
+      "none": "There is no basis yet for judging a change."
+    },
+    "goal": {
+      "time": "Target time",
+      "remaining": "{{amount}} to go",
+      "one": "Your starting value. Progress towards the goal shows from the next measurement.",
+      "metAtStart": "Your first measurement already met this goal.",
+      "since": {
+        "better": "The improvement since your first measurement is larger than your variation.",
+        "worse": "Since your first measurement the value has worsened by more than your variation.",
+        "within_noise": "The change since your first measurement is still within the variation.",
+        "unknown_error": "It cannot be said yet whether the change since your first measurement is more than variation."
+      }
+    }
   }
 }

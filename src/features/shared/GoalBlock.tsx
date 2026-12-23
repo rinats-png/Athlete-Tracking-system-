@@ -3,19 +3,24 @@ import { useTranslation } from 'react-i18next'
 import { Target, X } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { NumberField } from '@/components/ui/NumberField'
+import { DurationField } from '@/components/ui/DurationField'
 import { useLocale } from './useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
 import { goalLooksReversed, goalProgress } from '@/domain/testGoal'
-import { formatNumber } from '@/lib/format'
+import { formatDifference } from '@/lib/resultView'
+import type { StoredResult } from '@/lib/store/localStore'
 
 /**
  * Das eigene Ziel für einen Test, mit dem Weg dorthin.
  *
  * Der Fortschritt zählt ab der ersten Messung, nicht ab null — sonst stünde
- * bei einer Sprintzeit immer über 90 % und der Balken sagte nichts.
+ * bei einer Sprintzeit immer über 90 % und der Balken sagte nichts. Gerechnet
+ * wird in der Variante der angezeigten Messung; ob der Weg mehr ist als
+ * Schwankung, steht getrennt darunter (`domain/testGoal.ts`).
  */
-export function GoalBlock({ testSlug }: { testSlug: string }) {
+export function GoalBlock({ result }: { result: StoredResult }) {
+  const testSlug = result.testSlug
   const { t } = useTranslation()
   const locale = useLocale()
   const { data, saveProfile } = useAppData()
@@ -25,7 +30,10 @@ export function GoalBlock({ testSlug }: { testSlug: string }) {
   const [draft, setDraft] = useState<number | null>(goal ?? null)
 
   if (!test) return null
-  const progress = goalProgress(data.results, testSlug, goal)
+  const progress = goalProgress(data.results, testSlug, goal, result)
+  const shown = (v: number) => formatDifference(testSlug, v, locale, { near: v, signed: false })
+  // Zeiten wie beim Erfassen in Minuten und Sekunden.
+  const duration = test.fields.find((f) => f.key === test.primaryMetric)?.type === 'duration'
 
   const save = () => {
     const next = { ...data.profile.testGoals }
@@ -49,13 +57,17 @@ export function GoalBlock({ testSlug }: { testSlug: string }) {
         <span className="label-tag">{t('goal.title')}</span>
         {editing ? (
           <div className="mt-2 space-y-2">
-            <NumberField
-              label={t('goal.field', { unit: test.primaryUnit })}
-              unit={test.primaryUnit}
-              value={draft}
-              onChange={setDraft}
-              step={0.1}
-            />
+            {duration ? (
+              <DurationField label={t('outlook.goal.time')} value={draft} onChange={setDraft} />
+            ) : (
+              <NumberField
+                label={t('goal.field', { unit: test.primaryUnit })}
+                unit={test.primaryUnit}
+                value={draft}
+                onChange={setDraft}
+                step={0.01}
+              />
+            )}
             {draft != null && goalLooksReversed(data.results, testSlug, draft) && (
               <p className="text-[12px] text-warning">{t('goal.reversed')}</p>
             )}
@@ -90,17 +102,10 @@ export function GoalBlock({ testSlug }: { testSlug: string }) {
         </Button>
       </div>
       <p className="mt-1 flex items-baseline gap-2 text-[13px]">
-        <span className="readout text-[20px] tabular-nums">
-          {formatNumber(goal, locale, 2)} {test.primaryUnit}
-        </span>
+        <span className="readout text-[20px] tabular-nums">{shown(goal)}</span>
         {progress && (
-          <span className="text-ink-muted">
-            {progress.reached
-              ? t('goal.reached')
-              : t('goal.remaining', {
-                  amount: formatNumber(progress.remaining, locale, 2),
-                  unit: test.primaryUnit,
-                })}
+          <span className="text-ink-muted" data-testid="goal-state">
+            {progress.reached ? t('goal.reached') : t('outlook.goal.remaining', { amount: shown(progress.remaining) })}
           </span>
         )}
       </p>
@@ -113,12 +118,18 @@ export function GoalBlock({ testSlug }: { testSlug: string }) {
             />
           </div>
           <p className="mt-1 text-[12px] text-ink-muted">
-            {t('goal.fromStart', {
-              percent: progress.percent,
-              start: formatNumber(progress.start, locale, 2),
-            })}
+            {t('goal.fromStart', { percent: progress.percent, start: shown(progress.start) })}
           </p>
         </>
+      )}
+      {progress && (
+        <p className="mt-1 text-[12px] leading-relaxed text-ink-secondary" data-testid="goal-certainty">
+          {progress.count < 2
+            ? t('outlook.goal.one')
+            : progress.metAtStart && progress.reached
+              ? t('outlook.goal.metAtStart')
+              : t(`outlook.goal.since.${progress.sinceStart}`)}
+        </p>
       )}
       <Button variant="ghost" size="sm" className="mt-1 -ml-2" onClick={() => setEditing(true)}>
         {t('goal.change')}

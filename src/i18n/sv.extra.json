@@ -7297,5 +7297,40 @@
       "formula": "Lutningen på linjen sträcka = CS · tid + D′ över minst två maximala löppass på vardera 2–15 min, det senaste per distans, högst 90 dagar före det senaste löppasset; i 3-minuterstestet: medelfarten de sista 30 s",
       "note": "Giltighet: skattningsfel mot löpbandet 0,14 m/s (Galbraith 2014), inte ett mätfel mellan testdagar. CS ligger i snitt omkring 8 % över MLSS (Nixon et al. 2021) och är inte detsamma. Löppass under 2 min eller över 15 min räknas inte, och inte heller lopp som bedöms som inte maximala. Från två löppass är det en uppskattning; skattningsfelet är inte beräknat. Ligger resultatet under 70 % av farten i det längsta löppasset finns inget värde (gräns satt av KYDON, preliminär). D′ är skärningspunkten för samma linje. Upprepbarhet enligt Galbraith: CV 0,4 % (10 löpare)."
     }
+  },
+  "outlook": {
+    "title": "Så går du vidare",
+    "retest": {
+      "title": "När du ska testa igen",
+      "from": "Från {{date}}.",
+      "due": "Dags sedan {{date}}.",
+      "own": "{{days}} dagar efter din senaste mätning, ditt eget intervall.",
+      "preset": "{{days}} dagar efter din senaste mätning. Det är appens förval, inte ett belagt intervall.",
+      "change": "Ändra intervall"
+    },
+    "training": {
+      "title": "Träna på egen hand",
+      "hint": "Ingen träningsrekommendation: KYDON härleder varken övningar eller belastning ur ett testresultat. Här hittar du innehåll om det testet mäter; du väljer och ställer in själv.",
+      "search": "Visa {{focus}}"
+    },
+    "reliability": {
+      "title": "Hur säkert är det",
+      "own": "Om något har förändrats bedöms mot din egen variation från {{count}} tidigare mätningar.",
+      "published": "Om något har förändrats bedöms mot ett publicerat mätfel, inte mot din egen variation.",
+      "missing": "Ett enstaka värde är en ögonblicksbild. Jämförbara mätningar som saknas för att bedöma en förändring: {{count}}.",
+      "none": "Det finns ännu ingen grund för att bedöma en förändring."
+    },
+    "goal": {
+      "time": "Måltid",
+      "remaining": "{{amount}} kvar",
+      "one": "Ditt utgångsvärde. Framsteg mot målet syns vid nästa mätning.",
+      "metAtStart": "Redan din första mätning uppfyllde målet.",
+      "since": {
+        "better": "Förbättringen sedan din första mätning är större än din variation.",
+        "worse": "Sedan din första mätning har värdet försämrats mer än din variation.",
+        "within_noise": "Förändringen sedan din första mätning ligger ännu inom variationen.",
+        "unknown_error": "Det går ännu inte att säga om förändringen sedan din första mätning är mer än variation."
+      }
+    }
   }
 }

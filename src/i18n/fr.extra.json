@@ -7297,5 +7297,40 @@
       "formula": "Pente de la droite distance = CS · temps + D′ sur au moins deux courses maximales de 2–15 min chacune, la plus récente par distance, à 90 jours au plus avant la course la plus récente ; dans le test de 3 minutes : vitesse moyenne des 30 dernières s",
       "note": "Validité : erreur d’estimation par rapport au tapis 0,14 m/s (Galbraith 2014), et non une erreur de mesure entre jours de test. CS se situe en moyenne environ 8 % au-dessus du MLSS (Nixon et al. 2021) et n’est pas la même chose. Les courses de moins de 2 min ou de plus de 15 min ne comptent pas, pas plus que celles reconnues comme non maximales. À partir de deux courses, c’est une approximation ; l’erreur d’estimation n’est pas calculée. Si le résultat est inférieur à 70 % de l’allure de la course la plus longue, il n’y a aucune valeur (limite fixée par KYDON, provisoire). D′ est l’ordonnée à l’origine de la même droite. Répétabilité selon Galbraith : CV 0,4 % (10 coureurs)."
     }
+  },
+  "outlook": {
+    "title": "Et ensuite",
+    "retest": {
+      "title": "Quand retester",
+      "from": "À partir du {{date}}.",
+      "due": "Prévu depuis le {{date}}.",
+      "own": "{{days}} jours après ta dernière mesure, ton propre intervalle.",
+      "preset": "{{days}} jours après ta dernière mesure. C’est le réglage par défaut de l’application, pas un intervalle validé.",
+      "change": "Modifier l’intervalle"
+    },
+    "training": {
+      "title": "T’entraîner par toi-même",
+      "hint": "Ce n’est pas une recommandation d’entraînement : KYDON ne déduit ni exercices ni charge d’un résultat de test. Tu trouves ici des contenus sur ce que ce test mesure ; tu choisis et règles toi-même.",
+      "search": "Voir {{focus}}"
+    },
+    "reliability": {
+      "title": "Fiabilité de l’affirmation",
+      "own": "Un changement est jugé par rapport à ta propre variation, tirée de {{count}} mesures antérieures.",
+      "published": "Un changement est jugé par rapport à une erreur de mesure publiée, pas à ta propre variation.",
+      "missing": "Une valeur isolée est un instantané. Mesures comparables manquantes avant de juger un changement : {{count}}.",
+      "none": "Il n’y a pas encore de base pour juger un changement."
+    },
+    "goal": {
+      "time": "Temps visé",
+      "remaining": "encore {{amount}}",
+      "one": "Ta valeur de départ. La progression vers l’objectif apparaît à la prochaine mesure.",
+      "metAtStart": "Ta première mesure atteignait déjà cet objectif.",
+      "since": {
+        "better": "L’amélioration depuis ta première mesure dépasse ta variation.",
+        "worse": "Depuis ta première mesure, la valeur s’est dégradée au-delà de ta variation.",
+        "within_noise": "Le changement depuis ta première mesure reste dans la variation.",
+        "unknown_error": "On ne peut pas encore dire si le changement depuis ta première mesure dépasse la variation."
+      }
+    }
   }
 }

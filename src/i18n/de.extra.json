@@ -7297,5 +7297,40 @@
       "formula": "Steigung der Geraden Strecke = CS · Zeit + D′ über mindestens zwei maximale Läufe von je 2–15 min, je Strecke der jüngste, höchstens 90 Tage vor dem jüngsten Lauf; im 3-Minuten-Test: mittlere Geschwindigkeit der letzten 30 s",
       "note": "Gültigkeit: Schätzfehler gegen das Laufband 0,14 m/s (Galbraith 2014), kein Messfehler zwischen Testtagen. CS liegt im Mittel rund 8 % über dem MLSS (Nixon et al. 2021) und ist nicht dasselbe. Läufe unter 2 min oder über 15 min zählen nicht, ebenso als nicht maximal erkannte. Aus zwei Läufen ist es eine Näherung; der Schätzfehler ist nicht berechnet. Liegt das Ergebnis unter 70 % des Tempos im längsten Lauf, gibt es keinen Wert (Grenze von KYDON gesetzt, vorläufig). D′ ist der Achsenabschnitt derselben Geraden. Wiederholungsstreuung nach Galbraith: CV 0,4 % (10 Läufer)."
     }
+  },
+  "outlook": {
+    "title": "Wie es weitergeht",
+    "retest": {
+      "title": "Wann erneut testen",
+      "from": "Ab {{date}}.",
+      "due": "Fällig seit {{date}}.",
+      "own": "{{days}} Tage nach deiner letzten Messung, dein eigener Abstand.",
+      "preset": "{{days}} Tage nach deiner letzten Messung. Das ist die Voreinstellung der App, kein belegtes Intervall.",
+      "change": "Abstand ändern"
+    },
+    "training": {
+      "title": "Selbst trainieren",
+      "hint": "Keine Trainingsempfehlung: Aus einem Testergebnis leitet KYDON weder Übungen noch Belastung ab. Hier findest du Inhalte zu dem, was dieser Test misst; auswählen und einstellen kannst du selbst.",
+      "search": "{{focus}} ansehen"
+    },
+    "reliability": {
+      "title": "Wie sicher ist die Aussage",
+      "own": "Ob sich etwas verändert hat, wird an deiner eigenen Schwankung aus {{count}} früheren Messungen beurteilt.",
+      "published": "Ob sich etwas verändert hat, wird an einem veröffentlichten Messfehler beurteilt, nicht an deiner eigenen Schwankung.",
+      "missing": "Ein einzelner Wert ist eine Momentaufnahme. Bis zu einem Urteil über Veränderungen fehlen vergleichbare Messungen: {{count}}.",
+      "none": "Für ein Urteil über Veränderungen gibt es noch keine Grundlage."
+    },
+    "goal": {
+      "time": "Zielzeit",
+      "remaining": "noch {{amount}}",
+      "one": "Dein Ausgangswert. Einen Fortschritt zum Ziel zeigt erst die nächste Messung.",
+      "metAtStart": "Schon deine erste Messung hat dieses Ziel erfüllt.",
+      "since": {
+        "better": "Die Verbesserung seit deiner ersten Messung ist grösser als deine Schwankung.",
+        "worse": "Seit deiner ersten Messung ist der Wert um mehr als deine Schwankung schlechter geworden.",
+        "within_noise": "Die Veränderung seit deiner ersten Messung liegt noch innerhalb der Schwankung.",
+        "unknown_error": "Ob die Veränderung seit deiner ersten Messung mehr als Schwankung ist, lässt sich noch nicht sagen."
+      }
+    }
   }
 }

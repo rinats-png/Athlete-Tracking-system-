@@ -7297,5 +7297,40 @@
       "formula": "Helling van de lijn afstand = CS · tijd + D′ over minstens twee maximale lopen van elk 2–15 min, de recentste per afstand, hoogstens 90 dagen vóór de recentste loop; in de 3-minutentest: gemiddelde snelheid van de laatste 30 s",
       "note": "Geldigheid: schattingsfout tegenover de loopband 0,14 m/s (Galbraith 2014), geen meetfout tussen testdagen. CS ligt gemiddeld ongeveer 8 % boven MLSS (Nixon et al. 2021) en is niet hetzelfde. Lopen onder 2 min of boven 15 min tellen niet, evenmin als niet maximaal herkende lopen. Uit twee lopen is het een benadering; de schattingsfout is niet berekend. Ligt het resultaat onder 70 % van het tempo van de langste loop, dan is er geen waarde (grens door KYDON vastgesteld, voorlopig). D′ is het snijpunt van dezelfde lijn. Herhaalbaarheid volgens Galbraith: CV 0,4 % (10 lopers)."
     }
+  },
+  "outlook": {
+    "title": "Hoe verder",
+    "retest": {
+      "title": "Wanneer opnieuw testen",
+      "from": "Vanaf {{date}}.",
+      "due": "Gepland sinds {{date}}.",
+      "own": "{{days}} dagen na je laatste meting, je eigen interval.",
+      "preset": "{{days}} dagen na je laatste meting. Dit is de standaardinstelling van de app, geen onderbouwd interval.",
+      "change": "Interval wijzigen"
+    },
+    "training": {
+      "title": "Zelf trainen",
+      "hint": "Geen trainingsadvies: KYDON leidt uit een testresultaat geen oefeningen of belasting af. Hier vind je inhoud over wat deze test meet; je kiest en stelt zelf in.",
+      "search": "{{focus}} bekijken"
+    },
+    "reliability": {
+      "title": "Hoe zeker is dit",
+      "own": "Of er iets veranderd is, wordt beoordeeld aan je eigen variatie uit {{count}} eerdere metingen.",
+      "published": "Of er iets veranderd is, wordt beoordeeld aan een gepubliceerde meetfout, niet aan je eigen variatie.",
+      "missing": "Eén waarde is een momentopname. Vergelijkbare metingen die nog ontbreken voor een oordeel over verandering: {{count}}.",
+      "none": "Er is nog geen basis om een verandering te beoordelen."
+    },
+    "goal": {
+      "time": "Streeftijd",
+      "remaining": "nog {{amount}}",
+      "one": "Je uitgangswaarde. Vooruitgang naar het doel zie je vanaf de volgende meting.",
+      "metAtStart": "Je eerste meting voldeed al aan dit doel.",
+      "since": {
+        "better": "De verbetering sinds je eerste meting is groter dan je variatie.",
+        "worse": "Sinds je eerste meting is de waarde meer dan je variatie verslechterd.",
+        "within_noise": "De verandering sinds je eerste meting ligt nog binnen de variatie.",
+        "unknown_error": "Of de verandering sinds je eerste meting meer is dan variatie, valt nog niet te zeggen."
+      }
+    }
   }
 }
