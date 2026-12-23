@@ -2,6 +2,8 @@
 
 Stand 23.12.2026, geprüft am Zweig `cloud/basis-2` 85939b6c. **Maschineller Vergleich mit Durchsicht durch KI, keine Fachfreigabe.** Am Code der App ist nichts geändert.
 
+**Nachtrag vom selben Tag:** Die Tabelle [abgleich.csv](abgleich.csv) ist am Stand `cloud/basis-15` neu geschrieben: 350 stimmen, 7 sind beurteilt, 22 ohne Eintrag. Die Zahlen unten beschreiben den ersten Lauf. Die Punkte 1 und 2 der Verbesserungen sind eingebaut. Den Status jeder einzelnen Angabe und den Verbleib der 22 zeigt die [Bilanz](BILANZ.md).
+
 Gefragt ist nur: Führt die Angabe zu der Arbeit, die sie nennt? Ob die Arbeit die Aussage trägt, sagt der Vergleich nicht. Dazu gibt es die [Quellenprobe](QUELLENPROBE.md) und die [Wortlautvorschläge](WORTLAUT.md).
 
 ## Ergebnis
