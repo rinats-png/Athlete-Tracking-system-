@@ -10,6 +10,27 @@ Stand: 23. Dezember 2026
 
 **Betreiberfragen vom 23.12.:** alle 33 entschieden, Stand je Frage in [sprint/BETREIBERFRAGEN-33.md](sprint/BETREIBERFRAGEN-33.md). Nicht erneut vorlegen.
 
+## Persönliche Entwicklung, unabhängige Prüfung (Zweig `cloud/s-quartile`, [Bericht](sprint/ENTWICKLUNG-PRUEFUNG.md))
+
+Das einzelne Urteil hält höchstens 5 % Fehlalarm. Acht Mängel daneben sind mit Prüffällen belegt (`tests/entwicklung-pruefung.spec.ts`), nichts behoben.
+
+| Offen | Wartet auf |
+|---|---|
+| E-1, E-2, E-3, E-5, E-7 (hoch): mehrere Messungen am Tag, Kamerasätze, Wirkung im Cockpit, Gesamtrichtung beim Trainer, Hinweis nach Gerätewechsel | Koordination, Zuweisung |
+| E-4, E-6, E-8: angezeigte Schwankung, Zahl der Versuche, Abstand beim Literaturwert | Koordination, Zuweisung |
+| «Grösste Verschlechterung», «belegt» über viele Tests, «bestätigt» nach zwei Messungen in Folge | Koordination |
+
+## Viertel in Worten, unabhängige Prüfung (Zweig `cloud/s-quartile`, [Bericht](forschung/QUARTILPRUEFUNG.md))
+
+Alle 426 Gruppen ab 120 Personen am Original geprüft, nicht abgenommen, kein Produktcode geändert: 364 zulässig, 4 nur Median, 28 modellierte Referenz, 30 nicht zulässig.
+
+| Offen | Wartet auf |
+|---|---|
+| Abgleich mit der parallel gebauten Einordnung im Code | Koordination |
+| An der Grenze zweier Viertel beide nennen; Bereiche je Gruppe liegen in `quartilpruefung.json` | Koordination, danach Referenzen und Texte in acht Sprachen |
+| Klimmzüge Männer: gedruckte Quartile 3 und 10 (Aandstad, Tab. 1) fehlen im Bestand | Referenzen |
+| Wingate: Startart steht im Hinweis am Vergleich, aber nicht in der Anleitung; Bremsart und Stufenablauf des Laktattests werden nicht abgefragt | Referenzen |
+
 ## Stand 23.12. — Entwicklung und Ziele (`cloud/b-entwicklung`)
 
 Nach jedem Ergebnis: Ziel (Zeiten in Minuten und Sekunden, Stand in der Messvariante, getrennt davon die Aussage gegen die Schwankung), Wiederholungstermin, Verweise auf selbst einstellbares Training (keine Empfehlung) und worauf ein Urteil sich stützt. Nutzt `domain/evaluation.ts` aus `cloud/b-bewertung`. Nicht abgenommen.
