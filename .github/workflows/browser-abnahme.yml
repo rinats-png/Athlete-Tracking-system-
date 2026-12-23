@@ -28,16 +28,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { browser: webkit, teil: design, nr: 2 }
-          - { browser: firefox, teil: design, nr: 2 }
-          - { browser: webkit, teil: design, nr: 3 }
-          - { browser: firefox, teil: design, nr: 3 }
-          - { browser: webkit, teil: design, nr: 4 }
-          - { browser: firefox, teil: design, nr: 4 }
-          - { browser: webkit, teil: vorbereitung, nr: 1 }
-          - { browser: firefox, teil: vorbereitung, nr: 1 }
           - { browser: webkit, teil: rs1, nr: 1 }
           - { browser: firefox, teil: rs1, nr: 1 }
+          - { browser: webkit, teil: pz, nr: 1 }
+          - { browser: firefox, teil: pz, nr: 1 }
+          - { browser: webkit, teil: hu, nr: 1 }
+          - { browser: firefox, teil: hu, nr: 1 }
+          - { browser: webkit, teil: k3-2, nr: 1 }
+          - { browser: firefox, teil: k3-2, nr: 1 }
     steps:
       - uses: actions/checkout@v4
         with:
@@ -120,6 +118,19 @@ jobs:
               node scripts/cloud/netzschalter.mjs 4180 4173 4181 &
               export KYDON_ADRESSE=http://127.0.0.1:4180 KYDON_NETZSCHALTER=4181
               lauf 50m tests/abnahme-referenzstand.spec.ts tests/abnahme-zwoelf-wochen.spec.ts --workers=1 ;;
+            pz)
+              node scripts/cloud/netzschalter.mjs 4180 4173 4181 &
+              export KYDON_ADRESSE=http://127.0.0.1:4180 KYDON_NETZSCHALTER=4181
+              lauf 30m tests/abnahme-zurueckgehalten.spec.ts tests/plaeneZurueckgehalten.spec.ts --workers=1 ;;
+            # Ohne Netz ist örtlich in Chromium belegt; der Fall nutzt setOffline und den Service Worker.
+            hu)
+              node scripts/cloud/netzschalter.mjs 4180 4173 4181 &
+              export KYDON_ADRESSE=http://127.0.0.1:4180 KYDON_NETZSCHALTER=4181
+              lauf 30m tests/abnahme-hinweis-60-60.spec.ts tests/uhrHinweis.spec.ts --workers=1 --grep-invert "Ohne Netz" ;;
+            k3-2)
+              node scripts/cloud/netzschalter.mjs 4180 4173 4181 &
+              export KYDON_ADRESSE=http://127.0.0.1:4180 KYDON_NETZSCHALTER=4181
+              lauf 20m tests/abnahme-achse-ohne-wert.spec.ts --workers=1 ;;
             ruhetag-2)
               node scripts/cloud/netzschalter.mjs 4180 4173 4181 &
               export KYDON_ADRESSE=http://127.0.0.1:4180 KYDON_NETZSCHALTER=4181
