@@ -7155,7 +7155,7 @@
     "startHint": "Crea una sesión con estos tests. Cada test se inicia por separado; el progreso se conserva.",
     "duration": "Duración estimada: {{minutes}} min",
     "notFound": "Esta batería no existe.",
-    "doneWithin": "Un resultado de los últimos {{days}} días cuenta como medido (valor predeterminado de KYDON).",
+    "doneWithin": "Un resultado cuenta como medido hasta que toque repetirlo: según tu propio intervalo o, si no lo hay, a los {{days}} días (valor predeterminado de KYDON).",
     "summary": "Al completarla, la app crea una valoración resumida."
   },
   "calendar": {

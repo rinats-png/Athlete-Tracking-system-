@@ -9,7 +9,8 @@ import { possibleReferences, profileWouldHelp } from '../src/features/tests/prep
 import { selectReferences, type RatingGap, type SubjectContext } from '../src/domain/referenceSelection'
 import { getTest } from '../src/data/testCatalog'
 import { entryConflict } from '../src/domain/variantCheck'
-import { hasErrors, validateTestInput } from '../src/domain/validation'
+import { hasErrors } from '../src/domain/validation'
+import { validateTestInput } from '../src/domain/inputValidation'
 import type { PerformanceLevel } from '../src/types/domain'
 
 /**
