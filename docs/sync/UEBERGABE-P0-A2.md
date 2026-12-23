@@ -17,7 +17,7 @@ Dieser Abschnitt geht den älteren unten vor. **Keine Abnahme.** Jeder Fall war 
 | H1, H1b, Gesundheitseintrag nach verlorener Antwort | behoben, nur im Nachbau | `fremdpruefung-gesundheit-zugleich` |
 | L1c, halbe Kontolöschung während eines Laufs | behoben. Nachbau: Löschung vor jeder einzelnen Anfrage, mit und ohne Migration B, auch mit Gesundheitsschicht. Echter Stapel **ohne** B: E1, E6, E8, E9, E11 grün (13 von 13) | `sync-konto-geleert`, `fremdpruefung-loeschen-echt` |
 | «Aus dem Team entfernt» 15, 20b, 21, 21b, 22 | am echten Stapel grün (6 von 6) | `tests/real/abgleich.real.ts` (Zweig `cloud/s-supabase`) |
-| `tag-abbruch` | am Stand vor TB-a am echten Stapel grün (10 von 10). Die Zwischenerwartung musste nachgeführt werden: Solange gefragt wird, gelten beide Werte in den Listen einer Zeile | noch nicht auf `cloud/s-supabase` |
+| `tag-abbruch` | am echten Stapel grün (10 von 10). Die Zwischenerwartung musste nachgeführt werden: Solange gefragt wird, gelten beide Werte in den Listen einer Zeile | `cloud/p0-a2-stapelfaelle` |
 | TD, TE (Fremdprüfung): Der Inhaber hat widerrufen, ein Gerät im Team bekommt danach die neue App und schickt den geräumten Schlaf still zurück | behoben: bleibt am Gerät, es wird gefragt | `fremdpruefung-tagesregel-team`, `sync-geraeumt-unklar` |
 | TA, TB-b: geleerter Tag stand in der alten App weiter da | behoben: Die Zeile bekommt beim Leeren eine neue Zeit | `fremdpruefung-tagesregel-voll` |
 | TB-a: ein volles Jahr brauchte 471 000 statt 140 000 Zeichen, bei zwölf Personen war der Speicher voll | behoben: 160 000. Im Gerätespeicher stehen die Listen kurz (`src/domain/dayPack.ts`), überall sonst ausgeschrieben | `tage-kurz`, `fremdpruefung-tagesregel-voll` |
@@ -25,6 +25,17 @@ Dieser Abschnitt geht den älteren unten vor. **Keine Abnahme.** Jeder Fall war 
 | 426 (SRV-1, Nr. 10): vorgemerkte Löschung einer Person | behoben: Sie geht hinaus, wenn der lesbare Zähler belegt, dass seit dem letzten Lesen niemand sonst geschrieben hat. Sonst wartet sie bis zum Aktualisieren. Nur im Nachbau | `abweisung-loeschen` |
 | Fehlende Prüffälle J, A, F | vorhanden, je mit Gegenprobe | J, A: `gegenproben-waechter`; F: `sync-halb-gespeichert` |
 | Startwerte 900169, 8000717, 920377, 920492, 920960, 921104, 7300640, 7300115, 23, 910626, 911499, 911563 | alle grün am Stand mit allen Behebungen; 910626 und 911499 heilten vorher nicht von selbst | `sync-zufall` |
+
+### Geprüft am Stand `70e0ec8d` (danach kein Produktcode geändert)
+
+| Prüfung | Ergebnis |
+|---|---|
+| Prüfdateien des Abgleichs ohne Browser | 807 grün, keine unerwarteten roten |
+| Prüfdateien des Abgleichs mit Browser | 401 von 401 grün |
+| Zufallsläufe ab 930000 | 900 von 900 grün (davor 1200 ab 920000 am Stand vor TD und TB-a) |
+| Echter Stapel ohne Migration B, sieben Dateien | 60 von 68 grün im ersten Lauf. Die acht roten (12 vierfach, 20c, 20d, Y6 zweifach) waren Prüffälle mit alter Erwartung; angepasst und einzeln wiederholt grün. Kein zweiter Gesamtlauf |
+
+Die angepassten Stapelfälle liegen auf `cloud/p0-a2-stapelfaelle` (von `cloud/s-supabase` aus). Bei drei Werten für denselben Tag wird zweimal gefragt, je einmal für jeden anderen Wert.
 
 ### Noch offen
 
