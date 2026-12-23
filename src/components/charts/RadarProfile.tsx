@@ -2,6 +2,8 @@ import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Table2, Radar as RadarIcon } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
+import { RatingWord } from '@/features/shared/RatingScale'
+import { ratingFromPercentile } from '@/domain/rating'
 import { HatchPattern, stripeFan, useHatchId } from './marks'
 import { formatNumber, formatDate } from '@/lib/format'
 import { axisLabel } from '@/data/profileAxes'
@@ -62,9 +64,8 @@ const RADIUS = 96
  * schraffiert — eine fehlende Messung ist keine schwache Leistung, und beides
  * darf nicht gleich aussehen.
  *
- * Die Zahlen stehen an den Strahlen, nicht in einer Legende: im Bericht wird
- * über einzelne Werte gesprochen, und dafür muss die Zahl dort stehen, wo
- * gemessen wurde.
+ * Gegen den eigenen Bestwert stehen die Zahlen an den Strahlen; gegen
+ * Vergleichsgruppen nennt die Tabelle die Stufe (nie einen einzelnen Rang).
  */
 export function RadarProfile({
   axes,
@@ -209,7 +210,8 @@ export function RadarProfile({
 
               return (
                 <g key={axis.axisId}>
-                  <title>{`${axisLabel(axis.axisId, t, lang)}: ${formatNumber(value, locale, 0)}`}</title>
+                  {/* Gegen Vergleichsgruppen steht eine Stufe da, nie ein einzelner Rang (Entscheid 02). */}
+                  <title>{`${axisLabel(axis.axisId, t, lang)}: ${mode === 'population' ? t(`rating.levels.${ratingFromPercentile(value)}`) : formatNumber(value, locale, 0)}`}</title>
 
                   {/*
                     Eine gemessene Null bekommt eine eigene Marke.
@@ -260,18 +262,22 @@ export function RadarProfile({
                     Achse versetzt. Auf der Achse selbst stiess sie mit der
                     Achsenbeschriftung zusammen, und bei mehreren Achsen nahe
                     null lagen die Ziffern alle im Mittelpunkt aufeinander.
+                    Nur gegen den eigenen Bestwert: ein Perzentil als einzelne
+                    Zahl wäre ein Rang.
                   */}
-                  <text
-                    x={point(angle, Math.max(value / 100, 0.12)).x - nx * 14}
-                    y={point(angle, Math.max(value / 100, 0.12)).y - ny * 14 + 3}
-                    textAnchor="middle"
-                    className="readout"
-                    fontSize={10}
-                    fill="var(--ink)"
-                    fontWeight={700}
-                  >
-                    {formatNumber(value, locale, 0)}
-                  </text>
+                  {mode !== 'population' && (
+                    <text
+                      x={point(angle, Math.max(value / 100, 0.12)).x - nx * 14}
+                      y={point(angle, Math.max(value / 100, 0.12)).y - ny * 14 + 3}
+                      textAnchor="middle"
+                      className="readout"
+                      fontSize={10}
+                      fill="var(--ink)"
+                      fontWeight={700}
+                    >
+                      {formatNumber(value, locale, 0)}
+                    </text>
+                  )}
 
                   <text
                     x={label.x + (anchor === 'start' ? 8 : anchor === 'end' ? -8 : 0)}
@@ -322,7 +328,7 @@ export function RadarProfile({
             <thead>
               <tr className="border-b border-line text-left">
                 <th className="label-tag py-2 pr-3 font-semibold">{t('table.dimension')}</th>
-                <th className="label-tag py-2 pr-3 text-right font-semibold">{t('table.score')}</th>
+                <th className="label-tag py-2 pr-3 text-right font-semibold">{t(mode === 'population' ? 'onePager.rating' : 'table.score')}</th>
                 {disciplineWeights ? (
                   <th className="label-tag py-2 pr-3 text-right font-semibold">
                     {t('table.requirement')}
@@ -337,7 +343,7 @@ export function RadarProfile({
                 <tr key={axis.axisId} className="border-b border-line/60 last:border-0">
                   <td className="py-2 pr-3">{axisLabel(axis.axisId, t, lang)}</td>
                   <td className="readout py-2 pr-3 text-right">
-                    {axis.score == null ? '—' : formatNumber(axis.score, locale, 0)}
+                    {mode === 'population' ? <RatingWord level={ratingFromPercentile(axis.score)} /> : axis.score == null ? '—' : formatNumber(axis.score, locale, 0)}
                   </td>
                   {disciplineWeights ? (
                     <td className="readout py-2 pr-3 text-right text-ink-secondary">

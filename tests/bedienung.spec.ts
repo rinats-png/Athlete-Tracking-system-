@@ -22,6 +22,9 @@ test('PR-6: die Anforderung steht als eigene Festlegung da, nicht als Perzentil'
   const tabelle = page.locator('table').filter({ hasText: 'Anforderung' }).first()
   await expect(tabelle).toContainText('von 1')
   expect(await tabelle.innerText()).not.toMatch(/\t(100|90|70)\t/)
+  // Entscheid 02: in der Spalte «Einordnung» steht eine Stufe, nie ein einzelner Rang.
+  await expect(tabelle.locator('thead')).toContainText('Einordnung')
+  for (const zelle of await tabelle.locator('tbody tr td:nth-child(2)').allInnerTexts()) expect(zelle).not.toMatch(/\d/)
   await expect(page.getByTestId('radar-requirement-source')).toContainText('Festlegung von KYDON, ohne Studienquelle')
 })
 
