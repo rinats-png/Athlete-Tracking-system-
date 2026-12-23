@@ -62,7 +62,7 @@ jobs:
             ziel)
               node scripts/cloud/netzschalter.mjs 4180 4173 4181 &
               export KYDON_ADRESSE=http://127.0.0.1:4180 KYDON_NETZSCHALTER=4181
-              lauf 30m tests/abnahme-ziel.spec.ts --workers=1 --repeat-each=2 ;;
+              lauf 40m tests/abnahme-ziel.spec.ts tests/abnahme-urteil.spec.ts tests/abnahme-bewertung.spec.ts tests/urteil-einheitlich.spec.ts --workers=1 ;;
           esac
           rot=$?
           exit $rot
