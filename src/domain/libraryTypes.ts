@@ -67,6 +67,10 @@ export interface MethodRule {
   evidence_default: Specificity
   source: string
   review_status: 'DRAFT_UNREVIEWED' | 'REVIEWED'
+  /** Fachliche Rolle der prüfenden Person, nie ihr Name (das Repository ist öffentlich). */
+  reviewed_role?: string | null
+  /** Tag der Prüfung, JJJJ-MM-TT. */
+  reviewed_on?: string | null
   notes: string
   evidence_refs?: EvidenceRef[]
   /** v4.1: Begründung der Evidenzstufe bzw. der Quelle. */

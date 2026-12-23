@@ -17,7 +17,7 @@ const ASOF = new Date('2026-10-27T00:00:00Z')
 const daysAgo = (n: number) => new Date(ASOF.getTime() - n * 86_400_000).toISOString()
 const result = (slug: string, age: number): StoredResult => ({ id: `${slug}-${age}`, testSlug: slug, performedAt: daysAgo(age), score: 10, values: {}, metrics: {} }) as unknown as StoredResult
 const gate = (open: boolean): GateResult => ({ rows: [], requiredTotal: 2, requiredOk: open ? 2 : 1, missing: [], overall: 'MODERATE', level: open ? 'PRESCRIBE' : 'ANALYZE', open })
-const row = (dimension: RequirementRow['dimension'], leverage: number, open = true, measurements = 2): RequirementRow => ({ axisId: String(dimension), dimension, requirement: 0.9, score: 40, leverage, open, measurements, evidence: 'weak' })
+const row = (dimension: RequirementRow['dimension'], leverage: number, open = true, measurements = 2): RequirementRow => ({ axisId: String(dimension), dimension, requirement: 0.9, score: 40, leverage, open, measurements, measured: true, evidence: 'weak' })
 const gap = (rows: RequirementRow[]): RequirementGap => ({ disciplineId: 'hyrox', ranked: rows, unmeasured: [], unweighted: [], openCount: rows.length })
 
 const hyrox = disciplineById('hyrox')!
@@ -117,7 +117,7 @@ test.describe('KYDON-Coach: Fachlogik', () => {
   test('Regel 11: ohne Vorschauschalter keine ungeprüften Pläne', () => {
     expect(coachRecommendation(base({ mode: 'live' })).status).toBe('unreviewed_hidden')
     expect(coachRecommendation(base({ mode: 'off' })).status).toBe('unreviewed_hidden')
-    // Geprüft heisst seit R11.4: Prüfstatus UND Quelle (`planReviewed`).
+    // Geprüft heisst seit R11.4: Prüfstatus UND Quelle (`ruleReviewed`), dazu Rolle und Tag.
     // Ohne Quelle bleibt ein Plan auch mit REVIEWED verborgen.
     const reviewedNoSource: MethodRule[] = index.methodRules.map((m) => ({ ...m, review_status: 'REVIEWED', evidence_refs: [] }))
     expect(coachRecommendation(base({ mode: 'live', rules: reviewedNoSource })).status).toBe('unreviewed_hidden')
@@ -125,6 +125,8 @@ test.describe('KYDON-Coach: Fachlogik', () => {
       ...m,
       review_status: 'REVIEWED',
       evidence_refs: m.evidence_refs?.length ? m.evidence_refs : [{ doi: '10.0000/prueffall', cite: 'Prüffall', fulltext_checked: false }],
+      reviewed_role: 'Sportwissenschaft',
+      reviewed_on: '2026-12-01',
     }))
     const r = coachRecommendation(base({ mode: 'live', rules: reviewed }))
     expect(r.status).toBe('ready')
