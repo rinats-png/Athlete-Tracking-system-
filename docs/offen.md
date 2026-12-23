@@ -764,3 +764,15 @@ Bestand vorher 578 bis 699, jetzt 574 ms. Ursache beim Trainer: Die Teile kommen
 Millisekunden aus dem Vorrat, der Platzhalter wurde aber erst rund 0,3 s später
 aufgedeckt. «Heute» wird jetzt vor dem ersten Bild geholt. Die Werte der Regression
 für Athleten (643 → 810) liessen sich so nicht nachstellen.
+
+## Kaltstart mit Referenzpaket (23.12., Stand 4e3e47c8)
+
+Gemessen bis zur Überschrift **in der Seite** (CPU 4x, 150 ms, 200 KB/s, ohne Service
+Worker, Median aus 5): Athlet 3,14, Trainer 3,16, Englisch 3,24, Französisch 4,20 s.
+Ohne Referenzpaket: 3,05 / 3,03 / 3,14 / 4,05 s. Das Hauptpaket ist gepackt 18 KB
+grösser (460 statt 442 KB). Ziel ≤ 3,2 s: Englisch knapp darüber, Französisch deutlich.
+
+Messfalle: Die Zeit von aussen über Playwright (`waitFor`) springt um bis zu 0,5 s,
+weil nur in Abständen nachgesehen wird. Ladezeiten in der Seite messen
+(`MutationObserver` + `performance.now()`). Die früheren Werte von aussen (auch die
+Folgebesuche) sind entsprechend unsicher.
