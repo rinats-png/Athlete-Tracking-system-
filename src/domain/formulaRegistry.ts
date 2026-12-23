@@ -32,9 +32,9 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   {
     metricKey: 'one_rm_kg',
     source: 'published',
-    formula: 'Last × (1 + Wiederholungen / 30)',
+    formula: 'Last × (1 + Wiederholungen / 30); eine Wiederholung ist die Last selbst. Im Trainingslog zählen Wiederholungen plus RIR',
     reference: 'Epley (1985); Gültigkeitsgrenze: Reynolds, Gordon & Robergs (2006), J Strength Cond Res 20(3):584–592',
-    note: 'Streuung wächst mit der Wiederholungszahl. Reynolds et al. (2006): für lineare Gleichungen höchstens zehn Wiederholungen. Die Testeingabe erlaubt höchstens zehn; im Trainingslog zählen Sätze über zehn Wiederholungen plus RIR nicht als Bestwert.',
+    note: 'Streuung wächst mit der Wiederholungszahl. Reynolds et al. (2006): für lineare Gleichungen höchstens zehn Wiederholungen. Die Testeingabe erlaubt höchstens zehn; im Trainingslog zählen Sätze über zehn Wiederholungen plus RIR nicht als Bestwert. Die Grenze von zehn ist nur an Brust- und Beinpresse gezeigt, die App wendet sie auch auf andere Übungen an.',
   },
   {
     metricKey: 'vo2max_ml_kg_min',
@@ -76,7 +76,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   {
     metricKey: 'fight_endurance_score',
     source: 'provisional',
-    formula: 'Mittel aus normiertem SJFT-Index und dem Abfall über wiederholte Aktionen',
+    formula: 'Mittel aus zwei Teilwerten (0–100): kleinster SJFT- oder SWFT-Index und kleinster Abfall über wiederholte Aktionen',
     reference: null,
     note: 'Zu ersetzen durch eine validierte Kennzahl für kampfnahe Ermüdungsresistenz. Der SJFT-Index allein ist belegt, seine Verrechnung mit dem Wiederholungsabfall ist es nicht.',
   },
@@ -104,23 +104,23 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   {
     metricKey: 'fatigue_index_percent',
     source: 'provisional',
-    formula: '(bester − schlechtester Wert) / bester Wert × 100',
+    formula: 'Zirkel 4 × 30 s: (erster − letzter Satz) / erster × 100. Sprint- und Leistungstests: (bester − schlechtester oder letzter Wert) / bester × 100. Schlag- und Wiederholungstests: erste 30 s gegen den Rest je 30 s. Bei Steigerung kein Wert',
     reference: null,
-    note: 'Die Rechnung selbst ist in der Sprintliteratur üblich; was als auffälliger Abfall gilt, ist hier gesetzt und braucht Referenzwerte je Sportart.',
+    note: 'Die Rechnung selbst ist in der Sprintliteratur üblich, erster gegen letzten Satz aber schlecht wiederholbar (Glaister et al. 2004, an Sprints); was als auffälliger Abfall gilt, ist hier gesetzt und braucht Referenzwerte je Sportart.',
   },
   {
     metricKey: 'load_spike',
     source: 'provisional',
-    formula: 'Wochenlast (sRPE, 7 Tage) mehr als 30 % über der mittleren Wochenlast der vier Wochen davor',
+    formula: 'Wochenlast (sRPE, 7 Tage) mehr als 30 % über der mittleren Wochenlast der Vorwochen (letzte vier, mindestens zwei davon). Verglichen werden nur Wochen, in denen alle sieben Tage bekannt sind (ein Ruhetag ist ein Eintrag ohne Einheit; kein Eintrag und Einheiten ohne RPE sind unbekannt). Ist der laufende Tag noch offen, endet die Woche gestern. Fehlen in der laufenden Woche Angaben, sind aber alle vier Vorwochen vollständig, wird nur gemeldet, wenn die eingetragenen Einheiten allein schon mehr als 30 % darüber liegen («mindestens»). Ohne Einheit zählt ein Eintrag erst ab der ersten Einheit als Ruhetag und nie an Tagen mit Training oder Aktivität',
     reference: null,
     note: 'Die Session-Last selbst ist publiziert (Foster 1998/2001). Die Schwelle von 30 % ist eine Festlegung dieser App für den Hinweis «Belastung ansehen», kein Grenzwert für Verletzungsrisiko — ein solcher ist nicht belegt.',
   },
   {
     metricKey: 'durability_retention_pct',
     source: 'provisional',
-    formula: 'ermüdete / frische Leistung × 100 (Satz 4 / Satz 1, letzter / bester Sprint, Wurfrate C / A, frische 5-km-Pace / Brick-Pace)',
+    formula: 'ermüdete / frische Leistung × 100 (Satz 4 / Satz 1, letzter / bester Sprint, Wurfrate C / A, frische 5-km-Pace / Brick-Pace, HYROX Läufe 1–2 / 7–8, Kampf letzte / erste Runde)',
     reference: null,
-    note: 'Der Quotient ist üblich; welche Veränderung erkennbar ist, kommt aus der eigenen Streuung (dieselbe Schwelle wie beim typischen Messfehler), mit einer gesetzten Untergrenze von 3 Prozentpunkten. Ersetzt werden muss die Untergrenze durch einen publizierten Messfehler je Test.',
+    note: 'Der Quotient ist üblich; welche Veränderung erkennbar ist, kommt aus der eigenen Streuung (dieselbe Schwelle wie beim typischen Messfehler), nie kleiner als ein Ableseschritt der beiden Messwerte. Ein publizierter Messfehler je Test fehlt.',
   },
   {
     metricKey: 'fuel_carbs_g_per_kg',
@@ -132,9 +132,9 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   {
     metricKey: 'fuel_sport_carbs_g_per_kg',
     source: 'provisional',
-    formula: 'Kohlenhydrate je Tag nach Disziplin (Ausdauer): Lauf 5–10 km 5–8, Marathon/Ultra 6–10, Rad 5–12, Schwimmen 5–8, Triathlon kurz 5–10, lang 6–12, Rudern 5–8 g je kg',
+    formula: 'Kohlenhydrate je Tag nach Disziplin. Ausdauer: Lauf 5–10 km 5–8, Marathon/Ultra 6–10, Rad 5–12, Schwimmen 5–8, Triathlon kurz 5–10, lang 6–12, Rudern 5–8 g je kg. Für Kampfsport, Fechten und Mannschaftssport gelten eigene Spannen in den Regeln',
     reference: null,
-    note: 'Arbeitsbereiche der Master-Spezifikation Fuel Management v2.0, aus den Konsensuspapieren auf die Disziplin übertragen, nicht am Primärtext geprüft. Jede Regel trägt ihr Evidenzobjekt (src/data/fuelRules.ts); ohne Regel zeigt die App nichts.',
+    note: 'Arbeitsbereiche der Master-Spezifikation Fuel Management v2.0, aus den Konsensuspapieren auf die Disziplin übertragen, nicht am Primärtext geprüft. Jede Regel trägt ihr Evidenzobjekt; ohne Regel zeigt die App nichts.',
   },
   {
     metricKey: 'run_vdot',
@@ -195,7 +195,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   {
     metricKey: 'intra_carbs_g_per_h',
     source: 'published',
-    formula: 'Kohlenhydrate in der Einheit / Stunden; Spanne 30–60 g/h für 75–150 min, 60–90 g/h darüber',
+    formula: 'Kohlenhydrate in der Einheit / Stunden; Spanne 30–60 g/h für 75–150 min, darüber bis etwa 90 g/h',
     reference: 'Thomas et al. (2016); Jeukendrup (2014)',
     note: 'Unter 45 min ist keine Zufuhr nötig, 45–75 min kleine Mengen oder Mundspülung. 90 g/h setzen Glukose-Fruktose-Gemische und Gewöhnung voraus.',
   },
@@ -237,14 +237,14 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   {
     metricKey: 'load_monotony',
     source: 'published',
-    formula: 'Session-Last = Dauer (min) × Session-RPE; Monotonie = Mittel der Tageslasten / Standardabweichung über 7 Tage; Strain = Wochenlast × Monotonie',
+    formula: 'Session-Last = Dauer (min) × Session-RPE; Monotonie = Mittel der Tageslasten / Standardabweichung über 7 Tage (alle sieben Tage, sonst kein Wert); Strain = Wochenlast × Monotonie. Ohne Einheit zählt ein Eintrag erst ab der ersten Einheit als Ruhetag und nie an Tagen mit Training oder Aktivität',
     reference: 'Foster (1998), Med Sci Sports Exerc 30(7):1164–1168; Foster et al. (2001), J Strength Cond Res 15(1):109–115',
-    note: 'Nur Tage mit Tagebucheintrag zählen (ein fehlender Tag ist kein Ruhetag), ab fünf Einträgen. Standardabweichung durch n; die Quelle legt das nicht fest. Foster nennt keine allgemeinen Grenzwerte, nur individuell erkennbare.',
+    note: 'Im Tagebuch braucht es alle sieben Tage mit Eintrag und vollständigem RPE: ein fehlender Tag ist kein Ruhetag, ein Ruhetag ist ein Eintrag ohne Einheit. Die Lauf-Auswertung nutzt die pulsbasierte Last und zählt Tage ohne Aktivität als 0. KYDON-Regel, nicht wissenschaftlich geprüft: streuen die Tage um weniger als 5 % des Mittels, gibt es keinen Wert. Standardabweichung durch n; die Quelle legt das nicht fest. Foster nennt keine allgemeinen Grenzwerte, nur individuell erkennbare.',
   },
   {
     metricKey: 'acute_chronic_ratio',
     source: 'published',
-    formula: 'Tagebuch: Mittel der letzten 7 Tage / Mittel der letzten 28 Tage (gekoppelt). Läufe: Last der letzten 7 Tage / Wochenschnitt der 28 Tage davor (entkoppelt)',
+    formula: 'Tagebuch: Mittel der letzten 7 Tage / Mittel der letzten 28 Tage (gekoppelt), nur wenn alle 28 Tage bekannt sind (ein Ruhetag ist ein Eintrag ohne Einheit; kein Eintrag oder eine Einheit ohne RPE ist unbekannt); ist der laufende Tag noch offen, endet das Fenster gestern. Läufe: Last der letzten 7 Tage / Wochenschnitt der 28 Tage davor (entkoppelt), ab 35 Tagen seit dem ersten Lauf. Ohne Einheit zählt ein Eintrag erst ab der ersten Einheit als Ruhetag und nie an Tagen mit Training oder Aktivität',
     reference: 'Kritik: Lolli et al. (2019), Br J Sports Med 53(15):921–922; Impellizzeri et al. (2020), Int J Sports Physiol Perform 15(6):907–913',
     note: 'Nur beschreibend, ohne Korridor und ohne Ampel. Impellizzeri et al. (2020): kein Beleg, dass das Steuern des Quotienten Verletzungen verhindert; die gekoppelte Form erzeugt Scheinkorrelationen (Lolli 2019). Die beiden Fassungen im Produkt sind nicht dieselbe Zahl.',
   },
@@ -272,9 +272,9 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   {
     metricKey: 'readiness_band',
     source: 'provisional',
-    formula: 'Jüngster Wert gegen Median und MAD × 1,4826 der letzten 28 Tage; ausserhalb ab |z| > 1; ab sieben Werten',
+    formula: 'Jüngster Wert gegen Median und MAD × 1,4826 der letzten 28 Tage; ausserhalb ab |z| > 1; ab sieben Werten, der jüngste höchstens 2 Tage alt; die Streuung hat je Größe eine Untergrenze; Wochenlast gegen die gleitenden Wochensummen der Tage 7 bis 34 zurück. Ohne Einheit zählt ein Eintrag erst ab der ersten Einheit als Ruhetag und nie an Tagen mit Training oder Aktivität. Gezählt werden nur ganz bekannte Wochen; ein noch offener laufender Tag wird ausgelassen',
     reference: null,
-    note: 'Der robuste Massstab ist Statistik-Standard, |z| > 1 und die Fensterlänge sind Festlegungen dieser App. Für die HRV empfiehlt die Literatur das logarithmierte RMSSD und ein gleitendes 7-Tage-Mittel statt des Einzelwerts (Plews et al. 2012, 2013); das wäre die belegte Fassung, die diese ersetzen müsste.',
+    note: 'Der robuste Massstab ist Statistik-Standard, |z| > 1 und die Fensterlänge sind Festlegungen dieser App. Für die HRV empfiehlt die Literatur das logarithmierte RMSSD und ein gleitendes 7-Tage-Mittel statt des Einzelwerts (Plews et al. 2012, 2013); eine Fassung danach läge näher an der Literatur, auch sie wäre nicht validiert.',
   },
   {
     metricKey: 'e1rm_block_compare',
@@ -301,9 +301,9 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   {
     metricKey: 'critical_speed_m_s',
     source: 'published',
-    formula: 'Steigung der Geraden Strecke = CS · Zeit + D′ über 2–3 maximale Läufe von je 2–15 min; im 3-Minuten-Test: mittlere Geschwindigkeit der letzten 30 s',
+    formula: 'Steigung der Geraden Strecke = CS · Zeit + D′ über mindestens zwei maximale Läufe von je 2–15 min, je Strecke der jüngste, höchstens 90 Tage vor dem jüngsten Lauf; im 3-Minuten-Test: mittlere Geschwindigkeit der letzten 30 s',
     reference: 'Monod & Scherrer (1965); Galbraith et al. (2014); Pettitt, Jamnick & Clark (2012)',
-    note: 'Gültigkeit: Schätzfehler gegen das Laufband 0,14 m/s (Galbraith 2014), kein Messfehler zwischen Testtagen. CS liegt im Mittel rund 8 % über dem MLSS (Nixon et al. 2021) und ist nicht dasselbe. Läufe unter 2 min zählen nicht.',
+    note: 'Gültigkeit: Schätzfehler gegen das Laufband 0,14 m/s (Galbraith 2014), kein Messfehler zwischen Testtagen. CS liegt im Mittel rund 8 % über dem MLSS (Nixon et al. 2021) und ist nicht dasselbe. Läufe unter 2 min oder über 15 min zählen nicht, ebenso als nicht maximal erkannte. Aus zwei Läufen ist es eine Näherung; der Schätzfehler ist nicht berechnet. Liegt das Ergebnis unter 70 % des Tempos im längsten Lauf, gibt es keinen Wert (Grenze von KYDON gesetzt, vorläufig). D′ ist der Achsenabschnitt derselben Geraden. Wiederholungsstreuung nach Galbraith: CV 0,4 % (10 Läufer).',
   },
   {
     metricKey: 'd_prime_m',

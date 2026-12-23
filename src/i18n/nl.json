@@ -430,6 +430,7 @@
     "turnRightS": "Tijd, draai op het rechterbeen"
   },
   "metrics": {
+    "reps": "Herhalingen",
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Relatieve kracht",
@@ -592,6 +593,7 @@
     "hintSides": "Elke rij is één poging per kant (poging 1, 2, 3). Per kant telt de beste of het gemiddelde; alle pogingen blijven bewaard. Is maar één kant ongeldig, laat dat veld dan leeg."
   },
   "quality": {
+    "csImplausible": "Deze lopen geven geen plausibele waarde: minstens één was waarschijnlijk niet maximaal (KYDON-regel, niet wetenschappelijk getoetst).",
     "status": {
       "valid": "Betrouwbaar",
       "questionable": "Met voorbehoud",
@@ -603,7 +605,8 @@
     "noBodyWeight": "Geen lichaamsgewicht bekend — relatieve kracht kan niet worden berekend",
     "noBenchmarkContext": "Geslacht of leeftijd ontbreekt — geen percentielvergelijking mogelijk",
     "submaximal": "RPE onder 8: niet tot het maximum uitgevoerd",
-    "estimatedFromManyReps": "1RM geschat uit veel herhalingen — grotere spreiding"
+    "estimatedFromManyReps": "1RM geschat uit veel herhalingen — grotere spreiding",
+    "runOutside": "Een loop korter dan 2 of langer dan 15 minuten telt niet; zonder drie geldige lopen is er geen schattingsfout."
   },
   "charts": {
     "unavailable": "De grafiek kon niet worden geladen. De waarden zijn volledig beschikbaar in de tabelweergave.",
@@ -1266,7 +1269,7 @@
       "trendMeta": "7-daags gemiddelde tegen de 7 ervoor",
       "trendNeeds": "vereist 3 wegingen in elk van twee weken",
       "ratio": "Belastingsverhouding {{ratio}} (7 tegen 28 dagen)",
-      "ratioNeeds": "verhouding vanaf 14 vastgelegde dagen van 28",
+      "ratioNeeds": "verhouding na vier volledig geregistreerde weken; een rustdag is een invoer zonder training",
       "completeness": "{{pct}} % van de laatste 14 dagen vastgelegd",
       "noJudgement": "Niets hier is een aanbeveling."
     },
@@ -1584,10 +1587,12 @@
     "noCategory": "Geen sport in het profiel",
     "noCategoryBody": "Een sportmodule heeft een sport nodig. Vul die in het profiel in, dan staan je cijfers hier.",
     "criticalSpeed": "Kritische snelheid",
-    "criticalSpeedSub": "Uit twee maximale runs van verschillende duur.",
+    "criticalSpeedSub": "Uit maximale lopen van verschillende duur (2 tot 15 minuten).",
     "criticalSpeedPace": "{{pace}} per km",
     "reserve": "Afstandsreserve {{meters}} m",
-    "fromTwoRuns": "Uit {{first}} en {{second}}.",
+    "fromTwoRuns": "Uit {{first}} en {{second}}. Benadering: twee lopen laten niet zien hoe goed de lijn past.",
+    "fromRuns": "Uit {{n}} lopen.",
+    "runsOutside": "Niet meegeteld omdat ze korter dan 2 of langer dan 15 minuten zijn: {{n}}.",
     "toHistory": "Of een verandering boven de meetfout uitkomt, zie je in het verloop van de losse test.",
     "domains": "Matig tot {{moderate}} per km, zwaar tot {{heavy}} per km, sneller is zeer zwaar.",
     "combined": "Uit twee tests",

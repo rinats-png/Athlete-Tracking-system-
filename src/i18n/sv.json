@@ -430,6 +430,7 @@
     "turnRightS": "Tid, vändning på höger ben"
   },
   "metrics": {
+    "reps": "Repetitioner",
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Relativ styrka",
@@ -592,6 +593,7 @@
     "hintSides": "Varje rad är ett försök per sida (försök 1, 2, 3). För varje sida räknas det bästa eller medelvärdet, och alla försök sparas. Är bara ena sidan ogiltig, lämna dess fält tomt."
   },
   "quality": {
+    "csImplausible": "De här loppen ger inget rimligt värde: minst ett var troligen inte maximalt (KYDON-regel, inte vetenskapligt granskad).",
     "status": {
       "valid": "Tillförlitlig",
       "questionable": "Med förbehåll",
@@ -603,7 +605,8 @@
     "noBodyWeight": "Ingen kroppsvikt registrerad — relativ styrka kan inte beräknas",
     "noBenchmarkContext": "Kön eller ålder saknas — ingen percentiljämförelse möjlig",
     "submaximal": "RPE under 8: inte utfört till max",
-    "estimatedFromManyReps": "1RM skattat från många repetitioner — större spridning"
+    "estimatedFromManyReps": "1RM skattat från många repetitioner — större spridning",
+    "runOutside": "Ett lopp under 2 eller över 15 minuter räknas inte; utan tre giltiga lopp finns inget skattningsfel."
   },
   "charts": {
     "unavailable": "Diagrammet kunde inte laddas. Värdena finns i sin helhet i tabellvyn.",
@@ -1266,7 +1269,7 @@
       "trendMeta": "7-dagarsmedel mot de 7 innan",
       "trendNeeds": "kräver 3 vägningar i var och en av två veckor",
       "ratio": "Belastningskvot {{ratio}} (7 mot 28 dagar)",
-      "ratioNeeds": "kvot från 14 registrerade dagar av 28",
+      "ratioNeeds": "kvot efter fyra fullständigt registrerade veckor; en vilodag är en post utan pass",
       "completeness": "{{pct}} % av de senaste 14 dagarna registrerade",
       "noJudgement": "Inget här är en rekommendation."
     },
@@ -1584,10 +1587,12 @@
     "noCategory": "Ingen sport i profilen",
     "noCategoryBody": "En sportmodul behöver en sport. Ange den i profilen, så står dina siffror här.",
     "criticalSpeed": "Kritisk hastighet",
-    "criticalSpeedSub": "Från två maximala löpningar med olika längd.",
+    "criticalSpeedSub": "Från maximala lopp med olika längd (2 till 15 minuter).",
     "criticalSpeedPace": "{{pace}} per km",
     "reserve": "Distansreserv {{meters}} m",
-    "fromTwoRuns": "Från {{first}} och {{second}}.",
+    "fromTwoRuns": "Från {{first}} och {{second}}. Uppskattning: två lopp visar inte hur väl linjen passar.",
+    "fromRuns": "Från {{n}} lopp.",
+    "runsOutside": "Inte medräknade eftersom de är kortare än 2 eller längre än 15 minuter: {{n}}.",
     "toHistory": "Om en förändring överstiger mätfelet syns i det enskilda testets historik.",
     "domains": "Måttlig upp till {{moderate}} per km, tung upp till {{heavy}} per km, snabbare är mycket tungt.",
     "combined": "Från två tester",

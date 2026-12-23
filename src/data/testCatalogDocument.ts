@@ -190,10 +190,9 @@ export const DOCUMENT_COMBAT_TESTS: TestBlueprint[] = [
       const sets = [values.repsSet1, values.repsSet2, values.repsSet3, values.repsSet4].filter(
         (v): v is number => v != null && Number.isFinite(v),
       )
-      if (sets.length > 0) {
-        put('reps', sets.reduce((a, b) => a + b, 0))
-        put('fatigue_index_percent', fatigueIndexPercent(Math.max(...sets), Math.min(...sets)))
-      }
+      if (sets.length > 0) put('reps', sets.reduce((a, b) => a + b, 0))
+      // Erster gegen letzten Satz, wie Kurztext und Ermüdungsresistenz (`durability.ts`).
+      put('fatigue_index_percent', fatigueIndexPercent(values.repsSet1, values.repsSet4))
     },
     sortOrder: 606,
     name: { de: 'Ermüdungszirkel 4 × 30 s', en: 'Fatigue circuit 4 × 30 s' },

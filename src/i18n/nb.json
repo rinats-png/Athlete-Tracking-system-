@@ -430,6 +430,7 @@
     "turnRightS": "Tid, vending på høyre bein"
   },
   "metrics": {
+    "reps": "Repetisjoner",
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Relativ styrke",
@@ -592,6 +593,7 @@
     "hintSides": "Hver rad er ett forsøk per side (forsøk 1, 2, 3). For hver side teller det beste eller gjennomsnittet, og alle forsøk beholdes. Er bare den ene siden ugyldig, la feltet stå tomt."
   },
   "quality": {
+    "csImplausible": "Disse løpene gir ingen plausibel verdi: minst ett var trolig ikke maksimalt (KYDON-regel, ikke vitenskapelig vurdert).",
     "status": {
       "valid": "Pålitelig",
       "questionable": "Med forbehold",
@@ -603,7 +605,8 @@
     "noBodyWeight": "Ingen kroppsvekt registrert — relativ styrke kan ikke beregnes",
     "noBenchmarkContext": "Kjønn eller alder mangler — ingen persentilsammenligning mulig",
     "submaximal": "RPE under 8: ikke tatt til maksimum",
-    "estimatedFromManyReps": "1RM estimert fra mange repetisjoner — større spredning"
+    "estimatedFromManyReps": "1RM estimert fra mange repetisjoner — større spredning",
+    "runOutside": "Et løp under 2 eller over 15 minutter teller ikke; uten tre gyldige løp finnes det ingen estimeringsfeil."
   },
   "charts": {
     "unavailable": "Diagrammet kunne ikke lastes. Verdiene er fullt tilgjengelige i tabellvisningen.",
@@ -1266,7 +1269,7 @@
       "trendMeta": "7-dagers snitt mot de 7 før",
       "trendNeeds": "krever 3 veiinger i hver av to uker",
       "ratio": "Belastningsforhold {{ratio}} (7 mot 28 dager)",
-      "ratioNeeds": "forhold fra 14 registrerte dager av 28",
+      "ratioNeeds": "forhold etter fire fullt registrerte uker; en hviledag er en oppføring uten økt",
       "completeness": "{{pct}} % av de siste 14 dagene registrert",
       "noJudgement": "Ingenting her er en anbefaling."
     },
@@ -1584,10 +1587,12 @@
     "noCategory": "Ingen idrett i profilen",
     "noCategoryBody": "En sportmodul trenger en idrett. Skriv den i profilen, så står tallene dine her.",
     "criticalSpeed": "Kritisk hastighet",
-    "criticalSpeedSub": "Fra to maksimale løp med ulik varighet.",
+    "criticalSpeedSub": "Fra maksimale løp med ulik varighet (2 til 15 minutter).",
     "criticalSpeedPace": "{{pace}} per km",
     "reserve": "Distansereserve {{meters}} m",
-    "fromTwoRuns": "Fra {{first}} og {{second}}.",
+    "fromTwoRuns": "Fra {{first}} og {{second}}. Tilnærming: to løp viser ikke hvor godt linjen passer.",
+    "fromRuns": "Fra {{n}} løp.",
+    "runsOutside": "Ikke tatt med fordi de er kortere enn 2 eller lengre enn 15 minutter: {{n}}.",
     "toHistory": "Om en endring overstiger måleusikkerheten, vises i den enkelte testens forløp.",
     "domains": "Moderat opp til {{moderate}} per km, hard opp til {{heavy}} per km, raskere er svært hard.",
     "combined": "Fra to tester",

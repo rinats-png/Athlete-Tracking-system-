@@ -155,15 +155,15 @@ const ratingOn = (slug: string, metricKey: string, percentile: number, method: '
 const linesOf = (r: StoredResult, rating: Rating, results = [r], locale: 'de' | 'en' = 'de') =>
   meaningLines({ result: r, rating, results, locale, nextInput: nextInput({ results }) })
 
-async function seed(page: Page, results: StoredResult[], locale = 'de', disciplineId: string | null = null) {
+async function seed(page: Page, results: StoredResult[], locale = 'de', disciplineId: string | null = null, birthDate = '1998-01-01') {
   await openGuest(page)
-  await page.evaluate(({ list, lang, sport }) => {
+  await page.evaluate(({ list, lang, sport, born }) => {
     const store = JSON.parse(localStorage.getItem('kydon.data.v1')!)
-    Object.assign(store.athletes[0].profile, { sex: 'male', birthDate: '1998-01-01', disciplineId: sport })
+    Object.assign(store.athletes[0].profile, { sex: 'male', birthDate: born, disciplineId: sport })
     store.athletes[0].results = list
     localStorage.setItem('kydon.data.v1', JSON.stringify(store))
     localStorage.setItem('kydon.locale', lang)
-  }, { list: results, lang: locale, sport: disciplineId })
+  }, { list: results, lang: locale, sport: disciplineId, born: birthDate })
 }
 const open = async (page: Page, r: StoredResult) => {
   await page.goto(`/ergebnis/${r.id}`, { waitUntil: 'domcontentloaded' })
