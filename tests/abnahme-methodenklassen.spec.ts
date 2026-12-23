@@ -865,9 +865,13 @@ test.describe('16 Suche und Formatadresse', () => {
     for (const { id } of CLOCKS) {
       const visible = PREVIEW || !HIDDEN.includes(id)
       await page.goto(`/suche?q=${encodeURIComponent(names.workout.clock.preset[id])}`)
-      await expect(page.locator('[data-testid^="search-group-"]').first().or(page.getByTestId('search-none')).or(page.locator('main p').first())).toBeVisible()
+      await expect(page.locator('main h1')).toBeVisible()
+      // Fehlen lässt sich nur prüfen, wenn die Suche fertig ist.
+      if (!visible) await page.waitForTimeout(1500)
       await expect(page.getByTestId(`search-clock-${id}`), id).toHaveCount(visible ? 1 : 0)
       await page.goto(`/plan/uhr?format=${id}`)
+      // Die Leiter fragt erst, wie die Seiten zählen.
+      if (id === 'ladder') await page.getByTestId('clock-sides-total').click()
       await expect(page.getByTestId('clock-start'), id).toBeEnabled()
       if (visible) await expect(page.getByTestId('clock-class-toggle'), id).toBeVisible()
       else {

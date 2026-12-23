@@ -1,15 +1,15 @@
 # Unabhängige Gegenprüfung der Methodenklassen
 
-Stand 23. Dezember 2026. Fachteil A geprüft an 8e611887, Verhalten (Teil B) an 214cf952. Am Produktcode wurde nichts geändert.
+Stand 23. Dezember 2026. Fachteil A geprüft an 8e611887, Verhalten (Teil B) zuerst an 214cf952. Beides nachgeprüft an 024df0fc (`cloud/s-methoden-klassen`); die Urteile unten gelten für diesen Stand. Am Produktcode wurde nichts geändert.
 Das ist eine Gegenprüfung durch eine KI. **Sie ist keine fachliche Freigabe: Die gibt nur ein Mensch.**
 
 ## Gesamturteil je Bau
 
 | Bau | Urteil | Grund |
 |---|---|---|
-| `off` | **Mangel mittel** (M1–M4) | Eigener Plan, Uhr, Satzformen und Offlinebetrieb laufen. Eine begonnene Einheit eines gesperrten Plans hat keinen Weg zum Sichern. |
-| `on` | **Mangel mittel** (M2–M5) | Uhr und Satzformen laufen. Die App schlägt nach schweren Rückmeldungen von sich aus Entlastung vor. |
-| `preview` | **Mangel mittel** (M3, M4) | Alle Verhaltensfälle bestanden. Es bleiben Kennzeichnung und ein Übungstext. |
+| `off` | **Mangel mittel** (M1, M2) | Eigener Plan, Uhr, Satzformen und Offlinebetrieb laufen. Eine begonnene Einheit eines gesperrten Plans hat keinen Weg zum Sichern. |
+| `on` | **Mangel mittel** (M2, M5) | Uhr und Satzformen laufen. Die App schlägt nach schweren Rückmeldungen von sich aus Entlastung vor. |
+| `preview` | **Mangel leicht** | Alle Verhaltensfälle bestanden. Es bleiben leichte Text- und Kriterienmängel. |
 
 Schwere Mängel: keine gefunden. M1 muss behoben sein, bevor eine ausgelieferte Seite von `preview` auf `off` wechselt.
 
@@ -19,8 +19,8 @@ Schwere Mängel: keine gefunden. M1 muss behoben sein, bevor eine ausgelieferte 
 |---|---|---|---|---|
 | M1 | mittel | off | Eine in on oder preview begonnene Einheit eines gesperrten Plans führt mit «Zurück» nur auf den Hinweis. Dort lässt sie sich weder fortsetzen noch sichern noch beenden. | `SessionPlayerScreen.tsx` (`lockedStored`), `PlanLockedNotice.tsx`; Fall «aus der begonnenen Einheit führt ein Weg zum Beenden» (erwarteter Fehlschlag) |
 | M2 | mittel | off, on | Reduktionssätze, die in der Vorschau begonnen wurden, rechnen weiter: Neue Last 100 kg im ersten Satz setzt den zweiten auf 80 kg. | `src/domain/setFormats.ts:143`–`144` (gespeichertes `share`); Fall «Reduktionssätze aus der Vorschau» (erwarteter Fehlschlag) |
-| M3 | mittel | alle | Elf eingebaute Methoden haben in der App keine Klasse, kein Kriterium und keine Herkunft: Nr. 2, 9, 31, 34, 35, 36, 37, 41, 43, 46, 75. Verlangt ist die Kennzeichnung unabhängig vom Schalter. | `MethodClassInfo` steht nur in `ClockFormats.tsx:51`, `ClockScreen.tsx:380`, `SetFormatPicker.tsx:45`, `PairMethodNotes.tsx:14`; METHODENSTAND.md sagt es selbst |
-| M4 | mittel | alle | Nordic Curl nennt «rund 51 %», verschweigt aber den Widerspruch: Impellizzeri 2021 nennt die Belege nicht schlüssig (Risikoverhältnis 0,59; 95-%-Bereich 0,27–1,29). METHODENKLASSEN.md führt ihn auf. | `src/data/library/exerciseTexts/BW.json`, `EX_BW_042` |
+| M3 | bekannt, zählt nicht | alle | Kommt laut Koordination mit einem eigenen Zweig: Elf eingebaute Methoden haben in der App keine Klasse, kein Kriterium und keine Herkunft: Nr. 2, 9, 31, 34, 35, 36, 37, 41, 43, 46, 75. Verlangt ist die Kennzeichnung unabhängig vom Schalter. | `MethodClassInfo` steht nur in `ClockFormats.tsx:51`, `ClockScreen.tsx:380`, `SetFormatPicker.tsx:45`, `PairMethodNotes.tsx:14`; METHODENSTAND.md sagt es selbst |
+| M4 | behoben mit 024df0fc | – | Die App nennt an der Übung keine Risikozahl mehr. Vorher stand dort «rund 51 %» ohne den Widerspruch: Impellizzeri 2021 nennt die Belege nicht schlüssig (Risikoverhältnis 0,59; 95-%-Bereich 0,27–1,29). METHODENKLASSEN.md führt ihn auf. | `src/data/library/exerciseTexts/BW.json`, `EX_BW_042` |
 | M5 | mittel | on | Nach zwei schweren Rückmeldungen schlägt die App im eigenen Plan von sich aus Entlastung vor. Die Schwellen sind eine ungeprüfte eigene Regel. Der Code beruft sich auf Auftrag 07, Abschnitt 2; dort steht keine Ausnahme fürs Entlasten. **Der Betreiber muss entscheiden.** | `src/domain/planMode.ts:19`–`24`, `src/domain/adaptation.ts` (`reviewFeedback`); Fall «Rückmeldung zu schwer» |
 | L1 | leicht | alle | «Experimentell» ist kein Sachkriterium, sondern die Betreiberliste 17, 20, 63. Der Text träfe auch auf alle «untersuchten» Einträge zu. | `method.criterion.experimental` |
 | L2 | leicht | alle | EMOM und AMRAP sind «konfigurierbar», «Auf Zeit» ist «untersucht», trotz gleicher Quellen (Smith 2025, Barba-Ruíz 2024). | `src/data/clockFormats.ts:54`, `:82`, `:83` |
@@ -29,7 +29,9 @@ Schwere Mängel: keine gefunden. M1 muss behoben sein, bevor eine ausgelieferte 
 | L5 | leicht | alle | Wirk- und Schutzaussagen ohne Quelle in Übungstexten, siehe unten. | `src/data/library/exerciseTexts/` |
 | L6 | leicht | off | `/plan/zuweisen` zeigt nur «Trainingsplan (Vorschau) / Plan zuweisen», ohne zu sagen, dass es gesperrt ist. `/plan/programme/<id>` sagt «gibt es in der Bibliothek nicht». | `AssignScreen.tsx:78`, `ProgramDetailScreen.tsx:57` |
 | L7 | leicht | alle | Der Knopf zur Klasse heisst nur wie die Klasse. Mit Screenreader fehlt der Bezug zur Methode. | `MethodClassInfo.tsx` |
-| L8 | leicht | alle | Französisch: Der Hinweis zur Satzgrenze siezt, die App duzt sonst meist. | `src/i18n/fr.extra.json:4679` |
+| L9 | leicht | Doku | Nr. 13 trägt die Klasse «untersucht», ist aber ein Messverfahren und keine Trainingsform. Die fünf Klassen passen darauf nicht. | `METHODENKLASSEN-NACHTRAG.md` |
+| L10 | leicht | Doku | Die Spalte «neu» in KEINE-MEDIZIN.md gibt nach der Vereinigung bei mehreren Übungen nicht mehr den heutigen Text wieder. | EX_COND_119, EX_COND_128, EX_CORE_111 |
+| L8 | leicht | alle | Französisch: Der Hinweis zur Satzgrenze siezt, die App duzt sonst meist. | `src/i18n/fr.extra.json:4536` |
 
 ## Teil A: Fachliches
 
@@ -52,7 +54,7 @@ Fünf von 16 weichen ab.
 
 ### 2. Quellen
 
-Urteil: **bestanden bis auf M4.** Selbst gelesen über PubMed; Abstract, wo nicht «Volltext» steht. Zahlen, Gruppe und Aussage im App-Text stimmen, sofern nichts anderes steht.
+Urteil: **bestanden.** Die Tabelle gibt den Stand 8e611887 wieder; bei Nr. 43 und Copenhagen nennt die App seit 024df0fc keine Zahl mehr. Selbst gelesen über PubMed; Abstract, wo nicht «Volltext» steht. Zahlen, Gruppe und Aussage im App-Text stimmen, sofern nichts anderes steht.
 
 | Eintrag | Quelle | Ergebnis |
 |---|---|---|
@@ -69,17 +71,19 @@ Urteil: **bestanden bis auf M4.** Selbst gelesen über PubMed; Abstract, wo nich
 | 7, 11 | [Zhang 2025](https://doi.org/10.1007/s40279-025-02176-8), [Thapa 2024](https://doi.org/10.1186/s40798-024-00771-z) | stimmt |
 | 25–27 | [Smith 2025](https://doi.org/10.3389/fphys.2024.1511961), [Barba-Ruíz 2024](https://doi.org/10.3389/fphys.2024.1358191) | nur akute Messungen, siehe L2 |
 | 57 | [Kamandulis 2018](https://doi.org/10.1519/JSC.0000000000002056) | richtig nur als Hintergrund genannt |
-| 43 | [van Dyk 2019](https://doi.org/10.1136/bjsports-2018-100045), [Al Attar 2017](https://doi.org/10.1007/s40279-016-0638-2), [Impellizzeri 2021](https://doi.org/10.1016/j.jclinepi.2021.09.007) | Zahl stimmt, Widerspruch fehlt (M4) |
+| 43 | [van Dyk 2019](https://doi.org/10.1136/bjsports-2018-100045), [Al Attar 2017](https://doi.org/10.1007/s40279-016-0638-2), [Impellizzeri 2021](https://doi.org/10.1016/j.jclinepi.2021.09.007) | Zahl stimmte, der Widerspruch fehlte (M4, behoben) |
 | 75 | [Konrad 2024](https://doi.org/10.1016/j.jshs.2023.06.002) | stimmt |
 | Copenhagen | [Harøy 2019](https://doi.org/10.1136/bjsports-2017-098937) | stimmt |
 | Liegestütz | [Kotarsky 2018](https://doi.org/10.1519/JSC.0000000000002345), [Calatayud 2015](https://doi.org/10.1519/JSC.0000000000000589) | stimmt |
 
 ### 3. Wirk-, Schutz- und Überlegenheitsaussagen
 
-Urteil: **Mangel leicht** (L5). «Sicherste», «einzige Übung» und Ähnliches kommt nicht mehr vor. Copenhagen, EX_BW_034 (Hauptaussage) und der Hinweis an EX_COND_128 sind in Ordnung. Ohne Quelle stehen noch:
+Urteil: **Mangel leicht** (L5). «Sicherste», «einzige Übung» und Ähnliches kommt nicht mehr vor. EX_BW_034 (Hauptaussage) und der Hinweis an EX_COND_128 sind in Ordnung. Ohne Quelle stehen noch:
 
-- Schutz: EX_PLYO_052 («Achillessehnen-Schonung»), EX_MOB_103 («rückenschonender»), EX_SPD_087 und EX_SPD_090 («Verletzungsrisiko»).
-- Wirkung: EX_BW_034 (Zusatz zur Plank), EX_CORE_109 («trainiert … isoliert»), EX_COND_122, EX_BW_038, EX_BW_045, EX_KB_083, EX_CORE_108, EX_CORE_111, EX_CORE_114, EX_STR_ACC_033.
+- Schutz: EX_SPD_087 und EX_SPD_090 nennen in den Technikfehlern ein «Verletzungsrisiko». KEINE-MEDIZIN.md lässt Warnungen dort zu; eine Quelle fehlt.
+- Wirkung: EX_BW_038 («stärkt … Gegenprogramm zur Sitz- und Druckdominanz»), EX_CORE_109 («trainiert … isoliert»), EX_COND_122 (Boxer und MMA), EX_KB_083, EX_CORE_114, EX_STR_ACC_033.
+
+Mit dem neuen Stand entfallen: «Achillessehnen-Schonung» (EX_PLYO_052), «rückenschonender» (EX_MOB_103) und die Risikozahlen bei Nordic Curl und Copenhagen.
 
 ### 4. Befunde aus PRUEFUNG-METHODEN-2.md
 
@@ -90,7 +94,7 @@ Urteil: **Mangel leicht** (L5). «Sicherste», «einzige Übung» und Ähnliches
 | Kennzeichnung 31, 34 | teilweise | «Vorgabe der App» steht da, die Klasse fehlt (M3) |
 | Kennzeichnung 9, 41 | teilweise | nur Dosishinweis, keine Klasse (M3); «sicherste» und «einzige» gestrichen |
 | Methoden 19, 21, 22 ändern | erledigt | `clockFormats.ts:48`–`52` |
-| Methode 43 ändern | teilweise | Zahl berichtigt, Widerspruch fehlt (M4) |
+| Methode 43 ändern | erledigt | Die App nennt keine Risikozahl mehr (`tests/regel11Schalter.spec.ts`) |
 | Methode 75 ändern | erledigt | Aussage zu 30 s fehlt; «Knie zur Wand» nennt die Dauer jetzt «nicht belegt» |
 | Sieben alte Voreinstellungen | erledigt | `clockFormats.ts:79`–`93` |
 | Startwerte gegen Studienvorgaben | erledigt für Uhr und Satzformen | Feld `origin`, Zeile «Herkunft» |
@@ -106,7 +110,7 @@ Eigene Fälle: `tests/abnahme-methodenklassen.spec.ts`, ein Arbeiter, Projekt `p
 | Punkt | off | on | preview |
 |---|---|---|---|
 | 1 Wählbarkeit, 17, 20 und 63 von Hand | bestanden | bestanden | bestanden |
-| 2 Klasse, Quelle, Tastatur, 320 px, hell und dunkel | bestanden für Uhr und Satzformen, sonst M3 | wie off | wie off |
+| 2 Klasse, Quelle, Tastatur, 320 px, hell und dunkel | bestanden für Uhr und Satzformen (M3 bekannt) | wie off | wie off |
 | 3 Direkte Navigation | bestanden | bestanden | bestanden |
 | 4 Gespeichertes, alle 27 Uhrwahlen und 7 Satzformen aus der Vorschau fortgesetzt | bestanden | bestanden | bestanden |
 | 5 Offline mit Dienstarbeiter | bestanden | bestanden | bestanden |
@@ -120,14 +124,34 @@ Eigene Fälle: `tests/abnahme-methodenklassen.spec.ts`, ein Arbeiter, Projekt `p
 | 11 Gespeicherte Pläne | bestanden | bestanden | bestanden |
 | 12 Begonnene Einheit eines gesperrten Plans | M1 | entfällt | entfällt |
 | 13 Suche, Heute, Erinnerung, Plandatei | bestanden | entfällt | entfällt |
+| 16 Suche und `?format=` für alle Uhrformate | bestanden | bestanden | bestanden |
 
-Eine Adresse, die ein Uhrformat nennt, gibt es nicht: `/plan/uhr` kennt nur Runden, Arbeit und Pause (`ClockScreen.tsx`). Verborgene Formate sind darüber nicht erreichbar.
+Ausserhalb der Vorschau fehlen die drei verborgenen Vorlagen in der Suche. Ihre Adresse öffnet den neutralen Zeitgeber «Runden», ohne Namen und Werte der Vorlage. Unsinnige Werte stören nichts, und eine laufende Uhr bleibt, was sie ist.
+Dazu liefen die vorhandenen Prüffälle zu Klassen, Regel 11, eigenen Plänen, Suche, Übungstexten und Medizinaussagen: in allen drei Bauten ohne Fehler (off 84, on 70, preview 71 bestanden).
+M1 und M2 stehen in der eigenen Prüfdatei als erwartete Fehlschläge (`test.fail`). Sind sie behoben, meldet der Lauf das, und die Markierung muss weg.
+
+### Zu Punkt 14: neue Methoden
+
+Urteil: **bestanden, L9.** Nicht blind: Beim Öffnen des Nachtrags war die Klassenspalte sofort zu sehen.
+
+| Nr. | Nach den Kriterien | Zuordnung | Bemerkung |
+|---|---|---|---|
+| 13 | passt in keine Klasse | untersucht | Messverfahren (L9). [Bishop 2022](https://doi.org/10.1519/JSC.0000000000003567), Abstract: Welches Bein beim 505 schwächer ist, stimmte zwischen zwei Terminen kaum überein (Kappa 0,18). Der Vergleich nur gegen die eigene Schwankung ist darum richtig. |
+| 71 | Praxis | Praxis | [Kozin 2021](https://pubmed.ncbi.nlm.nih.gov/34846050/), Abstract: Mischprogramm bei 84 Kletternden, kein Ringstütz. Die App behauptet nichts daraus. |
+| 80 | untersucht | untersucht | [Polglass 2019](https://doi.org/10.1136/bmjsem-2019-000570), Abstract: 25 Fussballprofis, acht Wochen, ohne Vergleichsgruppe. Die Hebelstufen sind eigene, die Reihenfolge stimmt. |
+| 82, 83 | Praxis | Praxis | ohne Quelle für die Praxis, siehe L4. Der Text sagt, dass eine Wirkung nicht belegt ist. |
+
+### Zu Punkt 15: vereinte Übungstexte
+
+Urteil: **bestanden, L5 und L10.** Die 64 Felder sind über beide Elternstände nachgezählt. Gelesen wurde jedes sechste, elf Felder: EX_BW_038, EX_COND_119, EX_COND_128, EX_CORE_111, EX_KB_085, EX_MOB_102, EX_OLY_077, EX_PLYO_058, EX_SPD_088, EX_STR_ACC_021, EX_STR_BAR_004. Englisch immer, zwei Felder in allen Sprachen, sonst eine weitere.
+
+Keine medizinische Aussage, keine Abweichung im Sinn. Überall gilt die vorsichtigere Fassung, ausser bei EX_BW_038 («stärkt» statt «trainiert»).
 
 ### Zu Punkt 12
 
 - **«Bereits gespeicherte Trainings bleiben vollständig erhalten»:** dem Wortlaut nach nicht verletzt. Plan und abgeschlossene Einheiten bleiben unverändert.
 - **Regel 8 (nie mitten am Testtag sperren):** Sie steht bei den Grenzen des Abos und meint Messungen, ist also nicht direkt verletzt. Ihrem Sinn nach schon: Wer mitten im Training den neuen Bau bekommt, wird ausgesperrt.
-- **Verlust von Sätzen:** Zurück, Neuladen und Warten verlieren nichts. Nach drei Stunden ohne Aktivität stehen die Sätze im Trainingslog, ohne Anstrengung, und die geplante Einheit bleibt offen. Wer vorher etwas anderes starten will, hat nur «Verwerfen und hier starten». Das löscht die Sätze endgültig. Der Dialog sagt es, bietet aber kein Sichern an.
+- **Verlust von Sätzen:** Zurück, Neuladen und Warten verlieren nichts. Nach drei Stunden ohne Aktivität stehen die Sätze im Trainingslog, ohne Anstrengung, und die geplante Einheit bleibt offen. Wer vorher etwas anderes starten will, hat nur «Verwerfen und hier starten». Das löscht die Sätze endgültig. Der Knopf heisst so, bietet aber kein Sichern an.
 - **Kleinste Lösung:** Auf dem Hinweis einen Knopf «Sätze sichern und beenden», der denselben Weg nutzt wie die vergessene Einheit (`saveForgotten.ts`).
 
 ## Nicht geprüft
@@ -138,4 +162,5 @@ Eine Adresse, die ein Uhrformat nennt, gibt es nicht: `/plan/uhr` kennt nur Rund
 - «Schlaggrenze»: Unter diesem Namen steht nichts im Code. Geprüft wurde die Schlagzählung über das Mikrofon.
 - Vorlesen mit einem echten Screenreader; geprüft sind Namen, Zustände und axe.
 - Muttersprachliche Prüfung. Englisch und Französisch wurden ganz gelesen, die übrigen in Stichproben.
+- Die fünf neuen Methoden und die vereinten Texte nur als Stichprobe; 53 der 64 Felder wurden nicht gelesen.
 - Volltexte ausser Ouergui und Hackett. Die Regelwerke der Kampfsportverbände wurden nicht neu abgerufen.
