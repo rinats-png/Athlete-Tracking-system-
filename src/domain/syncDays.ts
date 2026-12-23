@@ -2,7 +2,7 @@ import type { StoredAthlete } from '@/lib/store/localStore'
 import { isDiaryDay } from '@/lib/store/schema'
 import { attempted, dayEntry, dayFields, derivedId, disputed, enter, idsShowing, isSensitiveKey, lift, listsHash, only, rowPayload, shownFields, union, LISTS, type DayField, type DayLists } from './syncDay'
 import { hashOf, markKey, type DeletionMark, type Entry } from './syncRecords'
-import { isShared, learned, type Choice, type Conflict, type Shared } from './syncMerge'
+import { OPEN, isShared, learned, type Choice, type Conflict, type Shared } from './syncMerge'
 import type { SeriesBase, SeriesPush } from './syncSeries'
 
 /**
@@ -65,6 +65,12 @@ export interface DaysPlan {
   /** Dasselbe, aber nur seiner Einheiten wegen: Danach ist gefragt, das Übrige ist zusammengeführt. Bis zur Antwort jedes Mal alles lesen. */
   crowded: boolean
 }
+
+/** Neben einer Angabe, von der offen ist, ob ihr Inhaber sie geräumt hat: ein leerer Eintrag, der das Gerät nie verlässt. */
+const DOUBT = '~?'
+const isDoubt = (id: string): boolean => id.startsWith(DOUBT)
+/** Bis zur Antwort geht das Feld nicht hinaus; danach löst diese den leeren Eintrag ab. */
+const withheld = (f: DayField | undefined): boolean => f?.live.some((e) => isDoubt(e.id)) === true
 
 export function reconcileDays(own: StoredAthlete, rows: DayRow[], base: SeriesBase, options: {
   owner: string
@@ -174,6 +180,12 @@ export function reconcileDays(own: StoredAthlete, rows: DayRow[], base: SeriesBa
     const cleared = new Set(options.foreign && was ? Object.keys(was).filter((key) => wasCleared(key, was![key], there)) : [])
     if (was && cleared.size > 0) was = only(was, (key) => !cleared.has(key))
 
+    // Fehlt im Team eine Angabe dort, und der gemeinsame Stand dazu fehlt auch (App eben erst aktualisiert, Stand verloren):
+    // Dann hat ihr Inhaber sie vielleicht geräumt. Sie geht erst hinauf, wenn ein Mensch es sagt.
+    const doubted = new Set<string>()
+    const absent = (key: string) => options.foreign === true && isSensitiveKey(key) && visible(key) && there.length > 0 && !there.some((r) => r.lists[key])
+    if (was && there.every((r) => base[PREFIX + r.id] === undefined)) for (const [key, f] of Object.entries(was)) if (absent(key) && f.live.some((e) => e.v !== null && !e.fresh)) doubted.add(key)
+
     let lists: DayLists
     if (was) {
       lists = union(was, dort)
@@ -198,15 +210,24 @@ export function reconcileDays(own: StoredAthlete, rows: DayRow[], base: SeriesBa
         lists = Object.fromEntries([...keys].filter(visible).map((key) => [key, { live: [{ id: emptied, v: null }], over: [] }]))
       }
       const known = (id: string) => knownAt(id)
-      for (const e of entries) lists = lift(dayFields(asEntry(e)!), lists, known(e.id), newId())
+      for (const e of entries) {
+        const shared = known(e.id)
+        const mine = dayFields(asEntry(e)!)
+        for (const key of mine.keys()) if (absent(key) && (shared === undefined || shared.fields[key] === OPEN)) doubted.add(key)
+        lists = lift(mine, lists, shared, newId())
+      }
       // Hier gelöscht, bevor es Listen gab, und dort steht es noch.
       for (const r of there) if (marks.get(r.id)?.gone && (old.has(r.id) || options.unsure || options.sent?.[PREFIX + r.id] !== undefined) && !entries.some((e) => e.id === r.id)) lists = lift(new Map(), lists, known(r.id), newId())
     }
     lists = union(lists, rescued)
     if (options.strip) for (const r of there) if (was || !marks.get(r.id)?.gone) lists = union(lists, only(r.lists, (key) => !visible(key)))
 
+    // Steht dort inzwischen wieder etwas, ist es eine gewöhnliche Frage.
+    for (const [key, f] of Object.entries(lists)) if (withheld(f) && dort[key]) lists = { ...lists, [key]: { ...f, live: f.live.filter((e) => !isDoubt(e.id)) } }
+    for (const key of doubted) if (lists[key] && !withheld(lists[key])) lists = { ...lists, [key]: { ...lists[key], live: [...lists[key].live, { id: DOUBT + newId(), v: null }] } }
+
     // --- Was hinausgeht, und wohin ---
-    let mine = only(lists, visible)
+    let mine = only(lists, (key) => visible(key) && !withheld(lists[key]))
     // Aus einem alten Dokument mit seiner Kennung: Dasselbe Dokument teilen vielleicht mehrere Geräte auf.
     const target = standing[0]?.id ?? entries[0]?.id ?? embeddedOn.get(day)?.map((e) => String(e.id)).sort()[0] ?? gone.get(day)?.[0].id ?? newId()
 
@@ -235,7 +256,8 @@ export function reconcileDays(own: StoredAthlete, rows: DayRow[], base: SeriesBa
     const clears = options.strip === true && there.some((r) => r.id === target && Object.keys(r.lists).some((key) => !visible(key)))
     const writes = clears || Object.keys(hidden).length > 0 || (Object.keys(mine).length > 0 && standing[0]?.stamp !== stamp)
     // Hier zusammengeführt und gleich gesendet: Für eine App ohne Listen gilt der jüngere Eintrag, also dieser.
-    const at = same ? newest : now
+    // Ein geleerter Tag bekommt immer eine neue Zeit, sonst zeigte jene App ihn weiter.
+    const at = same && shown ? newest : now
     if (writes && !same && shown) shown = { ...shown, updatedAt: at }
     if (shown !== (entries[0] ?? null) || entries.length > 1) out.set(day, shown)
 
@@ -255,7 +277,7 @@ export function reconcileDays(own: StoredAthlete, rows: DayRow[], base: SeriesBa
     }
 
     // Was dieses Gerät gerade nicht vergleichen darf, danach fragt es auch nicht: Die Frage ruht.
-    question ??= questionOf(own.id, target, mine, fields, like, standing[0]?.revision ?? null)
+    question ??= questionOf(own.id, target, only(lists, visible), fields, like, standing[0]?.revision ?? null)
     if (question) plan.conflicts.push(question)
   }
 
@@ -361,7 +383,7 @@ function keepApart(athleteId: string, lists: DayLists, was: DayLists | undefined
   const rest = only(lists, (key) => !ofSession(key))
   const here = was ? only(was, ofSession) : lift(new Map([...before].filter(([key]) => ofSession(key))), {}, { fields: {}, ids: [] }, newId())
   const mineAll: DayLists = { ...rest, ...here }
-  const there: DayLists = { ...only(rest, visible), ...only(dort, ofSession) }
+  const there: DayLists = { ...only(rest, (key) => visible(key) && !withheld(rest[key])), ...only(dort, ofSession) }
   const fields = shownFields(mineAll, before)
   const other = shownFields(there, before)
   const shown = dayEntry(fields, like) as unknown as Diary
