@@ -1,0 +1,12 @@
+{
+ "schluessel": "e29c9001c27b94d8e2cd",
+ "commit": "38b6ce46",
+ "baum": "5811226bee254ac1",
+ "projekt": "phone",
+ "tests": "tests/loeschen-haengt.spec.ts tests/loeschen-sperre.spec.ts tests/loeschen-zeitpunkt.spec.ts tests/fremdpruefung-loeschschutz.spec.ts tests/loeschschutz-app.spec.ts tests/fremdpruefung-loeschen.spec.ts",
+ "umwelt": [],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "status": "läuft",
+ "am": "2026-12-23T17:19Z"
+}
