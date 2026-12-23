@@ -784,3 +784,47 @@ Die acht Fragen sind überall beantwortet oder mit Grund verneint. Keine Note, k
 ### TG-1 behoben, `cloud/b-trainer-verlauf` `1e159829`
 
 Ein fallender Test wird genannt («Verlauf fällt: 30 m Sprint»), zwei werden gezählt. 8 Sprachen, 320 px. Auf dem alten Stand sind alle acht Fälle rot. Firefox und WebKit im selben Lauf 51325745575, Ergebnis steht aus.
+
+## Stand 23.12., 12:30 UTC: BW-7 bis BW-9 und TG-1 in allen Browsern, A23 und A24 geprüft
+
+**BW-7 bis BW-9 und TG-1:** Lauf 51325745575 ist in Firefox und WebKit grün, Bewertung mit 44 von 44 je Browser an `14fec752`, Verfahren samt TG-1 mit 24 von 24 je Browser an `1e159829`. In der Bewertung zählen BW-10 bis BW-13 als erwartet rot. Der neuere Stand `6062c83b` ändert nur Testbeschreibungen und ihre Übersetzungen; in Chromium 38 von 38, Firefox und WebKit liefen dort nicht noch einmal. **Ja zur Übernahme beider Zweige.** A18 bleibt wegen BW-11 und BW-12 offen.
+
+### A23 Ruhetag (`cloud/b-ruhetag` a1e85ad9): nicht abnahmefähig
+
+Eigene Fälle: `tests/abnahme-ruhetag.spec.ts` auf `cloud/s-abnahme-ruhetag` (20, Chromium). Drei Gegenproben (alter Eintrag gilt als Null, Training hebt nicht auf, Tag aus Weltzeit) machen je die passenden Fälle rot. Firefox und WebKit: Lauf 51332223822 steht aus.
+
+| Nr. | Ergebnis |
+|---|---|
+| T1 | erfüllt: ein Tastendruck setzt, einer nimmt zurück, Zustand als Text, 320 px, hell und dunkel, ohne Netz |
+| T2 | erfüllt für Tagebuch, Wochenbericht des Trainers und Ausgabe. «Einheit mit Last null» lässt sich nicht erfassen. Verbundene Trainer sehen den Ruhetag in geteilten Check-ins nicht (Frage an den Betreiber) |
+| T3 | **Mangel RT-1.** Sonst erfüllt: Woche von Hand gerechnet (980 AU, Monotonie, Strain, Verhältnis); ein fehlender Tag oder eine Einheit ohne RPE sperrt die Vergleichswerte. Die Bereitschaft habe ich nur im Code gelesen |
+| T4 | erfüllt: Einheit, importierter Lauf und erfasstes Training heben ihn sichtbar auf |
+| T5 | erfüllt: Beim Öffnen eines Bestands der Fassung 53 entsteht kein Kennzeichen, kein Eintrag geht verloren |
+| T6 | **offen, RT-2** |
+| T7 | erfüllt: drei Zeitzonen, 23:59 und 00:01, an beiden Umstellungstagen |
+| T8 | erfüllt: acht Sprachen, weder Lob noch Rat |
+
+| Mangel | Schwere | Was | Nachstellen |
+|---|---|---|---|
+| RT-1 | mittel | `/belastung` zeigt «0 AU · aus 7 Werten · Datenmenge: hoch», obwohl keine einzige Belastung bekannt ist. `sumWindow` in `load.ts` zählt Einheiten ohne RPE als 0 und als vorhanden. Bestand schon vor diesem Zweig | sieben Tage je eine Einheit ohne RPE, dann `/belastung` |
+| RT-2 | mittel, wartet auf Entscheidung | Trägt die ausgelieferte Fassung (`fcb5f5c8`) am selben Tag etwas ein, verliert der Server den Ruhetag. Alte Fassungen werden noch nicht abgewiesen. An ihrem eigenen Bau nachgemessen, nachgestellter Server | `tests/ruhetag-altfassung.spec.ts` mit `KYDON_ALTFASSUNG=1` |
+
+### A24 Keine automatischen Empfehlungen (`cloud/b-methoden-regeln` 379033f8): nicht abnahmefähig, der Schutz selbst hält
+
+Eigene Fälle: `tests/abnahme-regeln.spec.ts` auf `cloud/s-abnahme-regeln`. Kernversuch: zwei gegensätzliche Personen (stark, «zu leicht» gegen schwach, «zu schwer») mit demselben gespeicherten Plan, 15 Seiten samt vorausgefüllten Feldern verglichen. Im Prüfbau unterscheiden sich Block, Heute und Vorlage. Im Bau wie die Auslieferung und im Bau `on` bleibt nur der Satz, der die eigene Rückmeldung nennt und ausdrücklich nichts vorschlägt. Firefox und WebKit: Lauf 51332223822 steht aus.
+
+| Nr. | Ergebnis |
+|---|---|
+| R1 | erfüllt für die Auslieferung und für `on`. Der Bau `off` ist nicht im Browser geprüft. Im Prüfbau mit `VITE_PLAN_ADVICE=preview` erscheinen Vorschläge absichtlich; wörtlich («in jedem Bau») ist das Kriterium dort nicht erfüllt. Ob das genügt, entscheidet die Koordination |
+| R2 | erfüllt: Alle Aufrufer der Regeln im Code gelesen, jeder hängt am Empfehlungsschalter. Ausnahme: «Technik vor Last» unter 18, das nur bremst. Push, Kalender und Fragen an KYDON sind nur im Code gelesen |
+| R3, R6 | erfüllt: Der alte Plan lässt sich öffnen; vorausgefüllt ist nur die eigene letzte Last |
+| R4 | nicht eigenständig geprüft; der Erbauer hat Fälle dazu |
+| R5 | erfüllt: 17, 20 und 63 sind über Uhr, Adresse (auch mit Sofortstart) und Suche nicht neu wählbar. Plandateien kennen keine Uhrvorlage (Code). Die Entscheidung je Nummer liegt beim Betreiber |
+| R7 | erfüllt: Die Fachlogik schweigt ohne Schalter und bei nur ungeprüften Regeln |
+| R8 | **Mangel MR-1.** Alle 37 stehen richtig als ungeprüfter Entwurf |
+
+| Mangel | Schwere | Was |
+|---|---|---|
+| MR-1 | gering, heute ohne Wirkung | `planReviewed` in `library.ts` hält eine der 37 Regeln für geprüft, sobald das Statuswort und irgendeine Quelle dastehen, auch ohne Rolle, Datum und gelesenen Volltext. Das Generatorregister verlangt Prüfer und Datum schon im Typ. Vor der ersten Freigabe zu beheben |
+
+**Zahlen (25 Pakete):** abgenommen 0; abnahmefähig 10; offen mit Mangel 8 (A07, A08, A13, A14, A18, A20, A23, A24); wartet auf den Abgleich 1 (A19); extern blockiert 2 (A12, A17); nicht geprüft 4 (A15, A16, A21, A22).
