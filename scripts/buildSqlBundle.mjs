@@ -13,9 +13,8 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 
 export const OPEN_MIGRATIONS = [
-  // Live-Audit 13.10.2026: alle älteren Migrationen sind live, auch
-  // sensitive_consents (am 13.10. eingespielt und geprüft).
-  '20261013110000_revoke_truncate_delete.sql',
+  // Stand des ausgelieferten Systems, am 23.12.2026 im Katalog nachgelesen:
+  // alles bis 20261028100000 ist live, auch 20261013110000_revoke_truncate_delete.
   // Revisionen für den Abgleich: MUSS vor der App-Fassung laufen, die sie nutzt.
   '20261222100000_sync_revisions.sql',
   '20261222110000_new_user_identity.sql',

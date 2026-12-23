@@ -8,7 +8,8 @@
 --   «FEHLT»        fehlt; die Sammeldatei offene_migrationen.sql spielt sie ein
 --   «UNVOLLSTÄNDIG» nur ein Teil ist da; die Sammeldatei ergänzt den Rest
 --
--- Steht in Zeile 0 «FEHLT», nicht einspielen, sondern nachfragen.
+-- Zeile 0 und 1 sind Vorbedingungen und stehen NICHT in der Sammeldatei. Steht
+-- dort etwas anderes als «vorhanden», nicht einspielen, sondern nachfragen.
 -- =============================================================================
 with spalte as (
   select table_name || '.' || column_name as n from information_schema.columns where table_schema = 'public'
@@ -23,9 +24,9 @@ with spalte as (
 ), merkmal (nr, migration, wirkung, da) as (
   values
   (0, '20261011100000_document_tombstones', 'Vorbedingung', exists (select 1 from spalte where n = 'athlete_documents.deleted_at')),
-  (1, '20261013110000_revoke_truncate_delete', 'Rechte zum Leeren und Löschen entzogen',
+  (1, '20261013110000_revoke_truncate_delete', 'Vorbedingung: Rechte zum Leeren und Löschen entzogen',
      not exists (select 1 from tabelle where has_table_privilege('authenticated', oid, 'truncate') or has_table_privilege('anon', oid, 'truncate') or has_table_privilege('anon', oid, 'delete'))),
-  (1, '20261013110000_revoke_truncate_delete', 'Rechte zum Leeren und Löschen entzogen',
+  (1, '20261013110000_revoke_truncate_delete', 'Vorbedingung: Rechte zum Leeren und Löschen entzogen',
      not exists (select 1 from tabelle where n in ('entitlements', 'profiles', 'security_events', 'sensitive_consents', 'teams', 'team_members') and has_table_privilege('authenticated', oid, 'delete'))),
   (2, '20261222100000_sync_revisions', 'Nummern für den Abgleich, zwingend vor der neuen App', exists (select 1 from spalte where n = 'athlete_documents.revision')),
   (2, '20261222100000_sync_revisions', 'Nummern für den Abgleich, zwingend vor der neuen App', exists (select 1 from spalte where n = 'athlete_series.revision')),
