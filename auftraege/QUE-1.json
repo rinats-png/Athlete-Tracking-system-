@@ -3,12 +3,13 @@
  "prio": 3,
  "schreibt": [],
  "haengtAb": [],
- "status": "Übergabe",
+ "status": "in Arbeit",
  "id": "QUE-1",
  "titel": "379 Quellenangaben bilanzieren, 22 nicht gefundene klären",
- "wer": "Referenzdatenbank 2",
+ "wer": "Wissenschaft 2",
  "abnahme": "Bilanz mit Status je Quelle",
  "angelegt": "2026-12-23T17:52Z",
- "seit": "2026-12-23T17:52Z",
- "aktiv": "2026-12-23T19:20Z"
+ "seit": "2026-12-23T19:42Z",
+ "aktiv": "2026-12-23T19:42Z",
+ "uebergaben": 1
 }
