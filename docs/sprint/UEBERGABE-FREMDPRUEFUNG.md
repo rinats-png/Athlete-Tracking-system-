@@ -9,7 +9,7 @@
 1. Prüfcommit des Abgleichs gegen `9cc0f38e`, sobald genannt: M5, M6, M9, R1, Y2–Y9. Schwerpunkt Fehlaussperrung (Zurückrollen, zweites
    Fenster, geräumter Speicher). Zuerst müssen alle zwölf eingebauten Fehler (`tests/gegenproben`) auffallen, dann zählen die Saaten.
    Dazu drei eigene, geheime Fehler einbauen; die bisherigen liegen absichtlich nicht im Repository.
-2. `cloud/b-loeschschutz-app` ab `bd1799c1`: `9f93a9ad` nur gelesen, kein Fund; `90ed4b3d` ungelesen. D1/D2 nachprüfen.
+2. `cloud/b-loeschschutz-app` `90ed4b3d`: Nein (L1, L1b; L2, L3 leicht). Behebung mit `tests/fremdpruefung-loeschen-echt.spec.ts` nachprüfen.
 3. Behebung von V5/V8 und U1 nachprüfen. Kasse `02971b1f` ungeprüft.
 
 **Nachstellen:** `tests/fremdpruefung-*.spec.ts`, Aufruf im Kopf jeder Datei. Echter Stapel: `scripts/cloud/zahlung/aufbau.sh` auf

@@ -917,3 +917,34 @@ Netzsperre.
   Abfangregeln der Prüfgerüste.
 - **Nicht dabei:** echte Konten, echte Daten, Schreibzugriffe.
 - **Seither:** alle Baue mit echter Adresse gelöscht, Netzsperre im eigenen Gerüst, Baue nur über `scripts/cloud/bau.sh`.
+
+## Löschschutz in der App an `90ed4b3d`: Nein
+
+Echter lokaler Stapel (Datenbank, Anmeldung, `delete-account` aus `90ed4b3d`), zwei Geräte in Chromium, Migration B aus dem Entwurf
+`docs/sync/entwurf-migration.sql` (`3e475c45`), Gegenlauf ohne sie. Im Zeitplan stand keine Aufgabe mit fremder Adresse. Das Gerüst
+reicht die Anfragen der App an den Stapel weiter. Fälle: `tests/fremdpruefung-loeschen-echt.spec.ts`, Aufruf im Kopf.
+
+| Nr. | Schwere | Befund | Nachstellen |
+|---|---|---|---|
+| L1 | hoch | **Ein Abgleich, der schon läuft, leert das Gerät.** `heedServerDeletion` fragt den Zeitpunkt nur einmal, vor dem Lauf. Werden die Daten danach gelöscht und bleibt das Anmeldekonto bestehen, liest der Lauf den leeren Stand und entfernt alles, ohne Hinweis. In `localStorage` und IndexedDB fand sich keine Kopie der Messung. Mit B 6 von 6, ohne B 1 von 1; Kontrolle ohne Löschung unversehrt. **Ohne künstlichen Halt**, nur 300 ms je Anfrage: 5 von 5 Läufen, wenn die Löschung 2,8 bis 3,4 s nach dem Öffnen kommt, sonst 0 von 6 | E1, E1k, E8 |
+| L1b | hoch | **Dasselbe mit nur einem Gerät:** Hängt sein Abgleich über 10 s, löscht `deleteAccount` ohne Sperre. Der hängende Lauf leert danach das einzige Gerät, obwohl der Abgleich da schon aus ist. Mit B 2 von 2, ohne B 1 von 1 | E7 |
+| L2 | leicht | Halb gelöscht, dann im Profil von Hand abgeglichen: Der Hinweis wechselt von «sind gelöscht» zu «soweit feststellbar noch da». Der Lauf merkt sich den Zeitpunkt, obwohl das Konto gesperrt ist; danach gilt er nicht mehr als neu | E4 |
+| L3 | leicht | Nach «Konto weiter nutzen» steht «Bitte lösche noch einmal» im noch offenen Löschdialog, bis zum Neuladen | E3 |
+
+**Naheliegend für L1/L1b:** den Zeitpunkt in jedem Durchgang noch einmal lesen, NACH den Zeilen und VOR dem Vergleichen, wie es der Lauf
+beim Team mit `my_pool_owner` schon tut. Der Zeitpunkt entsteht in derselben Transaktion wie das Löschen: Wer den leeren Stand
+gelesen hat, sieht danach auch ihn. Ohne B gibt es diese Gewissheit nicht. Nicht erprobt.
+
+**Hält:**
+
+- D1 behoben, sobald B da ist (Abbruch gleich nach dem Löschen der Daten: Gerät voll, nach «weiter nutzen» alles wieder oben). **Ohne B
+  bleibt ein Rest:** Bricht es vor dem Vermerk ab, leert sich Gerät 2 weiter (1 von 1). Das Fenster ist jetzt nur noch kurz.
+- D2 nach dem Neuladen behoben; im offenen Dialog bleibt L3.
+- Gerät 2 offline bei halber Löschung, Gerät 1 nutzt weiter: beide voll, Server vollständig. Offline bei vollständiger Löschung: Gerät
+  voll, Server leer. Vollständige Löschung mitten im Abgleich: ebenso.
+- Einwilligungen von vorher gelten danach nicht mehr, auf dem Gerät (beide) und auf dem Server (`sensitive_consents`).
+
+Vorhandene Fälle der betroffenen Dateien: grün, soweit gelaufen; zwei Läufe endeten an der Zeitgrenze, ihre Reste liefen nach.
+
+**Nicht geprüft:** Team, Gesundheitsangaben, Dateiablage mit echten Dateien, Safari und Firefox, der gehostete Dienst, `ai_consents` auf dem Server
+(bleibt nach dem Entwurf stehen), weitere Ablagen des Browsers nach L1.
