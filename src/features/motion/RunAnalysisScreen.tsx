@@ -277,7 +277,7 @@ export function RunAnalysisScreen() {
 
       {phase.step === 'error' && (
         <RowGroup testId="gait-error">
-          <Row title={t(`gait.error.${phase.reason}`)} sub={t(phase.reason === 'slow_motion' ? 'gait.error.slowHint' : 'gait.error.hint')} />
+          <Row title={t(`gait.error.${phase.reason}`)} sub={phase.reason === 'model' ? undefined : t(phase.reason === 'slow_motion' ? 'gait.error.slowHint' : 'gait.error.hint')} />
           {phase.reason === 'slow_motion' && phase.source && (
             <div className="space-y-3 py-3" data-testid="gait-slow">
               <NumberField label={t('gait.time.captureLabel')} unit={t('gait.time.fpsUnit')} value={captureFps} onChange={setCaptureFps} min={30} max={1000} step={30} />

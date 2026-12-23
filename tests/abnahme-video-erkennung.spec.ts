@@ -48,4 +48,6 @@ test('Laufvideo, Erkennung scheitert nach zehn Bildern: Der Hinweis nennt die Er
   await page.goto('/training/laufanalyse', { waitUntil: 'domcontentloaded' })
   await page.getByTestId('gait-file').setInputFiles({ name: 'lauf.webm', mimeType: 'video/webm', buffer: pruefvideo('webm') })
   await expect(page.getByTestId('gait-error')).toContainText('Die Erkennung ist ausgefallen', { timeout: 90_000 })
+  // Tipps zur Aufnahme wären hier irreführend.
+  await expect(page.getByTestId('gait-error')).not.toContainText('ganzer Körper im Bild')
 })
