@@ -1,6 +1,6 @@
 import type { TestDefinition, TestField } from '@/data/testCatalog'
 import { localDay } from '@/domain/diary'
-import { entryHints } from '@/domain/entryHints'
+import { entryHints, SERIES_MAX_FLIGHT_S } from '@/domain/entryHints'
 import { isEstimatedMax } from '@/domain/protocolMatch'
 import { entryConflict } from '@/domain/variantCheck'
 
@@ -120,7 +120,7 @@ export function crossIssues(values: Record<string, number | null | undefined>, t
   const hints = entryHints(testSlug, values, bodyWeightKg).map((hint): ValidationIssue => ({ ...hint, severity: 'warning' }))
   // Eine Sekunde Flug je Sprung hiesse gut 1,2 m Sprunghöhe im Mittel einer ganzen Serie: Ablesefehler.
   const { jumpCount, totalFlightTimeS } = values
-  return jumpCount != null && totalFlightTimeS != null && jumpCount > 0 && totalFlightTimeS / jumpCount > 1
+  return jumpCount != null && totalFlightTimeS != null && jumpCount > 0 && totalFlightTimeS / jumpCount > SERIES_MAX_FLIGHT_S
     ? [{ field: 'totalFlightTimeS', severity: 'error', messageKey: 'validation.flightPerJump' }, ...hints]
     : hints
 }

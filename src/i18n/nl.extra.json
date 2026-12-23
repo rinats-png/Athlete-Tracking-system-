@@ -382,7 +382,7 @@
     "fatigue_index_percent": "De prestatiedaling over de inspanning, in procenten. Ze beschrijft het verloop binnen deze ene test, niet vermoeibaarheid in het algemeen.",
     "ftp_watt": "Het vermogen dat over langere tijd vol te houden is, geschat uit een segment van 20 minuten. Het hangt af van de gebruikte vermogensmeter.",
     "grip_asymmetry_percent": "Het verschil tussen beide handen, in procenten. Een zijverschil is een observatie, geen diagnose.",
-    "grip_relative": "Knijpkracht per kilogram lichaamsgewicht. Alleen vergelijkbaar met hetzelfde apparaat en dezelfde armpositie.",
+    "grip_relative": "Knijpkracht van de rechterhand per kilogram lichaamsgewicht. Alleen vergelijkbaar met hetzelfde apparaat en dezelfde armpositie.",
     "hr_drift_percent": "Hoeveel de hartslag stijgt bij constant tempo. Hitte, vochtbalans en dagvorm verschuiven de waarde los van het uithoudingsvermogen.",
     "one_rm_kg": "De belasting die één keer verplaatst kan worden. Geschat uit meerdere herhalingen is het een berekende waarde, geen getild gewicht.",
     "relative_strength_bw": "Belasting ten opzichte van het lichaamsgewicht. Ze stijgt ook als alleen het lichaamsgewicht daalt — daarom staat ze naast de absolute belasting, niet in de plaats ervan.",
@@ -2775,6 +2775,7 @@
       "tooOld": "De laatst geïmporteerde loop is meer dan een jaar oud; de analyse omvat alleen de laatste 365 dagen.",
       "sourceNote": "Alle waarden worden berekend uit je geïmporteerde sessies op dit apparaat.",
       "form": {
+        "estimatedRest": "Zonder je eigen rusthartslag in het profiel is de belasting van {{n}} trainingen met hartslag geschat (aangenomen: 50).",
         "title": "Vormcurve",
         "sub": "Fitheid en vermoeidheid uit je belasting",
         "words": {
@@ -2828,6 +2829,8 @@
         "ringsAltNoGoal": "Weken met minstens drie loopjes: {{hits}} van {{weeks}}"
       },
       "pred": {
+        "timeTotal": "Berekend met de totale tijd {{total}}; de bewegingstijd was {{moving}}.",
+        "timeMoving": "Deze loop heeft geen totale tijd: berekend met de bewegingstijd.",
         "title": "Wedstrijdprognose",
         "sub": "Uit je laatste wedstrijd van de afgelopen 150 dagen, anders je sterkste loop: VDOT {{vdot}} ({{km}} km op {{date}})",
         "half": "Halve marathon",
@@ -2868,6 +2871,8 @@
         "alt": "Loopjes per weekdag"
       },
       "rec": {
+        "movingOnly": "bewegingstijd",
+        "movingAlso": "in beweging {{time}}",
         "title": "Records",
         "longest": "Langste loop",
         "week": "Grootste week",
@@ -7433,7 +7438,7 @@
       "note": "De spreiding neemt toe met het aantal herhalingen. Reynolds et al. (2006): hoogstens tien herhalingen voor lineaire vergelijkingen. De testinvoer staat hoogstens tien toe; in het trainingslog tellen sets van meer dan tien herhalingen plus RIR niet als beste waarde. De grens van tien is alleen voor borstpers en beenpers aangetoond; de app past haar ook op andere oefeningen toe."
     },
     "fight_endurance_score": {
-      "formula": "Gemiddelde van twee deelwaarden (0–100): laagste SJFT- of SWFT-index en kleinste terugval over herhaalde acties",
+      "formula": "Gemiddelde van twee deelwaarden (0–100): laagste index van de laatst gemeten test (SJFT of SWFT) en kleinste terugval over herhaalde acties",
       "note": "Te vervangen door een gevalideerde maat voor vermoeidheidsweerstand in de gevechtssport. De SJFT-index alleen is onderbouwd; de verrekening met de terugval over herhalingen niet."
     },
     "fatigue_index_percent": {
@@ -7477,7 +7482,7 @@
     },
     "run_race_riegel": {
       "formula": "t2 = t1 · (d2 / d1)^k; k: mannen 1,07732, vrouwen 1,08283, mannen vanaf 40 jaar 1,05352, zonder opgegeven geslacht 1,06",
-      "note": "Exponent per groep uit Riegels tabel; vrouwen vanaf 40 jaar hebben geen eigen groep (waarde van de vrouwen), zonder opgegeven geslacht de gebruikelijke benadering 1,06. Beide uiteinden komen uit dezelfde loop: de recentste wedstrijd van de laatste 150 dagen, anders de sterkste loop. De 150 dagen zijn door deze app vastgelegd. Samen met de VDOT-tijd levert dit een marge op; een kans in procenten is er niet. Op de marathon bij recreatieve lopers vaak minstens 10 minuten te snel (Vickers & Vertosick 2016).",
+      "note": "Exponent per groep uit Riegels tabel; vrouwen vanaf 40 jaar hebben geen eigen groep (waarde van de vrouwen), zonder opgegeven geslacht de gebruikelijke benadering 1,06. Beide uiteinden komen uit dezelfde loop: de recentste wedstrijd van de laatste 150 dagen, anders de sterkste loop. De 150 dagen zijn door deze app vastgelegd. Samen met de VDOT-tijd levert dit een marge op; een kans in procenten is er niet. Op de marathon bij recreatieve lopers vaak minstens 10 minuten te snel (Vickers & Vertosick 2016). Gerekend wordt met de totale tijd van de loop; ontbreekt die, met de bewegingstijd.",
       "reference": "Riegel (1981), Athletic Records and Human Endurance, American Scientist 69(3), tabel 1 (weergegeven bij Drake 2022, bioRxiv 10.1101/2022.08.31.506028)"
     },
     "run_form_banister": {
@@ -7675,7 +7680,7 @@
     },
     "run_vdot": {
       "formula": "VO2 = −4,60 + 0,182258·v + 0,000104·v² (v in m/min); aandeel = 0,8 + 0,1894393·e^(−0,012778·t) + 0,2989558·e^(−0,1932605·t); VDOT = VO2 / aandeel",
-      "note": "Actuele VDOT: beste loop vanaf 3 km in de laatste 150 dagen, met bewegingstijd. Trail is uitgesloten. De waarde geldt voor het niveau van de onderliggende loop. Keuzes van deze app: vanaf 3 km, 150 dagen, ook trainingslopen. Een trainingsloop geeft eerder een te lage waarde, bewegingstijd zonder pauzes eerder een te hoge. KYDON ziet waarden boven 90 als meetfout en telt ze niet mee (eigen grens). Getoond wordt de VDOT van de laatste wedstrijd van de afgelopen 150 dagen, zonder wedstrijd die van de sterkste loop.",
+      "note": "Actuele VDOT: beste loop vanaf 3 km in de laatste 150 dagen, met de totale tijd; ontbreekt die, met de bewegingstijd. Trail is uitgesloten. De waarde geldt voor het niveau van de onderliggende loop. Keuzes van deze app: vanaf 3 km, 150 dagen, ook trainingslopen. Een trainingsloop of pauzes in de totale tijd geven eerder een te lage waarde, de bewegingstijd eerder een te hoge. KYDON ziet waarden boven 90 als meetfout en telt ze niet mee (eigen grens). Getoond wordt de VDOT van de laatste wedstrijd van de afgelopen 150 dagen, zonder wedstrijd die van de sterkste loop.",
       "reference": "Daniels & Gilbert (1979), Oxygen Power; Daniels (2014), Daniels' Running Formula; vergelijkingen weergegeven in: Drake, Finke & Ferguson (2022), bioRxiv, doi:10.1101/2022.08.31.506028"
     }
   },
@@ -7730,6 +7735,7 @@
     "criticalSpeedRuns": "Hier tellen alleen 1,5 mijl, 2 mijl, 5 km en Cooper. De Critical speed-test en de 3-minutentest tonen hun eigen waarde bij de test."
   },
   "caveat": {
+    "noTransitions": "Zonder wisseltijd: de totaaltijd bevat alleen loopstukken en stations.",
     "noDistance": "Afstand niet opgegeven. Er wordt alleen vergeleken met resultaten waarbij die ook ontbreekt; de afstanden kunnen verschillend zijn geweest.",
     "vo2maxIft": "VO2max is hier een schatting uit gegevens van spelers van rond de 16 jaar. Al bij 19,5 jaar lag die gemiddeld ongeveer 4 ml/kg/min te hoog; voor andere leeftijdsgroepen is die niet getoetst.",
     "pmax": "Pmax komt uit de verlenging van een rechte lijn. Liggen de spronghoogtes met en zonder extra last dicht bij elkaar, dan wordt ze sterk overschat: kies lasten die de hoogte duidelijk verlagen.",
@@ -7741,5 +7747,18 @@
     "lineRule": {
       "3": "Beide voeten over de lijn, in de zaal"
     }
+  },
+  "quality": {
+    "partialReps": "Meer dan 2 losse herhalingen kan niet: de derde maakt de ronde vol. Geen vergelijking.",
+    "roundGap": "Er ontbreekt een ronde in de reeks. Vul die aan; tot dan wordt er niet vergeleken.",
+    "powerOrder": "De vermogens spreken elkaar tegen: laagste ≤ gemiddelde ≤ piek. Geen vergelijking.",
+    "jumpMean": "Gemiddeld meer dan 1,2 m per sprong: controleer het aantal sprongen en de totale hoogte.",
+    "climbOverDistance": "Meer hoogtemeters dan afstand kan niet. Controleer beide waarden; geen vergelijking.",
+    "rsiNoHeight": "Vluchttijd of spronghoogte ontbreekt. Zonder een van beide is er geen reactieve-krachtindex.",
+    "repsFirst30": "Meer herhalingen in de eerste 30 s dan in totaal. Controleer beide getallen.",
+    "fvPair": "Extra gewicht en spronghoogte horen bij elkaar. Met maar één van beide telt deze sprong niet."
+  },
+  "metrics": {
+    "peakForceWeakerN": "Kracht van de zwakste zijde"
   }
 }

@@ -382,7 +382,7 @@
     "fatigue_index_percent": "La baisse de performance au cours de l'effort, en pourcent. Elle décrit l'évolution dans ce seul test, pas la fatigabilité en général.",
     "ftp_watt": "La puissance tenable sur une longue durée, estimée à partir d'un segment de 20 minutes. Elle dépend du capteur de puissance utilisé.",
     "grip_asymmetry_percent": "La différence entre les deux mains, en pourcent. Une différence latérale est une observation, pas un diagnostic.",
-    "grip_relative": "Force de préhension par kilogramme de poids de corps. Comparable seulement avec le même appareil et la même position du bras.",
+    "grip_relative": "Force de préhension de la main droite par kilogramme de poids de corps. Comparable seulement avec le même appareil et la même position du bras.",
     "hr_drift_percent": "De combien la fréquence cardiaque monte à allure constante. Chaleur, hydratation et forme du jour déplacent la valeur indépendamment de l'endurance.",
     "one_rm_kg": "La charge qui peut être déplacée une fois. Estimée à partir de plusieurs répétitions, c'est une valeur calculée, pas un poids soulevé.",
     "relative_strength_bw": "Charge rapportée au poids de corps. Elle monte aussi quand seul le poids de corps baisse — c'est pourquoi elle figure à côté de la charge absolue, pas à sa place.",
@@ -2775,6 +2775,7 @@
       "tooOld": "La dernière course importée date de plus d’un an ; l’analyse ne couvre que les 365 derniers jours.",
       "sourceNote": "Toutes les valeurs sont calculées à partir de tes séances importées, sur cet appareil.",
       "form": {
+        "estimatedRest": "Sans ton pouls au repos dans le profil, la charge de {{n}} séances avec pouls est estimée (supposé : 50).",
         "title": "Courbe de forme",
         "sub": "Fitness et fatigue à partir de ta charge",
         "words": {
@@ -2828,6 +2829,8 @@
         "ringsAltNoGoal": "Semaines avec au moins trois sorties : {{hits}} sur {{weeks}}"
       },
       "pred": {
+        "timeTotal": "Calculé avec le temps total {{total}} ; le temps en mouvement était {{moving}}.",
+        "timeMoving": "Cette course n’a pas de temps total : calculé avec le temps en mouvement.",
         "title": "Prévision de course",
         "sub": "D’après ta dernière course en compétition des 150 derniers jours, sinon ta sortie la plus forte : VDOT {{vdot}} ({{km}} km le {{date}})",
         "half": "Semi-marathon",
@@ -2868,6 +2871,8 @@
         "alt": "Sorties par jour de la semaine"
       },
       "rec": {
+        "movingOnly": "temps en mouvement",
+        "movingAlso": "en mouvement {{time}}",
         "title": "Records",
         "longest": "Plus longue sortie",
         "week": "Plus grosse semaine",
@@ -7433,7 +7438,7 @@
       "note": "La dispersion augmente avec le nombre de répétitions. Reynolds et al. (2006) : au plus dix répétitions pour les équations linéaires. La saisie du test autorise au plus dix ; dans le journal, les séries de plus de dix répétitions plus RIR ne comptent pas comme meilleure valeur. La limite de dix n’a été montrée que pour le développé à la presse et la presse à jambes ; l’application l’applique aussi à d’autres exercices."
     },
     "fight_endurance_score": {
-      "formula": "Moyenne de deux valeurs partielles (0–100) : plus petit indice SJFT ou SWFT et plus petite baisse sur des actions répétées",
+      "formula": "Moyenne de deux valeurs partielles (0–100) : plus petit indice du test mesuré le plus récemment (SJFT ou SWFT) et plus petite baisse sur des actions répétées",
       "note": "À remplacer par une mesure validée de la résistance à la fatigue proche du combat. L’indice SJFT seul est étayé ; sa combinaison avec la baisse sur les répétitions ne l’est pas."
     },
     "fatigue_index_percent": {
@@ -7477,7 +7482,7 @@
     },
     "run_race_riegel": {
       "formula": "t2 = t1 · (d2 / d1)^k ; k : hommes 1,07732, femmes 1,08283, hommes à partir de 40 ans 1,05352, sexe non renseigné 1,06",
-      "note": "Exposant par groupe tiré du tableau de Riegel ; les femmes à partir de 40 ans n’ont pas de groupe propre (valeur des femmes), sans sexe renseigné on prend l’approximation courante 1,06. Les deux bornes viennent de la même course : la compétition la plus récente des 150 derniers jours, sinon la meilleure course. Les 150 jours sont un choix propre à cette application. Avec le temps VDOT, cela donne une fourchette ; il n’y a pas de probabilité en pourcentage. Sur marathon, chez les coureurs amateurs, souvent au moins 10 minutes trop rapide (Vickers & Vertosick 2016).",
+      "note": "Exposant par groupe tiré du tableau de Riegel ; les femmes à partir de 40 ans n’ont pas de groupe propre (valeur des femmes), sans sexe renseigné on prend l’approximation courante 1,06. Les deux bornes viennent de la même course : la compétition la plus récente des 150 derniers jours, sinon la meilleure course. Les 150 jours sont un choix propre à cette application. Avec le temps VDOT, cela donne une fourchette ; il n’y a pas de probabilité en pourcentage. Sur marathon, chez les coureurs amateurs, souvent au moins 10 minutes trop rapide (Vickers & Vertosick 2016). Le calcul utilise le temps total de la course ; à défaut, le temps en mouvement.",
       "reference": "Riegel (1981), Athletic Records and Human Endurance, American Scientist 69(3), tableau 1 (reproduit dans Drake 2022, bioRxiv 10.1101/2022.08.31.506028)"
     },
     "run_form_banister": {
@@ -7675,7 +7680,7 @@
     },
     "run_vdot": {
       "formula": "VO2 = −4,60 + 0,182258·v + 0,000104·v² (v en m/min) ; fraction = 0,8 + 0,1894393·e^(−0,012778·t) + 0,2989558·e^(−0,1932605·t) ; VDOT = VO2 / fraction",
-      "note": "VDOT actuel : meilleure course d’au moins 3 km des 150 derniers jours, en temps en mouvement. Le trail est exclu. La valeur vaut pour le niveau de la course d’origine. Choix de cette application : à partir de 3 km, 150 jours, courses d’entraînement comprises. Une course d’entraînement donne plutôt une valeur trop basse, le temps en mouvement sans pauses plutôt une valeur trop haute. KYDON considère les valeurs au-dessus de 90 comme des erreurs de mesure et les ignore (limite propre). Le VDOT affiché est celui de la dernière compétition des 150 derniers jours, sans compétition celui de la sortie la plus forte.",
+      "note": "VDOT actuel : meilleure course d’au moins 3 km des 150 derniers jours, en temps total ; à défaut, en temps en mouvement. Le trail est exclu. La valeur vaut pour le niveau de la course d’origine. Choix de cette application : à partir de 3 km, 150 jours, courses d’entraînement comprises. Une course d’entraînement ou des pauses dans le temps total donnent plutôt une valeur trop basse, le temps en mouvement plutôt une valeur trop haute. KYDON considère les valeurs au-dessus de 90 comme des erreurs de mesure et les ignore (limite propre). Le VDOT affiché est celui de la dernière compétition des 150 derniers jours, sans compétition celui de la sortie la plus forte.",
       "reference": "Daniels & Gilbert (1979), Oxygen Power; Daniels (2014), Daniels' Running Formula; équations reprises dans: Drake, Finke & Ferguson (2022), bioRxiv, doi:10.1101/2022.08.31.506028"
     }
   },
@@ -7730,6 +7735,7 @@
     "criticalSpeedRuns": "Ici seuls comptent 1,5 mile, 2 miles, 5 km et Cooper. Le test de vitesse critique et le test de 3 minutes affichent leur propre valeur dans le test."
   },
   "caveat": {
+    "noTransitions": "Sans temps de transition : le total ne contient que les courses et les stations.",
     "noDistance": "Distance non indiquée. La comparaison ne porte que sur des résultats où elle manque aussi ; les distances ont pu être différentes.",
     "vo2maxIft": "La VO2max est ici une estimation à partir de données de joueurs d’environ 16 ans. Dès 19,5 ans, elle était en moyenne trop élevée d’environ 4 ml/kg/min ; elle n’est pas vérifiée pour d’autres tranches d’âge.",
     "pmax": "La Pmax vient du prolongement d’une droite. Si les hauteurs de saut avec et sans charge additionnelle sont proches, elle est fortement surestimée : choisis des charges qui réduisent nettement la hauteur.",
@@ -7741,5 +7747,18 @@
     "lineRule": {
       "3": "Les deux pieds au-delà de la ligne, en salle"
     }
+  },
+  "quality": {
+    "partialReps": "Il ne peut pas rester plus de 2 répétitions : la troisième complète le tour. Aucune comparaison.",
+    "roundGap": "Un round manque dans la suite. Ajoute-le ; d’ici là, aucune comparaison.",
+    "powerOrder": "Les puissances se contredisent : minimale ≤ moyenne ≤ maximale. Aucune comparaison.",
+    "jumpMean": "Plus de 1,2 m par saut en moyenne : vérifie le nombre de sauts et la somme des hauteurs.",
+    "climbOverDistance": "Plus de dénivelé que de distance, c’est impossible. Vérifie les deux valeurs ; aucune comparaison.",
+    "rsiNoHeight": "Il manque le temps de vol ou la hauteur du saut. Sans l’un des deux, pas d’indice de force réactive.",
+    "repsFirst30": "Plus de répétitions dans les 30 premières secondes qu’au total. Vérifie les deux nombres.",
+    "fvPair": "Charge ajoutée et hauteur de saut vont ensemble. Avec une seule des deux, ce saut ne compte pas."
+  },
+  "metrics": {
+    "peakForceWeakerN": "Force du côté le plus faible"
   }
 }
