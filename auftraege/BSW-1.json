@@ -3,7 +3,7 @@
  "prio": 2,
  "schreibt": [],
  "haengtAb": [],
- "status": "in Arbeit",
+ "status": "fertig",
  "id": "BSW-1",
  "titel": "b-beschwerden: B10-B14 beheben (Nachprüfung Wissenschaft 3)",
  "wer": "Schutzregeln",
@@ -11,12 +11,12 @@
  "ausgang": "3d3ff24c",
  "angelegt": "2026-12-23T17:55Z",
  "seit": "2026-12-23T17:56Z",
- "aktiv": "2026-12-23T18:31Z",
+ "aktiv": "2026-12-23T18:38Z",
  "uebergaben": 0,
  "verdichtungen": 5,
- "tokenAus": 273408,
- "tokenGelesenMio": 134,
- "ergebnis": "Nachprüfung 9a782573: B10-B14 ja, neu B15 (laufende Einheit beim Zurücknehmen); wird behoben.",
+ "tokenAus": 274805,
+ "tokenGelesenMio": 135,
+ "ergebnis": "b-beschwerden 59dd37a1: B15 behoben, 134/134 betroffene grün; Sync-Dateien nicht erneut gelaufen. Zur Nachprüfung an Wissenschaft 3.",
  "gleich": 0,
- "commit": "9a782573"
+ "commit": "59dd37a15"
 }
