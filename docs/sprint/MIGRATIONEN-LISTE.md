@@ -11,11 +11,12 @@ Alles Gemessene stammt von einem lokalen Stapel, nicht vom gehosteten Dienst.
 | 2 | **B: Person löschen, Löschschutz** (`docs/sync/entwurf-migration.sql` auf `cloud/s-architektur`) | Entwurf; mit der ausgelieferten App geprüft, ein Mangel offen (unten) | 1 |
 | 3 | Neue App | – | 1 |
 | 4 | Funktion `delete-account` mit dem Aufruf `begin_account_deletion` | geprüft | 2 und ein Bildschirm «Konto weiter nutzen» |
-| 5 | Athleteneinladung (`cloud/b-einladung-entwurf`) | Entwurf, Fragen offen | – |
+| 5a | Gemeinsame Funktionen für Einladung und Rolle ([Entwurf](entwuerfe/gemeinsame-funktionen.sql), [Prüfung](entwuerfe/gemeinsame-funktionen-pruefung.sql)) | Entwurf, 12 Reihenfolgen geprüft | 1 |
+| 5 | Athleteneinladung (`cloud/b-einladung-entwurf`) | Entwurf, Fragen offen | 5a |
 | 6 | Eingangszeit der Einwilligung ([Entwurf](entwuerfe/einwilligung-eingangszeit.sql)) | Entwurf, zweimal ausführbar, 7 Fälle mit der neuen App grün | – |
 | 7 | Schlüssel für versiegelte Reste nach dem Abmelden ([Entwurf 09](ENTWURF-ABMELDEN-VERSCHLUESSELT.md)) | Entwurf, SQL geprüft, App nicht gebaut | – |
 | 8 | Aufbewahrung Stufe 1 ([Konzept](AUFBEWAHRUNG-90-TAGE.md)) | Konzept, Rechtsprüfung offen | 1 |
-| 9 | Rolle «Beides», eigenes Profil (`cloud/s-supabase-rolle`) | Entwurf, Einbau erst nach P0 | 1; mit 5 zusammenführen |
+| 9 | Rolle «Beides», eigenes Profil (`cloud/s-supabase-rolle`) | Entwurf, Einbau erst nach P0; Datei jetzt `20261223100000_personal_profile.sql` | 1 und 5a |
 | – | Schutz des Widerrufs ([Entwurf](entwuerfe/einwilligung-schutz.sql)) | **nicht nötig**, solange nur ausgelieferte Fassungen im Umlauf sind: die heutige App kennt die Tabelle nicht | – |
 
 5 bis 7 hängen nicht voneinander ab. Jede bekommt beim Einbau eine neue Nummer **nach** `20261222150000`.
@@ -24,12 +25,15 @@ Alles Gemessene stammt von einem lokalen Stapel, nicht vom gehosteten Dienst.
 
 | Objekt | Wer es anlegt | Was zu tun ist |
 |---|---|---|
-| Nummer `20261222140000` | die fünfte der sechs **und** die Rolle | Die Rolle braucht eine neue Nummer. Das Verzeichnis lässt jede Nummer nur einmal zu |
+| Nummer `20261222140000` | war doppelt: die fünfte der sechs und die Rolle | **Erledigt:** Die Rolle heisst `20261223100000`. `20261222130000_consent_cleared.sql` ist dort Byte für Byte dieselbe Datei wie in den sechs |
 | `lock_sync_revision` | die erste der sechs und B | Laufen die sechs nach B noch einmal, fehlt der Schutz vor Verklemmungen (gemessen, ohne Fehlermeldung). B danach erneut, oder den Patch der Architekturprüfung (`entwurf-schutzzeile.patch`) in die erste übernehmen, solange sie nicht eingespielt ist. **Den Patch haben wir nicht nachgemessen** |
 | `handle_new_user` | die zweite und die dritte der sechs | Immer in der Nummernfolge |
-| `push_activity_document`, `push_activity_series` | Einladung und Rolle | Zusammenführen: beide Bedingungen gelten. Sonst nimmt die spätere der früheren still die Wirkung, auch ihr Rückweg |
-| `delete_account_data` | Rolle; die Einladung müsste ergänzen | Eine gemeinsame Fassung |
-| `purge_expired` | Rolle; Aufbewahrung Stufe 1 ergänzt sie | Eine gemeinsame Fassung |
+| `push_activity_document`, `push_activity_series` | Einladung und Rolle | **Gemeinsame Fassung entworfen** (5a). Gemessen ohne sie: Läuft die Rolle zuletzt, bekommt ein eingeladener Trainer Hinweise ohne Erlaubnis; läuft die Einladung zuletzt, melden Einträge betreuter Personen sich als eigene Aktivität |
+| `delete_account_data` | Rolle; die Einladung müsste ergänzen | Gemeinsame Fassung (5a), löscht auch die Einladungen beider Seiten und die Versuche |
+| `purge_expired` | Rolle; Aufbewahrung Stufe 1 ergänzt sie | Gemeinsame Fassung (5a), ohne Stufe 1. Der Platz ist bezeichnet: Stufe 1 muss **vor** dem Räumen der Dokumente laufen |
+
+**So einbauen:** 5a zuerst. In Einladung und Rolle die vier Funktionen dann ersatzlos streichen, auch im Rückweg der Einladung. Stehen sie dort noch, muss 5a nach jeder der beiden noch einmal laufen.
+Der Löschschutz aus B für die neuen Tabellen steht am Ende von 5a. Dafür muss 5a **einmal nach** B, Einladung und Rolle laufen; davor gibt es die Tabellen nicht.
 
 **B und Einladung vertragen sich** (gemessen): in beiden Reihenfolgen gleiches Schema, die Prüfung des Entwurfs je 98 von 98. Beide Rückwege laufen durch. Danach unterscheiden sich nur zwei Rechte an
 `athlete_invitations` für `anon`: vorher trug die Tabelle INSERT und UPDATE, danach nicht mehr, also enger als vorher.
@@ -42,7 +46,6 @@ Alles Gemessene stammt von einem lokalen Stapel, nicht vom gehosteten Dienst.
 
 **Einladung**
 - Kein zweiter Lauf möglich (`relation "coach_invites" already exists`), keine Transaktion darum.
-- `delete_account_data` ergänzen: `coach_invites` des Kontos und `coach_invite_attempts`.
-- Der Löschschutz aus B deckt Einladungen nicht ab.
+- `delete_account_data` und der Löschschutz für Einladungen: in 5a enthalten.
 - Wird die Person beim Trainer gelöscht, bleibt die Einladung mit ihrer Kennung stehen, eine angenommene ohne Frist.
 - Konten ohne Zeile in `athletes` bekommen `no_athlete`; die zweite der sechs ergänzt sie.
