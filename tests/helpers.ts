@@ -168,7 +168,10 @@ export async function openFirstRun(page: Page) {
 /** Startet die App mit dem Demobestand. */
 export async function openDemo(page: Page) {
   await resetState(page)
-  await page.getByRole('button', { name: /Demo ansehen/ }).click()
+  const knopf = page.getByRole('button', { name: /Demo ansehen/ })
+  await knopf.click()
+  // Auch die Willkommensseite hat eine Überschrift: erst muss sie weg sein.
+  await knopf.waitFor({ state: 'detached' })
   await page.getByRole('heading', { level: 1 }).first().waitFor()
 }
 
