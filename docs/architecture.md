@@ -118,7 +118,8 @@ Abhängigkeitsrichtung: `features → domain, data, lib, components`;
   benanntem Fehler abgelehnt (`newer_version`, `unknown_format`,
   `storage_full`, `invalid_json`).
 - **Weitere Schlüssel:** `kydon.sync.v1` (Sync-Zustand), `kydon.sync.base.v1`
-  (letzter gemeinsamer Stand je Datensatz und offene Konflikte), `kydon.sync.user`
+  (letzter gemeinsamer Stand je Datensatz und offene Konflikte), `kydon.sync.next.v1`
+  (derselbe, vorgemerkt, während ein Abgleich speichert; sonst leer), `kydon.sync.user`
   (welchem Konto der Bestand gehört), `kydon.sync.epoch` (Räumungsstand, §5),
   `kydon.unsent.v1` (Verzeichnis der Sicherungen mit Ungesendetem),
   `kydon.workout.active.v1` (laufende Einheit; mit `:<Konto>` die eines Kontos,
@@ -597,8 +598,12 @@ SyncPanel „Jetzt abgleichen“ (von Hand, derselbe Weg)
      Eine offene Rückfrage hält die dortige Fassung fest; ohne Einwilligung
      gilt sie nur ohne ihre gesundheitsnahen Angaben
   →  gemeinsamen Stand speichern (kydon.sync.base.v1); passt er nicht in den
-     Speicher: nichts Halbes, der Lauf endet mit storage_full und einem Hinweis
+     Speicher: nichts Halbes, der Lauf endet mit storage_full und einem Hinweis.
+     Vorgemerkt ist er schon vor saveData(), mit dem Fingerabdruck des Bestands
+     (kydon.sync.next.v1): Schliesst die Seite dazwischen, holt loadData() ihn nach
   →  schreiben: Grabsteine, Dokumente (.eq('revision', erwartet)), push_series
+     device_id trägt neben dem Schreibenden, von wem mitgeführte, hier nicht
+     sichtbare Angaben stammen (Schreiber<Herkunft); danach räumt ein Widerruf
        ↳ jemand war schneller → von vorn, nichts überschrieben
   →  kydon.sync.v1 aktualisiert
 ```

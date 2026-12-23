@@ -245,6 +245,8 @@ export class Geraet {
     }
     speicher.setItem('kydon.auth', JSON.stringify(stubSession(undefined, user)))
     const k = (await kern())(fenster, eigen, new Speicher(), { onLine: true, language: 'de' }, fetch, undefined, eilig, keinTakt)
+    // Wie beim Start der App, vor der ersten Eingabe.
+    if (von) k.settleSyncBase(speicher.getItem('kydon.data.v1'))
     if (!von) speicher.setItem('kydon.data.v1', JSON.stringify(store ?? k.emptyData()))
     return (ref.d = new Geraet(server, user, speicher, ablage, fenster, k, seite, eigen))
   }

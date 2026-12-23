@@ -30,6 +30,7 @@ import { meansSignedOut } from './authError'
 import { clearCarryChoice, readCarryChoice } from '@/lib/coachStatus'
 import { markCleared, pushPending, resolveSensitiveConsent, type ConsentState } from './sensitiveConsent'
 import { readSensitiveMode, writeSensitiveMode } from '@/lib/sensitiveConsent'
+import { announceSyncBase, dropAnnounced } from '@/lib/store/nextSyncBase'
 import { emptyBase, readSyncBase, writeSyncBase, type SyncBase } from './syncBase'
 import { deviceId } from './device'
 import { NOTHING, healthAfter, healthSeen, type HealthSeen } from './healthKnown'
@@ -1134,18 +1135,6 @@ class Run {
     const stores = changed || deletions !== stored.deletions || athletes.length !== store.athletes.length
     const sends = documents.length > 0 || tombstones.length > 0 || series.size > 0 || embedded.size > 0
     if ((stores || sends) && !state.halfway) writeSyncState({ ...readSyncState(), halfway: true })
-    if (stores) {
-      const activeAthleteId = athletes.some((a) => a.id === store.activeAthleteId) ? store.activeAthleteId : nextActive(athletes, store.role)
-      // Nicht dauerhaft gespeichert (Speicher voll): dann darf der gemeinsame
-      // Stand nicht behaupten, dieses Gerät habe die neuen Einträge.
-      if (!this.target.write({ ...store, athletes, activeAthleteId, deletions })) {
-        this.target.write(stored)
-        throw new StorageFull()
-      }
-      if (arrived) dropLeftMarks(this.me, athletes.map((a) => a.id))
-    }
-    const written = this.target.read()
-
     base.conflicts = conflicts
     for (const id of Object.keys(base.sent)) if (!base.documents[id] && !kept.some((a) => a.id === id)) delete base.sent[id]
     for (const d of documents) (base.sent[d.id] ??= {}).document = d.items
@@ -1156,12 +1145,36 @@ class Run {
     this.readTo = input.delta.reduce((max, r) => Math.max(max, r.revision), Math.max(input.revision, base.cursor ?? 0))
     if (partial) base.cursor = null
     else if (base.cursor != null || !repeat) base.cursor = this.readTo
-    // Reicht der Platz nur ohne den Vermerk, was unterwegs ist, dann ohne: er hilft, nötig ist er nicht.
-    if (!writeSyncBase(base) && !writeSyncBase({ ...base, sent: {} })) {
+    if (stores) {
+      const activeAthleteId = athletes.some((a) => a.id === store.activeAthleteId) ? store.activeAthleteId : nextActive(athletes, store.role)
+      // Nicht dauerhaft gespeichert (Speicher voll): dann darf der gemeinsame
+      // Stand nicht behaupten, dieses Gerät habe die neuen Einträge.
+      announceSyncBase(base, { athletes, deletions })
+      const put = () => this.target.write({ ...store, athletes, activeAthleteId, deletions })
+      if (!put()) {
+        // Vielleicht fehlt der Platz nur, weil der Vermerk ihn braucht: Er hilft, nötig ist er nicht.
+        dropAnnounced()
+        if (!put()) {
+          this.target.write(stored)
+          throw new StorageFull()
+        }
+      }
+      if (arrived) dropLeftMarks(this.me, athletes.map((a) => a.id))
+    }
+    const written = this.target.read()
+
+    let fits = writeSyncBase(base)
+    if (!fits) {
+      dropAnnounced()
+      // Reicht der Platz nur ohne den Vermerk, was unterwegs ist, dann ohne: auch er hilft nur.
+      fits = writeSyncBase(base) || writeSyncBase({ ...base, sent: {} })
+    }
+    if (!fits) {
       // Und umgekehrt: ohne gemeinsamen Stand gälte das Geholte als hier entstanden.
       if (written !== stored) this.target.write(stored)
       throw new StorageFull()
     }
+    if (stores) dropAnnounced()
     this.unsure = false
     writeSyncState({ ...readSyncState(), pool: this.uid, deleted: { ...adopted, ...stillPending(readSyncState().deleted, state.deleted, pending) }, conflicts: this.counts().conflicts, halfway: sends })
     return { documents, tombstones, series, embedded, leaving, repeat }
