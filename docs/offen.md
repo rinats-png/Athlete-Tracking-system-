@@ -7,6 +7,18 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 22. Dezember 2026
 
+## Stand 23.12., 01:30 — Nachtlauf
+
+Übernommen nach Gegenlesen durch Unbeteiligte: Kaltstart ohne Warten auf das Zusatzwörterbuch, Übungstexte ohne medizinisch klingende Aussagen (Fundliste `docs/sprint/KEINE-MEDIZIN.md`), Kontrast im Einstieg, Sperre gegen den zweiten Tipp auf «Eintragen». Nichts davon ist abgenommen.
+
+| Offen | Wartet auf |
+|---|---|
+| Wechsel der App-Fassung im offenen Fenster: behoben auf `cloud/umbau-fassungswechsel`, muss vor der ersten Auslieferung hinein | Fremdprüfung |
+| Trainer-Start 4,6 s, Französisch 4,7 s, Englisch 3,7 s (Ziel 3,2 s); nur rund 12 KiB Luft im Startpaket | Sitzung Training |
+| Firefox: angefangene Einheit fehlt womöglich nach dem Neuladen (2 Fälle), dazu 6 weitere ungeklärte Fälle; Betrieb ohne Netz in Firefox und WebKit nicht nachgewiesen | zweiter Browserlauf |
+| Drei Hinweise bei Beschwerden: Warnung behalten oder als Rat streichen? (`lib.caution.*` «bei Kniebeschwerden …», `lib.methodNote.running`, `runs.finding.volume_jump`) | Betreiber |
+| Feld «Ruhetag» mit einem Tipp? Ohne Angabe gilt ein Tag als Lücke in der Wochenlast | Betreiber |
+
 ## Stand 22.12. — Trainingslog «mehr als 5 in Reserve»
 
 - Grenze: Eine ältere App-Fassung behält den Satz, schreibt das Feld `rirOver5` beim Speichern aber nicht zurück. Der Satz zählt dann wieder wie ohne Angabe.
