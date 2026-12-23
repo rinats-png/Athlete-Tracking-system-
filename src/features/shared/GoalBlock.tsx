@@ -8,9 +8,9 @@ import { useLocale } from './useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
 import { evaluateResult } from '@/domain/evaluation'
-import { goalLooksReversed } from '@/domain/testGoal'
+import { goalLooksReversed, goalOtherCount } from '@/domain/testGoal'
 import { ratingContextOf } from '@/features/shared/profileContext'
-import { formatDifference } from '@/lib/resultView'
+import { formatGoalValue } from '@/lib/resultView'
 import type { StoredResult } from '@/lib/store/localStore'
 
 /**
@@ -38,7 +38,8 @@ export function GoalBlock({ result }: { result: StoredResult }) {
   // Ziel je Test, Messung je Variante: bei mehreren Varianten kein «erreicht».
   const unclear = evaluation.available && evaluation.variantUnclear
   const hideReached = progress?.reached === true && (progress.metAtStart || unclear)
-  const shown = (v: number) => formatDifference(testSlug, v, locale, { near: v, signed: false })
+  const shown = (v: number) => formatGoalValue(testSlug, v, goal ?? v, locale)
+  const others = goalOtherCount(data.results, result)
   // Zeiten wie beim Erfassen in Minuten und Sekunden.
   const duration = test.fields.find((f) => f.key === test.primaryMetric)?.type === 'duration'
 
@@ -113,7 +114,7 @@ export function GoalBlock({ result }: { result: StoredResult }) {
         {/* Schon beim Ausgangswert erfüllt ist kein Erfolg: dort steht nur der Satz darunter. */}
         {progress && !hideReached && (
           <span className="text-ink-muted" data-testid="goal-state">
-            {progress.reached ? t('goal.reached') : t('outlook.goal.remaining', { amount: shown(progress.remaining) })}
+            {progress.reached ? t('goal.reached') : progress.remaining === 0 ? t('outlook.goal.almost') : t('outlook.goal.remaining', { amount: shown(progress.remaining) })}
           </span>
         )}
       </p>
@@ -129,6 +130,11 @@ export function GoalBlock({ result }: { result: StoredResult }) {
             {t('goal.fromStart', { percent: progress.percent, start: shown(progress.start) })}
           </p>
         </>
+      )}
+      {others > 0 && (
+        <p className="mt-1 text-[12px] leading-relaxed text-ink-muted" data-testid="goal-other">
+          {t('outlook.goal.other', { count: others })}
+        </p>
       )}
       {unclear && (
         <p className="mt-1 text-[12px] leading-relaxed text-ink-secondary" data-testid="goal-variant">

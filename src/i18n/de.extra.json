@@ -7390,6 +7390,9 @@
       "one": "Dein Ausgangswert. Einen Fortschritt zum Ziel zeigt erst die nächste Messung.",
       "close": "Der Abstand zum Ziel ist kleiner als deine Schwankung: Eine Wiederholung könnte anders ausgehen.",
       "variant": "Du hast diesen Test auf verschiedene Arten gemessen. Dein Ziel gilt je Test, nicht je Art: Deshalb meldet KYDON hier kein «erreicht».",
+      "almost": "knapp nicht erreicht",
+      "other_one": "{{count}} anders erfasste Messung dieses Tests zählt für diesen Stand nicht.",
+      "other_other": "{{count}} anders erfasste Messungen dieses Tests zählen für diesen Stand nicht.",
       "metAtStart": "Schon deine erste Messung hat dieses Ziel erfüllt.",
       "since": {
         "better": "Die Verbesserung seit deiner ersten Messung ist grösser als deine Schwankung.",

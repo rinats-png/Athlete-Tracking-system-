@@ -7390,6 +7390,9 @@
       "one": "Tu valor de partida. El avance hacia el objetivo se verá con la próxima medición.",
       "close": "La distancia al objetivo es menor que tu variación: una repetición podría salir de otra forma.",
       "variant": "Has medido este test de distintas formas. Tu objetivo vale por test, no por forma: por eso KYDON no lo da aquí por alcanzado.",
+      "almost": "por muy poco no alcanzado",
+      "other_one": "{{count}} medición de este test registrada de otra forma no cuenta aquí.",
+      "other_other": "{{count}} mediciones de este test registradas de otra forma no cuentan aquí.",
       "metAtStart": "Tu primera medición ya cumplía este objetivo.",
       "since": {
         "better": "La mejora desde tu primera medición supera tu variación.",
