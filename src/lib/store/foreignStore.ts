@@ -3,7 +3,7 @@ import type { AppMode } from './AppDataProvider'
 import type { StoredData } from './localStore'
 import { DEMO_ATHLETE } from './placeholder'
 import { CURRENT_SCHEMA_VERSION, emptyAthlete, parseStoredData } from './schema'
-import { STORAGE_KEY, isWriteLocked, readRaw, type StoredAthlete } from './localStore'
+import { isWriteLocked, readRaw, saveData, type StoredAthlete } from './localStore'
 import { readEntering, writeEntering, type Entering } from './unsent'
 import { foreignHere, onSyncStateChange, openTabFor, printOf, readSyncOwner, readSyncState } from '@/lib/supabase/syncState'
 import { storedUser } from '@/lib/supabase/session'
@@ -146,39 +146,26 @@ export function joinOlder(mine: StoredData, theirs: StoredData, at: string): { d
 /** Welche fremden Fassungen dieser Reiter schon gesichert hat: der ältere schreibt sie mit jedem Speichern wieder. */
 const setAsideOnce = new Set<string>()
 
-/**
- * Hat ein Reiter mit älterer Fassung `raw` geschrieben, steht danach der
- * zusammengeführte Stand im Speicher — sofort, ohne Umweg: schliesst jemand den
- * Reiter gleich danach, fehlt nichts. `false`: es war nichts zu tun.
- */
-function mergeOlder(mine: StoredData, raw: string): boolean {
-  let version: unknown
-  let parsed: unknown
+/** Der Stand eines Reiters mit älterer Fassung, falls das der Text im Speicher ist und er sich ganz lesen lässt. */
+function olderStand(raw: string): StoredData | null {
   try {
-    parsed = JSON.parse(raw)
-    version = (parsed as { version?: unknown }).version
+    const parsed = JSON.parse(raw) as { version?: unknown }
+    if (typeof parsed.version !== 'number' || parsed.version >= CURRENT_SCHEMA_VERSION) return null
+    const { data, report } = parseStoredData(parsed)
+    // Nicht ganz lesbar: der gewöhnliche Weg legt das Abgewiesene beiseite.
+    return report.quarantine.length > 0 ? null : data
   } catch {
-    return false
+    return null
   }
-  if (typeof version !== 'number' || version >= CURRENT_SCHEMA_VERSION) return false
-  const { data: theirs, report } = parseStoredData(parsed)
-  // Nicht ganz lesbar: der gewöhnliche Weg legt das Abgewiesene beiseite.
-  if (!theirs || report.quarantine.length > 0) return false
+}
+
+/** Für eine Sicherung vormerken, sofort und im Gerätespeicher: `finishEntered` bringt sie an ihren Platz. */
+function noteCopy(more: StoredData): Entering {
   const at = new Date().toISOString()
-  const { data, other } = joinOlder(mine, theirs, at)
   const user = readSyncOwner() ?? storedUser()?.id ?? ''
-  const print = other && hashOf(other.athletes.map((a) => ({ ...a, createdAt: '' }))) + hashOf(other.testDays)
-  try {
-    if (other && user && !setAsideOnce.has(print!)) {
-      const entry: Entering = { id: `${at}/${Math.random()}`, copy: { at, user, owner: printOf(readSyncState().pool ?? user) }, more: other, tab: '', since: 0 }
-      writeEntering([...readEntering(), entry])
-      setAsideOnce.add(print!)
-    }
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...data, version: CURRENT_SCHEMA_VERSION }))
-    return true
-  } catch {
-    return false
-  }
+  const entry: Entering = { id: `${at}/${Math.random()}`, copy: { at, user, owner: user && printOf(readSyncState().pool ?? user) }, more, tab: '', since: 0 }
+  if (user) writeEntering([...readEntering(), entry])
+  return entry
 }
 
 /** Was aus der letzten abgewiesenen Eingabe wurde: gesichert, nicht gesichert, oder es gab nichts zu sichern. */
@@ -229,19 +216,6 @@ export function useForeignStore(mode: AppMode, store: RefObject<StoredData>) {
       off()
     }
   }, [foreignNow])
-  // Muss vor dem Übernehmen laufen (`adoptExternal`): Dieser Hook meldet sich zuerst an, also ist er zuerst dran.
-  useEffect(() => {
-    if (mode === 'demo') return
-    const onStorage = (event: StorageEvent) => {
-      if (event.key !== STORAGE_KEY || event.newValue == null || foreignNow() != null || isWriteLocked()) return
-      // Es gilt, was jetzt dasteht: Das liest auch das Übernehmen gleich danach.
-      const raw = readRaw()
-      if (raw == null || !mergeOlder(store.current, raw)) return
-      if (readEntering().length > 0) running.current = running.current.then(loadKeep).then((m) => m.finishEntered()).then(() => null, () => null)
-    }
-    window.addEventListener('storage', onStorage)
-    return () => window.removeEventListener('storage', onStorage)
-  }, [mode, store, foreignNow])
   // Vorab laden: gebraucht wird es vielleicht erst ohne Netz.
   useEffect(() => {
     if (foreign) void loadKeep().catch(() => undefined)
@@ -272,5 +246,37 @@ export function useForeignStore(mode: AppMode, store: RefObject<StoredData>) {
     [foreignNow, openedBy],
   )
 
-  return { foreign, foreignNow, refused, refusedGone, setRefusedGone, refuse, refusing: running }
+  /**
+   * Vor jedem Übernehmen: Hat ein Reiter mit älterer Fassung geschrieben, steht
+   * danach der zusammengeführte Stand im Speicher ({@link joinOlder}) — sofort:
+   * schliesst jemand den Reiter gleich danach, fehlt nichts. Gibt den Text
+   * zurück, der jetzt dasteht.
+   */
+  const joinedRaw = useCallback((raw: string | null): string | null => {
+    // Beispieldaten gehören niemandem; vor einem fremden Bestand schreibt dieser Reiter nichts.
+    if (raw == null || mode === 'demo' || foreignNow() != null || isWriteLocked()) return raw
+    const now = readRaw()
+    const theirs = now == null ? null : olderStand(now)
+    if (!theirs) return raw
+    const mine = store.current
+    const { data, other } = joinOlder(mine, theirs, new Date().toISOString())
+    const print = other && hashOf(other.athletes.map((a) => ({ ...a, createdAt: '' }))) + hashOf(other.testDays)
+    if (print && !setAsideOnce.has(print)) {
+      setAsideOnce.add(print)
+      const entry = noteCopy(other!)
+      running.current = running.current.then(loadKeep).then((m) => m.keepEntered(entry)).then(() => null, () => null)
+    }
+    if (saveData(data)) return readRaw()
+    // Kein Platz: Dann gilt der andere Stand, und was nur hier stand, wird eine Sicherung.
+    running.current = running.current
+      .then(() => Promise.all([loadKeep(), import('@/domain/unsent')]))
+      .then(([m, { entered }]) => {
+        const more = entered(theirs, mine, true)
+        return more ? m.keepEntered(noteCopy(more)) : null
+      })
+      .then(() => null, () => null)
+    return raw
+  }, [mode, store, foreignNow])
+
+  return { foreign, foreignNow, joinedRaw, refused, refusedGone, setRefusedGone, refuse, refusing: running }
 }

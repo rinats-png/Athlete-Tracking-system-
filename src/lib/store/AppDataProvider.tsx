@@ -573,7 +573,7 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
   const storeRef = useRef<StoredData>(stored)
   /** Der Stand beim Start; in der Demo die eben angelegten Beispieldaten. */
   const [start] = useState(stored)
-  const { foreign, foreignNow, refused, refusedGone, setRefusedGone, refuse, refusing } = useForeignStore(mode, storeRef)
+  const { foreign, foreignNow, joinedRaw, refused, refusedGone, setRefusedGone, refuse, refusing } = useForeignStore(mode, storeRef)
   /** Wer verschwunden ist, während dieser Reiter offen war (`domain/goneAthletes.ts`). */
   const [gone, setGoneState] = useState<Gone>(() => (mode === 'demo' ? NOBODY : recallGone(stored)))
   const goneRef = useRef(gone)
@@ -654,10 +654,12 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
    * «Beides» bleibt es auch der Bereich: sonst stellte der Wechsel dort dieses
    * Fenster auf das eigene Profil um, mitten in einer Eingabe für jemand anderen.
    */
-  const adoptExternal = useCallback((raw: string | null) => {
+  const adoptExternal = useCallback((written: string | null) => {
     // In einem Fenster des früheren Kontos bleibt stehen, was dort steht: es ist
     // verdeckt und schreibt nichts, und eine begonnene Eingabe behält ihre Person.
     if (foreignNow() === 'window') return
+    // Ein Reiter mit älterer Fassung kennt nicht, was hier eingetragen wurde: zusammenführen statt ersetzen.
+    const raw = joinedRaw(written)
     lastRawRef.current = raw
     if (raw == null) {
       // Ein anderer Tab hat alles gelöscht (Zurücksetzen, Gerät leeren):
@@ -683,7 +685,7 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
     // Tab nicht gelesen hat: lieber der eigene, bekannte Stand.
     if (outcome.absent || outcome.unavailable) return
     adoptData(outcome.data)
-  }, [setGone, foreignNow, adoptData])
+  }, [setGone, foreignNow, joinedRaw, adoptData])
 
   /** Dieselbe Sperre, wenn die neuere Fassung bei vollem Speicher nur noch die Zweitschrift erreicht hat. */
   const yieldToNewer = useCallback(async (): Promise<boolean> => {

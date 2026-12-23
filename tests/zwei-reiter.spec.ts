@@ -34,6 +34,21 @@ async function aelterSchreibt(context: BrowserContext, daten: Lose) {
   await andere.close()
 }
 
+/** Der Inhalt aller Sicherungen auf dem Gerät, ohne die laufende Zweitschrift. */
+const sicherungen = (page: Page) => page.evaluate(() => new Promise<string>((ja, nein) => {
+  const auf = indexedDB.open('kydon')
+  auf.onerror = () => nein(auf.error)
+  auf.onsuccess = () => {
+    const db = auf.result
+    const namen = [...db.objectStoreNames]
+    const alles: unknown[] = []
+    if (namen.length === 0) return (db.close(), ja(''))
+    const tx = db.transaction(namen)
+    for (const n of namen) tx.objectStore(n).getAll(IDBKeyRange.bound('unsent:', 'unsent:~')).onsuccess = (e) => alles.push((e.target as IDBRequest).result)
+    tx.oncomplete = () => (db.close(), ja(JSON.stringify(alles)))
+  }
+}))
+
 test('der ältere Reiter schreibt: die Messung des neueren und seine eigene stehen beide da', async ({ page, context }) => {
   await openGuest(page)
   const alt = await stand(page)
@@ -93,25 +108,10 @@ test('derselbe Eintrag in zwei Fassungen: keine geht verloren', async ({ page, c
   alt.athletes[0].results[0].values[k] = 2990
   await aelterSchreibt(context, alt)
   await expect.poll(() => strecken(page)).toEqual([3010])
-  const sicherungen = () => page.evaluate(() => new Promise<string>((ja, nein) => {
-    const auf = indexedDB.open('kydon')
-    auf.onerror = () => nein(auf.error)
-    auf.onsuccess = () => {
-      const db = auf.result
-      const namen = [...db.objectStoreNames]
-      const alles: unknown[] = []
-      if (namen.length === 0) return (db.close(), ja(''))
-      const tx = db.transaction(namen)
-      for (const n of namen) tx.objectStore(n).getAll().onsuccess = (e) => alles.push((e.target as IDBRequest).result)
-      tx.oncomplete = () => (db.close(), ja(JSON.stringify(alles)))
-    }
-  }))
-  await expect.poll(async () => (await page.evaluate(() => localStorage.getItem('kydon.unsent.v1') ?? '[]')) !== '[]' && (await sicherungen()).includes('2990')).toBe(true)
+  await expect.poll(async () => (await page.evaluate(() => localStorage.getItem('kydon.unsent.v1') ?? '[]')) !== '[]' && (await sicherungen(page)).includes('2990')).toBe(true)
 })
 
 test('der ältere Reiter schreibt, und die nächste Eingabe hier kommt vor dem Speicherereignis', async ({ page }) => {
-  // Offener Rest: `latest()` in AppDataProvider übernimmt den älteren Stand selbst, bevor foreignStore ihn sieht.
-  test.fail()
   await openGuest(page)
   const alt = await stand(page)
   await messen(page, 3000)
@@ -122,4 +122,32 @@ test('der ältere Reiter schreibt, und die nächste Eingabe hier kommt vor dem S
   await page.getByRole('button', { name: 'Ergebnis speichern' }).click()
   await expect.poll(() => strecken(page)).toContain(3100)
   expect(await strecken(page)).toEqual([3000, 3100])
+})
+
+test('kein Platz zum Zusammenführen: was nur hier stand, liegt als Sicherung bereit', async ({ page, context }) => {
+  await openGuest(page)
+  const alt = await stand(page)
+  await messen(page, 3000)
+  await page.evaluate((k) => {
+    const setItem = Storage.prototype.setItem
+    Storage.prototype.setItem = function (key, value) {
+      if (key === k) throw new DOMException('voll', 'QuotaExceededError')
+      setItem.call(this, key, value)
+    }
+  }, KEY)
+  await aelterSchreibt(context, alt)
+  await expect.poll(async () => (await page.evaluate(() => localStorage.getItem('kydon.unsent.v1') ?? '[]')) !== '[]' && (await sicherungen(page)).includes('3000')).toBe(true)
+})
+
+test('der neuere Reiter ist zu, wenn der ältere schreibt: die Messung ist beim nächsten Start noch da', async ({ page, context }) => {
+  // Offener Rest: Niemand ist da, der zusammenführt, und der Start liest den älteren Stand als den gültigen.
+  test.fail()
+  await openGuest(page)
+  const alt = await stand(page)
+  await messen(page, 3000)
+  await page.goto('/manifest.webmanifest')
+  await aelterSchreibt(context, alt)
+  await page.goto('/')
+  await expect(page.locator('#root > *').first()).toBeVisible()
+  await expect.poll(() => strecken(page), { timeout: 3000 }).toEqual([3000])
 })
