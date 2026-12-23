@@ -39,7 +39,8 @@
   "src/lib/store/placeholder.ts",
   "tests/sync-besitz.spec.ts",
   "tests/fremdpruefung-besitzer.spec.ts",
-  "docs/offen.md"
+  "docs/offen.md",
+  "src/lib/store/healthKeyStore.ts"
  ],
  "haengtAb": [
   "P0-S1"
