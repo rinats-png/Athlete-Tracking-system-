@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { TEST_CATALOG, type TestDefinition, type TestField } from '../src/data/testCatalog'
 import { NO_AXIS_TESTS, TEST_CLASSIFICATION } from '../src/data/testClassification'
+import { entryHints } from '../src/domain/entryHints'
 import { deriveMetrics } from '../src/lib/metrics/derive'
 import { PERFORMANCE_DIMENSIONS } from '../src/types/domain'
 
@@ -82,6 +83,14 @@ test.describe('Einordnung der Tests', () => {
       }
     }
     expect(broken).toEqual([])
+  })
+
+  test('Sprungprofil mit höherem Sprung bei mehr Last: kein Profil, mit Grund', () => {
+    // Die früheren Beispielwerte: jeweils die Mitte des Eingabebereichs.
+    const def = TEST_CATALOG.find((t) => t.slug === 'fv_profile_jump')!
+    const values = Object.fromEntries(def.fields.map((f) => [f.key, sample(f)]))
+    expect(deriveMetrics(def, values, { bodyWeightKg: 78, ageYears: 28, sex: 'male' }).pmax_w_per_kg_fv).toBeUndefined()
+    expect(entryHints('fv_profile_jump', values).map((h) => h.messageKey)).toContain('quality.fvOrder')
   })
 
   test('die Einordnung lässt sich ändern, ohne die Protokolltexte anzufassen', () => {
