@@ -1,0 +1,13 @@
+{
+ "schluessel": "2ab21397fc8ff7f104f9",
+ "commit": "6449b0e0",
+ "baum": "9c4cacc34fd8edc3",
+ "projekt": "phone",
+ "tests": "abbruch-stand.spec.ts:38 --repeat-each=40",
+ "umwelt": [],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "neuWeil": "Haeufigkeit",
+ "status": "läuft",
+ "am": "2026-12-23T17:56Z"
+}
