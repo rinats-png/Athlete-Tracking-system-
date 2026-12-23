@@ -1,0 +1,21 @@
+diff --git a/src/lib/supabase/sync.ts b/src/lib/supabase/sync.ts
+index 8fa69497..fba42336 100644
+--- a/src/lib/supabase/sync.ts
++++ b/src/lib/supabase/sync.ts
+@@ -1478,6 +1478,7 @@ class Run {
+    */
+   private legacySeries(own: StoredAthlete, raw: SeriesRow[], read: ReadRow[], legacy: LegacyState): SeriesBase {
+     const stamps = new Map(raw.map((r) => [`${AREA_OF[r.kind]}/${r.entry_id}`, r.updated_at]))
++    const eigen = new Set(raw.filter((r) => r.device_id === deviceId()).map((r) => `${AREA_OF[r.kind]}/${r.entry_id}`))
+     const marked = new Set(legacy.deletedEntries.map((e) => `${AREA_OF[e.kind]}/${e.entry_id}`))
+     const out: SeriesBase = {}
+     const shaped = this.shape(own)
+@@ -1488,7 +1489,7 @@ class Run {
+       const thereSame = legacy.seriesSyncedAt != null && (stamps.get(key) ?? '') <= legacy.seriesSyncedAt
+       // Die Revision -1 gibt es nicht: die Zeile gilt damit als neu gelesen.
+       if (hereSame) out[key] = [-1, sharedOf(row.area, mine)]
+-      else if (thereSame && row.value && (mine || marked.has(key))) out[key] = [-1, sharedOf(row.area, row.value)]
++      else if (thereSame && row.value && (marked.has(key) || (mine && (legacy.seriesPushedAt != null || eigen.has(key))))) out[key] = [-1, sharedOf(row.area, row.value)]
+     }
+     return out
+   }

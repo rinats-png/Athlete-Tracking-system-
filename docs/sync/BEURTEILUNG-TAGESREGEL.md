@@ -2,6 +2,8 @@
 
 Unabhängige Prüfung von `docs/sync/TAGESREGEL.md` auf `cloud/p0-tagesregel` (`b456e1d5`, nur Beschreibung, kein Code). Stand 23.12.2026.
 
+> **Überholt in einem Punkt:** Die vier Bedingungen genügen nicht. Am gebauten Stand gemessen: [BEFUND-TAGESREGEL.md](BEFUND-TAGESREGEL.md).
+
 ## Urteil: trägt mit Bedingungen
 
 Der Vergleich je Tag und Feld ist richtig und besser als der heutige Weg je Kennung. Zwei Bedingungen gehören vor dem Bau in die Regel,

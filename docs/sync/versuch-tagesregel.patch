@@ -1,0 +1,171 @@
+diff --git a/src/domain/syncDay.ts b/src/domain/syncDay.ts
+index d056a343..dc1629ad 100644
+--- a/src/domain/syncDay.ts
++++ b/src/domain/syncDay.ts
+@@ -106,7 +106,7 @@ export function reconcileDay(input: {
+     if (here.size === 0 || agreed) return { ...plan, local: undefined }
+     // Hier steht etwas, das der Löschende nicht kannte: gefragt ist nach dem ganzen Eintrag.
+     const revision = at ?? Math.max(...dead.map((r) => r.revision))
+-    return { ...plan, base: { [key(mine.id)]: [revision, OPEN] }, conflict: { area: 'diary', id: mine.id, fields: [], theirs: null, mineGone: false, markN: 1, revision } }
++    return { ...plan, base: { [key(mine.id)]: [revision, process.env.TAG && typeof base.get(mine.id) === 'object' ? base.get(mine.id)! : OPEN] }, conflict: { area: 'diary', id: mine.id, fields: [], theirs: null, mineGone: false, markN: 1, revision } }
+   }
+ 
+   // --- Je Feld --------------------------------------------------------------------------
+@@ -146,6 +146,7 @@ export function reconcileDay(input: {
+       if (isAsked(x.was) || doubt.has(x.id) || clearedHere(x.was).includes(x.v)) return { ...x, kind: 'open' as const }
+       if (x.was !== undefined && bare(x.was) === x.v) return []
+       if (asked.has(x.v) && !plain.has(x.v)) return { ...x, kind: 'open' as const }
++      if (process.env.Z1 && x.was !== undefined && x.was === m && plain.has(x.v)) return { ...x, kind: 'open' as const, back: true }
+       if (x.was !== undefined) return { ...x, kind: 'changed' as const }
+       // Kommt ein bekannter Wert in einer Zeile dazu, die ihn nicht hatte, wurde er nur umgelegt.
+       if (plain.has(x.v) || (old.has(x.v) && (own || !known(x.id)))) return []
+@@ -161,7 +162,11 @@ export function reconcileDay(input: {
+     if (!own && m && !live.has(m)) {
+       // Unser Wert ist dort nirgends mehr: wissentlich abgelöst oder geleert.
+       value = ''
+-      settle([...rivals.filter((x) => x.kind === 'changed' && x.was === m), ...rivals.filter((x) => !(x.kind === 'changed' && x.was === m) && !doubt.has(x.id))])
++      const back = rivals.filter((x) => (process.env.Z1 && 'back' in x) || (process.env.Z3 && doubt.has(x.id)))
++      if (back.length > 0) {
++        value = m
++        for (const x of rivals) open.set(x.id, x.v)
++      } else settle([...rivals.filter((x) => x.kind === 'changed' && x.was === m), ...rivals.filter((x) => !(x.kind === 'changed' && x.was === m) && !doubt.has(x.id))])
+     } else if (!own && m) {
+       settle(rivals.filter((x) => x.kind === 'changed' && x.was === m))
+       // Eine Zeile verlor ihn, eine andere trägt ihn noch: geleert, oder nur noch nicht fertig. Das fragt.
+@@ -175,6 +180,7 @@ export function reconcileDay(input: {
+           // Geändert wurde hier, was dort jemand geleert hat.
+           if (!live.has(m)) for (const x of cleared) if (x.was === OPEN || others.includes(x.was!)) open.set(x.id, '')
+           // Gewählt wurde hier, was dort jemand wissentlich weggenommen hat: noch einmal.
++          if (process.env.Z2 && open.size === 0 && !live.has(m)) for (const x of at) if (!x.v && isAsked(x.was)) open.set(x.id, '')
+           if (open.size === 0 && !live.has(m)) {
+             if (plain.has(m)) for (const x of holders) open.set(x.id, x.v)
+             if (others.length > 0 && holders.length === 0) open.set(keep.id, '')
+@@ -259,7 +265,7 @@ export function reconcileDay(input: {
+   // --- Was hier steht ---------------------------------------------------------------------
+   const want = localWants(verdicts)
+   const sameHere = mine !== undefined && want.size === here.size && [...want].every(([f, h]) => here.get(f) === h)
+-  if (mine || want.size > 0) plan.local = { id: keep.id, value: sameHere ? (mine.id === keep.id ? mine.value : { ...mine.value, id: keep.id }) : build(want, keep.id, mine?.value ?? keep.value) }
++  if (mine || want.size > 0 || (process.env.TAG && !deletedHere)) plan.local = { id: keep.id, value: sameHere ? (mine.id === keep.id ? mine.value : { ...mine.value, id: keep.id }) : build(want, keep.id, mine?.value ?? keep.value) }
+   for (const r of alive) plan.base[key(r.id)] = [r.revision, standing(r.id)]
+ 
+   if (disputed.length > 0) {
+diff --git a/src/domain/syncSeries.ts b/src/domain/syncSeries.ts
+index 29bb9a85..3aad3cda 100644
+--- a/src/domain/syncSeries.ts
++++ b/src/domain/syncSeries.ts
+@@ -161,7 +161,7 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
+         const ids = new Set([...entries.map((e) => e.id), ...rows.map((r) => r.id)])
+         const [first, ...doubles] = entries.sort((p, q) => (p.id < q.id ? -1 : 1))
+         const strange = entries.length === 0 && rows.some((r) => r.value && base[`diary/${r.id}`] === undefined)
+-        if (ids.size < 2 && !(strange && deletedUnread) && ![...ids].some((id) => hasCleared(base[`diary/${id}`]?.[1]))) continue
++        if (!process.env.TAG && ids.size < 2 && !(strange && deletedUnread) && ![...ids].some((id) => hasCleared(base[`diary/${id}`]?.[1]))) continue
+         const leave = (which: Iterable<string>) => {
+           for (const id of which) {
+             done.add(id)
+@@ -195,8 +195,9 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
+         for (const r of rows) {
+           if (doubles.some((e) => e.id === r.id)) continue
+           const key = `diary/${r.id}`
+-          const shared = learnedDay(r.value, base[key]?.[1], options.sent?.[key], r.revision !== base[key]?.[0])
++          const shared = process.env.Z4 && !r.value && entries.length > 0 && rows.some((x) => x.value) ? base[key]?.[1] : learnedDay(r.value, base[key]?.[1], options.sent?.[key], r.revision !== base[key]?.[0])
+           const gone = marks.get(key)?.gone === true
++          if (process.env.Z3 && r.value && shared !== base[key]?.[1] && typeof shared === 'object' && Object.entries(shared).some(([f, h]) => h.startsWith('?') && h !== (base[key]?.[1] as Record<string, string>)?.[f])) doubt.add(r.id)
+           // Bekannt, hier nicht zu sehen und nie gelöscht: Dieses Gerät hat sie verloren. Dann ist sie neu.
+           if (shared !== undefined && (entries.length > 0 || gone)) knownHere.set(r.id, shared)
+           else if (r.value && gone && (options.unsure || options.halfway || recalled(r))) doubt.add(r.id)
+diff --git a/tests/tagesregelWelt.ts b/tests/tagesregelWelt.ts
+index 380c43d3..52cc9b22 100644
+--- a/tests/tagesregelWelt.ts
++++ b/tests/tagesregelWelt.ts
+@@ -16,6 +16,7 @@ import { fieldsOf, hashOf, remark, type DeletionMark, type Entry } from '../src/
+ export const FELDER = ['weightKg', 'steps'] as const
+ export type Feld = (typeof FELDER)[number]
+ const DAY = '2026-12-05'
++const PRUEFER = !!process.env.PRUEFER, ATOMAR = !!process.env.ATOMAR
+ const T0 = '2026-12-05T08:00:00.000Z'
+ const HUELLE = { day: DAY, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, adherence: null, sessions: [], note: '', createdAt: T0 }
+ const eintrag = (id: string, w: number | null, s: number | null): Entry => ({ id, ...HUELLE, weightKg: w, steps: s, updatedAt: T0 })
+@@ -27,7 +28,7 @@ interface Zeile {
+   /** Welche Ereignisse kannte, wer sie zuletzt schrieb. */
+   kannte: number[]
+ }
+-interface Lauf { pushes: SeriesPush[]; bestaetigt: string[]; zweiter: boolean; runde: number; nochmal: boolean; sauber: boolean }
++interface Lauf { pushes: SeriesPush[]; bestaetigt: string[]; zweiter: boolean; runde: number; nochmal: boolean; sauber: boolean; stand: string }
+ interface Geraet {
+   diary: Entry[]
+   marks: DeletionMark[]
+@@ -104,7 +105,8 @@ function zurueck(g: Geraet) {
+ export function antworte(w: Welt, i: number, wahl: 'mine' | 'theirs') {
+   const g = w.geraete[i]
+   const c = g.conflicts[0]
+-  const mine = g.diary.find((e) => e.id === c.id)
++  // Z5: Die Frage gilt dem Tag. Trägt er hier inzwischen eine andere Kennung, ist dies der hiesige Eintrag.
++  const mine = g.diary.find((e) => e.id === c.id) ?? (process.env.Z5 && c.theirs ? g.diary[0] : undefined)
+   const orte = c.fields.length > 0 ? c.fields : [...new Set([...(mine ? fieldsOf('diary', mine).keys() : []), ...(c.theirs ? fieldsOf('diary', c.theirs).keys() : [])])]
+   const key = `diary/${c.id}`
+   const known = g.base[key]
+@@ -118,13 +120,15 @@ export function antworte(w: Welt, i: number, wahl: 'mine' | 'theirs') {
+   }
+   if (wahl === 'theirs') {
+     const next = takeTheirs(c, mine)
+-    g.diary = [...g.diary.filter((e) => e.id !== c.id), ...(next ? [next] : [])]
++    g.diary = [...g.diary.filter((e) => e.id !== c.id && e !== mine), ...(next ? [{ ...next, id: c.id }] : [])]
++    if (mine && mine.id !== c.id) g.marks = remark(g.marks, 'diary', [String(mine.id)], [], T0)
+     if (!c.theirs) mark(true)
+     else if (c.mineGone || (!mine && next)) mark(false)
+   } else if (!c.theirs) mark(false)
+   g.conflicts = g.conflicts.filter((x) => x !== c)
+   // Wer antwortet, hat beide Fassungen vor sich, und mit der dortigen, was ihr Schreiber abgelöst hat.
+   for (const f of orte as Feld[]) for (const id of c.rows ?? [c.id]) merke(g, w, f, g.las[id] ?? [])
++  if (PRUEFER) for (const f of orte as Feld[]) merke(g, w, f, w.buch.flatMap((x, n) => (x.feld === f && x.wert !== null && x.wert === wertVon(mine, f) && !w.buch.some((y, k) => k > n && y.feld === f && y.kannte.includes(n)) ? [n] : [])))
+   const kannte = [...g.sah].sort((a, b) => a - b)
+   for (const f of FELDER) if (orte.includes(f)) w.buch.push({ feld: f, wert: wertVon(g.diary.find((e) => e.id === c.id) ?? (wahl === 'mine' ? g.diary[0] : null), f), geraet: i, kannte })
+   eigene(w, i)
+@@ -144,11 +148,11 @@ function lies(w: Welt, i: number, runde = 0) {
+   g.marks = plan.local.deletions
+   g.base = plan.base
+   g.conflicts = plan.conflicts
+-  for (const p of plan.pushes) if (!p.after) unterwegs(g, p)
++  for (const p of plan.pushes) if (ATOMAR || !p.after) unterwegs(g, p)
+   if (plan.incomplete || plan.waiting) g.cursor = null
+   else g.cursor = w.rev
+   g.halfway = plan.pushes.length > 0
+-  g.lauf = { pushes: plan.pushes, bestaetigt: [], zweiter: false, runde, nochmal: plan.incomplete, sauber: true }
++  g.lauf = { pushes: plan.pushes, bestaetigt: [], zweiter: false, runde, nochmal: plan.incomplete, sauber: true, stand: JSON.stringify(w.zeilen.map((z) => [z.id, z.rev])) }
+   g.fertig = false
+   for (const z of w.zeilen) {
+     if (!rows.some((x) => x.id === z.id)) continue
+@@ -164,7 +168,7 @@ const unterwegs = (g: Geraet, p: SeriesPush) => {
+ }
+ 
+ /** Was jetzt hinausginge. */
+-const naechsteAnfrage = (l: Lauf): SeriesPush[] => l.pushes.filter((p) => (l.zweiter ? p.after !== undefined && l.bestaetigt.includes(p.after) : !p.after))
++const naechsteAnfrage = (l: Lauf): SeriesPush[] => ATOMAR ? l.pushes : l.pushes.filter((p) => (l.zweiter ? p.after !== undefined && l.bestaetigt.includes(p.after) : !p.after))
+ 
+ /** `push_series`: je Zeile Vergleich-und-Setze, alle in einer Transaktion. */
+ function server(w: Welt, p: SeriesPush, kannte: number[]): { status: string; revision: number | null } {
+@@ -184,12 +188,14 @@ function server(w: Welt, p: SeriesPush, kannte: number[]): { status: string; rev
+   return { status: 'ok', revision: row.rev }
+ }
+ 
++const unveraendert = (w: Welt, l: Lauf) => (JSON.parse(l.stand) as [string, number][]).every(([id, rev]) => w.zeilen.some((z) => z.id === id && z.rev === rev))
++
+ function sende(w: Welt, i: number, was: 'kommt an' | 'Antwort verloren' | 'Abbruch') {
+   const g = w.geraete[i]
+   const l = g.lauf!
+   const batch = naechsteAnfrage(l)
+   if (l.zweiter) for (const p of batch) unterwegs(g, p)
+-  const antworten = was === 'Abbruch' ? [] : batch.map((p) => server(w, p, [...g.sah]))
++  const antworten = was === 'Abbruch' ? [] : (ATOMAR && !unveraendert(w, l) ? batch.map((p) => ({ status: 'conflict', revision: w.zeilen.find((z) => z.id === p.id)?.rev ?? null })) : batch.map((p) => server(w, p, PRUEFER ? g.sah.filter((n) => !p.value || wertVon(p.value, w.buch[n].feld) === zeigt(g, w.buch[n].feld) || !g.conflicts.length) : [...g.sah])))
+   if (was !== 'kommt an') {
+     g.lauf = null
+     return
+@@ -214,7 +220,7 @@ function sende(w: Welt, i: number, was: 'kommt an' | 'Antwort verloren' | 'Abbru
+     l.sauber = false
+     if (a.status === 'gone' || (a.revision != null && g.cursor != null && a.revision <= g.cursor)) g.cursor = null
+   })
+-  if (!l.zweiter && l.pushes.some((p) => p.after)) {
++  if (!ATOMAR && !l.zweiter && l.pushes.some((p) => p.after)) {
+     l.zweiter = true
+     if (naechsteAnfrage(l).length > 0) return
+     l.sauber = false
