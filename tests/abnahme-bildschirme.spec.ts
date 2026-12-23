@@ -258,26 +258,49 @@ test('B13: ohne Geburtsdatum und Geschlecht nennt die Seite, was fehlt, statt zu
   await expect(page.getByTestId('result-comparison')).toContainText(/Geschlecht|Geburtsdatum|Alter/)
 })
 
-/**
- * Das Kriterium lässt beides zu: einen Abstand, als eigene Regel benannt, oder «kein belegter Abstand».
- * Für keinen Test ist einer belegt; eine Zahl ohne eigene Festlegung wäre deshalb falsch.
- */
-test('B21: nach erster und fünfter Messung steht da, wann die nächste sinnvoll ist, oder dass kein Abstand belegt ist', async ({ page }) => {
+/** Das Kriterium verlangt einen Abstand mit Quelle oder als eigene Regel benannt. Belegt ist für keinen Test einer. */
+const abstand = (page: Page) => page.getByTestId('outlook-retest')
+test('B21: nach erster und fünfter Messung steht der Abstand da, offen als unbelegte KYDON-Vorgabe', async ({ page }) => {
   test.setTimeout(240_000)
   const falsch: string[] = []
   for (const i of [0, 4] as const) await reihe(page, i, (s, text) => {
     if (OHNE_WERT.includes(s)) return
     const teil = text.match(/Wann erneut testen\s*\n+([\s\S]{0,200})/i)?.[1] ?? ''
-    if (!/kein Abstand belegt\. Lege selbst fest/.test(teil) || /\d+ Tage/.test(teil)) falsch.push(`${s} ${i + 1}: ${teil.slice(0, 60)}`)
+    if (!/KYDON-Vorgabe: alle \d+ Tage – nicht wissenschaftlich belegt/.test(teil) || !/Ab \d|Fällig seit \d|Erinnerung ist ausgeschaltet/.test(teil)) falsch.push(`${s} ${i + 1}: ${teil.slice(0, 60)}`)
   })
   expect(falsch).toEqual([])
 })
 
-test('B21: ein selbst festgelegter Abstand steht als eigener da', async ({ page }) => {
-  await lade(page, [0, 1].map((i) => mess('farmers_carry', i)), { reminderIntervalDays: { farmers_carry: 40 } })
+const vorTagen = (tage: number) => new Date(Date.now() - tage * 86_400_000).toISOString()
+test('B21: eigener Abstand steht als eigener da, mit demselben Termin wie bei den Erinnerungen; ausgeschaltet ohne Datum', async ({ page }) => {
+  const rs = [{ ...mess('farmers_carry', 1), performedAt: vorTagen(10) } as StoredResult]
+  const termin = new Date(Date.now() + 30 * 86_400_000)
+  const kurz = new Intl.DateTimeFormat('de-DE', { day: '2-digit', month: 'short', year: 'numeric' }).format(termin)
+  await lade(page, rs, { remindersEnabled: true, reminderIntervalDays: { farmers_carry: 40 } })
   await page.goto('/ergebnis/farmers_carry-1', { waitUntil: 'load' })
-  await expect(page.locator('main')).toContainText('40 Tage nach deiner letzten Messung, dein eigener Abstand.')
-  await expect(page.locator('main')).not.toContainText('kein Abstand belegt')
+  await expect(abstand(page)).toContainText('Dein Abstand: alle 40 Tage.')
+  await expect(abstand(page)).toContainText(`Ab ${kurz}`)
+  await expect(abstand(page)).not.toContainText('KYDON-Vorgabe')
+  await page.goto('/verlauf/erinnerungen?test=farmers_carry', { waitUntil: 'load' })
+  await expect(page.locator('main')).toContainText(kurz)
+
+  await lade(page, rs, { remindersEnabled: false, reminderIntervalDays: { farmers_carry: 40 } })
+  await page.goto('/ergebnis/farmers_carry-1', { waitUntil: 'load' })
+  await expect(abstand(page)).toContainText('ausgeschaltet')
+  await expect(abstand(page)).not.toContainText(/\d{4}/)
+})
+
+test.describe('Ortszeit', () => {
+  test.use({ timezoneId: 'America/New_York' })
+  test('B21: der Termin ist der Kalendertag vor Ort, auch bei einer Messung am Abend', async ({ page }) => {
+    test.fail(true, 'Mangel BW-10: dueTests nimmt den Tag aus der Weltzeit, der Termin liegt einen Tag daneben')
+    // 1. Juli, 21 Uhr in New York; 42 Tage später ist der 12. August.
+    const r = { ...mess('farmers_carry', 0), performedAt: '2026-07-02T01:00:00.000Z' } as StoredResult
+    await lade(page, [r], { remindersEnabled: true, reminderIntervalDays: { farmers_carry: 42 } })
+    await page.goto('/ergebnis/farmers_carry-0', { waitUntil: 'load' })
+    await expect(page.locator('main')).toContainText('01. Juli 2026')
+    await expect(abstand(page)).toContainText('12. Aug')
+  })
 })
 
 test('Ergebnis ohne und mit Vergleichsgruppe bei 320 px in 8 Sprachen, hell und dunkel: nichts abgeschnitten, 44 px', async ({ page }) => {
