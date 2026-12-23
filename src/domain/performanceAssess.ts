@@ -1,7 +1,7 @@
 import type { StoredResult } from '@/lib/store/localStore'
 import { type RatingContext, type RatingGap, selectForResult, type Candidate, ratable } from '@/domain/referenceSelection'
 import { type PublishedError, PUBLISHED_ERRORS } from '@/data/measurementError'
-import { confirmationOf, deviceStated, onePerDay, COMPARISON_WINDOW, MIN_POINTS_FOR_VERDICT, judgeAgainst, earlierComparable, changeReport, comparisonWindow, readingStep } from '@/domain/change'
+import { confirmationOf, heldChange, deviceStated, onePerDay, COMPARISON_WINDOW, MIN_POINTS_FOR_VERDICT, judgeAgainst, earlierComparable, changeReport, comparisonWindow, readingStep } from '@/domain/change'
 import { getTest } from '@/data/testCatalog'
 import { testTrend } from '@/domain/analytics'
 import { resolveMaxAge, EMPTY_MAX_AGE } from '@/domain/testMaxAge'
@@ -102,6 +102,7 @@ export function assessPerformance(results: StoredResult[], result: StoredResult,
     },
     confirmation: confirmationOf(results, result, judge),
     previousConfirmation: confirmedBefore(),
+    held: heldChange(results, result),
     deviceMissing: decided != null && !deviceStated(result),
     best: best && { isBest, value: isBest ? score : (best.score as number), before: best.score as number, performedAt: isBest ? result.performedAt : best.performedAt },
     comparisons: comparisonsFor(),

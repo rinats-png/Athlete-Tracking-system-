@@ -21,12 +21,13 @@ import { PlanRetest } from './PlanRetest'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest, testOf } from '@/data/testCatalog'
 import { journey } from '@/domain/journey'
-import { comparableDevice, comparableResults } from '@/domain/change'
+import { comparableDevice, comparableResults, heldChange } from '@/domain/change'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
 import { DirectionNote } from '@/features/shared/DirectionNote'
 import { rateRenamed, sameDevice } from '@/domain/reactionTime'
 import { PerformanceJourney } from '@/components/signature/PerformanceJourney'
 import { formatDate, formatMeasurement } from '@/lib/format'
+import { heldText } from '@/features/shared/situationText'
 import { formatChange, formatDifference, formatLimit } from '@/lib/resultView'
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
@@ -110,6 +111,7 @@ export function HistoryHome() {
   const last = points[points.length - 1] ?? null
   // Erste gegen letzte Messung im Zeitraum, geurteilt nach der einen Regel aus change.ts.
   const judged = shown.length >= 2 ? judgedBetween(data.results, shown[shown.length - 1], [shown[0]], ratingContextOf(data.profile)) : null
+  const held = judged ? heldChange(data.results, shown[shown.length - 1]) : null
   const change = judged && test ? formatChange(test.slug, judged, locale) : null
   const improved =
     judged == null ? null : judged.verdict === 'better' ? 'improved' : judged.verdict === 'worse' ? 'declined' : judged.verdict === 'within_noise' ? 'withinNoise' : 'noVerdict'
@@ -187,6 +189,7 @@ export function HistoryHome() {
                 {change ?? (last ? fmt(last.value) : '—')}
               </p>
               <p className="mt-1 text-[13px] text-ink-muted">{change && `${t('change.firstToLast')} · `}{t(`historyHome.range.${range}`)}</p>
+              {test && held && <p className="mt-1 text-[13px] text-ink-secondary" data-testid="history-held">{heldText(test.slug, held, t, locale)}</p>}
               {test && <DirectionNote slug={test.slug} />}
               {last && <OutdatedMark result={last} className="mt-1" />}
             </div>

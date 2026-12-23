@@ -138,3 +138,10 @@ test('ein offenes Ziel behält den Schwerpunkt, auch wenn der Rückgang zuerst s
   expect(rec.map((x) => x.values.context)).toEqual(['entwicklung'])
   expect(rec[0].emphasis).not.toBeNull()
 })
+
+test('eine anhaltende Veränderung steht im Verlauf und zählt nicht als Stärke oder Möglichkeit', () => {
+  const results = [150, 151, 149, 150, 120, 121].map((v, i) => r('back_squat_1rm', `2026-0${i < 4 ? 3 : 4}-${String(10 + i).padStart(2, '0')}`, v))
+  const p = staerkenProfil({ profile: { sex: 'male', birthDate: '1996-01-01' } as never, results }, asOf)
+  expect(p.verlauf.map((a) => a.art)).toEqual(['gehalten'])
+  expect([...p.staerken, ...p.moeglichkeiten].filter((a) => a.grundlage === 'entwicklung')).toEqual([])
+})

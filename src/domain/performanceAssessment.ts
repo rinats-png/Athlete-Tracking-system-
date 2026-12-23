@@ -2,7 +2,7 @@ import { getTest } from '@/data/testCatalog'
 import { PUBLISHED_ERRORS, type PublishedError } from '@/data/measurementError'
 import type { ReferenceComparison } from '@/data/references'
 import { type Tendency, type Trend } from '@/domain/analytics'
-import { changeReport, type ChangeReport, type Confirmation, earlierComparable, type ChangeJudgement, type ComparisonBase, type ErrorBasis, type JudgeOptions, type NoVerdictReason } from '@/domain/change'
+import { changeReport, heldChange, type HeldChange, type ChangeReport, type Confirmation, earlierComparable, type ChangeJudgement, type ComparisonBase, type ErrorBasis, type JudgeOptions, type NoVerdictReason } from '@/domain/change'
 import { VARIANT_ASKED_WHEN } from '@/data/testVariants'
 import { procedureKeys, statedMethod } from '@/domain/protocolMatch'
 import { sameDevice } from '@/domain/reactionTime'
@@ -93,6 +93,8 @@ export interface PerformanceAssessment {
   confirmation: Confirmation | null
   /** Was diese Messung aus dem Urteil über die davor macht. */
   previousConfirmation: 'confirmed' | 'not_confirmed' | null
+  /** Eine frühere Meldung, die bis zu dieser Messung anhält (`heldChange` in change.ts). */
+  held: HeldChange | null
   /** Ein Urteil bei gerätegebundenem Test ohne Geräteangabe: ein Wechsel fiele nicht auf. */
   deviceMissing: boolean
   best: { isBest: boolean; value: number; /** Bisher beste, ohne diese Messung. */ before: number; performedAt: string } | null
@@ -174,6 +176,9 @@ export function publishedErrorFor(result: StoredResult, context: RatingContext, 
   return eligible(result, earlier, entries).find((e) => literatureGaps(e, [result, ...earlier], context)?.length === 0) ?? null
 }
 
+/** Das Urteil und daneben, ob eine frühere Meldung anhält. */
+export type JudgedChange = ChangeReport & { held: HeldChange | null }
+
 /** `result` muss einen Wert haben und aus `results` stammen. */
 /**
  * DAS Änderungsurteil der App: gegen die eigene Schwankung, und wo diese noch
@@ -181,8 +186,8 @@ export function publishedErrorFor(result: StoredResult, context: RatingContext, 
  * Abstand geprüft passen. Verlauf, Ergebnis, Bericht und Hinweise urteilen
  * alle hierüber, damit derselbe Vergleich überall dasselbe heisst.
  */
-export function judgedChange(results: StoredResult[], result: StoredResult, context: RatingContext = NO_PERSON, published?: PublishedError[]): ChangeReport {
-  return changeReport(results, result, personalJudge(results, result, context, published))
+export function judgedChange(results: StoredResult[], result: StoredResult, context: RatingContext = NO_PERSON, published?: PublishedError[]): JudgedChange {
+  return { ...changeReport(results, result, personalJudge(results, result, context, published)), held: heldChange(results, result) }
 }
 
 export function personalJudge(results: StoredResult[], result: StoredResult, context: RatingContext, published?: PublishedError[]) {

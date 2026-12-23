@@ -88,7 +88,6 @@ test.describe('Umbenennung über den nachgebauten Abgleich', () => {
       const want = { eins: of((n) => n !== 'Zwei'), zwei: of((n) => n === 'Zwei') }
       const got = Object.fromEntries((await read(page, REPORTS)).map((r: Any) => [r.id, r.athleteId]))
       note(`Kennungen bleiben im Bestand: ${Object.values(got).every((id) => s.athletes.some((a: Any) => a.id === id))}`)
-      if (both) test.fail(true, 'gleiches createdAt, beide umbenannt: kein eindeutiger Nachfolger, Meldungen bleiben ohne Person')
       expect(got).toEqual(want)
     })
   }
@@ -114,9 +113,9 @@ test.describe('Wechsel des Bestands ohne Umbenennung', () => {
   }
   test.beforeEach(() => { test.setTimeout(120_000) })
 
-  test('Gemerkte Beschwerden sperren nicht den Plan der gleich benannten Person des Teams', async ({ browser }) => {
-    test.fail(true, 'P3: Beim Wechsel des Bestands bleibt die Meldung an «athlete-1» und trifft die andere Person')
-    const page = await joinKeeping(browser, true, { [REPORTS]: JSON.stringify([report('r', 'athlete-1', TRAINER)]) })
+  for (const old of [false, true]) test(`Gemerkte Beschwerden ${old ? 'aus der Zeit vor P3 (ohne Anlagezeitpunkt) ' : ''}sperren nicht den Plan der gleich benannten Person des Teams`, async ({ browser }) => {
+    if (old) test.fail(true, 'P3, Rest: Eine Meldung ohne `athleteCreatedAt` gilt weiter nach der Kennung und trifft die andere Person')
+    const page = await joinKeeping(browser, true, { [REPORTS]: JSON.stringify([{ ...report('r', 'athlete-1', TRAINER), ...(old ? {} : { athleteCreatedAt: store().athletes[0].createdAt }) }]) })
     note(`Frage bei der fremden Person: ${await page.getByTestId('report-ask').count()}`)
     await page.goto('/plan/block')
     await page.getByTestId('own-adjust-10').click()

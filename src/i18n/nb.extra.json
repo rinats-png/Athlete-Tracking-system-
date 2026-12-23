@@ -388,7 +388,8 @@
     "changeNoBasis": "Denne gangen kan det ikke sies om forskjellen er mer enn din vanlige variasjon. Grunnen står under «Din utvikling».",
     "rankBetween": "I gruppen «{{group}}» presterer mellom {{from}} og {{to}} av 100 personer svakere enn deg.",
     "rankAbove": "I gruppen «{{group}}» presterer minst {{from}} av 100 personer svakere enn deg. Kilden er ikke mer presis.",
-    "rankBelow": "I gruppen «{{group}}» presterer høyst {{to}} av 100 personer svakere enn deg. Kilden er ikke mer presis."
+    "rankBelow": "I gruppen «{{group}}» presterer høyst {{to}} av 100 personer svakere enn deg. Kilden er ikke mer presis.",
+    "changeNoiseHeld": "{{change}} forskjell fra målingene dine før. Først mer enn {{limit}} ville være mer enn din vanlige variasjon."
   },
   "metricMeaning": {
     "avg_velocity_m_s": "Gjennomsnittshastighet over distansen. I korte sprinter fra stående start inneholder den også akselerasjonsfasen.",
@@ -572,7 +573,14 @@
     "incomparable": "Ingen sammenligning mulig – tester: {{count}}, for eksempel fordi det er den første målingen eller forholdene var annerledes.",
     "noResult": "Ingen måling med resultat denne uken.",
     "repeat": "Å gjenta testen en annen dag hjelper med å avklare om den varer: En enkelt nedgang kan også være tilfeldig.",
-    "declined": "{{name}}: {{amount}} {{unit}} dårligere, over målefeilen (påvist fra {{limit}} {{unit}})."
+    "declined": "{{name}}: {{amount}} {{unit}} dårligere, over målefeilen (påvist fra {{limit}} {{unit}}).",
+    "held": {
+      "above": "Fra {{from}} til {{to}} lå hver sammenlignbar måling (den siste per dag) tydelig over gjennomsnittet av de {{n}} målingene før {{from}}.",
+      "below": "Fra {{from}} til {{to}} lå hver sammenlignbar måling (den siste per dag) tydelig under gjennomsnittet av de {{n}} målingene før {{from}}.",
+      "aboveLower": "Fra {{from}} til {{to}} lå hver sammenlignbar måling (den siste per dag) tydelig over gjennomsnittet av de {{n}} målingene før {{from}}. I denne testen er lavere bedre.",
+      "belowLower": "Fra {{from}} til {{to}} lå hver sammenlignbar måling (den siste per dag) tydelig under gjennomsnittet av de {{n}} målingene før {{from}}. I denne testen er lavere bedre."
+    },
+    "otherWithin": "Øvrige vurderte tester: ingen endring utover målefeilen ({{count}})."
   },
   "coachDash": {
     "intro": "Én rad per utøver, sortert etter hvem som trenger oppmerksomhet. Listen skal styre arbeidet, ikke alfabetet.",
@@ -3483,13 +3491,14 @@
       "title": "Blokkrapport",
       "count": "{{done}} av {{planned}} planlagte økter fullført",
       "noMetrics": "Denne blokken har ingen måling til slutt.",
-      "note": "Rapporten setter plan og måling side om side. Den sier ikke om planen forårsaket en endring."
+      "note": "Rapporten setter plan og måling side om side. Den sier ikke om planen forårsaket en endring.",
+      "noiseHeld": "Endring på {{change}}, innenfor målefeilen (påvist fra {{limit}})."
     },
     "close": "Avslutt blokk",
     "next": {
       "title": "Neste blokk",
       "phase": "«{{phase}}» foreslås som fase for neste blokk. Du kan endre den.",
-      "unproven": "For disse testene er ingen forbedring over målefeilen påvist: {{tests}}.",
+      "unproven": "For disse testene er ingen forbedring over målefeilen påvist i denne blokken: {{tests}}.",
       "missing": "Disse målingene ved blokkens slutt mangler ennå: {{tests}}.",
       "note": "Hvilke hull som er åpne, går fram av de nye målingene når du planlegger. Rapporten foreslår ikke treningsinnhold.",
       "button": "Planlegg neste blokk"
@@ -3526,7 +3535,10 @@
     "startNote": "Etterpå kommer du tilbake hit; økten registreres her, én gang.",
     "goNext": "Videre: neste blokk",
     "goOn": "Fortsett i fullskjerm",
-    "switchLocked": "Sett er krysset av eller varigheten målt: avslutt økten først, eller fjern avkryssingene, for å bytte."
+    "switchLocked": "Sett er krysset av eller varigheten målt: avslutt økten først, eller fjern avkryssingene, for å bytte.",
+    "viewedPain": "Det er krysset av for plager på «{{title}}», og den økten er ikke lagret ennå. KYDON overfører dem ikke til økten som vises.",
+    "viewedPainKeep": "Noter plagene likevel",
+    "viewedPainKept": "Notert uten økt, bare på denne enheten. Økninger er sperret her i 14 dager."
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -4834,7 +4846,8 @@
       "title": "Pågår allerede: {{title}}",
       "body": "Fortsett der — eller forkast den og start på nytt her.",
       "continue": "Fortsett der",
-      "replace": "Forkast og start her"
+      "replace": "Forkast og start her",
+      "absent": "Den tilhører en person som ikke finnes her akkurat nå. «Forkast og start her» sletter personens sett og opplysninger, også avkryssede plager."
     },
     "focus": {
       "exercise": "Øvelse {{n}} av {{of}}",
@@ -5062,12 +5075,12 @@
         "combat": "Kampsport"
       },
       "about": {
-        "steady_60_60": "Alle runder i samme tempo. Studien var på sykkel.",
+        "steady_60_60": "Eksperimentell, ikke faglig vurdert. Undersøkt hos 12 friske, aktive menn på 18 til 28 år, på sykkel og under tilsyn. Det er ikke undersøkt for andre. Bare på sykkel eller ergometer. Sykle først rolig i omtrent 10 minutter. Sykle hardt, men slik at du klarer alle runder likt, og sykle helt lett videre i pausen. Nytt for deg? Begynn med færre runder.",
         "max_60_60": "Så mye som mulig hver runde. Ikke det samme som 60/60 jevnt.",
         "four_by_four": "Fire lange intervaller med tre rolige minutter mellom. Disse tidene forekommer i studier.",
         "sit_30_240": "Fire sprinter med lange pauser. Veldig hardt, varm godt opp først. Disse tidene forekommer i studier.",
         "blocks_30_15": "Kort drag, kortere pause. 30/15 og tre minutter mellom blokkene forekommer i studier. Runder og blokker er vår startverdi.",
-        "sprints_30m": "Trykk etter hver sprint, så starter pausen. Lengste tid per sprint er vår startverdi.",
+        "sprints_30m": "Eksperimentell, ikke faglig vurdert. Nesten bare undersøkt hos trente lagidrettsutøvere. Det er ikke undersøkt for utrente. Bare hvis du allerede trener sprint. Varm først grundig opp, med flere løp som blir raskere. Jevnt underlag med godt feste og mer enn 10 meter til å bremse etter mål. Start vekselvis fra hver side. Legg fra deg telefonen, eller la noen andre trykke: Trykk etter hver sprint, så starter pausen. Du kan forlenge den. Lengste tid per sprint er vår startverdi.",
         "for_time": "Klokken teller opp til alle runder er trykket av.",
         "ladder": "Én øvelse, repetisjonene øker og synker igjen.",
         "box_bursts": "Fem sekunder raske slag på sekken, femten sekunder rolig.",
@@ -5144,6 +5157,22 @@
       "sprintMetres": "Distanse per sprint (m)",
       "caution": {
         "max_60_60": "Veldig hardt. Bare hvis du allerede er vant til harde intervaller, og bare når du er godt varmet opp. Ikke ved feber, infeksjon eller plager. Ved hjertesykdom, graviditet eller legens treningsforbud må det avklares med lege først. Stopp straks ved svimmelhet eller smerter."
+      },
+      "guard": {
+        "alsoPain": "Stopp også straks ved svimmelhet eller smerter.",
+        "notToday": "Ikke ved feber, infeksjon eller plager. Ved hjertesykdom, graviditet eller legens treningsforbud må det avklares med lege først. Alt her gjelder den som trener; KYDON sjekker bare den valgte profilen.",
+        "ask": "Har du hatt plager de siste 14 dagene? Uten ditt samtykke til helseopplysninger vet ikke KYDON det. Svaret ditt lagres ikke.",
+        "confirm": {
+          "steady": "Jeg er varmet opp og har ingen plager.",
+          "sprint": "Jeg er varmet opp, har ingen plager og trener sprint regelmessig."
+        },
+        "block": {
+          "birthDate": "Malen starter bare hvis profilen din viser en alder på minst 18 år. Oppgi fødselsdatoen din. KYDON-regel, ikke vitenskapelig vurdert.",
+          "minor": "Malen finnes først fra 18 år. KYDON-regel, ikke vitenskapelig vurdert.",
+          "pain": "Sperret: Det har vært plager de siste 14 dagene. KYDON-regel, ikke vitenskapelig vurdert. Heller ikke etterpå sier KYDON om du tåler belastning igjen.",
+          "ask": "Svar først på spørsmålet.",
+          "confirm": "Bekreft først, så kan du starte."
+        }
       }
     },
     "punch": {
@@ -5251,7 +5280,14 @@
       "noSets": "Avsluttet uten avhukede sett; dagboken viser {{min}} min.",
       "askTitle": "Anstrengelse mangler: {{title}} {{day}}",
       "askBody": "Du har lagt inn plager eller tilbakemelding for denne økten. Med anstrengelsen lagres de i planen.",
-      "later": "Senere"
+      "later": "Senere",
+      "unansweredTitle": "Ikke besvart: {{title}} fra {{day}}",
+      "unansweredPain": "Du hadde krysset av for plager. Sperren mot økninger gjaldt i 14 dager fra den dagen og er utløpt. Hvis plagene vedvarer, få dem undersøkt av lege.",
+      "unansweredNoPain": "Ingen plager var krysset av. Det betyr ikke at det ikke var noen.",
+      "unansweredBody": "Anstrengelsen har manglet i mer enn 14 dager; KYDON spør ikke igjen. Opplysningene dine er ikke lagret i planen, og økten teller ikke som plagefri.",
+      "understood": "Skjønner",
+      "loose": "Det var krysset av for plager, men det finnes ingen lagret økt: KYDON knytter dem ikke til noen økt. De er notert på denne enheten; økninger er sperret her i 14 dager.",
+      "looseTitle": "Åpnet økt avsluttet: {{title}}"
     },
     "unitSave": {
       "reportNoted": "Du har lagt inn plager eller tilbakemelding. Økten er allerede gjennomført i planen; for at det ikke skal gå tapt, legges det til der. Da trengs anstrengelsen.",
@@ -7410,7 +7446,7 @@
       "studied": "Denne formen forekommer i minst én studie vi har lest. Det sier ingenting om hvorvidt den virker.",
       "practice": "En metode fra idretten eller et regelverk, eller vår egen sammensetning; da står det «vår startverdi» ved opprinnelsen. Dermed er det ikke sagt at den virker.",
       "configurable": "Et nøytralt verktøy med startverdier. Appen foreskriver ingen metode, du stiller inn alt selv.",
-      "experimental": "En mal etter en studie, ikke faglig vurdert. Derfor holder operatøren den tilbake til den er vurdert."
+      "experimental": "En mal etter en studie, ikke faglig vurdert. Operatøren avgjør for hver enkelt om du selv kan velge den."
     },
     "origin": {
       "study": "fra kilden",
@@ -7995,5 +8031,8 @@
     "title": "Datagrunnlag",
     "core": "{{measured}} av {{total}} kjernetester målt de siste {{months}} månedene.",
     "rules": "Grensene (to forskjellige dager, den nyeste målingen høyst 120 dager gammel, kan justeres per test) er KYDON-regler uten vitenskapelig kilde."
+  },
+  "year": {
+    "noGainHeld": "Sammenlignet med årets første måling viser ingen vurdert test en endring utover din vanlige variasjon."
   }
 }

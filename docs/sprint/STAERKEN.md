@@ -55,7 +55,7 @@ Nur «noch nicht beurteilbar» für die hoch verlangten Fähigkeiten und «Miss 
 - Die Viertelgrenze bei einer Norm ist eine Festlegung von KYDON ohne Studienquelle. Heute gibt es keine Norm, sie wirkt nirgends.
 - Ein schon beim Ausgangswert erfülltes Ziel ist keine Stärke (wie in der Zielanzeige am Test).
 - Richtung in Worten der Leistung («besser», «schlechter»), nicht des Zahlenwerts: bei Zeiten ist kleiner besser.
-- Offen: «Veränderung hält an» (Befund 1) wartet auf `heldChange` aus `cloud/b-gestuetzt`.
+- «Veränderung hält an» (Befund 1) ist angeschlossen: Angabe im Verlauf, kein Urteil, weder Stärke noch Möglichkeit.
 - Gewollt (Entscheid Koordination): kein Trainingsschwerpunkt aus Achsenabstand oder Gruppe. Netz, Profil und Schwächenanalyse bleiben.
 - Einen Schwerpunkt gibt nur noch ein selbst gesetztes Ziel, auch eine Norm allein nicht.
 - Die Hebel-Liste nennt je Zeile ihre Vergleichsgruppe.
