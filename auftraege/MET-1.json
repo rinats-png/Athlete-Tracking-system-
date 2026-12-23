@@ -5,7 +5,10 @@
   "src/features/plan/useLockBlocks.ts",
   "src/features/workout/ClockScreen.tsx",
   "src/data/clockFormats.ts",
-  "tests/uhrStartsperre.spec.ts"
+  "tests/uhrStartsperre.spec.ts",
+  "src/lib/activeWorkout.ts",
+  "src/domain/activeWorkout.ts",
+  "src/features/plan/SessionPlayerScreen.tsx"
  ],
  "haengtAb": [],
  "status": "Übergabe",
