@@ -29,9 +29,9 @@ Die Auslieferung setzt `VITE_TRAINING_PLAN=preview` (`netlify.toml`). Dieser Sch
 | Zieltempo aus einem Laufzeittest | `paceRules.ts` | aus |
 | Vorgerechnete Last bei Reduktionssätzen | Startwerte in `setFormats.ts` | aus; die leichtere Last trägt der Mensch ein |
 | Planvorlage anpassen: Dosis aus der Regel, Auswahl der Plätze nach Alter, Trainingsjahren und Sportart | Generatorregeln (`trainingRules.ts`) | aus; der Platz wird eine eigene Einheit ohne Zahlen, die der Mensch füllt |
-| Methoden 17, 20 und 63 als benannte Vorlage | Studienvorlagen, Klasse «experimentell» | nicht neu wählbar, bis der Betreiber je Nummer entscheidet; Laufendes und Gespeichertes bleibt bedienbar |
+| Methoden 17, 20 und 63 als benannte Vorlage | Studienvorlagen, Klasse «experimentell» | nicht neu wählbar, bis der Betreiber je Nummer entscheidet; eine laufende Uhr bleibt bedienbar, und dieselben Zeiten lassen sich von Hand einstellen (Prüffälle) |
 | Entscheidungsregel zum Wiederholungstest auf der Planseite («> 2,5 kg → Split-Plan», «Wettkampf freigegeben») | `programIndex.json`, Schwellen ohne Messfehler | in **jedem** Bau nicht mehr angezeigt; das Urteil steht im Verlauf des Tests. Ausgelöst hat sie nie etwas; der Text bleibt in den Daten |
-| Vorschlag aus Rückmeldungen, den Plan anzupassen (Trainer und Athlet) | Grenzen der 37, Schwellen in `adaptation.ts` | aus (umgestellt durch Wissenschaft 1) |
+| Vorschlag aus Rückmeldungen, den Plan anzupassen (Trainer und Athlet) | Grenzen der 37, Schwellen in `adaptation.ts` | aus (umgestellt durch Wissenschaft 1). Zu **mehr** Belastung rät die App in keinem Bau (Schutzregeln) |
 | «Schwerpunkt» in Auswertung und Bericht | `insights.ts` | aus (ebenda) |
 
 Absichtlich **nicht** abgeschaltet: der Hinweis «Technik vor Last» unter 18 Jahren. Er bremst nur und schlägt keine Last vor.
@@ -58,9 +58,9 @@ Die Gegenprüfung fand drei Stellen, die unabhängig vom Trainingsbereich etwas 
 
 | Stelle | Regel dahinter | Quelle | Aus Eingaben der Person? | Stand |
 |---|---|---|---|---|
-| «Lockeres Tempo: … bis … pro km» (Rennprognose, `runMetrics.ts`) | VDOT des stärksten Laufs ab 3 km in 150 Tagen, davon 62 bis 70 % als Tempo | Formel: Daniels & Gilbert 1979, Daniels 2014. Für 62 und 70 % nennt der Code **keine** Quelle | ja, aus den eigenen Läufen | in der Auslieferung **aus** (`VITE_PLAN_ADVICE`), bis die Anteile belegt und geprüft sind; Quelle offen. Die Rennprognose bleibt |
+| «Locker heißt hier nicht schneller als … pro km» (Rennprognose, `runMetrics.ts`) | VDOT des stärksten Laufs ab 3 km in 150 Tagen, davon 70 % als Obergrenze | Formel: Daniels & Gilbert 1979, Daniels 2014. Die 70 % sind an Daniels angelehnt, am Original **nicht** geprüft | ja, aus den eigenen Läufen | in der Auslieferung **aus** (`VITE_PLAN_ADVICE`), bis die Anteile belegt und geprüft sind; Quelle offen. Die Rennprognose bleibt |
 | «Anforderungslücke», «Wo acht Wochen am meisten bringen» (`requirementGap.ts`, `LeverPanel.tsx`) | Anforderung der Disziplin × (100 − Perzentil), danach Rangfolge | Anforderung: **keine**, Voreinstellung der App, so an der Fläche benannt. Perzentil: Referenzen der Tests. Für «acht Wochen» keine Quelle | ja, aus Tests und gewählter Disziplin | Vergleich bleibt; die Sätze zu acht Wochen und «wo die Zeit hingehört» sind **gestrichen** (8 Sprachen). **Offen:** Rang und «Hebel»-Zahl sind womöglich eine künstliche Punktzahl; Abgleich mit der Sitzung Profil läuft. Der Preistext nennt die Funktion weiter «Welche Achse für deine Disziplin am meisten bringt» (nur nach Rückfrage zu ändern) |
-| Wochenziel in Kilometern (`derivedWeeklyGoal`) | Mittel der letzten vier abgeschlossenen Wochen | keine nötig, reine Rechnung; als **Ziel** nicht belegt | ja, aus den eigenen Läufen | **offen:** umbenennen in «Schnitt der letzten vier Wochen», sobald die Sitzung Korrekturen ihre Änderung an der Rechnung gepusht hat |
+| Wochenziel in Kilometern (`derivedWeeklyGoal`) | Mittel der letzten vier abgeschlossenen Wochen | keine nötig, reine Rechnung; als **Ziel** nicht belegt | ja, aus den eigenen Läufen | umbenannt in «Schnitt der letzten vier Wochen», mit dem Zusatz «kein Ziel» (8 Sprachen) |
 
 ## Nachweis
 
