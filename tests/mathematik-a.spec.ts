@@ -1347,9 +1347,10 @@ test.describe('Referenzen', () => {
       expect(directionOf(e.testSlug, e.metricKey), e.id).toBe(want)
       if (e.direction) expect(e.direction, e.id).toBe(want)
     }
-    // Seit dem 23.12.2026 ohne Vergleich, weil Quelle und Anleitung nicht zusammenpassen: genau diese vier.
+    // Seit dem 23.12.2026 ohne Vergleich, weil Quelle und Anleitung nicht zusammenpassen: genau diese fünf
+    // (Klimmzug am Judogi: Die Quelle zählt anders, als die App anleitet).
     const used = new Set(REFERENCES.map((e) => `${e.testSlug}|${e.metricKey}`))
-    expect(Object.keys(OWN_DIRECTION).filter((k) => !used.has(k)).sort()).toEqual(['farmers_carry|durationSeconds', 'multiple_jump_test|rsi', 'plank_hold|durationSeconds', 'strength_10rm|press10RmKg'])
+    expect(Object.keys(OWN_DIRECTION).filter((k) => !used.has(k)).sort()).toEqual(['farmers_carry|durationSeconds', 'judogi_chin_up_reps|reps', 'multiple_jump_test|rsi', 'plank_hold|durationSeconds', 'strength_10rm|press10RmKg'])
   })
 
   test('A-60 Perzentil aus Stützstellen, alle Einträge', () => {
