@@ -23,7 +23,7 @@ Das Modell ruft die echten Funktionen auf. Der Prüfer kennt keine Listen. Er f�
 - **Alle Reihenfolgen** bis Tiefe 6 (drei Geräte: 5) in neun Ausgangslagen, darunter Antwort verloren, verspätete Sendung, Abbruch, zeilenweises Lesen, Löschen während der Bearbeitung, alte App daneben, Aktualisierung und Kontowechsel: kein Fund. Grösste Lage: 60 714 Zustände.
 - **Gewürfelt** mit 2 bis 5 Geräten, je 60 Schritte, sieben Aufstellungen, zusammen 42 000 Läufe: kein Fund.
 - **Gegenproben**: Fünf absichtlich kaputte Fassungen (ohne T1, ohne T2, zweite Zeile zu früh geräumt, ohne Vergleich der Revision, ohne Auslöser) findet der Prüfer alle.
-- **Postgres**: 6809 gewürfelte Schreibvorgänge, Auslöser und Gegenstück gleich.
+- **Postgres**: 6880 gewürfelte Schreibvorgänge, Auslöser und Gegenstück gleich.
 
 Gerechnet ist ein Feld. Die Felder hängen nicht voneinander ab; dass der Einbau sie auch so behandelt, muss er selbst belegen.
 
@@ -33,6 +33,16 @@ Gerechnet ist ein Feld. Die Felder hängen nicht voneinander ab; dass der Einbau
 2. **Der `upsert` der alten App durchläuft den Auslöser zweimal.** Beim zweiten Mal bekommt er sein eigenes Ergebnis. Ohne das Kennzeichen `alt` hielte er es für eine Zeile der neuen App und würfe die Listen weg.
 3. **Ein Tag ohne Listen bekommt sie erst beim ersten Vergleich mit dem Konto** (`lift`). Bis dahin ändert ihn die App wie bisher. Legte sie die Listen schon beim Aktualisieren an, käme hier Geleertes still zurück.
 4. **Bei der Umstellung bekommt auch ein gleicher Wert seinen Eintrag**, wenn er seit dem letzten Abgleich hier angefasst wurde (T4).
+
+## Nachgebessert: der Widerruf (Fund TR1 der Fremdprüfung)
+
+Der Auslöser setzte nach einem Widerruf Schlaf und Stress aus der vorigen Fassung wieder ein, während die App sie gerade räumte. Jetzt gilt:
+
+- **Fremder Bestand (Team):** Was dort steht, bleibt. Dafür hat ein anderer eingewilligt.
+- **Eigener Bestand:** Es bleibt nur, was die App unverändert mit zurückgibt. Was sie weglässt, geht im Klartext und in den Listen.
+- **Nur noch in den Listen:** Das sieht eine App ohne Listen nicht. Ein zweiter Auslöser an `sensitive_consents` nimmt es heraus, sobald das Räumen als erledigt vermerkt ist.
+
+Belegt: fünf Prüffälle an Postgres (der erste vorher rot), Vergleich mit gewürfelten Widerrufen, und TR1 bis TR3 der Fremdprüfung am echten lokalen Stapel, alle grün. Grenze: Die ausgelieferte App schreibt ohne Bedingung und ohne die Angaben anderer zu kennen. Nach einem Widerruf im eigenen Bestand nimmt sie auch heraus, was ein Trainer dort mit Einwilligung eintrug; dessen Gerät hat es noch und schickt es mit der neuen App wieder.
 
 ## Vorgaben für den Einbau
 
