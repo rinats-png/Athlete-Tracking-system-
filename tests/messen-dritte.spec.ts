@@ -129,6 +129,8 @@ test('M2 der Entwurf eines anderen, noch offenen Termins mit anderem Wert bleibt
   await page.goto(`/tests/${SLUG}?diagnostik=${b}`, { waitUntil: 'domcontentloaded' })
   await distance(page).fill('3000')
   await visit(page, `/tests/${SLUG}?diagnostik=${a}`)
+  // Erst wenn der Bildschirm des anderen Termins steht (leeres Feld).
+  await expect(distance(page)).toHaveValue('')
   await distance(page).fill('2480')
   await saveButton(page).click()
   await expect(page).toHaveURL(new RegExp(`diagnostik/${a}$`))
