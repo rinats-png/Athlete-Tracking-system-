@@ -28,6 +28,8 @@ Die Auslieferung setzt `VITE_TRAINING_PLAN=preview` (`netlify.toml`). Dieser Sch
 | Steigerungshinweise zur Last (2-für-2, doppelte Progression) | `progressionRules.ts` | aus |
 | Zieltempo aus einem Laufzeittest | `paceRules.ts` | aus |
 | Vorgerechnete Last bei Reduktionssätzen | Startwerte in `setFormats.ts` | aus; die leichtere Last trägt der Mensch ein |
+| Planvorlage anpassen: Dosis aus der Regel, Auswahl der Plätze nach Alter, Trainingsjahren und Sportart | Generatorregeln (`trainingRules.ts`) | aus; der Platz wird eine eigene Einheit ohne Zahlen, die der Mensch füllt |
+| Methoden 17, 20 und 63 als benannte Vorlage | Studienvorlagen, Klasse «experimentell» | nicht neu wählbar, bis der Betreiber je Nummer entscheidet; Laufendes und Gespeichertes bleibt bedienbar |
 | Vorschlag aus Rückmeldungen, den Plan anzupassen (Trainer und Athlet) | Grenzen der 37, Schwellen in `adaptation.ts` | **offen**, Umstellung in der Sitzung Wissenschaft 1; der Prüffall dazu ist bis dahin rot |
 | «Schwerpunkt» in Auswertung und Bericht | `insights.ts` | **offen**, ebenda |
 
@@ -45,20 +47,20 @@ Absichtlich **nicht** abgeschaltet: der Hinweis «Technik vor Last» unter 18 Ja
 
 ## Grenzfälle, die der Betreiber kennen sollte
 
-1. **Planvorlagen anpassen** (`fitTemplate`): Der Mensch wählt Vorlage, Tage und Geräte. Die App verteilt dann Einheiten aus Generatorregeln und lässt je nach Alter, Trainingsjahren und Sportart Einheiten weg. Diese Regeln gehören nicht zu den 37, sind aber ebenfalls ungeprüft. Nicht geändert. Bei strenger Lesart des Entscheids gehört auch das hinter den neuen Schalter.
+1. **Planvorlagen** (`fitTemplate`): Der Mensch wählt Vorlage, Tage, Geräte und Termin. Die App verteilt die Plätze auf diese Tage und streicht, was nicht hineinpasst, mit Grund. Das sind Planungsregeln der App (eine Einheit je Tag, Wochengrenze für harte Einheiten) ohne Bezug zu Alter oder Messwerten. Weil keine Last vorgegeben wird, steht im übernommenen Block auch kein Aufsichtshinweis; in der Vorlage und beim Anpassen steht er weiter.
 2. **Entlastungswochen in Bibliotheksplänen** stammen aus den 37 Regeln. Sie stehen fest im Plan und hängen nicht von der Person ab.
 3. **Prüfstand der 37:** 4 Regeln an der Quelle geprüft (TS11, TS22, TS23, TS27), 30 offen, 3 zurückgestellt; siehe [Prüfbericht](../training-engine-pruefung.md). «An der Quelle geprüft» ist keine fachliche Freigabe.
 
 ## Weitere persönliche Aussagen, nicht aus den 37 Regeln
 
-Die Gegenprüfung fand drei Stellen, die unabhängig vom Trainingsbereich etwas Persönliches zum Training sagen. Sie sind **unverändert sichtbar**; ob der Entscheid sie mit meint, ist offen.
+Die Gegenprüfung fand drei Stellen, die unabhängig vom Trainingsbereich etwas Persönliches zum Training sagen. Sie sind **unverändert sichtbar**; der Betreiber entscheidet.
 
-| Stelle | Was die App zeigt | Empfehlung |
-|---|---|---|
-| Laufauswertung, Rennprognose (`RunsDashboard.tsx`, `runMetrics.ts`) | «Lockeres Tempo» als Spanne, gerechnet aus dem stärksten Lauf | hinter den Schalter: Das Zieltempo aus einem Test ist aus demselben Grund aus |
-| «Anforderungslücke» (`LeverPanel.tsx`, Übersicht und Auswertung) | Rangfolge mit «Wo acht Wochen am meisten bringen»; die Anforderung ist eine Voreinstellung der App | Rangfolge als Vergleich behalten, den Satz zur Trainingswirkung streichen |
-| Wochenziel in Kilometern (`runMetrics.ts`) | Mittel der letzten vier Wochen, «abgeleitet, nicht vorgegeben» | als «Mittel der letzten vier Wochen» benennen, nicht als Ziel |
+| Stelle | Regel dahinter | Quelle | Aus Eingaben der Person? | Empfehlung |
+|---|---|---|---|---|
+| «Lockeres Tempo: … bis … pro km» (Rennprognose, `runMetrics.ts`) | VDOT des stärksten Laufs ab 3 km in 150 Tagen, davon 62 bis 70 % als Tempo | Formel: Daniels & Gilbert 1979, Daniels 2014. Für 62 und 70 % nennt der Code **keine** Quelle | ja, aus den eigenen Läufen | **ausblenden**, bis die Anteile belegt und geprüft sind; es ist eine Trainingsvorgabe. Die Rennprognose bleibt |
+| «Anforderungslücke», «Wo acht Wochen am meisten bringen» (`requirementGap.ts`, `LeverPanel.tsx`) | Anforderung der Disziplin × (100 − Perzentil), danach Rangfolge | Anforderung: **keine**, Voreinstellung der App, so an der Fläche benannt. Perzentil: Referenzen der Tests. Für «acht Wochen» keine Quelle | ja, aus Tests und gewählter Disziplin | Vergleich **behalten**; den Satz zu acht Wochen und «wo die Zeit hingehört» **streichen**, er verspricht eine Wirkung |
+| Wochenziel in Kilometern (`derivedWeeklyGoal`) | Mittel der letzten vier abgeschlossenen Wochen | keine nötig, reine Rechnung; als **Ziel** nicht belegt | ja, aus den eigenen Läufen | Zahl **behalten**, umbenennen in «Schnitt der letzten vier Wochen» |
 
 ## Nachweis
 
-`tests/empfehlungenAus.spec.ts` und ein Fall in `tests/doppelteProgression.spec.ts`, je im Bau wie die Auslieferung und im Prüfbau. Der übliche Prüfbau überspringt die Auslieferungsfälle; sie brauchen einen eigenen Lauf mit `VITE_PLAN_ADVICE=off`. In den GitHub-Läufen gibt es ihn noch nicht. Drei Bildschirmfälle waren vor der Änderung rot.
+`tests/empfehlungenAus.spec.ts` und ein Fall in `tests/doppelteProgression.spec.ts`, je im Bau wie die Auslieferung und im Prüfbau. Die Bildschirmfälle waren vor der jeweiligen Änderung rot. Im Security Gate baut ein eigener Auftrag («Bau wie die Auslieferung») mit `VITE_PLAN_ADVICE=off` und fährt diese Fälle; auf den Teilzweigen `cloud/*` läuft er wie die übrigen Browserfälle nicht. Er ist im Ablauf eingetragen, aber noch nie auf GitHub gelaufen, und er wird **rot** sein, bis der Vorschlag aus Rückmeldungen umgestellt ist.

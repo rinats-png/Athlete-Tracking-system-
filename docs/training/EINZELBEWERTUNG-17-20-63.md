@@ -1,6 +1,6 @@
 # Einzelbewertung der Methoden 17, 20 und 63
 
-Stand 23. Dezember 2026. Auftrag: Betreiberentscheidung 08, Nr. 10. **Entwurf einer KI, keine fachliche Freigabe.** **Achtung:** Alle drei hängen am Vorschauschalter, und die Auslieferung setzt ihn auf `preview` (`netlify.toml`). Mit dieser Einstellung wären sie nach einer Auslieferung für alle wählbar, auch Nr. 63. Zurückgehalten sind sie nur in einem Bau ohne Vorschau.
+Stand 23. Dezember 2026. Auftrag: Betreiberentscheidung 08, Nr. 10. **Entwurf einer KI, keine fachliche Freigabe.** Bis zum Entscheid des Betreibers sind alle drei im Bau wie die Auslieferung **nicht neu wählbar** (Uhr, Suche, direkte Adresse). Eine laufende Uhr und gespeicherte Einheiten bleiben bedienbar. Im Prüfbau mit `VITE_PLAN_ADVICE=preview` sind sie sichtbar.
 
 Quellen über PubMed gelesen am 23. Dezember 2026: Mao 2022 und Ouergui 2020 im Volltext, Thurlow 2024 nur als Zusammenfassung, Thurlow 2023 am selben Tag erneut als Zusammenfassung (Volltext in der [Quellenprüfung](QUELLENPRUEFUNG-METHODEN.md)).
 
@@ -46,15 +46,16 @@ Zu bedenken: Die freie Intervalluhr ist in jedem Bau offen. Dieselben Zeiten las
 - **Vorgeschlagener Hinweis, falls doch freigegeben:** «Eine Studie mit 36 Jugendlichen, angeleitet und zusätzlich zum Training. Für Erwachsene nicht untersucht. Nur mit sicherer Tritttechnik, unter 18 nur mit Trainer.»
 - **Begründung:** schmalste Grundlage, und die Zielgruppe der Studie ist zugleich die schutzbedürftigste. Eine Fachperson mit Taekwondo-Erfahrung sollte Blockzahl und Aufsicht beurteilen.
 
-## Was für das Zurückhalten von Nr. 63 zu tun wäre
+## Freigabe je Nummer
 
-`methodSelectable` in Uhr, Satzformen und Suche nach `adviceMode()` statt nach `planMode` fragen. Dann sind experimentelle Vorlagen auch in der Auslieferung aus. Kleine Änderung, berührt Dateien der Sitzung Wissenschaft 1; nicht umgesetzt.
+Für den Entscheid, je Zeile ein Ja oder Nein:
 
-## Was für eine Freigabe zu tun wäre
+- **Nr. 17** als einstellbare Uhr mit dem Hinweis oben freigeben? Empfehlung: ja.
+- **Nr. 20** als einstellbare Uhr mit dem Hinweis oben freigeben? Empfehlung: ja.
+- **Nr. 63** als einstellbare Uhr freigeben? Empfehlung: nein, erst nach Prüfung durch eine Fachperson.
 
-1. Entscheid des Betreibers je Nummer.
-2. Klasse in `src/data/clockFormats.ts` ändern; die Vorlage erscheint dann von selbst in jedem Bau.
-3. Hinweistext in acht Sprachen. Die Uhr zeigt heute bei keiner der drei einen Hinweis zu Aufwärmen oder Abbruch.
-4. [METHODENKLASSEN.md](METHODENKLASSEN.md) und die Prüffälle nachführen.
+Umsetzung je Ja, einzeln möglich: in `src/data/clockFormats.ts` bei `steady_60_60`, `sprints_30m` oder `kick_bursts` die Klasse von `experimental` auf `studied` setzen. Dann erscheint nur diese Vorlage in jedem Bau. Dazu gehören der Hinweistext in acht Sprachen (die Uhr zeigt heute bei keiner der drei einen Hinweis zu Aufwärmen oder Abbruch), [METHODENKLASSEN.md](METHODENKLASSEN.md) und die Prüffälle.
+
+Für Nr. 63 passt «untersucht» nach der Einzelbewertung nicht. Sagt der Betreiber trotzdem ja, braucht sie eine Ausnahme statt einer anderen Klasse.
 
 `status` bleibt in jedem Fall `unreviewed`, bis eine Fachperson freigibt.
