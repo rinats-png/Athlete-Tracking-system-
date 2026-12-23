@@ -539,7 +539,18 @@
     "typedValue": "Typed: {{value}}",
     "openElsewhere_one": "“{{day}}” still has {{count}} unsaved entry.",
     "openElsewhere_other": "“{{day}}” still has {{count}} unsaved entries.",
-    "openElsewhereGo": "Go to “{{day}}”"
+    "openElsewhereGo": "Go to “{{day}}”",
+    "lostDeleted": "This test day has been deleted.",
+    "lostChanged": "This test day no longer has this station on this date.",
+    "lostHint": "Still open, none of it is saved:",
+    "lostKeep": "Keep without a test day",
+    "lostGo": "Continue without a test day",
+    "lostOpen": "Open without a test day",
+    "lostDiscard": "Discard entries",
+    "lostDiscardAsk": "Discard the open entries of this test day?",
+    "withoutDay": "Without a test day",
+    "openElsewhereMore_one": "Plus {{count}} more draft.",
+    "openElsewhereMore_other": "Plus {{count}} more drafts."
   },
   "coachDash": {
     "intro": "One row per athlete, sorted by who needs attention. The list should set the work, not the alphabet.",

@@ -74,10 +74,31 @@ export interface DraftMeta {
 export function readMeta(key: string): DraftMeta {
   try {
     claim(key)
+    return peekMeta(key)
+  } catch {
+    return { method: null, variant: {} }
+  }
+}
+
+/** Wie `peekDraft`: nur nachsehen. */
+export function peekMeta(key: string): DraftMeta {
+  try {
     const raw = JSON.parse(sessionStorage.getItem(PREFIX + key + '#meta') ?? '{}') as Partial<DraftMeta> | null
     return { method: typeof raw?.method === 'string' ? raw.method : null, variant: raw?.variant && typeof raw.variant === 'object' ? raw.variant : {} }
   } catch {
     return { method: null, variant: {} }
+  }
+}
+
+/** Alle Schlüssel dieser Station, unter denen Werte liegen (jedes Datum, jeder Testtag). */
+export function draftKeys(slug: string): string[] {
+  try {
+    return Object.keys(sessionStorage)
+      .filter((k) => k.startsWith(`${PREFIX}${slug}|`) && !k.endsWith('#meta'))
+      .map((k) => k.slice(PREFIX.length))
+      .sort()
+  } catch {
+    return []
   }
 }
 
