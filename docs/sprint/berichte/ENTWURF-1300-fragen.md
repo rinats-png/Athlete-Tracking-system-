@@ -21,3 +21,5 @@
 19. Lizenzzeile der Handballstudie 10.1016/j.jsams.2024.11.008 auf der Verlagsseite ansehen: Ist sie frei, sind Werte für Squat Jump und Counter Movement Jump möglich.
 20. Alte Ergebnisse mit unmöglichem Lauftempo oder «0 %» bei 0/0: beim Anzeigen neu ableiten, sonst «nicht berechenbar»; Gespeichertes bleibt unverändert. Empfehlung und vorläufiger Stand.
 21. Alte Gruppenergebnisse ohne Last oder Strecke (18 Tests): sichtbar, aber ohne Vergleich, bis die Angabe nachgetragen ist. Empfehlung und vorläufiger Stand.
+22. Beobachtungswerte (FMS, später Y-Balance): veröffentlichten Median zur Orientierung zeigen, ohne Note, Rang, Farbe? Ändert die heutige Zusage, dass diese Werte nie bewertet werden. Nicht durch den Auftrag vom 23.12. gedeckt (dort nur die 161 Tests).
+23. Tragetest, Schlitten, Treppe, Marsch: Strecke zur Pflichtangabe machen? Empfehlung: ja für neue Messungen, letzter Wert vorbelegt; alte ohne Strecke nur untereinander vergleichen.
