@@ -49,6 +49,8 @@ const mean = (a: number[]) => (a.length ? a.reduce((x, y) => x + y, 0) / a.lengt
 /** Bewegungszeit in Sekunden, sonst Gesamtzeit. */
 export const seconds = (a: StoredActivity): number | null => a.movingS ?? a.elapsedS
 const isRun = (a: StoredActivity) => a.sport === 'run'
+/** Zeit eines Rennens, für VDOT, Prognosen und Bestzeiten: die Gesamtzeit; fehlt sie, die Bewegungszeit. */
+export const raceSeconds = (a: StoredActivity): number | null => a.elapsedS ?? a.movingS
 const isRunOrTrail = (a: StoredActivity) => a.sport === 'run' || a.sport === 'trail'
 const km = (a: StoredActivity) => (a.distanceM ?? 0) / 1000
 
@@ -105,7 +107,7 @@ export function isUnrealisticRun(a: StoredActivity): boolean {
 }
 
 const activityVdot = (a: StoredActivity): number | null => {
-  const s = seconds(a)
+  const s = raceSeconds(a)
   // Unmögliche Läufe (Messfehler) wie beim Import aussortieren.
   const v = isRun(a) && !isImplausible(a) && a.distanceM != null && a.distanceM >= 3000 && s ? vdotOf(a.distanceM, s / 60) : null
   return v != null && v <= VDOT_MAX ? v : null
@@ -154,7 +156,7 @@ export interface RacePrediction {
 }
 
 /** Grundlage beider Enden der Spanne: das jüngste Rennen der letzten 150 Tage, sonst der stärkste Lauf. */
-export function predictions(acts: StoredActivity[], today: string, exponent: number = RIEGEL_EXPONENTS.unknown): { vdot: VdotEvidence; list: RacePrediction[]; baseRaceId: string | null } | null {
+export function predictions(acts: StoredActivity[], today: string, exponent: number = RIEGEL_EXPONENTS.unknown): { vdot: VdotEvidence; list: RacePrediction[]; baseRaceId: string | null; baseTime: { totalS: number | null; movingS: number | null } } | null {
   const best = currentVdot(acts, today)
   if (!best) return null
   const race = raceActivities(acts, today)
@@ -165,11 +167,11 @@ export function predictions(acts: StoredActivity[], today: string, exponent: num
   const list = (Object.keys(RACE_DISTANCES) as RaceKey[]).map((key) => {
     const d = RACE_DISTANCES[key]
     const vt = timeForVdot(vdot.vdot, d)
-    const rt = seconds(base) ? riegel(seconds(base)!, base.distanceM!, d, exponent) : null
+    const rt = raceSeconds(base) ? riegel(raceSeconds(base)!, base.distanceM!, d, exponent) : null
     const both = [vt, rt].filter((x): x is number => x != null)
     return { key, distanceM: d, vdotTime: vt, riegelTime: rt, low: Math.min(...both), high: Math.max(...both) }
   })
-  return { vdot, list, baseRaceId: race?.id ?? null }
+  return { vdot, list, baseRaceId: race?.id ?? null, baseTime: { totalS: base.elapsedS, movingS: base.movingS } }
 }
 
 export type RaceOutlook = 'ambitious' | 'realistic' | 'safe'
@@ -228,6 +230,8 @@ export const NO_HR_FACTOR: Record<StoredActivity['sport'], number> = { strength:
 export interface LoadParams {
   restHr: number
   thresholdHr: number | null
+  /** Ruhepuls nicht aus dem Profil: die Last aus dem Puls ist dann geschätzt. */
+  restHrAssumed?: boolean
 }
 
 /** Last einer Einheit: Stunden · Pulsanteil² · 100; ohne Puls Stunden · Faktor² · 100. */
@@ -236,7 +240,7 @@ export function activityLoad(a: StoredActivity, p: LoadParams): { load: number; 
   const hours = s ? s / 3600 : 0
   if (a.avgHr != null && p.thresholdHr != null && p.thresholdHr > p.restHr) {
     const frac = Math.max(0, (a.avgHr - p.restHr) / (p.thresholdHr - p.restHr))
-    return { load: hours * frac * frac * 100, estimated: false }
+    return { load: hours * frac * frac * 100, estimated: p.restHrAssumed === true }
   }
   const f = NO_HR_FACTOR[a.sport]
   return { load: hours * f * f * 100, estimated: true }
@@ -463,11 +467,12 @@ const QUALITY = /×|\d\s*x\s*\d|schwelle|tempo|intervall|rennen|wettkampf|steige
 const HARD = /×|\d\s*x\s*\d|intervall|schwelle|tempo|threshold|interval|umbral|seuil|fraction|drempel|tærskel|terskel|tröskel/i
 // «Ohne Tempovorgabe», «sans seuil»: was der Name verneint, zählt nicht, auch in Aufzählungen («ohne Tempo und Intervalle»).
 const WORD = String.raw`(?:schwelle|tempo|intervall?|steigerung|threshold|interval|umbral|seuil|fraction|drempel|tærskel|terskel|tröskel)\p{L}*`
+// Nach einem Komma gilt die Verneinung nicht weiter: «Ohne Tempo, Schwelle 20 min» bleibt hart.
 const NEGATED = new RegExp(
-  String.raw`(?<!\p{L})(?:ohne|kein\p{L}*|without|no|sans|sin|zonder|geen|uden|uten|utan|ingen|inga)\s+${WORD}(?:(?:\s*[,/]\s*|\s+(?:und|oder|and|or|et|ni|y|o|en|of|og|och|eller)\s+)${WORD})*`,
+  String.raw`(?<!\p{L})(?:(?:ohne|kein\p{L}*|nicht|without|no|not|sans|pas(?:\s+de)?|sin|zonder|geen|niet|uden|uten|utan|ingen|inga|ikke|inte)\s+|pas\s+d['’]\s*)(?:(?:jede[ns]?|jeglich\p{L}*|any)\s+)?${WORD}(?:(?:\s*/\s*|\s+(?:und|oder|and|or|et|ni|y|o|en|of|og|och|eller)\s+)${WORD})*`,
   'giu',
 )
-const affirmed = (name: string) => name.replace(NEGATED, ' ')
+const affirmed = (name: string) => (name ?? '').replace(NEGATED, ' ')
 export const soundsLikeQuality = (name: string) => QUALITY.test(affirmed(name))
 export const soundsHard = (name: string) => HARD.test(affirmed(name))
 
@@ -609,10 +614,18 @@ export function habit(acts: StoredActivity[], today: string): Habit {
 
 // --- Rekorde, Summen, Schuhe -----------------------------------------------------------
 
+/** `movingOnly`: ohne Gesamtzeit gerechnet. `movingS`: Bewegungszeit, wo sie von der Gesamtzeit abweicht. */
+export interface BestTime {
+  s: number
+  day: string
+  movingOnly: boolean
+  movingS: number | null
+}
+
 export interface Records {
-  best5k: { s: number; day: string } | null
-  best10k: { s: number; day: string } | null
-  bestHalf: { s: number; day: string } | null
+  best5k: BestTime | null
+  best10k: BestTime | null
+  bestHalf: BestTime | null
   longestRunKm: { km: number; day: string } | null
   biggestWeek: { km: number; start: string } | null
   mostElevation: { m: number; day: string; sport: string } | null
@@ -620,16 +633,22 @@ export interface Records {
   bestMonth: { month: string; km: number } | null
 }
 
-function bestOver(acts: StoredActivity[], lo: number, hi: number, norm: number): { s: number; day: string } | null {
-  let best: { s: number; day: string } | null = null
+function bestOver(acts: StoredActivity[], lo: number, hi: number, norm: number): BestTime | null {
+  let best: (BestTime & { exact: number }) | null = null
   for (const a of acts) {
-    const s = seconds(a)
+    const s = raceSeconds(a)
     if (!isRun(a) || a.distanceM == null || !s || a.distanceM < lo || a.distanceM > hi) continue
     // Bis 2 % Überlänge zählt die echte Zeit, darüber wird aufs Normmass umgerechnet.
-    const t = a.distanceM <= norm * 1.02 ? s : (s * norm) / a.distanceM
-    if (best == null || t < best.s) best = { s: Math.round(t), day: a.day }
+    const scaled = (v: number) => (a.distanceM! <= norm * 1.02 ? v : (v * norm) / a.distanceM!)
+    const t = scaled(s)
+    if (best == null || t < best.exact) {
+      const moving = a.elapsedS != null && a.movingS != null && a.movingS !== a.elapsedS ? Math.round(scaled(a.movingS)) : null
+      best = { s: Math.round(t), day: a.day, movingOnly: a.elapsedS == null, movingS: moving, exact: t }
+    }
   }
-  return best
+  if (!best) return null
+  const { exact: _exact, ...out } = best
+  return out
 }
 
 export function records(acts: StoredActivity[], today: string): Records {
@@ -719,7 +738,9 @@ export interface RunMetrics {
   threshold: Threshold | null
   zones: [number, number, number, number] | null
   series: DailySeries | null
+  /** Einheiten mit geschätzter Belastung: ohne Puls oder mit angenommenem Ruhepuls. */
   estimatedLoadCount: number
+  noHrCount: number
   form: { value: number; word: FormWord; fitness: number; fatigue: number } | null
   ramp: number | null
   acuteChronic: number | null
@@ -780,7 +801,8 @@ export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: numbe
     threshold: thr,
     zones: thr ? zoneBounds(thr.hr) : null,
     series,
-    estimatedLoadCount: acts.filter((a) => activityLoad(a, { restHr, thresholdHr: thr?.hr ?? null }).estimated).length,
+    estimatedLoadCount: acts.filter((a) => activityLoad(a, { restHr, thresholdHr: thr?.hr ?? null, restHrAssumed: opts.restHr == null }).estimated).length,
+    noHrCount: acts.filter((a) => activityLoad(a, { restHr, thresholdHr: thr?.hr ?? null }).estimated).length,
     // Unter 28 Tagen Verlauf ist der Startwert die Last selbst: keine Form (eigene Grenze).
     form: series && series.days.length >= FORM_MIN_DAYS && loadGap === 0 && !formOld
       ? { value: series.form[series.form.length - 1], word: formWord(series.form[series.form.length - 1]), fitness: series.fitness[series.fitness.length - 1], fatigue: series.fatigue[series.fatigue.length - 1] }

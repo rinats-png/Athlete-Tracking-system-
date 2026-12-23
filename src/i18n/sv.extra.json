@@ -2750,6 +2750,7 @@
       "tooOld": "Det senaste importerade löppasset är över ett år gammalt; analysen omfattar bara de senaste 365 dagarna.",
       "sourceNote": "Alla värden räknas ut från dina importerade pass på den här enheten.",
       "form": {
+        "estimatedRest": "Utan din egen vilopuls i profilen är belastningen för {{n}} pass med puls en uppskattning (antagen: 50).",
         "title": "Formkurva",
         "sub": "Kondition och trötthet utifrån din belastning",
         "words": {
@@ -2803,6 +2804,8 @@
         "ringsAltNoGoal": "Veckor med minst tre löppass: {{hits}} av {{weeks}}"
       },
       "pred": {
+        "timeTotal": "Beräknat med totaltiden {{total}}; rörelsetiden var {{moving}}.",
+        "timeMoving": "Det här passet saknar totaltid: beräknat med rörelsetiden.",
         "title": "Loppprognos",
         "sub": "Från ditt senaste tävlingslopp de senaste 150 dagarna, annars ditt starkaste lopp: VDOT {{vdot}} ({{km}} km den {{date}})",
         "half": "Halvmaraton",
@@ -2843,6 +2846,8 @@
         "alt": "Löpturer per veckodag"
       },
       "rec": {
+        "movingOnly": "rörelsetid",
+        "movingAlso": "i rörelse {{time}}",
         "title": "Rekord",
         "longest": "Längsta löptur",
         "week": "Största veckan",
@@ -7449,7 +7454,7 @@
     },
     "run_race_riegel": {
       "formula": "t2 = t1 · (d2 / d1)^k; k: män 1,07732, kvinnor 1,08283, män från 40 år 1,05352, utan angivet kön 1,06",
-      "note": "Exponent per grupp från Riegels tabell; kvinnor från 40 år har ingen egen grupp (värdet för kvinnor), utan angivet kön den vanliga approximationen 1,06. Båda ändarna kommer från samma lopp: det senaste tävlingsloppet under de senaste 150 dagarna, annars det starkaste loppet. De 150 dagarna är fastställda av den här appen. Tillsammans med VDOT-tiden ger det ett spann; någon chans i procent finns inte. På maraton hos motionärer ofta minst 10 minuter för snabbt (Vickers & Vertosick 2016).",
+      "note": "Exponent per grupp från Riegels tabell; kvinnor från 40 år har ingen egen grupp (värdet för kvinnor), utan angivet kön den vanliga approximationen 1,06. Båda ändarna kommer från samma lopp: det senaste tävlingsloppet under de senaste 150 dagarna, annars det starkaste loppet. De 150 dagarna är fastställda av den här appen. Tillsammans med VDOT-tiden ger det ett spann; någon chans i procent finns inte. På maraton hos motionärer ofta minst 10 minuter för snabbt (Vickers & Vertosick 2016). Beräkningen använder passets totaltid; saknas den, rörelsetiden.",
       "reference": "Riegel (1981), Athletic Records and Human Endurance, American Scientist 69(3), tabell 1 (återgiven hos Drake 2022, bioRxiv 10.1101/2022.08.31.506028)"
     },
     "run_form_banister": {
@@ -7647,7 +7652,7 @@
     },
     "run_vdot": {
       "formula": "VO2 = −4,60 + 0,182258·v + 0,000104·v² (v i m/min); andel = 0,8 + 0,1894393·e^(−0,012778·t) + 0,2989558·e^(−0,1932605·t); VDOT = VO2 / andel",
-      "note": "Aktuellt VDOT: bästa löppasset på minst 3 km de senaste 150 dagarna, med rörelsetid. Trail är undantaget. Värdet gäller för nivån i det pass det bygger på. Appens fastställanden: från 3 km, 150 dagar, även träningspass. Ett träningspass ger snarare ett för lågt värde, rörelsetid utan pauser snarare ett för högt. KYDON räknar värden över 90 som mätfel och tar inte med dem (egen gräns). Det VDOT som visas kommer från senaste tävlingsloppet de senaste 150 dagarna, utan tävling från det starkaste loppet.",
+      "note": "Aktuellt VDOT: bästa löppasset på minst 3 km de senaste 150 dagarna, med totaltiden; saknas den, med rörelsetiden. Trail är undantaget. Värdet gäller för nivån i det pass det bygger på. Appens fastställanden: från 3 km, 150 dagar, även träningspass. Ett träningspass eller pauser i totaltiden ger snarare ett för lågt värde, rörelsetiden snarare ett för högt. KYDON räknar värden över 90 som mätfel och tar inte med dem (egen gräns). Det VDOT som visas kommer från senaste tävlingsloppet de senaste 150 dagarna, utan tävling från det starkaste loppet.",
       "reference": "Daniels & Gilbert (1979), Oxygen Power; Daniels (2014), Daniels' Running Formula; ekvationerna återgivna i: Drake, Finke & Ferguson (2022), bioRxiv, doi:10.1101/2022.08.31.506028"
     }
   },

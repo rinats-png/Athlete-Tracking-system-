@@ -2750,6 +2750,7 @@
       "tooOld": "Det seneste importerede løb er over et år gammelt; analysen dækker kun de seneste 365 dage.",
       "sourceNote": "Alle værdier beregnes ud fra dine importerede pas på denne enhed.",
       "form": {
+        "estimatedRest": "Uden din egen hvilepuls i profilen er belastningen for {{n}} træninger med puls et skøn (antaget: 50).",
         "title": "Formkurve",
         "sub": "Kondition og træthed ud fra din belastning",
         "words": {
@@ -2803,6 +2804,8 @@
         "ringsAltNoGoal": "Uger med mindst tre løbeture: {{hits}} af {{weeks}}"
       },
       "pred": {
+        "timeTotal": "Beregnet med den samlede tid {{total}}; bevægelsestiden var {{moving}}.",
+        "timeMoving": "Dette løb mangler samlet tid: beregnet med bevægelsestiden.",
         "title": "Løbsprognose",
         "sub": "Fra dit seneste løb i konkurrence inden for 150 dage, ellers dit stærkeste løb: VDOT {{vdot}} ({{km}} km den {{date}})",
         "half": "Halvmaraton",
@@ -2843,6 +2846,8 @@
         "alt": "Ture efter ugedag"
       },
       "rec": {
+        "movingOnly": "bevægelsestid",
+        "movingAlso": "i bevægelse {{time}}",
         "title": "Rekorder",
         "longest": "Længste tur",
         "week": "Største uge",
@@ -7449,7 +7454,7 @@
     },
     "run_race_riegel": {
       "formula": "t2 = t1 · (d2 / d1)^k; k: mænd 1,07732, kvinder 1,08283, mænd fra 40 år 1,05352, uden angivelse af køn 1,06",
-      "note": "Eksponent pr. gruppe fra Riegels tabel; kvinder fra 40 år har ingen egen gruppe (kvindernes værdi), uden angivelse af køn den gængse tilnærmelse 1,06. Begge ender kommer fra det samme løb: det seneste konkurrenceløb inden for 150 dage, ellers det stærkeste løb. De 150 dage er fastsat af denne app. Sammen med VDOT-tiden giver det et interval; en chance i procent findes ikke. Ved maraton hos motionsløbere ofte mindst 10 minutter for hurtigt (Vickers & Vertosick 2016).",
+      "note": "Eksponent pr. gruppe fra Riegels tabel; kvinder fra 40 år har ingen egen gruppe (kvindernes værdi), uden angivelse af køn den gængse tilnærmelse 1,06. Begge ender kommer fra det samme løb: det seneste konkurrenceløb inden for 150 dage, ellers det stærkeste løb. De 150 dage er fastsat af denne app. Sammen med VDOT-tiden giver det et interval; en chance i procent findes ikke. Ved maraton hos motionsløbere ofte mindst 10 minutter for hurtigt (Vickers & Vertosick 2016). Der regnes med løbets samlede tid; mangler den, med bevægelsestiden.",
       "reference": "Riegel (1981), Athletic Records and Human Endurance, American Scientist 69(3), tabel 1 (gengivet hos Drake 2022, bioRxiv 10.1101/2022.08.31.506028)"
     },
     "run_form_banister": {
@@ -7647,7 +7652,7 @@
     },
     "run_vdot": {
       "formula": "VO2 = −4,60 + 0,182258·v + 0,000104·v² (v i m/min); andel = 0,8 + 0,1894393·e^(−0,012778·t) + 0,2989558·e^(−0,1932605·t); VDOT = VO2 / andel",
-      "note": "Aktuel VDOT: bedste løb på mindst 3 km inden for de sidste 150 dage, med bevægelsestid. Trailløb er udeladt. Værdien gælder for niveauet i det løb, den bygger på. Appens fastsættelser: fra 3 km, 150 dage, også træningsløb. Et træningsløb giver snarere en for lav værdi, bevægelsestid uden pauser snarere en for høj. KYDON regner værdier over 90 som målefejl og tæller dem ikke med (egen grænse). Der vises VDOT fra det seneste konkurrenceløb inden for 150 dage, uden konkurrence fra det stærkeste løb.",
+      "note": "Aktuel VDOT: bedste løb på mindst 3 km inden for de sidste 150 dage, med den samlede tid; mangler den, med bevægelsestiden. Trailløb er udeladt. Værdien gælder for niveauet i det løb, den bygger på. Appens fastsættelser: fra 3 km, 150 dage, også træningsløb. Et træningsløb eller pauser i den samlede tid giver snarere en for lav værdi, bevægelsestiden snarere en for høj. KYDON regner værdier over 90 som målefejl og tæller dem ikke med (egen grænse). Der vises VDOT fra det seneste konkurrenceløb inden for 150 dage, uden konkurrence fra det stærkeste løb.",
       "reference": "Daniels & Gilbert (1979), Oxygen Power; Daniels (2014), Daniels' Running Formula; ligningerne gengivet i: Drake, Finke & Ferguson (2022), bioRxiv, doi:10.1101/2022.08.31.506028"
     }
   },

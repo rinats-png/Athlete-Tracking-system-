@@ -2750,6 +2750,7 @@
       "tooOld": "De laatst geïmporteerde loop is meer dan een jaar oud; de analyse omvat alleen de laatste 365 dagen.",
       "sourceNote": "Alle waarden worden berekend uit je geïmporteerde sessies op dit apparaat.",
       "form": {
+        "estimatedRest": "Zonder je eigen rusthartslag in het profiel is de belasting van {{n}} trainingen met hartslag geschat (aangenomen: 50).",
         "title": "Vormcurve",
         "sub": "Fitheid en vermoeidheid uit je belasting",
         "words": {
@@ -2803,6 +2804,8 @@
         "ringsAltNoGoal": "Weken met minstens drie loopjes: {{hits}} van {{weeks}}"
       },
       "pred": {
+        "timeTotal": "Berekend met de totale tijd {{total}}; de bewegingstijd was {{moving}}.",
+        "timeMoving": "Deze loop heeft geen totale tijd: berekend met de bewegingstijd.",
         "title": "Wedstrijdprognose",
         "sub": "Uit je laatste wedstrijd van de afgelopen 150 dagen, anders je sterkste loop: VDOT {{vdot}} ({{km}} km op {{date}})",
         "half": "Halve marathon",
@@ -2843,6 +2846,8 @@
         "alt": "Loopjes per weekdag"
       },
       "rec": {
+        "movingOnly": "bewegingstijd",
+        "movingAlso": "in beweging {{time}}",
         "title": "Records",
         "longest": "Langste loop",
         "week": "Grootste week",
@@ -7449,7 +7454,7 @@
     },
     "run_race_riegel": {
       "formula": "t2 = t1 · (d2 / d1)^k; k: mannen 1,07732, vrouwen 1,08283, mannen vanaf 40 jaar 1,05352, zonder opgegeven geslacht 1,06",
-      "note": "Exponent per groep uit Riegels tabel; vrouwen vanaf 40 jaar hebben geen eigen groep (waarde van de vrouwen), zonder opgegeven geslacht de gebruikelijke benadering 1,06. Beide uiteinden komen uit dezelfde loop: de recentste wedstrijd van de laatste 150 dagen, anders de sterkste loop. De 150 dagen zijn door deze app vastgelegd. Samen met de VDOT-tijd levert dit een marge op; een kans in procenten is er niet. Op de marathon bij recreatieve lopers vaak minstens 10 minuten te snel (Vickers & Vertosick 2016).",
+      "note": "Exponent per groep uit Riegels tabel; vrouwen vanaf 40 jaar hebben geen eigen groep (waarde van de vrouwen), zonder opgegeven geslacht de gebruikelijke benadering 1,06. Beide uiteinden komen uit dezelfde loop: de recentste wedstrijd van de laatste 150 dagen, anders de sterkste loop. De 150 dagen zijn door deze app vastgelegd. Samen met de VDOT-tijd levert dit een marge op; een kans in procenten is er niet. Op de marathon bij recreatieve lopers vaak minstens 10 minuten te snel (Vickers & Vertosick 2016). Gerekend wordt met de totale tijd van de loop; ontbreekt die, met de bewegingstijd.",
       "reference": "Riegel (1981), Athletic Records and Human Endurance, American Scientist 69(3), tabel 1 (weergegeven bij Drake 2022, bioRxiv 10.1101/2022.08.31.506028)"
     },
     "run_form_banister": {
@@ -7647,7 +7652,7 @@
     },
     "run_vdot": {
       "formula": "VO2 = −4,60 + 0,182258·v + 0,000104·v² (v in m/min); aandeel = 0,8 + 0,1894393·e^(−0,012778·t) + 0,2989558·e^(−0,1932605·t); VDOT = VO2 / aandeel",
-      "note": "Actuele VDOT: beste loop vanaf 3 km in de laatste 150 dagen, met bewegingstijd. Trail is uitgesloten. De waarde geldt voor het niveau van de onderliggende loop. Keuzes van deze app: vanaf 3 km, 150 dagen, ook trainingslopen. Een trainingsloop geeft eerder een te lage waarde, bewegingstijd zonder pauzes eerder een te hoge. KYDON ziet waarden boven 90 als meetfout en telt ze niet mee (eigen grens). Getoond wordt de VDOT van de laatste wedstrijd van de afgelopen 150 dagen, zonder wedstrijd die van de sterkste loop.",
+      "note": "Actuele VDOT: beste loop vanaf 3 km in de laatste 150 dagen, met de totale tijd; ontbreekt die, met de bewegingstijd. Trail is uitgesloten. De waarde geldt voor het niveau van de onderliggende loop. Keuzes van deze app: vanaf 3 km, 150 dagen, ook trainingslopen. Een trainingsloop of pauzes in de totale tijd geven eerder een te lage waarde, de bewegingstijd eerder een te hoge. KYDON ziet waarden boven 90 als meetfout en telt ze niet mee (eigen grens). Getoond wordt de VDOT van de laatste wedstrijd van de afgelopen 150 dagen, zonder wedstrijd die van de sterkste loop.",
       "reference": "Daniels & Gilbert (1979), Oxygen Power; Daniels (2014), Daniels' Running Formula; vergelijkingen weergegeven in: Drake, Finke & Ferguson (2022), bioRxiv, doi:10.1101/2022.08.31.506028"
     }
   },

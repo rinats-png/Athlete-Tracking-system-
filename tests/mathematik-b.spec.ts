@@ -1081,7 +1081,7 @@ test.describe('Formelregister gegen Verlaufsrechnungen', () => {
   const entry = (i: number, durationMin: number, rpe = 1, extra: Record<string, unknown> = {}) =>
     ({ day: day(i), sessions: [{ id: `s${i}`, durationMin, rpe }], ...extra }) as never
   const act = (i: number, over: Record<string, unknown> = {}) =>
-    ({ id: `a${i}`, day: day(i), name: 'Lauf', sport: 'run', distanceM: 10000, movingS: 3600, elapsedS: 3600, avgHr: 140, maxHr: 170, elevM: 0, ...over }) as never
+    ({ id: `a${i}`, day: day(i), name: 'Lauf', sport: 'run', distanceM: 10000, movingS: 3600, elapsedS: over.movingS ?? 3600, avgHr: 140, maxHr: 170, elevM: 0, ...over }) as never
   const mean = (x: number[]) => x.reduce((a, b) => a + b, 0) / x.length
 
   test('B-65 Kohlenhydrate und Protein je Tag, Stufen aus Trainingsminuten', () => {

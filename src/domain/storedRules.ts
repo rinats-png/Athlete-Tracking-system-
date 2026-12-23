@@ -37,6 +37,9 @@ const RECHECKED: Record<string, string[]> = {
   brick_bike_run: ['avg_pace_s_per_km'],
   // Mehr als zwei Restwiederholungen sind seit der Feldgrenze unmöglich: keine Gesamtzahl daraus.
   grappling_circuit_5min: ['total_reps'],
+  // Mehr Höhenmeter als Strecke ist nicht möglich: keine Steigung, keine Steigleistung daraus.
+  uphill_run_test: ['vertical_speed_m_per_h', 'grade_percent'],
+  downhill_run_test: ['grade_percent'],
   critical_speed_run: ['critical_speed_m_s', 'd_prime_m', 'cs_see_m'],
   fv_profile_jump: ['f0_n_per_kg', 'v0_m_s', 'pmax_w_per_kg_fv'],
   cooper_12min: ['vo2max_ml_kg_min'],

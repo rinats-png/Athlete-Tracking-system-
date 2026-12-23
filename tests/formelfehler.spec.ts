@@ -12,10 +12,10 @@ import { underCurrentRules } from '../src/domain/storedRules'
 import { powerAtLactateThreshold } from '../src/lib/metrics'
 import { loadSummary } from '../src/domain/load'
 import { incomparableReason, sameProtocol } from '../src/domain/protocolMatch'
-import { soundsHard, soundsLikeQuality } from '../src/domain/runMetrics'
+import { activityLoad, computeRunMetrics, predictions, records, soundsHard, soundsLikeQuality } from '../src/domain/runMetrics'
 import { validateTestInput } from '../src/domain/validation'
 import { deriveMetrics } from '../src/lib/metrics/derive'
-import type { StoredResult } from '../src/lib/store/localStore'
+import type { StoredActivity, StoredResult } from '../src/lib/store/localStore'
 
 type Values = Record<string, number>
 const LANGS = ['de', 'en', 'da', 'es', 'fr', 'nb', 'nl', 'sv']
@@ -190,4 +190,84 @@ test('am Bildschirm: die Begründung steht übersetzt da, nicht als Schlüssel',
   await page.reload({ waitUntil: 'domcontentloaded' })
   await page.goto('/verlauf/werte', { waitUntil: 'domcontentloaded' })
   await expect(page.getByTestId('history-without-value')).toContainText('Flugzeit oder Sprunghöhe fehlt')
+})
+
+const lauf = (movingS: number | null, elapsedS: number | null, over: Partial<StoredActivity> = {}) =>
+  ({ id: 'l1', source: 'strava', startedAt: '2026-12-01T09:00:00.000Z', day: '2026-12-01', hour: 9, sport: 'run', name: 'Stadtlauf', distanceM: 10000, movingS, elapsedS, avgHr: 160, maxHr: 180, elevM: 0, gear: null, calories: null, cadence: null, ...over }) as StoredActivity
+
+test('N12: Prognosen aus einem Rennen rechnen mit der Gesamtzeit', () => {
+  const pred = predictions([lauf(46 * 60, 50 * 60)], '2026-12-01', 1.07732)!
+  expect(pred.list.find((p) => p.key === '10k')!.riegelTime).toBe(3000)
+  expect(pred.list.find((p) => p.key === '5k')!.riegelTime).toBeCloseTo(3000 / 2 ** 1.07732, 0)
+  expect(pred.vdot.vdot).toBeCloseTo(predictions([lauf(null, 3000)], '2026-12-01')!.vdot.vdot, 9)
+  expect(pred.baseTime).toEqual({ totalS: 3000, movingS: 2760 })
+  // Ohne Gesamtzeit die Bewegungszeit, und das ist erkennbar.
+  expect(predictions([lauf(2760, null)], '2026-12-01')!.baseTime).toEqual({ totalS: null, movingS: 2760 })
+  expect(records([lauf(2760, 3000)], '2026-12-01').best10k).toMatchObject({ s: 3000, movingS: 2760, movingOnly: false })
+  expect(records([lauf(2760, null)], '2026-12-01').best10k).toMatchObject({ s: 2760, movingS: null, movingOnly: true })
+  expect(records([lauf(3000, 3000)], '2026-12-01').best10k).toMatchObject({ s: 3000, movingS: null, movingOnly: false })
+})
+
+test('N13: ein angenommener Ruhepuls macht die Belastung geschätzt', () => {
+  const params = { restHr: 50, thresholdHr: 170 }
+  expect(activityLoad(lauf(3600, 3600, { avgHr: 140 }), { ...params, restHrAssumed: true }).estimated).toBe(true)
+  expect(activityLoad(lauf(3600, 3600, { avgHr: 140 }), params).estimated).toBe(false)
+  const acts = [lauf(2760, 3000), lauf(1800, 1800, { id: 'l2', avgHr: null, distanceM: 5000 })]
+  expect(computeRunMetrics(acts)!).toMatchObject({ estimatedLoadCount: 2, noHrCount: 1 })
+  expect(computeRunMetrics(acts, { restHr: 60 })!).toMatchObject({ estimatedLoadCount: 1, noHrCount: 1 })
+})
+
+test('am Bildschirm: Zeitbasis der Prognose und angenommener Ruhepuls stehen dabei', async ({ page }) => {
+  await openGuest(page)
+  // 35 Tage in Folge: erst dann zeigt die Ansicht Form und Belastungshinweis.
+  const tag = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString().slice(0, 10)
+  const laeufe = Array.from({ length: 35 }, (_, n) => lauf(n ? 1800 : 46 * 60, n ? 1800 : 50 * 60, { id: `l${n}`, distanceM: n ? 5000 : 10000, day: tag(n), startedAt: `${tag(n)}T06:00:00.000Z` }))
+  await page.evaluate((a) => {
+    const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    s.athletes[0].activities = a
+    localStorage.setItem('kydon.data.v1', JSON.stringify(s))
+  }, laeufe)
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await page.goto('/analyse/laeufe', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByTestId('pred-time')).toContainText('Gesamtzeit 50:00')
+  await expect(page.getByTestId('pred-time')).toContainText('46:00')
+  await expect(page.getByTestId('runs-records')).toContainText('bewegt 46:00')
+  await expect(page.getByTestId('form-estimated-rest')).toBeVisible()
+})
+
+test('N4 Altwerte: unmögliche Höhenmeter zeigen keine Steigung mehr; Gespeichertes bleibt', () => {
+  const alt = (testSlug: string, values: Record<string, number>, metrics: Record<string, number>) => ({ testSlug, values, metrics, score: values.durationSeconds, bodyWeightKg: 75, ageYears: 30 })
+  const up = underCurrentRules(alt('uphill_run_test', { durationSeconds: 300, distanceM: 200, elevationGainM: 1500 }, { durationSeconds: 300, vertical_speed_m_per_h: 18000, grade_percent: 750 }) as never) as unknown as { metrics: Record<string, number>; formerly?: { metrics: Record<string, number> } }
+  expect(up.metrics).toEqual({ durationSeconds: 300 })
+  expect(up.formerly?.metrics.grade_percent).toBe(750)
+  const down = underCurrentRules(alt('downhill_run_test', { durationSeconds: 300, distanceM: 200, elevationLossM: 1500 }, { durationSeconds: 300, grade_percent: 750 }) as never) as unknown as { metrics: Record<string, number> }
+  expect(down.metrics).toEqual({ durationSeconds: 300 })
+})
+
+test('N7: die angezeigte Zufuhr widerspricht «unter der Spanne» nicht', () => {
+  const f = sessionFueling({ id: 's', durationMin: 120, carbsG: 59.9 } as never, '2026-12-01')
+  expect([f.belowBand, f.carbsPerHour, f.perHourShown]).toEqual([true, 30, 29.9])
+})
+
+test('N9: weitere Verneinungen; eine folgende Angabe nach dem Komma bleibt hart', () => {
+  for (const name of ['Lauf ohne jedes Tempo', 'Pas de seuil', 'Nicht Tempo, locker']) expect([soundsHard(name), soundsLikeQuality(name)], name).toEqual([false, false])
+  for (const name of ['Ohne Tempo, Schwelle 20 min', 'Kein Tempo, Intervalle 6x400', 'Nicht nur Tempo']) expect(soundsHard(name), name).toBe(true)
+})
+
+test('33: ein Plateau auf der Schwelle mit folgendem Anstieg ergibt eine Schwelle', () => {
+  const stufen = (...l: number[]) => l.map((lactateMmolL, i) => ({ powerWatts: 150 + i * 50, lactateMmolL }))
+  expect(powerAtLactateThreshold(stufen(4, 4, 5))).toBe(200)
+  expect(powerAtLactateThreshold(stufen(3, 4, 4, 5))).toBe(200)
+  expect(powerAtLactateThreshold(stufen(4, 4, 4))).toBeNull()
+  expect(powerAtLactateThreshold(stufen(5, 4, 4, 5))).toBeNull()
+})
+
+test('T2 am Bildschirm: die Vorschau nennt die Kraft der schwächeren Seite', async ({ page }) => {
+  await openGuest(page)
+  await page.goto('/tests/eccentric_adductor_strength', { waitUntil: 'domcontentloaded' })
+  const felder = page.locator('#ergebnis-erfassen input[inputmode="decimal"], #ergebnis-erfassen input[inputmode="numeric"], #ergebnis-erfassen input[type="number"]')
+  await expect(felder.first()).toBeVisible()
+  await felder.nth(0).fill('300')
+  await felder.nth(1).fill('280')
+  await expect(page.locator('#ergebnis-erfassen')).toContainText('schwächeren Seite')
 })

@@ -2750,6 +2750,7 @@
       "tooOld": "La dernière course importée date de plus d’un an ; l’analyse ne couvre que les 365 derniers jours.",
       "sourceNote": "Toutes les valeurs sont calculées à partir de tes séances importées, sur cet appareil.",
       "form": {
+        "estimatedRest": "Sans ton pouls au repos dans le profil, la charge de {{n}} séances avec pouls est estimée (supposé : 50).",
         "title": "Courbe de forme",
         "sub": "Fitness et fatigue à partir de ta charge",
         "words": {
@@ -2803,6 +2804,8 @@
         "ringsAltNoGoal": "Semaines avec au moins trois sorties : {{hits}} sur {{weeks}}"
       },
       "pred": {
+        "timeTotal": "Calculé avec le temps total {{total}} ; le temps en mouvement était {{moving}}.",
+        "timeMoving": "Cette course n’a pas de temps total : calculé avec le temps en mouvement.",
         "title": "Prévision de course",
         "sub": "D’après ta dernière course en compétition des 150 derniers jours, sinon ta sortie la plus forte : VDOT {{vdot}} ({{km}} km le {{date}})",
         "half": "Semi-marathon",
@@ -2843,6 +2846,8 @@
         "alt": "Sorties par jour de la semaine"
       },
       "rec": {
+        "movingOnly": "temps en mouvement",
+        "movingAlso": "en mouvement {{time}}",
         "title": "Records",
         "longest": "Plus longue sortie",
         "week": "Plus grosse semaine",
@@ -7449,7 +7454,7 @@
     },
     "run_race_riegel": {
       "formula": "t2 = t1 · (d2 / d1)^k ; k : hommes 1,07732, femmes 1,08283, hommes à partir de 40 ans 1,05352, sexe non renseigné 1,06",
-      "note": "Exposant par groupe tiré du tableau de Riegel ; les femmes à partir de 40 ans n’ont pas de groupe propre (valeur des femmes), sans sexe renseigné on prend l’approximation courante 1,06. Les deux bornes viennent de la même course : la compétition la plus récente des 150 derniers jours, sinon la meilleure course. Les 150 jours sont un choix propre à cette application. Avec le temps VDOT, cela donne une fourchette ; il n’y a pas de probabilité en pourcentage. Sur marathon, chez les coureurs amateurs, souvent au moins 10 minutes trop rapide (Vickers & Vertosick 2016).",
+      "note": "Exposant par groupe tiré du tableau de Riegel ; les femmes à partir de 40 ans n’ont pas de groupe propre (valeur des femmes), sans sexe renseigné on prend l’approximation courante 1,06. Les deux bornes viennent de la même course : la compétition la plus récente des 150 derniers jours, sinon la meilleure course. Les 150 jours sont un choix propre à cette application. Avec le temps VDOT, cela donne une fourchette ; il n’y a pas de probabilité en pourcentage. Sur marathon, chez les coureurs amateurs, souvent au moins 10 minutes trop rapide (Vickers & Vertosick 2016). Le calcul utilise le temps total de la course ; à défaut, le temps en mouvement.",
       "reference": "Riegel (1981), Athletic Records and Human Endurance, American Scientist 69(3), tableau 1 (reproduit dans Drake 2022, bioRxiv 10.1101/2022.08.31.506028)"
     },
     "run_form_banister": {
@@ -7647,7 +7652,7 @@
     },
     "run_vdot": {
       "formula": "VO2 = −4,60 + 0,182258·v + 0,000104·v² (v en m/min) ; fraction = 0,8 + 0,1894393·e^(−0,012778·t) + 0,2989558·e^(−0,1932605·t) ; VDOT = VO2 / fraction",
-      "note": "VDOT actuel : meilleure course d’au moins 3 km des 150 derniers jours, en temps en mouvement. Le trail est exclu. La valeur vaut pour le niveau de la course d’origine. Choix de cette application : à partir de 3 km, 150 jours, courses d’entraînement comprises. Une course d’entraînement donne plutôt une valeur trop basse, le temps en mouvement sans pauses plutôt une valeur trop haute. KYDON considère les valeurs au-dessus de 90 comme des erreurs de mesure et les ignore (limite propre). Le VDOT affiché est celui de la dernière compétition des 150 derniers jours, sans compétition celui de la sortie la plus forte.",
+      "note": "VDOT actuel : meilleure course d’au moins 3 km des 150 derniers jours, en temps total ; à défaut, en temps en mouvement. Le trail est exclu. La valeur vaut pour le niveau de la course d’origine. Choix de cette application : à partir de 3 km, 150 jours, courses d’entraînement comprises. Une course d’entraînement ou des pauses dans le temps total donnent plutôt une valeur trop basse, le temps en mouvement plutôt une valeur trop haute. KYDON considère les valeurs au-dessus de 90 comme des erreurs de mesure et les ignore (limite propre). Le VDOT affiché est celui de la dernière compétition des 150 derniers jours, sans compétition celui de la sortie la plus forte.",
       "reference": "Daniels & Gilbert (1979), Oxygen Power; Daniels (2014), Daniels' Running Formula; équations reprises dans: Drake, Finke & Ferguson (2022), bioRxiv, doi:10.1101/2022.08.31.506028"
     }
   },
