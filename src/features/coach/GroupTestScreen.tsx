@@ -14,7 +14,7 @@ import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { consentStatus, type ConsentStatus } from '@/domain/consent'
 import { useBilling } from '@/features/billing/BillingProvider'
-import { readDraft, readMeta, writeDraft, writeMeta, draftKeyFor } from './groupDraft'
+import { peekDraft, readDraft, readMeta, writeDraft, writeMeta, draftKeyFor } from './groupDraft'
 import { VariantFields } from '@/features/shared/VariantFields'
 import { variantFieldsOf } from '@/domain/testVariants'
 import { LimitNotice } from '@/features/billing/CoachPlanPanel'
@@ -217,6 +217,30 @@ export function GroupTestScreen() {
     setDraft({ key: next, values: moving })
   }
 
+  const switchTestDay = (id: string) => {
+    // Zwischen zwei Testtagen wandert nichts.
+    openDraft(draftKeyFor(slug, day, id))
+    setTestDayId(id)
+    setWritten(null)
+    setAgain(false)
+  }
+
+  // Was in einem anderen Testtag dieses Datums noch ungespeichert liegt, soll nicht für verloren gelten.
+  const elsewhere = dayPlans.flatMap((plan, i) => {
+    if (plan.id === dayPlan?.id) return []
+    const open = new Set(
+      Object.entries(peekDraft(draftKeyFor(slug, day, plan.id))).flatMap(([key, value]) => {
+        const [athleteId, field] = key.split('|')
+        const athlete = plan.athleteIds.includes(athleteId) ? athletes.find((a) => a.id === athleteId && !a.archived) : undefined
+        if (value == null || !athlete) return []
+        // Was genau so schon gesichert ist, ist nicht mehr offen.
+        const saved = savedOnly([athlete], unsavedResults)[0].results.some((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day && r.values[field ?? test?.primaryMetric ?? ''] === value)
+        return saved ? [] : [athleteId]
+      }),
+    ).size
+    return open > 0 ? [{ id: plan.id, count: open, title: plan.title || `${formatDate(`${day}T12:00:00Z`, locale)} (${i + 1})` }] : []
+  })
+
   const save = () => {
     if (!test || implausible || !isDay(day)) return
     const chosen = active.filter((a) => again || !measuredValue.has(a.id))
@@ -318,15 +342,17 @@ export function GroupTestScreen() {
                 <TestDaySelect
                   days={dayPlans}
                   value={dayPlan!.id}
-                  onChange={(id) => {
-                    // Zwischen zwei Testtagen wandert nichts.
-                    openDraft(draftKeyFor(slug, day, id))
-                    setAgain(false)
-                    setTestDayId(id)
-                    setWritten(null)
-                  }}
+                  onChange={switchTestDay}
                 />
               )}
+              {elsewhere.map((other) => (
+                <div key={other.id} role="status" className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-[13px] text-ink-secondary sm:col-span-2">
+                  <span className="min-w-0 [overflow-wrap:anywhere]">{t('group.openElsewhere', { count: other.count, day: other.title })}</span>
+                  <Button variant="outline" size="sm" className="min-h-11 max-w-full whitespace-normal [overflow-wrap:anywhere]" onClick={() => switchTestDay(other.id)}>
+                    {t('group.openElsewhereGo', { day: other.title })}
+                  </Button>
+                </div>
+              ))}
             </div>
             {test && active.length > 0 && (
               <div className="mt-4">

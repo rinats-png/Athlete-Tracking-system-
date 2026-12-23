@@ -541,7 +541,10 @@
     "forRounds_other": "pour {{count}} rounds",
     "againDay_one": "{{count}} personne a déjà une valeur à cette date. Enregistrer comme valeur supplémentaire",
     "againDay_other": "{{count}} personnes ont déjà une valeur à cette date. Enregistrer comme valeurs supplémentaires",
-    "typedValue": "Saisi : {{value}}"
+    "typedValue": "Saisi : {{value}}",
+    "openElsewhere_one": "« {{day}} » contient encore {{count}} saisie non enregistrée.",
+    "openElsewhere_other": "« {{day}} » contient encore {{count}} saisies non enregistrées.",
+    "openElsewhereGo": "Aller à « {{day}} »"
   },
   "coachDash": {
     "intro": "Une ligne par athlète, triée par qui demande de l'attention. C'est la liste qui doit organiser le travail, pas l'alphabet.",

@@ -541,7 +541,10 @@
     "forRounds_other": "for {{count}} runder",
     "againDay_one": "{{count}} person har allerede en værdi denne dag. Gem som ekstra værdi",
     "againDay_other": "{{count}} personer har allerede en værdi denne dag. Gem som ekstra værdier",
-    "typedValue": "Indtastet: {{value}}"
+    "typedValue": "Indtastet: {{value}}",
+    "openElsewhere_one": "I »{{day}}« ligger der stadig {{count}} indtastning, der ikke er gemt.",
+    "openElsewhere_other": "I »{{day}}« ligger der stadig {{count}} indtastninger, der ikke er gemt.",
+    "openElsewhereGo": "Gå til »{{day}}«"
   },
   "coachDash": {
     "intro": "Én række pr. atlet, sorteret efter hvem der kræver opmærksomhed. Listen skal sætte arbejdet, ikke alfabetet.",
