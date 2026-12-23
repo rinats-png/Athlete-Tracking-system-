@@ -4,6 +4,7 @@
  * abgeglichen; `wipeDevice` räumt ihn mit.
  */
 import type { PendingReport } from '@/domain/pendingReport'
+import { mine } from '@/lib/deviceAccount'
 
 const KEY = 'kydon.workout.reports.v1'
 const EVENT = 'kydon:reports'
@@ -20,9 +21,15 @@ export function readPendingReports(): PendingReport[] {
   }
 }
 
+/** Nur die des angemeldeten Kontos: was gezeigt, gefragt und beim Sperren gelesen wird. */
+export const ownPendingReports = (): PendingReport[] => readPendingReports().filter((r) => mine(r.owner))
+
+/** `list` ist immer die ganze Ablage (`readPendingReports`), sonst gingen die anderen Konten verloren. */
 export function writePendingReports(list: PendingReport[]): void {
+  // Höchstens 20 je Konto: eines verdrängt nie die Meldungen eines anderen.
+  const kept = list.filter((r, i) => list.slice(i + 1).filter((x) => x.owner === r.owner).length < 20)
   try {
-    if (list.length) localStorage.setItem(KEY, JSON.stringify(list.slice(-20)))
+    if (kept.length) localStorage.setItem(KEY, JSON.stringify(kept))
     else localStorage.removeItem(KEY)
   } catch {
     /* Ohne Speicher bleibt nur der Hinweis. */

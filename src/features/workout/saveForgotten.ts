@@ -4,6 +4,7 @@ import { forgottenWorkout, reportedFinish, setsOf } from '@/domain/forgottenWork
 import { catalogKeyOf } from '@/domain/catalogKey'
 import { loadExtra } from '@/i18n'
 import { readActiveWorkout, writeActiveWorkout } from '@/lib/activeWorkout'
+import { deviceAccount } from '@/lib/deviceAccount'
 import { newId, type StoredWorkout } from '@/lib/store/localStore'
 import { writeAutoSaved, type AutoSaved } from '@/lib/workoutPrefs'
 import { readPendingReports, writePendingReports } from '@/lib/pendingReports'
@@ -34,6 +35,7 @@ export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWor
   const units: ActiveWorkout[] = fremd ? [cur.parent!, { ...cur, parent: undefined }] : [cur.parent ? { ...cur.parent, lastActiveAt: lastActivity(cur) } : cur]
   let notice: AutoSaved | null = null
   for (const unit of units) {
+    const owner = unit.user ?? cur.user ?? deviceAccount()
     const finish = (unit.data as { finish?: { rpe?: unknown; minutes?: unknown } } | null)?.finish
     const given = (v: unknown, max: number) => (typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= max ? v : undefined)
     const chosen = given(rpe, 10) ?? given(finish?.rpe, 10)
@@ -61,7 +63,7 @@ export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWor
     if (report && !outcome) {
       const { athleteId, block, sessionId, slot, day } = unitPlan(app, unit)
       const { swaps } = unitLog(unit)
-      writePendingReports([...readPendingReports(), { id: newId(), athleteId, sessionId, blockId: block?.id ?? null, slot, day, title: unit.title, ...report, minutes, sets, swaps, workoutId: entry?.id ?? null, ask: block != null }])
+      writePendingReports([...readPendingReports(), { id: newId(), athleteId, owner, sessionId, blockId: block?.id ?? null, slot, day, title: unit.title, ...report, minutes, sets, swaps, workoutId: entry?.id ?? null, ask: block != null }])
       kept = block ? 'ask' : 'gone'
     }
     if (!entry && !kept) continue
@@ -69,5 +71,5 @@ export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWor
     notice = { title: unit.title, minutes: entry?.durationMin ?? 0, sets: sets.length, planned, ...(manual ? { manual: true, rated: entry?.rpe != null } : {}), ...(kept ? { report: kept } : {}), ...(entry ? {} : { body: 'none' as const }) }
   }
   writeActiveWorkout(null)
-  if (notice) writeAutoSaved(notice)
+  if (notice) writeAutoSaved({ ...notice, ...((cur.user ?? deviceAccount()) ? { owner: (cur.user ?? deviceAccount())! } : {}) })
 }

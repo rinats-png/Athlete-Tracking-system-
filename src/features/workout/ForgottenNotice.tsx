@@ -6,7 +6,8 @@ import { reportCompletion, type PendingReport } from '@/domain/pendingReport'
 import { syncAssignedCompletions } from '@/lib/assignSync'
 import { useLocale } from '@/features/shared/useLocale'
 import { formatDate } from '@/lib/format'
-import { onPendingReportsChange, readPendingReports, writePendingReports } from '@/lib/pendingReports'
+import { mine } from '@/lib/deviceAccount'
+import { onPendingReportsChange, ownPendingReports, readPendingReports, writePendingReports } from '@/lib/pendingReports'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { onAutoSavedChange, readAutoSaved, writeAutoSaved, type AutoSaved } from '@/lib/workoutPrefs'
 
@@ -25,7 +26,7 @@ export default function ForgottenNotice() {
   useEffect(() => onAutoSavedChange(() => setV(readAutoSaved())), [])
   return (
     <>
-      {v && <Saved v={v} />}
+      {v && mine(v.owner) && <Saved v={v} />}
       <PendingAsk />
     </>
   )
@@ -51,16 +52,16 @@ function Saved({ v }: { v: AutoSaved }) {
 function PendingAsk() {
   const { t } = useTranslation()
   const locale = useLocale()
-  const { athletes, saveWorkout, addPlanReport } = useAppData()
-  const [list, setList] = useState(readPendingReports)
+  const { athletes, activeAthleteId, saveWorkout, addPlanReport } = useAppData()
+  const [list, setList] = useState(ownPendingReports)
   const [later, setLater] = useState<string[]>([])
-  useEffect(() => onPendingReportsChange(() => setList(readPendingReports())), [])
+  useEffect(() => onPendingReportsChange(() => setList(ownPendingReports())), [])
   const find = (r: PendingReport) => {
     const athlete = athletes.find((a) => a.id === r.athleteId)
     return { athlete, block: athlete?.trainingBlocks.find((b) => b.id === r.blockId && b.sessions.some((s) => s.id === r.sessionId)) }
   }
   // Ohne Planeinheit gibt es nichts zu fragen; die Meldung bleibt und sperrt weiter.
-  const open = list.find((r) => r.ask && !later.includes(r.id) && find(r).block)
+  const open = list.find((r) => r.ask && r.athleteId === activeAthleteId && !later.includes(r.id) && find(r).block)
   if (!open) return null
   const answer = (rpe: number) => {
     const { athlete, block } = find(open)
