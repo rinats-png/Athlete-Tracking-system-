@@ -7,6 +7,9 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 23. Dezember 2026
 
+
+**Betreiberfragen vom 23.12.:** alle 33 entschieden, Stand je Frage in [sprint/BETREIBERFRAGEN-33.md](sprint/BETREIBERFRAGEN-33.md). Nicht erneut vorlegen.
+
 ## Stand 23.12. — Entwicklung und Ziele (`cloud/b-entwicklung`)
 
 Nach jedem Ergebnis: Ziel (Zeiten in Minuten und Sekunden, Stand in der Messvariante, getrennt davon die Aussage gegen die Schwankung), Wiederholungstermin, Verweise auf selbst einstellbares Training (keine Empfehlung) und worauf ein Urteil sich stützt. Nutzt `domain/evaluation.ts` aus `cloud/b-bewertung`. Nicht abgenommen.
@@ -159,7 +162,8 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Einwilligung auf einem Gerät, Widerruf auf einem anderen ohne Netz, Reihenfolge nicht feststellbar: Gebaut wird die vorsichtige Fassung (nichts löschen, nichts senden, einmal nachfragen). Einverstanden? | Betreiber |
 | Auslieferung (`netlify.toml`) bleibt `preview`: Nach Betreiberentscheidung 08 Nr. 10 sind automatische Empfehlungen aus ungeprüften Regeln dort durch einen eigenen Schalter aus ([Wege](training/EMPFEHLUNGSWEGE.md)). Offen: unbeteiligte Gegenprüfung | Entwicklung |
 | Planvorlagen anpassen: Dosis und Auswahl nach Alter und Trainingsjahren sind in der Auslieferung aus; die Vorlage bleibt nutzbar und von Hand zu füllen ([Wege](training/EMPFEHLUNGSWEGE.md)) | Betreiber (zur Kenntnis) |
-| Methoden 17, 20 und 63 ([Einzelbewertung](training/EINZELBEWERTUNG-17-20-63.md), Freigabe je Nummer). In der Auslieferung bis zum Entscheid nicht neu wählbar. Empfehlung: 17 und 20 als einstellbare Uhr mit Hinweis freigeben, 63 bis zur Fachprüfung zurückhalten | Betreiber |
+| Methoden 17 und 20: vom Betreiber entschieden (09, Nr. 13), Hinweis und Startsperre gebaut, aber **noch nicht wählbar**, bis die Sicherheitsprüfung zustimmt ([Einzelbewertung](training/EINZELBEWERTUNG-17-20-63.md)). Offen: Genügt dafür eine KI-Prüfung? 63 bleibt bis zur Fachprüfung zurück | Wissenschaft 1, Betreiber |
+| `max_60_60` (Nr. 18) hat dieselben Zeiten wie 17, verlangt aber «so viel wie möglich», ohne Quelle und ohne Startsperre. Auch absichern? | Wissenschaft 1 |
 | Persönliche Trainingsaussagen ausserhalb der 37 Regeln ([Tabelle](training/EMPFEHLUNGSWEGE.md)): «Lockeres Tempo» in der Auslieferung aus, Wirkungsversprechen bei der «Anforderungslücke» gestrichen. das Wochenziel heisst «Schnitt der letzten vier Wochen». Offen: 70 % am Original bei Daniels prüfen, Rang und «Hebel»-Zahl entfernen (Sitzung Profil, in Arbeit) | Entwicklung |
 | Preistext zur «Anforderungslücke»: «Welche Achse für deine Disziplin am meisten bringt» verspricht eine Wirkung. Vorschlag: «Anforderung deiner Disziplin gegen dein Profil». Ändern? | Betreiber (Preistext) |
 | Technikstufe je Übung (Methode Nr. 14) braucht ein neues Datenfeld. Aufnehmen? | Betreiber |

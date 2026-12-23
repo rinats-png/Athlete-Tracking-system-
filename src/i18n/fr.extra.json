@@ -4977,12 +4977,12 @@
         "combat": "Sports de combat"
       },
       "about": {
-        "steady_60_60": "Tous les intervalles à la même allure. L’étude s’est faite à vélo.",
+        "steady_60_60": "Expérimental, non vérifié par des experts. Étudié chez 12 hommes actifs et en bonne santé, de 18 à 28 ans, à vélo et sous surveillance. Rien n’a été étudié pour les autres. Uniquement à vélo ou sur ergomètre. Pédale d’abord tranquillement environ 10 minutes. Pédale fort, mais de façon à tenir tous les intervalles à la même allure, et continue très doucement pendant la pause. Tu débutes ? Commence avec moins d’intervalles.",
         "max_60_60": "Le plus possible à chaque intervalle. Différent du 60/60 régulier.",
         "four_by_four": "Quatre longs intervalles, trois minutes faciles entre eux. Ces durées figurent dans des études.",
         "sit_30_240": "Quatre sprints avec longues pauses. Très dur, bien s’échauffer avant. Ces durées figurent dans des études.",
         "blocks_30_15": "Effort court, pause plus courte. 30/15 et trois minutes entre les blocs figurent dans des études. Les rounds et les blocs sont nos valeurs de départ.",
-        "sprints_30m": "Touche après chaque sprint, puis la pause démarre. La durée maximale par sprint est notre valeur de départ.",
+        "sprints_30m": "Expérimental, non vérifié par des experts. Étudié presque uniquement chez des sportifs entraînés de sports collectifs. Rien n’a été étudié pour les personnes non entraînées. Seulement si tu t’entraînes déjà au sprint. Échauffe-toi d’abord à fond, avec plusieurs courses de plus en plus rapides. Sol plat et adhérent, avec plus de 10 mètres pour ralentir après l’arrivée. Pars en alternance de chaque côté. Pose le téléphone ou laisse quelqu’un toucher l’écran : touche après chaque sprint, puis la pause démarre. Tu peux la prolonger. La durée maximale par sprint est notre valeur de départ.",
         "for_time": "Le chrono tourne jusqu’à ce que tous les tours soient cochés.",
         "ladder": "Un exercice, les répétitions montent puis redescendent.",
         "box_bursts": "Cinq secondes de frappes rapides au sac, quinze secondes tranquilles.",
@@ -5056,7 +5056,23 @@
       "tapRun": "Course terminée",
       "runMetres": "Distance de course par tour (m)",
       "openWork": "L’effort se termine par une touche (sprint)",
-      "sprintMetres": "Distance par sprint (m)"
+      "sprintMetres": "Distance par sprint (m)",
+      "guard": {
+        "alsoPain": "Arrête aussi immédiatement en cas de vertiges ou de douleur.",
+        "notToday": "Pas en cas de fièvre, d’infection ou de symptômes. En cas de maladie cardiaque, de grossesse ou d’interdiction médicale de sport, demande d’abord un avis médical. Tout cela vaut pour la personne qui s’entraîne ; KYDON ne vérifie que le profil choisi.",
+        "ask": "As-tu eu des douleurs ou des symptômes ces 14 derniers jours ? Sans ton consentement aux données de santé, KYDON ne le sait pas. Ta réponse n’est pas enregistrée.",
+        "confirm": {
+          "steady": "Je me suis échauffé·e et je n’ai ni douleur ni symptôme.",
+          "sprint": "Je me suis échauffé·e, je n’ai ni douleur ni symptôme et je m’entraîne régulièrement au sprint."
+        },
+        "block": {
+          "birthDate": "Ce modèle ne démarre que si ton profil indique un âge d’au moins 18 ans. Indique ta date de naissance. Règle KYDON, non vérifiée scientifiquement.",
+          "minor": "Ce modèle n’est disponible qu’à partir de 18 ans. Règle KYDON, non vérifiée scientifiquement.",
+          "pain": "Bloqué : il y a eu des douleurs ou des symptômes ces 14 derniers jours. Règle KYDON, non vérifiée scientifiquement. Même après, KYDON ne dit pas si tu peux reprendre l’effort.",
+          "ask": "Réponds d’abord à la question.",
+          "confirm": "Confirme d’abord, puis tu peux démarrer."
+        }
+      }
     },
     "punch": {
       "enable": "Compter les coups (micro, aperçu)",
@@ -7265,7 +7281,7 @@
       "studied": "Cette forme figure dans au moins une étude que nous avons lue. Cela ne dit pas si elle est efficace.",
       "practice": "Une méthode issue du sport ou d’un règlement, ou notre propre composition ; l’origine indique alors « notre valeur de départ ». Cela ne dit pas qu’elle est efficace.",
       "configurable": "Un outil neutre avec des valeurs de départ. L’application n’impose aucune méthode, tu règles tout toi-même.",
-      "experimental": "Un modèle tiré d’une étude, non vérifié par des experts. L’exploitant le retient donc jusqu’à sa vérification."
+      "experimental": "Un modèle tiré d’une étude, non vérifié par des experts. L’exploitant décide pour chacun si tu peux le choisir toi-même."
     },
     "origin": {
       "study": "issus de la source",

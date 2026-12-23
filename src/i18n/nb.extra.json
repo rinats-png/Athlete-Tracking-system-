@@ -4977,12 +4977,12 @@
         "combat": "Kampsport"
       },
       "about": {
-        "steady_60_60": "Alle runder i samme tempo. Studien var på sykkel.",
+        "steady_60_60": "Eksperimentell, ikke faglig vurdert. Undersøkt hos 12 friske, aktive menn på 18 til 28 år, på sykkel og under tilsyn. Det er ikke undersøkt for andre. Bare på sykkel eller ergometer. Sykle først rolig i omtrent 10 minutter. Sykle hardt, men slik at du klarer alle runder likt, og sykle helt lett videre i pausen. Nytt for deg? Begynn med færre runder.",
         "max_60_60": "Så mye som mulig hver runde. Ikke det samme som 60/60 jevnt.",
         "four_by_four": "Fire lange intervaller med tre rolige minutter mellom. Disse tidene forekommer i studier.",
         "sit_30_240": "Fire sprinter med lange pauser. Veldig hardt, varm godt opp først. Disse tidene forekommer i studier.",
         "blocks_30_15": "Kort drag, kortere pause. 30/15 og tre minutter mellom blokkene forekommer i studier. Runder og blokker er vår startverdi.",
-        "sprints_30m": "Trykk etter hver sprint, så starter pausen. Lengste tid per sprint er vår startverdi.",
+        "sprints_30m": "Eksperimentell, ikke faglig vurdert. Nesten bare undersøkt hos trente lagidrettsutøvere. Det er ikke undersøkt for utrente. Bare hvis du allerede trener sprint. Varm først grundig opp, med flere løp som blir raskere. Jevnt underlag med godt feste og mer enn 10 meter til å bremse etter mål. Start vekselvis fra hver side. Legg fra deg telefonen, eller la noen andre trykke: Trykk etter hver sprint, så starter pausen. Du kan forlenge den. Lengste tid per sprint er vår startverdi.",
         "for_time": "Klokken teller opp til alle runder er trykket av.",
         "ladder": "Én øvelse, repetisjonene øker og synker igjen.",
         "box_bursts": "Fem sekunder raske slag på sekken, femten sekunder rolig.",
@@ -5056,7 +5056,23 @@
       "tapRun": "Løp ferdig",
       "runMetres": "Løpsdistanse per runde (m)",
       "openWork": "Arbeidet avsluttes med et trykk (sprint)",
-      "sprintMetres": "Distanse per sprint (m)"
+      "sprintMetres": "Distanse per sprint (m)",
+      "guard": {
+        "alsoPain": "Stopp også straks ved svimmelhet eller smerter.",
+        "notToday": "Ikke ved feber, infeksjon eller plager. Ved hjertesykdom, graviditet eller legens treningsforbud må det avklares med lege først. Alt her gjelder den som trener; KYDON sjekker bare den valgte profilen.",
+        "ask": "Har du hatt plager de siste 14 dagene? Uten ditt samtykke til helseopplysninger vet ikke KYDON det. Svaret ditt lagres ikke.",
+        "confirm": {
+          "steady": "Jeg er varmet opp og har ingen plager.",
+          "sprint": "Jeg er varmet opp, har ingen plager og trener sprint regelmessig."
+        },
+        "block": {
+          "birthDate": "Malen starter bare hvis profilen din viser en alder på minst 18 år. Oppgi fødselsdatoen din. KYDON-regel, ikke vitenskapelig vurdert.",
+          "minor": "Malen finnes først fra 18 år. KYDON-regel, ikke vitenskapelig vurdert.",
+          "pain": "Sperret: Det har vært plager de siste 14 dagene. KYDON-regel, ikke vitenskapelig vurdert. Heller ikke etterpå sier KYDON om du tåler belastning igjen.",
+          "ask": "Svar først på spørsmålet.",
+          "confirm": "Bekreft først, så kan du starte."
+        }
+      }
     },
     "punch": {
       "enable": "Tell slag (mikrofon, forhåndsvisning)",
@@ -7265,7 +7281,7 @@
       "studied": "Denne formen forekommer i minst én studie vi har lest. Det sier ingenting om hvorvidt den virker.",
       "practice": "En metode fra idretten eller et regelverk, eller vår egen sammensetning; da står det «vår startverdi» ved opprinnelsen. Dermed er det ikke sagt at den virker.",
       "configurable": "Et nøytralt verktøy med startverdier. Appen foreskriver ingen metode, du stiller inn alt selv.",
-      "experimental": "En mal etter en studie, ikke faglig vurdert. Derfor holder operatøren den tilbake til den er vurdert."
+      "experimental": "En mal etter en studie, ikke faglig vurdert. Operatøren avgjør for hver enkelt om du selv kan velge den."
     },
     "origin": {
       "study": "fra kilden",

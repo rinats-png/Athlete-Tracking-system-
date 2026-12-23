@@ -4977,12 +4977,12 @@
         "combat": "Kampsport"
       },
       "about": {
-        "steady_60_60": "Alle runder i samme tempo. Studiet var på cykel.",
+        "steady_60_60": "Eksperimentel, ikke fagligt gennemgået. Undersøgt hos 12 raske, aktive mænd på 18 til 28 år, på cykel og under opsyn. Det er ikke undersøgt for andre. Kun på cykel eller ergometer. Kør først roligt i cirka 10 minutter. Kør hårdt, men så du kan holde alle runder ens, og kør helt let videre i pausen. Nyt for dig? Begynd med færre runder.",
         "max_60_60": "Så meget som muligt i hver runde. Ikke det samme som 60/60 jævnt.",
         "four_by_four": "Fire lange intervaller med tre rolige minutter imellem. Disse tider forekommer i studier.",
         "sit_30_240": "Fire sprinter med lange pauser. Meget hårdt, varm godt op først. Disse tider forekommer i studier.",
         "blocks_30_15": "Kort arbejde, kortere pause. 30/15 og tre minutter mellem blokkene forekommer i studier. Runder og blokke er vores startværdi.",
-        "sprints_30m": "Tryk efter hver sprint, så går pausen i gang. Den længste tid pr. sprint er vores startværdi.",
+        "sprints_30m": "Eksperimentel, ikke fagligt gennemgået. Næsten kun undersøgt hos trænede holdsportsudøvere. Det er ikke undersøgt for utrænede. Kun hvis du allerede træner sprint. Varm først grundigt op med flere løb, der bliver hurtigere. Jævnt underlag med godt greb og mere end 10 meter til at løbe af efter målet. Start skiftevis fra hver ende. Læg telefonen fra dig, eller lad en anden trykke: Tryk efter hver sprint, så går pausen i gang. Du kan forlænge den. Den længste tid pr. sprint er vores startværdi.",
         "for_time": "Uret tæller op, til alle runder er trykket af.",
         "ladder": "Én øvelse, gentagelserne stiger og falder igen.",
         "box_bursts": "Fem sekunders hurtige slag på sækken, femten sekunder roligt.",
@@ -5056,7 +5056,23 @@
       "tapRun": "Løb færdigt",
       "runMetres": "Løbedistance pr. runde (m)",
       "openWork": "Arbejdet slutter med et tryk (sprint)",
-      "sprintMetres": "Distance pr. sprint (m)"
+      "sprintMetres": "Distance pr. sprint (m)",
+      "guard": {
+        "alsoPain": "Stop også straks ved svimmelhed eller smerter.",
+        "notToday": "Ikke ved feber, infektion eller gener. Ved hjertesygdom, graviditet eller lægeligt sportsforbud skal du først tale med en læge. Alt her gælder for den, der træner; KYDON tjekker kun den valgte profil.",
+        "ask": "Har du haft gener inden for de seneste 14 dage? Uden dit samtykke til helbredsoplysninger ved KYDON det ikke. Dit svar gemmes ikke.",
+        "confirm": {
+          "steady": "Jeg er varmet op og har ingen gener.",
+          "sprint": "Jeg er varmet op, har ingen gener og træner sprint regelmæssigt."
+        },
+        "block": {
+          "birthDate": "Skabelonen starter kun, hvis din profil viser en alder på mindst 18 år. Angiv din fødselsdato. KYDON-regel, ikke videnskabeligt efterprøvet.",
+          "minor": "Skabelonen findes først fra 18 år. KYDON-regel, ikke videnskabeligt efterprøvet.",
+          "pain": "Spærret: Der har været gener inden for de seneste 14 dage. KYDON-regel, ikke videnskabeligt efterprøvet. Heller ikke bagefter siger KYDON, om du kan belastes igen.",
+          "ask": "Svar først på spørgsmålet.",
+          "confirm": "Bekræft først, så kan du starte."
+        }
+      }
     },
     "punch": {
       "enable": "Tæl slag (mikrofon, forhåndsvisning)",
@@ -7265,7 +7281,7 @@
       "studied": "Denne form forekommer i mindst ét studie, vi har læst. Det siger intet om, hvorvidt den virker.",
       "practice": "En metode fra sporten eller et regelsæt, eller vores egen sammensætning; så står der “vores startværdi” ved oprindelsen. Dermed er det ikke sagt, at den virker.",
       "configurable": "Et neutralt værktøj med startværdier. Appen foreskriver ingen metode, du indstiller alt selv.",
-      "experimental": "En skabelon efter et studie, ikke fagligt gennemgået. Derfor holder operatøren den tilbage, indtil den er gennemgået."
+      "experimental": "En skabelon efter et studie, ikke fagligt gennemgået. Operatøren afgør for hver enkelt, om du selv kan vælge den."
     },
     "origin": {
       "study": "fra kilden",

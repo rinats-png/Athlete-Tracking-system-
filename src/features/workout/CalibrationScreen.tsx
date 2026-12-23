@@ -419,6 +419,7 @@ export function CalibrationScreen() {
       </div>
     )
 
+  // Ergebnis- und Wiederholungsfeld rollen in sich: quer ist der Schirm flacher als sie, «Speichern» wäre sonst unerreichbar.
   return (
     <div role="dialog" aria-modal="true" aria-label={t('calib.title')} data-testid="calib-camera" className="scope-dark fixed inset-0 z-[60] flex flex-col text-ink">
       <video ref={video} playsInline muted className={`absolute inset-0 size-full object-cover brightness-[.65] saturate-50 ${config.facing === 'user' ? '-scale-x-100' : ''}`} />
@@ -457,7 +458,7 @@ export function CalibrationScreen() {
         </div>
       )}
       {stage === 'reps' && refEx && (
-        <div className="relative mt-auto px-3 pb-[max(1rem,env(safe-area-inset-bottom))]" data-testid="calib-reps">
+        <div className="relative mt-auto min-h-0 overflow-y-auto px-3 pb-[max(1rem,env(safe-area-inset-bottom))]" data-testid="calib-reps">
           <div className="rounded-[var(--radius-card)] border border-glass-border bg-[var(--k-cover)] px-4 pt-4 pb-3 shadow-[inset_0_1px_0_var(--glass-edge)]">
             <p className="text-[20px] font-semibold">{t('calib.ref.repsTitle', { name: refEx.name, min: L.minReps, max: L.maxReps })}</p>
             <p className="mt-1 text-[14px] text-ink-secondary">{t('calib.ref.repsHint')}</p>
@@ -475,7 +476,7 @@ export function CalibrationScreen() {
         </div>
       )}
       {stage === 'done' && record && (
-        <div className="relative mt-auto px-3 pb-[max(1rem,env(safe-area-inset-bottom))]" data-testid="calib-done">
+        <div className="relative mt-auto min-h-0 overflow-y-auto px-3 pb-[max(1rem,env(safe-area-inset-bottom))]" data-testid="calib-done">
           <div className="rounded-[var(--radius-card)] border border-glass-border bg-[var(--k-cover)] px-4 pt-4 pb-3 shadow-[inset_0_1px_0_var(--glass-edge)]">
             <p className="flex items-center gap-2 text-[20px] font-semibold"><Check size={20} className="text-accent-text" aria-hidden />{t('calib.doneTitle')}</p>
             <p className="mt-1 text-[15px]">{t('calib.quality', { quality: pct(record.quality) })}</p>

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { openGuest, EXPERIMENTAL_ON } from './helpers'
+import { openGuest, EXPERIMENTAL_ON, querBlickDannHochkant, uhrBestaetigen, erwachsen } from './helpers'
 
 /**
  * Uhr- und Satzformate aus dem Paket Trainingsmethoden, je Methode einmal von
@@ -41,6 +41,7 @@ for (const [name, preset, fight] of CLOCKS) {
   test(`${name}: gestartet, beendet, im Tagebuch`, async ({ page }) => {
     test.skip(!EXPERIMENTAL_ON && HIDDEN.includes(preset), 'Vorlage nur im Vorschaubau, siehe regel11Schalter')
     await openGuest(page)
+    await erwachsen(page)
     await page.goto('/plan/uhr')
     const button = page.getByTestId(`clock-preset-${preset}`)
     if (!(await button.isVisible())) await page.getByTestId('clock-more').click()
@@ -51,7 +52,10 @@ for (const [name, preset, fight] of CLOCKS) {
       await page.getByTestId('clock-side-alternate').click()
       await page.getByTestId('clock-count-actions').check()
     }
+    await uhrBestaetigen(page)
     await page.getByTestId('clock-start').click()
+    await expect(page.getByTestId('clock-run')).toBeVisible()
+    await querBlickDannHochkant(page, ['clock-pause'])
     await page.getByTestId('clock-skip').click() // Vorlauf
     await expect(page.getByTestId('clock-run')).toHaveAttribute('data-phase', 'work')
     if (fight) for (let i = 0; i < 2; i++) await page.getByTestId('clock-action').click()
