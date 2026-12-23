@@ -14,8 +14,6 @@ type Sub = { id: string; status: string; customer: string; metadata: { user_id: 
 type Row = { status: string; stripe_subscription_id: string | null; stripe_customer_id: string | null }
 
 const sub = (id: string, status: string, user = 'u1'): Sub => ({ id, status, customer: 'cus_1', metadata: { user_id: user, product: 'athlete_plus', app: 'kydon' } })
-/** Im selben Stripe-Konto, aber nicht von uns: keine Kennzeichnung, fremder Preis. */
-const foreign = (id: string): Sub => ({ id, status: 'active', customer: 'cus_1', metadata: { user_id: 'u1', product: 'athlete_plus' }, items: { data: [{ price: { id: 'price_fremd' } }] } })
 const row = (id: string | null, status: string): Row => ({ status, stripe_subscription_id: id, stripe_customer_id: 'cus_1' })
 
 async function load(name: string, params: string[]) {
