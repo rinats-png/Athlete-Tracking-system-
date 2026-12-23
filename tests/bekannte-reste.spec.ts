@@ -1,0 +1,105 @@
+import { expect, test } from '@playwright/test'
+import { Geraet, KernServer } from './syncKern'
+import { USER, filledStore } from './syncServer'
+
+/**
+ * Bekannte Reste von Stufe 1 (docs/sync/RESTE-STUFE1.md): Lagen, in denen heute etwas still verloren geht. Jeder Fall
+ * ist die kürzeste gefundene Abfolge aus `sync-zufall`. `test.fail`: Er wird rot, sobald die Regel gilt; dann fällt die
+ * Markierung weg. Gemeinsam ist allen: Zwei Geräte legen denselben Tag an, bevor sie voneinander wissen, und dazu
+ * kommt eine verlorene Antwort oder ein Abbruch. Gegen den nachgebauten Server: keine Abnahme.
+ */
+const DAY = '2026-12-05'
+const NOW = `${DAY}T08:00:00.000Z`
+const tag = (id: string, weightKg: number) => ({ id, day: DAY, weightKg, sleepHours: null, sleepQuality: null, energy: null, stress: null, soreness: null, steps: null, adherence: null, sessions: [], note: '', createdAt: NOW, updatedAt: NOW })
+type Wahl = 'mine' | 'theirs'
+
+class Lage {
+  readonly gefragt = new Set<number>()
+  private constructor(readonly server: KernServer, readonly g: [Geraet, Geraet]) {}
+  /** Zwei Geräte eines Kontos auf demselben Stand; danach trägt jedes ohne Netz denselben Tag ein. */
+  static async neu(a: number, b: number): Promise<Lage> {
+    const server = new KernServer()
+    server.consentOf(USER, true)
+    const erstes = await Geraet.neu(server, filledStore())
+    await erstes.sync()
+    const zweites = await Geraet.neu(server)
+    await zweites.sync()
+    const lage = new Lage(server, [erstes, zweites])
+    for (const [i, kg] of [[0, a], [1, b]] as const) lage.g[i].edit('athlete-1', (x) => ({ diary: [...x.diary, tag(`d-${i}`, kg)] }) as never)
+    return lage
+  }
+  /** `i` hat gelesen und will schreiben; genau dann gleicht das andere Gerät vollständig ab. */
+  async zugleich(i: 0 | 1) {
+    let einmal = true
+    this.g[i].vor = async (method, url) => {
+      if (method === 'GET' || !url.includes('push_series') || !einmal) return
+      einmal = false
+      await this.g[1 - i].sync()
+    }
+    await this.g[i].sync()
+    this.g[i].vor = null
+    expect(einmal, 'der Augenblick wurde getroffen').toBe(false)
+  }
+  /** Das nächste Schreiben kommt an, die Antwort nicht: Netz weg (`lost`) oder App geschlossen (`stopAfter`). */
+  async ohneAntwort(i: 0 | 1, wie: 'lost' | 'stopAfter') {
+    let einmal = true
+    this.g[i].plan = (_n, _method, url) => (url.includes('push_series') && einmal ? ((einmal = false), wie) : undefined)
+    const lauf = this.g[i].sync()
+    if (wie === 'lost') await lauf
+    else await expect.poll(() => einmal).toBe(false).then(() => new Promise((r) => setTimeout(r, 20)))
+    this.g[i].plan = null
+    expect(einmal, 'die Anfrage kam vor').toBe(false)
+    if (wie === 'stopAfter') this.g[i] = await this.g[i].neuGeladen()
+  }
+  /** Beide gleichen ab, bis Ruhe ist; jede Frage wird mit `wahl` beantwortet. */
+  async bisRuhe(wahl: Wahl) {
+    for (let runde = 0; runde < 8; runde++)
+      for (const g of this.g) {
+        await g.sync()
+        for (const c of g.conflicts) {
+          for (const kg of [this.kg(g), (c.theirs as { weightKg?: number | null } | undefined)?.weightKg]) if (typeof kg === 'number') this.gefragt.add(kg)
+          await g.decide(c, wahl)
+        }
+      }
+    expect(this.g.map((g) => g.conflicts.length), 'keine Frage offen').toEqual([0, 0])
+  }
+  kg = (g: Geraet) => g.athlete('athlete-1')!.diary.find((e) => e.day === DAY)?.weightKg ?? null
+  get konto() {
+    return this.server.series.filter((r) => r.kind === 'diary' && !r.deleted_at && (r.payload as { day: string }).day === DAY).map((r) => (r.payload as { weightKg: number | null }).weightKg)
+  }
+  /** Was niemand mehr sieht und niemandem in einer Frage gezeigt wurde. */
+  still(...getippt: number[]) {
+    const da = new Set([...this.konto, ...this.g.map(this.kg), ...this.gefragt])
+    return getippt.filter((kg) => !da.has(kg))
+  }
+}
+
+for (const wahl of ['mine', 'theirs'] as const) {
+  test(`derselbe Tag zugleich, danach geht eine Antwort verloren (${wahl === 'mine' ? 'hier' : 'dort'}): kein Wert verschwindet still`, async () => {
+    test.fail()
+    const lage = await Lage.neu(71, 72)
+    await lage.zugleich(0)
+    await lage.ohneAntwort(1, 'lost')
+    await lage.bisRuhe(wahl)
+    expect(lage.still(71, 72), `Konto ${JSON.stringify(lage.konto)}, Geräte ${JSON.stringify(lage.g.map(lage.kg))}, gefragt ${[...lage.gefragt]}`).toEqual([])
+    expect(lage.konto.filter((kg) => kg != null), 'niemand hat gelöscht: ein Wert steht im Konto').toHaveLength(1)
+  })
+
+  test(`derselbe Tag zugleich, danach schliesst jemand die App vor der Antwort (${wahl === 'mine' ? 'hier' : 'dort'}): kein Wert verschwindet still`, async () => {
+    test.fail()
+    const lage = await Lage.neu(72, 71)
+    await lage.zugleich(1)
+    await lage.ohneAntwort(1, 'stopAfter')
+    await lage.bisRuhe(wahl)
+    expect(lage.still(71, 72), `Konto ${JSON.stringify(lage.konto)}, Geräte ${JSON.stringify(lage.g.map(lage.kg))}, gefragt ${[...lage.gefragt]}`).toEqual([])
+    expect(lage.konto.filter((kg) => kg != null), 'niemand hat gelöscht: ein Wert steht im Konto').toHaveLength(1)
+  })
+}
+
+test('Gegenprobe: derselbe Tag zugleich, ohne Störung: beide Werte kommen in die Frage', async () => {
+  const lage = await Lage.neu(71, 72)
+  await lage.zugleich(0)
+  await lage.bisRuhe('mine')
+  expect(lage.still(71, 72)).toEqual([])
+  expect(lage.konto.filter((kg) => kg != null)).toHaveLength(1)
+})

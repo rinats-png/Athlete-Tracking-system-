@@ -78,7 +78,7 @@ export function AppShell() {
   usePageTracking(pathname)
   const { mode, storageBlocked, overtaken, role, loadReport, foreign, gone, screenOpened, activeAthleteId } = useAppData()
   useEffect(screenOpened, [pathname, screenOpened])
-  const screen = useScreenKey(pathname, role, activeAthleteId, gone.yielded?.from ?? null)
+  const screen = useScreenKey(pathname, role, activeAthleteId, gone.yielded?.from ?? null, gone.renamed)
   const someoneGone = useGoneNotice()
   const workout = useActiveWorkout()
   useForgottenWorkout()

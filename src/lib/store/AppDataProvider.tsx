@@ -91,7 +91,7 @@ import { dropUnsent, forgetUnsent, setAside } from './unsent'
 import { handOverActiveWorkout, readActiveWorkout, workoutPerson, writeActiveWorkout } from '@/lib/activeWorkout'
 import { dropReports, followRenamedAthletes, forgetReports, handOverReports, moveReports } from '@/lib/pendingReports'
 import { loadKeep, useForeignStore, withoutPrivate, type Foreign, type Refused } from './foreignStore'
-import { NOBODY, aimedStore, begunFor, decided, departed, handedBack, heirOf, shownStore, splitGone, withPerson, type Gone } from '@/domain/goneAthletes'
+import { NOBODY, aimedStore, begunFor, decided, departed, handedBack, heirOf, ownValues, shownStore, splitGone, withIds, withPerson, type Gone } from '@/domain/goneAthletes'
 import { recallGone, rememberGone } from './goneMemory'
 import type { SyncTarget } from '@/lib/supabase/sync'
 import { markEntriesGone, mergeHealth, type IncomingHealth } from '@/lib/health/sync'
@@ -589,17 +589,22 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
     goneRef.current = next
     setGoneState(next)
   }, [mode])
-  useEffect(() => {
-    if (goneRef.current.people.length > 0) void loadKeep().catch(() => undefined)
-  }, [])
-  /** Der leere Platzhalter ist jemandem gewichen: die laufende Einheit ist ihre, oder es ist noch offen, wem sie gehört. */
+  /**
+   * Die laufende Einheit zieht mit: Ist der leere Platzhalter jemandem gewichen, ist sie ihre, oder es ist noch offen, wem
+   * sie gehört. Und mit der Person, der der Abgleich eine neue Kennung gab. Die gemerkten Meldungen ebenso, sobald klar ist, zu wem.
+   */
   const followPlaceholder = useCallback(() => {
-    const { yielded } = goneRef.current
-    if (yielded?.to) moveReports(new Map([[yielded.from, yielded.to]]))
-    const run = yielded ? readActiveWorkout() : null
-    const next = run && claimedWorkout(run, yielded!.from, yielded!.to)
+    const { yielded, renamed } = goneRef.current
+    const moves: [string, string | null][] = [...(yielded ? [[yielded.from, yielded.to] as [string, string | null]] : []), ...Object.entries(renamed)]
+    for (const [from, to] of moves) if (to) moveReports(new Map([[from, to]]))
+    const run = moves.length > 0 ? readActiveWorkout() : null
+    const next = run && moves.reduce((w, [from, to]) => claimedWorkout(w, from, to), run)
     if (next !== run) writeActiveWorkout(next)
   }, [])
+  useEffect(() => {
+    if (goneRef.current.people.length > 0) void loadKeep().catch(() => undefined)
+    followPlaceholder()
+  }, [followPlaceholder])
   /** Jemand hat entschieden, für wen es weitergeht. Was noch offen ist, bleibt zuordenbar. */
   const settle = useCallback(() => {
     setRefusedGone(null)
@@ -636,8 +641,12 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
   const adoptData = useCallback((stand: StoredData) => {
     const activeId = goneRef.current.shown ?? storeRef.current.activeAthleteId
     const theirs = ownArea.current() ? { ...stand, role: storeRef.current.role } : stand
-    const data = theirs.athletes.some((a) => a.id === activeId) ? { ...theirs, activeAthleteId: activeId } : theirs
-    setGone(departed(goneRef.current, storeRef.current, data))
+    const has = (id: string) => theirs.athletes.some((a) => a.id === id)
+    let data = has(activeId) ? { ...theirs, activeAthleteId: activeId } : theirs
+    const next = departed(goneRef.current, storeRef.current, data)
+    // Hat, wen dieser Reiter zeigt, nur eine neue Kennung, zeigt er sie weiter.
+    if (next.renamed[activeId]) data = { ...data, activeAthleteId: next.renamed[activeId] }
+    setGone(next)
     followPlaceholder()
     storeRef.current = data
     setStore(data)
@@ -731,8 +740,9 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
     return begunFor(everyone(), who)
   }, [everyone, begunBy, setGone])
   /** Für wen eine laufende Einheit gespeichert wird: für den, mit dem sie begonnen hat. */
-  const traineeOf = useCallback((id: string | undefined): string => {
-    if (!id) return aimed().activeAthleteId
+  const traineeOf = useCallback((begunWith: string | undefined): string => {
+    if (!begunWith) return aimed().activeAthleteId
+    const id = goneRef.current.renamed[begunWith] ?? begunWith
     // Nach dem Neuladen ist von einer gelöschten Person nur noch die Kennung bekannt.
     if (!aimed().athletes.some((a) => a.id === id)) setGone(withPerson(goneRef.current, id))
     return id
@@ -1705,10 +1715,11 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
        * zieht der Zustand nicht nach — die Werte überschrieben einander.
        * Deshalb baut diese Aktion den gesamten Bestand in einem Zug.
        */
-      recordForGroup: (testSlug, performedAt, values, conditions, method = null) => {
+      recordForGroup: (testSlug, performedAt, begun, conditions, method = null) => {
         const test = getTest(testSlug)
         if (!test) return 0
         const source = aimed()
+        const values = ownValues(goneRef.current, begun)
         let written = 0
         const saved = new Set<string>()
         const athletes = source.athletes.map((athlete) => {
@@ -1781,9 +1792,10 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
         }
         return written
       },
-      recordKioskResult: (athleteId, testSlug, performedAt, res, conditions, method = null) => {
+      recordKioskResult: (begunWith, testSlug, performedAt, res, conditions, method = null) => {
         const test = getTest(testSlug)
         const source = aimed()
+        const athleteId = goneRef.current.renamed[begunWith] ?? begunWith
         const athlete = source.athletes.find((a) => a.id === athleteId)
         if (!test || !athlete || res.attempts.length === 0) return false
         if (Object.entries(res.values).some(([key, value]) => hasErrors(valueIssues(test, key, value)))) return false
@@ -1921,8 +1933,9 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
         })
       },
       testDays: store.testDays,
-      saveTestDay: (day) => {
+      saveTestDay: (wanted) => {
         const current = aimed()
+        const day = withIds(wanted, (id) => goneRef.current.renamed[id] ?? id)
         const exists = current.testDays.some((d) => d.id === day.id)
         commitStore({
           ...current,

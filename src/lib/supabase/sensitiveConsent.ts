@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { getSupabase } from './client'
 import { writeGrant } from './consentGrant'
-import { storedUser } from './session'
+import { mayLeave, through } from './outgoing'
 import {
   SENSITIVE_CONSENT_VERSION,
   chooseSensitiveConsent,
@@ -56,7 +56,8 @@ const state = (answer: SensitiveConsentAnswer): ConsentState => ({ answer, withd
 export async function pushPending(supabase: SupabaseClient, userId: string, email: string | null): Promise<void> {
   const mine = () => readSensitiveConsent({ id: userId, email })
   const local = mine()
-  if (!local.pending || storedUser()?.id !== userId) return
+  if (!local.pending || !mayLeave('account', userId)) return
+  const send = through('account', supabase, userId)
   // Während der Antwort neu gewählt: das ist noch nicht oben und geht als Nächstes hinaus.
   const settle = (next: Partial<SensitiveConsentRecord>) => {
     const now = mine()
@@ -67,18 +68,14 @@ export async function pushPending(supabase: SupabaseClient, userId: string, emai
   const sent = () => settle({})
   if (local.state === 'granted') {
     const grant = { version: SENSITIVE_CONSENT_VERSION, kind: local.kind, granted_at: local.at ?? new Date().toISOString(), age_confirmed: true }
-    const done = await writeGrant((request) => request(supabase), 'sensitive_consents', userId, grant, local.knew ?? [])
+    const done = await writeGrant(send, 'sensitive_consents', userId, grant, local.knew ?? [])
     if (done.result === 'granted') sent()
     if (done.result === 'withdrawn') settle({ state: 'withdrawn', ageConfirmed: false, at: done.at, overruled: true })
     return
   }
   if (local.state === 'withdrawn') {
     // Ohne Zeile gibt es nichts zu widerrufen; das Update trifft dann nichts.
-    const { error } = await supabase
-      .from('sensitive_consents')
-      .update({ withdrawn_at: local.at ?? new Date().toISOString() })
-      .eq('user_id', userId)
-      .is('withdrawn_at', null)
+    const { error } = await send((db) => db.from('sensitive_consents').update({ withdrawn_at: local.at ?? new Date().toISOString() }).eq('user_id', userId).is('withdrawn_at', null))
     if (!error) sent()
   }
 }

@@ -335,7 +335,7 @@ test.describe('Bildschirme, auf denen die Person gewählt wird', () => {
 test.describe('Rechenregeln (domain/goneAthletes)', () => {
   const store = coach()
   const after: StoredData = { ...store, athletes: [store.athletes[0]], activeAthleteId: 'ada' }
-  const NOTHING: GoneNote = { shown: null, people: [] }
+  const NOTHING: GoneNote = { shown: null, people: [], renamed: [] }
   const T0 = '2026-12-23T08:00:00.000Z'
   const later = (h: number) => new Date(Date.parse(T0) + h * 3_600_000).toISOString()
 

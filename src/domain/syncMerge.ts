@@ -87,6 +87,23 @@ export function sharedOf(area: RecordArea, value: Entry, open: string[] = []): S
   return out
 }
 
+/**
+ * Der gemeinsame Stand, wenn niemand festgehalten hat, was diese Seite von der dortigen Fassung kannte: Gleiches ist
+ * gemeinsam, Verschiedenes offen. `added`: Hier hat seither niemand etwas geändert, also ist, was nur dort steht, dort
+ * dazugekommen. Umgekehrt gilt das nicht: Was nur hier steht, kann dort jemand geleert haben.
+ */
+export function sharedAsFarAsKnown(area: RecordArea, mine: Entry, theirs: Entry, added: boolean): Shared {
+  if (!isFieldArea(area)) return hashOf(mine) === hashOf(theirs) ? hashOf(theirs) : OPEN
+  const here = fieldsOf(area, mine)
+  const there = fieldsOf(area, theirs)
+  const out: Record<string, string> = {}
+  for (const key of new Set([...here.keys(), ...there.keys()])) {
+    if (here.has(key) && there.has(key) && hashOf(here.get(key)) === hashOf(there.get(key))) out[key] = hashOf(there.get(key))
+    else if (here.has(key) || !added) out[key] = OPEN
+  }
+  return out
+}
+
 /** Ob `value` noch der gemeinsame Stand ist. */
 export function isShared(area: RecordArea, value: Entry, base: Shared | undefined): boolean {
   if (base === undefined || base === OPEN || base === GONE) return false
@@ -109,17 +126,18 @@ export function isShared(area: RecordArea, value: Entry, base: Shared | undefine
  * ausblieb — auch dann, wenn inzwischen ein anderes Gerät an demselben Eintrag
  * etwas anderes geändert hat.
  *
- * `later`: Dort wurde seit dem gemeinsamen Stand geschrieben. Steht trotzdem das
- * Alte da, heisst das nicht, dass das Gesendete nie ankam: Jemand kann es gesehen
- * und bewusst zurückgestellt haben. Beides sieht gleich aus, also ist es offen.
+ * `later`: Dort wurde seit dem gemeinsamen Stand geschrieben. Steht dort nicht das
+ * Gesendete, ist offen, ob es nie ankam oder ob jemand es gesehen und geändert,
+ * geleert oder zurückgestellt hat. Beides sieht gleich aus, also gilt der alte
+ * gemeinsame Stand hier nicht mehr als Beleg: Weicht das Eigene ab, wird gefragt.
  */
 export function learned(area: RecordArea, theirs: Entry | undefined, base: Shared | undefined, sent: Shared | undefined, later = false): Shared | undefined {
   if (sent === undefined || base === OPEN) return base
   // Die eigene Löschung ist angekommen: Was hier wieder steht, ist danach zurückgeholt.
-  if (!theirs) return sent === GONE ? GONE : base
+  if (!theirs) return sent === GONE ? GONE : later ? OPEN : base
   if (base === GONE) return base
-  if (sent === GONE) return later && isShared(area, theirs, base) ? OPEN : base
-  if (!isFieldArea(area) || typeof sent !== 'object') return isShared(area, theirs, sent) ? sent : later && isShared(area, theirs, base) ? OPEN : base
+  if (sent === GONE) return later ? OPEN : base
+  if (!isFieldArea(area) || typeof sent !== 'object') return isShared(area, theirs, sent) ? sent : later ? OPEN : base
   const there = fieldsOf(area, theirs)
   const old = typeof base === 'object' ? base : {}
   const out: Record<string, string> = { ...old }
@@ -127,7 +145,7 @@ export function learned(area: RecordArea, theirs: Entry | undefined, base: Share
   if (later) {
     for (const key of new Set([...Object.keys(old), ...Object.keys(sent)])) {
       const now = there.has(key) ? hashOf(there.get(key)) : undefined
-      if (sent[key] === OPEN || old[key] === OPEN || sent[key] === old[key] || now !== old[key]) continue
+      if (sent[key] === OPEN || old[key] === OPEN || sent[key] === old[key] || now === sent[key]) continue
       out[key] = OPEN
       changed = true
     }
@@ -162,8 +180,11 @@ export function learnedDocument(remote: StoredAthlete, base: Record<string, Shar
     for (const [id, entry] of there) look(area, id, entry)
     // Hier gelöscht und gesendet, und dort steht es nicht mehr: angekommen.
     for (const key of Object.keys(out)) {
-      if (!key.startsWith(`${area}/`) || key in sent || there.has(key.slice(area.length + 1))) continue
-      delete out[key]
+      if (!key.startsWith(`${area}/`) || there.has(key.slice(area.length + 1))) continue
+      if (!(key in sent)) delete out[key]
+      // Hier geändert und gesendet, und dort hat es jemand gelöscht: Ob er das Geänderte vor sich hatte, weiss niemand.
+      else if (later && out[key] !== OPEN && hashOf(out[key]) !== hashOf(sent[key])) out[key] = OPEN
+      else continue
       changed = true
     }
   }

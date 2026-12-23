@@ -304,6 +304,7 @@ test('T9 Zweite Suche über den Syntaxbaum: heute geht kein weiterer Schreibaufr
     besuche(quelle, false)
   }
   console.log(vorbei.join('\n'))
-  const erlaubt = /^lib\/(supabase\/(sync|healthSync|sensitiveConsent|accountRole|auth|analyticsAdmin)|analytics)\.ts:/
+  // `consentGrant` bekommt das Tor als `send` übergeben; dass es jeder Aufrufer tut, prüft ausgehend.spec.ts.
+  const erlaubt = /^lib\/(supabase\/(sync|healthSync|sensitiveConsent|consentGrant|accountRole|auth|analyticsAdmin)|analytics)\.ts:/
   expect(vorbei.filter((v) => !erlaubt.test(v))).toEqual([])
 })

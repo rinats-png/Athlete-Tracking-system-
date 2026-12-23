@@ -1,3 +1,4 @@
+import { ownValues } from '@/domain/goneAthletes'
 import { useAthleteNames } from './useAthleteNames'
 import { teamRoster } from '@/domain/athleteName'
 import { memo, useCallback, useEffect, useMemo, useState } from 'react'
@@ -77,16 +78,18 @@ export function GroupTestScreen() {
   // Angefangene Werte überstehen Weg-und-zurück und Neuladen (./groupDraft.ts).
   const [draft, setDraft] = useState(() => ({ key: `${slug}|${day}`, values: readDraft(`${slug}|${day}`) }))
   const draftKey = `${slug}|${day}`
-  const entries = draft.key === draftKey ? draft.values : readDraft(draftKey)
+  /** Wer inzwischen eine neue Kennung hat, behält seine Werte. */
+  const valuesOf = useCallback((from: typeof draft) => ownValues(gone, from.key === draftKey ? from.values : readDraft(draftKey)), [gone, draftKey])
+  const entries = useMemo(() => valuesOf(draft), [valuesOf, draft])
   /** Werte wegnehmen, die ihren Platz gefunden haben; der Rest bleibt stehen. */
   const drop = useCallback(
     (ids: string[]) =>
       setDraft((current) => {
-        const values = Object.fromEntries(Object.entries(current.key === draftKey ? current.values : readDraft(draftKey)).filter(([key]) => !ids.includes(personOf(key))))
+        const values = Object.fromEntries(Object.entries(valuesOf(current)).filter(([key]) => !ids.includes(personOf(key))))
         writeDraft(draftKey, values)
         return { key: draftKey, values }
       }),
-    [draftKey],
+    [draftKey, valuesOf],
   )
   // Abgewiesen und als Sicherung abgelegt: dann hat der Wert hier ausgedient.
   const [waiting, setWaiting] = useState<string[]>([])
@@ -131,11 +134,11 @@ export function GroupTestScreen() {
   const setEntry = useCallback(
     (id: string, value: number | null) =>
       setDraft((current) => {
-        const values = { ...(current.key === draftKey ? current.values : readDraft(draftKey)), [id]: value }
+        const values = { ...valuesOf(current), [id]: value }
         writeDraft(draftKey, values)
         return { key: draftKey, values }
       }),
-    [draftKey],
+    [draftKey, valuesOf],
   )
   // Ausgelassene (ohne Wert) gehören nicht in den Nenner der Station.
   const skipped = new Set(dayPlan ? active.filter((a) => stationState(dayPlan, a, slug) === 'skipped').map((a) => a.id) : [])

@@ -61,7 +61,9 @@ export function KioskScreen() {
     const wanted = params.get('tag') ?? ''
     return isDay(wanted) ? wanted : localDay()
   })
-  const [selected, setSelected] = useState<string | null>(null)
+  const [chosen, setSelected] = useState<string | null>(null)
+  // Bekam sie inzwischen eine neue Kennung, ist es noch dieselbe Person.
+  const selected = chosen && (gone.renamed[chosen] ?? chosen)
   const [fields, setFields] = useState(blank)
   /** Einmal je Station gewählt, gilt für alle; ohne Wahl bleibt es unbekannt. */
   const [method, setMethod] = useState<string | null>(null)

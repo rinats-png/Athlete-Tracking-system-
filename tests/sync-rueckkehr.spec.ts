@@ -123,3 +123,41 @@ for (const { was, stoere } of [
     }
   })
 }
+
+/**
+ * Und umgekehrt: A nimmt SEINE Änderung zurück, bevor es weiss, dass sie ankam, und B hat inzwischen etwas Drittes
+ * eingetragen. A steht danach auf dem alten gemeinsamen Stand, als hätte es nichts getan; ohne Frage gälte das Dritte.
+ */
+const DRITTES: { was: string; alt: Partial<StoredAthlete>; neu: Partial<StoredAthlete>; drittes: Partial<StoredAthlete>; lies: (a: StoredAthlete) => unknown }[] = [
+  { was: 'Gewicht im Tagebuch', alt: { diary: [tag({ steps: 9000, weightKg: 80 })] }, neu: { diary: [tag({ steps: 9000, weightKg: 81 })] }, drittes: { diary: [tag({ steps: 9000, weightKg: 77 })] }, lies: (a) => a.diary[0]?.weightKg ?? null },
+  { was: 'Gewicht im Tagebuch, vorher leer', alt: { diary: [tag({ steps: 9000 })] }, neu: { diary: [tag({ steps: 9000, weightKg: 81 })] }, drittes: { diary: [tag({ steps: 9000, weightKg: 77 })] }, lies: (a) => a.diary[0]?.weightKg ?? null },
+  { was: 'Gewicht im Tagebuch, dort geleert', alt: { diary: [tag({ steps: 9000, weightKg: 80 })] }, neu: { diary: [tag({ steps: 9000, weightKg: 81 })] }, drittes: { diary: [tag({ steps: 9000 })] }, lies: (a) => a.diary[0]?.weightKg ?? null },
+  { was: 'ein Tag, dort gelöscht', alt: { diary: [tag({ weightKg: 80 })] }, neu: { diary: [tag({ weightKg: 81 })] }, drittes: { diary: [] }, lies: (a) => a.diary[0]?.weightKg ?? null },
+  { was: 'der Name einer Einheit', alt: { workouts: einheit }, neu: { workouts: einheit.map((w) => ({ ...w, title: 'Neu' })) }, drittes: { workouts: einheit.map((w) => ({ ...w, title: 'Drittes' })) }, lies: (a) => a.workouts[0]?.title ?? null },
+  { was: 'ein Messergebnis', alt: { results: bestand.results }, neu: { results: bestand.results.map((r) => ({ ...r, score: 7 })) }, drittes: { results: bestand.results.map((r) => ({ ...r, score: 9 })) }, lies: (a) => a.results[0]?.score ?? null },
+  { was: 'ein Messergebnis, dort gelöscht', alt: { results: bestand.results }, neu: { results: bestand.results.map((r) => ({ ...r, score: 7 })) }, drittes: { results: [] }, lies: (a) => a.results[0]?.score ?? null },
+  { was: 'die Notiz am Athleten', alt: { notes: 'alt' }, neu: { notes: 'neu' }, drittes: { notes: 'drittes' }, lies: (a) => a.notes },
+]
+for (const { was, alt, neu, drittes, lies } of DRITTES)
+  for (const antwort of ['mine', 'theirs'] as const)
+    test(`${was}: geändert, Antwort verloren, dort etwas Drittes, hier zurückgenommen: es wird gefragt, und «${antwort === 'mine' ? 'hier' : 'dort'}» gilt überall`, async () => {
+      const { a, b } = await paar(alt)
+      const vorher = lies(ich(a))
+      a.edit('athlete-1', () => neu)
+      a.plan = (_n, method) => (method === 'GET' ? undefined : 'lost')
+      await a.sync()
+      a.plan = null
+      await b.sync()
+      b.edit('athlete-1', () => drittes)
+      const dort = lies(ich(b))
+      await b.sync()
+      a.edit('athlete-1', () => alt)
+      await a.sync()
+      expect(a.conflicts.length, 'A fragt').toBe(1)
+      await a.decide(a.conflicts[0], antwort)
+      for (const d of [a, b, a]) await d.sync()
+      for (const d of [a, b]) {
+        expect(d.conflicts).toEqual([])
+        expect(lies(ich(d))).toEqual(antwort === 'mine' ? vorher : dort)
+      }
+    })

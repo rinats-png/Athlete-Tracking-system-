@@ -1,4 +1,5 @@
 import { resultDay } from '@/domain/diary'
+import { settleSyncBase } from './nextSyncBase'
 import { heldEntries, type HeldEntries } from '@/domain/healthConsent'
 import { OFF_NOTICE } from '@/lib/offNotice'
 import { mergeLegacySettings, readLegacySettings, removeLegacySettings } from './legacySettings'
@@ -169,6 +170,8 @@ export function loadData(): LoadResult {
   } catch {
     return { data: emptyData(), report: emptyReport(), unavailable: true, absent: true, locked: false }
   }
+  // Vor allem anderen: Schloss die Seite mitten im Abgleich, gehört dazu ein vorgemerkter gemeinsamer Stand.
+  settleSyncBase(raw)
 
   if (!raw) return { data: emptyData(), report: emptyReport(), unavailable: false, absent: true, locked: false }
 

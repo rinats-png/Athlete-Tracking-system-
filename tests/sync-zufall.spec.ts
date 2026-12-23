@@ -544,6 +544,29 @@ for (const { area, id, add, change, empty } of ROWS) {
     }
   }
 
+  // Saat 52372: Der Eintrag bleibt, nur steht nichts mehr darin. Das ist geleert, nicht «hier nie gesehen».
+  if (area === 'diary') for (const how of ['lost', 'stopAfter'] as const) for (const schlaf of [null, 7]) for (const fremd of [false, true]) {
+    test(`Tag geschrieben, ${how === 'lost' ? 'Antwort verloren' : 'Seite geschlossen'}${fremd ? ', dort geändert' : ''}, hier die einzige sichtbare Angabe geleert${schlaf ? ' (Schlaf steht noch da, ohne Einwilligung)' : ''}: ${fremd ? 'es wird gefragt' : 'es bleibt geleert, ohne Frage'}`, async () => {
+      const { a, b } = await sent(how)
+      const kg = (d: Geraet) => d.athlete('athlete-1')!.diary[0]?.weightKg ?? null
+      if (fremd) {
+        await b.sync()
+        b.edit('athlete-1', change)
+        await b.sync()
+      }
+      a.edit('athlete-1', (x) => ({ diary: x.diary.map((e) => ({ ...e, weightKg: null, sleepHours: schlaf })) }))
+      if (fremd) {
+        await a.sync()
+        expect(a.conflicts).toMatchObject([{ area, id, theirs: { weightKg: 87 } }])
+        await a.decide(a.conflicts[0], 'mine')
+      }
+      for (const d of [a, b, a]) expect(await d.sync()).toMatchObject({ ok: true, conflicts: [] })
+      const dort = a.server.series.filter((r) => r.kind === 'diary' && !r.deleted_at).map((r) => (r.payload as { weightKg: number | null }).weightKg)
+      expect([kg(a), kg(b), dort.find((v) => v !== null) ?? null]).toEqual([null, null, null])
+      expect(a.athlete('athlete-1')!.diary[0]?.sleepHours ?? null, 'der Schlaf bleibt auf dem Gerät').toBe(schlaf)
+    })
+  }
+
   test(`${area}: geholt, die Seite schliesst nach irgendeinem Speichern, gelöscht: nichts kommt ohne Frage zurück`, async () => {
     let asked = 0
     for (let after = 1; after <= 12; after++) {
@@ -567,8 +590,8 @@ for (const { area, id, add, change, empty } of ROWS) {
       for (const d of [a, b, a]) expect(await d.sync()).toMatchObject({ ok: true, conflicts: [] })
       expect(server.series.filter((r) => r.entry_id === id && !r.deleted_at), `nach ${after} mal Speichern`).toEqual([])
     }
-    // Der Fall kam vor: der Bestand war gespeichert, der gemeinsame Stand noch nicht.
-    expect(asked).toBeGreaterThan(0)
+    // Auch nicht, wenn der Bestand gespeichert war und der gemeinsame Stand noch nicht: Er ist vorgemerkt.
+    expect(asked).toBe(0)
   })
 
   test(`${area}: gelöscht und angekommen, auf dem anderen Gerät zurückgeholt: er ist ohne Frage wieder da`, async () => {
@@ -626,3 +649,20 @@ for (const vorher of ['beide neu', 'dort ersetzt, hier geändert'] as const) {
     }
   }
 }
+
+/**
+ * Bekannte Reste von Stufe 1 (docs/sync/RESTE-STUFE1.md), je Art ein Startwert, für den keine kürzere Abfolge gefunden
+ * ist. Rot, sobald er hält: Dann fällt die Zeile weg. Gilt nur, solange `play` dieselben Zufallszahlen gleich verbraucht.
+ */
+for (const [saat, art] of [
+  [52357, 'ein eingetragener Wert ist still weg'],
+  [8000087, 'ein geleerter Wert ist still wieder da'],
+  [8000037, 'ein ganzer Tag verschwindet'],
+  [8000520, '«abgeglichen», obwohl hier ein Eintrag fehlt'],
+  [52477, 'eine Rückfrage ohne Inhalt'],
+  [8000717, 'ein Körpergewicht ist still weg'],
+] as const)
+  test(`bekannter Rest, Startwert ${saat}: ${art}`, async () => {
+    test.fail()
+    expect(await play(saat)).toEqual([])
+  })
