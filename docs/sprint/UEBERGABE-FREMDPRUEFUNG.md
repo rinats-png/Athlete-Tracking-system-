@@ -9,7 +9,7 @@
 | Stufe 1 | `e850eea8`, dann `e0bb0b35` | Nein | «setzt zurück» (`fremdpruefung-tag-zugleich`), S1a (`fremdpruefung-person-frage`), Zeile 3 der Resteliste |
 | Tagesregel, Migration | `34e9f059` | TR1 behoben, kein bekannter Mangel | Einbau in den Abgleich, Teambestand mit Widerruf (`fremdpruefung-tagesregel-echt`) |
 | Zweitschrift | `b672f1e1` | Nein | Z2, Z3a, Z1 leicht (`fremdpruefung-zweitschrift`) |
-| Nachladen | `60ebbc06` | Nein | V9 (`fremdpruefung-nachladen404`) |
+| Nachladen | `330f12f5` | Ja, V9 behoben | leicht: V9a (HTML mit 200), V9b (Stil) (`fremdpruefung-startpaket`) |
 | Kasse | `97fee6d5` | K6 behoben | echter Anbieter ungeprüft (`scripts/fremdpruefung/kasse-echt.mjs`) |
 | Löschschutz | `a1a482ff` | Nein | L1c (`fremdpruefung-loeschen-echt`) |
 | P0-B2 | `a1a482ff` | Nein | L1c auch ohne Migration B (`OHNE_B=1`, E8 und E11) |

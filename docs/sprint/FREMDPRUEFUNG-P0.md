@@ -1271,3 +1271,23 @@ Stapel mit Funktionen und Migrationen aus `a1a482ff`, ohne die Tabelle `account_
 
 Der Abnahmefall allein genügt also nicht: Er deckt das Schreiben nach der Löschung ab, nicht das Leeren des zweiten Geräts.
 
+## Nachladen, V9 an `330f12f5`: Ja, V9 behoben
+
+Nachgestellt gegen `60ebbc06` als Gegenprobe, jeder Stand mit eigenem Bau, Chromium. Fehlte das Startpaket beim ersten Besuch (404, ein Jahr
+haltbar), startet die App nach dem ersten Neuladen (V9: 3 von 3 Öffnungen, vorher 0 von 3). Kommt die Datei binnen 0,5 s wieder, heilt die
+Seite von selbst. Weitere Ränder in `tests/fremdpruefung-startpaket.spec.ts`: dauerndes 404, 500 oder HTML ergibt zwei Seitenaufrufe, keine
+Schleife (S1); hängender zweiter Abruf (S3) und gesperrter `sessionStorage` (S4) heilen. Das Startpaket hat keine statisch
+eingebundenen Nebenpakete, die einzeln fehlen könnten.
+
+| Nr. | Schwere | Rest | Nachstellen |
+|---|---|---|---|
+| V9a | leicht | Kam statt des Skripts eine HTML-Seite mit Status 200, zählt sie als «wieder da» und verbraucht den Versuch: Erst das zweite Neuladen hilft (vorher: nach einem Neuladen ebenfalls weiss). Der eigene Server schickt seit `b27c19ad` 404; bleibt für Reste und fremde Zwischenstellen | S2 html 5000 (rot) |
+| V9b | leicht, bekannt | Fehlte der Stil des Startpakets, hilft weiter erst das zweite Neuladen. Steht in `docs/offen.md` | V9, Stil |
+
+**Die drei roten Fälle in `auslieferung.spec`** sind auch ohne die Änderung rot, wie gemeldet: Die Inhaltsrichtlinie kennt nur die
+echte Serveradresse, der Prüfbau nutzt den Platzhalter. Mit im Prüfordner ergänzter
+Platzhalter-Adresse sind fünf von sechs Fällen grün, auch Offline-Start und Messen ohne Netz. Der Rundgang durch alle Bildschirme meldet dann keinen
+CSP-Verstoss mehr, bleibt aber rot, weil er die Anfragen an den Platzhalter selbst als fremd zählt; andere fremde Anfragen gab es nicht.
+
+**Nicht geprüft:** Safari und Firefox; ob der Auslieferungsdienst die Frist auf ein 404 legt.
+
