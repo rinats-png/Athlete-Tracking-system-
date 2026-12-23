@@ -7747,7 +7747,8 @@
     "climbOverDistance": "Más desnivel que distancia no es posible. Comprueba ambos datos; sin comparación.",
     "rsiNoHeight": "Falta el tiempo de vuelo o la altura del salto. Sin uno de ellos no hay índice de fuerza reactiva.",
     "repsFirst30": "Hay más repeticiones en los primeros 30 s que en total. Comprueba ambas cifras.",
-    "fvPair": "La carga añadida y la altura del salto van juntas. Con solo una, este salto no cuenta."
+    "fvPair": "La carga añadida y la altura del salto van juntas. Con solo una, este salto no cuenta.",
+    "aborted": "El intento se interrumpió."
   },
   "metrics": {
     "peakForceWeakerN": "Fuerza del lado más débil"

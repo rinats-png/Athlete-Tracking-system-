@@ -7747,7 +7747,8 @@
     "climbOverDistance": "More elevation than distance is not possible. Check both entries; no comparison.",
     "rsiNoHeight": "Flight time or jump height is missing. Without one of them there is no reactive strength index.",
     "repsFirst30": "More repetitions in the first 30 s than in total. Check both numbers.",
-    "fvPair": "Added load and jump height belong together. With only one of them this jump does not count."
+    "fvPair": "Added load and jump height belong together. With only one of them this jump does not count.",
+    "aborted": "The attempt was aborted."
   },
   "metrics": {
     "peakForceWeakerN": "Force of the weaker side"

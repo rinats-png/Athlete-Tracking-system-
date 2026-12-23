@@ -7747,7 +7747,8 @@
     "climbOverDistance": "Mehr Höhenmeter als Strecke ist nicht möglich. Prüfe beide Angaben; ohne Vergleich.",
     "rsiNoHeight": "Flugzeit oder Sprunghöhe fehlt. Ohne eine der beiden gibt es keinen Reaktivkraftindex.",
     "repsFirst30": "In den ersten 30 s stehen mehr Wiederholungen als insgesamt. Prüfe beide Zahlen.",
-    "fvPair": "Zusatzlast und Sprunghöhe gehören zusammen. Mit nur einer Angabe zählt dieser Sprung nicht."
+    "fvPair": "Zusatzlast und Sprunghöhe gehören zusammen. Mit nur einer Angabe zählt dieser Sprung nicht.",
+    "aborted": "Der Versuch wurde abgebrochen."
   },
   "metrics": {
     "peakForceWeakerN": "Kraft der schwächeren Seite"

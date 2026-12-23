@@ -7747,7 +7747,8 @@
     "climbOverDistance": "Meer hoogtemeters dan afstand kan niet. Controleer beide waarden; geen vergelijking.",
     "rsiNoHeight": "Vluchttijd of spronghoogte ontbreekt. Zonder een van beide is er geen reactieve-krachtindex.",
     "repsFirst30": "Meer herhalingen in de eerste 30 s dan in totaal. Controleer beide getallen.",
-    "fvPair": "Extra gewicht en spronghoogte horen bij elkaar. Met maar één van beide telt deze sprong niet."
+    "fvPair": "Extra gewicht en spronghoogte horen bij elkaar. Met maar één van beide telt deze sprong niet.",
+    "aborted": "De poging is afgebroken."
   },
   "metrics": {
     "peakForceWeakerN": "Kracht van de zwakste zijde"

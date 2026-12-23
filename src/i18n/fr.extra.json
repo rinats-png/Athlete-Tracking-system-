@@ -7747,7 +7747,8 @@
     "climbOverDistance": "Plus de dénivelé que de distance, c’est impossible. Vérifie les deux valeurs ; aucune comparaison.",
     "rsiNoHeight": "Il manque le temps de vol ou la hauteur du saut. Sans l’un des deux, pas d’indice de force réactive.",
     "repsFirst30": "Plus de répétitions dans les 30 premières secondes qu’au total. Vérifie les deux nombres.",
-    "fvPair": "Charge ajoutée et hauteur de saut vont ensemble. Avec une seule des deux, ce saut ne compte pas."
+    "fvPair": "Charge ajoutée et hauteur de saut vont ensemble. Avec une seule des deux, ce saut ne compte pas.",
+    "aborted": "L’essai a été interrompu."
   },
   "metrics": {
     "peakForceWeakerN": "Force du côté le plus faible"

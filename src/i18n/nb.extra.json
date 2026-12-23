@@ -7747,7 +7747,8 @@
     "climbOverDistance": "Flere høydemeter enn distanse er ikke mulig. Sjekk begge verdiene; ingen sammenligning.",
     "rsiNoHeight": "Flytid eller hopphøyde mangler. Uten en av dem finnes ingen reaktiv styrkeindeks.",
     "repsFirst30": "Flere repetisjoner i de første 30 s enn totalt. Sjekk begge tallene.",
-    "fvPair": "Ekstra belastning og hopphøyde hører sammen. Med bare den ene teller ikke dette hoppet."
+    "fvPair": "Ekstra belastning og hopphøyde hører sammen. Med bare den ene teller ikke dette hoppet.",
+    "aborted": "Forsøket ble avbrutt."
   },
   "metrics": {
     "peakForceWeakerN": "Kraft på den svakeste siden"

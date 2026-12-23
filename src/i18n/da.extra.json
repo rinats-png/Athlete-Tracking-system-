@@ -7747,7 +7747,8 @@
     "climbOverDistance": "Flere højdemeter end distance er ikke muligt. Tjek begge angivelser; ingen sammenligning.",
     "rsiNoHeight": "Flyvetid eller springhøjde mangler. Uden en af dem er der intet reaktivstyrkeindeks.",
     "repsFirst30": "Flere gentagelser i de første 30 s end i alt. Tjek begge tal.",
-    "fvPair": "Ekstra belastning og springhøjde hører sammen. Med kun den ene tæller dette spring ikke."
+    "fvPair": "Ekstra belastning og springhøjde hører sammen. Med kun den ene tæller dette spring ikke.",
+    "aborted": "Forsøget blev afbrudt."
   },
   "metrics": {
     "peakForceWeakerN": "Kraft på den svageste side"

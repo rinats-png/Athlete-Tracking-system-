@@ -86,6 +86,44 @@ test.describe('Bewertungstor: Fachlogik', () => {
     expect(gate(rows, results, { sex: null, birthDate: null, disciplineIds: [] }).open).toBe(true)
   })
 
+  const aborted = (slug: string, daysAgo: number) => result(slug, daysAgo, { protocol: { abortReason: 'Krampf' } })
+  const only = [row('max_strength', 0.9)]
+
+  test('zwei abgebrochene Messungen an zwei Tagen öffnen das Tor nicht (K1)', () => {
+    const g = gate(only, [aborted(A, 10), aborted(A, 40)])
+    expect(g.open).toBe(false)
+    expect(g.rows[0]!.test).toMatchObject({ gaps: ['unusable'], reason: 'quality.aborted' })
+    const context = { ...person, disciplineIds: [] as string[] }
+    const all = TEST_CATALOG.flatMap((t) => [aborted(t.slug, 10), aborted(t.slug, 40)])
+    expect(DISCIPLINES.filter((d) => assessmentGate(requirementGap(radarProfile(all, 'population', ASOF, d.id, context), d.id), all, context, ASOF).open).map((d) => d.id)).toEqual([])
+  })
+
+  test('ein Abbruch nach zwei sauberen Messungen sperrt nicht (K2)', () => {
+    const g = gate(only, [result(A, 40), result(A, 20), aborted(A, 1)])
+    expect(g.open).toBe(true)
+    expect(g.rows[0]!.test).toMatchObject({ ageDays: 20, reason: null })
+  })
+
+  test('anderes Verfahren heisst nicht «an einem Tag gemessen» (K3)', () => {
+    const g = gate(only, [result(A, 10, { protocol: { version: '2' } }), result(A, 40, { protocol: { version: '1' } })])
+    expect(g.rows[0]!.test?.gaps).toContain('otherProcedure')
+    expect(g.rows[0]!.test?.gaps).not.toContain('noRepeat')
+  })
+
+  test('das Alter zählt in Kalendertagen: 6. Juni 23 Uhr bis 5. Oktober 22 Uhr sind 121 Tage (K4)', () => {
+    const tz = process.env.TZ
+    process.env.TZ = 'Europe/Berlin'
+    try {
+      const at = (iso: string) => result(A, 0, { performedAt: new Date(iso).toISOString() })
+      const g = assessmentGate(gapOf(only), [at('2026-04-01T12:00:00+02:00'), at('2026-06-06T23:00:00+02:00')], person, new Date('2026-10-05T22:00:00+02:00'))
+      expect(g.rows[0]!.test?.ageDays).toBe(121)
+      expect(g.open).toBe(false)
+    } finally {
+      if (tz === undefined) delete process.env.TZ
+      else process.env.TZ = tz
+    }
+  })
+
   test('in allen Sportarten: nur beanstandete, einmalige oder stundengleiche Messungen geben nie den Plan frei', () => {
     expect(DISCIPLINES.length).toBe(53)
     const maximal = TEST_CATALOG.filter((t) => isMaximalTest(t.slug))
