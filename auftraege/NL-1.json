@@ -1,0 +1,19 @@
+{
+ "art": "bau",
+ "prio": 2,
+ "schreibt": [
+  "src/i18n/index.ts"
+ ],
+ "haengtAb": [],
+ "status": "in Arbeit",
+ "id": "NL-1",
+ "titel": "Sprache nach Ladeabbruch, Kontosicht, Lauf 51377776200",
+ "wer": "Leistungsdaten",
+ "fehler": "sprache-nachladen",
+ "abnahme": "Fall mit verzögertem Abbruch",
+ "stufe": "B",
+ "ausgang": "0567e080",
+ "angelegt": "2026-12-23T16:56Z",
+ "seit": "2026-12-23T16:56Z",
+ "aktiv": "2026-12-23T16:56Z"
+}
