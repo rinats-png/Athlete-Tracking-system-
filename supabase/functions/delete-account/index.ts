@@ -191,8 +191,9 @@ Deno.serve(async (req: Request) => {
     for (const session of open) {
       if (session.metadata?.user_id !== userId) continue
       const res = await stripePost(`checkout/sessions/${encodeURIComponent(session.id)}/expire`, stripeKey, {})
-      // Eben bezahlt oder abgelaufen: das Abo steht dann gleich in der Liste; sonst beendet es der Webhook.
-      if (!res.ok && !isMissing(res) && res.status >= 500) return failed('Kasse schliessen', res.status)
+      // 400: eben bezahlt oder abgelaufen; das Abo steht dann gleich in der Liste, sonst beendet es der Webhook.
+      // Alles andere (429, Störung): die Kasse ist vielleicht noch zahlbar, also nichts löschen.
+      if (!res.ok && !isMissing(res) && res.status !== 400) return failed('Kasse schliessen', res.status)
     }
     for (const customer of customers) {
       const res = await stripeGet(`subscriptions?customer=${encodeURIComponent(customer as string)}&status=all&limit=100`, stripeKey)

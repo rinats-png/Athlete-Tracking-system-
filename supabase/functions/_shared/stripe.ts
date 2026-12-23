@@ -230,6 +230,23 @@ export function liveSubscriptions(subs: readonly StripeObject[], userId: string,
   return subs.filter((s) => !isEnded(s.status) && s.metadata?.user_id === userId && planFamily(s.metadata?.product) === family && isOurs(s as unknown as Record<string, unknown>, env))
 }
 
+/**
+ * Ein Einmalkauf, der bei Stripe schon läuft oder bezahlt ist, aber vielleicht noch nicht eingetragen (Webhook
+ * verspätet, Lastschrift über Tage). Gescheitert oder erstattet zählt nicht. null = nicht lesbar.
+ */
+export async function boughtOnce(customers: readonly string[], userId: string, product: Product, secretKey: string): Promise<boolean | null> {
+  for (const customer of customers) {
+    const res = await stripeGet(`checkout/sessions?status=complete&limit=100&expand[]=data.payment_intent.latest_charge&customer=${encodeURIComponent(customer)}`, secretKey)
+    if (!res.ok && !isMissing(res)) return null
+    for (const s of (res.body.data ?? []) as (StripeObject & { payment_intent?: { status?: unknown; latest_charge?: { refunded?: unknown } | null } | null })[]) {
+      const intent = s.payment_intent
+      if (s.metadata?.user_id !== userId || s.metadata?.product !== product || !intent) continue
+      if ((intent.status === 'processing' || intent.status === 'succeeded') && intent.latest_charge?.refunded !== true) return true
+    }
+  }
+  return false
+}
+
 /** Von mehreren offenen Kassen gilt die jüngste; bei gleicher Sekunde entscheidet die Kennung. */
 export function newestSession(sessions: readonly StripeObject[]): StripeObject | undefined {
   return [...sessions].sort((a, b) => Number(b.created ?? 0) - Number(a.created ?? 0) || b.id.localeCompare(a.id))[0]

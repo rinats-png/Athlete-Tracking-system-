@@ -35,13 +35,43 @@ async function load(name: string, params: string[]) {
 }
 
 /** Eine Function mit Bestand beim Anbieter und in der Datenbank. */
-async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userGone = false, deletedHere = undefined as boolean | undefined, down = '', offline = false, markFails = false, key = 'sk', authErrors = 0, authGone = false, teamOthers = 0, noTeamTable = false, customers = [] as string[] }) {
+async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userGone = false, deletedHere = undefined as boolean | undefined, down = '', offline = false, markFails = false, key = 'sk', authErrors = 0, authGone = false, teamOthers = 0, noTeamTable = false, customers = [] as string[], downStatus = 500 }) {
   const stripe = new Map(subs.map((s) => [s.id, { ...s }]))
   const calls: string[] = []
   const logged: Record<string, unknown>[] = []
   const state = { deleted: false }
   const flags: unknown[] = []
-  const sessions = new Map<string, { id: string; status: string; created: number; customer: string; metadata: { user_id: string; product: string } }>()
+  const db: Record<string, unknown>[] = rows.map((r) => ({ user_id: 'u1', product: 'athlete_plus', ...r }))
+  /** Die Tabelle `entitlements`: Filter und Schreiben wirken wirklich. */
+  const entitlements = () => {
+    const where: [string, unknown, boolean][] = []
+    let op: 'select' | 'update' | 'upsert' | 'delete' = 'select'
+    let value: Record<string, unknown> = {}
+    let single = false
+    const match = (r: Record<string, unknown>) => where.every(([k, v, not]) => (r[k] === v) !== not)
+    const chain: Record<string, unknown> = {}
+    for (const m of ['select', 'limit', 'is', 'in', 'not', 'order']) chain[m] = () => chain
+    chain.eq = (k: string, v: unknown) => { where.push([k, v, false]); return chain }
+    chain.neq = (k: string, v: unknown) => { where.push([k, v, true]); return chain }
+    chain.update = (v: Record<string, unknown>) => { op = 'update'; value = v; return chain }
+    chain.upsert = (v: Record<string, unknown>) => { op = 'upsert'; value = v; return chain }
+    chain.delete = () => { op = 'delete'; return chain }
+    chain.maybeSingle = () => { single = true; return chain }
+    chain.then = (done: (v: unknown) => unknown) => {
+      if (op === 'upsert') {
+        if (userGone) return done({ error: { code: '23503', message: 'fk' } })
+        const at = db.findIndex((r) => r.user_id === value.user_id && r.product === value.product)
+        if (at < 0) db.push({ id: `row${db.length}`, ...value }); else Object.assign(db[at], value)
+        return done({ error: null })
+      }
+      const hit = db.filter(match)
+      if (op === 'update') hit.forEach((r) => Object.assign(r, value))
+      if (op === 'delete') hit.forEach((r) => db.splice(db.indexOf(r), 1))
+      return done({ data: single ? (hit[0] ?? null) : hit, error: null })
+    }
+    return chain
+  }
+  const sessions = new Map<string, { id: string; status: string; created: number; customer: string; metadata: { user_id: string; product: string }; mode?: string; payment_intent?: unknown }>()
   const idempotent = new Map<string, string>()
   const removedFiles: string[] = []
   const fetch = async (input: string, init: { method?: string; body?: unknown } = {}) => {
@@ -51,14 +81,14 @@ async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userG
     calls.push(`${method} ${path}`)
     const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status })
     if (offline) throw new TypeError('fetch failed')
-    if (down && `${method} ${path}`.startsWith(down)) return json({ error: { code: 'x' } }, 500)
+    if (down && `${method} ${path}`.startsWith(down)) return json({ error: { code: 'x' } }, downStatus)
     if (path === 'customers/search') return json({ data: customers.map((id) => ({ id })) })
     if (path === 'customers') {
       const key = String(new Headers((init as { headers?: HeadersInit }).headers).get('Idempotency-Key'))
       if (!idempotent.has(key)) { idempotent.set(key, `cus_neu${idempotent.size + 1}`); }
       return json({ id: idempotent.get(key) })
     }
-    if (path === 'checkout/sessions' && method === 'GET') return json({ data: [...sessions.values()].filter((s) => s.status === 'open' && s.customer === url.searchParams.get('customer')) })
+    if (path === 'checkout/sessions' && method === 'GET') return json({ data: [...sessions.values()].filter((s) => s.status === url.searchParams.get('status') && s.customer === url.searchParams.get('customer')) })
     if (path === 'checkout/sessions') {
       const f = init.body as URLSearchParams
       const s = { id: `cs_${sessions.size + 1}`, status: 'open', created: sessions.size + 1, customer: f.get('customer')!, metadata: { user_id: f.get('metadata[user_id]')!, product: f.get('metadata[product]')! } }
@@ -99,7 +129,7 @@ async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userG
     return chain
   }
   const client = () => ({
-    from: query,
+    from: (table: string) => (table === 'entitlements' ? entitlements() : query(table)),
     storage: {
       from: (bucket: string) => ({
         list: async (folder: string) => ({ data: bucket === 'avatars' ? [{ name: 'u1.png' }, { name: 'u12.png' }] : [{ name: `${folder}.datei` }], error: null }),
@@ -120,12 +150,12 @@ async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userG
       },
     },
   })
-  const env: Record<string, string> = { SUPABASE_URL: 'http://db', SUPABASE_SERVICE_ROLE_KEY: 's', SUPABASE_ANON_KEY: 'a', STRIPE_WEBHOOK_SECRET: 'wh', STRIPE_SECRET_KEY: key, STRIPE_PRICE_ATHLETE_PLUS_YEARLY: 'price_unser' }
+  const env: Record<string, string> = { SUPABASE_URL: 'http://db', SUPABASE_SERVICE_ROLE_KEY: 's', SUPABASE_ANON_KEY: 'a', STRIPE_WEBHOOK_SECRET: 'wh', STRIPE_SECRET_KEY: key, STRIPE_PRICE_ATHLETE_PLUS_YEARLY: 'price_unser', STRIPE_PRICE_ATHLETE_TERMIN_ONCE: 'price_termin' }
   let serve: ((req: Request) => Promise<Response>) | null = null
   const make = await load(name, ['Deno', 'fetch', '__client', 'console'])
   make({ env: { get: (k: string) => env[k] }, serve: (h: typeof serve) => { serve = h } }, fetch, client, { ...console, error: () => {} })
   const online = () => { offline = false; down = '' }
-  return { online, stripe, serve: serve!, calls, logged, state, flags, sessions, customers, removedFiles, status: () => Object.fromEntries([...stripe].map(([id, s]) => [id, s.status])) }
+  return { online, stripe, serve: serve!, calls, logged, state, flags, db, sessions, customers, removedFiles, status: () => Object.fromEntries([...stripe].map(([id, s]) => [id, s.status])) }
 }
 
 const remove = (serve: (req: Request) => Promise<Response>) => serve(new Request('http://f/delete-account', { method: 'POST', headers: { Authorization: 'Bearer t' } }))
@@ -377,4 +407,47 @@ test.describe('Ungültige Angaben an der Kasse (ZK-2)', () => {
       expect((await kasse(f.serve, body)).status).toBe(400)
     })
   }
+})
+
+const ereignis = async (serve: (req: Request) => Promise<Response>, type: string, id: string) => {
+  const raw = JSON.stringify({ type, data: { object: { id, customer: 'cus_1', metadata: { user_id: 'u1', product: 'athlete_plus' } } } })
+  const t = Math.floor(Date.now() / 1000)
+  return serve(new Request('http://f/stripe-webhook', { method: 'POST', headers: { 'Stripe-Signature': await signForTest(raw, 'wh', t) }, body: raw }))
+}
+
+test.describe('Befunde der Gegenprüfung an der Kasse', () => {
+  test('M1: lässt sich die alte Kasse nicht schliessen, gibt es keine neue', async () => {
+    const f = await run('create-checkout', { down: 'POST checkout/sessions/cs_1/expire' })
+    expect((await kasse(f.serve, plus)).status).toBe(200)
+    const second = await kasse(f.serve, plus)
+    expect([second.status, await second.json()]).toEqual([409, { error: 'checkout_failed' }])
+    expect(offen(f.sessions)).toEqual(['cs_1'])
+  })
+
+  test('M2: endet das eingetragene Abo, geht die Zeile auf das weiter bezahlte über', async () => {
+    const f = await run('stripe-webhook', { subs: [sub('sub_a', 'active'), sub('sub_b', 'active')], rows: [row('sub_a', 'active')] })
+    await ereignis(f.serve, 'customer.subscription.updated', 'sub_b')
+    expect(f.db.map((r) => r.stripe_subscription_id)).toEqual(['sub_a'])
+    f.stripe.get('sub_a')!.status = 'canceled'
+    expect((await ereignis(f.serve, 'customer.subscription.deleted', 'sub_a')).status).toBe(200)
+    expect(f.db.map((r) => [r.stripe_subscription_id, r.status])).toEqual([['sub_b', 'active']])
+    expect(f.status().sub_b).toBe('active')
+  })
+
+  const termin = { plan: 'termin', interval: 'once' }
+  const bezahlt = (intent: string, refunded = false) => ({ id: 'cs_1', status: 'complete', created: 1, customer: 'cus_1', mode: 'payment', metadata: { user_id: 'u1', product: 'athlete_termin' }, payment_intent: { status: intent, latest_charge: { refunded } } })
+  for (const [label, intent, refunded, status] of [['bezahlt', 'succeeded', false, 409], ['Lastschrift läuft', 'processing', false, 409], ['Lastschrift gescheitert', 'requires_payment_method', false, 200], ['erstattet', 'succeeded', true, 200]] as const) {
+    test(`M3: Termin ${label}, noch ohne Zeile: ${status}`, async () => {
+      const f = await run('create-checkout', { customers: ['cus_1'] })
+      f.sessions.set('cs_1', bezahlt(intent, refunded))
+      expect((await kasse(f.serve, termin)).status).toBe(status)
+    })
+  }
+
+  test('429 beim Schliessen einer offenen Kasse: nichts wird gelöscht', async () => {
+    const f = await run('delete-account', { customers: ['cus_1'], down: 'POST checkout/sessions/cs_1/expire', downStatus: 429 })
+    f.sessions.set('cs_1', { id: 'cs_1', status: 'open', created: 1, customer: 'cus_1', metadata: { user_id: 'u1', product: 'athlete_plus' } })
+    expect((await remove(f.serve)).status).toBe(502)
+    expect(f.state.deleted).toBe(false)
+  })
 })

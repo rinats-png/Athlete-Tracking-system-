@@ -26,7 +26,7 @@
 
 // @ts-expect-error — Deno-Modulauflösung.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-import { accountMark, isEnded, isMissing, isOurs, listFor, liveSubscriptions, mayTakeOverRow, planFamily, planWebhook, stripeDelete, stripeGet, stripePost, subscriptionState, verifyStripeSignature, type WebhookEvent } from '../_shared/stripe.ts'
+import { accountMark, isEnded, isMissing, isOurs, isRunning, listFor, liveSubscriptions, mayTakeOverRow, planFamily, planWebhook, stripeDelete, stripeGet, stripePost, subscriptionState, verifyStripeSignature, type WebhookEvent } from '../_shared/stripe.ts'
 
 // @ts-expect-error — Deno-Laufzeit.
 const env = (key: string): string => Deno.env.get(key) ?? ''
@@ -175,6 +175,22 @@ Deno.serve(async (req: Request) => {
     }
   }
   await noteDuplicate(admin, fresh.body, userId, product, customer, secretKey)
+  // Endet das eingetragene Abo und läuft ein zweites derselben Stufe weiter (bezahlt), geht die Zeile darauf über.
+  if (userId && product && isEnded(fresh.body.status)) {
+    const { data: held } = await admin.from('entitlements').select('id').eq('stripe_subscription_id', plan.subscriptionId).maybeSingle()
+    const family = planFamily(product)
+    if (held && family && typeof customer === 'string') {
+      const subs = await listFor('subscriptions?status=all', [customer], secretKey)
+      // 500: Stripe wiederholt, sonst stünde jemand, der zahlt, ohne Zugang da.
+      if (!subs) return reply({ error: 'stripe_unavailable' }, 500)
+      const next = liveSubscriptions(subs, userId, family, env).find((s) => s.id !== plan.subscriptionId && s.metadata?.product === product && isRunning(subscriptionState(s as unknown as Record<string, unknown>).status))
+      if (next) {
+        const { error } = await admin.from('entitlements').update({ ...subscriptionState(next as unknown as Record<string, unknown>).patch, stripe_subscription_id: next.id }).eq('stripe_subscription_id', plan.subscriptionId)
+        if (error) return reply({ error: 'write_failed' }, 500)
+        return reply({ ok: true, moved: true }, 200)
+      }
+    }
+  }
   // Zuerst über die Abo-Kennung; ein Abo, das der Webhook noch nicht kennt
   // (erstes Ereignis nach der Kasse), über die Metadaten.
   const { data: updated, error } = await admin.from('entitlements').update(patch).eq('stripe_subscription_id', plan.subscriptionId).select('id')

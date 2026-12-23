@@ -17,7 +17,7 @@
 
 // @ts-expect-error — Deno-Modulauflösung; diese Datei läuft nicht im Browser-Bau.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-import { allowedOrigins, APP_MARK, checkoutConflict, corsFor, customerFields, customerFor, founderCouponFields, listFor, liveSubscriptions, newestSession, planFamily, priceEnvName, productOf, RUNNING_STATUSES, stripePost } from '../_shared/stripe.ts'
+import { allowedOrigins, APP_MARK, boughtOnce, checkoutConflict, corsFor, customerFields, customerFor, founderCouponFields, listFor, liveSubscriptions, newestSession, planFamily, priceEnvName, productOf, RUNNING_STATUSES, stripePost, type StripeObject } from '../_shared/stripe.ts'
 
 // @ts-expect-error — Deno steht nur zur Laufzeit der Edge Function bereit.
 const env = (key: string): string => Deno.env.get(key) ?? ''
@@ -103,7 +103,10 @@ Deno.serve(async (req: Request) => {
   const family = choice.interval === 'once' ? null : planFamily(choice.product)
   // Bezahlt, aber noch nicht eingetragen: der Anbieter weiss es vor der Datenbank.
   const running = async (): Promise<'already_owned' | 'use_change_plan' | 'checkout_failed' | null> => {
-    if (!family) return null
+    if (!family) {
+      const bought = await boughtOnce(account.all, userId, choice.product, secretKey)
+      return bought === null ? 'checkout_failed' : bought ? 'already_owned' : null
+    }
     const subs = await listFor('subscriptions?status=all', account.all, secretKey)
     if (!subs) return 'checkout_failed'
     const live = liveSubscriptions(subs, userId, family, env)
@@ -160,13 +163,18 @@ Deno.serve(async (req: Request) => {
   }
   const open = await listFor('checkout/sessions?status=open', account.all, secretKey)
   if (!open) return giveUp('checkout_failed', 502)
-  const same = open.filter((s) => s.metadata?.user_id === userId && (family ? planFamily(s.metadata?.product) === family : s.metadata?.product === choice.product))
+  const sameKind = (list: StripeObject[]) => list.filter((s) => s.metadata?.user_id === userId && (family ? planFamily(s.metadata?.product) === family : s.metadata?.product === choice.product))
+  const same = sameKind(open)
   if (newestSession(same) && newestSession(same)!.id !== own) return giveUp('checkout_failed', 409)
   let stuck = false
   for (const s of same) if (s.id !== own && !(await expire(s.id)).ok) stuck = true
-  // Eine Kasse, die sich nicht schliessen liess, ist vielleicht eben bezahlt worden.
+  // Liess sich eine nicht schliessen (500, 429, Zeitüberschreitung) und ist sie noch offen, gibt es keine neue.
+  if (stuck) {
+    const still = await listFor('checkout/sessions?status=open', account.all, secretKey)
+    if (!still || sameKind(still).some((s) => s.id !== own)) return giveUp('checkout_failed', 409)
+  }
+  // Eine Kasse, die nicht mehr offen ist, ist vielleicht eben bezahlt worden.
   const after = await running()
   if (after) return giveUp(after, after === 'checkout_failed' ? 502 : 409)
-  if (stuck && !family) return giveUp('checkout_failed', 409)
   return json(req, { url: res.body.url }, 200)
 })
