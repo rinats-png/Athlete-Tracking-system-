@@ -69,6 +69,8 @@ async function heben(page: Page, wert: number) {
   for (const feld of ['liftEvent', 'liftGear', 'dopingTested']) await page.getByTestId(`variant-${feld}`).selectOption('1')
   await page.getByRole('button', { name: 'Ergebnis speichern' }).click({ timeout: 5000 })
   await page.waitForURL('**/ergebnis/**')
+  // Erst weiter, wenn die Ergebnisseite steht: Firefox bricht einen Seitenwechsel mitten im Laden ab.
+  await page.getByTestId('result-actions').waitFor()
 }
 
 test('zwölf Wochen: der gewechselte Referenzstand ändert die Einordnung, nie die Messung', async ({ page }) => {
