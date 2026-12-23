@@ -161,8 +161,15 @@ export function shownFields(lists: DayLists, before: Map<string, unknown> = new 
   return out
 }
 
+const prints = new WeakMap<DayLists, string>()
 /** Fingerabdruck dessen, was reist. */
-export const listsHash = (lists: DayLists): string => hashOf(Object.fromEntries(Object.entries(lists).filter(([, f]) => f.live.length + f.over.length > 0).map(([key, f]) => [key, { live: f.live.map((e) => [e.id, e.v]), over: f.over }])))
+export function listsHash(lists: DayLists): string {
+  const known = prints.get(lists)
+  if (known !== undefined) return known
+  const print = hashOf(Object.fromEntries(Object.entries(lists).filter(([, f]) => f.live.length + f.over.length > 0).map(([key, f]) => [key, { live: f.live.map((e) => [e.id, e.v]), over: f.over }])))
+  prints.set(lists, print)
+  return print
+}
 
 // --- Die Zeile auf dem Server -----------------------------------------------------------
 
@@ -194,14 +201,15 @@ export const rowPayload = (lists: DayLists, like: Entry): Entry => ({ ...dayEntr
  * steht. Sonst stehen beide nebeneinander, und ein Mensch entscheidet. Auch ein gleicher Wert bekommt dann seinen Eintrag
  * (T4): Löst jemand den fremden ab, der den hiesigen nie sah, bleibt dieser stehen.
  */
-export function lift(mine: Map<string, unknown>, there: DayLists, known: { fields: Record<string, string>; ids: string[] } | undefined, id: string): DayLists {
+export function lift(mine: Map<string, unknown>, there: DayLists, known: { fields: Record<string, string>; ids: readonly string[] | ((key: string) => readonly string[]) } | undefined, id: string): DayLists {
+  const idsOf = (key: string) => (known === undefined ? [] : typeof known.ids === 'function' ? known.ids(key) : known.ids)
   let out = there
   for (const key of new Set([...mine.keys(), ...Object.keys(there), ...Object.keys(known?.fields ?? {})])) {
     const here = mine.get(key)
     const live = there[key]?.live ?? []
     if (known && hashOf(here) === (known.fields[key] ?? '')) continue
     if (here === undefined && live.length === 0) continue
-    out = enter(out, key, here ?? null, live.filter((e) => known?.ids.includes(e.id)).map((e) => e.id), id)
+    out = enter(out, key, here ?? null, live.filter((e) => idsOf(key).includes(e.id)).map((e) => e.id), id)
   }
   return out
 }

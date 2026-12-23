@@ -22,7 +22,7 @@ import { MERGE_ROOM } from '@/domain/listLimit'
  *    Testfall, nicht eine Reihe von Feldzuweisungen irgendwo im Ladepfad.
  */
 
-export const CURRENT_SCHEMA_VERSION = 53
+export const CURRENT_SCHEMA_VERSION = 54
 
 // --- Bausteine ---------------------------------------------------------------
 
@@ -660,6 +660,24 @@ const diaryEntrySchema = z.object({
   createdAt: isoDate,
   updatedAt: isoDate,
 })
+
+/**
+ * Die Tagesregel (ab Version 54): je Tag und Feld, welche Einträge gelten und welche abgelöst sind (`domain/syncDay.ts`).
+ * `diary` zeigt, was daraus folgt. `null`: Dieses Gerät hat seine Tage aus der Zeit davor noch nicht mit dem Konto
+ * verglichen; bis dahin entstehen keine Listen (`docs/sync/TAGESREGEL.md`).
+ */
+const dayListsSchema = z.record(
+  z.string().max(120),
+  z.object({
+    live: z.array(z.object({ id: z.string().min(1).max(80), v: z.unknown().transform((v): unknown => v ?? null), fresh: z.literal(true).optional() })),
+    over: z.array(z.string().max(80)),
+  }),
+)
+const daysSchema = z.record(dayString, dayListsSchema)
+/** Die Listen aus einer Zeile des Kontos; `null` = unlesbar. */
+export const parseDayLists = (raw: unknown): z.infer<typeof dayListsSchema> | null => dayListsSchema.safeParse(raw).data ?? null
+/** Ob der Bestand diesen Tagebuchtag annimmt. */
+export const isDiaryDay = (raw: unknown): boolean => diaryEntrySchema.safeParse(raw).success
 
 /**
  * Welche freiwilligen Felder dieser Athlet im Tagebuch sehen will.
@@ -1813,6 +1831,8 @@ const athleteSchema = z.object({
   observations: z.array(observationSchema).default([]),
   /** Tagebuch, ein Eintrag je Tag. Zeitlich sortiert wird beim Lesen, nie beim Schreiben. */
   diary: z.array(diaryEntrySchema).default([]),
+  /** Dieselben Tage mit ihren Listen, je Tag. Verlässt das Gerät nur in den Zeilen des Tagebuchs. */
+  tage: daysSchema.nullable().default(null),
   /** Freiwillige Tagebuchfelder, die dieser Athlet eingeschaltet hat. */
   diaryFields: z.array(diaryFieldSchema).default([]),
   /** Importierte Aktivitäten (Strava, Garmin …) für den Bereich «Läufe». Nur auf dem Gerät. */
@@ -2723,6 +2743,12 @@ export const MIGRATIONS: Migration[] = [
       athletes: (data.athletes ?? []).map((athlete: any) => (Array.isArray(athlete?.health?.consents) ? { ...athlete, health: { ...athlete.health, consents: athlete.health.consents.map((c: any) => regranted(athlete.health, c)) } } : athlete)),
     }),
   },
+  {
+    from: 53,
+    to: 54,
+    describe: 'Tagesregel: Platz für die Listen je Tag. Sie entstehen beim ersten Vergleich mit dem Konto, nicht hier (domain/syncDays.ts)',
+    run: (data: any) => ({ ...data, version: 54, athletes: (data.athletes ?? []).map((athlete: any) => ({ ...athlete, tage: athlete?.tage ?? null })) }),
+  },
 ]
 
 /**
@@ -2804,6 +2830,7 @@ export function emptyAthlete(id = 'athlete-1'): ValidatedAthlete {
     results: [],
     observations: [],
     diary: [],
+    tage: {},
     diaryFields: [],
     workouts: [],
     trainingBlocks: [],

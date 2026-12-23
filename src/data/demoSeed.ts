@@ -523,6 +523,7 @@ export function buildDemoData(): StoredData {
         archived: false,
         observations: [],
         diary: DEMO_DIARY,
+        tage: {},
         diaryFields: ['stress', 'soreness'],
         workouts: DEMO_WORKOUTS,
         trainingBlocks: [],

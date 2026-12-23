@@ -64,6 +64,9 @@ export interface Conflict {
   revision: number | null
   /** Ganze Athleten: die verschlüsselten Einträge dort, die dieses Gerät nicht kannte, als Fingerabdruck. */
   health?: string
+  /** Tagebuch: der Tag, und welche Einträge beim Fragen zu sehen waren, je Feld (`syncDays.ts`). */
+  day?: string
+  seen?: Record<string, string[]>
 }
 
 export const conflictKey = (c: Pick<Conflict, 'athleteId' | 'area' | 'id'>): string => `${c.athleteId}/${c.area}/${c.id}`

@@ -1,6 +1,7 @@
 import type { StoredAthlete } from '@/lib/store/localStore'
 import { arrange, entriesOf, fieldsOf, hashOf, listOf, markKey, newerMark, packMarks, signatureOf, twinKey, withList, SERIES_AREAS, type DeletionMark, type Entry, type SeriesArea } from './syncRecords'
 import { GONE, OPEN, decide, isOpen, isShared, learned, sharedOf, standing, takeTheirs, type Conflict, type Shared } from './syncMerge'
+import type { DayLists } from './syncDay'
 
 /**
  * Tägliche Einträge abgleichen: eine Zeile je Eintrag, dieselben drei Stände
@@ -38,6 +39,10 @@ export interface SeriesPush {
   shared: Shared | null
   /** Dazu ist eine Frage offen: Gelingt das Schreiben, ist DIES die dortige Fassung, um die es geht. */
   theirs?: Entry
+  /** Tagebuch: gesundheitsnahe Listen aus einem alten Dokument, die unverändert mitgehen. Noch nicht ausgewertet. */
+  hidden?: DayLists
+  /** Tagebuch: Diese weitere Zeile geht, weil alles in jener steht. Noch nicht ausgewertet. */
+  into?: string
 }
 
 export interface SeriesPlan {
