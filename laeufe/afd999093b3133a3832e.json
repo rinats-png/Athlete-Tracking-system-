@@ -1,0 +1,15 @@
+{
+ "schluessel": "afd999093b3133a3832e",
+ "commit": "9a782573",
+ "baum": "148c60b9a1fe11dd",
+ "projekt": "phone",
+ "tests": "tests/abnahmeBehebung.spec.ts tests/abnahme-p1p2.spec.ts tests/abnahme-personenwechsel.spec.ts tests/trainingStartFlow.spec.ts",
+ "umwelt": [
+  "VITE_PLAN_ADVICE"
+ ],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "neuWeil": "unabhaengige Nachpruefung WIS-3",
+ "status": "läuft",
+ "am": "2026-12-23T18:27Z"
+}
