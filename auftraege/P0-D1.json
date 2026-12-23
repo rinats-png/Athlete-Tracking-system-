@@ -1,0 +1,19 @@
+{
+ "art": "bau",
+ "prio": 1,
+ "schreibt": [
+  "src/lib/supabase/healthSync.ts",
+  "src/lib/health/",
+  "src/lib/supabase/sensitiveConsent.ts"
+ ],
+ "haengtAb": [],
+ "status": "in Arbeit",
+ "id": "P0-D1",
+ "titel": "D Gesundheitseinträge zweier Geräte, Wächter (ohne sync.ts)",
+ "wer": "P0-D-Agent",
+ "abnahme": "Gegenproben, Fremdprüfung",
+ "ausgang": "e850eea8",
+ "angelegt": "2026-12-23T17:14Z",
+ "seit": "2026-12-23T17:14Z",
+ "aktiv": "2026-12-23T17:14Z"
+}
