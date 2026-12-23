@@ -91,7 +91,7 @@ export default defineConfig({
       workbox: {
         // Testdurchführung muss auch im Funkloch der Halle funktionieren.
         // webp gehörte anfangs nicht dazu — die Körperansicht fehlte offline.
-        globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2,webmanifest}'],
+        globPatterns: ['third-party-notices.txt', '**/*.{js,css,html,svg,png,webp,woff2,webmanifest}'],
         // Die Testbilder (rund 9 MB) gehören nicht in den Vorab-Zwischenspeicher:
         // sie sind Beiwerk, die Vorschrift steht auch ohne sie. Sie werden beim
         // ersten Ansehen gespeichert und danach offline gezeigt.
