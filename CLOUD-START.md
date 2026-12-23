@@ -51,6 +51,7 @@ KYDON_DIST=/tmp/kydon-dist KYDON_PORT=4780 npx playwright test tests/<datei>.spe
 |---|---|---|
 | `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` | Backend-Adresse und öffentlicher Schlüssel beim Bau | Für Tests Platzhalter; nie produktiv |
 | `VITE_TRAINING_PLAN` | `off` / `on` / `preview` | alle drei prüfen |
+| `VITE_PLAN_ADVICE` | `preview` / fehlt | nur für Prüfungen `preview`; fehlt in der Auslieferung |
 | `VITE_BILLING`, `VITE_RACE_WEATHER`, `VITE_CHECKIN_SHARE`, `VITE_AI_PHRASE`, `VITE_PLAN_ASSIGN` | Funktionsschalter | Standard aus; siehe `.env.example` |
 | `KYDON_DIST`, `KYDON_PORT`, `KYDON_NO_SERVER` | Prüfbau-Verzeichnis, Port, Test ohne Server | Playwright-Konfiguration |
 | `CHROMIUM_PATH`, `PLAYWRIGHT_BROWSERS_PATH`, `TZ`, `CI` | Browser und Zeitzone der Tests | einige Tests rechnen in UTC (bekannt) |
