@@ -3,7 +3,7 @@
  "prio": 1,
  "schreibt": [],
  "haengtAb": [],
- "status": "in Arbeit",
+ "status": "fertig",
  "id": "P0-G",
  "titel": "G Unabhängige Integritätsprüfung Löschung Stufe 1 gegen laufenden Abgleich",
  "wer": "Fremdprüfung",
@@ -12,5 +12,9 @@
  "ausgang": "0567e080",
  "angelegt": "2026-12-23T16:55Z",
  "seit": "2026-12-23T16:55Z",
- "aktiv": "2026-12-23T16:55Z"
+ "aktiv": "2026-12-23T17:07Z",
+ "verdichtungen": 36,
+ "ergebnis": "Stufe 1 gegen laufenden Abgleich: Ja am lokalen Stapel; Grenze: Fremdschlüssel in Produktion ungeprüft",
+ "gleich": 0,
+ "commit": "b22ddac0"
 }
