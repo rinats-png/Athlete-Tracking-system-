@@ -24,3 +24,16 @@ export const statusVisible = (status: 'unreviewed' | 'reviewed', mode: PlanMode)
  * Steigerungen bei Schmerz.
  */
 export const suggestsFromFeedback = (mode: PlanMode): boolean => mode === 'preview'
+
+/**
+ * Modus für automatische, auf die Person bezogene Empfehlungen: berechneter
+ * Plan, Planempfehlung, Last- und Tempovorschlag, Steigerung und Entlastung.
+ * Ungeprüfte Regeln brauchen dafür zusätzlich zur Vorschau den eigenen
+ * Schalter; fehlt er, ist es wie in einem Bau ohne Trainingsbereich. Geprüfte
+ * Regeln (`live`) hängen nicht daran. Was gespeichert ist und was der Mensch
+ * selbst wählt, richtet sich weiter nach `planMode`.
+ */
+export function adviceModeOf(plan: string | undefined, advice: string | undefined): PlanMode {
+  const mode = planMode(plan)
+  return mode === 'preview' && advice !== 'preview' ? 'off' : mode
+}
