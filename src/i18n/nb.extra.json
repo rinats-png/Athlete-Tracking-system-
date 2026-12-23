@@ -1508,6 +1508,7 @@
       "noConsent": "Ingen kategori samtykket ennå. Du kan bare dele det som finnes i dataene dine.",
       "coachHasNoKey": "Denne treneren har ennå ingen nøkkel. Vedkommende må logge inn én gang med frasen sin.",
       "unnamedCoach": "Trenerkonto uten navn",
+      "someCoach": "en trenerkonto",
       "give": "Del",
       "refresh": "Frisk opp",
       "revoke": "Trekk tilbake",
@@ -1524,8 +1525,9 @@
         "failed": "Det gikk ikke.",
         "changed": "Samtykket for denne kategorien er endret, kanskje på en annen enhet. Ingenting ble delt."
       },
-      "ended": "{{category}} til {{coach}}: appen har trukket delingen tilbake fordi det er uklart om samtykket bak den fortsatt gjelder. Du kan dele på nytt.",
-      "endedEntry": "{{category}} til {{coach}}: du har slettet en oppføring. Appen kunne ikke fjerne den enkeltvis fra avskriften og har derfor trukket tilbake hele delingen. Du kan dele på nytt.",
+      "ended": "{{category}} til {{coach}}: appen har trukket delingen tilbake fordi det er uklart om samtykket bak den fortsatt gjelder.",
+      "endedEntry": "{{category}} til {{coach}}: du har slettet en oppføring. Appen kunne ikke fjerne den enkeltvis fra avskriften og har derfor trukket tilbake hele delingen.",
+      "endedAgain": "Du kan dele på nytt.",
       "endedSeen": "Forstått",
       "elsewhere": "Andre delinger fra denne kontoen",
       "unknownPerson": "Personen finnes ikke på denne enheten"

@@ -1508,6 +1508,7 @@
       "noConsent": "Nog geen categorie toegestaan. Je kunt alleen delen wat in je gegevens staat.",
       "coachHasNoKey": "Deze trainer heeft nog geen sleutel aangemaakt. Hij moet één keer inloggen met zijn zin.",
       "unnamedCoach": "Trainersaccount zonder naam",
+      "someCoach": "een trainersaccount",
       "give": "Delen",
       "refresh": "Verversen",
       "revoke": "Intrekken",
@@ -1524,8 +1525,9 @@
         "failed": "Dat is niet gelukt.",
         "changed": "De toestemming voor deze categorie is gewijzigd, misschien op een ander apparaat. Er is niets gedeeld."
       },
-      "ended": "{{category}} aan {{coach}}: de app heeft dit delen ingetrokken, omdat onduidelijk is of de toestemming erachter nog geldt. Je kunt opnieuw delen.",
-      "endedEntry": "{{category}} aan {{coach}}: je hebt een item verwijderd. De app kon het niet afzonderlijk uit het afschrift halen en heeft daarom het hele delen ingetrokken. Je kunt opnieuw delen.",
+      "ended": "{{category}} aan {{coach}}: de app heeft dit delen ingetrokken, omdat onduidelijk is of de toestemming erachter nog geldt.",
+      "endedEntry": "{{category}} aan {{coach}}: je hebt een item verwijderd. De app kon het niet afzonderlijk uit het afschrift halen en heeft daarom het hele delen ingetrokken.",
+      "endedAgain": "Je kunt opnieuw delen.",
       "endedSeen": "Begrepen",
       "elsewhere": "Ander gedeeld materiaal van dit account",
       "unknownPerson": "Persoon niet op dit apparaat"

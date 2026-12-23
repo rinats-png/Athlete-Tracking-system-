@@ -1508,6 +1508,7 @@
       "noConsent": "Todavía no has consentido ninguna categoría. Solo puedes compartir lo que existe en tus datos.",
       "coachHasNoKey": "Este entrenador aún no ha creado una clave. Tiene que entrar una vez con su frase.",
       "unnamedCoach": "Cuenta de entrenador sin nombre",
+      "someCoach": "una cuenta de entrenador",
       "give": "Compartir",
       "refresh": "Actualizar",
       "revoke": "Retirar",
@@ -1524,8 +1525,9 @@
         "failed": "No ha funcionado.",
         "changed": "El consentimiento para esta categoría ha cambiado, quizá en otro dispositivo. No se ha compartido nada."
       },
-      "ended": "{{category}} a {{coach}}: la aplicación ha retirado esta copia compartida porque no está claro si el consentimiento correspondiente sigue vigente. Puedes volver a compartirla.",
-      "endedEntry": "{{category}} a {{coach}}: has borrado una entrada. La aplicación no pudo quitarla por separado de la copia y por eso ha retirado toda la copia compartida. Puedes volver a compartirla.",
+      "ended": "{{category}} a {{coach}}: la aplicación ha retirado esta copia compartida porque no está claro si el consentimiento correspondiente sigue vigente.",
+      "endedEntry": "{{category}} a {{coach}}: has borrado una entrada. La aplicación no pudo quitarla por separado de la copia y por eso ha retirado toda la copia compartida.",
+      "endedAgain": "Puedes volver a compartirla.",
       "endedSeen": "Entendido",
       "elsewhere": "Otras copias compartidas desde esta cuenta",
       "unknownPerson": "La persona no está en este dispositivo"

@@ -1508,6 +1508,7 @@
       "noConsent": "Noch keine Kategorie eingewilligt. Freigeben kannst du nur, was es in deinem Bestand gibt.",
       "coachHasNoKey": "Dieser Trainer hat noch keinen Schlüssel angelegt. Er muss sich einmal mit seiner Phrase anmelden.",
       "unnamedCoach": "Trainerkonto ohne Namen",
+      "someCoach": "ein Trainerkonto",
       "give": "Freigeben",
       "refresh": "Auffrischen",
       "revoke": "Zurückziehen",
@@ -1524,8 +1525,9 @@
         "failed": "Hat nicht geklappt.",
         "changed": "Die Einwilligung für diese Kategorie hat sich geändert, vielleicht auf einem anderen Gerät. Es wurde nichts freigegeben."
       },
-      "ended": "{{category}} an {{coach}}: Die App hat diese Freigabe zurückgezogen, weil unklar ist, ob die Einwilligung dahinter noch gilt. Du kannst neu freigeben.",
-      "endedEntry": "{{category}} an {{coach}}: Du hast einen Eintrag gelöscht. Die App konnte ihn nicht einzeln aus der Abschrift nehmen und hat darum die ganze Freigabe zurückgezogen. Du kannst neu freigeben.",
+      "ended": "{{category}} an {{coach}}: Die App hat diese Freigabe zurückgezogen, weil unklar ist, ob die Einwilligung dahinter noch gilt.",
+      "endedEntry": "{{category}} an {{coach}}: Du hast einen Eintrag gelöscht. Die App konnte ihn nicht einzeln aus der Abschrift nehmen und hat darum die ganze Freigabe zurückgezogen.",
+      "endedAgain": "Du kannst neu freigeben.",
       "endedSeen": "Verstanden",
       "elsewhere": "Weitere Freigaben dieses Kontos",
       "unknownPerson": "Person nicht auf diesem Gerät"

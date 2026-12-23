@@ -1508,6 +1508,7 @@
       "noConsent": "No category consented to yet. You can only share what exists in your data.",
       "coachHasNoKey": "This coach has not created a key yet. They need to sign in with their phrase once.",
       "unnamedCoach": "Coach account without a name",
+      "someCoach": "a coach account",
       "give": "Share",
       "refresh": "Refresh",
       "revoke": "Withdraw",
@@ -1524,8 +1525,9 @@
         "failed": "That did not work.",
         "changed": "The consent for this category has changed, perhaps on another device. Nothing was shared."
       },
-      "ended": "{{category}} to {{coach}}: the app withdrew this share because it is unclear whether the consent behind it still applies. You can share it again.",
-      "endedEntry": "{{category}} to {{coach}}: you deleted an entry. The app could not remove it from the copy on its own, so it withdrew the whole share. You can share again.",
+      "ended": "{{category}} to {{coach}}: the app withdrew this share because it is unclear whether the consent behind it still applies.",
+      "endedEntry": "{{category}} to {{coach}}: you deleted an entry. The app could not remove it from the copy on its own, so it withdrew the whole share.",
+      "endedAgain": "You can share it again.",
       "endedSeen": "Understood",
       "elsewhere": "Other shares from this account",
       "unknownPerson": "Person not on this device"

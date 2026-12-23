@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Share2, ShieldOff } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
@@ -37,13 +37,19 @@ import { HEALTH_CATEGORIES, type HealthCategory } from '@/lib/store/schema'
  * OHNE PHRASE KEINE FREIGABE: sie braucht den privaten Schlüssel dieses
  * Kontos, und der liegt in der Phrase eingewickelt. Der Entzug braucht sie
  * nicht. `revokeOnly`: der Bereich ist zu (Stufe, Alter), es bleibt der Entzug.
+ *
+ * Hat die App eine Freigabe von sich aus beendet, steht das hier, bis der Mensch
+ * es gesehen hat: auch ohne Netz und auch, wenn der Bereich zu ist. Der Vermerk
+ * liegt auf dem Gerät, der Name des Trainers nicht: solange er nicht geladen
+ * ist, heisst es «ein Trainerkonto».
  */
 export function SharePanel({ revokeOnly = false }: { revokeOnly?: boolean }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const { activeAthleteId, athletes, health, store, syncTarget, mode } = useAppData()
   const [ready, setReady] = useState<'checking' | 'locked' | 'ready' | 'off'>('checking')
-  const [coaches, setCoaches] = useState<CoachRow[]>([])
+  /** `null`: noch unterwegs oder nicht zu holen. */
+  const [linked, setLinked] = useState<CoachRow[] | null>(null)
   const [shares, setShares] = useState<OwnShare[]>([])
   const [busy, setBusy] = useState('')
   const [error, setError] = useState<string | null>(null)
@@ -61,7 +67,9 @@ export function SharePanel({ revokeOnly = false }: { revokeOnly?: boolean }) {
     // Das Schlüsselpaar wird hier angelegt, falls es noch keines gibt —
     // beim ersten Mal, wo es gebraucht wird, nicht auf Vorrat.
     const envelope = state.state === 'unlocked' && !revokeOnly ? await ensureEnvelope(state.key) : null
-    setCoaches(await myCoaches())
+    const answer = await myCoaches()
+    known.current = answer != null
+    setLinked(answer)
     await refresh()
     setReady(envelope ? 'ready' : 'locked')
   }
@@ -69,8 +77,14 @@ export function SharePanel({ revokeOnly = false }: { revokeOnly?: boolean }) {
     setShares(await ownShares())
     setEnded(endedShares())
   }
+  const known = useRef(false)
   useEffect(() => {
     void load()
+    const back = () => {
+      if (!known.current) void load()
+    }
+    window.addEventListener('online', back)
+    return () => window.removeEventListener('online', back)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   // Nach einem Widerruf oder einer Löschung geht die Freigabe von selbst; die Liste zeigt, was danach noch läuft.
@@ -86,9 +100,12 @@ export function SharePanel({ revokeOnly = false }: { revokeOnly?: boolean }) {
     [running, health],
   )
 
-  if (ready === 'off') return null
+  const coaches = linked ?? []
   const elsewhere = shares.filter((s) => s.athleteId !== athleteId)
-  if (revokeOnly && shares.length === 0) return null
+  const notes = ended.filter((e) => e.athleteId === athleteId)
+  /** Zu zeigen ist höchstens, was die App beendet hat. */
+  const notesOnly = ready === 'off' || (revokeOnly && shares.length === 0)
+  if (notesOnly && notes.length === 0) return null
 
   const shareOf = (coachId: string, category: HealthCategory) =>
     running.find((s) => s.coachId === coachId && s.category === category)
@@ -114,39 +131,44 @@ export function SharePanel({ revokeOnly = false }: { revokeOnly?: boolean }) {
     else await refresh()
     setBusy('')
   }
-  const coachName = (id: string) => coaches.find((c) => c.coachId === id)?.displayName || t('health.share.unnamedCoach')
+  /** «Ohne Namen» nur, wenn die Antwort da ist und keiner darin steht. */
+  const coachName = (id: string) => {
+    const coach = coaches.find((c) => c.coachId === id)
+    return coach ? coach.displayName || t('health.share.unnamedCoach') : t('health.share.someCoach')
+  }
 
   return (
     <Panel data-testid="health-share">
       <PanelHeader title={t('health.share.title')} subtitle={t('health.share.subtitle')} />
       <div className="px-4 py-3 text-[13px] leading-relaxed">
-        <p className="max-w-[62ch] text-ink-secondary">{t('health.share.intro')}</p>
+        {!notesOnly && <p className="max-w-[62ch] text-ink-secondary">{t('health.share.intro')}</p>}
 
-        {ended
-          .filter((e) => e.athleteId === athleteId)
-          .map((e) => (
-            <div key={`${e.coachId}:${e.category}`} role="status" className="mt-3 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px]" data-testid={`share-ended-${e.category}`}>
-              <p className="max-w-[62ch]">{t(e.why === 'entry' ? 'health.share.endedEntry' : 'health.share.ended', { category: t(`health.categories.${e.category}`), coach: coachName(e.coachId) })}</p>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                className="mt-2"
-                onClick={() => {
-                  dismissEnded(e.athleteId, e.category, e.coachId)
-                  setEnded(endedShares())
-                }}
-              >
-                {t('health.share.endedSeen')}
-              </Button>
-            </div>
-          ))}
+        {notes.map((e) => (
+          <div key={`${e.coachId}:${e.category}`} role="status" className="mt-3 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px]" data-testid={`share-ended-${e.category}`}>
+            <p className="max-w-[62ch]">
+              {t(e.why === 'entry' ? 'health.share.endedEntry' : 'health.share.ended', { category: t(`health.categories.${e.category}`), coach: coachName(e.coachId) })}
+              {!revokeOnly && ` ${t('health.share.endedAgain')}`}
+            </p>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="mt-2"
+              onClick={() => {
+                dismissEnded(e.athleteId, e.category, e.coachId)
+                setEnded(endedShares())
+              }}
+            >
+              {t('health.share.endedSeen')}
+            </Button>
+          </div>
+        ))}
 
-        {ready === 'checking' && <p className="mt-3 text-ink-muted">{t('health.share.checking')}</p>}
+        {ready === 'checking' && !notesOnly && <p className="mt-3 text-ink-muted">{t('health.share.checking')}</p>}
 
         {ready === 'locked' && !revokeOnly && <p className="mt-3 text-ink-secondary" data-testid="share-locked">{t('health.share.locked')}</p>}
 
-        {ready === 'ready' && coaches.length === 0 && (
+        {ready === 'ready' && linked?.length === 0 && (
           <p className="mt-3 text-ink-secondary" data-testid="share-no-coach">{t('health.share.noCoach')}</p>
         )}
 
@@ -155,12 +177,13 @@ export function SharePanel({ revokeOnly = false }: { revokeOnly?: boolean }) {
         )}
 
         {ready !== 'checking' &&
+          !notesOnly &&
           [...coaches, ...unlisted].map((coach) => {
             const rows = HEALTH_CATEGORIES.filter((c) => shareOf(coach.coachId, c) || (ready === 'ready' && coach.hasEnvelope && granted.includes(c)))
             if (ready === 'locked' && rows.length === 0) return null
             return (
             <div key={coach.coachId} className="mt-4 border-t border-line pt-3 first:border-t-0" data-testid={`share-coach-${coach.coachId}`}>
-              <p className="label-tag">{coach.displayName || t('health.share.unnamedCoach')}</p>
+              <p className="label-tag first-letter:uppercase">{coachName(coach.coachId)}</p>
 
               {!coach.hasEnvelope && rows.length === 0 ? (
                 <p className="mt-1 text-[12px] text-ink-muted">{t('health.share.coachHasNoKey')}</p>
@@ -203,7 +226,7 @@ export function SharePanel({ revokeOnly = false }: { revokeOnly?: boolean }) {
             )
           })}
 
-        {elsewhere.length > 0 && (
+        {!notesOnly && elsewhere.length > 0 && (
           <div className="mt-4 border-t border-line pt-3" data-testid="share-elsewhere">
             <p className="label-tag">{t('health.share.elsewhere')}</p>
             <ul className="mt-2 space-y-2">
@@ -226,9 +249,11 @@ export function SharePanel({ revokeOnly = false }: { revokeOnly?: boolean }) {
           </p>
         )}
 
-        <p role="note" className="mt-3 border-l-2 border-line-strong px-3 py-2 text-[12px] leading-relaxed text-ink-secondary" data-testid="share-nature">
-          {t('health.share.nature')}
-        </p>
+        {!notesOnly && (
+          <p role="note" className="mt-3 border-l-2 border-line-strong px-3 py-2 text-[12px] leading-relaxed text-ink-secondary" data-testid="share-nature">
+            {t('health.share.nature')}
+          </p>
+        )}
       </div>
     </Panel>
   )

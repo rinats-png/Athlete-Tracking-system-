@@ -96,11 +96,11 @@ export interface CoachRow {
 }
 
 /** Die aktiv verknüpften Trainer dieses Athleten. */
-export async function myCoaches(): Promise<CoachRow[]> {
+export async function myCoaches(): Promise<CoachRow[] | null> {
   const supabase = await getSupabase()
-  if (!supabase) return []
+  if (!supabase) return null
   const { data, error } = await supabase.rpc('my_coaches')
-  if (error || !Array.isArray(data)) return []
+  if (error || !Array.isArray(data)) return null
   return data.map((r: { coach_id: string; display_name: string | null; has_envelope: boolean }) => ({
     coachId: r.coach_id,
     displayName: r.display_name ?? '',
