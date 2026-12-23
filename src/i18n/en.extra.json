@@ -1754,6 +1754,7 @@
       "quality_flags_recent": "{{count}} of {{total}} measurements from the last 60 days carry a caveat.",
       "pr_beyond_noise": "The new personal best lies outside your measurement variation.",
       "pr_within_noise": "The new personal best still lies within your measurement variation.",
+      "pr_noise_unknown": "Whether the new personal best exceeds the measurement variation is not yet known.",
       "two_declines_beyond_noise": "The two most recent measurements are further below your earlier level than your measurement variation explains.",
       "week_above_own_level_atLeast": "This week is at least {{pct}} % above your usual week.",
       "week_above_own_level": "This week is {{pct}} % above your typical week.",

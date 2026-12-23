@@ -1754,6 +1754,7 @@
       "quality_flags_recent": "{{count}} van {{total}} metingen uit de laatste 60 dagen hebben een voorbehoud.",
       "pr_beyond_noise": "Het nieuwe persoonlijk record ligt buiten je meetvariatie.",
       "pr_within_noise": "Het nieuwe persoonlijk record ligt nog binnen je meetvariatie.",
+      "pr_noise_unknown": "Of het nieuwe persoonlijk record buiten de meetvariatie ligt, is nog niet bekend.",
       "two_declines_beyond_noise": "De twee meest recente metingen liggen verder onder je eerdere niveau dan je meetvariatie verklaart.",
       "week_above_own_level_atLeast": "Deze week ligt minstens {{pct}} % boven je gebruikelijke week.",
       "week_above_own_level": "Deze week ligt {{pct}} % boven je gebruikelijke week.",

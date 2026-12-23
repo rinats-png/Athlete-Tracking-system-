@@ -1754,6 +1754,7 @@
       "quality_flags_recent": "{{count}} av {{total}} mätningar de senaste 60 dagarna har en reservation.",
       "pr_beyond_noise": "Det nya personbästat ligger utanför din mätspridning.",
       "pr_within_noise": "Det nya personbästat ligger fortfarande inom din mätspridning.",
+      "pr_noise_unknown": "Om det nya personbästat ligger utanför mätspridningen vet man ännu inte.",
       "two_declines_beyond_noise": "De två senaste mätningarna ligger längre under din tidigare nivå än din mätspridning förklarar.",
       "week_above_own_level_atLeast": "Den här veckan ligger minst {{pct}} % över din vanliga vecka.",
       "week_above_own_level": "Den här veckan ligger {{pct}} % över din vanliga vecka.",

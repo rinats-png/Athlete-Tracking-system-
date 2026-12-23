@@ -15,8 +15,9 @@ Nach jedem Ergebnis: Ziel (Zeiten in Minuten und Sekunden, Stand in der Messvari
 |---|---|
 | Zielbereich: vorerst kein neues Schema (Koordination, 23.12.). Die Fachlogik kann ihn, die Oberfläche bietet ihn nicht an. Alle 161 Tests haben eine Richtung («mehr» oder «weniger ist besser»), keiner verlangt heute fachlich einen Bereich; Bedarf hätte erst ein Wert mit Zielkorridor (etwa ein Körpermass). Vorschlag dann: additives Feld `testGoalRanges {slug: {min, max}}` samt Migration | später, Betreiber |
 | Wiederholungsabstand 42 Tage: keine übernehmbare Quelle, KYDON-Regel (Recherche 23.12.). Am Ergebnis nicht genannt; wo die Oberfläche ihn nutzt, heisst er «KYDON-Vorgabe». Offen: ob der Wert bleibt | Betreiber |
-| Ein Ziel gilt je Test, nicht je Messvariante: bei mehreren Varianten meldet KYDON deshalb kein «erreicht» und nutzt das Ziel nicht im Wettkampfausblick. Ein Ziel je Variante bräuchte ein neues Feld samt Migration | Koordination, Betreiber |
+| Ein Ziel gilt je Test, nicht je Messvariante: liegen nachweislich andere Ausführungen vor (Last, Strecke, Seite, Variante, Messverfahren), meldet KYDON kein «erreicht». Ein Ziel je Ausführung bräuchte ein neues Feld samt Migration | Koordination, Betreiber |
 | Bei doppelter Schrift rollt die Ergebnisseite quer (Kopf- und Fussleiste, 320 px: 33 px) | Oberfläche/Marke |
+| Das Änderungsurteil kommt jetzt überall aus `judgedChange`/`judgedBetween` (mit dem veröffentlichten Messfehler, wo er passt). Ausgenommen: Formprognose und Ausdauer-Stabilität, die nur mit eigener Streuung rechnen. MF-1 und MF-2 der Abnahme sind offen | Messfehler-Sitzung |
 | Die neuen Texte sind nicht muttersprachlich geprüft | Prüfung |
 
 ## Bewertungsarchitektur (Zweig `cloud/b-bewertung`, [Bericht](BEWERTUNGSARCHITEKTUR.md))

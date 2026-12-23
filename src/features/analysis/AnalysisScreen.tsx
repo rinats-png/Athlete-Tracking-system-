@@ -61,8 +61,8 @@ export function AnalysisDeepDive() {
     () => buildInsights(axes, data.results, data.assessments, data.profile),
     [axes, data.results, data.assessments, data.profile],
   )
-  const comparisons = useMemo(() => baselineComparisons(data.results), [data.results])
-  const regression = useMemo(() => largestRegression(data.results), [data.results])
+  const comparisons = useMemo(() => baselineComparisons(data.results, ratingContextOf(data.profile)), [data.results, data.profile])
+  const regression = useMemo(() => largestRegression(data.results, ratingContextOf(data.profile)), [data.results, data.profile])
 
   const completed = useMemo(
     () =>
@@ -217,7 +217,7 @@ export function AnalysisDeepDive() {
                         <TrendBadge trend={trend} />
                         <FlagList
                           slug={row.testSlug}
-                          flags={flagsFor(row.current, data.results, data.profile)}
+                          flags={flagsFor(row.current, data.results, data.profile, ratingContextOf(data.profile))}
                           className="mt-1"
                         />
                       </td>

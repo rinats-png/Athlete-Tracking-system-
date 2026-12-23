@@ -1754,6 +1754,7 @@
       "quality_flags_recent": "{{count}} des {{total}} mesures des 60 derniers jours portent une réserve.",
       "pr_beyond_noise": "Le nouveau record personnel se situe au-delà de ta variation de mesure.",
       "pr_within_noise": "Le nouveau record personnel se situe encore dans ta variation de mesure.",
+      "pr_noise_unknown": "On ne sait pas encore si le nouveau record dépasse la variation de mesure.",
       "two_declines_beyond_noise": "Les deux mesures les plus récentes sont plus en dessous de ton niveau antérieur que ta variation de mesure ne l'explique.",
       "week_above_own_level_atLeast": "Cette semaine dépasse d’au moins {{pct}} % ta semaine habituelle.",
       "week_above_own_level": "Cette semaine est {{pct}} % au-dessus de ta semaine habituelle.",

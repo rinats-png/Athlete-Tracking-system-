@@ -174,7 +174,7 @@ function FocusRow({
 }) {
   const { t } = useTranslation()
   const { data } = useAppData()
-  const outcome = useMemo(() => focusOutcome(focus, data.results), [focus, data.results])
+  const outcome = useMemo(() => focusOutcome(focus, data.results, ratingContextOf(data.profile)), [focus, data.results, data.profile])
 
   return (
     <li className="py-3">

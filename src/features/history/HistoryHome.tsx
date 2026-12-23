@@ -1,3 +1,5 @@
+import { ratingContextOf } from '@/domain/referenceSelection'
+import { judgedBetween } from '@/domain/performanceAssessment'
 import { useMemo, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -16,7 +18,7 @@ import { PlanRetest } from './PlanRetest'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
 import { journey } from '@/domain/journey'
-import { comparableDevice, comparableResults, judgeAgainst } from '@/domain/change'
+import { comparableDevice, comparableResults } from '@/domain/change'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
 import { DirectionNote } from '@/features/shared/DirectionNote'
 import { sameDevice } from '@/domain/reactionTime'
@@ -87,7 +89,7 @@ export function HistoryHome() {
   const first = points[0] ?? null
   const last = points[points.length - 1] ?? null
   // Erste gegen letzte Messung im Zeitraum, geurteilt nach der einen Regel aus change.ts.
-  const judged = shown.length >= 2 ? judgeAgainst(data.results, shown[shown.length - 1], [shown[0]]) : null
+  const judged = shown.length >= 2 ? judgedBetween(data.results, shown[shown.length - 1], [shown[0]], ratingContextOf(data.profile)) : null
   const change = judged && test ? formatChange(test.slug, judged, locale) : null
   const improved =
     judged == null ? null : judged.verdict === 'better' ? 'improved' : judged.verdict === 'worse' ? 'declined' : judged.verdict === 'within_noise' ? 'withinNoise' : 'noVerdict'

@@ -1754,6 +1754,7 @@
       "quality_flags_recent": "{{count}} av {{total}} målinger de siste 60 dagene har et forbehold.",
       "pr_beyond_noise": "Den nye bestenoteringen ligger utenfor målevariasjonen din.",
       "pr_within_noise": "Den nye bestenoteringen ligger fortsatt innenfor målevariasjonen din.",
+      "pr_noise_unknown": "Om den nye bestenoteringen ligger utenfor målevariasjonen, vet man ennå ikke.",
       "two_declines_beyond_noise": "De to siste målingene ligger lenger under ditt tidligere nivå enn målevariasjonen din forklarer.",
       "week_above_own_level_atLeast": "Denne uken ligger minst {{pct}} % over din vanlige uke.",
       "week_above_own_level": "Denne uken ligger {{pct}} % over din vanlige uke.",

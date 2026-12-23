@@ -1754,6 +1754,7 @@
       "quality_flags_recent": "{{count}} de {{total}} mediciones de los últimos 60 días llevan una salvedad.",
       "pr_beyond_noise": "La nueva mejor marca está fuera de tu variación de medición.",
       "pr_within_noise": "La nueva mejor marca aún está dentro de tu variación de medición.",
+      "pr_noise_unknown": "Aún no se sabe si la nueva mejor marca supera la variación de medición.",
       "two_declines_beyond_noise": "Las dos mediciones más recientes están más por debajo de tu nivel anterior de lo que explica tu variación de medición.",
       "week_above_own_level_atLeast": "Esta semana está al menos un {{pct}} % por encima de tu semana habitual.",
       "week_above_own_level": "Esta semana está un {{pct}} % por encima de tu semana habitual.",

@@ -362,13 +362,13 @@ function comparisonGap(kind: ComparisonKind, result: StoredResult, context: Rati
 export const UNDEFINED_MEASURE: ReadonlySet<string> = new Set(['taaa_test'])
 
 /** Dasselbe Urteil wie im Profil (`baselineComparisons`), Stand dieser Messung. */
-function developmentNet(results: StoredResult[], result: StoredResult): DevelopmentNet | null {
-  const found = baselineComparisons([...earlierComparable(results, result), result]).find((c) => c.current === result)
+function developmentNet(results: StoredResult[], result: StoredResult, context: RatingContext): DevelopmentNet | null {
+  const found = baselineComparisons([...earlierComparable(results, result), result], context).find((c) => c.current === result)
   if (!found) return null
   return { key: 'development|own_baseline', verdict: found.judged.verdict, from: found.baseline.performedAt, to: result.performedAt, days: found.daysBetween }
 }
 
-function developmentOf(results: StoredResult[], result: StoredResult, assessment: PerformanceAssessment): ResultEvaluation['development'] {
+function developmentOf(results: StoredResult[], result: StoredResult, assessment: PerformanceAssessment, context: RatingContext): ResultEvaluation['development'] {
   if (UNDEFINED_MEASURE.has(result.testSlug)) return { kind: 'development', available: false, reason: 'undefined_measure' }
   if (result.score == null) return { kind: 'development', available: false, reason: 'no_value' }
   if (!assessment.observed) return { kind: 'development', available: false, reason: 'first' }
@@ -385,16 +385,16 @@ function developmentOf(results: StoredResult[], result: StoredResult, assessment
     kind: 'development', available: true,
     basisKey: `development|${result.testSlug}|${reliable.comparedTo ?? 'previous'}`,
     strength: reliable.verdict ? 'judged' : tendency ? 'provisional' : 'observed',
-    assessment, net: developmentNet(results, result), limits,
+    assessment, net: developmentNet(results, result, context), limits,
   }
 }
 
-function goalOf(results: StoredResult[], result: StoredResult, goal: number | undefined, assessment: PerformanceAssessment): ResultEvaluation['goal'] {
+function goalOf(results: StoredResult[], result: StoredResult, goal: number | undefined, assessment: PerformanceAssessment, context: RatingContext): ResultEvaluation['goal'] {
   if (UNDEFINED_MEASURE.has(result.testSlug)) return { kind: 'goal', available: false, reason: 'undefined_measure' }
   if (result.score == null) return { kind: 'goal', available: false, reason: 'no_value' }
   const earlier = earlierComparable(results, result)
   // Stand der Messung: spätere zählen nicht mit.
-  const progress = goalProgress([...earlier, result], result.testSlug, goal)
+  const progress = goalProgress([...earlier, result], result.testSlug, goal, context)
   if (!progress) return { kind: 'goal', available: false, reason: 'no_goal' }
   // Das Ziel ist eine feste Zahl ohne Messfehler, deshalb schwankt nur die eine Seite.
   const judged = judgeDifference({
@@ -438,8 +438,8 @@ export function evaluateResult(results: StoredResult[], result: StoredResult, { 
     norm: compared('norm'),
     empirical: compared('empirical'),
     orientation: compared('orientation'),
-    development: developmentOf(results, result, assessment),
-    goal: goalOf(results, result, goal, assessment),
+    development: developmentOf(results, result, assessment, context),
+    goal: goalOf(results, result, goal, assessment, context),
     measurement: assessQuality(result, context),
   }
 }

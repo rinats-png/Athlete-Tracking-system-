@@ -1754,6 +1754,7 @@
       "quality_flags_recent": "{{count}} von {{total}} Messungen der letzten 60 Tage tragen einen Vorbehalt.",
       "pr_beyond_noise": "Die neue Bestleistung liegt ausserhalb deiner Messschwankung.",
       "pr_within_noise": "Die neue Bestleistung liegt noch innerhalb deiner Messschwankung.",
+      "pr_noise_unknown": "Ob die neue Bestleistung über der Messschwankung liegt, ist noch unbekannt.",
       "two_declines_beyond_noise": "Die beiden jüngsten Messungen liegen weiter unter deinem früheren Niveau, als deine Messschwankung erklärt.",
       "week_above_own_level_atLeast": "Diese Woche liegt mindestens {{pct}} % über deiner üblichen Woche.",
       "week_above_own_level": "Diese Woche liegt {{pct}} % über deiner üblichen Woche.",
