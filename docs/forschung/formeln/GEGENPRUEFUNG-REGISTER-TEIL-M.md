@@ -27,11 +27,11 @@ R1 (alte unmögliche CSS-Werte) hindert die Übernahme in die Integration nicht:
 - Lückenlose Bestände am Bildschirm: Form, Fitness, Ermüdung gleich; nur «−0» und «+0» heissen jetzt «0» (L6).
 - L3 bis L5 behoben: 35 Tage als eigene Festlegung und rund 43 % Nachwirkung stehen in allen 8 Sprachen im Register; der falsche Satz «rechnen als Ruhe» ist weg.
 
-**Vollständigkeit.** Form, Fitness und Ermüdung entstehen nur in `runMetrics.ts`; gelesen werden sie nur in `runFinding.ts` und `RunsDashboard.tsx` (Suche nach Importen und nach allen Feldzugriffen, auch in den Serverfunktionen). Start, Cockpit, Trainersicht, Wochenbericht, Bericht, Export, Hinweise und Ask KYDON verwenden sie nicht; 18 Seiten mit offenem und mit belegtem Bestand gelesen, kein Formwort. Die Trainerseiten waren dabei ohne Trainerkonto, dort trägt die Codesuche. `taperProjection` wird nirgends angezeigt. Das Belastungsverhältnis in Cockpit und Belastung kommt aus dem Tagebuch und ist ein anderer Weg.
+**Vollständigkeit.** Form, Fitness und Ermüdung entstehen nur in `runMetrics.ts`; gelesen werden sie nur in `runFinding.ts` und `RunsDashboard.tsx` (Suche nach Importen und nach allen Feldzugriffen, auch in den Serverfunktionen). Start, Cockpit, Trainersicht, Wochenbericht, Bericht, Export, Hinweise und Ask KYDON verwenden sie nicht; 18 Seiten mit zwei Beständen mit offenen Tagen gelesen, kein Formwort. Mit lückenlosem Bestand und für die Trainerseiten (ohne Trainerkonto geöffnet) trägt die Codesuche allein. `taperProjection` wird nirgends angezeigt. Das Belastungsverhältnis in Cockpit und Belastung kommt aus dem Tagebuch und ist ein anderer Weg.
 
 ### M1, mittel, neu: lange Lücken wirken jenseits der 35 Tage weiter bis zum Befund
 
-45 offene Tage, danach 35 lückenlose Lauftage mit gleicher Last wie davor: Form −30, «Du bist stark belastet», kein Hinweis auf die Lücke (Bildschirm). 60 offen: −34,5; 120 offen: −42,7. Bei 6 harten Einheiten je Woche ab 90 offenen Tagen (−26,3). Bei 4 Läufen je Woche nie (höchstens −14,0). Der Fehler ist alt, nicht durch L1–L6 entstanden, aber derselbe wie L1.
+45 offene Tage, danach 35 lückenlose Lauftage mit gleicher Last wie davor: Form −30, «Du bist stark belastet», kein Hinweis auf die Lücke (Bildschirm). 60 offen: −34,5; 120 offen: −42,7. Bei 6 harten Einheiten je Woche ab 90 offenen Tagen (−26,3). Bei 4 Läufen je Woche bis 150 offene Tage nicht (höchstens −14,0). Der Fehler ist alt, nicht durch L1–L6 entstanden, aber derselbe wie L1.
 Kleinste Lösung: Reicht eine Lücke weiter zurück, keinen Befund «stark belastet» und kein Formwort, solange sie nachwirkt, sonst mindestens der Satz mit dem Grund. Wie weit zurück, ist eine Festlegung der App.
 
 ### Zusammen mit `e2e98d18`
