@@ -1,0 +1,12 @@
+{
+ "schluessel": "5b0f43b9b836829f2a63",
+ "commit": "e4c1ee70",
+ "baum": "f4900b2a453fcf1a",
+ "projekt": "phone",
+ "tests": "tests/abnahme-achse-ohne-wert.spec.ts",
+ "umwelt": [],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "status": "läuft",
+ "am": "2026-12-23T17:32Z"
+}
