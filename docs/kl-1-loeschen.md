@@ -25,6 +25,9 @@ laufende Abos und offene Kassen enden vorher.
 - **Zweites Gerät oder Fenster:** Abgleich, Gesundheitsabgleich und -freigabe, Check-in-Freigabe und
   Push-Einträge laden nichts hoch, sobald der Server `data_deleted` meldet. Der Abgleich fragt vor jedem
   Schreibblock erneut (`src/lib/supabase/accountState.ts`).
+- **Zweites Fenster:** wird der Bestand in einem Fenster entfernt, schreiben die anderen nichts mehr und beginnen neu.
+- **Kassen ohne Kunden:** die Funktion sucht offene und in den letzten vier Tagen bezahlte Kassen auch über die
+  Konto-Kennung, weil `create-checkout` auf `main` keinen Kunden kennzeichnet. `cloud/b-kasse` ist dafür nicht nötig.
 - **409 Teaminhaber:** eigene Meldung mit dem nächsten Schritt. Kommt das Nein erst, nachdem Abos beendet sind
   (jemand tritt währenddessen bei) oder scheitert danach ein Schritt, sagt die Funktion `subscriptions_ended` und
   die App nennt es.
@@ -38,6 +41,12 @@ laufende Abos und offene Kassen enden vorher.
 - Ein bereits laufender Schreibblock wird nicht unterbrochen; ohne Migration B nimmt die Datenbank ihn an.
 - Ein halb gelöschtes Konto gleicht nicht mehr ab, bis die Löschung abgeschlossen ist. Will der Mensch es doch
   weiter nutzen, muss der Betreiber den Vermerk entfernen; die App bietet dafür nichts an.
+- Lädt der Inhaber während der Löschung neu ein und jemand tritt zwischen letzter Teamprüfung und Löschen bei,
+  verliert dieses Mitglied das Team ohne Meldung. Schliessen lässt sich das nur in der Datenbank (Migration).
+- Die Suche nach Kassen liest alle offenen und die jüngsten bezahlten Kassen des Stripe-Kontos, höchstens 2000 je
+  Art; darüber wird nichts gelöscht und der Fall steht in `security_events`. Am echten Anbieter ist sie nicht geprüft.
+- Hängt ein Schreiben des eigenen Abgleichs während eines halben Abbruchs, kann ein Dokument liegen bleiben; der
+  zweite Anlauf entfernt es.
 - Nach vollständiger Löschung bleibt der lokale Bestand auf anderen Geräten liegen.
 - Ist die Sitzung abgelaufen und das Konto schon weg, sagt die App «Sitzung abgelaufen».
 - Die Wege Gesundheitsabgleich und -freigabe haben keinen eigenen Prüffall.

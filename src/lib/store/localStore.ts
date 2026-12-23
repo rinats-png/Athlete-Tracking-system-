@@ -58,7 +58,7 @@ import {
  * Validierung und Migration liegen in `schema.ts` und laufen bei jedem Laden.
  */
 
-const STORAGE_KEY = 'kydon.data.v1'
+export const STORAGE_KEY = 'kydon.data.v1'
 
 export type StoredData = ValidatedData
 /**

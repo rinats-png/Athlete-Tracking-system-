@@ -25,7 +25,7 @@
 
 // @ts-expect-error — Deno-Modulauflösung; diese Datei läuft nicht im Browser-Bau.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-import { accountMark, findCustomers, isEnded, isMissing, isOurs, listFor, stripeDelete, stripeGet, stripePost, subscriptionsToCancel } from '../_shared/stripe.ts'
+import { accountMark, findCustomers, isEnded, isMissing, isOurs, listFor, sessionsOf, stripeDelete, stripeGet, stripePost, subscriptionsToCancel } from '../_shared/stripe.ts'
 
 // @ts-expect-error — Deno steht nur zur Laufzeit der Edge Function bereit.
 const env = (key: string): string => Deno.env.get(key) ?? ''
@@ -205,8 +205,9 @@ Deno.serve(async (req: Request) => {
     const customers = [...new Set([...found, ...rows.map((r: { stripe_customer_id?: unknown }) => r.stripe_customer_id).filter((c: unknown): c is string => typeof c === 'string' && c !== '')])]
     // Offene Kassen zuerst schliessen: danach kann nichts mehr neu bezahlt werden.
     const open = await listFor('checkout/sessions?status=open', customers, stripeKey)
-    if (!open) return failed('Kassen lesen', 502)
-    for (const session of open) {
+    const unbound = await sessionsOf(userId, 'open', stripeKey)
+    if (!open || !unbound) return failed('Kassen lesen', 502)
+    for (const session of new Map([...open, ...unbound].map((s) => [s.id, s])).values()) {
       if (session.metadata?.user_id !== userId) continue
       const res = await stripePost(`checkout/sessions/${encodeURIComponent(session.id)}/expire`, stripeKey, {})
       // 400: eben bezahlt oder abgelaufen; das Abo steht dann gleich in der Liste, sonst beendet es der Webhook.
@@ -228,12 +229,37 @@ Deno.serve(async (req: Request) => {
       if (!res.ok && !isMissing(res)) return failed('Abo lesen', res.status)
       if (res.ok) known.set(id, res.body.status)
     }
+    // Eben bezahlt, aber noch nicht eingetragen und ohne gekennzeichneten Kunden. Erst NACH dem Schliessen der offenen
+    // Kassen gelesen: was dazwischen bezahlt wurde, steht hier.
+    const paid = await sessionsOf(userId, 'complete', stripeKey)
+    if (!paid) return failed('Käufe lesen', 502)
+    for (const session of paid) {
+      const id = (session as { subscription?: unknown }).subscription
+      if (typeof id !== 'string' || known.has(id)) continue
+      const res = await stripeGet(`subscriptions/${encodeURIComponent(id)}`, stripeKey)
+      if (!res.ok && !isMissing(res)) return failed('Abo lesen', res.status)
+      if (res.ok && (res.body.metadata as { user_id?: unknown } | undefined)?.user_id === userId) known.set(id, res.body.status)
+    }
     for (const [id, status] of known) {
       if (isEnded(status)) continue
       const res = await stripeDelete(`subscriptions/${encodeURIComponent(id)}`, stripeKey)
       if (!res.ok && !isMissing(res)) return failed('Abo beenden', res.status)
       if (res.ok) ended++
     }
+  }
+
+  // Das Team noch einmal, unmittelbar vor dem Löschen: zwischen der ersten Prüfung und hier liegen die Anfragen beim
+  // Zahlungsanbieter. Erst die offenen Einladungen weg, damit niemand mehr dazukommt, dann zählen.
+  const teamId = (team.data as { id?: string } | null)?.id
+  if (teamId) {
+    const invites = await admin.from('team_invites').delete().eq('team_id', teamId)
+    const joined = await admin.from('team_members').select('user_id').eq('team_id', teamId).neq('user_id', userId)
+    const failed = invites.error ?? joined.error
+    if (failed && !noTeams(failed)) {
+      console.error('delete-account: Team', failed.message)
+      return json(req, afterBilling('delete_failed'), 500)
+    }
+    if (joined.data?.length) return json(req, afterBilling('team_has_members'), 409)
   }
 
   // Nachweis für den Webhook: nur was zu einem HIER gelöschten Konto gehört,
@@ -250,20 +276,6 @@ Deno.serve(async (req: Request) => {
       return json(req, afterBilling('delete_failed'), 500)
     }
   } else if (markError) console.error('delete-account: Vermerk', markError.message)
-
-  // Das Team noch einmal, unmittelbar vor dem Löschen: zwischen der ersten Prüfung und hier liegen die Anfragen beim
-  // Zahlungsanbieter. Erst die offenen Einladungen weg, damit niemand mehr dazukommt, dann zählen.
-  const teamId = (team.data as { id?: string } | null)?.id
-  if (teamId) {
-    const invites = await admin.from('team_invites').delete().eq('team_id', teamId)
-    const joined = await admin.from('team_members').select('user_id').eq('team_id', teamId).neq('user_id', userId)
-    const failed = invites.error ?? joined.error
-    if (failed && !noTeams(failed)) {
-      console.error('delete-account: Team', failed.message)
-      return json(req, afterBilling('delete_failed'), 500)
-    }
-    if (joined.data?.length) return json(req, afterBilling('team_has_members'), 409)
-  }
 
   // ENTWURF (Migration B nicht freigegeben): das Konto nimmt ab jetzt nichts mehr an. Als EIGENE Anfrage, in einer
   // Transaktion mit dem Löschen verklemmt es sich (docs/sync/EINSPIELREIHENFOLGE.md, Abschnitt 2). Nach den Abos:

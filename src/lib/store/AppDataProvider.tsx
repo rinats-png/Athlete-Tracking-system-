@@ -19,6 +19,7 @@ import {
   removeAssessment,
   removeResult,
   saveData,
+  STORAGE_KEY,
   upsertAssessment,
   upsertBiometric,
   upsertResult,
@@ -430,8 +431,24 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode])
 
+  /**
+   * Ein anderes Fenster hat den Bestand entfernt (Konto gelöscht, Gerät geleert). Dieses hält ihn noch im Speicher und
+   * schriebe ihn mit der nächsten Eingabe zurück: ab jetzt nichts mehr schreiben und neu beginnen.
+   */
+  const removedElsewhere = useRef(false)
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.storageArea !== localStorage || (e.key !== null && !(e.key === STORAGE_KEY && e.newValue === null))) return
+      removedElsewhere.current = true
+      window.location.assign('/')
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [])
+
   const commitStore = useCallback(
     (next: StoredData) => {
+      if (removedElsewhere.current) return
       storeRef.current = next
       setStore(next)
       if (!saveData(next)) setStorageBlocked(true)

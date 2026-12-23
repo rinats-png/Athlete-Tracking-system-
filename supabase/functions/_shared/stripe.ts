@@ -214,6 +214,26 @@ export async function customerFor(userId: string, email: string | undefined, kno
   return res.ok && typeof res.body.id === 'string' ? { all: [res.body.id] } : null
 }
 
+/**
+ * Kassen dieses Kontos OHNE den Umweg über den Kunden: nicht jede Fassung der Kasse legt einen an, jede schreibt
+ * aber die Konto-Kennung. Bezahlte nur aus den letzten vier Tagen — länger stellt Stripe keine Meldung neu zu.
+ * null = nicht vollständig lesbar.
+ */
+export async function sessionsOf(userId: string, status: 'open' | 'complete', secretKey: string): Promise<StripeObject[] | null> {
+  const since = status === 'complete' ? `&created[gte]=${Math.floor(Date.now() / 1000) - 4 * 86_400}` : ''
+  const out: StripeObject[] = []
+  let after = ''
+  for (let page = 0; page < 20; page++) {
+    const res = await stripeGet(`checkout/sessions?status=${status}&limit=100${since}${after}`, secretKey)
+    if (!res.ok) return null
+    const data = (res.body.data ?? []) as StripeObject[]
+    out.push(...data.filter((s) => s.metadata?.user_id === userId))
+    if (res.body.has_more !== true || data.length === 0) return out
+    after = `&starting_after=${encodeURIComponent(data[data.length - 1].id)}`
+  }
+  return null
+}
+
 /** Alle Einträge einer Liste bei diesen Kunden (bis 100 je Kunde); null = nicht lesbar. */
 export async function listFor(path: 'subscriptions?status=all' | 'checkout/sessions?status=open', customers: readonly string[], secretKey: string): Promise<StripeObject[] | null> {
   const out: StripeObject[] = []

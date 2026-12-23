@@ -191,6 +191,21 @@ for (const code of ['delete_failed', 'billing_cancel_failed']) {
   })
 }
 
+test('zweites Fenster: nach dem Räumen schreibt eine Eingabe nichts zurück', async ({ page }) => {
+  await open(page)
+  const second = await page.context().newPage()
+  await second.route('**/*.supabase.co/**', (route) => route.abort())
+  await second.goto('/profil', { waitUntil: 'domcontentloaded' })
+  const name = second.getByLabel('Vorname').first()
+  await name.waitFor()
+  await page.getByTestId('sign-out-wipe').click()
+  await page.getByTestId('sign-out-wipe-confirm').click()
+  await page.getByRole('button', { name: /Demo ansehen/ }).or(page.getByRole('button', { name: /Anmelden/ })).first().waitFor()
+  await name.fill('Zurueck', { timeout: 3000 }).then(() => name.press('Tab')).catch(() => {})
+  await second.waitForTimeout(500)
+  expect(await page.evaluate(() => localStorage.getItem('kydon.data.v1')?.includes('Zurueck') ?? false)).toBe(false)
+})
+
 /** Die übrigen Wege, die von selbst hochladen: Check-ins für den Trainer und die Push-Termine. */
 async function uploads(dataDeleted: boolean): Promise<string[]> {
   const fake = `export const isSupabaseConfigured = () => true; export const getSupabase = async () => globalThis.__supabase`
