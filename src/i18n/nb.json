@@ -1370,7 +1370,10 @@
       "not_configured": "Uten konto finnes det ingenting å slette på en server.",
       "offline": "Ingen forbindelse. Prøv igjen senere.",
       "unauthorized": "Økten er utløpt. Logg inn på nytt og prøv igjen.",
-      "failed": "Slettingen mislyktes. Ingenting ble fjernet."
+      "failed": "Slettingen mislyktes. Ingenting ble fjernet.",
+      "partial": "Dataene dine på serveren er slettet, men påloggingskontoen er ikke det. Ingenting er fjernet fra denne enheten. Trykk på «Slett kontoen permanent» igjen.",
+      "unknown": "Det kom ikke noe entydig svar. Det er uklart om noe ble slettet. Prøv igjen når du har forbindelse.",
+      "team_has_members": "Teamet ditt har fortsatt andre medlemmer. Fjern dem eller oppløs teamet, og slett deretter kontoen på nytt."
     },
     "signedInAs": "Logget inn som {{name}}",
     "planChosen": "Valgt nivå: {{plan}}",
@@ -1408,6 +1411,7 @@
     "never": "Aldri synkronisert.",
     "result": "{{pushed}} lastet opp, {{pulled}} hentet, {{series}} oppføringer synkronisert.",
     "offline": "Ingen tilkobling. Synkroniseringen tar igjen når du er på nett igjen.",
+    "accountDeleted": "Denne kontoen er slettet, eller slettingen er påbegynt. Ingenting lastes opp. Velg «Slett kontoen permanent» under kontoen din for å fullføre.",
     "conflictTitle": "Avvikende tilstand",
     "conflictBody": "Denne utøveren ble endret på en annen enhet. KYDON overskrev ingenting — begge tilstander er intakte. Lagre eksporten din først, og bestem deretter.",
     "conflictKeepLocal": "Last opp denne journalen",

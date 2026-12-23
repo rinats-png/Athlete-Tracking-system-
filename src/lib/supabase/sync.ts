@@ -4,6 +4,7 @@ import type { StoredAthlete, StoredData } from '@/lib/store/localStore'
 import { carriesSeries, mergeSeries, planSeriesPush, stripSeries, type SeriesRow } from './series'
 import { clearCarryChoice, readCarryChoice } from '@/lib/coachStatus'
 import { isBlankPlaceholder } from '@/lib/store/placeholder'
+import { accountState, isDataDeleted, mayUpload } from './accountState'
 
 /**
  * Synchronisierung: der Bestand als Zweitschrift auf dem Server.
@@ -128,7 +129,7 @@ export interface SyncReport {
   seriesPulled: number
   /** Athleten, bei denen der Serverstand des Dokuments fremd ist. */
   conflicts: string[]
-  reason: null | 'offline' | 'not_signed_in' | 'unknown'
+  reason: null | 'offline' | 'not_signed_in' | 'account_deleted' | 'unknown'
   /** Der Bestand hat gewechselt (Team beigetreten oder verlassen). */
   poolSwitched?: boolean
 }
@@ -162,7 +163,9 @@ export async function syncOnce(
 
   const { data: auth } = await supabase.auth.getUser()
   const me = auth.user?.id
-  if (!me) return fail('not_signed_in')
+  if (!me) return fail((await accountState(supabase)) === 'gone' ? 'account_deleted' : 'not_signed_in')
+  // Halb gelöschtes Konto: weder holen (der leere Serverstand gilt nicht) noch schreiben.
+  if (isDataDeleted(auth.user)) return fail('account_deleted')
 
   // In welchem Bestand arbeite ich? Ohne Antwort (alte Datenbank, Fehler):
   // im eigenen — das ist der Stand vor den Teams und nie ein fremder.
@@ -246,7 +249,12 @@ export async function syncOnce(
   const foreign = remoteSeries.filter((r) => r.device_id !== device)
   if (foreign.length > 0) seriesPulled = onSeries(foreign)
 
+  // Seit dem Start kann gelöscht worden sein — auf diesem oder einem anderen
+  // Gerät. Deshalb vor jedem Schreibblock noch einmal fragen.
+  const stopped = async (): Promise<SyncReport> => ({ ok: false, pushed, pulled, seriesPushed, seriesPulled, conflicts, reason: (await accountState(supabase)) === 'active' ? 'unknown' : 'account_deleted' })
+
   // --- 3. Dokumente schreiben -------------------------------------------------
+  if (!(await mayUpload(supabase, me))) return stopped()
   for (const athlete of athletesNow) {
     const row = remote.get(athlete.id)
     const expected = seen[athlete.id] ?? null
@@ -315,6 +323,7 @@ export async function syncOnce(
   // für Athleten mit Dokumentkonflikt: eine Tagebuchzeile hat keinen
   // Streitfall, und sie zurückzuhalten hiesse, sie zu verlieren, wenn der
   // Konflikt zugunsten des Servers aufgelöst wird.
+  if (!(await mayUpload(supabase, me))) return stopped()
   for (const athlete of athletesNow) {
     // Der Bestand nach dem Einarbeiten der fremden Zeilen — sonst würden
     // eben geholte Einträge gleich wieder hochgeschrieben.

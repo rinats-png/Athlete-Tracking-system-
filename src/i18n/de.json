@@ -1370,7 +1370,10 @@
       "not_configured": "Ohne Konto gibt es nichts auf einem Server zu löschen.",
       "offline": "Keine Verbindung. Bitte später erneut versuchen.",
       "unauthorized": "Die Sitzung ist abgelaufen. Bitte neu anmelden und erneut versuchen.",
-      "failed": "Das Löschen ist fehlgeschlagen. Es wurde nichts entfernt."
+      "failed": "Das Löschen ist fehlgeschlagen. Es wurde nichts entfernt.",
+      "partial": "Deine Daten auf dem Server sind gelöscht, das Anmeldekonto noch nicht. Auf diesem Gerät bleibt alles erhalten. Bitte tippe erneut auf «Konto endgültig löschen».",
+      "unknown": "Es kam keine eindeutige Antwort. Ob etwas gelöscht wurde, ist offen. Bitte versuche es mit Verbindung erneut.",
+      "team_has_members": "Dein Team hat noch weitere Mitglieder. Entferne sie oder löse das Team auf und lösche das Konto dann erneut."
     },
     "signedInAs": "Angemeldet als {{name}}",
     "planChosen": "Gewählte Stufe: {{plan}}",
@@ -1408,6 +1411,7 @@
     "never": "Noch nie abgeglichen.",
     "result": "{{pushed}} hochgeladen, {{pulled}} geholt, {{series}} Einträge abgeglichen.",
     "offline": "Keine Verbindung. Der Abgleich holt es nach, sobald du wieder online bist.",
+    "accountDeleted": "Dieses Konto ist gelöscht oder seine Löschung wurde begonnen. Es wird nichts hochgeladen. Zum Abschliessen unter Konto «Konto endgültig löschen» wählen.",
     "conflictTitle": "Abweichender Stand",
     "conflictBody": "Dieser Athlet wurde auf einem anderen Gerät geändert. KYDON hat nichts überschrieben — beide Stände sind unversehrt. Sichere zuerst deinen Export, dann entscheide.",
     "conflictKeepLocal": "Diesen Bestand hochladen",

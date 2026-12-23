@@ -1,4 +1,5 @@
 import { getSupabase, isSupabaseConfigured } from './client'
+import { accountState } from './accountState'
 import { noteFailure, noteSuccess, remainingDelayMs } from './throttle'
 import { trackEvent } from '@/lib/analytics'
 
@@ -209,26 +210,34 @@ export async function requestPasswordReset(email: string): Promise<boolean> {
  */
 export type DeleteAccountOutcome =
   | { ok: true }
-  | { ok: false; reason: 'not_configured' | 'offline' | 'unauthorized' | 'failed' }
+  | { ok: false; reason: 'not_configured' | 'offline' | 'unauthorized' | 'failed' | 'partial' | 'unknown' | 'team_has_members' }
 
 export async function deleteAccount(): Promise<DeleteAccountOutcome> {
   if (!isSupabaseConfigured()) return { ok: false, reason: 'not_configured' }
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, reason: 'offline' }
 
+  let status: number | undefined
+  let code: unknown
   try {
     const { data, error } = await supabase.functions.invoke('delete-account', { method: 'POST' })
-    if (error) {
-      // Ein 401 heisst: die Sitzung trägt nicht mehr. Das ist etwas anderes
-      // als ein Fehler auf dem Server, und der Bildschirm sagt etwas anderes
-      // dazu — anmelden statt es später versuchen.
-      const status = (error as { context?: { status?: number } }).context?.status
-      return { ok: false, reason: status === 401 ? 'unauthorized' : 'failed' }
-    }
-    return (data as { ok?: boolean } | null)?.ok === true
-      ? { ok: true }
-      : { ok: false, reason: 'failed' }
+    if (!error && (data as { ok?: boolean } | null)?.ok === true) return { ok: true }
+    const response = (error as { context?: Response } | null)?.context
+    status = response?.status
+    code = ((await response?.json?.().catch(() => null)) as { error?: unknown } | null)?.error
   } catch {
-    return { ok: false, reason: 'offline' }
+    /* Keine Antwort: der Server kann trotzdem gelöscht haben. */
   }
+  if (code === 'team_has_members') return { ok: false, reason: 'team_has_members' }
+
+  // Eine verlorene Antwort oder ein Fehler sagt nicht, was geschehen ist. Der
+  // Kontozustand schon: auch ein zweiter Anlauf nach halbem Abbruch, der
+  // scheitert, darf nicht «nichts entfernt» behaupten.
+  const state = await accountState(supabase)
+  if (state === 'gone') return { ok: true }
+  if (state === 'data_deleted' || code === 'auth_delete_failed') return { ok: false, reason: 'partial' }
+  // Ein 401 heisst: die Sitzung trägt nicht mehr. Anmelden statt später versuchen.
+  if (status === 401) return { ok: false, reason: 'unauthorized' }
+  // Nur diese Antworten kommen nachweislich VOR dem Löschen der Daten.
+  return { ok: false, reason: code === 'delete_failed' || code === 'billing_cancel_failed' ? 'failed' : 'unknown' }
 }

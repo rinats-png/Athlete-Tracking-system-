@@ -1370,7 +1370,10 @@
       "not_configured": "Sans compte, il n'y a rien à supprimer sur un serveur.",
       "offline": "Pas de connexion. Veuillez réessayer plus tard.",
       "unauthorized": "La session a expiré. Reconnectez-vous puis réessayez.",
-      "failed": "La suppression a échoué. Rien n'a été supprimé."
+      "failed": "La suppression a échoué. Rien n'a été supprimé.",
+      "partial": "Vos données sur le serveur sont supprimées, mais pas encore le compte de connexion. Rien n'a été retiré de cet appareil. Touchez à nouveau « Supprimer définitivement le compte ».",
+      "unknown": "Aucune réponse claire n'est arrivée. On ne sait pas si quelque chose a été supprimé. Réessayez une fois connecté.",
+      "team_has_members": "Votre équipe compte encore d'autres membres. Retirez-les ou dissolvez l'équipe, puis supprimez à nouveau le compte."
     },
     "signedInAs": "Connecté en tant que {{name}}",
     "planChosen": "Offre choisie : {{plan}}",
@@ -1408,6 +1411,7 @@
     "never": "Jamais synchronisé.",
     "result": "{{pushed}} envoyés, {{pulled}} récupérés, {{series}} entrées synchronisées.",
     "offline": "Pas de connexion. La synchronisation rattrapera dès que tu seras en ligne.",
+    "accountDeleted": "Ce compte est supprimé ou sa suppression a commencé. Rien n'est envoyé. Pour terminer, choisissez « Supprimer définitivement le compte » dans votre compte.",
     "conflictTitle": "États divergents",
     "conflictBody": "Cet athlète a été modifié sur un autre appareil. KYDON n'a rien écrasé — les deux états sont intacts. Sauvegarde d'abord ton export, puis décide.",
     "conflictKeepLocal": "Envoyer ce dossier",

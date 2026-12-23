@@ -1,4 +1,4 @@
-# KL-1: Kontolöschung, getrennt auslieferbar (Serverteil)
+# KL-1: Kontolöschung, getrennt auslieferbar (Server und App)
 
 **Nicht ausgeliefert. Die Freigabe erteilt der Betreiber gesondert.**
 
@@ -9,29 +9,54 @@ Gegenüber `main` genau zwei Dateien der Funktion `delete-account`:
 - `supabase/functions/delete-account/index.ts`
 - `supabase/functions/_shared/stripe.ts` (wird je Funktion mitgebündelt; andere Funktionen bleiben, wie sie sind)
 
-Keine Migration, keine Änderung an der App, an Preisen, Regeln oder Rechtstexten.
+Keine Migration, keine Änderung an Preisen, Regeln oder Rechtstexten. Die App-Änderungen stehen unten.
 
 Behoben: Abbruch nach den Daten (nichts wirkt weiter: Kalender-Abo, Push, Gesundheitsverbindungen, leeres Team),
 verlorene Antwort des Anmeldedienstes (drei Versuche, «schon weg» ist erledigt), zweites Fenster (beide «erledigt»),
 Teaminhaber mit Mitgliedern (409 ohne jede Änderung, unmittelbar vor dem Löschen noch einmal geprüft),
 laufende Abos und offene Kassen enden vorher.
 
-## Nicht enthalten (braucht Änderungen an der App)
+## App-Teil (Linie `main`, alter Abgleich)
 
-- Die App auf `main` meldet nach einem halben Abbruch «Es wurde nichts entfernt» und bei 409 nur einen allgemeinen Fehler.
-- Ein zweites Gerät mit der App auf `main` kann nach einem halben Abbruch gelöschte Daten erneut hochladen.
-- Ohne Migration B kann eine Anfrage, die während der Löschung unterwegs ist, noch eine Zeile schreiben.
+- **Halber Abbruch:** die Meldung sagt, dass die Serverdaten weg sind und das Anmeldekonto noch steht, auch wenn
+  ein zweiter Anlauf scheitert. «Es wurde nichts entfernt» erscheint nur bei einer Ablehnung vor dem Löschen.
+- **Verlorene Antwort:** die App fragt den Kontozustand beim Server. Konto weg: erledigt, Gerät wird geleert.
+  Vermerk am Konto: halb gelöscht. Sonst: «offen», ohne Behauptung.
+- **Zweites Gerät oder Fenster:** Abgleich, Gesundheitsabgleich und -freigabe, Check-in-Freigabe und
+  Push-Einträge laden nichts hoch, sobald der Server `data_deleted` meldet. Der Abgleich fragt vor jedem
+  Schreibblock erneut (`src/lib/supabase/accountState.ts`).
+- **409 Teaminhaber:** eigene Meldung mit dem nächsten Schritt.
 
-Diese Punkte sind im neuen Stand der App (`cloud/b-laufmarke-p0`) bearbeitet, nicht auf `main`.
+## Grenzen
+
+- Der Schutz greift nur auf Geräten, die den **neuen App-Stand geladen** haben. Ein zweites Gerät mit dem alten
+  Stand kann weiter hochladen.
+- Scheitert serverseitig das Setzen des Vermerks (steht im Protokoll), werden andere Geräte nicht gebremst.
+- Ein bereits laufender Schreibblock wird nicht unterbrochen; ohne Migration B nimmt die Datenbank ihn an.
+- Ein halb gelöschtes Konto gleicht nicht mehr ab, bis die Löschung abgeschlossen ist. Will der Mensch es doch
+  weiter nutzen, muss der Betreiber den Vermerk entfernen; die App bietet dafür nichts an.
+- Nach vollständiger Löschung bleibt der lokale Bestand auf anderen Geräten liegen.
+- Ist die Sitzung abgelaufen und das Konto schon weg, sagt die App «Sitzung abgelaufen».
+- Die Wege Gesundheitsabgleich und -freigabe haben keinen eigenen Prüffall.
 
 ## Prüfen vor der Auslieferung
 
-1. `npx playwright test tests/loeschen-abbruch-server.spec.ts --project=phone` (nachgebauter Server).
+1. Nachgebauter Server, mit Platzhalter-Projekt im Bau (kein echter Dienst, alle Aufrufe werden abgefangen):
+
+   ```bash
+   VITE_SUPABASE_URL=https://pruef.supabase.co VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_pruef \
+   VITE_CHECKIN_SHARE=on npx playwright test tests/loeschen-app.spec.ts tests/loeschen-abbruch-server.spec.ts --project=phone
+   ```
+
+   Vorher darf kein Vorschau-Server auf Port 4173 laufen, sonst wird ein alter Bau geprüft.
 2. Lokaler Stapel (`supabase start`, vorher die Cron-Adresse neutralisieren) und `supabase functions serve`:
    ein Testkonto mit Kalender-Abo, Push-Eintrag und eigenem Team löschen; danach sind die Zeilen weg.
 3. Stripe nur im Testmodus.
 
-Schritt 2 und 3 sind **noch nicht gelaufen**.
+4. Von Hand mit dem lokalen Stapel, zwei Browserfenster desselben Testkontos: halben Abbruch erzwingen, im
+   zweiten Fenster «Jetzt abgleichen» (Meldung, keine neuen Zeilen), dann erneut löschen.
+
+Schritte 2 bis 4 sind **noch nicht gelaufen**.
 
 ## Ausliefern und zurücknehmen
 
@@ -40,3 +65,10 @@ Schritt 2 und 3 sind **noch nicht gelaufen**.
 - Zurück: in einem Arbeitsordner auf dem gemerkten Stand denselben Befehl ausführen. Es gibt keine Datenbankänderung,
   also nichts weiter zurückzusetzen. Bereits gelöschte Konten bleiben gelöscht.
 - Danach beobachten: Funktionsprotokoll (`delete-account:`) und `security_events` (`account_deletion_blocked`).
+
+### App
+
+- Reihenfolge: **erst die Funktion, dann die App.** Ohne die neue Funktion fehlt der Vermerk, der andere Geräte bremst.
+- Die App wird mit dem Zusammenführen nach `main` ausgeliefert (Netlify); das ist ein eigener, freizugebender Schritt.
+- Zurück: den App-Commit mit `git revert` zurücknehmen und erneut ausliefern. Schema und lokaler Bestand sind
+  unverändert. Die Funktion kann dabei stehen bleiben.

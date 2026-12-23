@@ -1,0 +1,187 @@
+import { expect, test, type Page } from '@playwright/test'
+import { build } from 'vite'
+import { fileURLToPath } from 'node:url'
+import { openDemo } from './helpers'
+
+/**
+ * KL-1, App-Teil: halber Abbruch, verlorene Antwort, zweites Gerät, Teaminhaber.
+ * Nachgebauter Server, nichts geht nach aussen. Braucht einen Bau mit hinterlegtem Projekt (VITE_SUPABASE_*).
+ */
+const USER = { id: '00000000-0000-4000-8000-000000000001', email: 'pruef@baseline.test' }
+
+interface Server {
+  gone: boolean
+  dataDeleted: boolean
+  writes: string[]
+  onDelete: 'half' | 'team' | 'lost_gone' | 'lost_half' | 'lost' | 'refused'
+  /** Die Löschung geschieht, während der Abgleich noch liest. */
+  deletedWhileReading?: boolean
+}
+
+async function open(page: Page, init: Partial<Server> = {}): Promise<Server> {
+  const server: Server = { gone: false, dataDeleted: false, writes: [], onDelete: 'half', ...init }
+  await page.route('**/*.supabase.co/**', async (route) => {
+    const url = route.request().url()
+    const method = route.request().method()
+    const json = (status: number, body: unknown) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) })
+    if (url.includes('/auth/v1/user')) {
+      return server.gone
+        ? json(403, { code: 'user_not_found', error_code: 'user_not_found', msg: 'User from sub claim in JWT does not exist' })
+        : json(200, { ...USER, app_metadata: server.dataDeleted ? { data_deleted: true } : {} })
+    }
+    if (url.includes('/auth/v1/logout')) return json(204, {})
+    if (url.includes('/functions/v1/delete-account')) {
+      if (method === 'OPTIONS') return json(200, {})
+      if (server.onDelete === 'team') return json(409, { error: 'team_has_members' })
+      if (server.onDelete === 'refused') return json(500, { error: 'delete_failed' })
+      if (server.onDelete !== 'lost') server.dataDeleted = true
+      if (server.onDelete === 'lost_gone') server.gone = true
+      return server.onDelete === 'half' ? json(500, { error: 'auth_delete_failed' }) : route.abort()
+    }
+    if (url.includes('/rest/v1/rpc/my_pool_owner')) return json(200, USER.id)
+    if (url.includes('/rest/v1/rpc/')) return json(200, null)
+    if (url.includes('/rest/v1/')) {
+      if (method === 'GET' || method === 'HEAD') {
+        if (server.deletedWhileReading && url.includes('athlete_documents')) server.dataDeleted = true
+        return json(200, [])
+      }
+      if (method !== 'OPTIONS') server.writes.push(`${method} ${new URL(url).pathname}`)
+      return json(201, [])
+    }
+    return route.abort()
+  })
+  await page.addInitScript((user) => {
+    if (sessionStorage.getItem('stub')) return
+    sessionStorage.setItem('stub', '1')
+    localStorage.setItem('kydon.sync.enabled', 'on')
+    localStorage.setItem('kydon.auth', JSON.stringify({ access_token: 'stub', refresh_token: 'stub', token_type: 'bearer', expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600, user }))
+  }, USER)
+  await openDemo(page)
+  // openDemo leert den Speicher; die Sitzung kommt danach noch einmal hinein.
+  await page.evaluate(() => sessionStorage.removeItem('stub'))
+  await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  return server
+}
+
+async function confirmDelete(page: Page) {
+  await page.getByTestId('delete-account').click()
+  await page.getByTestId('delete-account-confirm').click()
+  return page.getByRole('alertdialog').getByRole('alert')
+}
+
+const stillHere = (page: Page) => page.evaluate(() => localStorage.getItem('kydon.account.v1'))
+const syncNow = (page: Page) => page.getByRole('button', { name: 'Jetzt abgleichen' }).click()
+
+test('halber Abbruch: sagt, was weg ist, und behauptet nicht «nichts entfernt»', async ({ page }) => {
+  await open(page)
+  const alert = await confirmDelete(page)
+  await expect(alert).toContainText('Daten auf dem Server sind gelöscht')
+  await expect(alert).not.toContainText('nichts entfernt')
+  expect(await stillHere(page)).not.toBeNull()
+})
+
+test('zweiter Anlauf nach halbem Abbruch scheitert: auch dann nicht «nichts entfernt»', async ({ page }) => {
+  await open(page, { dataDeleted: true, onDelete: 'refused' })
+  await expect(await confirmDelete(page)).toContainText('Daten auf dem Server sind gelöscht')
+})
+
+test('der Server lehnt vorher ab: die alte Meldung bleibt', async ({ page }) => {
+  await open(page, { onDelete: 'refused' })
+  await expect(await confirmDelete(page)).toContainText('nichts entfernt')
+})
+
+test('Antwort verloren, Konto weg: gilt als erledigt, das Gerät wird geleert', async ({ page }) => {
+  await open(page, { onDelete: 'lost_gone' })
+  await page.getByTestId('delete-account').click()
+  await page.getByTestId('delete-account-confirm').click()
+  await expect.poll(() => stillHere(page)).toBeNull()
+})
+
+test('Antwort verloren, Konto noch da: halb gelöscht wird erkannt', async ({ page }) => {
+  await open(page, { onDelete: 'lost_half' })
+  await expect(await confirmDelete(page)).toContainText('Daten auf dem Server sind gelöscht')
+})
+
+test('Antwort verloren, nichts erkennbar: offen, keine Behauptung', async ({ page }) => {
+  await open(page, { onDelete: 'lost' })
+  const alert = await confirmDelete(page)
+  await expect(alert).toContainText('Ob etwas gelöscht wurde, ist offen')
+  await expect(alert).not.toContainText('nichts entfernt')
+})
+
+test('Teaminhaber mit Mitgliedern: verständliche Meldung', async ({ page }) => {
+  await open(page, { onDelete: 'team' })
+  await expect(await confirmDelete(page)).toContainText('Team hat noch weitere Mitglieder')
+  expect(await stillHere(page)).not.toBeNull()
+})
+
+test('Gegenprobe: ein gewöhnlicher Abgleich lädt hoch', async ({ page }) => {
+  const server = await open(page)
+  await syncNow(page)
+  await expect.poll(() => server.writes.length).toBeGreaterThan(0)
+})
+
+test('zweites Gerät nach halbem Abbruch: lädt nichts hoch und sagt warum', async ({ page }) => {
+  const server = await open(page, { dataDeleted: true })
+  await syncNow(page)
+  await expect(page.getByText('Es wird nichts hochgeladen')).toBeVisible()
+  expect(server.writes).toEqual([])
+})
+
+test('Löschung während eines laufenden Abgleichs: danach wird nichts geschrieben', async ({ page }) => {
+  const server = await open(page, { deletedWhileReading: true })
+  await syncNow(page)
+  await expect(page.getByText('Es wird nichts hochgeladen')).toBeVisible()
+  expect(server.writes).toEqual([])
+})
+
+/** Die übrigen Wege, die von selbst hochladen: Check-ins für den Trainer und die Push-Termine. */
+async function uploads(dataDeleted: boolean): Promise<string[]> {
+  const fake = `export const isSupabaseConfigured = () => true; export const getSupabase = async () => globalThis.__supabase`
+  const entry = fileURLToPath(new URL('../src/lib/', import.meta.url))
+  const out = (await build({
+    configFile: false,
+    logLevel: 'silent',
+    resolve: { alias: { '@': fileURLToPath(new URL('../src', import.meta.url)) } },
+    build: { write: false, minify: false, ssr: true, rollupOptions: { input: 'virtual:ein', output: { format: 'cjs' } } },
+    ssr: { noExternal: true },
+    plugins: [
+      {
+        name: 'ein',
+        enforce: 'pre',
+        resolveId: (id) => (id === 'virtual:ein' ? '\0ein' : /(^|\/)client$/.test(id) ? '\0client' : null),
+        load: (id) =>
+          id === '\0client' ? fake : id === '\0ein' ? `export { publishCheckins } from '${entry}supabase/checkinShare'; export { syncPushDue, syncPushAgenda } from '${entry}push'` : null,
+      },
+    ],
+  })) as { output: { code?: string }[] }
+  const writes: string[] = []
+  const user = { id: 'u1', app_metadata: dataDeleted ? { data_deleted: true } : {} }
+  const table = (name: string) => {
+    const chain: Record<string, unknown> = {}
+    for (const m of ['select', 'eq']) chain[m] = () => chain
+    chain.maybeSingle = async () => ({ data: null })
+    chain.upsert = async () => (writes.push(name), { error: null })
+    return chain
+  }
+  const scope = { auth: { getUser: async () => ({ data: { user } }), getSession: async () => ({ data: { session: { user } } }) }, from: table }
+  const mod = { exports: {} as Record<string, (...a: unknown[]) => Promise<unknown>> }
+  const g = globalThis as unknown as Record<string, unknown>
+  g.__supabase = scope
+  g.localStorage = { getItem: () => 'on' }
+  try {
+    new Function('module', 'exports', out.output[0].code!)(mod, mod.exports)
+    await mod.exports.publishCheckins([{ day: '2026-09-01', sleep: 3, soreness: 3, stress: 3, mood: 3, energy: 3 }])
+    await mod.exports.syncPushDue('2026-09-01')
+    await mod.exports.syncPushAgenda('competition', '2026-09-01')
+  } finally {
+    delete g.__supabase
+    delete g.localStorage
+  }
+  return writes
+}
+
+test('Check-ins und Push-Termine: nach halbem Abbruch wird nichts neu angelegt', async () => {
+  expect(await uploads(false)).toContain('push_due')
+  expect(await uploads(true)).toEqual([])
+})

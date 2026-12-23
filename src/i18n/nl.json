@@ -1370,7 +1370,10 @@
       "not_configured": "Zonder account valt er op een server niets te verwijderen.",
       "offline": "Geen verbinding. Probeer het later opnieuw.",
       "unauthorized": "De sessie is verlopen. Meld u opnieuw aan en probeer het nogmaals.",
-      "failed": "Verwijderen is mislukt. Er is niets verwijderd."
+      "failed": "Verwijderen is mislukt. Er is niets verwijderd.",
+      "partial": "Uw gegevens op de server zijn verwijderd, het inlogaccount nog niet. Op dit apparaat is niets verwijderd. Tik opnieuw op ‘Account definitief verwijderen’.",
+      "unknown": "Er kwam geen duidelijk antwoord. Het is onbekend of er iets is verwijderd. Probeer het opnieuw zodra u verbinding hebt.",
+      "team_has_members": "Uw team heeft nog andere leden. Verwijder ze of hef het team op en verwijder het account daarna opnieuw."
     },
     "signedInAs": "Aangemeld als {{name}}",
     "planChosen": "Gekozen niveau: {{plan}}",
@@ -1408,6 +1411,7 @@
     "never": "Nooit gesynchroniseerd.",
     "result": "{{pushed}} geüpload, {{pulled}} opgehaald, {{series}} items gesynchroniseerd.",
     "offline": "Geen verbinding. De synchronisatie haalt het in zodra je weer online bent.",
+    "accountDeleted": "Dit account is verwijderd of het verwijderen is begonnen. Er wordt niets geüpload. Kies bij uw account ‘Account definitief verwijderen’ om af te ronden.",
     "conflictTitle": "Afwijkende toestand",
     "conflictBody": "Deze atleet is op een ander apparaat gewijzigd. KYDON heeft niets overschreven — beide toestanden zijn intact. Sla eerst je export op, beslis dan.",
     "conflictKeepLocal": "Dit dossier uploaden",

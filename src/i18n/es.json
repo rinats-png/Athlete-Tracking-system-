@@ -1370,7 +1370,10 @@
       "not_configured": "Sin cuenta no hay nada que eliminar en un servidor.",
       "offline": "Sin conexión. Inténtalo de nuevo más tarde.",
       "unauthorized": "La sesión ha caducado. Inicia sesión de nuevo e inténtalo otra vez.",
-      "failed": "La eliminación ha fallado. No se ha eliminado nada."
+      "failed": "La eliminación ha fallado. No se ha eliminado nada.",
+      "partial": "Tus datos del servidor se han eliminado, pero la cuenta de acceso todavía no. No se ha borrado nada de este dispositivo. Vuelve a pulsar «Eliminar la cuenta definitivamente».",
+      "unknown": "No llegó una respuesta clara. No se sabe si se ha eliminado algo. Vuelve a intentarlo cuando tengas conexión.",
+      "team_has_members": "Tu equipo aún tiene otros miembros. Quítalos o disuelve el equipo y elimina la cuenta de nuevo."
     },
     "signedInAs": "Sesión iniciada como {{name}}",
     "planChosen": "Nivel elegido: {{plan}}",
@@ -1408,6 +1411,7 @@
     "never": "Nunca sincronizado.",
     "result": "{{pushed}} subidos, {{pulled}} descargados, {{series}} entradas sincronizadas.",
     "offline": "Sin conexión. La sincronización se pondrá al día cuando vuelvas a estar en línea.",
+    "accountDeleted": "Esta cuenta está eliminada o su eliminación ha comenzado. No se sube nada. Para terminar, elige «Eliminar la cuenta definitivamente» en tu cuenta.",
     "conflictTitle": "Estado divergente",
     "conflictBody": "Este atleta se modificó en otro dispositivo. KYDON no ha sobrescrito nada — ambos estados están intactos. Guarda primero tu exportación y luego decide.",
     "conflictKeepLocal": "Subir este registro",

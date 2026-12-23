@@ -1,4 +1,5 @@
 import { getSupabase, isSupabaseConfigured } from './client'
+import { mayUpload } from './accountState'
 import type { HealthKeys } from '@/lib/health/crypto'
 import {
   generateEnvelopeKeys,
@@ -122,6 +123,8 @@ export async function shareCategory(
   if (!uid) return { ok: false, reason: isSupabaseConfigured() ? 'not_signed_in' : 'unavailable' }
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, reason: 'unavailable' }
+
+  if (!(await mayUpload(supabase, uid))) return { ok: false, reason: 'failed' }
 
   const { data: coachKey } = await supabase.rpc('envelope_public_of', { p_coach_id: coachId })
   if (typeof coachKey !== 'string' || !coachKey) return { ok: false, reason: 'no_coach_key' }

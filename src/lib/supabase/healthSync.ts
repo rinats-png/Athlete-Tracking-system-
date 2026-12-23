@@ -1,4 +1,5 @@
 import { getSupabase, isSupabaseConfigured } from './client'
+import { isDataDeleted, mayUpload } from './accountState'
 import { getHealthKey, putHealthKey } from '@/lib/store/backup'
 import { checkVerifier, decryptJson, deriveKey, encryptJson, makeVerifier, newSalt, opaqueId, type HealthKeys } from '@/lib/health/crypto'
 import { healthRecords, mergeHealth, planHealthPush, type IncomingHealth, type RemoteHealthRow } from '@/lib/health/sync'
@@ -204,6 +205,7 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
   const { data: auth } = await supabase.auth.getUser()
   const uid = auth.user?.id
   if (!uid) return fail('not_signed_in')
+  if (isDataDeleted(auth.user)) return fail('failed')
 
   const since = readHealthSyncedAt()
   const device = deviceId()
@@ -237,6 +239,7 @@ export async function syncHealthOnce(store: StoredData, key: HealthKeys, onMerge
   for (const [athleteId, incoming] of byAthlete) pulled += onMerge(athleteId, incoming)
 
   // --- 3. Schreiben ---------------------------------------------------------
+  if (!(await mayUpload(supabase, uid))) return { ok: false, pushed, pulled, unreadable, reason: 'failed' }
   for (const athlete of store.athletes) {
     const merged = mergeHealth(athlete, byAthlete.get(athlete.id) ?? []).athlete
     const records = []

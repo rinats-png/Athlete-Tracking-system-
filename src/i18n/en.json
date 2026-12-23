@@ -1370,7 +1370,10 @@
       "not_configured": "Without an account there is nothing on a server to delete.",
       "offline": "No connection. Please try again later.",
       "unauthorized": "The session has expired. Please sign in again and retry.",
-      "failed": "Deletion failed. Nothing was removed."
+      "failed": "Deletion failed. Nothing was removed.",
+      "partial": "Your data on the server has been deleted, but the sign-in account has not. Nothing was removed from this device. Tap “Delete account permanently” again.",
+      "unknown": "There was no clear answer. It is unknown whether anything was deleted. Please try again once you are online.",
+      "team_has_members": "Your team still has other members. Remove them or dissolve the team, then delete the account again."
     },
     "signedInAs": "Signed in as {{name}}",
     "planChosen": "Chosen tier: {{plan}}",
@@ -1408,6 +1411,7 @@
     "never": "Never synced.",
     "result": "{{pushed}} uploaded, {{pulled}} fetched, {{series}} entries synced.",
     "offline": "No connection. The sync will catch up once you are online again.",
+    "accountDeleted": "This account has been deleted or its deletion has started. Nothing is uploaded. To finish, choose “Delete account permanently” under your account.",
     "conflictTitle": "Diverging state",
     "conflictBody": "This athlete was changed on another device. KYDON overwrote nothing — both states are intact. Save your export first, then decide.",
     "conflictKeepLocal": "Upload this record",

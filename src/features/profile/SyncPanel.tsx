@@ -107,6 +107,7 @@ export function SyncPanel() {
             </p>
 
             {report?.reason === 'offline' && <p className="text-ink-secondary">{t('sync.offline')}</p>}
+            {report?.reason === 'account_deleted' && <p role="alert" className="text-warning">{t('sync.accountDeleted')}</p>}
             {report && report.reason == null && (
               <p className="text-ink-secondary">
                 {t('sync.result', { pushed: report.pushed, pulled: report.pulled, series: report.seriesPushed + report.seriesPulled })}

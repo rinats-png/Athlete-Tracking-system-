@@ -1,4 +1,5 @@
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase/client'
+import { mayUpload } from '@/lib/supabase/accountState'
 
 /**
  * Push-Benachrichtigungen (Web Push).
@@ -119,6 +120,7 @@ export async function enablePush(locale: string): Promise<PushState> {
   const json = subscription.toJSON()
   const supabase = await getSupabase()
   if (!supabase || !json.endpoint || !json.keys?.p256dh || !json.keys?.auth) return 'off'
+  if (!(await mayUpload(supabase, userId))) return 'off'
   const { error } = await supabase.from('push_subscriptions').upsert(
     {
       user_id: userId,
@@ -170,6 +172,7 @@ export async function syncPushDue(dueOn: string | null): Promise<void> {
   const dueAt = new Date(`${dueOn}T09:00:00`).toISOString()
   const { data } = await supabase.from('push_due').select('due_at').eq('user_id', userId).maybeSingle()
   if (data && new Date(data.due_at).toISOString() === dueAt) return
+  if (!(await mayUpload(supabase, userId))) return
   await supabase.from('push_due').upsert({ user_id: userId, due_at: dueAt, sent_for: null })
 }
 
@@ -189,6 +192,7 @@ export async function syncPushAgenda(kind: 'competition' | 'assessment', notifyO
   const dueAt = new Date(`${notifyOn}T09:00:00`).toISOString()
   const { data } = await supabase.from('push_agenda').select('due_at').eq('user_id', userId).eq('kind', kind).maybeSingle()
   if (data && new Date(data.due_at).toISOString() === dueAt) return
+  if (!(await mayUpload(supabase, userId))) return
   await supabase.from('push_agenda').upsert({ user_id: userId, kind, due_at: dueAt, sent_for: null })
 }
 

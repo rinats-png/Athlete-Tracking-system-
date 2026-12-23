@@ -1370,7 +1370,10 @@
       "not_configured": "Utan konto finns det inget att radera på en server.",
       "offline": "Ingen anslutning. Försök igen senare.",
       "unauthorized": "Sessionen har gått ut. Logga in igen och försök på nytt.",
-      "failed": "Raderingen misslyckades. Inget togs bort."
+      "failed": "Raderingen misslyckades. Inget togs bort.",
+      "partial": "Dina data på servern är raderade, men inloggningskontot är kvar. Inget har tagits bort från den här enheten. Tryck på ”Radera kontot permanent” igen.",
+      "unknown": "Det kom inget entydigt svar. Det är oklart om något raderades. Försök igen när du har anslutning.",
+      "team_has_members": "Ditt team har fortfarande andra medlemmar. Ta bort dem eller upplös teamet och radera sedan kontot igen."
     },
     "signedInAs": "Inloggad som {{name}}",
     "planChosen": "Vald nivå: {{plan}}",
@@ -1408,6 +1411,7 @@
     "never": "Aldrig synkroniserat.",
     "result": "{{pushed}} uppladdade, {{pulled}} hämtade, {{series}} poster synkade.",
     "offline": "Ingen anslutning. Synkroniseringen kommer ikapp när du är online igen.",
+    "accountDeleted": "Det här kontot är raderat eller så har raderingen påbörjats. Inget laddas upp. Välj ”Radera kontot permanent” under ditt konto för att slutföra.",
     "conflictTitle": "Avvikande tillstånd",
     "conflictBody": "Den här atleten ändrades på en annan enhet. KYDON skrev inte över något — båda tillstånden är intakta. Spara din export först, bestäm sedan.",
     "conflictKeepLocal": "Ladda upp den här posten",
