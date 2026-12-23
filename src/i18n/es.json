@@ -810,7 +810,7 @@
     "noStrengths": "Los puntos fuertes necesitan al menos tres ejes medidos.",
     "potential": "Mayor potencial",
     "potentialBody": "El diagnóstico hasta ahora muestra aquí el mayor margen de mejora.",
-    "potentialUnmeasured": "Aún sin medición aquí — la mayor brecha del perfil.",
+    "potentialUnmeasured": "Aquí aún no hay ninguna medición con valor: el mayor vacío del perfil.",
     "openAnalysis": "Abrir análisis",
     "nextTest": "Próximo test recomendado",
     "lastResult": "Último resultado",
@@ -1814,7 +1814,7 @@
       "first": {
         "chip": "Diagnóstico",
         "title": "Elegir el primer test",
-        "sub": "Tras la primera medición verás aquí tu estado.",
+        "sub": "Tras la primera medición con valor, aquí verás tu estado.",
         "go": "Elegir test"
       }
     },

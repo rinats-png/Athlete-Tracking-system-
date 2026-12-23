@@ -861,3 +861,8 @@ Nachgerechnet und behoben auf `cloud/b-formelabgleich`: [sprint/FORMELBEFUNDE-NE
 | Strecke bei Tragetest, Schlitten, Treppe und Marsch ist freiwillig; ohne Angabe wird nur untereinander verglichen, mit Hinweis. Zum Pflichtfeld machen? | Betreiber |
 | Ziele: Dieser Zweig lässt unbrauchbare Messungen nicht zählen, `cloud/b-entwicklung` sperrt «erreicht» bei verschiedenen Ausführungen. Beide Regeln gelten zusammen und treffen sich in `testGoal.ts` | Zusammenführung |
 | Schranke 0,7 bei der Schwimmschwelle und Lasthinweis beim Sprungprofil sind Festlegungen von KYDON | Fachprüfung |
+
+## Stand 23.12. — Gegenprüfung Korrektur 3, kleine Punkte (R3-4 bis R3-7)
+
+Behoben auf `cloud/b-k3-rest`: Zeitraumfilter im Verlauf zeigt nicht vergleichbare Messungen statt «keine Messung»; ein Ergebnis ohne Wert deckt keine Fähigkeit ab; Testseite, «Heute» und Analyse sagen nicht mehr «noch keine Messung»; «Deine Entwicklung» zählt Messungen ohne vergleichbaren Wert getrennt; Prüffall B3 schützt jetzt.
+R3-1 und R3-2 liegen bei Entwicklung B, der Ruhetag-Teil aus R3-3 bei Training (Nr. 30).

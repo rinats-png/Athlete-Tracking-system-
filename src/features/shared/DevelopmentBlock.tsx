@@ -8,6 +8,7 @@ import { getTest } from '@/data/testCatalog'
 import { gapKey } from '@/domain/meaning'
 import { assessPerformance, type ComparisonKey, type ComparisonOption, type PerformanceAssessment } from '@/domain/performanceAssessment'
 import { incomparableReason } from '@/domain/protocolMatch'
+import { uncountedBefore } from '@/domain/uncounted'
 import { BenchmarkRow } from '@/features/shared/BenchmarkRow'
 import { DirectionNote } from '@/features/shared/DirectionNote'
 import { ratingContextOf } from '@/features/shared/profileContext'
@@ -46,6 +47,8 @@ export function DevelopmentBlock({ results, result, chart = true, className }: {
     )
   }
 
+  const uncounted = uncountedBefore(results, result)
+  const otherShown = a.otherProtocol - uncounted.ranked
   const slug = result.testSlug
   const test = getTest(slug)
   const offered = a.comparisons.filter((c) => c.available)
@@ -59,7 +62,8 @@ export function DevelopmentBlock({ results, result, chart = true, className }: {
       <h3 className="label-tag">{t('development.title')}</h3>
       <p className="mt-0.5 text-[12px] text-ink-muted" data-testid="development-count">
         {t('development.count', { count: a.count })}
-        {a.otherProtocol > 0 && ` ${t('development.otherProtocol', { count: a.otherProtocol })}`}
+        {otherShown > 0 && ` ${t('development.otherProtocol', { count: otherShown })}`}
+        {uncounted.total > 0 && ` ${t('development.uncounted', { count: uncounted.total })}`}
       </p>
 
       {a.stage === 'first' && (

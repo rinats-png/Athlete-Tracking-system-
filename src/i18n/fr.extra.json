@@ -6588,6 +6588,7 @@
     "title": "Ton évolution",
     "count_one": "{{count}} mesure comparable.",
     "count_other": "{{count}} mesures comparables.",
+    "uncounted": "Non comptées faute de valeur comparable : {{count}}.",
     "otherProtocol": "Non comptées, car mesurées autrement : {{count}}.",
     "first": "C'est ta valeur de départ : {{value}} le {{date}}. Tu y compares tout ce que tu mesures plus tard dans les mêmes conditions.",
     "retest": "Mesure à nouveau plus tard : même méthode, même appareil, heure comparable.",

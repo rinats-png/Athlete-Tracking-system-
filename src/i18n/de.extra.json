@@ -6588,6 +6588,7 @@
     "title": "Deine Entwicklung",
     "count_one": "{{count}} vergleichbare Messung.",
     "count_other": "{{count}} vergleichbare Messungen.",
+    "uncounted": "Ohne vergleichbaren Wert, deshalb nicht mitgezählt: {{count}}.",
     "otherProtocol": "Nicht mitgezählt, weil anders gemessen: {{count}}.",
     "first": "Das ist dein Ausgangswert: {{value}} am {{date}}. Damit vergleichst du alles, was du später unter denselben Bedingungen misst.",
     "retest": "Miss später noch einmal: gleiches Verfahren, gleiches Gerät, ähnliche Tageszeit.",

@@ -810,7 +810,7 @@
     "noStrengths": "Styrker kræver mindst tre målte akser.",
     "potential": "Største potentiale",
     "potentialBody": "Diagnostikken indtil nu viser det største forbedringsrum her.",
-    "potentialUnmeasured": "Ingen måling her endnu — det største gab i profilen.",
+    "potentialUnmeasured": "Her mangler der endnu enhver måling med en værdi — det største hul i profilen.",
     "openAnalysis": "Åbn analyse",
     "nextTest": "Næste anbefalede test",
     "lastResult": "Seneste resultat",
@@ -1814,7 +1814,7 @@
       "first": {
         "chip": "Diagnostik",
         "title": "Vælg din første test",
-        "sub": "Efter den første måling ser du din status her.",
+        "sub": "Efter den første måling med en værdi ser du din status her.",
         "go": "Vælg test"
       }
     },

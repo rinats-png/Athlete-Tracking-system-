@@ -6588,6 +6588,7 @@
     "title": "Jouw ontwikkeling",
     "count_one": "{{count}} vergelijkbare meting.",
     "count_other": "{{count}} vergelijkbare metingen.",
+    "uncounted": "Niet meegeteld omdat er geen vergelijkbare waarde is: {{count}}.",
     "otherProtocol": "Niet meegeteld, omdat anders gemeten: {{count}}.",
     "first": "Dit is je beginwaarde: {{value}} op {{date}}. Daarmee vergelijk je alles wat je later onder dezelfde omstandigheden meet.",
     "retest": "Meet later nog eens: dezelfde methode, hetzelfde apparaat, ongeveer hetzelfde tijdstip.",

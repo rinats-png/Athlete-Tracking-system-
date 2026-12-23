@@ -6588,6 +6588,7 @@
     "title": "Tu evolución",
     "count_one": "{{count}} medición comparable.",
     "count_other": "{{count}} mediciones comparables.",
+    "uncounted": "No se cuentan por no tener un valor comparable: {{count}}.",
     "otherProtocol": "No contadas porque se midieron de otra forma: {{count}}.",
     "first": "Este es tu valor inicial: {{value}} el {{date}}. Con él comparas todo lo que midas después en las mismas condiciones.",
     "retest": "Vuelve a medir más adelante: mismo método, mismo aparato, hora parecida.",

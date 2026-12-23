@@ -6588,6 +6588,7 @@
     "title": "Your development",
     "count_one": "{{count}} comparable measurement.",
     "count_other": "{{count}} comparable measurements.",
+    "uncounted": "Not counted for lack of a comparable value: {{count}}.",
     "otherProtocol": "Not counted because measured differently: {{count}}.",
     "first": "This is your starting value: {{value}} on {{date}}. You compare everything you measure later under the same conditions with it.",
     "retest": "Measure again later: same method, same device, similar time of day.",

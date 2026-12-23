@@ -6588,6 +6588,7 @@
     "title": "Din utveckling",
     "count_one": "{{count}} jämförbar mätning.",
     "count_other": "{{count}} jämförbara mätningar.",
+    "uncounted": "Inte medräknade eftersom ett jämförbart värde saknas: {{count}}.",
     "otherProtocol": "Inte medräknade eftersom de mättes på annat sätt: {{count}}.",
     "first": "Det här är ditt startvärde: {{value}} den {{date}}. Med det jämför du allt du mäter senare under samma förhållanden.",
     "retest": "Mät igen senare: samma metod, samma utrustning, ungefär samma tid på dagen.",

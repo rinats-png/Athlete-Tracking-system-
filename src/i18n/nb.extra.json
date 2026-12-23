@@ -6588,6 +6588,7 @@
     "title": "Din utvikling",
     "count_one": "{{count}} sammenlignbar måling.",
     "count_other": "{{count}} sammenlignbare målinger.",
+    "uncounted": "Ikke talt med fordi det mangler en sammenlignbar verdi: {{count}}.",
     "otherProtocol": "Ikke talt med, fordi de er målt på en annen måte: {{count}}.",
     "first": "Dette er startverdien din: {{value}} den {{date}}. Med den sammenligner du alt du måler senere under de samme forholdene.",
     "retest": "Mål igjen senere: samme metode, samme utstyr, omtrent samme tid på dagen.",

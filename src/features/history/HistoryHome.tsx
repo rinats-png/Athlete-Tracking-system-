@@ -1,3 +1,4 @@
+import { incomparableReason } from '@/domain/protocolMatch'
 import { ratingContextOf } from '@/domain/referenceSelection'
 import { judgedBetween } from '@/domain/performanceAssessment'
 import { useMemo, useState } from 'react'
@@ -82,6 +83,10 @@ export function HistoryHome() {
   // Andere Geräte nennt schon der Gerätehinweis; hier zählt nur, was am selben Gerät anders gemessen ist.
   const onDevice = device ? data.results.filter((r) => sameDevice(r.context?.equipment, device)) : data.results
   const comparable = activeSlug ? comparableResults(data.results, activeSlug, device) : []
+  // «Keine Messung» nur, wenn im Zeitraum auch keine ohne Wert oder ohne Vergleich liegt.
+  const unrankedInRange = data.results.filter(
+    (r) => r.testSlug === activeSlug && (r.score == null || incomparableReason(r) != null) && (RANGE_DAYS[range] == null || Date.parse(r.performedAt) >= Date.now() - RANGE_DAYS[range]! * 86_400_000),
+  )
 
   if (measured.length === 0) {
     // Ergebnisse ohne Wert sind trotzdem da: zeigen statt «Noch kein Verlauf».
@@ -163,7 +168,9 @@ export function HistoryHome() {
             options={RANGES.map((key) => ({ value: key, label: t(`historyHome.range.${key}`) }))}
           />
         </div>
-        {points.length === 0 ? (
+        {points.length === 0 && unrankedInRange.length > 0 ? (
+          <WithoutValueList results={unrankedInRange} profile={data.profile} unranked />
+        ) : points.length === 0 ? (
           <p className="px-4 py-6 text-[13px] text-ink-secondary">{t('historyHome.noneInRange')}</p>
         ) : (
           <>
