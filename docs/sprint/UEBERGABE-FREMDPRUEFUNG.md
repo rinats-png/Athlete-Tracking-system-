@@ -24,6 +24,11 @@
 Diese Sitzung hat fünf Verdichtungen erreicht: Laut Auftrag übernimmt eine Nachfolge. Es läuft nichts mehr, und nichts ist halb geprüft.
 SRV-1 prüft die Supabase-Sitzung, nicht doppeln.
 
+**Schon gemeldet, noch nicht begonnen** (Reihenfolge der Koordination erfragen):
+
+1. `cloud/srv-1-app` `6758f6a72`: SV-a und SV-b nachprüfen (`fremdpruefung-srv1-app` SA2 bis SA4), neuer Text in 8 Sprachen (`checkLocale`). `alte-app.real.ts` A3 erwartet laut Koordination bei verlorener Antwort noch den Wortlaut mit Grund.
+2. `cloud/p0-a2-einbau` (P0-A4): TD (`-tagesregel-alt`) und TB-a (`-tagesregel-voll`) dürfen vor dem Endstand beginnen. Nach dem Endstand auch TE, L1c, «Aus dem Team entfernt» und tag-abbruch; der Prüffall zu tag-abbruch wurde angepasst und ist zu beurteilen.
+
 **KL-1 nachstellen:** `aufbau.sh` auf `ccae8b3d` mit Stand `4fb61e28`; dessen `anbieter.mjs` beenden und `kl1-anbieter.mjs` starten (kennt
 Kundensuche und Kassen). Leere Zeilen aus `zugang.env` entfernen. Vor den
 Browserfällen den Nachbau zurücksetzen (`/_set` mit `reset`), sonst sperren Reste aus E17 jede Löschung.
