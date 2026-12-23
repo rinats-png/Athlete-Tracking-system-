@@ -50,6 +50,12 @@ import { cyclicDefaults, paceOffers, runDefaults, sessionHasLoad, sheetParts, sh
 import { localDay } from '@/domain/diary'
 import { isMinor } from '@/domain/minor'
 import { useLockBlocks } from '@/features/plan/useLockBlocks'
+import { ViewedPainNote } from '@/features/plan/ViewedPainNote'
+import { looseReport, realDraft, viewedPain } from '@/domain/pendingReport'
+import { keepLeftPain } from '@/features/workout/keepLeftPain'
+import { newId } from '@/lib/store/localStore'
+import { deviceAccount } from '@/lib/deviceAccount'
+import { readPendingReports, writePendingReports } from '@/lib/pendingReports'
 
 /**
  * Session Player: führt durch die Einheit des Tages. Läuft ohne Netz. Für
@@ -136,7 +142,7 @@ export function SessionPlayerScreen() {
 function SessionPlayer() {
   const { t } = useTranslation()
   const navigate = useNavigate()
-  const { data, trainingBlocks, completePlannedSession, workouts } = useAppData()
+  const { data, trainingBlocks, completePlannedSession, workouts, athletes, activeAthleteId } = useAppData()
   // Für die Sperren: samt noch nicht gespeicherter Beschwerden.
   const lockBlocks = useLockBlocks()
   const locale = useLocale()
@@ -170,6 +176,7 @@ function SessionPlayer() {
   // Stand je Einheit für den Wechsel hin und zurück.
   const units = useRef(new Map<string, { logger: SetLoggerState | null; finish: FinishDraft }>())
   const loggerNow = useRef<SetLoggerState | null>(null)
+  const [painKept, setPainKept] = useState(false)
   const path = session && occurrence ? `/plan/heute?s=${encodeURIComponent(session.id)}&d=${occurrence.planned}` : null
   // «Training starten» (Heute, Training) mit `auto=1`: Art der Einheit, Blatt, Vollbild (domain/trainingStart).
   const auto = params.get('auto') === '1'
@@ -386,11 +393,26 @@ function SessionPlayer() {
     setRemaining(steps[0]?.seconds ?? 0)
     setHr(null)
   }
+  // Beschwerden verlassener Einheiten: nie der gezeigten zugeordnet. Ohne Dauer auf Wunsch gleich ohne Einheit festgehalten.
+  const viewed = viewedPain(units.current, unitKey(occurrence))
+  const unbegun = viewed.filter((key) => !realDraft(units.current.get(key)!.finish))
+  const keepViewedPain = () => {
+    const athlete = athletes.find((a) => a.id === activeAthleteId)
+    if (!athlete) return
+    writePendingReports([...readPendingReports(), looseReport(newId(), athlete, heldUnit?.user ?? deviceAccount(), today)])
+    for (const key of unbegun) {
+      const u = units.current.get(key)
+      if (u) units.current.set(key, { ...u, finish: { ...u.finish, pain: false } })
+    }
+    run.mergeData({ units: Object.fromEntries(units.current) })
+    setPainKept(true)
+  }
   const back = `/plan/heute?s=${encodeURIComponent(session.id)}&d=${occurrence.planned}`
   const starts = startSuggestions(session)
   // Die Einheit im Player gibt den Platz frei, solange noch kein Satz erfasst ist — sonst fragt der Lauf, was gelten soll.
   const leave = () => {
-    if (log.sets.length === 0) run.clear()
+    // Angaben zu Beschwerden verschwinden nicht mit dem Platz: dann ruht die Einheit unter Lauf oder Uhr.
+    if (log.sets.length === 0 && !pain && feedback == null && viewed.length === 0) run.clear()
   }
   /**
    * Training starten (A1–A4): Blatt, wo es nützt, sonst gleich das Vollbild
@@ -492,6 +514,8 @@ function SessionPlayer() {
     })
     // Zugewiesener Block: Fortschritt nachmelden (best effort, ohne Netz geht es später).
     if (block.assignmentId) void syncAssignedCompletions({ ...block, completions: [...block.completions, { sessionId: session.id, day: today, durationMin, rpe, diarySessionId: null, avgHr: pulse?.avg ?? null, maxHr: pulse?.max ?? null, feedback, pain, planDay, sets: log.sets, swaps }] })
+    const athlete = athletes.find((a) => a.id === activeAthleteId)
+    if (athlete && path) keepLeftPain({ units: Object.fromEntries(units.current) }, path, athlete, heldUnit?.user ?? deviceAccount(), today, t)
     run.clear()
     const state: SummaryState = { title: sessionName(session, t), kind: 'strength', durationMin, rpe, hr: pulse ? { avg: pulse.avg, max: pulse.max } : null, summary, distanceM: null, rounds: null, back: '/plan/block' }
     navigate('/plan/fertig', { state })
@@ -525,6 +549,14 @@ function SessionPlayer() {
           {switchLocked && <p className="w-full text-[12px] text-ink-secondary" data-testid="player-switch-locked">{t('player.switchLocked')}</p>}
         </div>
       )}
+      <ViewedPainNote
+        titles={viewed.map((key) => {
+          const s = block.sessions.find((x) => x.id === key.split('|')[0])
+          return s ? sessionName(s, t) : ''
+        })}
+        kept={painKept}
+        onKeep={unbegun.length ? keepViewedPain : undefined}
+      />
       <Panel className="mb-4" data-testid="player-start">
         <div className="space-y-2 px-4 py-4">
           {/* A1: genau ein Hauptknopf. Die übrigen Wege stehen klein darunter. */}

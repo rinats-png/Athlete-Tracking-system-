@@ -1,4 +1,15 @@
 {
+  "exclusion": {
+    "used_one": "Av {{count}} värde",
+    "used_other": "Av {{count}} värden",
+    "noValue": "{{count}} utan giltigt värde",
+    "incomparable": "{{count}} ej jämförbara (uppgift saknas eller kan inte kontrolleras)",
+    "outdated": "{{count}} enligt en tidigare instruktion",
+    "method": "{{count}} mätta på annat sätt",
+    "older": "{{count}} gång(er) räknas en äldre mätning, den senaste tas inte med",
+    "unused": "Mätt, tas inte med",
+    "title": "Inte medräknade"
+  },
   "evaluation": {
     "gap": {
       "no_norm": "Det finns ingen granskad norm för det här testet.",
@@ -3467,7 +3478,10 @@
     "startNote": "Efteråt kommer du tillbaka hit; passet registreras här, en gång.",
     "goNext": "Vidare: nästa block",
     "goOn": "Fortsätt i helskärm",
-    "switchLocked": "Set är avbockade eller tiden uppmätt: avsluta passet först, eller ta bort bockarna, för att byta."
+    "switchLocked": "Set är avbockade eller tiden uppmätt: avsluta passet först, eller ta bort bockarna, för att byta.",
+    "viewedPain": "Besvär är ikryssade för ”{{title}}” och det passet är inte sparat än. KYDON för inte över dem till passet som visas.",
+    "viewedPainKeep": "Notera besvären ändå",
+    "viewedPainKept": "Noterad utan pass, bara på den här enheten. Ökningar är spärrade här i 14 dagar."
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -4763,7 +4777,8 @@
       "title": "Pågår redan: {{title}}",
       "body": "Fortsätt där — eller släng det och börja om här.",
       "continue": "Fortsätt där",
-      "replace": "Släng och starta här"
+      "replace": "Släng och starta här",
+      "absent": "Det tillhör en person som inte finns här just nu. ”Släng och starta här” raderar personens set och uppgifter, även ikryssade besvär."
     },
     "focus": {
       "exercise": "Övning {{n}} av {{of}}",
@@ -5193,7 +5208,14 @@
       "noSets": "Avslutat utan avbockade set; dagboken visar {{min}} min.",
       "askTitle": "Ansträngning saknas: {{title}} den {{day}}",
       "askBody": "Du har angett besvär eller återkoppling för det här passet. Med ansträngningen sparas de i planen.",
-      "later": "Senare"
+      "later": "Senare",
+      "unansweredTitle": "Inte besvarad: {{title}} den {{day}}",
+      "unansweredPain": "Du hade kryssat i besvär. Spärren för ökningar gällde i 14 dagar från den dagen och har upphört. Om besvären håller i sig, låt en läkare undersöka dem.",
+      "unansweredNoPain": "Inga besvär var ikryssade. Det betyder inte att det inte fanns några.",
+      "unansweredBody": "Ansträngningen har saknats i mer än 14 dagar; KYDON frågar inte igen. Dina uppgifter är inte sparade i planen, och passet räknas inte som besvärsfritt.",
+      "understood": "Jag förstår",
+      "loose": "Besvär var ikryssade, men det finns inget sparat pass: KYDON kopplar dem inte till något pass. De är noterade på den här enheten; ökningar är spärrade här i 14 dagar.",
+      "looseTitle": "Öppnat pass avslutat: {{title}}"
     },
     "unitSave": {
       "reportNoted": "Du har angett besvär eller återkoppling. Passet är redan genomfört i planen; för att inget ska gå förlorat läggs de till där. Då behövs ansträngningen.",

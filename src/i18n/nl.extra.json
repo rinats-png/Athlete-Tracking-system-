@@ -1,4 +1,15 @@
 {
+  "exclusion": {
+    "used_one": "Uit {{count}} waarde",
+    "used_other": "Uit {{count}} waarden",
+    "noValue": "{{count}} zonder geldige waarde",
+    "incomparable": "{{count}} niet vergelijkbaar (gegeven ontbreekt of is niet te controleren)",
+    "outdated": "{{count}} volgens een eerdere instructie",
+    "method": "{{count}} anders gemeten",
+    "older": "{{count}} keer telt een oudere meting; de nieuwste telt niet mee",
+    "unused": "Gemeten, telt niet mee",
+    "title": "Niet meegeteld"
+  },
   "evaluation": {
     "gap": {
       "no_norm": "Voor deze test is er geen gecontroleerde norm.",
@@ -3467,7 +3478,10 @@
     "startNote": "Daarna kom je hier terug; de training wordt hier geregistreerd, één keer.",
     "goNext": "Verder: volgend blok",
     "goOn": "Verder op volledig scherm",
-    "switchLocked": "Sets afgevinkt of duur gemeten: rond deze training eerst af of haal de vinkjes weg om te wisselen."
+    "switchLocked": "Sets afgevinkt of duur gemeten: rond deze training eerst af of haal de vinkjes weg om te wisselen.",
+    "viewedPain": "Bij ‘{{title}}’ zijn klachten aangevinkt en die training is nog niet opgeslagen. KYDON neemt ze niet over in de getoonde training.",
+    "viewedPainKeep": "Klachten toch vastleggen",
+    "viewedPainKept": "Vastgelegd zonder training, alleen op dit apparaat. Verhogingen zijn hier 14 dagen geblokkeerd."
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -4763,7 +4777,8 @@
       "title": "Loopt al: {{title}}",
       "body": "Ga daar verder — of gooi het weg en begin hier opnieuw.",
       "continue": "Daar verdergaan",
-      "replace": "Weggooien en hier starten"
+      "replace": "Weggooien en hier starten",
+      "absent": "Ze hoort bij iemand die hier nu niet beschikbaar is. ‘Weggooien en hier starten’ wist de sets en gegevens van die persoon, ook aangevinkte klachten."
     },
     "focus": {
       "exercise": "Oefening {{n}} van {{of}}",
@@ -5193,7 +5208,14 @@
       "noSets": "Beëindigd zonder afgevinkte sets; in het dagboek staan {{min}} min.",
       "askTitle": "Inspanning ontbreekt: {{title}} van {{day}}",
       "askBody": "Je hebt bij deze training klachten of een terugkoppeling ingevuld. Met je inspanning worden ze in het plan opgeslagen.",
-      "later": "Later"
+      "later": "Later",
+      "unansweredTitle": "Niet beantwoord: {{title}} van {{day}}",
+      "unansweredPain": "Je had klachten aangevinkt. De blokkade op verhogingen gold 14 dagen vanaf die dag en is voorbij. Houden de klachten aan, laat er dan een arts naar kijken.",
+      "unansweredNoPain": "Er waren geen klachten aangevinkt. Dat betekent niet dat er geen waren.",
+      "unansweredBody": "De inspanning ontbreekt al meer dan 14 dagen; KYDON vraagt er niet meer naar. Je gegevens staan niet in het plan en de training telt niet als klachtenvrij.",
+      "understood": "Begrepen",
+      "loose": "Er waren klachten aangevinkt, maar er is geen opgeslagen training: KYDON koppelt ze aan geen enkele training. Ze zijn op dit apparaat vastgelegd; verhogingen zijn hier 14 dagen geblokkeerd.",
+      "looseTitle": "Geopende training beëindigd: {{title}}"
     },
     "unitSave": {
       "reportNoted": "Je hebt klachten of een terugkoppeling ingevuld. Deze training is in het plan al gedaan; om ze niet te verliezen worden ze daar toegevoegd. Daarvoor is je inspanning nodig.",

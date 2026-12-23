@@ -78,10 +78,11 @@ import { cleanBounds, type OwnBounds } from '@/domain/ownAdaptation'
 import { cleanMaxAgeSettings, type MaxAgeSettings } from '@/domain/testMaxAge'
 import type { KioskResult } from '@/domain/kiosk'
 import { readActiveWorkout, writeActiveWorkout } from '@/lib/activeWorkout'
+import { samePerson } from '@/domain/activeWorkout'
 import { continueBlock, isRecordedCompletion, planDayFor, putBlock } from '@/domain/trainingBlock'
 import { markDeletions } from '@/domain/syncRecords'
 import { applyRestore, undoRestore, type RestorePlan } from '@/domain/restore'
-import { forgetReports } from '@/lib/pendingReports'
+import { followRestore, forgetReports } from '@/lib/pendingReports'
 import { adoptOwnership, forgetSharedState, markAthleteDeleted, ownerPrint, unmarkAthleteDeleted } from '@/lib/supabase/syncState'
 import type { SyncTarget } from '@/lib/supabase/sync'
 import { mergeHealth, type IncomingHealth } from '@/lib/health/sync'
@@ -1374,11 +1375,14 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         // Für den Abgleich vormerken — sonst holt er den Athleten vom Server zurück.
         // Sofort, nicht nachgeladen: wird die App jetzt geschlossen, muss die Marke stehen.
         markAthleteDeleted(id)
-        forgetReports(id)
-        // Die laufende Einheit der gelöschten Person geht mit ihr.
-        const running = readActiveWorkout()
-        if (running?.athleteId === id) writeActiveWorkout(running.parent && running.parent.athleteId !== id ? running.parent : null)
-        else if (running?.parent?.athleteId === id) writeActiveWorkout({ ...running, parent: undefined })
+        const gone = latest().athletes.find((a) => a.id === id)
+        if (gone) {
+          forgetReports(gone)
+          // Die laufende Einheit der gelöschten Person geht mit ihr.
+          const running = readActiveWorkout()
+          if (running && samePerson(running, gone)) writeActiveWorkout(running.parent && !samePerson(running.parent, gone) ? running.parent : null)
+          else if (running?.parent && samePerson(running.parent, gone)) writeActiveWorkout({ ...running, parent: undefined })
+        }
         commitStore({
           ...latest(),
           athletes: rest,
@@ -1722,7 +1726,11 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           return 'changed'
         }
         for (const a of applied) if (a.area === 'person') unmarkAthleteDeleted(a.id)
-        if (commitStore(next)) return 'done'
+        if (commitStore(next)) {
+          // Gemerkte Beschwerden gehen mit auf die Person, die jetzt hier die eigene ist.
+          followRestore(before.athletes, next)
+          return 'done'
+        }
         // Kein Platz: der Stand davor bleibt der gültige.
         commitStore(before, { plain: true })
         await dropRestorePoint(at)
@@ -1735,6 +1743,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         const { data: next, undone, kept } = undoRestore(current, point.before, point.applied)
         for (const a of point.applied) if (a.area === 'person' && !next.athletes.some((x) => x.id === a.id) && current.athletes.some((x) => x.id === a.id)) markAthleteDeleted(a.id)
         if (!commitStore(next)) return null
+        followRestore(current.athletes, next)
         await dropRestorePoint(point.at)
         return { undone, kept }
       },

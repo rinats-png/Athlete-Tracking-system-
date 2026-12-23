@@ -1,13 +1,16 @@
 import i18n from 'i18next'
-import { forgottenAssumedPlanned, forgottenElapsedS, lastActivity, type ActiveWorkout } from '@/domain/activeWorkout'
-import { forgottenWorkout, reportedFinish, setsOf } from '@/domain/forgottenWorkout'
+import { forgottenAssumedPlanned, forgottenElapsedS, lastActivity, personAbsent, type ActiveWorkout } from '@/domain/activeWorkout'
+import { forgottenWorkout, reportedFinish, setsOf, viewedOnly } from '@/domain/forgottenWorkout'
+import { looseReport } from '@/domain/pendingReport'
+import { localDay } from '@/domain/diary'
 import { catalogKeyOf } from '@/domain/catalogKey'
 import { loadExtra } from '@/i18n'
 import { readActiveWorkout, writeActiveWorkout } from '@/lib/activeWorkout'
 import { deviceAccount } from '@/lib/deviceAccount'
 import { newId, type StoredWorkout } from '@/lib/store/localStore'
 import { writeAutoSaved, type AutoSaved } from '@/lib/workoutPrefs'
-import { readPendingReports, writePendingReports } from '@/lib/pendingReports'
+import { addPendingReport } from '@/lib/pendingReports'
+import { keepLeftPain } from './keepLeftPain'
 import { bookUnit, unitLog, unitPlan, type Booker } from './bookUnit'
 
 /**
@@ -31,8 +34,13 @@ export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWor
   const now = new Date()
   // Ruht darunter eine Plan-Einheit, trägt sie die Sätze: ein Eintrag bis zur letzten Aktivität.
   // Gehört sie jemand anderem (Trainer), werden beide getrennt gesichert.
-  const fremd = cur.parent?.athleteId != null && cur.athleteId != null && cur.parent.athleteId !== cur.athleteId
-  const units: ActiveWorkout[] = fremd ? [cur.parent!, { ...cur, parent: undefined }] : [cur.parent ? { ...cur.parent, lastActiveAt: lastActivity(cur) } : cur]
+  const differs = (a?: string, b?: string) => a != null && b != null && a !== b
+  const fremd = cur.parent != null && (differs(cur.parent.athleteId, cur.athleteId) || differs(cur.parent.athleteCreatedAt, cur.athleteCreatedAt))
+  const all: ActiveWorkout[] = fremd ? [cur.parent!, { ...cur, parent: undefined }] : [cur.parent ? { ...cur.parent, lastActiveAt: lastActivity(cur) } : cur]
+  // Liegt ihre Person gerade nicht vor (anderer Bestand), bleibt die Einheit liegen, bis sie zurück ist.
+  const units = all.filter((u) => !personAbsent(u, app.athletes))
+  if (units.length === 0) return
+  const stays = all.find((u) => !units.includes(u)) ?? null
   let notice: AutoSaved | null = null
   for (const unit of units) {
     const owner = unit.user ?? cur.user ?? deviceAccount()
@@ -43,6 +51,10 @@ export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWor
     const minutes = given(finish?.minutes, 600) ?? Math.min(600, Math.max(1, Math.round(forgottenElapsedS(unit, now.getTime()) / 60)))
     const sets = setsOf(unit.data)
     const planned = !manual && forgottenAssumedPlanned(unit, now.getTime())
+    // Verlassene Einheiten zuerst: ihre Entwürfe verschwinden mit dieser.
+    const person = app.athletes.find((a) => a.id === unitPlan(app, unit).athleteId)
+    const left = unit.kind === 'plan' && person ? keepLeftPain(unit.data, unit.path, person, owner, localDay(new Date(unit.lastActiveAt ?? unit.startedAt)), i18n.t) : []
+    const leftKept: AutoSaved['report'] = left.length === 0 ? undefined : left.includes('ask') ? 'ask' : 'loose'
     const outcome = report && chosen != null ? bookUnit(app, unit, { rpe: chosen, minutes }, i18n.t('workout.unitSave.note')) : false
     if (outcome === 'booked') {
       notice = { title: unit.title, minutes, sets: sets.length, planned, ...(manual ? { manual: true, rated: true } : {}), report: 'done', ...(sets.length === 0 ? { body: 'noSets' as const } : {}) }
@@ -58,18 +70,25 @@ export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWor
       note: i18n.t(manual ? 'workout.unitSave.note' : 'workout.forgotten.note'),
       notePlanned: manual ? undefined : i18n.t('workout.forgotten.notePlanned', { min: unit.plannedMin ?? 0 }),
     })
+    // Nur angesehen: nichts eingetragen und keine Zeit vergangen. Dann gehören die Beschwerden zu keiner Einheit, sperren aber.
+    const loose = !manual && !cur.parent && !entry && report?.pain === true && person != null && viewedOnly(unit.data)
     if (entry) saveWorkout(entry, { rpeNotRecorded: entry.rpe == null, origin: unit, athleteId: unit.athleteId ?? cur.athleteId })
     let kept: AutoSaved['report'] = outcome === 'noted' ? 'noted' : undefined
-    if (report && !outcome) {
+    if (loose) {
+      addPendingReport(looseReport(newId(), person!, owner, localDay(new Date(unit.lastActiveAt ?? unit.startedAt))))
+      kept = 'loose'
+    } else if (report && !outcome) {
       const { athleteId, block, sessionId, slot, day } = unitPlan(app, unit)
       const { swaps } = unitLog(unit)
-      writePendingReports([...readPendingReports(), { id: newId(), athleteId, owner, sessionId, blockId: block?.id ?? null, slot, day, title: unit.title, ...report, minutes, sets, swaps, workoutId: entry?.id ?? null, ask: block != null }])
+      const createdAt = app.athletes.find((a) => a.id === athleteId)?.createdAt
+      addPendingReport({ id: newId(), athleteId, ...(createdAt ? { athleteCreatedAt: createdAt } : {}), owner, sessionId, blockId: block?.id ?? null, slot, day, title: unit.title, ...report, minutes, sets, swaps, workoutId: entry?.id ?? null, ask: block != null })
       kept = block ? 'ask' : 'gone'
     }
+    kept ??= leftKept
     if (!entry && !kept) continue
     if (notice?.report && !kept) continue
     notice = { title: unit.title, minutes: entry?.durationMin ?? 0, sets: sets.length, planned, ...(manual ? { manual: true, rated: entry?.rpe != null } : {}), ...(kept ? { report: kept } : {}), ...(entry ? {} : { body: 'none' as const }) }
   }
-  writeActiveWorkout(null)
+  writeActiveWorkout(stays)
   if (notice) writeAutoSaved({ ...notice, ...((cur.user ?? deviceAccount()) ? { owner: (cur.user ?? deviceAccount())! } : {}) })
 }

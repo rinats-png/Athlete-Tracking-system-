@@ -2,34 +2,88 @@ import { getTest } from '@/data/testCatalog'
 import { isApproachWatt } from '@/domain/metricContract'
 import { changeReport, readingStep } from '@/domain/change'
 import { isPersonalBest } from '@/lib/scoring'
-import { formatAmount, formatMeasurement, formatNumber, formatSigned, type UnitSystem } from '@/lib/format'
+import { formatAmount, formatDuration, formatMeasurement, formatNumber, formatSigned, type UnitSystem } from '@/lib/format'
 import type { AppLocale, TestSummary } from '@/types/domain'
 import type { StoredResult } from '@/lib/store/localStore'
 import { pick } from '@/i18n/pick'
 import { isMetricShown } from '@/domain/retiredMetrics'
 import { resultMark } from '@/domain/resultCaveats'
 
-/** Kurzformen der abgeleiteten Metriken für die Ergebnisliste. */
+/** Einheit jeder abgeleiteten Metrik; Indizes und Anzahlen haben keine. */
 export const METRIC_UNITS: Record<string, string> = {
-  d_prime_m: 'm',
-  cs_see_m: 'm',
-  f0_n_per_kg: 'N/kg',
-  v0_m_s: 'm/s',
-  pmax_w_per_kg_fv: 'W/kg',
-  bosco_power_w_per_kg: 'W/kg',
-  reboundHeightCm: 'cm',
-  vo2max_ift_ml_kg_min: 'ml/kg/min',
-  critical_speed_m_s: 'm/s',
   vo2max_ml_kg_min: 'ml/kg/min',
+  vo2max_ift_ml_kg_min: 'ml/kg/min',
   one_rm_kg: 'kg',
-  relative_strength_bw: '× KG',
+  total_load_kg: 'kg',
+  grip_mean_kg: 'kg',
+  total5RmKg: 'kg',
+  total3RmKg: 'kg',
+  total10RmKg: 'kg',
+  relative_strength_bw: 'kg/kg',
+  total_load_bw: 'kg/kg',
+  grip_relative: 'kg/kg',
+  load_relative: 'kg/kg',
   sinclair_points: 'Sinclair',
-  avg_pace_s_per_500m: 's/500m',
   avg_power_w: 'W',
+  peak_power_w: 'W',
+  ftp_watt: 'W',
+  stair_power_w: 'W',
   watts_per_kg: 'W/kg',
-  total_reps: 'Wdh.',
+  peak_power_w_per_kg: 'W/kg',
+  ftp_watt_per_kg: 'W/kg',
+  stair_power_w_per_kg: 'W/kg',
+  bosco_power_w_per_kg: 'W/kg',
+  pmax_w_per_kg_fv: 'W/kg',
   reps_per_minute: '/min',
   calories_per_minute: 'kcal/min',
+  avg_velocity_m_s: 'm/s',
+  css_speed_m_s: 'm/s',
+  critical_speed_m_s: 'm/s',
+  rsi_m_s: 'm/s',
+  v0_m_s: 'm/s',
+  avg_jump_height_cm: 'cm',
+  hopDistanceCm: 'cm',
+  reboundHeightCm: 'cm',
+  grip_asymmetry_percent: '%',
+  fatigue_index_percent: '%',
+  run_decay_percent: '%',
+  round_decay_percent: '%',
+  grade_percent: '%',
+  hr_drift_percent: '%',
+  asymmetryPercent: '%',
+  limbSymmetryIndex: '%',
+  rsaDecrementPercent: '%',
+  total_time_s: 's',
+  run_total_s: 's',
+  station_total_s: 's',
+  durationSeconds: 's',
+  seconds_per_station: 's',
+  meanSprintTimeS: 's',
+  slowerSideTimeS: 's',
+  css_pace_s_100m: 's',
+  climb_meters_total: 'm',
+  d_prime_m: 'm',
+  cs_see_m: 'm',
+  vertical_speed_m_per_h: 'm/h',
+  peakForceN: 'N',
+  f0_n_per_kg: 'N/kg',
+  efficiency_w_per_bpm: 'W/bpm',
+  hrDropBpm: 'bpm',
+  mas_kmh: 'km/h',
+  avg_pace_s_per_500m: 's/500m',
+  avg_pace_s_per_km: 's/km',
+}
+
+/** Höchste Zahl der Nachkommastellen je Einheit; angehängte Nullen entfallen. */
+const UNIT_DIGITS: Record<string, number> = { W: 0, 'm/h': 0, N: 0, bpm: 0, kg: 1, cm: 1, '%': 1, 'ml/kg/min': 2, '/min': 1, 'kcal/min': 1, 'km/h': 1 }
+
+/** Eine abgeleitete Kennzahl mit Einheit; Zeiten ab einer Minute und Tempi als m:ss. */
+export function formatDerived(key: string, value: number, locale: AppLocale): string {
+  const unit = METRIC_UNITS[key] ?? ''
+  if (key.startsWith('avg_pace_s_') || (unit === 's' && Math.abs(value) >= 60)) return formatDuration(value)
+  // Die Sauerstoffaufnahme steht wie beim Nachrechnen nach Alter immer mit zwei Stellen.
+  const text = new Intl.NumberFormat(locale, { minimumFractionDigits: unit === 'ml/kg/min' ? 2 : 0, maximumFractionDigits: UNIT_DIGITS[unit] ?? 2 }).format(value)
+  return unit ? `${text}\u00a0${unit}` : text
 }
 
 /** Übersetzt gespeicherte Ergebnisse in die Darstellungsform der Listen. */

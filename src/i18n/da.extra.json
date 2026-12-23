@@ -1,4 +1,15 @@
 {
+  "exclusion": {
+    "used_one": "Ud fra {{count}} værdi",
+    "used_other": "Ud fra {{count}} værdier",
+    "noValue": "{{count}} uden gyldig værdi",
+    "incomparable": "{{count}} ikke sammenlignelige (oplysning mangler eller kan ikke kontrolleres)",
+    "outdated": "{{count}} efter en tidligere vejledning",
+    "method": "{{count}} målt på anden måde",
+    "older": "{{count}} gang(e) tæller en ældre måling, den nyeste udelades",
+    "unused": "Målt, tæller ikke med",
+    "title": "Ikke medregnet"
+  },
   "evaluation": {
     "gap": {
       "no_norm": "Der findes ingen kontrolleret norm for denne test.",
@@ -3467,7 +3478,10 @@
     "startNote": "Bagefter kommer du tilbage hertil; passet registreres her, én gang.",
     "goNext": "Videre: næste blok",
     "goOn": "Fortsæt i fuld skærm",
-    "switchLocked": "Sæt er markeret eller varigheden målt: afslut først passet, eller fjern markeringerne, for at skifte."
+    "switchLocked": "Sæt er markeret eller varigheden målt: afslut først passet, eller fjern markeringerne, for at skifte.",
+    "viewedPain": "Der er sat kryds ved gener ved «{{title}}», og den træning er ikke gemt endnu. KYDON overfører dem ikke til den viste træning.",
+    "viewedPainKeep": "Noter generne alligevel",
+    "viewedPainKept": "Noteret uden træning, kun på denne enhed. Øgninger er spærret her i 14 dage."
   },
   "planHub": {
     "eyebrow": "Plan",
@@ -4763,7 +4777,8 @@
       "title": "Er allerede i gang: {{title}}",
       "body": "Fortsæt dér — eller kassér det og start forfra her.",
       "continue": "Fortsæt dér",
-      "replace": "Kassér og start her"
+      "replace": "Kassér og start her",
+      "absent": "Den hører til en person, der ikke findes her lige nu. «Kassér og start her» sletter personens sæt og oplysninger, også afkrydsede gener."
     },
     "focus": {
       "exercise": "Øvelse {{n}} af {{of}}",
@@ -5193,7 +5208,14 @@
       "noSets": "Afsluttet uden afkrydsede sæt; dagbogen viser {{min}} min.",
       "askTitle": "Anstrengelse mangler: {{title}} den {{day}}",
       "askBody": "Du har angivet gener eller tilbagemelding for dette pas. Med anstrengelsen gemmes de i planen.",
-      "later": "Senere"
+      "later": "Senere",
+      "unansweredTitle": "Ikke besvaret: {{title}} fra {{day}}",
+      "unansweredPain": "Du havde sat kryds ved gener. Spærringen for øgninger gjaldt i 14 dage fra den dag og er udløbet. Varer generne ved, så få dem undersøgt hos en læge.",
+      "unansweredNoPain": "Der var ikke sat kryds ved gener. Det betyder ikke, at der ingen var.",
+      "unansweredBody": "Anstrengelsen har manglet i mere end 14 dage; KYDON spørger ikke igen. Dine oplysninger er ikke gemt i planen, og træningen tæller ikke som genefri.",
+      "understood": "Forstået",
+      "loose": "Der var sat kryds ved gener, men der er ingen gemt træning: KYDON knytter dem ikke til nogen træning. De er noteret på denne enhed; øgninger er spærret her i 14 dage.",
+      "looseTitle": "Åbnet træning afsluttet: {{title}}"
     },
     "unitSave": {
       "reportNoted": "Du har angivet gener eller tilbagemelding. Passet er allerede gennemført i planen; for at det ikke skal gå tabt, føjes det til der. Det kræver din anstrengelse.",
