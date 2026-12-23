@@ -550,7 +550,7 @@ function InsightsGrid({ m }: { m: RunMetrics }) {
           <div className="px-4 pb-4 pt-2">
             <h3 className="font-display text-[16px] font-semibold">{t(`runs.insight.${i.key}.title`)}</h3>
             <p className="mt-1 text-[13px] text-ink-secondary">
-              {t(`runs.insight.${i.key}.text`, {
+              {t(`runs.insight.${i.key}.${i.key === 'risk' && i.params.mono == null ? 'textNoMono' : 'text'}`, {
                 ...i.params,
                 low: i.params.low != null ? clock(Number(i.params.low)) : '',
                 high: i.params.high != null ? clock(Number(i.params.high)) : '',

@@ -24,7 +24,8 @@ export const deriveStrikeSplit: NonNullable<TestDefinition['derive']> = (values,
   const first = values.repsFirst30
   if (first != null && values.reps != null && first > 0) {
     const second = values.reps - first
-    put('fatigue_index_percent', fatigueIndexPercent(first, Math.max(0, second)))
+    // Mehr Wiederholungen in den ersten 30 s als insgesamt ist ein Eingabefehler.
+    if (second >= 0) put('fatigue_index_percent', fatigueIndexPercent(first, second))
   }
 }
 
@@ -40,7 +41,7 @@ export const deriveRepsFatigue: NonNullable<TestDefinition['derive']> = (
   if (first != null && first > 0 && values.reps != null && seconds != null && seconds > 30) {
     const rest = values.reps - first
     const restPer30 = rest / ((seconds - 30) / 30)
-    put('fatigue_index_percent', fatigueIndexPercent(first, Math.max(0, restPer30)))
+    if (rest >= 0) put('fatigue_index_percent', fatigueIndexPercent(first, restPer30))
   }
   if (values.reps != null && seconds) put('reps_per_minute', values.reps / (seconds / 60))
 }

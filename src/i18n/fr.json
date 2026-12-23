@@ -407,6 +407,7 @@
     "turnRightS": "Temps, demi-tour sur la jambe droite"
   },
   "metrics": {
+    "reps": "Répétitions",
     "vo2max_ml_kg_min": "VO2max",
     "one_rm_kg": "1RM",
     "relative_strength_bw": "Force relative",
@@ -559,6 +560,7 @@
     "hintSides": "Chaque ligne est un essai par côté (essai 1, 2, 3). Le meilleur ou la moyenne compte pour chaque côté, et tous les essais sont conservés. Si un seul côté n’est pas valide, laisse son champ vide."
   },
   "quality": {
+    "csImplausible": "Ces courses ne donnent pas de valeur plausible : au moins une n’était sans doute pas maximale (Règle KYDON, non vérifiée scientifiquement).",
     "status": {
       "valid": "Fiable",
       "questionable": "Sous réserve",
@@ -570,7 +572,8 @@
     "noBodyWeight": "Pas de poids de corps enregistré — force relative non calculable",
     "noBenchmarkContext": "Sexe ou âge manquant — aucune comparaison par percentile possible",
     "submaximal": "RPE inférieur à 8 : effort non maximal",
-    "estimatedFromManyReps": "1RM estimé à partir de nombreuses répétitions — dispersion plus large"
+    "estimatedFromManyReps": "1RM estimé à partir de nombreuses répétitions — dispersion plus large",
+    "runOutside": "Une course de moins de 2 ou de plus de 15 minutes ne compte pas ; sans trois courses valides, il n’y a pas d’erreur d’estimation."
   },
   "charts": {
     "unavailable": "Le graphique n'a pas pu être chargé. Les valeurs sont intégralement disponibles dans la vue tableau.",
@@ -1229,7 +1232,7 @@
       "trendMeta": "moyenne 7 jours contre les 7 précédents",
       "trendNeeds": "nécessite 3 pesées dans chacune des deux semaines",
       "ratio": "Rapport de charge {{ratio}} (7 vs 28 jours)",
-      "ratioNeeds": "rapport à partir de 14 jours saisis sur 28",
+      "ratioNeeds": "rapport après quatre semaines entièrement saisies ; un jour de repos est une saisie sans séance",
       "completeness": "{{pct}} % des 14 derniers jours saisis",
       "noJudgement": "Rien ici n'est une recommandation."
     },
@@ -1547,10 +1550,12 @@
     "noCategory": "Aucun sport dans le profil",
     "noCategoryBody": "Un module sport a besoin d’un sport. Renseigne-le dans le profil et tes indicateurs apparaîtront ici.",
     "criticalSpeed": "Vitesse critique",
-    "criticalSpeedSub": "À partir de deux courses maximales de durées différentes.",
+    "criticalSpeedSub": "À partir de courses maximales de durées différentes (2 à 15 minutes).",
     "criticalSpeedPace": "{{pace}} au km",
     "reserve": "Réserve de distance {{meters}} m",
-    "fromTwoRuns": "À partir de {{first}} et {{second}}.",
+    "fromTwoRuns": "À partir de {{first}} et {{second}}. Approximation : deux courses ne montrent pas à quel point la droite convient.",
+    "fromRuns": "À partir de {{n}} courses.",
+    "runsOutside": "Non prises en compte car plus courtes que 2 ou plus longues que 15 minutes : {{n}}.",
     "toHistory": "Si une évolution dépasse l’erreur de mesure, cela apparaît dans l’historique de chaque test.",
     "domains": "Modéré jusqu’à {{moderate}} par km, intense jusqu’à {{heavy}} par km, plus rapide est sévère.",
     "combined": "À partir de deux tests",

@@ -85,7 +85,7 @@ export function planFuel(i: FuelPlanInput): FuelPlan {
   let band: IntraBand = intraSessionBand(i.durationMin)
   if (race && band.kind === 'range') {
     if (i.rule.intra === 'g30_60') band = { kind: 'range', lo: band.lo, hi: Math.min(band.hi, 60) }
-    if (i.rule.intra === 'g60_90' && i.durationMin >= 120) band = { kind: 'range', lo: 60, hi: 90 }
+    if (i.rule.intra === 'g60_90' && i.durationMin >= 120) band = { kind: 'range', lo: band.lo, hi: 90 }
   }
   const betweenBouts = race && i.rule.intra === 'between_bouts'
   if (betweenBouts) band = { kind: 'none' }
