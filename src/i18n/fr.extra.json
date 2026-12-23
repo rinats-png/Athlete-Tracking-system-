@@ -7203,6 +7203,7 @@
       "weak_password": "Le mot de passe est trop court.",
       "needs_confirmation": "Cet e-mail n'est pas encore confirmé. Le lien est dans ta boîte de réception.",
       "too_many_attempts": "Trop de tentatives échouées. Patientez un instant, puis réessayez.",
+      "storage_full": "Le stockage de cette app est plein, la connexion ne peut pas être enregistrée. Tes données sur cet appareil sont toujours là. Ferme les autres fenêtres ouvertes de l’app et réessaie. N’efface pas les données du site : tes mesures ici seraient perdues aussi.",
       "offline": "Pas de connexion. KYDON a besoin du réseau une fois pour la connexion — ensuite tu mesures aussi hors ligne.",
       "not_configured": "Aucun projet n'est configuré pour cet appareil.",
       "unknown": "Cela n'a pas fonctionné. Réessaie plus tard."

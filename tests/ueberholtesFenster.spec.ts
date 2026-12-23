@@ -46,6 +46,75 @@ test('hebt ein anderes Fenster den Bestand an, verwirft «Speichern» die Messun
   await expect(page.getByTestId('newer-version-notice')).toBeVisible()
 })
 
+/** In der Seite: Speicher bis aufs letzte Zeichen füllen. */
+const fuellen = () => {
+  let text = ''
+  for (let n = 1 << 22; n >= 1; n = Math.floor(n / 2))
+    for (;;) {
+      try {
+        localStorage.setItem('fuellung', text + 'x'.repeat(n))
+        text += 'x'.repeat(n)
+      } catch {
+        break
+      }
+    }
+}
+/** Als neuere Fassung bei vollem Speicher eintragen: Nur die Zweitschrift trägt es. */
+const neuereZweitschrift = (page: Page, version: number, melden: boolean) =>
+  page.evaluate(
+    ([key, v, m]) =>
+      new Promise<void>((fertig) => {
+        const auf = indexedDB.open('kydon')
+        auf.onsuccess = () => {
+          const tx = auf.result.transaction('snapshots', 'readwrite')
+          const store = tx.objectStore('snapshots')
+          const data = { ...JSON.parse(localStorage.getItem(key as string)!), version: v, nurNeu: 'Eintrag der neuen Fassung' }
+          store.put({ savedAt: new Date().toISOString(), data }, 'current')
+          store.put({ text: 'egal', id: 'neu', version: v }, 'overtaken')
+          tx.oncomplete = () => {
+            auf.result.close()
+            if (m) new BroadcastChannel('kydon.backup').postMessage(null)
+            fertig()
+          }
+        }
+      }),
+    [DATA, version, melden] as const,
+  )
+const zweitschrift = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<string>((fertig) => {
+        const auf = indexedDB.open('kydon')
+        auf.onsuccess = () => {
+          const get = auf.result.transaction('snapshots').objectStore('snapshots').get('current')
+          get.onsuccess = () => {
+            auf.result.close()
+            fertig(JSON.stringify(get.result))
+          }
+        }
+      }),
+  )
+
+for (const weg of ['mit Nachricht', 'ohne Nachricht', 'nach einem Neustart'] as const)
+  test(`voller Speicher: Was die neuere Fassung nur in die Zweitschrift schreiben konnte, überschreibt die alte nicht (${weg})`, async ({ page, context }) => {
+    await openGuest(page)
+    await page.goto('/tagebuch', { waitUntil: 'domcontentloaded' })
+    const gewicht = page.getByLabel('Gewicht', { exact: true })
+    await expect(gewicht).toBeVisible()
+    await page.waitForTimeout(2_000)
+    const zweites = await context.newPage()
+    await zweites.goto('/favicon.svg')
+    await zweites.evaluate(fuellen)
+    await neuereZweitschrift(zweites, CURRENT_SCHEMA_VERSION + 1, weg === 'mit Nachricht')
+    if (weg === 'nach einem Neustart') await page.reload()
+    if (weg !== 'ohne Nachricht') await expect(page.getByTestId('outdated-window')).toBeVisible()
+    await gewicht.fill('77.75')
+    await gewicht.blur()
+    await expect(page.getByTestId('outdated-window')).toBeVisible()
+    await page.waitForTimeout(2_000)
+    expect(await zweitschrift(page)).toContain('Eintrag der neuen Fassung')
+  })
+
 test('ein offenes Dialogfenster geht mit seinem Knopf zu und gibt «Neu laden» frei', async ({ page, context }) => {
   await openGuest(page)
   await page.addInitScript(() => localStorage.setItem('kydon.whatsnew.seen', '2026-01-01'))

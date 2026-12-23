@@ -7,6 +7,13 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 23. Dezember 2026
 
+## Stand 23.12., vormittags — Voller Gerätespeicher (Zweig `cloud/kandidat-abgleich`)
+
+- Behoben (M5, M6 der Fremdprüfung), wartet auf deren Nachprüfung: Konnte eine neuere Fassung bei vollem Speicher nur noch in die Zweitschrift schreiben, überschreibt ein Fenster der alten Fassung sie nicht mehr. Es ist gesperrt und bittet um Neuladen. Muss in der ersten Auslieferung stecken: Den Schaden richtet immer die alte Fassung an.
+- Behoben (M9): Bei ganz vollem Speicher hing die Anmeldung. Die App hält jetzt 12 000 Zeichen dafür frei (`kydon.reserve`); fehlen auch die, nennt sie den Grund.
+- Behoben (R1): Weist der Server eine zu alte Fassung auch beim Erneuern der Anmeldung ab, bleibt man angemeldet.
+- Offen: Andere kleine, wichtige Einträge (wartende Widerrufe, Löschungen, Einwilligungen) nutzen den freigehaltenen Platz noch nicht (Bearbeiter des Abgleichs).
+
 ## Stand 23.12. — Wechsel der App-Fassung (Zweig `cloud/umbau-fassungswechsel`)
 
 - Behoben, wartet auf die Fremdprüfung: Ein offenes Fenster der heute ausgelieferten App hätte die neue Fassung erst übernommen, wenn alle Fenster geschlossen sind. Jetzt löst die erste neue Fassung die alte sofort ab (`public/sw-uebernahme.js`); danach wartet jede weitere wieder auf den nächsten Bildschirmwechsel. Muss vor der ersten Auslieferung übernommen sein.

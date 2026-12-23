@@ -7203,6 +7203,7 @@
       "weak_password": "Het wachtwoord is te kort.",
       "needs_confirmation": "Dit e-mailadres is nog niet bevestigd. De link staat in je inbox.",
       "too_many_attempts": "Te veel mislukte pogingen. Wacht even en probeer het opnieuw.",
+      "storage_full": "De opslag van deze app is vol, dus je aanmelding kan niet worden bewaard. Je gegevens op dit apparaat zijn er nog. Sluit andere open vensters van de app en probeer het opnieuw. Verwijder de websitegegevens niet: dan zijn je metingen hier ook weg.",
       "offline": "Geen verbinding. KYDON heeft één keer netwerk nodig om in te loggen — daarna meet je ook offline.",
       "not_configured": "Voor dit apparaat is geen project geconfigureerd.",
       "unknown": "Dat is niet gelukt. Probeer het later opnieuw."

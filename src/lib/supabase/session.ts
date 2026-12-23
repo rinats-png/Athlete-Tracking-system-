@@ -11,6 +11,32 @@ export const AUTH_KEY = 'kydon.auth'
 const LOST_KEY = 'kydon.auth.lost'
 const LOST_EVENT = 'kydon:session-lost'
 
+/**
+ * Platz, den der Bestand nicht bekommt. Ist der Gerätespeicher bis aufs letzte
+ * Zeichen voll, liess sich die Anmeldung nicht mehr ablegen, und ohne sie kommt
+ * niemand an seine Daten. Gehalten wird er ab dem Start und ab dem Abmelden.
+ */
+const RESERVE_KEY = 'kydon.reserve'
+export function holdReserve(): void {
+  for (const size of [12_000, 6_000]) {
+    try {
+      if ((localStorage.getItem(RESERVE_KEY)?.length ?? 0) >= size) return
+      localStorage.setItem(RESERVE_KEY, 'x'.repeat(size))
+      return
+    } catch {
+      /* Dann der kleinere, oder keiner. */
+    }
+  }
+}
+export function setWithReserve(key: string, value: string): void {
+  try {
+    localStorage.setItem(key, value)
+  } catch {
+    localStorage.removeItem(RESERVE_KEY)
+    localStorage.setItem(key, value)
+  }
+}
+
 interface StoredSession {
   access_token?: unknown
   refresh_token?: unknown
@@ -95,11 +121,12 @@ export const sessionStorageAdapter = {
     const session = parse(value)
     const fresh = session != null && session.access_token !== parse(localStorage.getItem(key))?.access_token
     const local = fresh && typeof session.expires_in === 'number' ? JSON.stringify({ ...session, expires_at: Math.floor(Date.now() / 1000) + session.expires_in }) : value
-    localStorage.setItem(key, local)
+    setWithReserve(key, local)
   },
   removeItem(key: string): void {
     const lost = key === AUTH_KEY && !leaving && hasStoredSession()
     localStorage.removeItem(key)
+    if (key === AUTH_KEY) holdReserve()
     if (!lost) return
     try {
       localStorage.setItem(LOST_KEY, new Date().toISOString())

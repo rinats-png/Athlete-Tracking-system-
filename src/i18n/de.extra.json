@@ -7203,6 +7203,7 @@
       "weak_password": "Das Passwort ist zu kurz.",
       "needs_confirmation": "Diese E-Mail ist noch nicht bestätigt. Der Link steht in deinem Postfach.",
       "too_many_attempts": "Zu viele Fehlversuche. Bitte einen Moment warten und es dann erneut versuchen.",
+      "storage_full": "Der Speicher dieser App ist voll, die Anmeldung lässt sich nicht ablegen. Deine Daten auf diesem Gerät sind noch da. Schliesse andere offene Fenster der App und versuche es noch einmal. Lösche nicht die Websitedaten: Damit wären auch deine Messwerte hier weg.",
       "offline": "Keine Verbindung. Für die Anmeldung braucht KYDON einmal Netz — danach misst du auch offline.",
       "not_configured": "Für dieses Gerät ist kein Projekt hinterlegt.",
       "unknown": "Das hat nicht geklappt. Versuch es später noch einmal."

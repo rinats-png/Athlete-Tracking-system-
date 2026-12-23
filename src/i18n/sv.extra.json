@@ -7203,6 +7203,7 @@
       "weak_password": "Lösenordet är för kort.",
       "needs_confirmation": "E-posten är inte bekräftad ännu. Länken finns i din inkorg.",
       "too_many_attempts": "För många misslyckade försök. Vänta en stund och försök igen.",
+      "storage_full": "Appens lagring är full, så inloggningen kan inte sparas. Dina data på den här enheten finns kvar. Stäng andra öppna fönster med appen och försök igen. Radera inte webbplatsdata: då försvinner även dina mätningar här.",
       "offline": "Ingen anslutning. KYDON behöver nät en gång för att logga in — sedan kan du mäta även offline.",
       "not_configured": "Inget projekt är konfigurerat för den här enheten.",
       "unknown": "Det gick inte. Försök igen senare."

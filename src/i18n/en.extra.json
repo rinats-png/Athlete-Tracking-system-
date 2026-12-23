@@ -7203,6 +7203,7 @@
       "weak_password": "The password is too short.",
       "needs_confirmation": "This email is not confirmed yet. The link is in your inbox.",
       "too_many_attempts": "Too many failed attempts. Please wait a moment and try again.",
+      "storage_full": "This app's storage is full, so your sign-in cannot be saved. Your data on this device is still there. Close other open windows of the app and try again. Do not delete the website data: that would remove your measurements here too.",
       "offline": "No connection. KYDON needs the network once to sign in — after that you can measure offline.",
       "not_configured": "No project is configured for this device.",
       "unknown": "That did not work. Please try again later."

@@ -23,6 +23,7 @@ import { i18nReady } from './i18n'
 import { ladeDemo } from './data/demo'
 import { ladeCoachStart } from './features/coach/coachStart'
 import { readMode } from './lib/store/AppDataProvider'
+import { holdReserve } from './lib/supabase/session'
 import { setupPwaUpdates } from './lib/pwaUpdate'
 import { installErrorCapture } from './lib/errorCapture'
 import { ThemeProvider } from './lib/theme'
@@ -36,6 +37,8 @@ initWhatsNew()
 void finishClearing()
 // Dasselbe für Push, das mit dem Abmelden endet: auch wenn jetzt nur die Anmeldung zu sehen ist.
 void finishLeaving()
+// Platz für die nächste Anmeldung, bevor der Bestand ihn belegt.
+holdReserve()
 // Muss vor dem Rendern laufen: die Registrierung soll nicht auf React warten.
 setupPwaUpdates()
 // Eigene Fehlererfassung — schickt nur mit Einwilligung (lib/errorCapture.ts).
