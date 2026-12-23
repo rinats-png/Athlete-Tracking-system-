@@ -1143,7 +1143,7 @@
   },
   "lever": {
     "title": "Anforderungslücke",
-    "intro": "Wo acht Wochen am meisten bringen: die Anforderung deiner Disziplin gegen dein gemessenes Profil, Achse für Achse.",
+    "intro": "Die Anforderung deiner Disziplin gegen dein gemessenes Profil, Achse für Achse.",
     "requirement": "Anforderung",
     "yours": "Du",
     "open": "offen",
@@ -1152,11 +1152,11 @@
     "evidence_other": "aus {{count}} Messungen",
     "noDiscipline": "Ohne gewählte Disziplin gibt es keine Anforderung, gegen die sich das Profil lesen liesse. Wähle sie im Profil.",
     "unrated": "Gemessen, aber ohne Einstufung:",
-    "tooFew": "Sobald eine Achse deiner Disziplin belegt ist, steht hier, wo die Zeit hingehört.",
-    "unmeasured": "Noch nicht gemessen — die grösste Unbekannte, kein Befund:", 
+    "tooFew": "Sobald eine Achse deiner Disziplin belegt ist, steht hier der Vergleich.",
+    "unmeasured": "Noch nicht gemessen — die grösste Unbekannte, kein Befund:",
     "pending": "Dafür hat KYDON noch keinen Messwert:",
     "unweighted": "Kennzahlachsen ohne Anforderungshöhe, deshalb nicht eingereiht:",
-    "where": "Die App sagt, wo die Zeit hingehört. Was dort zu tun ist, entscheidest du — mit deinem Trainer.",
+    "where": "Was daraus folgt, entscheidest du — mit deinem Trainer.",
     "all": "Ganze Rangfolge",
     "method": "Hebel = Anforderungshöhe der Disziplin (0–1, eine Voreinstellung dieser App, kein Literaturwert) × Luft nach oben (100 − Perzentil). «Offen» heisst: Anforderung ab {{req}} und Perzentil unter {{score}}."
   },
@@ -2303,7 +2303,8 @@
     "pattern": {
       "body": "Bei {{open}} von {{covered}} Athleten liegt «{{axis}}» unter der Anforderung der Disziplin. Das ist eine Beobachtung über die Gruppe, keine Ursache.",
       "none": "Kein Muster: keine Achse, auf der mindestens 4 Athleten und die Hälfte der Eingeordneten unter der Anforderung liegen.",
-      "title": "Muster im Team"
+      "title": "Muster im Team",
+      "unknown": "Noch nicht ermittelbar."
     },
     "priority": {
       "all": "Alle Athleten",
@@ -2313,7 +2314,8 @@
       "title": "Zuerst ansehen"
     },
     "reason": {
-      "declining": "Verlauf fällt über mehrere Tests",
+      "declining_one": "Verlauf fällt: {{test}}",
+      "declining_other": "Verlauf fällt in {{count}} Tests",
       "no_assessment": "Noch keine Messung",
       "overdue": "Messung überfällig",
       "overdueDays": "Messung seit {{days}} Tagen überfällig",

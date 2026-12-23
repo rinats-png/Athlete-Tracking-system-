@@ -104,8 +104,8 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
     name: { de: 'Critical-Speed-Test (2–3 Läufe)', en: 'Critical speed test (2–3 runs)' },
     shortName: { de: 'Critical Speed', en: 'Critical speed' },
     summary: {
-      de: 'Kritische Geschwindigkeit aus zwei oder drei maximalen Läufen von je 2 bis 15 Minuten. Die Geschwindigkeit, die sich lange halten lässt, und die Reserve darüber.',
-      en: 'Critical speed from two or three maximal runs of 2 to 15 minutes each. The speed that can be sustained for a long time, and the reserve above it.',
+      de: 'Kritische Geschwindigkeit aus zwei oder drei maximalen Läufen von je 2 bis 15 Minuten. Ein Schätzwert aus einem Rechenmodell, dazu die Reserve darüber.',
+      en: 'Critical speed from two or three maximal runs of 2 to 15 minutes each. An estimate from a calculation model, plus the reserve above it.',
     },
     instructions: {
       de: 'Zwei oder drei maximale Läufe verschiedener Länge auf der Bahn, z. B. 1200, 2400 und 3600 m, mit mindestens 30 Minuten Pause dazwischen. Jeder Lauf muss zwischen 2 und 15 Minuten dauern; kürzere oder längere Läufe zählen nicht. Strecke und Zeit je Lauf eintragen.',
@@ -664,8 +664,8 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
     name: { de: 'Kraft-Geschwindigkeits-Profil (Squat Jump)', en: 'Force-velocity profile (squat jump)' },
     shortName: { de: 'FV-Profil Sprung', en: 'FV profile jump' },
     summary: {
-      de: 'Squat Jumps ohne und mit Zusatzlast. Daraus nach Samozino die theoretische Maximalkraft (F0), Maximalgeschwindigkeit (v0) und Leistung (Pmax). Der Messfehler ist gross — für den Verlauf, nicht als Diagnose.',
-      en: 'Squat jumps without and with added load. From them, after Samozino, theoretical maximal force (F0), maximal velocity (v0) and power (Pmax). The measurement error is large — for tracking, not as a diagnosis.',
+      de: 'Squat Jumps ohne und mit Zusatzlast. Daraus nach Samozino die theoretische Maximalkraft (F0), Maximalgeschwindigkeit (v0) und Leistung (Pmax). Der Messfehler ist gross — keine Diagnose.',
+      en: 'Squat jumps without and with added load. From them, after Samozino, theoretical maximal force (F0), maximal velocity (v0) and power (Pmax). The measurement error is large — not a diagnosis.',
     },
     instructions: {
       de: 'Abdruckweg einmal messen: Beinlänge gestreckt (Hüfte bis Fussspitze) minus Abstand Hüfte–Boden in der 90°-Hocke. Dann Squat Jumps aus 90° ohne Ausholen: ohne Last und mit ein bis zwei Zusatzlasten (z. B. 25 % und 50 % der Körpermasse). Je Last den besten von zwei Sprüngen eintragen.',
@@ -814,8 +814,8 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
     name: { de: '505-Richtungswechsel (je Bein)', en: '505 change of direction (each leg)' },
     shortName: { de: '505', en: '505' },
     summary: {
-      de: 'Ein Sprint mit einer Wende um 180°, einmal über das linke und einmal über das rechte Bein. Zeigt, wie schnell du abbremst, drehst und wieder antrittst.',
-      en: 'One sprint with a single 180° turn, once off the left leg and once off the right. Shows how fast you brake, turn and accelerate again.',
+      de: 'Ein Sprint mit einer Wende um 180°, einmal über das linke und einmal über das rechte Bein. Die Zeit enthält den geraden Sprint, das Abbremsen, Drehen und Antreten.',
+      en: 'One sprint with a single 180° turn, once off the left leg and once off the right. The time includes the straight sprint, braking, turning and accelerating.',
     },
     instructions: {
       de: '15 m geradeaus sprinten, um 180° wenden und zurücksprinten. Die Zeit läuft ab der Marke bei 10 m bis zum erneuten Überqueren dieser Marke: 5 m hin, 5 m zurück. «Links» heisst: Du bremst und drehst auf dem linken Bein. Zwei Versuche je Bein.',

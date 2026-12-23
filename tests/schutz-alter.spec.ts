@@ -5,7 +5,7 @@ import { bmrMifflin } from '../src/domain/nutrition'
 import { contextNotes } from '../src/domain/fuelPlan'
 import { runInsights, type InsightContext } from '../src/domain/insightEngine'
 import type { StoredDiaryEntry } from '../src/lib/store/localStore'
-import { openGuest } from './helpers'
+import { openGuest, PLAN_ON, PLAN_LIVE } from './helpers'
 
 /**
  * Schutz unter 18 Jahren (docs/forschung/schwellen/vorschlaege.md, L1–L4).
@@ -126,12 +126,14 @@ test('Ernährung, Erwachsene: beobachteter Umsatz aus denselben Daten', async ({
 })
 
 test('Programmseite, Erwachsene: der Verpflegungssatz bleibt', async ({ page }) => {
+  test.skip(!PLAN_ON || PLAN_LIVE, 'ungeprüfte Bibliothekspläne sind im Betrieb gesperrt')
   await asAthlete(page, `${year - 30}-01-01`)
   await page.goto('/plan/programme/PLN_HYROX_PERF_12W', { waitUntil: 'domcontentloaded' })
   await expect(page.locator('main')).toContainText('Koffein nur individuell erprobt')
 })
 
 test('Programmseite Kampfsport: der schützende Satz zur Gewichtsklasse bleibt auch unter 18', async ({ page }) => {
+  test.skip(!PLAN_ON || PLAN_LIVE, 'ungeprüfte Bibliothekspläne sind im Betrieb gesperrt')
   await asAthlete(page, `${year - 16}-01-01`)
   await page.goto('/plan/programme/PLN_COMBAT_GRAPPLING_BASE_8W', { waitUntil: 'domcontentloaded' })
   await expect(page.locator('main')).toContainText('keine aktive Gewichtsmanipulation')

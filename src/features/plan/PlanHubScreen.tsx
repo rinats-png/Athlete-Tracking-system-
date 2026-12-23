@@ -10,12 +10,13 @@ import { InfoNote } from '@/components/ui/InfoNote'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
+import { adviceMode } from '@/lib/adviceMode'
 import { planMode } from '@/domain/planMode'
 import { absoluteVisible } from '@/domain/barPath'
 import { JUMP_VALIDATION } from '@/data/jumpValidation'
 import { planAssignEnabled } from '@/lib/planAssign'
 import { PlanOffersPanel } from '@/features/plan/PlanOffersPanel'
-import { addDays, blockEndDay, blockWeek, mondayOf, occurrences, openSessionsOn, sessionInWeek, weekChecks } from '@/domain/trainingBlock'
+import { addDays, blockEndDay, blockWeek, mondayOf, occurrences, openSessionsOn, sessionInWeek, shownBlock, weekChecks } from '@/domain/trainingBlock'
 import { PhotoCard, Segments } from '@/components/ui/PhotoCard'
 import { HUB_IMAGES, intentImage, sessionImage } from '@/data/visuals'
 import { sessionName } from '@/features/plan/planText'
@@ -26,6 +27,8 @@ import { cn } from '@/lib/utils'
 import { QuickStarts } from '@/features/today/QuickStarts'
 import { TodayFocus } from '@/features/today/TodayHero'
 import { PlanChoice } from './PlanChoice'
+import { PlanLockedNotice } from './PlanLockedNotice'
+import { lockedPlan, openPlan } from '@/domain/selfMadePlan'
 import { localDay } from '@/domain/diary'
 
 /**
@@ -47,7 +50,11 @@ export function PlanHubScreen() {
   const { data, trainingBlocks, role } = useAppData()
   const mode = planMode(import.meta.env?.VITE_TRAINING_PLAN)
   const today = localDay()
-  const block = trainingBlocks.find((b) => b.status === 'active') ?? null
+  // Ohne Plan-Schalter (`off`): nur selbst erstellte Pläne, keine Wege auf Gesperrtes.
+  const off = mode === 'off'
+  const active = trainingBlocks.find((b) => b.status === 'active') ?? null
+  const block = openPlan(active, mode)
+  const locked = lockedPlan(active ?? shownBlock(trainingBlocks), mode)
   const review = useReviewState(block)
 
   const view = useMemo(() => {
@@ -66,18 +73,6 @@ export function PlanHubScreen() {
     return { week, current, open, intents, strengths, week7, image, endsIn: daysTo(blockEndDay(block), new Date()) }
   }, [block, today])
 
-  // Schalter aus: kein Plan, aber keine Sackgasse — freies Training und Zähler bleiben.
-  if (mode === 'off')
-    return (
-      <div data-testid="plan-hub">
-        <ScreenHeader eyebrow={t('planHub.eyebrow')} title={t('planHub.title')} intro={t('plan.off')} />
-        <div className="mb-3">
-          <TodayFocus testId="hub-start-card" goTestId="hub-go" to="/plan/frei/neu" label={t('quickStart.start')} chip={<><Play size={13} aria-hidden className="text-accent-text" />{t('quickStart.freeLabel')}</>} title={t('quickStart.freeTitle')} />
-        </div>
-        <QuickStarts className="mb-4" />
-      </div>
-    )
-
   const competition = data.profile.competition
   const toGo = competition ? daysTo(competition.on, new Date()) : null
   const intentText = (list: string[]) => list.map((i) => t(`plan.intent.${i}`)).join(' · ')
@@ -88,7 +83,8 @@ export function PlanHubScreen() {
     <div data-testid="plan-hub">
       <ScreenHeader eyebrow={t('planHub.eyebrow')} title={t('planHub.title')} intro={competition ? t('planHub.competition', { name: competition.name || t('planHub.competitionUnnamed') }) : undefined} />
 
-      <PlanOffersPanel />
+      {/* Annehmen hiesse in `off` die Regeln verwerfen: Angebote bleiben unangetastet liegen. */}
+      {!off && <PlanOffersPanel />}
       <PlanChoice />
 
       {/* Immer zuerst: Training starten — die Einheit von heute oder frei, ein Tipp. */}
@@ -114,24 +110,34 @@ export function PlanHubScreen() {
       })()}
       <QuickStarts className="mb-4" />
 
-      {!block || !view ? (
+      {locked && <PlanLockedNotice block={locked} />}
+
+      {!block || !view ? (locked ? null : (
         <Panel className="mb-4" data-testid="hub-empty">
           <div className="px-4 py-4">
             <div className="flex items-center gap-1">
               <h2 className="text-[17px] font-semibold">{t('planHub.empty.title')}</h2>
-              <InfoNote text={t('planHub.empty.body')} title={t('planHub.empty.title')} className="ml-2" />
+              <InfoNote text={t(off ? 'planOff.emptyBody' : 'planHub.empty.body')} title={t('planHub.empty.title')} className="ml-2" />
             </div>
             <div className="mt-2 flex flex-wrap items-center gap-2">
-              <Link to="/plan/programme" data-testid="hub-ready" className="k-action inline-flex min-h-11 items-center px-5 text-[14px] font-semibold">
-                {t('planHub.empty.ready')}
-              </Link>
-              <Link to="/plan/waehlen" data-testid="hub-choose" className="inline-flex min-h-11 items-center rounded-pill border border-glass-border bg-glass-strong px-4 text-[14px] font-semibold text-ink shadow-[inset_0_1px_0_var(--glass-edge)]">
-                {t('planHub.empty.otherWays')}
-              </Link>
+              {off ? (
+                <Link to="/plan/eigen" data-testid="hub-build" className="k-action inline-flex min-h-11 items-center px-5 text-[14px] font-semibold">
+                  {t('planOff.build')}
+                </Link>
+              ) : (
+                <>
+                  <Link to="/plan/programme" data-testid="hub-ready" className="k-action inline-flex min-h-11 items-center px-5 text-[14px] font-semibold">
+                    {t('planHub.empty.ready')}
+                  </Link>
+                  <Link to="/plan/waehlen" data-testid="hub-choose" className="inline-flex min-h-11 items-center rounded-pill border border-glass-border bg-glass-strong px-4 text-[14px] font-semibold text-ink shadow-[inset_0_1px_0_var(--glass-edge)]">
+                    {t(adviceMode() === 'off' ? 'planWay.title' : 'planHub.empty.otherWays')}
+                  </Link>
+                </>
+              )}
             </div>
           </div>
         </Panel>
-      ) : (
+      )) : (
         <>
           {/* Der laufende Plan als Bild: Woche, Fortschritt, Termine. */}
           <PhotoCard image={view.image} className="mb-4 min-h-[180px] gap-1 p-4" data-testid="hub-block">
@@ -205,7 +211,7 @@ export function PlanHubScreen() {
               </span>
             </summary>
             <div className="space-y-2 px-4 pb-3">
-              <p className="text-[13px] leading-relaxed text-ink-secondary">{t('planHub.why.text', { intents: intentText(view.intents) })}</p>
+              <p className="text-[13px] leading-relaxed text-ink-secondary">{t(off ? 'planOff.why' : 'planHub.why.text', { intents: intentText(view.intents) })}</p>
               <Link to="/plan/block" className="inline-flex min-h-11 items-center text-[13px] font-semibold text-accent-text">
                 {t('planHub.why.link')}
               </Link>
@@ -217,7 +223,7 @@ export function PlanHubScreen() {
       {/* Vier Wege als Zeilen mit kleinem Motiv (Bereiche.md: keine gleichförmige Kachelwand). */}
       <nav className="mb-4" aria-label={t('planHub.more')} data-testid="hub-links">
         <RowGroup>
-          <Row to="/plan/programme" testId="hub-to-programs" lead={<RowThumb image={HUB_IMAGES.programs} />} title={t('prog.title')} />
+          {!off && <Row to="/plan/programme" testId="hub-to-programs" lead={<RowThumb image={HUB_IMAGES.programs} />} title={t('prog.title')} />}
           <Row to="/plan/uebungen" testId="hub-to-exercises" lead={<RowThumb image={HUB_IMAGES.exercises} />} title={t('look.hub.exercises')} />
           <Row to="/plan/eigen" testId="hub-to-own" lead={<RowThumb image={HUB_IMAGES.own} />} title={t('look.hub.own')} />
           <Row to="/plan/kalender" testId="hub-to-calendar" lead={<RowThumb image={HUB_IMAGES.calendar} />} title={t('cal.link')} />
@@ -225,15 +231,15 @@ export function PlanHubScreen() {
       </nav>
       {/* Weitere Wege als ruhige Zeilen (statt Linkzeile und Kachelknöpfen). */}
       <RowGroup title={t('planHub.more')} testId="hub-shortcuts">
-        <Row to="/plan/entwicklung" testId="hub-to-development" lead={<RowThumb><TrendingUp aria-hidden /></RowThumb>} title={t('dev.link')} />
-        <Row to="/plan/hantelweg" testId="hub-to-bar-path" lead={<RowThumb><Video aria-hidden /></RowThumb>} title={t('barPath.entry')} sub={t('barPath.entrySub')} />
+        {!off && <Row to="/plan/entwicklung" testId="hub-to-development" lead={<RowThumb><TrendingUp aria-hidden /></RowThumb>} title={t('dev.link')} />}
+        {!off && <Row to="/plan/hantelweg" testId="hub-to-bar-path" lead={<RowThumb><Video aria-hidden /></RowThumb>} title={t('barPath.entry')} sub={t('barPath.entrySub')} />}
         {/* Sprung per Kamera: experimentell, nur im Vorschaubau (R12.12) */}
         {absoluteVisible(JUMP_VALIDATION.review, mode) && <Row to="/plan/sprung" testId="hub-to-jump" lead={<RowThumb><ArrowUpFromLine aria-hidden /></RowThumb>} title={t('jump.entry')} sub={t('jump.entrySub')} />}
         <Row to="/plan/block" lead={<RowThumb><CalendarRange aria-hidden /></RowThumb>} title={t('planHub.shortcut.plan')} />
         <Row to="/diagnostik" lead={<RowThumb><ClipboardList aria-hidden /></RowThumb>} title={t('planHub.shortcut.tests')} />
         <Row to="/training" lead={<RowThumb><Library aria-hidden /></RowThumb>} title={t('planHub.shortcut.library')} />
         <Row to="/fragen" lead={<RowThumb><MessageSquareText aria-hidden /></RowThumb>} title={t('planHub.shortcut.ask')} />
-        {role === 'coach' && planAssignEnabled() && <Row to="/plan/zuweisen" testId="hub-to-assign" lead={<RowThumb><Users aria-hidden /></RowThumb>} title={t('assign.link')} />}
+        {!off && role === 'coach' && planAssignEnabled() && <Row to="/plan/zuweisen" testId="hub-to-assign" lead={<RowThumb><Users aria-hidden /></RowThumb>} title={t('assign.link')} />}
       </RowGroup>
     </div>
   )

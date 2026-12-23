@@ -17,6 +17,13 @@
       "low_source_quality": "Källan är bara begränsat tillförlitlig för en jämförelse.",
       "machine_read": "Värdena har lästs maskinellt ur källan och har ännu inte kontrollerats av en människa."
     },
+    "deviation": {
+      "pull_up_max_reps": "Annat utförande: i källan gjordes chinsen på en balk, inte på en stång.",
+      "vertical_jump_reach": "Utförandet är inte helt känt: källan anger inte antal försök, hur resultatet räknades eller armsving.",
+      "judogi_chin_up_reps": "Annat utförande: källan räknar vid största böjning i armbågen, appen först när hakan är över grepphöjden.",
+      "shuttle_5x5m": "Utförandet är inte helt känt: källan anger varken tidtagning eller start.",
+      "seated_med_ball_throw": "Annat utförande: källan använder det bästa av två försök, appen det bästa av tre. Den anger varken benposition eller mätpunkt."
+    },
     "rank": "Rang ungefär {{rank}} av 100, möjligt är {{from}} till {{to}}",
     "rankNote": "Intervallet tar bara hänsyn till antalet personer i gruppen, inte till variationen i din mätning."
   },
@@ -2781,16 +2788,16 @@
       "week": {
         "title": "Veckovolym",
         "sub": "Kilometer per vecka och veckor med minst tre pass",
-        "noGoal": "Inget veckomål kan härledas ännu",
-        "ringsAlt": "Den här veckan {{week}} procent av kilometermålet; veckor med minst tre löppass: {{hits}} av {{weeks}}",
+        "noGoal": "Inget genomsnitt för fyra veckor ännu",
+        "ringsAlt": "Den här veckan {{week}} procent av genomsnittet för de senaste fyra veckorna; veckor med minst tre löppass: {{hits}} av {{weeks}}",
         "ringWeek": "Den här veckan",
         "ringConsistency": "Senaste veckorna med 3+ pass",
-        "derived": "Målet är härlett från dina senaste veckor, inte förinställt.",
+        "derived": "Jämförelsevärdet är genomsnittet av dina senaste fyra avslutade veckor, inte ett mål.",
         "w12": "12 veckor",
         "w26": "26 veckor",
         "w52": "52 veckor",
         "barsAlt": "Veckokilometer, den här veckan {{km}} km",
-        "goalLine": "Veckomål {{km}} km",
+        "goalLine": "Genomsnitt för de senaste fyra veckorna: {{km}} km",
         "active": "Aktiva dagar",
         "ringsAltNoGoal": "Veckor med minst tre löppass: {{hits}} av {{weeks}}"
       },
@@ -4111,7 +4118,8 @@
       "eq_sled": "Släde",
       "eq_smith_machine": "Smithmaskin",
       "eq_stability_ball": "Pilatesboll",
-      "eq_track": "Löparbana"
+      "eq_track": "Löparbana",
+      "eq_rings": "Gymnastikringar"
     },
     "cat": {
       "STR_BAR": "Skivstångsstyrka",
@@ -4224,9 +4232,10 @@
     "methodNote": {
       "warmup": "Rörlig stretching strax före belastning hängde i snitt ihop med en liten, kortvarig prestationsvinst.",
       "handball": "Handboll: ett axelprogram i uppvärmningen hjälpte elitlag något; en andra studie på amatörer fann ingen skillnad.",
-      "wrestling": "Brottning: hos 20 juniorer förbättrade extra bålträning brygga och kast över huvudet. Studien är liten.",
+      "wrestling": "Brottning: hos 20 juniorer förbättrade extra bålträning brygga och medicinbollskast över huvudet. Studien är liten.",
       "running": "Löpning: nybörjare fick färre benskador med handledd höft- och bålträning än med stretching. Utan handledning är det oklart."
     },
+    "doseNote": "Tider, sträckor och repetitioner i beskrivningen är vårt eget förslag, ingen belagd dos. Ännu inte fackgranskat.",
     "safetyTitle": "Säkerhetsanvisning",
     "safetyRule": "KYDON-regel, inte vetenskapligt granskad."
   },
@@ -4372,7 +4381,10 @@
       "too_easy": "Din återkoppling ({{n}}) säger: ganska lätt. Om något ska ändras bestämmer du eller din tränare.",
       "too_hard": "Din återkoppling ({{n}}) säger: ganska tungt. Förslag: lite lättare.",
       "pain": "Du har rapporterat smärta. Ökningar är spärrade; förslag: lite lättare. Kontakta läkare vid ihållande besvär.",
-      "too_easy_held": "Din återkoppling ({{n}}) säger: ganska lätt. KYDON föreslår ingen ökning här."
+      "easy_minor": "Din återkoppling ({{n}}) säger: ganska lätt. Under 18 föreslår appen ingen ökning. Prata med fackpersonen som leder din träning.",
+      "too_easy_held": "Din återkoppling ({{n}}) säger: ganska lätt. KYDON föreslår ingen ökning här.",
+      "pain_held": "Du har rapporterat smärta. Ökningar är spärrade. Vid ihållande besvär, kontakta läkare.",
+      "too_hard_held": "Dina återkopplingar ({{n}}) säger: ganska tungt. KYDON föreslår inget utifrån dem här."
     },
     "useSuggestion": "Visa förslag ({{pct}} %)",
     "manual": "Egen önskan",
@@ -4399,6 +4411,7 @@
   },
   "setlog": {
     "invalid": "{{field}}: endast {{min}} till {{max}}. Inget har ändrats, setet är fortfarande öppet.",
+    "missing": "Ett värde saknas ({{field}}). Setet är fortfarande öppet och räknas först när du fyller i det.",
     "title": "Setlogg",
     "count": "Loggade set: {{n}}",
     "note": "Bocka av ett set när det är gjort. Förifyllda värden räknas först när de är bockade.",
@@ -4451,6 +4464,19 @@
       "source": "2-för-2-regeln, NSCA (Haff & Triplett 2016). Har använts i studier, men dess effekt har inte prövats. Ännu inte fackgranskad.",
       "short": "Ingen rekommendation: om du ökar bestämmer du, och bara med ren teknik."
     },
+    "double": {
+      "title": "Förhandsvisning · ej granskad: först repetitioner, sedan vikt",
+      "raise": "Förra gången {{reps}} med {{kg}} kg: varje set i toppen av intervallet ({{target}}) och minst {{rir}} repetitioner i reserv. Om tekniken var ren kan du överväga ett litet steg upp i vikt. Hur mycket bestämmer du.",
+      "hold": "Förra gången {{reps}} med {{kg}} kg. Behåll den här vikten tills alla planerade set når {{target}} repetitioner.",
+      "close": "Förra gången {{reps}} med {{kg}} kg: toppen av intervallet nådd, men med färre än {{rir}} repetitioner i reserv. Behåll den här vikten ett tag till.",
+      "reserve": "Förra gången {{reps}} med {{kg}} kg: toppen av intervallet nådd. Skriv i dag under RIR hur många fler repetitioner som hade varit möjliga i varje set. Först då går nästa steg att bedöma. Siffran är en uppskattning.",
+      "source": "Vår egen praktiska regel: ingen källa har prövat den och den är ännu inte fackgranskad. Närliggande: Larsen m.fl. 2021, Plotkin m.fl. 2022."
+    },
+    "youth": {
+      "title": "Först tekniken, sedan mer vikt",
+      "why": "Barn och ungdomar styrketränar bara under uppsikt av en kvalificerad vuxen fackperson. Vikten ökas först när fackpersonen bedömer att din teknik är säker, aldrig enbart utifrån siffror eller ålder.",
+      "source": "Förhandsvisning, ännu inte fackgranskad. Se även: Chaabene m.fl. 2025."
+    },
     "superset": "Superset {{letter}}",
     "gear": "Vad har du här?",
     "gearNone": "Inget valt: alla ersättningsövningar.",
@@ -4481,15 +4507,23 @@
         "reverse_pyramid": "Omvänd pyramid"
       },
       "about": {
-        "gvt_10x10": "Tio set med samma vikt, 90 s vila. Skriv vad du klarar.",
-        "volume_5x10": "Fem set med samma vikt, 90 s vila.",
+        "gvt_10x10": "Tio set med tio repetitioner på samma vikt, 90 s vila. I två små studier gav tio set inte mer än fem.",
+        "volume_5x10": "Fem set med tio repetitioner på samma vikt, 90 s vila. Så tränade jämförelsegruppen i två små studier.",
         "cluster": "Tre block med 3 × 2, 20 s vila i blocket, sedan full vila.",
         "rest_pause": "Ett set, 20 s vila, fortsätt med samma vikt, en gång till. Du skriver in repetitionerna.",
         "drop_sets": "Ett set, sedan lättare utan vila. Vikten är ett förslag, anpassa den.",
+        "drop_sets_own": "Ett set, sedan lättare utan vila. Vikten för de lättare stegen skriver du in själv.",
         "pyramid": "12, 10, 8 repetitioner. Du ställer in vikten för varje set.",
         "reverse_pyramid": "8, 10, 12 repetitioner. Du ställer in vikten för varje set."
       },
-      "own": "Vila och upplägg är vårt utgångsläge, allt går att ändra."
+      "own": "Vila och upplägg är vårt utgångsläge, allt går att ändra.",
+      "tooLong": "{{name}} användes inte eftersom alla set inte får plats. Set som behövs: {{need}}, lediga: {{free}}. Ta bort set, välj ett kortare upplägg eller gör det i ett nytt pass.",
+      "ownPlain": "Allt går att ändra."
+    },
+    "max": {
+      "exercise": "Högst {{max}} set per övning.",
+      "delete": "Ta först bort ett set för att lägga till ett nytt.",
+      "session": "Högst {{max}} set per pass. Starta ett nytt pass för fler set."
     }
   },
   "fit": {
@@ -4565,7 +4599,9 @@
     "rest": "Vila efter setet",
     "restDefault": "Vila: standard",
     "restN": "{{s}} s vila",
-    "pair": "Växla med övningen före"
+    "pair": "Växla med övningen före",
+    "warmupAdd": "Börja med en uppvärmning i rörelse",
+    "warmupAbout": "Övningar i rörelse, ett set av varje utan vila, ensidiga per sida. De räknas som uppvärmning, inte som arbetsset. Urvalet och repetitionerna är vårt eget förslag."
   },
   "storage": {
     "newerTitle": "Nyare KYDON-version upptäckt",
@@ -4893,15 +4929,15 @@
     },
     "clock": {
       "title": "Ronder och intervaller",
-      "intro": "En klocka för kampsportsronder, Tabata, EMOM, AMRAP och intervaller. Ljud, vibration och röst — skärmen förblir på.",
+      "intro": "En klocka för ronder, arbete varje minut och intervaller. Ljud, vibration och röst — skärmen förblir på.",
       "presets": "Mallar",
       "preset": {
         "boxing": "Boxning 12 × 3:00",
         "mma": "MMA 3 × 5:00",
         "grappling": "Grappling 5 × 6:00",
         "tabata": "Tabata",
-        "emom": "EMOM",
-        "amrap": "AMRAP",
+        "emom": "Varje minut (EMOM)",
+        "amrap": "Räkna varv (AMRAP)",
         "intervals": "Intervaller",
         "steady_60_60": "60/60 jämnt",
         "max_60_60": "60/60 så mycket som möjligt",
@@ -4920,7 +4956,9 @@
         "box_bursts": "Boxning: korta serier",
         "kick_bursts": "Sparkar: korta serier",
         "boxing_olympic": "Olympisk boxning",
-        "bjj": "BJJ"
+        "bjj": "BJJ",
+        "run_station": "Löpning + station",
+        "rounds": "Ronder"
       },
       "work": "Arbete (sek)",
       "total": "Total tid (sek)",
@@ -4954,19 +4992,25 @@
       "about": {
         "steady_60_60": "Alla rundor i samma tempo. Studien gjordes på cykel.",
         "max_60_60": "Så mycket som möjligt varje runda. Inte samma som 60/60 jämnt.",
-        "four_by_four": "Fyra långa intervaller med tre lugna minuter emellan.",
-        "sit_30_240": "Fyra sprinter med lång vila. Mycket hårt, värm upp väl först.",
-        "blocks_30_15": "Kort arbete, kortare vila. Du ställer själv in rundor och block.",
-        "sprints_30m": "Tryck efter varje sprint, sedan startar vilan.",
+        "four_by_four": "Fyra långa intervaller med tre lugna minuter emellan. De här tiderna förekommer i studier.",
+        "sit_30_240": "Fyra sprinter med lång vila. Mycket hårt, värm upp väl först. De här tiderna förekommer i studier.",
+        "blocks_30_15": "Kort arbete, kortare vila. 30/15 och tre minuter mellan blocken förekommer i studier. Rundor och block är vårt startvärde.",
+        "sprints_30m": "Tryck efter varje sprint, sedan startar vilan. Längsta tiden per sprint är vårt startvärde.",
         "for_time": "Klockan räknar upp tills alla varv är markerade.",
         "ladder": "En övning, repetitionerna ökar och minskar igen.",
         "box_bursts": "Fem sekunder snabba slag på säcken, femton sekunder lugnt.",
         "kick_bursts": "Sex sekunder sparkar, tio sekunder vila. Studien började med tre block.",
-        "rules": "Matchtid enligt reglerna ({{name}}).",
         "own": "Neutral förinställning. Ställ in ronder, matchtid och vila enligt ditt regelverk.",
-        "practice": "Vanligt praktikformat, inte hämtat från en studie."
+        "run_station": "Löpning och en station växelvis, ett tryck per del. Vägen emellan räknas till nästa del. Vår egen variant, inte jämförbar med en tävling.",
+        "boxing_olympic": "Matchtid enligt reglerna ({{name}}) för elit och U19. U17 boxar 2 minuter.",
+        "start": "Vårt startvärde, inte hämtat från en studie. Allt går att ändra.",
+        "timer": "En timer med våra startvärden, ingen träningsanvisning. Allt går att ändra.",
+        "boxing": "Tolv ronder på tre minuter med en minuts vila emellan.",
+        "mma": "Tre ronder på fem minuter med en minuts vila emellan.",
+        "grappling": "Fem ronder på sex minuter med en minuts vila emellan.",
+        "tabata": "Åtta rundor med 20 sekunders arbete och 10 sekunders vila. I träningsstudien från 1996 var det sju till åtta mycket hårda rundor på cykel.",
+        "kickboxing": "Matchtid enligt reglerna ({{name}}) för ringen. På mattan gäller kortare tider beroende på ålder och turnering."
       },
-      "source": "Källa: {{name}} · ännu inte fackligt godkänd",
       "cap": "Högst (sek)",
       "blocks": "Block",
       "roundsPerBlock": "Rundor per block",
@@ -4999,7 +5043,9 @@
       "note": {
         "steps": "Följd {{steps}}",
         "stepsEach": "Följd {{steps}} per sida",
-        "time": "Tid {{time}}"
+        "time": "Tid {{time}}",
+        "run": "Löpning {{times}}",
+        "station": "Station {{times}}"
       },
       "fight": {
         "title": "Sida, partner, aktioner",
@@ -5019,7 +5065,11 @@
         "less": "En aktion mindre",
         "total": "Aktioner: {{n}}",
         "count": "Räkna giltiga aktioner"
-      }
+      },
+      "tapRun": "Löpning klar",
+      "runMetres": "Löpsträcka per varv (m)",
+      "openWork": "Arbetet avslutas med ett tryck (sprint)",
+      "sprintMetres": "Sträcka per sprint (m)"
     },
     "punch": {
       "enable": "Räkna slag (mikrofon, förhandsvisning)",
@@ -5117,6 +5167,28 @@
     },
     "say": {
       "restOver": "Vilan är slut"
+    },
+    "report": {
+      "done": "Dina uppgifter om besvär och återkoppling har sparats med; passet räknas som genomfört i planen.",
+      "noted": "Dina uppgifter om besvär och återkoppling har lagts till på det redan genomförda passet.",
+      "ask": "Dina uppgifter om besvär och återkoppling finns kvar på den här enheten. I planen sparas de först med ansträngningen. Ett ikryssat besvär spärrar redan ökningar.",
+      "gone": "Det planerade passet finns inte längre. Dina uppgifter finns bara kvar på den här enheten; ett ikryssat besvär spärrar ökningar här i 14 dagar.",
+      "noSets": "Avslutat utan avbockade set; dagboken visar {{min}} min.",
+      "askTitle": "Ansträngning saknas: {{title}} den {{day}}",
+      "askBody": "Du har angett besvär eller återkoppling för det här passet. Med ansträngningen sparas de i planen.",
+      "later": "Senare"
+    },
+    "unitSave": {
+      "reportNoted": "Du har angett besvär eller återkoppling. Passet är redan genomfört i planen; för att inget ska gå förlorat läggs de till där. Då behövs ansträngningen.",
+      "reportGone": "Det planerade passet finns inte längre. Dina uppgifter går inte förlorade men finns bara på den här enheten; ett ikryssat besvär spärrar ökningar här i 14 dagar.",
+      "buttonReport": "Spara uppgifterna och avsluta",
+      "report": "Du har angett besvär eller återkoppling. För att inget ska gå förlorat sparas passet som vid avslut och räknas som genomfört i planen. Då behövs ansträngningen.",
+      "button": "Spara set och avsluta",
+      "why": "Du kan spara det här. Seten hamnar i träningsloggen och det planerade passet förblir öppet i planen.",
+      "done": "Sparat: {{title}}",
+      "body": "Avslutat och sparat i träningsloggen med {{min}} min, i dagboken som ”RPE ej angivet”. Lägg till ansträngningen i träningsloggen så räknas passet in i belastningen.",
+      "bodyRated": "Avslutat och sparat i träningsloggen med {{min}} min, med din ansträngning.",
+      "note": "Sparat och avslutat av dig."
     }
   },
   "search": {
@@ -5139,7 +5211,8 @@
       "test": "Tester",
       "sport": "Idrotter",
       "plan": "Planer",
-      "exercise": "Övningar"
+      "exercise": "Övningar",
+      "clock": "Timers"
     },
     "focus": {
       "endurance": "Uthållighet",
@@ -5221,7 +5294,7 @@
     "pause": "Pausa",
     "resume": "Fortsätt",
     "stop": "Stoppa timern",
-    "toClock": "Rondklocka: ronder, Tabata, EMOM, AMRAP, intervaller"
+    "toClock": "Rondklocka: ronder, varje minut, räkna varv, intervaller"
   },
   "feedback": {
     "hint": {
@@ -7193,6 +7266,110 @@
       "palRule": "KYDON-regel, inte vetenskapligt granskad: De fem nivåerna är en grov indelning. Vid mycket träning kan ditt behov vara klart högre."
     }
   },
+  "method": {
+    "class": {
+      "proven": "Vetenskapligt belagd",
+      "studied": "Vetenskapligt undersökt",
+      "practice": "Praktikbaserad träningsmetod",
+      "configurable": "Fritt inställbar",
+      "experimental": "Experimentell / inte fackgranskad"
+    },
+    "criterion": {
+      "proven": "En översikt eller flera kontrollerade studier stöder effekten för en angiven grupp, jämfört med träning utan metoden och utan motsägande resultat. Upplägget här motsvarar det undersökta.",
+      "studied": "Det här upplägget förekommer i minst en studie vi har läst. Det säger inget om huruvida det fungerar.",
+      "practice": "En metod från idrotten eller ett regelverk, eller vår egen sammanställning; då står det ”vårt startvärde” vid ursprunget. Därmed är inte sagt att den fungerar.",
+      "configurable": "Ett neutralt verktyg med startvärden. Appen föreskriver ingen metod, du ställer in allt själv.",
+      "experimental": "En mall efter en studie, inte fackgranskad. Därför håller operatören den tillbaka tills den har granskats."
+    },
+    "origin": {
+      "study": "från källan",
+      "partly": "delvis från källan, resten är vårt startvärde",
+      "rules": "från regelverket",
+      "start": "vårt startvärde",
+      "none": "inga siffror angivna",
+      "planned": "från ditt pass"
+    },
+    "originLabel": "Siffrornas ursprung: {{origin}}",
+    "source": "Källa: {{name}}",
+    "background": "Endast bakgrund: {{name}}",
+    "noSource": "Ingen källa angiven.",
+    "unreviewed": "Ännu inte fackgranskat.",
+    "forTemplate": "Klassningen gäller mallen, inte värden du ändrar.",
+    "allClasses": "Alla fem klasser",
+    "pair": {
+      "superset": {
+        "name": "Superset",
+        "about": "Två övningar växelvis, vilan kommer efter paret."
+      },
+      "contrast": {
+        "name": "Kontrast",
+        "about": "Först en tung, sedan en snabb övning, växelvis. Vikt och vila väljer du själv."
+      }
+    },
+    "measure": "Mätmetod",
+    "builtIn": {
+      "ring_support": {
+        "name": "Stöd i ringar",
+        "note": "En övning utan fastställd dos. Källan prövade bara ett blandat program, inte den här övningen."
+      },
+      "adductor_levers": {
+        "name": "Adduktorer, hävarmssteg",
+        "note": "Tre steg från kort till lång hävarm, med egna ord. Studiernas steg är inte övertagna."
+      },
+      "hurdle_legs": {
+        "name": "Attackben och eftersläpande ben",
+        "note": "Två övningar utan fastställd dos."
+      },
+      "arabesque": {
+        "name": "Aktiv arabesque",
+        "note": "En övning utan fastställd dos. Ingen studie om träning med den finns angiven."
+      },
+      "double_progression": {
+        "name": "Dubbel progression",
+        "note": "Först repetitionerna upp till övre gränsen, sedan mer vikt. Ingen källa har prövat själva regeln."
+      },
+      "isometric": {
+        "name": "Hålla isometriskt",
+        "note": "Översikt över 26 arbeten. Hålltid och set här kommer inte därifrån."
+      },
+      "running_strength": {
+        "name": "Löpning med styrka",
+        "note": "Effekten beror på tung belastning eller kombinationer; veckoplanen fastställer inte det."
+      },
+      "concurrent": {
+        "name": "Styrka och uthållighet",
+        "note": "43 studier om hur väl de går ihop, inte om denna veckoplan."
+      },
+      "taper": {
+        "name": "Formtoppning",
+        "note": "Studerad hos uthållighetsidrottare, inte i kampsport. Ingen volymsiffra är angiven."
+      },
+      "session_load": {
+        "name": "Tid × ansträngning",
+        "note": "Ett sätt att mäta belastning, ingen träningsform."
+      },
+      "warmup": {
+        "name": "Dynamisk uppvärmning",
+        "note": "Dynamisk stretching gav direkt cirka 1,3 % högre prestation, utan tydlig effekt när fler övningar följde. Den här följden är inte studerad."
+      },
+      "anti_rotation": {
+        "name": "Bål mot rotation",
+        "note": "Källan behandlar bålträning i allmänhet; Pallof press förekommer inte."
+      },
+      "nordic": {
+        "name": "Nordic curl",
+        "note": "Studierna undersökte program som innehåller övningen. Vår dos är ett eget startvärde."
+      },
+      "split_sessions": {
+        "name": "Dela upp passen",
+        "note": "En indelning i din egen plan, utan källa."
+      },
+      "ankle_squat": {
+        "name": "Djup knäböj, knä mot vägg",
+        "note": "Källan behandlar stretching i allmänhet, inte dessa två övningar."
+      }
+    }
+  },
   "sides": {
     "title": "Vänster och höger",
     "left": "Vändning på vänster ben",
@@ -7205,6 +7382,21 @@
     "note": "Jämförs bara med dina egna mätningar. Testet säger inte varifrån en skillnad kommer.",
     "open_past": "Skillnad {{difference}}. Om det är mer än dagsformen är öppet: det fanns för få jämförbara mätningar före den.",
     "reversed": "I genomsnitt var det den andra sidan i dina tidigare mätningar."
+  },
+  "planOff": {
+    "title": "Sparat schema",
+    "locked": "Ditt schema är sparat men inte påslaget i den här versionen.",
+    "kept": "Det finns kvar oförändrat med alla pass.",
+    "pauseWhy": "Vill du skapa ett eget schema här, pausa det här först. Du kan återuppta det när som helst.",
+    "build": "Skapa eget schema",
+    "noPlan": "Det finns inget schema än. Du kan skapa ett eget.",
+    "noneRunning": "Inget schema pågår just nu. Dina sparade scheman finns i blockvyn.",
+    "assignLocked": "Att tilldela planer är inte påslaget i den här versionen.",
+    "programLocked": "Det här programmet är inte påslaget i den här versionen.",
+    "programsHidden": "Fler program är inte påslagna i den här versionen: den sakkunniga granskningen återstår.",
+    "emptyBody": "Bygg ditt eget schema eller träna fritt.",
+    "why": "Det här blocket siktar på: {{intents}}. Passen är skapade för hand.",
+    "overrideNote": "Du bestämmer. Varje ändring i schemat syns med sin anledning."
   },
   "formulaText": {
     "one_rm_kg": {
@@ -7462,16 +7654,20 @@
   "outlook": {
     "title": "Så går du vidare",
     "retest": {
-      "title": "När du ska testa igen",
-      "from": "Från {{date}}.",
-      "due": "Dags sedan {{date}}.",
-      "own": "{{days}} dagar efter din senaste mätning, ditt eget intervall.",
-      "none": "Inget intervall är belagt för det här testet. Bestäm själv när du ska mäta igen.",
-      "change": "Ställ in intervall"
-    },
+        "title": "När du ska testa igen",
+        "from": "Från {{date}}.",
+        "due": "Dags sedan {{date}}.",
+        "own_one": "Ditt intervall: var {{count}}:e dag.",
+        "own_other": "Ditt intervall: var {{count}}:e dag.",
+        "preset_one": "KYDON-förval: var {{count}}:e dag – inte vetenskapligt belagt, kan ändras.",
+        "preset_other": "KYDON-förval: var {{count}}:e dag – inte vetenskapligt belagt, kan ändras.",
+        "off": "Påminnelsen är avstängd.",
+        "change": "Ställ in intervall"
+      },
     "training": {
       "title": "Träna på egen hand",
       "hint": "Ingen träningsrekommendation: KYDON härleder varken övningar eller belastning ur ett testresultat. Här hittar du innehåll om det testet mäter; du väljer och ställer in själv.",
+        "none": "KYDON har inget träningsinnehåll för det som det här testet mäter.",
       "search": "Visa {{focus}}"
     },
     "reliability": {

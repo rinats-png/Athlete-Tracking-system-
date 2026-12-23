@@ -1143,7 +1143,7 @@
   },
   "lever": {
     "title": "Eisenkloof",
-    "intro": "Waar acht weken het meest opleveren: de eis van je discipline tegenover je gemeten profiel, as voor as.",
+    "intro": "De eis van je discipline tegenover je gemeten profiel, as voor as.",
     "requirement": "Eis",
     "yours": "Jij",
     "open": "open",
@@ -1152,11 +1152,11 @@
     "evidence_other": "uit {{count}} metingen",
     "noDiscipline": "Zonder gekozen discipline is er geen eis om het profiel tegen af te lezen. Kies er een in je profiel.",
     "unrated": "Gemeten, maar zonder niveau:",
-    "tooFew": "Zodra één as van je discipline is gedekt, toont dit waar de tijd thuishoort.",
-    "unmeasured": "Nog niet gemeten — de grootste onbekende, geen bevinding:", 
+    "tooFew": "Zodra één as van je discipline is gedekt, verschijnt hier de vergelijking.",
+    "unmeasured": "Nog niet gemeten — de grootste onbekende, geen bevinding:",
     "pending": "Hiervoor heeft KYDON nog geen meetwaarde:",
     "unweighted": "Metrische assen zonder eisniveau, dus niet gerangschikt:",
-    "where": "De app zegt waar de tijd thuishoort. Wat je daar doet, is jouw beslissing — met je trainer.",
+    "where": "Wat daaruit volgt, is jouw beslissing — met je trainer.",
     "all": "Volledige rangschikking",
     "method": "Hefboom = eisniveau van de discipline (0–1, een standaardwaarde van deze app, geen literatuurwaarde) × ruimte (100 − percentiel). “Open” betekent: eis vanaf {{req}} en percentiel onder {{score}}."
   },
@@ -2303,7 +2303,8 @@
     "pattern": {
       "body": "Bij {{open}} van {{covered}} atleten ligt «{{axis}}» onder de eis van de discipline. Dat is een waarneming over de groep, geen oorzaak.",
       "none": "Geen patroon: geen as waarop minstens 4 atleten en de helft van de ingedeelden onder de eis liggen.",
-      "title": "Patroon in het team"
+      "title": "Patroon in het team",
+      "unknown": "Nog niet te bepalen."
     },
     "priority": {
       "all": "Alle atleten",
@@ -2313,7 +2314,8 @@
       "title": "Eerst bekijken"
     },
     "reason": {
-      "declining": "Verloop daalt over meerdere tests",
+      "declining_one": "Verloop daalt: {{test}}",
+      "declining_other": "Verloop daalt bij {{count}} tests",
       "no_assessment": "Nog geen meting",
       "overdue": "Meting achterstallig",
       "overdueDays": "Meting {{days}} dagen achterstallig",

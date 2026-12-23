@@ -1,4 +1,5 @@
 import type { StoredPlanCompletion, StoredTrainingBlock } from '@/lib/store/localStore'
+import { MAX_SETS_PER_SESSION } from './setLog'
 
 /**
  * Was ein zugewiesener Block über die «erledigt»-Meldung hinaus an den
@@ -32,7 +33,7 @@ export interface ReportedMove {
   time: string | null
 }
 
-export const REPORT_MAX_SETS = 160
+export const REPORT_MAX_SETS = MAX_SETS_PER_SESSION
 export const REPORT_MAX_MOVES = 400
 
 export function reportedSets(sets: StoredPlanCompletion['sets']): ReportedSet[] {

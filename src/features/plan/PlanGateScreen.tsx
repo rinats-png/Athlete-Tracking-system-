@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Lock, LockOpen } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
@@ -11,7 +11,8 @@ import { requirementGap } from '@/domain/requirementGap'
 import { dataConfidence } from '@/domain/performanceView'
 import { assessmentGate, GATE_MAX_AGE_DAYS, type GateLevel } from '@/domain/planGate'
 import { familyOfDiscipline } from '@/domain/trainingPlan'
-import { planMode } from '@/domain/planMode'
+import { adviceMode } from '@/lib/adviceMode'
+import { trainingPlanMode } from '@/features/plan/PlanPreviewScreen'
 import { disciplineById } from '@/data/sportProfiles'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
@@ -33,7 +34,7 @@ export function PlanGateScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
   const { data } = useAppData()
-  const mode = planMode(import.meta.env?.VITE_TRAINING_PLAN)
+  const mode = adviceMode()
   const profile = data.profile
   const discipline = disciplineById(profile.disciplineId)
   // Berechnen kann KYDON nur für die Pilotfamilien; empfehlen (KYDON-Coach) auch
@@ -49,6 +50,8 @@ export function PlanGateScreen() {
   }, [data.results, profile])
 
   const sport = discipline ? (pick(discipline.name, locale) ?? '') : ''
+  // Bereich an, Empfehlungen aus: alte Verweise führen zur Wahl des Weges, nicht auf «ausgeschaltet».
+  if (mode === 'off' && trainingPlanMode() !== 'off') return <Navigate to="/plan/waehlen" replace />
   if (mode === 'off') return (
     <>
       <EmptyState title={t('plan.title')} body={t('plan.off')} />

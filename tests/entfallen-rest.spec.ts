@@ -50,3 +50,24 @@ test('R3-7: «Deine Entwicklung» zählt auch die Messung ohne Wert', async ({ p
   await mit(page, '/verlauf', [css('b', vorTagen(150), { time400S: 340 }, 70), css('e', vorTagen(140), { time400S: 300, time200S: 160 }, 70), ...gut])
   await expect(page.getByTestId('development-count')).toContainText('Ohne vergleichbaren Wert, deshalb nicht mitgezählt: 2.')
 })
+
+test('320 px: Zeitraumliste, Testseite und Zählung ohne Überlauf, in allen Sprachen', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 })
+  await mit(page, '/verlauf', [...gut, css('b', vorTagen(5), { time400S: 340 }, 70), css('e', vorTagen(6), { time400S: 300, time200S: 160 }, 70)])
+  const breit = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+  for (const lang of ['de', 'en', 'da', 'es', 'fr', 'nb', 'nl', 'sv']) {
+    await page.evaluate((l) => {
+      const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+      s.athletes[0].profile.locale = l
+      localStorage.setItem('kydon.data.v1', JSON.stringify(s))
+      localStorage.setItem('kydon.locale', l)
+    }, lang)
+    for (const path of ['/verlauf', '/tests/swim_css_test/details', '/heute', '/analyse']) {
+      await page.goto(path, { waitUntil: 'domcontentloaded' })
+      await expect(page.locator('html')).toHaveAttribute('lang', new RegExp('^' + lang))
+      await expect(page.locator('main h1, main h2').first()).toBeVisible()
+      if (path === '/verlauf') await page.getByRole('button', { name: /^1\s?(M|m)/ }).or(page.getByRole('radio', { name: /^1\s?(M|m)/ })).first().click()
+      expect(await breit(), `${lang} ${path}`).toBeLessThanOrEqual(0)
+    }
+  }
+})
