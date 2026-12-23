@@ -120,6 +120,8 @@ Gemessen: jede Tabelle gefüllt, die auf ein Konto verweist, dann gelöscht und 
 
 **Während der Sperre** nimmt der Server Einwilligungen und Erinnerungstermine weiter an. Beim Weiternutzen wird deshalb noch einmal geräumt, aber nur, wenn die Daten wirklich gelöscht waren. Wer nur gesperrt war, behält seine Einwilligung.
 
+**Die Sperre hält keinen Widerruf auf.** Wird das Konto des Trainers gelöscht, kann der Athlet seine Freigaben an ihn weiter zurücknehmen (vorher abgewiesen, gemessen). Der Trainer selbst schreibt nichts mehr.
+
 **Kalender-Abo:** Die alte Adresse antwortet nach dem Löschen noch bis zu 60 Sekunden (Zwischenspeicher der Edge Function), danach 404. **Ohne B** bleibt es lesbar, wenn die Löschung nach den Daten und vor dem Anmeldekonto abbricht (am Code gelesen).
 
 **Keine alte Freigabe des eigenen Bestands lebt wieder auf.** `delete_account_data` selbst bleibt unverändert; Vermerk und Zusatz laufen als Auslöser in derselben Transaktion und nur, wenn vorher `begin_account_deletion` lief.
@@ -129,7 +131,7 @@ Gemessen: jede Tabelle gefüllt, die auf ein Konto verweist, dann gelöscht und 
 | Server | Stand |
 |---|---|
 | mit den sechs | **gemessen** von `cloud/s-supabase` am echten Stapel: gleiches Endergebnis wie ohne (ALT1, ALT2) |
-| mit den sechs **und B** | **gemessen** von `cloud/s-supabase` am echten Stapel. Alltag der alten App mit der früheren Fassung (`7a2dc01c`); Löschen, Weiternutzen, Registrierung und Rückweg mit `3e475c45` (`5d9f5a73`), alles grün. Auch `59860090` (KI-Einwilligung, Einladungen, Kalender-Abo) ist dort grün. **Noch nicht** dort gemessen: das zweite Räumen beim Weiternutzen (`clear_old_grants`) |
+| mit den sechs **und B** | **gemessen** von `cloud/s-supabase` am echten Stapel. Alltag der alten App mit der früheren Fassung (`7a2dc01c`); Löschen, Weiternutzen, Registrierung und Rückweg mit `3e475c45` (`5d9f5a73`), alles grün. Auch `59860090` (KI-Einwilligung, Einladungen, Kalender-Abo) ist dort grün. **Noch nicht** dort gemessen: das zweite Räumen beim Weiternutzen (`clear_old_grants`) und der Widerruf des Athleten bei gesperrtem Trainer (`a_refuse_deleted_update`) |
 
 Ergebnis dieser Messung, übernommen und nicht selbst wiederholt:
 

@@ -187,7 +187,12 @@ create trigger a_refuse_deleted before insert or update on public.health_entries
 drop trigger if exists a_refuse_deleted on public.shared_checkins;
 create trigger a_refuse_deleted before insert or update on public.shared_checkins for each row execute function public.refuse_deleted_account('owner_id');
 drop trigger if exists a_refuse_deleted on public.plan_assignments;
-create trigger a_refuse_deleted before insert or update on public.plan_assignments for each row execute function public.refuse_deleted_account('coach_id');
+create trigger a_refuse_deleted before insert on public.plan_assignments for each row execute function public.refuse_deleted_account('coach_id');
+-- Ändern: gesperrt nur für den Trainer selbst. Der Athlet muss seine Freigaben auch dann zurücknehmen können, wenn das
+-- Konto des Trainers gerade gelöscht wird. Neue Zeilen entstehen dadurch nicht.
+drop trigger if exists a_refuse_deleted_update on public.plan_assignments;
+create trigger a_refuse_deleted_update before update on public.plan_assignments for each row
+  when (auth.uid() is null or auth.uid() = new.coach_id) execute function public.refuse_deleted_account('coach_id');
 drop trigger if exists a_refuse_deleted on public.calendar_feeds;
 create trigger a_refuse_deleted before insert or update on public.calendar_feeds for each row execute function public.refuse_deleted_account('user_id');
 
@@ -308,6 +313,7 @@ grant execute on function public.my_account_deletion(), public.my_data_deleted_a
 -- RÜCKWEG (Nutzdaten nicht betroffen; vorher eine App ausliefern, die delete_person nicht mehr ruft):
 --   drop trigger a_refuse_deleted on public.athlete_documents;   -- ebenso athlete_series, health_entries,
 --                                                                -- shared_checkins, plan_assignments, sync_revisions, calendar_feeds
+--   drop trigger a_refuse_deleted_update on public.plan_assignments;
 --   drop trigger accounts_data_deleted on public.accounts;  drop trigger profiles_data_deleted on public.profiles;
 --   20261222120000 noch einmal ausführen (setzt handle_new_user zurück), dann:
 --   drop function public.ensure_account_rows(uuid, jsonb), public.note_data_deleted(), public.clear_old_grants(uuid),
