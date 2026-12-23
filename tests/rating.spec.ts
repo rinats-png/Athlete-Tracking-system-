@@ -80,7 +80,7 @@ test.describe('Einordnung', () => {
     })
   })
 
-  test('publizierte Bänder ergeben eine Stufe, ohne ein Perzentil zu erfinden', () => {
+  test('publizierte Bänder: der Bandname der Quelle, weder Stufe noch Perzentil', () => {
     // SJFT-Metaanalyse, Senioren (Sterkowicz-Przybycień et al. 2019):
     // ≤ 10,47 excellent · ≤ 11,68 good · ≤ 14,22 regular · ≤ 15,43 poor · darüber very poor.
     const zurueck = mitSjftKlassen()
@@ -90,9 +90,8 @@ test.describe('Einordnung', () => {
     zurueck()
     expect(best.basis).toBe('band')
     expect(best.comparison?.percentile).toBeNull()
-    expect(best.level).toBe('elite')
-    expect(mid.level).toBe('good')
-    expect(worst.level).toBe('weak')
+    for (const r of [best, mid, worst]) expect([r.level, r.gap]).toEqual([null, 'source_band'])
+    expect([best, mid, worst].map((r) => r.comparison?.entry.bands?.indexOf(r.comparison.band!))).toEqual([0, 2, 4])
   })
 
   test('die Athletenkohorte der eigenen Sportart trägt die Stufe, nicht die Bevölkerung', () => {

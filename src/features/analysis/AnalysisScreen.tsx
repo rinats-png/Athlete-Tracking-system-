@@ -4,6 +4,7 @@ import { ArrowDown, ArrowRight, ArrowUp, Minus } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { ConfidencePanel } from './ConfidencePanel'
 import { CoveragePanel } from './CoveragePanel'
+import { MIN_AXES_FOR_SCORE, unratedAxesBlocking } from '@/domain/performanceScore'
 import { InsightsPanel } from './InsightsPanel'
 import { FlagList } from './FlagList'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -63,6 +64,7 @@ export function AnalysisDeepDive() {
   )
   // Achsen, für die KYDON keinen Messwert hat, sind keine versäumte Messung.
   const unmeasured = balance.unmeasured.filter((id) => !isPendingAxis(id))
+  const balanceUnrated = unratedAxesBlocking(axes, 2)
   const comparisons = useMemo(() => baselineComparisons(data.results), [data.results])
   const regression = useMemo(() => largestRegression(data.results), [data.results])
 
@@ -92,7 +94,7 @@ export function AnalysisDeepDive() {
           <PanelHeader title={t('analysis.balance')} note={t('analysis.balanceHint')} />
           <div className="px-4 py-4">
             {balance.balance == null ? (
-              <p className="text-[13px] text-ink-secondary">{t('analysis.balanceTooFew')}</p>
+              <p className="text-[13px] text-ink-secondary" data-testid="balance-empty">{balanceUnrated > 0 ? t('overview.unrated', { count: balanceUnrated }) : t('analysis.balanceTooFew')}</p>
             ) : (
               <>
                 <div className="flex items-baseline gap-2">
@@ -161,7 +163,7 @@ export function AnalysisDeepDive() {
       )}
 
       <div className="mt-4">
-        <InsightsPanel report={insights} locale={locale} />
+        <InsightsPanel report={insights} unrated={unratedAxesBlocking(axes, MIN_AXES_FOR_SCORE)} locale={locale} />
       </div>
 
       <Panel className="mt-4">

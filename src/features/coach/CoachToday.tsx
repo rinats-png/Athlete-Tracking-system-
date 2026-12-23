@@ -221,7 +221,7 @@ export function CoachToday() {
                 })}
               </p>
             ) : (
-              <p className="mt-1 text-[14px] leading-relaxed text-ink-secondary">{t('coachToday.pattern.none')}</p>
+              <p className="mt-1 text-[14px] leading-relaxed text-ink-secondary">{today.patternUnrated > 0 ? t('overview.unrated', { count: today.patternUnrated }) : t('coachToday.pattern.none')}</p>
             )}
           </div>
         </section>

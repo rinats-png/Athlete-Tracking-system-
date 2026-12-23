@@ -4,7 +4,7 @@ import { compareToEntry, REFERENCES } from '../src/data/references'
 import { lookupCandidate } from '../src/domain/benchmark'
 import { rateResult } from '../src/domain/rating'
 import {
-  ageAt, percentileShort, ratingFromBand, referenceStampOf, ruleIdOf, selectForResult, selectReferences, subjectOf,
+  ageAt, percentileShort, referenceStampOf, ruleIdOf, selectForResult, selectReferences, subjectOf,
   type RatingContext, type SubjectContext,
 } from '../src/domain/referenceSelection'
 import { radarProfile } from '../src/lib/scoring'
@@ -49,11 +49,15 @@ test('2: Eigenvergleich nimmt die grösste Wurfzahl als Bestleistung', () => {
 test('3 und 4: Bänder sind nicht invertiert', () => {
   const zurueck = mitSjftKlassen()
   // SJFT-Metaanalyse, Junioren 18–20: Würfe grösser besser, Index kleiner besser.
-  const judo = (metrics: Record<string, number>) => rateResult(result(SJFT, metrics, { ageYears: 19 }), ctx(['judo'])).level
-  expect(judo({ totalThrows: 20 })).toBe('weak')
-  expect(judo({ totalThrows: 31 })).toBe('elite')
-  expect(judo({ sjft_index: 11 })).toBe('elite')
-  expect(judo({ sjft_index: 16 })).toBe('weak')
+  const judo = (metrics: Record<string, number>) => {
+    const r = rateResult(result(SJFT, metrics, { ageYears: 19 }), ctx(['judo']))
+    expect([r.level, r.gap]).toEqual([null, 'source_band'])
+    return r.comparison!.band!.label.en
+  }
+  expect(judo({ totalThrows: 20 })).toBe('Very poor')
+  expect(judo({ totalThrows: 31 })).toBe('Excellent')
+  expect(judo({ sjft_index: 11 })).toBe('Excellent')
+  expect(judo({ sjft_index: 16 })).toBe('Very poor')
   zurueck()
   // SWFT: Fremdvergleich gesperrt (Quelle: Puppe, App: Partner) — keine Stufe, aber der Grund.
   const swft = rateResult(result('special_wrestling_fitness_test', { swft_index: 9 }), ctx(['wrestling']))
@@ -192,17 +196,15 @@ test('Perzentile nur im belegten Bereich, nie P0 oder P100', () => {
   }
 })
 
-test('Stufe einer Bandtabelle folgt der Richtung der Kennzahl', () => {
+test('Reihenfolge einer Bandtabelle folgt der Richtung der Kennzahl', () => {
   const zurueck = mitSjftKlassen()
   let geprueft = 0
   for (const entry of REFERENCES.filter((e) => e.method === 'bands')) {
-    const levels = entry.bands!.map((band) => ['weak', 'average', 'good', 'very_good', 'elite'].indexOf(ratingFromBand({ entry, band, percentile: null, sdFromMean: null, percentOfAnchor: null, percentFromMedian: null, shown: null })!))
     const slug = entry.testSlug
     const sign = directionOf(slug, entry.metricKey) === 'higher_is_better' ? 1 : -1
-    for (let i = 1; i < levels.length; i++) expect((levels[i] - levels[i - 1]) * sign, `${slug} ${entry.metricKey}`).toBeGreaterThanOrEqual(0)
+    const names = entry.bands!.map((band) => band.label.en)
+    expect(sign > 0 ? names : [...names].reverse(), `${slug} ${entry.metricKey}`).toEqual(['Very poor', 'Poor', 'Regular', 'Good', 'Excellent'])
     geprueft++
-    // Mehr Bänder als Stufen dürfen sich eine Stufe teilen; die Enden nicht.
-    expect((levels.at(-1)! - levels[0]) * sign).toBeGreaterThan(0)
   }
   zurueck()
   expect(geprueft).toBe(4)
