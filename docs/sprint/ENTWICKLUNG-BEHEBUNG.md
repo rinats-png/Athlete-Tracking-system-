@@ -31,21 +31,44 @@ Von einer KI erarbeitet. **Nicht abgenommen:** Die Gegenprüfung macht eine Sitz
 ## Bestätigung durch die nächste Messung
 
 - Die erste Meldung bleibt und heisst «noch nicht bestätigt».
-- Bestätigt ist sie, wenn das Mittel dieser und der nächsten Messung gegen dieselben vier davor über t · s · √(1/2 + 1/4) liegt.
+- Gestützt ist sie, wenn das Mittel dieser und der nächsten Messung gegen dieselben vier davor über t · s · √(1/2 + 1/4) liegt **und** die nächste Messung für sich allein in derselben Richtung über der halben Grenze der ersten Meldung liegt. Der zweite Teil kam nach der Gegenprüfung dazu: Vorher trug ein grosser Ausreisser das Mittel allein (2600 m, einmal 2990 m, dann 2606 m).
+- Das Wort «Bestätigt» steht nicht mehr da. Auch von Meldungen aus reinem Zufall erfüllen 35 bis 39 % die Regel; der Text sagt deshalb, wo die nächste Messung liegt, und dass das für eine Veränderung spricht, sie aber nicht beweist.
 - Genommen wird die nächste Messung an einem anderen Tag unter gleichen Bedingungen, wie sie kommt. Eine spätere auszusuchen geht nicht.
-- Sonst heisst es «nicht bestätigt», nicht «schlechter».
+- Sonst heisst es «Die nächste Messung stützt den Unterschied nicht», nicht «schlechter».
 
-Gerechnet mit acht Messungen vor einer bleibenden Veränderung, 20 000 Läufe je Zeile (`scripts/bestaetigungSim.ts`). Anteil, der spätestens bei der 2. und 6. Messung danach erkannt ist:
+Anteil der ersten Meldungen, die danach als gestützt gelten (12 000 Läufe je Zeile, 4 / 8 Messungen davor):
 
-| Echte Veränderung | erste Meldung | bestätigt, wie gebaut | verworfen: zwei Meldungen in Folge |
+| Lage | nur das Mittel (vorher) | jetzt | verworfen: ganze Grenze |
 |---|---|---|---|
-| keine (Falschmeldung nach oben) | 5 / 13 % | 1,0 / 4,8 % | 0,1 / 0,7 % |
-| 0,5 Schwankungsbreiten | 9 / 19 % | 3 / 9 % | 0,6 / 1,7 % |
-| 1 Schwankungsbreite | 17 / 27 % | 7 / 16 % | 2 / 4 % |
-| 2 Schwankungsbreiten | 40 / 49 % | 27 / 39 % | 9 / 13 % |
+| nichts verändert | 54 / 49 % | 39 / 35 % | 18 / 13 % |
+| einmaliger Ausreisser, 4 Schwankungsbreiten | 51 / 56 % | 13 / 15 % | 3 / 3 % |
+| bleibend 2 Schwankungsbreiten | 91 / 91 % | 84 / 84 % | 56 / 50 % |
+| bleibend 3 Schwankungsbreiten | 97 / 98 % | 95 / 95 % | 70 / 73 % |
+
+Gerechnet mit acht Messungen vor einer bleibenden Veränderung, 10 000 Läufe je Zeile (`scripts/bestaetigungSim.ts`). Anteil, der spätestens bei der 2. und 6. Messung danach erkannt ist:
+
+| Echte Veränderung | erste Meldung | gestützt, wie gebaut | verworfen: zwei Meldungen in Folge |
+|---|---|---|---|
+| keine (Falschmeldung nach oben) | 5 / 13 % | 0,8 / 3,6 % | 0,1 / 0,7 % |
+| 0,5 Schwankungsbreiten | 10 / 20 % | 3 / 7 % | 0,5 / 1,5 % |
+| 1 Schwankungsbreite | 17 / 27 % | 7 / 13 % | 2 / 4 % |
+| 2 Schwankungsbreiten | 41 / 49 % | 26 / 38 % | 9 / 13 % |
 
 **Die App übersieht viel.** Selbst eine Veränderung um zwei Schwankungsbreiten meldet sie nach sechs Messungen nur in der Hälfte der Fälle; bei einer Schwankungsbreite in rund einem Viertel. Ein Grund ist, dass die neuen Messungen nach und nach selbst zu den vier Vergleichswerten werden.
 «Keine Veränderung erkennbar» darf deshalb nirgends «keine Veränderung» heissen. Umformuliert: «Stabil» im Verlauf, eine Frage und eine Antwort in «Frag KYDON» und der Satzvergleich der Kamera.
+
+## «Braucht Aufmerksamkeit: Verlauf fallend»
+
+Vorher erschien der Hinweis, sobald mehr Tests fielen als stiegen. Jetzt gilt dasselbe Urteil wie im Verlauf, aber mit 5 % für alle beurteilbaren Tests zusammen (Bonferroni). Die Zeile zeigt weiter jeden fallenden Verlauf als «x von y». 3000 Läufe je Zelle, 8 Messungen je Test:
+
+| Tests | ohne Veränderung, vorher → jetzt | ein Test fällt um 5 Schwankungsbreiten, jetzt erkannt |
+|---|---|---|
+| 1 | 2 → 2 % | 97 % |
+| 5 | 10 → 2 % | 76 % |
+| 10 | 18 → 2 % | 63 % |
+| 20 | 27 → 2 % | 49 % |
+
+Der Preis: Bei vielen Tests löst ein einzelner Rückgang den Hinweis seltener aus. Fällt ein Test um 3 Schwankungsbreiten, sind es bei zehn Tests nur 19 %.
 
 ## Nachtrag aus der Stichprobe der Rechenwege
 
@@ -57,6 +80,11 @@ Gerechnet mit acht Messungen vor einer bleibenden Veränderung, 20 000 Läufe je
 | S-6 Tempoverlust der Hantel gegen die schnellste Wiederholung | Band wächst mit der Zahl der Wiederholungen | bei 5 / 8 / 12 Wiederholungen 9 / 13 / 17 → 3,5 / 3,3 / 3,6 % |
 
 Der Faktor bei S-6 (1,96 bei zwei, 2,21 bei drei, 2,44 bei fünf, 2,74 bei zwölf Wiederholungen) entspricht dem einseitigen Dunnett-Vergleich und ist in Python unabhängig nachgerechnet. Er nimmt an, dass alle Wiederholungen gleich genau gemessen sind. Gespeicherte Hanteleinträge behalten ihr altes Band; neue tragen die Fassung 1.2.0.
+
+## Aus der Gegenprüfung noch offen (klein)
+
+- Die Wirkung einer Entscheidung im Cockpit kennt den Ableseschritt nicht: bei sehr grober Skala 7 bis 12 % Falschmeldungen.
+- Im Jahresrückblick steht «keine Veränderung über deiner üblichen Schwankung» auch dann, wenn darunter ein Rückgang genannt wird.
 
 ## Grenzen
 

@@ -6676,12 +6676,12 @@
   "development": {
     "confirmation": {
       "pending": "Ännu inte bekräftat. Först nästa mätning en annan dag visar om skillnaden består.",
-      "confirmed": "Bekräftat: även tillsammans med nästa mätning är skillnaden större än din vanliga variation.",
-      "not_confirmed": "Inte bekräftat: tillsammans med nästa mätning är skillnaden inte längre större än den vanliga variationen. Det kan ändå finnas en liten förändring."
+      "confirmed": "Även nästa mätning ligger tydligt på samma sida, och tillsammans är skillnaden större än din vanliga variation. Det talar för en förändring men bevisar den inte.",
+      "not_confirmed": "Nästa mätning stöder inte skillnaden. Det kan ändå finnas en liten förändring."
     },
     "previousConfirmation": {
-      "confirmed": "Föregående mätning låg utanför din vanliga variation. Tillsammans med den här mätningen är det bekräftat.",
-      "not_confirmed": "Föregående mätning låg utanför din vanliga variation. Tillsammans med den här mätningen är det inte bekräftat."
+      "confirmed": "Mätningen före låg utanför din vanliga variation. Den här mätningen ligger också tydligt på samma sida. Det talar för en förändring men bevisar den inte.",
+      "not_confirmed": "Mätningen före låg utanför din vanliga variation. Den här mätningen stöder inte skillnaden."
     },
     "deviceMissing": "Utrustning inte angiven. Ett byte av utrustning skulle här se ut som en förändring. Ange utrustningen vid kommande mätningar.",
     "literatureMissing": "Det finns ett publicerat mätfel för det här testet. Det gäller ännu inte här eftersom följande uppgifter saknas: {{list}}. När det finns tillräckligt många egna mätningar räknas din egen variation.",

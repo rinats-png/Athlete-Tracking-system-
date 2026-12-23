@@ -8,7 +8,7 @@ import { PERFORMANCE_DIMENSIONS } from '@/types/domain'
 import { assessQuality, type QualityPerson } from '@/domain/dataQuality'
 import { coveredDimensions } from '@/domain/assessment'
 import { comparableDevice, comparableResults, dailyResults, daysBetween, hasRatioScale, MIN_POINTS_FOR_VERDICT, readingStep, underSameConditions, type JudgedComparison } from '@/domain/change'
-import { studentT975 } from '@/domain/studentT'
+import { studentT975, studentTTwoSided } from '@/domain/studentT'
 import { sameDevice } from '@/domain/reactionTime'
 import { axesByBasis } from '@/domain/comparisonBasis'
 import type { AxisBasis, PerformanceDimension, TrendPoint } from '@/types/domain'
@@ -61,6 +61,12 @@ export interface Trend {
   typicalErrorPercent: number | null
   /** Ab dieser Veränderung über den Zeitraum gilt sie als nachweisbar. */
   detectablePercent: number | null
+  /**
+   * Wie wahrscheinlich eine so steile Gerade ohne jede Veränderung ist (zweiseitig);
+   * null ohne Urteil. Für Übersichten über viele Tests: dort muss die Schwelle
+   * mit der Zahl der Tests strenger werden.
+   */
+  chance: number | null
   points: number
   /** Die Ausgleichsgerade an den Messungen, aus denen sie gerechnet ist: die eine Linie für Diagramm und Urteil. */
   line: TrendPoint[] | null
@@ -86,6 +92,7 @@ const emptyTrend = (points: number): Trend => ({
   changeOverSpanPercent: null,
   typicalErrorPercent: null,
   detectablePercent: null,
+  chance: null,
   points,
   line: null,
   spanDays: 0,
@@ -166,6 +173,7 @@ export function testTrend(results: StoredResult[], testSlug: string): Trend {
     changeOverSpanPercent,
     typicalErrorPercent: residual == null || !relative ? null : Math.round(percent(residual) * 100) / 100,
     detectablePercent: detectable == null || !relative ? null : Math.round(percent(detectable) * 10) / 10,
+    chance: residual == null ? null : change === 0 ? 1 : residual === 0 ? 0 : studentTTwoSided((slopePerDay * Math.sqrt(sxx)) / residual, n - 2),
     points: n,
     line: series.map((r, i) => ({ performedAt: r.performedAt, value: meanY + slopePerDay * (days[i] - meanX) })),
     spanDays: Math.round(spanDays),

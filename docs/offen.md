@@ -901,7 +901,8 @@ für Athleten (643 → 810) liessen sich so nicht nachstellen.
 
 E-1 bis E-8, S-1, S-2, S-3, S-6, «Grösste Verschlechterung» und die Bestätigung durch die nächste Messung sind gebaut
 (`docs/sprint/ENTWICKLUNG-BEHEBUNG.md`). Offen:
-- Gegenprüfung durch eine unbeteiligte Sitzung.
+- Nachprüfung der zwei Punkte aus der Gegenprüfung (Regel und Worte zur nächsten Messung, Hinweis «Verlauf fallend»).
+- Klein, aus der Gegenprüfung: Ableseschritt in der Wirkung einer Entscheidung; Jahresrückblick sagt «keine Veränderung» auch über einem genannten Rückgang.
 - Bestätigung auch in Berichten, Trainernachweis und Jahresrückblick nennen.
 - Das Wort «belegt» für die erste, unbestätigte Meldung: Wortwahl noch nicht entschieden.
 - Die App übersieht viele echte Veränderungen (Tabelle im Bericht); ein festes Vergleichsfenster könnte helfen, ist aber nicht gerechnet.

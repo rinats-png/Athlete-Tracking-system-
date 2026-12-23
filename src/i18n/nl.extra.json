@@ -6676,12 +6676,12 @@
   "development": {
     "confirmation": {
       "pending": "Nog niet bevestigd. Pas de volgende meting op een andere dag laat zien of het verschil blijft.",
-      "confirmed": "Bevestigd: ook samen met de volgende meting is het verschil groter dan je gebruikelijke variatie.",
-      "not_confirmed": "Niet bevestigd: samen met de volgende meting is het verschil niet meer groter dan de gebruikelijke variatie. Een kleine verandering kan er toch zijn."
+      "confirmed": "Ook de volgende meting ligt duidelijk aan dezelfde kant, en samen is het verschil groter dan je gebruikelijke schommeling. Dat wijst op een verandering, maar bewijst die niet.",
+      "not_confirmed": "De volgende meting ondersteunt het verschil niet. Een kleine verandering kan er toch zijn."
     },
     "previousConfirmation": {
-      "confirmed": "De vorige meting lag buiten je gebruikelijke variatie. Samen met deze meting is dat bevestigd.",
-      "not_confirmed": "De vorige meting lag buiten je gebruikelijke variatie. Samen met deze meting is dat niet bevestigd."
+      "confirmed": "De vorige meting lag buiten je gebruikelijke schommeling. Deze meting ligt ook duidelijk aan dezelfde kant. Dat wijst op een verandering, maar bewijst die niet.",
+      "not_confirmed": "De vorige meting lag buiten je gebruikelijke schommeling. Deze meting ondersteunt het verschil niet."
     },
     "deviceMissing": "Apparaat niet vermeld. Een ander apparaat zou hier op een verandering lijken. Vermeld het apparaat voortaan bij de meting.",
     "literatureMissing": "Voor deze test is een gepubliceerde meetfout bekend. Die geldt hier nog niet, omdat deze gegevens ontbreken: {{list}}. Zodra er genoeg eigen metingen zijn, telt je eigen spreiding.",

@@ -68,3 +68,25 @@ export function studentT975At(df: number): number {
   const [a, b] = [studentT975(low), studentT975(low + 1)]
   return a + ((1 / low - 1 / df) / (1 / low - 1 / (low + 1))) * (b - a)
 }
+
+/**
+ * Zweiseitige Wahrscheinlichkeit, bei `df` (ganzzahlig) Freiheitsgraden zufällig
+ * mindestens den Betrag `t` zu erreichen; geschlossene Reihe nach
+ * Abramowitz & Stegun 26.7.3 und 26.7.4. NaN unter einem Freiheitsgrad.
+ */
+export function studentTTwoSided(t: number, df: number): number {
+  const d = Math.floor(df)
+  if (!(d >= 1) || Number.isNaN(t)) return NaN
+  const theta = Math.atan(Math.abs(t) / Math.sqrt(d))
+  const [sin, cos] = [Math.sin(theta), Math.cos(theta)]
+  const odd = d % 2 === 1
+  // Ungerade: cos + 2/3 cos³ + …; gerade: 1 + 1/2 cos² + ….
+  let term = odd ? cos : 1
+  let sum = d === 1 ? 0 : term
+  for (let k = odd ? 3 : 2; k <= d - 2; k += 2) {
+    term *= ((k - 1) / k) * cos * cos
+    sum += term
+  }
+  const inside = odd ? (2 / Math.PI) * (theta + sin * sum) : sin * sum
+  return Math.max(0, 1 - inside)
+}

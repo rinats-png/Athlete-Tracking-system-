@@ -1,7 +1,10 @@
 import { expect, test } from '@playwright/test'
 import { testTrend } from '../src/domain/analytics'
+import { TEST_CATALOG } from '../src/data/testCatalog'
+import { changeReport, confirmationOf } from '../src/domain/change'
+import { decliningTests } from '../src/domain/coach'
 import { effectReport } from '../src/domain/cockpit'
-import { bestOfZ975 } from '../src/domain/studentT'
+import { bestOfZ975, studentTTwoSided } from '../src/domain/studentT'
 import type { StoredResult } from '../src/lib/store/localStore'
 
 /**
@@ -69,4 +72,48 @@ test('S-1 Linie im Diagramm: dieselbe Gerade wie das Urteil, eine Messung je Tag
   expect(last.value - first.value).toBeCloseTo(trend.changeOverSpan!, 9)
   expect(first.value).toBeCloseTo(200, 0)
   expect(testTrend([r(0, 9, 200), r(10, 9, 202)], 'standing_broad_jump').line).toBeNull()
+})
+
+test.describe('Nach der ersten Gegenprüfung', () => {
+  const at = (score: number, day: number, testSlug = 'cooper_12min') => {
+    const performedAt = new Date(Date.UTC(2026, 0, 1, 10) + day * 86_400_000).toISOString()
+    return { id: `${testSlug}-${day}`, testSlug, performedAt, createdAt: performedAt, values: {}, metrics: {}, score } as unknown as StoredResult
+  }
+
+  test('ein einzelner Ausreisser wird durch die Rückkehr zum alten Wert nicht bestätigt', () => {
+    const base = [2590, 2610, 2595, 2605, 2600, 2590, 2610, 2600].map((v, k) => at(v, k * 14))
+    const first = at(2990, 120)
+    expect(changeReport([...base, first], first).verdict).toBe('better')
+    expect(confirmationOf([...base, first, at(2606, 134)], first)).toBe('not_confirmed')
+    expect(confirmationOf([...base, first, at(2900, 134)], first)).toBe('confirmed')
+  })
+
+  test('t-Verteilung, zweiseitig: Tabellenwerte', () => {
+    for (const [t, df, p] of [[12.706, 1, 0.05], [4.303, 2, 0.05], [3.182, 3, 0.05], [2.776, 4, 0.05], [2.228, 10, 0.05], [5.841, 3, 0.01], [3.169, 10, 0.01], [3.25, 9, 0.01]] as const)
+      expect(Math.abs(studentTTwoSided(t, df) - p), `${t}/${df}`).toBeLessThan(5e-5)
+    expect(studentTTwoSided(0, 5)).toBe(1)
+    expect(studentTTwoSided(-2.776, 4)).toBe(studentTTwoSided(2.776, 4))
+  })
+
+  test('«Verlauf fällt»: ohne Veränderung trifft es höchstens rund 3 % der Athleten, egal bei wie vielen Tests', () => {
+    const slugs = TEST_CATALOG.filter((x) => x.direction === 'higher_is_better' && (x.deviceBound ?? 'none') === 'none' && !x.fields.some((f) => f.type === 'choice')).slice(0, 20).map((x) => x.slug)
+    expect(slugs).toHaveLength(20)
+    const g = random(31)
+    for (const tests of [1, 5, 20]) {
+      const runs = 1500
+      let hits = 0
+      for (let i = 0; i < runs; i++) {
+        const results = slugs.slice(0, tests).flatMap((slug) => Array.from({ length: 8 }, (_, k) => at(100_000 + 3000 * g(), k * 21, slug)))
+        if (decliningTests({ results } as never).length > 0) hits++
+      }
+      expect(hits / runs, `${tests} Tests`).toBeLessThan(0.04)
+    }
+  })
+
+  test('ein klar fallender Test unter vielen ruhigen bleibt sichtbar, auch wenn ebenso viele steigen', () => {
+    const wobble = [0, 1, -1, 1, 0, -1]
+    const row = (slug: string, step: number) => wobble.map((w, k) => at(1000 + step * k + 2 * w, k * 21, slug))
+    const results = [...row('cooper_12min', -30), ...row('standing_broad_jump', 30), ...row('back_squat_1rm', 0)]
+    expect(decliningTests({ results } as never)).toEqual(['cooper_12min'])
+  })
 })

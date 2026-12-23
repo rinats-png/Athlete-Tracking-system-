@@ -81,16 +81,24 @@ const testTrends = (data: AthleteData) =>
   [...new Set(data.results.map((r) => r.testSlug))]
     .filter((slug) => getTest(slug))
     .map((slug) => {
-      const { label } = testTrend(data.results, slug)
+      const { label, chance } = testTrend(data.results, slug)
       // Ohne Geräteangabe bei gerätegebundenen Tests kein Urteil in der Übersicht (change.ts).
       const latest = comparableResults(data.results, slug).at(-1)
-      return { slug, label: latest && !deviceStated(latest) && label !== 'insufficient' ? ('unclear' as const) : label }
+      return { slug, chance, label: latest && !deviceStated(latest) && label !== 'insufficient' ? ('unclear' as const) : label }
     })
     .filter((t) => t.label !== 'insufficient')
 
-/** Die Tests hinter «Verlauf fällt»: nur, was ausserhalb des Messfehlers liegt (`testTrend`). */
-export const decliningTests = (data: AthleteData): string[] =>
-  testTrends(data).filter((t) => t.label === 'declining').map((t) => t.slug)
+/**
+ * Die Tests hinter dem Hinweis «Verlauf fällt»: dasselbe Urteil wie im Verlauf,
+ * aber 5 % für alle beurteilbaren Tests zusammen statt je Test (Bonferroni).
+ * Sonst träfe der Hinweis ohne jede Veränderung bei 20 Tests jeden dritten
+ * Athleten. Die übrigen fallenden Verläufe stehen als «x von y» in der Zeile.
+ */
+export function decliningTests(data: AthleteData): string[] {
+  const judged = testTrends(data).filter((t) => t.label !== 'unclear')
+  // 0,1 % Spielraum: `testTrend` urteilt mit Tabellenwerten auf drei Stellen.
+  return judged.filter((t) => t.label === 'declining' && (t.chance ?? 1) <= (0.05 / judged.length) * 1.001).map((t) => t.slug)
+}
 
 /**
  * In wie vielen Tests eine Veränderung belegt ist. Bewusst KEINE
@@ -125,6 +133,7 @@ export function athleteRows(
       const axes = radarProfile(data.results, 'population', asOf, data.profile.disciplineId, ratingContextOf(data.profile))
       const confidence = confidenceScore(data.results, asOf, data.profile).score
       const trend = trendCounts(data)
+      const declining = decliningTests(data)
       const limiter = limiters(axes, data.results)[0] ?? null
 
       const completed = data.assessments
@@ -142,7 +151,7 @@ export function athleteRows(
       if (data.results.length === 0) attention.push('no_assessment')
       else {
         if (next.overdue) attention.push('overdue')
-        if (trend.declining > trend.improving) attention.push('declining')
+        if (declining.length > 0) attention.push('declining')
         if (confidence < THIN_DATA_CONFIDENCE) attention.push('thin_data')
       }
 
@@ -152,7 +161,7 @@ export function athleteRows(
         overall: performanceScore(axes).value,
         confidence,
         trend,
-        declining: decliningTests(data),
+        declining,
         primaryLimiter: limiter?.dimension ?? null,
         lastAssessmentOn: completed[0]?.performedOn ?? null,
         nextAssessmentOn: next.date,

@@ -6676,12 +6676,12 @@
   "development": {
     "confirmation": {
       "pending": "Ikke bekreftet ennå. Først neste måling på en annen dag viser om forskjellen holder.",
-      "confirmed": "Bekreftet: Også sammen med neste måling er forskjellen større enn din vanlige variasjon.",
-      "not_confirmed": "Ikke bekreftet: Sammen med neste måling er forskjellen ikke lenger større enn den vanlige variasjonen. Det kan likevel være en liten endring."
+      "confirmed": "Også den neste målingen ligger tydelig på samme side, og til sammen er forskjellen større enn din vanlige variasjon. Det peker mot en endring, men beviser den ikke.",
+      "not_confirmed": "Den neste målingen støtter ikke forskjellen. Det kan likevel finnes en liten endring."
     },
     "previousConfirmation": {
-      "confirmed": "Forrige måling lå utenfor din vanlige variasjon. Sammen med denne målingen er det bekreftet.",
-      "not_confirmed": "Forrige måling lå utenfor din vanlige variasjon. Sammen med denne målingen er det ikke bekreftet."
+      "confirmed": "Målingen før lå utenfor din vanlige variasjon. Denne målingen ligger også tydelig på samme side. Det peker mot en endring, men beviser den ikke.",
+      "not_confirmed": "Målingen før lå utenfor din vanlige variasjon. Denne målingen støtter ikke forskjellen."
     },
     "deviceMissing": "Utstyr ikke oppgitt. Et bytte av utstyr ville sett ut som en endring her. Oppgi utstyret ved neste målinger.",
     "literatureMissing": "Det finnes en publisert målefeil for denne testen. Den gjelder ikke her ennå, fordi disse opplysningene mangler: {{list}}. Når det finnes nok egne målinger, teller din egen variasjon.",

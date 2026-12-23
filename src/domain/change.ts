@@ -539,8 +539,13 @@ export function changeReport(results: StoredResult[], result: StoredResult, opti
 
 /**
  * - `pending`: über der üblichen Schwankung, aber noch keine weitere Messung.
- * - `confirmed` / `not_confirmed`: das Mittel dieser und der nächsten Messung
- *   liegt gegen dieselben Vergleichswerte (nicht mehr) über der Grenze.
+ * - `confirmed`: das Mittel dieser und der nächsten Messung liegt gegen dieselben
+ *   Vergleichswerte über der Grenze, und die nächste liegt für sich allein in
+ *   derselben Richtung über der halben Grenze der ersten Meldung. Ohne den zweiten
+ *   Teil trüge ein einzelner grosser Ausreisser das Mittel allein.
+ * - `not_confirmed`: eines von beiden fehlt.
+ * Auch von den Meldungen aus reinem Zufall erfüllen das 35 bis 39 %: Die Texte
+ * beschreiben deshalb, wo die nächste Messung liegt, und behaupten keinen Beweis.
  */
 export type Confirmation = 'pending' | 'confirmed' | 'not_confirmed'
 
@@ -573,7 +578,8 @@ export function confirmationOf(results: StoredResult[], result: StoredResult, op
     sem: own ? null : options.sem,
     semDf: options.semDf,
   })
-  return verdict === report.verdict ? 'confirmed' : 'not_confirmed'
+  const alone = ((next.score as number) - report.base.value) * Math.sign(report.difference as number)
+  return verdict === report.verdict && alone > (report.detectable as number) / 2 ? 'confirmed' : 'not_confirmed'
 }
 
 /** Wie viele Messungen noch fehlen, bis ein Urteil möglich ist — damit die App sagt, was sie braucht. */

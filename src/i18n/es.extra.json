@@ -6676,12 +6676,12 @@
   "development": {
     "confirmation": {
       "pending": "Aún sin confirmar. Solo la próxima medición en otro día mostrará si la diferencia se mantiene.",
-      "confirmed": "Confirmado: también junto con la siguiente medición, la diferencia es mayor que tu variación habitual.",
-      "not_confirmed": "No confirmado: junto con la siguiente medición, la diferencia ya no es mayor que la variación habitual. Aun así puede haber un cambio pequeño."
+      "confirmed": "La siguiente medición también queda claramente del mismo lado y, en conjunto, la diferencia supera tu variación habitual. Esto apunta a un cambio, pero no lo demuestra.",
+      "not_confirmed": "La siguiente medición no respalda la diferencia. Aun así puede haber un cambio pequeño."
     },
     "previousConfirmation": {
-      "confirmed": "La medición anterior estaba fuera de tu variación habitual. Junto con esta medición, queda confirmado.",
-      "not_confirmed": "La medición anterior estaba fuera de tu variación habitual. Junto con esta medición, no se confirma."
+      "confirmed": "La medición anterior quedó fuera de tu variación habitual. Esta también queda claramente del mismo lado. Esto apunta a un cambio, pero no lo demuestra.",
+      "not_confirmed": "La medición anterior quedó fuera de tu variación habitual. Esta no respalda la diferencia."
     },
     "deviceMissing": "Aparato no indicado. Un cambio de aparato parecería aquí un cambio de rendimiento. Indica el aparato en las próximas mediciones.",
     "literatureMissing": "Para este test existe un error de medición publicado. Aquí todavía no se aplica porque faltan estos datos: {{list}}. En cuanto haya suficientes mediciones tuyas, cuenta tu propia variación.",

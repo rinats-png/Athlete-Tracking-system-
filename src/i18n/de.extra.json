@@ -6676,12 +6676,12 @@
   "development": {
     "confirmation": {
       "pending": "Noch nicht bestätigt. Erst die nächste Messung an einem anderen Tag zeigt, ob der Unterschied bleibt.",
-      "confirmed": "Bestätigt: Auch zusammen mit der nächsten Messung ist der Unterschied grösser als deine übliche Schwankung.",
-      "not_confirmed": "Nicht bestätigt: Zusammen mit der nächsten Messung ist der Unterschied nicht mehr grösser als die übliche Schwankung. Eine kleine Veränderung kann es trotzdem geben."
+      "confirmed": "Auch die nächste Messung liegt deutlich auf derselben Seite, und zusammen ist der Unterschied grösser als deine übliche Schwankung. Das spricht für eine Veränderung, beweist sie aber nicht.",
+      "not_confirmed": "Die nächste Messung stützt den Unterschied nicht. Eine kleine Veränderung kann es trotzdem geben."
     },
     "previousConfirmation": {
-      "confirmed": "Die Messung davor lag ausserhalb deiner üblichen Schwankung. Zusammen mit dieser Messung ist das bestätigt.",
-      "not_confirmed": "Die Messung davor lag ausserhalb deiner üblichen Schwankung. Zusammen mit dieser Messung ist das nicht bestätigt."
+      "confirmed": "Die Messung davor lag ausserhalb deiner üblichen Schwankung. Diese Messung liegt ebenfalls deutlich auf derselben Seite. Das spricht für eine Veränderung, beweist sie aber nicht.",
+      "not_confirmed": "Die Messung davor lag ausserhalb deiner üblichen Schwankung. Diese Messung stützt den Unterschied nicht."
     },
     "deviceMissing": "Gerät nicht angegeben. Ein Gerätewechsel würde hier wie eine Veränderung aussehen. Gib das Gerät künftig bei der Messung an.",
     "literatureMissing": "Für diesen Test gibt es einen veröffentlichten Messfehler. Er gilt hier noch nicht, weil diese Angaben fehlen: {{list}}. Sobald genug eigene Messungen da sind, zählt deine eigene Schwankung.",

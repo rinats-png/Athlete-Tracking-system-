@@ -6676,12 +6676,12 @@
   "development": {
     "confirmation": {
       "pending": "Pas encore confirmé. Seule la prochaine mesure, un autre jour, montrera si l’écart se maintient.",
-      "confirmed": "Confirmé : avec la mesure suivante aussi, l’écart est plus grand que ta variation habituelle.",
-      "not_confirmed": "Non confirmé : avec la mesure suivante, l’écart n’est plus plus grand que la variation habituelle. Un petit changement reste possible."
+      "confirmed": "La mesure suivante se situe elle aussi nettement du même côté et, ensemble, l’écart dépasse ta variation habituelle. Cela plaide pour un changement, sans le prouver.",
+      "not_confirmed": "La mesure suivante n’appuie pas l’écart. Un petit changement reste possible."
     },
     "previousConfirmation": {
-      "confirmed": "La mesure précédente était en dehors de ta variation habituelle. Avec cette mesure, c’est confirmé.",
-      "not_confirmed": "La mesure précédente était en dehors de ta variation habituelle. Avec cette mesure, ce n’est pas confirmé."
+      "confirmed": "La mesure précédente se situait hors de ta variation habituelle. Celle-ci se situe elle aussi nettement du même côté. Cela plaide pour un changement, sans le prouver.",
+      "not_confirmed": "La mesure précédente se situait hors de ta variation habituelle. Celle-ci n’appuie pas l’écart."
     },
     "deviceMissing": "Appareil non indiqué. Un changement d’appareil ressemblerait ici à une évolution. Indique l’appareil lors des prochaines mesures.",
     "literatureMissing": "Une erreur de mesure publiée existe pour ce test. Elle ne s'applique pas encore ici, car ces informations manquent : {{list}}. Dès qu'il y a assez de mesures à toi, c'est ta propre variation qui compte.",
