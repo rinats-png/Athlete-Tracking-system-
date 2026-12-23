@@ -61,13 +61,11 @@ test('M1: 19,5 km/h wird nicht zu 20 gerundet', async ({ page }) => {
   await expect(card(page)).toContainText('19,5')
 })
 
-test('Literaturwert nur am einzelnen Ergebnis: überall sonst dasselbe Urteil ohne ihn', async ({ page }) => {
+test('Kein Literaturwert ohne erfasste Ausführung: am Ergebnis und überall sonst dasselbe, kein Urteil', async ({ page }) => {
   await open(page, '/ergebnis/ift_30_15-2', IFT(), IFT_PROFILE)
-  await expect(page.getByTestId('development')).toContainText('Besser')
-  await expect(page.getByTestId('development-literature')).toBeVisible()
-  const meaning = page.locator('main')
-  await expect(meaning).toContainText('stammt aus einer Studie')
-  await expect(meaning).not.toContainText('übliche Schwankung: Die Grenze')
+  await expect(page.getByTestId('development-comparison')).toHaveAttribute('data-verdict', 'unknown_error')
+  await expect(page.getByTestId('development-literature')).toHaveCount(0)
+  await expect(page.locator('main')).not.toContainText(/Literaturwert|stammt aus einer Studie|· Besser|: Besser/)
 
   await page.goto('/performance')
   const trend = page.getByTestId('perf-trend')

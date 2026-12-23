@@ -111,7 +111,8 @@ test.describe('Leistungsprofil auf der Übersicht', () => {
     await page.goto('/uebersicht', { waitUntil: 'domcontentloaded' })
     const profil = page.getByTestId('overview-profile')
     await expect(profil).toBeVisible()
-    expect((await profil.getByRole('img', { name: NETZ }).count()) + (await profil.getByTestId('radar-none').count())).toBe(1)
+    // Das Netz lädt nach: erst warten, dann zählen.
+    await expect(profil.getByRole('img', { name: NETZ }).or(profil.getByTestId('radar-none'))).toHaveCount(1)
   })
 
   /*
