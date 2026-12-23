@@ -45,7 +45,9 @@ function withPrivateInsights(remote: Insight[], own: Insight[]): Insight[] {
 /** Nur die gesundheitsnahen Angaben eines Tages; `null`, wenn er keine trägt. */
 export function privateDiary(e: Diary): Diary | null {
   if (e.sleepHours == null && e.sleepQuality == null && e.energy == null && e.stress == null && e.soreness == null) return null
-  return { ...e, weightKg: null, steps: null, adherence: null, note: '', sessions: [] }
+  // Der Ruhetag ist keine verborgene Angabe: was dieses Gerät sieht, entscheidet es selbst. Bliebe
+  // er hier stehen, käme ein zurückgenommener Ruhetag über die Serverzeile wieder.
+  return { ...e, weightKg: null, steps: null, adherence: null, note: '', restDay: null, sessions: [] }
 }
 
 /** Körperwerte, die in `there` fehlen: gelöscht wurde dort nur, was dort zu sehen war. */
