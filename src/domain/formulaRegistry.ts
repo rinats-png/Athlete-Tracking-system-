@@ -213,7 +213,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'published',
     formula: '(Körpermasse vorher − nachher + Trinkmenge) / Stunden',
     reference: 'Sawka et al. (2007), ACSM Position Stand: Exercise and Fluid Replacement',
-    note: 'Urin und Atemwasser sind nicht abgezogen. Ein Masseverlust über 2 % gilt in der Quelle als Marke für eingeschränkte Ausdauerleistung.',
+    note: 'Urin und Atemwasser sind nicht abgezogen. Die Quelle rät, beim Sport nicht mehr als 2 % der Körpermasse an Wasser zu verlieren, damit die Leistung nicht leidet.',
   },
   {
     metricKey: 'hrv_rmssd_ms',

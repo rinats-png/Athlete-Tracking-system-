@@ -349,7 +349,7 @@
       ],
       "quelle_hinweis": "",
       "pruefstatus": "offen",
-      "befund": "Rhea & Alderman 2004 untersucht keine Blockperiodisierung. Issurin 2010 und 2016 (narrative Übersichten) beschreiben das Blockmodell; Autor ist Modellurheber. Blocklänge 2–6 Wochen ist Modellannahme. Einwand vom 23.12.2026: Issurin 2016 (nur Kurzfassung gelesen, kein frei zugänglicher Volltext gefunden) fand für einseitige Blöcke in Kampf- und Mannschaftssport bessere Fitnesswerte, aber keine bessere sportartspezifische Leistung; Blöcke mit mehreren abgestimmten Zielen waren herkömmlichem Training überlegen, auch bei Kraft- und Schnellkraftsportlern. Gegenprüfung am selben Tag (KI-Lesung): Der Einwand betrifft Kampf- und Mannschaftssport und Eliteschwimmer; für Disziplinen mit einer bestimmenden Fähigkeit nennt die Kurzfassung den einseitigen Block passend. Die Regel wird nicht zurückgehalten, gilt als «verwandt» und nennt den Schwerpunkt je Block als Festlegung von KYDON.",
+      "befund": "Rhea & Alderman 2004 untersucht keine Blockperiodisierung. Issurin 2010 und 2016 (narrative Übersichten desselben Autors, keine Metaanalysen) beschreiben das Blockmodell. Blocklänge 2–6 Wochen ist Modellannahme. Einwand vom 23.12.2026: Issurin 2016 (nur Kurzfassung gelesen, kein frei zugänglicher Volltext gefunden) fand für einseitige Blöcke in Kampf- und Mannschaftssport bessere Fitnesswerte, aber keine bessere sportartspezifische Leistung; Blöcke mit mehreren abgestimmten Zielen waren herkömmlichem Training überlegen, auch bei Kraft- und Schnellkraftsportlern. Gegenprüfung am selben Tag (KI-Lesung): Der Einwand betrifft Kampf- und Mannschaftssport und Eliteschwimmer; für Disziplinen mit einer bestimmenden Fähigkeit nennt die Kurzfassung den einseitigen Block passend, mit der Explosivkraft beim Springen als Beispiel. Dass das auch für den Kraftdreikampf gilt, ist unsere Auslegung und steht nicht in der Quelle. Die Regel wird nicht zurückgehalten, gilt als «verwandt» und nennt den Schwerpunkt je Block als Festlegung von KYDON.",
       "technische_pruefung": {
         "maschinell": "nichts — die Werte werden nur im Plandetail angezeigt",
         "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/sportwissenschaft-r12.spec.ts:77"
@@ -647,7 +647,7 @@
           "doi": "10.1007/s40279-015-0454-0",
           "crossref": "bestätigt",
           "crossref_meta": "Training Monitoring for Resistance Exercise: Theory and Applications | Scott,Duthie | 2016 | Sports Medicine",
-          "fulltext_geprueft": false
+          "fulltext_geprueft": true
         },
         {
           "cite": "Helms et al. 2018, Front Physiol 9:247",
@@ -666,7 +666,7 @@
       ],
       "quelle_hinweis": "",
       "pruefstatus": "offen",
-      "befund": "Scott 2016 ist Übersicht zum Belastungsmonitoring. Helms 2018 (RCT, 21 Männer): RPE- und %1RM-Steuerung beide wirksam. Zourdos 2016: RIR-basierte RPE-Skala. Deckel RPE 7–8 ist Praxis.",
+      "befund": "Scott 2016 (Volltext gelesen, KI-Lesung) ist Übersicht zum Belastungsmonitoring. Helms 2018 (RCT, 21 Männer in zwei Gruppen): Lastwahl nach RPE und nach %1RM brachte ähnliche Kraftzuwächse; Sätze und Wiederholungen waren gleich. Zourdos 2016: RIR-basierte RPE-Skala. Deckel RPE 7–8 ist Praxis.",
       "technische_pruefung": {
         "maschinell": "nichts — die Werte werden nur im Plandetail angezeigt",
         "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/sportwissenschaft-r12.spec.ts:77"
@@ -983,7 +983,7 @@
       ],
       "quelle_hinweis": "",
       "pruefstatus": "offen",
-      "befund": "Wie MR_H2: Robineau 2016 (≥ 6 h), Eddens 2018 (Reihenfolge), Held 2026 (keine signifikante Reihenfolgewirkung).",
+      "befund": "Wie MR_H2: Robineau 2016 (58 Spieler in fünf Gruppen: Maximalkraft mit 6 und 24 h besser als ohne Pause, VO2peak nur mit 24 h), Eddens 2018 (Kraft zuerst: mehr dynamische Beinkraft; Schnellkraft nicht auswertbar), Held 2026 (keine signifikante Reihenfolgewirkung).",
       "technische_pruefung": {
         "maschinell": "nichts — die Werte werden nur im Plandetail angezeigt",
         "tests": "tests/library.spec.ts:155, tests/sportwissenschaft-r12.spec.ts:67, tests/sportwissenschaft-r12.spec.ts:77"

@@ -9,7 +9,7 @@ import { TRAINING_RULES } from '../src/data/trainingRules'
 import { PLAN_LIVE, PLAN_OFF_REASON, PLAN_ON, openDemo } from './helpers'
 
 /**
- * Quellenprobe (docs/forschung/quellenprobe/WORTLAUT.md): Texte und Schilder
+ * Quellenprobe (docs/training-engine-pruefung.md): Texte und Schilder
  * sagen nicht mehr als die Quelle. Dazu die Sperrtechnik für Regeln mit
  * fachlichem Einwand. Dosen bleiben, wie sie waren.
  */
@@ -58,14 +58,15 @@ test.describe('Zurückgehaltene Regeln', () => {
     expect(src).toContain('heldRules(plan, input.rules).length')
   })
 
-  test('Bildschirm: der Peaking-Plan nennt «verwandt», Urheber und KYDON-Festlegung', async ({ page }) => {
+  test('Bildschirm: der Peaking-Plan nennt «verwandt», Reichweite der Quelle und KYDON-Festlegung', async ({ page }) => {
     test.skip(!PLAN_ON, PLAN_OFF_REASON)
     test.skip(PLAN_LIVE, 'Ungeprüfte Programme stehen nur in der Vorschau')
     await openDemo(page)
     await page.goto(`/plan/programme/${PEAK}`, { waitUntil: 'domcontentloaded' })
     const box = page.getByTestId('prog-rule-MR_TS2')
     await expect(box).toBeAttached()
-    await expect(box).toContainText('seines Urhebers')
+    await expect(box).toContainText('vor allem für Blockfolgen mit mehreren Zielen')
+    await expect(box).toContainText('Volltext nicht geprüft')
     await expect(box).toContainText('hat KYDON festgelegt')
     await expect(box).toContainText('verwandt', { ignoreCase: true })
     await expect(page.getByTestId('prog-adopt-button')).toHaveCount(1)
@@ -82,6 +83,22 @@ test.describe('Wortlaut nicht über der Quelle', () => {
       expect(rule(id).evidence_default, id).toBe('RELATED')
       expect(rule(id).quality_cutoff, id).toContain('KYDON')
     }
+  })
+
+  test('«Volltext gelesen» steht nur, wo die Quellenprüfung es belegt', () => {
+    const audit = JSON.parse(readFileSync(new URL('../docs/training-engine-pruefung.json', import.meta.url), 'utf8')) as { regeln: { id: string; quellen: { doi: string; fulltext_geprueft: boolean }[] }[] }
+    const proven = new Map(audit.regeln.flatMap((r) => r.quellen.map((q) => [`${r.id} ${q.doi}`, q.fulltext_geprueft] as const)))
+    for (const r of index.methodRules) for (const e of r.evidence_refs ?? []) expect(e.fulltext_checked, `${r.rule_id} ${e.doi}`).toBe(proven.get(`${r.rule_id} ${e.doi}`))
+    expect([...proven].filter(([, read]) => read).map(([k]) => k)).toEqual(['MR_TS21 10.1007/s40279-015-0454-0'])
+  })
+
+  test('Abstand und Lastwahl nur so weit, wie die Studien tragen', () => {
+    expect(rule('MR_K8').evidence_note).toContain('Sauerstoffaufnahme erst mit 24 h')
+    expect(rule('MR_K8').evidence_note).toContain('Held 2026')
+    expect(rule('MR_K8').evidence_note).not.toContain('sonst keinen Unterschied')
+    expect(rule('MR_TS21').evidence_note).toContain('Die Last nach Anstrengungsgefühl')
+    expect(rule('MR_TS1').evidence_note).toContain('bei gleichem Gesamtumfang')
+    for (const r of index.methodRules) expect(r.evidence_note ?? '', r.rule_id).not.toContain('Urheber')
   })
 
   test('Pläne nennen je Methode dieselbe Stufe wie die Regel', () => {

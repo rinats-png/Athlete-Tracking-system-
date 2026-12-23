@@ -103,6 +103,19 @@ for (const p of seed.plans) {
   }
 }
 
+/**
+ * «Volltext gelesen» gilt nur, wo die Quellenprüfung es belegt; die Angabe der
+ * Rohquelle war nicht nachvollziehbar. Fehlt eine Quelle in der Prüfung, bricht der Bau ab.
+ */
+const audit = JSON.parse(readFileSync(join(root, 'docs/training-engine-pruefung.json'), 'utf8')).regeln
+for (const r of seed.method_rules) {
+  for (const ref of r.evidence_refs ?? []) {
+    const q = audit.find((a) => a.id === r.rule_id)?.quellen.find((x) => x.doi === ref.doi)
+    if (!q) throw new Error(`Quellenprüfung: ${r.rule_id} ${ref.doi} fehlt`)
+    ref.fulltext_checked = q.fulltext_geprueft
+  }
+}
+
 const LINK = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g
 
 /** Fließtext ohne Markdown-Links plus die Links als Quellenliste. */
