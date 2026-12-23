@@ -3108,7 +3108,6 @@
       "gap": "Plus grand écart mesurable",
       "change": "Plus grande évolution",
       "next": "Prochain test recommandé",
-      "none": "Pas encore déterminable.",
       "gapNote": "Centile {{score}} dans le profil actuel",
       "gapNone": "Aucun axe à exigence élevée sous le milieu de la référence.",
       "changeNone": "Pas encore d'évolution prouvée."

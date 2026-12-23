@@ -3108,7 +3108,6 @@
       "gap": "Største målbare hul",
       "change": "Største ændring",
       "next": "Anbefalet næste test",
-      "none": "Kan ikke fastslås endnu.",
       "gapNote": "Percentil {{score}} i den nuværende profil",
       "gapNone": "Ingen akse med højt krav under referencens midte.",
       "changeNone": "Ingen påvist ændring endnu."

@@ -88,8 +88,17 @@ function spaeter(laden: () => Promise<void>, lang: AppLocale): void {
  * Wörterbuchteile, die nur auf nachgeladenen Bildschirmen gebraucht werden.
  * Fehlt der Teil noch, zeigt i18next den Schlüssel — deshalb wartet der
  * Bildschirmlader auf dieses Versprechen, bevor er rendert.
+ *
+ * Kommt der Teil in KEINER Sprache an, scheitert es wie ein fehlendes Teilpaket:
+ * Fehleransicht oder neuer Versuch, nie Schlüsselnamen. Reicht eine Ausweichsprache,
+ * steht sie da, bis die eigene nachkommt (`spaeter`).
  */
-export async function loadExtra(lng: string = i18n.language ?? 'de'): Promise<void> {
+export async function loadExtra(): Promise<void> {
+  await holeExtra()
+  if (extraLoaded.size === 0) throw new TypeError('Failed to fetch dynamically imported module (Wörterbuch)')
+}
+
+async function holeExtra(lng: string = i18n.language ?? 'de'): Promise<void> {
   const lang = toAppLocale(lng)
   if (extraLoaded.has(lang)) return
   await once(`extra:${lang}`, async () => {
@@ -99,9 +108,10 @@ export async function loadExtra(lng: string = i18n.language ?? 'de'): Promise<vo
       extraLoaded.add(lang)
       rerenderIfCurrent(lang)
     } catch {
-      spaeter(() => loadExtra(lang), lang)
-      // Erst jetzt die Ausweichsprache holen; fehlt auch sie, bleiben die Schlüssel stehen.
-      if (lang !== 'de' && lang !== 'en') await loadExtra('en')
+      // Wer nur ausgeholfen hat, wird nicht nachgeholt: `spaeter` gilt der gewählten Sprache.
+      spaeter(() => holeExtra(lang), lang)
+      // Erst jetzt die Ausweichsprache holen, falls noch keine da ist.
+      if (lang !== 'en' && extraLoaded.size === 0) await holeExtra('en')
     }
   })
 }
@@ -128,7 +138,7 @@ export async function loadLocale(lng: string): Promise<void> {
   const lang = toAppLocale(lng)
   if (lang === 'de') {
     // Zurück auf Deutsch: auch hier gehört der Zusatzteil dazu, sobald er gebraucht wurde.
-    if (extraLoaded.size > 0) await loadExtra('de')
+    if (extraLoaded.size > 0) await holeExtra('de')
     return
   }
   // Die Ausweichsprache wird nur geholt, wenn die eigene nicht ankommt: dass jede
@@ -157,7 +167,7 @@ export async function loadLocale(lng: string): Promise<void> {
     main,
     loadContent(lang),
     // Der Zusatzteil derselben Sprache gehört dazu, sobald er gebraucht wird.
-    extraLoaded.size > 0 ? loadExtra(lang) : Promise.resolve(),
+    extraLoaded.size > 0 ? holeExtra(lang) : Promise.resolve(),
   ])
 }
 
@@ -168,7 +178,9 @@ void i18n
     resources: { de: { translation: de } },
     // Erst Englisch, dann Deutsch: wer Schwedisch gewählt hat, liest eine
     // fehlende Zeile lieber englisch als deutsch.
-    fallbackLng: { de: ['de'], en: ['de'], default: ['en', 'de'] },
+    // Zuletzt jede Sprache, deren Zusatzteil schon da ist: Nach einem Wechsel steht
+    // die vorige da, bis die neue ankommt, und nie ein Schlüsselname.
+    fallbackLng: (lng: string) => [...(lng === 'de' || lng === 'en' ? ['de'] : ['en', 'de']), ...extraLoaded],
     supportedLngs: [...APP_LOCALES],
     nonExplicitSupportedLngs: true,
     interpolation: { escapeValue: false },

@@ -3108,7 +3108,6 @@
       "gap": "Grootste meetbare kloof",
       "change": "Grootste verandering",
       "next": "Aanbevolen volgende test",
-      "none": "Nog niet te bepalen.",
       "gapNote": "Percentiel {{score}} in het huidige profiel",
       "gapNone": "Geen as met een hoge eis onder het midden van de referentie.",
       "changeNone": "Nog geen bewezen verandering."

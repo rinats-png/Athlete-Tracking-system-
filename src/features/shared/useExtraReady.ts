@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { loadExtra } from '@/i18n'
+import { nachladen } from '@/lib/nachladen'
 
 /**
  * Für Karten auf sofort geladenen Bildschirmen (Übersicht), deren Texte im
@@ -10,7 +11,7 @@ export function useExtraReady(): boolean {
   const [ready, setReady] = useState(false)
   useEffect(() => {
     let alive = true
-    void loadExtra().then(() => {
+    void nachladen(loadExtra).then(() => {
       if (alive) setReady(true)
     })
     return () => {

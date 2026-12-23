@@ -182,3 +182,75 @@ test('Kein Baustein läuft zweimal: jede Datei hat genau eine Adresse', async ({
   await abgeglichen(page)
   expect(adressen.filter((a) => /[?#]/.test(a))).toEqual([])
 })
+
+/** Schlüsselnamen, die gerade irgendwo stehen (`auth.signIn`), auch in Beschriftungen. */
+const schluessel = (page: Page) =>
+  page.evaluate(() => {
+    const t = [document.body.innerText, ...[...document.querySelectorAll('[aria-label],[title],[placeholder]')].flatMap((e) => ['aria-label', 'title', 'placeholder'].map((a) => e.getAttribute(a) ?? ''))].join('\n')
+    return (t.match(/\b[a-z][a-zA-Z]+(?:\.[a-zA-Z_0-9]+)+\b/g) ?? []).filter((x) => !/^(www|kydon)\.|\.(de|com|csv|json|ch|org|ts|test)$/.test(x))
+  })
+/** Sammelt sie laufend, auch wenn sie nur kurz aufblitzen; übersteht ein Neuladen. */
+async function sammleSchluessel(page: Page) {
+  await page.addInitScript(() => {
+    setInterval(() => {
+      for (const m of (document.body?.innerText ?? '').match(/\b[a-z][a-zA-Z]+(?:\.[a-zA-Z_0-9]+)+\b/g) ?? []) {
+        if (/^(www|kydon)\.|\.(de|com|csv|json|ch|org|ts|test)$/.test(m)) continue
+        sessionStorage.setItem('gesehen', [...new Set([...(sessionStorage.getItem('gesehen') ?? '').split(' ').filter(Boolean), m])].join(' '))
+      }
+    }, 40)
+  })
+  return () => page.evaluate(() => sessionStorage.getItem('gesehen') ?? '')
+}
+
+for (const pfad of ['/profil', '/verlauf', '/plan'])
+  test(`Zusatzwörterbuch kommt nicht an, ${pfad}: Ausweichsprache, danach von selbst die eigene`, async ({ page, context }) => {
+    await openGuest(page)
+    await page.evaluate(() => localStorage.setItem('kydon.locale', 'fr'))
+    const netz = await gekappt(context, /\/assets\/fr\.extra-[^/]*\.js/)
+    const gesehen = await sammleSchluessel(page)
+    await page.goto(pfad, { waitUntil: 'domcontentloaded' })
+    await expect(page.locator('main h1').first()).toBeVisible()
+    await expect.poll(() => netz.gefragt, { timeout: 15_000 }).toBeGreaterThan(0)
+    await page.waitForTimeout(1_500)
+    const vorher = await page.locator('main').innerText()
+    expect(await schluessel(page)).toEqual([])
+    await page.evaluate(() => { (window as unknown as { gleich: boolean }).gleich = true })
+    netz.an()
+    await netzDa(page)
+    // Derselbe Bildschirm, ohne Neuladen.
+    await expect.poll(() => page.locator('main').innerText(), { timeout: 15_000 }).not.toBe(vorher)
+    expect(await page.evaluate(() => (window as unknown as { gleich?: boolean }).gleich)).toBe(true)
+    expect(await gesehen()).toBe('')
+  })
+
+test('Zusatzwörterbuch fehlt in jeder Sprache: Hinweis mit «Neu laden» statt Schlüsselnamen', async ({ page, context }) => {
+  await openGuest(page)
+  const netz = await gekappt(context, /\/assets\/\w\w\.extra-[^/]*\.js/)
+  const gesehen = await sammleSchluessel(page)
+  await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByTestId('route-error').getByRole('button', { name: 'Neu laden' })).toBeVisible({ timeout: 20_000 })
+  await page.waitForTimeout(1_500)
+  expect(await gesehen()).toBe('')
+  netz.an()
+  await page.getByTestId('route-error').getByRole('button', { name: 'Neu laden' }).click()
+  await expect(page.getByRole('button', { name: 'Alle Daten löschen' })).toBeVisible({ timeout: 15_000 })
+  expect(await gesehen()).toBe('')
+})
+
+test('Sprachwechsel, und der Zusatzteil der neuen Sprache fehlt: nie Schlüsselnamen, danach die neue Sprache', async ({ page, context }) => {
+  await openGuest(page)
+  await page.evaluate(() => localStorage.setItem('kydon.locale', 'fr'))
+  // Von Französisch auf Deutsch: Deutsch hatte bisher keine Ausweichsprache.
+  const netz = await gekappt(context, /\/assets\/(de|en)\.extra-[^/]*\.js/)
+  const gesehen = await sammleSchluessel(page)
+  await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  await expect(page.locator('main h1').first()).toBeVisible()
+  await page.locator('main select').filter({ has: page.locator('option[value="sv"]') }).first().selectOption('de')
+  await expect.poll(() => netz.gefragt, { timeout: 15_000 }).toBeGreaterThan(0)
+  await page.waitForTimeout(1_500)
+  expect(await schluessel(page)).toEqual([])
+  netz.an()
+  await netzDa(page)
+  await expect(page.getByRole('button', { name: 'Alle Daten löschen' })).toBeVisible({ timeout: 15_000 })
+  expect(await gesehen()).toBe('')
+})
