@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { sportArt } from '@/data/sportArt'
+import { heroArt } from '@/data/sportArt'
 import { cn } from '@/lib/utils'
 
 /**
@@ -27,7 +27,7 @@ export function SportHero({ disciplineId, categoryId, chip, title, titleAs: Titl
   testId?: string
   goTestId?: string
 }) {
-  const art = sportArt(disciplineId, categoryId)
+  const art = heroArt(disciplineId, categoryId)
   return (
     <div data-testid={testId} className={cn('sport-hero', className)}>
       {art && (
