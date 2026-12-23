@@ -10,6 +10,11 @@
  "node": "v22.24.0",
  "playwright": "1.62.1",
  "neuWeil": "unabhaengige Nachpruefung WIS-3",
- "status": "läuft",
- "am": "2026-12-23T18:27Z"
+ "status": "abgebrochen",
+ "am": "2026-12-23T18:29Z",
+ "rc": 130,
+ "summe": "1 interrupted, 69 did not run, 11 passed",
+ "rot": [
+  "tests/abnahme-personenwechsel.spec.ts:95:1"
+ ]
 }
