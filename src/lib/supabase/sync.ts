@@ -338,10 +338,11 @@ async function runIn(supabase: SupabaseClient, target: SyncTarget, binding: Bind
   // Ab dem ersten Schreibvorgang können dort Angaben von diesem Gerät liegen.
   // Und ein neuer Widerruf ist offen, bis der Server das Räumen bestätigt hat.
   if (rule !== 'hold') writeSensitiveMode('with')
-  // Ein anderes Gerät hat geräumt; hier fehlt höchstens, was dieses danach noch schrieb.
+  // Ein anderes Gerät hat geräumt; hier fehlt höchstens, was dieses danach noch schrieb. Ist nicht vermerkt, ob es das tat,
+  // wird nachgesehen: Mit der App, die noch nicht fragte, lud es alles hoch.
   let left: SyncReport['reason'] = null
   if (consent.cleared && mine && readSensitiveMode() !== 'without') {
-    if (readSensitiveMode() === 'with') left = await removed(new Run(supabase, target, binding, 'strip'), 'mine')
+    left = await removed(new Run(supabase, target, binding, 'strip'), 'mine')
     if (!holds(binding)) return fail('unknown')
     if (!left) writeSensitiveMode('without')
   }
@@ -420,6 +421,8 @@ interface DocumentPush {
   revive: boolean
   items: Record<string, Shared>
   mine: string
+  /** Geht Zurückgehaltenes mit: von welchem Gerät es stammt. */
+  from?: string
 }
 
 interface PushPlan {
@@ -556,15 +559,15 @@ class Run {
 
   // --- Lesen -------------------------------------------------------------------------
 
+  /**
+   * Alle Köpfe, jede Seite ab der letzten Kennung. Nach der Position gezählt fiele einer aus, wenn der Dienst zwischen
+   * zwei Seiten einen alten Grabstein räumt, und seine Person gälte hier als dort endgültig entfernt.
+   */
   private async heads(): Promise<DocumentHead[]> {
     const all: DocumentHead[] = []
     for (;;) {
-      const { data, error } = await this.supabase
-        .from('athlete_documents')
-        .select(HEAD_COLUMNS)
-        .eq('owner_id', this.uid)
-        .order('athlete_id')
-        .range(all.length, all.length + PAGE - 1)
+      const query = this.supabase.from('athlete_documents').select(HEAD_COLUMNS).eq('owner_id', this.uid)
+      const { data, error } = await (all.length > 0 ? query.gt('athlete_id', all[all.length - 1].athlete_id) : query).order('athlete_id').limit(PAGE)
       if (error || !data) throw new Interrupted()
       const rows = data as DocumentHead[]
       all.push(...rows)
@@ -597,9 +600,13 @@ class Run {
     return seen
   }
 
-  /** Alle Zeilen über `after`, in der Reihenfolge der Revisionen. */
+  /**
+   * Alle Zeilen über `after`, in der Reihenfolge der Revisionen, je Eintrag nur die jüngste. Schreibt ein anderes Gerät
+   * zwischen zwei Seiten eine schon gelesene Zeile, kommt sie weiter hinten noch einmal. Blieben beide, gälte die alte,
+   * und der Lesestand stünde schon hinter der neuen: Dieses Gerät erführe nie davon und überschriebe sie ohne Frage.
+   */
   private async rowsAfter(after: number, athleteIds?: string[]): Promise<SeriesRow[]> {
-    const all: SeriesRow[] = []
+    const all = new Map<string, SeriesRow>()
     let from = after
     for (;;) {
       const query = this.supabase.from('athlete_series').select(SERIES_COLUMNS).eq('owner_id', this.uid).gt('revision', from)
@@ -607,8 +614,12 @@ class Run {
       // Eine Antwort ohne Liste ist keine leere Liste: sonst gälte alles als anderswo gelöscht.
       if (error || !data) throw new Interrupted()
       const rows = data as SeriesRow[]
-      all.push(...rows)
-      if (rows.length < PAGE) return all
+      for (const row of rows) {
+        const key = JSON.stringify([row.athlete_id, row.kind, row.entry_id])
+        all.delete(key)
+        all.set(key, row)
+      }
+      if (rows.length < PAGE) return [...all.values()]
       from = rows[rows.length - 1].revision
     }
   }
@@ -1019,7 +1030,8 @@ class Run {
         if (next !== athlete) this.pulled += 1
         const print = fingerprint(this.documentOf(next))
         base.documents[id] = { revision: content.revision, items: merged.base, mine: differs ? '' : print, sensitive: this.withSensitive }
-        if (differs) documents.push({ id, document, expected: content.revision, revive: false, items: withOpen(sharedDocument(this.shape(merged.server)), merged.server, merged.conflicts), mine: print })
+        const from = this.rule === 'hold' && !sameDocument(this.toDocument(theirs), this.documentOf(theirs)) ? originOf(content.device_id) : undefined
+        if (differs) documents.push({ id, document, from, expected: content.revision, revive: false, items: withOpen(sharedDocument(this.shape(merged.server)), merged.server, merged.conflicts), mine: print })
       } else {
         // Nichts gelesen, weil sich nichts geändert hatte. Hat sich INZWISCHEN
         // hier etwas geändert, ist es im nächsten Lauf dran.
@@ -1233,7 +1245,7 @@ class Run {
     for (const d of plan.documents) {
       this.check()
       this.tried.add(d.id)
-      const payload = { owner_id: uid, athlete_id: d.id, schema_version: CURRENT_SCHEMA_VERSION, document: d.document, device_id: this.device, ...(d.revive ? { deleted_at: null } : {}) }
+      const payload = { owner_id: uid, athlete_id: d.id, schema_version: CURRENT_SCHEMA_VERSION, document: d.document, device_id: writtenBy(this.device, d.from), ...(d.revive ? { deleted_at: null } : {}) }
       const table = supabase.from('athlete_documents')
       /*
        * Vergleich-und-Setze: die Bedingung «Revision wie gesehen» steht IN der
@@ -1279,12 +1291,12 @@ class Run {
    *           er nicht anfassen konnte, weil jemand entscheiden muss. Später
    *           Geschriebenes hat jemand mit gültiger Einwilligung eingetragen.
    *   'mine'  Nachzügler: ein anderes Gerät hat schon geräumt, während dieses
-   *           noch mit Einwilligung schrieb. Nur, was zuletzt DIESES Gerät
-   *           geschrieben hat.
+   *           noch mit Einwilligung schrieb. Nur, was von DIESEM Gerät stammt,
+   *           auch wenn es seither ein anderes mitgenommen hat.
    */
   async sweep(what: 'all' | 'mine'): Promise<boolean> {
     const upTo = this.readTo
-    const due = (row: { device_id: string | null; revision: number; deleted_at: string | null }) => !row.deleted_at && (what === 'mine' ? row.device_id === this.device : Number(row.revision) <= upTo)
+    const due = (row: { device_id: string | null; revision: number; deleted_at: string | null }) => !row.deleted_at && (what === 'mine' ? originOf(row.device_id) === this.device : Number(row.revision) <= upTo)
     let clean = true
     const contents = await this.documents((await this.heads()).filter(due).map((h) => h.athlete_id))
     for (const [id, content] of contents) {
@@ -1325,9 +1337,9 @@ class Run {
     const { base, supabase, uid } = this
     let clean = true
     const known = (base.series[athleteId] ??= {})
-    const prepared = this.rule === 'hold' ? await this.withHidden(athleteId, pushes, embedded) : pushes
+    const prepared: (SeriesPush & { from?: string })[] = this.rule === 'hold' ? await this.withHidden(athleteId, pushes, embedded) : pushes
     const confirmed = new Set<string>()
-    const send = async (batch: SeriesPush[]): Promise<void> => {
+    const send = async (batch: (SeriesPush & { from?: string })[]): Promise<void> => {
       this.check()
       for (const p of batch) this.tried.add(`${athleteId}/${p.area}/${p.id}`)
       const { data, error } = await supabase.rpc('push_series', {
@@ -1339,7 +1351,7 @@ class Run {
           deleted: p.value == null,
           ...(p.value ? { day: String(p.area === 'decisions' ? p.value.decidedOn : p.value.day), payload: p.value } : {}),
           expected: p.expected,
-          device_id: this.device,
+          device_id: writtenBy(this.device, p.from),
           schema_version: CURRENT_SCHEMA_VERSION,
         })),
       })
@@ -1408,7 +1420,7 @@ class Run {
    * wird gegen die gelesene Revision — ist sie nicht die erwartete, sagt der
    * Server Nein und der Lauf beginnt von vorn.
    */
-  private async withHidden(athleteId: string, pushes: SeriesPush[], embedded: StoredAthlete | undefined): Promise<SeriesPush[]> {
+  private async withHidden(athleteId: string, pushes: SeriesPush[], embedded: StoredAthlete | undefined): Promise<(SeriesPush & { from?: string })[]> {
     const ids = pushes.filter((p) => hides(p.area)).map((p) => p.id)
     if (ids.length === 0) return pushes
     const there = new Map<string, RawRow>()
@@ -1438,10 +1450,11 @@ class Run {
       if (raw && expected !== row!.revision) return p
       raw ??= embedded && entriesOf(embedded, p.area).get(p.id)
       if (!raw) return p
-      if (p.area === 'decisions') return p.value ? { ...p, value: withPrivateDecision(p.value as unknown as Decision, raw as unknown as Decision) as unknown as Entry } : p
+      const from = row?.raw && canonicalJson(row.raw) !== canonicalJson(row.value) ? row.from : undefined
+      if (p.area === 'decisions') return p.value ? { ...p, from, value: withPrivateDecision(p.value as unknown as Decision, raw as unknown as Decision) as unknown as Entry } : p
       const hidden = raw as unknown as StoredAthlete['diary'][number]
       const value = p.value ? withPrivateDiary(p.value as unknown as typeof hidden, hidden) : row?.raw ? privateDiary(hidden) : null
-      return { ...p, value: value as unknown as Entry | null, expected, shared: p.value && !showsNothing('diary', p.value) ? p.shared : null }
+      return { ...p, from, value: value as unknown as Entry | null, expected, shared: p.value && !showsNothing('diary', p.value) ? p.shared : null }
     })
   }
 
@@ -1456,7 +1469,7 @@ class Run {
       const area = AREA_OF[r.kind]
       if (!area) continue
       const revision = Number(r.revision)
-      if (r.deleted_at) out.push({ area, id: r.entry_id, revision, value: null, ...(r.day ? { day: r.day } : {}), own: r.device_id === this.device })
+      if (r.deleted_at) out.push({ area, id: r.entry_id, revision, value: null, ...(r.day ? { day: r.day } : {}), own: writerOf(r.device_id) === this.device })
       else if (r.schema_version > CURRENT_SCHEMA_VERSION) {
         held.add(`${area}/${r.entry_id}`)
         this.newer = true
@@ -1473,7 +1486,7 @@ class Run {
       for (const r of group) {
         const area = AREA_OF[r.kind]
         const value = athlete && entriesOf(athlete, area).get(r.entry_id)
-        if (value) out.push({ area, id: r.entry_id, revision: Number(r.revision), value: this.shapeEntry(area, value), own: r.device_id === this.device, ...(hides(area) && !this.withSensitive ? { raw: value } : {}) })
+        if (value) out.push({ area, id: r.entry_id, revision: Number(r.revision), value: this.shapeEntry(area, value), own: writerOf(r.device_id) === this.device, ...(hides(area) && !this.withSensitive ? { raw: value, from: originOf(r.device_id) } : {}) })
         else {
           held.add(`${area}/${r.entry_id}`)
           this.unreadable = true
@@ -1526,6 +1539,15 @@ class Run {
 }
 
 /*
+ * Wer eine Zeile schreibt, ohne ihre gesundheitsnahen Angaben senden zu dürfen, gibt sie unverändert mit zurück. Damit stammen
+ * sie nicht von ihm. Bei der Gerätekennung steht dann auch, von wem (`Schreiber<Herkunft`): Sonst fände dieses Gerät nach einem
+ * Widerruf nicht mehr, was von ihm dort liegt.
+ */
+const writtenBy = (device: string, from?: string): string => (from && from !== device ? `${device}<${from}` : device)
+const writerOf = (by: string | null): string => (by ?? '').split('<')[0]
+const originOf = (by: string | null): string => (by ?? '').split('<').at(-1)!
+
+/*
  * Ein Grabstein sagt, bis zu welcher Revision die löschende Seite gelesen hatte,
  * und bis zu welchem Zeitpunkt sie die verschlüsselten Zeilen kannte.
  * Zwischen ihrem letzten Lesen und dem Grabstein liegt eine Anfrage; trägt ein
@@ -1547,6 +1569,8 @@ function newestEntry(athlete: StoredAthlete): string {
 /** Eine gelesene Zeile; ohne Einwilligung in {@link HIDING} zusätzlich, wie sie wirklich dort steht. */
 interface RawRow extends ReadRow {
   raw?: Entry
+  /** Von welchem Gerät `raw` stammt. */
+  from?: string
 }
 
 /** Ein Stand vom Server ohne das, was auf diesem Gerät ausdrücklich gelöscht ist. */
@@ -1607,8 +1631,8 @@ function idGroups(ids: string[], most = 100): string[][] {
   return out
 }
 
-function batches(pushes: SeriesPush[]): SeriesPush[][] {
-  const out: SeriesPush[][] = []
+function batches<T extends SeriesPush>(pushes: T[]): T[][] {
+  const out: T[][] = []
   let chars = 0
   for (const p of pushes) {
     const size = p.value ? canonicalJson(p.value).length : 100

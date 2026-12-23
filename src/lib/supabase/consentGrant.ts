@@ -14,6 +14,8 @@ import type { SupabaseClient } from '@supabase/supabase-js'
  * Verglichen wird der Zeitpunkt, den der Server zu diesem Widerruf führt, nicht die Uhr
  * des Geräts. Und geschrieben wird nur gegen genau den gelesenen Stand: ein Widerruf,
  * der dazwischen ankommt, bleibt stehen.
+ *
+ * `send` ist das Tor (`outgoing.ts`): Es prüft vor jeder Anfrage, ob noch dasselbe Konto angemeldet ist.
  */
 export type GrantOutcome = { result: 'granted' } | { result: 'withdrawn'; at: string } | { result: 'failed' }
 
