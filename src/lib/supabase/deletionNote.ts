@@ -48,7 +48,7 @@ function write(note: Deletion): void {
 /** Vor jeder Anfrage. Was über dieses Konto schon feststeht, bleibt stehen. */
 export function noteDeletion(user: string): void {
   const before = readDeletion()
-  write({ user, at: Date.now(), partial: before?.user === user && before.partial })
+  write({ user, at: Date.now(), partial: before?.user === user && before.partial && !before.resumed })
 }
 export const notePartial = (user: string): void => write({ user, at: Date.now(), partial: true })
 export const noteDeleted = (user: string): void => write({ user, at: Date.now(), done: true })
@@ -60,13 +60,13 @@ export const deletionOpen = (user: string | undefined): boolean => {
 }
 export function noteResumed(user: string): void {
   const note = readDeletion()
-  if (note?.user === user) write({ ...note, resumed: true })
+  write({ ...(note?.user === user ? note : { user, at: Date.now() }), resumed: true })
 }
 
 /** Das Konto, von dem niemand weiss, ob es noch besteht. */
 export const unclearDeletion = (): string | null => {
   const note = readDeletion()
-  return note && !note.partial && !note.done && !note.seen ? note.user : null
+  return note && !note.partial && !note.done && !note.seen && !note.resumed ? note.user : null
 }
 
 /** Es besteht noch: der Dienst hat genau diesen Versuch beantwortet. */

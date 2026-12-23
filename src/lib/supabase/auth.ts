@@ -1,3 +1,4 @@
+import { serverDeletion } from './serverDeletion'
 import { CLIENT_INFO, getSupabase, isSupabaseConfigured, supabaseConfig } from './client'
 import { meansSignedOut } from './authError'
 import { accountExists, accountSeen, noteDeleted, noteDeletion, notePartial, readDeletion } from './deletionNote'
@@ -359,7 +360,8 @@ async function deleteUnderLock(): Promise<DeleteAccountOutcome> {
     // Vor jeder Meldung «nicht gelöscht»: hat ein früherer Versuch (auch von einem anderen Gerät) die Daten gelöscht?
     if (said !== 'team_has_members') {
       const { data: now } = await supabase.auth.getUser()
-      if (now?.user?.app_metadata?.data_deleted === true) {
+      const seen = now?.user ? await serverDeletion(supabase, now.user.id) : 'unavailable'
+      if (typeof seen === 'object' ? seen.fresh : now?.user?.app_metadata?.data_deleted === true) {
         if (user) notePartial(user)
         setSyncEnabled(false)
         return { ok: false, reason: said === 'billing_cancel_failed' ? 'partialBilling' : 'partial' }
@@ -384,9 +386,11 @@ export async function deletedElsewhere(): Promise<boolean> {
   try {
     const supabase = await getSupabase()
     const user = (await supabase?.auth.getUser())?.data.user
-    if (user?.app_metadata?.data_deleted !== true) return false
+    if (!supabase || user?.app_metadata?.data_deleted !== true) return false
+    // Mit dem Zeitpunkt (Migration B) muss der Abgleich nicht ausgehen: er vergisst den gemeinsamen Stand.
+    if (typeof (await serverDeletion(supabase, user.id)) === 'object') return false
     const note = readDeletion()
-    if (note?.user === user.id && note.partial) return false
+    if (note?.user === user.id && (note.partial || note.resumed)) return false
     notePartial(user.id)
     setSyncEnabled(false)
     return true

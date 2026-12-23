@@ -51,7 +51,7 @@ export function AccountPanel() {
   const [syncOn, setSyncOn] = useState(syncEnabled)
   useEffect(() => onSyncPreferenceChange(() => setSyncOn(syncEnabled())), [])
   const half = readDeletion()
-  const partialHere = half?.partial === true && (storedUser()?.id ?? half.user) === half.user
+  const partialHere = half?.partial === true && !half.resumed && (storedUser()?.id ?? half.user) === half.user
   if (!account) return null
 
   // Die tatsächliche Stufe kommt aus den Freischaltungen, nicht aus der
@@ -259,9 +259,14 @@ function DeletionUnclear({ user, answer = false }: { user: string; answer?: bool
   const { t } = useTranslation()
   const [asking, setAsking] = useState(false)
   const [busy, setBusy] = useState(false)
+  const [syncOn, setSyncOn] = useState(syncEnabled)
+  useEffect(() => onSyncPreferenceChange(() => setSyncOn(syncEnabled())), [])
   return (
     <div role={answer ? 'alert' : 'status'} className="mt-3 space-y-2 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed" data-testid="delete-unclear">
-      <p>{t('auth.deleteUnclear.body')}</p>
+      <p>
+        {t('auth.deleteUnclear.body')}
+        {!syncOn && <> {t('auth.deleteUnclear.syncOff')}</>}
+      </p>
       {asking && <p className="font-semibold">{t('auth.deleteUnclear.warning')}</p>}
       <div className="flex flex-wrap gap-2">
         <Button

@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { syncEnabled } from './syncPreference'
+import { heedServerDeletion } from './serverDeletion'
 import { getSupabase } from './client'
 import { CURRENT_SCHEMA_VERSION, emptyAthlete } from '@/lib/store/schema'
 import { readAthlete } from '@/lib/store/readAthlete'
@@ -218,6 +219,8 @@ export async function syncOnce(target: SyncTarget): Promise<SyncReport> {
   return withSyncLock(async () => {
     // Wer auf die Sperre gewartet hat, während gelöscht wurde, findet den Abgleich ausgeschaltet vor.
     if (!syncEnabled()) return fail('unknown')
+    const client = await getSupabase()
+    if (client && !(await heedServerDeletion(client))) return fail('unknown')
     const report = await syncUnlocked(target)
     // Wen das Konto nicht mehr hat, von dem bleiben auch keine Gesundheitszeilen. Misslingt es, dann beim nächsten Mal.
     if (report.reason == null) await clearGonePeople(target.read).catch(() => false)

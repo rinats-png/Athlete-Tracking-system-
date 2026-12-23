@@ -5,7 +5,9 @@
  */
 import { getSupabase } from './client'
 import { readDeletion } from './deletionNote'
-import { hasStoredSession } from './session'
+import { serverDeletion } from './serverDeletion'
+import { hasStoredSession, storedUser } from './session'
+import { forgetSharedState } from './syncState'
 
 /** `kept`: soweit feststellbar liegen die Daten noch auf dem Server. `gone`: sie sind gelöscht. */
 export type PendingDeletion = { user: string; data: 'kept' | 'gone' }
@@ -29,7 +31,9 @@ async function ask(): Promise<PendingDeletion | null> {
   const user = (await supabase.auth.getUser()).data.user
   if (!user) throw new Error('offen')
   const note = readDeletion()
-  const gone = user.app_metadata?.data_deleted === true || (note?.user === user.id && note.partial === true)
+  const seen = await serverDeletion(supabase, user.id)
+  const marked = typeof seen === 'object' ? seen.fresh : user.app_metadata?.data_deleted === true
+  const gone = marked || (note?.user === user.id && note.partial === true && !note.resumed)
   return { user: user.id, data: gone ? 'gone' : 'kept' }
 }
 
@@ -59,6 +63,10 @@ export async function resumeAccount(): Promise<boolean> {
     if (!supabase) return false
     const { error } = await supabase.rpc('resume_account')
     if (error) return false
+    // Gibt es den Zeitpunkt nicht, weiss dieses Gerät nicht, ob Daten fehlen: nichts gilt als «dort gelöscht».
+    const user = storedUser()?.id
+    const seen = user ? await serverDeletion(supabase, user) : 'unavailable'
+    if (typeof seen !== 'object') forgetSharedState()
     recheckDeletion()
     return true
   } catch {

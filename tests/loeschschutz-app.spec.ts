@@ -67,6 +67,6 @@ test('«Erneut löschen» braucht zwei Tipps und räumt danach das Gerät', asyn
   await page.getByTestId('deletion-retry').click()
   expect(server.deletions).toBe(0)
   await page.getByTestId('deletion-retry').click()
-  await expect.poll(() => page.evaluate(() => localStorage.getItem('kydon.data.v1')), { timeout: 20_000 }).toBeNull()
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('kydon.data.v1')).catch(() => 'lädt'), { timeout: 20_000 }).toBeNull()
   expect(server.deletions).toBe(1)
 })

@@ -252,12 +252,13 @@ Deno.serve(async (req: Request) => {
     return json(req, { error: 'delete_failed' }, 500)
   }
 
-  await removeFiles(admin, userId, athletes)
-
   // Für andere Geräte desselben Kontos: ab jetzt ist der leere Serverstand kein Abgleichsstand mehr. Gelingt
   // der nächste Schritt, ist der Vermerk mit dem Konto weg. `app_metadata` schreibt nur der Server.
   const { error: flagError } = await admin.auth.admin.updateUserById(userId, { app_metadata: { data_deleted: true } })
   if (flagError) console.error('delete-account: Vermerk am Konto', flagError.message)
+
+  // Erst danach: bricht es beim Entfernen der Dateien ab, steht der Vermerk schon.
+  await removeFiles(admin, userId, athletes)
 
   // Der Anmeldedienst antwortet nicht immer beim ersten Mal. Und ein Fehler
   // heisst nicht, dass es den Eintrag noch gibt: ein zweites Fenster kann

@@ -42,6 +42,7 @@ async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userG
   const state = { deleted: false }
   const flags: unknown[] = []
   const rpcs: string[] = []
+  const order: string[] = []
   const db: Record<string, unknown>[] = rows.map((r) => ({ user_id: 'u1', product: 'athlete_plus', ...r }))
   /** Die Tabelle `entitlements`: Filter und Schreiben wirken wirklich. */
   const entitlements = () => {
@@ -134,12 +135,13 @@ async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userG
     storage: {
       from: (bucket: string) => ({
         list: async (folder: string) => ({ data: bucket === 'avatars' ? [{ name: 'u1.png' }, { name: 'u12.png' }] : [{ name: `${folder}.datei` }], error: null }),
-        remove: async (paths: string[]) => { removedFiles.push(...paths.map((p) => `${bucket}/${p}`)); return { error: null } },
+        remove: async (paths: string[]) => { order.push('dateien'); removedFiles.push(...paths.map((p) => `${bucket}/${p}`)); return { error: null } },
       }),
     },
     rpc: async (fn: string, args: Record<string, unknown>) => {
       if (fn === 'log_security_event' && !markFails) logged.push(args)
       rpcs.push(fn)
+      order.push(fn)
       if (fn === 'begin_account_deletion') return { data: null, error: lock }
       if (fn === 'delete_account_data') state.deleted = true
       return { data: {}, error: null }
@@ -147,7 +149,7 @@ async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userG
     auth: {
       getUser: async () => ({ data: { user: { id: 'u1' } }, error: null }),
       admin: {
-        updateUserById: async (_: string, change: unknown) => { flags.push(change); return { error: null } },
+        updateUserById: async (_: string, change: unknown) => { flags.push(change); order.push('vermerk'); return { error: null } },
         deleteUser: async () => ({ error: authGone || authErrors-- > 0 ? { message: 'auth' } : null }),
         getUserById: async () => (authGone ? { data: { user: null }, error: { code: 'user_not_found' } } : { data: { user: { id: 'u1' } }, error: null }),
       },
@@ -158,7 +160,7 @@ async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userG
   const make = await load(name, ['Deno', 'fetch', '__client', 'console'])
   make({ env: { get: (k: string) => env[k] }, serve: (h: typeof serve) => { serve = h } }, fetch, client, { ...console, error: () => {} })
   const online = () => { offline = false; down = '' }
-  return { online, stripe, serve: serve!, calls, logged, state, flags, rpcs, db, sessions, customers, removedFiles, status: () => Object.fromEntries([...stripe].map(([id, s]) => [id, s.status])) }
+  return { online, stripe, serve: serve!, calls, logged, state, flags, rpcs, db, sessions, customers, removedFiles, order, status: () => Object.fromEntries([...stripe].map(([id, s]) => [id, s.status])) }
 }
 
 const remove = (serve: (req: Request) => Promise<Response>) => serve(new Request('http://f/delete-account', { method: 'POST', headers: { Authorization: 'Bearer t' } }))
@@ -295,6 +297,12 @@ test.describe('Teaminhaber', () => {
 })
 
 test.describe('Anmeldekonto löschen', () => {
+  test('der Vermerk steht, bevor die erste Datei entfernt wird', async () => {
+    const f = await run('delete-account', {})
+    await remove(f.serve)
+    expect(f.order.filter((n) => ['delete_account_data', 'vermerk', 'dateien'].includes(n)).slice(0, 3)).toEqual(['delete_account_data', 'vermerk', 'dateien'])
+  })
+
   test('ein einzelner Fehler des Anmeldedienstes wird wiederholt', async () => {
     const f = await run('delete-account', { authErrors: 1 })
     expect((await remove(f.serve)).status).toBe(200)
