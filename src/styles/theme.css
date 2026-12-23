@@ -1125,6 +1125,35 @@ h2.font-display { letter-spacing: -0.025em; }
 }
 
 /* Tabellen im Bericht: Zahlen rechts, Zeilen durch Haarlinien getrennt. */
+/* Einseiter am Telefon: Zeilen gestapelt statt Buchstabenspalten. Nur am
+   Bildschirm — der Druck bleibt eine Tabelle. */
+@media screen and (max-width: 639px) {
+  .report-stack,
+  .report-stack tbody,
+  .report-stack tr,
+  .report-stack td {
+    display: block;
+  }
+  .report-stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .report-stack tr {
+    padding: 0.4rem 0;
+  }
+  .report-stack td {
+    border: 0;
+    padding: 0.1rem 0;
+  }
+  .report-stack td[data-label]::before {
+    content: attr(data-label) ': ';
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+}
 .report-table {
   width: 100%;
   border-collapse: collapse;
@@ -1152,6 +1181,11 @@ h2.font-display { letter-spacing: -0.025em; }
   font-variant-numeric: tabular-nums;
   text-align: right;
   white-space: nowrap;
+}
+/* Nur die Zahl bleibt in einer Zeile: Erläuterungen darunter brechen um,
+   sonst schiebt die Vergleichsgruppe im Druck die letzte Spalte vom Blatt. */
+.report-table .num > span {
+  white-space: normal;
 }
 
 /* Die Wellen am Referenzspektrum (Ergebnisbildschirm).
@@ -1437,4 +1471,11 @@ input[type='checkbox'], input[type='radio'] { accent-color: var(--accent); }
 input[type='checkbox'] {
   min-width: 24px;
   min-height: 24px;
+}
+
+/* Einseiter im Druck: nichts unter 9 pt (12 px). */
+@media print {
+  .onepager-sheet :is(.label-tag, [class~='text-[10px]'], [class~='text-[10px]'] p, [class~='text-[11px]']) {
+    font-size: 12px !important;
+  }
 }

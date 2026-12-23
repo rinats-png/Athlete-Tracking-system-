@@ -59,14 +59,16 @@ export function LeverPanel({
         </ol>
       )}
 
+      {/* Drei verschiedene Dinge: nie gemessen, Achse ohne Referenz in Sicht, gemessen aber ohne Vergleich. */}
       {!compact &&
         ([
-          ['lever.unmeasured', gap.unmeasured.filter((r) => !isPendingAxis(r.axisId))],
-          ['lever.pending', gap.unmeasured.filter((r) => isPendingAxis(r.axisId))],
+          ['unmeasured', gap.unmeasured.filter((r) => !isPendingAxis(r.axisId) && r.measurements === 0)],
+          ['pending', gap.unmeasured.filter((r) => isPendingAxis(r.axisId))],
+          ['noReference', gap.unmeasured.filter((r) => !isPendingAxis(r.axisId) && r.measurements > 0)],
         ] as const).map(([key, list]) =>
           list.length === 0 ? null : (
-            <p key={key} className="border-t border-line px-4 py-2.5 text-[13px] leading-snug text-ink-muted">
-              {t(key)} {list.map((r) => axisLabel(r.axisId, t, locale)).join(', ')}
+            <p key={key} className="border-t border-line px-4 py-2.5 text-[13px] leading-snug text-ink-muted" data-testid={`lever-${key}`}>
+              {t(`lever.${key}`)} {list.map((r) => axisLabel(r.axisId, t, locale)).join(', ')}
             </p>
           ),
         )}

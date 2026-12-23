@@ -298,7 +298,8 @@
     "summaryLine": "{{measured}} van {{planned}} assen gedekt. Profielbetrouwbaarheid: {{confidence}} %.",
     "noData": "Voor deze atleet bestaan nog geen metingen.",
     "disclaimer": "KYDON is geen medische diagnostiek. Dit rapport stelt geen diagnose, geeft geen therapeutisch advies en beoordeelt geen klinische toestand. Referentiewaarden zijn een vergelijkingsbasis, geen fysiologische grens; waar geen gepubliceerde referentie bestaat, zegt de rij dat.",
-    "generated": "Aangemaakt op {{date}} met KYDON"
+    "generated": "Aangemaakt op {{date}} met KYDON",
+    "valueOfBest": "% van je beste"
   },
   "meaning": {
     "title": "Wat betekent dit?",
@@ -311,6 +312,9 @@
     "changeNoise": "{{change}} verschil met je metingen ervoor. Pas meer dan {{limit}} zou meer zijn dan je gebruikelijke variatie. Het verschil telt daarom niet als verandering.",
     "changeBetter": "{{change}} beter dan je metingen ervoor. Dat is meer dan je gebruikelijke variatie: de grens ligt bij {{limit}}.",
     "changeWorse": "{{change}} zwakker dan je metingen ervoor. Dat is meer dan je gebruikelijke variatie: de grens ligt bij {{limit}}.",
+    "changeNoisePublished": "{{change}} verschil met je metingen ervoor. Pas meer dan {{limit}} zou meer zijn dan de meetfout. De grens komt uit een studie (bron onder „Jouw ontwikkeling”).",
+    "changeBetterPublished": "{{change}} beter dan je metingen ervoor. Dat is meer dan de meetfout: de grens van {{limit}} komt uit een studie (bron onder „Jouw ontwikkeling”).",
+    "changeWorsePublished": "{{change}} zwakker dan je metingen ervoor. Dat is meer dan de meetfout: de grens van {{limit}} komt uit een studie (bron onder „Jouw ontwikkeling”).",
     "limit": "Zodat de volgende meting vergelijkbaar blijft: {{text}}",
     "limitGeneric": "Voor deze test is nog geen eigen uitvoering opgeslagen. In het algemeen: {{text}}",
     "next": "Zinvol om als volgende te meten: {{test}}. Wat daaruit getraind wordt, is een beslissing van de trainer — niet van deze app.",
@@ -1002,8 +1006,6 @@
     }
   },
   "result": {
-    "outdatedNote": "Eerdere circuitwaarden voor de vermoeidheidsindex zijn anders berekend en tellen niet mee.",
-    "outdatedMetric": "volgens een eerdere berekening, niet vergelijkbaar",
     "modelPercentile": "Modelschatting op basis van gemiddelde en spreiding",
     "eyebrow": "Evaluatie",
     "yourValue": "Jouw waarde",
@@ -1077,6 +1079,32 @@
     "rangeAbove": "boven percentiel {{percentile}}",
     "rangeBelow": "onder percentiel {{percentile}}",
     "rangeBetween": "tussen percentiel {{from}} en {{to}}",
+    "readByAi": "Waarden twee keer door een AI uit de bron gelezen of berekend, nog niet door een vakpersoon gecontroleerd.",
+    "viewLabel": "Weergave",
+    "viewOwn": "Mijn verloop",
+    "viewAge": "Leeftijd",
+    "viewSport": "Sport",
+    "noChecked": "Voor deze weergave is nog geen gecontroleerde vergelijking beschikbaar.",
+    "howCompared": "Hoe wordt vergeleken?",
+    "details": "Details",
+    "retestTitle": "Opnieuw meten",
+    "retestBody": "Je kunt ook buiten KYDON trainen en je resultaat later toevoegen.",
+    "errorBars": "Balken: meetschommeling ±{{error}} %, geschat uit je eigen waarden",
+    "measurement": "Over de meting",
+    "errorNone": "Meetschommeling nog onbekend",
+    "errorPublished": "Je eigen meetschommeling is nog niet te schatten; het oordeel gebruikt een literatuurwaarde",
+    "refPrevious": "t.o.v. vorige",
+    "refFirst": "sinds de eerste",
+    "vsPrevious": "t.o.v. de vorige meting",
+    "vsAverage": "t.o.v. het gemiddelde van de {{count}} ervoor",
+    "ageRange": "Leeftijden in de bron: {{from}}–{{to}} jaar",
+    "ageFrom": "Leeftijden in de bron: vanaf {{from}} jaar",
+    "ageTo": "Leeftijden in de bron: tot {{to}} jaar",
+    "ageNone": "De bron noemt geen leeftijdsbereik.",
+    "errorBarsUnit": "Balken: meetschommeling ±{{error}}, geschat uit je eigen waarden",
+    "errorStep": "Je eerdere waarden waren gelijk. Als meetschommeling geldt de afleesstap: {{step}}",
+    "outdatedNote": "Eerdere circuitwaarden voor de vermoeidheidsindex zijn anders berekend en tellen niet mee.",
+    "outdatedMetric": "volgens een eerdere berekening, niet vergelijkbaar",
     "nearCenter": "binnen het middengebied",
     "centerRange": "{{value}} (95%-bereik {{from}} tot {{to}})",
     "smallSample": "{{center}} {{value}} · kleine steekproef, {{n}} personen",
@@ -1085,8 +1113,7 @@
       "2": "Tweede kwart van onderen binnen het wedstrijdveld",
       "3": "Tweede kwart van boven binnen het wedstrijdveld",
       "4": "Bovenste kwart binnen het wedstrijdveld"
-    },
-    "readByAi": "Waarden twee keer door een AI uit de bron gelezen of berekend, nog niet door een vakpersoon gecontroleerd."
+    }
   },
   "reminders": {
     "eyebrow": "Historie",
@@ -1148,7 +1175,6 @@
     "anchor": "Ankerwaarde {{anchor}}",
     "percentiles": "P{{from}}–P{{to}}: {{values}}",
     "n": "n = {{n}}",
-    "nAtLeast": "minstens {{n}} personen",
     "nUnknown": "n onbekend",
     "qualityHint": {
       "A": "A – normtabel of meta-analyse",
@@ -1162,7 +1188,8 @@
     "run": "Test uitvoeren",
     "history": "Historie",
     "seeResult": "Evaluatie openen",
-    "knownGap": "Bekende leemte"
+    "knownGap": "Bekende leemte",
+    "nAtLeast": "minstens {{n}} personen"
   },
   "evidence": {
     "title": "Methodebewijs",
@@ -1740,7 +1767,6 @@
       "pr_beyond_noise": "Het nieuwe persoonlijk record ligt buiten je meetvariatie.",
       "pr_within_noise": "Het nieuwe persoonlijk record ligt nog binnen je meetvariatie.",
       "two_declines_beyond_noise": "De twee meest recente metingen liggen verder onder je eerdere niveau dan je meetvariatie verklaart.",
-      "week_above_own_level_atLeast": "Deze week ligt minstens {{pct}} % boven je gebruikelijke week.",
       "week_above_own_level": "Deze week ligt {{pct}} % boven je gebruikelijke week.",
       "load_and_markers": "Zware week en tegelijk {{markers}} herstelmarkers buiten je bandbreedte.",
       "several_days_below": "{{days}} van de laatste {{of}} dagen met een waarde onder je eigen bandbreedte.",
@@ -1753,7 +1779,8 @@
       "sessions_below_band": "Minstens twee sessies met opgave lagen onder de ondergrens.",
       "gi_repeated": "Minstens twee sessies met klachten 2 of 3 van 3.",
       "two_weeks_below_band": "Twee weken op rij onder de band.",
-      "two_weeks_above_band": "Twee weken op rij boven de band."
+      "two_weeks_above_band": "Twee weken op rij boven de band.",
+      "week_above_own_level_atLeast": "Deze week ligt minstens {{pct}} % boven je gebruikelijke week."
     },
     "rule": {
       "version": "Regel {{rule}}, versie {{version}}",
@@ -1791,13 +1818,13 @@
       },
       "load_spike_review": {
         "title": "Belasting duidelijk boven je niveau",
-        "body_atLeast": "Deze week minstens {{load}} AU, gebruikelijk is ongeveer {{typical}} AU. Beschrijvend, geen uitspraak over risico. Geldt als er in de voorgaande weken geen training ontbreekt.",
-        "body": "Deze week {{load}} AU, gebruikelijk is ongeveer {{typical}} AU. Beschrijvend, geen uitspraak over risico. Geldt als er in de voorgaande weken geen training ontbreekt."
+        "body": "Deze week {{load}} AU, gebruikelijk is ongeveer {{typical}} AU. Beschrijvend, geen uitspraak over risico. Geldt als er in de voorgaande weken geen training ontbreekt.",
+        "body_atLeast": "Deze week minstens {{load}} AU, gebruikelijk is ongeveer {{typical}} AU. Beschrijvend, geen uitspraak over risico. Geldt als er in de voorgaande weken geen training ontbreekt."
       },
       "load_plus_recovery": {
         "title": "Zware week, herstel opvallend",
-        "body_atLeast": "Belasting minstens {{pct}} % boven gebruikelijk en {{markers}} herstelmarkers buiten je bandbreedte. Een reden voor een gesprek, geen diagnose. Geldt als er in de voorgaande weken geen training ontbreekt.",
-        "body": "Belasting {{pct}} % boven gebruikelijk en {{markers}} herstelmarkers buiten je bandbreedte. Een aanleiding voor een gesprek, geen diagnose. Geldt als er in de voorgaande weken geen training ontbreekt."
+        "body": "Belasting {{pct}} % boven gebruikelijk en {{markers}} herstelmarkers buiten je bandbreedte. Een aanleiding voor een gesprek, geen diagnose. Geldt als er in de voorgaande weken geen training ontbreekt.",
+        "body_atLeast": "Belasting minstens {{pct}} % boven gebruikelijk en {{markers}} herstelmarkers buiten je bandbreedte. Een reden voor een gesprek, geen diagnose. Geldt als er in de voorgaande weken geen training ontbreekt."
       },
       "sleep_deviation": {
         "title": "Minder slaap dan gebruikelijk",
@@ -1924,13 +1951,6 @@
     "sleepRuleMinor": "KYDON-regel, niet wetenschappelijk getoetst: Voor deze ene nacht geldt minder dan 8 uur (tot en met 12 jaar minder dan 9 uur) als «ongunstig». De Amerikaanse dienst CDC gebruikt deze uurgrenzen voor de gebruikelijke slaap."
   },
   "load": {
-    "gaps": "In {{weeks}} van de laatste 4 weken ontbreken gegevens (ontbrekende dagen: {{days}}; laatst {{list}}). Een rustdag is een invoer zonder training met minstens één gegeven; je kunt hem later in het dagboek toevoegen. Dagen vóór je eerste training en dagen met training of activiteit zonder invoer van een training gelden als onbekend. Was er op een dag training of activiteit, voer dan de training in.",
-    "gapsShort": "Gegevens ontbreken in {{weeks}} van 4 weken",
-    "spikeUnchecked": "Een zware week is daarom niet uit te sluiten.",
-    "restDays": "Als rustdag geteld (laatste {{weeks}} weken): {{list}}",
-    "restCount": "Meegerekende rustdagen: {{n}}",
-    "limits": "Beperkingen",
-    "evenLoad": "De dagen variëren minder dan 5 % van hun gemiddelde of hebben geen belasting; dan is er geen monotonie (KYDON-regel).",
     "eyebrow": "Belasting",
     "title": "Trainingsbelasting en vermoeidheidsresistentie",
     "intro": "De belasting uit je dagboek (duur × inspanning) over dagen en weken, daaronder hoeveel prestatie je onder vermoeidheid overhoudt. Alles ten opzichte van jezelf, niet van anderen.",
@@ -1957,12 +1977,19 @@
       "change": "T.o.v. vorige week",
       "monotony": "Monotonie",
       "strain": "Strain",
-      "spikeCondition": "Geldt als er in de voorgaande weken geen training ontbreekt.",
-      "spikeAtLeast": "Deze week ligt minstens {{pct}} % boven je gebruikelijke week (alleen ingevoerde dagen) — meer dan de {{threshold}} % waarbij KYDON erop wijst. Een reden om te kijken, geen uitspraak over risico.",
       "spike": "Deze week ligt {{pct}} % boven je gebruikelijke week — meer dan de {{threshold}} % vanaf waar KYDON erop wijst. Een aanleiding om te kijken, geen uitspraak over risico.",
       "vsTypical": "T.o.v. je gebruikelijke week: {{pct}} %.",
-      "method": "Monotonie = gemiddelde van de dagbelastingen / de spreiding (alleen als alle zeven dagen bekend zijn; onder 5 % spreiding geen waarde, KYDON-regel); strain = weekbelasting × monotonie. De drempel van 30 % is door KYDON vastgesteld, geen grens uit de literatuur."
-    }
+      "method": "Monotonie = gemiddelde van de dagbelastingen / de spreiding (alleen als alle zeven dagen bekend zijn; onder 5 % spreiding geen waarde, KYDON-regel); strain = weekbelasting × monotonie. De drempel van 30 % is door KYDON vastgesteld, geen grens uit de literatuur.",
+      "spikeCondition": "Geldt als er in de voorgaande weken geen training ontbreekt.",
+      "spikeAtLeast": "Deze week ligt minstens {{pct}} % boven je gebruikelijke week (alleen ingevoerde dagen) — meer dan de {{threshold}} % waarbij KYDON erop wijst. Een reden om te kijken, geen uitspraak over risico."
+    },
+    "gaps": "In {{weeks}} van de laatste 4 weken ontbreken gegevens (ontbrekende dagen: {{days}}; laatst {{list}}). Een rustdag is een invoer zonder training met minstens één gegeven; je kunt hem later in het dagboek toevoegen. Dagen vóór je eerste training en dagen met training of activiteit zonder invoer van een training gelden als onbekend. Was er op een dag training of activiteit, voer dan de training in.",
+    "gapsShort": "Gegevens ontbreken in {{weeks}} van 4 weken",
+    "spikeUnchecked": "Een zware week is daarom niet uit te sluiten.",
+    "restDays": "Als rustdag geteld (laatste {{weeks}} weken): {{list}}",
+    "restCount": "Meegerekende rustdagen: {{n}}",
+    "limits": "Beperkingen",
+    "evenLoad": "De dagen variëren minder dan 5 % van hun gemiddelde of hebben geen belasting; dan is er geen monotonie (KYDON-regel)."
   },
   "durability": {
     "title": "Vermoeidheidsresistentie",
@@ -2083,14 +2110,14 @@
       "perHour": "{{value}} g/h",
       "below": "onder het bereik",
       "sweat": "Zweetsnelheid {{rate}} l/h, massaverlies {{loss}} %",
-      "massLoss": "Massaverlies {{loss}} %",
       "lossAbove2": "meer dan 2 % van de lichaamsmassa",
       "gi": "Maag-darm {{score}} van 3",
       "source": "Bereiken volgens Thomas et al. (2016) en Jeukendrup (2014); 90 g/h veronderstelt glucose-fructosemengsels en gewenning. Zweetsnelheid en de 2-%-grens volgens Sawka et al. (2007, ACSM). Urine en ademvocht zijn niet afgetrokken.",
       "feel": "Energie tijdens de training: {{score}} van 5",
       "gainOnly": "Gewichtstoename {{gain}} %",
       "gain": "Zweetsnelheid {{rate}} l/h, massatoename {{gain}} %",
-      "gainWarning": "KYDON-regel, niet wetenschappelijk getoetst: Op {{day}} ben je tijdens de training zwaarder geworden; drink niet meer dan nodig. Bel bij braken, hevige hoofdpijn of verwardheid het alarmnummer."
+      "gainWarning": "KYDON-regel, niet wetenschappelijk getoetst: Op {{day}} ben je tijdens de training zwaarder geworden; drink niet meer dan nodig. Bel bij braken, hevige hoofdpijn of verwardheid het alarmnummer.",
+      "massLoss": "Massaverlies {{loss}} %"
     },
     "weight": {
       "title": "Gewichtsband",
@@ -7287,6 +7314,9 @@
     "note": "Alleen vergeleken met je eigen metingen. Waar een verschil vandaan komt, zegt de test niet.",
     "open_past": "Verschil {{difference}}. Of dat meer is dan je dagvorm, blijft open: ervoor waren er te weinig vergelijkbare metingen.",
     "reversed": "Gemiddeld was het in je eerdere metingen de andere kant."
+  },
+  "lever": {
+    "noReference": "Gemeten, maar zonder passende vergelijkingsgroep:"
   },
   "formulaText": {
     "one_rm_kg": {

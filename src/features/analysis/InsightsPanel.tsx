@@ -26,7 +26,7 @@ export function InsightsPanel({
   const { t } = useTranslation()
 
   return (
-    <div className="grid gap-4 md:grid-cols-2">
+    <div className="grid gap-4 md:grid-cols-2 hyphens-auto [overflow-wrap:anywhere] [&>*]:min-w-0">
       <Panel>
         <PanelHeader title={t('insights.findings')} note={t('insights.findingsHint')} />
         <div className="px-4 py-4">

@@ -298,7 +298,8 @@
     "summaryLine": "{{measured}} de {{planned}} ejes cubiertos. Confianza del perfil: {{confidence}} %.",
     "noData": "Aún no existen mediciones de este atleta.",
     "disclaimer": "KYDON no es diagnóstico médico. Este informe no hace ningún diagnóstico, no da ninguna recomendación terapéutica y no valora ningún estado clínico. Los valores de referencia son una base de comparación, no un límite fisiológico; donde no existe referencia publicada, la fila lo indica.",
-    "generated": "Creado el {{date}} con KYDON"
+    "generated": "Creado el {{date}} con KYDON",
+    "valueOfBest": "% de la mejor marca"
   },
   "meaning": {
     "title": "¿Qué significa esto?",
@@ -311,6 +312,9 @@
     "changeNoise": "{{change}} de diferencia con tus mediciones anteriores. Solo más de {{limit}} superaría tu variación habitual. Por eso la diferencia no cuenta como cambio.",
     "changeBetter": "{{change}} mejor que tus mediciones anteriores. Es más que tu variación habitual: el límite está en {{limit}}.",
     "changeWorse": "{{change}} peor que tus mediciones anteriores. Es más que tu variación habitual: el límite está en {{limit}}.",
+    "changeNoisePublished": "{{change}} de diferencia con tus mediciones anteriores. Solo más de {{limit}} superaría el error de medida. El límite procede de un estudio (fuente en «Tu evolución»).",
+    "changeBetterPublished": "{{change}} mejor que tus mediciones anteriores. Es más que el error de medida: el límite de {{limit}} procede de un estudio (fuente en «Tu evolución»).",
+    "changeWorsePublished": "{{change}} peor que tus mediciones anteriores. Es más que el error de medida: el límite de {{limit}} procede de un estudio (fuente en «Tu evolución»).",
     "limit": "Para que la siguiente medición siga siendo comparable: {{text}}",
     "limitGeneric": "Aún no hay un procedimiento propio guardado para este test. En general: {{text}}",
     "next": "Razonable medir a continuación: {{test}}. Qué se entrena en consecuencia es decisión del entrenador — no de esta app.",
@@ -1002,8 +1006,6 @@
     }
   },
   "result": {
-    "outdatedNote": "Los valores anteriores del circuito para el índice de fatiga se calcularon de otra forma y no cuentan.",
-    "outdatedMetric": "según un cálculo anterior, no comparable",
     "modelPercentile": "Estimación por modelo a partir de media y desviación estándar",
     "eyebrow": "Valoración",
     "yourValue": "Tu valor",
@@ -1077,6 +1079,32 @@
     "rangeAbove": "por encima del percentil {{percentile}}",
     "rangeBelow": "por debajo del percentil {{percentile}}",
     "rangeBetween": "entre los percentiles {{from}} y {{to}}",
+    "readByAi": "Valores leídos o calculados dos veces a partir de la fuente por una IA, aún sin revisar por un especialista.",
+    "viewLabel": "Vista",
+    "viewOwn": "Mi historial",
+    "viewAge": "Grupo de edad",
+    "viewSport": "Deporte",
+    "noChecked": "Todavía no hay una comparación verificada para esta vista.",
+    "howCompared": "¿Cómo se compara?",
+    "details": "Detalles",
+    "retestTitle": "Volver a medir",
+    "retestBody": "También puedes entrenar fuera de KYDON y añadir tu resultado más tarde.",
+    "errorBars": "Barras: variación de medida ±{{error}} %, estimada a partir de tus valores",
+    "measurement": "Sobre la medición",
+    "errorNone": "Variación de medición aún desconocida",
+    "errorPublished": "Tu variación propia aún no se puede estimar; el juicio usa un valor publicado",
+    "refPrevious": "vs. la última",
+    "refFirst": "desde la primera",
+    "vsPrevious": "frente a la última medición",
+    "vsAverage": "frente a la media de las {{count}} anteriores",
+    "ageRange": "Edades de la fuente: {{from}}–{{to}} años",
+    "ageFrom": "Edades de la fuente: desde {{from}} años",
+    "ageTo": "Edades de la fuente: hasta {{to}} años",
+    "ageNone": "La fuente no indica un rango de edad.",
+    "errorBarsUnit": "Barras: variación de medida ±{{error}}, estimada a partir de tus valores",
+    "errorStep": "Tus valores anteriores eran iguales. Como variación de medida cuenta el paso de lectura: {{step}}",
+    "outdatedNote": "Los valores anteriores del circuito para el índice de fatiga se calcularon de otra forma y no cuentan.",
+    "outdatedMetric": "según un cálculo anterior, no comparable",
     "nearCenter": "dentro de la zona central",
     "centerRange": "{{value}} (intervalo del 95 %: {{from}} a {{to}})",
     "smallSample": "{{center}} {{value}} · muestra pequeña, {{n}} personas",
@@ -1085,8 +1113,7 @@
       "2": "Segundo cuarto desde abajo dentro del campo de competición",
       "3": "Segundo cuarto desde arriba dentro del campo de competición",
       "4": "Cuarto superior dentro del campo de competición"
-    },
-    "readByAi": "Valores leídos o calculados dos veces a partir de la fuente por una IA, aún sin revisar por un especialista."
+    }
   },
   "reminders": {
     "eyebrow": "Historial",
@@ -1148,7 +1175,6 @@
     "anchor": "Ancla {{anchor}}",
     "percentiles": "P{{from}}–P{{to}}: {{values}}",
     "n": "n = {{n}}",
-    "nAtLeast": "al menos {{n}} personas",
     "nUnknown": "n desconocido",
     "qualityHint": {
       "A": "A – tabla normativa o metaanálisis",
@@ -1162,7 +1188,8 @@
     "run": "Realizar test",
     "history": "Historial",
     "seeResult": "Abrir valoración",
-    "knownGap": "Laguna conocida"
+    "knownGap": "Laguna conocida",
+    "nAtLeast": "al menos {{n}} personas"
   },
   "evidence": {
     "title": "Evidencia del método",
@@ -1740,7 +1767,6 @@
       "pr_beyond_noise": "La nueva mejor marca está fuera de tu variación de medición.",
       "pr_within_noise": "La nueva mejor marca aún está dentro de tu variación de medición.",
       "two_declines_beyond_noise": "Las dos mediciones más recientes están más por debajo de tu nivel anterior de lo que explica tu variación de medición.",
-      "week_above_own_level_atLeast": "Esta semana está al menos un {{pct}} % por encima de tu semana habitual.",
       "week_above_own_level": "Esta semana está un {{pct}} % por encima de tu semana habitual.",
       "load_and_markers": "Semana alta y a la vez {{markers}} marcadores de recuperación fuera de tu rango.",
       "several_days_below": "{{days}} de los últimos {{of}} días con un valor por debajo de tu propio rango.",
@@ -1753,7 +1779,8 @@
       "sessions_below_band": "Al menos dos sesiones con dato quedaron por debajo del límite inferior.",
       "gi_repeated": "Al menos dos sesiones con molestias de 2 o 3 sobre 3.",
       "two_weeks_below_band": "Dos semanas seguidas por debajo de la banda.",
-      "two_weeks_above_band": "Dos semanas seguidas por encima de la banda."
+      "two_weeks_above_band": "Dos semanas seguidas por encima de la banda.",
+      "week_above_own_level_atLeast": "Esta semana está al menos un {{pct}} % por encima de tu semana habitual."
     },
     "rule": {
       "version": "Regla {{rule}}, versión {{version}}",
@@ -1791,13 +1818,13 @@
       },
       "load_spike_review": {
         "title": "Carga claramente por encima de tu nivel",
-        "body_atLeast": "Esta semana al menos {{load}} AU; lo habitual son unas {{typical}} AU. Descriptivo, sin afirmación sobre el riesgo. Vale si no falta ninguna sesión en las semanas anteriores.",
-        "body": "Esta semana {{load}} AU; lo habitual son unas {{typical}} AU. Descriptivo, sin afirmación sobre el riesgo. Vale si no falta ninguna sesión en las semanas anteriores."
+        "body": "Esta semana {{load}} AU; lo habitual son unas {{typical}} AU. Descriptivo, sin afirmación sobre el riesgo. Vale si no falta ninguna sesión en las semanas anteriores.",
+        "body_atLeast": "Esta semana al menos {{load}} AU; lo habitual son unas {{typical}} AU. Descriptivo, sin afirmación sobre el riesgo. Vale si no falta ninguna sesión en las semanas anteriores."
       },
       "load_plus_recovery": {
         "title": "Semana alta, recuperación llamativa",
-        "body_atLeast": "Carga al menos un {{pct}} % sobre lo habitual y {{markers}} marcadores de recuperación fuera de tu intervalo. Un motivo para conversar, no un diagnóstico. Vale si no falta ninguna sesión en las semanas anteriores.",
-        "body": "Carga un {{pct}} % por encima de lo habitual y {{markers}} marcadores de recuperación fuera de tu rango. Un motivo para una conversación, no un diagnóstico. Vale si no falta ninguna sesión en las semanas anteriores."
+        "body": "Carga un {{pct}} % por encima de lo habitual y {{markers}} marcadores de recuperación fuera de tu rango. Un motivo para una conversación, no un diagnóstico. Vale si no falta ninguna sesión en las semanas anteriores.",
+        "body_atLeast": "Carga al menos un {{pct}} % sobre lo habitual y {{markers}} marcadores de recuperación fuera de tu intervalo. Un motivo para conversar, no un diagnóstico. Vale si no falta ninguna sesión en las semanas anteriores."
       },
       "sleep_deviation": {
         "title": "Menos sueño de lo habitual",
@@ -1924,13 +1951,6 @@
     "sleepRuleMinor": "Regla de KYDON, sin revisión científica: Para esta sola noche, menos de 8 h (hasta los 12 años, menos de 9 h) cuenta como «desfavorable». La agencia estadounidense CDC usa estos límites de horas para el sueño habitual."
   },
   "load": {
-    "gaps": "Faltan datos en {{weeks}} de las últimas 4 semanas (días que faltan: {{days}}; los más recientes {{list}}). Un día de descanso es un registro sin sesión con al menos un dato; puedes añadirlo después en el diario. Los días anteriores a tu primera sesión y los días con entrenamiento o actividad sin sesión cuentan como desconocidos. Si un día hubo entrenamiento o actividad, registra la sesión.",
-    "gapsShort": "Faltan datos en {{weeks}} de 4 semanas",
-    "spikeUnchecked": "Por eso no se puede descartar una semana alta.",
-    "restDays": "Contados como descanso (últimas {{weeks}} semanas): {{list}}",
-    "restCount": "Días de descanso incluidos: {{n}}",
-    "limits": "Limitaciones",
-    "evenLoad": "Los días varían menos del 5 % de su media o no tienen carga; entonces no hay monotonía (regla de KYDON).",
     "eyebrow": "Carga",
     "title": "Carga de entrenamiento y resistencia a la fatiga",
     "intro": "La carga de tu diario (duración × esfuerzo) a lo largo de días y semanas y, debajo, cuánto rendimiento conservas bajo fatiga. Todo frente a ti mismo, no frente a otros.",
@@ -1957,12 +1977,19 @@
       "change": "Frente a la semana anterior",
       "monotony": "Monotonía",
       "strain": "Strain",
-      "spikeCondition": "Vale si no falta ninguna sesión en las semanas anteriores.",
-      "spikeAtLeast": "Esta semana está al menos un {{pct}} % por encima de tu semana habitual (solo días registrados), más del {{threshold}} % a partir del cual KYDON lo señala. Un motivo para mirar, no una afirmación sobre el riesgo.",
       "spike": "Esta semana está un {{pct}} % por encima de tu semana habitual — más que el {{threshold}} % a partir del cual KYDON lo señala. Un motivo para mirar, sin afirmación sobre el riesgo.",
       "vsTypical": "Frente a tu semana habitual: {{pct}} %.",
-      "method": "Monotonía = media de las cargas diarias / su dispersión (solo si se conocen los siete días; por debajo del 5 % de dispersión no hay valor, regla de KYDON); strain = carga semanal × monotonía. El umbral del 30 % lo fija KYDON, no es un límite de la literatura."
-    }
+      "method": "Monotonía = media de las cargas diarias / su dispersión (solo si se conocen los siete días; por debajo del 5 % de dispersión no hay valor, regla de KYDON); strain = carga semanal × monotonía. El umbral del 30 % lo fija KYDON, no es un límite de la literatura.",
+      "spikeCondition": "Vale si no falta ninguna sesión en las semanas anteriores.",
+      "spikeAtLeast": "Esta semana está al menos un {{pct}} % por encima de tu semana habitual (solo días registrados), más del {{threshold}} % a partir del cual KYDON lo señala. Un motivo para mirar, no una afirmación sobre el riesgo."
+    },
+    "gaps": "Faltan datos en {{weeks}} de las últimas 4 semanas (días que faltan: {{days}}; los más recientes {{list}}). Un día de descanso es un registro sin sesión con al menos un dato; puedes añadirlo después en el diario. Los días anteriores a tu primera sesión y los días con entrenamiento o actividad sin sesión cuentan como desconocidos. Si un día hubo entrenamiento o actividad, registra la sesión.",
+    "gapsShort": "Faltan datos en {{weeks}} de 4 semanas",
+    "spikeUnchecked": "Por eso no se puede descartar una semana alta.",
+    "restDays": "Contados como descanso (últimas {{weeks}} semanas): {{list}}",
+    "restCount": "Días de descanso incluidos: {{n}}",
+    "limits": "Limitaciones",
+    "evenLoad": "Los días varían menos del 5 % de su media o no tienen carga; entonces no hay monotonía (regla de KYDON)."
   },
   "durability": {
     "title": "Resistencia a la fatiga",
@@ -2083,14 +2110,14 @@
       "perHour": "{{value}} g/h",
       "below": "por debajo del rango",
       "sweat": "Tasa de sudoración {{rate}} l/h, pérdida de masa {{loss}} %",
-      "massLoss": "Pérdida de masa {{loss}} %",
       "lossAbove2": "más del 2 % de la masa corporal",
       "gi": "Gastrointestinal {{score}} de 3",
       "source": "Rangos según Thomas et al. (2016) y Jeukendrup (2014); 90 g/h presuponen mezclas de glucosa y fructosa y adaptación. Tasa de sudoración y la marca del 2 % según Sawka et al. (2007, ACSM). No se descuentan la orina ni el agua respiratoria.",
       "feel": "Energía durante la sesión: {{score}} de 5",
       "gainOnly": "Aumento de masa {{gain}} %",
       "gain": "Tasa de sudoración {{rate}} l/h, aumento de masa {{gain}} %",
-      "gainWarning": "Regla de KYDON, sin revisión científica: El {{day}} ganaste peso durante la sesión; no bebas más de lo necesario. Con vómitos, dolor de cabeza intenso o confusión, llama a emergencias."
+      "gainWarning": "Regla de KYDON, sin revisión científica: El {{day}} ganaste peso durante la sesión; no bebas más de lo necesario. Con vómitos, dolor de cabeza intenso o confusión, llama a emergencias.",
+      "massLoss": "Pérdida de masa {{loss}} %"
     },
     "weight": {
       "title": "Banda de peso",
@@ -7287,6 +7314,9 @@
     "note": "Solo se compara con tus propias mediciones. La prueba no dice de dónde viene una diferencia.",
     "open_past": "Diferencia de {{difference}}. No se sabe si es más que la forma del día: antes había muy pocas mediciones comparables.",
     "reversed": "En promedio, en tus mediciones anteriores fue el otro lado."
+  },
+  "lever": {
+    "noReference": "Medido, pero sin grupo de comparación adecuado:"
   },
   "formulaText": {
     "one_rm_kg": {

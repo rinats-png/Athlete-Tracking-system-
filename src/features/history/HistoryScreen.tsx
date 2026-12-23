@@ -6,6 +6,7 @@ import { Trash2, TrendingUp } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { TrendChart } from '@/components/charts/TrendChart'
+import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { RecentTests } from '@/features/dashboard/RecentTests'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -18,6 +19,7 @@ import { formatDate } from '@/lib/format'
 import { pick } from '@/i18n/pick'
 import { VariantMark } from '@/features/shared/VariantFields'
 import { MethodMark } from '@/features/shared/MethodMark'
+import { DirectionNote } from '@/features/shared/DirectionNote'
 import { ExcludedNote } from '@/features/shared/ExcludedNote'
 import { useLocale } from '@/features/shared/useLocale'
 import { isOutdatedProtocol } from '@/domain/protocolRevision'
@@ -60,25 +62,21 @@ export function HistoryScreen() {
 
   return (
     <>
-      <header className="mb-4 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <span className="label-tag">{t('nav.history')}</span>
-          <h1 className="mt-1 font-display text-[30px] leading-none font-semibold sm:text-[38px]">
-            {t('history.title')}
-          </h1>
-          <p className="mt-1.5 text-[13px] text-ink-secondary">
-            {t('history.count', { count: data.results.length })}
-          </p>
-        </div>
-        {/* Der Verlauf zeigt einzelne Messungen, die Analyse ihre
-            Entwicklung — zwei Fragen, zwei Bildschirme. */}
-        <Button asChild variant="outline" size="md">
-          <Link to="/analyse">
-            <TrendingUp size={15} aria-hidden />
-            {t('analysis.title')}
-          </Link>
-        </Button>
-      </header>
+      <ScreenHeader
+        eyebrow={t('nav.history')}
+        title={t('history.title')}
+        // Der Verlauf zeigt einzelne Messungen, die Analyse ihre
+        // Entwicklung — zwei Fragen, zwei Bildschirme.
+        action={
+          <Button asChild variant="outline" size="md">
+            <Link to="/analyse">
+              <TrendingUp size={15} aria-hidden />
+              {t('analysis.title')}
+            </Link>
+          </Button>
+        }
+      />
+      <p className="-mt-3 mb-4 text-[13px] text-ink-secondary">{t('history.count', { count: data.results.length })}</p>
 
       <HistoryFilters
         query={query}
@@ -89,7 +87,7 @@ export function HistoryScreen() {
 
       <PersonalBests results={data.results} locale={locale} />
 
-      <div className="grid gap-4 lg:grid-cols-5">
+      <div className="grid gap-4 lg:grid-cols-5 [&>*]:min-w-0">
         {activeTest && points.length >= 2 && (
           <Panel className="lg:col-span-5">
             <PanelHeader
@@ -102,7 +100,7 @@ export function HistoryScreen() {
                     aria-label={t('history.chooseTest')}
                     value={activeSlug ?? ''}
                     onChange={(e) => setSelectedSlug(e.target.value)}
-                    className="h-11 max-w-[190px] rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-2 text-[16px]"
+                    className="h-11 max-w-full rounded-pill border border-line bg-surface-sunken px-2 text-[16px]"
                   >
                     {trendable.map((test) => (
                       <option key={test.slug} value={test.slug}>
@@ -125,6 +123,7 @@ export function HistoryScreen() {
                   height={220}
                 />
               </div>
+              <div className="px-2"><DirectionNote slug={activeTest.slug} /></div>
               <ExcludedNote results={data.results} comparable={comparableResults(data.results, activeSlug ?? '')} className="px-2 pt-2 text-[11px] text-ink-muted" />
             </div>
           </Panel>
@@ -143,7 +142,7 @@ export function HistoryScreen() {
               return (
                 <li key={result.id} className="flex items-center gap-3 px-4 py-2.5">
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[13px]">{pick(test?.name, locale) ?? result.testSlug}</p>
+                    <p className="text-[14px] font-semibold [overflow-wrap:anywhere]">{pick(test?.name, locale) ?? result.testSlug}</p>
                     <p className="text-[11px] text-ink-muted">
                       {formatDate(result.performedAt, locale)}
                       {isOutdatedProtocol(result) && ` · ${t('protocol.outdatedShort')}`}

@@ -61,7 +61,11 @@ export function AnalysisDeepDive() {
     () => buildInsights(axes, data.results, data.assessments, data.profile),
     [axes, data.results, data.assessments, data.profile],
   )
-  const comparisons = useMemo(() => baselineComparisons(data.results), [data.results])
+  // Derselbe Messfehler wie am Ergebnis: `baselineComparisons` kennt den veröffentlichten nicht.
+  const comparisons = useMemo(
+    () => baselineComparisons(data.results),
+    [data.results, data.profile],
+  )
   const regression = useMemo(() => largestRegression(data.results), [data.results])
 
   const completed = useMemo(
@@ -76,13 +80,16 @@ export function AnalysisDeepDive() {
   const [afterId, setAfterId] = useState(() => defaultPair?.[1].id ?? '')
 
   const comparisonRows = useMemo(
-    () => (beforeId && afterId && beforeId !== afterId ? compareAssessments(data, beforeId, afterId) : []),
+    () =>
+      beforeId && afterId && beforeId !== afterId
+        ? compareAssessments(data, beforeId, afterId)
+        : [],
     [data, beforeId, afterId],
   )
 
   return (
     <>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 hyphens-auto [overflow-wrap:anywhere] [&>*]:min-w-0">
         <ConfidencePanel confidence={confidence} />
         <CoveragePanel coverage={coverage} />
 

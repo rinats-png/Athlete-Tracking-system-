@@ -298,7 +298,8 @@
     "summaryLine": "{{measured}} of {{planned}} axes covered. Profile confidence: {{confidence}} %.",
     "noData": "No measurements exist for this athlete yet.",
     "disclaimer": "KYDON is not medical diagnostics. This report makes no diagnosis, gives no therapeutic recommendation and assesses no clinical condition. Reference values are a basis for comparison, not a physiological limit; where no published reference exists, the row says so.",
-    "generated": "Created on {{date}} with KYDON"
+    "generated": "Created on {{date}} with KYDON",
+    "valueOfBest": "% of personal best"
   },
   "meaning": {
     "title": "What does this mean?",
@@ -311,6 +312,9 @@
     "changeNoise": "{{change}} difference from your measurements before. Only more than {{limit}} would be more than your usual variation. So the difference does not count as a change.",
     "changeBetter": "{{change}} better than your measurements before. That is more than your usual variation: the limit is {{limit}}.",
     "changeWorse": "{{change}} weaker than your measurements before. That is more than your usual variation: the limit is {{limit}}.",
+    "changeNoisePublished": "{{change}} difference from your measurements before. Only more than {{limit}} would be more than the measurement error. The limit comes from a study (source under “Your development”).",
+    "changeBetterPublished": "{{change}} better than your measurements before. That is more than the measurement error: the limit of {{limit}} comes from a study (source under “Your development”).",
+    "changeWorsePublished": "{{change}} weaker than your measurements before. That is more than the measurement error: the limit of {{limit}} comes from a study (source under “Your development”).",
     "limit": "So the next measurement stays comparable: {{text}}",
     "limitGeneric": "No dedicated procedure is stored for this test yet. In general: {{text}}",
     "next": "Sensible to measure next: {{test}}. What is trained as a result is a coach’s decision — not this app’s.",
@@ -1002,8 +1006,6 @@
     }
   },
   "result": {
-    "outdatedNote": "Earlier circuit values for the fatigue index were calculated differently and are not counted.",
-    "outdatedMetric": "from an earlier calculation, not comparable",
     "modelPercentile": "Model estimate from mean and standard deviation",
     "eyebrow": "Evaluation",
     "yourValue": "Your value",
@@ -1077,6 +1079,32 @@
     "rangeAbove": "above percentile {{percentile}}",
     "rangeBelow": "below percentile {{percentile}}",
     "rangeBetween": "between percentile {{from}} and {{to}}",
+    "readByAi": "Values read or calculated twice from the source by an AI, not yet checked by a specialist.",
+    "viewLabel": "View",
+    "viewOwn": "My history",
+    "viewAge": "Age group",
+    "viewSport": "Sport",
+    "noChecked": "No checked comparison is available for this view yet.",
+    "howCompared": "How is this compared?",
+    "details": "Details",
+    "retestTitle": "Measure again",
+    "retestBody": "You can also train outside KYDON and add your result later.",
+    "errorBars": "Bars: measurement variation ±{{error}}%, estimated from your values",
+    "measurement": "About this measurement",
+    "errorNone": "Measurement variation not yet known",
+    "errorPublished": "Your own measurement variation cannot be estimated yet; the verdict uses a published value",
+    "refPrevious": "vs. last",
+    "refFirst": "since the first",
+    "vsPrevious": "compared with the last test",
+    "vsAverage": "compared with the average of the {{count}} before",
+    "ageRange": "Source age range: {{from}}–{{to}} years",
+    "ageFrom": "Source age range: {{from}} years and over",
+    "ageTo": "Source age range: up to {{to}} years",
+    "ageNone": "The source gives no age range.",
+    "errorBarsUnit": "Bars: measurement variation ±{{error}}, estimated from your values",
+    "errorStep": "Your earlier values were identical. The reading step counts as measurement variation: {{step}}",
+    "outdatedNote": "Earlier circuit values for the fatigue index were calculated differently and are not counted.",
+    "outdatedMetric": "from an earlier calculation, not comparable",
     "nearCenter": "within the range of the middle",
     "centerRange": "{{value}} (95% range {{from}} to {{to}})",
     "smallSample": "{{center}} {{value}} · small sample, {{n}} people",
@@ -1085,8 +1113,7 @@
       "2": "Second quarter from the bottom within the competition field",
       "3": "Second quarter from the top within the competition field",
       "4": "Top quarter within the competition field"
-    },
-    "readByAi": "Values read or calculated twice from the source by an AI, not yet checked by a specialist."
+    }
   },
   "reminders": {
     "eyebrow": "History",
@@ -1148,7 +1175,6 @@
     "anchor": "Anchor {{anchor}}",
     "percentiles": "P{{from}}–P{{to}}: {{values}}",
     "n": "n = {{n}}",
-    "nAtLeast": "at least {{n}} people",
     "nUnknown": "n unknown",
     "qualityHint": {
       "A": "A – normative table or meta-analysis",
@@ -1162,7 +1188,8 @@
     "run": "Perform test",
     "history": "History",
     "seeResult": "Open evaluation",
-    "knownGap": "Known gap"
+    "knownGap": "Known gap",
+    "nAtLeast": "at least {{n}} people"
   },
   "evidence": {
     "title": "Method evidence",
@@ -1740,7 +1767,6 @@
       "pr_beyond_noise": "The new personal best lies outside your measurement variation.",
       "pr_within_noise": "The new personal best still lies within your measurement variation.",
       "two_declines_beyond_noise": "The two most recent measurements are further below your earlier level than your measurement variation explains.",
-      "week_above_own_level_atLeast": "This week is at least {{pct}} % above your usual week.",
       "week_above_own_level": "This week is {{pct}} % above your typical week.",
       "load_and_markers": "High week and at the same time {{markers}} recovery markers outside your usual range.",
       "several_days_below": "{{days}} of the last {{of}} days with a value below your own usual range.",
@@ -1753,7 +1779,8 @@
       "sessions_below_band": "At least two sessions with an entry were below the lower limit.",
       "gi_repeated": "At least two sessions with symptoms of 2 or 3 out of 3.",
       "two_weeks_below_band": "Two weeks in a row below the band.",
-      "two_weeks_above_band": "Two weeks in a row above the band."
+      "two_weeks_above_band": "Two weeks in a row above the band.",
+      "week_above_own_level_atLeast": "This week is at least {{pct}} % above your usual week."
     },
     "rule": {
       "version": "Rule {{rule}}, version {{version}}",
@@ -1791,13 +1818,13 @@
       },
       "load_spike_review": {
         "title": "Load well above your level",
-        "body_atLeast": "This week at least {{load}} AU; typical is about {{typical}} AU. Descriptive, no statement about risk. Holds if no session is missing from the previous weeks.",
-        "body": "This week {{load}} AU; typical is about {{typical}} AU. Descriptive, no statement about risk. Holds if no session is missing from the previous weeks."
+        "body": "This week {{load}} AU; typical is about {{typical}} AU. Descriptive, no statement about risk. Holds if no session is missing from the previous weeks.",
+        "body_atLeast": "This week at least {{load}} AU; typical is about {{typical}} AU. Descriptive, no statement about risk. Holds if no session is missing from the previous weeks."
       },
       "load_plus_recovery": {
         "title": "High week, recovery notable",
-        "body_atLeast": "Load at least {{pct}} % above typical and {{markers}} recovery markers outside your usual range. A reason for a conversation, not a diagnosis. Holds if no session is missing from the previous weeks.",
-        "body": "Load {{pct}} % above typical and {{markers}} recovery markers outside your usual range. A reason for a conversation, not a diagnosis. Holds if no session is missing from the previous weeks."
+        "body": "Load {{pct}} % above typical and {{markers}} recovery markers outside your usual range. A reason for a conversation, not a diagnosis. Holds if no session is missing from the previous weeks.",
+        "body_atLeast": "Load at least {{pct}} % above typical and {{markers}} recovery markers outside your usual range. A reason for a conversation, not a diagnosis. Holds if no session is missing from the previous weeks."
       },
       "sleep_deviation": {
         "title": "Less sleep than usual",
@@ -1924,13 +1951,6 @@
     "sleepRuleMinor": "KYDON rule, not scientifically reviewed: For this single night, under 8 h (up to age 12, under 9 h) counts as “unfavourable”. The US agency CDC uses these hour limits for usual sleep."
   },
   "load": {
-    "gaps": "Data is missing in {{weeks}} of the last 4 weeks (missing days: {{days}}; most recently {{list}}). A rest day is an entry without a session with at least one value; you can add it later in the diary. Days before your first session and days with training or activity but no session count as unknown. If there was training or activity on a day, enter the session.",
-    "gapsShort": "Data missing in {{weeks}} of 4 weeks",
-    "spikeUnchecked": "So a high week cannot be ruled out.",
-    "restDays": "Counted as rest days (last {{weeks}} weeks): {{list}}",
-    "restCount": "Rest days included: {{n}}",
-    "limits": "Limitations",
-    "evenLoad": "The days vary by less than 5 % of their mean or carry no load; then there is no monotony (KYDON rule).",
     "eyebrow": "Load",
     "title": "Training load and fatigue resistance",
     "intro": "The load from your diary (duration × effort) over days and weeks, and below it, how much performance you retain under fatigue. Everything against yourself, not against others.",
@@ -1957,12 +1977,19 @@
       "change": "Vs previous week",
       "monotony": "Monotony",
       "strain": "Strain",
-      "spikeCondition": "Holds if no session is missing from the previous weeks.",
-      "spikeAtLeast": "This week is at least {{pct}} % above your usual week (recorded days only) — more than the {{threshold}} % from which KYDON points it out. A reason to take a look, not a statement about risk.",
       "spike": "This week is {{pct}} % above your typical week — more than the {{threshold}} % from which KYDON flags it. A reason to take a look, no statement about risk.",
       "vsTypical": "Against your typical week: {{pct}} %.",
-      "method": "Monotony = mean of daily loads / their scatter (only when all seven days are known; below 5 % scatter no value, KYDON rule); strain = weekly load × monotony. The hint threshold of 30 % is set by KYDON, not a limit from the literature."
-    }
+      "method": "Monotony = mean of daily loads / their scatter (only when all seven days are known; below 5 % scatter no value, KYDON rule); strain = weekly load × monotony. The hint threshold of 30 % is set by KYDON, not a limit from the literature.",
+      "spikeCondition": "Holds if no session is missing from the previous weeks.",
+      "spikeAtLeast": "This week is at least {{pct}} % above your usual week (recorded days only) — more than the {{threshold}} % from which KYDON points it out. A reason to take a look, not a statement about risk."
+    },
+    "gaps": "Data is missing in {{weeks}} of the last 4 weeks (missing days: {{days}}; most recently {{list}}). A rest day is an entry without a session with at least one value; you can add it later in the diary. Days before your first session and days with training or activity but no session count as unknown. If there was training or activity on a day, enter the session.",
+    "gapsShort": "Data missing in {{weeks}} of 4 weeks",
+    "spikeUnchecked": "So a high week cannot be ruled out.",
+    "restDays": "Counted as rest days (last {{weeks}} weeks): {{list}}",
+    "restCount": "Rest days included: {{n}}",
+    "limits": "Limitations",
+    "evenLoad": "The days vary by less than 5 % of their mean or carry no load; then there is no monotony (KYDON rule)."
   },
   "durability": {
     "title": "Fatigue resistance",
@@ -2083,14 +2110,14 @@
       "perHour": "{{value}} g/h",
       "below": "below the range",
       "sweat": "Sweat rate {{rate}} l/h, mass loss {{loss}} %",
-      "massLoss": "Mass loss {{loss}} %",
       "lossAbove2": "over 2 % of body mass",
       "gi": "Gastrointestinal {{score}} of 3",
       "source": "Ranges after Thomas et al. (2016) and Jeukendrup (2014); 90 g/h presupposes glucose–fructose mixtures and gut training. Sweat rate and the 2 % mark after Sawka et al. (2007, ACSM). Urine and respiratory water are not subtracted.",
       "feel": "Energy during the session: {{score}} of 5",
       "gainOnly": "Weight gain {{gain}} %",
       "gain": "Sweat rate {{rate}} l/h, mass gain {{gain}} %",
-      "gainWarning": "KYDON rule, not scientifically reviewed: On {{day}} you got heavier during the session; do not drink more than you need. With vomiting, severe headache or confusion, call the emergency services."
+      "gainWarning": "KYDON rule, not scientifically reviewed: On {{day}} you got heavier during the session; do not drink more than you need. With vomiting, severe headache or confusion, call the emergency services.",
+      "massLoss": "Mass loss {{loss}} %"
     },
     "weight": {
       "title": "Weight band",
@@ -7287,6 +7314,9 @@
     "note": "Compared only with your own measurements. The test does not say where a difference comes from.",
     "open_past": "Difference {{difference}}. Whether that is more than day-to-day form is open: there were too few comparable measurements before it.",
     "reversed": "On average in your earlier measurements it was the other side."
+  },
+  "lever": {
+    "noReference": "Measured, but without a matching comparison group:"
   },
   "formulaText": {
     "one_rm_kg": {

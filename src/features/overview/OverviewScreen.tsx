@@ -234,7 +234,7 @@ export function OverviewScreen({ lead }: { /** Hauptkarte direkt unter dem Seite
           {ratedAxes.map((axis, i) => (
             <li key={axis.axisId}>
               <ValueCard
-                className="rise"
+                className="rise w-full"
                 style={{ ['--rise-delay' as string]: `${150 + i * 90}ms` }}
                 label={axisLabel(axis.axisId, t, locale)}
                 value={formatNumber(axis.score, locale, 0)}

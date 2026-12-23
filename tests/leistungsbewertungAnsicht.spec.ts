@@ -68,7 +68,7 @@ test('zweite Messung: Unterschied in Einheit und Prozent, Bestleistung, aber kei
 test('dritte Messung: Kurve, vorläufige Richtung und der Hinweis auf wenige Messungen', async ({ page }) => {
   const block = await open(page, series(JUMP, [40, 42, 45]))
   await expect(block).toHaveAttribute('data-stage', 'early')
-  await expect(block.getByTestId('development-chart')).toBeVisible()
+  await expect(page.getByTestId('development-chart')).toBeVisible()
   await expect(block.getByTestId('development-tendency')).toHaveText('vorläufig eher besser')
   await expect(block.getByTestId('development-note-few')).toContainText('Erst 3 vergleichbare Messungen')
   await expect(block.getByTestId('change-certainty')).toHaveText('Noch offen')
@@ -100,8 +100,8 @@ test('ab der fünften: zuerst gegen das Mittel der vier davor, der Umschalter f�
 
 test('Kurve bei 320 px: Die Daten unter der Achse überlappen sich nicht, erstes und letztes stehen da', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 })
-  const block = await open(page, series(JUMP, [40, 41, 40, 41, 42, 41, 43, 44]))
-  const dates = await block.getByTestId('development-chart').locator('svg text').evaluateAll((els) =>
+  await open(page, series(JUMP, [40, 41, 40, 41, 42, 41, 43, 44]))
+  const dates = await page.getByTestId('development-chart').locator('svg text').evaluateAll((els) =>
     els.filter((e) => /20\d\d/.test(e.textContent ?? '')).map((e) => ({ text: e.textContent, left: e.getBoundingClientRect().left, right: e.getBoundingClientRect().right })))
   expect(dates.length).toBeGreaterThanOrEqual(2)
   expect(dates[0].text).toBe('01. Juni 2026')

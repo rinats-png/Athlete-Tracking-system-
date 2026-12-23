@@ -298,7 +298,8 @@
     "summaryLine": "{{measured}} af {{planned}} akser dækket. Profilkonfidens: {{confidence}} %.",
     "noData": "Der findes ingen målinger for denne atlet endnu.",
     "disclaimer": "KYDON er ikke medicinsk diagnostik. Denne rapport stiller ingen diagnose, giver ingen behandlingsanbefaling og vurderer ingen klinisk tilstand. Referenceværdier er et sammenligningsgrundlag, ikke en fysiologisk grænse; hvor der ikke findes en publiceret reference, siger rækken det.",
-    "generated": "Oprettet den {{date}} med KYDON"
+    "generated": "Oprettet den {{date}} med KYDON",
+    "valueOfBest": "% af personlig rekord"
   },
   "meaning": {
     "title": "Hvad betyder dette?",
@@ -311,6 +312,9 @@
     "changeNoise": "{{change}} forskel til dine målinger før. Først mere end {{limit}} ville være mere end din sædvanlige variation. Forskellen tæller derfor ikke som en ændring.",
     "changeBetter": "{{change}} bedre end dine målinger før. Det er mere end din sædvanlige variation: grænsen ligger ved {{limit}}.",
     "changeWorse": "{{change}} svagere end dine målinger før. Det er mere end din sædvanlige variation: grænsen ligger ved {{limit}}.",
+    "changeNoisePublished": "{{change}} forskel til dine målinger før. Først mere end {{limit}} ville være mere end målefejlen. Grænsen stammer fra et studie (kilde under »Din udvikling«).",
+    "changeBetterPublished": "{{change}} bedre end dine målinger før. Det er mere end målefejlen: grænsen på {{limit}} stammer fra et studie (kilde under »Din udvikling«).",
+    "changeWorsePublished": "{{change}} svagere end dine målinger før. Det er mere end målefejlen: grænsen på {{limit}} stammer fra et studie (kilde under »Din udvikling«).",
     "limit": "Så den næste måling forbliver sammenlignelig: {{text}}",
     "limitGeneric": "Der er endnu ikke gemt en dedikeret fremgangsmåde for denne test. Generelt: {{text}}",
     "next": "Fornuftigt at måle næste gang: {{test}}. Hvad der trænes som følge heraf, er en træners beslutning — ikke denne apps.",
@@ -1002,8 +1006,6 @@
     }
   },
   "result": {
-    "outdatedNote": "Tidligere cirkelværdier for træthedsindekset er beregnet anderledes og tæller ikke med.",
-    "outdatedMetric": "efter en tidligere beregning, kan ikke sammenlignes",
     "modelPercentile": "Modelskøn ud fra middelværdi og spredning",
     "eyebrow": "Evaluering",
     "yourValue": "Din værdi",
@@ -1077,6 +1079,32 @@
     "rangeAbove": "over percentil {{percentile}}",
     "rangeBelow": "under percentil {{percentile}}",
     "rangeBetween": "mellem percentil {{from}} og {{to}}",
+    "readByAi": "Værdierne er læst eller beregnet to gange fra kilden af en AI, endnu ikke kontrolleret af en fagperson.",
+    "viewLabel": "Visning",
+    "viewOwn": "Mit forløb",
+    "viewAge": "Aldersgruppe",
+    "viewSport": "Idrætsgren",
+    "noChecked": "Der er endnu ingen kontrolleret sammenligning for denne visning.",
+    "howCompared": "Hvordan sammenlignes der?",
+    "details": "Detaljer",
+    "retestTitle": "Mål igen",
+    "retestBody": "Du kan også træne uden for KYDON og tilføje dit resultat senere.",
+    "errorBars": "Søjler: måleudsving ±{{error}} %, anslået ud fra dine værdier",
+    "measurement": "Om målingen",
+    "errorNone": "Måleudsving endnu ukendt",
+    "errorPublished": "Dit eget måleudsving kan endnu ikke anslås; vurderingen bruger en litteraturværdi",
+    "refPrevious": "ift. forrige",
+    "refFirst": "siden første",
+    "vsPrevious": "i forhold til forrige måling",
+    "vsAverage": "i forhold til gennemsnittet af de {{count}} før",
+    "ageRange": "Kildens aldersspænd: {{from}}–{{to}} år",
+    "ageFrom": "Kildens aldersspænd: fra {{from}} år",
+    "ageTo": "Kildens aldersspænd: op til {{to}} år",
+    "ageNone": "Kilden angiver intet aldersspænd.",
+    "errorBarsUnit": "Søjler: måleudsving ±{{error}}, anslået ud fra dine værdier",
+    "errorStep": "Dine tidligere værdier var ens. Aflæsningstrinnet gælder som måleudsving: {{step}}",
+    "outdatedNote": "Tidligere cirkelværdier for træthedsindekset er beregnet anderledes og tæller ikke med.",
+    "outdatedMetric": "efter en tidligere beregning, kan ikke sammenlignes",
     "nearCenter": "inden for midterområdet",
     "centerRange": "{{value}} (95 %-interval {{from}} til {{to}})",
     "smallSample": "{{center}} {{value}} · lille stikprøve, {{n}} personer",
@@ -1085,8 +1113,7 @@
       "2": "Anden fjerdedel nedefra inden for konkurrencefeltet",
       "3": "Anden fjerdedel oppefra inden for konkurrencefeltet",
       "4": "Øverste fjerdedel inden for konkurrencefeltet"
-    },
-    "readByAi": "Værdierne er læst eller beregnet to gange fra kilden af en AI, endnu ikke kontrolleret af en fagperson."
+    }
   },
   "reminders": {
     "eyebrow": "Historik",
@@ -1148,7 +1175,6 @@
     "anchor": "Ankerpunkt {{anchor}}",
     "percentiles": "P{{from}}–P{{to}}: {{values}}",
     "n": "n = {{n}}",
-    "nAtLeast": "mindst {{n}} personer",
     "nUnknown": "n ukendt",
     "qualityHint": {
       "A": "A – normtabel eller metaanalyse",
@@ -1162,7 +1188,8 @@
     "run": "Udfør test",
     "history": "Historik",
     "seeResult": "Åbn evaluering",
-    "knownGap": "Kendt hul"
+    "knownGap": "Kendt hul",
+    "nAtLeast": "mindst {{n}} personer"
   },
   "evidence": {
     "title": "Metodeevidens",
@@ -1740,7 +1767,6 @@
       "pr_beyond_noise": "Den nye personlige rekord ligger uden for din målespredning.",
       "pr_within_noise": "Den nye personlige rekord ligger stadig inden for din målespredning.",
       "two_declines_beyond_noise": "De to seneste målinger ligger længere under dit tidligere niveau, end din målespredning forklarer.",
-      "week_above_own_level_atLeast": "Denne uge ligger mindst {{pct}} % over din sædvanlige uge.",
       "week_above_own_level": "Denne uge ligger {{pct}} % over din sædvanlige uge.",
       "load_and_markers": "Høj uge og samtidig {{markers}} restitutionsmarkører uden for din variationsbredde.",
       "several_days_below": "{{days}} af de sidste {{of}} dage med en værdi under din egen variationsbredde.",
@@ -1753,7 +1779,8 @@
       "sessions_below_band": "Mindst to pas med angivelse lå under den nedre grænse.",
       "gi_repeated": "Mindst to pas med gener på 2 eller 3 af 3.",
       "two_weeks_below_band": "To uger i træk under båndet.",
-      "two_weeks_above_band": "To uger i træk over båndet."
+      "two_weeks_above_band": "To uger i træk over båndet.",
+      "week_above_own_level_atLeast": "Denne uge ligger mindst {{pct}} % over din sædvanlige uge."
     },
     "rule": {
       "version": "Regel {{rule}}, version {{version}}",
@@ -1791,13 +1818,13 @@
       },
       "load_spike_review": {
         "title": "Belastning markant over dit niveau",
-        "body_atLeast": "Denne uge mindst {{load}} AU, sædvanligt er omkring {{typical}} AU. Beskrivende, intet udsagn om risiko. Gælder, hvis der ikke mangler noget pas i de foregående uger.",
-        "body": "Denne uge {{load}} AU, det sædvanlige er omkring {{typical}} AU. Beskrivende, intet udsagn om risiko. Gælder, hvis der ikke mangler noget pas i de foregående uger."
+        "body": "Denne uge {{load}} AU, det sædvanlige er omkring {{typical}} AU. Beskrivende, intet udsagn om risiko. Gælder, hvis der ikke mangler noget pas i de foregående uger.",
+        "body_atLeast": "Denne uge mindst {{load}} AU, sædvanligt er omkring {{typical}} AU. Beskrivende, intet udsagn om risiko. Gælder, hvis der ikke mangler noget pas i de foregående uger."
       },
       "load_plus_recovery": {
         "title": "Høj uge, påfaldende restitution",
-        "body_atLeast": "Belastning mindst {{pct}} % over det sædvanlige og {{markers}} restitutionsmarkører uden for dit område. En anledning til en samtale, ikke en diagnose. Gælder, hvis der ikke mangler noget pas i de foregående uger.",
-        "body": "Belastning {{pct}} % over det sædvanlige og {{markers}} restitutionsmarkører uden for din variationsbredde. En anledning til en samtale, ikke en diagnose. Gælder, hvis der ikke mangler noget pas i de foregående uger."
+        "body": "Belastning {{pct}} % over det sædvanlige og {{markers}} restitutionsmarkører uden for din variationsbredde. En anledning til en samtale, ikke en diagnose. Gælder, hvis der ikke mangler noget pas i de foregående uger.",
+        "body_atLeast": "Belastning mindst {{pct}} % over det sædvanlige og {{markers}} restitutionsmarkører uden for dit område. En anledning til en samtale, ikke en diagnose. Gælder, hvis der ikke mangler noget pas i de foregående uger."
       },
       "sleep_deviation": {
         "title": "Mindre søvn end sædvanligt",
@@ -1924,13 +1951,6 @@
     "sleepRuleMinor": "KYDON-regel, ikke videnskabeligt efterprøvet: For denne ene nat regnes under 8 t (til og med 12 år under 9 t) som »ugunstigt«. Den amerikanske myndighed CDC bruger disse timegrænser for den sædvanlige søvn."
   },
   "load": {
-    "gaps": "Der mangler oplysninger i {{weeks}} af de sidste 4 uger (manglende dage: {{days}}; senest {{list}}). En hviledag er en registrering uden træningspas med mindst én oplysning; du kan tilføje den senere i dagbogen. Dage før dit første pas og dage med træning eller aktivitet uden pas regnes som ukendte. Var der træning eller aktivitet en dag, så indtast passet.",
-    "gapsShort": "Oplysninger mangler i {{weeks}} af 4 uger",
-    "spikeUnchecked": "En høj uge kan derfor ikke udelukkes.",
-    "restDays": "Regnet som hviledage (sidste {{weeks}} uger): {{list}}",
-    "restCount": "Medregnede hviledage: {{n}}",
-    "limits": "Begrænsninger",
-    "evenLoad": "Dagene varierer mindre end 5 % af gennemsnittet eller har ingen belastning; så er der ingen monotoni (KYDON-regel).",
     "eyebrow": "Belastning",
     "title": "Træningsbelastning og træthedsresistens",
     "intro": "Belastningen fra din dagbog (varighed × anstrengelse) over dage og uger, og nedenunder, hvor meget præstation du bevarer under træthed. Alt mod dig selv, ikke mod andre.",
@@ -1957,12 +1977,19 @@
       "change": "Mod ugen før",
       "monotony": "Monotoni",
       "strain": "Strain",
-      "spikeCondition": "Gælder, hvis der ikke mangler noget pas i de foregående uger.",
-      "spikeAtLeast": "Denne uge ligger mindst {{pct}} % over din sædvanlige uge (kun registrerede dage) — mere end de {{threshold}} %, hvorfra KYDON gør opmærksom på det. En anledning til at kigge, ikke et udsagn om risiko.",
       "spike": "Denne uge ligger {{pct}} % over din sædvanlige uge — mere end de {{threshold}} %, hvorfra KYDON gør opmærksom på det. En anledning til at se efter, intet udsagn om risiko.",
       "vsTypical": "Mod din sædvanlige uge: {{pct}} %.",
-      "method": "Monotoni = gennemsnit af dagsbelastningerne / deres spredning (kun når alle syv dage er kendt; under 5 % spredning ingen værdi, KYDON-regel); strain = ugebelastning × monotoni. Rådets tærskel på 30 % er fastsat af KYDON, ikke en grænse fra litteraturen."
-    }
+      "method": "Monotoni = gennemsnit af dagsbelastningerne / deres spredning (kun når alle syv dage er kendt; under 5 % spredning ingen værdi, KYDON-regel); strain = ugebelastning × monotoni. Rådets tærskel på 30 % er fastsat af KYDON, ikke en grænse fra litteraturen.",
+      "spikeCondition": "Gælder, hvis der ikke mangler noget pas i de foregående uger.",
+      "spikeAtLeast": "Denne uge ligger mindst {{pct}} % over din sædvanlige uge (kun registrerede dage) — mere end de {{threshold}} %, hvorfra KYDON gør opmærksom på det. En anledning til at kigge, ikke et udsagn om risiko."
+    },
+    "gaps": "Der mangler oplysninger i {{weeks}} af de sidste 4 uger (manglende dage: {{days}}; senest {{list}}). En hviledag er en registrering uden træningspas med mindst én oplysning; du kan tilføje den senere i dagbogen. Dage før dit første pas og dage med træning eller aktivitet uden pas regnes som ukendte. Var der træning eller aktivitet en dag, så indtast passet.",
+    "gapsShort": "Oplysninger mangler i {{weeks}} af 4 uger",
+    "spikeUnchecked": "En høj uge kan derfor ikke udelukkes.",
+    "restDays": "Regnet som hviledage (sidste {{weeks}} uger): {{list}}",
+    "restCount": "Medregnede hviledage: {{n}}",
+    "limits": "Begrænsninger",
+    "evenLoad": "Dagene varierer mindre end 5 % af gennemsnittet eller har ingen belastning; så er der ingen monotoni (KYDON-regel)."
   },
   "durability": {
     "title": "Træthedsresistens",
@@ -2083,14 +2110,14 @@
       "perHour": "{{value}} g/t",
       "below": "under spændet",
       "sweat": "Svedrate {{rate}} l/t, massetab {{loss}} %",
-      "massLoss": "Massetab {{loss}} %",
       "lossAbove2": "over 2 % af kropsmassen",
       "gi": "Mave-tarm {{score}} af 3",
       "source": "Spænd efter Thomas et al. (2016) og Jeukendrup (2014); 90 g/t forudsætter glukose-fruktose-blandinger og tilvænning. Svedrate og 2-%-grænsen efter Sawka et al. (2007, ACSM). Urin og vand fra åndedrættet er ikke fratrukket.",
       "feel": "Energi under træningen: {{score}} af 5",
       "gainOnly": "Vægtøgning {{gain}} %",
       "gain": "Svedrate {{rate}} l/t, masseøgning {{gain}} %",
-      "gainWarning": "KYDON-regel, ikke videnskabeligt efterprøvet: Den {{day}} blev du tungere under træningen; drik ikke mere end nødvendigt. Ring 112 ved opkastning, stærk hovedpine eller forvirring."
+      "gainWarning": "KYDON-regel, ikke videnskabeligt efterprøvet: Den {{day}} blev du tungere under træningen; drik ikke mere end nødvendigt. Ring 112 ved opkastning, stærk hovedpine eller forvirring.",
+      "massLoss": "Massetab {{loss}} %"
     },
     "weight": {
       "title": "Vægtbånd",
@@ -7287,6 +7314,9 @@
     "note": "Der sammenlignes kun med dine egne målinger. Testen siger ikke, hvor en forskel kommer fra.",
     "open_past": "Forskel {{difference}}. Om det er mere end dagsformen, er åbent: Der var for få sammenlignelige målinger før den.",
     "reversed": "I gennemsnit var det den anden side i dine tidligere målinger."
+  },
+  "lever": {
+    "noReference": "Målt, men uden passende sammenligningsgruppe:"
   },
   "formulaText": {
     "one_rm_kg": {

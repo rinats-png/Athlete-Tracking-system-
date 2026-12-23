@@ -298,7 +298,8 @@
     "summaryLine": "{{measured}} von {{planned}} Achsen belegt. Belastbarkeit des Profils: {{confidence}} %.",
     "noData": "Für diesen Athleten liegen noch keine Messwerte vor.",
     "disclaimer": "KYDON ist keine medizinische Diagnostik. Dieser Bericht stellt keine Diagnose, gibt keine Therapieempfehlung und bewertet kein Krankheitsbild. Referenzwerte sind eine Vergleichsgrundlage und kein physiologischer Grenzwert; wo keine publizierte Referenz vorliegt, steht das an der Zeile.",
-    "generated": "Erstellt am {{date}} mit KYDON"
+    "generated": "Erstellt am {{date}} mit KYDON",
+    "valueOfBest": "% der Bestleistung"
   },
   "meaning": {
     "title": "Was bedeutet das?",
@@ -311,6 +312,9 @@
     "changeNoise": "{{change}} Unterschied zu deinen Messungen davor. Erst mehr als {{limit}} wäre mehr als deine übliche Schwankung. Der Unterschied zählt deshalb nicht als Veränderung.",
     "changeBetter": "{{change}} besser als deine Messungen davor. Das ist mehr als deine übliche Schwankung: Die Grenze liegt bei {{limit}}.",
     "changeWorse": "{{change}} schwächer als deine Messungen davor. Das ist mehr als deine übliche Schwankung: Die Grenze liegt bei {{limit}}.",
+    "changeNoisePublished": "{{change}} Unterschied zu deinen Messungen davor. Erst mehr als {{limit}} wäre mehr als der Messfehler. Die Grenze stammt aus einer Studie (Quelle unter «Deine Entwicklung»).",
+    "changeBetterPublished": "{{change}} besser als deine Messungen davor. Das ist mehr als der Messfehler: Die Grenze von {{limit}} stammt aus einer Studie (Quelle unter «Deine Entwicklung»).",
+    "changeWorsePublished": "{{change}} schwächer als deine Messungen davor. Das ist mehr als der Messfehler: Die Grenze von {{limit}} stammt aus einer Studie (Quelle unter «Deine Entwicklung»).",
     "limit": "Damit die nächste Messung vergleichbar ist: {{text}}",
     "limitGeneric": "Für diesen Test ist noch keine eigene Vorschrift hinterlegt. Allgemein gilt: {{text}}",
     "next": "Als Nächstes sinnvoll zu messen: {{test}}. Was daraufhin trainiert wird, entscheidet ein Trainer — nicht diese App.",
@@ -1002,8 +1006,6 @@
     }
   },
   "result": {
-    "outdatedNote": "Frühere Zirkelwerte zum Ermüdungsindex wurden anders gerechnet und zählen nicht mit.",
-    "outdatedMetric": "nach früherer Rechnung, nicht vergleichbar",
     "modelPercentile": "Modellschätzung aus Mittelwert und Streuung",
     "eyebrow": "Auswertung",
     "yourValue": "Dein Wert",
@@ -1077,6 +1079,32 @@
     "rangeAbove": "über Perzentil {{percentile}}",
     "rangeBelow": "unter Perzentil {{percentile}}",
     "rangeBetween": "zwischen Perzentil {{from}} und {{to}}",
+    "readByAi": "Werte zweimal von einer KI aus der Quelle gelesen oder gerechnet, noch nicht von einer Fachperson geprüft.",
+    "viewLabel": "Ansicht",
+    "viewOwn": "Mein Verlauf",
+    "viewAge": "Altersgruppe",
+    "viewSport": "Sportart",
+    "noChecked": "Für diese Ansicht ist noch kein geprüfter Vergleich hinterlegt.",
+    "howCompared": "Wie wird verglichen?",
+    "details": "Details",
+    "retestTitle": "Erneut messen",
+    "retestBody": "Du kannst auch außerhalb von KYDON trainieren und dein Ergebnis später ergänzen.",
+    "errorBars": "Balken: Messschwankung ±{{error}} %, geschätzt aus deinen Werten",
+    "measurement": "Zur Messung",
+    "errorNone": "Messschwankung noch unbekannt",
+    "errorPublished": "Eigene Messschwankung noch nicht schätzbar; das Urteil nutzt einen Literaturwert",
+    "refPrevious": "zur letzten",
+    "refFirst": "seit der ersten",
+    "vsPrevious": "zur letzten Messung",
+    "vsAverage": "zum Mittel der {{count}} davor",
+    "ageRange": "Altersspanne der Quelle: {{from}}–{{to}} Jahre",
+    "ageFrom": "Altersspanne der Quelle: ab {{from}} Jahren",
+    "ageTo": "Altersspanne der Quelle: bis {{to}} Jahre",
+    "ageNone": "Die Quelle führt keine Altersspanne.",
+    "errorBarsUnit": "Balken: Messschwankung ±{{error}}, geschätzt aus deinen Werten",
+    "errorStep": "Deine früheren Werte waren gleich. Als Messschwankung gilt der Ableseschritt: {{step}}",
+    "outdatedNote": "Frühere Zirkelwerte zum Ermüdungsindex wurden anders gerechnet und zählen nicht mit.",
+    "outdatedMetric": "nach früherer Rechnung, nicht vergleichbar",
     "nearCenter": "im Bereich der Mitte",
     "centerRange": "{{value}} (95-%-Bereich {{from}} bis {{to}})",
     "smallSample": "{{center}} {{value}} · kleine Stichprobe, {{n}} Personen",
@@ -1085,8 +1113,7 @@
       "2": "Zweites Viertel von unten innerhalb des Wettkampffelds",
       "3": "Zweites Viertel von oben innerhalb des Wettkampffelds",
       "4": "Oberstes Viertel innerhalb des Wettkampffelds"
-    },
-    "readByAi": "Werte zweimal von einer KI aus der Quelle gelesen oder gerechnet, noch nicht von einer Fachperson geprüft."
+    }
   },
   "reminders": {
     "eyebrow": "Verlauf",
@@ -1148,7 +1175,6 @@
     "anchor": "Bezugswert {{anchor}}",
     "percentiles": "P{{from}}–P{{to}}: {{values}}",
     "n": "n = {{n}}",
-    "nAtLeast": "mindestens {{n}} Personen",
     "nUnknown": "n unbekannt",
     "qualityHint": {
       "A": "A – Normtabelle oder Metaanalyse",
@@ -1162,7 +1188,8 @@
     "run": "Test durchführen",
     "history": "Verlauf",
     "seeResult": "Auswertung öffnen",
-    "knownGap": "Bekannte Lücke"
+    "knownGap": "Bekannte Lücke",
+    "nAtLeast": "mindestens {{n}} Personen"
   },
   "evidence": {
     "title": "Methodenbeleg",
@@ -1740,7 +1767,6 @@
       "pr_beyond_noise": "Die neue Bestleistung liegt ausserhalb deiner Messschwankung.",
       "pr_within_noise": "Die neue Bestleistung liegt noch innerhalb deiner Messschwankung.",
       "two_declines_beyond_noise": "Die beiden jüngsten Messungen liegen weiter unter deinem früheren Niveau, als deine Messschwankung erklärt.",
-      "week_above_own_level_atLeast": "Diese Woche liegt mindestens {{pct}} % über deiner üblichen Woche.",
       "week_above_own_level": "Diese Woche liegt {{pct}} % über deiner üblichen Woche.",
       "load_and_markers": "Hohe Woche und zugleich {{markers}} Erholungsmarker ausserhalb deiner Bandbreite.",
       "several_days_below": "{{days}} der letzten {{of}} Tage mit Wert unter deiner eigenen Bandbreite.",
@@ -1753,7 +1779,8 @@
       "sessions_below_band": "Mindestens zwei Einheiten mit Angabe lagen unter der unteren Grenze.",
       "gi_repeated": "Mindestens zwei Einheiten mit Beschwerden 2 oder 3 von 3.",
       "two_weeks_below_band": "Zwei Wochen in Folge unter dem Band.",
-      "two_weeks_above_band": "Zwei Wochen in Folge über dem Band."
+      "two_weeks_above_band": "Zwei Wochen in Folge über dem Band.",
+      "week_above_own_level_atLeast": "Diese Woche liegt mindestens {{pct}} % über deiner üblichen Woche."
     },
     "rule": {
       "version": "Regel {{rule}}, Fassung {{version}}",
@@ -1791,13 +1818,13 @@
       },
       "load_spike_review": {
         "title": "Belastung deutlich über deinem Niveau",
-        "body_atLeast": "Diese Woche mindestens {{load}} AU, üblich sind etwa {{typical}} AU. Beschreibend, keine Aussage über Risiko. Gilt, wenn in den Vorwochen keine Einheit fehlt.",
-        "body": "Diese Woche {{load}} AU, üblich sind etwa {{typical}} AU. Beschreibend, keine Aussage über Risiko. Gilt, wenn in den Vorwochen keine Einheit fehlt."
+        "body": "Diese Woche {{load}} AU, üblich sind etwa {{typical}} AU. Beschreibend, keine Aussage über Risiko. Gilt, wenn in den Vorwochen keine Einheit fehlt.",
+        "body_atLeast": "Diese Woche mindestens {{load}} AU, üblich sind etwa {{typical}} AU. Beschreibend, keine Aussage über Risiko. Gilt, wenn in den Vorwochen keine Einheit fehlt."
       },
       "load_plus_recovery": {
         "title": "Hohe Woche, Erholung auffällig",
-        "body_atLeast": "Belastung mindestens {{pct}} % über üblich und {{markers}} Erholungsmarker ausserhalb deiner Bandbreite. Ein Anlass für ein Gespräch, keine Diagnose. Gilt, wenn in den Vorwochen keine Einheit fehlt.",
-        "body": "Belastung {{pct}} % über üblich und {{markers}} Erholungsmarker ausserhalb deiner Bandbreite. Ein Anlass für ein Gespräch, keine Diagnose. Gilt, wenn in den Vorwochen keine Einheit fehlt."
+        "body": "Belastung {{pct}} % über üblich und {{markers}} Erholungsmarker ausserhalb deiner Bandbreite. Ein Anlass für ein Gespräch, keine Diagnose. Gilt, wenn in den Vorwochen keine Einheit fehlt.",
+        "body_atLeast": "Belastung mindestens {{pct}} % über üblich und {{markers}} Erholungsmarker ausserhalb deiner Bandbreite. Ein Anlass für ein Gespräch, keine Diagnose. Gilt, wenn in den Vorwochen keine Einheit fehlt."
       },
       "sleep_deviation": {
         "title": "Weniger Schlaf als üblich",
@@ -1924,13 +1951,6 @@
     "sleepRuleMinor": "KYDON-Regel, nicht wissenschaftlich geprüft: Für diese eine Nacht gilt unter 8 h (bis 12 Jahre unter 9 h) als «ungünstig». Die Stundengrenzen nutzt die US-Behörde CDC für den üblichen Schlaf."
   },
   "load": {
-    "gaps": "In {{weeks}} der letzten 4 Wochen fehlen Angaben (fehlende Tage: {{days}}; zuletzt {{list}}). Ein Ruhetag ist ein Eintrag ohne Einheit mit mindestens einer Angabe; du kannst ihn im Tagebuch nachtragen. Tage vor deiner ersten Einheit und Tage mit Training oder Aktivität ohne Einheit gelten als unbekannt. Gab es an einem Tag Training oder Aktivität, trag die Einheit ein.",
-    "gapsShort": "In {{weeks}} von 4 Wochen fehlen Angaben",
-    "spikeUnchecked": "Eine hohe Woche ist deshalb nicht ausgeschlossen.",
-    "restDays": "Als Ruhetag gezählt (letzte {{weeks}} Wochen): {{list}}",
-    "restCount": "Ruhetage eingerechnet: {{n}}",
-    "limits": "Einschränkungen",
-    "evenLoad": "Die Tage streuen um weniger als 5 % ihres Mittels oder haben keine Last; dann gibt es keine Monotonie (Regel von KYDON).",
     "eyebrow": "Belastung",
     "title": "Trainingslast und Ermüdungsresistenz",
     "intro": "Die Last aus deinem Tagebuch (Dauer × Anstrengung) über Tage und Wochen, darunter, wie viel Leistung dir unter Ermüdung bleibt. Alles gegen dich selbst, nicht gegen andere.",
@@ -1957,12 +1977,19 @@
       "change": "Zur Vorwoche",
       "monotony": "Monotonie",
       "strain": "Strain",
-      "spikeCondition": "Gilt, wenn in den Vorwochen keine Einheit fehlt.",
-      "spikeAtLeast": "Diese Woche liegt mindestens {{pct}} % über deiner üblichen Woche (nur die eingetragenen Tage gezählt) — mehr als die {{threshold}} %, ab denen KYDON darauf hinweist. Ein Anlass hinzuschauen, keine Aussage über Risiko.",
       "spike": "Diese Woche liegt {{pct}} % über deiner üblichen Woche — mehr als die {{threshold}} %, ab denen KYDON darauf hinweist. Ein Anlass hinzuschauen, keine Aussage über Risiko.",
       "vsTypical": "Gegen deine übliche Woche: {{pct}} %.",
-      "method": "Monotonie = Mittel der Tageslasten / deren Streuung (nur wenn alle sieben Tage bekannt sind; unter 5 % Streuung kein Wert, Regel von KYDON); Strain = Wochenlast × Monotonie. Die Hinweisschwelle von 30 % ist eine Festlegung von KYDON, kein Grenzwert aus der Literatur."
-    }
+      "method": "Monotonie = Mittel der Tageslasten / deren Streuung (nur wenn alle sieben Tage bekannt sind; unter 5 % Streuung kein Wert, Regel von KYDON); Strain = Wochenlast × Monotonie. Die Hinweisschwelle von 30 % ist eine Festlegung von KYDON, kein Grenzwert aus der Literatur.",
+      "spikeCondition": "Gilt, wenn in den Vorwochen keine Einheit fehlt.",
+      "spikeAtLeast": "Diese Woche liegt mindestens {{pct}} % über deiner üblichen Woche (nur die eingetragenen Tage gezählt) — mehr als die {{threshold}} %, ab denen KYDON darauf hinweist. Ein Anlass hinzuschauen, keine Aussage über Risiko."
+    },
+    "gaps": "In {{weeks}} der letzten 4 Wochen fehlen Angaben (fehlende Tage: {{days}}; zuletzt {{list}}). Ein Ruhetag ist ein Eintrag ohne Einheit mit mindestens einer Angabe; du kannst ihn im Tagebuch nachtragen. Tage vor deiner ersten Einheit und Tage mit Training oder Aktivität ohne Einheit gelten als unbekannt. Gab es an einem Tag Training oder Aktivität, trag die Einheit ein.",
+    "gapsShort": "In {{weeks}} von 4 Wochen fehlen Angaben",
+    "spikeUnchecked": "Eine hohe Woche ist deshalb nicht ausgeschlossen.",
+    "restDays": "Als Ruhetag gezählt (letzte {{weeks}} Wochen): {{list}}",
+    "restCount": "Ruhetage eingerechnet: {{n}}",
+    "limits": "Einschränkungen",
+    "evenLoad": "Die Tage streuen um weniger als 5 % ihres Mittels oder haben keine Last; dann gibt es keine Monotonie (Regel von KYDON)."
   },
   "durability": {
     "title": "Ermüdungsresistenz",
@@ -2083,14 +2110,14 @@
       "perHour": "{{value}} g/h",
       "below": "unter der Spanne",
       "sweat": "Schweissrate {{rate}} l/h, Masseverlust {{loss}} %",
-      "massLoss": "Masseverlust {{loss}} %",
       "lossAbove2": "über 2 % der Körpermasse",
       "gi": "Magen-Darm {{score}} von 3",
       "source": "Spannen nach Thomas et al. (2016) und Jeukendrup (2014); 90 g/h setzen Glukose-Fruktose-Gemische und Gewöhnung voraus. Schweissrate und die 2-%-Marke nach Sawka et al. (2007, ACSM). Urin und Atemwasser sind nicht abgezogen.",
       "feel": "Energie in der Einheit: {{score}} von 5",
       "gainOnly": "Massezunahme {{gain}} %",
       "gain": "Schweissrate {{rate}} l/h, Massezunahme {{gain}} %",
-      "gainWarning": "KYDON-Regel, nicht wissenschaftlich geprüft: Am {{day}} bist du in der Einheit schwerer geworden; trink nicht mehr als nötig. Bei Erbrechen, starkem Kopfschmerz oder Verwirrtheit wähle den Notruf."
+      "gainWarning": "KYDON-Regel, nicht wissenschaftlich geprüft: Am {{day}} bist du in der Einheit schwerer geworden; trink nicht mehr als nötig. Bei Erbrechen, starkem Kopfschmerz oder Verwirrtheit wähle den Notruf.",
+      "massLoss": "Masseverlust {{loss}} %"
     },
     "weight": {
       "title": "Gewichtsband",
@@ -7287,6 +7314,9 @@
     "note": "Verglichen wird nur mit deinen eigenen Messungen. Woher ein Unterschied kommt, sagt der Test nicht.",
     "open_past": "Unterschied {{difference}}. Ob das mehr ist als Tagesform, ist offen: Davor gab es zu wenige vergleichbare Messungen.",
     "reversed": "Im Mittel deiner früheren Messungen war es die andere Seite."
+  },
+  "lever": {
+    "noReference": "Gemessen, aber ohne passende Vergleichsgruppe:"
   },
   "formulaText": {
     "one_rm_kg": {

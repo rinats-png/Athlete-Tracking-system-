@@ -5,24 +5,25 @@ import { Activity, Bell, CalendarDays, ListOrdered } from 'lucide-react'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { Row, RowGroup, RowThumb } from '@/components/ui/Row'
-import { TrendChart } from '@/components/charts/TrendChart'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
-import { Thumb } from '@/components/ui/PhotoCard'
-import { testThumbImage } from '@/data/testImages'
+import { ChangePill } from '@/components/charts/ChangePill'
+import { DeepChart } from '@/components/charts/DeepChart'
+import { scatterLine } from '@/features/shared/scatterLine'
+import { scatterOf } from '@/domain/scatter'
 import { ExcludedNote } from '@/features/shared/ExcludedNote'
 import { useLocale } from '@/features/shared/useLocale'
 import { PlanRetest } from './PlanRetest'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { getTest } from '@/data/testCatalog'
 import { journey } from '@/domain/journey'
-import { comparableDevice, comparableResults, judgeAgainst } from '@/domain/change'
+import { changeReport, comparableDevice, comparableResults, judgeAgainst } from '@/domain/change'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
 import { DirectionNote } from '@/features/shared/DirectionNote'
 import { sameDevice } from '@/domain/reactionTime'
 import { PerformanceJourney } from '@/components/signature/PerformanceJourney'
-import { formatDate, formatMeasurement } from '@/lib/format'
-import { formatChange, formatDifference, formatLimit } from '@/lib/resultView'
+import { chartScale, formatDate, formatMeasurement } from '@/lib/format'
+import { formatChange, formatDifference, formatLimit, isFineDistance } from '@/lib/resultView'
 import { cn } from '@/lib/utils'
 import { pick } from '@/i18n/pick'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
@@ -86,14 +87,23 @@ export function HistoryHome() {
 
   const first = points[0] ?? null
   const last = points[points.length - 1] ?? null
+  const latestShown = shown[shown.length - 1] ?? null
   // Erste gegen letzte Messung im Zeitraum, geurteilt nach der einen Regel aus change.ts.
-  const judged = shown.length >= 2 ? judgeAgainst(data.results, shown[shown.length - 1], [shown[0]]) : null
-  const change = judged && test ? formatChange(test.slug, judged, locale) : null
+  // Nur die eigene Schwankung: ein Literaturwert gilt allein am einzelnen Ergebnis.
+  const judged = shown.length >= 2 ? judgeAgainst(data.results, latestShown!, [shown[0]]) : null
+  // Schwankung: dieselbe Quelle wie das Urteil über die jüngste Messung.
+  const latestVerdict = latestShown ? changeReport(data.results, latestShown).verdict : null
+  const scatter = scatterOf(data.results, latestShown)
+  // Die Achse steht in derselben Einheit wie der Wert darüber (Zollsystem).
+  const scale = test ? chartScale(test.primaryUnit, data.profile.unitSystem, last?.value ?? 0, isFineDistance(test.slug)) : { factor: 1, unit: '' }
+  // Farbe nur, wenn auch die belastbare Einordnung der jüngsten Messung ein Urteil hat.
+  const coloured = shown.length >= 2 && (latestVerdict === 'better' || latestVerdict === 'worse' || latestVerdict === 'within_noise')
+  const change = judged && test ? formatChange(test.slug, judged, locale, { units: data.profile.unitSystem }) : null
   const improved =
     judged == null ? null : judged.verdict === 'better' ? 'improved' : judged.verdict === 'worse' ? 'declined' : judged.verdict === 'within_noise' ? 'withinNoise' : 'noVerdict'
   const fmt = (v: number) => {
     if (!test) return String(v)
-    const m = formatMeasurement(v, test.primaryUnit, locale, data.profile.unitSystem)
+    const m = formatMeasurement(v, test.primaryUnit, locale, data.profile.unitSystem, isFineDistance(test.slug))
     return `${m.value}${m.unit ? ` ${m.unit}` : ''}`
   }
 
@@ -101,78 +111,69 @@ export function HistoryHome() {
     <>
       <ScreenHeader eyebrow={t('historyHome.eyebrow')} title={t('historyHome.title')} intro={t('historyHome.intro')} />
 
-      {/* Die gemessenen Tests als Bildreihe: antippen wählt die Kurve. */}
       {measured.length > 1 && (
-        <div className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label={t('historyHome.chooseTest')} data-testid="history-thumbs">
-          {measured.slice(0, 12).map((m) => (
-            <button
-              key={m.slug}
-              type="button"
-              aria-pressed={m.slug === activeSlug}
-              onClick={() => setSelected(m.slug)}
-              className={cn('flex min-h-11 w-20 shrink-0 flex-col items-center gap-1 rounded-[var(--radius-md)] border p-1.5 text-center text-[11px] leading-tight', m.slug === activeSlug ? 'border-glass-border bg-glass-strong text-ink shadow-[inset_0_1px_0_var(--glass-edge)]' : 'border-transparent text-ink-secondary')}
-            >
-              <Thumb src={testThumbImage(m.slug)} className="size-14" />
-              <span className="line-clamp-2">{pick(m.name, locale)}</span>
-            </button>
-          ))}
-        </div>
+        <label className="mb-3 block">
+          <span className="sr-only">{t('historyHome.chooseTest')}</span>
+          <select
+            aria-label={t('historyHome.chooseTest')}
+            value={activeSlug ?? ''}
+            onChange={(e) => setSelected(e.target.value)}
+            className="h-12 w-full rounded-pill border border-line bg-surface px-4 text-[16px] font-semibold sm:w-auto sm:min-w-[320px]"
+          >
+            {measured.map((m) => (
+              <option key={m.slug} value={m.slug}>
+                {pick(m.name, locale)}
+              </option>
+            ))}
+          </select>
+        </label>
       )}
 
-      <Panel float className="k-glass" data-testid="history-trend">
-        <PanelHeader
-          // Lange Testnamen: die Auswahl rückt darunter, statt den Titel zu zerdrücken.
-          className="flex-wrap"
-          title={pick(test?.name, locale) ?? ''}
-          subtitle={test?.primaryUnit}
-          action={
-            measured.length > 1 ? (
-              <select
-                aria-label={t('historyHome.chooseTest')}
-                value={activeSlug ?? ''}
-                onChange={(e) => setSelected(e.target.value)}
-                className="h-11 max-w-[200px] rounded-[var(--radius-sm)] border border-line bg-surface-sunken px-2 text-[16px]"
-              >
-                {measured.map((m) => (
-                  <option key={m.slug} value={m.slug}>
-                    {pick(m.name, locale)}
-                  </option>
-                ))}
-              </select>
-            ) : undefined
-          }
+      <div tabIndex={0} className="mb-3 overflow-x-auto">
+        <SegmentedControl<Range>
+          label={t('historyHome.range.all')}
+          value={range}
+          onChange={setRange}
+          className="[&>button]:px-2 [&>button]:text-[13px]"
+          options={RANGES.map((key) => ({ value: key, label: t(`historyHome.range.${key}`) }))}
         />
-        <div tabIndex={0} className="overflow-x-auto px-4 pt-3">
-          <SegmentedControl<Range>
-            label={t('historyHome.range.all')}
-            value={range}
-            onChange={setRange}
-            options={RANGES.map((key) => ({ value: key, label: t(`historyHome.range.${key}`) }))}
-          />
-        </div>
-        {points.length === 0 ? (
-          <p className="px-4 py-6 text-[13px] text-ink-secondary">{t('historyHome.noneInRange')}</p>
-        ) : (
-          <>
-            {/* Leitwert und Zeitraum wie im Analyse-Muster der Vorlage: die
-                Veränderung im gewählten Zeitraum; grün nur, wenn sie über dem
-                eigenen Messfehler liegt (Regel 7). */}
-            <div className="px-4 pt-4">
-              <p className="text-[14px] text-ink-secondary">{change ? t('historyHome.change') : t('historyHome.latest')}</p>
-              <p className={cn('readout mt-0.5 text-[34px] leading-none font-semibold tracking-[-0.02em] text-ink', improved === 'improved' && 'text-delta-up', improved === 'declined' && 'text-delta-down')}>
-                {change ?? (last ? fmt(last.value) : '—')}
-              </p>
-              <p className="mt-1 text-[13px] text-ink-muted">{change && `${t('change.firstToLast')} · `}{t(`historyHome.range.${range}`)}</p>
-              {test && <DirectionNote slug={test.slug} />}
-              {last && <OutdatedMark result={last} className="mt-1" />}
-            </div>
-            {test && (
-              // Die Kurve trägt die Datenfarbe (Reihe 1), nicht die Aktionsfarbe.
-              <div className="px-2 py-3" style={{ ['--accent' as string]: 'var(--series-1)' }}>
-                <TrendChart points={points} unit={test.primaryUnit} locale={locale} label={pick(test.name, locale)} height={220} showFit />
+      </div>
+
+      <div className="space-y-3" data-testid="history-trend">
+        {/* Wertkarte: die jüngste Messung im Zeitraum mit ihrer Kurve. */}
+        <div className="deep-card min-w-0 p-5">
+          <h2 className="eyebrow">{pick(test?.name, locale) ?? ''}</h2>
+          {points.length === 0 ? (
+            <p className="mt-3 text-[14px] text-[var(--k-deep-soft)]">{t('historyHome.noneInRange')}</p>
+          ) : (
+            <>
+              <div className="mt-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                <span className="font-display text-[clamp(34px,12vw,46px)] leading-none font-bold tracking-[-0.03em] tabular-nums">{fmt(last!.value).replace(/\u00a0/g, ' ')}</span>
+                {judged && test && (
+                  <ChangePill slug={test.slug} diff={judged.difference} near={first!.value} locale={locale} units={data.profile.unitSystem} reference={t('result.refFirst')} />
+                )}
               </div>
-            )}
-            <dl className="grid grid-cols-2 gap-x-4 gap-y-2 border-t border-line px-4 py-3 text-[13px] sm:grid-cols-4">
+              {last && <OutdatedMark result={last} className="mt-1 text-[var(--k-deep-soft)]" />}
+              {test && <DeepChart points={points.map((p) => ({ ...p, value: p.value * scale.factor }))} unit={scale.unit} locale={locale} label={pick(test.name, locale)} height={200} showFit errorPercent={scatter.percent} errorAbsolute={scatter.absolute == null ? null : scatter.absolute * scale.factor} />}
+              <p className="mt-2 text-[12px] leading-snug text-[var(--k-deep-soft)]">
+                {test && !(scale.unit === 's' && points.some((p) => p.value >= 60)) && scale.unit && `${scale.unit} · `}
+                {test && `${t(`testDetail.${test.direction}`)} · `}
+                {scatterLine(t, locale, scatter, latestShown, data.profile.unitSystem)}
+              </p>
+            </>
+          )}
+        </div>
+        {points.length > 0 && (
+          <Panel className="p-[18px]">
+            {/* Veränderung im gewählten Zeitraum; grün nur, wenn sie über dem
+                eigenen Messfehler liegt (Regel 7). */}
+            <p className="text-[14px] text-ink-secondary">{change ? t('historyHome.change') : t('historyHome.latest')}</p>
+            <p className={cn('readout mt-0.5 text-[34px] leading-none font-semibold tracking-[-0.02em] break-words text-ink', coloured && improved === 'improved' && 'text-delta-up', coloured && improved === 'declined' && 'text-delta-down')}>
+              {(change ?? (last ? fmt(last.value) : '—')).replace(/\u00a0/g, ' ')}
+            </p>
+            <p className="mt-1 text-[13px] text-ink-muted">{change && `${t('change.firstToLast')} · `}{t(`historyHome.range.${range}`)}</p>
+            {test && <DirectionNote slug={test.slug} />}
+            <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-line pt-3 text-[13px] sm:grid-cols-4 [&>div]:min-w-0 [&>div]:[overflow-wrap:anywhere]">
               <div>
                 <dt className="label-tag">{t('historyHome.first')}</dt>
                 <dd className="readout mt-0.5">{first ? fmt(first.value) : '—'}</dd>
@@ -192,25 +193,25 @@ export function HistoryHome() {
               </div>
               <div>
                 <dt className="label-tag">{t('historyHome.development')}</dt>
-                <dd className={cn('mt-0.5 font-semibold', improved === 'improved' && 'text-delta-up', improved === 'declined' && 'text-delta-down')} data-testid="history-verdict" data-verdict={improved ?? 'insufficient'}>
+                <dd className={cn('mt-0.5 font-semibold', coloured && improved === 'improved' && 'text-delta-up', coloured && improved === 'declined' && 'text-delta-down')} data-testid="history-verdict" data-verdict={improved ?? 'insufficient'}>
                   {improved ? t(`historyHome.${improved}`) : t('historyHome.insufficient')}
                 </dd>
                 {improved && (
                   <dd className="text-[11px] text-ink-muted" data-testid="history-error">
-                    {judged?.detectable == null || !test ? t(judged?.reason === 'too_few' ? 'historyHome.errorUnknown' : 'historyHome.noBasis') : t('historyHome.errorBasis', { limit: formatLimit(test.slug, judged, locale) })}
+                    {judged?.detectable == null || !test ? t(judged?.reason === 'too_few' ? 'historyHome.errorUnknown' : 'historyHome.noBasis') : t('historyHome.errorBasis', { limit: formatLimit(test.slug, judged, locale, data.profile.unitSystem) })}
                   </dd>
                 )}
               </div>
             </dl>
-            <ExcludedNote results={onDevice} comparable={comparable} className="border-t border-line px-4 py-2 text-[11px] text-ink-muted" />
+            <ExcludedNote results={onDevice} comparable={comparable} className="mt-3 border-t border-line pt-2 text-[12px] text-ink-muted" />
             {device && (
-              <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted" data-testid="history-device">
+              <p className="mt-3 border-t border-line pt-2 text-[12px] text-ink-muted" data-testid="history-device">
                 {t('historyHome.deviceOnly', { device })}
               </p>
             )}
-          </>
+          </Panel>
         )}
-      </Panel>
+      </div>
 
       {/* Die jüngste Messung im Einzelnen: jeder Vergleich, umschaltbar. Die Kurve steht schon darüber. */}
       {comparable.length > 0 && (
@@ -232,7 +233,7 @@ export function HistoryHome() {
         </Panel>
       )}
 
-      <RowGroup className="mt-4">
+      <RowGroup className="mt-4 hyphens-auto [overflow-wrap:anywhere]">
         <Row to="/verlauf/werte" lead={<RowThumb><ListOrdered aria-hidden /></RowThumb>} title={t('historyHome.values')} sub={t('historyHome.valuesHint')} />
         <Row to="/verlauf/kalender" lead={<RowThumb><CalendarDays aria-hidden /></RowThumb>} title={t('historyHome.calendar')} sub={t('historyHome.calendarHint')} />
         <Row to="/verlauf/erinnerungen" lead={<RowThumb><Bell aria-hidden /></RowThumb>} title={t('historyHome.reminders')} sub={t('historyHome.remindersHint')} />
