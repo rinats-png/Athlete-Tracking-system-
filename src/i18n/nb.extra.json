@@ -270,7 +270,9 @@
     "unsavedState": "Ikke lagret",
     "notSaved": "Ikke lagret: lagringsplassen på enheten er full. Inntastingen blir stående, lagre på nytt.",
     "valueExists": "Det finnes nå en verdi: {{value}}",
-    "saveAgain": "Lagre som en ekstra verdi"
+    "saveAgain": "Lagre som en ekstra verdi",
+    "deleteConfirm": "Slette testdagen? Målingene blir hos utøverne.",
+    "deleteLoses": "Inntastinger som ikke er lagret, går tapt: {{values}}"
   },
   "consent": {
     "title": "Samtykke",
@@ -532,7 +534,8 @@
     "forRounds_one": "for {{count}} runde",
     "forRounds_other": "for {{count}} runder",
     "againDay_one": "{{count}} person har allerede en verdi denne dagen. Lagre som en ekstra verdi",
-    "againDay_other": "{{count}} personer har allerede en verdi denne dagen. Lagre som ekstra verdier"
+    "againDay_other": "{{count}} personer har allerede en verdi denne dagen. Lagre som ekstra verdier",
+    "typedValue": "Tastet inn: {{value}}"
   },
   "coachDash": {
     "intro": "Én rad per utøver, sortert etter hvem som trenger oppmerksomhet. Listen skal styre arbeidet, ikke alfabetet.",

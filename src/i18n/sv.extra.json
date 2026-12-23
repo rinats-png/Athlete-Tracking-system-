@@ -270,7 +270,9 @@
     "unsavedState": "Inte sparat",
     "notSaved": "Inte sparat: enhetens lagring är full. Inmatningen står kvar, spara igen.",
     "valueExists": "Det finns nu ett värde: {{value}}",
-    "saveAgain": "Spara som ett extra värde"
+    "saveAgain": "Spara som ett extra värde",
+    "deleteConfirm": "Ta bort testdagen? Mätvärdena finns kvar hos idrottarna.",
+    "deleteLoses": "Inmatningar som inte har sparats går förlorade: {{values}}"
   },
   "consent": {
     "title": "Samtycke",
@@ -532,7 +534,8 @@
     "forRounds_one": "för {{count}} rond",
     "forRounds_other": "för {{count}} ronder",
     "againDay_one": "{{count}} person har redan ett värde den här dagen. Spara som ett extra värde",
-    "againDay_other": "{{count}} personer har redan ett värde den här dagen. Spara som extra värden"
+    "againDay_other": "{{count}} personer har redan ett värde den här dagen. Spara som extra värden",
+    "typedValue": "Inskrivet: {{value}}"
   },
   "coachDash": {
     "intro": "En rad per atlet, sorterad efter vem som behöver uppmärksamhet. Listan ska styra arbetet, inte alfabetet.",

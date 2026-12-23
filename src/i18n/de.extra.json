@@ -270,7 +270,9 @@
     "unsavedState": "Nicht gesichert",
     "notSaved": "Nicht gesichert: Der Gerätespeicher ist voll. Die Eingabe bleibt stehen, bitte erneut speichern.",
     "valueExists": "Inzwischen liegt ein Wert vor: {{value}}",
-    "saveAgain": "Als weiteren Wert speichern"
+    "saveAgain": "Als weiteren Wert speichern",
+    "deleteConfirm": "Testtag löschen? Die Messwerte bleiben bei den Athleten.",
+    "deleteLoses": "Nicht gespeicherte Eingaben gehen verloren: {{values}}"
   },
   "consent": {
     "title": "Einwilligung",
@@ -532,7 +534,8 @@
     "forRounds_one": "für {{count}} Runde",
     "forRounds_other": "für {{count}} Runden",
     "againDay_one": "{{count}} Person hat an diesem Tag schon einen Wert. Als weiteren Wert speichern",
-    "againDay_other": "{{count}} Personen haben an diesem Tag schon einen Wert. Als weitere Werte speichern"
+    "againDay_other": "{{count}} Personen haben an diesem Tag schon einen Wert. Als weitere Werte speichern",
+    "typedValue": "Eingetippt: {{value}}"
   },
   "coachDash": {
     "intro": "Eine Zeile je Athlet, sortiert nach Aufmerksamkeitsbedarf. Die Liste soll die Arbeit vorgeben, nicht das Alphabet.",

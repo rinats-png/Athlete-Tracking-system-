@@ -1,7 +1,7 @@
 import { PersonName } from './PersonName'
 import { useAthleteNames } from './useAthleteNames'
 import { teamRoster } from '@/domain/athleteName'
-import { memo, useCallback, useMemo, useState } from 'react'
+import { memo, useCallback, useMemo, useState, useRef } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Check } from 'lucide-react'
@@ -39,6 +39,7 @@ import { StationProgress } from './StationProgress'
 import { SyncParams } from './SyncParams'
 import { NumberHint } from './NumberHint'
 import { formatResultValue } from '@/lib/resultView'
+import type { StoredResult } from '@/lib/store/localStore'
 import { useStationSave } from './useStationSave'
 import { useSportName } from './RosterFilter'
 import { formatDate } from '@/lib/format'
@@ -112,10 +113,15 @@ export function GroupTestScreen() {
   }, [athletes, dayPlan])
   const nameOf = useAthleteNames()
   const filter = useRosterFilter(active, nameOf)
+  /** Seit dem Öffnen hier Getipptes (Schlüssel und Eintrag): nur das wandert zum anderen Testtag. */
+  const typedRef = useRef(new Set<string>())
   const setEntry = useCallback(
     (id: string, value: number | null) => {
       // Ein geleertes Feld verwirft auch den nicht gesicherten Wert.
-      if (value == null) discardUnsaved(id.split('|')[0], slug, day)
+      if (value == null) {
+        discardUnsaved(id.split('|')[0], slug, day)
+        typedRef.current.delete(`${draftKey} ${id}`)
+      } else typedRef.current.add(`${draftKey} ${id}`)
       setDraft((current) => {
         const values = { ...(current.key === draftKey ? current.values : readDraft(draftKey)), [id]: value }
         writeDraft(draftKey, values)
@@ -206,8 +212,8 @@ export function GroupTestScreen() {
   }
 
   /**
-   * Anderer Testtag desselben Datums: nur wer in beiden steht, nimmt den
-   * angefangenen Wert mit, und nur, wo dort noch keiner steht. Was der
+   * Anderer Testtag desselben Datums: mitgenommen wird nur, was hier getippt
+   * wurde, nur bei Personen beider Tage und nur, wo dort noch keiner steht. Was der
    * Zieltag hat (Werte, Verfahren, Variante), bleibt.
    */
   const carryToTestDay = (id: string) => {
@@ -217,12 +223,16 @@ export function GroupTestScreen() {
     const there = dayPlans.find((p) => p.id === id)?.athleteIds ?? []
     const target = readDraft(next)
     const taken = new Set(Object.keys(target).map(person))
-    const moving = Object.entries(entries).filter(([key, v]) => v != null && there.includes(person(key)) && dayPlan?.athleteIds.includes(person(key)) && !taken.has(person(key)))
+    const moving = Object.entries(entries).filter(([key, v]) => v != null && typedRef.current.has(`${draftKey} ${key}`) && there.includes(person(key)) && dayPlan?.athleteIds.includes(person(key)) && !taken.has(person(key)))
     const stored = readMeta(next)
     const unset = stored.method == null && Object.keys(stored.variant).length === 0 && Object.keys(target).length === 0
     const meta = unset && moving.length > 0 ? { method, variant } : stored
     if (meta !== stored) writeMeta(next, meta)
     const merged = { ...target, ...Object.fromEntries(moving) }
+    for (const [key] of moving) {
+      typedRef.current.delete(`${draftKey} ${key}`)
+      typedRef.current.add(`${next} ${key}`)
+    }
     writeDraft(next, merged)
     writeDraft(draftKey, Object.fromEntries(Object.entries(entries).filter(([key]) => !moving.some(([m]) => m === key))))
     setDraft({ key: next, values: merged })
@@ -501,6 +511,7 @@ const EntryRow = memo(function EntryRow({
   const { t } = useTranslation()
   const navigate = useNavigate()
   const { switchAthlete } = useAppData()
+  const locale = useLocale()
   if (locked) {
     return (
       <li className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2" data-testid={`group-locked-${id}`}>
@@ -569,6 +580,9 @@ const EntryRow = memo(function EntryRow({
         <PersonName name={name} />
  {skipped && <span className="block text-[11px] text-ink-muted">{t('testDay.skippedState')}</span>}
         {measured && <span className="block text-[12px] font-normal text-ink-secondary">{t('group.measuredValue', { value: measured })}</span>}
+        {measured && value != null && !measured.split(' · ').includes(formatResultValue({ testSlug: test.slug, score: value } as StoredResult, locale)) && (
+          <span className="block text-[12px] font-normal">{t('group.typedValue', { value: formatResultValue({ testSlug: test.slug, score: value } as StoredResult, locale) })}</span>
+        )}
       </span>
       <div className="group/row min-w-0 flex-1 basis-[8rem] [&_label]:sr-only [&_label+div]:mt-0 [&_label+div]:rounded-[14px]">
         <NumberField

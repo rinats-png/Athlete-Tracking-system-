@@ -270,7 +270,9 @@
     "unsavedState": "Ikke gemt",
     "notSaved": "Ikke gemt: enhedens lager er fuldt. Indtastningen bliver stående, gem igen.",
     "valueExists": "Der findes nu en værdi: {{value}}",
-    "saveAgain": "Gem som ekstra værdi"
+    "saveAgain": "Gem som ekstra værdi",
+    "deleteConfirm": "Slet testdagen? Målingerne bliver hos atleterne.",
+    "deleteLoses": "Indtastninger, der ikke er gemt, går tabt: {{values}}"
   },
   "consent": {
     "title": "Samtykke",
@@ -532,7 +534,8 @@
     "forRounds_one": "for {{count}} runde",
     "forRounds_other": "for {{count}} runder",
     "againDay_one": "{{count}} person har allerede en værdi denne dag. Gem som ekstra værdi",
-    "againDay_other": "{{count}} personer har allerede en værdi denne dag. Gem som ekstra værdier"
+    "againDay_other": "{{count}} personer har allerede en værdi denne dag. Gem som ekstra værdier",
+    "typedValue": "Indtastet: {{value}}"
   },
   "coachDash": {
     "intro": "Én række pr. atlet, sorteret efter hvem der kræver opmærksomhed. Listen skal sætte arbejdet, ikke alfabetet.",

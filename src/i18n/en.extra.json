@@ -270,7 +270,9 @@
     "unsavedState": "Not saved",
     "notSaved": "Not saved: the device storage is full. Your entry stays here, please save again.",
     "valueExists": "A value now exists: {{value}}",
-    "saveAgain": "Save as an additional value"
+    "saveAgain": "Save as an additional value",
+    "deleteConfirm": "Delete this test day? The measurements stay with the athletes.",
+    "deleteLoses": "Unsaved entries will be lost: {{values}}"
   },
   "consent": {
     "title": "Consent",
@@ -532,7 +534,8 @@
     "forRounds_one": "for {{count}} round",
     "forRounds_other": "for {{count}} rounds",
     "againDay_one": "{{count}} person already has a value on this day. Save as an additional value",
-    "againDay_other": "{{count}} people already have a value on this day. Save as additional values"
+    "againDay_other": "{{count}} people already have a value on this day. Save as additional values",
+    "typedValue": "Typed: {{value}}"
   },
   "coachDash": {
     "intro": "One row per athlete, sorted by who needs attention. The list should set the work, not the alphabet.",

@@ -564,6 +564,14 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
    * aktive Athlet bleibt der dieses Tabs: eine Messung darf nicht bei der
    * Person landen, die gerade im anderen Tab ausgewählt ist.
    */
+  /** Kennt der gespeicherte Bestand ein Ergebnis, ist es nicht mehr ungesichert (anderes Fenster). */
+  const settleUnsaved = useCallback((stored: StoredData) => {
+    if (pendingRef.current.size === 0) return
+    let changed = false
+    for (const athlete of stored.athletes) for (const r of athlete.results) changed = pendingRef.current.delete(r.id) || changed
+    if (changed) setUnsavedResults(new Set(pendingRef.current.keys()))
+  }, [])
+
   const adoptExternal = useCallback((raw: string | null) => {
     lastRawRef.current = raw
     if (raw == null) {
@@ -590,7 +598,8 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
     const data = outcome.data.athletes.some((a) => a.id === activeId) ? { ...outcome.data, activeAthleteId: activeId } : outcome.data
     storeRef.current = data
     setStore(data)
-  }, [])
+    settleUnsaved(data)
+  }, [settleUnsaved])
 
   /**
    * Der Stand, auf dem ein Schreibvorgang aufbaut. Das `storage`-Ereignis
@@ -737,12 +746,13 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
 
   const pendingId = useCallback((key: string) => [...pendingRef.current].reverse().find(([, k]) => k === key)?.[0], [])
 
+
   const unsavedOf = useCallback(
     (athleteId: string, testSlug: string, day: string) =>
-      (storeRef.current.athletes.find((a) => a.id === athleteId)?.results ?? []).filter(
+      (latest().athletes.find((a) => a.id === athleteId)?.results ?? []).filter(
         (r) => pendingRef.current.has(r.id) && r.testSlug === testSlug && r.performedAt.slice(0, 10) === day,
       ),
-    [],
+    [latest],
   )
 
   const discardUnsaved = useCallback(

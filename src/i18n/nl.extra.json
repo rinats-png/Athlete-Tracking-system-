@@ -270,7 +270,9 @@
     "unsavedState": "Niet opgeslagen",
     "notSaved": "Niet opgeslagen: de opslag van het apparaat is vol. De invoer blijft staan, sla opnieuw op.",
     "valueExists": "Er is intussen al een waarde: {{value}}",
-    "saveAgain": "Als extra waarde opslaan"
+    "saveAgain": "Als extra waarde opslaan",
+    "deleteConfirm": "Deze testdag verwijderen? De metingen blijven bij de atleten.",
+    "deleteLoses": "Niet opgeslagen invoer gaat verloren: {{values}}"
   },
   "consent": {
     "title": "Toestemming",
@@ -532,7 +534,8 @@
     "forRounds_one": "voor {{count}} ronde",
     "forRounds_other": "voor {{count}} rondes",
     "againDay_one": "{{count}} persoon heeft op deze dag al een waarde. Als extra waarde opslaan",
-    "againDay_other": "{{count}} personen hebben op deze dag al een waarde. Als extra waarden opslaan"
+    "againDay_other": "{{count}} personen hebben op deze dag al een waarde. Als extra waarden opslaan",
+    "typedValue": "Ingevoerd: {{value}}"
   },
   "coachDash": {
     "intro": "Eén rij per atleet, gesorteerd op wie aandacht nodig heeft. De lijst moet het werk bepalen, niet het alfabet.",

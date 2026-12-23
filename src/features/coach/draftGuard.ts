@@ -17,13 +17,13 @@ export function useDraftGuard() {
   const { t } = useTranslation()
   const locale = useLocale()
   const { unsavedOf, discardUnsaved } = useAppData()
-  return (day: string, slugs: string[], athleteId: string, testDayId?: string | null, agreed = false): boolean => {
+  /** Was bei dieser Person angefangen oder nicht gesichert ist, je Test ein Text. */
+  const openInputs = (day: string, slugs: string[], athleteId: string, testDayId?: string | null, agreed = false): string[] => {
     const mine = (entry: string) => entry === athleteId || entry.startsWith(`${athleteId}|`)
-    const found = slugs.flatMap((slug) => {
-      const key = draftKeyFor(slug, day, testDayId)
+    return slugs.flatMap((slug) => {
       const test = getTest(slug)
       const pending = agreed ? [] : unsavedOf(athleteId, slug, day)
-      const drafted = Object.entries(readDraft(key)).flatMap(([entry, value]) => {
+      const drafted = Object.entries(readDraft(draftKeyFor(slug, day, testDayId))).flatMap(([entry, value]) => {
         if (value == null || !test || !mine(entry) || pending.some((r) => Object.values(r.values).includes(value))) return []
         const field = entry.split('|')[1]
         const unit = field ? (test.fields.find((f) => f.key === field)?.unit ?? '') : test.primaryUnit
@@ -32,12 +32,19 @@ export function useDraftGuard() {
       const texts = [...pending.map((r) => formatResultValue(r, locale)), ...drafted]
       return texts.length ? [`${pick(test!.shortName, locale)}: ${texts.join(', ')}`] : []
     })
-    if (found.length > 0 && !window.confirm(t('testDay.draftLoss', { values: found.join('; ') }))) return false
+  }
+  const drop = (day: string, slugs: string[], athleteId: string, testDayId?: string | null) => {
     for (const slug of slugs) {
       const key = draftKeyFor(slug, day, testDayId)
-      writeDraft(key, Object.fromEntries(Object.entries(readDraft(key)).filter(([entry]) => !mine(entry))))
+      writeDraft(key, Object.fromEntries(Object.entries(readDraft(key)).filter(([entry]) => entry !== athleteId && !entry.startsWith(`${athleteId}|`))))
       discardUnsaved(athleteId, slug, day)
     }
+  }
+  const confirm = (day: string, slugs: string[], athleteId: string, testDayId?: string | null, agreed = false): boolean => {
+    const found = openInputs(day, slugs, athleteId, testDayId, agreed)
+    if (found.length > 0 && !window.confirm(t('testDay.draftLoss', { values: found.join('; ') }))) return false
+    drop(day, slugs, athleteId, testDayId)
     return true
   }
+  return Object.assign(confirm, { openInputs, drop })
 }

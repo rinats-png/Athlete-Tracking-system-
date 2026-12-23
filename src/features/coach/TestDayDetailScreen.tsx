@@ -2,7 +2,7 @@ import { formatResultValue } from '@/lib/resultView'
 import { PersonName, PersonNames } from './PersonName'
 import { useAthleteNames } from './useAthleteNames'
 import { teamRoster } from '@/domain/athleteName'
-import { useMemo, useState, useSyncExternalStore } from 'react'
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, ArrowRight, Check, ChevronDown, Printer } from 'lucide-react'
@@ -112,6 +112,7 @@ export function TestDayDetailScreen() {
   const [holdUntil, setHoldUntil] = useState(0)
   const [shownOpen, setShownOpen] = useState('')
   const [saved, setSaved] = useState('')
+  const [, redraw] = useState(0)
   const navigate = useNavigate()
   const { switchAthlete } = useAppData()
   const wide = useWide()
@@ -129,6 +130,25 @@ export function TestDayDetailScreen() {
   // Messverfahren und Variante der gezeigten Station; der Schlüssel folgt erst nach dem Ausstieg unten.
   const known = plan?.stations.find((x) => x.slug === chosenStation)
   const [meta, setMeta] = useDraftMeta(draftKeyFor(known?.slug, day?.plannedOn, day?.id))
+
+  // Gleicht der Entwurf dem, was (inzwischen) gesichert ist, ist er erledigt. Nur
+  // bei geändertem Bestand geprüft, nie mitten im Tippen.
+  useEffect(() => {
+    const test = chosenStation ? getTest(chosenStation) : undefined
+    if (!day || !test) return
+    const key = draftKeyFor(test.slug, day.plannedOn, day.id)
+    for (const athlete of savedOnly(athletes, unsavedResults)) {
+      const value = readDraft(key)[athlete.id]
+      if (value == null || !athlete.results.some((r) => r.testSlug === test.slug && r.performedAt.slice(0, 10) === day.plannedOn && r.values[test.primaryMetric] === value)) continue
+      writeDraftEntry(key, athlete.id, null)
+      if (athlete.id === chosenPerson) {
+        setPerson(null)
+        setShownOpen('')
+      }
+      redraw((n) => n + 1)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [athletes, unsavedResults, chosenStation])
 
   if (role !== 'coach' || !day || !plan) {
     return (
@@ -180,6 +200,14 @@ export function TestDayDetailScreen() {
     setStation(slug)
     setPerson(null)
     setSaved('')
+  }
+
+  const removeDay = () => {
+    const found = day.athleteIds.flatMap((athleteId) => confirmDraftLoss.openInputs(day.plannedOn, day.testSlugs, athleteId, day.id).map((text) => `${nameOf(athleteId)} – ${text}`))
+    const question = [t('testDay.deleteConfirm'), ...(found.length ? [t('testDay.deleteLoses', { values: found.join('; ') })] : [])].join(' ')
+    if (!window.confirm(question)) return
+    for (const athleteId of day.athleteIds) confirmDraftLoss.drop(day.plannedOn, day.testSlugs, athleteId, day.id)
+    deleteTestDay(day.id)
   }
 
   const saveValue = (value: number) => {
@@ -545,7 +573,7 @@ export function TestDayDetailScreen() {
         )}
         <div className="mt-4 border-t border-line pt-3">
           <p className="text-[12px] text-ink-muted">{t('testDay.deleteHint')}</p>
-          <Button variant="ghost" size="sm" className="mt-1 -ml-4 min-w-11" onClick={() => deleteTestDay(day.id)}>
+          <Button variant="ghost" size="sm" className="mt-1 -ml-4 min-w-11" onClick={removeDay}>
             {t('testDay.delete')}
           </Button>
         </div>

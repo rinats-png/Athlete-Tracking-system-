@@ -270,7 +270,9 @@
     "unsavedState": "Non enregistré",
     "notSaved": "Non enregistré : la mémoire de l’appareil est pleine. La saisie reste en place, veuillez enregistrer à nouveau.",
     "valueExists": "Une valeur existe désormais : {{value}}",
-    "saveAgain": "Enregistrer comme valeur supplémentaire"
+    "saveAgain": "Enregistrer comme valeur supplémentaire",
+    "deleteConfirm": "Supprimer cette journée de test ? Les mesures restent chez les athlètes.",
+    "deleteLoses": "Les saisies non enregistrées seront perdues : {{values}}"
   },
   "consent": {
     "title": "Consentement",
@@ -532,7 +534,8 @@
     "forRounds_one": "pour {{count}} round",
     "forRounds_other": "pour {{count}} rounds",
     "againDay_one": "{{count}} personne a déjà une valeur à cette date. Enregistrer comme valeur supplémentaire",
-    "againDay_other": "{{count}} personnes ont déjà une valeur à cette date. Enregistrer comme valeurs supplémentaires"
+    "againDay_other": "{{count}} personnes ont déjà une valeur à cette date. Enregistrer comme valeurs supplémentaires",
+    "typedValue": "Saisi : {{value}}"
   },
   "coachDash": {
     "intro": "Une ligne par athlète, triée par qui demande de l'attention. C'est la liste qui doit organiser le travail, pas l'alphabet.",

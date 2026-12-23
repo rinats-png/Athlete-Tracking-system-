@@ -270,7 +270,9 @@
     "unsavedState": "Sin guardar",
     "notSaved": "Sin guardar: el almacenamiento del dispositivo está lleno. La entrada se mantiene; guarda de nuevo.",
     "valueExists": "Entretanto ya hay un valor: {{value}}",
-    "saveAgain": "Guardar como valor adicional"
+    "saveAgain": "Guardar como valor adicional",
+    "deleteConfirm": "¿Eliminar este día de test? Las mediciones se quedan con los atletas.",
+    "deleteLoses": "Se perderán las entradas sin guardar: {{values}}"
   },
   "consent": {
     "title": "Consentimiento",
@@ -532,7 +534,8 @@
     "forRounds_one": "para {{count}} ronda",
     "forRounds_other": "para {{count}} rondas",
     "againDay_one": "{{count}} persona ya tiene un valor en este día. Guardar como valor adicional",
-    "againDay_other": "{{count}} personas ya tienen un valor en este día. Guardar como valores adicionales"
+    "againDay_other": "{{count}} personas ya tienen un valor en este día. Guardar como valores adicionales",
+    "typedValue": "Introducido: {{value}}"
   },
   "coachDash": {
     "intro": "Una fila por atleta, ordenada por quién necesita atención. La lista debe marcar el trabajo, no el alfabeto.",
