@@ -7297,5 +7297,70 @@
       "formula": "Lutningen på linjen sträcka = CS · tid + D′ över minst två maximala löppass på vardera 2–15 min, det senaste per distans, högst 90 dagar före det senaste löppasset; i 3-minuterstestet: medelfarten de sista 30 s",
       "note": "Giltighet: skattningsfel mot löpbandet 0,14 m/s (Galbraith 2014), inte ett mätfel mellan testdagar. CS ligger i snitt omkring 8 % över MLSS (Nixon et al. 2021) och är inte detsamma. Löppass under 2 min eller över 15 min räknas inte, och inte heller lopp som bedöms som inte maximala. Från två löppass är det en uppskattning; skattningsfelet är inte beräknat. Ligger resultatet under 70 % av farten i det längsta löppasset finns inget värde (gräns satt av KYDON, preliminär). D′ är skärningspunkten för samma linje. Upprepbarhet enligt Galbraith: CV 0,4 % (10 löpare)."
     }
+  },
+  "profilBezug": {
+    "title": "Prestationsprofil",
+    "choose": "Referens",
+    "option": {
+      "population": "Jämförelse",
+      "development": "Utveckling",
+      "goal": "Mål",
+      "personal_best": "Bästa"
+    },
+    "against": {
+      "population": "Mot en dokumenterad jämförelsegrupp",
+      "personal_best": "Mot ditt eget personbästa",
+      "development": "Mot ditt eget utgångsvärde",
+      "goal": "Mot dina egna mål"
+    },
+    "noAxis": "Utan profilaxel",
+    "development": {
+      "basis": "Din senaste mätning mot din första jämförbara. Ett omdöme ges bara när förändringen är större än mätfelet. Ingen jämförelse med andra.",
+      "chart": "Nätdiagram: utveckling per axel mot utgångsvärdet. Värdena står i listan nedanför.",
+      "legend": "Inre: sämre (−) · mitten: inom mätfelet (=) eller blandat (±) · yttre: bättre (+). Streckat fält: inte mätt. Prickat: inget omdöme ännu.",
+      "signs": "+ bättre · − sämre · = inom mätfelet · ± blandat · ? inget omdöme ännu · — inte mätt",
+      "single": "En mätning: {{value}}. Utveckling syns från och med den andra jämförbara mätningen.",
+      "fromTo": "{{from}} → {{to}}",
+      "state": {
+        "better": "bättre",
+        "worse": "sämre",
+        "mixed": "blandat",
+        "within_noise": "inom mätfelet",
+        "open": "inget omdöme ännu",
+        "missing": "inte mätt"
+      }
+    },
+    "goal": {
+      "basis": "Hur långt du kommit från din första mätning mot målet du satt. Vid flera mål på en axel räknas det mest avlägsna.",
+      "chart": "Nätdiagram: andel av vägen till ditt eget mål per axel. Värdena står i listan nedanför.",
+      "legend": "Yttre ringen: målet nått · inre ringen: halvvägs. Streckat fält: inget mål. Prickat: mål utan andel.",
+      "none": "Du har inte satt något mål ännu. Det gör du på sidan för ett test.",
+      "percent": "{{percent}} % av vägen",
+      "noValue": "ingen andel ännu",
+      "noGoal": "inget mål",
+      "unmeasured": "Mål {{goal}} – inte mätt ännu.",
+      "line": "Nu {{current}} · mål {{goal}} · start {{start}}."
+    },
+    "focus": {
+      "title": "Det här kan du arbeta med",
+      "sub": "Utan jämförelse med andra",
+      "regression": "Tillbakagång större än mätfelet",
+      "regressionNone": "Ingen belagd tillbakagång.",
+      "goals": "Egna mål som återstår",
+      "goalsNone": "Inga mål återstår.",
+      "due": "Dags att testa igen",
+      "dueNone": "Inget behöver testas.",
+      "dueLine": "Senast {{date}}, intervall {{days}} dagar.",
+      "limits": "De tre listorna kan inte rangordnas mot varandra. De säger inte om en förmåga är svagare än en annan eller än andras.",
+      "all": "Allt om prestationen",
+      "more_one": "och {{count}} till",
+      "more_other": "och {{count}} till"
+    },
+    "group": {
+      "development": "Varje person mot sitt eget utgångsvärde. Kolumnerna jämför inte personerna med varandra.",
+      "goal": "Varje person mot sina egna mål, som andel av vägen. Målen är olika högt satta.",
+      "foot_development": "Tillbakagång",
+      "foot_goal": "Målet nått"
+    }
   }
 }

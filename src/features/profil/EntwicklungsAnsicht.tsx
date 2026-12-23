@@ -1,0 +1,82 @@
+import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
+import { axisLabel } from '@/data/profileAxes'
+import { getTest } from '@/data/testCatalog'
+import { axisDevelopment, developmentRows, type AxisDevelopment, type DevelopmentRow } from '@/domain/profilBezug'
+import { useLocale } from '@/features/shared/useLocale'
+import { pick } from '@/i18n/pick'
+import { formatDate, type UnitSystem } from '@/lib/format'
+import { formatChange, formatLimit, formatResultValue } from '@/lib/resultView'
+import { axisIdsFor } from '@/lib/scoring'
+import type { StoredResult } from '@/lib/store/localStore'
+import { BezugsNetz, type Spoke } from './BezugsNetz'
+
+/** Drei Ringe: innen schlechter, Mitte im Messfehler, aussen besser. Keine Prozentlänge: Prozente verschiedener Tests sind nicht vergleichbar. */
+const LEVEL: Record<AxisDevelopment, number | null> = { worse: 1 / 3, within_noise: 2 / 3, mixed: 2 / 3, better: 1, open: null, missing: null }
+const MARK: Record<AxisDevelopment, string | undefined> = { worse: '−', within_noise: '=', mixed: '±', better: '+', open: undefined, missing: undefined }
+
+/** Das Profil gegen den eigenen Ausgangswert. */
+export function EntwicklungsAnsicht({ results, disciplineId, units }: { results: StoredResult[]; disciplineId: string | null; units: UnitSystem }) {
+  const { t } = useTranslation()
+  const locale = useLocale()
+  const rows = developmentRows(results, disciplineId)
+  const axes = axisIdsFor(disciplineId).map((axisId) => ({ axisId, ...axisDevelopment(rows, axisId) }))
+  const rest = rows.filter((r) => r.axisIds.length === 0)
+  const spokes: Spoke[] = axes.map((a) => ({
+    id: a.axisId,
+    level: LEVEL[a.state],
+    mark: MARK[a.state],
+    kind: a.state === 'missing' ? 'missing' : a.state === 'open' ? 'open' : 'value',
+  }))
+
+  return (
+    <div data-testid="bezug-entwicklung">
+      <p className="px-4 pt-3 text-[13px] leading-relaxed text-ink-secondary" data-testid="bezug-basis">{t('profilBezug.development.basis')}</p>
+      <BezugsNetz spokes={spokes} rings={[1 / 3, 2 / 3, 1]} label={t('profilBezug.development.chart')} />
+      <p className="px-4 text-center text-[12px] text-ink-secondary">{t('profilBezug.development.legend')}</p>
+      <ol className="mt-2 px-4 pb-3">
+        {axes.map((a, i) => (
+          <li key={a.axisId} className="border-t border-line py-2" data-testid={`bezug-achse-${a.axisId}`}>
+            <p className="flex flex-wrap items-baseline justify-between gap-x-3 text-[14px]">
+              <span className="min-w-0 font-medium [overflow-wrap:anywhere]">{i + 1}. {axisLabel(a.axisId, t, locale)}</span>
+              <span className="text-ink-secondary">{t(`profilBezug.development.state.${a.state}`)}</span>
+            </p>
+            {a.rows.map((row) => <DevelopmentLine key={row.testSlug} row={row} units={units} />)}
+          </li>
+        ))}
+      </ol>
+      {rest.length > 0 && (
+        <div className="border-t border-line px-4 py-2">
+          <p className="label-tag">{t('profilBezug.noAxis')}</p>
+          {rest.map((row) => <DevelopmentLine key={row.testSlug} row={row} units={units} />)}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function DevelopmentLine({ row, units }: { row: DevelopmentRow; units: UnitSystem }) {
+  const { t } = useTranslation()
+  const locale = useLocale()
+  const name = pick(getTest(row.testSlug)?.name, locale) ?? row.testSlug
+  const value = (r: StoredResult) => `${formatResultValue(r, locale, units)} (${formatDate(r.performedAt, locale)})`
+  const judged = row.comparison?.judged
+  return (
+    <div className="mt-1 text-[12px] leading-relaxed text-ink-secondary" data-testid={`bezug-test-${row.testSlug}`}>
+      <Link to={`/verlauf/test/${row.testSlug}`} className="inline-flex min-h-11 items-center text-accent-text underline underline-offset-2">{name}</Link>
+      {judged == null ? (
+        <p>{t('profilBezug.development.single', { value: value(row.current) })}</p>
+      ) : (
+        <>
+          <p>{t('profilBezug.development.fromTo', { from: value(row.baseline), to: value(row.current) })}</p>
+          <p>
+            {formatChange(row.testSlug, judged, locale)} ·{' '}
+            {judged.verdict === 'unknown_error'
+              ? t('analysis.noVerdict')
+              : t(judged.verdict === 'within_noise' ? 'analysis.withinNoise' : 'analysis.beyondNoise', { limit: formatLimit(row.testSlug, judged, locale) })}
+          </p>
+        </>
+      )}
+    </div>
+  )
+}

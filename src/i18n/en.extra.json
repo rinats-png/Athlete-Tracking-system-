@@ -7297,5 +7297,70 @@
       "formula": "Slope of the line distance = CS · time + D′ over at least two maximal runs of 2–15 min each, the most recent per distance, at most 90 days before the newest run; in the 3-minute test: mean speed of the last 30 s",
       "note": "Validity: estimation error against the treadmill 0.14 m/s (Galbraith 2014), not a measurement error between test days. On average CS lies about 8 % above MLSS (Nixon et al. 2021) and is not the same. Runs under 2 min or over 15 min do not count, nor do runs recognised as not maximal. From two runs it is an approximation; the estimation error is not calculated. If the result is below 70 % of the pace of the longest run, there is no value (limit set by KYDON, provisional). D′ is the intercept of the same line. Repeatability according to Galbraith: CV 0.4 % (10 runners)."
     }
+  },
+  "profilBezug": {
+    "title": "Performance profile",
+    "choose": "Reference",
+    "option": {
+      "population": "Comparison",
+      "development": "Progress",
+      "goal": "Goals",
+      "personal_best": "Best"
+    },
+    "against": {
+      "population": "Against a documented comparison group",
+      "personal_best": "Against your own best",
+      "development": "Against your own starting value",
+      "goal": "Against your own goals"
+    },
+    "noAxis": "No profile axis",
+    "development": {
+      "basis": "Your latest measurement against your first comparable one. A verdict is given only when the change is larger than the measurement error. No comparison with others.",
+      "chart": "Web chart: progress per axis against the starting value. Values are listed below.",
+      "legend": "Inner: worse (−) · middle: within error (=) or mixed (±) · outer: better (+). Hatched: not measured. Dotted: no verdict yet.",
+      "signs": "+ better · − worse · = within error · ± mixed · ? no verdict yet · — not measured",
+      "single": "One measurement: {{value}}. Progress shows from the second comparable measurement.",
+      "fromTo": "{{from}} → {{to}}",
+      "state": {
+        "better": "better",
+        "worse": "worse",
+        "mixed": "mixed",
+        "within_noise": "within error",
+        "open": "no verdict yet",
+        "missing": "not measured"
+      }
+    },
+    "goal": {
+      "basis": "How far you have come from your first measurement towards the goal you set. With several goals on one axis, the furthest one counts.",
+      "chart": "Web chart: share of the way to your own goal per axis. Values are listed below.",
+      "legend": "Outer ring: goal reached · inner ring: halfway. Hatched: no goal. Dotted: goal without a share.",
+      "none": "You have not set a goal yet. You set one on a test's page.",
+      "percent": "{{percent}}% of the way",
+      "noValue": "no share yet",
+      "noGoal": "no goal",
+      "unmeasured": "Goal {{goal}} – not measured yet.",
+      "line": "Now {{current}} · goal {{goal}} · start {{start}}."
+    },
+    "focus": {
+      "title": "What you can work on",
+      "sub": "Without comparing with others",
+      "regression": "Setback beyond measurement error",
+      "regressionNone": "No documented setback.",
+      "goals": "Open goals of your own",
+      "goalsNone": "No open goals.",
+      "due": "Due for retesting",
+      "dueNone": "Nothing is due.",
+      "dueLine": "Last on {{date}}, interval {{days}} days.",
+      "limits": "The three lists cannot be ranked against each other. They do not say whether one ability is weaker than another, or weaker than other people's.",
+      "all": "All about performance",
+      "more_one": "and {{count}} more",
+      "more_other": "and {{count}} more"
+    },
+    "group": {
+      "development": "Each person against their own starting value. The columns do not compare people with each other.",
+      "goal": "Each person against their own goals, as a share of the way. Goals are set at different heights.",
+      "foot_development": "Setback",
+      "foot_goal": "Goal reached"
+    }
   }
 }

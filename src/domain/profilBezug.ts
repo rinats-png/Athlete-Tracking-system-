@@ -1,0 +1,187 @@
+import { getTest } from '@/data/testCatalog'
+import { axisById } from '@/data/profileAxes'
+import { baselineComparisons } from '@/domain/analytics'
+import { changeReport, type ChangeJudgement, type ChangeReport } from '@/domain/change'
+import { dueTests, type DueTest, type ReminderSettings } from '@/domain/reminders'
+import { goalProgress, type GoalProgress } from '@/domain/testGoal'
+import { axisIdsFor } from '@/lib/scoring'
+import type { StoredResult } from '@/lib/store/localStore'
+
+/**
+ * Das Leistungsprofil ohne Fremdvergleich (Betreiberentscheidung 23.12., Abschnitt 2).
+ *
+ * Diese Datei RECHNET NICHTS SELBST: die Entwicklung gegen den Ausgangswert
+ * kommt aus `baselineComparisons`, das Urteil gegen den Messfehler aus
+ * `change.ts`, der Zielstand aus `goalProgress`, die Fälligkeit aus
+ * `dueTests`. Sie ordnet das nur den Profilachsen zu.
+ *
+ * Drei Bezugsgrössen, nie gemischt:
+ *   Ausgangswert   erste vergleichbare Messung gegen die jüngste
+ *   eigenes Ziel   Anteil des Wegs vom Ausgangswert zum Ziel
+ *   Stand davor    jüngste Messung gegen die früheren (nur für den Rückschritt)
+ */
+
+/** Die Achsen, auf die ein Test mit seinen vorhandenen Werten einzahlt. */
+export function axesOfTest(results: StoredResult[], testSlug: string, disciplineId: string | null): string[] {
+  const test = getTest(testSlug)
+  if (!test) return []
+  const keys = new Set(results.filter((r) => r.testSlug === testSlug).flatMap((r) => Object.keys({ ...r.values, ...r.metrics })))
+  return axisIdsFor(disciplineId).filter((id) => {
+    const source = axisById(id)?.source
+    if (!source) return false
+    if (source.kind === 'metric') return keys.has(source.metricKey)
+    const metric = (test.dimensionMetrics as Record<string, string>)[source.dimension]
+    return metric != null && keys.has(metric)
+  })
+}
+
+export interface DevelopmentRow {
+  testSlug: string
+  axisIds: string[]
+  /** `first`: erst eine vergleichbare Messung, also kein Ausgangswert zum Gegenüberstellen. */
+  verdict: ChangeJudgement | 'first'
+  /** Erste vergleichbare Messung; bei `first` die einzige. */
+  baseline: StoredResult
+  current: StoredResult
+  comparison: ReturnType<typeof baselineComparisons>[number] | null
+}
+
+const measuredSlugs = (results: StoredResult[]) => [...new Set(results.filter((r) => r.score != null && getTest(r.testSlug)).map((r) => r.testSlug))]
+
+export function developmentRows(results: StoredResult[], disciplineId: string | null): DevelopmentRow[] {
+  const compared = new Map(baselineComparisons(results).map((c) => [c.testSlug, c]))
+  return measuredSlugs(results).map((testSlug) => {
+    const comparison = compared.get(testSlug) ?? null
+    const latest = results
+      .filter((r) => r.testSlug === testSlug && r.score != null)
+      .sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
+    return {
+      testSlug,
+      axisIds: axesOfTest(results, testSlug, disciplineId),
+      verdict: comparison ? comparison.judged.verdict : 'first',
+      baseline: comparison?.baseline ?? latest,
+      current: comparison?.current ?? latest,
+      comparison,
+    }
+  })
+}
+
+export interface GoalRow {
+  testSlug: string
+  axisIds: string[]
+  goal: number
+  /** null: zu diesem Ziel gibt es noch keine Messung. */
+  progress: GoalProgress | null
+}
+
+export function goalRows(results: StoredResult[], goals: Record<string, number>, disciplineId: string | null): GoalRow[] {
+  return Object.entries(goals)
+    .filter(([slug, goal]) => getTest(slug) && Number.isFinite(goal))
+    .map(([testSlug, goal]) => ({
+      testSlug,
+      goal,
+      axisIds: axesOfTest(results, testSlug, disciplineId),
+      progress: goalProgress(results, testSlug, goal),
+    }))
+}
+
+/**
+ * Was eine Achse im Entwicklungsnetz sagt. Kein Mittel über Tests: gemittelt
+ * wären Prozente verschiedener Grössen. Gibt es beides, steht «uneinheitlich».
+ */
+export type AxisDevelopment = 'better' | 'worse' | 'mixed' | 'within_noise' | 'open' | 'missing'
+
+export function axisDevelopment(rows: DevelopmentRow[], axisId: string): { state: AxisDevelopment; rows: DevelopmentRow[] } {
+  const own = rows.filter((r) => r.axisIds.includes(axisId))
+  const has = (v: DevelopmentRow['verdict']) => own.some((r) => r.verdict === v)
+  const state: AxisDevelopment = own.length === 0 ? 'missing'
+    : has('better') && has('worse') ? 'mixed'
+    : has('worse') ? 'worse'
+    : has('better') ? 'better'
+    : has('within_noise') ? 'within_noise'
+    : 'open'
+  return { state, rows: own }
+}
+
+/**
+ * Der Zielstand einer Achse: bei mehreren Zielen das am weitesten entfernte,
+ * damit ein erreichtes Ziel ein offenes nicht verdeckt. `percent` null heisst:
+ * kein Ziel, keine Messung dazu oder Ausgangswert gleich Ziel.
+ */
+export function axisGoal(rows: GoalRow[], axisId: string): { percent: number | null; lead: GoalRow | null; rows: GoalRow[] } {
+  const own = rows.filter((r) => r.axisIds.includes(axisId))
+  const lead = own
+    .filter((r) => r.progress?.percent != null)
+    .sort((a, b) => a.progress!.percent! - b.progress!.percent!)[0] ?? null
+  return { percent: lead?.progress?.percent ?? null, lead, rows: own }
+}
+
+export interface Regression {
+  testSlug: string
+  result: StoredResult
+  report: ChangeReport
+}
+
+export interface FocusWithoutComparison {
+  /** Jüngste Messung schlechter als der Stand davor, über dem Messfehler. Neueste zuerst. */
+  regressions: Regression[]
+  /** Noch nicht erreichte eigene Ziele, der grösste Anteil des Wegs offen zuerst. */
+  openGoals: GoalRow[]
+  /** Ziele ohne Messung: kein Abstand bekannt. */
+  goalsWithoutMeasurement: GoalRow[]
+  /** Nach dem Wiederholungsabstand fällig, am längsten her zuerst. */
+  due: DueTest[]
+}
+
+/**
+ * Drei getrennte Listen, KEINE Gesamtrangfolge: ein Rückschritt, ein offenes
+ * Ziel und eine alte Messung sind keine vergleichbaren Grössen. Sortiert wird
+ * nur innerhalb einer Liste nach einer Grösse, die dort dieselbe Bedeutung hat.
+ */
+export function focusWithoutComparison(
+  results: StoredResult[],
+  goals: Record<string, number>,
+  disciplineId: string | null,
+  reminders: ReminderSettings,
+  asOf: Date = new Date(),
+): FocusWithoutComparison {
+  const regressions = measuredSlugs(results)
+    .map((testSlug) => {
+      const result = results
+        .filter((r) => r.testSlug === testSlug && r.score != null)
+        .sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0]
+      return { testSlug, result, report: changeReport(results, result) }
+    })
+    .filter((r) => r.report.verdict === 'worse')
+    .sort((a, b) => b.result.performedAt.localeCompare(a.result.performedAt))
+
+  const all = goalRows(results, goals, disciplineId)
+  return {
+    regressions,
+    openGoals: all
+      .filter((r) => r.progress && !r.progress.reached)
+      // Ohne Anteil (Ausgangswert gleich Ziel) lässt sich nichts einreihen: ans Ende.
+      .sort((a, b) => (a.progress!.percent ?? 101) - (b.progress!.percent ?? 101)),
+    goalsWithoutMeasurement: all.filter((r) => !r.progress),
+    due: dueTests(results, reminders, asOf).filter((d) => d.overdueDays >= 0),
+  }
+}
+
+export interface GroupCount {
+  /** Wie viele auf dieser Achse eine Aussage haben (Nenner). */
+  judged: number
+  /** Davon: mit Rückschritt bzw. mit erreichtem Ziel. */
+  hit: number
+}
+
+/** Spaltenfuss der Gruppenansicht, Entwicklung: eine Zählung, kein Gruppenwert. */
+export function countWorse(states: AxisDevelopment[]): GroupCount {
+  const judged = states.filter((s) => s !== 'open' && s !== 'missing')
+  return { judged: judged.length, hit: judged.filter((s) => s === 'worse' || s === 'mixed').length }
+}
+
+/** Spaltenfuss der Gruppenansicht, Ziele: erreicht ist eine Achse, wenn auch ihr fernstes Ziel erreicht ist. */
+export function countReached(percents: (number | null)[]): GroupCount {
+  const judged = percents.filter((p): p is number => p != null)
+  return { judged: judged.length, hit: judged.filter((p) => p >= 100).length }
+}

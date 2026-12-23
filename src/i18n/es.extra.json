@@ -7297,5 +7297,70 @@
       "formula": "Pendiente de la recta distancia = CS · tiempo + D′ sobre al menos dos carreras máximas de 2–15 min cada una, la más reciente por distancia, como máximo 90 días antes de la carrera más reciente; en el test de 3 minutos: velocidad media de los últimos 30 s",
       "note": "Validez: error de estimación frente a la cinta 0,14 m/s (Galbraith 2014), no un error de medición entre días de test. CS está de media en torno a un 8 % por encima del MLSS (Nixon et al. 2021) y no es lo mismo. Las carreras de menos de 2 min o de más de 15 min no cuentan, ni tampoco las reconocidas como no máximas. Con dos carreras es una aproximación; el error de estimación no está calculado. Si el resultado está por debajo del 70 % del ritmo de la carrera más larga, no hay valor (límite fijado por KYDON, provisional). D′ es la ordenada en el origen de la misma recta. Repetibilidad según Galbraith: CV 0,4 % (10 corredores)."
     }
+  },
+  "profilBezug": {
+    "title": "Perfil de rendimiento",
+    "choose": "Referencia",
+    "option": {
+      "population": "Comparación",
+      "development": "Evolución",
+      "goal": "Objetivos",
+      "personal_best": "Marca"
+    },
+    "against": {
+      "population": "Frente a un grupo de comparación documentado",
+      "personal_best": "Frente a tu propia mejor marca",
+      "development": "Frente a tu valor de partida",
+      "goal": "Frente a tus propios objetivos"
+    },
+    "noAxis": "Sin eje de perfil",
+    "development": {
+      "basis": "Tu última medición frente a la primera comparable. Solo hay veredicto si el cambio supera el error de medición. Sin comparación con otras personas.",
+      "chart": "Gráfico de red: evolución por eje frente al valor de partida. Los valores figuran en la lista de abajo.",
+      "legend": "Dentro: peor (−) · en medio: dentro del error (=) o dispar (±) · fuera: mejor (+). Rayado: sin medir. Punteado: aún sin veredicto.",
+      "signs": "+ mejor · − peor · = dentro del error · ± dispar · ? aún sin veredicto · — sin medir",
+      "single": "Una medición: {{value}}. La evolución aparece a partir de la segunda medición comparable.",
+      "fromTo": "{{from}} → {{to}}",
+      "state": {
+        "better": "mejor",
+        "worse": "peor",
+        "mixed": "dispar",
+        "within_noise": "dentro del error",
+        "open": "aún sin veredicto",
+        "missing": "sin medir"
+      }
+    },
+    "goal": {
+      "basis": "Cuánto has avanzado desde tu primera medición hacia el objetivo que fijaste. Con varios objetivos en un eje, cuenta el más lejano.",
+      "chart": "Gráfico de red: parte del camino hacia tu objetivo por eje. Los valores figuran en la lista de abajo.",
+      "legend": "Anillo exterior: objetivo alcanzado · anillo interior: mitad del camino. Rayado: sin objetivo. Punteado: objetivo sin porcentaje.",
+      "none": "Aún no has fijado ningún objetivo. Puedes fijarlo en la página de una prueba.",
+      "percent": "{{percent}} % del camino",
+      "noValue": "aún sin porcentaje",
+      "noGoal": "sin objetivo",
+      "unmeasured": "Objetivo {{goal}}: aún sin medir.",
+      "line": "Ahora {{current}} · objetivo {{goal}} · inicio {{start}}."
+    },
+    "focus": {
+      "title": "En qué puedes trabajar",
+      "sub": "Sin compararte con otras personas",
+      "regression": "Retroceso superior al error de medición",
+      "regressionNone": "Ningún retroceso demostrado.",
+      "goals": "Objetivos propios pendientes",
+      "goalsNone": "No hay objetivos pendientes.",
+      "due": "Para volver a medir",
+      "dueNone": "No toca medir nada.",
+      "dueLine": "Última vez el {{date}}, intervalo de {{days}} días.",
+      "limits": "Las tres listas no se pueden ordenar entre sí. No dicen si una capacidad es más débil que otra o que la de otras personas.",
+      "all": "Todo sobre el rendimiento",
+      "more_one": "y {{count}} más",
+      "more_other": "y {{count}} más"
+    },
+    "group": {
+      "development": "Cada persona frente a su propio valor de partida. Las columnas no comparan a las personas entre sí.",
+      "goal": "Cada persona frente a sus propios objetivos, como parte del camino. Los objetivos tienen distinta exigencia.",
+      "foot_development": "Retroceso",
+      "foot_goal": "Objetivo alcanzado"
+    }
   }
 }

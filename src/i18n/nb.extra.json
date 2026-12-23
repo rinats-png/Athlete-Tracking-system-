@@ -7297,5 +7297,70 @@
       "formula": "Stigningen til linjen distanse = CS · tid + D′ over minst to maksimale løp på 2–15 min hver, den nyeste per distanse, høyst 90 dager før det nyeste løpet; i 3-minutterstesten: gjennomsnittsfarten de siste 30 s",
       "note": "Gyldighet: estimeringsfeil mot tredemøllen 0,14 m/s (Galbraith 2014), ikke en målefeil mellom testdager. CS ligger i snitt rundt 8 % over MLSS (Nixon et al. 2021) og er ikke det samme. Løp under 2 min eller over 15 min teller ikke, og heller ikke løp som vurderes som ikke maksimale. Ut fra to løp er det en tilnærming; estimeringsfeilen er ikke beregnet. Ligger resultatet under 70 % av farten i det lengste løpet, finnes det ingen verdi (grense satt av KYDON, foreløpig). D′ er skjæringspunktet for samme linje. Gjentakbarhet ifølge Galbraith: CV 0,4 % (10 løpere)."
     }
+  },
+  "profilBezug": {
+    "title": "Prestasjonsprofil",
+    "choose": "Referanse",
+    "option": {
+      "population": "Sammenligning",
+      "development": "Utvikling",
+      "goal": "Mål",
+      "personal_best": "Beste"
+    },
+    "against": {
+      "population": "Mot en dokumentert sammenligningsgruppe",
+      "personal_best": "Mot din egen beste prestasjon",
+      "development": "Mot din egen utgangsverdi",
+      "goal": "Mot dine egne mål"
+    },
+    "noAxis": "Uten profilakse",
+    "development": {
+      "basis": "Din siste måling mot din første sammenlignbare. Det gis bare en vurdering når endringen er større enn målefeilen. Ingen sammenligning med andre.",
+      "chart": "Nettdiagram: utvikling per akse mot utgangsverdien. Verdiene står i listen nedenfor.",
+      "legend": "Innerst: dårligere (−) · midten: innenfor målefeilen (=) eller blandet (±) · ytterst: bedre (+). Skravert: ikke målt. Prikket: ingen vurdering ennå.",
+      "signs": "+ bedre · − dårligere · = innenfor målefeilen · ± blandet · ? ingen vurdering ennå · — ikke målt",
+      "single": "Én måling: {{value}}. Utvikling vises fra den andre sammenlignbare målingen.",
+      "fromTo": "{{from}} → {{to}}",
+      "state": {
+        "better": "bedre",
+        "worse": "dårligere",
+        "mixed": "blandet",
+        "within_noise": "innenfor målefeilen",
+        "open": "ingen vurdering ennå",
+        "missing": "ikke målt"
+      }
+    },
+    "goal": {
+      "basis": "Hvor langt du har kommet fra din første måling mot målet du har satt. Med flere mål på en akse teller det fjerneste.",
+      "chart": "Nettdiagram: andel av veien til ditt eget mål per akse. Verdiene står i listen nedenfor.",
+      "legend": "Ytterste ring: målet nådd · innerste ring: halvveis. Skravert: ingen mål. Prikket: mål uten andel.",
+      "none": "Du har ikke satt noe mål ennå. Det gjør du på siden til en test.",
+      "percent": "{{percent}} % av veien",
+      "noValue": "ingen andel ennå",
+      "noGoal": "ingen mål",
+      "unmeasured": "Mål {{goal}} – ikke målt ennå.",
+      "line": "Nå {{current}} · mål {{goal}} · start {{start}}."
+    },
+    "focus": {
+      "title": "Dette kan du jobbe med",
+      "sub": "Uten sammenligning med andre",
+      "regression": "Tilbakegang større enn målefeilen",
+      "regressionNone": "Ingen dokumentert tilbakegang.",
+      "goals": "Egne mål som gjenstår",
+      "goalsNone": "Ingen åpne mål.",
+      "due": "Bør testes igjen",
+      "dueNone": "Ingenting må testes.",
+      "dueLine": "Sist {{date}}, intervall {{days}} dager.",
+      "limits": "De tre listene kan ikke rangeres mot hverandre. De sier ikke om en ferdighet er svakere enn en annen eller enn andres.",
+      "all": "Alt om prestasjonen",
+      "more_one": "og {{count}} til",
+      "more_other": "og {{count}} til"
+    },
+    "group": {
+      "development": "Hver person mot sin egen utgangsverdi. Kolonnene sammenligner ikke personene med hverandre.",
+      "goal": "Hver person mot sine egne mål, som andel av veien. Målene er satt ulikt høyt.",
+      "foot_development": "Tilbakegang",
+      "foot_goal": "Målet nådd"
+    }
   }
 }
