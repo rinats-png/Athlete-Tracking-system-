@@ -751,3 +751,56 @@ an ist. 55 vorhandene Prüffälle dazu an `94d4a6f6` grün.
 **Nicht geprüft:** gehostetes Projekt und dessen vorgeschaltete Schnittstelle, echter Zahlungsdienst (auch nicht, wie
 er auf ein schon beendetes Abo antwortet), die Einspielbefehle selbst (nur gegen die Hilfe der CLI), welche Fassung
 heute wirklich eingespielt ist, Safari, Beitritt zum Team genau während der Löschung.
+
+## Nachladen an `ce0cedd7`: Ja
+
+Baue nur mit Platzhalter statt Serveradresse, Browser vom Netz getrennt. Prüffälle: `tests/fremdpruefung-nachladen.spec.ts`,
+`tests/fremdpruefung-vorrat.spec.ts` (Aufruf steht jeweils im Kopf).
+
+- **N1 bis N7** und die Nachbarn: 29 von 29 grün, dazu 97 grün, 1 übersprungen. N1 und N5 sind behoben.
+- **`abnahme-ladezeit.spec.ts:164`, in Actions zweimal rot:** Ursache ist `vorab.js` mit `modulepreload`. Ältere
+  Chrome-Fassungen (Actions 151, hier 159) merken sich den gescheiterten Abruf bis zum Neuladen. Nachgebildet (S1):
+  `umbau/pruefung-1330` und Grundlage `169c0b96` je zweimal rot mit demselben Bild, `ce0cedd7` grün. Der Fall selbst
+  120 von 120 grün, die Hälfte unter Last. In Chrome 151 selbst nicht gelaufen.
+- **Weiter grün:** Datei reisst ab, stockt oder tröpfelt (A1), Hintergrundbaustein hängt (A2), Offline-Start (O1, O2),
+  Auslieferung bei offenem Fenster (F1), Fassungswechsel mit zwei Fenstern (V1), ein Bildschirm fehlt beim Holen (V2;
+  mit der Grundlage rot).
+
+### Fund V3: leere App, auch in der ausgelieferten Fassung
+
+**Mittel: selten, aber dann geht nichts mehr.** Fehlt das Startpaket auf dem Server, während der Service Worker die neue
+Fassung holt (etwa bei zwei Auslieferungen kurz nacheinander), liegt danach die Startseite an seiner Stelle im Vorrat.
+Die App bleibt leer, auch nach dreimaligem Neuladen und obwohl die Datei wieder da ist. Rot an `origin/main` (sofort,
+auch im offenen Fenster) und an `ce0cedd7` (nach der Übernahme). Ursache: `/* /index.html 200` in `public/_redirects`
+und `netlify.toml`; Workbox prüft den Inhalt nicht. Gegenprobe `KYDON_404=1`: Mit echtem 404 sind beide grün, die alte
+Fassung läuft weiter. Nicht geprüft: Verhalten des echten Anbieters, ob die nächste Auslieferung das Gerät heilt.
+
+Leicht, schon in der Grundlage: Angemeldet kommt eine neue Fassung erst nach rund 30 s Ruhe und beim übernächsten
+Bildschirm; wer alle 6 s weitertippt, bekam sie in 200 s nicht (zweimal). `fassungswechsel.spec.ts` prüft nur abgemeldet.
+
+## Kontolöschung an `71b79bab`: noch nicht
+
+| Nr. | Schwere | Befund | Nachstellen |
+|---|---|---|---|
+| B1 | mittel, teilweise behoben | Der direkte Weg ist behoben. Offen: Nach unklarem Ausgang rät die Meldung zur neuen Anmeldung; danach sagt ein Nein wegen des Abos wieder «wurde nicht gelöscht», obwohl der Server leer ist. `signIn` löscht über `accountExists` den Vermerk (`auth.ts:174`) | L3, Stapel P6 |
+| B3 | behoben | Das zweite Gerät behält seinen Bestand, lädt nichts hoch und sagt, was ist | B3, Stapel P1 |
+| B3b | mittel, neu | `data_deleted` fällt nie. Wer das Konto bewusst weiter nutzt, bekommt auf jedem neuen Gerät und nach jeder neuen Anmeldung den Abgleich ausgeschaltet; der neue Stand kommt dort nicht an | B3b, Stapel P2, P7 |
+| B7 | leicht | Nach halber Löschung «Abgleich wieder einschalten»: ohne Warnung leert sich das Gerät, der Bestand liegt nur noch als Sicherung da | Stapel P3, P5 |
+
+Der umgeschriebene Fall in `geraet-raeumen.spec.ts` ist zu Recht geändert: Der alte verlangte genau B1. Verloren ging
+die Zeile «unklar, dann 401: das Angebot bleibt». 53 vorhandene Fälle grün. Nur gelesen: Scheitert das Schreiben oder
+Lesen von `data_deleted`, gleicht das zweite Gerät ab wie früher. Anleitung Stufe 1 (`5da234dd`): Ja.
+
+## Notiz für den Betreiber: Anfragen an die Produktion am 23.12.2026
+
+Ein Fehler dieser Prüfung. Zwei alte Baue mit der echten Serveradresse liefen in einem eigenen Browsergerüst ohne
+Netzsperre.
+
+- **Wann:** 23.12.2026, 13:59 bis etwa 14:05 UTC, vier Läufe.
+- **Was:** nur lesend, `GET /auth/v1/user` (Abfrage der eigenen Anmeldung) mit dem ungültigen Token «stub».
+- **Wie viele:** geschätzt rund 16, nicht gezählt.
+- **Was nicht bekannt ist:** ob alle ankamen (Netzzugang bestand, also wahrscheinlich ja) und was der Server antwortete.
+  Ob ältere Läufe mit solchen Bauen eine Anfrage durchliessen, ist nicht im Einzelnen nachgesehen; sie liefen mit den
+  Abfangregeln der Prüfgerüste.
+- **Nicht dabei:** echte Konten, echte Daten, Schreibzugriffe.
+- **Seither:** alle Baue mit echter Adresse gelöscht, Netzsperre im eigenen Gerüst, Baue nur über `scripts/cloud/bau.sh`.
