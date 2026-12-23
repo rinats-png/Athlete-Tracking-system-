@@ -1,0 +1,12 @@
+{
+ "schluessel": "49bc6352a80850caf80a",
+ "commit": "c75609bf",
+ "baum": "7aac8166b845de27",
+ "projekt": "phone",
+ "tests": "tests/uhrStartsperre.spec.ts",
+ "umwelt": [],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "status": "läuft",
+ "am": "2026-12-23T18:00Z"
+}
