@@ -13,8 +13,6 @@ const PROFIL: Record<string, unknown> = {
   reminderIntervalDays: { cooper_12min: 30 }, testGoals: { cooper_12min: 3200 }, onboardingStep: 3, performanceLevel: 'trained', trainingAgeYears: 5, sessionsPerWeek: 4, dominantSide: 'left',
   goal: 'Text', constraints: 'Text', competition: { name: 'Lauf', on: '2027-05-01' }, weeklyTarget: { sessions: 4, loadAU: 900 },
 }
-/** AB-3: `emptyLike` macht auch aus Auswahl- und Datumsfeldern '' statt null. */
-const AB3 = ['lastName', 'sex', 'birthDate', 'maturityStage', 'sportCategoryId', 'disciplineId', 'goalKey', 'onboardingCompletedAt', 'performanceLevel', 'dominantSide']
 const LEER = emptyAthlete().profile as unknown as Record<string, unknown>
 
 test('die Liste deckt jedes Feld des Profils ab', () => {
@@ -24,7 +22,6 @@ test('die Liste deckt jedes Feld des Profils ab', () => {
 
 for (const feld of Object.keys(PROFIL).filter((k) => k !== 'onboardingStep'))
   test(`Profil «${feld}» geleert: Leerwert wie im leeren Bestand, Athlet lesbar`, () => {
-    test.fail(AB3.includes(feld), 'Mangel AB-3')
     const voll = { ...LEER, ...PROFIL }
     const hier = valueOf('profile', fieldsOf('profile', { ...voll, [feld]: LEER[feld] }), voll)
     expect.soft(hier[feld]).toEqual(LEER[feld])
@@ -44,6 +41,19 @@ for (const feld of Object.keys(ATHLET))
     expect(parseAthlete({ ...leer, ...hier })).not.toBeNull()
   })
 
+const AT = '2026-10-01T08:00:00.000Z'
+const TAG = { id: 'd', day: '2026-10-01', weightKg: 80, sleepHours: 7, sleepQuality: 3, energy: 3, stress: 3, soreness: 3, steps: 5000, adherence: 3, sessions: [], note: 'Text', createdAt: AT, updatedAt: AT }
+const KOERPER = { id: 'k', measuredOn: '2026-10-01', bodyWeightKg: 80, bodyFatPercent: 15, restingHr: 55, createdAt: AT }
+for (const [area, voll, liste] of [['diary', TAG, 'diary'], ['biometrics', KOERPER, 'biometrics']] as const)
+  test(`${area}: jede Angabe einzeln geleert, Eintrag bleibt lesbar`, () => {
+    for (const feld of Object.keys(voll).filter((k) => !['id', 'day', 'measuredOn', 'createdAt', 'updatedAt', 'sessions'].includes(k))) {
+      const leer = feld === 'note' ? '' : null
+      const hier = valueOf(area, fieldsOf(area, { ...voll, [feld]: leer }), voll)
+      expect(hier, feld).toEqual({ ...voll, [feld]: leer })
+      expect(parseAthlete({ ...emptyAthlete(), [liste]: [hier] }), feld).not.toBeNull()
+    }
+  })
+
 /** Bedient wie ein Mensch: Angabe auf B leeren, danach muss A weiter abgleichen. */
 const BEDIENT = {
   performanceLevel: { wert: 'trained', label: /Leistungsniveau|Leistungsstufe/, leer: null },
@@ -54,7 +64,6 @@ const BEDIENT = {
 for (const [feld, { wert, label, leer }] of Object.entries(BEDIENT))
   test(`Auf B im Profil geleert («${feld}»): A bleibt im Abgleich, neue Messungen beider Geräte kommen an`, async ({ browser }) => {
     test.setTimeout(120_000)
-    test.fail(AB3.includes(feld), 'Mangel AB-3')
     const server = new FakeServer()
     const store = filledStore()
     Object.assign(store.athletes[0].profile, { [feld]: wert })
