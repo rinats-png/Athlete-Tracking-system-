@@ -1,0 +1,12 @@
+{
+ "schluessel": "50095f907e09daadc1d3",
+ "commit": "118e364f",
+ "baum": "2909b4a3184927cb",
+ "projekt": "phone",
+ "tests": "tests/planGate.spec.ts tests/planTorAblauf.spec.ts tests/trainingPlan.spec.ts tests/coachRecommend.spec.ts",
+ "umwelt": [],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "status": "läuft",
+ "am": "2026-12-23T17:13Z"
+}
