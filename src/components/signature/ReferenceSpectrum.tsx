@@ -74,7 +74,7 @@ export function ReferenceSpectrum({
       <p className="label-tag mb-6">
         {t(direction === 'lower_is_better' ? 'spectrum.lowerBetter' : 'spectrum.higherBetter')}
       </p>
-      <div className="relative h-16">
+      <div className="relative h-28">
         {/*
           Die Wellen: der Wert schlägt ein und läuft aus. Sie liegen HINTER
           den Marken und tragen keine Information — die Zahl steht daneben.
@@ -83,7 +83,7 @@ export function ReferenceSpectrum({
         {ripple && ownMark != null && (
           <span
             aria-hidden
-            className="spectrum-ripple pointer-events-none absolute top-[10px] h-9 w-9 -translate-x-1/2"
+            className="spectrum-ripple pointer-events-none absolute top-[30px] h-9 w-9 -translate-x-1/2"
             style={{ left: `${Math.max(2, Math.min(98, position(ownMark.value)))}%` }}
           />
         )}
@@ -101,7 +101,7 @@ export function ReferenceSpectrum({
         */}
         <span
           aria-hidden
-          className="spectrum-axis absolute top-[22px] right-[2%] left-[2%] h-3 origin-left"
+          className="spectrum-axis absolute top-[42px] right-[2%] left-[2%] h-3 origin-left"
           style={{
             backgroundImage:
               'repeating-linear-gradient(90deg, var(--line-strong) 0 1px, transparent 1px 4px)',
@@ -117,10 +117,17 @@ export function ReferenceSpectrum({
               animationDelay: `${400 + i * 220}ms`,
             }}
           >
+            {/*
+              Bei 12 px stehen Beschriftungen nebeneinander nicht mehr sicher frei:
+              die Gruppenmitte steht eine Zeile höher als ihre Nachbarn, der eigene
+              Wert allein unter den Zahlen. So kreuzt auch kein Strich eine Schrift.
+            */}
             <span
+              aria-hidden={mark.own || undefined}
               className={cn(
-                'block text-[8px]',
-                mark.own ? 'font-semibold text-ink' : 'text-ink-muted',
+                'block text-[12px] leading-4 whitespace-nowrap text-ink-muted',
+                mark.key === 'mean' ? 'pb-4' : 'pt-4',
+                mark.own && 'invisible',
               )}
             >
               {mark.label}
@@ -128,19 +135,18 @@ export function ReferenceSpectrum({
             <span
               aria-hidden
               className={cn(
-                'mx-auto block',
-                mark.own
-                  ? // Der eigene Wert ist der eine kräftige Strich im Feld.
-                    'mt-2.5 h-7 w-[3px] bg-accent'
-                  : 'mt-2.5 h-7 w-px bg-ink',
+                'mx-auto mt-2.5 block h-7',
+                // Der eigene Wert ist der eine kräftige Strich im Feld.
+                mark.own ? 'w-[3px] bg-accent' : 'w-px bg-ink',
               )}
             />
             <span
               className={cn(
-                'readout mt-1 block',
-                mark.own ? 'text-[12px] font-semibold text-accent-text' : 'text-[12px] text-ink-secondary',
+                'readout mt-1 block text-[12px] leading-4 whitespace-nowrap',
+                mark.own ? 'pt-4 font-semibold text-accent-text' : 'text-ink-secondary',
               )}
             >
+              {mark.own && <span className="mr-1">{mark.label}</span>}
               {formatNumber(mark.value, locale, digits)}
             </span>
           </span>
