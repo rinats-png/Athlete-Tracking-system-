@@ -13,3 +13,7 @@ Stand `cloud/b-uebungsnamen` 03bf92b3, 23.12.2026. KI-Lesung aus Sprachkenntnis,
 | db_bench_press | sv | Hantelpress | Bänkpress med hantlar | kann auch Schulterdrücken meinen |
 | db_incline_press | sv | Lutande hantelpress | Lutande bänkpress med hantlar | ebenso |
 | chest_press_machine | fr | Développé assis à la machine | Développé pectoraux à la machine (chest press) | sitzend drückt man auch über Kopf |
+
+## Nachtrag 4c2c8dc3
+
+Alle sieben Änderungen sind im Text eingebaut. **Übernehmbar.** Prüffälle auf diesem Stand nicht erneut gelaufen.
