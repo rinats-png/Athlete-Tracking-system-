@@ -2,13 +2,15 @@ import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import type { LibraryExercise, PlanWeek, ProgramIndex } from '../src/domain/libraryTypes'
 import type { StoredTrainingBlock, StoredWorkout } from '../src/lib/store/localStore'
-import { materializePlan } from '../src/domain/library'
+import { libraryPlanUsable, materializePlan } from '../src/domain/library'
+import { withheldReason } from '../src/domain/withheldPlans'
+import { isReviewed } from '../src/domain/trainingRules'
 import { customSession, type FreePick } from '../src/domain/freeSession'
 import { addDays, addExercise, addOwnSession, createOwnBlock, mondayOf, moveOccurrence, occurrences } from '../src/domain/trainingBlock'
 import { TRAINING_RULES } from '../src/data/trainingRules'
 import { exportPlan } from '../src/domain/planFile'
 import { blocksFor, familyOfDiscipline } from '../src/domain/trainingPlan'
-import { openDemo, PLAN_ON, PLAN_OFF_REASON } from './helpers'
+import { openDemo, PLAN_ON, PLAN_OFF_REASON, PLAN_LIVE } from './helpers'
 import { netz } from './ohneNetz'
 
 /**
@@ -550,6 +552,10 @@ test.describe('A10 T6', () => {
       await expect.poll(async () => (await athlete(page)).planTemplates.length, p.plan_id).toBe(1)
       await go(page, '/plan/zuweisen')
       await expect(page.getByTestId('assign-loss'), p.plan_id).toHaveCount(0)
+      // Zurückgehaltene Pläne gehen in keinem Bau neu weiter, ungeprüfte nur in der Vorschau (Regel 11).
+      const withheld = withheldReason(p.plan_id)
+      const refused = withheld ? /zurückgehalten/ : libraryPlanUsable(p, index.methodRules, PLAN_LIVE ? 'live' : 'preview') ? null : /noch nicht geprüfte/
+      if (withheld) await expect(page.getByTestId('assign-withheld'), p.plan_id).toBeVisible()
       await page.evaluate(() => {
         const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
         d.athletes[0].trainingBlocks = []
@@ -557,6 +563,11 @@ test.describe('A10 T6', () => {
       })
       await go(page, '/plan/eigen')
       await page.getByTestId('plan-import-input').setInputFiles({ name: 'p.json', mimeType: 'application/json', buffer: readFileSync(path) })
+      if (refused) {
+        await expect(page.getByTestId('plan-import-error'), p.plan_id).toContainText(refused)
+        expect((await athlete(page)).trainingBlocks, p.plan_id).toHaveLength(0)
+        continue
+      }
       await expect.poll(async () => (await athlete(page)).trainingBlocks.length, p.plan_id).toBe(1)
       expect(content((await athlete(page)).trainingBlocks[0]), p.plan_id).toEqual(before)
     }
@@ -602,7 +613,7 @@ test.describe('A10 T6', () => {
     await expect(page.getByTestId('offer-empty')).toContainText(/Einheiten kämen leer an.*Prüfe Sportart und Trainingsjahre im Profil/)
     await expect(page.getByTestId(`offer-accept-${AID}`)).toBeDisabled()
     expect((await athlete(page)).trainingBlocks).toHaveLength(0)
-    // Mit den Angaben kommt der Plan vollständig an.
+    // Mit den Angaben kommt der Plan vollständig an — im Betrieb bleibt er gesperrt, weil seine Regeln ungeprüft sind.
     await page.evaluate(() => {
       const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
       d.athletes[0].profile.disciplineId = 'hyrox'
@@ -611,6 +622,12 @@ test.describe('A10 T6', () => {
     })
     await go(page, '/plan')
     await page.getByTestId(`offer-open-${AID}`).click()
+    if (PLAN_LIVE) {
+      await expect(page.getByTestId('offer-empty')).toContainText(/Einheiten kämen leer an.*noch nicht geprüft/)
+      await expect(page.getByTestId(`offer-accept-${AID}`)).toBeDisabled()
+      expect((await athlete(page)).trainingBlocks).toHaveLength(0)
+      return
+    }
     await page.getByTestId(`offer-accept-${AID}`).click()
     await expect.poll(async () => (await athlete(page)).trainingBlocks.length).toBe(1)
     for (const x of (await athlete(page)).trainingBlocks[0].sessions) expect(x.blocks.length).toBeGreaterThan(0)
@@ -636,7 +653,7 @@ test.describe('A10 T6', () => {
         await expect(page.getByTestId('plan-import-report')).toBeVisible()
         const got = (await athlete(page)).trainingBlocks[0].sessions
         const family = familyOfDiscipline(discipline)!
-        const allowed = TRAINING_RULES.filter((r) => r.eligibleFamilies.includes(family) && r.eligiblePhases.includes(phase as never)).map((r) => r.id)
+        const allowed = TRAINING_RULES.filter((r) => r.eligibleFamilies.includes(family) && r.eligiblePhases.includes(phase as never) && (!PLAN_LIVE || isReviewed(r))).map((r) => r.id)
         expect(got.filter((x: { kind: string }) => x.kind === 'rule').map((x: { ruleId: string }) => x.ruleId).sort(), `${discipline} ${phase}`).toEqual(allowed.sort())
         expect(got.filter((x: { kind: string }) => x.kind !== 'rule').every((x: { ruleId: unknown; evidenceStrength: unknown }) => x.ruleId === null && x.evidenceStrength === null)).toBe(true)
         await expect(page.getByTestId('plan-import-report')).toContainText(`${TRAINING_RULES.length - allowed.length} mit unbekannter`)
