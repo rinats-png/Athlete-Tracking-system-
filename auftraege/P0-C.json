@@ -38,7 +38,8 @@
   "src/domain/goneKey.ts",
   "src/lib/store/placeholder.ts",
   "tests/sync-besitz.spec.ts",
-  "tests/fremdpruefung-besitzer.spec.ts"
+  "tests/fremdpruefung-besitzer.spec.ts",
+  "docs/offen.md"
  ],
  "haengtAb": [
   "P0-S1"
@@ -53,7 +54,7 @@
  "wer": "P0-C Nachfolge",
  "uebergaben": 1,
  "seit": "2026-12-23T17:39Z",
- "aktiv": "2026-12-23T22:01Z",
+ "aktiv": "2026-12-23T22:55Z",
  "verdichtungen": 4,
  "ergebnis": "Z2, Z3a, Z1 der Fremdprüfung an b672f1e1 rot nachgestellt und behoben, Nachprüfung offen. Grenze: Uhr geht nach und Einheit/Tag/Mahlzeit gelöscht, kommt weiter zurück. Nicht abgenommen.",
  "gleich": 0,
