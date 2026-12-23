@@ -6,7 +6,8 @@
  *   LIGHTHOUSE=/tmp/lh [SCHEMA_AUS=<Quelltext vorher>] node scripts/cloud/lighthouse.mjs <ausgabe.json> <Bau> [<Bau vorher>]
  *
  * Lighthouse ist bewusst keine Abhängigkeit des Projekts. Der Bau kommt über
- * den auslieferungsnahen Server, der Bestand ist erfunden und liegt nur im
+ * den auslieferungsnahen Server mit Brotli davor (wie bei einem Anbieter), das Netz ist wirklich
+ * gedrosselt (DROSSEL=simulate rechnet nur hoch und schwankt stark), der Bestand ist erfunden und liegt nur im
  * Browserprofil. Vor jedem Lauf werden Service Worker und Zwischenspeicher
  * geleert (Kaltstart), der Bestand bleibt. Je Seite LAUF Läufe (Vorgabe 3), gewertet wird der Median;
  * Vorher und Nachher wechseln sich ab, damit beide dieselbe Last sehen.
@@ -17,6 +18,7 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { packend, sichtbar, speicher } from './messbestand.mjs'
 
 const [ausgabe, ...baue] = process.argv.slice(2)
 if (!ausgabe || baue.length === 0 || !process.env.LIGHTHOUSE) {
@@ -32,26 +34,12 @@ const fest = '/opt/pw-browsers/chromium'
 const pfade = JSON.parse(readFileSync(new URL('./lighthouse-seiten.json', import.meta.url), 'utf8'))
 const warte = (ms) => new Promise((r) => setTimeout(r, ms))
 const median = (xs) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)]
-const tag = (n) => new Date(Date.now() - n * 864e5).toISOString()
-
-const mess = (slug, key, wert, n) => ({
-  id: `${slug}-${n}`, testSlug: slug, performedAt: tag(n), createdAt: tag(n), values: { [key]: wert }, metrics: {}, score: wert, bodyWeightKg: 75, ageYears: 26, sex: 'male',
-  assessmentId: null, photo: null, notes: '', attempts: [], attemptSelection: null,
-  protocol: { version: null, method: null, tester: '', deviation: '', abortReason: '', invalidAttempts: [] }, context: { surface: '', temperatureC: null, timeOfDay: null, equipment: '', trainingStatus: '' },
-})
-const RESULTS = [4, 3, 2, 1, 0].flatMap((i) => [mess('pull_up_max_reps', 'reps', 12 - i, 5 + i * 28), mess('plank_hold', 'durationSeconds', 150 - i * 5, 6 + i * 28)])
-
-/** Leerer Bestand aus dem Code selbst, damit die Fassung stimmt, und die erfundenen Messungen dazu. */
-const { build } = createRequire(resolve('package.json'))('esbuild')
-const paket = join(mkdtempSync(join(tmpdir(), 'lh-code-')), 'schema.mjs')
-await build({ stdin: { contents: "export { emptyData } from './src/lib/store/schema'", resolveDir: QUELLE }, bundle: true, format: 'esm', platform: 'node', outfile: paket, alias: { '@': join(QUELLE, 'src') }, define: { 'import.meta.env': '{}' }, logLevel: 'error' })
-const { emptyData } = await import(pathToFileURL(paket).href)
+// Diese Überschrift tragen zwei Seiten zu Recht.
+const GLEICH = new Set(['Leistungsprofil'])
+const inhalt = await speicher(QUELLE)
 async function saeen(page, adresse) {
-  const d = emptyData()
-  Object.assign(d.athletes[0].profile, { onboardingCompletedAt: tag(200), sex: 'male', birthDate: '2000-03-01', disciplineId: 'judo' })
-  d.athletes[0].results = RESULTS
   await page.goto(`${adresse}/`)
-  await page.evaluate((x) => { localStorage.setItem('kydon.data.v1', JSON.stringify(x)); localStorage.setItem('kydon.mode', 'guest'); localStorage.setItem('kydon.locale', 'de') }, d)
+  await page.evaluate((x) => { localStorage.clear(); for (const [k, v] of Object.entries(x)) localStorage.setItem(k, v) }, inhalt)
 }
 
 const staende = []
@@ -70,7 +58,7 @@ try {
     const server = spawn('node', ['scripts/auslieferungsServer.mjs', '--dir', bau, '--port', String(port)], { stdio: 'ignore' })
     const profil = mkdtempSync(join(tmpdir(), 'lh-'))
     const cdp = 9370 + i
-    staende.push({ name: i === 0 ? 'nachher' : 'vorher', adresse: `http://127.0.0.1:${port}`, server, profil, cdp, werte: {} })
+    staende.push({ name: i === 0 ? 'nachher' : 'vorher', adresse: `http://127.0.0.1:${port + 10}`, vor: packend(port).listen(port + 10, '127.0.0.1'), server, profil, cdp, werte: {} })
     await warte(1000)
     const s = staende.at(-1)
     s.kontext = await chromium.launchPersistentContext(profil, { headless: true, ...(existsSync(fest) ? { executablePath: fest } : {}), args: [`--remote-debugging-port=${cdp}`] })
@@ -80,9 +68,13 @@ try {
   }
   for (const pfad of pfade) for (let n = 0; n < LAUF; n++) for (const s of staende) {
     await kalt(s)
-    const r = await lighthouse(s.adresse + pfad, { port: s.cdp, disableStorageReset: true, output: 'json', logLevel: 'error', onlyCategories: ['performance', 'accessibility', 'best-practices'] })
+    const r = await lighthouse(s.adresse + pfad, { port: s.cdp, disableStorageReset: true, output: 'json', logLevel: 'error', throttlingMethod: process.env.DROSSEL ?? 'devtools', onlyCategories: ['performance', 'accessibility', 'best-practices'] })
     const l = r.lhr
     if (l.runtimeError) throw new Error(`${pfad}: ${l.runtimeError.message}`)
+    const bild = await sichtbar(s.kontext, s.adresse + pfad)
+    if (bild.anmeldung) throw new Error(`${pfad}: Anmeldung statt Seite gemessen`)
+    if (Object.entries(s.h1 ?? {}).some(([p, h]) => p !== pfad && h === bild.h1 && !GLEICH.has(h))) throw new Error(`${s.name} ${pfad}: dieselbe Überschrift wie eine andere Seite («${bild.h1}»)`)
+    s.h1 = { ...s.h1, [pfad]: bild.h1 }
     // Nur werten, wenn wirklich diese Seite offen war und nicht Anmeldung oder Einrichtung.
     if (new URL(l.finalDisplayedUrl).pathname !== pfad) throw new Error(`${pfad} landete auf ${l.finalDisplayedUrl}`)
     ;(s.werte[pfad] ??= []).push({
@@ -92,7 +84,7 @@ try {
     })
   }
 } finally {
-  for (const s of staende) { await s.kontext?.close(); s.server.kill(); rmSync(s.profil, { recursive: true, force: true }) }
+  for (const s of staende) { await s.kontext?.close(); s.server.kill(); s.vor.closeAllConnections(); s.vor.close(); rmSync(s.profil, { recursive: true, force: true }) }
 }
 const erg = Object.fromEntries(staende.map((s) => [s.name, Object.fromEntries(Object.entries(s.werte).map(([p, xs]) => [p, {
   ...Object.fromEntries(['leistung', 'zugaenglich', 'praxis', 'lcp', 'tbt', 'cls'].map((k) => [k, Math.round(median(xs.map((x) => x[k])) * (k === 'cls' || k.length > 3 ? 1000 : 1)) / (k === 'cls' || k.length > 3 ? 1000 : 1)])),
@@ -100,4 +92,4 @@ const erg = Object.fromEntries(staende.map((s) => [s.name, Object.fromEntries(Ob
 }]))]))
 writeFileSync(ausgabe, JSON.stringify(erg, null, 2))
 for (const [name, seiten] of Object.entries(erg)) for (const [p, w] of Object.entries(seiten))
-  console.log(`${name}\t${p}\tLeistung ${Math.round(w.leistung * 100)}\tZugänglichkeit ${Math.round(w.zugaenglich * 100)}\tPraxis ${Math.round(w.praxis * 100)}\tLCP ${w.lcp} ms\tTBT ${w.tbt} ms\tCLS ${w.cls}\t${w.a11y.join(', ')}`)
+  console.log(`${name}\t${p}\tLeistung ${Math.round(w.leistung * 100)}\tZugänglichkeit ${Math.round(w.zugaenglich * 100)}\tPraxis ${Math.round(w.praxis * 100)}\tLCP ${w.lcp} ms\tTBT ${w.tbt} ms\tCLS ${w.cls}\t«${staende.find((s) => s.name === name).h1[p]}»\t${w.a11y.join(', ')}`)
