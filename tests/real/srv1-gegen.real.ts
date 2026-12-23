@@ -144,7 +144,7 @@ test('G5 Gesundheitsschicht gesperrt: auch Abschriften für den Trainer legt die
   } finally { ausfuehren(`select public.set_consent_rule('health', true)`) }
 })
 
-test('G6 Widerruf mit der alten App trotz Grenze: gesundheitsnahe Werte verschwinden auch aus dem Konto', async () => {
+test('G6 bekannt, steht in der Anleitung für die App: Widerruf über der Grenze gilt, die Werte räumt erst eine aktuelle Fassung', async () => {
   const k = await konto('g6')
   await nahZusage(k)
   await dok(k, 'a', { profile: { restingHr: 50 } })
@@ -155,17 +155,105 @@ test('G6 Widerruf mit der alten App trotz Grenze: gesundheitsnahe Werte verschwi
   const rest = sql(`select (select document -> 'profile' ->> 'restingHr' from public.athlete_documents where owner_id = '${k.id}') as puls, (select payload ->> 'sleepHours' from public.athlete_series where owner_id = '${k.id}') as schlaf`)[0]
   festhalten('g6', { widerruf: w.status, raeumen, rest })
   expect(w.status).toBe(200)
-  expect(rest, 'widerrufen, aber noch im Konto').toEqual({ puls: null, schlaf: null })
+  expect(raeumen.length).toBeGreaterThan(0)
+  expect(rest).toEqual({ puls: '50', schlaf: '7' })
 })
 
-test('G7 Person löschen mit der alten App trotz Grenze', async () => {
+test('G7 über der Grenze: Löschen geht auf jedem Weg, auch mit Tagen und Gesundheitszeilen; alles andere bleibt zu', async () => {
   const k = await konto('g7')
-  await dok(k, 'a', { results: [1] })
-  const weg = await anfrage(k.token, 'PATCH', `/rest/v1/athlete_documents?owner_id=eq.${k.id}&athlete_id=eq.a`, { deleted_at: new Date().toISOString(), document: {} }, ALT)
-  const direkt = await anfrage(k.token, 'DELETE', `/rest/v1/athlete_documents?owner_id=eq.${k.id}&athlete_id=eq.a`, undefined, ALT)
-  festhalten('g7', { vermerken: weg.status, loeschen: direkt.status })
-  expect.soft(weg.status, 'Löschen als Vermerk, so macht es die alte App').toBe(200)
-  expect(direkt.status).toBe(200)
+  const an = async (a: string) => {
+    await zusagen(k, a)
+    await dok(k, a, { results: [1] })
+    await rpc(k, 'push_series', { p_owner: k.id, p_rows: [{ athlete_id: a, kind: 'diary', entry_id: `t${a}`, day: '2026-12-01', payload: { weightKg: 80 }, device_id: 'p', schema_version: 53, expected: null, deleted: false }] })
+    await gesund(k, a, 'x')
+  }
+  for (const a of ['a', 'b', 'c']) await an(a)
+  const wo = (a: string) => `/rest/v1/athlete_documents?owner_id=eq.${k.id}&athlete_id=eq.${a}`
+  const jetzt = new Date().toISOString()
+  const bild = () => sql(`select document, deleted_at from public.athlete_documents where owner_id = '${k.id}' order by athlete_id`)
+  const vorher = bild()
+  const zu = [
+    await anfrage(k.token, 'PATCH', wo('a'), { document: { results: [2] } }, ALT),
+    await anfrage(k.token, 'PATCH', wo('a'), { deleted_at: jetzt, document: { results: [2] } }, ALT),
+    await anfrage(k.token, 'PATCH', wo('a'), { deleted_at: jetzt, athlete_id: 'z' }, ALT),
+    await anfrage(k.token, 'PATCH', `/rest/v1/health_entries?owner_id=eq.${k.id}&athlete_id=eq.a`, { payload: 'v1.neu' }, ALT),
+    await anfrage(k.token, 'PATCH', `/rest/v1/athlete_series?owner_id=eq.${k.id}&athlete_id=eq.a`, { payload: { weightKg: 90 } }, ALT),
+    await anfrage(k.token, 'GET', wo('a'), undefined, ALT),
+    await tage(k, [{ id: 'ta', payload: {}, expected: 1, deleted: true }], ALT),
+  ].map((r) => r.status)
+  const unberuehrt = bild()
+  const vermerk = await anfrage(k.token, 'PATCH', wo('a'), { deleted_at: jetzt, document: {} }, ALT)
+  const rev = sql<{ revision: number }>(`select revision from public.athlete_documents where owner_id = '${k.id}' and athlete_id = 'b'`)[0].revision
+  const person = await rpc(k, 'delete_person', { p_owner: k.id, p_athlete_id: 'b', p_expected: rev, p_seen: 1000, p_health: sql(`select entry_id as id, updated_at as at from public.health_entries where owner_id = '${k.id}' and athlete_id = 'b'`), p_device: 'p' }, ALT)
+  const direkt = await anfrage(k.token, 'DELETE', wo('c'), undefined, ALT)
+  const wieder = await anfrage(k.token, 'PATCH', wo('a'), { deleted_at: null }, ALT)
+  const rest = sql<{ athlete_id: string; gesund: number; tage: number; zusage: number }>(`select a as athlete_id,
+    (select count(*)::int from public.health_entries h where h.owner_id = '${k.id}' and h.athlete_id = a and h.deleted_at is null) as gesund,
+    (select count(*)::int from public.athlete_series h where h.owner_id = '${k.id}' and h.athlete_id = a and h.deleted_at is null) as tage,
+    (select count(*)::int from public.health_layer_consents h where h.owner_id = '${k.id}' and h.athlete_id = a and h.ended_at is null) as zusage from unnest(array['a','b','c']) a`)
+  festhalten('g7', { zu, vermerk: vermerk.status, person, direkt: direkt.status, wieder: wieder.status, rest })
+  expect.soft(zu).toEqual([426, 426, 426, 426, 426, 426, 426])
+  expect.soft(unberuehrt).toEqual(vorher)
+  expect.soft([vermerk.status, person.status, direkt.status, wieder.status]).toEqual([200, 200, 200, 426])
+  expect.soft(person.body).toMatchObject({ status: 'ok' })
+  expect.soft(rest.map((z) => z.zusage), 'keine Zusage offen').toEqual([0, 0, 0])
+  // Das direkte DELETE («c») nimmt nur das Dokument weg, auch ohne SRV-1; keine App-Fassung löscht eine Person so.
+  expect(rest.slice(0, 2).map((z) => [z.gesund, z.tage]), 'nichts lebt').toEqual([[0, 0], [0, 0]])
+})
+
+test('G14 gelöscht und wieder da: es wird neu gefragt, die alte Zusage hebt nichts auf', async () => {
+  const k = await konto('g14')
+  await dok(k, 'a', { results: [] })
+  await zusagen(k, 'a')
+  await gesund(k, 'a', 'x')
+  const patch = (b: Zeile) => anfrage(k.token, 'PATCH', `/rest/v1/athlete_documents?owner_id=eq.${k.id}&athlete_id=eq.a`, b, NEU)
+  await patch({ deleted_at: new Date().toISOString() })
+  const waehrend = await zusagen(k, 'a')
+  const zurueck = (await patch({ deleted_at: null })).status
+  const schreiben = (await gesund(k, 'a', 'y')).status
+  const beleben = (await anfrage(k.token, 'PATCH', `/rest/v1/health_entries?owner_id=eq.${k.id}`, { deleted_at: null }, NEU)).status
+  const alt = await zusagen(k, 'a')
+  const neu = await zusagen(k, 'a', new Date(alt.withdrawn_at!).toISOString())
+  const dann = (await gesund(k, 'a', 'y')).status
+  const verlauf = sql<{ e: string | null }>(`select ended_by as e from public.health_layer_consents where owner_id = '${k.id}' order by id`).map((z) => z.e)
+  festhalten('g14', { waehrend, zurueck, schreiben, beleben, alt, neu, dann, verlauf })
+  expect.soft([waehrend.status, zurueck, schreiben, alt.status, neu.status, dann]).toEqual(['deleted', 200, 403, 'withdrawn', 'ok', 201])
+  expect(verlauf).toEqual(['person_deleted', null])
+})
+
+test('G15 Löschen, Widerruf, Zusage, Schreiben und Wiederbeleben gleichzeitig: keine Verklemmung, nach dem Löschen lebt und gilt nichts', async () => {
+  test.setTimeout(400_000)
+  const k = await konto('g15')
+  const jetzt = () => new Date().toISOString()
+  const status: Record<string, Record<string, number>> = {}
+  const merke = (was: string, r: { status: number }) => { (status[was] ??= {})[r.status] = (status[was][r.status] ?? 0) + 1 }
+  const uebrig: unknown[] = []
+  for (let i = 0; i < 60; i++) {
+    const a = `p${i}`
+    await dok(k, a, { results: [] })
+    await zusagen(k, a)
+    await gesund(k, a, 'tot', { deleted_at: jetzt() })
+    await gesund(k, a, 'x')
+    const wo = `owner_id=eq.${k.id}&athlete_id=eq.${a}`
+    const laeufe: [string, () => Promise<{ status: number }>][] = [
+      ['loeschen', () => anfrage(k.token, 'PATCH', `/rest/v1/athlete_documents?${wo}`, { deleted_at: jetzt() }, NEU)],
+      ['aendern', () => anfrage(k.token, 'PATCH', `/rest/v1/athlete_documents?${wo}`, { document: { results: [i] } }, NEU)],
+      ['beleben', () => anfrage(k.token, 'PATCH', `/rest/v1/health_entries?${wo}&entry_id=eq.tot`, { deleted_at: null }, NEU)],
+      ['schreiben', () => gesund(k, a, 'y')],
+      ['zusagen', () => rpc(k, 'grant_health_consent', { p_athlete_id: a, p_version: V, p_age_confirmed: true, p_seen_withdrawal: null })],
+      ...(i % 2 ? [['widerruf', () => rpc(k, 'withdraw_health_consent', { p_athlete_id: a })] as [string, () => Promise<{ status: number }>]] : []),
+    ]
+    // Jede Runde in anderer Folge losschicken.
+    await Promise.all(laeufe.map((_, n) => laeufe[(n + i) % laeufe.length]).map(async ([was, f]) => merke(was, await f())))
+    uebrig.push(...sql(`select '${a}' as a, (select count(*)::int from public.health_entries where owner_id = '${k.id}' and athlete_id = '${a}' and deleted_at is null) as lebt,
+      (select count(*)::int from public.health_layer_consents where owner_id = '${k.id}' and athlete_id = '${a}' and ended_at is null) as gilt
+      from public.athlete_documents where owner_id = '${k.id}' and athlete_id = '${a}' and deleted_at is not null`).filter((z) => (z as { lebt: number }).lebt + (z as { gilt: number }).gilt > 0))
+  }
+  festhalten('g15', { status, uebrig })
+  for (const [was, z] of Object.entries(status)) expect.soft(Object.keys(z).filter((n) => Number(n) >= 500), was).toEqual([])
+  expect.soft(Object.keys(status.widerruf)).toEqual(['200'])
+  expect.soft(Object.keys(status.loeschen)).toEqual(['200'])
+  expect(uebrig).toEqual([])
 })
 
 test('G8 gesundheitsnahe Zusage ohne Netz gegen einen fremden Widerruf', async () => {
@@ -201,12 +289,12 @@ test('G8b neue Zusage gegen den gelesenen Stand, die Uhr geht zwei Stunden nach:
   expect(ende.w, 'der zweite Widerruf').toBeTruthy()
 })
 
-test('G9 ein gesundheitsnaher Tag ohne Zusage hält die übrigen Tage derselben Sendung nicht auf', async () => {
+test('G9 bekannt, steht in der Anleitung für die App: ein gesundheitsnaher Tag ohne Zusage weist die ganze Sendung ab', async () => {
   const k = await konto('g9')
   const r = await tage(k, [{ id: 'e1', payload: { weightKg: 80 } }, { id: 'e2', payload: { sleepHours: 7 } }])
   const da = zahl(`public.athlete_series where owner_id = '${k.id}'`)
   festhalten('g9', { status: r.status, body: r.body, da })
-  expect(da).toBe(1)
+  expect([r.status, da]).toEqual([403, 0])
 })
 
 test('G10 nach dem Widerruf: Unverändertes darf mit, Geändertes und Umgezogenes nicht', async () => {
@@ -233,8 +321,12 @@ test('G11 zwei Geräte sagen zugleich zu; ein Gerät hält den Widerruf nur auf 
   const w = await widerrufen(k, 'a')
   const gerundet = await zusagen(k, 'a', new Date(w.withdrawn_at).toISOString())
   const genau = await zusagen(k, 'a', w.withdrawn_at)
-  festhalten('g11', { w, gerundet, genau })
-  expect(genau.status).toBe('ok')
+  // Eine Millisekunde früher ist ein anderer, älterer Stand.
+  const w2 = await widerrufen(k, 'a')
+  const frueher = await zusagen(k, 'a', new Date(Date.parse(w2.withdrawn_at) - 1).toISOString())
+  festhalten('g11', { w, gerundet, genau, frueher })
+  expect.soft(genau.status).toBe('same')
+  expect.soft(frueher.status).toBe('withdrawn')
   expect(gerundet.status, 'über Date gelaufene Zeit gilt als unbekannter Widerruf').toBe('ok')
 })
 

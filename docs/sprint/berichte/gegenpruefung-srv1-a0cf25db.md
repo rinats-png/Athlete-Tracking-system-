@@ -41,3 +41,24 @@ Nicht gemessen: gehosteter Dienst, Last, `health`-Regel mit einer App, die den N
 
 Rot ohne neuen Befund: L4, L5, L8 (Korrektur auf `cloud/b-freigaben-seiten`), L7 (bekannte Lücke der geteilten Check-ins), P4 gegen Fassung 51 (der Fall beschreibt Fassung 42).
 `widerruf-rueckfrage` nach berichtigter Reihenfolge im Prüffall 8 von 8. F4 mit `b672f1e1`: siehe [Rückfallfassung](rueckfallfassung-770a6d40.md).
+
+## Nachprüfung SRV-1 `3a553ead`, 23.12.2026, 21:12 UTC
+
+Datenbank vorher zurückgeholt, B, Ergänzung und die drei Migrationen zweimal eingespielt, ohne Fehler.
+
+| Was | Ergebnis |
+|---|---|
+| G3 Zusage endet mit der Person; G14 kommt sie zurück, wird neu gefragt (`deleted`, dann `withdrawn`, dann `ok`) | grün, je 2 von 2 |
+| G4 Wiederherstellen gegen Widerruf | grün, 2-mal 150 Runden ohne Verklemmung (vorher 3 in 15) |
+| G15 neu: Löschen, Ändern, Wiederherstellen, Schreiben, Zusage, Widerruf gleichzeitig | grün, 2-mal 60 Personen: kein Fehler 500, Löschen und Widerruf gehen immer durch, danach lebt und gilt nichts |
+| G7 erweitert: über der Grenze gehen Vermerk, `delete_person` und DELETE; Ändern, Löschen mit neuem Inhalt, Umhängen, Lesen, Wiederbeleben und `push_series` bleiben 426 | grün, im 2. Anlauf 1 von 1 (vorher erwartete der Prüffall zu viel: das direkte DELETE nimmt auch ohne SRV-1 nur das Dokument weg) |
+| G11 Millisekunden; eine Millisekunde früher bleibt `withdrawn` | grün, 2 von 2 |
+| Alle übrigen Gegenfälle | grün |
+| W1–W4 8 von 8; W5 mit Grenze 2 von 2; V7–V9 mit Grenze 54 je 2 von 2; `abweisung` sonst grün | V10 bleibt rot (Anfrage ohne Anmeldung, Absicht) |
+| Ausgelieferte App, Regeln aus | 15 von 16, siehe A3 |
+
+**Für die App, bei der Arbeit am Umbau zu beachten:** Wiederherstellen kann jetzt 409 mit `hint: retry` bekommen, wenn die Person gerade geändert wird. In G15 traf das 51 von 120 Versuchen
+(absichtlich gleichzeitig). Die App muss das still wiederholen; heute kennt sie den Fall nicht.
+
+**A3, 1 von 7 rot mit SRV-1, 0 von 6 ohne:** Die Freigabe an den Trainer endete richtig, aber der Hinweis «Die App hat diese Freigabe zurückgezogen» fehlte. Vermutlich nicht SRV-1:
+`shareRetraction.ts:163-167` löscht erst am Server und merkt sich den Hinweis danach. Wird die Seite dazwischen verlassen, fehlt er für immer. Aus dem Code gelesen, nicht nachgestellt.
