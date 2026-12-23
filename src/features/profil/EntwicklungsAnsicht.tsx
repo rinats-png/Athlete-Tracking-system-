@@ -33,14 +33,17 @@ export function EntwicklungsAnsicht({ results, disciplineId, units, context }: {
   return (
     <div data-testid="bezug-entwicklung">
       <p className="px-4 pt-3 text-[13px] leading-relaxed text-ink-secondary" data-testid="bezug-basis">{t('profilBezug.development.basis')}</p>
-      <BezugsNetz spokes={spokes} rings={[1 / 3, 2 / 3, 1]} label={t('profilBezug.development.chart')} />
-      <p className="px-4 text-center text-[12px] text-ink-secondary">{t('profilBezug.development.legend')}</p>
+      {/* Im Druck steht nur die Liste: sie sagt dasselbe, und der Bericht bleibt kurz. */}
+      <div className="print:hidden">
+        <BezugsNetz spokes={spokes} rings={[1 / 3, 2 / 3, 1]} label={t('profilBezug.development.chart')} />
+        <p className="px-4 text-center text-[12px] text-ink-secondary">{t('profilBezug.development.legend')}</p>
+      </div>
       <ol className="mt-2 px-4 pb-3">
         {axes.map((a, i) => (
-          <li key={a.axisId} className="border-t border-line py-2" data-testid={`bezug-achse-${a.axisId}`}>
+          <li key={a.axisId} className="border-t border-line py-2 print:py-1" data-testid={`bezug-achse-${a.axisId}`}>
             <p className="flex flex-wrap items-baseline justify-between gap-x-3 text-[14px]">
               <span className="min-w-0 font-medium [overflow-wrap:anywhere]">{i + 1}. {axisLabel(a.axisId, t, locale)}</span>
-              <span className="text-ink-secondary">{isPendingAxis(a.axisId) ? t('performance.status.pending') : t(`profilBezug.development.state.${a.state}`)}</span>
+              <span className="text-ink-secondary">{isPendingAxis(a.axisId) ? t('performance.dimensions.pending') : t(`profilBezug.development.state.${a.state}`)}</span>
             </p>
             <Period rows={a.rows} />
             {a.rows.map((row) => <DevelopmentLine key={row.testSlug} row={row} units={units} />)}
@@ -71,7 +74,7 @@ function DevelopmentLine({ row, units }: { row: DevelopmentRow; units: UnitSyste
   const judged = row.comparison?.judged
   return (
     <div className="mt-1 text-[12px] leading-relaxed text-ink-secondary" data-testid={`bezug-test-${row.testSlug}`}>
-      <Link to={`/verlauf/test/${row.testSlug}`} className="inline-flex min-h-11 items-center text-accent-text underline underline-offset-2">{name}</Link>
+      <Link to={`/verlauf/test/${row.testSlug}`} className="inline-flex min-h-11 items-center text-accent-text underline underline-offset-2 print:min-h-0">{name}</Link>
       {judged == null ? (
         <p>{t('profilBezug.development.single', { value: value(row.current) })}</p>
       ) : (

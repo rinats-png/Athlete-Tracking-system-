@@ -37,15 +37,18 @@ export function ZielAnsicht({ results, goals, disciplineId, context }: { results
   return (
     <div data-testid="bezug-ziel">
       <p className="px-4 pt-3 text-[13px] leading-relaxed text-ink-secondary" data-testid="bezug-basis">{t('profilBezug.goal.basis')}</p>
-      <BezugsNetz spokes={spokes} rings={[0.5, 1]} label={t('profilBezug.goal.chart')} />
-      <p className="px-4 text-center text-[12px] text-ink-secondary">{t('profilBezug.goal.legend')}</p>
+      {/* Im Druck steht nur die Liste: sie sagt dasselbe, und der Bericht bleibt kurz. */}
+      <div className="print:hidden">
+        <BezugsNetz spokes={spokes} rings={[0.5, 1]} label={t('profilBezug.goal.chart')} />
+        <p className="px-4 text-center text-[12px] text-ink-secondary">{t('profilBezug.goal.legend')}</p>
+      </div>
       <ol className="mt-2 px-4 pb-3">
         {axes.map((a, i) => (
-          <li key={a.axisId} className="border-t border-line py-2" data-testid={`bezug-achse-${a.axisId}`}>
+          <li key={a.axisId} className="border-t border-line py-2 print:py-1" data-testid={`bezug-achse-${a.axisId}`}>
             <p className="flex flex-wrap items-baseline justify-between gap-x-3 text-[14px]">
               <span className="min-w-0 font-medium [overflow-wrap:anywhere]">{i + 1}. {axisLabel(a.axisId, t, locale)}</span>
               <span className="text-ink-secondary">
-                {isPendingAxis(a.axisId) ? t('performance.status.pending') : a.percent != null ? t('profilBezug.goal.percent', { percent: a.percent }) : t(a.rows.length > 0 ? 'profilBezug.goal.noValue' : 'profilBezug.goal.noGoal')}
+                {isPendingAxis(a.axisId) ? t('performance.dimensions.pending') : a.percent != null ? t('profilBezug.goal.percent', { percent: a.percent }) : t(a.rows.length > 0 ? 'profilBezug.goal.noValue' : 'profilBezug.goal.noGoal')}
               </span>
             </p>
             {a.rows.map((row) => <GoalLine key={row.testSlug} row={row} />)}
@@ -70,7 +73,7 @@ export function GoalLine({ row }: { row: GoalRow }) {
   const p = row.progress
   return (
     <div className="mt-1 text-[12px] leading-relaxed text-ink-secondary" data-testid={`bezug-ziel-${row.testSlug}`}>
-      <Link to={`/verlauf/test/${row.testSlug}`} className="inline-flex min-h-11 items-center text-accent-text underline underline-offset-2">{pick(test?.name, locale) ?? row.testSlug}</Link>
+      <Link to={`/verlauf/test/${row.testSlug}`} className="inline-flex min-h-11 items-center text-accent-text underline underline-offset-2 print:min-h-0">{pick(test?.name, locale) ?? row.testSlug}</Link>
       {!p ? (
         <p>{t('profilBezug.goal.unmeasured', { goal: num(row.goal) })}</p>
       ) : (

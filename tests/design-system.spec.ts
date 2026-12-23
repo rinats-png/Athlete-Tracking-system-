@@ -124,7 +124,8 @@ test.describe('Leistungsprofil auf der Übersicht', () => {
       await openDemo(page)
       await page.evaluate((l) => localStorage.setItem('kydon.locale', l), lang)
       await page.goto('/performance', { waitUntil: 'domcontentloaded' })
-      await page.getByRole('main').getByRole('radio').nth(1).click()
+      // «Bestleistung» ist der letzte Schalter; davor stehen Vergleich, Entwicklung und Ziele.
+      await page.getByRole('main').getByRole('radio').last().click()
       const netz = page.locator('main svg[role="img"]:has(text.label-tag)').first()
       await expect(netz).toBeVisible()
       const fehler = await netz.evaluate((svg) => {
