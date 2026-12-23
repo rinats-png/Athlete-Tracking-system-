@@ -81,7 +81,15 @@ async function sicherungen(g: Geraet) {
 async function pruefen(nr: string, lage: Awaited<ReturnType<typeof zweiPersonen>>, erwartet: Record<string, unknown>, hinweis = '«Bea» ist nicht mehr in deinem Bestand') {
   const { k, zwei, ada, bea } = lage
   await zwei.page.waitForTimeout(1_500)
-  const seite = (await zwei.page.locator('main').innerText()).slice(0, 700)
+  // Der Hinweis steht im Hauptbereich oder, bei einer laufenden Einheit, in der Abschlussansicht darüber. Gelesen wird nur, was zu sehen ist.
+  const notiz = zwei.page.getByTestId('gone-person').filter({ visible: true })
+  await expect.soft(notiz, 'genau ein Hinweis ist zu sehen').toHaveCount(1)
+  const oben = await notiz.first().evaluate((e) => {
+    const r = e.getBoundingClientRect()
+    return e.contains(document.elementFromPoint(r.left + r.width / 2, r.top + 12))
+  })
+  expect.soft(oben, 'nichts liegt darüber').toBe(true)
+  const seite = (await notiz.first().innerText()).slice(0, 700)
   await nachgleichen(zwei)
   const dok = dokumente(k.id).find((d) => d.athlete_id === ada)!
   const zeilen = reihen(k.id).filter((r) => r.athlete_id === ada && !r.deleted_at).map((r) => [r.kind, r.payload])
@@ -150,4 +158,18 @@ test('Z4 laufende Einheit für Bea, ein anderes Gerät löscht Bea, dann Neulade
   await page.getByTestId('finish-rpe-8').click()
   await page.getByTestId('finish-save').click()
   await pruefen('z4', lage, { tagebuch: [{ gewicht: null, einheiten: [8] }] }, '«Bea» ist nicht mehr in deinem Bestand')
+  // «Weiter mit Ada»: auch dann gehört die Einheit nicht Ada, und gesichert ist sie einmal.
+  await page.getByTestId('gone-next').filter({ visible: true }).click()
+  await page.waitForTimeout(5_000)
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await page.waitForTimeout(5_000)
+  await nachgleichen(lage.zwei)
+  const danach = {
+    geraet: (await bestand(lage.zwei)).athletes.map((a) => ({ name: a.name, ...eingaben(a) })),
+    sicherungen: (await sicherungen(lage.zwei)).map((x) => [x.id, x.tagebuch]),
+    laeuftNoch: await page.evaluate(() => localStorage.getItem('kydon.workout.active.v1') != null),
+    konto: reihen(lage.k.id).filter((r) => r.athlete_id === lage.ada && !r.deleted_at).length,
+  }
+  festhalten('z4-weiter', danach)
+  expect.soft(danach).toEqual({ geraet: [{ name: 'Ada', ...LEER }], sicherungen: [[lage.bea, [{ gewicht: null, einheiten: [8] }]]], laeuftNoch: false, konto: 0 })
 })
