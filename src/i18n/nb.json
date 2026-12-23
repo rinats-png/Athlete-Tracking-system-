@@ -1129,20 +1129,20 @@
   },
   "lever": {
     "title": "Kravgap",
-    "intro": "Hva disiplinen din krever, ved siden av det målte nivået ditt, akse for akse.",
+    "intro": "Kravet i disiplinen din mot din målte profil, akse for akse.",
     "requirement": "Krav",
     "yours": "Ditt nivå",
     "open": "åpent",
     "evidence_one": "fra {{count}} måling",
     "evidence_other": "fra {{count}} målinger",
     "noDiscipline": "Uten valgt disiplin finnes det ikke noe krav å lese profilen mot. Velg én i profilen din.",
-    "tooFew": "Så snart en akse i disiplinen din er plassert, står den her.",
+    "tooFew": "Så snart én akse i disiplinen din er dekket, vises sammenligningen her.",
     "unmeasured": "Ikke målt ennå — den største ukjente, ikke et funn:",
     "pending": "KYDON har ennå ingen måleverdi for dette:",
     "unweighted": "Metriske akser uten kravnivå, derfor ikke rangert:",
-    "where": "Appen viser begge side om side. Hva du trener, bestemmer du – med treneren din.",
+    "where": "Hva som følger av det, er ditt valg — sammen med treneren din.",
     "all": "Alle akser",
-    "method": "Rekkefølge: først aksene disiplinen krever mye av, og der persentilen din er lav. Dette er en sorteringsregel fra KYDON uten studiekilde. «Åpen» betyr: krav fra {{req}} og persentil under {{score}}."
+    "method": "Rekkefølgen er profilens, ikke en rangering: persentiler fra ulike sammenligningsgrupper kan ikke rangeres mot hverandre. «Åpen» er en regel fra KYDON uten studiekilde: krav fra {{req}} og persentil under {{score}}."
   },
   "competition": {
     "title": "Din konkurranse",
@@ -1732,7 +1732,7 @@
       "sub_previous": "sammenlignet med målingen før"
     },
     "gap": {
-      "title": "Største målbare gap",
+      "title": "Åpent mot kravet",
       "body": "I den nåværende profilen ligger denne aksen på persentil {{score}}, ved høyt krav i disiplinen. Et målbart gap er ingen årsak til konkurranseprestasjonen.",
       "none": "I den nåværende profilen ligger ingen akse med høyt krav under referansens midtpunkt.",
       "open": "Til prestasjonsprofilen"

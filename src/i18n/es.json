@@ -1129,20 +1129,20 @@
   },
   "lever": {
     "title": "Brecha de exigencia",
-    "intro": "Lo que exige tu disciplina, junto a tu nivel medido, eje por eje.",
+    "intro": "La exigencia de tu disciplina frente a tu perfil medido, eje por eje.",
     "requirement": "Exigencia",
     "yours": "Tu nivel",
     "open": "abierto",
     "evidence_one": "de {{count}} medición",
     "evidence_other": "de {{count}} mediciones",
     "noDiscipline": "Sin disciplina elegida no hay exigencia contra la que leer el perfil. Elige una en tu perfil.",
-    "tooFew": "En cuanto un eje de tu disciplina tenga una posición, aparecerá aquí.",
+    "tooFew": "En cuanto un eje de tu disciplina esté cubierto, aquí aparece la comparación.",
     "unmeasured": "Aún sin medir — la mayor incógnita, no un hallazgo:",
     "pending": "KYDON todavía no tiene una medición para esto:",
     "unweighted": "Ejes métricos sin nivel de exigencia, por eso sin clasificar:",
-    "where": "La app muestra ambos juntos. Qué entrenas lo decides tú, con tu entrenador.",
+    "where": "Qué se deriva de ello es decisión tuya — con tu entrenador.",
     "all": "Todos los ejes",
-    "method": "Orden: primero los ejes que la disciplina exige mucho y en los que tu percentil es bajo. Es una regla de ordenación de KYDON sin fuente científica. «Abierto» significa: exigencia desde {{req}} y percentil inferior a {{score}}."
+    "method": "El orden es el del perfil, no una clasificación: los percentiles de grupos distintos no se pueden ordenar entre sí. «Abierto» es una regla de KYDON sin fuente científica: exigencia desde {{req}} y percentil inferior a {{score}}."
   },
   "competition": {
     "title": "Tu competición",
@@ -1732,7 +1732,7 @@
       "sub_previous": "comparado con la medición anterior"
     },
     "gap": {
-      "title": "Mayor brecha medible",
+      "title": "Abierto frente a la exigencia",
       "body": "En el perfil actual este eje está en el percentil {{score}}, con una exigencia alta de la disciplina. Una brecha medible no es la causa del rendimiento en competición.",
       "none": "En el perfil actual ningún eje de exigencia alta está por debajo de la mitad de la referencia.",
       "open": "Al perfil de rendimiento"

@@ -155,7 +155,7 @@ export function requiredTests(discipline: Pick<Discipline, 'tests'>, results: St
     })
 }
 
-/** Größte belegte Lücke: offene, gemessene Achse mit dem größten Hebel. */
+/** Belegte Lücke: die erste offene, gemessene Achse in Profilreihenfolge (keine Rangfolge). */
 export function largestGap(gap: RequirementGap): PerformanceDimension | null {
   return gap.ranked.find((r) => r.open && r.measurements > 0 && r.dimension != null)?.dimension ?? null
 }

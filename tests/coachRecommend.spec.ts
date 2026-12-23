@@ -17,7 +17,7 @@ const ASOF = new Date('2026-10-27T00:00:00Z')
 const daysAgo = (n: number) => new Date(ASOF.getTime() - n * 86_400_000).toISOString()
 const result = (slug: string, age: number): StoredResult => ({ id: `${slug}-${age}`, testSlug: slug, performedAt: daysAgo(age), score: 10, values: {}, metrics: {} }) as unknown as StoredResult
 const gate = (open: boolean): GateResult => ({ rows: [], requiredTotal: 2, requiredOk: open ? 2 : 1, missing: [], overall: 'MODERATE', level: open ? 'PRESCRIBE' : 'ANALYZE', open })
-const row = (dimension: RequirementRow['dimension'], leverage: number, open = true, measurements = 2): RequirementRow => ({ axisId: String(dimension), dimension, requirement: 0.9, score: 40, leverage, open, measurements, evidence: 'weak' })
+const row = (dimension: RequirementRow['dimension'], open = true, measurements = 2): RequirementRow => ({ axisId: String(dimension), dimension, requirement: 0.9, score: 40, open, measurements, evidence: 'weak' })
 const gap = (rows: RequirementRow[]): RequirementGap => ({ disciplineId: 'hyrox', ranked: rows, unmeasured: [], unweighted: [], openCount: rows.length })
 
 const hyrox = disciplineById('hyrox')!
@@ -25,7 +25,7 @@ const fresh = coreSlugs(hyrox).map((s) => result(s, 10))
 const base = (over: Partial<CoachInput> = {}): CoachInput => ({
   discipline: hyrox,
   gate: gate(true),
-  gap: gap([row('strength_endurance', 50)]),
+  gap: gap([row('strength_endurance')]),
   results: fresh,
   plans: index.plans,
   rules: index.methodRules,
@@ -131,8 +131,8 @@ test.describe('KYDON-Coach: Fachlogik', () => {
     expect(r.best!.reviewed).toBe(true)
   })
 
-  test('größte belegte Lücke: offen und gemessen; Geräteabgleich nur mit Angabe', () => {
-    expect(largestGap(gap([row('power', 80, false), row('endurance', 60, true, 0), row('max_strength', 40)]))).toBe('max_strength')
+  test('belegte Lücke: die erste offene und gemessene Achse; Geräteabgleich nur mit Angabe', () => {
+    expect(largestGap(gap([row('power', false), row('endurance', true, 0), row('max_strength')]))).toBe('max_strength')
     expect(largestGap(gap([]))).toBeNull()
     const weeks = { PLN_HYROX_BASE_8W: JSON.parse(readFileSync(new URL('../src/data/library/plans/PLN_HYROX_BASE_8W.json', import.meta.url), 'utf8')) }
     const exercises = JSON.parse(readFileSync(new URL('../src/data/library/exerciseRegistry.json', import.meta.url), 'utf8'))

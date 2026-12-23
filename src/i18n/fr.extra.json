@@ -656,7 +656,7 @@
       "newcomers": "Nouveaux",
       "newcomersIntro": "Situés après une session — pas après six mois d'observation.",
       "newcomer": "depuis {{days}} jours · {{results}} mesures · {{covered}} axes sur {{total}} couverts",
-      "lever": "Plus grand levier face à l'exigence : {{axis}}",
+      "compared": "Axes avec comparaison : {{axes}}",
       "limiter": "En retrait par rapport aux autres axes : {{axis}}",
       "noNewcomers": "Aucun nouveau pour l'instant — personne avec une première mesure dans les {{days}} derniers jours."
     },
@@ -3241,7 +3241,7 @@
     },
     "cards": {
       "strongest": "Plus grande force",
-      "gap": "Plus grand écart mesurable",
+      "gap": "Ouvert face à l’exigence",
       "change": "Plus grande évolution",
       "next": "Prochain test recommandé",
       "none": "Pas encore déterminable.",
@@ -4054,7 +4054,7 @@
       "block": {
         "name": "Bloc de développement",
         "why": "Un bloc limité dans le temps issu de la bibliothèque, puis une nouvelle mesure. Aucune lacune n’est encore établie ; vérifie que le plan convient à ton sport.",
-        "whyGap": "Un bloc limité dans le temps, car ta plus grande lacune établie concerne : {{dimension}}. Vérifie que le plan convient à ton sport, puis mesure à nouveau."
+        "whyGap": "Un bloc limité dans le temps parce qu’un écart établi porte sur {{dimension}}. Vérifie que le plan convient à ton sport, puis mesure à nouveau."
       },
       "external": {
         "name": "Accompagnement externe",
@@ -5595,7 +5595,7 @@
   },
   "coachRec": {
     "title": "Coach KYDON : plan adapté",
-    "subtitle": "D’après le sport, l’objectif et la phase, le plus grand écart mesuré, le temps et le matériel",
+    "subtitle": "Selon le sport, l’objectif et la phase, un écart établi, le temps et le matériel",
     "testsTitle": "Tests obligatoires du profil ({{n}})",
     "test": {
       "ok": "il y a {{days}} jours (au plus {{max}})",
@@ -5610,7 +5610,7 @@
     "reason": {
       "fit_match": "Conçu pour ton sport (attribution du catalogue de programmes).",
       "fit_supports": "Entraîne une qualité que ton sport exige fortement.",
-      "gap": "Vise ton plus grand écart mesuré : {{dimension}} (classement, pas une promesse d’effet).",
+      "gap": "Vise un écart établi : {{dimension}} (un positionnement, sans promesse d’effet).",
       "phase_event": "Correspond à la phase avant la compétition (encore {{weeks}} semaines).",
       "phase_base": "Correspond à une phase de base ou de développement (pas de compétition dans les 12 prochaines semaines).",
       "phase_other": "Prévu pour une autre phase que la tienne actuellement.",
@@ -7562,11 +7562,9 @@
   },
   "lever": {
     "noReference": "Mesuré, mais sans groupe de comparaison adapté :",
-    "whyTop": "En tête parce que l’exigence est élevée et la marge grande, plus que sur les axes suivants.",
     "requirementOf": "{{value}} sur 1",
     "requirementSource": "Fixé par KYDON, sans source scientifique",
-    "noneRanked": "Aucun axe de ta discipline n’est situé, il n’y a donc pas d’ordre.",
-    "whyOnly": "Le seul axe de ta discipline qui est situé. Il n’y a pas encore d’ordre."
+    "noneRanked": "Aucun axe de ta discipline n’est situé, il n’y a donc pas d’ordre."
   },
   "competition": {
     "houseRule": "Règle KYDON, non vérifiée scientifiquement : Les dates de test 12, 6 et 2 semaines avant la compétition sont une proposition."

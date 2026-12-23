@@ -656,7 +656,7 @@
       "newcomers": "Nykommere",
       "newcomersIntro": "Plassert etter én økt — ikke etter seks måneders observasjon.",
       "newcomer": "i {{days}} dager · {{results}} målinger · {{covered}} av {{total}} akser dekket",
-      "lever": "Største hevstang mot kravet: {{axis}}",
+      "compared": "Akser med sammenligning: {{axes}}",
       "limiter": "Ligger bak de andre aksene: {{axis}}",
       "noNewcomers": "Ingen nykommer for øyeblikket — ingen med første måling de siste {{days}} dagene."
     },
@@ -3241,7 +3241,7 @@
     },
     "cards": {
       "strongest": "Største styrke",
-      "gap": "Største målbare gap",
+      "gap": "Åpent mot kravet",
       "change": "Største endring",
       "next": "Anbefalt neste test",
       "none": "Kan ikke fastslås ennå.",
@@ -4054,7 +4054,7 @@
       "block": {
         "name": "Utviklingsblokk",
         "why": "En tidsbegrenset blokk fra biblioteket, mål deretter på nytt. Ingen svakhet er påvist ennå; sjekk at planen passer idretten din.",
-        "whyGap": "En tidsbegrenset blokk, fordi den største påviste svakheten din er {{dimension}}. Sjekk at planen passer idretten din, og mål deretter på nytt."
+        "whyGap": "En tidsbegrenset blokk fordi det er et dokumentert hull i {{dimension}}. Sjekk at planen passer idretten din, og mål deretter på nytt."
       },
       "external": {
         "name": "Ekstern veiledning",
@@ -5595,7 +5595,7 @@
   },
   "coachRec": {
     "title": "KYDON-coach: passende plan",
-    "subtitle": "Ut fra idrett, mål og fase, største målte gap, tid og utstyr",
+    "subtitle": "Ut fra idrett, mål og fase, dokumentert hull, tid og utstyr",
     "testsTitle": "Obligatoriske tester i profilen ({{n}})",
     "test": {
       "ok": "for {{days}} dager siden (høyst {{max}})",
@@ -5610,7 +5610,7 @@
     "reason": {
       "fit_match": "Bygget for idretten din (programkatalogens tildeling).",
       "fit_supports": "Trener en evne idretten din krever mye av.",
-      "gap": "Retter seg mot ditt største målte gap: {{dimension}} (inndeling, ikke en påstand om effekt).",
+      "gap": "Sikter på et dokumentert hull: {{dimension}} (en plassering, ikke et løfte om effekt).",
       "phase_event": "Passer til fasen før konkurransen ({{weeks}} uker igjen).",
       "phase_base": "Passer til en oppbyggings- eller grunnfase (ingen konkurranse de neste 12 ukene).",
       "phase_other": "Ment for en annen fase enn den du er i nå.",
@@ -7562,11 +7562,9 @@
   },
   "lever": {
     "noReference": "Målt, men uten passende sammenligningsgruppe:",
-    "whyTop": "Står øverst fordi kravet er høyt og det samtidig er mye rom oppover, mer enn på aksene under.",
     "requirementOf": "{{value}} av 1",
     "requirementSource": "Fastsatt av KYDON, uten studiekilde",
-    "noneRanked": "Ingen akse i disiplinen din er plassert, derfor finnes det ingen rekkefølge.",
-    "whyOnly": "Den eneste plasserte aksen i disiplinen din. Det finnes ingen rekkefølge ennå."
+    "noneRanked": "Ingen akse i disiplinen din er plassert, derfor finnes det ingen rekkefølge."
   },
   "competition": {
     "houseRule": "KYDON-regel, ikke vitenskapelig vurdert: Testdatoene 12, 6 og 2 uker før konkurransen er et forslag."

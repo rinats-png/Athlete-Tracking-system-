@@ -7,9 +7,9 @@ import type { RadarAxis } from '../src/types/domain'
 /** Trainingsbereich Etappe 6: Bewertungstor und Leistungsprofil. */
 
 const ASOF = new Date('2026-10-05T00:00:00Z')
-const row = (axisId: string, dimension: RequirementRow['dimension'], requirement: number, measurements: number): RequirementRow => ({ axisId, dimension, requirement, score: measurements ? 40 : null, leverage: measurements ? 30 : null, open: false, measurements, evidence: 'weak' })
+const row = (axisId: string, dimension: RequirementRow['dimension'], requirement: number, measurements: number): RequirementRow => ({ axisId, dimension, requirement, score: measurements ? 40 : null, open: false, measurements, evidence: 'weak' })
 const axis = (axisId: string, count: number, daysAgo: number | null): RadarAxis => ({ axisId, dimension: null, score: 40, testCount: count, hasData: count > 0, latestPerformedAt: daysAgo == null ? null : new Date(ASOF.getTime() - daysAgo * 86_400_000).toISOString() })
-const gapOf = (rows: RequirementRow[]): RequirementGap => ({ disciplineId: 'judo', ranked: rows.filter((r) => r.leverage != null), unmeasured: rows.filter((r) => r.score == null), unweighted: [], openCount: 0 })
+const gapOf = (rows: RequirementRow[]): RequirementGap => ({ disciplineId: 'judo', ranked: rows.filter((r) => r.score != null), unmeasured: rows.filter((r) => r.score == null), unweighted: [], openCount: 0 })
 
 test.describe('Bewertungstor: Fachlogik', () => {
   const rows = [row('a', 'endurance', 0.9, 3), row('b', 'max_strength', 0.8, 2), row('c', 'power', 0.5, 0)]

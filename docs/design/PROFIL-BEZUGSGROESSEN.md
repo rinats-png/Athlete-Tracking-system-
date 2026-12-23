@@ -123,6 +123,14 @@ Die zwei roten Fälle (`design-befunde` «Urteil aus Literaturwert»,
 Literaturwert am Ergebnis. Der neue Messfehler-Stand aus `cloud/b-entwicklung`
 verlangt dafür zusätzliche Angaben; die Prüfdaten haben sie nicht.
 
+## Anforderungslücke ohne Rangfolge (P9)
+
+`requirementGap` sortiert nicht mehr: Die Achsen stehen in der festen
+Reihenfolge des Profils, die verrechnete Zahl (Anforderung × Abstand zu 100)
+gibt es nicht mehr. Damit folgen auch Planvorschlag, Empfehlung, «Heute»,
+Leistungsprofil und Trainerübersicht (dort jetzt «Achsen mit Vergleich»).
+«Offen» bleibt als gekennzeichnete KYDON-Regel.
+
 ## 5. Offen
 
 - Der Designstand ist vorläufig; spätere Commits sind nachzuziehen.

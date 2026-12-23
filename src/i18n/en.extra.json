@@ -656,7 +656,7 @@
       "newcomers": "Newcomers",
       "newcomersIntro": "Placed after one session — not after six months of watching.",
       "newcomer": "for {{days}} days · {{results}} measurements · {{covered}} of {{total}} axes covered",
-      "lever": "Largest leverage against the requirement: {{axis}}",
+      "compared": "Axes with a comparison: {{axes}}",
       "limiter": "Falls behind the other axes: {{axis}}",
       "noNewcomers": "No newcomer at the moment — nobody with a first measurement in the last {{days}} days."
     },
@@ -3241,7 +3241,7 @@
     },
     "cards": {
       "strongest": "Biggest strength",
-      "gap": "Largest measurable gap",
+      "gap": "Open against the demand",
       "change": "Biggest change",
       "next": "Recommended next test",
       "none": "Cannot be determined yet.",
@@ -4054,7 +4054,7 @@
       "block": {
         "name": "Development block",
         "why": "A time-limited block from the library, then measure again. No gap is established yet; check that the plan fits your sport.",
-        "whyGap": "A time-limited block, because your largest established gap is {{dimension}}. Check that the plan fits your sport, then measure again."
+        "whyGap": "A time-limited block because there is an evidenced gap in {{dimension}}. Check whether the plan suits your sport, then measure again."
       },
       "external": {
         "name": "Outside coaching",
@@ -5595,7 +5595,7 @@
   },
   "coachRec": {
     "title": "KYDON coach: matching plan",
-    "subtitle": "From sport, goal and phase, largest measured gap, time and equipment",
+    "subtitle": "From sport, goal and phase, evidenced gap, time and equipment",
     "testsTitle": "Required tests of the profile ({{n}})",
     "test": {
       "ok": "{{days}} days ago (at most {{max}})",
@@ -5610,7 +5610,7 @@
     "reason": {
       "fit_match": "Built for your sport (programme catalogue assignment).",
       "fit_supports": "Trains an ability your sport strongly demands.",
-      "gap": "Targets your largest measured gap: {{dimension}} (classification, not a claim of effect).",
+      "gap": "Targets an evidenced gap: {{dimension}} (a placement, not a claim of effect).",
       "phase_event": "Fits the phase before your competition ({{weeks}} weeks left).",
       "phase_base": "Fits a build or base phase (no competition in the next 12 weeks).",
       "phase_other": "Meant for a different phase than your current one.",
@@ -7562,11 +7562,9 @@
   },
   "lever": {
     "noReference": "Measured, but without a matching comparison group:",
-    "whyTop": "Listed first because demand is high here and there is also much room above, more than on the axes below.",
     "requirementOf": "{{value}} of 1",
     "requirementSource": "Set by KYDON, no study source",
-    "noneRanked": "No axis of your discipline has a placement, so there is no order.",
-    "whyOnly": "The only axis of your discipline with a placement. There is no order yet."
+    "noneRanked": "No axis of your discipline has a placement, so there is no order."
   },
   "competition": {
     "houseRule": "KYDON rule, not scientifically reviewed: The test dates 12, 6 and 2 weeks before the competition are a suggestion."

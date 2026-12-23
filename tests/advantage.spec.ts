@@ -81,7 +81,7 @@ test.describe('Anforderungslücke und Wettkampf auf der Übersicht', () => {
     await expect(lever.getByText(/Keine Achse deiner Disziplin ist eingeordnet/)).toBeVisible()
     await expect(lever.getByText(/Hebel \d+/)).toHaveCount(0)
     // Die App sagt WO, nicht WAS.
-    await expect(lever.getByText(/Was du trainierst, entscheidest du/)).toBeVisible()
+    await expect(lever.getByText(/Was daraus folgt, entscheidest du/)).toBeVisible()
 
     const competition = page.getByTestId('competition-panel')
     await expect(competition.getByText('Landesmeisterschaft')).toBeVisible()
@@ -104,16 +104,16 @@ test.describe('Anforderungslücke und Wettkampf auf der Übersicht', () => {
     await expect(zeile).toContainText(/Anforderung.*von 1.*Festlegung von KYDON, ohne Studienquelle/s)
     await expect(zeile).toContainText(/Dein Stand.*P\d+.*aus 1 Messung/s)
     await expect(zeile).toContainText('2026')
-    await expect(zeile.getByTestId('lever-why')).toContainText('Die einzige Achse deiner Disziplin')
+    await expect(lever).not.toContainText(/am meisten|grösste Hebel/i)
     await expect(lever).not.toContainText(/Hebel|\[0\d\]/)
-    await expect(lever.getByText(/Was du trainierst, entscheidest du/)).toBeVisible()
+    await expect(lever.getByText(/Was daraus folgt, entscheidest du/)).toBeVisible()
   })
 
   test('die Analyse zeigt die ganze Rangfolge samt Rechenweg', async ({ page }) => {
     await openDemo(page)
     await page.goto('/analyse', { waitUntil: 'domcontentloaded' })
     const lever = page.getByTestId('lever-panel')
-    await expect(lever.getByText(/Sortierregel von KYDON ohne Studienquelle/)).toBeVisible()
+    await expect(lever.getByText(/die des Profils, keine Rangfolge/)).toBeVisible()
   })
 
   test('ohne Wettkampf führt die Fläche ins Profil, und ein Datum dort macht den Rahmen', async ({ page }) => {

@@ -656,7 +656,7 @@
       "newcomers": "Nieuwkomers",
       "newcomersIntro": "Geplaatst na één sessie — niet na zes maanden kijken.",
       "newcomer": "sinds {{days}} dagen · {{results}} metingen · {{covered}} van {{total}} assen gedekt",
-      "lever": "Grootste hefboom tegenover de eis: {{axis}}",
+      "compared": "Assen met een vergelijking: {{axes}}",
       "limiter": "Blijft achter bij de andere assen: {{axis}}",
       "noNewcomers": "Momenteel geen nieuwkomer — niemand met een eerste meting in de laatste {{days}} dagen."
     },
@@ -3241,7 +3241,7 @@
     },
     "cards": {
       "strongest": "Grootste sterkte",
-      "gap": "Grootste meetbare kloof",
+      "gap": "Open ten opzichte van de eis",
       "change": "Grootste verandering",
       "next": "Aanbevolen volgende test",
       "none": "Nog niet te bepalen.",
@@ -4054,7 +4054,7 @@
       "block": {
         "name": "Ontwikkelblok",
         "why": "Een tijdelijk blok uit de bibliotheek, daarna opnieuw meten. Er is nog geen tekort aangetoond; controleer of het plan bij je sport past.",
-        "whyGap": "Een tijdelijk blok, omdat je grootste aangetoonde tekort bij {{dimension}} ligt. Controleer of het plan bij je sport past en meet daarna opnieuw."
+        "whyGap": "Een blok voor beperkte tijd omdat er een aangetoond gat is bij {{dimension}}. Controleer of het plan bij je sport past en meet daarna opnieuw."
       },
       "external": {
         "name": "Externe begeleiding",
@@ -5595,7 +5595,7 @@
   },
   "coachRec": {
     "title": "KYDON-coach: passend plan",
-    "subtitle": "Op basis van sport, doel en fase, grootste gemeten tekort, tijd en materiaal",
+    "subtitle": "Uit sport, doel en fase, aangetoond gat, tijd en materiaal",
     "testsTitle": "Verplichte tests van het profiel ({{n}})",
     "test": {
       "ok": "{{days}} dagen geleden (hooguit {{max}})",
@@ -5610,7 +5610,7 @@
     "reason": {
       "fit_match": "Gebouwd voor jouw sport (toewijzing van de programmacatalogus).",
       "fit_supports": "Traint een vermogen dat jouw sport sterk vraagt.",
-      "gap": "Richt zich op je grootste gemeten tekort: {{dimension}} (indeling, geen effectclaim).",
+      "gap": "Richt zich op een aangetoond gat: {{dimension}} (een inschaling, geen belofte van effect).",
       "phase_event": "Past bij de fase voor de wedstrijd (nog {{weeks}} weken).",
       "phase_base": "Past bij een opbouw- of basisfase (geen wedstrijd in de komende 12 weken).",
       "phase_other": "Bedoeld voor een andere fase dan je huidige.",
@@ -7562,11 +7562,9 @@
   },
   "lever": {
     "noReference": "Gemeten, maar zonder passende vergelijkingsgroep:",
-    "whyTop": "Staat bovenaan omdat hier veel gevraagd wordt en er tegelijk veel ruimte naar boven is, meer dan bij de assen eronder.",
     "requirementOf": "{{value}} van 1",
     "requirementSource": "Vastgesteld door KYDON, zonder studiebron",
-    "noneRanked": "Geen as van je discipline is ingeschaald, daarom is er geen volgorde.",
-    "whyOnly": "De enige ingeschaalde as van je discipline. Er is nog geen volgorde."
+    "noneRanked": "Geen as van je discipline is ingeschaald, daarom is er geen volgorde."
   },
   "competition": {
     "houseRule": "KYDON-regel, niet wetenschappelijk getoetst: De testmomenten 12, 6 en 2 weken voor de wedstrijd zijn een voorstel."

@@ -15,7 +15,9 @@ Netz für Entwicklung und eigene Ziele, drei getrennte Schwerpunktlisten, Gruppe
 |---|---|
 | Spätere Commits von `cloud/s-design-gesamt` nachziehen | Sitzung Design |
 | Zwei Prüffälle zum Literaturwert rot seit dem neuen Messfehler-Stand | Sitzung Entwicklung und Design |
-| Hebel-Karte ohne Rangziffer und ohne «Hebel»-Zahl (P9) umgebaut: Bestätigung | Abnahme |
+| P9 umgesetzt: keine Rangziffer, keine «Hebel»-Zahl, feste Profilreihenfolge in Karte, Trainerübersicht, «Heute», Leistungsprofil, Planvorschlag und Empfehlung: Bestätigung | Abnahme |
+| Preistext zur Anforderungslücke («am meisten bringt») verspricht eine Rangfolge, die es nicht mehr gibt | Betreiber |
+| Planvorschlag und Empfehlung nehmen offene Achsen jetzt in Profilreihenfolge statt nach Grösse der Lücke: fachlich bestätigen | Koordination |
 | `design-system` «Demobestand: Netz oder Grund» zählt vor dem nachgeladenen Netz und ist gelegentlich rot | Sitzung Design |
 | «Wieder zu testen» ohne eigenen Abstand: Profil nennt die KYDON-Vorgabe, Ergebnis keinen Termin | Koordination |
 | Trainerliste, Export, Teilbild und Trainingsschwerpunkte zeigen ohne Einstufung weiter nichts | Koordination |

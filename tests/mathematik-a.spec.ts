@@ -8,7 +8,7 @@ import * as An from '../src/domain/analytics'
 import { groupStats, leadingMethod } from '../src/domain/groupStats'
 import { compareOnTest, comparableTests, groupAxisStats, compareOnAxes } from '../src/domain/groupCompare'
 import { groupHeatmap } from '../src/domain/groupHeatmap'
-import { requirementGap, biggestLever } from '../src/domain/requirementGap'
+import { requirementGap } from '../src/domain/requirementGap'
 import { cohortContribution, cohortStanding } from '../src/domain/communityCohort'
 import { coachProof } from '../src/domain/coachProof'
 import { parseReportedSets, reportedMoves, reportedSets, setsByExercise } from '../src/domain/assignmentReport'
@@ -1137,22 +1137,19 @@ test.describe('Gruppe und Team', () => {
     expect(c.pattern).toBe(false)
   })
 
-  test('A-54 Anforderungslücke: Hebel = Anforderung × (100 − Perzentil)', () => {
+  test('A-54 Anforderungslücke: feste Profilreihenfolge, keine verrechnete Zahl (P9)', () => {
     const r = rng(54)
     const weights = discipline.dimensionWeights as Record<string, number>
     for (let i = 0; i < 300; i++) {
       const axes = discipline.axisIds.map((id) => ({ axisId: id, dimension: null, score: r() < 0.2 ? null : Math.round(r() * 1000) / 10, testCount: 1, latestPerformedAt: null, hasData: true }) as RadarAxis)
       const gap = requirementGap(axes, discipline.id)
-      let previous = Infinity
+      const ids = gap.ranked.map((x) => x.axisId)
+      expect(ids).toEqual(discipline.axisIds.filter((id) => ids.includes(id)))
       for (const row of gap.ranked) {
-        const w = weights[row.dimension!]
-        close(row.leverage, w * (100 - row.score!), 0.0501)
-        expect(row.leverage!).toBeLessThanOrEqual(previous)
-        previous = row.leverage!
-        expect(row.open).toBe(w >= 0.7 && row.score! < 50)
+        expect(row).not.toHaveProperty('leverage')
+        expect(row.open).toBe(weights[row.dimension!] >= 0.7 && row.score! < 50)
       }
       close(gap.openCount, gap.ranked.filter((x) => x.open).length, 0)
-      expect(biggestLever(gap)?.axisId).toBe(gap.ranked[0]?.axisId)
       expect(gap.unmeasured.length).toBe(axes.filter((a) => a.score == null).length)
     }
     expect(disciplineById(discipline.id)).toBeTruthy()

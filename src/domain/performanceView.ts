@@ -145,7 +145,7 @@ export interface AthleteToday {
   confidence: { level: ConfidenceLevel; score: number }
   coverage: Coverage | null
   changes: RecentChange[]
-  /** Größte messbare Lücke im vorhandenen Profil — nur wenn eine Achse offen ist. */
+  /** Erste offene Achse in Profilreihenfolge, keine Rangfolge. */
   gap: RequirementRow | null
   /** Höchstes Perzentil INNERHALB der Gruppe, gegen die die meisten Achsen stehen; ohne zweite Achse dort kein Vergleich. */
   strongest: (RequirementRow & { basis: AxisBasis | null }) | null

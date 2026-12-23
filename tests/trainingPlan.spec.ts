@@ -12,7 +12,6 @@ const row = (dimension: PerformanceDimension, open: boolean, measurements: numbe
   dimension,
   requirement: 0.9,
   score: open ? 30 : 80,
-  leverage: 50,
   open,
   measurements,
   evidence: measurements >= 3 ? 'strong' : measurements === 2 ? 'moderate' : 'weak',
