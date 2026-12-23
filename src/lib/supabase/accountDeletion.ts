@@ -13,6 +13,8 @@ import { forgetSharedState } from './syncState'
 export type PendingDeletion = { user: string; data: 'kept' | 'gone' }
 
 const CHANGED = 'kydon.deletion.pending'
+/** «Konto weiter nutzen» ist geschehen: offene Meldungen zum Löschversuch sind überholt. */
+export const RESUMED = 'kydon.deletion.resumed'
 /** Der Server kennt die Funktion nicht: in dieser Sitzung nicht noch einmal fragen. */
 let unknown = false
 /** Einmal je Sitzung gefragt; neu nach einem Löschversuch oder wenn die Frage nicht durchkam. */
@@ -68,6 +70,7 @@ export async function resumeAccount(): Promise<boolean> {
     const seen = user ? await serverDeletion(supabase, user) : 'unavailable'
     if (typeof seen !== 'object') forgetSharedState()
     recheckDeletion()
+    window.dispatchEvent(new Event(RESUMED))
     return true
   } catch {
     return false

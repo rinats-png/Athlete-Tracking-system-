@@ -165,6 +165,9 @@ export async function asRun<T>(run: () => Promise<T>): Promise<T> {
   }
 }
 
+/** Wurde seit dem Beginn des laufenden Abgleichs gelöscht? Dann darf er auch am Gerät nichts mehr ändern. */
+export const runStopped = (): boolean => runMark != null && runMark !== stopMark()
+
 export function stopRuns(): void {
   stops += 1
   try {

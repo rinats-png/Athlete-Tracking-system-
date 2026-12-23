@@ -4,6 +4,7 @@ import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { clearAccount, isBoth, plansForRole, readAccount } from './account'
 import { currentUser, deleteAccount, signOut } from '@/lib/supabase/auth'
+import { RESUMED } from '@/lib/supabase/accountDeletion'
 import { readDeletion, unclearDeletion } from '@/lib/supabase/deletionNote'
 import { onSyncPreferenceChange, syncEnabled } from '@/lib/supabase/syncPreference'
 import { othersHere, wipeAccount, wipeDevice } from '@/lib/store/wipeDevice'
@@ -48,6 +49,11 @@ export function AccountPanel() {
     if (unclearDeletion()) void currentUser().then(() => setUnclear(unclearDeletion()))
   }, [])
   const unclearHere = unclear != null && (storedUser()?.id ?? unclear) === unclear ? unclear : null
+  useEffect(() => {
+    const clear = () => setDeleteError(null)
+    window.addEventListener(RESUMED, clear)
+    return () => window.removeEventListener(RESUMED, clear)
+  }, [])
   const [syncOn, setSyncOn] = useState(syncEnabled)
   useEffect(() => onSyncPreferenceChange(() => setSyncOn(syncEnabled())), [])
   const half = readDeletion()

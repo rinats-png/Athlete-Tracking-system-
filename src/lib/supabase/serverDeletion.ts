@@ -56,6 +56,8 @@ export async function heedServerDeletion(supabase: SupabaseClient): Promise<bool
   // Ohne gültige Anmeldung sagt der Abgleich selbst, woran es liegt.
   if (seen === 'failed') return !(await supabase.auth.getUser()).data.user
   if (seen === 'unavailable' || !seen.fresh || seen.at == null) return true
+  // Ist das Konto noch gesperrt, ruht der Abgleich und der Zeitpunkt bleibt neu: erst entscheidet ein Mensch.
+  if ((await supabase.rpc('my_account_deletion')).data === true) return false
   forgetSharedState()
   dropConsents(user)
   try {
@@ -64,4 +66,19 @@ export async function heedServerDeletion(supabase: SupabaseClient): Promise<bool
     /* Dann wird beim nächsten Mal noch einmal vergessen; das entfernt nichts. */
   }
   return true
+}
+
+/**
+ * Stand der Löschungen, wie ihn der Server JETZT kennt. Ein Lauf merkt ihn sich vor dem Lesen und fragt nach den
+ * Zeilen noch einmal: Hat er sich geändert, sehen leere Listen nur aus wie «dort gelöscht». Mit Migration B steht
+ * der Zeitpunkt in derselben Transaktion wie das Löschen; ohne sie folgt der Vermerk erst kurz danach.
+ */
+export async function deletionStamp(supabase: SupabaseClient): Promise<string | null> {
+  const user = storedUser()?.id
+  if (!user) return null
+  const seen = await serverDeletion(supabase, user)
+  if (seen === 'failed') return null
+  if (seen !== 'unavailable') return `at:${seen.at}`
+  const { data, error } = await supabase.auth.getUser()
+  return error ? null : `flag:${data.user?.app_metadata?.data_deleted === true}`
 }

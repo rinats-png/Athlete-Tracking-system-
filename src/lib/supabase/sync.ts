@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { syncEnabled } from './syncPreference'
-import { heedServerDeletion } from './serverDeletion'
-import { asRun, getSupabase, versionRefusals } from './client'
+import { deletionStamp, heedServerDeletion } from './serverDeletion'
+import { asRun, getSupabase, runStopped, versionRefusals } from './client'
 import { CURRENT_SCHEMA_VERSION, emptyAthlete, parseAthlete } from '@/lib/store/schema'
 import { readAthlete } from '@/lib/store/readAthlete'
 import { isWriteLocked, newId, type StoredAthlete, type StoredData } from '@/lib/store/localStore'
@@ -531,7 +531,7 @@ class Run {
 
   /** Vor jedem Vergleichen und jedem Schreiben: gilt dieser Lauf noch? */
   private check(): void {
-    if (!holds(this.binding)) throw new Superseded()
+    if (!holds(this.binding) || runStopped()) throw new Superseded()
   }
 
   private save(): void {
@@ -661,9 +661,19 @@ class Run {
 
   // --- Ein Durchgang -------------------------------------------------------------------
 
+  private stamp: string | null = null
+
+  private async stampNow(): Promise<string> {
+    const stamp = await deletionStamp(this.supabase)
+    if (stamp == null) throw new Interrupted()
+    return stamp
+  }
+
   /** `true`: Gerät und Server stimmen überein, soweit niemand entscheiden muss. */
   async round(): Promise<boolean> {
     const { base } = this
+    // Vor dem ersten Lesen: was seither gelöscht wurde, zeigt der zweite Blick unten.
+    this.stamp ??= await this.stampNow()
     // Den Zähler ZUERST: jede Revision bis dahin ist sichtbar, wenn danach gelesen wird.
     const { data: counter, error } = await this.supabase.from('sync_revisions').select('revision, purged_through').eq('owner_id', this.uid).maybeSingle()
     if (error) throw new Interrupted()
@@ -698,6 +708,8 @@ class Run {
       if (unsure || typeof pool !== 'string') throw new Interrupted()
       if (pool !== this.uid) throw new PoolChanged()
     }
+    // Ebenso nach einer Löschung der eigenen Daten auf einem anderen Gerät: erst der nächste Lauf vergleicht wieder.
+    if (this.uid === this.me && (await this.stampNow()) !== this.stamp) throw new Interrupted()
     // Was seit den Köpfen verschwunden ist, sagt der nächste Durchgang. Sonst gilt je Athlet EINE Antwort.
     if (wanted.some((id) => !contents.has(id)) || (await this.purgedMeanwhile(purgedThrough))) return false
     for (const [id, row] of contents) heads.set(id, row)
