@@ -124,7 +124,7 @@ function FormPanel({ m }: { m: RunMetrics }) {
     return (
       <Panel className="mb-4" data-testid="form-missing">
         <PanelHeader title={t('runs.dash.form.title')} />
-        <p className="px-4 pb-3 text-[12px] leading-relaxed text-ink-muted">{m.formOld ? <span data-testid="form-old">{t('runs.dash.form.gapOld')}</span> : m.series.days.length >= 28 && gap ? gap : t('runs.dash.form.tooShort')}</p>
+        <p className="px-4 pb-3 text-[12px] leading-relaxed text-ink-muted">{m.formOld ? <span data-testid="form-old">{t('runs.dash.form.gapOld')} {t('runs.dash.form.gapOldFix')} <Link to="/tagebuch" className="underline">{t('runs.dash.form.gapLink')}</Link></span> : m.series.days.length >= 28 && gap ? gap : t('runs.dash.form.tooShort')}</p>
       </Panel>
     )
   const s = m.series

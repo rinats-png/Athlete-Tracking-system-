@@ -291,7 +291,7 @@ test('Bildschirm: Verlauf, Ergebnis, Testdetail und Fragen nennen denselben Grun
   }, [profil('p3', 34, '2026-05-03'), profil('p2', 24, '2026-05-02'), profil('p1', 25, '2026-05-01')])
   const main = page.locator('main')
   await page.goto('/verlauf', { waitUntil: 'domcontentloaded' })
-  await expect(page.getByTestId('history-not-comparable').first()).toContainText('2')
+  await expect(page.getByTestId('history-incomparable').first()).toContainText('vergleicht ihn aber nicht')
   await expect(page.getByTestId('history-protocol')).toHaveCount(0)
   await expect(page.getByTestId('history-verdict')).toHaveText('Mit Vorbehalt, kein Vergleich')
   await page.goto('/ergebnis/p3', { waitUntil: 'domcontentloaded' })

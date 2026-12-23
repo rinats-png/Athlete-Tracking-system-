@@ -2765,6 +2765,7 @@
         "gap_other": "{{count}} dager av de siste 35 er uavklarte: derfor finnes det ingen formverdi, ingen økning og ikke noe belastningsforhold (ensformighet krever de siste 7 dagene). Hviledager fører du i dagboken.",
         "gapLink": "Til dagboken",
         "gapOld": "Eldre dager uten opplysning virker fortsatt: alt etter hva som skjedde på dem, ville resultatet blitt et annet. Derfor viser KYDON verken tall eller formord.",
+        "gapOldFix": "Å føre inn tidligere hviledager i dagboken hjelper med å avklare det.",
         "gapDiary_one": "Av disse {{count}} med trening bare i dagboken: belastningen mangler her. Den teller når økten er importert som aktivitet.",
         "gapDiary_other": "Av disse {{count}} med trening bare i dagboken: belastningen mangler her. Den teller når økten er importert som aktivitet.",
         "note": "Form = kondisjon minus tretthet (Banister, 42 og 7 dager). Belastning er varighet ganger pulsandel i andre. KYDON-regel, ikke vitenskapelig prøvd: KYDON har selv valgt grensene for ordene. «Uthvilt» betyr bare mindre belastning enn før og er ingen klarering.",

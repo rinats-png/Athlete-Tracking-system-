@@ -2765,6 +2765,7 @@
         "gap_other": "{{count}} dagar av de senaste 35 är oklara: därför finns inget formvärde, ingen ökning och ingen belastningskvot (enformighet kräver de senaste 7 dagarna). Vilodagar för du in i dagboken.",
         "gapLink": "Till dagboken",
         "gapOld": "Äldre dagar utan uppgift påverkar fortfarande: beroende på vad som hände då skulle resultatet bli ett annat. Därför visar KYDON varken siffror eller formord.",
+        "gapOldFix": "Om du för in tidigare vilodagar i dagboken hjälper det att reda ut det.",
         "gapDiary_one": "Varav {{count}} med träning bara i dagboken: belastningen saknas här. Den räknas när passet har importerats som aktivitet.",
         "gapDiary_other": "Varav {{count}} med träning bara i dagboken: belastningen saknas här. Den räknas när passet har importerats som aktivitet.",
         "note": "Form = kondition minus trötthet (Banister, 42 och 7 dagar). Belastning är tid gånger pulsandel i kvadrat. KYDON-regel, inte vetenskapligt prövad: KYDON har själv valt gränserna för orden. ”Utvilad” betyder bara mindre belastning än tidigare och är inget klartecken.",

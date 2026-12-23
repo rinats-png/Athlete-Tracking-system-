@@ -2765,6 +2765,7 @@
         "gap_other": "{{count}} días de los últimos 35 están sin aclarar: por eso no hay valor de forma, ni aumento, ni relación de carga (la monotonía necesita los últimos 7 días). Los días de descanso los anotas en el diario.",
         "gapLink": "Ir al diario",
         "gapOld": "Días antiguos sin datos todavía influyen: según lo que pasó en ellos, el resultado sería otro. Por eso KYDON no muestra ni cifras ni palabra de forma.",
+        "gapOldFix": "Anotar en el diario los días de descanso pasados ayuda a aclararlo.",
         "gapDiary_one": "De ellos, {{count}} con entrenamiento solo en el diario: su carga falta aquí. Cuenta cuando la sesión se importa como actividad.",
         "gapDiary_other": "De ellos, {{count}} con entrenamiento solo en el diario: su carga falta aquí. Cuenta cuando la sesión se importa como actividad.",
         "note": "Forma = fitness menos fatiga (Banister, 42 y 7 días). La carga es la duración por la fracción de frecuencia cardiaca al cuadrado. Regla de KYDON, no comprobada científicamente: KYDON ha elegido los límites de las palabras. «Fresco» solo significa menos carga que antes y no es una autorización.",

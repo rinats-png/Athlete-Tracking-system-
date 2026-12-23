@@ -2765,6 +2765,7 @@
         "gap_other": "{{count}} dagen van de laatste 35 zijn onbekend: daarom is er geen vormwaarde, geen toename en geen belastingsverhouding (eentonigheid heeft de laatste 7 dagen nodig). Rustdagen voer je in het dagboek in.",
         "gapLink": "Naar het dagboek",
         "gapOld": "Oudere dagen zonder gegevens werken nog door: afhankelijk van wat er toen was, zou het resultaat anders zijn. Daarom toont KYDON geen cijfers en geen vormwoord.",
+        "gapOldFix": "Eerdere rustdagen in het dagboek aanvullen helpt om dit op te helderen.",
         "gapDiary_one": "Daarvan {{count}} met training alleen in het dagboek: de belasting ontbreekt hier. Die telt zodra de training als activiteit is geïmporteerd.",
         "gapDiary_other": "Daarvan {{count}} met training alleen in het dagboek: de belasting ontbreekt hier. Die telt zodra de training als activiteit is geïmporteerd.",
         "note": "Vorm = fitheid min vermoeidheid (Banister, 42 en 7 dagen). Belasting is duur maal hartslagfractie in het kwadraat. KYDON-regel, niet wetenschappelijk getoetst: KYDON heeft de grenzen van de woorden zelf gekozen. “Fris” betekent alleen minder belasting dan ervoor en is geen vrijgave.",

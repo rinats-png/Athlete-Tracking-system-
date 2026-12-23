@@ -13,6 +13,7 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { Thumb } from '@/components/ui/PhotoCard'
 import { testThumbImage } from '@/data/testImages'
 import { ExcludedNote } from '@/features/shared/ExcludedNote'
+import { WithoutValueList } from '@/features/shared/WithoutValueList'
 import { useLocale } from '@/features/shared/useLocale'
 import { PlanRetest } from './PlanRetest'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -84,6 +85,16 @@ export function HistoryHome() {
   const comparable = activeSlug ? comparableResults(data.results, activeSlug, device) : []
 
   if (measured.length === 0) {
+    // Ergebnisse ohne Wert sind trotzdem da: zeigen statt «Noch kein Verlauf».
+    if (data.results.length > 0)
+      return (
+        <>
+          <ScreenHeader eyebrow={t('historyHome.eyebrow')} title={t('historyHome.title')} intro={t('historyHome.intro')} />
+          <Panel>
+            <WithoutValueList results={data.results} profile={data.profile} />
+          </Panel>
+        </>
+      )
     return <EmptyState title={t('historyHome.emptyTitle')} body={t('historyHome.emptyBody')} />
   }
 
@@ -214,6 +225,12 @@ export function HistoryHome() {
           </>
         )}
       </Panel>
+
+      {data.results.some((r) => r.score == null) && (
+        <Panel className="mt-4">
+          <WithoutValueList results={data.results} profile={data.profile} />
+        </Panel>
+      )}
 
       {/* Die jüngste Messung im Einzelnen: jeder Vergleich, umschaltbar. Die Kurve steht schon darüber. */}
       {comparable.length > 0 && (

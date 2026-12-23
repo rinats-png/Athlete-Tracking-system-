@@ -21,7 +21,7 @@ test('B2: fehlt eine Pflichteingabe, bleibt die Zahl sichtbar, aber ohne Verglei
 })
 
 test('B3: Sprungprofil ohne gespeichertes Körpergewicht bleibt unangetastet', () => {
-  const r = { ...erg('fv_profile_jump', { height1Cm: 40, load2Kg: 40, height2Cm: 34 }, { pmax_w_per_kg_fv: 25.7 }, 25.7), bodyWeightKg: null }
+  const r = { ...erg('fv_profile_jump', { pushOffCm: 40, sjHeight1Cm: 40, load2Kg: 40, sjHeight2Cm: 34 }, { pmax_w_per_kg_fv: 25.7 }, 25.7), bodyWeightKg: null }
   expect(underCurrentRules(r)).toBe(r)
 })
 
@@ -31,7 +31,7 @@ test('B4: Cooper unter der Nullstelle nennt die entfallene Kennzahl', () => {
 })
 
 test('B5: genau 3,5-fache Zeit ist noch gültig', () => {
-  for (const t200 of [80, 86, 97, 101, 123, 157, 301]) expect(swimCssIssue(3.5 * t200, t200), String(t200)).toBeNull()
+  for (const t200 of [80, 86, 97, 101, 105, 123, 157, 193, 210, 301, 386, 387, 420]) expect(swimCssIssue(3.5 * t200, t200), String(t200)).toBeNull()
 })
 
 test('B6: Ermüdung aus unmöglichen Eingaben entfällt, ohne erste 30 s bleibt alles', () => {
