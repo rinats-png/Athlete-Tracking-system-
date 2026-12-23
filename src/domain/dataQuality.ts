@@ -3,7 +3,7 @@ import type { StoredResult } from '@/lib/store/localStore'
 import { getTest } from '@/data/testCatalog'
 import { ageAt } from '@/domain/age'
 import { criticalSpeedFromRuns, CS_MAX_SECONDS, CS_MIN_SECONDS } from '@/domain/fieldPhysiology'
-import { lowEffortIsFine } from '@/domain/testEffort'
+import { lowEffortIsFine, SUBMAXIMAL_RPE } from '@/domain/testEffort'
 
 /**
  * Datenqualität je Ergebnis.
@@ -23,9 +23,6 @@ export interface QualityAssessment {
   /** i18n-Schlüssel der Begründungen. */
   reasons: string[]
 }
-
-/** Unterhalb dieses RPE gilt ein Maximaltest als nicht ausbelastet. */
-const SUBMAXIMAL_RPE = 8
 
 /** Mindestabweichung vom eigenen Mittel, ab der ein Wert überhaupt auffällt. */
 const RELATIVE_OUTLIER_FLOOR = 0.25

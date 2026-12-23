@@ -1789,7 +1789,7 @@ test.describe('Training', () => {
       expect(got.feedbackCount).toBe(rated.length)
       if (rated.length) near(got.mean, avg(rated), 1e-12)
       else expect(got.mean).toBeNull()
-      expect(got.suggestedPct).toBe(rated.length < 2 ? null : avg(rated) <= 2 ? 10 : avg(rated) >= 4 ? -10 : null)
+      expect(got.suggestedPct).toBe(rated.length < 2 ? null : avg(rated) <= 2 ? null : avg(rated) >= 4 ? -10 : null)
     }
     expect(reviewFeedback({ startDay: add(TODAY, -2), completions: [] } as Any, TODAY).reason).toBe('too_early')
     expect(reviewFeedback({ startDay: add(TODAY, -9), completions: [completion(1, 1, true)] } as Any, TODAY).suggestedPct).toBe(-10)

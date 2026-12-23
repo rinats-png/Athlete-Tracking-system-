@@ -18,6 +18,8 @@ import type { ImportReport } from '@/domain/planFile'
 import { PlanExportButton, PlanImportButton, SaveTemplateButton } from '@/features/plan/PlanFileTools'
 import { cn } from '@/lib/utils'
 import { localDay } from '@/domain/diary'
+import { SafetyNote, SafetyTags } from '@/features/library/SafetyNote'
+import { safetyIdOfBlock } from '@/domain/exerciseCaution'
 
 /**
  * Eigener Plan (Trainingsbereich Etappe 4): Name, Länge, Phase, dann Einheiten
@@ -48,11 +50,12 @@ function Exercises({ block, session, onResult }: { block: import('@/lib/store/lo
   const linkable = (i: number) => i > 0 && ['exercise', 'library_exercise'].includes(session.blocks[i].type) && ['exercise', 'library_exercise'].includes(session.blocks[i - 1].type)
   return (
     <div className="mt-2 border-t border-line pt-2" data-testid={`own-ex-${session.id}`}>
+      <SafetyNote ids={session.blocks.map(safetyIdOfBlock)} className="mb-2" />
       {session.blocks.map((b, i) => (
         <div key={i} className="flex flex-wrap items-center justify-between gap-x-2 text-[14px]">
           <span>
             {groups.get(i) && <span className="mr-2 rounded-pill bg-accent-quiet px-2 text-[11px] text-accent-text" data-testid={`own-superset-${session.id}-${i}`}>{t('setlog.superset', { letter: groups.get(i) })}</span>}
-            {blockText(b, t as never)}
+            {blockText(b, t as never)} <SafetyTags id={safetyIdOfBlock(b)} />
           </span>
           <span className="flex items-center">
             {linkable(i) && (
@@ -76,7 +79,7 @@ function Exercises({ block, session, onResult }: { block: import('@/lib/store/lo
               <li key={h.key ?? h.customId}>
                 <button type="button" data-testid={`own-ex-hit-${h.key ?? h.customId}`} onClick={() => setPicked({ key: h.key, name: h.name })} className="flex min-h-11 items-center gap-2 rounded-pill border border-line px-3 text-[13px]">
                   {img && <img {...pictureProps(img, 24)} alt="" width={24} height={24} className="h-6 w-6 rounded object-cover" />}
-                  {h.name}
+                  <span className="text-left">{h.name} <SafetyTags id={h.key} /></span>
                 </button>
               </li>
             )

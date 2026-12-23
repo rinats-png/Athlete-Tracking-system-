@@ -197,5 +197,13 @@ test.describe('Befund: Rangfolge und Einstufung', () => {
     expect(de.finding.easy_too_hard.text).not.toContain('Wer locker meint')
     for (const k of ['hard_too_hard', 'volume_jump', 'easy_too_hard', 'overload']) expect(de.finding[k].text, k).toContain('KYDON-Regel')
     expect(de.dash.findingNote).toContain('30 Wochenkilometern')
+    expect(de.dash.findingNote).toContain('zwei abgeschlossene Wochen')
   })
+})
+
+test('der Tempo-Befund bleibt auch ab 10 Läufen ein Hinweis (schwellen.md: ohne Quelle)', () => {
+  const m = computeRunMetrics(steadyBlock())!
+  const f = findFinding({ ...m, jump: null, form: null, intensity: { ...m.intensity, easyRuns12w: [], hardSessions12w: 0 }, paceAtHr: { ...(m.paceAtHr ?? { bandLo: 135, bandHi: 145 }), deltaSPerKm: -20, runsInBand: 12 } as NonNullable<typeof m.paceAtHr> })
+  expect(f.kind).toBe('progress')
+  expect(f.basis).toBe('hint')
 })

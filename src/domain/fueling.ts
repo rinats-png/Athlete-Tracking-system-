@@ -54,6 +54,8 @@ export const CARB_BANDS: Record<LoadLevel, [number, number]> = {
  * Plateau ab etwa 1,6 g/kg, oberer Rand des Konfidenzintervalls bei 2,2).
  * Die Obergrenze ist am Volltext noch gegenzulesen (docs/fuel.md §8).
  */
+// Entscheid des Auftraggebers (docs/fuel.md §1 Nr. 5), auf alle Sportarten übertragen. ISSN 2017 (CC BY 4.0)
+// nennt 1,4–2,0 für die meisten Trainierenden. Nur Erwachsene.
 export const PROTEIN_BAND: [number, number] = [1.6, 2.2]
 
 /** Mittlere Trainingsminuten je Tag → Stufe. Festlegung dieser App. */
@@ -73,7 +75,7 @@ export interface DailyFuelNeed {
   level: LoadLevel
   weightKg: number
   carbsG: [number, number]
-  /** Null unter 18: die Spanne stammt aus Daten Erwachsener. */
+  /** Null unter 18 (KYDON-Regel, nicht wissenschaftlich geprüft). */
   proteinG: [number, number] | null
   /** Tage mit Tagebucheintrag in den letzten sieben. */
   daysWithEntry: number
@@ -124,12 +126,30 @@ export function intraSessionBand(durationMin: number): IntraBand {
   return { kind: 'range', lo: 30, hi: 90 }
 }
 
+/**
+ * Quelle und Prüfstatus einer Spanne. `ai_read_dc_version`: KI-Lesung der
+ * Fassung der Dietitians of Canada von Thomas, Erdman & Burke (2016), keine
+ * Fachfreigabe. `kydonFloor`: über 150 min nennt die Quelle nur «bis 90»;
+ * die Untergrenze 30 dort ist eine KYDON-Setzung.
+ */
+export interface IntraBasis {
+  sourceId: 'thomas2016'
+  check: 'ai_read_dc_version'
+  kydonFloor: boolean
+}
+
+export function intraBasis(durationMin: number, band: IntraBand): IntraBasis | null {
+  if (band.kind !== 'range') return null
+  return { sourceId: 'thomas2016', check: 'ai_read_dc_version', kydonFloor: durationMin > 150 }
+}
+
 export interface SessionFueling {
   sessionId: string
   day: string
   durationMin: number
   carbsPerHour: number | null
   band: IntraBand
+  basis: IntraBasis | null
   /** Liegt die Zufuhr unter der unteren Grenze der Spanne? null ohne Angabe oder ohne Spanne. */
   belowBand: boolean | null
   /** Schweissrate in l/h: (Masse vorher − nachher + Trinkmenge) / Stunden. */
@@ -155,7 +175,7 @@ export function sessionFueling(s: StoredDiarySession, day: string): SessionFueli
     // Ohne Trinkmenge wäre die Rate geraten: fehlend ist nicht null.
     if (s.fluidMl != null) sweatRateLph = Math.round(((lossKg + s.fluidMl / 1000) / hours) * 100) / 100
   }
-  return { sessionId: s.id, day, durationMin: s.durationMin, carbsPerHour, band, belowBand, sweatRateLph, massLossPct, giScore: s.giScore ?? null, energyFeel: s.energyFeel ?? null }
+  return { sessionId: s.id, day, durationMin: s.durationMin, carbsPerHour, band, basis: intraBasis(s.durationMin, band), belowBand, sweatRateLph, massLossPct, giScore: s.giScore ?? null, energyFeel: s.energyFeel ?? null }
 }
 
 /** Alle Einheiten mit irgendeiner Verpflegungsangabe in den letzten `days` Tagen, jüngste zuerst. */
@@ -210,6 +230,8 @@ export function bandPosition(rate: number, band: { minPctWeek: number; maxPctWee
 
 // --- Regeln ----------------------------------------------------------------------
 
+// Mindestzahlen und Fristen (2 Fälle in 14 Tagen, Pause 14 Tage, giScore >= 2, 2 Wägungen je Woche;
+// Turnier 10/30 min): Festlegungen von KYDON. Nicht so ändern, dass Hinweise seltener erscheinen.
 const fuelingBelowPlan: InsightRule = {
   id: 'fueling_below_plan',
   version: FUELING_VERSION,

@@ -9,12 +9,10 @@ import type { StoredResult } from '@/lib/store/localStore'
  * gemessen wird und WAS. Sie legt nicht fest, was zwischen den Messungen
  * trainiert wird (§81). Drei Termine auf ein Ziel sind der Rhythmus, den
  * die Diagnostik selbst vorgibt: erst die Grundlage, dann das Spezifische,
- * zuletzt ein Formcheck kurz genug vor dem Tag, dass er ihn nicht stört.
+ * zuletzt ein Formcheck.
  *
- * DIE ABSTÄNDE sind Produktentscheidungen und stehen offen: 12, 6 und 2
- * Wochen. Sie folgen dem Wiederholungsabstand der App (42 Tage, nextTest.ts)
- * — zwischen zwei Kontrollpunkten liegt mindestens der Abstand, ab dem ein
- * zweiter Test etwas anderes misst als der erste.
+ * DIE ABSTÄNDE: KYDON-Festlegung ohne Literaturbeleg — 12/6/2 Wochen, Fenster
+ * ±7 Tage, höchstens 4 Tests (Formcheck 2).
  */
 
 export type CheckpointKind = 'foundation' | 'specific' | 'form'
