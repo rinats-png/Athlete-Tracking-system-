@@ -48,8 +48,8 @@
  "uebergaben": 1,
  "seit": "2026-12-23T17:39Z",
  "aktiv": "2026-12-23T21:26Z",
- "verdichtungen": 3,
- "ergebnis": "b-kontosicht dddbb212 eingeführt, Rückfrage bei Bestand ohne Besitzer gebaut, Lücke behoben (gelöschtes Konto kam aus zweitem Fenster zurück). Noch rot, alle schon auf dddbb212: alteAppAktualisiert 381 und 482 (Team), fremdpruefung-loeschen K1 anderer und K5, sync-eingabe 164, security 179. Nicht abgenommen.",
+ "verdichtungen": 4,
+ "ergebnis": "Z2, Z3a, Z1 der Fremdprüfung an b672f1e1 rot nachgestellt und behoben, Nachprüfung offen. Grenze: Uhr geht nach und Einheit/Tag/Mahlzeit gelöscht, kommt weiter zurück. Nicht abgenommen.",
  "gleich": 0,
- "commit": "5d990683dc97d09b1d224d8de04f3484605d11fa"
+ "commit": "0a6da0641103f3620b4baf40f8718c98e65be2cf"
 }
