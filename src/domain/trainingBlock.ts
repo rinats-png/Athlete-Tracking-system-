@@ -6,7 +6,6 @@ import type { SportFamily, Phase } from '@/domain/trainingTypes'
 import type { StoredPlanCompletion, StoredPlannedSession, StoredResult, StoredTrainingBlock } from '@/lib/store/localStore'
 import { MOVE_GRACE_DAYS, addDays, blockEndDay, blockWeek, completionKey, dayNum, dayStr, inheritedTime, isDone, occurrences, openOccurrencesOn, sessionDate, sessionInWeek, type Occurrence } from '@/domain/blockDays'
 
-export * from '@/domain/blockDays'
 
 /**
  * Trainingsblock: Übernahme eines Plans, Coach Override, Wochenprüfung und
@@ -301,11 +300,6 @@ export function blockReport(block: StoredTrainingBlock, results: StoredResult[],
     return final ? { metric, status: 'measured', report: judgedChange(results, final, context) } : { metric, status: 'open', report: null }
   })
   return { planned, done, metrics, finished }
-}
-
-/** Der Block, der gezeigt wird: der aktive, sonst der zuletzt geänderte. */
-export function shownBlock(blocks: StoredTrainingBlock[]): StoredTrainingBlock | null {
-  return blocks.find((b) => b.status === 'active') ?? [...blocks].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0] ?? null
 }
 
 /** Reihenfolge der Phasen für den nächsten Block. Der Taper hängt an einem Wettkampftermin und wird nicht vorgeschlagen. */

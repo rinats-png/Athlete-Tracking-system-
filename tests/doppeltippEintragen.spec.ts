@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { openDemo } from './helpers'
 import type { LibraryExercise, PlanWeek, ProgramIndex } from '../src/domain/libraryTypes'
 import { materializePlan } from '../src/domain/library'
-import { occurrences } from '../src/domain/trainingBlock'
+import { occurrences } from '../src/domain/blockDays'
 
 /** Ein Doppeltipp auf «Eintragen» darf die nachrückende Einheit nicht mitbuchen. */
 

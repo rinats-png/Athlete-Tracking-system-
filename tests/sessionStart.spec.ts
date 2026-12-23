@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { openDemo, querBlickDannHochkant } from './helpers'
 import type { LibraryExercise, PlanWeek, ProgramIndex } from '../src/domain/libraryTypes'
 import { materializePlan } from '../src/domain/library'
-import { occurrences } from '../src/domain/trainingBlock'
+import { occurrences } from '../src/domain/blockDays'
 import { parseConditioning, safeBack, startSuggestions } from '../src/domain/sessionStart'
 
 /** «Training starten» aus der geplanten Einheit: Lauf-Intervalle, Intervalluhr, freier Lauf. */

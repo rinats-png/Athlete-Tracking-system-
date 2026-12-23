@@ -27,6 +27,7 @@ import { useActiveWorkout } from '@/lib/activeWorkout'
 import { useQuickTimer, useQuickTimerOpen } from '@/lib/quickTimer'
 import { useForgottenWorkout } from '@/features/workout/useForgottenWorkout'
 import { onAutoSavedChange, readAutoSaved } from '@/lib/workoutPrefs'
+import { onPendingReportsChange, ownPendingReports } from '@/lib/pendingReports'
 import { lokalerMessbetrieb, sitzungsaktualisierungAn } from '@/lib/supabase/client'
 import { LoadablePart } from '@/features/shared/LoadablePart'
 
@@ -91,6 +92,8 @@ export function AppShell() {
     window.addEventListener(PUSH_CHANGED, look)
     return () => window.removeEventListener(PUSH_CHANGED, look)
   }, [])
+  const [pendingAsk, setPendingAsk] = useState(() => ownPendingReports().some((r) => r.ask))
+  useEffect(() => onPendingReportsChange(() => setPendingAsk(ownPendingReports().some((r) => r.ask))), [])
   const timer = useQuickTimer()
   const [timerOpen, setTimerOpen] = useQuickTimerOpen()
   // Auf dem eigenen Bildschirm der Einheit (und in der Zusammenfassung) braucht es die Leiste nicht.
@@ -161,7 +164,7 @@ export function AppShell() {
         {someoneGone && <GoneNotice />}
         <AdminBar />
         <AnalyticsConsentStrip />
-        {autoSaved && (
+        {(autoSaved || pendingAsk) && (
           <LoadablePart>
             <ForgottenNotice />
           </LoadablePart>

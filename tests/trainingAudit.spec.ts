@@ -8,7 +8,8 @@ import { diaryKindOfSession, ERGOMETER_IDS } from '../src/domain/activeWorkout'
 import { customSession, type FreePick } from '../src/domain/freeSession'
 import { exportPlan, importPlan, planFileLosses } from '../src/domain/planFile'
 import { saveAsTemplate } from '../src/domain/planLibrary'
-import { addDays, addExercise, addOwnSession, createOwnBlock, mondayOf, moveOccurrence, occurrences, overrideSession, setRotation, weekChecks } from '../src/domain/trainingBlock'
+import { addDays, occurrences } from '../src/domain/blockDays'
+import { addExercise, addOwnSession, createOwnBlock, mondayOf, moveOccurrence, overrideSession, setRotation, weekChecks } from '../src/domain/trainingBlock'
 import { openDemo, PLAN_ON, PLAN_OFF_REASON } from './helpers'
 
 /**
@@ -180,7 +181,8 @@ test.describe('T5: Rotation verwirft keinen Abschluss', () => {
   })
 
   test('Rotation: Doppel ist nur, was in allem gleich ist; der Bericht zählt beide Einheiten', async () => {
-    const { isRecordedCompletion, planDayFor, uniqueCompletions } = await import('../src/domain/trainingBlock')
+    const { isRecordedCompletion, planDayFor } = await import('../src/domain/blockDays')
+    const { uniqueCompletions } = await import('../src/domain/trainingBlock')
     const base = setRotation(todayBlock({ id: 's-a', title: 'A', picks: [pick(SQUAT)] }), true, NOW)
     const c = { sessionId: 's-a', day: '2026-10-28', durationMin: 40, rpe: 6, diarySessionId: null, avgHr: null, maxHr: null, feedback: null, pain: false, planDay: null, sets: [], swaps: [] }
     const b = { ...base, completions: [c] }

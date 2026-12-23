@@ -148,7 +148,8 @@ export const DOCUMENT_COMBAT_TESTS: TestBlueprint[] = [
     primaryUnit: 'Runden',
     fields: [
       { key: 'rounds', type: 'integer', unit: 'Runden', required: true, min: 0, max: 40 },
-      { key: 'partialReps', type: 'integer', unit: 'Wdh.', required: false, min: 0, max: 30 },
+      // Drei Elemente je Runde: mit dem dritten ist die Runde voll.
+      { key: 'partialReps', type: 'integer', unit: 'Wdh.', required: false, min: 0, max: 2 },
       ...HR_AFTER,
       RPE,
     ],
@@ -162,8 +163,8 @@ export const DOCUMENT_COMBAT_TESTS: TestBlueprint[] = [
     name: { de: 'Grappling-Zirkel 5 Minuten', en: 'Five-minute grappling circuit' },
     shortName: { de: 'Grappling 5′', en: 'Grappling 5′' },
     summary: {
-      de: 'Fester Zirkel aus Wurf, Positionswechsel und Aufstehen, fünf Minuten am Stück. Standardisiert das, was das Dokument als «kombinierte Zirkel» beschreibt.',
-      en: 'A fixed circuit of throw, position change and stand-up, five minutes straight. Standardises what the document calls "combined circuits".',
+      de: 'Fester Zirkel aus Wurf, Positionswechsel und Aufstehen, fünf Minuten am Stück.',
+      en: 'A fixed circuit of throw, position change and stand-up, five minutes straight.',
     },
     instructions: {
       de: 'Eine Runde: ein Wurf oder Takedown, ein vollständiger Positionswechsel am Boden, einmal Aufstehen. So viele vollständige Runden wie möglich in fünf Minuten. Partner, Wurf und Position über die Termine gleich halten — der Zirkel ist nur gegen sich selbst vergleichbar, nicht gegen andere Athleten.',
@@ -260,8 +261,8 @@ export const DOCUMENT_COMBAT_TESTS: TestBlueprint[] = [
     name: { de: 'Seilspringen 3 Minuten', en: 'Rope skipping, three minutes' },
     shortName: { de: 'Seilspringen', en: 'Skipping' },
     summary: {
-      de: 'Fussgelenkssteifigkeit und Rhythmus über eine volle Runde. Im Boxen Teil des Aufwärmens und deshalb ohne Zusatzaufwand messbar.',
-      en: 'Ankle stiffness and rhythm over a full round. In boxing it is part of the warm-up, so it is measurable without extra effort.',
+      de: 'Seilsprünge über eine volle Runde; gezählt werden die Sprünge. Im Boxen Teil des Aufwärmens und deshalb ohne Zusatzaufwand messbar.',
+      en: 'Rope skipping over a full round; the jumps are counted. In boxing it is part of the warm-up, so it is measurable without extra effort.',
     },
     instructions: {
       de: 'Drei Minuten Seilspringen, einfache Durchschläge, maximale Zahl. Unterbrechungen zählen und eintragen.',

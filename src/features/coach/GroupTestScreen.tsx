@@ -19,6 +19,7 @@ import { methodChoicesFor } from '@/data/protocolV1'
 import { crossIssues, hasErrors, isDay, valueIssues, type ValidationIssue } from '@/domain/validation'
 import { DurationField } from '@/components/ui/DurationField'
 import { groupStats, MIN_FOR_SPREAD } from '@/domain/groupStats'
+import { ExclusionLines } from '@/features/shared/ExclusionLines'
 import { kioskSupported } from '@/domain/kiosk'
 import { MaxTestWarning } from '@/features/tests/MaxTestWarning'
 import { formatNumber } from '@/lib/format'
@@ -364,6 +365,8 @@ export function GroupTestScreen() {
                 value={t('group.ofTotal', { measured: stats.measured, total: stats.total })}
               />
               {stats.otherMethod > 0 && <Row label={t(slug === 'combat_rounds' ? 'group.otherRounds' : 'group.otherMethod')} value={String(stats.otherMethod)} />}
+              <ExclusionLines excluded={stats.excluded} reasons={['noValue', 'incomparable', 'outdated']} />
+              {stats.noDistance && <p className="text-[11px] text-ink-muted" data-testid="group-no-distance">{t('caveat.noDistance')}</p>}
               {skipped.size > 0 && <Row label={t('testDay.skippedState')} value={String(skipped.size)} />}
             </dl>
             <p className="mt-3 text-[12px] leading-relaxed text-ink-muted">{t('group.caveat')}</p>
@@ -463,7 +466,7 @@ const EntryRow = memo(function EntryRow({
         <div className="mt-1 grid grid-cols-2 gap-2">
           {fields.map((field, i) => {
             const shared = {
-              label: t(`fields.${field.key}`),
+              label: t(`fields.${field.labelKey ?? field.key}`),
               value: values[i],
               onChange: (next: number | null) => onChange(`${id}|${field.key}`, next),
               issues: issues.filter((x) => x.field === field.key),
@@ -499,10 +502,14 @@ const EntryRow = memo(function EntryRow({
   )
 })
 
-/** Pflichtfelder, wenn der Leitwert errechnet wird; sonst `null` (Leitwert direkt). */
+/**
+ * Pflichtfelder, wenn der Leitwert errechnet wird oder ohne weitere Angaben
+ * nichts bedeutet (Last, Strecke, Radzeit …); sonst `null` (Leitwert direkt).
+ * Ohne diese Angaben gälten zwei verschiedene Lasten als dieselbe Messung.
+ */
 function rawFieldsOf(test: TestDefinition) {
-  if (test.fields.some((f) => f.key === test.primaryMetric)) return null
-  return test.fields.filter((f) => f.required || EITHER[test.slug]?.includes(f.key))
+  const needed = test.fields.filter((f) => f.type !== 'choice' && (f.required || EITHER[test.slug]?.includes(f.key)))
+  return needed.length === 1 && needed[0].key === test.primaryMetric ? null : needed
 }
 
 /** Wahlfelder, von denen eines gebraucht wird, weil sonst kein Leitwert entsteht. */
@@ -519,7 +526,7 @@ function rawIssues(test: TestDefinition, fields: TestDefinition['fields'], value
       values[i] != null ? valueIssues(test, f.key, values[i])
         : f.required || (none && f.key === either[0]) ? [{ field: f.key, severity: 'error' as const, messageKey: 'validation.required' }] : [],
     ),
-    ...crossIssues(got),
+    ...crossIssues(got, test.slug),
   ]
 }
 

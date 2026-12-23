@@ -83,7 +83,8 @@ test.describe('Blockansicht: Termine mit Datum', () => {
   test.skip(!['preview', 'on'].includes(process.env.VITE_TRAINING_PLAN ?? ''), 'Trainingsbereich in diesem Bau aus')
 
   test('verschobene Einheit zeigt ihr Datum und «verschoben vom»; Reihenfolge-Plan zeigt «Einheit A»', async ({ page }) => {
-    const { createOwnBlock, addOwnSession, moveOccurrence, occurrences, setRotation } = await import('../src/domain/trainingBlock')
+    const { occurrences } = await import('../src/domain/blockDays')
+    const { createOwnBlock, addOwnSession, moveOccurrence, setRotation } = await import('../src/domain/trainingBlock')
     const now = new Date().toISOString()
     const today = now.slice(0, 10)
     let b = createOwnBlock({ id: 'b', name: 'Plan', family: null, disciplineId: null, phase: 'BUILD', weeks: 4, startDay: today, now })

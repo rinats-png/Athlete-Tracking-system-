@@ -46,6 +46,7 @@ export interface RequirementRow {
   /** Ob die Achse als offen gilt — siehe OPEN_AXIS_MIN_REQUIREMENT / _MAX_SCORE. */
   open: boolean
   measurements: number
+  measured: boolean
   evidence: Evidence
 }
 
@@ -53,7 +54,7 @@ export interface RequirementGap {
   disciplineId: string | null
   /** Eingereihte Achsen, grösster Hebel zuerst. */
   ranked: RequirementRow[]
-  /** Achsen der Disziplin ohne Messung — die grösste Unbekannte, kein Befund. */
+  /** Achsen der Disziplin ohne Punktwert. `measured` trennt «nicht gemessen» von «ohne Referenz». */
   unmeasured: RequirementRow[]
   /** Kennzahlachsen ohne Anforderungshöhe: gemessen, aber nicht einzureihen. */
   unweighted: RequirementRow[]
@@ -101,6 +102,7 @@ export function requirementGap(axes: RadarAxis[], disciplineId: string | null | 
       leverage,
       open: requirement != null && score != null && requirement >= OPEN_AXIS_MIN_REQUIREMENT && score < OPEN_AXIS_MAX_SCORE,
       measurements,
+      measured: axis?.hasData === true,
       evidence: evidenceFrom(measurements),
     }
   })

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { isForgotten, type ActiveWorkout } from '@/domain/activeWorkout'
 import { readActiveWorkout, onActiveWorkoutChange, useActiveWorkout } from '@/lib/activeWorkout'
-import { onceAcrossWindows, personShown, useShowsPerson } from '@/lib/personShown'
+import { personShown, useShowsPerson } from '@/lib/personShown'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { isWriteLocked } from '@/lib/store/localStore'
 
@@ -26,10 +26,11 @@ const DELETED_WAIT_MS = 3_000
  * Löschmarke. Im Zweifel bleibt die Einheit liegen.
  */
 export function useForgottenWorkout(): void {
-  const { mode, foreign, saveWorkout, athletes, syncTarget, activeAthleteId } = useAppData()
+  const data = useAppData()
+  const { mode, foreign, athletes, syncTarget, activeAthleteId } = data
   useShowsPerson(useActiveWorkout() ? activeAthleteId : null)
-  const save = useRef(saveWorkout)
-  save.current = saveWorkout
+  const app = useRef(data)
+  app.current = data
   const own = mode !== 'demo' && !foreign
   const people = athletes.map((a) => a.id).join('|')
   // Nicht gleich beim Start: die Zweitschrift bringt vielleicht noch einen neueren Bestand.
@@ -54,7 +55,7 @@ export function useForgottenWorkout(): void {
       // Aus einer neueren Fassung: gespeichert würde nichts, beendet wird dann auch nichts.
       if (!w || w.startedAt === stuck || isWriteLocked() || !(isForgotten(w, Date.now()) || (await deleted(w)))) return
       const m = await import('./saveForgotten')
-      if (!(await onceAcrossWindows(`kydon-forgotten:${w.startedAt}`, () => m.saveForgotten(w, (x, opts) => save.current(x, opts), here)))) stuck = w.startedAt
+      if (!(await m.saveForgotten(w, (x, opts) => app.current.saveWorkout(x, opts), { app: app.current }))) stuck = w.startedAt
     }
     const check = () => {
       if (busy) return

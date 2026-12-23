@@ -21,6 +21,9 @@
   # Die Zuweisung braucht die Migration 20261005100000_plan_assignments.sql in Supabase.
   VITE_TRAINING_PLAN = "preview"
   VITE_PLAN_ASSIGN = "on"
+  # Betreiberentscheidung 08, Nr. 10: keine automatischen, persönlichen Empfehlungen aus
+  # ungeprüften Regeln. Ohne die Zeile wäre es ebenfalls aus; sie macht den Entscheid sichtbar.
+  VITE_PLAN_ADVICE = "off"
   # Sprachmodell-Umformulierung (Entscheidung des Inhabers, 5. Oktober 2026): in der
   # Auslieferung eingeschaltet. Die Edge Function `phrase` und ihr Schlüssel müssen im
   # Supabase-Projekt eingerichtet sein; ohne sie fällt jede Antwort auf die Vorlage

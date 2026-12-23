@@ -1,4 +1,5 @@
 import { ageAt } from '@/domain/age'
+import { adviceMode } from '@/lib/adviceMode'
 import { SupervisionNote } from '@/features/plan/SupervisionNote'
 import { BLOCK_V41_DEFAULTS } from '@/domain/trainingBlock'
 import { useMemo, useState } from 'react'
@@ -21,11 +22,15 @@ import { cn } from '@/lib/utils'
 import { GOAL_OF_FAMILY, planFit } from '@/domain/library'
 import { FitTag, useMySport } from '@/features/library/bits'
 import { localDay } from '@/domain/diary'
+import { weekPlanMethods } from '@/domain/builtInMethods'
+import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
 
 /**
  * Planbibliothek, Plan-Detail und «Plan anpassen» (Trainingsbereich Etappe 2).
  *
- * Alle Vorlagen sind ungeprüft und erscheinen nur hinter dem Vorschauschalter.
+ * Alle Vorlagen sind ungeprüft und so gekennzeichnet. Sie erscheinen, sobald der
+ * Trainingsbereich an ist, auch in `on`; Dosis und Auswahl aus ungeprüften Regeln
+ * nur mit dem Empfehlungsschalter (`useRules`).
  * Jede Einheit zeigt, ob ihre Dosis aus einer Regel stammt oder offen ist.
  */
 const GOALS = ['all', 'base', 'strength', 'power', 'event'] as const
@@ -135,6 +140,7 @@ export function PlanTemplateDetailScreen() {
         <ul>{tpl.slots.map((s) => <SlotRow key={s.key} tpl={tpl} slot={s} />)}</ul>
         <p className="border-t border-line px-4 py-2 text-[11px] text-ink-muted">{t('tpl.structureNote')}</p>
       </Panel>
+      <BuiltInMethodNotes ids={weekPlanMethods(tpl.slots.map((s) => s.intent), tpl)} testId="tpl-method" className="mb-4" />
       <Link to={`/plan/vorlagen/${tpl.id}/anpassen`} data-testid="tpl-fit-link" className="k-action inline-flex min-h-11 items-center px-5 text-[13px] font-semibold">
         {t('tpl.fit.cta')}
       </Link>
@@ -169,6 +175,8 @@ export function PlanTemplateFitScreen() {
             equipment,
             hrMaxPlausible: profile.maxHr != null,
             mode,
+            // Dosis und Auswahl aus ungeprüften Regeln sind Empfehlungen: nur mit deren Schalter.
+            useRules: adviceMode() !== 'off',
             startDay,
             eventDay: eventDay || null,
             today: today(),
@@ -253,7 +261,7 @@ export function PlanTemplateFitScreen() {
                   <span className="ml-2 text-[12px] font-normal text-ink-muted"><WeeksText from={s.weekFrom} to={s.weekTo} weeks={tpl.weeks} /></span>
                 </p>
                 <p className="text-[12px] text-ink-secondary">{s.ruleId ? t(`plan.rules.${s.ruleId}.title`) : t('tpl.openDose')}</p>
-                <SupervisionNote ruleId={s.ruleId} />
+                <SupervisionNote ruleId={s.ruleId ?? tpl.slots.find((x) => s.id.startsWith(`${x.key}-d`))?.ruleId} />
                 {s.blocks.map((b, i) => <p key={i} className="mt-1 text-[14px]">{blockText(b, t)}</p>)}
               </li>
             ))}

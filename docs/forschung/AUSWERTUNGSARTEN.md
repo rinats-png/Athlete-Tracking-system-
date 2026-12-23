@@ -19,13 +19,13 @@ Ein Test kann mehrere Arten tragen; die Spalten ergeben zusammen nicht 161.
 
 | Auswertungsart | ja | bedingt | nein | unzulässig |
 |---|---|---|---|---|
-| Norm | 0 | 15 | 141 | 5 |
-| Empirisch | 3 | 10 | 143 | 5 |
-| Orientierung | 15 | 32 | 109 | 5 |
-| Entwicklung | 88 | 72 | 0 | 1 |
-| Ziel | 88 | 72 | 0 | 1 |
+| Norm | 0 | 15 | 142 | 5 |
+| Empirisch | 3 | 10 | 144 | 5 |
+| Orientierung | 15 | 32 | 110 | 5 |
+| Entwicklung | 89 | 72 | 0 | 1 |
+| Ziel | 89 | 72 | 0 | 1 |
 
-Keine sinnvolle Auswertung: **1** von 161 Tests (`taaa_test`). Heute nur Entwicklung und Ziel, kein Fremdvergleich: 143.
+Keine sinnvolle Auswertung: **1** von 162 Tests (`taaa_test`). Heute nur Entwicklung und Ziel, kein Fremdvergleich: 144.
 
 ## Was für die bedingten Orientierungen fehlt
 
@@ -79,6 +79,7 @@ Keine sinnvolle Auswertung: **1** von 161 Tests (`taaa_test`). Heute nur Entwick
 | Griffkraft (Handdynamometer) (`grip_strength`) | bedingt | nein | ja | bedingt | bedingt |
 | Hang am gestreckten Arm (`grip_hang_time`) | nein | nein | nein | ja | ja |
 | Wiederholte Würfe 30 s (`repeated_throws_30s`) | nein | nein | nein | ja | ja |
+| Gerade Schläge 30 s (`straight_punches_30s`) | nein | nein | nein | ja | ja |
 | Schlagtest 60 s (`punch_test_60s`) | nein | nein | nein | ja | ja |
 | Tritttest 60 s (`kick_test_60s`) | nein | nein | nein | ja | ja |
 | Unterarmstütz (isometrisch) (`plank_hold`) | bedingt | nein | bedingt | ja | ja |
@@ -247,6 +248,7 @@ Entwicklung und Ziel haben dieselbe Bedingung und stehen deshalb in einer Spalte
 | `grip_strength` | bedingt: Verteilung vorhanden, als Orientierung gebunden; für eine Norm müssten Protokoll und Gruppe zur Quelle passen [10.1007/s11357-021-00410-5, 10.1371/journal.pone.0113637, 10.1016/j.jshs.2024.101014] | nein: Kein geeigneter Datensatz im Bestand | ja: Platz zwischen den Marken der Quelle, ohne Stufe, 120 bis 3339 Personen je Gruppe [10.1007/s11357-021-00410-5, 10.1371/journal.pone.0113637, 10.1016/j.jshs.2024.101014] | bedingt: Nur mit demselben Gerät |
 | `grip_hang_time` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Quelle misst etwas anderes: Keine Streckhang-Normen für Erwachsene. Vorhandenes ist gedeckelt und geschlechtsgemischt, klein oder in Wahrheit ein Beugehang [10.3390/jfmk11040400] | ja: Gleiche Anleitung genügt |
 | `repeated_throws_30s` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Quelle misst etwas anderes: Keine Vergleichswerte für 30 s Partnerwürfe gefunden. Gleiche Dauer nur an der Wurfpuppe: DT30 (Bai u. a. 2024, CC BY, 28 Elite-Ringerinnen) [10.5114/jhk/187855] | ja: Gleiche Anleitung genügt |
+| `straight_punches_30s` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Nur zwölf Personen veröffentlicht, gezeigt wird erst ab 30; dazu eigene Vorgaben für Sack und Handschuhe [10.3390/sports12090231] | ja: Gleiche Anleitung genügt |
 | `punch_test_60s` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Keine Vergleichswerte für die maximale Schlagzahl am Sack in 60 s gefunden. Gefundene Verfahren dauern 8 s, 30 s oder 3 min oder sind taktgeführt | ja: Gleiche Anleitung genügt |
 | `kick_test_60s` | nein: Keine geprüfte Norm im Bestand | nein: Kein geeigneter Datensatz im Bestand | nein: Keine Vergleichswerte für die Trittzahl in 60 s gefunden (auch koreanische Elite-Taekwondo-Referenzwerte, 10.24985/kjss.2025.36.1.110, enthalten keine Trittzahl) | ja: Gleiche Anleitung genügt |
 | `plank_hold` | bedingt: Verteilung vorhanden, gesperrt: Protokoll weicht ab [10.1186/s12889-018-5891-x] | nein: Kein geeigneter Datensatz im Bestand | bedingt: Die Quelle zählt jeden Formfehler, die App nur das Absinken der Hüfte. Der Betreiber entscheidet über die Anleitung, bis dahin kein Vergleich [10.1186/s12889-018-5891-x] | ja: Gleiche Anleitung genügt |

@@ -9,7 +9,10 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { useLocale } from '@/features/shared/useLocale'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { planMode } from '@/domain/planMode'
-import { openToDo, type Occurrence } from '@/domain/trainingBlock'
+import { shownBlock, type Occurrence } from '@/domain/blockDays'
+import { openToDo } from '@/domain/trainingBlock'
+import { lockedPlan, openPlan } from '@/domain/selfMadePlan'
+import { PlanLockedNotice } from '@/features/plan/PlanLockedNotice'
 import { AREA_IMAGES, sessionThumbImage } from '@/data/visuals'
 import { sessionName } from '@/features/plan/planText'
 import { SearchEntry } from '@/features/search/SearchEntry'
@@ -30,13 +33,16 @@ export function TrainingStartScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
   const { trainingBlocks } = useAppData()
-  const block = trainingBlocks.find((b) => b.status === 'active') ?? null
+  // Ohne Plan-Schalter (`off`): nur selbst erstellte Pläne, ohne Katalog und Programme.
+  const mode = planMode(import.meta.env?.VITE_TRAINING_PLAN)
+  const off = mode === 'off'
+  const active = trainingBlocks.find((b) => b.status === 'active') ?? null
+  const block = openPlan(active, mode)
+  const locked = lockedPlan(active ?? shownBlock(trainingBlocks), mode)
+  const stored = off && trainingBlocks.length > 0
   const today = localDay()
   const todo = useMemo(() => (block ? openToDo(block, today) : null), [block, today])
   const review = useReviewState(block)
-
-  // Schalter aus: kein Plan und kein Katalog, aber immer ein Weg zum Eintragen.
-  const off = planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off'
 
   const dateText = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'numeric', timeZone: 'UTC' })
   const row = (o: Occurrence, primary: boolean) => (
@@ -81,7 +87,7 @@ export function TrainingStartScreen() {
       <ScreenHeader eyebrow={t('planHub.eyebrow')} title={t('start.title')} image={AREA_IMAGES.training} />
       <SearchEntry testId="start-search" className="mb-4" />
 
-      {!off && <Panel className="mb-4" data-testid="start-plan">
+      {locked ? <PlanLockedNotice block={locked} /> : <Panel className="mb-4" data-testid="start-plan">
         {block && todo ? (
           <>
             {review === 'unreviewed' && <div className="px-4 pt-3"><ReviewMark state={review} testId="start-unreviewed" /></div>}
@@ -93,8 +99,8 @@ export function TrainingStartScreen() {
           </>
         ) : (
           <div className="space-y-2 px-4 py-3" data-testid="start-no-block">
-            <p className="text-[14px] text-ink-secondary">{t('start.none')}</p>
-            <Link to="/plan/programme" className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">{t('planHub.empty.ready')}</Link>
+            <p className="text-[14px] text-ink-secondary">{t(stored ? 'planOff.noneRunning' : 'start.none')}</p>
+            <Link to={off ? (stored ? '/plan/block' : '/plan/eigen') : '/plan/programme'} className="inline-flex min-h-11 items-center text-[13px] text-accent-text underline underline-offset-2">{t(off ? (stored ? 'player.toBlock' : 'planOff.build') : 'planHub.empty.ready')}</Link>
           </div>
         )}
       </Panel>}

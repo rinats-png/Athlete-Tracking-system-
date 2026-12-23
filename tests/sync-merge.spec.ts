@@ -6,7 +6,7 @@ import { canKeepBoth, changedInDocument, copyOf, mergeDocuments, settleShared, s
 import { reconcileSeries, type ReadRow, type SeriesBase } from '../src/domain/syncSeries'
 import { DELETIONS_KEEP, entriesOf, hashOf, markDeletions, newerMark, packMarks, type DeletionMark, type Entry } from '../src/domain/syncRecords'
 import { applyRestore, defaultSelection, planRestore, separatePersons, undoRestore } from '../src/domain/restore'
-import { continueBlock } from '../src/domain/trainingBlock'
+import { continueBlock } from '../src/domain/blockDays'
 import { CALIBRATION_PER_VIEW, MOTION_ENTRIES_MAX, keepCalibrations, keepMotionEntries } from '../src/domain/motionRecord'
 import { REFERENCE_MAX, keepReferences } from '../src/domain/referenceRecord'
 import { unsentOnly } from '../src/domain/unsent'

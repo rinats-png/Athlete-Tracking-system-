@@ -1,4 +1,4 @@
-import { addDays, occurrences, type Occurrence } from '@/domain/trainingBlock'
+import { addDays, occurrences, type Occurrence } from '@/domain/blockDays'
 import type { StoredTrainingBlock } from '@/lib/store/localStore'
 
 /**

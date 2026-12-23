@@ -1,5 +1,7 @@
 # Aussagen zu Beschwerden und Verletzungen: Fundliste
 
+Die Spalte «neu» gibt den Wortlaut beim Änderungsschritt dieser Tabelle wieder, nicht den heutigen Stand nach der Vereinigung der Übungstexte; massgeblich ist `src/data/library/exerciseTexts/`.
+
 Stand 22.12.2026. Massstab: Produktdoktrin («Keine Medizin»: keine Diagnose, keine Behandlung, keine Rückkehr-Freigabe,
 keine Verletzungsvorhersage). KI-Durchsicht nach Suchwörtern, danach Satz für Satz gelesen; keine fachliche Freigabe.
 
@@ -150,6 +152,19 @@ Technikfehler mit Schmerz oder Überlastung, Hinweise wie «langsam steigern».
 
 **Unverändert geblieben:** Landungstraining (`EX_PLYO_065`) ist weiterhin die «Pflicht-Grundlage» vor Depth Jumps. Das ist eine
 Trainingsvoraussetzung, keine Gesundheitsaussage.
+
+**Nachtrag nach der unabhängigen Abnahme (L5): Wirk- und Schutzaussagen ohne Quelle**
+
+| Übung | Feld | Änderung |
+|---|---|---|
+| `EX_BW_038_INVERTED_ROW_AUSTRALIAN_PULL` | Transfer | «stärkt» wird «trainiert»; «Gegenprogramm zur Sitz- und Druckdominanz» gestrichen |
+| `EX_CORE_109_PALLOF_PRESS` | Transfer | «trainiert … isoliert und progressiv dosierbar» wird die reine Aufgabe (Rotation verhindern) |
+| `EX_CORE_114_KABEL_WOODCHOP` | Transfer, Fähigkeiten | Bewegungsmuster anderer Sportarten, «vielseitiges Kraftwerkzeug» und «sportartspezifisch» gestrichen |
+| `EX_COND_122_BATTLE_ROPES` | Transfer, Sportarten | Aussage zur Arm-Ausdauer bei Boxen und MMA gestrichen |
+| `EX_KB_083_KETTLEBELL_FRONT_RACK_SQUAT` | Transfer | Vergleich mit Goblet Squat und «allein trainiert … Ausdauer» gestrichen |
+| `EX_STR_ACC_033_HIP_THRUST_MASCHINE_SISSY_SQ` | Transfer, Fähigkeiten | «funktionale» Übertragbarkeit und «vollständige Abdeckung» gestrichen |
+| `EX_SPD_087_MAXIMAL_SPRINTS` | Technikfehler | «Verletzungsrisiko» gestrichen |
+| `EX_SPD_090_5_10_5_SHUTTLE_RUN` | Technikfehler | «(Verletzungsrisiko)» gestrichen |
 
 ## Bewusst stehen gelassen
 

@@ -82,8 +82,9 @@ export function DataLoadNotice() {
           {missing.length > 0 && <p>{t('storage.rejected', { count: missing.length })}</p>}
           <ul className="mt-1 list-disc pl-4">
             {missing.slice(0, LISTED).map((entry, i) => (
-              <li key={`${entry.kind}-${entry.id}-${i}`}>
-                {area(entry.kind)} · {entry.id} · {entry.reason}
+              // Die Meldung der Datenprüfung ist englisch und technisch; sie steht in der Quarantänedatei.
+              <li key={`${entry.kind}-${entry.id}-${i}`} className="break-all">
+                {area(entry.kind)} · {entry.id}
               </li>
             ))}
           </ul>

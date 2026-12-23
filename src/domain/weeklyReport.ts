@@ -1,6 +1,7 @@
 import type { Fact } from '@/domain/askKydon'
 import { mondayBrief, type BriefInput, type MondayBrief } from '@/domain/mondayBrief'
-import { blockWeek, weekChecks, shownBlock } from '@/domain/trainingBlock'
+import { blockWeek, shownBlock } from '@/domain/blockDays'
+import { weekChecks } from '@/domain/trainingBlock'
 import type { StoredTrainingBlock } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
 

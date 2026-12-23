@@ -1,9 +1,10 @@
 import { expect, test } from '@playwright/test'
-import { TEST_CATALOG } from '../src/data/testCatalog'
+import { getTest, TEST_CATALOG } from '../src/data/testCatalog'
 import { compareAssessments, testTrend } from '../src/domain/analytics'
 import { changeReport, directedPercent, hasRatioScale } from '../src/domain/change'
 import { toSummaries } from '../src/lib/resultView'
 import type { StoredResult } from '../src/lib/store/localStore'
+import { incomparableReason } from '../src/domain/protocolMatch'
 import { openGuest } from './helpers'
 
 /*
@@ -11,6 +12,15 @@ import { openGuest } from './helpers'
  * jeder Stelle positiv, eine schlechtere negativ (Mangel A04-1: «Alle
  * Ergebnisse» drehte die schon gerichtete Prozentzahl ein zweites Mal um).
  */
+
+// Pflichtvorgaben (Last, Bahnlänge …) müssen dastehen, sonst wird zu Recht nichts verglichen.
+// Ohne Pflichteingabe liesse sich der Wert nicht nachprüfen; beim Koppeltest muss die Gesamtzeit möglich sein.
+const vorgaben = (slug: string) => ({
+  ...Object.fromEntries((getTest(slug)?.fields ?? []).filter((f) => f.required).map((f) => [f.key, f.min ?? 1])),
+  ...(slug === 'brick_bike_run' ? { durationSeconds: 3600, runDistanceM: 5000 } : {}),
+})
+// Das Sprungprofil wird nie verglichen (kein passender Messfehler); es steht im letzten Fall.
+const VERGLEICHBAR = TEST_CATALOG.filter((t) => t.slug !== 'fv_profile_jump')
 
 const paar = (slug: string, lower: boolean, besser: boolean): StoredResult[] =>
   [10, besser === lower ? 9 : 11].map(
@@ -20,7 +30,7 @@ const paar = (slug: string, lower: boolean, besser: boolean): StoredResult[] =>
         testSlug: slug,
         performedAt: `2026-0${i + 1}-10T11:00:00.000Z`,
         createdAt: `2026-0${i + 1}-10T11:00:00.000Z`,
-        values: {},
+        values: vorgaben(slug),
         metrics: {},
         score,
         ageYears: null,
@@ -32,7 +42,7 @@ const paar = (slug: string, lower: boolean, besser: boolean): StoredResult[] =>
 test('Fachlogik: jeder Test urteilt in seiner Richtung', () => {
   expect(TEST_CATALOG.length).toBeGreaterThanOrEqual(160)
   const falsch: string[] = []
-  for (const t of TEST_CATALOG) {
+  for (const t of VERGLEICHBAR) {
     for (const besser of [true, false]) {
       const soll = besser ? 1 : -1
       const rs = paar(t.slug, t.direction === 'lower_is_better', besser)
@@ -58,7 +68,7 @@ test('Fachlogik: jeder Test urteilt in seiner Richtung', () => {
 for (const besser of [true, false]) {
   test(`«Alle Ergebnisse»: ${besser ? 'bessere' : 'schlechtere'} Messung in allen Tests mit richtigem Vorzeichen, ohne Farbe`, async ({ page }) => {
     await openGuest(page)
-    const results = TEST_CATALOG.flatMap((t) => paar(t.slug, t.direction === 'lower_is_better', besser))
+    const results = VERGLEICHBAR.flatMap((t) => paar(t.slug, t.direction === 'lower_is_better', besser))
     await page.evaluate((results) => {
       const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
       s.athletes[0].results = results
@@ -71,10 +81,20 @@ for (const besser of [true, false]) {
     expect(zellen.filter((z) => z.includes('text-delta'))).toEqual([])
     // Die Hälfte sind erste Messungen («—»). Prozent folgen der Leistung, eine blosse Differenz dem Messwert.
     const texte = zellen.map((z) => z.replace(/<[^>]*>/g, '')).filter((z) => z !== '—')
-    expect(texte).toHaveLength(TEST_CATALOG.length)
+    expect(texte).toHaveLength(VERGLEICHBAR.length)
     // Mit Verhältnisskala ist «+» = besser; ohne sie «+» = gestiegener Messwert (10 → 11 statt 9).
-    const plus = TEST_CATALOG.filter((t) => (hasRatioScale(t.slug) ? besser : besser !== (t.direction === 'lower_is_better'))).length
+    const plus = VERGLEICHBAR.filter((t) => (hasRatioScale(t.slug) ? besser : besser !== (t.direction === 'lower_is_better'))).length
     expect(texte.filter((z) => z.startsWith('+'))).toHaveLength(plus)
-    expect(texte.filter((z) => /^[-−]/.test(z))).toHaveLength(TEST_CATALOG.length - plus)
+    expect(texte.filter((z) => /^[-−]/.test(z))).toHaveLength(VERGLEICHBAR.length - plus)
   })
 }
+
+test('Ausgenommen ist nur das Sprungprofil: keine Veränderung in beide Richtungen', () => {
+  const ausgenommen = TEST_CATALOG.filter((t) => incomparableReason(paar(t.slug, false, true)[1]) != null).map((t) => t.slug)
+  expect(ausgenommen).toEqual(['fv_profile_jump'])
+  for (const besser of [true, false]) {
+    const rs = paar('fv_profile_jump', false, besser)
+    expect(changeReport(rs, rs[1])).toMatchObject({ verdict: 'first', changePercent: null })
+    expect(toSummaries(rs, 'de')[1]).toMatchObject({ delta: null, isPersonalBest: false })
+  }
+})

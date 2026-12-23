@@ -1,8 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
-import { openDemo, openGuest, PLAN_LIVE, PLAN_ON, PLAN_OFF_REASON } from './helpers'
+import { openDemo, openGuest, PLAN_LIVE, PLAN_ON, PLAN_OFF_REASON, SKIP_ADVICE, ADVICE_OFF_REASON, ADVICE_ON } from './helpers'
 import { bestand, messen } from './r12-ablauf-helfer'
 import { doddsMitStufe } from './referenceFixture'
-import { occurrences } from '../src/domain/trainingBlock'
+import { occurrences } from '../src/domain/blockDays'
 
 /**
  * Zwölf Wochen Nutzung über die Oberfläche: die Uhr wird mit `page.clock`
@@ -138,7 +138,7 @@ test.describe('Zwölf Wochen über die Oberfläche', () => {
     // Woche 13: Block zu Ende. Bericht, Nachmessung, Abschliessen.
     await clockTo(page, day(13, 1))
     await page.goto('/plan/block', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByTestId('block-next')).toBeVisible()
+    await expect(page.getByTestId('block-next')).toHaveCount(ADVICE_ON ? 1 : 0)
     await expect(page.getByTestId('block-report')).toContainText(`${done} von 24`)
     await page.goto('/plan/heute', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('session-player')).toHaveCount(0)
@@ -163,6 +163,7 @@ test.describe('Zwölf Wochen über die Oberfläche', () => {
   })
 
   test('Bibliotheksplan: acht Wochen, Blockende, Planwechsel, noch vier Wochen', async ({ page }) => {
+    test.skip(PLAN_LIVE, 'ungeprüfte Bibliothekspläne sind im Betrieb gesperrt')
     await page.clock.install({ time: new Date(`${START}T07:00:00+01:00`) })
     await openGuest(page)
     const uebernehmen = async (id: string) => {
@@ -197,7 +198,7 @@ test.describe('Zwölf Wochen über die Oberfläche', () => {
 
     await clockTo(page, day(9, 1))
     await page.goto('/plan/block', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByTestId('block-next')).toBeVisible()
+    await expect(page.getByTestId('block-next')).toHaveCount(ADVICE_ON ? 1 : 0)
     await uebernehmen('PLN_HYP_GK_8W')
     for (const k of Object.keys(soll)) delete soll[Number(k)]
     // Der neue Block beginnt am Montag der Woche 9 oder danach.
@@ -334,12 +335,18 @@ test.describe('Wiederanmeldung', () => {
 test.describe('Trainer: die laufende Einheit gehört zu einem Athleten', () => {
   test.skip(!PLAN_ON, PLAN_OFF_REASON)
 
-  /** Trainerbestand: zwei Athleten mit demselben Bibliotheksplan (gleiche Einheiten-Kennungen). Aktiv ist der erste. */
+  /**
+   * Trainerbestand: zwei Athleten mit demselben Plan (gleiche Einheiten-Kennungen). Aktiv ist der erste.
+   * Im Betrieb sind ungeprüfte Bibliothekspläne gesperrt; dort ist es ein eigener Plan.
+   */
   async function zweiMitDemselbenPlan(page: Page) {
     await page.clock.install({ time: new Date(`${START}T07:00:00+01:00`) })
     await openGuest(page)
-    await page.goto('/plan/programme/PLN_STR_BASE_8W', { waitUntil: 'domcontentloaded' })
-    await page.getByTestId('prog-adopt-button').click()
+    if (PLAN_LIVE) await planMitEinerEinheit(page)
+    else {
+      await page.goto('/plan/programme/PLN_STR_BASE_8W', { waitUntil: 'domcontentloaded' })
+      await page.getByTestId('prog-adopt-button').click()
+    }
     await expect.poll(async () => (await athlete(page)).trainingBlocks.length).toBe(1)
     await page.evaluate(() => {
       const d = JSON.parse(localStorage.getItem('kydon.data.v1')!)
@@ -524,6 +531,7 @@ test.describe('Berechneter Plan über zwölf Wochen', () => {
   }
 
   test('Prüftor, Plan, Einheiten bis Blockende, Folgeblock, Wochenbericht des Trainers', async ({ page }) => {
+    test.skip(SKIP_ADVICE, ADVICE_OFF_REASON)
     await page.clock.install({ time: new Date(`${START}T07:00:00+01:00`) })
     // Im Bestand dient die Griffkraft nur der Orientierung; für den Ablauf trägt sie eine Stufe.
     const geprueft = await doddsMitStufe(page)

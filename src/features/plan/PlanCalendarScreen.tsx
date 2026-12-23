@@ -10,7 +10,11 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { planMode } from '@/domain/planMode'
 import { calendarEvents, type CalendarEvent } from '@/domain/calendarEvents'
 import { reminderSettingsOf } from '@/features/shared/profileContext'
-import { addDays, blockEndDay, blockWeek, calendarDays, calendarWeek, catchUpOccurrences, mondayOf, moveOccurrence, moveWarnings, occurrences, overrideSession, resetOccurrence, weekdayOf, type CalendarDay, type Occurrence } from '@/domain/trainingBlock'
+import { addDays, blockEndDay, blockWeek, catchUpOccurrences, occurrences, type Occurrence, shownBlock } from '@/domain/blockDays'
+import { calendarDays, calendarWeek, mondayOf, moveOccurrence, moveWarnings, overrideSession, resetOccurrence, weekdayOf, type CalendarDay } from '@/domain/trainingBlock'
+import { lockedPlan } from '@/domain/selfMadePlan'
+import { PlanLockedPage } from '@/features/plan/PlanLockedPage'
+import { NoPlanOff } from '@/features/plan/NoPlanOff'
 import { sessionName } from '@/features/plan/planText'
 import { buildPlanIcs, type PlanIcsEvent } from '@/lib/export/ics'
 import { exportPending, planEventUid, planExport } from '@/lib/export/icsSync'
@@ -22,6 +26,9 @@ import { downloadFile } from '@/lib/export/csv'
 import { CalendarFeedPanel } from '@/features/plan/CalendarFeedPanel'
 import { cn } from '@/lib/utils'
 import { localDay } from '@/domain/diary'
+import { weekPlanMethods } from '@/domain/builtInMethods'
+import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
+import type { Intent, SportFamily } from '@/domain/trainingTypes'
 
 /**
  * Plankalender: die Einheiten des Blocks mit echtem Datum — Woche, Monat, Phase.
@@ -105,7 +112,10 @@ export function PlanCalendarScreen() {
   /** Gerade exportiert (Hinweis «Datei öffnen»); zugleich Anlass, den Merkzettel neu zu lesen. */
   const [exported, setExported] = useState<{ changed: number; cancelled: number } | null>(null)
 
-  if (planMode(import.meta.env?.VITE_TRAINING_PLAN) === 'off') return <EmptyState title={t('plan.title')} body={t('plan.off')} />
+  const mode = planMode(import.meta.env?.VITE_TRAINING_PLAN)
+  const locked = lockedPlan(block ?? shownBlock(trainingBlocks), mode)
+  if (locked) return <PlanLockedPage title={t('cal.title')} block={locked} />
+  if (mode === 'off' && !block) return <NoPlanOff title={t('cal.title')} stored={trainingBlocks.length > 0} />
   if (!block) return <EmptyState title={t('cal.title')} body={t('cal.noBlock')} action={<Link to="/plan/waehlen" className="inline-flex min-h-11 items-center text-accent-text underline">{t('planHub.empty.cta')}</Link>} />
 
   const end = blockEndDay(block)
@@ -371,6 +381,9 @@ export function PlanCalendarScreen() {
         zusammen mit `bottom-24` schob das das Feld fest um 96 px nach oben —
         über die letzte Monatszeile, genau die Tage, die man antippen will.
       */}
+      {/* Einordnung zum Wochenplan, einmal unter dem Kalender. */}
+      <BuiltInMethodNotes ids={weekPlanMethods(block.sessions.filter((s) => !s.removed).map((s) => s.primaryIntent as Intent), { family: (block.family as SportFamily | null) ?? undefined })} testId="cal-method" className="mt-4" />
+
       {(picked || error) && (
         <div className="sticky bottom-[calc(var(--bottom-nav-h)+env(safe-area-inset-bottom)+0.5rem)] z-10 mt-4 lg:bottom-4 [@media(max-height:560px)]:static" data-testid="cal-move-frame">
         <Panel float className="border-accent" data-testid="cal-move">

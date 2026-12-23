@@ -32,6 +32,7 @@ export const ADDITION_REASONS = {
   jacketGripGiRolling: { de: 'Griffausdauer am Anzug statt an der Stange — die Griffform im Gi-Rollen.', en: 'Grip endurance on the jacket instead of the bar — the grip used in gi rolling.' },
   strengthEnduranceTwentyMin: { de: 'Kraftausdauer über zwanzig Minuten, nah an der Länge eines Rollens.', en: 'Strength endurance over twenty minutes, close to the length of a roll.' },
   legPowerKickChain: { de: 'Schnellkraft der Beine — Grundlage der Schlagkette von unten.', en: 'Leg power — the basis of the striking chain from the ground up.' },
+  shortPunchBout: { de: 'Schlagzahl in einem kurzen, vollen Durchgang; ohne Vergleichswerte, nur der eigene Verlauf.', en: 'Punch count in one short, all-out bout; no comparison values, only your own progress.' },
   footworkCod: { de: 'Beinarbeit mit Richtungswechsel.', en: 'Footwork with change of direction.' },
   enduranceWithoutRunning: { de: 'Ausdauer ohne Laufbelastung.', en: 'Endurance without running load.' },
   horizontalPower: { de: 'Horizontale Schnellkraft neben der vertikalen des CMJ.', en: 'Horizontal power alongside the vertical power of the CMJ.' },

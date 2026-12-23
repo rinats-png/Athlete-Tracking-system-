@@ -92,12 +92,21 @@ export interface AutoSaved {
   planned?: boolean
   /** Es gab nichts zu sichern: kein Satz und weniger als eine Minute. `deleted`: beendet, weil die Person gelöscht wurde. */
   empty?: 'idle' | 'deleted'
+  /** Vom Athleten selbst gesichert (`SaveUnitButton`); `rated`: mit Anstrengung. */
+  manual?: boolean
+  rated?: boolean
+  /** Was mit eingetragenen Beschwerden und Rückmeldung geschah (`workout.report.*`). */
+  report?: 'done' | 'noted' | 'ask' | 'gone'
+  /** `noSets`: beendet ohne abgehakte Sätze. `none`: ins Trainingslog ging nichts. */
+  body?: 'noSets' | 'none'
+  /** Konto, dem die Einheit gehört; ein anderes sieht den Hinweis nicht. */
+  owner?: string
 }
 
 export function readAutoSaved(): AutoSaved | null {
   try {
     const v = JSON.parse(localStorage.getItem(AUTOSAVED_KEY) ?? 'null') as AutoSaved | null
-    return v && typeof v.title === 'string' && typeof v.minutes === 'number' ? { title: v.title.slice(0, 80), minutes: v.minutes, sets: typeof v.sets === 'number' ? v.sets : 0, ...(v.planned === true ? { planned: true } : {}), ...(v.empty === 'idle' || v.empty === 'deleted' ? { empty: v.empty } : {}) } : null
+    return v && typeof v.title === 'string' && typeof v.minutes === 'number' ? { title: v.title.slice(0, 80), minutes: v.minutes, sets: typeof v.sets === 'number' ? v.sets : 0, ...(v.planned === true ? { planned: true } : {}), ...(v.empty === 'idle' || v.empty === 'deleted' ? { empty: v.empty } : {}), ...(v.manual === true ? { manual: true, rated: v.rated === true } : {}), ...(v.report && ['done', 'noted', 'ask', 'gone'].includes(v.report) ? { report: v.report } : {}), ...(v.body === 'noSets' || v.body === 'none' ? { body: v.body } : {}), ...(typeof v.owner === 'string' ? { owner: v.owner } : {}) } : null
   } catch {
     return null
   }

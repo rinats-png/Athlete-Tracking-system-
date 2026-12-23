@@ -135,6 +135,15 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
     standardise: [bi("Nur identische SWFT/SWPT-Variante vergleichen; gleiche Partnergewichte, Wurftechnik, Fläche und Zeitstruktur.", "Compare only identical SWFT/SWPT variants; same partner weights, throwing technique, area and time structure.")],
     scoring: bi("Würfe und Index.", "Throws and index."),
   },
+  straight_punches_30s: {
+    goal: { de: "Zahl gerader Schläge in einem kurzen Durchgang mit vollem Einsatz.", en: "Number of straight punches in one short all-out effort." },
+    scoring: { de: "Gerade Schläge in 30 s; mehr ist besser. Nur mit eigenen Ergebnissen unter gleichen Bedingungen vergleichen.", en: "Straight punches in 30 s; more is better. Compare only with your own results under the same conditions." },
+    prepare: [{ de: "Aufwärmen, danach locker am Sack schlagen und die eigene Distanz finden.", en: "Warm up, then punch loosely on the bag and find your distance." }],
+    valid: [{ de: "Die vollen 30 Sekunden wurden durchgehalten, und gezählt wurden nur gerade Schläge, die den Sack treffen.", en: "The full 30 seconds were completed and only straight punches that land on the bag were counted." }],
+    steps: [{ de: "Eine zweite Person zählen lassen oder den Versuch filmen und in Zeitlupe zählen.", en: "Let someone else count or film the attempt and count in slow motion." }],
+    abort: [{ de: "Bei Schmerz in Hand, Handgelenk oder Schulter und bei Schwindel abbrechen. Ein abgebrochener Versuch wird nicht eingetragen.", en: "Stop on pain in the hand, wrist or shoulder, or on dizziness. An aborted attempt is not recorded." }],
+    standardise: [{ de: "Sack, Sackgewicht, Handschuhe, Distanz und Zählweise gleich halten.", en: "Keep the bag, bag weight, gloves, distance and way of counting the same." }],
+  },
   punch_test_180s: {
     prepare: [],
     valid: [],
@@ -732,7 +741,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
   single_leg_hop: {
     prepare: [],
     valid: [],
-    goal: bi("Unilaterale horizontale Explosivkraft und funktionelle Symmetrie.", "Unilateral horizontal explosive strength and functional symmetry."),
+    goal: bi("Unilaterale horizontale Explosivkraft und Seitenunterschied der Sprungweite.", "Unilateral horizontal explosive strength and the side difference in jump distance."),
     setup: bi("Maßband, Startlinie.", "Tape measure, start line."),
     steps: [
       bi("Auf einem Bein hinter Linie stehen.", "Stand on one leg behind the line."),
@@ -779,7 +788,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
   run_1000m: {
     prepare: [],
     valid: [],
-    goal: bi("Allgemeine aerobe Laufleistung in Ruderjugend-Testbatterien.", "General aerobic running performance in youth rowing test batteries."),
+    goal: bi("Zeitlauf über 1000 m.", "A 1000 m time trial."),
     setup: bi("400-m-Bahn/vermessene Strecke, Timer.", "400 m track/measured course, timer."),
     steps: [
       bi("1.000 m maximal laufen.", "Run 1,000 m at maximal effort."),
@@ -888,7 +897,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
   ckcuest: {
     prepare: [],
     valid: [],
-    goal: bi("Geschlossene kinetische Kette: Schulterstabilität, Schnelligkeit und Oberkörperkontrolle.", "Closed kinetic chain: shoulder stability, speed and upper-body control."),
+    goal: bi("Geschlossene kinetische Kette: Zahl der Berührungen im Stütz.", "Closed kinetic chain: number of touches in the support position."),
     setup: bi("Zwei parallele Markierungen 91,4 cm auseinander, Timer.", "Two parallel marks 91.4 cm apart, timer."),
     steps: [
       bi("Liegestützposition mit Händen auf den Markierungen.", "Push-up position with hands on the marks."),
@@ -920,7 +929,7 @@ export const LIBRARY_PROCEDURES: Record<string, LibraryProcedure> = {
   eccentric_adductor_strength: {
     prepare: [],
     valid: [],
-    goal: bi("Exzentrische Adduktorenkraft, relevant für Leistungsverfolgung und Leistenfunktion.", "Eccentric adductor strength, relevant for performance tracking and groin function."),
+    goal: bi("Exzentrische Adduktorenkraft.", "Eccentric adductor strength."),
     setup: bi("Handheld Dynamometer oder fixiertes Kraftsystem.", "Handheld dynamometer or fixed force system."),
     steps: [
       bi("Standardisierte Seitenlage/Rückenlage gemäß gewähltem Protokoll.", "Standardised side-lying/supine position according to the chosen protocol."),

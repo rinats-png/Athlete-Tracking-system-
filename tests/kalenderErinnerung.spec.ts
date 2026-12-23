@@ -15,7 +15,8 @@ const doneOn = (sessionId: string, day: string, planDay: string | null = null, s
 
 test.describe('Uhrzeit: Fachlogik', () => {
   test('Termine erben die Uhrzeit: Termin vor Einheit vor Block; ohne Angabe ganztägig; am Tag nach Uhrzeit sortiert', async () => {
-    const { occurrences, setBlockTime, setSessionTime, moveOccurrence } = await import('../src/domain/trainingBlock')
+    const { occurrences } = await import('../src/domain/blockDays')
+    const { setBlockTime, setSessionTime, moveOccurrence } = await import('../src/domain/trainingBlock')
     let b = mk()
     expect(occurrences(b).every((o) => o.time === null)).toBe(true)
     const bt = setBlockTime(b, '18:00', 'n')
@@ -42,7 +43,8 @@ test.describe('Uhrzeit: Fachlogik', () => {
   })
 
   test('Verschieben mit Uhrzeit: nur die Uhrzeit ändern geht; gleich der geerbten wird nicht gespeichert; Vergangenheit und ungültige Zeit gesperrt', async () => {
-    const { moveOccurrence, resetOccurrence, occurrences } = await import('../src/domain/trainingBlock')
+    const { occurrences } = await import('../src/domain/blockDays')
+    const { moveOccurrence, resetOccurrence } = await import('../src/domain/trainingBlock')
     const b = mk({ defaultTime: '18:00' })
     expect(moveOccurrence(b, 'e', '2026-10-09', '2026-10-09', '2026-10-06', 'n')).toEqual({ ok: false, error: 'nothing_changed' })
     expect(moveOccurrence(b, 'e', '2026-10-09', '2026-10-09', '2026-10-06', 'n', '18:00')).toEqual({ ok: false, error: 'nothing_changed' })

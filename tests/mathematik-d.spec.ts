@@ -449,7 +449,6 @@ test('D-12 RPE → RIR (Zourdos 2016: RIR = 10 − RPE, ganze und 8,5er Stufen)'
 })
 
 test('D-13 RPE 9,5 heisst 0 Wiederholungen in Reserve (M-D03)', () => {
-  test.fail(true, 'Mangel M-D03: RPE 9,5 wird als RIR 1 gespeichert')
   // Zourdos et al. 2016: 9,5 = «keine weitere Wiederholung, aber mehr Last wäre möglich»; 9 = 1 Wiederholung.
   expect(rirOf('9.5')).toBe(0)
 })
@@ -599,7 +598,7 @@ test('D-19 Übersicht, Wirkungsbericht, Fenster um die Entscheidung', () => {
   const load = (e: unknown) => sum((e as { sessions: { durationMin: number; rpe: number }[] }).sessions.map((s) => s.durationMin * s.rpe))
   const o = cockpitOverview(diary, TODAY)
   near(o.load.recent, sum(diary.slice(0, 7).map(load)), 1e-9)
-  near(o.load.baseWeekly, sum(diary.slice(0, 28).map(load)) / 4, 1e-9)
+  near(o.load.baseWeekly, sum(diary.slice(7, 35).map(load)) / 4, 1e-9)
   for (let n = 0; n < 200; n++) {
     const before = Array.from({ length: int(r, 4, 12) }, () => int(r, 50, 150))
     const after = Array.from({ length: int(r, 2, 8) }, () => int(r, 50, 150))
@@ -1488,7 +1487,6 @@ test('D-45 Satz verdichten: Mittel, SD, Streuung in Prozent, Spannweiten', () =>
 })
 
 test('D-46 Band «± x» bei 2 bis 3 Wiederholungen ist zu eng (M-D05)', () => {
-  test.fail(true, 'Mangel M-D05: Band mit 1,96 statt t-Wert bei n = 3')
   const roms = [80, 84, 88]
   const m = fromCounterSummary(summaryOf(roms) as never, extras)
   const got = metricOf(m, 'rom')!
@@ -1497,7 +1495,6 @@ test('D-46 Band «± x» bei 2 bis 3 Wiederholungen ist zu eng (M-D05)', () => {
 })
 
 test('D-47 Änderung des Bewegungsumfangs: Urteil bei 3 gegen 3 Wiederholungen (M-D06)', () => {
-  test.fail(true, 'Mangel M-D06: romCh mit 1,96 meldet «über der Schwankung»')
   const m = fromCounterSummary(summaryOf([80, 82, 84, 84, 86, 88]) as never, extras)
   near(m.romCh!.d, 4, 1e-9)
   // Welch: t(4) · √(2²/3 + 2²/3) = 2,776 · 1,633 = 4,53 > 4
@@ -1516,7 +1513,6 @@ test('D-48 Seitenunterschied: Differenz und Vorzeichen', () => {
 })
 
 test('D-49 Seitenunterschied bei je 2 Wiederholungen (M-D07)', () => {
-  test.fail(true, 'Mangel M-D07: Seitenunterschied 4 bei n = 2 als echt gemeldet')
   // Welch df = 2: 4,303 · √(1 + 1) = 6,09 > 4
   expect(tQ(2) * Math.sqrt(2)).toBeGreaterThan(4)
   expect(sides()[0].beyond).toBe(false)

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import type { LibraryExercise, PlanWeek, ProgramIndex } from '../src/domain/libraryTypes'
 import type { StoredTrainingBlock } from '../src/lib/store/localStore'
-import { openDemo } from './helpers'
+import { openDemo, PLAN_ON } from './helpers'
 
 /**
  * Kalender mit echten Terminen (frei verschiebbar, verpasste nachholen),
@@ -20,7 +20,8 @@ const doneOn = (sessionId: string, day: string, planDay: string | null = null) =
 
 test.describe('Termine: Fachlogik', () => {
   test('Termine haben echte Daten; ein verschobener Termin liegt nur in seiner Woche woanders', async () => {
-    const { occurrences, moveOccurrence, openSessionsOn, calendarWeek } = await import('../src/domain/trainingBlock')
+    const { occurrences } = await import('../src/domain/blockDays')
+    const { moveOccurrence, openSessionsOn, calendarWeek } = await import('../src/domain/trainingBlock')
     const b = mk()
     expect(occurrences(b)).toHaveLength(12)
     const r = moveOccurrence(b, 'e', '2026-10-09', '2026-10-11', '2026-10-06', 'now')
@@ -57,7 +58,8 @@ test.describe('Termine: Fachlogik', () => {
   })
 
   test('verpasst = vor heute, nicht erledigt; verschoben erledigt zählt über den geplanten Tag', async () => {
-    const { missedOccurrences, weekChecks } = await import('../src/domain/trainingBlock')
+    const { missedOccurrences } = await import('../src/domain/blockDays')
+    const { weekChecks } = await import('../src/domain/trainingBlock')
     const b = mk({ completions: [doneOn('a', '2026-10-06', '2026-10-05')] })
     expect(missedOccurrences(b, '2026-10-10').map((o) => o.session.id)).toEqual(['k', 'e'])
     expect(weekChecks(b, '2026-10-10')[0]).toEqual({ week: 1, planned: 3, done: 1 })
@@ -177,8 +179,11 @@ test.describe('Bildschirme', () => {
   }
 
   test('Player: Satz-Log mit Haken, Ersatz «auch künftig», Abschluss schreibt Satz-Log, Workout und neue Planversion', async ({ page }) => {
+    // Bibliothekspläne sind ohne Plan-Schalter gewollt gesperrt (`blockOpen`): dort gibt es keinen Player dazu.
+    test.skip(!PLAN_ON, 'Ohne Plan-Schalter ist ein Bibliotheksplan gesperrt')
     const { materializePlan } = await import('../src/domain/library')
-    const { moveOccurrence, occurrences } = await import('../src/domain/trainingBlock')
+    const { occurrences } = await import('../src/domain/blockDays')
+    const { moveOccurrence } = await import('../src/domain/trainingBlock')
     const p = index.plans.find((x) => x.plan_id === 'PLN_STR_BASE_8W')!
     let block = materializePlan(p, weeksOf(p.plan_id), index, exercises, { id: 'b-lib', startDay: mondayOfToday(), now: new Date().toISOString(), disciplineId: null })
     const o = occurrences(block).find((x) => x.week === 1 && x.session.blocks[0]?.type === 'library_exercise')!
@@ -231,13 +236,14 @@ test.describe('Bildschirme', () => {
 
   test('Kalender: verpasste Einheit heute nachholen → sie steht im Player', async ({ page }) => {
     const start = new Date(Date.parse(`${mondayOfToday()}T00:00:00Z`) - 7 * 86400000).toISOString().slice(0, 10)
+    // Ohne Plan-Schalter ist nur ein selbst erstellter Plan offen (`blockOpen`): dort derselbe Weg mit eigener Einheit.
     await openDemo(page)
     await page.evaluate(([s, sess]) => {
       const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
       const now = new Date().toISOString()
       d.athletes[0].trainingBlocks = [{ id: 'b1', family: 'hybrid', disciplineId: 'hyrox', phase: 'BUILD', startDay: s, weeks: 4, retestMetrics: [], templateId: null, eventDay: null, sessions: [sess], completions: [], status: 'active', createdAt: now, updatedAt: now }]
       localStorage.setItem('kydon.data.v1', JSON.stringify(d))
-    }, [start, mkSession('m1', 1, { primaryIntent: 'AEROBIC_BASE', weekTo: 1 })] as const)
+    }, [start, mkSession('m1', 1, { primaryIntent: 'AEROBIC_BASE', weekTo: 1, kind: PLAN_ON ? 'open' : 'own' })] as const)
     await page.goto('/plan/kalender', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('cal-missed')).toBeVisible()
     await page.getByTestId('cal-catchup-m1').click()

@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { proposeAdjustment, reviewFeedback } from '../src/domain/adaptation'
 import { proposeOwnAdjustment } from '../src/domain/ownAdaptation'
 import type { StoredTrainingBlock } from '../src/lib/store/localStore'
-import { openDemo, PLAN_ON, PLAN_OFF_REASON, PLAN_LIVE, readDict } from './helpers'
+import { openDemo, PLAN_ON, PLAN_OFF_REASON, PLAN_LIVE, readDict, SKIP_ADVICE, ADVICE_OFF_REASON } from './helpers'
 
 /**
  * Schmerzmeldung auf dem zweiten Gerät (docs/forschung/schwellen/vorschlaege.md,
@@ -81,8 +81,10 @@ test.describe('Bildschirm', () => {
   })
 
   test('im Startblatt steht der Hinweis neben dem 2-für-2-Hinweis', async ({ page }) => {
+    test.skip(SKIP_ADVICE, ADVICE_OFF_REASON)
     const { materializePlan } = await import('../src/domain/library')
-    const { moveOccurrence, occurrences } = await import('../src/domain/trainingBlock')
+    const { occurrences } = await import('../src/domain/blockDays')
+    const { moveOccurrence } = await import('../src/domain/trainingBlock')
     const dir = new URL('../src/data/library/', import.meta.url)
     const read = (f: string) => JSON.parse(readFileSync(new URL(f, dir), 'utf8'))
     const exercises = read('exerciseRegistry.json')
@@ -99,13 +101,15 @@ test.describe('Bildschirm', () => {
       b = r.block
     }
     const reps = Math.max(...((o.session.blocks[0] as { reps: string }).reps.match(/\d+/g) ?? []).map(Number)) + 2
-    const full = (day: string) => ({ ...done(day, 3), sessionId: 'frueher', feedback: null, sets: [{ part: 0, exerciseId: 'EX_STR_BAR_001_KNIEBEUGE', name: 'Kniebeuge', set: 1, reps, weightKg: 100, rir: null, rpe: null, durationS: null, distanceM: null }] })
+    const full = (day: string) => ({ ...done(day, 3), sessionId: o.session.id, feedback: null, sets: [{ part: 0, exerciseId: 'EX_STR_BAR_001_KNIEBEUGE', name: 'Kniebeuge', set: 1, reps, weightKg: 100, rir: null, rpe: null, durationS: null, distanceM: null }] })
     await openDemo(page)
     await page.evaluate((block) => {
       localStorage.removeItem('kydon.sensitive.consent.v1')
       localStorage.removeItem('kydon.workout.active.v1')
       const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
       d.athletes[0].trainingBlocks = [block]
+      // Ein späteres freies Training mit der Übung liesse den Hinweis schweigen.
+      d.athletes[0].workouts = []
       localStorage.setItem('kydon.data.v1', JSON.stringify(d))
     }, { ...b, completions: [full(past(7)), full(past(4))] })
     await page.goto(`/plan/heute?s=${encodeURIComponent(o.session.id)}&d=${o.planned}&auto=1`, { waitUntil: 'domcontentloaded' })

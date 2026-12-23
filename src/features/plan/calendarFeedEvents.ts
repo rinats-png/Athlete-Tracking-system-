@@ -1,5 +1,5 @@
 import type { TFunction } from 'i18next'
-import { occurrences } from '@/domain/trainingBlock'
+import { occurrences } from '@/domain/blockDays'
 import { sessionName } from '@/features/plan/planText'
 import type { PlanIcsEvent } from '@/lib/export/ics'
 import { planEventUid } from '@/lib/export/icsSync'
