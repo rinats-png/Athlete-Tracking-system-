@@ -18,8 +18,8 @@ Einen Tag im Tagebuch gibt es genau einmal, aber mehrere Geräte legen ihn an un
 
 Das Modell ruft die echten Funktionen auf. Der Prüfer kennt keine Listen. Er führt Buch, welche Aussage ein Mensch traf und was er dabei vor sich hatte, und prüft nach jedem Schritt: Auf jedem Gerät gilt, was gelten muss; aus dem Konto verschwindet nichts, wovon es wusste (auch wenn ein Gerät nie wiederkommt); am Ende steht überall dasselbe.
 
-- **Alle Reihenfolgen** bis Tiefe 6 (drei Geräte: 5) in neun Ausgangslagen, darunter Antwort verloren, verspätete Sendung, Abbruch, zeilenweises Lesen, Löschen während der Bearbeitung, alte App daneben, Aktualisierung und Kontowechsel: kein Fund. Grösste Lage: 60 771 Zustände.
-- **Gewürfelt** mit 2 bis 5 Geräten, je 60 Schritte, sieben Aufstellungen: kein Fund.
+- **Alle Reihenfolgen** bis Tiefe 6 (drei Geräte: 5) in neun Ausgangslagen, darunter Antwort verloren, verspätete Sendung, Abbruch, zeilenweises Lesen, Löschen während der Bearbeitung, alte App daneben, Aktualisierung und Kontowechsel: kein Fund. Grösste Lage: 60 714 Zustände.
+- **Gewürfelt** mit 2 bis 5 Geräten, je 60 Schritte, sieben Aufstellungen, zusammen 42 000 Läufe: kein Fund.
 - **Gegenproben**: Fünf absichtlich kaputte Fassungen (ohne T1, ohne T2, zweite Zeile zu früh geräumt, ohne Vergleich der Revision, ohne Auslöser) findet der Prüfer alle.
 - **Postgres**: 6809 gewürfelte Schreibvorgänge, Auslöser und Gegenstück gleich.
 
