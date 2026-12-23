@@ -71,12 +71,22 @@ export function leftPain(data: unknown, path: string): [string, UnitDraft['finis
   return viewedPain(rest, `${query.get('s')}|${query.get('d')}`).map((key) => [key, new Map(rest).get(key)!.finish])
 }
 
-/** Ist in dieser Einheit gerade «Beschwerden» angekreuzt, aber noch nicht gespeichert? Auch in der darunter ruhenden. */
-export function draftPain(w: ActiveWorkout | null): boolean {
-  if (!w) return false
+/**
+ * Angekreuzte, noch nicht gespeicherte Beschwerden im Zwischenstand, auch in der
+ * darunter ruhenden Einheit: je Fundstelle die Einheit und ihre Kennung im Player
+ * (`sessionId|Termin`, in der Rotation nur die Einheit).
+ */
+export function draftTicks(w: ActiveWorkout | null): { unit: ActiveWorkout; key: string }[] {
+  if (!w) return []
+  const below = draftTicks(w.parent ?? null)
+  if (w.kind !== 'plan') return below
+  const query = new URLSearchParams(w.path.split('?')[1] ?? '')
   const shown = (w.data as { finish?: { pain?: unknown } } | null)?.finish?.pain === true
-  return (w.kind === 'plan' && (shown || leftPain(w.data, w.path).length > 0)) || draftPain(w.parent ?? null)
+  const keys = [...(shown ? [`${query.get('s')}|${query.get('d')}`] : []), ...leftPain(w.data, w.path).map(([key]) => key)]
+  return [...keys.map((key) => ({ unit: w, key })), ...below]
 }
+
+export const draftPain = (w: ActiveWorkout | null): boolean => draftTicks(w).length > 0
 
 /** Beschwerden auf ausdrücklichen Wunsch festhalten, ohne sie einer Einheit zuzuordnen: sie sperren, sonst nichts. */
 export function looseReport(id: string, athlete: Person, owner: string | null, day: string): PendingReport {

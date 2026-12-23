@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef } from 'react'
 import { continuedBy, pauseWorkout, resumeWorkout, startWorkout, touchWorkout, validPlannedMin, workoutElapsedS, type ActiveWorkout, type WorkoutKind } from '@/domain/activeWorkout'
+import { keepDraftTicks } from '@/features/plan/painTick'
 import { readActiveWorkout, useActiveWorkout, writeActiveWorkout } from '@/lib/activeWorkout'
 import { useWakeLock } from '@/lib/useWakeLock'
 import { useAppData } from '@/lib/store/AppDataProvider'
@@ -47,6 +48,11 @@ export function useWorkoutSession(input: { kind: WorkoutKind; title: string; pat
     // Eine schon ruhende Einheit bleibt ruhen, auch wenn die darüber ersetzt wird: sonst gingen ihre Sätze verloren.
     const parent = cur && (isParent(cur) ? cur : (cur.parent ?? null))
     return parent ? { ...fresh, parent: { ...parent, parent: undefined } } : fresh
+  }
+  /** Den Zwischenstand ersetzen; angekreuzte Beschwerden gehen dabei nicht mit. */
+  const put = (next: ActiveWorkout) => {
+    keepDraftTicks(readActiveWorkout(), next, athletes, athleteId)
+    writeActiveWorkout(next)
   }
   const started = useRef(false)
 
@@ -115,7 +121,7 @@ export function useWorkoutSession(input: { kind: WorkoutKind; title: string; pat
     now,
     start: (data?: unknown) => {
       const next = begin(data ?? undefined)
-      if (next) writeActiveWorkout(next)
+      if (next) put(next)
     },
     /**
      * Die eigene laufende Einheit auf eine andere umhängen (Wechsel im Player,
@@ -146,7 +152,7 @@ export function useWorkoutSession(input: { kind: WorkoutKind; title: string; pat
     replace: (data?: unknown) => {
       // Ruht die eigene Einheit unter Lauf oder Uhr, kommt sie mit ihrem Stand zurück statt leer neu.
       const next = parked ? touchWorkout(parked, Date.now()) : begin(data)
-      if (next) writeActiveWorkout(next)
+      if (next) put(next)
     },
   }
 }

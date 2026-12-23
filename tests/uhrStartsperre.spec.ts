@@ -492,3 +492,40 @@ test('eine laufende Uhr mit 17, 20 oder 63 läuft ohne Alter, mit Beschwerden un
     await expect(page.getByTestId('clock-guard')).toHaveCount(0)
   }
 })
+
+test.describe('Haken nur im Zwischenstand der früheren Fassung (Gegenprüfung G1, G2)', () => {
+  const vorher = async (page: Page) => {
+    await heute(page)
+    await page.getByTestId('player-pain').check()
+    await expect.poll(() => haken(page)).toBe(true)
+    // Zustand der bisherigen Fassung: Haken nur im Zwischenstand, keine gemerkte Meldung. Erst weg vom Player.
+    await page.goto('/plan')
+    await page.evaluate(() => localStorage.removeItem('kydon.workout.reports.v1'))
+  }
+  test('alter Zwischenstand mit Haken: Uhr 17 direkt geöffnet', async ({ page }) => {
+    await vorher(page)
+    expect(await haken(page)).toBe(true)
+    await open(page, 'steady_60_60')
+    await expect(block(page)).toContainText('Gesperrt')
+  })
+
+  test('alter Zwischenstand mit Haken, verworfen über «Einheit ersetzen» (freier Zeitgeber)', async ({ page }) => {
+    await vorher(page)
+    await page.goto('/plan/uhr')
+    await page.getByTestId('workout-conflict-replace').click()
+    await expect(page.getByTestId('clock-run')).toBeVisible()
+    await uhrVerwerfen(page)
+    await open(page, 'steady_60_60')
+    await expect(block(page)).toContainText('Gesperrt')
+  })
+
+  test('nach dem Übernehmen im Player gelöst, bleibt er auch nach dem Neuladen gelöst', async ({ page }) => {
+    await vorher(page)
+    await page.goto(`/plan/heute?s=s1&d=${day(0)}`)
+    await expect(page.getByTestId('player-pain')).toBeChecked()
+    await page.getByTestId('player-pain').uncheck()
+    await expect.poll(() => haken(page)).toBe(false)
+    await page.reload()
+    await expect(page.getByTestId('player-pain')).not.toBeChecked()
+  })
+})

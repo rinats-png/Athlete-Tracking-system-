@@ -1,8 +1,9 @@
-import type { Person } from '@/domain/activeWorkout'
+import { samePerson, type ActiveWorkout, type Person } from '@/domain/activeWorkout'
 import { localDay } from '@/domain/diary'
-import { looseReport, type PendingReport } from '@/domain/pendingReport'
+import { draftTicks, looseReport, type PendingReport } from '@/domain/pendingReport'
 import { deviceAccount, mine } from '@/lib/deviceAccount'
 import { readPendingReports, writePendingReports } from '@/lib/pendingReports'
+import type { StoredTrainingBlock } from '@/lib/store/localStore'
 
 /**
  * Der Haken «Beschwerden» im Player, je Athlet und Einheit sofort im Gerät
@@ -20,4 +21,20 @@ export function setPainTick(id: string, athlete: Person, on: boolean): void {
   const all = readPendingReports()
   if (hasPainTick(all, id) === on) return
   writePendingReports(on ? [...all, { ...looseReport(id, athlete, deviceAccount(), localDay()), slot: id }] : all.filter((r) => !(r.id === id && mine(r.owner))))
+}
+
+/**
+ * Bevor ein Zwischenstand ersetzt wird: Haken, die nur in ihm stehen (frühere
+ * Fassung), ablegen. `next` ist, was an seine Stelle tritt.
+ */
+export function keepDraftTicks(cur: ActiveWorkout | null, next: ActiveWorkout, athletes: (Person & { trainingBlocks: StoredTrainingBlock[] })[], activeAthleteId: string): void {
+  for (const { unit, key } of draftTicks(cur)) {
+    if ([next, next.parent].some((w) => w?.kind === 'plan' && w.startedAt === unit.startedAt) || !mine(unit.user)) continue
+    const athlete = athletes.find((a) => (unit.athleteId ? samePerson(unit, a) : a.id === activeAthleteId))
+    if (!athlete) continue
+    const has = (b: StoredTrainingBlock) => b.sessions.some((s) => s.id === key.split('|')[0])
+    // Dieselbe Kennung wie im Player, sonst liesse sich der Haken dort nicht wieder lösen.
+    const block = athlete.trainingBlocks.find((b) => b.status === 'active' && has(b)) ?? athlete.trainingBlocks.find(has)
+    setPainTick(painTickId(`${block?.id ?? ''}|${key}`, athlete), athlete, true)
+  }
 }
