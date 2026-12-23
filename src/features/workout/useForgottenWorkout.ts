@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { isForgotten, type ActiveWorkout } from '@/domain/activeWorkout'
 import { readActiveWorkout, onActiveWorkoutChange, useActiveWorkout } from '@/lib/activeWorkout'
-import { oneWindow, personShown, useShowsPerson } from '@/lib/personShown'
+import { onceAcrossWindows, personShown, useShowsPerson } from '@/lib/personShown'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { isWriteLocked } from '@/lib/store/localStore'
 
@@ -54,7 +54,7 @@ export function useForgottenWorkout(): void {
       // Aus einer neueren Fassung: gespeichert würde nichts, beendet wird dann auch nichts.
       if (!w || w.startedAt === stuck || isWriteLocked() || !(isForgotten(w, Date.now()) || (await deleted(w)))) return
       const m = await import('./saveForgotten')
-      if (!(await oneWindow('kydon-forgotten', () => m.saveForgotten(w, (x, opts) => save.current(x, opts), here)))) stuck = w.startedAt
+      if (!(await onceAcrossWindows(`kydon-forgotten:${w.startedAt}`, () => m.saveForgotten(w, (x, opts) => save.current(x, opts), here)))) stuck = w.startedAt
     }
     const check = () => {
       if (busy) return
