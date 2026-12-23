@@ -66,14 +66,9 @@ ist richtig, beantwortet aber verschiedene Fragen; die Ansicht nennt ihre.
 
 ## 3. Einbau in die Bildschirme
 
-Die Bausteine liegen in `src/features/profil/`. Der Einbau ändert Dateien, die
-zugleich für das neue Erscheinungsbild umgebaut werden, und liegt deshalb als
-Patch daneben: [`profil-bezug-einbau.patch`](profil-bezug-einbau.patch)
-(fünf Bildschirme und `tests/profil-bezug.spec.ts`).
-
-```bash
-git apply --3way docs/design/profil-bezug-einbau.patch
-```
+Die Bausteine liegen in `src/features/profil/`. Der Einbau ist ein eigener
+Commit (`831f2a03`), weil dieselben Dateien zugleich für das neue Erscheinungsbild
+umgebaut werden: Beim Zusammenführen sind dort Konflikte zu erwarten.
 
 | Bildschirm | Einbau |
 |---|---|
@@ -87,7 +82,7 @@ Die neuen Texte stehen nur in den `*.extra.json`, nicht im Startpaket.
 
 ## 4. Geprüft
 
-`tests/profil-bezug.spec.ts` mit eingespieltem Patch: Entwicklung, Ziele,
+`tests/profil-bezug.spec.ts`: Entwicklung, Ziele,
 Tastatur, Schwerpunkte, Bericht, Gruppe, 320 px in allen Sprachen für das
 Profil und auf Deutsch für Analyse, Übersicht, Bericht und Gruppe, axe in hell
 und dunkel für Profil und Gruppe. Bilder vorher und nachher mit
