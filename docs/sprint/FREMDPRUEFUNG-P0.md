@@ -1,5 +1,7 @@
 # Fremdprüfung P0: Abgleich und Kontotrennung
 
+> **«Im Zweifel fragen», gemessen an `aaad00fd`:** U2, U4, U5, M2, S1, S6, K1, K2 und K9 sind in ihren Prüffällen behoben, FP14 und FP15 ebenfalls. Zwei Reste, beide nur bei falsch gehender Uhr neben der älteren App (N1, N10). Zwei bestehende Prüffälle in `abgleich-felder.spec.ts` sind rot. Insgesamt offen: 17, davon zwei schwere (Z2, Z10; für den nächsten Commit angekündigt). Weiter nicht abgenommen. Einzelheiten ganz am Ende.
+
 > **Wechsel der App-Fassung, gemessen an `1a5a718f`:** Ein offenes Fenster der bisherigen App (`fcb5f5c8`) übernimmt die neue Fassung nicht, auch nicht nach dem Neuladen, sondern erst, wenn alle Fenster zu waren (V1). Zwei neue Funde (V1, V4). Insgesamt offen: 26, davon zwei schwere (Z2, Z10). Weiter nicht abgenommen. Einzelheiten ganz am Ende.
 
 > **Gemischte App-Fassungen und Fotos, gemessen an `1a5a718f`:** Was auf einem neuen Gerät widerrufen, verworfen oder gelöscht wurde, war in 240 Zufallsläufen überall weg. Ein neuer, leichter Fund (M2). Ein Widerruf in der älteren App kann verloren gehen, auch ohne die neue Fassung (M3). Insgesamt offen: 24, davon zwei schwere (Z2, Z10). Weiter nicht abgenommen. Einzelheiten ganz am Ende.
@@ -486,3 +488,45 @@ Prüffälle: `tests/fremdpruefung-gemischt.spec.ts` (M, F), je dreimal. «Älter
 **Möglicher Ausweg für V1:** Aktiviert sich die erste neue Fassung sofort, übernimmt das offene alte Fenster sie von selbst (V6, ein Versuch mit einer zusätzlichen Zeile im Service Worker). Der Preis: Das alte Fenster lädt neu, auch mitten in einer Eingabe. Das tut es heute bei jeder Auslieferung (V2). Ab der übernächsten Fassung muss wieder das Warten gelten.
 
 **Nicht geprüft:** iPhone und Safari, eine wirklich installierte App, welche Fassung tatsächlich ausgeliefert ist (angenommen: `main` bei `fcb5f5c8`), und wie sich die alte App nach den neuen Migrationen am echten Server verhält. In 2 von 25 Durchgängen von V4 lud das erste Fenster nicht innerhalb von 20 Sekunden neu; das ist nicht geklärt.
+
+**Nachtrag zum letzten Satz:** Die steuernde Sitzung führt das auf das Werkzeug zurück: Playwright hängt sich an den Service Worker, derselbe Bau blieb so in 5 von 14 Läufen hängen und direkt gesteuert in 0 von 18. Das ist ihre Messung; hier nicht nachgemessen. V1 und V4 behebt sie auf einem eigenen Zweig.
+
+## «Im Zweifel fragen» an `aaad00fd`
+
+Prüffälle: `tests/fremdpruefung-nachfrage.spec.ts` (N), je dreimal. Nachgestellter Server und synthetische Daten, bei N1, N2, N3 und N10 mit dem Kern der älteren App (`fcb5f5c8`).
+
+**Behoben:** U2, U4, U5, M2, S1, S6, K1, K2 (je mindestens dreimal grün) und K9 (`tests/geraet-raeumen.spec.ts`, dreimal grün). Mit der eingemischten Integration sind auch FP14 und FP15 je dreimal grün. M1 bis M4 und F1 bis F3 liefen dreimal ohne Beanstandung durch.
+
+### Neue Funde
+
+| Fund | Schwere | Was geschieht | Ursache |
+|---|---|---|---|
+| N1 (Rest von U2) | mittel | Die ältere App willigt ein, ihre Uhr geht 30 Minuten vor. Danach widerruft der Mensch auf dem neuen Gerät, das von dieser Zusage nichts weiss. Nach dem Abgleich gilt die Zusage ohne Nachfrage, der Widerruf ist übergangen, und der Eintrag liegt am Server. Mit richtiger Uhr fragt die App | `strangers` in `healthConsent.ts` zweifelt nur, wenn der Widerruf nach der Uhr **später** liegt als die Zusage. Liegt sie nach der Uhr danach, gilt sie. Der Commit sagt «gleich was die Uhr sagt»; das stimmt nur in einer Richtung |
+| N10 (Rest von M2) | leicht | Die Uhr des neuen Geräts A geht 30 Minuten vor. A widerruft, willigt neu ein und erfasst einen Wert. Die ältere App holt ihn und schickt ihn ohne Kennung zurück, bevor B ihn sieht. A hält ihn für gültig, B fragt nach. Es bleibt dabei, bis jemand antwortet | A behält seine eigene Kennung (`mergeHealth`), schreibt sie aber nicht an den Server zurück. B sieht nur die Fassung ohne Kennung |
+
+N1 lässt sich nicht allein an der Uhr lösen. Ein Widerruf und eine Zusage der älteren App, die nichts voneinander wussten, sind in beiden Reihenfolgen unklar. Der Preis wäre eine Nachfrage mehr, wenn jemand nach einem Widerruf auf dem älteren Gerät neu einwilligt, bevor es vom Widerruf weiss. `tests/zusage.spec.ts` («liegt die neue Zusage nach dem Widerruf, gilt sie ohne Frage») schreibt heute das Gegenteil fest.
+
+### Zu den zwei Fragen der steuernden Sitzung
+
+1. **U4 und die Änderung an P6: richtig.** P6 nimmt eine gelöschte Person aus ihrer Datei unter neuer Kennung auf. Die alte Erwartung (geht sofort ins Konto) war genau die Lücke U4. Der geänderte Fall prüft beides: vor der Antwort geht nichts hinaus, danach alles. Die Ausnahme hält ebenfalls: Kennt das Konto dieselbe Person, Kennung und Zusage, gilt sie ohne Rückfrage, und ein späterer Widerruf auf einem anderen Gerät trifft sie trotzdem (N11). Eine wartende Kopie geht mit dem Widerruf am Original (N4), eine Datei holt nichts Widerrufenes zurück (N5, N9), und die Kopie einer Kopie gilt nicht von selbst (N6).
+2. **M2: Die Regel ist richtig, bis auf N10.** Ohne Kennung nur alte, nicht widerrufene Zusagen von vorher zu zählen, macht zwei neue Geräte in den geprüften Abläufen einig, auch wenn sie zugleich verschieden antworten (N3). Lästig wird sie nicht: Hat der Mensch in der älteren App neu eingewilligt, kam bei vier Einträgen keine Nachfrage (N2).
+
+In 600 weiteren Zufallsläufen (400 mit falschen Uhren, 200 mit richtigen; 200 weitere brachen ab, weil dem Rechner der Speicher ausging) waren zwei neue Geräte noch zweimal uneinig, auch nach drei weiteren Abgleichen, beide Male mit falschen Uhren. Ein Fall ist N10. Im anderen ergänzte ein Gerät am Eintrag ohne Kennung eine alte Zusage, während das Gerät, auf dem er entstand, die richtige kannte. Dieser zweite Fall hat keinen eigenen Prüffall.
+
+### Was den Angriffen standhielt
+
+- 250 Einträge auf einmal gelöscht, während «Auffrischen» unterwegs ist: keiner bleibt beim Trainer (N7).
+- Zweimal hintereinander während der Übertragung gelöscht, und die nächste Abschrift kommt nicht an: Danach steht nur noch da, was es noch gibt, und die Freigabe läuft weiter (N8). «Auffrischen» meldet dabei einen Fehler, obwohl die Freigabe besteht.
+- 404 bestehende Prüffälle zu Einwilligung, Gesundheitsabgleich, Freigabe, Athletendatei und Kontolöschung: einmal grün.
+
+### Rot, aber kein Fund an der App
+
+`tests/abgleich-felder.spec.ts` ist an zwei Stellen rot, zweimal gleich: `workouts[].exercises[].sets[].rirOver5` ist nicht eingeordnet, und `strength_plateau` steht noch in der erwarteten Liste. Beides kam mit der Integration. Jemand muss entscheiden, wohin das neue Feld gehört, und die Liste nachführen.
+
+### Noch offen
+
+Weiter rot (ein Lauf): FP5, FP10, T1, T4, T8, W4, W8, Z1, Z7, Z8, Z13. V1 und V4 wurden hier nicht erneut gemessen. Z2 und Z10 waren an diesem Stand dreimal grün, obwohl ihre Behebung erst angekündigt ist. Sie zählen deshalb weiter als offen, bis der Commit da und eigens geprüft ist.
+
+**Nicht geprüft:** der echte Server mit seinen Zugriffsregeln, die Migrationen in einer Datenbank, iPhone und Safari.
+
+`sync-abmelden.spec.ts`, `r11-konto-daten.spec.ts` und `abnahme-abgleich.spec.ts` (68 Fälle) liefen einmal ganz durch, alle grün. In einem früheren Lauf war ein Fall aus `abnahme-abgleich.spec.ts` rot; damals ging dem Rechner der Speicher aus. Danach war er dreimal grün.

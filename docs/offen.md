@@ -9,26 +9,19 @@ Stand: 22. Dezember 2026
 
 ## Stand 22.12., nachts — Fremdprüfung P0 (`docs/sprint/FREMDPRUEFUNG-P0.md`)
 
-Nachgeprüft an `f429ba7b`: Die falsche Zuordnung nach einer Löschung und die laufende Einheit (FP6, FP9, FP12, FP13) sind behoben. Paket B (Widerruf der Gesundheitsangaben) geprüft an `686e7b45`. Tor und Schranke geprüft an `92a348e4`: FP1 bis FP4 und FP11 sind behoben, fünf neue Funde. Entzug der Freigaben geprüft an `15001be0`: W1, W2 und W7 sind behoben, elf neue Funde. Kontolöschung und Athletendatei geprüft an `432744e0`: T3 und T5 sind behoben, drei neue Funde. Umbau der Einwilligungen geprüft an `69ebc18d`: E1 bis E9, G1 bis G11, W3, P2, P3 und P10 sind behoben, drei neue Funde. Kürzen der Trainerabschrift geprüft an `1a5a718f`: hält, zwei leichte neue Funde. Gemischte App-Fassungen und Fotos geprüft an `1a5a718f`: Fotos halten, ein leichter neuer Fund. Wechsel der App-Fassung geprüft an `1a5a718f`: zwei neue Funde. 26 Funde sind offen, zwei davon schwer, bis auf K9 je mit rotem Prüffall in `tests/fremdpruefung-fassung.spec.ts`, `tests/fremdpruefung-gemischt.spec.ts`, `tests/fremdpruefung-kuerzen.spec.ts`, `tests/fremdpruefung-umbau.spec.ts`, `tests/fremdpruefung-loeschen.spec.ts`, `tests/fremdpruefung-tor.spec.ts`, `tests/fremdpruefung-p0.spec.ts`, `tests/fremdpruefung-zuordnung.spec.ts` oder `tests/fremdpruefung-widerruf.spec.ts`. **Keine Abnahme.**
+Nachgeprüft an `f429ba7b`: Die falsche Zuordnung nach einer Löschung und die laufende Einheit (FP6, FP9, FP12, FP13) sind behoben. Paket B (Widerruf der Gesundheitsangaben) geprüft an `686e7b45`. Tor und Schranke geprüft an `92a348e4`: FP1 bis FP4 und FP11 sind behoben, fünf neue Funde. Entzug der Freigaben geprüft an `15001be0`: W1, W2 und W7 sind behoben, elf neue Funde. Kontolöschung und Athletendatei geprüft an `432744e0`: T3 und T5 sind behoben, drei neue Funde. Umbau der Einwilligungen geprüft an `69ebc18d`: E1 bis E9, G1 bis G11, W3, P2, P3 und P10 sind behoben, drei neue Funde. Kürzen der Trainerabschrift geprüft an `1a5a718f`: hält, zwei leichte neue Funde. Gemischte App-Fassungen und Fotos geprüft an `1a5a718f`: Fotos halten, ein leichter neuer Fund. Wechsel der App-Fassung geprüft an `1a5a718f`: zwei neue Funde. «Im Zweifel fragen» geprüft an `aaad00fd`: U2, U4, U5, M2, S1, S6, K1, K2, K9, FP14 und FP15 sind behoben, zwei Reste bei falsch gehender Uhr (N1, N10). 17 Funde sind offen, zwei davon schwer (Z2 und Z10, an `aaad00fd` dreimal grün, Behebung angekündigt und noch zu prüfen); Prüffälle in `tests/fremdpruefung-nachfrage.spec.ts`, `tests/fremdpruefung-fassung.spec.ts`, `tests/fremdpruefung-gemischt.spec.ts`, `tests/fremdpruefung-kuerzen.spec.ts`, `tests/fremdpruefung-umbau.spec.ts`, `tests/fremdpruefung-loeschen.spec.ts`, `tests/fremdpruefung-tor.spec.ts`, `tests/fremdpruefung-p0.spec.ts`, `tests/fremdpruefung-zuordnung.spec.ts` oder `tests/fremdpruefung-widerruf.spec.ts`. **Keine Abnahme.**
 
 | Was | Wartet auf |
 |---|---|
-| Mittel: Widerrufene Laborwerte kommen über die Kopie einer Person aus ihrer Athletendatei zurück ins Konto, wenn das Gerät den Widerruf noch nicht kennt (U4) | Entwicklung |
-| Mittel: Laborwerte aus einer alten Sicherung gehen ins Konto, auch wenn für die Person keine Einwilligung besteht (U5) | Entwicklung |
-| Mittel: Geht die Uhr beim Widerruf vor, löscht die neue App ohne Nachfrage, was eine ältere App danach mit neuer Einwilligung erfasst hat; sie soll nachfragen (U2) | Entwicklung |
+| Mittel: Geht die Uhr eines Geräts mit der älteren App vor, übergeht deren Einwilligung einen späteren Widerruf auf einem neuen Gerät, ohne Nachfrage (N1, Rest von U2) | Entwicklung |
+| Leicht: Geht die Uhr eines neuen Geräts vor und reicht die ältere App seinen Eintrag weiter, fragt ein zweites neues Gerät nach und das erste nicht (N10, Rest von M2) | Entwicklung |
+| `tests/abgleich-felder.spec.ts` ist rot: das neue Feld `rirOver5` einordnen, `strength_plateau` aus der erwarteten Liste nehmen | Entwicklung |
 | Mittel: Ein offenes Fenster der bisherigen App übernimmt die neue Fassung nicht, auch nicht nach dem Neuladen; erst wenn alle Fenster zu waren (V1). Vor der ersten Auslieferung lösen | Entwicklung |
 | Leicht: Übernimmt ein Fenster eine neue Fassung, lädt auch das zweite neu, mitten in der Eingabe (V4) | Entwicklung |
 | Wechsel der App-Fassung auf einem echten iPhone und mit installierter App prüfen | Echtprüfung |
-| Leicht: Erfasst eine ältere App etwas nach Widerruf und neuer Einwilligung, fragt ein neues Gerät nach und das andere hält es für gültig (M2) | Entwicklung |
 | Ein Widerruf in der ausgelieferten älteren App kann verloren gehen, wenn ein anderes Gerät inzwischen eine Einwilligung geändert hat (M3, heute schon so). Soll die erste neue Fassung offene alte Fenster sofort ablösen? Das Fenster lädt dabei neu, auch mitten in einer Eingabe | Betreiber |
-| Leicht: Wird ein Eintrag gelöscht, während «Auffrischen» noch läuft, bleibt er beim Trainer, bis die App neu startet oder das Gesundheitsprofil neu geöffnet wird (S1) | Entwicklung |
-| Leicht: Scheitern zwei Versuche am Server, endet die Freigabe an den Trainer, statt gekürzt zu werden (S6) | Entwicklung |
 | Die Migration `20261222150000_health_person_tombstone.sql` in einer echten Datenbank prüfen, bevor sie eingespielt wird (P10 ist nur am nachgestellten Server behoben) | Echtprüfung |
 | Unklare Reihenfolge von Einwilligung und Widerruf: gebaut ist die Nachfrage, bis dahin bleibt alles auf dem Gerät. So lassen? | Betreiber |
-| Der Gesamtexport im Profil enthält mit Absicht auch Einträge, deren Einwilligung noch unklar ist; er soll sie kennzeichnen (entschieden von der steuernden Sitzung) | Entwicklung |
-| Mittel: Schliesst das Fenster mitten im Kontolöschen, bleiben Zweitschrift, Sicherungen und Gesundheitsschlüssel des gelöschten Kontos auf dem Gerät liegen (K1) | Entwicklung |
-| Mittel: Hat der Server das Konto gelöscht und die Antwort ging verloren, meldet die App «Bitte neu anmelden». Das geht nicht mehr, und die Daten bleiben auf dem Gerät (K2) | Entwicklung |
-| Leicht: Eine Eingabe vor fremdem Bestand geht verloren, wenn die Seite unmittelbar danach neu lädt oder schliesst (K9) | Entwicklung |
 | Kontolöschung vor fremdem Bestand: gebaut ist «behalten, und die Rückfrage sagt es». So lassen? | Betreiber |
 | Mittel: Die Datei der abgewiesenen Einträge gibt dem zweiten Konto Rohwerte des ersten; «Einschränkungen» und Pulszonen bleiben sichtbar (T4, T1) | Entwicklung |
 | Leicht: Die Suche nach Schreibaufrufen ohne Tor übersieht andere Schreibweisen wie `supabase?.from` (T8) | Entwicklung |
@@ -39,7 +32,6 @@ Nachgeprüft an `f429ba7b`: Die falsche Zuordnung nach einer Löschung und die l
 | Schwer: Nach «Weiter» im Hinweis steht der Wert der gelöschten Person noch im Feld und geht beim Speichern an die nächste (Z2) | Entwicklung |
 | Mittel: Nach dem Neuladen fehlt der Hinweis auf die gelöschte Person, und ihr getippter Wert im Gruppentest ist still weg (Z1, Z8) | Entwicklung |
 | Mittel und leicht: Löschung nach «Eigenen Bestand beginnen», Importmeldung, Name an der Sicherung, unlesbare Kennung ohne Bericht (FP5, FP10, Z7, Z13) | Entwicklung |
-| Eine offene Eingabe gehört der Person, für die sie begonnen wurde, und wandert beim Wechsel nicht mit (FP14, FP15; entschieden von der steuernden Sitzung) | Entwicklung |
 
 ## Stand 22.12., abends — Mehrere Konten an einem Gerät (Zweig `cloud/p0-gesamt`)
 
