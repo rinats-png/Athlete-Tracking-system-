@@ -19,10 +19,10 @@ const ALL: [string, Method][] = [
 /** Zuordnung aus METHODENKLASSEN.md. */
 const EXPECTED: Record<string, string[]> = {
   proven: [],
-  studied: ['four_by_four', 'sit_30_240', 'blocks_30_15', 'tabata', 'gvt_10x10', 'volume_5x10', 'cluster', 'rest_pause', 'drop_sets', 'pyramid', 'reverse_pyramid', 'superset', 'contrast'],
+  studied: ['steady_60_60', 'sprints_30m', 'four_by_four', 'sit_30_240', 'blocks_30_15', 'tabata', 'gvt_10x10', 'volume_5x10', 'cluster', 'rest_pause', 'drop_sets', 'pyramid', 'reverse_pyramid', 'superset', 'contrast'],
   practice: ['max_60_60', 'run_station', 'ladder', 'boxing_olympic', 'kickboxing', 'box_bursts', 'boxing', 'mma', 'grappling'],
   configurable: ['wrestling', 'judo', 'bjj', 'taekwondo', 'karate', 'muay_thai', 'rounds', 'emom', 'amrap', 'intervals', 'for_time'],
-  experimental: ['steady_60_60', 'sprints_30m', 'kick_bursts'],
+  experimental: ['kick_bursts'],
 }
 
 test.describe('Fachlogik', () => {

@@ -4977,12 +4977,12 @@
         "combat": "Vechtsport"
       },
       "about": {
-        "steady_60_60": "Elke ronde even snel. Het onderzoek was op de fiets.",
+        "steady_60_60": "Elke ronde even snel. Gemeten in één onderzoek met 12 jonge, actieve mannen op de fiets, alleen de directe reactie. Geen bewijs voor een trainingseffect. Warm eerst op en stop bij klachten.",
         "max_60_60": "Elke ronde zo veel mogelijk. Niet hetzelfde als 60/60 gelijkmatig.",
         "four_by_four": "Vier lange intervallen, met drie rustige minuten ertussen. Deze tijden komen in studies voor.",
         "sit_30_240": "Vier sprints met lange rust. Erg zwaar, eerst goed opwarmen. Deze tijden komen in studies voor.",
         "blocks_30_15": "Korte inspanning, kortere rust. 30/15 en drie minuten tussen de blokken komen in studies voor. Rondes en blokken zijn onze startwaarde.",
-        "sprints_30m": "Tik na elke sprint, dan loopt de rust. De maximale tijd per sprint is onze startwaarde.",
+        "sprints_30m": "Tik na elke sprint, dan loopt de rust. De maximale tijd per sprint is onze startwaarde. Onderzocht bij getrainde teamsporters. Warm grondig op. Minder vermoeiend: 15 tot 25 m en minstens 30 s rust. Stop bij pijn.",
         "for_time": "De klok telt op tot alle rondes zijn aangetikt.",
         "ladder": "Eén oefening, de herhalingen lopen op en weer af.",
         "box_bursts": "Vijf seconden snelle stoten op de zak, vijftien seconden rustig.",

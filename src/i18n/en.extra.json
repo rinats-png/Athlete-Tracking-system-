@@ -4977,12 +4977,12 @@
         "combat": "Combat sports"
       },
       "about": {
-        "steady_60_60": "Every round at the same pace. The study was done on a bike.",
+        "steady_60_60": "Every round at the same pace. Measured in one study with 12 young, active men on a bike, immediate response only. No evidence of a training effect. Warm up first, stop if you feel unwell or have any symptoms.",
         "max_60_60": "As much as you can every round. Not the same as 60/60 steady.",
         "four_by_four": "Four long intervals with three easy minutes between. These times appear in studies.",
         "sit_30_240": "Four sprints with long rests. Very hard, warm up well first. These times appear in studies.",
         "blocks_30_15": "Short effort, shorter rest. 30/15 and three minutes between blocks appear in studies. Rounds and blocks are our starting values.",
-        "sprints_30m": "Tap after each sprint, then the rest starts. The maximum time per sprint is our starting value.",
+        "sprints_30m": "Tap after each sprint, then the rest starts. The maximum time per sprint is our starting value. Studied in trained team-sport athletes. Warm up thoroughly. Less tiring: 15 to 25 m and at least 30 s rest. Stop if you feel pain.",
         "for_time": "The clock counts up until every round is tapped.",
         "ladder": "One exercise, the reps go up and back down.",
         "box_bursts": "Five seconds of fast punches on the bag, fifteen seconds easy.",

@@ -43,14 +43,15 @@ const own = { spec: OWN_RULES, basis: 'own', klass: 'configurable', origin: 'sta
 const made = { basis: 'start', klass: 'practice', origin: 'start', sources: [], evidence: 'NONE', status: 'unreviewed' } as const
 
 export const CLOCK_FORMATS: readonly ClockFormat[] = [
-  { id: 'steady_60_60', group: 'intervals', spec: iv(60, 60, 10), basis: 'study', klass: 'experimental', origin: 'study', sources: [{ label: 'Mao 2022', url: pubmed(36160857) }], evidence: 'NONE', status: 'unreviewed' },
+  // Nr. 17 und 20: vom Betreiber mit Hinweis freigegeben (Entscheidung 09, Nr. 13). Der Hinweis steht in `workout.clock.about`; Nr. 63 bleibt bis zur Fachprüfung zurück.
+  { id: 'steady_60_60', group: 'intervals', spec: iv(60, 60, 10), basis: 'study', klass: 'studied', origin: 'study', sources: [{ label: 'Mao 2022', url: pubmed(36160857) }], evidence: 'NONE', status: 'unreviewed' },
   { id: 'max_60_60', group: 'intervals', spec: iv(60, 60, 10), ...made },
   { id: 'four_by_four', group: 'intervals', spec: iv(240, 180, 4, { warnS: 10 }), basis: 'seen', klass: 'studied', origin: 'study', sources: [{ label: 'Helgerud 2007', url: pubmed(17414804) }], evidence: 'LOW', status: 'unreviewed' },
   // Hazell 2010 ist die Trainingsstudie (4 bis 6 Sprints), Hazell 2014 misst genau 4 × 30 s, aber nur sofort.
   { id: 'sit_30_240', group: 'intervals', spec: iv(30, 240, 4), basis: 'seen', klass: 'studied', origin: 'study', sources: [{ label: 'Hazell 2010', url: pubmed(20424855) }, { label: 'Hazell 2014', url: pubmed(25350032) }], evidence: 'NONE', status: 'unreviewed' },
   // Nur das Verhältnis; Runden und Blöcke wählt der Nutzer. Rønnestad 2020 ist ein reiner Verweis, seine Zahlen übernehmen wir nicht.
   { id: 'blocks_30_15', group: 'intervals', spec: iv(30, 15, 10, { blocks: 1, blockRestS: 180 }), basis: 'seen', klass: 'studied', origin: 'partly', sources: [{ label: 'Rønnestad 2020', url: doi('10.1111/sms.13627') }], evidence: 'NONE', status: 'unreviewed' },
-  { id: 'sprints_30m', group: 'intervals', spec: iv(30, 20, 6, { openWork: true, metres: 30, warnS: 0 }), basis: 'study', klass: 'experimental', origin: 'partly', sources: [{ label: 'Thurlow 2023', url: pubmed(37222864) }], evidence: 'NONE', status: 'unreviewed' },
+  { id: 'sprints_30m', group: 'intervals', spec: iv(30, 20, 6, { openWork: true, metres: 30, warnS: 0 }), basis: 'study', klass: 'studied', origin: 'partly', sources: [{ label: 'Thurlow 2023', url: pubmed(37222864) }], evidence: 'NONE', status: 'unreviewed' },
   { id: 'for_time', group: 'circuit', spec: { kind: 'forTime', workS: 1200, restS: 0, rounds: 3, warnS: 10, prepS: 10 }, basis: 'start', klass: 'configurable', origin: 'start', sources: [{ ...SMITH, background: true }, { ...BARBA, background: true }], evidence: 'NONE', status: 'unreviewed' },
   // Eigene Variante: der gelesene Versuch zu Lauf und Stationen (Brandt 2025) belegt weder eine Dosis noch eine Trainingswirkung.
   { id: 'run_station', group: 'circuit', spec: { kind: 'forTime', workS: 1800, restS: 0, rounds: 3, warnS: 10, prepS: 10, legs: true, metres: 400 }, ...made, sources: [{ label: 'Brandt 2025', url: doi('10.3389/fphys.2025.1519240'), background: true }] },

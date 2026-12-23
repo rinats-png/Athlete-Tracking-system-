@@ -1,12 +1,14 @@
 # Einzelbewertung der Methoden 17, 20 und 63
 
-Stand 23. Dezember 2026. Auftrag: Betreiberentscheidung 08, Nr. 10. **Entwurf einer KI, keine fachliche Freigabe.** Bis zum Entscheid des Betreibers sind alle drei im Bau wie die Auslieferung **nicht neu wählbar** (Uhr, Suche, direkte Adresse). Eine laufende Uhr und gespeicherte Einheiten bleiben bedienbar. Im Prüfbau mit `VITE_PLAN_ADVICE=preview` sind sie sichtbar.
+Stand 23. Dezember 2026. Auftrag: Betreiberentscheidung 08, Nr. 10. **Entwurf einer KI, keine fachliche Freigabe.**
+
+**Entschieden am 23. Dezember 2026, 13:00** ([Entscheidung 09](../masterauftraege/09-BETREIBERENTSCHEIDUNGEN-2312-1300.md), Nr. 13): 17 und 20 nach erfolgreicher technischer und fachlicher Sicherheitsprüfung mit Hinweis freigeben, 63 bis zur Fachprüfung zurückhalten. Auf diesem Zweig umgesetzt: 17 und 20 sind «untersucht», in jedem Bau wählbar, und der Hinweis steht vor dem Start in acht Sprachen. **Die unabhängige Sicherheitsprüfung steht noch aus; vorher nicht übernehmen.** Nr. 63 bleibt im Bau wie die Auslieferung **nicht neu wählbar** (Uhr, Suche, direkte Adresse). Eine laufende Uhr und gespeicherte Einheiten bleiben bedienbar. Im Prüfbau mit `VITE_PLAN_ADVICE=preview` ist sie sichtbar.
 
 Quellen über PubMed gelesen am 23. Dezember 2026: Mao 2022 und Ouergui 2020 im Volltext, Thurlow 2024 nur als Zusammenfassung, Thurlow 2023 am selben Tag erneut als Zusammenfassung (Volltext in der [Quellenprüfung](QUELLENPRUEFUNG-METHODEN.md)).
 
 ## Ergebnis
 
-| Nr. | Vorlage | Empfehlung | Klasse heute | Klasse, falls der Betreiber folgt |
+| Nr. | Vorlage | Empfehlung | Klasse vor dem Entscheid | Klasse, falls der Betreiber folgt |
 |---|---|---|---|---|
 | 17 | 10 × 60 s hart, 60 s locker | freigeben als einstellbare Uhr, mit Hinweis | experimentell | untersucht (nur Sofortreaktion) |
 | 20 | 6 × 30 m, 20 s Pause | freigeben als einstellbare Uhr, mit Hinweis | experimentell | untersucht |
@@ -48,7 +50,7 @@ Zu bedenken: Die freie Intervalluhr ist in jedem Bau offen. Dieselben Zeiten las
 
 ## Freigabe je Nummer
 
-Für den Entscheid, je Zeile ein Ja oder Nein:
+Die Fragen, wie sie dem Betreiber vorlagen (Antworten: ja, ja, nein):
 
 - **Nr. 17** als einstellbare Uhr mit dem Hinweis oben freigeben? Empfehlung: ja.
 - **Nr. 20** als einstellbare Uhr mit dem Hinweis oben freigeben? Empfehlung: ja.

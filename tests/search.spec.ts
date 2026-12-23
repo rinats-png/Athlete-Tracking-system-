@@ -152,15 +152,15 @@ test.describe('Suche: Bildschirm', () => {
     if (!PREVIEW) await expect(page.getByTestId('search-group-session')).toHaveCount(0)
   })
 
-  test('verborgene Studienvorlagen: ausserhalb der Vorschau weder in der Suche noch über die Adresse', async ({ page }) => {
+  test('Studienvorlagen: 17 und 20 überall, 63 ausserhalb der Vorschau weder in der Suche noch über die Adresse', async ({ page }) => {
     await openDemo(page)
     await page.goto('/suche?q=60%2F60', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('search-clock-max_60_60')).toBeVisible()
-    await expect(page.getByTestId('search-clock-steady_60_60')).toHaveCount(EXPERIMENTAL_ON ? 1 : 0)
+    await expect(page.getByTestId('search-clock-steady_60_60')).toBeVisible()
     for (const id of ['steady_60_60', 'sprints_30m', 'kick_bursts']) {
       await page.goto(`/plan/uhr?format=${id}`, { waitUntil: 'domcontentloaded' })
       await expect(page.getByTestId('clock-class')).toBeVisible()
-      await expect(page.getByTestId('clock-format-about')).toHaveCount(EXPERIMENTAL_ON ? 1 : 0)
+      await expect(page.getByTestId('clock-format-about')).toHaveCount(id !== 'kick_bursts' || EXPERIMENTAL_ON ? 1 : 0)
     }
   })
 

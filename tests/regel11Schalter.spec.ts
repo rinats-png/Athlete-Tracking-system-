@@ -27,11 +27,11 @@ test('Schalter: Ungeprüftes nur in der Vorschau, Geprüftes auch im Betrieb', (
   expect([...CLOCK_FORMATS, ...NAMED_PRESETS, ...SET_FORMATS].every((f) => f.status === 'unreviewed')).toBe(true)
 })
 
-/** Genau diese Formate sind wählbar; die drei experimentellen nur in der Vorschau. */
-const HIDDEN = ['steady_60_60', 'sprints_30m', 'kick_bursts']
+/** Genau diese Formate sind wählbar; die experimentelle nur in der Vorschau. */
+const HIDDEN = ['kick_bursts']
 const SELECTABLE = [
   'boxing', 'mma', 'grappling', 'tabata', 'max_60_60', 'four_by_four', 'sit_30_240', 'blocks_30_15', 'for_time', 'run_station', 'ladder',
-  'boxing_olympic', 'wrestling', 'judo', 'bjj', 'taekwondo', 'karate', 'muay_thai', 'kickboxing', 'box_bursts', ...(EXPERIMENTAL_ON ? HIDDEN : []),
+  'boxing_olympic', 'wrestling', 'judo', 'bjj', 'taekwondo', 'karate', 'muay_thai', 'kickboxing', 'box_bursts', 'steady_60_60', 'sprints_30m', ...(EXPERIMENTAL_ON ? HIDDEN : []),
 ]
 
 test('Uhr: je Bau genau diese Formate, jedes mit Prüfstatus und Herkunft', async ({ page }) => {
@@ -140,6 +140,28 @@ test('Übungstexte: berichtigte Aussagen, Zahlen als eigene Vorgabe gekennzeichn
   await page.goto('/plan/uebungen/EX_BW_034_LIEGESTUTZ')
   await expect(page.getByTestId('ex-steps')).toBeVisible()
   await expect(page.getByTestId('ex-dose-note')).toHaveCount(0)
+})
+
+test('Nr. 17 und 20: der Hinweis steht in jedem Bau und jeder Sprache schon vor dem Start, bei 320 px ohne Querlauf', async ({ page }) => {
+  test.setTimeout(120_000)
+  // Studienlage, Aufwärmen, Abbruch; bei Nr. 20 dazu die weniger ermüdende Form.
+  const words: Record<string, [RegExp, RegExp]> = {
+    de: [/aufwärmen.*abbrechen/i, /aufwärmen.*15 bis 25 m.*30 s.*abbrechen/i], en: [/warm up.*stop/i, /warm up.*15 to 25 m.*30 s.*stop/i],
+    fr: [/échauffe.*arrête/i, /échauffe.*15 à 25 m.*30 s.*arrête/i], es: [/calienta.*para si/i, /calienta.*15 a 25 m.*30 s.*para si/i],
+    sv: [/värm upp.*avbryt/i, /värm upp.*15 till 25 m.*30 s.*avbryt/i], da: [/varm op.*stop/i, /varm grundigt op.*15 til 25 m.*30 s.*stop/i],
+    nb: [/varm opp.*stopp/i, /varm grundig opp.*15 til 25 m.*30 s.*stopp/i], nl: [/warm eerst op.*stop/i, /warm grondig op.*15 tot 25 m.*30 s.*stop/i],
+  }
+  await page.setViewportSize({ width: 320, height: 640 })
+  await openGuest(page)
+  for (const [l, [steady, sprints]] of Object.entries(words)) {
+    await page.evaluate((x) => localStorage.setItem('kydon.locale', x), l)
+    for (const [id, text] of [['steady_60_60', steady], ['sprints_30m', sprints]] as const) {
+      await page.goto(`/plan/uhr?format=${id}`)
+      await expect(page.getByTestId('clock-format-about'), `${l} ${id}`).toHaveText(text)
+      if (id === 'steady_60_60') await expect(page.getByTestId('clock-format-about'), l).toContainText('12')
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${l} ${id}`).toBe(true)
+    }
+  }
 })
 
 test('Übersetzungen: Rumpf heisst Rumpf, Richtungswechsel keine Finten, Medizinball genannt', () => {

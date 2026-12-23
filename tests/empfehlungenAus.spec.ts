@@ -13,7 +13,7 @@ import { openDemo, openGuest, PLAN_LIVE, PLAN_OFF_REASON, PLAN_ON } from './help
  * und von Hand gewählte Methoden bleiben bedienbar.
  */
 const day = (off: number) => new Date(Date.now() + off * 86_400_000).toISOString().slice(0, 10)
-const EXPERIMENTAL = ['steady_60_60', 'sprints_30m', 'kick_bursts']
+const EXPERIMENTAL = ['kick_bursts']
 const ACTIVE_KEY = 'kydon.workout.active.v1'
 const NOW = `${day(-10)}T08:00:00.000Z`
 const go = (page: Page, path: string) => page.goto(path, { waitUntil: 'domcontentloaded' })

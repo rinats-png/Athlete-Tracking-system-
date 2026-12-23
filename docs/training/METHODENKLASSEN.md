@@ -18,7 +18,7 @@ Alle 50 Einträge tragen die Kennzeichnung in der App: 34 im Code (19 Uhrformate
 
 Es zählt, was die App **anbietet**, nicht der Name. Geprüft wird in dieser Reihenfolge; die erste zutreffende Klasse gilt.
 
-1. **Experimentell:** Vorlage nach einer Studie, fachlich nicht geprüft, darum vom Betreiber bis zur Prüfung zurückgehalten. Genau 17, 20 und 63.
+1. **Experimentell:** Vorlage nach einer Studie, fachlich nicht geprüft, darum vom Betreiber bis zur Prüfung zurückgehalten. Genau Nr. 63. Nr. 17 und 20 sind seit der Betreiberentscheidung 09, Nr. 13 «untersucht» und mit Hinweis wählbar.
 2. **Konfigurierbar:** neutrales Werkzeug. Die App sagt nur, wie es bedient wird, und nennt keine Methode als Vorgabe. Die Werte sind Startwerte. Das gilt auch, wenn es zu dem Werkzeug Studien gibt.
 3. **Belegt:** Alle fünf Punkte sind erfüllt.
    - Eine gelesene systematische Übersicht oder Metaanalyse kontrollierter Studien stützt die Wirkung, oder mindestens drei unabhängige kontrollierte Studien. Eine Einzelstudie genügt nie.
@@ -50,12 +50,12 @@ Gelesen als: **V** = einschlägige Stellen im Volltext, **A** = nur Abstract, **
 
 | Nr. · Code-ID | Klasse | Herkunft | Quelle | Gelesen | Begründung |
 |---|---|---|---|---|---|
-| 17 · `steady_60_60` | experimental | Studie | [Mao 2022](https://doi.org/10.3389/fphys.2022.986920) | V | 10 × 60/60 s auf dem Rad bei 90 % der Spitzenleistung, 12 Männer, nur Sofortreaktion; Betreiberentscheid. |
+| 17 · `steady_60_60` | studied | Studie | [Mao 2022](https://doi.org/10.3389/fphys.2022.986920) | V | 10 × 60/60 s auf dem Rad bei 90 % der Spitzenleistung, 12 Männer, nur Sofortreaktion; mit Hinweis frei (Entscheidung 09, Nr. 13). |
 | 18 · `max_60_60` | practice | Startwert | keine | — | Keine gelesene Studie zu 10 × 1 min mit vollem Einsatz. |
 | 21 · `four_by_four` | studied | Studie | [Helgerud 2007](https://doi.org/10.1249/mss.0b013e3180304570) | A | Zeiten stimmen; die App nennt die nötige Intensität nicht. Siehe «Nahe an belegt». |
 | 19 · `sit_30_240` | studied | Studie | [Hazell 2014](https://pubmed.ncbi.nlm.nih.gov/25350032/), [Hazell 2010](https://doi.org/10.1007/s00421-010-1474-y) | A | 2014 prüft genau 4 × 30 s mit 4 min Pause, aber nur sofort bei 8 Männern; 2010 ist die Trainingsstudie und steigert von 4 auf 6 Sprints. |
 | 22 · `blocks_30_15` | studied | teils | [Rønnestad 2020](https://doi.org/10.1111/sms.13627) | A | Arbeits-, Pausen- und Blockpausenzeit wie dort, Runden und Blöcke nicht; Lizenz CC BY-NC, nur Verweis. |
-| 20 · `sprints_30m` | experimental | teils | [Thurlow 2023](https://doi.org/10.1007/s40279-023-01853-w) | V | 6 × 30 m mit 20 s ist dort die häufigste Form; die Höchstzeit von 30 s ist unsere; Betreiberentscheid. |
+| 20 · `sprints_30m` | studied | teils | [Thurlow 2023](https://doi.org/10.1007/s40279-023-01853-w) | V | 6 × 30 m mit 20 s ist dort die häufigste Form; die Höchstzeit von 30 s ist unsere; mit Hinweis frei (Entscheidung 09, Nr. 13). |
 | 27 · `for_time` | configurable | Startwert | Hintergrund: [Smith 2025](https://doi.org/10.3389/fphys.2024.1511961), [Barba-Ruíz 2024](https://doi.org/10.3389/fphys.2024.1358191) | V | Zeitgeber ohne Übungsvorgabe, wie EMOM und AMRAP; in den Studien nur einzelne Einheiten, 3 Runden und 20 min sind unsere. |
 | 29 · `run_station` | practice | Startwert | [Brandt 2025](https://doi.org/10.3389/fphys.2025.1519240) nur als Hintergrund | A | Eigene Variante; untersucht wurde ein ganzer simulierter Wettkampf mit 11 Personen. |
 | 28 · `ladder` | practice | Startwert | keine | — | Keine gelesene Studie zur Leiter. |
@@ -152,7 +152,7 @@ Nordic Curl (43) bleibt trotz zweier Metaanalysen bei «untersucht», weil eine 
 1. **`emom`, `amrap`, `for_time`:** Alle drei kommen in Studien vor. Als neutrale Zeitgeber stehen sie bei «konfigurierbar», die Studien als Hintergrund.
 2. **`box_bursts`:** Kurze Schlagserien sind untersucht, unsere Zeiten nicht. Darum «Praxis».
 3. **`max_60_60`, `run_station`, `grappling`:** eigene Zusammenstellungen. Ob sie im Sport verbreitet sind, ist nicht belegt; sie stehen mangels passenderer Klasse bei «Praxis».
-4. **`sprints_30m`:** Zum Training mit wiederholten Sprints gibt es eine eigene Metaanalyse ([Thurlow 2024](https://doi.org/10.1007/s40279-023-01959-1), Abstract; Vergleichsprogramm 3 × 6 × 30 m). «Experimentell» folgt dem Entscheid, nicht der Studienlage.
+4. **`sprints_30m`:** Zum Training mit wiederholten Sprints gibt es eine eigene Metaanalyse ([Thurlow 2024](https://doi.org/10.1007/s40279-023-01959-1), Abstract; Vergleichsprogramm 3 × 6 × 30 m). Seit Entscheidung 09, Nr. 13 «untersucht».
 
 ## Falsche oder ungenaue Angaben im Code
 

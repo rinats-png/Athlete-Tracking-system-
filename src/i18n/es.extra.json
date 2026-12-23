@@ -4977,12 +4977,12 @@
         "combat": "Deportes de combate"
       },
       "about": {
-        "steady_60_60": "Todos los intervalos al mismo ritmo. El estudio se hizo en bicicleta.",
+        "steady_60_60": "Todos los intervalos al mismo ritmo. Medido en un estudio con 12 hombres jóvenes y activos en bicicleta, solo la respuesta inmediata. No hay prueba de un efecto de entrenamiento. Calienta antes y para si notas molestias.",
         "max_60_60": "Lo máximo posible en cada intervalo. Distinto del 60/60 constante.",
         "four_by_four": "Cuatro intervalos largos con tres minutos suaves entre ellos. Estos tiempos aparecen en estudios.",
         "sit_30_240": "Cuatro sprints con pausas largas. Muy duro, calienta bien antes. Estos tiempos aparecen en estudios.",
         "blocks_30_15": "Esfuerzo corto, descanso más corto. 30/15 y tres minutos entre bloques aparecen en estudios. Las rondas y los bloques son nuestro valor inicial.",
-        "sprints_30m": "Toca después de cada sprint y empieza la pausa. El tiempo máximo por sprint es nuestro valor inicial.",
+        "sprints_30m": "Toca después de cada sprint y empieza la pausa. El tiempo máximo por sprint es nuestro valor inicial. Estudiado en deportistas entrenados de deportes de equipo. Calienta a fondo. Menos fatigante: de 15 a 25 m y al menos 30 s de pausa. Para si sientes dolor.",
         "for_time": "El reloj avanza hasta marcar todas las rondas.",
         "ladder": "Un ejercicio, las repeticiones suben y bajan.",
         "box_bursts": "Cinco segundos de golpes rápidos al saco, quince segundos suaves.",

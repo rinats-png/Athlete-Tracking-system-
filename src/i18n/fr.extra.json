@@ -4977,12 +4977,12 @@
         "combat": "Sports de combat"
       },
       "about": {
-        "steady_60_60": "Tous les intervalles à la même allure. L’étude s’est faite à vélo.",
+        "steady_60_60": "Tous les intervalles à la même allure. Mesuré dans une étude avec 12 hommes jeunes et actifs à vélo, uniquement la réaction immédiate. Aucune preuve d’un effet d’entraînement. Échauffe-toi avant et arrête en cas de gêne ou de symptômes.",
         "max_60_60": "Le plus possible à chaque intervalle. Différent du 60/60 régulier.",
         "four_by_four": "Quatre longs intervalles, trois minutes faciles entre eux. Ces durées figurent dans des études.",
         "sit_30_240": "Quatre sprints avec longues pauses. Très dur, bien s’échauffer avant. Ces durées figurent dans des études.",
         "blocks_30_15": "Effort court, pause plus courte. 30/15 et trois minutes entre les blocs figurent dans des études. Les rounds et les blocs sont nos valeurs de départ.",
-        "sprints_30m": "Touche après chaque sprint, puis la pause démarre. La durée maximale par sprint est notre valeur de départ.",
+        "sprints_30m": "Touche après chaque sprint, puis la pause démarre. La durée maximale par sprint est notre valeur de départ. Étudié chez des sportifs entraînés de sports collectifs. Échauffe-toi soigneusement. Moins fatigant : 15 à 25 m et au moins 30 s de pause. Arrête en cas de douleur.",
         "for_time": "Le chrono tourne jusqu’à ce que tous les tours soient cochés.",
         "ladder": "Un exercice, les répétitions montent puis redescendent.",
         "box_bursts": "Cinq secondes de frappes rapides au sac, quinze secondes tranquilles.",
