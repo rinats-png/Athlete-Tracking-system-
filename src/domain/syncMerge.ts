@@ -87,6 +87,23 @@ export function sharedOf(area: RecordArea, value: Entry, open: string[] = []): S
   return out
 }
 
+/**
+ * Der gemeinsame Stand, wenn niemand festgehalten hat, was diese Seite von der dortigen Fassung kannte: Gleiches ist
+ * gemeinsam, Verschiedenes offen. `added`: Hier hat seither niemand etwas geändert, also ist, was nur dort steht, dort
+ * dazugekommen. Umgekehrt gilt das nicht: Was nur hier steht, kann dort jemand geleert haben.
+ */
+export function sharedAsFarAsKnown(area: RecordArea, mine: Entry, theirs: Entry, added: boolean): Shared {
+  if (!isFieldArea(area)) return hashOf(mine) === hashOf(theirs) ? hashOf(theirs) : OPEN
+  const here = fieldsOf(area, mine)
+  const there = fieldsOf(area, theirs)
+  const out: Record<string, string> = {}
+  for (const key of new Set([...here.keys(), ...there.keys()])) {
+    if (here.has(key) && there.has(key) && hashOf(here.get(key)) === hashOf(there.get(key))) out[key] = hashOf(there.get(key))
+    else if (here.has(key) || !added) out[key] = OPEN
+  }
+  return out
+}
+
 /** Ob `value` noch der gemeinsame Stand ist. */
 export function isShared(area: RecordArea, value: Entry, base: Shared | undefined): boolean {
   if (base === undefined || base === OPEN || base === GONE) return false

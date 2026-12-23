@@ -20,7 +20,7 @@ import {
   type RecordArea,
   type SeriesArea,
 } from '@/domain/syncRecords'
-import { GONE, OPEN, canKeepBoth, changedInDocument, conflictKey, copyOf, isOpen, isShared, learnedDocument, mergeDocuments, settleShared, sharedDocument, sharedOf, standing, takeTheirs, type Choice, type Conflict, type Shared } from '@/domain/syncMerge'
+import { GONE, OPEN, canKeepBoth, changedInDocument, conflictKey, copyOf, isOpen, isShared, learnedDocument, mergeDocuments, settleShared, sharedAsFarAsKnown, sharedDocument, sharedOf, standing, takeTheirs, type Choice, type Conflict, type Shared } from '@/domain/syncMerge'
 import { KIND_OF, markPending, reconcileSeries, type ReadRow, type SeriesBase, type SeriesPush } from '@/domain/syncSeries'
 import { onlyHere, unsentKeys, unsentOnly } from '@/domain/unsent'
 import { nextActive } from '@/domain/goneAthletes'
@@ -174,6 +174,8 @@ interface SeriesRow {
 const PAGE = 500
 const HEAD_COLUMNS = 'athlete_id, schema_version, revision, updated_at, device_id, deleted_at'
 const DOCUMENT_COLUMNS = 'athlete_id, document, schema_version, revision, updated_at, device_id, deleted_at'
+/** So lange dauert ein Lauf der ausgelieferten App höchstens. */
+const LEGACY_RUN_MS = 10 * 60_000
 const SERIES_COLUMNS = 'athlete_id, kind, entry_id, day, payload, device_id, revision, schema_version, updated_at, deleted_at'
 /** Schreibpakete: höchstens so viele Zeilen und so viele Zeichen je Anfrage. */
 const PUSH_ROWS = 200
@@ -790,7 +792,7 @@ class Run {
       let own = raw
       if (legacy && options.first) {
         own = markPending(own, legacy.deletedEntries.filter((e) => e.athlete_id === raw.id).map((e) => ({ area: AREA_OF[e.kind], id: e.entry_id, at: e.at })))
-        known = this.legacySeries(own, rows, read.rows, legacy)
+        known = this.legacySeries(own, rows, read.rows, legacy, state.lastSyncedAt)
       }
       // Dokumente von vor der Trennung tragen Zeitreihen: was sonst nirgends steht, kommt dazu.
       const onlyHidden: SeriesPush[] = []
@@ -1483,20 +1485,28 @@ class Run {
    * Ein letztes Mal nach der Uhr — nur um zu erkennen, welche Seite seit dem
    * letzten alten Abgleich NICHT geändert hat. Haben beide, entscheidet auch
    * hier ein Mensch.
+   *
+   * Die ausgelieferte Fassung (ohne `seriesPushedAt`) hat nicht hinterlassen, was sie kannte: Ihr Lesestand liegt auch
+   * hinter Zeilen, die ein anderes Gerät mitten in ihren Lauf schrieb und die sie nie geholt hat. Belegt ist dort nur,
+   * was sie selbst zuletzt schrieb. Alles andere, das verschieden ist, wird gefragt.
    */
-  private legacySeries(own: StoredAthlete, raw: SeriesRow[], read: ReadRow[], legacy: LegacyState): SeriesBase {
+  private legacySeries(own: StoredAthlete, raw: SeriesRow[], read: ReadRow[], legacy: LegacyState, lastSyncedAt: string | null): SeriesBase {
     const stamps = new Map(raw.map((r) => [`${AREA_OF[r.kind]}/${r.entry_id}`, r.updated_at]))
     const marked = new Set(legacy.deletedEntries.map((e) => `${AREA_OF[e.kind]}/${e.entry_id}`))
     const out: SeriesBase = {}
     const shaped = this.shape(own)
+    // Beides die Uhr dieses Geräts. Was während des letzten Laufs eingetragen wurde, kann er schon ausgelassen haben.
+    const untouchedSince = lastSyncedAt ? new Date(Date.parse(lastSyncedAt) - LEGACY_RUN_MS).toISOString() : ''
     for (const row of read) {
       const key = `${row.area}/${row.id}`
       const mine = entriesOf(shaped, row.area).get(row.id)
       const hereSame = mine && legacy.seriesPushedAt != null && String(mine.updatedAt ?? '') <= legacy.seriesPushedAt
       const thereSame = legacy.seriesSyncedAt != null && (stamps.get(key) ?? '') <= legacy.seriesSyncedAt
       // Die Revision -1 gibt es nicht: die Zeile gilt damit als neu gelesen.
+      const told = legacy.seriesPushedAt != null || marked.has(key) || row.own
       if (hereSame) out[key] = [-1, sharedOf(row.area, mine)]
-      else if (thereSame && row.value && (mine || marked.has(key))) out[key] = [-1, sharedOf(row.area, row.value)]
+      else if (thereSame && row.value && told && (mine || marked.has(key))) out[key] = [-1, sharedOf(row.area, row.value)]
+      else if (mine && row.value && !told) out[key] = [-1, sharedAsFarAsKnown(row.area, mine, row.value, !thereSame && String(mine.updatedAt ?? '') < untouchedSince)]
     }
     return out
   }
