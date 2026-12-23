@@ -1,0 +1,14 @@
+{
+ "schluessel": "b55033c19bd3f2a98aaf",
+ "commit": "64d28f28",
+ "baum": "ee11faa38c6dc65f",
+ "projekt": "phone",
+ "tests": "tests/sync-konflikte.spec.ts tests/sync-abmelden.spec.ts tests/sync-besitz.spec.ts tests/sync-bestand.spec.ts tests/sync-push.spec.ts tests/autoSync.spec.ts tests/platzReserve.spec.ts tests/abnahme-ziel-abgleich.spec.ts tests/ueberholtesFenster.spec.ts tests/abnahme-leeren.spec.ts tests/sync.spec.ts tests/sync-frist.spec.ts tests/sync-sperre.spec.ts tests/abbruch-stand-seite.spec.ts",
+ "umwelt": [
+  "VITE_TRAINING_PLAN"
+ ],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "status": "läuft",
+ "am": "2026-12-23T17:17Z"
+}
