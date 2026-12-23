@@ -21,5 +21,9 @@
  "wer": "P0-C Nachfolge",
  "uebergaben": 1,
  "seit": "2026-12-23T17:39Z",
- "aktiv": "2026-12-23T17:56Z"
+ "aktiv": "2026-12-23T18:00Z",
+ "verdichtungen": 0,
+ "ergebnis": "Zwei Reiter: Verlust reproduziert und behoben, neue Faelle gruen; betroffene Faelle laufen auf dem neuen Bau. Rest: neuerer Reiter schon zu (test.fail).",
+ "gleich": 0,
+ "commit": "31562e41"
 }
