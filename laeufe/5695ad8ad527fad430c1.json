@@ -1,0 +1,12 @@
+{
+ "schluessel": "5695ad8ad527fad430c1",
+ "commit": "6449b0e0",
+ "baum": "9c4cacc34fd8edc3",
+ "projekt": "phone",
+ "tests": "neue-kennung fremdpruefung-umbenennung abbruch-stand abbruch-stand-seite bekannte-reste datenregeln seitenlesen-ausgeliefert",
+ "umwelt": [],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "status": "läuft",
+ "am": "2026-12-23T17:22Z"
+}
