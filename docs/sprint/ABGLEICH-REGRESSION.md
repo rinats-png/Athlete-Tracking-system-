@@ -157,12 +157,19 @@ Regression 50 grün, Nr. 4 «Widerruf des Inhabers» 2 mal rot wie erwartet; 01 
 - **W7 rot:** Nach dem Widerruf bleibt die Abschrift in `health_shares`, der Trainer liest den Befund weiter, und beim Athleten fehlt
   die Zeile zum Zurückziehen. Geprüft mit zwei Konten und echter Freigabe.
 
-### Stand `aaad00fd` (Schema 53): Zwischenergebnis
+### Stand `aaad00fd` (Schema 53): voller Satz ohne und mit Migration
 
-Ohne Migration `20261222150000` ist der volle Satz durch, je ein Lauf: Gesundheit, Zusage, Freigabe,
-Abschrift, Kontolöschung 78 grün, 1 rot (W4, bekannt offen); alte App mit Schema 51 9 von 9; Abmelden,
-Widerruf, Regression, Zugriffsrechte 56 von 56; Abgleich 39 von 39 (die zwei letzten Fälle nach einem
-Neustart der Maschine nachgeholt). Der Durchgang mit Migration läuft noch. **G15 ist hier grün**, auf `69ebc18d` und `1a5a718f` war er rot.
+Echter lokaler Stack, je ein Lauf. «Mit»: Migration `20261222150000`, zweimal eingespielt.
+
+| Teil | ohne | mit |
+|---|---|---|
+| Gesundheit, Zusage, Freigabe, Abschrift, Kontolöschung, fremdes Konto | 78 grün, 1 rot (W4) | 78 grün, 1 rot (W4) |
+| Alte App mit Schema 51 | 9 von 9 | 9 von 9 |
+| Abmelden, Widerruf, Regression, Zugriffsrechte | 56 von 56 | 56 von 56 |
+| Abgleich | 39 von 39 | 39 von 39 |
+
+W4 ist bekannt offen. Zwei Abgleichfälle ohne Migration sind nach einem Neustart der Maschine nachgeholt.
+**G15 ist hier grün**, auf `69ebc18d` und `1a5a718f` war er rot.
 Typprüfung und `npm run security` ohne Fehler.
 
 Nachtrag zu `1a5a718f` ohne Migration: 58 grün, rot nur G15 und W4; alte App mit Schema 51 7 von 7 grün.
