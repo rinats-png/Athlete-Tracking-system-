@@ -349,6 +349,16 @@ in Prozentpunkten fand sich kein veröffentlichter Messfehler. Für das 1RM nenn
 mittlere Streuung zwischen zwei Tests von 4,2 % (Median, Spanne 0,5–12,1 %). Die 1-%-Grenze im Blockvergleich liegt also deutlich **unter** dem Messfehler
 eines einzelnen 1RM. Die Werte sind unverändert; über einen Ersatz entscheidet der Betreiber.
 
+## Ausgeblendet seit dem 23.12.2026
+
+Nach der Gegenprüfung an den Originalarbeiten weicht der Ablauf ab. Die Daten bleiben im Bestand, verglichen wird bis zur Entscheidung des Betreibers nicht.
+
+| Test | Quelle | Abweichung |
+|---|---|---|
+| `plank_hold` | 10.1186/s12889-018-5891-x | Quelle zählt jeden Formfehler, die App nur das Absinken der Hüfte |
+| `strength_10rm` | 10.47206/ijsc.v1i1.40 | die App legt nicht fest, wie man sich an das Gewicht herantastet; Quelle nur Bankdrücken |
+| `multiple_jump_test` | 10.3390/sports14110482 | Quelle wertet den besten von drei Sätzen, die App einen Satz |
+
 ## Nicht eingebaut
 
 | Kandidat | Grund |

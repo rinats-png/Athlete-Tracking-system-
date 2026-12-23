@@ -1,18 +1,18 @@
 # Status je Test: wissenschaftlicher Fremdvergleich
 
-Erzeugt mit `npm run status:referenzen -- --stand`. Nicht von Hand ändern: «tatsächlich nutzbar» rechnet das Skript mit der Referenzauswahl der App nach, die übrigen Status stehen in `teststatus.json`. Referenzstand 2026-12-22T23:30.
+Erzeugt mit `npm run status:referenzen -- --stand`. Nicht von Hand ändern: «tatsächlich nutzbar» rechnet das Skript mit der Referenzauswahl der App nach, die übrigen Status stehen in `teststatus.json`. Referenzstand 2026-12-23T07:30.
 
 | Status | Tests |
 |---|---|
-| wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 26 |
+| wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 23 |
 | zusätzliche Testvariante möglich | 24 |
 | Quelle gefunden, aber nicht ausreichend geprüft | 20 |
-| Quelle vorhanden, Protokoll abweichend | 58 |
+| Quelle vorhanden, Protokoll abweichend | 61 |
 | Nutzungsstatus ungeklärt | 13 |
 | keine Quelle gefunden | 20 |
 | **Summe** | **161** |
 
-Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach einer passend durchgeführten Messung einen Vergleich zeigt. Es heisst nicht, dass jede Person einen bekommt. Bei 0 dieser Tests gibt es eine Stufe, bei 9 nur eine Orientierung (Rang in der Gruppe ohne Stufe), bei 17 nur den Abstand zum Gruppenmittel.
+Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach einer passend durchgeführten Messung einen Vergleich zeigt. Es heisst nicht, dass jede Person einen bekommt. Bei 0 dieser Tests gibt es eine Stufe, bei 7 nur eine Orientierung (Rang in der Gruppe ohne Stufe), bei 16 nur den Abstand zum Gruppenmittel.
 
 | Test | Status | Quelle (DOI) | Grund oder Umfang | Zusätzlich nur Angabe |
 |---|---|---|---|---|
@@ -28,7 +28,6 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach ei
 | `pull_up_max_reps` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1007/s00421-021-04784-4 | Nur Orientierung für m+w 17–21 J. | – |
 | `weighted_pull_up_1rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1186/s13102-022-00502-5 | Nur Gruppenmittel für m 21–50 J. (special_forces) | – |
 | `grip_strength` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1007/s11357-021-00410-5, 10.1371/journal.pone.0113637, 10.1016/j.jshs.2024.101014 | Nur Orientierung für m+w 18–79 J.; m+w genau 5, 10, 15 J.; m+w 25–79 J. | – |
-| `plank_hold` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1186/s12889-018-5891-x | Nur Orientierung für m+w 8–12 J. | – |
 | `farmers_carry` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/ijerph192113918 | Nur Gruppenmittel für m+w 18–40 J. (firefighter) | – |
 | `wingate_30s` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3389/fphys.2018.01619 | Nur Orientierung für m 12–39 J. (football) | – |
 | `lactate_step_test` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1007/s00421-022-05084-1, 10.3389/fphys.2019.00886 | Nur Orientierung für m+w 13–18 J.; m 18–35 J. (football) | – |
@@ -37,8 +36,6 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach ei
 | `shuttle_5x5m` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/ijerph22030417 | Nur Gruppenmittel für m+w 6–12 J. | – |
 | `fv_profile_ergometer` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3389/fpsyg.2021.729247, 10.3389/fphys.2018.01563 | Nur Gruppenmittel für m 18–35 J. (football); w 22–58 J. (marathon) | – |
 | `modified_push_up_test` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1186/s13102-016-0059-4 | Nur Gruppenmittel für m+w 20–64 J. | – |
-| `multiple_jump_test` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3390/sports14110482 | Nur Gruppenmittel für m+w 18–60 J. | – |
-| `strength_10rm` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.47206/ijsc.v1i1.40 | Nur Orientierung für m 18–25 J. | – |
 | `bronco_shuttle_1200m` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.1519/jsc.0000000000005381 | Nur Gruppenmittel für m+w 18–35 J. (rugby) | – |
 | `seated_med_ball_throw` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | 10.3389/fspor.2021.629453 | Nur Gruppenmittel für m 13–15 J. (basketball) | – |
 | `inverted_row_max_reps` | wissenschaftlicher Fremdvergleich tatsächlich nutzbar | NHANES National Youth Fitness Survey 2012 | Nur Gruppenmittel für m+w 6–15 J. | – |
@@ -95,6 +92,7 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach ei
 | `murph` | Quelle vorhanden, Protokoll abweichend | 10.3390/sports8070092 | Die Westenfrage ist geklärt: In Carreker und Grosicki (2020, CC BY, Volltext) lief der Murph ohne Weste | – |
 | `grip_hang_time` | Quelle vorhanden, Protokoll abweichend | 10.3390/jfmk11040400 | Keine Streckhang-Normen für Erwachsene. Vorhandenes ist gedeckelt und geschlechtsgemischt, klein oder in Wahrheit ein Beugehang | – |
 | `repeated_throws_30s` | Quelle vorhanden, Protokoll abweichend | 10.5114/jhk/187855 | Keine Vergleichswerte für 30 s Partnerwürfe gefunden. Gleiche Dauer nur an der Wurfpuppe: DT30 (Bai u. a. 2024, CC BY, 28 Elite-Ringerinnen) | – |
+| `plank_hold` | Quelle vorhanden, Protokoll abweichend | 10.1186/s12889-018-5891-x | Ausgeblendet am 23.12.2026, bis der Betreiber entscheidet: Die Quelle (8 bis 12 Jahre) wertet jeden Formfehler, die App nur das Absinken der Hüfte | – |
 | `sled_push` | Quelle vorhanden, Protokoll abweichend | 10.25236/fsr.2026.080302 | Eine frische 50-m-Messung mit HYROX-Open-Last gefunden, aber nur 15 Männer je Gruppe, Lizenz unklar und Qualität zweifelhaft. Sonst Rennzeiten. Nichts einbaufähig | – |
 | `sled_drag` | Quelle vorhanden, Protokoll abweichend | 10.3390/ijerph15112477 | Keine Werte für Schlitten-/Gurtzug mit freier Last und Strecke. Freie Daten nur zu Puppenzug (Polizei, gemischte Geschlechter) und Rennzeiten des HYROX-Seilzugs | – |
 | `stair_climb` | Quelle vorhanden, Protokoll abweichend | 10.1186/s12889-023-17487-6 | Feuerwehrwerte betreffen andere Höhen, Lasten und Kleidung, teils ausdrücklich nicht maximales Tempo. Stockwerke und Last sind in der App frei; kein Fremdvergleich belegbar. | – |
@@ -128,7 +126,9 @@ Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach ei
 | `whole_body_isometric_force` | Quelle vorhanden, Protokoll abweichend | 10.3390/sports14110482 | Der App-Test legt weder Position noch Gelenkwinkel noch Gerät fest, deshalb ist keine Norm zuordenbar. Normen gibt es nur für bestimmte Aufbauten (IMTP), die ein eigener Katalogtest sind | – |
 | `eccentric_adductor_strength` | Quelle vorhanden, Protokoll abweichend | 10.1016/j.ptsp.2024.06.005 | Zwei freie niederländische Quellen beschreiben die Messung gut (Seitlage, Dynamometer 8 cm über dem Außenknöchel), ihre Zahlen tragen aber keine Norm: Bei den Fußballerinnen zählt n Untersuchungen statt Personen, bei den Hockeyspielern widersprechen sich die Streuungen. | – |
 | `isometric_adduction_single_leg` | Quelle vorhanden, Protokoll abweichend | 10.1186/s13102-024-00838-0 | Zwei freie Quellen in Rückenlage, beide in Nm/kg, aber keine mit belastbaren absoluten Werten | – |
+| `multiple_jump_test` | Quelle vorhanden, Protokoll abweichend | 10.3390/sports14110482 | Ausgeblendet am 23.12.2026, bis der Betreiber entscheidet: Die Quelle wertet den besten von drei Sätzen, die App führt nur einen Satz | – |
 | `strength_3rm` | Quelle vorhanden, Protokoll abweichend | 10.1371/journal.pone.0283566 | Für die 3RM-Summe der drei Langhantel-Lifts keine Quelle | – |
+| `strength_10rm` | Quelle vorhanden, Protokoll abweichend | 10.47206/ijsc.v1i1.40 | Ausgeblendet am 23.12.2026, bis der Betreiber entscheidet: Die Quelle (nur Bankdrücken) beschreibt den Suchweg zum Gewicht, die App legt ihn nicht fest | – |
 | `opener_simulation` | Quelle vorhanden, Protokoll abweichend | 10.1519/jsc.0000000000005276 | Aus gemeinfreien Wettkampfdaten lässt sich der Anteil gültiger Erstversuche berechnen | – |
 | `vt1_talk_test` | Quelle vorhanden, Protokoll abweichend | 10.1007/s40279-022-01690-3 | Keine Normen für das Tempo der ersten erschwerten Stufe gefunden. Mehrere Laufbandarbeiten (n = 15 bis 28) berichten Intensität je Sprechstufe, nicht das Tempo als Norm | – |
 | `ruffier_dickson_test` | Quelle vorhanden, Protokoll abweichend | 10.1371/journal.pone.0168154 | Die Formeln der App (Ruffier (P0+P1+P2−200)/10, Dickson ((P1−70)+2(P2−P0))/10) stimmen mit der gelesenen Fachliteratur überein | – |

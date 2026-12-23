@@ -472,6 +472,8 @@
     "run_economy_score": "Laufökonomie (Näherung)",
     "css_speed_m_s": "Kritische Schwimmgeschwindigkeit",
     "css_pace_s_100m": "CSS-Tempo je 100 m",
+    "thresholdPaceS100": "Schwellenpace je 100 m",
+    "strokeLengthM": "Zuglänge",
     "total_time_s": "Gesamtzeit",
     "run_total_s": "Laufzeit gesamt",
     "station_total_s": "Stationszeit gesamt",

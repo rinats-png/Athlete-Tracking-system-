@@ -33,7 +33,8 @@ Stand: 23. Dezember 2026
 | Externes Paket «Formelvergleich V2»: lag dem Auftrag vom 23.12. nicht lesbar bei | Betreiber |
 | Freigabe an den Trainer bei unklarer Einwilligung: **entschieden 23.12.**, erneute ausdrückliche Zustimmung | mit dem Abgleich |
 | Netzdiagramm, Leistungsprofil, Schwächenanalyse: **entschieden 23.12.**, bleiben und werden weiterentwickelt; fünf getrennte Auswertungsarten für 161 Tests | `cloud/b-bewertung`, `cloud/b-entwicklung`, `cloud/b-profil` |
-| Athletenvergleich und Gruppenbericht schreiben «nicht gemessen», wenn nur die zweite Messung fehlt (`AthleteCompare.tsx`, `GroupReportScreen.tsx`). Bestand schon vor dem Referenzpaket | `cloud/b-profil` oder Referenzen |
+| Athletenvergleich und Gruppenbericht schreiben «nicht gemessen», wenn nur die zweite Messung fehlt (`AthleteCompare.tsx`, `GroupReportScreen.tsx`). Bestand schon vor dem Referenzpaket; beide Dateien überarbeitet das Design | `cloud/b-profil` oder Referenzen |
+| `plank_hold`, `strength_10rm`, `multiple_jump_test`: Fremdvergleich ausgeblendet, weil der Ablauf der Quelle abweicht; die App nennt den Grund. Wieder einschalten: je Test eine Zeile in `BINDUNG` (`src/data/referencesBase.ts`) und ein neuer Referenzstand. Anleitung ändern (jeder Formfehler zählt, Suchweg festlegen, drei Sätze)? | Betreiber |
 | A14-5: Ab dem zweiten Besuch beginnt eine Seite nicht oben, sondern an der alten Rollposition. Behoben auf `cloud/s-design-konto` | Übernahme des Designs |
 | Drei Hinweise bei Beschwerden: Warnung behalten oder als Rat streichen? (`lib.caution.*` «bei Kniebeschwerden …», `lib.methodNote.running`, `runs.finding.volume_jump`) | Betreiber |
 | Ruhetag mit einem Tipp: **entschieden 23.12.**, wird gebaut (Schema 55); Ruhetag, fehlender Tag und Belastung null getrennt | `cloud/b-ruhetag` |

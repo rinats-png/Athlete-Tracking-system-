@@ -472,6 +472,8 @@
     "run_economy_score": "Løpsøkonomi (tilnærming)",
     "css_speed_m_s": "Kritisk svømmehastighet",
     "css_pace_s_100m": "CSS-tempo per 100 m",
+    "thresholdPaceS100": "Terskelfart per 100 m",
+    "strokeLengthM": "Taklengde",
     "total_time_s": "Total tid",
     "run_total_s": "Total løpstid",
     "station_total_s": "Total stasjonstid",

@@ -294,8 +294,10 @@ export interface WithdrawnReference {
  *                     Personenzahl; Kraftdreikampf aus OpenPowerlifting statt van den Hoek et al.
  *                     (docs/forschung/EINBAU.md, docs/forschung/GRUPPENGROESSEN.md).
  *                     T21:00 bis T23:00 waren Zwischenstände auf Arbeitszweigen und wurden nie ausgeliefert.
+ *   2026-12-23T07:30  Unterarmstütz, Bankdrücken 10RM und 10/5-Sprungtest ohne Fremdvergleich: der Ablauf der
+ *                     Quelle weicht ab, bis zur Entscheidung des Betreibers
  */
-export const REFERENCE_VERSION = '2026-12-22T23:30'
+export const REFERENCE_VERSION = '2026-12-23T07:30'
 
 /** Die Standardreihe, wenn ein Eintrag keine eigene nennt. */
 export const P_ANCHORS = [10, 25, 50, 75, 90, 99] as const

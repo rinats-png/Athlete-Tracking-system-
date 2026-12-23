@@ -46,15 +46,18 @@ export interface MetricReadout {
   outdated: boolean
 }
 
+/** Berechnete Kennzahl, sonst der eingetragene Messwert gleichen Namens. */
+const valueIn = (r: StoredResult, key: string): number | null => r.metrics[key] ?? r.values[key] ?? null
+
 function pick(results: StoredResult[], metric: ModuleMetric): MetricReadout {
   const matching = comparableByProtocol(results)
-    .filter((r) => metric.fromTests.includes(r.testSlug) && typeof r.metrics[metric.key] === 'number' && !outdatedMetric(r, metric.key))
+    .filter((r) => metric.fromTests.includes(r.testSlug) && valueIn(r, metric.key) != null && !outdatedMetric(r, metric.key))
     .sort((a, b) => b.performedAt.localeCompare(a.performedAt))
 
   const latest = matching[0] ?? null
   const previous = latest ? (matching.slice(1).find((r) => sameProtocol(r, latest)) ?? null) : null
-  const latestValue = latest ? latest.metrics[metric.key] : null
-  const previousValue = previous ? previous.metrics[metric.key] : null
+  const latestValue = latest ? valueIn(latest, metric.key) : null
+  const previousValue = previous ? valueIn(previous, metric.key) : null
 
   return {
     key: metric.key,

@@ -72,7 +72,9 @@ export const SPORT_MODULES: SportModule[] = [
     metrics: [
       { key: 'css_speed_m_s', fromTests: ['swim_css_test'], digits: 2 },
       { key: 'css_pace_s_100m', fromTests: ['swim_css_test'], lowerIsBetter: true, digits: 1 },
-      { key: 'swim_technique_score', fromTests: ['swim_incremental'], digits: 1 },
+      // Eingetragene Messwerte des Stufentests; der Technikpunktwert daraus ist ausgeblendet (retiredMetrics.ts).
+      { key: 'thresholdPaceS100', fromTests: ['swim_incremental'], lowerIsBetter: true, digits: 1 },
+      { key: 'strokeLengthM', fromTests: ['swim_incremental'], digits: 2 },
     ],
   },
   {

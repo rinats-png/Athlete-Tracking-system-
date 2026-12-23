@@ -472,6 +472,8 @@
     "run_economy_score": "Économie de course (approximation)",
     "css_speed_m_s": "Vitesse critique de nage",
     "css_pace_s_100m": "Allure CSS aux 100 m",
+    "thresholdPaceS100": "Allure au seuil par 100 m",
+    "strokeLengthM": "Amplitude de nage",
     "total_time_s": "Temps total",
     "run_total_s": "Temps de course total",
     "station_total_s": "Temps aux stations total",

@@ -66,7 +66,7 @@ test('3 und 4: Bänder sind nicht invertiert', () => {
 })
 
 test('5: ohne Alter keine Altersgruppe und kein Ersatzwert', () => {
-  const r = result('plank_hold', { durationSeconds: 60 }, { values: { stopRule: 2 }, ageYears: null })
+  const r = result('pull_up_max_reps', { reps: 8 }, { values: { pullGrip: 1 }, ageYears: null })
   const selection = selectForResult(r, ctx())
   expect(selection.primary).toBeNull()
   expect(selection.gap).toBe('no_age')

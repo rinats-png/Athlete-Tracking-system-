@@ -472,6 +472,8 @@
     "run_economy_score": "Run economy (approximation)",
     "css_speed_m_s": "Critical swim speed",
     "css_pace_s_100m": "CSS pace per 100 m",
+    "thresholdPaceS100": "Threshold pace per 100 m",
+    "strokeLengthM": "Stroke length",
     "total_time_s": "Total time",
     "run_total_s": "Total run time",
     "station_total_s": "Total station time",

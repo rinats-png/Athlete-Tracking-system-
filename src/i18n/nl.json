@@ -472,6 +472,8 @@
     "run_economy_score": "Loopeconomie (benadering)",
     "css_speed_m_s": "Kritische zwemsnelheid",
     "css_pace_s_100m": "CSS-tempo per 100 m",
+    "thresholdPaceS100": "Drempeltempo per 100 m",
+    "strokeLengthM": "Slaglengte",
     "total_time_s": "Totale tijd",
     "run_total_s": "Looptijd totaal",
     "station_total_s": "Stationtijd totaal",
