@@ -318,7 +318,11 @@ test('B7 mit B: nur gesperrt, Daten noch da, dann weiter: die Zusage gilt noch',
 for (const mitTrf of TRF ? [false, true] : [false])
   test(`B8 mit B${mitTrf ? ' und TRF-1' : ''}: das Konto des Trainers ist gesperrt, der Athlet nimmt seine Planfreigaben zurück`, async () => {
     stelle(true)
-    if (mitTrf) trfEin()
+    if (mitTrf) {
+      trfEin()
+      // Das Einspielen hält den Prozess an; erst danach bemerkt er, dass der Server ruhende Verbindungen geschlossen hat.
+      await new Promise((r) => setTimeout(r, 1_000))
+    }
     const trainer = await konto(`b8t${mitTrf ? 'f' : ''}`, 'coach')
     const k = await konto(`b8a${mitTrf ? 'f' : ''}`)
     const aid = await verknuepfen(trainer, k)
