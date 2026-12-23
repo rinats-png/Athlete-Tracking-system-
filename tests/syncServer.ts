@@ -1,4 +1,4 @@
-import { expect, type Browser, type BrowserContext, type Page, type Route } from '@playwright/test'
+import { expect, test, type Browser, type BrowserContext, type Page, type Route } from '@playwright/test'
 import { CURRENT_SCHEMA_VERSION, emptyData, parseStoredData } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredData, StoredWorkout } from '../src/lib/store/localStore'
 import { canonicalJson } from '../src/domain/fingerprint'
@@ -298,8 +298,23 @@ export function filledStore(): StoredData {
 
 // --- Geräte -------------------------------------------------------------------
 
+/**
+ * Geräte des vorigen Falls. Playwright schliesst nur Fenster, die es selbst
+ * geöffnet hat; bliebe jedes Gerät offen, hielte der Browser nach hundert Fällen
+ * den ganzen Speicher.
+ */
+let used: { test: string; contexts: BrowserContext[] } = { test: '', contexts: [] }
+
 export async function device(browser: Browser, server: FakeServer, store: StoredData, extra: Record<string, string> = {}, user = USER): Promise<{ context: BrowserContext; page: Page }> {
+  const { testId, repeatEachIndex, retry } = test.info()
+  const now = [testId, repeatEachIndex, retry].join()
+  if (used.test !== now) {
+    const before = used.contexts
+    used = { test: now, contexts: [] }
+    await Promise.all(before.map((c) => c.close().catch(() => undefined)))
+  }
   const context = await browser.newContext()
+  used.contexts.push(context)
   await context.route('**/fonts.g**', (route) => route.abort())
   await server.attach(context, user)
   await context.addInitScript(({ store, session, extra }) => {
