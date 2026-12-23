@@ -122,5 +122,7 @@ export function writeAutoSaved(v: AutoSaved | null): void {
 
 export function onAutoSavedChange(fn: () => void): () => void {
   window.addEventListener(EVENT, fn)
+  // Auch gleich: ein Schreiben zwischen erstem Zeichnen und Zuhören ginge sonst verloren.
+  fn()
   return () => window.removeEventListener(EVENT, fn)
 }

@@ -406,7 +406,7 @@ export interface AppDataValue {
    * (`domain/restore.ts`). Davor wird der jetzige Bestand auf dem Gerät
    * gesichert; gelingt das nicht, geschieht nichts (`no_backup`).
    */
-  restoreBackup: (backup: StoredData, plan: RestorePlan, selected: ReadonlySet<string>) => Promise<'done' | 'no_backup' | 'changed' | 'storage_full'>
+  restoreBackup: (backup: StoredData, plan: RestorePlan, selected: ReadonlySet<string>, foreign: boolean) => Promise<'done' | 'no_backup' | 'changed' | 'storage_full'>
   /** Die letzte Wiederherstellung zurücknehmen; `null`, wenn das nicht ging. */
   undoRestore: () => Promise<{ undone: number; kept: number } | null>
   /** Meldet, ob der letzte Schreibvorgang gescheitert ist. */
@@ -1714,12 +1714,12 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       backupDue: backupReminder(store),
       markExported: () => commitStore({ ...latest(), lastExportAt: new Date().toISOString() }),
       recoveredAt,
-      restoreBackup: async (backup, plan, selected) => {
+      restoreBackup: async (backup, plan, selected, foreign) => {
         const at = new Date().toISOString()
         const before = latest()
         const { data: next, applied } = applyRestore(before, backup, plan, selected, at)
         // Erst die Sicherung, dann die Änderung.
-        if (!(await writeRestorePoint({ at, before, applied }))) return 'no_backup'
+        if (!(await writeRestorePoint({ at, before, applied, foreign }))) return 'no_backup'
         // Während des Sicherns kann der Abgleich gespeichert haben.
         if (latest() !== before) {
           await dropRestorePoint(at)
@@ -1727,8 +1727,9 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         }
         for (const a of applied) if (a.area === 'person') unmarkAthleteDeleted(a.id)
         if (commitStore(next)) {
-          // Dieselbe Kennung mit anderem Anlagezeitpunkt: gemerkte Beschwerden ziehen mit, im Zweifel sperrt es.
-          followRenamedAthletes(before.athletes, next.athletes, new Map(), true)
+          // Eigene Datei: dieselbe Kennung mit anderem Anlagezeitpunkt ist dieselbe Person, ihre Meldungen ziehen mit.
+          // Fremde Datei: nie, die Sperre gilt nur der Person, die gemeldet hat.
+          if (!foreign) followRenamedAthletes(before.athletes, next.athletes, new Map(), true)
           return 'done'
         }
         // Kein Platz: der Stand davor bleibt der gültige.
@@ -1743,7 +1744,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         const { data: next, undone, kept } = undoRestore(current, point.before, point.applied)
         for (const a of point.applied) if (a.area === 'person' && !next.athletes.some((x) => x.id === a.id) && current.athletes.some((x) => x.id === a.id)) markAthleteDeleted(a.id)
         if (!commitStore(next)) return null
-        followRenamedAthletes(current.athletes, next.athletes, new Map(), true)
+        if (!point.foreign) followRenamedAthletes(current.athletes, next.athletes, new Map(), true)
         await dropRestorePoint(point.at)
         return { undone, kept }
       },

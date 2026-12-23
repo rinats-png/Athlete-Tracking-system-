@@ -3,9 +3,7 @@
  * (`domain/pendingReport.ts`). Gerätewert wie die laufende Einheit, nicht
  * abgeglichen; `wipeDevice` räumt ihn mit.
  */
-import { PAIN_LOCK_DAYS } from '@/domain/adaptation'
-import { localDay } from '@/domain/diary'
-import { ageDays, type PendingReport } from '@/domain/pendingReport'
+import type { PendingReport } from '@/domain/pendingReport'
 import { readActiveWorkout, writeActiveWorkout } from '@/lib/activeWorkout'
 import { mine } from '@/lib/deviceAccount'
 import { readAutoSaved, writeAutoSaved } from '@/lib/workoutPrefs'
@@ -13,12 +11,16 @@ import { samePerson, type ActiveWorkout, type Owned, type Person } from '@/domai
 
 const KEY = 'kydon.workout.reports.v1'
 const EVENT = 'kydon:reports'
-/** Wonach nicht gefragt wird, fällt weg, sobald es nicht mehr sperrt (in Ortstagen, nie vorher). Offene Nachfragen bleiben. */
+/**
+ * Gefiltert wird hier nicht nach Alter: eine vorgestellte Uhr löschte sonst beim
+ * nächsten Schreiben, was noch sperren muss. Ob sie sperrt, entscheidet der Tag;
+ * die Menge begrenzt `writePendingReports`.
+ */
 export function readPendingReports(): PendingReport[] {
   try {
     const v = JSON.parse(localStorage.getItem(KEY) ?? '[]') as unknown
     if (!Array.isArray(v)) return []
-    return (v as PendingReport[]).filter((r) => r && typeof r.id === 'string' && typeof r.day === 'string' && typeof r.pain === 'boolean' && Array.isArray(r.sets) && (r.ask || ageDays(r.day, localDay()) <= PAIN_LOCK_DAYS))
+    return (v as PendingReport[]).filter((r) => r && typeof r.id === 'string' && typeof r.day === 'string' && typeof r.pain === 'boolean' && Array.isArray(r.sets))
   } catch {
     return []
   }
@@ -38,6 +40,13 @@ export function writePendingReports(list: PendingReport[]): void {
     /* Ohne Speicher bleibt nur der Hinweis. */
   }
   window.dispatchEvent(new Event(EVENT))
+}
+
+/** Anhängen, ausser dieselbe Meldung liegt schon da (zwei Tabs sichern dieselbe Einheit). */
+export function addPendingReport(r: PendingReport): void {
+  const list = readPendingReports()
+  const same = (x: PendingReport) => JSON.stringify({ ...x, id: '', workoutId: null }) === JSON.stringify({ ...r, id: '', workoutId: null })
+  if (!list.some(same)) writePendingReports([...list, r])
 }
 
 /**

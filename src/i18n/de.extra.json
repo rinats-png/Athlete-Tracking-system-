@@ -3454,7 +3454,7 @@
     "goNext": "Weiter: nächster Block",
     "goOn": "Weiter im Vollbild",
     "switchLocked": "Sätze abgehakt oder Dauer gemessen: zum Wechseln die Einheit erst abschliessen oder die Haken lösen.",
-    "viewedPain": "Bei «{{title}}» sind Beschwerden angekreuzt. Diese Einheit hast du nur angesehen: KYDON ordnet die Beschwerden keiner Einheit zu und speichert sie nicht von selbst.",
+    "viewedPain": "Beschwerden bei «{{title}}» angekreuzt, diese Einheit ist noch nicht gespeichert. KYDON übernimmt sie nicht in die gezeigte Einheit.",
     "viewedPainKeep": "Beschwerden trotzdem festhalten",
     "viewedPainKept": "Ohne Einheit festgehalten, nur auf diesem Gerät. Steigerungen sind hier 14 Tage lang gesperrt."
   },
@@ -5173,7 +5173,7 @@
       "unansweredNoPain": "Zu Beschwerden war nichts angekreuzt. Das heisst nicht, dass es keine gab.",
       "unansweredBody": "Die Anstrengung fehlt seit mehr als 14 Tagen; KYDON fragt nicht mehr danach. Die Angaben sind nicht im Plan gespeichert, und die Einheit zählt nicht als beschwerdefrei.",
       "understood": "Verstanden",
-      "loose": "Beschwerden angekreuzt, aber die Einheit war nur angesehen: KYDON ordnet sie keiner Einheit zu. Sie sind auf diesem Gerät festgehalten; Steigerungen sind hier 14 Tage lang gesperrt.",
+      "loose": "Beschwerden angekreuzt, aber keine gespeicherte Einheit: KYDON ordnet sie keiner Einheit zu. Sie sind auf diesem Gerät festgehalten; Steigerungen sind hier 14 Tage lang gesperrt.",
       "looseTitle": "Geöffnete Einheit beendet: {{title}}"
     },
     "unitSave": {

@@ -66,6 +66,22 @@ export function looseReport(id: string, athlete: Person, owner: string | null, d
   return { id, athleteId: athlete.id, athleteCreatedAt: athlete.createdAt, owner, sessionId: '', blockId: null, slot: day, day, title: '', pain: true, feedback: null, minutes: 0, sets: [], swaps: [], workoutId: null, ask: false }
 }
 
+/**
+ * Beschwerden einer verlassenen Einheit (Wechsel im Player), bevor deren Entwurf
+ * wegfällt. Mit eingetragener Dauer hat sie stattgefunden: dann gehören sie zu
+ * ihr und es wird nachgefragt. Sonst bleiben sie ohne Einheit. Gesperrt wird immer.
+ */
+export function leftReport(id: string, athlete: Person & { trainingBlocks: StoredTrainingBlock[] }, owner: string | null, day: string, key: string, finish: { minutes?: number | null; feedback?: number | null }, title: (s: StoredTrainingBlock['sessions'][number]) => string): PendingReport {
+  const [sessionId, slot] = key.split('|')
+  const block = athlete.trainingBlocks.find((b) => b.sessions.some((s) => s.id === sessionId))
+  const session = block?.sessions.find((s) => s.id === sessionId)
+  const loose = looseReport(id, athlete, owner, day)
+  if (!block || !session || !realDraft(finish)) return loose
+  return { ...loose, sessionId, blockId: block.id, slot: slot ?? day, title: title(session), minutes: finish.minutes as number, feedback: finish.feedback ?? null, ask: true }
+}
+
+export const realDraft = (finish: { minutes?: number | null }): boolean => typeof finish.minutes === 'number' && Number.isInteger(finish.minutes) && finish.minutes >= 1 && finish.minutes <= 600
+
 export type PlanTarget = { sessionId: string; slot: string; day: string; block: StoredTrainingBlock | null; recorded: boolean }
 
 /** Wohin die Angaben einer begonnenen Planeinheit gehören. `block: null`: die Einheit gibt es nicht mehr. */

@@ -9,7 +9,8 @@ import { readActiveWorkout, writeActiveWorkout } from '@/lib/activeWorkout'
 import { deviceAccount } from '@/lib/deviceAccount'
 import { newId, type StoredWorkout } from '@/lib/store/localStore'
 import { writeAutoSaved, type AutoSaved } from '@/lib/workoutPrefs'
-import { readPendingReports, writePendingReports } from '@/lib/pendingReports'
+import { addPendingReport } from '@/lib/pendingReports'
+import { keepLeftPain } from './keepLeftPain'
 import { bookUnit, unitLog, unitPlan, type Booker } from './bookUnit'
 
 /**
@@ -50,15 +51,16 @@ export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWor
     const minutes = given(finish?.minutes, 600) ?? Math.min(600, Math.max(1, Math.round(forgottenElapsedS(unit, now.getTime()) / 60)))
     const sets = setsOf(unit.data)
     const planned = !manual && forgottenAssumedPlanned(unit, now.getTime())
+    // Verlassene Einheiten zuerst: ihre Entwürfe verschwinden mit dieser.
+    const person = app.athletes.find((a) => a.id === unitPlan(app, unit).athleteId)
+    const left = unit.kind === 'plan' && person ? keepLeftPain(unit.data, unit.path, person, owner, localDay(new Date(unit.lastActiveAt ?? unit.startedAt)), i18n.t) : []
+    const leftKept: AutoSaved['report'] = left.length === 0 ? undefined : left.includes('ask') ? 'ask' : 'loose'
     const outcome = report && chosen != null ? bookUnit(app, unit, { rpe: chosen, minutes }, i18n.t('workout.unitSave.note')) : false
     if (outcome === 'booked') {
       notice = { title: unit.title, minutes, sets: sets.length, planned, ...(manual ? { manual: true, rated: true } : {}), report: 'done', ...(sets.length === 0 ? { body: 'noSets' as const } : {}) }
       continue
     }
-    // Von selbst gesichert und nur angesehen: nichts hat stattgefunden. Die Beschwerden sperren, gehören aber zu keiner Einheit.
-    const person = app.athletes.find((a) => a.id === unitPlan(app, unit).athleteId)
-    const loose = !manual && !cur.parent && report?.pain === true && person != null && viewedOnly(unit.data)
-    const entry = loose ? null : forgottenWorkout(unit, {
+    const entry = forgottenWorkout(unit, {
       rpe: chosen,
       minutes: given(finish?.minutes, 600),
       id: newId(),
@@ -68,18 +70,21 @@ export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWor
       note: i18n.t(manual ? 'workout.unitSave.note' : 'workout.forgotten.note'),
       notePlanned: manual ? undefined : i18n.t('workout.forgotten.notePlanned', { min: unit.plannedMin ?? 0 }),
     })
+    // Nur angesehen: nichts eingetragen und keine Zeit vergangen. Dann gehören die Beschwerden zu keiner Einheit, sperren aber.
+    const loose = !manual && !cur.parent && !entry && report?.pain === true && person != null && viewedOnly(unit.data)
     if (entry) saveWorkout(entry, { rpeNotRecorded: entry.rpe == null, origin: unit, athleteId: unit.athleteId ?? cur.athleteId })
     let kept: AutoSaved['report'] = outcome === 'noted' ? 'noted' : undefined
     if (loose) {
-      writePendingReports([...readPendingReports(), looseReport(newId(), person, owner, localDay(new Date(unit.lastActiveAt ?? unit.startedAt)))])
+      addPendingReport(looseReport(newId(), person!, owner, localDay(new Date(unit.lastActiveAt ?? unit.startedAt))))
       kept = 'loose'
     } else if (report && !outcome) {
       const { athleteId, block, sessionId, slot, day } = unitPlan(app, unit)
       const { swaps } = unitLog(unit)
       const createdAt = app.athletes.find((a) => a.id === athleteId)?.createdAt
-      writePendingReports([...readPendingReports(), { id: newId(), athleteId, ...(createdAt ? { athleteCreatedAt: createdAt } : {}), owner, sessionId, blockId: block?.id ?? null, slot, day, title: unit.title, ...report, minutes, sets, swaps, workoutId: entry?.id ?? null, ask: block != null }])
+      addPendingReport({ id: newId(), athleteId, ...(createdAt ? { athleteCreatedAt: createdAt } : {}), owner, sessionId, blockId: block?.id ?? null, slot, day, title: unit.title, ...report, minutes, sets, swaps, workoutId: entry?.id ?? null, ask: block != null })
       kept = block ? 'ask' : 'gone'
     }
+    kept ??= leftKept
     if (!entry && !kept) continue
     if (notice?.report && !kept) continue
     notice = { title: unit.title, minutes: entry?.durationMin ?? 0, sets: sets.length, planned, ...(manual ? { manual: true, rated: entry?.rpe != null } : {}), ...(kept ? { report: kept } : {}), ...(entry ? {} : { body: 'none' as const }) }

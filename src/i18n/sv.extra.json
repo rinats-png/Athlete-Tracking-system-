@@ -3454,7 +3454,7 @@
     "goNext": "Vidare: nästa block",
     "goOn": "Fortsätt i helskärm",
     "switchLocked": "Set är avbockade eller tiden uppmätt: avsluta passet först, eller ta bort bockarna, för att byta.",
-    "viewedPain": "Smärta är ikryssad för ”{{title}}”. Det passet har du bara tittat på: KYDON kopplar inte smärtan till något pass och sparar den inte av sig självt.",
+    "viewedPain": "Besvär är ikryssade för ”{{title}}” och det passet är inte sparat än. KYDON för inte över dem till passet som visas.",
     "viewedPainKeep": "Notera smärtan ändå",
     "viewedPainKept": "Noterad utan pass, bara på den här enheten. Ökningar är spärrade här i 14 dagar."
   },
@@ -5173,7 +5173,7 @@
       "unansweredNoPain": "Ingen smärta var ikryssad. Det betyder inte att det inte fanns någon.",
       "unansweredBody": "Ansträngningen har saknats i mer än 14 dagar; KYDON frågar inte igen. Dina uppgifter är inte sparade i planen, och passet räknas inte som besvärsfritt.",
       "understood": "Jag förstår",
-      "loose": "Smärta var ikryssad, men passet hade bara visats: KYDON kopplar den inte till något pass. Den är noterad på den här enheten; ökningar är spärrade här i 14 dagar.",
+      "loose": "Besvär var ikryssade, men det finns inget sparat pass: KYDON kopplar dem inte till något pass. De är noterade på den här enheten; ökningar är spärrade här i 14 dagar.",
       "looseTitle": "Öppnat pass avslutat: {{title}}"
     },
     "unitSave": {

@@ -147,11 +147,25 @@ test.describe('32 Beschwerden einer nur angesehenen Einheit', () => {
     await tickAndSwitch(page)
     const note = page.getByTestId('player-viewed-pain')
     await expect(note).toContainText('Krafttag')
-    await expect(note).toContainText('keiner Einheit zu')
+    await expect(note).toContainText('nicht in die gezeigte Einheit')
     await axe(page, '[data-testid="player-viewed-pain"]')
     const c = await save(page)
     expect([c.sessionId, c.pain]).toEqual(['s-b', false])
-    expect(await read(page, REPORTS)).toBeNull()
+    // Nicht verloren: beim Sichern der anderen Einheit ohne Einheit gemerkt, mit Sperre.
+    expect((await read(page, REPORTS)).map((r: Any) => [r.sessionId, r.pain, r.ask])).toEqual([['', true, false]])
+    await blocked(page, true)
+  })
+
+  test('Verlassene Einheit mit Dauer: beim Sichern der anderen gehören die Beschwerden zu ihr, mit Nachfrage', async ({ page }) => {
+    await seed(page)
+    await page.goto('/plan/heute')
+    await page.getByTestId('player-minutes').fill('40')
+    await page.getByTestId('player-pain').check()
+    await page.getByRole('group').getByRole('button', { name: 'Zugtag' }).click()
+    await expect(page.getByTestId('player-viewed-pain')).toBeVisible()
+    await expect(page.getByTestId('player-viewed-pain-keep')).toHaveCount(0)
+    await save(page)
+    expect((await read(page, REPORTS)).map((r: Any) => [r.sessionId, r.minutes, r.pain, r.ask])).toEqual([['s-a', 40, true, true]])
   })
 
   test('«Trotzdem festhalten»: ohne Einheit gemerkt, sperrt, und die gespeicherte Einheit bleibt ohne Haken', async ({ page }) => {
@@ -177,10 +191,10 @@ test.describe('32 Beschwerden einer nur angesehenen Einheit', () => {
 })
 
 test.describe('32 Sichern über die Adresse der Einheit (der Player startet schon beim Öffnen)', () => {
-  /** Vor vier Stunden geöffnet, nichts abgehakt, nicht bewertet, keine Uhr: nur der Haken bei den Beschwerden. */
+  /** Vor vier Stunden kurz (unter einer Minute) geöffnet, nichts abgehakt, nicht bewertet, keine Uhr: nur der Haken bei den Beschwerden. */
   const viewedUnit = (athlete: Any, extra: Any = {}) => {
     const at = Date.now() - 4 * 3_600_000
-    return { v: 1, kind: 'plan', title: 'Krafttag', path: `/plan/heute?s=s-a&d=${day(0)}`, startedAt: at - 120_000, lastActiveAt: at, pausedAt: null, pausedMs: 0, restEnd: null, athleteId: athlete.id, athleteCreatedAt: athlete.createdAt, data: { finish: { rpe: null, minutes: null, feedback: null, pain: true }, ...extra } }
+    return { v: 1, kind: 'plan', title: 'Krafttag', path: `/plan/heute?s=s-a&d=${day(0)}`, startedAt: at - 20_000, lastActiveAt: at, pausedAt: null, pausedMs: 0, restEnd: null, athleteId: athlete.id, athleteCreatedAt: athlete.createdAt, data: { finish: { rpe: null, minutes: null, feedback: null, pain: true }, ...extra } }
   }
 
   test('Nur angesehen: keiner Einheit zugeordnet, keine Nachfrage, die Sperre greift', async ({ page }) => {
@@ -193,6 +207,15 @@ test.describe('32 Sichern über die Adresse der Einheit (der Player startet scho
     expect((await athlete(page)).trainingBlocks[0].completions).toEqual([])
     await axe(page, '[data-testid="forgotten-notice"]')
     await blocked(page, true)
+  })
+
+  test('Zeit vergangen und nur der Haken: eine Einheit, sie steht im Log und wird nachgefragt', async ({ page }) => {
+    await seed(page)
+    const w = viewedUnit(await athlete(page))
+    await put(page, ACTIVE, { ...w, startedAt: w.lastActiveAt - 45 * 60_000 })
+    await page.goto('/')
+    await expect(page.getByTestId('report-ask')).toBeVisible()
+    expect((await athlete(page)).workouts.map((x: Any) => x.durationMin)).toEqual([45])
   })
 
   test('Mit abgehaktem Satz bleibt es bei der Nachfrage zu dieser Einheit', async ({ page }) => {

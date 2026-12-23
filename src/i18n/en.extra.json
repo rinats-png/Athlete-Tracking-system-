@@ -3454,7 +3454,7 @@
     "goNext": "Next: following block",
     "goOn": "Continue full screen",
     "switchLocked": "Sets ticked or duration measured: to switch, finish this session first or untick the sets.",
-    "viewedPain": "A complaint is ticked for “{{title}}”. You only viewed that session: KYDON does not assign the complaint to any session and does not save it by itself.",
+    "viewedPain": "A complaint is ticked for “{{title}}”, and that session is not saved yet. KYDON does not carry it over to the session shown.",
     "viewedPainKeep": "Record the complaint anyway",
     "viewedPainKept": "Recorded without a session, on this device only. Increases are blocked here for 14 days."
   },
@@ -5173,7 +5173,7 @@
       "unansweredNoPain": "No complaint was ticked. That does not mean there was none.",
       "unansweredBody": "The effort rating has been missing for more than 14 days; KYDON will not ask again. Your entries are not saved in the plan, and the session does not count as complaint-free.",
       "understood": "Got it",
-      "loose": "A complaint was ticked, but the session was only viewed: KYDON does not assign it to any session. It is recorded on this device; increases are blocked here for 14 days.",
+      "loose": "A complaint was ticked, but there is no saved session: KYDON does not assign it to any session. It is recorded on this device; increases are blocked here for 14 days.",
       "looseTitle": "Opened session ended: {{title}}"
     },
     "unitSave": {
