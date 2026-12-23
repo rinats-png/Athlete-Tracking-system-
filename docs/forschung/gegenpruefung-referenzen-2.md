@@ -237,3 +237,7 @@ Nicht geprüft: die ganze Prüfsuite und die sechs übrigen Sprachen am Bildschi
 ## Zuwachs a58bb14d (seit f6857811)
 
 **Ergebnis: Ja, übernehmbar.** Der Nachweis wird jetzt nach jeder Änderung an Wert, Messtag, Alter, Geschlecht, Körpergewicht, Variante, Methode, Abweichung oder Abbruchgrund neu bestimmt. Eine Notiz lässt ihn stehen. Der Hinweis auf den Referenzstand erscheint nun auch im Verlauf, in den Testdetails und in der Sportansicht. 78 Prüffälle aus `umbau-refint` und `referenzmodell` bestanden, Typprüfung ohne Befund. Ganze Suite nicht gelaufen, keine eigene Bildschirmprobe.
+
+## Zuwachs 1c1c590e (seit a58bb14d)
+
+**Ergebnis: Ja, übernehmbar.** Der Fall `strength_10rm`, 66 → 73 kg, ist nachgestellt: Nach der Bearbeitung steht die richtige Klasse `bank10rm-gefuehrt-male-bis165lb`. Die drei von Hand zusammengeführten Verlaufs- und Testseiten behalten beide Seiten der Änderung. Der Satz «Wähle deine Variante vor dem Messen» stimmt in acht Sprachen. 159 Prüffälle aus vier Dateien bestanden, Typ- und Sprachprüfung ohne Befund. Ganze Suite nicht gelaufen.
