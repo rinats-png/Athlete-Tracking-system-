@@ -32,7 +32,7 @@ import { buildMetric, type DerivedMetric } from '@/domain/metricContract'
  */
 
 export const HRV_ALGORITHM = 'rmssd_rr_filtered'
-export const HRV_VERSION = '1.0.1'
+export const HRV_VERSION = '1.0.2'
 
 // 30 s und 60 s: Festlegung von KYDON. Esco & Flatt 2014 prüften 60 s bei College-Athleten in Rückenlage mit EKG und nur lnRMSSD; das trägt keine allgemeine Zusage.
 /** Einschwingen, das nicht ausgewertet wird. */
@@ -116,15 +116,13 @@ export function validBeats(rr: number[]): boolean[] {
   let last: number | null = null
   const inside = (x: number) => x >= RR_MIN_MS && x <= RR_MAX_MS
   const far = (x: number, ref: number) => Math.abs(x - ref) / ref > RR_MAX_JUMP
+  // Erster Bezug: Median der ersten fünf Schläge im Bereich, nicht der erste Schlag allein.
+  const head = rr.filter(inside).slice(0, 5).sort((a, b) => a - b)
+  const start = head[Math.floor(head.length / 2)]
   for (let i = 0; i < rr.length; i++) {
     const x = rr[i]
     const inRange = inside(x)
-    let jump = last != null && far(x, last)
-    // Ohne Bezug: falsch ist der erste Schlag nur, wenn die zwei folgenden einander bestätigen und ihm widersprechen.
-    if (last == null && inRange) {
-      const [a, b] = rr.slice(i + 1).filter(inside)
-      jump = b != null && far(a, x) && !far(b, a)
-    }
+    const jump = far(x, last ?? start)
     const good = inRange && !jump
     ok.push(good)
     if (good) last = x

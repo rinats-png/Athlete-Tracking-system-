@@ -1096,7 +1096,7 @@
     "evidence_other": "d'après {{count}} mesures",
     "noDiscipline": "Sans discipline choisie, il n'y a pas d'exigence pour lire le profil. Choisis-en une dans ton profil.",
     "tooFew": "Dès qu'un axe de ta discipline est couvert, ceci montre où le temps est le mieux placé.",
-    "unmeasured": "Pas encore mesuré — la plus grande inconnue, pas un constat :",
+    "unmeasured": "Pas encore mesuré — la plus grande inconnue, pas un constat :", "unrated": "Mesuré, mais sans référence :",
     "pending": "KYDON n'a pas encore de mesure pour cela :",
     "unweighted": "Axes mesurés sans niveau d'exigence, donc non classés :",
     "where": "L'app dit où le temps est le mieux placé. Ce que tu y fais est ton affaire — avec ton entraîneur.",

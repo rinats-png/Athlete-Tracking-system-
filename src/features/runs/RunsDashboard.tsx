@@ -45,6 +45,9 @@ export function RunsDashboard({ activities }: { activities: StoredActivity[] }) 
   return (
     <div data-testid="runs-dashboard">
       <FindingPanel m={m} />
+      {m.unrealisticRuns > 0 && (
+        <p className="mb-4 text-[12px] leading-relaxed text-warning" data-testid="runs-unrealistic">{t('runs.dash.unrealistic', { count: m.unrealisticRuns })}</p>
+      )}
       <FormPanel m={m} />
       <YearPanel m={m} activities={activities} />
       <WeekPanel m={m} />
@@ -105,7 +108,14 @@ function FormPanel({ m }: { m: RunMetrics }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const [months, setMonths] = useState<'3' | '6' | '12'>('6')
-  if (!m.series || !m.form) return null
+  if (!m.series) return null
+  if (!m.form)
+    return (
+      <Panel className="mb-4" data-testid="form-missing">
+        <PanelHeader title={t('runs.dash.form.title')} />
+        <p className="px-4 pb-3 text-[12px] leading-relaxed text-ink-muted">{t('runs.dash.form.tooShort')}</p>
+      </Panel>
+    )
   const s = m.series
   const take = Math.min(s.days.length, Number(months) * 30)
   const from = s.days.length - take

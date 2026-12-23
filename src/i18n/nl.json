@@ -1096,7 +1096,7 @@
     "evidence_other": "uit {{count}} metingen",
     "noDiscipline": "Zonder gekozen discipline is er geen eis om het profiel tegen af te lezen. Kies er een in je profiel.",
     "tooFew": "Zodra één as van je discipline is gedekt, toont dit waar de tijd thuishoort.",
-    "unmeasured": "Nog niet gemeten — de grootste onbekende, geen bevinding:",
+    "unmeasured": "Nog niet gemeten — de grootste onbekende, geen bevinding:", "unrated": "Gemeten, maar zonder referentie:",
     "pending": "Hiervoor heeft KYDON nog geen meetwaarde:",
     "unweighted": "Metrische assen zonder eisniveau, dus niet gerangschikt:",
     "where": "De app zegt waar de tijd thuishoort. Wat je daar doet, is jouw beslissing — met je trainer.",
