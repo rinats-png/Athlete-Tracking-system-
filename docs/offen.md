@@ -19,7 +19,8 @@ Befund zu alten Einträgen: Ein Tagebucheintrag ohne Einheit zählte bisher als 
 | «Einheit mit Last null» lässt sich nicht erfassen: Dauer ab 1 Minute, RPE 1–10 oder nicht erfasst. Ist ein solcher Zustand gewollt? | Betreiber |
 | Verbundene Trainer (geteilte Check-ins) sehen nur Energie, Muskelkater, Stress, keinen Ruhetag. Dafür bräuchte es Servermigration und neuen Freigabetext | Betreiber |
 | Schema 54 (Rolle «Beides») beim Zusammenführen: Stufe 53→54 davorsetzen und die Ruhetag-Stufe auf 54→55 ändern, sonst läuft nur eine von beiden | Koordination |
-| Eine ältere App-Fassung kennt das Feld nicht und lässt es beim Schreiben weg; ein neueres Gerät behält es und schreibt es zurück. Abweisen alter Fassungen ist Entscheidung Nr. 3 | Zweig zur Entscheidung Nr. 3 |
+| **Vor Auslieferung klären:** Die ausgelieferte Fassung (Schema 42) kennt den Ruhetag nicht. Laut Gegenprüfung schreibt sie ohne Schemaprüfung an den Server und löscht dabei Einträge, die nur den Ruhetag tragen; er ist dann auch auf neueren Geräten weg. Die frühere Zeile («ein neueres Gerät behält es») galt nur für das Zusammenführen auf dem neueren Gerät | Betreiber, Entscheidung Nr. 3 |
+| Importierte Aktivitäten liegen nur auf dem Gerät, das sie eingelesen hat. Auf anderen Geräten und beim Trainer bleibt der Ruhetag dieses Tages deshalb stehen | zur Kenntnis |
 
 ## Stand 22.12., abends — Mehrere Konten an einem Gerät (Zweig `cloud/p0-gesamt`)
 
