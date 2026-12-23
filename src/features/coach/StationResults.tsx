@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils'
 import { useAthleteNames } from './useAthleteNames'
 import { RosterFilter, ShowMore } from './RosterFilter'
 import { useRosterFilter } from './useRosterFilter'
-import { confirmDraftLoss } from './draftGuard'
+import { useDraftGuard } from './draftGuard'
 import { hasUnsaved, savedOnly } from './savedOnly'
 
 const ACTION = 'min-h-11 min-w-11 rounded-pill px-1 text-left text-[14px] leading-tight font-semibold text-accent-text hover:underline underline-offset-4 disabled:opacity-40'
@@ -56,6 +56,7 @@ export function StationResults({
   const locale = useLocale()
   const navigate = useNavigate()
   const { switchAthlete, saveTestDay, unsavedResults } = useAppData()
+  const confirmDraftLoss = useDraftGuard()
   const nameOf = useAthleteNames()
   const id = useId()
   const filter = useRosterFilter(athletes, nameOf)
@@ -117,7 +118,7 @@ export function StationResults({
                       {testDay && (state === 'open' || state === 'skipped') && (
                         <button type="button" className={cn(ACTION, 'font-medium text-ink-secondary')} aria-describedby={nameId} onClick={() => {
                           if (state !== 'skipped') {
-                            if (!confirmDraftLoss(t, locale, day, [testSlug], athlete.id, testDay.id)) return
+                            if (!confirmDraftLoss(day, [testSlug], athlete.id, testDay.id)) return
                             onDiscard?.(athlete.id)
                           }
                           saveTestDay(withSkipped(testDay, athlete.id, testSlug, state !== 'skipped'))

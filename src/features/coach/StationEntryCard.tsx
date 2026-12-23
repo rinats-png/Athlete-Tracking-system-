@@ -34,6 +34,7 @@ export function StationEntryCard({
   variant,
   onVariant,
   onSave,
+  onClear,
   holdUntil,
   failed,
   existing,
@@ -54,6 +55,8 @@ export function StationEntryCard({
   variant: Record<string, number | null>
   onVariant: (key: string, value: number | null) => void
   onSave: (value: number) => void
+  /** Das Feld wurde geleert: ein nicht gesicherter Wert gilt als verworfen. */
+  onClear: () => void
   /** Bis dahin zählt nur ein selbst getippter Wert (Doppeltipp nach dem Weiterspringen). */
   holdUntil: number
   /** Der letzte Versuch kam nicht auf das Gerät. */
@@ -86,7 +89,7 @@ export function StationEntryCard({
 
   return (
     <form
-      className="group/entry deep-card scroll-mt-24 p-5 sm:p-6"
+      className="group/entry deep-card scroll-mt-24 p-5 sm:p-6 max-[359px]:p-3.5"
       data-testid="station-entry"
       aria-label={t('testDay.entry')}
       onSubmit={(e) => {
@@ -94,9 +97,9 @@ export function StationEntryCard({
         if (ready) onSave(value)
       }}
     >
-      <p className="eyebrow">{t('testDay.entry')}</p>
-      <p className="mt-2 text-[28px] leading-tight font-bold tracking-[-0.02em] [overflow-wrap:anywhere] hyphens-auto" data-testid="station-entry-name"><PersonName name={name} /></p>
-      <p className="mt-2 text-[14px] text-[color:var(--k-deep-soft)]">{stationLabel}</p>
+      <p className="eyebrow max-[359px]:sr-only">{t('testDay.entry')}</p>
+      <p className="mt-2 max-[359px]:mt-0 text-[28px] leading-tight font-bold tracking-[-0.02em] [overflow-wrap:anywhere] hyphens-auto" data-testid="station-entry-name"><PersonName name={name} /></p>
+      <p className="mt-2 max-[359px]:mt-0 text-[14px] text-[color:var(--k-deep-soft)]">{stationLabel}</p>
 
       {!locked && methodChoicesFor(test.slug).length > 0 && (
         <Fold summary={method ? `${t('protocol.method')}: ${t(`protocol.methods.${method}`)}` : null}>
@@ -122,6 +125,7 @@ export function StationEntryCard({
             setHeld(false)
             setValue(next)
             writeDraftEntry(draftKey, athleteId, next)
+            if (next == null) onClear()
           }}
           placeholder="—"
           size={5}

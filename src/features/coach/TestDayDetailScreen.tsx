@@ -25,11 +25,11 @@ import { StationEntryCard } from './StationEntryCard'
 import { rawFieldsOf } from './rawFields'
 import { useStationSave } from './useStationSave'
 import { useDraftMeta } from './useDraftMeta'
-import { draftKeyFor, writeDraftEntry } from './groupDraft'
+import { draftKeyFor, readDraft, writeDraftEntry } from './groupDraft'
 import { hasUnsaved, savedOnly } from './savedOnly'
 import { MaxTestWarning } from '@/features/tests/MaxTestWarning'
 import { SyncParams } from './SyncParams'
-import { confirmDraftLoss } from './draftGuard'
+import { useDraftGuard } from './draftGuard'
 import { consentStatus } from '@/domain/consent'
 import { LimitNotice } from '@/features/billing/CoachPlanPanel'
 import { useSportName } from './RosterFilter'
@@ -88,7 +88,8 @@ export function TestDayDetailScreen() {
   const { id = '' } = useParams()
   const { t } = useTranslation()
   const locale = useLocale()
-  const { role, athletes, testDays, saveTestDay, deleteTestDay, data, unsavedResults } = useAppData()
+  const { role, athletes, testDays, saveTestDay, deleteTestDay, data, unsavedResults, discardUnsaved } = useAppData()
+  const confirmDraftLoss = useDraftGuard()
   const sportName = useSportName()
   const stationSave = useStationSave()
 
@@ -149,15 +150,17 @@ export function TestDayDetailScreen() {
   const counts = progress.find((p) => p.slug === current?.slug)
   // Wer gerade in der Karte steht, bleibt stehen, auch wenn inzwischen (anderes Fenster) ein Wert vorliegt.
   const stateAt = (a: (typeof athletes)[number]) => stationState(day, savedOnly([a], unsavedResults)[0], current.slug)
-  const openPeople = current ? present.filter((a) => stateAt(a) === 'open' || (a.id === chosenPerson && shownOpen === `${current.slug}|${a.id}` && stateAt(a) === 'measured')) : []
+  // Ein angefangener Wert neben einem gesicherten bleibt sichtbar, bis bewusst entschieden ist.
+  const draftKey = draftKeyFor(current?.slug, day.plannedOn, day.id)
+  const drafted = (id: string) => readDraft(draftKey)[id] != null
+  const openPeople = current ? present.filter((a) => stateAt(a) === 'open' || (stateAt(a) === 'measured' && (drafted(a.id) || (a.id === chosenPerson && shownOpen === `${current.slug}|${a.id}`)))) : []
   // Ohne Wahl die erste offene Person, die gemessen werden darf; Gesperrte nur, wenn sonst niemand offen ist.
   const person = openPeople.find((a) => a.id === chosenPerson) ?? openPeople.find((a) => !stationSave.blocked(a)) ?? openPeople[0] ?? null
   // Festhalten, wer offen in der Karte steht (zwei Fenster: nicht unter den Fingern wegspringen).
-  if (person && current && stateAt(person) === 'open') {
+  if (person && current && (stateAt(person) === 'open' || drafted(person.id))) {
     if (person.id !== chosenPerson) setPerson(person.id)
     if (shownOpen !== `${current.slug}|${person.id}`) setShownOpen(`${current.slug}|${person.id}`)
   }
-  const draftKey = draftKeyFor(current?.slug, day.plannedOn, day.id)
   const existing = person
     ? savedOnly([person], unsavedResults)[0]
         .results.filter((r) => r.testSlug === current?.slug && r.performedAt.slice(0, 10) === day.plannedOn)
@@ -220,6 +223,7 @@ export function TestDayDetailScreen() {
         title={day.title || t('testDay.title')}
         intro={t('testDay.duration', { minutes: plan.totalMinutes })}
         action={wide ? actions : undefined}
+        className="max-[359px]:mb-2"
       />
 
       {stationSave.limit && (
@@ -252,12 +256,13 @@ export function TestDayDetailScreen() {
                 variant={meta.variant}
                 onVariant={(key, v) => setMeta({ ...meta, variant: { ...meta.variant, [key]: v } })}
                 onSave={saveValue}
+                onClear={() => discardUnsaved(person.id, current.slug, day.plannedOn)}
                 holdUntil={holdUntil}
                 failed={hasUnsaved(person, current.slug, day.plannedOn, unsavedResults)}
                 existing={existing}
                 groupHref={rawFieldsOf(test) ? `/trainer/gruppentest?test=${current.slug}&tag=${day.plannedOn}&testtag=${day.id}` : undefined}
-                onAbsent={person.results.some((r) => day.testSlugs.includes(r.testSlug) && r.performedAt.slice(0, 10) === day.plannedOn) ? undefined : () => {
-                  if (Date.now() < holdUntil || !confirmDraftLoss(t, locale, day.plannedOn, day.testSlugs, person.id, day.id)) return
+                onAbsent={savedOnly([person], unsavedResults)[0].results.some((r) => day.testSlugs.includes(r.testSlug) && r.performedAt.slice(0, 10) === day.plannedOn) ? undefined : () => {
+                  if (Date.now() < holdUntil || !confirmDraftLoss(day.plannedOn, day.testSlugs, person.id, day.id)) return
                   setPerson(nextAfter(person.id))
                   setHoldUntil(Date.now() + HOLD_MS)
                   saveTestDay(withAttendance(day, person.id, 'absent'))
@@ -490,7 +495,7 @@ export function TestDayDetailScreen() {
               const attendance = attendanceOf(day, athlete.id)
               const on = attendance === 'present'
               // Wer an diesem Tag schon einen Wert hat, war da.
-              const measured = athlete.results.some((r) => day.testSlugs.includes(r.testSlug) && r.performedAt.slice(0, 10) === day.plannedOn)
+              const measured = savedOnly([athlete], unsavedResults)[0].results.some((r) => day.testSlugs.includes(r.testSlug) && r.performedAt.slice(0, 10) === day.plannedOn)
               return (
                 <div key={athlete.id} className={`flex max-w-full items-stretch overflow-hidden rounded-pill border ${on ? 'border-[var(--line-strong)]' : 'border-line text-ink-secondary'}`}>
                   <label className="flex min-h-11 min-w-0 cursor-pointer items-center gap-2 px-3 text-[13px]">
@@ -499,7 +504,7 @@ export function TestDayDetailScreen() {
                       checked={on}
                       disabled={!on && day.athleteIds.length >= MAX_PARTICIPANTS}
                       onChange={() => {
-                        if (on && !confirmDraftLoss(t, locale, day.plannedOn, day.testSlugs, athlete.id, day.id)) return
+                        if (on && !confirmDraftLoss(day.plannedOn, day.testSlugs, athlete.id, day.id)) return
                         saveTestDay(withAttendance(day, athlete.id, on ? 'out' : 'present'))
                       }}
                     />
@@ -511,7 +516,7 @@ export function TestDayDetailScreen() {
                     aria-label={t('testDay.absentFor', { name: nameOf(athlete.id) })}
                     disabled={measured}
                     onClick={() => {
-                      if (attendance !== 'absent' && !confirmDraftLoss(t, locale, day.plannedOn, day.testSlugs, athlete.id, day.id)) return
+                      if (attendance !== 'absent' && !confirmDraftLoss(day.plannedOn, day.testSlugs, athlete.id, day.id)) return
                       saveTestDay(withAttendance(day, athlete.id, attendance === 'absent' ? 'present' : 'absent'))
                     }}
                     className={`min-h-11 border-l border-line pr-3 pl-2 text-[12px] disabled:opacity-40 ${attendance === 'absent' ? 'bg-warning/15 text-ink' : ''}`}
@@ -639,7 +644,7 @@ function StationSheet({
 function BackLink() {
   const { t } = useTranslation()
   return (
-    <Button asChild variant="ghost" size="sm" className="mb-3 -ml-2">
+    <Button asChild variant="ghost" size="sm" className="mb-3 -ml-2 max-[359px]:mb-0">
       <Link to="/trainer/testtag">
         <ArrowLeft size={14} aria-hidden />
         {t('testDay.plural')}

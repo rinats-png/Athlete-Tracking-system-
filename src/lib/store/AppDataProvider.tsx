@@ -408,6 +408,10 @@ export interface AppDataValue {
   storageBlocked: boolean
   /** Erfasste Ergebnisse, die das Gerät noch nicht angenommen hat. */
   unsavedResults: ReadonlySet<string>
+  /** Davon die einer Person für Test und Tag. */
+  unsavedOf: (athleteId: string, testSlug: string, day: string) => StoredResult[]
+  /** Verworfenes Ungesichertes aus Arbeitsspeicher und Zweitschrift nehmen; Gesichertes bleibt immer. */
+  discardUnsaved: (athleteId: string, testSlug: string, day: string) => void
   /** Ob und warum eine Sicherung fällig ist (§32). */
   backupDue: BackupReminder
   /** Der Export ist erfolgt — Grundlage der nächsten Erinnerung. */
@@ -520,8 +524,8 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
   )
   const [storageBlocked, setStorageBlocked] = useState(initial.unavailable)
   /**
-   * Trainer-Erfassung bei vollem Speicher: je Person, Test und Zeitpunkt die
-   * Kennung des Ergebnisses, das nur im Arbeitsspeicher liegt. Ein neuer
+   * Trainer-Erfassung bei vollem Speicher: die Kennungen der Ergebnisse, die
+   * nicht auf dem Gerät liegen, je mit Person, Test und Zeitpunkt. Ein neuer
    * Versuch ersetzt genau dieses, ohne Zeitfenster — sonst stünden nach dem
    * Freiwerden mehrere (auch der unberichtigte) Werte im Bestand.
    */
@@ -637,7 +641,12 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       // vollen Quote war er das nicht — dort steht der Speicherhinweis.
       if (!newer) setRecoveredAt(recovery.savedAt)
       if (persist(recovery.data)) clearBackupNewer()
-      else if (!isWriteLocked()) setStorageBlocked(true)
+      else if (!isWriteLocked()) {
+        setStorageBlocked(true)
+        // Was nur aus der Zweitschrift kommt, liegt nicht auf dem Gerät.
+        const onDevice = new Set(initial.data.athletes.flatMap((a) => a.results.map((r) => r.id)))
+        keepUnsaved(new Map(recovery.data.athletes.flatMap((a) => a.results.filter((r) => !onDevice.has(r.id)).map((r) => [`${a.id}|${r.testSlug}|${r.performedAt}`, r.id] as const))))
+      }
     })
     return () => {
       abgebrochen = true
@@ -719,12 +728,35 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
     [mode, persist],
   )
 
-  /** Was nicht aufs Gerät kam, für den nächsten Versuch merken. */
+  /** Was nicht aufs Gerät kam (Schlüssel → Kennung), für den nächsten Versuch merken. */
   const keepUnsaved = useCallback((created: Map<string, string>) => {
     if (created.size === 0) return
-    for (const [key, id] of created) pendingRef.current.set(key, id)
-    setUnsavedResults(new Set(pendingRef.current.values()))
+    for (const [key, id] of created) pendingRef.current.set(id, key)
+    setUnsavedResults(new Set(pendingRef.current.keys()))
   }, [])
+
+  const pendingId = useCallback((key: string) => [...pendingRef.current].reverse().find(([, k]) => k === key)?.[0], [])
+
+  const unsavedOf = useCallback(
+    (athleteId: string, testSlug: string, day: string) =>
+      (storeRef.current.athletes.find((a) => a.id === athleteId)?.results ?? []).filter(
+        (r) => pendingRef.current.has(r.id) && r.testSlug === testSlug && r.performedAt.slice(0, 10) === day,
+      ),
+    [],
+  )
+
+  const discardUnsaved = useCallback(
+    (athleteId: string, testSlug: string, day: string) => {
+      const ids = new Set(unsavedOf(athleteId, testSlug, day).map((r) => r.id))
+      if (ids.size === 0) return
+      for (const id of ids) pendingRef.current.delete(id)
+      setUnsavedResults(new Set(pendingRef.current.keys()))
+      const source = latest()
+      // Mit Löschmarke: der Abgleich darf es nicht zurückbringen.
+      commitStore({ ...source, athletes: source.athletes.map((a) => (a.id === athleteId ? [...ids].reduce(withoutResult, a) : a)) })
+    },
+    [unsavedOf, latest, commitStore],
+  )
 
   /** Sicht auf den aktiven Athleten eines beliebigen Stands. */
   const viewOf = (source: StoredData): AthleteData => {
@@ -1432,7 +1464,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
           // Unmögliche Werte erreichen den Bestand auf keinem Weg.
           if (hasErrors(crossIssues(input)) || Object.entries(input).some(([key, value]) => hasErrors(valueIssues(test, key, value)))) return athlete
           const pendingKey = `${athlete.id}|${testSlug}|${performedAt}`
-          const pending = pendingRef.current.get(pendingKey)
+          const pending = pendingId(pendingKey)
           if (pending) athlete = withoutResult(athlete, pending)
           // Doppeltes Speichern derselben Aktion: zählt als gespeichert, entsteht aber nicht neu.
           if (isRepeatSave(athlete.results, { testSlug, performedAt, values: input, attempts: [] })) {
@@ -1506,7 +1538,7 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
         const test = getTest(testSlug)
         const source = latest()
         const pendingKey = `${athleteId}|${testSlug}|${performedAt}`
-        const pending = pendingRef.current.get(pendingKey)
+        const pending = pendingId(pendingKey)
         const stored = source.athletes.find((a) => a.id === athleteId)
         const athlete = stored && pending ? withoutResult(stored, pending) : stored
         if (!test || !athlete || res.attempts.length === 0) return false
@@ -1759,8 +1791,10 @@ export function AppDataProvider({ mode, children }: { mode: AppMode; children: R
       },
       storageBlocked,
       unsavedResults,
+      unsavedOf,
+      discardUnsaved,
     }),
-    [mode, data, store, athletesView, active.id, active.focuses, initial.report, recordResult, commitAthlete, commitFocuses, commitStore, syncTarget, storageBlocked, unsavedResults, keepUnsaved, loadReport, recoveredAt],
+    [mode, data, store, athletesView, active.id, active.focuses, initial.report, recordResult, commitAthlete, commitFocuses, commitStore, syncTarget, storageBlocked, unsavedResults, keepUnsaved, pendingId, unsavedOf, discardUnsaved, loadReport, recoveredAt],
   )
 
   // Die Zählung hängt an den Aktionen, nicht an den Bildschirmen — siehe
