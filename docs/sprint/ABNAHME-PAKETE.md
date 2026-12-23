@@ -597,3 +597,9 @@ Ursache von EN-2 und EN-3: `GoalBlock.tsx:47` formatiert mit `formatDifference` 
 **Quer-Rollen bei doppelter Schrift:** bestätigt, 353 px bei 320 und 393 px bei 390. Auf der Integration gleich, also nicht aus diesem Zweig. Ziel- und Ausblickblock ragen nicht heraus.
 
 Sieben Gegenproben. Sechs wurden sofort rot (Prozent trotz erfülltem Ausgangswert, Richtung vergessen, falscher Ausgangspunkt, immer «gesichert», spätere Messungen mitgezählt, BW-5/6 zurückgenommen). «100 % vor dem Ziel» blieb zuerst grün; der Fall ist ergänzt und jetzt rot.
+
+### Nachtrag 08:15 UTC: neuer Stand `cloud/b-entwicklung` `37f8200b`
+
+**So nicht übernehmen.** Der Zweig enthält jetzt über `cloud/b-messfehler-verfahren` den Messfehlerwert für die Reichhöhe (`reach_chiwaridzo_2021`), dessen Freigabe durch den Betreiber fehlt. Beide Sitzungen sind informiert.
+
+MF-3 ist auf diesem Stand behoben: «Er gilt hier noch nicht, weil diese Angaben fehlen: Gerät.» In 8 Sprachen bei 320 px, und nicht, wenn das Verfahren ohnehin abweicht oder der Wert schon gilt. MF-1, MF-2, MF-4, MF-5 sowie EN-1 bis EN-3 bestehen weiter. Fälle: `cloud/s-abnahme-entwicklung` `23d60adc`.
