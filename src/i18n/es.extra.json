@@ -1219,7 +1219,7 @@
     "age": {
       "title": "Solo a partir de los dieciocho",
       "subtitle": "La capa de salud se desbloquea a partir de los {{age}}",
-      "tooYoung": "Estos datos son categorías especiales según el art. 9 RGPD. En el caso de menores tendrían que consentir sus tutores legales — una cuestión que esta aplicación prefiere evitar antes que responder a medias. A partir de los {{age}} la sección está abierta. Regla de KYDON, sin revisión científica: KYDON ha fijado el límite de {{age}} años.",
+      "tooYoung": "Estos datos son categorías especiales según el art. 9 RGPD. En el caso de menores tendrían que consentir sus tutores legales — una cuestión que esta aplicación prefiere evitar antes que responder a medias. A partir de los {{age}} años la sección está abierta. Regla de KYDON, sin revisión científica: KYDON ha fijado el límite de {{age}} años.",
       "noBirthDate": "Sin fecha de nacimiento en el perfil la sección permanece cerrada: una edad desconocida no es una edad alcanzada."
     },
     "consent": {

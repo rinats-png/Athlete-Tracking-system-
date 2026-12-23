@@ -1985,7 +1985,7 @@
     "title": "Tretthetsresistens",
     "why": "Hvor mye av den uthvilte prestasjonen din som blir igjen under tretthet — sliten i prosent av uthvilt.",
     "empty": "Tallet kommer fra tester som har både uthvilt og sliten i seg. Én av dem er nok til å begynne med:",
-    "method": "Tretthetssirkel: sett 4 mot sett 1. Gjentatt sprint: siste mot høyeste sprint. SJFT: kastrate i serie C mot serie A. Brick: uthvilt 5 km-tempo (høyst 56 dager før) mot løpstempo etter sykkel. En endring gjelder først når de to siste verdiene avviker mer fra din egen tidligere median enn spredningen din forklarer (aldri mindre enn ett telletrinn i måleverdiene). Bare målinger med samme forutsetninger sammenlignes, én per dag. For brick teller bare et løp på nøyaktig 5 km, mot et friskt 5 km-løp som ikke ble avbrutt. HYROX: løp 1–2 mot løp 7–8. Kamprunder: siste mot første runde.",
+    "method": "Tretthetssirkel: sett 4 mot sett 1. Gjentatt sprint: siste mot høyeste sprint. SJFT: kastefrekvens i serie C mot serie A. Brick: uthvilt 5 km-tempo (høyst 56 dager før) mot løpstempo etter sykkel. En endring gjelder først når de to siste verdiene avviker mer fra din egen tidligere median enn spredningen din forklarer (aldri mindre enn ett telletrinn i måleverdiene). Bare målinger med samme forutsetninger sammenlignes, én per dag. For brick teller bare et løp på nøyaktig 5 km, mot et friskt 5 km-løp som ikke ble avbrutt. HYROX: løp 1–2 mot løp 7–8. Kamprunder: siste mot første runde.",
     "detail": {
       "reps": "uthvilt {{fresh}} rep., sliten {{fatigued}} rep.",
       "W": "høyeste sprint {{fresh}} W, siste {{fatigued}} W",

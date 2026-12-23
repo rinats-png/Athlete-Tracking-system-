@@ -6345,7 +6345,7 @@
   "calib": {
     "title": "Calibrer",
     "intro": "Restez immobile quelques secondes : la caméra enregistre votre position de départ et vos proportions dans l’image. Certaines valeurs sont ensuite lues par rapport à votre propre référence – pas par rapport à une valeur idéale.",
-    "optional": "Facultatif. Sans calibrage, la caméra compte et mesure comme avant. Vous pouvez le refaire ou le supprimer à tout moment.",
+    "optional": "Facultatif. Sans calibrage, la caméra compte et mesure comme avant. Tu peux le refaire ou le supprimer à tout moment.",
     "viewLabel": "Comment filmez-vous ?",
     "view": {
       "side": "De côté",
