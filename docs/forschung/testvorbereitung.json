@@ -1,0 +1,1838 @@
+{
+ "stand": "2026-12-23",
+ "hinweis": "Fundstellen im deutschen Text der App. KI-Lesung der eigenen Anleitungen, keine neue Quelle.",
+ "dauer": {
+  "cooper_12min": {
+   "angabe": {
+    "warmup": 600,
+    "ease": 300,
+    "test": 720
+   },
+   "fundstellen": [
+    "Zehn Minuten locker einlaufen",
+    "fünf Minuten Ruhe",
+    "genau 12 Minuten"
+   ]
+  },
+  "beep_test_20m": {
+   "angabe": {
+    "warmup": 600,
+    "own": "stages"
+   },
+   "fundstellen": [
+    "Standardisiertes Aufwärmen von etwa 10 Minuten",
+    "Stufen etwa 1 min."
+   ]
+  },
+  "row_2000m": {
+   "angabe": {
+    "warmup": 600,
+    "own": "distance"
+   },
+   "fundstellen": [
+    "Zehn Minuten locker einfahren",
+    "Ein Versuch über die"
+   ]
+  },
+  "back_squat_1rm": {
+   "angabe": {
+    "warmup": 600,
+    "pause": [
+     360,
+     1200
+    ],
+    "extra": [
+     "tries"
+    ]
+   },
+   "fundstellen": [
+    "Standardisiertes Aufwärmen von etwa 10 Minuten",
+    "höchstens drei bis fünf schwere Einzelversuche mit 3 bis 5 Minuten Pause"
+   ]
+  },
+  "deadlift_1rm": {
+   "angabe": {
+    "warmup": 600,
+    "pause": [
+     360,
+     1200
+    ],
+    "extra": [
+     "tries"
+    ]
+   },
+   "fundstellen": [
+    "Standardisiertes Aufwärmen von etwa 10 Minuten",
+    "höchstens drei bis fünf schwere Einzelversuche mit 3 bis 5 Minuten Pause"
+   ]
+  },
+  "bench_press_1rm": {
+   "angabe": {
+    "warmup": 600,
+    "pause": [
+     360,
+     1200
+    ],
+    "extra": [
+     "tries"
+    ]
+   },
+   "fundstellen": [
+    "Standardisiertes Aufwärmen von etwa 10 Minuten",
+    "höchstens drei bis fünf schwere Einzelversuche mit 3 bis 5 Minuten Pause"
+   ]
+  },
+  "clean_and_jerk_1rm": {
+   "angabe": {
+    "warmup": 600,
+    "pause": [
+     0,
+     1500
+    ],
+    "extra": [
+     "tries"
+    ]
+   },
+   "fundstellen": [
+    "Standardisiertes Aufwärmen von etwa 10 Minuten",
+    "höchstens sechs schwere Einzelversuche mit 3 bis 5 Minuten Pause"
+   ]
+  },
+  "snatch_1rm": {
+   "angabe": {
+    "warmup": 600,
+    "pause": [
+     0,
+     1500
+    ],
+    "extra": [
+     "tries"
+    ]
+   },
+   "fundstellen": [
+    "Standardisiertes Aufwärmen von etwa 10 Minuten",
+    "höchstens sechs schwere Einzelversuche mit 3 bis 5 Minuten Pause"
+   ]
+  },
+  "bear_complex": {
+   "angabe": {
+    "warmup": 600,
+    "pause": [
+     720,
+     1200
+    ],
+    "extra": [
+     "tries"
+    ]
+   },
+   "fundstellen": [
+    "Standardisiertes Aufwärmen von etwa 10 Minuten",
+    "5 Runden zu 7 Wiederholungen",
+    "Zwischen den Runden 3–5 Minuten Pause"
+   ]
+  },
+  "cindy_20min_amrap": {
+   "angabe": {
+    "warmup": 600,
+    "test": 1200
+   },
+   "fundstellen": [
+    "Standardisiertes Aufwärmen von etwa 10 Minuten",
+    "Ein Versuch über die feste Zeit."
+   ]
+  },
+  "assault_bike_10min_cal": {
+   "angabe": {
+    "warmup": [
+     600,
+     900
+    ],
+    "test": 600
+   },
+   "fundstellen": [
+    "Standardisiertes Aufwärmen von etwa 10 Minuten",
+    "Aufwärmen, bis die Zielintensität kurz anliegt, dann fünf Minuten locker."
+   ]
+  },
+  "illinois_agility": {
+   "angabe": {
+    "warmup": 600,
+    "pause": 180,
+    "extra": [
+     "tries"
+    ]
+   },
+   "fundstellen": [
+    "Standardisiertes Aufwärmen von etwa 10 Minuten",
+    "Zwei Versuche mit mindestens 3 Minuten Pause."
+   ]
+  },
+  "standing_broad_jump": {
+   "angabe": {
+    "warmup": 600,
+    "pause": 120,
+    "extra": [
+     "tries"
+    ]
+   },
+   "fundstellen": [
+    "Standardisiertes Aufwärmen von etwa 10 Minuten",
+    "Drei Versuche mit mindestens einer Minute Pause."
+   ]
+  },
+  "sprint_10m": {
+   "angabe": {
+    "warmup": 900,
+    "pause": [
+     360,
+     600
+    ],
+    "extra": [
+     "tries"
+    ]
+   },
+   "fundstellen": [
+    "Mindestens 15 Minuten aufwärmen",
+    "Drei Versuche mit voller Pause (3 bis 5 Minuten)."
+   ]
+  },
+  "sprint_20m": {
+   "angabe": {
+    "warmup": 900,
+    "pause": [
+     360,
+     600
+    ],
+    "extra": [
+     "tries"
+    ]
+   },
+   "fundstellen": [
+    "Mindestens 15 Minuten aufwärmen",
+    "Drei Versuche mit voller Pause (3 bis 5 Minuten)."
+   ]
+  },
+  "sprint_30m": {
+   "angabe": {
+    "warmup": 900,
+    "pause": [
+     360,
+     600
+    ],
+    "extra": [
+     "tries"
+    ]
+   },
+   "fundstellen": [
+    "Mindestens 15 Minuten aufwärmen",
+    "Drei Versuche mit voller Pause (3 bis 5 Minuten)."
+   ]
+  },
+  "sprint_40yd": {
+   "angabe": {
+    "warmup": 900,
+    "pause": [
+     360,
+     600
+    ],
+    "extra": [
+     "tries"
+    ]
+   },
+   "fundstellen": [
+    "Mindestens 15 Minuten aufwärmen",
+    "Drei Versuche mit voller Pause (3 bis 5 Minuten)."
+   ]
+  },
+  "shuttle_5_10_5": {
+   "angabe": {
+    "pause": [
+     180,
+     360
+    ],
+    "extra": [
+     "warmup",
+     "tries"
+    ]
+   },
+   "fundstellen": [
+    "Zwei bis drei Versuche mit mindestens 3 Minuten Pause.",
+    "Aufwärmen mit Läufen"
+   ]
+  },
+  "t_test_agility": {
+   "angabe": {
+    "pause": [
+     180,
+     360
+    ],
+    "extra": [
+     "warmup",
+     "tries"
+    ]
+   },
+   "fundstellen": [
+    "Zwei bis drei Versuche mit mindestens 3 Minuten Pause.",
+    "Aufwärmen mit Läufen"
+   ]
+  },
+  "countermovement_jump": {
+   "angabe": {
+    "pause": 60,
+    "extra": [
+     "warmup",
+     "tries"
+    ]
+   },
+   "fundstellen": [
+    "Drei gültige Versuche mit mindestens 30 Sekunden Pause.",
+    "Aufwärmen mit Hüpfen"
+   ]
+  },
+  "squat_jump": {
+   "angabe": {
+    "pause": 60,
+    "extra": [
+     "warmup",
+     "tries"
+    ]
+   },
+   "fundstellen": [
+    "Drei gültige Versuche mit mindestens 30 Sekunden Pause.",
+    "Aufwärmen mit Hüpfen"
+   ]
+  },
+  "vertical_jump_reach": {
+   "angabe": {
+    "pause": 60,
+    "extra": [
+     "warmup",
+     "tries"
+    ]
+   },
+   "fundstellen": [
+    "Drei gültige Versuche mit mindestens 30 Sekunden Pause.",
+    "Aufwärmen mit Hüpfen"
+   ]
+  },
+  "repeated_jump_15s": {
+   "angabe": {
+    "ease": 300,
+    "test": 15,
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen, bis die Zielintensität kurz anliegt, dann fünf Minuten locker."
+   ]
+  },
+  "overhead_press_1rm": {
+   "angabe": {
+    "pause": [
+     360,
+     1200
+    ],
+    "extra": [
+     "warmup",
+     "tries"
+    ]
+   },
+   "fundstellen": [
+    "höchstens drei bis fünf schwere Einzelversuche mit 3 bis 5 Minuten Pause",
+    "Allgemein aufwärmen"
+   ]
+  },
+  "clean_1rm": {
+   "angabe": {
+    "pause": [
+     0,
+     1500
+    ],
+    "extra": [
+     "warmup",
+     "tries"
+    ]
+   },
+   "fundstellen": [
+    "höchstens sechs schwere Einzelversuche mit 3 bis 5 Minuten Pause",
+    "Allgemein aufwärmen"
+   ]
+  },
+  "pull_up_max_reps": {
+   "angabe": {
+    "own": "reps",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Ein Satz bis zum Ende.",
+    "Schultern und Rücken aufwärmen"
+   ]
+  },
+  "weighted_pull_up_1rm": {
+   "angabe": {
+    "pause": [
+     360,
+     1200
+    ],
+    "extra": [
+     "warmup",
+     "tries"
+    ]
+   },
+   "fundstellen": [
+    "höchstens drei bis fünf schwere Einzelversuche mit 3 bis 5 Minuten Pause",
+    "Allgemein aufwärmen"
+   ]
+  },
+  "run_1_5_mile": {
+   "angabe": {
+    "warmup": [
+     600,
+     900
+    ],
+    "own": "distance"
+   },
+   "fundstellen": [
+    "Zehn bis fünfzehn Minuten locker einlaufen"
+   ]
+  },
+  "run_5k": {
+   "angabe": {
+    "warmup": [
+     600,
+     900
+    ],
+    "own": "distance"
+   },
+   "fundstellen": [
+    "Zehn bis fünfzehn Minuten locker einlaufen"
+   ]
+  },
+  "fran": {
+   "angabe": {
+    "own": "workout",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen mit steigender Belastung bis nahe an das erwartete Tempo.",
+    "Ein Versuch auf Zeit."
+   ]
+  },
+  "grace": {
+   "angabe": {
+    "own": "workout",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen mit steigender Belastung bis nahe an das erwartete Tempo.",
+    "Ein Versuch auf Zeit."
+   ]
+  },
+  "murph": {
+   "angabe": {
+    "own": "workout",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen mit steigender Belastung bis nahe an das erwartete Tempo.",
+    "Ein Versuch auf Zeit."
+   ]
+  },
+  "special_judo_fitness_test": {
+   "angabe": {
+    "test": 95,
+    "after": 60
+   },
+   "fundstellen": [
+    "15 s/10 s/30 s/10 s/30 s; HF zusätzlich nach 1 min."
+   ]
+  },
+  "grip_strength": {
+   "angabe": {
+    "test": [
+     9,
+     30
+    ],
+    "pause": [
+     60,
+     300
+    ],
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "3–5 s je Versuch; 30–60 s Pause.",
+    "Drei Versuche je Hand",
+    "Hände und Unterarme locker aufwärmen"
+   ]
+  },
+  "grip_hang_time": {
+   "angabe": {
+    "own": "hold",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Gemessen wird bis zum Loslassen.",
+    "Allgemein aufwärmen"
+   ]
+  },
+  "repeated_throws_30s": {
+   "angabe": {
+    "ease": 300,
+    "test": 30,
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen, bis die Zielintensität kurz anliegt, dann fünf Minuten locker."
+   ]
+  },
+  "straight_punches_30s": {
+   "angabe": {
+    "test": 30,
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen, danach locker am Sack schlagen",
+    "30 Sekunden gerade Schläge"
+   ]
+  },
+  "punch_test_60s": {
+   "angabe": {
+    "ease": 300,
+    "test": 60,
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen, bis die Zielintensität kurz anliegt, dann fünf Minuten locker."
+   ]
+  },
+  "kick_test_60s": {
+   "angabe": {
+    "ease": 300,
+    "test": 60,
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen, bis die Zielintensität kurz anliegt, dann fünf Minuten locker."
+   ]
+  },
+  "plank_hold": {
+   "angabe": {
+    "own": "hold",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Bis zum Abbruch nach der gewählten Regel.",
+    "Kurz aufwärmen"
+   ]
+  },
+  "farmers_carry": {
+   "angabe": {
+    "own": "distance",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen mit steigender Belastung bis nahe an das erwartete Tempo.",
+    "Ein Versuch auf Zeit."
+   ]
+  },
+  "sled_push": {
+   "angabe": {
+    "own": "distance"
+   },
+   "fundstellen": [
+    "Schlitten über gesamte vorgeschriebene Bahnlänge schieben."
+   ]
+  },
+  "sled_drag": {
+   "angabe": {
+    "own": "distance",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen mit steigender Belastung bis nahe an das erwartete Tempo.",
+    "Ein Versuch auf Zeit."
+   ]
+  },
+  "stair_climb": {
+   "angabe": {
+    "own": "workout",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen mit steigender Belastung bis nahe an das erwartete Tempo.",
+    "Ein Versuch auf Zeit."
+   ]
+  },
+  "loaded_march": {
+   "angabe": {
+    "own": "distance",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen mit steigender Belastung bis nahe an das erwartete Tempo.",
+    "Ein Versuch auf Zeit."
+   ]
+  },
+  "wall_balls_75": {
+   "angabe": {
+    "own": "workout"
+   },
+   "fundstellen": [
+    "75 Wiederholungen auf Zeit"
+   ]
+  },
+  "burpee_broad_jump_80m": {
+   "angabe": {
+    "own": "distance",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen mit steigender Belastung bis nahe an das erwartete Tempo.",
+    "Ein Versuch auf Zeit."
+   ]
+  },
+  "row_1000m": {
+   "angabe": {
+    "warmup": 600,
+    "own": "distance"
+   },
+   "fundstellen": [
+    "Zehn Minuten locker einfahren",
+    "Ein Versuch über die"
+   ]
+  },
+  "run_10k": {
+   "angabe": {
+    "warmup": [
+     600,
+     900
+    ],
+    "own": "distance"
+   },
+   "fundstellen": [
+    "Zehn bis fünfzehn Minuten locker einlaufen"
+   ]
+  },
+  "threshold_run_30min": {
+   "angabe": {
+    "ease": 300,
+    "test": 1800,
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen, bis die Zielintensität kurz anliegt, dann fünf Minuten locker."
+   ]
+  },
+  "ftp_20min": {
+   "angabe": {
+    "warmup": 1200,
+    "test": 1200,
+    "extra": [
+     "rest"
+    ]
+   },
+   "fundstellen": [
+    "Zwanzig Minuten einfahren",
+    "Nach Erholung 20 min maximal"
+   ]
+  },
+  "ramp_test_bike": {
+   "angabe": {
+    "own": "stages",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Stufen von einer Minute mit fester Steigerung bis zum Abbruch.",
+    "Standardisiertes Warm-up."
+   ]
+  },
+  "wingate_30s": {
+   "angabe": {
+    "warmup": [
+     300,
+     600
+    ],
+    "test": 30
+   },
+   "fundstellen": [
+    "Fünf bis zehn Minuten locker einfahren",
+    "Ein Versuch über 30 Sekunden"
+   ]
+  },
+  "lactate_step_test": {
+   "angabe": {
+    "own": "stageRow",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Stufen von 3–5 Minuten",
+    "Allgemein aufwärmen"
+   ]
+  },
+  "swim_100m": {
+   "angabe": {
+    "own": "distance"
+   },
+   "fundstellen": [
+    "100 m Freistil maximal absolvieren."
+   ]
+  },
+  "swim_400m": {
+   "angabe": {
+    "own": "distance",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen mit steigender Belastung bis nahe an das erwartete Tempo.",
+    "Ein Versuch auf Zeit."
+   ]
+  },
+  "swim_incremental": {
+   "angabe": {
+    "own": "stages",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Bis Tempo nicht mehr gehalten wird.",
+    "Standardisiert einschwimmen."
+   ]
+  },
+  "brick_bike_run": {
+   "angabe": {
+    "own": "workout",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen mit steigender Belastung bis nahe an das erwartete Tempo.",
+    "Ein Versuch auf Zeit."
+   ]
+  },
+  "hyrox_simulation": {
+   "angabe": {
+    "own": "workout"
+   },
+   "fundstellen": [
+    "8 × 1 km Lauf plus 8 Stationen."
+   ]
+  },
+  "combat_rounds": {
+   "angabe": {
+    "own": "rounds",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Rundenlänge und Pause wie im eigenen Wettkampf",
+    "Allgemein aufwärmen"
+   ]
+  },
+  "special_wrestling_fitness_test": {
+   "angabe": {
+    "test": 130,
+    "after": 60
+   },
+   "fundstellen": [
+    "Drei Serien à 30 s",
+    "dazwischen 20 s Pause",
+    "nach einer Minute Pause erfassen"
+   ]
+  },
+  "uchi_komi_fitness_test": {
+   "angabe": {
+    "ease": 300,
+    "test": 120,
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen, bis die Zielintensität kurz anliegt, dann fünf Minuten locker."
+   ]
+  },
+  "jjapt": {
+   "angabe": {
+    "ease": 300,
+    "test": 180,
+    "extra": [
+     "warmup"
+    ],
+    "after": 60
+   },
+   "fundstellen": [
+    "Aufwärmen, bis die Zielintensität kurz anliegt, dann fünf Minuten locker.",
+    "nach einer Minute erfassen"
+   ]
+  },
+  "punch_test_180s": {
+   "angabe": {
+    "test": 180,
+    "after": [
+     0,
+     60
+    ]
+   },
+   "fundstellen": [
+    "3:00 min; optional 1-min Recovery."
+   ]
+  },
+  "grappling_circuit_5min": {
+   "angabe": {
+    "test": 300,
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen und jede Übung",
+    "Ein Versuch über die feste Zeit."
+   ]
+  },
+  "fatigue_circuit_4x30s": {
+   "angabe": {
+    "test": 120,
+    "pause": 90,
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Vier Sätze à 30 s",
+    "jeweils 30 s Pause",
+    "Allgemein aufwärmen"
+   ]
+  },
+  "rope_climb": {
+   "angabe": {
+    "test": 300,
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen und jede Übung",
+    "Ein Versuch über die feste Zeit."
+   ]
+  },
+  "rope_skipping_3min": {
+   "angabe": {
+    "ease": 300,
+    "test": 180,
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen, bis die Zielintensität kurz anliegt, dann fünf Minuten locker."
+   ]
+  },
+  "ski_erg_1000m": {
+   "angabe": {
+    "warmup": 600,
+    "own": "distance"
+   },
+   "fundstellen": [
+    "Zehn Minuten locker einfahren",
+    "Ein Versuch über die"
+   ]
+  },
+  "crawl_30m": {
+   "angabe": {
+    "own": "distance",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen mit steigender Belastung bis nahe an das erwartete Tempo.",
+    "Ein Versuch auf Zeit."
+   ]
+  },
+  "obstacle_course_sim": {
+   "angabe": {
+    "own": "workout",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen mit steigender Belastung bis nahe an das erwartete Tempo.",
+    "Ein Versuch auf Zeit."
+   ]
+  },
+  "uphill_run_test": {
+   "angabe": {
+    "own": "distance",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen mit steigender Belastung bis nahe an das erwartete Tempo.",
+    "Ein Versuch auf Zeit."
+   ]
+  },
+  "downhill_run_test": {
+   "angabe": {
+    "own": "distance",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen mit steigender Belastung bis nahe an das erwartete Tempo.",
+    "Ein Versuch auf Zeit."
+   ]
+  },
+  "hr_drift_test": {
+   "angabe": {
+    "test": 3600
+   },
+   "fundstellen": [
+    "Mindestens 60 Minuten"
+   ]
+  },
+  "submax_efficiency_bike": {
+   "angabe": {
+    "warmup": 900,
+    "test": 600
+   },
+   "fundstellen": [
+    "Zehn Minuten bei fest eingestellter Leistung",
+    "nach 15 Minuten Einfahren"
+   ]
+  },
+  "repeated_sprint_bike": {
+   "angabe": {
+    "test": 60,
+    "pause": 150,
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Sechs Sprints à 10 s",
+    "dazwischen 30 s locker",
+    "Allgemein aufwärmen"
+   ]
+  },
+  "swim_100m_backstroke": {
+   "angabe": {
+    "own": "distance",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen mit steigender Belastung bis nahe an das erwartete Tempo.",
+    "Ein Versuch auf Zeit."
+   ]
+  },
+  "swim_100m_breaststroke": {
+   "angabe": {
+    "own": "distance",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen mit steigender Belastung bis nahe an das erwartete Tempo.",
+    "Ein Versuch auf Zeit."
+   ]
+  },
+  "swim_100m_butterfly": {
+   "angabe": {
+    "own": "distance",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen mit steigender Belastung bis nahe an das erwartete Tempo.",
+    "Ein Versuch auf Zeit."
+   ]
+  },
+  "swim_css_test": {
+   "angabe": {
+    "pause": 600,
+    "own": "distance",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "ausreichend erholen (mindestens zehn Minuten locker)",
+    "400 m maximal schwimmen",
+    "Standardisiert einschwimmen."
+   ]
+  },
+  "gi_grip_hang": {
+   "angabe": {
+    "own": "hold",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "bis die Position nicht mehr gehalten wird",
+    "Allgemein aufwärmen"
+   ]
+  },
+  "hand_release_push_up": {
+   "angabe": {
+    "test": 120
+   },
+   "fundstellen": [
+    "2 Minuten."
+   ]
+  },
+  "sprint_drag_carry": {
+   "angabe": {
+    "own": "workout"
+   },
+   "fundstellen": [
+    "Zeit vom Start bis zur letzten Linie"
+   ]
+  },
+  "run_2_mile": {
+   "angabe": {
+    "warmup": [
+     600,
+     900
+    ],
+    "own": "distance"
+   },
+   "fundstellen": [
+    "Zehn bis fünfzehn Minuten locker einlaufen"
+   ]
+  },
+  "judogi_chin_up_reps": {
+   "angabe": {
+    "own": "reps"
+   },
+   "fundstellen": [
+    "Maximal viele gültige Wiederholungen ohne Loslassen"
+   ]
+  },
+  "judogi_chin_up_hold": {
+   "angabe": {
+    "own": "hold"
+   },
+   "fundstellen": [
+    "Maximale Haltezeit."
+   ]
+  },
+  "chin_up_max_reps": {
+   "angabe": {
+    "own": "reps"
+   },
+   "fundstellen": [
+    "Maximal viele saubere Wiederholungen."
+   ]
+  },
+  "mcgill_flexor_endurance": {
+   "angabe": {
+    "own": "hold"
+   },
+   "fundstellen": [
+    "Maximale Haltezeit."
+   ]
+  },
+  "side_plank_endurance": {
+   "angabe": {
+    "own": "holdSides"
+   },
+   "fundstellen": [
+    "Maximale Haltezeit.",
+    "Beide Seiten testen."
+   ]
+  },
+  "trunk_extension_endurance": {
+   "angabe": {
+    "own": "hold"
+   },
+   "fundstellen": [
+    "Maximale Haltezeit."
+   ]
+  },
+  "vo2max_ergospirometry": {
+   "angabe": {
+    "own": "stages"
+   },
+   "fundstellen": [
+    "Belastung bis Ausbelastung steigern."
+   ]
+  },
+  "ksat_karate": {
+   "angabe": {
+    "own": "stages"
+   },
+   "fundstellen": [
+    "Belastungsstufen gemäß festem KSAT-Audio",
+    "Bis Ausbelastung."
+   ]
+  },
+  "taaa_test": {
+   "angabe": {
+    "test": 120,
+    "pause": 50
+   },
+   "fundstellen": [
+    "6 × 20 s Arbeit; 10 s Pause."
+   ]
+  },
+  "fencing_endurance_test": {
+   "angabe": {
+    "own": "stages"
+   },
+   "fundstellen": [
+    "Geschwindigkeit/Stufe steigt",
+    "Bis Ausbelastung."
+   ]
+  },
+  "marathon_finish_time": {
+   "angabe": {
+    "own": "distance"
+   },
+   "fundstellen": [
+    "42,195 km."
+   ]
+  },
+  "critical_power_test": {
+   "angabe": {
+    "test": 1320,
+    "extra": [
+     "rest"
+    ]
+   },
+   "fundstellen": [
+    "z.B. 3, 7 und 12 min maximal; ausreichende Erholung."
+   ]
+  },
+  "swim_50m": {
+   "angabe": {
+    "own": "distance"
+   },
+   "fundstellen": [
+    "50 m Freistil maximal schwimmen."
+   ]
+  },
+  "tethered_swim_30s": {
+   "angabe": {
+    "test": 30,
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "30 s maximal.",
+    "Standardisiert einschwimmen."
+   ]
+  },
+  "triathlon_sprint_time": {
+   "angabe": {
+    "own": "distance"
+   },
+   "fundstellen": [
+    "Typisch 750 m Swim +20 km Bike +5 km Run"
+   ]
+  },
+  "triathlon_olympic_time": {
+   "angabe": {
+    "own": "distance"
+   },
+   "fundstellen": [
+    "1,5 km +40 km +10 km."
+   ]
+  },
+  "row_500m": {
+   "angabe": {
+    "own": "distance",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "500 m maximal absolvieren.",
+    "Standardisiert aufwärmen."
+   ]
+  },
+  "row_30s_power": {
+   "angabe": {
+    "test": 30,
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "30 s maximal rudern.",
+    "Standardisiert aufwärmen."
+   ]
+  },
+  "run_1000m": {
+   "angabe": {
+    "own": "distance"
+   },
+   "fundstellen": [
+    "1.000 m maximal laufen."
+   ]
+  },
+  "yo_yo_ir1": {
+   "angabe": {
+    "own": "stages"
+   },
+   "fundstellen": [
+    "Geschwindigkeit steigt stufenweise.",
+    "bei zweitem Fehler Testende"
+   ]
+  },
+  "repeated_sprint_ability": {
+   "angabe": {
+    "pause": 100,
+    "extra": [
+     "warmup",
+     "tries"
+    ]
+   },
+   "fundstellen": [
+    "6 Sprints; 20 s Pause.",
+    "Standardisiert aufwärmen."
+   ]
+  },
+  "hyrox_half_sim": {
+   "angabe": {
+    "own": "workout",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen mit steigender Belastung bis nahe an das erwartete Tempo.",
+    "Ein Versuch auf Zeit."
+   ]
+  },
+  "gpp_circuit": {
+   "angabe": {
+    "own": "workout",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen mit steigender Belastung bis nahe an das erwartete Tempo.",
+    "Ein Versuch auf Zeit."
+   ]
+  },
+  "hr_recovery_60s": {
+   "angabe": {
+    "test": 60,
+    "extra": [
+     "load"
+    ]
+   },
+   "fundstellen": [
+    "nach 60 s Ruhe",
+    "Nach definierter Intervallbelastung"
+   ]
+  },
+  "critical_speed_run": {
+   "angabe": {
+    "test": [
+     240,
+     2700
+    ],
+    "pause": [
+     1800,
+     3600
+    ],
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Zwei oder drei maximale Läufe",
+    "mindestens 30 Minuten Pause",
+    "zwischen 2 und 15 Minuten",
+    "Allgemein aufwärmen"
+   ]
+  },
+  "run_3min_all_out": {
+   "angabe": {
+    "ease": 300,
+    "test": 180,
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen, bis die Zielintensität kurz anliegt, dann fünf Minuten locker."
+   ]
+  },
+  "run_5min_mas": {
+   "angabe": {
+    "ease": 300,
+    "test": 300,
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen, bis die Zielintensität kurz anliegt, dann fünf Minuten locker."
+   ]
+  },
+  "bronco_shuttle_1200m": {
+   "angabe": {
+    "own": "distance",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen mit steigender Belastung bis nahe an das erwartete Tempo.",
+    "Ein Versuch auf Zeit."
+   ]
+  },
+  "ift_30_15": {
+   "angabe": {
+    "own": "stages",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "30 s laufen, 15 s gehen",
+    "in festen Stufen bis zur Ausbelastung",
+    "Locker aufwärmen"
+   ]
+  },
+  "vt1_talk_test": {
+   "angabe": {
+    "own": "stageRow",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Stufen von 2–3 Minuten",
+    "Allgemein aufwärmen"
+   ]
+  },
+  "ruffier_dickson_test": {
+   "angabe": {
+    "ease": 300,
+    "test": 45,
+    "after": 60
+   },
+   "fundstellen": [
+    "Fünf Minuten ruhig liegen",
+    "30 tiefe Kniebeugen in 45 Sekunden",
+    "nach einer Minute Ruhe im Liegen"
+   ]
+  },
+  "bosco_jump_60s": {
+   "angabe": {
+    "ease": 300,
+    "test": 60,
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen, bis die Zielintensität kurz anliegt, dann fünf Minuten locker."
+   ]
+  },
+  "plyo_push_up_10s": {
+   "angabe": {
+    "ease": 300,
+    "test": 10,
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen, bis die Zielintensität kurz anliegt, dann fünf Minuten locker."
+   ]
+  },
+  "wall_sit_hold": {
+   "angabe": {
+    "own": "hold",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Zeit bis zum Abbruch",
+    "Allgemein aufwärmen"
+   ]
+  },
+  "pistol_squat_test": {
+   "angabe": {
+    "own": "repsSides",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Je Bein bis zum Abbruch",
+    "Allgemein aufwärmen"
+   ]
+  },
+  "dips_max_reps": {
+   "angabe": {
+    "own": "reps",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Ohne Pause bis zum Abbruch.",
+    "Allgemein aufwärmen"
+   ]
+  },
+  "inverted_row_max_reps": {
+   "angabe": {
+    "own": "reps",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Maximale Wiederholungen",
+    "Allgemein aufwärmen"
+   ]
+  },
+  "copenhagen_adductor_hold": {
+   "angabe": {
+    "own": "holdSides",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Haltezeit je Seite",
+    "Allgemein aufwärmen"
+   ]
+  },
+  "single_leg_hamstring_bridge": {
+   "angabe": {
+    "own": "repsSides",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Je Bein bis zum Abbruch",
+    "Allgemein aufwärmen"
+   ]
+  },
+  "sandbag_lunges_100m": {
+   "angabe": {
+    "own": "distance",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen mit steigender Belastung bis nahe an das erwartete Tempo.",
+    "Ein Versuch auf Zeit."
+   ]
+  },
+  "burpee_test_3min": {
+   "angabe": {
+    "test": 180,
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen und jede Übung",
+    "Ein Versuch über die feste Zeit."
+   ]
+  },
+  "sprawl_test_60s": {
+   "angabe": {
+    "test": 60,
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen und jede Übung",
+    "Ein Versuch über die feste Zeit."
+   ]
+  },
+  "casualty_drag_20m": {
+   "angabe": {
+    "own": "distance",
+    "extra": [
+     "warmup"
+    ]
+   },
+   "fundstellen": [
+    "Aufwärmen mit steigender Belastung bis nahe an das erwartete Tempo.",
+    "Ein Versuch auf Zeit."
+   ]
+  },
+  "agility_505": {
+   "angabe": {
+    "pause": [
+     180,
+     270
+    ],
+    "extra": [
+     "warmup",
+     "tries"
+    ]
+   },
+   "fundstellen": [
+    "Zwei Versuche je Drehbein mit mindestens 90 Sekunden Pause.",
+    "Aufwärmen mit Läufen"
+   ]
+  },
+  "reaction_simple_tap": {
+   "angabe": {
+    "test": [
+     28,
+     84
+    ]
+   },
+   "fundstellen": [
+    "Nach 1–3 s (zufällig)",
+    "8 Übungsdurchgänge, dann 20 gewertete"
+   ]
+  },
+  "reaction_choice_tap": {
+   "angabe": {
+    "test": [
+     48,
+     144
+    ]
+   },
+   "fundstellen": [
+    "Nach 1–3 s (zufällig)",
+    "8 Übungsdurchgänge, dann 40 gewertete"
+   ]
+  }
+ },
+ "ohneDauer": [
+  "peak_power_5s",
+  "reactive_agility_test",
+  "trunk_peak_torque",
+  "peak_punch_force",
+  "powerkube_punch_power",
+  "force_velocity_jump_profile",
+  "taikt_kick_test",
+  "shuttle_5x5m",
+  "lunge_time",
+  "pencak_silat_agility",
+  "fv_profile_ergometer",
+  "whole_body_isometric_force",
+  "single_leg_hop",
+  "approach_vertical_jump",
+  "ckcuest",
+  "modified_push_up_test",
+  "eccentric_adductor_strength",
+  "isometric_adduction_single_leg",
+  "isometric_mid_thigh_pull",
+  "multiple_jump_test",
+  "deadlift_3rm_aft",
+  "strength_5rm",
+  "strength_3rm",
+  "strength_10rm",
+  "opener_simulation",
+  "margaria_kalamen_stair",
+  "flying_sprint_20m",
+  "drop_jump_rsi",
+  "five_bound_test",
+  "seated_med_ball_throw",
+  "fv_profile_jump",
+  "shuttle_4x10m"
+ ],
+ "eignung": {
+  "run_5k": {
+   "angabe": {
+    "notWhen": "otherEndurance"
+   },
+   "fundstellen": [
+    "An einem anderen Tag als andere Ausdauertests durchführen."
+   ]
+  },
+  "special_judo_fitness_test": {
+   "angabe": {
+    "sports": [
+     "judo"
+    ]
+   },
+   "fundstellen": [
+    "Judokaspezifische"
+   ]
+  },
+  "sled_push": {
+   "angabe": {
+    "sports": [
+     "hyrox"
+    ]
+   },
+   "fundstellen": [
+    "innerhalb des HYROX-Standards"
+   ]
+  },
+  "run_10k": {
+   "angabe": {
+    "notWhen": "otherEndurance"
+   },
+   "fundstellen": [
+    "An einem anderen Tag als andere Ausdauertests durchführen."
+   ]
+  },
+  "wingate_30s": {
+   "angabe": {
+    "notWhen": "otherMax"
+   },
+   "fundstellen": [
+    "nicht am selben Tag wie andere Maximaltests"
+   ]
+  },
+  "hyrox_simulation": {
+   "angabe": {
+    "sports": [
+     "hyrox"
+    ]
+   },
+   "fundstellen": [
+    "standardisierten HYROX-Rennformat"
+   ]
+  },
+  "special_wrestling_fitness_test": {
+   "angabe": {
+    "sports": [
+     "wrestling"
+    ]
+   },
+   "fundstellen": [
+    "Ringerspezifische"
+   ]
+  },
+  "jjapt": {
+   "angabe": {
+    "sports": [
+     "bjj"
+    ]
+   },
+   "fundstellen": [
+    "BJJ-Anaerobtest"
+   ]
+  },
+  "punch_test_180s": {
+   "angabe": {
+    "sports": [
+     "boxing"
+    ]
+   },
+   "fundstellen": [
+    "boxspezifische Runde"
+   ]
+  },
+  "downhill_run_test": {
+   "angabe": {
+    "notWhen": "raceWeek"
+   },
+   "fundstellen": [
+    "Nicht in der Woche vor einem Wettkampf durchführen"
+   ]
+  },
+  "submax_efficiency_bike": {
+   "angabe": {
+    "notWhen": "hardOrHot"
+   },
+   "fundstellen": [
+    "Nicht nach harten Einheiten und nicht bei Hitze durchführen."
+   ]
+  },
+  "judogi_chin_up_reps": {
+   "angabe": {
+    "sports": [
+     "judo"
+    ]
+   },
+   "fundstellen": [
+    "Judojacke"
+   ]
+  },
+  "judogi_chin_up_hold": {
+   "angabe": {
+    "sports": [
+     "judo"
+    ]
+   },
+   "fundstellen": [
+    "judospezifische"
+   ]
+  },
+  "peak_punch_force": {
+   "angabe": {
+    "sports": [
+     "boxing"
+    ]
+   },
+   "fundstellen": [
+    "Boxschlags"
+   ]
+  },
+  "ksat_karate": {
+   "angabe": {
+    "sports": [
+     "karate"
+    ]
+   },
+   "fundstellen": [
+    "Karatespezifische"
+   ]
+  },
+  "taikt_kick_test": {
+   "angabe": {
+    "sports": [
+     "taekwondo"
+    ]
+   },
+   "fundstellen": [
+    "Taekwondospezifische"
+   ]
+  },
+  "taaa_test": {
+   "angabe": {
+    "sports": [
+     "taekwondo"
+    ]
+   },
+   "fundstellen": [
+    "TAAA-Test (Taekwondo)"
+   ]
+  },
+  "fencing_endurance_test": {
+   "angabe": {
+    "sports": [
+     "fencing"
+    ]
+   },
+   "fundstellen": [
+    "Fechtspezifische"
+   ]
+  },
+  "lunge_time": {
+   "angabe": {
+    "sports": [
+     "fencing"
+    ]
+   },
+   "fundstellen": [
+    "Ausfallzeit (Fechten)"
+   ]
+  },
+  "pencak_silat_agility": {
+   "angabe": {
+    "sports": [
+     "pencak_silat"
+    ]
+   },
+   "fundstellen": [
+    "Sportartspezifische",
+    "(Pencak Silat)"
+   ]
+  },
+  "strength_3rm": {
+   "angabe": {
+    "only": "experienced"
+   },
+   "fundstellen": [
+    "nur für Erfahrene",
+    "Nur mit sicherer Technik und Sicherung."
+   ]
+  },
+  "hyrox_half_sim": {
+   "angabe": {
+    "sports": [
+     "hyrox"
+    ]
+   },
+   "fundstellen": [
+    "Halb-HYROX-Simulation"
+   ]
+  },
+  "bronco_shuttle_1200m": {
+   "angabe": {
+    "only": "teamSport"
+   },
+   "fundstellen": [
+    "Ausdauertest aus dem Mannschaftssport."
+   ]
+  },
+  "sandbag_lunges_100m": {
+   "angabe": {
+    "sports": [
+     "hyrox"
+    ]
+   },
+   "fundstellen": [
+    "Die HYROX-Station als Einzeltest."
+   ]
+  },
+  "casualty_drag_20m": {
+   "angabe": {
+    "sports": [
+     "firefighter",
+     "police",
+     "military"
+    ]
+   },
+   "fundstellen": [
+    "Feuerwehr, Polizei, Militär und Rettungsdienst"
+   ]
+  }
+ }
+}

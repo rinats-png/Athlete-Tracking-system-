@@ -6538,7 +6538,6 @@
     "suitability": "Egnethet",
     "abort": "Når du skal avbryte",
     "context": "Sammenligning",
-    "notStored": "ikke oppgitt",
     "suitabilityNote": "KYDON vurderer ikke om testen passer for deg. Generell merknad, ikke medisinsk råd.",
     "compare": "Kan sammenlignes med: {{groups}}",
     "selfNoReference": "Bare sammenligning med deg selv: det finnes ingen sammenligningsgruppe for denne testen.",
@@ -6560,7 +6559,47 @@
     "warningSigns": "KYDON-regel, ikke vitenskapelig vurdert: Avbryt straks ved brystsmerter, uvanlig tungpust, hjertebank eller følelse av å besvime. Ring nødnummeret ved besvimelse eller hvis det ikke gir seg raskt.",
     "groupWarning": "KYDON-regel, ikke vitenskapelig vurdert: Den som har feber, infeksjon eller plager, tar ikke maksimaltest i dag. Ved hjertesykdom, graviditet eller legens treningsforbud må det avklares med lege først. Avbryt straks ved brystsmerter, tungpust, hjertebank, svimmelhet eller smerter; ring nødnummeret ved besvimelse eller hvis det ikke gir seg raskt.",
     "abortNoHealth": "Ikke skriv inn helseopplysninger, for eksempel plager eller diagnoser.",
-    "notToday": "KYDON-regel, ikke vitenskapelig vurdert: Ikke test med feber eller infeksjon. Ved hjertesykdom, under graviditet eller hvis en lege har nektet deg å trene, må du avklare det med lege først."
+    "notToday": "KYDON-regel, ikke vitenskapelig vurdert: Ikke test med feber eller infeksjon. Ved hjertesykdom, under graviditet eller hvis en lege har nektet deg å trene, må du avklare det med lege først.",
+    "time": {
+      "about": "ca. {{time}}",
+      "upTo": "opptil {{time}}",
+      "part": {
+        "warmup": "oppvarming {{time}}",
+        "ease": "rolig før start {{time}}",
+        "test": "test {{time}}",
+        "pause": "pauser i testen {{time}}",
+        "after": "ettermåling {{time}}"
+      },
+      "own": {
+        "distance": "tiden din over distansen",
+        "workout": "tiden din for hele gjennomføringen",
+        "hold": "så lenge du holder posisjonen",
+        "holdSides": "så lenge du holder posisjonen, per side",
+        "reps": "ett sett til du ikke klarer flere rene repetisjoner",
+        "repsSides": "ett sett per side til du ikke klarer flere rene repetisjoner",
+        "stages": "trinn til du stopper",
+        "stageRow": "så mange trinn som testen krever for deg",
+        "rounds": "rundene og pausene fra konkurransen din"
+      },
+      "extra": {
+        "warmup": "oppvarming",
+        "tries": "selve forsøkene",
+        "rest": "restitusjon imellom",
+        "load": "belastningen før"
+      },
+      "note": "Oppgitt av KYDON, beregnet ut fra instruksjonene til denne testen. Rigging er ikke medregnet."
+    },
+    "fit": {
+      "sports": "Beregnet på: {{sports}}",
+      "experienced": "Bare for erfarne, med sikker teknikk og sikring.",
+      "teamSport": "Kommer fra lagidrett.",
+      "lab": "Krever utstyr eller personell som vanligvis bare finnes på et institutt.",
+      "submaximal": "Går ifølge instruksjonene ikke til grensen din.",
+      "raceWeek": "Ikke i uken før en konkurranse.",
+      "otherMax": "Ikke samme dag som andre maksimaltester.",
+      "otherEndurance": "Ikke samme dag som andre utholdenhetstester.",
+      "hardOrHot": "Ikke etter harde økter og ikke i varme."
+    }
   },
   "retest": {
     "title": "Planlegg ny test",
