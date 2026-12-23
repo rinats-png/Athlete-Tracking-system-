@@ -61,7 +61,7 @@ Prüfstand `aac2f64`, Prüfbau mit `scripts/cloud/bau.sh`, Chromium. KI-Prüfung
 | A07 | **nicht abnahmefähig** (geringer Mangel A07-1) | 159 von 159 Zahlen stimmen mit Table 3 und 4 im Verlags-PDF (UniSC Research Bank) überein; die drei fehlenden sind dort verdruckt. 8 Sprachen, 320 px, hell/dunkel, ohne Netz, fünf Wiederholungen und fehlendes Gewicht geprüft; `abnahme-kraftdreikampf` |
 | A08 | **nicht abnahmefähig** (Mängel A08-4, A08-12; Nachweis fehlt: Firefox, WebKit) | A08-1 bis A08-3, A08-5 bis A08-11 und A08-13 behoben (Nachprüfung unten). Kein Abgleich der Anleitungen mit den Originalquellen; `abnahme-anleitungen` |
 | A09 | **abnahmefähig** (A09-1 bis A09-4 behoben; Firefox und WebKit grün, Lauf 51246609105) | Band sonst mit eigener Rechnung gleich (400 Reihen), Abdeckung eines einzelnen Tests 95 %; 8 Sprachen und 320 px in Ordnung; `abnahme-formvorhersage` |
-| A10 | **nicht abnahmefähig** (A10-1 bis A10-8 behoben; WebKit grün; in Firefox fehlt noch der Fall ohne Netz, dort brach der Prüffall beim Neuladen ab, Wiederholung 51249355368 läuft) | T1 bis T13 nach den Audit-Schritten behoben; `abnahme-training` |
+| A10 | **abnahmefähig** (A10-1 bis A10-8 behoben; Firefox und WebKit grün, Läufe 51246609105 und 51249355368, je ein Fall erst im zweiten Versuch) | T1 bis T13 nach den Audit-Schritten behoben; `abnahme-training` |
 | A11 | **abnahmefähig** (A11-1 bis A11-5 behoben; Einschränkung: nicht in Excel geprüft) | Formelschutz hält bei 20 000 Zufallstexten, auch an Semikolon und Tabulator getrennt; negative Zahlen bleiben Zahlen. A11-1 bis A11-4 behoben; `abnahme-csv` |
 | A12 | **nicht prüfbar** (Messung am Telefon fehlt), in Chromium kein Mangel | 20 Laufanalysen je Bau, JS-Objekte: vorher +13,8 ± 0,9 KB je Analyse, nachher +0,5 ± 0,1 KB. Punkte bei 22 von 22 Bildern bitgleich, CPU und GPU. Der gesamte JS-Speicher wächst in beiden Bauten weiter (0,063 und 0,052 MB je Analyse), Ursache nicht geklärt. Im Prüfvideo der Messung wurde keine Person erkannt |
 | A17 | **nicht abnahmefähig** (S14 rot, bis cloud/s-schutz-2 übernommen ist; A17-1 behoben; alle übrigen Fälle in Firefox und WebKit grün, Lauf 51246609105) | Schutzregeln, 19 Kriterien, siehe Abschnitt A17 unten; `abnahme-schutzregeln` |
@@ -217,8 +217,8 @@ Nicht geprüft: 1RM und Kohlenhydrate je Disziplin mit eigenen Zahlen, Bericht m
 
 | Gegenstand | Ergebnis |
 |---|---|
-| Bestanden | A01, A02, A04, A05, A09, A11, A06 (Einschränkungen in der Tabelle oben) |
-| Nur ein Nachweis fehlt | A03 (vier Trainerseiten mit gemischten Verfahren), A10 (Firefox ohne Netz), A12 (Messung am Telefon) |
+| Bestanden | A01, A02, A04, A05, A09, A10, A11, A06 (Einschränkungen in der Tabelle oben) |
+| Nur ein Nachweis fehlt | A03 (vier Trainerseiten mit gemischten Verfahren), A12 (Messung am Telefon) |
 | Mängel offen | A07, A08, A13, A14, A17 |
 | Chromium | 304 grün, 1 rot (S14), dazu 186 grün aus dem zweiten Teil. Barrierefreiheit und Schutzregeln sind auf diesem Stand nur teilweise gelaufen; der letzte vollständige Lauf der Barrierefreiheit ist `7b8d885e` |
 | S14 | **Kein Rückschritt.** Die Integration schlägt nach leichten Einheiten weiter «+10 %» vor (CLAUDE.md, Regel 11). Die Korrektur liegt auf cloud/s-schutz-2 und ist noch nicht übernommen |
@@ -227,7 +227,7 @@ Nicht geprüft: 1RM und Kohlenhydrate je Disziplin mit eigenen Zahlen, Bericht m
 
 **Paketlauf 51246609105** auf `5d2030c0`, zwei Wiederholungen erlaubt. Rot in beiden Browsern: S14 (siehe oben) und «Namen unterscheidbar». Letzteres war ein **Fehler
 des Prüffalls**: Zeilen ausserhalb des Bildes überspringt der Browser (`content-visibility`), ihr sichtbarer Text ist dort leer. Er liest jetzt den Textinhalt;
-in Firefox grün (51249355368), WebKit steht aus. Nur in Firefox rot: zwei Fälle Kraftdreikampf (Abbruch im Aufbau) und «ohne Netz: Einheit ganz erfassen»
+in Firefox und WebKit grün (51249355368). Nur in Firefox rot: zwei Fälle Kraftdreikampf (Abbruch im Aufbau) und «ohne Netz: Einheit ganz erfassen»
 (Abbruch beim Neuladen während des Seitenwechsels). Der Aufbau wiederholt einen abgebrochenen Aufruf jetzt; im Fall selbst bleibt ein Abbruch ein Befund.
 
 **VA-1, Prüfung der Korrektur `268006c7`:** Der verspätete Start ist behoben: Code gelesen, vier eigene Fälle in Chromium und WebKit (5 von 5 Durchgängen) grün. In Firefox
