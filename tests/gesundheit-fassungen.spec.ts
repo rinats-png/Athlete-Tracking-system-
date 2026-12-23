@@ -191,16 +191,20 @@ test('bricht der Lauf an irgendeiner Anfrage oder beim Speichern ab: beide Fassu
     }
 })
 
-test('Peak Week: auch hier bleiben beide Fassungen', async () => {
+test('Peak Week: auch ohne Einwilligung und Zusage bleiben beide Fassungen', async () => {
   const { a, b } = await pair()
-  const week = { id: 'w1', eventDate: '2027-03-01', note: 'Alt', createdAt: AT, updatedAt: AT } as unknown as StoredPeakWeek
-  // Ohne Prüfung des Schemas: hier zählt, dass die Liste ausserhalb der Einwilligungen mitgeht.
-  const { mergeHealth } = a.k
-  const mine = { ...a.athlete(ID)!, peakWeeks: [week] }
-  const theirs = { ...week, note: 'von B', updatedAt: SPAET }
-  expect(mergeHealth(mine, [{ entryId: 'peak:w1', deleted: false, data: theirs, wins: false }]).athlete.peakWeeks[0]).toMatchObject({ note: 'Alt' })
-  expect(mergeHealth(mine, [{ entryId: 'peak:w1', deleted: false, data: theirs, wins: true }]).athlete.peakWeeks[0]).toMatchObject({ note: 'von B' })
-  expect(b.k.readUnsent()).toEqual([])
+  const week = (note: string, updatedAt: string): StoredPeakWeek => ({ id: 'w1', name: '', eventDate: '2027-03-01', days: [], note, createdAt: AT, updatedAt })
+  const notiz = (g: Geraet, note: string, at: string) => g.edit(ID, () => ({ peakWeeks: [week(note, at)] }))
+  const hier = (g: Geraet) => g.athlete(ID)!.peakWeeks.map((w) => w.note)
+  notiz(a, 'Alt', AT)
+  await ok(a, b)
+  expect(hier(b)).toEqual(['Alt'])
+  notiz(a, 'von A', FRUEH)
+  notiz(b, 'von B', SPAET)
+  await ok(b, a, b)
+  expect([...hier(a), ...hier(b)]).toEqual(['von A', 'von A'])
+  const copy = await a.k.unsentData(a.k.readUnsent()[0].at)
+  expect(copy!.athletes.flatMap((x) => x.peakWeeks.map((w) => w.note))).toEqual(['von B'])
 })
 
 // --- Widerruf ------------------------------------------------------------------

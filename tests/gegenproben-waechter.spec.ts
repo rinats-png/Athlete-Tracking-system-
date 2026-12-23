@@ -56,23 +56,33 @@ test('I: ein unlesbares Dokument im Konto hält die Zeilen nicht auf', async () 
   expect(titelDort(server)).toContain('Gerade eben')
 })
 
-for (const antwort of ['mine', 'theirs'] as const) {
-  test(`J: Widerruf, während eine Frage offen ist, Antwort «${antwort}»: keine gesundheitsnahe Angabe kommt ins Konto zurück`, async () => {
-    const { server, a, b } = await paar(storeOf(person(ID, 'Ada', { diary: [tag(1, 'Alt')] } as never)))
-    trage(a, 4, 'von A')
-    trage(b, 5, 'von B')
-    expect((await a.sync()).ok).toBe(true)
-    await b.sync()
-    expect(b.conflicts.length, 'es ist gefragt').toBeGreaterThan(0)
-    server.consentOf(USER, false)
-    for (let i = 0; i < 3; i++) {
-      for (const g of [a, b]) await g.sync()
-      expect(JSON.stringify(server.series), 'nach dem Widerruf').not.toMatch(/"stress":[1-5]/)
-      if (i === 0) for (const c of b.conflicts) await b.decide(c, antwort)
-    }
-    expect(JSON.stringify(b.conflicts), 'auch keine offene Frage hält sie fest').not.toMatch(/"stress":[1-5]/)
-    expect(b.athlete(ID)!.diary[0].stress, 'auf dem eigenen Gerät bleibt sie').not.toBeNull()
-  })
+for (const [was, lage] of [
+  ['die Zeile steht noch dort', () => {}],
+  ['die Zeile ist dort schon geräumt', (s: KernServer) => void (s.series = s.series.filter((r) => r.kind !== 'diary'))],
+  ['die Zeile ist dort nicht mehr lesbar', (s: KernServer) => void s.stamp(Object.assign(s.series.find((r) => r.kind === 'diary')!, { payload: { id: 'd1', day: 'kein Tag' }, device_id: 'fremd' }))],
+] as [string, (s: KernServer) => void][]) {
+  for (const antwort of ['mine', 'theirs'] as const) {
+    test(`J: Widerruf, während eine Frage offen ist, ${was}, Antwort «${antwort}»: keine gesundheitsnahe Angabe kommt ins Konto zurück`, async () => {
+      const { server, a, b } = await paar(storeOf(person(ID, 'Ada', { diary: [tag(1, 'Alt')] } as never)))
+      trage(a, 4, 'von A')
+      trage(b, 5, 'von B')
+      expect((await a.sync()).ok).toBe(true)
+      await b.sync()
+      expect(b.conflicts.length, 'es ist gefragt').toBeGreaterThan(0)
+      lage(server)
+      server.consentOf(USER, false)
+      for (let i = 0; i < 3; i++) {
+        // B zuerst: seine Frage hält noch die Fassung fest, wie sie vor dem Widerruf im Konto stand.
+        for (const g of [b, a]) {
+          await g.sync()
+          expect(JSON.stringify(server.series), 'im Konto').not.toMatch(/"stress":[1-5]/)
+          expect(JSON.stringify(b.conflicts), 'in der offenen Frage').not.toMatch(/"stress":[1-5]/)
+        }
+        if (i === 0) for (const c of b.conflicts) await b.decide(c, antwort)
+      }
+      expect(b.athlete(ID)!.diary[0].stress, 'auf dem eigenen Gerät bleibt sie').not.toBeNull()
+    })
+  }
 }
 
 test('K: Person gelöscht, und im Konto steht ein Eintrag, den dieses Gerät nicht kennt: es wird gefragt', async () => {
