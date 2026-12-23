@@ -293,7 +293,8 @@ test.describe('Bestand', () => {
     for (const e of REFERENCES) {
       const kind = kindOfEntry(e)
       if (kind === 'norm') expect(e.orientationOnly, e.id).toBeFalsy()
-      if (kind !== 'orientation') expect(['percentiles', 'bands'], e.id).toContain(e.method)
+      // Ein modellierter Median allein (Griffkraft mit 5 Jahren) bleibt eine modellierte Referenz.
+      if (kind !== 'orientation') expect(kind === 'modelled' ? ['percentiles', 'bands', 'median'] : ['percentiles', 'bands'], e.id).toContain(e.method)
       if (e.fieldRanking && kind) expect(kind, e.id).toBe('empirical')
       if (kind === 'empirical' && e.orientationOnly) expect(e.fieldRanking, e.id).toBe(true)
     }

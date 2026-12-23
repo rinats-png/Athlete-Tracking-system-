@@ -104,6 +104,12 @@ test.describe('Bindung der Referenzbasis', () => {
     const dodds10 = BASIS_REFERENCES.find((e) => e.id === 'grip-dodds-male-10')!
     expect([dodds10.ageMin, dodds10.ageAnchor, dodds10.ageMax]).toEqual([10, 10, 10])
     expect(dodds10.percentileAnchors).toEqual([10, 25, 50, 75, 90])
+    // Mit 5 Jahren druckt die Quelle 7, 8 und 9 kg für P25, P50 und P75: gerundet zu grob für Bereiche.
+    for (const sex of ['male', 'female']) {
+      const mitFuenf = BASIS_REFERENCES.find((e) => e.id === `grip-dodds-${sex}-5`)!
+      expect(mitFuenf.method, sex).toBe('median')
+      expect(mitFuenf.values, sex).toBeUndefined()
+    }
   })
 
   test('die Namensnennung (CC BY) steht an jedem Basiseintrag', () => {

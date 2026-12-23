@@ -308,8 +308,9 @@ export interface WithdrawnReference {
  *   2026-12-23T15:30  Zusatzvarianten mit dem Ablauf der Quelle (Unterarmstütz, 10RM, 10/5-Sprungtest, 5-10-5, 2,4 km), TAAA-Test je
  *                     Intervall, Cooper-Test; Klimmzug: Gruppe als vorausgewählt benannt (docs/forschung/EINBAU.md).
  *                     T14:00 und T15:00 waren Zwischenstände auf einem Arbeitszweig und wurden nie ausgeliefert.
+ *   2026-12-23T16:00  Griffkraft mit 5 Jahren nur noch mit Median; Hinweis beim Wingate-Test berichtigt.
  */
-export const REFERENCE_VERSION = '2026-12-23T15:30'
+export const REFERENCE_VERSION = '2026-12-23T16:00'
 
 /** Die Standardreihe, wenn ein Eintrag keine eigene nennt. */
 export const P_ANCHORS = [10, 25, 50, 75, 90, 99] as const

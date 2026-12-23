@@ -108,6 +108,19 @@ const BEDINGUNG: ArchivedReference[] = [
   ...frueherAngebunden(['bjj_judogi'], 'mittelwert'),
 ].map((entry) => ({ from: '2026-12-22T23:30', until: '2026-12-23T13:30', entry }))
 
+/** Griffkraft mit 5 Jahren: seither nur der Median. Wingate: Der Hinweis nannte einen fliegenden Start, den die App nicht vorgibt. */
+const HINWEISE: ArchivedReference[] = [
+  // Mit 5 Jahren zählt die Quelle bis zu zwei Messungen je Kind; sicher ist die Hälfte (`referencesBase.ts`).
+  ...frueherAngebunden(['gb_bevoelkerung']).filter((entry) => entry.ageMin === 5).map((entry) => ({ ...entry, persons: Math.floor(entry.source.n! / 2) })),
+  ...frueherAngebunden(['wingate_fussball_jung', 'wingate_fussball_erw']).map((entry) => ({
+    ...entry,
+    protocolNote: {
+      de: entry.protocolNote!.de.replace('legt den Start nicht fest', 'startet fliegend'),
+      en: entry.protocolNote!.en.replace('does not specify the start', 'uses a flying start'),
+    },
+  })),
+].map((entry) => ({ from: '2026-12-22T23:30', until: '2026-12-23T16:00', entry }))
+
 /**
  * Frühere Fassungen von Referenzregeln, damit eine gespeicherte Einordnung mit
  * dem Stand nachrechenbar bleibt, nach dem sie entstanden ist.
@@ -128,6 +141,7 @@ export const ARCHIVED_REFERENCES: ArchivedReference[] = [
   ...ABLAUF,
   ...KLIMMZUG_NAME,
   ...BEDINGUNG,
+  ...HINWEISE,
   ...DODDS_FRUEHER.map(ohneHaltung),
   ...DODDS_FRUEHER.map((entry): ArchivedReference => ({ from: GRIFFKRAFT_HALTUNG, until: GRIFFKRAFT_BIS, entry })),
   ...frueherAngebunden(['international_bevoelkerung']).flatMap(tomkinson),

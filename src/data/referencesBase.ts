@@ -388,9 +388,19 @@ const nachId = <T extends { id?: string; basisId?: string }>(a: T, b: T) => {
   return x < y ? -1 : x > y ? 1 : 0
 }
 
+/**
+ * Dodds mit 5 Jahren: Die Quelle druckt ganze Kilogramm, P25, P50 und P75 liegen nur je 1 kg auseinander.
+ * Die Rundung ist so grob wie der Abstand der Bereiche; belegt bleibt der Median.
+ */
+function nurMedianMitFuenf(e: ReferenceEntry | null): ReferenceEntry | null {
+  if (!e?.id?.startsWith('grip-dodds-') || e.ageMin !== 5 || !('values' in e) || !e.values) return e
+  const { values, percentileAnchors, ...rest } = e
+  return { ...rest, method: 'median', median: values[percentileAnchors!.indexOf(50)] } as ReferenceEntry
+}
+
 /** Die angebundenen Einträge, unabhängig von der Reihenfolge in der Basis. */
 export function referencesFromBase(eintraege: readonly ReferenzEintrag[]): ReferenceEntry[] {
-  return eintraege.map((e) => alsReferenz(e)).filter((e): e is ReferenceEntry => e != null && shownOf(e) != null).sort(nachId)
+  return eintraege.map((e) => nurMedianMitFuenf(alsReferenz(e))).filter((e): e is ReferenceEntry => e != null && shownOf(e) != null).sort(nachId)
 }
 
 /** Dieselben Einträge mit einer früheren Bindung und ohne Prüfung der Gruppengrösse; nur für das Archiv. */

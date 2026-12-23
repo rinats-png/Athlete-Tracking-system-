@@ -417,6 +417,11 @@ auf dem Ergometer, 10RM, Marathon u. a.) stehen je Test in [TESTSTATUS.md](TESTS
 - **FMS:** Vergleichswerte für Frauen entfernt, beide Quellen nennen keine Altersspanne.
 - **Tomkinson:** Am Vergleich steht jetzt, dass die Einzelwerte simuliert sind.
 
+## Hinweise, 23.12. (aus der Quartilprüfung auf `cloud/s-quartile`)
+
+- **Griffkraft mit 5 Jahren (Dodds):** nur noch der Median. Die Quelle druckt ganze Kilogramm; P25, P50 und P75 liegen je 1 kg auseinander.
+- **Wingate:** Der Hinweis sagte, die App starte fliegend. Die Anleitung legt keinen Start fest; der Hinweis sagt das jetzt.
+
 ## Zusatzvarianten, 23.12. (Entscheide 17, 22 und 25 des Betreibers)
 
 Der Ablauf der Quelle ist je eine eigene Variante. Bestehende Varianten und Altdaten bleiben, wie sie sind, und werden nie umgeordnet. Jeder Wert steht in zwei getrennten Lesungen (`welle2/`, `blindlesung/varianten.csv`). Nirgends eine Stufe, eine Note oder ein Viertelwort.
