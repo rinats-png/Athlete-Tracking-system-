@@ -545,3 +545,14 @@ Steht die Einrichtung einmal, half im selben Browser weder Neuladen noch Schlies
 | MF-5 | gering | Dieselbe Ergebnisseite sagt weiter unten: «Ab der fünften lässt sich sagen, ob ein Unterschied mehr ist als deine übliche Schwankung» | wie MF-4 |
 
 Fünf eingebaute Fehler wurden rot (nur neue Messung geprüft, fehlende Angabe übergangen, Abweichung übergangen, ein Versuch genügt, Gerät nicht verglichen).
+
+### A25, Nachtrag 07:35 UTC: Paket geteilt
+
+Die bauende Sitzung hat den neuen Wert herausgenommen, weil die Freigabe des Betreibers fehlt (M9). Eigene Fälle jetzt auf `cloud/s-abnahme-messfehler-2` `ccf40d13`; sie laufen auf beiden Ständen.
+
+| Stand | Ergebnis |
+|---|---|
+| Regel allein, `cloud/b-messfehler-regel` `6e8cc14a` | **Nachweis fehlt: Firefox, WebKit** (Lauf 51275120092). Sonst erfüllt: 67 Fälle in Chromium wie erwartet, 12 übersprungen, weil der Wert fehlt. Selbst nachgerechnet statt abgeleitet: 161 Tests, 4899 Reihen, nur `burpee_test_3min` und `ift_30_15` verlieren ihr Urteil bei der 3. und 4. Messung, **kein Test bekommt eines**. Beide zeigen in 8 Sprachen bei 320 px «Noch offen» mit Grund, Burpees auch ohne Netz; der Speicher bleibt unverändert |
+| Neuer Wert, `cloud/b-messfehler-wert` `e39ef2c4` | **Nicht abnahmefähig.** Programm gleich wie `51bb8b28`; MF-1 bis MF-5 offen, Freigabe des Betreibers fehlt |
+
+M2 greift bei der Regel allein nicht: Kein Eintrag im Bestand kann gelten, also gibt es keine Angabe, deren Nachtragen helfen würde. Vor der Übernahme des Werts muss die Anzeige stehen. MF-2 (Prüferwechsel) betrifft die Regel, hat ohne den Wert aber keine Folge.
