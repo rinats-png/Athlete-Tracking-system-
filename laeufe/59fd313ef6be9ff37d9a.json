@@ -1,0 +1,12 @@
+{
+ "schluessel": "59fd313ef6be9ff37d9a",
+ "commit": "6449b0e0",
+ "baum": "9c4cacc34fd8edc3",
+ "projekt": "phone",
+ "tests": "sync-konflikte sync-merge sync-push sync-rueckkehr",
+ "umwelt": [],
+ "node": "v22.24.0",
+ "playwright": "1.62.1",
+ "status": "läuft",
+ "am": "2026-12-23T17:30Z"
+}
