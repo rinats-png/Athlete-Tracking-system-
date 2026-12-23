@@ -14,9 +14,12 @@ export function ExcludedNote({ results, comparable, className }: { results: Stor
   const left = results.filter((r) => r.testSlug === comparable[0].testSlug && r.score != null && !shown.has(r.id))
   const renewed = !isOutdatedProtocol(comparable[0])
   const outdated = renewed ? left.filter(isOutdatedProtocol).length : 0
-  if (left.length === 0) return null
+  // Nach heutiger Regel ohne Wert: nicht stillschweigend weglassen.
+  const dropped = results.filter((r) => r.testSlug === comparable[0].testSlug && r.score == null && 'formerly' in r).length
+  if (left.length === 0 && dropped === 0) return null
   return (
     <div className={className}>
+      {dropped > 0 && <p data-testid="history-dropped">{t('history.dropped', { count: dropped })}</p>}
       {outdated > 0 && <p data-testid="protocol-excluded">{t('protocol.excluded')}</p>}
       {left.length > outdated && <p data-testid="history-protocol">{t('historyHome.otherProtocol', { count: left.length - outdated })}</p>}
     </div>

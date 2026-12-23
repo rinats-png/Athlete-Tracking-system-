@@ -2738,7 +2738,7 @@
         "fitness": "Kondition",
         "fatigue": "Trötthet",
         "ramp": "Ändring 7 dagar",
-        "asOf": "Läge vid senaste passet {{date}}. Inget räknas längre fram.", "tooShort": "Formen visas efter 28 dagars historik (KYDONs egen gräns).", "gap_one": "{{count}} dag av de senaste 35 är oklar: därför finns inget formvärde, ingen ökning och ingen belastningskvot (enformighet kräver de senaste 7 dagarna). Vilodagar för du in i dagboken.", "gap_other": "{{count}} dagar av de senaste 35 är oklara: därför finns inget formvärde, ingen ökning och ingen belastningskvot (enformighet kräver de senaste 7 dagarna). Vilodagar för du in i dagboken.", "gapLink": "Till dagboken", "gapOld": "Äldre dagar utan uppgift påverkar fortfarande: beroende på vad som hände då skulle formordet bli ett annat. Därför visar KYDON inget.", "gapDiary_one": "Varav {{count}} med träning bara i dagboken: belastningen saknas här. Den räknas när passet har importerats som aktivitet.", "gapDiary_other": "Varav {{count}} med träning bara i dagboken: belastningen saknas här. Den räknas när passet har importerats som aktivitet.",
+        "asOf": "Läge vid senaste passet {{date}}. Inget räknas längre fram.", "tooShort": "Formen visas efter 28 dagars historik (KYDONs egen gräns).", "gap_one": "{{count}} dag av de senaste 35 är oklar: därför finns inget formvärde, ingen ökning och ingen belastningskvot (enformighet kräver de senaste 7 dagarna). Vilodagar för du in i dagboken.", "gap_other": "{{count}} dagar av de senaste 35 är oklara: därför finns inget formvärde, ingen ökning och ingen belastningskvot (enformighet kräver de senaste 7 dagarna). Vilodagar för du in i dagboken.", "gapLink": "Till dagboken", "gapOld": "Äldre dagar utan uppgift påverkar fortfarande: beroende på vad som hände då skulle resultatet bli ett annat. Därför visar KYDON varken siffror eller formord.", "gapDiary_one": "Varav {{count}} med träning bara i dagboken: belastningen saknas här. Den räknas när passet har importerats som aktivitet.", "gapDiary_other": "Varav {{count}} med träning bara i dagboken: belastningen saknas här. Den räknas när passet har importerats som aktivitet.",
         "note": "Form = kondition minus trötthet (Banister, 42 och 7 dagar). Belastning är tid gånger pulsandel i kvadrat. KYDON-regel, inte vetenskapligt prövad: KYDON har själv valt gränserna för orden. ”Utvilad” betyder bara mindre belastning än tidigare och är inget klartecken.",
         "estimated": "För {{n}} pass utan puls är belastningen uppskattad."
       },
@@ -2769,7 +2769,7 @@
       },
       "pred": {
         "title": "Loppprognos",
-        "sub": "Från din starkaste löptur: VDOT {{vdot}} ({{km}} km den {{date}})",
+        "sub": "Från ditt senaste tävlingslopp de senaste 150 dagarna, annars ditt starkaste lopp: VDOT {{vdot}} ({{km}} km den {{date}})",
         "half": "Halvmaraton",
         "marathon": "Maraton",
         "easy": "KYDON-regel, inte vetenskapligt prövad: lugnt betyder här inte snabbare än {{fast}} per km. Känns det inte lugnt, spring långsammare.",
@@ -2908,7 +2908,7 @@
     "insight": {
       "progress": {
         "title": "Framsteg",
-        "text": "Din starkaste löptur ger VDOT {{vdot}}; den är {{days}} dagar gammal."
+        "text": "Ditt senaste tävlingslopp de senaste 150 dagarna, annars ditt starkaste lopp, ger VDOT {{vdot}}; loppet är {{days}} dagar gammalt."
       },
       "risk": {
         "title": "Belastningskvot",
@@ -2917,7 +2917,7 @@
       },
       "race": {
         "title": "Halvmaraton",
-        "text": "Ett intervall från {{low}} till {{high}}, beräknat från dina starkaste lopp."
+        "text": "Ett spann från {{low}} till {{high}}, räknat från senaste tävlingsloppet de senaste 150 dagarna, annars det starkaste loppet."
       },
       "consistency": {
         "title": "Jämnhet",
@@ -7292,8 +7292,8 @@
   },
   "formulaText": {
     "race_station_change": {"formula": "Tiden för en station mot din egen median av tidigare simuleringar (utan de två senaste); «långsammare»/«snabbare» först från sex jämförbara simuleringar på olika dagar och bara när de två senaste avviker mer än din egen spridning och mer än 3 %", "note": "Den nedre gränsen på 3 %, minimiantalet sex och bekräftelsen med två simuleringar är denna apps egna fastställanden utan källa. 3 % gäller bara när din egen spridning är mindre. Ska ersättas av ett publicerat mätfel per station."},
-    "run_race_riegel": {"formula": "t2 = t1 · (d2 / d1)^k; k: män 1,07732, kvinnor 1,08283, män från 40 år 1,05352, utan angivet kön 1,06", "note": "Exponent per grupp från Riegels tabell; kvinnor från 40 år har ingen egen grupp (värdet för kvinnor), utan angivet kön den vanliga approximationen 1,06. Båda ändarna kommer från samma lopp: det senaste tävlingsloppet under de senaste 150 dagarna, annars det starkaste loppet. Tillsammans med VDOT-tiden ger det ett spann; någon chans i procent finns inte. På maraton hos motionärer ofta minst 10 minuter för snabbt (Vickers & Vertosick 2016).", "reference": "Riegel (1981), Athletic Records and Human Endurance, American Scientist 69(3), tabell 1 (återgiven hos Drake 2022, bioRxiv 10.1101/2022.08.31.506028)"},
-    "run_form_banister": {"formula": "Kondition: exponentiellt viktat medelvärde med faktor 1/42; trötthet: med 1/7; form = kondition − trötthet (båda vikterna 1); start: medelvärdet av de första 28 dagarna", "note": "Impuls–respons-modellen är publicerad. Denna version sätter båda vikterna till 1 och tidskonstanterna till praxiskonventionen 42/7 dagar i stället för att anpassa dem till varje idrottares prestationer — det är den förenklade formen från träningspraktiken, inte en individuellt bestämd modell. Hellard et al. (2006) fann även med anpassade modeller mycket vida konfidensintervall för parametrarna. Ordgränserna för formen (−25, −10, +5, +15) är fastställda av den här appen. Visas först från 28 dagars förlopp (egen gräns). Är en av de senaste 35 dagarna oklar visar appen varken form eller ökning. De 35 dagarna är appens eget val: med en tidskonstant på 42 dagar verkar en äldre lucka fortfarande med cirka 43 %.", "reference": "Banister et al. (1975), A systems model of training for athletic performance; begränsningar: Hellard et al. (2006), J Sports Sci 24(5):509–520"},
+    "run_race_riegel": {"formula": "t2 = t1 · (d2 / d1)^k; k: män 1,07732, kvinnor 1,08283, män från 40 år 1,05352, utan angivet kön 1,06", "note": "Exponent per grupp från Riegels tabell; kvinnor från 40 år har ingen egen grupp (värdet för kvinnor), utan angivet kön den vanliga approximationen 1,06. Båda ändarna kommer från samma lopp: det senaste tävlingsloppet under de senaste 150 dagarna, annars det starkaste loppet. De 150 dagarna är fastställda av den här appen. Tillsammans med VDOT-tiden ger det ett spann; någon chans i procent finns inte. På maraton hos motionärer ofta minst 10 minuter för snabbt (Vickers & Vertosick 2016).", "reference": "Riegel (1981), Athletic Records and Human Endurance, American Scientist 69(3), tabell 1 (återgiven hos Drake 2022, bioRxiv 10.1101/2022.08.31.506028)"},
+    "run_form_banister": {"formula": "Kondition: exponentiellt viktat medelvärde med faktor 1/42; trötthet: med 1/7; form = kondition − trötthet (båda vikterna 1); start: medelvärdet av de första 28 dagarna", "note": "Impuls–respons-modellen är publicerad. Denna version sätter båda vikterna till 1 och tidskonstanterna till praxiskonventionen 42/7 dagar i stället för att anpassa dem till varje idrottares prestationer — det är den förenklade formen från träningspraktiken, inte en individuellt bestämd modell. Hellard et al. (2006) fann även med anpassade modeller mycket vida konfidensintervall för parametrarna. Ordgränserna för formen (−25, −10, +5, +15) är fastställda av den här appen. Visas först från 28 dagars förlopp (egen gräns). Är en av de senaste 35 dagarna oklar visar appen varken form eller ökning. De 35 dagarna är appens eget val: med en tidskonstant på 42 dagar verkar en äldre lucka fortfarande med cirka 43 %. Kontrollberäkning (fastställd av den här appen): finns dagar utan uppgift räknas även med snittet av de kända dagarna; ger det en annan bedömning visas inga siffror.", "reference": "Banister et al. (1975), A systems model of training for athletic performance; begränsningar: Hellard et al. (2006), J Sports Sci 24(5):509–520"},
     "run_load": {"formula": "Timmar · pulsandel² · 100 med pulsandel = (medelpuls − vilopuls) / (tröskelpuls − vilopuls); utan puls timmar · faktor² · 100 (styrka 0,55, cykel 0,65, vandring 0,6, löpning 0,75, trail 0,8, övrigt 0,6)", "note": "Bygger på TRIMP-tanken (Banister 1991); den kvadrerade pulsandelen och faktorerna utan puls är fastställda av den här appen. Det anges hur många pass som uppskattats på detta sätt."},
     "run_threshold_hr": {"formula": "Medelpuls för den starkaste löpturen (högst VDOT) mellan 9,5 och 21,5 km; under 15 km gånger 0,98; zoner vid 85/90/95/100 % av detta", "note": "En uppskattning från en enda löptur, inte ett laktattröskeltest. Zonerna är andelar av detta värde, ingen individuell mätning. Endast löpturer från de senaste 365 dagarna (egen gräns)."},
     "run_pace_same_hr": {"formula": "Mediantempo per månad för de rena löpturerna i det 6-slagsband som har flest löpturer; första mot sista kvartalet av de tolv månaderna", "note": "Rena löpturer: 6–25 km, högst 12 höjdmeter per km, tempo högst 25 % från medianen, ingen tävling, inget kvalitetsnamn. Gränserna är fastställda av den här appen; väder och dagsform är inte borträknade."},
@@ -7372,7 +7372,7 @@
     },
     "run_vdot": {
       "formula": "VO2 = −4,60 + 0,182258·v + 0,000104·v² (v i m/min); andel = 0,8 + 0,1894393·e^(−0,012778·t) + 0,2989558·e^(−0,1932605·t); VDOT = VO2 / andel",
-      "note": "Aktuellt VDOT: bästa löppasset på minst 3 km de senaste 150 dagarna, med rörelsetid. Trail är undantaget. Värdet gäller för nivån i det pass det bygger på. Appens fastställanden: från 3 km, 150 dagar, även träningspass. Ett träningspass ger snarare ett för lågt värde, rörelsetid utan pauser snarare ett för högt. KYDON räknar värden över 90 som mätfel och tar inte med dem (egen gräns).",
+      "note": "Aktuellt VDOT: bästa löppasset på minst 3 km de senaste 150 dagarna, med rörelsetid. Trail är undantaget. Värdet gäller för nivån i det pass det bygger på. Appens fastställanden: från 3 km, 150 dagar, även träningspass. Ett träningspass ger snarare ett för lågt värde, rörelsetid utan pauser snarare ett för högt. KYDON räknar värden över 90 som mätfel och tar inte med dem (egen gräns). Det VDOT som visas kommer från senaste tävlingsloppet de senaste 150 dagarna, utan tävling från det starkaste loppet.",
       "reference": "Daniels & Gilbert (1979), Oxygen Power; Daniels (2014), Daniels' Running Formula; ekvationerna återgivna i: Drake, Finke & Ferguson (2022), bioRxiv, doi:10.1101/2022.08.31.506028"
     },
     "one_rm_kg": {

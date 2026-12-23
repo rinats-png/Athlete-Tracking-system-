@@ -371,16 +371,19 @@ export function weeklyVolume(acts: StoredActivity[], today: string, known: Reado
     rows.push({ start, km: 0, runs: 0, closed: i > 0, recorded: since != null && start >= since })
   }
   const idx = new Map(rows.map((r, i) => [r.start, i]))
+  // Ein Lauf ohne Strecke: der Umfang dieser Woche ist unbekannt.
+  const unmeasured = new Set<number>()
   for (const a of acts) {
     if (!isRunOrTrail(a)) continue
     const i = idx.get(weekStart(a.day))
     if (i != null) {
       rows[i].km += km(a)
       rows[i].runs += 1
+      if (a.distanceM == null) unmeasured.add(i)
     }
   }
-  for (const r of rows) {
-    const full = r.recorded && !(r.start === since && first !== since)
+  for (const [i, r] of rows.entries()) {
+    const full = r.recorded && !unmeasured.has(i) && !(r.start === since && first !== since)
     r.counted = full && (r.runs > 0 || Array.from({ length: 7 }, (_, d) => shiftDay(r.start, d)).every((d) => known.has(d)))
   }
   return rows
@@ -698,7 +701,7 @@ export interface RunMetrics {
   now: string
   /** Ungeklärte Tage in den letzten 35, bei kürzerem Verlauf seit der ersten Aktivität. Über 0: keine Form, keine Zunahme. */
   loadGap: number
-  /** Eine ältere Lücke macht das Formwort mehrdeutig. */
+  /** Eine ältere Lücke macht das Ergebnis mehrdeutig: keine Zahl, kein Wort, kein Befund. */
   formOld: boolean
   /** Davon Tage mit Training nur im Tagebuch. */
   loadGapDiary: number
@@ -710,7 +713,7 @@ export interface RunMetrics {
   zones: [number, number, number, number] | null
   series: DailySeries | null
   estimatedLoadCount: number
-  form: { value: number; word: FormWord | null; fitness: number; fatigue: number } | null
+  form: { value: number; word: FormWord; fitness: number; fatigue: number } | null
   ramp: number | null
   acuteChronic: number | null
   monotony: number | null
@@ -756,8 +759,9 @@ export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: numbe
   // Umfang: unmögliche Läufe zählen nicht; ab wann ein Sprung zählt, entscheiden volumeJump und derivedWeeklyGoal.
   const valid = weeklyVolume(acts.filter((a) => !isUnrealisticRun(a)), now, known)
 
-  // Ältere Lücken wirken nach: das Formwort gilt nur, wenn beide Rechnungen dasselbe sagen.
-  const filled = loads && loadGap === 0 && loads.days.some((d) => !known.has(d)) ? dailySeries(acts, { restHr, thresholdHr: thr?.hr ?? null }, end, known) : null
+  // Ältere Lücken wirken nach: Form und Zunahme gelten nur, wenn beide Rechnungen dasselbe sagen.
+  // Beide Rechnungen für denselben Tag, den der letzten Einheit.
+  const filled = series && loadGap === 0 && series.days.some((d) => !known.has(d)) ? dailySeries(acts, { restHr, thresholdHr: thr?.hr ?? null }, today, known) : null
   const formOld = !!(filled && series && formWord(filled.form[filled.form.length - 1]) !== formWord(series.form[series.form.length - 1]))
 
   return {
@@ -771,11 +775,11 @@ export function computeRunMetrics(acts: StoredActivity[], opts: { restHr?: numbe
     series,
     estimatedLoadCount: acts.filter((a) => activityLoad(a, { restHr, thresholdHr: thr?.hr ?? null }).estimated).length,
     // Unter 28 Tagen Verlauf ist der Startwert die Last selbst: keine Form (eigene Grenze).
-    form: series && series.days.length >= FORM_MIN_DAYS && loadGap === 0
-      ? { value: series.form[series.form.length - 1], word: formOld ? null : formWord(series.form[series.form.length - 1]), fitness: series.fitness[series.fitness.length - 1], fatigue: series.fatigue[series.fatigue.length - 1] }
+    form: series && series.days.length >= FORM_MIN_DAYS && loadGap === 0 && !formOld
+      ? { value: series.form[series.form.length - 1], word: formWord(series.form[series.form.length - 1]), fitness: series.fitness[series.fitness.length - 1], fatigue: series.fatigue[series.fatigue.length - 1] }
       : null,
     // Ein ungeklärter Tag als Ruhe gerechnet verschiebt Form und Zunahme; dann lieber kein Wert.
-    ramp: loads && loads.days.length >= FORM_MIN_DAYS && loadGap === 0 ? ramp(loads) : null,
+    ramp: loads && loads.days.length >= FORM_MIN_DAYS && loadGap === 0 && !formOld ? ramp(loads) : null,
     acuteChronic: loads && unknown(35) === 0 ? acuteChronic(loads) : null,
     loadGap,
     formOld,

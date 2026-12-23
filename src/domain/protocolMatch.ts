@@ -1,3 +1,4 @@
+import { unverifiable } from '@/domain/storedRules'
 import { brickPace } from '@/domain/entryHints'
 import { sameDevice } from '@/domain/reactionTime'
 import { PRESET_METHODS, PROTOCOL_VERSION } from '@/data/protocolV1'
@@ -127,8 +128,9 @@ export function distanceNotStated({ testSlug, values }: Pick<StoredResult, 'test
  * eine Pflichtvorgabe fehlt, oder die Gesamtzeit im Koppeltest kann keine sein.
  * Es bleibt sichtbar, ist aber weder Bestleistung noch Ausgangswert.
  */
-export function incomparableReason(result: Pick<StoredResult, 'testSlug' | 'values'>): 'quality.missingCondition' | 'quality.brickTotal' | null {
+export function incomparableReason(result: Pick<StoredResult, 'testSlug' | 'values'>): 'quality.missingCondition' | 'quality.brickTotal' | 'quality.unverifiable' | null {
   if (missingConditions(result).length > 0) return 'quality.missingCondition'
+  if (unverifiable(result)) return 'quality.unverifiable'
   const { durationSeconds, bikeMinutes, runDistanceM } = result.values ?? {}
   if (result.testSlug === 'brick_bike_run' && durationSeconds != null && brickPace(durationSeconds, bikeMinutes, runDistanceM) == null) return 'quality.brickTotal'
   return null

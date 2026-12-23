@@ -1,3 +1,4 @@
+import { droppedKeys } from '@/domain/storedRules'
 import { METRIC_UNITS } from '@/lib/resultView'
 import { resultCaveats } from '@/domain/resultCaveats'
 import { isApproachWatt, outdatedMetric } from '@/domain/metricContract'
@@ -139,6 +140,7 @@ export function ResultScreen() {
             {quality && quality.reasons.length > 0 && (
               <p className="mt-2 text-[12px] text-warning">
                 {t('result.dataQuality')}: {t(`quality.status.${quality.status}`)} — {quality.reasons.map((r) => t(r)).join(' ')}
+                {droppedKeys(result).length > 0 && ` ${t('quality.droppedValues', { list: droppedKeys(result).map((k) => t(`metrics.${k}`)).join(', ') })}`}
               </p>
             )}
             {hasUnsourcedScore(result.metrics) && (

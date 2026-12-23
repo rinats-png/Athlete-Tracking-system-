@@ -55,6 +55,9 @@ import { isOutdatedProtocol } from '@/domain/protocolRevision'
  * Der Bericht ist ausdrücklich kein Marketingdokument: er nennt seine
  * Lücken, die Belegstärke jeder Aussage und die Herkunft der Referenzwerte.
  */
+/** Gründe, die erklären, warum eine Zeile keinen oder keinen vergleichbaren Wert hat. */
+const WHY_NO_VALUE = new Set(['quality.noScore', 'quality.storedUnderOldRule', 'quality.unverifiable', 'quality.brickTotal', 'quality.missingCondition'])
+
 export function ReportScreen() {
   const { id } = useParams()
   const { t, i18n } = useTranslation()
@@ -399,7 +402,10 @@ export function ReportScreen() {
                     </span>
                     <RuleStatusNote result={result} context={ratingContextOf(data.profile)} />
                   </td>
-                  <td>{t(`quality.status.${quality.status}`)}</td>
+                  <td>
+                    {t(`quality.status.${quality.status}`)}
+                    {quality.reasons.filter((r) => WHY_NO_VALUE.has(r)).map((r) => <span key={r} className="block text-[11px] text-ink-muted">{t(r)}</span>)}
+                  </td>
                 </tr>
               )
             })}

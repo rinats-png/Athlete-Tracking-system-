@@ -36,8 +36,8 @@ test('ohne eingetragene Ruhetage warnt eine Verdopplung weiter', () => {
   expect(stand(wochen([20, 20, 20, 20, 20, 40]), 6).jump).toMatchObject({ pct: 100, weeks: 4 })
 })
 
-test('M1: wirkt eine lange Lücke noch auf das Formwort, gibt es keines', () => {
+test('M1: wirkt eine lange Lücke noch auf das Ergebnis, gibt es keines', () => {
   const block = (ab: number) => Array.from({ length: 35 }, (_, i) => run(tag(MO, ab + i), 10))
   const m = computeRunMetrics([...block(0), ...block(80)], { now: tag(MO, 114) })!
-  expect([m.loadGap, m.form!.word, m.formOld]).toEqual([0, null, true])
+  expect([m.loadGap, m.form, m.formOld]).toEqual([0, null, true])
 })

@@ -38,6 +38,29 @@ const RECHECKED: Record<string, string[]> = {
   critical_speed_run: ['critical_speed_m_s', 'd_prime_m', 'cs_see_m'],
   fv_profile_jump: ['f0_n_per_kg', 'v0_m_s', 'pmax_w_per_kg_fv'],
   cooper_12min: ['vo2max_ml_kg_min'],
+  // Erste 30 s grösser als die Summe: daraus standen früher 100 %.
+  punch_test_60s: ['fatigue_index_percent'],
+  kick_test_60s: ['fatigue_index_percent'],
+  punch_test_180s: ['fatigue_index_percent'],
+  uchi_komi_fitness_test: ['fatigue_index_percent'],
+  jjapt: ['fatigue_index_percent'],
+}
+
+const inputMissing = (test: NonNullable<ReturnType<typeof getTest>>, values: StoredResult['values']) => test.fields.some((field) => field.required && values[field.key] == null)
+
+/**
+ * Der Hauptwert ist nach einer geänderten Regel zu prüfen, aber eine
+ * Pflichteingabe fehlt: die Zahl bleibt sichtbar, zählt aber in keinem Vergleich.
+ */
+export function unverifiable({ testSlug, values }: Pick<StoredResult, 'testSlug' | 'values'>): boolean {
+  const test = getTest(testSlug)
+  return !!test && !!values && !!RECHECKED[testSlug]?.includes(test.primaryMetric) && inputMissing(test, values)
+}
+
+/** Kennzahlen, die die heutige Regel nicht mehr ergibt. */
+export function droppedKeys(result: object & { metrics: Record<string, number> }): string[] {
+  const formerly = 'formerly' in result ? (result.formerly as Formerly) : null
+  return formerly ? Object.keys(formerly.metrics).filter((key) => result.metrics[key] == null) : []
 }
 
 /** Ohne Abweichung dasselbe Objekt. */
@@ -47,7 +70,10 @@ export function underCurrentRules<T extends RuleSource>(result: T): T & { former
   // Seitenvergleiche: 0 gegen 0 ist keine gemessene Gleichheit.
   const keys = RECHECKED[result.testSlug] ?? (test.derivedMetrics.includes('asymmetryPercent') ? ['asymmetryPercent'] : [])
   if (!keys.some((key) => result.metrics[key] != null)) return result
-  if (test.fields.some((field) => field.required && result.values[field.key] == null)) return result
+  // Der Ermüdungsindex braucht nur Summe und erste 30 s; sonst zählt jede Pflichteingabe.
+  if (keys[0] === 'fatigue_index_percent' ? result.values.reps == null || result.values.repsFirst30 == null : inputMissing(test, result.values)) return result
+  // Ohne Gewicht lässt sich Pmax nicht nachrechnen.
+  if (result.testSlug === 'fv_profile_jump' && result.bodyWeightKg == null) return result
 
   const now = derivedAt(result, result.ageYears)
   const metrics = { ...result.metrics }
