@@ -7278,7 +7278,7 @@
       "unauthorized": "Sessionen er udløbet. Log ind igen, og prøv på ny.",
       "failed": "Sletningen mislykkedes. Din konto findes stadig. Prøv igen.",
       "billing": "Et abonnement kunne ikke afsluttes sikkert, så der blev ikke slettet noget. Din konto findes stadig. Prøv igen senere.",
-      "partial": "Kun delvist slettet: dine data på serveren er fjernet, men din loginkonto findes stadig. Slet en gang til. Synkroniseringen er slået fra på denne enhed.",
+      "partial": "Kun delvist slettet: dine data på serveren blev fjernet, din loginkonto findes stadig. Det, der er synkroniseret siden, ligger der igen. Slet en gang til.","partialSync":"Synkronisering er slået fra på denne enhed. Også på hver ny enhed skal du selv slå den til.",
       "team": "Du leder et team med andre medlemmer, så din konto kan ikke slettes sådan. Fjern først medlemmerne eller opløs teamet. Atleterne i teamets data slettes sammen med din konto.",
       "uncertain": "Sletningen mislykkedes. Det vides ikke, om et tidligere forsøg allerede har slettet data. Prøv igen. Synkroniseringen er slået fra på denne enhed; du kan slå den til igen i profilen.",
       "uncertainBilling": "Et abonnement kunne ikke opsiges sikkert. Det vides ikke, om et tidligere forsøg allerede har slettet data. Prøv igen senere. Synkroniseringen er slået fra på denne enhed; du kan slå den til igen i profilen."
@@ -7315,7 +7315,7 @@
       "expired": "Linket er udløbet eller allerede brugt. Bed om et nyt via »Glemt adgangskode?« på login-skærmen.",
       "samePassword": "Den nye adgangskode skal være forskellig fra den tidligere."
     },
-    "deleteUnclear": {
+    "syncAfterDelete":{"warning": "Der er påbegyndt en sletning af denne konto; dine data kan mangle på serveren. Slår du synkronisering til, uploades det, der ligger på denne enhed, igen. Intet fjernes fra enheden. Ville du slette alt, så lad den være slået fra.", "confirm": "Slå til og upload"},"deleteUnclear": {
       "body": "Appen ved ikke, om din konto allerede er slettet: serverens svar nåede ikke frem. Prøv igen, eller log ind på ny. Hvis ingen af delene virker længere, findes kontoen sandsynligvis ikke mere. Så kan du fjerne alt, der hører til den, fra denne enhed. Synkroniseringen er slået fra på denne enhed; du kan slå den til igen i profilen.",
       "wipe": "Fjern kontoens data fra enheden",
       "warning": "Det, der kun ligger på denne enhed, er derefter væk for altid. Findes kontoen alligevel endnu, bliver den bevaret, og du logges ud her."

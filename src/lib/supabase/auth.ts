@@ -171,7 +171,8 @@ export async function signIn(email: string, password: string): Promise<AuthOutco
     return { ok: false, user: null, reason }
   }
   noteSuccess()
-  accountExists(data.user?.id)
+  // Sich anmelden zu können heisst nicht, dass die Daten noch da sind: der Vermerk bleibt.
+  if (data.user) accountSeen(data.user.id)
   trackEvent('login')
   return { ok: true, user: asUser(data.user), reason: null }
 }
@@ -346,6 +347,16 @@ export async function deleteAccount(): Promise<DeleteAccountOutcome> {
       return { ok: false, reason: 'partial' }
     }
     if (!NOT_DELETED.has(said ?? '') && answer.status >= 500) return unsure()
+    // Vor jeder Meldung «nicht gelöscht»: hat ein früherer Versuch (auch von einem anderen Gerät) die Daten gelöscht?
+    if (said !== 'team_has_members') {
+      const { data: now } = await supabase.auth.getUser()
+      if (now?.user?.app_metadata?.data_deleted === true) {
+        if (user) notePartial(user)
+        setSyncEnabled(false)
+        return { ok: false, reason: 'partial' }
+      }
+      if (!now?.user) return unsure(said === 'billing_cancel_failed' ? 'uncertainBilling' : 'uncertain')
+    }
     // Ein Team mit Mitgliedern gibt es nach einer Löschung nicht mehr: diese Meldung behauptet nichts Falsches.
     if (open && said !== 'team_has_members') return unsure(said === 'billing_cancel_failed' ? 'uncertainBilling' : 'uncertain')
     if (!open) accountExists(user)

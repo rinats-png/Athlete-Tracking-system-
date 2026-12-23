@@ -7278,7 +7278,7 @@
       "unauthorized": "De sessie is verlopen. Meld u opnieuw aan en probeer het nogmaals.",
       "failed": "Verwijderen is mislukt. Je account bestaat nog. Probeer het opnieuw.",
       "billing": "Een abonnement kon niet betrouwbaar worden beëindigd, daarom is er niets verwijderd. Je account bestaat nog. Probeer het later opnieuw.",
-      "partial": "Slechts gedeeltelijk verwijderd: je gegevens op de server zijn gewist, je aanmeldaccount bestaat nog. Verwijder nog een keer. Synchroniseren staat op dit apparaat uit.",
+      "partial": "Slechts gedeeltelijk gewist: je gegevens op de server zijn verwijderd, je aanmeldaccount bestaat nog. Wat sindsdien is gesynchroniseerd, staat er weer. Wis nog een keer.","partialSync":"Synchroniseren staat uit op dit apparaat. Ook op elk nieuw apparaat moet je het zelf weer aanzetten.",
       "team": "Je leidt een team met andere leden, dus zo kan je account niet worden verwijderd. Verwijder eerst de leden of hef het team op. De atleten in de teamgegevens worden met je account verwijderd.",
       "uncertain": "Het verwijderen is mislukt. Het is niet bekend of een eerdere poging al gegevens heeft gewist. Probeer het opnieuw. Synchroniseren staat uit op dit apparaat; in je profiel kun je het weer aanzetten.",
       "uncertainBilling": "Een abonnement kon niet betrouwbaar worden beëindigd. Het is niet bekend of een eerdere poging al gegevens heeft gewist. Probeer het later opnieuw. Synchroniseren staat uit op dit apparaat; in je profiel kun je het weer aanzetten."
@@ -7315,7 +7315,7 @@
       "expired": "Deze link is verlopen of al gebruikt. Vraag via ‘Wachtwoord vergeten?’ op het inlogscherm een nieuwe aan.",
       "samePassword": "Het nieuwe wachtwoord moet verschillen van het vorige."
     },
-    "deleteUnclear": {
+    "syncAfterDelete":{"warning": "Voor dit account is een wisactie gestart; op de server kunnen je gegevens ontbreken. Zet je synchroniseren aan, dan wordt opnieuw geüpload wat op dit apparaat staat. Van het apparaat wordt niets verwijderd. Wilde je alles wissen, laat het dan uit.", "confirm": "Aanzetten en uploaden"},"deleteUnclear": {
       "body": "De app weet niet of je account al is verwijderd: het antwoord van de server kwam niet aan. Probeer het opnieuw of meld je opnieuw aan. Lukt geen van beide meer, dan bestaat het account waarschijnlijk niet meer. Dan kun je alles wat erbij hoort van dit apparaat verwijderen. Synchroniseren staat uit op dit apparaat; in je profiel kun je het weer aanzetten.",
       "wipe": "Gegevens van dit account van het apparaat verwijderen",
       "warning": "Wat alleen op dit apparaat staat, is daarna definitief weg. Bestaat het account toch nog, dan blijft het bestaan en word je hier afgemeld."
