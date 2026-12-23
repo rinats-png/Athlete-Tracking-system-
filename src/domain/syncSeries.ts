@@ -59,6 +59,8 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
   reread?: boolean
   /** Dieses Gerät hat keinen gemeinsamen Stand mehr: eine Marke hier kann noch unterwegs gewesen sein. */
   unsure?: boolean
+  /** Der letzte Lauf brach mittendrin ab: der gemeinsame Stand kann eine Zeile nicht kennen, die hier war. */
+  halfway?: boolean
 }): SeriesPlan {
   const nextBase: SeriesBase = { ...base }
   const pushes: SeriesPush[] = []
@@ -82,6 +84,9 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
       if (!known?.gone) marks.set(key, { area, id, at, n: (known?.n ?? 0) + 1, gone: true })
     }
     const now = new Date().toISOString()
+    // Von diesem Gerät geschrieben, die Antwort ging verloren, und seither hier gelöscht: die Löschung ist die jüngere
+    // Aussage. Ohne das käme der Eintrag still zurück, denn einen gemeinsamen Stand mit dieser Zeile gibt es nicht.
+    const recalled = (r: ReadRow) => r.own && !options.unsure && base[`${area}/${r.id}`] === undefined && marks.get(`${area}/${r.id}`)?.gone === true
 
     /*
      * Derselbe Eintrag unter zwei Kennungen: ein Tagebuchtag, den zwei Geräte
@@ -92,7 +97,7 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
     if (area === 'diary' || area === 'workouts') {
       // Aus einem Fremdprogramm übernommene Einheiten erkennt man am Inhalt: der Erfassungszeitpunkt ist der des Imports.
       const match = (e: Entry) => (area === 'diary' ? String(e.day) : e.origin ? signatureOf(e) : twinKey(e))
-      const arriving = new Map([...read.values()].filter((r) => r.value && !mine.has(r.id) && base[`${area}/${r.id}`] === undefined).map((r) => [match(r.value!), r]))
+      const arriving = new Map([...read.values()].filter((r) => r.value && !mine.has(r.id) && base[`${area}/${r.id}`] === undefined && !recalled(r)).map((r) => [match(r.value!), r]))
       if (arriving.size > 0) {
         for (const [id, entry] of mine) {
           if (area === 'workouts' && base[`${area}/${id}`] !== undefined) continue
@@ -192,10 +197,10 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
         continue
       }
       // Die Antwort auf das eigene Schreiben ging verloren: das ist der gemeinsame Stand.
-      if (row.own && before && row.value && !isOpen(shared) && !options.reread) shared = sharedOf(area, row.value)
+      if (row.value && ((row.own && before && !isOpen(shared) && !options.reread) || recalled(row))) shared = sharedOf(area, row.value)
       // Lebt die Zeile und kennt dieses Gerät sie nicht (mehr), gilt sie, nicht die alte Marke —
-      // ausser der gemeinsame Stand fehlt ganz: dann entscheidet ein Mensch.
-      const mm = row.value && !before && !options.unsure ? undefined : mark
+      // ausser der gemeinsame Stand fehlt oder ist unvollständig: dann entscheidet ein Mensch.
+      const mm = row.value && !before && !options.unsure && !options.halfway && !recalled(row) ? undefined : mark
       const tm = row.value ? undefined : tombstone(area, id, mark, shared)
       const v = decide(area, m, row.value ?? undefined, shared, mm, tm)
       const same = m && v.local && isShared(area, v.local, sharedOf(area, m))

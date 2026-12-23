@@ -26,6 +26,13 @@ export interface SyncState {
    * neue Abgleich liest ihn einmal, damit er nicht alles für fremd hält.
    */
   legacy: LegacyState | null
+  /**
+   * Ein Lauf hat etwas gespeichert oder gesendet und ist damit nicht fertig
+   * geworden. Dann kann hier oder im Konto stehen, wovon der gemeinsame Stand
+   * nichts weiss. Wird so ein Eintrag gelöscht, fragt der nächste Abgleich,
+   * statt ihn als neuen Eintrag eines anderen Geräts zurückzuholen.
+   */
+  halfway: boolean
 }
 
 export interface LegacyState {
@@ -40,7 +47,7 @@ export interface LegacyState {
   deletedEntries: { athlete_id: string; kind: 'diary' | 'workout' | 'decision' | 'meal'; entry_id: string; at: string }[]
 }
 
-export const EMPTY: SyncState = { lastSyncedAt: null, conflicts: [], pool: null, deleted: {}, legacy: null }
+export const EMPTY: SyncState = { lastSyncedAt: null, conflicts: [], pool: null, deleted: {}, legacy: null, halfway: false }
 
 const strings = (v: unknown): Record<string, string> =>
   typeof v === 'object' && v ? (Object.fromEntries(Object.entries(v).filter(([, x]) => typeof x === 'string')) as Record<string, string>) : {}
@@ -71,6 +78,7 @@ export function readSyncState(): SyncState {
       pool: text(parsed.pool),
       deleted: strings(parsed.deleted),
       legacy: legacyOf(parsed),
+      halfway: parsed.halfway === true,
     }
   } catch {
     return EMPTY
