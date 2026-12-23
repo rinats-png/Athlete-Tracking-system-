@@ -645,7 +645,7 @@ main { overflow-wrap: break-word; }
   background: var(--k-testbild-base);
   border-radius: var(--radius-hero);
   box-shadow: var(--elev-2);
-  min-height: 320px;
+  min-height: 215px;
 }
 .measure-hero__img {
   position: absolute;
@@ -680,16 +680,16 @@ main { overflow-wrap: break-word; }
    ist auf Schwarz angelegt: negativ multipliziert wird daraus Tannengrün. */
 .sport-hero {
   position: relative; isolation: isolate; overflow: hidden;
-  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 40px;
-  min-height: 320px; padding: 20px;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 16px;
+  min-height: 215px; padding: 18px;
   border-radius: var(--radius-hero); box-shadow: var(--elev-2);
   background: var(--k-sport-hero);
   color: #fff;
 }
 .sport-hero__img {
   position: absolute; z-index: -2; pointer-events: none;
-  top: 0; right: -22%; height: 100%; width: 100%; object-fit: cover; object-position: 50% 58%;
-  mix-blend-mode: screen; filter: brightness(1.25) contrast(1.08);
+  top: 0; right: -6%; height: 100%; width: 80%; object-fit: cover; object-position: 50% 45%;
+  mix-blend-mode: screen; filter: brightness(1.38) contrast(1.1);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%); mask-image: linear-gradient(90deg, transparent, #000 35%);
 }
 .sport-hero::before {
@@ -701,14 +701,14 @@ main { overflow-wrap: break-word; }
 .hero-copy { position: relative; align-self: stretch; }
 .hero-copy::before {
   content: ""; position: absolute; z-index: -1; pointer-events: none;
-  inset: -56px -20px -20px;
-  background: linear-gradient(rgb(10 36 27 / 0), rgb(10 36 27 / 0.68) 56px, rgb(10 36 27 / 0.86) 80%);
+  inset: -36px -18px -18px;
+  background: linear-gradient(rgb(10 36 27 / 0), rgb(10 36 27 / 0.68) 36px, rgb(10 36 27 / 0.84) 80%);
 }
 @media (min-width: 640px) {
-  .sport-hero { min-height: 380px; padding: 32px; }
+  .sport-hero { min-height: 300px; padding: 28px; }
   .sport-hero__img { width: 62%; right: 0; object-position: 50% 42%; }
   /* Breit: der Schleier endet hinter der Textspalte, das Motiv bleibt frei. */
-  .hero-copy::before { inset: -56px -32px -32px; -webkit-mask-image: linear-gradient(90deg, #000 560px, transparent 800px); mask-image: linear-gradient(90deg, #000 560px, transparent 800px); }
+  .hero-copy::before { inset: -36px -28px -28px; -webkit-mask-image: linear-gradient(90deg, #000 560px, transparent 800px); mask-image: linear-gradient(90deg, #000 560px, transparent 800px); }
 }
 @media (forced-colors: active) { .sport-hero { border: 1px solid CanvasText; } .sport-hero__img, .sport-hero::before, .hero-copy::before { display: none; } }
 

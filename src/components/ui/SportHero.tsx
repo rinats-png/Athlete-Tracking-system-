@@ -33,13 +33,13 @@ export function SportHero({ disciplineId, categoryId, chip, title, titleAs: Titl
       {art && <img src={art.dark} alt="" decoding="async" className="sport-hero__img" />}
       <p className="hero-chip">{chip}</p>
       <div className="hero-copy">
-        <div className="max-w-[19rem] sm:max-w-[26rem]">
+        <div className="sm:max-w-[26rem]">
           <Title className="text-[clamp(26px,7.4vw,32px)] leading-[1.08] font-bold tracking-[-0.035em] text-balance hyphens-auto [overflow-wrap:anywhere] lg:text-[40px]">{title}</Title>
           {sub && <p className="mt-1.5 text-[15px] leading-snug text-ink-secondary">{sub}</p>}
           {children}
         </div>
-        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1">
-          <Link to={to} data-testid={goTestId} className="k-action inline-flex min-h-[48px] max-w-full items-center gap-2.5 rounded-pill px-5 py-2 text-[15px] leading-tight font-bold">
+        <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
+          <Link to={to} data-testid={goTestId} className="k-action inline-flex min-h-[46px] max-w-full items-center gap-2.5 rounded-pill px-5 py-2 text-[15px] leading-tight font-bold">
             {go}
             <ArrowRight size={18} aria-hidden className="shrink-0" />
           </Link>

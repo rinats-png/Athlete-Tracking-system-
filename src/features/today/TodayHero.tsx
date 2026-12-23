@@ -31,7 +31,7 @@ export function MeasureHero({ chip, title, sub, to, go, image, testId, goTestId,
   titleAs?: 'h2' | 'p'
 }) {
   return (
-    <div data-testid={testId} className="measure-hero flex flex-col items-start justify-between gap-6 p-5 sm:p-8">
+    <div data-testid={testId} className="measure-hero flex flex-col items-start justify-between gap-4 p-[18px] sm:p-7">
       {image && <img src={image} alt="" decoding="async" className="measure-hero__img k-testbild" />}
       <p className="hero-chip">{chip}</p>
       <div className="hero-copy">
@@ -42,7 +42,7 @@ export function MeasureHero({ chip, title, sub, to, go, image, testId, goTestId,
         <Link
           to={to}
           data-testid={goTestId}
-          className="k-action mt-4 inline-flex min-h-12 max-w-full items-center gap-2.5 rounded-pill px-5 py-2 text-[15px] leading-tight font-bold"
+          className="k-action mt-3 inline-flex min-h-[46px] max-w-full items-center gap-2.5 rounded-pill px-5 py-2 text-[15px] leading-tight font-bold"
         >
           {go}
           <ArrowRight size={18} aria-hidden className="shrink-0" />

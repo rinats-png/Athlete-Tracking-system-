@@ -35,7 +35,7 @@ export function StartCard({ focus, nextSlug }: Props) {
   const testName = (slug: string) => pick(getTest(slug)?.name, locale) ?? slug
   const value = (testSlug: string, score: number) => formatResultValue({ testSlug, values: {}, score } as unknown as StoredResult, locale, units)
   // Ohne eigene Farbe: die Karte bestimmt die Schrift, die Fussnote tritt nur zurück.
-  const note = (text: ReactNode) => <p className="mt-2 max-w-[15rem] text-[12px] leading-snug opacity-80 sm:max-w-none">{text}</p>
+  const note = (text: ReactNode) => <p className="mt-1.5 text-[12px] leading-snug text-ink-secondary">{text}</p>
   const interval = (slug: string, days: number) => note(t(data.profile.reminderIntervalDays[slug] == null ? 'athleteToday.start.intervalDefault' : 'athleteToday.start.interval', { days }))
 
   let chip: string
@@ -77,8 +77,8 @@ export function StartCard({ focus, nextSlug }: Props) {
           <BigValue result={result} className="text-[52px]" />
           <ChevronRight size={20} aria-hidden />
         </Link>
-        <p className="max-w-[15rem] text-[15px] font-semibold sm:max-w-none">{testName(result.testSlug)}</p>
-        <p className="max-w-[15rem] text-[13px] opacity-80 sm:max-w-none">{formatDate(result.performedAt, locale)}{resultMark(result) ? ` · ${t(resultMark(result)!)}` : ''}</p>
+        <p className="text-[15px] font-semibold">{testName(result.testSlug)}</p>
+        <p className="text-[13px] text-ink-secondary">{formatDate(result.performedAt, locale)}{resultMark(result) ? ` · ${t(resultMark(result)!)}` : ''}</p>
         {note(next ? `${t('athleteToday.start.baseline.nextName', { name: testName(next) })}` : t('athleteToday.start.baseline.note'))}
         {due && interval(due.slug, due.intervalDays)}
       </>
@@ -113,7 +113,7 @@ export function StartCard({ focus, nextSlug }: Props) {
     children = (
       <>
         <BigValue result={result} className="mt-3 block text-[52px]" />
-        <p className="mt-1.5 text-[15px] opacity-80">{formatDate(result.performedAt, locale)}{resultMark(result) ? ` · ${t(resultMark(result)!)}` : ''}</p>
+        <p className="mt-1.5 text-[15px] text-ink-secondary">{formatDate(result.performedAt, locale)}{resultMark(result) ? ` · ${t(resultMark(result)!)}` : ''}</p>
       </>
     )
   }

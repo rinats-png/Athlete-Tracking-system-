@@ -50,13 +50,13 @@ export default function FirstVisit() {
           go={t('athleteToday.start.first.go')}
         >
           {first && (
-            <dl className="mt-3 max-w-[15rem] text-[14px] leading-snug sm:max-w-[22rem]" data-testid="first-step">
+            <dl className="mt-3 text-[14px] leading-snug sm:max-w-[22rem]" data-testid="first-step">
               <dt className="font-semibold">{t('athleteToday.start.first.step', { name: pick(first.test.name, locale) })}</dt>
-              {duration(first.slug, t) && <dd className="mt-1 opacity-80">{duration(first.slug, t)}</dd>}
-              <dd className="mt-0.5 opacity-80">{pick(first.test.equipment, locale)}</dd>
+              {duration(first.slug, t) && <dd className="mt-1 text-ink-secondary">{duration(first.slug, t)}</dd>}
+              <dd className="mt-0.5 text-ink-secondary">{pick(first.test.equipment, locale)}</dd>
             </dl>
           )}
-          <p className="mt-2 max-w-[15rem] text-[12px] leading-snug opacity-80 sm:max-w-none">{t('athleteToday.measure.first.sub')}</p>
+          <p className="mt-2 text-[12px] leading-snug text-ink-secondary">{t('athleteToday.measure.first.sub')}</p>
         </SportHero>
       </div>
 
