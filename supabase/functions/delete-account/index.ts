@@ -143,7 +143,15 @@ Deno.serve(async (req: Request) => {
     return json(req, { error: 'delete_failed' }, 500)
   }
 
-  const { error: authError } = await admin.auth.admin.deleteUser(userId)
+  // Der Anmeldedienst antwortet nicht immer beim ersten Mal. Und ein Fehler
+  // heisst nicht, dass es den Eintrag noch gibt: ein zweites Fenster kann
+  // schneller gewesen sein. Dann ist alles gelöscht und die Antwort «erledigt».
+  let authError: { message: string } | null = null
+  for (let attempt = 0; attempt < 3; attempt++) {
+    authError = (await admin.auth.admin.deleteUser(userId)).error
+    if (authError && (await admin.auth.admin.getUserById(userId)).error?.code === 'user_not_found') authError = null
+    if (!authError) break
+  }
   if (authError) {
     // Die Daten sind bereits weg. Das ist der sichere Halbzustand, aber der
     // Mensch kann sich noch anmelden — er muss erfahren, dass ein zweiter
