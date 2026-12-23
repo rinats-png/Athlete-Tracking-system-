@@ -60,12 +60,14 @@ for (const c of corrections) {
 const seedCorrections = JSON.parse(readFileSync(join(src, 'kydon_program_seed_korrekturen.json'), 'utf8')).corrections
 for (const c of seedCorrections) {
   // Ziel: eine Methodenregel (`rule_id`) oder ein Test des Katalogs (`test_id`,
-  // R12.15 M1). Für Tests sind nur die Messfehlerangaben änderbar.
+  // R12.15 M1) oder ein Plan (`plan_id`). Für Tests sind nur die
+  // Messfehlerangaben änderbar, für Pläne nur die Hinweise zu Konflikten.
   const isTest = c.test_id != null
-  const r = isTest ? seed.test_catalog.find((x) => x.test_id === c.test_id) : seed.method_rules.find((x) => x.rule_id === c.rule_id)
-  const id = isTest ? c.test_id : c.rule_id
-  if (!r) throw new Error(`Seed-Korrektur ${c.nr}: ${isTest ? 'Test' : 'Regel'} ${id} fehlt`)
-  const allowed = isTest ? ['typical_error', 'measurement_error_note'].includes(c.field) : !['rule_id', 'method_id', 'review_status'].includes(c.field)
+  const isPlan = c.plan_id != null
+  const r = isPlan ? seed.plans.find((x) => x.plan_id === c.plan_id) : isTest ? seed.test_catalog.find((x) => x.test_id === c.test_id) : seed.method_rules.find((x) => x.rule_id === c.rule_id)
+  const id = c.plan_id ?? c.test_id ?? c.rule_id
+  if (!r) throw new Error(`Seed-Korrektur ${c.nr}: ${isPlan ? 'Plan' : isTest ? 'Test' : 'Regel'} ${id} fehlt`)
+  const allowed = isPlan ? c.field === 'conflict_guard_notes' : isTest ? ['typical_error', 'measurement_error_note'].includes(c.field) : !['rule_id', 'method_id', 'review_status'].includes(c.field)
   if (!allowed || !(c.field in r)) throw new Error(`Seed-Korrektur ${c.nr}: Feld ${c.field} unzulässig`)
   if (JSON.stringify(r[c.field]) !== JSON.stringify(c.from)) throw new Error(`Seed-Korrektur ${c.nr} ${id}.${c.field}: alter Wert passt nicht`)
   r[c.field] = c.to

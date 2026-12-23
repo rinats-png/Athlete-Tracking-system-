@@ -886,6 +886,776 @@
       "replace": "; [Critical Appraisal, PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC12363431/)",
       "with": "",
       "reason": "R12.15: Die verlinkte Arbeit (Quintana-Cepedal et al. 2025, Scand J Med Sci Sports, PMID 40827942) ist in PubMed als zurückgezogen markiert. Der Link entfällt; ob die Einschränkung stehen bleibt und welche Quelle sie trägt, entscheidet die Abnahme."
+    },
+    {
+      "exercise_id": "EX_BW_037_DIPS",
+      "field": "execution",
+      "replace": "zu tiefe Position bei Schulterproblemen, Schwung",
+      "with": "zu tiefe Position, Schwung",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_BW_038_INVERTED_ROW_AUSTRALIAN_PULL",
+      "field": "sports",
+      "replace": "Breitensport/Reha-Einstieg",
+      "with": "Breitensport",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_BW_038_INVERTED_ROW_AUSTRALIAN_PULL",
+      "field": "transfer",
+      "replace": " und skaliert vom Rehabilitations- bis zum Leistungsniveau über die Körperneigung",
+      "with": " und lässt sich über die Körperneigung leichter oder schwerer machen",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_BW_042_NORDIC_HAMSTRING_CURL",
+      "field": "abilities",
+      "replace": "Exzentrische Hamstring-Maximalkraft, Verletzungsprävention (Faserlängen-Adaptation), Sprint-spezifische Robustheit",
+      "with": "Exzentrische Hamstring-Maximalkraft",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_BW_042_NORDIC_HAMSTRING_CURL",
+      "field": "sports",
+      "replace": "Rugby – Hamstring-Hochrisiko",
+      "with": "Rugby",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_BW_042_NORDIC_HAMSTRING_CURL",
+      "field": "transfer",
+      "from": "Die evidenzstärkste Einzelübung zur Hamstring-Verletzungsprävention: Metaanalysen zeigen ca. 49–51 % Risikoreduktion bei Programmen mit Nordic Curls ([Al Attar et al., Sports Med](https://doi.org/10.1007/s40279-016-0638-2), [van Dyk et al., Br J Sports Med](https://doi.org/10.1136/bjsports-2018-100045)). Der Mechanismus: exzentrische Belastung verlängert die Muskelfaszikel und erhöht die Kraft bei langen Muskellängen – genau der Abschnitt, in dem Sprintverletzungen in der späten Schwungphase entstehen; bereits ~48 Wiederholungen/Woche erhalten den Effekt ([Nunes et al., Healthcare](https://doi.org/10.3390/healthcare12151462)).",
+      "to": "Die Übung trainiert die Hamstrings stark exzentrisch. Exzentrisch arbeiten sie auch in der späten Schwungphase des Sprints.",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_BW_046_EINBEINIGE_BECKENHEBUNG",
+      "field": "sports",
+      "replace": "Leichtathletik, Reha (Läuferknie/ITBS-Prävention), Skisport",
+      "with": "Leichtathletik, Skisport",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_BW_046_EINBEINIGE_BECKENHEBUNG",
+      "field": "transfer",
+      "replace": "Schwache Beckenkontrolle in der Stützphase ist mit Laufverletzungen assoziiert; die Übung ist das Basis-Assessment und der Einstieg",
+      "with": "Die Übung ist der Einstieg",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_BW_049_SEITSTUTZ",
+      "field": "sports",
+      "replace": "praktisch alle Sportarten (Präventionsbaustein)",
+      "with": "praktisch alle Sportarten",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_BW_050_BEAR_CRAWL",
+      "field": "sports",
+      "replace": "Kinder-/Nachwuchstraining, Reha (Gang-Muster)",
+      "with": "Kinder-/Nachwuchstraining",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_BW_051_SUPERMAN_RUCKENSTRECKEN_HALT",
+      "field": "transfer",
+      "replace": "Isometrische Rückenstrecken-Kapazität (Sørensen-Test-Niveau) korreliert invers mit LWS-Beschwerderaten; als bodennahe, lastfreie Übung ist sie überall einbaubar und dosierbar.",
+      "with": "Als bodennahe Übung ohne Zusatzlast ist der Superman überall einbaubar und dosierbar.",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_COND_119_RUDERERGOMETER",
+      "field": "transfer",
+      "replace": "ein gelenkschonendes (nicht-impaktives) Ausdauer-/Interval-Tool",
+      "with": "ein Ausdauer-/Interval-Tool ohne Aufprall",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_COND_120_SKIERG",
+      "field": "transfer",
+      "replace": "einen gelenkschonenden Ausdauerreiz",
+      "with": "einen aufprallfreien Ausdauerreiz",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_COND_124_SANDBAG_CARRY_SANDBAG_TO_SHO",
+      "field": "transfer",
+      "replace": "Load-Carriage-Evidenz betont spezifisches Training unter Last für taktische Leistung und Verletzungsresilienz",
+      "with": "Load-Carriage-Evidenz betont spezifisches Training unter Last für taktische Leistung",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_COND_125_SLED_DRAG_RUCKWARTS_SCHLITTE",
+      "field": "sports",
+      "replace": "Skisport, Reha (Knie – rückwärts schonend)",
+      "with": "Skisport",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_COND_128_ISOMETRISCHER_MID_THIGH_PULL",
+      "field": "abilities",
+      "replace": "gelenkschonende Maximalkraft (kein Verschleiß durch Bewegung)",
+      "with": "Maximalkraft ohne Bewegungsweg",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_CORE_108_AB_WHEEL_ROLLOUT",
+      "field": "execution",
+      "replace": "LWS kippt in Extension (der klassische Rollout-Fehler → Rückenschmerz)",
+      "with": "LWS kippt in Extension (der klassische Rollout-Fehler)",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_CORE_110_DEAD_BUG",
+      "field": "abilities",
+      "replace": "LWS-Schonendes Core-Training",
+      "with": "Core-Training in Rückenlage",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_CORE_110_DEAD_BUG",
+      "field": "sports",
+      "replace": "Reha/Breitensport (LWS-sicher)",
+      "with": "Breitensport",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_CORE_110_DEAD_BUG",
+      "field": "transfer",
+      "replace": "Im Gegensatz zu Sit-ups bleibt die Wirbelsäule in sicherer Position, während die Bauchwand gegen die Hebel der Gliedmaßen arbeitet – die funktionellste und sicherste Anti-Extensions-Form für Anfänger und LWS-sensible Athleten.",
+      "with": "Im Gegensatz zu Sit-ups bleibt die Wirbelsäule in ihrer Position, während die Bauchwand gegen die Hebel der Gliedmaßen arbeitet – eine Anti-Extensions-Form, die sich für den Einstieg eignet.",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_CORE_111_BIRD_DOG",
+      "field": "abilities",
+      "replace": "LWS-Gesundheit (McGill Big 3-Komponente)",
+      "with": "McGill-Big-3-Komponente",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_CORE_111_BIRD_DOG",
+      "field": "sports",
+      "replace": "Kampfsport, Reha (LWS!), Breitensport",
+      "with": "Kampfsport, Breitensport",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_CORE_111_BIRD_DOG",
+      "field": "transfer",
+      "replace": "Bird Dog ist eine der drei McGill-„Big 3“-Übungen zur LWS-Stabilisation: Sie trainiert die kontralaterale Rumpf-Hüft-Kopplung bei minimaler spinaler Belastung – die evidenzbasierte Basis des rückenschonenden Core-Trainings. Die Multifidus-Aktivierung im diagonalen Muster unterstützt die segmentale Wirbelsäulenkontrolle, die bei allen einseitigen Sportbelastungen (Laufen, Werfen, Rudern) erforderlich ist.",
+      "with": "Bird Dog ist eine der drei McGill-„Big 3“-Übungen: Sie trainiert die kontralaterale Rumpf-Hüft-Kopplung ohne Zusatzlast. Das diagonale Muster kommt auch beim Laufen und Werfen vor.",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_CORE_112_COPENHAGEN_ADDUKTION",
+      "field": "abilities",
+      "replace": "Leisten-Verletzungsprävention, laterale",
+      "with": "laterale",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_CORE_112_COPENHAGEN_ADDUKTION",
+      "field": "sports",
+      "replace": "Fußball (Leisten-Prävention!)",
+      "with": "Fußball",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_CORE_112_COPENHAGEN_ADDUKTION",
+      "field": "transfer",
+      "from": "Die Copenhagen-Übung wurde im Fußball populär: Eine Cluster-RCT zeigte 41 % weniger Leistenprobleme ([Harøy et al., Br J Sports Med](https://doi.org/10.1136/bjsports-2017-098937)) – allerdings ist die Studienqualität kritisch zu bewerten (sehr niedrige GRADE-Evidenz, konfundierte Ergebnisse). Unstrittig bleibt: Sie ist die höchst-intensivste Adduktoren-Übung mit exzentrischer Betonung, und starke Adduktoren sind plausibel mit reduziertem Leisten-Risiko verknüpft – Dosis langsam aufbauen.",
+      "to": "Die Copenhagen-Übung wurde im Fußball populär. Sie belastet die Adduktoren hoch und mit exzentrischer Betonung – Dosis langsam aufbauen.",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_CORE_117_HANGING_KNEE_RAISE_TOES_TO_B",
+      "field": "transfer",
+      "replace": "Griffausdauer und Schultergesundheit",
+      "with": "die Griffausdauer",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_CORE_118_RUSSIAN_TWIST_MIT_MEDIZINBAL",
+      "field": "execution",
+      "replace": "eingerundete LWS unter Last (Bandscheiben-Rotationsrisiko)",
+      "with": "eingerundete LWS unter Last",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_KB_081_TURKISH_GET_UP",
+      "field": "sports",
+      "replace": "Schwimmen (Schulterrobustheit), Breitensport/Reha",
+      "with": "Schwimmen, Breitensport",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_KB_081_TURKISH_GET_UP",
+      "field": "transfer",
+      "replace": "für alle anderen ein Diagnose- und Korrektur-Tool für Asymmetrien und Schulter-/Hüftdefizite",
+      "with": "für alle anderen zeigt er im Seitenvergleich, welche Seite schwerer fällt",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_KB_085_FARMERS_WALK",
+      "field": "transfer",
+      "replace": "zur Leistungssteigerung und Verletzungsprävention im Tactical-Bereich",
+      "with": "zur Leistungssteigerung im Tactical-Bereich",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_KB_086_EINBEINIGE_RUMANISCHE_KETTLE",
+      "field": "sports",
+      "replace": "Radsport (Ergänzung), Reha-adjazent",
+      "with": "Radsport (Ergänzung)",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_KB_086_EINBEINIGE_RUMANISCHE_KETTLE",
+      "field": "transfer",
+      "replace": "und ist zugleich ein Balance-Assessment (Seitenvergleich) für läuferische Verletzungsprävention",
+      "with": "und zeigt zugleich die Balance im Seitenvergleich",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_MOB_099_90_90_HIP_SWITCH",
+      "field": "abilities",
+      "replace": "aktive Gelenkkontrolle (CARs-artig), Leisten-/Hüftgesundheit",
+      "with": "aktive Gelenkkontrolle (CARs-artig)",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_MOB_099_90_90_HIP_SWITCH",
+      "field": "transfer",
+      "replace": "Die Hüftrotation (besonders Innenrotation) ist die am häufigsten eingeschränkte und am seltensten trainierte Gelenkfunktion – mit direktem Bezug zu Leistenbeschwerden und FAI-Symptomatik. Der 90/90-Wechsel",
+      "with": "Der 90/90-Wechsel übt die Hüftrotation, besonders die Innenrotation. Er",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_MOB_100_SPRUNGGELENK_DORSALFLEXIONS_",
+      "field": "execution",
+      "replace": "zu aggressive Dehnung mit Schmerz vorn im Gelenk (Impingement-Verdacht)",
+      "with": "zu aggressive Dehnung mit Schmerz vorn im Gelenk",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_MOB_100_SPRUNGGELENK_DORSALFLEXIONS_",
+      "field": "abilities",
+      "replace": "Squat-/Landungs-Qualität-Basis, Verletzungsprävention",
+      "with": "Squat-/Landungs-Qualität-Basis",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_MOB_100_SPRUNGGELENK_DORSALFLEXIONS_",
+      "field": "transfer",
+      "replace": "in Squats und Landungen – drei verletzungsassoziierte Muster",
+      "with": "in Squats und Landungen",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_MOB_101_OPEN_BOOK",
+      "field": "transfer",
+      "replace": "bei BWS-Steifigkeit kompensiert die LWS (die nur ~13° Rotation hat), ein etablierter Mechanismus für Rückenbeschwerden bei Rotationssportlern",
+      "with": "bei BWS-Steifigkeit kompensiert die LWS (die nur ~13° Rotation hat)",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_MOB_102_COUCH_STRETCH",
+      "field": "transfer",
+      "replace": "verbunden mit anteriorer Beckenkippung, LWS-Überlastung und limitierter Hüftstreckung",
+      "with": "verbunden mit anteriorer Beckenkippung und limitierter Hüftstreckung",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_MOB_103_PIGEON_POSE_FIGURE_4",
+      "field": "execution",
+      "replace": "Alternative (rückenschonender): Figure-4",
+      "with": "Alternative: Figure-4",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_MOB_103_PIGEON_POSE_FIGURE_4",
+      "field": "execution",
+      "replace": "Knie-Schmerz ignorieren (Meniskus-Rotation), einseitiges Hüft-Hochziehen, zu aggressives Vorkippen bei Bandscheiben-Problematik",
+      "with": "Knie-Schmerz ignorieren, einseitiges Hüft-Hochziehen, zu aggressives Vorkippen",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_MOB_103_PIGEON_POSE_FIGURE_4",
+      "field": "sports",
+      "replace": "Rudern, Reha-adjazent (Piriformis-Beschwerden), Breitensport",
+      "with": "Rudern, Breitensport",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_OLY_075_OVERHEAD_SQUAT",
+      "field": "transfer",
+      "replace": "für andere Sportarten das wirksamste diagnostische Werkzeug für Overhead-Haltungsschwächen – und dessen Korrektur",
+      "with": "für andere Sportarten zeigt sie, wie gut die Überkopf-Haltung unter Last gelingt",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_OLY_077_MUSCLE_SNATCH",
+      "field": "transfer",
+      "replace": "eine technisch-mittelschwere Übung mit hohem Schulter-Robustheits-Nutzen",
+      "with": "eine technisch mittelschwere Übung",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_PLYO_052_BOX_JUMP",
+      "field": "execution",
+      "replace": "(nicht springen – Achillessehnen-Schonung)",
+      "with": "(nicht springen)",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_PLYO_052_BOX_JUMP",
+      "field": "abilities",
+      "replace": "Landetechnik (Prävention)",
+      "with": "Landetechnik",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_PLYO_052_BOX_JUMP",
+      "field": "transfer",
+      "replace": "Die Landekomponente schult zudem die Knievalgus-Kontrolle als VKB-Prävention.",
+      "with": "Die Landekomponente schult zudem die Knievalgus-Kontrolle.",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_PLYO_055_WEITSPRUNG_AUS_DEM_STAND",
+      "field": "transfer",
+      "replace": "die Landefähigkeit nach vorn schult die negative Beschleunigung (Abbremsen), eine verletzungsrelevante Qualität im Teamsport",
+      "with": "die Landung nach vorn schult das Abbremsen",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_PLYO_058_EINBEINIGER_HOP_HOP_SERIE",
+      "field": "execution",
+      "replace": "Valgus-Kollaps der Landung, Beckenabfall, zu frühe Distanzsteigerung nach Verletzung",
+      "with": "Valgus-Kollaps bei der Landung, Beckenabfall, zu frühe Distanzsteigerung",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_PLYO_058_EINBEINIGER_HOP_HOP_SERIE",
+      "field": "abilities",
+      "replace": "Beinachsen-Kontrolle, Return-to-Sport-Kriterium, Asymmetrie-Abbau",
+      "with": "Beinachsen-Kontrolle",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_PLYO_058_EINBEINIGER_HOP_HOP_SERIE",
+      "field": "sports",
+      "replace": "Kampfsport, Reha nach VKB-/Sprunggelenkverletzung",
+      "with": "Kampfsport",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_PLYO_058_EINBEINIGER_HOP_HOP_SERIE",
+      "field": "transfer",
+      "from": "Einbein-Hops sind der Standard-Return-to-Sport-Test nach Knieverletzung und zugleich das präziseste Training unilateraler Reaktivkraft: Sportartspezifische Aktionen (Einbeinabdruck Weitsprung, Schneidbewegung, Einbeinlandung nach Kopfbällen) laufen asymmetrisch einbeinig ab. Seitliche Defizite in Hop-Distanz/Landekontrolle gelten als prognostisch für Re-Injury-Raten; die Übung misst und korrigiert sie simultan.",
+      "to": "Einbein-Hops trainieren die unilaterale Reaktivkraft: Sportartspezifische Aktionen (Einbeinabdruck Weitsprung, Schneidbewegung, Einbeinlandung nach Kopfbällen) laufen asymmetrisch einbeinig ab. Die Hop-Distanz lässt sich im Seitenvergleich ablesen.",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_PLYO_060_SEITLICHE_BOUNDS",
+      "field": "transfer",
+      "replace": "Die meisten Richtungswechsel und Verletzungsmechanismen passieren in der Frontalebene",
+      "with": "Viele Richtungswechsel passieren in der Frontalebene",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_PLYO_060_SEITLICHE_BOUNDS",
+      "field": "transfer",
+      "replace": "die entscheidende Kraftkomponente von Schneidbewegungen und deren VKB-/Sprunggelenk-Protektion",
+      "with": "eine Kraftkomponente von Schneidbewegungen",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_PLYO_065_DROP_LANDING_LANDUNGSTRAININ",
+      "field": "abilities",
+      "replace": "Bewegungsqualität (Motor Control), Verletzungsprävention (VKB, Sprunggelenk)",
+      "with": "Bewegungsqualität (Motor Control)",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_PLYO_065_DROP_LANDING_LANDUNGSTRAININ",
+      "field": "sports",
+      "replace": "Skisport, Reha/Return-to-Sport, Kampfsport",
+      "with": "Skisport, Kampfsport",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_PLYO_065_DROP_LANDING_LANDUNGSTRAININ",
+      "field": "transfer",
+      "from": "Die meisten nichtkontaktbedingten VKB-Verletzungen entstehen bei Landungen und Abbremsungen mit Knievalgus und geringer Dämpfung. Gezieltes Landungstraining („stick the landing“) mit Feedback verändert die neuromuskuläre Landestrategie messbar und ist Kernbestandteil evidenzbasierter Präventionsprogramme. Es ist die Pflicht-Grundlage, bevor hochintensive Plyometrie (Depth Jumps) folgt.",
+      "to": "Gezieltes Landungstraining („stick the landing“) mit Feedback übt, Landungen und Abbremsungen gedämpft und mit stabiler Beinachse aufzunehmen. Es ist die Pflicht-Grundlage, bevor hochintensive Plyometrie (Depth Jumps) folgt.",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_SPD_087_MAXIMAL_SPRINTS",
+      "field": "abilities",
+      "replace": "Hamstring-Robustheit (hochspezifisch)",
+      "with": "Hamstring-Kraft bei hoher Geschwindigkeit",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_SPD_088_BERGSPRINTS",
+      "field": "abilities",
+      "replace": "Sprint-spezifische Kraft (reduzierter Verletzungs-Impact)",
+      "with": "Sprint-spezifische Kraft",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_SPD_088_BERGSPRINTS",
+      "field": "transfer",
+      "replace": "bei gleichzeitig reduzierter Aufprallbelastung und eingeschränkter Beinüberstreckung (Hamstring-schonend) – das macht sie zur sichersten Sprintkraft-Form für läuferisch orientierte Ausdauerathleten",
+      "with": "bei gleichzeitig reduzierter Aufprallbelastung und eingeschränkter Beinüberstreckung",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_SPD_088_BERGSPRINTS",
+      "field": "transfer",
+      "replace": "liefern sie die Schnellkraft-Komponente ohne das Verletzungsrisiko flacher Maximalsprints",
+      "with": "liefern sie eine Schnellkraft-Komponente",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_SPD_089_SLED_PUSH_PROWLER_PUSH",
+      "field": "transfer",
+      "replace": "ohne exzentrische Landebelastung (gelenkschonend, DOMS-arm)",
+      "with": "ohne exzentrische Landebelastung (DOMS-arm)",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_SPD_090_5_10_5_SHUTTLE_RUN",
+      "field": "transfer",
+      "replace": "die leistungs- und verletzungsentscheidend ist: COD-Training",
+      "with": "die für die Leistung zählt: COD-Training",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_SPD_094_ABBREMS_DRILL",
+      "field": "abilities",
+      "replace": "Exzentrische Abbremskraft (verletzungskritisch!)",
+      "with": "Exzentrische Abbremskraft",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_SPD_094_ABBREMS_DRILL",
+      "field": "sports",
+      "replace": "Basketball – Verletzungsprävention",
+      "with": "Basketball",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_SPD_094_ABBREMS_DRILL",
+      "field": "transfer",
+      "replace": "Abbremsen erzeugt die höchsten exzentrischen Knie-Extensor-Momente im Sport (5–7× Körpergewicht) – und ist der Moment der meisten nichtkontaktbedingten Knieverletzungen",
+      "with": "Abbremsen belastet die Kniestrecker stark exzentrisch",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_SPD_094_ABBREMS_DRILL",
+      "field": "transfer",
+      "replace": "lehrt schonende Strategien (kleine Schritte, tiefer Schwerpunkt); es ist die direkteste Intervention gegen den Mechanismus, nicht nur das Risiko",
+      "with": "lehrt dosierte Strategien (kleine Schritte, tiefer Schwerpunkt)",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_SPD_095_SEITWARTS_SHUFFLE_CROSSOVER_",
+      "field": "transfer",
+      "replace": "die Abduktoren-/Adduktoren-Interaktion der Frontalebene – die Muskelgruppen, deren Dysbalance zu Leisten- und Knieproblemen führt",
+      "with": "die Abduktoren-/Adduktoren-Interaktion der Frontalebene",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_018_KURZHANTEL_BANKDRUCKEN",
+      "field": "transfer",
+      "replace": "wertvoll zur Korrektur von Links-Rechts-Defiziten, die bei Stoß- und Wurfsportarten verletzungsrelevant sind",
+      "with": "Unterschiede zwischen links und rechts werden dabei sichtbar",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_020_SCHULTERDRUCKEN_MIT_KURZHANT",
+      "field": "abilities",
+      "replace": "Schultergesundheit (Stabilisation)",
+      "with": "Schulterstabilisation",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_020_SCHULTERDRUCKEN_MIT_KURZHANT",
+      "field": "transfer",
+      "replace": "und schonenderer Bewegungsführung für irritierte Schulter (neutraler Griff möglich)",
+      "with": "und freierer Bewegungsführung (neutraler Griff möglich)",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_021_GOBLET_SQUAT",
+      "field": "sports",
+      "replace": "Laufen (Einstieg Krafttraining), Reha-adjazent, Tactical",
+      "with": "Laufen (Einstieg Krafttraining), Tactical",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_021_GOBLET_SQUAT",
+      "field": "transfer",
+      "replace": "eine gelenkschonende Option mit geringem Technikrisiko",
+      "with": "eine technisch einfache Option",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_022_BEINPRESSE",
+      "field": "sports",
+      "replace": "Teamsport (Ergänzung), Reha-Rückführung, Leichtathletik",
+      "with": "Teamsport (Ergänzung), Leichtathletik",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_023_BEINBEUGER_LIEGEND",
+      "field": "sports",
+      "replace": "Kampfsport, Reha nach Hamstring-Verletzung",
+      "with": "Kampfsport",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_023_BEINBEUGER_LIEGEND",
+      "field": "transfer",
+      "replace": "decken beide Funktionen der biartikulären Hamstrings ab, die bei Sprintverletzungen differenziell betroffen sind ([van Dyk et al., Br J Sports Med](https://doi.org/10.1136/bjsports-2018-100045))",
+      "with": "decken beide Funktionen der biartikulären Hamstrings ab",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_024_BEINSTRECKER",
+      "field": "execution",
+      "replace": "keine Schwungbewegung, bei Kniebeschwerden ggf. eingeschränkten Winkel (90–40°) nutzen",
+      "with": "keine Schwungbewegung",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_024_BEINSTRECKER",
+      "field": "sports",
+      "replace": "Teamsport (Ergänzung/Reha)",
+      "with": "Teamsport (Ergänzung)",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_026_KABEL_RUDERN_SITZEND",
+      "field": "transfer",
+      "replace": "als Volumenübung für ziehende Muskulatur beugt sie der bei Ausdauer- und Kampfsportlern häufigen Druck-Zug-Dysbalance vor",
+      "with": "als Volumenübung für ziehende Muskulatur ergänzt sie das Drücken",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_028_FACE_PULL",
+      "field": "abilities",
+      "replace": "Schultergesundheit/Außenrotationskraft",
+      "with": "Außenrotationskraft",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_028_FACE_PULL",
+      "field": "transfer",
+      "replace": "die bei Überkopf-Sportarten die Humeruskopf-Zentrierung sichern und Impingement-Risiken senken",
+      "with": "die bei Überkopf-Sportarten den Oberarmkopf zentrieren",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_028_FACE_PULL",
+      "field": "transfer",
+      "replace": "ist er eine der wichtigsten präventiven Assistenzübungen für Schulterathleten",
+      "with": "ist er eine Assistenzübung für Schulterathleten",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_030_BIZEPSCURL_MIT_KURZHANTELN",
+      "field": "abilities",
+      "replace": "Ellenbogengesundheit (Sehnenadaptation)",
+      "with": "Sehnenadaptation",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_032_SEITHEBEN_MIT_KURZHANTELN",
+      "field": "transfer",
+      "replace": "unterstützt eine balancierte Schulterentwicklung als Verletzungsprophylaxe",
+      "with": "unterstützt eine balancierte Schulterentwicklung",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_BAR_004_RUMANISCHES_KREUZHEBEN",
+      "field": "transfer",
+      "replace": "genau jener Kontraktionsmodus, der in der späten Schwungphase des Sprints die Hamstring-Verletzungen verursacht. Kräftige, verlängerungsfähige Hamstrings senken das Risiko und verbessern die Hüftstreckungsleistung bei Beschleunigung; schwere",
+      "with": "genau jener Kontraktionsmodus, der in der späten Schwungphase des Sprints vorkommt. Schwere",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_BAR_006_VORGEBEUGTES_RUDERN",
+      "field": "transfer",
+      "replace": "trainiert zugleich die lumbale Ausdauerstabilität – ein protektiver Faktor bei rückenbelastenden Sportarten",
+      "with": "trainiert zugleich die lumbale Ausdauerstabilität",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_BAR_009_SUMO_KREUZHEBEN",
+      "field": "transfer",
+      "replace": " Die Adduktorenbeteiligung ist relevant für Leistenstabilität in Sportarten mit Richtungswechseln (vgl. Adduktoren-Präventionsliteratur: [Harøy et al., Br J Sports Med](https://doi.org/10.1136/bjsports-2017-098937)).",
+      "with": "",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_BAR_010_GOOD_MORNING",
+      "field": "transfer",
+      "replace": "dient er der Robustheit gegenüber Flexionsmomenten im Lendenbereich",
+      "with": "trainiert er die Kraft gegen Flexionsmomente im Lendenbereich",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_SPD_087_MAXIMAL_SPRINTS",
+      "field": "transfer",
+      "replace": "; gleichzeitig ist regelmäßige High-Speed-Exposition die wirksamste dokumentierte Hamstring-Schutzstrategie im Teamsport",
+      "with": "",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_MOB_103_PIGEON_POSE_FIGURE_4",
+      "field": "transfer",
+      "replace": "denselben Reiz ohne Knie-Rotationsstress – wichtig für Athleten mit Knie-Vorgeschichte",
+      "with": "einen ähnlichen Reiz in Rückenlage",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_CORE_109_PALLOF_PRESS",
+      "field": "transfer",
+      "replace": "und schützt die LWS vor Rotations-Schubkräften. Sie ist die sicherste Eintrittskarte in das",
+      "with": ". Sie ist ein Einstieg in das",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_MOB_104_KATZE_KUH_SEGMENTALE_WIRBELS",
+      "field": "transfer",
+      "replace": "ist die sicherste Form der Wirbelsäulen-Beweglichkeitsarbeit: ohne Last,",
+      "with": "ist eine Form der Wirbelsäulen-Beweglichkeitsarbeit ohne Last,",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_MOB_104_KATZE_KUH_SEGMENTALE_WIRBELS",
+      "field": "abilities",
+      "replace": "Warm-up/Regeneration, Nerven-Mobilisation (mild)",
+      "with": "Warm-up/Regeneration",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_CORE_113_LANDMINE_ROTATION",
+      "field": "transfer",
+      "replace": "ist die sicherste Form geladenen Rumpfrotations-Trainings",
+      "with": "ist eine Form geladenen Rumpfrotations-Trainings",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_PLYO_058_EINBEINIGER_HOP_HOP_SERIE",
+      "field": "execution",
+      "replace": "Seitenvergleich messen (Asymmetrie < 10 % Ziel)",
+      "with": "Seitenvergleich messen",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_030_BIZEPSCURL_MIT_KURZHANTELN",
+      "field": "transfer",
+      "replace": "leistungsrelevant; progressive Bizepsarbeit adaptiert zudem die distale Bizepssehne gegen die hohen exzentrischen Zugkräfte bei Würfen und Armbar-Situationen",
+      "with": "leistungsrelevant",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_030_BIZEPSCURL_MIT_KURZHANTELN",
+      "field": "abilities",
+      "replace": "Griffkraft-Unterstützung, Sehnenadaptation",
+      "with": "Griffkraft-Unterstützung",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_COND_125_SLED_DRAG_RUCKWARTS_SCHLITTE",
+      "field": "abilities",
+      "replace": "aktive Regeneration, Knie-freundliche Beinkraft",
+      "with": "aktive Regeneration",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_COND_125_SLED_DRAG_RUCKWARTS_SCHLITTE",
+      "field": "transfer",
+      "replace": "nahezu frei von Muskelkater und kniefreundlich bei hoher lokaler Belastung",
+      "with": "nahezu frei von Muskelkater bei hoher lokaler Belastung",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_COND_128_ISOMETRISCHER_MID_THIGH_PULL",
+      "field": "transfer",
+      "replace": "Muskelaktivierung ohne Bewegungsverschleiß und erlauben",
+      "with": "Muskelaktivierung und erlauben",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_PLYO_054_COUNTERMOVEMENT_JUMP",
+      "field": "transfer",
+      "replace": "als Test zeigt er Ermüdung und asymmetrische Defizite früh an",
+      "with": "als Test zeigt er Veränderungen der Sprungleistung",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_MOB_105_BAND_SHOULDER_DISLOCATE",
+      "field": "abilities",
+      "replace": "Front-Rack-/Snatch-Vorbereitung, Schwimm-/Wurf-Schulter-Pflege",
+      "with": "Front-Rack-/Snatch-Vorbereitung",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_018_KURZHANTEL_BANKDRUCKEN",
+      "field": "abilities",
+      "replace": "Asymmetrie-Ausgleich, Schulterstabilisation",
+      "with": "Schulterstabilisation",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_032_SEITHEBEN_MIT_KURZHANTELN",
+      "field": "execution",
+      "replace": "Heben über Schulterhöhe mit Impingement-Position",
+      "with": "Heben weit über Schulterhöhe",
+      "reason": "Keine medizinische Aussage (Produktdoktrin): weder Reha oder Vorbeugung noch Verletzungsursachen oder Rat bei Beschwerden."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_023_BEINBEUGER_LIEGEND",
+      "field": "transfer",
+      "replace": "ergänzt Hüftdominante Hamstring-Übungen (RDL, Nordic Curl)",
+      "with": "ergänzt hüftdominante Hamstring-Übungen (RDL, Good Morning)",
+      "reason": "Sachlich oder sprachlich falsch (Gegenlesung zu docs/sprint/KEINE-MEDIZIN.md)."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_028_FACE_PULL",
+      "field": "transfer",
+      "replace": "Als Ausgleich zum hohen Druck-/Zugvolumen",
+      "with": "Als Ausgleich zum hohen Druckvolumen",
+      "reason": "Sachlich oder sprachlich falsch (Gegenlesung zu docs/sprint/KEINE-MEDIZIN.md)."
+    },
+    {
+      "exercise_id": "EX_PLYO_060_SEITLICHE_BOUNDS",
+      "field": "transfer",
+      "replace": "doch Krafttraining dominieren",
+      "with": "doch im Krafttraining dominieren",
+      "reason": "Sachlich oder sprachlich falsch (Gegenlesung zu docs/sprint/KEINE-MEDIZIN.md)."
+    },
+    {
+      "exercise_id": "EX_PLYO_060_SEITLICHE_BOUNDS",
+      "field": "transfer",
+      "replace": "und die Abbremse auf dem Außenbein",
+      "with": "und das Abbremsen auf dem Außenbein",
+      "reason": "Sachlich oder sprachlich falsch (Gegenlesung zu docs/sprint/KEINE-MEDIZIN.md)."
+    },
+    {
+      "exercise_id": "EX_STR_ACC_032_SEITHEBEN_MIT_KURZHANTELN",
+      "field": "transfer",
+      "replace": "Armträgheit beim Schwimm-Recovery",
+      "with": "Armführung in der Schwimm-Rückholphase",
+      "reason": "Sachlich oder sprachlich falsch (Gegenlesung zu docs/sprint/KEINE-MEDIZIN.md)."
     }
   ]
 }
