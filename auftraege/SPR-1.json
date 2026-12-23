@@ -1,0 +1,19 @@
+{
+ "art": "bau",
+ "prio": 2,
+ "schreibt": [
+  "src/domain/forceVelocity.ts"
+ ],
+ "haengtAb": [],
+ "status": "in Arbeit",
+ "id": "SPR-1",
+ "titel": "Sprungprofil: Sperre nach Mindestlast, Pflichttexte, K3-1",
+ "wer": "Korrekturen",
+ "fehler": "sprungprofil",
+ "abnahme": "Gegenlesen RefDB2, a11y",
+ "stufe": "B",
+ "ausgang": "0567e080",
+ "angelegt": "2026-12-23T16:55Z",
+ "seit": "2026-12-23T16:55Z",
+ "aktiv": "2026-12-23T16:55Z"
+}
