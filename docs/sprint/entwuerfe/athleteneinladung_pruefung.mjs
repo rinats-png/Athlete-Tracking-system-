@@ -1,5 +1,5 @@
 /**
- * Prüffälle zum ENTWURF `athleteneinladung.sql` (A16: E1, E2, E3, E6, E9, E10, E11, E14)
+ * Prüffälle zum ENTWURF `athleteneinladung.sql` (A16: E1, E2, E3, E6, E7, E8, E9, E10, E11, E14)
  * gegen einen LOKALEN Supabase-Stapel. Nie gegen ein echtes Projekt.
  *
  *   API_URL ANON_KEY SERVICE_ROLE_KEY DB_URL   aus `npx supabase status -o env`
@@ -52,6 +52,29 @@ const invite = async (coach, birth = ADULT) => {
 }
 const accept = async (u, token, birth = ADULT) => (await rpc(u, 'coach_invite_accept', { p_token: token, p_birth_date: birth })).data
 const links = (coach, athlete) => sql(`select count(*) from public.coach_athlete_links l join public.athletes a on a.id = l.athlete_id where l.coach_id = ${lit(coach.id)} and a.user_id = ${lit(athlete.id)}`)
+
+/** Athlet mit allem, was ein Trainer lesen könnte; gibt die Athletenkennung zurück. */
+function prepare(a) {
+  const ath = sql(`select id from public.athletes where user_id = ${lit(a.id)}`)
+  sql(`update public.athletes set first_name = 'Name-a', birth_date = '1995-05-05', contact_email = 'kontakt@example.test', notes = 'Notiz' where id = ${lit(ath)}`)
+  sql(`insert into public.biometric_entries (athlete_id, body_weight_kg) values (${lit(ath)}, 70) on conflict do nothing`)
+  sql(`insert into public.shared_checkins (owner_id, day, energy, soreness, stress) values (${lit(a.id)}, current_date, 3, 3, 3) on conflict do nothing`)
+  return ath
+}
+const NOTHING = { birth_date: false, contact: false, notes: false, avatar: false, records: false, checkins: false }
+/** Was der Trainer gerade lesen kann, über die echte Schnittstelle. */
+async function sees(c, a, ath) {
+  const row = (await rpc(c, 'coach_linked_athletes')).data.find((r) => r.athlete_id === ath)
+  const direct = (await http(`/rest/v1/athletes?id=eq.${ath}&select=birth_date,contact_email,notes`, { token: c.token })).data[0]
+  return {
+    birth_date: Boolean(row?.birth_date ?? direct?.birth_date),
+    contact: Boolean(row?.contact_email ?? direct?.contact_email),
+    notes: Boolean(row?.notes ?? direct?.notes),
+    avatar: (await rpc(c, 'can_view_user_avatar', { p_user_id: a.id })).data === true,
+    records: (await http(`/rest/v1/biometric_entries?athlete_id=eq.${ath}&select=id`, { token: c.token })).data.length > 0,
+    checkins: (await rpc(c, 'coach_shared_checkins', { p_since: day(0, -7) })).data.some((r) => r.athlete_id === ath),
+  }
+}
 
 const results = []
 let current = ''
@@ -117,7 +140,7 @@ current = 'E6'
   const doc = JSON.stringify({ id: 'athlete-1', profile: { birthDate: ADULT }, results: [] })
   await http('/rest/v1/athlete_documents', { token: a.token, method: 'POST', body: { owner_id: a.id, athlete_id: 'athlete-1', schema_version: 1, document: JSON.parse(doc) } })
   sql(`insert into public.athlete_series (owner_id, athlete_id, kind, entry_id, day, payload) values (${lit(a.id)}, 'athlete-1', 'diary', 'd1', current_date, '{"note":"x"}'::jsonb)`)
-  sql(`insert into public.shared_checkins (owner_id, day, energy, soreness, stress) values (${lit(a.id)}, current_date, 3, 3, 3)`)
+  prepare(a)
   const inv = await invite(coach)
   check('Zusage angenommen', (await accept(a, inv.token)).ok)
   check('genau eine Verknüpfung ohne Schreibrecht', sql(`select count(*) || '/' || bool_or(can_edit) from public.coach_athlete_links l join public.athletes t on t.id = l.athlete_id where t.user_id = ${lit(a.id)}`) === '1/false')
@@ -133,11 +156,90 @@ current = 'E6'
   check('Trainer schreibt nichts am Athleten', changed.status !== 200 || changed.data.length === 0)
   const listed = (await rpc(coach, 'coach_invites_list')).data.find((i) => i.local_athlete_id === inv.local)
   check('Trainerliste nennt die verknüpfte Kennung', listed?.athlete_id === ath)
-  const own = await http(`/rest/v1/athletes?id=eq.${ath}&select=first_name,birth_date,contact_email,notes`, { token: coach.token })
-  note(`sichtbarer Stammsatz für den Trainer: ${own.text}`)
-  sql(`insert into public.biometric_entries (athlete_id, body_weight_kg) values (${lit(ath)}, 70)`)
-  const bio = await http(`/rest/v1/biometric_entries?athlete_id=eq.${ath}&select=body_weight_kg`, { token: coach.token })
-  note(`alte Tabelle biometric_entries (von der App nicht beschrieben) für den Trainer lesbar: ${bio.data.length > 0}`)
+  const seen = await sees(coach, a, ath)
+  check('nur der Name, sonst nichts', JSON.stringify(seen) === JSON.stringify(NOTHING), JSON.stringify(seen))
+  check('Stammsatz athletes nicht direkt lesbar', (await http(`/rest/v1/athletes?id=eq.${ath}&select=*`, { token: coach.token })).data.length === 0)
+  const row = (await rpc(coach, 'coach_linked_athletes')).data.find((r) => r.athlete_id === ath)
+  check('Name ist da', row?.display_name === 'Name-a', JSON.stringify(row))
+  check('direktes Setzen einer Freigabe durch den Trainer abgewiesen',
+    (await http(`/rest/v1/coach_athlete_links?athlete_id=eq.${ath}`, { token: coach.token, method: 'PATCH', body: { share_records: true } })).status >= 400)
+  check('Trainer hebt die Enge nicht auf',
+    (await http(`/rest/v1/coach_athlete_links?athlete_id=eq.${ath}`, { token: coach.token, method: 'PATCH', body: { limited: false } })).status >= 400)
+}
+
+current = 'E6'
+{
+  // Vorhandene Verknüpfungen (nicht eng) verändert der Entwurf nicht.
+  const c = await account('alt', { coach: true })
+  const a = await account('alta')
+  const ath = prepare(a)
+  sql(`insert into public.coach_athlete_links (coach_id, athlete_id, status) values (${lit(c.id)}, ${lit(ath)}, 'active')`)
+  const seen = await sees(c, a, ath)
+  check('vorhandene Verknüpfung liest weiter wie bisher',
+    seen.birth_date && seen.contact && seen.notes && seen.avatar && seen.records && seen.checkins, JSON.stringify(seen))
+  sql(`insert into public.athlete_series (owner_id, athlete_id, kind, entry_id, day, payload) values (${lit(a.id)}, 'athlete-1', 'diary', 'alt', current_date, '{}'::jsonb)`)
+  check('vorhandene Verknüpfung: Aktivitätshinweis wie bisher', sql(`select count(*) from public.push_events where athlete_user = ${lit(a.id)}`) === '1')
+}
+
+current = 'E7'
+{
+  const c = await account('c7', { coach: true })
+  const a = await account('a7')
+  const ath = prepare(a)
+  const inv = await invite(c)
+  const { link_id } = await accept(a, inv.token)
+  for (const what of ['birth_date', 'contact', 'notes', 'avatar', 'records', 'checkins']) {
+    const on = (await rpc(a, 'coach_link_set_share', { p_link_id: link_id, p_what: what, p_on: true })).data
+    const seen = await sees(c, a, ath)
+    check(`${what}: freigegeben, und nur das`, on && JSON.stringify(seen) === JSON.stringify({ ...NOTHING, [what]: true }), JSON.stringify(seen))
+    await rpc(a, 'coach_link_set_share', { p_link_id: link_id, p_what: what, p_on: false })
+    const after = await sees(c, a, ath)
+    check(`${what}: widerrufen, beim nächsten Zugriff weg`, JSON.stringify(after) === JSON.stringify(NOTHING), JSON.stringify(after))
+  }
+  const hint = async (id) => {
+    await http('/rest/v1/athlete_series', { token: a.token, method: 'POST', body: { owner_id: a.id, athlete_id: 'athlete-1', kind: 'diary', entry_id: id, day: day(0), payload: {} } })
+    return sql(`select count(*) from public.push_events where athlete_user = ${lit(a.id)}`)
+  }
+  check('Hinweise voreingestellt aus', (await hint('h1')) === '0')
+  await rpc(a, 'coach_link_set_share', { p_link_id: link_id, p_what: 'notify', p_on: true })
+  check('Hinweise je Verknüpfung einschaltbar', (await hint('h2')) === '1')
+  await rpc(a, 'coach_link_set_share', { p_link_id: link_id, p_what: 'notify', p_on: false })
+  check('und wieder aus', (await hint('h3')) === '1')
+  check('Trainer gibt sich nichts selbst', (await rpc(c, 'coach_link_set_share', { p_link_id: link_id, p_what: 'records', p_on: true })).data === false)
+  const x = await account('x7', { coach: true })
+  check('Fremde geben nichts frei', (await rpc(x, 'coach_link_set_share', { p_link_id: link_id, p_what: 'records', p_on: true })).data === false)
+  check('unbekannte Freigabe wird abgewiesen', (await rpc(a, 'coach_link_set_share', { p_link_id: link_id, p_what: 'alles', p_on: true })).data === false)
+}
+
+current = 'E8'
+for (const side of ['Athlet', 'Trainer']) {
+  const c = await account('c8', { coach: true })
+  const a = await account('a8')
+  const ath = prepare(a)
+  const inv = await invite(c)
+  const { link_id } = await accept(a, inv.token)
+  for (const what of ['birth_date', 'records', 'checkins']) await rpc(a, 'coach_link_set_share', { p_link_id: link_id, p_what: what, p_on: true })
+  sql(`insert into public.health_shares (owner_id, coach_id, athlete_id, category, envelope, payload) values (${lit(a.id)}, ${lit(c.id)}, 'athlete-1', 'lab', repeat('x', 120), 'v1.x')`)
+  const plan = sql(`insert into public.plan_assignments (coach_id, athlete_id, name, payload, status, consent_attested_at) values (${lit(c.id)}, ${lit(ath)}, 'Plan', '{"format":"kydon-plan"}', 'accepted', now()) returning id`).split('\n')[0]
+  const health = async () => (await http(`/rest/v1/health_shares?owner_id=eq.${a.id}&select=category`, { token: c.token })).data.length
+  check(`${side}: vorher liest der Trainer die Freigaben`, (await sees(c, a, ath)).records && (await health()) === 1)
+  check(`${side} trennt`, (await rpc(side === 'Athlet' ? a : c, 'coach_link_revoke', { p_link_id: link_id })).data === true)
+  const seen = await sees(c, a, ath)
+  check(`${side}: danach liest der Trainer nichts, auch nicht den Namen`,
+    JSON.stringify(seen) === JSON.stringify(NOTHING) && (await rpc(c, 'coach_linked_athletes')).data.length === 0 && (await health()) === 0, JSON.stringify(seen))
+  check(`${side}: der Athlet liest den Trainer nicht mehr`, (await http(`/rest/v1/profiles?id=eq.${c.id}&select=id`, { token: a.token })).data.length === 0)
+  check(`${side}: angenommener Plan bleibt beim Athleten`, (await http(`/rest/v1/plan_assignments?id=eq.${plan}&select=id`, { token: a.token })).data.length === 1)
+  check(`${side}: und ist für den Trainer weg`, (await http(`/rest/v1/plan_assignments?id=eq.${plan}&select=id`, { token: c.token })).data.length === 0)
+  check(`${side}: Messungen im Bestand des Trainers bleiben`, sql(`select count(*) from public.athlete_documents where owner_id = ${lit(c.id)} and athlete_id = ${lit(inv.local)}`) === '1')
+  // Die Athletenseite darf direkt wieder aktivieren; alte Freigaben kommen dabei nicht zurück.
+  await http(`/rest/v1/coach_athlete_links?id=eq.${link_id}`, { token: a.token, method: 'PATCH', body: { status: 'active' } })
+  const back = await sees(c, a, ath)
+  check(`${side}: direkt reaktiviert, Freigaben bleiben aus`, JSON.stringify(back) === JSON.stringify(NOTHING), JSON.stringify(back))
+  await rpc(a, 'coach_link_revoke', { p_link_id: link_id })
+  const again = await invite(c)
+  await accept(a, again.token)
+  const fresh = await sees(c, a, ath)
+  check(`${side}: neu verbunden beginnt wieder bei nichts`, JSON.stringify(fresh) === JSON.stringify(NOTHING) && (await health()) === 0, JSON.stringify(fresh))
 }
 
 current = 'E9'
@@ -154,6 +256,12 @@ current = 'E9'
   check('Zusage ohne Geburtsdatum: nicht', (await accept(a, inv.token, null)).reason === 'age')
   sql(`update public.athlete_documents set document = jsonb_set(document, '{profile,birthDate}', to_jsonb(${lit(day(15))}::text)) where owner_id = ${lit(coach.id)} and athlete_id = ${lit(inv.local)}`)
   check('Zusage, wenn der Trainerbestand inzwischen unter 16 sagt: nicht', (await accept(a, inv.token)).reason === 'age')
+  const late = await invite(coach)
+  sql(`delete from public.athlete_documents where owner_id = ${lit(coach.id)} and athlete_id = ${lit(late.local)}`)
+  check('Trainerbestand nicht abgeglichen: keine Annahme, eigene Meldung', (await accept(a, late.token)).reason === 'not_synced')
+  person(coach, ADULT, late.local)
+  const b = await account('b')
+  check('nach dem Abgleich gilt derselbe Link', (await accept(b, late.token)).ok)
   check('abgelehntes Alter verbraucht den Link nicht und verknüpft nicht', links(coach, a) === '0')
   check('29. Februar: am 28.2. noch 15, am 29.2. 16', sql(`select extract(year from age(date '2028-02-28', date '2012-02-29')) || '/' || extract(year from age(date '2028-02-29', date '2012-02-29'))`) === '15/16')
   const direct = await rpc(coach, 'coach_invite_old_enough', { p_birth: ADULT })

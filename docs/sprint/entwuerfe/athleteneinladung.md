@@ -4,9 +4,16 @@ Stand: Entwurf für die gebündelte Migrationsvorlage. **Nicht eingespielt, nich
 
 | Datei | Inhalt |
 |---|---|
-| `athleteneinladung.sql` | zwei Tabellen mit RLS, sechs Datenbankfunktionen, Aufräumaufgabe, Schliessen des alten Schreibwegs |
-| `athleteneinladung_rueckweg.sql` | Rücknahme; entstandene Verknüpfungen bleiben stehen |
-| `athleteneinladung_pruefung.mjs` | Prüffälle E1, E2, E3, E6, E9, E10, E11, E14 |
+| `athleteneinladung.sql` | zwei Tabellen mit RLS, enge Verknüpfung mit Einzelfreigaben, Datenbankfunktionen, geänderte Leseregeln |
+| `athleteneinladung_rueckweg.sql` | trennt zuerst die eingeladenen Verknüpfungen, stellt dann Regeln und Funktionen wieder her |
+| `athleteneinladung_pruefung.mjs` | Prüffälle E1, E2, E3, E6, E7, E8, E9, E10, E11, E14 |
+
+## Was der Trainer sieht
+
+Eine eingeladene Verknüpfung trägt `limited = true`: **nur der Name**. Einzeln freigebbar, voreingestellt aus, mit der
+Trennung beendet: `birth_date`, `contact`, `notes`, `avatar`, `records` (alte Tabellen), `checkins`, `notify`
+(Hinweise an diesen Trainer). Gesundheitsfreigaben bleiben der bestehende Weg; frühere leben bei neuer Zusage nicht auf.
+Vorhandene Verknüpfungen (`limited = false`) bleiben unverändert.
 
 ## Funktionen
 
@@ -14,42 +21,47 @@ Stand: Entwurf für die gebündelte Migrationsvorlage. **Nicht eingespielt, nich
 |---|---|---|
 | Trainer | `coach_invite_create(personenkennung)` | `{ok, token, expires_at}`; der Schlüssel kommt nur hier |
 | Trainer | `coach_invites_list()`, `coach_invite_revoke(id)` | offene und angenommene, zurückziehen |
+| Trainer | `coach_linked_athletes()` | eingeladene: Name, dazu nur Freigegebenes |
 | Athlet | `coach_invite_preview(token)` | wer einlädt, bis wann |
-| Athlet | `coach_invite_accept(token, geburtsdatum)` | Verknüpfung ohne Schreibrecht |
+| Athlet | `coach_invite_accept(token, geburtsdatum)` | enge Verknüpfung ohne Schreibrecht |
+| Athlet | `coach_link_set_share(link_id, was, an)` | Freigabe erteilen oder widerrufen |
 | beide | `coach_link_revoke(link_id)` | trennen |
 
-Absagen: `{ok:false, reason}` mit `invalid`, `age`, `own`, `already_linked`, `rate_limited`, `not_coach`, `unknown_athlete`, `no_athlete`.
+Absagen: `{ok:false, reason}` mit `invalid`, `age`, `not_synced`, `own`, `already_linked`, `rate_limited`, `not_coach`,
+`unknown_athlete`, `no_athlete`. Vorschlag für `not_synced`: «Die Daten deines Trainers sind noch nicht abgeglichen.
+Versuche es später mit demselben Link noch einmal.» Der Link bleibt dabei gültig.
 
 ## Nachweis
 
-Lokaler Supabase-Stapel (CLI, Docker) mit allen Migrationen aus `cloud/integration`, Aufrufe über die echte Schnittstelle mit
-eigens angelegten Konten. Die Produktionsadresse in den Zeitaufgaben war vorher ersetzt und alle Zeitaufgaben abgeschaltet.
-Entwurf eingespielt, zurückgenommen und erneut eingespielt. 53 Prüfschritte grün. `scripts/auditPolicies.mjs` mit dem Entwurf:
-0 blockierend, 2 mittlere Hinweise «RLS ohne Regel» für die neuen Tabellen — beabsichtigt, Zugriff nur über die Funktionen.
-Gegenprobe mit eingebauten Fehlern: ohne Zeilensperre (E1), Ablauf nicht geprüft (E2), Klartext gespeichert (E3),
-Schreibrecht für Trainer (E6), Alter ab 15 (E9), alter Schreibweg offen (E10), eigene Einladung erlaubt (E11),
-RLS aus (E14): jeweils genau dieser Fall rot.
+Lokaler Supabase-Stapel (CLI, Docker) mit allen Migrationen aus `cloud/integration` 3bb37487, Aufrufe über die echte
+Schnittstelle mit eigens angelegten Konten. Die Produktionsadresse in den Zeitaufgaben war ersetzt, alle Zeitaufgaben aus.
 
-Nicht geprüft: E3 für App-Protokolle, Analytik und Netzverkehr (es gibt noch keine Oberfläche), E4, E5, E7, E8, E12, E13,
-E15, E16; `npm run security` als Ganzes.
+- 98 Prüfschritte grün.
+- Gegenprobe mit eingebauten Fehlern: ohne Zeilensperre (E1), Ablauf nicht geprüft (E2), Klartext gespeichert (E3),
+  Schreibrecht für Trainer, Enge ignoriert, Altbestand mit eingeengt, Freigabespalten ungeschützt (E6), Freigabe durch
+  Fremde, Hinweise nicht je Verknüpfung (E7), Freigaben bleiben nach Trennung, Gesundheitsfreigaben offen (E8), Alter
+  ab 15, ohne Abgleich angenommen (E9), alter Schreibweg offen (E10), eigene Einladung (E11), RLS aus (E14): jeder rot.
+- Eine vor dem Entwurf angelegte Verknüpfung liest vorher, nachher und nach dem Rückweg dasselbe.
+
+Nicht geprüft: E3 für App-Protokolle, Analytik und Netzverkehr, E4, E5, E12, E13, E15, E16; bei E7 und E8 die Oberfläche
+und das Entfernen bereits übertragener Kopien auf dem Gerät des Trainers; Speicherzugriffe (Berichte, Profilbilddatei)
+nur über die zugrunde liegende Regel; `npm run security` als Ganzes.
 
 ## Vor der Übernahme in eine Migration
 
-1. `delete_account_data` um `coach_invites` und `coach_invite_attempts` ergänzen. Beide hängen heute nur per Kaskade am
-   Konto (im Prüffall ausreichend); das Projekt führt die Löschung aber bewusst als Liste.
-2. Die Oberfläche muss den Schlüssel im Teil nach `#` des Links führen, damit er in keinem Serverprotokoll landet.
+1. `delete_account_data` um `coach_invites` und `coach_invite_attempts` ergänzen (heute nur Kaskade am Konto).
+2. **App anpassen, bevor Einladungen sichtbar werden:** `src/lib/supabase/planAssign.ts` liest Namen über
+   `coach_athlete_links → athletes`; für eingeladene Athleten ist das leer. Dort `coach_linked_athletes()` verwenden.
+3. Der Entwurf ersetzt Funktionen (`can_view_athlete`, `can_edit_athlete`, `can_view_result`, `can_view_user_avatar`,
+   `coach_shared_checkins`, `push_my_athletes`, `push_activity_*`) und Leseregeln. Ändert eine frühere offene Migration
+   eine davon, beide zusammenführen, auch im Rückweg.
+4. Die Oberfläche führt den Schlüssel im Teil nach `#` des Links, damit er in keinem Serverprotokoll landet.
 
-## Offene Fragen
+## Offene Fragen an den Betreiber
 
-1. **Was der Trainer mit der Verknüpfung sofort sieht:** den Stammsatz in `athletes` (Name, Geburtsdatum, Kontaktadresse,
-   Notiz), das Profilbild (`can_view_user_avatar`) und, falls je beschrieben, die alten Tabellen `biometric_entries`,
-   `test_results`, `assessments`, `reports`. Messwerte der App liegen nicht dort. Reicht «Name ja, Rest leer», oder soll
-   die Leseregel für eingeladene Verknüpfungen enger werden? E6 ist erst mit dieser Antwort vollständig.
-2. **Hinweise an den Trainer:** `push_prefs.notify_coach` gilt für alle Trainer gemeinsam. Beim ersten Trainer schaltet die
-   Zusage ihn aus; bei einem weiteren bleibt die frühere Wahl. Soll es je Verknüpfung einen Schalter geben?
-3. **Geburtsdatum:** verlangt werden beide Angaben (Bestand des Trainers und eigene Angabe bei der Zusage). Die Angabe des
-   Trainers zählt nur, wenn sein Bestand abgeglichen ist. Ist das so gewollt?
-4. **Athlete+ inklusive:** eine aktive Verknüpfung zu einem zahlenden Trainer gibt dem Athleten die bestehende
-   Mitversorgung (`my_coach_plan_grant`). Soll das für eingeladene Athleten gelten?
-5. **Alte Tabelle `athlete_invitations`:** nur das Schreiben ist geschlossen. Später ganz entfernen?
-6. **Grenzen:** 30 Links je Tag und Trainer, 10 Fehlversuche je Stunde und Konto, Aufräumen nach 30 Tagen. So lassen?
+1. **Athlete+ inklusive** (berührt Preise, nichts geändert): eine aktive Verknüpfung zu einem zahlenden Trainer gibt dem
+   Athleten die bestehende Mitversorgung (`my_coach_plan_grant`). Soll das für eingeladene Athleten gelten?
+2. **Mitteilungen des Trainers an eingeladene Athleten:** `push_my_athletes` meldet für sie `has_push = false`, weil das
+   mehr als der Name ist. Damit bietet die App dort kein Senden an. So lassen oder freigebbar machen?
+3. **Plan-Rückmeldungen:** beim Annehmen eines Plans gilt die bestehende Freigabewahl; `share_details` ist in der Tabelle
+   mit «an» voreingestellt. Vor dem Start prüfen, ob die Oberfläche das ausdrücklich fragt.
