@@ -17,7 +17,7 @@ Schnittstelle der fünf Auswertungsarten, Übersicht je Test und Statistik der G
 | Sollen 54 Studiengruppen ihr Viertel in Worten nennen? 23 davon als empirischer Vergleich statt Orientierung? | Betreiber |
 | Griffkraft (Tomkinson) als erste Norm: simulierte Daten zulässig, zweite Hand und Gerät verlangen? | Betreiber, fachliche Prüfung |
 | Rang zwischen den Marken («P62») oder nur der Bereich? `BenchmarkRow.tsx` zeigt heute den Rang. Beide Fassungen liegen bereit (`src/domain/rankDisplay.ts`) | Betreiber |
-| Mängel BW-1 bis BW-3 behoben | Nachprüfung Abnahme |
+| Mängel BW-5 und BW-6 behoben (BW-1 bis BW-4 erledigt) | Nachprüfung Abnahme |
 | Bereich zum Rang anzeigen ([Statistik](forschung/GRUPPENSTATISTIK.md)), Texte in acht Sprachen liegen bereit | Bereich C |
 
 ## Stand 23.12., 07:00 — Nachtlauf ([Bericht](sprint/berichte/2026-12-23_0700.md))

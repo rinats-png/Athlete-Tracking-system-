@@ -95,7 +95,7 @@ test.describe('Fremdvergleich: jede Gruppe gehört zu genau einer Art', () => {
   test('Gruppengrössen: 29 nichts, 30 Mittelpunkt, 50 Abstand, 120 Viertel, 200 zwischen den Marken', () => {
     expect(mit({ source: quelle(29) }).norm).toMatchObject({ available: false })
     expect(mit({ source: quelle(null) }).norm).toMatchObject({ available: false })
-    expect(erste(mit({ source: quelle(30) }).norm)).toMatchObject({ limits: ['small_sample', 'center_only'], place: { percentFromCenter: null } })
+    expect(erste(mit({ source: quelle(30) }).norm)).toMatchObject({ limits: ['small_sample'], place: { percentFromCenter: null } })
     expect(erste(mit({ source: quelle(50) }).norm).place.percentFromCenter).toBeCloseTo(((4.6 - 4.5) / 4.6) * 100, 6)
     expect(erste(mit({ source: quelle(120) }).norm)).toMatchObject({ place: { percentile: null, range: { from: 50, to: 75 } }, level: null, limits: ['coarse_rank'] })
     expect(erste(mit({ source: quelle(200) }, 4.3).norm)).toMatchObject({ place: { percentile: null, range: { from: 75, to: 90 } }, limits: [] })
@@ -126,6 +126,19 @@ test.describe('Fremdvergleich: jede Gruppe gehört zu genau einer Art', () => {
     // Der reine Median und die Verteilung unter 120 Personen zeigen dieselbe Sorte Zahl: Abstand zum Median.
     expect(alle[6]).toBe(alle[4])
     expect(new Set(alle).size).toBe(alle.length - 1)
+  })
+
+  test('Schlüssel zweier Tests: Platz in derselben Gruppe gemeinsam, Abstand zur Mitte nie', () => {
+    const key = (slug: string, metricKey: string, wert: number, e: Partial<ReferenceEntry>) =>
+      withReference({ ...VERTEILUNG, testSlug: slug, metricKey, orientationOnly: true, ...e } as Eintrag, () => {
+        const liste = werte([ergebnis(slug, wert, 0, { values: { [metricKey]: wert }, metrics: { [metricKey]: wert } })]).orientation
+        if (!Array.isArray(liste)) throw new Error(liste.reason)
+        return liste.find((c) => c.group.source.study === quelle(500).study)!.basisKey
+      })
+    const sprung = [30, 33, 36, 40, 44, 47, 50]
+    const paar = (n: number) => [key(LEER, LEER_KEY, 4.5, { source: quelle(n) }), key(CMJ, 'jumpHeightCm', 42, { source: quelle(n), values: sprung })]
+    for (const n of [150, 500]) { const [a, b] = paar(n); expect(a, `${n}`).toBe(b) }
+    for (const n of [40, 60]) { const [a, b] = paar(n); expect(a, `${n}`).not.toBe(b) }
   })
 
   test('zwei Gruppen verschiedener Art stehen nebeneinander und teilen keinen Schlüssel', () => {

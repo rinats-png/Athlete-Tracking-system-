@@ -9,8 +9,8 @@
     },
     "limit": {
       "protocol_differs": "El protocolo o el grupo de la fuente difiere de tu medición.",
-      "small_sample": "Grupo pequeño, de solo 30 a 49 personas.",
-      "center_only": "La fuente solo permite la distancia al centro del grupo, no un rango.",
+      "small_sample": "Grupo pequeño, de solo 30 a 49 personas. Su centro sirve únicamente de orientación, sin distancia ni rango.",
+      "center_only": "Para este grupo solo está respaldada la distancia al centro, no un rango.",
       "coarse_rank": "Con este tamaño de grupo solo está respaldado el cuarto, no un rango exacto.",
       "outside_range": "Tu valor está fuera de los valores documentados. No hay un rango exacto documentado.",
       "competition_field": "La comparación es solo con personas que han participado en competiciones.",

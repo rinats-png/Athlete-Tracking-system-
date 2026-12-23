@@ -26,6 +26,7 @@ Grundlage: [Betreiberentscheidungen 23.12., Abschnitt 2](masterauftraege/08-BETR
 
 1. **Nie verrechnen.** Jede Auswertung hat einen `basisKey`. Nur bei gleichem Schlüssel dürfen Werte in ein Diagramm oder einen Mittelwert.
    Beim Fremdvergleich enthält er Art, Sorte der Zahl (Platz, Abstand zu Median oder Mittel), Studie, Geschlecht, Alter, Gewichtsklasse und Gruppe.
+   Verschiedene Tests teilen ihn nur bei Platz oder Klasse in derselben Gruppe. Abstände in Prozent tragen den Test im Schlüssel und kommen nie gemeinsam in ein Netz.
    Ein Netz über mehrere Tests nimmt bei Entwicklung und Ziel nur `net`: das Urteil gegen den eigenen Ausgangswert (mit Zeitraum an jeder Achse) oder den Anteil des eigenen Wegs zum Ziel. Nie Rohwerte oder Prozentänderungen verschiedener Tests.
 2. **Kein Ersatz.** Fehlt eine Art, steht der Grund da (`reason`). Eine andere rückt nicht nach.
 3. **Norm nur mit Anspruch.** Eine Norm braucht das Kennzeichen `normative`, ein passendes Protokoll und Güte A oder B. Die Art hängt an Bindung und Güte der Quelle, nie an der Zahl der Personen; die Grösse bestimmt nur, wie viel gezeigt wird.

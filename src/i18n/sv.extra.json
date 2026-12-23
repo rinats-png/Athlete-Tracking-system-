@@ -9,8 +9,8 @@
     },
     "limit": {
       "protocol_differs": "Källans protokoll eller grupp skiljer sig från din mätning.",
-      "small_sample": "Liten grupp med bara 30 till 49 personer.",
-      "center_only": "Källan medger bara avståndet till gruppens mitt, ingen rang.",
+      "small_sample": "Liten grupp med bara 30 till 49 personer. Gruppens mitt är bara en orientering, utan avstånd och utan rang.",
+      "center_only": "För den här gruppen är bara avståndet till mitten belagt, ingen rang.",
       "coarse_rank": "Vid den här gruppstorleken är bara fjärdedelen belagd, ingen exakt rang.",
       "outside_range": "Ditt värde ligger utanför de belagda värdena. Ingen exakt rang är belagd.",
       "competition_field": "Jämförelsen gäller bara personer som har deltagit i tävlingar.",

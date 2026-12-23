@@ -9,8 +9,8 @@
     },
     "limit": {
       "protocol_differs": "Le protocole ou le groupe de la source diffère de ta mesure.",
-      "small_sample": "Petit groupe de 30 à 49 personnes seulement.",
-      "center_only": "La source ne permet que l'écart par rapport au milieu du groupe, pas de rang.",
+      "small_sample": "Petit groupe de 30 à 49 personnes seulement. Son milieu sert uniquement de repère, sans écart ni rang.",
+      "center_only": "Pour ce groupe, seul l'écart par rapport au milieu est établi, pas de rang.",
       "coarse_rank": "Avec cette taille de groupe, seul le quart est établi, pas un rang précis.",
       "outside_range": "Ta valeur se situe en dehors des valeurs documentées. Aucun rang précis n'est établi.",
       "competition_field": "La comparaison porte uniquement sur des personnes ayant participé à des compétitions.",

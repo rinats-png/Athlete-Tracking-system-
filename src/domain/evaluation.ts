@@ -268,19 +268,23 @@ function numberKind(c: ReferenceComparison): string {
 
 /**
  * Bezugsgrösse eines Fremdvergleichs: Art, Studie, Geschlecht, Alter,
- * Gewichtsklasse, Sorte der Zahl und benannte Gruppe. Der Test steht absichtlich
- * nicht darin: zwei Tests an derselben Gruppe dürfen nebeneinander stehen.
+ * Gewichtsklasse, Sorte der Zahl und benannte Gruppe. Platz und Klasse zweier
+ * Tests in derselben Gruppe dürfen nebeneinander stehen. Bei Abstand, Mitte und
+ * Bezugswert gehört der Test dazu: 5 % beim Sprint und 5 % beim Sprung sind
+ * nicht dasselbe.
  */
-function comparisonKey(kind: ComparisonKind, c: ReferenceComparison): string {
+function comparisonKey(kind: ComparisonKind, c: ReferenceComparison, testSlug: string, metricKey: string): string {
   const { entry } = c
   const weight = entry.requires?.bodyWeightKg
+  const number = numberKind(c)
+  const ownTest = number === 'rank' || number === 'band' ? '' : `${testSlug}.${metricKey}`
   return [
-    kind, numberKind(c), entry.source.study, entry.sex, `${entry.ageMin}-${entry.ageMax}`,
+    kind, number, ownTest, entry.source.study, entry.sex, `${entry.ageMin}-${entry.ageMax}`,
     weight ? `${weight.above ?? ''}-${weight.upTo ?? ''}` : '', basisOf(c).key,
   ].join('|')
 }
 
-function comparisonEvaluation<K extends ComparisonKind>(kind: K, { comparison: c, ruleId, metricKey, level, reasons }: Candidate): ComparisonEvaluation<K> {
+function comparisonEvaluation<K extends ComparisonKind>(kind: K, testSlug: string, { comparison: c, ruleId, metricKey, level, reasons }: Candidate): ComparisonEvaluation<K> {
   const { entry } = c
   const shown = c.shown!
   const { percentile, interval, range } = shownRank(c)
@@ -288,7 +292,8 @@ function comparisonEvaluation<K extends ComparisonKind>(kind: K, { comparison: c
   if (entry.orientationOnly && !entry.fieldRanking) limits.push('protocol_differs')
   if (entry.fieldRanking) limits.push('competition_field')
   if (shown.tier === 'orientation') limits.push('small_sample')
-  if (!shown.percentiles.length && !shown.bands.length) limits.push('center_only')
+  // Unter 50 Personen steht nicht einmal der Abstand da; das sagt schon `small_sample`.
+  else if (!shown.percentiles.length && !shown.bands.length) limits.push('center_only')
   if (shown.tier === 'quartiles' && shown.percentiles.length) limits.push('coarse_rank')
   if (range && (range.from == null || range.to == null) && shown.tier !== 'quartiles') limits.push('outside_range')
   if (entry.quality === 'C' || entry.quality === 'D') limits.push('low_source_quality')
@@ -296,7 +301,7 @@ function comparisonEvaluation<K extends ComparisonKind>(kind: K, { comparison: c
 
   return {
     kind, available: true, ruleId, metricKey,
-    basisKey: comparisonKey(kind, c),
+    basisKey: comparisonKey(kind, c, testSlug, metricKey),
     ownDiscipline: reasons.includes('own_discipline'),
     group: {
       label: entry.cohortLabel, cohort: entry.cohort, persons: shown.persons, tier: shown.tier, sex: entry.sex, ageMin: entry.ageMin, ageMax: entry.ageMax,
@@ -424,7 +429,7 @@ export function evaluateResult(results: StoredResult[], result: StoredResult, { 
   const assessment = assessPerformance(results, result, { context, maxAge, published })
   const compared = <K extends ComparisonKind>(kind: K): ComparisonEvaluation<K>[] | Unavailable<K> => {
     const hits = selection.all.filter((c) => kindOfEntry(c.comparison.entry) === kind)
-    return hits.length ? hits.map((c) => comparisonEvaluation(kind, c)) : { kind, available: false, reason: comparisonGap(kind, result, context, selection) }
+    return hits.length ? hits.map((c) => comparisonEvaluation(kind, result.testSlug, c)) : { kind, available: false, reason: comparisonGap(kind, result, context, selection) }
   }
   return {
     norm: compared('norm'),
