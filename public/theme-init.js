@@ -27,11 +27,18 @@
 window.addEventListener('error', function (e) {
   var s = e.target;
   if (!s || s.tagName !== 'SCRIPT' || s.type !== 'module' || document.querySelector('#root > *')) return;
-  function neu() {
+  // Unter /assets/ ist auch ein 404 ein Jahr haltbar: erst am Zwischenspeicher vorbei holen, sonst
+  // bekäme jedes Neuladen dieselbe Antwort. Das gilt bei jedem Fehlschlag, auch wenn nicht neu geladen wird.
+  var frisch = fetch(s.src, { cache: 'reload' }).then(
+    function (r) { return r.arrayBuffer().then(function () { return r.ok; }); }
+  ).catch(function () { return false; });
+  function neu(da) {
+    // Je Minute ein Versuch, und noch einer, wenn die Datei inzwischen wieder da ist.
+    var merke = da ? 'kydon.startDa' : 'kydon.startNeu';
     try {
-      var zuletzt = Number(sessionStorage.getItem('kydon.startNeu') || 0);
+      var zuletzt = Number(sessionStorage.getItem(merke) || 0);
       if (Date.now() - zuletzt < 60000) return;
-      sessionStorage.setItem('kydon.startNeu', String(Date.now()));
+      sessionStorage.setItem(merke, String(Date.now()));
     } catch (f) {
       return;
     }
@@ -42,5 +49,5 @@ window.addEventListener('error', function (e) {
     sw.addEventListener('controllerchange', function () { location.reload(); });
     sw.getRegistration().then(function (r) { if (r) return r.update(); }).catch(function () {});
   }
-  setTimeout(neu, 1000);
+  setTimeout(function () { frisch.then(neu); }, 1000);
 }, true);

@@ -14,6 +14,8 @@ import { stubSession } from './helpers'
  */
 const TYP: Record<string, string> = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' }
 const BILDSCHIRM = /\/assets\/HistoryScreen-/
+/** Welche Datei gerade fehlt: der Bildschirm, oder das Startpaket selbst (V9). */
+let welche = BILDSCHIRM
 type Lage = 'heil' | 'fehlt' | 'haengt'
 let lage: Lage
 let server: Server & { closeAllConnections(): void }
@@ -21,10 +23,11 @@ let anfragen: number
 test.beforeEach(async () => {
   test.setTimeout(120_000)
   lage = 'heil'
+  welche = BILDSCHIRM
   anfragen = 0
   server = createServer((req, res) => {
     const pfad = decodeURIComponent(req.url!.split('?')[0])
-    const gemeint = BILDSCHIRM.test(pfad)
+    const gemeint = welche.test(pfad)
     if (gemeint) anfragen++
     if (gemeint && lage === 'haengt') return
     const datei = join(PRUEF_DIST, pfad)
@@ -79,3 +82,25 @@ test('V8 der Browser hat das 404 aufgehoben: ist es wieder da, hilft «Neu laden
   await context.close()
 })
 
+
+for (const [name, muster] of [['das Startpaket', /\/assets\/index-[^/]*\.js$/], ['der Stil des Startpakets', /\/assets\/index-[^/]*\.css$/]] as const)
+  test(`V9 beim ersten Besuch fehlte ${name} (404, ein Jahr haltbar): ist es wieder da, startet die App beim nächsten Öffnen`, async ({ browser }) => {
+    welche = muster
+    lage = 'fehlt'
+    const context = await browser.newContext()
+    const page = await context.newPage()
+    await page.goto(url(), { waitUntil: 'load' })
+    await page.waitForTimeout(1_500)
+    lage = 'heil'
+    const gut = () => page.evaluate(() => (document.querySelector('#root')?.childElementCount ?? 0) > 0 && [...document.styleSheets].some((s) => /assets\/index-/.test(s.href ?? '') && s.cssRules.length > 0))
+    const versuche: boolean[] = []
+    for (let i = 0; i < 3; i++) {
+      if (i < 2) await page.reload({ waitUntil: 'load' })
+      else await page.goto(url(), { waitUntil: 'load' })
+      await page.waitForTimeout(2_000)
+      versuche.push(await gut())
+    }
+    console.log('  [V9]', name, 'neu geladen, neu geladen, neu geöffnet:', versuche)
+    expect(versuche.at(-1)).toBe(true)
+    await context.close()
+  })
