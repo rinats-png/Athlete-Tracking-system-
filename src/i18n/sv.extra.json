@@ -5042,6 +5042,9 @@
         "tabata": "Åtta rundor med 20 sekunders arbete och 10 sekunders vila. I träningsstudien från 1996 var det sju till åtta mycket hårda rundor på cykel.",
         "kickboxing": "Matchtid enligt reglerna ({{name}}) för ringen. På mattan gäller kortare tider beroende på ålder och turnering."
       },
+      "caution": {
+        "max_60_60": "Mycket hårt. Bara om du redan är van vid hårda intervaller, och bara när du är väl uppvärmd. Inte vid feber, infektion eller besvär. Vid hjärtsjukdom, graviditet eller läkares träningsförbud: rådgör med läkare först. Sluta direkt vid yrsel eller smärta."
+      },
       "cap": "Högst (sek)",
       "blocks": "Block",
       "roundsPerBlock": "Rundor per block",

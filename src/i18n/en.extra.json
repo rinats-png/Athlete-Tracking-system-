@@ -5042,6 +5042,9 @@
         "tabata": "Eight rounds of 20 seconds of work and 10 seconds of rest. The 1996 training study used seven to eight very hard rounds on a bike.",
         "kickboxing": "Bout time from the rules ({{name}}) for the ring. On the mat, shorter times apply depending on age and tournament."
       },
+      "caution": {
+        "max_60_60": "Very hard. Only if you are already used to hard intervals, and only when well warmed up. Not with a fever, an infection or symptoms. With a heart condition, pregnancy or a medical ban on exercise, get medical clearance first. Stop immediately if you feel dizzy or have pain."
+      },
       "cap": "At most (sec)",
       "blocks": "Blocks",
       "roundsPerBlock": "Rounds per block",
