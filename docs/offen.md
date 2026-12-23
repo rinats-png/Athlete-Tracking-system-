@@ -970,6 +970,7 @@ für Athleten (643 → 810) liessen sich so nicht nachstellen.
 - Gebaut nach der Regel der Gegenprüfung VER-3: Bestätigt die Wiederholung einen Rückgang oder Fortschritt, sagt die App das mit Datum, statt nur «innerhalb der Schwankung». Urteile und Zählungen unverändert. Umfang: `docs/sprint/GESTUETZTE-VERAENDERUNG.md`.
 - Zweite Prüfung am Stand 30761603: Nein (Satz bei alten Ergebnissen und Blöcken falsch, Widerspruch daneben, Wortlaut). Behoben: Der Satz nennt Anfang und Ende, vergleichbare Messungen und das Mittel als Vergleichswert. Dritte Prüfung (3b791fbd): Nein in drei Punkten (Vergleichswert zweideutig, Verneinung im Leistungsprofil, Verbesserung von vor dem Block). Behoben, noch nicht nachgeprüft. Offen: Gesamtlauf, Durchsicht der Übersetzungen.
 - Der Formulierungsdienst (`supabase/functions/_shared/phrase.ts`) lässt die neuen Angaben `heldAbove`, `heldBelow` und `otherWithin` durch, seine Anweisung erklärt sie dem Sprachmodell aber nicht. Änderung und Auslieferung nur mit Freigabe des Betreibers.
+- Bekannte Grenze (Entscheid Koordination): Die Trainer-Übersicht zählt je Test den Verlauf über alle Messungen (`trendCounts`) und nennt die Zeitraumangabe nicht. Sie kann «Keine klare Veränderung» melden, während beim Athleten eine Veränderung anhält. Mitzählen schliesst Auflage 2 der Gegenprüfung aus.
 - Trainernachweis und Testziel zeigen die Angabe nicht. Stärken und Entwicklungsmöglichkeiten (`cloud/b-staerken`) können `heldChange` nach der Übernahme lesen.
 - Die Regel ist eine KYDON-Regel ohne wissenschaftliche Quelle.
 
