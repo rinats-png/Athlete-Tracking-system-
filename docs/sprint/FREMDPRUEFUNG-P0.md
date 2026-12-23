@@ -880,6 +880,30 @@ vorbei, nicht bei 404.
   liefern weiter die Startseite. Vorhandene Dateien gehen vor.
 - *Speicherreserve:* gelesen, kein Fund. 46 Fälle der betroffenen Dateien grün, 1 übersprungen.
 
+## Stufe 1 (`b22ddac0`): Abgleich läuft während der Löschung
+
+Echter lokaler Stapel, Datenbank und App aus `origin/main` (`fcb5f5c8`). Kam die Löschung durch, blieb auf dem Server keine Zeile
+des Kontos zurück und keine entstand neu. Ja bleibt.
+
+| Fall | Antwort auf das Schreiben | Danach |
+|---|---|---|
+| App, erster Upload kommt nach der Löschung an (3 Läufe) | 409, `23503` | 0 Zeilen |
+| App, Änderung kommt danach an (3 Läufe) | 200, `[]` | 0 Zeilen |
+| App, zweites Fenster desselben Geräts (3 Läufe) | 409, `23503` | 0 Zeilen |
+| Schreiben hängt in der Datenbank, Löschung läuft durch | 409 | 0 Zeilen |
+| Schreiben fertig, noch nicht festgeschrieben | 201, Löschung wartet | 0 Zeilen |
+| Zwischen Datenlöschung und Anmeldekonto (Schritte einzeln nachgespielt) | 201 | fällt mit dem Anmeldekonto |
+| 6 Schreiber ohne Pause, 8 Konten | 3820-mal 201, 4319-mal 409 | 0 Zeilen |
+
+Durchsucht: alle Tabellen in `public`, `auth`, `storage` nach der Kontokennung, ohne das Protokoll des Anmeldedienstes. Grund ist
+`owner_id … references auth.users on delete cascade`. Ob die Produktion diese Schlüssel hat, ist nicht geprüft; der Betreiber kann es
+lesend abfragen (`pg_constraint`).
+
+Grenzen: Bricht die Löschung vor dem Anmeldekonto ab, bleiben späte Zeilen bis zum zweiten Versuch. Ein zweites offenes Fenster der
+heutigen App schreibt den Bestand beim nächsten Tippen wieder auf das Gerät (2 von 2), nicht auf den Server.
+`auth.audit_log_entries` behält 3 Einträge mit Kontokennung und Benutzername. Nicht geprüft: Team, Gesundheitsangaben unter Last,
+`track`, Dateiablage.
+
 ## Notiz für den Betreiber: Anfragen an die Produktion am 23.12.2026
 
 Ein Fehler dieser Prüfung. Zwei alte Baue mit der echten Serveradresse liefen in einem eigenen Browsergerüst ohne
