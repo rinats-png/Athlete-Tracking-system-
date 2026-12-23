@@ -100,7 +100,7 @@ test.describe('M11: unmögliche Werte', () => {
   test('Gruppentest: 4000 kg und ein leeres Datum sperren das Speichern', async ({ page }) => {
     await coach(page)
     await page.goto('/trainer/gruppentest?test=grip_strength&tag=2026-05-01', { waitUntil: 'domcontentloaded' })
-    const save = page.getByRole('button', { name: /Werte speichern/ })
+    const save = page.getByRole('button', { name: /Werte? speichern/ })
     await page.getByLabel('Ida').fill('4000')
     await expect(page.getByRole('alert')).toHaveText('Höchstens 120 kg')
     await expect(save).toBeDisabled()

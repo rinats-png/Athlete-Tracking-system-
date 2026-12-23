@@ -196,27 +196,28 @@ test('N3 nach dem Neuladen werden der gesicherte und der getippte Wert genannt',
 })
 
 test('N4 die Testtagwahl nimmt nur gemeinsame Personen mit und lässt den Zieltag in Ruhe', async ({ page }) => {
-  await open(page, group('d2'), store([day('d1'), day('d2', ['kader-jonas', 'kader-mira'])]))
+  // Sprint: ein Test mit Messverfahren.
+  const sprint = (id: string, athleteIds?: string[]) => ({ ...day(id, athleteIds), testSlugs: ['sprint_30m'] })
+  await open(page, `/trainer/gruppentest?test=sprint_30m&tag=${TODAY}&testtag=d2`, store([sprint('d1'), sprint('d2', ['kader-jonas', 'kader-mira'])]))
   const method = page.getByTestId('method-field').locator('select')
-  const options = await method.locator('option').evaluateAll((all) => all.map((o) => (o as HTMLOptionElement).value).filter(Boolean))
-  await method.selectOption(options[1])
-  await page.getByLabel('Mira').fill('33')
+  await method.selectOption('light_gate')
+  await page.getByLabel('Mira').fill('4.3')
   await page.getByTestId('testday-select').selectOption('d1')
   await page.getByTestId('testday-select').selectOption('d2')
   // Mira ist in beiden Tagen: der Wert ist mitgegangen und wieder zurück.
-  await expect(page.getByLabel('Mira')).toHaveValue('33')
+  await expect(page.getByLabel('Mira')).toHaveValue(/^4[.,]3$/)
   await page.getByTestId('testday-select').selectOption('d1')
-  await method.selectOption(options[0])
-  await page.getByLabel('Tim Berger').fill('40')
-  await page.getByLabel('Jonas Weber').fill('50')
-  await page.evaluate((d) => sessionStorage.setItem(`kydon.draft.group.grip_strength|${d}|d2`, '{"kader-jonas":49}'), TODAY)
+  await method.selectOption('hand_stopwatch')
+  await page.getByLabel('Tim Berger').fill('4.1')
+  await page.getByLabel('Jonas Weber').fill('5.1')
+  await page.evaluate((d) => sessionStorage.setItem(`kydon.draft.group.sprint_30m|${d}|d2`, '{"kader-jonas":4.9}'), TODAY)
   await page.getByTestId('testday-select').selectOption('d2')
-  await expect(page.getByLabel('Jonas Weber')).toHaveValue('49')
-  await expect(method).toHaveValue(options[1])
+  await expect(page.getByLabel('Jonas Weber')).toHaveValue(/^4[.,]9$/)
+  await expect(method).toHaveValue('light_gate')
   await page.getByTestId('testday-select').selectOption('d1')
-  await expect(page.getByLabel('Tim Berger')).toHaveValue('40')
-  await expect(page.getByLabel('Jonas Weber')).toHaveValue('50')
-  await expect(method).toHaveValue(options[0])
+  await expect(page.getByLabel('Tim Berger')).toHaveValue(/^4[.,]1$/)
+  await expect(page.getByLabel('Jonas Weber')).toHaveValue(/^5[.,]1$/)
+  await expect(method).toHaveValue('hand_stopwatch')
 })
 
 test.describe('Kiosk', () => {
@@ -230,7 +231,7 @@ test.describe('Kiosk', () => {
   test('B9 Wert aus dem anderen Fenster', async ({ page, context }) => {
     await open(page, KIOSK)
     await page.getByTestId('kiosk-athlete-kader-tim').click()
-    await page.getByTestId('kiosk-input-1').fill('4')
+    await page.getByTestId('kiosk-input-1').fill('41')
     const other = await context.newPage()
     await go(other, group())
     await other.getByLabel('Tim Berger').fill('45')
@@ -239,7 +240,7 @@ test.describe('Kiosk', () => {
     await expect(page.getByTestId('kiosk-save')).toBeDisabled()
     await expect(page.getByTestId('kiosk-save')).toBeEnabled()
     await expect(page.getByTestId('kiosk-save')).toHaveText('Als weiteren Wert speichern')
-    await expect(page.getByTestId('kiosk-input-1')).toHaveValue('4')
+    await expect(page.getByTestId('kiosk-input-1')).toHaveValue('41')
   })
 
   test('B6 die Zurück-Taste fragt nach, das Neuladen warnt', async ({ page }) => {

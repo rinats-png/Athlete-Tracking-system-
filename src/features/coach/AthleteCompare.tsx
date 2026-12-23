@@ -206,6 +206,7 @@ function TestBlock({ comparison, locale }: { comparison: TestComparison; locale:
               return (
                 <tr key={entry.athleteId} className="border-b border-line/60">
                   <td className="px-3 py-2">
+                    <span className="readout mr-2">{entry.rank}</span>
                     <PersonName name={nameOf(entry.athleteId)} />
                   </td>
                   <td className="px-3 py-2" data-testid="compare-value">

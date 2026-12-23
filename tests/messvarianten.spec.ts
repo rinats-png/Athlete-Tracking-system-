@@ -185,7 +185,7 @@ test('Gruppentest und Kiosk: eine Variante für die Station landet an jedem Erge
   await page.getByLabel('Test', { exact: false }).first().selectOption('pull_up_max_reps')
   await page.getByTestId('variant-pullGrip').selectOption('1')
   await page.getByLabel('Mara', { exact: true }).fill('10')
-  await page.getByRole('button', { name: /Werte speichern/ }).click()
+  await page.getByRole('button', { name: /Werte? speichern/ }).click()
   await expect(page.getByText(/^1 Ergebnis\S* gespeichert/)).toBeVisible()
   await page.goto('/trainer/kiosk?test=squat_jump', { waitUntil: 'domcontentloaded' })
   await page.getByTestId('variant-holdSeconds').selectOption('2')
