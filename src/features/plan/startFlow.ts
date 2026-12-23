@@ -12,6 +12,7 @@ import { getTest } from '@/data/testCatalog'
 import { pick } from '@/i18n/pick'
 import type { AppLocale } from '@/i18n/locales'
 import { planMode } from '@/domain/planMode'
+import { adviceMode } from '@/lib/adviceMode'
 import { riegelExponent, riegelGroup } from '@/domain/riegel'
 import { ageFromBirthDate } from '@/lib/format'
 import { loadHint, type LoadHint } from '@/domain/progression'
@@ -75,9 +76,13 @@ export function sheetParts(session: StoredPlannedSession, plan: StartPlan, ctx: 
 
 export type SheetHint = 'double' | 'progression' | 'youth'
 
-/** Der Hinweis zur Last nach den Regeln dieses Baus (`data/progressionRules.ts`). */
+/**
+ * Der Hinweis zur Last nach den Regeln dieses Baus (`data/progressionRules.ts`).
+ * Steigerungen sind Empfehlungen (`adviceMode`); «Technik vor Last» unter 18
+ * bremst nur und hängt darum nicht an deren Schalter.
+ */
 export const loadHintOf = (ctx: Omit<Parameters<typeof loadHint>[0], 'mode' | 'rules'>): LoadHint | null =>
-  loadHint({ ...ctx, mode: planMode(import.meta.env?.VITE_TRAINING_PLAN), rules: { twoForTwo: PROGRESSION_RULES[0], double: DOUBLE_PROGRESSION, youth: YOUTH_TECHNIQUE_FIRST } })
+  loadHint({ ...ctx, mode: ctx.minor ? planMode(import.meta.env?.VITE_TRAINING_PLAN) : adviceMode(), rules: { twoForTwo: PROGRESSION_RULES[0], double: DOUBLE_PROGRESSION, youth: YOUTH_TECHNIQUE_FIRST } })
 
 /** Je Position der Hinweis, wenn eine Regel für mehr Last spricht, unter 18 «Technik vor Last»; der Zwischenstand steht erst im Satz-Log. */
 export function sheetProgression(session: StoredPlannedSession, parts: SheetPart[], ctx: { byId: Map<string, LibraryExercise> | null; blocks: StoredTrainingBlock[]; workouts: StoredWorkout[]; today: string; minor: boolean }): Record<number, SheetHint> {
@@ -113,7 +118,7 @@ export function paceOffers(s: StartSuggestion & { kind: 'run_intervals' | 'run_f
   const targetM = s.kind === 'run_intervals' ? s.workM : distanceFromPlan(s.planText)
   const trials = results.map(timeTrialOf).filter((x) => x != null)
   const group = riegelGroup(profile?.sex, ageFromBirthDate(profile?.birthDate ?? null, new Date(`${today}T12:00:00Z`)))
-  const fromTest = paceFromTest(trials, targetM, PACE_RULES[0], planMode(import.meta.env?.VITE_TRAINING_PLAN), today, riegelExponent(group))
+  const fromTest = paceFromTest(trials, targetM, PACE_RULES[0], adviceMode(), today, riegelExponent(group))
   const test = fromTest ? { paceSPerKm: fromTest.paceSPerKm, day: fromTest.trial.day, group, exponent: fromTest.exponent, testName: (() => { const def = getTest(fromTest.trial.testSlug); return def ? pick(def.name, locale) : fromTest.trial.testSlug })() } : null
   return { plan: targetFromPlan('pace_km', s.planText), last: last?.mode === 0 ? (last.value ?? null) : null, test }
 }

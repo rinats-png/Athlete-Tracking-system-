@@ -119,7 +119,7 @@ async function openSession(page: Page, completions: unknown[], birthDate?: strin
 }
 
 test('Nr. 2 Bildschirm: 8 · 8 · 6 hält die Last, 8 · 8 · 8 mit Reserve nennt den Schritt ohne Betrag', async ({ page }) => {
-  test.skip(process.env.VITE_TRAINING_PLAN !== 'preview', 'nur im Vorschaubau sichtbar')
+  test.skip(process.env.VITE_TRAINING_PLAN !== 'preview' || process.env.VITE_PLAN_ADVICE !== 'preview', 'nur im Vorschaubau sichtbar')
   await openSession(page, [done(3, three(8, 8, 6))])
   const card = page.getByTestId('setlog-double')
   await expect(card).toHaveAttribute('data-state', 'hold')
@@ -130,6 +130,14 @@ test('Nr. 2 Bildschirm: 8 · 8 · 6 hält die Last, 8 · 8 · 8 mit Reserve nenn
   await expect(card).toContainText('entscheidest du')
   // Die Last bleibt, wie sie war: nichts wird für den Athleten erhöht.
   await expect(page.getByTestId('setlog-0-0-weightKg')).toHaveValue('80')
+  await expect(page.getByTestId('setlog-progression')).toHaveCount(0)
+})
+
+test('Nr. 2 Bildschirm ohne Vorschlagsschalter: kein Hinweis zur Last, die letzte Last bleibt stehen', async ({ page }) => {
+  test.skip(process.env.VITE_TRAINING_PLAN !== 'preview' || process.env.VITE_PLAN_ADVICE === 'preview', 'nur im Bau wie die Auslieferung')
+  await openSession(page, [done(3, three(10, 10, 10)), done(6, three(10, 10, 10))])
+  await expect(page.getByTestId('setlog-0-0-weightKg')).toHaveValue('80')
+  await expect(page.getByTestId('setlog-double')).toHaveCount(0)
   await expect(page.getByTestId('setlog-progression')).toHaveCount(0)
 })
 

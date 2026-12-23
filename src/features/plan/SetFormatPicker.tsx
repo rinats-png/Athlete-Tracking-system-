@@ -4,6 +4,7 @@ import { ListOrdered } from 'lucide-react'
 import { SET_FORMATS, setFormat, type SetFormat } from '@/data/setFormats'
 import { methodSelectable } from '@/domain/methodClass'
 import { planMode, statusVisible } from '@/domain/planMode'
+import { adviceMode } from '@/lib/adviceMode'
 import { MethodClassInfo } from '@/features/shared/MethodClassInfo'
 import { currentFormat, repTotal, type FormatRow } from '@/domain/setFormats'
 import { cn } from '@/lib/utils'
@@ -20,7 +21,7 @@ export function SetFormatPicker({ index, rows, onPick }: { index: number; rows: 
   const picked = setFormat(currentFormat(rows))
   const formats = SET_FORMATS.filter((f) => methodSelectable(f.klass, planMode(import.meta.env?.VITE_TRAINING_PLAN)))
   /** Eine ungeprüfte Form schlägt keine Last vor (Regel 11): die leichteren Stufen gehen ohne Anteil weiter. */
-  const pick = (f: SetFormat) => onPick(statusVisible(f.status, planMode(import.meta.env?.VITE_TRAINING_PLAN)) ? f : { ...f, steps: f.steps.map((s) => (s.share != null ? { ...s, share: 0 } : s)) })
+  const pick = (f: SetFormat) => onPick(statusVisible(f.status, adviceMode()) ? f : { ...f, steps: f.steps.map((s) => (s.share != null ? { ...s, share: 0 } : s)) })
   // Der Satz folgt den Zeilen: trägt eine einen Anteil, war die Last ein Vorschlag.
   const suggested = rows.some((r) => !!r.share)
   const chip = (on: boolean) => cn('min-h-11 rounded-pill border px-3 text-[13px]', on ? 'border-accent bg-accent-quiet text-accent-text' : 'border-line')

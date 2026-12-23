@@ -21,6 +21,7 @@ import { announce, cueCount, cueDone } from '@/lib/workoutCues'
 import { BAR_WEIGHTS_KG, plateLine, plateLoad } from '@/domain/plates'
 import { loadHintOf } from '@/features/plan/startFlow'
 import { planMode } from '@/domain/planMode'
+import { adviceMode } from '@/lib/adviceMode'
 import { localDay } from '@/domain/diary'
 import { applyFormat, carryFormat, clearFormat, copyRow, formatShortfall, withoutLoadSuggestions } from '@/domain/setFormats'
 import { setFormat, type SetFormat } from '@/data/setFormats'
@@ -226,7 +227,7 @@ export function SetLogger({ session, exercises, planSubs, blocks, workouts = [],
 }) {
   const { t } = useTranslation()
   const [swaps, setSwaps] = useState<Swap[]>(initial?.swaps ?? [])
-  const [rows, setRows] = useState<Record<number, Row[]>>(() => Object.fromEntries(Object.entries(reopenUncounted(initial?.rows ?? {})).map(([i, list]) => [i, withoutLoadSuggestions(list, planMode(import.meta.env?.VITE_TRAINING_PLAN))])))
+  const [rows, setRows] = useState<Record<number, Row[]>>(() => Object.fromEntries(Object.entries(reopenUncounted(initial?.rows ?? {})).map(([i, list]) => [i, withoutLoadSuggestions(list, adviceMode())])))
   const [picking, setPicking] = useState<number | null>(null)
   const [gear, setGearState] = useState<string[]>(readGear)
   const setGear = (next: string[]) => {

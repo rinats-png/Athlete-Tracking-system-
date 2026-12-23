@@ -16,6 +16,7 @@ import { TimeReminderPanel } from '@/features/plan/TimeReminderPanel'
 import { PlanExportButton, SaveTemplateButton } from '@/features/plan/PlanFileTools'
 import { SessionWhy } from '@/features/plan/SessionWhy'
 import { blockText, sessionName, sessionSource, verdictLine } from '@/features/plan/planText'
+import { adviceMode } from '@/lib/adviceMode'
 import { trainingPlanMode } from '@/features/plan/PlanPreviewScreen'
 import { lockedPlan } from '@/domain/selfMadePlan'
 import { PlanLockedPage } from '@/features/plan/PlanLockedPage'
@@ -69,7 +70,7 @@ export function BlockScreen() {
   const dm = (x: string) => `${x.slice(8, 10)}.${x.slice(5, 7)}.`
   const dated = occurrences(block, today)
   const slot = (s: StoredPlannedSession) => (block.rotation ? t('own.slot', { letter: String.fromCharCode(64 + s.day) }) : t(`plan.day.${s.day}`))
-  const next = report.finished && !off ? nextBlockSuggestion(block, report) : null
+  const next = report.finished && adviceMode() !== 'off' ? nextBlockSuggestion(block, report) : null
 
   const apply = (s: StoredPlannedSession, change: { day?: number; removed?: boolean }) => {
     const res = overrideSession(block, s.id, change, reason, new Date().toISOString())

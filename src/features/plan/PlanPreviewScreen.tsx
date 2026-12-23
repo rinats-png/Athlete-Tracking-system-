@@ -18,6 +18,7 @@ import { familyOfDiscipline, HIGH_INTENSITY_BUDGET, planBlock } from '@/domain/t
 import { weekPlanMethods } from '@/domain/builtInMethods'
 import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
 import { planMode } from '@/domain/trainingRules'
+import { adviceMode } from '@/lib/adviceMode'
 import { adoptBlock } from '@/domain/trainingBlock'
 import { newId } from '@/lib/store/localStore'
 import { TRAINING_RULES, TRAINING_SOURCES } from '@/data/trainingRules'
@@ -44,7 +45,8 @@ export function PlanPreviewScreen() {
   const locale = useLocale()
   const { data, saveTrainingBlock, trainingBlocks } = useAppData()
   const navigate = useNavigate()
-  const mode = trainingPlanMode()
+  // Berechnen heisst empfehlen: hängt am eigenen Schalter, nicht an der Vorschau.
+  const mode = adviceMode()
   const profile = data.profile
   const family = familyOfDiscipline(profile.disciplineId)
   const [params] = useSearchParams()

@@ -11,7 +11,7 @@ import { requirementGap } from '@/domain/requirementGap'
 import { dataConfidence } from '@/domain/performanceView'
 import { assessmentGate, GATE_MAX_AGE_DAYS, type GateLevel } from '@/domain/planGate'
 import { familyOfDiscipline } from '@/domain/trainingPlan'
-import { planMode } from '@/domain/planMode'
+import { adviceMode } from '@/lib/adviceMode'
 import { disciplineById } from '@/data/sportProfiles'
 import { pick } from '@/i18n/pick'
 import { useLocale } from '@/features/shared/useLocale'
@@ -33,7 +33,7 @@ export function PlanGateScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
   const { data } = useAppData()
-  const mode = planMode(import.meta.env?.VITE_TRAINING_PLAN)
+  const mode = adviceMode()
   const profile = data.profile
   const discipline = disciplineById(profile.disciplineId)
   // Berechnen kann KYDON nur für die Pilotfamilien; empfehlen (KYDON-Coach) auch
