@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { toAppLocale } from '@/i18n/locales'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ScreenHeader } from '@/features/shared/ScreenHeader'
@@ -33,7 +34,7 @@ export function ExerciseLibraryScreen() {
   const [name, setName] = useState('')
   const [newMuscle, setNewMuscle] = useState<Muscle | ''>('')
   const [message, setMessage] = useState<string | null>(null)
-  const lang = i18n.language.startsWith('de') ? 'de' : 'en'
+  const lang = toAppLocale(i18n.language)
   const entries = useMemo(() => searchLibrary(query, customExercises, muscle, lang).filter((e) => !e.key || !LEGACY_TO_REGISTRY[e.key]), [query, customExercises, muscle, lang])
   const [tab, setTab] = useState<'db' | 'mine'>('db')
   const { exercises } = useLibrary()

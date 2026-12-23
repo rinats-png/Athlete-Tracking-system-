@@ -26,6 +26,7 @@ export async function loadContentRoots(): Promise<unknown[]> {
     import('@/data/additionReasons'),
     import('@/data/equipment'),
     import('@/data/equipmentPresets'),
+    import('@/data/exercises'),
     import('@/data/methodEvidence'),
     import('@/data/operator'),
     import('@/data/pricing'),
@@ -49,7 +50,19 @@ export async function loadContentRoots(): Promise<unknown[]> {
 /** Sprachen, für die Inhalte ergänzt werden können. */
 export type ContentTable = Record<string, string>
 
-const augmented = new Set<string>()
+/** Eingetragene Sprachen samt Tabelle: später geladene Inhalte brauchen sie noch einmal. */
+const augmented = new Map<string, ContentTable>()
+const late: unknown[] = []
+
+/**
+ * Inhalte, die erst mit ihrem Bildschirm kommen (Referenzarchiv) und deshalb
+ * nicht oben stehen: sonst lüde sie jeder Start in sechs Sprachen mit. Trägt
+ * die schon geladenen Sprachen sofort nach, spätere mit `augmentContent`.
+ */
+export function registerLateContent(root: unknown): void {
+  late.push(root)
+  for (const [lang, table] of augmented) translate([root], lang, table)
+}
 
 /**
  * Trägt die Übersetzung einer Sprache in alle Inhaltsobjekte ein.
@@ -59,7 +72,11 @@ const augmented = new Set<string>()
  */
 export async function augmentContent(lang: string, table: ContentTable): Promise<void> {
   if (augmented.has(lang)) return
-  const roots = await loadContentRoots()
+  translate([...(await loadContentRoots()), ...late], lang, table)
+  augmented.set(lang, table)
+}
+
+function translate(roots: unknown[], lang: string, table: ContentTable): void {
   const visited = new WeakSet<object>()
   const walk = (node: unknown): void => {
     if (!node || typeof node !== 'object' || visited.has(node)) return
@@ -77,5 +94,4 @@ export async function augmentContent(lang: string, table: ContentTable): Promise
     for (const v of Array.isArray(o) ? o : Object.values(o)) walk(v)
   }
   for (const root of roots) walk(root)
-  augmented.add(lang)
 }

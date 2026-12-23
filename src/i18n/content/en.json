@@ -9982,5 +9982,305 @@
   "Change of direction measured separately for each leg; the straight sprint does not show turns. Our own assignment, without a norm.": {
     "en": "Change of direction measured separately for each leg; the straight sprint does not show turns. Our own assignment, without a norm.",
     "de": "Richtungswechsel je Bein getrennt gemessen; der Sprint geradeaus zeigt Wenden nicht. Eigene Zuordnung, ohne Norm."
+  },
+  "Back squat (barbell)": {
+    "en": "Back squat (barbell)",
+    "de": "Kniebeuge (Langhantel)"
+  },
+  "Front squat": {
+    "en": "Front squat",
+    "de": "Frontkniebeuge"
+  },
+  "Hack squat": {
+    "en": "Hack squat",
+    "de": "Hackenschmidt-Kniebeuge"
+  },
+  "Leg press": {
+    "en": "Leg press",
+    "de": "Beinpresse"
+  },
+  "Bulgarian split squat": {
+    "en": "Bulgarian split squat",
+    "de": "Bulgarian Split Squat"
+  },
+  "Lunges": {
+    "en": "Lunges",
+    "de": "Ausfallschritte"
+  },
+  "Leg extension": {
+    "en": "Leg extension",
+    "de": "Beinstrecker"
+  },
+  "Lying leg curl": {
+    "en": "Lying leg curl",
+    "de": "Beinbeuger liegend"
+  },
+  "Seated leg curl": {
+    "en": "Seated leg curl",
+    "de": "Beinbeuger sitzend"
+  },
+  "Romanian deadlift": {
+    "en": "Romanian deadlift",
+    "de": "Rumänisches Kreuzheben"
+  },
+  "Conventional deadlift": {
+    "en": "Conventional deadlift",
+    "de": "Kreuzheben konventionell"
+  },
+  "Sumo deadlift": {
+    "en": "Sumo deadlift",
+    "de": "Sumo-Kreuzheben"
+  },
+  "Adductor machine": {
+    "en": "Adductor machine",
+    "de": "Adduktoren-Maschine"
+  },
+  "Box jumps": {
+    "en": "Box jumps",
+    "de": "Box Jumps"
+  },
+  "Hip thrust": {
+    "en": "Hip thrust",
+    "de": "Hip Thrust"
+  },
+  "Glute bridge": {
+    "en": "Glute bridge",
+    "de": "Glute Bridge"
+  },
+  "Abductor machine": {
+    "en": "Abductor machine",
+    "de": "Abduktoren-Maschine"
+  },
+  "Standing calf raise": {
+    "en": "Standing calf raise",
+    "de": "Wadenheben stehend"
+  },
+  "Seated calf raise": {
+    "en": "Seated calf raise",
+    "de": "Wadenheben sitzend"
+  },
+  "Bench press (barbell)": {
+    "en": "Bench press (barbell)",
+    "de": "Bankdrücken (Langhantel)"
+  },
+  "Incline bench press (barbell)": {
+    "en": "Incline bench press (barbell)",
+    "de": "Schrägbankdrücken (Langhantel)"
+  },
+  "Dumbbell bench press": {
+    "en": "Dumbbell bench press",
+    "de": "Kurzhantel-Bankdrücken"
+  },
+  "Dumbbell incline press": {
+    "en": "Dumbbell incline press",
+    "de": "Kurzhantel-Schrägbankdrücken"
+  },
+  "Chest press machine": {
+    "en": "Chest press machine",
+    "de": "Brustpresse Maschine"
+  },
+  "Cable fly": {
+    "en": "Cable fly",
+    "de": "Fliegende (Kabel)"
+  },
+  "Pec deck": {
+    "en": "Pec deck",
+    "de": "Butterfly"
+  },
+  "Push-ups": {
+    "en": "Push-ups",
+    "de": "Liegestütze"
+  },
+  "Lat pulldown (wide)": {
+    "en": "Lat pulldown (wide)",
+    "de": "Latzug breit"
+  },
+  "Lat pulldown (close)": {
+    "en": "Lat pulldown (close)",
+    "de": "Latzug eng"
+  },
+  "Barbell row": {
+    "en": "Barbell row",
+    "de": "Langhantelrudern"
+  },
+  "One-arm dumbbell row": {
+    "en": "One-arm dumbbell row",
+    "de": "Kurzhantelrudern einarmig"
+  },
+  "Seated cable row": {
+    "en": "Seated cable row",
+    "de": "Kabelrudern sitzend"
+  },
+  "T-bar row": {
+    "en": "T-bar row",
+    "de": "T-Bar-Rudern"
+  },
+  "Chest-supported row": {
+    "en": "Chest-supported row",
+    "de": "Rudermaschine (Chest Supported)"
+  },
+  "Cable pullover": {
+    "en": "Cable pullover",
+    "de": "Überzüge (Kabel)"
+  },
+  "Back extensions": {
+    "en": "Back extensions",
+    "de": "Hyperextensions"
+  },
+  "Face pulls": {
+    "en": "Face pulls",
+    "de": "Face Pulls"
+  },
+  "Overhead press (barbell)": {
+    "en": "Overhead press (barbell)",
+    "de": "Schulterdrücken (Langhantel)"
+  },
+  "Dumbbell shoulder press": {
+    "en": "Dumbbell shoulder press",
+    "de": "Schulterdrücken (Kurzhantel)"
+  },
+  "Shoulder press machine": {
+    "en": "Shoulder press machine",
+    "de": "Schulterpresse Maschine"
+  },
+  "Lateral raise (dumbbell)": {
+    "en": "Lateral raise (dumbbell)",
+    "de": "Seitheben (Kurzhantel)"
+  },
+  "Cable lateral raise": {
+    "en": "Cable lateral raise",
+    "de": "Seitheben (Kabel)"
+  },
+  "Reverse fly": {
+    "en": "Reverse fly",
+    "de": "Reverse Flys"
+  },
+  "Front raise": {
+    "en": "Front raise",
+    "de": "Frontheben"
+  },
+  "Arnold press": {
+    "en": "Arnold press",
+    "de": "Arnold Press"
+  },
+  "Shrugs": {
+    "en": "Shrugs",
+    "de": "Shrugs"
+  },
+  "Barbell curl": {
+    "en": "Barbell curl",
+    "de": "Bizepscurls (Langhantel)"
+  },
+  "Dumbbell curl": {
+    "en": "Dumbbell curl",
+    "de": "Bizepscurls (Kurzhantel)"
+  },
+  "Hammer curl": {
+    "en": "Hammer curl",
+    "de": "Hammercurls"
+  },
+  "Preacher curl": {
+    "en": "Preacher curl",
+    "de": "Scottcurls"
+  },
+  "Cable curl": {
+    "en": "Cable curl",
+    "de": "Kabelcurls"
+  },
+  "Concentration curl": {
+    "en": "Concentration curl",
+    "de": "Konzentrationscurls"
+  },
+  "Triceps pushdown": {
+    "en": "Triceps pushdown",
+    "de": "Trizepsdrücken (Kabel)"
+  },
+  "Overhead triceps extension": {
+    "en": "Overhead triceps extension",
+    "de": "Overhead-Trizepsdrücken"
+  },
+  "Skull crusher": {
+    "en": "Skull crusher",
+    "de": "Skullcrusher"
+  },
+  "Close-grip bench press": {
+    "en": "Close-grip bench press",
+    "de": "Enges Bankdrücken"
+  },
+  "Triceps kickback": {
+    "en": "Triceps kickback",
+    "de": "Trizeps-Kickbacks"
+  },
+  "Crunches": {
+    "en": "Crunches",
+    "de": "Crunches"
+  },
+  "Hanging leg raise": {
+    "en": "Hanging leg raise",
+    "de": "Beinheben hängend"
+  },
+  "Cable crunch": {
+    "en": "Cable crunch",
+    "de": "Kabel-Crunches"
+  },
+  "Russian twist": {
+    "en": "Russian twist",
+    "de": "Russian Twist"
+  },
+  "Ab wheel rollout": {
+    "en": "Ab wheel rollout",
+    "de": "Ab-Wheel Rollout"
+  },
+  "Farmer's walk": {
+    "en": "Farmer's walk",
+    "de": "Farmers Walk"
+  },
+  "Kettlebell swing": {
+    "en": "Kettlebell swing",
+    "de": "Kettlebell Swing"
+  },
+  "Power clean": {
+    "en": "Power clean",
+    "de": "Umsetzen (Power Clean)"
+  },
+  "Stair climber": {
+    "en": "Stair climber",
+    "de": "Stepper"
+  },
+  "Bike ergometer": {
+    "en": "Bike ergometer",
+    "de": "Fahrrad-Ergometer"
+  },
+  "UK population, reference age ±2.5 years": {
+    "en": "UK population, reference age ±2.5 years",
+    "de": "Bevölkerung Grossbritannien, Stützstelle ±2,5 Jahre"
+  },
+  "Below age 16 the source measured seated and counts the best value of both hands; shown here is the right hand.": {
+    "en": "Below age 16 the source measured seated and counts the best value of both hands; shown here is the right hand.",
+    "de": "Die Quelle hat unter 16 Jahren sitzend gemessen und zählt den besten Wert beider Hände; hier steht die rechte Hand."
+  },
+  "At this age the source mixes seated and standing measurements and different devices. The comparison is therefore for orientation only.": {
+    "en": "At this age the source mixes seated and standing measurements and different devices. The comparison is therefore for orientation only.",
+    "de": "Die Quelle mischt in diesem Alter sitzend und stehend Gemessenes und verschiedene Geräte. Der Vergleich ist deshalb nur eine Orientierung."
+  },
+  "Applies to the reference protocol of the source (seated, hydraulic dynamometer). The app’s instructions measure standing; values are only partly comparable.": {
+    "en": "Applies to the reference protocol of the source (seated, hydraulic dynamometer). The app’s instructions measure standing; values are only partly comparable.",
+    "de": "Gilt für das Bezugsprotokoll im Messverfahren (sitzend, hydraulisches Dynamometer). Die Anleitung der App misst stehend; Werte sind nur eingeschränkt vergleichbar."
+  },
+  "Judo, male seniors — meta-analysis, index": {
+    "en": "Judo, male seniors — meta-analysis, index",
+    "de": "Judo, männliche Senioren — Metaanalyse, Index"
+  },
+  "Judo, male seniors — meta-analysis, throws": {
+    "en": "Judo, male seniors — meta-analysis, throws",
+    "de": "Judo, männliche Senioren — Metaanalyse, Würfe"
+  },
+  "Judo, male juniors (U21) — meta-analysis, index": {
+    "en": "Judo, male juniors (U21) — meta-analysis, index",
+    "de": "Judo, männliche Junioren (U21) — Metaanalyse, Index"
+  },
+  "Judo, male juniors (U21) — meta-analysis, throws": {
+    "en": "Judo, male juniors (U21) — meta-analysis, throws",
+    "de": "Judo, männliche Junioren (U21) — Metaanalyse, Würfe"
   }
 }

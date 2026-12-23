@@ -41,12 +41,17 @@ import { readByAi } from '@/data/referencesBase'
 import { REFERENCE_VERSION } from '@/data/referenceModel'
 import { percentileShort, ruleIdOf } from '@/domain/referenceSelection'
 import { formerRatingOf } from '@/domain/referenceHistory'
+import { ARCHIVED_REFERENCES } from '@/data/referencesArchive'
+import { registerLateContent } from '@/i18n/contentRegistry'
 import { pick } from '@/i18n/pick'
 import { isVariantKey } from '@/domain/testVariants'
 import { methodChoicesFor, protocolSpecFor } from '@/data/protocolTexts'
 import { VariantLine } from '@/features/shared/VariantFields'
 import { MethodLine } from '@/features/shared/MethodMark'
 import { isOutdatedProtocol } from '@/domain/protocolRevision'
+
+// Frühere Einordnungen in der Sprache der Person; das Archiv kommt erst mit diesem Bildschirm.
+registerLateContent(ARCHIVED_REFERENCES)
 
 /**
  * Die Ergebnisanalyse (Konzept §15–§18).

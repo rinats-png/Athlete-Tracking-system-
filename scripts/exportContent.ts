@@ -5,6 +5,7 @@
  */
 import { writeFileSync } from 'node:fs'
 import { loadContentRoots } from '../src/i18n/contentRegistry'
+import { ARCHIVED_REFERENCES } from '../src/data/referencesArchive'
 
 const seen = new Map<string, string>()
 const visited = new WeakSet<object>()
@@ -20,7 +21,8 @@ function walk(node: unknown): void {
   }
   for (const v of Array.isArray(o) ? o : Object.values(o)) walk(v)
 }
-for (const root of await loadContentRoots()) walk(root)
+// Das Archiv kommt in der App erst mit seinem Bildschirm (`registerLateContent`).
+for (const root of [...(await loadContentRoots()), ARCHIVED_REFERENCES]) walk(root)
 const out: Record<string, { de: string; en: string }> = {}
 for (const [en, de] of seen) out[en] = { en, de }
 writeFileSync(process.argv[2] ?? 'content.export.json', JSON.stringify(out, null, 2))
