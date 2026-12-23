@@ -124,6 +124,34 @@ Beide roten Läufe sind derselbe eigene Fall mit 25 Meldungen und zeigen P4. Dan
 
 Echter Server und echte Konten, echtes iPhone, WebKit, Muttersprachler für die neuen Texte, der volle Themenlauf auf fc1f7cb1 (dort nur die Fälle zu Beschwerden und die eigenen).
 
+### Nachtrag: Zusammenführung mit der Integration
+
+Stand 23. Dezember 2026, geprüft an 379033f8 (b571cf0e plus Integration 20643c6a plus fünf Folgecommits). **Keine fachliche Freigabe.**
+
+**Urteil: an 379033f8 noch nicht, nach Z1 und Z2 ja.** Beide sind Folgen der Zusammenführung, keine Fehler im Verhalten der App. Eine neue Prüfrunde braucht es dafür nicht, wenn die genannten Fälle danach grün sind. Das Ja gilt nicht für eine Auslieferung; P3, Verfall, N5 und die Entscheide bleiben offen.
+
+| Nr. | Befund | Nötig |
+|---|---|---|
+| Z1 | Der Test `straight_punches_30s` kam von unserer Seite, die neuen Register von der Integration. In `auswertungsarten.json` fehlt sein Eintrag unter `orientierung_bedarf`; `AUSWERTUNGSARTEN.md` und `TESTSTATUS.md` zählen 161 statt 162 Tests. In `TESTSTATUS.md` ging die Zeile beim Auflösen des Konflikts verloren (20949300). Der Prüffall `bewertungsarten.spec.ts:345` ist deshalb in `preview`/`off` und `on` rot; er hängt nicht vom Bau ab. | Eintrag ergänzen, dann `npm run status:referenzen -- --stand` und `npm run status:auswertungen -- --stand` |
+| Z2 | `zielausblick.spec.ts:105` ist im Bau `off` rot: Er erwartet den Abschnitt «Selbst trainieren», den die Karte dort absichtlich weglässt. Der Fall kommt so aus der Integration. | Erwartung an den Bau binden |
+| Z3 | Der eigene Fall «Laufende Uhr mit jedem Format» war in `on` einmal rot: Nach «zurück» blieb der Hauptbereich 5 s leer. Danach viermal ganz grün, dazu 60 von 60 gezielten Wiederholungen grün (höchstens 0,8 s). **Ursache nicht nachgewiesen.** Die Uhr wurde in der Zusammenführung nicht geändert. | beobachten, falls er im Volllauf wiederkommt |
+
+**Verluste beim Einmischen:** Der Merge 20949300 weicht nur in neun Dateien von der maschinellen Zusammenführung ab: `TESTSTATUS.md` (Z1) und acht Sprachdateien. Dort sind in allen acht Sprachen alle Schlüssel und Wortlaute beider Seiten da (Vergleich je Schlüssel gegen die gemeinsame Basis). `lever.unrated` kommt von der Integration, `lever.tooFew` behält unseren neutralen Wortlaut; das ist richtig, der andere sagte, «wo die Zeit hingehört». Bei den Merges innerhalb der Integration habe ich die Handauflösungen der letzten Stufen angesehen, im Code kein Verlust.
+
+**`planEnabled`:** Unsere Seite hatte die Funktion als unbenutzt entfernt, die Integration brauchte sie neu; ein Konflikt entstand dabei nicht, nur ein Typfehler. Einziger Nutzer ist die Karte «Wie es weitergeht» (`OutlookPanel.tsx`). Sie liest den Plan-Schalter und nicht `adviceMode`. Das umgeht den Empfehlungsschalter nicht: Die Karte nennt nur, welche Fähigkeit der Test misst, mit Verweis auf die Suche. Gegenprobe Kniebeuge 40 kg und 200 kg: gleicher Text, gleiche Verweise, keine Dosis, dazu der Satz «Keine Trainingsempfehlung». Die Suche zeigt danach ungeprüfte Einheiten mit Hinweis. Eine selbst gestartete Einheit nennt die Vorgabe ihrer Vorlage (z. B. 75 % 1RM), aber keine daraus berechneten Kilogramm.
+
+**Weitere neue Stellen der Integration:** Ziel, Entwicklung, Messfehler, «ohne Einstufung» und Fragen an KYDON geben Auskunft über Messungen, keine Belastung. Alle früheren Abfragen von `adviceMode` sind noch da. Der eigene Durchgang über alle Seiten nach Empfehlungswortlaut ist in `preview`/`off` grün.
+
+**Folgecommits:**
+
+- Hinweis auf fehlende Programme (26594c29): in `on` in acht Sprachen bei 320 px ohne Überlauf, in `preview`/`off` nicht da.
+- `netlify.toml` und `.env.example` (379033f8): `VITE_PLAN_ADVICE` steht auf `off`, der Prüffall verlangt genau das. Eine Einstellung in der Oberfläche von Netlify sieht er nicht.
+- `langzeit-ui` in `on` (5f9ca172): Die Fälle zur Athletenbindung laufen jetzt mit einem eigenen Plan und sind grün. **T1 ist erledigt.**
+- `leistungsbewertungAnsicht`: Nach dem Klick wartet der Fall auf den gewählten Zustand, das ist kein Pflaster. Die Frist für die Überschrift stieg zusätzlich auf 15 s; das ist nur mehr Zeit. Die Ursache des früheren roten Laufs bleibt offen.
+- METHODENSTAND, ABGLEICH und EINZELBEWERTUNG: Die verlangten Berichtigungen stehen drin. Die Werte zu Nr. 63 stimmen mit der Quelle überein (PubMed, [10.3390/ijerph17124506](https://doi.org/10.3390/ijerph17124506)).
+
+**Läufe:** neun Dateien in `preview`/`off`: 161 bestanden, 34 übersprungen, 1 rot (Z1). In `on`: 151 bestanden, 43 übersprungen, 2 rot (Z1, Z3). Zwei Dateien in `off`: 19 bestanden, 11 übersprungen, 1 rot (Z2). Je zwei der bestandenen Fälle in den ersten beiden Läufen sind eigene Sonden und nicht im Repository. `preview`/`preview` und den Volllauf fährt die Sitzung selbst.
+
 ## Zweite Prüfung
 
 Stand 23. Dezember 2026, geprüft an 9722019a (`cloud/s-methoden-klassen`), mit eigenen Bauten `off`, `on` und `preview`. Am Produktcode wurde nichts geändert. Die Abschnitte weiter unten beschreiben die erste Prüfung an 024df0fc.
