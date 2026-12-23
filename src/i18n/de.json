@@ -1184,6 +1184,7 @@
   "diary": {
     "restDay": {
       "label": "Ruhetag",
+      "newDay": "Ein neuer Tag hat begonnen. Nichts gespeichert – bitte noch einmal antippen.",
       "undo": "Ruhetag zurücknehmen",
       "yes": "Ja",
       "state": {

@@ -1184,6 +1184,7 @@
   "diary": {
     "restDay": {
       "label": "Hviledag",
+      "newDay": "En ny dag er begyndt. Intet gemt – tryk igen.",
       "undo": "Fortryd hviledag",
       "yes": "Ja",
       "state": {

@@ -81,3 +81,46 @@ test('ein alter Eintrag ohne Einheit heisst nirgends Ruhetag', async ({ page }) 
   await page.getByRole('button', { name: 'Vortag' }).click()
   await expect(page.getByTestId('day-state')).toHaveText('Noch nichts zum Training dokumentiert – zählt nicht als 0.')
 })
+
+test('Übersicht mit Ergebnissen: der Ruhetag ist auch dort mit einem Tipp zu setzen', async ({ page }) => {
+  await openDemo(page)
+  await expect(page.getByTestId('athlete-today')).toBeVisible()
+  // Der Demobestand hat heute eine Einheit; ohne sie ist der Tag offen.
+  await page.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+    for (const a of s.athletes) { a.diary = []; a.workouts = a.workouts.filter((w: { day: string }) => w.day !== new Date().toLocaleDateString('sv')) }
+    localStorage.setItem('kydon.data.v1', JSON.stringify(s))
+  })
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  const today = page.getByTestId('athlete-today')
+  await today.getByRole('button', { name: 'Ruhetag', exact: true }).click()
+  await expect(today.getByTestId('day-state')).toHaveText('Ruhetag – zählt als 0.')
+  expect((await gespeichert(page)).map((e) => e.restDay)).toEqual([true])
+})
+
+const tage = (page: import('@playwright/test').Page) => gespeichert(page).then((d) => (d as { day: string; restDay?: boolean }[]).map((e) => [e.day, e.restDay]))
+
+test('Mitternacht: ein Tipp nach 0 Uhr schreibt nicht still auf den Vortag', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-12-23T23:59:00') })
+  await openGuest(page)
+  const card = page.getByTestId('diary-today')
+  await expect(card.getByTestId('day-state')).toContainText('Noch nichts')
+  // Die Uhr springt, ohne dass ein Zeitgeber lief: die Karte zeigt noch den 23.
+  await page.clock.setSystemTime(new Date('2026-12-24T00:01:00'))
+  await card.getByRole('button', { name: 'Ruhetag', exact: true }).click()
+  await expect(card.getByTestId('new-day')).toBeVisible()
+  expect(await tage(page)).toEqual([])
+  await card.getByRole('button', { name: 'Ruhetag', exact: true }).click()
+  await expect.poll(() => tage(page)).toEqual([['2026-12-24', true]])
+})
+
+test('Mitternacht: die Karte zeichnet den neuen Tag von selbst', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-12-23T23:59:00') })
+  await openGuest(page)
+  const card = page.getByTestId('diary-today')
+  await card.getByRole('button', { name: 'Ruhetag', exact: true }).click()
+  await expect(card.getByTestId('day-state')).toHaveText('Ruhetag – zählt als 0.')
+  await page.clock.fastForward('02:00')
+  await expect(card.getByTestId('day-state')).toContainText('Noch nichts')
+  expect(await tage(page)).toEqual([['2026-12-23', true]])
+})

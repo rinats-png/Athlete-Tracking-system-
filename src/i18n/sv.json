@@ -1184,6 +1184,7 @@
   "diary": {
     "restDay": {
       "label": "Vilodag",
+      "newDay": "En ny dag har börjat. Inget sparades – tryck igen.",
       "undo": "Ångra vilodag",
       "yes": "Ja",
       "state": {

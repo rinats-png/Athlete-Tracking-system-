@@ -1184,6 +1184,7 @@
   "diary": {
     "restDay": {
       "label": "Rustdag",
+      "newDay": "Er is een nieuwe dag begonnen. Niets opgeslagen – tik nog eens.",
       "undo": "Rustdag terugnemen",
       "yes": "Ja",
       "state": {

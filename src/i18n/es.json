@@ -1184,6 +1184,7 @@
   "diary": {
     "restDay": {
       "label": "Día de descanso",
+      "newDay": "Ha empezado un nuevo día. No se ha guardado nada; toca otra vez.",
       "undo": "Anular día de descanso",
       "yes": "Sí",
       "state": {
