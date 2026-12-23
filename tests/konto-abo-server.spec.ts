@@ -40,6 +40,7 @@ async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userG
   const calls: string[] = []
   const logged: Record<string, unknown>[] = []
   const state = { deleted: false }
+  const flags: unknown[] = []
   const fetch = async (input: string, init: { method?: string; body?: unknown } = {}) => {
     const url = new URL(input)
     const method = init.method ?? 'GET'
@@ -83,6 +84,7 @@ async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userG
     auth: {
       getUser: async () => ({ data: { user: { id: 'u1' } }, error: null }),
       admin: {
+        updateUserById: async (_: string, change: unknown) => { flags.push(change); return { error: null } },
         deleteUser: async () => ({ error: authGone || authErrors-- > 0 ? { message: 'auth' } : null }),
         getUserById: async () => (authGone ? { data: { user: null }, error: { code: 'user_not_found' } } : { data: { user: { id: 'u1' } }, error: null }),
       },
@@ -93,7 +95,7 @@ async function run(name: string, { subs = [] as Sub[], rows = [] as Row[], userG
   const make = await load(name, ['Deno', 'fetch', '__client', 'console'])
   make({ env: { get: (k: string) => env[k] }, serve: (h: typeof serve) => { serve = h } }, fetch, client, { ...console, error: () => {} })
   const online = () => { offline = false; down = '' }
-  return { online, stripe, serve: serve!, calls, logged, state, status: () => Object.fromEntries([...stripe].map(([id, s]) => [id, s.status])) }
+  return { online, stripe, serve: serve!, calls, logged, state, flags, status: () => Object.fromEntries([...stripe].map(([id, s]) => [id, s.status])) }
 }
 
 const remove = (serve: (req: Request) => Promise<Response>) => serve(new Request('http://f/delete-account', { method: 'POST', headers: { Authorization: 'Bearer t' } }))
@@ -243,6 +245,7 @@ test.describe('Anmeldekonto löschen', () => {
     const f = await run('delete-account', { authErrors: 3 })
     const first = await remove(f.serve)
     expect([first.status, (await first.json()).error]).toEqual([500, 'auth_delete_failed'])
+    expect(f.flags, 'andere Geräte erfahren, dass die Daten weg sind').toEqual([{ app_metadata: { data_deleted: true } }])
     expect((await remove(f.serve)).status).toBe(200)
   })
 })

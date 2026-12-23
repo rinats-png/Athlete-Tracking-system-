@@ -356,6 +356,26 @@ export async function deleteAccount(): Promise<DeleteAccountOutcome> {
 }
 
 /**
+ * Vor einem automatischen Abgleich: Hat ein anderes Gerät die Daten dieses Kontos gelöscht, ohne dass das
+ * Anmeldekonto fiel? Dann gliche dieses Gerät gegen einen leeren Stand ab: es leerte sich und schriebe Neues
+ * wieder hinauf. Beim ersten Mal geht der Abgleich aus; wer ihn danach selbst wieder einschaltet, darf das.
+ */
+export async function deletedElsewhere(): Promise<boolean> {
+  try {
+    const supabase = await getSupabase()
+    const user = (await supabase?.auth.getUser())?.data.user
+    if (user?.app_metadata?.data_deleted !== true) return false
+    const note = readDeletion()
+    if (note?.user === user.id && note.partial) return false
+    notePartial(user.id)
+    setSyncEnabled(false)
+    return true
+  } catch {
+    return false
+  }
+}
+
+/**
  * PASSWORT ZURÜCKSETZEN, ZWEITER TEIL: der Rücksprung aus der Mail. Erkannt
  * wird er in `session.ts` (`recoveryLinkOf`, ohne den Client zu laden); hier
  * wird die Sitzung übernommen und das neue Passwort gesetzt.

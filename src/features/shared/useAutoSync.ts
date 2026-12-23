@@ -88,6 +88,8 @@ export function useAutoSync(): SyncAttention {
     running.current = true
     let failed = false
     try {
+      const { deletedElsewhere } = await import('@/lib/supabase/auth')
+      if (await deletedElsewhere()) return
       const { syncOnce } = await import('@/lib/supabase/sync')
       // Der Bestand wird erst in der Sperre gelesen (syncOnce), nicht hier.
       const report = await syncOnce(syncTarget)

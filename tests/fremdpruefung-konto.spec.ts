@@ -50,3 +50,22 @@ test('L2: nach einem unklaren Versuch vergisst die App den Verdacht nicht durch 
   await expect(page.getByRole('alertdialog').getByRole('alert')).toBeVisible()
   expect(await page.evaluate(() => localStorage.getItem('kydon.account.deleting.v1'))).not.toBeNull()
 })
+
+/** Zweites Gerät nach halber Löschung (B3): Der Server vermerkt am Anmeldekonto, dass die Daten gelöscht sind. */
+test('B3: das zweite Gerät leert sich nicht und lädt nichts hinauf', async ({ browser }) => {
+  const server = new FakeServer()
+  server.pools = { [USER]: USER }
+  const { page, context } = await device(browser, server, filledStore())
+  await syncRun(page)
+  const before = await page.evaluate(() => localStorage.getItem('kydon.data.v1'))
+  server.documents = []
+  server.series = []
+  await context.route('**/auth/v1/user', (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: JSON.stringify({ id: USER, email: 'pruef@baseline.test', app_metadata: { data_deleted: true } }) }))
+  await page.reload()
+  await page.waitForTimeout(6_000)
+  expect([server.documents.length, server.series.length]).toEqual([0, 0])
+  expect(JSON.parse((await page.evaluate(() => localStorage.getItem('kydon.data.v1')))!).athletes).toHaveLength(JSON.parse(before!).athletes.length)
+  await profil(page)
+  await expect(page.getByTestId('delete-partial')).toBeVisible()
+  expect(await page.evaluate(() => localStorage.getItem('kydon.sync.enabled'))).toBe('off')
+})
