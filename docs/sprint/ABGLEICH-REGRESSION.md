@@ -283,6 +283,26 @@ bereit:
 
 A2 (nachgehende Uhr) braucht weiter keine Frage: der Widerruf gilt sofort überall.
 
+### Stand `3e8bc32d`: voller Satz
+
+Ohne Migration: Gesundheit und Konten 79 von 79 (W4 eingeschlossen), Regression, Abmelden und Rechte 56 von 56, je
+ein Lauf. Abgleich ohne Migration, alles mit Migration und die alten Fassungen laufen noch.
+
+### Stand `a712348c`: neue Einwilligung aus der alten App nach einem Widerruf (N1)
+
+Entschieden ist: Bei einer Zusage der alten App, die ein fremder Widerruf nicht kennt, wird immer gefragt. Gemessen
+mit der wirklichen alten App, je ein Lauf. A1, A2 und A3 sind an diesem Stand ebenfalls grün (je ein Lauf).
+Typprüfung und `npm run security` ohne Fehler.
+
+| Fall | Ergebnis |
+|---|---|
+| A4 neues Gerät widerruft, alte App übernimmt es und willigt neu ein | eine Frage; bis dahin gilt und erscheint nichts. «Ja»: Befund auf beiden Geräten, das alte fragt nach dem Aktualisieren nicht noch einmal. «Nein»: überall weg |
+| A5 beide Reihenfolgen, Uhr der alten App richtig oder 30 Minuten vor | Frage auf dem neuen Gerät, der Befund bleibt; nach «Ja» gilt es überall |
+| A5 beide Reihenfolgen, Uhr der alten App **30 Minuten nach** | die alte App schickt weder Einwilligung noch Befund hinaus, meldet aber «fertig». Auf dem neuen Gerät gilt bis dahin der Widerruf, ohne Frage. Nach dem Aktualisieren des alten Geräts kommt die Frage, der Befund ist noch da, nach «Ja» gilt es überall |
+
+Im letzten Fall ist nichts verloren, solange das alte Gerät irgendwann aktualisiert wird. Dass die alte App den
+Befund nicht sendet, lässt sich in ihr nicht mehr ändern.
+
 ## Alte App-Fassungen: welche Geräte übrig bleiben, und ob der Server sie abweisen kann
 
 Prüfung und Vorschlag, **nichts gebaut**; die Entscheidung liegt beim Betreiber. Anlass: E6, E8 und S7 oben.

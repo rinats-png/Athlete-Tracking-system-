@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
-import { abgleichen, anmelden, ruhe, type Geraet } from './geraet'
-import { antworten, befunde, befundLoeschen, einGeraet, gesundheit, laborErlaubt, laborWiderrufen, neu, offen, schichtAbgleichen, serverLabor, trainerMitSchluessel, verknuepfen, zeigt, zweiGeraete } from './schicht'
+import { abgleichen, aktiver, anmelden, ruhe, uhrStellen, type Geraet } from './geraet'
+import { antworten, befund, befunde, befundLoeschen, einGeraet, gesundheit, laborErlaubt, laborWiderrufen, neu, offen, schichtAbgleichen, serverLabor, trainerMitSchluessel, verknuepfen, zeigt, zweiGeraete } from './schicht'
 import { APP, festhalten, sql, type Konto } from './stack'
 
 /**
@@ -182,3 +182,83 @@ for (const gilt of [true, false])
       expect.soft(anderes).toMatchObject({ geraet: [], erlaubt: false })
     }
   })
+
+async function laborEinwilligen(g: Geraet) {
+  await gesundheit(g)
+  await g.page.getByTestId('consent-lab').getByRole('button', { name: 'Einwilligen' }).click()
+  await expect.poll(() => laborErlaubt(g)).toBe(true)
+}
+
+for (const gilt of [true, false])
+  test(`A4 neues Gerät widerruft, die alte App erfährt es und willigt danach neu ein: es wird einmal gefragt, dann «${gilt ? 'Ja, sie gilt' : 'Nein'}»`, async ({ browser }) => {
+    const { k, eins, zwei, phrase } = await zweiGeraete(browser, 'a4')
+    await aktualisieren(eins)
+    await laborWiderrufen(eins)
+    await schichtAbgleichen(eins, phrase)
+    await schichtAbgleichen(zwei, phrase)
+    const alt = { erlaubt: await laborErlaubt(zwei), befunde: await befunde(zwei) }
+    await laborEinwilligen(zwei)
+    await befund(zwei, 61, '2026-11-02')
+    await schichtAbgleichen(zwei, phrase)
+    await schichtAbgleichen(eins, phrase)
+    const gefragt = await lage(eins, k, phrase)
+    eins.netz = true
+    await antworten(eins, gilt)
+    await ruhe(eins)
+    for (const g of [eins, zwei, eins]) await schichtAbgleichen(g, phrase)
+    const danachEins = await lage(eins, k, phrase)
+    const zweiNeu = await danach(zwei, k, phrase)
+    await schichtAbgleichen(eins, phrase)
+    const ende = await lage(eins, k, phrase)
+    festhalten(`a4-${gilt ? 'ja' : 'nein'}`, { alt, gefragt, danachEins, zweiNeu, ende })
+    expect(alt, 'Ausgangslage: die alte App hat den Widerruf übernommen').toEqual({ erlaubt: false, befunde: [] })
+    expect.soft(gefragt, 'gefragt, bis dahin gilt und erscheint nichts').toMatchObject({ erlaubt: false, einwilligungGefragt: 1, laborwerte: 0 })
+    const soll = gilt ? { geraet: [61], erlaubt: true, einwilligungGefragt: 0, fehltGefragt: 0, server: [61] } : { geraet: [], erlaubt: false, einwilligungGefragt: 0, fehltGefragt: 0, server: [] }
+    expect.soft(danachEins, 'nach der Antwort, mit der alten App daneben').toMatchObject(soll)
+    expect.soft(zweiNeu, 'das andere Gerät nach dem Aktualisieren, ohne zweite Frage').toMatchObject(soll)
+    expect.soft(ende).toMatchObject(soll)
+  })
+
+/**
+ * Geht die Uhr der alten App nach, schickt sie weder die neue Einwilligung noch
+ * den Befund hinaus: die neue erfährt davon erst, wenn das Gerät aktualisiert ist.
+ */
+for (const zuerst of ['neu', 'alt'] as const)
+  for (const minuten of [0, 30, -30])
+    test(`A5 Uhr der alten App ${minuten} Minuten vor, ${zuerst === 'neu' ? 'das neue Gerät widerruft, danach willigt die alte App neu ein' : 'die alte App willigt neu ein, danach widerruft ein neues Gerät, das davon nichts weiss'}: es wird gefragt, und der Befund geht nicht still verloren`, async ({ browser }) => {
+      const { k, eins, zwei, phrase } = await zweiGeraete(browser, 'a5')
+      await aktualisieren(eins)
+      if (zuerst === 'neu') {
+        await laborWiderrufen(eins)
+        await schichtAbgleichen(eins, phrase)
+        await schichtAbgleichen(zwei, phrase)
+      }
+      await uhrStellen(zwei, minuten * 60_000)
+      if (zuerst === 'alt') await laborWiderrufen(zwei)
+      await laborEinwilligen(zwei)
+      await befund(zwei, 61, '2026-11-02')
+      await schichtAbgleichen(zwei, phrase)
+      const gesendet = (await serverLabor(k, phrase)).lebend.includes(61)
+      if (zuerst === 'alt') await laborWiderrufen(eins)
+      await schichtAbgleichen(eins, phrase)
+      const amNeuen = await lage(eins, k, phrase)
+      const zweiNeu = await danach(zwei, k, phrase)
+      const einwilligung = (await aktiver(zwei)).health.consents
+      await schichtAbgleichen(eins, phrase)
+      const amNeuenDanach = await lage(eins, k, phrase)
+      let ja = null
+      if (zweiNeu.einwilligungGefragt) {
+        zwei.netz = true
+        await antworten(zwei, true)
+        await ruhe(zwei)
+        for (const g of [zwei, eins]) await schichtAbgleichen(g, phrase)
+        ja = { zwei: await lage(zwei, k, phrase), eins: await lage(eins, k, phrase) }
+      }
+      festhalten(`a5-${zuerst}-${minuten}`, { gesendet, amNeuen, zweiNeu, einwilligung, amNeuenDanach, ja })
+      const offen = { geraet: [61], erlaubt: false, einwilligungGefragt: 1, laborwerte: 0 }
+      if (gesendet) expect.soft(amNeuen, 'auf dem neuen Gerät: gefragt, bis dahin gilt und erscheint nichts').toMatchObject(offen)
+      else expect.soft(amNeuen, 'auf dem neuen Gerät gilt der Widerruf').toMatchObject({ geraet: [], erlaubt: false, laborwerte: 0 })
+      expect.soft(zweiNeu, 'auf der aktualisierten alten App: gefragt, der Befund ist noch da').toMatchObject(offen)
+      expect.soft(ja?.zwei, 'nach «Ja»').toMatchObject({ geraet: [61], erlaubt: true, einwilligungGefragt: 0, server: [61] })
+      expect.soft(ja?.eins, 'nach «Ja», auf dem anderen Gerät').toMatchObject({ geraet: [61], erlaubt: true, einwilligungGefragt: 0 })
+    })
