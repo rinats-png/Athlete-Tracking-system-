@@ -5,12 +5,17 @@
   "src/lib/supabase/sync.ts"
  ],
  "haengtAb": [],
- "status": "in Arbeit",
+ "status": "verworfen",
  "id": "T-K1",
  "titel": "Kollisionsprobe 1",
  "abnahme": "x",
  "wer": "Sitzung A",
  "angelegt": "2026-12-23T16:54Z",
  "seit": "2026-12-23T16:54Z",
- "aktiv": "2026-12-23T16:54Z"
+ "aktiv": "2026-12-23T16:55Z",
+ "verdichtungen": 35,
+ "tokenAus": 1908330,
+ "tokenGelesenMio": 614,
+ "ergebnis": "Probe bestanden",
+ "gleich": 0
 }
