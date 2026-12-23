@@ -1,0 +1,16 @@
+{
+ "art": "bau",
+ "prio": 2,
+ "schreibt": [
+  "src/data/library/"
+ ],
+ "haengtAb": [],
+ "status": "in Arbeit",
+ "id": "FKL-1",
+ "titel": "b-formelklaerung-2: Rohschlüssel bei 10RM, Klärungsdatei, Je Hand",
+ "wer": "Schutzregeln",
+ "abnahme": "Fall für die Anzeige, Zweitprüfung Formelabgleich E",
+ "angelegt": "2026-12-23T17:04Z",
+ "seit": "2026-12-23T17:04Z",
+ "aktiv": "2026-12-23T17:04Z"
+}
