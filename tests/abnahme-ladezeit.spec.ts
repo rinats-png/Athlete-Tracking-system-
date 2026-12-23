@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { openDemo, openGuest } from './helpers'
+import { netz } from './ohneNetz'
 
 /**
  * Unabhängig: Was zeigt die App, solange der Zusatzteil des Wörterbuchs fehlt?
@@ -86,7 +87,7 @@ for (const rolle of ['Athlet', 'Trainer'] as const)
     await page.reload({ waitUntil: 'domcontentloaded' })
     await page.waitForFunction(() => !!navigator.serviceWorker.controller)
     await lauschen(page)
-    await context.setOffline(true)
+    await netz(context, false)
     const titel = new Set<string>()
     for (const l of SPRACHEN) {
       await sprache(page, l)

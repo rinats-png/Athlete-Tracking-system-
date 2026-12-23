@@ -13,6 +13,7 @@ import { eligibleRules, needsSupervisionNote } from '../src/domain/trainingRules
 import { heatSensitive, needsEffortConfirmation } from '../src/features/tests/preparation'
 import type { StoredTrainingBlock } from '../src/lib/store/localStore'
 import { openDemo, openGuest, readDict } from './helpers'
+import { netz } from './ohneNetz'
 
 /**
  * Unabhängige Abnahme der Schutzregeln (docs/sprint/ABNAHMEKRITERIEN-NEU.md,
@@ -395,7 +396,7 @@ test('S18: ohne Netz stehen Sperre und Warnzeichen', async ({ page, context }) =
   await page.reload()
   await page.waitForFunction(() => !!navigator.serviceWorker.controller)
   await auf(page, '/ernaehrung')
-  await context.setOffline(true)
+  await netz(context, false)
   await auf(page, '/ernaehrung')
   await expect(page.getByTestId('nutrition-reference-minor')).toBeVisible()
   await auf(page, '/peakweek')
