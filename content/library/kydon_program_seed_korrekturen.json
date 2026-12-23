@@ -42,7 +42,7 @@
         {
           "doi": "10.1249/mss.0b013e3180304570",
           "cite": "Helgerud et al. 2007, Med Sci Sports Exerc 39(4):665–671",
-          "fulltext_checked": true
+          "fulltext_checked": false
         },
         {
           "doi": "10.1007/s40279-013-0029-x",
@@ -97,7 +97,7 @@
         {
           "doi": "10.1249/mss.0b013e3180304570",
           "cite": "Helgerud et al. 2007, Med Sci Sports Exerc 39(4):665–671",
-          "fulltext_checked": true
+          "fulltext_checked": false
         }
       ],
       "grund": "DOI-Tippfehler: 10.1007/s40279-013-0029-y existiert nicht (doi.org 404, Crossref 404). Buchheit & Laursen 2013 Part I ist 10.1007/s40279-013-0029-x (PMID 23539308, Sports Med 43(5):313–338). Der Link im Plandetail führte ins Leere."
@@ -122,12 +122,12 @@
         {
           "doi": "10.3389/fphys.2014.00033",
           "cite": "Stöggl & Sperlich 2014, Front Physiol 5:33",
-          "fulltext_checked": true
+          "fulltext_checked": false
         },
         {
           "doi": "10.1007/s40279-024-02034-z",
           "cite": "Silva Oliveira et al. 2024, Sports Med 54(8):2071–2095 (Systematic Review/Meta)",
-          "fulltext_checked": true
+          "fulltext_checked": false
         }
       ],
       "grund": "Erstautor laut PubMed (PMID 38717713) und Crossref: Silva Oliveira P. Fundstelle ergänzt. Die Angabe «Volltext geprüft» stammt aus dem Seed und ist hier nicht nachprüfbar (Abnahmemappe)."
@@ -147,7 +147,7 @@
         {
           "doi": "10.1080/02701367.2004.10609174",
           "cite": "Rhea & Alderman 2004, Res Q Exerc Sport 75:413–422 (Meta Periodisierung)",
-          "fulltext_checked": true
+          "fulltext_checked": false
         },
         {
           "doi": "10.2165/11319770-000000000-00000",
@@ -456,7 +456,7 @@
         {
           "doi": "10.1080/02701367.2004.10609174",
           "cite": "Rhea & Alderman 2004, Res Q Exerc Sport 75:413–422 (Meta Periodisierung)",
-          "fulltext_checked": true
+          "fulltext_checked": false
         },
         {
           "doi": "10.1007/s40279-021-01636-1",
@@ -481,7 +481,7 @@
         {
           "doi": "10.1080/02701367.2004.10609174",
           "cite": "Rhea & Alderman 2004, Res Q Exerc Sport 75:413–422 (Meta Periodisierung)",
-          "fulltext_checked": true
+          "fulltext_checked": false
         },
         {
           "doi": "10.1007/s40279-021-01636-1",
