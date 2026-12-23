@@ -139,6 +139,10 @@ jobs:
       - name: Browser bereitstellen
         run: npx playwright install --with-deps chromium
 
+      # Mehrere Prüffälle erzeugen ihre Prüfvideos selbst (tests/auslieferungHelfer.ts).
+      - name: ffmpeg für die Prüfvideos
+        run: sudo apt-get install -y --no-install-recommends ffmpeg
+
       # Der Paketbau des schnellen Tors kennt weder Serveradresse noch Vorschauschalter.
       # Darin ist der Abgleich nicht eingerichtet, und Fälle mit Konto, Abgleich oder
       # Trainingsbereich scheitern oder entfallen. Deshalb hier der Prüfbau mit
