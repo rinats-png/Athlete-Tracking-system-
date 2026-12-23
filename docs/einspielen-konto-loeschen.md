@@ -4,9 +4,12 @@ Erst nach deiner Freigabe. Ein Befehl, eine Funktion: `delete-account`. Keine Ap
 bestehende Abos kein Geheimnis.
 
 **Stand: `b22ddac0`** (`cloud/b-funktionen-einspielen`). Unabhängig geprüft mit Ja ist der Vorgänger `514f25d9`
-(`cloud/s-supabase`, `ab8d3b38`). Neu seither, **noch nicht gegengeprüft**: Das Anmeldekonto wird bis zu dreimal
-gelöscht, und «schon weg» zählt als erledigt. Lokal mit der Datenbank von `main` gefahren; am gehosteten Projekt
-sind die Befehle **nicht ausprobiert** (geschrieben gegen die Hilfe der CLI 3.8.0).
+(`cloud/s-supabase`, `ab8d3b38`). Neu seither: Das Anmeldekonto wird bis zu dreimal
+gelöscht, und «schon weg» zählt als erledigt. `b22ddac0` am lokalen Stapel gegengeprüft, nicht am gehosteten
+Projekt; dort sind auch die Befehle **nicht ausprobiert** (geschrieben gegen die Hilfe der CLI 3.8.0).
+
+**Fragt die CLI zurück, ob sie fortfahren soll: zuerst die angezeigte Projektkennung mit `<PROJEKT-REF>`
+vergleichen, dann bestätigen.** Das gilt für jeden Befehl unten.
 
 ## 1. Vorbereiten
 
@@ -34,24 +37,42 @@ Steht sie in der Liste, aber die Sicherung gelingt nicht: nicht weitermachen.
 
 ## 3. Drei lesende Abfragen (SQL-Editor)
 
+**Jede Abfrage einzeln ausführen und das Ergebnis notieren.** Jede steht in einem eigenen Block; bei mehreren auf
+einmal zeigt der Editor vermutlich nur das letzte Ergebnis.
+
+Abfrage 1, die Löschfunktion (darf nicht leer sein):
+
 ```sql
-select to_regprocedure('public.delete_account_data(uuid)') as loeschfunktion;   -- darf nicht leer sein
+select to_regprocedure('public.delete_account_data(uuid)') as loeschfunktion;
+```
+
+Abfrage 2, Abos:
+
+```sql
 select status, count(*) from public.entitlements where stripe_subscription_id is not null group by status;
 ```
 
-Dritte Abfrage: **Gibt es Teams mit Mitgliedern?**
+Abfrage 3, **Teams mit Mitgliedern**, in zwei Schritten. Zuerst, ob es die Tabelle gibt (leer: keine Teams
+möglich, weiter):
 
 ```sql
-select to_regclass('public.team_members') as teamtabelle;   -- leer: keine Teams möglich, weiter
+select to_regclass('public.team_members') as teamtabelle;
+```
+
+Nur wenn sie da ist:
+
+```sql
 select t.id as team, count(*) as mitglieder
   from public.teams t join public.team_members m on m.team_id = t.id and m.user_id <> t.owner_id
- group by t.id;                                              -- nur ausführen, wenn die Tabelle da ist
+ group by t.id;
 ```
 
 **Liefert die Abfrage eine Zeile: nicht einspielen, sondern melden.** Löscht ein Teaminhaber mit dieser Fassung
 sein Konto, geschieht das ohne Hinweis, und beim nächsten Abgleich ist der Teambestand auch auf den Geräten der
 Mitglieder weg. Heute verhindert das nur, dass die Anfrage aus dem Browser gar nicht durchgeht. Die Abfrage zeigt
-den Stand beim Einspielen; ein später gegründetes Team ist davon nicht erfasst.
+den Stand beim Einspielen.
+
+**Bis Stufe 2 die Teamabfrage wiederholen; liefert sie eine Zeile, Rückweg nach Abschnitt 6 und melden.**
 
 Liefert die zweite nichts, gibt es keine Abos. Sonst muss vorher `STRIPE_SECRET_KEY` als Secret gesetzt sein
 (`npx supabase@3.8.0 secrets list` zeigt nur Namen). War Stripe je eingerichtet, auch dort nachsehen.
