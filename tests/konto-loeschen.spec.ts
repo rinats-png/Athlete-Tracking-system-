@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { grantConsent } from '../src/domain/health'
 import { stubSession } from './helpers'
-import { AT, FakeServer, TRAINER, USER, device, filledStore, versperren } from './syncServer'
+import { AT, FakeServer, TRAINER, USER, device, filledStore, versperren, blankStore } from './syncServer'
 
 /**
  * Ein Konto löschen auf einem Gerät, an dem mehrere arbeiten
@@ -57,8 +57,16 @@ async function open(browser: Parameters<Parameters<typeof test>[2]>[0]['browser'
     r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' }, body: '{"ok":true}' }),
   )
   await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  if (!imWeg) {
+    // Das angemeldete Konto steht nach dem Wechsel im Einstieg: es wählt seinen eigenen Bestand.
+    await expect(page.getByRole('button', { name: 'Eigenen Bestand anlegen' })).toBeVisible({ timeout: 20_000 })
+    await page.evaluate((own) => { localStorage.setItem('kydon.data.v1', own); localStorage.setItem('kydon.mode', 'own') }, JSON.stringify(blankStore()))
+    await page.goto('/profil', { waitUntil: 'domcontentloaded' })
+  }
   await expect(page.getByTestId('delete-account')).toBeVisible({ timeout: 20_000 })
   await idb(page, 'write', [
+    // Den Bestand eines anderen liest die App nicht, also schreibt sie auch keine Zweitschrift von ihm: hier liegt schon eine.
+    ...(imWeg && storeOwner !== TRAINER ? [['snapshots', 'current', { savedAt: AT, data: store, ownership: { user: storeOwner, pool: storeOwner, lastSyncedAt: null } }] as const] : []),
     ...copies.map((c) => ['snapshots', `unsent:${c.at}`, { text: `Sicherung ${c.at}` }] as const),
     ['snapshots', 'restore:2026-12-01', { text: 'vor einer Wiederherstellung' }],
     ['healthKeys', USER, 'schluessel'],

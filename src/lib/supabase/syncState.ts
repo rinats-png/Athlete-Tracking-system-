@@ -217,7 +217,7 @@ export function writeSyncOwner(userId: string): void {
  * `true`: er war noch ohne.
  */
 export function claimStore(userId: string | undefined = storedUser()?.id): boolean {
-  if (!userId || readSyncOwner() != null || storedUser()?.id !== userId || storeIsForeign()) return false
+  if (!userId || readSyncOwner() != null || storedUser()?.id !== userId || foreignHere() != null) return false
   writeSyncOwner(userId)
   // Von hier an ist die Herkunft bekannt. Ein Besitzer ohne Bestand heisst: eine
   // ältere Fassung hat sie beim Abmelden vergessen (`sync.ts`).
@@ -253,12 +253,34 @@ export function storeIsForeign(): boolean {
   return here != null && user != null && here !== user.id
 }
 
+/** Ein Wechsel des Platzes ist begonnen und vielleicht nicht zu Ende (`store/parkedStore.ts`). */
+export const MOVING_KEY = 'kydon.moving.v1'
+/** Der Gerätespeicher ist fertig; nur der Eintrag in IndexedDB steht vielleicht noch. */
+export const MOVED = 'done'
+/**
+ * Mitten im Wechsel steht im Gerätespeicher nichts Ganzes: schon geräumt, noch
+ * nicht eingeräumt, vielleicht ohne Besitzer. Liegt der Bestand des Angemeldeten
+ * dabei ganz da, brach der Wechsel vorher ab oder ist so gut wie fertig: das
+ * sperrt niemanden aus, auch wenn IndexedDB ihn gerade nicht zu Ende bringt.
+ */
+function midMove(): boolean {
+  try {
+    const moving = localStorage.getItem(MOVING_KEY)
+    if (moving == null || moving === MOVED) return false
+    return occupant() !== storedUser()?.id || localStorage.getItem('kydon.data.v1') == null
+  } catch {
+    return false
+  }
+}
+
 let openedBy: string | null = null
+let openedOwn = false
 /** Das Konto, unter dem dieser Reiter geöffnet wurde. Was er zeigt und im Arbeitsspeicher hält, gehört jenem. */
 export const tabAccount = (): string | null => openedBy
 /** Einmal beim Start (`store/foreignStore.ts`). */
 export function openTabFor(user: string | null): void {
   openedBy = user
+  openedOwn = user != null && !storeIsForeign() && !midMove()
 }
 
 /**
@@ -266,11 +288,16 @@ export function openTabFor(user: string | null): void {
  * (oder noch niemandem). `window`: in einem anderen Reiter hat sich sein Konto
  * abgemeldet oder ein anderes angemeldet. Hat nur der Dienst die Sitzung beendet,
  * arbeitet noch derselbe Mensch hier. `store`: der Bestand gehört einem anderen Konto.
+ *
+ * Kommt das Konto dieses Reiters zurück, ist sein Bestand noch nicht wieder da:
+ * Erst liegt der andere hier, dann räumt der Wechsel um. Der Reiter bleibt so
+ * lange verdeckt. DER FEHLER, DEN DAS BEHEBT: er deckte mit der Anmeldung auf,
+ * übernahm den halben Stand, und eine begonnene Eingabe war weg.
  */
 export function foreignHere(): 'window' | 'store' | null {
   const user = storedUser()?.id
   if (openedBy && (user ? user !== openedBy : signedOut())) return 'window'
-  return storeIsForeign() ? 'store' : null
+  return storeIsForeign() || midMove() ? (openedOwn ? 'window' : 'store') : null
 }
 
 /**

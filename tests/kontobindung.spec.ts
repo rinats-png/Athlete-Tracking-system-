@@ -1,6 +1,6 @@
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test'
 import type { StoredAthlete, StoredData } from '../src/lib/store/localStore'
-import { AT, FakeServer, TRAINER, USER, blankStore, changeHere, device, doc, filledStore, ids, leaveAccount, syncRun, syncState, withResult, workout } from './syncServer'
+import { AT, FakeServer, TRAINER, USER, blankStore, changeHere, device, doc, filledStore, ids, leaveAccount, settled, syncRun, syncState, withResult, workout } from './syncServer'
 
 /**
  * K-043: Was beim Abmelden noch nicht im Konto steht, bleibt auf dem Gerät,
@@ -60,15 +60,6 @@ async function signIn(page: Page) {
   await settled(page)
 }
 
-/** Der Platz des angemeldeten Kontos ist eingeräumt. */
-async function settled(page: Page) {
-  await expect.poll(async () => {
-    const now = await local(page)
-    // Solange das Tor noch steht, hat der Wechsel nicht einmal begonnen.
-    return now['kydon.moving.v1'] === undefined && (await page.getByLabel('Passwort').count()) === 0 && (await page.getByTestId('settling').count()) === 0
-  }, { timeout: 20_000 }).toBe(true)
-}
-
 async function serverAs(context: BrowserContext, server: FakeServer, user: string) {
   await context.unroute('**/*.supabase.co/**')
   await server.attach(context, user)
@@ -82,6 +73,11 @@ async function onDevice(browser: Browser, store = storeOfA(), extra: Record<stri
   const server = new FakeServer()
   server.pools = { [USER]: USER, [TRAINER]: TRAINER }
   const { page, context } = await device(browser, server, store, extra)
+  // Nach dem Löschen eines Kontos wird auch der Sitzungsspeicher leer: das darf das Gerät nicht neu bespielen.
+  await context.addInitScript(() => {
+    const clear = Storage.prototype.clear
+    Storage.prototype.clear = function () { const session = this === sessionStorage; clear.call(this); if (session) sessionStorage.setItem('geraet', '1') }
+  })
   await syncRun(page)
   return { server, page, context }
 }
@@ -170,10 +166,12 @@ test('Abmelden ganz ohne Netz: es geht, und nach dem Anmelden ist alles da, ohne
   await page.getByRole('button', { name: 'Abmelden', exact: true }).click()
   await context.setOffline(true)
   await page.getByTestId('sign-out-go').click()
-  await expect.poll(() => page.evaluate(() => localStorage.getItem('kydon.account.v1')).catch(() => 'lädt'), { timeout: 20_000 }).toBeNull()
+  // Danach lädt die App neu; ohne Service Worker steht dann die Fehlerseite des Browsers da, die keinen Speicher hat.
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('kydon.account.v1')).catch(() => null), { timeout: 20_000 }).toBeNull()
   await context.setOffline(false)
   await dataAgain(context)
   await page.goto('/', { waitUntil: 'domcontentloaded' })
+  expect((await local(page))['kydon.account.v1'], 'wirklich abgemeldet').toBeUndefined()
   await signIn(page)
   expect(Object.keys(await slots(page)).filter((k) => k.startsWith('parked:'))).toEqual([])
   await syncRun(page)
@@ -184,7 +182,7 @@ test('eine laufende Einheit mit Beschwerden gehört A: B sieht sie nicht und bee
   const { server, page, context } = await onDevice(browser)
   await page.goto('/third-party-notices.txt', { waitUntil: 'domcontentloaded' })
   const at = Date.now() - 20 * 60_000
-  const run = { v: 1, kind: 'free', title: 'Einheit von Ada', path: '/training/laufend', startedAt: at, pausedMs: 0, pausedAt: null, restEnd: null, data: { complaints: ['MARKE-A Knie'] }, lastActiveAt: Date.now(), athleteId: 'athlete-1' }
+  const run = { v: 1, kind: 'free', title: 'Einheit von Ada', path: '/plan/frei', startedAt: at, pausedMs: 0, pausedAt: null, restEnd: null, data: { complaints: ['MARKE-A Knie'] }, lastActiveAt: Date.now(), athleteId: 'athlete-1' }
   await setKeys(page, { 'kydon.workout.active.v1': JSON.stringify(run) })
   await page.goto('/profil', { waitUntil: 'domcontentloaded' })
   await page.getByRole('button', { name: 'Abmelden', exact: true }).click()
@@ -246,7 +244,7 @@ const world = (page: Page, put?: { local: Record<string, string>; slots: [string
 
 test('bricht der Wechsel an irgendeiner Stelle ab, führt ihn der nächste Start zu Ende: nichts fehlt, nichts liegt offen', async ({ browser }) => {
   test.setTimeout(400_000)
-  const run = { v: 1, kind: 'free', title: 'Einheit von Ada', path: '/training/laufend', startedAt: Date.now(), pausedMs: 0, pausedAt: null, restEnd: null, data: null, lastActiveAt: Date.now(), athleteId: 'athlete-1' }
+  const run = { v: 1, kind: 'free', title: 'Einheit von Ada', path: '/plan/frei', startedAt: Date.now(), pausedMs: 0, pausedAt: null, restEnd: null, data: null, lastActiveAt: Date.now(), athleteId: 'athlete-1' }
   const { server, page, context } = await onDevice(browser, storeOfA(), { 'kydon.quarantine.v1': JSON.stringify([{ kind: 'health.labs', id: 'a1/l9', reason: 'invalid', raw: { note: 'MARKE-A' }, savedAt: AT, schemaVersion: 1 }]) })
   await workOffline(page, context)
   await page.goto('/third-party-notices.txt', { waitUntil: 'domcontentloaded' })
@@ -333,6 +331,29 @@ test('zwei Fenster: meldet sich A im einen ab, ist das andere sofort verdeckt; w
   await expect(page.getByTestId('sync-unsent')).toHaveCount(1)
 })
 
+test('mitten im Wechsel deckt das Fenster von A nicht auf, übernimmt nichts Halbes und meldet keinen vollen Speicher', async ({ browser }) => {
+  const { page, context } = await onDevice(browser)
+  const old = await context.newPage()
+  await old.addInitScript(() => sessionStorage.setItem('geraet', '1'))
+  await old.goto('/tests/cooper_12min', { waitUntil: 'domcontentloaded' })
+  await old.getByLabel(/^Distanz/).fill('3100')
+  // So sieht es aus, wenn A zurückkommt und der Wechsel zwischen Ausräumen und Einräumen steht.
+  await page.goto('/third-party-notices.txt', { waitUntil: 'domcontentloaded' })
+  const whole = await local(page)
+  await page.evaluate((user) => { localStorage.setItem('kydon.moving.v1', user); for (const k of ['kydon.data.v1', 'kydon.sync.user', 'kydon.sync.v1', 'kydon.sync.base.v1']) localStorage.removeItem(k) }, USER)
+  await expect(old.getByTestId('window-cover')).toBeVisible({ timeout: 10_000 })
+  await old.evaluate(() => { window.dispatchEvent(new Event('focus')); window.dispatchEvent(new Event('online')) })
+  await old.waitForTimeout(3_000)
+  expect((await local(page))['kydon.data.v1'], 'nichts dazwischengeschrieben').toBeUndefined()
+  expect((await local(page))['kydon.sync.user']).toBeUndefined()
+  await setKeys(page, { ...whole, 'kydon.moving.v1': 'done' })
+  await expect(old.getByTestId('window-cover')).toHaveCount(0)
+  await expect(old.getByLabel(/^Distanz/)).toHaveValue('3100')
+  await old.waitForTimeout(1_500)
+  await expect(old.getByText('zu wenig Speicher')).toHaveCount(0)
+  expect((await storeOf(page))!.athletes.map((a) => a.name)).toEqual(['Ada', 'Bea'])
+})
+
 test('Beispieldaten von A sind nicht der Bestand von B, und der von A bleibt es, wenn B die Demo wählt', async ({ browser }) => {
   const { server, page, context } = await onDevice(browser)
   await workOffline(page, context)
@@ -389,6 +410,8 @@ test('geht der Wechsel nicht, bleibt der Bestand von A zu; B misst trotzdem, und
   await page.goto('/', { waitUntil: 'domcontentloaded' })
   await settled(page)
   await expectHidden(page)
+  // B beginnt seinen eigenen: erst dahinter gibt es das Profil.
+  await setKeys(page, { 'kydon.data.v1': JSON.stringify(storeOfB()), 'kydon.mode': 'own' })
   await comeA(page, context, server)
   await syncRun(page)
   expect(ids(doc(server).results)).toEqual(['r1', 'r77'])

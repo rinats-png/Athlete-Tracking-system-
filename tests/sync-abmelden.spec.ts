@@ -4,7 +4,7 @@ import { emptyData } from '../src/lib/store/schema'
 import type { StoredAthlete, StoredData } from '../src/lib/store/localStore'
 import { DELETIONS_KEEP, markDeletions, packMarks, type DeletionMark } from '../src/domain/syncRecords'
 import { stubSession } from './helpers'
-import { AT, FakeServer, TRAINER, USER, athlete, blankStore, changeElsewhere, changeHere, device, doc, filledStore, freimachen, ids, leaveAnyway, seriesRow, syncRun, syncState, versperren, withResult, workout } from './syncServer'
+import { AT, FakeServer, TRAINER, USER, athlete, blankStore, changeElsewhere, changeHere, device, doc, filledStore, freimachen, ids, leaveAnyway, seriesRow, syncRun, syncState, versperren, withResult, workout, settled } from './syncServer'
 
 /**
  * Wem der Bestand auf dem Gerät gehört, was schon gemeinsam war und was noch
@@ -69,6 +69,7 @@ async function signIn(page: Page) {
   await page.getByRole('button', { name: 'Anmelden' }).click()
   // Erst mit der Kontoangabe ist die Anmeldung fertig; ein Seitenwechsel davor führt zurück zur Anmeldung.
   await expect.poll(() => page.evaluate(() => localStorage.getItem('kydon.auth') != null && localStorage.getItem('kydon.account.v1') != null), { timeout: 20_000 }).toBe(true)
+  await settled(page)
   await page.waitForTimeout(500)
 }
 
@@ -349,7 +350,7 @@ test.describe('Ein anderes Konto am selben Gerät', () => {
     await page.goto('/profil', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('sync-attention')).toHaveAttribute('data-kind', 'otherAccount', { timeout: 20_000 })
     await page.waitForTimeout(3_000)
-    await expect.soft(page.getByTestId('sync-panel')).toContainText('gehört zu einem anderen Konto')
+    await expect.soft(page.getByTestId('sync-panel')).toContainText('noch der Bestand eines anderen Kontos')
     await expect.soft(page.getByTestId('conflict'), 'fremde Konflikte stehen nicht zur Wahl').toHaveCount(0)
     expect(rowsOf(server, TRAINER), 'nichts im Konto des anderen').toEqual([])
     expect(JSON.stringify(rowsOf(server, USER)), 'nichts am Konto des ersten').toBe(before)
@@ -393,6 +394,8 @@ test.describe('Ein anderes Konto am selben Gerät', () => {
     await signOut(page)
     await serverAs(context, server, TRAINER)
     await signIn(page)
+    // B wählt seinen eigenen Bestand; davor gibt es kein Profil.
+    await setKeys(page, { 'kydon.data.v1': JSON.stringify(blankStore()), 'kydon.mode': 'own' })
     await page.goto('/profil', { waitUntil: 'domcontentloaded' })
     await clearAll(page)
     const mine = blankStore()
@@ -432,8 +435,13 @@ async function handedOver(browser: Browser, extra: Record<string, string> = {}) 
 
 /** Jetzt geht es: B macht sich Platz. */
 async function begin(page: Page) {
+  // Erst wenn der Start es vergeblich versucht hat: sonst räumt er selbst auf, und den Knopf gibt es nie.
+  await expect(page.getByTestId('foreign-begin')).toBeVisible({ timeout: 20_000 })
   await freimachen(page)
+  // Danach lädt die App neu: bis dahin ist die Seite noch die alte.
+  const fresh = page.waitForEvent('domcontentloaded')
   await page.getByTestId('foreign-begin').click()
+  await fresh
   await expect.poll(async () => JSON.stringify(await storeOf(page).catch(() => 'Ada')) ?? '').not.toMatch(/Ada|Bea/)
 }
 
@@ -493,8 +501,9 @@ test.describe('Fremder Bestand: weder ansehen noch schreiben', () => {
     await page.goto('/profil', { waitUntil: 'domcontentloaded' })
     await page.getByLabel('Grösse').first().fill('201')
     await page.getByLabel('Grösse').first().blur()
-    await page.getByRole('button', { name: 'Athlet löschen' }).last().click()
-    await page.getByRole('button', { name: 'Endgültig löschen', exact: true }).click()
+    // Die Athleten von A sind nicht zu sehen, also auch nicht zu löschen.
+    await expect(page.getByRole('button', { name: 'Athlet löschen' })).toHaveCount(0)
+    expect.soft(await page.locator('body').innerText()).not.toMatch(/Ada|Bea/)
     await page.goto('/plan/programme/PLN_RUN5K_BASE_8W', { waitUntil: 'domcontentloaded' })
     await page.getByTestId('prog-adopt-button').click()
     await page.waitForTimeout(1_000)
@@ -727,8 +736,9 @@ test.describe('Der Browser hat den Gerätespeicher geräumt', () => {
     await expect.poll(async () => (await storeOf(page))?.athletes.map((a) => a.id), { timeout: 20_000 }).toContain('demo-athlete')
     expect(JSON.stringify(await storeOf(page))).not.toMatch(/Ada|Bea/)
     expect(JSON.stringify(await readBackup(page)) ?? '').not.toMatch(/Ada|Bea/)
-    // Kommt das erste zurück, ist sein Bestand wieder da.
+    // Kommt das erste zurück, ist sein Bestand wieder da. Mit dem Gerätespeicher ging auch seine Wahl: die trifft es noch einmal.
     await backToFirst(page, context, server)
+    await page.getByRole('button', { name: 'Eigenen Bestand anlegen' }).click()
     await expect.poll(async () => (await storeOf(page))?.athletes.map((a) => a.id), { timeout: 20_000 }).toEqual(before.athletes.map((a) => a.id))
   })
 

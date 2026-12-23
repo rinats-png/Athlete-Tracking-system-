@@ -1,7 +1,7 @@
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test'
 import type { StoredAthlete, StoredData } from '../src/lib/store/localStore'
 import { SENSITIVE_CONSENT_VERSION } from '../src/lib/sensitiveConsent'
-import { AT, FakeServer, TRAINER, USER, athlete, blankStore, changeHere, device, doc, filledStore, ids, leaveAnyway, seriesRow, syncRun, syncState, workout, type Row } from './syncServer'
+import { AT, FakeServer, TRAINER, USER, athlete, blankStore, changeHere, device, doc, filledStore, ids, leaveAnyway, seriesRow, syncRun, syncState, workout, type Row, settled } from './syncServer'
 
 /**
  * Gegenfälle der unabhängigen Prüfsitzung zum zusammengeführten Abgleich
@@ -55,6 +55,7 @@ async function signIn(page: Page) {
   await page.getByLabel('Passwort').fill('einLangesPasswort')
   await page.getByRole('button', { name: 'Anmelden' }).click()
   await expect.poll(() => page.evaluate(() => localStorage.getItem('kydon.auth') != null), { timeout: 20_000 }).toBe(true)
+  await settled(page)
   await page.waitForTimeout(500)
 }
 

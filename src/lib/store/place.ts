@@ -1,7 +1,7 @@
 import { PARKED, clearingOpen } from './backup'
 import { readRaw } from './localStore'
 import { STORAGE_PREFIX } from './migrateStorage'
-import { occupant } from '@/lib/supabase/syncState'
+import { MOVING_KEY, occupant } from '@/lib/supabase/syncState'
 import { storedUser } from '@/lib/supabase/session'
 
 /**
@@ -24,8 +24,6 @@ import { storedUser } from '@/lib/supabase/session'
 export const PARKED_KEY = `${STORAGE_PREFIX}parked.v1`
 /** Und unter diesem Namen liegt es in IndexedDB. */
 export const parkedSlot = (user: string): string => PARKED + user
-/** Ein Wechsel ist begonnen und vielleicht nicht zu Ende. */
-export const MOVING_KEY = `${STORAGE_PREFIX}moving.v1`
 
 /** Die Kennung am Ende eines Schlüssels: der Eintrag gehört diesem Konto, nicht dem Bestand. */
 export const accountOf = (key: string): string | undefined => /:([\da-f]{8}-[\da-f-]{27})$/i.exec(key)?.[1]

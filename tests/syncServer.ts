@@ -400,6 +400,15 @@ export async function leaveAnyway(page: Page) {
   await expect(gate).toBeVisible({ timeout: 20_000 })
 }
 
+/** Der Platz des angemeldeten Kontos ist eingeräumt. */
+export async function settled(page: Page) {
+  await expect.poll(async () => {
+    const moving = await page.evaluate(() => localStorage.getItem('kydon.moving.v1'))
+    // Solange das Tor noch steht, hat der Wechsel nicht einmal begonnen.
+    return moving == null && (await page.getByLabel('Passwort').count()) === 0 && (await page.getByTestId('settling').count()) === 0
+  }, { timeout: 20_000 }).toBe(true)
+}
+
 /**
  * Auf diesem Gerät lässt sich kein Bestand beiseitelegen, bis `freimachen` kommt: Der von A liegt B im Weg
  * (`src/lib/store/place.ts`), wie es ohne Platz in IndexedDB ist.

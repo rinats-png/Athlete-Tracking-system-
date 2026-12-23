@@ -1,13 +1,13 @@
 import { dropPendingBackup, dropSnapshot, readSnapshot, recoverFromBackup, withSnapshots, type BackupRecord } from './backup'
 import { STORAGE_KEY, readRaw } from './localStore'
 import { STORAGE_PREFIX } from './migrateStorage'
-import { MOVING_KEY, PARKED_KEY, accountOf, allKeys, parkedSlot } from './place'
+import { PARKED_KEY, accountOf, allKeys, parkedSlot } from './place'
 import { isDemoOnly, isUntouched } from './placeholder'
 import { parseStoredData } from './schema'
 import { keepUnsent, setAside } from './unsent'
 import { entriesIn } from '@/domain/unsent'
 import { WORKOUT_KEY } from '@/lib/activeWorkout'
-import { BASE_KEY, occupant, printOf, readOwnership, renewEpoch } from '@/lib/supabase/syncState'
+import { BASE_KEY, MOVED as DONE, MOVING_KEY, occupant, printOf, readOwnership, renewEpoch } from '@/lib/supabase/syncState'
 import { holdReserve, setWithReserve, storedUser } from '@/lib/supabase/session'
 
 /**
@@ -37,8 +37,6 @@ interface Moving {
   keys: Record<string, string>
 }
 const MOVING = 'moving'
-/** Der Gerätespeicher ist fertig; nur der Eintrag in IndexedDB steht vielleicht noch. */
-const DONE = 'done'
 /** Die laufende Zweitschrift, ihr Vermerk und die Stände vor einer Wiederherstellung. */
 const isRunning = (slot: string): boolean => slot === 'current' || slot === 'overtaken' || slot.startsWith('restore:')
 
