@@ -35,6 +35,8 @@ export function keepDraftTicks(cur: ActiveWorkout | null, next: ActiveWorkout, a
     const has = (b: StoredTrainingBlock) => b.sessions.some((s) => s.id === key.split('|')[0])
     // Dieselbe Kennung wie im Player, sonst liesse sich der Haken dort nicht wieder lösen.
     const block = athlete.trainingBlocks.find((b) => b.status === 'active' && has(b)) ?? athlete.trainingBlocks.find(has)
-    setPainTick(painTickId(`${block?.id ?? ''}|${key}`, athlete), athlete, true)
+    // In der Rotation trägt der Player nur die Einheit, ohne Termin.
+    const unitKey = block?.rotation ? key.split('|')[0] : key
+    setPainTick(painTickId(`${block?.id ?? ''}|${unitKey}`, athlete), athlete, true)
   }
 }

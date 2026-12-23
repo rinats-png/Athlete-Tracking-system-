@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { CLOCK_FORMATS, NAMED_PRESETS } from '../src/data/clockFormats'
+import { draftPain } from '../src/domain/pendingReport'
 import { clockStartBlock, type GuardFacts } from '../src/domain/clockGuard'
 import { methodSelectable } from '../src/domain/methodClass'
 import { addOwnSession, createOwnBlock } from '../src/domain/trainingBlock'
@@ -528,4 +529,57 @@ test.describe('Haken nur im Zwischenstand der früheren Fassung (Gegenprüfung G
     await page.reload()
     await expect(page.getByTestId('player-pain')).not.toBeChecked()
   })
+})
+
+test.describe('Haken unter einer fremden Uhr und in der Rotation (zweite Gegenprüfung)', () => {
+  /** A kreuzt an und startet die Uhr, B ersetzt sie: oben Bs Uhr, darunter As ruhende Einheit. */
+  const unterB = async (page: Page) => {
+    await heute(page)
+    await page.getByTestId('player-pain').check()
+    await page.getByTestId('player-start-clock').click()
+    await page.getByTestId('clock-start').click()
+    await expect(page.getByTestId('clock-run')).toBeVisible()
+    await wechsle(page, 'a-zwei')
+    await open(page, 'steady_60_60')
+    await uhrBestaetigen(page)
+    await page.getByTestId('workout-conflict-replace').click()
+    await expect(page.getByTestId('clock-run')).toBeVisible()
+  }
+
+  test('alter Haken von A ruht unter der Uhr von B: A gesperrt', async ({ page }) => {
+    await unterB(page)
+    await page.evaluate(() => localStorage.removeItem('kydon.workout.reports.v1'))
+    await wechsle(page, '')
+    await open(page, 'steady_60_60')
+    await expect(block(page)).toContainText('Gesperrt')
+  })
+
+  test('Rotation: nach dem Ersetzen abgewählt bleibt nichts Verwaistes, die Sperre geht auf', async ({ page }) => {
+    await heute(page)
+    await page.evaluate(() => {
+      const s = JSON.parse(localStorage.getItem('kydon.data.v1')!)
+      s.athletes.find((x: { id: string }) => x.id === s.activeAthleteId).trainingBlocks[0].rotation = true
+      localStorage.setItem('kydon.data.v1', JSON.stringify(s))
+    })
+    await einheit(page)
+    await page.getByTestId('player-pain').check()
+    await page.goto('/plan/uhr')
+    await page.getByTestId('workout-conflict-replace').click()
+    await uhrVerwerfen(page)
+    await einheit(page)
+    await expect(page.getByTestId('player-pain')).toBeChecked()
+    await page.getByTestId('player-pain').uncheck()
+    await open(page, 'steady_60_60')
+    await expect(block(page)).toContainText('Bestätige zuerst')
+  })
+})
+
+test('Zwischenstand: der Haken gilt für den Athleten seiner Einheit, nicht für den der Uhr darüber', () => {
+  const athletes = [{ id: 'a', createdAt: '1' }, { id: 'b', createdAt: '2' }]
+  const base = { v: 1 as const, title: 't', startedAt: 1, pausedMs: 0, pausedAt: null, restEnd: null }
+  const unit = { ...base, kind: 'plan' as const, path: `/plan/heute?s=s1&d=${day(0)}`, data: { finish: { pain: true } }, athleteId: 'a', athleteCreatedAt: '1' }
+  const clock = { ...base, kind: 'clock' as const, path: '/plan/uhr', data: null, athleteId: 'b', athleteCreatedAt: '2', parent: unit }
+  expect(draftPain(clock, 'a', athletes, () => true)).toBe(true)
+  expect(draftPain(clock, 'b', athletes, () => true)).toBe(false)
+  expect(draftPain(clock, 'a', athletes, () => false)).toBe(false)
 })

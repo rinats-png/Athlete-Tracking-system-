@@ -1,5 +1,5 @@
 import type { StoredPlanCompletion, StoredTrainingBlock } from '@/lib/store/localStore'
-import type { ActiveWorkout, Person } from './activeWorkout'
+import { continuedBy, type ActiveWorkout, type Person } from './activeWorkout'
 import { PAIN_LOCK_DAYS } from './adaptation'
 import { localDay } from './diary'
 import { isRecordedCompletion, planDayFor } from './trainingBlock'
@@ -86,7 +86,12 @@ export function draftTicks(w: ActiveWorkout | null): { unit: ActiveWorkout; key:
   return [...keys.map((key) => ({ unit: w, key })), ...below]
 }
 
-export const draftPain = (w: ActiveWorkout | null): boolean => draftTicks(w).length > 0
+/**
+ * Sperrt ein nur im Zwischenstand stehender Haken diesen Athleten? Je Einheit
+ * nach ihrem eigenen Athleten und Konto, nicht nach der Uhr, die obenauf liegt.
+ */
+export const draftPain = (w: ActiveWorkout | null, athleteId: string, athletes: Person[], mine: (owner: string | undefined) => boolean): boolean =>
+  draftTicks(w).some(({ unit }) => mine(unit.user) && continuedBy(unit, athleteId, athletes))
 
 /** Beschwerden auf ausdrücklichen Wunsch festhalten, ohne sie einer Einheit zuzuordnen: sie sperren, sonst nichts. */
 export function looseReport(id: string, athlete: Person, owner: string | null, day: string): PendingReport {
