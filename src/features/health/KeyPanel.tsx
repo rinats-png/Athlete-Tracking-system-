@@ -32,7 +32,7 @@ import { MissingQuestion } from './MissingQuestion'
  */
 export function KeyPanel({ existingOnly = false }: { existingOnly?: boolean }) {
   const { t } = useTranslation()
-  const { syncTarget, mergeHealthRecords } = useAppData()
+  const { syncTarget, mergeHealthRecords, activeAthleteId } = useAppData()
   const [state, setState] = useState<KeyState | null>(null)
   const [phrase, setPhrase] = useState<string | null>(null)
   const [noted, setNoted] = useState(false)
@@ -163,7 +163,7 @@ export function KeyPanel({ existingOnly = false }: { existingOnly?: boolean }) {
               {t('health.key.unlocked')}
             </p>
             <p className="text-[12px] text-ink-muted">{t('health.key.unlockedHint')}</p>
-            <MissingQuestion busy={busy} answered={() => void sync(state.key)} />
+            <MissingQuestion key={activeAthleteId} keys={state.key} busy={busy} answered={() => void sync(state.key)} />
             <div className="flex flex-wrap gap-2 pt-1">
               <Button
                 type="button"

@@ -253,7 +253,9 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   wird nur gelöscht, wenn der Mensch ihn einzeln wählt. «Endgültig löschen» gilt
   der Fassung der Zeile, die er dabei sah (`drop` im Merkstand): Ändert ein anderes
   Gerät sie vor oder nach der Antwort, bleibt sie und wird ohne Kreuz noch einmal
-  erfragt. Die Zeit im Eintrag setzt
+  erfragt. Den Inhalt holt die Frage nur zum Anzeigen (`useMissingContent`), er
+  wird nicht abgelegt. Was gleich aussieht, steht als eine Zeile ohne Kreuz da und
+  geht nur zusammen. Die Zeit im Eintrag setzt
   die Uhr eines Geräts: sie entscheidet höchstens, ob gefragt wird, nie, was
   gelöscht wird. Fehlt eine Kategorie ganz, gilt auch ihre Einwilligung
   auf diesem Gerät nicht, bis jemand antwortet; diese Frage kommt zuerst. Ohne

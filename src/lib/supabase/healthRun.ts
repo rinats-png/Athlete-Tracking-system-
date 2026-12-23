@@ -24,7 +24,7 @@ export interface KnownRow {
    * löschen» trifft ihn nur, wenn der Mensch ihn einzeln ankreuzt.
    */
   sure?: true
-  /** Zu `held`: sein Tag, dahinter die Uhrzeit, `''` ohne; damit der Mensch weiss, wonach gefragt ist. Fehlt er, liest ihn der nächste Lauf. */
+  /** Zu `held`: sein Tag, `''` ohne; damit der Mensch weiss, wonach gefragt ist. Fehlt er, liest ihn der nächste Lauf. */
   day?: string
 }
 export interface Known {
@@ -123,7 +123,7 @@ export interface HeldRow {
   entryId: string
   /** Er war hier, als dieses Gerät zuletzt alles gesehen hatte. Sonst kann ihn seither ein anderes erfasst haben. */
   sure: boolean
-  /** Sein Tag, dahinter die Uhrzeit, `''` ohne. */
+  /** Sein Tag, `''` ohne. */
   day: string
   /** Wann der Server die Zeile zuletzt bekam: ihre Fassung. */
   at: string
