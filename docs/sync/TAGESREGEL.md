@@ -2,7 +2,7 @@
 
 Stand: 23. Dezember 2026, Zweig `cloud/p0-a2`. **Entwurf mit Rechnung, noch nicht im Abgleich eingebaut, keine Abnahme.** Grundlage sind die Regeln T1 bis T5 der Architekturprüfung (`cloud/s-architektur`).
 
-**So nicht einspielen (Fund TR1 der Fremdprüfung, hoch):** Nach einem Widerruf setzt der Auslöser Schlaf, Stress und Befinden aus der Vorfassung wieder ein, und die App vermerkt das Räumen trotzdem als erledigt. Die reinen Regeln tragen nach der Fremdprüfung. Einzelheiten: [UEBERGABE-P0-A2.md](UEBERGABE-P0-A2.md).
+**Noch nicht einspielen:** Der Fund TR1 der Fremdprüfung (Widerruf) ist behoben, siehe unten, aber noch nicht von ihr nachgeprüft. Die reinen Regeln tragen nach der Fremdprüfung.
 
 ## Worum es geht
 

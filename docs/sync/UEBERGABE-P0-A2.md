@@ -23,7 +23,7 @@ Stand: 23. Dezember 2026. Für die nächste Sitzung, die als einzige am Abgleich
 
 - **Stiller Verlust weiterhin möglich:** War ein Tag schon gemeinsam bekannt, setzt ein Gerät in 91 von 903 Abfolgen einen Wert still zurück ([RESTE-STUFE1.md](RESTE-STUFE1.md)). Das behebt erst die eingebaute Tagesregel. Massstab: Die Suche der Fremdprüfung muss dort 0 zeigen.
 - Der Einbau. Die Rechnung belegt die Regeln, nicht die App.
-- Fremdprüfung: Die reinen Regeln tragen. **Die Migration `20261223100000_series_day_lists.sql` fällt durch (TR1) und darf so nicht eingespielt werden.** Das Ergebnis zu `e0bb0b35` steht noch aus.
+- Fremdprüfung: Die reinen Regeln tragen. **Die Migration `20261223100000_series_day_lists.sql` fiel durch (TR1).** Seither behoben; einspielen erst nach der Nachprüfung. Das Ergebnis zu `e0bb0b35` steht noch aus.
 - Nach der Behebung gilt: Die Migration kommt vor der App-Fassung, die sie braucht, und nur nach Freigabe des Betreibers.
 - Körperwerte (`biometrics`) sind ein eigener, späterer Schritt.
 
@@ -36,7 +36,7 @@ Quelle: `docs/sprint/FREMDPRUEFUNG-P0.md` auf `cloud/abnahme-abgleich`. Hier nur
 | 1. L1c | An `a1a482ff`: Wird das Konto während eines Laufs halb gelöscht, leert sich das zweite Gerät still. `heedServerDeletion` fragt, `round()` merkt sich den Stand erst später. Fälle E8, E11 | Ausgangsstand aus derselben Antwort nehmen und an den Lauf weitergeben |
 | 2. S1a | Person anderswo gelöscht, während zu ihrem Körperwert eine Frage offen ist: alles still weg. Auch auf `cloud/p0-a2` rot. Fall `fremdpruefung-person-frage`, Startwert 23 | `untouched` in `sync.ts`: Ein Feld mit offener Frage zählt als geändert |
 | 3. H1, H1b | An `8defd0a9`: Gesundheitseintrag gesendet, Antwort verloren, hier geändert, dort gelöscht: Wert überall weg, ohne Sicherung. Startwerte 700016, 700019 | keiner genannt |
-| 4. TR1 | Auslöser hebt das Räumen nach einem Widerruf auf. Mit dem Einbau beheben | siehe unten |
+| 4. TR1 | Auslöser hebt das Räumen nach einem Widerruf auf. **Behoben, Nachprüfung steht aus** ([TAGESREGEL.md](TAGESREGEL.md)) | siehe unten |
 | 5. | Echter Stapel, `e850eea8`, ein Lauf: `tag-abbruch` «Abbruch nach dem Ankommen, erst geantwortet, local»: Die Antwort bleibt ohne Wirkung, die Frage steht wieder da, kein Verlust | Wiederholung abwarten |
 | 6. | Echter Stapel, `a1a482ff`: «inzwischen aus dem Team entfernt» (20b, 21), Knopf im Profil nicht gefunden | klären, ob App oder Prüffall |
 
