@@ -9,7 +9,7 @@ import { planMode } from '@/domain/planMode'
 import { lockedPlan } from '@/domain/selfMadePlan'
 import { PlanLockedPage } from '@/features/plan/PlanLockedPage'
 import { familyOfDiscipline } from '@/domain/trainingPlan'
-import { INTENTS, type Phase } from '@/domain/trainingTypes'
+import { INTENTS, type Intent, type Phase } from '@/domain/trainingTypes'
 import { addExercise, addOwnSession, copyWeek, createOwnBlock, deleteOwnSession, duplicateSession, removeExercise, setRotation, type EditResult, type ExerciseResult } from '@/domain/trainingBlock'
 import { supersetGroups, toggleSupersetWithPrevious, type SupersetResult } from '@/domain/superset'
 import { PairMethodNotes } from '@/features/plan/PairMethodNotes'
@@ -20,6 +20,8 @@ import type { ImportReport } from '@/domain/planFile'
 import { PlanExportButton, PlanImportButton, SaveTemplateButton } from '@/features/plan/PlanFileTools'
 import { cn } from '@/lib/utils'
 import { localDay } from '@/domain/diary'
+import { weekPlanMethods } from '@/domain/builtInMethods'
+import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
 
 /**
  * Eigener Plan (Trainingsbereich Etappe 4): Name, Länge, Phase, dann Einheiten
@@ -229,6 +231,8 @@ export function OwnPlanScreen() {
             ))}
           </ul>
         )}
+        {/* Einordnung einmal unter der Liste, nicht je Einheit (Nr. 31, 34, 46). */}
+        <BuiltInMethodNotes ids={weekPlanMethods(sorted.map((s) => s.primaryIntent as Intent))} testId="own-method" className="border-t border-line px-4 py-3 empty:hidden" />
       </Panel>
 
       <Panel className="mb-4" data-testid="own-copyweek">

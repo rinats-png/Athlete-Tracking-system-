@@ -248,3 +248,19 @@ test.describe('M5 Keine Vorschläge aus Rückmeldungen ausserhalb der Vorschau',
     await expect.poll(async () => (await athlete(page)).trainingBlocks[0].planVersion).toBeGreaterThan(2)
   })
 })
+
+test('L6: Zuweisen und gesperrtes Programm sagen, dass sie nicht eingeschaltet sind', async ({ page }) => {
+  test.skip(process.env.VITE_TRAINING_PLAN === 'preview' || process.env.VITE_TRAINING_PLAN === 'on', 'nur ohne Plan-Schalter')
+  await openGuest(page)
+  for (const path of ['/plan/zuweisen', '/plan/programme/PLN_STR_BASE_8W']) {
+    await page.goto(path)
+    await expect(page.locator('main'), path).toContainText('nicht eingeschaltet')
+    await expect(page.locator('main'), path).not.toContainText('gibt es in der Bibliothek nicht')
+  }
+})
+
+test('L7: Der Knopf zur Klasse nennt Screenreadern die Methode', async ({ page }) => {
+  await openGuest(page)
+  await page.goto('/plan/uebungen/EX_BW_042_NORDIC_HAMSTRING_CURL')
+  await expect(page.getByTestId('ex-method-nordic-toggle')).toHaveAccessibleName(/^Nordic.*: Wissenschaftlich untersucht$/)
+})

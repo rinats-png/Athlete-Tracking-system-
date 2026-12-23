@@ -11,7 +11,7 @@ export function PairMethodNotes({ testId, className }: { testId: string; classNa
       {PAIR_METHODS.map((m) => (
         <div key={m.id}>
           <p className="text-[13px] text-ink-secondary"><span className="font-semibold text-ink">{t(`method.pair.${m.id}.name`)}:</span> {t(`method.pair.${m.id}.about`)}</p>
-          <MethodClassInfo method={m} testId={`${testId}-${m.id}`} className="mt-1" />
+          <MethodClassInfo name={t(`method.pair.${m.id}.name`)} method={m} testId={`${testId}-${m.id}`} className="mt-1" />
         </div>
       ))}
     </div>

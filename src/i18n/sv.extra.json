@@ -7291,11 +7291,11 @@
       "experimental": "Experimentell / inte fackgranskad"
     },
     "criterion": {
-      "proven": "En översikt eller flera kontrollerade studier stöder effekten för en angiven grupp. Upplägget här motsvarar det undersökta.",
+      "proven": "En översikt eller flera kontrollerade studier stöder effekten för en angiven grupp, jämfört med träning utan metoden och utan motsägande resultat. Upplägget här motsvarar det undersökta.",
       "studied": "Det här upplägget förekommer i minst en studie vi har läst. Det säger inget om huruvida det fungerar.",
-      "practice": "En metod från idrotten, ett regelverk eller vår egen sammanställning. Därmed är inte sagt att den fungerar.",
+      "practice": "En metod från idrotten eller ett regelverk, eller vår egen sammanställning; då står det ”vårt startvärde” vid ursprunget. Därmed är inte sagt att den fungerar.",
       "configurable": "Ett neutralt verktyg med startvärden. Appen föreskriver ingen metod, du ställer in allt själv.",
-      "experimental": "En mall från studier som inte är fackgranskad. Den kan bara väljas på nytt i förhandsvisningen."
+      "experimental": "En mall efter en studie, inte fackgranskad. Därför håller operatören den tillbaka tills den har granskats."
     },
     "origin": {
       "study": "från källan",
@@ -7390,6 +7390,8 @@
     "build": "Skapa eget schema",
     "noPlan": "Det finns inget schema än. Du kan skapa ett eget.",
     "noneRunning": "Inget schema pågår just nu. Dina sparade scheman finns i blockvyn.",
+    "assignLocked": "Att tilldela planer är inte påslaget i den här versionen.",
+    "programLocked": "Det här programmet är inte påslaget i den här versionen.",
     "emptyBody": "Bygg ditt eget schema eller träna fritt.",
     "why": "Det här blocket siktar på: {{intents}}. Passen är skapade för hand.",
     "overrideNote": "Du bestämmer. Varje ändring i schemat syns med sin anledning."

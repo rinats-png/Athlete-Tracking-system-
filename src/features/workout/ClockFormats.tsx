@@ -50,7 +50,7 @@ export function ClockFormats({ preset, planned, onPick }: { preset: string; /** 
           {picked.basis === 'start' && ` ${t('workout.clock.about.start')}`}
         </p>
       ) : !planned && preset in CLOCK_TIMERS && <p className="text-[13px] text-ink-secondary" data-testid="clock-timer-about">{t('workout.clock.about.timer')}</p>}
-      {method && <MethodClassInfo key={preset} method={method} planned={planned && !picked} testId="clock-class" className="mt-1" />}
+      {method && <MethodClassInfo key={preset} name={t(`workout.clock.preset.${preset}`)} method={method} planned={planned && !picked} testId="clock-class" className="mt-1" />}
     </div>
   )
 }

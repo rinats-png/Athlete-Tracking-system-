@@ -7291,11 +7291,11 @@
       "experimental": "Eksperimentell / ikke faglig vurdert"
     },
     "criterion": {
-      "proven": "En oversikt eller flere kontrollerte studier støtter effekten for en navngitt gruppe. Formen her tilsvarer den undersøkte.",
+      "proven": "En oversikt eller flere kontrollerte studier støtter effekten for en navngitt gruppe, sammenlignet med trening uten metoden og uten motstridende funn. Formen her tilsvarer den undersøkte.",
       "studied": "Denne formen forekommer i minst én studie vi har lest. Det sier ingenting om hvorvidt den virker.",
-      "practice": "En metode fra idretten, et regelverk eller vår egen sammensetning. Dermed er det ikke sagt at den virker.",
+      "practice": "En metode fra idretten eller et regelverk, eller vår egen sammensetning; da står det «vår startverdi» ved opprinnelsen. Dermed er det ikke sagt at den virker.",
       "configurable": "Et nøytralt verktøy med startverdier. Appen foreskriver ingen metode, du stiller inn alt selv.",
-      "experimental": "En mal fra studier som ikke er faglig vurdert. Den kan bare velges på nytt i forhåndsvisningen."
+      "experimental": "En mal etter en studie, ikke faglig vurdert. Derfor holder operatøren den tilbake til den er vurdert."
     },
     "origin": {
       "study": "fra kilden",
@@ -7390,6 +7390,8 @@
     "build": "Lag egen plan",
     "noPlan": "Det finnes ingen plan ennå. Du kan lage din egen.",
     "noneRunning": "Ingen plan er i gang akkurat nå. De lagrede planene finner du i blokkvisningen.",
+    "assignLocked": "Tildeling av planer er ikke slått på i denne versjonen.",
+    "programLocked": "Dette programmet er ikke slått på i denne versjonen.",
     "emptyBody": "Lag din egen plan eller tren fritt.",
     "why": "Denne blokken sikter mot: {{intents}}. Øktene er laget for hånd.",
     "overrideNote": "Du bestemmer. Hver endring i planen vises med begrunnelse."

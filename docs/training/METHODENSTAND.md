@@ -159,15 +159,17 @@ Nachtrag 23.12.2026: Ihre Klasse, Herkunft und Quellen stehen in `src/data/built
 |---|---|---|
 | 2 | beim Hinweis zur Laststeigerung (`setlog-double-method`) | Vorschau (die Regel selbst) |
 | 9, 41, 43, 75 | Übungsseite (`ex-method-…`) und Satz-Log (`setlog-method-<Teil>-…`) | aus, an, Vorschau |
-| 31, 34 | Planvorlagen (`tpl-method-…`) | an, Vorschau |
+| 31, 34 | Planvorlagen (`tpl-method-…`), Planentwurf `/plan/neu` (`plan-method-…`) | an, Vorschau |
+| 31, 34 | eigener Plan (`own-method-…`), Kalender (`cal-method-…`) | aus, an, Vorschau |
 | 35 | Planvorlagen mit Phase Taper | an, Vorschau |
 | 36 | Tagebuch (`diary-method-…`), Belastung (`load-method-…`) | aus, an, Vorschau |
 | 37 | Satz-Log mit Aufwärmteil; Hinweis in der Übungsdatenbank (`exdb-method-warmup`) | Satz-Log: aus, an, Vorschau; Datenbank: an, Vorschau |
-| 46 | noch an keiner Stelle: gehört in den eigenen Plan (`OwnPlanScreen`) | – |
+| 37 | beim Knopf «Aufwärmen dazu» im freien Training (`free-method-warmup`) | Vorschau (die Folge selbst) |
+| 46 | eigener Plan (`own-method-split_sessions`), Kalender (`cal-method-split_sessions`) | aus, an, Vorschau |
 
 In der Übungsdatenbank steht nur der Aufwärm-Hinweis in jedem Bau: Er gibt wieder, was eine Studie fand. Die Hinweise zu Handball, Ringen und Laufen legen ein Zusatzprogramm nahe und bleiben in der Vorschau.
 
-Offen: `OwnPlanScreen` und `PlanCalendarScreen` (Nr. 31, 34, 46 im eigenen Plan), der Aufwärm-Knopf im freien Training (Nr. 37), der Planentwurf `/plan/neu` (Nr. 31, 34; dort steht bisher nur der Hinweis zur Studienlage).
+Offen: Die Zeile im Planentwurf `/plan/neu` ist nicht am Bildschirm geprüft. Aus dem Demobestand entsteht kein Entwurf mit Kraft und Ausdauer zugleich; geprüft ist nur die Zuordnung (`weekPlanMethods`, tests/methodenElf.spec.ts).
 
 Keine Medizin: Die Kurztexte in der App nennen weder Verletzungszahlen noch Vorbeugung, auch nicht mit Studie. Nr. 43 sagt nur, dass Programme mit der Übung untersucht wurden; die Quellen stehen als Fundstelle da. Die Übungstexte selbst bereinigt die Integration (`docs/sprint/KEINE-MEDIZIN.md`).
 

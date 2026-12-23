@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import type { LibraryExercise, PlanWeek, ProgramIndex } from '../src/domain/libraryTypes'
 import type { StoredTrainingBlock } from '../src/lib/store/localStore'
-import { openDemo } from './helpers'
+import { openDemo, PLAN_ON } from './helpers'
 
 /**
  * Kalender mit echten Terminen (frei verschiebbar, verpasste nachholen),
@@ -177,6 +177,8 @@ test.describe('Bildschirme', () => {
   }
 
   test('Player: Satz-Log mit Haken, Ersatz «auch künftig», Abschluss schreibt Satz-Log, Workout und neue Planversion', async ({ page }) => {
+    // Bibliothekspläne sind ohne Plan-Schalter gewollt gesperrt (`blockOpen`): dort gibt es keinen Player dazu.
+    test.skip(!PLAN_ON, 'Ohne Plan-Schalter ist ein Bibliotheksplan gesperrt')
     const { materializePlan } = await import('../src/domain/library')
     const { moveOccurrence, occurrences } = await import('../src/domain/trainingBlock')
     const p = index.plans.find((x) => x.plan_id === 'PLN_STR_BASE_8W')!
@@ -231,13 +233,14 @@ test.describe('Bildschirme', () => {
 
   test('Kalender: verpasste Einheit heute nachholen → sie steht im Player', async ({ page }) => {
     const start = new Date(Date.parse(`${mondayOfToday()}T00:00:00Z`) - 7 * 86400000).toISOString().slice(0, 10)
+    // Ohne Plan-Schalter ist nur ein selbst erstellter Plan offen (`blockOpen`): dort derselbe Weg mit eigener Einheit.
     await openDemo(page)
     await page.evaluate(([s, sess]) => {
       const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
       const now = new Date().toISOString()
       d.athletes[0].trainingBlocks = [{ id: 'b1', family: 'hybrid', disciplineId: 'hyrox', phase: 'BUILD', startDay: s, weeks: 4, retestMetrics: [], templateId: null, eventDay: null, sessions: [sess], completions: [], status: 'active', createdAt: now, updatedAt: now }]
       localStorage.setItem('kydon.data.v1', JSON.stringify(d))
-    }, [start, mkSession('m1', 1, { primaryIntent: 'AEROBIC_BASE', weekTo: 1 })] as const)
+    }, [start, mkSession('m1', 1, { primaryIntent: 'AEROBIC_BASE', weekTo: 1, kind: PLAN_ON ? 'open' : 'own' })] as const)
     await page.goto('/plan/kalender', { waitUntil: 'domcontentloaded' })
     await expect(page.getByTestId('cal-missed')).toBeVisible()
     await page.getByTestId('cal-catchup-m1').click()

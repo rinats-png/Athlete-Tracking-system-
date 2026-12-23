@@ -42,7 +42,7 @@ export function SetFormatPicker({ index, rows, onPick }: { index: number; rows: 
           <p className="text-[12px] text-ink-secondary" data-testid={`setfmt-about-${index}`}>
             {t(`setlog.format.about.${picked.id}${picked.id === 'drop_sets' && !suggested ? '_own' : ''}`)} {t(picked.id === 'gvt_10x10' || picked.id === 'volume_5x10' ? 'setlog.format.ownPlain' : 'setlog.format.own')}
           </p>
-          <MethodClassInfo key={picked.id} method={picked} testId={`setfmt-class-${index}`} className="mt-1" />
+          <MethodClassInfo key={picked.id} name={t(`setlog.format.name.${picked.id}`)} method={picked} testId={`setfmt-class-${index}`} className="mt-1" />
         </div>
       )}
     </div>

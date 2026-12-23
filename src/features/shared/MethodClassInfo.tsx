@@ -14,14 +14,14 @@ const link = 'inline-flex min-h-11 items-center gap-1 text-accent-text underline
  * `planned`: die Zahlen kommen aus der Einheit, nicht aus der Vorlage.
  * `note`: Kurztext zur Methode, steht über der Herkunft. `template={false}`: es gibt keine Vorlage.
  */
-export function MethodClassInfo({ method, testId, planned = false, note, template = true, className }: { method: Method; testId: string; planned?: boolean; note?: string; template?: boolean; className?: string }) {
+export function MethodClassInfo({ method, name, testId, planned = false, note, template = true, className }: { method: Method; /** Name der Methode: der Knopf nennt ihn Screenreadern mit. */ name: string; testId: string; planned?: boolean; note?: string; template?: boolean; className?: string }) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const [all, setAll] = useState(false)
   const id = useId()
   return (
     <div className={cn('text-[13px] text-ink-secondary', className)} data-testid={testId}>
-      <button type="button" aria-expanded={open} aria-controls={open ? id : undefined} onClick={() => setOpen(!open)} data-testid={`${testId}-toggle`} className={cn(toggle, 'max-w-full rounded-pill border border-line bg-surface px-3 font-semibold text-ink')}>
+      <button type="button" aria-label={`${name}: ${t(`method.class.${method.klass}`)}`} aria-expanded={open} aria-controls={open ? id : undefined} onClick={() => setOpen(!open)} data-testid={`${testId}-toggle`} className={cn(toggle, 'max-w-full rounded-pill border border-line bg-surface px-3 font-semibold text-ink')}>
         <span className="min-w-0">{t(`method.class.${method.klass}`)}</span>
         <ChevronDown size={16} aria-hidden className={cn('shrink-0 transition-transform', open && 'rotate-180')} />
       </button>

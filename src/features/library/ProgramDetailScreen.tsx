@@ -54,7 +54,8 @@ export function ProgramDetailScreen() {
   if (!index || weeks === undefined || !exercises) return <p className="text-[14px] text-ink-secondary" data-testid="lib-loading">{t('lib.loading')}</p>
   // Ohne Vorschauschalter nur geprüfte Pläne (Regel 11) — auch über den direkten Link.
   if (!plan || !weeks || !libraryPlanUsable(plan, index.methodRules, planMode(import.meta.env?.VITE_TRAINING_PLAN))) {
-    return <EmptyState title={t('lib.notFound')} body={t('lib.notFoundBody')} />
+    // Vorhanden, aber ungeprüft: nicht eingeschaltet statt «gibt es nicht».
+    return plan && weeks ? <EmptyState title={plan.title} body={t('planOff.programLocked')} /> : <EmptyState title={t('lib.notFound')} body={t('lib.notFoundBody')} />
   }
 
   const tests = plan.retest.test_ids.map((tid) => index.tests.find((x) => x.test_id === tid)).filter((x): x is NonNullable<typeof x> => !!x)

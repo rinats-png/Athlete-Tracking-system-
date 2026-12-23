@@ -7291,11 +7291,11 @@
       "experimental": "Experimental / sin revisión experta"
     },
     "criterion": {
-      "proven": "Una revisión o varios estudios controlados respaldan el efecto en un grupo concreto. La forma que ves aquí coincide con la estudiada.",
+      "proven": "Una revisión o varios estudios controlados respaldan el efecto en un grupo concreto, en comparación con entrenar sin el método y sin resultados contradictorios. La forma que ves aquí coincide con la estudiada.",
       "studied": "Esta forma aparece en al menos un estudio que hemos leído. Eso no dice si funciona.",
-      "practice": "Un método del deporte, de un reglamento o de composición propia. Con ello no se afirma que funcione.",
+      "practice": "Un método del deporte o de un reglamento, o de composición propia; en ese caso el origen dice «nuestro valor inicial». Con ello no se afirma que funcione.",
       "configurable": "Una herramienta neutra con valores iniciales. La aplicación no impone ningún método, tú lo ajustas todo.",
-      "experimental": "Una plantilla tomada de estudios, sin revisión experta. Solo se puede elegir de nuevo en la vista previa."
+      "experimental": "Una plantilla basada en un estudio, sin revisión experta. Por eso el operador la retiene hasta que se revise."
     },
     "origin": {
       "study": "de la fuente",
@@ -7390,6 +7390,8 @@
     "build": "Crear mi plan",
     "noPlan": "Todavía no hay ningún plan. Puedes crear uno propio.",
     "noneRunning": "Ahora no hay ningún plan en marcha. Tus planes guardados están en la vista del bloque.",
+    "assignLocked": "La asignación de planes no está activada en esta versión.",
+    "programLocked": "Este programa no está activado en esta versión.",
     "emptyBody": "Crea tu propio plan o entrena libremente.",
     "why": "Este bloque busca: {{intents}}. Las sesiones se han creado a mano.",
     "overrideNote": "Tú decides. Cada cambio del plan queda visible con su motivo."

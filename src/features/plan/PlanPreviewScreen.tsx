@@ -15,6 +15,8 @@ import { blockText } from '@/features/plan/planText'
 import { DayChips } from '@/features/plan/DayChips'
 import type { StoredPlannedSession } from '@/lib/store/localStore'
 import { familyOfDiscipline, HIGH_INTENSITY_BUDGET, planBlock } from '@/domain/trainingPlan'
+import { weekPlanMethods } from '@/domain/builtInMethods'
+import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
 import { planMode } from '@/domain/trainingRules'
 import { adoptBlock } from '@/domain/trainingBlock'
 import { newId } from '@/lib/store/localStore'
@@ -165,6 +167,7 @@ export function PlanPreviewScreen() {
             })}
           </ul>
         )}
+        <BuiltInMethodNotes ids={weekPlanMethods(plan.sessions.map((s) => s.primaryIntent), { family })} testId="plan-method" className="border-t border-line px-4 py-3 empty:hidden" />
       </Panel>
 
       {plan.notes.length > 0 && (

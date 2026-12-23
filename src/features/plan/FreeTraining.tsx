@@ -10,6 +10,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { readActiveWorkout } from '@/lib/activeWorkout'
 import { planMode, statusVisible } from '@/domain/planMode'
 import { METHOD_NOTES, WARMUP_FLOW } from '@/data/mobility'
+import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
 import { libraryPlanUsable, librarySession } from '@/domain/library'
 import { diaryKindOfSession } from '@/domain/activeWorkout'
 import { canStartCustom, customSession, MAX_FREE_EXERCISES, removePick, wholeRepsInput, type FreePick } from '@/domain/freeSession'
@@ -197,6 +198,7 @@ export function FreeBuildScreen() {
                 {t('free.warmupAbout')} {t('lib.methodNote.warmup')}{' '}
                 {WARMUP_NOTE.sources.map((x) => <a key={x.url} href={x.url} target="_blank" rel="noopener noreferrer" className="text-accent-text underline underline-offset-2">{t('setlog.format.source', { name: x.label })}</a>)}
               </p>
+              <BuiltInMethodNotes ids={['warmup']} testId="free-method" />
             </div>
           )}
           {!exercises && <p className="text-[13px] text-ink-secondary">{t('lib.loading')}</p>}

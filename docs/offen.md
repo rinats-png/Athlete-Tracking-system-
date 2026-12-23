@@ -120,6 +120,16 @@ Auftrag: `docs/masterauftraege/05-ZWEITRECHERCHE-UND-REFERENZDATENBANK.md`.
 | Vier Übungen ohne Bild, sie zeigen das neutrale Bild; Motive in [bildauftrag.md](bildauftrag.md) §8 beschrieben | Betreiber (Bild) |
 | Nr. 39, Knie zur Wand: heute Winkel in Grad als Beobachtungswert. Vorschlag Abstand Zehe–Wand in Zentimetern je Seite; die beiden Werte lassen sich nicht umrechnen | Betreiber (Einheit) |
 
+## Mängel aus der unabhängigen Abnahme (Zweig `agent/abnahme-behebung`)
+
+M1, M2, M5 und L1 bis L9 sind bearbeitet, nicht neu abgenommen. Offen:
+
+| Was | Wartet auf |
+|---|---|
+| «Sätze sichern und beenden» übernimmt abgehakte Sätze, Anstrengung und Dauer, nicht die Angaben zu Schmerz und Rückmeldung | Betreiber (Umfang) |
+| Hinweis zu Nr. 31 und 34 im Planentwurf `/plan/neu` nicht am Bildschirm geprüft (kein Bestand, der Kraft und Ausdauer zugleich plant) | Sitzung Methoden |
+| Neue Texte und geänderte Übungstexte in sieben Sprachen ohne muttersprachliche Prüfung | Betreiber |
+
 ## Stand Sitzung Methoden (übernommen mit f10a3a7a, Fortsetzung auf `cloud/s-methoden-2`)
 
 Uhr und Kampfsport, Satzformen, Beweglichkeit bewegt/gehalten sind umgesetzt, nicht abgenommen. Unterlagen in `docs/training/`. Stand je Methode (84): `docs/training/METHODENSTAND.md`.

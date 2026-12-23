@@ -89,7 +89,7 @@ export function ExerciseDatabase({ exercises }: { exercises: LibraryExercise[] }
           {t(`lib.methodNote.${n.id}`)}{' '}
           {n.sources.map((s) => <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer" className="mr-2 inline-flex min-h-11 items-center gap-1 text-accent-text underline underline-offset-2">{t('setlog.format.source', { name: s.label })}<ExternalLink size={12} aria-hidden /></a>)}
         </p>
-        {n.id === 'warmup' && <MethodClassInfo method={builtInMethod('warmup')} testId="exdb-method-warmup" template={false} note={t('method.builtIn.warmup.note')} />}
+        {n.id === 'warmup' && <MethodClassInfo name={t('method.builtIn.warmup.name')} method={builtInMethod('warmup')} testId="exdb-method-warmup" template={false} note={t('method.builtIn.warmup.note')} />}
         </div>
       ))}
       {active.length > 0 && (

@@ -25,6 +25,9 @@ import { downloadFile } from '@/lib/export/csv'
 import { CalendarFeedPanel } from '@/features/plan/CalendarFeedPanel'
 import { cn } from '@/lib/utils'
 import { localDay } from '@/domain/diary'
+import { weekPlanMethods } from '@/domain/builtInMethods'
+import { BuiltInMethodNotes } from '@/features/shared/BuiltInMethodNotes'
+import type { Intent, SportFamily } from '@/domain/trainingTypes'
 
 /**
  * Plankalender: die Einheiten des Blocks mit echtem Datum — Woche, Monat, Phase.
@@ -377,6 +380,9 @@ export function PlanCalendarScreen() {
         zusammen mit `bottom-24` schob das das Feld fest um 96 px nach oben —
         über die letzte Monatszeile, genau die Tage, die man antippen will.
       */}
+      {/* Einordnung zum Wochenplan, einmal unter dem Kalender. */}
+      <BuiltInMethodNotes ids={weekPlanMethods(block.sessions.filter((s) => !s.removed).map((s) => s.primaryIntent as Intent), { family: (block.family as SportFamily | null) ?? undefined })} testId="cal-method" className="mt-4" />
+
       {(picked || error) && (
         <div className="sticky bottom-[calc(var(--bottom-nav-h)+env(safe-area-inset-bottom)+0.5rem)] z-10 mt-4 lg:bottom-4 [@media(max-height:560px)]:static" data-testid="cal-move-frame">
         <Panel float className="border-accent" data-testid="cal-move">

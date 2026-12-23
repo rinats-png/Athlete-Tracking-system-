@@ -7291,11 +7291,11 @@
       "experimental": "Experimenteel / niet door deskundigen beoordeeld"
     },
     "criterion": {
-      "proven": "Een overzichtsstudie of meerdere gecontroleerde studies ondersteunen het effect voor een genoemde groep. De vorm hier komt overeen met de onderzochte.",
+      "proven": "Een overzichtsstudie of meerdere gecontroleerde studies ondersteunen het effect voor een genoemde groep, vergeleken met training zonder de methode en zonder tegenstrijdige bevindingen. De vorm hier komt overeen met de onderzochte.",
       "studied": "Deze vorm komt voor in minstens één studie die we hebben gelezen. Dat zegt niets over de vraag of ze werkt.",
-      "practice": "Een methode uit de sport, een reglement of een eigen samenstelling. Daarmee is niet gezegd dat ze werkt.",
+      "practice": "Een methode uit de sport of een reglement, of een eigen samenstelling; dan staat bij de herkomst ‘onze startwaarde’. Daarmee is niet gezegd dat ze werkt.",
       "configurable": "Een neutraal hulpmiddel met startwaarden. De app schrijft geen methode voor, je stelt alles zelf in.",
-      "experimental": "Een sjabloon uit onderzoek dat niet door deskundigen is beoordeeld. Nieuw kiezen kan alleen in de preview."
+      "experimental": "Een sjabloon op basis van een studie, niet door deskundigen beoordeeld. Daarom houdt de aanbieder het tot de beoordeling achter."
     },
     "origin": {
       "study": "uit de bron",
@@ -7390,6 +7390,8 @@
     "build": "Eigen plan maken",
     "noPlan": "Er is nog geen plan. Je kunt er zelf een maken.",
     "noneRunning": "Er loopt nu geen plan. Je opgeslagen plannen vind je in de blokweergave.",
+    "assignLocked": "Plannen toewijzen is in deze versie niet ingeschakeld.",
+    "programLocked": "Dit programma is in deze versie niet ingeschakeld.",
     "emptyBody": "Maak je eigen plan of train vrij.",
     "why": "Dit blok richt zich op: {{intents}}. De trainingen zijn met de hand aangemaakt.",
     "overrideNote": "Jij beslist. Elke wijziging in het plan blijft met reden zichtbaar."

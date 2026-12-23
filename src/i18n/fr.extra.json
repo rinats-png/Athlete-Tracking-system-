@@ -4535,13 +4535,13 @@
         "reverse_pyramid": "8, 10, 12 répétitions. Tu règles la charge de chaque série."
       },
       "own": "Pauses et répartition sont notre point de départ, tout est modifiable.",
-      "tooLong": "{{name}} n’a pas été appliqué, car toutes les séries ne rentrent pas. Séries nécessaires : {{need}}, places libres : {{free}}. Supprimez des séries, choisissez un format plus court ou faites-le dans une nouvelle séance.",
+      "tooLong": "{{name}} n’a pas été appliqué, car toutes les séries ne rentrent pas. Séries nécessaires : {{need}}, places libres : {{free}}. Supprime des séries, choisis un format plus court ou fais-le dans une nouvelle séance.",
       "ownPlain": "Tout est modifiable."
     },
     "max": {
       "exercise": "{{max}} séries au maximum par exercice.",
-      "delete": "Pour ajouter une série, supprimez-en une d’abord.",
-      "session": "{{max}} séries au maximum par séance. Commencez une nouvelle séance pour les séries suivantes."
+      "delete": "Pour ajouter une série, supprime-en une d’abord.",
+      "session": "{{max}} séries au maximum par séance. Commence une nouvelle séance pour les séries suivantes."
     }
   },
   "fit": {
@@ -7291,11 +7291,11 @@
       "experimental": "Expérimentale / non vérifiée par des experts"
     },
     "criterion": {
-      "proven": "Une revue ou plusieurs études contrôlées soutiennent l’effet pour un groupe précis. La forme proposée ici correspond à celle étudiée.",
+      "proven": "Une revue ou plusieurs études contrôlées soutiennent l’effet pour un groupe précis, par rapport à un entraînement sans la méthode et sans résultats contradictoires. La forme proposée ici correspond à celle étudiée.",
       "studied": "Cette forme figure dans au moins une étude que nous avons lue. Cela ne dit pas si elle est efficace.",
-      "practice": "Une méthode issue du sport, d’un règlement ou de notre propre composition. Cela ne dit pas qu’elle est efficace.",
+      "practice": "Une méthode issue du sport ou d’un règlement, ou notre propre composition ; l’origine indique alors « notre valeur de départ ». Cela ne dit pas qu’elle est efficace.",
       "configurable": "Un outil neutre avec des valeurs de départ. L’application n’impose aucune méthode, tu règles tout toi-même.",
-      "experimental": "Un modèle tiré d’études, non vérifié par des experts. Il ne peut être choisi à nouveau que dans la préversion."
+      "experimental": "Un modèle tiré d’une étude, non vérifié par des experts. L’exploitant le retient donc jusqu’à sa vérification."
     },
     "origin": {
       "study": "issus de la source",
@@ -7384,15 +7384,17 @@
   },
   "planOff": {
     "title": "Plan enregistré",
-    "locked": "Votre plan est enregistré, mais n’est pas activé dans cette version.",
+    "locked": "Ton plan est enregistré, mais n’est pas activé dans cette version.",
     "kept": "Il reste inchangé, avec toutes ses séances.",
-    "pauseWhy": "Pour créer ici votre propre plan, mettez d’abord celui-ci en pause. Vous pouvez le reprendre à tout moment.",
+    "pauseWhy": "Pour créer ici ton propre plan, mets d’abord celui-ci en pause. Tu peux le reprendre à tout moment.",
     "build": "Créer mon plan",
-    "noPlan": "Il n’y a pas encore de plan. Vous pouvez en créer un.",
-    "noneRunning": "Aucun plan n’est en cours. Vos plans enregistrés se trouvent dans la vue du bloc.",
-    "emptyBody": "Créez votre propre plan ou entraînez-vous librement.",
+    "noPlan": "Il n’y a pas encore de plan. Tu peux en créer un.",
+    "noneRunning": "Aucun plan n’est en cours. Tes plans enregistrés se trouvent dans la vue du bloc.",
+    "assignLocked": "L’attribution de plans n’est pas activée dans cette version.",
+    "programLocked": "Ce programme n’est pas activé dans cette version.",
+    "emptyBody": "Crée ton propre plan ou entraîne-toi librement.",
     "why": "Ce bloc vise : {{intents}}. Les séances ont été créées à la main.",
-    "overrideNote": "C’est vous qui décidez. Chaque modification du plan reste visible avec son motif."
+    "overrideNote": "C’est toi qui décides. Chaque modification du plan reste visible avec son motif."
   },
   "formulaText": {
     "one_rm_kg": {

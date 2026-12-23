@@ -7291,11 +7291,11 @@
       "experimental": "Experimentell / fachlich ungeprüft"
     },
     "criterion": {
-      "proven": "Eine Übersichtsarbeit oder mehrere kontrollierte Studien stützen die Wirkung für eine benannte Gruppe. Die Form hier entspricht der untersuchten.",
+      "proven": "Eine Übersichtsarbeit oder mehrere kontrollierte Studien stützen die Wirkung für eine benannte Gruppe, im Vergleich mit Training ohne die Methode und ohne widersprechende Befunde. Die Form hier entspricht der untersuchten.",
       "studied": "Diese Form kommt in mindestens einer gelesenen Studie vor. Das ist keine Aussage darüber, ob sie wirkt.",
-      "practice": "Eine Methode aus Sport, Regelwerk oder eigener Zusammenstellung. Ob sie wirkt, ist damit nicht gesagt.",
+      "practice": "Eine Methode aus Sport oder Regelwerk, auch eine eigene Zusammenstellung; dann steht bei der Herkunft «unser Startwert». Ob sie wirkt, ist damit nicht gesagt.",
       "configurable": "Ein neutrales Werkzeug mit Startwerten. Die App gibt keine Methode vor, du stellst alles selbst ein.",
-      "experimental": "Eine fachlich ungeprüfte Studienvorlage. Neu wählbar ist sie nur in der Vorschau."
+      "experimental": "Eine Vorlage nach einer Studie, fachlich nicht geprüft. Darum hält der Betreiber sie bis zur Prüfung zurück."
     },
     "origin": {
       "study": "aus der Quelle",
@@ -7390,6 +7390,8 @@
     "build": "Eigenen Plan bauen",
     "noPlan": "Es gibt noch keinen Plan. Du kannst einen eigenen anlegen.",
     "noneRunning": "Gerade läuft kein Plan. Deine gespeicherten Pläne findest du in der Blockansicht.",
+    "assignLocked": "Pläne zuweisen ist in dieser Fassung nicht eingeschaltet.",
+    "programLocked": "Dieses Programm ist in dieser Fassung nicht eingeschaltet.",
     "emptyBody": "Bau dir deinen eigenen Plan oder trainiere frei.",
     "why": "Dieser Block verfolgt: {{intents}}. Die Einheiten sind von Hand angelegt.",
     "overrideNote": "Du entscheidest. Jede Änderung am Plan bleibt mit Grund sichtbar."

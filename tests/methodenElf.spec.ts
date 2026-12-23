@@ -161,6 +161,36 @@ test('Nr. 35, 31, 34: Planvorlagen, wo sie sichtbar sind', async ({ page }) => {
   await expectMethod(page, 'tpl-method-concurrent', 'concurrent')
 })
 
+/** Ein selbst erstellter Plan mit Kraft, Laufen und Kampfsport: in jedem Bau offen. */
+const ownBlock = () => {
+  const now = new Date().toISOString()
+  const mk = (id: string, day: number, primaryIntent: string) => ({ id, day, weekFrom: 1, weekTo: null, kind: 'own', title: id, note: '', ruleId: null, ruleVersion: null, primaryIntent, evidenceStrength: null, evidenceSpecificity: null, plannedDurationMin: null, highIntensity: false, blocks: [], retestMetric: '', coachModified: false, coachModificationReason: null, removed: false })
+  return { id: 'b-own', name: 'Eigen', family: null, disciplineId: null, phase: 'BUILD', startDay: now.slice(0, 10), weeks: 6, retestMetrics: [], templateId: null, assignmentId: null, eventDay: null, sessions: [mk('a', 1, 'MAX_STRENGTH'), mk('b', 3, 'AEROBIC_BASE'), mk('c', 5, 'COMBAT_ROUNDS')], completions: [], libraryPlanId: null, libraryVersion: null, planVersion: 1, adjustments: [], moves: [], status: 'active', createdAt: now, updatedAt: now }
+}
+
+for (const [path, testId] of [['/plan/eigen', 'own-method'], ['/plan/kalender', 'cal-method']] as const) {
+  test(`Nr. 31, 34, 46: eigener Plan unter ${path}, einmal je Bildschirm, in jedem Bau`, async ({ page }) => {
+    await openDemo(page)
+    await page.evaluate((b) => {
+      const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
+      d.athletes.find((a: { id: string }) => a.id === d.activeAthleteId).trainingBlocks = [b]
+      localStorage.setItem('kydon.data.v1', JSON.stringify(d))
+    }, ownBlock())
+    await page.goto(path)
+    for (const id of ['running_strength', 'concurrent', 'split_sessions'] as const) {
+      await expect(page.getByTestId(`${testId}-${id}`)).toHaveCount(1)
+      await expectMethod(page, `${testId}-${id}`, id)
+    }
+  })
+}
+
+test('Nr. 37: beim Knopf «Aufwärmen dazu» im freien Training', async ({ page }) => {
+  test.skip(!PREVIEW, 'Die Aufwärmfolge ist ungeprüft und nur in der Vorschau angeboten (Regel 11)')
+  await openGuest(page)
+  await page.goto('/plan/frei/neu')
+  await expectMethod(page, 'free-method-warmup', 'warmup')
+})
+
 const read = <T>(p: string) => JSON.parse(readFileSync(new URL(`../src/data/library/${p}`, import.meta.url), 'utf8')) as T
 const SQUAT = 'EX_STR_BAR_001_KNIEBEUGE'
 

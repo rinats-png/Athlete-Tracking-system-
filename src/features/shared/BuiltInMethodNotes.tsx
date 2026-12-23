@@ -18,7 +18,7 @@ export function BuiltInMethodNotes({ ids, testId, open = false, className }: { i
         return (
           <div key={id}>
             <p className="text-[13px] text-ink-secondary"><span className="font-semibold text-ink">{t(`method.builtIn.${id}.name`)}</span>{open && <>: {note}</>}</p>
-            <MethodClassInfo method={builtInMethod(id)} testId={`${testId}-${id}`} note={open ? undefined : note} template={false} className="mt-1" />
+            <MethodClassInfo name={t(`method.builtIn.${id}.name`)} method={builtInMethod(id)} testId={`${testId}-${id}`} note={open ? undefined : note} template={false} className="mt-1" />
           </div>
         )
       })}

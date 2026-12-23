@@ -7291,11 +7291,11 @@
       "experimental": "Eksperimentel / ikke fagligt gennemgået"
     },
     "criterion": {
-      "proven": "En oversigt eller flere kontrollerede studier støtter effekten for en navngivet gruppe. Formen her svarer til den undersøgte.",
+      "proven": "En oversigt eller flere kontrollerede studier støtter effekten for en navngivet gruppe, sammenlignet med træning uden metoden og uden modstridende fund. Formen her svarer til den undersøgte.",
       "studied": "Denne form forekommer i mindst ét studie, vi har læst. Det siger intet om, hvorvidt den virker.",
-      "practice": "En metode fra sporten, et regelsæt eller vores egen sammensætning. Dermed er det ikke sagt, at den virker.",
+      "practice": "En metode fra sporten eller et regelsæt, eller vores egen sammensætning; så står der “vores startværdi” ved oprindelsen. Dermed er det ikke sagt, at den virker.",
       "configurable": "Et neutralt værktøj med startværdier. Appen foreskriver ingen metode, du indstiller alt selv.",
-      "experimental": "En skabelon fra studier, der ikke er fagligt gennemgået. Den kan kun vælges på ny i forhåndsvisningen."
+      "experimental": "En skabelon efter et studie, ikke fagligt gennemgået. Derfor holder operatøren den tilbage, indtil den er gennemgået."
     },
     "origin": {
       "study": "fra kilden",
@@ -7390,6 +7390,8 @@
     "build": "Lav egen plan",
     "noPlan": "Der er ingen plan endnu. Du kan lave din egen.",
     "noneRunning": "Ingen plan kører lige nu. Dine gemte planer findes i blokvisningen.",
+    "assignLocked": "Tildeling af planer er ikke slået til i denne version.",
+    "programLocked": "Dette program er ikke slået til i denne version.",
     "emptyBody": "Byg din egen plan eller træn frit.",
     "why": "Denne blok sigter mod: {{intents}}. Træningspassene er oprettet i hånden.",
     "overrideNote": "Du bestemmer. Hver ændring i planen vises med begrundelse."

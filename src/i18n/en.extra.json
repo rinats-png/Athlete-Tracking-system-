@@ -7291,11 +7291,11 @@
       "experimental": "Experimental / not expert-reviewed"
     },
     "criterion": {
-      "proven": "A review or several controlled studies support the effect for a named group. The format here matches what was studied.",
+      "proven": "A review or several controlled studies support the effect for a named group, compared with training without the method and with no contradicting findings. The format here matches what was studied.",
       "studied": "This format appears in at least one study we read. That says nothing about whether it works.",
-      "practice": "A method from sport, a rule book or our own compilation. This does not say that it works.",
+      "practice": "A method from sport or a rule book, or our own compilation; in that case the origin reads “our starting value”. This does not say that it works.",
       "configurable": "A neutral tool with starting values. The app prescribes no method, you set everything yourself.",
-      "experimental": "A study-based template not reviewed by experts. It can only be newly selected in the preview."
+      "experimental": "A template based on a study, not reviewed by experts. The operator therefore holds it back until it has been reviewed."
     },
     "origin": {
       "study": "from the source",
@@ -7390,6 +7390,8 @@
     "build": "Build your own plan",
     "noPlan": "There is no plan yet. You can create your own.",
     "noneRunning": "No plan is running right now. You find your saved plans in the block view.",
+    "assignLocked": "Assigning plans is not switched on in this version.",
+    "programLocked": "This programme is not switched on in this version.",
     "emptyBody": "Build your own plan or train freely.",
     "why": "This block aims at: {{intents}}. The sessions were created by hand.",
     "overrideNote": "You decide. Every change to the plan stays visible with its reason."
