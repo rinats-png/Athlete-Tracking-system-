@@ -1,3 +1,6 @@
+import { assessQuality } from '@/domain/dataQuality'
+import { criticalSpeedFromRuns, CS_MAX_SECONDS, CS_MIN_SECONDS } from '@/domain/fieldPhysiology'
+import { outdatedMetric } from '@/domain/metricContract'
 import { RUN_DISTANCES, moduleFor, type ModuleMetric, type SportModule } from '@/data/sportModules'
 import type { SportCategoryId } from '@/data/sportProfiles'
 import type { StoredResult } from '@/lib/store/localStore'
@@ -39,11 +42,13 @@ export interface MetricReadout {
   change: number | null
   lowerIsBetter: boolean
   digits: number
+  /** Es gibt Messungen, aber nur nach früherer Rechnung: nicht vergleichbar. */
+  outdated: boolean
 }
 
 function pick(results: StoredResult[], metric: ModuleMetric): MetricReadout {
   const matching = comparableByProtocol(results)
-    .filter((r) => metric.fromTests.includes(r.testSlug) && typeof r.metrics[metric.key] === 'number')
+    .filter((r) => metric.fromTests.includes(r.testSlug) && typeof r.metrics[metric.key] === 'number' && !outdatedMetric(r, metric.key))
     .sort((a, b) => b.performedAt.localeCompare(a.performedAt))
 
   const latest = matching[0] ?? null
@@ -61,6 +66,7 @@ function pick(results: StoredResult[], metric: ModuleMetric): MetricReadout {
     change: latestValue != null && previousValue != null ? latestValue - previousValue : null,
     lowerIsBetter: Boolean(metric.lowerIsBetter),
     digits: metric.digits ?? 0,
+    outdated: !latest && results.some((r) => metric.fromTests.includes(r.testSlug) && r.metrics[metric.key] != null && outdatedMetric(r, metric.key)),
   }
 }
 
@@ -80,30 +86,31 @@ export function moduleReadout(results: StoredResult[], category: SportCategoryId
 
 /** Quelle des Modells hinter {@link criticalSpeed}. */
 export const CRITICAL_SPEED_SOURCE = 'Monod & Scherrer 1965; Hughson, Orok & Staudt 1984'
-export const CRITICAL_SPEED_FORMULA = 'd = CS · t + D′ — aus zwei maximalen Läufen verschiedener Dauer'
 
 export interface CriticalSpeed {
   /** Meter je Sekunde. */
   speed: number
   /** Die anaerobe Distanzreserve D′ in Metern. */
   reserve: number
-  /** Die beiden Läufe, aus denen sie entstand. */
+  /** Läufe, die wegen der Dauer (unter 2 oder über 15 min) nicht zählen. */
+  outside: number
+  /** Die Läufe, aus denen sie entstand, jüngster zuerst. */
   from: { testSlug: string; meters: number; seconds: number; performedAt: string }[]
 }
 
 /**
- * Kritische Geschwindigkeit aus zwei maximalen Läufen.
+ * Kritische Geschwindigkeit aus maximalen Läufen.
  *
  * DIE EINZIGE KENNZAHL IN DIESER APP, DIE ZWEI TESTS BRAUCHT — und deshalb
  * die einzige, die nicht in einer Testdefinition stehen kann.
  *
  * Das Modell ist linear: Über zwei maximale Läufe verschiedener Dauer gilt
- * `d = CS · t + D′`. Die Steigung ist die Geschwindigkeit, die sich lange
+ * `d = CS · t + D′` (`criticalSpeedFromRuns`). Die Steigung ist die Geschwindigkeit, die sich lange
  * halten lässt; der Achsenabschnitt die Distanzreserve darüber hinaus.
  *
  * DREI BEDINGUNGEN, sonst gibt es keine Zahl:
  *
- *   1. Zwei Läufe unterschiedlicher Dauer. Bei gleicher Dauer ist die
+ *   1. Zwei Läufe unterschiedlicher Dauer, beide zwischen 2 und 15 Minuten. Bei gleicher Dauer ist die
  *      Steigung nicht bestimmt.
  *   2. Beide aus demselben Zeitraum — hier: höchstens 90 Tage auseinander.
  *      Zwei Läufe aus verschiedenen Jahren beschreiben zwei verschiedene
@@ -116,34 +123,42 @@ export interface CriticalSpeed {
 const MAX_DAYS_APART = 90
 
 export function criticalSpeed(results: StoredResult[]): CriticalSpeed | null {
+  return fitRuns(results).value
+}
+
+/** Warum es trotz Läufen keinen Wert gibt, oder was weggelassen wurde. */
+export function criticalSpeedIssue(results: StoredResult[]): { outside: number; implausible: boolean } {
+  const { outside, implausible } = fitRuns(results)
+  return { outside, implausible }
+}
+
+function fitRuns(results: StoredResult[]): { value: CriticalSpeed | null; outside: number; implausible: boolean } {
   const runs: { testSlug: string; meters: number; seconds: number; performedAt: string }[] = []
-  for (const result of results) {
+  let outside = 0
+  // Ein nicht maximaler oder abgebrochener Lauf trägt das Modell nicht.
+  for (const result of results.filter((r) => assessQuality(r).status !== 'questionable' && !r.protocol?.abortReason)) {
     const spec = RUN_DISTANCES[result.testSlug]
     if (!spec) continue
     const meters = spec.meters ?? result.values.distanceM
     const seconds = spec.secondsFixed ?? result.values.durationSeconds
-    if (typeof meters !== 'number' || typeof seconds !== 'number' || meters <= 0 || seconds <= 0) continue
+    if (typeof meters !== 'number' || typeof seconds !== 'number' || meters <= 0) continue
+    // Das Modell gilt für maximale Belastungen von 2 bis 15 Minuten (Poole 2016).
+    if (seconds < CS_MIN_SECONDS || seconds > CS_MAX_SECONDS) {
+      outside++
+      continue
+    }
     runs.push({ testSlug: result.testSlug, meters, seconds, performedAt: result.performedAt })
   }
-  if (runs.length < 2) return null
-
   runs.sort((a, b) => b.performedAt.localeCompare(a.performedAt))
   const recent = runs[0]
-  // Der jüngste Lauf und der jüngste ANDERSLANGE Lauf innerhalb des Fensters.
-  const partner = runs
-    .slice(1)
-    .find(
-      (r) =>
-        Math.abs(r.seconds - recent.seconds) > 60 &&
-        Math.abs(new Date(recent.performedAt).getTime() - new Date(r.performedAt).getTime()) <= MAX_DAYS_APART * 86_400_000,
-    )
-  if (!partner) return null
-
-  const longer = recent.seconds > partner.seconds ? recent : partner
-  const shorter = longer === recent ? partner : recent
-  const speed = (longer.meters - shorter.meters) / (longer.seconds - shorter.seconds)
-  const reserve = shorter.meters - speed * shorter.seconds
-  if (!Number.isFinite(speed) || speed <= 0 || reserve <= 0) return null
-
-  return { speed, reserve, from: [recent, partner] }
+  const none = (implausible = false) => ({ value: null, outside, implausible })
+  if (!recent) return none()
+  // Je Strecke nur der jüngste Lauf im Zeitfenster: ein älterer beschreibt einen anderen Formstand.
+  const used = runs.filter(
+    (r, i) => runs.findIndex((x) => x.testSlug === r.testSlug) === i && Date.parse(recent.performedAt) - Date.parse(r.performedAt) <= MAX_DAYS_APART * 86_400_000,
+  )
+  // Zwei fast gleich lange Läufe bestimmen die Steigung nicht.
+  if (!used.some((r) => Math.abs(r.seconds - recent.seconds) > 60)) return none()
+  const fit = criticalSpeedFromRuns(used)
+  return fit ? { value: { speed: fit.speed, reserve: fit.reserve, from: used, outside }, outside, implausible: false } : none(true)
 }
