@@ -1347,7 +1347,10 @@ test.describe('Referenzen', () => {
       expect(directionOf(e.testSlug, e.metricKey), e.id).toBe(want)
       if (e.direction) expect(e.direction, e.id).toBe(want)
     }
-    expect(new Set(REFERENCES.map((e) => `${e.testSlug}|${e.metricKey}`)).size).toBe(Object.keys(OWN_DIRECTION).length)
+    // Ohne Fremdvergleich bis zur Entscheidung des Betreibers (docs/offen.md); die Richtung gilt trotzdem.
+    const ausgeblendet = ['plank_hold|durationSeconds', 'strength_10rm|press10RmKg', 'multiple_jump_test|rsi', 'farmers_carry|durationSeconds']
+    for (const k of ausgeblendet) expect(directionOf(...(k.split('|') as [string, string])), k).toBe(OWN_DIRECTION[k])
+    expect([...new Set(REFERENCES.map((e) => `${e.testSlug}|${e.metricKey}`)), ...ausgeblendet].sort()).toEqual(Object.keys(OWN_DIRECTION).sort())
   })
 
   test('A-60 Perzentil aus Stützstellen, alle Einträge', () => {
