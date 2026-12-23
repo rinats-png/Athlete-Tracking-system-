@@ -14,7 +14,7 @@ Stand: 23. Dezember 2026
 | Offen | Wartet auf |
 |---|---|
 | `publishedErrorFor` muss Messverfahren und Variante prüfen, bevor ein weiterer Messfehler eingebaut wird; Screeningwerte brauchen Felder für Seite, Richtung, Ausführung und Auswertung | Sitzung für den Einbau |
-| Die 42 Tage bis zur Wiederholung sind nur für Kraft und Schnellkraft als Mindestzeitraum gestützt. Vorschlag: in der App als Voreinstellung von KYDON kennzeichnen | Betreiber |
+| Die 42 Tage bis zur Wiederholung sind nur für Kraft und Schnellkraft als Mindestzeitraum gestützt. **Entschieden 23.12. (Koordination):** Sie werden als Voreinstellung von KYDON bezeichnet, keine Betreiberfrage | Sitzung Entwicklung |
 | Handballstudie 10.1016/j.jsams.2024.11.008: Lizenzzeile auf der Verlagsseite ansehen (Verzeichnisse CC BY, PDF alle Rechte vorbehalten). Frei wären Werte für Squat Jump und Counter Movement Jump möglich | Betreiber (von Hand) |
 | Messfehler des Counter Movement Jump aus dem Australian Football: auf andere Sportarten übertragbar? | Fachperson |
 | Gi-Griff und Judogi-Klimmzüge: Rechte an 10.12659/AOB.883023 klären | Betreiber (Rechteanfrage) |
