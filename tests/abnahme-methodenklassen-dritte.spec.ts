@@ -6,7 +6,7 @@ import { ADVICE_ON, EXPERIMENTAL_ON, openDemo, openGuest, PLAN_LIVE, PLAN_ON, st
  * Dritte unabhängige Prüfung (docs/training/ABNAHME-METHODENKLASSEN.md): eigene
  * Gegenbeispiele zu gemeldeten Beschwerden, Kontobindung, Empfehlungen und
  * Planwegen. Nur nachgebaute Konten; kein Nachweis für den echten Abgleich.
- * `test.fail`: der beschriebene Soll-Zustand ist heute nicht erfüllt.
+ * Umbenennen und Wechsel des Bestands: `abnahme-p1p2.spec.ts`.
  */
 const ACTIVE = 'kydon.workout.active.v1'
 const STORE = 'kydon.data.v1'
@@ -75,6 +75,15 @@ test.describe('22 Gemeldete Beschwerden, jeder Weg', () => {
     await locked(page)
   })
 
+  test('Vergessene Einheit, Plan direkt geöffnet: Die Sperre greift, auch wenn das Sichern in diesem Moment läuft', async ({ page }) => {
+    await seed(page, [plan()], unit({}, VERGESSEN))
+    await page.goto('/plan/block')
+    await expect.poll(async () => ((await read(page, REPORTS)) ?? []).length).toBe(1)
+    await page.getByTestId('own-adjust-10').click()
+    await expect(page.getByTestId('own-adjust-blocked')).toBeVisible()
+    await expect(page.getByTestId('report-ask')).toBeVisible()
+  })
+
   test('3 h, Einheit gelöscht: Sperre gilt auch für einen neuen Plan, nach Neuladen und ohne Netz', async ({ page, context }) => {
     await seed(page, [plan('b-neu', 's-neu')], unit({ rpe: 7 }, VERGESSEN))
     await page.goto('/')
@@ -137,25 +146,7 @@ test.describe('22 Gemeldete Beschwerden, jeder Weg', () => {
     await expect(page.getByTestId('unit-save-report')).toContainText('Beschwerden')
   })
 
-  test('Der Abgleich gibt der Person eine neue Kennung (sync.ts, separate): Frage und Sperre bleiben', async ({ page }) => {
-    test.fail(true, 'P1: `separate` benennt den Athleten um, die gemerkte Meldung nicht')
-    await seed(page, [plan()], unit({}, VERGESSEN))
-    await page.goto('/')
-    await expect(page.getByTestId('report-ask')).toBeVisible()
-    const s = await read(page, STORE)
-    const old = s.activeAthleteId
-    s.athletes = s.athletes.map((a: Any) => (a.id === old ? { ...a, id: 'neue-kennung' } : a))
-    s.activeAthleteId = 'neue-kennung'
-    await put(page, STORE, s)
-    await page.goto('/')
-    await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible()
-    await page.waitForTimeout(500)
-    note(`Frage sichtbar: ${await page.getByTestId('report-ask').count()}, gemerkt: ${((await read(page, REPORTS)) ?? []).length}`)
-    await locked(page)
-  })
-
   test('Alle Daten auf dem Gerät gelöscht: die Meldung geht mit und sperrt die neue Person nicht', async ({ page }) => {
-    test.fail(true, 'P2: `resetAll` lässt kydon.workout.reports.v1 stehen')
     await seed(page, [plan()], unit({}, VERGESSEN))
     await page.goto('/')
     await expect(page.getByTestId('report-ask')).toBeVisible()
@@ -182,7 +173,6 @@ test.describe('22 Gemeldete Beschwerden, jeder Weg', () => {
 
 test.describe('22b Athlet gelöscht', () => {
   test('Die Gesundheitsangabe einer gelöschten Person bleibt nicht auf dem Gerät', async ({ page }) => {
-    test.fail(true, 'P2: `deleteAthlete` lässt kydon.workout.reports.v1 stehen')
     await seed(page, [plan()], unit({}, VERGESSEN), (s) => {
       s.role = 'coach'
       s.athletes.push({ ...structuredClone(s.athletes[0]), id: 'zweite-person', name: 'Zweite Person', isSelf: false })
@@ -213,6 +203,9 @@ test.describe('23 Kontobindung, eigenes Gegenbeispiel', () => {
     await signIn(page, OTHER)
     await put(page, REPORTS, [a, ...Array.from({ length: 25 }, (_, i) => ({ ...a, id: `b-${i}`, owner: OTHER }))])
     await put(page, ACTIVE, { ...unit({ feedback: 5 }, VERGESSEN), user: OTHER })
+    await page.goto('/')
+    await expect.poll(() => read(page, ACTIVE)).toBeNull()
+    // Über 20 je Konto fällt die älteste weg; die offene Frage kann sie noch zeigen und antwortet dann nicht (P4). Neu öffnen.
     await page.goto('/')
     await expect(page.getByTestId('report-ask')).toBeVisible()
     await page.getByTestId('report-rpe-2').click()
