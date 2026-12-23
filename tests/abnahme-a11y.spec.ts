@@ -538,11 +538,37 @@ for (const z of ZOOM) {
     merke(`zoom-${z.name}`, befund)
     expect(Object.keys(befund).length).toBeGreaterThan(100)
     const quer = Object.entries(befund).filter(([, v]) => v.quer > 1).map(([r, v]) => `${r}: +${v.quer}px`)
-    // Bekannt (Mangel A14-6/-7, eigene Fälle unten): nur bei Textvergrösserung.
-    const bekannt = z.text ? ['/training', '/sportmodul', '/impressum'] : []
-    expect(quer.filter((q) => !bekannt.includes(q.split(':')[0]))).toEqual([])
+    expect(quer).toEqual([])
   })
 }
+
+/** Abschnitt G: alle verlangten Breiten auf jeder Seite, je Seite einmal geladen und umgestellt. */
+const BREITEN = [320, 360, 375, 390, 412, 430, 768, 1280]
+for (const [wer, teil] of [['Athlet', 0], ['Athlet', 1], ['Trainer', 0]] as const)
+  test(`Breiten 320 bis 1280 px: nichts rollt quer oder ragt heraus (${wer} ${teil + 1})`, async ({ page }) => {
+    test.setTimeout(590_000)
+    const a = athlet()
+    const alle = athletRouten(a)
+    const routen = wer === 'Trainer' ? TRAINER_ROUTEN : alle.filter((_, i) => i % 2 === teil)
+    await openStore(page, wer === 'Trainer' ? trainer().store : a.store)
+    await setzeThema(page, 'light')
+    const quer: string[] = []
+    const raus: string[] = []
+    for (const route of routen) {
+      await lade(page, route)
+      for (const b of BREITEN) {
+        await page.setViewportSize({ width: b, height: 800 })
+        await page.waitForTimeout(80)
+        const u = await umbruch(page)
+        if (u.quer > 1) quer.push(`${route} ${b}: +${u.quer}px`)
+        for (const x of u.abgeschnitten) if (x.startsWith('ragt raus')) raus.push(`${route} ${b}: ${x}`)
+      }
+    }
+    merke(`breiten-${wer}-${teil}`, { quer, raus })
+    console.log(JSON.stringify({ quer, raus: raus.slice(0, 40) }, null, 1))
+    expect(quer).toEqual([])
+    expect(raus).toEqual([])
+  })
 
 // --- Tastatur -----------------------------------------------------------------------
 
