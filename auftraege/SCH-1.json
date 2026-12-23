@@ -1,0 +1,19 @@
+{
+ "art": "bau",
+ "prio": 2,
+ "schreibt": [
+  "src/lib/store/withdrawnCopies.ts",
+  "src/lib/activeWorkout.ts"
+ ],
+ "haengtAb": [],
+ "status": "in Arbeit",
+ "id": "SCH-1",
+ "titel": "Schutzregeln und Widerrufsdialog (kandidat-abgleich-2): Lauf abschliessen, auf Stufe 1 nachführen",
+ "wer": "Schutzregeln",
+ "abnahme": "Fremdprüfung, voller Lauf, echte lokale Datenbank",
+ "stufe": "B",
+ "ausgang": "0567e080",
+ "angelegt": "2026-12-23T17:00Z",
+ "seit": "2026-12-23T17:00Z",
+ "aktiv": "2026-12-23T17:00Z"
+}
