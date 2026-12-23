@@ -220,7 +220,10 @@ export function SportModuleScreen() {
     return (
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <span className="min-w-[12rem]">{name}</span>
-        <span className="readout text-[20px] tabular-nums">{formatNumber(metric.latest, locale, metric.digits)}</span>
+        <span className="readout text-[20px] tabular-nums">
+          {formatNumber(metric.latest, locale, metric.digits)}
+          {/_(percent|pct)$/.test(metric.key) && ' %'}
+        </span>
         {metric.change != null && metric.previousAt && (
           // Die Differenz mit Vorzeichen. Keine Farbe, kein Pfeil, kein
           // Urteil — ob sie über dem Messfehler liegt, sagt der Verlauf.
@@ -232,7 +235,7 @@ export function SportModuleScreen() {
         {metric.latestAt && (
           <span className="text-[12px] text-ink-muted">
             {formatDate(metric.latestAt, locale)}
-            {metric.fromTest ? ` · ${t(`tests.${metric.fromTest}.name`, { defaultValue: metric.fromTest })}` : ''}
+            {metric.fromTest ? ` · ${testName(metric.fromTest)}` : ''}
           </span>
         )}
       </div>
