@@ -14,7 +14,7 @@ import { writeAutoSaved } from '@/lib/workoutPrefs'
  * Ab Version 48 entsteht dazu eine Tagebuch-Einheit mit RPE «nicht erfasst»
  * (`rpeNotRecorded`): die Dauer steht im Tagebuch, eine Last nicht.
  */
-export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWorkout, opts?: { rpeNotRecorded?: boolean; origin?: Pick<ActiveWorkout, 'kind' | 'path' | 'athleteId'>; athleteId?: string }) => void): Promise<void> {
+export async function saveForgotten(w: ActiveWorkout, saveWorkout: (x: StoredWorkout, opts?: { rpeNotRecorded?: boolean; origin?: Pick<ActiveWorkout, 'kind' | 'path'>; athleteId?: string }) => void): Promise<void> {
   // Inzwischen gespeichert oder ersetzt: nichts tun.
   const cur = readActiveWorkout()
   if (!cur || cur.startedAt !== w.startedAt || cur.path !== w.path) return

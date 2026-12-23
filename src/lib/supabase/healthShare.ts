@@ -1,20 +1,17 @@
 import { getSupabase, isSupabaseConfigured } from './client'
-import { outgoing } from './outgoing'
-import { sha256Hex } from './calendarFeed'
-import { readMemory } from './healthMemory'
-import { dismissEnded, removedSoFar, retractionPending } from './retractionQueue'
-import { storedUser } from './session'
-import { placeCopy } from './shareCopy'
 import type { HealthKeys } from '@/lib/health/crypto'
 import {
   generateEnvelopeKeys,
+  importPublicKey,
+  newShareKey,
   openPayload,
   openSealedKey,
+  sealKey,
+  sealPayload,
   unwrapPrivateKey,
   wrapPrivateKey,
 } from '@/lib/health/envelope'
-import { readSharePayload, type SharePayload } from '@/lib/health/share'
-import type { ShareNote } from '@/lib/health/shareNotes'
+import { readSharePayload, sharePayload, type SharePayload } from '@/lib/health/share'
 import type { HealthCategory } from '@/lib/store/schema'
 import type { StoredHealth } from '@/lib/store/localStore'
 
@@ -38,8 +35,7 @@ import type { StoredHealth } from '@/lib/store/localStore'
 
 export type ShareOutcome =
   | { ok: true }
-  /** `changed`: die Einwilligung ist inzwischen, vielleicht auf einem anderen Gerät, widerrufen oder unklar. */
-  | { ok: false; reason: 'unavailable' | 'not_signed_in' | 'no_envelope' | 'no_coach_key' | 'changed' | 'failed' }
+  | { ok: false; reason: 'unavailable' | 'not_signed_in' | 'no_envelope' | 'no_coach_key' | 'failed' }
 
 async function userId(): Promise<string | null> {
   if (!isSupabaseConfigured()) return null
@@ -59,9 +55,10 @@ async function userId(): Promise<string | null> {
  * wiederherstellen kann, weil niemand je die Phrase eingegeben hat.
  */
 export async function ensureEnvelope(keys: HealthKeys): Promise<{ privateKey: CryptoKey; publicKeyB64: string } | null> {
-  const out = await outgoing('account')
-  if (!out.ok) return null
-  const { supabase, userId: uid } = out
+  const uid = await userId()
+  if (!uid) return null
+  const supabase = await getSupabase()
+  if (!supabase) return null
 
   const { data } = await supabase.from('accounts').select('envelope_public, envelope_private').eq('id', uid).maybeSingle()
   const pub = typeof data?.envelope_public === 'string' ? data.envelope_public : null
@@ -79,12 +76,12 @@ export async function ensureEnvelope(keys: HealthKeys): Promise<{ privateKey: Cr
   if (!fresh) return null
   const wrap = await wrapPrivateKey(keys, fresh.privateKey)
   if (!wrap) return null
-  const { error } = await out.send((db) => db.from('accounts').update({ envelope_public: fresh.publicKeyB64, envelope_private: wrap }).eq('id', uid))
+  const { error } = await supabase.from('accounts').update({ envelope_public: fresh.publicKeyB64, envelope_private: wrap }).eq('id', uid)
   if (error) return null
   // Ein neues Paar macht jede vorhandene Freigabe unlesbar — sie ist für den
   // alten öffentlichen Schlüssel verschlossen. Also weg damit, statt sie als
   // Karteileiche liegen zu lassen.
-  await out.send((db) => db.from('health_shares').delete().eq('coach_id', uid))
+  await supabase.from('health_shares').delete().eq('coach_id', uid)
   return { privateKey: fresh.privateKey, publicKeyB64: fresh.publicKeyB64 }
 }
 
@@ -121,21 +118,26 @@ export async function shareCategory(
   health: StoredHealth,
   coachId: string,
 ): Promise<ShareOutcome> {
-  const since = removedSoFar(storedUser()?.id ?? '')
-  // Die Angaben eines anderen Kontos gibt niemand unter seinem Namen frei.
-  const out = await outgoing('store')
-  if (!out.ok) return { ok: false, reason: out.reason === 'foreign' ? 'failed' : out.reason }
-  // Ein Entzug, der noch aussteht, träfe auch die neue Freigabe.
-  if (retractionPending(athleteId, category)) return { ok: false, reason: 'failed' }
-  const { data: running, error } = await out.supabase.from('health_shares').select('envelope').eq('owner_id', out.userId).eq('coach_id', coachId).eq('athlete_id', athleteId).eq('category', category).maybeSingle()
-  if (error) return { ok: false, reason: 'failed' }
-  const over = running ? await sha256Hex(String(running.envelope)) : undefined
-  const outcome = await placeCopy(out, health, { athleteId, category, coachId, takenAt: new Date().toISOString(), over, since }, (row) =>
-    out.send((db) => db.from('health_shares').upsert({ owner_id: out.userId, coach_id: coachId, athlete_id: athleteId, category, ...row }, { onConflict: 'owner_id,coach_id,athlete_id,category' }).select('updated_at')),
-  )
-  if (outcome !== 'ok') return { ok: false, reason: outcome === 'overtaken' ? 'failed' : outcome }
-  dismissEnded(athleteId, category, coachId)
-  return { ok: true }
+  const uid = await userId()
+  if (!uid) return { ok: false, reason: isSupabaseConfigured() ? 'not_signed_in' : 'unavailable' }
+  const supabase = await getSupabase()
+  if (!supabase) return { ok: false, reason: 'unavailable' }
+
+  const { data: coachKey } = await supabase.rpc('envelope_public_of', { p_coach_id: coachId })
+  if (typeof coachKey !== 'string' || !coachKey) return { ok: false, reason: 'no_coach_key' }
+  const recipient = await importPublicKey(coachKey)
+  if (!recipient) return { ok: false, reason: 'no_coach_key' }
+
+  const shareKey = await newShareKey()
+  if (!shareKey) return { ok: false, reason: 'failed' }
+  const envelope = await sealKey(recipient, shareKey)
+  const payload = await sealPayload(shareKey, sharePayload(health, category, new Date().toISOString()))
+  if (!envelope || !payload) return { ok: false, reason: 'failed' }
+
+  const { error } = await supabase
+    .from('health_shares')
+    .upsert({ owner_id: uid, coach_id: coachId, athlete_id: athleteId, category, envelope, payload }, { onConflict: 'owner_id,coach_id,athlete_id,category' })
+  return error ? { ok: false, reason: 'failed' } : { ok: true }
 }
 
 /**
@@ -145,11 +147,17 @@ export async function shareCategory(
  * Bildschirm, statt einen Entzug zu versprechen, der mehr könnte als er kann.
  */
 export async function revokeShare(athleteId: string, category: HealthCategory, coachId: string): Promise<boolean> {
-  const out = await outgoing('account')
-  if (!out.ok) return false
-  const { error } = await out.send((db) =>
-    db.from('health_shares').delete().eq('owner_id', out.userId).eq('coach_id', coachId).eq('athlete_id', athleteId).eq('category', category),
-  )
+  const uid = await userId()
+  if (!uid) return false
+  const supabase = await getSupabase()
+  if (!supabase) return false
+  const { error } = await supabase
+    .from('health_shares')
+    .delete()
+    .eq('owner_id', uid)
+    .eq('coach_id', coachId)
+    .eq('athlete_id', athleteId)
+    .eq('category', category)
   return !error
 }
 
@@ -158,8 +166,6 @@ export interface OwnShare {
   athleteId: string
   category: HealthCategory
   updatedAt: string
-  /** Was dieses Gerät darüber vermerkt hat (`lib/health/shareNotes.ts`). */
-  note?: ShareNote
 }
 
 /** Was dieses Konto gerade freigegeben hat — ohne es zu entschlüsseln. */
@@ -168,15 +174,14 @@ export async function ownShares(): Promise<OwnShare[]> {
   if (!uid) return []
   const supabase = await getSupabase()
   if (!supabase) return []
-  const { data, error } = await supabase.from('health_shares').select('coach_id, athlete_id, category, envelope, updated_at').eq('owner_id', uid)
+  const { data, error } = await supabase.from('health_shares').select('coach_id, athlete_id, category, updated_at').eq('owner_id', uid)
   if (error || !Array.isArray(data)) return []
-  const memory = readMemory(uid)
-  return Promise.all(
-    data.map(async (r: { coach_id: string; athlete_id: string; category: string; envelope: string; updated_at: string }) => {
-      const e = await sha256Hex(r.envelope)
-      return { coachId: r.coach_id, athleteId: r.athlete_id, category: r.category as HealthCategory, updatedAt: r.updated_at, note: memory[r.athlete_id]?.shares.find((n) => n.e === e) }
-    }),
-  )
+  return data.map((r: { coach_id: string; athlete_id: string; category: string; updated_at: string }) => ({
+    coachId: r.coach_id,
+    athleteId: r.athlete_id,
+    category: r.category as HealthCategory,
+    updatedAt: r.updated_at,
+  }))
 }
 
 export interface ReceivedShare {

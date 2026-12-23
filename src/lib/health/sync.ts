@@ -1,13 +1,10 @@
 import type { StoredAthlete, StoredCycleEntry, StoredLabEntry, StoredMedEntry, StoredPeakWeek, StoredPhotoEntry, StoredSelfImageEntry, StoredSymptomEntry } from '@/lib/store/localStore'
-import { healthConsentSchema, type HealthCategory } from '@/lib/store/schema'
-import { entryStanding, labelled, mergeConsents, sameConsents, spelledOut, wasEverWithdrawn, withoutWithdrawn, type Standing } from '@/domain/healthConsent'
-import { isShareNote, mergeNotes, sameNotes, type ShareNote } from './shareNotes'
 
 /**
  * Der verschlüsselte Abgleich der Gesundheitsschicht — die reine Logik.
  *
  * Diese Datei kennt weder Netz noch Schlüssel. Sie sagt, WAS ein Datensatz
- * ist, WELCHE auf dem Server anders stehen als hier und WIE fremde
+ * ist, WELCHE seit dem letzten Abgleich zu schreiben sind und WIE fremde
  * Datensätze zurückfliessen. Ver- und Entschlüsselung macht crypto.ts,
  * das Hin und Her macht supabase/healthSync.ts.
  *
@@ -30,6 +27,12 @@ export type HealthKind = 'lab' | 'symptom' | 'cycle' | 'self' | 'med' | 'peak' |
 export interface HealthRecord {
   /** `<art>:<id>`, bei meta nur `meta`. Nur lokal — und im Chiffrat. */
   entryId: string
+  /**
+   * Die stumme Kennung, die als entry_id auf den Server geht: der HMAC von
+   * {@link entryId}. Sie wird erst gebildet, wenn ein Schlüssel da ist,
+   * deshalb ist sie hier optional; ohne sie gilt {@link entryId}.
+   */
+  remoteId?: string
   kind: HealthKind
   /** Für die Auswahl beim Schreiben. Steht auch in `data`. */
   updatedAt: string | null
@@ -37,13 +40,6 @@ export interface HealthRecord {
 }
 
 const ID = (kind: HealthKind, id: string) => `${kind}:${id}`
-
-/** Bereich im Bestand → Art (`domain/syncRecords.ts`). */
-const KIND_OF = new Map<string, HealthKind>([['labs', 'lab'], ['symptoms', 'symptom'], ['cycle', 'cycle'], ['selfImage', 'self'], ['meds', 'med'], ['photos', 'photo'], ['peakWeeks', 'peak']])
-
-/** Löschmarken der Gesundheitsschicht: Kennung → Zeitpunkt. `gone: false` heisst zurückgeholt. */
-const marksOf = (athlete: StoredAthlete, gone: boolean): Map<string, string> =>
-  new Map(athlete.deletions.flatMap((m) => (m.gone === gone && KIND_OF.has(m.area) ? [[ID(KIND_OF.get(m.area)!, m.id), m.at] as const] : [])))
 
 /** Alles, was dieser Athlet an Gesundheitsdaten trägt — als Datensätze. */
 export function healthRecords(athlete: StoredAthlete): HealthRecord[] {
@@ -69,31 +65,41 @@ export function healthRecords(athlete: StoredAthlete): HealthRecord[] {
   return out
 }
 
-/**
- * Was zu schreiben ist: jeder Eintrag, den der Server nicht so hat wie dieses
- * Gerät. `there` nennt je Kennung, welche Fassung dort steht (`updatedAt` im
- * Eintrag), `''` für gelöscht; was fehlt, kennt er nicht. Verglichen wird auf
- * Gleichheit: welche Uhr die Zeiten schrieb und ob sie richtig ging, ist egal.
- *
- * `meta` ist nie dabei: Einwilligungen werden zusammengeführt (`settleMeta`).
- */
-export const planHealthPush = (records: HealthRecord[], there: ReadonlyMap<string, string>): HealthRecord[] => records.filter((r) => r.kind !== 'meta' && there.get(r.entryId) !== r.updatedAt)
-
-/**
- * Was hier ausdrücklich gelöscht wurde: Kennung und Zeitpunkt nach der Uhr
- * dieses Geräts.
- *
- * Gelesen wird das allein an den Löschmarken des Bestands. Dass ein Eintrag
- * nur fehlt, heisst nichts: das Gerät kann leer sein oder eine ältere
- * Zweitschrift tragen, und niemand hat dort etwas gelöscht.
- */
-export function deletedEntries(athlete: StoredAthlete): Map<string, string> {
-  return marksOf(athlete, true)
+export interface RemoteHealthRow {
+  athlete_id: string
+  entry_id: string
+  payload: string
+  device_id?: string
+  updated_at?: string
+  deleted_at?: string | null
 }
 
-/** Was hier gelöscht war und zurückgeholt wurde: Kennung und Zeitpunkt. */
-export function restoredEntries(athlete: StoredAthlete): Map<string, string> {
-  return marksOf(athlete, false)
+/**
+ * Was zu schreiben ist.
+ *
+ *   upserts     Datensätze, die sich seit dem letzten Abgleich geändert
+ *               haben — oder alle, wenn es noch keinen gab.
+ *   tombstones  Kennungen, die der Server VOR dem letzten Abgleich hatte und
+ *               die lokal fehlen. Was er NACH dem letzten Abgleich bekam und
+ *               lokal fehlt, ist neu von einem anderen Gerät.
+ *
+ * Der Grabstein ist hier besonders wichtig: Ein Widerruf der Einwilligung
+ * löscht die Kategorie lokal, und genau dieser Vergleich trägt die Löschung
+ * zum Server und von dort auf jedes andere Gerät.
+ */
+export function planHealthPush(
+  records: HealthRecord[],
+  remote: RemoteHealthRow[],
+  athleteId: string,
+  lastSyncedAt: string | null,
+): { upserts: HealthRecord[]; tombstones: string[] } {
+  const localIds = new Set(records.map((r) => r.remoteId ?? r.entryId))
+  const upserts = records.filter((r) => lastSyncedAt == null || r.updatedAt == null || r.updatedAt > lastSyncedAt)
+  const tombstones = remote
+    .filter((r) => r.athlete_id === athleteId && !r.deleted_at && !localIds.has(r.entry_id))
+    .filter((r) => lastSyncedAt != null && typeof r.updated_at === 'string' && r.updated_at <= lastSyncedAt)
+    .map((r) => r.entry_id)
+  return { upserts, tombstones }
 }
 
 /** Ein entschlüsselter Datensatz vom Server, mitsamt seiner Zeile. */
@@ -101,8 +107,6 @@ export interface IncomingHealth {
   entryId: string
   deleted: boolean
   data: unknown
-  /** Hier seit dem letzten Abgleich unverändert: die Zeile gilt, auch wenn die Uhr des anderen Geräts nachgeht. */
-  wins?: boolean
 }
 
 function parts(entryId: string): { kind: HealthKind; id: string } | null {
@@ -124,69 +128,6 @@ const LIST_OF: Record<Exclude<HealthKind, 'meta' | 'peak'>, ListKey> = {
   photo: 'photos',
 }
 
-const CATEGORY_OF: Record<Exclude<HealthKind, 'meta' | 'peak'>, HealthCategory> = {
-  lab: 'lab',
-  symptom: 'symptoms',
-  cycle: 'cycle',
-  self: 'selfImage',
-  med: 'meds',
-  photo: 'photos',
-}
-
-/** Wie es um einen Datensatz steht: gilt er, ist er unklar, oder fällt er unter einen Widerruf (`domain/healthConsent.ts`). */
-export function recordStanding(health: StoredAthlete['health'], entryId: string, data: unknown): Standing {
-  const p = parts(entryId)
-  if (!p || p.kind === 'meta' || p.kind === 'peak') return 'valid'
-  return entryStanding(health, CATEGORY_OF[p.kind], data as { createdAt?: unknown; grant?: unknown } | null)
-}
-
-type Consent = StoredAthlete['health']['consents'][number]
-
-/** Einwilligungen, Einstellungen und Vermerke zu Freigaben, wie sie im Datensatz `meta` stehen. */
-export interface HealthMeta {
-  consents: Consent[]
-  trainingKcalPerDay: number | null
-  shares?: ShareNote[]
-}
-/** Dasselbe vom Server. `at`: `updated_at` der Zeile. */
-export type ServerMeta = HealthMeta & { at: string }
-
-export function metaOf(data: unknown): HealthMeta | null {
-  const meta = data as { consents?: unknown; trainingKcalPerDay?: unknown; shares?: unknown } | null
-  if (!meta || typeof meta !== 'object' || !Array.isArray(meta.consents)) return null
-  return {
-    consents: meta.consents.flatMap((c) => healthConsentSchema.safeParse(c).data ?? []),
-    trainingKcalPerDay: typeof meta.trainingKcalPerDay === 'number' ? meta.trainingKcalPerDay : null,
-    ...(Array.isArray(meta.shares) ? { shares: meta.shares.filter(isShareNote) } : {}),
-  }
-}
-/** So steht es im Datensatz: mit ausgeschriebenen Listen, damit ihr Fehlen eine ältere App verrät. */
-export const metaData = ({ consents, trainingKcalPerDay, shares }: HealthMeta) => ({ consents: spelledOut(consents), trainingKcalPerDay, ...(shares?.length ? { shares } : {}) })
-
-/** Was von einer gelöschten Person bleibt: welche Einwilligungen widerrufen waren, sonst nichts. `null`: keine. */
-export function withdrawalsOnly(...known: (HealthMeta | null | undefined)[]): HealthMeta | null {
-  const consents = known.reduce<Consent[]>((all, m) => mergeConsents(all, m?.consents ?? []), []).filter(wasEverWithdrawn)
-  return consents.length > 0 ? { consents: spelledOut(consents), trainingKcalPerDay: null } : null
-}
-
-export const sameMeta = (a: HealthMeta, b: HealthMeta): boolean => a.trainingKcalPerDay === b.trainingKcalPerDay && sameConsents(a.consents, b.consents)
-
-/**
- * Der gemeinsame Stand von hier (`mine`) und vom Server (`theirs`). Einwilligungen
- * und Vermerke werden vereinigt. Für den Trainingsverbrauch zählt, wer ihn seit
- * dem letzten gemeinsamen Stand (`known`) geändert hat; `null`: es gab keinen.
- */
-export function settleMeta(mine: HealthMeta & { updatedAt?: string | null }, known: HealthMeta | null, theirs: ServerMeta): HealthMeta {
-  const [here, there] = [mine.trainingKcalPerDay, theirs.trainingKcalPerDay]
-  const keep = known ? here !== known.trainingKcalPerDay : (mine.updatedAt ?? '') > theirs.at
-  return { consents: mergeConsents(mine.consents, theirs.consents), trainingKcalPerDay: keep ? here : known ? there : (there ?? here), shares: mergeNotes(mine.shares, theirs.shares) }
-}
-/** Ob der Server schon alles so stehen hat. */
-export const asStored = (next: HealthMeta, theirs: ServerMeta): boolean => sameMeta(next, theirs) && sameNotes(next.shares, theirs.shares)
-
-/** Ob die fremde Fassung die hiesige ablöst. */
-const newer = (theirs: { updatedAt?: string | null }, mine: { updatedAt?: string | null }, wins?: boolean) => (wins ? theirs.updatedAt !== mine.updatedAt : (theirs.updatedAt ?? '') > (mine.updatedAt ?? ''))
-
 type AnyEntry = StoredLabEntry | StoredSymptomEntry | StoredCycleEntry | StoredSelfImageEntry | StoredMedEntry | StoredPhotoEntry
 
 /**
@@ -194,43 +135,35 @@ type AnyEntry = StoredLabEntry | StoredSymptomEntry | StoredCycleEntry | StoredS
  *
  *   Grabstein            → der Eintrag verschwindet lokal
  *   unbekannter Eintrag  → kommt dazu
- *   bekannter Eintrag    → ist er hier unverändert (`wins`), gilt der fremde;
- *                          sonst der jüngere, bei Gleichstand der lokale
- *
- *   Einwilligung         → vereinigt. Was unter eine widerrufene Zusage fällt,
- *                          kommt nicht herein, und was davon da ist, geht. Was
- *                          unklar ist, bleibt, wo es ist: hier Liegendes bleibt
- *                          liegen, Fremdes kommt erst nach der Antwort. Ohne
- *                          Kennung kommt es gleich: das Gerät, auf dem es
- *                          entstand, hat eine ältere App und fragt nie
+ *   bekannter Eintrag    → der jüngere gewinnt; bei Gleichstand der lokale
  *
  * Gibt denselben Athleten zurück, wenn nichts zu tun war.
  */
 export function mergeHealth(athlete: StoredAthlete, incoming: IncomingHealth[]): { athlete: StoredAthlete; changed: number } {
-  let health = labelled(athlete.health)
+  let health = athlete.health
   let peaks = athlete.peakWeeks
   let changed = 0
 
-  // Zuerst die Einwilligungen, wo immer sie stehen: sie entscheiden, was von den Einträgen gilt.
-  for (const row of incoming) {
-    const meta = row.entryId === 'meta' && !row.deleted ? metaOf(row.data) : null
-    if (!meta) continue
-    const next = { trainingKcalPerDay: meta.trainingKcalPerDay, consents: mergeConsents(health.consents, meta.consents) }
-    if (sameMeta(health, next)) continue
-    health = { ...health, ...next }
-    changed += 1
-  }
-  const allowed = withoutWithdrawn(health)
-  if (allowed !== health) {
-    health = allowed
-    changed += 1
-  }
-
   for (const row of incoming) {
     const p = parts(row.entryId)
-    if (!p || p.kind === 'meta') continue
-    const standing = row.deleted ? 'valid' : recordStanding(health, row.entryId, row.data)
-    if (standing === 'ended') continue
+    if (!p) continue
+
+    if (p.kind === 'meta') {
+      if (row.deleted) continue
+      const meta = row.data as { consents?: unknown; trainingKcalPerDay?: unknown; updatedAt?: unknown } | null
+      if (!meta || typeof meta !== 'object' || !Array.isArray(meta.consents)) continue
+      // Der Zeitstempel des fremden Standes steckt im Datensatz selbst nicht
+      // — er kommt aus der Zeile. Deshalb gewinnt hier schlicht das, was der
+      // Server seit dem letzten Abgleich neu hat: aeltere Staende werden gar
+      // nicht erst geholt.
+      health = {
+        ...health,
+        consents: meta.consents as typeof health.consents,
+        trainingKcalPerDay: typeof meta.trainingKcalPerDay === 'number' ? meta.trainingKcalPerDay : null,
+      }
+      changed += 1
+      continue
+    }
 
     if (p.kind === 'peak') {
       const index = peaks.findIndex((w) => w.id === p.id)
@@ -246,7 +179,7 @@ export function mergeHealth(athlete: StoredAthlete, incoming: IncomingHealth[]):
       if (index < 0) {
         peaks = [...peaks, week]
         changed += 1
-      } else if (newer(week, peaks[index], row.wins)) {
+      } else if ((week.updatedAt ?? '') > (peaks[index].updatedAt ?? '')) {
         peaks = peaks.map((w, i) => (i === index ? week : w))
         changed += 1
       }
@@ -263,15 +196,12 @@ export function mergeHealth(athlete: StoredAthlete, incoming: IncomingHealth[]):
       }
       continue
     }
-    const theirs = row.data as AnyEntry
-    if (!theirs || typeof theirs !== 'object' || theirs.id !== p.id) continue
-    // Eine ältere App lässt die Kennung der Zusage weg: dann gilt die, unter der er hier liegt.
-    const entry = theirs.grant || !list[index]?.grant ? theirs : { ...theirs, grant: list[index].grant }
+    const entry = row.data as AnyEntry
+    if (!entry || typeof entry !== 'object' || entry.id !== p.id) continue
     if (index < 0) {
-      if (standing === 'open' && entry.grant) continue
       health = { ...health, [listKey]: [...list, entry] }
       changed += 1
-    } else if (newer(entry, list[index], row.wins)) {
+    } else if ((entry.updatedAt ?? '') > (list[index].updatedAt ?? '')) {
       health = { ...health, [listKey]: list.map((e, i) => (i === index ? entry : e)) }
       changed += 1
     }

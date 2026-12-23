@@ -1,31 +1,93 @@
-import { BASIS_REFERENCES } from './referencesBase.ts'
+import { frueherAngebunden } from './referencesBase.ts'
 import { ruleIdOf, type ArchivedReference, type ReferenceEntry } from './referenceModel.ts'
 
 const GRIFFKRAFT_VON = '2026-12-22T07:00'
-const GRIFFKRAFT_BIS = '2026-12-22T20:00'
+/** Ab hier an die Körperhaltung gebunden. */
+const GRIFFKRAFT_HALTUNG = '2026-12-22T20:00'
+/** Ab hier nur noch im genannten Lebensjahr (Dodds) und nur sitzend (Tomkinson). */
+const GRIFFKRAFT_BIS = '2026-12-22T23:30'
 
 /**
- * Griffkraft vor der Bindung an die Körperhaltung. Die Zahlen sind dieselben
- * wie heute; geändert haben sich nur Bedingung, Bindung und Hinweis. Ob das
- * noch stimmt, prüft der Fingerabdruck je Stand (`staende.generated.ts`) bei
- * jedem Bau: ändert sich ein Wert, müssen die alten Fassungen hier ausgeschrieben werden.
+ * Griffkraft, frühere Fassungen. Die Zahlen sind dieselben wie heute; geändert
+ * haben sich nur Bedingung, Alter, Bindung und Hinweis. Ob das noch stimmt,
+ * prüft der Fingerabdruck je Stand (`staende.generated.ts`) bei jedem Bau:
+ * ändert sich ein Wert, müssen die alten Fassungen hier ausgeschrieben werden.
  */
-function ohneHaltung({ requires: _r, orientationOnly: _o, protocolNote: _n, ...entry }: ReferenceEntry): ArchivedReference {
-  return { from: GRIFFKRAFT_VON, until: GRIFFKRAFT_BIS, entry }
+const DODDS_LABEL = { de: 'Bevölkerung Grossbritannien, Stützstelle ±2,5 Jahre', en: 'UK population, reference age ±2.5 years' }
+const DODDS_SITZEND = {
+  de: 'Die Quelle hat unter 16 Jahren sitzend gemessen und zählt den besten Wert beider Hände; hier steht die rechte Hand.',
+  en: 'Below age 16 the source measured seated and counts the best value of both hands; shown here is the right hand.',
 }
-function mitAltemHinweis(entry: ReferenceEntry): ArchivedReference {
-  return {
-    from: GRIFFKRAFT_VON,
-    until: GRIFFKRAFT_BIS,
-    entry: {
-      ...entry,
-      protocolNote: {
-        de: 'Gilt für das Bezugsprotokoll im Messverfahren (sitzend, hydraulisches Dynamometer). Die Anleitung der App misst stehend; Werte sind nur eingeschränkt vergleichbar.',
-        en: 'Applies to the reference protocol of the source (seated, hydraulic dynamometer). The app’s instructions measure standing; values are only partly comparable.',
+const DODDS_GEMISCHT = {
+  de: 'Die Quelle mischt in diesem Alter sitzend und stehend Gemessenes und verschiedene Geräte. Der Vergleich ist deshalb nur eine Orientierung.',
+  en: 'At this age the source mixes seated and standing measurements and different devices. The comparison is therefore for orientation only.',
+}
+
+/** Die Stützstelle 20 (galt für 18 und 19 Jahre) ist weggefallen; ihre Zahlen stehen nur noch hier. */
+const DODDS_20: ReferenceEntry[] = ([['female', [21, 24, 28, 32, 36], 463], ['male', [30, 35, 40, 46, 52], 354]] as const).map(([sex, values, n]) => ({
+  id: `grip-dodds-${sex}-20`,
+  testSlug: 'grip_strength',
+  metricKey: 'gripKg',
+  cohort: 'population',
+  cohortLabel: DODDS_LABEL,
+  categories: ['R3'],
+  sex,
+  ageMin: 18,
+  ageMax: 19,
+  ageAnchor: 20,
+  method: 'percentiles',
+  values: [...values],
+  percentileAnchors: [10, 25, 50, 75, 90],
+  direction: 'higher_is_better',
+  source: { study: 'Dodds et al., Grip Strength across the Life Course (2014), https://doi.org/10.1371/journal.pone.0113637, CC BY 4.0', n, license: 'cc_by' },
+  quality: 'A',
+  protocolNote: DODDS_GEMISCHT,
+  orientationOnly: true,
+}))
+
+/** Bis dahin galt eine Stützstelle ±2,5 Jahre, mit Stufe. */
+function mitSpanne({ orientationOnly: _o, ...entry }: ReferenceEntry): ReferenceEntry {
+  return { ...entry, cohortLabel: DODDS_LABEL, ageMin: entry.ageAnchor! - 2, ageMax: entry.ageAnchor! + 2, protocolNote: DODDS_SITZEND }
+}
+function ohneHaltung({ requires: _r, orientationOnly: _o, protocolNote: _n, ...entry }: ReferenceEntry): ArchivedReference {
+  return { from: GRIFFKRAFT_VON, until: GRIFFKRAFT_HALTUNG, entry }
+}
+function tomkinson({ requires: _r, ...entry }: ReferenceEntry): ArchivedReference[] {
+  return [
+    {
+      from: GRIFFKRAFT_VON,
+      until: GRIFFKRAFT_HALTUNG,
+      entry: {
+        ...entry,
+        protocolNote: {
+          de: 'Gilt für das Bezugsprotokoll im Messverfahren (sitzend, hydraulisches Dynamometer). Die Anleitung der App misst stehend; Werte sind nur eingeschränkt vergleichbar.',
+          en: 'Applies to the reference protocol of the source (seated, hydraulic dynamometer). The app’s instructions measure standing; values are only partly comparable.',
+        },
       },
     },
-  }
+    { from: GRIFFKRAFT_HALTUNG, until: GRIFFKRAFT_BIS, entry },
+  ]
 }
+const DODDS_FRUEHER = [...frueherAngebunden(['gb_bevoelkerung']).map(mitSpanne), ...DODDS_20]
+
+/** Regel der Gruppengrössen (`domain/groupSize.ts`): seither ohne Vergleich oder mit eigener Personenzahl. */
+const GRUPPENGROESSE = '2026-12-22T23:30'
+const NACH_GROESSE: ArchivedReference[] = (
+  [
+    ['2026-12-22T13:00', frueherAngebunden(['kdk_kniebeuge', 'kdk_bankdruecken', 'kdk_kreuzheben'], 'stufe')],
+    ['2026-12-22T15:00', frueherAngebunden(['vo2_fahrrad'])],
+    [
+      '2026-12-22T16:00',
+      frueherAngebunden(
+        ['fussball_top', 'fussball_elite', 'fussball_national', 'fussball_regional', 'fussball_frauen', 'basketball_maenner', 'basketball_frauen', 'handball_maenner'].map((g) => `yyir1_${g}`),
+        'mittelwert',
+      ),
+    ],
+    ['2026-12-22T17:00', frueherAngebunden(['cmj_optisch']).filter((e) => ['male-13', 'female-12'].some((x) => e.id!.endsWith(x)))],
+    ['2026-12-22T18:00', frueherAngebunden(['sprung_momo'])],
+    ['2026-12-22T19:00', frueherAngebunden(['judo_meta_maenner'])],
+  ] as const
+).flatMap(([from, entries]) => entries.map((entry) => ({ from, until: GRUPPENGROESSE, entry })))
 
 /**
  * Frühere Fassungen von Referenzregeln, damit eine gespeicherte Einordnung mit
@@ -43,8 +105,10 @@ function mitAltemHinweis(entry: ReferenceEntry): ArchivedReference {
  * bewusst ohne Zahlen da und sind nicht nachrechenbar.
  */
 export const ARCHIVED_REFERENCES: ArchivedReference[] = [
-  ...BASIS_REFERENCES.filter((e) => e.id!.startsWith('grip-dodds-')).map(ohneHaltung),
-  ...BASIS_REFERENCES.filter((e) => e.id!.startsWith('grip-intl-')).map(mitAltemHinweis),
+  ...NACH_GROESSE,
+  ...DODDS_FRUEHER.map(ohneHaltung),
+  ...DODDS_FRUEHER.map((entry): ArchivedReference => ({ from: GRIFFKRAFT_HALTUNG, until: GRIFFKRAFT_BIS, entry })),
+  ...frueherAngebunden(['international_bevoelkerung']).flatMap(tomkinson),
   // SJFT, Senioren: galt bis dahin schon ab 21; die Quelle zählt 21-Jährige zu den Junioren (EINBAU.md).
   { from: '2026-12-22T07:00', until: '2026-12-22T14:00', entry: {"id":"sjft-meta-sjft_index-male-senior","testSlug":"special_judo_fitness_test","metricKey":"sjft_index","cohort":"athlete","cohortLabel":{"de":"Judo, männliche Senioren — Metaanalyse, Index","en":"Judo, male seniors — meta-analysis, index"},"categories":["R4"],"disciplineIds":["judo"],"sex":"male","ageMin":21,"ageMax":120,"method":"bands","bands":[{"upTo":10.47,"label":{"de":"Excellent","en":"Excellent"}},{"upTo":11.68,"label":{"de":"Good","en":"Good"}},{"upTo":14.22,"label":{"de":"Regular","en":"Regular"}},{"upTo":15.43,"label":{"de":"Poor","en":"Poor"}},{"upTo":null,"label":{"de":"Very poor","en":"Very poor"}}],"bandRounding":0.01,"direction":"lower_is_better","source":{"study":"Sterkowicz-Przybycień, Fukuda, Franchini: Meta-Analysis Normative Values SJFT, Sports 7(8):194 (2019), https://doi.org/10.3390/sports7080194, CC BY 4.0","n":515,"license":"cc_by"},"quality":"A"} },
   { from: '2026-12-22T07:00', until: '2026-12-22T14:00', entry: {"id":"sjft-meta-totalThrows-male-senior","testSlug":"special_judo_fitness_test","metricKey":"totalThrows","cohort":"athlete","cohortLabel":{"de":"Judo, männliche Senioren — Metaanalyse, Würfe","en":"Judo, male seniors — meta-analysis, throws"},"categories":["R4"],"disciplineIds":["judo"],"sex":"male","ageMin":21,"ageMax":120,"method":"bands","bands":[{"upTo":21,"label":{"de":"Very poor","en":"Very poor"}},{"upTo":23,"label":{"de":"Poor","en":"Poor"}},{"upTo":27,"label":{"de":"Regular","en":"Regular"}},{"upTo":29,"label":{"de":"Good","en":"Good"}},{"upTo":null,"label":{"de":"Excellent","en":"Excellent"}}],"bandRounding":1,"direction":"higher_is_better","source":{"study":"Sterkowicz-Przybycień, Fukuda, Franchini: Meta-Analysis Normative Values SJFT, Sports 7(8):194 (2019), https://doi.org/10.3390/sports7080194, CC BY 4.0","n":515,"license":"cc_by"},"quality":"A"} },

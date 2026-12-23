@@ -1,9 +1,8 @@
-import { HEALTH_MIN_AGE, PHOTO_POSES } from '@/lib/store/schema'
+import { HEALTH_CATEGORIES, HEALTH_CONSENT_VERSION, HEALTH_MIN_AGE, PHOTO_POSES, type HealthCategory } from '@/lib/store/schema'
 import { ageFromBirthDate } from '@/lib/format'
-import type { StoredLabEntry, StoredPeakWeek, StoredPhotoEntry, StoredSymptomEntry } from '@/lib/store/localStore'
+import type { StoredHealth, StoredLabEntry, StoredPeakWeek, StoredPhotoEntry, StoredSymptomEntry } from '@/lib/store/localStore'
 import { localDay } from '@/domain/diary'
-/** Die Einwilligung je Kategorie: eine eigene Datei, weil sie eine eigene Rechnung ist. */
-export * from './healthConsent'
+import { LIST_OF } from '@/domain/healthLists'
 
 /**
  * Die Gesundheitsschicht (S5) — die Rechnung dahinter.
@@ -22,6 +21,60 @@ export * from './healthConsent'
  * einem Fall, der den ganzen Bildschirm nach Wörtern wie «auffällig»,
  * «Risiko» oder «Mangel» durchsucht.
  */
+
+export type ConsentState = 'missing' | 'granted' | 'withdrawn' | 'outdated'
+
+export interface CategoryConsent {
+  category: HealthCategory
+  state: ConsentState
+  grantedAt: string | null
+  version: string
+}
+
+export function consentFor(health: StoredHealth, category: HealthCategory): CategoryConsent {
+  const row = health.consents.find((c) => c.category === category)
+  if (!row || row.grantedAt == null) return { category, state: 'missing', grantedAt: null, version: '' }
+  if (row.withdrawnAt != null) return { category, state: 'withdrawn', grantedAt: row.grantedAt, version: row.version }
+  if (row.version !== HEALTH_CONSENT_VERSION) return { category, state: 'outdated', grantedAt: row.grantedAt, version: row.version }
+  return { category, state: 'granted', grantedAt: row.grantedAt, version: row.version }
+}
+
+/** Ob eine Kategorie benutzt werden darf. Alles andere als «granted» heisst nein. */
+export function hasConsent(health: StoredHealth, category: HealthCategory): boolean {
+  return consentFor(health, category).state === 'granted'
+}
+
+export function allConsents(health: StoredHealth): CategoryConsent[] {
+  return HEALTH_CATEGORIES.map((c) => consentFor(health, c))
+}
+
+export function grantConsent(health: StoredHealth, category: HealthCategory, at: string): StoredHealth {
+  const rest = health.consents.filter((c) => c.category !== category)
+  return { ...health, consents: [...rest, { category, grantedAt: at, withdrawnAt: null, version: HEALTH_CONSENT_VERSION }] }
+}
+
+/**
+ * Widerruf: die Einwilligung wird als zurückgezogen vermerkt UND die Einträge
+ * der Kategorie werden gelöscht — sofort, nicht später.
+ *
+ * Der Vermerk bleibt, die Daten nicht. Das ist der Unterschied zwischen
+ * «wir wissen, dass du widerrufen hast» und «wir haben deine Blutwerte noch».
+ */
+export function withdrawConsent(health: StoredHealth, category: HealthCategory, at: string): StoredHealth {
+  const rest = health.consents.filter((c) => c.category !== category)
+  const previous = health.consents.find((c) => c.category === category)
+  return {
+    ...health,
+    consents: [...rest, { category, grantedAt: previous?.grantedAt ?? null, withdrawnAt: at, version: previous?.version ?? '' }],
+    [LIST_OF[category]]: [],
+  }
+}
+
+/** Wie viele Einträge eine Kategorie trägt — für den Satz vor dem Widerruf. */
+export function entryCount(health: StoredHealth, category: HealthCategory): number {
+  const list = health[LIST_OF[category]]
+  return Array.isArray(list) ? list.length : 0
+}
 
 /**
  * Altersgrenze. Die Gesundheitsschicht gilt ab achtzehn — das vermeidet die

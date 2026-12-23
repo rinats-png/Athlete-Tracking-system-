@@ -31,10 +31,6 @@ export class FakeServer {
   documents: Row[] = []
   series: Row[] = []
   consent: Row[] = []
-  /** Die verschlüsselte Gesundheitsschicht: nur das eigene Konto, auch kein Trainer. */
-  health: Row[] = []
-  /** Freigaben an Trainer: schreiben darf der Athlet, lesen auch der Trainer. Dessen Verknüpfung prüft die Nachbildung nicht. */
-  shares: Row[] = []
   private clock = 0
   revision = 0
   purgedThrough = 0
@@ -46,23 +42,14 @@ export class FakeServer {
   poolOwner = USER
   /** Dasselbe je Konto, wenn mehrere Konten mitspielen. */
   pools: Record<string, string> = {}
-  /** Als wäre 20261222150000_health_person_tombstone.sql eingespielt: der Grabstein vermerkt die Gesundheitszeilen der Person als gelöscht, mit seinem Zeitpunkt. */
-  clearsHealth = false
   /** Höchstens so viele Zeilen je Antwort, wie beim echten Dienst. */
   maxRows = 1000
-  /** Längere Adressen lehnt der Dienst ab — gemessen am lokalen Stack: 200 Kennungen gehen, 250 nicht. */
-  maxUrl = 8192
-  /** Die längste Adresse, die jemand angefragt hat. */
-  longestUrl = 0
   /** Antworten auf Bestellung: die nächste passende Anfrage bekommt diesen Fehler; 'lost' = geschrieben, Antwort verloren. */
   faults: { match: (method: string, url: string) => boolean; status: number | 'lost' }[] = []
   private gate: { match: (method: string, url: string) => boolean; reached: () => void; open: Promise<void> } | null = null
 
-  /** Die Uhr des Dienstes. Bleibt richtig, auch wenn ein Prüffall die des Geräts verstellt. */
-  time: () => number = Date.now
-
   now(): string {
-    this.clock = Math.max(this.time(), this.clock + 1)
+    this.clock = Math.max(Date.now(), this.clock + 1)
     return new Date(this.clock).toISOString()
   }
 
@@ -133,7 +120,7 @@ export class FakeServer {
     await context.route('**/*.supabase.co/**', (route) => this.handle(route, user))
   }
 
-  protected async handle(route: Route, user: string) {
+  private async handle(route: Route, user: string) {
     const req = route.request()
     const url = new URL(req.url())
     const method = req.method()
@@ -145,8 +132,6 @@ export class FakeServer {
       await gate.open
     }
     const path = url.pathname
-    this.longestUrl = Math.max(this.longestUrl, req.url().length)
-    if (req.url().length > this.maxUrl) return route.fulfill({ status: 414, contentType: 'text/html', body: '<html><head><title>414 Request-URI Too Large</title></head></html>' })
     const at = this.faults.findIndex((f) => f.match(method, req.url()))
     const fault = at >= 0 ? this.faults.splice(at, 1)[0].status : null
     if (typeof fault === 'number') return json(fault, { message: 'Fehler im Prüflauf' })
@@ -162,20 +147,18 @@ export class FakeServer {
       const answers = this.pushSeries(body)
       return fault === 'lost' ? route.abort('connectionreset') : json(200, answers)
     }
-    const table: Row[] | null = path.endsWith('/rest/v1/sync_revisions') ? [...new Set([user, this.pools[user] ?? this.poolOwner])].map((owner) => ({ owner_id: owner, revision: this.revision, purged_through: this.purgedThrough })) : path.endsWith('/rest/v1/athlete_documents') ? this.documents : path.endsWith('/rest/v1/athlete_series') ? this.series : path.endsWith('/rest/v1/sensitive_consents') ? this.consent : path.endsWith('/rest/v1/health_entries') ? this.health : path.endsWith('/rest/v1/health_shares') ? this.shares : null
+    const table: Row[] | null = path.endsWith('/rest/v1/sync_revisions') ? [...new Set([user, this.pools[user] ?? this.poolOwner])].map((owner) => ({ owner_id: owner, revision: this.revision, purged_through: this.purgedThrough })) : path.endsWith('/rest/v1/athlete_documents') ? this.documents : path.endsWith('/rest/v1/athlete_series') ? this.series : path.endsWith('/rest/v1/sensitive_consents') ? this.consent : null
     if (!table) return path.includes('/rest/v1/') ? json(200, []) : route.abort()
 
     const filters = [...url.searchParams].filter(([k]) => !['select', 'order', 'limit', 'offset', 'on_conflict', 'columns'].includes(k))
     // Zeilenschutz: Fremdes fehlt still, wie beim echten Dienst.
-    const own = table === this.health || table === this.shares
     const matches = (row: Row) =>
-      (own ? row.owner_id === user || (table === this.shares && method === 'GET' && row.coach_id === user) : row.owner_id === undefined || this.mayUse(user, row.owner_id)) &&
+      (row.owner_id === undefined || this.mayUse(user, row.owner_id)) &&
       filters.every(([key, value]) => {
         const [op, ...rest] = value.split('.')
         const arg = rest.join('.')
         if (op === 'eq') return String(row[key]) === arg
         if (op === 'gt') return typeof row[key] === 'number' ? row[key] > Number(arg) : String(row[key]) > arg
-        if (op === 'neq') return String(row[key]) !== arg
         if (op === 'is') return row[key] == null
         if (op === 'in') return arg.slice(1, -1).split(',').map((v) => v.replace(/^"|"$/g, '')).includes(String(row[key]))
         throw new Error(`Filter ${op} nicht nachgebildet`)
@@ -205,11 +188,6 @@ export class FakeServer {
       return answer(rows.slice(offset, offset + limit))
     }
 
-    if (method === 'DELETE') {
-      const rows = table.filter(matches)
-      for (const row of rows) table.splice(table.indexOf(row), 1)
-      return answer(rows)
-    }
     const body = req.postDataJSON() as Row | Row[]
     if (method === 'PATCH') {
       const rows = table.filter(matches)
@@ -217,10 +195,9 @@ export class FakeServer {
         // Wie der Auslöser athlete_document_tombstone: ein Grabstein leert Dokument und Zeitreihen.
         const buried = table === this.documents && (body as Row).deleted_at && row.deleted_at !== (body as Row).deleted_at
         this.stamp(Object.assign(row, body))
-        if (table === this.documents) this.writes.push(`document/${row.athlete_id}${buried ? ' gelöscht' : ''}`)
+        this.writes.push(`document/${row.athlete_id}${buried ? ' gelöscht' : ''}`)
         if (!buried) continue
         row.document = {}
-        if (this.clearsHealth) for (const r of this.health) if (r.owner_id === row.owner_id && r.athlete_id === row.athlete_id && !r.deleted_at) this.stamp(Object.assign(r, { deleted_at: row.deleted_at }))
         for (const r of this.series.filter((r) => r.athlete_id === row.athlete_id)) this.stamp(Object.assign(r, { deleted_at: r.deleted_at ?? row.deleted_at, payload: {} }))
       }
       return answer(rows)
@@ -229,14 +206,12 @@ export class FakeServer {
       const conflict = url.searchParams.get('on_conflict')?.split(',') ?? (table === this.documents ? ['owner_id', 'athlete_id'] : [])
       const written: Row[] = []
       for (const incoming of Array.isArray(body) ? body : [body]) {
-        if (own ? incoming.owner_id !== user : incoming.owner_id !== undefined && !this.mayUse(user, incoming.owner_id)) return json(403, { code: '42501', message: 'new row violates row-level security policy' })
+        if (incoming.owner_id !== undefined && !this.mayUse(user, incoming.owner_id)) return json(403, { code: '42501', message: 'new row violates row-level security policy' })
         const found = table.find((r) => conflict.every((k) => r[k] === incoming[k]))
         if (found && !url.searchParams.get('on_conflict')) return json(409, { code: '23505', message: 'duplicate key' })
-        // `on conflict do nothing`: die vorhandene Zeile bleibt, und in der Antwort fehlt sie.
-        if (found && (req.headers()['prefer'] ?? '').includes('ignore-duplicates')) continue
         const row = found ?? { deleted_at: null }
         this.stamp(Object.assign(row, JSON.parse(JSON.stringify(incoming))))
-        if (table === this.documents) this.writes.push(`document/${row.athlete_id}`)
+        this.writes.push(`document/${row.athlete_id}`)
         if (!found) table.push(row)
         written.push(row)
       }
@@ -279,8 +254,7 @@ export function filledStore(): StoredData {
 // --- Geräte -------------------------------------------------------------------
 
 export async function device(browser: Browser, server: FakeServer, store: StoredData, extra: Record<string, string> = {}, user = USER): Promise<{ context: BrowserContext; page: Page }> {
-  // Nur für die Klärung in WebKit: mit KYDON_OHNE_SW=1 läuft die App ohne Service Worker.
-  const context = await browser.newContext(process.env.KYDON_OHNE_SW === '1' ? { serviceWorkers: 'block' } : {})
+  const context = await browser.newContext()
   await context.route('**/fonts.g**', (route) => route.abort())
   await server.attach(context, user)
   await context.addInitScript(({ store, session, extra }) => {
@@ -311,8 +285,7 @@ export const syncState = (page: Page): Promise<{ lastSyncedAt: string | null; co
 export async function syncRun(page: Page, path = '/') {
   const before = page.url() === 'about:blank' ? null : (await syncState(page)).lastSyncedAt
   await page.goto(path, { waitUntil: 'domcontentloaded' })
-  // Ein Bestandswechsel leert den Zeitpunkt zwischendurch: das ist noch kein fertiger Lauf.
-  await expect.poll(async () => { const at = (await syncState(page)).lastSyncedAt; return at != null && at !== before }, { timeout: 20_000 }).toBe(true)
+  await expect.poll(async () => (await syncState(page)).lastSyncedAt, { timeout: 20_000 }).not.toBe(before)
 }
 
 export const doc = (server: FakeServer, id = 'athlete-1') => server.documents.find((d) => d.athlete_id === id)!.document as StoredAthlete

@@ -18,6 +18,7 @@ const SEITEN = [
 for (const { name, role, personen } of FAELLE)
   for (const { pfad, feld, wert } of SEITEN)
     test(`Neues Gerät, ${name}, ${pfad}: die angefangene Eingabe geht nicht still verloren`, async ({ browser }) => {
+      test.fail(true, 'Mangel PW-5: trifft der Bestand ein, beginnt der Bildschirm neu und das Eingetippte ist ohne Hinweis weg')
       const bestand = filledStore()
       bestand.role = role
       const erste = { ...bestand.athletes[0], id: 'ada', name: 'Ada', isSelf: role === 'solo' }

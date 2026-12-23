@@ -355,7 +355,7 @@ function Result({
   release: BarPathRelease
   num: (v: number, d: number) => string
   onAgain: () => void
-  onSave: (run: BarPathRun, loadKg: number | null) => boolean
+  onSave: (run: BarPathRun, loadKg: number | null) => void
   loadSets: LoadSet[]
   onAddLoad: (set: LoadSet) => void
   onClearLoads: () => void
@@ -592,7 +592,8 @@ function Result({
           saved={saved}
           testId="bar-path-save"
           onSave={() => {
-            if (onSave(run, Number.isFinite(kg) && kg > 0 ? kg : null)) setSaved(true)
+            onSave(run, Number.isFinite(kg) && kg > 0 ? kg : null)
+            setSaved(true)
           }}
         />
       )}

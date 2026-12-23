@@ -1,13 +1,11 @@
 import type { StoredAthlete } from '@/lib/store/localStore'
-import { SENSITIVE_DECISION_TRIGGERS, SENSITIVE_OBSERVATION_KEYS, sensitiveInsight, sensitiveMetric, showsNothing } from '@/domain/sensitiveData'
+import { SENSITIVE_OBSERVATION_KEYS, showsNothing } from '@/domain/sensitiveData'
 import { markKey } from '@/domain/syncRecords'
 
 type Diary = StoredAthlete['diary'][number]
 type Biometric = StoredAthlete['biometrics'][number]
 type Observation = StoredAthlete['observations'][number]
 type Completion = StoredAthlete['trainingBlocks'][number]['completions'][number]
-type Decision = StoredAthlete['decisions'][number]
-type Insight = StoredAthlete['insightState'][number]
 const completionKey = (c: Completion) => `${c.sessionId}|${c.day}|${c.planDay ?? ''}`
 const sensitive = new Set(SENSITIVE_OBSERVATION_KEYS)
 
@@ -26,20 +24,6 @@ export function withPrivateDiary(e: Diary, from: Diary): Diary {
       return old ? { ...s, giScore: s.giScore ?? old.giScore, energyFeel: s.energyFeel ?? old.energyFeel } : s
     }),
   }
-}
-
-/** Eine Entscheidung mit dem gesundheitsnahen Anlass und Messwert aus `from`, wo sie selbst keinen nennt. */
-export function withPrivateDecision(d: Decision, from: Decision): Decision {
-  const trigger = d.trigger === 'other' && SENSITIVE_DECISION_TRIGGERS.includes(from.trigger)
-  const metric = d.metric == null && sensitiveMetric(from.metric)
-  return trigger || metric ? { ...d, ...(trigger ? { trigger: from.trigger } : {}), ...(metric ? { metric: from.metric } : {}) } : d
-}
-
-/** Merkstände gesundheitsnaher Hinweise bleiben, wo sie stehen; die Reihenfolge ist die von `mergeDocuments`. */
-function withPrivateInsights(remote: Insight[], own: Insight[]): Insight[] {
-  const there = new Set(remote.map((s) => s.key))
-  const hidden = own.filter((s) => sensitiveInsight(s) && !there.has(s.key))
-  return hidden.length === 0 ? remote : [...remote, ...hidden].sort((a, b) => a.key.localeCompare(b.key)).slice(0, 500)
 }
 
 /** Nur die gesundheitsnahen Angaben eines Tages; `null`, wenn er keine trägt. */
@@ -90,7 +74,6 @@ export function adoptRemote(own: StoredAthlete, remote: StoredAthlete, withSensi
   const blocks = new Map(own.trainingBlocks.map((b) => [b.id, b]))
   const days = new Set(remote.diary.map((e) => e.day))
   const diary = new Map(own.diary.map((e) => [e.day, e]))
-  const decisions = new Map(own.decisions.map((d) => [d.id, d]))
   const hidden = hiddenBiometrics(own.biometrics, new Set(remote.biometrics.map((b) => b.measuredOn)))
   const measured = remote.biometrics.map((b) => {
     const mine = biometrics.get(b.measuredOn)
@@ -102,11 +85,6 @@ export function adoptRemote(own: StoredAthlete, remote: StoredAthlete, withSensi
     biometrics: hidden.length === 0 ? measured : [...measured, ...hidden].sort((a, b) => b.measuredOn.localeCompare(a.measuredOn)),
     assessments: remote.assessments.map((a) => ({ ...a, readiness: a.readiness ?? assessments.get(a.id)?.readiness ?? null })),
     observations: weave(own.observations, remote.observations),
-    insightState: withPrivateInsights(remote.insightState, own.insightState),
-    decisions: remote.decisions.map((d) => {
-      const mine = decisions.get(d.id)
-      return mine ? withPrivateDecision(d, mine) : d
-    }),
     diary: [
       ...remote.diary.map((e) => {
         const mine = diary.get(e.day)

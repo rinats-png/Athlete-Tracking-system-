@@ -703,18 +703,13 @@ DSGVO. Für dieses Dokument die drei Punkte, die zählen:
   mit Datum**, kein Dauerfenster (der Athlet frischt von Hand auf, und der
   Bildschirm zeigt, wo sich seitdem etwas geändert hat). Der **Entzug
   löscht** die Zeile — was der Trainer vorher gelesen hat, holt niemand
-  zurück, und der Bildschirm verspricht es auch nicht. Ein einzeln gelöschter
-  Eintrag geht auch aus der Abschrift. Und **je Kategorie
+  zurück, und der Bildschirm verspricht es auch nicht. Und **je Kategorie
   getrennt**: ein Umschlag für Laborwerte öffnet keine Zyklusdaten.
   `delete_account_data` nimmt Freigaben in beide Richtungen mit;
   `purge_expired` entfernt Freigaben ohne aktive Verknüpfung.
 - **Einwilligung je Kategorie, Widerruf löscht.** Sechs Kategorien, jede
   mit Zeitpunkt und Textfassung. Der Widerruf entfernt die Einträge der
-  Kategorie sofort aus dem Bestand; der Vermerk bleibt als Nachweis. Er gilt
-  für die Zusagen, die das Gerät kannte, nicht für einen Zeitraum: eine falsch
-  gehende Uhr lässt nichts Widerrufenes aufleben. Ist unklar, ob eine Zusage
-  gilt, wird nichts gesendet oder freigegeben, bis der Mensch antwortet
-  (`docs/architecture.md` §5).
+  Kategorie sofort aus dem Bestand; der Vermerk bleibt als Nachweis.
 - **Vergleichsfotos (seit 22.09.2026).** Die sechste Kategorie und die
   empfindlichste: eigene Einwilligung, längste Kante 900 px, höchstens
   160.000 Zeichen Data-URL — kleiner als beim Belegbild, damit das Chiffrat

@@ -17,7 +17,7 @@ die Regeln. Wer eine davon brechen müsste, hält an und fragt (Abschnitt 21).
 │  features/*  ──►  domain/* (reine Logik)  ◄──  data/* (Kataloge)  │
 │       │                                                           │
 │       ▼                                                           │
-│  lib/store  ── localStorage `kydon.data.v1` (zod, Schema v53)     │
+│  lib/store  ── localStorage `kydon.data.v1` (zod, Schema v51)     │
 │       │                                                           │
 │  lib/supabase/sync ──────────────┐   Service Worker (Workbox)     │
 └──────────────────────────────────┼────────────────────────────────┘
@@ -118,11 +118,7 @@ Abhängigkeitsrichtung: `features → domain, data, lib, components`;
   benanntem Fehler abgelehnt (`newer_version`, `unknown_format`,
   `storage_full`, `invalid_json`).
 - **Weitere Schlüssel:** `kydon.sync.v1` (Sync-Zustand), `kydon.sync.base.v1`
-  (letzter gemeinsamer Stand je Datensatz und offene Konflikte), `kydon.sync.user`
-  (welchem Konto der Bestand gehört), `kydon.sync.epoch` (Räumungsstand, §5),
-  `kydon.unsent.v1` (Verzeichnis der Sicherungen mit Ungesendetem),
-  `kydon.workout.active.v1` (laufende Einheit; mit `:<Konto>` die eines Kontos,
-  dessen Bestand gerade nicht hier liegt), `kydon.theme`,
+  (letzter gemeinsamer Stand je Datensatz und offene Konflikte), `kydon.theme`,
   `kydon.locale`, `kydon.coachStatus.v1` (letzter Zählstand), `kydon.billing.mode`.
   Alte `baseline.*`-Schlüssel werden beim Start umbenannt (`migrateStorage.ts`).
 
@@ -155,95 +151,9 @@ Datei: `src/lib/supabase/sync.ts`. Nur mit Konto und eingeschaltetem Sync.
   Team arbeitet im Bestand des Inhabers; `rpc('my_pool_owner')` liefert,
   welcher Pool gilt. Beim Wechsel wird der lokale Bestand ersetzt; beim
   Beitreten kommt der eigene Bestand nur mit ausdrücklicher Wahl mit.
-- **Herkunft** (`syncState.ts`): Der Bestand gehört dem Konto, das ihn anlegt
-  (`kydon.sync.user`), und einem Pool (`kydon.sync.v1`). Beides, der gemeinsame
-  Stand und die Löschvormerkungen bleiben, solange die Daten bleiben, also auch
-  nach dem Abmelden. Ein anderes Konto übernimmt, entscheidet und löscht hier
-  nichts still. Die Zweitschrift trägt dieselben Angaben; ohne bekannten
-  Besitzer wird sie als Sicherung beiseitegelegt (`setAside` in `unsent.ts`).
-- **Fremder Bestand** (`store/foreignStore.ts`): Gehört der Bestand einem anderen
-  Konto als dem angemeldeten, lässt er sich ansehen, aber nicht ändern.
-  `commitStore` ist die eine Stelle, die das durchsetzt. Der Hinweis steht über
-  jedem Bildschirm, also vor der Messung. Eine trotzdem gemachte Eingabe geht
-  nicht verloren: sie liegt als Sicherung für das Konto da, unter dem der Reiter
-  geöffnet wurde (`foreignKeep.ts`). Bis sie dort liegt, steht sie in
-  `kydon.unsent.entering.v1`, auch über ein Neuladen hinweg. «Eigenen Bestand beginnen» sichert zuerst
-  den fremden Bestand für sein Konto und gibt danach den Speicher frei.
-  Gesundheitsangaben und Gesundheitsnahes zeigt der Hinweisfall nicht
-  (`withoutPrivate`); im Bestand selbst bleiben sie. Dasselbe gilt für jede
-  Datei, die das zweite Konto daraus ausgibt. Löscht es sein eigenes Konto, geht
-  von diesem Gerät nur, was ihm gehört (`wipeAccount` in `store/wipeDevice.ts`);
-  `wipeDevice` räumt weiter alles und sagt vorher, dass Fremdes mitgeht.
-  Geräumt wird in einem Zug, der einen Abbruch übersteht: der Vermerk
-  `kydon.clearing.v1` steht, bevor etwas gelöscht wird, und fällt erst, wenn
-  IndexedDB leer ist. Bis dahin liest dort niemand; der nächste Start räumt zu
-  Ende (`finishClearing` in `backup.ts`).
-- **Konto löschen ohne klare Antwort** (`supabase/deletionNote.ts`): Ging die
-  Antwort verloren, weiss niemand, ob es das Konto noch gibt. Der Vermerk steht
-  vor der Anfrage; das Profil bietet dann an, die Daten dieses Kontos vom Gerät
-  zu entfernen. Von selbst räumt die App nicht, und eine abgelaufene Sitzung
-  allein ist kein Grund.
-- **Tor für alle anderen Schreibaufrufe** (`supabase/outgoing.ts`): Kalender-Abo,
-  Push, Planzuweisung, Freigaben, KI-Texte, Kasse. `outgoing('store')` für
-  Inhalte aus dem Bestand: er muss dem angemeldeten Konto gehören.
-  `outgoing('account')` für Handlungen am Konto selbst (widerrufen, abbestellen):
-  die darf auch, wer vor einem fremden Bestand sitzt, aber nicht aus einem
-  Reiter, der noch unter einem anderen Konto offen steht. Geschrieben wird über
-  `send`, das unmittelbar vor der Anfrage noch einmal prüft. Was auf Netz wartet
-  (Widerruf der KI-Einwilligung), trägt sein Konto und wartet auf genau dieses.
-  `tests/ausgehend.spec.ts` durchsucht den Quelltext: ein neuer Schreibaufruf
-  ohne Tor fällt dort auf.
-- **Bindung:** Ein Lauf gilt für Konto, Pool und Räumungsstand
-  (`kydon.sync.epoch`), mit denen er begann, und prüft sie vor jedem
-  Vergleichen, Speichern und Schreiben. Der Räumungsstand wechselt, sobald der
-  Bestand dieses Geräts durch einen anderen ersetzt wird (`forgetSharedState`).
 - **Gesundheit** wird aus dem Dokument entfernt und getrennt, verschlüsselt
   übertragen (`lib/health/*`, `healthSync.ts`). Der Schlüssel stammt aus einer
   eigenen Passphrase, nicht aus dem Passwort.
-  Gemerkt wird je Zeile das `updated_at` des Servers und die Fassung, die darin
-  steht, kein Zeitpunkt des letzten Laufs. Überschrieben wird eine Zeile nur,
-  wenn sie noch so dasteht wie gelesen, sonst beginnt der Lauf von vorn.
-  Einwilligungen werden vor den Einträgen geklärt und danach nachgesehen
-  (`settleMeta`). Löschen heisst: Inhalt überschreiben und als gelöscht
-  vermerken.
-- **Kennung je Zusage** (`domain/healthConsent.ts`, dort steht die Regel ganz):
-  Ob eine Einwilligung gilt, entscheidet keine Uhr. Jede Zusage hat eine Kennung;
-  Einträge und Freigaben tragen die der Zusage, unter der sie entstanden. Ein
-  Widerruf nennt die Zusagen, die das Gerät kannte, eine Zusage die Widerrufe,
-  die es kannte. Beide Listen wachsen nur und werden vereinigt, in jeder
-  Reihenfolge. Was so nicht zu klären ist, ist UNKLAR: Einträge bleiben in ihrer
-  Liste auf dem Gerät (`athletes[].health.labs` usw.), aber kein Bildschirm, kein
-  Abgleich und keine Datei bekommt sie (`withoutHeld`, im Bestand der App schon
-  angewandt), laufende Freigaben gehen, und das Gesundheitsprofil fragt einmal je
-  Kategorie (`consent-open-<kategorie>`). Einwilligungen aus einer Datei oder
-  einer zurückgespielten Person sind immer unklar, ausser das Gerät kennt sie.
-  Was ein Gerät über Zusagen und Widerrufe weiss, hält es zusätzlich neben dem
-  Bestand fest (`supabase/healthMemory.ts`, je Konto): das übersteht neue Phrase,
-  alte Sicherung, gelöschte Person und eine ältere App, die die Zeile ohne die
-  Listen zurückschreibt.
-  Wird eine ganze Person gelöscht, entfernt die App ihre Zeilen
-  (`healthPerson.ts`): nach dem Abgleich der Dokumente von selbst, auch ohne
-  Phrase und auch für früher Gelöschte. Massgeblich ist der Grabstein ihres
-  Dokuments; solange dort jemand entscheiden muss, bleibt alles stehen. Bleiben
-  darf nur, welche Einwilligungen widerrufen waren, verschlüsselt und als
-  gelöscht vermerkt, damit eine alte Sicherung Widerrufenes nicht zurückbringt.
-  Ohne Phrase ist nicht zu erkennen, welche Zeile das ist: dann werden alle nur
-  vermerkt, und das nächste Gerät mit Phrase räumt den Rest.
-- **Freigaben an Trainer** (`health_shares`) sind Abschriften. Ein Widerruf und
-  das Löschen einer Person nehmen sie mit (`supabase/shareRetraction.ts`): auf
-  dem Gerät des Widerrufs vorgemerkt je Konto, auf jedem anderen durch Vergleich
-  mit dem Bestand, ohne Phrase und auch bei ausgeschaltetem Abgleich. Unter
-  welcher Zusage eine Freigabe entstand, steht mit der Prüfsumme ihres Umschlags
-  verschlüsselt auf dem Server, bevor es sie gibt (`lib/health/shareNotes.ts`).
-  Einen unbekannten Umschlag, etwa von einer älteren App, zieht die App zurück,
-  sobald es in der Kategorie je einen Widerruf gab, und sagt es
-  (`share-ended-<kategorie>`). Ein einzeln gelöschter Eintrag geht auch aus der
-  Abschrift: der Vermerk nennt als Fingerabdrücke, was darin steht, und die App
-  verschliesst sie neu mit dem, was in derselben Fassung noch da ist, unter dem
-  alten Datum (`supabase/shareCopy.ts`). Neues und Geändertes geht nur mit
-  «Auffrischen» hinaus. Lässt sie sich nicht kürzen, endet sie ebenfalls mit
-  Hinweis. Jede laufende Freigabe des Kontos steht zum
-  Zurückziehen da, auch die einer Person, die es hier nicht mehr gibt.
 
 ## 6. Backend (Supabase)
 
@@ -333,8 +243,7 @@ Gemeinsamer Code: `_shared/stripe.ts` (ohne SDK, rein und prüfbar),
 - CSP `default-src 'self'`, `connect-src` nur Supabase und Open Food Facts,
   `frame-ancestors 'none'`, HSTS, COOP/CORP (`public/_headers`).
 - Der öffentliche Supabase-Schlüssel steht bewusst im Build; Schutz über RLS.
-- Abmelden lässt den Bestand und seine Herkunft auf dem Gerät (§5); «Abmelden
-  und Gerät leeren» räumt beides; Kontolöschung serverseitig; sicherheitsrelevante
+- Abmelden leert das Gerät; Kontolöschung serverseitig; sicherheitsrelevante
   Ereignisse in `security_events` mit Aufbewahrungsfrist.
 - `npm run security`: Typen, Richtlinienprüfung, Geheimnissuche, `npm audit`.
 - Details und Restrisiken: [sicherheit.md](sicherheit.md).
@@ -402,7 +311,6 @@ ein zweiter gebaut.
 | Form und Version der gespeicherten Daten | `src/lib/store/schema.ts` (zod, `MIGRATIONS`) |
 | Abgleich mit dem Server | `src/lib/supabase/sync.ts` (`syncOnce`, `resolveConflict`) |
 | Zwei Stände vergleichen und zusammenführen | `src/domain/syncMerge.ts` (Dokument), `src/domain/syncSeries.ts` (Einträge) |
-| Was gesundheitsnah ist und nur mit Einwilligung abgeglichen wird | `src/domain/sensitiveData.ts`; ob ein Widerruf umgesetzt ist: `removalOpen()` in `src/lib/sensitiveConsent.ts` |
 | Sicherung zurückspielen (Vorschau, Auswahl, rückgängig) | `src/domain/restore.ts` |
 | Welcher Pool (eigener Bestand oder Team) | SQL `my_pool_owner()` / `can_use_pool()` |
 | Zugriff auf Serverdaten | RLS-Richtlinien in `supabase/migrations` |
@@ -470,7 +378,6 @@ Edge Functions →  _shared · Datenbank
   (`getSupabase().from(…)`, `.rpc(…)`). Sie gehen über eine Funktion in
   `src/lib/…`. Bekannte Ausnahme: `features/admin/useIsAdmin.ts` — beim
   nächsten Anfassen nach `lib/supabase/analyticsAdmin.ts` ziehen.
-- Ausser dem Abgleich schreibt nichts am Tor `lib/supabase/outgoing.ts` vorbei (§5).
 - Bildschirme schreiben nie selbst in `localStorage` für Fachdaten; nur über
   den Store. Einstellungen (`kydon.theme`, `kydon.locale` …) sind erlaubt.
 - Der Client schreibt nie in `entitlements`, `coach_usage`, `teams`,
@@ -503,20 +410,14 @@ useAutoSync (AppShell): Start +2 s, Änderung +12 s, Netz zurück, Rückkehr nac
 SyncPanel „Jetzt abgleichen“ (von Hand, derselbe Weg)
   →  syncOnce()
   →  Besitzermarke kydon.sync.user: fremdes Konto auf dem Gerät? dann nichts schreiben
-  →  an Konto, Bestand und Räumungsstand binden; ändert sich davon etwas, endet
-     der Lauf vor dem nächsten Vergleichen, Speichern oder Schreiben
   →  sensitive_consents: gesundheitsnahe Angaben nur mit Einwilligung; sonst
      bleiben sie auf beiden Seiten, wie sie sind — weder gesendet noch gelöscht
      (sensitiveRule, docs/datenschutz-art9-abgleich.md)
-     Widerruf: einmal räumen, nachlesen, auf dem Server festhalten
-     (cleared_withdrawal); bis dahin gilt der Lauf als gescheitert
   →  rpc('my_pool_owner')  (Pool wechseln? Ungesendetes sichern, dann lokalen
      Bestand ersetzen; aus dem eigenen Konto heraus vorher alles hochschicken)
   →  sync_revisions, Köpfe, geänderte Dokumente, Zeilen über dem Lesestand holen
-     (Kennungen in Gruppen: jede Adresse unter 4000 Zeichen)
   →  Drei-Wege-Vergleich und saveData() in einem Zug (SyncTarget.write)
-  →  gemeinsamen Stand speichern (kydon.sync.base.v1); passt er nicht in den
-     Speicher: nichts Halbes, der Lauf endet mit storage_full und einem Hinweis
+  →  gemeinsamen Stand speichern (kydon.sync.base.v1)
   →  schreiben: Grabsteine, Dokumente (.eq('revision', erwartet)), push_series
        ↳ jemand war schneller → von vorn, nichts überschrieben
   →  kydon.sync.v1 aktualisiert
@@ -585,7 +486,7 @@ Link /team/beitreten#token  →  accept_team_invite(token)  (SHA-256-Vergleich)
 |---|---|---|
 | Neuer Test | `src/data/testCatalog*.ts` (passende Datei nach Herkunft) | Protokoll in `testProcedure.ts`, Kennzahlen in `lib/metrics`, Texte in `i18n/content/*`, Prüffall |
 | Test aus der Testbibliothek | `src/data/testCatalogLibrary.ts`, Beschreibung in `testProcedureLibrary.ts` | siehe [testbibliothek.md](testbibliothek.md) |
-| Neue Referenzwerte | `src/data/referenceBase/` (erzeugt), Bindung in `src/data/referencesBase.ts` | alle Pflichtfelder (`null` = unbekannt), Kategorien R1–R6, verlangte Merkmale, Versionshistorie; Lücke aus `REFERENCE_GAPS` entfernen; neuer Referenzstand (nächste Zeile) |
+| Neue Referenzwerte | `src/data/referenceBase/` (erzeugt), Bindung in `src/data/referencesBase.ts` | alle Pflichtfelder (`null` = unbekannt), Kategorien R1–R6, verlangte Merkmale, Versionshistorie; Lücke aus `REFERENCE_GAPS` entfernen; neuer Referenzstand (nächste Zeile); liest `referencesBase.ts` ein weiteres Feld der Basis, auch in `scripts/referenzpaket.ts` aufnehmen (der Bau bricht sonst ab) |
 | Geänderte oder entfallene Referenzregel | bisherige Fassung nach `src/data/referencesArchive.ts` | `REFERENCE_VERSION` hochsetzen, `npm run check:refbase -- --stand`; ohne Archiv bricht der Bau ab, weil alte Einordnungen nicht mehr nachrechenbar wären |
 | Neue Sportart / Disziplin | `src/data/sportProfiles*.ts` | Achsen (`profileAxes.ts`), Bild (`sportArt.ts`), ggf. Batterie |
 | Neue Rechenregel | `src/domain/<thema>.ts`, reine Funktion | Prüffall in `tests/`, ohne Browser |

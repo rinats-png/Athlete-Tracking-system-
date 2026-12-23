@@ -15,12 +15,9 @@ import { useTrainingReminders } from '@/features/push/useTrainingReminders'
 import { useCalendarFeedRefresh } from '@/features/plan/useCalendarFeedRefresh'
 import { WhatsNewDialog } from '@/features/whatsNew/WhatsNewDialog'
 import { useAutoSync } from '@/features/shared/useAutoSync'
-import { useShareRetraction } from '@/features/shared/useShareRetraction'
 import { AreaSwitch } from '@/features/dashboard/AreaSwitch'
 import { syncAccountRole } from '@/features/auth/roleSync'
 import { SyncAttentionNotice } from '@/features/shared/SyncAttentionNotice'
-import { ForeignStoreNotice } from '@/features/shared/ForeignStore'
-import { GoneNotice } from '@/features/shared/GoneNotice'
 import { useActiveWorkout } from '@/lib/activeWorkout'
 import { useQuickTimer, useQuickTimerOpen } from '@/lib/quickTimer'
 import { useForgottenWorkout } from '@/features/workout/useForgottenWorkout'
@@ -64,15 +61,12 @@ export function AppShell() {
   useTrainingReminders()
   useCalendarFeedRefresh()
   const syncAttention = useAutoSync()
-  useShareRetraction()
   // Die Rolle gehört zum Konto: Offenes nachholen, anderswo Gewähltes übernehmen.
   useEffect(() => {
     void syncAccountRole()
   }, [])
   usePageTracking(pathname)
-  const { mode, storageBlocked, role, loadReport, foreign, gone, refusedGone, screenOpened, activeAthleteId } = useAppData()
-  useEffect(screenOpened, [pathname, screenOpened])
-  const someoneGone = gone.shown != null || refusedGone != null
+  const { mode, storageBlocked, role, loadReport, activeAthleteId } = useAppData()
   const workout = useActiveWorkout()
   useForgottenWorkout()
   const [autoSaved, setAutoSaved] = useState(() => readAutoSaved() != null)
@@ -92,8 +86,6 @@ export function AppShell() {
   if (kiosk) {
     return (
       <main id="main" className="min-h-dvh">
-        {foreign && <div className="px-4 pt-4"><ForeignStoreNotice /></div>}
-        {someoneGone && <div className="px-4 pt-4"><GoneNotice /></div>}
         <Outlet />
       </main>
     )
@@ -141,8 +133,7 @@ export function AppShell() {
             <DataLoadNotice />
           </Suspense>
         )}
-        {foreign ? <ForeignStoreNotice /> : <SyncAttentionNotice attention={syncAttention === 'otherAccount' ? null : syncAttention} />}
-        {someoneGone && <GoneNotice />}
+        <SyncAttentionNotice attention={syncAttention} />
         <AdminBar />
         <AnalyticsConsentStrip />
         {autoSaved && (

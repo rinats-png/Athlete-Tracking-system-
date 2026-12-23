@@ -33,28 +33,12 @@ export interface ReadResult {
   dropped: number
   method: 'frameCallback' | 'seek'
   aborted: boolean
-  /** Vor dem Ende des Videos war Schluss (Stillstand, App im Hintergrund): gelesen ist nur der Teil davor. */
-  early: boolean
 }
 
 type FrameMeta = { mediaTime: number; presentedFrames: number }
 
 /** Ältere Browser kennen den Bild-Rückruf nicht (die DOM-Typen setzen ihn voraus). */
 const hasFrameCallback = (v: HTMLVideoElement): boolean => typeof (v as { requestVideoFrameCallback?: unknown }).requestVideoFrameCallback === 'function'
-
-/**
- * Abspielen; `failed` nur, wenn der Browser es wirklich verweigert.
- *
- * DER FEHLER, DEN DAS BEHEBT: Kommt ein Bild, bevor `play()` bestätigt ist,
- * hält das Lesen an, und der Browser lehnt das schwebende `play()` mit
- * AbortError ab. Das galt als Lesefehler oder als Ende des Videos: «nicht
- * lesbar», oder ein fertiges Ergebnis aus den ersten paar Bildern.
- */
-export function playVideo(video: HTMLVideoElement, failed: (e: unknown) => void): void {
-  video.play().catch((e: unknown) => {
-    if ((e as { name?: string } | null)?.name !== 'AbortError') failed(e)
-  })
-}
 
 function once(target: EventTarget, ok: string, timeoutMs: number, fail = 'error'): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -169,14 +153,14 @@ export async function eachFrame(
     const step = 1 / 30
     let n = 0
     for (let t = 0; t < duration; t += step) {
-      if (opts.signal?.aborted) return { frames: n, dropped: 0, method: 'seek', aborted: true, early: false }
+      if (opts.signal?.aborted) return { frames: n, dropped: 0, method: 'seek', aborted: true }
       const seeked = once(video, 'seeked', 8000)
       video.currentTime = t
       await seeked
       await onFrame(video.currentTime, grab(), n++)
       opts.onProgress?.(duration ? t / duration : 0)
     }
-    return { frames: n, dropped: 0, method: 'seek', aborted: false, early: false }
+    return { frames: n, dropped: 0, method: 'seek', aborted: false }
   }
 
   video.pause()
@@ -214,7 +198,7 @@ export async function eachFrame(
       if (finished) return
       cleanup()
       video.pause()
-      resolve({ frames, dropped, method: 'frameCallback', aborted, early: !aborted && lastTime < duration - 0.25 })
+      resolve({ frames, dropped, method: 'frameCallback', aborted })
     }
     const fail = (e: unknown) => {
       if (finished) return
@@ -265,13 +249,13 @@ export async function eachFrame(
       if (ended || video.ended || (duration && meta.mediaTime >= duration - 1e-3)) return finish()
       next()
       arm()
-      playVideo(video, () => finish())
+      video.play().catch(() => finish())
     }
     if (opts.signal?.aborted) return finish(true)
     opts.signal?.addEventListener('abort', onAbort, { once: true })
     video.addEventListener('ended', onEnded)
     next()
     arm()
-    playVideo(video, fail)
+    video.play().catch(fail)
   })
 }

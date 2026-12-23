@@ -54,6 +54,7 @@ function passendeMessung(e, slug) {
     mainSport: { disciplineId: sport, performanceLevel: r.performanceLevels?.[0] ?? null, position: r.position ?? '', weightClass: r.weightClass ?? '' },
     method: r.methods?.[0] ?? null,
     protocolVersion: r.protocolVersions?.[0] ?? null,
+    bodyWeightKg: r.bodyWeightKg ? (r.bodyWeightKg.upTo ?? r.bodyWeightKg.above + 1) : null,
   })
 }
 
@@ -62,12 +63,13 @@ for (const e of REFERENCES) {
   for (const { slug } of TEST_CATALOG) {
     if (e.testSlug !== '*' && e.testSlug !== slug) continue
     const wahl = passendeMessung(e, slug)
-    const n = nutzung.get(slug) ?? { stufe: [], angabe: [], tot: [] }
+    const n = nutzung.get(slug) ?? { stufe: [], angabe: [], tot: [], rang: false }
     // Gezählt wird der Eintrag selbst, nicht irgendein Vergleich, der auch passt.
     const treffer = wahl.all.find((c) => c.comparison.entry === e)
     if (!treffer) n.tot.push(e)
     else if (!e.orientationOnly && (treffer.comparison.percentile != null || treffer.comparison.band != null)) n.stufe.push(e)
     else n.angabe.push(e)
+    if (treffer && (treffer.comparison.orientationPercentile != null || treffer.comparison.percentileRange != null)) n.rang = true
     nutzung.set(slug, n)
   }
 }
@@ -93,8 +95,9 @@ const gruppe = (es) => {
   return [...teile].map(([key, g]) => {
     const wer = [...new Set(g.map((e) => ({ male: 'm', female: 'w', all: 'm/w' })[e.sex]))].sort().join('+')
     const max = Math.max(...g.map((e) => e.ageMax))
+    const stellen = g.every((e) => e.ageAnchor != null) ? [...new Set(g.map((e) => e.ageMin))].sort((a, b) => a - b).join(', ') : null
     const sport = key.slice(key.lastIndexOf('|') + 1)
-    return `${wer} ${Math.min(...g.map((e) => e.ageMin))}${max >= 100 ? '+' : `–${max}`} J.${sport ? ` (${sport})` : ''}`
+    return `${wer} ${stellen ? `genau ${stellen}` : `${Math.min(...g.map((e) => e.ageMin))}${max >= 100 ? '+' : `–${max}`}`} J.${sport ? ` (${sport})` : ''}`
   }).join('; ')
 }
 const zeilen = TEST_CATALOG.map(({ slug }) => {
@@ -105,15 +108,17 @@ const zeilen = TEST_CATALOG.map(({ slug }) => {
   return {
     test: slug,
     status: nutzbar ? 'nutzbar' : z?.status,
-    quelle: nutzbar ? [...new Set(es.flatMap((e) => e.source.study.match(/10\.\d{4,}\/[^\s,;)]+/)?.[0].replace(/\.$/, '') ?? []))].join(', ') || z?.quelle : z?.quelle,
-    grund: nutzbar ? `${n.stufe.length ? 'Stufe' : 'Nur Orientierung oder Gruppenmittel'} für ${gruppe(es)}` : z?.grund,
+    quelle: nutzbar ? [...new Set(es.flatMap((e) => e.source.study.match(/10\.\d{4,}\/[^\s,;)]+|openpowerlifting\.org/)?.[0].replace(/\.$/, '') ?? []))].join(', ') || z?.quelle : z?.quelle,
+    grund: nutzbar ? `${n.stufe.length ? 'Stufe' : n.rang ? 'Nur Orientierung' : 'Nur Gruppenmittel'} für ${gruppe(es)}` : z?.grund,
     mitStufe: !!n?.stufe.length,
+    rang: !!n?.rang,
     angabe: n?.stufe.length && n.angabe.length ? gruppe(n.angabe) : '',
   }
 })
 const zahl = (s) => zeilen.filter((z) => z.status === s).length
 const mitStufe = zeilen.filter((z) => z.mitStufe).length
-const nurAngabe = zahl('nutzbar') - mitStufe
+const orientierung = zeilen.filter((z) => z.status === 'nutzbar' && !z.mitStufe && z.rang).length
+const nurMittel = zahl('nutzbar') - mitStufe - orientierung
 
 const kopf = Object.entries(STATUS).map(([s, text]) => `| ${text} | ${zahl(s)} |`)
 const md = `# Status je Test: wissenschaftlicher Fremdvergleich
@@ -125,7 +130,7 @@ Erzeugt mit \`npm run status:referenzen -- --stand\`. Nicht von Hand ändern: «
 ${kopf.join('\n')}
 | **Summe** | **${zeilen.length}** |
 
-Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach einer passend durchgeführten Messung einen Vergleich zeigt. Es heisst nicht, dass jede Person einen bekommt. Bei ${mitStufe} dieser Tests gibt es eine Stufe, bei ${nurAngabe} nur eine Orientierung oder ein Gruppenmittel.
+Nutzbar heisst: Es gibt mindestens eine Personengruppe, für die die App nach einer passend durchgeführten Messung einen Vergleich zeigt. Es heisst nicht, dass jede Person einen bekommt. Bei ${mitStufe} dieser Tests gibt es eine Stufe, bei ${orientierung} nur eine Orientierung (Rang in der Gruppe ohne Stufe), bei ${nurMittel} nur den Abstand zum Gruppenmittel.
 
 | Test | Status | Quelle (DOI) | Grund oder Umfang | Zusätzlich nur Angabe |
 |---|---|---|---|---|
@@ -139,7 +144,7 @@ if (process.argv.includes('--pruefen')) {
   if (alt !== md) fehler.push('docs/forschung/TESTSTATUS.md ist veraltet: npm run status:referenzen -- --stand')
 }
 for (const [s, text] of Object.entries(STATUS)) console.log(`${String(zahl(s)).padStart(4)}  ${text}`)
-console.log(`${String(zeilen.length).padStart(4)}  Tests; nutzbar: ${mitStufe} mit Stufe, ${nurAngabe} nur Orientierung oder Gruppenmittel`)
+console.log(`${String(zeilen.length).padStart(4)}  Tests; nutzbar: ${mitStufe} mit Stufe, ${orientierung} nur Orientierung, ${nurMittel} nur Gruppenmittel`)
 console.log(`Nutzbar: ${zeilen.filter((z) => z.status === 'nutzbar').map((z) => z.test).join(', ')}`)
 if (fehler.length) {
   console.error(`Teststatus: ${fehler.length} Befund(e)`)

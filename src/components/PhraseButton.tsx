@@ -30,13 +30,12 @@ export function PhraseButton({
   const [busy, setBusy] = useState(false)
   const [outcome, setOutcome] = useState<PhraseOutcome | null>(null)
   const [asking, setAsking] = useState(false)
-  const { role, foreign } = useAppData()
+  const { role } = useAppData()
   useEffect(() => void retryPendingWithdrawal(), [])
   // Nur eigene Daten: im Trainermodus sind es Daten der Athleten, für die der
   // Anbieter Unterauftragsverarbeiter wäre — gesperrt bis zum Nachtrag des
   // AV-Vertrags (docs/ki-einwilligung.md). Ebenso die Art `draft`.
-  // Und nie die eines anderen Kontos, dessen Bestand auf diesem Gerät liegt.
-  if (!phraseEnabled() || foreign || role === 'coach' || !PHRASE_KINDS_ENABLED.includes(kind)) return null
+  if (!phraseEnabled() || role === 'coach' || !PHRASE_KINDS_ENABLED.includes(kind)) return null
   const run = async () => {
     if (aiConsentState() !== 'granted') {
       setAsking(true)

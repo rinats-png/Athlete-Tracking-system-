@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import de from '../src/i18n/de.json' with { type: 'json' }
 import { getTest } from '../src/data/testCatalog'
 import { ARCHIVED_REFERENCES } from '../src/data/referencesArchive'
+import { WITHHELD_REFERENCES } from '../src/data/references'
 import { assessPerformance } from '../src/domain/performanceAssessment'
 import { formerRatingOf, referenceStampStatus, ruleIdOf, type RatingContext } from '../src/domain/referenceSelection'
 import { selectReferences } from '../src/domain/referenceSelection'
@@ -16,6 +17,7 @@ import type { StoredAthlete, StoredResult } from '../src/lib/store/localStore'
 import { SENSITIVE_CONSENT_VERSION } from '../src/lib/sensitiveConsent'
 import { openGuest } from './helpers'
 import { AT, FakeServer, TRAINER, USER, athlete, blankStore, changeHere, device, doc, filledStore, syncRun, withResult } from './syncServer'
+import { netz } from './ohneNetz'
 
 /**
  * Unabhängige Abnahme der K-Fälle (docs/masterauftraege/05, Paket H), eigene Worte und eigene
@@ -172,9 +174,9 @@ test.describe('K-043 Kontowechsel mit Ungesendetem', () => {
     server.pools = { [USER]: USER, [TRAINER]: TRAINER }
     const { page, context } = await device(browser, server, filledStore())
     await syncRun(page)
-    await context.setOffline(true)
+    await netz(context, false)
     await changeHere(page, (a) => withResult(a, 'r77'))
-    await context.setOffline(false)
+    await netz(context, true)
     // Kein Abgleich mehr vor dem Wechsel: abmelden über die Oberfläche.
     server.faults.push(...Array.from({ length: 40 }, () => ({ match: (m: string) => m !== 'GET', status: 503 as const })))
     await page.goto('/profil', { waitUntil: 'domcontentloaded' })
@@ -278,7 +280,10 @@ test.describe('K-047 bis K-049 Bewertung', () => {
         testSlug: entry.testSlug, values: { [entry.metricKey]: wert }, metrics: { [entry.metricKey]: wert }, reference: { ruleId: ruleIdOf(entry), referenceVersion: from },
       } as Partial<StoredResult>)
       const vorher = JSON.stringify(r)
-      expect(formerRatingOf(r), ruleIdOf(entry)).not.toBeNull()
+      // Trägt die Gruppe heute keinen Fremdvergleich mehr (Betreiberentscheid zur Gruppengrösse), wird auch der alte nicht wiederholt.
+      const zuKlein = WITHHELD_REFERENCES.some((w) => w.reason === 'sample' && w.basisId === ruleIdOf(entry))
+      if (zuKlein) expect(formerRatingOf(r), ruleIdOf(entry)).toBeNull()
+      else expect(formerRatingOf(r), ruleIdOf(entry)).not.toBeNull()
       expect(referenceStampStatus(r, ohne), ruleIdOf(entry)).not.toBe('current')
       expect(JSON.stringify(r)).toBe(vorher)
       geprueft++

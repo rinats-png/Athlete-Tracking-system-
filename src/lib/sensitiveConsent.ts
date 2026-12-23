@@ -10,14 +10,8 @@
  * bei der Registrierung gibt es oft noch keine Sitzung, weil erst die
  * E-Mail bestätigt werden muss.
  *
- * JEDE WAHL GEHÖRT EINEM KONTO. Am selben Gerät melden sich nacheinander
- * mehrere an; eine Wahl, die noch zum Server muss, geht nur in das Konto, das
- * sie getroffen hat, und wartet, bis es wieder angemeldet ist (`syncState.ts`).
- *
  * Ohne Supabase-Import: die Registrierung liegt im Startpaket.
  */
-import { storedUser } from '@/lib/supabase/session'
-import { CONSENT_KEY, SENSITIVE_MODE_KEY, adoptOldConsent, consentKey, readSyncOwner, readSyncState, storeIsForeign } from '@/lib/supabase/syncState'
 
 /** Fassung des Einwilligungstexts. Eine neue Fassung gilt als «nicht gefragt». */
 export const SENSITIVE_CONSENT_VERSION = '2026-10-13'
@@ -36,67 +30,36 @@ export interface SensitiveConsentRecord {
   at: string | null
 }
 
+const KEY = 'kydon.sensitive.consent.v1'
+const MODE_KEY = 'kydon.sync.sensitiveMode'
 const EVENT = 'kydon:sensitive-consent'
 
 const UNSET: SensitiveConsentRecord = { state: 'unset', kind: 'self', pending: false, ageConfirmed: false, email: null, at: null }
 
-interface Account {
-  id: string
-  email: string | null
-}
-
-function parse(raw: string | null): SensitiveConsentRecord {
-  if (!raw) return UNSET
-  const v = JSON.parse(raw) as Partial<SensitiveConsentRecord> & { version?: string }
-  const kind: SensitiveConsentKind = v.kind === 'coach' ? 'coach' : 'self'
-  const base = { kind, pending: v.pending === true, ageConfirmed: v.ageConfirmed === true, email: typeof v.email === 'string' ? v.email : null, at: typeof v.at === 'string' ? v.at : null }
-  if (v.state === 'withdrawn') return { ...base, state: 'withdrawn' }
-  // Eine Einwilligung zu einer älteren Fassung gilt nicht mehr.
-  if (v.state === 'granted' && v.version === SENSITIVE_CONSENT_VERSION) return { ...base, state: 'granted' }
-  return UNSET
-}
-
-/**
- * Eine Wahl aus der Registrierung gilt nur für das Konto, für das sie getroffen
- * wurde — nicht für den, der sich danach zufällig anmeldet, und nicht gegen
- * eine Wahl, die das Konto auf diesem Gerät schon getroffen hat.
- */
-function adoptRegistration({ id, email }: Account): void {
-  const raw = localStorage.getItem(CONSENT_KEY)
-  const choice = parse(raw)
-  if (!raw || !choice.email || !email) return
-  if (choice.email === email.trim().toLowerCase() && localStorage.getItem(consentKey(id)) == null) localStorage.setItem(consentKey(id), raw)
-  localStorage.removeItem(CONSENT_KEY)
-}
-
-/** Die Wahl des angemeldeten Kontos; ohne Anmeldung die des Kontos, dem der Bestand gehört. */
-export function readSensitiveConsent(account: Account | null = storedUser()): SensitiveConsentRecord {
+export function readSensitiveConsent(): SensitiveConsentRecord {
   try {
-    adoptOldConsent()
-    if (account) adoptRegistration(account)
-    const id = account?.id ?? readSyncOwner()
-    return id ? parse(localStorage.getItem(consentKey(id))) : UNSET
+    const raw = localStorage.getItem(KEY)
+    if (!raw) return UNSET
+    const v = JSON.parse(raw) as Partial<SensitiveConsentRecord> & { version?: string }
+    const kind: SensitiveConsentKind = v.kind === 'coach' ? 'coach' : 'self'
+    const base = { kind, pending: v.pending === true, ageConfirmed: v.ageConfirmed === true, email: typeof v.email === 'string' ? v.email : null, at: typeof v.at === 'string' ? v.at : null }
+    if (v.state === 'withdrawn') return { ...base, state: 'withdrawn' }
+    // Eine Einwilligung zu einer älteren Fassung gilt nicht mehr.
+    if (v.state === 'granted' && v.version === SENSITIVE_CONSENT_VERSION) return { ...base, state: 'granted' }
+    return UNSET
   } catch {
     return UNSET
   }
 }
 
-/** `userId` `null`: aus der Registrierung, das Konto gibt es noch nicht. */
-export function writeSensitiveConsent(record: SensitiveConsentRecord, userId: string | null): void {
-  const key = userId ? consentKey(userId) : CONSENT_KEY
+export function writeSensitiveConsent(record: SensitiveConsentRecord): void {
   try {
-    if (record.state === 'unset') localStorage.removeItem(key)
-    else localStorage.setItem(key, JSON.stringify({ ...record, version: SENSITIVE_CONSENT_VERSION }))
+    if (record.state === 'unset') localStorage.removeItem(KEY)
+    else localStorage.setItem(KEY, JSON.stringify({ ...record, version: SENSITIVE_CONSENT_VERSION }))
   } catch {
     /* Ohne Speicher gilt die Wahl nicht — ohne Einwilligung bleibt alles Sensible auf dem Gerät. */
   }
   if (typeof window !== 'undefined') window.dispatchEvent(new Event(EVENT))
-}
-
-/** Registriert ohne Haken: eine frühere Wahl aus einer Registrierung fällt weg, die der Konten am Gerät bleibt. */
-export function dropRegistrationConsent(): void {
-  adoptOldConsent()
-  writeSensitiveConsent(UNSET, null)
 }
 
 /**
@@ -107,10 +70,8 @@ export function chooseSensitiveConsent(choice: {
   granted: boolean
   kind: SensitiveConsentKind
   ageConfirmed: boolean
-  /** Nur bei der Registrierung; sonst gilt die Wahl für das angemeldete Konto. */
   email?: string | null
 }): SensitiveConsentRecord {
-  adoptOldConsent()
   const granted = choice.granted && choice.ageConfirmed
   const record: SensitiveConsentRecord = {
     state: granted ? 'granted' : 'withdrawn',
@@ -120,7 +81,7 @@ export function chooseSensitiveConsent(choice: {
     email: choice.email?.trim().toLowerCase() || null,
     at: new Date().toISOString(),
   }
-  writeSensitiveConsent(record, record.email ? null : (storedUser()?.id ?? readSyncOwner()))
+  writeSensitiveConsent(record)
   return record
 }
 
@@ -133,13 +94,12 @@ export function onSensitiveConsentChange(listener: () => void): () => void {
 /**
  * Ob dieses Gerät gesundheitsnahe Angaben im eigenen Bestand auf dem Server
  * hinterlassen haben kann: `with` seit dem ersten Lauf mit Einwilligung,
- * `without`, sobald nach einem Widerruf dort nichts mehr von ihm steht. Ob der
- * Bestand als Ganzes geräumt ist, sagt der Server (`cleared_withdrawal`); nur
- * wo er es nicht weiss, gilt dieser Eintrag.
+ * `without`, nachdem ein Abgleich nach einem Widerruf dort aufgeräumt hat. Bis
+ * dahin räumt jeder Lauf weiter; danach nie wieder von selbst.
  */
 export function readSensitiveMode(): 'with' | 'without' | null {
   try {
-    const v = localStorage.getItem(SENSITIVE_MODE_KEY)
+    const v = localStorage.getItem(MODE_KEY)
     return v === 'with' || v === 'without' ? v : null
   } catch {
     return null
@@ -147,26 +107,9 @@ export function readSensitiveMode(): 'with' | 'without' | null {
 }
 
 export function writeSensitiveMode(mode: 'with' | 'without'): void {
-  const before = readSensitiveMode()
   try {
-    localStorage.setItem(SENSITIVE_MODE_KEY, mode)
+    localStorage.setItem(MODE_KEY, mode)
   } catch {
     /* Dann räumt der nächste Abgleich eben noch einmal. */
   }
-  if (before !== mode && typeof window !== 'undefined') window.dispatchEvent(new Event(EVENT))
-}
-
-/**
- * Widerrufen, aber noch nicht bestätigt, dass im Konto nichts mehr steht.
- * Solange darf nirgends «alles abgeglichen» stehen. `team`: dieses Gerät
- * arbeitet im Bestand eines Teams; der eigene wird erst danach geräumt.
- * Gehört der Bestand auf dem Gerät einem anderen Konto, gleicht es für das
- * angemeldete nichts ab: dann gibt es hier auch nichts anzukündigen.
- */
-export function removalOpen(): null | 'own' | 'team' {
-  if (storeIsForeign() || readSensitiveConsent().state !== 'withdrawn') return null
-  const mode = readSensitiveMode()
-  const { pool } = readSyncState()
-  if (pool != null && pool !== readSyncOwner()) return mode === 'with' ? 'team' : null
-  return mode === 'without' ? null : 'own'
 }

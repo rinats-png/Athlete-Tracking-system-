@@ -205,7 +205,9 @@
     "equipmentNoneDoable": "Intet her kan måles med dette udstyr. Én ting mere, og kataloget fyldes igen.",
     "attachToOpen": "Tæl med i den åbne session \"{{title}}\". Uden markering forbliver resultatet en enkelt test, og sessionen forbliver åben.",
     "phaseSet": "Serie {{n}} af {{of}}",
-    "phaseRest": "Pause"
+    "phaseRest": "Pause",
+    "splitTime": "Målestrækning ud fra mellemtiderne: {{time}} s",
+    "splitHint": "Indtast enten tiden for målestrækningen eller begge mellemtider fra en 40 m sprint."
   },
   "history": {
     "title": "Historik",
@@ -403,6 +405,27 @@
     "punchType": "Slagtype",
     "bodySide": "Kropsside",
     "pullGrip": "Greb",
+    "raceTime": "Type tid",
+    "brakeLoad": "Bremsebelastning",
+    "stopRule": "Stopregel",
+    "pushUpForm": "Armbøjningens form",
+    "workoutLoad": "Belastning i workouten",
+    "liftEvent": "Hvor løftet",
+    "liftGear": "Udstyr",
+    "dopingTested": "Dopingkontrol",
+    "broncoForm": "Gennemførelse",
+    "rugbyPosition": "Position (rugby union)",
+    "lineRule": "Vending ved linjen",
+    "rowForm": "Udførelse",
+    "pressExercise": "Presøvelse",
+    "carryForm": "Vægt og strækning",
+    "jumpForm": "Beregning",
+    "fvForm": "Forløb",
+    "lactateForm": "Trin og tærskel",
+    "dragFactor": "Drag factor (vises på maskinen)",
+    "split20S": "Tid ved 20 m",
+    "split40S": "Tid ved 40 m",
+    "flyingRunUp": "Tilløb",
     "turnLeftS": "Tid, vending på venstre ben",
     "turnRightS": "Tid, vending på højre ben"
   },
@@ -429,6 +452,7 @@
     "totalThrows": "Kast i alt",
     "grip_relative": "Gribestyrke pr. kropsvægt",
     "grip_asymmetry_percent": "Gribeasymmetri",
+    "grip_mean_kg": "Gribestyrke, gennemsnit af begge hænder",
     "load_relative": "Belastning pr. kropsvægt",
     "ftp_watt": "FTP",
     "ftp_watt_per_kg": "FTP pr. kg",
@@ -496,6 +520,9 @@
     "lactate_threshold_4mmol": "Laktattærskel 4 mmol/l",
     "readiness_band": "Parathed i forhold til dit eget spænd",
     "e1rm_block_compare": "e1RM-blokammenligning",
+    "race_station_change": "Mindste ændring pr. station",
+    "press10RmKg": "Pres 10RM",
+    "rsi": "Reaktivstyrkeindeks (RSI)",
     "reps": "Gentagelser",
     "durationSeconds": "Tid",
     "peakForceN": "Spidskraft",
@@ -531,6 +558,12 @@
     "notANumber": "Intet entydigt tal – f.eks. {{example}}",
     "date": "Angiv en gyldig dato",
     "choice": "Vælg en af mulighederne",
+    "splitBoth": "Indtast begge mellemtider",
+    "splitOrder": "Tiden ved 40 m skal være større end tiden ved 20 m",
+    "splitConflict": "Tiden passer ikke til mellemtiderne. Indtast kun den ene del",
+    "splitRunUp": "Med mellemtider er tilløbet 20 m fra stående. Ret angivelsen af tilløbet",
+    "carryMismatch": "Vægten eller distancen passer ikke til 2 × 18 kg og 4 × 22,86 m (91 m). Sådan er der ingen sammenligning.",
+    "rsiMismatch": "Indekset passer ikke til springhøjde og kontakttid. Det er højde i meter divideret med kontakttid i sekunder. Sådan er der ingen sammenligning.",
     "flightPerJump": "Mere end 1 s svævetid pr. spring er ikke muligt. Tjek antal spring og svævetid."
   },
   "attempts": {
@@ -571,7 +604,7 @@
     "noScore": "Ingen brugbar værdi",
     "noBodyWeight": "Ingen kropsvægt registreret — relativ styrke kan ikke beregnes",
     "noBenchmarkContext": "Køn eller alder mangler — ingen percentilsammenligning mulig",
-    "submaximal": "RPE under 8: ikke ført til maksimum",
+    "submaximal": "KYDON-regel, ikke videnskabeligt efterprøvet: Ved RPE under 8 blev testen måske ikke ført til maksimum.",
     "estimatedFromManyReps": "1RM estimeret fra mange gentagelser — større spredning",
     "runOutside": "Et løb under 2 eller over 15 minutter tæller ikke; uden tre gyldige løb er der ingen estimationsfejl."
   },
@@ -712,9 +745,13 @@
       "anchor_only": "Kilden angiver kun et enkelt ankerpunkt, ingen fordeling — det viser en afstand, ikke et niveau.",
       "median_only": "Kilden angiver kun gruppens median, ingen spredning — det viser en afstand, ikke et niveau.",
       "orientation_only": "Kildens protokol eller gruppe passer ikke helt til din måling. Sammenligningen vises derfor kun til orientering, med en bemærkning om forskellen — den giver ikke et niveau.",
+      "small_sample": "Sammenligningsgruppen har kun 30 til 49 personer. Derfor vises kun gruppens midterste værdi som grov orientering; et niveau eller en rang ville ikke være pålidelig med så få personer.",
+      "field_only": "Der sammenlignes kun med personer, som har deltaget i konkurrencer, ikke med alle, der træner. Derfor står her sammenligningen med konkurrencefeltet, men intet niveau.",
+      "sample_unproven": "Der findes sammenligningsværdier for denne måling, men gruppen er for lille, eller kilden dokumenterer ikke, hvor mange forskellige personer den omfatter. Derfor sammenligner KYDON her kun med dine egne værdier.",
       "comparison_locked": "Der findes en publiceret norm for denne test, men dens protokol afviger fra appens — en sammenligning ville ikke være gyldig. Værdien forbliver sammenlignelig med dig selv.",
       "license_pending": "Der findes en publiceret norm for denne gruppe, men brugen er ikke afklaret — den vises ikke. Værdien forbliver sammenlignelig med dig selv.",
       "reference_withdrawn": "Den tidligere sammenligningsværdi for denne test er trukket tilbage: gennemgangen af kilden bekræftede den ikke for denne gruppe. Værdien forbliver sammenlignelig med dig selv.",
+      "data_doubt": "Der findes sammenligningsværdier for denne test, men der er tvivl om kildens oprindelige data, som ikke kunne afklares. Derfor sammenligner KYDON her kun med dine egne værdier.",
       "old_protocol": "Målt efter en tidligere instruktion — ingen vurdering mod referenceværdier.",
       "no_level": "Sammenligningsværdierne gælder for et bestemt præstationsniveau. Din profil angiver ikke noget for denne sportsgren.",
       "no_position": "Sammenligningsværdierne gælder for en bestemt position eller disciplin. Din profil angiver ikke nogen for denne sportsgren.",
@@ -1421,7 +1458,7 @@
     },
     "thresholds": {
       "title": "Tærskler",
-      "why": "Startværdierne stammer fra coachingsystemet v4. De er parametre, ikke sandheder — indstil dem, så de giver mening for denne person.",
+      "why": "KYDON-regel, ikke videnskabeligt efterprøvet: Alle startværdier er valgt, ikke dokumenteret; indstil dem, så de passer til denne person. Intet signal betyder ikke, at alt er i orden.",
       "sleepDropPct": "Søvn under basis fra",
       "energyDropPct": "Energi under basis fra",
       "stressRisePct": "Stress over basis fra",
@@ -1560,7 +1597,7 @@
     "domains": "Moderat op til {{moderate}} pr. km, hård op til {{heavy}} pr. km, hurtigere er meget hård.",
     "combined": "Fra to tests",
     "combinedSub": "Nøgletal, der forbinder to målinger.",
-    "speedReserve": "Sprint {{mss}} km/t (flyvende 20 m), aerob {{mas}} km/t (5-minutters løb).",
+    "speedReserve": "Sprint Ø {{mss}} km/t (flyvende 20 m), aerob {{mas}} km/t (5-minutters løb).",
     "eur": "CMJ/SJ",
     "eurFrom": "CMJ {{cmj}} cm, squat jump {{sj}} cm, den {{date}}.",
     "combinedNote": "Kun tallene og deres formel. Offentliggjorte grænser findes kun for enkelte grupper — derfor klassificerer appen ikke noget her."
@@ -1816,7 +1853,7 @@
   },
   "syncAttention": {
     "signedOut": "Dit login er udløbet. Du kan stadig måle på denne enhed; synkronisering sker først efter et nyt login.",
-    "otherAccount": "Dataene på denne enhed hører til en anden konto. Du kan se dem, men ikke gemme noget i dem. De synkroniseres ikke.",
+    "otherAccount": "Dataene på denne enhed hører til en anden konto og synkroniseres derfor ikke. Log ind med den konto, eller ryd enheden i profilen.",
     "conflict": "En post er ændret forskelligt på to enheder. Begge versioner er bevaret — beslut i profilen.",
     "signIn": "Log ind igen",
     "open": "Til synkronisering",
@@ -1824,9 +1861,7 @@
     "newerVersion": "I kontoen ligger data fra en nyere KYDON-version. De forbliver urørte. Opdater appen for at se dem her.",
     "plans": "To træningsplaner kører samtidig. Begge er bevaret — vælg, hvilken der fortsætter.",
     "openPlans": "Til planerne",
-    "unsent": "På denne enhed ligger en gemt kopi med poster, der ikke synkroniseres.",
-    "storageFull": "Der er for lidt hukommelse på denne enhed til at synkronisere. Intet går tabt her, men nye poster når ikke frem til kontoen. Sikkerhedskopiér dine data i profilen, og frigør plads.",
-    "unsentDeleted": "En atlet blev slettet på en anden enhed. Data, der kun fandtes her, er gemt på denne enhed."
+    "unsent": "Da data skiftede, var nogle poster ikke synkroniseret. De er gemt på denne enhed."
   },
   "quickStart": {
     "title": "Kom i gang nu — uden plan",
@@ -1857,11 +1892,13 @@
     "suggestion": "Forslag: {{variant}}. Der findes dokumenterede referenceværdier for det.",
     "posture": {
       "1": "Siddende",
-      "2": "Stående"
+      "2": "Stående",
+      "3": "Stående, strakt arm"
     },
     "holdSeconds": {
       "2": "2 s",
-      "3": "3 s"
+      "3": "3 s",
+      "4": "4 s"
     },
     "takeOff": {
       "1": "Fra stående",
@@ -1881,6 +1918,92 @@
       "1": "Overhåndsgreb",
       "2": "Neutralt greb",
       "3": "Underhåndsgreb"
+    },
+    "poolLengthM": {
+      "25": "25 m",
+      "50": "50 m"
+    },
+    "raceTime": {
+      "1": "Officiel konkurrence",
+      "2": "Test eller træning"
+    },
+    "brakeLoad": {
+      "75": "7,5 % af kropsvægten",
+      "90": "9 % af kropsvægten",
+      "100": "10 % af kropsvægten"
+    },
+    "stopRule": {
+      "1": "Første fald i hofterne",
+      "2": "Én korrektion tilladt"
+    },
+    "workoutLoad": {
+      "1": "Som foreskrevet",
+      "2": "Tilpasset"
+    },
+    "liftEvent": {
+      "1": "Konkurrence, tre løft",
+      "2": "Konkurrence, kun dette løft",
+      "3": "Test eller træning"
+    },
+    "liftGear": {
+      "1": "Raw (knæsleeves tilladt)",
+      "2": "Med knæbind eller støttedragt"
+    },
+    "dopingTested": {
+      "1": "Dopingtestet kategori",
+      "2": "Ikke angivet som testet"
+    },
+    "pushUpForm": {
+      "1": "40 s, strakt krop",
+      "2": "40 s, på knæene",
+      "3": "Uden tidsgrænse, strakt krop",
+      "4": "Uden tidsgrænse, på knæene"
+    },
+    "broncoForm": {
+      "1": "Græs, støvler med knopper, fod på linjen ved hver vending",
+      "2": "Andet"
+    },
+    "rugbyPosition": {
+      "1": "Første række (props, hooker)",
+      "2": "Anden række",
+      "3": "Tredje række",
+      "4": "Halvbacks",
+      "5": "Centre",
+      "6": "Wings og fullback"
+    },
+    "lineRule": {
+      "1": "Begge fødder over linjen",
+      "2": "Linjen kun berørt"
+    },
+    "rowForm": {
+      "1": "Stang i hoftehøjde, hæle på gulvet",
+      "2": "Modificeret pull-up: brystet til et bånd 20 cm under stangen"
+    },
+    "pressExercise": {
+      "1": "Bænkpres med vægtstang",
+      "2": "Anden presøvelse"
+    },
+    "carryForm": {
+      "1": "2 × 18 kg, 4 × 22,86 m, tilladt at stille ned",
+      "2": "Anden vægt eller strækning"
+    },
+    "jumpForm": {
+      "1": "Gennemsnit af alle 10 hop",
+      "2": "Gennemsnit af de 5 bedste af 10 hop"
+    },
+    "fvForm": {
+      "1": "Friktionsergometer, 4 × 7 s mod 2, 3, 4 og 5 kg",
+      "2": "Andet"
+    },
+    "lactateForm": {
+      "1": "Løbebånd 0 %, fra 7,2 km/t, +1,8 km/t hvert 3. min, tærskel 4 mmol/l",
+      "2": "Løbebånd 1 %, fra 8,6 km/t, +1,4 km/t hvert 5. min, tærskel efter modificeret Dmax",
+      "3": "Andet"
+    },
+    "flyingRunUp": {
+      "1": "20 m fra stående",
+      "2": "30 m fra stående",
+      "3": "Andet tilløb"
     }
   },
   "assessments": {

@@ -57,8 +57,6 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
   held?: ReadonlySet<string>
   /** Der gemeinsame Stand kennt nur einen Teil jeder Zeile (ohne gesundheitsnahe Angaben): auch Bekanntes neu lesen. */
   reread?: boolean
-  /** Dieses Gerät hat keinen gemeinsamen Stand mehr: eine Marke hier kann noch unterwegs gewesen sein. */
-  unsure?: boolean
 }): SeriesPlan {
   const nextBase: SeriesBase = { ...base }
   const pushes: SeriesPush[] = []
@@ -188,9 +186,8 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
       }
       // Die Antwort auf das eigene Schreiben ging verloren: das ist der gemeinsame Stand.
       if (row.own && before && row.value && !isOpen(shared) && !options.reread) shared = sharedOf(area, row.value)
-      // Lebt die Zeile und kennt dieses Gerät sie nicht (mehr), gilt sie, nicht die alte Marke —
-      // ausser der gemeinsame Stand fehlt ganz: dann entscheidet ein Mensch.
-      const mm = row.value && !before && !options.unsure ? undefined : mark
+      // Lebt die Zeile und kennt dieses Gerät sie nicht (mehr), gilt sie, nicht die alte Marke.
+      const mm = row.value && !before ? undefined : mark
       const tm = row.value ? undefined : tombstone(area, id, mark, shared)
       const v = decide(area, m, row.value ?? undefined, shared, mm, tm)
       const same = m && v.local && isShared(area, v.local, sharedOf(area, m))
@@ -219,10 +216,7 @@ export function reconcileSeries(own: StoredAthlete, rows: ReadRow[], base: Serie
     else local = withList(local, area, list)
   }
 
-  // Noch nicht im Konto: hier gelöscht, dort noch da — oder hier zurückgeholt, dort noch gelöscht.
-  const disputed = new Set(conflicts.map((c) => `${c.area}/${c.id}`))
-  const undone = (m: DeletionMark) => disputed.has(markKey(m)) || m.gone === ((nextBase[markKey(m)]?.[1] ?? GONE) !== GONE)
-  const deletions = packMarks(marks.values(), undone, (m) => (SERIES_AREAS as readonly string[]).includes(m.area))
+  const deletions = packMarks(marks.values())
   const sameMarks = deletions.length === own.deletions.length && deletions.every((m, i) => m === own.deletions[i])
   return { local: { ...local, deletions: sameMarks ? own.deletions : deletions }, base: nextBase, pushes, conflicts, pulled, incomplete }
 }
@@ -241,5 +235,5 @@ function tombstone(area: SeriesArea, id: string, mark: DeletionMark | undefined,
 export function markPending(own: StoredAthlete, entries: { area: SeriesArea; id: string; at: string }[]): StoredAthlete {
   const marks = new Map(own.deletions.map((m) => [markKey(m), m]))
   for (const e of entries) marks.set(markKey(e), newerMark(marks.get(markKey(e)), { ...e, n: 1, gone: true })!)
-  return { ...own, deletions: packMarks(marks.values(), () => true) }
+  return { ...own, deletions: packMarks(marks.values()) }
 }

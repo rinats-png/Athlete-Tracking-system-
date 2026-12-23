@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/Button'
 import { SENSITIVE_CATEGORIES } from '@/domain/sensitiveData'
-import { onSensitiveConsentChange, readSensitiveConsent, removalOpen, type SensitiveConsentKind } from '@/lib/sensitiveConsent'
+import { onSensitiveConsentChange, readSensitiveConsent, type SensitiveConsentKind } from '@/lib/sensitiveConsent'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { syncEnabled } from '@/lib/supabase/syncPreference'
 
@@ -93,18 +93,10 @@ export function SensitiveConsentSetting() {
   const { t } = useTranslation()
   const { mode, role, syncTarget } = useAppData()
   const [record, setRecord] = useState(readSensitiveConsent)
-  const [removal, setRemoval] = useState(removalOpen)
   const [asking, setAsking] = useState(false)
   const [age, setAge] = useState(false)
   const [busy, setBusy] = useState(false)
-  useEffect(
-    () =>
-      onSensitiveConsentChange(() => {
-        setRecord(readSensitiveConsent())
-        setRemoval(removalOpen())
-      }),
-    [],
-  )
+  useEffect(() => onSensitiveConsentChange(() => setRecord(readSensitiveConsent())), [])
   // Die Demo gleicht nie ab — hier gibt es nichts einzuwilligen.
   if (mode === 'demo') return null
 
@@ -133,7 +125,6 @@ export function SensitiveConsentSetting() {
         {t(`sensitiveConsent.state.${record.state}`)}
       </p>
       {record.pending && <p className="mt-1 text-ink-muted">{t('sensitiveConsent.pending')}</p>}
-      {removal && !busy && <p className="mt-1 text-ink-muted" data-testid="sensitive-removal">{t(removal === 'team' ? 'sync.removalTeam' : 'sync.removalOpen')}</p>}
       {record.state === 'granted' ? (
         <Button type="button" variant="outline" size="sm" className="mt-2" disabled={busy} data-testid="sensitive-withdraw" onClick={() => void change(false)}>
           {t('sensitiveConsent.withdrawButton')}

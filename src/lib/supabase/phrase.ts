@@ -1,5 +1,4 @@
-import { isSupabaseConfigured } from './client'
-import { outgoing } from './outgoing'
+import { getSupabase, isSupabaseConfigured } from './client'
 import { passesGuard } from '@/domain/answerGuard'
 import type { Fact } from '@/domain/askKydon'
 import { NAME_TOKEN, PHRASE_KINDS_ENABLED, sanitizeFacts, type PhraseKind } from '../../../supabase/functions/_shared/phrase'
@@ -28,10 +27,9 @@ export async function phraseFacts(kind: PhraseKind, locale: string, facts: Fact[
   const clean = sanitizeFacts(facts.map((f) => ({ key: f.key, params: Object.fromEntries(Object.entries(f.params).filter(([k]) => k !== 'name')) })))
   if (!clean) return { source: 'template', reason: 'rejected' }
   try {
-    // Die Angaben eines anderen Kontos gehen nicht unter der Einwilligung des angemeldeten hinaus.
-    const out = await outgoing('store')
-    if (!out.ok) return { source: 'template', reason: 'unavailable' }
-    const { data, error } = await out.send((supabase) => supabase.functions.invoke('phrase', { body: { kind, locale, facts: clean } }))
+    const supabase = await getSupabase()
+    if (!supabase) return { source: 'template', reason: 'unavailable' }
+    const { data, error } = await supabase.functions.invoke('phrase', { body: { kind, locale, facts: clean } })
     if (error) {
       const context = (error as { context?: Response }).context
       const status = context?.status

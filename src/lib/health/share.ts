@@ -1,4 +1,3 @@
-import { LIST_OF } from '@/domain/healthConsent'
 import { HEALTH_CATEGORIES, type HealthCategory } from '@/lib/store/schema'
 import type { StoredHealth } from '@/lib/store/localStore'
 
@@ -20,18 +19,23 @@ export interface SharePayload {
   category: HealthCategory
   /** Wann diese Abschrift gemacht wurde. */
   takenAt: string
-  /** Die Einträge der Kategorie, ohne Angaben aus einer anderen. */
+  /** Die Einträge der Kategorie, unverändert. */
   entries: unknown[]
 }
 
-/**
- * Die Abschrift einer Kategorie. Die Zyklusphase am Laborbefund gehört zu einer
- * anderen und geht nie mit: wer Laborwerte freigibt, hat nicht den Zyklus freigegeben.
- */
+const LIST_OF: Record<HealthCategory, keyof StoredHealth> = {
+  lab: 'labs',
+  symptoms: 'symptoms',
+  cycle: 'cycle',
+  selfImage: 'selfImage',
+  meds: 'meds',
+  photos: 'photos',
+}
+
+/** Die Abschrift einer Kategorie. */
 export function sharePayload(health: StoredHealth, category: HealthCategory, takenAt: string): SharePayload {
-  // Unter welcher Zusage ein Eintrag entstand, geht den Trainer nichts an.
-  const entries = health[LIST_OF[category]].map(({ grant: _, ...entry }) => entry)
-  return { category, takenAt, entries: category === 'lab' ? entries.map((entry) => ({ ...entry, cyclePhase: null })) : entries }
+  const list = health[LIST_OF[category]]
+  return { category, takenAt, entries: Array.isArray(list) ? [...list] : [] }
 }
 
 /**

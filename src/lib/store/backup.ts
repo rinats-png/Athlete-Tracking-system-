@@ -35,102 +35,12 @@ const STORE = 'snapshots'
 const KEY_STORE = 'healthKeys'
 const KEY = 'current'
 
-/**
- * Was hier noch zu räumen ist.
- *
- * DER FEHLER, DEN DAS BEHEBT: beim Leeren des Geräts war der `localStorage`
- * leer, IndexedDB noch nicht. Ging das Fenster in diesem Augenblick zu, blieben
- * Zweitschrift, Sicherungen und Gesundheitsschlüssel liegen, und der nächste
- * Start holte den Bestand zurück. Darum steht der Vermerk, bevor etwas gelöscht
- * wird, und fällt erst, wenn es weg ist; bis dahin liest hier niemand.
- */
-export interface Clearing {
-  /** Nur diese Ablagen. */
-  only?: string[]
-  /** Alle bis auf diese. */
-  except?: string[]
-  /** Dazu die Gesundheitsschlüssel: alle, oder der eines Kontos. */
-  keys?: true | string
-}
-export const CLEARING_KEY = 'kydon.clearing.v1'
-type Noted = Clearing & { id: string }
-
-function readClearings(): Noted[] {
-  try {
-    const list = JSON.parse(localStorage.getItem(CLEARING_KEY) ?? '[]') as unknown
-    return Array.isArray(list) ? (list as Noted[]) : []
-  } catch {
-    return []
-  }
-}
-
-/** Vormerken, sofort und ohne zu warten. `false`: kein Platz. */
-export function noteClearing(what: Clearing): boolean {
-  try {
-    localStorage.setItem(CLEARING_KEY, JSON.stringify([...readClearings(), { ...what, id: `${Date.now()}-${Math.random()}` }]))
-    return true
-  } catch {
-    return false
-  }
-}
-
-export const clearingOpen = (): boolean => readClearings().length > 0
-
-/** Zu Ende räumen, was vorgemerkt ist: nach dem Vormerken und bei jedem Start. */
-export async function finishClearing(): Promise<void> {
-  if (!clearingOpen()) return
-  if (available()) (await openDb())?.close()
-  // Ohne IndexedDB liegt dort auch nichts.
-  else localStorage.removeItem(CLEARING_KEY)
-}
-
-async function clearIn(db: IDBDatabase): Promise<boolean> {
-  const due = await new Promise<Noted[] | null>((resolve) => {
-    try {
-      let list: Noted[] = []
-      const tx = db.transaction([STORE, KEY_STORE], 'readwrite')
-      tx.oncomplete = () => resolve(list)
-      tx.onerror = () => resolve(null)
-      tx.onabort = () => resolve(null)
-      const store = tx.objectStore(STORE)
-      const all = store.getAllKeys()
-      all.onsuccess = () => {
-        // Erst hier gelesen: hat ein anderes Fenster schon geräumt, steht vielleicht Neues da.
-        list = readClearings()
-        for (const { only, except, keys } of list) {
-          for (const key of all.result) if (only ? only.includes(String(key)) : except && !except.includes(String(key))) store.delete(key)
-          if (keys === true) tx.objectStore(KEY_STORE).clear()
-          else if (keys) tx.objectStore(KEY_STORE).delete(keys)
-        }
-      }
-    } catch {
-      resolve(null)
-    }
-  })
-  if (!due) return false
-  // Ein Gerät zu leeren heisst auch: nichts unter dem alten Namen zurücklassen.
-  if (due.some((c) => c.except)) await deleteDatabase(LEGACY_DB_NAME)
-  const done = new Set(due.map((c) => c.id))
-  const rest = readClearings().filter((c) => !done.has(c.id))
-  if (rest.length > 0) localStorage.setItem(CLEARING_KEY, JSON.stringify(rest))
-  else localStorage.removeItem(CLEARING_KEY)
-  return true
-}
-
 /** IndexedDB fehlt im privaten Modus mancher Browser und in Testumgebungen. */
 function available(): boolean {
   return typeof indexedDB !== 'undefined'
 }
 
-/** Der einzige Eingang zur Zweitschrift: was noch zu räumen ist, geht zuerst ({@link noteClearing}). */
-async function openDb(): Promise<IDBDatabase | null> {
-  const db = await openNamed(DB_NAME)
-  if (!db || !clearingOpen() || (await clearIn(db))) return db
-  db.close()
-  return null
-}
-
-function openNamed(name: string): Promise<IDBDatabase | null> {
+function openDb(name: string = DB_NAME): Promise<IDBDatabase | null> {
   if (!available()) return Promise.resolve(null)
   return new Promise((resolve) => {
     let request: IDBOpenDBRequest
@@ -190,12 +100,11 @@ function deleteDatabase(name: string): Promise<void> {
  * ihr Inhalt liegt jetzt unter dem neuen Namen.
  */
 async function migrateLegacyBackup(): Promise<BackupRecord | null> {
-  const legacy = await openNamed(LEGACY_DB_NAME)
+  const legacy = await openDb(LEGACY_DB_NAME)
   if (!legacy) return null
   const record = await readRecord(legacy)
   legacy.close()
-  // Umziehen heisst nicht zuordnen: wem dieser Stand gehört, hat ihm niemand mitgegeben.
-  if (record) await writeBackup(record.data, record.ownership)
+  if (record) await writeBackup(record.data)
   await deleteDatabase(LEGACY_DB_NAME)
   return record
 }
@@ -212,17 +121,16 @@ export interface BackupRecord {
  * der `localStorage` trägt den Stand weiter. Der Rückgabewert sagt nur, ob es
  * geklappt hat.
  */
-export async function writeBackup(data: StoredData, ownership: Ownership | undefined = readOwnership()): Promise<boolean> {
+export async function writeBackup(data: StoredData): Promise<boolean> {
   const db = await openDb()
   if (!db) return false
   return new Promise((resolve) => {
     try {
       const tx = db.transaction(STORE, 'readwrite')
-      const record: BackupRecord = { savedAt: new Date().toISOString(), data, ownership }
+      const record: BackupRecord = { savedAt: new Date().toISOString(), data, ownership: readOwnership() }
       tx.objectStore(STORE).put(record, KEY)
       tx.oncomplete = () => {
         db.close()
-        keptOwner = ownerKey(ownership)
         resolve(true)
       }
       tx.onerror = () => {
@@ -272,29 +180,6 @@ export function scheduleBackup(data: StoredData): void {
   }
   pendingBackup = data
   if (backupTimer == null) backupTimer = setTimeout(flushBackup, Math.max(0, BACKUP_THROTTLE_MS - (now - lastBackupAt)))
-}
-
-/** Mit welcher Zugehörigkeit diese Sitzung die Zweitschrift zuletzt geschrieben hat. */
-let keptOwner: string | null = null
-const ownerKey = (o: Ownership | undefined): string | null => (o ? JSON.stringify([o.user, o.pool, o.lastSyncedAt != null]) : null)
-
-/** Weiss die Zweitschrift noch nicht, wem der Bestand jetzt gehört? Ein zurückgehaltener Stand nimmt es ohnehin mit. */
-export const backupOwnerStale = (): boolean => pendingBackup == null && ownerKey(readOwnership()) !== keptOwner
-
-/**
- * Die Zweitschrift nachführen, wenn sich nur geändert hat, wem der Bestand
- * gehört. Sonst trüge sie nach dem ersten Abgleich weiter keinen Besitzer oder
- * den falschen Bestand — geschrieben wird sie ja nur, wenn sich Daten ändern.
- *
- * An der Drosselung vorbei: zählte es dort mit, wartete die erste Eingabe nach
- * dem Start auf ihre Sicherung.
- */
-export function backupOwner(data: StoredData): void {
-  const key = ownerKey(readOwnership())
-  keptOwner = key
-  void writeBackup(data).then((ok) => {
-    if (!ok && keptOwner === key) keptOwner = null
-  })
 }
 
 /** Einen zurückgehaltenen Stand jetzt schreiben. */
@@ -391,13 +276,22 @@ export async function readBackup(): Promise<BackupRecord | null> {
   return migrateLegacyBackup()
 }
 
-/** Alles, auch die Sicherungen vor einer Wiederherstellung. */
-export function clearBackup(): Promise<void> {
+export async function clearBackup(): Promise<void> {
   // Ein noch ausstehender Stand darf das Löschen nicht überleben.
   dropPendingBackup()
   clearBackupNewer()
-  noteClearing({ except: [] })
-  return finishClearing()
+  const db = await openDb()
+  if (!db) return
+  try {
+    const tx = db.transaction(STORE, 'readwrite')
+    // Alles, auch die Sicherungen vor einer Wiederherstellung.
+    tx.objectStore(STORE).clear()
+    tx.oncomplete = () => db.close()
+  } catch {
+    db.close()
+  }
+  // Ein Gerät zu leeren heisst auch: nichts unter dem alten Namen zurücklassen.
+  await deleteDatabase(LEGACY_DB_NAME)
 }
 
 /**
@@ -499,17 +393,6 @@ export function dropSnapshot(key: string): Promise<boolean> {
   }, false)
 }
 
-/** Die laufende Zweitschrift entfernen — nur, wenn es noch die mit diesem Zeitpunkt ist. */
-export function dropBackup(savedAt: string): Promise<boolean> {
-  return points('readwrite', (store, done) => {
-    const value = store.get(KEY)
-    value.onsuccess = () => {
-      if ((value.result as BackupRecord | undefined)?.savedAt === savedAt) store.delete(KEY)
-      done(true)
-    }
-  }, false)
-}
-
 export interface Recovery {
   data: StoredData
   report: LoadReport
@@ -578,6 +461,24 @@ export async function getHealthKey(userId: string): Promise<HealthKeys | null> {
         resolve(null)
       }
     })
+  } finally {
+    db.close()
+  }
+}
+
+export async function clearHealthKeys(): Promise<void> {
+  const db = await openDb()
+  if (!db) return
+  try {
+    await new Promise<void>((resolve) => {
+      const tx = db.transaction(KEY_STORE, 'readwrite')
+      tx.oncomplete = () => resolve()
+      tx.onerror = () => resolve()
+      tx.onabort = () => resolve()
+      tx.objectStore(KEY_STORE).clear()
+    })
+  } catch {
+    /* Ohne IndexedDB gibt es nichts zu raeumen. */
   } finally {
     db.close()
   }

@@ -20,10 +20,9 @@ function namesFor(athletes: StoredAthlete[], unnamed: string): Map<string, strin
 
 /** Der Anzeigename zu einer Personen-ID — auf jedem Trainerbildschirm derselbe. */
 export function useAthleteNames(): (id: string) => string {
-  const { athletes, gone } = useAppData()
+  const { athletes } = useAppData()
   const { t } = useTranslation()
   const unnamed = t('coach.unnamed')
   const names = useMemo(() => namesFor(athletes, unnamed), [athletes, unnamed])
-  // Auch wer inzwischen verschwunden ist, hat an einer offenen Eingabe noch seinen Namen.
-  return useCallback((id) => names.get(id) || gone.people.find((p) => p.id === id)?.name.trim() || unnamed, [names, gone.people, unnamed])
+  return useCallback((id) => names.get(id) || unnamed, [names, unnamed])
 }

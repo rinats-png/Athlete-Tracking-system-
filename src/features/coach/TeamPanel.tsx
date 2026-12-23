@@ -9,7 +9,6 @@ import { useBoth } from '@/features/auth/useBoth'
 import { formatDate } from '@/lib/format'
 import {
   acceptTeamInvite,
-  clearCarryChoice,
   createTeam,
   createTeamInvite,
   dissolveTeam,
@@ -24,7 +23,7 @@ import {
   type TeamError,
   type TeamInvite,
 } from '@/lib/coachStatus'
-import { syncOnce, withSyncLock } from '@/lib/supabase/sync'
+import { syncOnce } from '@/lib/supabase/sync'
 import { setSyncEnabled } from '@/lib/supabase/syncPreference'
 import { isBlankPlaceholder } from '@/lib/store/placeholder'
 
@@ -188,15 +187,8 @@ export function JoinTeam({ initialCode = '' }: { initialCode?: string }) {
         onClick={async () => {
           setBusy(true)
           setError(null)
-          // Unter der Sperre des Abgleichs: ein Lauf dazwischen sähe die Wahl
-          // ohne den Beitritt. Kommt er nicht zustande, gilt sie nicht weiter —
-          // sonst nähme ein späterer Beitritt mit, was bleiben sollte.
-          const r = await withSyncLock(async () => {
-            writeCarryChoice(own > 0 && carry === 'carry' ? 'carry' : 'keep')
-            const answer = await acceptTeamInvite(token)
-            if (!answer.ok) clearCarryChoice()
-            return answer
-          })
+          writeCarryChoice(own > 0 && carry === 'carry' ? 'carry' : 'keep')
+          const r = await acceptTeamInvite(token)
           if (!r.ok) {
             setError(r.reason)
             setBusy(false)

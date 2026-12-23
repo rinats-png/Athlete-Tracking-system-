@@ -1,6 +1,5 @@
 import type { GaitPoint } from '@/domain/gait'
 import type { VideoPoseDetector } from '@/lib/pose'
-import { playVideo } from './videoFrames'
 
 /**
  * Ein Video Bild für Bild durch die Posenerkennung (Laufanalyse,
@@ -72,9 +71,6 @@ export function detectorClock(detector: VideoPoseDetector): (mediaMs: number) =>
   }
 }
 
-/** Die Erkennung ist ausgefallen; das Video selbst ist lesbar. */
-export class DetectionFailed extends Error {}
-
 /**
  * Erkennung eines Bildes; scheitert sie, wird der Detektor verworfen (R12.16):
  * sein Graph bleibt sonst im Fehlerzustand, und jede weitere Auswertung der
@@ -89,7 +85,7 @@ export function detectOrDiscard(detector: VideoPoseDetector, source: HTMLVideoEl
     } catch {
       // schon geschlossen
     }
-    throw new DetectionFailed('detection failed', { cause: e })
+    throw e
   }
 }
 
@@ -256,12 +252,12 @@ export async function readVideoPoses(
         watch()
         requestFrame()
         // Im Hintergrund verweigert der Browser das Abspielen: dann warten
-        playVideo(video, () => (hidden ? undefined : stalled()))
+        void video.play().catch(() => (hidden ? undefined : stalled()))
       }
       video.addEventListener('ended', ended)
       watch()
       requestFrame()
-      playVideo(video, (e) => {
+      video.play().catch((e) => {
         cleanup()
         reject(e)
       })

@@ -1,5 +1,4 @@
-import { isSupabaseConfigured, supabaseConfig } from './client'
-import { outgoing, type Carries, type Outgoing } from './outgoing'
+import { getSupabase, isSupabaseConfigured, supabaseConfig } from './client'
 import { buildPlanIcs, type PlanIcsEvent } from '@/lib/export/ics'
 import { readFeedLocal, updateFeedLocal, type FeedTitles } from './calendarFeedState'
 
@@ -117,14 +116,19 @@ export const byteLength = (text: string) => new TextEncoder().encode(text).lengt
 export type FeedFailure = 'unavailable' | 'offline' | 'not_signed_in' | 'too_large' | 'missing' | 'failed'
 export type FeedResult<T = void> = { ok: true; value: T } | { ok: false; reason: FeedFailure }
 
+type Client = NonNullable<Awaited<ReturnType<typeof getSupabase>>>
+type Ready = { ok: true; supabase: Client; userId: string } | { ok: false; reason: FeedFailure }
+
 const fail = (reason: FeedFailure): { ok: false; reason: FeedFailure } => ({ ok: false, reason })
 
-/** `store`: der Kalendertext stammt aus dem Bestand; der eines anderen Kontos geht nicht in dieses Abo. */
-async function ready(carries: Carries): Promise<Outgoing | { ok: false; reason: FeedFailure }> {
+async function ready(): Promise<Ready> {
   if (!isSupabaseConfigured()) return fail('unavailable')
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return fail('offline')
-  const out = await outgoing(carries)
-  return out.ok ? out : fail(out.reason === 'foreign' ? 'failed' : out.reason)
+  const supabase = await getSupabase()
+  if (!supabase) return fail('unavailable')
+  const { data } = await supabase.auth.getUser()
+  if (!data.user) return fail('not_signed_in')
+  return { ok: true, supabase, userId: data.user.id }
 }
 
 /** Adressen zum Schlüssel, oder `null` ohne Projekt. */
@@ -139,13 +143,13 @@ export function feedUrlsFor(token: string): FeedUrls | null {
  */
 export async function enableFeed(ics: string): Promise<FeedResult<FeedUrls>> {
   if (byteLength(ics) > FEED_MAX_BYTES) return fail('too_large')
-  const r = await ready('store')
+  const r = await ready()
   if (!r.ok) return r
   const token = newFeedToken()
   const urls = feedUrlsFor(token)
   if (!urls) return fail('unavailable')
   const tokenHash = await sha256Hex(token)
-  const { error } = await r.send((supabase) => supabase.from('calendar_feeds').upsert({ user_id: r.userId, token_hash: tokenHash, ics }, { onConflict: 'user_id' }))
+  const { error } = await r.supabase.from('calendar_feeds').upsert({ user_id: r.userId, token_hash: tokenHash, ics }, { onConflict: 'user_id' })
   if (error) return fail('failed')
   const fingerprint = await feedFingerprint(ics)
   updateFeedLocal((p) => ({ ...p, active: { userId: r.userId, token, fingerprint, uploadedAt: Date.now() } }))
@@ -157,11 +161,11 @@ export const renewFeed = enableFeed
 /** Text nachführen. `missing`: auf dem Server gibt es kein Abo (mehr). */
 export async function updateFeed(ics: string): Promise<FeedResult> {
   if (byteLength(ics) > FEED_MAX_BYTES) return fail('too_large')
-  const r = await ready('store')
+  const r = await ready()
   if (!r.ok) return r
   const local = readFeedLocal().active
   if (!local || local.userId !== r.userId) return fail('missing')
-  const { data, error } = await r.send((supabase) => supabase.from('calendar_feeds').update({ ics }).eq('user_id', r.userId).select('user_id'))
+  const { data, error } = await r.supabase.from('calendar_feeds').update({ ics }).eq('user_id', r.userId).select('user_id')
   if (error) return fail('failed')
   if (!Array.isArray(data) || data.length === 0) {
     updateFeedLocal((p) => ({ ...p, active: null }))
@@ -174,9 +178,9 @@ export async function updateFeed(ics: string): Promise<FeedResult> {
 
 /** Abo beenden: Zeile löschen, Schlüssel vergessen. */
 export async function disableFeed(): Promise<FeedResult> {
-  const r = await ready('account')
+  const r = await ready()
   if (!r.ok) return r
-  const { error } = await r.send((supabase) => supabase.from('calendar_feeds').delete().eq('user_id', r.userId))
+  const { error } = await r.supabase.from('calendar_feeds').delete().eq('user_id', r.userId)
   if (error) return fail('failed')
   updateFeedLocal((p) => ({ ...p, active: null }))
   return { ok: true, value: undefined }
@@ -188,7 +192,7 @@ export async function disableFeed(): Promise<FeedResult> {
  * sich das Gerät «besteht, Adresse unbekannt».
  */
 export async function feedServerStatus(): Promise<FeedResult<{ exists: boolean; updatedAt: string | null; lastFetchAt: string | null }>> {
-  const r = await ready('account')
+  const r = await ready()
   if (!r.ok) return r
   const { data, error } = await r.supabase.from('calendar_feeds').select('updated_at, last_fetch_at').eq('user_id', r.userId).maybeSingle()
   if (error) return fail('failed')

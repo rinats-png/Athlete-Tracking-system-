@@ -8,7 +8,7 @@ import { NumberField } from '@/components/ui/NumberField'
 import { Sheet, SheetText } from '@/components/ui/Sheet'
 import { AREA_IMAGES } from '@/data/visuals'
 import { loadVideoPoseDetector } from '@/lib/pose'
-import { DetectionFailed, openVideo, readVideoPoses, VIDEO_MAX_SECONDS, type VideoPoses } from '@/lib/videoPose'
+import { openVideo, readVideoPoses, VIDEO_MAX_SECONDS, type VideoPoses } from '@/lib/videoPose'
 import { readVideoTiming } from '@/lib/videoMeta'
 import { analyzeGait, GAIT_MIN_FPS, gaitEntry, gaitReport, type GaitReport } from '@/domain/gait'
 import { withGaitProfile } from '@/domain/motionRecord'
@@ -159,7 +159,7 @@ export function RunAnalysisScreen() {
       await work()
     } catch (e) {
       if (ctrl.signal.aborted || (e instanceof DOMException && e.name === 'AbortError')) return
-      setPhase({ step: 'error', reason: e instanceof DetectionFailed ? 'model' : 'unreadable' })
+      setPhase({ step: 'error', reason: 'unreadable' })
     }
   }
 

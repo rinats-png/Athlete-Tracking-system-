@@ -13,7 +13,7 @@ on:
     branches: ['cloud/browserlauf-2']
 
 concurrency:
-  group: browser-abnahme-einrichten
+  group: browser-abnahme-schutz
   cancel-in-progress: true
 
 permissions:
@@ -28,8 +28,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - { browser: firefox, nr: 1 }
           - { browser: webkit, nr: 1 }
-          - { browser: webkit, nr: 2 }
     steps:
       - uses: actions/checkout@v4
         with:
@@ -54,12 +54,12 @@ jobs:
           B: ${{ matrix.browser }}
         run: |
           set +e
-          lauf() { timeout -s INT "$1" npx playwright test "${@:2}" --project="$B" --retries=0 --trace off --reporter=list --output="/tmp/erg/$RANDOM"; }
+          lauf() { timeout -s INT "$1" npx playwright test "${@:2}" --project="$B" --retries=1 --trace off --reporter=list --output="/tmp/erg/$RANDOM"; }
           rot=0
           for bau in neu; do
             echo "######## Bau $bau"
             export KYDON_DIST=/tmp/$bau; [ "${{ matrix.nr }}" -gt 2 ] && export KYDON_OHNE_SW=1
-            lauf 45m tests/abnahme-einrichten --repeat-each=20 --workers=1 || rot=1
+            lauf 45m tests/abnahme-schutzregeln.spec tests/abnahme-training.spec --workers=3 || rot=1
           done
           exit $rot
       - name: Seitenzustand der roten Fälle

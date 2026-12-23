@@ -204,50 +204,21 @@ function emptyLike(value: unknown): unknown {
 
 // --- Löschmarken ---------------------------------------------------------------
 
-/** So viele erledigte Marken hält ein Athlet; die ältesten fallen zuerst heraus. */
+/** Mehr Marken hält ein Athlet nicht; die ältesten fallen zuerst heraus. */
 export const DELETIONS_KEEP = 2000
-/** Mehr nimmt der Bestand nicht an (`schema.ts`): erst dann fällt auch heraus, was noch offen ist. */
-const DELETIONS_MAX = 5000
 
 export const markKey = (m: { area: string; id: string }): string => `${m.area}/${m.id}`
 
-/**
- * Der Zähler entscheidet, nicht die Uhr; bei Gleichstand gilt die Löschung.
- *
- * Haben zwei Geräte denselben Eintrag gelöscht, unterscheiden sich die Marken
- * nur noch im Zeitpunkt. Welcher bleibt, ist einerlei — aber beide Seiten
- * müssen denselben wählen, sonst schreibt jeder Lauf seine Marke zurück und
- * kein Gerät kommt zur Ruhe. Deshalb darf nie zählen, welche Marke «die
- * eigene» ist.
- */
+/** Der Zähler entscheidet, nicht die Uhr; bei Gleichstand gilt die Löschung. */
 export function newerMark(a: DeletionMark | undefined, b: DeletionMark | undefined): DeletionMark | undefined {
   if (!a || !b) return a ?? b
   if (a.n !== b.n) return a.n > b.n ? a : b
-  if (a.gone !== b.gone) return a.gone ? a : b
-  return a.at >= b.at ? a : b
+  return a.gone ? a : b
 }
 
-/** Was mit dem Abgleich reist. Der Rest bleibt auf dem Gerät und dient nur der Vorschau beim Wiederherstellen. */
-const TRAVELS = new Set<string>([...DOC_AREAS, ...SERIES_AREAS, 'person'])
-
-/**
- * Die Liste kürzen, ohne eine Löschung zu vergessen, die noch nicht im Konto
- * ist (`open`): sonst holte der nächste Abgleich den Eintrag zurück. Nach dem
- * Alter wird nur unter dem Erledigten gewählt — es ist die Uhr dieses Geräts,
- * und geht sie nach, sind gerade die frischen Marken die ältesten.
- *
- * `group`: nur diese Marken beurteilt der Aufrufer; die übrigen bleiben stehen
- * und zählen nicht mit.
- */
-export function packMarks(marks: Iterable<DeletionMark>, open: (m: DeletionMark) => boolean = () => false, group: (m: DeletionMark) => boolean = () => true): DeletionMark[] {
+export function packMarks(marks: Iterable<DeletionMark>): DeletionMark[] {
   const list = [...marks]
-  if (list.length <= DELETIONS_KEEP) return list
-  const byAge = (a: DeletionMark, b: DeletionMark) => b.at.localeCompare(a.at) || markKey(a).localeCompare(markKey(b))
-  const own = list.filter(group)
-  const done = own.filter((m) => !open(m)).sort(byAge)
-  const drop = new Set(done.slice(Math.max(0, DELETIONS_KEEP - (own.length - done.length))))
-  const kept = drop.size === 0 ? list : list.filter((m) => !drop.has(m))
-  return kept.length <= DELETIONS_MAX ? kept : kept.sort(byAge).slice(0, DELETIONS_MAX)
+  return list.length <= DELETIONS_KEEP ? list : list.sort((a, b) => b.at.localeCompare(a.at)).slice(0, DELETIONS_KEEP)
 }
 
 /** Marken nachführen: `removed` sind gelöscht, `added` (falls früher gelöscht) wieder da. */
@@ -267,8 +238,7 @@ export function remark(marks: DeletionMark[], area: RecordArea, removed: string[
     map.set(key, { area, id, at, n: known.n + 1, gone: false })
     changed = true
   }
-  // Was schon im Konto ist, weiss erst der Abgleich: hier gilt alles als offen, was dorthin gehört.
-  return changed ? packMarks(map.values(), (m) => TRAVELS.has(m.area)) : marks
+  return changed ? packMarks(map.values()) : marks
 }
 
 /**

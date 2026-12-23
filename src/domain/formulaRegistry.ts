@@ -127,12 +127,12 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     source: 'published',
     formula: 'Kohlenhydrate je Tag nach Belastungsstufe: 3–5 / 5–7 / 6–10 / 8–12 g je kg; Protein 1,6–2,2 g je kg',
     reference: 'Thomas, Erdman & Burke (2016), ACSM/AND/DC Joint Position Statement; Burke et al. (2011); Morton et al. (2018) für Protein',
-    note: 'Spannen, keine Ziele. Wie die Stufe aus den Trainingsminuten entsteht, ist unter fuel_load_level als vorläufig geführt.',
+    note: 'Spannen, keine Ziele. Protein: eigene Festlegung, auf alle Sportarten übertragen, unter 18 keine Zahl. Wie die Stufe aus den Trainingsminuten entsteht, ist unter fuel_load_level als vorläufig geführt.',
   },
   {
     metricKey: 'fuel_sport_carbs_g_per_kg',
     source: 'provisional',
-    formula: 'Kohlenhydrate je Tag nach Disziplin. Ausdauer: Lauf 5–10 km 5–8, Marathon/Ultra 6–10, Rad 5–12, Schwimmen 5–8, Triathlon kurz 5–10, lang 6–12, Rudern 5–8 g je kg. Für Kampfsport, Fechten und Mannschaftssport gelten eigene Spannen in den Regeln',
+    formula: 'Kohlenhydrate je Tag nach Disziplin. Ausdauer: Lauf 5–10 km 5–8, Marathon/Ultra 6–10, Rad 5–12, Schwimmen 5–8, Triathlon kurz 5–10, lang 6–12, Rudern 5–8 g je kg. Für Kampfsport, Fechten und Mannschaftssport gelten eigene Spannen in den Regeln (KYDON-Regel, nicht wissenschaftlich geprüft)',
     reference: null,
     note: 'Arbeitsbereiche der Master-Spezifikation Fuel Management v2.0, aus den Konsensuspapieren auf die Disziplin übertragen, nicht am Primärtext geprüft. Jede Regel trägt ihr Evidenzobjekt; ohne Regel zeigt die App nichts.',
   },
@@ -195,9 +195,9 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   {
     metricKey: 'intra_carbs_g_per_h',
     source: 'published',
-    formula: 'Kohlenhydrate in der Einheit / Stunden; Spanne 30–60 g/h für 75–150 min, darüber bis etwa 90 g/h',
+    formula: 'Kohlenhydrate in der Einheit / Stunden; Spanne 30–60 g/h für 75–150 min, darüber bis etwa 90 g/h (die Untergrenze 30 über 150 min ist eine KYDON-Setzung, die Quelle nennt dort keine)',
     reference: 'Thomas et al. (2016); Jeukendrup (2014)',
-    note: 'Unter 45 min ist keine Zufuhr nötig, 45–75 min kleine Mengen oder Mundspülung. 90 g/h setzen Glukose-Fruktose-Gemische und Gewöhnung voraus.',
+    note: 'Unter 45 min ist keine Zufuhr nötig, 45–75 min kleine Mengen oder Mundspülung. 90 g/h setzen Glukose-Fruktose-Gemische und Gewöhnung voraus. Prüfstatus: KI-Lesung der Fassung der Dietitians of Canada von Thomas et al., keine Fachfreigabe.',
   },
   {
     metricKey: 'sweat_rate_l_per_h',
@@ -282,6 +282,13 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
     formula: 'Mittel der besten e1RM je Trainingstag, 28 gegen 28 Tage davor; Unterschied erst über der eigenen Nachweisgrenze (grössere von zwei Streuungen, je Block höchstens vier Tage angerechnet), mindestens eine Wiederholung',
     reference: null,
     note: 'KYDON-Regel, nicht wissenschaftlich geprüft. Fenster und Mindestzahl der Trainingstage (vier früher, zwei zuletzt) sind Festlegungen der App. Die Deckelung auf vier Tage berücksichtigt, dass benachbarte Tage zusammenhängen.',
+  },
+  {
+    metricKey: 'race_station_change',
+    source: 'provisional',
+    formula: 'Zeit einer Station gegen den eigenen Median der früheren Simulationen; «langsamer»/«schneller» erst ab sechs vergleichbaren Simulationen und nur, wenn die beiden jüngsten über der eigenen Streuung und über 3 % abweichen',
+    reference: null,
+    note: 'Die Untergrenze von 3 %, die Mindestzahl von sechs und die Bestätigung durch zwei Simulationen sind Festlegungen dieser App ohne Quelle. Die 3 % greifen nur, wenn die eigene Streuung kleiner ausfällt. Zu ersetzen durch einen veröffentlichten Messfehler je Station.',
   },
   {
     metricKey: 'hrv_artifact_rule',
@@ -371,7 +378,7 @@ export const FORMULA_REGISTRY: FormulaEntry[] = [
   {
     metricKey: 'speed_reserve_ratio',
     source: 'published',
-    formula: 'ASR = MSS − MAS; SRR = MSS / MAS (als MSS dient die mittlere Geschwindigkeit des fliegenden 20-m-Sprints, MAS aus dem 5-Minuten-Lauf)',
+    formula: 'ASR = MSS − MAS; SRR = MSS / MAS (MSS genähert als Durchschnittstempo über 20 m fliegend, MAS aus dem 5-Minuten-Lauf)',
     reference: 'Sandford et al. (2019, 2021)',
     note: 'Nur die Zahlen. Publizierte Profilgrenzen gelten nur für männliche Elite-Mittelstreckler; Fasertypen lassen sich daraus nicht ableiten.',
   },

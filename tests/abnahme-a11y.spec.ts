@@ -1017,18 +1017,31 @@ test('Athletenwahl: gültige ARIA-Struktur im offenen Zustand', async ({ page })
   expect(f.map((x) => x.regel)).toEqual([])
 })
 
-test('Nach einem Seitenwechsel beginnt die neue Seite oben', async ({ page }) => {
-  test.fail(true, 'Mangel A14-5: beim Seitenwechsel bleibt die Rollposition der alten Seite stehen')
-  await openStore(page, athlet().store)
-  await lade(page, '/mehr')
-  const link = page.locator('main a[href="/profil"]').first()
-  await link.focus()
-  await page.keyboard.press('Enter')
-  await page.waitForURL('**/profil')
-  await lade(page, null)
-  merke('rollposition', await page.evaluate(() => ({ scrollY, h1: document.querySelector('h1')?.getBoundingClientRect().top })))
-  expect(await page.evaluate(() => scrollY)).toBeLessThan(50)
-})
+for (const besuch of ['erster', 'zweiter'] as const)
+  test(`Nach einem Seitenwechsel beginnt die neue Seite oben (${besuch} Besuch)`, async ({ page }) => {
+    // Beim ersten Besuch ist die neue Seite kurz leer, weil sie noch lädt; nur dadurch steht sie oben.
+    test.fail(besuch === 'zweiter', 'Mangel A14-5: ab dem zweiten Besuch bleibt die Rollposition der alten Seite stehen')
+    await openStore(page, athlet().store)
+    await lade(page, '/mehr')
+    const zumProfil = page.locator('main a[href="/profil"]').first()
+    if (besuch === 'zweiter') {
+      await zumProfil.click()
+      await page.waitForURL('**/profil')
+      await lade(page, null)
+      await page.goBack()
+      await page.waitForURL('**/mehr')
+      await lade(page, null)
+    }
+    // Ohne gerollte alte Seite wäre «oben» kein Beleg.
+    await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }))
+    await expect.poll(() => page.evaluate(() => scrollY), 'alte Seite ist gerollt').toBeGreaterThan(50)
+    await zumProfil.evaluate((e: HTMLElement) => e.focus({ preventScroll: true }))
+    await page.keyboard.press('Enter')
+    await page.waitForURL('**/profil')
+    await lade(page, null)
+    merke('rollposition', await page.evaluate(() => ({ scrollY, h1: document.querySelector('h1')?.getBoundingClientRect().top })))
+    expect(await page.evaluate(() => scrollY)).toBeLessThan(50)
+  })
 
 test('Textvergrösserung 200 %: Name der Trainingseinheit bleibt sichtbar', async ({ page }) => {
   test.fail((page.viewportSize()?.width ?? 0) < 700, 'Mangel A14-6: bei Schriftgrösse 200 % ist der Name der Einheit 0 px breit')

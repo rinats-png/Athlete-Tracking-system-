@@ -1,5 +1,4 @@
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase/client'
-import { outgoing } from '@/lib/supabase/outgoing'
 import { COACH_RANK, type CoachTierId } from '@/data/pricing'
 
 /**
@@ -169,10 +168,12 @@ export interface PlanChangePreview {
 
 async function invokeChange(body: Record<string, unknown>): Promise<{ ok: true; data: Record<string, unknown> } | { ok: false; reason: PlanChangeError }> {
   if (!isSupabaseConfigured()) return { ok: false, reason: 'not_configured' }
-  const out = await outgoing('account')
-  if (!out.ok) return { ok: false, reason: out.reason === 'unavailable' ? 'offline' : 'not_signed_in' }
+  const supabase = await getSupabase()
+  if (!supabase) return { ok: false, reason: 'offline' }
+  const { data: auth } = await supabase.auth.getUser()
+  if (!auth.user) return { ok: false, reason: 'not_signed_in' }
   try {
-    const { data, error } = await out.send((supabase) => supabase.functions.invoke('change-plan', { method: 'POST', body }))
+    const { data, error } = await supabase.functions.invoke('change-plan', { method: 'POST', body })
     if (error) {
       const ctx = (error as { context?: Response }).context
       const status = ctx?.status
@@ -238,9 +239,11 @@ const TEAM_ERRORS: TeamError[] = ['already_in_team', 'plan_without_team', 'seats
 
 async function rpc<T>(name: string, args?: Record<string, unknown>): Promise<{ ok: true; data: T } | { ok: false; reason: TeamError }> {
   if (!isSupabaseConfigured()) return { ok: false, reason: 'offline' }
-  const out = await outgoing('account')
-  if (!out.ok) return { ok: false, reason: out.reason === 'unavailable' ? 'offline' : 'not_signed_in' }
-  const { data, error } = await out.send((supabase) => supabase.rpc(name, args))
+  const supabase = await getSupabase()
+  if (!supabase) return { ok: false, reason: 'offline' }
+  const { data: auth } = await supabase.auth.getUser()
+  if (!auth.user) return { ok: false, reason: 'not_signed_in' }
+  const { data, error } = await supabase.rpc(name, args)
   if (error) {
     const known = TEAM_ERRORS.find((code) => error.message?.includes(code))
     return { ok: false, reason: known ?? 'failed' }

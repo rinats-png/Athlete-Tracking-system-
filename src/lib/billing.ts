@@ -1,5 +1,4 @@
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase/client'
-import { outgoing } from '@/lib/supabase/outgoing'
 import { billingModeFrom, coachGrantAfterRead, type Entitlement } from '@/domain/entitlement'
 import { TERMIN_PASS_IM_VERKAUF, type AthletePlanId, type CoachTierId, type EntitlementProduct } from '@/data/pricing'
 import { trackEvent } from '@/lib/analytics'
@@ -165,11 +164,13 @@ export async function startCheckout(
   // Der Termin-Pass ist nicht im Verkauf (D04): kein Kassenaufruf, auch nicht aus einem alten Bildschirm.
   if (plan === 'termin' && !TERMIN_PASS_IM_VERKAUF) return { ok: false, reason: 'unavailable' }
   if (!isSupabaseConfigured()) return { ok: false, reason: 'not_configured' }
-  const out = await outgoing('account')
-  if (!out.ok) return { ok: false, reason: out.reason === 'unavailable' ? 'offline' : 'not_signed_in' }
+  const supabase = await getSupabase()
+  if (!supabase) return { ok: false, reason: 'offline' }
+  const { data: auth } = await supabase.auth.getUser()
+  if (!auth.user) return { ok: false, reason: 'not_signed_in' }
   trackEvent('checkout_started', { plan, interval })
   try {
-    const { data, error } = await out.send((supabase) => supabase.functions.invoke('create-checkout', { method: 'POST', body: { plan, interval } }))
+    const { data, error } = await supabase.functions.invoke('create-checkout', { method: 'POST', body: { plan, interval } })
     if (error) {
       if (isFetchFailure(error)) return { ok: false, reason: 'offline' }
       const status = (error as { context?: { status?: number } }).context?.status
@@ -189,10 +190,12 @@ export async function startCheckout(
 /** Die Adresse des Kundenportals (kündigen, Rechnungen, Zahlungsmittel). */
 export async function openBillingPortal(): Promise<CheckoutOutcome> {
   if (!isSupabaseConfigured()) return { ok: false, reason: 'not_configured' }
-  const out = await outgoing('account')
-  if (!out.ok) return { ok: false, reason: out.reason === 'unavailable' ? 'offline' : 'not_signed_in' }
+  const supabase = await getSupabase()
+  if (!supabase) return { ok: false, reason: 'offline' }
+  const { data: auth } = await supabase.auth.getUser()
+  if (!auth.user) return { ok: false, reason: 'not_signed_in' }
   try {
-    const { data, error } = await out.send((supabase) => supabase.functions.invoke('billing-portal', { method: 'POST' }))
+    const { data, error } = await supabase.functions.invoke('billing-portal', { method: 'POST' })
     if (error) {
       if (isFetchFailure(error)) return { ok: false, reason: 'offline' }
       const status = (error as { context?: { status?: number } }).context?.status

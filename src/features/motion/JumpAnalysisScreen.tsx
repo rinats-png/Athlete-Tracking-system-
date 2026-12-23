@@ -143,7 +143,7 @@ export function JumpAnalysisScreen() {
       })
       if (!read) setPhase({ kind: 'ready', handle, still, sw, sh })
       else if (read.t.length < 2) setPhase({ kind: 'error', reason: 'empty' })
-      else setPhase({ kind: 'done', handle, read, still, sw, sh, modelFailed: modelFailed || read.poseFailed })
+      else setPhase({ kind: 'done', handle, read, still, sw, sh, modelFailed })
     } catch {
       setPhase({ kind: 'error', reason: 'unreadable' })
     }
@@ -267,7 +267,7 @@ export function JumpAnalysisScreen() {
           onKeepSide={(side, v) => setSides((m) => ({ ...m, [side]: v }))}
           onSave={(report, drop) => {
             const entry = jumpEntry(report, { id: newId(), now: new Date().toISOString(), dropHeightCm: drop })
-            return entry != null && saveMotionEntry(entry)
+            if (entry) saveMotionEntry(entry)
           }}
           onAgain={reset}
         />
@@ -307,7 +307,7 @@ function Analysis({
   dropHeightCm: number | null
   sides: Partial<Record<Side, Banded>>
   onKeepSide: (side: Side, v: Banded) => void
-  onSave: (report: JumpReport, dropHeightCm: number | null) => boolean
+  onSave: (report: JumpReport, dropHeightCm: number | null) => void
   onAgain: () => void
 }) {
   const { t } = useTranslation()
@@ -333,7 +333,6 @@ function Analysis({
   return (
     <div className="space-y-4" data-testid="jump-done">
       {phase.modelFailed && <p className="border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px]" role="alert" data-testid="jump-model-failed">{t('jump.modelError')}</p>}
-      {read.early && <p className="border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px]" role="alert" data-testid="jump-early">{t('gait.warn.interrupted')}</p>}
       {clip.signalsIssue && <p className="border-l-2 border-warning bg-warning/10 px-3 py-2 text-[13px]" data-testid="jump-signals-issue" data-issue={clip.signalsIssue}>{t(`jump.signals.${clip.signalsIssue}`)}</p>}
       {!events && (
         <Panel data-testid="jump-no-events">
@@ -372,7 +371,8 @@ function Analysis({
             saved={savedFor?.report === report && savedFor.drop === dropHeightCm}
             testId="jump-save"
             onSave={() => {
-              if (onSave(report, dropHeightCm)) setSavedFor({ report, drop: dropHeightCm })
+              onSave(report, dropHeightCm)
+              setSavedFor({ report, drop: dropHeightCm })
             }}
           />
           <p className="text-[12px] text-ink-muted">{t('jump.saveScope')}</p>

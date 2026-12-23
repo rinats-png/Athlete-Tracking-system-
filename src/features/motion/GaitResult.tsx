@@ -77,7 +77,7 @@ export function GaitResult({ ev, report, profile, previous, speedKmh, onSpeed, s
   onAgain: () => void
   onHow: () => void
   /** null: nicht speicherbar (künstlicher Läufer) */
-  onSave: ((report: GaitReport) => boolean) | null
+  onSave: ((report: GaitReport) => void) | null
 }) {
   const { t } = useTranslation()
   const locale = useLocale()
@@ -279,7 +279,8 @@ export function GaitResult({ ev, report, profile, previous, speedKmh, onSpeed, s
           saved={savedFor === report}
           testId="gait-save"
           onSave={() => {
-            if (onSave(report)) setSavedFor(report)
+            onSave(report)
+            setSavedFor(report)
           }}
         />
       )}
