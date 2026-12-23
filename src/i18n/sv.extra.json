@@ -1266,6 +1266,9 @@
       "withdraw": "Återkalla",
       "confirm": "Därmed raderas {{count}} poster i den här kategorin slutgiltigt. Exporten dessförinnan är din enda kopia.",
       "endsPause": "Därmed upphör också en paus i ökningen på grund av besvär.",
+      "keepsPause": "Om de står kvar pausar de ökningen i upp till 14 dagar till.",
+      "unitPain_one": "Du har kryssat för besvär på ett genomfört pass. Uppgiften hör till passet och stannar på den här enheten. Radera den också?",
+      "unitPain_other": "Du har kryssat för besvär på {{count}} genomförda pass. De hör till passet och stannar på den här enheten. Radera dem också?",
       "confirmYes": "Återkalla och radera",
       "local": "De här uppgifterna stannar på din enhet. De når andrakopian bara totalsträckskrypterade med din fras — utan frasen lämnar ingenting den här enheten. Din export innehåller dem fullständigt.",
       "open": {

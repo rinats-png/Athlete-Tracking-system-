@@ -67,7 +67,7 @@ import { compactWorkoutsMotion, keepCalibrations, keepMotionEntries, withoutMoti
 import type { CalibrationRecordV1 } from '@/domain/biomech/types'
 import { keepReferences, type ReferenceRepsV1 } from '@/domain/referenceRecord'
 import { completionResultFields } from '@/domain/workoutResult'
-import { applySubstitution } from '@/domain/adaptation'
+import { applySubstitution, withoutPainMarks } from '@/domain/adaptation'
 import { catalogKeyOf } from '@/domain/catalogKey'
 import { diarySessionAfterSave } from '@/domain/workoutDiary'
 import { attemptsAfterEdit } from '@/domain/assessment'
@@ -294,7 +294,8 @@ export interface AppDataValue {
    * beschreibt.
    */
   health: StoredHealth
-  updateHealth: (fn: (health: StoredHealth) => StoredHealth) => void
+  /** `dropPain`: im selben Schritt die an erledigten Einheiten angekreuzten Beschwerden löschen, auch aus den Kopien auf dem Gerät. */
+  updateHealth: (fn: (health: StoredHealth) => StoredHealth, dropPain?: boolean) => void
   peakWeeks: StoredPeakWeek[]
   savePeakWeek: (week: StoredPeakWeek) => void
   deletePeakWeek: (id: string) => void
@@ -1558,7 +1559,7 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
       },
       nutrition: store.athletes.find((a) => a.id === store.activeAthleteId)?.nutrition ?? { pal: 1.55, weightRateBand: null },
       health: shownHealth ?? { consents: [], labs: [], symptoms: [], cycle: [], selfImage: [], meds: [], photos: [], trainingKcalPerDay: null, updatedAt: null },
-      updateHealth: (fn) => {
+      updateHealth: (fn, dropPain = false) => {
         const current = aimed()
         // Der Zeitstempel wird HIER gesetzt, an der einen Stelle, durch die
         // jede Aenderung laeuft: der verschluesselte Abgleich braucht ihn fuer
@@ -1567,7 +1568,8 @@ export function AppDataProvider({ mode, demo, areaPerWindow = () => false, child
         const before = current.athletes.find((a) => a.id === current.activeAthleteId)
         if (!before) return
         const health = changeHealth(before.health, fn, at)
-        commitStore({ ...current, athletes: current.athletes.map((a) => (a === before ? { ...a, health } : a)) })
+        commitStore({ ...current, athletes: current.athletes.map((a) => (a === before ? { ...a, health, ...(dropPain && { trainingBlocks: withoutPainMarks(a.trainingBlocks) }) } : a)) })
+        if (dropPain && mode !== 'demo') void import('./withdrawnCopies').then((m) => m.clearPainMarks(before.id))
         // Was der Trainer von einer widerrufenen Kategorie oder einem gelöschten Eintrag hat, muss auch weg.
         if (mode === 'demo' || !accepts(before.id)) return
         noteHealthChange(before.id, before.health, health)

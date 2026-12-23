@@ -1266,6 +1266,9 @@
       "withdraw": "Tilbagekald",
       "confirm": "Dermed slettes {{count}} poster i denne kategori endeligt. Eksporten forinden er din eneste kopi.",
       "endsPause": "Dermed slutter også en pause i øgningen på grund af gener.",
+      "keepsPause": "Hvis de bliver stående, sætter de øgningen på pause i op til 14 dage endnu.",
+      "unitPain_one": "Du har markeret gener ved én gennemført træning. Oplysningen hører til træningen og bliver på denne enhed. Skal den også slettes?",
+      "unitPain_other": "Du har markeret gener ved {{count}} gennemførte træninger. De hører til træningen og bliver på denne enhed. Skal de også slettes?",
       "confirmYes": "Tilbagekald og slet",
       "local": "Disse data bliver på din enhed. De når kun frem til andenkopien totalsikret krypteret med din frase — uden frasen forlader intet af det denne enhed. Din eksport indeholder dem fuldstændigt.",
       "open": {

@@ -1266,6 +1266,9 @@
       "withdraw": "Intrekken",
       "confirm": "Daarmee worden {{count}} gegevens van deze categorie definitief verwijderd. De export vooraf is je enige kopie.",
       "endsPause": "Daarmee eindigt ook een pauze in het verhogen vanwege klachten.",
+      "keepsPause": "Als ze blijven staan, pauzeren ze het verhogen nog tot 14 dagen.",
+      "unitPain_one": "Bij één voltooide training heb je klachten aangevinkt. De melding hoort bij de training en blijft op dit apparaat. Ook verwijderen?",
+      "unitPain_other": "Bij {{count}} voltooide trainingen heb je klachten aangevinkt. Ze horen bij de training en blijven op dit apparaat. Ook verwijderen?",
       "confirmYes": "Intrekken en verwijderen",
       "local": "Deze gegevens blijven op je apparaat. Ze bereiken de tweede kopie alleen end-to-end versleuteld met jouw zin — zonder die zin verlaat er niets dit apparaat. Je export bevat ze volledig.",
       "open": {

@@ -1,3 +1,4 @@
+import { withoutPainMarks } from '@/domain/adaptation'
 import { LIST_OF, entryStanding, withdrawalsOf, withoutWithdrawnSince } from '@/domain/healthConsent'
 import { QUARANTINE_KEY } from '@/lib/supabase/syncState'
 import { changeSnapshots } from './backup'
@@ -35,6 +36,28 @@ export async function clearWithdrawn(data: StoredData): Promise<void> {
     })
     return changed ? { ...copy, athletes: next } : copy
   }
+  await eachCopy(clean)
+}
+
+/** Dasselbe für Beschwerden, die an erledigten Einheiten angekreuzt waren und beim Widerruf mit gelöscht wurden. */
+export async function clearPainMarks(athleteId: string): Promise<void> {
+  await eachCopy((copy) => {
+    const athletes = (copy as Partial<StoredData> | null)?.athletes
+    if (!Array.isArray(athletes)) return copy
+    let changed = false
+    const next = athletes.map((a) => {
+      if (a.id !== athleteId || !Array.isArray(a.trainingBlocks)) return a
+      const trainingBlocks = withoutPainMarks(a.trainingBlocks)
+      if (trainingBlocks === a.trainingBlocks) return a
+      changed = true
+      return { ...a, trainingBlocks }
+    })
+    return changed ? { ...copy, athletes: next } : copy
+  })
+}
+
+/** Jede Kopie einmal: der Stand vor einer Wiederherstellung steckt eine Ebene tiefer. */
+async function eachCopy(clean: <T>(copy: T) => T): Promise<void> {
   await changeSnapshots((value) => {
     const before = (value as { before?: StoredData } | null)?.before
     if (!before) return clean(value)

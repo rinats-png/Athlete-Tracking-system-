@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/Button'
 import { useLocale } from '@/features/shared/useLocale'
 import { formatDate } from '@/lib/format'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { painRecently } from '@/domain/adaptation'
+import { painMarks, painRecently } from '@/domain/adaptation'
 import { localDay } from '@/domain/diary'
 import { useLockBlocks } from '@/features/plan/useLockBlocks'
 import { allConsents, answerConsent, entryCount, grantConsent, openConsents, withdrawConsent } from '@/domain/health'
@@ -39,9 +39,17 @@ export function ConsentPanel({ withdrawOnly = false }: { withdrawOnly?: boolean 
   const { t } = useTranslation()
   const locale = useLocale()
   const { health: shown, store, activeAthleteId, updateHealth, trainingBlocks } = useAppData()
-  // Mit dem Widerruf gehen die gemerkten Beschwerden. Hält eine im Plan gespeicherte Meldung die Pause, endet sie nicht.
+  // Mit dem Widerruf gehen die gemerkten Beschwerden. Die an erledigten Einheiten gehen nur mit, wenn der Mensch es
+  // wählt; bleiben sie, halten sie die Pause.
+  const [dropPain, setDropPain] = useState(false)
   const lockBlocks = useLockBlocks()
-  const endsPause = painRecently(lockBlocks, localDay()) && !painRecently(trainingBlocks, localDay())
+  const unitPain = painMarks(trainingBlocks)
+  const keepsPause = !dropPain && painRecently(trainingBlocks, localDay())
+  const endsPause = !keepsPause && painRecently(lockBlocks, localDay())
+  const ask = (category: HealthCategory | null) => {
+    setDropPain(false)
+    setConfirming(category)
+  }
   const { all: missing } = useMissing()
   const [confirming, setConfirming] = useState<HealthCategory | null>(null)
   // Der Bestand selbst: `shown` lässt weg, wonach hier gefragt wird.
@@ -84,7 +92,7 @@ export function ConsentPanel({ withdrawOnly = false }: { withdrawOnly?: boolean 
                       type="button"
                       variant="outline"
                       size="sm"
-                      onClick={() => setConfirming(confirming === row.category ? null : row.category)}
+                      onClick={() => ask(confirming === row.category ? null : row.category)}
                     >
                       {t('health.consent.withdraw')}
                     </Button>
@@ -117,6 +125,13 @@ export function ConsentPanel({ withdrawOnly = false }: { withdrawOnly?: boolean 
                 {confirming === row.category && (
                   <div className={cn('mt-2 border-l-2 border-warning bg-warning/10 px-3 py-2 text-[12px] leading-relaxed')} role="alert">
                     <p>{t('health.consent.confirm', { count })}</p>
+                    {row.category === 'symptoms' && unitPain > 0 && (
+                      <label className="mt-2 flex items-start gap-2" data-testid="consent-unit-pain">
+                        <input type="checkbox" className="size-5 shrink-0" checked={dropPain} onChange={(e) => setDropPain(e.target.checked)} />
+                        <span>{t('health.consent.unitPain', { count: unitPain })}</span>
+                      </label>
+                    )}
+                    {row.category === 'symptoms' && keepsPause && <p className="mt-1" data-testid="consent-keeps-pause">{t('health.consent.keepsPause')}</p>}
                     {row.category === 'symptoms' && endsPause && <p className="mt-1" data-testid="consent-ends-pause">{t('health.consent.endsPause')}</p>}
                     <div className="mt-2 flex gap-2">
                       <Button
@@ -124,13 +139,13 @@ export function ConsentPanel({ withdrawOnly = false }: { withdrawOnly?: boolean 
                         variant="primary"
                         size="sm"
                         onClick={() => {
-                          updateHealth((h) => withdrawConsent(h, row.category, new Date().toISOString()))
-                          setConfirming(null)
+                          updateHealth((h) => withdrawConsent(h, row.category, new Date().toISOString()), row.category === 'symptoms' && dropPain)
+                          ask(null)
                         }}
                       >
                         {t('health.consent.confirmYes')}
                       </Button>
-                      <Button type="button" variant="ghost" size="sm" onClick={() => setConfirming(null)}>
+                      <Button type="button" variant="ghost" size="sm" onClick={() => ask(null)}>
                         {t('actions.cancel')}
                       </Button>
                     </div>

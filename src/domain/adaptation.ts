@@ -45,6 +45,14 @@ const dayNum = (d: string) => Date.parse(`${d}T00:00:00Z`) / DAY_MS
 export const painRecently = (blocks: StoredTrainingBlock[], today: string): boolean =>
   blocks.some((b) => b.completions.some((c) => c.pain && dayNum(today) - dayNum(c.day) <= 14))
 
+/** An wie vielen erledigten Einheiten Beschwerden angekreuzt sind, gleich wie alt. */
+export const painMarks = (blocks: StoredTrainingBlock[]): number =>
+  blocks.reduce((n, b) => n + b.completions.filter((c) => c.pain).length, 0)
+
+/** Die Angabe «Beschwerden» weg, die Einheiten bleiben. Unverändertes bleibt dasselbe Objekt. */
+export const withoutPainMarks = (blocks: StoredTrainingBlock[]): StoredTrainingBlock[] =>
+  painMarks(blocks) === 0 ? blocks : blocks.map((b) => (painMarks([b]) === 0 ? b : { ...b, completions: b.completions.map((c) => (c.pain ? { ...c, pain: false } : c)) }))
+
 /**
  * `painKnown`: false, wenn Schmerzmarken anderer Geräte hier nicht ankommen
  * (ohne Einwilligung). `pain: false` heisst dann «unbekannt», nicht «kein

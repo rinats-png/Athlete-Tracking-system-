@@ -1266,6 +1266,9 @@
       "withdraw": "Retirar",
       "confirm": "Con esto se borran definitivamente {{count}} entradas de esta categoría. Exportar antes es tu única copia.",
       "endsPause": "Con esto termina también la pausa de los aumentos por molestias.",
+      "keepsPause": "Si se quedan, pausan los aumentos hasta 14 días más.",
+      "unitPain_one": "Marcaste molestias en una sesión completada. El dato pertenece a la sesión y se queda en este dispositivo. ¿Borrarlo también?",
+      "unitPain_other": "Marcaste molestias en {{count}} sesiones completadas. Pertenecen a la sesión y se quedan en este dispositivo. ¿Borrarlas también?",
       "confirmYes": "Retirar y borrar",
       "local": "Estos datos se quedan en tu dispositivo. Solo llegan a la copia de seguridad cifrados de extremo a extremo con tu frase: sin la frase nada sale de este dispositivo. Tu exportación los contiene por completo.",
       "open": {

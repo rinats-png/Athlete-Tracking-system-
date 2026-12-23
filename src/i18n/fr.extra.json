@@ -1266,6 +1266,9 @@
       "withdraw": "Retirer",
       "confirm": "Cela supprime définitivement {{count}} entrées de cette catégorie. Un export préalable est ta seule copie.",
       "endsPause": "Cela met aussi fin à la pause des augmentations due à des douleurs.",
+      "keepsPause": "Si elles restent, elles suspendent les augmentations jusqu’à 14 jours encore.",
+      "unitPain_one": "Tu as coché des douleurs pour une séance terminée. L’indication fait partie de la séance et reste sur cet appareil. La supprimer aussi ?",
+      "unitPain_other": "Tu as coché des douleurs pour {{count}} séances terminées. Elles font partie de la séance et restent sur cet appareil. Les supprimer aussi ?",
       "confirmYes": "Retirer et supprimer",
       "local": "Ces données restent sur ton appareil. Elles ne rejoignent la copie de sécurité que chiffrées de bout en bout avec ta phrase — sans la phrase, rien ne quitte cet appareil. Ton export les contient intégralement.",
       "open": {

@@ -1266,6 +1266,9 @@
       "withdraw": "Withdraw",
       "confirm": "This permanently deletes {{count}} entries in this category. An export beforehand is your only copy.",
       "endsPause": "This also ends a pause on increases because of pain or symptoms.",
+      "keepsPause": "If they stay, they pause increases for up to 14 more days.",
+      "unitPain_one": "You ticked pain or symptoms on one completed session. The entry belongs to the session and stays on this device. Delete it too?",
+      "unitPain_other": "You ticked pain or symptoms on {{count}} completed sessions. They belong to the session and stay on this device. Delete them too?",
       "confirmYes": "Withdraw and delete",
       "local": "This data stays on your device. It only reaches the second copy end-to-end encrypted with your phrase — without the phrase none of it leaves this device. Your export contains it in full.",
       "open": {

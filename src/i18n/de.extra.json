@@ -1266,6 +1266,9 @@
       "withdraw": "Widerrufen",
       "confirm": "Damit werden {{count}} Einträge dieser Kategorie endgültig gelöscht. Der Export vorher ist deine einzige Kopie.",
       "endsPause": "Damit endet auch eine Pause der Steigerung wegen Beschwerden.",
+      "keepsPause": "Bleiben sie stehen, pausieren sie die Steigerung noch bis zu 14 Tage.",
+      "unitPain_one": "An einer erledigten Einheit hast du Beschwerden angekreuzt. Die Angabe gehört zur Einheit und bleibt auf diesem Gerät. Auch löschen?",
+      "unitPain_other": "An {{count}} erledigten Einheiten hast du Beschwerden angekreuzt. Sie gehören zur Einheit und bleiben auf diesem Gerät. Auch löschen?",
       "confirmYes": "Widerrufen und löschen",
       "local": "Diese Daten bleiben auf deinem Gerät. In die Zweitschrift gehen sie nur Ende-zu-Ende-verschlüsselt mit deiner Phrase — ohne Phrase verlässt nichts davon dieses Gerät. Dein Export enthält sie vollständig.",
       "open": {

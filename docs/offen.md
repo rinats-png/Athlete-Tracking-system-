@@ -22,7 +22,9 @@ Nur gegen den nachgestellten Server geprüft: **keine Abnahme**. Gemerkte Beschw
 
 Mit dem Widerruf «Symptome» gehen gemerkte Beschwerden samt ihrer Sperre, und der Dialog sagt es vorher; der Widerruf nur des Abgleichs lässt sie stehen. Ohne diese Einwilligung steht bei jeder Steigerung, dass KYDON nichts weiss (`tests/beschwerdenEinwilligung.spec.ts`).
 
-- [ ] Beschwerden, die schon an einer erledigten Einheit im Plan gespeichert sind, bleiben nach dem Widerruf «Symptome» stehen und sperren weiter bis zu 14 Tage. Sollen sie mitgehen? (Betreiber)
+Beschwerden, die an erledigten Einheiten angekreuzt sind: der Mensch wählt beim Widerruf selbst, ob sie mitgehen (nicht vorausgewählt). Gelöscht wird nur die Angabe, auch im Konto, auf den anderen Geräten und in den Kopien auf diesem Gerät.
+
+- [ ] Der Satz «bleiben auf diesem Gerät» stimmt nur ohne Abgleich-Einwilligung: mit ihr stehen diese Angaben auch im Konto. Wortlaut anpassen? (Betreiber)
 
 ## Stand 23.12., mittags — Widerruf und offene Rückfragen im Abgleich (Zweig `cloud/p0-nachtrag`)
 

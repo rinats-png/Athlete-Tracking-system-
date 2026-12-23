@@ -2,7 +2,9 @@ import { expect, test, type Page } from '@playwright/test'
 import { grantConsent, withdrawConsent } from '../src/domain/health'
 import { addOwnSession, createOwnBlock } from '../src/domain/trainingBlock'
 import type { StoredTrainingBlock } from '../src/lib/store/localStore'
+import { SENSITIVE_CONSENT_VERSION } from '../src/lib/sensitiveConsent'
 import { openGuest, readDict } from './helpers'
+import { FakeServer, athlete, device, doc, filledStore, syncRun, syncState } from './syncServer'
 
 /**
  * Einwilligung «Symptome» und Steigerung: mit dem Widerruf gehen gemerkte
@@ -17,16 +19,16 @@ const USER = '00000000-0000-4000-8000-000000000001'
 const AT = '2026-12-01T08:00:00.000Z'
 const day = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10)
 
-function block(pain = false): StoredTrainingBlock {
+function block(pain: boolean | 'both' = false): StoredTrainingBlock {
   const now = `${day(-20)}T08:00:00.000Z`
   const r = addOwnSession(createOwnBlock({ id: 'b-eigen', name: 'Eigenplan', family: null, disciplineId: null, phase: 'BUILD', weeks: 6, startDay: day(-14), now }), { id: 's-heute', day: 1, intent: 'MAX_STRENGTH', title: 'Krafttag', note: '', minutes: 60, weekFrom: 1, weekTo: null, highIntensity: false }, now)
   if (!r.ok) throw new Error(r.error)
   const easy = (n: number, hurts: boolean) => ({ sessionId: 's-heute', day: day(n), durationMin: 45, rpe: 5, diarySessionId: null, avgHr: null, maxHr: null, feedback: 1, pain: hurts, planDay: null, sets: [], swaps: [] })
-  return { ...r.block, completions: [easy(-6, pain), easy(-3, false)], sessions: [{ ...r.block.sessions[0], blocks: [{ type: 'exercise' as const, exerciseKey: null, name: 'Kreuzheben', sets: 3, reps: 5, load: '100 kg' }] }] } as StoredTrainingBlock
+  return { ...r.block, completions: [easy(-6, pain !== false), easy(-3, pain === 'both')], sessions: [{ ...r.block.sessions[0], blocks: [{ type: 'exercise' as const, exerciseKey: null, name: 'Kreuzheben', sets: 3, reps: 5, load: '100 kg' }] }] } as StoredTrainingBlock
 }
 const read = (page: Page, key: string): Promise<Any> => page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? 'null'), key)
 
-async function seed(page: Page, opts: { consent: 'granted' | 'withdrawn' | 'missing'; reports?: boolean; savedPain?: boolean }) {
+async function seed(page: Page, opts: { consent: 'granted' | 'withdrawn' | 'missing'; reports?: boolean; savedPain?: boolean | 'both' }) {
   await openGuest(page)
   const s = await read(page, STORE)
   const a = s.athletes.find((x: Any) => x.id === s.activeAthleteId)
@@ -74,6 +76,101 @@ test.describe('Widerruf «Symptome»', () => {
     await seed(page, { consent: 'granted', reports: true, savedPain: true })
     await openWithdrawal(page)
     await expect(page.getByTestId('consent-ends-pause')).toHaveCount(0)
+    await expect(page.getByTestId('consent-keeps-pause')).toHaveText('Bleiben sie stehen, pausieren sie die Steigerung noch bis zu 14 Tage.')
+  })
+})
+
+test.describe('Angekreuzte Beschwerden an erledigten Einheiten', () => {
+  const pains = async (page: Page) => (await read(page, STORE)).athletes[0].trainingBlocks[0].completions.map((c: Any) => c.pain)
+  const confirm = (page: Page) => page.getByRole('button', { name: 'Widerrufen und löschen' }).click()
+
+  test('gibt es keine, wird nicht gefragt', async ({ page }) => {
+    await seed(page, { consent: 'granted', reports: true })
+    await openWithdrawal(page)
+    await expect(page.getByTestId('consent-unit-pain')).toHaveCount(0)
+    await expect(page.getByTestId('consent-keeps-pause')).toHaveCount(0)
+  })
+
+  test('nicht vorausgewählt; ohne Haken bleiben sie und sperren weiter', async ({ page }) => {
+    await seed(page, { consent: 'granted', savedPain: true })
+    await openWithdrawal(page)
+    const ask = page.getByTestId('consent-unit-pain')
+    await expect(ask).toHaveText('An einer erledigten Einheit hast du Beschwerden angekreuzt. Die Angabe gehört zur Einheit und bleibt auf diesem Gerät. Auch löschen?')
+    await expect(ask.getByRole('checkbox')).not.toBeChecked()
+    await confirm(page)
+    await expect.poll(async () => (await read(page, STORE)).athletes[0].health.consents.length).toBeGreaterThan(0)
+    expect(await pains(page)).toEqual([true, false])
+    await plus10(page)
+    await expect(page.getByTestId('own-adjust-blocked')).toBeVisible()
+  })
+
+  test('mit Haken geht nur die Angabe, die Einheiten bleiben, und die Pause endet', async ({ page }) => {
+    await seed(page, { consent: 'granted', reports: true, savedPain: 'both' })
+    const before = (await read(page, STORE)).athletes[0].trainingBlocks[0].completions
+    await openWithdrawal(page)
+    await expect(page.getByTestId('consent-unit-pain')).toHaveText('An 2 erledigten Einheiten hast du Beschwerden angekreuzt. Sie gehören zur Einheit und bleiben auf diesem Gerät. Auch löschen?')
+    await page.getByTestId('consent-unit-pain').getByRole('checkbox').check()
+    await expect(page.getByTestId('consent-keeps-pause')).toHaveCount(0)
+    await expect(page.getByTestId('consent-ends-pause')).toBeVisible()
+    await confirm(page)
+    await expect.poll(() => pains(page)).toEqual([false, false])
+    expect((await read(page, STORE)).athletes[0].trainingBlocks[0].completions).toEqual(before.map((c: Any) => ({ ...c, pain: false })))
+    await plus10(page)
+    await expect(page.getByTestId('own-adjust-blocked')).toHaveCount(0)
+  })
+
+  test('mit Haken geht die Angabe auch aus dem Stand vor einer Wiederherstellung', async ({ page }) => {
+    await seed(page, { consent: 'granted', savedPain: true })
+    await page.goto('/gesundheit', { waitUntil: 'domcontentloaded' })
+    await expect.poll(() => page.evaluate(async () => (await indexedDB.databases()).some((d) => d.name === 'kydon'))).toBe(true)
+    const copy = (put: Any) => page.evaluate(async (before) => {
+      const db = await new Promise<IDBDatabase>((done) => { const o = indexedDB.open('kydon'); o.onsuccess = () => done(o.result) })
+      const s = db.transaction('snapshots', 'readwrite').objectStore('snapshots')
+      const r = before ? s.put({ at: '2026-12-02', before, applied: [] }, 'restore:2026-12-02') : s.get('restore:2026-12-02')
+      const value = await new Promise<Any>((done) => { r.onsuccess = () => done(r.result) })
+      db.close()
+      return before ? null : value.before.athletes[0].trainingBlocks[0].completions.map((c: Any) => c.pain)
+    }, put)
+    await copy(await read(page, STORE))
+    expect(await copy(null)).toEqual([true, false])
+    await page.getByTestId('consent-symptoms').getByRole('button', { name: 'Widerrufen' }).click()
+    await page.getByTestId('consent-unit-pain').getByRole('checkbox').check()
+    await confirm(page)
+    await expect.poll(() => copy(null)).toEqual([false, false])
+  })
+
+  test('zwei Geräte: das zweite verliert die Angabe auch und bringt sie nicht zurück', async ({ browser }) => {
+    test.setTimeout(120_000)
+    const server = new FakeServer()
+    server.consent = [{ user_id: USER, version: SENSITIVE_CONSENT_VERSION, kind: 'self', granted_at: AT, withdrawn_at: null, age_confirmed: true, cleared_withdrawal: null }]
+    const store = filledStore()
+    Object.assign(store.athletes[0], { trainingBlocks: [block('both')], health: grantConsent(store.athletes[0].health, 'symptoms', AT) })
+    const a = (await device(browser, server, store)).page
+    await syncRun(a)
+    const b = (await device(browser, server, filledStore())).page
+    await syncRun(b)
+    const marks = (x: Any) => x.trainingBlocks[0].completions.map((c: Any) => c.pain)
+    expect(marks(await athlete(b)), 'vorher auf dem zweiten Gerät').toEqual([true, true])
+    expect(marks(doc(server)), 'vorher im Konto').toEqual([true, true])
+    // Das zweite Gerät ändert ohne Netz etwas anderes am selben Plan.
+    await b.context().setOffline(true)
+    await b.evaluate((k) => { const d = JSON.parse(localStorage.getItem(k)!); d.athletes[0].trainingBlocks[0].name = 'Umbenannt'; localStorage.setItem(k, JSON.stringify(d)) }, STORE)
+    await openWithdrawal(a)
+    await a.getByTestId('consent-unit-pain').getByRole('checkbox').check()
+    await confirm(a)
+    await expect.poll(async () => marks(await athlete(a))).toEqual([false, false])
+    await syncRun(a)
+    expect(marks(doc(server)), 'im Konto').toEqual([false, false])
+    await b.context().setOffline(false)
+    await syncRun(b)
+    await syncRun(a)
+    await syncRun(b)
+    for (const p of [a, b]) {
+      expect(marks(await athlete(p))).toEqual([false, false])
+      expect((await athlete(p)).trainingBlocks[0].name).toBe('Umbenannt')
+      expect((await syncState(p)).conflicts).toEqual([])
+    }
+    expect(marks(doc(server))).toEqual([false, false])
   })
 })
 
@@ -102,7 +199,8 @@ test.describe('Steigerung ohne Einwilligung «Symptome»', () => {
   test('beide Sätze in allen acht Sprachen', () => {
     for (const lang of ['de', 'en', 'fr', 'es', 'nl', 'sv', 'nb', 'da']) {
       expect(readDict(lang).adapt.painNoConsent, lang).toBeTruthy()
-      expect(readDict(lang).health.consent.endsPause, lang).toBeTruthy()
+      const c = readDict(lang).health.consent
+      for (const key of ['endsPause', 'keepsPause', 'unitPain_one', 'unitPain_other']) expect(c[key], `${lang} ${key}`).toBeTruthy()
     }
   })
 })
