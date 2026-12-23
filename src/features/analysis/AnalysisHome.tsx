@@ -1,3 +1,4 @@
+import { OutdatedNote } from '@/features/shared/OutdatedNote'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -245,6 +246,7 @@ function SportProfilePanel({ sportId, name }: { sportId: string; name: string })
       <div style={{ ['--accent' as string]: 'var(--series-1)' }}>
         <RadarProfile axes={axes} mode="population" locale={locale} disciplineWeights={sport?.dimensionWeights} disciplineLabel={name} />
       </div>
+      <OutdatedNote results={data.results} />
     </Panel>
   )
 }

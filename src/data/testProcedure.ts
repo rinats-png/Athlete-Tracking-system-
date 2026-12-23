@@ -665,8 +665,8 @@ export const TEST_PROCEDURES: Record<string, TestProcedure> = {
     ],
     abort: [
       bi(
-        'Bei rutschendem Untergrund abbrechen — die Landung ist die verletzungsträchtige Stelle.',
-        'Stop if the surface is slippery — the landing is where injuries happen.',
+        'Bei rutschendem Untergrund abbrechen.',
+        'Stop if the surface is slippery.',
       ),
     ],
     standardise: [

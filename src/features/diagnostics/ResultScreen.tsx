@@ -1,3 +1,4 @@
+import { outdatedMetric } from '@/domain/metricContract'
 import { useMemo, useState } from 'react'
 import { isMetricShown } from '@/domain/retiredMetrics'
 import { statedMethod } from '@/domain/protocolMatch'
@@ -132,7 +133,7 @@ export function ResultScreen() {
         assessment={assessment}
         notes={
           <div className="space-y-2 empty:hidden">
-            {quality && quality.status !== 'valid' && (
+            {quality && quality.reasons.length > 0 && (
               <p className="rounded-[var(--radius-md)] bg-[var(--k-tone-note)] px-4 py-3 text-[13px] text-[var(--k-tone-note-ink)]" data-testid="result-quality">
                 {t('result.dataQuality')}: {t(`quality.status.${quality.status}`)} — {quality.reasons.map((r) => t(r)).join(' ')}
               </p>
@@ -204,6 +205,7 @@ export function ResultScreen() {
                     <div key={key} className="contents">
                       <dt className="min-w-0 text-ink-muted hyphens-auto [overflow-wrap:anywhere]">
                         {t(`metrics.${key}`)}
+                        {outdatedMetric(result, key) && <span className="ml-1 text-[12px] text-warning">{t('result.outdatedMetric')}</span>}
                         {formulaFor(key)?.source === 'provisional' && (
                           <span className="ml-1 text-[11px]">{t('tests.provisional')}</span>
                         )}

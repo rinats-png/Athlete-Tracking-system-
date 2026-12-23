@@ -1,3 +1,4 @@
+import { OutdatedNote } from '@/features/shared/OutdatedNote'
 import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -170,6 +171,7 @@ export function SportScreen() {
           <div style={{ ['--accent' as string]: 'var(--series-1)' }}>
             <RadarProfile axes={axes} mode="population" locale={locale} disciplineWeights={sport.dimensionWeights} disciplineLabel={pick(sport.name, locale)} />
           </div>
+          <OutdatedNote results={data.results} />
         </Panel>
       </div>
 
@@ -210,7 +212,7 @@ export function SportScreen() {
               results={data.results}
               context={context}
               reminders={reminders}
-              reason={additionReason(sport.id, test.slug)}
+              reason={pick(additionReason(sport.id, test.slug), locale)}
             />
           ))}
         </div>

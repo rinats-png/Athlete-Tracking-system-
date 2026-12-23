@@ -1,3 +1,4 @@
+import { OutdatedNote } from '@/features/shared/OutdatedNote'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
@@ -109,6 +110,7 @@ export function PerformanceScreen() {
             </div>
           </div>
           <p className="px-4 pb-3 text-center text-[12px] text-ink-muted">{t('performance.radar.note')}</p>
+          <OutdatedNote results={data.results} />
         </Panel>
 
         <Panel className="lg:col-span-2" data-testid="perf-dimensions">

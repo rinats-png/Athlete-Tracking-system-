@@ -4,6 +4,7 @@ import { overdueDecisions } from '@/domain/cockpit'
 import { assessQuality } from '@/domain/dataQuality'
 import { completeness, localDay, toDay } from '@/domain/diary'
 import { recommendations, type Recommendation } from '@/domain/insights'
+import { busyDays } from '@/domain/diary'
 import { loadSpike, loadSummary } from '@/domain/load'
 import { DURABILITY_RULES } from '@/domain/durability'
 import { RACE_SIM_RULES } from '@/domain/raceSim'
@@ -95,6 +96,8 @@ export interface InsightContext {
   profile: { sex: string | null; birthDate: string | null }
   diary: StoredDiaryEntry[]
   workouts: StoredWorkout[]
+  /** Importierte Aktivitäten: ein Tag damit und ohne Einheit ist kein Ruhetag. */
+  activities?: readonly { day: string }[]
   decisions: StoredDecision[]
   observations: StoredObservation[]
   meals: StoredMeal[]
@@ -334,23 +337,27 @@ const performanceRegression: InsightRule = {
 
 const loadSpikeReview: InsightRule = {
   id: 'load_spike_review',
-  version: '1.0.0',
+  version: '1.1.0',
   category: 'load',
   severity: 'review',
   cooldownDays: 7,
   requires: 'loadMonitoring',
   evaluate: (ctx) => {
-    const summary = loadSummary(ctx.diary, ctx.today)
+    const summary = loadSummary(ctx.diary, ctx.today, busyDays(ctx.activities, ctx.workouts))
     const spike = loadSpike(summary)
     if (!spike.spike) return []
     const week = summary.weeks[summary.weeks.length - 1]
+    // Dieselbe Grundlage wie der Prozentwert.
+    const load = summary.week ?? summary.knownWeek
+    // i18next wählt damit die «mindestens»-Fassung der Texte.
+    const bound: Record<string, string> = spike.atLeast ? { context: 'atLeast' } : {}
     return [
       {
         subject: week.end,
-        values: { load: week.load, typical: summary.typicalWeek ?? 0, pct: spike.pct ?? 0 },
-        evidence: [{ kind: 'metric', key: 'load_7d', value: week.load, day: ctx.today }],
+        values: { load, typical: Math.round(summary.typicalWeek ?? 0), pct: spike.pct ?? 0, ...bound },
+        evidence: [{ kind: 'metric', key: 'load_7d', value: load, day: ctx.today }],
         whyNow: 'week_above_own_level',
-        confidence: Math.min(1, week.daysWithEntry / 7),
+        confidence: 1,
         link: { kind: 'route', target: '/belastung' },
       },
     ]
@@ -364,20 +371,20 @@ const loadSpikeReview: InsightRule = {
  */
 const loadPlusRecovery: InsightRule = {
   id: 'load_plus_recovery',
-  version: '1.0.0',
+  version: '1.1.0',
   category: 'load',
   severity: 'review',
   cooldownDays: 7,
   requires: 'loadMonitoring',
   evaluate: (ctx) => {
-    const spike = loadSpike(loadSummary(ctx.diary, ctx.today))
+    const spike = loadSpike(loadSummary(ctx.diary, ctx.today, busyDays(ctx.activities, ctx.workouts)))
     if (!spike.spike) return []
-    const context = readinessContext(ctx.diary, ctx.observations, ctx.today)
+    const context = readinessContext(ctx.diary, ctx.observations, ctx.today, busyDays(ctx.activities, ctx.workouts))
     if (context.markers < 2) return []
     return [
       {
         subject: ctx.today.slice(0, 7),
-        values: { pct: spike.pct ?? 0, markers: context.markers },
+        values: { pct: spike.pct ?? 0, markers: context.markers, ...(spike.atLeast ? { context: 'atLeast' } : {}) },
         evidence: context.components.filter((c) => c.marker).map((c) => ({ kind: 'metric' as const, key: c.key, value: c.current ?? undefined, day: c.currentDay ?? undefined })),
         whyNow: 'load_and_markers',
         confidence: Math.min(1, context.assessed / 5),

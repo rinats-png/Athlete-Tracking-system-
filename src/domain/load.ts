@@ -1,5 +1,6 @@
 import type { StoredDiaryEntry } from '@/lib/store/localStore'
-import { dayLoad, localDay, toDay } from '@/domain/diary'
+import { closedEnd, dayLoad, knownDayLoad, loadDiary, localDay, toDay, weekLoad } from '@/domain/diary'
+import { monotonyFrom } from '@/domain/monotony'
 import { buildMetric, type DerivedMetric } from '@/domain/metricContract'
 
 /**
@@ -45,8 +46,14 @@ export interface LoadSummary {
   weeks: WeekLoad[]
   /** Diese Woche gegen die Woche davor, in Prozent. */
   weeklyChangePct: DerivedMetric<number>
-  /** Mittlere Wochenlast der vier Wochen vor dieser. */
+  /** Die Woche bis zum letzten abgeschlossenen Tag, nur wenn ganz bekannt. */
+  week: number | null
+  /** Mittlere Wochenlast der ganz bekannten unter den vier Wochen davor. */
   typicalWeek: number | null
+  /** Summe der eingetragenen Einheiten der laufenden Woche: Untergrenze der Wochenlast (Last ist nie negativ). */
+  knownWeek: number
+  /** Alle vier Vorwochen sind vollständig bekannt. */
+  beforeComplete: boolean
   /** Foster: Mittel der Tageslasten / Standardabweichung, über die laufende Woche. */
   monotony: DerivedMetric<number>
   /** Foster: Wochenlast × Monotonie. */
@@ -66,7 +73,7 @@ function sumWindow(byDay: Map<string, StoredDiaryEntry>, end: string, days: numb
   return { load, daysWithEntry }
 }
 
-export function loadSummary(diary: StoredDiaryEntry[], today: string = localDay()): LoadSummary {
+export function loadSummary(diary: StoredDiaryEntry[], today: string = localDay(), busy?: ReadonlySet<string>): LoadSummary {
   const byDay = new Map(diary.map((e) => [e.day, e]))
   const period = (days: number) => ({ from: shift(today, -(days - 1)), to: today })
 
@@ -85,51 +92,59 @@ export function loadSummary(diary: StoredDiaryEntry[], today: string = localDay(
     weeks.push({ end, ...w })
   }
 
-  const thisWeek = weeks[11]
-  const prevWeek = weeks[10]
-  const changeValue = prevWeek.load > 0 && prevWeek.daysWithEntry >= 3 ? ((thisWeek.load - prevWeek.load) / prevWeek.load) * 100 : null
+  // Vergleiche nur zwischen ganz bekannten Wochen, bis zum letzten abgeschlossenen Tag.
+  // Summen oben lesen das ganze Tagebuch, Vergleiche nur die belastbaren Einträge.
+  const trusted = loadDiary(diary, busy)
+  const trustedByDay = new Map(trusted.map((e) => [e.day, e]))
+  const end = closedEnd(trusted, today)
+  const week = weekLoad(trusted, end)
+  const before = [1, 2, 3, 4].map((k) => weekLoad(trusted, shift(end, -7 * k)))
+  const changeValue = week != null && before[0] != null && before[0] > 0 ? ((week - before[0]) / before[0]) * 100 : null
   const weeklyChangePct = buildMetric(
     { key: 'load_weekly_change_pct', algorithm: LOAD_ALGORITHM, algorithmVersion: LOAD_VERSION, unit: '%', minSample: 3, targetSample: 6 },
     {
       value: changeValue == null ? null : Math.round(changeValue * 10) / 10,
-      sampleSize: Math.min(thisWeek.daysWithEntry, prevWeek.daysWithEntry),
-      period: { from: shift(today, -13), to: today },
+      sampleSize: changeValue == null ? 0 : 7,
+      period: { from: shift(end, -13), to: end },
       warnings: ['self_report'],
     },
   )
 
-  const previousFour = weeks.slice(7, 11).filter((w) => w.daysWithEntry >= 3)
-  const typicalWeek = previousFour.length >= 2 ? previousFour.reduce((s, w) => s + w.load, 0) / previousFour.length : null
+  const previousFour = before.flatMap((w) => (w == null ? [] : [w]))
+  const typicalWeek = previousFour.length >= 2 ? previousFour.reduce((a, b) => a + b, 0) / previousFour.length : null
 
-  // Monotonie nach Foster: Tageslasten der laufenden Woche, Ruhetage mit 0 —
-  // aber nur Tage, an denen es einen Eintrag gibt. Ein Tag ohne Eintrag ist
-  // «nicht erfasst», nicht «Ruhetag» (§89).
+  // Monotonie nach Foster: die sieben Tageslasten der Woche, Ruhetage mit 0.
+  // Fehlt ein Tag, gibt es keinen Wert.
   const dayLoads: number[] = []
   for (let i = 0; i < 7; i++) {
-    const e = byDay.get(shift(today, -i))
-    if (e) dayLoads.push(dayLoad(e))
+    const known = knownDayLoad(trustedByDay.get(shift(end, -i)))
+    if (known != null) dayLoads.push(known)
   }
   let monotonyValue: number | null = null
-  if (dayLoads.length >= 5) {
-    const mean = dayLoads.reduce((s, x) => s + x, 0) / dayLoads.length
-    const sd = Math.sqrt(dayLoads.reduce((s, x) => s + (x - mean) ** 2, 0) / dayLoads.length)
-    monotonyValue = sd > 0 ? Math.round((mean / sd) * 100) / 100 : null
+  if (dayLoads.length === 7) {
+    const mean = dayLoads.reduce((s, x) => s + x, 0) / 7
+    const sd = Math.sqrt(dayLoads.reduce((s, x) => s + (x - mean) ** 2, 0) / 7)
+    const value = monotonyFrom(mean, sd)
+    monotonyValue = value == null ? null : Math.round(value * 100) / 100
   }
-  const monoSpec = { algorithm: 'foster_monotony', algorithmVersion: '1.0.0', minSample: 5, targetSample: 7 }
+  const monoSpec = { algorithm: 'foster_monotony', algorithmVersion: '1.0.0', minSample: 7, targetSample: 7 }
   const monotony = buildMetric(
     { ...monoSpec, key: 'load_monotony', unit: '' },
-    { value: monotonyValue, sampleSize: dayLoads.length, period: period(7), warnings: ['self_report'] },
+    { value: monotonyValue, sampleSize: dayLoads.length, period: { from: shift(end, -6), to: end }, warnings: ['self_report'] },
   )
+  // Sieben bekannte Tage ohne Wert heisst: fast gleiche Last, nicht fehlende Angabe.
+  if (monotony.value == null && dayLoads.length === 7) monotony.warnings = monotony.warnings.filter((w) => w !== 'missing_input')
   const strain = buildMetric(
     { ...monoSpec, key: 'load_strain', unit: 'AU' },
     {
-      value: monotonyValue == null ? null : Math.round(thisWeek.load * monotonyValue),
+      value: monotonyValue == null || week == null ? null : Math.round(week * monotonyValue),
       sampleSize: dayLoads.length,
-      period: period(7),
+      period: { from: shift(end, -6), to: end },
       warnings: ['self_report'],
     },
   )
 
+  if (strain.value == null && dayLoads.length === 7 && week != null) strain.warnings = strain.warnings.filter((w) => w !== 'missing_input')
   return {
     today,
     load7: sum(7, 3),
@@ -137,7 +152,11 @@ export function loadSummary(diary: StoredDiaryEntry[], today: string = localDay(
     load90: sum(90, 30),
     weeks,
     weeklyChangePct,
-    typicalWeek: typicalWeek == null ? null : Math.round(typicalWeek),
+    // Ungerundet, damit die Schwelle nicht an der Rundung kippt; gerundet wird bei der Anzeige.
+    week,
+    typicalWeek,
+    knownWeek: sumWindow(byDay, end, 7).load,
+    beforeComplete: previousFour.length === 4,
     monotony,
     strain,
   }
@@ -150,9 +169,16 @@ export function loadSummary(diary: StoredDiaryEntry[], today: string = localDay(
  */
 export const LOAD_SPIKE_PCT = 30
 
-export function loadSpike(summary: LoadSummary): { spike: boolean; pct: number | null } {
-  const week = summary.weeks[summary.weeks.length - 1]
-  if (summary.typicalWeek == null || summary.typicalWeek <= 0 || week.daysWithEntry < 3) return { spike: false, pct: null }
-  const pct = ((week.load - summary.typicalWeek) / summary.typicalWeek) * 100
-  return { spike: pct > LOAD_SPIKE_PCT, pct: Math.round(pct) }
+export function loadSpike(summary: LoadSummary): { spike: boolean; pct: number | null; atLeast: boolean } {
+  const none = { spike: false, pct: null, atLeast: false }
+  const typical = summary.typicalWeek
+  if (typical == null || typical <= 0) return none
+  if (summary.week != null) {
+    const pct = ((summary.week - typical) / typical) * 100
+    return { spike: pct > LOAD_SPIKE_PCT, pct: Math.round(pct), atLeast: false }
+  }
+  // Lücken in der laufenden Woche: sicher ist der Sprung nur, wenn die eingetragenen
+  // Tage allein schon darüber liegen und der Bezug vollständig ist. Nie eine Entwarnung.
+  const pct = ((summary.knownWeek - typical) / typical) * 100
+  return summary.beforeComplete && pct > LOAD_SPIKE_PCT ? { spike: true, pct: Math.floor(pct), atLeast: true } : none
 }
