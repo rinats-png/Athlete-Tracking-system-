@@ -88,3 +88,38 @@ for (const { was, alt, neu, zurueck, lies } of FAELLE) {
     }
   })
 }
+
+/**
+ * Die Gegenseite: Gefragt wird nur, was WIRKLICH unterwegs war. Was der Lauf erst noch senden wollte, als er
+ * abbrach oder von vorn begann, kann niemand drüben gesehen und zurückgestellt haben.
+ */
+for (const { was, stoere } of [
+  { was: 'das Dokument wurde abgelehnt, die Einträge gingen nicht hinaus', stoere: 'zugleich' },
+  { was: 'die Verbindung riss beim Dokument, die Einträge gingen nicht hinaus', stoere: 'offline' },
+] as const) {
+  test(`${was}; drüben ändert jemand ein anderes Feld desselben Tages: beides gilt, ohne Frage`, async () => {
+    const { a, b } = await paar({ diary: [tag({ steps: 9000 })], notes: 'alt' })
+    a.edit('athlete-1', () => ({ diary: [tag({ steps: 9000, weightKg: 80 })], profile: { ...ich(a).profile, heightCm: 180 } }))
+    const drueben = async () => {
+      b.edit('athlete-1', () => ({ diary: [tag({ steps: 9500 })], ...(stoere === 'zugleich' ? { notes: 'neu' } : {}) }))
+      await b.sync()
+    }
+    let einmal = true
+    if (stoere === 'zugleich') {
+      a.vor = async (method, url) => {
+        if (!einmal || method === 'GET' || !url.includes('athlete_documents')) return
+        einmal = false
+        await drueben()
+      }
+    } else a.plan = (_n, method) => (method === 'GET' ? undefined : 'offline')
+    await a.sync()
+    a.vor = null
+    a.plan = null
+    if (stoere === 'offline') await drueben()
+    for (const d of [a, b, a]) await d.sync()
+    for (const d of [a, b]) {
+      expect(d.conflicts).toEqual([])
+      expect([ich(d).diary[0].steps, ich(d).diary[0].weightKg, ich(d).profile.heightCm, ich(d).notes]).toEqual([9500, 80, 180, stoere === 'zugleich' ? 'neu' : 'alt'])
+    }
+  })
+}
