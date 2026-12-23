@@ -778,10 +778,20 @@ Trainer «Heute» gleichzeitig mit dem Startpaket an: Englisch 3,65 → 3,23 s, 
 - Französisch (und die übrigen Fremdsprachen): vor dem ersten Bild sind rund 635 KB
   nötig, das sind bei 1,6 Mbit allein 3,2 s. Weg nur über ein kleineres Startpaket oder
   darüber, die Kataloginhalte nach dem ersten Bild nachzutragen (Namen kurz englisch).
-- Trainer: wartet auf das 116-KB-Zusatzwörterbuch. Weg: die rund 90 Schlüssel von «Heute»
-  ins Hauptwörterbuch (6 KiB) und das React-Aufdecken von 0,3 s vermeiden.
-- Startpaket hat rund 12 KiB Luft. Vorschlag: `referenceBase/*.generated.ts` (rund 175 KiB)
-  nachladen, braucht eine asynchrone Bewertung; `demoSeed.ts` (10 KiB) erst im Demo-Modus,
-  braucht einen asynchronen Demo-Start. Beides ist nicht umgesetzt.
-
+- Vorschlag für mehr Luft im Startpaket, nicht umgesetzt: `referenceBase/*.generated.ts`
+  und `staende` (rund 175 KiB) nachladen. Aufwand etwa ein bis zwei Arbeitstage:
+  `references.ts`, `referencesBase.ts`, `referencesArchive.ts` und alle Bewertungsstellen
+  müssen mit «noch nicht geladen» umgehen, ohne eine Bewertung falsch zu zeigen.
+  Erst nach dem Referenzen-Zweig.
+- `theme-init.js` blockiert bei Hänger den Start (Frage zur Sicherheitskopfzeile liegt beim Betreiber).
 - **Umfangssprung (Schutzregel) warnt falsch, seit cc43f39c in der Integration:** Fehlen Wochen, zählt `volumeJump` in `runMetrics.ts` sie als 0; laut Gegenprüfung 42 bis 43 % Fehlwarnungen ohne echten Sprung (`cloud/s-register-pruefung-2`, Teil M). Behebung bei der Sitzung Korrekturen, Übernahme mit dem Formelpaket. Nicht ausgeliefert.
+
+## Folgebesuch mit Service Worker (23.12.)
+
+Gemessen wie in `docs/sprint/REGRESSION-2212.md` (CPU 4x, 150 ms, neue Seite im selben
+Kontext), hier Median aus 7 bis 15: Trainer vor der Aufteilung 750, 27db9475 792,
+jetzt 709 ms. Athlet (Demo) vorher 685 und 746, jetzt 725 und 769 ms; mit eigenem
+Bestand vorher 578 bis 699, jetzt 574 ms. Ursache beim Trainer: Die Teile kommen in
+Millisekunden aus dem Vorrat, der Platzhalter wurde aber erst rund 0,3 s später
+aufgedeckt. «Heute» wird jetzt vor dem ersten Bild geholt. Die Werte der Regression
+für Athleten (643 → 810) liessen sich so nicht nachstellen.
