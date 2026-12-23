@@ -21,13 +21,24 @@
       "pull_up_max_reps": "Procedimiento distinto: en la fuente se hicieron las dominadas en una viga, no en una barra.",
       "vertical_jump_reach": "Procedimiento no del todo conocido: la fuente no indica el número de intentos, la valoración ni el impulso de brazos.",
       "shuttle_5x5m": "Procedimiento no del todo conocido: la fuente no indica el cronometraje ni la salida.",
-      "seated_med_ball_throw": "Procedimiento no del todo conocido: la fuente no indica la posición de las piernas ni el punto de medición."
+      "seated_med_ball_throw": "Procedimiento no del todo conocido: la fuente no indica la posición de las piernas ni el punto de medición.",
+      "cooper_12min": "Procedimiento no del todo conocido: la fuente apenas describe el desarrollo y el lugar de la carrera.",
+      "standing_broad_jump": "Procedimiento no del todo conocido: la fuente no indica el punto de medición de la caída.",
+      "shuttle_5_10_5": "Procedimiento no del todo conocido: la fuente no indica la altura, la posición ni la activación de la fotocélula.",
+      "row_2000m_time": "Procedimiento no del todo conocido: la fuente no indica el ajuste del regulador ni el número de intentos.",
+      "row_2000m_power": "Procedimiento no del todo conocido: la fuente no indica el ajuste del regulador ni la fatiga previa.",
+      "wingate_30s": "Procedimiento no del todo conocido: la fuente no indica la salida ni la posición en el sillín.",
+      "inverted_row_max_reps": "Procedimiento no del todo conocido: la fuente no indica el ritmo ni la regla de parada.",
+      "bench_press_1rm": "Procedimiento no del todo conocido: la fuente no indica si la barra debía tocar el pecho y los brazos quedar extendidos.",
+      "taaa_test": "Procedimiento no del todo conocido: la fuente no indica si cuenta una patada en la señal final."
     },
     "class": {
       "modelled": "Referencia modelada: la fuente calculó estos valores con un modelo estadístico, no los contó directamente en las personas medidas. No son una norma.",
       "simulated": "Referencia modelada: la fuente simuló valores individuales a partir de las medias y dispersiones de otros estudios y ajustó un modelo a ellos. No son una norma."
     },
-    "attempts": "Número de intentos distinto: {{source}} en la fuente, {{app}} en la app. De media, más intentos mejoran ligeramente el mejor valor."
+    "attempts": "Número de intentos distinto: {{source}} en la fuente, {{app}} en la app. De media, más intentos mejoran ligeramente el mejor valor.",
+    "deviationAssumed": "KYDON supone que, por lo demás, el procedimiento coincide con el de la app.",
+    "levelAssigned": "Nivel: la fuente no usa los niveles de la app. KYDON asignó su grupo a «{{levels}}»."
   },
   "observation": {
     "title": "Observaciones",

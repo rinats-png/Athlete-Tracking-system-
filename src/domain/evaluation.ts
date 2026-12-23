@@ -291,7 +291,7 @@ function comparisonEvaluation<K extends ComparisonKind>(kind: K, testSlug: strin
   const shown = c.shown!
   const { range, quarters } = shownRank(c)
   const limits: EvaluationLimit[] = []
-  if (entry.orientationOnly && !entry.fieldRanking) limits.push('protocol_differs')
+  if (entry.orientationOnly && !entry.fieldRanking && entry.method !== 'mean') limits.push('protocol_differs')
   if (entry.fieldRanking) limits.push('competition_field')
   if (shown.tier === 'orientation') limits.push('small_sample')
   // Unter 50 Personen steht nicht einmal der Abstand da; das sagt schon `small_sample`.

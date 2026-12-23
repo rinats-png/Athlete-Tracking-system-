@@ -21,13 +21,24 @@
       "pull_up_max_reps": "Protocole différent : dans la source, les tractions se faisaient à une poutre, pas à une barre.",
       "vertical_jump_reach": "Protocole incomplètement connu : la source n’indique ni le nombre d’essais, ni le calcul du résultat, ni l’élan des bras.",
       "shuttle_5x5m": "Protocole incomplètement connu : la source n’indique ni le chronométrage ni le départ.",
-      "seated_med_ball_throw": "Protocole incomplètement connu : la source n’indique ni la position des jambes ni le point de mesure."
+      "seated_med_ball_throw": "Protocole incomplètement connu : la source n’indique ni la position des jambes ni le point de mesure.",
+      "cooper_12min": "Protocole incomplètement connu : la source décrit à peine le déroulement et le lieu de la course.",
+      "standing_broad_jump": "Protocole incomplètement connu : la source n’indique pas le point de mesure à la réception.",
+      "shuttle_5_10_5": "Protocole incomplètement connu : la source n’indique ni la hauteur, ni l’emplacement, ni le déclenchement de la cellule.",
+      "row_2000m_time": "Protocole incomplètement connu : la source n’indique ni le réglage du volet ni le nombre d’essais.",
+      "row_2000m_power": "Protocole incomplètement connu : la source n’indique ni le réglage du volet ni la fatigue préalable.",
+      "wingate_30s": "Protocole incomplètement connu : la source n’indique ni le départ ni la position assise.",
+      "inverted_row_max_reps": "Protocole incomplètement connu : la source n’indique ni le rythme ni la règle d’arrêt.",
+      "bench_press_1rm": "Protocole incomplètement connu : la source n’indique pas si la barre devait toucher la poitrine et les bras être tendus.",
+      "taaa_test": "Protocole incomplètement connu : la source n’indique pas si un coup de pied au signal final compte."
     },
     "class": {
       "modelled": "Référence modélisée : la source a calculé ces valeurs avec un modèle statistique, sans les compter directement sur les personnes mesurées. Ce n’est pas une norme.",
       "simulated": "Référence modélisée : la source a simulé des valeurs individuelles à partir des moyennes et dispersions d’autres études, puis en a tiré un modèle. Ce n’est pas une norme."
     },
-    "attempts": "Nombre d’essais différent : {{source}} dans la source, {{app}} dans l’app. En moyenne, plus d’essais améliorent légèrement la meilleure valeur."
+    "attempts": "Nombre d’essais différent : {{source}} dans la source, {{app}} dans l’app. En moyenne, plus d’essais améliorent légèrement la meilleure valeur.",
+    "deviationAssumed": "KYDON suppose que le protocole correspond pour le reste à celui de l’app.",
+    "levelAssigned": "Niveau : la source n’utilise pas les niveaux de l’app. KYDON a classé son groupe dans « {{levels}} »."
   },
   "observation": {
     "title": "Observations",

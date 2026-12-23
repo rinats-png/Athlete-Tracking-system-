@@ -86,7 +86,7 @@ export const BINDUNG: Record<string, Bindung> = {
   // Aandstad 2021: Balken statt Stange, Musterung mit Übergewicht Fitterer; nur Obergriff.
   klimmzug_norwegen: 'orientierung',
   // Kjær et al. 2016: Gruppen unter 120 Personen, deshalb der Mittelwert statt der Quartile.
-  reichhoehe_norwegen: 'mittelwert',
+  reichhoehe_norwegen: 'mittel_orientierung',
   liege40_gestreckt: 'mittelwert',
   liege40_knie: 'mittelwert',
   // Li et al. 2023 und Yin et al. 2025: Schul- und Hochschultest in China. In zwei Dateien desselben Tests sind die
@@ -94,8 +94,8 @@ export const BINDUNG: Record<string, Bindung> = {
   lauf1000_schueler: 'datenzweifel',
   lauf1000_studenten: 'datenzweifel',
   // Podstawski et al. 2022 (Zeit) und Suszter et al. 2026 (Leistung): zwei Gruppen, nie gemischt.
-  rudern_ungarn: 'mittelwert',
-  rudern_regatta: 'mittelwert',
+  rudern_ungarn: 'mittel_orientierung',
+  rudern_regatta: 'mittel_orientierung',
   // Jiménez-Reyes et al. 2018: 2 s Haltezeit, optisch; nur Mittelwert und Streuung.
   sj2_handball: 'mittelwert',
   sj2_fussball: 'mittelwert',
@@ -128,15 +128,15 @@ export const BINDUNG: Record<string, Bindung> = {
   // Taati et al. 2022: 33 Personen, Handzeit; Median selbst gerechnet.
   ttest_taekwondo: 'orientierung',
   // Wąsacz et al. 2026: 44 Personen, nur Mittelwert und Streuung.
-  bjj_sprung: 'mittelwert',
-  bjj_bank: 'mittelwert',
+  bjj_sprung: 'mittel_orientierung',
+  bjj_bank: 'mittel_orientierung',
   bjj_judogi: 'gesperrt', // vorher 'mittelwert'; die Quelle zählt anders
   // Weakley et al. 2026, Autorenmanuskript: Modellwerte je Position, nie eine Stufe.
   bronco_super_rugby: 'orientierung',
   // Allisse et al. 2025: Mittelwert und Streuung je Lebensjahr; Startstellung und Zeitmessung nicht genannt.
-  shuttle55_quebec: 'mittelwert',
+  shuttle55_quebec: 'mittel_orientierung',
   // NCHS Data Brief 139, gemeinfrei: nur Mittelwert, die Quelle nennt den Standardfehler statt der Streuung.
-  klimmzugband_usa: 'mittelwert',
+  klimmzugband_usa: 'mittel_orientierung',
   // Piper et al. 2021: Studenten einer Hochschule in einem Kraftkurs, je Klasse des Körpergewichts.
   // Ausgeblendet am 23.12.2026: Die App legt nicht fest, wie man sich an das Gewicht herantastet (docs/offen.md).
   bank10rm_studenten: 'gesperrt', // vorher 'orientierung'
@@ -149,7 +149,7 @@ export const BINDUNG: Record<string, Bindung> = {
   sprung105_freizeit: 'gesperrt', // vorher 'mittelwert'
   sprung105_drei_durchgaenge: 'mittelwert',
   // Taati et al. 2022: 39 Personen, Mittel je Intervall selbst gerechnet.
-  taaa_taekwondo: 'mittelwert',
+  taaa_taekwondo: 'mittel_orientierung',
   // Lee et al. 2025: Strecke auf der Bahn, nicht die der Uhr. Nikolakaros et al. 2017: Strecken unter 1200 m fehlen.
   cooper_korea: 'mittelwert',
   cooper_finnland: 'orientierung',
@@ -157,7 +157,7 @@ export const BINDUNG: Record<string, Bindung> = {
   cooper_finnland_anteile: 'orientierung',
   lauf24_singapur: 'orientierung',
   // Lazić et al. 2021: 84 Personen, nur Mittelwert und Streuung.
-  shuttle5105_volleyball: 'mittelwert',
+  shuttle5105_volleyball: 'mittel_orientierung',
   // Talaber et al. 2022: eine einzige Einheit, Alter nicht genannt.
   klimmzug1rm_polizei: 'mittelwert',
   // Schwesig et al. 2019: Laufband, 4 mmol/l, dritte und vierte Liga.

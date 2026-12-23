@@ -25,6 +25,31 @@ Seit Commit 34b93e03 ohne Vergleich. Die Entscheidung der Koordination steht noc
 
 Zusammen 21 Vergleiche. Sieben Tests verlieren damit ihren einzigen Fremdvergleich; nutzbar sind 21 statt 28 Tests. Wird nur der 2,4-km-Lauf zurückgezogen, bleiben 27.
 
+### Regelvorschlag der Koordination, je Gruppe geprüft
+
+Vorgeschlagen ist die Rückkehr nur für Erwachsene, nur als Orientierung, und nur wenn die Quelle Mittel und Streuung des Alters nennt und unsere Grenzen innerhalb von Mittel ± 2 SD liegen. Wissenschaft 1 entscheidet, noch gilt nichts davon.
+
+| Gruppe | Alter in der Quelle | Mittel ± 2 SD | Unsere Grenzen | Erfüllt |
+|---|---|---|---|---|
+| `lauf24_singapur` | 20,7 ± 1,8 | 17,1–24,3 | 18–24 | **ja** |
+| `fv_ergometer_marathon` | 40,0 ± 8,9 | 22,2–57,8 | 22–58 | nein, knapp; mit 23–57 ja |
+| `fv_ergometer_fussball` | 22,6 ± 3,9 | 14,8–30,4 | 18–35 | nein; mit 18–30 ja |
+| `bronco_super_rugby` | je Position 22,2 bis 25,3, SD 3,0 bis 5,7 | je Position verschieden | 18–35 | nein; die Grenze müsste je Position stehen |
+| `laktat4_fussball` | über 18,0; 24,7 ± 4,4 | 15,9–33,5 | bis 35 | nein; mit 18–33 ja |
+| `sprung105_drei_durchgaenge`, Männer | ab 18; 37,2 ± 10,5 | 16,2–58,2 | 18–60 | nein; mit 18–58 ja |
+| `sprung105_drei_durchgaenge`, Frauen | ab 18; 36,8 ± 8,3 | 20,2–53,4 | 18–60 | nein; mit 21–53 ja |
+| `rudern_regatta`, Männer ab 19 | über 18; 21,5 ± 5,0 | 11,5–31,5 | 19–39 | nein; mit 19–31 ja |
+| `sj2_fussball`, `sj2_handball` | 23,5 ± 5,2 (16–34), nicht je Sportart | 13,1–33,9 | 16–34 | nein; Jugendliche dabei, Alter der Sportart unbekannt |
+| `klimmzug1rm_polizei` | kein Alter | – | 21–50 | nein |
+| `laktat_dmax_kader` | 15,8 ± 1,4 und 15,2 ± 1,1 | 13,0–18,6 und 13,0–17,4 | ab 13 | nein, Jugendliche |
+| `wingate_fussball_erw` | «22–39 years old» | – | 22–39 | **Regel nicht nötig, siehe unten** |
+| FMS Frauen, Iran (10.1038/s41598-024-64518-2) | 22,2 ± 3,4 | 15,5–29,0 | ab 18, offen | nein; mit 18–28 ja |
+| FMS Frauen, Polen (10.3390/ijerph18168872) | 21,7 ± 1,6 | 18,6–24,9 | ab 18, offen | nein; mit 19–24 ja |
+
+Engere Grenzen sind hier nur ausgerechnet, nicht eingebaut. Die FMS-Werte für Frauen sind seit cfd6e5bc entfernt und zählen nicht zu den 21 Vergleichen.
+
+**Berichtigung `wingate_fussball_erw`:** Die Obergrenze 39 ist nicht von KYDON gesetzt. Zusammenfassung und Schlussfolgerung der Quelle nennen «a single adult age group (22–39 years old)», nur die Tabelle schreibt «≥ 22». Unsere erste Lesung hatte das übersehen. Die Gruppe gehört damit nicht unter A. Sie bleibt gesperrt, bis jemand anderes die Stelle gegengelesen hat.
+
 ## B. Aus Angaben der Quelle abgeleitet, noch sichtbar
 
 | Test | Gruppe | Quelle | Die Quelle nennt | KYDON hat daraus gelesen | Vergleiche, die wegfielen |
@@ -51,7 +76,7 @@ Zusammen 21 Vergleiche. Sieben Tests verlieren damit ihren einzigen Fremdverglei
 
 ## D. Ablauf oder Ort: Die Quelle schweigt, der Vergleich ist sichtbar
 
-Hier ist nichts als Tatsache behauptet: Die Lücke steht im Hinweis am Vergleich.
+Entscheidung der Koordination vom 23.12.2026: Die Vergleiche bleiben, nur als Orientierung. Am Vergleich steht sichtbar, was die Quelle nicht nennt und dass KYDON den gleichen Ablauf annimmt (`src/domain/protocolDeviation.ts`).
 
 | Test | Gruppe | Nicht genannt | Vergleiche |
 |---|---|---|---|
@@ -76,7 +101,7 @@ Das steht jeweils im Hinweis am Vergleich, sperrt ihn aber nicht.
 
 ## E. Leistungsniveau: Zuordnung von KYDON
 
-Die Stufen der App («Wettkampf», «Elite» …) nennt keine Quelle. KYDON ordnet ihre Beschreibung einer oder mehreren Stufen zu.
+Die Stufen der App («Wettkampf», «Elite» …) nennt keine Quelle. KYDON ordnet ihre Beschreibung einer oder mehreren Stufen zu. Auch diese Vergleiche bleiben nur als Orientierung, mit einem sichtbaren Satz zur Zuordnung.
 
 | Test | Gruppe | Die Quelle nennt | Stufen in der App | Vergleiche |
 |---|---|---|---|---|

@@ -117,7 +117,7 @@ const KLIMMZUG_NAME: ArchivedReference[] = frueherAngebunden(['klimmzug_norwegen
 
 /** Seither nur mit bestätigter Halle (`lineRule` 3) oder ganz ohne Vergleich, weil die Quelle anders zählt. */
 const BEDINGUNG: ArchivedReference[] = [
-  ...frueherAngebunden(['shuttle55_quebec']).map((entry) => ({ ...entry, requires: { ...entry.requires, values: { lineRule: 1 } } })),
+  ...frueherAngebunden(['shuttle55_quebec'], 'mittelwert').map((entry) => ({ ...entry, requires: { ...entry.requires, values: { lineRule: 1 } } })),
   ...frueherAngebunden(['bjj_judogi'], 'mittelwert'),
 ].map((entry) => ({ from: '2026-12-22T23:30', until: '2026-12-23T13:30', entry }))
 
@@ -140,9 +140,17 @@ const ALTER_OFFEN: ArchivedReference[] = [
   ...frueherAngebunden(['lauf24_singapur', 'sprung105_drei_durchgaenge']).map((entry) => ({ from: '2026-12-23T15:30', entry })),
   ...[
     ...frueherAngebunden(['fv_ergometer_marathon', 'fv_ergometer_fussball', 'laktat_dmax_kader', 'laktat4_fussball', 'klimmzug1rm_polizei', 'bronco_super_rugby', 'sj2_fussball', 'sj2_handball']),
-    ...frueherAngebunden(['rudern_regatta']).filter((entry) => entry.ageMin === 19),
+    ...frueherAngebunden(['rudern_regatta'], 'mittelwert').filter((entry) => entry.ageMin === 19),
   ].map((entry) => ({ from: '2026-12-22T23:30', entry })),
 ].map((x) => ({ ...x, until: '2026-12-23T16:30' }))
+
+/** Seither ausdrücklich nur zur Orientierung, weil KYDON den Ablauf oder das Leistungsniveau gesetzt hat; vorher als Abstand zum Mittel. */
+const GESETZT: ArchivedReference[] = [
+  ...frueherAngebunden(['reichhoehe_norwegen', 'rudern_ungarn', 'bjj_sprung', 'bjj_bank', 'klimmzugband_usa'], 'mittelwert').map((entry) => ({ from: '2026-12-22T23:30', entry })),
+  ...frueherAngebunden(['rudern_regatta'], 'mittelwert').filter((entry) => entry.ageMin !== 19).map((entry) => ({ from: '2026-12-22T23:30', entry })),
+  ...frueherAngebunden(['shuttle55_quebec'], 'mittelwert').map((entry) => ({ from: '2026-12-23T13:30', entry })),
+  ...frueherAngebunden(['shuttle5105_volleyball', 'taaa_taekwondo'], 'mittelwert').map((entry) => ({ from: '2026-12-23T15:30', entry })),
+].map((x) => ({ ...x, until: '2026-12-23T17:30' }))
 
 /**
  * Frühere Fassungen von Referenzregeln, damit eine gespeicherte Einordnung mit
@@ -167,6 +175,7 @@ export const ARCHIVED_REFERENCES: ArchivedReference[] = [
   ...HINWEISE,
   ...ALTER_OFFEN,
   ...COOPER_BMI,
+  ...GESETZT,
   ...DODDS_FRUEHER.map(ohneHaltung),
   ...DODDS_FRUEHER.map((entry): ArchivedReference => ({ from: GRIFFKRAFT_HALTUNG, until: GRIFFKRAFT_BIS, entry })),
   ...frueherAngebunden(['international_bevoelkerung']).flatMap(tomkinson),

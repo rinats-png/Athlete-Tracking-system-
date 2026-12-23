@@ -5,7 +5,7 @@ import { TEST_CATALOG } from '../src/data/testCatalog'
 import { REFERENCES } from '../src/data/references'
 import type { ReferenceEntry } from '../src/data/referenceModel'
 import { COMPARISON_LIMITS, comparisonKindsOf, comparisonLimitKey, evaluateResult, evaluationGapKey, kindOfEntry, rankInterval, type ComparisonEvaluation, type EvaluationOptions } from '../src/domain/evaluation'
-import { PROTOCOL_DEVIATIONS, protocolDeviationKey } from '../src/domain/protocolDeviation'
+import { PROTOCOL_DEVIATIONS, protocolAssumed, protocolDeviationKey } from '../src/domain/protocolDeviation'
 import { shownRank } from '../src/domain/rankDisplay'
 import type { RatingContext } from '../src/domain/referenceSelection'
 import type { StoredResult } from '../src/lib/store/localStore'
@@ -322,17 +322,35 @@ test.describe('Bestand', () => {
       const keys = [
         ...COMPARISON_LIMITS.map((l) => comparisonLimitKey(l)!),
         ...(['no_norm', 'no_dataset', 'first', 'no_goal', 'undefined_measure', 'no_reference', 'license_pending'] as const).map((g) => evaluationGapKey(LEER, g)),
-        ...Object.keys(PROTOCOL_DEVIATIONS).map((slug) => `evaluation.deviation.${slug}`),
+        ...PROTOCOL_DEVIATIONS.map((d) => `evaluation.deviation.${d.key}`),
+        'evaluation.deviationAssumed', 'evaluation.levelAssigned',
       ]
       for (const k of keys) expect(typeof text(k), `${lang}: ${k}`).toBe('string')
     }
     expect(comparisonLimitKey('within_noise')).toBeNull()
   })
 
-  test('abweichender Ablauf: Hinweis an jedem Eintrag der fünf Tests, an keinem anderen, und nicht für eine andere Quelle', () => {
-    for (const slug of Object.keys(PROTOCOL_DEVIATIONS)) expect(REFERENCES.some((e) => e.testSlug === slug), slug).toBe(true)
-    for (const e of REFERENCES) expect(protocolDeviationKey(e), e.id).toBe(e.testSlug in PROTOCOL_DEVIATIONS ? `evaluation.deviation.${e.testSlug}` : null)
-    expect(protocolDeviationKey({ testSlug: 'pull_up_max_reps', source: quelle(500) })).toBeNull()
+  test('abweichender oder angenommener Ablauf: jede Angabe trifft Einträge im Bestand, eine andere Quelle erbt sie nicht', () => {
+    for (const d of PROTOCOL_DEVIATIONS) {
+      const own = REFERENCES.filter((e) => e.testSlug === d.test && e.source.study.includes(d.source))
+      expect(own.length, `${d.test} ${d.source}`).toBeGreaterThan(0)
+      for (const e of own) {
+        expect(protocolDeviationKey(e), e.id).toBe(`evaluation.deviation.${d.key}`)
+        expect(protocolAssumed(e), e.id).toBe(d.assumed)
+        // Gesetzte Bedingungen: nur Orientierung, nie Stufe oder Rang.
+        expect(e.orientationOnly, e.id).toBe(true)
+      }
+      expect(protocolDeviationKey({ testSlug: d.test, source: quelle(500) })).toBeNull()
+    }
+    // Schweigt die Quelle laut Hinweis zum Ablauf, steht der Satz auch sichtbar da (Ausnahmen: anderes Thema des Hinweises).
+    const offen = REFERENCES.filter((e) => /(nennt|sagt|beschreibt) die Quelle (nicht|kaum)/.test(e.protocolNote?.de ?? '') && !protocolDeviationKey(e))
+    expect([...new Set(offen.map((e) => e.testSlug))]).toEqual([])
+  })
+
+  test('zugeordnetes Leistungsniveau: nur zur Orientierung', () => {
+    const own = REFERENCES.filter((e) => e.requires?.performanceLevels)
+    expect(own.length).toBeGreaterThan(0)
+    for (const e of own) expect(e.orientationOnly, e.id).toBe(true)
   })
 
   test('die Übersicht je Test passt zum Code (npm run status:auswertungen -- --stand)', () => {

@@ -21,13 +21,24 @@
       "pull_up_max_reps": "Andere uitvoering: in de bron werd aan een balk opgetrokken, niet aan een stang.",
       "vertical_jump_reach": "Uitvoering niet volledig bekend: de bron vermeldt geen aantal pogingen, beoordeling of armzwaai.",
       "shuttle_5x5m": "Uitvoering niet volledig bekend: de bron vermeldt geen tijdmeting en geen startwijze.",
-      "seated_med_ball_throw": "Uitvoering niet volledig bekend: de bron vermeldt geen beenhouding en geen meetpunt."
+      "seated_med_ball_throw": "Uitvoering niet volledig bekend: de bron vermeldt geen beenhouding en geen meetpunt.",
+      "cooper_12min": "Uitvoering niet volledig bekend: de bron beschrijft verloop en plaats van de loop nauwelijks.",
+      "standing_broad_jump": "Uitvoering niet volledig bekend: de bron vermeldt het meetpunt van de landing niet.",
+      "shuttle_5_10_5": "Uitvoering niet volledig bekend: de bron vermeldt geen hoogte, plaats of activering van de lichtpoort.",
+      "row_2000m_time": "Uitvoering niet volledig bekend: de bron vermeldt geen damperstand en geen aantal pogingen.",
+      "row_2000m_power": "Uitvoering niet volledig bekend: de bron vermeldt geen damperstand en geen eerdere vermoeidheid.",
+      "wingate_30s": "Uitvoering niet volledig bekend: de bron vermeldt geen startwijze en geen zithouding.",
+      "inverted_row_max_reps": "Uitvoering niet volledig bekend: de bron vermeldt geen tempo en geen stopregel.",
+      "bench_press_1rm": "Uitvoering niet volledig bekend: de bron vermeldt niet of de stang de borst moest raken en de armen gestrekt moesten zijn.",
+      "taaa_test": "Uitvoering niet volledig bekend: de bron vermeldt niet of een trap bij het eindsignaal telt."
     },
     "class": {
       "modelled": "Gemodelleerde referentie: de bron heeft deze waarden met een statistisch model berekend en niet rechtstreeks geteld bij de gemeten personen. Het is geen norm.",
       "simulated": "Gemodelleerde referentie: de bron heeft individuele waarden gesimuleerd uit gemiddelden en spreidingen van andere studies en daarop een model berekend. Het is geen norm."
     },
-    "attempts": "Ander aantal pogingen: {{source}} in de bron, {{app}} in de app. Meer pogingen verbeteren de beste waarde gemiddeld licht."
+    "attempts": "Ander aantal pogingen: {{source}} in de bron, {{app}} in de app. Meer pogingen verbeteren de beste waarde gemiddeld licht.",
+    "deviationAssumed": "KYDON neemt aan dat de uitvoering verder gelijk is aan die van de app.",
+    "levelAssigned": "Niveau: de bron gebruikt de niveaus van de app niet. KYDON heeft de groep ingedeeld bij ‘{{levels}}’."
   },
   "observation": {
     "title": "Observaties",

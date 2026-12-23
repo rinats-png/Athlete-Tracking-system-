@@ -21,13 +21,24 @@
       "pull_up_max_reps": "Annat utförande: i källan gjordes chinsen på en balk, inte på en stång.",
       "vertical_jump_reach": "Utförandet är inte helt känt: källan anger inte antal försök, hur resultatet räknades eller armsving.",
       "shuttle_5x5m": "Utförandet är inte helt känt: källan anger varken tidtagning eller start.",
-      "seated_med_ball_throw": "Utförandet är inte helt känt: källan anger varken benställning eller mätpunkt."
+      "seated_med_ball_throw": "Utförandet är inte helt känt: källan anger varken benställning eller mätpunkt.",
+      "cooper_12min": "Utförandet är inte helt känt: källan beskriver knappt loppets upplägg och plats.",
+      "standing_broad_jump": "Utförandet är inte helt känt: källan anger inte mätpunkten för landningen.",
+      "shuttle_5_10_5": "Utförandet är inte helt känt: källan anger varken höjd, placering eller utlösning av ljusporten.",
+      "row_2000m_time": "Utförandet är inte helt känt: källan anger varken spjällinställning eller antal försök.",
+      "row_2000m_power": "Utförandet är inte helt känt: källan anger varken spjällinställning eller tidigare trötthet.",
+      "wingate_30s": "Utförandet är inte helt känt: källan anger varken start eller sittställning.",
+      "inverted_row_max_reps": "Utförandet är inte helt känt: källan anger varken tempo eller stoppregel.",
+      "bench_press_1rm": "Utförandet är inte helt känt: källan anger inte om stången skulle röra bröstet och armarna vara raka.",
+      "taaa_test": "Utförandet är inte helt känt: källan anger inte om en spark vid slutsignalen räknas."
     },
     "class": {
       "modelled": "Modellerad referens: källan har beräknat värdena med en statistisk modell och inte räknat dem direkt bland de uppmätta personerna. De är ingen norm.",
       "simulated": "Modellerad referens: källan har simulerat enskilda värden utifrån andra studiers medelvärden och spridning och beräknat en modell på dem. De är ingen norm."
     },
-    "attempts": "Annat antal försök: {{source}} i källan, {{app}} i appen. Fler försök förbättrar i genomsnitt det bästa värdet något."
+    "attempts": "Annat antal försök: {{source}} i källan, {{app}} i appen. Fler försök förbättrar i genomsnitt det bästa värdet något.",
+    "deviationAssumed": "KYDON antar att utförandet i övrigt motsvarar appens.",
+    "levelAssigned": "Nivå: källan använder inte appens nivåer. KYDON har placerat dess grupp i ”{{levels}}”."
   },
   "observation": {
     "title": "Observationer",

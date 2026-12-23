@@ -311,8 +311,9 @@ export interface WithdrawnReference {
  *   2026-12-23T16:00  Griffkraft mit 5 Jahren nur noch mit Median; Hinweis beim Wingate-Test berichtigt.
  *   2026-12-23T16:30  Kein Fremdvergleich mehr, wo die Quelle eine Altersgrenze nicht nennt (docs/forschung/EINBAU.md).
  *   2026-12-23T17:00  Belegte Bereiche zählen in der Reihenfolge so viel wie ein Abstand zur Mitte (Cooper-Test: Finnland 2011 zuerst).
+ *   2026-12-23T17:30  Wo KYDON Ablauf oder Leistungsniveau gesetzt hat: nur Orientierung, mit sichtbarem Satz am Vergleich.
  */
-export const REFERENCE_VERSION = '2026-12-23T17:00'
+export const REFERENCE_VERSION = '2026-12-23T17:30'
 
 /** Die Standardreihe, wenn ein Eintrag keine eigene nennt. */
 export const P_ANCHORS = [10, 25, 50, 75, 90, 99] as const

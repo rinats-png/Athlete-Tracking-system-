@@ -21,13 +21,24 @@
       "pull_up_max_reps": "Ablauf weicht ab: In der Quelle wurde an einem Balken gezogen, nicht an einer Stange.",
       "vertical_jump_reach": "Ablauf nicht vollständig bekannt: Die Quelle nennt weder Zahl der Versuche noch Wertung und Armschwung.",
       "shuttle_5x5m": "Ablauf nicht vollständig bekannt: Die Quelle nennt weder Zeitmessung noch Start.",
-      "seated_med_ball_throw": "Ablauf nicht vollständig bekannt: Die Quelle nennt weder Beinstellung noch Messpunkt."
+      "seated_med_ball_throw": "Ablauf nicht vollständig bekannt: Die Quelle nennt weder Beinstellung noch Messpunkt.",
+      "cooper_12min": "Ablauf nicht vollständig bekannt: Die Quelle beschreibt Ablauf und Ort des Laufs kaum.",
+      "standing_broad_jump": "Ablauf nicht vollständig bekannt: Die Quelle nennt den Messpunkt der Landung nicht.",
+      "shuttle_5_10_5": "Ablauf nicht vollständig bekannt: Die Quelle nennt weder Höhe noch Ort und Auslösung der Lichtschranke.",
+      "row_2000m_time": "Ablauf nicht vollständig bekannt: Die Quelle nennt weder Dämpfer noch Zahl der Versuche.",
+      "row_2000m_power": "Ablauf nicht vollständig bekannt: Die Quelle nennt weder Dämpfer noch Vorermüdung.",
+      "wingate_30s": "Ablauf nicht vollständig bekannt: Die Quelle nennt weder Start noch Sitzhaltung.",
+      "inverted_row_max_reps": "Ablauf nicht vollständig bekannt: Die Quelle nennt weder Tempo noch Abbruchregel.",
+      "bench_press_1rm": "Ablauf nicht vollständig bekannt: Die Quelle nennt nicht, ob die Stange die Brust berühren und die Arme gestreckt sein mussten.",
+      "taaa_test": "Ablauf nicht vollständig bekannt: Die Quelle nennt nicht, ob ein Tritt beim Schlusssignal zählt."
     },
     "class": {
       "modelled": "Modellierte Referenz: Die Quelle hat diese Werte mit einem statistischen Modell berechnet, nicht direkt an den Gemessenen abgezählt. Sie sind keine Norm.",
       "simulated": "Modellierte Referenz: Die Quelle hat Einzelwerte aus Mittelwert und Streuung anderer Studien simuliert und daraus ein Modell gerechnet. Sie sind keine Norm."
     },
-    "attempts": "Abweichende Versuchszahl: {{source}} Versuche in der Quelle, {{app}} in der App. Mehr Versuche heben den besten Wert im Schnitt leicht an."
+    "attempts": "Abweichende Versuchszahl: {{source}} Versuche in der Quelle, {{app}} in der App. Mehr Versuche heben den besten Wert im Schnitt leicht an.",
+    "deviationAssumed": "KYDON nimmt an, dass der Ablauf sonst dem der App entspricht.",
+    "levelAssigned": "Leistungsniveau: Die Stufen der App nennt die Quelle nicht. KYDON hat ihre Gruppe «{{levels}}» zugeordnet."
   },
   "observation": {
     "title": "Beobachtungswerte",

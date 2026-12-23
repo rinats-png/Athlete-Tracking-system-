@@ -21,13 +21,24 @@
       "pull_up_max_reps": "Different procedure: in the source, people pulled up on a beam, not a bar.",
       "vertical_jump_reach": "Procedure not fully known: the source does not state the number of attempts, the scoring or the arm swing.",
       "shuttle_5x5m": "Procedure not fully known: the source does not state how time was taken or how the run started.",
-      "seated_med_ball_throw": "Procedure not fully known: the source states neither the leg position nor the measuring point."
+      "seated_med_ball_throw": "Procedure not fully known: the source states neither the leg position nor the measuring point.",
+      "cooper_12min": "Procedure not fully known: the source says little about the procedure and place of the run.",
+      "standing_broad_jump": "Procedure not fully known: the source does not state the measuring point of the landing.",
+      "shuttle_5_10_5": "Procedure not fully known: the source does not state the height, position or trigger of the light gate.",
+      "row_2000m_time": "Procedure not fully known: the source does not state the damper setting or the number of attempts.",
+      "row_2000m_power": "Procedure not fully known: the source does not state the damper setting or prior fatigue.",
+      "wingate_30s": "Procedure not fully known: the source does not state the start or the riding position.",
+      "inverted_row_max_reps": "Procedure not fully known: the source does not state the pace or the stopping rule.",
+      "bench_press_1rm": "Procedure not fully known: the source does not state whether the bar had to touch the chest and the arms had to be straight.",
+      "taaa_test": "Procedure not fully known: the source does not state whether a kick at the final signal counts."
     },
     "class": {
       "modelled": "Modelled reference: the source calculated these values with a statistical model and did not count them directly from the people measured. They are not a norm.",
       "simulated": "Modelled reference: the source simulated individual values from the means and spreads of other studies and fitted a model to them. They are not a norm."
     },
-    "attempts": "Different number of attempts: {{source}} in the source, {{app}} in the app. On average, more attempts slightly improve the best value."
+    "attempts": "Different number of attempts: {{source}} in the source, {{app}} in the app. On average, more attempts slightly improve the best value.",
+    "deviationAssumed": "KYDON assumes that the procedure otherwise matches that of the app.",
+    "levelAssigned": "Performance level: the source does not use the levels of the app. KYDON assigned its group to “{{levels}}”."
   },
   "observation": {
     "title": "Observations",

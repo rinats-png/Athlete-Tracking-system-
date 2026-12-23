@@ -733,3 +733,14 @@ test('Ergebnis Standweitsprung, Jiu-Jitsu: eigener Wert und Mittel der Gruppe st
   await expect(page.getByTestId('result-sources').first()).toContainText('260')
   await expect(page.getByTestId('result-sources').first()).toContainText(/Mittel\s*229\scm/)
 })
+
+test('Ergebnis: was die Quelle nicht nennt und KYDON gesetzt hat, steht sichtbar am Vergleich', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 })
+  await zeigeErgebnis(page, { sex: 'male', birthDate: '2001-01-01', disciplineId: 'bjj', performanceLevel: 'competitive' }, { slug: 'bench_press_1rm', werte: { loadKg: 100, reps: 1 }, metrics: { one_rm_kg: 100 }, score: 100, alter: 25, verfahren: 'direct_1rm' })
+  const karte = page.locator('[data-rule="bjj-bank-male"]').first()
+  await expect(karte).toBeVisible()
+  // Ohne etwas aufzuklappen.
+  await expect(page.getByTestId('protocol-deviation').filter({ visible: true }).first()).toContainText('KYDON nimmt an, dass der Ablauf sonst dem der App entspricht')
+  await expect(page.getByTestId('level-assigned').filter({ visible: true }).first()).toContainText('KYDON hat ihre Gruppe «Wettkampf / Elite» zugeordnet')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+})

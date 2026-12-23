@@ -213,7 +213,7 @@ export const REQUIREMENT_GAPS: [ExclusionReason, RatingGap][] = [
 function gapOfComparison({ entry, percentileRange, shown }: ReferenceComparison): RatingGap {
   if (shown?.tier === 'orientation') return 'small_sample'
   if (entry.fieldRanking) return 'field_only'
-  if (entry.orientationOnly) return 'orientation_only'
+  if (entry.orientationOnly && entry.method !== 'mean') return 'orientation_only'
   if (percentileRange) return percentileRange.to == null ? 'above_range' : percentileRange.from == null ? 'below_range' : 'range_only'
   return shown?.center?.kind === 'median' ? 'median_only' : shown?.center ? 'mean_only' : 'anchor_only'
 }
@@ -380,7 +380,7 @@ export function referencedChoices(testSlug: string, key: string, person?: Subjec
     return !reason || reason.endsWith('_unknown')
   }
   const wanted = REFERENCES.flatMap((e) =>
-    e.testSlug === testSlug && !e.orientationOnly && e.requires?.values?.[key] != null && fits(e) ? [e.requires.values[key]] : [],
+    e.testSlug === testSlug && (!e.orientationOnly || e.method === 'mean') && e.requires?.values?.[key] != null && fits(e) ? [e.requires.values[key]] : [],
   )
   return [...new Set(wanted)]
 }

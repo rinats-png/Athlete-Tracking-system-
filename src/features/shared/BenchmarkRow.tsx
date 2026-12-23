@@ -10,7 +10,7 @@ import type { ReferenceComparison } from '@/data/references'
 import { readByAi } from '@/data/referencesBase'
 import type { AppLocale } from '@/i18n/locales'
 import { pick } from '@/i18n/pick'
-import { attemptsDiffer, protocolDeviationKey } from '@/domain/protocolDeviation'
+import { attemptsDiffer, protocolAssumed, protocolDeviationKey } from '@/domain/protocolDeviation'
 import { shownRank } from '@/domain/rankDisplay'
 import { isModelled, isSimulated } from '@/domain/referenceClass'
 
@@ -85,16 +85,18 @@ export const personsText = (entry: ReferenceComparison['entry'], t: TFunction): 
       ? t('testInfo.n', { n: entry.source.n })
       : t('testInfo.nUnknown')
 
-/** Was jeder Vergleich offen sagen muss: Art der Werte, abweichender Ablauf, andere Zahl an Versuchen. Nie nur im Aufklappteil. */
+/** Was jeder Vergleich offen sagen muss: Art der Werte, abweichender oder angenommener Ablauf, zugeordnetes Leistungsniveau, andere Zahl an Versuchen. Nie nur im Aufklappteil. */
 export function DeviationNote({ entry }: { entry: ReferenceComparison['entry'] }) {
   const { t } = useTranslation()
   const key = protocolDeviationKey(entry)
   const attempts = attemptsDiffer(entry)
+  const levels = entry.requires?.performanceLevels
   const kind = isSimulated(entry) ? 'simulated' : isModelled(entry) ? 'modelled' : null
   return (
     <>
       {kind && <span className="mt-1 block text-[12px] text-ink" data-testid="reference-class" data-class={kind}>{t(`evaluation.class.${kind}`)}</span>}
-      {key && <span className="mt-1 block text-[12px] text-ink" data-testid="protocol-deviation">{t(key)}</span>}
+      {key && <span className="mt-1 block text-[12px] text-ink" data-testid="protocol-deviation">{t(key)}{protocolAssumed(entry) && ` ${t('evaluation.deviationAssumed')}`}</span>}
+      {levels && <span className="mt-1 block text-[12px] text-ink" data-testid="level-assigned">{t('evaluation.levelAssigned', { levels: levels.map((l) => t(`profile.level.${l}`)).join(' / ') })}</span>}
       {attempts && <span className="mt-1 block text-[12px] text-ink" data-testid="attempts-deviation">{t('evaluation.attempts', attempts)}</span>}
     </>
   )

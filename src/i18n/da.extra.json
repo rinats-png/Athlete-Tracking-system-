@@ -21,13 +21,24 @@
       "pull_up_max_reps": "Anden udførelse: i kilden blev der trukket op i en bjælke, ikke i en stang.",
       "vertical_jump_reach": "Udførelsen er ikke fuldt kendt: kilden oplyser ikke antal forsøg, opgørelse eller armsving.",
       "shuttle_5x5m": "Udførelsen er ikke fuldt kendt: kilden oplyser hverken tidtagning eller start.",
-      "seated_med_ball_throw": "Udførelsen er ikke fuldt kendt: kilden oplyser hverken benstilling eller målepunkt."
+      "seated_med_ball_throw": "Udførelsen er ikke fuldt kendt: kilden oplyser hverken benstilling eller målepunkt.",
+      "cooper_12min": "Udførelsen er ikke fuldt kendt: kilden beskriver næsten ikke løbets forløb og sted.",
+      "standing_broad_jump": "Udførelsen er ikke fuldt kendt: kilden oplyser ikke målepunktet for landingen.",
+      "shuttle_5_10_5": "Udførelsen er ikke fuldt kendt: kilden oplyser hverken højde, placering eller udløsning af lysporten.",
+      "row_2000m_time": "Udførelsen er ikke fuldt kendt: kilden oplyser hverken spjældindstilling eller antal forsøg.",
+      "row_2000m_power": "Udførelsen er ikke fuldt kendt: kilden oplyser hverken spjældindstilling eller træthed på forhånd.",
+      "wingate_30s": "Udførelsen er ikke fuldt kendt: kilden oplyser hverken start eller siddestilling.",
+      "inverted_row_max_reps": "Udførelsen er ikke fuldt kendt: kilden oplyser hverken tempo eller stopregel.",
+      "bench_press_1rm": "Udførelsen er ikke fuldt kendt: kilden oplyser ikke, om stangen skulle røre brystet og armene være strakte.",
+      "taaa_test": "Udførelsen er ikke fuldt kendt: kilden oplyser ikke, om et spark ved slutsignalet tæller."
     },
     "class": {
       "modelled": "Modelleret reference: kilden har beregnet værdierne med en statistisk model og ikke talt dem direkte blandt de målte personer. De er ikke en norm.",
       "simulated": "Modelleret reference: kilden har simuleret enkeltværdier ud fra andre studiers gennemsnit og spredning og beregnet en model på dem. De er ikke en norm."
     },
-    "attempts": "Andet antal forsøg: {{source}} i kilden, {{app}} i appen. Flere forsøg forbedrer i gennemsnit den bedste værdi en smule."
+    "attempts": "Andet antal forsøg: {{source}} i kilden, {{app}} i appen. Flere forsøg forbedrer i gennemsnit den bedste værdi en smule.",
+    "deviationAssumed": "KYDON antager, at udførelsen ellers svarer til appens.",
+    "levelAssigned": "Niveau: kilden bruger ikke appens niveauer. KYDON har placeret dens gruppe under »{{levels}}«."
   },
   "observation": {
     "title": "Observationer",
