@@ -1,0 +1,163 @@
+diff --git a/src/lib/store/localStore.ts b/src/lib/store/localStore.ts
+index 4f6124bb..28306a62 100644
+--- a/src/lib/store/localStore.ts
++++ b/src/lib/store/localStore.ts
+@@ -1,3 +1,4 @@
++import { settleSyncBase } from './nextSyncBase'
+ import { heldEntries, type HeldEntries } from '@/domain/healthConsent'
+ import { OFF_NOTICE } from '@/lib/offNotice'
+ import { mergeLegacySettings, readLegacySettings, removeLegacySettings } from './legacySettings'
+@@ -168,6 +169,8 @@ export function loadData(): LoadResult {
+   } catch {
+     return { data: emptyData(), report: emptyReport(), unavailable: true, absent: true, locked: false }
+   }
++  // Vor allem anderen: Schloss die Seite mitten im Abgleich, gehört dazu ein vorgemerkter gemeinsamer Stand.
++  settleSyncBase(raw)
+ 
+   if (!raw) return { data: emptyData(), report: emptyReport(), unavailable: false, absent: true, locked: false }
+ 
+diff --git a/src/lib/store/nextSyncBase.ts b/src/lib/store/nextSyncBase.ts
+new file mode 100644
+index 00000000..e49ab965
+--- /dev/null
++++ b/src/lib/store/nextSyncBase.ts
+@@ -0,0 +1,37 @@
++import { fingerprint } from '@/domain/fingerprint'
++
++const BASE_KEY = 'kydon.sync.base.v1'
++export const NEXT_KEY = 'kydon.sync.next.v1'
++
++/**
++ * Bestand und gemeinsamer Stand liegen unter zwei Schlüsseln, und zwischen zwei Schreibvorgängen kann die Seite
++ * schliessen. Darum steht der neue gemeinsame Stand zuerst hier, mit dem Fingerabdruck des Bestands, zu dem er gehört.
++ * Gültig wird er erst, wenn genau dieser Bestand gespeichert ist: Das belegt der Bestand selbst, nicht dieser Vermerk.
++ */
++const markOf = (d: { athletes: unknown; deletions?: unknown }) => fingerprint(JSON.stringify([d.athletes, d.deletions ?? []]))
++export function announceSyncBase(base: unknown, store: { athletes: unknown; deletions?: unknown }): void {
++  try {
++    localStorage.setItem(NEXT_KEY, JSON.stringify({ of: markOf(store), base }))
++  } catch {
++    dropAnnounced()
++  }
++}
++export function dropAnnounced(): void {
++  try {
++    localStorage.removeItem(NEXT_KEY)
++  } catch {
++    /* Ohne Speicher gibt es nichts zu entfernen. */
++  }
++}
++/** Beim Start, VOR der ersten Eingabe und vor jeder Migration: `raw` ist der Bestand, wie er gespeichert ist. */
++export function settleSyncBase(raw: string | null): void {
++  try {
++    const next = localStorage.getItem(NEXT_KEY)
++    if (!next) return
++    const { of, base } = JSON.parse(next) as { of: string; base: unknown }
++    if (raw && markOf(JSON.parse(raw) as { athletes: unknown }) === of) localStorage.setItem(BASE_KEY, JSON.stringify(base))
++  } catch {
++    /* Unlesbar oder kein Platz: dann gilt der bisherige Stand. */
++  }
++  dropAnnounced()
++}
+diff --git a/src/lib/supabase/sync.ts b/src/lib/supabase/sync.ts
+index 68cb0f20..aacb2c10 100644
+--- a/src/lib/supabase/sync.ts
++++ b/src/lib/supabase/sync.ts
+@@ -30,6 +30,7 @@ import { meansSignedOut } from './authError'
+ import { clearCarryChoice, readCarryChoice } from '@/lib/coachStatus'
+ import { markCleared, pushPending, resolveSensitiveConsent, type ConsentState } from './sensitiveConsent'
+ import { readSensitiveMode, writeSensitiveMode } from '@/lib/sensitiveConsent'
++import { announceSyncBase, dropAnnounced } from '@/lib/store/nextSyncBase'
+ import { emptyBase, readSyncBase, writeSyncBase, type SyncBase } from './syncBase'
+ import { deviceId } from './device'
+ import { NOTHING, healthAfter, healthSeen, type HealthSeen } from './healthKnown'
+@@ -1101,11 +1102,23 @@ class Run {
+     const stores = changed || deletions !== stored.deletions || athletes.length !== store.athletes.length
+     const sends = documents.length > 0 || tombstones.length > 0 || series.size > 0 || embedded.size > 0
+     if ((stores || sends) && !state.halfway) writeSyncState({ ...readSyncState(), halfway: true })
++    base.conflicts = conflicts
++    for (const id of Object.keys(base.sent)) if (!base.documents[id] && !kept.some((a) => a.id === id)) delete base.sent[id]
++    for (const d of documents) (base.sent[d.id] ??= {}).document = d.items
++    for (const [id, pushes] of series) {
++      const sent = ((base.sent[id] ??= {}).series ??= {})
++      for (const p of pushes) if (!p.value || p.shared != null) sent[`${p.area}/${p.id}`] = p.value ? p.shared! : GONE
++    }
++    this.readTo = input.delta.reduce((max, r) => Math.max(max, r.revision), Math.max(input.revision, base.cursor ?? 0))
++    if (partial) base.cursor = null
++    else if (base.cursor != null || !repeat) base.cursor = this.readTo
+     if (stores) {
+       const activeAthleteId = athletes.some((a) => a.id === store.activeAthleteId) ? store.activeAthleteId : nextActive(athletes, store.role)
+       // Nicht dauerhaft gespeichert (Speicher voll): dann darf der gemeinsame
+       // Stand nicht behaupten, dieses Gerät habe die neuen Einträge.
++      announceSyncBase(base, { athletes, deletions })
+       if (!this.target.write({ ...store, athletes, activeAthleteId, deletions })) {
++        dropAnnounced()
+         this.target.write(stored)
+         throw new StorageFull()
+       }
+@@ -1113,22 +1126,13 @@ class Run {
+     }
+     const written = this.target.read()
+ 
+-    base.conflicts = conflicts
+-    for (const id of Object.keys(base.sent)) if (!base.documents[id] && !kept.some((a) => a.id === id)) delete base.sent[id]
+-    for (const d of documents) (base.sent[d.id] ??= {}).document = d.items
+-    for (const [id, pushes] of series) {
+-      const sent = ((base.sent[id] ??= {}).series ??= {})
+-      for (const p of pushes) if (!p.value || p.shared != null) sent[`${p.area}/${p.id}`] = p.value ? p.shared! : GONE
+-    }
+-    this.readTo = input.delta.reduce((max, r) => Math.max(max, r.revision), Math.max(input.revision, base.cursor ?? 0))
+-    if (partial) base.cursor = null
+-    else if (base.cursor != null || !repeat) base.cursor = this.readTo
+     // Reicht der Platz nur ohne den Vermerk, was unterwegs ist, dann ohne: er hilft, nötig ist er nicht.
+     if (!writeSyncBase(base) && !writeSyncBase({ ...base, sent: {} })) {
+       // Und umgekehrt: ohne gemeinsamen Stand gälte das Geholte als hier entstanden.
+       if (written !== stored) this.target.write(stored)
+       throw new StorageFull()
+     }
++    if (stores) dropAnnounced()
+     this.unsure = false
+     writeSyncState({ ...readSyncState(), pool: this.uid, deleted: { ...adopted, ...stillPending(readSyncState().deleted, state.deleted, pending) }, conflicts: this.counts().conflicts, halfway: sends })
+     return { documents, tombstones, series, embedded, leaving, repeat }
+diff --git a/src/lib/supabase/syncState.ts b/src/lib/supabase/syncState.ts
+index e3b18187..74a1b89e 100644
+--- a/src/lib/supabase/syncState.ts
++++ b/src/lib/supabase/syncState.ts
+@@ -1,3 +1,4 @@
++import { NEXT_KEY } from '@/lib/store/nextSyncBase'
+ import { fingerprint } from '@/domain/fingerprint'
+ import { LOCAL_AREAS, type DeletionMark } from '@/domain/syncRecords'
+ import type { StoredAthlete } from '@/lib/store/localStore'
+@@ -120,6 +121,7 @@ export function forgetSharedState(): void {
+   renewEpoch()
+   try {
+     localStorage.removeItem(BASE_KEY)
++    localStorage.removeItem(NEXT_KEY)
+   } catch {
+     /* Ohne Speicher gibt es nichts zu vergessen. */
+   }
+diff --git a/tests/syncKern.ts b/tests/syncKern.ts
+index 0e1ad061..d4ca691a 100644
+--- a/tests/syncKern.ts
++++ b/tests/syncKern.ts
+@@ -228,6 +228,8 @@ export class Geraet {
+     }
+     speicher.setItem('kydon.auth', JSON.stringify(stubSession(undefined, user)))
+     const k = (await kern())(fenster, eigen, new Speicher(), { onLine: true, language: 'de' }, fetch, undefined, eilig)
++    // Wie beim Start der App, vor der ersten Eingabe.
++    if (von) k.settleSyncBase(speicher.getItem('kydon.data.v1'))
+     if (!von) speicher.setItem('kydon.data.v1', JSON.stringify(store ?? k.emptyData()))
+     return (ref.d = new Geraet(server, user, speicher, ablage, fenster, k, seite, eigen))
+   }
+diff --git a/tests/syncKernEingang.ts b/tests/syncKernEingang.ts
+index 44ed2bbd..32f13a3e 100644
+--- a/tests/syncKernEingang.ts
++++ b/tests/syncKernEingang.ts
+@@ -21,6 +21,7 @@ export { setSensitiveConsent } from '../src/lib/supabase/sensitiveConsent'
+ export { syncHealthOnce } from '../src/lib/supabase/healthSync'
+ export { mergeHealth } from '../src/lib/health/sync'
+ export { readSyncBase } from '../src/lib/supabase/syncBase'
++export { settleSyncBase } from '../src/lib/store/nextSyncBase'
+ export { readUnsent, unsentData } from '../src/lib/store/unsent'
+ export { markDeletions } from '../src/domain/syncRecords'
+ export { emptyData, parseStoredData } from '../src/lib/store/schema'

@@ -8,7 +8,7 @@ Stand: 23.12.2026. Grundlage: [ARCHITEKTURPRUEFUNG.md](ARCHITEKTURPRUEFUNG.md) (
 
 **Kein Neubau.** Das Modell (drei Stände, Revision je Bestand, Frage bei Konkurrenz) trägt.
 
-- **A, nur App:** kleine Schritte an vorhandenen Stellen. A3 und A7 sind noch nicht erprobt.
+- **A, nur App:** kleine Schritte an vorhandenen Stellen. A3 ist noch nicht erprobt, für A7 liegt ein [gemessener Entwurf](ENTWURF-ABBRUCH.md) vor.
 - **Nachtrag `ac5393c4`:** A1 und A2 hat der Bearbeiter inzwischen selbst gelöst. Neu sind A5 bis A7, darunter eine dauerhafte Blockade. Drei rote Saaten sind weiter ungeklärt.
 - **B, eine Migration:** Person unteilbar löschen, späte Zeilen abfangen, Löschschutz fürs Konto. Entworfen und an allen 52 echten Migrationen gemessen.
 - **C, bewusst später:** alte Fassungen abweisen, Dokument-Revision erzwingen. Eine frühere Fassung aufzubewahren, empfehle ich nicht.
@@ -62,13 +62,13 @@ A1 und A2 sind dort auf eigenem Weg erledigt; `entwurf-geraet.patch` gilt nur f�
 |---|---|---|
 | **A5** Blockade nach dem Widerruf: Eine schon verglichene Zeile darf bei `reread` nicht für immer als ungelesen gelten | `widerruf-tag`, 8000427, 8000604 | mittel. Im Entwurf ist die Bedingung nur entfernt; ob sie einen Fall schützt, muss der Bearbeiter sagen |
 | **A6** Gesendetes offen und dort wieder der alte Stand: fragen | `inhaltsbeleg`, alle 12 Fälle | gering. Nach einer verlorenen Antwort gibt es manchmal eine Frage mehr |
-| **A7** Abbruch zwischen Daten und gemeinsamem Stand erkennen | 8000428, wohl auch 8000326 und 8000854 | hoch, **nicht gelöst** |
+| **A7** Abbruch zwischen Daten und gemeinsamem Stand erkennen | 8000428, wohl auch 8000326 und 8000854 | klein, [Entwurf](ENTWURF-ABBRUCH.md) gemessen |
 
 A5 und A6: [entwurf-inhaltsbeleg.patch](entwurf-inhaltsbeleg.patch) gegen `ac5393c4`, 19 Zeilen dazu, 10 weg.
 
 **Warnung zu A7:** Der naheliegende Weg, das Geholte vor dem Speichern zu vermerken, ist gefährlich. In meiner ersten Fassung wurden damit
 56 von 1000 Saaten rot, weil der Vermerk etwas behauptet, das bei einem Abbruch noch nicht im Gerät steht. Eine zweite Fassung, die nur bei gleichem
-Inhalt gilt, behob die drei Saaten, machte aber eine andere rot (9000054). Beides liegt deshalb nicht bei.
+Inhalt gilt, behob die drei Saaten, machte aber eine andere rot (9000054). Beides liegt deshalb nicht bei. Der dritte Weg, vormerken und erst durch den gespeicherten Bestand gültig, hält: [ENTWURF-ABBRUCH.md](ENTWURF-ABBRUCH.md).
 
 **Gemessen, dieselben 1000 frischen Saaten ab 9000001 auf `ac5393c4`** (nachgebauter Server, ohne Bildschirm, keine Abnahme):
 
@@ -153,7 +153,7 @@ Bestandsinhabers, wie der vorhandene Auslöser auch. Ein Gerät ohne Phrase kenn
 | Was | Warum nicht jetzt |
 |---|---|
 | **Dokument-Revision am Server erzwingen** | Die neue App vergleicht schon unteilbar (`update … where revision =`). Es träfe nur die alte App, und die kennt keine Revision: Erzwingen hiesse, sie beim Schreiben abzuweisen. Nur das Schreiben abzuweisen, verlor in den Messungen von `cloud/s-supabase` einen Widerruf (V3) |
-| **Alte Fassungen abweisen** (U3) | bleibt der richtige Weg, nach der Auslieferung und Variante B des dortigen Konzepts. Erst das schliesst den Fall «alte App überschreibt» |
+| **Alte Fassungen abweisen** (U3) | bleibt der richtige Weg, nach der Auslieferung und Variante B des dortigen Konzepts. Erst das schliesst den Fall «alte App überschreibt». Wie lange alte Fassungen leben und die kleinste Sperre: [ALTE-FASSUNGEN.md](ALTE-FASSUNGEN.md) |
 | **Frühere Fassung aufbewahren** | nicht empfohlen: Sie enthielte auch Widerrufenes und Gelöschtes (R2) und bräuchte eigene Fristen und Regeln. Nach A und B gibt es keinen belegten Fall, den nur sie rettet, ausser der alten App |
 | **Ein gemeinsames Verfahren für Gesundheit und Training** | Neubau. A3 schliesst den belegten Verlust |
 | **U6, gemeinsame Klammer für den Gerätezustand** | Einzelbehebungen genügen: Laufzustand der Gesundheitsschicht über die Speicherreserve schreiben, Fehler beim Räumen melden |

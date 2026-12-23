@@ -17,7 +17,9 @@ Ergebnis: gezielte Korrektur, kein Neubau. [Prüfung](sync/ARCHITEKTURPRUEFUNG.m
 | Bewusst Zurückgestelltes wird nach einer verlorenen Antwort still überschrieben (`tests/inhaltsbeleg.spec.ts`, Entwurf liegt bei) | Entwicklung |
 | Migration B nur nach den sechs einspielen, nach jedem erneuten Lauf der sechs auch B noch einmal: [Reihenfolge](sync/EINSPIELREIHENFOLGE.md). Noch offen: ausgelieferte App gegen den Server mit B messen | Sitzung Supabase; Betreiber gibt frei |
 | Tagesregel (`cloud/p0-tagesregel`): trägt mit vier Bedingungen, vor dem Bau aufnehmen: [Beurteilung](sync/BEURTEILUNG-TAGESREGEL.md) | Entwicklung |
-| Seite schliesst zwischen Daten und gemeinsamem Stand: Geleertes kommt zurück (Saat 8000428) | Entwicklung |
+| Seite schliesst zwischen Daten und gemeinsamem Stand: Geleertes kommt zurück. [Entwurf](sync/ENTWURF-ABBRUCH.md) liegt bei und ist gemessen, noch nicht eingebaut | Entwicklung |
+| Vier weitere rote Saaten klären: 9100009, 9100098, 9100345, 9100453 (treten mit dem Entwurf zum Abbruch auf, vermutlich derselbe Tag auf mehreren Geräten) | Entwicklung |
+| Alte Fassungen nach der Auslieferung abweisen: ab 14 Tagen und unter 2 %? Hilfeseite vorher? [Einschätzung](sync/ALTE-FASSUNGEN.md) | Betreiber |
 | Rote Saaten 8000087, 8000454, 8000520 auf `ac5393c4` klären; Ursache unbekannt | Entwicklung |
 | A3: Zwei Geräte ändern denselben Gesundheitseintrag, eine Fassung verschwindet still. Noch nicht erprobt | Entwicklung |
 | Eine gemeinsame Migration (Person unteilbar löschen, späte Zeilen, Löschschutz fürs Konto): ja oder nein? Entwurf an lokaler Datenbank gemessen | Betreiber |
