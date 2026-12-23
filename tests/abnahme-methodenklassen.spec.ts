@@ -856,3 +856,41 @@ test.describe('13 Bau off: kein Regelinhalt auf Nebenwegen', () => {
     expect(shown.false).toBeGreaterThan(0)
   })
 })
+
+test.describe('16 Suche und Formatadresse', () => {
+  test('Jedes Uhrformat: Suche und ?format= zeigen genau, was der Bau zur Wahl stellt', async ({ page }) => {
+    test.setTimeout(240_000)
+    await openGuest(page)
+    const names = JSON.parse(readFileSync('src/i18n/de.extra.json', 'utf8')) as Any
+    for (const { id } of CLOCKS) {
+      const visible = PREVIEW || !HIDDEN.includes(id)
+      await page.goto(`/suche?q=${encodeURIComponent(names.workout.clock.preset[id])}`)
+      await expect(page.locator('[data-testid^="search-group-"]').first().or(page.getByTestId('search-none')).or(page.locator('main p').first())).toBeVisible()
+      await expect(page.getByTestId(`search-clock-${id}`), id).toHaveCount(visible ? 1 : 0)
+      await page.goto(`/plan/uhr?format=${id}`)
+      await expect(page.getByTestId('clock-start'), id).toBeEnabled()
+      if (visible) await expect(page.getByTestId('clock-class-toggle'), id).toBeVisible()
+      else {
+        // Zurück auf den neutralen Zeitgeber: weder Name noch Werte der Vorlage, und gestartet wird «Runden».
+        await expect(page.locator('main'), id).not.toContainText(names.workout.clock.preset[id])
+        await page.getByTestId('clock-start').click()
+        await expect.poll(async () => (await active(page))?.data?.preset, id).toBe('rounds')
+        await page.evaluate((k) => localStorage.removeItem(k), ACTIVE)
+      }
+    }
+  })
+
+  test('Unsinnige Formatadresse und Format neben laufender Uhr stören nichts', async ({ page }) => {
+    await openGuest(page)
+    for (const bad of ['constructor', '__proto__', '%3Cb%3E', '']) {
+      await page.goto(`/plan/uhr?format=${bad}`)
+      await expect(page.getByTestId('clock-start'), bad).toBeEnabled()
+    }
+    await page.goto('/plan/uhr?format=tabata')
+    await page.getByTestId('clock-start').click()
+    await expect(page.getByTestId('clock-run')).toBeVisible()
+    await page.goto('/plan/uhr?format=judo')
+    await expect(page.getByTestId('clock-run')).toBeVisible()
+    expect((await active(page)).data.preset).toBe('tabata')
+  })
+})
