@@ -3,12 +3,16 @@
  "prio": 2,
  "schreibt": [],
  "haengtAb": [],
- "status": "in Arbeit",
+ "status": "fertig",
  "id": "UHR-1",
  "titel": "Trainingsuhr erscheint nach Neuladen nicht: unter Last in Schleife nachstellen (Konsole, Netz, Fassungswechsel)",
  "wer": "Methoden 2",
  "abnahme": "Ursache oder belegt nicht reproduzierbar",
  "angelegt": "2026-12-23T17:58Z",
  "seit": "2026-12-23T17:58Z",
- "aktiv": "2026-12-23T17:58Z"
+ "aktiv": "2026-12-23T19:02Z",
+ "verdichtungen": 0,
+ "ergebnis": "Ursache nicht belegt. Unveränderter Bau: 480 Aufrufe unter Last ohne Ausfall. Nachgestellt: fehlt das Einstiegsskript (Dateien während des Laufs getauscht), bleibt die Seite leer ohne Meldung. docs/sprint/UHR-1.md",
+ "gleich": 0,
+ "commit": "a201c47e"
 }
