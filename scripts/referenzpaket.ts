@@ -26,6 +26,8 @@ function gemeinsam(e: ReferenzEintrag) {
     gewichtsklasse: e.gewichtsklasse, koerpergewichtKg: e.koerpergewichtKg, qualitaet: e.qualitaet,
     nutzung: { art: e.nutzung.art, status: e.nutzung.status, namensnennung: e.nutzung.namensnennung },
     pruefung: { leser: e.pruefung.leser },
+    // Es zählt nur, ob eine Altersgrenze angenommen ist: dann gibt es keinen Fremdvergleich.
+    altersannahme: e.alter.annahme == null ? null : '1',
   })
 }
 

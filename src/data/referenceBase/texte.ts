@@ -52,8 +52,8 @@ const H_RUDERN_WATT = {
   en: 'Average power over 2000 m on a Concept2. The app calculates it from your time using the manufacturer\'s formula. Participants of an international regatta from ten countries; therefore only the distance to the average. Measured during the regatta, damper setting and prior fatigue not stated; the group over 18 was 21.5 years old on average. On another ergometer the comparison does not apply.',
 }
 const H_SJ = {
-  de: 'Etwa 2 Sekunden in der Hocke gehalten, Hände an den Hüften, optisch gemessen. Ob der beste oder der mittlere Versuch zählt, nennt die Quelle nicht. Kleine Gruppe, Alter nur als Spanne von 16 bis 34 Jahren; deshalb nur der Abstand zum Mittel. In der Quelle zwei Versuche, in der App drei.',
-  en: 'Held in the squat for about 2 seconds, hands on hips, measured optically. The source does not state whether the best or the average attempt counts. Small group, age given only as a range of 16 to 34 years; therefore only the distance to the average. Two attempts in the source, three in the app.',
+  de: 'Etwa 2 Sekunden in der Hocke gehalten, Hände an den Hüften, optisch gemessen. Ob der beste oder der mittlere Versuch zählt, nennt die Quelle nicht. Kleine Gruppe. Das Alter (16 bis 34 Jahre) nennt die Quelle nur für alle Sportarten zusammen, verglichen wird ab 18; deshalb nur der Abstand zum Mittel. In der Quelle zwei Versuche, in der App drei.',
+  en: 'Held in the squat for about 2 seconds, hands on hips, measured optically. The source does not state whether the best or the average attempt counts. Small group, the source gives the age (16 to 34 years) only for all sports together, compared from 18; therefore only the distance to the average. Two attempts in the source, three in the app.',
 }
 const H_BEEP = {
   de: 'Die Quelle zählt nur ganz gelaufene Stufen; die App rundet deine Stufe dafür ab. Schulkinder aus einer Region, keine Zufallsauswahl. Das Perzentil dient deshalb nur zur Orientierung.',
@@ -88,8 +88,8 @@ const H_PLANK = {
   en: 'One correction of posture is allowed; the test ends at the second loss of form. Children from eleven sites, not a random sample; for boys the values do not change evenly with age. The percentile is therefore for orientation only.',
 }
 const H_WINGATE = {
-  de: 'Mittlere Leistung über 30 Sekunden mit einer Bremslast von 7,5 % des Körpergewichts, auf einem mechanisch gebremsten Rad. Start und Sitzhaltung nennt die Quelle nicht. Spieler aus einer Region; das Perzentil dient deshalb nur zur Orientierung. Die App startet fliegend und fragt die Bremsart nicht ab; auf einem anders gebremsten Rad gilt der Vergleich nicht.',
-  en: 'Average power over 30 seconds with a brake load of 7.5% of body weight, on a mechanically braked bike. The source does not state the start or riding position. Players from one region; the percentile is therefore for orientation only. The app uses a flying start and does not ask for the type of brake; on a bike braked differently the comparison does not apply.',
+  de: 'Mittlere Leistung über 30 Sekunden mit einer Bremslast von 7,5 % des Körpergewichts, auf einem mechanisch gebremsten Rad. Start und Sitzhaltung nennt die Quelle nicht. Spieler aus einer Region; das Perzentil dient deshalb nur zur Orientierung. Die App legt den Start nicht fest und fragt die Bremsart nicht ab; auf einem anders gebremsten Rad gilt der Vergleich nicht.',
+  en: 'Average power over 30 seconds with a brake load of 7.5% of body weight, on a mechanically braked bike. The source does not state the start or riding position. Players from one region; the percentile is therefore for orientation only. The app does not specify the start and does not ask for the type of brake; on a bike braked differently the comparison does not apply.',
 }
 const H_GRIFF = {
   de: 'Stehend, Mittel aus dem besten Wert jeder Hand. In der Quelle hängt der Arm gestreckt herab und jede Hand hat zwei Versuche, in der App drei. Keine Zufallsauswahl. Das Perzentil dient deshalb nur zur Orientierung.',
@@ -117,6 +117,13 @@ export const GRUPPENTEXT: Record<string, Gruppentext> = {
     hinweis: {
       de: 'Auf dem Laufband bis zur Ausbelastung gemessen. Die App prüft nicht, ob du ausbelastet warst; ein zu früher Abbruch ergibt einen zu niedrigen Wert.',
       en: 'Measured on a treadmill to exhaustion. The app does not check whether you reached exhaustion; stopping too early gives a value that is too low.',
+    },
+  },
+  vo2_laufband_70: {
+    name: { de: 'Gesunde Erwachsene in Norwegen, Laufband (HUNT3)', en: 'Healthy adults in Norway, treadmill (HUNT3)' },
+    hinweis: {
+      de: 'Auf dem Laufband bis zur Ausbelastung gemessen. Die App prüft nicht, ob du ausbelastet warst; ein zu früher Abbruch ergibt einen zu niedrigen Wert. Wie sich das Alter oberhalb von 70 Jahren verteilt, nennt die Quelle nicht.',
+      en: 'Measured on a treadmill to exhaustion. The app does not check whether you reached exhaustion; stopping too early gives a value that is too low. The source does not state how ages above 70 are distributed.',
     },
   },
   vo2_fahrrad: {
@@ -163,7 +170,7 @@ export const GRUPPENTEXT: Record<string, Gruppentext> = {
     },
   },
   klimmzug_norwegen: {
-    name: { de: 'Musterung in Norwegen, 17 bis 21 Jahre', en: 'Conscription testing in Norway, 17 to 21 years' },
+    name: { de: 'Vorausgewählte Stellungspflichtige in Norwegen, 17 bis 21 Jahre', en: 'Preselected conscripts in Norway, 17 to 21 years' },
     hinweis: H_KLIMMZUG,
   },
   reichhoehe_norwegen: {
@@ -187,11 +194,11 @@ export const GRUPPENTEXT: Record<string, Gruppentext> = {
     hinweis: H_RUDERN_WATT,
   },
   sj2_handball: {
-    name: { de: 'Handball Männer, internationales Niveau: Squat Jump', en: 'Men\'s handball, international level: squat jump' },
+    name: { de: 'Handball Männer, internationales Niveau: Squat Jump (Alter: Spanne aller Sportarten)', en: 'Men\'s handball, international level: squat jump (age: range across all sports)' },
     hinweis: H_SJ,
   },
   sj2_fussball: {
-    name: { de: 'Fussball Männer, halbprofessionell: Squat Jump', en: 'Men\'s football, semi-professional: squat jump' },
+    name: { de: 'Fussball Männer, halbprofessionell: Squat Jump (Alter: Spanne aller Sportarten)', en: 'Men\'s football, semi-professional: squat jump (age: range across all sports)' },
     hinweis: H_SJ,
   },
   beep_galicien: {
@@ -299,6 +306,83 @@ export const GRUPPENTEXT: Record<string, Gruppentext> = {
     hinweis: {
       de: 'Landesweite Erhebung von 2012. Obergriff, Fersen am Boden, gezählt wird, wenn die Brust das Band 20 cm unter der Stange berührt. Tempo und Abbruchregel nennt die Quelle nicht.',
       en: 'Nationwide survey from 2012. Overhand grip, heels on the floor; a repetition counts when the chest touches the band 20 cm below the bar. The source does not state pace or stopping rule.',
+    },
+  },
+  plank_formfehler: {
+    name: { de: 'Kinder aus Kanada, gleiches Lebensjahr, jeder Formfehler zählt', en: 'Children in Canada, same year of age, every form fault counts' },
+    hinweis: {
+      de: 'Elf Standorte, keine Zufallsauswahl. Die Perzentile stammen aus einem Modell. Welche Formfehler zählen, steht im Handbuch zum Test; gelesen wurde dessen Ausgabe von 2017, gemessen wurde nach der Ausgabe davor.',
+      en: 'Eleven sites, no random sample. The percentiles come from a model. Which faults count is set out in the test manual; its 2017 edition was read, while testing followed the edition before.',
+    },
+  },
+  plank_band: {
+    name: { de: 'Erwachsene in Spanien, Männer und Frauen zusammen', en: 'Adults in Spain, men and women together' },
+    hinweis: {
+      de: 'Geschlechter gemischt, überwiegend jung (im Mittel 28 Jahre), sehr grosse Streuung. Werte der zweiten Sitzung, eine Woche nach der ersten. Vorher dreimal 20 s Unterarmstütz, Mobilisation und zehn Beckenheber.',
+      en: 'Both sexes mixed, mostly young (28 years on average), very wide spread. Values from the second session, one week after the first. Preceded by three 20 s planks, mobility work and ten hip raises.',
+    },
+  },
+  bank10rm_gefuehrt: {
+    name: { de: 'Studenten in den USA, Bankdrücken mit Herantasten, gleiche Gewichtsklasse', en: 'Students in the USA, bench press worked up in sets, same weight class' },
+    hinweis: {
+      de: 'Männer einer Hochschule, zu Beginn eines Kraftkurses. In der Quelle fünf Übungen in zufälliger Reihenfolge, ohne Kniebeuge; die App misst zusätzlich eine Kniebeuge und fragt die Reihenfolge nicht ab. Gilt nicht für die Summe des Tests.',
+      en: 'Men at one university at the start of a strength course. The source tested five exercises in random order, without a squat; the app also measures a squat and does not ask about the order. Does not apply to the test total.',
+    },
+  },
+  front10rm_gefuehrt: {
+    name: { de: 'Studenten in den USA, Frontdrücken im Sitzen, gleiche Gewichtsklasse', en: 'Students in the USA, seated front press, same weight class' },
+    hinweis: {
+      de: 'Männer einer Hochschule, zu Beginn eines Kraftkurses. In der Quelle fünf Übungen in zufälliger Reihenfolge, ohne Kniebeuge; die App misst zusätzlich eine Kniebeuge und fragt die Reihenfolge nicht ab. Gilt nicht für die Summe des Tests.',
+      en: 'Men at one university at the start of a strength course. The source tested five exercises in random order, without a squat; the app also measures a squat and does not ask about the order. Does not apply to the test total.',
+    },
+  },
+  sprung105_drei_durchgaenge: {
+    name: { de: 'Freizeitaktive Erwachsene, bester von drei Durchgängen, gleiches Geschlecht', en: 'Recreationally active adults, best of three rounds, same sex' },
+    hinweis: {
+      de: 'Mehr als vier Stunden Training je Woche, im Mittel 37 Jahre. Mit einem optischen Gitter gemessen; andere Geräte hat die Quelle nicht verglichen. Ohne obere Altersgrenze in der Quelle; 60 ist eine Annahme von KYDON.',
+      en: 'More than four hours of training a week, 37 years on average. Measured with an optical grid; the source did not compare other devices. It gives no upper age limit; 60 is an assumption by KYDON.',
+    },
+  },
+  taaa_taekwondo: {
+    name: { de: 'Taekwondo, Männer mit Rot- oder Schwarzgurt aus dem Iran', en: 'Taekwondo, men with a red or black belt from Iran' },
+    hinweis: {
+      de: 'Mindestens drei Jahre Training. Von KYDON aus den Einzelwerten der Quelle gerechnet, ohne die 17-Jährigen. Ob ein Tritt beim Schlusssignal noch zählt, sagt die Quelle nicht.',
+      en: 'At least three years of training. Calculated by KYDON from the individual values of the source, without the 17-year-olds. The source does not say whether a kick at the final signal still counts.',
+    },
+  },
+  cooper_korea: {
+    name: { de: 'Gesunde Erwachsene in Südkorea, gleiches Geschlecht', en: 'Healthy adults in South Korea, same sex' },
+    hinweis: {
+      de: 'Auf der 400-m-Bahn nach 10 min lockerem Einlaufen. Alter 23 bis 54 Jahre, im Mittel 35. Keine Zufallsauswahl.',
+      en: 'On a 400 m track after 10 min of easy running. Ages 23 to 54, 35 on average. No random sample.',
+    },
+  },
+  cooper_finnland: {
+    name: { de: 'Junge Männer im Wehrdienst, Finnland', en: 'Young men in military service, Finland' },
+    hinweis: {
+      de: 'Jahrgang 1981, gemessen in den ersten Wochen des Wehrdienstes, im Mittel 19,5 Jahre. Wer unter 1200 m blieb oder einen BMI ab 35 hatte, ist nicht dabei; der Median liegt deshalb eher zu hoch. Den Ablauf beschreibt die Quelle kaum.',
+      en: 'Born in 1981, measured in the first weeks of military service, 19.5 years on average. Anyone below 1200 m or with a BMI of 35 or more is excluded, so the median tends to be too high. The source says little about the procedure.',
+    },
+  },
+  cooper_finnland_anteile: {
+    name: { de: 'Männer zu Beginn des Wehrdienstes, Finnland 2011', en: 'Men at the start of military service, Finland 2011' },
+    hinweis: {
+      de: 'Jahrgänge 1990 bis 1992. Die Quelle zählt, wie viele unter 2200 und unter 2800 m blieben; die Prozente hat KYDON daraus gerechnet, dazwischen ist nichts bekannt. Von 13 564 Männern fehlt bei 2756 das Laufergebnis. Den Ablauf beschreibt die Quelle kaum.',
+      en: 'Born 1990 to 1992. The source counts how many stayed below 2200 and below 2800 m; KYDON calculated the percentages from this, nothing is known in between. Of 13,564 men, 2,756 have no run result. The source says little about the procedure.',
+    },
+  },
+  shuttle5105_volleyball: {
+    name: { de: 'Volleyballerinnen eines Vereins, im Mittel 15 Jahre', en: 'Female volleyball players of one club, 15 years on average' },
+    hinweis: {
+      de: 'Mit der Lichtschranke gemessen. Deren Höhe, Ort und Auslösung nennt die Quelle nicht. Die Spielerinnen waren 12 bis 20 Jahre alt, im Mittel 15. Nur einzelne waren unter 13 oder volljährig. Zur Testreihe gehörten auch Sprünge, Sprint und T-Test; die Reihenfolge nennt die Quelle nicht.',
+      en: 'Measured with a light gate. The source does not state its height, position or trigger. The players were 12 to 20 years old, 15 on average. Only a few were under 13 or adults. The test series also included jumps, sprints and a T-test; the source does not state the order.',
+    },
+  },
+  lauf24_singapur: {
+    name: { de: 'Wehrpflichtige Männer in Singapur, 2,4 km', en: 'Male conscripts in Singapore, 2.4 km' },
+    hinweis: {
+      de: 'Erster gespeicherter Lauf je Person, im Mittel mit 20,7 Jahren, als Teil einer Testreihe. Die Quelle nennt nur die Grenzen der fünf gleich grossen Gruppen. Rund zwei Drittel der Männer fielen heraus, meist wegen fehlender Daten.',
+      en: 'First recorded run per person, aged 20.7 years on average, as part of a test series. The source only gives the limits of the five equally sized groups. About two thirds of the men were excluded, mostly because of missing data.',
     },
   },
   bank10rm_studenten: {

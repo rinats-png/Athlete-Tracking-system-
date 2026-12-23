@@ -14,6 +14,7 @@ import { useAppData } from '@/lib/store/AppDataProvider'
 import { formatDate } from '@/lib/format'
 import { localDay } from '@/domain/diary'
 import { pick } from '@/i18n/pick'
+import { useVariantSteps } from './ProcedurePanel'
 import { heatSensitive, matchingReferences, needsEffortConfirmation, possibleReferences, profileWouldHelp, withheldGap } from './preparation'
 
 /**
@@ -46,6 +47,7 @@ export function PreparationPanel({ test, measuredOn }: { test: TestDefinition; m
   const lastMethod = last ? statedMethod(last) : null
   const asksMethod = methodChoicesFor(test.slug).length > 0
 
+  const ownSteps = useVariantSteps(test)
   const purpose = pick(procedure.goal ?? test.summary, locale)
   const time = timeNeeded(test.slug)
   const fit = suitabilityOf(test)
@@ -70,7 +72,15 @@ export function PreparationPanel({ test, measuredOn }: { test: TestDefinition; m
           </Field>
         )}
         {timeSpec && <Field name="duration">{timeSpec}</Field>}
-        <Field name="instructions">{pick(test.instructions, locale)}</Field>
+        <Field name="instructions">
+          {/* Offen und vor der Kurzanleitung: Wer erst nach dem Messen wählt, hat nach dem falschen Ablauf gemessen. */}
+          {ownSteps && (
+            <span className="mb-1.5 block text-ink" data-testid="preparation-variant-rule">
+              {t('procedure.variantFirst')}
+            </span>
+          )}
+          {pick(test.instructions, locale)}
+        </Field>
         {fit && (
           <Field name="suitability">
             {suitabilityLines(fit, t, locale).map((line) => (

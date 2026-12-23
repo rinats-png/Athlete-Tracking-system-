@@ -764,8 +764,8 @@
       "small_sample": "El grupo de comparación tiene solo entre 30 y 49 personas. Por eso se muestra únicamente su valor central como orientación aproximada; un nivel o un rango no serían fiables con tan pocas personas.",
       "field_only": "La comparación es solo con personas que han participado en competiciones, no con todas las que entrenan. Por eso aparece la comparación con el campo de competición, pero ningún nivel.",
       "sample_unproven": "Hay valores de comparación para esta medición, pero el grupo es demasiado pequeño o la fuente no acredita cuántas personas distintas incluye. Por eso KYDON compara aquí solo con tus propios valores.",
-      "comparison_locked": "Existe una norma publicada para este test, pero su protocolo difiere del de la app — una comparación no sería válida. El valor sigue siendo comparable contigo mismo.",
-      "license_pending": "Existe una norma publicada para este grupo, pero su uso no está aclarado — no se muestra. El valor sigue siendo comparable contigo mismo.",
+      "comparison_locked": "Hay valores de comparación publicados para este test, pero su protocolo difiere del de la app — una comparación no sería válida. El valor sigue siendo comparable contigo mismo.",
+      "license_pending": "Hay valores de comparación publicados para este grupo, pero su uso no está aclarado — no se muestran. El valor sigue siendo comparable contigo mismo.",
       "reference_withdrawn": "El valor de comparación anterior de este test se ha retirado: la revisión de la fuente no lo confirmó para este grupo. El valor sigue siendo comparable contigo mismo.",
       "data_doubt": "Existen valores de comparación para este test, pero hay dudas sobre los datos originales de la fuente que no se han podido aclarar. Por eso KYDON compara aquí solo con tus propios valores.",
       "old_protocol": "Medido con unas instrucciones anteriores: sin valoración frente a valores de referencia.",
@@ -781,7 +781,7 @@
       "range_only": "Para este valor solo está documentado un intervalo, no un rango exacto. Por eso no hay nivel.",
       "missing_condition": "Falta una condición de esta prueba, por ejemplo la carga o la longitud de la piscina. Por eso no hay valoración.",
       "implausible_value": "Un valor guardado queda fuera de lo que este test puede medir. No se valora — revisa la entrada.",
-      "age_open": "Para tu edad no está aclarado a qué categoría de edad de la fuente perteneces. Hasta entonces no hay comparación. El valor sigue siendo comparable contigo mismo.",
+      "age_open": "Hay valores de comparación, pero la fuente no indica exactamente para qué edades valen. Por eso KYDON aquí solo compara con tus propios valores.",
       "protocol_deviation": "En esta medición consta una desviación del protocolo o una interrupción. Los valores de comparación solo valen para la ejecución completa.",
       "other_setting": "Los valores de comparación solo valen para una condición concreta, por ejemplo una sola repetición o un peso de balón fijo. Tu medición difiere y sigue siendo comparable contigo mismo.",
       "no_variant": "Los valores de referencia valen para una ejecución concreta del test. En esta medición no consta cómo se ejecutó; puedes añadirlo al corregir el valor.",
@@ -793,6 +793,7 @@
     "scaleLabel": "Escala de valoración",
     "ruleWithdrawn": "Regla retirada",
     "ruleRecalculated": "Valoración recalculada",
+    "stateMissing": "Sin estado de referencias anterior guardado",
     "orientationRange": "{{range}} · solo orientación"
   },
   "overview": {

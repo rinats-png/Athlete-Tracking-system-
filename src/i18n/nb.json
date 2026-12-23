@@ -764,8 +764,8 @@
       "small_sample": "Sammenligningsgruppen har bare 30 til 49 personer. Derfor vises bare gruppens midtverdi som grov orientering; et nivå eller en rangering ville ikke vært pålitelig med så få personer.",
       "field_only": "Det sammenlignes bare med personer som har deltatt i konkurranser, ikke med alle som trener. Derfor står sammenligningen med konkurransefeltet her, men ikke noe nivå.",
       "sample_unproven": "Det finnes sammenligningsverdier for denne målingen, men gruppen er for liten, eller kilden dokumenterer ikke hvor mange ulike personer den omfatter. Derfor sammenligner KYDON her bare med dine egne verdier.",
-      "comparison_locked": "Det finnes en publisert norm for denne testen, men protokollen avviker fra appens — en sammenligning ville ikke vært gyldig. Verdien forblir sammenlignbar med deg selv.",
-      "license_pending": "Det finnes en publisert norm for denne gruppen, men bruken er ikke avklart — den vises ikke. Verdien forblir sammenlignbar med deg selv.",
+      "comparison_locked": "Det finnes publiserte sammenligningsverdier for denne testen, men protokollen avviker fra appens — en sammenligning ville ikke vært gyldig. Verdien forblir sammenlignbar med deg selv.",
+      "license_pending": "Det finnes publiserte sammenligningsverdier for denne gruppen, men bruken er ikke avklart — de vises ikke. Verdien forblir sammenlignbar med deg selv.",
       "reference_withdrawn": "Den tidligere sammenligningsverdien for denne testen er trukket tilbake: gjennomgangen av kilden bekreftet den ikke for denne gruppen. Verdien forblir sammenlignbar med deg selv.",
       "data_doubt": "Det finnes sammenligningsverdier for denne testen, men det er tvil om de opprinnelige dataene i kilden som ikke lot seg avklare. Derfor sammenligner KYDON her bare med dine egne verdier.",
       "old_protocol": "Målt etter en tidligere instruksjon — ingen vurdering mot referanseverdier.",
@@ -781,7 +781,7 @@
       "range_only": "For denne verdien er bare et område dokumentert, ikke en nøyaktig rang. Derfor gis det ikke noe nivå.",
       "missing_condition": "En betingelse for denne testen mangler, for eksempel belastning eller bassenglengde. Derfor finnes det ingen vurdering.",
       "implausible_value": "En lagret verdi ligger utenfor det denne testen kan måle. Den blir ikke vurdert — kontroller det som er lagt inn.",
-      "age_open": "For alderen din er det ikke avklart hvilken aldersklasse i kilden du hører til. Inntil da finnes det ingen sammenligning. Verdien forblir sammenlignbar med deg selv.",
+      "age_open": "Det finnes sammenligningsverdier, men kilden oppgir ikke nøyaktig hvilken alder de gjelder for. Derfor sammenligner KYDON her bare med dine egne verdier.",
       "protocol_deviation": "Det er notert et avvik fra protokollen eller et avbrudd for denne målingen. Sammenligningsverdiene gjelder bare for fullstendig gjennomføring.",
       "other_setting": "Sammenligningsverdiene gjelder bare for en bestemt betingelse, for eksempel én enkelt repetisjon eller en fast ballvekt. Målingen din avviker og forblir sammenlignbar med deg selv.",
       "no_variant": "Referanseverdiene gjelder for en bestemt utførelse av testen. Ved denne målingen er det ikke notert hvordan den ble utført; du kan legge det til ved å korrigere verdien.",
@@ -793,6 +793,7 @@
     "scaleLabel": "Vurderingsskala",
     "ruleWithdrawn": "Regelen er trukket tilbake",
     "ruleRecalculated": "Vurderingen er beregnet på nytt",
+    "stateMissing": "Ingen tidligere referansestand lagret",
     "orientationRange": "{{range}} · bare til orientering"
   },
   "overview": {

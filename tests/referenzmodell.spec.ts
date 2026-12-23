@@ -62,7 +62,9 @@ test.describe('Pflichtfelder', () => {
 
   test('jeder Eintrag trägt Kategorien, die zu seinen Merkmalen passen', () => {
     const je = (kohorte: string) => new Set(REFERENZBASIS.eintraege.filter((e) => e.gruppe.kohorte === kohorte).map((e) => e.kategorien.join()))
-    expect([...je('population')]).toEqual(['R3'])
+    // R2 nur, wo die Quelle Männer und Frauen zusammen ausweist.
+    expect([...je('population')].sort()).toEqual(['R2', 'R3'])
+    expect(REFERENZBASIS.eintraege.filter((e) => e.kategorien.includes('R2')).every((e) => e.geschlecht === 'all')).toBe(true)
     expect([...je('athlete')].sort()).toEqual(['R4', 'R4,R5', 'R4,R6'])
     const m = { kohorte: 'population', alter: false, geschlecht: false, niveau: false, position: false } as const
     expect(kategorienAus(m)).toEqual(['R1'])
@@ -276,7 +278,7 @@ function gespeichert(over: Partial<StoredResult> = {}): StoredResult {
 const KIND = { sex: 'male' as const, birthDate: null, disciplineIds: [] }
 const REGEL = 'grip-dodds-male-10'
 /** Ein gedachter früherer Stand, an dem die Regel anders aussah. */
-const FRUEHER = '2026-12-01'
+const FRUEHER = REFERENZSTAENDE[0].version
 
 /** Tauscht die aktive Fassung der Regel (null = zurückgezogen) und legt die bisherige ins Archiv. */
 function nachAenderung<T>(neu: ((e: ReferenceEntry) => ReferenceEntry) | null, run: () => T): T {
@@ -342,7 +344,7 @@ test.describe('Bauprüfung der Referenzstände', () => {
     pruefeStaende({ version: REFERENCE_VERSION, aktiv: REFERENCES, staende: REFERENZSTAENDE, archiv: ARCHIVED_REFERENCES, zurueckgezogen: WITHDRAWN_REFERENCES, ...over }).join('\n')
   const NEU = '2099-01-01'
   /** Eine Regel ohne frühere Fassung im Archiv. */
-  const STANDREGEL = GROSS
+  const STANDREGEL = REFERENCES.find((e) => ruleIdOf(e) === e.id && !ARCHIVED_REFERENCES.some((a) => a.entry.id === e.id))!.id!
   const alt = REFERENCES.find((e) => e.id === STANDREGEL)!
   const geaendert = REFERENCES.map((e) => (e === alt ? { ...e, ageMax: 11 } : e))
   const entfernt = REFERENCES.filter((e) => e !== alt)

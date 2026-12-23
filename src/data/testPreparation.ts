@@ -90,7 +90,7 @@ const TIMES: readonly (readonly [TestTime, string])[] = [
   [{ own: 'hold' }, 'judogi_chin_up_hold mcgill_flexor_endurance trunk_extension_endurance'],
   [{ own: 'holdSides' }, 'side_plank_endurance'],
   [{ own: 'stages' }, 'vo2max_ergospirometry ksat_karate fencing_endurance_test yo_yo_ir1'],
-  [{ test: 120, pause: 50 }, 'taaa_test'],
+  [{ test: 120, pause: 50, extra: ['warmup'] }, 'taaa_test'],
   [{ test: 1320, extra: ['rest'] }, 'critical_power_test'],
   [{ pause: 100, extra: ['warmup', 'tries'] }, 'repeated_sprint_ability'],
   [{ test: 60, extra: ['load'] }, 'hr_recovery_60s'],

@@ -28,7 +28,7 @@ const TONE = { better: 'text-good', worse: 'text-critical', within_noise: 'text-
  * wohin die Reihe zeigt und wo der Wert gegenüber anderen steht — vier
  * getrennte Aussagen.
  */
-export function DevelopmentBlock({ results, result, chart = true, hideReference = false, className }: { results: StoredResult[]; result: StoredResult; /** Kurve ab der dritten Messung; aus, wo schon eine steht. */ chart?: boolean; /** Ohne jede Vergleichsgruppe steht der Grund schon daneben. */ hideReference?: boolean; className?: string }) {
+export function DevelopmentBlock({ results, result, chart = true, hideReference = false, stateShown = false, className }: { results: StoredResult[]; result: StoredResult; /** Kurve ab der dritten Messung; aus, wo schon eine steht. */ chart?: boolean; /** Ohne jede Vergleichsgruppe steht der Grund schon daneben. */ hideReference?: boolean; /** Der Hinweis auf den Referenzstand steht schon daneben. */ stateShown?: boolean; className?: string }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const { data, coachMaxAge } = useAppData()
@@ -93,7 +93,7 @@ export function DevelopmentBlock({ results, result, chart = true, hideReference 
 
       {selected && (
         <div className="mt-3" aria-live="polite" data-testid="development-comparison" data-key={selected.key} data-verdict={selected.verdict ?? 'none'}>
-          {selected.personal ? <OwnComparison a={a} option={selected} result={result} /> : <OtherComparison option={selected} />}
+          {selected.personal ? <OwnComparison a={a} option={selected} result={result} /> : <OtherComparison option={selected} rated={stateShown ? null : { result, context: ratingContextOf(data.profile) }} />}
         </div>
       )}
 
@@ -242,12 +242,12 @@ function OwnComparison({ a, option, result }: { a: PerformanceAssessment; option
 }
 
 /** Vergleich mit anderen: sagt, wo der Wert steht — nichts über die eigene Entwicklung. */
-function OtherComparison({ option }: { option: ComparisonOption }) {
+function OtherComparison({ option, rated }: { option: ComparisonOption; rated: Parameters<typeof BenchmarkRow>[0]['rated'] }) {
   const { t } = useTranslation()
   return (
     <>
       <ul className="-mx-4">
-        <BenchmarkRow comparison={option.reference!} />
+        <BenchmarkRow comparison={option.reference!} rated={rated} />
       </ul>
       <p className="mt-1 text-[12px] leading-relaxed text-ink-muted">{t('development.otherNote')}</p>
     </>

@@ -1,15 +1,4 @@
 {
-  "exclusion": {
-    "used_one": "Aus {{count}} Wert",
-    "used_other": "Aus {{count}} Werten",
-    "noValue": "{{count}} ohne gültigen Wert",
-    "incomparable": "{{count}} nicht vergleichbar (Angabe fehlt oder nicht nachprüfbar)",
-    "outdated": "{{count}} nach früherer Anleitung",
-    "method": "{{count}} anders gemessen",
-    "older": "{{count}}-mal zählt eine ältere Messung, die jüngste fliesst nicht ein",
-    "unused": "Gemessen, fliesst nicht ein",
-    "title": "Nicht eingeflossen"
-  },
   "evaluation": {
     "gap": {
       "no_norm": "Für diesen Test gibt es keine geprüfte Norm.",
@@ -32,13 +21,25 @@
       "pull_up_max_reps": "Ablauf weicht ab: In der Quelle wurde an einem Balken gezogen, nicht an einer Stange.",
       "vertical_jump_reach": "Ablauf nicht vollständig bekannt: Die Quelle nennt weder Zahl der Versuche noch Wertung und Armschwung.",
       "shuttle_5x5m": "Ablauf nicht vollständig bekannt: Die Quelle nennt weder Zeitmessung noch Start.",
-      "seated_med_ball_throw": "Ablauf nicht vollständig bekannt: Die Quelle nennt weder Beinstellung noch Messpunkt."
+      "seated_med_ball_throw": "Ablauf nicht vollständig bekannt: Die Quelle nennt weder Beinstellung noch Messpunkt.",
+      "cooper_12min": "Ablauf nicht vollständig bekannt: Die Quelle beschreibt Ablauf und Ort des Laufs kaum.",
+      "standing_broad_jump": "Ablauf nicht vollständig bekannt: Die Quelle nennt den Messpunkt der Landung nicht.",
+      "shuttle_5_10_5": "Ablauf nicht vollständig bekannt: Die Quelle nennt weder Höhe noch Ort und Auslösung der Lichtschranke.",
+      "row_2000m_time": "Ablauf nicht vollständig bekannt: Die Quelle nennt weder Dämpfer noch Zahl der Versuche.",
+      "row_2000m_power": "Ablauf nicht vollständig bekannt: Die Quelle nennt weder Dämpfer noch Vorermüdung.",
+      "wingate_30s": "Ablauf nicht vollständig bekannt: Die Quelle nennt weder Start noch Sitzhaltung.",
+      "inverted_row_max_reps": "Ablauf nicht vollständig bekannt: Die Quelle nennt weder Tempo noch Abbruchregel.",
+      "bench_press_1rm": "Ablauf nicht vollständig bekannt: Die Quelle nennt nicht, ob die Stange die Brust berühren und die Arme gestreckt sein mussten.",
+      "taaa_test": "Ablauf nicht vollständig bekannt: Die Quelle nennt nicht, ob ein Tritt beim Schlusssignal zählt.",
+      "squat_jump": "Ablauf nicht vollständig bekannt: Die Quelle nennt nicht, ob der beste oder der mittlere Versuch zählt."
     },
     "class": {
       "modelled": "Modellierte Referenz: Die Quelle hat diese Werte mit einem statistischen Modell berechnet, nicht direkt an den Gemessenen abgezählt. Sie sind keine Norm.",
       "simulated": "Modellierte Referenz: Die Quelle hat Einzelwerte aus Mittelwert und Streuung anderer Studien simuliert und daraus ein Modell gerechnet. Sie sind keine Norm."
     },
-    "attempts": "Abweichende Versuchszahl: {{source}} Versuche in der Quelle, {{app}} in der App. Mehr Versuche heben den besten Wert im Schnitt leicht an."
+    "attempts": "Abweichende Versuchszahl: {{source}} Versuche in der Quelle, {{app}} in der App. Mehr Versuche heben den besten Wert im Schnitt leicht an.",
+    "deviationAssumed": "KYDON nimmt an, dass der Ablauf sonst dem der App entspricht.",
+    "levelAssigned": "Leistungsniveau: Die Stufen der App nennt die Quelle nicht. KYDON hat ihre Gruppe «{{levels}}» zugeordnet."
   },
   "observation": {
     "title": "Beobachtungswerte",
@@ -181,7 +182,9 @@
     "scoringNote": "Eine Einordnung gibt die App nur, wo eine belegte Referenz hinterlegt ist.",
     "figure": "Skizze",
     "imageAlt": "Illustration zum Test: {{name}}",
-    "houseRule": "KYDON-Regel, nicht wissenschaftlich geprüft: Aufwärmen, Aufwärmsätze, Pausen und Wiederholungsabstände legt KYDON fest."
+    "houseRule": "KYDON-Regel, nicht wissenschaftlich geprüft: Aufwärmen, Aufwärmsätze, Pausen und Wiederholungsabstände legt KYDON fest.",
+    "variantRule": "Wählst du beim Eintragen eine Variante mit eigenem Ablauf, gilt deren Ablauf statt dieser Anleitung.",
+    "variantFirst": "Einige Varianten dieses Tests haben einen eigenen Ablauf. Wähle deine Variante vor dem Messen: Ihr Ablauf gilt dann statt dieser Kurzanleitung."
   },
   "compare": {
     "title": "Athletenvergleich",
@@ -1128,6 +1131,8 @@
     "withdrawn": "Die Referenzregel von damals (Referenzstand {{version}}) wird nicht mehr verwendet. Was hier steht, folgt dem heutigen Stand ({{current}}). Dein Messwert ist unverändert.",
     "formerGroup": "Damals verglichen mit: {{group}}.",
     "formerRating": "Damalige Einordnung: {{rating}}.",
+    "stampMissing": "Zu dieser Messung ist kein früherer Referenzstand gespeichert. Der Vergleich folgt dem heutigen Stand ({{current}}).",
+    "stampState": "Einordnung nach Referenzstand vom {{version}}.",
     "targetLineClose": "Für «{{level}}» verlangt diese Referenz {{value}}. Der Abstand zu deinem Wert ist kleiner als die angezeigte Genauigkeit.",
     "ageRecalculated": "{{metric}}: mit dem Alter am Messdatum ({{age}} Jahre) neu berechnet. Gespeichert ist {{value}}.",
     "ageAdded": "{{metric}}: mit dem Alter am Messdatum ({{age}} Jahre) berechnet. Beim Speichern gab es keinen Wert.",
@@ -2791,7 +2796,6 @@
       "tooOld": "Der letzte importierte Lauf ist über ein Jahr her; die Auswertung umfasst nur die letzten 365 Tage.",
       "sourceNote": "Alle Werte werden aus deinen importierten Einheiten auf diesem Gerät berechnet.",
       "form": {
-        "estimatedRest": "Ohne eigenen Ruhepuls im Profil ist die Belastung von {{n}} Einheiten mit Puls geschätzt (angenommen: 50).",
         "title": "Formkurve",
         "sub": "Fitness und Ermüdung aus deiner Belastung",
         "words": {
@@ -2817,7 +2821,8 @@
         "gapDiary_one": "Davon {{count}} mit Training nur im Tagebuch: Diese Last fehlt hier und zählt erst, wenn die Einheit als Aktivität importiert ist.",
         "gapDiary_other": "Davon {{count}} mit Training nur im Tagebuch: Diese Last fehlt hier und zählt erst, wenn die Einheit als Aktivität importiert ist.",
         "note": "Form = Fitness minus Ermüdung (Banister, 42 und 7 Tage). Die Belastung ist Dauer mal Pulsanteil zum Quadrat. KYDON-Regel, nicht wissenschaftlich geprüft: Die Grenzen der Wörter hat KYDON selbst gewählt. «Frisch» heißt nur weniger Belastung als zuvor und ist keine Freigabe.",
-        "estimated": "Bei {{n}} Einheiten ohne Puls ist die Belastung geschätzt."
+        "estimated": "Bei {{n}} Einheiten ohne Puls ist die Belastung geschätzt.",
+        "estimatedRest": "Ohne eigenen Ruhepuls im Profil ist die Belastung von {{n}} Einheiten mit Puls geschätzt (angenommen: 50)."
       },
       "year": {
         "title": "Dein Jahr",
@@ -2845,8 +2850,6 @@
         "ringsAltNoGoal": "Wochen mit mindestens drei Läufen: {{hits}} von {{weeks}}"
       },
       "pred": {
-        "timeTotal": "Gerechnet mit der Gesamtzeit {{total}}; die Bewegungszeit war {{moving}}.",
-        "timeMoving": "Für diesen Lauf fehlt die Gesamtzeit: gerechnet mit der Bewegungszeit.",
         "title": "Rennprognose",
         "sub": "Aus deinem jüngsten Rennen der letzten 150 Tage, sonst deinem stärksten Lauf: VDOT {{vdot}} ({{km}} km am {{date}})",
         "half": "Halbmarathon",
@@ -2859,7 +2862,9 @@
           "safe": "Zurückhaltend"
         },
         "outlookText": "Dein Ziel {{target}} liegt gegenüber der Spanne {{low}} bis {{high}}.",
-        "note": "Die Zeiten sind eine Spanne, keine Zusage. Sie gelten für flache Strecken, gute Tage und passendes Training; Hitze, Gelände und Tagesform verschieben sie. Beim Marathon ist die Schätzung bei Freizeitläufern oft mindestens 10 Minuten zu schnell (Vickers & Vertosick 2016). Beide Enden der Spanne kommen aus demselben Lauf (oben mit Strecke und Datum): eines nach VDOT, eines nach Riegel."
+        "note": "Die Zeiten sind eine Spanne, keine Zusage. Sie gelten für flache Strecken, gute Tage und passendes Training; Hitze, Gelände und Tagesform verschieben sie. Beim Marathon ist die Schätzung bei Freizeitläufern oft mindestens 10 Minuten zu schnell (Vickers & Vertosick 2016). Beide Enden der Spanne kommen aus demselben Lauf (oben mit Strecke und Datum): eines nach VDOT, eines nach Riegel.",
+        "timeTotal": "Gerechnet mit der Gesamtzeit {{total}}; die Bewegungszeit war {{moving}}.",
+        "timeMoving": "Für diesen Lauf fehlt die Gesamtzeit: gerechnet mit der Bewegungszeit."
       },
       "pace": {
         "title": "Tempo bei gleichem Puls",
@@ -2887,14 +2892,14 @@
         "alt": "Läufe nach Wochentag"
       },
       "rec": {
-        "movingOnly": "Bewegungszeit",
-        "movingAlso": "bewegt {{time}}",
         "title": "Rekorde",
         "longest": "Längster Lauf",
         "week": "Stärkste Woche",
         "elev": "Meiste Höhenmeter",
         "early": "Frühester Start",
-        "month": "Stärkster Monat"
+        "month": "Stärkster Monat",
+        "movingOnly": "Bewegungszeit",
+        "movingAlso": "bewegt {{time}}"
       },
       "shoes": {
         "title": "Schuhe",
@@ -6526,8 +6531,8 @@
         "wrongView": "falsche Ansicht",
         "romOutlier": "Bewegungsumfang weicht stark von den übrigen ab",
         "tempoOutlier": "Dauer weicht stark von den übrigen ab",
-        "ambiguous": "nicht eindeutig, welche Versuche gelten – bitte wiederholen",
-        "extra": "mehr als {{max}} Wiederholungen, nicht nötig"
+        "extra": "mehr als {{max}} Wiederholungen, nicht nötig",
+        "ambiguous": "nicht eindeutig, welche Versuche gelten – bitte wiederholen"
       },
       "doneTitle": "Referenz aufgenommen: {{name}}",
       "failed": "Zu wenige brauchbare Wiederholungen ({{ok}}, nötig mindestens {{min}}). Wiederhole die Aufnahme oder speichere nur die Ausgangsstellung.",
@@ -7077,7 +7082,6 @@
     "noSportHint": "Danach schlägt KYDON genau die Tests vor, die für deine Disziplin gemessen werden."
   },
   "historyHome": {
-    "rateRenamed": "Die Reihe beginnt neu: Für diesen Bildschirm meldet die App jetzt {{now}} Hz statt {{before}} Hz. Frühere Messungen bleiben gespeichert, werden aber nicht mit den neuen verglichen.",
     "eyebrow": "Verlauf",
     "title": "Entwicklung",
     "intro": "Jeder Test über die Zeit — absolut und, wo sinnvoll, in Prozent.",
@@ -7114,7 +7118,8 @@
     "errorUnknown": "Deine übliche Schwankung ist ab fünf Messungen bekannt. Bis dahin steht hier weder besser noch schlechter.",
     "deviceOnly": "Nur Messungen auf diesem Gerät: {{device}}. Andere Geräte messen anders und werden nicht verglichen.",
     "otherProtocol": "Nicht in der Kurve, weil anders gemessen (Methode, Ausführung, Protokoll oder Last): {{count}}. Verglichen wird nur, was unter denselben Bedingungen gemessen wurde.",
-    "noBasis": "Ob das mehr ist als Schwankung, lässt sich hier nicht sagen."
+    "noBasis": "Ob das mehr ist als Schwankung, lässt sich hier nicht sagen.",
+    "rateRenamed": "Die Reihe beginnt neu: Für diesen Bildschirm meldet die App jetzt {{now}} Hz statt {{before}} Hz. Frühere Messungen bleiben gespeichert, werden aber nicht mit den neuen verglichen."
   },
   "radar": {
     "title": "Leistungsprofil",
@@ -7810,18 +7815,87 @@
     "criticalSpeedRuns": "Hier zählen nur 1,5 Meilen, 2 Meilen, 5 km und Cooper. Der Critical-Speed-Test und der 3-Minuten-Test zeigen ihren eigenen Wert beim Test."
   },
   "caveat": {
-    "noTransitions": "Ohne Wechselzeit: Die Gesamtzeit enthält nur Läufe und Stationen.",
     "noDistance": "Strecke nicht angegeben. Verglichen wird nur mit Ergebnissen, bei denen sie ebenfalls fehlt; die Strecken können verschieden gewesen sein.",
     "vo2maxIft": "VO2max ist hier eine Schätzung aus Daten von Spielern um 16 Jahre. Schon mit 19,5 Jahren lag sie im Mittel rund 4 ml/kg/min zu hoch; für andere Altersgruppen ist sie nicht geprüft.",
     "pmax": "Pmax kommt aus der Verlängerung einer Geraden. Liegen die Sprunghöhen mit und ohne Zusatzlast nahe beieinander, wird sie stark überschätzt: Wähle Lasten, die die Höhe deutlich senken.",
     "ruffierOrder": "Der Puls nach der Belastung liegt unter dem Ruhepuls. Bitte die Eingaben prüfen.",
     "dropHeight": "Die Sprunghöhe ist aus der Flugzeit gerechnet; die eingetragene Höhe zählt nicht.",
-    "boscoFlight": "Die mittlere Flugzeit je Sprung ist unrealistisch lang. Bitte Flugzeit und Zahl der Sprünge prüfen."
+    "boscoFlight": "Die mittlere Flugzeit je Sprung ist unrealistisch lang. Bitte Flugzeit und Zahl der Sprünge prüfen.",
+    "noTransitions": "Ohne Wechselzeit: Die Gesamtzeit enthält nur Läufe und Stationen."
   },
   "variants": {
     "lineRule": {
       "3": "Beide Füsse über die Linie, in der Halle"
+    },
+    "stopRule": {
+      "3": "Mit Band, eine Verwarnung",
+      "4": "Jeder Formfehler zählt, eine Korrektur"
+    },
+    "pressExercise": {
+      "3": "Bankdrücken, festgelegtes Herantasten",
+      "4": "Frontdrücken im Sitzen, festgelegtes Herantasten"
+    },
+    "jumpForm": {
+      "3": "5 beste Sprünge, bester von 3 Durchgängen"
+    },
+    "runDistance": {
+      "1": "1,5 Meilen (2414 m)",
+      "2": "2,4 km (2400 m)"
+    },
+    "startForm": {
+      "1": "Andere Ausführung",
+      "2": "Dreipunktstart, 30 s Pause"
     }
+  },
+  "variantSteps": {
+    "stopRule": {
+      "3": "Vorher dreimal 20 s Unterarmstütz, Mobilisation, zehn Beckenheber. Band 3 cm unter den Beckenkämmen spannen. Ellbogen 90°, Handflächen flach, Füsse zusammen. Die Zeit läuft, sobald die Knie abheben. Erste Berührung des Bands: Verwarnung. Zweite: Ende.",
+      "4": "Ellbogen unter den Schultern, Hände und Füsse zusammen, Blick auf die Hände. Als Fehler zählen: Hüfte zu hoch oder zu tief, Kopf aus der Linie, Schultern nicht über den Ellbogen, Knie gebeugt. Beim ersten Fehler korrigieren, die Uhr läuft weiter. Ende beim zweiten Fehler, nach 10 s ohne Korrektur oder bei Aufgabe."
+    },
+    "pressExercise": {
+      "3": "5 bis 10 min aufwärmen. Mit einer Last beginnen, die sicher 5- bis 8-mal gelingt. Rund 3 min Pause, dann mehr Gewicht, insgesamt 5 bis 8 Sätze. Es zählt die höchste Last für 10 saubere Wiederholungen, nicht bis zum Versagen. Hilfe macht den Versuch ungültig. Nur mit Sicherungsperson oder Ablagen.",
+      "4": "Lehne auf 75°, Stange vor dem Gesicht bis direkt unter das Kinn. 5 bis 10 min aufwärmen. Mit einer Last beginnen, die sicher 5- bis 8-mal gelingt. Rund 3 min Pause, dann mehr Gewicht, insgesamt 5 bis 8 Sätze. Es zählt die höchste Last für 10 saubere Wiederholungen, nicht bis zum Versagen. Hilfe macht den Versuch ungültig. Nur mit Sicherungsperson oder Ablagen."
+    },
+    "jumpForm": {
+      "3": "15 min aufwärmen, dann drei maximale Einzelsprünge, 4 min Pause und ein lockerer Probedurchgang. Danach drei Durchgänge mit 90 s Pause: ein Sprung zum Start, der nicht zählt, dann zehn Sprünge ohne Pause, Hände an den Hüften, Knie und Hüfte steif. Je Durchgang das Mittel der fünf Sprünge mit dem höchsten Index; der beste Durchgang zählt. Hohe Belastung: nur ausgeruht und beschwerdefrei."
+    },
+    "lineRule": {
+      "3": "In der Halle auf 5 m, fünf Strecken. An jeder Linie beide Füsse ganz darüber. Verglichen wird mit dem schnelleren von zwei Läufen."
+    },
+    "runDistance": {
+      "2": "Sechs volle Runden auf der Innenbahn einer 400-m-Bahn, so schnell wie möglich. Zeit vom Start bis zum Ende der sechsten Runde."
+    },
+    "startForm": {
+      "2": "In der Halle, Marken 4,57 m auseinander. Dreipunktstart, auf Kommando zuerst nach rechts. Jede Linie mit der Hand berühren. Zeit mit der Lichtschranke. Drei Versuche mit 30 s Pause, der schnellste zählt."
+    }
+  },
+  "fields": {
+    "taaaKicks1": "Tritte im Intervall 1",
+    "taaaKicks2": "Tritte im Intervall 2",
+    "taaaKicks3": "Tritte im Intervall 3",
+    "taaaKicks4": "Tritte im Intervall 4",
+    "taaaKicks5": "Tritte im Intervall 5",
+    "taaaKicks6": "Tritte im Intervall 6",
+    "runDistance": "Gelaufene Strecke",
+    "startForm": "Start und Pausen"
+  },
+  "metrics": {
+    "taaa_kicks_mean": "Tritte je Intervall, Mittel",
+    "taaa_kicks_max": "Tritte, bestes Intervall",
+    "taaa_kicks_min": "Tritte, schwächstes Intervall",
+    "taaa_fatigue_percent": "Ermüdungsindex (%)",
+    "peakForceWeakerN": "Kraft der schwächeren Seite"
+  },
+  "exclusion": {
+    "used_one": "Aus {{count}} Wert",
+    "used_other": "Aus {{count}} Werten",
+    "noValue": "{{count}} ohne gültigen Wert",
+    "incomparable": "{{count}} nicht vergleichbar (Angabe fehlt oder nicht nachprüfbar)",
+    "outdated": "{{count}} nach früherer Anleitung",
+    "method": "{{count}} anders gemessen",
+    "older": "{{count}}-mal zählt eine ältere Messung, die jüngste fliesst nicht ein",
+    "unused": "Gemessen, fliesst nicht ein",
+    "title": "Nicht eingeflossen"
   },
   "quality": {
     "partialReps": "Mehr als 2 Restwiederholungen gibt es nicht: die dritte schliesst die Runde. Ohne Vergleich.",
@@ -7832,8 +7906,5 @@
     "rsiNoHeight": "Flugzeit oder Sprunghöhe fehlt. Ohne eine der beiden gibt es keinen Reaktivkraftindex.",
     "repsFirst30": "In den ersten 30 s stehen mehr Wiederholungen als insgesamt. Prüfe beide Zahlen.",
     "fvPair": "Zusatzlast und Sprunghöhe gehören zusammen. Mit nur einer Angabe zählt dieser Sprung nicht."
-  },
-  "metrics": {
-    "peakForceWeakerN": "Kraft der schwächeren Seite"
   }
 }

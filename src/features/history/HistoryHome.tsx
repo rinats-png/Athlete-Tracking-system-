@@ -18,7 +18,7 @@ import { WithoutValueList } from '@/features/shared/WithoutValueList'
 import { useLocale } from '@/features/shared/useLocale'
 import { PlanRetest } from './PlanRetest'
 import { useAppData } from '@/lib/store/AppDataProvider'
-import { getTest } from '@/data/testCatalog'
+import { getTest, testOf } from '@/data/testCatalog'
 import { journey } from '@/domain/journey'
 import { comparableDevice, comparableResults } from '@/domain/change'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
@@ -71,7 +71,6 @@ export function HistoryHome() {
   }, [data.results])
 
   const activeSlug = selected ?? measured[0]?.slug ?? null
-  const test = activeSlug ? getTest(activeSlug) : null
   const device = activeSlug ? comparableDevice(data.results, activeSlug) : null
   const shown = useMemo(() => {
     if (!activeSlug) return []
@@ -79,6 +78,8 @@ export function HistoryHome() {
     const cutoff = days == null ? 0 : Date.now() - days * 86_400_000
     return comparableResults(data.results, activeSlug, device).filter((r) => new Date(r.performedAt).getTime() >= cutoff)
   }, [data.results, activeSlug, range, device])
+  // Die Einheit der gezeigten Messungen; alte und neue Fassung stehen nie zusammen in einer Kurve.
+  const test = activeSlug ? testOf(activeSlug, shown[0]?.values) : null
   const points = useMemo(() => shown.map((r) => ({ performedAt: r.performedAt, value: r.score as number, testSlug: r.testSlug, protocol: r.protocol, values: r.values })), [shown])
   const line = useMemo(() => (activeSlug ? testTrend(shown, activeSlug).line : null), [shown, activeSlug])
   // Andere Geräte nennt schon der Gerätehinweis; hier zählt nur, was am selben Gerät anders gemessen ist.

@@ -1,15 +1,4 @@
 {
-  "exclusion": {
-    "used_one": "A partir de {{count}} valor",
-    "used_other": "A partir de {{count}} valores",
-    "noValue": "{{count}} sin valor válido",
-    "incomparable": "{{count}} no comparable(s) (falta un dato o no es verificable)",
-    "outdated": "{{count}} según una instrucción anterior",
-    "method": "{{count}} medido(s) de otra forma",
-    "older": "{{count}} vez/veces cuenta una medición anterior; la más reciente no se incluye",
-    "unused": "Medido, no incluido",
-    "title": "No incluidos"
-  },
   "evaluation": {
     "gap": {
       "no_norm": "No hay ninguna norma verificada para este test.",
@@ -32,13 +21,25 @@
       "pull_up_max_reps": "Procedimiento distinto: en la fuente se hicieron las dominadas en una viga, no en una barra.",
       "vertical_jump_reach": "Procedimiento no del todo conocido: la fuente no indica el número de intentos, la valoración ni el impulso de brazos.",
       "shuttle_5x5m": "Procedimiento no del todo conocido: la fuente no indica el cronometraje ni la salida.",
-      "seated_med_ball_throw": "Procedimiento no del todo conocido: la fuente no indica la posición de las piernas ni el punto de medición."
+      "seated_med_ball_throw": "Procedimiento no del todo conocido: la fuente no indica la posición de las piernas ni el punto de medición.",
+      "cooper_12min": "Procedimiento no del todo conocido: la fuente apenas describe el desarrollo y el lugar de la carrera.",
+      "standing_broad_jump": "Procedimiento no del todo conocido: la fuente no indica el punto de medición de la caída.",
+      "shuttle_5_10_5": "Procedimiento no del todo conocido: la fuente no indica la altura, la posición ni la activación de la fotocélula.",
+      "row_2000m_time": "Procedimiento no del todo conocido: la fuente no indica el ajuste del regulador ni el número de intentos.",
+      "row_2000m_power": "Procedimiento no del todo conocido: la fuente no indica el ajuste del regulador ni la fatiga previa.",
+      "wingate_30s": "Procedimiento no del todo conocido: la fuente no indica la salida ni la posición en el sillín.",
+      "inverted_row_max_reps": "Procedimiento no del todo conocido: la fuente no indica el ritmo ni la regla de parada.",
+      "bench_press_1rm": "Procedimiento no del todo conocido: la fuente no indica si la barra debía tocar el pecho y los brazos quedar extendidos.",
+      "taaa_test": "Procedimiento no del todo conocido: la fuente no indica si cuenta una patada en la señal final.",
+      "squat_jump": "Procedimiento no del todo conocido: La fuente no indica si cuenta el mejor intento o la media."
     },
     "class": {
       "modelled": "Referencia modelada: la fuente calculó estos valores con un modelo estadístico, no los contó directamente en las personas medidas. No son una norma.",
       "simulated": "Referencia modelada: la fuente simuló valores individuales a partir de las medias y dispersiones de otros estudios y ajustó un modelo a ellos. No son una norma."
     },
-    "attempts": "Número de intentos distinto: {{source}} en la fuente, {{app}} en la app. De media, más intentos mejoran ligeramente el mejor valor."
+    "attempts": "Número de intentos distinto: {{source}} en la fuente, {{app}} en la app. De media, más intentos mejoran ligeramente el mejor valor.",
+    "deviationAssumed": "KYDON supone que, por lo demás, el procedimiento coincide con el de la app.",
+    "levelAssigned": "Nivel: la fuente no usa los niveles de la app. KYDON asignó su grupo a «{{levels}}»."
   },
   "observation": {
     "title": "Observaciones",
@@ -181,7 +182,9 @@
     "scoringNote": "La app solo clasifica un resultado donde hay una referencia documentada.",
     "figure": "Esquema",
     "imageAlt": "Ilustración de la prueba: {{name}}",
-    "houseRule": "Regla de KYDON, sin revisión científica: El calentamiento, las series de aproximación, las pausas y los intervalos entre repeticiones los fija KYDON."
+    "houseRule": "Regla de KYDON, sin revisión científica: El calentamiento, las series de aproximación, las pausas y los intervalos entre repeticiones los fija KYDON.",
+    "variantRule": "Si al registrar eliges una variante con procedimiento propio, ese procedimiento sustituye a estas instrucciones.",
+    "variantFirst": "Algunas variantes de esta prueba tienen su propio procedimiento. Elige tu variante antes de medir: su procedimiento sustituye entonces a estas instrucciones breves."
   },
   "compare": {
     "title": "Comparación de atletas",
@@ -1128,6 +1131,8 @@
     "withdrawn": "La regla de referencia de entonces (versión de referencias {{version}}) ya no se utiliza. Lo que ves aquí sigue la versión actual ({{current}}). Tu valor medido no ha cambiado.",
     "formerGroup": "Entonces se comparó con: {{group}}.",
     "formerRating": "Valoración de entonces: {{rating}}.",
+    "stampMissing": "No hay un estado de referencias anterior guardado para esta medición. La comparación sigue el estado actual ({{current}}).",
+    "stampState": "Clasificación según el estado de referencias del {{version}}.",
     "targetLineClose": "Para «{{level}}» esta referencia exige {{value}}. La distancia a tu valor es menor que la precisión mostrada.",
     "ageRecalculated": "{{metric}}: recalculado con la edad en la fecha de la medición ({{age}} años). El valor guardado es {{value}}.",
     "ageAdded": "{{metric}}: calculado con la edad en la fecha de la medición ({{age}} años). Al guardar no había ningún valor.",
@@ -2791,7 +2796,6 @@
       "tooOld": "La última carrera importada tiene más de un año; el análisis solo abarca los últimos 365 días.",
       "sourceNote": "Todos los valores se calculan con tus sesiones importadas en este dispositivo.",
       "form": {
-        "estimatedRest": "Sin tu pulso en reposo en el perfil, la carga de {{n}} sesiones con pulso es una estimación (supuesto: 50).",
         "title": "Curva de forma",
         "sub": "Fitness y fatiga a partir de tu carga",
         "words": {
@@ -2817,7 +2821,8 @@
         "gapDiary_one": "De ellos, {{count}} con entrenamiento solo en el diario: su carga falta aquí. Cuenta cuando la sesión se importa como actividad.",
         "gapDiary_other": "De ellos, {{count}} con entrenamiento solo en el diario: su carga falta aquí. Cuenta cuando la sesión se importa como actividad.",
         "note": "Forma = fitness menos fatiga (Banister, 42 y 7 días). La carga es la duración por la fracción de frecuencia cardiaca al cuadrado. Regla de KYDON, no comprobada científicamente: KYDON ha elegido los límites de las palabras. «Fresco» solo significa menos carga que antes y no es una autorización.",
-        "estimated": "En {{n}} sesiones sin frecuencia cardiaca la carga es una estimación."
+        "estimated": "En {{n}} sesiones sin frecuencia cardiaca la carga es una estimación.",
+        "estimatedRest": "Sin tu pulso en reposo en el perfil, la carga de {{n}} sesiones con pulso es una estimación (supuesto: 50)."
       },
       "year": {
         "title": "Tu año",
@@ -2845,8 +2850,6 @@
         "ringsAltNoGoal": "Semanas con al menos tres carreras: {{hits}} de {{weeks}}"
       },
       "pred": {
-        "timeTotal": "Calculado con el tiempo total {{total}}; el tiempo en movimiento fue {{moving}}.",
-        "timeMoving": "Esta carrera no tiene tiempo total: calculado con el tiempo en movimiento.",
         "title": "Previsión de carrera",
         "sub": "De tu última carrera de competición en 150 días o, si no, de tu entrenamiento más fuerte: VDOT {{vdot}} ({{km}} km el {{date}})",
         "half": "Media maratón",
@@ -2859,7 +2862,9 @@
           "safe": "Conservador"
         },
         "outlookText": "Tu objetivo {{target}} frente al rango {{low}} a {{high}}.",
-        "note": "Los tiempos son un rango, no una promesa. Suponen recorrido llano, buen día y entrenamiento adecuado; calor, terreno y forma del día los desplazan. En maratón, la estimación suele ser al menos 10 minutos demasiado rápida en corredores aficionados (Vickers & Vertosick 2016). Los dos extremos del margen salen de la misma carrera (distancia y fecha arriba): uno según VDOT, otro según Riegel."
+        "note": "Los tiempos son un rango, no una promesa. Suponen recorrido llano, buen día y entrenamiento adecuado; calor, terreno y forma del día los desplazan. En maratón, la estimación suele ser al menos 10 minutos demasiado rápida en corredores aficionados (Vickers & Vertosick 2016). Los dos extremos del margen salen de la misma carrera (distancia y fecha arriba): uno según VDOT, otro según Riegel.",
+        "timeTotal": "Calculado con el tiempo total {{total}}; el tiempo en movimiento fue {{moving}}.",
+        "timeMoving": "Esta carrera no tiene tiempo total: calculado con el tiempo en movimiento."
       },
       "pace": {
         "title": "Ritmo con la misma frecuencia cardiaca",
@@ -2887,14 +2892,14 @@
         "alt": "Salidas por día de la semana"
       },
       "rec": {
-        "movingOnly": "tiempo en movimiento",
-        "movingAlso": "en movimiento {{time}}",
         "title": "Récords",
         "longest": "Salida más larga",
         "week": "Mayor semana",
         "elev": "Más desnivel",
         "early": "Inicio más temprano",
-        "month": "Mayor mes"
+        "month": "Mayor mes",
+        "movingOnly": "tiempo en movimiento",
+        "movingAlso": "en movimiento {{time}}"
       },
       "shoes": {
         "title": "Zapatillas",
@@ -6526,8 +6531,8 @@
         "wrongView": "vista incorrecta",
         "romOutlier": "el rango de movimiento difiere mucho de los demás",
         "tempoOutlier": "la duración difiere mucho de las demás",
-        "ambiguous": "no está claro qué intentos valen: repite la grabación",
-        "extra": "más de {{max}} repeticiones, no necesario"
+        "extra": "más de {{max}} repeticiones, no necesario",
+        "ambiguous": "no está claro qué intentos valen: repite la grabación"
       },
       "doneTitle": "Referencia registrada: {{name}}",
       "failed": "Muy pocas repeticiones aprovechables ({{ok}}, se necesitan al menos {{min}}). Repite la grabación o guarda solo la posición inicial.",
@@ -7077,7 +7082,6 @@
     "noSportHint": "KYDON sugiere entonces exactamente los tests que se miden en tu disciplina."
   },
   "historyHome": {
-    "rateRenamed": "La serie empieza de nuevo: para esta pantalla la app indica ahora {{now}} Hz en lugar de {{before}} Hz. Las mediciones anteriores se conservan, pero no se comparan con las nuevas.",
     "eyebrow": "Historial",
     "title": "Evolución",
     "intro": "Cada test a lo largo del tiempo — en absoluto y, donde tiene sentido, en porcentaje.",
@@ -7114,7 +7118,8 @@
     "errorUnknown": "Tu variación habitual se conoce a partir de cinco mediciones. Hasta entonces aquí no dice ni mejor ni peor.",
     "deviceOnly": "Solo mediciones en este dispositivo: {{device}}. Otros dispositivos miden de otra forma y no se comparan.",
     "otherProtocol": "Fuera de la curva por haberse medido de otra forma (método, ejecución, protocolo o carga): {{count}}. Solo se comparan mediciones hechas en las mismas condiciones.",
-    "noBasis": "Aquí no se puede decir si es más que la variación."
+    "noBasis": "Aquí no se puede decir si es más que la variación.",
+    "rateRenamed": "La serie empieza de nuevo: para esta pantalla la app indica ahora {{now}} Hz en lugar de {{before}} Hz. Las mediciones anteriores se conservan, pero no se comparan con las nuevas."
   },
   "radar": {
     "title": "Perfil de rendimiento",
@@ -7810,18 +7815,87 @@
     "criticalSpeedRuns": "Aquí solo cuentan 1,5 millas, 2 millas, 5 km y Cooper. El test de velocidad crítica y el test de 3 minutos muestran su propio valor en el test."
   },
   "caveat": {
-    "noTransitions": "Sin tiempo de transición: el total solo incluye carreras y estaciones.",
     "noDistance": "Distancia no indicada. Solo se compara con resultados en los que también falta; las distancias pueden haber sido distintas.",
     "vo2maxIft": "Aquí la VO2max es una estimación basada en datos de jugadores de unos 16 años. Ya a los 19,5 años quedaba de media unos 4 ml/kg/min demasiado alta; para otros grupos de edad no está comprobada.",
     "pmax": "La Pmax sale de prolongar una recta. Si las alturas de salto con y sin carga adicional están muy próximas, se sobrestima mucho: elige cargas que reduzcan claramente la altura.",
     "ruffierOrder": "El pulso tras el esfuerzo está por debajo del pulso en reposo. Revisa los datos introducidos.",
     "dropHeight": "La altura de salto se calcula a partir del tiempo de vuelo; la altura introducida no cuenta.",
-    "boscoFlight": "El tiempo de vuelo medio por salto es irrealmente largo. Revisa el tiempo de vuelo y el número de saltos."
+    "boscoFlight": "El tiempo de vuelo medio por salto es irrealmente largo. Revisa el tiempo de vuelo y el número de saltos.",
+    "noTransitions": "Sin tiempo de transición: el total solo incluye carreras y estaciones."
   },
   "variants": {
     "lineRule": {
       "3": "Ambos pies tras la línea, en sala"
+    },
+    "stopRule": {
+      "3": "Con banda, un aviso",
+      "4": "Cuenta cada fallo de postura, una corrección"
+    },
+    "pressExercise": {
+      "3": "Press de banca, progresión fijada",
+      "4": "Press frontal sentado, progresión fijada"
+    },
+    "jumpForm": {
+      "3": "5 mejores saltos, mejor de 3 series"
+    },
+    "runDistance": {
+      "1": "1,5 millas (2414 m)",
+      "2": "2,4 km (2400 m)"
+    },
+    "startForm": {
+      "1": "Otra ejecución",
+      "2": "Salida de tres puntos, 30 s de pausa"
     }
+  },
+  "variantSteps": {
+    "stopRule": {
+      "3": "Antes: tres planchas de 20 s, movilidad, diez elevaciones de cadera. Tensar la banda 3 cm por debajo de las crestas ilíacas. Codos a 90°, palmas planas, pies juntos. El tiempo empieza al despegar las rodillas. Primer contacto con la banda: aviso. Segundo: fin.",
+      "4": "Codos bajo los hombros, manos y pies juntos, mirada en las manos. Fallos: cadera demasiado alta o baja, cabeza fuera de línea, hombros no sobre los codos, rodillas flexionadas. Al primer fallo, corregir sin parar el tiempo. Fin al segundo fallo, tras 10 s sin corregir o al abandonar."
+    },
+    "pressExercise": {
+      "3": "Calentar de 5 a 10 min. Empezar con una carga que seguro sale de 5 a 8 veces. Unos 3 min de pausa y más peso, de 5 a 8 series en total. Cuenta la carga más alta con 10 repeticiones limpias, sin llegar al fallo. Cualquier ayuda anula el intento. Solo con ayudante o topes de seguridad.",
+      "4": "Respaldo a 75°, barra delante de la cara hasta justo debajo de la barbilla. Calentar de 5 a 10 min. Empezar con una carga que seguro sale de 5 a 8 veces. Unos 3 min de pausa y más peso, de 5 a 8 series en total. Cuenta la carga más alta con 10 repeticiones limpias, sin llegar al fallo. Cualquier ayuda anula el intento. Solo con ayudante o topes de seguridad."
+    },
+    "jumpForm": {
+      "3": "15 min de calentamiento, tres saltos máximos sueltos, 4 min de pausa y una serie de prueba suave. Después tres series con 90 s de pausa: un salto inicial que no cuenta y diez saltos sin pausa, manos en la cadera, rodillas y cadera rígidas. Por serie, media de los cinco saltos con el índice más alto; cuenta la mejor serie. Carga alta: solo descansado y sin molestias."
+    },
+    "lineRule": {
+      "3": "En sala sobre 5 m, cinco tramos. Ambos pies por completo tras cada línea. Se compara con la más rápida de dos carreras."
+    },
+    "runDistance": {
+      "2": "Seis vueltas completas por la calle interior de una pista de 400 m, lo más rápido posible. Tiempo desde la salida hasta el final de la sexta vuelta."
+    },
+    "startForm": {
+      "2": "En sala, marcas a 4,57 m entre sí. Salida de tres puntos; a la señal, primero hacia la derecha. Tocar cada línea con la mano. Tiempo con fotocélula. Tres intentos con 30 s de pausa; cuenta el más rápido."
+    }
+  },
+  "fields": {
+    "taaaKicks1": "Patadas en el intervalo 1",
+    "taaaKicks2": "Patadas en el intervalo 2",
+    "taaaKicks3": "Patadas en el intervalo 3",
+    "taaaKicks4": "Patadas en el intervalo 4",
+    "taaaKicks5": "Patadas en el intervalo 5",
+    "taaaKicks6": "Patadas en el intervalo 6",
+    "runDistance": "Distancia recorrida",
+    "startForm": "Salida y pausas"
+  },
+  "metrics": {
+    "taaa_kicks_mean": "Patadas por intervalo, media",
+    "taaa_kicks_max": "Patadas, mejor intervalo",
+    "taaa_kicks_min": "Patadas, intervalo más flojo",
+    "taaa_fatigue_percent": "Índice de fatiga (%)",
+    "peakForceWeakerN": "Fuerza del lado más débil"
+  },
+  "exclusion": {
+    "used_one": "A partir de {{count}} valor",
+    "used_other": "A partir de {{count}} valores",
+    "noValue": "{{count}} sin valor válido",
+    "incomparable": "{{count}} no comparable(s) (falta un dato o no es verificable)",
+    "outdated": "{{count}} según una instrucción anterior",
+    "method": "{{count}} medido(s) de otra forma",
+    "older": "{{count}} vez/veces cuenta una medición anterior; la más reciente no se incluye",
+    "unused": "Medido, no incluido",
+    "title": "No incluidos"
   },
   "quality": {
     "partialReps": "No puede haber más de 2 repeticiones sueltas: la tercera completa la ronda. Sin comparación.",
@@ -7832,8 +7906,5 @@
     "rsiNoHeight": "Falta el tiempo de vuelo o la altura del salto. Sin uno de ellos no hay índice de fuerza reactiva.",
     "repsFirst30": "Hay más repeticiones en los primeros 30 s que en total. Comprueba ambas cifras.",
     "fvPair": "La carga añadida y la altura del salto van juntas. Con solo una, este salto no cuenta."
-  },
-  "metrics": {
-    "peakForceWeakerN": "Fuerza del lado más débil"
   }
 }

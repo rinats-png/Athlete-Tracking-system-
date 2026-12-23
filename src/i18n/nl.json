@@ -764,8 +764,8 @@
       "small_sample": "De vergelijkingsgroep telt maar 30 tot 49 personen. Daarom zie je alleen de middelste waarde als grove oriëntatie; een niveau of rang zou met zo weinig personen niet betrouwbaar zijn.",
       "field_only": "Er wordt alleen vergeleken met mensen die aan wedstrijden hebben meegedaan, niet met iedereen die traint. Daarom staat hier de vergelijking met het wedstrijdveld, maar geen niveau.",
       "sample_unproven": "Voor deze meting zijn er vergelijkingswaarden, maar de groep is te klein of de bron toont niet aan hoeveel verschillende personen erin zitten. Daarom vergelijkt KYDON hier alleen met je eigen waarden.",
-      "comparison_locked": "Voor deze test bestaat een gepubliceerde norm, maar het protocol wijkt af van dat van de app — een vergelijking zou niet geldig zijn. De waarde blijft vergelijkbaar met jezelf.",
-      "license_pending": "Voor deze groep bestaat een gepubliceerde norm, maar het gebruik is niet geklaard — ze wordt niet getoond. De waarde blijft vergelijkbaar met jezelf.",
+      "comparison_locked": "Voor deze test bestaan gepubliceerde vergelijkingswaarden, maar het protocol wijkt af van dat van de app — een vergelijking zou niet geldig zijn. De waarde blijft vergelijkbaar met jezelf.",
+      "license_pending": "Voor deze groep bestaan gepubliceerde vergelijkingswaarden, maar het gebruik is niet geklaard — ze worden niet getoond. De waarde blijft vergelijkbaar met jezelf.",
       "reference_withdrawn": "De eerdere vergelijkingswaarde voor deze test is ingetrokken: de controle van de bron bevestigde die niet voor deze groep. De waarde blijft vergelijkbaar met jezelf.",
       "data_doubt": "Er zijn vergelijkingswaarden voor deze test, maar er bestaat twijfel over de oorspronkelijke gegevens van de bron die niet kon worden weggenomen. Daarom vergelijkt KYDON hier alleen met je eigen waarden.",
       "old_protocol": "Gemeten volgens een eerdere instructie — geen beoordeling ten opzichte van referentiewaarden.",
@@ -781,7 +781,7 @@
       "range_only": "Voor deze waarde is alleen een bereik gedocumenteerd, geen exacte rang. Daarom is er geen niveau.",
       "missing_condition": "Er ontbreekt een voorwaarde van deze test, bijvoorbeeld gewicht of badlengte. Daarom is er geen beoordeling.",
       "implausible_value": "Een opgeslagen waarde ligt buiten wat deze test kan meten. Hij wordt niet ingedeeld — controleer de invoer.",
-      "age_open": "Voor jouw leeftijd is niet duidelijk tot welke leeftijdsklasse van de bron je hoort. Tot dan is er geen vergelijking. De waarde blijft vergelijkbaar met jezelf.",
+      "age_open": "Er zijn vergelijkingswaarden, maar de bron vermeldt niet precies voor welke leeftijd ze gelden. Daarom vergelijkt KYDON hier alleen met je eigen waarden.",
       "protocol_deviation": "Bij deze meting is een afwijking van het protocol of een afbreking genoteerd. De vergelijkingswaarden gelden alleen voor de volledige uitvoering.",
       "other_setting": "De vergelijkingswaarden gelden alleen voor een bepaalde instelling, zoals één herhaling of een vast balgewicht. Je meting wijkt daarvan af en blijft vergelijkbaar met jezelf.",
       "no_variant": "De vergelijkingswaarden gelden voor één bepaalde uitvoering van de test. Bij deze meting is niet vastgelegd hoe die is uitgevoerd; je kunt dat aanvullen door de waarde te corrigeren.",
@@ -793,6 +793,7 @@
     "scaleLabel": "Classificatieschaal",
     "ruleWithdrawn": "Regel ingetrokken",
     "ruleRecalculated": "Beoordeling opnieuw berekend",
+    "stateMissing": "Geen eerdere referentiestand opgeslagen",
     "orientationRange": "{{range}} · alleen ter oriëntatie"
   },
   "overview": {

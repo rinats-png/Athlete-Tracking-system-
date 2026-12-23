@@ -23,6 +23,12 @@ export const KENNZAHLEN: Record<
     swft_index: { einheit: 'bpm/Wurf', richtung: 'lower_is_better', min: 5, max: 40 },
     totalThrows: { einheit: 'Würfe', richtung: 'higher_is_better', min: 1, max: 80 },
   },
+  cooper_12min: {
+    distanceM: { einheit: 'm', richtung: 'higher_is_better', min: 500, max: 6000 },
+  },
+  taaa_test: {
+    taaa_kicks_mean: { einheit: 'Kicks', richtung: 'higher_is_better', min: 1, max: 30 },
+  },
   vo2max_ergospirometry: {
     vo2max_ml_kg_min: { einheit: 'ml/kg/min', richtung: 'higher_is_better', min: 10, max: 95 },
   },
@@ -78,6 +84,9 @@ export const KENNZAHLEN: Record<
   fv_profile_ergometer: {
     pmaxW: { einheit: 'W', richtung: 'higher_is_better', min: 100, max: 3000 },
   },
+  shuttle_5_10_5: {
+    durationSeconds: { einheit: 's', richtung: 'lower_is_better', min: 3, max: 15 },
+  },
   t_test_agility: {
     durationSeconds: { einheit: 's', richtung: 'lower_is_better', min: 6, max: 25 },
   },
@@ -98,6 +107,7 @@ export const KENNZAHLEN: Record<
   ...Object.fromEntries(
     ([
       ['run_1000m', 130, 900],
+      ['run_1_5_mile', 360, 2400],
       ['fran', 90, 1800],
       ['grace', 60, 1800],
       ['swim_50m', 15, 120],

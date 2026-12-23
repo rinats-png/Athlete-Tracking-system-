@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowDownRight, ArrowRight, ArrowUpRight, ChevronRight } from 'lucide-react'
 import { comparableResults } from '@/domain/change'
-import { getTest } from '@/data/testCatalog'
+import { testOf } from '@/data/testCatalog'
 import { formatDate, formatMeasurement, formatNumber } from '@/lib/format'
 import { formatResultValue } from '@/lib/resultView'
 import { OutdatedMark } from '@/features/shared/OutdatedMark'
@@ -36,7 +36,7 @@ export function LatestTrend({ results }: { results: StoredResult[] }) {
       const series = comparableResults(results, candidate.testSlug)
       if (series.length < 2) continue
       const last = series[series.length - 1]
-      const test = getTest(last.testSlug)
+      const test = testOf(last.testSlug, last.values)
       if (!test) continue
       return { test, last, previous: series[series.length - 2], series: series.slice(-6), report: judgedChange(results, last, ratingContextOf(profile)) }
     }

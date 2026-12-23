@@ -307,20 +307,32 @@ export const LIBRARY_TESTS: TestBlueprint[] = [
   },
   {
     slug: 'taaa_test',
-    primaryMetric: 'taaaScore',
-    primaryUnit: "Punkte",
+    primaryMetric: 'taaa_kicks_mean',
+    primaryUnit: "Kicks",
     fields: [
-      { key: 'taaaScore', type: 'number', unit: "Punkte", required: true, min: 0, max: 1000, step: 1 },
+      // Gültige Tritte je Intervall (10.1371/journal.pone.0264910); alte Punktwerte: `FORMER_DEFINITION` in testCatalog.ts.
+      ...[1, 2, 3, 4, 5, 6].map((n) => ({ key: `taaaKicks${n}`, type: 'integer' as const, unit: "Kicks", required: true, min: 0, max: 60 })),
       { key: 'hrDifference', type: 'integer', unit: "bpm", required: false, min: 0, max: 120 },
     ],
     protocol: { mode: 'attempts', attempts: 1 },
     requiresBodyWeight: false,
-    derivedMetrics: [],
+    derivedMetrics: ['taaa_kicks_max', 'taaa_kicks_min', 'taaa_fatigue_percent'],
+    // Nur mit allen sechs Intervallen: Ein fehlendes ist nicht null Tritte.
+    derive: (values, _ctx, put) => {
+      const kicks = [1, 2, 3, 4, 5, 6].map((n) => values[`taaaKicks${n}`])
+      if (!kicks.every(Number.isFinite)) return
+      const total = kicks.reduce((sum, k) => sum + k, 0)
+      const [max, min] = [Math.max(...kicks), Math.min(...kicks)]
+      put('taaa_kicks_mean', total / 6)
+      put('taaa_kicks_max', max)
+      put('taaa_kicks_min', min)
+      if (total > 0) put('taaa_fatigue_percent', ((max - min) / total) * 100)
+    },
     sortOrder: 724,
     name: { de: "TAAA-Test (Taekwondo)", en: "TAAA test (taekwondo)" },
     shortName: { de: "TAAA", en: "TAAA" },
     summary: { de: "Kombinierter aerober, anaerober und Agility-Test mit Shuttles und Roundhouse-Kicks.", en: "Combined aerobic, anaerobic and agility test with shuttles and roundhouse kicks." },
-    instructions: { de: "Zwischen zwei 4 m entfernten Linien shutteln. Innerhalb jedes 20-s-Arbeitsintervalls die definierte Shuttle-/Kick-Sequenz durchführen. Roundhouse-Kicks beidbeinig gemäß Vorgabe.", en: "Shuttle between two lines 4 m apart. Within each 20-s work interval, perform the defined shuttle/kick sequence. Roundhouse kicks with both legs as specified." },
+    instructions: { de: "Zwischen zwei 4 m entfernten Linien shutteln. In jedem 20-s-Intervall an jeder Linie ein Halbkreistritt mit jedem Bein. Gezählt werden die gültigen Tritte je Intervall.", en: "Shuttle between two lines 4 m apart. In each 20 s interval, one roundhouse kick with each leg at every line. The valid kicks per interval are counted." },
     equipmentIds: [['measured_course'], ['kick_target'], ['audio_protocol'], ['heart_rate_monitor']],
     equipment: { de: "Vermessene Strecke mit zwei Linien im Abstand von 4 m, Kickziel, Audio-Protokoll, Pulsmesser", en: "Measured course with two lines 4 m apart, kick target, audio protocol, heart rate monitor" },
   },
