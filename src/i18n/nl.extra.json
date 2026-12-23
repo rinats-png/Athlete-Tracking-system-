@@ -541,7 +541,21 @@
     "forRounds_other": "voor {{count}} rondes",
     "againDay_one": "{{count}} persoon heeft op deze dag al een waarde. Als extra waarde opslaan",
     "againDay_other": "{{count}} personen hebben op deze dag al een waarde. Als extra waarden opslaan",
-    "typedValue": "Ingevoerd: {{value}}"
+    "typedValue": "Ingevoerd: {{value}}",
+    "openElsewhere_one": "In “{{day}}” staat nog {{count}} niet opgeslagen invoer.",
+    "openElsewhere_other": "In “{{day}}” staan nog {{count}} niet opgeslagen invoeren.",
+    "openElsewhereGo": "Naar “{{day}}”",
+    "lostDeleted": "Deze testdag is verwijderd.",
+    "lostChanged": "Deze testdag heeft dit station niet meer op deze datum.",
+    "lostHint": "Nog open, niets hiervan is opgeslagen:",
+    "lostKeep": "Behouden zonder testdag",
+    "lostGo": "Doorgaan zonder testdag",
+    "lostOpen": "Openen zonder testdag",
+    "lostDiscard": "Invoer weggooien",
+    "lostDiscardAsk": "De openstaande invoer van deze testdag weggooien?",
+    "withoutDay": "Zonder testdag",
+    "openElsewhereMore_one": "Plus nog {{count}} concept.",
+    "openElsewhereMore_other": "Plus nog {{count}} concepten."
   },
   "coachDash": {
     "intro": "Eén rij per atleet, gesorteerd op wie aandacht nodig heeft. De lijst moet het werk bepalen, niet het alfabet.",

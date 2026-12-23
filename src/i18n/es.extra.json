@@ -541,7 +541,21 @@
     "forRounds_other": "para {{count}} rondas",
     "againDay_one": "{{count}} persona ya tiene un valor en este día. Guardar como valor adicional",
     "againDay_other": "{{count}} personas ya tienen un valor en este día. Guardar como valores adicionales",
-    "typedValue": "Introducido: {{value}}"
+    "typedValue": "Introducido: {{value}}",
+    "openElsewhere_one": "En «{{day}}» queda {{count}} entrada sin guardar.",
+    "openElsewhere_other": "En «{{day}}» quedan {{count}} entradas sin guardar.",
+    "openElsewhereGo": "Ir a «{{day}}»",
+    "lostDeleted": "Este día de pruebas se ha eliminado.",
+    "lostChanged": "Este día de pruebas ya no tiene esta estación en esta fecha.",
+    "lostHint": "Aún pendiente, nada de esto está guardado:",
+    "lostKeep": "Conservar sin día de pruebas",
+    "lostGo": "Seguir sin día de pruebas",
+    "lostOpen": "Abrir sin día de pruebas",
+    "lostDiscard": "Descartar entradas",
+    "lostDiscardAsk": "¿Descartar las entradas pendientes de este día de pruebas?",
+    "withoutDay": "Sin día de pruebas",
+    "openElsewhereMore_one": "Además, {{count}} borrador más.",
+    "openElsewhereMore_other": "Además, {{count}} borradores más."
   },
   "coachDash": {
     "intro": "Una fila por atleta, ordenada por quién necesita atención. La lista debe marcar el trabajo, no el alfabeto.",

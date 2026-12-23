@@ -229,12 +229,28 @@ test('N4 wer nicht im Zieltag steht, behält den Entwurf, und dessen Verfahren b
   await method.selectOption('hand_stopwatch')
   await page.getByLabel('Tim Berger').fill('4.1')
   await page.getByLabel('Jonas Weber').fill('5.1')
+  const draft = (id: string) => page.evaluate((key) => JSON.parse(sessionStorage.getItem(key) ?? '{}') as unknown, `kydon.draft.group.sprint_30m|${TODAY}|${id}`)
+  const stays = async () => {
+    expect(await draft('d1')).toEqual({ 'kader-tim': 4.1, 'kader-jonas': 5.1 })
+    expect(await draft('d1#meta')).toEqual({ method: 'hand_stopwatch', variant: {} })
+    expect(await draft('d2')).toEqual({})
+    expect(await draft('d2#meta')).toEqual({ method: 'light_gate', variant: {} })
+  }
+  const inFields = async () => {
+    await expect(page.getByLabel('Tim Berger')).toHaveValue(/^4[.,]1$/)
+    await expect(page.getByLabel('Jonas Weber')).toHaveValue(/^5[.,]1$/)
+    await expect(method).toHaveValue('hand_stopwatch')
+  }
   await page.getByTestId('testday-select').selectOption('d2')
-  await expect(page.getByLabel('Jonas Weber')).toHaveValue(/^5[.,]1$/)
+  await expect(page.getByLabel('Jonas Weber')).toHaveValue('')
+  await expect(page.getByLabel('Mira')).toHaveValue('')
   await expect(method).toHaveValue('light_gate')
-  const draft = (id: string) => page.evaluate((key) => JSON.parse(sessionStorage.getItem(key) ?? '{}') as Record<string, number>, `kydon.draft.group.sprint_30m|${TODAY}|${id}`)
-  expect(await draft('d1')).toMatchObject({ 'kader-tim': 4.1 })
-  expect(await draft('d2')).not.toHaveProperty('kader-tim')
+  await stays()
+  await page.getByTestId('testday-select').selectOption('d1')
+  await inFields()
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await inFields()
+  await stays()
 })
 
 test.describe('Kiosk', () => {
