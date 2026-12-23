@@ -141,7 +141,7 @@ test.describe('Quarantäne auf dem Gerät', () => {
 })
 
 test.describe('Bestand aus einer neueren Fassung', () => {
-  test('wird nicht überschrieben — weder vom Speichern noch von der Zweitschrift — und die Meldung sagt, was zu tun ist', async ({ page }) => {
+  test('wird nicht überschrieben — die App startet nicht, die Meldung sagt, was zu tun ist', async ({ page }) => {
     await openGuest(page)
     const newer = await page.evaluate(() => {
       const d = JSON.parse(localStorage.getItem('kydon.data.v1') as string)
@@ -152,11 +152,9 @@ test.describe('Bestand aus einer neueren Fassung', () => {
       return text
     })
     await page.reload({ waitUntil: 'domcontentloaded' })
-    const notice = page.getByTestId('newer-version-notice')
-    await expect(notice).toBeVisible()
-    await expect(notice).toContainText('Neuere KYDON-Version erkannt')
-    await expect(notice).toContainText('nicht gespeichert')
-    await expect(notice.getByRole('button', { name: 'App neu laden' })).toBeVisible()
+    const notice = page.getByTestId('newer-data')
+    await expect(notice).toContainText('Bitte die App aktualisieren. Deine Daten sind unverändert.')
+    await expect(notice.getByRole('button', { name: 'Neu laden' })).toBeVisible()
 
     // Etwas tun, das sonst speichern würde: Einstellungen öffnen, Sprache ist
     // gerätelokal — der Bestand selbst muss unverändert bleiben.

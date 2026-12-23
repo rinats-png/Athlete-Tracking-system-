@@ -82,7 +82,7 @@ test.describe('Auslieferung', () => {
     // sind die Ausnahmen.
     const dir = ASSETS
     const gross = readdirSync(dir)
-      .filter((f) => f.endsWith('.js') && !/^(index|de|en|da|es|fr|nb|nl|sv)(\.extra)?-/.test(f))
+      .filter((f) => f.endsWith('.js') && !/^(index|start|de|en|da|es|fr|nb|nl|sv)(\.extra)?-/.test(f))
       .filter((f) => statSync(new URL(f, dir)).size > 200 * 1024)
     expect(gross, 'kein Baustein in der Grössenordnung einer Diagrammbibliothek').toEqual([])
   })
@@ -235,8 +235,12 @@ test.describe("Grösse des Startpakets", () => {
     const html = readFileSync(new URL("../index.html", dir), "utf8");
     const entry = /<script type="module"[^>]* src="\/assets\/([^"]+\.js)"/.exec(html)?.[1];
     expect(entry, "kein gebautes Hauptpaket gefunden").toBeTruthy();
-    const kb = statSync(new URL(entry!, dir)).size / 1024;
-    expect(Math.round(kb), `${entry} ist ${Math.round(kb)} KB`).toBeLessThanOrEqual(BUDGET_KB);
+    // Seit dem Schutz vor neueren Beständen zwei Teile: der Einstieg und das
+    // gleich mitgeholte `start`-Paket. Beide zählen zum Start.
+    const start = /rel="modulepreload"[^>]* href="\/assets\/(start-[^"]+\.js)"/.exec(html)?.[1];
+    expect(start, "kein vorab geholtes start-Paket gefunden").toBeTruthy();
+    const kb = (statSync(new URL(entry!, dir)).size + statSync(new URL(start!, dir)).size) / 1024;
+    expect(Math.round(kb), `${entry} + ${start} sind ${Math.round(kb)} KB`).toBeLessThanOrEqual(BUDGET_KB);
   });
 
   test("die zweite Sprache liegt in einem eigenen Paket", () => {
