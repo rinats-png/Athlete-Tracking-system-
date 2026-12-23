@@ -90,13 +90,22 @@ test('ein Datumswechsel aus einem Testtag heraus lässt den Entwurf dort', async
   await expect(page.getByLabel('Tim Berger')).toHaveValue('40')
 })
 
-test('von keinem Testtag zu einem Testtag geht jede Person als Ganzes mit', async ({ page }) => {
+/** Die Regel: beim Datum geht nichts von selbst mit; «hierher übernehmen» fragt und holt es. */
+async function takeHere(page: Page) {
+  page.once('dialog', (d) => void d.accept())
+  await page.getByTestId('group-take-here').click()
+}
+
+test('von keinem Testtag zu einem Testtag geht jede Person als Ganzes mit, erst auf Tastendruck', async ({ page }) => {
   const slug = 'back_squat_1rm'
   await open(page, at(slug, undefined, EARLIER), store([of(slug, 'd1')]))
   await rows(page).nth(0).fill('100')
   await page.reload({ waitUntil: 'domcontentloaded' })
   await rows(page).nth(1).fill('3')
   await page.locator('input[type="date"]').fill(TODAY)
+  await expect(rows(page).nth(0)).toHaveValue('')
+  expect(await session(page, `${slug}|${EARLIER}`)).toEqual({ 'kader-tim|loadKg': 100, 'kader-tim|reps': 3 })
+  await takeHere(page)
   await expect(rows(page).nth(0)).toHaveValue('100')
   await expect(rows(page).nth(1)).toHaveValue('3')
   expect(await session(page, `${slug}|${EARLIER}`)).toEqual({})
@@ -109,6 +118,9 @@ test('wer nicht im Zieltag steht, bleibt beim Datum ohne Testtag', async ({ page
   await page.getByLabel('Tim Berger').fill('40')
   await page.getByLabel('Jonas Weber').fill('50')
   await page.locator('input[type="date"]').fill(TODAY)
+  await expect(page.getByLabel('Jonas Weber')).toHaveValue('')
+  expect(await session(page, `${slug}|${EARLIER}`)).toEqual({ 'kader-tim': 40, 'kader-jonas': 50 })
+  await takeHere(page)
   await expect(page.getByLabel('Jonas Weber')).toHaveValue('50')
   expect(await session(page, `${slug}|${EARLIER}`)).toEqual({ 'kader-tim': 40 })
   expect(await session(page, `${slug}|${TODAY}|d1`)).toEqual({ 'kader-jonas': 50 })

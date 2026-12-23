@@ -98,8 +98,11 @@ test('Gruppentest: beim Datumswechsel gehört das Messverfahren zu den Werten de
   await day.fill('2026-05-02')
   await expect(person).toHaveValue('1,9')
   await expect(method).toHaveValue('hand_stopwatch')
-  // Zu einem leeren Tag: das gewählte Verfahren geht mit und übersteht das Neuladen.
+  // Zu einem leeren Tag geht nichts von selbst mit, auch nicht das Verfahren (strengere Regel).
   await day.fill('2026-05-03')
+  await expect(person).toHaveValue('')
+  await expect(method).toHaveValue('')
+  await method.selectOption('hand_stopwatch')
   await person.fill('1.8')
   await go(page, '/trainer/gruppentest?test=sprint_10m&tag=2026-05-03')
   await expect(method).toHaveValue('hand_stopwatch')

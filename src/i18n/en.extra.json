@@ -554,7 +554,14 @@
     "lostDiscardAsk": "Discard the open entries of this test day?",
     "withoutDay": "Without a test day",
     "openElsewhereMore_one": "Plus {{count}} more draft.",
-    "openElsewhereMore_other": "Plus {{count}} more drafts."
+    "openElsewhereMore_other": "Plus {{count}} more drafts.",
+    "deletedDay": "deleted test day",
+    "labelled": "{{label}}: {{value}}",
+    "takeHere": "Move here",
+    "takeHereAsk": "Move here: {{values}}.\nDevice: {{device}}.\nSurface: {{surface}}.",
+    "surfaceUnstated": "not stated",
+    "notInDay": "No longer in this test day",
+    "notInTeam": "No longer in the team"
   },
   "coachDash": {
     "intro": "One row per athlete, sorted by who needs attention. The list should set the work, not the alphabet.",

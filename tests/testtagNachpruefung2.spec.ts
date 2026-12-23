@@ -196,6 +196,16 @@ test.describe('B8 zwei Testtage am selben Tag', () => {
   test('ein Entwurf ohne Testtag-Kennung geht nicht verloren', async ({ page }) => {
     await open(page, '/trainer', twoDays())
     await page.evaluate((day) => sessionStorage.setItem(`kydon.draft.group.grip_strength|${day}`, '{"kader-tim":39}'), TODAY)
+    // Strengere Regel: nichts wandert von selbst in einen Testtag. Der alte Entwurf zählt als
+    // «ohne Testtag», steht in der Hinweiszeile und kommt nur auf Tastendruck hierher.
+    await go(page, DETAIL)
+    await expect(field(page)).toHaveValue('')
+    await go(page, group('grip_strength'))
+    await expect(page.getByLabel('Tim Berger')).toHaveValue('')
+    await expect(page.getByRole('status').filter({ hasText: 'ungespeicherte' })).toContainText('«Ohne Testtag»')
+    page.once('dialog', (d) => void d.accept())
+    await page.getByTestId('group-take-here').click()
+    await expect(page.getByLabel('Tim Berger')).toHaveValue('39')
     await go(page, DETAIL)
     await expect(field(page)).toHaveValue('39')
     await go(page, '/trainer/testtag/d2')

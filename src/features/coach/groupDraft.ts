@@ -32,33 +32,10 @@ export const draftKeyFor = (slug: string | undefined, day: string | undefined, t
   testDayId ? `${slug}|${day}|${testDayId}` : `${slug}|${day}`
 
 /**
- * Entwürfe ohne Testtag-Kennung gehen an den ersten Testtag, der sie liest —
- * Werte und Verfahren zusammen, und nur, wenn er selbst noch nichts davon hat.
- * Immer innerhalb eines Kontos.
+ * Lesen bindet nichts: ein Entwurf wechselt seinen Platz nie von selbst, nur durch eine
+ * ausdrückliche Wahl («hierher übernehmen»). Entwürfe ohne Testtag-Kennung heissen «ohne Testtag».
  */
-function claim(key: string): void {
-  const parts = key.split('|')
-  if (parts.length < 3 || ['', '#meta'].some((part) => stored(key, part) != null)) return
-  const base = parts.slice(0, 2).join('|')
-  for (const part of ['', '#meta']) {
-    const value = stored(base, part)
-    if (value == null) continue
-    sessionStorage.setItem(slot(key) + part, value)
-    sessionStorage.removeItem(slot(base) + part)
-  }
-}
-
 export function readDraft(key: string): Entries {
-  try {
-    claim(key)
-    return peekDraft(key)
-  } catch {
-    return {}
-  }
-}
-
-/** Nur nachsehen, ohne einen Entwurf ohne Testtag-Kennung an diesen Schlüssel zu binden. */
-export function peekDraft(key: string): Entries {
   try {
     const raw: unknown = JSON.parse(stored(key) ?? '{}')
     if (!raw || typeof raw !== 'object') return {}
@@ -89,16 +66,6 @@ export interface DraftMeta {
 }
 
 export function readMeta(key: string): DraftMeta {
-  try {
-    claim(key)
-    return peekMeta(key)
-  } catch {
-    return { method: null, variant: {} }
-  }
-}
-
-/** Wie `peekDraft`: nur nachsehen. */
-export function peekMeta(key: string): DraftMeta {
   try {
     const raw = JSON.parse(stored(key, '#meta') ?? '{}') as Partial<DraftMeta> | null
     return { method: typeof raw?.method === 'string' ? raw.method : null, variant: raw?.variant && typeof raw.variant === 'object' ? raw.variant : {} }

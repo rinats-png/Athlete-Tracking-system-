@@ -554,7 +554,14 @@
     "lostDiscardAsk": "Forkaste de åpne inntastingene fra denne testdagen?",
     "withoutDay": "Uten testdag",
     "openElsewhereMore_one": "Pluss {{count}} utkast til.",
-    "openElsewhereMore_other": "Pluss {{count}} utkast til."
+    "openElsewhereMore_other": "Pluss {{count}} utkast til.",
+    "deletedDay": "slettet testdag",
+    "labelled": "{{label}}: {{value}}",
+    "takeHere": "Flytt hit",
+    "takeHereAsk": "Flytt hit: {{values}}.\nApparat: {{device}}.\nUnderlag: {{surface}}.",
+    "surfaceUnstated": "ikke angitt",
+    "notInDay": "Ikke lenger med på denne testdagen",
+    "notInTeam": "Ikke lenger i laget"
   },
   "coachDash": {
     "intro": "Én rad per utøver, sortert etter hvem som trenger oppmerksomhet. Listen skal styre arbeidet, ikke alfabetet.",

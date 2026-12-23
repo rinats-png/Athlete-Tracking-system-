@@ -2,7 +2,7 @@ import { PersonName } from './PersonName'
 import { useAthleteNames } from './useAthleteNames'
 import { useDraftMeta } from './useDraftMeta'
 import { SyncParams } from './SyncParams'
-import { draftKeyFor, peekDraft, peekMeta, writeDraftEntry, writeMeta, type DraftMeta } from './groupDraft'
+import { draftKeyFor, readDraft, readMeta, writeDraftEntry, writeMeta, type DraftMeta } from './groupDraft'
 import { hasUnsaved, savedOnly } from './savedOnly'
 import { toAppLocale } from '@/i18n/locales'
 import { formatResultValue } from '@/lib/resultView'
@@ -68,13 +68,17 @@ export function KioskScreen() {
   })
   const [selected, setSelected] = useState<string | null>(null)
   const [fields, setFields] = useState(blank)
-  // Solange getippt ist, zieht kein neu auftauchender Testtag die Versuche an sich.
-  const { home, setHome, follow, dayPlan, dayPlans, lost, draftKey } = useStationDay(testDays, slug, day, params.get('testtag'), fields.some((f) => f.text.trim() !== ''))
+  const { home, setHome, follow, dayPlan, dayPlans, lost, draftKey } = useStationDay(testDays, slug, day, params.get('testtag'))
   /** Einmal je Station gewählt, gilt für alle — auch die Wahl vom Testtag; ohne Wahl unbekannt. */
-  const [{ method, variant }, setMeta] = useDraftMeta(draftKey, lost)
+  const [{ method, variant }, setMeta] = useDraftMeta(draftKey)
   const setMethod = (next: string | null) => setMeta({ method: next, variant })
   const [flash, setFlash] = useState<string | null>(null)
   const nameOf = useAthleteNames()
+  const heading = useRef<HTMLHeadingElement>(null)
+  const [left, setLeft] = useState(0)
+  useEffect(() => {
+    if (left) heading.current?.focus()
+  }, [left])
 
   const test = slug ? getTest(slug) : undefined
   const roster = useMemo(() => {
@@ -110,10 +114,13 @@ export function KioskScreen() {
     return () => clearTimeout(timer)
   }, [saveHeld])
   const order = useMemo(() => roster.map((a) => a.id), [roster])
+  const listed = roster.find((a) => a.id === selected)
   // Auf einem anderen Gerät gelöscht, während sie hier an der Reihe ist: die
   // Versuche bleiben stehen, bis jemand weitergeht (`domain/goneAthletes.ts`).
   const stray = gone.people.find((p) => p.id === selected && !order.includes(p.id))
-  const selectedAthlete = roster.find((a) => a.id === selected) ?? stray ?? null
+  // Aus dem Testtag genommen: die Karte bleibt, solange etwas offen ist.
+  const open = !!selected && (fields.some((f) => f.text.trim() !== '') || unsavedOf(selected, slug, day).length > 0)
+  const selectedAthlete = listed ?? stray ?? (open ? (athletes.find((a) => a.id === selected) ?? null) : null)
   const existing = selectedAthlete
     ? savedOnly([selectedAthlete], unsavedResults)[0]
         .results.filter((r) => r.testSlug === slug && r.performedAt.slice(0, 10) === day)
@@ -173,14 +180,15 @@ export function KioskScreen() {
   // Der Testtag ist weg: was getippt ist, bleibt stehen, bis jemand entscheidet.
   const typed = fields.map((f) => f.text.trim()).filter(Boolean).join(' · ')
   const plainKey = draftKeyFor(slug, day)
-  const plain = lost ? peekMeta(plainKey) : null
+  const plain = lost ? readMeta(plainKey) : null
   const unset = (m: DraftMeta) => m.method == null && Object.values(m.variant).every((v) => v == null)
-  const canKeep = !!plain && ((unset(plain) && Object.keys(peekDraft(plainKey)).length === 0) || (plain.method === method && Object.keys({ ...plain.variant, ...variant }).every((k) => (plain.variant[k] ?? null) === (variant[k] ?? null))))
+  const canKeep = !!plain && ((unset(plain) && Object.keys(readDraft(plainKey)).length === 0) || (plain.method === method && Object.keys({ ...plain.variant, ...variant }).every((k) => (plain.variant[k] ?? null) === (variant[k] ?? null))))
   const leaveFor = (id: string | null) => {
     setFields(blank())
     setSelected(null)
     setFlash(null)
     setHome(id)
+    setLeft((n) => n + 1)
   }
 
   const save = () => {
@@ -227,7 +235,7 @@ export function KioskScreen() {
       <header className="flex items-center justify-between gap-3 py-3">
         <div className="min-w-0">
           <p className="eyebrow">{t('kiosk.title')}</p>
-          <h1 className="font-display text-[22px] leading-tight font-bold [overflow-wrap:anywhere] hyphens-auto">{test ? `${pick(test.name, locale)} · ${test.primaryUnit}` : t('kiosk.chooseTest')}</h1>
+          <h1 ref={heading} tabIndex={-1} className="font-display text-[22px] leading-tight font-bold [overflow-wrap:anywhere] hyphens-auto">{test ? `${pick(test.name, locale)} · ${test.primaryUnit}` : t('kiosk.chooseTest')}</h1>
         </div>
         <Button variant="outline" size="md" onClick={exit} data-testid="kiosk-exit">
           <X size={16} aria-hidden />
@@ -286,6 +294,7 @@ export function KioskScreen() {
               if (canKeep) {
                 writeMeta(plainKey, { method, variant })
                 setHome(NO_DAY)
+                setLeft((n) => n + 1)
               } else if (confirmDiscard()) leaveFor(NO_DAY)
             }}
             onDiscard={typed ? () => {
@@ -294,7 +303,7 @@ export function KioskScreen() {
               leaveFor(null)
             } : undefined}
           />
-          {Object.keys(peekDraft(draftKey)).length > 0 && (
+          {Object.keys(readDraft(draftKey)).length > 0 && (
             <Button asChild variant="ghost" size="sm" className="mt-3 min-h-11">
               <Link to={`/trainer/gruppentest?test=${slug}&tag=${day}&testtag=${home}`}>{t('group.title')}</Link>
             </Button>
@@ -387,6 +396,9 @@ export function KioskScreen() {
           {selectedAthlete && (
             <section data-testid="kiosk-entry" aria-label={nameOf(selectedAthlete.id)}>
               <p className="font-display text-[34px] leading-tight font-semibold [overflow-wrap:anywhere]" data-testid="kiosk-athlete-name"><PersonName name={nameOf(selectedAthlete.id)} /></p>
+              {!listed && !stray && (
+                <p role="status" className="mt-1 text-[14px] font-semibold" data-testid="kiosk-stray">{t(dayPlan ? 'group.notInDay' : 'group.notInTeam')}</p>
+              )}
               {methodChoicesFor(slug).length > 0 && (
                 <p className="mt-1 text-[14px] text-ink-secondary" data-testid="kiosk-method">
                   {t('protocol.method')}: {t(method ? `protocol.methods.${method}` : 'protocol.methodUnstated')}
@@ -461,7 +473,7 @@ export function KioskScreen() {
                   {t('kiosk.backToList')}
                 </Button>
               </div>
-              {dayPlan && !stray && !done.has(selectedAthlete.id) && (
+              {dayPlan && listed && !done.has(selectedAthlete.id) && (
                 <Button variant="ghost" size="lg" className="mt-2 min-h-16 w-full" onClick={toggleSkip} disabled={skipHeld} data-testid="kiosk-skip">
                   {t(skipped.has(selectedAthlete.id) ? 'testDay.unskip' : 'testDay.skip')}
                 </Button>
