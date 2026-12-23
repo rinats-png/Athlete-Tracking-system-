@@ -7,6 +7,10 @@ nachgeführt. Erledigtes wird gestrichen, Entscheidungen kommen nach
 
 Stand: 23. Dezember 2026
 
+## Stand 23.12. — Ziel auf der Testseite (`cloud/b-ziel-testseite`)
+
+Die Testseite zeigt neben der Entwicklung nun auch das eigene Ziel (wie am Ergebnis). Offen: unabhängige Prüfung; Sprungprofil bleibt ohne Ziel (Betreiberentscheidung 28).
+
 ## Stand 23.12. — Betreiberentscheidungen 20, 21, 23, 28, 29, 33 (`cloud/b-texte-pflicht`)
 
 | Offen | Wer |

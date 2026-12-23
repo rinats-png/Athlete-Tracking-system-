@@ -14,6 +14,7 @@ import { ScreenHeader } from '@/features/shared/ScreenHeader'
 import { PhotoCard } from '@/components/ui/PhotoCard'
 import { RatingScale, RatingWord } from '@/features/shared/RatingScale'
 import { DevelopmentBlock } from '@/features/shared/DevelopmentBlock'
+import { GoalBlock } from '@/features/shared/GoalBlock'
 import { ExcludedNote } from '@/features/shared/ExcludedNote'
 import { useLocale } from '@/features/shared/useLocale'
 import { ratingContextOf } from '@/features/shared/profileContext'
@@ -248,6 +249,8 @@ export function TestDetailScreen() {
                 </Button>
               </div>
             )}
+            {/* Ziel und Entwicklung stehen hier wie am Ergebnis. */}
+            {latest != null && <GoalBlock key={latest.testSlug} result={latest} />}
           </Panel>
 
           {points.length >= 2 && (
