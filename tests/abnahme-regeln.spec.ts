@@ -154,9 +154,14 @@ test('R8: alle 37 Regeln stehen als ungeprüfter Entwurf im Register', () => {
 })
 
 test('R8: «geprüft» verlangt Rolle und Datum der Fachprüfung', () => {
-  test.fail(true, 'Mangel MR-1: planReviewed genügt das Statuswort und irgendeine Quelle, auch ohne Rolle, Datum und gelesenen Volltext')
   // Der Weg zu «geprüft» muss Rolle und Datum verlangen, nicht nur ein Statuswort und irgendeine Quelle.
   const plan = { method_rule_ids: ['X'] } as never
   const nurStatus = [{ rule_id: 'X', review_status: 'REVIEWED', evidence_refs: [{ doi: '10.1/x', cite: 'x', fulltext_checked: false }] }] as never
   expect(planReviewed(plan, nurStatus)).toBe(false)
+  const voll = { rule_id: 'X', review_status: 'REVIEWED', evidence_refs: [{ doi: '10.1/x', cite: 'x' }], reviewed_role: 'Sportwissenschaft', reviewed_on: '2026-12-20' }
+  const mit = (x: object) => planReviewed(plan, [{ ...voll, ...x }] as never)
+  expect(mit({})).toBe(true)
+  for (const x of [{ reviewed_role: null }, { reviewed_role: '  ' }, { reviewed_on: null }, { reviewed_on: '' }, { reviewed_on: 'gestern' }, { reviewed_on: '2026-02-30' }, { reviewed_on: '20.12.2026' }, { evidence_refs: [] }, { evidence_refs: undefined }, { review_status: 'DRAFT_UNREVIEWED' }, { review_status: 'reviewed' }])
+    expect(mit(x), JSON.stringify(x)).toBe(false)
+  expect(planReviewed({ method_rule_ids: ['X', 'Y'] } as never, [voll] as never), 'eine von zwei Regeln fehlt').toBe(false)
 })
