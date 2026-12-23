@@ -1,0 +1,17 @@
+{
+ "art": "pruefung",
+ "prio": 1,
+ "schreibt": [],
+ "haengtAb": [],
+ "status": "in Arbeit",
+ "id": "VER-1",
+ "titel": "Rückgang nicht mehr verneinen (b-veraenderung-lagen 7d0e4b9c): unabhängige Prüfung",
+ "wer": "Regression",
+ "fehler": "veraenderung-lagen",
+ "abnahme": "Ja/Nein mit Mängeln",
+ "stufe": "A",
+ "ausgang": "0567e080",
+ "angelegt": "2026-12-23T16:56Z",
+ "seit": "2026-12-23T16:56Z",
+ "aktiv": "2026-12-23T16:56Z"
+}
