@@ -42,6 +42,10 @@ const CASES = [
   ['min', '1>75', ['1', '75'], ['2', '15'], 135],
   ['min', '12>', ['12', ''], ['12', '0'], 720],
   ['min', '10<>30', ['1', '30'], ['1', '30'], 90],
+  ['min', '1,5>', ['1,5', ''], ['1', '30'], 90],
+  ['min', '1.5>', ['1.5', ''], ['1', '30'], 90],
+  ['min', '2,25>10', ['2,25', '10'], ['2', '25'], 145],
+  ['min', '2e>', ['2', ''], ['2', '0'], 120], // Buchstaben werden nicht angenommen, sichtbar bleibt «2»
 ] as const
 
 test.describe('S-12 Zeitfeld Ziffer für Ziffer', () => {
@@ -127,6 +131,87 @@ test.describe('S-12 Zeitfeld Ziffer für Ziffer', () => {
     await expect(g.save).toBeDisabled()
     expect(await fields(g)).toEqual(['2', '1.234'])
   })
+})
+
+test.describe('S-12 Unlesbares wird am Feld gemeldet, nicht verworfen', () => {
+  const NOT_A_NUMBER = 'Keine eindeutige Zahl'
+  for (const [name, keys, typed] of [['Pluszeichen', '+>30', ['+', '30']], ['Minus allein', '->30', ['-', '30']], ['zwei Kommas', '1,2,3>30', ['1,2,3', '30']], ['Tausenderpunkt', '1.234>', ['1.234', '']]] as const) {
+    test(`Minuten, ${name}`, async ({ page }) => {
+      const f = await openGoal(page)
+      await f.min.focus()
+      await press(page, keys)
+      await page.getByRole('button', { name: /Abbrechen|Schliessen|Schließen/ }).first().focus()
+      expect(await fields(f)).toEqual(typed)
+      await expect(f.save).toBeDisabled()
+      await expect(f.min).toHaveAttribute('aria-invalid', 'true')
+      await expect(page.getByRole('alert').filter({ hasText: NOT_A_NUMBER })).toBeVisible()
+      // Berichtigt verschwindet die Meldung, der Wert gilt.
+      await f.min.focus()
+      await page.keyboard.press('ControlOrMeta+a')
+      await press(page, '2')
+      await expect(page.getByRole('alert').filter({ hasText: NOT_A_NUMBER })).toHaveCount(0)
+      await expect(f.save).toBeEnabled()
+    })
+  }
+
+  test('eingefügter Text bleibt sichtbar stehen', async ({ page }) => {
+    const f = await openGoal(page)
+    await f.min.evaluate((el: HTMLInputElement) => {
+      el.focus()
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(el, '2e')
+      el.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertFromPaste', data: '2e' }))
+    })
+    expect(await fields(f)).toEqual(['2e', ''])
+    await expect(f.save).toBeDisabled()
+    await expect(f.min).toHaveAttribute('aria-invalid', 'true')
+  })
+
+  test('negative Minuten: Meldung mit der Untergrenze', async ({ page }) => {
+    const f = await openGoal(page)
+    await f.min.focus()
+    await press(page, '-1>30')
+    await page.getByRole('button', { name: /Abbrechen|Schliessen|Schließen/ }).first().focus()
+    expect(await fields(f)).toEqual(['-1', '30'])
+    await expect(page.getByRole('alert').filter({ hasText: 'Mindestens 0' })).toBeVisible()
+  })
+})
+
+test('Gramm in der Lebensmittelsuche: 37,5 bleibt 37,5 und wird nicht 375', async ({ page }) => {
+  await openGuest(page)
+  await page.goto('/ernaehrung', { waitUntil: 'domcontentloaded' })
+  await page.getByRole('button', { name: '+ Frühstück' }).click()
+  await page.getByLabel('Lebensmittel suchen').fill('hafer')
+  await page.getByRole('option', { name: /Haferflocken \(zart\)/ }).click()
+  const grams = page.getByLabel('Gramm', { exact: true })
+  await grams.focus()
+  await page.keyboard.press('ControlOrMeta+a')
+  await press(page, '37,5')
+  await expect(grams).toHaveValue('37,5')
+  // 80 g sind 297,6 kcal (nutrition.spec.ts), 37,5 g also 139,5.
+  await expect(page.getByTestId('food-preview')).toContainText(/1(39|40) kcal/)
+})
+
+test('Temperatur am Testtag: 21,5 wird als 21,5 gespeichert, nicht als 215', async ({ page }) => {
+  await openDemo(page)
+  await page.evaluate((k) => {
+    const store = JSON.parse(localStorage.getItem(k)!)
+    store.role = 'coach'
+    localStorage.setItem(k, JSON.stringify(store))
+  }, DATA)
+  await page.goto('/trainer/testtag', { waitUntil: 'domcontentloaded' })
+  await page.getByRole('button', { name: 'Testtag anlegen' }).click()
+  await page.getByLabel('Batterie').selectOption({ label: 'Allgemeine Fitness' })
+  await page.getByRole('button', { name: 'Anlegen', exact: true }).click()
+  await page.getByRole('link', { name: 'Öffnen' }).first().click()
+  const field = page.getByLabel(/Temperatur/)
+  await field.focus()
+  await press(page, '21,5')
+  await expect(field).toHaveValue('21,5')
+  const stored = () => page.evaluate((k) => JSON.parse(localStorage.getItem(k)!).testDays.map((d: any) => d.conditions.temperatureC), DATA)
+  await expect.poll(stored).toEqual([21.5])
+  await page.keyboard.press('ControlOrMeta+a')
+  await press(page, '-3')
+  await expect.poll(stored).toEqual([-3])
 })
 
 test('S-12 Testerfassung: 1255 getippte Sekunden werden als 1255 s gespeichert', async ({ page }) => {

@@ -2,8 +2,13 @@ import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { joinDuration, splitDuration, type DurationParts } from '@/domain/durationInput'
 import type { ValidationIssue } from '@/domain/validation'
+import { toAppLocale } from '@/i18n/locales'
+import { formatInputNumber } from '@/lib/format'
 import { DecimalInput } from './DecimalInput'
 import { FieldHints } from './FieldHints'
+
+/** Ein Wert von aussen, auf beide Felder verteilt. `left`: der Fokus hat das Zeitfeld verlassen. */
+const shownAs = (value: number | null) => ({ value, ...splitDuration(value), unclear: { minutes: false, seconds: false }, left: false })
 
 /**
  * Zeiteingabe in Minuten und Sekunden.
@@ -29,21 +34,34 @@ export function DurationField({
   issues?: ValidationIssue[]
 }) {
   const id = useId()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const errors = issues.filter((issue) => issue.severity === 'error')
   const hints = issues.filter((issue) => issue.severity === 'warning')
-  const [state, setState] = useState({ value, ...splitDuration(value), unclear: false })
+  const [state, setState] = useState(() => shownAs(value))
 
   // Von aussen gesetzte Werte (z. B. Zurücksetzen) in die Felder spiegeln.
-  if (state.value !== value) setState({ value, ...splitDuration(value), unclear: false })
-  const { minutes, seconds } = state
+  if (state.value !== value) setState(shownAs(value))
+  const { minutes, seconds, unclear, left } = state
 
-  // Unklare Sekunden («1.234») ergeben keinen Wert, auch nicht aus den Minuten allein.
-  const push = (parts: DurationParts, unclear: boolean) => {
-    const total = unclear ? null : joinDuration(parts)
-    setState({ value: total, ...parts, unclear })
+  // Unklares («1.234», «+») ergibt keinen Wert, auch nicht aus dem anderen Feld allein.
+  const push = (parts: Partial<DurationParts>, nextUnclear: Partial<typeof unclear>) => {
+    const next = { minutes, seconds, ...parts }
+    const now = { ...unclear, ...nextUnclear }
+    const total = now.minutes || now.seconds ? null : joinDuration(next)
+    setState({ value: total, ...next, unclear: now, left: false })
     onChange(total)
   }
+
+  // Erst nach dem Verlassen melden: Ein angefangenes «-» ist noch kein Fehler.
+  const negative = (minutes ?? 0) < 0 || (seconds ?? 0) < 0
+  const problem = !left
+    ? null
+    : unclear.minutes || unclear.seconds
+      ? t('validation.notANumber', { example: formatInputNumber(1.5, toAppLocale(i18n.resolvedLanguage)) })
+      : negative
+        ? t('validation.min', { min: 0, unit: (minutes ?? 0) < 0 ? 'min' : 's' })
+        : null
+  const describedBy = [problem && `${id}-problem`, hints.length > 0 && `${id}-hint`].filter(Boolean).join(' ') || undefined
 
   return (
     <div>
@@ -54,29 +72,36 @@ export function DurationField({
       <div
         className="mt-1.5 flex items-center gap-2"
         onBlur={(e) => {
-          if (value != null && !e.currentTarget.contains(e.relatedTarget)) setState({ value, ...splitDuration(value), unclear: false })
+          if (e.currentTarget.contains(e.relatedTarget)) return
+          setState(value != null ? shownAs(value) : { ...state, left: true })
         }}
       >
-        <input
+        <DecimalInput
           id={id}
-          type="number"
-          inputMode="numeric"
           placeholder="min"
-          aria-describedby={hints.length > 0 ? `${id}-hint` : undefined}
-          value={minutes}
           min={0}
-          aria-invalid={Number(minutes) < 0 || undefined}
-          onChange={(e) => push({ minutes: e.target.value, seconds }, state.unclear)}
+          value={minutes}
+          aria-invalid={(left && unclear.minutes) || undefined}
+          aria-describedby={describedBy}
+          onValue={(m, invalid) => push({ minutes: m }, { minutes: invalid === true })}
           className="readout h-11 w-full border border-line bg-surface-sunken px-3 text-[16px] outline-none focus:border-accent"
         />
         <span className="readout text-ink-muted">:</span>
         <DecimalInput
           placeholder="sek"
+          min={0}
           value={seconds}
-          onValue={(s, invalid) => push({ minutes, seconds: s }, invalid === true)}
+          aria-invalid={(left && unclear.seconds) || undefined}
+          aria-describedby={problem ? `${id}-problem` : undefined}
+          onValue={(s, invalid) => push({ seconds: s }, { seconds: invalid === true })}
           className="readout h-11 w-full border border-line bg-surface-sunken px-3 text-[16px] outline-none focus:border-accent"
         />
       </div>
+      {problem && (
+        <p id={`${id}-problem`} role="alert" className="mt-1 text-[11px] text-critical">
+          {problem}
+        </p>
+      )}
       {errors.length > 0 && (
         <p role="alert" className="mt-1 text-[11px] text-critical">
           {errors.map((issue) => t(issue.messageKey, issue.values)).join(' · ')}
