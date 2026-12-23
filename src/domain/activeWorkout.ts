@@ -52,6 +52,11 @@ export interface ActiveWorkout {
    */
   athleteId?: string
   /**
+   * Das Konto, das sie begonnen hat (`lib/deviceAccount`): was daraus als
+   * Beschwerde auf dem Gerät bleibt, gehört nur ihm.
+   */
+  user?: string
+  /**
    * Die Plan-Einheit, aus der Lauf oder Rundenuhr gestartet wurden (gemischte
    * Einheit): sie ruht hier mit ihren Sätzen und kommt beim Speichern oder
    * Verwerfen zurück. Ihre Laufzeit zählt weiter. Nie tiefer als eine Stufe.
@@ -111,6 +116,7 @@ export function parseActiveWorkout(raw: unknown): ActiveWorkout | null {
     ...(num(o.lastActiveAt) ? { lastActiveAt: o.lastActiveAt } : {}),
     ...(validPlannedMin(o.plannedMin) ? { plannedMin: o.plannedMin } : {}),
     ...(typeof o.athleteId === 'string' && o.athleteId ? { athleteId: o.athleteId.slice(0, 80) } : {}),
+    ...(typeof o.user === 'string' && o.user ? { user: o.user.slice(0, 80) } : {}),
     ...parentOf(o.parent),
   }
 }

@@ -14,6 +14,8 @@ import type { SetLogEntry } from './setLog'
 export interface PendingReport {
   id: string
   athleteId: string
+  /** Konto, dem die Meldung gehört; kein anderes sieht sie oder wird durch sie gesperrt. */
+  owner: string | null
   sessionId: string
   blockId: string | null
   /** Plantermin aus der Adresse der Einheit. */

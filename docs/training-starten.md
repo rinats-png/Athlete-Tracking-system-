@@ -177,6 +177,8 @@ behalten (`kydon.workout.reports.v1`, kein Schemafeld, kein Abgleich) und beim
 Öffnen nachgefragt; bis dahin sperren sie wie eine gespeicherte Meldung
 (`withReports`, `domain/pendingReport.ts`). Gibt es die Planeinheit nicht
 mehr, bleiben sie nur auf dem Gerät. Blockiert wird dadurch nichts.
+Die Meldung gehört dem Konto, das die Einheit begonnen hat, und ihrem
+Athleten: Andere sehen, beantworten und spüren sie nicht.
 
 **Ausnahme lange Einheit (28.10.2026).** Ist eine Einheit länger als drei
 Stunden geplant (`plannedDurationMin`, z. B. Rad drinnen im Zeit-Vollbild,

@@ -1,13 +1,15 @@
 import { expect, test } from '@playwright/test'
 import { addOwnSession, createOwnBlock } from '../src/domain/trainingBlock'
-import { openGuest, PLAN_LIVE, PLAN_OFF_REASON, PLAN_ON } from './helpers'
+import { openGuest, PLAN_OFF_REASON, PLAN_ON } from './helpers'
 
 /**
  * Betreiberentscheidung 07, Abschnitt 2: Eine ungeprüfte KYDON-Regel schlägt
- * ausserhalb der Vorschau von sich aus keine Steigerung vor. Entlasten und der
+ * ausserhalb der Vorschau mit Vorschlags-Schalter (`VITE_PLAN_ADVICE`) von sich
+ * aus nichts vor. Entlasten und der
  * eigene Wunsch bleiben in `on` und `preview` möglich; in `off` gibt es gar keinen
  * Vorschlag (`offEigenePlaene.spec.ts`).
  */
+const ADVICE = process.env.VITE_TRAINING_PLAN === 'preview' && process.env.VITE_PLAN_ADVICE !== 'off'
 const day = (off: number) => new Date(Date.now() + off * 86_400_000).toISOString().slice(0, 10)
 const NOW = `${day(-10)}T08:00:00.000Z`
 
@@ -21,7 +23,7 @@ function rated(feedback: number) {
 }
 
 for (const [name, feedback] of [['leicht', 1], ['schwer', 5]] as const) {
-  test(`Rückmeldung «${name}»: Vorschlag nur in der Vorschau, eigener Wunsch immer`, async ({ page }) => {
+  test(`Rückmeldung «${name}»: Vorschlag nur in der Vorschau mit Schalter, eigener Wunsch immer`, async ({ page }) => {
     test.skip(!PLAN_ON, PLAN_OFF_REASON)
     await openGuest(page)
     await page.evaluate((b) => {
@@ -35,7 +37,7 @@ for (const [name, feedback] of [['leicht', 1], ['schwer', 5]] as const) {
     await page.goto('/plan/block')
     await expect(page.getByTestId('own-adjust-panel')).toBeVisible()
     const suggested = page.getByTestId('own-adjust-suggested')
-    if (PLAN_LIVE) {
+    if (!ADVICE) {
       await expect(page.getByTestId('own-adjust-review')).toContainText(feedback === 5 ? 'schlägt hier daraus nichts vor' : 'keine Steigerung')
       await expect(suggested).toHaveCount(0)
     } else await expect(suggested).toContainText(feedback === 5 ? '-10' : '+10')
