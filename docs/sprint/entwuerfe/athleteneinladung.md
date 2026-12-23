@@ -65,3 +65,19 @@ nur über die zugrunde liegende Regel; `npm run security` als Ganzes.
    mehr als der Name ist. Damit bietet die App dort kein Senden an. So lassen oder freigebbar machen?
 3. **Plan-Rückmeldungen:** beim Annehmen eines Plans gilt die bestehende Freigabewahl; `share_details` ist in der Tabelle
    mit «an» voreingestellt. Vor dem Start prüfen, ob die Oberfläche das ausdrücklich fragt.
+
+## Vor dem Einbau nacharbeiten (Gegenlese durch den Bereich Supabase, 23.12.)
+
+Verträgt sich laut Gegenlese mit den sechs offenen Migrationen und mit Entwurf B. Die Punkte 1 und 3 bis 5
+sind dort am Code gelesen, nicht gemessen. Der Entwurf ruht bis nach dem Abgleich.
+
+- Zusammen mit der Rolle «Beides» (`20261222140000_personal_profile.sql`, Zweig `cloud/s-supabase-rolle`):
+  `push_activity_document`, `push_activity_series` und `delete_account_data` in EINER Fassung zusammenführen,
+  sonst hebt die spätere Datei (oder der Rückweg) die andere still auf.
+1. `delete_account_data`: auch `coach_invite_attempts` und `coach_invites` (`coach_id`, `accepted_by`) löschen.
+2. Zweimal ausführbar machen (`if not exists`), beide Dateien in `begin`/`commit`.
+3. Löscht der Trainer die Person, bleibt die Einladung stehen, eine angenommene ohne Frist.
+4. Löschschutz aus B deckt Einladen und Annehmen nicht ab: `refuse_if_deleted` aufrufen, sobald vorhanden.
+5. Konten ohne Zeile in `athletes` bekommen `no_athlete`: die zweite der sechs (…110000) vorher einspielen.
+
+Beim Einbau eine Nummer nach 20261222150000 wählen (Übersicht: `docs/sprint/MIGRATIONEN-LISTE.md`, Zweig `cloud/s-supabase`).
