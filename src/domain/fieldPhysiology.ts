@@ -273,10 +273,9 @@ export interface FvProfile {
 /**
  * Die Punkte des Profils, nach Last geordnet, je Last der beste Sprung. Null,
  * wenn weniger als zwei Lasten bleiben oder ein Sprung mit mehr Last gleich
- * hoch oder höher war (nicht maximal oder verlesen). Ob die Gerade trägt, prüft
+ * hoch oder höher war (nicht maximal oder verlesen). Ob die Lasten reichen, prüft
  * {@link samozinoJumpProfile} (Betreiberentscheidung 28).
  */
-export const JUMP_HEIGHT_STEP_CM = 0.5
 export function jumpProfilePoints<T extends { addedKg: number; jumpHeightCm: number }>(points: T[]): T[] | null {
   const best = new Map<number, T>()
   for (const p of points) if (p.jumpHeightCm > (best.get(p.addedKg)?.jumpHeightCm ?? 0)) best.set(p.addedKg, p)
@@ -287,31 +286,29 @@ export function jumpProfilePoints<T extends { addedKg: number; jumpHeightCm: num
 }
 
 /**
- * Zulässige Abweichung von Pmax, wenn jede Sprunghöhe um einen halben
- * Ableseschritt danebenliegt. KYDON-Festlegung: 5,8 % ist der höhere der beiden
- * veröffentlichten Variationskoeffizienten für Pmax im Squat Jump mit Flugzeit
- * (Lindberg 2021, Tabelle 3) — ein CV ist keine Ablesegrenze.
+ * Kleinster Anteil der Körpermasse, den die schwerste Zusatzlast haben muss.
+ * KYDON-Festlegung ohne Quelle, aus eigener Rechnung mit den Tagesfehlern der
+ * Sprunghöhe nach Lindberg 2021: ab 40 % liegt der mittlere Pmax höchstens 3 %
+ * neben dem wahren, bei 25 % bis zu 10 %
+ * (docs/forschung/formeln/sprungprofil-mindestlast.txt). Gesperrt wird nach der
+ * Versuchsanlage, nicht nach dem Ergebnis: eine Sperre nach dem Ergebnis lässt
+ * bevorzugt zu niedrige Werte durch.
  */
-export const JUMP_PMAX_TOLERANCE = 0.058
+export const JUMP_MIN_LOAD_PERCENT = 40
+
+export function jumpLoadTooLight(bodyMassKg: number, points: { addedKg: number }[]): boolean {
+  return Math.round((Math.max(0, ...points.map((p) => p.addedKg)) / bodyMassKg) * 100) < JUMP_MIN_LOAD_PERCENT
+}
 
 export function samozinoJumpProfile(
   bodyMassKg: number,
   pushOffM: number,
   points: { addedKg: number; jumpHeightCm: number }[],
 ): FvProfile | null {
-  const nominal = jumpProfileLine(bodyMassKg, pushOffM, points)
-  const used = nominal && jumpProfilePoints(points.filter((p) => finite(p.addedKg, p.jumpHeightCm) && p.addedKg >= 0 && p.jumpHeightCm > 0))
-  if (!nominal || !used) return null
-  // Jede Höhe um einen halben Ableseschritt nach oben und unten, alle Kombinationen.
-  const half = JUMP_HEIGHT_STEP_CM / 2
-  for (let mask = 0; mask < 1 << used.length; mask++) {
-    const moved = jumpProfileLine(bodyMassKg, pushOffM, used.map((p, i) => ({ addedKg: p.addedKg, jumpHeightCm: p.jumpHeightCm + (mask & (1 << i) ? half : -half) })))
-    if (!moved || Math.abs(moved.pmaxWPerKg / nominal.pmaxWPerKg - 1) > JUMP_PMAX_TOLERANCE) return null
-  }
-  return nominal
+  return jumpLoadTooLight(bodyMassKg, points) ? null : jumpProfileLine(bodyMassKg, pushOffM, points)
 }
 
-/** Die Gerade selbst, ohne die Frage, ob die Ablesung sie trägt. */
+/** Die Gerade selbst, ohne die Frage, ob die Lasten sie tragen. */
 export function jumpProfileLine(
   bodyMassKg: number,
   pushOffM: number,

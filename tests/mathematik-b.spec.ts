@@ -297,13 +297,10 @@ test.describe('Sprung', () => {
       }
       const { f0, v0, pmax } = fit([h0, h1, h2])
       if (pmax == null) continue
-      // KYDON-Festlegung: ein halber Ableseschritt darf Pmax höchstens um 5,8 % verschieben.
-      const stable = [0, 1, 2, 3, 4, 5, 6, 7].every((mask) => {
-        const moved = fit([h0, h1, h2].map((h, k) => h + (mask & (1 << k) ? 0.25 : -0.25))).pmax
-        return moved != null && Math.abs(moved / pmax - 1) <= 0.058
-      })
+      // KYDON-Festlegung: die schwerste Zusatzlast hat mindestens 40 % der Körpermasse.
+      const enough = Math.round((l2 / bw) * 100) >= 40
       const m = d('fv_profile_jump', { pushOffCm: po, sjHeight0Cm: h0, load1Kg: l1, sjHeight1Cm: h1, load2Kg: l2, sjHeight2Cm: h2 }, { bodyWeightKg: bw })
-      if (!stable) {
+      if (!enough) {
         expect('pmax_w_per_kg_fv' in m).toBe(false)
         refused++
         continue

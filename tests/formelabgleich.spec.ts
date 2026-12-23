@@ -4,7 +4,6 @@ import { getTest } from '../src/data/testCatalog'
 import { changeReport, comparableResults } from '../src/domain/change'
 import { assessQuality } from '../src/domain/dataQuality'
 import { durabilityPoints } from '../src/domain/durability'
-import { JUMP_HEIGHT_STEP_CM } from '../src/domain/fieldPhysiology'
 import { leadingMethod } from '../src/domain/groupStats'
 import { kioskSupported } from '../src/domain/kiosk'
 import { hyroxBreakdown } from '../src/domain/raceSim'
@@ -100,13 +99,12 @@ test.describe('E-3 Kraft-Geschwindigkeits-Profil', () => {
     expect(derive('fv_profile_jump', jump({ load2Kg: 40, sjHeight2Cm: 18 })).pmax_w_per_kg_fv).toBeCloseTo(derive('fv_profile_jump', jump({})).pmax_w_per_kg_fv, 9)
   })
 
-  test('5 kg Zusatzlast: beide Hinweise und kein Wert statt eines stillen Werts', () => {
+  test('5 kg Zusatzlast: Hinweis und kein Wert statt eines stillen Werts', () => {
     const values = jump({ load1Kg: 5, sjHeight1Cm: 33.5 })
-    expect(hints('fv_profile_jump', values)).toEqual(['warning:sjHeight1Cm:quality.fvUnstable', 'warning:load1Kg:quality.fvNarrow'])
-    const quality = assessQuality(stored('fv_profile_jump', values, '2026-10-01'))
-    expect(quality.reasons).toContain('quality.fvNarrow')
-    expect(quality.reasons).toContain('quality.fvUnstable')
-    expect(hints('fv_profile_jump', jump({ load1Kg: 20, sjHeight1Cm: 28 })), '25 % wie in der Anleitung').toEqual([])
+    expect(derive('fv_profile_jump', values).pmax_w_per_kg_fv).toBeUndefined()
+    expect(hints('fv_profile_jump', values)).toEqual(['warning:load1Kg:quality.fvNarrow'])
+    expect(assessQuality(stored('fv_profile_jump', values, '2026-10-01')).reasons).toContain('quality.fvNarrow')
+    expect(hints('fv_profile_jump', jump({ load1Kg: 40, sjHeight1Cm: 22 })), 'ab 40 % der Körpermasse').toEqual([])
   })
 })
 
@@ -271,14 +269,11 @@ test('Bildschirm: Gruppentest zeigt dieselben Hinweise', async ({ page }) => {
   await expect(swim.getByText(/im Verhältnis zu den 200 m sehr langsam/)).toBeVisible()
 })
 
-test('Sprungprofil: kleiner Höhenunterschied ist nie belastbar, innerhalb des Ableseschritts gibt es keinen Wert', () => {
+test('Sprungprofil: unter der Mindestlast kein Wert, darüber ein Wert, der nie belastbar ist', () => {
   const values = (load1Kg: number, sjHeight1Cm: number) => ({ pushOffCm: 35, sjHeight0Cm: 35, load1Kg, sjHeight1Cm })
   const at = (v: Record<string, number>) => deriveMetrics(getTest('fv_profile_jump')!, v, { bodyWeightKg: 80, ageYears: 30, sex: 'male' }).pmax_w_per_kg_fv
-  expect(getTest('fv_profile_jump')!.fields.find((f) => f.key === 'sjHeight0Cm')!.step).toBe(JUMP_HEIGHT_STEP_CM)
-  expect(at(values(20, 34.5))).toBeUndefined()
-  // Seit Betreiberentscheidung 28: auch zwei Ableseschritte (1 cm) ergeben keinen Wert.
-  expect(at(values(40, 34))).toBeUndefined()
-  expect(at(values(40, 33.5))).toBeUndefined()
+  expect(at(values(20, 28))).toBeUndefined()
+  expect(at(values(40, 33.5))).toBeDefined()
   expect(at(values(40, 28))).toBeCloseTo(36.1, 0)
   for (const v of [values(40, 28), values(40, 25)]) {
     const quality = assessQuality({ testSlug: 'fv_profile_jump', values: v, metrics: {}, score: at(v), bodyWeightKg: 80, ageYears: 30, sex: 'male', performedAt: '2026-01-10T10:00:00.000Z' } as never)

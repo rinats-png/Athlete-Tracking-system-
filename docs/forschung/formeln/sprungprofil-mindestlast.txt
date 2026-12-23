@@ -1,0 +1,21 @@
+neun Fälle (drei Profile × 60/80/100 kg), je 8000 Durchgänge; Verzerrung = Median gegen wahr
+
+2 Punkte (0 / schwerste Zusatzlast)
+Anteil 0.20: Verzerrung -2.1 bis 6.6 %, ohne Gerade bis 7.8 %, mehr als 10 % daneben 32–80 %
+Anteil 0.25: Verzerrung 1.6 bis 5.1 %, ohne Gerade bis 4.8 %, mehr als 10 % daneben 21–81 %
+Anteil 0.30: Verzerrung -1.5 bis 4.4 %, ohne Gerade bis 3.0 %, mehr als 10 % daneben 13–73 %
+Anteil 0.40: Verzerrung -0.3 bis 2.5 %, ohne Gerade bis 0.3 %, mehr als 10 % daneben 6–71 %
+Anteil 0.50: Verzerrung 0.0 bis 2.1 %, ohne Gerade bis 0.1 %, mehr als 10 % daneben 2–61 %
+Anteil 0.60: Verzerrung -0.8 bis 1.5 %, ohne Gerade bis 0.0 %, mehr als 10 % daneben 1–63 %
+Anteil 0.70: Verzerrung -0.6 bis 1.2 %, ohne Gerade bis 0.0 %, mehr als 10 % daneben 1–56 %
+Anteil 0.80: Verzerrung -0.6 bis 1.1 %, ohne Gerade bis 0.0 %, mehr als 10 % daneben 0–55 %
+
+3 Punkte (0 / halbe / schwerste Zusatzlast)
+Anteil 0.20: Verzerrung 4.9 bis 18.8 %, ohne Gerade bis 19.4 %, mehr als 10 % daneben 38–84 %
+Anteil 0.25: Verzerrung 2.4 bis 10.4 %, ohne Gerade bis 9.9 %, mehr als 10 % daneben 21–80 %
+Anteil 0.30: Verzerrung 1.7 bis 8.0 %, ohne Gerade bis 7.6 %, mehr als 10 % daneben 12–76 %
+Anteil 0.40: Verzerrung 1.1 bis 2.8 %, ohne Gerade bis 0.8 %, mehr als 10 % daneben 5–70 %
+Anteil 0.50: Verzerrung 0.6 bis 2.1 %, ohne Gerade bis 0.2 %, mehr als 10 % daneben 2–64 %
+Anteil 0.60: Verzerrung 0.3 bis 2.4 %, ohne Gerade bis 0.1 %, mehr als 10 % daneben 1–64 %
+Anteil 0.70: Verzerrung 0.3 bis 1.5 %, ohne Gerade bis 0.0 %, mehr als 10 % daneben 0–58 %
+Anteil 0.80: Verzerrung 0.1 bis 1.1 %, ohne Gerade bis 0.0 %, mehr als 10 % daneben 0–56 %

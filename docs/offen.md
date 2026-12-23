@@ -996,3 +996,12 @@ R3-1 und R3-2 liegen bei Entwicklung B, der Ruhetag-Teil aus R3-3 bei Training (
 ## Stand 23.12. — Abnahme-Rest K3-1 (`cloud/b-k3-basis`)
 
 Behoben: Eine gespeicherte Messung ohne verwertbaren Wert lässt die Achse nicht mehr als «nicht gemessen» erscheinen (Übersicht, Analyse, Bericht, Hinweise, Leistung, Einseiter, Schwerpunkte, Gruppenbericht, Diagnostik-Auswertung): «gemessen, ohne Wert», 8 Sprachen. Neue Texte ohne muttersprachliche Prüfung. Offen: unabhängige Abnahme.
+
+## Sprungprofil: Mindestlast (23.12.2026, für die Fachperson)
+
+Kein Pmax und keine Deutung, wenn die schwerste Zusatzlast unter **40 % der Körpermasse** liegt. Das ist eine KYDON-Festlegung ohne Quelle; sie ersetzt die Sperre nach der Ablesung (5,8 %), die bevorzugt zu niedrige Werte durchliess.
+
+- Rechnung: `scripts/forschung/sprungprofil-mindestlast.mjs`, Ausgabe `docs/forschung/formeln/sprungprofil-mindestlast.txt`. Ab 40 % weicht der Median höchstens 3 % vom wahren Wert ab, bei 25 % bis zu 10 %.
+- Die Streuung des Einzelwerts bleibt auch darüber gross (bei manchen Profilen liegen bis zu 70 % der Werte mehr als 10 % daneben). Der Vorbehalt bleibt, verglichen wird nicht.
+- Studien verwendeten Lasten von 0 bis 100 % der Körpermasse; eine geprüfte Untergrenze ist uns nicht bekannt. Frage an die Fachperson: Reichen 40 %?
+- Gespeicherte Werte bleiben unverändert.

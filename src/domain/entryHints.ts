@@ -1,4 +1,4 @@
-import { CS_MIN_SHARE_OF_LONGEST, jumpHeightFromFlightTime, jumpProfileLine, jumpProfilePoints, samozinoJumpProfile } from '@/domain/fieldPhysiology'
+import { CS_MIN_SHARE_OF_LONGEST, jumpHeightFromFlightTime, jumpLoadTooLight, jumpProfileLine, jumpProfilePoints } from '@/domain/fieldPhysiology'
 
 /**
  * Widersprüche innerhalb einer Messung, bei denen die Rechnung keinen oder nur
@@ -69,9 +69,6 @@ export function impossibleEntry(testSlug: string, values: Values): { field: stri
   return null
 }
 
-/** Kleinste Zusatzlast, die die Anleitung des Sprungprofils vorschlägt, als Anteil der Körpermasse. Keine Gültigkeitsgrenze. */
-const FV_SUGGESTED_LOAD_SHARE = 0.25
-
 export function entryHints(testSlug: string, values: Values | undefined, bodyWeightKg?: number | null): EntryHint[] {
   if (!values) return []
   const hints: EntryHint[] = []
@@ -107,15 +104,13 @@ export function entryHints(testSlug: string, values: Values | undefined, bodyWei
     }
     const loads = [[0, 'sjHeight0Cm'], [values.load1Kg, 'sjHeight1Cm'], [values.load2Kg, 'sjHeight2Cm']] as const
     const points = loads.flatMap(([addedKg, key]) => (addedKg == null || values[key] == null ? [] : [{ addedKg, jumpHeightCm: values[key] as number }]))
-    const heaviest = Math.max(...points.map((p) => p.addedKg))
     if (points.length >= 2 && !jumpProfilePoints(points)) {
       hints.push({ field: values.sjHeight2Cm != null && values.load2Kg != null ? 'sjHeight2Cm' : 'sjHeight1Cm', messageKey: 'quality.fvOrder' })
     } else if (points.length >= 2 && bodyWeightKg) {
-      if (values.pushOffCm && !samozinoJumpProfile(bodyWeightKg, values.pushOffCm / 100, points)) {
-        hints.push({ field: values.load2Kg != null ? 'sjHeight2Cm' : 'sjHeight1Cm', messageKey: jumpProfileLine(bodyWeightKg, values.pushOffCm / 100, points) ? 'quality.fvUnstable' : 'quality.fvNoLine' })
-      }
-      if (Math.round((heaviest / bodyWeightKg) * 100) < FV_SUGGESTED_LOAD_SHARE * 100) {
-        hints.push({ field: values.load2Kg != null ? 'load2Kg' : 'load1Kg', messageKey: 'quality.fvNarrow' })
+      // Zwei eigene Gründe: die Lasten sind zu leicht, oder die Gerade fällt nicht.
+      if (jumpLoadTooLight(bodyWeightKg, points)) hints.push({ field: values.load2Kg != null ? 'load2Kg' : 'load1Kg', messageKey: 'quality.fvNarrow' })
+      if (values.pushOffCm && !jumpProfileLine(bodyWeightKg, values.pushOffCm / 100, points)) {
+        hints.push({ field: values.load2Kg != null ? 'sjHeight2Cm' : 'sjHeight1Cm', messageKey: 'quality.fvNoLine' })
       }
     }
   }

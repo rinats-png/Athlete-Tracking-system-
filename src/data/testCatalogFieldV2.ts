@@ -668,8 +668,8 @@ export const FIELD_V2_TESTS: TestBlueprint[] = [
       en: 'Squat jumps without and with added load. From them, after Samozino, theoretical maximal force (F0), maximal velocity (v0) and power (Pmax). The measurement error is large — not a diagnosis.',
     },
     instructions: {
-      de: 'Abdruckweg einmal messen: Beinlänge gestreckt (Hüfte bis Fussspitze) minus Abstand Hüfte–Boden in der 90°-Hocke. Dann Squat Jumps aus 90° ohne Ausholen: ohne Last und mit ein bis zwei Zusatzlasten (z. B. 25 % und 50 % der Körpermasse). Je Last den besten von zwei Sprüngen eintragen.',
-      en: 'Measure the push-off distance once: extended leg length (hip to toe) minus hip-to-floor distance in the 90° squat. Then squat jumps from 90° without a countermovement: unloaded and with one or two added loads (e.g. 25 % and 50 % of body mass). Enter the best of two jumps per load.',
+      de: 'Abdruckweg einmal messen: Beinlänge gestreckt (Hüfte bis Fussspitze) minus Abstand Hüfte–Boden in der 90°-Hocke. Dann Squat Jumps aus 90° ohne Ausholen: ohne Last und mit ein bis zwei Zusatzlasten (z. B. 25 % und 50 % der Körpermasse). Je Last den besten von zwei Sprüngen eintragen. Die schwerste Zusatzlast muss mindestens 40 % der Körpermasse betragen.',
+      en: 'Measure the push-off distance once: extended leg length (hip to toe) minus hip-to-floor distance in the 90° squat. Then squat jumps from 90° without a countermovement: unloaded and with one or two added loads (e.g. 25 % and 50 % of body mass). Enter the best of two jumps per load. The heaviest added load must be at least 40 % of body mass.',
     },
     equipmentIds: [['jump_mat'], ['barbell', 'added_load'], ['tape_measure']],
     equipment: { de: 'Sprungmatte, Langhantel oder Zusatzlast, Massband', en: 'Jump mat, barbell or added load, tape measure' },
