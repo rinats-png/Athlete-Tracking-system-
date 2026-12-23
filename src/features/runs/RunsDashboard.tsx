@@ -1,10 +1,12 @@
+import { busyDays, documentedRestDays } from '@/domain/diary'
+import { Link } from 'react-router-dom'
 import { useMemo, useRef, useState } from 'react'
+import { localDay } from '@/domain/diary'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { adviceMode } from '@/lib/adviceMode'
 import { useLocale } from '@/features/shared/useLocale'
-import { busyDays, documentedRestDays } from '@/domain/diary'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { computeRunMetrics, raceOutlook, shiftDay, weekStart, zoneBounds, type RaceKey, type RunMetrics } from '@/domain/runMetrics'
 import { findFinding, findInsights, type Insight } from '@/domain/runFinding'
@@ -42,12 +44,17 @@ export function RunsDashboard({ activities }: { activities: StoredActivity[] }) 
   const { t } = useTranslation()
   const { data, diary, workouts } = useAppData()
   const restDays = useMemo(() => documentedRestDays(diary, busyDays(activities, workouts)), [diary, activities, workouts])
+  const trainedDays = useMemo(() => new Set(diary.filter((e) => e.sessions.length > 0).map((e) => e.day)), [diary])
   const exponent = riegelExponent(riegelGroup(data.profile.sex, ageFromBirthDate(data.profile.birthDate)))
-  const m = useMemo(() => computeRunMetrics(activities, { restHr: data.profile.restingHr ?? null, riegelExponent: exponent, restDays }), [activities, data.profile.restingHr, exponent, restDays])
-  if (!m || m.totals.runs === 0) return null
+  const m = useMemo(() => computeRunMetrics(activities, { restHr: data.profile.restingHr ?? null, riegelExponent: exponent, now: localDay(), restDays, trainedDays }), [activities, data.profile.restingHr, exponent, restDays, trainedDays])
+  if (!m) return null
+  if (m.totals.runs === 0) return <p className="mb-4 text-[12px] leading-relaxed text-ink-muted" data-testid="runs-too-old">{t('runs.dash.tooOld')}</p>
   return (
     <div data-testid="runs-dashboard">
       <FindingPanel m={m} />
+      {m.unrealisticRuns > 0 && (
+        <p className="mb-4 text-[12px] leading-relaxed text-warning" data-testid="runs-unrealistic">{t('runs.dash.unrealistic', { count: m.unrealisticRuns })}</p>
+      )}
       <FormPanel m={m} />
       <YearPanel m={m} activities={activities} />
       <WeekPanel m={m} />
@@ -108,7 +115,19 @@ function FormPanel({ m }: { m: RunMetrics }) {
   const { t } = useTranslation()
   const locale = useLocale()
   const [months, setMonths] = useState<'3' | '6' | '12'>('6')
-  if (!m.series || !m.form) return null
+  if (!m.series) return null
+  const gap = m.loadGap > 0 && (
+    <span data-testid="form-gap" className="mb-1 block">
+      {t('runs.dash.form.gap', { count: m.loadGap })} {m.loadGapDiary > 0 && <>{t('runs.dash.form.gapDiary', { count: m.loadGapDiary })} </>}<Link to="/tagebuch" className="underline">{t('runs.dash.form.gapLink')}</Link>{' '}
+    </span>
+  )
+  if (!m.form)
+    return (
+      <Panel className="mb-4" data-testid="form-missing">
+        <PanelHeader title={t('runs.dash.form.title')} />
+        <p className="px-4 pb-3 text-[12px] leading-relaxed text-ink-muted">{m.formOld ? <span data-testid="form-old">{t('runs.dash.form.gapOld')} {t('runs.dash.form.gapOldFix')} <Link to="/tagebuch" className="underline">{t('runs.dash.form.gapLink')}</Link></span> : m.series.days.length >= 28 && gap ? gap : t('runs.dash.form.tooShort')}</p>
+      </Panel>
+    )
   const s = m.series
   const take = Math.min(s.days.length, Number(months) * 30)
   const from = s.days.length - take
@@ -120,10 +139,12 @@ function FormPanel({ m }: { m: RunMetrics }) {
   const X = (i: number) => 8 + (i * 344) / Math.max(1, take - 1)
   const Y = (v: number) => 118 - ((v - lo) / Math.max(1e-6, hi - lo)) * 104
   const line = (a: number[]) => a.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join(' ')
-  const scalePos = Math.max(0, Math.min(1, (m.form.value + 40) / 70))
   const word = m.form.word
   const wordIdx = ['very_loaded', 'building', 'balanced', 'fresh', 'very_fresh'].indexOf(word)
-  const sign = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${formatNumber(Math.abs(Math.round(n)), locale, 0)}`
+  const sign = (n: number) => {
+    const r = Math.round(n)
+    return `${r > 0 ? '+' : r < 0 ? '−' : ''}${formatNumber(Math.abs(r), locale, 0)}`
+  }
   return (
     <Panel className="mb-4" data-testid="runs-form">
       <PanelHeader title={t('runs.dash.form.title')} note={t('runs.dash.form.sub')} />
@@ -143,7 +164,6 @@ function FormPanel({ m }: { m: RunMetrics }) {
           <span>{t('runs.dash.form.loaded')}</span>
           <span>{t('runs.dash.form.fresh')}</span>
         </div>
-        <span className="sr-only">{scalePos}</span>
         <div className="mt-3 flex justify-end">
           <SegmentedControl label={t('runs.dash.period')} value={months} onChange={setMonths} options={[{ value: '3', label: '3M' }, { value: '6', label: '6M' }, { value: '12', label: '12M' }]} />
         </div>
@@ -177,6 +197,7 @@ function FormPanel({ m }: { m: RunMetrics }) {
         </div>
       </div>
       <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-ink-muted">
+        {m.now > m.today && <span data-testid="form-as-of">{t('runs.dash.form.asOf', { date: formatDate(`${m.today}T12:00:00Z`, locale) })} </span>}
         {t('runs.dash.form.note')} {m.estimatedLoadCount > 0 && t('runs.dash.form.estimated', { n: m.estimatedLoadCount })}
       </p>
     </Panel>
@@ -188,7 +209,7 @@ function FormPanel({ m }: { m: RunMetrics }) {
 function YearPanel({ m, activities }: { m: RunMetrics; activities: StoredActivity[] }) {
   const { t } = useTranslation()
   const locale = useLocale()
-  const cur = weekStart(m.today)
+  const cur = weekStart(m.now)
   const first = shiftDay(cur, -52 * 7)
   const { shapes, box, top } = useMemo(() => {
     const byDay = new Map<string, number>()
@@ -205,7 +226,7 @@ function YearPanel({ m, activities }: { m: RunMetrics; activities: StoredActivit
     for (let u = 0; u < 53; u++)
       for (let w = 0; w < 7; w++) {
         const day = shiftDay(first, u * 7 + w)
-        if (day > m.today) continue
+        if (day > m.now) continue
         cells.push({ u, v: 6 - w, k: byDay.get(day) ?? 0, day })
       }
     cells.sort((a, b) => a.v - 0.61 * a.u - (b.v - 0.61 * b.u))
@@ -221,7 +242,7 @@ function YearPanel({ m, activities }: { m: RunMetrics; activities: StoredActivit
     const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1])
     const x0 = Math.min(...xs), y0 = Math.min(...ys)
     return { shapes: out, box: `${x0 - 4} ${y0 - 4} ${Math.max(...xs) - x0 + 8} ${Math.max(...ys) - y0 + 8}`, top: topDay ? { day: topDay, km: max } : null }
-  }, [activities, first, m.today])
+  }, [activities, first, m.now])
   const f = (n: [number, number][] | [number, number]) => (Array.isArray(n[0]) ? (n as [number, number][]).map((p) => p.join(',')).join(' ') : (n as [number, number]).join(','))
   return (
     <Panel className="mb-4" data-testid="runs-year">
@@ -560,6 +581,7 @@ function InsightsGrid({ m }: { m: RunMetrics }) {
             <p className="mt-1 text-[13px] text-ink-secondary">
               {t(`runs.insight.${i.key}.${i.key === 'risk' && i.params.mono == null ? 'textNoMono' : 'text'}`, {
                 ...i.params,
+                ...(i.key === 'risk' ? { ac: formatNumber(Number(i.params.ac), locale, 2), mono: formatNumber(Number(i.params.mono ?? 0), locale, 1) } : {}),
                 low: i.params.low != null ? clock(Number(i.params.low)) : '',
                 high: i.params.high != null ? clock(Number(i.params.high)) : '',
                 weekday: days[Number(i.params.weekday ?? 0)],

@@ -480,10 +480,10 @@ test.describe('Laufanalyse: Bewegung über den Schrittzyklus (Seitenansicht)', (
     expect(p.sections).toEqual([])
   })
 
-  test('Abschnitte: Schwelle 1,96·√(SE₁²+SE₂²), bei Zeiten nie unter einem Bildintervall', () => {
+  test('Abschnitte: Schwelle t·√(SE₁²+SE₂²) nach Welch, bei Zeiten nie unter einem Bildintervall', () => {
     const c = compareSections([10, 11, 12, 11], [14, 15, 16, 15])!
     const se = Math.sqrt(2 / 3) / 2
-    expect(c.threshold).toBeCloseTo(1.96 * Math.hypot(se, se), 9)
+    expect(c.threshold).toBeCloseTo(2.447 * Math.hypot(se, se), 2)
     expect(c.diff).toBeCloseTo(4, 9)
     expect(c.beyondError).toBe(true)
     expect(compareSections([250, 250, 250], [252, 252, 252], 8.3)!.beyondError).toBe(false)
