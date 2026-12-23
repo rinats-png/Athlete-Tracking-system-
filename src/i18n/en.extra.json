@@ -4401,7 +4401,9 @@
       "too_hard": "Your feedback ({{n}}) says: rather hard. Suggestion: a little easier.",
       "pain": "You reported pain. Increases are locked; suggestion: a little easier. If complaints persist, see a doctor.",
       "easy_minor": "Your feedback ({{n}}) says: rather easy. Under 18, the app does not suggest an increase. Talk it over with the professional who supervises your training.",
-      "too_easy_held": "Your feedback ({{n}}) says: rather easy. KYDON does not suggest an increase here."
+      "too_easy_held": "Your feedback ({{n}}) says: rather easy. KYDON does not suggest an increase here.",
+      "pain_held": "You reported pain. Increases are locked. If it persists, get it checked by a doctor.",
+      "too_hard_held": "Your feedback ({{n}}) says: rather hard. KYDON makes no suggestion from it here."
     },
     "useSuggestion": "View suggestion ({{pct}} %)",
     "manual": "Your own wish",
@@ -5208,6 +5210,14 @@
     },
     "say": {
       "restOver": "Rest is over"
+    },
+    "unitSave": {
+      "button": "Save sets and finish",
+      "why": "You can save it here. The sets go to the training log, and the planned session stays open in the plan.",
+      "done": "Saved: {{title}}",
+      "body": "Ended and saved to the training log with {{min}} min, in the diary as “RPE not recorded”. Add the effort in the training log so the session counts towards your load.",
+      "bodyRated": "Ended and saved to the training log with {{min}} min, including your effort.",
+      "note": "Saved and ended by you."
     }
   },
   "search": {

@@ -4401,7 +4401,9 @@
       "too_hard": "Tes retours ({{n}}) disent : plutôt dur. Proposition : un peu plus facile.",
       "pain": "Tu as signalé une douleur. Les augmentations sont bloquées ; proposition : un peu plus facile. Si la gêne persiste, consulte un médecin.",
       "easy_minor": "Tes retours ({{n}}) disent : plutôt facile. Avant 18 ans, l’app ne propose pas d’augmentation. Parles-en avec le professionnel qui encadre ton entraînement.",
-      "too_easy_held": "Tes retours ({{n}}) disent : plutôt facile. KYDON ne propose pas d’augmentation ici."
+      "too_easy_held": "Tes retours ({{n}}) disent : plutôt facile. KYDON ne propose pas d’augmentation ici.",
+      "pain_held": "Tu as signalé des douleurs. Les augmentations sont bloquées. Si cela persiste, consulte un médecin.",
+      "too_hard_held": "Tes retours ({{n}}) disent : plutôt difficile. KYDON n’en tire ici aucune proposition."
     },
     "useSuggestion": "Voir la proposition ({{pct}} %)",
     "manual": "Ton souhait",
@@ -5208,6 +5210,14 @@
     },
     "say": {
       "restOver": "Fin du repos"
+    },
+    "unitSave": {
+      "button": "Enregistrer les séries et terminer",
+      "why": "Tu peux l’enregistrer ici. Les séries vont dans le journal d’entraînement, la séance prévue reste ouverte dans le plan.",
+      "done": "Enregistré : {{title}}",
+      "body": "Terminée et enregistrée dans le journal d’entraînement avec {{min}} min, dans l’agenda avec « RPE non saisi ». Ajoute l’effort dans le journal d’entraînement pour que la séance compte dans la charge.",
+      "bodyRated": "Terminée et enregistrée dans le journal d’entraînement avec {{min}} min, avec ton effort.",
+      "note": "Enregistrée et terminée par toi."
     }
   },
   "search": {

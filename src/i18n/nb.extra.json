@@ -4401,7 +4401,9 @@
       "too_hard": "Tilbakemeldingene dine ({{n}}) sier: nokså tungt. Forslag: litt lettere.",
       "pain": "Du har meldt smerter. Økninger er sperret; forslag: litt lettere. Ved vedvarende plager, kontakt lege.",
       "easy_minor": "Tilbakemeldingene dine ({{n}}) sier: ganske lett. Under 18 foreslår appen ingen økning. Snakk med fagpersonen som følger opp treningen din.",
-      "too_easy_held": "Tilbakemeldingene dine ({{n}}) sier: ganske lett. KYDON foreslår ingen økning her."
+      "too_easy_held": "Tilbakemeldingene dine ({{n}}) sier: ganske lett. KYDON foreslår ingen økning her.",
+      "pain_held": "Du har meldt om smerter. Økninger er sperret. Ved vedvarende plager, kontakt lege.",
+      "too_hard_held": "Tilbakemeldingene dine ({{n}}) sier: heller tungt. KYDON foreslår ikke noe ut fra dem her."
     },
     "useSuggestion": "Se forslag ({{pct}} %)",
     "manual": "Eget ønske",
@@ -5208,6 +5210,14 @@
     },
     "say": {
       "restOver": "Pausen er over"
+    },
+    "unitSave": {
+      "button": "Lagre sett og avslutt",
+      "why": "Du kan lagre den her. Settene havner i treningsloggen, og den planlagte økten står fortsatt åpen i planen.",
+      "done": "Lagret: {{title}}",
+      "body": "Avsluttet og lagret i treningsloggen med {{min}} min, i dagboken som «RPE ikke registrert». Legg til anstrengelsen i treningsloggen, så teller økten med i belastningen.",
+      "bodyRated": "Avsluttet og lagret i treningsloggen med {{min}} min, med anstrengelsen din.",
+      "note": "Lagret og avsluttet av deg."
     }
   },
   "search": {

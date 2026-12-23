@@ -27,3 +27,9 @@ export const openPlan = (b: StoredTrainingBlock | null, mode: PlanMode): StoredT
 
 /** Ein gespeicherter Plan, den dieser Bau nicht öffnet: dafür steht der Hinweis, nie «kein aktiver Block». */
 export const lockedPlan = (b: StoredTrainingBlock | null, mode: PlanMode): StoredTrainingBlock | null => (b && !blockOpen(b, mode) ? b : null)
+
+/** Führt `path` in eine Einheit eines Plans, den dieser Bau nicht öffnet? Dort nimmt niemand ein Ergebnis an. */
+export function lockedUnitPath(path: string, blocks: StoredTrainingBlock[], mode: PlanMode): boolean {
+  const id = new URLSearchParams(path.split('?')[1]).get('s')
+  return id != null && blocks.some((b) => !blockOpen(b, mode) && b.sessions.some((s) => s.id === id))
+}

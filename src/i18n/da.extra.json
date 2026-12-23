@@ -4401,7 +4401,9 @@
       "too_hard": "Dine tilbagemeldinger ({{n}}) siger: lidt hårdt. Forslag: lidt lettere.",
       "pain": "Du har meldt smerter. Øgninger er spærret; forslag: lidt lettere. Ved vedvarende gener, kontakt læge.",
       "easy_minor": "Din feedback ({{n}}) siger: ret let. Under 18 foreslår appen ikke en øgning. Tal med den fagperson, der følger din træning.",
-      "too_easy_held": "Dine tilbagemeldinger ({{n}}) siger: ret let. KYDON foreslår ingen øgning her."
+      "too_easy_held": "Dine tilbagemeldinger ({{n}}) siger: ret let. KYDON foreslår ingen øgning her.",
+      "pain_held": "Du har meldt smerter. Forøgelser er spærret. Ved vedvarende gener, kontakt en læge.",
+      "too_hard_held": "Dine tilbagemeldinger ({{n}}) siger: ret hårdt. KYDON foreslår ikke noget ud fra dem her."
     },
     "useSuggestion": "Se forslag ({{pct}} %)",
     "manual": "Eget ønske",
@@ -5208,6 +5210,14 @@
     },
     "say": {
       "restOver": "Pausen er slut"
+    },
+    "unitSave": {
+      "button": "Gem sæt og afslut",
+      "why": "Du kan gemme den her. Sættene kommer i træningsloggen, og det planlagte pas står fortsat åbent i planen.",
+      "done": "Gemt: {{title}}",
+      "body": "Afsluttet og gemt i træningsloggen med {{min}} min, i dagbogen som »RPE ikke registreret«. Tilføj anstrengelsen i træningsloggen, så tæller passet med i belastningen.",
+      "bodyRated": "Afsluttet og gemt i træningsloggen med {{min}} min, med din anstrengelse.",
+      "note": "Gemt og afsluttet af dig."
     }
   },
   "search": {

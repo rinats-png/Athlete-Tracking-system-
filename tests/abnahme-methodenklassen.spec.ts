@@ -439,7 +439,6 @@ test.describe('7 Keine Belastungsempfehlung aus Ungeprüftem ausserhalb der Vors
   test('Reduktionssätze aus der Vorschau, im anderen Bau fortgesetzt: neue Last des ersten Satzes erzeugt keinen neuen Vorschlag', async ({ page }) => {
     const file = `${STAND}/satz-drop_sets.json`
     test.skip(PREVIEW || !STAND || !existsSync(file), 'braucht den Zwischenstand der Vorschau')
-    test.fail(true, 'offener Mangel M2: `share` aus der Vorschau rechnet ausserhalb weiter')
     await openGuest(page)
     const w = JSON.parse(readFileSync(file, 'utf8')) as Any
     w.data.logger.rows[0][0].done = false
@@ -492,9 +491,9 @@ test.describe('7 Keine Belastungsempfehlung aus Ungeprüftem ausserhalb der Vors
     await page.evaluate(() => localStorage.setItem('kydon.sensitive.consent.v1', JSON.stringify({ state: 'granted', kind: 'self', pending: false, ageConfirmed: true, email: null, at: '2026-10-13T09:00:00.000Z', version: '2026-10-13' })))
     await page.goto('/plan/block')
     await expect(page.getByTestId('own-adjust-panel')).toBeVisible()
-    // `on` schlägt das Entlasten vor: Betreiberentscheidung 07, Abschnitt 2. `off` schlägt nichts vor.
-    await expect(page.getByTestId('own-adjust-suggested')).toHaveCount(PLAN_ON ? 1 : 0)
-    if (PLAN_ON) await expect(page.getByTestId('own-adjust-suggested')).not.toContainText(/\+ ?\d/)
+    // Auftrag 07, Abschnitt 2 kennt keine Ausnahme fürs Entlasten: nur die Vorschau schlägt vor (M5).
+    await expect(page.getByTestId('own-adjust-suggested')).toHaveCount(PREVIEW ? 1 : 0)
+    if (PREVIEW) await expect(page.getByTestId('own-adjust-suggested')).not.toContainText(/\+ ?\d/)
   })
 
   test('Berechneter Plan: ausserhalb der Vorschau keine einzige Regel, der Bildschirm legt keine Einheit vor', async ({ page }) => {
@@ -764,7 +763,6 @@ test.describe('12 Begonnene Einheit eines gesperrten Plans', () => {
 
   test('off: aus der begonnenen Einheit führt ein Weg zum Beenden, ohne Sätze zu verlieren', async ({ page }) => {
     test.skip(PLAN_ON, 'nur Bau off')
-    test.fail(!PLAN_ON, 'offener Mangel M1: der Hinweis bietet keinen Weg zum Sichern')
     await open(page, runningUnit(Date.now() - 60_000))
     await page.getByTestId('active-workout-back').click()
     await expect(page.getByTestId('plan-locked')).toBeVisible()

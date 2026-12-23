@@ -90,12 +90,15 @@ export interface AutoSaved {
   sets: number
   /** Lange geplante Einheit ohne Tipp: Zeit bis zur geplanten Dauer angenommen. */
   planned?: boolean
+  /** Vom Athleten selbst gesichert (`SaveUnitButton`); `rated`: mit Anstrengung. */
+  manual?: boolean
+  rated?: boolean
 }
 
 export function readAutoSaved(): AutoSaved | null {
   try {
     const v = JSON.parse(localStorage.getItem(AUTOSAVED_KEY) ?? 'null') as AutoSaved | null
-    return v && typeof v.title === 'string' && typeof v.minutes === 'number' ? { title: v.title.slice(0, 80), minutes: v.minutes, sets: typeof v.sets === 'number' ? v.sets : 0, ...(v.planned === true ? { planned: true } : {}) } : null
+    return v && typeof v.title === 'string' && typeof v.minutes === 'number' ? { title: v.title.slice(0, 80), minutes: v.minutes, sets: typeof v.sets === 'number' ? v.sets : 0, ...(v.planned === true ? { planned: true } : {}), ...(v.manual === true ? { manual: true, rated: v.rated === true } : {}) } : null
   } catch {
     return null
   }

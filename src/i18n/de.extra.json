@@ -4401,7 +4401,9 @@
       "too_hard": "Deine Rückmeldungen ({{n}}) sagen: eher schwer. Vorschlag: etwas leichter.",
       "pain": "Du hast Schmerzen gemeldet. Steigerungen sind gesperrt; Vorschlag: etwas leichter. Bei anhaltenden Beschwerden ärztlich abklären.",
       "easy_minor": "Deine Rückmeldungen ({{n}}) sagen: eher leicht. Unter 18 schlägt die App keine Steigerung vor. Besprich sie mit der Fachperson, die dich beim Training betreut.",
-      "too_easy_held": "Deine Rückmeldungen ({{n}}) sagen: eher leicht. KYDON schlägt hier keine Steigerung vor."
+      "too_easy_held": "Deine Rückmeldungen ({{n}}) sagen: eher leicht. KYDON schlägt hier keine Steigerung vor.",
+      "pain_held": "Du hast Schmerzen gemeldet. Steigerungen sind gesperrt. Bei anhaltenden Beschwerden ärztlich abklären.",
+      "too_hard_held": "Deine Rückmeldungen ({{n}}) sagen: eher schwer. KYDON schlägt hier daraus nichts vor."
     },
     "useSuggestion": "Vorschlag ansehen ({{pct}} %)",
     "manual": "Eigener Wunsch",
@@ -5208,6 +5210,14 @@
     },
     "say": {
       "restOver": "Pause vorbei"
+    },
+    "unitSave": {
+      "button": "Sätze sichern und beenden",
+      "why": "Du kannst sie hier sichern. Die Sätze kommen ins Trainingslog, die geplante Einheit bleibt im Plan offen.",
+      "done": "Gesichert: {{title}}",
+      "body": "Beendet und mit {{min}} min ins Trainingslog gesichert, im Tagebuch mit «RPE nicht erfasst». Trag die Anstrengung im Trainingslog nach, dann zählt die Einheit in die Belastung.",
+      "bodyRated": "Beendet und mit {{min}} min ins Trainingslog gesichert, mit deiner Anstrengung.",
+      "note": "Von dir gesichert und beendet."
     }
   },
   "search": {

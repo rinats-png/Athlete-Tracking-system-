@@ -1,4 +1,5 @@
 import { carryForward, MAX_SETS_PER_EXERCISE } from './setLog'
+import { statusVisible, type PlanMode } from './planMode'
 
 /**
  * Satzformen: wie die Sätze EINER Übung angeordnet sind (docs/training/).
@@ -142,6 +143,17 @@ export function carryFormat<R extends FormatRow>(rows: R[], n: number): R[] {
   const kg = from.values.weightKg
   if (!from.done || from.kind === 'warmup' || from.share != null || kg == null) return rows
   return rows.map((r, k) => (k <= n || r.done || r.edited || r.share === 0 || !('weightKg' in r.values) ? r : { ...r, values: { ...r.values, weightKg: r.share != null ? shareOf(kg, r.share) : kg } }))
+}
+
+/**
+ * Zwischenstand aus der Vorschau, in einem anderen Bau fortgesetzt: ein Anteil
+ * schlägt dort keine Last vor (Regel 11). Offene Stufen gehen ohne Anteil
+ * weiter, ein nicht angefasster Vorschlag wird leer. Eingetragenes, erledigte
+ * Sätze und die Zahl der Sätze bleiben.
+ */
+export function withoutLoadSuggestions<R extends FormatRow>(rows: R[], mode: PlanMode): R[] {
+  if (statusVisible('unreviewed', mode)) return rows
+  return rows.map((r) => (r.done || !r.share ? r : { ...r, share: 0, values: !r.edited && 'weightKg' in r.values ? { ...r.values, weightKg: null } : r.values }))
 }
 
 export interface RepTotal {

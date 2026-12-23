@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Panel, PanelHeader } from '@/components/ui/Panel'
-import { applyAdjustment, INTENT_STEPS, proposeAdjustment, reviewFeedback, canRevert, revertLast, type IntentPct, type Proposal } from '@/domain/adaptation'
+import { applyAdjustment, INTENT_STEPS, proposeAdjustment, reviewFeedback, shownReview, canRevert, revertLast, type IntentPct, type Proposal } from '@/domain/adaptation'
 import { useAppData } from '@/lib/store/AppDataProvider'
 import { newId, type StoredTrainingBlock } from '@/lib/store/localStore'
 import { cn } from '@/lib/utils'
@@ -9,7 +9,7 @@ import { PainUnknownNote, painKnownHere } from '@/features/plan/PainUnknownNote'
 import { useLibrary } from './useLibrary'
 import { localDay } from '@/domain/diary'
 import { isMinor } from '@/domain/minor'
-import { planMode, suggestsMoreLoad } from '@/domain/planMode'
+import { planMode } from '@/domain/planMode'
 
 /**
  * «Training anpassen» für Bibliothekspläne: ein Vorschlag aus den
@@ -22,7 +22,7 @@ export function AdjustPanel({ block }: { block: StoredTrainingBlock }) {
   const { data, trainingBlocks, saveTrainingBlock } = useAppData()
   const { index } = useLibrary()
   const today = localDay()
-  const review = useMemo(() => reviewFeedback(block, today, painKnownHere() && suggestsMoreLoad(planMode(import.meta.env?.VITE_TRAINING_PLAN)), trainingBlocks, isMinor(data.profile.birthDate, today)), [block, today, trainingBlocks, data.profile.birthDate])
+  const review = useMemo(() => shownReview(reviewFeedback(block, today, painKnownHere(), trainingBlocks, isMinor(data.profile.birthDate, today)), planMode(import.meta.env?.VITE_TRAINING_PLAN)), [block, today, trainingBlocks, data.profile.birthDate])
   const [pct, setPct] = useState<IntentPct | null>(null)
   const [source, setSource] = useState<'feedback' | 'manual'>('manual')
   const proposal: Proposal | null = useMemo(() => (pct != null && index ? proposeAdjustment(block, pct, index.methodRules, today, trainingBlocks) : null), [pct, index, block, today, trainingBlocks])
@@ -48,10 +48,12 @@ export function AdjustPanel({ block }: { block: StoredTrainingBlock }) {
       <PanelHeader title={t('adapt.title')} subtitle={t('adapt.version', { n: block.planVersion })} />
       <div className="space-y-3 px-4 pb-4">
         <PainUnknownNote />
-        <p className="text-[13px] text-ink-secondary" data-testid="adjust-review">
-          {t(`adapt.review.${review.reason}`, { n: review.feedbackCount })}
-        </p>
-        {review.suggestedPct != null && (
+        {review && (
+          <p className="text-[13px] text-ink-secondary" data-testid="adjust-review">
+            {t(`adapt.review.${review.reason}`, { n: review.feedbackCount })}
+          </p>
+        )}
+        {review?.suggestedPct != null && (
           <button type="button" onClick={() => choose(review.suggestedPct!, 'feedback')} data-testid="adjust-suggested" className="min-h-11 rounded-pill border border-accent px-4 text-[13px] text-accent-text">
             {t('adapt.useSuggestion', { pct: review.suggestedPct > 0 ? `+${review.suggestedPct}` : review.suggestedPct })}
           </button>

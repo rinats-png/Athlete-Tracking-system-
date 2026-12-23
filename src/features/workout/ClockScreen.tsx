@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { lockedUnitPath } from '@/domain/selfMadePlan'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Pause, Play, RotateCcw, SkipForward, X } from 'lucide-react'
@@ -87,7 +88,7 @@ export function ClockScreen() {
   const { t } = useTranslation()
   const locale = useLocale()
   const navigate = useNavigate()
-  const { logFreeSession } = useAppData()
+  const { logFreeSession, trainingBlocks } = useAppData()
   // Aus dem Player gestartet: Intervalle der geplanten Einheit, Rückweg, Plantext.
   const [params] = useSearchParams()
   const back = safeBack((readActiveWorkout()?.data as ClockData | undefined)?.back ?? params.get('back'))
@@ -223,6 +224,8 @@ export function ClockScreen() {
       actions: (n, per) => `${t('workout.clock.fight.total', { n })}${per ? ` (${per})` : ''}`,
     }) || null,
   ].filter((x) => x != null).join(' · ')
+  /** Wohin das Ergebnis geht: zurück in den Player, wenn er es annimmt; sonst ins Trainingslog. */
+  const home = back && !lockedUnitPath(back, trainingBlocks, planMode(import.meta.env?.VITE_TRAINING_PLAN)) ? back : null
   const save = (rpe: number, extra?: { result: WorkoutResult; note: string }) => {
     if (!run.workout || !active) return
     const durationMin = Math.min(600, Math.max(1, Math.round(trainedS / 60)))
@@ -231,10 +234,10 @@ export function ClockScreen() {
     const reps = result ? totalReps(result) : null
     const note = [autoNote, extra?.note.trim()].filter(Boolean).join(' · ')
     // Aus dem Player: die Einheit trägt dort die Last — hier kein zweiter Tagebucheintrag.
-    if (!back) logFreeSession({ day: localDay(), title: run.workout.title, durationMin, rpe, kind: 'endurance', result: result ? resultFields(result) : { rounds }, note })
+    if (!home) logFreeSession({ day: localDay(), title: run.workout.title, durationMin, rpe, kind: 'endurance', result: result ? resultFields(result) : { rounds }, note })
     run.clear()
-    if (back) {
-      navigate(back, { state: { fromWorkout: { durationMin, rpe, distanceM: result?.distanceM ?? null, rounds, reps, note } } })
+    if (home) {
+      navigate(home, { state: { fromWorkout: { durationMin, rpe, distanceM: result?.distanceM ?? null, rounds, reps, note } } })
       return
     }
     const s: SummaryState = { title: run.workout.title, kind: 'clock', durationMin, rpe, hr: null, summary: null, distanceM: result?.distanceM ?? null, rounds, reps, back: '/plan' }

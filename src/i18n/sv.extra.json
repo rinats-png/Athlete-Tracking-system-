@@ -4401,7 +4401,9 @@
       "too_hard": "Din återkoppling ({{n}}) säger: ganska tungt. Förslag: lite lättare.",
       "pain": "Du har rapporterat smärta. Ökningar är spärrade; förslag: lite lättare. Kontakta läkare vid ihållande besvär.",
       "easy_minor": "Din återkoppling ({{n}}) säger: ganska lätt. Under 18 föreslår appen ingen ökning. Prata med fackpersonen som leder din träning.",
-      "too_easy_held": "Din återkoppling ({{n}}) säger: ganska lätt. KYDON föreslår ingen ökning här."
+      "too_easy_held": "Din återkoppling ({{n}}) säger: ganska lätt. KYDON föreslår ingen ökning här.",
+      "pain_held": "Du har rapporterat smärta. Ökningar är spärrade. Vid ihållande besvär, kontakta läkare.",
+      "too_hard_held": "Dina återkopplingar ({{n}}) säger: ganska tungt. KYDON föreslår inget utifrån dem här."
     },
     "useSuggestion": "Visa förslag ({{pct}} %)",
     "manual": "Egen önskan",
@@ -5208,6 +5210,14 @@
     },
     "say": {
       "restOver": "Vilan är slut"
+    },
+    "unitSave": {
+      "button": "Spara set och avsluta",
+      "why": "Du kan spara det här. Seten hamnar i träningsloggen och det planerade passet förblir öppet i planen.",
+      "done": "Sparat: {{title}}",
+      "body": "Avslutat och sparat i träningsloggen med {{min}} min, i dagboken som ”RPE ej angivet”. Lägg till ansträngningen i träningsloggen så räknas passet in i belastningen.",
+      "bodyRated": "Avslutat och sparat i träningsloggen med {{min}} min, med din ansträngning.",
+      "note": "Sparat och avslutat av dig."
     }
   },
   "search": {

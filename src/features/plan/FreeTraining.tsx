@@ -320,7 +320,7 @@ function FreePlayer() {
         <h1 className="mt-1 font-display text-[36px] leading-none font-semibold">{sessionName(session, t)}</h1>
         <p className="mt-2 text-[12px] text-ink-secondary">{t('free.noSlot')}</p>
       </header>
-      {run.conflict && <WorkoutConflict other={run.conflict} onReplace={() => run.replace({ session, warmParts })} />}
+      {run.conflict && <WorkoutConflict other={run.conflict} onReplace={() => run.replace({ session, warmParts })} onSaved={() => run.replace({ session, warmParts })} />}
       <Panel className="mb-4">
         <div className="px-4 py-4">
           {session.blocks.map((b, i) => (b.type === 'library_exercise' || b.type === 'strength' || b.type === 'exercise' ? null : <p key={i} className="text-[14px]">{blockText(b, t)}</p>))}

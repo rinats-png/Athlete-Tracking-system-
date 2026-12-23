@@ -2,6 +2,7 @@ import type { MethodRule } from '@/domain/libraryTypes'
 import type { StoredPlannedSession, StoredTrainingBlock } from '@/lib/store/localStore'
 import type { ValidatedPlanAdjustment } from '@/lib/store/schema'
 import { blockWeek } from '@/domain/trainingBlock'
+import { suggestsFromFeedback, type PlanMode } from '@/domain/planMode'
 
 /**
  * Adaptive Schwierigkeit für Bibliothekspläne (Gesamtmaster v3 §11, Programm-
@@ -29,7 +30,7 @@ export const INTENT_STEPS: IntentPct[] = [-30, -20, -10, 10, 20, 30]
 export interface FeedbackReview {
   /** Frühester Review: ≥ 3 Tage seit Start und ≥ 2 Rückmeldungen in den letzten 14 Tagen. */
   eligible: boolean
-  reason: 'too_early' | 'too_few' | 'fits' | 'too_easy' | 'easy_minor' | 'too_easy_held' | 'too_hard' | 'pain'
+  reason: 'too_early' | 'too_few' | 'fits' | 'too_easy' | 'easy_minor' | 'too_easy_held' | 'too_hard' | 'too_hard_held' | 'pain' | 'pain_held'
   /** Vorgeschlagene Richtung; `null`, wenn es nichts vorzuschlagen gibt. */
   suggestedPct: IntentPct | null
   feedbackCount: number
@@ -47,8 +48,8 @@ export const painRecently = (blocks: StoredTrainingBlock[], today: string): bool
  * `painKnown`: false, wenn Schmerzmarken anderer Geräte hier nicht ankommen
  * (ohne Einwilligung). `pain: false` heisst dann «unbekannt», nicht «kein
  * Schmerz», und es wird keine Steigerung vorgeschlagen (KYDON-Regel, nicht
- * wissenschaftlich geprüft). Aus demselben Grund übergibt die Oberfläche
- * ausserhalb der Vorschau ebenfalls false (`suggestsMoreLoad`).
+ * wissenschaftlich geprüft).
+ * Ob die Oberfläche die Richtung zeigen darf, entscheidet `shownReview`.
  *
  * Unter 18 (`minor`) schlägt die App nie eine Steigerung vor: darüber entscheidet
  * die Fachperson vor Ort.
@@ -66,6 +67,18 @@ export function reviewFeedback(block: StoredTrainingBlock, today: string, painKn
   if (mean <= 2) return { ...base, eligible: true, reason: 'too_easy', suggestedPct: 10 }
   if (mean >= 4) return { ...base, eligible: true, reason: 'too_hard', suggestedPct: -10 }
   return { ...base, eligible: true, reason: 'fits', suggestedPct: null }
+}
+
+/**
+ * Was der Bau von der Auswertung zeigt. Ausserhalb der Vorschau schlägt die App
+ * aus Rückmeldungen nichts vor (`suggestsFromFeedback`): keine Richtung, nur
+ * die eigene Angabe und bei Schmerz die Sperre. `null`: nichts zu sagen.
+ */
+export function shownReview(r: FeedbackReview, mode: PlanMode): FeedbackReview | null {
+  if (suggestsFromFeedback(mode)) return r
+  const held = { pain: 'pain_held', too_hard: 'too_hard_held', too_easy: 'too_easy_held', too_easy_held: 'too_easy_held', easy_minor: 'easy_minor' } as const
+  const reason = held[r.reason as keyof typeof held]
+  return reason ? { ...r, reason, suggestedPct: null } : null
 }
 
 export type Change = ValidatedPlanAdjustment['changes'][number]

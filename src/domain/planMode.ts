@@ -16,9 +16,11 @@ export function planMode(flag: string | undefined): PlanMode {
 export const statusVisible = (status: 'unreviewed' | 'reviewed', mode: PlanMode): boolean => mode === 'preview' || (mode === 'live' && status === 'reviewed')
 
 /**
- * Darf die App aus Rückmeldungen von sich aus eine Steigerung vorschlagen? Die
- * Schwellen dafür sind eine eigene, ungeprüfte KYDON-Regel: nur in der Vorschau
- * (Betreiberentscheidung 07, Abschnitt 2). Vorschläge zum Entlasten und eigene
- * Wünsche des Nutzers hängen nicht daran.
+ * Darf die App aus Rückmeldungen von sich aus eine Steigerung oder eine
+ * Entlastung vorschlagen? Die Schwellen dafür sind eine eigene, ungeprüfte
+ * KYDON-Regel: nur in der Vorschau (Betreiberentscheidung 07, Abschnitt 2; eine
+ * Ausnahme fürs Entlasten gibt es dort nicht). Nicht daran hängen: eigene
+ * Wünsche des Nutzers, bereits übernommene Anpassungen und die Sperre von
+ * Steigerungen bei Schmerz.
  */
-export const suggestsMoreLoad = (mode: PlanMode): boolean => mode === 'preview'
+export const suggestsFromFeedback = (mode: PlanMode): boolean => mode === 'preview'

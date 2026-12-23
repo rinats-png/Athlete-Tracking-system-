@@ -4401,7 +4401,9 @@
       "too_hard": "Tus valoraciones ({{n}}) dicen: algo duro. Propuesta: un poco más fácil.",
       "pain": "Has indicado dolor. Los aumentos están bloqueados; propuesta: un poco más fácil. Si las molestias persisten, consulta a un médico.",
       "easy_minor": "Tus valoraciones ({{n}}) dicen: más bien fácil. Con menos de 18 años, la app no propone subir la carga. Háblalo con el profesional que supervisa tu entrenamiento.",
-      "too_easy_held": "Tus valoraciones ({{n}}) dicen: más bien fácil. KYDON no propone aquí ningún aumento."
+      "too_easy_held": "Tus valoraciones ({{n}}) dicen: más bien fácil. KYDON no propone aquí ningún aumento.",
+      "pain_held": "Has indicado dolor. Los aumentos están bloqueados. Si persiste, consúltalo con un médico.",
+      "too_hard_held": "Tus valoraciones ({{n}}) dicen: más bien duro. KYDON no propone nada a partir de ellas aquí."
     },
     "useSuggestion": "Ver propuesta ({{pct}} %)",
     "manual": "Tu deseo",
@@ -5208,6 +5210,14 @@
     },
     "say": {
       "restOver": "Se acabó el descanso"
+    },
+    "unitSave": {
+      "button": "Guardar series y terminar",
+      "why": "Puedes guardarla aquí. Las series van al registro de entrenamiento y la sesión prevista sigue abierta en el plan.",
+      "done": "Guardado: {{title}}",
+      "body": "Terminada y guardada en el registro de entrenamiento con {{min}} min, en el diario como «RPE no registrado». Añade el esfuerzo en el registro para que la sesión cuente en la carga.",
+      "bodyRated": "Terminada y guardada en el registro de entrenamiento con {{min}} min, con tu esfuerzo.",
+      "note": "Guardada y terminada por ti."
     }
   },
   "search": {

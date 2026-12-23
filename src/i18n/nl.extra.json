@@ -4401,7 +4401,9 @@
       "too_hard": "Je feedback ({{n}}) zegt: eerder zwaar. Voorstel: iets lichter.",
       "pain": "Je hebt pijn gemeld. Verhogingen zijn geblokkeerd; voorstel: iets lichter. Bij aanhoudende klachten een arts raadplegen.",
       "easy_minor": "Je feedback ({{n}}) zegt: eerder licht. Onder de 18 stelt de app geen verhoging voor. Bespreek het met de deskundige die je training begeleidt.",
-      "too_easy_held": "Je feedback ({{n}}) zegt: eerder licht. KYDON stelt hier geen verhoging voor."
+      "too_easy_held": "Je feedback ({{n}}) zegt: eerder licht. KYDON stelt hier geen verhoging voor.",
+      "pain_held": "Je hebt pijn gemeld. Verhogingen zijn geblokkeerd. Laat het bij aanhoudende klachten door een arts bekijken.",
+      "too_hard_held": "Je terugmeldingen ({{n}}) zeggen: eerder zwaar. KYDON stelt hier op basis daarvan niets voor."
     },
     "useSuggestion": "Voorstel bekijken ({{pct}} %)",
     "manual": "Eigen wens",
@@ -5208,6 +5210,14 @@
     },
     "say": {
       "restOver": "Pauze voorbij"
+    },
+    "unitSave": {
+      "button": "Sets opslaan en beëindigen",
+      "why": "Je kunt haar hier opslaan. De sets gaan naar het trainingslogboek, de geplande training blijft open in het plan.",
+      "done": "Opgeslagen: {{title}}",
+      "body": "Beëindigd en met {{min}} min in het trainingslogboek opgeslagen, in het dagboek als ‘RPE niet vastgelegd’. Vul de inspanning in het trainingslogboek aan, dan telt de training mee in de belasting.",
+      "bodyRated": "Beëindigd en met {{min}} min in het trainingslogboek opgeslagen, met jouw inspanning.",
+      "note": "Door jou opgeslagen en beëindigd."
     }
   },
   "search": {

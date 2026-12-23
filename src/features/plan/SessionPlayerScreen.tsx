@@ -25,6 +25,8 @@ import type { StoredPlannedSession, StoredTrainingBlock } from '@/lib/store/loca
 import { SetLogger, type SetLoggerState, type Swap } from '@/features/plan/SetLogger'
 import { useWorkoutSession } from '@/features/workout/useWorkoutSession'
 import { WorkoutConflict } from '@/features/workout/WorkoutConflict'
+import { SaveUnitButton } from '@/features/workout/SaveUnitButton'
+import { useOtherAthlete } from '@/features/workout/useOtherAthlete'
 import { measuredMinutes, validMinutes, type ActiveWorkout } from '@/domain/activeWorkout'
 import { useActiveWorkout } from '@/lib/activeWorkout'
 import { formatClock } from '@/domain/workoutClock'
@@ -109,6 +111,20 @@ function heldBlock(blocks: StoredTrainingBlock[], active: StoredTrainingBlock | 
     if (findOpenOccurrence(held, s, d)) return held
   }
   return null
+}
+
+function UnfinishedUnit({ unit }: { unit: ActiveWorkout }) {
+  const { t } = useTranslation()
+  const owner = useOtherAthlete(unit)
+  return (
+    <Panel className="mb-4" data-testid="unit-unfinished">
+      <div className="space-y-2 px-4 py-4">
+        <p className="text-[14px] font-semibold break-words">{t('workout.conflict.title', { title: owner.title })}</p>
+        <p className="text-[13px] text-ink-secondary">{t('workout.unitSave.why')}</p>
+        <SaveUnitButton unit={unit} />
+      </div>
+    </Panel>
+  )
 }
 
 /** Je Athlet neu aufgebaut: abgehakte Sätze im Bildschirm gehen nie zum nächsten mit. */
@@ -306,8 +322,10 @@ function SessionPlayer() {
   }, [liveHr])
 
   const lockedStored = lockedPlan(chosen ?? shownBlock(trainingBlocks), trainingPlanMode())
-  if (lockedStored) return <PlanLockedPage title={t('player.title')} block={lockedStored} />
-  if (trainingPlanMode() === 'off' && !block) return <NoPlanOff title={t('player.title')} stored={trainingBlocks.length > 0} />
+  // Begonnene Einheit, die hier niemand mehr öffnen kann: sichern und beenden.
+  const unfinished = heldUnit?.kind === 'plan' && trainingPlanMode() === 'off' ? <UnfinishedUnit unit={heldUnit} /> : null
+  if (lockedStored) return <PlanLockedPage title={t('player.title')} block={lockedStored}>{unfinished}</PlanLockedPage>
+  if (trainingPlanMode() === 'off' && !block) return <>{<NoPlanOff title={t('player.title')} stored={trainingBlocks.length > 0} />}{unfinished}</>
   if (!block) return <EmptyState title={t('player.title')} body={t('player.noBlock')} action={<Link to="/plan/block" className="inline-flex min-h-11 items-center text-accent-text underline">{t('player.toBlock')}</Link>} />
   if (!session || !occurrence) return <EmptyState title={t('player.title')} body={t('player.none')} action={<Link to="/plan/block" className="inline-flex min-h-11 items-center text-accent-text underline">{t('player.toBlock')}</Link>} />
 
@@ -494,7 +512,7 @@ function SessionPlayer() {
         <span className="mt-2 block"><ReviewMark state={review} testId="player-unreviewed" /></span>
         <InfoNote text={t('player.intro')} />
       </header>
-      {run.conflict && <WorkoutConflict other={run.conflict} onReplace={() => run.replace()} />}
+      {run.conflict && <WorkoutConflict other={run.conflict} onReplace={() => run.replace()} onSaved={() => run.replace()} />}
       {open.length > 1 && (
         <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={t('player.pick')}>
           {open.map((o) => (

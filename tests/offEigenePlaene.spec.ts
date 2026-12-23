@@ -194,7 +194,7 @@ test.describe('off: eigener Plan ist erreichbar', () => {
       await go(page, '/plan/block')
       await expect(page.getByTestId('own-adjust-panel')).toBeVisible()
       await expect(page.getByTestId('own-adjust-suggested')).toHaveCount(0)
-      await expect(page.getByTestId('own-adjust-review')).toHaveCount(0)
+      await expect(page.getByTestId('own-adjust-review').filter({ hasText: 'Vorschlag:' })).toHaveCount(0)
       await page.getByTestId('own-adjust-10').click()
       await expect(page.getByTestId('own-adjust-preview')).toBeVisible()
     })
