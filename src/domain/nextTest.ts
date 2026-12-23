@@ -1,4 +1,5 @@
 import { getTest, type TestDefinition } from '@/data/testCatalog'
+import { daysSince as measuredDaysAgo } from '@/domain/diary'
 import { disciplineById } from '@/data/sportProfiles'
 import { axisById, isPendingAxis } from '@/data/profileAxes'
 import { referencesForTest } from '@/domain/testModel'
@@ -161,9 +162,7 @@ export function nextTests(input: NextTestInput, asOf: Date = new Date()): NextTe
     const reasons: NextTestReason[] = []
     let score = 0
     const latest = latestBySlug.get(slug) ?? null
-    const daysSince = latest
-      ? Math.floor((asOf.getTime() - new Date(latest.performedAt).getTime()) / 86_400_000)
-      : null
+    const daysSince = latest ? measuredDaysAgo(latest.performedAt, asOf) : null
     const interval = input.reminderIntervalDays[slug] ?? DEFAULT_RETEST_DAYS
 
     if (!latest) {

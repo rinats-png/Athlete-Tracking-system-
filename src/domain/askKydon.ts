@@ -10,7 +10,7 @@ import type { StoredAthlete, StoredResult } from '@/lib/store/localStore'
 import { latestComparable } from '@/domain/protocolMatch'
 import { comparableByProtocol } from '@/domain/protocolRevision'
 import { statedMethod } from '@/domain/protocolMatch'
-import { variantKeyOf } from '@/domain/testVariants'
+import { variantKeyOf } from '@/domain/testVariantEntry'
 import { isPendingAxis } from '@/data/profileAxes'
 
 /**

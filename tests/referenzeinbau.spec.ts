@@ -15,7 +15,8 @@ import { deriveMetrics } from '../src/lib/metrics/derive'
 import { timeTrialOf } from '../src/domain/targetPace'
 import { rankShort, shownRank } from '../src/domain/rankDisplay'
 import { entryConflict } from '../src/domain/variantCheck'
-import { hasErrors, validateTestInput } from '../src/domain/validation'
+import { hasErrors } from '../src/domain/validation'
+import { validateTestInput } from '../src/domain/inputValidation'
 import type { PerformanceLevel } from '../src/types/domain'
 
 /**

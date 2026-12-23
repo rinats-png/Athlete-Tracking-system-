@@ -7119,7 +7119,7 @@
     "startHint": "Maakt een sessie aan met deze tests. Elke test wordt apart gestart; de voortgang blijft bewaard.",
     "duration": "Geschatte duur: {{minutes}} min",
     "notFound": "Deze batterij bestaat niet.",
-    "doneWithin": "Een resultaat uit de laatste {{days}} dagen geldt als gemeten (KYDON-standaard).",
+    "doneWithin": "Een resultaat geldt als gemeten tot de herhaling nodig is: na je eigen interval, anders na {{days}} dagen (KYDON-standaard).",
     "summary": "Na afronding maakt de app een samenvattende evaluatie."
   },
   "calendar": {
