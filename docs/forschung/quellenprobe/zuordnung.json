@@ -1,0 +1,262 @@
+{
+ "hinweis": "Von Hand bestätigt (KI, am Verzeichniseintrag). kennungen: Angabe ohne Link -> gemeinte Arbeit. keine_kennung: warum es keine gibt. beurteilt: «Angabe|Kennung|Abweichung» -> Urteil.",
+ "kennungen": {
+  "Altman & Davis 2012": [
+   "doi:10.1016/j.gaitpost.2011.09.104"
+  ],
+  "Altman AR, Davis IS (2012": [
+   "doi:10.1016/j.gaitpost.2011.09.104"
+  ],
+  "Berthon et al. (1997a, 1997b)": [
+   "doi:10.1007/s004210050153",
+   "doi:10.1076/apab.105.7.633.11394"
+  ],
+  "Bosco u. a. 1983": [
+   "doi:10.1007/bf00422166"
+  ],
+  "Bosco, Luhtanen & Komi (1983)": [
+   "doi:10.1007/bf00422166"
+  ],
+  "Bosquet et al. (2007), Effects of tapering on performance: a meta-analysis, Med Sci Sports Exerc 39(8):1358–1365": [
+   "doi:10.1249/mss.0b013e31806010e0"
+  ],
+  "Buchheit (2008)": [
+   "doi:10.1519/jsc.0b013e3181635b2e"
+  ],
+  "Burke et al. (2011": [
+   "doi:10.1080/02640414.2011.585473"
+  ],
+  "Burke et al. (2011)": [
+   "doi:10.1080/02640414.2011.585473"
+  ],
+  "Burke et al. (2011). Carbohydrates for training and competition. J Sports Sci 29 Suppl 1:S17–S27": [
+   "doi:10.1080/02640414.2011.585473"
+  ],
+  "Busso et al. (2024)": [
+   "doi:10.1123/ijspp.2023-0518"
+  ],
+  "Chaabene u. a. 2025": [
+   "doi:10.1007/s40279-025-02240-3"
+  ],
+  "Cooper (1968), JAMA 203(3):201–204": [
+   "doi:10.1001/jama.1968.03140030033008"
+  ],
+  "Costa et al. (2017": [
+   "doi:10.1111/apt.14157"
+  ],
+  "Dabonneville et al. (2003)": [
+   "doi:10.1007/s00421-002-0617-1"
+  ],
+  "Force (1996": [
+   "doi:10.1161/01.cir.93.5.1043"
+  ],
+  "Foster (1998), Med Sci Sports Exerc 30(7):1164–1168": [
+   "doi:10.1097/00005768-199807000-00023"
+  ],
+  "Foster et al. (2001), J Strength Cond Res 15(1):109–115": [
+   "pmid:11708692"
+  ],
+  "Galbraith et al. (2014)": [
+   "doi:10.1123/ijspp.2013-0507"
+  ],
+  "Grenzen: Hellard et al. (2006), J Sports Sci 24(5):509–520": [
+   "doi:10.1080/02640410500244697"
+  ],
+  "Gültigkeitsgrenze: Reynolds, Gordon & Robergs (2006), J Strength Cond Res 20(3):584–592": [
+   "doi:10.1519/r-15304.1"
+  ],
+  "Hartley R, Zisserman A (2004). Multiple View Geometry in Computer Vision, 2. Auflage. Cambridge University Press (affine Kamera, Abbildung von Kreisen).": [
+   "doi:10.1017/cbo9780511811685"
+  ],
+  "Heck, Mader, Hess et al. (1985), Justification of the 4-mmol/l lactate threshold, Int J Sports Med 6(3):117–130": [
+   "doi:10.1055/s-2008-1025824"
+  ],
+  "Hopkins (2000), Measures of reliability in sports medicine and science, Sports Med 30(1):1–15": [
+   "doi:10.2165/00007256-200030010-00001"
+  ],
+  "Hunter et al. (2024)": [
+   "doi:10.1123/ijspp.2024-0101"
+  ],
+  "Huskey et al. (1989)": [
+   "doi:10.1080/00140138908966857"
+  ],
+  "Impellizzeri et al. (2020), Int J Sports Physiol Perform 15(6):907–913": [
+   "doi:10.1123/ijspp.2019-0864"
+  ],
+  "JSSM Multi-Level-Meta": [
+   "doi:10.52082/jssm.2026.84"
+  ],
+  "Jeor 1990": [
+   "doi:10.1093/ajcn/51.2.241"
+  ],
+  "Jeukendrup (2014": [
+   "doi:10.1007/s40279-014-0148-z"
+  ],
+  "Jeukendrup (2014)": [
+   "doi:10.1007/s40279-014-0148-z"
+  ],
+  "Jeukendrup (2014). A step towards personalized sports nutrition: carbohydrate intake during exercise. Sports Med 44 Suppl 1:S25–S33": [
+   "doi:10.1007/s40279-014-0148-z"
+  ],
+  "Jäger u. a. 2017": [
+   "doi:10.1186/s12970-017-0177-8"
+  ],
+  "Kritik: Lolli et al. (2019), Br J Sports Med 53(15):921–922": [
+   "doi:10.1136/bjsports-2017-098110"
+  ],
+  "Larsen u. a. 2021": [
+   "doi:10.7717/peerj.10663"
+  ],
+  "Linthorne 2001": [
+   "doi:10.1119/1.1397460"
+  ],
+  "Léger, Mercier, Gadoury & Lambert (1988), J Sports Sci 6(2):93–101": [
+   "doi:10.1080/02640418808729800"
+  ],
+  "Margaria, Aghemo & Rovelli (1966)": [
+   "doi:10.1152/jappl.1966.21.5.1662"
+  ],
+  "Markwick et al. (2015)": [
+   "doi:10.1123/ijspp.2014-0265"
+  ],
+  "McGuigan et al. (2006)": [
+   "doi:10.1519/r-19165.1"
+  ],
+  "Monod & Scherrer (1965)": [
+   "doi:10.1080/00140136508930810"
+  ],
+  "Morton et al. (2018": [
+   "pmid:28698222"
+  ],
+  "Morton et al. (2018) für Protein": [
+   "pmid:28698222"
+  ],
+  "Orr et al., IJERPH": [
+   "doi:10.3390/ijerph18084010"
+  ],
+  "O’Neill u. a. 2023": [
+   "doi:10.1007/s40279-023-01896-z"
+  ],
+  "Pettitt, Jamnick & Clark (2012)": [
+   "doi:10.1055/s-0031-1299749"
+  ],
+  "Plews et al. (2013)": [
+   "doi:10.1007/s40279-013-0071-8"
+  ],
+  "Plews et al. 2013": [
+   "doi:10.1007/s40279-013-0071-8"
+  ],
+  "Plotkin u. a. 2022": [
+   "doi:10.7717/peerj.14142"
+  ],
+  "Poole et al. (2016)": [
+   "doi:10.1249/mss.0000000000000939"
+  ],
+  "Protokoll: Marković et al. (2022), PMC9465761": [
+   "doi:10.2478/hukin-2022-0069"
+  ],
+  "Prüfung der Gültigkeit: Cheng et al. (2025)": [
+   "doi:10.3389/fphys.2025.1668250"
+  ],
+  "Prüfung: Borszcz et al. (2018), Int J Sports Med 39(10):737–742": [
+   "doi:10.1055/s-0044-101546"
+  ],
+  "REDs 2023": [
+   "doi:10.1136/bjsports-2023-106994"
+  ],
+  "Riegel (1981), Athletic Records and Human Endurance, American Scientist 69(3), Tabelle 1 (wiedergegeben bei Drake 2022, bioRxiv 10.1101/2022.08.31.506028)": [
+   "pmid:7235349"
+  ],
+  "Robinson et al., zitiert in MTI": [
+   "pmid:30147827"
+  ],
+  "Rodríguez-Perea et al., Biol Sport": [
+   "doi:10.5114/biolsport.2023.123319"
+  ],
+  "Samozino et al. (2008, 2014)": [
+   "doi:10.1016/j.jbiomech.2008.07.028",
+   "doi:10.1055/s-0033-1354382"
+  ],
+  "Sandford et al. (2019, 2021)": [
+   "doi:10.1123/ijspp.2018-0163",
+   "doi:10.1007/s40279-021-01523-9"
+  ],
+  "Sartor et al. (2016)": [
+   "doi:10.1371/journal.pone.0168154"
+  ],
+  "Sawka et al. (2007": [
+   "doi:10.1249/mss.0b013e31802ca597"
+  ],
+  "Sawka et al. (2007), ACSM Position Stand: Exercise and Fluid Replacement": [
+   "doi:10.1249/mss.0b013e31802ca597"
+  ],
+  "Sawka et al. (2007). ACSM Position Stand: Exercise and Fluid Replacement. Med Sci Sports Exerc 39(2):377–390": [
+   "doi:10.1249/mss.0b013e31802ca597"
+  ],
+  "Sayers et al. (1999)": [
+   "doi:10.1097/00005768-199904000-00013"
+  ],
+  "Sánchez-Medina L, González-Badillo JJ (2011). Velocity loss as an indicator of neuromuscular fatigue during resistance training. Medicine & Science in Sports & Exercise 43(9): 1725–1734.": [
+   "doi:10.1249/mss.0b013e318213f880"
+  ],
+  "Task Force of the ESC and NASPE (1996)": [
+   "doi:10.1161/01.cir.93.5.1043"
+  ],
+  "Thomas et al. (2016": [
+   "pmid:26891166"
+  ],
+  "Thomas et al. (2016)": [
+   "pmid:26891166"
+  ],
+  "Thomas, Erdman & Burke (2016": [
+   "pmid:26891166"
+  ],
+  "Thomas, Erdman & Burke (2016), ACSM/AND/DC Joint Position Statement": [
+   "pmid:26891166"
+  ],
+  "Thomas, Erdman & Burke 2016": [
+   "pmid:26891166"
+  ],
+  "Vickers & Vertosick 2016": [
+   "doi:10.1186/s13102-016-0052-y"
+  ],
+  "Zeni 2008": [
+   "doi:10.1016/j.gaitpost.2007.07.007"
+  ],
+  "Zeni JA et al. (2008": [
+   "doi:10.1016/j.gaitpost.2007.07.007"
+  ]
+ },
+ "keine_kennung": {
+  "Allen & Coggan — Trainingsmethodik mit Leistungsmessung": "Lehrbuch",
+  "Aufbau wie der SJFT": "Hinweis, keine Quelle",
+  "Banister et al. (1975), A systems model of training for athletic performance": "Buchbeitrag; Verzeichnisse kennen nur die spätere Arbeit derselben Gruppe (Calvert 1976)",
+  "Concept2, Umrechnung Pace in Watt (Herstellerangabe)": "Herstellerangabe",
+  "Daniels & Gilbert (1979), Oxygen Power": "Eigenverlag",
+  "Daniels (2014), Daniels' Running Formula": "Lehrbuch; im Verzeichnis nur die Auflage 2022",
+  "Dickson (1950)": "Zeitschrift nicht im Verzeichnis",
+  "Epley (1985)": "Trainingsheft, nicht im Verzeichnis",
+  "Haff & Triplett 2016": "Lehrbuch",
+  "Haff GG, Triplett NT (Hrsg.) (2016). Essentials of Strength Training and Conditioning, 4. Aufl. NSCA, Human Kinetics. Kapitel «Program Design for Resistance Training»: 2-für-2-Regel.": "Lehrbuch",
+  "IWF-Dokument nicht eingesehen)": "Hinweis, keine Quelle",
+  "International Weightlifting Federation: Technical and Competition Rules & Regulations, Ausrüstung (Scheiben): größte Scheiben 450 mm Durchmesser, Toleranz ±1 mm.": "Verbandsseite",
+  "Kalamen (1968)": "Hochschulschrift, nicht im Verzeichnis",
+  "National Center for Health Statistics (2013), NCHS Data Brief 139, https://www.cdc.gov/nchs/data/databriefs/db139.pdf, gemeinfrei": "Behördenschrift; Seite wird nicht abgerufen",
+  "OpenPowerlifting, https://www.openpowerlifting.org, 2026-12-19": "Datensammlung; Seite wird nicht abgerufen",
+  "Ruffier (1950)": "Angabe nennt keinen Titel, im Verzeichnis nicht auffindbar",
+  "Tabellen der Alberta Weightlifting Association und BC Weightlifting (Zweitquellen": "Verbandstabellen",
+  "WAKO 2022": "Verbandsregelwerk",
+  "World Boxing, 2024": "Verbandsregelwerk",
+  "Young (1995)": "New Studies in Athletics, nicht im Verzeichnis"
+ },
+ "beurteilt": {
+  "JSSM Multi-Level-Meta|doi:10.52082/jssm.2026.84|erstautor": "Link führt zur richtigen Arbeit, die Angabe nennt aber weder Autor noch Jahr. Vorschlag: «Zhao et al. (2026), J Sports Sci Med»",
+  "Thomas, Erdman & Burke (2016), ACSM/AND/DC Joint Position Statement|pmid:26891166|titel": "Stimmt: Kurzname der Stellungnahme statt Titel",
+  "Task Force of the ESC and NASPE (1996)|doi:10.1161/01.cir.93.5.1043|erstautor": "Stimmt: Körperschaft als Autor, im Verzeichnis verstümmelt eingetragen",
+  "Force (1996|doi:10.1161/01.cir.93.5.1043|erstautor": "Stimmt: Körperschaft als Autor; der Text nennt «Task Force (1996)»",
+  "Scott et al. (2024), J Hum Kinet, doi:10.5114/jhk/170882|doi:10.5114/jhk/170882|jahr": "Stimmt: Band 90 erschien im Januar 2024 (PubMed 38380294), online schon 2023",
+  "Samozino et al. (2008, 2014)|doi:10.1016/j.jbiomech.2008.07.028 doi:10.1055/s-0033-1354382|jahr": "Stimmt: Int J Sports Med 35, 2014 (PubMed 24227123), online schon 2013",
+  "Jeor 1990|doi:10.1093/ajcn/51.2.241|erstautor": "Stimmt: der Text nennt die Formel nach «Mifflin-St Jeor 1990»",
+  "REDs 2023|doi:10.1136/bjsports-2023-106994|erstautor": "Stimmt: der Text nennt den «IOC-Konsens REDs 2023», keinen Autor"
+ }
+}
